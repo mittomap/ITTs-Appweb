@@ -90,13 +90,13 @@
         return `<div class="ses${exp ? ' open' : ''}${s.id === sid ? ' here' : ''}">
           <button class="ses-h st-${state}" data-ses="${s.id}" aria-expanded="${exp}" ${open ? '' : 'aria-disabled="true"'}>
             <span class="pring ${state}" style="--p:${open ? pct : 0}"><span>${!open ? icon.lock(14) : state === 'passed' ? icon.check(16) : pct + '%'}</span></span>
-            <span class="l-tx"><span class="k">Buổi ${s.no}${s.id === sid ? ' · Đang học' : ''}</span><span class="t">${esc(s.title)}</span><span class="m">${s.parts.length} phần · ${total} trang · ${s.mins} phút</span></span>
+            <span class="l-tx"><span class="k">Buổi ${s.no}${s.id === sid ? ' <em class="now-pill">Đang học</em>' : ''}</span><span class="t">${esc(s.title)}</span><span class="m">${s.parts.length} phần · ${total} trang · ${s.mins} phút</span></span>
             <span class="chev">${open ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' : ''}</span></button>
           ${exp ? `<div class="parts">${s.parts.map((_, pi) => partRow(s, si, pi)).join('')}
             ${s.id === sid ? `<button class="l-item st-${L.done ? 'passed' : selfOpen ? 'new' : 'locked'}" data-part="${NP}" aria-current="${L.part === NP ? 'page' : 'false'}" ${selfOpen ? '' : 'aria-disabled="true"'}><span class="dot">${!selfOpen ? icon.lock(14) : L.done ? icon.check(16) : '✎'}</span><span class="l-tx"><span class="t"><b>Tự đánh giá</b> · cuối buổi</span><span class="m">${!selfOpen ? icon.lock(12) + ' Cần đạt 90% phần ' + NP : L.done ? 'Đã hoàn thành' : 'Sẵn sàng'}</span></span></button>` : ''}</div>` : ''}
         </div>`;
       }).join('');
-      const up = A.VSTEP_UPCOMING.map((u) => `<div class="ses"><div class="ses-h st-locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(14)}</span></span><span class="l-tx"><span class="k">Buổi ${u.no} · Đang soạn</span><span class="t">${esc(u.title)}</span><span class="m">${esc(u.focus)}</span></span></div></div>`).join('');
+      const up = A.VSTEP_UPCOMING.map((u) => `<div class="ses"><div class="ses-h st-locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(14)}</span></span><span class="l-tx"><span class="k">Buổi ${u.no} · Đang cập nhật</span><span class="t">${esc(u.title)}</span><span class="m">${esc(u.focus)}</span></span></div></div>`).join('');
       const curName = L.part === NP ? 'Tự đánh giá' : `Phần ${L.part + 1}: ${part().name}`;
       return `<nav class="l-nav${navOpen ? ' show' : ''}" aria-label="Nội dung khóa học">
         <button class="l-toggle" data-act="navtoggle" aria-expanded="${navOpen}"><span><span class="k">Buổi ${S.no} › ${esc(curName)}</span><b>Nội dung khóa học</b></span><span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
@@ -111,9 +111,8 @@
     function squares() {
       if (L.part === NP) return '';
       const p = part(), ps = PS(L.part);
-      return `<section class="card pad stack" aria-label="Tiến trình phần đang học">
-        <div class="row"><div style="font-size:15px;font-weight:600">Tiến trình <span class="muted" style="font-weight:500">• Phần ${L.part + 1}: ${esc(p.name)} · ${p.pages.length} trang</span></div>
-        <div class="legend"><span><i style="background:var(--red)"></i>Đang làm</span><span><i style="background:var(--grn)"></i>Đúng / đã làm</span><span><i style="background:var(--badT);border:1.5px solid var(--bad)"></i>Sai</span><span><i style="background:var(--card);border:1.5px solid var(--line2)"></i>Chưa làm</span></div></div>
+      return `<section class="card prog-card" aria-label="Tiến trình phần đang học">
+        <div class="prog-h"><span class="prog-k"><span class="tag up" style="background:${L.part === NP - 1 ? 'var(--red)' : 'var(--grn)'};color:#fff">Buổi ${S.no} · Phần ${L.part + 1}</span><span class="muted">${p.pages.length} trang · 5 tim</span></span><b>${esc(p.name)}: ${esc(p.title)}</b></div>
         <div class="squares">${p.pages.map((_, gi) => {
           const r = ps.res[gi], on = gi === ps.qi;
           const cls = on ? 'cur' : r === true ? 'ok' : r === false ? 'no' : '';
@@ -237,7 +236,7 @@
     }
     function quiz() {
       const p = part(), ps = PS(L.part), T = p.pages.length;
-      const head = `<div class="exh"><span class="tag up" style="background:${L.part === NP - 1 ? 'var(--red)' : 'var(--grn)'};color:#fff">Buổi ${S.no} · Phần ${L.part + 1}</span><b>${esc(p.name)}: ${esc(p.title)}</b><span class="muted" style="font-size:13px">${T} trang · 5 tim · 3 câu đúng liên tiếp được thưởng combo</span></div>`;
+      const head = '';
       if (ps.hearts <= 0 && !G.checked) {
         return head + `<div class="card quiz"><div class="end">${cam('sad', 96)}<h3>Hết sạch tim rồi!</h3><p class="muted" style="max-width:420px">Bé Cam khóc thành nước cam ép luôn rồi. Hồi tim để làm tiếp từ câu đang dở, hoặc chơi lại từ đầu cho máu.</p><div class="chips"><button class="btn b-r" data-act="refill">Hồi 5 tim</button><button class="btn b-o" data-act="restart">Chơi lại từ đầu</button></div></div></div>`;
       }
@@ -257,7 +256,7 @@
       const sub = ['mc', 'type', 'order', 'match'].includes(q.kind) && q.instr && q.instr !== q.p ? `<p class="q-sub">${esc(q.instr)}</p>` : '';
       return head + `<div class="card quiz">
         <div class="qtop"><button class="nav" data-act="restart" aria-label="Làm lại phần này từ đầu" style="border:0">${X}</button>
-          <div class="qsegs" role="group" aria-label="Tiến trình phần: ${pct}% đã làm">${p.pages.map((_, gi) => { const r = ps.res[gi], on = gi === ps.qi; return `<button class="${on ? 'cur' : r === true ? 'ok' : r === false ? 'no' : ''}" data-jump="${L.part}:${gi}" aria-label="Trang ${gi + 1}${on ? ', đang làm' : r === true ? ', đúng' : r === false ? ', sai' : ', chưa làm'}" aria-current="${on ? 'step' : 'false'}"><span>${gi + 1}</span></button>`; }).join('')}</div>
+          <div class="bar big" role="progressbar" aria-label="Tiến trình phần" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
           <span class="stat">${ps.qi + 1}/${T}</span>
           <span class="stat ${G.pop ? 'pop' : ''}" style="color:var(--org)">${icon.flame()}<span class="vh">Chuỗi đúng</span>${ps.streak}</span>
           <span class="stat" style="color:#E03131">${HEART}<span class="vh">Số tim</span>${ps.hearts}</span>
@@ -375,7 +374,7 @@
     }
     function view() {
       const main = L.part === NP ? selfPage() : quiz() + (part() ? helpers() : '');
-      return `<div class="lesson">${topbar()}<div class="l-body">${nav()}<main class="l-main" id="main"><div class="in">${main}</div></main></div></div>`;
+      return `<div class="lesson">${topbar()}<div class="l-body">${nav()}<main class="l-main" id="main"><div class="in">${squares()}${main}</div></main></div></div>`;
     }
 
     return {

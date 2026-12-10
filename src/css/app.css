@@ -537,3 +537,21 @@ button.ses-h:hover{background:var(--soft2)}
 @media (max-width:1023px){.side .brand-logo{padding:8px 6px;border-radius:12px}.side .brand{padding:0 0 14px;width:56px}}
 @media (max-width:759px){.topbar .brand{padding:0}.topbar .brand-logo{padding:6px 10px;border-radius:10px;box-shadow:0 2px 0 var(--redD)}.topbar .brand-logo img{width:auto;height:30px;max-width:none}}
 @media (max-width:1023px){.side .brand .brand-logo{display:flex}}
+.prog-card{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;padding:12px 18px}
+.prog-h{display:flex;flex-direction:column;line-height:1.3;font-size:13px}
+.prog-h b{font-size:15px}
+.prog-card .squares{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.prog-card .sq{width:42px;height:40px}
+.prog-card .legend{font-size:12px}
+.l-panel .ses.here{border:1px solid var(--line)}
+.prog-h{gap:3px;flex:0 1 auto;max-width:420px}
+.prog-h b{font-size:17px}
+.prog-card .squares{justify-content:flex-end}
+.prog-card .legend{flex-basis:100%;justify-content:flex-end}
+@media (max-width:700px){.prog-card .squares{justify-content:flex-start}.prog-card .legend{justify-content:flex-start}}
+/* buổi đang học: nền nhạt + nhãn, không viền đỏ */
+.l-panel .ses.here{background:var(--soft2)}
+.l-panel .ses.here>.ses-h{background:transparent}
+.now-pill{font-style:normal;display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.02em;vertical-align:1px}
+.prog-k{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prog-card{padding:10px 16px}

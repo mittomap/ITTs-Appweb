@@ -96,7 +96,7 @@
         let main = '';
         if (filter === 'all') {
           main = `<div class="path">${S.map((s, i) => sessionRow(s, i)).join('')}${A.VSTEP_UPCOMING.map((u) => `
-            <div class="sess locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(16)}</span></span><div class="tx"><span class="k">Buổi ${u.no} · Đang soạn</span><b>${esc(u.title)}</b><small>${esc(u.focus)}</small></div></div>`).join('')}</div>`;
+            <div class="sess locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(16)}</span></span><div class="tx"><span class="k">Buổi ${u.no} · Đang cập nhật</span><b>${esc(u.title)}</b><small>${esc(u.focus)}</small></div></div>`).join('')}</div>`;
         } else if (filter === 'format') {
           main = `<div class="card"><div class="table-wrap"><table class="format"><thead><tr><th>Kỹ năng</th><th>Thời gian</th><th>Số phần / câu</th><th>Nội dung</th></tr></thead><tbody>${A.VSTEP_FORMAT.map((f) => { const m = A.skillMeta[f.skill]; return `<tr><td><span class="row" style="justify-content:flex-start;gap:8px;flex-wrap:nowrap"><span class="ico" style="width:32px;height:32px;border-radius:9px;background:${m.tint};color:${m.color}">${icon[m.icon](16)}</span><b>${m.name}</b></span></td><td>${f.time}</td><td>${f.parts}</td><td>${esc(f.what)}</td></tr>`; }).join('')}</tbody></table></div>
             <p class="muted" style="font-size:13px;padding:12px 16px">Tổng thời gian khoảng 172 phút. Nguồn: định dạng đề VSTEP.3-5 của Trung tâm Khảo thí ĐHQGHN.</p></div>`;
@@ -133,7 +133,7 @@
     return {
       title: 'Khóa ' + c.name,
       html: () => `<div class="card soon-box"><span class="logo" style="width:72px;height:72px;border-radius:18px;background:${c.color};color:#fff;display:grid;place-items:center;font-weight:700">${c.name}</span>
-        <span class="tag t-gray">${icon.lock(13)} Sắp ra mắt</span><h2>Khóa ${c.name} đang được soạn</h2><p>${esc(c.full)}. ${esc(c.short)} Trong lúc chờ, bạn có thể học khóa VSTEP với cùng cách học từng trang.</p>
+        <span class="tag t-gray">${icon.lock(13)} Sắp ra mắt</span><h2>Khóa ${c.name} đang được cập nhật</h2><p>${esc(c.full)}. ${esc(c.short)} Trong lúc chờ, bạn có thể học khóa VSTEP với cùng cách học từng trang.</p>
         <div class="soon-list">${c.plan.map((x) => `<div><b>${esc(x[0])}</b><span class="muted">${esc(x[1])}</span></div>`).join('')}</div>
         <div class="chips" style="margin-top:8px"><a class="btn b-r" href="#/course/vstep">Học VSTEP ngay</a><a class="btn b-o" href="#/">Về trang chủ</a></div></div>`
     };

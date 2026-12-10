@@ -205,7 +205,7 @@
     }
   ];
 
-  /* Các buổi tiếp theo trong lộ trình (đang soạn) */
+  /* Các buổi tiếp theo trong lộ trình (đang cập nhật) */
   A.VSTEP_UPCOMING = [
     { no: 3, title: 'Work & study', focus: 'Thì quá khứ đơn · Listening Part 2' },
     { no: 4, title: 'Health & lifestyle', focus: 'Should / must · Speaking Part 2' },
