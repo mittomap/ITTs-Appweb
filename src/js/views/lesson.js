@@ -58,45 +58,67 @@
     const PASS = 0.9;
     const scoreOf = (pi) => { const ps = PS(pi), T = S.parts[pi].pages.length; return Object.values(ps.res).filter(Boolean).length / T; };
     const unlocked = (pi) => pi === 0 || scoreOf(pi - 1) >= PASS;
+    /* Sidebar dạng cây: các buổi › từng phần › thanh tiến trình chia theo trang */
+    const openSes = new Set([sid]);
+    let navOpen = false;
+    const lessonOf = (s) => (s.id === sid ? L : store.get().lessons[s.id] || {});
+    const resOf = (s, pi) => (((lessonOf(s).parts || {})[pi]) || { res: {} }).res;
+    const scoreS = (s, pi) => Object.values(resOf(s, pi)).filter(Boolean).length / s.parts[pi].pages.length;
+    const partOpen = (s, si, pi) => A.sessionUnlocked(si) && (pi === 0 || scoreS(s, pi - 1) >= PASS);
+    function segs(s, pi, open) {
+      const res = resOf(s, pi), cur = s.id === sid && pi === L.part ? PS(pi).qi : -1;
+      return `<span class="segs" aria-hidden="true">${s.parts[pi].pages.map((_, gi) => `<i class="${!open ? '' : gi === cur ? 'cur' : res[gi] === true ? 'ok' : res[gi] === false ? 'no' : ''}"></i>`).join('')}</span>`;
+    }
+    function partRow(s, si, pi) {
+      const p = s.parts[pi], open = partOpen(s, si, pi), res = resOf(s, pi), n = p.pages.length;
+      const d = Object.keys(res).length, pct = Math.round(scoreS(s, pi) * 100), passed = pct >= 90;
+      const cur = s.id === sid && pi === L.part;
+      const state = !open ? 'locked' : passed ? 'passed' : d ? 'doing' : 'new';
+      const dot = !open ? icon.lock(14) : passed ? icon.check(16) : pi + 1;
+      const meta = !open ? `${icon.lock(12)} Cần đạt 90% phần ${pi}` : passed ? `Đã đạt ${pct}%` : d ? `${d}/${n} trang · ${pct}% đúng` : `${n} trang · ${p.mins} phút`;
+      const attr = s.id === sid ? `data-part="${pi}"` : `data-goto="${s.id}:${pi}"`;
+      return `<button class="l-item st-${state}" ${attr} aria-current="${cur ? 'page' : 'false'}" ${open ? '' : 'aria-disabled="true"'} aria-label="Buổi ${s.no}, phần ${pi + 1}: ${esc(p.name)}. ${open ? (d + ' trên ' + n + ' trang đã làm') : 'Đang khóa'}">
+        <span class="dot">${dot}</span>
+        <span class="l-tx"><span class="t"><b>${esc(p.name)}</b> · ${esc(p.title)}</span>${segs(s, pi, open)}<span class="m">${meta}</span></span></button>`;
+    }
     function nav() {
-      const ring = (pct, cls, inner) => `<span class="pring ${cls}" style="--p:${pct}"><span>${inner}</span></span>`;
-      const items = S.parts.map((p, i) => {
-        const ps = PS(i), n = p.pages.length, d = Object.keys(ps.res).length, pct = Math.round(scoreOf(i) * 100);
-        const open = unlocked(i), cur = i === L.part, passed = pct >= 90;
-        const state = !open ? 'locked' : passed ? 'passed' : d ? 'doing' : 'new';
-        const badge = { locked: `${icon.lock(13)} Cần đạt 90% phần ${i}`, passed: `${icon.check(13)} Đã đạt ${pct}%`, doing: `Đang học · ${pct}%`, new: 'Chưa bắt đầu' }[state];
-        const inner = !open ? icon.lock(16) : passed ? icon.check(18) : pct + '%';
-        return `<button class="l-item st-${state}" data-part="${i}" aria-current="${cur ? 'page' : 'false'}" ${open ? '' : 'aria-disabled="true"'} aria-label="Phần ${i + 1}: ${esc(p.name)} ${esc(p.title)}. ${open ? (passed ? 'Đã đạt ' + pct + '%' : pct + '% đúng') : 'Đang khóa'}">
-          ${ring(open ? pct : 0, state, inner)}
-          <span class="l-tx"><span class="k">Phần ${i + 1} · ${esc(p.name)}</span><span class="t">${esc(p.title)}</span>
-          <span class="m"><span>${icon.clock(13)} ${p.mins} phút</span><span>${n} trang</span>${open && d ? `<span>${d}/${n} đã làm</span>` : ''}</span>
-          <span class="badge">${badge}</span></span></button>`;
+      const sesHtml = A.VSTEP_SESSIONS.map((s, si) => {
+        const open = A.sessionUnlocked(si), st = A.sessionStats(s), pct = Math.round(st.pct * 100), exp = openSes.has(s.id) && open;
+        const state = !open ? 'locked' : pct >= 90 ? 'passed' : st.started ? 'doing' : 'new';
+        const total = s.parts.reduce((x, p) => x + p.pages.length, 0);
+        const selfOpen = s.id === sid ? unlocked(NP) : false;
+        return `<div class="ses${exp ? ' open' : ''}${s.id === sid ? ' here' : ''}">
+          <button class="ses-h st-${state}" data-ses="${s.id}" aria-expanded="${exp}" ${open ? '' : 'aria-disabled="true"'}>
+            <span class="pring ${state}" style="--p:${open ? pct : 0}"><span>${!open ? icon.lock(14) : state === 'passed' ? icon.check(16) : pct + '%'}</span></span>
+            <span class="l-tx"><span class="k">Buổi ${s.no}${s.id === sid ? ' · Đang học' : ''}</span><span class="t">${esc(s.title)}</span><span class="m">${s.parts.length} phần · ${total} trang · ${s.mins} phút</span></span>
+            <span class="chev">${open ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' : ''}</span></button>
+          ${exp ? `<div class="parts">${s.parts.map((_, pi) => partRow(s, si, pi)).join('')}
+            ${s.id === sid ? `<button class="l-item st-${L.done ? 'passed' : selfOpen ? 'new' : 'locked'}" data-part="${NP}" aria-current="${L.part === NP ? 'page' : 'false'}" ${selfOpen ? '' : 'aria-disabled="true"'}><span class="dot">${!selfOpen ? icon.lock(14) : L.done ? icon.check(16) : '✎'}</span><span class="l-tx"><span class="t"><b>Tự đánh giá</b> · cuối buổi</span><span class="m">${!selfOpen ? icon.lock(12) + ' Cần đạt 90% phần ' + NP : L.done ? 'Đã hoàn thành' : 'Sẵn sàng'}</span></span></button>` : ''}</div>` : ''}
+        </div>`;
       }).join('');
-      const selfOpen = unlocked(NP), selfCur = L.part === NP;
-      const passedN = S.parts.filter((_, i) => scoreOf(i) >= PASS).length, all = pctAll();
-      return `<nav class="l-nav" aria-label="Các phần của buổi học">
-        <div class="h"><b>Nội dung buổi học</b><small>${NP} phần • ${flat.length} trang • ${S.mins} phút</small>
-          <div class="bar" style="margin-top:12px"><i style="width:${all}%"></i></div>
-          <small style="display:flex;justify-content:space-between;margin-top:6px"><span>Đã qua ${passedN}/${NP} phần</span><span>${all}% đã làm</span></small></div>
-        <div class="l-list">${items}
-        <button class="l-item st-${L.done ? 'passed' : selfOpen ? 'new' : 'locked'}" data-part="${NP}" aria-current="${selfCur ? 'page' : 'false'}" ${selfOpen ? '' : 'aria-disabled="true"'}>
-          ${ring(L.done ? 100 : 0, L.done ? 'passed' : selfOpen ? 'new' : 'locked', !selfOpen ? icon.lock(16) : L.done ? icon.check(18) : '✎')}
-          <span class="l-tx"><span class="k">Cuối buổi</span><span class="t">Tự đánh giá</span><span class="badge">${!selfOpen ? icon.lock(13) + ' Cần đạt 90% phần ' + NP : L.done ? icon.check(13) + ' Đã hoàn thành' : 'Sẵn sàng'}</span></span></button></div>
-        <p class="l-rule">${icon.lock(13)} Phần sau mở khi phần trước đạt từ 90% số trang đúng.</p>
+      const up = A.VSTEP_UPCOMING.map((u) => `<div class="ses"><div class="ses-h st-locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(14)}</span></span><span class="l-tx"><span class="k">Buổi ${u.no} · Đang soạn</span><span class="t">${esc(u.title)}</span><span class="m">${esc(u.focus)}</span></span></div></div>`).join('');
+      const curName = L.part === NP ? 'Tự đánh giá' : `Phần ${L.part + 1}: ${part().name}`;
+      return `<nav class="l-nav${navOpen ? ' show' : ''}" aria-label="Nội dung khóa học">
+        <button class="l-toggle" data-act="navtoggle" aria-expanded="${navOpen}"><span><span class="k">Buổi ${S.no} › ${esc(curName)}</span><b>Nội dung khóa học</b></span><span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="l-panel">
+          <div class="h"><b>Khóa VSTEP</b><small>${A.VSTEP_SESSIONS.length + A.VSTEP_UPCOMING.length} buổi · ${A.VSTEP_SESSIONS.length} buổi đang mở</small>
+            <div class="legend" style="margin-top:10px"><span><i style="background:var(--red)"></i>Đang làm</span><span><i style="background:var(--grn)"></i>Đúng</span><span><i style="background:#F4A6AC"></i>Sai</span><span><i style="background:var(--soft);border:1px solid var(--line2)"></i>Chưa làm</span></div></div>
+          ${sesHtml}${up}
+          <p class="l-rule">${icon.lock(13)} Phần và buổi sau mở khi phần/buổi trước đúng từ 90%.</p>
+        </div>
       </nav>`;
     }
     function squares() {
-      const cur = L.part < NP ? part() : null;
-      return `<section class="card pad stack" aria-label="Tiến trình các trang">
-        <div class="row"><div style="font-size:15px;font-weight:600">Tiến trình <span class="muted" style="font-weight:500">• ${cur ? esc(cur.name) : 'Tự đánh giá'}</span></div>
+      if (L.part === NP) return '';
+      const p = part(), ps = PS(L.part);
+      return `<section class="card pad stack" aria-label="Tiến trình phần đang học">
+        <div class="row"><div style="font-size:15px;font-weight:600">Tiến trình <span class="muted" style="font-weight:500">• Phần ${L.part + 1}: ${esc(p.name)} · ${p.pages.length} trang</span></div>
         <div class="legend"><span><i style="background:var(--red)"></i>Đang làm</span><span><i style="background:var(--grn)"></i>Đúng / đã làm</span><span><i style="background:var(--badT);border:1.5px solid var(--bad)"></i>Sai</span><span><i style="background:var(--card);border:1.5px solid var(--line2)"></i>Chưa làm</span></div></div>
-        <div class="squares">${flat.map((f, i) => {
-          const r = PS(f.pi).res[f.gi];
-          const on = f.pi === L.part && f.gi === PS(L.part).qi;
+        <div class="squares">${p.pages.map((_, gi) => {
+          const r = ps.res[gi], on = gi === ps.qi;
           const cls = on ? 'cur' : r === true ? 'ok' : r === false ? 'no' : '';
           const st = r === true ? 'đã làm đúng' : r === false ? 'sai' : 'chưa làm';
-          const lk = !unlocked(f.pi);
-          return `<button class="sq ${cls}${lk ? ' lk' : ''}" data-jump="${f.pi}:${f.gi}" aria-label="Trang ${i + 1}, phần ${esc(S.parts[f.pi].name)}, ${lk ? 'đang khóa' : st}" aria-current="${on ? 'step' : 'false'}" ${lk ? 'aria-disabled="true"' : ''}>${i + 1}</button>`;
+          return `<button class="sq ${cls}" data-jump="${L.part}:${gi}" aria-label="Trang ${gi + 1}, ${st}" aria-current="${on ? 'step' : 'false'}">${gi + 1}</button>`;
         }).join('')}</div>
       </section>`;
     }
@@ -363,8 +385,11 @@
       unmount() { stopAll(); },
       onClick(b) {
         const d = b.dataset;
+        if (d.act === 'navtoggle') { navOpen = !navOpen; return draw(); }
+        if (d.ses) { const si = A.VSTEP_SESSIONS.findIndex((x) => x.id === d.ses); if (!A.sessionUnlocked(si)) return A.toast(`Buổi này đang khóa. Hãy đạt từ 90% ở Buổi ${si} trước nhé.`); if (openSes.has(d.ses)) openSes.delete(d.ses); else openSes.add(d.ses); return draw(); }
+        if (d.goto) { const [gs, gp] = d.goto.split(':'); const os = A.findSession(gs), si = A.VSTEP_SESSIONS.indexOf(os); if (!partOpen(os, si, +gp)) return A.toast('Phần này đang khóa.'); store.lesson(gs).part = +gp; store.save(); location.hash = '#/learn/' + gs; return; }
         const lockedMsg = (pi) => A.toast(`Phần này đang khóa. Hãy đạt từ 90% ở phần ${pi} trước nhé.`);
-        if (d.part != null) { if (!unlocked(+d.part)) return lockedMsg(+d.part); goPart(+d.part); return draw(); }
+        if (d.part != null) { if (!unlocked(+d.part)) return lockedMsg(+d.part); goPart(+d.part); navOpen = false; return draw(); }
         if (d.jump) { const [pi, gi] = d.jump.split(':').map(Number); if (!unlocked(pi)) return lockedMsg(pi); goPart(pi); go(gi); return draw(); }
         if (d.self) { const [i, v] = d.self.split(':').map(Number); L.self[i] = L.self[i] === v ? null : v; store.save(); return draw(); }
         if (L.part === NP) {

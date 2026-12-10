@@ -48,7 +48,7 @@
 
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || b.disabled || !cur || !cur.onClick) return;
-    if (b.getAttribute('aria-disabled') === 'true' && !b.dataset.part && !b.dataset.jump && !b.dataset.locked) return;
+    if (b.getAttribute('aria-disabled') === 'true' && !b.dataset.part && !b.dataset.jump && !b.dataset.locked && !b.dataset.ses && !b.dataset.goto) return;
     const r = cur.onClick(b, e); if (r === true) rerender();
   });
   document.addEventListener('input', (e) => { if (cur && cur.onInput) cur.onInput(e); });
