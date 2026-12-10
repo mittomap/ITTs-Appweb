@@ -765,7 +765,8 @@ button.ses-h:hover{background:var(--soft2)}
 .cp-hint svg{flex:none;margin-top:2px}
 .cp-ans{flex-basis:100%;white-space:pre-wrap;font-size:16px;line-height:1.6;color:var(--ink)}
 .cp-model .c-hint{color:#9A6700}
-.filters button small{font-size:11px;opacity:.7;margin-left:2px}
+.filters button small{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--soft);font-size:11.5px;font-weight:700;color:var(--mute);margin-left:2px}
+.filters button[aria-pressed="true"] small{background:rgba(255,255,255,.7);color:inherit}
 .course-card.other h3{white-space:normal;font-size:18px}
 .course-card .price{flex-wrap:wrap;row-gap:10px}
 .course-card .price b{font-size:18px;white-space:nowrap}
@@ -1333,7 +1334,7 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .pv button{width:28px;height:28px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-weight:700}
 .pv.on .pv-add{background:#16A34A;color:#fff}
 .pr-modes{margin-top:8px;font-size:14px;opacity:.9}
-.pr-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
+.pr-top{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2.4fr);gap:16px}
 @media (max-width:900px){.pr-top{grid-template-columns:1fr}}
 .daily{display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:linear-gradient(135deg,#FFF4EA,var(--card) 60%)}
 .daily.done{background:linear-gradient(135deg,#E9F7EF,var(--card) 60%)}
@@ -1343,7 +1344,7 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .weak .row b{font-size:15px}
 .wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;margin-top:10px}
 @media (max-width:560px){.wk{grid-template-columns:1fr}}
-.wk-row{display:grid;grid-template-columns:118px 1fr 40px;align-items:center;gap:8px;padding:5px 6px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:13.5px}
+.wk-row{display:grid;grid-template-columns:minmax(150px,max-content) 1fr 40px;align-items:center;gap:8px;padding:5px 6px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:13.5px}
 .wk-row:hover{background:var(--soft)}
 .wk-row small{display:block;font-size:11px;color:var(--mute)}
 .wk-row b{text-align:right;font-size:13px}
@@ -1504,3 +1505,28 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .pg-ctabs button[aria-selected="true"]{background:var(--redT);border-color:color-mix(in srgb,var(--red) 35%,transparent);color:var(--redI)}
 .kpi-btn{font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
 .kpi-btn:hover{border-color:var(--line2)}
+
+/* Gia hạn theo khóa */
+.sh-for{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;font-size:13.5px;color:var(--ink2)}
+.sh-for .sh-seg{flex:1}
+.sh-for .sh-seg button{display:flex;flex-direction:column;align-items:center;line-height:1.15;height:auto;padding:6px 10px}
+.sh-for .sh-seg small{font-size:11px;font-weight:600;opacity:.8}
+.acc-end{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.acc-renew{height:30px;padding:0 12px;font-size:12.5px}
+.sh-for .sh-seg{display:flex}
+.sh-for .sh-seg button{flex:1;white-space:nowrap}
+@media (max-width:520px){.sh-for{flex-direction:column;align-items:stretch;gap:6px}}
+.sh-cart>b{flex:none;white-space:nowrap}
+.sh-cart>div{min-width:0}
+
+.tc-acts{align-items:center;flex-wrap:wrap}
+.tc-acts .btn{flex:none}
+.tc-timer{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;user-select:none}
+.tc-timer input{width:16px;height:16px;accent-color:var(--red);margin:0}
+.daily{padding:16px}
+.daily h3{font-size:15.5px}
+.daily .cam,.daily svg{flex:none}
+.wk-row span{white-space:nowrap}
+@media (max-width:1100px) and (min-width:901px){.pr-top{grid-template-columns:1fr}}
+.test-card .tc-acts{margin-top:auto}
+.test-card .tc-acts .btn{margin-top:0}
