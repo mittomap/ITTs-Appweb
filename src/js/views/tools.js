@@ -96,9 +96,10 @@
 
   A.views.write = (h0, id0) => {
     const go = (h) => { if (location.hash !== h) location.hash = h; };
-    const isLk = (x) => x && A.modLocked('type', A.copyTexts().filter((y) => y.lv === x.lv).findIndex((y) => y.id === x.id));
+    const MID = h0 === 'dict' ? 'dict' : 'type';
+    const isLk = (x) => x && A.modLocked(MID, A.copyTexts().filter((y) => y.lv === x.lv).findIndex((y) => y.id === x.id));
     let how = h0 === 'dict' ? 'dict' : 'copy', cur = id0 ? A.copyTexts().find((x) => x.id === id0) || null : null;
-    if (isLk(cur)) { setTimeout(() => A.showModule('type'), 50); cur = null; }
+    if (isLk(cur)) { setTimeout(() => A.showModule(MID), 50); cur = null; }
     let
       lv = cur ? cur.lv : (sessionStorage.getItem('itts-write-lv') || 'short'), reveal = 0, hints = 0, shown = false, t0 = 0, secs = 0, timer = null, done = null;
     const best = () => (store.get().copyBest = store.get().copyBest || {});
@@ -157,18 +158,18 @@
         <div class="cp-acts"><button class="btn b-o" data-again>Làm lại</button><button class="btn b-r" data-nextt>Bài tiếp ${icon.next(16)}</button></div></div>`;
     }
     function itemsHtml() {
-      return `${A.modOwned('type') ? '' : `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES.type.trial} bài đầu</b> mỗi mức miễn phí. Mở khóa toàn bộ với giá ${A.money(A.MODULES.type.price)}.</span><button class="btn btn-sm b-o combo-btn" data-buymod="type">${icon.cart(16)} Mua module</button></div>`}<div class="grid g-other">${A.copyTexts().filter((x) => x.lv === lv).map((x, i) => {
+      return `${A.modOwned(MID) ? '' : `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES[MID].trial} bài đầu</b> mỗi mức miễn phí. Mở khóa toàn bộ với giá ${A.money(A.MODULES[MID].price)}.</span><button class="btn btn-sm b-o combo-btn" data-buymod="${MID}">${icon.cart(16)} Mua module</button></div>`}<div class="grid g-other">${A.copyTexts().filter((x) => x.lv === lv).map((x, i) => {
         const b = best()[how + ':' + x.id], n = (hist()[how + ':' + x.id] || []).length;
-        if (A.modLocked('type', i)) return `<button class="card cp-item locked" data-buymod="type"><span class="row"><b>${esc(x.title)}</b>${A.lockTag()}</span><small class="muted">${esc(x.sub)}</small><p>${esc(x.text.slice(0, 60))}…</p></button>`;
+        if (A.modLocked(MID, i)) return `<button class="card cp-item locked" data-buymod="${MID}"><span class="row"><b>${esc(x.title)}</b>${A.lockTag()}</span><small class="muted">${esc(x.sub)}</small><p>${esc(x.text.slice(0, 60))}…</p></button>`;
         return `<button class="card cp-item" data-pick="${x.id}"><span class="row"><b>${esc(x.title)}</b>${b ? `<span class="tag t-grn">${icon.check(12)} ${b.acc}% · ${mmss(b.secs)}${n > 1 ? ` · ${n} lần` : ''}</span>` : `<span class="tag t-gray">${A.words(x.text)} từ</span>`}</span><small class="muted">${esc(x.sub)}</small><p>${esc(x.text.slice(0, 110))}${x.text.length > 110 ? '…' : ''}</p></button>`;
       }).join('')}</div>`;
     }
     return {
-      title: 'Luyện gõ nhanh',
+      title: MID === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh',
       unmount() { stop(); },
       html() {
-        if (!cur) return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Module · Luyện gõ nhanh</div><h2 style="font-size:24px">Chép lại câu mẫu thật chuẩn</h2><p class="muted" style="font-size:14px">Gõ đúng tới đâu, chữ tô <b style="color:var(--grnI)">xanh</b> tới đó. Chép sai sẽ tô <b class="tx-amb">vàng</b>. Đồng hồ chạy khi bạn bắt đầu gõ.</p></div></section>
-          <div class="row" style="gap:12px;align-items:center"><div class="seg">${[['copy', 'Chép theo mẫu'], ['dict', 'Nghe chép chính tả']].map((m) => `<button data-how="${m[0]}" aria-pressed="${how === m[0]}">${m[1]}</button>`).join('')}</div><span class="muted" style="font-size:13px">${how === 'dict' ? 'Đoạn mẫu bị ẩn. Bấm Nghe, gõ lại những gì bạn nghe được.' : 'Nhìn đoạn mẫu và chép lại.'}</span></div>
+        if (!cur) return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Module · ${MID === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh'}</div><h2 style="font-size:24px">${MID === 'dict' ? 'Nghe và gõ lại thật chuẩn' : 'Chép lại câu mẫu thật nhanh, thật chuẩn'}</h2><p class="muted" style="font-size:14px">Gõ đúng tới đâu, chữ tô <b style="color:var(--grnI)">xanh</b> tới đó. Chép sai sẽ tô <b class="tx-amb">vàng</b>. Đồng hồ chạy khi bạn bắt đầu gõ.</p></div></section>
+          <div class="row" style="gap:12px;align-items:center"><a class="btn btn-sm b-o" href="#/more">${icon.back()} Module khác</a><span class="muted" style="font-size:13px">${how === 'dict' ? 'Đoạn mẫu bị ẩn. Bấm Nghe, gõ lại những gì bạn nghe được.' : 'Nhìn đoạn mẫu và chép lại.'}</span></div>
           ${statsHtml()}
           <div class="filters">${LV.map((l) => `<button data-lv="${l[0]}" aria-pressed="${lv === l[0]}">${l[1]}</button>`).join('')}</div>${itemsHtml()}`;
         const p = paint('');
@@ -205,7 +206,7 @@
         if (d.pick) { go('#/write/' + how + '/' + d.pick); return; }
         if (b.hasAttribute('data-backlist')) { stop(); A.tts.stop(); sessionStorage.setItem('itts-write-lv', cur.lv); go('#/write/' + how); return; }
         if (b.hasAttribute('data-again')) { A.tts.stop(); secs = 0; t0 = 0; done = null; reveal = 0; hints = 0; shown = false; lastTyped = 0; stop(); return true; }
-        if (b.hasAttribute('data-nextt')) { const L = A.copyTexts().filter((x) => x.lv === cur.lv), k = L.findIndex((x) => x.id === cur.id); if (isLk(L[(k + 1) % L.length])) { A.showModule('type'); return; } stop(); go('#/write/' + how + '/' + L[(k + 1) % L.length].id); return; }
+        if (b.hasAttribute('data-nextt')) { const L = A.copyTexts().filter((x) => x.lv === cur.lv), k = L.findIndex((x) => x.id === cur.id); if (isLk(L[(k + 1) % L.length])) { A.showModule(MID); return; } stop(); go('#/write/' + how + '/' + L[(k + 1) % L.length].id); return; }
       },
       onInput(e) {
         if (e.target.id !== 'cp-in' || !cur || done) return;
