@@ -26,7 +26,7 @@
       const nb = Object.keys(NB()).length;
       return `${A.vcrumb([MC, ['Bộ sưu tập từ vựng', '#/vocab'], ['Topic']])}
         <div class="row vt-head"><h2>Danh sách Topic</h2><a class="btn b-o btn-sm" href="#/vocab/mine">${icon.cards(16)} Sổ tay của tôi${nb ? ` (${nb})` : ''}</a></div>
-        ${A.modOwned('vocab') ? '' : `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES.vocab.trial} topic đầu</b> miễn phí. Mở khóa cả ${A.VTOPICS.length} topic với giá ${A.money(A.MODULES.vocab.price)}. Sổ tay của tôi luôn dùng miễn phí.</span><button class="btn btn-sm b-o combo-btn" data-buymod="vocab">${icon.cart(16)} Mua module</button></div>`}
+        ${A.modBanner('vocab', `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES.vocab.trial} topic đầu</b> miễn phí. Mở khóa cả ${A.VTOPICS.length} topic với giá ${A.money(A.MODULES.vocab.price)}. Sổ tay của tôi luôn dùng miễn phí.</span><button class="btn btn-sm b-o combo-btn" data-buymod="vocab">${icon.cart(16)} Mua module</button></div>`)}
         <div class="vt-grid">${A.VTOPICS.map((t) => { const n = done(t), N = t.words.length, L = lk(t); return `<a class="vt-card${L ? ' locked' : ''}" href="#/vocab/t/${t.id}"${L ? ' data-buymod="vocab"' : ''}>
           <div class="vt-img">${cover(t)}<span class="vt-lvl">${t.level}</span>${L ? `<span class="vt-lock">${icon.lock(14)} Mua để mở</span>` : ''}</div>
           <div class="vt-body"><h3>${esc(t.name)}</h3><small>${esc(t.vi)}</small>

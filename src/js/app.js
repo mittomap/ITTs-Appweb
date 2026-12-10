@@ -4,9 +4,9 @@
   const NAV = [
     ['#/', 'Trang chủ', 'home', /^#\/?$/],
     ['#/courses', 'Khóa học', 'book', /^#\/(course|learn)/],
-    ['#/practice', 'Luyện tập', 'test', /^#\/(practice|exam)/],
+    ['#/practice', 'Luyện tập', 'test', /^#\/(practice|exam|drill)/],
     ['#/mock', 'Thi thử', 'timer', /^#\/mock/],
-    ['#/more', 'Module khác', 'grid', /^#\/(more|write|pic|vocab)/, 'Module'],
+    ['#/more', 'Module khác', 'grid', /^#\/(more|write|pic|vocab|shadow|phrases)/, 'Module'],
     ['#/progress', 'Tiến độ', 'chart', /^#\/progress/],
     ['#/profile', 'Hồ sơ', 'user', /^#\/profile/]
   ];
@@ -19,6 +19,12 @@
     [/^#\/mock$/, () => A.views.mocks()],
     [/^#\/mock\/([\w-]+)$/, (m) => A.views.mock(m[1])],
     [/^#\/exam\/([\w-]+)$/, (m) => A.views.exam(m[1])],
+    [/^#\/exam\/([\w-]+)\/luyen$/, (m) => A.views.exam(m[1], 'luyen')],
+    [/^#\/drill\/(\w+)$/, (m) => A.views.drill(m[1])],
+    [/^#\/shadow$/, () => A.views.shadow()],
+    [/^#\/shadow\/([\w-]+)$/, (m) => A.views.shadow(m[1])],
+    [/^#\/phrases$/, () => A.views.phrases()],
+    [/^#\/phrases\/([\w-]+)$/, (m) => A.views.phrases(m[1])],
     [/^#\/progress$/, () => A.views.progress()],
     [/^#\/vocab$/, () => A.views.vocab()],
     [/^#\/vocab\/mine$/, () => A.views.vocabMine()],
@@ -39,12 +45,12 @@
   }
   function shell(v, hash) {
     const navLinks = (cls) => NAV.filter((n) => cls === 'nav-a' || !/progress|profile/.test(n[0])).map((n) => `<a class="${cls}" href="${n[0]}" aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span></a>`).join('');
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1796913708" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1796913708" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1796915761" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1796915761" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px">${navLinks('nav-a')}</nav>
         ${sideResume()}</aside>
       <div class="page"><header class="topbar">${brand}${v.crumb ? `<div class="crumb"><a class="ib" href="${v.crumb[0]}" aria-label="Quay lại ${v.crumb[1]}">${icon.back()}</a><nav aria-label="Đường dẫn"><a href="${v.crumb[0]}">${v.crumb[1]}</a><span aria-hidden="true">›</span><h1>${v.title}</h1></nav></div>` : `<h1>${v.title}</h1>`}
-        <div class="stats"><button type="button" class="chip-stat chip-btn" data-streak style="color:var(--org)" title="Xem lịch chuỗi ngày học" aria-haspopup="dialog">${icon.flame()}<span class="vh">Chuỗi ngày học, xem lịch</span>${store.streak()}</button><span class="chip-stat" style="color:#B26A00" title="Tổng XP">${icon.bolt()}<span class="vh">Tổng XP</span>${store.get().xp}</span><a class="chip-stat" href="#/profile" style="text-decoration:none;color:var(--ink)">${icon.user(18)}<span class="vh">Hồ sơ</span></a></div></header>
+        <div class="stats"><button type="button" class="chip-stat chip-btn" data-streak style="color:var(--org)" title="Xem lịch chuỗi ngày học" aria-haspopup="dialog">${icon.flame()}<span class="vh">Chuỗi ngày học, xem lịch</span>${store.streak()}</button><button type="button" class="chip-stat chip-btn chip-xp" data-xp style="color:#B26A00" title="Xem điểm kinh nghiệm" aria-haspopup="dialog">${icon.bolt()}<span class="vh">Tổng XP, xem chi tiết</span>${store.get().xp}</button><a class="chip-stat" href="#/profile" style="text-decoration:none;color:var(--ink)">${icon.user(18)}<span class="vh">Hồ sơ</span></a></div></header>
         <main class="content" id="view">${v.html()}</main></div>
       <nav class="tabbar" aria-label="Điều hướng chính">${navLinks('tab')}</nav></div>`;
   }

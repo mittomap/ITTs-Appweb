@@ -17,6 +17,8 @@
       if (!NB[w[0]]) return; const k = w[0].toLowerCase(); if (seen.has(k)) return; seen.add(k);
       out.push({ w: w[0], m: w[5], ex: w[9], topic: t.name });
     }));
+    const PV = (store.get().pvocab || {});
+    Object.keys(PV).forEach((w) => { const k = w.toLowerCase(); if (seen.has(k)) return; seen.add(k); out.push({ w, m: PV[w][0], ex: '', topic: 'Luyện tập' }); });
     (A.VOCAB_TOPICS || []).forEach((t) => t[1].forEach((it) => {
       const k = it[0].toLowerCase(); if (seen.has(k)) return; seen.add(k);
       out.push({ w: it[0], m: it[1], ex: it[2] || '', topic: t[0] });
@@ -158,7 +160,7 @@
         <div class="cp-acts"><button class="btn b-o" data-again>Làm lại</button><button class="btn b-r" data-nextt>Bài tiếp ${icon.next(16)}</button></div></div>`;
     }
     function itemsHtml() {
-      return `${A.modOwned(MID) ? '' : `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES[MID].trial} bài đầu</b> mỗi mức miễn phí. Mở khóa toàn bộ với giá ${A.money(A.MODULES[MID].price)}.</span><button class="btn btn-sm b-o combo-btn" data-buymod="${MID}">${icon.cart(16)} Mua module</button></div>`}<div class="grid g-other">${A.copyTexts().filter((x) => x.lv === lv).map((x, i) => {
+      return `${A.modBanner(MID, `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES[MID].trial} bài đầu</b> mỗi mức miễn phí. Mở khóa toàn bộ với giá ${A.money(A.MODULES[MID].price)}.</span><button class="btn btn-sm b-o combo-btn" data-buymod="${MID}">${icon.cart(16)} Mua module</button></div>`)}<div class="grid g-other">${A.copyTexts().filter((x) => x.lv === lv).map((x, i) => {
         const b = best()[how + ':' + x.id], n = (hist()[how + ':' + x.id] || []).length;
         if (A.modLocked(MID, i)) return `<button class="card cp-item locked" data-buymod="${MID}"><span class="row"><b>${esc(x.title)}</b>${A.lockTag()}</span><small class="muted">${esc(x.sub)}</small><p>${esc(x.text.slice(0, 60))}…</p></button>`;
         return `<button class="card cp-item" data-pick="${x.id}"><span class="row"><b>${esc(x.title)}</b>${b ? `<span class="tag t-grn">${icon.check(12)} ${b.acc}% · ${mmss(b.secs)}${n > 1 ? ` · ${n} lần` : ''}</span>` : `<span class="tag t-gray">${A.words(x.text)} từ</span>`}</span><small class="muted">${esc(x.sub)}</small><p>${esc(x.text.slice(0, 110))}${x.text.length > 110 ? '…' : ''}</p></button>`;

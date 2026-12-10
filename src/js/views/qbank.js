@@ -1,0 +1,168 @@
+/* Ngân hàng câu Đọc/Nghe: dạng câu hỏi, thống kê điểm yếu, tô sáng chỗ chứa đáp án, luyện nhanh 5 phút và luyện theo dạng */
+(function (A) {
+  const { esc, icon, cam, store } = A;
+
+  A.QTYPES = {
+    main: { name: 'Ý chính', skill: 'reading', tip: 'Đọc câu đầu mỗi đoạn trước. Đáp án đúng bao quát cả bài, không chỉ một đoạn.' },
+    detail: { name: 'Chi tiết', skill: 'reading', tip: 'Gạch từ khóa trong câu hỏi, dò tìm từ đó (hoặc từ đồng nghĩa) trong bài rồi đọc kỹ câu chứa nó.' },
+    vocab: { name: 'Từ trong ngữ cảnh', skill: 'reading', tip: 'Thay từng đáp án vào chỗ từ gốc rồi đọc lại cả câu, câu nào vẫn hợp nghĩa là đúng.' },
+    infer: { name: 'Suy luận', skill: 'reading', tip: 'Đáp án không nằm nguyên văn trong bài. Tìm câu liên quan rồi hỏi: điều gì chắc chắn đúng từ câu này?' },
+    purpose: { name: 'Mục đích & quan điểm', skill: 'reading', tip: 'Để ý từ chỉ thái độ (however, yet, in the writer’s view) và câu cuối đoạn.' },
+    ann: { name: 'Thông báo ngắn', skill: 'listening', tip: 'Đọc trước câu hỏi, đoán loại thông tin cần nghe (số, giờ, địa điểm). Cẩn thận bẫy “instead of”, “no longer”.' },
+    conv: { name: 'Hội thoại', skill: 'listening', tip: 'Nghe đến hết lượt nói thứ hai. Người nói hay đổi ý (but, actually, how about…).' },
+    talk: { name: 'Bài nói dài', skill: 'listening', tip: 'Nghe từ báo hiệu ý chính: the most important, first, finally, my conclusion is…' }
+  };
+  const ST = () => { const s = store.get(); s.qstat = s.qstat || {}; s.qseen = s.qseen || {}; s.daily = s.daily || {}; s.pvocab = s.pvocab || {}; return s; };
+
+  /* Dạng câu: lấy t có sẵn, không có thì đoán từ nội dung câu hỏi */
+  A.qtype = (T, q) => {
+    if (q.t) return q.t;
+    if (T.skill === 'listening') return /^(Man|Woman):/.test(q.audio) ? 'conv' : /Part 3/.test(T.desc) ? 'talk' : 'ann';
+    const p = q.p.toLowerCase();
+    if (/mainly about|main idea|best title/.test(p)) return 'main';
+    if (/closest in meaning|refers to/.test(p)) return 'vocab';
+    if (/infer|imply|suggest/.test(p)) return 'infer';
+    if (/purpose|opinion|view|attitude|worry|recommend/.test(p)) return 'purpose';
+    return 'detail';
+  };
+  const quote = (s) => { const m = /“([^”]{4,})”/.exec(s || ''); return m ? m[1].replace(/[.,]$/, '').split(/\s*(?:…|\.\.\.)\s*/)[0].trim() : null; };
+  /* Chỗ chứa đáp án: { para, text } cho bài đọc, { text } cho bài nghe */
+  A.qEvidence = (T, q) => {
+    if (T.skill === 'listening') { const s = q.ev || quote(q.ex); return s && q.audio.toLowerCase().includes(s.toLowerCase()) ? { text: s } : null; }
+    if (!T.passage) return null;
+    let s = q.ev || quote(q.ex);
+    if (!s || A.qtype(T, q) === 'vocab') { const w = /“([^”]+)”/.exec(q.p); if (w) s = w[1]; }
+    if (!s) return null;
+    const para = T.passage.text.findIndex((x) => x.toLowerCase().includes(s.toLowerCase()));
+    return para < 0 ? null : { para, text: s };
+  };
+  /* Tô sáng một đoạn chữ (đã escape) */
+  A.markIn = (raw, marks) => {
+    let html = esc(raw);
+    marks.forEach((m) => {
+      const e = esc(m.text), i = html.toLowerCase().indexOf(e.toLowerCase());
+      if (i < 0) return;
+      html = html.slice(0, i) + `<mark class="ev${m.on ? ' on' : ''}" data-evn="${m.n}">${html.slice(i, i + e.length)}</mark>${m.n != null ? `<sup class="ev-n">${m.n + 1}</sup>` : ''}` + html.slice(i + e.length);
+    });
+    return html;
+  };
+  A.passageHTML = (T, marks) => `<h4>${esc(T.passage.title)}</h4>${T.passage.text.map((p, i) => `<p><b>${i + 1}</b> ${A.markIn(p, marks.filter((m) => m.para === i))}</p>`).join('')}`;
+
+  A.recordQ = (T, i, ok) => {
+    const s = ST(), q = T.qs[i], t = A.qtype(T, q), k = T.id + ':' + i;
+    const r = s.qstat[t] = s.qstat[t] || { r: 0, n: 0 };
+    r.n++; if (ok) r.r++;
+    s.qseen[k] = ok ? 1 : 0; store.save();
+  };
+  A.allQs = () => { const out = []; A.PRACTICE.forEach((T) => (T.qs || []).forEach((q, i) => out.push({ T, q, i, t: A.qtype(T, q), k: T.id + ':' + i }))); return out; };
+  const acc = (t) => { const r = ST().qstat[t]; return r && r.n ? r.r / r.n : null; };
+  A.weakTypes = () => Object.keys(A.QTYPES).map((t) => ({ t, a: acc(t), n: (ST().qstat[t] || {}).n || 0 })).sort((x, y) => (x.a == null ? 0.6 : x.a) - (y.a == null ? 0.6 : y.a) || x.n - y.n);
+
+  /* Lời giải thích kiểu bé đồng hành + mẹo theo dạng câu */
+  A.qExplain = (T, q, pick, evBtn) => {
+    const ok = pick === q.a, t = A.QTYPES[A.qtype(T, q)];
+    return `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="qx-say">${cam(ok ? 'ok' : 'think', 36)}<p><b>${A.bName ? esc(A.bName()) : 'Bé'}:</b> ${ok ? 'Chuẩn rồi! ' : `Đáp án đúng là <b>${'ABCD'[q.a]}</b>. `}${esc(q.ex)}</p></div>
+      <div class="qx-tip"><span class="tag t-gray">${esc(t.name)}</span><span>${icon.bulb(14)} ${esc(t.tip)}</span></div>${evBtn || ''}</div>`;
+  };
+
+  /* Từ vựng trong bài: nghe + lưu vào sổ tay */
+  A.vocabChips = (T) => {
+    const V = T.passage && T.passage.vocab; if (!V) return '';
+    const pv = ST().pvocab;
+    return `<section class="card pad stack"><b>Từ vựng đáng nhớ trong bài</b><div class="pv-list">${V.map((w) => `<span class="pv${pv[w[0]] ? ' on' : ''}"><button class="pv-say" data-pvsay="${esc(w[0])}" aria-label="Nghe ${esc(w[0])}">${icon.ear(14)}</button><b>${esc(w[0])}</b><small>${esc(w[1])}</small><button class="pv-add" data-pvadd="${esc(w[0])}" data-pvm="${esc(w[1])}" data-pvt="${esc(T.title)}" aria-pressed="${!!pv[w[0]]}" aria-label="${pv[w[0]] ? 'Đã lưu' : 'Lưu vào sổ tay'}: ${esc(w[0])}">${pv[w[0]] ? icon.check(14) : '＋'}</button></span>`).join('')}</div><small class="muted">Từ đã lưu nằm trong Sổ tay của tôi.</small></section>`;
+  };
+  document.addEventListener('click', (e) => {
+    const s = e.target.closest && e.target.closest('[data-pvsay]'); if (s) { e.stopPropagation(); A.tts.play(s.dataset.pvsay); return; }
+    const b = e.target.closest && e.target.closest('[data-pvadd]'); if (!b) return;
+    e.stopPropagation(); const P = ST().pvocab, w = b.dataset.pvadd;
+    if (P[w]) delete P[w]; else { P[w] = [b.dataset.pvm, b.dataset.pvt]; A.toast('Đã lưu "' + w + '" vào sổ tay'); }
+    store.save(); const on = !!P[w];
+    b.setAttribute('aria-pressed', on); b.innerHTML = on ? icon.check(14) : '＋'; b.closest('.pv').classList.toggle('on', on);
+  }, true);
+
+  /* Kết quả theo dạng câu của một bài */
+  A.typeBreak = (T, picks) => {
+    const g = {}; T.qs.forEach((q, i) => { const t = A.qtype(T, q); g[t] = g[t] || [0, 0]; g[t][1]++; if (picks[i] === q.a) g[t][0]++; });
+    return `<div class="tb">${Object.keys(g).map((t) => `<span class="${g[t][0] === g[t][1] ? 'ok' : g[t][0] ? '' : 'no'}">${esc(A.QTYPES[t].name)} <b>${g[t][0]}/${g[t][1]}</b></span>`).join('')}</div>`;
+  };
+
+  /* Khối đầu trang Luyện tập: luyện nhanh hôm nay + điểm yếu theo dạng */
+  A.practiceTop = () => {
+    const d = ST().daily[A.today()], W = A.weakTypes(), seen = W.filter((x) => x.n);
+    const bar = (x) => { const p = x.a == null ? 0 : Math.round(x.a * 100), M = A.QTYPES[x.t]; return `<a class="wk-row" href="#/drill/${x.t}"><span>${esc(M.name)}<small>${M.skill === 'reading' ? 'Đọc' : 'Nghe'}</small></span><span class="wk-bar"><i style="width:${p}%" class="${x.a == null ? '' : p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo'}"></i></span><b>${x.a == null ? '–' : p + '%'}</b></a>`; };
+    return `<div class="pr-top">
+      <section class="card pad daily${d ? ' done' : ''}"><div class="row" style="justify-content:flex-start;gap:12px;flex-wrap:nowrap">${cam(d ? 'win' : 'hi', 56)}<div><div class="eyebrow">Luyện nhanh 5 phút</div><h3>${d ? `Hôm nay xong rồi: đúng ${d.r}/${d.n}` : '5 câu chọn theo dạng bạn còn yếu'}</h3><p class="muted">${d ? 'Chuỗi ngày học đã được giữ. Làm thêm lượt nữa nếu muốn.' : 'Làm xong là giữ chuỗi ngày học hôm nay.'}</p></div></div>
+        <a class="btn ${d ? 'b-o' : 'b-r'}" href="#/drill/daily">${d ? 'Làm thêm 5 câu' : 'Bắt đầu'} ${icon.next(16)}</a></section>
+      <section class="card pad weak"><div class="row"><b>Điểm mạnh, yếu theo dạng câu</b><small class="muted">${seen.length ? 'Bấm một dạng để luyện riêng' : 'Làm vài bài để xem thống kê'}</small></div>
+        <div class="wk">${W.slice().sort((a, b) => (A.QTYPES[a.t].skill > A.QTYPES[b.t].skill ? -1 : A.QTYPES[a.t].skill < A.QTYPES[b.t].skill ? 1 : 0)).map(bar).join('')}</div>
+        ${seen.length ? `<p class="wk-hint">${icon.bulb(14)} Nên luyện thêm: <a href="#/drill/${seen[0].t}"><b>${esc(A.QTYPES[seen[0].t].name)}</b></a></p>` : ''}</section></div>`;
+  };
+
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function pickDaily() {
+    const all = A.allQs(), seen = ST().qseen, W = A.weakTypes().map((x) => x.t);
+    const fresh = (x) => seen[x.k] !== 1;
+    const out = [];
+    [W[0], W[1], W[0], W[2], W[1]].forEach((t) => { const c = shuffle(all.filter((x) => x.t === t && fresh(x) && !out.includes(x))); if (c[0]) out.push(c[0]); });
+    shuffle(all.filter((x) => !out.includes(x))).forEach((x) => { if (out.length < 5) out.push(x); });
+    return out;
+  }
+
+  /* Luyện nhanh / luyện theo dạng: từng câu một, chấm ngay */
+  A.views.drill = (kind) => {
+    const daily = kind === 'daily';
+    if (!daily && !A.QTYPES[kind]) return A.views.notFound();
+    const make = () => daily ? pickDaily() : shuffle(A.allQs().filter((x) => x.t === kind)).slice(0, 8);
+    let Q = make();
+    let qi = 0, pick = null, res = [], t0 = Date.now(), tick = null, root, showP = false, playing = false;
+    const draw = () => { if (!root) return; root.innerHTML = qi >= Q.length ? end() : one(); };
+    function one() {
+      const { T, q } = Q[qi], R = T.skill === 'reading', ev = pick != null ? A.qEvidence(T, q) : null, M = A.QTYPES[Q[qi].t];
+      const ctx = R ? `<div class="dr-ctx"><button class="btn btn-sm b-o" data-act="ptoggle" aria-expanded="${showP || pick != null}">${showP || pick != null ? 'Thu gọn bài đọc' : 'Xem bài đọc'}</button>${showP || pick != null ? `<div class="passage" tabindex="0">${A.passageHTML(T, ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : `<p class="muted">${esc(T.passage.title)} · ${T.passage.text.length} đoạn</p>`}</div>`
+        : `<div class="audio"><button class="play${playing ? ' on' : ''}" data-act="play" aria-label="Nghe đoạn">${playing ? icon.stop() : icon.play()}</button><div class="meta"><b>Bấm để nghe</b>${pick == null ? 'Có thể nghe lại khi luyện.' : ''}</div></div>${pick != null ? `<div class="transcript">${A.markIn(q.audio, ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : ''}`;
+      return `<section class="card pad dr">
+        <div class="row"><span class="muted">${daily ? 'Luyện nhanh 5 phút' : 'Luyện dạng ' + esc(M.name)} · ${qi + 1}/${Q.length}</span><span class="tag t-gray">${esc(M.name)}</span>${daily ? `<span class="timer" id="dr-t">${icon.clock(16)} <span>${A.fmt(Math.max(0, 300 - Math.floor((Date.now() - t0) / 1000)))}</span></span>` : ''}</div>
+        <div class="bar" style="height:8px"><i style="width:${Math.round(qi / Q.length * 100)}%"></i></div>
+        ${ctx}
+        <h4>${esc(q.p)}</h4>
+        <div class="opts">${q.opts.map((o, k) => { let cl = ''; if (pick != null && k === q.a) cl = 'good'; else if (pick === k) cl = 'bad'; return `<button class="opt ${cl}" data-pk="${k}" ${pick != null ? 'disabled' : ''}><span class="key">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>
+        ${pick != null ? A.qExplain(T, q, pick) + `<div class="chips"><button class="btn b-r" data-act="next">${qi + 1 < Q.length ? 'Câu tiếp' : 'Xem kết quả'} ${icon.next(16)}</button></div>` : ''}
+        <small class="muted">Từ đề: ${esc(T.title)}</small></section>`;
+    }
+    function end() {
+      const r = res.filter(Boolean).length;
+      return `<section class="card pad pic-end">${cam(r >= Q.length - 1 ? 'win' : r >= Q.length / 2 ? 'ok' : 'sad', 96)}<h2>Đúng ${r}/${Q.length} câu</h2>
+        <p class="bd-tease">${A.buddyName()}: ${A.line(r >= Q.length - 1 ? 'win' : r >= Q.length / 2 ? 'ok' : 'meh', r)}</p>
+        ${daily ? `<p class="muted">${icon.flame(16)} Đã giữ chuỗi ngày học hôm nay. Chuỗi hiện tại: <b>${store.streak()} ngày</b>.</p>` : ''}
+        <div class="tb">${Q.map((x, i) => `<span class="${res[i] ? 'ok' : 'no'}">${i + 1}. ${esc(A.QTYPES[x.t].name)} ${res[i] ? '✓' : '✗'}</span>`).join('')}</div>
+        <div class="chips"><a class="btn b-o" href="#/practice">Về Luyện tập</a><button class="btn b-r" data-act="again">${daily ? 'Thêm 5 câu' : 'Luyện tiếp dạng này'}</button></div></section>`;
+    }
+    return {
+      title: daily ? 'Luyện nhanh 5 phút' : 'Luyện dạng ' + A.QTYPES[kind].name,
+      crumb: ['#/practice', 'Luyện tập'],
+      html: () => `<div id="dr-root" class="stack dr-wrap"></div>`,
+      mount() {
+        root = document.getElementById('dr-root'); draw();
+        if (daily) tick = setInterval(() => { const el = document.querySelector('#dr-t span'); if (el) el.textContent = A.fmt(Math.max(0, 300 - Math.floor((Date.now() - t0) / 1000))); }, 1000);
+      },
+      unmount() { if (tick) clearInterval(tick); A.tts.stop(); },
+      onClick(b) {
+        const d = b.dataset, cur = Q[qi];
+        if (d.pk != null && pick == null) {
+          pick = +d.pk; A.tts.stop(); playing = false; const ok = pick === cur.q.a; res[qi] = ok;
+          A.recordQ(cur.T, cur.i, ok); store.addXP(ok ? 5 : 1); draw();
+          const m = root.querySelector('mark.ev'); if (m) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          return;
+        }
+        if (d.act === 'ptoggle') { showP = !showP; draw(); return; }
+        if (d.act === 'play') { if (playing) { A.tts.stop(); playing = false; } else if (A.tts.play(cur.q.audio, () => { playing = false; draw(); })) playing = true; else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); draw(); return; }
+        if (d.act === 'next') {
+          qi++; pick = null; showP = false;
+          if (qi >= Q.length && daily) { const s = ST(), r = res.filter(Boolean).length, p = s.daily[A.today()]; s.daily[A.today()] = { r: Math.max(r, p ? p.r : 0), n: Q.length }; store.addXP(10); }
+          draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
+        }
+        if (d.act === 'again') { Q = make(); qi = 0; pick = null; res = []; t0 = Date.now(); draw(); window.scrollTo({ top: 0 }); }
+      }
+    };
+  };
+})(window.App);

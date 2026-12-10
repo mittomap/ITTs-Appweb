@@ -51,14 +51,14 @@
       return `
       <section class="hero">
         <div><div class="eyebrow">${greet()}, ${esc(name)}</div><h2>Hôm nay học gì nào?</h2>
-          <p>Mỗi buổi khoảng 45 phút, đi từng trang, mỗi trang một tương tác. Khóa đang học: ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}${days != null && days >= 0 ? `, còn ${days} ngày đến ngày thi` : ''}.</p>
+          <p>Mỗi buổi khoảng 45 phút, đi lần lượt từng hoạt động, mỗi hoạt động một tương tác. Khóa đang học: ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}${days != null && days >= 0 ? `, còn ${days} ngày đến ngày thi` : ''}.</p>
           <div class="acts"><a class="btn b-r" href="#/learn/${ns.id}">${ss.started ? 'Học tiếp' : 'Bắt đầu'} Buổi ${ns.no} →</a><a class="btn b-o" href="#/practice">Luyện tập</a></div></div>
         ${cam('hi', 120)}
       </section>
       ${A.accountCard()}
       <section class="card pad bd-home"><div class="row"><h2 style="font-size:18px">Bạn đồng hành</h2><a class="btn b-link" href="#/profile/buddy">Xem phong cách từng bé ›</a></div>${A.buddyChips()}${A.buddySay('hi', new Date().getDate())}</section>
       <div class="grid g-3">
-        <div class="card pad goal"><div class="ring" style="--p:${gp};width:64px;height:64px"><span style="width:52px;height:52px">${gp}%</span></div><div><div class="eyebrow">Mục tiêu hôm nay</div><b style="font-size:20px">${today}/${goal} XP</b><p class="muted" style="font-size:13px">${gp >= 100 ? 'Xong mục tiêu rồi, quá đỉnh!' : 'Làm thêm vài trang là đạt.'}</p></div></div>
+        <div class="card pad goal"><div class="ring" style="--p:${gp};width:64px;height:64px"><span style="width:52px;height:52px">${gp}%</span></div><div><div class="eyebrow">Mục tiêu hôm nay</div><b style="font-size:20px">${today}/${goal} XP</b><p class="muted" style="font-size:13px">${gp >= 100 ? 'Xong mục tiêu rồi, quá đỉnh!' : 'Làm thêm vài hoạt động là đạt.'}</p></div></div>
         <div class="card pad goal"><span class="ico" style="background:#FFE8DC;color:var(--org);width:64px;height:64px;border-radius:50%">${icon.flame(30)}</span><div><div class="eyebrow">Chuỗi ngày học</div><b style="font-size:20px">${store.streak()} ngày</b><p class="muted" style="font-size:13px">Học mỗi ngày để giữ lửa.</p></div></div>
         <div class="card pad goal"><span class="ico" style="background:#FFF4E0;color:#B26A00;width:64px;height:64px;border-radius:50%">${icon.bolt(30)}</span><div><div class="eyebrow">Tổng điểm kinh nghiệm</div><b style="font-size:20px">${st.xp} XP</b><p class="muted" style="font-size:13px">Đúng liên tiếp 3 câu được thưởng combo.</p></div></div>
       </div>
@@ -176,9 +176,10 @@
     const badge = { locked: `${icon.lock(13)} Cần đạt 90% Buổi ${i}`, passed: `${icon.check(13)} Đã đạt ${pct}%`, doing: `Đang học · ${pct}% đúng`, new: 'Sẵn sàng' }[state];
     const parts = s.parts.map((p) => p.name).join(' · ');
     const inside = `<span class="pring ${state}" style="--p:${open ? pct : 0}"><span>${inner}</span></span>
-      <div class="tx"><span class="k">Buổi ${s.no} · ${s.mins} phút · ${st.total} trang</span><b>${esc(s.title)}</b><small>${s.focus.map((f) => `<span class="fx">${f[0]}</span> ${esc(f[1])}`).join('<br>')}</small><small class="muted">${parts}</small><span class="badge b-${state}">${badge}</span></div>
-      ${open ? `<span class="btn btn-sm ${state === 'new' ? 'b-r' : 'b-o'}">${state === 'new' ? 'Bắt đầu' : state === 'passed' ? 'Ôn lại' : 'Học tiếp'}</span>` : ''}`;
-    return open ? `<a class="sess ${state}" href="#/learn/${s.id}">${inside}</a>` : `<button class="sess locked" data-locked="${i}" aria-disabled="true">${inside}</button>`;
+      <div class="tx"><span class="k">Buổi ${s.no} · ${s.mins} phút · ${st.total} hoạt động</span><b>${esc(s.title)}</b><small>${s.focus.map((f) => `<span class="fx">${f[0]}</span> ${esc(f[1])}`).join('<br>')}</small><small class="muted">${parts}</small><span class="badge b-${state}">${badge}</span></div>
+      `;
+    const side = `<div class="sess-side">${open ? `<a class="btn btn-sm ${state === 'new' ? 'b-r' : 'b-o'}" href="#/learn/${s.id}" tabindex="-1">${state === 'new' ? 'Bắt đầu' : state === 'passed' ? 'Ôn lại' : 'Học tiếp'}</a>` : ''}${A.notesBtns ? `<div class="sess-nb">${A.notesBtns(s, 'sn-btn')}</div>` : ''}</div>`;
+    return `<div class="sess-row">${open ? `<a class="sess ${state}" href="#/learn/${s.id}">${inside}</a>` : `<button class="sess locked" data-locked="${i}" aria-disabled="true">${inside}</button>`}${side}</div>`;
   }
   function soon(c) {
     let all = false;
@@ -197,34 +198,67 @@
     };
   }
 
-  /* ---------- Tiến độ ---------- */
-  A.views.progress = () => ({
-    title: 'Tiến độ học tập',
-    html() {
-      const st = store.get(), sk = A.skillProgress();
-      const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const k = d.toISOString().slice(0, 10); return { k, v: st.activity[k] || 0, l: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][d.getDay()] }; });
-      const max = Math.max(st.profile.dailyGoal, ...days.map((d) => d.v));
-      const doneS = A.VSTEP_SESSIONS.filter((s) => A.sessionStats(s).done).length;
-      const tests = st.tests.filter((t) => t.score10 != null);
-      const avg = tests.length ? tests.reduce((s, t) => s + t.score10, 0) / tests.length : null;
-      return `
-      <div class="kpis">
-        <div class="card kpi"><small>Tổng XP</small><b>${st.xp}</b><small>Hôm nay +${store.todayXP()}</small></div>
-        <div class="card kpi"><small>Chuỗi ngày học</small><b>${store.streak()} ngày</b><small>Đừng để tắt lửa nhé</small></div>
-        <div class="card kpi"><small>Buổi đã hoàn thành</small><b>${doneS}/${A.VSTEP_SESSIONS.length}</b><small>Khóa VSTEP</small></div>
-        <div class="card kpi"><small>Điểm luyện tập TB</small><b>${avg == null ? '—' : avg.toFixed(1)}</b><small>${avg == null ? 'Chưa làm đề nào' : 'Ước tính bậc ' + A.vstepLevel(avg)}</small></div>
-      </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
-        <section class="card pad stack"><h2 style="font-size:18px">Theo kỹ năng</h2><p class="muted" style="font-size:13px">Tỉ lệ trang làm đúng trong các buổi học và đề luyện.</p>
-          <div class="skill-rows">${Object.keys(sk).map((k) => { const m = A.skillMeta[k], v = sk[k][1] ? Math.round(sk[k][0] / sk[k][1] * 100) : 0; return `<div class="skill-row"><span class="nm"><span class="ico" style="width:30px;height:30px;border-radius:8px;background:${m.tint};color:${m.color}">${icon[m.icon](15)}</span>${m.name}</span><div class="bar"><i style="width:${v}%;background:${m.color}"></i></div><span class="v">${v}%</span></div>`; }).join('')}</div></section>
-        <section class="card pad stack"><h2 style="font-size:18px">XP 7 ngày qua</h2>
-          <div class="week" role="img" aria-label="Biểu đồ XP 7 ngày">${days.map((d) => `<div><span>${d.v || ''}</span><i class="${d.v ? '' : 'zero'}" style="height:${Math.max(3, d.v / max * 100)}%"></i><small>${d.l}</small></div>`).join('')}</div></section>
-      </div>
-      <section class="card pad stack"><h2 style="font-size:18px">Lịch sử luyện tập & thi thử</h2>
-        ${st.tests.length ? `<div class="hist">${st.tests.slice(0, 10).map((t) => `<div><span>${esc(t.title)}</span><span class="muted">${new Date(t.date).toLocaleDateString('vi-VN')}</span><b>${t.score10 != null ? t.score10.toFixed(1) + '/10' : t.skill === 'speaking' ? 'Đã nói' : t.words + ' từ'}</b></div>`).join('')}</div>` : `<div class="empty">${cam('sad', 72)}<p class="muted">Chưa có bài luyện tập nào.</p><a class="btn b-r" href="#/practice">Làm đề đầu tiên</a></div>`}
-      </section>`;
-    }
-  });
+  /* ---------- Tiến độ ----------
+     Tầng 1: số liệu chung (chuỗi ngày, XP). Tầng 2: theo khóa đang chọn. Tầng 3: Luyện tập theo kỳ thi (kho chung, không thuộc khóa). */
+  const lessonSkill = (sessions) => {
+    const out = { listening: [0, 0], reading: [0, 0], writing: [0, 0], speaking: [0, 0] };
+    const map = (q) => q.kind === 'speak' ? 'speaking' : q.kind === 'write' ? 'writing' : q.audio || q.kind === 'dialogue' ? 'listening' : 'reading';
+    sessions.forEach((s) => { const L = store.get().lessons[s.id] || {}, parts = L.parts || {}; s.parts.forEach((p, pi) => p.pages.forEach((q, gi) => { const k = map(q); out[k][1]++; if ((parts[pi] || { res: {} }).res[gi]) out[k][0]++; })); });
+    return out;
+  };
+  const courseSessions = (c) => c.id === A.MAIN_COURSE ? A.VSTEP_SESSIONS : [];
+  A.views.progress = () => {
+    const owned = A.COURSES.filter((c) => c.owned);
+    let cid = sessionStorage.getItem('itts-prog-c'); if (!owned.find((c) => c.id === cid)) cid = (owned.find((c) => c.id === A.MAIN_COURSE) || owned[0] || {}).id;
+    return {
+      title: 'Tiến độ học tập',
+      html() {
+        const st = store.get(), c = owned.find((x) => x.id === cid);
+        const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const k = d.toISOString().slice(0, 10); return { k, v: st.activity[k] || 0, l: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][d.getDay()] }; });
+        const max = Math.max(st.profile.dailyGoal, ...days.map((d) => d.v));
+        const skillRows = (sk) => `<div class="skill-rows">${Object.keys(sk).map((k) => { const m = A.skillMeta[k], v = sk[k][1] ? Math.round(sk[k][0] / sk[k][1] * 100) : 0; return `<div class="skill-row"><span class="nm"><span class="ico" style="width:30px;height:30px;border-radius:8px;background:${m.tint};color:${m.color}">${icon[m.icon](15)}</span>${m.name}</span><div class="bar"><i style="width:${v}%;background:${m.color}"></i></div><span class="v">${sk[k][1] ? v + '%' : '–'}</span></div>`; }).join('')}</div>`;
+        /* Tầng 2: theo khóa */
+        let courseHTML = '<p class="muted">Bạn chưa sở hữu khóa nào.</p>';
+        if (c) {
+          const S = courseSessions(c), done = S.filter((s) => A.sessionStats(s).done).length, tot = c.sessions;
+          const pct = Math.round(done / tot * 100), sk = lessonSkill(S);
+          const mocks = st.tests.filter((t) => t.skill === 'mock' && t.score10 != null && c.exam === 'VSTEP');
+          courseHTML = `<div class="pg-ctabs" role="tablist" aria-label="Chọn khóa">${owned.map((x) => `<button role="tab" data-pc="${x.id}" aria-selected="${x.id === cid}">${esc(A.courseName(x))}</button>`).join('')}</div>
+            <div class="kpis">
+              <div class="card kpi"><small>Buổi đã hoàn thành</small><b>${done}/${tot}</b><small>${S.length ? S.length + ' buổi đang mở' : 'Nội dung đang cập nhật'}</small></div>
+              <div class="card kpi"><small>Hoàn thành khóa</small><b>${pct}%</b><div class="bar" style="margin-top:6px"><i style="width:${pct}%"></i></div></div>
+              <div class="card kpi"><small>Thi thử ${c.exam}</small><b>${mocks.length ? mocks[0].score10.toFixed(1) : '—'}</b><small>${mocks.length ? 'Lần gần nhất · ' + mocks.length + ' lần thi' : 'Chưa thi lần nào'}</small></div>
+            </div>
+            <section class="card pad stack"><h3 style="font-size:16px;margin:0">Kỹ năng trong bài học của khóa</h3><p class="muted" style="font-size:13px;margin:0">Tỉ lệ hoạt động làm đúng trong các buổi của ${esc(A.courseName(c))}.</p>${S.length ? skillRows(sk) : '<p class="muted">Khóa này chưa mở buổi nào, số liệu sẽ hiện khi bạn bắt đầu học.</p>'}</section>`;
+        }
+        /* Tầng 3: Luyện tập theo kỳ thi */
+        const pt = st.tests.filter((t) => t.skill !== 'mock');
+        const sc = pt.filter((t) => t.score10 != null), avg = sc.length ? sc.reduce((a, t) => a + t.score10, 0) / sc.length : null;
+        const W = A.weakTypes ? A.weakTypes().filter((x) => x.n) : [];
+        const exams = [...new Set(owned.map((x) => x.exam))];
+        return `
+        <section class="stack"><div class="sec-h"><h2>Thói quen học</h2><span class="muted" style="font-size:13px">Chung cho mọi khóa</span></div>
+          <div class="kpis">
+            <button class="card kpi kpi-btn" data-streak><small>Chuỗi ngày học 🔥</small><b>${store.streak()} ngày</b><small>Bấm để xem lịch</small></button>
+            <button class="card kpi kpi-btn" data-xp><small>XP hôm nay ⚡</small><b>${store.todayXP()}/${st.profile.dailyGoal}</b><small>Tổng ${st.xp} XP · bấm để xem</small></button>
+          </div>
+          <section class="card pad stack"><h3 style="font-size:16px;margin:0">XP 7 ngày qua</h3>
+            <div class="week" role="img" aria-label="Biểu đồ XP 7 ngày">${days.map((d) => `<div><span>${d.v || ''}</span><i class="${d.v ? '' : 'zero'}" style="height:${Math.max(3, d.v / max * 100)}%"></i><small>${d.l}</small></div>`).join('')}</div></section></section>
+        <section class="stack"><div class="sec-h"><h2>Theo khóa học</h2><span class="muted" style="font-size:13px">Chọn khóa bạn sở hữu</span></div>${courseHTML}</section>
+        <section class="stack"><div class="sec-h"><h2>Luyện tập ${exams.join(', ')}</h2><a class="muted" style="font-size:14px" href="#/practice">Mở Luyện tập</a></div>
+          <p class="muted" style="font-size:13px;margin:0">Kho đề luyện chung theo kỳ thi, không tính vào khóa nào.</p>
+          <div class="kpis">
+            <div class="card kpi"><small>Điểm luyện tập TB</small><b>${avg == null ? '—' : avg.toFixed(1)}</b><small>${avg == null ? 'Chưa làm đề nào' : 'Ước tính bậc ' + A.vstepLevel(avg)}</small></div>
+            <div class="card kpi"><small>Đề đã làm</small><b>${pt.length}</b><small>Đọc, Nghe, Viết, Nói</small></div>
+            <div class="card kpi"><small>Dạng câu cần luyện</small><b style="font-size:18px">${W.length ? esc(A.QTYPES[W[0].t].name) : '—'}</b><small>${W.length ? Math.round((W[0].a || 0) * 100) + '% đúng · <a href="#/drill/' + W[0].t + '">luyện ngay</a>' : 'Làm vài đề để xem'}</small></div>
+          </div>
+          <section class="card pad stack"><h3 style="font-size:16px;margin:0">Lịch sử luyện tập & thi thử</h3>
+            ${st.tests.length ? `<div class="hist">${st.tests.slice(0, 10).map((t) => `<div><span>${esc(t.title)}</span><span class="muted">${new Date(t.date).toLocaleDateString('vi-VN')}</span><b>${t.score10 != null ? t.score10.toFixed(1) + '/10' : t.skill === 'speaking' ? 'Đã nói' : t.words + ' từ'}</b></div>`).join('')}</div>` : '<p class="muted">Chưa có bài nào. Vào Luyện tập để làm đề đầu tiên.</p>'}
+          </section></section>`;
+      },
+      onClick(b) { if (b.dataset.pc) { cid = b.dataset.pc; sessionStorage.setItem('itts-prog-c', cid); return true; } }
+    };
+  };
 
   /* ---------- Hồ sơ ---------- */
   A.views.profile = () => ({

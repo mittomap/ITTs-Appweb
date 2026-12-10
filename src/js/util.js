@@ -52,11 +52,11 @@ window.App = window.App || {};
   A.tts = {
     ok: 'speechSynthesis' in window,
     speaking: false,
-    play(text, onEnd) {
+    play(text, onEnd, rate) {
       if (!this.ok) { onEnd && onEnd(); return false; }
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-GB'; u.rate = 0.92;
+      u.lang = 'en-GB'; u.rate = rate || 0.92;
       const v = speechSynthesis.getVoices().find((x) => /^en(-|_)(GB|US)/i.test(x.lang));
       if (v) u.voice = v;
       u.onend = u.onerror = () => { this.speaking = false; onEnd && onEnd(); };

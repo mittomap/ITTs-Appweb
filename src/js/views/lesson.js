@@ -51,7 +51,7 @@
       const p = pctAll();
       return `<header class="l-top">
         <div class="l"><a class="ib" href="#/course/vstep-b1" aria-label="Quay lại khóa VSTEP B1">${icon.back()}</a><h1>Buổi ${S.no} - ${esc(S.title)}</h1></div>
-        <div class="row" style="gap:12px"><div class="ring" style="--p:${p}"><span>${p}%</span></div><span style="font-size:15px;font-weight:500;color:var(--mute)">${answered()}/${flat.length} trang đã làm</span></div>
+        <div class="row" style="gap:12px">${(() => { const h = A.notesHas(S); return h.vocab || h.grammar ? `<button class="btn btn-sm b-o l-notes" data-notes="${S.id}:${h.vocab ? 'vocab' : 'grammar'}" aria-haspopup="dialog">${h.vocab ? icon.cards(16) : icon.book(16)}<span>${h.vocab && h.grammar ? 'Sổ tay' : h.vocab ? 'Sổ từ vựng' : 'Sổ ngữ pháp'}</span></button>` : ''; })()}<div class="ring" style="--p:${p}"><span>${p}%</span></div><span style="font-size:15px;font-weight:500;color:var(--mute)">${answered()}/${flat.length} hoạt động đã làm</span></div>
       </header>`;
     }
     /* Mở khóa: phần sau chỉ mở khi phần trước đạt ≥ 90% số trang đúng */
@@ -75,9 +75,9 @@
       const cur = s.id === sid && pi === L.part;
       const state = !open ? 'locked' : passed ? 'passed' : d ? 'doing' : 'new';
       const dot = !open ? icon.lock(14) : passed ? icon.check(16) : pi + 1;
-      const meta = !open ? `${icon.lock(12)} Cần đạt 90% phần ${pi}` : passed ? `Đã đạt ${pct}%` : d ? `${d}/${n} trang · ${pct}% đúng` : `${n} trang · ${p.mins} phút`;
+      const meta = !open ? `${icon.lock(12)} Cần đạt 90% phần ${pi}` : passed ? `Đã đạt ${pct}%` : d ? `${d}/${n} hoạt động · ${pct}% đúng` : `${n} hoạt động · ${p.mins} phút`;
       const attr = s.id === sid ? `data-part="${pi}"` : `data-goto="${s.id}:${pi}"`;
-      return `<button class="l-item st-${state}" ${attr} aria-current="${cur ? 'page' : 'false'}" ${open ? '' : 'aria-disabled="true"'} aria-label="Buổi ${s.no}, phần ${pi + 1}: ${esc(p.name)}. ${open ? (d + ' trên ' + n + ' trang đã làm') : 'Đang khóa'}">
+      return `<button class="l-item st-${state}" ${attr} aria-current="${cur ? 'page' : 'false'}" ${open ? '' : 'aria-disabled="true"'} aria-label="Buổi ${s.no}, phần ${pi + 1}: ${esc(p.name)}. ${open ? (d + ' trên ' + n + ' hoạt động đã làm') : 'Đang khóa'}">
         <span class="dot">${dot}</span>
         <span class="l-tx"><span class="part-k">Phần ${pi + 1} <em class="ptype pt-${p.key}">${esc(p.name)}</em></span><span class="t"><b>${esc(p.title)}</b></span>${segs(s, pi, open)}<span class="m">${meta}</span></span></button>`;
     }
@@ -90,7 +90,7 @@
         return `<div class="ses${exp ? ' open' : ''}${s.id === sid ? ' here' : ''}">
           <button class="ses-h st-${state}" data-ses="${s.id}" aria-expanded="${exp}" ${open ? '' : 'aria-disabled="true"'}>
             <span class="pring ${state}" style="--p:${open ? pct : 0}"><span>${!open ? icon.lock(14) : state === 'passed' ? icon.check(16) : pct + '%'}</span></span>
-            <span class="l-tx"><span class="k">Buổi ${s.no}${s.id === sid ? ' <em class="now-pill">Đang học</em>' : ''}</span><span class="t">${esc(s.title)}</span><span class="m">${s.parts.length} phần · ${total} trang · ${s.mins} phút</span></span>
+            <span class="l-tx"><span class="k">Buổi ${s.no}${s.id === sid ? ' <em class="now-pill">Đang học</em>' : ''}</span><span class="t">${esc(s.title)}</span><span class="m">${s.parts.length} phần · ${total} hoạt động · ${s.mins} phút</span></span>
             <span class="chev">${open ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' : ''}</span></button>
           ${exp ? `<div class="parts">${s.parts.map((_, pi) => partRow(s, si, pi)).join('')}
             ${s.id === sid ? `<button class="l-item st-${L.done ? 'passed' : selfOpen ? 'new' : 'locked'}" data-part="${NP}" aria-current="${L.part === NP ? 'page' : 'false'}" ${selfOpen ? '' : 'aria-disabled="true"'}><span class="dot">${!selfOpen ? icon.lock(14) : L.done ? icon.check(16) : '✎'}</span><span class="l-tx"><span class="t"><b>Tự đánh giá</b> · cuối buổi</span><span class="m">${!selfOpen ? icon.lock(12) + ' Cần đạt 90% phần ' + NP : L.done ? 'Đã hoàn thành' : 'Sẵn sàng'}</span></span></button>` : ''}</div>` : ''}
@@ -115,7 +115,7 @@
       const stOf = (gi) => gi === ps.qi ? 'cur' : ps.res[gi] === true ? 'ok' : ps.res[gi] === false ? 'no' : '';
       const sq = (gi) => {
         const r = ps.res[gi], st = r === true ? 'đã làm đúng' : r === false ? 'sai' : 'chưa làm';
-        return `<button class="sq ${stOf(gi)}" data-jump="${L.part}:${gi}" aria-label="Trang ${gi + 1}, ${st}" aria-current="${gi === ps.qi ? 'step' : 'false'}">${gi + 1}</button>`;
+        return `<button class="sq ${stOf(gi)}" data-jump="${L.part}:${gi}" aria-label="Hoạt động ${gi + 1}, ${st}" aria-current="${gi === ps.qi ? 'step' : 'false'}">${gi + 1}</button>`;
       };
       /* Nhiều trang: hiện trang đầu, cuối và quanh trang đang làm, phần giữa rút gọn bằng "…" */
       const W = T <= 10 ? null : new Set([0, T - 1, ps.qi - 2, ps.qi - 1, ps.qi, ps.qi + 1, ps.qi + 2].filter((x) => x >= 0 && x < T));
@@ -126,7 +126,7 @@
       }
       const strip = W ? `<div class="sq-strip" aria-hidden="true">${p.pages.map((_, gi) => `<i class="${stOf(gi)}"></i>`).join('')}</div>` : '';
       return `<section class="card prog-card" aria-label="Tiến trình phần đang học">
-        <div class="prog-h"><span class="prog-k"><span class="tag up">Buổi ${S.no} · Phần ${L.part + 1}</span><em class="ptype pt-${p.key}">${esc(p.name)}</em><span class="muted">${T} trang · 5 tim</span></span><b>${esc(p.title)}</b></div>
+        <div class="prog-h"><span class="prog-k"><span class="tag up">Buổi ${S.no} · Phần ${L.part + 1}</span><em class="ptype pt-${p.key}">${esc(p.name)}</em><span class="muted">${T} hoạt động · 5 tim</span></span><b>${esc(p.title)}</b></div>
         <div class="sq-wrap"><div class="squares">${out}</div>${strip}</div>
       </section>`;
     }
@@ -256,9 +256,9 @@
         const last = L.part === NP - 1, pass = r >= PASS, need = Math.ceil(PASS * T), wrongs = wrongOf(ps, T);
         return head + `<div class="card quiz"><div class="end">${cam(pass ? 'win' : 'sad', 96)}<div class="eyebrow" style="color:var(--org)">${TROPHY.replace('width="40" height="40"', 'width="16" height="16"')} Danh hiệu mới</div><h3>${rk[1]}</h3><p class="muted">${rk[2]}</p><div class="bd-say end-say"><p>${A.buddyName()}: ${A.line(pass ? 'win' : 'meh', score)}</p></div>
           <div class="chips"><span style="color:#9A5B00;background:#FFF4E0">+${ps.xp} XP</span><span style="color:#C2410C;background:#FFE8DC">Combo cao nhất: ${ps.best}</span></div>
-          <p>Bạn làm đúng <b>${score}/${T}</b> trang.</p><div class="bar" style="width:min(100%,480px);height:16px"><i style="width:${Math.round(r * 100)}%"></i></div>
+          <p>Bạn làm đúng <b>${score}/${T}</b> hoạt động.</p><div class="bar" style="width:min(100%,480px);height:16px"><i style="width:${Math.round(r * 100)}%"></i></div>
           <div class="chips" style="margin-top:8px"><button class="btn b-o" data-act="prev">‹ Xem lại câu cuối</button>${wrongs.length ? `<button class="btn b-r" data-act="redo">↻ Làm lại ${wrongs.length} câu sai</button>` : ''}<button class="btn b-o" data-act="restart">Làm lại cả phần</button>${pass ? `<button class="btn b-r" data-act="nextpart">${last ? 'Tự đánh giá →' : 'Học bước tiếp →'}</button>` : `<button class="btn b-x" disabled>${icon.lock(16)} ${last ? 'Tự đánh giá' : 'Phần tiếp'} đang khóa</button>`}</div>
-          ${pass ? '' : `<p class="lock-msg">${icon.lock(14)} Cần đúng ít nhất ${need}/${T} trang (90%) để mở ${last ? 'Tự đánh giá' : 'phần tiếp theo'}. Bấm <b>Làm lại câu sai</b> để chỉ làm lại những trang chưa đúng.</p>`}</div></div>`;
+          ${pass ? '' : `<p class="lock-msg">${icon.lock(14)} Cần đúng ít nhất ${need}/${T} hoạt động (90%) để mở ${last ? 'Tự đánh giá' : 'phần tiếp theo'}. Bấm <b>Làm lại câu sai</b> để chỉ làm lại những trang chưa đúng.</p>`}</div></div>`;
       }
       const q = page(), pct = Math.round(Object.keys(ps.res).length / T * 100);
       const label = q.type || KIND[q.kind][0];
@@ -270,8 +270,8 @@
           <span class="stat">${ps.qi + 1}/${T}</span>
           <span class="stat ${G.pop ? 'pop' : ''}" style="color:var(--org)">${icon.flame()}<span class="vh">Chuỗi đúng</span>${ps.streak}</span>
           <span class="stat" style="color:#E03131">${HEART}<span class="vh">Số tim</span>${ps.hearts}</span>
-          <button class="nav" data-act="prev" aria-label="Trang trước" ${ps.qi === 0 ? 'disabled' : ''}>${PREV}</button>
-          <button class="nav" data-act="next" aria-label="Trang tiếp theo">${icon.next()}</button></div>
+          <button class="nav" data-act="prev" aria-label="Hoạt động trước" ${ps.qi === 0 ? 'disabled' : ''}>${PREV}</button>
+          <button class="nav" data-act="next" aria-label="Hoạt động tiếp theo">${icon.next()}</button></div>
         <div class="qb"><div class="row" style="align-items:flex-start"><span class="tag up ${KIND[q.kind][1]}">${esc(label)}</span>${ps.redo && ps.redo.includes(ps.qi) ? `<span class="tag t-amb">Làm lại câu sai ${ps.redo.indexOf(ps.qi) + 1}/${ps.redo.length}</span>` : ''}<button class="btn b-link" data-act="askteacher">Hỏi giáo viên câu này</button></div>
           <h3>${esc(prompt)}</h3>${G.checked ? '' : A.buddySay('think', ps.qi + L.part)}${sub}${q.s ? `<div class="sent">${esc(q.s)}</div>` : ''}
           ${q.pic && A.art[q.pic] ? `<div class="pic"><div>${A.art[q.pic]()}</div></div>` : ''}
@@ -283,7 +283,7 @@
     function helpers() {
       const p = part(), qi = PS(L.part).qi, showAns = ansKey === L.part + ':' + qi;
       const items = [p.pages[qi]].filter(Boolean).map((q) => { const i = qi;
-        let head = 'Trang ' + (i + 1) + ': ', bodyT = q.ex || '';
+        let head = 'Hoạt động ' + (i + 1) + ': ', bodyT = q.ex || '';
         if (q.kind === 'cards') { head += 'Thẻ từ'; bodyT = q.items.map((w) => w[0] + ' = ' + w[1]).join(' · '); }
         else if (q.kind === 'speak') { head += 'Câu trả lời mẫu'; bodyT = q.sample; }
         else if (q.kind === 'write') { head += 'Bài mẫu'; bodyT = q.sample; }
@@ -294,9 +294,9 @@
       }).join('');
       return `<section class="helpers" aria-label="Mẹo và đáp án">
         <div class="card"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--ambT);color:var(--amb);width:32px;height:32px;border-radius:10px">${icon.bulb()}</span><h3>Mẹo</h3></div>${p.tips.map((t) => `<div class="tip">${esc(t)}</div>`).join('')}</div>
-        <div class="card"><div class="row"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--grnT);color:var(--grnI);width:32px;height:32px;border-radius:10px">${icon.check()}</span><h3>Đáp án có giải thích · Trang ${qi + 1}</h3></div>
+        <div class="card"><div class="row"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--grnT);color:var(--grnI);width:32px;height:32px;border-radius:10px">${icon.check()}</span><h3>Đáp án có giải thích · Hoạt động ${qi + 1}</h3></div>
           <button class="btn btn-sm b-o" data-act="toggleans" aria-expanded="${showAns}">${showAns ? 'Ẩn đáp án' : 'Hiện đáp án'}</button></div>
-          ${showAns ? `<div class="stack" style="gap:10px">${items}</div>` : '<p class="muted" style="font-size:14px">Làm xong trang này rồi hãy mở đáp án để so nhé.</p>'}</div>
+          ${showAns ? `<div class="stack" style="gap:10px">${items}</div>` : '<p class="muted" style="font-size:14px">Làm xong hoạt động này rồi hãy mở đáp án để so nhé.</p>'}</div>
       </section>`;
     }
     function selfPage() {
@@ -304,13 +304,13 @@
       const xp = S.parts.reduce((s, _, i) => s + PS(i).xp, 0);
       return `<div class="exh"><span class="tag up" style="background:var(--pur);color:#fff">Cuối buổi</span><b>Tự đánh giá</b></div>
         <div class="card pad stack">
-          <div class="chips" style="justify-content:flex-start"><span>Đúng ${right}/${tot} trang</span><span style="color:#9A5B00;background:#FFF4E0">+${xp} XP trong buổi</span>${S.parts.map((p, i) => `<span class="${PS(i).done ? 't-grn' : ''}" style="${PS(i).done ? 'background:var(--grnT);color:var(--grnI)' : ''}">${i + 1}. ${esc(p.name)}</span>`).join('')}</div>
+          <div class="chips" style="justify-content:flex-start"><span>Đúng ${right}/${tot} hoạt động</span><span style="color:#9A5B00;background:#FFF4E0">+${xp} XP trong buổi</span>${S.parts.map((p, i) => `<span class="${PS(i).done ? 't-grn' : ''}" style="${PS(i).done ? 'background:var(--grnT);color:var(--grnI)' : ''}">${i + 1}. ${esc(p.name)}</span>`).join('')}</div>
           <div class="table-wrap"><table class="format self"><thead><tr><th>Tôi có thể…</th><th>Chắc chắn</th><th>Chưa chắc</th><th>Nếu chưa chắc</th></tr></thead><tbody>
           ${S.self.map((r, i) => `<tr><td>${esc(r[0])}</td><td><button class="ck sm" data-self="${i}:1" aria-pressed="${L.self[i] === 1}" aria-label="Chắc chắn">${L.self[i] === 1 ? '✓' : ''}</button></td><td><button class="ck sm" data-self="${i}:0" aria-pressed="${L.self[i] === 0}" aria-label="Chưa chắc">${L.self[i] === 0 ? '✓' : ''}</button></td><td class="muted">${esc(r[1])}</td></tr>`).join('')}
           </tbody></table></div>
         </div>
         <div class="card pad stack ask-teacher"><b>Khi nào nên hỏi giáo viên?</b><p class="muted" style="font-size:14px">Khi phần VSTEP sai từ 3 câu trở lên sau khi đã đọc lại Grammar, hoặc khi đọc giải thích rồi vẫn chưa hiểu. Ghi lại câu và điều bạn thắc mắc để mang đến buổi học.</p>
-          <label for="notes" class="vh">Ghi chú hỏi giáo viên</label><textarea id="notes" class="write" style="min-height:120px" placeholder="Ví dụ: Phần 4, trang 3 – vì sao không dùng is working?">${esc(L.notes.join('\n'))}</textarea>
+          <label for="notes" class="vh">Ghi chú hỏi giáo viên</label><textarea id="notes" class="write" style="min-height:120px" placeholder="Ví dụ: Phần 4, hoạt động 3 – vì sao không dùng is working?">${esc(L.notes.join('\n'))}</textarea>
           <div class="row"><span class="muted" style="font-size:13px">Ghi chú được lưu trên máy này.</span><button class="btn b-r" data-act="finish">${L.done ? 'Đã hoàn thành buổi học ✓' : 'Hoàn thành buổi học'}</button></div></div>`;
     }
 
@@ -442,7 +442,7 @@
           else { G.showScript = true; A.toast('Trình duyệt chưa hỗ trợ đọc to, đã mở lời thoại.'); }
         }
         else if (d.act === 'rec') toggleRec();
-        else if (d.act === 'askteacher') { const note = `Phần ${L.part + 1} (${part().name}), trang ${ps.qi + 1}: `; if (!L.notes.includes(note)) L.notes.push(note); store.save(); A.toast('Đã ghi vào sổ hỏi giáo viên ở trang Tự đánh giá'); return; }
+        else if (d.act === 'askteacher') { const note = `Phần ${L.part + 1} (${part().name}), hoạt động ${ps.qi + 1}: `; if (!L.notes.includes(note)) L.notes.push(note); store.save(); A.toast('Đã ghi vào sổ hỏi giáo viên ở trang Tự đánh giá'); return; }
         else return;
         draw();
       },

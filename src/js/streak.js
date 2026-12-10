@@ -16,7 +16,7 @@
   A.showStreak = () => {
     const now = new Date(); let y = now.getFullYear(), m = now.getMonth();
     const n = store.streak(), today = !!act()[isoKey(now)], sh = shields();
-    const head = `<div class="stk-head">${A.cam(today ? 'win' : 'hi', 52)}<div><h3>${today ? 'Đã giữ chuỗi hôm nay!' : n ? 'Chuỗi đang chờ bạn' : 'Bắt đầu chuỗi mới'}</h3><p>${today ? `Mai quay lại để lên ${n + 1} ngày nhé.` : n ? `Học 1 trang hôm nay để giữ chuỗi ${n} ngày.` : 'Học 1 trang hôm nay để có ngày đầu tiên.'}</p></div></div>
+    const head = `<div class="stk-head">${A.cam(today ? 'win' : 'hi', 52)}<div><h3>${today ? 'Đã giữ chuỗi hôm nay!' : n ? 'Chuỗi đang chờ bạn' : 'Bắt đầu chuỗi mới'}</h3><p>${today ? `Mai quay lại để lên ${n + 1} ngày nhé.` : n ? `Học 1 hoạt động hôm nay để giữ chuỗi ${n} ngày.` : 'Học 1 hoạt động hôm nay để có ngày đầu tiên.'}</p></div></div>
       <div class="stk-stats"><div>${flame(18, n > 0)}<b>${n}</b><small>hiện tại</small></div><div><b>${longest()}</b><small>dài nhất</small></div><div><b id="stk-mcount">0</b><small>tháng này</small></div></div>`;
     const cal = () => {
       const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), lead = (first.getDay() + 6) % 7, A_ = act();

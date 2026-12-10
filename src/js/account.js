@@ -66,6 +66,24 @@
     return { buys: M.buys, used: M.used, total, left: Math.max(0, total - M.used), unl: U, uEnd, uLeft, uPct: Math.round(uLeft / uTotal * 100) };
   };
 
+  /* Quy tắc hạn dùng module, hiện ở cửa hàng và trong module */
+  A.modRuleBox = () => `<div class="mod-rule"><b>Quy tắc hạn dùng module</b><ul><li>Mua một lần, module là của bạn vĩnh viễn.</li><li>Dùng được khi tài khoản App còn hạn (hiện đến <b>${A.fmtDate(A.account().end)}</b>).</li><li>App hết hạn thì module tạm khóa. Gia hạn App là mở lại, không cần mua lại.</li></ul></div>`;
+  /* Nhắc sắp hết hạn / đã hết hạn */
+  A.expiryNote = () => {
+    const a = A.account(), mods = Object.keys(store.get().modules || {}).filter((k) => store.get().modules[k]).length;
+    if (a.left > 30) return '';
+    const tail = mods ? ' Khóa học và ' + mods + ' module đã mua sẽ' : ' Khóa học sẽ';
+    return a.left > 0
+      ? `<div class="exp-note warn"><span aria-hidden="true">⏰</span><p>Tài khoản App còn <b>${a.left} ngày</b> (hết hạn ${A.fmtDate(a.end)}).${tail} tạm khóa khi hết hạn. Gia hạn sớm để học liền mạch.</p><button class="btn btn-sm b-r" data-renew>Gia hạn</button></div>`
+      : `<div class="exp-note bad"><span aria-hidden="true">🔒</span><p>Tài khoản App đã hết hạn ngày ${A.fmtDate(a.end)}.${mods ? ' Các module đã mua đang tạm khóa, gia hạn là mở lại, không cần mua lại.' : ''}</p><button class="btn btn-sm b-r" data-renew>Gia hạn ngay</button></div>`;
+  };
+  /* Khung trong trang module: dùng thử (chưa mua) hoặc tạm khóa (đã mua nhưng App hết hạn) */
+  A.modBanner = (id, trialHTML) => {
+    if (!A.modOwned(id)) return trialHTML;
+    if (A.appActive()) return '';
+    return `<div class="mod-trial exp">${icon.lock(16)}<span>Bạn đã sở hữu module này nhưng tài khoản App đã hết hạn ngày <b>${A.fmtDate(A.account().end)}</b>, nên phần ngoài bài thử đang tạm khóa. Gia hạn App để mở lại, không cần mua lại.</span><button class="btn btn-sm b-r" data-renew>Gia hạn App</button></div>`;
+  };
+
   /* Từng loại thời hạn: App · Mentor không giới hạn · Mentor theo buổi · Module */
   const limits = () => {
     const a = A.account(), M = A.mentor(), mods = Object.keys(store.get().modules || {}).filter((k) => store.get().modules[k] && A.MODULES[k]);
@@ -73,14 +91,14 @@
       { ic: '📱', name: 'App tự học', val: a.left > 0 ? 'Còn ' + a.left + ' ngày' : 'Đã hết hạn', sub: 'Hết hạn ' + A.fmtDate(a.end), pct: a.pct, tab: 'app' },
       M.unl ? { ic: '💬', name: 'Mentor không giới hạn', val: M.uLeft > 0 ? 'Còn ' + M.uLeft + ' ngày' : 'Đã hết hạn', sub: 'Hết hạn ' + A.fmtDate(M.uEnd), pct: M.uPct, tab: 'mentor', warn: M.uLeft <= 7 } : null,
       { ic: '🧑‍🏫', name: 'Mentor theo buổi', val: 'Còn ' + M.left + ' buổi', sub: 'Đã học ' + M.used + '/' + M.total + ' buổi', pct: Math.round(M.left / Math.max(M.total, 1) * 100), tab: 'mentor', warn: M.left <= 1 },
-      { ic: '🧩', name: 'Module', val: mods.length ? mods.length + ' module' : 'Chưa mua', sub: mods.length ? 'Dùng theo hạn App' : 'Dùng thử miễn phí vài bài', tab: 'module', muted: !mods.length }
+      { ic: '🧩', name: 'Module', val: mods.length ? 'Đã sở hữu ' + mods.length : 'Chưa mua', sub: mods.length ? (a.left > 0 ? 'Dùng theo hạn App · đến ' + A.fmtDate(a.end) : 'Tạm khóa · gia hạn App để mở') : 'Dùng thử miễn phí vài bài', tab: 'module', muted: !mods.length, warn: mods.length && a.left <= 0 }
     ].filter(Boolean);
   };
   const limitRow = (x) => `<div class="lim${x.warn ? ' warn' : ''}${x.muted ? ' mute' : ''}"><span class="lim-ic" aria-hidden="true">${x.ic}</span><div class="lim-tx"><small>${x.name}</small><b>${x.val}</b><span>${x.sub}</span>${x.pct != null ? `<i class="lim-bar"><i style="width:${x.pct}%"></i></i>` : ''}</div></div>`;
 
   /* Thẻ trên Trang chủ */
   A.accountCard = () => `<section class="card pad acc-card"><div class="row acc-top"><div class="eyebrow">Thời hạn của bạn</div><button class="acc-plus" data-renew aria-label="Mua thêm: gia hạn, Mentor, Module" title="Mua thêm">${plusSvg(20)}</button></div>
-      <div class="lims">${limits().map(limitRow).join('')}</div></section>`;
+      ${A.expiryNote()}<div class="lims">${limits().map(limitRow).join('')}</div></section>`;
 
   /* Hồ sơ: cùng các ô thời hạn + danh sách đã sở hữu, mua ở một nút duy nhất */
   A.accountTable = () => {
@@ -88,9 +106,9 @@
     const own = a.items.map((x) => [x.name, 'Mua ' + A.fmtDate(x.at), 'Dùng đến ' + A.fmtDate(a.end), '📘'])
       .concat(M.unl ? [[M.unl.name, 'Mua ' + A.fmtDate(M.unl.at), 'Dùng đến ' + A.fmtDate(M.uEnd), '💬']] : [])
       .concat(M.buys.map((x) => [x.name, 'Mua ' + A.fmtDate(x.at), 'Còn ' + M.left + '/' + M.total + ' buổi', '🧑‍🏫']))
-      .concat(Object.keys(mods).filter((k) => mods[k] && A.MODULES[k]).map((k) => ['Module ' + A.MODULES[k].name, 'Mua ' + A.fmtDate(mods[k]), 'Dùng đến ' + A.fmtDate(a.end), '🧩']));
+      .concat(Object.keys(mods).filter((k) => mods[k] && A.MODULES[k]).map((k) => ['Module ' + A.MODULES[k].name, 'Mua ' + A.fmtDate(mods[k]), a.left > 0 ? 'Đã sở hữu · theo hạn App' : 'Tạm khóa · gia hạn App', '🧩']));
     return `<section class="card pad stack" id="account"><div class="row"><h2 style="font-size:18px">Tài khoản của tôi</h2><button class="btn btn-sm b-r" data-renew>${plusSvg(16)} Mua thêm</button></div>
-      <div class="lims">${limits().map(limitRow).join('')}</div>
+      ${A.expiryNote()}<div class="lims">${limits().map(limitRow).join('')}</div>${Object.keys(mods).length ? `<p class="acc-rule">🧩 Module đã mua là của bạn vĩnh viễn, dùng được khi App còn hạn. App hết hạn thì module tạm khóa, gia hạn App là mở lại, không cần mua lại.</p>` : ''}
       <div class="acc-own">${own.map((x) => `<div class="acc-item"><span class="acc-ic" aria-hidden="true">${x[3]}</span><div><b>${esc(x[0])}</b><small>${x[1]}</small></div><span class="acc-end">${x[2]}</span></div>`).join('')}</div></section>`;
   };
 
@@ -113,17 +131,17 @@
       if (cur === 'mentor') { const m = A.MENTOR.find((x) => x.id === pickOf.mentor); return m && { name: m.qty ? 'Mentor ' + qty + ' buổi' : m.id === 'combo' ? m.name : 'Mentor ' + m.name.toLowerCase(), price: m.qty ? qty * A.MENTOR_PRICE : m.price, off: m.id === 'mt5' ? 60000 : 0, months: m.months }; }
       const O = Object.values(A.MODULES).filter((m) => modSel.has(m.id) && !A.modOwned(m.id)); if (!O.length) return null;
       const sum = O.reduce((t, m) => t + m.price, 0), off = O.length >= 2 ? Math.round(sum * A.MODULE_OFF) : 0;
-      return { name: O.map((m) => 'Module ' + m.name).join(' + '), price: sum - off, off, months: O.length * A.EXTRA_MONTHS.module };
+      return { name: O.map((m) => 'Module ' + m.name).join(' + '), price: sum - off, off, months: 0, modRule: true };
     }
     function body() {
       let list;
       if (cur === 'app') list = A.APP_PLANS.map((p) => opt(p, pickOf.app === p.id, 'radio')).join('');
       else if (cur === 'mentor' && mmode === 'month') list = A.MENTOR_MONTHLY.map((m) => opt(m, pickOf.month === m.id, 'radio')).join('') + `<p class="sh-note">Muốn có cả App + Mentor? Xem <b>Combo Toàn diện</b> ở tab Gói app.</p>`;
       else if (cur === 'mentor') list = A.MENTOR.map((m) => opt(m, pickOf.mentor === m.id, 'radio')).join('') + `<p class="sh-note">Bạn đang còn ${A.mentor().left} buổi Mentor.</p>`;
-      else list = Object.values(A.MODULES).map((m) => opt({ id: m.id, name: m.name, sub: 'Dùng thử miễn phí vài bài đầu', price: m.price, owned: A.modOwned(m.id) }, modSel.has(m.id), 'checkbox')).join('') + `<p class="sh-note">Mua từ 2 module giảm 10% tổng.</p>`;
+      else list = Object.values(A.MODULES).map((m) => opt({ id: m.id, name: m.name, sub: 'Mua một lần, sở hữu vĩnh viễn', price: m.price, owned: A.modOwned(m.id) }, modSel.has(m.id), 'checkbox')).join('') + `<p class="sh-note">Mua từ 2 module giảm 10% tổng.</p>${A.modRuleBox()}`;
       const c = cart();
       const seg = cur === 'mentor' ? `<div class="sh-seg" role="radiogroup" aria-label="Cách mua Mentor">${[['session', 'Theo buổi'], ['month', 'Theo tháng']].map((x) => `<button type="button" role="radio" data-mmode="${x[0]}" aria-checked="${mmode === x[0]}">${x[1]}</button>`).join('')}</div>` : '';
-      return `${seg}<div class="sh-list">${list}</div><div class="sh-cart">${c ? `<div><span>${esc(c.name)}</span>${c.off ? `<small class="sh-off">Đã giảm ${A.money(c.off)}</small>` : ''}${c.months ? `<small>Hạn mới: <b>${newEnd(c.months)}</b></small>` : ''}</div><b>${A.money(c.price)}</b>` : '<div><span class="muted">Chọn một mục để tiếp tục</span></div>'}</div>`;
+      return `${seg}<div class="sh-list">${list}</div><div class="sh-cart">${c ? `<div><span>${esc(c.name)}</span>${c.off ? `<small class="sh-off">Đã giảm ${A.money(c.off)}</small>` : ''}${c.months ? `<small>Hạn mới: <b>${newEnd(c.months)}</b></small>` : c.modRule ? `<small>Sở hữu vĩnh viễn · dùng theo hạn App (đến <b>${A.fmtDate(A.account().end)}</b>)</small>` : ''}</div><b>${A.money(c.price)}</b>` : '<div><span class="muted">Chọn một mục để tiếp tục</span></div>'}</div>`;
     }
     const paint = () => {
       const el = document.getElementById('shop-body'); if (!el) return;
@@ -156,7 +174,8 @@
     });
   };
   A.showRenew = () => A.showShop('app');
-  A.showModule = (id) => A.showShop('module', id);
+  A.appActive = () => A.account().left > 0;
+  A.showModule = (id) => (A.modOwned(id) && !A.appActive() ? A.showShop('app') : A.showShop('module', id));
   A.showCombo = () => A.showShop('mentor', 'combo');
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-renew],[data-shop]'); if (b) { e.preventDefault(); e.stopPropagation(); A.showShop(b.dataset.shop || 'app'); } }, true);
 })(window.App);

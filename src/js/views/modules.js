@@ -1,15 +1,16 @@
 /* Module mua thêm: Luyện gõ nhanh + Nhìn tranh gõ từ vựng. Dùng thử vài bài, còn lại khóa. */
 (function (A) {
   const { esc, icon, cam, store } = A;
+  A.MODULE_PRICE = 300000;
   A.MODULES = {
-    vocab: { id: 'vocab', name: 'Bộ sưu tập từ vựng', unit: 'topic', href: '#/vocab', price: 100000, trial: 3, desc: 'Từ vựng theo topic có hình, phiên âm, nghĩa Anh và Việt, từ đồng nghĩa, trái nghĩa và câu ví dụ. Lưu từ vào sổ tay để ôn.', color: '#C2410C', tint: '#FFF1E4' },
-    type: { id: 'type', name: 'Luyện gõ nhanh', href: '#/write/copy', price: 100000, trial: 3, desc: 'Nhìn câu mẫu và chép lại. Tăng tốc độ gõ, nhớ chính tả và mẫu câu VSTEP, có kỷ lục từ/phút.', color: '#1D4ED8', tint: '#E8F0FE' },
-    dict: { id: 'dict', name: 'Nghe chép chính tả', href: '#/write/dict', price: 100000, trial: 3, desc: 'Đoạn mẫu bị ẩn, nghe rồi gõ lại. Luyện tai nghe, chính tả và trí nhớ câu.', color: '#9333EA', tint: '#F3E8FF' },
-    pic: { id: 'pic', name: 'Nhìn tranh gõ từ vựng', href: '#/pic', price: 100000, trial: 2, desc: 'Nhìn hình, gõ đúng từ tiếng Anh. Học từ theo chủ đề, có gợi ý chữ cái và phát âm.', color: '#0F766E', tint: '#E0F5F2' }
+    vocab: { id: 'vocab', name: 'Bộ sưu tập từ vựng', unit: 'topic', href: '#/vocab', price: A.MODULE_PRICE, trial: 3, desc: 'Từ vựng theo topic có hình, phiên âm, nghĩa Anh và Việt, từ đồng nghĩa, trái nghĩa và câu ví dụ. Lưu từ vào sổ tay để ôn.', color: '#C2410C', tint: '#FFF1E4' },
+    type: { id: 'type', name: 'Luyện gõ nhanh', href: '#/write/copy', price: A.MODULE_PRICE, trial: 3, desc: 'Nhìn câu mẫu và chép lại. Tăng tốc độ gõ, nhớ chính tả và mẫu câu VSTEP, có kỷ lục từ/phút.', color: '#1D4ED8', tint: '#E8F0FE' },
+    dict: { id: 'dict', name: 'Nghe chép chính tả', href: '#/write/dict', price: A.MODULE_PRICE, trial: 3, desc: 'Đoạn mẫu bị ẩn, nghe rồi gõ lại. Luyện tai nghe, chính tả và trí nhớ câu.', color: '#9333EA', tint: '#F3E8FF' },
+    pic: { id: 'pic', name: 'Nhìn tranh gõ từ vựng', href: '#/pic', price: A.MODULE_PRICE, trial: 2, desc: 'Nhìn hình, gõ đúng từ tiếng Anh. Học từ theo chủ đề, có gợi ý chữ cái và phát âm.', color: '#0F766E', tint: '#E0F5F2' }
   };
   const owned = (id) => !!((store.get().modules || {})[id]);
   A.modOwned = owned;
-  A.modLocked = (id, idx) => !owned(id) && idx >= A.MODULES[id].trial;
+  A.modLocked = (id, idx) => idx >= A.MODULES[id].trial && (!owned(id) || (A.appActive && !A.appActive()));
   A.lockTag = () => `<span class="tag t-gray mod-lock">${icon.lock(12)} Mua để mở</span>`;
   A.showModule = (id) => {
     const M = A.MODULES[id];
@@ -17,7 +18,7 @@
       cls: 'dlg-combo', title: 'Module ' + M.name,
       art: `<div class="cb-badge">${icon.cart(16)} Module mua thêm</div>`,
       html: `<p class="cb-sub">${esc(M.desc)}</p>
-        <div class="cb-price"><b>${A.money(M.price)}</b><span>/ module</span></div><p class="acc-bonus">＋ Cộng thêm ${A.EXTRA_MONTHS ? A.EXTRA_MONTHS.module : 3} tháng vào hạn tài khoản</p>
+        <div class="cb-price"><b>${A.money(M.price)}</b><span>/ module</span></div><p class="acc-bonus">Mua một lần, sở hữu vĩnh viễn · dùng theo hạn App</p>
         <ul class="cb-list"><li>Mở khóa toàn bộ bài trong module</li><li>Lưu kỷ lục và lịch sử luyện tập</li><li>Bài mới cập nhật thường xuyên <em>(chi tiết sẽ cập nhật)</em></li></ul>
         <p class="cb-note">Bạn đang dùng thử ${id === 'vocab' ? M.trial + ' topic đầu' : id !== 'pic' ? M.trial + ' bài đầu mỗi mức' : M.trial + ' bài đầu'} miễn phí. Bấm bên dưới để nhắn Tutor mua module.</p>`,
       ok: 'Nhắn Tutor mua module', cancel: 'Để sau'
@@ -45,7 +46,7 @@
     const norm = (x) => x.trim().toLowerCase().replace(/\s+/g, ' ');
     function list() {
       return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Module · Nhìn tranh gõ từ vựng</div><h2 style="font-size:24px">Nhìn hình, gõ đúng từ tiếng Anh</h2><p class="muted" style="font-size:14px">Mỗi bài 8 từ theo chủ đề. Gõ xong bấm Enter. Bí thì bấm Gợi ý để mở từng chữ cái.</p></div></section>
-        ${owned('pic') ? '' : `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES.pic.trial} bài đầu</b> miễn phí. Mở khóa cả ${A.PIC_SETS.length} bài với giá ${A.money(A.MODULES.pic.price)}.</span><button class="btn btn-sm b-o combo-btn" data-buymod="pic">${icon.cart(16)} Mua module</button></div>`}
+        ${A.modBanner('pic', `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES.pic.trial} bài đầu</b> miễn phí. Mở khóa cả ${A.PIC_SETS.length} bài với giá ${A.money(A.MODULES.pic.price)}.</span><button class="btn btn-sm b-o combo-btn" data-buymod="pic">${icon.cart(16)} Mua module</button></div>`)}
         <div class="grid g-other">${A.PIC_SETS.map((s, i) => { const lk = A.modLocked('pic', i), b = picBest()[s.id]; return `<button class="card pic-set${lk ? ' locked' : ''}" ${lk ? `data-buymod="pic"` : `data-set="${s.id}"`}><span class="pic-row">${s.words.slice(0, 4).map((w) => `<span>${w[0]}</span>`).join('')}</span><span class="row"><b>Bài ${i + 1} · ${esc(s.name)}</b>${lk ? A.lockTag() : b != null ? `<span class="tag t-grn">${icon.check(12)} ${b}/8</span>` : `<span class="tag t-gray">8 từ</span>`}</span></button>`; }).join('')}</div>`;
     }
     function play() {
@@ -100,14 +101,15 @@
     title: 'Module khác',
     html() {
       const card = (M, n, art, free) => {
-        const own = owned(M.id), u = M.unit || 'bài';
-        return `<article class="card mod-card" style="--mc:${M.color};--mt:${M.tint}"><div class="mod-art">${art}</div><div class="mod-body"><div class="row" style="justify-content:flex-start;gap:8px"><h3>${M.name}</h3>${own ? '<span class="tag t-grn">Đã mở khóa</span>' : `<span class="tag mod-try">Dùng thử ${free} ${u}</span>`}</div><p class="muted">${esc(M.desc)}</p>
-          <p class="mod-n">${n} ${u} · ${own ? 'đã mở toàn bộ' : `${free} ${u} miễn phí, ${n - free} ${u} khóa ${icon.lock(13)}`}</p>
-          <div class="mod-foot"><div class="mod-price"><b>${A.money(M.price)}</b><small>/ module</small></div><div class="row" style="gap:8px"><a class="btn b-o" href="${M.href}">${own ? 'Vào học' : 'Dùng thử'}</a>${own ? '' : `<button class="btn b-r" data-buymod="${M.id}">${icon.cart(16)} Mua</button>`}</div></div></div></article>`;
+        const own = owned(M.id), u = M.unit || 'bài', act = A.appActive();
+        return `<article class="card mod-card" style="--mc:${M.color};--mt:${M.tint}"><div class="mod-art">${art}</div><div class="mod-body"><div class="row" style="justify-content:flex-start;gap:8px"><h3>${M.name}</h3>${own ? (act ? '<span class="tag t-grn">Đã sở hữu</span>' : `<span class="tag t-amb">${icon.lock(12)} Tạm khóa</span>`) : `<span class="tag mod-try">Dùng thử ${free} ${u}</span>`}</div><p class="muted">${esc(M.desc)}</p>
+          <p class="mod-n">${n} ${u} · ${own ? (act ? 'mở toàn bộ theo hạn App' : 'App hết hạn, gia hạn để mở lại') : `${free} ${u} miễn phí, ${n - free} ${u} khóa ${icon.lock(13)}`}</p>
+          <div class="mod-foot"><div class="mod-price"><b>${A.money(M.price)}</b><small>/ module</small></div><div class="row" style="gap:8px"><a class="btn b-o" href="${M.href}">${own ? 'Vào học' : 'Dùng thử'}</a>${own ? (act ? '' : '<button class="btn b-r" data-renew>Gia hạn App</button>') : `<button class="btn b-r" data-buymod="${M.id}">${icon.cart(16)} Mua</button>`}</div></div></div></article>`;
       };
       const CT = A.copyTexts ? A.copyTexts() : [], tN = CT.length, tF = ['short', 'para', 'essay'].reduce((a, l) => a + Math.min(A.MODULES.type.trial, CT.filter((x) => x.lv === l).length), 0);
-      return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Mua thêm</div><h2 style="font-size:24px">Module khác</h2><p class="muted" style="font-size:14px">Học thêm kỹ năng ngoài khóa chính. Mỗi module dùng thử miễn phí vài bài hoặc topic đầu, mua một lần ${A.money(100000)} để mở toàn bộ. <b>Mua từ 2 module giảm 10% tổng.</b></p></div></section>
-        <div class="mod-grid">${card(A.MODULES.vocab, A.VTOPICS.length, `<span>📚</span><small>${A.VTOPICS.length} topic · sổ tay riêng</small>`, A.MODULES.vocab.trial)}${card(A.MODULES.type, tN, `<span>Aa</span><small>⌨️ 60 từ/phút</small>`, tF)}${card(A.MODULES.dict, tN, `<span>🎧</span><small>Nghe · gõ · so đáp án</small>`, tF)}${card(A.MODULES.pic, A.PIC_SETS.length, `<span>🍎🐶🚲</span><small>apple · dog · bicycle</small>`, A.MODULES.pic.trial)}</div>`;
+      return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Mua thêm</div><h2 style="font-size:24px">Module khác</h2><p class="muted" style="font-size:14px">Học thêm kỹ năng ngoài khóa chính. Mỗi module dùng thử miễn phí vài bài hoặc topic đầu, mua một lần ${A.money(A.MODULE_PRICE)} để mở toàn bộ. <b>Mua từ 2 module giảm 10% tổng.</b></p></div></section>
+        ${A.expiryNote()}${A.modRuleBox()}
+        <div class="mod-grid">${card(A.MODULES.vocab, A.VTOPICS.length, `<span>📚</span><small>${A.VTOPICS.length} topic · sổ tay riêng</small>`, A.MODULES.vocab.trial)}${card(A.MODULES.type, tN, `<span>Aa</span><small>⌨️ 60 từ/phút</small>`, tF)}${card(A.MODULES.dict, tN, `<span>🎧</span><small>Nghe · gõ · so đáp án</small>`, tF)}${card(A.MODULES.pic, A.PIC_SETS.length, `<span>🍎🐶🚲</span><small>apple · dog · bicycle</small>`, A.MODULES.pic.trial)}${A.MODULES.shadow ? card(A.MODULES.shadow, A.SHADOW.length, `<span>🎙️</span><small>Nghe · nói theo · nghe lại</small>`, A.MODULES.shadow.trial) : ''}${A.MODULES.phrase ? card(A.MODULES.phrase, A.PHRASES.length, `<span>✍️</span><small>I look forward to…</small>`, A.MODULES.phrase.trial) : ''}</div>`;
     }
   });
 })(window.App);
