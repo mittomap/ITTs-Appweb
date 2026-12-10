@@ -4,7 +4,7 @@ Mã nguồn demo cho **app học tiếng Anh The Tutors** (slogan: *You deserve 
 
 ## Chạy thử
 
-Không cần cài đặt hay build. Mở trực tiếp `index.html` bằng trình duyệt, hoặc chạy một máy chủ tĩnh:
+Mở `index.html` (bản đóng gói, tải nhanh) hoặc `dev.html` (nạp từng file nguồn, tiện sửa lỗi) bằng trình duyệt, hoặc chạy một máy chủ tĩnh. Sau khi sửa code trong `src/`, chạy `./scripts/build.sh` (cần Node) để đóng gói lại vào `dist/` và tạo số phiên bản mới:
 
 ```bash
 python3 -m http.server 8000
@@ -37,7 +37,8 @@ Theo handout "Buổi 1 - All about you": mỗi buổi có 5 phần **Vocabulary 
 ## Cấu trúc mã
 
 ```
-index.html               Khung trang, nạp CSS/JS
+index.html               Bản đóng gói, nạp dist/app.js + dist/app.css (sinh bởi scripts/build.sh)
+dev.html                 Khung trang nạp từng file nguồn trong src/
 src/css/app.css          Toàn bộ giao diện (màu #E11D2A / #1E9E57, font Lexend)
 src/js/util.js           Tiện ích, icon, linh vật, đọc to
 src/js/store.js          Lưu tiến độ trong localStorage
