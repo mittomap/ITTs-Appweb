@@ -879,3 +879,37 @@ button.ses-h:hover{background:var(--soft2)}
 .mock .exam-bar{flex-wrap:wrap;gap:10px}
 @media (max-width:860px){.mk-steps{order:3;width:100%;margin:0}.mk-sep{display:none}.mk-step{padding:4px 8px;font-size:12px}}
 .mock>.exam,.mock>.stack,.mock .mk-res{padding-bottom:96px}
+/* Thi thử A2 */
+.a2-sec{max-width:1100px;margin:0 auto;width:100%;padding:20px clamp(16px,3vw,32px) 96px}
+.a2-note{font-size:15px;line-height:1.5}
+.a2-pass p{font-size:16px;line-height:1.9}
+.a2-gap{background:var(--soft);color:var(--mute);padding:1px 6px;border-radius:6px;font-weight:600}
+.a2-gap.on{background:var(--bluT);color:#1D4ED8}
+.a2-q{padding:12px 16px}
+.a2-q h4{font-size:15px}
+.a2-q .opts.a2-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.a2-q .a2-opts .opt{padding:8px 12px}
+.a2-notices{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.a2-notice{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card)}
+.a2-notice b{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:13px;flex:none}
+.a2-notice span{white-space:pre-line;font-size:14px;line-height:1.5;text-align:center;flex:1}
+.a2-letters{display:flex;gap:6px;flex-wrap:wrap}
+.a2-letters button{width:38px;height:36px;border-radius:9px;border:1.5px solid var(--line2);background:var(--card);font:inherit;font-weight:700;color:var(--ink2);cursor:pointer}
+.a2-letters button.sel{border-color:#1D4ED8;background:var(--bluT);color:#1D4ED8}
+.a2-letters button.good{border-color:var(--grn);background:var(--grnT);color:var(--grnI)}
+.a2-letters button.bad{border-color:var(--red);background:var(--redT);color:var(--redI)}
+.a2-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.a2-docs p{white-space:pre-line;font-size:15px;line-height:1.6;margin:8px 0 0}
+.a2-form{display:flex;flex-direction:column;gap:10px}
+.a2-fill{display:grid;grid-template-columns:minmax(140px,240px) minmax(0,1fr);gap:4px 14px;align-items:center}
+.a2-fill .fb{grid-column:1/-1}
+.a2-in{display:flex;align-items:center;gap:8px;font-size:15px}
+.a2-in input,.a2-build input{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line2);font:inherit;font-size:15px;background:var(--card);color:var(--ink)}
+.a2-in input:focus,.a2-build input:focus{outline:none;border-color:#1D4ED8}
+.a2-in input.ok{border-color:var(--grn);background:var(--grnT)}
+.a2-in input.no{border-color:var(--red);background:var(--redT)}
+.a2-fill.given i{color:var(--mute)}
+.a2-build{display:flex;flex-direction:column;gap:6px}
+.a2-build .cue{font-weight:600;font-size:15px}
+.a2-two{padding:0}
+@media (max-width:600px){.a2-fill{grid-template-columns:1fr}}
