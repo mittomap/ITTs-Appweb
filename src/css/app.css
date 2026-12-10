@@ -661,3 +661,5 @@ button.ses-h:hover{background:var(--soft2)}
 .price.big{width:100%;max-width:520px;align-items:center;justify-content:space-between;display:flex;gap:16px;padding:16px 18px;border:2px dashed var(--red);border-radius:16px;background:var(--redT);text-align:left}
 .price.big b{font-size:24px}
 .price.big .pr-tag{font-size:13px}
+.course-card .c-go{width:100%;justify-content:center;gap:6px}
+.course-card .stack:has(+ .c-go){margin-top:auto}

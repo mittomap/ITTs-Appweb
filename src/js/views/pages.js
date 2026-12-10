@@ -82,8 +82,8 @@
     const foot = !c.owned
       ? `<div class="price"><div class="pr-l"><span class="pr-tag">Ưu đãi −${Math.round(A.DISCOUNT * 100)}%</span><div><s>${A.money(c.price)}</s><b>${A.money(A.salePrice(c))}</b></div><small class="muted">${c.sessions} buổi · ~${c.mins} phút/buổi</small></div><span class="btn b-r btn-sm">Mua ngay</span></div>`
       : c.content
-        ? `<div class="stack" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${A.VSTEP_SESSIONS.length} buổi đang mở · ${A.VSTEP_UPCOMING.length} buổi đang cập nhật</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div><div class="foot"><span style="color:var(--red)">Vào khóa học</span>${icon.next()}</div>`
-        : `<div class="foot"><span class="muted" style="font-size:13px">Nội dung đang cập nhật</span><span style="color:var(--red)">Xem khóa ${icon.next()}</span></div>`;
+        ? `<div class="stack" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${A.VSTEP_SESSIONS.length} buổi đang mở · ${A.VSTEP_UPCOMING.length} buổi đang cập nhật</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div><span class="btn b-r c-go">Vào khóa học ${icon.next()}</span>`
+        : `<div class="stack" style="gap:10px;margin-top:auto"><span class="muted" style="font-size:13px">Nội dung đang cập nhật, bài học sẽ mở khi sẵn sàng.</span><span class="btn b-o c-go">Xem khóa ${icon.next()}</span></div>`;
     return `<a class="course-card${c.owned ? ' owned' : ' other'}" href="#/course/${c.id}">
       <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="row" style="justify-content:flex-start;flex-wrap:nowrap;gap:12px">${examLogo(c)}<div><h3>${esc(A.courseName(c))}</h3>${status}</div></div>${lvl(c)}</div>
       <p>${esc(c.short)}</p>${info}${foot}</a>`;
