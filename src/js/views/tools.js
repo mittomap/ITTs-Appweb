@@ -88,25 +88,28 @@
   const mmss = (s) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 
   A.views.write = () => {
-    let lv = 'short', how = 'copy', cur = null, t0 = 0, secs = 0, timer = null, done = null;
+    let lv = 'short', how = 'copy', cur = null, reveal = 0, hints = 0, shown = false, t0 = 0, secs = 0, timer = null, done = null;
     const best = () => (store.get().copyBest = store.get().copyBest || {});
+    let lastTyped = 0;
     function stop() { clearInterval(timer); timer = null; }
     function paint(typed) {
       const T = nz(cur.text), U = nz(typed);
+      const hid = (i) => how === 'dict' && i >= reveal && /[A-Za-z0-9]/.test(T[i]);
+      lastTyped = U.length;
       let ok = 0, html = '';
       for (let i = 0; i < T.length; i++) {
         const ch = T[i] === '\n' ? '↵\n' : esc(T[i]);
         if (i < U.length) { const g = U[i] === T[i]; if (g) ok++; html += `<span class="${g ? 'c-ok' : 'c-no'}">${ch}</span>`; }
-        else html += `<span class="${i === U.length ? 'c-cur' : ''}${how === 'dict' && /[A-Za-z0-9]/.test(T[i]) ? ' c-hid' : ''}">${how === 'dict' && /[A-Za-z0-9]/.test(T[i]) ? '•' : ch}</span>`;
+        else html += `<span class="${i === U.length ? 'c-cur' : ''}${hid(i) ? ' c-hid' : i < reveal && how === 'dict' ? ' c-hint' : ''}">${hid(i) ? '•' : ch}</span>`;
       }
       return { html, ok, n: Math.min(U.length, T.length), total: T.length };
     }
     function result() {
       const acc = Math.round(done.ok / done.total * 100), words = A.words(cur.text), wpm = Math.round(words / Math.max(secs, 1) * 60);
-      const great = acc >= 95, good = acc >= 80;
-      const msg = great ? (secs < words * 2 ? 'Vừa nhanh vừa chuẩn, quá đỉnh luôn!' : 'Chép chuẩn từng chữ, giỏi lắm!') : good ? 'Khá lắm rồi! Soát lại mấy chỗ tô vàng là chuẩn.' : 'Không sao đâu, chậm mà chắc. Thử lại lần nữa nhé, mình tin bạn làm được!';
+      const great = acc >= 95 && hints === 0, good = acc >= 80;
+      const msg = great ? (secs < words * 2 ? 'Vừa nhanh vừa chuẩn, quá đỉnh luôn!' : 'Chép chuẩn từng chữ, giỏi lắm!') : acc >= 95 ? 'Chuẩn rồi! Lần sau thử không dùng gợi ý nhé.' : good ? 'Khá lắm rồi! Soát lại mấy chỗ tô vàng là chuẩn.' : 'Không sao đâu, chậm mà chắc. Thử lại lần nữa nhé, mình tin bạn làm được!';
       return `<div class="cp-res ${great ? 'ok' : good ? 'mid' : 'no'}">${cam(good ? 'happy' : 'sad', 72)}
-        <div><strong>${msg}</strong><div class="chips" style="justify-content:flex-start;margin-top:8px"><span>Độ chính xác ${acc}%</span><span>Thời gian ${mmss(secs)}</span><span>${wpm} từ/phút</span></div></div>
+        <div><strong>${msg}</strong><div class="chips" style="justify-content:flex-start;margin-top:8px"><span>Độ chính xác ${acc}%</span><span>Thời gian ${mmss(secs)}</span><span>${wpm} từ/phút</span>${hints ? `<span>Dùng ${hints} gợi ý</span>` : ''}</div></div>
         <div class="cp-acts"><button class="btn b-o" data-again>Làm lại</button><button class="btn b-r" data-nextt>Bài tiếp ${icon.next(16)}</button></div></div>`;
     }
     function itemsHtml() {
@@ -125,7 +128,8 @@
         const p = paint('');
         return `<section class="card pad cp">
           <div class="row"><div><button class="btn btn-sm b-o" data-backlist>${icon.back()} Danh sách</button></div><div class="cp-time" aria-live="off">${icon.clock(18)} <span id="cp-time">${mmss(secs)}</span></div></div>
-          <div class="row" style="align-items:flex-end"><div><div class="eyebrow">${esc(cur.sub)} · ${how === 'dict' ? 'Nghe chép chính tả' : 'Chép theo mẫu'}</div><h2 style="font-size:20px">${esc(cur.title)}</h2></div>${how === 'dict' ? `<button class="btn b-o btn-sm" data-listen>${icon.ear(16)} Nghe${A.tts.ok ? '' : ' (trình duyệt chưa hỗ trợ)'}</button>` : ''}</div>
+          <div class="row" style="align-items:flex-end"><div><div class="eyebrow">${esc(cur.sub)} · ${how === 'dict' ? 'Nghe chép chính tả' : 'Chép theo mẫu'}</div><h2 style="font-size:20px">${esc(cur.title)}</h2></div><div class="row" style="gap:8px">${how === 'dict' ? `<button class="btn b-o btn-sm" data-listen>${icon.ear(16)} Nghe${A.tts.ok ? '' : ' (trình duyệt chưa hỗ trợ)'}</button>` : ''}<button class="btn b-o btn-sm" data-hint>${icon.bulb(16)} Gợi ý</button><button class="btn b-o btn-sm" data-showans>${icon.check(16)} Xem đáp án</button></div></div>
+          <div id="cp-hint" class="cp-hint" hidden></div>
           <div class="cp-model" id="cp-model" aria-label="Đoạn mẫu">${p.html}</div>
           <div class="cp-bar"><div class="bar"><i id="cp-prog" style="width:0%"></i></div><span id="cp-stat" class="muted">0/${p.total} ký tự</span></div>
           <textarea id="cp-in" class="cp-in" rows="${cur.lv === 'short' ? 2 : cur.lv === 'para' ? 5 : 9}" placeholder="Gõ lại đoạn mẫu ở đây..." spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
@@ -135,11 +139,26 @@
         const d = b.dataset;
         if (d.lv) { lv = d.lv; return true; }
         if (d.how) { how = d.how; return true; }
+        if (b.hasAttribute('data-hint') && cur) {
+          const T = nz(cur.text), inp = document.getElementById('cp-in'), U = nz(inp ? inp.value : '');
+          let k = 0; while (k < U.length && U[k] === T[k]) k++;
+          let e = k; while (e < T.length && T[e] === ' ') e++; while (e < T.length && !/[\s]/.test(T[e])) e++;
+          const word = T.slice(k, e).trim();
+          hints++; reveal = Math.max(reveal, e);
+          const H = document.getElementById('cp-hint'); H.hidden = false;
+          H.innerHTML = k < U.length ? `${icon.bulb(16)} Bạn gõ lệch từ ký tự thứ ${k + 1}. Chữ đúng tiếp theo là: <b>${esc(word || T.slice(k, k + 12))}</b>` : `${icon.bulb(16)} Từ tiếp theo: <b>${esc(word)}</b>`;
+          document.getElementById('cp-model').innerHTML = paint(inp ? inp.value : '').html; if (inp) inp.focus(); return;
+        }
+        if (b.hasAttribute('data-showans') && cur) {
+          shown = !shown; const H = document.getElementById('cp-hint'); H.hidden = !shown;
+          if (shown) { hints++; reveal = nz(cur.text).length; H.innerHTML = `<b>Đáp án:</b><div class="cp-ans">${esc(cur.text)}</div>`; }
+          const inp = document.getElementById('cp-in'); document.getElementById('cp-model').innerHTML = paint(inp ? inp.value : '').html; return;
+        }
         if (b.hasAttribute('data-listen')) { A.tts.play(nz(cur.text).replace(/\n+/g, ' '), null); return; }
-        if (d.pick) { cur = A.copyTexts().find((x) => x.id === d.pick); secs = 0; t0 = 0; done = null; stop(); return true; }
+        if (d.pick) { cur = A.copyTexts().find((x) => x.id === d.pick); secs = 0; t0 = 0; done = null; reveal = 0; hints = 0; shown = false; lastTyped = 0; stop(); return true; }
         if (b.hasAttribute('data-backlist')) { stop(); cur = null; return true; }
-        if (b.hasAttribute('data-again')) { secs = 0; t0 = 0; done = null; stop(); return true; }
-        if (b.hasAttribute('data-nextt')) { const L = A.copyTexts().filter((x) => x.lv === cur.lv), i = L.findIndex((x) => x.id === cur.id); cur = L[(i + 1) % L.length]; secs = 0; t0 = 0; done = null; stop(); return true; }
+        if (b.hasAttribute('data-again')) { secs = 0; t0 = 0; done = null; reveal = 0; hints = 0; shown = false; lastTyped = 0; stop(); return true; }
+        if (b.hasAttribute('data-nextt')) { const L = A.copyTexts().filter((x) => x.lv === cur.lv), i = L.findIndex((x) => x.id === cur.id); cur = L[(i + 1) % L.length]; secs = 0; t0 = 0; done = null; reveal = 0; hints = 0; shown = false; lastTyped = 0; stop(); return true; }
       },
       onInput(e) {
         if (e.target.id !== 'cp-in' || !cur || done) return;
