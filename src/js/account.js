@@ -18,7 +18,7 @@
   A.EXTRA_MONTHS = { module: 3, combo: 3, course: 6 };
   /* Bảng giá niêm yết (team gửi 10/12) */
   A.APP_PLANS = [
-    { id: 'pkg05', name: 'Combo Toàn diện', sub: 'App 6 tháng + Mentor không giới hạn 3 tháng', price: 1990000, months: 6, mentorMonths: 3, best: true, hero: true },
+    { id: 'pkg05', name: 'Combo Toàn diện', sub: 'App 6 tháng + Mentor không giới hạn 3 tháng · tiết kiệm 150.000đ', price: 1690000, months: 6, mentorMonths: 3, best: true, hero: true },
     { id: 'pkg01', name: 'App Tự học 6 tháng', sub: '81.700đ/tháng', price: 490000, months: 6 },
     { id: 'pkg02', name: 'App Tự học 12 tháng', sub: '65.800đ/tháng · tiết kiệm 190.000đ', price: 790000, months: 12 }
   ];
