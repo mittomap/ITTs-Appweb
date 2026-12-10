@@ -1,6 +1,7 @@
 /* Bảng điểm kinh nghiệm (XP): bấm ô tia sét ở thanh trên. Dùng chung khung popup với lịch chuỗi, nội dung riêng:
    vòng mục tiêu hôm nay, cột 7 ngày, cách kiếm điểm theo đúng cách tính trong app. */
 (function (A) {
+  if (window.ITTS_ADMIN) return; /* trang quản trị chỉ dùng dữ liệu, không chạy giao diện học viên */
   const { esc, store } = A;
   const isoKey = (d) => new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10);
   const WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];

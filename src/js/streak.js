@@ -1,5 +1,6 @@
 /* Lịch chuỗi ngày học: bấm ô 🔥 ở thanh trên để mở. Dữ liệu lấy từ hoạt động học lưu trên máy. */
 (function (A) {
+  if (window.ITTS_ADMIN) return; /* trang quản trị chỉ dùng dữ liệu, không chạy giao diện học viên */
   const { esc, store } = A;
   const key = (d) => { const x = new Date(d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
   const isoKey = (d) => new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10);

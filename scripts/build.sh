@@ -7,7 +7,7 @@ set -e
 cd "$(dirname "$0")/.."
 V=$(date +%s)
 ESB=${ESBUILD:-"npx --yes esbuild@0.28.2"}
-sed -i -E "s/\?v=[0-9]+/?v=$V/g" dev.html src/js/app.js
+sed -i -E "s/\?v=[0-9]+/?v=$V/g" dev.html admin.html src/js/app.js
 mkdir -p dist
 : > dist/app.src.js
 for f in $(grep -o 'src="src/js/[^"?]*' dev.html | sed 's/src="//'); do

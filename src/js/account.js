@@ -16,6 +16,7 @@
   A.renewBase = () => A.account().items.filter((x) => x.kind === 'Khóa học').map((x) => [x.name, x.price || A.COURSE_PAID[x.name] || 0]);
   A.renewPlans = () => { const base = A.renewBase().reduce((s, x) => s + x[1], 0); return A.RENEW.map((r) => ({ id: 'm' + r.months, name: 'Gia hạn ' + r.months + ' tháng', kind: 'Gói gia hạn · ' + Math.round(r.rate * 100) + '% giá gốc', months: r.months, rate: r.rate, price: round10k(base * r.rate), perMonth: round10k(base * r.rate / r.months) })); };
   A.EXTRA_MONTHS = { module: 3, combo: 3, course: 6 };
+  A.COMBO = { name: 'Chấm 10 bài 1-1 / Mock test', price: 2000000 };
   /* Bảng giá niêm yết (team gửi 10/12) */
   A.APP_PLANS = [
     { id: 'pkg05', name: 'Combo Toàn diện', sub: 'App 6 tháng + Mentor không giới hạn 3 tháng · tiết kiệm 150.000đ', price: 1690000, months: 6, mentorMonths: 3, best: true, hero: true },

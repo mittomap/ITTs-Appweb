@@ -53,3 +53,11 @@ src/js/app.js            Định tuyến theo hash
 Thêm buổi mới: thêm một mục vào `A.VSTEP_SESSIONS` trong `src/js/data/vstep.js` theo đúng mẫu (5 phần, mỗi phần có `tips` và `pages`).
 
 Câu hỏi do trung tâm soạn theo dạng đề VSTEP, không phải đề thi chính thức.
+
+## Trang quản trị nội dung
+
+Mở `admin.html` để quản lý toàn bộ nội dung: khóa học, buổi học, đề luyện tập, đề thi thử, từ vựng, module, gói và giá, lời các bé.
+
+- Sửa xong bấm **Lưu thay đổi**: nội dung vào bản nháp trên trình duyệt đó. Bật “Xem trước bản nháp” rồi mở app trên cùng máy để xem.
+- Vào **Xuất bản & sao lưu** để tải `content-data.js`, rồi thay file cùng tên ở thư mục gốc website. Mọi học viên sẽ dùng nội dung mới.
+- Chưa có máy chủ và đăng nhập: trang quản trị chạy hoàn toàn trên trình duyệt. Khi có backend thì thay phần lưu và xuất bản bằng API.

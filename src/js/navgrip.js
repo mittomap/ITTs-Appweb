@@ -1,5 +1,6 @@
 /* Núm kéo đổi độ rộng sidebar "Nội dung khóa học" (máy tính). Nhớ độ rộng khi F5. */
 (function () {
+  if (window.ITTS_ADMIN) return;
   const KEY = 'itts-navw', MIN = 240, MAX = 560, DEF = 340, SNAP = 170;
   const root = document.documentElement;
   let last = DEF;

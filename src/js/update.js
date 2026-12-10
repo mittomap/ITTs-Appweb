@@ -1,6 +1,7 @@
 /* Nhắc tải lại khi đã có bản mới: so số phiên bản đang chạy với version.json trên máy chủ.
    Kiểm tra mỗi 5 phút và khi quay lại tab. Không tự tải lại, đang làm bài dở thì hỏi trước. */
 (function (A) {
+  if (window.ITTS_ADMIN) return; /* trang quản trị chỉ dùng dữ liệu, không chạy giao diện học viên */
   const meta = document.querySelector('meta[name="app-version"]');
   const RUN = meta ? meta.content.replace(/^\?v=/, '') : '';
   if (!RUN || !window.fetch) return;

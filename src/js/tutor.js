@@ -1,5 +1,6 @@
 /* Bạn đồng hành nổi góc dưới bên phải: "Cần Tutor? nhắn mình nha!" */
 (function (A) {
+  if (window.ITTS_ADMIN) return; /* trang quản trị chỉ dùng dữ liệu, không chạy giao diện học viên */
   const { esc, store } = A;
   const KEY = 'itts-tutor-bubble';
   const el = document.createElement('div');
