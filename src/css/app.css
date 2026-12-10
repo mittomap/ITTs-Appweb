@@ -797,3 +797,4 @@ button.ses-h:hover{background:var(--soft2)}
 .price b,.price.big b{color:var(--ink)}
 .pr-old em{color:var(--grnI)}
 .cp-acts .b-r{background:var(--redT);color:var(--redI);box-shadow:none;border:1px solid color-mix(in srgb,var(--red) 25%,transparent)}.cp-acts .b-r:hover{background:var(--red);color:#fff}
+.l-hd{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}.l-hd b{font-size:17px;white-space:nowrap}
