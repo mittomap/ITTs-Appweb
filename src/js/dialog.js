@@ -9,13 +9,15 @@
       ${o.close !== false ? `<button class="dlg-x" data-dlg="0" aria-label="Đóng">×</button>` : ''}
       ${o.art || ''}<h2 id="dlg-t">${o.title}</h2>${o.html || ''}
       <div class="dlg-acts">${o.cancel ? `<button class="btn b-o" data-dlg="0">${o.cancel}</button>` : ''}${o.ok ? `<button class="btn b-r" data-dlg="1">${o.ok}</button>` : ''}</div></section>`;
-    const end = (v) => { el.remove(); document.removeEventListener('keydown', key, true); last = null; if (prev && prev.focus) prev.focus(); done(v); };
+    const end = (v) => { if (!el.isConnected) return; el.remove(); window.removeEventListener('hashchange', hc); document.removeEventListener('keydown', key, true); last = null; if (prev && prev.focus) prev.focus(); done(v); };
+    const hc = () => end(false);
     const key = (e) => {
       if (e.key === 'Escape') { e.stopPropagation(); end(false); }
       if (e.key === 'Tab') { const f = el.querySelectorAll('button,a[href],input,select'); const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
     };
     el.addEventListener('click', (e) => { if (e.target === el) return end(false); const b = e.target.closest('[data-dlg]'); if (b) { e.stopPropagation(); end(b.dataset.dlg === '1'); } });
     document.addEventListener('keydown', key, true);
+    setTimeout(() => window.addEventListener('hashchange', hc), 0);
     if (last) last.remove();
     last = el; document.body.appendChild(el);
     const f = el.querySelector('[data-dlg="1"]') || el.querySelector('button'); if (f) f.focus();
