@@ -460,3 +460,12 @@ button.ses-h:hover{background:var(--soft2)}
 .sess .badge.b-passed{background:var(--grnT);color:var(--grnI)}.sess .badge.b-doing{background:var(--ambT);color:var(--amb)}
 @media (max-width:600px){.sess{flex-wrap:wrap;padding:16px}.sess .btn{width:100%}}
 @media (max-width:640px){.course-hero .ring.lg,.course-hero .mascot{display:none}}
+
+/* ---------- Nút gạt mở khóa toàn bộ ---------- */
+.switch{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:6px 0;min-height:44px;color:var(--ink2);font-size:12px;font-weight:600;flex:none}
+.switch .sw{width:40px;height:24px;border-radius:999px;background:var(--line2);position:relative;transition:background .2s;flex:none}
+.switch .sw i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch[aria-checked=true] .sw{background:var(--grn)}
+.switch[aria-checked=true] .sw i{transform:translateX(16px)}
+.switch[aria-checked=true] .sw-l{color:var(--grnI)}
+.l-nav .h .row b{white-space:nowrap}

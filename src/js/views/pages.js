@@ -16,7 +16,7 @@
     return { total, right, doneN, pct: total ? right / total : 0, done: !!L.done, started: doneN > 0 };
   };
   /* Buổi sau mở khi buổi trước đạt từ 90% số trang đúng */
-  A.sessionUnlocked = (i) => i === 0 || A.sessionStats(A.VSTEP_SESSIONS[i - 1]).pct >= 0.9;
+  A.sessionUnlocked = (i) => !!store.get().unlockAll || i === 0 || A.sessionStats(A.VSTEP_SESSIONS[i - 1]).pct >= 0.9;
   A.skillProgress = () => {
     const out = { listening: [0, 0], reading: [0, 0], writing: [0, 0], speaking: [0, 0] };
     const map = (q) => q.kind === 'speak' ? 'speaking' : q.kind === 'write' ? 'writing' : q.audio || q.kind === 'dialogue' ? 'listening' : 'reading';

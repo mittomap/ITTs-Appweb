@@ -57,14 +57,14 @@
     /* Mở khóa: phần sau chỉ mở khi phần trước đạt ≥ 90% số trang đúng */
     const PASS = 0.9;
     const scoreOf = (pi) => { const ps = PS(pi), T = S.parts[pi].pages.length; return Object.values(ps.res).filter(Boolean).length / T; };
-    const unlocked = (pi) => pi === 0 || scoreOf(pi - 1) >= PASS;
+    const unlocked = (pi) => !!store.get().unlockAll || pi === 0 || scoreOf(pi - 1) >= PASS;
     /* Sidebar dạng cây: các buổi › từng phần › thanh tiến trình chia theo trang */
     const openSes = new Set([sid]);
     let navOpen = false;
     const lessonOf = (s) => (s.id === sid ? L : store.get().lessons[s.id] || {});
     const resOf = (s, pi) => (((lessonOf(s).parts || {})[pi]) || { res: {} }).res;
     const scoreS = (s, pi) => Object.values(resOf(s, pi)).filter(Boolean).length / s.parts[pi].pages.length;
-    const partOpen = (s, si, pi) => A.sessionUnlocked(si) && (pi === 0 || scoreS(s, pi - 1) >= PASS);
+    const partOpen = (s, si, pi) => A.sessionUnlocked(si) && (!!store.get().unlockAll || pi === 0 || scoreS(s, pi - 1) >= PASS);
     function segs(s, pi, open) {
       const res = resOf(s, pi), cur = s.id === sid && pi === L.part ? PS(pi).qi : -1;
       return `<span class="segs" aria-hidden="true">${s.parts[pi].pages.map((_, gi) => `<i class="${!open ? '' : gi === cur ? 'cur' : res[gi] === true ? 'ok' : res[gi] === false ? 'no' : ''}"></i>`).join('')}</span>`;
@@ -101,10 +101,10 @@
       return `<nav class="l-nav${navOpen ? ' show' : ''}" aria-label="Nội dung khóa học">
         <button class="l-toggle" data-act="navtoggle" aria-expanded="${navOpen}"><span><span class="k">Buổi ${S.no} › ${esc(curName)}</span><b>Nội dung khóa học</b></span><span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
         <div class="l-panel">
-          <div class="h"><b>Khóa VSTEP</b><small>${A.VSTEP_SESSIONS.length + A.VSTEP_UPCOMING.length} buổi · ${A.VSTEP_SESSIONS.length} buổi đang mở</small>
+          <div class="h"><div class="row" style="flex-wrap:nowrap"><b>Khóa VSTEP</b><button class="switch" role="switch" data-act="unlockall" aria-checked="${!!store.get().unlockAll}" title="Mở khóa toàn bộ các buổi và phần"><span class="sw-l">Mở khóa toàn bộ</span><span class="sw" aria-hidden="true"><i></i></span></button></div><small>${A.VSTEP_SESSIONS.length + A.VSTEP_UPCOMING.length} buổi · ${A.VSTEP_SESSIONS.length} buổi đang mở</small>
             <div class="legend" style="margin-top:10px"><span><i style="background:var(--red)"></i>Đang làm</span><span><i style="background:var(--grn)"></i>Đúng</span><span><i style="background:#F4A6AC"></i>Sai</span><span><i style="background:var(--soft);border:1px solid var(--line2)"></i>Chưa làm</span></div></div>
           ${sesHtml}${up}
-          <p class="l-rule">${icon.lock(13)} Phần và buổi sau mở khi phần/buổi trước đúng từ 90%.</p>
+          <p class="l-rule">${icon.lock(13)} ${store.get().unlockAll ? 'Đang mở khóa toàn bộ. Tắt nút gạt để học theo thứ tự (cần đạt 90%).' : 'Phần và buổi sau mở khi phần/buổi trước đúng từ 90%.'}</p>
         </div>
       </nav>`;
     }
@@ -386,6 +386,7 @@
       onClick(b) {
         const d = b.dataset;
         if (d.act === 'navtoggle') { navOpen = !navOpen; return draw(); }
+        if (d.act === 'unlockall') { const st = store.get(); st.unlockAll = !st.unlockAll; store.save(); A.toast(st.unlockAll ? 'Đã mở khóa toàn bộ buổi và phần' : 'Đã bật lại khóa: cần đạt 90% để mở phần sau'); if (!st.unlockAll) { while (L.part > 0 && !unlocked(L.part)) L.part--; G = fresh(); } return draw(); }
         if (d.ses) { const si = A.VSTEP_SESSIONS.findIndex((x) => x.id === d.ses); if (!A.sessionUnlocked(si)) return A.toast(`Buổi này đang khóa. Hãy đạt từ 90% ở Buổi ${si} trước nhé.`); if (openSes.has(d.ses)) openSes.delete(d.ses); else openSes.add(d.ses); return draw(); }
         if (d.goto) { const [gs, gp] = d.goto.split(':'); const os = A.findSession(gs), si = A.VSTEP_SESSIONS.indexOf(os); if (!partOpen(os, si, +gp)) return A.toast('Phần này đang khóa.'); store.lesson(gs).part = +gp; store.save(); location.hash = '#/learn/' + gs; return; }
         const lockedMsg = (pi) => A.toast(`Phần này đang khóa. Hãy đạt từ 90% ở phần ${pi} trước nhé.`);
