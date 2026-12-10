@@ -113,16 +113,18 @@
   };
 
   /* ---------- Danh sách khóa học ---------- */
-  A.views.courses = () => ({
+  A.views.courses = () => { let ex = 'all'; return {
     title: 'Khóa học',
+    onClick(b) { if (b.dataset.ex) { ex = b.dataset.ex; return true; } },
     html() {
-      const mine = A.COURSES.filter((c) => c.owned), other = A.COURSES.filter((c) => !c.owned);
+      const mine = A.COURSES.filter((c) => c.owned), others = A.COURSES.filter((c) => !c.owned), other = others.filter((c) => ex === 'all' || c.exam === ex);
+      const exams = ['all', ...new Set(others.map((c) => c.exam))];
       return `<section class="stack"><div class="sec-h"><h2>Khóa đã mua</h2><span class="muted" style="font-size:14px">${mine.length} khóa</span></div>
         <div class="grid g-2">${mine.map((c) => A.courseCard(c, true)).join('')}</div></section>
-        <section class="stack"><div class="sec-h"><h2>Khóa học khác</h2><span class="muted" style="font-size:14px">Theo kỳ thi và mục tiêu đầu ra</span></div>
+        <section class="stack"><div class="sec-h"><h2>Khóa học khác</h2><div class="filters" role="tablist" aria-label="Lọc theo kỳ thi">${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e === 'all' ? 'Tất cả' : e} <small>${e === 'all' ? others.length : others.filter((c) => c.exam === e).length}</small></button>`).join('')}</div></div>
         <div class="grid g-other">${other.map((c) => A.courseCard(c)).join('')}</div></section>`;
     }
-  });
+  }; };
 
   /* ---------- Trang khóa học ---------- */
   A.views.course = (id) => {
