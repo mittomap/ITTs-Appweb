@@ -1304,3 +1304,7 @@ button.ses-h:hover{background:var(--soft2)}
 /* Mọi popup: không để thanh cuộn hệ thống phá góc bo, vẫn cuộn được bằng chuột/cảm ứng */
 .dlg{max-height:calc(100dvh - 32px);overscroll-behavior:contain;scrollbar-width:none}
 .dlg::-webkit-scrollbar{display:none}
+
+/* Bộ sưu tập từ vựng thành module: topic khóa */
+.vt-card.locked .vt-cover{filter:grayscale(.55) opacity(.8)}
+.vt-lock{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-size:12px;font-weight:700}

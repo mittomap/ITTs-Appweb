@@ -56,7 +56,7 @@
       title: 'Sổ tay từ vựng',
       html() {
         const all = A.vocabList(), k = all.filter((v) => known()[v.w]).length, pct = all.length ? Math.round(k / all.length * 100) : 0;
-        return `${A.vcrumb([['Bộ sưu tập từ vựng', '#/vocab'], ['Sổ tay của tôi']])}<section class="card pad v-head">
+        return `${A.vcrumb([['Module khác', '#/more'], ['Bộ sưu tập từ vựng', '#/vocab'], ['Sổ tay của tôi']])}<section class="card pad v-head">
             <div class="ring" style="--p:${pct};width:72px;height:72px"><span style="width:58px;height:58px">${pct}%</span></div>
             <div><div class="eyebrow">Từ vựng của bạn</div><h2 style="font-size:24px">${k}/${all.length} từ đã thuộc</h2><p class="muted" style="font-size:14px">Gom từ các buổi học và các chủ đề hay gặp trong đề VSTEP. Bấm loa để nghe, đánh dấu từ đã thuộc để ôn phần còn lại.</p></div></section>
           <div class="row v-tools">

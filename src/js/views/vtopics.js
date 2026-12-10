@@ -17,14 +17,18 @@
     <text x="95" y="128" font-size="74" text-anchor="middle">${t.art[0]}</text><text x="210" y="112" font-size="88" text-anchor="middle">${t.art[1]}</text><text x="315" y="138" font-size="62" text-anchor="middle">${t.art[2]}</text></svg>`;
 
   A.views.vocab = (tid) => {
-    const T = tid ? A.vtopic(tid) : null;
+    let T = tid ? A.vtopic(tid) : null;
     if (tid && !T) return A.views.notFound();
+    const lk = (t) => A.modLocked('vocab', A.VTOPICS.indexOf(t));
+    if (T && lk(T)) { setTimeout(() => A.showModule('vocab'), 50); T = null; }
+    const MC = ['Module khác', '#/more'];
     function list() {
       const nb = Object.keys(NB()).length;
-      return `${A.vcrumb([['Bộ sưu tập từ vựng', '#/vocab'], ['Topic']])}
+      return `${A.vcrumb([MC, ['Bộ sưu tập từ vựng', '#/vocab'], ['Topic']])}
         <div class="row vt-head"><h2>Danh sách Topic</h2><a class="btn b-o btn-sm" href="#/vocab/mine">${icon.cards(16)} Sổ tay của tôi${nb ? ` (${nb})` : ''}</a></div>
-        <div class="vt-grid">${A.VTOPICS.map((t) => { const n = done(t), N = t.words.length; return `<a class="vt-card" href="#/vocab/t/${t.id}">
-          <div class="vt-img">${cover(t)}<span class="vt-lvl">${t.level}</span></div>
+        ${A.modOwned('vocab') ? '' : `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES.vocab.trial} topic đầu</b> miễn phí. Mở khóa cả ${A.VTOPICS.length} topic với giá ${A.money(A.MODULES.vocab.price)}. Sổ tay của tôi luôn dùng miễn phí.</span><button class="btn btn-sm b-o combo-btn" data-buymod="vocab">${icon.cart(16)} Mua module</button></div>`}
+        <div class="vt-grid">${A.VTOPICS.map((t) => { const n = done(t), N = t.words.length, L = lk(t); return `<a class="vt-card${L ? ' locked' : ''}" href="#/vocab/t/${t.id}"${L ? ' data-buymod="vocab"' : ''}>
+          <div class="vt-img">${cover(t)}<span class="vt-lvl">${t.level}</span>${L ? `<span class="vt-lock">${icon.lock(14)} Mua để mở</span>` : ''}</div>
           <div class="vt-body"><h3>${esc(t.name)}</h3><small>${esc(t.vi)}</small>
           <div class="vt-prog"><span class="vt-bar"><i style="width:${Math.round(n / N * 100)}%"></i></span><span>${n}/${N}</span></div></div></a>`; }).join('')}</div>`;
     }
@@ -41,7 +45,7 @@
         <td data-h="Đồng nghĩa">${esc(w[8]).split(', ').join('<br>') || '<span class="muted">–</span>'}</td>
         <td data-h="Ví dụ" class="c-ex">${esc(w[9])}</td></tr>`; }).join('');
       const n = done(T);
-      return `${A.vcrumb([['Bộ sưu tập từ vựng', '#/vocab'], ['Topic', '#/vocab'], [T.name]])}
+      return `${A.vcrumb([MC, ['Bộ sưu tập từ vựng', '#/vocab'], [T.name]])}
         <div class="row vt-head"><div><h2>Topic ${esc(T.name)}</h2><p class="muted">${esc(T.vi)} · ${T.words.length} từ · Cấp độ ${T.level} · Đã lưu ${n}/${T.words.length} vào sổ tay</p></div><a class="btn b-o btn-sm" href="#/vocab/mine">${icon.cards(16)} Sổ tay của tôi</a></div>
         <div class="vt-table-wrap" tabindex="0" aria-label="Bảng từ vựng"><table class="vt-table">
           <thead><tr><th class="c-add"><button class="vt-plus head${all ? ' on' : ''}" data-nball aria-label="${all ? 'Bỏ tất cả khỏi sổ tay' : 'Thêm tất cả vào sổ tay'}" title="${all ? 'Bỏ tất cả khỏi sổ tay' : 'Thêm tất cả vào sổ tay'}">${all ? icon.check(18) : plus()}</button></th><th>New word</th><th>Image</th><th>Meaning in English</th><th>Meaning in Vietnamese</th><th>Level</th><th>Antonyms</th><th>Synonyms</th><th>Example</th></tr></thead>
