@@ -105,7 +105,7 @@
           <div class="mod-foot"><div class="mod-price"><b>${A.money(M.price)}</b><small>/ module</small></div><div class="row" style="gap:8px"><a class="btn b-o" href="${M.href}">${own ? 'Vào học' : 'Dùng thử'}</a>${own ? '' : `<button class="btn b-r" data-buymod="${M.id}">${icon.cart(16)} Mua</button>`}</div></div></div></article>`;
       };
       const CT = A.copyTexts ? A.copyTexts() : [], tN = CT.length, tF = ['short', 'para', 'essay'].reduce((a, l) => a + Math.min(A.MODULES.type.trial, CT.filter((x) => x.lv === l).length), 0);
-      return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Mua thêm</div><h2 style="font-size:24px">Module khác</h2><p class="muted" style="font-size:14px">Học thêm kỹ năng ngoài khóa chính. Mỗi module dùng thử miễn phí vài bài đầu, mua một lần ${A.money(100000)} để mở toàn bộ.</p></div></section>
+      return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Mua thêm</div><h2 style="font-size:24px">Module khác</h2><p class="muted" style="font-size:14px">Học thêm kỹ năng ngoài khóa chính. Mỗi module dùng thử miễn phí vài bài đầu, mua một lần ${A.money(100000)} để mở toàn bộ. <b>Mua từ 2 module giảm 10% tổng.</b></p></div></section>
         <div class="mod-grid">${card(A.MODULES.type, tN, `<span>Aa</span><small>⌨️ 60 từ/phút</small>`, tF)}${card(A.MODULES.dict, tN, `<span>🎧</span><small>Nghe · gõ · so đáp án</small>`, tF)}${card(A.MODULES.pic, A.PIC_SETS.length, `<span>🍎🐶🚲</span><small>apple · dog · bicycle</small>`, A.MODULES.pic.trial)}</div>`;
     }
   });

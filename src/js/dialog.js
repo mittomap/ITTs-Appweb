@@ -35,7 +35,7 @@
   /* Poster combo chấm Viết + Nói (nội dung chi tiết sẽ cập nhật) */
   A.COMBO = { name: 'Combo chấm Viết + Nói', price: 2000000 };
   A.comboBtn = () => `<button class="btn btn-sm b-o combo-btn" data-combo>${A.icon.cart(18)} Mua combo chấm bài</button>`;
-  A.showCombo = () => A.dialog({
+  A.showComboPoster = () => A.dialog({
     cls: 'dlg-combo', title: A.COMBO.name,
     art: `<div class="cb-badge">${A.icon.cart(16)} Gói Tutor chấm bài</div>`,
     html: `<p class="cb-sub">Tutor chấm và chữa chi tiết bài Viết và bài Nói của bạn theo tiêu chí VSTEP.</p>

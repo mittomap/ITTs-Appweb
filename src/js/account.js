@@ -16,6 +16,7 @@
   A.renewBase = () => A.account().items.filter((x) => x.kind === 'Khóa học').map((x) => [x.name, x.price || A.COURSE_PAID[x.name] || 0]);
   A.renewPlans = () => { const base = A.renewBase().reduce((s, x) => s + x[1], 0); return A.RENEW.map((r) => ({ id: 'm' + r.months, name: 'Gia hạn ' + r.months + ' tháng', kind: 'Gói gia hạn · ' + Math.round(r.rate * 100) + '% giá gốc', months: r.months, rate: r.rate, price: round10k(base * r.rate), perMonth: round10k(base * r.rate / r.months) })); };
   A.EXTRA_MONTHS = { module: 3, combo: 3, course: 6 };
+  A.MODULE_OFF = 0.1; /* mua từ 2 module giảm 10% tổng */
 
   /* Dữ liệu mẫu: mua khóa B1 kèm gói 6 tháng, sau đó mua thêm khóa B2 (+6 tháng) */
   A.account = () => {
@@ -38,51 +39,100 @@
   const plusSvg = (s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`;
   const state = (left) => left <= 0 ? ['t-red', 'Đã hết hạn'] : left <= 30 ? ['t-amb', 'Sắp hết hạn'] : ['t-grn', 'Đang hoạt động'];
 
+  /* Mentor: tính theo buổi (dữ liệu giá đã chốt: 120.000đ/buổi, combo 5 buổi giảm 10%) */
+  A.MENTOR_PRICE = 120000;
+  A.MENTOR = [
+    { id: 'mt1', name: 'Buổi lẻ', qty: true, months: 0, sub: '120.000đ/buổi' },
+    { id: 'mt5', name: 'Combo 5 buổi', price: 540000, months: 0, sub: 'Giảm 10% · gốc 600.000đ', best: true },
+    { id: 'combo', name: 'Combo chấm Viết + Nói', price: 2000000, months: 3, sub: 'Tutor chấm và chữa bài Viết, Nói' }
+  ];
+  A.mentor = () => {
+    const st = store.get();
+    if (!st.mentor) { st.mentor = { buys: [{ name: 'Combo Mentor 5 buổi', n: 5, at: +d0(Date.now() - 40 * DAY), price: 540000 }], used: 3 }; store.save(); }
+    const M = st.mentor, total = M.buys.reduce((t, x) => t + x.n, 0);
+    return { buys: M.buys, used: M.used, total, left: Math.max(0, total - M.used) };
+  };
+
   /* Thẻ trên Trang chủ */
   A.accountCard = () => {
     const a = A.account(), s = state(a.left);
     return `<section class="card pad acc-card"><div class="acc-main"><div class="eyebrow">Thời hạn tài khoản</div>
       <div class="acc-days"><b>Còn ${a.left} ngày</b><span class="tag ${s[0]}">${s[1]}</span></div>
-      <p class="muted">Hết hạn ${A.fmtDate(a.end)} · tổng ${a.months} tháng</p>
+      <p class="muted">Hết hạn ${A.fmtDate(a.end)}</p>
       <div class="acc-bar" role="progressbar" aria-label="Thời hạn còn lại" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${a.pct}"><i style="width:${a.pct}%"></i></div></div>
-      <button class="acc-plus" data-renew aria-label="Gia hạn hoặc mua thêm" title="Gia hạn / mua thêm">${plusSvg()}</button></section>`;
+      <button class="acc-plus" data-renew aria-label="Mua thêm: gia hạn, Mentor, Module" title="Mua thêm">${plusSvg()}</button></section>`;
   };
 
-  /* Danh sách trong Hồ sơ */
+  /* Hồ sơ: chỉ tóm tắt + danh sách đã sở hữu, mua ở một nút duy nhất */
   A.accountTable = () => {
-    const a = A.account(), s = state(a.left), own = Object.keys(store.get().modules || {}).filter((k) => store.get().modules[k]);
-    const rows = a.items.concat(own.map((k) => ({ name: 'Module ' + A.MODULES[k].name, kind: 'Module', at: store.get().modules[k], months: A.EXTRA_MONTHS.module })));
-    return `<section class="card pad stack" id="account"><div class="row"><div><h2 style="font-size:18px">Khóa học & gói đã mua</h2><p class="muted" style="font-size:14px">Mọi khóa, module và gói dùng chung một hạn tài khoản. Mua thêm được cộng đúng số tháng của gói.</p></div><button class="btn btn-sm b-o" data-renew>${plusSvg(16)} Gia hạn / mua thêm</button></div>
-      <div class="acc-sum"><div><small>Hạn dùng</small><b>${A.fmtDate(a.end)}</b></div><div><small>Còn lại</small><b>${a.left} ngày</b></div><div><small>Tổng thời hạn</small><b>${a.months} tháng</b></div><div><small>Trạng thái</small><span class="tag ${s[0]}">${s[1]}</span></div></div>
-      <div class="acc-renew"><b>Bảng giá gia hạn</b><span class="muted">theo giá gốc ${A.money(A.renewBase().reduce((s, x) => s + x[1], 0))} cho gói 6 tháng</span><div class="acc-renew-row">${A.renewPlans().map((p) => `<button class="acc-rp" data-renew><b>${p.months} tháng</b><span>${A.money(p.price)}</span><small>${Math.round(p.rate * 100)}% giá gốc · ${A.money(p.perMonth)}/tháng</small></button>`).join('')}</div></div>
-      <div class="acc-table-wrap"><table class="acc-table"><thead><tr><th>Khóa / gói</th><th>Loại</th><th>Ngày mua</th><th>Giá mua</th><th>Cộng thêm</th><th>Ngày hết hạn</th><th>Còn lại</th></tr></thead>
-      <tbody>${rows.map((x) => `<tr><td data-h="Khóa / gói"><b>${esc(x.name)}</b></td><td data-h="Loại">${esc(x.kind)}</td><td data-h="Ngày mua">${A.fmtDate(x.at)}</td><td data-h="Giá mua">${x.price || A.COURSE_PAID[x.name] ? A.money(x.price || A.COURSE_PAID[x.name]) : (A.MODULES && x.kind === 'Module' ? A.money(100000) : '–')}</td><td data-h="Cộng thêm">+${x.months} tháng</td><td data-h="Ngày hết hạn">${A.fmtDate(a.end)}</td><td data-h="Còn lại">${a.left} ngày</td></tr>`).join('')}</tbody></table></div></section>`;
+    const a = A.account(), s = state(a.left), M = A.mentor(), mods = store.get().modules || {};
+    const own = a.items.map((x) => [x.name, 'Mua ' + A.fmtDate(x.at), 'Dùng đến ' + A.fmtDate(a.end), '📘'])
+      .concat(M.buys.map((x) => [x.name, 'Mua ' + A.fmtDate(x.at), 'Còn ' + M.left + '/' + M.total + ' buổi', '🧑‍🏫']))
+      .concat(Object.keys(mods).filter((k) => mods[k] && A.MODULES[k]).map((k) => ['Module ' + A.MODULES[k].name, 'Mua ' + A.fmtDate(mods[k]), 'Dùng đến ' + A.fmtDate(a.end), '🧩']));
+    return `<section class="card pad stack" id="account"><div class="row"><h2 style="font-size:18px">Tài khoản của tôi</h2><button class="btn btn-sm b-r" data-renew>${plusSvg(16)} Mua thêm</button></div>
+      <div class="acc-sum"><div><small>Hạn dùng</small><b>${A.fmtDate(a.end)}</b><span class="tag ${s[0]}">${s[1]}</span></div><div><small>Còn lại</small><b>${a.left} ngày</b></div><div><small>Buổi Mentor</small><b>Còn ${M.left} buổi</b></div></div>
+      <div class="acc-own">${own.map((x) => `<div class="acc-item"><span class="acc-ic" aria-hidden="true">${x[3]}</span><div><b>${esc(x[0])}</b><small>${x[1]}</small></div><span class="acc-end">${x[2]}</span></div>`).join('')}</div></section>`;
   };
 
-  /* Hộp gia hạn / mua thêm: chọn gói, xem trước hạn mới, nhắn Tutor */
-  A.showRenew = () => {
+  /* Bảng mua: 3 tab tách rời, gói khuyên dùng chọn sẵn, tổng tiền và 1 nút xác nhận */
+  const TABS = [['app', 'Gói app'], ['mentor', 'Mentor'], ['module', 'Module']];
+  A.showShop = (tab, sel) => {
     const a = A.account();
-    const plans = A.renewPlans(), base = A.renewBase();
-    const opts = plans.map((p) => [p.id, p.name, p.kind + ' · ' + A.money(p.perMonth) + '/tháng', p.months, p.price])
-      .concat(Object.values(A.MODULES || {}).filter((m) => !A.modOwned(m.id)).map((m) => ['mod-' + m.id, 'Module ' + m.name, 'Module', A.EXTRA_MONTHS.module, m.price]))
-      .concat(A.COMBO ? [['combo', A.COMBO.name, 'Combo', A.EXTRA_MONTHS.combo, A.COMBO.price]] : []);
-    let pick = opts[2] || opts[0];
-    const newEnd = (o) => A.fmtDate(addM(a.end, o[3]));
-    const onChange = (e) => { if (e.target.name !== 'acc-plan') return; pick = opts.find((o) => o[0] === e.target.value); const el = document.getElementById('acc-new'); if (el) el.textContent = newEnd(pick); };
-    document.addEventListener('change', onChange);
-    return A.dialog({
-      cls: 'dlg-combo dlg-renew', title: 'Gia hạn / mua thêm',
-      art: `<div class="cb-badge">${plusSvg(14)} Còn ${a.left} ngày · hết hạn ${A.fmtDate(a.end)}</div>`,
-      html: `<p class="cb-sub">Mỗi gói, module hoặc combo mua thêm sẽ cộng đúng số tháng của gói vào hạn tài khoản.</p>
-        <div class="acc-formula"><b>Cách tính giá gia hạn</b><span>Giá gốc các khóa đang có: ${base.map((x) => esc(x[0].replace('Khóa ', '')) + ' ' + A.money(x[1])).join(' + ')} = <b>${A.money(base.reduce((s, x) => s + x[1], 0))}</b> (gói gốc 6 tháng).</span><span>3 tháng = 30% · 6 tháng = 50% · 12 tháng = 80% giá gốc. Gói càng dài, giá mỗi tháng càng rẻ.</span></div>
-        <div class="acc-opts" role="radiogroup" aria-label="Chọn gói">${opts.map((o) => `<label class="acc-opt"><input type="radio" name="acc-plan" value="${o[0]}" ${o === pick ? 'checked' : ''}><span><b>${esc(o[1])}</b><small>${esc(o[2])}</small></span><em><b>${o[4] ? A.money(o[4]) : 'Liên hệ'}</b><small>+${o[3]} tháng</small></em></label>`).join('')}</div>
-        <p class="acc-preview">Hạn mới sau khi mua: <b id="acc-new">${newEnd(pick)}</b></p>
-        <p class="cb-note">Giá và số tháng là dữ liệu mẫu, chỉnh trong account.js. Bấm bên dưới để nhắn Tutor đăng ký.</p>`,
-      ok: 'Nhắn Tutor đăng ký', cancel: 'Để sau'
-    }).then((ok) => {
-      document.removeEventListener('change', onChange);
-      if (ok) window.dispatchEvent(new CustomEvent('tutor:open', { detail: `Em muốn mua ${pick[1]} (+${pick[3]} tháng${pick[4] ? ', ' + A.money(pick[4]) : ''}). Hạn hiện tại: ${A.fmtDate(a.end)}.` }));
+    let cur = TABS.some((t) => t[0] === tab) ? tab : 'app', qty = 1;
+    const pickOf = { app: 'm12', mentor: 'mt5' };
+    const modSel = new Set(cur === 'module' && sel ? [sel] : []);
+    if (sel && cur !== 'module') pickOf[cur] = sel;
+    const newEnd = (m) => A.fmtDate(addM(a.end, m));
+    const opt = (o, on, type) => `<label class="sh-opt${on ? ' on' : ''}${o.owned ? ' owned' : ''}"><input type="${type}" name="sh-${cur}" value="${o.id}" ${on ? 'checked' : ''} ${o.owned ? 'disabled' : ''}>
+      <span class="sh-tx"><b>${esc(o.name)}${o.best ? ' <i class="sh-best">Khuyên dùng</i>' : ''}</b><small>${o.sub}</small></span>
+      ${o.qty ? `<span class="qty"><button type="button" data-qty="-1" aria-label="Bớt 1 buổi">−</button><b>${qty}</b><button type="button" data-qty="1" aria-label="Thêm 1 buổi">+</button></span>` : ''}
+      <span class="sh-price">${o.owned ? 'Đã có' : A.money(o.qty ? qty * A.MENTOR_PRICE : o.price)}</span></label>`;
+    function cart() {
+      if (cur === 'app') { const p = A.renewPlans().find((x) => x.id === pickOf.app); return p && { name: p.name, price: p.price, months: p.months }; }
+      if (cur === 'mentor') { const m = A.MENTOR.find((x) => x.id === pickOf.mentor); return m && { name: m.qty ? 'Mentor ' + qty + ' buổi' : m.id === 'combo' ? m.name : 'Mentor ' + m.name.toLowerCase(), price: m.qty ? qty * A.MENTOR_PRICE : m.price, months: m.months }; }
+      const O = Object.values(A.MODULES).filter((m) => modSel.has(m.id) && !A.modOwned(m.id)); if (!O.length) return null;
+      const sum = O.reduce((t, m) => t + m.price, 0), off = O.length >= 2 ? Math.round(sum * A.MODULE_OFF) : 0;
+      return { name: O.map((m) => 'Module ' + m.name).join(' + '), price: sum - off, off, months: O.length * A.EXTRA_MONTHS.module };
+    }
+    function body() {
+      let list;
+      if (cur === 'app') list = A.renewPlans().map((p) => opt({ id: p.id, name: p.months + ' tháng', sub: A.money(p.perMonth) + '/tháng', price: p.price, best: p.months === 12 }, pickOf.app === p.id, 'radio')).join('')
+        + `<details class="sh-how"><summary>Cách tính giá</summary>Theo giá gốc các khóa đang có (${A.money(A.renewBase().reduce((t, x) => t + x[1], 0))}, gói 6 tháng): 3 tháng 30%, 6 tháng 50%, 12 tháng 80%.</details>`;
+      else if (cur === 'mentor') list = A.MENTOR.map((m) => opt(m, pickOf.mentor === m.id, 'radio')).join('') + `<p class="sh-note">Bạn đang còn ${A.mentor().left} buổi Mentor.</p>`;
+      else list = Object.values(A.MODULES).map((m) => opt({ id: m.id, name: m.name, sub: 'Dùng thử miễn phí vài bài đầu', price: m.price, owned: A.modOwned(m.id) }, modSel.has(m.id), 'checkbox')).join('') + `<p class="sh-note">Mua từ 2 module giảm 10% tổng.</p>`;
+      const c = cart();
+      return `<div class="sh-list">${list}</div><div class="sh-cart">${c ? `<div><span>${esc(c.name)}</span>${c.off ? `<small class="sh-off">Đã giảm ${A.money(c.off)}</small>` : ''}${c.months ? `<small>Hạn mới: <b>${newEnd(c.months)}</b></small>` : ''}</div><b>${A.money(c.price)}</b>` : '<div><span class="muted">Chọn một mục để tiếp tục</span></div>'}</div>`;
+    }
+    const paint = () => {
+      const el = document.getElementById('shop-body'); if (!el) return;
+      el.innerHTML = body();
+      document.querySelectorAll('[data-shoptab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.shoptab === cur));
+      const ok = document.querySelector('.dlg [data-dlg="1"]'), c = cart();
+      if (ok) { ok.disabled = !c; ok.textContent = c ? 'Đăng ký · ' + A.money(c.price) : 'Đăng ký'; }
+    };
+    const onChange = (e) => {
+      const n = e.target.name; if (!n || n.indexOf('sh-') !== 0) return;
+      if (cur === 'module') { if (e.target.checked) modSel.add(e.target.value); else modSel.delete(e.target.value); } else pickOf[cur] = e.target.value;
+      paint();
+    };
+    const onClick = (e) => {
+      const q = e.target.closest && e.target.closest('[data-qty]');
+      if (q) { e.preventDefault(); e.stopPropagation(); qty = Math.max(1, Math.min(20, qty + +q.dataset.qty)); pickOf.mentor = 'mt1'; return paint(); }
+      const b = e.target.closest && e.target.closest('[data-shoptab]');
+      if (b) { e.stopPropagation(); cur = b.dataset.shoptab; paint(); }
+    };
+    document.addEventListener('change', onChange); document.addEventListener('click', onClick, true);
+    const html = `<div class="shop-tabs" role="tablist" aria-label="Loại sản phẩm">${TABS.map((t) => `<button role="tab" data-shoptab="${t[0]}" aria-selected="${t[0] === cur}">${t[1]}</button>`).join('')}</div><div id="shop-body" role="tabpanel">${body()}</div>`;
+    const p = A.dialog({ cls: 'dlg-shop', title: 'Mua thêm', art: `<div class="cb-badge">Còn ${a.left} ngày · hết hạn ${A.fmtDate(a.end)}</div>`, html, ok: 'Đăng ký' });
+    setTimeout(paint, 0);
+    return p.then((ok) => {
+      document.removeEventListener('change', onChange); document.removeEventListener('click', onClick, true);
+      const c = cart();
+      if (ok && c) window.dispatchEvent(new CustomEvent('tutor:open', { detail: `Em muốn đăng ký ${c.name} (${A.money(c.price)}${c.off ? ', đã giảm 10%' : ''}${c.months ? ', +' + c.months + ' tháng' : ''}).` }));
     });
   };
-  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-renew]'); if (b) { e.preventDefault(); e.stopPropagation(); A.showRenew(); } }, true);
+  A.showRenew = () => A.showShop('app');
+  A.showModule = (id) => A.showShop('module', id);
+  A.showCombo = () => A.showShop('mentor', 'combo');
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-renew],[data-shop]'); if (b) { e.preventDefault(); e.stopPropagation(); A.showShop(b.dataset.shop || 'app'); } }, true);
 })(window.App);
