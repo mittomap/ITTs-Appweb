@@ -11,9 +11,9 @@
   A.COURSES = [
     { id: 'vstep-a2', exam: 'VSTEP', target: 'A2', targetName: 'Nền tảng A2', band: 'Pre-VSTEP · cầu nối sang B1', owned: false, content: false, sessions: 24, mins: 120, price: 4000000,
       short: 'Xây nền ngữ pháp, từ vựng A1–A2 và làm quen dạng đề VSTEP trước khi vào khóa B1.' },
-    { id: 'vstep-b1', exam: 'VSTEP', target: 'B1', targetName: 'Bậc 3 (B1)', band: 'Điểm VSTEP 4.0–5.5', owned: true, content: true, sessions: 30, mins: 120,
-      short: 'Đạt B1 với đủ 4 kỹ năng theo đúng dạng đề VSTEP bậc 3–5, có 2 Full Mock trên máy và chữa 1-1.' },
-    { id: 'vstep-b2', exam: 'VSTEP', target: 'B2', targetName: 'Bậc 4 (B2)', band: 'Điểm VSTEP 6.0–8.0', owned: true, content: false, sessions: 36, mins: 120,
+    { id: 'vstep-b1', exam: 'VSTEP', target: 'B1', targetName: 'Đạt B1', band: 'Điểm VSTEP 4.0–5.5', owned: true, content: true, sessions: 30, mins: 120,
+      short: 'Đạt B1 với đủ 4 kỹ năng theo đúng dạng đề VSTEP B1–C1, có 2 Full Mock trên máy và chữa 1-1.' },
+    { id: 'vstep-b2', exam: 'VSTEP', target: 'B2', targetName: 'Đạt B2', band: 'Điểm VSTEP 6.0–8.0', owned: true, content: false, sessions: 36, mins: 120,
       short: 'Bứt tốc lên B2: đọc bài học thuật, nghe bài giảng, luận 4 dạng, nói lập luận chủ đề xã hội.' },
     { id: 'vstep-ld', title: 'VSTEP Luyện đề', exam: 'VSTEP', target: '6', lvlLabel: 'Full test', targetName: 'Giữ vững B1 / B2', band: 'Học ngay trước kỳ thi', owned: false, content: false, sessions: 12, mins: 120, price: 2500000,
       short: 'Luyện đề cấp tốc: 6 full test đúng giờ thi thật, chữa Nói và Viết 1-1 sau mỗi đề.' },
@@ -46,10 +46,10 @@
     { skill: 'speaking', time: '12 phút', parts: '3 phần', what: 'Tương tác xã hội, thảo luận giải pháp, phát triển chủ đề' }
   ];
   A.VSTEP_LEVELS = [
-    { band: 'Dưới 4.0', level: 'Không xét', note: 'Chưa đạt bậc 3' },
-    { band: '4.0 – 5.5', level: 'Bậc 3 (B1)', note: 'Giao tiếp các tình huống quen thuộc' },
-    { band: '6.0 – 8.0', level: 'Bậc 4 (B2)', note: 'Trình bày, lập luận rõ ràng' },
-    { band: '8.5 – 10', level: 'Bậc 5 (C1)', note: 'Sử dụng linh hoạt, hiệu quả' }
+    { band: 'Dưới 4.0', level: 'Không xét', note: 'Chưa đạt B1' },
+    { band: '4.0 – 5.5', level: 'B1', note: 'Giao tiếp các tình huống quen thuộc' },
+    { band: '6.0 – 8.0', level: 'B2', note: 'Trình bày, lập luận rõ ràng' },
+    { band: '8.5 – 10', level: 'C1', note: 'Sử dụng linh hoạt, hiệu quả' }
   ];
   A.vstepLevel = (s) => s >= 8.5 ? 'C1' : s >= 6 ? 'B2' : s >= 4 ? 'B1' : 'Chưa đạt B1';
 })(window.App);

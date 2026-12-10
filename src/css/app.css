@@ -1545,3 +1545,49 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .dif.d1{background:#E6F6EC;color:#1E7A43}.dif.d2{background:#FFF4DE;color:#9A5B00}.dif.d3{background:#F1EAFE;color:#6A3BC2}
 .dif-f{margin:0}
 .test-card .tc-acts{justify-content:space-between}
+/* Flashcard có hình: emoji theo nghĩa từ, từ trừu tượng dùng hình chủ đề làm nền mờ */
+.fc.fc-art{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--fc1),var(--fc2))}
+.fc.fc-art::after{content:attr(data-pic);position:absolute;right:-6px;bottom:-14px;font-size:76px;line-height:1;opacity:.16;pointer-events:none}
+.fc.fc-art>*{position:relative;z-index:1}
+.fc-pic{font-style:normal;font-size:30px;line-height:1}
+.fc.fc-topic .fc-pic{display:none}
+.fc.fc-topic::after{opacity:.26}
+.fc.fc-art i{color:#3F4552}
+.fc.fc-art b{color:#A61E2A}
+.fc.fc-art span{background:rgba(255,255,255,.75);color:#5B6170}
+.fc.fc-art.on span{background:#E3F6EA;color:#1E7A43}
+.vflash .f-front{background:linear-gradient(135deg,var(--fc1,var(--card)),var(--fc2,var(--card)));overflow:hidden}
+.vf-pic{font-style:normal;font-size:56px;line-height:1}
+.vf-wm{position:absolute;right:-8px;bottom:-22px;font-style:normal;font-size:150px;line-height:1;opacity:.14;pointer-events:none}
+.vflash.fc-topic .vf-pic{display:none}
+.vflash.fc-topic .vf-wm{opacity:.26}
+.vflash .f-front>*:not(.vf-wm){position:relative}
+.vflash .f-front b{color:#1F2430}.vflash .f-front small,.vflash .f-front em{color:#4B5160}
+@media (max-width:600px){.fc-pic{font-size:24px}.fc.fc-art::after{font-size:58px}.vf-pic{font-size:44px}}
+/* Audit: tương phản */
+.dif small{opacity:1}
+.dif.d1 small{color:#2A6B45}.dif.d2 small{color:#7A4A00}.dif.d3 small{color:#55309E}
+[data-theme=dark] .dif.d1{background:rgba(52,178,104,.16);color:#7FE0A6}[data-theme=dark] .dif.d1 small{color:#A9EBC3}
+[data-theme=dark] .dif.d2{background:rgba(245,166,35,.16);color:#FFCB73}[data-theme=dark] .dif.d2 small{color:#FFDDA3}
+[data-theme=dark] .dif.d3{background:rgba(150,110,240,.18);color:#C8B2FF}[data-theme=dark] .dif.d3 small{color:#DCCDFF}
+[data-theme=dark] .filters button small{color:var(--ink2)}
+[data-theme=dark] .filters button[aria-pressed="true"] small{background:rgba(0,0,0,.3);color:inherit}
+[data-theme=dark] .exp-note.warn{background:rgba(245,166,35,.12);border-color:rgba(245,166,35,.35)}
+[data-theme=dark] .exp-note.bad{background:rgba(240,110,80,.12);border-color:rgba(240,110,80,.35)}
+[data-theme=dark] .shd-line{background:rgba(236,72,153,.1);border-color:rgba(236,72,153,.3)}
+[data-theme=dark] .l-toggle .k{color:var(--redI)}
+/* Dải nhắc có bản mới */
+.upd-bar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:var(--card);border:1.5px solid var(--line2);box-shadow:0 8px 24px rgba(20,24,40,.14);font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.upd-go{border:0;background:var(--redT);color:var(--redI);font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer}
+.upd-x{border:0;background:none;color:var(--mute);font-size:20px;line-height:1;width:30px;height:30px;border-radius:50%;cursor:pointer}
+@media (max-width:860px){.upd-bar{bottom:calc(76px + env(safe-area-inset-bottom))}}
+.tutor-fab.in-lesson.ev .tutor-bubble{display:flex}
+/* Bong bóng lời bé: câu dài thì xuống dòng, không tràn mép */
+.tutor-bubble{max-width:min(320px,calc(100vw - 64px))}
+.tb-txt{white-space:normal;text-align:left;line-height:1.4}
+@media (max-width:860px){.upd-bar{left:12px;transform:none;max-width:calc(100vw - 100px)}}
+/* Bài bị khóa: làm mờ nội dung nhưng giữ nhãn khóa và tên bài đọc rõ */
+.cp-item.locked,.pic-set.locked,.sh-set.locked,.ph-set.locked{opacity:1}
+.cp-item.locked>:not(.row),.pic-set.locked>:not(.row),.sh-set.locked>:not(.row):not(b),.ph-set.locked>:not(.row):not(b){opacity:.6}
+.locked .mod-lock.tag{color:var(--ink2)}
+[data-theme=dark] .mod-rule{background:rgba(80,140,230,.1);border-color:rgba(80,140,230,.3)}

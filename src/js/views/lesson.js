@@ -10,7 +10,7 @@
   const { esc, norm, icon, cam, store } = A;
   const KIND = {
     mc: ['Chọn đáp án', 't-pur'], order: ['Ghép câu', 't-blu'], match: ['Nối cặp', 't-amb'], type: ['Gõ đáp án', 't-grn'],
-    cards: ['Thẻ từ vựng', 't-red'], theory: ['Lý thuyết', 't-red'], dialogue: ['Lời thoại', 't-blu'], speak: ['Speaking', 't-red'], write: ['Writing', 't-amb']
+    cards: ['Flashcard', 't-red'], theory: ['Lý thuyết', 't-red'], dialogue: ['Lời thoại', 't-blu'], speak: ['Speaking', 't-red'], write: ['Writing', 't-amb']
   };
   const RIGHT = ['Đỉnh của chóp!', 'Ủa giỏi vậy trời?', 'Não to thật sự!', 'Chuẩn không cần chỉnh!', 'Ai cho bạn giỏi vậy?'];
   const WRONG = ['Ối dồi ôi, trật lất!', 'Toang nhẹ rồi bạn ơi', 'Sai mà vẫn duyên ghê', 'Não vừa đi uống trà sữa', 'Suýt đúng… xa lắm'];
@@ -51,7 +51,7 @@
       const p = pctAll();
       return `<header class="l-top">
         <div class="l"><a class="ib" href="#/course/vstep-b1" aria-label="Quay lại khóa VSTEP B1">${icon.back()}</a><h1>Buổi ${S.no} - ${esc(S.title)}</h1></div>
-        <div class="row" style="gap:12px">${(() => { const h = A.notesHas(S); return h.vocab || h.grammar ? `<button class="btn btn-sm b-o l-notes" data-notes="${S.id}:${h.vocab ? 'vocab' : 'grammar'}" aria-haspopup="dialog">${h.vocab ? icon.cards(16) : icon.book(16)}<span>${h.vocab && h.grammar ? 'Sổ tay' : h.vocab ? 'Sổ từ vựng' : 'Sổ ngữ pháp'}</span></button>` : ''; })()}<div class="ring" style="--p:${p}"><span>${p}%</span></div><span style="font-size:15px;font-weight:500;color:var(--mute)">${answered()}/${flat.length} hoạt động đã làm</span></div>
+        <div class="row" style="gap:12px">${(() => { const h = A.notesHas(S); return h.vocab || h.grammar ? `<button class="btn btn-sm b-o l-notes" data-notes="${S.id}:${h.vocab ? 'vocab' : 'grammar'}" aria-haspopup="dialog" aria-label="Mở ${h.vocab && h.grammar ? 'sổ tay' : h.vocab ? 'sổ từ vựng' : 'sổ ngữ pháp'}">${h.vocab ? icon.cards(16) : icon.book(16)}<span>${h.vocab && h.grammar ? 'Sổ tay' : h.vocab ? 'Sổ từ vựng' : 'Sổ ngữ pháp'}</span></button>` : ''; })()}<div class="ring" style="--p:${p}"><span>${p}%</span></div><span style="font-size:15px;font-weight:500;color:var(--mute)">${answered()}/${flat.length} hoạt động đã làm</span></div>
       </header>`;
     }
     /* Mở khóa: phần sau chỉ mở khi phần trước đạt ≥ 90% số trang đúng */
@@ -183,8 +183,8 @@
       }
       if (q.kind === 'cards') {
         return `<div class="q-body"><div class="flash">${q.items.map((w, i) => {
-          const on = G.flipped.includes(i);
-          return `<button class="fc${on ? ' on' : ''}" data-flip="${i}" aria-pressed="${on}"><b>${esc(w[0])}</b><i>${esc(w[2])}</i><span>${on ? esc(w[1]) : 'Bấm để xem nghĩa'}</span></button>`;
+          const on = G.flipped.includes(i), art = A.wordArt(w[0], 'Buổi ' + S.no);
+          return `<button class="fc fc-art${art.own ? '' : ' fc-topic'}${on ? ' on' : ''}" ${A.cardBg(art)} data-flip="${i}" aria-pressed="${on}"><em class="fc-pic" aria-hidden="true">${art.pic}</em><b>${esc(w[0])}</b><i>${esc(w[2])}</i><span>${on ? esc(w[1]) : 'Bấm để xem nghĩa'}</span></button>`;
         }).join('')}</div></div>`;
       }
       if (q.kind === 'order') {
@@ -284,7 +284,7 @@
       const p = part(), qi = PS(L.part).qi, showAns = ansKey === L.part + ':' + qi;
       const items = [p.pages[qi]].filter(Boolean).map((q) => { const i = qi;
         let head = 'Hoạt động ' + (i + 1) + ': ', bodyT = q.ex || '';
-        if (q.kind === 'cards') { head += 'Thẻ từ'; bodyT = q.items.map((w) => w[0] + ' = ' + w[1]).join(' · '); }
+        if (q.kind === 'cards') { head += 'Flashcard'; bodyT = q.items.map((w) => w[0] + ' = ' + w[1]).join(' · '); }
         else if (q.kind === 'speak') { head += 'Câu trả lời mẫu'; bodyT = q.sample; }
         else if (q.kind === 'write') { head += 'Bài mẫu'; bodyT = q.sample; }
         else if (q.kind === 'match') { head += 'Nối cặp'; bodyT = q.pairs.map((x) => x[0] + ' – ' + x[1]).join(' · '); }
@@ -324,6 +324,13 @@
       ps.xp += G.gain; store.addXP(G.gain);
       if (!right) ps.hearts = Math.max(0, ps.hearts - 1);
       G.pop = right && !soft; store.save();
+      /* Cho bé ở góc phải phản ứng với tình huống đặc biệt */
+      if (!soft && A.buddyEvent) {
+        ps.wrongRun = right ? 0 : (ps.wrongRun || 0) + 1;
+        if (!right && ps.hearts === 1) A.buddyEvent('lowHeart');
+        else if (!right && ps.wrongRun >= 2) A.buddyEvent('wrongStreak');
+        else if (right && ps.streak >= 5 && ps.streak % 5 === 0) A.buddyEvent('combo', { n: ps.streak });
+      }
     }
     function check() {
       const q = page(); if (!q || G.checked || !canCheck(q)) return;
@@ -406,7 +413,7 @@
         if (L.part === NP) {
           if (d.act === 'finish') {
             const n = document.getElementById('notes'); if (n) L.notes = n.value.split('\n').filter((x) => x.trim());
-            if (!L.done) { L.done = true; store.addXP(20); A.toast('Hoàn thành buổi ' + S.no + '! +20 XP'); } else A.toast('Đã lưu tự đánh giá');
+            if (!L.done) { L.done = true; store.addXP(20); if (A.buddyEvent) A.buddyEvent('sessionDone'); A.toast('Hoàn thành buổi ' + S.no + '! +20 XP'); } else A.toast('Đã lưu tự đánh giá');
             store.save(); return draw();
           }
           return;

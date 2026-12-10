@@ -18,7 +18,7 @@
       cls: 'dlg-combo', title: 'Module ' + M.name,
       art: `<div class="cb-badge">${icon.cart(16)} Module mua thêm</div>`,
       html: `<p class="cb-sub">${esc(M.desc)}</p>
-        <div class="cb-price"><b>${A.money(M.price)}</b><span>/ module</span></div><p class="acc-bonus">Mua một lần, sở hữu vĩnh viễn · dùng theo hạn App</p>
+        <div class="cb-price"><b>${A.money(M.price)}</b><span>/ module</span></div><p class="acc-bonus">Mua một lần, sở hữu vĩnh viễn · dùng khi còn ít nhất 1 khóa còn hạn</p>
         <ul class="cb-list"><li>Mở khóa toàn bộ bài trong module</li><li>Lưu kỷ lục và lịch sử luyện tập</li><li>Bài mới cập nhật thường xuyên <em>(chi tiết sẽ cập nhật)</em></li></ul>
         <p class="cb-note">Bạn đang dùng thử ${id === 'vocab' ? M.trial + ' topic đầu' : id !== 'pic' ? M.trial + ' bài đầu mỗi mức' : M.trial + ' bài đầu'} miễn phí. Bấm bên dưới để nhắn Tutor mua module.</p>`,
       ok: 'Nhắn Tutor mua module', cancel: 'Để sau'
@@ -103,8 +103,8 @@
       const card = (M, n, art, free) => {
         const own = owned(M.id), u = M.unit || 'bài', act = A.appActive();
         return `<article class="card mod-card" style="--mc:${M.color};--mt:${M.tint}"><div class="mod-art">${art}</div><div class="mod-body"><div class="row" style="justify-content:flex-start;gap:8px"><h3>${M.name}</h3>${own ? (act ? '<span class="tag t-grn">Đã sở hữu</span>' : `<span class="tag t-amb">${icon.lock(12)} Tạm khóa</span>`) : `<span class="tag mod-try">Dùng thử ${free} ${u}</span>`}</div><p class="muted">${esc(M.desc)}</p>
-          <p class="mod-n">${n} ${u} · ${own ? (act ? 'mở toàn bộ theo hạn App' : 'App hết hạn, gia hạn để mở lại') : `${free} ${u} miễn phí, ${n - free} ${u} khóa ${icon.lock(13)}`}</p>
-          <div class="mod-foot"><div class="mod-price"><b>${A.money(M.price)}</b><small>/ module</small></div><div class="row" style="gap:8px"><a class="btn b-o" href="${M.href}">${own ? 'Vào học' : 'Dùng thử'}</a>${own ? (act ? '' : '<button class="btn b-r" data-renew>Gia hạn App</button>') : `<button class="btn b-r" data-buymod="${M.id}">${icon.cart(16)} Mua</button>`}</div></div></div></article>`;
+          <p class="mod-n">${n} ${u} · ${own ? (act ? 'đã mở toàn bộ' : 'các khóa đã hết hạn, gia hạn 1 khóa để mở lại') : `${free} ${u} miễn phí, ${n - free} ${u} khóa ${icon.lock(13)}`}</p>
+          <div class="mod-foot"><div class="mod-price"><b>${A.money(M.price)}</b><small>/ module</small></div><div class="row" style="gap:8px"><a class="btn b-o" href="${M.href}">${own ? 'Vào học' : 'Dùng thử'}</a>${own ? (act ? '' : '<button class="btn b-r" data-renew>Gia hạn khóa học</button>') : `<button class="btn b-r" data-buymod="${M.id}">${icon.cart(16)} Mua</button>`}</div></div></div></article>`;
       };
       const CT = A.copyTexts ? A.copyTexts() : [], tN = CT.length, tF = ['short', 'para', 'essay'].reduce((a, l) => a + Math.min(A.MODULES.type.trial, CT.filter((x) => x.lv === l).length), 0);
       return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Mua thêm</div><h2 style="font-size:24px">Module khác</h2><p class="muted" style="font-size:14px">Học thêm kỹ năng ngoài khóa chính. Mỗi module dùng thử miễn phí vài bài hoặc topic đầu, mua một lần ${A.money(A.MODULE_PRICE)} để mở toàn bộ. <b>Mua từ 2 module giảm 10% tổng.</b></p></div></section>

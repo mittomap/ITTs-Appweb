@@ -50,7 +50,7 @@
     function result() {
       if (!done || !T.qs) return '';
       const right = T.qs.filter((q, i) => picks[i] === q.a).length, s10 = Math.round(right / T.qs.length * 20) / 2;
-      return `<section class="card pad score">${cam(s10 >= 6 ? 'happy' : 'sad', 80)}<div><div class="eyebrow">Kết quả</div><div class="big">${s10.toFixed(1)}<small style="font-size:20px;color:var(--mute)">/10</small></div><p class="muted">Đúng ${right}/${T.qs.length} câu · ước tính ${A.vstepLevel(s10)} (đề rút gọn chỉ mang tính tham khảo)</p>${A.typeBreak(T, picks)}</div><div class="chips" style="margin-left:auto"><button class="btn b-o" data-act="again">Làm lại</button><a class="btn b-r" href="#/practice">Đề khác</a></div></section>`;
+      return `<section class="card pad score">${cam(s10 >= 6 ? 'happy' : 'sad', 80)}<div><div class="eyebrow">Kết quả</div><div class="big">${s10.toFixed(1)}<small style="font-size:20px;color:var(--mute)">/10</small></div><p class="muted">Đúng ${right}/${T.qs.length} câu · ${/^Chưa/.test(A.vstepLevel(s10)) ? A.vstepLevel(s10).toLowerCase() : 'ước tính ' + A.vstepLevel(s10)} (đề rút gọn chỉ mang tính tham khảo)</p>${A.typeBreak(T, picks)}</div><div class="chips" style="margin-left:auto"><button class="btn b-o" data-act="again">Làm lại</button><a class="btn b-r" href="#/practice">Đề khác</a></div></section>`;
     }
     function body() {
       if (T.skill === 'reading') {
@@ -94,7 +94,7 @@
     }
     function submit(auto) {
       stop(); done = true; sessionStorage.removeItem(DK);
-      if (T.qs) { const right = T.qs.filter((q, i) => picks[i] === q.a).length, s10 = Math.round(right / T.qs.length * 20) / 2; if (!pm) T.qs.forEach((q, i) => A.recordQ(T, i, picks[i] === q.a)); store.addTest({ id: T.id, title: T.title + (pm ? '' : ' (có bộ đếm)'), skill: T.skill, score10: s10 }); store.addXP(right * 5); }
+      if (T.qs) { const right = T.qs.filter((q, i) => picks[i] === q.a).length, s10 = Math.round(right / T.qs.length * 20) / 2; if (!pm) T.qs.forEach((q, i) => A.recordQ(T, i, picks[i] === q.a)); A.weakNudge(); store.addTest({ id: T.id, title: T.title + (pm ? '' : ' (có bộ đếm)'), skill: T.skill, score10: s10 }); store.addXP(right * 5); }
       else { store.addTest({ id: T.id, title: T.title, skill: T.skill, words: A.words(text) }); store.addXP(20); }
       if (auto) A.toast('Hết giờ, bài đã được nộp.');
       draw(); window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -45,7 +45,7 @@
       <ul class="cb-list">
         <li>Chấm bài Viết Task 1 + Task 2, chữa lỗi từng câu <em>(số bài: đang cập nhật)</em></li>
         <li>Chấm bài Nói Part 1–3 qua ghi âm, nhận xét phát âm và độ trôi chảy</li>
-        <li>Điểm theo 4 tiêu chí và bậc ước tính</li>
+        <li>Điểm theo 4 tiêu chí và trình độ ước tính</li>
         <li>Gợi ý cải thiện riêng cho bạn <em>(chi tiết gói sẽ cập nhật)</em></li>
       </ul>
       <p class="cb-note">Thông tin gói đang được hoàn thiện. Bấm bên dưới để nhắn Tutor đăng ký hoặc hỏi thêm.</p>`,

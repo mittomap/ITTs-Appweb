@@ -248,7 +248,7 @@
         <section class="stack"><div class="sec-h"><h2>Luyện tập ${exams.join(', ')}</h2><a class="muted" style="font-size:14px" href="#/practice">Mở Luyện tập</a></div>
           <p class="muted" style="font-size:13px;margin:0">Kho đề luyện chung theo kỳ thi, không tính vào khóa nào.</p>
           <div class="kpis">
-            <div class="card kpi"><small>Điểm luyện tập TB</small><b>${avg == null ? '—' : avg.toFixed(1)}</b><small>${avg == null ? 'Chưa làm đề nào' : 'Ước tính bậc ' + A.vstepLevel(avg)}</small></div>
+            <div class="card kpi"><small>Điểm luyện tập TB</small><b>${avg == null ? '—' : avg.toFixed(1)}</b><small>${avg == null ? 'Chưa làm đề nào' : (/^Chưa/.test(A.vstepLevel(avg)) ? A.vstepLevel(avg) : 'Ước tính ' + A.vstepLevel(avg))}</small></div>
             <div class="card kpi"><small>Đề đã làm</small><b>${pt.length}</b><small>Đọc, Nghe, Viết, Nói</small></div>
             <div class="card kpi"><small>Dạng câu cần luyện</small><b style="font-size:18px">${W.length ? esc(A.QTYPES[W[0].t].name) : '—'}</b><small>${W.length ? Math.round((W[0].a || 0) * 100) + '% đúng · <a href="#/drill/' + W[0].t + '">luyện ngay</a>' : 'Làm vài đề để xem'}</small></div>
           </div>
@@ -265,13 +265,13 @@
     title: 'Hồ sơ',
     html() {
       const p = store.get().profile;
-      return `<section class="card pad row" style="justify-content:flex-start;gap:18px"><span class="avatar">${esc((p.name || 'B').trim().charAt(0).toUpperCase())}</span><div><h2 style="font-size:22px">${esc(p.name || 'Học viên The Tutors')}</h2><p class="muted">Mục tiêu VSTEP bậc ${esc(p.target)} · ${store.get().xp} XP</p></div></section>
+      return `<section class="card pad row" style="justify-content:flex-start;gap:18px"><span class="avatar">${esc((p.name || 'B').trim().charAt(0).toUpperCase())}</span><div><h2 style="font-size:22px">${esc(p.name || 'Học viên The Tutors')}</h2><p class="muted">Mục tiêu VSTEP ${esc(p.target)} · ${store.get().xp} XP</p></div></section>
       ${A.accountTable()}
       <section class="card pad stack" id="buddy"><div><h2 style="font-size:18px">Chọn bạn đồng hành</h2><p class="muted" style="font-size:14px">Bạn đồng hành khen, chọc và động viên bạn trong bài học, tập viết và thi thử. Mỗi bé một giọng, đổi lúc nào cũng được. Bạn có thể đặt tên riêng cho bé, tên mới hiện ở mọi lời thoại (lưu trên máy này).</p></div>${A.buddyCards()}</section>
       <section class="card pad stack"><h2 style="font-size:18px">Thông tin học tập</h2>
         <div class="form">
           <div class="field"><label for="f-name">Tên hiển thị</label><input id="f-name" data-f="name" value="${esc(p.name)}" placeholder="Ví dụ: Lan" autocomplete="nickname"></div>
-          <div class="field"><label for="f-target">Bậc mục tiêu</label><select id="f-target" data-f="target">${['B1', 'B2', 'C1'].map((x) => `<option ${x === p.target ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+          <div class="field"><label for="f-target">Trình độ mục tiêu</label><select id="f-target" data-f="target">${['B1', 'B2', 'C1'].map((x) => `<option ${x === p.target ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
           <div class="field"><label for="f-date">Ngày thi dự kiến</label><input id="f-date" type="date" data-f="examDate" value="${esc(p.examDate)}"></div>
           <div class="field"><label for="f-goal">Mục tiêu XP mỗi ngày</label><select id="f-goal" data-f="dailyGoal">${[30, 50, 100, 150].map((x) => `<option value="${x}" ${x === +p.dailyGoal ? 'selected' : ''}>${x} XP</option>`).join('')}</select></div>
         </div></section>

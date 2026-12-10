@@ -58,6 +58,9 @@
   const acc = (t) => { const r = ST().qstat[t]; return r && r.n ? r.r / r.n : null; };
   A.weakTypes = () => Object.keys(A.QTYPES).map((t) => ({ t, a: acc(t), n: (ST().qstat[t] || {}).n || 0 })).sort((x, y) => (x.a == null ? 0.6 : x.a) - (y.a == null ? 0.6 : y.a) || x.n - y.n);
 
+  /* Báo bé dạng câu yếu nhất (đã làm từ 3 câu, đúng dưới 70%) */
+  A.weakNudge = () => { const w = A.weakTypes().find((x) => x.n >= 3 && x.a != null && x.a < 0.7); if (w && A.buddyEvent) A.buddyEvent('weak', { t: A.QTYPES[w.t].name }); };
+
   /* Lời giải thích kiểu bé đồng hành + mẹo theo dạng câu */
   A.qExplain = (T, q, pick, evBtn) => {
     const ok = pick === q.a, t = A.QTYPES[A.qtype(T, q)];
@@ -160,6 +163,7 @@
         if (d.pk != null && pick == null) {
           pick = +d.pk; A.tts.stop(); playing = false; const ok = pick === cur.q.a; res[qi] = ok;
           A.recordQ(cur.T, cur.i, ok); store.addXP(ok ? 5 : 1); draw();
+          if (qi + 1 >= Q.length) A.weakNudge();
           const m = root.querySelector('mark.ev'); if (m) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
           return;
         }

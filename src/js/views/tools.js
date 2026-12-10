@@ -43,9 +43,9 @@
       const L = list();
       if (!L.length) return `<div class="card pad empty">${cam('happy', 64)}<p>Không có từ nào khớp. Thử bỏ bớt bộ lọc nhé.</p></div>`;
       if (mode === 'cards') {
-        idx = Math.min(idx, L.length - 1); const v = L[idx];
-        return `<div class="vflash-wrap"><button class="vflash${flipped ? ' on' : ''}" data-flip aria-label="Lật thẻ">
-            <span class="f-front"><small>${esc(v.topic ? srcName(v) : srcName(v) + " · " + v.stitle)}</small><b>${esc(v.w)}</b><em>Bấm để xem nghĩa</em></span>
+        idx = Math.min(idx, L.length - 1); const v = L[idx], art = A.wordArt(v.w, v.topic || 'Buổi ' + v.sno);
+        return `<div class="vflash-wrap"><button class="vflash${flipped ? ' on' : ''}${art.own ? '' : ' fc-topic'}" ${A.cardBg(art)} data-flip aria-label="Lật thẻ">
+            <span class="f-front"><i class="vf-wm" aria-hidden="true">${art.pic}</i><i class="vf-pic" aria-hidden="true">${art.pic}</i><small>${esc(v.topic ? srcName(v) : srcName(v) + " · " + v.stitle)}</small><b>${esc(v.w)}</b><em>Bấm để xem nghĩa</em></span>
             <span class="f-back"><b>${esc(v.m)}</b>${v.ex ? `<small>${esc(v.ex)}</small>` : ''}</span></button>
           <div class="vflash-ctl"><button class="btn b-o" data-nav="-1" ${idx ? '' : 'disabled'}>${icon.back()} Trước</button><span class="muted">${idx + 1}/${L.length}</span>
             <button class="btn b-o" data-say="${esc(v.w)}">${icon.ear(16)} Nghe</button>
@@ -64,7 +64,7 @@
           <div class="row v-tools">
             <div class="filters" role="group" aria-label="Lọc">${[['all', 'Tất cả', all.length], ['learning', 'Đang học', all.length - k], ['known', 'Đã thuộc', k]].map((f) => `<button data-filter="${f[0]}" aria-pressed="${filter === f[0]}">${f[1]} <small>${f[2]}</small></button>`).join('')}</div>
             <div class="row" style="gap:10px"><select class="v-search v-src-sel" data-src aria-label="Nguồn từ">${['all', ...new Set(all.map(srcName))].map((x) => `<option value="${esc(x)}" ${src === x ? 'selected' : ''}>${x === 'all' ? 'Tất cả nguồn' : esc(x)}</option>`).join('')}</select><input class="v-search" data-q placeholder="Tìm từ hoặc nghĩa..." value="${esc(q)}" aria-label="Tìm từ">
-              <div class="seg">${[['list', 'Danh sách'], ['cards', 'Thẻ lật']].map((m) => `<button data-mode="${m[0]}" aria-pressed="${mode === m[0]}">${m[1]}</button>`).join('')}</div></div></div>
+              <div class="seg">${[['list', 'Danh sách'], ['cards', 'Flashcard']].map((m) => `<button data-mode="${m[0]}" aria-pressed="${mode === m[0]}">${m[1]}</button>`).join('')}</div></div></div>
           <div id="v-body">${listHtml()}</div>`;
       },
       onClick(b) {
@@ -84,7 +84,7 @@
   /* ---------- Tập viết: chép theo mẫu ---------- */
   A.copyTexts = () => {
     const out = [];
-    A.vocabList().filter((v) => v.ex).forEach((v, i) => out.push({ id: 'ex' + i, lv: 'short', title: v.w, sub: 'Buổi ' + v.sno, text: v.ex }));
+    A.vocabList().filter((v) => v.ex).forEach((v, i) => out.push({ id: 'ex' + i, lv: 'short', title: v.w, sub: v.sno ? 'Buổi ' + v.sno : 'Topic ' + (v.topic || ''), text: v.ex }));
     A.VSTEP_SESSIONS.forEach((s) => s.parts.forEach((p) => p.pages.forEach((q, gi) => {
       if (q.kind === 'speak' && q.sample) out.push({ id: s.id + 'sp' + gi, lv: 'para', title: 'Đoạn nói mẫu', sub: 'Buổi ' + s.no + ' · ' + s.title, text: q.sample });
       if (q.kind === 'write' && q.sample) out.push({ id: s.id + 'wr' + gi, lv: 'essay', title: 'Bài viết mẫu', sub: 'Buổi ' + s.no + ' · ' + s.title, text: q.sample });
