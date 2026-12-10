@@ -777,3 +777,10 @@ button.ses-h:hover{background:var(--soft2)}
 .price.big{background:var(--card);border:1.5px dashed color-mix(in srgb,var(--red) 45%,transparent)}
 .pr-tag{background:var(--redT);color:var(--redI)}
 .price.big b{white-space:nowrap;font-size:22px}.price.big .pr-l>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+/* giá: không dùng nhãn đỏ đặc */
+.pr-old{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.pr-old s{margin:0}
+.pr-old em{font-style:normal;font-size:12px;font-weight:700;color:var(--redI)}
+.pr-k{font-size:13px;font-weight:600;color:var(--ink2)}
+.price .pr-l{gap:2px}
+.now-pill{background:var(--redT);color:var(--redI)}
