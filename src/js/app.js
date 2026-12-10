@@ -36,7 +36,7 @@
   }
   function shell(v, hash) {
     const navLinks = (cls) => NAV.filter((n) => cls === 'nav-a' || !/progress|profile/.test(n[0])).map((n) => `<a class="${cls}" href="${n[0]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${n[1]}</span></a>`).join('');
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1796892296" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1796892296" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1796892555" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1796892555" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px">${navLinks('nav-a')}</nav>
         ${sideResume()}</aside>
@@ -49,6 +49,7 @@
   function render() {
     const hash = location.hash || '#/';
     if (cur && cur.unmount) cur.unmount();
+    if (A.tts) A.tts.stop(); /* rời màn hình nào thì tắt tiếng đang đọc */
     let v = null;
     for (const [re, fn] of routes) { const m = hash.match(re); if (m) { v = fn(m); break; } }
     v = v || A.views.notFound();
@@ -69,6 +70,7 @@
   document.addEventListener('change', (e) => { if (cur && cur.onChange && cur.onChange(e) === true) rerender(); });
   document.addEventListener('keydown', (e) => { if (cur && cur.onKey) cur.onKey(e); });
   window.addEventListener('hashchange', render);
+  window.addEventListener('pagehide', () => { if (A.tts) A.tts.stop(); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', A.applyTheme);
   A.applyTheme();
   render();

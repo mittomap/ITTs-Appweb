@@ -98,6 +98,8 @@
     const wpmOf = (text, sec) => Math.round(A.words(text) / Math.max(sec, 1) * 60);
     let lastTyped = 0;
     function stop() { clearInterval(timer); timer = null; }
+    /* Bắt đầu tính giờ khi bấm Nghe hoặc khi gõ chữ đầu tiên */
+    function startT() { if (t0 || done) return; t0 = Date.now(); timer = setInterval(() => { secs = Math.round((Date.now() - t0) / 1000); const el = document.getElementById('cp-time'); if (el) el.textContent = mmss(secs); }, 500); }
     function paint(typed) {
       const T = nz(cur.text), U = nz(typed);
       const hid = (i) => how === 'dict' && i >= reveal && /[A-Za-z0-9]/.test(T[i]);
@@ -189,16 +191,16 @@
           if (shown) { hints++; reveal = nz(cur.text).length; H.innerHTML = `<b>Đáp án:</b><div class="cp-ans">${esc(cur.text)}</div>`; }
           const inp = document.getElementById('cp-in'); document.getElementById('cp-model').innerHTML = paint(inp ? inp.value : '').html; return;
         }
-        if (b.hasAttribute('data-listen')) { A.tts.play(nz(cur.text).replace(/\n+/g, ' '), null); return; }
+        if (b.hasAttribute('data-listen')) { startT(); A.tts.play(nz(cur.text).replace(/\n+/g, ' '), null); return; }
         if (d.pick) { go('#/write/' + how + '/' + d.pick); return; }
-        if (b.hasAttribute('data-backlist')) { stop(); sessionStorage.setItem('itts-write-lv', cur.lv); go('#/write/' + how); return; }
-        if (b.hasAttribute('data-again')) { secs = 0; t0 = 0; done = null; reveal = 0; hints = 0; shown = false; lastTyped = 0; stop(); return true; }
+        if (b.hasAttribute('data-backlist')) { stop(); A.tts.stop(); sessionStorage.setItem('itts-write-lv', cur.lv); go('#/write/' + how); return; }
+        if (b.hasAttribute('data-again')) { A.tts.stop(); secs = 0; t0 = 0; done = null; reveal = 0; hints = 0; shown = false; lastTyped = 0; stop(); return true; }
         if (b.hasAttribute('data-nextt')) { const L = A.copyTexts().filter((x) => x.lv === cur.lv), k = L.findIndex((x) => x.id === cur.id); stop(); go('#/write/' + how + '/' + L[(k + 1) % L.length].id); return; }
       },
       onInput(e) {
         if (e.target.id !== 'cp-in' || !cur || done) return;
         const v = e.target.value;
-        if (!t0 && v) { t0 = Date.now(); timer = setInterval(() => { secs = Math.round((Date.now() - t0) / 1000); const el = document.getElementById('cp-time'); if (el) el.textContent = mmss(secs); }, 500); }
+        if (v) startT();
         const p = paint(v);
         document.getElementById('cp-model').innerHTML = p.html;
         document.getElementById('cp-prog').style.width = Math.round(p.n / p.total * 100) + '%';
