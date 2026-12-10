@@ -35,7 +35,7 @@
     L.self = L.self || {}; L.notes = L.notes || [];
     const NP = S.parts.length;
     const PS = (pi) => (L.parts[pi] = L.parts[pi] || { qi: 0, res: {}, hearts: 5, streak: 0, best: 0, xp: 0, done: false });
-    let G, showAns = false, timer = null, rec = null;
+    let G, ansKey = null, timer = null, rec = null;
     const fresh = () => ({ picked: null, sel: [], typed: '', l: null, r: null, matched: [], miss: 0, flash: null, flipped: [], checked: false, gain: 0, pop: false, playing: false, showScript: false, spoke: false, time: null, running: false, audioURL: null, checks: {}, text: '' });
     G = fresh();
     const part = () => S.parts[L.part];
@@ -271,8 +271,8 @@
       </div>`;
     }
     function helpers() {
-      const p = part();
-      const items = p.pages.map((q, i) => {
+      const p = part(), qi = PS(L.part).qi, showAns = ansKey === L.part + ':' + qi;
+      const items = [p.pages[qi]].filter(Boolean).map((q) => { const i = qi;
         let head = 'Trang ' + (i + 1) + ': ', bodyT = q.ex || '';
         if (q.kind === 'cards') { head += 'Thẻ từ'; bodyT = q.items.map((w) => w[0] + ' = ' + w[1]).join(' · '); }
         else if (q.kind === 'speak') { head += 'Câu trả lời mẫu'; bodyT = q.sample; }
@@ -284,9 +284,9 @@
       }).join('');
       return `<section class="helpers" aria-label="Mẹo và đáp án">
         <div class="card"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--ambT);color:var(--amb);width:32px;height:32px;border-radius:10px">${icon.bulb()}</span><h3>Mẹo</h3></div>${p.tips.map((t) => `<div class="tip">${esc(t)}</div>`).join('')}</div>
-        <div class="card"><div class="row"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--grnT);color:var(--grnI);width:32px;height:32px;border-radius:10px">${icon.check()}</span><h3>Đáp án có giải thích</h3></div>
+        <div class="card"><div class="row"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--grnT);color:var(--grnI);width:32px;height:32px;border-radius:10px">${icon.check()}</span><h3>Đáp án có giải thích · Trang ${qi + 1}</h3></div>
           <button class="btn btn-sm b-o" data-act="toggleans" aria-expanded="${showAns}">${showAns ? 'Ẩn đáp án' : 'Hiện đáp án'}</button></div>
-          ${showAns ? `<div class="stack" style="gap:10px">${items}</div>` : '<p class="muted" style="font-size:14px">Làm xong rồi hãy mở đáp án để so nhé.</p>'}</div>
+          ${showAns ? `<div class="stack" style="gap:10px">${items}</div>` : '<p class="muted" style="font-size:14px">Làm xong trang này rồi hãy mở đáp án để so nhé.</p>'}</div>
       </section>`;
     }
     function selfPage() {
@@ -335,7 +335,7 @@
       store.save();
     }
     function goPart(pi) {
-      stopAll(); L.part = Math.max(0, Math.min(NP, pi)); G = fresh(); showAns = false;
+      stopAll(); L.part = Math.max(0, Math.min(NP, pi)); G = fresh(); ansKey = null;
       if (L.part < NP) { const ps = PS(L.part); if (ps.qi >= part().pages.length && !ps.done) ps.qi = 0; }
       L.last = Date.now(); store.get().lastLesson = sid; store.save();
       const m = document.querySelector('.l-main'); if (m && m.getBoundingClientRect().top < 0) m.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -415,13 +415,13 @@
             G.l = G.r = null;
           }
         }
-        else if (d.act === 'check') check();
+        else if (d.act === 'check') { check(); ansKey = L.part + ':' + PS(L.part).qi; }
         else if (d.act === 'next') go(ps.qi + 1);
         else if (d.act === 'prev') go(ps.qi - 1);
         else if (d.act === 'restart') { stopAll(); Object.assign(ps, { qi: 0, res: {}, hearts: 5, streak: 0, best: 0, xp: 0, done: false }); G = fresh(); store.save(); }
         else if (d.act === 'refill') { Object.assign(ps, { hearts: 5, streak: 0 }); G = fresh(); store.save(); }
         else if (d.act === 'nextpart') { if (!unlocked(L.part + 1)) return lockedMsg(L.part + 1); goPart(L.part + 1); }
-        else if (d.act === 'toggleans') showAns = !showAns;
+        else if (d.act === 'toggleans') { const k = L.part + ':' + PS(L.part).qi; ansKey = ansKey === k ? null : k; }
         else if (d.act === 'script') G.showScript = !G.showScript;
         else if (d.act === 'play') {
           const text = q.kind === 'dialogue' ? q.lines.map((l) => l[1]).join(' ') : q.audio;
