@@ -24,6 +24,10 @@
     const m = A.skillMeta[T.skill];
     let left = T.mins * 60, tick = null, done = false, picks = {}, text = '', checks = {}, playing = null, stage = 0, sp = null, root;
     const stop = () => { if (tick) clearInterval(tick); tick = null; A.tts.stop(); if (sp && sp.t) clearInterval(sp.t); };
+    /* Giữ bài đang làm khi tải lại trang (F5) */
+    const DK = 'itts-exam-' + id;
+    const saveDraft = () => { if (done) return; try { sessionStorage.setItem(DK, JSON.stringify({ left, picks, text, checks })); } catch (e) { /* bỏ qua */ } };
+    try { const D = JSON.parse(sessionStorage.getItem(DK) || 'null'); if (D) { left = D.left; picks = D.picks || {}; text = D.text || ''; checks = D.checks || {}; } } catch (e) { /* bỏ qua */ }
 
     function bar() {
       return `<header class="exam-bar"><div class="row" style="gap:12px"><a class="ib" href="#/practice" aria-label="Thoát bài luyện">${icon.back()}</a><div><div class="eyebrow">${m.name} · VSTEP</div><b>${esc(T.title)}</b></div></div>
@@ -75,13 +79,13 @@
     function startTimer() {
       if (T.skill === 'speaking') return;
       tick = setInterval(() => {
-        left--; const el = document.getElementById('tleft');
+        left--; if (left % 5 === 0) saveDraft(); const el = document.getElementById('tleft');
         if (left <= 0) { submit(true); return; }
         if (el) { el.textContent = A.fmt(left); el.parentElement.classList.toggle('low', left <= 60); }
       }, 1000);
     }
     function submit(auto) {
-      stop(); done = true;
+      stop(); done = true; sessionStorage.removeItem(DK);
       if (T.qs) { const right = T.qs.filter((q, i) => picks[i] === q.a).length, s10 = Math.round(right / T.qs.length * 20) / 2; store.addTest({ id: T.id, title: T.title, skill: T.skill, score10: s10 }); store.addXP(right * 5); }
       else { store.addTest({ id: T.id, title: T.title, skill: T.skill, words: A.words(text) }); store.addXP(20); }
       if (auto) A.toast('Hết giờ, bài đã được nộp.');
@@ -109,18 +113,18 @@
       unmount: stop,
       onClick(b) {
         const d = b.dataset;
-        if (d.q && !done) { const [i, k] = d.q.split(':').map(Number); picks[i] = k; }
+        if (d.q && !done) { const [i, k] = d.q.split(':').map(Number); picks[i] = k; saveDraft(); }
         else if (d.play != null) { const i = +d.play; if (playing === i) { A.tts.stop(); playing = null; } else if (A.tts.play(T.qs[i].audio, () => { playing = null; draw(); })) playing = i; else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); }
         else if (d.ck != null) checks[+d.ck] = !checks[+d.ck];
         else if (d.act === 'submit') { if (T.qs && Object.keys(picks).length < T.qs.length && !d.sure) { b.dataset.sure = '1'; b.textContent = `Còn ${T.qs.length - Object.keys(picks).length} câu chưa làm. Bấm lần nữa để nộp`; return; } return submit(false); }
-        else if (d.act === 'again') { stop(); left = T.mins * 60; done = false; picks = {}; checks = {}; stage = 0; sp = null; if (T.skill === 'writing') text = ''; draw(); startTimer(); return; }
+        else if (d.act === 'again') { stop(); sessionStorage.removeItem(DK); left = T.mins * 60; done = false; picks = {}; checks = {}; stage = 0; sp = null; if (T.skill === 'writing') text = ''; draw(); startTimer(); return; }
         else if (d.act === 'spk') return spk();
         else if (d.act === 'snext' || d.act === 'sprev') { if (sp && sp.t) clearInterval(sp.t); sp = null; stage += d.act === 'snext' ? 1 : -1; if (stage >= T.stages.length) { store.addTest({ id: T.id, title: T.title, skill: 'speaking', words: 0 }); store.addXP(20); } }
         else return;
         draw();
       },
       onInput(e) {
-        if (e.target.id === 'essay') { text = e.target.value; const n = A.words(text), wc = document.getElementById('wc'); if (wc) { wc.textContent = n + ' / ' + T.min + ' từ'; wc.classList.toggle('ok', n >= T.min); } }
+        if (e.target.id === 'essay') { text = e.target.value; saveDraft(); const n = A.words(text), wc = document.getElementById('wc'); if (wc) { wc.textContent = n + ' / ' + T.min + ' từ'; wc.classList.toggle('ok', n >= T.min); } }
       }
     };
   };

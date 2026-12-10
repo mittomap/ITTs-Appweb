@@ -131,7 +131,7 @@
     const c = A.findCourse(id);
     if (!c) return A.views.notFound();
     if (!c.content) return soon(c);
-    let filter = 'all', allSes = false;
+    let filter = sessionStorage.getItem('itts-ctab-' + c.id) || 'all', allSes = false;
     return {
       title: A.courseName(c), crumb: ['#/courses', 'Khóa học'],
       html() {
@@ -161,7 +161,7 @@
         ${main}`;
       },
       onClick(b) {
-        if (b.dataset.filter) { filter = b.dataset.filter; return true; }
+        if (b.dataset.filter) { filter = b.dataset.filter; sessionStorage.setItem('itts-ctab-' + c.id, filter); return true; }
         if (b.hasAttribute('data-allses')) { allSes = !allSes; return true; }
         if (b.dataset.locked) { A.toast(`Buổi này đang khóa. Hãy đạt từ 90% ở Buổi ${b.dataset.locked} trước nhé.`); }
       }

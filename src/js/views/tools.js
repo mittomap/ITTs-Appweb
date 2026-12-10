@@ -22,7 +22,9 @@
   const known = () => (store.get().vocab = store.get().vocab || {});
 
   A.views.vocab = () => {
-    let filter = 'all', src = 'all', q = '', mode = 'list', idx = 0, flipped = false;
+    const VS = JSON.parse(sessionStorage.getItem('itts-vocab') || '{}');
+    let filter = VS.filter || 'all', src = VS.src || 'all', q = '', mode = VS.mode || 'list', idx = VS.idx || 0, flipped = false;
+    const keep = () => sessionStorage.setItem('itts-vocab', JSON.stringify({ filter, src, mode, idx }));
     const list = () => A.vocabList().filter((v) => (src === 'all' || srcName(v) === src) && (filter === 'all' || (filter === 'known') === !!known()[v.w]) &&
       (!q || (v.w + ' ' + v.m).toLowerCase().includes(q.toLowerCase())));
     const row = (v) => `<div class="v-row${known()[v.w] ? ' known' : ''}">
@@ -59,7 +61,7 @@
           <div id="v-body">${listHtml()}</div>`;
       },
       onClick(b) {
-        const d = b.dataset;
+        const d = b.dataset; setTimeout(keep, 0);
         if (d.say) { A.tts.play(d.say); return; }
         if (d.known) { const K = known(); if (K[d.known]) delete K[d.known]; else K[d.known] = 1; store.save(); if (mode === 'cards' && K[d.known] && filter === 'learning') flipped = false; return true; }
         if (d.filter) { filter = d.filter; idx = 0; flipped = false; return true; }
@@ -67,7 +69,7 @@
         if (d.nav) { idx += +d.nav; flipped = false; return true; }
         if (b.hasAttribute('data-flip')) { flipped = !flipped; b.classList.toggle('on', flipped); return; }
       },
-      onChange(e) { if (e.target.dataset.src === undefined) return; src = e.target.value; idx = 0; flipped = false; return true; },
+      onChange(e) { if (e.target.dataset.src === undefined) return; src = e.target.value; setTimeout(keep, 0); idx = 0; flipped = false; return true; },
       onInput(e) { if (e.target.dataset.q === undefined) return; q = e.target.value; idx = 0; document.getElementById('v-body').innerHTML = listHtml(); }
     };
   };
@@ -87,8 +89,10 @@
   const nz = (c) => c.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/\r/g, '');
   const mmss = (s) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 
-  A.views.write = () => {
-    let lv = 'short', how = 'copy', cur = null, reveal = 0, hints = 0, shown = false, t0 = 0, secs = 0, timer = null, done = null;
+  A.views.write = (h0, id0) => {
+    const go = (h) => { if (location.hash !== h) location.hash = h; };
+    let how = h0 === 'dict' ? 'dict' : 'copy', cur = id0 ? A.copyTexts().find((x) => x.id === id0) || null : null,
+      lv = cur ? cur.lv : (sessionStorage.getItem('itts-write-lv') || 'short'), reveal = 0, hints = 0, shown = false, t0 = 0, secs = 0, timer = null, done = null;
     const best = () => (store.get().copyBest = store.get().copyBest || {});
     const hist = () => (store.get().copyHist = store.get().copyHist || {});
     const wpmOf = (text, sec) => Math.round(A.words(text) / Math.max(sec, 1) * 60);
@@ -168,8 +172,8 @@
       },
       onClick(b) {
         const d = b.dataset;
-        if (d.lv) { lv = d.lv; return true; }
-        if (d.how) { how = d.how; return true; }
+        if (d.lv) { lv = d.lv; sessionStorage.setItem('itts-write-lv', lv); return true; }
+        if (d.how) { go('#/write/' + d.how); return; }
         if (b.hasAttribute('data-hint') && cur) {
           const T = nz(cur.text), inp = document.getElementById('cp-in'), U = nz(inp ? inp.value : '');
           let k = 0; while (k < U.length && U[k] === T[k]) k++;
@@ -186,10 +190,10 @@
           const inp = document.getElementById('cp-in'); document.getElementById('cp-model').innerHTML = paint(inp ? inp.value : '').html; return;
         }
         if (b.hasAttribute('data-listen')) { A.tts.play(nz(cur.text).replace(/\n+/g, ' '), null); return; }
-        if (d.pick) { cur = A.copyTexts().find((x) => x.id === d.pick); secs = 0; t0 = 0; done = null; reveal = 0; hints = 0; shown = false; lastTyped = 0; stop(); return true; }
-        if (b.hasAttribute('data-backlist')) { stop(); cur = null; return true; }
+        if (d.pick) { go('#/write/' + how + '/' + d.pick); return; }
+        if (b.hasAttribute('data-backlist')) { stop(); sessionStorage.setItem('itts-write-lv', cur.lv); go('#/write/' + how); return; }
         if (b.hasAttribute('data-again')) { secs = 0; t0 = 0; done = null; reveal = 0; hints = 0; shown = false; lastTyped = 0; stop(); return true; }
-        if (b.hasAttribute('data-nextt')) { const L = A.copyTexts().filter((x) => x.lv === cur.lv), i = L.findIndex((x) => x.id === cur.id); cur = L[(i + 1) % L.length]; secs = 0; t0 = 0; done = null; reveal = 0; hints = 0; shown = false; lastTyped = 0; stop(); return true; }
+        if (b.hasAttribute('data-nextt')) { const L = A.copyTexts().filter((x) => x.lv === cur.lv), k = L.findIndex((x) => x.id === cur.id); stop(); go('#/write/' + how + '/' + L[(k + 1) % L.length].id); return; }
       },
       onInput(e) {
         if (e.target.id !== 'cp-in' || !cur || done) return;
