@@ -1530,3 +1530,5 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 @media (max-width:1100px) and (min-width:901px){.pr-top{grid-template-columns:1fr}}
 .test-card .tc-acts{margin-top:auto}
 .test-card .tc-acts .btn{margin-top:0}
+.test-card .tc-acts{flex-wrap:nowrap;gap:12px}
+.tc-timer{white-space:nowrap;flex:none}
