@@ -37,10 +37,10 @@
       if (!L.length) return `<div class="card pad empty">${cam('happy', 64)}<p>Không có từ nào khớp. Thử bỏ bớt bộ lọc nhé.</p></div>`;
       if (mode === 'cards') {
         idx = Math.min(idx, L.length - 1); const v = L[idx];
-        return `<div class="flash-wrap"><button class="flash${flipped ? ' on' : ''}" data-flip aria-label="Lật thẻ">
+        return `<div class="vflash-wrap"><button class="vflash${flipped ? ' on' : ''}" data-flip aria-label="Lật thẻ">
             <span class="f-front"><small>${esc(v.topic ? srcName(v) : srcName(v) + " · " + v.stitle)}</small><b>${esc(v.w)}</b><em>Bấm để xem nghĩa</em></span>
             <span class="f-back"><b>${esc(v.m)}</b>${v.ex ? `<small>${esc(v.ex)}</small>` : ''}</span></button>
-          <div class="flash-ctl"><button class="btn b-o" data-nav="-1" ${idx ? '' : 'disabled'}>${icon.back()} Trước</button><span class="muted">${idx + 1}/${L.length}</span>
+          <div class="vflash-ctl"><button class="btn b-o" data-nav="-1" ${idx ? '' : 'disabled'}>${icon.back()} Trước</button><span class="muted">${idx + 1}/${L.length}</span>
             <button class="btn b-o" data-say="${esc(v.w)}">${icon.ear(16)} Nghe</button>
             <button class="btn ${known()[v.w] ? 'b-g' : 'b-o'}" data-known="${esc(v.w)}">${known()[v.w] ? icon.check(15) + ' Đã thuộc' : 'Đã thuộc'}</button>
             <button class="btn b-r" data-nav="1" ${idx < L.length - 1 ? '' : 'disabled'}>Tiếp ${icon.next(16)}</button></div></div>`;

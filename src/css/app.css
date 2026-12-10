@@ -687,14 +687,14 @@ button.ses-h:hover{background:var(--soft2)}
 .v-k{flex:none;font:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--line2);background:var(--card);color:var(--ink2);border-radius:10px;padding:7px 12px;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
 .v-row.known .v-k{border-color:transparent;background:var(--grnT);color:var(--grnI)}
 @media (max-width:640px){.v-src{display:none}.v-row{padding:12px 14px;gap:10px}.v-search{min-width:0;flex:1}}
-.flash-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
-.flash{position:relative;width:min(520px,100%);height:260px;border:0;padding:0;background:none;perspective:1000px;cursor:pointer;font:inherit}
-.flash>span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;border-radius:20px;background:var(--card);border:1.5px solid var(--line2);box-shadow:0 6px 0 var(--line);backface-visibility:hidden;transition:transform .45s;text-align:center}
-.flash .f-back{transform:rotateY(180deg);background:var(--grnT)}
-.flash.on .f-front{transform:rotateY(-180deg)}.flash.on .f-back{transform:rotateY(0)}
-.flash b{font-size:30px;color:var(--ink)}.flash small{font-size:14px;color:var(--mute)}.flash em{font-size:13px;color:var(--mute)}
-.flash .f-back b{color:var(--grnI);font-size:26px}
-.flash-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.vflash-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+.vflash{position:relative;width:min(520px,100%);height:260px;border:0;padding:0;background:none;perspective:1000px;cursor:pointer;font:inherit}
+.vflash>span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;border-radius:20px;background:var(--card);border:1.5px solid var(--line2);box-shadow:0 6px 0 var(--line);backface-visibility:hidden;transition:transform .45s;text-align:center}
+.vflash .f-back{transform:rotateY(180deg);background:var(--grnT)}
+.vflash.on .f-front{transform:rotateY(-180deg)}.vflash.on .f-back{transform:rotateY(0)}
+.vflash b{font-size:30px;color:var(--ink)}.vflash small{font-size:14px;color:var(--mute)}.vflash em{font-size:13px;color:var(--mute)}
+.vflash .f-back b{color:var(--grnI);font-size:26px}
+.vflash-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
 /* tập viết */
 .cp-item{text-align:left;display:flex;flex-direction:column;gap:6px;padding:16px;cursor:pointer;font:inherit;color:var(--ink)}
 .cp-item:hover{border-color:var(--red)}
