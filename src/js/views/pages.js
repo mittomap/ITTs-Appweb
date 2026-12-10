@@ -80,7 +80,7 @@
     const status = !c.owned ? `<span class="tag t-gray">Chưa mua</span>` : c.content ? `<span class="tag t-grn">${icon.check(13)} Đã mua</span>` : `<span class="tag t-grn">${icon.check(13)} Đã mua</span>`;
     const info = detail ? `<div class="c-info"><div><small>Số buổi</small><b>${c.sessions} buổi</b></div><div><small>Mỗi buổi</small><b>~${c.mins} phút</b></div><div><small>Mục tiêu</small><b>${esc(c.targetName)}</b></div><div><small>Thang điểm</small><b>${esc(c.band)}</b></div></div>` : `<p class="c-band">${esc(c.targetName)} · ${esc(c.band)}</p>`;
     const foot = !c.owned
-      ? `<div class="foot"><span class="muted" style="font-size:13px">${c.sessions} buổi · ~${c.mins} phút/buổi</span><span style="color:var(--red)">Xem chi tiết ${icon.next()}</span></div>`
+      ? `<div class="price"><div class="pr-l"><span class="pr-tag">Ưu đãi −${Math.round(A.DISCOUNT * 100)}%</span><div><s>${A.money(c.price)}</s><b>${A.money(A.salePrice(c))}</b></div><small class="muted">${c.sessions} buổi · ~${c.mins} phút/buổi</small></div><span class="btn b-r btn-sm">Mua ngay</span></div>`
       : c.content
         ? `<div class="stack" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${A.VSTEP_SESSIONS.length} buổi đang mở · ${A.VSTEP_UPCOMING.length} buổi đang cập nhật</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div><div class="foot"><span style="color:var(--red)">Vào khóa học</span>${icon.next()}</div>`
         : `<div class="foot"><span class="muted" style="font-size:13px">Nội dung đang cập nhật</span><span style="color:var(--red)">Xem khóa ${icon.next()}</span></div>`;
@@ -153,11 +153,12 @@
   function soon(c) {
     return {
       title: 'Khóa ' + A.courseName(c),
+      onClick(b) { if (b.dataset.buy) window.dispatchEvent(new CustomEvent('tutor:open', { detail: `Mình muốn mua khóa ${A.courseName(c)} với giá ưu đãi ${A.money(A.salePrice(c))}.` })); },
       html: () => `<div class="card soon-box">${A.levelBadge(c, true)}
         <span class="tag ${c.owned ? 't-grn' : 't-gray'}">${c.owned ? icon.check(13) + ' Đã mua · nội dung đang cập nhật' : 'Chưa mua'}</span><h2>${esc(A.courseName(c))}</h2><p><b>${esc(c.targetName)}</b> · ${esc(c.band)}. ${esc(c.short)}</p>
         <div class="soon-list"><div><b>${c.sessions} buổi</b><span class="muted">~${c.mins} phút/buổi</span></div><div><b>5 phần mỗi buổi</b><span class="muted">Vocabulary, Noticing, Grammar, Practice, luyện đề</span></div><div><b>Tự học từng trang</b><span class="muted">Có đáp án giải thích và tự đánh giá</span></div></div>
-        <p class="muted" style="font-size:14px">${c.owned ? 'Bài học sẽ mở ngay khi trung tâm cập nhật xong. Trong lúc chờ, bạn học tiếp khóa đang mở nhé.' : 'Muốn đăng ký khóa này? Nhắn Bé Cam ở góc dưới để được Tutor tư vấn.'}</p>
-        <div class="chips" style="margin-top:8px"><a class="btn b-r" href="#/course/${A.MAIN_COURSE}">Học ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}</a><a class="btn b-o" href="#/courses">Tất cả khóa học</a></div></div>`
+        ${c.owned ? '<p class="muted" style="font-size:14px">Bài học sẽ mở ngay khi trung tâm cập nhật xong. Trong lúc chờ, bạn học tiếp khóa đang mở nhé.</p>' : `<div class="price big"><div class="pr-l"><span class="pr-tag">Mua ngay với giá ưu đãi ${Math.round(A.DISCOUNT * 100)}%</span><div><s>${A.money(c.price)}</s><b>Chỉ còn ${A.money(A.salePrice(c))}</b></div></div><button class="btn b-r" data-buy="${c.id}">Mua ngay</button></div>`}
+        <div class="chips" style="margin-top:8px"><a class="btn ${c.owned ? 'b-r' : 'b-o'}" href="#/course/${A.MAIN_COURSE}">Học ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}</a><a class="btn b-o" href="#/courses">Tất cả khóa học</a></div></div>`
     };
   }
 

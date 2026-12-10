@@ -651,3 +651,13 @@ button.ses-h:hover{background:var(--soft2)}
 .tutor-fab.quiet .tutor-bubble{opacity:0;transform:translateY(6px);pointer-events:none}
 .tutor-fab.quiet:hover .tutor-bubble{opacity:1;transform:none;pointer-events:auto}
 .content{padding-bottom:96px}
+/* giá ưu đãi */
+.course-card .price{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);margin-top:auto}
+.price .pr-l{display:flex;flex-direction:column;gap:4px}
+.pr-tag{align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:999px;padding:3px 10px}
+.price s{color:var(--mute);font-size:13px;margin-right:8px}
+.price b{color:var(--red);font-size:20px;font-weight:800}
+.price small{font-size:12px}
+.price.big{width:100%;max-width:520px;align-items:center;justify-content:space-between;display:flex;gap:16px;padding:16px 18px;border:2px dashed var(--red);border-radius:16px;background:var(--redT);text-align:left}
+.price.big b{font-size:24px}
+.price.big .pr-tag{font-size:13px}

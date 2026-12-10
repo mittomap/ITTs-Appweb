@@ -36,6 +36,7 @@
     }
     draw();
   });
+  window.addEventListener('tutor:open', (e) => { open = true; draw(); const t = document.getElementById('tp-msg'); if (t && e.detail) t.value = e.detail; });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { open = false; draw(); } });
   const sync = () => el.classList.toggle('in-lesson', /^#\/(learn|exam)\//.test(location.hash));
   window.addEventListener('hashchange', sync);

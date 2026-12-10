@@ -13,20 +13,24 @@
       short: 'Giao tiếp tự tin trong tình huống quen thuộc, làm chắc 4 kỹ năng theo đúng dạng đề VSTEP.3-5.' },
     { id: 'vstep-b2', exam: 'VSTEP', target: 'B2', targetName: 'Bậc 4 (B2)', band: 'Điểm VSTEP 6.0–8.0', owned: true, content: false, sessions: 10, mins: 60,
       short: 'Trình bày và lập luận rõ ràng, nâng điểm Viết và Nói lên bậc 4.' },
-    { id: 'vstep-a2', exam: 'VSTEP', target: 'A2', targetName: 'Nền tảng (A2)', band: 'Chuẩn bị trước khi vào B1', owned: false, content: false, sessions: 8, mins: 45,
+    { id: 'vstep-a2', price: 2500000, exam: 'VSTEP', target: 'A2', targetName: 'Nền tảng (A2)', band: 'Chuẩn bị trước khi vào B1', owned: false, content: false, sessions: 8, mins: 45,
       short: 'Lấy lại gốc ngữ pháp và từ vựng cơ bản trước khi luyện đề VSTEP.' },
-    { id: 'vstep-c1', exam: 'VSTEP', target: 'C1', targetName: 'Bậc 5 (C1)', band: 'Điểm VSTEP 8.5–10', owned: false, content: false, sessions: 10, mins: 60,
+    { id: 'vstep-c1', price: 5000000, exam: 'VSTEP', target: 'C1', targetName: 'Bậc 5 (C1)', band: 'Điểm VSTEP 8.5–10', owned: false, content: false, sessions: 10, mins: 60,
       short: 'Dùng tiếng Anh linh hoạt, học thuật, chinh phục bậc 5.' },
-    { id: 'ielts-55', exam: 'IELTS', target: '5.5', targetName: 'Band 5.5', band: 'IELTS Academic & General', owned: false, content: false, sessions: 12, mins: 60,
+    { id: 'ielts-55', price: 6000000, exam: 'IELTS', target: '5.5', targetName: 'Band 5.5', band: 'IELTS Academic & General', owned: false, content: false, sessions: 12, mins: 60,
       short: 'Nắm chắc 4 kỹ năng và chiến thuật làm bài để đạt band 5.5.' },
-    { id: 'ielts-65', exam: 'IELTS', target: '6.5', targetName: 'Band 6.5', band: 'IELTS Academic & General', owned: false, content: false, sessions: 14, mins: 60,
+    { id: 'ielts-65', price: 7500000, exam: 'IELTS', target: '6.5', targetName: 'Band 6.5', band: 'IELTS Academic & General', owned: false, content: false, sessions: 14, mins: 60,
       short: 'Tăng độ chính xác và độ đa dạng ngôn ngữ để lên band 6.5.' },
-    { id: 'aptis-b2', exam: 'APTIS', target: 'B2', targetName: 'CEFR B2', band: 'Core và 4 kỹ năng', owned: false, content: false, sessions: 10, mins: 45,
+    { id: 'aptis-b2', price: 4000000, exam: 'APTIS', target: 'B2', targetName: 'CEFR B2', band: 'Core và 4 kỹ năng', owned: false, content: false, sessions: 10, mins: 45,
       short: 'Ôn Core (Ngữ pháp & Từ vựng) cùng 4 kỹ năng theo bậc CEFR.' }
   ];
   A.findCourse = (id) => A.COURSES.find((c) => c.id === id) || (id === 'vstep' ? A.COURSES[0] : null);
   A.courseName = (c) => c.exam + ' ' + c.target;
   A.MAIN_COURSE = 'vstep-b1';
+  /* Giá mẫu (tạm) và ưu đãi */
+  A.DISCOUNT = 0.3;
+  A.money = (n) => n.toLocaleString('vi-VN') + 'đ';
+  A.salePrice = (c) => Math.round(c.price * (1 - A.DISCOUNT) / 1000) * 1000;
 
   /* Định dạng đề VSTEP.3-5 (nguồn: vstep.vnu.edu.vn/test-format) */
   A.VSTEP_FORMAT = [
