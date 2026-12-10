@@ -74,7 +74,7 @@
   };
   const lvl = (c, big) => `<span class="lvl${big ? ' big' : ''}" style="--lc:${A.LEVEL_COLORS[c.target] || '#334155'}"><small>${esc(c.lvlLabel || "Đầu ra")}</small><b>${esc(c.target)}</b></span>`;
   A.levelBadge = lvl;
-  const examLogo = (c) => `<span class="logo" style="background:${A.EXAMS[c.exam].color}">${c.exam}</span>`;
+  const examLogo = (c) => `<span class="logo" style="--lc:${A.EXAMS[c.exam].color}">${c.exam}</span>`;
   /* Thẻ khóa: tên kỳ thi + mục tiêu đầu ra nổi bật, khóa đã sở hữu có tiến độ */
   A.courseCard = (c, detail) => {
     const p = A.courseProgress(c);
@@ -122,7 +122,7 @@
       const exams = ['all', ...new Set(others.map((c) => c.exam))];
       return `<section class="stack"><div class="sec-h"><h2>Khóa đã sở hữu</h2><span class="muted" style="font-size:14px">${mine.length} khóa</span></div>
         <div class="grid g-2">${mine.map((c) => A.courseCard(c, true)).join('')}</div></section>
-        <section class="stack"><div class="sec-h"><h2>Khóa học khác</h2><div class="filters" role="tablist" aria-label="Lọc theo kỳ thi">${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e === 'all' ? 'Tất cả' : e} <small>${e === 'all' ? others.length : others.filter((c) => c.exam === e).length}</small></button>`).join('')}</div></div>
+        <section class="stack"><div class="sec-h"><h2>Khóa học khác</h2><div class="filters" role="group" aria-label="Lọc theo kỳ thi">${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e === 'all' ? 'Tất cả' : e} <small>${e === 'all' ? others.length : others.filter((c) => c.exam === e).length}</small></button>`).join('')}</div></div>
         <div class="grid g-other">${other.map((c) => A.courseCard(c)).join('')}</div></section>`;
     }
   }; };
@@ -158,7 +158,7 @@
             <div class="facts">${Object.keys(A.skillMeta).map((k) => { const m = A.skillMeta[k]; return `<span class="tag ${m.tag}">${icon[m.icon](14)} ${m.name}</span>`; }).join('')}</div></div>
           <div class="ring lg" style="--p:${p}"><span>${p}%<small>hoàn thành</small></span></div>
         </section>
-        <div class="filters" role="tablist">${tabs.map((t) => `<button role="tab" data-filter="${t[0]}" aria-pressed="${filter === t[0]}" aria-selected="${filter === t[0]}">${t[1]}</button>`).join('')}</div>
+        <div class="filters" role="group" aria-label="Mục">${tabs.map((t) => `<button data-filter="${t[0]}" aria-pressed="${filter === t[0]}">${t[1]}</button>`).join('')}</div>
         ${main}`;
       },
       onClick(b) {

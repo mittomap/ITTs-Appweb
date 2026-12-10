@@ -52,7 +52,7 @@
       const s = D.sec;
       const steps = SX.map((x, i) => `<span class="mk-step${i === s ? ' on' : i < s ? ' done' : ''}">${i < s ? icon.check(13) : i + 1} ${NAMES[x.k]}</span>`).join('<i class="mk-sep"></i>');
       const timer = s >= 0 && s < SX.length ? `<div class="timer ${D.left[s] <= 120 ? 'low' : ''}" role="timer">${icon.clock(20)} <span id="tleft">${A.fmt(D.left[s])}</span></div>` : isDone() ? '<span class="tag t-grn">Đã nộp bài</span>' : '';
-      return `<header class="exam-bar"><div class="row" style="gap:12px"><a class="ib" href="#/mock" aria-label="Thoát (bài làm được giữ lại)">${icon.back()}</a><div><div class="eyebrow">Thi thử · Bậc A2</div><b>${esc(T.title)}</b></div></div><div class="mk-steps">${steps}</div>${timer}</header>`;
+      return `<header class="exam-bar"><div class="row" style="gap:12px"><a class="ib" href="#/mock" aria-label="Thoát (bài làm được giữ lại)"${s >= 0 && s < SX.length ? ' data-guard="Bài làm và thời gian còn lại được lưu. Đồng hồ tạm dừng, bạn có thể vào thi tiếp sau ở mục Thi thử." data-guard-title="Bạn đang thi, thoát ra?"' : ''}>${icon.back()}</a><div><div class="eyebrow">Thi thử · Bậc A2</div><b>${esc(T.title)}</b></div></div><div class="mk-steps">${steps}</div>${timer}</header>`;
     }
     const sel = (si, q) => D.ans[si][q.n];
     function choice(si, q, done) {
@@ -65,7 +65,7 @@
     }
     function audioBtn(g, text, label, done) {
       const used = D.played[g] || 0, on = playing === g, left = plays - used;
-      if (done) return `<details class="mk-tr"><summary>Xem lời thoại · ${esc(label)}</summary><div class="transcript">${esc(text)}</div></details>`;
+      if (done) return `<div class="mk-tr-audio"><div class="audio"><button class="play${on ? ' on' : ''}" data-play="${g}" aria-label="${on ? 'Dừng' : 'Nghe lại'} ${esc(label)}">${on ? icon.stop() : icon.play()}</button><div class="meta"><b>${esc(label)}</b>${on ? 'Đang phát…' : 'Nghe lại không giới hạn'}</div></div><details class="mk-tr"><summary>Xem lời thoại · ${esc(label)}</summary><div class="transcript">${esc(text)}</div></details></div>`;
       return `<div class="audio"><button class="play${on ? ' on' : ''}" data-play="${g}" ${left <= 0 && !on ? 'disabled' : ''} aria-label="Nghe ${esc(label)}">${on ? icon.stop() : icon.play()}</button><div class="meta"><b>${esc(label)}</b>${on ? 'Đang phát…' : left > 0 ? `Bấm để nghe. Còn ${left}/${plays} lượt nghe.` : 'Đã nghe đủ 2 lượt.'}</div></div>`;
     }
     function form(si, P, done) {
@@ -77,7 +77,7 @@
       if (P.type === 'cloze') {
         let t = esc(P.text);
         P.items.forEach((q, i) => { const v = sel(si, q); t = t.replace(`(${i + 1}) ___`, `<mark class="a2-gap${v != null ? ' on' : ''}">(${q.n}) ${v != null ? esc(q.opts[v]) : '______'}</mark>`); });
-        return `${head}<div class="card pad passage a2-pass"><p>${t}</p></div>${P.items.map((q) => `<article class="card eq a2-q"><h4>${q.n}.</h4>${choice(si, q, done)}</article>`).join('')}`;
+        return `${head}<div class="card pad passage a2-pass" tabindex="0"><p>${t}</p></div>${P.items.map((q) => `<article class="card eq a2-q"><h4>${q.n}.</h4>${choice(si, q, done)}</article>`).join('')}`;
       }
       if (P.type === 'match') {
         const L = P.notices.map((x) => x[0]);
@@ -85,7 +85,7 @@
       }
       if (P.type === 'fill' && P.docs) return `${head}<div class="a2-docs">${P.docs.map((d) => `<div class="card pad"><b>${esc(d.h)}</b><p>${esc(d.body)}</p></div>`).join('')}</div>${form(si, P, done)}`;
       if (P.type === 'fill') return `${head}<div class="card pad">${audioBtn(P.g, P.audio, P.title, done)}</div>${form(si, P, done)}`;
-      if (P.type === 'mcq' && P.text) return `${head}<div class="exam a2-two"><div class="sticky"><div class="passage">${P.text.map((p) => `<p>${esc(p)}</p>`).join('')}</div></div><div class="stack">${P.items.map((q) => `<article class="card eq"><h4>${q.n}. ${esc(q.q)}</h4>${choice(si, q, done)}</article>`).join('')}</div></div>`;
+      if (P.type === 'mcq' && P.text) return `${head}<div class="exam a2-two"><div class="sticky"><div class="passage" tabindex="0">${P.text.map((p) => `<p>${esc(p)}</p>`).join('')}</div></div><div class="stack">${P.items.map((q) => `<article class="card eq"><h4>${q.n}. ${esc(q.q)}</h4>${choice(si, q, done)}</article>`).join('')}</div></div>`;
       if (P.type === 'mcq') return `${head}${P.items.map((q, i) => `<article class="card eq"><h4>${q.n}. ${esc(q.q)}</h4>${audioBtn(q.g, q.audio, 'Đoạn ' + q.n, done)}${choice(si, q, done)}</article>`).join('')}`;
       if (P.type === 'mcq1') return `${head}<div class="card pad">${audioBtn(P.g, P.audio, P.title, done)}</div>${P.items.map((q) => `<article class="card eq"><h4>${q.n}. ${esc(q.q)}</h4>${choice(si, q, done)}</article>`).join('')}`;
       if (P.type === 'build') return `${head}<div class="card pad stack">${P.raw.map((it, i) => `<div class="a2-build"><div class="cue">${i + 1}. ${esc(it[0])}</div><input data-wb="${i}" value="${esc(D.wb[i] || '')}" placeholder="Viết câu hoàn chỉnh…" spellcheck="false" ${done ? 'disabled' : ''}>${done ? `<div class="fb ok">Câu mẫu: ${esc(it[1])}</div>` : ''}</div>`).join('')}</div>`;
@@ -112,6 +112,7 @@
       const rv = Math.min(D.rev || 0, SX.length - 1);
       return `<div class="stack mk-res"><section class="card pad score">${cam(pct >= 60 ? 'happy' : 'sad', 84)}<div><div class="eyebrow">Kết quả thi thử A2</div><div class="big">${R + L}<small style="font-size:20px;color:var(--mute)">/${tot}</small></div><p class="muted">Đúng ${pct}% phần Đọc và Nghe. Phần Viết tự đối chiếu với câu mẫu và bài mẫu.</p></div><div class="chips" style="margin-left:auto"><button class="btn b-o" data-act="again">Thi lại</button><a class="btn b-r" href="#/mock">Đề khác</a></div></section>
         <div class="mk-scores">${box('reading', R + '/' + SX[0].qs.length, 'câu đúng')}${box('listening', L + '/' + SX[1].qs.length, 'câu đúng')}${box('writing', '3 phần', 'xem bài mẫu bên dưới')}</div>
+        <div class="mk-note-row"><p class="muted mk-note">Phần Viết hãy tự đối chiếu với câu mẫu và bài mẫu, hoặc gửi cho Tutor chấm và chữa chi tiết.</p>${A.comboBtn()}</div>
         <div class="mk-tabs">${SX.map((s, i) => `<button data-rev="${i}" aria-pressed="${rv === i}">Xem lại ${NAMES[s.k]}</button>`).join('')}</div>
         ${section(rv, true)}</div>`;
     }
@@ -149,7 +150,7 @@
         else if (d.play) {
           const g = d.play;
           if (playing === g) { A.tts.stop(); playing = null; }
-          else if ((D.played[g] || 0) < plays) { A.tts.stop(); if (A.tts.play(audioText(g), () => { playing = null; draw(); })) { playing = g; D.played[g] = (D.played[g] || 0) + 1; save(); } else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); }
+          else if ((D.played[g] || 0) < plays || isDone()) { A.tts.stop(); if (A.tts.play(audioText(g), () => { playing = null; draw(); })) { playing = g; D.played[g] = (D.played[g] || 0) + 1; save(); } else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); }
         }
         else if (d.act === 'submitsec') {
           const S = SX[si], miss = S.qs.length - S.qs.filter((q) => D.ans[si][q.n] != null && D.ans[si][q.n] !== '').length;

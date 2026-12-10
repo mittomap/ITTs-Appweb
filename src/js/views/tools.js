@@ -55,7 +55,7 @@
             <div class="ring" style="--p:${pct};width:72px;height:72px"><span style="width:58px;height:58px">${pct}%</span></div>
             <div><div class="eyebrow">Từ vựng của bạn</div><h2 style="font-size:24px">${k}/${all.length} từ đã thuộc</h2><p class="muted" style="font-size:14px">Gom từ các buổi học và các chủ đề hay gặp trong đề VSTEP. Bấm loa để nghe, đánh dấu từ đã thuộc để ôn phần còn lại.</p></div></section>
           <div class="row v-tools">
-            <div class="filters" role="tablist">${[['all', 'Tất cả'], ['learning', 'Đang học'], ['known', 'Đã thuộc']].map((f) => `<button data-filter="${f[0]}" aria-pressed="${filter === f[0]}">${f[1]}</button>`).join('')}</div>
+            <div class="filters" role="group" aria-label="Lọc">${[['all', 'Tất cả'], ['learning', 'Đang học'], ['known', 'Đã thuộc']].map((f) => `<button data-filter="${f[0]}" aria-pressed="${filter === f[0]}">${f[1]}</button>`).join('')}</div>
             <div class="row" style="gap:10px"><select class="v-search v-src-sel" data-src aria-label="Nguồn từ">${['all', ...new Set(all.map(srcName))].map((x) => `<option value="${esc(x)}" ${src === x ? 'selected' : ''}>${x === 'all' ? 'Tất cả nguồn' : esc(x)}</option>`).join('')}</select><input class="v-search" data-q placeholder="Tìm từ hoặc nghĩa..." value="${esc(q)}" aria-label="Tìm từ">
               <div class="seg">${[['list', 'Danh sách'], ['cards', 'Thẻ lật']].map((m) => `<button data-mode="${m[0]}" aria-pressed="${mode === m[0]}">${m[1]}</button>`).join('')}</div></div></div>
           <div id="v-body">${listHtml()}</div>`;
@@ -158,7 +158,7 @@
       title: 'Tập viết & chính tả',
       unmount() { stop(); },
       html() {
-        if (!cur) return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Tập viết theo mẫu</div><h2 style="font-size:24px">Chép lại câu mẫu thật chuẩn</h2><p class="muted" style="font-size:14px">Gõ đúng tới đâu, chữ tô <b style="color:var(--grnI)">xanh</b> tới đó. Chép sai sẽ tô <b style="color:#9A6700">vàng</b>. Đồng hồ chạy khi bạn bắt đầu gõ.</p></div></section>
+        if (!cur) return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Tập viết theo mẫu</div><h2 style="font-size:24px">Chép lại câu mẫu thật chuẩn</h2><p class="muted" style="font-size:14px">Gõ đúng tới đâu, chữ tô <b style="color:var(--grnI)">xanh</b> tới đó. Chép sai sẽ tô <b class="tx-amb">vàng</b>. Đồng hồ chạy khi bạn bắt đầu gõ.</p></div></section>
           <div class="row" style="gap:12px;align-items:center"><div class="seg">${[['copy', 'Chép theo mẫu'], ['dict', 'Nghe chép chính tả']].map((m) => `<button data-how="${m[0]}" aria-pressed="${how === m[0]}">${m[1]}</button>`).join('')}</div><span class="muted" style="font-size:13px">${how === 'dict' ? 'Đoạn mẫu bị ẩn. Bấm Nghe, gõ lại những gì bạn nghe được.' : 'Nhìn đoạn mẫu và chép lại.'}</span></div>
           ${statsHtml()}
           <div class="filters">${LV.map((l) => `<button data-lv="${l[0]}" aria-pressed="${lv === l[0]}">${l[1]}</button>`).join('')}</div>${itemsHtml()}`;

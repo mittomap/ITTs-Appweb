@@ -99,7 +99,7 @@
       const up = A.VSTEP_UPCOMING.slice(0, 3).map((u) => `<div class="ses"><div class="ses-h st-locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(14)}</span></span><span class="l-tx"><span class="k">Buổi ${u.no} · Đang cập nhật</span><span class="t">${esc(u.title)}</span><span class="m">${esc(u.focus)}</span></span></div></div>`).join('') + (A.VSTEP_UPCOMING.length > 3 ? `<a class="l-more" href="#/course/vstep-b1">+ ${A.VSTEP_UPCOMING.length - 3} buổi nữa đang cập nhật · xem lộ trình</a>` : '');
       const curName = L.part === NP ? 'Tự đánh giá' : `Phần ${L.part + 1}: ${part().name}`;
       return `<nav class="l-nav${navOpen ? ' show' : ''}" aria-label="Nội dung khóa học">
-        <div class="l-grip" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Kéo để đổi độ rộng mục lục, bấm đúp để thu gọn hoặc mở ra" title="Kéo để đổi độ rộng · bấm đúp để thu gọn/mở"><i></i></div>
+        <div class="l-grip" role="separator" aria-orientation="vertical" aria-valuenow="320" aria-valuemin="0" aria-valuemax="560" tabindex="0" aria-label="Kéo để đổi độ rộng mục lục, bấm đúp để thu gọn hoặc mở ra" title="Kéo để đổi độ rộng · bấm đúp để thu gọn/mở"><i></i></div>
         <button class="l-toggle" data-act="navtoggle" aria-expanded="${navOpen}"><span><span class="k">Buổi ${S.no} › ${esc(curName)}</span><b>Nội dung khóa học</b></span><span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
         <div class="l-panel">
           <div class="h"><div class="l-hd"><b>Khóa VSTEP B1</b><button class="switch" role="switch" data-act="unlockall" aria-checked="${!!store.get().unlockAll}" title="Mở khóa toàn bộ các buổi và phần"><span class="sw-l">Mở khóa toàn bộ</span><span class="sw" aria-hidden="true"><i></i></span></button></div><small>${A.VSTEP_SESSIONS.length + A.VSTEP_UPCOMING.length} buổi · ${A.VSTEP_SESSIONS.length} buổi đang mở</small>
@@ -167,7 +167,7 @@
       const c = G.checked;
       if (q.kind === 'mc') {
         let pre = '';
-        if (q.passage) pre += `<div class="passage"><h4>${esc(q.passage.title)}</h4>${q.passage.text.map((t) => `<p>${esc(t)}</p>`).join('')}</div>`;
+        if (q.passage) pre += `<div class="passage" tabindex="0"><h4>${esc(q.passage.title)}</h4>${q.passage.text.map((t) => `<p>${esc(t)}</p>`).join('')}</div>`;
         if (q.audio) pre += audioBox(q.audio, 'Đoạn ghi âm');
         return `<div class="q-body${q.passage ? ' has-side' : ''}">${q.passage ? `<div>${pre}</div><div class="stack">${opts(q)}</div>` : pre + opts(q)}</div>`;
       }
@@ -253,12 +253,12 @@
       if (ps.qi >= T) {
         const score = Object.values(ps.res).filter(Boolean).length, r = score / T;
         const rk = RANKS.find((x) => r >= x[0]);
-        const last = L.part === NP - 1, pass = r >= PASS, need = Math.ceil(PASS * T);
+        const last = L.part === NP - 1, pass = r >= PASS, need = Math.ceil(PASS * T), wrongs = wrongOf(ps, T);
         return head + `<div class="card quiz"><div class="end">${cam(pass ? 'win' : 'sad', 96)}<div class="eyebrow" style="color:var(--org)">${TROPHY.replace('width="40" height="40"', 'width="16" height="16"')} Danh hiệu mới</div><h3>${rk[1]}</h3><p class="muted">${rk[2]}</p><div class="bd-say end-say"><p>${A.buddyName()}: ${A.line(pass ? 'win' : 'meh', score)}</p></div>
           <div class="chips"><span style="color:#9A5B00;background:#FFF4E0">+${ps.xp} XP</span><span style="color:#C2410C;background:#FFE8DC">Combo cao nhất: ${ps.best}</span></div>
           <p>Bạn làm đúng <b>${score}/${T}</b> trang.</p><div class="bar" style="width:min(100%,480px);height:16px"><i style="width:${Math.round(r * 100)}%"></i></div>
-          <div class="chips" style="margin-top:8px"><button class="btn b-o" data-act="prev">‹ Xem lại câu cuối</button><button class="btn b-o" data-act="restart">Làm lại</button>${pass ? `<button class="btn b-r" data-act="nextpart">${last ? 'Tự đánh giá →' : 'Học bước tiếp →'}</button>` : `<button class="btn b-x" disabled>${icon.lock(16)} ${last ? 'Tự đánh giá' : 'Phần tiếp'} đang khóa</button>`}</div>
-          ${pass ? '' : `<p class="lock-msg">${icon.lock(14)} Cần đúng ít nhất ${need}/${T} trang (90%) để mở ${last ? 'Tự đánh giá' : 'phần tiếp theo'}. Bấm <b>Làm lại</b> hoặc chọn ô đỏ ở Tiến trình để làm lại câu sai.</p>`}</div></div>`;
+          <div class="chips" style="margin-top:8px"><button class="btn b-o" data-act="prev">‹ Xem lại câu cuối</button>${wrongs.length ? `<button class="btn b-r" data-act="redo">↻ Làm lại ${wrongs.length} câu sai</button>` : ''}<button class="btn b-o" data-act="restart">Làm lại cả phần</button>${pass ? `<button class="btn b-r" data-act="nextpart">${last ? 'Tự đánh giá →' : 'Học bước tiếp →'}</button>` : `<button class="btn b-x" disabled>${icon.lock(16)} ${last ? 'Tự đánh giá' : 'Phần tiếp'} đang khóa</button>`}</div>
+          ${pass ? '' : `<p class="lock-msg">${icon.lock(14)} Cần đúng ít nhất ${need}/${T} trang (90%) để mở ${last ? 'Tự đánh giá' : 'phần tiếp theo'}. Bấm <b>Làm lại câu sai</b> để chỉ làm lại những trang chưa đúng.</p>`}</div></div>`;
       }
       const q = page(), pct = Math.round(Object.keys(ps.res).length / T * 100);
       const label = q.type || KIND[q.kind][0];
@@ -272,7 +272,7 @@
           <span class="stat" style="color:#E03131">${HEART}<span class="vh">Số tim</span>${ps.hearts}</span>
           <button class="nav" data-act="prev" aria-label="Trang trước" ${ps.qi === 0 ? 'disabled' : ''}>${PREV}</button>
           <button class="nav" data-act="next" aria-label="Trang tiếp theo">${icon.next()}</button></div>
-        <div class="qb"><div class="row" style="align-items:flex-start"><span class="tag up ${KIND[q.kind][1]}">${esc(label)}</span><button class="btn b-link" data-act="askteacher">Hỏi giáo viên câu này</button></div>
+        <div class="qb"><div class="row" style="align-items:flex-start"><span class="tag up ${KIND[q.kind][1]}">${esc(label)}</span>${ps.redo && ps.redo.includes(ps.qi) ? `<span class="tag t-amb">Làm lại câu sai ${ps.redo.indexOf(ps.qi) + 1}/${ps.redo.length}</span>` : ''}<button class="btn b-link" data-act="askteacher">Hỏi giáo viên câu này</button></div>
           <h3>${esc(prompt)}</h3>${G.checked ? '' : A.buddySay('think', ps.qi + L.part)}${sub}${q.s ? `<div class="sent">${esc(q.s)}</div>` : ''}
           ${q.pic && A.art[q.pic] ? `<div class="pic"><div>${A.art[q.pic]()}</div></div>` : ''}
           ${q.kind === 'mc' && (q.passage || q.audio) ? '' : ''}</div>
@@ -335,6 +335,7 @@
       else if (q.kind === 'speak') finish(true, 10 + Object.values(G.checks).filter(Boolean).length * 2);
       else if (q.kind === 'write') { L.writing = L.writing || {}; L.writing[L.part + ':' + PS(L.part).qi] = G.text; finish(true, 15 + Object.values(G.checks).filter(Boolean).length * 2); }
     }
+    const wrongOf = (ps, T) => Array.from({ length: T }, (x, i) => i).filter((i) => ps.res[i] !== true);
     function go(i) {
       stopAll();
       const ps = PS(L.part), T = part().pages.length;
@@ -426,9 +427,10 @@
           }
         }
         else if (d.act === 'check') { check(); ansKey = L.part + ':' + PS(L.part).qi; }
-        else if (d.act === 'next') go(ps.qi + 1);
+        else if (d.act === 'next') { if (ps.redo && ps.redo.length) { const n = ps.redo.find((x) => x > ps.qi); if (n == null) { ps.redo = null; go(part().pages.length); } else go(n); } else go(ps.qi + 1); }
+        else if (d.act === 'redo') { const w = wrongOf(ps, part().pages.length); if (!w.length) return; ps.redo = w; Object.assign(ps, { hearts: 5, streak: 0 }); go(w[0]); A.toast('Làm lại ' + w.length + ' câu chưa đúng'); }
         else if (d.act === 'prev') go(ps.qi - 1);
-        else if (d.act === 'restart') { stopAll(); Object.assign(ps, { qi: 0, res: {}, hearts: 5, streak: 0, best: 0, xp: 0, done: false }); G = fresh(); store.save(); }
+        else if (d.act === 'restart') { stopAll(); Object.assign(ps, { qi: 0, res: {}, hearts: 5, streak: 0, best: 0, xp: 0, done: false, redo: null }); G = fresh(); store.save(); }
         else if (d.act === 'refill') { Object.assign(ps, { hearts: 5, streak: 0 }); G = fresh(); store.save(); }
         else if (d.act === 'nextpart') { if (!unlocked(L.part + 1)) return lockedMsg(L.part + 1); goPart(L.part + 1); }
         else if (d.act === 'toggleans') { const k = L.part + ':' + PS(L.part).qi; ansKey = ansKey === k ? null : k; }

@@ -67,7 +67,7 @@
   /* ---------- Thông tin & câu thoại ---------- */
   A.BUDDIES = {
     cam: {
-      name: 'Bé Cam', style: 'nhây', color: '#E8590C', tint: '#FFF0E3',
+      name: 'Bé Cam', style: 'nhây', color: '#C2410C', tint: '#FFF0E3',
       desc: 'Lầy lội, hay chọc cười. Sai cũng được an ủi bằng một câu đùa.',
       lines: {
         hi: ['Hế lô! Cam đây, học xíu rồi đi ăn vặt nha!', 'Ủa bạn tới rồi hả? Cam chờ nãy giờ mỏi cả cuống!'],
@@ -134,7 +134,7 @@
   A.lineText = (kind, seed, n, id) => { id = id || A.buddy(); const B = A.BUDDIES[id], me = short(A.bName(id)), def = short(B.name); let t = String(pick(B.lines[kind] || B.lines.ok, seed)).replace('{n}', n == null ? '' : n); if (me !== def) t = t.split(def).join(me); return t; };
   /* Câu thoại có gắn nhãn để đổi bé là đổi chữ ngay, không cần tải lại */
   A.line = (kind, seed = 0, n) => `<span data-line="${kind}" data-seed="${seed}"${n != null ? ` data-n="${n}"` : ''}>${A.esc(A.lineText(kind, seed, n))}</span>`;
-  A.buddyName = () => `<b data-bname style="color:${A.buddyInfo().color}">${A.esc(A.bName())}</b>`;
+  A.buddyName = () => `<b data-bname style="--bc:${A.buddyInfo().color}">${A.esc(A.bName())}</b>`;
   /* Bong bóng thoại của bé trong bài */
   A.buddySay = (kind, seed = 0, mood) => `<div class="bd-say">${A.buddyArt(mood || (kind === 'hi' ? 'hi' : kind === 'think' ? 'think' : kind), 40)}<p>${A.buddyName()}: ${A.line(kind, seed)}</p></div>`;
   /* Hàng chip chọn nhanh */
@@ -146,7 +146,7 @@
   A.buddyRefresh = (cards) => {
     document.querySelectorAll('svg.mascot[data-mood]:not([data-fixed])').forEach((el) => { el.outerHTML = A.buddyArt(el.dataset.mood, +el.getAttribute('width')); });
     document.querySelectorAll('[data-line]').forEach((el) => { el.textContent = A.lineText(el.dataset.line, +el.dataset.seed, el.dataset.n); });
-    document.querySelectorAll('[data-bname]').forEach((el) => { el.textContent = A.bName(); el.style.color = A.buddyInfo().color; });
+    document.querySelectorAll('[data-bname]').forEach((el) => { el.textContent = A.bName(); el.style.setProperty('--bc', A.buddyInfo().color); });
     document.querySelectorAll('[data-bname-of]').forEach((el) => { el.textContent = A.bName(el.dataset.bnameOf); });
     document.querySelectorAll('.bd-chip').forEach((el) => el.setAttribute('aria-checked', el.dataset.buddy === A.buddy()));
     const c = document.querySelector('.bd-cards'); if (c && cards) c.outerHTML = A.buddyCards();

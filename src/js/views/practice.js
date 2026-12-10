@@ -30,7 +30,7 @@
     try { const D = JSON.parse(sessionStorage.getItem(DK) || 'null'); if (D) { left = D.left; picks = D.picks || {}; text = D.text || ''; checks = D.checks || {}; } } catch (e) { /* bỏ qua */ }
 
     function bar() {
-      return `<header class="exam-bar"><div class="row" style="gap:12px"><a class="ib" href="#/practice" aria-label="Thoát bài luyện">${icon.back()}</a><div><div class="eyebrow">${m.name} · VSTEP</div><b>${esc(T.title)}</b></div></div>
+      return `<header class="exam-bar"><div class="row" style="gap:12px"><a class="ib" href="#/practice" aria-label="Thoát bài luyện"${!done && (Object.keys(picks).length || text.trim() || stage > 0) ? ' data-guard="Bài đang làm dở được giữ trong phiên này, đồng hồ tạm dừng. Quay lại bài này để làm tiếp."' : ''}>${icon.back()}</a><div><div class="eyebrow">${m.name} · VSTEP</div><b>${esc(T.title)}</b></div></div>
         ${done ? '<span class="tag t-grn">Đã nộp bài</span>' : T.skill === 'speaking' ? `<span class="tag t-red">${stage + 1}/${T.stages.length}</span>` : `<div class="timer ${left <= 60 ? 'low' : ''}" role="timer">${icon.clock(20)} <span id="tleft">${A.fmt(left)}</span></div>`}</header>`;
     }
     function mcq(q, i) {
@@ -46,7 +46,7 @@
     }
     function body() {
       if (T.skill === 'reading') {
-        return `<div class="exam"><div class="sticky"><div class="passage"><h4>${esc(T.passage.title)}</h4>${T.passage.text.map((p, i) => `<p><b>${i + 1}</b> ${esc(p)}</p>`).join('')}</div></div>
+        return `<div class="exam"><div class="sticky"><div class="passage" tabindex="0"><h4>${esc(T.passage.title)}</h4>${T.passage.text.map((p, i) => `<p><b>${i + 1}</b> ${esc(p)}</p>`).join('')}</div></div>
           <div class="stack">${result()}${T.qs.map(mcq).join('')}${done ? '' : `<button class="btn b-r" data-act="submit">Nộp bài</button>`}</div></div>`;
       }
       if (T.skill === 'listening') {
