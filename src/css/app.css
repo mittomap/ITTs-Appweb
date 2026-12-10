@@ -484,3 +484,48 @@ button.ses-h:hover{background:var(--soft2)}
 .parts .l-item .t{font-size:13.5px}
 .parts .l-item[aria-current=page]{box-shadow:inset 3px 0 0 var(--red)}
 .part-k{font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--mute)}
+
+/* ---------- Gọn màn hình: thẻ bài học nằm trong màn đầu ---------- */
+.l-main{padding:16px clamp(14px,2.5vw,32px) 40px;gap:14px}
+.l-main>.in{gap:14px}
+.exh{gap:10px}
+.exh b{font-size:18px}
+.qtop{padding:14px 20px 0;gap:8px}
+.qsegs{flex:1;display:flex;gap:4px;min-width:0}
+.qsegs button{flex:1;min-width:0;height:28px;padding:0;border:0;border-radius:6px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line2);color:var(--mute);font-size:11px;font-weight:700;display:grid;place-items:center}
+.qsegs button.ok{background:var(--grn);box-shadow:none;color:#fff}
+.qsegs button.no{background:#F4A6AC;box-shadow:none;color:var(--redI)}
+.qsegs button.cur{background:var(--red);box-shadow:0 2px 0 var(--redD);color:#fff}
+.qsegs button:hover:not(.cur){filter:brightness(.95)}
+@media (max-width:520px){.qsegs button span{display:none}.qsegs button{height:14px}}
+.qb{padding:12px 24px 0;gap:10px}
+.qb h3{font-size:22px;line-height:1.3}
+.q-sub{margin-top:-4px;font-size:14px}
+.sent{font-size:17px;padding:10px 16px}
+.q-body{padding:12px 24px 18px;gap:12px}
+.pic>div{width:220px}
+.opt{min-height:50px;padding:8px 14px}
+.tile{min-height:50px;padding:8px 18px;font-size:16px}
+.line{min-height:66px}
+.foot{padding:12px 24px}
+.fb-bar{padding:14px 24px}
+.fb-bar strong{font-size:17px}
+.dlg{padding:10px 16px;gap:2px;font-size:15px;line-height:1.55}
+.audio{padding:10px 14px}
+.audio .play{width:48px;height:48px}
+.fc{min-height:104px;padding:12px 14px;gap:4px}
+.fc b{font-size:17px}
+.theory-box{padding:14px;gap:8px}
+.theory-box .format th,.theory-box .format td{padding:8px 12px}
+.ask{padding:4px 0;gap:8px}
+.ask .say{font-size:22px;line-height:30px}
+.write{min-height:200px}
+.passage{max-height:260px;font-size:15px;padding:14px 18px}
+.end{padding:28px 24px;gap:10px}
+.trophy{width:80px;height:80px}
+@media (min-width:1100px){
+  .q-body.has-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+}
+.q-body.has-side .opts{grid-template-columns:1fr}
+.q-body.has-side .passage{max-height:340px}
+@media (max-width:600px){.flash{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fc{min-height:0;padding:10px}.fc i{font-size:13px}.fc b{font-size:16px}}

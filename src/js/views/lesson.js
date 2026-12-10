@@ -161,17 +161,17 @@
         let pre = '';
         if (q.passage) pre += `<div class="passage"><h4>${esc(q.passage.title)}</h4>${q.passage.text.map((t) => `<p>${esc(t)}</p>`).join('')}</div>`;
         if (q.audio) pre += audioBox(q.audio, 'Đoạn ghi âm');
-        return `<div class="q-body">${pre}${opts(q)}</div>`;
+        return `<div class="q-body${q.passage ? ' has-side' : ''}">${q.passage ? `<div>${pre}</div><div class="stack">${opts(q)}</div>` : pre + opts(q)}</div>`;
       }
       if (q.kind === 'theory') {
-        return `<div class="q-body"><div class="theory-box"><h4>${esc(q.title)}</h4><div class="table-wrap"><table class="format"><thead><tr>${q.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${q.rows.map((r) => `<tr>${r.map((x, i) => `<td>${q.head[0] === 'Sai' && i === 0 ? `<s style="color:var(--bad)">${esc(x)}</s>` : i === 0 ? `<b>${esc(x)}</b>` : esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${q.note ? `<div class="note">${esc(q.note)}</div>` : ''}</div>
-          <div class="check-h">Kiểm tra nhanh: ${esc(q.p)}</div>${opts(q)}</div>`;
+        return `<div class="q-body has-side"><div class="theory-box"><h4>${esc(q.title)}</h4><div class="table-wrap"><table class="format"><thead><tr>${q.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${q.rows.map((r) => `<tr>${r.map((x, i) => `<td>${q.head[0] === 'Sai' && i === 0 ? `<s style="color:var(--bad)">${esc(x)}</s>` : i === 0 ? `<b>${esc(x)}</b>` : esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${q.note ? `<div class="note">${esc(q.note)}</div>` : ''}</div>
+          <div class="stack"><div class="check-h">Kiểm tra nhanh: ${esc(q.p)}</div>${opts(q)}</div></div>`;
       }
       if (q.kind === 'dialogue') {
         const all = q.lines.map((l) => l[0] + ': ' + l[1]).join(' ');
-        return `<div class="q-body">${audioBox(all, 'Lời thoại ' + q.lines.length + ' lượt')}
-          <div class="dlg">${q.lines.map((l) => `<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('')}</div>
-          <div class="check-h">${esc(q.p)}</div>${opts(q)}</div>`;
+        return `<div class="q-body has-side"><div class="stack">${audioBox(all, 'Lời thoại ' + q.lines.length + ' lượt')}
+          <div class="dlg">${q.lines.map((l) => `<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('')}</div></div>
+          <div class="stack"><div class="check-h">${esc(q.p)}</div>${opts(q)}</div></div>`;
       }
       if (q.kind === 'cards') {
         return `<div class="q-body"><div class="flash">${q.items.map((w, i) => {
@@ -237,7 +237,7 @@
     }
     function quiz() {
       const p = part(), ps = PS(L.part), T = p.pages.length;
-      const head = `<div class="exh"><span class="tag up" style="background:${L.part === NP - 1 ? 'var(--red)' : 'var(--grn)'};color:#fff">${L.part === NP - 1 ? 'VSTEP' : 'Phần ' + (L.part + 1)}</span><b>${esc(p.name)}: ${esc(p.title)}</b><span class="muted" style="font-size:14px">${T} trang • 5 tim • combo từ 3 câu đúng liên tiếp được thưởng XP</span></div>`;
+      const head = `<div class="exh"><span class="tag up" style="background:${L.part === NP - 1 ? 'var(--red)' : 'var(--grn)'};color:#fff">Buổi ${S.no} · Phần ${L.part + 1}</span><b>${esc(p.name)}: ${esc(p.title)}</b><span class="muted" style="font-size:13px">${T} trang · 5 tim · 3 câu đúng liên tiếp được thưởng combo</span></div>`;
       if (ps.hearts <= 0 && !G.checked) {
         return head + `<div class="card quiz"><div class="end">${cam('sad', 96)}<h3>Hết sạch tim rồi!</h3><p class="muted" style="max-width:420px">Bé Cam khóc thành nước cam ép luôn rồi. Hồi tim để làm tiếp từ câu đang dở, hoặc chơi lại từ đầu cho máu.</p><div class="chips"><button class="btn b-r" data-act="refill">Hồi 5 tim</button><button class="btn b-o" data-act="restart">Chơi lại từ đầu</button></div></div></div>`;
       }
@@ -257,7 +257,7 @@
       const sub = ['mc', 'type', 'order', 'match'].includes(q.kind) && q.instr && q.instr !== q.p ? `<p class="q-sub">${esc(q.instr)}</p>` : '';
       return head + `<div class="card quiz">
         <div class="qtop"><button class="nav" data-act="restart" aria-label="Làm lại phần này từ đầu" style="border:0">${X}</button>
-          <div class="bar big" role="progressbar" aria-label="Tiến trình phần" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+          <div class="qsegs" role="group" aria-label="Tiến trình phần: ${pct}% đã làm">${p.pages.map((_, gi) => { const r = ps.res[gi], on = gi === ps.qi; return `<button class="${on ? 'cur' : r === true ? 'ok' : r === false ? 'no' : ''}" data-jump="${L.part}:${gi}" aria-label="Trang ${gi + 1}${on ? ', đang làm' : r === true ? ', đúng' : r === false ? ', sai' : ', chưa làm'}" aria-current="${on ? 'step' : 'false'}"><span>${gi + 1}</span></button>`; }).join('')}</div>
           <span class="stat">${ps.qi + 1}/${T}</span>
           <span class="stat ${G.pop ? 'pop' : ''}" style="color:var(--org)">${icon.flame()}<span class="vh">Chuỗi đúng</span>${ps.streak}</span>
           <span class="stat" style="color:#E03131">${HEART}<span class="vh">Số tim</span>${ps.hearts}</span>
@@ -375,7 +375,7 @@
     }
     function view() {
       const main = L.part === NP ? selfPage() : quiz() + (part() ? helpers() : '');
-      return `<div class="lesson">${topbar()}<div class="l-body">${nav()}<main class="l-main" id="main"><div class="in">${squares()}${main}</div></main></div></div>`;
+      return `<div class="lesson">${topbar()}<div class="l-body">${nav()}<main class="l-main" id="main"><div class="in">${main}</div></main></div></div>`;
     }
 
     return {
