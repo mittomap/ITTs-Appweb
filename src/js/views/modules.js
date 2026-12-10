@@ -15,7 +15,7 @@
       cls: 'dlg-combo', title: 'Module ' + M.name,
       art: `<div class="cb-badge">${icon.cart(16)} Module mua thêm</div>`,
       html: `<p class="cb-sub">${esc(M.desc)}</p>
-        <div class="cb-price"><b>${A.money(M.price)}</b><span>/ module · dùng mãi mãi</span></div>
+        <div class="cb-price"><b>${A.money(M.price)}</b><span>/ module</span></div><p class="acc-bonus">＋ Cộng thêm ${A.EXTRA_MONTHS ? A.EXTRA_MONTHS.module : 3} tháng vào hạn tài khoản</p>
         <ul class="cb-list"><li>Mở khóa toàn bộ bài trong module</li><li>Lưu kỷ lục và lịch sử luyện tập</li><li>Bài mới cập nhật thường xuyên <em>(chi tiết sẽ cập nhật)</em></li></ul>
         <p class="cb-note">Bạn đang dùng thử ${id === 'type' ? M.trial + ' bài đầu mỗi mức' : M.trial + ' bài đầu'} miễn phí. Bấm bên dưới để nhắn Tutor mua module.</p>`,
       ok: 'Nhắn Tutor mua module', cancel: 'Để sau'

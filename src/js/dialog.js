@@ -39,7 +39,7 @@
     cls: 'dlg-combo', title: A.COMBO.name,
     art: `<div class="cb-badge">${A.icon.cart(16)} Gói Tutor chấm bài</div>`,
     html: `<p class="cb-sub">Tutor chấm và chữa chi tiết bài Viết và bài Nói của bạn theo tiêu chí VSTEP.</p>
-      <div class="cb-price"><b>${A.money(A.COMBO.price)}</b><span>/ combo</span></div>
+      <div class="cb-price"><b>${A.money(A.COMBO.price)}</b><span>/ combo</span></div><p class="acc-bonus">＋ Cộng thêm ${A.EXTRA_MONTHS ? A.EXTRA_MONTHS.combo : 3} tháng vào hạn tài khoản</p>
       <ul class="cb-list">
         <li>Chấm bài Viết Task 1 + Task 2, chữa lỗi từng câu <em>(số bài: đang cập nhật)</em></li>
         <li>Chấm bài Nói Part 1–3 qua ghi âm, nhận xét phát âm và độ trôi chảy</li>
