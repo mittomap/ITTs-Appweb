@@ -110,15 +110,23 @@
     }
     function squares() {
       if (L.part === NP) return '';
-      const p = part(), ps = PS(L.part);
+      const p = part(), ps = PS(L.part), T = p.pages.length;
+      const stOf = (gi) => gi === ps.qi ? 'cur' : ps.res[gi] === true ? 'ok' : ps.res[gi] === false ? 'no' : '';
+      const sq = (gi) => {
+        const r = ps.res[gi], st = r === true ? 'đã làm đúng' : r === false ? 'sai' : 'chưa làm';
+        return `<button class="sq ${stOf(gi)}" data-jump="${L.part}:${gi}" aria-label="Trang ${gi + 1}, ${st}" aria-current="${gi === ps.qi ? 'step' : 'false'}">${gi + 1}</button>`;
+      };
+      /* Nhiều trang: hiện trang đầu, cuối và quanh trang đang làm, phần giữa rút gọn bằng "…" */
+      const W = T <= 10 ? null : new Set([0, T - 1, ps.qi - 2, ps.qi - 1, ps.qi, ps.qi + 1, ps.qi + 2].filter((x) => x >= 0 && x < T));
+      let out = '', gap = false;
+      for (let gi = 0; gi < T; gi++) {
+        if (W && !W.has(gi)) { if (!gap) { out += '<span class="sq-gap" aria-hidden="true">…</span>'; gap = true; } continue; }
+        gap = false; out += sq(gi);
+      }
+      const strip = W ? `<div class="sq-strip" aria-hidden="true">${p.pages.map((_, gi) => `<i class="${stOf(gi)}"></i>`).join('')}</div>` : '';
       return `<section class="card prog-card" aria-label="Tiến trình phần đang học">
-        <div class="prog-h"><span class="prog-k"><span class="tag up">Buổi ${S.no} · Phần ${L.part + 1}</span><em class="ptype pt-${p.key}">${esc(p.name)}</em><span class="muted">${p.pages.length} trang · 5 tim</span></span><b>${esc(p.title)}</b></div>
-        <div class="squares">${p.pages.map((_, gi) => {
-          const r = ps.res[gi], on = gi === ps.qi;
-          const cls = on ? 'cur' : r === true ? 'ok' : r === false ? 'no' : '';
-          const st = r === true ? 'đã làm đúng' : r === false ? 'sai' : 'chưa làm';
-          return `<button class="sq ${cls}" data-jump="${L.part}:${gi}" aria-label="Trang ${gi + 1}, ${st}" aria-current="${on ? 'step' : 'false'}">${gi + 1}</button>`;
-        }).join('')}</div>
+        <div class="prog-h"><span class="prog-k"><span class="tag up">Buổi ${S.no} · Phần ${L.part + 1}</span><em class="ptype pt-${p.key}">${esc(p.name)}</em><span class="muted">${T} trang · 5 tim</span></span><b>${esc(p.title)}</b></div>
+        <div class="sq-wrap"><div class="squares">${out}</div>${strip}</div>
       </section>`;
     }
 
