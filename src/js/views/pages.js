@@ -173,7 +173,7 @@
     title: 'Hồ sơ',
     html() {
       const p = store.get().profile;
-      return `<section class="card pad row" style="justify-content:flex-start;gap:18px"><span class="avatar">${esc((p.name || 'B').trim().charAt(0).toUpperCase())}</span><div><h2 style="font-size:22px">${esc(p.name || 'Học viên ITTs')}</h2><p class="muted">Mục tiêu VSTEP bậc ${esc(p.target)} · ${store.get().xp} XP</p></div></section>
+      return `<section class="card pad row" style="justify-content:flex-start;gap:18px"><span class="avatar">${esc((p.name || 'B').trim().charAt(0).toUpperCase())}</span><div><h2 style="font-size:22px">${esc(p.name || 'Học viên The Tutors')}</h2><p class="muted">Mục tiêu VSTEP bậc ${esc(p.target)} · ${store.get().xp} XP</p></div></section>
       <section class="card pad stack"><h2 style="font-size:18px">Thông tin học tập</h2>
         <div class="form">
           <div class="field"><label for="f-name">Tên hiển thị</label><input id="f-name" data-f="name" value="${esc(p.name)}" placeholder="Ví dụ: Lan" autocomplete="nickname"></div>

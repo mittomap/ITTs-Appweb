@@ -1,6 +1,6 @@
 # ITTs - Appweb
 
-Mã nguồn demo cho **app học tiếng Anh của ITTs**: web app responsive, gồm 3 loại khóa học **VSTEP**, **IELTS**, **APTIS**. Bản này làm trước khóa **VSTEP**; IELTS và APTIS đang ở trạng thái "Sắp ra mắt".
+Mã nguồn demo cho **app học tiếng Anh The Tutors** (slogan: *You deserve better*): web app responsive, gồm 3 loại khóa học **VSTEP**, **IELTS**, **APTIS**. Bản này làm trước khóa **VSTEP**; IELTS và APTIS đang ở trạng thái "Sắp ra mắt".
 
 ## Chạy thử
 

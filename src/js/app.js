@@ -22,7 +22,7 @@
 
   function shell(v, hash) {
     const navLinks = (cls) => NAV.map((n) => `<a class="${cls}" href="${n[0]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${n[1]}</span></a>`).join('');
-    const brand = `<a class="brand" href="#/"><span class="brand-mark">ITTs</span><span><b>ITTs English</b><small>Học từng trang</small></span></a>`;
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img src="assets/logo-white.png" alt="The Tutors – You deserve better" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px">${navLinks('nav-a')}</nav>
         <div class="side-course"><small>Khóa đang học</small><b>VSTEP B1–C1</b><a class="btn btn-sm b-r" href="#/course/vstep">Vào học</a></div></aside>
@@ -39,7 +39,7 @@
     for (const [re, fn] of routes) { const m = hash.match(re); if (m) { v = fn(m); break; } }
     v = v || A.views.notFound();
     cur = v;
-    document.title = v.title + ' · ITTs English';
+    document.title = v.title + ' · The Tutors';
     if (v.full) { app.innerHTML = '<div id="full"></div>'; v.mount(document.getElementById('full')); }
     else app.innerHTML = shell(v, hash);
     window.scrollTo(0, 0);

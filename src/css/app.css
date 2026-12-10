@@ -529,3 +529,11 @@ button.ses-h:hover{background:var(--soft2)}
 .q-body.has-side .opts{grid-template-columns:1fr}
 .q-body.has-side .passage{max-height:340px}
 @media (max-width:600px){.flash{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fc{min-height:0;padding:10px}.fc i{font-size:13px}.fc b{font-size:16px}}
+
+/* ---------- Thương hiệu The Tutors (logo trắng trên nền đỏ) ---------- */
+.brand{padding:0 0 14px}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:100%;padding:12px 14px;border-radius:14px;background:var(--red);box-shadow:0 3px 0 var(--redD)}
+.brand-logo img{display:block;width:100%;max-width:180px;height:auto}
+@media (max-width:1023px){.side .brand-logo{padding:8px 6px;border-radius:12px}.side .brand{padding:0 0 14px;width:56px}}
+@media (max-width:759px){.topbar .brand{padding:0}.topbar .brand-logo{padding:6px 10px;border-radius:10px;box-shadow:0 2px 0 var(--redD)}.topbar .brand-logo img{width:auto;height:30px;max-width:none}}
+@media (max-width:1023px){.side .brand .brand-logo{display:flex}}
