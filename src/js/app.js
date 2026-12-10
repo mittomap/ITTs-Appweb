@@ -23,7 +23,7 @@
     [/^#\/progress$/, () => A.views.progress()],
     [/^#\/vocab$/, () => A.views.vocab()],
     [/^#\/write(?:\/(copy|dict))?(?:\/([\w-]+))?$/, (m) => A.views.write(m[1], m[2])],
-    [/^#\/profile$/, () => A.views.profile()]
+    [/^#\/profile(?:\/buddy)?$/, () => A.views.profile()]
   ];
   const app = document.getElementById('app');
   let cur = null;
@@ -36,7 +36,7 @@
   }
   function shell(v, hash) {
     const navLinks = (cls) => NAV.filter((n) => cls === 'nav-a' || !/progress|profile/.test(n[0])).map((n) => `<a class="${cls}" href="${n[0]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${n[1]}</span></a>`).join('');
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1796892731" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1796892731" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1796893090" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1796893090" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px">${navLinks('nav-a')}</nav>
         ${sideResume()}</aside>
@@ -58,6 +58,7 @@
     if (v.full) { app.innerHTML = '<div id="full"></div>'; v.mount(document.getElementById('full')); }
     else app.innerHTML = shell(v, hash);
     window.scrollTo(0, 0);
+    if (/\/buddy$/.test(hash)) { const el = document.getElementById('buddy'); if (el) el.scrollIntoView(); }
   }
   function rerender() { if (!cur || cur.full) return; const y = scrollY; app.innerHTML = shell(cur, location.hash || '#/'); scrollTo(0, y); }
 

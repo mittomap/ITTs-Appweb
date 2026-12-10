@@ -1,4 +1,4 @@
-/* Bé Cam nổi góc dưới bên phải: "Cần Tutor? nhắn mình nha!" */
+/* Bạn đồng hành nổi góc dưới bên phải: "Cần Tutor? nhắn mình nha!" */
 (function (A) {
   const { esc, store } = A;
   const KEY = 'itts-tutor-bubble';
@@ -16,8 +16,8 @@
         ${msgs.length ? `<ul class="tp-list">${msgs.map((m) => `<li>${esc(m.text)}<small>${esc(m.when)}</small></li>`).join('')}</ul>` : ''}
         <textarea id="tp-msg" rows="3" placeholder="Ví dụ: Em chưa hiểu khi nào dùng hiện tại tiếp diễn..."></textarea>
         <button class="btn b-r btn-sm" data-t="send">Gửi câu hỏi</button>
-      </section>` : (bubbleHidden() ? '' : `<div class="tutor-bubble"><button class="tb-txt" data-t="open">Cần Tutor? nhắn mình nha!</button><button class="tp-x" data-t="hide" aria-label="Ẩn lời nhắn">×</button></div>`)}
-      <button class="tutor-cam" data-t="toggle" aria-label="Cần Tutor? Nhắn cho Tutor" aria-expanded="${open}">${A.cam('happy', 64)}</button>`;
+      </section>` : (bubbleHidden() ? '' : `<div class="tutor-bubble"><button class="tb-txt" data-t="open">${A.line('tutor', 0)}</button><button class="tp-x" data-t="hide" aria-label="Ẩn lời nhắn">×</button></div>`)}
+      <button class="tutor-cam" data-t="toggle" aria-label="Cần Tutor? Nhắn cho Tutor" aria-expanded="${open}">${A.cam('hi', 64)}</button>`;
     if (open) setTimeout(() => { const t = document.getElementById('tp-msg'); if (t) t.focus(); }, 0);
   }
   el.addEventListener('click', (e) => {

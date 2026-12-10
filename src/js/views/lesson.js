@@ -236,24 +236,25 @@
       }
       const soft = ['cards', 'speak', 'write'].includes(q.kind);
       if (G.res === true) {
-        const msg = soft ? ({ cards: 'Xem hết thẻ rồi!', speak: 'Nói xong rồi, giỏi lắm!', write: 'Đã nộp bài!' }[q.kind]) : RIGHT[ps.qi % 5];
+        const combo = ps.streak >= 3 && !soft;
+        const msg = soft ? ({ cards: 'Xem hết thẻ rồi!', speak: 'Nói xong rồi, giỏi lắm!', write: 'Đã nộp bài!' }[q.kind]) : A.line('ok', ps.qi);
         const extra = q.kind === 'speak' ? `<p><b>Bài mẫu:</b> ${esc(q.sample)}</p>` : q.kind === 'write' ? `<p>Bạn viết ${A.words(G.text)} từ. Mở mục Đáp án bên dưới để so với bài mẫu.</p>` : q.kind === 'cards' ? '<p>Giờ làm bài tập để nhớ lâu hơn nhé.</p>' : `<p>${esc(q.ex)}</p>`;
-        return `<div class="fb-bar ok"><div class="m">${cam('happy')}<div><strong>${msg}<span class="xp-pill" style="background:var(--grn)">+${G.gain} XP</span></strong>${ps.streak >= 3 && !soft ? `<p style="color:var(--org);font-weight:700">Combo x${ps.streak}! Đang cháy, ai cản nổi!</p>` : ''}${extra}</div></div><button class="btn b-g" data-act="next">Tiếp tục</button></div>`;
+        return `<div class="fb-bar ok"><div class="m">${cam(combo ? 'combo' : 'ok')}<div><strong>${msg}<span class="xp-pill" style="background:var(--grn)">+${G.gain} XP</span></strong>${combo ? `<p style="color:var(--org);font-weight:700">${A.line('combo', ps.streak, ps.streak)}</p>` : ''}${extra}</div></div><button class="btn b-g" data-act="next">Tiếp tục</button></div>`;
       }
       const ans = q.kind === 'match' ? `Bạn nối sai ${G.miss} lần, lần sau nối một phát ăn ngay nhé.` : esc(q.ex);
-      return `<div class="fb-bar no"><div class="m">${cam('sad')}<div><strong>${WRONG[ps.qi % 5]}<span class="xp-pill" style="background:#E03131">−1 tim</span></strong><p>Đáp án đúng: <b>${esc(answerText(q))}</b>. ${ans}</p></div></div><button class="btn b-r" data-act="next">Tiếp tục</button></div>`;
+      return `<div class="fb-bar no"><div class="m">${cam('sad')}<div><strong>${A.line('no', ps.qi)}<span class="xp-pill" style="background:#E03131">−1 tim</span></strong><p>Đáp án đúng: <b>${esc(answerText(q))}</b>. ${ans}</p><p class="bd-tease">${A.line('tease', ps.qi + 1)}</p></div></div><button class="btn b-r" data-act="next">Tiếp tục</button></div>`;
     }
     function quiz() {
       const p = part(), ps = PS(L.part), T = p.pages.length;
       const head = '';
       if (ps.hearts <= 0 && !G.checked) {
-        return head + `<div class="card quiz"><div class="end">${cam('sad', 96)}<h3>Hết sạch tim rồi!</h3><p class="muted" style="max-width:420px">Bé Cam khóc thành nước cam ép luôn rồi. Hồi tim để làm tiếp từ câu đang dở, hoặc chơi lại từ đầu cho máu.</p><div class="chips"><button class="btn b-r" data-act="refill">Hồi 5 tim</button><button class="btn b-o" data-act="restart">Chơi lại từ đầu</button></div></div></div>`;
+        return head + `<div class="card quiz"><div class="end">${cam('cry', 96)}<h3>Hết sạch tim rồi!</h3><p class="muted" style="max-width:420px">${A.buddyName()}: ${A.line('cry', 0)}</p><div class="chips"><button class="btn b-r" data-act="refill">Hồi 5 tim</button><button class="btn b-o" data-act="restart">Chơi lại từ đầu</button></div></div></div>`;
       }
       if (ps.qi >= T) {
         const score = Object.values(ps.res).filter(Boolean).length, r = score / T;
         const rk = RANKS.find((x) => r >= x[0]);
         const last = L.part === NP - 1, pass = r >= PASS, need = Math.ceil(PASS * T);
-        return head + `<div class="card quiz"><div class="end"><span class="trophy">${TROPHY}</span><div class="eyebrow" style="color:var(--org)">Danh hiệu mới</div><h3>${rk[1]}</h3><p class="muted">${rk[2]}</p>
+        return head + `<div class="card quiz"><div class="end">${cam(pass ? 'win' : 'sad', 96)}<div class="eyebrow" style="color:var(--org)">${TROPHY.replace('width="40" height="40"', 'width="16" height="16"')} Danh hiệu mới</div><h3>${rk[1]}</h3><p class="muted">${rk[2]}</p><div class="bd-say end-say"><p>${A.buddyName()}: ${A.line(pass ? 'win' : 'meh', score)}</p></div>
           <div class="chips"><span style="color:#9A5B00;background:#FFF4E0">+${ps.xp} XP</span><span style="color:#C2410C;background:#FFE8DC">Combo cao nhất: ${ps.best}</span></div>
           <p>Bạn làm đúng <b>${score}/${T}</b> trang.</p><div class="bar" style="width:min(100%,480px);height:16px"><i style="width:${Math.round(r * 100)}%"></i></div>
           <div class="chips" style="margin-top:8px"><button class="btn b-o" data-act="prev">‹ Xem lại câu cuối</button><button class="btn b-o" data-act="restart">Làm lại</button>${pass ? `<button class="btn b-r" data-act="nextpart">${last ? 'Tự đánh giá →' : 'Học bước tiếp →'}</button>` : `<button class="btn b-x" disabled>${icon.lock(16)} ${last ? 'Tự đánh giá' : 'Phần tiếp'} đang khóa</button>`}</div>
@@ -272,7 +273,7 @@
           <button class="nav" data-act="prev" aria-label="Trang trước" ${ps.qi === 0 ? 'disabled' : ''}>${PREV}</button>
           <button class="nav" data-act="next" aria-label="Trang tiếp theo">${icon.next()}</button></div>
         <div class="qb"><div class="row" style="align-items:flex-start"><span class="tag up ${KIND[q.kind][1]}">${esc(label)}</span><button class="btn b-link" data-act="askteacher">Hỏi giáo viên câu này</button></div>
-          <h3>${esc(prompt)}</h3>${sub}${q.s ? `<div class="sent">${esc(q.s)}</div>` : ''}
+          <h3>${esc(prompt)}</h3>${G.checked ? '' : A.buddySay('think', ps.qi + L.part)}${sub}${q.s ? `<div class="sent">${esc(q.s)}</div>` : ''}
           ${q.pic && A.art[q.pic] ? `<div class="pic"><div>${A.art[q.pic]()}</div></div>` : ''}
           ${q.kind === 'mc' && (q.passage || q.audio) ? '' : ''}</div>
         ${body(q)}
@@ -383,7 +384,7 @@
     }
     function view() {
       const main = L.part === NP ? selfPage() : quiz() + (part() ? helpers() : '');
-      return `<div class="lesson">${topbar()}<div class="l-body">${nav()}<main class="l-main" id="main"><div class="in">${squares()}${main}</div></main></div></div>`;
+      return `<div class="lesson">${topbar()}<div class="l-body">${nav()}<main class="l-main" id="main"><div class="in">${squares()}${A.buddyChips()}${main}</div></main></div></div>`;
     }
 
     return {

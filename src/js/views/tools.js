@@ -143,8 +143,8 @@
       const acc = Math.round(done.ok / done.total * 100), words = A.words(cur.text), wpm = Math.round(words / Math.max(secs, 1) * 60);
       const great = acc >= 95 && hints === 0, good = acc >= 80;
       const msg = great ? (secs < words * 2 ? 'Vừa nhanh vừa chuẩn, quá đỉnh luôn!' : 'Chép chuẩn từng chữ, giỏi lắm!') : acc >= 95 ? 'Chuẩn rồi! Lần sau thử không dùng gợi ý nhé.' : good ? 'Khá lắm rồi! Soát lại mấy chỗ tô vàng là chuẩn.' : 'Không sao đâu, chậm mà chắc. Thử lại lần nữa nhé, mình tin bạn làm được!';
-      return `<div class="cp-res ${great ? 'ok' : good ? 'mid' : 'no'}">${cam(good ? 'happy' : 'sad', 72)}
-        <div><strong>${msg}</strong><div class="chips" style="justify-content:flex-start;margin-top:8px"><span>Độ chính xác ${acc}%</span><span>Thời gian ${mmss(secs)}</span><span>${wpm} từ/phút</span>${hints ? `<span>Dùng ${hints} gợi ý</span>` : ''}</div></div>
+      return `<div class="cp-res ${great ? 'ok' : good ? 'mid' : 'no'}">${cam(great ? 'win' : good ? 'ok' : 'sad', 72)}
+        <div><strong>${msg}</strong><p class="bd-tease">${A.buddyName()}: ${A.line(great ? 'write' : good ? 'ok' : 'tease', secs)}</p><div class="chips" style="justify-content:flex-start;margin-top:8px"><span>Độ chính xác ${acc}%</span><span>Thời gian ${mmss(secs)}</span><span>${wpm} từ/phút</span>${hints ? `<span>Dùng ${hints} gợi ý</span>` : ''}</div></div>
         ${cheer()}
         <div class="cp-acts"><button class="btn b-o" data-again>Làm lại</button><button class="btn b-r" data-nextt>Bài tiếp ${icon.next(16)}</button></div></div>`;
     }
@@ -165,6 +165,7 @@
         const p = paint('');
         return `<section class="card pad cp">
           <div class="row"><div><button class="btn btn-sm b-o" data-backlist>${icon.back()} Danh sách</button></div><div class="cp-time" aria-live="off">${icon.clock(18)} <span id="cp-time">${mmss(secs)}</span></div></div>
+          ${A.buddyChips()}
           <div class="row" style="align-items:flex-end"><div><div class="eyebrow">${esc(cur.sub)} · ${how === 'dict' ? 'Nghe chép chính tả' : 'Chép theo mẫu'}</div><h2 style="font-size:20px">${esc(cur.title)}</h2></div><div class="row" style="gap:8px">${how === 'dict' ? `<button class="btn b-o btn-sm" data-listen>${icon.ear(16)} Nghe${A.tts.ok ? '' : ' (trình duyệt chưa hỗ trợ)'}</button>` : ''}<button class="btn b-o btn-sm" data-hint>${icon.bulb(16)} Gợi ý</button><button class="btn b-o btn-sm" data-showans>${icon.check(16)} Xem đáp án</button></div></div>
           <div id="cp-hint" class="cp-hint" hidden></div>
           <div class="cp-model" id="cp-model" aria-label="Đoạn mẫu">${p.html}</div>
