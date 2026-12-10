@@ -45,7 +45,7 @@
   }
   function shell(v, hash) {
     const navLinks = (cls) => NAV.filter((n) => cls === 'nav-a' || !/progress|profile/.test(n[0])).map((n) => `<a class="${cls}" href="${n[0]}" aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span></a>`).join('');
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1796915761" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1796915761" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1796915996" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1796915996" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px">${navLinks('nav-a')}</nav>
         ${sideResume()}</aside>
@@ -55,8 +55,20 @@
       <nav class="tabbar" aria-label="Điều hướng chính">${navLinks('tab')}</nav></div>`;
   }
 
+  /* Chặn rời bài đang làm: mọi đường thoát (nút back trong app, back trình duyệt, menu) đều hỏi trước */
+  let shown = location.hash || '#/';
+  const guardMsg = () => { if (!cur) return null; if (cur.guard) return cur.guard(); const a = document.querySelector('a[data-guard]'); return a && a.dataset.guard ? a.dataset.guard : null; };
   function render() {
     const hash = location.hash || '#/';
+    const msg = !A._skipGuard && hash !== shown ? guardMsg() : null;
+    A._skipGuard = false;
+    if (msg) {
+      history.pushState(null, '', shown);
+      A.dialog({ title: 'Thoát khỏi bài đang làm?', html: `<p class="muted">${A.esc(msg)}</p>`, art: A.cam ? A.cam('think', 72) : '', ok: 'Thoát', cancel: 'Ở lại làm tiếp', cls: 'dlg-sm' })
+        .then((ok) => { if (ok) { A._skipGuard = true; location.hash = hash; } });
+      return;
+    }
+    shown = hash;
     if (cur && cur.unmount) cur.unmount();
     if (A.tts) A.tts.stop(); /* rời màn hình nào thì tắt tiếng đang đọc */
     let v = null;

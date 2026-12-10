@@ -31,7 +31,7 @@
     if (!a || !a.dataset.guard) return;
     e.preventDefault(); e.stopPropagation();
     A.dialog({ title: a.dataset.guardTitle || 'Thoát khỏi bài đang làm?', html: `<p class="muted">${A.esc(a.dataset.guard)}</p>`, art: A.cam ? A.cam('think', 72) : '', ok: 'Thoát', cancel: 'Ở lại làm tiếp', cls: 'dlg-sm' })
-      .then((ok) => { if (ok) location.hash = a.getAttribute('href'); });
+      .then((ok) => { if (ok) { A._skipGuard = true; location.hash = a.getAttribute('href'); } });
   }, true);
 
   /* Poster combo chấm Viết + Nói (nội dung chi tiết sẽ cập nhật) */

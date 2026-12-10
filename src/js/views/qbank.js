@@ -145,6 +145,7 @@
         root = document.getElementById('dr-root'); draw();
         if (daily) tick = setInterval(() => { const el = document.querySelector('#dr-t span'); if (el) el.textContent = A.fmt(Math.max(0, 300 - Math.floor((Date.now() - t0) / 1000))); }, 1000);
       },
+      guard: () => (qi < Q.length && (qi > 0 || pick != null) ? 'Bạn đang làm dở lượt luyện này. Thoát ra thì các câu đã làm vẫn được tính, nhưng lượt này sẽ không hoàn thành.' : null),
       unmount() { if (tick) clearInterval(tick); A.tts.stop(); },
       onClick(b) {
         const d = b.dataset, cur = Q[qi];

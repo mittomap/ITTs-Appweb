@@ -32,7 +32,7 @@
     try { const D = JSON.parse(sessionStorage.getItem(DK) || 'null'); if (D) { left = D.left; picks = D.picks || {}; text = D.text || ''; checks = D.checks || {}; } } catch (e) { /* bỏ qua */ }
 
     function bar() {
-      return `<header class="exam-bar"><div class="row" style="gap:12px"><a class="ib" href="#/practice" aria-label="Thoát bài luyện"${!done && (Object.keys(picks).length || text.trim() || stage > 0) ? ` data-guard="Bài đang làm dở được giữ trong phiên này${pm ? '' : ', đồng hồ tạm dừng'}. Quay lại bài này để làm tiếp."` : ''}>${icon.back()}</a><div><div class="eyebrow">${m.name} · VSTEP</div><b>${esc(T.title)}</b></div></div>
+      return `<header class="exam-bar"><div class="row" style="gap:12px"><a class="ib" href="#/practice" aria-label="Thoát bài luyện"${!done && (!pm || Object.keys(picks).length || text.trim() || stage > 0) ? ` data-guard="${pm ? 'Bài đang làm dở được giữ trong phiên này. Quay lại bài này để làm tiếp.' : 'Bạn đang làm ở chế độ Thi, đồng hồ đang chạy. Bài làm dở được giữ trong phiên này và đồng hồ tạm dừng khi bạn thoát.'}"` : ''}>${icon.back()}</a><div><div class="eyebrow">${m.name} · VSTEP</div><b>${esc(T.title)}</b></div></div>
         ${done ? '<span class="tag t-grn">Đã nộp bài</span>' : pm ? '<span class="tag mode-l">Chế độ Luyện · không tính giờ</span>' : T.skill === 'speaking' ? `<span class="tag t-red">${stage + 1}/${T.stages.length}</span>` : `<div class="timer ${left <= 60 ? 'low' : ''}" role="timer">${icon.clock(20)} <span id="tleft">${A.fmt(left)}</span></div>`}</header>`;
     }
     function mcq(q, i) {
