@@ -1,0 +1,429 @@
+/* =========================================================
+   Trang học một buổi (bố cục theo bản phác thảo trên canvas):
+   - Trái: 5 phần của buổi + Tự đánh giá
+   - Trên: ô tiến trình của mọi trang trong buổi
+   - Giữa: thẻ bài tập kiểu Duolingo (thanh tiến độ, combo, tim, Bé Cam)
+   - Dưới: Mẹo và Đáp án có giải thích
+   Mỗi trang chỉ có MỘT tương tác, bấm Tiếp tục đến hết buổi.
+   ========================================================= */
+(function (A) {
+  const { esc, norm, icon, cam, store } = A;
+  const KIND = {
+    mc: ['Chọn đáp án', 't-pur'], order: ['Ghép câu', 't-blu'], match: ['Nối cặp', 't-amb'], type: ['Gõ đáp án', 't-grn'],
+    cards: ['Thẻ từ vựng', 't-red'], theory: ['Lý thuyết', 't-red'], dialogue: ['Lời thoại', 't-blu'], speak: ['Speaking', 't-red'], write: ['Writing', 't-amb']
+  };
+  const RIGHT = ['Đỉnh của chóp!', 'Ủa giỏi vậy trời?', 'Não to thật sự!', 'Chuẩn không cần chỉnh!', 'Ai cho bạn giỏi vậy?'];
+  const WRONG = ['Ối dồi ôi, trật lất!', 'Toang nhẹ rồi bạn ơi', 'Sai mà vẫn duyên ghê', 'Não vừa đi uống trà sữa', 'Suýt đúng… xa lắm'];
+  const RANKS = [
+    [0.9, 'Thánh Bắt Chuyện', 'Gặp ai cũng nói chuyện được, kể cả giám khảo VSTEP.'],
+    [0.6, 'Cao Thủ Small Talk', 'Đủ trình qua Part 1, cố thêm chút là lên B2.'],
+    [0.3, 'Tập Sự Hướng Ngoại', 'Nói được “Hello”, sau đó thì… im lặng đáng yêu.'],
+    [0, 'Chiến Thần Im Lặng', 'Không sao, ai cũng từng đứng hình. Làm lại phát nữa!']
+  ];
+  const TROPHY = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v5M8 21h8"/></svg>';
+  const X = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+  const PREV = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+  const HEART = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.4 3.3 5 6.7 5c2 0 3.6 1.1 4.3 2.6h2C13.7 6.1 15.3 5 17.3 5c3.4 0 5.5 3.4 4.2 6.7C19.5 16.4 12 21 12 21z"/></svg>';
+
+  A.views = A.views || {};
+  A.views.lesson = function (sid) {
+    const S = A.findSession(sid);
+    if (!S) return A.views.notFound();
+    const L = store.lesson(sid);
+    if (!L.parts || Array.isArray(L.parts)) L.parts = {};
+    if (L.part == null) L.part = 0;
+    L.self = L.self || {}; L.notes = L.notes || [];
+    const NP = S.parts.length;
+    const PS = (pi) => (L.parts[pi] = L.parts[pi] || { qi: 0, res: {}, hearts: 5, streak: 0, best: 0, xp: 0, done: false });
+    let G, showAns = false, timer = null, rec = null;
+    const fresh = () => ({ picked: null, sel: [], typed: '', l: null, r: null, matched: [], miss: 0, flash: null, flipped: [], checked: false, gain: 0, pop: false, playing: false, showScript: false, spoke: false, time: null, running: false, audioURL: null, checks: {}, text: '' });
+    G = fresh();
+    const part = () => S.parts[L.part];
+    const page = () => part().pages[PS(L.part).qi];
+    const stopAll = () => { if (timer) { clearInterval(timer); timer = null; } A.tts.stop(); if (rec && rec.state === 'recording') rec.stop(); };
+
+    /* ---------- tiến độ chung ---------- */
+    const flat = A.flatPages(S);
+    const answered = () => flat.filter((f) => PS(f.pi).res[f.gi] != null).length;
+    const pctAll = () => Math.round(answered() / flat.length * 100);
+
+    function topbar() {
+      const p = pctAll();
+      return `<header class="l-top">
+        <div class="l"><a class="ib" href="#/course/vstep" aria-label="Quay lại khóa VSTEP">${icon.back()}</a><h1>Buổi ${S.no} - ${esc(S.title)}</h1></div>
+        <div class="row" style="gap:12px"><div class="ring" style="--p:${p}"><span>${p}%</span></div><span style="font-size:15px;font-weight:500;color:var(--mute)">${answered()}/${flat.length} trang đã làm</span></div>
+      </header>`;
+    }
+    /* Mở khóa: phần sau chỉ mở khi phần trước đạt ≥ 90% số trang đúng */
+    const PASS = 0.9;
+    const scoreOf = (pi) => { const ps = PS(pi), T = S.parts[pi].pages.length; return Object.values(ps.res).filter(Boolean).length / T; };
+    const unlocked = (pi) => pi === 0 || scoreOf(pi - 1) >= PASS;
+    function nav() {
+      const ring = (pct, cls, inner) => `<span class="pring ${cls}" style="--p:${pct}"><span>${inner}</span></span>`;
+      const items = S.parts.map((p, i) => {
+        const ps = PS(i), n = p.pages.length, d = Object.keys(ps.res).length, pct = Math.round(scoreOf(i) * 100);
+        const open = unlocked(i), cur = i === L.part, passed = pct >= 90;
+        const state = !open ? 'locked' : passed ? 'passed' : d ? 'doing' : 'new';
+        const badge = { locked: `${icon.lock(13)} Cần đạt 90% phần ${i}`, passed: `${icon.check(13)} Đã đạt ${pct}%`, doing: `Đang học · ${pct}%`, new: 'Chưa bắt đầu' }[state];
+        const inner = !open ? icon.lock(16) : passed ? icon.check(18) : pct + '%';
+        return `<button class="l-item st-${state}" data-part="${i}" aria-current="${cur ? 'page' : 'false'}" ${open ? '' : 'aria-disabled="true"'} aria-label="Phần ${i + 1}: ${esc(p.name)} ${esc(p.title)}. ${open ? (passed ? 'Đã đạt ' + pct + '%' : pct + '% đúng') : 'Đang khóa'}">
+          ${ring(open ? pct : 0, state, inner)}
+          <span class="l-tx"><span class="k">Phần ${i + 1} · ${esc(p.name)}</span><span class="t">${esc(p.title)}</span>
+          <span class="m"><span>${icon.clock(13)} ${p.mins} phút</span><span>${n} trang</span>${open && d ? `<span>${d}/${n} đã làm</span>` : ''}</span>
+          <span class="badge">${badge}</span></span></button>`;
+      }).join('');
+      const selfOpen = unlocked(NP), selfCur = L.part === NP;
+      const passedN = S.parts.filter((_, i) => scoreOf(i) >= PASS).length, all = pctAll();
+      return `<nav class="l-nav" aria-label="Các phần của buổi học">
+        <div class="h"><b>Nội dung buổi học</b><small>${NP} phần • ${flat.length} trang • ${S.mins} phút</small>
+          <div class="bar" style="margin-top:12px"><i style="width:${all}%"></i></div>
+          <small style="display:flex;justify-content:space-between;margin-top:6px"><span>Đã qua ${passedN}/${NP} phần</span><span>${all}% đã làm</span></small></div>
+        <div class="l-list">${items}
+        <button class="l-item st-${L.done ? 'passed' : selfOpen ? 'new' : 'locked'}" data-part="${NP}" aria-current="${selfCur ? 'page' : 'false'}" ${selfOpen ? '' : 'aria-disabled="true"'}>
+          ${ring(L.done ? 100 : 0, L.done ? 'passed' : selfOpen ? 'new' : 'locked', !selfOpen ? icon.lock(16) : L.done ? icon.check(18) : '✎')}
+          <span class="l-tx"><span class="k">Cuối buổi</span><span class="t">Tự đánh giá</span><span class="badge">${!selfOpen ? icon.lock(13) + ' Cần đạt 90% phần ' + NP : L.done ? icon.check(13) + ' Đã hoàn thành' : 'Sẵn sàng'}</span></span></button></div>
+        <p class="l-rule">${icon.lock(13)} Phần sau mở khi phần trước đạt từ 90% số trang đúng.</p>
+      </nav>`;
+    }
+    function squares() {
+      const cur = L.part < NP ? part() : null;
+      return `<section class="card pad stack" aria-label="Tiến trình các trang">
+        <div class="row"><div style="font-size:15px;font-weight:600">Tiến trình <span class="muted" style="font-weight:500">• ${cur ? esc(cur.name) : 'Tự đánh giá'}</span></div>
+        <div class="legend"><span><i style="background:var(--red)"></i>Đang làm</span><span><i style="background:var(--grn)"></i>Đúng / đã làm</span><span><i style="background:var(--badT);border:1.5px solid var(--bad)"></i>Sai</span><span><i style="background:var(--card);border:1.5px solid var(--line2)"></i>Chưa làm</span></div></div>
+        <div class="squares">${flat.map((f, i) => {
+          const r = PS(f.pi).res[f.gi];
+          const on = f.pi === L.part && f.gi === PS(L.part).qi;
+          const cls = on ? 'cur' : r === true ? 'ok' : r === false ? 'no' : '';
+          const st = r === true ? 'đã làm đúng' : r === false ? 'sai' : 'chưa làm';
+          const lk = !unlocked(f.pi);
+          return `<button class="sq ${cls}${lk ? ' lk' : ''}" data-jump="${f.pi}:${f.gi}" aria-label="Trang ${i + 1}, phần ${esc(S.parts[f.pi].name)}, ${lk ? 'đang khóa' : st}" aria-current="${on ? 'step' : 'false'}" ${lk ? 'aria-disabled="true"' : ''}>${i + 1}</button>`;
+        }).join('')}</div>
+      </section>`;
+    }
+
+    /* ---------- nội dung từng loại trang ---------- */
+    function canCheck(q) {
+      switch (q.kind) {
+        case 'mc': case 'theory': case 'dialogue': return G.picked != null;
+        case 'order': return G.sel.length > 0;
+        case 'type': return G.typed.trim().length > 0;
+        case 'cards': return G.flipped.length === q.items.length;
+        case 'speak': return G.spoke;
+        case 'write': return A.words(G.text) >= Math.min(40, q.min || 40);
+        default: return false;
+      }
+    }
+    function checkLabel(q) {
+      if (q.kind === 'match') return 'Nối hết các cặp';
+      if (q.kind === 'cards') return G.flipped.length === q.items.length ? 'Đã xem hết' : `Lật ${q.items.length - G.flipped.length} thẻ nữa`;
+      if (q.kind === 'speak') return 'Xong, xem bài mẫu';
+      if (q.kind === 'write') return 'Nộp bài';
+      return 'Kiểm tra';
+    }
+    function opts(q) {
+      const c = G.checked;
+      return `<div class="opts">${q.opts.map((t, i) => {
+        let k = ''; if (c && i === q.a) k = 'good'; else if (c && i === G.picked) k = 'bad'; else if (!c && i === G.picked) k = 'sel';
+        return `<button class="opt ${k}" data-pick="${i}" ${c ? 'disabled' : ''}><span class="key">${'ABCD'[i]}</span><span>${esc(t)}</span></button>`;
+      }).join('')}</div>`;
+    }
+    function audioBox(text, label) {
+      return `<div class="audio"><button class="play${G.playing ? ' on' : ''}" data-act="play" aria-label="${G.playing ? 'Dừng' : 'Nghe'}">${G.playing ? icon.stop() : icon.play()}</button>
+        <div class="meta"><b>${esc(label)}</b>${A.tts.ok ? 'Bấm để nghe. Có thể nghe lại nhiều lần khi luyện, đi thi chỉ được nghe một lần.' : 'Trình duyệt chưa hỗ trợ đọc to, hãy bấm Xem lời thoại.'}</div>
+        <button class="btn btn-sm b-o" data-act="script">${G.showScript ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button></div>
+        ${G.showScript ? `<div class="transcript">${esc(text)}</div>` : ''}`;
+    }
+    function body(q) {
+      const c = G.checked;
+      if (q.kind === 'mc') {
+        let pre = '';
+        if (q.passage) pre += `<div class="passage"><h4>${esc(q.passage.title)}</h4>${q.passage.text.map((t) => `<p>${esc(t)}</p>`).join('')}</div>`;
+        if (q.audio) pre += audioBox(q.audio, 'Đoạn ghi âm');
+        return `<div class="q-body">${pre}${opts(q)}</div>`;
+      }
+      if (q.kind === 'theory') {
+        return `<div class="q-body"><div class="theory-box"><h4>${esc(q.title)}</h4><div class="table-wrap"><table class="format"><thead><tr>${q.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${q.rows.map((r) => `<tr>${r.map((x, i) => `<td>${q.head[0] === 'Sai' && i === 0 ? `<s style="color:var(--bad)">${esc(x)}</s>` : i === 0 ? `<b>${esc(x)}</b>` : esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${q.note ? `<div class="note">${esc(q.note)}</div>` : ''}</div>
+          <div class="check-h">Kiểm tra nhanh: ${esc(q.p)}</div>${opts(q)}</div>`;
+      }
+      if (q.kind === 'dialogue') {
+        const all = q.lines.map((l) => l[0] + ': ' + l[1]).join(' ');
+        return `<div class="q-body">${audioBox(all, 'Lời thoại ' + q.lines.length + ' lượt')}
+          <div class="dlg">${q.lines.map((l) => `<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('')}</div>
+          <div class="check-h">${esc(q.p)}</div>${opts(q)}</div>`;
+      }
+      if (q.kind === 'cards') {
+        return `<div class="q-body"><div class="flash">${q.items.map((w, i) => {
+          const on = G.flipped.includes(i);
+          return `<button class="fc${on ? ' on' : ''}" data-flip="${i}" aria-pressed="${on}"><b>${esc(w[0])}</b><i>${esc(w[2])}</i><span>${on ? esc(w[1]) : 'Bấm để xem nghĩa'}</span></button>`;
+        }).join('')}</div></div>`;
+      }
+      if (q.kind === 'order') {
+        const ok = c && G.res === true;
+        return `<div class="q-body"><div class="line" aria-label="Câu bạn ghép">${G.sel.map((bi, p) => `<button class="tile ${c ? (ok ? 'good' : 'bad') : ''}" data-rm="${p}" ${c ? 'disabled' : ''}>${esc(q.bank[bi])}</button>`).join('') || '<span class="muted" style="font-size:14px">Bấm các ô chữ bên dưới…</span>'}</div>
+          <div class="bank">${q.bank.map((t, bi) => { const u = G.sel.includes(bi); return `<button class="tile ${u ? 'ghost' : ''}" data-add="${bi}" ${u || c ? 'disabled' : ''}>${esc(t)}</button>`; }).join('')}</div></div>`;
+      }
+      if (q.kind === 'match') {
+        const cell = (i, side, t) => {
+          const d = G.matched.includes(i), s = side === 'L' ? G.l === i : G.r === i, b = G.flash && (side === 'L' ? G.flash[0] === i : G.flash[1] === i);
+          return `<button class="tile wide ${d ? 'good' : b ? 'bad' : s ? 'sel' : ''}" data-m="${side}${i}" ${d || c ? 'disabled' : ''}>${esc(t)}</button>`;
+        };
+        return `<div class="q-body match"><div>${q.pairs.map((p, i) => cell(i, 'L', p[0])).join('')}</div><div>${q.ro.map((i) => cell(i, 'R', q.pairs[i][1])).join('')}</div></div>`;
+      }
+      if (q.kind === 'type') {
+        const ok = c && G.res === true;
+        return `<div class="q-body"><label for="ans" class="muted" style="font-size:13px">Gõ câu trả lời của bạn</label><input id="ans" class="inp ${c ? (ok ? 'good' : 'bad') : ''}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…" value="${esc(G.typed)}" ${c ? 'disabled' : ''}></div>`;
+      }
+      if (q.kind === 'speak') {
+        const lim = q.lim || 30, time = G.time == null ? lim : G.time;
+        return `<div class="q-body"><div class="ask"><span class="bub">${icon.chat()}</span><span class="who">Giám khảo hỏi</span><div class="say">“${esc(q.q)}”</div></div>
+          <div><span class="pill">Nói trong ${A.fmt(lim)}</span></div>
+          <div class="rec"><button class="btn btn-sm ${G.running ? 'b-dark' : 'b-r'}" data-act="rec" ${c ? 'disabled' : ''}>${icon.mic()} ${G.running ? 'Dừng' : time <= 0 ? 'Nói lại' : time < lim ? 'Tiếp tục' : 'Bắt đầu nói'}</button>
+            <span class="hint">${G.running ? 'Đang tính giờ, nói to câu trả lời của bạn…' : time <= 0 ? 'Hết giờ! Tự chấm bên dưới rồi bấm Xong.' : 'Bấm để bắt đầu tính giờ và nói to câu trả lời.'}</span>
+            <span class="clock ${G.running && time <= 5 ? 'low' : ''}" id="clock" role="timer">${A.fmt(time)}</span>
+            ${G.audioURL ? `<audio controls src="${G.audioURL}"></audio>` : ''}</div>
+          <div class="checks"><span>Tự chấm:</span>${(q.checks || []).map((l, i) => `<button class="ck" data-ck="${i}" aria-pressed="${!!G.checks[i]}">${G.checks[i] ? '✓' : '○'} ${esc(l)}</button>`).join('')}</div></div>`;
+      }
+      if (q.kind === 'write') {
+        const n = A.words(G.text);
+        return `<div class="q-body"><div class="prompt-box">${esc(q.prompt)}</div>
+          <label for="essay" class="vh">Bài viết của bạn</label>
+          <textarea id="essay" class="write" placeholder="Viết email của bạn ở đây…" ${c ? 'disabled' : ''}>${esc(G.text)}</textarea>
+          <div class="row"><span class="wc ${n >= q.min ? 'ok' : ''}" id="wc">${n} / ${q.min} từ</span><span class="muted" style="font-size:13px">Viết ít nhất 40 từ để nộp bài, đề yêu cầu khoảng ${q.min} từ.</span></div>
+          <div class="checks"><span>Tự chấm:</span>${(q.checks || []).map((l, i) => `<button class="ck" data-ck="${i}" aria-pressed="${!!G.checks[i]}">${G.checks[i] ? '✓' : '○'} ${esc(l)}</button>`).join('')}</div></div>`;
+      }
+      return '';
+    }
+    function answerText(q) {
+      if (q.kind === 'mc' || q.kind === 'theory' || q.kind === 'dialogue') return q.opts[q.a];
+      if (q.kind === 'match') return 'các cặp màu xanh ở trên';
+      return q.a || '';
+    }
+    function footer(q, ps) {
+      const c = G.checked;
+      if (!c) {
+        const can = canCheck(q);
+        return `<div class="foot row"><button class="btn b-o" data-act="next">Bỏ qua</button>${q.kind === 'match' ? `<button class="btn b-x" disabled>${checkLabel(q)}</button>` : `<button class="btn ${can ? 'b-g' : 'b-x'}" data-act="check" ${can ? '' : 'disabled'}>${checkLabel(q)}</button>`}</div>`;
+      }
+      const soft = ['cards', 'speak', 'write'].includes(q.kind);
+      if (G.res === true) {
+        const msg = soft ? ({ cards: 'Xem hết thẻ rồi!', speak: 'Nói xong rồi, giỏi lắm!', write: 'Đã nộp bài!' }[q.kind]) : RIGHT[ps.qi % 5];
+        const extra = q.kind === 'speak' ? `<p><b>Bài mẫu:</b> ${esc(q.sample)}</p>` : q.kind === 'write' ? `<p>Bạn viết ${A.words(G.text)} từ. Mở mục Đáp án bên dưới để so với bài mẫu.</p>` : q.kind === 'cards' ? '<p>Giờ làm bài tập để nhớ lâu hơn nhé.</p>' : `<p>${esc(q.ex)}</p>`;
+        return `<div class="fb-bar ok"><div class="m">${cam('happy')}<div><strong>${msg}<span class="xp-pill" style="background:var(--grn)">+${G.gain} XP</span></strong>${ps.streak >= 3 && !soft ? `<p style="color:var(--org);font-weight:700">Combo x${ps.streak}! Đang cháy, ai cản nổi!</p>` : ''}${extra}</div></div><button class="btn b-g" data-act="next">Tiếp tục</button></div>`;
+      }
+      const ans = q.kind === 'match' ? `Bạn nối sai ${G.miss} lần, lần sau nối một phát ăn ngay nhé.` : esc(q.ex);
+      return `<div class="fb-bar no"><div class="m">${cam('sad')}<div><strong>${WRONG[ps.qi % 5]}<span class="xp-pill" style="background:#E03131">−1 tim</span></strong><p>Đáp án đúng: <b>${esc(answerText(q))}</b>. ${ans}</p></div></div><button class="btn b-r" data-act="next">Tiếp tục</button></div>`;
+    }
+    function quiz() {
+      const p = part(), ps = PS(L.part), T = p.pages.length;
+      const head = `<div class="exh"><span class="tag up" style="background:${L.part === NP - 1 ? 'var(--red)' : 'var(--grn)'};color:#fff">${L.part === NP - 1 ? 'VSTEP' : 'Phần ' + (L.part + 1)}</span><b>${esc(p.name)}: ${esc(p.title)}</b><span class="muted" style="font-size:14px">${T} trang • 5 tim • combo từ 3 câu đúng liên tiếp được thưởng XP</span></div>`;
+      if (ps.hearts <= 0 && !G.checked) {
+        return head + `<div class="card quiz"><div class="end">${cam('sad', 96)}<h3>Hết sạch tim rồi!</h3><p class="muted" style="max-width:420px">Bé Cam khóc thành nước cam ép luôn rồi. Hồi tim để làm tiếp từ câu đang dở, hoặc chơi lại từ đầu cho máu.</p><div class="chips"><button class="btn b-r" data-act="refill">Hồi 5 tim</button><button class="btn b-o" data-act="restart">Chơi lại từ đầu</button></div></div></div>`;
+      }
+      if (ps.qi >= T) {
+        const score = Object.values(ps.res).filter(Boolean).length, r = score / T;
+        const rk = RANKS.find((x) => r >= x[0]);
+        const last = L.part === NP - 1, pass = r >= PASS, need = Math.ceil(PASS * T);
+        return head + `<div class="card quiz"><div class="end"><span class="trophy">${TROPHY}</span><div class="eyebrow" style="color:var(--org)">Danh hiệu mới</div><h3>${rk[1]}</h3><p class="muted">${rk[2]}</p>
+          <div class="chips"><span style="color:#9A5B00;background:#FFF4E0">+${ps.xp} XP</span><span style="color:#C2410C;background:#FFE8DC">Combo cao nhất: ${ps.best}</span></div>
+          <p>Bạn làm đúng <b>${score}/${T}</b> trang.</p><div class="bar" style="width:min(100%,480px);height:16px"><i style="width:${Math.round(r * 100)}%"></i></div>
+          <div class="chips" style="margin-top:8px"><button class="btn b-o" data-act="prev">‹ Xem lại câu cuối</button><button class="btn b-o" data-act="restart">Làm lại</button>${pass ? `<button class="btn b-r" data-act="nextpart">${last ? 'Tự đánh giá →' : 'Học bước tiếp →'}</button>` : `<button class="btn b-x" disabled>${icon.lock(16)} ${last ? 'Tự đánh giá' : 'Phần tiếp'} đang khóa</button>`}</div>
+          ${pass ? '' : `<p class="lock-msg">${icon.lock(14)} Cần đúng ít nhất ${need}/${T} trang (90%) để mở ${last ? 'Tự đánh giá' : 'phần tiếp theo'}. Bấm <b>Làm lại</b> hoặc chọn ô đỏ ở Tiến trình để làm lại câu sai.</p>`}</div></div>`;
+      }
+      const q = page(), pct = Math.round(Object.keys(ps.res).length / T * 100);
+      const label = q.type || KIND[q.kind][0];
+      const prompt = q.kind === 'cards' ? q.instr : q.kind === 'theory' ? q.instr : q.kind === 'dialogue' ? q.instr : q.kind === 'speak' || q.kind === 'write' ? q.instr : q.p;
+      const sub = ['mc', 'type', 'order', 'match'].includes(q.kind) && q.instr && q.instr !== q.p ? `<p class="q-sub">${esc(q.instr)}</p>` : '';
+      return head + `<div class="card quiz">
+        <div class="qtop"><button class="nav" data-act="restart" aria-label="Làm lại phần này từ đầu" style="border:0">${X}</button>
+          <div class="bar big" role="progressbar" aria-label="Tiến trình phần" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+          <span class="stat">${ps.qi + 1}/${T}</span>
+          <span class="stat ${G.pop ? 'pop' : ''}" style="color:var(--org)">${icon.flame()}<span class="vh">Chuỗi đúng</span>${ps.streak}</span>
+          <span class="stat" style="color:#E03131">${HEART}<span class="vh">Số tim</span>${ps.hearts}</span>
+          <button class="nav" data-act="prev" aria-label="Trang trước" ${ps.qi === 0 ? 'disabled' : ''}>${PREV}</button>
+          <button class="nav" data-act="next" aria-label="Trang tiếp theo">${icon.next()}</button></div>
+        <div class="qb"><div class="row" style="align-items:flex-start"><span class="tag up ${KIND[q.kind][1]}">${esc(label)}</span><button class="btn b-link" data-act="askteacher">Hỏi giáo viên câu này</button></div>
+          <h3>${esc(prompt)}</h3>${sub}${q.s ? `<div class="sent">${esc(q.s)}</div>` : ''}
+          ${q.pic && A.art[q.pic] ? `<div class="pic"><div>${A.art[q.pic]()}</div></div>` : ''}
+          ${q.kind === 'mc' && (q.passage || q.audio) ? '' : ''}</div>
+        ${body(q)}
+        ${footer(q, ps)}
+      </div>`;
+    }
+    function helpers() {
+      const p = part();
+      const items = p.pages.map((q, i) => {
+        let head = 'Trang ' + (i + 1) + ': ', bodyT = q.ex || '';
+        if (q.kind === 'cards') { head += 'Thẻ từ'; bodyT = q.items.map((w) => w[0] + ' = ' + w[1]).join(' · '); }
+        else if (q.kind === 'speak') { head += 'Câu trả lời mẫu'; bodyT = q.sample; }
+        else if (q.kind === 'write') { head += 'Bài mẫu'; bodyT = q.sample; }
+        else if (q.kind === 'match') { head += 'Nối cặp'; bodyT = q.pairs.map((x) => x[0] + ' – ' + x[1]).join(' · '); }
+        else if (q.kind === 'order' || q.kind === 'type') head += q.a;
+        else head += 'ABCD'[q.a] + '. ' + q.opts[q.a];
+        return `<div class="ans"><b>${esc(head)}</b><p style="white-space:pre-line">${esc(bodyT)}</p></div>`;
+      }).join('');
+      return `<section class="helpers" aria-label="Mẹo và đáp án">
+        <div class="card"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--ambT);color:var(--amb);width:32px;height:32px;border-radius:10px">${icon.bulb()}</span><h3>Mẹo</h3></div>${p.tips.map((t) => `<div class="tip">${esc(t)}</div>`).join('')}</div>
+        <div class="card"><div class="row"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--grnT);color:var(--grnI);width:32px;height:32px;border-radius:10px">${icon.check()}</span><h3>Đáp án có giải thích</h3></div>
+          <button class="btn btn-sm b-o" data-act="toggleans" aria-expanded="${showAns}">${showAns ? 'Ẩn đáp án' : 'Hiện đáp án'}</button></div>
+          ${showAns ? `<div class="stack" style="gap:10px">${items}</div>` : '<p class="muted" style="font-size:14px">Làm xong rồi hãy mở đáp án để so nhé.</p>'}</div>
+      </section>`;
+    }
+    function selfPage() {
+      const tot = flat.length, right = flat.filter((f) => PS(f.pi).res[f.gi] === true).length;
+      const xp = S.parts.reduce((s, _, i) => s + PS(i).xp, 0);
+      return `<div class="exh"><span class="tag up" style="background:var(--pur);color:#fff">Cuối buổi</span><b>Tự đánh giá</b></div>
+        <div class="card pad stack">
+          <div class="chips" style="justify-content:flex-start"><span>Đúng ${right}/${tot} trang</span><span style="color:#9A5B00;background:#FFF4E0">+${xp} XP trong buổi</span>${S.parts.map((p, i) => `<span class="${PS(i).done ? 't-grn' : ''}" style="${PS(i).done ? 'background:var(--grnT);color:var(--grnI)' : ''}">${i + 1}. ${esc(p.name)}</span>`).join('')}</div>
+          <div class="table-wrap"><table class="format self"><thead><tr><th>Tôi có thể…</th><th>Chắc chắn</th><th>Chưa chắc</th><th>Nếu chưa chắc</th></tr></thead><tbody>
+          ${S.self.map((r, i) => `<tr><td>${esc(r[0])}</td><td><button class="ck sm" data-self="${i}:1" aria-pressed="${L.self[i] === 1}" aria-label="Chắc chắn">${L.self[i] === 1 ? '✓' : ''}</button></td><td><button class="ck sm" data-self="${i}:0" aria-pressed="${L.self[i] === 0}" aria-label="Chưa chắc">${L.self[i] === 0 ? '✓' : ''}</button></td><td class="muted">${esc(r[1])}</td></tr>`).join('')}
+          </tbody></table></div>
+        </div>
+        <div class="card pad stack ask-teacher"><b>Khi nào nên hỏi giáo viên?</b><p class="muted" style="font-size:14px">Khi phần VSTEP sai từ 3 câu trở lên sau khi đã đọc lại Grammar, hoặc khi đọc giải thích rồi vẫn chưa hiểu. Ghi lại câu và điều bạn thắc mắc để mang đến buổi học.</p>
+          <label for="notes" class="vh">Ghi chú hỏi giáo viên</label><textarea id="notes" class="write" style="min-height:120px" placeholder="Ví dụ: Phần 4, trang 3 – vì sao không dùng is working?">${esc(L.notes.join('\n'))}</textarea>
+          <div class="row"><span class="muted" style="font-size:13px">Ghi chú được lưu trên máy này.</span><button class="btn b-r" data-act="finish">${L.done ? 'Đã hoàn thành buổi học ✓' : 'Hoàn thành buổi học'}</button></div></div>`;
+    }
+
+    /* ---------- hành động ---------- */
+    function finish(right, gain) {
+      const ps = PS(L.part), q = page();
+      const soft = ['cards', 'speak', 'write'].includes(q.kind);
+      ps.res[ps.qi] = right; G.checked = true; G.res = right;
+      if (!soft) { ps.streak = right ? ps.streak + 1 : 0; ps.best = Math.max(ps.best, ps.streak); }
+      G.gain = right ? (gain != null ? gain : 10 + (ps.streak >= 3 ? 5 : 0)) : 0;
+      ps.xp += G.gain; store.addXP(G.gain);
+      if (!right) ps.hearts = Math.max(0, ps.hearts - 1);
+      G.pop = right && !soft; store.save();
+    }
+    function check() {
+      const q = page(); if (!q || G.checked || !canCheck(q)) return;
+      stopAll(); G.running = false; G.playing = false;
+      if (q.kind === 'mc' || q.kind === 'theory' || q.kind === 'dialogue') finish(G.picked === q.a);
+      else if (q.kind === 'order') finish(norm(G.sel.map((i) => q.bank[i]).join(' ')) === norm(q.a));
+      else if (q.kind === 'type') finish(q.acc.some((a) => norm(a) === norm(G.typed)));
+      else if (q.kind === 'cards') finish(true, 5);
+      else if (q.kind === 'speak') finish(true, 10 + Object.values(G.checks).filter(Boolean).length * 2);
+      else if (q.kind === 'write') { L.writing = L.writing || {}; L.writing[L.part + ':' + PS(L.part).qi] = G.text; finish(true, 15 + Object.values(G.checks).filter(Boolean).length * 2); }
+    }
+    function go(i) {
+      stopAll();
+      const ps = PS(L.part), T = part().pages.length;
+      ps.qi = Math.max(0, Math.min(T, i)); G = fresh();
+      if (ps.qi >= T) { ps.done = true; }
+      const q = page();
+      if (q && q.kind === 'write') G.text = (L.writing || {})[L.part + ':' + ps.qi] || '';
+      store.save();
+    }
+    function goPart(pi) {
+      stopAll(); L.part = Math.max(0, Math.min(NP, pi)); G = fresh(); showAns = false;
+      if (L.part < NP) { const ps = PS(L.part); if (ps.qi >= part().pages.length && !ps.done) ps.qi = 0; }
+      L.last = Date.now(); store.get().lastLesson = sid; store.save();
+      const m = document.querySelector('.l-main'); if (m && m.getBoundingClientRect().top < 0) m.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+    function toggleRec() {
+      const q = page(), lim = q.lim || 30;
+      if (G.running) { clearInterval(timer); timer = null; G.running = false; if (rec && rec.state === 'recording') rec.stop(); return; }
+      if (G.time == null || G.time <= 0) G.time = lim;
+      G.running = true; G.spoke = true;
+      // Thử ghi âm (nếu trình duyệt cho phép micro); không được thì chỉ tính giờ
+      if (navigator.mediaDevices && window.MediaRecorder && !rec) {
+        navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+          if (!G.running) { stream.getTracks().forEach((t) => t.stop()); return; }
+          const chunks = []; rec = new MediaRecorder(stream);
+          rec.ondataavailable = (e) => chunks.push(e.data);
+          rec.onstop = () => { stream.getTracks().forEach((t) => t.stop()); G.audioURL = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || 'audio/webm' })); rec = null; draw(); };
+          rec.start();
+        }).catch(() => { /* không có quyền micro: vẫn tính giờ */ });
+      }
+      timer = setInterval(() => {
+        G.time -= 1;
+        const el = document.getElementById('clock');
+        if (G.time <= 0) { clearInterval(timer); timer = null; G.running = false; G.time = 0; if (rec && rec.state === 'recording') rec.stop(); draw(); return; }
+        if (el) { el.textContent = A.fmt(G.time); el.classList.toggle('low', G.time <= 5); }
+      }, 1000);
+    }
+
+    let root;
+    function draw() {
+      if (!root) return;
+      const y = window.scrollY;
+      root.innerHTML = view();
+      window.scrollTo(0, y);
+      const a = document.getElementById('ans');
+      if (a && !G.checked) { a.focus({ preventScroll: true }); a.setSelectionRange(a.value.length, a.value.length); }
+    }
+    function view() {
+      const main = L.part === NP ? selfPage() : quiz() + (part() ? helpers() : '');
+      return `<div class="lesson">${topbar()}<div class="l-body">${nav()}<main class="l-main" id="main"><div class="in">${squares()}${main}</div></main></div></div>`;
+    }
+
+    return {
+      title: `Buổi ${S.no} - ${S.title}`,
+      full: true,
+      mount(el) { root = el; while (L.part > 0 && !unlocked(L.part)) L.part--; store.get().lastLesson = sid; store.save(); draw(); },
+      unmount() { stopAll(); },
+      onClick(b) {
+        const d = b.dataset;
+        const lockedMsg = (pi) => A.toast(`Phần này đang khóa. Hãy đạt từ 90% ở phần ${pi} trước nhé.`);
+        if (d.part != null) { if (!unlocked(+d.part)) return lockedMsg(+d.part); goPart(+d.part); return draw(); }
+        if (d.jump) { const [pi, gi] = d.jump.split(':').map(Number); if (!unlocked(pi)) return lockedMsg(pi); goPart(pi); go(gi); return draw(); }
+        if (d.self) { const [i, v] = d.self.split(':').map(Number); L.self[i] = L.self[i] === v ? null : v; store.save(); return draw(); }
+        if (L.part === NP) {
+          if (d.act === 'finish') {
+            const n = document.getElementById('notes'); if (n) L.notes = n.value.split('\n').filter((x) => x.trim());
+            if (!L.done) { L.done = true; store.addXP(20); A.toast('Hoàn thành buổi ' + S.no + '! +20 XP'); } else A.toast('Đã lưu tự đánh giá');
+            store.save(); return draw();
+          }
+          return;
+        }
+        const q = page(), ps = PS(L.part);
+        if (d.pick != null && !G.checked) G.picked = +d.pick;
+        else if (d.add != null && !G.checked && !G.sel.includes(+d.add)) G.sel.push(+d.add);
+        else if (d.rm != null && !G.checked) G.sel.splice(+d.rm, 1);
+        else if (d.flip != null) { const i = +d.flip; if (!G.flipped.includes(i)) G.flipped.push(i); }
+        else if (d.ck != null) { G.checks[+d.ck] = !G.checks[+d.ck]; }
+        else if (d.m && !G.checked) {
+          const side = d.m[0], i = +d.m.slice(1); G.flash = null;
+          if (side === 'L') G.l = i; else G.r = i;
+          if (G.l != null && G.r != null) {
+            if (G.l === G.r) { G.matched.push(G.l); if (G.matched.length === q.pairs.length) finish(G.miss === 0); }
+            else { G.miss++; G.flash = [G.l, G.r]; }
+            G.l = G.r = null;
+          }
+        }
+        else if (d.act === 'check') check();
+        else if (d.act === 'next') go(ps.qi + 1);
+        else if (d.act === 'prev') go(ps.qi - 1);
+        else if (d.act === 'restart') { stopAll(); Object.assign(ps, { qi: 0, res: {}, hearts: 5, streak: 0, best: 0, xp: 0, done: false }); G = fresh(); store.save(); }
+        else if (d.act === 'refill') { Object.assign(ps, { hearts: 5, streak: 0 }); G = fresh(); store.save(); }
+        else if (d.act === 'nextpart') { if (!unlocked(L.part + 1)) return lockedMsg(L.part + 1); goPart(L.part + 1); }
+        else if (d.act === 'toggleans') showAns = !showAns;
+        else if (d.act === 'script') G.showScript = !G.showScript;
+        else if (d.act === 'play') {
+          const text = q.kind === 'dialogue' ? q.lines.map((l) => l[1]).join(' ') : q.audio;
+          if (G.playing) { A.tts.stop(); G.playing = false; }
+          else if (A.tts.play(text, () => { G.playing = false; draw(); })) G.playing = true;
+          else { G.showScript = true; A.toast('Trình duyệt chưa hỗ trợ đọc to, đã mở lời thoại.'); }
+        }
+        else if (d.act === 'rec') toggleRec();
+        else if (d.act === 'askteacher') { const note = `Phần ${L.part + 1} (${part().name}), trang ${ps.qi + 1}: `; if (!L.notes.includes(note)) L.notes.push(note); store.save(); A.toast('Đã ghi vào sổ hỏi giáo viên ở trang Tự đánh giá'); return; }
+        else return;
+        draw();
+      },
+      onInput(e) {
+        const t = e.target;
+        if (t.id === 'ans') { G.typed = t.value; updateCheck(); }
+        if (t.id === 'essay') {
+          G.text = t.value; const n = A.words(G.text), q = page(), wc = document.getElementById('wc');
+          if (wc) { wc.textContent = n + ' / ' + q.min + ' từ'; wc.classList.toggle('ok', n >= q.min); }
+          updateCheck();
+        }
+        if (t.id === 'notes') { L.notes = t.value.split('\n').filter((x) => x.trim()); store.save(); }
+      },
+      onKey(e) { if (e.target.id === 'ans' && e.key === 'Enter') { check(); draw(); } }
+    };
+    function updateCheck() {
+      const k = root && root.querySelector('[data-act=check]'); if (!k) return;
+      const can = canCheck(page()); k.disabled = !can; k.className = 'btn ' + (can ? 'b-g' : 'b-x');
+    }
+  };
+})(window.App);

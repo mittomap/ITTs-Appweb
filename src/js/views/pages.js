@@ -1,0 +1,203 @@
+/* Các trang trong khung ứng dụng: Trang chủ, Khóa học, Tiến độ, Hồ sơ */
+(function (A) {
+  const { esc, icon, cam, store } = A;
+  A.views = A.views || {};
+
+  /* ---------- Thống kê theo buổi ---------- */
+  A.sessionStats = (s) => {
+    const L = store.get().lessons[s.id] || {}, parts = L.parts || {};
+    let total = 0, right = 0, doneN = 0;
+    s.parts.forEach((p, i) => {
+      const ps = parts[i] || { res: {} };
+      total += p.pages.length;
+      right += Object.values(ps.res).filter(Boolean).length;
+      doneN += Object.keys(ps.res).length;
+    });
+    return { total, right, doneN, pct: total ? right / total : 0, done: !!L.done, started: doneN > 0 };
+  };
+  /* Buổi sau mở khi buổi trước đạt từ 90% số trang đúng */
+  A.sessionUnlocked = (i) => i === 0 || A.sessionStats(A.VSTEP_SESSIONS[i - 1]).pct >= 0.9;
+  A.skillProgress = () => {
+    const out = { listening: [0, 0], reading: [0, 0], writing: [0, 0], speaking: [0, 0] };
+    const map = (q) => q.kind === 'speak' ? 'speaking' : q.kind === 'write' ? 'writing' : q.audio || q.kind === 'dialogue' ? 'listening' : 'reading';
+    A.VSTEP_SESSIONS.forEach((s) => {
+      const L = store.get().lessons[s.id] || {}, parts = L.parts || {};
+      s.parts.forEach((p, pi) => p.pages.forEach((q, gi) => {
+        const k = map(q); out[k][1]++;
+        if ((parts[pi] || { res: {} }).res[gi]) out[k][0]++;
+      }));
+    });
+    store.get().tests.forEach((t) => { if (out[t.skill] && t.score10 != null) { out[t.skill][0] += t.score10 / 10 * 5; out[t.skill][1] += 5; } });
+    return out;
+  };
+
+  const greet = () => { const h = new Date().getHours(); return h < 11 ? 'Chào buổi sáng' : h < 14 ? 'Chào buổi trưa' : h < 18 ? 'Chào buổi chiều' : 'Chào buổi tối'; };
+
+  function nextSession() {
+    const S = A.VSTEP_SESSIONS;
+    const last = store.get().lastLesson && A.findSession(store.get().lastLesson);
+    if (last && !A.sessionStats(last).done) return last;
+    return S.find((s, i) => A.sessionUnlocked(i) && !A.sessionStats(s).done) || S[S.length - 1];
+  }
+
+  /* ---------- Trang chủ ---------- */
+  A.views.home = () => ({
+    title: 'Trang chủ',
+    html() {
+      const st = store.get(), name = st.profile.name || 'bạn', goal = st.profile.dailyGoal, today = store.todayXP();
+      const gp = Math.min(100, Math.round(today / goal * 100));
+      const ns = nextSession(), ss = A.sessionStats(ns);
+      const days = st.profile.examDate ? Math.ceil((new Date(st.profile.examDate) - new Date(A.today())) / 864e5) : null;
+      return `
+      <section class="hero">
+        <div><div class="eyebrow">${greet()}, ${esc(name)}</div><h2>Hôm nay học gì nào?</h2>
+          <p>Mỗi buổi khoảng 45 phút, đi từng trang, mỗi trang một tương tác. Mục tiêu của bạn: VSTEP bậc ${esc(st.profile.target)}${days != null && days >= 0 ? `, còn ${days} ngày đến ngày thi` : ''}.</p>
+          <div class="acts"><a class="btn b-r" href="#/learn/${ns.id}">${ss.started ? 'Học tiếp' : 'Bắt đầu'} Buổi ${ns.no} →</a><a class="btn b-o" href="#/practice">Luyện đề</a></div></div>
+        ${cam('happy', 120)}
+      </section>
+      <div class="grid g-3">
+        <div class="card pad goal"><div class="ring" style="--p:${gp};width:64px;height:64px"><span style="width:52px;height:52px">${gp}%</span></div><div><div class="eyebrow">Mục tiêu hôm nay</div><b style="font-size:20px">${today}/${goal} XP</b><p class="muted" style="font-size:13px">${gp >= 100 ? 'Xong mục tiêu rồi, quá đỉnh!' : 'Làm thêm vài trang là đạt.'}</p></div></div>
+        <div class="card pad goal"><span class="ico" style="background:#FFE8DC;color:var(--org);width:64px;height:64px;border-radius:50%">${icon.flame(30)}</span><div><div class="eyebrow">Chuỗi ngày học</div><b style="font-size:20px">${store.streak()} ngày</b><p class="muted" style="font-size:13px">Học mỗi ngày để giữ lửa.</p></div></div>
+        <div class="card pad goal"><span class="ico" style="background:#FFF4E0;color:#B26A00;width:64px;height:64px;border-radius:50%">${icon.bolt(30)}</span><div><div class="eyebrow">Tổng điểm kinh nghiệm</div><b style="font-size:20px">${st.xp} XP</b><p class="muted" style="font-size:13px">Đúng liên tiếp 3 câu được thưởng combo.</p></div></div>
+      </div>
+      <section class="stack">
+        <div class="sec-h"><h2>Chọn khóa học</h2><span class="muted" style="font-size:14px">VSTEP đang mở, IELTS và APTIS sắp ra mắt</span></div>
+        <div class="grid g-3">${A.COURSES.map((c) => courseCard(c, st.course)).join('')}</div>
+      </section>`;
+    }
+  });
+  function courseCard(c, active) {
+    const open = c.status === 'open';
+    let foot;
+    if (open) {
+      const tot = A.VSTEP_SESSIONS.reduce((s, x) => s + A.sessionStats(x).right, 0), all = A.VSTEP_SESSIONS.reduce((s, x) => s + A.sessionStats(x).total, 0);
+      const p = Math.round(tot / all * 100);
+      foot = `<div class="stack" style="gap:6px;margin-top:auto"><div class="row" style="font-size:13px"><span class="muted">${A.VSTEP_SESSIONS.length} buổi đang mở · ${A.VSTEP_UPCOMING.length} buổi sắp có</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div><div class="foot"><span style="color:var(--red)">Vào học</span>${icon.next()}</div>`;
+    } else foot = `<div class="foot"><span class="tag t-gray">${icon.lock(13)} Sắp ra mắt</span><span class="muted" style="font-size:13px">Xem lộ trình</span></div>`;
+    return `<a class="course-card ${open ? (active === c.id ? 'on' : '') : 'soon'}" href="#/course/${c.id}">
+      <div class="row" style="align-items:flex-start"><span class="logo" style="background:${c.color}">${c.name}</span>${open ? '<span class="tag t-red">Đang học</span>' : ''}</div>
+      <div><h3>${c.name}</h3><p style="margin-top:4px">${esc(c.short)}</p></div>
+      <div class="meta"><span class="tag t-gray">${esc(c.levels)}</span></div>${foot}</a>`;
+  }
+
+  /* ---------- Trang khóa học ---------- */
+  A.views.course = (id) => {
+    const c = A.COURSES.find((x) => x.id === id);
+    if (!c) return A.views.notFound();
+    if (c.status !== 'open') return soon(c);
+    let filter = 'all';
+    return {
+      title: 'Khóa VSTEP',
+      html() {
+        const S = A.VSTEP_SESSIONS;
+        const tot = S.reduce((s, x) => s + A.sessionStats(x).right, 0), all = S.reduce((s, x) => s + A.sessionStats(x).total, 0);
+        const p = Math.round(tot / all * 100);
+        const tabs = [['all', 'Lộ trình'], ['format', 'Cấu trúc đề'], ['levels', 'Thang điểm']];
+        let main = '';
+        if (filter === 'all') {
+          main = `<div class="path">${S.map((s, i) => sessionRow(s, i)).join('')}${A.VSTEP_UPCOMING.map((u) => `
+            <div class="sess locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(16)}</span></span><div class="tx"><span class="k">Buổi ${u.no} · Đang soạn</span><b>${esc(u.title)}</b><small>${esc(u.focus)}</small></div></div>`).join('')}</div>`;
+        } else if (filter === 'format') {
+          main = `<div class="card"><div class="table-wrap"><table class="format"><thead><tr><th>Kỹ năng</th><th>Thời gian</th><th>Số phần / câu</th><th>Nội dung</th></tr></thead><tbody>${A.VSTEP_FORMAT.map((f) => { const m = A.skillMeta[f.skill]; return `<tr><td><span class="row" style="justify-content:flex-start;gap:8px;flex-wrap:nowrap"><span class="ico" style="width:32px;height:32px;border-radius:9px;background:${m.tint};color:${m.color}">${icon[m.icon](16)}</span><b>${m.name}</b></span></td><td>${f.time}</td><td>${f.parts}</td><td>${esc(f.what)}</td></tr>`; }).join('')}</tbody></table></div>
+            <p class="muted" style="font-size:13px;padding:12px 16px">Tổng thời gian khoảng 172 phút. Nguồn: định dạng đề VSTEP.3-5 của Trung tâm Khảo thí ĐHQGHN.</p></div>`;
+        } else {
+          main = `<div class="card pad stack"><p class="muted">Mỗi kỹ năng chấm thang 10, điểm tổng là trung bình 4 kỹ năng (làm tròn 0,5).</p><div class="levels">${A.VSTEP_LEVELS.map((l) => `<div class="level"><small>${l.band}</small><b>${l.level}</b><small>${l.note}</small></div>`).join('')}</div></div>`;
+        }
+        return `
+        <section class="course-hero">
+          <div><span class="tag t-red">${icon.book(14)} Khóa đang học</span><h2>VSTEP bậc 3–5 (B1–C1)</h2><p>${esc(c.full)}. Mỗi buổi gồm 5 phần: Vocabulary, Noticing, Grammar, Practice và VSTEP, kèm đáp án giải thích và tự đánh giá.</p>
+            <div class="facts">${Object.keys(A.skillMeta).map((k) => { const m = A.skillMeta[k]; return `<span class="tag ${m.tag}">${icon[m.icon](14)} ${m.name}</span>`; }).join('')}</div></div>
+          <div class="ring lg" style="--p:${p}"><span>${p}%<small>hoàn thành</small></span></div>
+        </section>
+        <div class="filters" role="tablist">${tabs.map((t) => `<button role="tab" data-filter="${t[0]}" aria-pressed="${filter === t[0]}" aria-selected="${filter === t[0]}">${t[1]}</button>`).join('')}</div>
+        ${main}`;
+      },
+      onClick(b) {
+        if (b.dataset.filter) { filter = b.dataset.filter; return true; }
+        if (b.dataset.locked) { A.toast(`Buổi này đang khóa. Hãy đạt từ 90% ở Buổi ${b.dataset.locked} trước nhé.`); }
+      }
+    };
+  };
+  function sessionRow(s, i) {
+    const st = A.sessionStats(s), open = A.sessionUnlocked(i), pct = Math.round(st.pct * 100);
+    const state = !open ? 'locked' : pct >= 90 ? 'passed' : st.started ? 'doing' : 'new';
+    const inner = !open ? icon.lock(16) : state === 'passed' ? icon.check(18) : pct + '%';
+    const badge = { locked: `${icon.lock(13)} Cần đạt 90% Buổi ${i}`, passed: `${icon.check(13)} Đã đạt ${pct}%`, doing: `Đang học · ${pct}% đúng`, new: 'Sẵn sàng' }[state];
+    const parts = s.parts.map((p) => p.name).join(' · ');
+    const inside = `<span class="pring ${state}" style="--p:${open ? pct : 0}"><span>${inner}</span></span>
+      <div class="tx"><span class="k">Buổi ${s.no} · ${s.mins} phút · ${st.total} trang</span><b>${esc(s.title)}</b><small>${s.focus.map((f) => `<span class="fx">${f[0]}</span> ${esc(f[1])}`).join('<br>')}</small><small class="muted">${parts}</small><span class="badge b-${state}">${badge}</span></div>
+      ${open ? `<span class="btn btn-sm ${state === 'new' ? 'b-r' : 'b-o'}">${state === 'new' ? 'Bắt đầu' : state === 'passed' ? 'Ôn lại' : 'Học tiếp'}</span>` : ''}`;
+    return open ? `<a class="sess ${state}" href="#/learn/${s.id}">${inside}</a>` : `<button class="sess locked" data-locked="${i}" aria-disabled="true">${inside}</button>`;
+  }
+  function soon(c) {
+    return {
+      title: 'Khóa ' + c.name,
+      html: () => `<div class="card soon-box"><span class="logo" style="width:72px;height:72px;border-radius:18px;background:${c.color};color:#fff;display:grid;place-items:center;font-weight:700">${c.name}</span>
+        <span class="tag t-gray">${icon.lock(13)} Sắp ra mắt</span><h2>Khóa ${c.name} đang được soạn</h2><p>${esc(c.full)}. ${esc(c.short)} Trong lúc chờ, bạn có thể học khóa VSTEP với cùng cách học từng trang.</p>
+        <div class="soon-list">${c.plan.map((x) => `<div><b>${esc(x[0])}</b><span class="muted">${esc(x[1])}</span></div>`).join('')}</div>
+        <div class="chips" style="margin-top:8px"><a class="btn b-r" href="#/course/vstep">Học VSTEP ngay</a><a class="btn b-o" href="#/">Về trang chủ</a></div></div>`
+    };
+  }
+
+  /* ---------- Tiến độ ---------- */
+  A.views.progress = () => ({
+    title: 'Tiến độ học tập',
+    html() {
+      const st = store.get(), sk = A.skillProgress();
+      const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const k = d.toISOString().slice(0, 10); return { k, v: st.activity[k] || 0, l: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][d.getDay()] }; });
+      const max = Math.max(st.profile.dailyGoal, ...days.map((d) => d.v));
+      const doneS = A.VSTEP_SESSIONS.filter((s) => A.sessionStats(s).done).length;
+      const tests = st.tests.filter((t) => t.score10 != null);
+      const avg = tests.length ? tests.reduce((s, t) => s + t.score10, 0) / tests.length : null;
+      return `
+      <div class="kpis">
+        <div class="card kpi"><small>Tổng XP</small><b>${st.xp}</b><small>Hôm nay +${store.todayXP()}</small></div>
+        <div class="card kpi"><small>Chuỗi ngày học</small><b>${store.streak()} ngày</b><small>Đừng để tắt lửa nhé</small></div>
+        <div class="card kpi"><small>Buổi đã hoàn thành</small><b>${doneS}/${A.VSTEP_SESSIONS.length}</b><small>Khóa VSTEP</small></div>
+        <div class="card kpi"><small>Điểm luyện đề TB</small><b>${avg == null ? '—' : avg.toFixed(1)}</b><small>${avg == null ? 'Chưa làm đề nào' : 'Ước tính bậc ' + A.vstepLevel(avg)}</small></div>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+        <section class="card pad stack"><h2 style="font-size:18px">Theo kỹ năng</h2><p class="muted" style="font-size:13px">Tỉ lệ trang làm đúng trong các buổi học và đề luyện.</p>
+          <div class="skill-rows">${Object.keys(sk).map((k) => { const m = A.skillMeta[k], v = sk[k][1] ? Math.round(sk[k][0] / sk[k][1] * 100) : 0; return `<div class="skill-row"><span class="nm"><span class="ico" style="width:30px;height:30px;border-radius:8px;background:${m.tint};color:${m.color}">${icon[m.icon](15)}</span>${m.name}</span><div class="bar"><i style="width:${v}%;background:${m.color}"></i></div><span class="v">${v}%</span></div>`; }).join('')}</div></section>
+        <section class="card pad stack"><h2 style="font-size:18px">XP 7 ngày qua</h2>
+          <div class="week" role="img" aria-label="Biểu đồ XP 7 ngày">${days.map((d) => `<div><span>${d.v || ''}</span><i class="${d.v ? '' : 'zero'}" style="height:${Math.max(3, d.v / max * 100)}%"></i><small>${d.l}</small></div>`).join('')}</div></section>
+      </div>
+      <section class="card pad stack"><h2 style="font-size:18px">Lịch sử luyện đề</h2>
+        ${st.tests.length ? `<div class="hist">${st.tests.slice(0, 10).map((t) => `<div><span>${esc(t.title)}</span><span class="muted">${new Date(t.date).toLocaleDateString('vi-VN')}</span><b>${t.score10 != null ? t.score10.toFixed(1) + '/10' : t.skill === 'speaking' ? 'Đã nói' : t.words + ' từ'}</b></div>`).join('')}</div>` : `<div class="empty">${cam('sad', 72)}<p class="muted">Chưa có bài luyện đề nào.</p><a class="btn b-r" href="#/practice">Làm đề đầu tiên</a></div>`}
+      </section>`;
+    }
+  });
+
+  /* ---------- Hồ sơ ---------- */
+  A.views.profile = () => ({
+    title: 'Hồ sơ',
+    html() {
+      const p = store.get().profile;
+      return `<section class="card pad row" style="justify-content:flex-start;gap:18px"><span class="avatar">${esc((p.name || 'B').trim().charAt(0).toUpperCase())}</span><div><h2 style="font-size:22px">${esc(p.name || 'Học viên ITTs')}</h2><p class="muted">Mục tiêu VSTEP bậc ${esc(p.target)} · ${store.get().xp} XP</p></div></section>
+      <section class="card pad stack"><h2 style="font-size:18px">Thông tin học tập</h2>
+        <div class="form">
+          <div class="field"><label for="f-name">Tên hiển thị</label><input id="f-name" data-f="name" value="${esc(p.name)}" placeholder="Ví dụ: Lan" autocomplete="nickname"></div>
+          <div class="field"><label for="f-target">Bậc mục tiêu</label><select id="f-target" data-f="target">${['B1', 'B2', 'C1'].map((x) => `<option ${x === p.target ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+          <div class="field"><label for="f-date">Ngày thi dự kiến</label><input id="f-date" type="date" data-f="examDate" value="${esc(p.examDate)}"></div>
+          <div class="field"><label for="f-goal">Mục tiêu XP mỗi ngày</label><select id="f-goal" data-f="dailyGoal">${[30, 50, 100, 150].map((x) => `<option value="${x}" ${x === +p.dailyGoal ? 'selected' : ''}>${x} XP</option>`).join('')}</select></div>
+        </div></section>
+      <section class="card pad stack"><h2 style="font-size:18px">Giao diện</h2>
+        <div class="seg" role="group" aria-label="Chế độ màu">${[['light', 'Sáng'], ['dark', 'Tối'], ['system', 'Theo máy']].map((t) => `<button data-theme="${t[0]}" aria-pressed="${p.theme === t[0]}">${t[1]}</button>`).join('')}</div></section>
+      <section class="card pad row"><div><b>Xóa tiến độ trên máy này</b><p class="muted" style="font-size:14px">Bản demo lưu tiến độ trong trình duyệt. Xóa sẽ không khôi phục được.</p></div><button class="btn b-o" data-act="reset">Xóa tiến độ</button></section>`;
+    },
+    onClick(b) {
+      const p = store.get().profile;
+      if (b.dataset.theme) { p.theme = b.dataset.theme; store.save(); A.applyTheme(); return true; }
+      if (b.dataset.act === 'reset') {
+        if (b.dataset.confirm) { store.reset(); A.applyTheme(); A.toast('Đã xóa tiến độ'); return true; }
+        b.dataset.confirm = '1'; b.textContent = 'Bấm lần nữa để xóa'; b.className = 'btn b-r';
+      }
+    },
+    onChange(e) {
+      const f = e.target.dataset.f; if (!f) return;
+      store.get().profile[f] = f === 'dailyGoal' ? +e.target.value : e.target.value; store.save(); A.toast('Đã lưu'); return true;
+    }
+  });
+
+  A.views.notFound = () => ({ title: 'Không tìm thấy', html: () => `<div class="card empty">${cam('sad', 96)}<h2>Không tìm thấy trang</h2><a class="btn b-r" href="#/">Về trang chủ</a></div>` });
+})(window.App);

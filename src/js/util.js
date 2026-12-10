@@ -1,0 +1,73 @@
+/* Tiện ích dùng chung: escape, icon, linh vật, đọc to (Text-to-Speech) */
+window.App = window.App || {};
+(function (A) {
+  A.esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  A.norm = (x) => String(x).trim().toLowerCase().replace(/[’']/g, "'").replace(/[.?!,]/g, '').replace(/\s+/g, ' ');
+  A.fmt = (n) => Math.floor(n / 60) + ':' + String(Math.max(0, n) % 60).padStart(2, '0');
+  A.words = (t) => (String(t).trim().match(/[A-Za-zÀ-ỹ0-9’'-]+/g) || []).length;
+  A.today = () => new Date().toISOString().slice(0, 10);
+
+  const svg = (d, s = 20, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  A.icon = {
+    home: (s) => svg('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', s),
+    book: (s) => svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>', s),
+    test: (s) => svg('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>', s),
+    chart: (s) => svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', s),
+    user: (s) => svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', s),
+    back: (s = 16) => svg('<path d="M19 12H5M12 19l-7-7 7-7"/>', s),
+    next: (s = 18) => svg('<path d="M9 18l6-6-6-6"/>', s, 2.4),
+    clock: (s = 18) => svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', s),
+    ear: (s) => svg('<path d="M6 8.5a6 6 0 1 1 12 0c0 3.5-3 4.5-3 7.5a3 3 0 0 1-6 0"/><path d="M9 9a3 3 0 0 1 6 0"/>', s),
+    read: (s) => svg('<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>', s),
+    pen: (s) => svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', s),
+    mic: (s = 18) => svg('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/>', s, 2.2),
+    chat: (s = 24) => svg('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', s),
+    bulb: (s = 18) => svg('<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>', s),
+    check: (s = 18) => svg('<path d="M5 12l5 5L20 7"/>', s, 2.4),
+    play: (s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>`,
+    stop: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`,
+    lock: (s = 16) => svg('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', s),
+    flame: (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>`,
+    bolt: (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>`
+  };
+
+  A.skillMeta = {
+    listening: { name: 'Nghe', en: 'Listening', icon: 'ear', tag: 't-blu', color: '#1D4ED8', tint: 'var(--bluT)' },
+    reading: { name: 'Đọc', en: 'Reading', icon: 'read', tag: 't-pur', color: '#5B2DB3', tint: 'var(--purT)' },
+    writing: { name: 'Viết', en: 'Writing', icon: 'pen', tag: 't-amb', color: '#B26A00', tint: 'var(--ambT)' },
+    speaking: { name: 'Nói', en: 'Speaking', icon: 'mic', tag: 't-red', color: '#E11D2A', tint: 'var(--redT)' }
+  };
+
+  /* Linh vật quả cam (giữ từ thiết kế gốc) */
+  A.cam = (mood, sz = 56) => `<svg class="mascot" width="${sz}" height="${sz}" viewBox="0 0 56 56" aria-hidden="true" style="flex:none"><ellipse cx="28" cy="31" rx="24" ry="22" fill="#FF8A3D"/><path d="M20 10c2-6 8-7 9-2" fill="none" stroke="#2F9E44" stroke-width="3" stroke-linecap="round"/>` +
+    (mood === 'happy'
+      ? `<path d="M15 27c2-3 6-3 8 0M33 27c2-3 6-3 8 0" fill="none" stroke="#1F2430" stroke-width="2.6" stroke-linecap="round"/><path d="M18 35c4 8 16 8 20 0z" fill="#1F2430"/><path d="M23 39c3 2 7 2 10 0" fill="none" stroke="#FF5C5C" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="34" r="3" fill="#FFB38A"/><circle cx="43" cy="34" r="3" fill="#FFB38A"/>`
+      : `<circle cx="19" cy="28" r="3.2" fill="#1F2430"/><circle cx="37" cy="28" r="3.2" fill="#1F2430"/><path d="M14 22l8 2M42 22l-8 2" stroke="#1F2430" stroke-width="2.4" stroke-linecap="round"/><path d="M19 42c3-3 5 1 9-2s6 1 9-1" fill="none" stroke="#1F2430" stroke-width="2.6" stroke-linecap="round"/><path d="M44 14c-3 5-3 8 0 9 3-1 3-4 0-9z" fill="#4DABF7"/>`) + `</svg>`;
+
+  /* Đọc to đoạn nghe bằng giọng tiếng Anh của trình duyệt (bản demo chưa có file audio) */
+  A.tts = {
+    ok: 'speechSynthesis' in window,
+    speaking: false,
+    play(text, onEnd) {
+      if (!this.ok) { onEnd && onEnd(); return false; }
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.92;
+      const v = speechSynthesis.getVoices().find((x) => /^en(-|_)(GB|US)/i.test(x.lang));
+      if (v) u.voice = v;
+      u.onend = u.onerror = () => { this.speaking = false; onEnd && onEnd(); };
+      this.speaking = true;
+      speechSynthesis.speak(u);
+      return true;
+    },
+    stop() { if (this.ok) speechSynthesis.cancel(); this.speaking = false; }
+  };
+
+  A.toast = (msg) => {
+    document.querySelectorAll('.toast').forEach((t) => t.remove());
+    const t = document.createElement('div');
+    t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2600);
+  };
+})(window.App);
