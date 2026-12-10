@@ -772,3 +772,8 @@ button.ses-h:hover{background:var(--soft2)}
 .course-card .price .pr-l>div{white-space:nowrap}
 .course-card .price .btn{background:var(--redT);color:var(--redI);box-shadow:none;border:1px solid color-mix(in srgb,var(--red) 25%,transparent);margin-left:auto}
 .course-card:hover .price .btn{background:var(--red);color:#fff}
+.price.big .btn{background:var(--redT);color:var(--redI);box-shadow:none;border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
+.price.big .btn:hover{background:var(--red);color:#fff}
+.price.big{background:var(--card);border:1.5px dashed color-mix(in srgb,var(--red) 45%,transparent)}
+.pr-tag{background:var(--redT);color:var(--redI)}
+.price.big b{white-space:nowrap;font-size:22px}.price.big .pr-l>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
