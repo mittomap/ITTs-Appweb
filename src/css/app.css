@@ -570,3 +570,14 @@ button.ses-h:hover{background:var(--soft2)}
 .prog-card .tag.up{background:var(--soft);color:var(--ink2)}
 .prog-card .ptype{font-size:12px;padding:3px 10px;margin-left:0}
 .l-item.st-locked .ptype{filter:grayscale(.6)}
+/* sidebar nền trắng, bỏ mảng xám */
+.l-panel .ses,.l-panel .ses.here{background:var(--card)}
+.l-panel .ses-h,.l-panel .ses.here>.ses-h{background:var(--card)}
+.l-panel .ses.open>.ses-h{border-bottom:1px solid var(--line)}
+.l-panel button.ses-h:hover{background:#FAFBFC}
+.l-item .dot{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line2)}
+.l-item[aria-current=page] .dot{box-shadow:none}
+.l-item.st-passed .dot{box-shadow:none}
+.segs i{background:#F3F4F6;box-shadow:inset 0 0 0 1px #E6E8EC}
+[data-theme=dark] .l-panel button.ses-h:hover{background:var(--soft2)}
+[data-theme=dark] .segs i{background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
