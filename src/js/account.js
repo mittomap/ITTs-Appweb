@@ -16,6 +16,12 @@
   A.renewBase = () => A.account().items.filter((x) => x.kind === 'Khóa học').map((x) => [x.name, x.price || A.COURSE_PAID[x.name] || 0]);
   A.renewPlans = () => { const base = A.renewBase().reduce((s, x) => s + x[1], 0); return A.RENEW.map((r) => ({ id: 'm' + r.months, name: 'Gia hạn ' + r.months + ' tháng', kind: 'Gói gia hạn · ' + Math.round(r.rate * 100) + '% giá gốc', months: r.months, rate: r.rate, price: round10k(base * r.rate), perMonth: round10k(base * r.rate / r.months) })); };
   A.EXTRA_MONTHS = { module: 3, combo: 3, course: 6 };
+  /* Bảng giá niêm yết (team gửi 10/12) */
+  A.APP_PLANS = [
+    { id: 'pkg05', name: 'Combo Toàn diện', sub: 'App 6 tháng + Mentor không giới hạn 3 tháng', price: 1990000, months: 6, mentorMonths: 3, best: true, hero: true },
+    { id: 'pkg01', name: 'App Tự học 6 tháng', sub: '81.700đ/tháng', price: 490000, months: 6 },
+    { id: 'pkg02', name: 'App Tự học 12 tháng', sub: '65.800đ/tháng · tiết kiệm 190.000đ', price: 790000, months: 12 }
+  ];
   A.MODULE_OFF = 0.1; /* mua từ 2 module giảm 10% tổng */
 
   /* Dữ liệu mẫu: mua khóa B1 kèm gói 6 tháng, sau đó mua thêm khóa B2 (+6 tháng) */
@@ -44,10 +50,13 @@
   A.MENTOR = [
     { id: 'mt1', name: 'Buổi lẻ', qty: true, months: 0, sub: '120.000đ/buổi' },
     { id: 'mt5', name: 'Combo 5 buổi', price: 540000, months: 0, sub: 'Giảm 10% · gốc 600.000đ', best: true },
-    { id: 'combo', name: 'Combo chấm Viết + Nói', price: 2000000, months: 3, sub: 'Tutor chấm và chữa bài Viết, Nói' }
+    { id: 'combo', name: 'Chấm 10 bài 1-1 / Mock test', price: 2000000, months: 0, sub: 'Cùng giáo viên, chấm và chữa Viết, Nói' }
   ];
   /* Mentor theo tháng (giá tạm): số buổi cố định mỗi tuần, ưu đãi so với mua lẻ 120.000đ/buổi */
-  A.MENTOR_MONTHLY = [[1, 0.15], [2, 0.2], [3, 0.25]].map(([w, off]) => { const n = w * 4, base = n * 120000; return { id: 'mm' + n, name: w + ' buổi/tuần', n, off, price: Math.round(base * (1 - off) / 10000) * 10000, base, best: w === 2 }; });
+  A.MENTOR_MONTHLY = [
+    { id: 'mu1', name: 'Không giới hạn 1 tháng', sub: 'Hỏi bài, chữa bài với Mentor không giới hạn', price: 500000 },
+    { id: 'mu3', name: 'Không giới hạn 3 tháng', sub: '450.000đ/tháng · tiết kiệm 150.000đ', price: 1350000, best: true }
+  ];
   A.mentor = () => {
     const st = store.get();
     if (!st.mentor) { st.mentor = { buys: [{ name: 'Combo Mentor 5 buổi', n: 5, at: +d0(Date.now() - 40 * DAY), price: 540000 }], used: 3 }; store.save(); }
@@ -81,27 +90,26 @@
   A.showShop = (tab, sel) => {
     const a = A.account();
     let cur = TABS.some((t) => t[0] === tab) ? tab : 'app', qty = 1, mmode = 'session';
-    const pickOf = { app: 'm12', mentor: 'mt5', month: 'mm8' };
+    const pickOf = { app: 'pkg05', mentor: 'mt5', month: 'mu3' };
     const modSel = new Set(cur === 'module' && sel ? [sel] : []);
     if (sel && cur !== 'module') pickOf[cur] = sel;
     const newEnd = (m) => A.fmtDate(addM(a.end, m));
-    const opt = (o, on, type) => `<label class="sh-opt${on ? ' on' : ''}${o.owned ? ' owned' : ''}"><input type="${type}" name="sh-${cur}" value="${o.id}" ${on ? 'checked' : ''} ${o.owned ? 'disabled' : ''}>
-      <span class="sh-tx"><b>${esc(o.name)}${o.best ? ' <i class="sh-best">Khuyên dùng</i>' : ''}</b><small>${o.sub}</small></span>
+    const opt = (o, on, type) => `<label class="sh-opt${on ? ' on' : ''}${o.owned ? ' owned' : ''}${o.hero ? ' hero' : ''}"><input type="${type}" name="sh-${cur}" value="${o.id}" ${on ? 'checked' : ''} ${o.owned ? 'disabled' : ''}>
+      <span class="sh-tx"><b>${esc(o.name)}${o.hero ? ' <i class="sh-best hot">Chủ lực</i>' : o.best ? ' <i class="sh-best">Khuyên dùng</i>' : ''}</b><small>${o.sub}</small></span>
       ${o.qty ? `<span class="qty"><button type="button" data-qty="-1" aria-label="Bớt 1 buổi">−</button><b>${qty}</b><button type="button" data-qty="1" aria-label="Thêm 1 buổi">+</button></span>` : ''}
       <span class="sh-price">${o.owned ? 'Đã có' : A.money(o.qty ? qty * A.MENTOR_PRICE : o.price)}</span></label>`;
     function cart() {
-      if (cur === 'app') { const p = A.renewPlans().find((x) => x.id === pickOf.app); return p && { name: p.name, price: p.price, months: p.months }; }
-      if (cur === 'mentor' && mmode === 'month') { const m = A.MENTOR_MONTHLY.find((x) => x.id === pickOf.month); return m && { name: 'Mentor tháng · ' + m.name + ' (' + m.n + ' buổi)', price: m.price, off: m.base - m.price, months: 0 }; }
-      if (cur === 'mentor') { const m = A.MENTOR.find((x) => x.id === pickOf.mentor); return m && { name: m.qty ? 'Mentor ' + qty + ' buổi' : m.id === 'combo' ? m.name : 'Mentor ' + m.name.toLowerCase(), price: m.qty ? qty * A.MENTOR_PRICE : m.price, months: m.months }; }
+      if (cur === 'app') { const p = A.APP_PLANS.find((x) => x.id === pickOf.app); return p && { name: p.name + (p.mentorMonths ? ' (App 6T + Mentor 3T)' : ''), price: p.price, months: p.months }; }
+      if (cur === 'mentor' && mmode === 'month') { const m = A.MENTOR_MONTHLY.find((x) => x.id === pickOf.month); return m && { name: 'Mentor ' + m.name.toLowerCase(), price: m.price, months: 0 }; }
+      if (cur === 'mentor') { const m = A.MENTOR.find((x) => x.id === pickOf.mentor); return m && { name: m.qty ? 'Mentor ' + qty + ' buổi' : m.id === 'combo' ? m.name : 'Mentor ' + m.name.toLowerCase(), price: m.qty ? qty * A.MENTOR_PRICE : m.price, off: m.id === 'mt5' ? 60000 : 0, months: m.months }; }
       const O = Object.values(A.MODULES).filter((m) => modSel.has(m.id) && !A.modOwned(m.id)); if (!O.length) return null;
       const sum = O.reduce((t, m) => t + m.price, 0), off = O.length >= 2 ? Math.round(sum * A.MODULE_OFF) : 0;
       return { name: O.map((m) => 'Module ' + m.name).join(' + '), price: sum - off, off, months: O.length * A.EXTRA_MONTHS.module };
     }
     function body() {
       let list;
-      if (cur === 'app') list = A.renewPlans().map((p) => opt({ id: p.id, name: p.months + ' tháng', sub: A.money(p.perMonth) + '/tháng', price: p.price, best: p.months === 12 }, pickOf.app === p.id, 'radio')).join('')
-        + `<details class="sh-how"><summary>Cách tính giá</summary>Theo giá gốc các khóa đang có (${A.money(A.renewBase().reduce((t, x) => t + x[1], 0))}, gói 6 tháng): 3 tháng 30%, 6 tháng 50%, 12 tháng 80%.</details>`;
-      else if (cur === 'mentor' && mmode === 'month') list = A.MENTOR_MONTHLY.map((m) => opt({ id: m.id, name: m.name, sub: m.n + ' buổi/tháng · giảm ' + Math.round(m.off * 100) + '% so với mua lẻ', price: m.price, best: m.best }, pickOf.month === m.id, 'radio')).join('') + `<p class="sh-note">Giá theo tháng là giá tạm. Gói dùng trong 30 ngày, buổi chưa học không cộng dồn.</p>`;
+      if (cur === 'app') list = A.APP_PLANS.map((p) => opt(p, pickOf.app === p.id, 'radio')).join('');
+      else if (cur === 'mentor' && mmode === 'month') list = A.MENTOR_MONTHLY.map((m) => opt(m, pickOf.month === m.id, 'radio')).join('') + `<p class="sh-note">Muốn có cả App + Mentor? Xem <b>Combo Toàn diện</b> ở tab Gói app.</p>`;
       else if (cur === 'mentor') list = A.MENTOR.map((m) => opt(m, pickOf.mentor === m.id, 'radio')).join('') + `<p class="sh-note">Bạn đang còn ${A.mentor().left} buổi Mentor.</p>`;
       else list = Object.values(A.MODULES).map((m) => opt({ id: m.id, name: m.name, sub: 'Dùng thử miễn phí vài bài đầu', price: m.price, owned: A.modOwned(m.id) }, modSel.has(m.id), 'checkbox')).join('') + `<p class="sh-note">Mua từ 2 module giảm 10% tổng.</p>`;
       const c = cart();

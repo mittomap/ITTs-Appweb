@@ -33,8 +33,8 @@
   }, true);
 
   /* Poster combo chấm Viết + Nói (nội dung chi tiết sẽ cập nhật) */
-  A.COMBO = { name: 'Combo chấm Viết + Nói', price: 2000000 };
-  A.comboBtn = () => `<button class="btn btn-sm b-o combo-btn" data-combo>${A.icon.cart(18)} Mua combo chấm bài</button>`;
+  A.COMBO = { name: 'Chấm 10 bài 1-1 / Mock test', price: 2000000 };
+  A.comboBtn = () => `<button class="btn btn-sm b-o combo-btn" data-combo>${A.icon.cart(18)} Mua gói chấm bài</button>`;
   A.showComboPoster = () => A.dialog({
     cls: 'dlg-combo', title: A.COMBO.name,
     art: `<div class="cb-badge">${A.icon.cart(16)} Gói Tutor chấm bài</div>`,
