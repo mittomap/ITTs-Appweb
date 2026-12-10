@@ -942,3 +942,15 @@ button.ses-h:hover{background:var(--soft2)}
 .bd-rename{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 .bd-rename input{padding:7px 10px;border-radius:9px;border:1.5px solid var(--line2);font:inherit;font-size:14px;font-weight:600;text-transform:none;letter-spacing:0;background:var(--card);color:var(--ink)}
 .bd-rename input:focus{outline:none;border-color:var(--bc)}
+/* Sơ đồ ý Speaking Part 3: lưới 2×2 gọn, không lặp chủ đề, không khối đỏ đặc */
+.mind{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:720px}
+.mind .mind-h{grid-column:1/-1;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left}
+.mind .n,.mind .n:nth-child(n){grid-column:auto;grid-row:auto;display:flex;align-items:center;gap:10px;text-align:left;font-size:15px;font-weight:500;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);line-height:1.4}
+.mind .n span{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--redT);color:var(--redI)}
+@media (max-width:520px){.mind{grid-template-columns:1fr}}
+.mk-follow{width:100%;max-width:720px;text-align:left;font-size:14px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px dashed var(--line2)}
+.mk-follow ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+/* Nút đỏ trong màn làm bài: kiểu nhẹ (nền hồng, chữ đỏ), rê chuột mới đậm */
+.exam .btn.b-r,.mock .btn.b-r,.rec .btn.b-r{background:var(--redT);color:var(--redI);box-shadow:0 3px 0 color-mix(in srgb,var(--red) 22%,transparent);border:1px solid color-mix(in srgb,var(--red) 28%,transparent)}
+.exam .btn.b-r:hover,.mock .btn.b-r:hover,.rec .btn.b-r:hover{background:var(--red);color:#fff}
+[data-theme=dark] .exam .btn.b-r,[data-theme=dark] .mock .btn.b-r{background:color-mix(in srgb,var(--red) 20%,transparent);color:#FF8A8A}
