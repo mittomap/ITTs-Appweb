@@ -13,7 +13,7 @@
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = blank(); }
   S.profile = Object.assign(blank().profile, S.profile || {});
-  if (S.unlockAll === undefined || !S.mig1) { S.unlockAll = true; S.mig1 = 1; } /* mặc định mở khóa toàn bộ */
+  if (!S.mig2) { S.unlockAll = false; S.mig2 = 1; delete S.mig1; } /* mặc định khóa: học theo thứ tự 90% */
 
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* bộ nhớ đầy hoặc bị chặn */ } };
 
