@@ -4,7 +4,9 @@
   const NAV = [
     ['#/', 'Trang chủ', 'home', /^#\/?$/],
     ['#/courses', 'Khóa học', 'book', /^#\/(course|learn)/],
+    ['#/vocab', 'Từ vựng', 'cards', /^#\/vocab/],
     ['#/practice', 'Luyện đề', 'test', /^#\/(practice|exam)/],
+    ['#/write', 'Tập viết', 'pen', /^#\/write/],
     ['#/progress', 'Tiến độ', 'chart', /^#\/progress/],
     ['#/profile', 'Hồ sơ', 'user', /^#\/profile/]
   ];
@@ -16,19 +18,27 @@
     [/^#\/practice$/, () => A.views.practice()],
     [/^#\/exam\/([\w-]+)$/, (m) => A.views.exam(m[1])],
     [/^#\/progress$/, () => A.views.progress()],
+    [/^#\/vocab$/, () => A.views.vocab()],
+    [/^#\/write$/, () => A.views.write()],
     [/^#\/profile$/, () => A.views.profile()]
   ];
   const app = document.getElementById('app');
   let cur = null;
 
+  function sideResume() {
+    const last = store.get().lastLesson && A.findSession(store.get().lastLesson);
+    const s = last || A.VSTEP_SESSIONS[0], st = A.sessionStats(s), pct = Math.round(st.pct * 100);
+    return `<a class="side-course" href="#/learn/${s.id}"><small>Tiếp tục học</small><b>VSTEP B1 · Buổi ${s.no}</b><span class="sc-t">${A.esc(s.title)}</span>
+      <span class="bar"><i style="width:${pct}%"></i></span><span class="sc-go">${st.started ? 'Học tiếp' : 'Bắt đầu'} ${icon.next(16)}</span></a>`;
+  }
   function shell(v, hash) {
-    const navLinks = (cls) => NAV.map((n) => `<a class="${cls}" href="${n[0]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${n[1]}</span></a>`).join('');
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1796889244" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1796889244" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
+    const navLinks = (cls) => NAV.filter((n) => cls === 'nav-a' || !/progress|profile/.test(n[0])).map((n) => `<a class="${cls}" href="${n[0]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${n[1]}</span></a>`).join('');
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1796889586" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1796889586" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px">${navLinks('nav-a')}</nav>
-        <div class="side-course"><small>Khóa đang học</small><b>VSTEP B1</b><a class="btn btn-sm b-r" href="#/course/vstep-b1">Vào học</a></div></aside>
-      <div class="page"><header class="topbar">${brand}<h1>${v.title}</h1>
-        <div class="stats"><span class="chip-stat" style="color:var(--org)" title="Chuỗi ngày học">${icon.flame()}<span class="vh">Chuỗi ngày học</span>${store.streak()}</span><span class="chip-stat" style="color:#B26A00" title="Tổng XP">${icon.bolt()}<span class="vh">Tổng XP</span>${store.get().xp}</span><a class="chip-stat hide-sm" href="#/profile" style="text-decoration:none;color:var(--ink)">${icon.user(18)}<span class="vh">Hồ sơ</span></a></div></header>
+        ${sideResume()}</aside>
+      <div class="page"><header class="topbar">${brand}${v.crumb ? `<div class="crumb"><a class="ib" href="${v.crumb[0]}" aria-label="Quay lại ${v.crumb[1]}">${icon.back()}</a><nav aria-label="Đường dẫn"><a href="${v.crumb[0]}">${v.crumb[1]}</a><span aria-hidden="true">›</span><h1>${v.title}</h1></nav></div>` : `<h1>${v.title}</h1>`}
+        <div class="stats"><span class="chip-stat" style="color:var(--org)" title="Chuỗi ngày học">${icon.flame()}<span class="vh">Chuỗi ngày học</span>${store.streak()}</span><span class="chip-stat" style="color:#B26A00" title="Tổng XP">${icon.bolt()}<span class="vh">Tổng XP</span>${store.get().xp}</span><a class="chip-stat" href="#/profile" style="text-decoration:none;color:var(--ink)">${icon.user(18)}<span class="vh">Hồ sơ</span></a></div></header>
         <main class="content" id="view">${v.html()}</main></div>
       <nav class="tabbar" aria-label="Điều hướng chính">${navLinks('tab')}</nav></div>`;
   }

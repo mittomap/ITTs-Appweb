@@ -108,7 +108,7 @@
     if (!c.content) return soon(c);
     let filter = 'all';
     return {
-      title: 'Khóa ' + A.courseName(c),
+      title: A.courseName(c), crumb: ['#/courses', 'Khóa học'],
       html() {
         const S = A.VSTEP_SESSIONS;
         const tot = S.reduce((s, x) => s + A.sessionStats(x).right, 0), all = S.reduce((s, x) => s + A.sessionStats(x).total, 0);
@@ -152,7 +152,7 @@
   }
   function soon(c) {
     return {
-      title: 'Khóa ' + A.courseName(c),
+      title: A.courseName(c), crumb: ['#/courses', 'Khóa học'],
       onClick(b) { if (b.dataset.buy) window.dispatchEvent(new CustomEvent('tutor:open', { detail: `Mình muốn mua khóa ${A.courseName(c)} với giá ưu đãi ${A.money(A.salePrice(c))}.` })); },
       html: () => `<div class="card soon-box">${A.levelBadge(c, true)}
         <span class="tag ${c.owned ? 't-grn' : 't-gray'}">${c.owned ? icon.check(13) + ' Đã mua · nội dung đang cập nhật' : 'Chưa mua'}</span><h2>${esc(A.courseName(c))}</h2><p><b>${esc(c.targetName)}</b> · ${esc(c.band)}. ${esc(c.short)}</p>
