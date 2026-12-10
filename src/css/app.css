@@ -823,3 +823,16 @@ button.ses-h:hover{background:var(--soft2)}
   .nav-min .l-grip{right:-7px;cursor:e-resize}
   .nav-min .l-grip i{height:44px;border-color:#94A3B8}
 }
+/* Thanh cuộn sidebar mảnh, màu đỏ; núm kéo nằm ngoài mép để không đè thanh cuộn */
+.l-panel{scrollbar-width:auto;scrollbar-color:auto}
+@supports not selector(::-webkit-scrollbar){.l-panel{scrollbar-width:thin;scrollbar-color:rgba(225,29,42,.55) transparent}}
+.l-panel::-webkit-scrollbar{width:4px}
+.l-panel::-webkit-scrollbar-track{background:transparent}
+.l-panel::-webkit-scrollbar-thumb{background:rgba(225,29,42,.55);border-radius:4px}
+.l-panel::-webkit-scrollbar-thumb:hover{background:var(--red)}
+@media (min-width:861px){
+  .l-grip{right:-13px;width:13px}
+  .l-grip::before{left:-1px;width:2px}
+  .l-grip i{margin:0 0 0 2px;width:10px}
+  .nav-min .l-grip{right:-13px}
+}
