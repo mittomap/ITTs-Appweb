@@ -555,3 +555,18 @@ button.ses-h:hover{background:var(--soft2)}
 .now-pill{font-style:normal;display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.02em;vertical-align:1px}
 .prog-k{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .prog-card{padding:10px 16px}
+/* màu theo loại phần học */
+.ptype{font-style:normal;display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:none;vertical-align:1px;margin-left:4px;color:var(--pc);background:var(--pb)}
+.pt-vocab{--pc:#1D4ED8;--pb:#E3ECFF}
+.pt-notice{--pc:#6D28D9;--pb:#EFE7FF}
+.pt-grammar{--pc:#B45309;--pb:#FFF0D6}
+.pt-practice{--pc:#0F766E;--pb:#DBF4EF}
+.pt-exam{--pc:#fff;--pb:#253041}
+[data-theme=dark] .pt-vocab{--pc:#93B4FF;--pb:rgba(59,110,255,.18)}
+[data-theme=dark] .pt-notice{--pc:#C4A8FF;--pb:rgba(139,92,246,.2)}
+[data-theme=dark] .pt-grammar{--pc:#FBBF6A;--pb:rgba(245,158,11,.18)}
+[data-theme=dark] .pt-practice{--pc:#5EDCC9;--pb:rgba(20,184,166,.18)}
+[data-theme=dark] .pt-exam{--pc:#fff;--pb:#475569}
+.prog-card .tag.up{background:var(--soft);color:var(--ink2)}
+.prog-card .ptype{font-size:12px;padding:3px 10px;margin-left:0}
+.l-item.st-locked .ptype{filter:grayscale(.6)}

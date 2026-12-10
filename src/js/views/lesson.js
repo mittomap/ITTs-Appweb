@@ -79,7 +79,7 @@
       const attr = s.id === sid ? `data-part="${pi}"` : `data-goto="${s.id}:${pi}"`;
       return `<button class="l-item st-${state}" ${attr} aria-current="${cur ? 'page' : 'false'}" ${open ? '' : 'aria-disabled="true"'} aria-label="Buổi ${s.no}, phần ${pi + 1}: ${esc(p.name)}. ${open ? (d + ' trên ' + n + ' trang đã làm') : 'Đang khóa'}">
         <span class="dot">${dot}</span>
-        <span class="l-tx"><span class="part-k">Phần ${pi + 1}</span><span class="t"><b>${esc(p.name)}</b> · ${esc(p.title)}</span>${segs(s, pi, open)}<span class="m">${meta}</span></span></button>`;
+        <span class="l-tx"><span class="part-k">Phần ${pi + 1} <em class="ptype pt-${p.key}">${esc(p.name)}</em></span><span class="t"><b>${esc(p.title)}</b></span>${segs(s, pi, open)}<span class="m">${meta}</span></span></button>`;
     }
     function nav() {
       const sesHtml = A.VSTEP_SESSIONS.map((s, si) => {
@@ -112,7 +112,7 @@
       if (L.part === NP) return '';
       const p = part(), ps = PS(L.part);
       return `<section class="card prog-card" aria-label="Tiến trình phần đang học">
-        <div class="prog-h"><span class="prog-k"><span class="tag up" style="background:${L.part === NP - 1 ? 'var(--red)' : 'var(--grn)'};color:#fff">Buổi ${S.no} · Phần ${L.part + 1}</span><span class="muted">${p.pages.length} trang · 5 tim</span></span><b>${esc(p.name)}: ${esc(p.title)}</b></div>
+        <div class="prog-h"><span class="prog-k"><span class="tag up">Buổi ${S.no} · Phần ${L.part + 1}</span><em class="ptype pt-${p.key}">${esc(p.name)}</em><span class="muted">${p.pages.length} trang · 5 tim</span></span><b>${esc(p.title)}</b></div>
         <div class="squares">${p.pages.map((_, gi) => {
           const r = ps.res[gi], on = gi === ps.qi;
           const cls = on ? 'cur' : r === true ? 'ok' : r === false ? 'no' : '';
