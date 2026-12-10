@@ -52,7 +52,7 @@
       <section class="hero">
         <div><div class="eyebrow">${greet()}, ${esc(name)}</div><h2>Hôm nay học gì nào?</h2>
           <p>Mỗi buổi khoảng 45 phút, đi từng trang, mỗi trang một tương tác. Khóa đang học: ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}${days != null && days >= 0 ? `, còn ${days} ngày đến ngày thi` : ''}.</p>
-          <div class="acts"><a class="btn b-r" href="#/learn/${ns.id}">${ss.started ? 'Học tiếp' : 'Bắt đầu'} Buổi ${ns.no} →</a><a class="btn b-o" href="#/practice">Luyện đề</a></div></div>
+          <div class="acts"><a class="btn b-r" href="#/learn/${ns.id}">${ss.started ? 'Học tiếp' : 'Bắt đầu'} Buổi ${ns.no} →</a><a class="btn b-o" href="#/practice">Luyện tập</a></div></div>
         ${cam('happy', 120)}
       </section>
       <div class="grid g-3">
@@ -210,7 +210,7 @@
         <div class="card kpi"><small>Tổng XP</small><b>${st.xp}</b><small>Hôm nay +${store.todayXP()}</small></div>
         <div class="card kpi"><small>Chuỗi ngày học</small><b>${store.streak()} ngày</b><small>Đừng để tắt lửa nhé</small></div>
         <div class="card kpi"><small>Buổi đã hoàn thành</small><b>${doneS}/${A.VSTEP_SESSIONS.length}</b><small>Khóa VSTEP</small></div>
-        <div class="card kpi"><small>Điểm luyện đề TB</small><b>${avg == null ? '—' : avg.toFixed(1)}</b><small>${avg == null ? 'Chưa làm đề nào' : 'Ước tính bậc ' + A.vstepLevel(avg)}</small></div>
+        <div class="card kpi"><small>Điểm luyện tập TB</small><b>${avg == null ? '—' : avg.toFixed(1)}</b><small>${avg == null ? 'Chưa làm đề nào' : 'Ước tính bậc ' + A.vstepLevel(avg)}</small></div>
       </div>
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
         <section class="card pad stack"><h2 style="font-size:18px">Theo kỹ năng</h2><p class="muted" style="font-size:13px">Tỉ lệ trang làm đúng trong các buổi học và đề luyện.</p>
@@ -218,8 +218,8 @@
         <section class="card pad stack"><h2 style="font-size:18px">XP 7 ngày qua</h2>
           <div class="week" role="img" aria-label="Biểu đồ XP 7 ngày">${days.map((d) => `<div><span>${d.v || ''}</span><i class="${d.v ? '' : 'zero'}" style="height:${Math.max(3, d.v / max * 100)}%"></i><small>${d.l}</small></div>`).join('')}</div></section>
       </div>
-      <section class="card pad stack"><h2 style="font-size:18px">Lịch sử luyện đề</h2>
-        ${st.tests.length ? `<div class="hist">${st.tests.slice(0, 10).map((t) => `<div><span>${esc(t.title)}</span><span class="muted">${new Date(t.date).toLocaleDateString('vi-VN')}</span><b>${t.score10 != null ? t.score10.toFixed(1) + '/10' : t.skill === 'speaking' ? 'Đã nói' : t.words + ' từ'}</b></div>`).join('')}</div>` : `<div class="empty">${cam('sad', 72)}<p class="muted">Chưa có bài luyện đề nào.</p><a class="btn b-r" href="#/practice">Làm đề đầu tiên</a></div>`}
+      <section class="card pad stack"><h2 style="font-size:18px">Lịch sử luyện tập & thi thử</h2>
+        ${st.tests.length ? `<div class="hist">${st.tests.slice(0, 10).map((t) => `<div><span>${esc(t.title)}</span><span class="muted">${new Date(t.date).toLocaleDateString('vi-VN')}</span><b>${t.score10 != null ? t.score10.toFixed(1) + '/10' : t.skill === 'speaking' ? 'Đã nói' : t.words + ' từ'}</b></div>`).join('')}</div>` : `<div class="empty">${cam('sad', 72)}<p class="muted">Chưa có bài luyện tập nào.</p><a class="btn b-r" href="#/practice">Làm đề đầu tiên</a></div>`}
       </section>`;
     }
   });

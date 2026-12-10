@@ -38,7 +38,7 @@
   });
   window.addEventListener('tutor:open', (e) => { open = true; draw(); const t = document.getElementById('tp-msg'); if (t && e.detail) t.value = e.detail; });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { open = false; draw(); } });
-  const sync = () => el.classList.toggle('in-lesson', /^#\/(learn|exam)\//.test(location.hash));
+  const sync = () => el.classList.toggle('in-lesson', /^#\/(learn|exam|mock)\//.test(location.hash));
   window.addEventListener('hashchange', sync);
   sync(); draw();
   /* bong bóng tự thu lại sau vài giây để không che nội dung; rê chuột vào Bé Cam để hiện lại */

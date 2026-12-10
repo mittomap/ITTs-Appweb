@@ -1,4 +1,4 @@
-/* Luyện đề VSTEP theo kỹ năng: danh sách đề + màn làm bài có đồng hồ */
+/* Luyện tập VSTEP theo kỹ năng: danh sách đề + màn làm bài có đồng hồ */
 (function (A) {
   const { esc, icon, cam, store } = A;
   A.views = A.views || {};
@@ -6,11 +6,11 @@
   A.views.practice = () => {
     let filter = 'all';
     return {
-      title: 'Luyện đề VSTEP',
+      title: 'Luyện tập VSTEP',
       html() {
         const list = A.PRACTICE.filter((t) => filter === 'all' || t.skill === filter);
         const best = (id) => store.get().tests.filter((x) => x.id === id && x.score10 != null).reduce((m, x) => Math.max(m, x.score10), -1);
-        return `<section class="course-hero"><div><span class="tag t-red">${icon.test(14)} Luyện đề</span><h2>Luyện đề VSTEP theo kỹ năng</h2><p>Đề rút gọn theo đúng dạng bài thi, có đồng hồ đếm ngược. Đọc và Nghe được chấm ngay, quy đổi thang 10. Viết và Nói có bài mẫu và tiêu chí tự chấm.</p></div>${cam('happy', 96)}</section>
+        return `<section class="course-hero"><div><span class="tag t-red">${icon.test(14)} Luyện tập</span><h2>Luyện tập VSTEP theo kỹ năng</h2><p>Đề rút gọn theo đúng dạng bài thi, có đồng hồ đếm ngược. Đọc và Nghe được chấm ngay, quy đổi thang 10. Viết và Nói có bài mẫu và tiêu chí tự chấm.</p></div>${cam('happy', 96)}</section>
         <div class="filters">${[['all', 'Tất cả']].concat(Object.keys(A.skillMeta).map((k) => [k, A.skillMeta[k].name])).map((f) => `<button data-filter="${f[0]}" aria-pressed="${filter === f[0]}">${f[0] !== 'all' ? icon[A.skillMeta[f[0]].icon](15) : ''}${f[1]}</button>`).join('')}</div>
         <div class="grid g-auto">${list.map((t) => { const m = A.skillMeta[t.skill], b = best(t.id); return `<article class="test-card"><div class="row" style="align-items:flex-start"><span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](20)}</span><span class="tag t-gray">${icon.clock(13)} ${t.mins} phút</span></div><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p><div class="meta"><span class="tag ${m.tag}">${m.name}</span><span class="tag t-gray">${t.level}</span>${b >= 0 ? `<span class="tag t-grn">Cao nhất ${b.toFixed(1)}</span>` : ''}</div><a class="btn btn-sm b-r" href="#/exam/${t.id}">Làm bài</a></article>`; }).join('')}</div>`;
       },
