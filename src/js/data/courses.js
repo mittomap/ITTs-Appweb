@@ -1,6 +1,6 @@
 /* Danh mục khóa học theo kỳ thi và mục tiêu đầu ra */
 (function (A) {
-  /* Mỗi kỳ thi có nhiều khóa theo mục tiêu đầu ra. owned: học viên đã mua (dữ liệu mẫu cho bản demo).
+  /* Mỗi kỳ thi có nhiều khóa theo mục tiêu đầu ra. owned: học viên đã sở hữu (dữ liệu mẫu cho bản demo).
      content: khóa đã có bài học. Hiện chỉ VSTEP B1 có nội dung. */
   A.EXAMS = {
     VSTEP: { color: '#E11D2A', full: 'Chứng chỉ tiếng Anh bậc 3–5 theo khung năng lực ngoại ngữ 6 bậc dùng cho Việt Nam' },
