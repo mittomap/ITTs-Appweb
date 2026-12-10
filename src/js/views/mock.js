@@ -8,7 +8,6 @@
     { k: 'writing', name: 'Viết', mins: 60, n: 2 },
     { k: 'speaking', name: 'Nói', mins: 12, n: 3 }
   ];
-  const APTIS_PDF = 'https://www.britishcouncil.vn/sites/default/files/aptis_esol_general_practice_tests.pdf';
   const KEY = (id) => 'itts-mock-' + id;
   const half = (x) => Math.round(x * 2) / 2;
   A.mockBand = (s) => s >= 8.5 ? 'Bậc 5 (C1)' : s >= 6 ? 'Bậc 4 (B2)' : s >= 4 ? 'Bậc 3 (B1)' : 'Chưa đạt bậc 3';
@@ -46,7 +45,6 @@
         <div class="card"><div class="table-wrap"><table class="format"><thead><tr><th>Kỹ năng</th><th>Thời gian</th><th>Số phần / câu</th><th>Nội dung</th></tr></thead><tbody>${A.VSTEP_FORMAT.map((f) => { const m = A.skillMeta[f.skill]; return `<tr><td><span class="row" style="justify-content:flex-start;gap:8px;flex-wrap:nowrap"><span class="ico" style="width:32px;height:32px;border-radius:9px;background:${m.tint};color:${m.color}">${icon[m.icon](16)}</span><b>${m.name}</b></span></td><td>${f.time}</td><td>${f.parts}</td><td>${esc(f.what)}</td></tr>`; }).join('')}</tbody></table></div></div>
         <h3 class="sec-h">Chọn đề</h3>
         <div class="grid g-auto">${A.MOCKS.map((T) => { const D = load(T.id), b = best(T.id), going = D && D.sec >= 0 && D.sec < 4; return `<article class="test-card mock-card"><div class="row" style="align-items:flex-start"><span class="mk-no">${T.no}</span><span class="tag t-gray">${icon.clock(13)} ~3 giờ</span></div><h3>${esc(T.title)}</h3><p>Chủ đề xuyên suốt: ${esc(T.theme)}. 35 câu Nghe · 40 câu Đọc · 2 bài Viết · 3 phần Nói.</p><div class="meta">${SECS.map((s) => { const m = A.skillMeta[s.k]; return `<span class="tag ${m.tag}">${m.name}</span>`; }).join('')}${b >= 0 ? `<span class="tag t-grn">Cao nhất ${b.toFixed(1)}</span>` : ''}</div><a class="btn btn-sm ${going ? 'b-o' : 'b-r'}" href="#/mock/${T.id}">${going ? 'Làm tiếp · phần ' + SECS[D.sec].name : 'Vào thi'}</a></article>`; }).join('')}</div>
-        <section class="card pad mk-aptis"><div><div class="eyebrow">APTIS</div><b>Đề luyện APTIS chính thức của British Council</b><p class="muted">Bộ đề luyện APTIS General do British Council công bố miễn phí. Mở file gốc để luyện đúng định dạng thi APTIS.</p></div><a class="btn btn-sm b-o" href="${APTIS_PDF}" target="_blank" rel="noopener">Mở đề (PDF)</a></section>
         <p class="muted mk-note">Đề thi thử do The Tutors tự soạn theo định dạng đề VSTEP bậc 3-5 của Bộ GD&ĐT (Quyết định 729/QĐ-BGDĐT), không phải đề thi chính thức. Điểm chỉ mang tính tham khảo.</p>`;
     }
   });
