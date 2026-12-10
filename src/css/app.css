@@ -181,7 +181,7 @@ p{margin:0}
 .l-top h1{font-size:18px}
 .ib{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);display:grid;place-items:center;color:var(--ink);flex:none;text-decoration:none}
 .l-body{display:flex;flex-wrap:wrap;flex:1}
-.l-nav{flex:1 1 300px;max-width:330px;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column}
+.l-nav{flex:1 1 330px;max-width:350px;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column}
 .l-panel{position:sticky;top:65px;max-height:calc(100vh - 65px);overflow-y:auto;scrollbar-width:thin}
 .l-nav .h{padding:16px 18px;border-bottom:1px solid var(--line)}
 .l-nav .h b{font-size:17px;display:block}.l-nav .h small{font-size:13px;color:var(--mute)}
@@ -469,3 +469,18 @@ button.ses-h:hover{background:var(--soft2)}
 .switch[aria-checked=true] .sw i{transform:translateX(16px)}
 .switch[aria-checked=true] .sw-l{color:var(--grnI)}
 .l-nav .h .row b{white-space:nowrap}
+
+/* ---------- Phân cấp rõ: Buổi (khung lớn) › Phần (nhánh con) ---------- */
+.l-panel .ses{margin:10px 12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.l-panel .ses.here{border:2px solid var(--red)}
+.l-panel .ses-h{background:var(--soft2);padding:14px}
+.l-panel .ses.open>.ses-h{border-bottom:1px solid var(--line)}
+.l-panel .ses-h .t{font-size:17px}
+.l-panel .ses-h .pring{width:46px;height:46px}.l-panel .ses-h .pring>span{width:36px;height:36px}
+.parts{position:relative;margin:8px 10px 8px 36px;padding:0;border-left:2px solid var(--line2)}
+.parts .l-item{padding:8px 10px 8px 14px;border-radius:0 10px 10px 0}
+.parts .l-item::before{content:"";position:absolute;left:0;top:23px;width:10px;height:2px;background:var(--line2)}
+.parts .l-item .dot{width:26px;height:26px;border-radius:8px;font-size:12px}
+.parts .l-item .t{font-size:13.5px}
+.parts .l-item[aria-current=page]{box-shadow:inset 3px 0 0 var(--red)}
+.part-k{font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--mute)}

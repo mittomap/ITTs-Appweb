@@ -79,7 +79,7 @@
       const attr = s.id === sid ? `data-part="${pi}"` : `data-goto="${s.id}:${pi}"`;
       return `<button class="l-item st-${state}" ${attr} aria-current="${cur ? 'page' : 'false'}" ${open ? '' : 'aria-disabled="true"'} aria-label="Buổi ${s.no}, phần ${pi + 1}: ${esc(p.name)}. ${open ? (d + ' trên ' + n + ' trang đã làm') : 'Đang khóa'}">
         <span class="dot">${dot}</span>
-        <span class="l-tx"><span class="t"><b>${esc(p.name)}</b> · ${esc(p.title)}</span>${segs(s, pi, open)}<span class="m">${meta}</span></span></button>`;
+        <span class="l-tx"><span class="part-k">Phần ${pi + 1}</span><span class="t"><b>${esc(p.name)}</b> · ${esc(p.title)}</span>${segs(s, pi, open)}<span class="m">${meta}</span></span></button>`;
     }
     function nav() {
       const sesHtml = A.VSTEP_SESSIONS.map((s, si) => {
