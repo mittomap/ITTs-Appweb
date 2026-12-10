@@ -182,7 +182,7 @@
         <p class="ph-vi">${esc(q.p[1])}</p>
         <div class="ph-built${q.state ? ' ' + q.state : ''}" aria-live="polite">${q.built.length ? q.built.map((k, j) => `<button class="ph-chip on" data-un="${j}" ${q.state ? 'disabled' : ''}>${esc(q.c[k])}</button>`).join('') : '<span class="muted">Bấm các cụm bên dưới theo đúng thứ tự</span>'}</div>
         <div class="ph-pool">${q.pool.filter((k) => !q.built.includes(k)).map((k) => `<button class="ph-chip" data-pick="${k}" ${q.state ? 'disabled' : ''}>${esc(q.c[k])}</button>`).join('')}</div>
-        ${q.state ? `<div class="fb ${q.state === 'ok' ? 'ok' : 'no'}">${q.state === 'ok' ? 'Chính xác!' : `Câu đúng: <b>${esc(q.p[0])}</b>`}</div><div class="chips"><button class="btn b-r" data-act="exnext">Tiếp ${icon.next(16)}</button></div>`
+        ${q.state ? `${q.state === 'ok' ? A.fbSay(true, `Chính xác: <b>${esc(q.p[0])}</b>`, 'ok', ex.i || 0) : A.fbSay(false, `Câu đúng: <b>${esc(q.p[0])}</b>`, 'tease', ex.i || 0)}<div class="chips"><button class="btn b-r" data-act="exnext">Tiếp ${icon.next(16)}</button></div>`
           : `<div class="chips"><button class="btn b-o" data-act="clear" ${q.built.length ? '' : 'disabled'}>Xóa</button><button class="btn b-r" data-act="check" ${q.built.length === q.c.length ? '' : 'disabled'}>Kiểm tra</button></div>`}
         <span class="vh">${esc(ans)}</span></section>`;
     }

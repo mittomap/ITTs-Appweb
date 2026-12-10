@@ -61,7 +61,7 @@
   /* Lời giải thích kiểu bé đồng hành + mẹo theo dạng câu */
   A.qExplain = (T, q, pick, evBtn) => {
     const ok = pick === q.a, t = A.QTYPES[A.qtype(T, q)];
-    return `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="qx-say">${cam(ok ? 'ok' : 'think', 36)}<p><b>${A.bName ? esc(A.bName()) : 'Bé'}:</b> ${ok ? 'Chuẩn rồi! ' : `Đáp án đúng là <b>${'ABCD'[q.a]}</b>. `}${esc(q.ex)}</p></div>
+    return `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? `✓ Chính xác: <b>${'ABCD'[q.a]}</b>` : `✗ Đáp án đúng: <b>${'ABCD'[q.a]}</b>`}</div><div class="qx-say">${cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${esc(q.ex)}</p></div>
       <div class="qx-tip"><span class="tag t-gray">${esc(t.name)}</span><span>${icon.bulb(14)} ${esc(t.tip)}</span></div>${evBtn || ''}</div>`;
   };
 

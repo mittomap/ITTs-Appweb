@@ -106,14 +106,14 @@
       lines: {
         hi: ['Tới rồi đó hả? Vô học lẹ, đừng lướt điện thoại nữa.', 'Hôm qua bỏ học đúng không? Dâu biết hết đó.'],
         think: ['Câu này dễ, đừng làm Dâu thất vọng.', 'Đọc kỹ vào, Dâu đang nhìn đó.', 'Chọn bừa là Dâu biết liền nha.', 'Câu này mà sai thì Dâu giận.', 'Tập trung! Điện thoại để xuống.'],
-        ok: ['Ừ, được. Cũng không tệ.', 'Đúng rồi, đừng có mà tự mãn.', 'Tạm chấp nhận. Câu sau giỏi hơn đi.', 'Thấy chưa, chịu khó là làm được.', 'Đúng. Dâu biết mà, thử bạn thôi.'],
+        ok: ['Được đấy, không tệ chút nào!', 'Đúng rồi! Thấy chưa, chịu khó là làm được.', 'Ờ, giỏi đó. Giữ phong độ nha.', 'Chuẩn luôn! Dâu biết bạn làm được mà.', 'Đúng rồi đó, Dâu hơi bất ngờ nha!'],
         combo: ['Combo x{n}! Thôi được, Dâu công nhận bạn giỏi.', 'Combo x{n}! Ờ… cũng ra gì đó.'],
         no: ['Ôi drama, ôi trái tim mong manh', 'Sai nữa hả? Dâu xỉu ngang', 'Câu này mà cũng sai được luôn', 'Đọc đề bằng mắt hay bằng niềm tin vậy?', 'Thôi xong, mất tim rồi đó'],
         tease: ['Muốn crush để ý thì làm 10 điểm đi rồi nói.', 'Lần sau sai nữa là Dâu không thèm nói chuyện đâu.', 'Đọc giải thích cho kỹ vào, đừng lướt.', 'Học bài kiểu này thì thi rớt là cái chắc.', 'Ghi vô sổ đi, đừng để Dâu nhắc lần hai.'],
         cry: ['Hết tim rồi đó, vừa lòng chưa? Hồi tim rồi làm lại cho đàng hoàng vào.'],
         win: ['Được lắm. Lần này Dâu công nhận, nhưng đừng có kiêu.', 'Xong rồi à? Cũng nhanh đó. Mai học tiếp.'],
         meh: ['Chưa tới 90% mà đòi qua bài hả? Làm lại!'],
-        write: ['Gõ cũng được đó, mà nhanh hơn chút nữa đi.', 'Ừ, đúng hết. Lần sau đừng chậm vậy.'],
+        write: ['Gõ chuẩn ghê! Nhanh thêm chút nữa là Dâu phục luôn.', 'Đúng hết luôn! Giỏi đó, mai giữ phong độ nha.'],
         tutor: ['Không hiểu thì hỏi Tutor đi, đừng đoán bừa!']
       }
     }
@@ -137,6 +137,8 @@
   A.buddyName = () => `<b data-bname style="--bc:${A.buddyInfo().color}">${A.esc(A.bName())}</b>`;
   /* Bong bóng thoại của bé trong bài */
   A.buddySay = (kind, seed = 0, mood) => `<div class="bd-say">${A.buddyArt(mood || (kind === 'hi' ? 'hi' : kind === 'think' ? 'think' : kind), 40)}<p>${A.buddyName()}: ${A.line(kind, seed)}</p></div>`;
+  /* Phản hồi sau mỗi câu: dòng kết quả trung tính trước, câu của bé (có hình + tên) sau */
+  A.fbSay = (ok, result, kind, seed = 0, extra) => `<div class="fb ${ok ? 'ok' : 'no'} fbs"><div class="fbs-res">${ok ? '✓' : '✗'} ${result}</div><div class="fbs-say">${A.buddyArt(ok ? 'ok' : 'sad', 32)}<p>${A.buddyName()}: ${extra != null ? extra : A.line(kind || (ok ? 'ok' : 'no'), seed)}</p></div></div>`;
   /* Hàng chip chọn nhanh */
   A.buddyChips = () => `<div class="bd-row" role="radiogroup" aria-label="Bạn đồng hành"><span class="muted">Bạn đồng hành:</span>${Object.keys(A.BUDDIES).map((id) => { const B = A.BUDDIES[id]; return `<button class="bd-chip" role="radio" data-buddy="${id}" aria-checked="${A.buddy() === id}" title="${A.esc(B.desc)}" style="--bc:${B.color};--bt:${B.tint}">${A.buddyArt('hi', 26, id)}<b data-bname-of="${id}">${A.esc(A.bName(id))}</b><small>(${B.style})</small></button>`; }).join('')}</div>`;
   /* Thẻ chọn đầy đủ, có câu ví dụ để hiểu phong cách */

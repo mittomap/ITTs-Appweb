@@ -1532,3 +1532,10 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .test-card .tc-acts .btn{margin-top:0}
 .test-card .tc-acts{flex-wrap:nowrap;gap:12px}
 .tc-timer{white-space:nowrap;flex:none}
+/* Phản hồi: kết quả trung tính + câu của bé */
+.fb.fbs{flex-direction:column;align-items:stretch;gap:8px}
+.fbs-res{font-weight:700;font-size:15.5px}
+.fbs-say{display:flex;gap:10px;align-items:center}
+.fbs-say svg{flex:none}
+.fbs-say p{margin:0;line-height:1.45;font-weight:500}
+.fb.qx .fbs-res{margin-bottom:-2px}

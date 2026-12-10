@@ -65,7 +65,7 @@
         <p class="muted pic-vi">Nghĩa: <b>${esc(W[2])}</b> · ${ans.replace(/ /g, '').length} chữ cái</p>
         <div class="pic-boxes" aria-hidden="true">${boxes}</div>
         <input id="pic-in" class="pic-in ${state || ''}" value="${esc(typed)}" ${state ? 'readonly' : ''} autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Anh…" aria-label="Gõ từ tiếng Anh cho hình">
-        ${state ? `<div class="fb ${state === 'ok' ? 'ok' : 'no'}">${state === 'ok' ? A.line('ok', qi) : `Đáp án: <b>${esc(ans)}</b>`}</div>` : ''}
+        ${state ? (state === 'ok' ? A.fbSay(true, `Chính xác: <b>${esc(ans)}</b>`, 'ok', qi) : A.fbSay(false, `Đáp án: <b>${esc(ans)}</b>`, 'tease', qi)) : ''}
         <div class="chips">${state ? `<button class="btn b-r" data-act="next">Tiếp tục ${icon.next(16)}</button>` : `<button class="btn b-o" data-act="hint">${icon.bulb(16)} Gợi ý</button><button class="btn b-o" data-act="say">${icon.ear(16)} Nghe</button><button class="btn b-r" data-act="check">Kiểm tra</button>`}</div></section>`;
     }
     const draw = () => { if (root) { root.innerHTML = S ? play() : list(); const i = document.getElementById('pic-in'); if (i && !state) i.focus(); else { const n = root.querySelector('[data-act=next]'); if (n) n.focus(); } } };
