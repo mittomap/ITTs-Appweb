@@ -60,28 +60,37 @@
   A.mentor = () => {
     const st = store.get();
     if (!st.mentor) { st.mentor = { buys: [{ name: 'Combo Mentor 5 buổi', n: 5, at: +d0(Date.now() - 40 * DAY), price: 540000 }], used: 3 }; store.save(); }
-    const M = st.mentor, total = M.buys.reduce((t, x) => t + x.n, 0);
-    return { buys: M.buys, used: M.used, total, left: Math.max(0, total - M.used) };
+    if (!st.mentor.unl) { st.mentor.unl = { name: 'Mentor không giới hạn 1 tháng', at: +d0(Date.now() - 14 * DAY), months: 1, price: 500000 }; store.save(); }
+    const M = st.mentor, total = M.buys.reduce((t, x) => t + x.n, 0), U = M.unl;
+    const uEnd = U ? addM(U.at, U.months) : null, uLeft = uEnd ? Math.max(0, Math.round((uEnd - d0(Date.now())) / DAY)) : 0, uTotal = uEnd ? Math.round((uEnd - U.at) / DAY) : 1;
+    return { buys: M.buys, used: M.used, total, left: Math.max(0, total - M.used), unl: U, uEnd, uLeft, uPct: Math.round(uLeft / uTotal * 100) };
   };
+
+  /* Từng loại thời hạn: App · Mentor không giới hạn · Mentor theo buổi · Module */
+  const limits = () => {
+    const a = A.account(), M = A.mentor(), mods = Object.keys(store.get().modules || {}).filter((k) => store.get().modules[k] && A.MODULES[k]);
+    return [
+      { ic: '📱', name: 'App tự học', val: a.left > 0 ? 'Còn ' + a.left + ' ngày' : 'Đã hết hạn', sub: 'Hết hạn ' + A.fmtDate(a.end), pct: a.pct, tab: 'app' },
+      M.unl ? { ic: '💬', name: 'Mentor không giới hạn', val: M.uLeft > 0 ? 'Còn ' + M.uLeft + ' ngày' : 'Đã hết hạn', sub: 'Hết hạn ' + A.fmtDate(M.uEnd), pct: M.uPct, tab: 'mentor', warn: M.uLeft <= 7 } : null,
+      { ic: '🧑‍🏫', name: 'Mentor theo buổi', val: 'Còn ' + M.left + ' buổi', sub: 'Đã học ' + M.used + '/' + M.total + ' buổi', pct: Math.round(M.left / Math.max(M.total, 1) * 100), tab: 'mentor', warn: M.left <= 1 },
+      { ic: '🧩', name: 'Module', val: mods.length ? mods.length + ' module' : 'Chưa mua', sub: mods.length ? 'Dùng theo hạn App' : 'Dùng thử miễn phí vài bài', tab: 'module', muted: !mods.length }
+    ].filter(Boolean);
+  };
+  const limitRow = (x) => `<div class="lim${x.warn ? ' warn' : ''}${x.muted ? ' mute' : ''}"><span class="lim-ic" aria-hidden="true">${x.ic}</span><div class="lim-tx"><small>${x.name}</small><b>${x.val}</b><span>${x.sub}</span>${x.pct != null ? `<i class="lim-bar"><i style="width:${x.pct}%"></i></i>` : ''}</div></div>`;
 
   /* Thẻ trên Trang chủ */
-  A.accountCard = () => {
-    const a = A.account(), s = state(a.left);
-    return `<section class="card pad acc-card"><div class="acc-main"><div class="eyebrow">Thời hạn tài khoản</div>
-      <div class="acc-days"><b>Còn ${a.left} ngày</b><span class="tag ${s[0]}">${s[1]}</span></div>
-      <p class="muted">Hết hạn ${A.fmtDate(a.end)}</p>
-      <div class="acc-bar" role="progressbar" aria-label="Thời hạn còn lại" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${a.pct}"><i style="width:${a.pct}%"></i></div></div>
-      <button class="acc-plus" data-renew aria-label="Mua thêm: gia hạn, Mentor, Module" title="Mua thêm">${plusSvg()}</button></section>`;
-  };
+  A.accountCard = () => `<section class="card pad acc-card"><div class="row acc-top"><div class="eyebrow">Thời hạn của bạn</div><button class="acc-plus" data-renew aria-label="Mua thêm: gia hạn, Mentor, Module" title="Mua thêm">${plusSvg(20)}</button></div>
+      <div class="lims">${limits().map(limitRow).join('')}</div></section>`;
 
-  /* Hồ sơ: chỉ tóm tắt + danh sách đã sở hữu, mua ở một nút duy nhất */
+  /* Hồ sơ: cùng các ô thời hạn + danh sách đã sở hữu, mua ở một nút duy nhất */
   A.accountTable = () => {
-    const a = A.account(), s = state(a.left), M = A.mentor(), mods = store.get().modules || {};
+    const a = A.account(), M = A.mentor(), mods = store.get().modules || {};
     const own = a.items.map((x) => [x.name, 'Mua ' + A.fmtDate(x.at), 'Dùng đến ' + A.fmtDate(a.end), '📘'])
+      .concat(M.unl ? [[M.unl.name, 'Mua ' + A.fmtDate(M.unl.at), 'Dùng đến ' + A.fmtDate(M.uEnd), '💬']] : [])
       .concat(M.buys.map((x) => [x.name, 'Mua ' + A.fmtDate(x.at), 'Còn ' + M.left + '/' + M.total + ' buổi', '🧑‍🏫']))
       .concat(Object.keys(mods).filter((k) => mods[k] && A.MODULES[k]).map((k) => ['Module ' + A.MODULES[k].name, 'Mua ' + A.fmtDate(mods[k]), 'Dùng đến ' + A.fmtDate(a.end), '🧩']));
     return `<section class="card pad stack" id="account"><div class="row"><h2 style="font-size:18px">Tài khoản của tôi</h2><button class="btn btn-sm b-r" data-renew>${plusSvg(16)} Mua thêm</button></div>
-      <div class="acc-sum"><div><small>Hạn dùng</small><b>${A.fmtDate(a.end)}</b><span class="tag ${s[0]}">${s[1]}</span></div><div><small>Còn lại</small><b>${a.left} ngày</b></div><div><small>Buổi Mentor</small><b>Còn ${M.left} buổi</b></div></div>
+      <div class="lims">${limits().map(limitRow).join('')}</div>
       <div class="acc-own">${own.map((x) => `<div class="acc-item"><span class="acc-ic" aria-hidden="true">${x[3]}</span><div><b>${esc(x[0])}</b><small>${x[1]}</small></div><span class="acc-end">${x[2]}</span></div>`).join('')}</div></section>`;
   };
 
@@ -95,7 +104,7 @@
     if (sel && cur !== 'module') pickOf[cur] = sel;
     const newEnd = (m) => A.fmtDate(addM(a.end, m));
     const opt = (o, on, type) => `<label class="sh-opt${on ? ' on' : ''}${o.owned ? ' owned' : ''}${o.hero ? ' hero' : ''}"><input type="${type}" name="sh-${cur}" value="${o.id}" ${on ? 'checked' : ''} ${o.owned ? 'disabled' : ''}>
-      <span class="sh-tx"><b>${esc(o.name)}${o.hero ? ' <i class="sh-best hot">Chủ lực</i>' : o.best ? ' <i class="sh-best">Khuyên dùng</i>' : ''}</b><small>${o.sub}</small></span>
+      <span class="sh-tx"><b>${esc(o.name)}${o.hero ? ' <i class="sh-best hot">Recommended</i>' : o.best ? ' <i class="sh-best">Recommended</i>' : ''}</b><small>${o.sub}</small></span>
       ${o.qty ? `<span class="qty"><button type="button" data-qty="-1" aria-label="Bớt 1 buổi">−</button><b>${qty}</b><button type="button" data-qty="1" aria-label="Thêm 1 buổi">+</button></span>` : ''}
       <span class="sh-price">${o.owned ? 'Đã có' : A.money(o.qty ? qty * A.MENTOR_PRICE : o.price)}</span></label>`;
     function cart() {

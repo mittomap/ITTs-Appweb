@@ -1239,3 +1239,29 @@ button.ses-h:hover{background:var(--soft2)}
 .sh-opt.hero .sh-price{font-size:18px}
 .sh-best.hot{background:var(--red);color:#fff}
 .sh-best.hot{background:var(--card);color:var(--redI);border:1px solid color-mix(in srgb,var(--red) 40%,transparent)}
+/* Nút tròn phẳng, không bóng đáy (tránh cảm giác 2 hình chồng nhau) */
+.acc-plus,.audio .play{box-shadow:none!important}
+.acc-plus{width:44px;height:44px;border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
+.acc-plus:active,.audio .play:active{transform:scale(.96)}
+/* Vòng focus chỉ khi dùng bàn phím, màu thương hiệu */
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:2px solid var(--redI);outline-offset:2px}
+/* Thẻ thời hạn nhiều loại */
+.acc-card{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.acc-top{align-items:center}
+.lims{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.lim{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--soft2);border:1px solid var(--line)}
+.lim-ic{width:36px;height:36px;border-radius:10px;background:var(--card);display:grid;place-items:center;font-size:19px;flex:none}
+.lim-tx{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+.lim-tx small{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.lim-tx b{font-size:18px}
+.lim-tx>span{font-size:13px;color:var(--mute)}
+.lim-bar{display:block;height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:6px}
+.lim-bar i{display:block;height:100%;border-radius:999px;background:var(--grn)}
+.lim.warn .lim-bar i{background:var(--amb)}.lim.warn b{color:#8A4B00}
+[data-theme=dark] .lim.warn b{color:var(--amb)}
+.lim.mute b{color:var(--mute)}
+/* Bảng mua rộng hơn để tên gói không xuống dòng */
+.dlg-shop{width:min(600px,100%)}
+.sh-cart>div>span{overflow-wrap:anywhere}
+@media (max-width:640px){.lims{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lim{padding:10px}.lim-ic{display:none}.lim-tx b{font-size:16px}.lim-tx small{font-size:11px}.lim-tx>span{font-size:12px}}

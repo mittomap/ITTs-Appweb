@@ -186,7 +186,7 @@
         <div class="row" style="justify-content:flex-start;gap:8px"><span class="tag ${c.owned ? 't-grn' : 't-gray'}">${c.owned ? icon.check(13) + ' Đã sở hữu · bài học đang cập nhật' : 'Chưa mua'}</span><span class="tag t-gray">${c.exam}</span></div>
         <div class="row" style="justify-content:flex-start;gap:14px;flex-wrap:nowrap;margin-top:10px">${A.levelBadge(c, true)}<h2 style="margin:0">${esc(A.courseName(c))}<small class="h-sub">${esc(A.COURSE_INFO[c.id] ? A.COURSE_INFO[c.id].name : c.targetName + ' · ' + c.band)}</small></h2></div>
         <p>${esc(c.short)}</p></div>
-        ${c.owned ? `<a class="btn b-o" href="#/course/${A.MAIN_COURSE}">Học ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))} trước</a>` : `<div class="price big"><div class="pr-l"><span class="pr-k">Mua ngay với giá ưu đãi ${Math.round(A.DISCOUNT * 100)}%, chỉ còn</span><b>${A.money(A.salePrice(c))}</b><div class="pr-old"><s>${A.money(c.price)}</s><em>−${Math.round(A.DISCOUNT * 100)}%</em><small class="muted">· giá tạm cho bản demo</small></div></div><button class="btn b-r" data-buy="${c.id}">Mua ngay</button></div>`}</section>`;
+        ${c.owned ? `<a class="btn b-o" href="#/course/${A.MAIN_COURSE}">Học ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))} trước</a>` : `<div class="price big"><div class="pr-l"><span class="pr-k">Mua ngay với giá ưu đãi ${Math.round(A.DISCOUNT * 100)}%, chỉ còn</span><b>${A.money(A.salePrice(c))}</b><div class="pr-old"><s>${A.money(c.price)}</s><em>−${Math.round(A.DISCOUNT * 100)}%</em></div></div><button class="btn b-r" data-buy="${c.id}">Mua ngay</button></div>`}</section>`;
     return {
       title: A.courseName(c), crumb: ['#/courses', 'Khóa học'],
       onClick(b) {
@@ -233,7 +233,7 @@
       const p = store.get().profile;
       return `<section class="card pad row" style="justify-content:flex-start;gap:18px"><span class="avatar">${esc((p.name || 'B').trim().charAt(0).toUpperCase())}</span><div><h2 style="font-size:22px">${esc(p.name || 'Học viên The Tutors')}</h2><p class="muted">Mục tiêu VSTEP bậc ${esc(p.target)} · ${store.get().xp} XP</p></div></section>
       ${A.accountTable()}
-      <section class="card pad stack" id="buddy"><div><h2 style="font-size:18px">Chọn bạn đồng hành</h2><p class="muted" style="font-size:14px">Bạn đồng hành khen, chọc và động viên bạn trong bài học, tập viết và thi thử. Mỗi bé một giọng, đổi lúc nào cũng được. Bạn có thể đặt tên riêng cho bé, tên mới hiện ở mọi lời thoại (bản demo lưu trên máy này).</p></div>${A.buddyCards()}</section>
+      <section class="card pad stack" id="buddy"><div><h2 style="font-size:18px">Chọn bạn đồng hành</h2><p class="muted" style="font-size:14px">Bạn đồng hành khen, chọc và động viên bạn trong bài học, tập viết và thi thử. Mỗi bé một giọng, đổi lúc nào cũng được. Bạn có thể đặt tên riêng cho bé, tên mới hiện ở mọi lời thoại (lưu trên máy này).</p></div>${A.buddyCards()}</section>
       <section class="card pad stack"><h2 style="font-size:18px">Thông tin học tập</h2>
         <div class="form">
           <div class="field"><label for="f-name">Tên hiển thị</label><input id="f-name" data-f="name" value="${esc(p.name)}" placeholder="Ví dụ: Lan" autocomplete="nickname"></div>
@@ -243,7 +243,7 @@
         </div></section>
       <section class="card pad stack"><h2 style="font-size:18px">Giao diện</h2>
         <div class="seg" role="group" aria-label="Chế độ màu">${[['light', 'Sáng'], ['dark', 'Tối'], ['system', 'Theo máy']].map((t) => `<button data-theme="${t[0]}" aria-pressed="${p.theme === t[0]}">${t[1]}</button>`).join('')}</div></section>
-      <section class="card pad row"><div><b>Xóa tiến độ trên máy này</b><p class="muted" style="font-size:14px">Bản demo lưu tiến độ trong trình duyệt. Xóa sẽ không khôi phục được.</p></div><button class="btn b-o" data-act="reset">Xóa tiến độ</button></section>`;
+      <section class="card pad row"><div><b>Xóa tiến độ trên máy này</b><p class="muted" style="font-size:14px">Tiến độ được lưu trong trình duyệt này. Xóa sẽ không khôi phục được.</p></div><button class="btn b-o" data-act="reset">Xóa tiến độ</button></section>`;
     },
     onClick(b) {
       const p = store.get().profile;

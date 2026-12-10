@@ -1,6 +1,8 @@
 /* Hộp thoại nhẹ dùng chung: xác nhận thoát bài, poster combo chấm bài */
 (function (A) {
-  let last = null;
+  let last = null, kb = false;
+  document.addEventListener('keydown', (e) => { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') kb = true; }, true);
+  document.addEventListener('pointerdown', () => { kb = false; }, true);
   A.dialog = (o) => new Promise((done) => {
     const prev = document.activeElement;
     const el = document.createElement('div');
@@ -9,7 +11,7 @@
       ${o.close !== false ? `<button class="dlg-x" data-dlg="0" aria-label="Đóng">×</button>` : ''}
       ${o.art || ''}<h2 id="dlg-t">${o.title}</h2>${o.html || ''}
       <div class="dlg-acts">${o.cancel ? `<button class="btn b-o" data-dlg="0">${o.cancel}</button>` : ''}${o.ok ? `<button class="btn b-r" data-dlg="1">${o.ok}</button>` : ''}</div></section>`;
-    const end = (v) => { if (!el.isConnected) return; el.remove(); window.removeEventListener('hashchange', hc); document.removeEventListener('keydown', key, true); last = null; if (prev && prev.focus) prev.focus(); done(v); };
+    const end = (v) => { if (!el.isConnected) return; el.remove(); window.removeEventListener('hashchange', hc); document.removeEventListener('keydown', key, true); last = null; if (prev && prev.focus) { try { prev.focus({ preventScroll: true, focusVisible: kb }); } catch (e) { prev.focus(); } if (!kb && prev.blur) prev.blur(); } done(v); };
     const hc = () => end(false);
     const key = (e) => {
       if (e.key === 'Escape') { e.stopPropagation(); end(false); }
