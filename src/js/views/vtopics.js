@@ -16,6 +16,7 @@
     <circle cx="340" cy="30" r="70" fill="#fff" opacity=".45"/><circle cx="40" cy="180" r="60" fill="#fff" opacity=".4"/><rect x="150" y="120" width="120" height="120" rx="30" fill="#fff" opacity=".35" transform="rotate(18 210 180)"/>
     <text x="95" y="128" font-size="74" text-anchor="middle">${t.art[0]}</text><text x="210" y="112" font-size="88" text-anchor="middle">${t.art[1]}</text><text x="315" y="138" font-size="62" text-anchor="middle">${t.art[2]}</text></svg>`;
 
+  let vDiff = 'all';
   A.views.vocab = (tid) => {
     let T = tid ? A.vtopic(tid) : null;
     if (tid && !T) return A.views.notFound();
@@ -27,8 +28,9 @@
       return `${A.vcrumb([MC, ['Bộ sưu tập từ vựng', '#/vocab'], ['Topic']])}
         <div class="row vt-head"><h2>Danh sách Topic</h2><a class="btn b-o btn-sm" href="#/vocab/mine">${icon.cards(16)} Sổ tay của tôi${nb ? ` (${nb})` : ''}</a></div>
         ${A.modBanner('vocab', `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES.vocab.trial} topic đầu</b> miễn phí. Mở khóa cả ${A.VTOPICS.length} topic với giá ${A.money(A.MODULES.vocab.price)}. Sổ tay của tôi luôn dùng miễn phí.</span><button class="btn btn-sm b-o combo-btn" data-buymod="vocab">${icon.cart(16)} Mua module</button></div>`)}
-        <div class="vt-grid">${A.VTOPICS.map((t) => { const n = done(t), N = t.words.length, L = lk(t); return `<a class="vt-card${L ? ' locked' : ''}" href="#/vocab/t/${t.id}"${L ? ' data-buymod="vocab"' : ''}>
-          <div class="vt-img">${cover(t)}<span class="vt-lvl">${t.level}</span>${L ? `<span class="vt-lock">${icon.lock(14)} Mua để mở</span>` : ''}</div>
+        ${A.diffChips(A.VTOPICS, (t) => t.level, vDiff)}
+        <div class="vt-grid">${A.VTOPICS.map((t) => { if (!A.diffOk(vDiff, t.level)) return ''; const n = done(t), N = t.words.length, L = lk(t); return `<a class="vt-card${L ? ' locked' : ''}" href="#/vocab/t/${t.id}"${L ? ' data-buymod="vocab"' : ''}>
+          <div class="vt-img">${cover(t)}${L ? `<span class="vt-lock">${icon.lock(14)} Mua để mở</span>` : ''}</div>
           <div class="vt-body"><h3>${esc(t.name)}</h3><small>${esc(t.vi)}</small>
           <div class="vt-prog"><span class="vt-bar"><i style="width:${Math.round(n / N * 100)}%"></i></span><span>${n}/${N}</span></div></div></a>`; }).join('')}</div>`;
     }
@@ -46,7 +48,7 @@
         <td data-h="Ví dụ" class="c-ex">${esc(w[9])}</td></tr>`; }).join('');
       const n = done(T);
       return `${A.vcrumb([MC, ['Bộ sưu tập từ vựng', '#/vocab'], [T.name]])}
-        <div class="row vt-head"><div><h2>Topic ${esc(T.name)}</h2><p class="muted">${esc(T.vi)} · ${T.words.length} từ · Cấp độ ${T.level} · Đã lưu ${n}/${T.words.length} vào sổ tay</p></div><a class="btn b-o btn-sm" href="#/vocab/mine">${icon.cards(16)} Sổ tay của tôi</a></div>
+        <div class="row vt-head"><div><h2>Topic ${esc(T.name)}</h2><p class="muted">${esc(T.vi)} · ${T.words.length} từ · Đã lưu ${n}/${T.words.length} vào sổ tay</p></div><a class="btn b-o btn-sm" href="#/vocab/mine">${icon.cards(16)} Sổ tay của tôi</a></div>
         <div class="vt-table-wrap" tabindex="0" aria-label="Bảng từ vựng"><table class="vt-table">
           <thead><tr><th class="c-add"><button class="vt-plus head${all ? ' on' : ''}" data-nball aria-label="${all ? 'Bỏ tất cả khỏi sổ tay' : 'Thêm tất cả vào sổ tay'}" title="${all ? 'Bỏ tất cả khỏi sổ tay' : 'Thêm tất cả vào sổ tay'}">${all ? icon.check(18) : plus()}</button></th><th>New word</th><th>Image</th><th>Meaning in English</th><th>Meaning in Vietnamese</th><th>Level</th><th>Antonyms</th><th>Synonyms</th><th>Example</th></tr></thead>
           <tbody>${rows}</tbody></table></div>`;
@@ -56,6 +58,7 @@
       html: () => `<div class="stack vt">${T ? detail() : list()}</div>`,
       onClick(b) {
         const d = b.dataset;
+        if (d.diff) { vDiff = d.diff; return true; }
         if (d.say) { A.tts.play(d.say); return; }
         if (d.nb) { const K = NB(); if (K[d.nb]) delete K[d.nb]; else { K[d.nb] = T.id; A.toast('Đã thêm "' + d.nb + '" vào sổ tay'); } store.save(); return true; }
         if (b.hasAttribute('data-nball')) { const K = NB(), all = T.words.every((w) => K[w[0]]); T.words.forEach((w) => { if (all) delete K[w[0]]; else K[w[0]] = T.id; }); store.save(); A.toast(all ? 'Đã bỏ cả topic khỏi sổ tay' : 'Đã thêm ' + T.words.length + ' từ vào sổ tay'); return true; }

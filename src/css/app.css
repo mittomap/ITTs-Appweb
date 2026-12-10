@@ -1539,3 +1539,9 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .fbs-say svg{flex:none}
 .fbs-say p{margin:0;line-height:1.45;font-weight:500}
 .fb.qx .fbs-res{margin-bottom:-2px}
+/* Độ khó: một mức + trình độ tương đương */
+.dif{display:inline-flex;flex-direction:column;line-height:1.15;padding:3px 10px;border-radius:10px;font-size:12.5px}
+.dif b{font-weight:700}.dif small{font-size:11px;opacity:.75;font-weight:600}
+.dif.d1{background:#E6F6EC;color:#1E7A43}.dif.d2{background:#FFF4DE;color:#9A5B00}.dif.d3{background:#F1EAFE;color:#6A3BC2}
+.dif-f{margin:0}
+.test-card .tc-acts{justify-content:space-between}

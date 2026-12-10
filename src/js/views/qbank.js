@@ -65,6 +65,14 @@
       <div class="qx-tip"><span class="tag t-gray">${esc(t.name)}</span><span>${icon.bulb(14)} ${esc(t.tip)}</span></div>${evBtn || ''}</div>`;
   };
 
+  /* Độ khó: một mức duy nhất, kèm trình độ tương đương (lấy mức cao của khoảng) */
+  A.DIFFS = [['d1', 'Cơ bản'], ['d2', 'Trung bình'], ['d3', 'Nâng cao']];
+  A.diff = (level) => { const top = String(level || '').split(/[–-]/).pop().trim(), n = /C/.test(top) ? 3 : top === 'B2' ? 2 : 1; return { n, key: 'd' + n, name: A.DIFFS[n - 1][1], cefr: top }; };
+  A.diffTag = (level) => { const d = A.diff(level); return `<span class="dif ${d.key}"><b>${d.name}</b>${d.cefr ? `<small>≈ ${esc(d.cefr)}</small>` : ''}</span>`; };
+  /* Hàng chọn độ khó bên trong module: chỉ hiện các mức có bài */
+  A.diffChips = (items, getLv, cur) => { const cnt = { all: items.length }; items.forEach((x) => { const k = A.diff(getLv(x)).key; cnt[k] = (cnt[k] || 0) + 1; }); const opts = [['all', 'Tất cả']].concat(A.DIFFS.filter((d) => cnt[d[0]])); return opts.length > 2 ? `<div class="filters dif-f" role="group" aria-label="Độ khó">${opts.map((o) => `<button data-diff="${o[0]}" aria-pressed="${cur === o[0]}">${o[1]} <small>${cnt[o[0]]}</small></button>`).join('')}</div>` : ''; };
+  A.diffOk = (cur, level) => cur === 'all' || A.diff(level).key === cur;
+
   /* Từ vựng trong bài: nghe + lưu vào sổ tay */
   A.vocabChips = (T) => {
     const V = T.passage && T.passage.vocab; if (!V) return '';

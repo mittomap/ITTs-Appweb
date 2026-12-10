@@ -24,13 +24,14 @@
     const si = sid ? A.SHADOW.findIndex((x) => x.id === sid) : -1, S = A.SHADOW[si];
     if (sid && !S) return A.views.notFound();
     if (S && A.modLocked('shadow', si)) { setTimeout(() => A.showModule('shadow'), 50); return A.views.shadow(); }
-    let qi = 0, hide = false, slow = false, rec = null, chunks = [], myURL = null, myAudio = null, rate = [], phase = 'idle', root;
+    let sDiff = 'all', qi = 0, hide = false, slow = false, rec = null, chunks = [], myURL = null, myAudio = null, rate = [], phase = 'idle', root;
     const stopAll = () => { A.tts.stop(); if (myAudio) { myAudio.pause(); myAudio = null; } if (rec && rec.state === 'recording') rec.stop(); };
     const say = (t, cb) => { const ok = A.tts.play(t, cb, slow ? 0.75 : undefined); if (!ok) A.toast('Trình duyệt chưa hỗ trợ đọc to.'); return ok; };
     function list() {
       return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Module · Shadowing</div><h2 style="font-size:24px">Nghe, nói theo, nghe lại</h2><p class="muted" style="font-size:14px">Mỗi bài 5 câu nói mẫu cho phần Nói VSTEP. Nghe mẫu, bấm ghi âm và nói theo đúng nhịp, rồi nghe lại để so với mẫu. Giọng của bạn chỉ lưu tạm trong trình duyệt, không gửi đi đâu.</p></div></section>
         ${trialBox('shadow', A.SHADOW.length, 'bài')}
-        <div class="grid g-other">${A.SHADOW.map((x, i) => { const lk = A.modLocked('shadow', i), b = SB()[x.id]; return `<button class="card sh-set${lk ? ' locked' : ''}" ${lk ? 'data-buymod="shadow"' : `data-go="#/shadow/${x.id}"`}><span class="row"><span class="tag t-gray">${x.lv}</span>${lk ? A.lockTag() : b != null ? `<span class="tag t-grn">${icon.check(12)} ${b}/5 giống mẫu</span>` : '<span class="tag t-gray">5 câu</span>'}</span><b>Bài ${i + 1} · ${esc(x.name)}</b><small class="muted">“${esc(x.s[0])}”</small></button>`; }).join('')}</div>`;
+        ${A.diffChips(A.SHADOW, (x) => x.lv, sDiff)}
+        <div class="grid g-other">${A.SHADOW.map((x, i) => { if (!A.diffOk(sDiff, x.lv)) return ''; const lk = A.modLocked('shadow', i), b = SB()[x.id]; return `<button class="card sh-set${lk ? ' locked' : ''}" ${lk ? 'data-buymod="shadow"' : `data-go="#/shadow/${x.id}"`}><span class="row"><span class="tag t-gray">${A.diff(x.lv).name}</span>${lk ? A.lockTag() : b != null ? `<span class="tag t-grn">${icon.check(12)} ${b}/5 giống mẫu</span>` : '<span class="tag t-gray">5 câu</span>'}</span><b>Bài ${i + 1} · ${esc(x.name)}</b><small class="muted">“${esc(x.s[0])}”</small></button>`; }).join('')}</div>`;
     }
     function play() {
       if (qi >= S.s.length) {
@@ -73,6 +74,7 @@
       onClick(b) {
         const d = b.dataset;
         if (d.go) { location.hash = d.go; return; }
+        if (d.diff) { sDiff = d.diff; draw(); return; }
         if (d.act === 'back') { stopAll(); location.hash = '#/shadow'; return; }
         if (d.act === 'hide') { hide = !hide; draw(); return; }
         if (d.act === 'slow') { slow = !slow; draw(); return; }
