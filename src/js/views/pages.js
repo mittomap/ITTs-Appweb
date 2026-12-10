@@ -51,7 +51,7 @@
       return `
       <section class="hero">
         <div><div class="eyebrow">${greet()}, ${esc(name)}</div><h2>Hôm nay học gì nào?</h2>
-          <p>Mỗi buổi khoảng 45 phút, đi từng trang, mỗi trang một tương tác. Mục tiêu của bạn: VSTEP bậc ${esc(st.profile.target)}${days != null && days >= 0 ? `, còn ${days} ngày đến ngày thi` : ''}.</p>
+          <p>Mỗi buổi khoảng 45 phút, đi từng trang, mỗi trang một tương tác. Khóa đang học: ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}${days != null && days >= 0 ? `, còn ${days} ngày đến ngày thi` : ''}.</p>
           <div class="acts"><a class="btn b-r" href="#/learn/${ns.id}">${ss.started ? 'Học tiếp' : 'Bắt đầu'} Buổi ${ns.no} →</a><a class="btn b-o" href="#/practice">Luyện đề</a></div></div>
         ${cam('happy', 120)}
       </section>
@@ -61,33 +61,54 @@
         <div class="card pad goal"><span class="ico" style="background:#FFF4E0;color:#B26A00;width:64px;height:64px;border-radius:50%">${icon.bolt(30)}</span><div><div class="eyebrow">Tổng điểm kinh nghiệm</div><b style="font-size:20px">${st.xp} XP</b><p class="muted" style="font-size:13px">Đúng liên tiếp 3 câu được thưởng combo.</p></div></div>
       </div>
       <section class="stack">
-        <div class="sec-h"><h2>Chọn khóa học</h2><span class="muted" style="font-size:14px">VSTEP đang mở, IELTS và APTIS sắp ra mắt</span></div>
-        <div class="grid g-3">${A.COURSES.map((c) => courseCard(c, st.course)).join('')}</div>
+        <div class="sec-h"><h2>Khóa học của bạn</h2><a class="muted" style="font-size:14px" href="#/courses">Xem tất cả</a></div>
+        <div class="grid g-2">${A.COURSES.filter((c) => c.owned).map((c) => A.courseCard(c)).join('')}</div>
       </section>`;
     }
   });
-  function courseCard(c, active) {
-    const open = c.status === 'open';
-    let foot;
-    if (open) {
-      const tot = A.VSTEP_SESSIONS.reduce((s, x) => s + A.sessionStats(x).right, 0), all = A.VSTEP_SESSIONS.reduce((s, x) => s + A.sessionStats(x).total, 0);
-      const p = Math.round(tot / all * 100);
-      foot = `<div class="stack" style="gap:6px;margin-top:auto"><div class="row" style="font-size:13px"><span class="muted">${A.VSTEP_SESSIONS.length} buổi đang mở · ${A.VSTEP_UPCOMING.length} buổi sắp có</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div><div class="foot"><span style="color:var(--red)">Vào học</span>${icon.next()}</div>`;
-    } else foot = `<div class="foot"><span class="tag t-gray">${icon.lock(13)} Sắp ra mắt</span><span class="muted" style="font-size:13px">Xem lộ trình</span></div>`;
-    return `<a class="course-card ${open ? (active === c.id ? 'on' : '') : 'soon'}" href="#/course/${c.id}">
-      <div class="row" style="align-items:flex-start"><span class="logo" style="background:${c.color}">${c.name}</span>${open ? '<span class="tag t-red">Đang học</span>' : ''}</div>
-      <div><h3>${c.name}</h3><p style="margin-top:4px">${esc(c.short)}</p></div>
-      <div class="meta"><span class="tag t-gray">${esc(c.levels)}</span></div>${foot}</a>`;
-  }
+  A.courseProgress = (c) => {
+    if (!c.content) return 0;
+    const S = A.VSTEP_SESSIONS, tot = S.reduce((x, y) => x + A.sessionStats(y).right, 0), all = S.reduce((x, y) => x + A.sessionStats(y).total, 0);
+    return Math.round(tot / all * 100);
+  };
+  const lvl = (c, big) => `<span class="lvl${big ? ' big' : ''}" style="--lc:${A.LEVEL_COLORS[c.target] || '#334155'}"><small>Đầu ra</small><b>${esc(c.target)}</b></span>`;
+  A.levelBadge = lvl;
+  const examLogo = (c) => `<span class="logo" style="background:${A.EXAMS[c.exam].color}">${c.exam}</span>`;
+  /* Thẻ khóa: tên kỳ thi + mục tiêu đầu ra nổi bật, khóa đã mua có tiến độ */
+  A.courseCard = (c, detail) => {
+    const p = A.courseProgress(c);
+    const status = !c.owned ? `<span class="tag t-gray">Chưa mua</span>` : c.content ? `<span class="tag t-grn">${icon.check(13)} Đã mua</span>` : `<span class="tag t-grn">${icon.check(13)} Đã mua</span>`;
+    const info = detail ? `<div class="c-info"><div><small>Số buổi</small><b>${c.sessions} buổi</b></div><div><small>Mỗi buổi</small><b>~${c.mins} phút</b></div><div><small>Mục tiêu</small><b>${esc(c.targetName)}</b></div><div><small>Thang điểm</small><b>${esc(c.band)}</b></div></div>` : `<p class="c-band">${esc(c.targetName)} · ${esc(c.band)}</p>`;
+    const foot = !c.owned
+      ? `<div class="foot"><span class="muted" style="font-size:13px">${c.sessions} buổi · ~${c.mins} phút/buổi</span><span style="color:var(--red)">Xem chi tiết ${icon.next()}</span></div>`
+      : c.content
+        ? `<div class="stack" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${A.VSTEP_SESSIONS.length} buổi đang mở · ${A.VSTEP_UPCOMING.length} buổi đang cập nhật</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div><div class="foot"><span style="color:var(--red)">Vào khóa học</span>${icon.next()}</div>`
+        : `<div class="foot"><span class="muted" style="font-size:13px">Nội dung đang cập nhật</span><span style="color:var(--red)">Xem khóa ${icon.next()}</span></div>`;
+    return `<a class="course-card${c.owned ? ' owned' : ' other'}" href="#/course/${c.id}">
+      <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="row" style="justify-content:flex-start;flex-wrap:nowrap;gap:12px">${examLogo(c)}<div><h3>${esc(A.courseName(c))}</h3>${status}</div></div>${lvl(c)}</div>
+      <p>${esc(c.short)}</p>${info}${foot}</a>`;
+  };
+
+  /* ---------- Danh sách khóa học ---------- */
+  A.views.courses = () => ({
+    title: 'Khóa học',
+    html() {
+      const mine = A.COURSES.filter((c) => c.owned), other = A.COURSES.filter((c) => !c.owned);
+      return `<section class="stack"><div class="sec-h"><h2>Khóa đã mua</h2><span class="muted" style="font-size:14px">${mine.length} khóa</span></div>
+        <div class="grid g-2">${mine.map((c) => A.courseCard(c, true)).join('')}</div></section>
+        <section class="stack"><div class="sec-h"><h2>Khóa học khác</h2><span class="muted" style="font-size:14px">Theo kỳ thi và mục tiêu đầu ra</span></div>
+        <div class="grid g-other">${other.map((c) => A.courseCard(c)).join('')}</div></section>`;
+    }
+  });
 
   /* ---------- Trang khóa học ---------- */
   A.views.course = (id) => {
-    const c = A.COURSES.find((x) => x.id === id);
+    const c = A.findCourse(id);
     if (!c) return A.views.notFound();
-    if (c.status !== 'open') return soon(c);
+    if (!c.content) return soon(c);
     let filter = 'all';
     return {
-      title: 'Khóa VSTEP',
+      title: 'Khóa ' + A.courseName(c),
       html() {
         const S = A.VSTEP_SESSIONS;
         const tot = S.reduce((s, x) => s + A.sessionStats(x).right, 0), all = S.reduce((s, x) => s + A.sessionStats(x).total, 0);
@@ -105,7 +126,7 @@
         }
         return `
         <section class="course-hero">
-          <div><span class="tag t-red">${icon.book(14)} Khóa đang học</span><h2>VSTEP bậc 3–5 (B1–C1)</h2><p>${esc(c.full)}. Mỗi buổi gồm 5 phần: Vocabulary, Noticing, Grammar, Practice và VSTEP, kèm đáp án giải thích và tự đánh giá.</p>
+          <div><div class="row" style="justify-content:flex-start;gap:10px"><span class="tag t-grn">${icon.check(13)} Đã mua</span><span class="tag t-gray">${c.sessions} buổi · ~${c.mins} phút/buổi</span></div><div class="row" style="justify-content:flex-start;gap:14px;flex-wrap:nowrap;margin-top:10px">${A.levelBadge(c, true)}<h2 style="margin:0">${esc(A.courseName(c))}<small class="h-sub">${esc(c.targetName)} · ${esc(c.band)}</small></h2></div><p>${esc(c.short)} Mỗi buổi gồm 5 phần: Vocabulary, Noticing, Grammar, Practice và VSTEP, kèm đáp án giải thích và tự đánh giá.</p>
             <div class="facts">${Object.keys(A.skillMeta).map((k) => { const m = A.skillMeta[k]; return `<span class="tag ${m.tag}">${icon[m.icon](14)} ${m.name}</span>`; }).join('')}</div></div>
           <div class="ring lg" style="--p:${p}"><span>${p}%<small>hoàn thành</small></span></div>
         </section>
@@ -131,11 +152,12 @@
   }
   function soon(c) {
     return {
-      title: 'Khóa ' + c.name,
-      html: () => `<div class="card soon-box"><span class="logo" style="width:72px;height:72px;border-radius:18px;background:${c.color};color:#fff;display:grid;place-items:center;font-weight:700">${c.name}</span>
-        <span class="tag t-gray">${icon.lock(13)} Sắp ra mắt</span><h2>Khóa ${c.name} đang được cập nhật</h2><p>${esc(c.full)}. ${esc(c.short)} Trong lúc chờ, bạn có thể học khóa VSTEP với cùng cách học từng trang.</p>
-        <div class="soon-list">${c.plan.map((x) => `<div><b>${esc(x[0])}</b><span class="muted">${esc(x[1])}</span></div>`).join('')}</div>
-        <div class="chips" style="margin-top:8px"><a class="btn b-r" href="#/course/vstep">Học VSTEP ngay</a><a class="btn b-o" href="#/">Về trang chủ</a></div></div>`
+      title: 'Khóa ' + A.courseName(c),
+      html: () => `<div class="card soon-box">${A.levelBadge(c, true)}
+        <span class="tag ${c.owned ? 't-grn' : 't-gray'}">${c.owned ? icon.check(13) + ' Đã mua · nội dung đang cập nhật' : 'Chưa mua'}</span><h2>${esc(A.courseName(c))}</h2><p><b>${esc(c.targetName)}</b> · ${esc(c.band)}. ${esc(c.short)}</p>
+        <div class="soon-list"><div><b>${c.sessions} buổi</b><span class="muted">~${c.mins} phút/buổi</span></div><div><b>5 phần mỗi buổi</b><span class="muted">Vocabulary, Noticing, Grammar, Practice, luyện đề</span></div><div><b>Tự học từng trang</b><span class="muted">Có đáp án giải thích và tự đánh giá</span></div></div>
+        <p class="muted" style="font-size:14px">${c.owned ? 'Bài học sẽ mở ngay khi trung tâm cập nhật xong. Trong lúc chờ, bạn học tiếp khóa đang mở nhé.' : 'Muốn đăng ký khóa này? Nhắn Bé Cam ở góc dưới để được Tutor tư vấn.'}</p>
+        <div class="chips" style="margin-top:8px"><a class="btn b-r" href="#/course/${A.MAIN_COURSE}">Học ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}</a><a class="btn b-o" href="#/courses">Tất cả khóa học</a></div></div>`
     };
   }
 

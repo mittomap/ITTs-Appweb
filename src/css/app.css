@@ -617,3 +617,37 @@ button.ses-h:hover{background:var(--soft2)}
 @media (prefers-reduced-motion:reduce){.tutor-cam{animation:none}}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}}
 .l-item[aria-current=page],.parts .l-item[aria-current=page]{box-shadow:none;border-radius:10px}
+.tutor-cam{width:66px;height:66px}
+.tutor-cam svg{width:62px;height:62px}
+.tutor-fab.in-lesson .tutor-cam{width:52px;height:52px}
+.tutor-fab.in-lesson .tutor-cam svg{width:49px;height:49px}
+/* khóa học: kỳ thi + mục tiêu đầu ra */
+.lvl{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:58px;height:58px;padding:0 8px;border-radius:14px;background:color-mix(in srgb,var(--lc) 10%,var(--card));border:2px solid var(--lc);color:var(--lc);line-height:1}
+.lvl small{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
+.lvl b{font-size:22px;font-weight:800;margin-top:3px}
+.lvl.big{min-width:76px;height:76px;border-radius:18px}
+.lvl.big b{font-size:30px}
+.course-card .logo{width:52px;height:52px;font-size:13px}
+.course-card h3{font-size:22px;line-height:1.2;margin-bottom:4px}
+.course-card .c-band{font-size:13px;color:var(--ink2);font-weight:600;margin-top:-6px}
+.course-card .c-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;padding:12px 14px;border-radius:12px;background:var(--soft2);border:1px solid var(--line)}
+.course-card .c-info small{display:block;font-size:12px;color:var(--mute)}
+.course-card .c-info b{font-size:14px}
+.course-card.owned{border-color:var(--line2)}
+.course-card.other{box-shadow:none}
+.h-sub{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-top:4px}
+.soon-box .lvl.big{margin-bottom:4px}
+.g-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.course-card .logo{flex:none}
+.course-card h3{white-space:nowrap}
+.course-card .foot>span{white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.grid.g-other{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.course-card.other{padding:18px}
+.course-card.other .lvl{min-width:50px;height:50px;border-radius:12px}
+.course-card.other .lvl b{font-size:19px}
+.course-card.other .logo{width:46px;height:46px;font-size:12px;border-radius:12px}
+.course-card.other h3{font-size:19px}
+.tutor-bubble{transition:opacity .4s,transform .4s}
+.tutor-fab.quiet .tutor-bubble{opacity:0;transform:translateY(6px);pointer-events:none}
+.tutor-fab.quiet:hover .tutor-bubble{opacity:1;transform:none;pointer-events:auto}
+.content{padding-bottom:96px}

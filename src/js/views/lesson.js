@@ -50,7 +50,7 @@
     function topbar() {
       const p = pctAll();
       return `<header class="l-top">
-        <div class="l"><a class="ib" href="#/course/vstep" aria-label="Quay lại khóa VSTEP">${icon.back()}</a><h1>Buổi ${S.no} - ${esc(S.title)}</h1></div>
+        <div class="l"><a class="ib" href="#/course/vstep-b1" aria-label="Quay lại khóa VSTEP B1">${icon.back()}</a><h1>Buổi ${S.no} - ${esc(S.title)}</h1></div>
         <div class="row" style="gap:12px"><div class="ring" style="--p:${p}"><span>${p}%</span></div><span style="font-size:15px;font-weight:500;color:var(--mute)">${answered()}/${flat.length} trang đã làm</span></div>
       </header>`;
     }
@@ -101,7 +101,7 @@
       return `<nav class="l-nav${navOpen ? ' show' : ''}" aria-label="Nội dung khóa học">
         <button class="l-toggle" data-act="navtoggle" aria-expanded="${navOpen}"><span><span class="k">Buổi ${S.no} › ${esc(curName)}</span><b>Nội dung khóa học</b></span><span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
         <div class="l-panel">
-          <div class="h"><div class="row" style="flex-wrap:nowrap"><b>Khóa VSTEP</b><button class="switch" role="switch" data-act="unlockall" aria-checked="${!!store.get().unlockAll}" title="Mở khóa toàn bộ các buổi và phần"><span class="sw-l">Mở khóa toàn bộ</span><span class="sw" aria-hidden="true"><i></i></span></button></div><small>${A.VSTEP_SESSIONS.length + A.VSTEP_UPCOMING.length} buổi · ${A.VSTEP_SESSIONS.length} buổi đang mở</small>
+          <div class="h"><div class="row" style="flex-wrap:nowrap"><b>Khóa VSTEP B1</b><button class="switch" role="switch" data-act="unlockall" aria-checked="${!!store.get().unlockAll}" title="Mở khóa toàn bộ các buổi và phần"><span class="sw-l">Mở khóa toàn bộ</span><span class="sw" aria-hidden="true"><i></i></span></button></div><small>${A.VSTEP_SESSIONS.length + A.VSTEP_UPCOMING.length} buổi · ${A.VSTEP_SESSIONS.length} buổi đang mở</small>
             <div class="legend" style="margin-top:10px"><span><i style="background:var(--red)"></i>Đang làm</span><span><i style="background:var(--grn)"></i>Đúng</span><span><i style="background:#F4A6AC"></i>Sai</span><span><i style="background:var(--soft);border:1px solid var(--line2)"></i>Chưa làm</span></div></div>
           ${sesHtml}${up}
           <p class="l-rule">${icon.lock(13)} ${store.get().unlockAll ? 'Đang mở khóa toàn bộ. Tắt nút gạt để học theo thứ tự (cần đạt 90%).' : 'Phần và buổi sau mở khi phần/buổi trước đúng từ 90%.'}</p>

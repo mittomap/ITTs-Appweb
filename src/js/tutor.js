@@ -40,4 +40,7 @@
   const sync = () => el.classList.toggle('in-lesson', /^#\/(learn|exam)\//.test(location.hash));
   window.addEventListener('hashchange', sync);
   sync(); draw();
+  /* bong bóng tự thu lại sau vài giây để không che nội dung; rê chuột vào Bé Cam để hiện lại */
+  let tq = setTimeout(() => el.classList.add('quiet'), 9000);
+  window.addEventListener('hashchange', () => { el.classList.remove('quiet'); clearTimeout(tq); tq = setTimeout(() => el.classList.add('quiet'), 6000); });
 })(window.App);

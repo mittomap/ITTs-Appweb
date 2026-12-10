@@ -3,14 +3,15 @@
   const { icon, store } = A;
   const NAV = [
     ['#/', 'Trang chủ', 'home', /^#\/?$/],
-    ['#/course/vstep', 'Khóa học', 'book', /^#\/(course|learn)/],
+    ['#/courses', 'Khóa học', 'book', /^#\/(course|learn)/],
     ['#/practice', 'Luyện đề', 'test', /^#\/(practice|exam)/],
     ['#/progress', 'Tiến độ', 'chart', /^#\/progress/],
     ['#/profile', 'Hồ sơ', 'user', /^#\/profile/]
   ];
   const routes = [
     [/^#\/?$/, () => A.views.home()],
-    [/^#\/course\/(\w+)$/, (m) => A.views.course(m[1])],
+    [/^#\/courses$/, () => A.views.courses()],
+    [/^#\/course\/([\w-]+)$/, (m) => A.views.course(m[1])],
     [/^#\/learn\/(\w+)$/, (m) => A.views.lesson(m[1])],
     [/^#\/practice$/, () => A.views.practice()],
     [/^#\/exam\/([\w-]+)$/, (m) => A.views.exam(m[1])],
@@ -22,10 +23,10 @@
 
   function shell(v, hash) {
     const navLinks = (cls) => NAV.map((n) => `<a class="${cls}" href="${n[0]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${n[1]}</span></a>`).join('');
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1796888784" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1796888784" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1796888975" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1796888975" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px">${navLinks('nav-a')}</nav>
-        <div class="side-course"><small>Khóa đang học</small><b>VSTEP B1–C1</b><a class="btn btn-sm b-r" href="#/course/vstep">Vào học</a></div></aside>
+        <div class="side-course"><small>Khóa đang học</small><b>VSTEP B1</b><a class="btn btn-sm b-r" href="#/course/vstep-b1">Vào học</a></div></aside>
       <div class="page"><header class="topbar">${brand}<h1>${v.title}</h1>
         <div class="stats"><span class="chip-stat" style="color:var(--org)" title="Chuỗi ngày học">${icon.flame()}<span class="vh">Chuỗi ngày học</span>${store.streak()}</span><span class="chip-stat" style="color:#B26A00" title="Tổng XP">${icon.bolt()}<span class="vh">Tổng XP</span>${store.get().xp}</span><a class="chip-stat hide-sm" href="#/profile" style="text-decoration:none;color:var(--ink)">${icon.user(18)}<span class="vh">Hồ sơ</span></a></div></header>
         <main class="content" id="view">${v.html()}</main></div>
