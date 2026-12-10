@@ -90,6 +90,8 @@
   A.views.write = () => {
     let lv = 'short', how = 'copy', cur = null, reveal = 0, hints = 0, shown = false, t0 = 0, secs = 0, timer = null, done = null;
     const best = () => (store.get().copyBest = store.get().copyBest || {});
+    const hist = () => (store.get().copyHist = store.get().copyHist || {});
+    const wpmOf = (text, sec) => Math.round(A.words(text) / Math.max(sec, 1) * 60);
     let lastTyped = 0;
     function stop() { clearInterval(timer); timer = null; }
     function paint(typed) {
@@ -104,18 +106,46 @@
       }
       return { html, ok, n: Math.min(U.length, T.length), total: T.length };
     }
+    function cheer() {
+      const L = hist()[how + ':' + cur.id] || []; if (!L.length) return '';
+      const me = L[L.length - 1], prevs = L.slice(0, -1);
+      const fast = Math.min(...L.map((x) => x.secs)), slow = Math.max(...L.map((x) => x.secs)), bestAcc = Math.max(...L.map((x) => x.acc));
+      let line;
+      if (!prevs.length) line = `${icon.flame(16)} Lần đầu chép bài này. Làm lại để phá kỷ lục ${mmss(me.secs)} của chính mình nhé!`;
+      else {
+        const last = prevs[prevs.length - 1], d = last.secs - me.secs, pf = Math.min(...prevs.map((x) => x.secs));
+        if (me.secs < pf) line = `${icon.flame(16)} <b>Kỷ lục mới!</b> Nhanh hơn kỷ lục cũ ${pf - me.secs} giây.`;
+        else if (d > 0) line = `${icon.bolt(16)} Nhanh hơn lần trước <b>${d} giây</b>. Tiến bộ rõ luôn!`;
+        else if (d === 0) line = `${icon.bolt(16)} Bằng đúng lần trước. Giữ phong độ tốt lắm!`;
+        else line = `${icon.bulb(16)} Chậm hơn lần trước ${-d} giây, nhưng ${me.acc >= last.acc ? 'chính xác không kém' : 'không sao'}. Chậm mà chắc vẫn hơn!`;
+        if (me.acc > Math.max(...prevs.map((x) => x.acc))) line += ` Độ chính xác cao nhất từ trước đến giờ (${me.acc}%)!`;
+      }
+      return `<div class="cp-cheer"><p>${line}</p><div class="cp-recs">
+        <div><small>Nhanh nhất</small><b>${mmss(fast)}</b><span>${wpmOf(cur.text, fast)} từ/phút</span></div>
+        <div><small>Chậm nhất</small><b>${mmss(slow)}</b><span>${wpmOf(cur.text, slow)} từ/phút</span></div>
+        <div><small>Chính xác nhất</small><b>${bestAcc}%</b><span>&nbsp;</span></div>
+        <div><small>Số lần chép</small><b>${L.length}</b><span>lần</span></div></div></div>`;
+    }
+    function statsHtml() {
+      const H = hist(), all = Object.entries(H).filter(([k]) => k.startsWith(how + ':'));
+      if (!all.length) return '';
+      const items = A.copyTexts(); let topW = 0, topT = '', tries = 0, accSum = 0;
+      all.forEach(([k, L]) => { const it = items.find((x) => how + ':' + x.id === k); if (!it) return; L.forEach((x) => { tries++; accSum += x.acc; const w = wpmOf(it.text, x.secs); if (w > topW) { topW = w; topT = it.title; } }); });
+      return `<section class="cp-stats"><div><small>Tốc độ cao nhất</small><b>${topW} từ/phút</b><span>${esc(topT)}</span></div><div><small>Bài đã chép</small><b>${all.length}</b><span>${tries} lượt</span></div><div><small>Chính xác trung bình</small><b>${Math.round(accSum / Math.max(tries, 1))}%</b><span>${how === 'dict' ? 'Nghe chép' : 'Chép theo mẫu'}</span></div></section>`;
+    }
     function result() {
       const acc = Math.round(done.ok / done.total * 100), words = A.words(cur.text), wpm = Math.round(words / Math.max(secs, 1) * 60);
       const great = acc >= 95 && hints === 0, good = acc >= 80;
       const msg = great ? (secs < words * 2 ? 'Vừa nhanh vừa chuẩn, quá đỉnh luôn!' : 'Chép chuẩn từng chữ, giỏi lắm!') : acc >= 95 ? 'Chuẩn rồi! Lần sau thử không dùng gợi ý nhé.' : good ? 'Khá lắm rồi! Soát lại mấy chỗ tô vàng là chuẩn.' : 'Không sao đâu, chậm mà chắc. Thử lại lần nữa nhé, mình tin bạn làm được!';
       return `<div class="cp-res ${great ? 'ok' : good ? 'mid' : 'no'}">${cam(good ? 'happy' : 'sad', 72)}
         <div><strong>${msg}</strong><div class="chips" style="justify-content:flex-start;margin-top:8px"><span>Độ chính xác ${acc}%</span><span>Thời gian ${mmss(secs)}</span><span>${wpm} từ/phút</span>${hints ? `<span>Dùng ${hints} gợi ý</span>` : ''}</div></div>
+        ${cheer()}
         <div class="cp-acts"><button class="btn b-o" data-again>Làm lại</button><button class="btn b-r" data-nextt>Bài tiếp ${icon.next(16)}</button></div></div>`;
     }
     function itemsHtml() {
       return `<div class="grid g-other">${A.copyTexts().filter((x) => x.lv === lv).map((x) => {
-        const b = best()[how + ':' + x.id];
-        return `<button class="card cp-item" data-pick="${x.id}"><span class="row"><b>${esc(x.title)}</b>${b ? `<span class="tag t-grn">${icon.check(12)} ${b.acc}% · ${mmss(b.secs)}</span>` : `<span class="tag t-gray">${A.words(x.text)} từ</span>`}</span><small class="muted">${esc(x.sub)}</small><p>${esc(x.text.slice(0, 110))}${x.text.length > 110 ? '…' : ''}</p></button>`;
+        const b = best()[how + ':' + x.id], n = (hist()[how + ':' + x.id] || []).length;
+        return `<button class="card cp-item" data-pick="${x.id}"><span class="row"><b>${esc(x.title)}</b>${b ? `<span class="tag t-grn">${icon.check(12)} ${b.acc}% · ${mmss(b.secs)}${n > 1 ? ` · ${n} lần` : ''}</span>` : `<span class="tag t-gray">${A.words(x.text)} từ</span>`}</span><small class="muted">${esc(x.sub)}</small><p>${esc(x.text.slice(0, 110))}${x.text.length > 110 ? '…' : ''}</p></button>`;
       }).join('')}</div>`;
     }
     return {
@@ -124,6 +154,7 @@
       html() {
         if (!cur) return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Tập viết theo mẫu</div><h2 style="font-size:24px">Chép lại câu mẫu thật chuẩn</h2><p class="muted" style="font-size:14px">Gõ đúng tới đâu, chữ tô <b style="color:var(--grnI)">xanh</b> tới đó. Chép sai sẽ tô <b style="color:#9A6700">vàng</b>. Đồng hồ chạy khi bạn bắt đầu gõ.</p></div></section>
           <div class="row" style="gap:12px;align-items:center"><div class="seg">${[['copy', 'Chép theo mẫu'], ['dict', 'Nghe chép chính tả']].map((m) => `<button data-how="${m[0]}" aria-pressed="${how === m[0]}">${m[1]}</button>`).join('')}</div><span class="muted" style="font-size:13px">${how === 'dict' ? 'Đoạn mẫu bị ẩn. Bấm Nghe, gõ lại những gì bạn nghe được.' : 'Nhìn đoạn mẫu và chép lại.'}</span></div>
+          ${statsHtml()}
           <div class="filters">${LV.map((l) => `<button data-lv="${l[0]}" aria-pressed="${lv === l[0]}">${l[1]}</button>`).join('')}</div>${itemsHtml()}`;
         const p = paint('');
         return `<section class="card pad cp">
@@ -172,6 +203,7 @@
           stop(); secs = Math.max(1, Math.round((Date.now() - t0) / 1000)); done = p;
           const acc = Math.round(p.ok / p.total * 100), B = best(), key = how + ':' + cur.id, prev = B[key];
           if (!prev || acc > prev.acc || (acc === prev.acc && secs < prev.secs)) B[key] = { acc, secs };
+          const H = hist(); H[key] = H[key] || []; H[key].push({ acc, secs, hints, at: Date.now() }); if (H[key].length > 30) H[key].shift();
           store.addXP(acc >= 95 ? 10 : acc >= 80 ? 5 : 2); store.save();
           e.target.readOnly = true;
           document.getElementById('cp-time').textContent = mmss(secs);

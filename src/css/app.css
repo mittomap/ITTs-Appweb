@@ -784,3 +784,16 @@ button.ses-h:hover{background:var(--soft2)}
 .pr-k{font-size:13px;font-weight:600;color:var(--ink2)}
 .price .pr-l{gap:2px}
 .now-pill{background:var(--redT);color:var(--redI)}
+.cp-res{align-items:flex-start}
+.cp-cheer{flex-basis:100%;display:flex;flex-direction:column;gap:10px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.cp-cheer p{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:15px;margin:0}
+.cp-cheer svg{color:var(--org);flex:none}
+.cp-recs,.cp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.cp-recs>div,.cp-stats>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:1px}
+.cp-recs small,.cp-stats small{font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.cp-recs b,.cp-stats b{font-size:18px;font-variant-numeric:tabular-nums}
+.cp-recs span,.cp-stats span{font-size:12px;color:var(--mute)}
+.cp-res .cp-acts{flex-basis:100%;justify-content:flex-end}
+.price b,.price.big b{color:var(--ink)}
+.pr-old em{color:var(--grnI)}
+.cp-acts .b-r{background:var(--redT);color:var(--redI);box-shadow:none;border:1px solid color-mix(in srgb,var(--red) 25%,transparent)}.cp-acts .b-r:hover{background:var(--red);color:#fff}
