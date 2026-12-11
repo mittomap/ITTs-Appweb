@@ -1646,8 +1646,9 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .c-cover.has-img{background:color-mix(in srgb,var(--cx) 18%,var(--soft))}
 .c-cover img{width:100%;height:100%;object-fit:cover;display:block}
 .c-cover svg{display:block;width:100%;height:100%}
-.c-cover .cv-dot{fill:var(--cx);opacity:.13}
-.c-cover .cv-o1{fill:#fff;opacity:.4}
+.c-cover:not(.has-img){background-image:radial-gradient(circle at 100% 0,rgba(255,255,255,.4) 0 120px,transparent 121px),radial-gradient(color-mix(in srgb,var(--cx) 13%,transparent) 1.2px,transparent 1.6px),linear-gradient(125deg,color-mix(in srgb,var(--cx) 8%,var(--card)),color-mix(in srgb,var(--cx) 22%,var(--card)));background-size:auto,12px 12px,auto}
+.c-cover .cv-bg{position:absolute;left:0;top:0;width:auto;height:100%;aspect-ratio:270/180;max-width:60%}
+.c-cover .cv-climb{position:absolute;right:0;bottom:0;width:auto;height:100%;aspect-ratio:350/200;max-width:62%}
 .c-cover .cv-trail{fill:none;stroke:var(--cx);stroke-width:2.5;stroke-dasharray:2 9;stroke-linecap:round;opacity:.35}
 .c-cover .cv-ic{fill:#fff;opacity:.78}
 .c-cover .cv-ip{fill:none;stroke:var(--cx);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;opacity:.75}
@@ -1657,7 +1658,7 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .c-cover .cv-pole{stroke:color-mix(in srgb,var(--cl) 80%,#000);stroke-width:3;stroke-linecap:round}
 .c-cover .cv-fl{fill:#fff;stroke:var(--cx);stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
 @media (max-width:600px){.c-cover{height:100px}}
-[data-theme=dark] .c-cover .cv-o1{opacity:.06}[data-theme=dark] .c-cover .cv-ic{fill:var(--card);opacity:.9}[data-theme=dark] .c-cover .cv-st{fill:#fff;opacity:.08}[data-theme=dark] .c-cover .cv-st.on{opacity:.22}[data-theme=dark] .c-cover .cv-st.top{fill:var(--cl);opacity:.9}[data-theme=dark] .c-cover .cv-ip{stroke:color-mix(in srgb,var(--cx) 55%,#fff)}
+[data-theme=dark] .c-cover:not(.has-img){background-image:radial-gradient(circle at 100% 0,rgba(255,255,255,.05) 0 120px,transparent 121px),radial-gradient(color-mix(in srgb,var(--cx) 18%,transparent) 1.2px,transparent 1.6px),linear-gradient(125deg,color-mix(in srgb,var(--cx) 8%,var(--card)),color-mix(in srgb,var(--cx) 22%,var(--card)))}[data-theme=dark] .c-cover .cv-ic{fill:var(--card);opacity:.9}[data-theme=dark] .c-cover .cv-st{fill:#fff;opacity:.08}[data-theme=dark] .c-cover .cv-st.on{opacity:.22}[data-theme=dark] .c-cover .cv-st.top{fill:var(--cl);opacity:.9}[data-theme=dark] .c-cover .cv-ip{stroke:color-mix(in srgb,var(--cx) 55%,#fff)}
 
 /* Luyện nhanh 5 phút: dải bé đồng hành (màu theo bé), chấm tiến độ, combo/XP, màn tổng kết */
 .dr-wrap{gap:12px}
