@@ -159,11 +159,13 @@
         return `<button class="opt ${k}" data-pick="${i}" ${c ? 'disabled' : ''}><span class="key">${'ABCD'[i]}</span><span>${esc(t)}</span></button>`;
       }).join('')}</div>`;
     }
-    function audioBox(text, label) {
+    /* dlg: lời thoại nhiều lượt đã có thẻ trình bày theo người nói, nên nút chỉ ẩn/hiện thẻ đó, không in thêm khối chữ trơn trùng nội dung */
+    function audioBox(text, label, dlg) {
+      const shown = dlg ? !G.hideDlg : G.showScript;
       return `<div class="audio"><button class="play${G.playing ? ' on' : ''}" data-act="play" aria-label="${G.playing ? 'Dừng' : 'Nghe'}">${G.playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}
         <div class="meta"><b>${esc(label)}</b>${A.tts.ok ? 'Bấm để nghe. Có thể nghe lại nhiều lần khi luyện, đi thi chỉ được nghe một lần.' : 'Trình duyệt chưa hỗ trợ đọc to, hãy bấm Xem lời thoại.'}</div>
-        <button class="btn btn-sm b-o" data-act="script">${G.showScript ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button></div>
-        ${G.showScript ? `<div class="transcript">${esc(text)}</div>` : ''}`;
+        <button class="btn btn-sm b-o" data-act="script">${shown ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button></div>
+        ${dlg ? (shown ? dlg : '') : G.showScript ? `<div class="transcript">${esc(text)}</div>` : ''}`;
     }
     function body(q) {
       const c = G.checked;
@@ -179,8 +181,7 @@
       }
       if (q.kind === 'dialogue') {
         const all = q.lines.map((l) => l[0] + ': ' + l[1]).join(' ');
-        return `<div class="q-body has-side"><div class="stack">${audioBox(all, 'Lời thoại ' + q.lines.length + ' lượt')}
-          <div class="dlg">${q.lines.map((l) => `<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('')}</div></div>
+        return `<div class="q-body has-side"><div class="stack">${audioBox(all, 'Lời thoại ' + q.lines.length + ' lượt', `<div class="dlg">${q.lines.map((l) => `<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('')}</div>`)}</div>
           <div class="stack"><div class="check-h">${esc(q.p)}</div>${opts(q)}</div></div>`;
       }
       if (q.kind === 'cards') {
@@ -458,12 +459,12 @@
         else if (d.act === 'refill') { Object.assign(ps, { hearts: 5, streak: 0 }); G = fresh(); store.save(); }
         else if (d.act === 'nextpart') { if (!unlocked(L.part + 1)) return lockedMsg(L.part + 1); goPart(L.part + 1); }
         else if (d.act === 'toggleans') { const k = L.part + ':' + PS(L.part).qi; ansKey = ansKey === k ? null : k; }
-        else if (d.act === 'script') G.showScript = !G.showScript;
+        else if (d.act === 'script') { if (q.kind === 'dialogue') G.hideDlg = !G.hideDlg; else G.showScript = !G.showScript; }
         else if (d.act === 'play') {
           const text = q.kind === 'dialogue' ? q.lines.map((l) => l[1]).join(' ') : q.audio;
           if (G.playing) { A.tts.stop(); G.playing = false; }
           else if (A.tts.play(text, () => { G.playing = false; draw(); })) G.playing = true;
-          else { G.showScript = true; A.toast('Trình duyệt chưa hỗ trợ đọc to, đã mở lời thoại.'); }
+          else { G.showScript = true; G.hideDlg = false; A.toast('Trình duyệt chưa hỗ trợ đọc to, đã mở lời thoại.'); }
         }
         else if (d.act === 'rec') toggleRec();
         else if (d.act === 'askteacher') { const note = `Phần ${L.part + 1} (${part().name}), hoạt động ${ps.qi + 1}: `; if (!L.notes.includes(note)) L.notes.push(note); store.save(); A.toast('Đã ghi vào sổ hỏi giáo viên ở trang Tự đánh giá'); if (A.mentorUpsell) setTimeout(() => A.mentorUpsell(L.notes.length), 600); return; }
