@@ -475,6 +475,8 @@
         if (t.id === 'ans') { G.typed = t.value; updateCheck(); }
         if (t.id === 'essay') {
           G.text = t.value; const n = A.words(G.text), q = page(), wc = document.getElementById('wc');
+          /* Tự lưu nháp bài viết: rời trang hay tải lại vẫn còn */
+          L.writing = L.writing || {}; L.writing[L.part + ':' + PS(L.part).qi] = G.text; clearTimeout(A._wDraftT); A._wDraftT = setTimeout(() => store.save(), 400);
           if (wc) { wc.textContent = n + ' / ' + q.min + ' từ'; wc.classList.toggle('ok', n >= q.min); }
           updateCheck();
         }

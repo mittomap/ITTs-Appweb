@@ -1954,3 +1954,5 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .ws-link i,.l-wrong i,.sn-wrong i{font-style:normal;font-size:11.5px;font-weight:700;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;display:inline-grid;place-items:center}
 .sn-wrong{color:var(--redI)}
 @media (max-width:640px){.ws-nudge{flex-wrap:wrap}.ws-nudge .btn{width:100%}.l-wrong i{display:inline-grid}}
+.er-restore{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 14px;border-radius:10px;background:var(--grnT);color:var(--grnI);font-size:13px;font-weight:600}.er-restore span{display:flex;gap:6px;align-items:center}
+.clk-acts{justify-content:flex-start;gap:10px;flex-wrap:wrap}

@@ -1,6 +1,6 @@
 /* Sơ đồ URL của app học viên: một nơi duy nhất để tạo link (A.url.*), đọc link (A.parseRoute) và chuyển link cũ sang link mới (A.legacyHash).
    Quy ước: hash route (#/...) để chạy được cả trên GitHub Pages lẫn trong khung artifact; tiếng Việt không dấu, chữ thường, nối bằng gạch ngang; có thứ bậc
-   (khoa-hoc › buoi › phan, luyen-tap › ky-nang › de, module › ten-module › bai, ho-so › dang-ky-thi › ho-so).
+   (khoa-hoc › buoi › phan, luyen-tap › ky-nang › de, module › ten-module › bai, dang-ky-thi › ho-so).
    Thêm màn hình mới: thêm hàm tạo link vào A.url, thêm dòng vào ROUTES ở app.js, nếu thay link cũ thì thêm vào LEGACY bên dưới. */
 (function (A) {
   const SK = { reading: 'doc', listening: 'nghe', writing: 'viet', speaking: 'noi' };
@@ -45,10 +45,10 @@
     progress: () => '#/tien-do',
     profile: () => '#/ho-so',
     buddy: () => '#/ho-so/ban-dong-hanh',
-    examRegs: () => '#/ho-so/dang-ky-thi',
-    examRegNew: () => '#/ho-so/dang-ky-thi/moi',
-    examReg: (id) => '#/ho-so/dang-ky-thi/' + id,
-    examRegEdit: (id) => '#/ho-so/dang-ky-thi/' + id + '/sua'
+    examRegs: () => '#/dang-ky-thi',
+    examRegNew: () => '#/dang-ky-thi/moi',
+    examReg: (id) => '#/dang-ky-thi/' + id,
+    examRegEdit: (id) => '#/dang-ky-thi/' + id + '/sua'
   };
 
   /* Đọc các đoạn có mã nội dung trong link mới */
@@ -83,6 +83,8 @@
     [/^#\/progress$/, () => U.progress()],
     [/^#\/profile$/, () => U.profile()],
     [/^#\/profile\/buddy$/, () => U.buddy()],
+    [/^#\/ho-so\/dang-ky-thi$/, () => U.examRegs()],
+    [/^#\/ho-so\/dang-ky-thi\/(.+)$/, (m) => '#/dang-ky-thi/' + m[1]],
     [/^#\/exam-reg$/, () => U.examRegs()],
     [/^#\/exam-reg\/new$/, () => U.examRegNew()],
     [/^#\/exam-reg\/edit\/([\w-]+)$/, (m) => U.examRegEdit(m[1])],

@@ -16,14 +16,22 @@
   const ASK = (s = 15) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M10 9.6a2.1 2.1 0 1 1 2.6 2c-.4.1-.6.5-.6.9v.6"/><path d="M12 15.9h.01"/></svg>`;
   A.askBtn = (attrs, cls) => `<button type="button" class="rp-btn ask-btn${cls ? ' ' + cls : ''}" ${attrs} aria-label="Hỏi giáo viên câu này" title="Ghi câu này vào sổ hỏi giáo viên">${ASK()}<span>Hỏi giáo viên</span></button>`;
 
+  /* Nháp phản ánh theo vị trí: lỡ đóng hộp thoại hay tải lại trang, mở lại đúng chỗ đó vẫn còn chữ đã gõ */
+  const DK = 'itts-report-draft';
+  const drafts = () => { try { return JSON.parse(localStorage.getItem(DK) || '{}') || {}; } catch (e) { return {}; } };
+  const setDraft = (k, v) => { const d = drafts(); if (v && (v.text || v.q || v.reason)) d[k] = v; else delete d[k]; try { localStorage.setItem(DK, JSON.stringify(d)); } catch (e) { /* đầy */ } };
+  let curKey = '';
   function open(o) {
-    const reasons = A.REPORT_REASONS.map((r, i) => `<label class="rp-r"><input type="radio" name="rp-r" value="${i}" ${i === 0 ? 'checked' : ''}><span>${A.esc(r)}</span></label>`).join('');
+    curKey = o.where + '|' + (o.link || location.hash);
+    const dr = drafts()[curKey] || {};
+    last = { reason: dr.reason || 0, q: dr.q || '', text: dr.text || '' };
+    const reasons = A.REPORT_REASONS.map((r, i) => `<label class="rp-r"><input type="radio" name="rp-r" value="${i}" ${i === (last.reason || 0) ? 'checked' : ''}><span>${A.esc(r)}</span></label>`).join('');
     A.dialog({
       cls: 'dlg-sm dlg-rp', title: 'Phản ánh lỗi nội dung',
       html: `<p class="muted rp-where">${FLAG(14)} ${A.esc(o.where)}</p>
         <fieldset class="rp-rs"><legend>Bạn muốn phản hồi nội dung gì?</legend>${reasons}</fieldset>
-        ${o.ask ? '<label class="rp-f"><span>Câu số (nếu có)</span><input id="rp-q" inputmode="numeric" maxlength="6" autocomplete="off"></label>' : ''}
-        <label class="rp-f"><span>Mô tả thêm (không bắt buộc)</span><textarea id="rp-t" rows="3" maxlength="600" placeholder="Ví dụ: đáp án đúng phải là C vì…"></textarea></label>
+        ${o.ask ? `<label class="rp-f"><span>Câu số (nếu có)</span><input id="rp-q" inputmode="numeric" maxlength="6" autocomplete="off" value="${A.esc(last.q || '')}"></label>` : ''}
+        <label class="rp-f"><span>Mô tả thêm (không bắt buộc)</span><textarea id="rp-t" rows="3" maxlength="600" placeholder="Ví dụ: đáp án đúng phải là C vì…">${A.esc(last.text || '')}</textarea></label>
         <p class="rp-note">Phản ánh gửi tới đội nội dung kèm vị trí bài, không kèm thông tin cá nhân.</p>`,
       ok: 'Gửi phản ánh', cancel: 'Hủy'
     }).then((ok) => {
@@ -32,7 +40,7 @@
       const v = last;
       const list = A.reports();
       list.push({ id: 'r' + Date.now().toString(36), at: Date.now(), where: o.where, key: o.key || null, path: o.path || null, link: o.link || location.hash, reason: A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], q: v.q || '', text: v.text || '', status: 'new' });
-      save(list);
+      save(list); setDraft(curKey, null);
       A.toast('Cảm ơn bạn! Đội nội dung sẽ kiểm tra và sửa sớm.');
     });
   }
@@ -40,12 +48,11 @@
   let last = {};
   document.addEventListener('input', (e) => { if (!e.target.closest || !e.target.closest('.dlg-rp')) return; grab(); }, true);
   document.addEventListener('change', (e) => { if (!e.target.closest || !e.target.closest('.dlg-rp')) return; grab(); }, true);
-  function grab() { const r = document.querySelector('.dlg-rp input[name=rp-r]:checked'), q = document.getElementById('rp-q'), t = document.getElementById('rp-t'); last = { reason: r ? +r.value : 0, q: q ? q.value.trim() : '', text: t ? t.value.trim() : '' }; }
+  function grab() { const r = document.querySelector('.dlg-rp input[name=rp-r]:checked'), q = document.getElementById('rp-q'), t = document.getElementById('rp-t'); last = { reason: r ? +r.value : 0, q: q ? q.value.trim() : '', text: t ? t.value.trim() : '' }; setDraft(curKey, last); }
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('[data-report]'); if (!b) return;
     e.preventDefault(); e.stopPropagation();
     let o = {}; try { o = JSON.parse(b.dataset.report); } catch (x) { return; }
-    last = { reason: 0, q: '', text: '' };
     open(o);
   }, true);
 })(window.App);
