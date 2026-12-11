@@ -20,6 +20,7 @@ Nội dung buổi học do trung tâm tự soạn (Claude soạn theo yêu cầu
 | APTIS A2 (GĐ1 Foundation) | `src/js/data/sessions-aptis-a2.js` | 24/24 | 11, 21 ôn tập; 12 kiểm tra giữa giai đoạn; 22 Mini Test 1 (Core, Đọc, Nghe); 23 Mini Test 2 (Nói, Viết); 24 tổng kết, xét chuyển GĐ2 |
 | APTIS B1 (GĐ2 B1 Target) | `src/js/data/sessions-aptis-b1.js` | 24/24 | buổi 1 theo Handout B1 Booster Buổi 1; Mock giữa khóa và cuối khóa theo lộ trình; buổi 24 xét thi B1 |
 | APTIS B1 Fast Track | `src/js/data/sessions-aptis-b1ft.js` | 16/16 | rút gọn, mỗi buổi gộp 2 kỹ năng; 8 và 16 là bài kiểm tra/đánh giá sẵn sàng |
+| APTIS B2 (GĐ3 B2) | `src/js/data/sessions-aptis-b2.js` | 24/24 | 11 Mock giữa khóa đủ 5 phần (rút gọn); 12 chữa Mock, chọn 2 kỹ năng ưu tiên; 23 Mock cuối khóa; 24 chữa Mock, xét đăng ký thi B2 |
 
 Lộ trình từng buổi của 4 khóa APTIS (trước đây chưa có) nằm ở `src/js/data/syllabus-aptis.js`, nạp sau `roadmap.js`; tên buổi, mục tiêu theo Syllabus Aptis nội bộ.
 
@@ -125,3 +126,19 @@ Chung cho mọi khóa:
 - Buổi 13: câu về đèo Hải Vân buổi sáng là chi tiết tự soạn.
 - Buổi 14: cách chia thời gian Writing là gợi ý.
 - Buổi 15: Listening Part 3 đáp án "Man", kiểm lại lời thoại.
+
+### APTIS B2
+- Toàn khóa bám ngữ pháp và chủ đề từng bài English File Intermediate theo Syllabus GĐ3, nhưng mọi câu chữ là tự soạn. Phim, nhân vật trong bài đọc là hư cấu.
+- Thang 0–5, mô tả B1/B2, ngưỡng Core 40/50 và ngưỡng chọn kỹ năng ưu tiên (buổi 1, 12, 24) là quy ước của trung tâm, cần khớp với mức cắt thật.
+- Buổi 5: giá vé metro Hà Nội 8.000–15.000 đ và xe buýt 7.000 đ cần cập nhật.
+- Buổi 6: câu "go to hospital" dựa vào quy tắc Anh-Anh; Reading P2 câu đầu có phương án gây nhiễu khá gần.
+- Buổi 7: "You ____ go to bed earlier" chỉ nhận "should" (lời khuyên nhẹ).
+- Buổi 10, 12: có thêm be/get used to + V-ing để đối chiếu với used to, bỏ nếu lớp chưa học.
+- Buổi 11: Reading P4 rút gọn còn ~340 từ, 5 đoạn; Reading P1 còn 3 chỗ trống; câu "I'll get it" có thể có học viên chọn "'m going to".
+- Buổi 13: Reading P4 dài 749 từ; chi tiết về nguồn gốc tên "Foley" viết chung chung.
+- Buổi 15: "When she leaves home" có người bào chữa "If".
+- Buổi 16, 22: câu sắp xếp có dấu phẩy nằm trong mảnh ghép, kiểm lại khi dạy.
+- Buổi 18: Listening P3 câu 1 đáp án "Both".
+- Buổi 20, 21, 23: chi tiết văn hóa (homestay không Wi-Fi ở Sa Pa/Hà Giang, Nguyễn Du, Trịnh Công Sơn) để làm ngữ cảnh.
+- Buổi 23: Listening P2 bốn người nói đọc cùng một giọng máy; câu "It ____ rain any minute" đáp án "is going to".
+- Buổi 24: câu "điểm Core có thể quyết định khi kỹ năng sát ngưỡng" chưa chắc là quy định chính thức, xác nhận hoặc bỏ.

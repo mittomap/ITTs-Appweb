@@ -46,7 +46,7 @@ Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tươn
 | 20 | Ôn tập ngắt quãng | Lịch ôn từ vựng và câu sai theo SRS | `notes.js`, `vtopics.js`, `mistakes.js` |
 | 21 | Kiểm thử và chất lượng mã | Thêm test đơn vị cho logic chấm, quy đổi điểm, lộ trình; test API; chuyển dần sang module ES / TypeScript nếu đội muốn | `scripts/` |
 | 22b | Đoạn nghe theo thời gian audio | Khi có file audio thật: lưu mốc thời gian từng câu trong lời thoại, tô câu đang phát và câu chứa đáp án khi xem lại (giống đoạn liên quan của bài Đọc) | `src/js/rl.js`, `views/mock.js`, `views/practice.js` |
-| 22 | Tiếp cận và hiệu năng | Kiểm tra trợ năng (bàn phím, đọc màn hình), tách gói tải theo trang (bản đóng gói hiện ~3,2 MB JS, ~800 KB khi nén gzip, phần lớn là nội dung buổi học VSTEP; thêm APTIS sẽ lên khoảng 5 MB: nên tách `data/sessions-*.js` ra khỏi gói chính, tải theo khóa khi mở, hoặc đưa nội dung lên API), tối ưu ảnh | `scripts/build.sh`, `src/js/data/sessions-*.js` |
+| 22 | Tiếp cận và hiệu năng | Kiểm tra trợ năng (bàn phím, đọc màn hình), tách gói tải theo trang (bản đóng gói hiện ~5,1 MB JS, ~1,2 MB khi nén gzip, phần lớn là nội dung buổi học 8 khóa VSTEP và APTIS: nên tách `data/sessions-*.js` ra khỏi gói chính, tải theo khóa khi mở, hoặc đưa nội dung lên API), tối ưu ảnh | `scripts/build.sh`, `src/js/data/sessions-*.js` |
 
 ## P3: Mở rộng
 
