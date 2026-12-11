@@ -21,19 +21,19 @@
   /* Một việc trong lộ trình, theo khóa: s:buổi, p:đề luyện, pr:làm lại đề, m1/m2:nửa đầu/nửa sau đề thi thử, q:luyện nhanh, d:luyện dạng, r:ôn nhẹ */
   function task(key) {
     const [k, id] = key.split(':');
-    if (k === 's') { const s = A.findSession(id); return s && { key, kind: 'learn', ic: 'book', title: `Học Buổi ${s.no}: ${s.title}`, mins: s.mins || 45, href: '#/learn/' + id, done: () => A.sessionStats(s).done }; }
+    if (k === 's') { const s = A.findSession(id); return s && { key, kind: 'learn', ic: 'book', title: `Học Buổi ${s.no}: ${s.title}`, mins: s.mins || 45, href: A.url.lesson(id), done: () => A.sessionStats(s).done }; }
     if (k === 'p' || k === 'pr') {
       const T = A.PRACTICE.find((x) => x.id === id); if (!T) return null; const m = A.skillMeta[T.skill];
-      return { key, kind: T.skill, ic: m.icon, title: `${k === 'pr' ? 'Làm lại đề' : 'Luyện đề'} ${m.name}: ${T.title}`, mins: T.mins + 5, href: '#/exam/' + id, note: T.skill === 'speaking' ? 'Ghi âm và tự chấm' : 'Có bộ đếm, xem nhận xét thời gian sau khi nộp', done: () => tested(id, k === 'pr' ? P().day : null) };
+      return { key, kind: T.skill, ic: m.icon, title: `${k === 'pr' ? 'Làm lại đề' : 'Luyện đề'} ${m.name}: ${T.title}`, mins: T.mins + 5, href: A.url.exam(id), note: T.skill === 'speaking' ? 'Ghi âm và tự chấm' : 'Có bộ đếm, xem nhận xét thời gian sau khi nộp', done: () => tested(id, k === 'pr' ? P().day : null) };
     }
     if (k === 'm1' || k === 'm2') {
       const T = A.MOCKS.find((x) => x.id === id); if (!T) return null;
-      return { key, kind: 'mock', ic: 'timer', title: `Thi thử ${T.title}: ${k === 'm1' ? 'Nghe + Đọc' : 'Viết + Nói'}`, mins: k === 'm1' ? 100 : 75, href: '#/mock/' + id, note: k === 'm1' ? 'Làm liền 2 phần, bài được giữ nếu thoát giữa chừng' : 'Làm tiếp phần Viết và Nói của đề này',
+      return { key, kind: 'mock', ic: 'timer', title: `Thi thử ${T.title}: ${k === 'm1' ? 'Nghe + Đọc' : 'Viết + Nói'}`, mins: k === 'm1' ? 100 : 75, href: A.url.mock(id), note: k === 'm1' ? 'Làm liền 2 phần, bài được giữ nếu thoát giữa chừng' : 'Làm tiếp phần Viết và Nói của đề này',
         done: () => { const D = mockState(id); return k === 'm1' ? !!(D && D.sec >= 2) || tested(id) : tested(id); } };
     }
-    if (k === 'q') return { key, kind: 'quick', ic: 'bolt', title: 'Luyện nhanh 5 phút', mins: 5, href: '#/drill/daily', note: 'Giữ chuỗi ngày học', done: () => !!(store.get().daily || {})[A.today()] };
-    if (k === 'd') { const t = A.QTYPES[id]; return t && { key, kind: 'drill', ic: 'test', title: `Luyện riêng dạng ${t.name} (${t.skill === 'reading' ? 'Đọc' : 'Nghe'})`, mins: 15, href: '#/drill/' + id, manual: true }; }
-    if (k === 'r') return { key, kind: 'rest', ic: 'book', title: 'Ôn nhẹ trước ngày thi: xem lại Sổ tay, câu mẫu Viết, mẹo từng dạng câu', mins: 30, href: '#/progress', note: 'Không làm đề mới, ngủ sớm', manual: true };
+    if (k === 'q') return { key, kind: 'quick', ic: 'bolt', title: 'Luyện nhanh 5 phút', mins: 5, href: '#/luyen-tap/luyen-nhanh', note: 'Giữ chuỗi ngày học', done: () => !!(store.get().daily || {})[A.today()] };
+    if (k === 'd') { const t = A.QTYPES[id]; return t && { key, kind: 'drill', ic: 'test', title: `Luyện riêng dạng ${t.name} (${t.skill === 'reading' ? 'Đọc' : 'Nghe'})`, mins: 15, href: A.url.drill(id), manual: true }; }
+    if (k === 'r') return { key, kind: 'rest', ic: 'book', title: 'Ôn nhẹ trước ngày thi: xem lại Sổ tay, câu mẫu Viết, mẹo từng dạng câu', mins: 30, href: '#/tien-do', note: 'Không làm đề mới, ngủ sớm', manual: true };
     return null;
   }
   const isDone = (t) => t.manual ? !!P().tick[t.key] : t.done();
@@ -105,11 +105,11 @@
   /* Thẻ ở Trang chủ */
   A.planCard = () => {
     const days = A.examDays();
-    if (days == null || days < 0) return `<section class="card pad pl-cta">${cam('hi', 64)}<div><div class="eyebrow">Lộ trình đến ngày thi</div><h3>${days == null ? 'Đặt ngày thi để có lộ trình học riêng' : 'Ngày thi đã qua, cập nhật ngày thi mới nhé'}</h3><p class="muted">App chia sẵn việc từng ngày đến hôm thi: buổi học, đề luyện theo kỹ năng còn yếu, thi thử. Bỏ lỡ hôm nào thì tự dồn sang hôm sau.</p></div><a class="btn b-r" href="#/plan">${days == null ? 'Lập lộ trình' : 'Cập nhật'} ${icon.next(16)}</a></section>`;
+    if (days == null || days < 0) return `<section class="card pad pl-cta">${cam('hi', 64)}<div><div class="eyebrow">Lộ trình đến ngày thi</div><h3>${days == null ? 'Đặt ngày thi để có lộ trình học riêng' : 'Ngày thi đã qua, cập nhật ngày thi mới nhé'}</h3><p class="muted">App chia sẵn việc từng ngày đến hôm thi: buổi học, đề luyện theo kỹ năng còn yếu, thi thử. Bỏ lỡ hôm nào thì tự dồn sang hôm sau.</p></div><a class="btn b-r" href="#/lo-trinh">${days == null ? 'Lập lộ trình' : 'Cập nhật'} ${icon.next(16)}</a></section>`;
     if (days === 0) return `<section class="card pad pl-cta">${cam('happy', 64)}<div><div class="eyebrow">Hôm nay thi</div><h3>Chúc bạn thi thật tốt!</h3><p class="muted">Ăn sáng đầy đủ, mang giấy tờ tùy thân, đến sớm 30 phút. Bạn đã chuẩn bị rồi, tự tin lên.</p></div></section>`;
     const T = todayTasks(), n = T.filter(isDone).length, all = n === T.length;
-    return `<section class="card pad pl-home"><a class="pl-count" href="#/plan" aria-label="Còn ${days} ngày đến ngày thi, xem lộ trình"><b>${days}</b><small>ngày đến <br>ngày thi</small></a>
-      <div class="pl-today"><div class="row"><div><div class="eyebrow">Việc hôm nay · ${n}/${T.length} xong</div><h3>${all ? 'Xong hết việc hôm nay rồi!' : 'Lộ trình hôm nay'}</h3></div><a class="btn b-link" href="#/plan">Xem cả lộ trình ›</a></div>
+    return `<section class="card pad pl-home"><a class="pl-count" href="#/lo-trinh" aria-label="Còn ${days} ngày đến ngày thi, xem lộ trình"><b>${days}</b><small>ngày đến <br>ngày thi</small></a>
+      <div class="pl-today"><div class="row"><div><div class="eyebrow">Việc hôm nay · ${n}/${T.length} xong</div><h3>${all ? 'Xong hết việc hôm nay rồi!' : 'Lộ trình hôm nay'}</h3></div><a class="btn b-link" href="#/lo-trinh">Xem cả lộ trình ›</a></div>
       <ul class="pl-list">${T.map((t) => taskRow(t, true)).join('')}</ul>${P().miss ? `<p class="pl-miss">${icon.bulb(14)} Hôm trước còn ${P().miss} việc chưa xong, đã dồn sang các ngày tới.</p>` : ''}</div></section>`;
   };
 

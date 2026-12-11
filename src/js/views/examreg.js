@@ -67,7 +67,7 @@
       .sort((a, b) => A.regExamDate(a).localeCompare(A.regExamDate(b)))[0];
     if (!near) return '';
     const c = center(near.center) || {}, n = days(A.regExamDate(near));
-    return `<a class="card pad er-remind" href="#/exam-reg/r/${esc(near.id)}"><span class="er-rd">${n === 0 ? 'Hôm nay' : n + ' ngày'}</span><div><div class="eyebrow">Nhắc ngày thi ${esc(near.exam)}</div><b>${n === 0 ? 'Hôm nay bạn thi' : 'Còn ' + n + ' ngày đến ngày thi'}, ${esc(dmy(A.regExamDate(near)))}</b><p class="muted">${esc(c.name || '')}${near.sbd ? ' · SBD ' + esc(near.sbd) : ''}${near.room ? ' · ' + esc(near.room) : ''}. Mang CCCD bản gốc, đến sớm 30 phút.</p></div><span class="er-go">${A.icon.next(18)}</span></a>`;
+    return `<a class="card pad er-remind" href="#/ho-so/dang-ky-thi/${esc(near.id)}"><span class="er-rd">${n === 0 ? 'Hôm nay' : n + ' ngày'}</span><div><div class="eyebrow">Nhắc ngày thi ${esc(near.exam)}</div><b>${n === 0 ? 'Hôm nay bạn thi' : 'Còn ' + n + ' ngày đến ngày thi'}, ${esc(dmy(A.regExamDate(near)))}</b><p class="muted">${esc(c.name || '')}${near.sbd ? ' · SBD ' + esc(near.sbd) : ''}${near.room ? ' · ' + esc(near.room) : ''}. Mang CCCD bản gốc, đến sớm 30 phút.</p></div><span class="er-go">${A.icon.next(18)}</span></a>`;
   };
 
   /* ---------- Trang danh sách hồ sơ ---------- */
@@ -78,7 +78,7 @@
   };
   const regCard = (r) => {
     const c = center(r.center) || {}, d = A.regExamDate(r), s = session(r.session);
-    return `<a class="card pad er-card" href="#/exam-reg/r/${esc(r.id)}"><div class="row"><div><div class="eyebrow">${esc(r.exam)} · ${esc(r.test || '')}</div><h3>${esc(c.name || r.centerName || '')}</h3>
+    return `<a class="card pad er-card" href="#/ho-so/dang-ky-thi/${esc(r.id)}"><div class="row"><div><div class="eyebrow">${esc(r.exam)} · ${esc(r.test || '')}</div><h3>${esc(c.name || r.centerName || '')}</h3>
       <p class="muted">${d ? (s ? esc(sessDate(s)) : esc(dmy(d))) : 'Chờ đợt thi tiếp theo'} · ${esc((r.info || {}).fullName || '')}</p></div>${tag(r.status)}</div>${progressBar(r)}
       ${r.msg ? `<p class="er-msg"><b>Trung tâm nhắn:</b> ${esc(r.msg)}</p>` : ''}</a>`;
   };
@@ -88,12 +88,12 @@
     <p class="muted">Lịch trong app lấy từ thông báo của đơn vị, có ghi nguồn và ngày cập nhật. Lịch có thể đổi, trung tâm sẽ xác nhận lại khi đăng ký hộ.</p></div></details>`;
 
   A.views.examReg = () => ({
-    title: 'Đăng ký thi', crumb: ['#/profile', 'Hồ sơ'],
+    title: 'Đăng ký thi', crumb: ['#/ho-so', 'Hồ sơ'],
     html() {
       const L = all().slice().reverse(), act = L.filter((r) => !['cert', 'cancelled'].includes(r.status)), old = L.filter((r) => ['cert', 'cancelled'].includes(r.status));
       return `<section class="card pad v-head er-hero">${A.cam('happy', 80)}<div><div class="eyebrow">Trung tâm đăng ký hộ</div><h2 style="font-size:24px">Đăng ký thi VSTEP, APTIS</h2>
         <p class="muted" style="font-size:14px">Chọn kỳ thi, đơn vị và ngày thi, điền hồ sơ một lần. The Tutors nộp hồ sơ hộ bạn và cập nhật từng bước: nhận hồ sơ, đăng ký, nhắc ngày thi, điểm thi, nhận bằng.</p>
-        <div class="acts" style="margin-top:12px"><a class="btn b-r" href="#/exam-reg/new">Đăng ký kỳ thi mới</a></div></div></section>
+        <div class="acts" style="margin-top:12px"><a class="btn b-r" href="#/ho-so/dang-ky-thi/moi">Đăng ký kỳ thi mới</a></div></div></section>
         ${A.examRegReminder()}
         <section class="stack"><div class="sec-h"><h2>Hồ sơ của bạn</h2></div>${act.length ? act.map(regCard).join('') : `<div class="card empty">${A.cam('think', 72)}<p class="muted">Chưa có hồ sơ nào. Bấm “Đăng ký kỳ thi mới” để bắt đầu.</p></div>`}</section>
         ${old.length ? `<section class="stack"><div class="sec-h"><h2>Đã xong hoặc đã hủy</h2></div>${old.map(regCard).join('')}</section>` : ''}
@@ -104,9 +104,9 @@
 
   /* ---------- Trang chi tiết hồ sơ ---------- */
   A.views.examRegDetail = (id) => ({
-    title: 'Hồ sơ đăng ký thi', crumb: ['#/exam-reg', 'Đăng ký thi'],
+    title: 'Hồ sơ đăng ký thi', crumb: ['#/ho-so/dang-ky-thi', 'Đăng ký thi'],
     html() {
-      const r = find(id); if (!r) return `<div class="card empty">${A.cam('sad', 80)}<h2>Không tìm thấy hồ sơ</h2><a class="btn b-r" href="#/exam-reg">Về danh sách</a></div>`;
+      const r = find(id); if (!r) return `<div class="card empty">${A.cam('sad', 80)}<h2>Không tìm thấy hồ sơ</h2><a class="btn b-r" href="#/ho-so/dang-ky-thi">Về danh sách</a></div>`;
       const c = center(r.center) || {}, s = session(r.session), d = A.regExamDate(r), i = r.info || {}, n = d ? days(d) : null;
       const canEdit = ['received', 'fix'].includes(r.status), canCancel = ['received', 'fix', 'registering'].includes(r.status);
       const hist = (r.hist || []).slice().reverse();
@@ -117,7 +117,7 @@
         ${progressBar(r)}<p class="muted" style="font-size:14px">${esc(ST[r.status].desc)}</p>
         ${r.msg ? `<p class="er-msg"><b>Trung tâm nhắn:</b> ${esc(r.msg)}</p>` : ''}
         <div class="er-kv">${row('Số báo danh', esc(r.sbd || ''))}${row('Phòng thi', esc(r.room || ''))}${row('Địa điểm', esc(r.venue || c.addr || ''))}${row('Lệ phí', esc(money(c.fee)) + (r.paid ? ' · <span class="tag t-grn">Đã đóng</span>' : ''))}${r.score ? row('Điểm thi', esc(r.score)) : ''}${r.level ? row('Kết quả', esc(r.level)) : ''}</div>
-        <div class="row" style="justify-content:flex-start;gap:8px">${canEdit ? `<a class="btn b-o" href="#/exam-reg/edit/${esc(r.id)}">Sửa hồ sơ</a>` : ''}${d && p.examDate !== d && !['cancelled'].includes(r.status) ? `<button class="btn b-o" data-er="setdate">Dùng ngày này cho lộ trình</button>` : d && p.examDate === d ? '<span class="tag t-grn">Lộ trình đang đếm ngược tới ngày thi này</span>' : ''}${canCancel ? '<button class="btn b-o" data-er="cancel">Hủy đăng ký</button>' : ''}${['cancelled', 'cert'].includes(r.status) ? '<button class="btn b-o" data-er="del">Xóa khỏi máy này</button>' : ''}</div></section>
+        <div class="row" style="justify-content:flex-start;gap:8px">${canEdit ? `<a class="btn b-o" href="#/ho-so/dang-ky-thi/${esc(r.id)}/sua">Sửa hồ sơ</a>` : ''}${d && p.examDate !== d && !['cancelled'].includes(r.status) ? `<button class="btn b-o" data-er="setdate">Dùng ngày này cho lộ trình</button>` : d && p.examDate === d ? '<span class="tag t-grn">Lộ trình đang đếm ngược tới ngày thi này</span>' : ''}${canCancel ? '<button class="btn b-o" data-er="cancel">Hủy đăng ký</button>' : ''}${['cancelled', 'cert'].includes(r.status) ? '<button class="btn b-o" data-er="del">Xóa khỏi máy này</button>' : ''}</div></section>
       <section class="card pad stack"><h2 style="font-size:18px">Thông tin đã khai</h2><div class="er-kv">
         ${row('Họ và tên', esc(i.fullName))}${r.exam === 'APTIS' ? row('Tên trên chứng chỉ', esc(latin(i.fullName))) : ''}${row('Ngày sinh', esc(dmy(i.dob)))}${row('Giới tính', esc(i.gender))}${row('Nơi sinh', esc(i.birthPlace))}${row('Quốc tịch', esc(i.nationality))}
         ${row(esc(i.idType || 'CCCD'), esc(mask(i.idNo)))}${row('Ngày cấp', esc(dmy(i.idIssue)))}${row('Nơi cấp', esc(i.idPlace))}${row('Ngày hết hạn', esc(dmy(i.idExpiry)))}
@@ -130,8 +130,8 @@
       const r = find(id); if (!r || !b.dataset.er) return;
       const a = b.dataset.er;
       if (a === 'setdate') { A.store.get().profile.examDate = A.regExamDate(r); A.store.save(); A.toast('Đã đặt ngày thi cho lộ trình và đếm ngược'); return true; }
-      if (a === 'cancel') { A.dialog({ title: 'Hủy đăng ký kỳ thi này?', html: '<p class="muted">Trung tâm sẽ dừng nộp hồ sơ. Nếu đã nộp lệ phí cho đơn vị tổ chức, việc hoàn phí theo quy định của đơn vị đó.</p>', ok: 'Hủy đăng ký', cancel: 'Giữ lại', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; r.status = 'cancelled'; r.hist.push({ s: 'cancelled', at: Date.now(), note: 'Học viên hủy' }); put(r); location.hash = '#/exam-reg/r/' + r.id; A.rerenderView && A.rerenderView(); }); return; }
-      if (a === 'del') { A.dialog({ title: 'Xóa hồ sơ khỏi máy này?', html: '<p class="muted">Thông tin và ảnh giấy tờ sẽ bị xóa khỏi trình duyệt. Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; saveAll(all().filter((x) => x.id !== id)); location.hash = '#/exam-reg'; }); }
+      if (a === 'cancel') { A.dialog({ title: 'Hủy đăng ký kỳ thi này?', html: '<p class="muted">Trung tâm sẽ dừng nộp hồ sơ. Nếu đã nộp lệ phí cho đơn vị tổ chức, việc hoàn phí theo quy định của đơn vị đó.</p>', ok: 'Hủy đăng ký', cancel: 'Giữ lại', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; r.status = 'cancelled'; r.hist.push({ s: 'cancelled', at: Date.now(), note: 'Học viên hủy' }); put(r); location.hash = '#/ho-so/dang-ky-thi/' + r.id; A.rerenderView && A.rerenderView(); }); return; }
+      if (a === 'del') { A.dialog({ title: 'Xóa hồ sơ khỏi máy này?', html: '<p class="muted">Thông tin và ảnh giấy tờ sẽ bị xóa khỏi trình duyệt. Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; saveAll(all().filter((x) => x.id !== id)); location.hash = '#/ho-so/dang-ky-thi'; }); }
     }
   });
 
@@ -240,12 +240,12 @@
       if (!put(r)) return;
       if (s && F.useDate) { A.store.get().profile.examDate = s.date; A.store.save(); }
       A.toast(old ? 'Đã cập nhật hồ sơ' : 'Đã gửi hồ sơ. Trung tâm sẽ liên hệ xác nhận và thu lệ phí.');
-      A._skipGuard = true; location.hash = '#/exam-reg/r/' + r.id;
+      A._skipGuard = true; location.hash = '#/ho-so/dang-ky-thi/' + r.id;
     };
     const BODY = [stepExam, stepCenter, stepInfo, stepDocs, stepReview];
     const TIPS = ['Chọn kỳ thi bạn muốn đăng ký.', 'Chọn đơn vị tổ chức và ngày thi còn hạn nộp hồ sơ. Lịch có thể đổi, trung tâm sẽ xác nhận lại.', 'Điền đúng như trên giấy tờ tùy thân. Thông tin này in trên chứng chỉ.', F.exam === 'VSTEP' ? 'Đơn vị tổ chức VSTEP yêu cầu ảnh chân dung và ảnh 2 mặt CCCD.' : 'Aptis không bắt buộc ảnh, nhưng có ảnh CCCD giúp trung tâm đối chiếu nhanh hơn.', 'Kiểm tra lại rồi gửi hồ sơ cho trung tâm.'];
     return {
-      title: old ? 'Sửa hồ sơ đăng ký thi' : 'Đăng ký kỳ thi mới', crumb: ['#/exam-reg', 'Đăng ký thi'],
+      title: old ? 'Sửa hồ sơ đăng ký thi' : 'Đăng ký kỳ thi mới', crumb: ['#/ho-so/dang-ky-thi', 'Đăng ký thi'],
       guard: () => (step > 0 || F.exam) && !old ? 'Hồ sơ đang điền chưa được gửi sẽ mất.' : null,
       html() {
         return `<section class="card pad stack er-wiz"><ol class="er-wsteps">${STEPS.map((t, i) => `<li class="${i < step ? 'done' : i === step ? 'cur' : ''}"><i>${i < step ? A.icon.check(12) : i + 1}</i><span>${t}</span></li>`).join('')}</ol>
@@ -280,6 +280,6 @@
 (function (A) {
   A.examRegCard = () => {
     const L = A.examRegs.all().filter((r) => !['cert', 'cancelled'].includes(r.status)), st = {}; A.REG_STATUS.forEach((s) => { st[s.id] = s.name; });
-    return `<section class="card pad row er-pcard"><div><h2 style="font-size:18px">Đăng ký thi VSTEP, APTIS</h2><p class="muted" style="font-size:14px">${L.length ? `${L.length} hồ sơ đang theo dõi · mới nhất: ${A.esc(st[L[L.length - 1].status])}` : 'Chọn lịch thi thật của các đơn vị, điền hồ sơ một lần, The Tutors đăng ký hộ và báo từng bước.'}</p></div><a class="btn b-r" href="#/exam-reg">${L.length ? 'Xem hồ sơ' : 'Đăng ký thi'}</a></section>`;
+    return `<section class="card pad row er-pcard"><div><h2 style="font-size:18px">Đăng ký thi VSTEP, APTIS</h2><p class="muted" style="font-size:14px">${L.length ? `${L.length} hồ sơ đang theo dõi · mới nhất: ${A.esc(st[L[L.length - 1].status])}` : 'Chọn lịch thi thật của các đơn vị, điền hồ sơ một lần, The Tutors đăng ký hộ và báo từng bước.'}</p></div><a class="btn b-r" href="#/ho-so/dang-ky-thi">${L.length ? 'Xem hồ sơ' : 'Đăng ký thi'}</a></section>`;
   };
 })(window.App);

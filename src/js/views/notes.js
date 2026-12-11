@@ -12,7 +12,7 @@
     if (!W.length) return '<p class="muted">Buổi này chưa có thẻ từ vựng.</p>';
     return `<p class="nt-sum">${W.length} từ · đã thuộc <b>${n}</b></p><ul class="nt-words">${W.map((w) => `<li class="${K[w[0]] ? 'on' : ''}"><div class="nt-w"><b>${esc(w[0])}</b><span>${esc(w[1])}</span>${w[2] ? `<small>${hl(w[2], w[0])}</small>` : ''}</div>
       <div class="nt-act"><button class="nt-ib" data-ntsay="${esc(w[0])}" aria-label="Nghe ${esc(w[0])}">${speaker}</button><button class="nt-k" data-ntk="${esc(w[0])}" aria-pressed="${!!K[w[0]]}">${K[w[0]] ? icon.check(14) + ' Đã thuộc' : 'Đã thuộc?'}</button></div></li>`).join('')}</ul>
-      <a class="btn b-o btn-sm" href="#/vocab/mine">${icon.cards(16)} Mở toàn bộ Sổ tay của tôi</a>`;
+      <a class="btn b-o btn-sm" href="#/module/tu-vung/so-tay">${icon.cards(16)} Mở toàn bộ Sổ tay của tôi</a>`;
   }
   function grammarHTML(S) {
     const G = grammar(S);

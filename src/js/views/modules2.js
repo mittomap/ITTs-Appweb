@@ -3,8 +3,8 @@
 (function (A) {
   const { esc, icon, cam, store } = A;
   Object.assign(A.MODULES, {
-    shadow: { id: 'shadow', name: 'Shadowing', href: '#/shadow', price: A.MODULE_PRICE, trial: 2, desc: 'Nghe câu mẫu, ghi âm giọng mình nói theo rồi nghe lại để so. Luyện phát âm, ngữ điệu và độ trôi chảy cho phần Nói.', color: '#BE185D', tint: '#FDECF4' },
-    phrase: { id: 'phrase', name: 'Câu mẫu Writing', unit: 'nhóm', href: '#/phrases', price: A.MODULE_PRICE, trial: 2, desc: 'Kho cụm câu mở bài, chuyển ý, kết luận cho thư và bài luận VSTEP, APTIS. Kèm bài tập ghép câu để nhớ lâu.', color: '#4338CA', tint: '#EEF0FF' }
+    shadow: { id: 'shadow', name: 'Shadowing', href: '#/module/shadowing', price: A.MODULE_PRICE, trial: 2, desc: 'Nghe câu mẫu, ghi âm giọng mình nói theo rồi nghe lại để so. Luyện phát âm, ngữ điệu và độ trôi chảy cho phần Nói.', color: '#BE185D', tint: '#FDECF4' },
+    phrase: { id: 'phrase', name: 'Câu mẫu Writing', unit: 'nhóm', href: '#/module/cau-mau', price: A.MODULE_PRICE, trial: 2, desc: 'Kho cụm câu mở bài, chuyển ý, kết luận cho thư và bài luận VSTEP, APTIS. Kèm bài tập ghép câu để nhớ lâu.', color: '#4338CA', tint: '#EEF0FF' }
   });
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const trialBox = (id, n, unit) => A.modBanner(id, `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES[id].trial} ${unit} đầu</b> miễn phí. Mở khóa cả ${n} ${unit} với giá ${A.money(A.MODULES[id].price)}.</span><button class="btn btn-sm b-o combo-btn" data-buymod="${id}">${icon.cart(16)} Mua module</button></div>`);
@@ -31,7 +31,7 @@
       return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Module · Shadowing</div><h2 style="font-size:24px">Nghe, nói theo, nghe lại</h2><p class="muted" style="font-size:14px">Mỗi bài 5 câu nói mẫu cho phần Nói VSTEP. Nghe mẫu, bấm ghi âm và nói theo đúng nhịp, rồi nghe lại để so với mẫu. Giọng của bạn chỉ lưu tạm trong trình duyệt, không gửi đi đâu.</p></div></section>
         ${trialBox('shadow', A.SHADOW.length, 'bài')}
         ${A.diffChips(A.SHADOW, (x) => x.lv, sDiff)}
-        <div class="grid g-other">${A.SHADOW.map((x, i) => { if (!A.diffOk(sDiff, x.lv)) return ''; const lk = A.modLocked('shadow', i), b = SB()[x.id]; return `<button class="card sh-set${lk ? ' locked' : ''}" ${lk ? 'data-buymod="shadow"' : `data-go="#/shadow/${x.id}"`}><span class="row"><span class="tag t-gray">${A.diff(x.lv).name}</span>${lk ? A.lockTag() : b != null ? `<span class="tag t-grn">${icon.check(12)} ${b}/5 giống mẫu</span>` : '<span class="tag t-gray">5 câu</span>'}</span><b>Bài ${i + 1} · ${esc(x.name)}</b><small class="muted">“${esc(x.s[0])}”</small></button>`; }).join('')}</div>`;
+        <div class="grid g-other">${A.SHADOW.map((x, i) => { if (!A.diffOk(sDiff, x.lv)) return ''; const lk = A.modLocked('shadow', i), b = SB()[x.id]; return `<button class="card sh-set${lk ? ' locked' : ''}" ${lk ? 'data-buymod="shadow"' : `data-go="#/module/shadowing/${x.id}"`}><span class="row"><span class="tag t-gray">${A.diff(x.lv).name}</span>${lk ? A.lockTag() : b != null ? `<span class="tag t-grn">${icon.check(12)} ${b}/5 giống mẫu</span>` : '<span class="tag t-gray">5 câu</span>'}</span><b>Bài ${i + 1} · ${esc(x.name)}</b><small class="muted">“${esc(x.s[0])}”</small></button>`; }).join('')}</div>`;
     }
     function play() {
       if (qi >= S.s.length) {
@@ -67,7 +67,7 @@
       } catch (e) { A.toast('Chưa có quyền dùng micro. Hãy cho phép micro trong trình duyệt.'); }
     }
     return {
-      title: 'Shadowing', crumb: ['#/more', 'Module khác'],
+      title: 'Shadowing', crumb: ['#/module', 'Module khác'],
       html: () => '<div id="shd-root" class="stack"></div>',
       mount() { root = document.getElementById('shd-root'); draw(); },
       unmount() { stopAll(); if (myURL) URL.revokeObjectURL(myURL); },
@@ -75,7 +75,7 @@
         const d = b.dataset;
         if (d.go) { location.hash = d.go; return; }
         if (d.diff) { sDiff = d.diff; draw(); return; }
-        if (d.act === 'back') { stopAll(); location.hash = '#/shadow'; return; }
+        if (d.act === 'back') { stopAll(); location.hash = '#/module/shadowing'; return; }
         if (d.act === 'hide') { hide = !hide; draw(); return; }
         if (d.act === 'slow') { slow = !slow; draw(); return; }
         if (d.act === 'listen') { stopAll(); phase = 'model'; draw(); if (!say(S.s[qi], () => { phase = 'idle'; draw(); })) { phase = 'idle'; draw(); } return; }
@@ -89,7 +89,7 @@
           draw(); return;
         }
         if (d.act === 'again') { qi = 0; rate = []; draw(); return; }
-        if (d.act === 'nextset') { if (A.modLocked('shadow', si + 1)) return A.showModule('shadow'); location.hash = '#/shadow/' + A.SHADOW[si + 1].id; }
+        if (d.act === 'nextset') { if (A.modLocked('shadow', si + 1)) return A.showModule('shadow'); location.hash = '#/module/shadowing/' + A.SHADOW[si + 1].id; }
       }
     };
   };
@@ -166,7 +166,7 @@
     function list() {
       return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Module · Câu mẫu Writing</div><h2 style="font-size:24px">Cụm câu “ăn điểm” cho thư và bài luận</h2><p class="muted" style="font-size:14px">${A.PHRASES.length} nhóm, mỗi nhóm 6 câu mẫu có nghĩa tiếng Việt và cách dùng. Học xong thì làm bài ghép câu để nhớ lâu.</p></div></section>
         ${trialBox('phrase', A.PHRASES.length, 'nhóm')}
-        <div class="grid g-other">${A.PHRASES.map((x, i) => { const lk = A.modLocked('phrase', i), b = PB()[x.id]; return `<button class="card ph-set${lk ? ' locked' : ''}" ${lk ? 'data-buymod="phrase"' : `data-go="#/phrases/${x.id}"`}><span class="row"><span class="tag t-gray">${esc(x.use)}</span>${lk ? A.lockTag() : b != null ? `<span class="tag t-grn">${icon.check(12)} Ghép đúng ${b}/4</span>` : '<span class="tag t-gray">6 câu</span>'}</span><b>Nhóm ${i + 1} · ${esc(x.name)}</b><small class="muted">${esc(x.p[0][0])}</small></button>`; }).join('')}</div>`;
+        <div class="grid g-other">${A.PHRASES.map((x, i) => { const lk = A.modLocked('phrase', i), b = PB()[x.id]; return `<button class="card ph-set${lk ? ' locked' : ''}" ${lk ? 'data-buymod="phrase"' : `data-go="#/module/cau-mau/${x.id}"`}><span class="row"><span class="tag t-gray">${esc(x.use)}</span>${lk ? A.lockTag() : b != null ? `<span class="tag t-grn">${icon.check(12)} Ghép đúng ${b}/4</span>` : '<span class="tag t-gray">6 câu</span>'}</span><b>Nhóm ${i + 1} · ${esc(x.name)}</b><small class="muted">${esc(x.p[0][0])}</small></button>`; }).join('')}</div>`;
     }
     function learn() {
       return `<section class="card pad stack"><div class="row"><button class="btn btn-sm b-o" data-act="back">${icon.back()} Danh sách</button><span class="muted">Nhóm ${gi + 1} · ${esc(G.name)} · ${esc(G.use)}</span></div>
@@ -190,7 +190,7 @@
     }
     const draw = () => { if (root) root.innerHTML = !G ? list() : mode === 'ex' ? exercise() : learn(); };
     return {
-      title: G ? 'Câu mẫu · ' + G.name : 'Câu mẫu Writing', crumb: G ? ['#/phrases', 'Câu mẫu Writing'] : ['#/more', 'Module khác'],
+      title: G ? 'Câu mẫu · ' + G.name : 'Câu mẫu Writing', crumb: G ? ['#/module/cau-mau', 'Câu mẫu Writing'] : ['#/module', 'Module khác'],
       html: () => '<div id="ph-root" class="stack"></div>',
       mount() { root = document.getElementById('ph-root'); draw(); },
       unmount() { A.tts.stop(); },
@@ -198,10 +198,10 @@
         const d = b.dataset;
         if (d.go) { location.hash = d.go; return; }
         if (d.say) { A.tts.play(d.say); return; }
-        if (d.act === 'back') { location.hash = '#/phrases'; return; }
+        if (d.act === 'back') { location.hash = '#/module/cau-mau'; return; }
         if (d.act === 'learn') { mode = 'learn'; draw(); return; }
         if (d.act === 'ex') { mode = 'ex'; ex = newEx(); draw(); return; }
-        if (d.act === 'nextset') { if (A.modLocked('phrase', gi + 1)) return A.showModule('phrase'); location.hash = '#/phrases/' + A.PHRASES[gi + 1].id; return; }
+        if (d.act === 'nextset') { if (A.modLocked('phrase', gi + 1)) return A.showModule('phrase'); location.hash = '#/module/cau-mau/' + A.PHRASES[gi + 1].id; return; }
         const q = ex && ex.Q[ex.i]; if (!q) return;
         if (d.pick != null) q.built.push(+d.pick);
         else if (d.un != null) q.built.splice(+d.un, 1);

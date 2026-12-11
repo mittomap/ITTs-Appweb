@@ -100,13 +100,13 @@
   /* Khối đầu trang Luyện tập: luyện nhanh hôm nay + điểm yếu theo dạng */
   A.practiceTop = () => {
     const d = ST().daily[A.today()], W = A.weakTypes(), seen = W.filter((x) => x.n);
-    const bar = (x) => { const p = x.a == null ? 0 : Math.round(x.a * 100), M = A.QTYPES[x.t]; return `<a class="wk-row" href="#/drill/${x.t}"><span>${esc(M.name)}<small>${M.skill === 'reading' ? 'Đọc' : 'Nghe'}</small></span><span class="wk-bar"><i style="width:${p}%" class="${x.a == null ? '' : p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo'}"></i></span><b>${x.a == null ? '–' : p + '%'}</b></a>`; };
+    const bar = (x) => { const p = x.a == null ? 0 : Math.round(x.a * 100), M = A.QTYPES[x.t]; return `<a class="wk-row" href="${A.url.drill(x.t)}"><span>${esc(M.name)}<small>${M.skill === 'reading' ? 'Đọc' : 'Nghe'}</small></span><span class="wk-bar"><i style="width:${p}%" class="${x.a == null ? '' : p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo'}"></i></span><b>${x.a == null ? '–' : p + '%'}</b></a>`; };
     return `<div class="pr-top">
       <section class="card pad daily${d ? ' done' : ''}"><div class="row" style="justify-content:flex-start;gap:12px;flex-wrap:nowrap">${cam(d ? 'win' : 'hi', 56)}<div><div class="eyebrow">Luyện nhanh 5 phút</div><h3>${d ? `Hôm nay xong rồi: đúng ${d.r}/${d.n}` : '5 câu chọn theo dạng bạn còn yếu'}</h3><p class="muted">${d ? 'Chuỗi ngày học đã được giữ. Làm thêm lượt nữa nếu muốn.' : 'Làm xong là giữ chuỗi ngày học hôm nay.'}</p></div></div>
-        <a class="btn ${d ? 'b-o' : 'b-r'}" href="#/drill/daily">${d ? 'Làm thêm 5 câu' : 'Bắt đầu'} ${icon.next(16)}</a></section>
+        <a class="btn ${d ? 'b-o' : 'b-r'}" href="#/luyen-tap/luyen-nhanh">${d ? 'Làm thêm 5 câu' : 'Bắt đầu'} ${icon.next(16)}</a></section>
       <section class="card pad weak"><div class="row"><b>Điểm mạnh, yếu theo dạng câu</b><small class="muted">${seen.length ? 'Bấm một dạng để luyện riêng' : 'Làm vài bài để xem thống kê'}</small></div>
         <div class="wk">${W.slice().sort((a, b) => (A.QTYPES[a.t].skill > A.QTYPES[b.t].skill ? -1 : A.QTYPES[a.t].skill < A.QTYPES[b.t].skill ? 1 : 0)).map(bar).join('')}</div>
-        ${seen.length ? `<p class="wk-hint">${icon.bulb(14)} Nên luyện thêm: <a href="#/drill/${seen[0].t}"><b>${esc(A.QTYPES[seen[0].t].name)}</b></a></p>` : ''}</section></div>`;
+        ${seen.length ? `<p class="wk-hint">${icon.bulb(14)} Nên luyện thêm: <a href="${A.url.drill(seen[0].t)}"><b>${esc(A.QTYPES[seen[0].t].name)}</b></a></p>` : ''}</section></div>`;
   };
 
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -169,11 +169,11 @@
           <div class="dr-tiles">${tile(`${r}/${n}`, 'Câu đúng', 'g')}${tile('+' + xp, 'XP nhận', 'x')}${tile('x' + best, 'Combo cao nhất', 'c')}${tile(A.fmt(sec), 'Thời gian', 't')}</div>
           ${daily ? `<p class="dr-streak">${icon.flame(16)} Đã giữ chuỗi ngày học hôm nay. Chuỗi hiện tại: <b>${store.streak()} ngày</b>.</p>` : ''}
           <div class="tb">${Q.map((x, i) => `<span class="${res[i] ? 'ok' : 'no'}">${i + 1}. ${esc(A.QTYPES[x.t].name)} ${res[i] ? '✓' : '✗'}</span>`).join('')}</div>
-          <div class="chips"><a class="btn b-o" href="#/practice">Về Luyện tập</a><button class="btn b-r" data-act="again">${daily ? 'Thêm 5 câu' : 'Luyện tiếp dạng này'}</button></div></div></section>`;
+          <div class="chips"><a class="btn b-o" href="#/luyen-tap">Về Luyện tập</a><button class="btn b-r" data-act="again">${daily ? 'Thêm 5 câu' : 'Luyện tiếp dạng này'}</button></div></div></section>`;
     }
     return {
       title: daily ? 'Luyện nhanh 5 phút' : 'Luyện dạng ' + A.QTYPES[kind].name,
-      crumb: ['#/practice', 'Luyện tập'],
+      crumb: ['#/luyen-tap', 'Luyện tập'],
       html: () => `<div id="dr-root" class="stack dr-wrap"></div>`,
       mount() {
         root = document.getElementById('dr-root'); draw();

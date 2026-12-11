@@ -3,10 +3,10 @@
   const { esc, icon, cam, store } = A;
   A.MODULE_PRICE = 300000;
   A.MODULES = {
-    vocab: { id: 'vocab', name: 'Bộ sưu tập từ vựng', unit: 'topic', href: '#/vocab', price: A.MODULE_PRICE, trial: 3, desc: 'Từ vựng theo topic có hình, phiên âm, nghĩa Anh và Việt, từ đồng nghĩa, trái nghĩa và câu ví dụ. Lưu từ vào sổ tay để ôn.', color: '#C2410C', tint: '#FFF1E4' },
-    type: { id: 'type', name: 'Luyện gõ nhanh', href: '#/write/copy', price: A.MODULE_PRICE, trial: 3, desc: 'Nhìn câu mẫu và chép lại. Tăng tốc độ gõ, nhớ chính tả và mẫu câu VSTEP, có kỷ lục từ/phút.', color: '#1D4ED8', tint: '#E8F0FE' },
-    dict: { id: 'dict', name: 'Nghe chép chính tả', href: '#/write/dict', price: A.MODULE_PRICE, trial: 3, desc: 'Đoạn mẫu bị ẩn, nghe rồi gõ lại. Luyện tai nghe, chính tả và trí nhớ câu.', color: '#9333EA', tint: '#F3E8FF' },
-    pic: { id: 'pic', name: 'Nhìn tranh gõ từ vựng', href: '#/pic', price: A.MODULE_PRICE, trial: 2, desc: 'Nhìn hình, gõ đúng từ tiếng Anh. Học từ theo chủ đề, có gợi ý chữ cái và phát âm.', color: '#0F766E', tint: '#E0F5F2' }
+    vocab: { id: 'vocab', name: 'Bộ sưu tập từ vựng', unit: 'topic', href: '#/module/tu-vung', price: A.MODULE_PRICE, trial: 3, desc: 'Từ vựng theo topic có hình, phiên âm, nghĩa Anh và Việt, từ đồng nghĩa, trái nghĩa và câu ví dụ. Lưu từ vào sổ tay để ôn.', color: '#C2410C', tint: '#FFF1E4' },
+    type: { id: 'type', name: 'Luyện gõ nhanh', href: '#/module/luyen-go', price: A.MODULE_PRICE, trial: 3, desc: 'Nhìn câu mẫu và chép lại. Tăng tốc độ gõ, nhớ chính tả và mẫu câu VSTEP, có kỷ lục từ/phút.', color: '#1D4ED8', tint: '#E8F0FE' },
+    dict: { id: 'dict', name: 'Nghe chép chính tả', href: '#/module/nghe-chep', price: A.MODULE_PRICE, trial: 3, desc: 'Đoạn mẫu bị ẩn, nghe rồi gõ lại. Luyện tai nghe, chính tả và trí nhớ câu.', color: '#9333EA', tint: '#F3E8FF' },
+    pic: { id: 'pic', name: 'Nhìn tranh gõ từ vựng', href: '#/module/nhin-tranh', price: A.MODULE_PRICE, trial: 2, desc: 'Nhìn hình, gõ đúng từ tiếng Anh. Học từ theo chủ đề, có gợi ý chữ cái và phát âm.', color: '#0F766E', tint: '#E0F5F2' }
   };
   const owned = (id) => !!((store.get().modules || {})[id]);
   A.modOwned = owned;
@@ -82,14 +82,14 @@
       unmount() { A.tts.stop(); },
       onClick(b) {
         const d = b.dataset;
-        if (d.set) { location.hash = '#/pic/' + d.set; return; }
-        if (d.act === 'back') { location.hash = '#/pic'; return; }
+        if (d.set) { location.hash = '#/module/nhin-tranh/' + d.set; return; }
+        if (d.act === 'back') { location.hash = '#/module/nhin-tranh'; return; }
         if (d.act === 'check') return check();
         if (d.act === 'hint') { hint = Math.min(hint + 1, S.words[qi][1].length); typed = S.words[qi][1].slice(0, hint); return draw(); }
         if (d.act === 'say') { A.tts.play(S.words[qi][1], null); return; }
         if (d.act === 'next') { qi++; typed = ''; hint = 0; state = null; if (qi >= S.words.length) { const ok = res.filter(Boolean).length, B = picBest(); B[S.id] = Math.max(B[S.id] || 0, ok); store.save(); } return draw(); }
         if (d.act === 'again') { qi = 0; typed = ''; hint = 0; state = null; res = []; return draw(); }
-        if (d.act === 'nextset') { const n = A.PIC_SETS[si + 1]; if (A.modLocked('pic', si + 1)) return A.showModule('pic'); location.hash = '#/pic/' + n.id; }
+        if (d.act === 'nextset') { const n = A.PIC_SETS[si + 1]; if (A.modLocked('pic', si + 1)) return A.showModule('pic'); location.hash = '#/module/nhin-tranh/' + n.id; }
       },
       onInput(e) { if (e.target.id === 'pic-in') typed = e.target.value; },
       onKey(e) { if (e.key === 'Enter' && e.target.id === 'pic-in' && !state && typed.trim()) { e.preventDefault(); check(); } }
