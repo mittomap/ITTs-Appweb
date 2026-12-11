@@ -42,7 +42,7 @@ Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tươn
 | 16 | File audio thật | Thu âm hoặc TTS chất lượng cao, lưu file (CDN), trình phát có tốc độ, đếm số lần nghe trong thi; admin tải file lên theo từng câu. Giữ giọng trình duyệt làm dự phòng | `A.tts` trong `util.js`, các trường lời nghe trong `data/*` |
 | 17 | Chấm Viết / Nói | Lưu bài viết và file ghi âm lên máy chủ; giáo viên chấm theo tiêu chí VSTEP; có thể thêm chấm sơ bộ bằng AI | `lesson.js`, `practice.js`, `mock.js`, `modules2.js` (`MediaRecorder`) |
 | 18 | Chống gian lận XP / streak | Tính XP và streak ở máy chủ từ sự kiện học, không nhận tổng từ trình duyệt | `store.addXP`, `streak.js`, `xp.js` |
-| 19 | Đo tốc độ học | Hoàn thiện / chuyển số liệu đo tốc độ học (đợt làm song song) lên máy chủ để so sánh theo lớp, theo thời gian | Xem commit trên `main` |
+| 19 | Đo tốc độ học | Gửi mẫu đo `S.pace.s` lên máy chủ; lấy trung vị của mọi học viên làm mốc chuẩn cho từng hoạt động thay cho ước tính theo độ dài; báo cáo admin gộp theo lớp, theo thời gian; mở rộng đo cho đề có bộ đếm, thi thử, module | `pace.js`, `admin.js` (`paceReport`) |
 | 20 | Ôn tập ngắt quãng | Lịch ôn từ vựng và câu sai theo SRS | `notes.js`, `vtopics.js`, `mistakes.js` |
 | 21 | Kiểm thử và chất lượng mã | Thêm test đơn vị cho logic chấm, quy đổi điểm, lộ trình; test API; chuyển dần sang module ES / TypeScript nếu đội muốn | `scripts/` |
 | 22 | Tiếp cận và hiệu năng | Kiểm tra trợ năng (bàn phím, đọc màn hình), tách gói tải theo trang (bản đóng gói hiện ~720 KB JS), tối ưu ảnh | `scripts/build.sh` |

@@ -134,7 +134,10 @@
     const left = () => Math.max(0, 300 - Math.floor((performance.now() - t0) / 1000));
     const intro = () => A.clk.intro({ title: 'Luyện nhanh 5 phút', cancel: '#/luyen-tap', sub: `${Q.length} câu Đọc và Nghe · 5 phút`,
       rules: ['Đồng hồ chỉ chạy khi bạn bấm Bắt đầu.', 'Mỗi câu chấm ngay, có giải thích sau khi chọn.', 'Bấm Hủy để quay lại, lượt này không được tính.'] });
-    const draw = () => { if (!root) return; root.innerHTML = !started ? intro() : qi >= Q.length ? end() : one(); fx = false; };
+    let run = Date.now().toString(36);
+    /* Nhịp học: đo từ lúc câu hiện tới lúc chọn đáp án (chỉ thời gian thao tác thật) */
+    const track = () => { if (!A.pace) return; if (!started || qi >= Q.length) return A.pace.leave(); if (pick == null) { const c = Q[qi]; A.pace.start('q:' + c.k + ':' + run + qi, { kd: 'q.' + c.t, sk: c.T.skill, e: A.pace.est.drill(c.T, c.q), rd: ST().qseen[c.k] != null }); } };
+    const draw = () => { if (!root) return; root.innerHTML = !started ? intro() : qi >= Q.length ? end() : one(); fx = false; track(); };
     /* Hàng chấm tiến độ: mỗi câu một chấm, đúng xanh, sai đỏ, câu đang làm viền màu bé */
     const dots = () => `<ol class="dr-dots" aria-label="Tiến độ ${Math.min(qi + 1, Q.length)}/${Q.length}">${Q.map((x, i) => { const st = res[i] === true ? 'ok' : res[i] === false ? 'no' : i === qi ? 'cur' : ''; return `<li class="${st}${fx && i === qi ? ' pop' : ''}" title="Câu ${i + 1}: ${esc(A.QTYPES[x.t].name)}"><span>${st === 'ok' ? icon.check(14) : st === 'no' ? icon.x(14) : i + 1}</span></li>`; }).join('')}</ol>`;
     function hero() {
@@ -186,13 +189,14 @@
         if (daily) tick = setInterval(() => { if (!started) return; const el = document.getElementById('dr-t'); if (!el) return; const L = left(); el.lastElementChild.textContent = A.fmt(L); el.classList.toggle('low', L < 60); }, 1000);
       },
       guard: () => (started && qi < Q.length && (daily || qi > 0 || pick != null) ? 'Bạn đang làm dở lượt luyện này. Thoát ra thì các câu đã làm vẫn được tính, nhưng lượt này sẽ không hoàn thành.' : null),
-      unmount() { if (tick) clearInterval(tick); A.tts.stop(); },
+      unmount() { if (tick) clearInterval(tick); A.tts.stop(); if (A.pace) A.pace.pause(); },
       onClick(b) {
         const d = b.dataset, cur = Q[qi];
         if (d.act === 'begin') { started = true; t0 = performance.now(); draw(); window.scrollTo({ top: 0 }); return; }
         if (d.pk != null && pick == null) {
           pick = +d.pk; A.tts.stop(); playing = false; const ok = pick === cur.q.a; res[qi] = ok;
-          A.recordQ(cur.T, cur.i, ok, pick); store.addXP(ok ? 5 : 1); xp += ok ? 5 : 1;
+          A.recordQ(cur.T, cur.i, ok, pick); store.addXP(ok ? 5 : 1);
+          if (A.pace) A.pace.after(A.pace.answer('q:' + cur.k + ':' + run + qi, ok)); xp += ok ? 5 : 1;
           combo = ok ? combo + 1 : 0; best = Math.max(best, combo); fx = true; draw();
           if (qi + 1 >= Q.length) A.weakNudge();
           const m = root.querySelector('mark.ev'); if (m) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -206,7 +210,7 @@
           if (qi >= Q.length) tEnd = performance.now();
           draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
         }
-        if (d.act === 'again') { Q = make(); qi = 0; pick = null; res = []; t0 = performance.now(); tEnd = 0; combo = 0; best = 0; xp = 0; draw(); window.scrollTo({ top: 0 }); }
+        if (d.act === 'again') { run = Date.now().toString(36); Q = make(); qi = 0; pick = null; res = []; t0 = performance.now(); tEnd = 0; combo = 0; best = 0; xp = 0; draw(); window.scrollTo({ top: 0 }); }
       }
     };
   };

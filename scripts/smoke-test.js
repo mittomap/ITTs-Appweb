@@ -38,7 +38,7 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
     for (const page of ['admin.html', 'admin-standalone.test.html']) {
       const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); const errs = [];
       p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
-      for (const r of ['', '#/tong-quan', '#/phan-anh', '#/khoa-hoc', '#/dang-ky-thi', '#/s/dash', '#/e/COURSES']) {
+      for (const r of ['', '#/tong-quan', '#/phan-anh', '#/khoa-hoc', '#/dang-ky-thi', '#/s/dash', '#/e/COURSES', '#/toc-do-hoc']) {
         await p.goto('about:blank'); await p.goto(ORIGIN + page + r); await p.waitForTimeout(400);
         const len = (await p.locator('#admin').innerText()).length, crash = await p.locator('.ad-crash').count();
         check(!errs.length && !crash && len > 200, `admin ${page}${r}: ${len} ký tự${crash ? ', hiện bảng lỗi' : ''}${errs.length ? ': ' + errs.join(' | ') : ''}`); errs.length = 0;
