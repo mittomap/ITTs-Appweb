@@ -134,7 +134,7 @@ App học viên (hash route, tiếng Việt không dấu; tạo link bằng `A.u
 | `#/tien-do` | Tiến độ |
 | `#/ho-so`, `#/ho-so/ban-dong-hanh` | Hồ sơ, Bạn đồng hành |
 | `#/dang-ky-thi`, `/moi`, `/<mã>`, `/<mã>/sua` | Đăng ký thi |
-| `#/thanh-toan/<mã khóa>`, `#/thanh-toan`, `#/thanh-toan/don-hang/<mã đơn>` | Thanh toán (mô phỏng), biên nhận đơn |
+| `#/thanh-toan/<mã khóa>`, `#/thanh-toan`, `#/thanh-toan/don-hang/<mã đơn>`, `#/gio-hang` | Thanh toán (mô phỏng), biên nhận đơn, giỏ hàng |
 
 Trang quản trị: `#/<mục>` (`#/tong-quan`, `#/phan-anh`, `#/khoa-hoc`, `#/dang-cau-hoi`, `#/ho-so-thi`, `#/lich-thi`, `#/xuat-ban`, `#/lich-su`…), `#/soan/<khoa-hoc|luyen-tap|thi-thu>` cho trình soạn (link cũ `#/noi-dung-buoi`, `#/lo-trinh-buoi`, `#/de-luyen-tap`, `#/de-thi-thu` tự chuyển sang trình soạn), `#/<mục>/<vị trí>` để sửa sâu. Bảng đầy đủ kèm link cũ: [README gốc](../README.md#các-trang-sơ-đồ-url).
 
@@ -159,7 +159,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `vocab`, `notebook` | Từ đã thuộc, Sổ tay |
 | `modules`, `copyBest`, `copyHist`, `picBest`, `shadowBest`, `phraseBest` | Module đã mua và kết quả |
 | `account`, `mentor`, `mentorAskDay` | Thời hạn, gói đã mua (dữ liệu mẫu), Mentor |
-| `orders`, `ownedCourses`, `buyer`, `gradePacks` | Đơn mua qua trang thanh toán (lịch sử mua, biên nhận), khóa đã mua, thông tin người mua lần trước, lượt chấm bài đã mua. `sessionStorage itts-checkout`: giỏ đang thanh toán |
+| `orders`, `cart`, `ownedCourses`, `buyer`, `gradePacks` | Giỏ hàng; đơn mua qua trang thanh toán (lịch sử mua, biên nhận), khóa đã mua, thông tin người mua lần trước, lượt chấm bài đã mua. `sessionStorage itts-checkout`: giỏ đang thanh toán |
 | `buddy`, `buddyNames`, `tutorMsgs` | Bạn đồng hành |
 | `unlockAll`, `mig2` | Cờ mở khóa hết, cờ chuyển đổi dữ liệu |
 
