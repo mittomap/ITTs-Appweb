@@ -306,7 +306,7 @@
       const xp = S.parts.reduce((s, _, i) => s + PS(i).xp, 0);
       const wn = A.mistakes ? A.mistakes.count(S) : 0;
       return `<div class="exh"><span class="tag up" style="background:var(--pur);color:#fff">Cuối buổi</span><b>Tự đánh giá</b></div>
-        ${wn ? `<div class="card ws-nudge"><span class="ico">${icon.redo(20)}</span><div><b>Bạn còn ${wn} câu sai trong buổi này</b><p class="muted">Xem lại đáp án, giải thích rồi làm lại cho chắc trước khi sang buổi mới.</p></div><button class="btn b-r" data-notes="${S.id}:wrong" aria-haspopup="dialog">Ôn ngay</button></div>` : ''}
+        ${wn ? `<div class="card ws-nudge"><span class="ico">${icon.redo(20)}</span><div><b>Bạn còn ${wn} câu sai trong buổi này</b><p class="muted">Xem lại đáp án, giải thích rồi làm lại cho chắc trước khi sang buổi mới.</p></div><button class="btn b-r" data-notes="${S.id}:wrong" aria-haspopup="dialog">Sửa câu sai</button></div>` : ''}
         <div class="card pad stack">
           <div class="chips" style="justify-content:flex-start"><span>Đúng ${right}/${tot} hoạt động</span><span style="color:#9A5B00;background:#FFF4E0">+${xp} XP trong buổi</span>${S.parts.map((p, i) => `<span class="${PS(i).done ? 't-grn' : ''}" style="${PS(i).done ? 'background:var(--grnT);color:var(--grnI)' : ''}">${i + 1}. ${esc(p.name)}</span>`).join('')}</div>
           <div class="table-wrap"><table class="format self"><thead><tr><th>Tôi có thể…</th><th>Chắc chắn</th><th>Chưa chắc</th><th>Nếu chưa chắc</th></tr></thead><tbody>
