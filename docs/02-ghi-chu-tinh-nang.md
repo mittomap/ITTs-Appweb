@@ -87,8 +87,14 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Dữ liệu:** đi kèm bài làm, không có khóa riêng.
 
 ### 9. Đo tốc độ học
-- **Mô tả:** Đang được làm ở một đợt song song tại thời điểm viết tài liệu; xem lịch sử commit trên `main` để biết file và dữ liệu cụ thể khi đã gộp.
-- **Giới hạn:** số liệu chỉ tính trên một máy cho đến khi có đồng bộ tiến độ.
+- **Mô tả:** Đo ngầm thời gian học viên thật sự thao tác trên mỗi trang bài học và mỗi câu Luyện nhanh / Luyện dạng, để gợi ý phù hợp. Học viên **không** thấy đồng hồ hay số giây, chỉ nhận gợi ý bằng lời.
+  - **Cách đo:** chỉ cộng khoảng giữa hai thao tác (bấm, gõ, cuộn, rê chuột, đang phát audio / ghi âm). Rời tab, thu nhỏ: dừng. Đứng yên quá ngưỡng (2 lần thời gian dự kiến, trong 90–300 giây): lần đo bị loại. Tải lại trang hoặc quay lại cùng trang trong 30 phút: cộng tiếp. Mỗi trang ghi `t` (tới lúc trả lời) và `d` (tổng thời gian ở trang, kể cả đọc giải thích). Lần làm lại (đã thấy đáp án) không tính vào thống kê.
+  - **Mốc so sánh:** thời gian dự kiến ước theo độ dài nội dung (`A.pace.est`: số từ cần đọc, độ dài audio, số thẻ, số cặp, số từ phải viết) và trung vị nhịp của chính học viên.
+  - **Ngưỡng kết luận:** ≥ 15 lần đo hợp lệ mới tính nhịp chung; ≥ 5 lần cùng dạng mới nói về dạng đó; ≥ 3 phần học đo đủ (≥ 80% số trang) mới chỉnh lộ trình.
+  - **Dùng vào:** (1) Lộ trình: thời lượng buổi học nhân hệ số = trung vị (thời gian thật của phần / thời lượng chuẩn của phần), giới hạn 0,7–1,6, làm tròn 5 phút. (2) Bong bóng bé nhắc `rush` khi 3/6 câu gần nhất làm dưới 1/3 thời gian dự kiến mà sai (tối đa 1 lần / 15 phút). (3) `slowWrong` / `slowOk` khi một dạng chậm hơn 1,6 lần nhịp chung (và hơn 1,3 lần dự kiến), tùy còn sai nhiều (< 70% đúng) hay không; mỗi dạng tối đa 1 lần / 3 ngày; không đè lời nhắc khác vừa hiện. (4) Thẻ "Nhịp học của bạn" ở trang Tiến độ. (5) Admin › Tổng quan › Tốc độ học (`#/toc-do-hoc`): bảng theo dạng và hoạt động tốn thời gian nhất, có nút Sửa nội dung.
+- **File chính:** `src/js/pace.js` (`A.pace`); gắn vào `views/lesson.js`, `views/qbank.js` (Luyện nhanh / Luyện dạng), `views/plan.js`, `views/pages.js` (Tiến độ), `bubble.js` (câu `rush`, `slowWrong`, `slowOk`), `src/admin/admin.js` (`paceReport`). Kiểm thử: `scripts/pace-test.js`.
+- **Dữ liệu:** `S.pace.s` (tối đa 500 mẫu `{ k, kd, sk, t, e, ok, at, d?, x?, dx?, rd?, rl? }`), `S.pace.nudge` (lần nhắc gần nhất), `sessionStorage itts-pace-cur` (phần đang đo, để cộng tiếp khi tải lại).
+- **Giới hạn:** chưa đo đề Luyện tập có bộ đếm và Thi thử (đã có Nhận xét thời gian riêng), chưa đo module. Số liệu chỉ trên một máy; admin chỉ thấy số liệu của trình duyệt đang mở (admin chạy riêng không thấy). Mốc dự kiến là ước tính, cần dữ liệu nhiều học viên để hiệu chỉnh.
 
 ### 10. Lộ trình đến ngày thi
 - **Mô tả:** Từ ngày thi, mục tiêu, số phút mỗi ngày và các ngày học trong tuần, chia việc còn lại (buổi học, đề luyện theo kỹ năng yếu, thi thử, Luyện nhanh) ra từng ngày. Việc hôm nay chốt lúc mở app trong ngày; việc chưa xong dồn sang ngày sau.
@@ -160,7 +166,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 ## Quản trị
 
 ### 22. Trang quản trị
-- **Mô tả:** `admin.html`. Nhóm mục: Tổng quan (bảng điều khiển, Phản ánh), Soạn nội dung (Khóa học & buổi học, Luyện tập, Thi thử, Dạng câu hỏi), Thông tin khóa & kỳ thi (Khóa học, Giới thiệu khóa, Thông tin kỳ thi), Từ vựng, Module, Gói & giá, Đăng ký thi (hồ sơ, đơn vị, lịch thi), Bạn đồng hành, Hệ thống (Xuất bản & sao lưu, Lịch sử thay đổi).
+- **Mô tả:** `admin.html`. Nhóm mục: Tổng quan (bảng điều khiển, Phản ánh, Tốc độ học), Soạn nội dung (Khóa học & buổi học, Luyện tập, Thi thử, Dạng câu hỏi), Thông tin khóa & kỳ thi (Khóa học, Giới thiệu khóa, Thông tin kỳ thi), Từ vựng, Module, Gói & giá, Đăng ký thi (hồ sơ, đơn vị, lịch thi), Bạn đồng hành, Hệ thống (Xuất bản & sao lưu, Lịch sử thay đổi).
 - **File chính:** `src/admin/admin.js`, `admin.css`, `guard.js` (bảng lỗi thay cho trang trắng), `flag.js` / `flag-standalone.js`.
 - **Dữ liệu:** `itts-admin-draft` (bản nháp nội dung), `itts-admin-log` (lịch sử), `itts-admin-pub` (bản đã đánh dấu xuất bản), `itts-admin-preview` (bật xem trước bản nháp trên app cùng máy).
 - **Mỗi loại nội dung chỉ một chỗ sửa:** lộ trình buổi (`SYLLABUS`), nội dung buổi (`VSTEP_SESSIONS`), đề luyện tập (`PRACTICE`), đề thi thử (`MOCKS`) chỉ soạn ở trình soạn. Các mục bảng cũ của 4 khóa này đã ẩn khỏi menu (`hidden: true` trong `SECTIONS`); link cũ và kết quả tìm kiếm (`#/noi-dung-buoi/0/~parts/2/~pages/1`, `#/de-luyen-tap/4/~qs/1`, `#/de-thi-thu/2`, `#/lo-trinh-buoi`) tự chuyển sang đúng chỗ trong trình soạn (`studioHash` trong `admin.js`).

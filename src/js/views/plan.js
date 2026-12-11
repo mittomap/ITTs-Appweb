@@ -21,7 +21,7 @@
   /* Một việc trong lộ trình, theo khóa: s:buổi, p:đề luyện, pr:làm lại đề, m1/m2:nửa đầu/nửa sau đề thi thử, q:luyện nhanh, d:luyện dạng, r:ôn nhẹ */
   function task(key) {
     const [k, id] = key.split(':');
-    if (k === 's') { const s = A.findSession(id); return s && { key, kind: 'learn', ic: 'book', title: `Học Buổi ${s.no}: ${s.title}`, mins: s.mins || 45, href: A.url.lesson(id), done: () => A.sessionStats(s).done }; }
+    if (k === 's') { const s = A.findSession(id); return s && { key, kind: 'learn', ic: 'book', title: `Học Buổi ${s.no}: ${s.title}`, mins: A.pace ? A.pace.mins(s.mins || 45) : s.mins || 45, href: A.url.lesson(id), done: () => A.sessionStats(s).done }; }
     if (k === 'p' || k === 'pr') {
       const T = A.PRACTICE.find((x) => x.id === id); if (!T) return null; const m = A.skillMeta[T.skill];
       return { key, kind: T.skill, ic: m.icon, title: `${k === 'pr' ? 'Làm lại đề' : 'Luyện đề'} ${m.name}: ${T.title}`, mins: T.mins + 5, href: A.url.exam(id), note: T.skill === 'speaking' ? 'Ghi âm và tự chấm' : 'Có bộ đếm, xem nhận xét thời gian sau khi nộp', done: () => tested(id, k === 'pr' ? P().day : null) };
@@ -155,10 +155,13 @@
       const status = pj.over.length
         ? `<p class="pl-warn">${icon.bulb(15)} Lộ trình đang quá dày: còn <b>${pj.over.length} việc</b> không xếp kịp trước ngày thi. Tăng lên khoảng <b>${hm(Math.min(240, pj.need))}</b> mỗi ngày hoặc thêm ngày học trong tuần.</p>`
         : `<p class="pl-ok">${icon.check(15)} Kịp lộ trình với ${hm(pl.mins)} mỗi ngày, ${pl.wd.length} ngày một tuần.</p>`;
+      /* Thời lượng buổi học đã chỉnh theo nhịp học thật (xem pace.js) */
+      const pf = A.pace ? A.pace.factor() : 1;
+      const paceNote = pf !== 1 ? `<p class="pl-miss">${icon.bulb(14)} Thời lượng mỗi buổi học đã tính theo nhịp học thật của bạn: khoảng ${hm(A.pace.mins(45))} cho một buổi chuẩn 45 phút.</p>` : '';
       const week = fut.days.slice(0, 7);
       const dayCard = (o) => `<li class="pl-day${o.rest ? ' rest' : ''}"><div class="pl-dh"><b>${short(o.d)}</b><small>${hm(o.keys.map(task).filter(Boolean).reduce((s, t) => s + t.mins, 0))}</small></div><ul>${o.keys.map(task).filter(Boolean).filter((t) => t.kind !== 'quick').map((t) => `<li><span class="pl-dot k-${t.kind}"></span>${esc(t.title)}</li>`).join('') || '<li class="muted">Luyện nhanh 5 phút</li>'}</ul></li>`;
       return `<section class="pl-hero card pad"><div class="pl-count big"><b>${days}</b><small>ngày đến ngày thi</small></div>
-          <div class="pl-sum"><div class="eyebrow">Thi ngày ${full(exam)} · Mục tiêu ${esc(prof().target)}</div><h2>Còn ${sesLeft} buổi học, ${mkLeft} đề thi thử</h2>${status}</div>${cam(pj.over.length ? 'think' : 'happy', 84)}</section>
+          <div class="pl-sum"><div class="eyebrow">Thi ngày ${full(exam)} · Mục tiêu ${esc(prof().target)}</div><h2>Còn ${sesLeft} buổi học, ${mkLeft} đề thi thử</h2>${status}${paceNote}</div>${cam(pj.over.length ? 'think' : 'happy', 84)}</section>
         ${phases(pj)}
         <section class="card pad stack"><div class="row"><div><div class="eyebrow">Hôm nay · ${short(td)}</div><h2 style="font-size:20px">${n === T.length ? 'Xong hết việc hôm nay rồi!' : `Việc hôm nay (${n}/${T.length})`}</h2></div>${n === T.length ? cam('happy', 48) : ''}</div>
           ${pl.wd.includes(td.getDay()) ? '' : '<p class="muted">Hôm nay là ngày nghỉ theo lịch của bạn. Làm Luyện nhanh 5 phút để giữ chuỗi ngày học nhé.</p>'}

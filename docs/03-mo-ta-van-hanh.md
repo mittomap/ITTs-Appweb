@@ -68,6 +68,7 @@ node scripts/smoke-test.js         # bắt buộc trước khi đăng
 node scripts/url-test.js           # khi sửa URL / điều hướng
 node scripts/cover-test.js         # khi sửa thẻ khóa / ảnh bìa
 node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ảnh ở /tmp/shots)
+node scripts/pace-test.js          # khi sửa đo tốc độ học (pace.js)
 ```
 
 | Script | Kiểm tra |
@@ -76,6 +77,7 @@ node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ản
 | `url-test.js` | Mọi link mới mở đúng trang, link cũ chuyển sang link mới, tiêu đề tab, nút quay lại, URL theo phần học, URL trang quản trị |
 | `cover-test.js` | Bìa thẻ khóa, ảnh bìa từ admin, link ảnh hỏng không vỡ |
 | `cover-levels-test.js` | Cờ + logo nằm trọn trong bìa ở mọi trình độ và độ rộng |
+| `pace-test.js` | Đo tốc độ học: chỉ tính thao tác thật, rời tab không tính, đứng yên bị loại, tải lại cộng tiếp, ghi mẫu khi học thật, nhắc làm vội / chậm ở một dạng, hệ số lộ trình, thẻ Tiến độ, trang admin Tốc độ học |
 
 Biến `BASE` đổi địa chỉ thử (vd. `BASE=http://localhost:8765/dev.html node scripts/smoke-test.js`). `smoke-test.js` sinh tạm `admin-standalone.test.html` (đã có trong `.gitignore`).
 
@@ -152,6 +154,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `pwrong`, `mwrong` | Sổ câu sai Luyện tập, Thi thử |
 | `qstat`, `qseen`, `daily`, `pvocab` | Ngân hàng câu, Luyện nhanh |
 | `plan` | Lộ trình đến ngày thi |
+| `pace` | Đo tốc độ học: `s` mẫu đo, `nudge` lần nhắc gần nhất (`pace.js`) |
 | `vocab`, `notebook` | Từ đã thuộc, Sổ tay |
 | `modules`, `copyBest`, `copyHist`, `picBest`, `shadowBest`, `phraseBest` | Module đã mua và kết quả |
 | `account`, `mentor`, `mentorAskDay` | Thời hạn, gói đã mua (dữ liệu mẫu), Mentor |
@@ -178,7 +181,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `itts-admin-preview`, `itts-admin-mode` | Xem trước bản nháp, quyền admin trên app | `content.js`, `adminmode.js` |
 | `itts-studio-ui` | Trạng thái giao diện trình soạn | `studio.js` |
 
-`sessionStorage` (chỉ trạng thái giao diện, mất khi đóng tab): `itts-vocab`, `itts-write-lv`, `itts-mk`, `itts-wb-p|m`, `itts-ctab-<khóa>`, `itts-prog-c`, `itts-bub-ev`, `itts-bub-once`.
+`sessionStorage` (chỉ trạng thái giao diện, mất khi đóng tab): `itts-vocab`, `itts-write-lv`, `itts-mk`, `itts-wb-p|m`, `itts-ctab-<khóa>`, `itts-prog-c`, `itts-bub-ev`, `itts-bub-once`, `itts-pace-cur` (phần đang đo tốc độ học).
 
 Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi thứ trong bộ nhớ, không ghi vào các khóa trên.
 

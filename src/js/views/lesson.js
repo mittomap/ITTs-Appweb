@@ -337,6 +337,16 @@
         else if (!right && ps.wrongRun >= 2) A.buddyEvent('wrongStreak');
         else if (right && ps.streak >= 5 && ps.streak % 5 === 0) A.buddyEvent('combo', { n: ps.streak });
       }
+      /* Nhịp học: ghi thời gian thao tác tới lúc trả lời (trang không chấm như Flashcard, Speaking, Writing: ok = null) */
+      if (A.pace) A.pace.after(A.pace.answer(paceKey(), soft ? null : right));
+    }
+    const paceKey = () => 'l:' + sid + ':' + L.part + ':' + PS(L.part).qi;
+    /* Bắt đầu đo khi trang đang hiện và chưa trả lời; đã trả lời thì đồng hồ chạy tiếp để đo thời gian đọc giải thích */
+    function track() {
+      if (!A.pace) return;
+      if (L.part === NP || !page()) return A.pace.leave();
+      const ps = PS(L.part);
+      if (!G.checked) A.pace.start(paceKey(), { kd: 'l.' + page().kind, sk: part().key, e: A.pace.est.lesson(page()), rd: ps.res[ps.qi] != null || !!(ps.redo && ps.redo.length) || !!L.redoN || !!ps.again, busy: () => G.running });
     }
     function check() {
       const q = page(); if (!q || G.checked || !canCheck(q)) return;
@@ -351,7 +361,7 @@
     const endRedo = () => { L.redoQ = null; L.redoN = 0; L.redoAt = 0; store.save(); };
     const wrongOf = (ps, T) => Array.from({ length: T }, (x, i) => i).filter((i) => ps.res[i] !== true);
     function go(i) {
-      stopAll();
+      stopAll(); if (A.pace) A.pace.leave();
       const ps = PS(L.part), T = part().pages.length;
       ps.qi = Math.max(0, Math.min(T, i)); G = fresh();
       if (ps.qi >= T) { ps.done = true; }
@@ -360,7 +370,7 @@
       store.save();
     }
     function goPart(pi) {
-      stopAll(); L.part = Math.max(0, Math.min(NP, pi)); G = fresh(); ansKey = null;
+      stopAll(); if (A.pace) A.pace.leave(); L.part = Math.max(0, Math.min(NP, pi)); G = fresh(); ansKey = null;
       if (L.part < NP) { const ps = PS(L.part); if (ps.qi >= part().pages.length && !ps.done) ps.qi = 0; }
       L.last = Date.now(); store.get().lastLesson = sid; store.save();
       const m = document.querySelector('.l-main'); if (m && m.getBoundingClientRect().top < 0) m.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -394,6 +404,7 @@
       const y = window.scrollY;
       root.innerHTML = view();
       window.scrollTo(0, y);
+      track();
       const a = document.getElementById('ans');
       if (a && !G.checked) { a.focus({ preventScroll: true }); a.setSelectionRange(a.value.length, a.value.length); }
     }
@@ -409,7 +420,7 @@
       full: true,
       path: () => A.url.lesson(sid, L.part),
       mount(el) { root = el; while (L.part > 0 && !unlocked(L.part)) L.part--; store.get().lastLesson = sid; store.save(); draw(); },
-      unmount() { stopAll(); },
+      unmount() { stopAll(); if (A.pace) A.pace.pause(); },
       onClick(b) {
         const d = b.dataset;
         if (d.act === 'navtoggle') { navOpen = !navOpen; return draw(); }
@@ -457,7 +468,7 @@
         else if (d.act === 'next') { if (ps.redo && ps.redo.length) { const n = ps.redo.find((x) => x > ps.qi); if (n == null) { ps.redo = null; go(part().pages.length); } else go(n); } else go(ps.qi + 1); }
         else if (d.act === 'redo') { const w = wrongOf(ps, part().pages.length); if (!w.length) return; ps.redo = w; Object.assign(ps, { hearts: 5, streak: 0 }); go(w[0]); A.toast('Làm lại ' + w.length + ' câu chưa đúng'); }
         else if (d.act === 'prev') go(ps.qi - 1);
-        else if (d.act === 'restart') { stopAll(); Object.assign(ps, { qi: 0, res: {}, hearts: 5, streak: 0, best: 0, xp: 0, done: false, redo: null }); G = fresh(); store.save(); }
+        else if (d.act === 'restart') { stopAll(); if (A.pace) A.pace.leave(); Object.assign(ps, { qi: 0, res: {}, hearts: 5, streak: 0, best: 0, xp: 0, done: false, redo: null, again: 1 }); G = fresh(); store.save(); }
         else if (d.act === 'refill') { Object.assign(ps, { hearts: 5, streak: 0 }); G = fresh(); store.save(); }
         else if (d.act === 'nextpart') { if (!unlocked(L.part + 1)) return lockedMsg(L.part + 1); goPart(L.part + 1); }
         else if (d.act === 'toggleans') { const k = L.part + ':' + PS(L.part).qi; ansKey = ansKey === k ? null : k; }

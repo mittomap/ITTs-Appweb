@@ -50,10 +50,11 @@
     undo: SVG('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', 15),
     chev: SVG('<path d="M9 6l6 6-6 6"/>', 15),
     flag: SVG('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
+    pace: SVG('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4"/>'),
     reg: SVG('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M15 17l1.5 1.5L19 16"/>')
   };
   const SECTIONS = [
-    { g: 'Tổng quan', items: [{ id: 'dash', name: 'Bảng điều khiển', ic: 'dash' }, { id: 'reports', name: 'Phản ánh của học viên', ic: 'flag' }] },
+    { g: 'Tổng quan', items: [{ id: 'dash', name: 'Bảng điều khiển', ic: 'dash' }, { id: 'reports', name: 'Phản ánh của học viên', ic: 'flag' }, { id: 'pace', name: 'Tốc độ học', ic: 'pace' }] },
     { g: 'Soạn nội dung', ic: 'edit', items: [
       { id: 'soan-kh', name: 'Khóa học & buổi học', ic: 'course', href: '#/soan/khoa-hoc' },
       { id: 'soan-lt', name: 'Luyện tập', ic: 'test', href: '#/soan/luyen-tap' },
@@ -141,7 +142,7 @@
   const LINE_KIND = {
     hi: 'Lời chào', think: 'Khi đang làm bài', ok: 'Khi trả lời đúng', combo: 'Khi đạt combo', no: 'Khi trả lời sai', tease: 'Nhắc nhở sau câu sai', cry: 'Khi hết tim',
     win: 'Khi hoàn thành tốt', meh: 'Khi chưa đạt', write: 'Sau bài luyện gõ', tutor: 'Mời hỏi Tutor',
-    wrongStreak: 'Vừa sai 2 câu liền', lowHeart: 'Còn 1 tim', sessionDone: 'Vừa xong buổi học', weak: 'Dạng câu đang yếu · {t} = tên dạng', expiry: 'Khóa sắp hết hạn · {c} = khóa, {d} = số ngày',
+    wrongStreak: 'Vừa sai 2 câu liền', rush: 'Làm vội mà sai nhiều (3/6 câu gần nhất)', slowWrong: 'Chậm và còn sai ở một dạng · {t} = tên dạng', slowOk: 'Đúng nhưng chậm ở một dạng · {t} = tên dạng', lowHeart: 'Còn 1 tim', sessionDone: 'Vừa xong buổi học', weak: 'Dạng câu đang yếu · {t} = tên dạng', expiry: 'Khóa sắp hết hạn · {c} = khóa, {d} = số ngày',
     back: 'Lâu rồi chưa học', streak: 'Đang giữ chuỗi ngày · {n} = số ngày', home: 'Ở Trang chủ', practice: 'Ở Luyện tập', mock: 'Ở Thi thử', modules: 'Ở các module', notebook: 'Ở Sổ tay',
     progress: 'Ở Tiến độ', course: 'Ở trang khóa học', profile: 'Ở Hồ sơ', morning: 'Buổi sáng (5–11 giờ)', noon: 'Buổi trưa (11–14 giờ)', afternoon: 'Buổi chiều (14–18 giờ)',
     evening: 'Buổi tối (18–23 giờ)', late: 'Đêm khuya (23–5 giờ)', general: 'Câu chung (khi không có ngữ cảnh)'
@@ -213,7 +214,7 @@
   const SLUG = { dash: 'tong-quan', reports: 'phan-anh', COURSES: 'khoa-hoc', COURSE_INFO: 'gioi-thieu-khoa', SYLLABUS: 'lo-trinh-buoi', VSTEP_SESSIONS: 'noi-dung-buoi', examinfo: 'thong-tin-ky-thi',
     PRACTICE: 'de-luyen-tap', MOCKS: 'de-thi-thu', QTYPES: 'dang-cau-hoi', VTOPICS: 'bo-tu-vung', VOCAB_TOPICS: 'tu-theo-chu-de', flash: 'hinh-flashcard',
     MODULES: 'module', PIC_SETS: 'nhin-tranh', SHADOW: 'shadowing', PHRASES: 'cau-mau', COPY_EXTRA: 'bai-chep', APP_PLANS: 'goi-app', mentor: 'mentor', pricing: 'gia-uu-dai',
-    examregs: 'ho-so-thi', EXAM_CENTERS: 'don-vi-thi', EXAM_SESSIONS: 'lich-thi', BUDDIES: 'ban-dong-hanh', BUBBLES: 'loi-nhan', publish: 'xuat-ban', history: 'lich-su' };
+    examregs: 'ho-so-thi', pace: 'toc-do-hoc', EXAM_CENTERS: 'don-vi-thi', EXAM_SESSIONS: 'lich-thi', BUDDIES: 'ban-dong-hanh', BUBBLES: 'loi-nhan', publish: 'xuat-ban', history: 'lich-su' };
   const UNSLUG = {}; Object.keys(SLUG).forEach((k) => { UNSLUG[SLUG[k]] = k; });
   const slugOf = (id) => SLUG[id] || String(id).toLowerCase().replace(/_/g, '-');
   const keySlug = (k) => k.toLowerCase().replace(/_/g, '-');
@@ -256,7 +257,7 @@
   let route = '', q = '', filt = {};
   const nav = () => SECTIONS.filter((g) => !g.hidden).map((g) => `<div class="ad-g"><div class="ad-gh">${g.g}</div>${g.items.filter((s) => !s.hidden).map((s) => {
     const nr = s.id === 'reports' ? A.reports().filter((r) => r.status === 'new').length : s.id === 'examregs' ? A.examRegs.all().filter((r) => r.status === 'received').length : 0;
-    const ch = ['dash', 'publish', 'history', 'reports', 'examregs'].includes(s.id) || s.href ? 0 : (s.keys || [s.id]).filter((k) => draftKeys().includes(k) || dirtyKeys().includes(k)).length;
+    const ch = ['dash', 'publish', 'history', 'reports', 'examregs', 'pace'].includes(s.id) || s.href ? 0 : (s.keys || [s.id]).filter((k) => draftKeys().includes(k) || dirtyKeys().includes(k)).length;
     const on = route === s.id || route.split('/')[0] === s.id || (route.startsWith('e/') && secOfKey(route.split('/')[1]) === SEC[s.id]);
     return `<a href="${secHref(s.id)}" class="ad-ni${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${IC[s.ic || g.ic] || ''}<span>${s.name}</span>${ch ? '<i class="ad-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${nr ? `<b class="ad-badge" title="Phản ánh mới">${nr}</b>` : ''}</a>`;
   }).join('')}</div>`).join('');
@@ -451,6 +452,40 @@
         <td class="act"><div class="ad-ra">${canOpen(r) ? `<a class="ad-btn ghost sm" href="${enc(r.key, r.path)}">${IC.edit} Sửa nội dung</a>` : ''}<a class="ad-ib" href="${appHref(r.link || '')}"${appTarget} aria-label="Xem trong app">${IC.ext}</a><button class="ad-ib danger" data-a="rpdel" data-id="${esc(r.id)}" aria-label="Xóa phản ánh">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="6" class="ad-empty">${rpFilter === 'new' ? 'Không có phản ánh mới.' : 'Không có phản ánh nào.'}</td></tr>`}</tbody></table></div></section>`;
   }
 
+  /* ---------------- Tốc độ học (số liệu đo ở app, xem src/js/pace.js) ---------------- */
+  function paceReport() {
+    const P = A.pace, raw = ((A.store.get().pace || {}).s) || [], S = P.stats(), V = P.valid(raw);
+    const med = (L) => { const a = L.slice().sort((x, y) => x - y), m = a.length >> 1; return a.length ? (a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2) : 0; };
+    const x = (v) => v == null ? '–' : v.toFixed(1).replace('.', ',') + '×';
+    const pct = (v) => v == null ? '–' : Math.round(v * 100) + '%';
+    const sec = (v) => v >= 60 ? A.fmt(Math.round(v)) : Math.round(v) + ' giây';
+    const note = `<p class="ad-mute">App đo thời gian học viên thật sự thao tác trên mỗi trang bài học và mỗi câu Luyện nhanh/Luyện dạng (không tính lúc rời tab, đứng yên quá ngưỡng; tải lại trang thì cộng tiếp). “So với dự kiến” = thời gian thật / thời gian ước theo độ dài nội dung. Học viên không thấy đồng hồ, chỉ nhận gợi ý bằng lời. <b>Bản demo chưa có máy chủ:</b> chỉ thấy số liệu của trình duyệt này${APP_URL ? ' (trang quản trị chạy riêng không thấy số liệu của app; mở admin.html trong app để thử)' : ''}. Cần backend: gửi mẫu đo về máy chủ, gộp nhiều học viên, lấy trung vị của mọi học viên làm mốc chuẩn cho từng hoạt động thay cho ước tính theo độ dài.</p>`;
+    const tiles = [['Lần đo hợp lệ', V.length], ['Bị loại do đứng yên quá lâu', S.excluded], ['Nhịp chung so với dự kiến', S.R == null ? `Cần thêm ${S.need}` : x(S.R)], ['Hệ số thời lượng buổi học', S.factor === 1 ? '1× (chưa chỉnh)' : x(S.factor)]];
+    const src = (kd) => kd[0] === 'l' ? 'Bài học' : 'Luyện tập';
+    const verdict = (k) => !k.enough ? '<span class="ad-tag">Chưa đủ dữ liệu</span>' : k.slow ? `<span class="ad-tag amb">Chậm${k.acc != null && k.acc < 0.7 ? ', còn sai nhiều' : ''}</span>` : k.rushy ? '<span class="ad-tag amb">Hay làm vội</span>' : '<span class="ad-tag grn">Bình thường</span>';
+    const kinds = S.kinds.slice().sort((a, b) => (b.Rk || 0) - (a.Rk || 0));
+    const kindRows = kinds.map((k) => { const L = V.filter((s) => s.kd === k.kd); return `<tr><td><b>${esc(k.name)}</b></td><td>${src(k.kd)}</td><td>${k.n}</td><td>${sec(med(L.map((s) => s.t)))}</td><td>${x(k.Rk)}</td><td>${pct(k.acc)}</td><td>${k.rush}/${Math.min(8, L.length)}</td><td class="ad-nowrap">${verdict(k)}</td></tr>`; }).join('');
+    /* Từng hoạt động: gộp theo mã hoạt động (bỏ mã lượt của Luyện dạng) */
+    const where = (k) => {
+      const p = k.split(':');
+      if (p[0] === 'l') { const si = W.VSTEP_SESSIONS.findIndex((x) => x.id === p[1]), ses = W.VSTEP_SESSIONS[si]; return ses ? { w: `Buổi ${ses.no} · Phần ${+p[2] + 1} · Hoạt động ${+p[3] + 1}`, ed: `#/soan/khoa-hoc/${A.MAIN_COURSE || 'vstep-b1'}/${si}/${p[2]}/${p[3]}`, app: A.url.lesson(p[1], +p[2]) } : null; }
+      if (p[0] === 'q') { const ti = W.PRACTICE.findIndex((x) => x.id === p[1]), T = W.PRACTICE[ti]; return T ? { w: `${T.title} · Câu ${+p[2] + 1}`, ed: enc('PRACTICE', [ti, 'qs', +p[2]]), app: A.url.exam(p[1]) } : null; }
+      return null;
+    };
+    const by = {}; V.forEach((s) => { const id = s.k.split(':').slice(0, s.k[0] === 'q' ? 3 : 4).join(':'); (by[id] = by[id] || []).push(s); });
+    const acts = Object.keys(by).map((id) => { const L = by[id], g = L.filter((s) => s.ok != null); return { id, L, w: where(id), kd: L[0].kd, t: med(L.map((s) => s.t)), r: med(L.map((s) => s.t / s.e)), acc: g.length ? g.filter((s) => s.ok).length / g.length : null, rush: L.filter(P.rushed).length }; })
+      .filter((a) => a.w).sort((a, b) => b.r - a.r).slice(0, 12);
+    const actRows = acts.map((a) => `<tr><td style="min-width:220px"><b>${esc(a.w.w)}</b></td><td>${esc(P.label(a.kd))}</td><td>${a.L.length}</td><td>${sec(a.t)}</td><td>${x(a.r)}</td><td>${pct(a.acc)}</td><td>${a.rush || ''}</td>
+      <td class="act"><div class="ad-ra"><a class="ad-btn ghost sm" href="${esc(a.w.ed)}">${IC.edit} Sửa nội dung</a><a class="ad-ib" href="${appHref(a.w.app)}"${appTarget} aria-label="Xem trong app">${IC.ext}</a></div></td></tr>`).join('');
+    const tbl = (head, rows, empty) => `<div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr>${head.map((h) => `<th${h === '' ? ' class="act"' : ''}>${h || '<span class="vh">Thao tác</span>'}</th>`).join('')}</tr></thead><tbody>${rows || `<tr><td colspan="${head.length}" class="ad-empty">${empty}</td></tr>`}</tbody></table></div>`;
+    return `<div class="ad-ph"><div><h1>Tốc độ học</h1>${note}</div></div>
+      <div class="ad-stats">${tiles.map((t) => `<div class="ad-stat"><small>${t[0]}</small><b>${t[1]}</b></div>`).join('')}</div>
+      <section class="ad-card flush"><div class="ad-ch"><h2>Theo dạng hoạt động</h2></div><p class="ad-help">“Chậm” khi trung vị 8 lần đo gần nhất của dạng chậm hơn 1,6 lần nhịp chung của học viên (và hơn 1,3 lần dự kiến). Cần ít nhất 15 lần đo chung và 5 lần của dạng. “Làm vội rồi sai”: trả lời dưới 1/3 thời gian dự kiến mà sai.</p>
+        ${tbl(['Dạng', 'Nguồn', 'Lần đo', 'Thời gian (trung vị)', 'So với dự kiến', 'Đúng', 'Làm vội rồi sai', 'Đánh giá'], kindRows, 'Chưa có lần đo nào. Học vài trang trong buổi học hoặc Luyện nhanh trên app (cùng trình duyệt) để có số liệu.')}</section>
+      <section class="ad-card flush"><div class="ad-ch"><h2>Hoạt động tốn thời gian nhất</h2></div><p class="ad-help">Xếp theo mức chậm so với dự kiến. Hoạt động chậm mà tỉ lệ đúng thấp thường cần sửa đề, thêm gợi ý hoặc giải thích rõ hơn.</p>
+        ${tbl(['Vị trí', 'Dạng', 'Lần đo', 'Thời gian (trung vị)', 'So với dự kiến', 'Đúng', 'Làm vội rồi sai', ''], actRows, 'Chưa có số liệu.')}</section>`;
+  }
+
   /* ---------------- Hồ sơ đăng ký thi ---------------- */
   let erFilter = 'open', erShowId = false;
   const ERS = () => A.REG_STATUS;
@@ -546,7 +581,7 @@
     else if (h.startsWith('e/') && STUDIO_KEYS.includes(h.slice(2).split('/')[0])) { const parts = h.slice(2).split('/'); location.replace(studioHash(parts[0], dec(parts.slice(1)))); return 0; }
     else if (h.startsWith('s/') && STUDIO_KEYS.includes(h.slice(2))) { location.replace(SEC[h.slice(2)].href); return 0; }
     else if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; route = h; main = KEYS.includes(key) ? editPage(key, dec(parts.slice(1))) : '<p>Không có mục này.</p>'; }
-    else { const id = h.startsWith('s/') ? h.slice(2) : 'dash'; route = id; const s = SEC[id]; main = id === 'publish' ? publish() : id === 'history' ? history() : id === 'reports' ? reports() : id.split('/')[0] === 'examregs' ? examRegs(id.split('/')[1]) : s && s.keys ? multiPage(s) : dash(); }
+    else { const id = h.startsWith('s/') ? h.slice(2) : 'dash'; route = id; const s = SEC[id]; main = id === 'publish' ? publish() : id === 'history' ? history() : id === 'reports' ? reports() : id === 'pace' ? paceReport() : id.split('/')[0] === 'examregs' ? examRegs(id.split('/')[1]) : s && s.keys ? multiPage(s) : dash(); }
     const y = scrollY, focusId = document.activeElement && document.activeElement.id;
     root.innerHTML = shell(main);
     /* Tiêu đề tab theo trang đang mở */
