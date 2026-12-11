@@ -47,7 +47,8 @@
     ext: SVG('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>', 15),
     undo: SVG('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', 15),
     chev: SVG('<path d="M9 6l6 6-6 6"/>', 15),
-    flag: SVG('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>')
+    flag: SVG('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
+    reg: SVG('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M15 17l1.5 1.5L19 16"/>')
   };
   const SECTIONS = [
     { g: 'Tổng quan', items: [{ id: 'dash', name: 'Bảng điều khiển', ic: 'dash' }, { id: 'reports', name: 'Phản ánh của học viên', ic: 'flag' }] },
@@ -79,6 +80,11 @@
       { id: 'APP_PLANS', name: 'Gói App tự học', desc: 'Các gói thời hạn App bán trong cửa hàng.', cols: ['id', 'name', 'months', 'price'], one: 'gói' },
       { id: 'mentor', name: 'Mentor', desc: 'Gói mentor theo buổi và theo tháng.', keys: ['MENTOR_PRICE', 'MENTOR', 'MENTOR_MONTHLY'] },
       { id: 'pricing', name: 'Giá & ưu đãi chung', desc: 'Giá module mặc định, mức giảm, gia hạn, tháng tặng thêm, combo chấm bài.', keys: ['MODULE_PRICE', 'MODULE_OFF', 'DISCOUNT', 'COMBO', 'RENEW', 'EXTRA_MONTHS', 'COURSE_PAID', 'MAIN_COURSE'] }
+    ] },
+    { g: 'Đăng ký thi', ic: 'reg', items: [
+      { id: 'examregs', name: 'Hồ sơ đăng ký thi', ic: 'reg' },
+      { id: 'EXAM_CENTERS', name: 'Đơn vị tổ chức thi', desc: 'Đơn vị tổ chức thi VSTEP, APTIS: địa chỉ, lệ phí, bài thi, yêu cầu hồ sơ, hạn nộp, nguồn lịch và ngày cập nhật. Lịch đổi thường xuyên: cập nhật ngày ở mục “Ngày cập nhật” mỗi lần đối chiếu nguồn.', cols: ['id', 'exam', 'name', 'city', 'updated'], one: 'đơn vị', disc: 'exam' },
+      { id: 'EXAM_SESSIONS', name: 'Lịch thi', desc: 'Các đợt thi học viên chọn khi đăng ký. Ngày dạng năm-tháng-ngày (2027-01-16). “Hạn nộp” để trống nếu đơn vị chưa công bố. Đợt đã qua ngày thi tự ẩn với học viên.', cols: ['center', 'date', 'date2', 'close', 'note'], one: 'đợt thi' }
     ] },
     { g: 'Bạn đồng hành', ic: 'buddy', items: [
       { id: 'BUDDIES', name: 'Tính cách & câu thoại', desc: 'Tên, phong cách, màu và câu thoại của các bé trong bài học (khi đúng, khi sai, combo...).', cols: ['name', 'style', 'color'], one: 'bé' },
@@ -122,7 +128,7 @@
     tint: 'Màu nền', unit: 'Đơn vị bài', href: 'Đường dẫn trong app', trial: 'Số bài dùng thử', use: 'Dùng cho', lv: 'Mức', words: 'Từ vựng', vi: 'Tên tiếng Việt',
     cover: 'Ảnh bìa', c1: 'Màu nền 1', c2: 'Màu nền 2', art: 'Hình bìa', months: 'Số tháng', rate: 'Tỉ lệ', mentorMonths: 'Tháng mentor tặng kèm', best: 'Đánh dấu nổi bật', hero: 'Gói chính',
     qty: 'Tính theo số buổi', full: 'Tên đầy đủ', time: 'Thời gian', what: 'Nội dung thi', tip: 'Mẹo', secs: 'Các phần thi', k: 'Kỹ năng', formTitle: 'Tiêu đề biểu mẫu',
-    form: 'Biểu mẫu', docs: 'Tài liệu', notices: 'Thông báo', module: 'Khi mua module', combo: 'Khi mua combo', course: 'Khi mua khóa'
+    form: 'Biểu mẫu', docs: 'Yêu cầu hồ sơ', city: 'Thành phố', addr: 'Địa chỉ', fee: 'Lệ phí (đồng, 0 = theo thông báo)', tests: 'Bài thi', deadline: 'Hạn nộp hồ sơ', src: 'Link nguồn lịch', srcName: 'Tên nguồn', updated: 'Ngày cập nhật', center: 'Mã đơn vị', date: 'Ngày thi', date2: 'Ngày thi thứ hai (nếu thi 2 ngày)', open: 'Mở nhận hồ sơ', close: 'Hạn nộp hồ sơ', notices: 'Thông báo', module: 'Khi mua module', combo: 'Khi mua combo', course: 'Khi mua khóa'
   };
   const LINE_KIND = {
     hi: 'Lời chào', think: 'Khi đang làm bài', ok: 'Khi trả lời đúng', combo: 'Khi đạt combo', no: 'Khi trả lời sai', tease: 'Nhắc nhở sau câu sai', cry: 'Khi hết tim',
@@ -134,7 +140,7 @@
   };
   const SKILL = { reading: 'Đọc', listening: 'Nghe', writing: 'Viết', speaking: 'Nói' };
   const KIND = { cards: 'Flashcard', match: 'Nối cặp', mc: 'Trắc nghiệm', type: 'Gõ đáp án', dialogue: 'Hội thoại', theory: 'Lý thuyết', order: 'Sắp xếp câu', speak: 'Luyện nói', write: 'Luyện viết' };
-  const ENUM = { skill: Object.keys(SKILL), exam: ['VSTEP', 'IELTS', 'APTIS'], lv: null };
+  const ENUM = { skill: Object.keys(SKILL), exam: ['VSTEP', 'IELTS', 'APTIS'], lv: null, center: (A.EXAM_CENTERS || []).map((c) => c.id) };
   const LONG = ['text', 'sample', 'desc', 'prompt', 'ex', 'note', 'who', 'short', 'full', 'tip', 'audio', 'q', 'what', 'books', 'next', 'instr', 'focus'];
   /* Nhãn cho các bộ giá trị dạng hàng (mảng), theo vị trí trong dữ liệu */
   const QT = ['Câu hỏi', 'Phương án', 'Đáp án đúng', 'Giải thích'];
@@ -208,10 +214,10 @@
   const root = document.getElementById('admin');
   let route = '', q = '', filt = {};
   const nav = () => SECTIONS.map((g) => `<div class="ad-g"><div class="ad-gh">${g.g}</div>${g.items.map((s) => {
-    const nr = s.id === 'reports' ? A.reports().filter((r) => r.status === 'new').length : 0;
-    const ch = ['dash', 'publish', 'history', 'reports'].includes(s.id) ? 0 : (s.keys || [s.id]).filter((k) => draftKeys().includes(k) || dirtyKeys().includes(k)).length;
-    const on = route === s.id || (route.startsWith('e/') && secOfKey(route.split('/')[1]) === SEC[s.id]);
-    return `<a href="#/${s.keys || ['dash', 'publish', 'history', 'reports'].includes(s.id) ? 's/' + s.id : 'e/' + s.id}" class="ad-ni${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${IC[s.ic || g.ic] || ''}<span>${s.name}</span>${ch ? '<i class="ad-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${nr ? `<b class="ad-badge" title="Phản ánh mới">${nr}</b>` : ''}</a>`;
+    const nr = s.id === 'reports' ? A.reports().filter((r) => r.status === 'new').length : s.id === 'examregs' ? A.examRegs.all().filter((r) => r.status === 'received').length : 0;
+    const ch = ['dash', 'publish', 'history', 'reports', 'examregs'].includes(s.id) ? 0 : (s.keys || [s.id]).filter((k) => draftKeys().includes(k) || dirtyKeys().includes(k)).length;
+    const on = route === s.id || route.split('/')[0] === s.id || (route.startsWith('e/') && secOfKey(route.split('/')[1]) === SEC[s.id]);
+    return `<a href="#/${s.keys || ['dash', 'publish', 'history', 'reports', 'examregs'].includes(s.id) ? 's/' + s.id : 'e/' + s.id}" class="ad-ni${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${IC[s.ic || g.ic] || ''}<span>${s.name}</span>${ch ? '<i class="ad-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${nr ? `<b class="ad-badge" title="Phản ánh mới">${nr}</b>` : ''}</a>`;
   }).join('')}</div>`).join('');
   function shell(main) {
     const dk = dirtyKeys();
@@ -402,6 +408,64 @@
         <td class="act"><div class="ad-ra">${canOpen(r) ? `<a class="ad-btn ghost sm" href="${enc(r.key, r.path)}">${IC.edit} Sửa nội dung</a>` : ''}<a class="ad-ib" href="${appHref(r.link || '')}"${appTarget} aria-label="Xem trong app">${IC.ext}</a><button class="ad-ib danger" data-a="rpdel" data-id="${esc(r.id)}" aria-label="Xóa phản ánh">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="6" class="ad-empty">${rpFilter === 'new' ? 'Không có phản ánh mới.' : 'Không có phản ánh nào.'}</td></tr>`}</tbody></table></div></section>`;
   }
 
+  /* ---------------- Hồ sơ đăng ký thi ---------------- */
+  let erFilter = 'open', erShowId = false;
+  const ERS = () => A.REG_STATUS;
+  const erTag = (id) => { const s = ERS().find((x) => x.id === id) || { name: id, tone: 'gray' }; return `<span class="tag er-t-${s.tone}">${esc(s.name)}</span>`; };
+  const erDays = (d) => d ? Math.round((new Date(d + 'T00:00:00') - new Date(A.today() + 'T00:00:00')) / 864e5) : null;
+  function examRegs(id) {
+    const all = A.examRegs.all().slice().reverse();
+    const note = `<p class="ad-mute">Học viên chọn kỳ thi, đơn vị, ngày thi và gửi hồ sơ trong app (Hồ sơ › Đăng ký thi). Trung tâm đăng ký hộ, cập nhật trạng thái ở đây; học viên thấy ngay trạng thái, lời nhắn, số báo danh, điểm. <b>Bản demo chưa có máy chủ:</b> chỉ thấy hồ sơ gửi từ trình duyệt này${APP_URL ? ' (trang quản trị chạy riêng không thấy hồ sơ của app; mở admin.html trong app để thử)' : ''}. Cần backend: lưu hồ sơ và ảnh giấy tờ có mã hóa, đăng nhập phân quyền nhân viên, gửi thông báo (email, Zalo) khi đổi trạng thái.</p>`;
+    if (id) return examRegOne(A.examRegs.find(id));
+    const open = (r) => !['cert', 'cancelled'].includes(r.status);
+    const list = erFilter === 'all' ? all : erFilter === 'open' ? all.filter(open) : all.filter((r) => r.status === erFilter);
+    const chips = [['open', 'Đang xử lý', all.filter(open).length], ['all', 'Tất cả', all.length]].concat(ERS().map((s) => [s.id, s.name, all.filter((r) => r.status === s.id).length]));
+    const near = all.filter((r) => ['registered'].includes(r.status) && erDays(r.date) != null && erDays(r.date) >= 0 && erDays(r.date) <= 7);
+    return `<div class="ad-ph"><div><h1>Hồ sơ đăng ký thi</h1>${note}</div><div class="ad-ra"><a class="ad-btn ghost" href="#/e/EXAM_SESSIONS">Sửa lịch thi</a><a class="ad-btn ghost" href="#/e/EXAM_CENTERS">Đơn vị tổ chức</a></div></div>
+      ${near.length ? `<section class="ad-card er-alert"><b>${near.length} hồ sơ thi trong 7 ngày tới chưa được nhắc:</b> ${near.map((r) => `<a href="#/s/examregs/${esc(r.id)}">${esc((r.info || {}).fullName || r.id)} (${esc(A.regDmy(r.date))})</a>`).join(', ')}. Mở hồ sơ, chọn “Nhắc ngày thi” để học viên thấy lời nhắc.</section>` : ''}
+      <div class="ad-chips" role="group" aria-label="Lọc theo trạng thái">${chips.map((x) => `<button class="ad-chip" data-a="erf" data-f="${x[0]}" aria-pressed="${erFilter === x[0]}">${esc(x[1])} <small>${x[2]}</small></button>`).join('')}</div>
+      <section class="ad-card flush"><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr><th>Gửi lúc</th><th>Thí sinh</th><th>Kỳ thi, đơn vị</th><th>Ngày thi</th><th>Lệ phí</th><th>Trạng thái</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
+      ${list.map((r) => { const i = r.info || {}, c = (A.EXAM_CENTERS || []).find((x) => x.id === r.center) || {}, d = erDays(r.date); return `<tr><td class="ad-nowrap">${esc(new Date(r.at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }))}</td>
+        <td><b>${esc(i.fullName || '')}</b><br><small class="ad-mute">${esc(i.phone || '')} · ${esc(i.email || '')}</small></td><td>${esc(r.exam)} · ${esc(r.test || '')}<br><small class="ad-mute">${esc(c.name || r.centerName || '')}</small></td>
+        <td class="ad-nowrap">${r.date ? esc(A.regDmy(r.date)) + (d != null && d >= 0 ? `<br><small class="ad-mute">còn ${d} ngày</small>` : '') : '<span class="ad-mute">Đợt tiếp theo</span>'}</td><td>${r.paid ? '<span class="tag t-grn">Đã thu</span>' : '<span class="tag t-gray">Chưa</span>'}</td>
+        <td><select class="ad-in ad-st" data-ers="${esc(r.id)}" aria-label="Trạng thái">${ERS().map((s) => `<option value="${s.id}" ${r.status === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></td>
+        <td class="act"><a class="ad-btn ghost sm" href="#/s/examregs/${esc(r.id)}">${IC.edit} Mở hồ sơ</a></td></tr>`; }).join('') || '<tr><td colspan="7" class="ad-empty">Không có hồ sơ nào.</td></tr>'}</tbody></table></div></section>`;
+  }
+  function examRegOne(r) {
+    if (!r) return '<div class="ad-ph"><div><h1>Không tìm thấy hồ sơ</h1><p><a href="#/s/examregs">Về danh sách</a></p></div></div>';
+    const i = r.info || {}, c = (A.EXAM_CENTERS || []).find((x) => x.id === r.center) || {}, s = (A.EXAM_SESSIONS || []).find((x) => x.id === r.session);
+    const kv = (k, v) => v ? `<div><span>${k}</span><b>${v}</b></div>` : '';
+    const cur = ERS().findIndex((x) => x.id === r.status), next = ERS()[cur + 1] && !ERS()[cur + 1].side ? ERS()[cur + 1] : null;
+    const inp = (k, label, ph) => `<label class="ad-f"><span>${label}</span><input class="ad-in" data-erf="${k}" value="${esc(r[k] || '')}" placeholder="${esc(ph || '')}"></label>`;
+    return `<div class="ad-ph"><div><p><a href="#/s/examregs">‹ Hồ sơ đăng ký thi</a></p><h1>${esc(i.fullName || r.id)} ${erTag(r.status)}</h1><p class="ad-mute">${esc(r.exam)} · ${esc(r.test || '')} · ${esc(c.name || '')} · ${s ? esc(A.regSessDate(s)) : 'Đợt tiếp theo'}${r.shift ? ' · ca ' + esc(r.shift.toLowerCase()) : ''}</p></div><div class="ad-ra"><button class="ad-ib danger" data-a="erdel" data-id="${esc(r.id)}" aria-label="Xóa hồ sơ">${IC.trash}</button></div></div>
+      <div class="er-ad-grid"><section class="ad-card"><h2>Cập nhật cho học viên</h2>
+        <label class="ad-f"><span>Trạng thái</span><select class="ad-in" data-erf="status">${ERS().map((x) => `<option value="${x.id}" ${r.status === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
+        <label class="ad-f"><span>Lời nhắn cho học viên</span><textarea class="ad-in" data-erf="msg" rows="3" placeholder="Ví dụ: Ảnh CCCD bị lóa, bạn chụp lại giúp trung tâm.">${esc(r.msg || '')}</textarea></label>
+        <div class="er-ad-2">${inp('sbd', 'Số báo danh')}${inp('room', 'Phòng thi, giờ thi', 'P.302, 7h30')}</div>${inp('venue', 'Địa điểm thi cụ thể', c.addr)}
+        <div class="er-ad-2">${inp('score', 'Điểm thi', r.exam === 'APTIS' ? 'Ví dụ: 152/200' : 'Ví dụ: L 6.5 R 7 W 6 S 6.5, TB 6.5')}${inp('level', 'Kết quả', r.exam === 'APTIS' ? 'Ví dụ: B2' : 'Ví dụ: Bậc 4 (B2)')}</div>
+        <label class="ad-f ad-chk"><input type="checkbox" data-erf="paid" ${r.paid ? 'checked' : ''}><span>Đã thu lệ phí (${esc(c.fee ? A.money(c.fee) : 'theo thông báo')})</span></label>
+        <label class="ad-f"><span>Ghi chú lần cập nhật (hiện trong lịch sử)</span><input class="ad-in" data-erf="hnote" placeholder="Ví dụ: Đã nộp hồ sơ lên cổng của trường"></label>
+        <div class="ad-ra">${next ? `<button class="ad-btn ghost" data-a="erstep" data-s="${next.id}">Chuyển sang “${esc(next.name)}”</button>` : ''}<button class="ad-btn pri" data-a="ersave">Lưu cập nhật</button></div></section>
+      <section class="ad-card"><h2>Thông tin thí sinh</h2><div class="er-kv">
+        ${kv('Họ và tên', esc(i.fullName))}${r.exam === 'APTIS' ? kv('Tên không dấu', esc(A.regLatin(i.fullName))) : ''}${kv('Ngày sinh', esc(A.regDmy(i.dob)))}${kv('Giới tính', esc(i.gender))}${kv('Nơi sinh', esc(i.birthPlace))}${kv('Quốc tịch', esc(i.nationality))}
+        ${kv(esc(i.idType || 'CCCD'), `${esc(erShowId ? i.idNo : A.regMask(i.idNo))} <button class="ad-btn ghost sm" data-a="erid">${erShowId ? 'Ẩn' : 'Hiện'}</button>`)}${kv('Ngày cấp', esc(A.regDmy(i.idIssue)))}${kv('Nơi cấp', esc(i.idPlace))}${kv('Hết hạn', esc(A.regDmy(i.idExpiry)))}
+        ${kv('Điện thoại', esc(i.phone))}${kv('Email', esc(i.email))}${kv('Trường, cơ quan', esc(i.org))}${kv('Mục đích', esc(i.purpose))}${kv('Nhận chứng chỉ', i.pickup === 'center' ? 'Trung tâm nhận hộ' : 'Tự nhận')}${i.special ? kv('Hỗ trợ đặc biệt', esc(i.specialNote || 'Có')) : ''}</div>
+        <div class="er-docs">${[['photo', 'Ảnh chân dung'], ['idFront', 'Mặt trước'], ['idBack', 'Mặt sau']].map(([k, t]) => r[k] ? `<button class="er-img" data-a="erimg" data-t="${t}"><img src="${r[k]}" alt="${t}"><small>${t}</small></button>` : `<span class="er-noimg">${t}: chưa có</span>`).join('')}</div></section></div>
+      <section class="ad-card flush"><table class="ad-tbl"><thead><tr><th>Thời gian</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead><tbody>${(r.hist || []).slice().reverse().map((h) => `<tr><td class="ad-nowrap">${esc(new Date(h.at).toLocaleString('vi-VN'))}</td><td>${erTag(h.s)}</td><td>${esc(h.note || '')}</td></tr>`).join('')}</tbody></table></section>`;
+  }
+  function erSave(b) {
+    const id = (location.hash.split('/')[3] || ''), L = A.examRegs.all(), r = L.find((x) => x.id === id); if (!r) return;
+    const v = {}; document.querySelectorAll('[data-erf]').forEach((el) => { v[el.dataset.erf] = el.type === 'checkbox' ? el.checked : el.value.trim(); });
+    if (b.dataset.s) v.status = b.dataset.s;
+    if (v.status === 'remind' && !v.msg) v.msg = 'Sắp đến ngày thi. Mang CCCD bản gốc, đến sớm 30 phút.';
+    const changed = v.status !== r.status;
+    ['status', 'msg', 'sbd', 'room', 'venue', 'score', 'level', 'paid'].forEach((k) => { r[k] = v[k]; });
+    r.hist = r.hist || []; if (changed || v.hnote) r.hist.push({ s: r.status, at: Date.now(), note: v.hnote || 'Trung tâm cập nhật' });
+    if (!A.examRegs.saveAll(L)) return;
+    log('Hồ sơ thi “' + ((r.info || {}).fullName || r.id) + '”: ' + A.REG_STATUS.find((x) => x.id === r.status).name);
+    A.toast('Đã lưu. Học viên thấy cập nhật khi mở app trên trình duyệt này.'); rerender();
+  }
+
   /* ---------------- Tìm kiếm toàn bộ ---------------- */
   const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
   function search() {
@@ -424,7 +488,7 @@
     let main;
     if (q.trim().length >= 2 && document.activeElement && document.activeElement.id === 'ad-q') main = search();
     else if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; route = h; main = KEYS.includes(key) ? editPage(key, dec(parts.slice(1))) : '<p>Không có mục này.</p>'; }
-    else { const id = h.startsWith('s/') ? h.slice(2) : 'dash'; route = id; const s = SEC[id]; main = id === 'publish' ? publish() : id === 'history' ? history() : id === 'reports' ? reports() : s && s.keys ? multiPage(s) : dash(); }
+    else { const id = h.startsWith('s/') ? h.slice(2) : 'dash'; route = id; const s = SEC[id]; main = id === 'publish' ? publish() : id === 'history' ? history() : id === 'reports' ? reports() : id.split('/')[0] === 'examregs' ? examRegs(id.split('/')[1]) : s && s.keys ? multiPage(s) : dash(); }
     const y = scrollY, focusId = document.activeElement && document.activeElement.id;
     root.innerHTML = shell(main);
     document.title = 'Quản trị · The Tutors';
@@ -453,6 +517,7 @@
   });
   root.addEventListener('change', (e) => {
     const t = e.target;
+    if (t.dataset.ers) { const L = A.examRegs.all(), r = L.find((x) => x.id === t.dataset.ers); if (r) { r.status = t.value; r.hist = r.hist || []; r.hist.push({ s: t.value, at: Date.now(), note: 'Trung tâm cập nhật' }); A.examRegs.saveAll(L); log('Hồ sơ thi “' + ((r.info || {}).fullName || r.id) + '” → ' + A.REG_STATUS.find((x) => x.id === t.value).name); rerender(); } return; }
     if (t.dataset.rp) { const L = A.reports(), r = L.find((x) => x.id === t.dataset.rp); if (r) { r.status = t.value; A.saveReports(L); log('Phản ánh “' + r.where + '” → ' + RST.find((x) => x[0] === t.value)[1]); rerender(); } return; }
     if (t.dataset.cover != null && t.files && t.files[0]) {
       const box = t.closest('.ad-cover'), inp = box.querySelector('[data-p]'), [key, path] = parseP(inp.dataset.p), img = new Image(), url = URL.createObjectURL(t.files[0]);
@@ -487,6 +552,11 @@
     if (a === 'menu') { document.body.classList.toggle('ad-open'); return; }
     if (a === 'save') return save();
     if (a === 'rpf') { rpFilter = b.dataset.f; return rerender(); }
+    if (a === 'erf') { erFilter = b.dataset.f; return rerender(); }
+    if (a === 'erid') { erShowId = !erShowId; return rerender(); }
+    if (a === 'erimg') { A.dialog({ title: b.dataset.t, html: `<img src="${b.querySelector('img').src}" alt="" style="max-width:100%;border-radius:10px">`, ok: 'Đóng', cls: 'dlg-md' }); return; }
+    if (a === 'ersave' || a === 'erstep') { erSave(b); return; }
+    if (a === 'erdel') { A.dialog({ title: 'Xóa hồ sơ này?', html: '<p class="muted">Xóa toàn bộ thông tin và ảnh giấy tờ của hồ sơ khỏi trình duyệt. Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.examRegs.saveAll(A.examRegs.all().filter((x) => x.id !== b.dataset.id)); log('Xóa hồ sơ thi ' + b.dataset.id); location.hash = '#/s/examregs'; } }); return; }
     if (a === 'cvclear') { const inp = b.closest('.ad-cover').querySelector('[data-p]'), [key, path] = parseP(inp.dataset.p); set(key, path, ''); markDirty(); rerender(); return; }
     if (a === 'rpdel') { A.dialog({ title: 'Xóa phản ánh này?', html: '<p class="muted">Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.saveReports(A.reports().filter((x) => x.id !== b.dataset.id)); rerender(); } }); return; }
     if (a === 'revert') { dirtyKeys().forEach((k) => { W[k] = clone(saved(k)); }); A.toast('Đã hoàn tác các thay đổi chưa lưu'); return goExisting(); }
