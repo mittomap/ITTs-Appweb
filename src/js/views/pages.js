@@ -79,12 +79,14 @@
   const lvl = (c, big) => `<span class="lvl${big ? ' big' : ''}" style="--lc:${A.LEVEL_COLORS[c.target] || '#334155'}"><small>${esc(c.lvlLabel || "Đầu ra")}</small><b>${esc(c.target)}</b></span>`;
   A.levelBadge = lvl;
   /* Thẻ khóa: bìa (tranh, không chữ) + tên khóa (kỳ thi và trình độ chỉ ghi một lần ở đây) + trạng thái, khóa đã sở hữu có tiến độ */
+  /* Giá khóa chưa mua: gói ngắn nhất làm giá chính, gói dài ghi bên dưới */
+  A.planPrice = () => { const P = A.coursePlans(); if (!P.length) return ''; const [a, ...r] = P; return `<b>${A.money(a.price)}<span class="pr-per"> / ${a.months} tháng</span></b>${r.length ? `<div class="pr-old">${r.map((p) => 'hoặc ' + A.money(p.price) + ' / ' + p.months + ' tháng').join(' · ')}</div>` : ''}`; };
   A.courseCard = (c, detail) => {
     const p = A.courseProgress(c);
     const status = !c.owned ? `<span class="tag t-gray">Chưa mua</span>` : A.courseHasLessons(c) ? `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>` : `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>`;
     const info = detail ? `<div class="c-info"><div><small>Số buổi</small><b>${c.sessions} buổi</b></div><div><small>Mỗi buổi</small><b>2 giờ</b></div><div><small>Mục tiêu</small><b>${esc(c.targetName)}</b></div><div><small>Thang điểm</small><b>${esc(c.band)}</b></div></div>` : `<p class="c-band">${c.targetName.includes(c.target) ? '' : esc(c.targetName) + ' · '}${esc(c.band)}</p>`;
     const foot = !c.owned
-      ? `<div class="price"><div class="pr-l"><b>${A.money(A.salePrice(c))}</b><div class="pr-old"><s>${A.money(c.price)}</s><em>−${Math.round(A.DISCOUNT * 100)}%</em></div><small class="muted">${c.sessions} buổi · 2 giờ/buổi</small></div><span class="btn b-r btn-sm">Mua ngay</span></div>`
+      ? `<div class="price"><div class="pr-l">${A.planPrice()}<small class="muted">${c.sessions} buổi · 2 giờ/buổi</small></div><span class="btn b-r btn-sm">Mua ngay</span></div>`
       : A.courseHasLessons(c)
         ? `<div class="stack" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${A.sessionsOf(c.id).length} buổi đã mở · ${A.upcomingOf(c.id).length} buổi sắp mở</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div><span class="btn b-r c-go">Vào khóa học ${icon.next()}</span>`
         : `<div class="stack" style="gap:10px;margin-top:auto"><span class="muted" style="font-size:13px">Bài học trên app đang được soạn, buổi nào xong sẽ mở ngay.</span><span class="btn b-o c-go">Xem khóa ${icon.next()}</span></div>`;
@@ -193,11 +195,11 @@
         <div class="row" style="justify-content:flex-start;gap:14px;flex-wrap:nowrap;margin-top:10px">${A.levelBadge(c, true)}<h2 style="margin:0">${esc(A.courseName(c))}<small class="h-sub">${esc(A.COURSE_INFO[c.id] ? A.COURSE_INFO[c.id].name : c.targetName + ' · ' + c.band)}</small></h2></div>
         <p>${esc(c.short)}</p>
         <p class="muted" style="font-size:13px;margin:6px 0 0">${icon.clock ? icon.clock(13) + ' ' : ''}Bài học trên app của khóa này đang được soạn, buổi nào xong sẽ mở ngay.${c.owned ? ' Trong lúc chờ, bạn vẫn học tiếp khóa đang học, Luyện tập và Thi thử như bình thường.' : ''}</p></div>
-        ${c.owned ? `<div class="stack" style="gap:8px"><a class="btn b-o" href="#/khoa-hoc/${A.MAIN_COURSE}">Học tiếp ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}</a><a class="btn b-link" href="#/luyen-tap">Luyện tập</a></div>` : `<div class="price big"><div class="pr-l"><span class="pr-k">Mua ngay với giá ưu đãi ${Math.round(A.DISCOUNT * 100)}%, chỉ còn</span><b>${A.money(A.salePrice(c))}</b><div class="pr-old"><s>${A.money(c.price)}</s><em>−${Math.round(A.DISCOUNT * 100)}%</em></div></div><button class="btn b-r" data-buy="${c.id}">Mua ngay</button></div>`}</section>`;
+        ${c.owned ? `<div class="stack" style="gap:8px"><a class="btn b-o" href="#/khoa-hoc/${A.MAIN_COURSE}">Học tiếp ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}</a><a class="btn b-link" href="#/luyen-tap">Luyện tập</a></div>` : `<div class="price big"><div class="pr-l"><span class="pr-k">Gói App Tự học cho khóa này</span>${A.planPrice()}</div><button class="btn b-r" data-buy="${c.id}">Mua ngay</button></div>`}</section>`;
     return {
       title: A.courseName(c), crumb: ['#/khoa-hoc', 'Khóa học'], edit: () => '#/soan/khoa-hoc/' + c.id,
       onClick(b) {
-        if (b.dataset.buy) window.dispatchEvent(new CustomEvent('tutor:open', { detail: `Mình muốn mua khóa ${A.courseName(c)} với giá ưu đãi ${A.money(A.salePrice(c))}.` }));
+        if (b.dataset.buy) window.dispatchEvent(new CustomEvent('tutor:open', { detail: `Mình muốn mua khóa ${A.courseName(c)} (Gói App Tự học: ${A.coursePlans().map((p) => p.months + ' tháng ' + A.money(p.price)).join(' hoặc ')}).` }));
         if (b.hasAttribute('data-allses')) { all = !all; return true; }
       },
       html: () => hero() + (A.COURSE_INFO[c.id] ? A.courseDetail(c, all) : `<div class="card pad"><p class="muted">Thông tin chi tiết của khóa này đang được cập nhật.</p></div>`)

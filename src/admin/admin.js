@@ -65,7 +65,7 @@
       { id: 'QTYPES', name: 'Dạng câu hỏi', ic: 'test', desc: 'Tên dạng câu và mẹo hiện cạnh lời giải thích, dùng để thống kê điểm yếu.', cols: ['name', 'skill', 'tip'], one: 'dạng câu' }
     ] },
     { g: 'Thông tin khóa & kỳ thi', ic: 'course', items: [
-      { id: 'COURSES', name: 'Khóa học', desc: 'Các khóa hiển thị ở trang Khóa học và cửa hàng: tên, mục tiêu, số buổi, giá niêm yết.', cols: ['id', 'exam', 'targetName', 'sessions', 'price'], one: 'khóa học' },
+      { id: 'COURSES', name: 'Khóa học', desc: 'Các khóa hiển thị ở trang Khóa học: tên, mục tiêu, số buổi. Giá khóa lấy theo Gói App tự học.', cols: ['id', 'exam', 'targetName', 'sessions'], one: 'khóa học' },
       { id: 'COURSE_INFO', name: 'Giới thiệu khóa', desc: 'Trang giới thiệu từng khóa: dành cho ai, trọng tâm, học xong làm được gì, tài liệu, mốc kiểm tra.', cols: ['name', 'from', 'to', 'weeks'], one: 'khóa' },
       /* Lộ trình, nội dung buổi, đề luyện tập, đề thi thử: soạn ở trình soạn trực quan (#/soan). Giữ mục ẩn để link cũ và kết quả tìm kiếm chuyển thẳng sang đúng chỗ trong trình soạn. */
       { id: 'SYLLABUS', hidden: true, href: '#/soan/khoa-hoc', name: 'Lộ trình buổi học', desc: 'Danh sách buổi của từng khóa, gồm cả các buổi đang cập nhật nội dung.', one: 'lộ trình' },
@@ -89,9 +89,9 @@
       { id: 'COPY_EXTRA', name: 'Bài chép mẫu', desc: 'Đoạn mẫu bổ sung cho Luyện gõ nhanh và Nghe chép chính tả.', cols: ['lv', 'title'], one: 'bài chép' }
     ] },
     { g: 'Gói & giá', ic: 'price', items: [
-      { id: 'APP_PLANS', name: 'Gói App tự học', desc: 'Các gói thời hạn App bán trong cửa hàng.', cols: ['id', 'name', 'months', 'price'], one: 'gói' },
+      { id: 'APP_PLANS', name: 'Gói App tự học', desc: 'Giá bán khóa học: mua khóa là mua gói App 6 hoặc 12 tháng cho khóa đó. Gói có Mentor là Combo Toàn diện.', cols: ['id', 'name', 'months', 'price'], one: 'gói' },
       { id: 'mentor', name: 'Mentor', desc: 'Gói mentor theo buổi và theo tháng.', keys: ['MENTOR_PRICE', 'MENTOR', 'MENTOR_MONTHLY'] },
-      { id: 'pricing', name: 'Giá & ưu đãi chung', desc: 'Giá module mặc định, mức giảm, gia hạn, tháng tặng thêm, combo chấm bài.', keys: ['MODULE_PRICE', 'MODULE_OFF', 'DISCOUNT', 'COMBO', 'RENEW', 'EXTRA_MONTHS', 'COURSE_PAID', 'MAIN_COURSE'] }
+      { id: 'pricing', name: 'Giá module & tài khoản mẫu', desc: 'Giá module mặc định, mức giảm khi mua từ 2 module, khóa chính của tài khoản mẫu.', keys: ['MODULE_PRICE', 'MODULE_OFF', 'MAIN_COURSE'] }
     ] },
     { g: 'Đăng ký thi', ic: 'reg', items: [
       { id: 'examregs', name: 'Hồ sơ đăng ký thi', ic: 'reg' },
@@ -115,15 +115,13 @@
     COURSE_SESSIONS: 'Nội dung buổi học các khóa khác', EXAMS: 'Kỳ thi', PATHS: 'Lộ trình khóa theo kỳ thi', VSTEP_FORMAT: 'Cấu trúc đề VSTEP', VSTEP_LEVELS: 'Quy đổi điểm VSTEP', LEVEL_COLORS: 'Màu theo trình độ',
     WORD_PIC: 'Hình riêng theo từ', TOPIC_ART: 'Hình & màu chủ đề', POS: 'Từ loại (viết tắt)',
     MENTOR_PRICE: 'Giá một buổi mentor lẻ', MENTOR: 'Mentor theo buổi', MENTOR_MONTHLY: 'Mentor theo tháng',
-    MODULE_PRICE: 'Giá mặc định mỗi module', MODULE_OFF: 'Giảm khi mua từ 2 module', DISCOUNT: 'Mức giảm giá khóa học', COMBO: 'Combo chấm bài', RENEW: 'Ưu đãi gia hạn',
-    EXTRA_MONTHS: 'Tháng tặng thêm vào hạn tài khoản', COURSE_PAID: 'Giá khóa đã mua (tài khoản mẫu)', MAIN_COURSE: 'Khóa chính của tài khoản mẫu'
+    MODULE_PRICE: 'Giá mặc định mỗi module', MODULE_OFF: 'Giảm khi mua từ 2 module',
+    MAIN_COURSE: 'Khóa chính của tài khoản mẫu'
   };
   KEYS.forEach((k) => { if (!KEY_NAME[k] && SEC[k]) KEY_NAME[k] = SEC[k].name; });
   const KEY_HELP = {
     MODULE_PRICE: 'Giá gợi ý khi thêm module mới. Giá đang bán của từng module chỉnh ở mục Danh sách module.',
     MODULE_OFF: 'Tỉ lệ, ví dụ 0.1 là giảm 10% tổng tiền khi mua từ 2 module trở lên.',
-    DISCOUNT: 'Tỉ lệ giảm so với giá niêm yết của khóa, ví dụ 0.3 là giảm 30%.',
-    RENEW: 'Gia hạn theo số tháng, “Tỉ lệ” là phần trăm giá khóa phải trả (0.5 = 50%).',
     MAIN_COURSE: 'Mã khóa, ví dụ vstep-b1.', WORD_PIC: 'Từ (viết thường) → emoji hiện trên flashcard.',
     TOPIC_ART: 'Tên chủ đề hoặc “Buổi n” → hình đại diện và 2 màu nền.', LEVEL_COLORS: 'Trình độ → màu huy hiệu.'
   };
@@ -176,8 +174,8 @@
   const match = (p, q) => { const a = p.split('.'), b = q.split('.'); return a.length === b.length && a.every((x, i) => x === '*' ? true : x === b[i]); };
   const tupleLabels = (key, path) => { const t = TUPLES.find((x) => match(x[0], pat(key, path)) || match(x[0].replace(/\.\*$/, '.*'), pat(key, path))); return t ? t[1] : null; };
   /* Ô dữ liệu là map (khóa do người dùng đặt) */
-  const MAPS = ['COURSE_INFO', 'SYLLABUS', 'EXAMS', 'PATHS', 'LEVEL_COLORS', 'QTYPES', 'WORD_PIC', 'TOPIC_ART', 'POS', 'MODULES', 'COURSE_PAID', 'BUDDIES', 'BUBBLES', 'BUBBLES.*', 'BUDDIES.*.lines', 'EXTRA_MONTHS'];
-  const FIXED_KEYS = ['MODULES', 'BUDDIES', 'BUBBLES', 'BUBBLES.*', 'BUDDIES.*.lines', 'EXTRA_MONTHS', 'QTYPES'];
+  const MAPS = ['COURSE_INFO', 'SYLLABUS', 'EXAMS', 'PATHS', 'LEVEL_COLORS', 'QTYPES', 'WORD_PIC', 'TOPIC_ART', 'POS', 'MODULES', 'BUDDIES', 'BUBBLES', 'BUBBLES.*', 'BUDDIES.*.lines'];
+  const FIXED_KEYS = ['MODULES', 'BUDDIES', 'BUBBLES', 'BUBBLES.*', 'BUDDIES.*.lines', 'QTYPES'];
   const isMap = (key, path) => MAPS.some((m) => match(m, pat(key, path)));
   const fixedKeys = (key, path) => FIXED_KEYS.some((m) => match(m, pat(key, path)));
   const keyLabel = (key, path, k) => {

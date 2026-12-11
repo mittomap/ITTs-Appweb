@@ -1,5 +1,5 @@
-/* Thời hạn tài khoản (6 hoặc 12 tháng) và danh sách khóa/gói đã mua. Dữ liệu mẫu cho bản demo.
-   Quy tắc: mỗi gói, khóa, module, combo mua thêm cộng đúng số tháng ghi trong gói vào hạn dùng. */
+/* Thời hạn từng khóa (Gói App Tự học 6 hoặc 12 tháng), Mentor, Module và danh sách đã mua. Dữ liệu mẫu cho bản demo.
+   Quy tắc: mỗi khóa có hạn riêng; gói App mua thêm cộng đúng số tháng của gói vào khóa được chọn. Mentor và Module không cộng tháng. */
 (function (A) {
   const { esc, icon, store } = A;
   const DAY = 864e5;
@@ -7,17 +7,9 @@
   const addM = (d, m) => { const x = new Date(d), day = x.getDate(); x.setDate(1); x.setMonth(x.getMonth() + m); x.setDate(Math.min(day, new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); return x; };
   A.fmtDate = (d) => new Date(d).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
-  /* Số tháng cộng thêm cho từng loại sản phẩm (số tạm, team chỉnh tại đây) */
-  /* Giá gia hạn tính theo giá mua ban đầu của các khóa đang sở hữu (gói gốc 6 tháng).
-     3 tháng = 30% · 6 tháng = 50% · 12 tháng = 80% giá gốc; gói càng dài càng rẻ theo tháng. Làm tròn 10.000đ. */
-  A.RENEW = [{ months: 3, rate: 0.3 }, { months: 6, rate: 0.5 }, { months: 12, rate: 0.8 }];
-  A.COURSE_PAID = { 'Khóa VSTEP B1': 4500000, 'Khóa VSTEP B2': 5000000 };
-  const round10k = (n) => Math.round(n / 10000) * 10000;
-  A.renewBase = () => A.account().items.filter((x) => x.kind === 'Khóa học').map((x) => [x.name, x.price || A.COURSE_PAID[x.name] || 0]);
-  A.renewPlans = () => { const base = A.renewBase().reduce((s, x) => s + x[1], 0); return A.RENEW.map((r) => ({ id: 'm' + r.months, name: 'Gia hạn ' + r.months + ' tháng', kind: 'Gói gia hạn · ' + Math.round(r.rate * 100) + '% giá gốc', months: r.months, rate: r.rate, price: round10k(base * r.rate), perMonth: round10k(base * r.rate / r.months) })); };
-  A.EXTRA_MONTHS = { module: 3, combo: 3, course: 6 };
-  A.COMBO = { name: 'Chấm 10 bài 1-1 / Mock test', price: 2000000 };
-  /* Bảng giá niêm yết (team gửi 10/12) */
+  /* Bảng giá niêm yết theo bảng "Cấu trúc gói sản phẩm" của sales (PKG-01…06).
+     Mua khóa = mua Gói App Tự học cho khóa đó; gia hạn cũng theo các gói này, cộng tháng cho đúng khóa đã chọn.
+     Combo Toàn diện: bảng sales ghi 1.990.000đ, anh đã chốt hạ còn 1.690.000đ (10/12). */
   A.APP_PLANS = [
     { id: 'pkg05', name: 'Combo Toàn diện', sub: 'App 6 tháng + Mentor không giới hạn 3 tháng · tiết kiệm 150.000đ', price: 1690000, months: 6, mentorMonths: 3, best: true, hero: true },
     { id: 'pkg01', name: 'App Tự học 6 tháng', sub: '81.700đ/tháng', price: 490000, months: 6 },
@@ -33,8 +25,8 @@
     if (!st.account || !st.account.v2) {
       const now = d0(Date.now());
       st.account = { v2: 1, items: [
-        { name: 'Khóa VSTEP B1', cid: 'vstep-b1', kind: 'Khóa học', at: +now - 157 * DAY, months: 6, price: 4500000 },
-        { name: 'Khóa VSTEP B2', cid: 'vstep-b2', kind: 'Khóa học', at: +now - 40 * DAY, months: 12, price: 5000000 }
+        { name: 'Khóa VSTEP B1', cid: 'vstep-b1', kind: 'Khóa học', at: +now - 157 * DAY, months: 6, price: 490000 },
+        { name: 'Khóa VSTEP B2', cid: 'vstep-b2', kind: 'Khóa học', at: +now - 40 * DAY, months: 12, price: 790000 }
       ] };
       store.save();
     }
@@ -51,14 +43,14 @@
   const plusSvg = (s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`;
   const state = (left) => left <= 0 ? ['t-red', 'Đã hết hạn'] : left <= 30 ? ['t-amb', 'Sắp hết hạn'] : ['t-grn', 'Đang hoạt động'];
 
-  /* Mentor: tính theo buổi (dữ liệu giá đã chốt: 120.000đ/buổi, combo 5 buổi giảm 10%) */
+  /* Mentor theo buổi (anh chốt 10/12: 120.000đ/buổi, combo 5 buổi giảm 10%); chấm 10 bài 1-1 / Mock test = PKG-06 */
   A.MENTOR_PRICE = 120000;
   A.MENTOR = [
     { id: 'mt1', name: 'Buổi lẻ', qty: true, months: 0, sub: '120.000đ/buổi' },
     { id: 'mt5', name: 'Combo 5 buổi', price: 540000, months: 0, sub: 'Giảm 10% · gốc 600.000đ', best: true },
     { id: 'combo', name: 'Chấm 10 bài 1-1 / Mock test', price: 2000000, months: 0, sub: 'Cùng giáo viên, chấm và chữa Viết, Nói' }
   ];
-  /* Mentor theo tháng (giá tạm): số buổi cố định mỗi tuần, ưu đãi so với mua lẻ 120.000đ/buổi */
+  /* Mentor không giới hạn theo tháng (PKG-03, PKG-04 trong bảng sales) */
   A.MENTOR_MONTHLY = [
     { id: 'mu1', name: 'Không giới hạn 1 tháng', sub: 'Hỏi bài, chữa bài với Mentor không giới hạn', price: 500000 },
     { id: 'mu3', name: 'Không giới hạn 3 tháng', sub: '450.000đ/tháng · tiết kiệm 150.000đ', price: 1350000, best: true }
