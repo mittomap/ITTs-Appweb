@@ -144,3 +144,10 @@ code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:13px}
   .ad-li{flex-wrap:wrap}.ad-li .ad-acts{width:100%;justify-content:flex-end;padding:0}
   .ad-stat b{font-size:20px}
 }
+.ad-badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:11.5px;font-weight:700;display:inline-grid;place-items:center;flex:none}
+.ad-chips{display:flex;gap:8px;flex-wrap:wrap}
+.ad-chip{height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--mute);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.ad-chip small{min-width:20px;height:20px;border-radius:999px;background:var(--soft);display:inline-grid;place-items:center;font-size:11.5px;padding:0 6px}
+.ad-chip[aria-pressed=true]{border-color:var(--red);background:var(--redT);color:var(--redI)}
+.ad-rp td{vertical-align:top}.ad-rp .ad-st{min-width:130px}
+.ad-ra{display:flex;gap:4px;align-items:center;justify-content:flex-end}

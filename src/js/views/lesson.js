@@ -75,7 +75,8 @@
       const cur = s.id === sid && pi === L.part;
       const state = !open ? 'locked' : passed ? 'passed' : d ? 'doing' : 'new';
       const dot = !open ? icon.lock(14) : passed ? icon.check(16) : pi + 1;
-      const meta = !open ? `${icon.lock(12)} Cần đạt 90% phần ${pi}` : passed ? `Đã đạt ${pct}%` : d ? `${d}/${n} hoạt động · ${pct}% đúng` : `${n} hoạt động · ${p.mins} phút`;
+      const ok = Object.values(res).filter(Boolean).length;
+      const meta = !open ? `${icon.lock(12)} Cần đạt 90% phần ${pi}` : passed ? `Đã đạt ${pct}%` : d ? `Đã làm ${d}/${n} · đúng ${ok}/${n}` : `${n} hoạt động · ${p.mins} phút`;
       const attr = s.id === sid ? `data-part="${pi}"` : `data-goto="${s.id}:${pi}"`;
       return `<button class="l-item st-${state}" ${attr} aria-current="${cur ? 'page' : 'false'}" ${open ? '' : 'aria-disabled="true"'} aria-label="Buổi ${s.no}, phần ${pi + 1}: ${esc(p.name)}. ${open ? (d + ' trên ' + n + ' hoạt động đã làm') : 'Đang khóa'}">
         <span class="dot">${dot}</span>
@@ -258,7 +259,7 @@
           <div class="chips"><span style="color:#9A5B00;background:#FFF4E0">+${ps.xp} XP</span><span style="color:#C2410C;background:#FFE8DC">Combo cao nhất: ${ps.best}</span></div>
           <p>Bạn làm đúng <b>${score}/${T}</b> hoạt động.</p><div class="bar" style="width:min(100%,480px);height:16px"><i style="width:${Math.round(r * 100)}%"></i></div>
           <div class="chips" style="margin-top:8px"><button class="btn b-o" data-act="prev">‹ Xem lại câu cuối</button>${wrongs.length ? `<button class="btn b-r" data-act="redo">↻ Làm lại ${wrongs.length} câu sai</button>` : ''}<button class="btn b-o" data-act="restart">Làm lại cả phần</button>${pass ? `<button class="btn b-r" data-act="nextpart">${last ? 'Tự đánh giá →' : 'Học bước tiếp →'}</button>` : `<button class="btn b-x" disabled>${icon.lock(16)} ${last ? 'Tự đánh giá' : 'Phần tiếp'} đang khóa</button>`}</div>
-          ${pass ? '' : `<p class="lock-msg">${icon.lock(14)} Cần đúng ít nhất ${need}/${T} hoạt động (90%) để mở ${last ? 'Tự đánh giá' : 'phần tiếp theo'}. Bấm <b>Làm lại câu sai</b> để chỉ làm lại những trang chưa đúng.</p>`}</div></div>`;
+          ${pass ? '' : `<p class="lock-msg">${icon.lock(14)} Cần đúng ít nhất <b>${need}/${T}</b> hoạt động để mở ${last ? 'Tự đánh giá' : 'phần tiếp theo'}${need === T ? ' (mốc mở khóa là đúng từ 90%, phần này có ' + T + ' hoạt động nên cần đúng hết)' : ' (mốc mở khóa là đúng từ 90%)'}. Bấm <b>Làm lại câu sai</b> để chỉ làm lại những trang chưa đúng.</p>`}</div></div>`;
       }
       const q = page(), pct = Math.round(Object.keys(ps.res).length / T * 100);
       const label = q.type || KIND[q.kind][0];
@@ -272,7 +273,7 @@
           <span class="stat" style="color:#E03131">${HEART}<span class="vh">Số tim</span>${ps.hearts}</span>
           <button class="nav" data-act="prev" aria-label="Hoạt động trước" ${ps.qi === 0 ? 'disabled' : ''}>${PREV}</button>
           <button class="nav" data-act="next" aria-label="Hoạt động tiếp theo">${icon.next()}</button></div>
-        <div class="qb"><div class="row" style="align-items:flex-start"><span class="tag up ${KIND[q.kind][1]}">${esc(label)}</span>${ps.redo && ps.redo.includes(ps.qi) ? `<span class="tag t-amb">Làm lại câu sai ${ps.redo.indexOf(ps.qi) + 1}/${ps.redo.length}</span>` : ''}<button class="btn b-link" data-act="askteacher">Hỏi giáo viên câu này</button></div>
+        <div class="qb"><div class="row" style="align-items:flex-start"><span class="tag up ${KIND[q.kind][1]}">${esc(label)}</span>${ps.redo && ps.redo.includes(ps.qi) ? `<span class="tag t-amb">Làm lại câu sai ${ps.redo.indexOf(ps.qi) + 1}/${ps.redo.length}</span>` : ''}<button class="btn b-link" data-act="askteacher">Hỏi giáo viên câu này</button>${A.reportBtn({ where: `Buổi ${S.no} · Phần ${L.part + 1} (${part().name}) · Hoạt động ${ps.qi + 1}`, key: 'VSTEP_SESSIONS', path: [A.VSTEP_SESSIONS.indexOf(S), 'parts', L.part, 'pages', ps.qi] })}</div>
           <h3>${esc(prompt)}</h3>${G.checked ? '' : A.buddySay('think', ps.qi + L.part)}${sub}${q.s ? `<div class="sent">${esc(q.s)}</div>` : ''}
           ${q.pic && A.art[q.pic] ? `<div class="pic"><div>${A.art[q.pic]()}</div></div>` : ''}
           ${q.kind === 'mc' && (q.passage || q.audio) ? '' : ''}</div>

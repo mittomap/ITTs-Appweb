@@ -3,7 +3,7 @@
   if (window.ITTS_ADMIN) return; /* trang quản trị chỉ dùng dữ liệu, không chạy giao diện học viên */
   const { esc, store } = A;
   const key = (d) => { const x = new Date(d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
-  const isoKey = (d) => new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10);
+  const isoKey = (d) => A.dayKey(d);
   const act = () => store.get().activity || {};
   const shields = () => { const st = store.get(); if (st.streakShield == null) { st.streakShield = 1; store.save(); } return st.streakShield; };
   const flame = (s, on) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 3.5 5 5.6 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.4 2-4.3.2 1.5 1 2.6 2.2 3C11 8.5 11.3 5 12 2z" fill="${on ? '#F97316' : 'var(--line2)'}"/><path d="M12 13c.8 1.3 2.2 2 2.2 3.6a2.2 2.2 0 0 1-4.4 0c0-1 .6-1.8 1.2-2.3.1.6.5 1 1 1.1-.2-.8-.2-1.6 0-2.4z" fill="${on ? '#FDBA74' : 'var(--card)'}"/></svg>`;

@@ -37,7 +37,7 @@
       let n = 0; const d = new Date();
       if (!S.activity[A.today()]) d.setDate(d.getDate() - 1);
       for (;;) {
-        const k = d.toISOString().slice(0, 10);
+        const k = A.dayKey(d);
         if (!S.activity[k]) break;
         n++; d.setDate(d.getDate() - 1);
       }

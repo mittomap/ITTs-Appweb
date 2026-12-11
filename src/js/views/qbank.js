@@ -135,7 +135,7 @@
         <div class="row"><span class="muted">${daily ? 'Luyện nhanh 5 phút' : 'Luyện dạng ' + esc(M.name)} · ${qi + 1}/${Q.length}</span><span class="tag t-gray">${esc(M.name)}</span>${daily ? `<span class="timer" id="dr-t">${icon.clock(16)} <span>${A.fmt(Math.max(0, 300 - Math.floor((Date.now() - t0) / 1000)))}</span></span>` : ''}</div>
         <div class="bar" style="height:8px"><i style="width:${Math.round(qi / Q.length * 100)}%"></i></div>
         ${ctx}
-        <h4>${esc(q.p)}</h4>
+        <div class="eq-h"><h4>${esc(q.p)}</h4>${A.reportBtn({ where: `${T.title} · Câu ${Q[qi].i + 1}`, key: 'PRACTICE', path: [A.PRACTICE.indexOf(T), 'qs', Q[qi].i] }, 'sm')}</div>
         <div class="opts">${q.opts.map((o, k) => { let cl = ''; if (pick != null && k === q.a) cl = 'good'; else if (pick === k) cl = 'bad'; return `<button class="opt ${cl}" data-pk="${k}" ${pick != null ? 'disabled' : ''}><span class="key">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>
         ${pick != null ? A.qExplain(T, q, pick) + `<div class="chips"><button class="btn b-r" data-act="next">${qi + 1 < Q.length ? 'Câu tiếp' : 'Xem kết quả'} ${icon.next(16)}</button></div>` : ''}
         <small class="muted">Từ đề: ${esc(T.title)}</small></section>`;
