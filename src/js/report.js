@@ -38,8 +38,10 @@
       if (!ok) return;
       /* hộp thoại đã đóng: dùng giá trị đã ghi lại trong lúc mở */
       const v = last;
+      /* Vị trí trong trình soạn (#/soan/...) của trang đang xem, để admin bấm "Sửa nội dung" là mở đúng hoạt động / kỹ năng */
+      let edAt = null; try { const cv = A.curView && A.curView(); edAt = cv && cv.edit ? cv.edit() : null; } catch (e) { edAt = null; }
       const list = A.reports();
-      list.push({ id: 'r' + Date.now().toString(36), at: Date.now(), where: o.where, key: o.key || null, path: o.path || null, link: o.link || location.hash, reason: A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], q: v.q || '', text: v.text || '', status: 'new' });
+      list.push({ id: 'r' + Date.now().toString(36), at: Date.now(), where: o.where, key: o.key || null, path: o.path || null, link: o.link || location.hash, reason: A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], q: v.q || '', text: v.text || '', status: 'new', ed: edAt });
       save(list); setDraft(curKey, null);
       A.toast('Cảm ơn bạn! Đội nội dung sẽ kiểm tra và sửa sớm.');
     });

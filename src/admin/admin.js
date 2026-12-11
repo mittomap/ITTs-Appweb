@@ -439,17 +439,31 @@
   /* ---------------- Phản ánh của học viên ---------------- */
   const RST = [['new', 'Mới', 'red'], ['doing', 'Đang xử lý', 'amb'], ['fixed', 'Đã sửa', 'grn'], ['skip', 'Bỏ qua', '']];
   let rpFilter = 'new';
+  /* Phản ánh → đúng chỗ trong trình soạn: vị trí trang lúc gửi (r.ed) + số câu học viên ghi (r.q) */
+  function rpEdit(r) {
+    const n = parseInt(String(r.q || '').replace(/\D+/g, ' ').trim().split(' ')[0], 10);
+    let h = r.ed && /^#\/soan\//.test(r.ed) ? r.ed : r.key && KEYS.includes(r.key) && Array.isArray(r.path) && get(r.key, r.path) !== undefined ? (STUDIO_KEYS.includes(r.key) ? studioHash(r.key, r.path) : enc(r.key, r.path)) : '';
+    if (!h || !(n > 0)) return h;
+    const seg = h.replace('#/soan/', '').split('/');
+    if (seg[0] === 'luyen-tap' && seg.length === 3) { const T = W.PRACTICE[+seg[2]]; if (T && T.qs && n <= T.qs.length) return h + '/' + (n - 1); }
+    if (seg[0] === 'thi-thu' && seg.length >= 3) {
+      const T = W.MOCKS[+seg[1]], sec = +seg[2], i = n - 1; if (!T) return h;
+      if (T.secs) { const S = T.secs[sec]; if (!S) return h; let k = i; for (let p = 0; p < S.parts.length; p++) { const P = S.parts[p], c = (P.qs || P.items || P.form || []).length; if (k < c) return '#/soan/thi-thu/' + seg[1] + '/' + sec + '/' + p + '/' + k; k -= c; } return h; }
+      if (sec === 0) { if (i < T.L.p1.length) return '#/soan/thi-thu/' + seg[1] + '/0/0/' + i; let k = i - T.L.p1.length; for (const [x, key] of [[1, 'p2'], [2, 'p3']]) for (let g = 0; g < T.L[key].length; g++) { const c = T.L[key][g].qs.length; if (k < c) return '#/soan/thi-thu/' + seg[1] + '/0/' + x + '/' + g + '/' + k; k -= c; } }
+      if (sec === 1) { let k = i; for (let p = 0; p < T.R.length; p++) { const c = T.R[p].qs.length; if (k < c) return '#/soan/thi-thu/' + seg[1] + '/1/' + p + '/' + k; k -= c; } }
+    }
+    return h;
+  }
   function reports() {
     const all = A.reports().slice().reverse(), cnt = (k) => all.filter((r) => r.status === k).length;
     const list = rpFilter === 'all' ? all : all.filter((r) => r.status === rpFilter);
-    const canOpen = (r) => r.key && KEYS.includes(r.key) && Array.isArray(r.path) && get(r.key, r.path) !== undefined;
     return `<div class="ad-ph"><div><h1>Phản ánh của học viên</h1><p class="ad-mute">Học viên bấm “Phản ánh” ở từng câu, hoạt động hoặc bài thi. Mỗi phản ánh kèm vị trí để mở đúng nội dung cần sửa. Bản demo chưa có máy chủ nên chỉ thấy phản ánh gửi từ trình duyệt này.</p></div></div>
       <div class="ad-chips" role="group" aria-label="Lọc theo trạng thái">${[['all', 'Tất cả', all.length]].concat(RST.map((x) => [x[0], x[1], cnt(x[0])])).map((x) => `<button class="ad-chip" data-a="rpf" data-f="${x[0]}" aria-pressed="${rpFilter === x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('')}</div>
       <section class="ad-card flush"><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl ad-rp"><thead><tr><th>Thời gian</th><th>Vị trí</th><th>Loại phản hồi</th><th>Mô tả của học viên</th><th>Trạng thái</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
       ${list.map((r) => `<tr><td class="ad-nowrap">${esc(new Date(r.at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }))}</td>
         <td><b>${esc(r.where)}</b>${r.q ? `<br><small class="ad-mute">Câu ${esc(r.q)}</small>` : ''}</td><td>${esc(r.reason)}</td><td>${r.text ? esc(r.text) : '<span class="ad-mute">(không có)</span>'}</td>
         <td><select class="ad-in ad-st" data-rp="${esc(r.id)}" aria-label="Trạng thái">${RST.map((x) => `<option value="${x[0]}" ${r.status === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></td>
-        <td class="act"><div class="ad-ra">${canOpen(r) ? `<a class="ad-btn ghost sm" href="${enc(r.key, r.path)}">${IC.edit} Sửa nội dung</a>` : ''}<a class="ad-ib" href="${appHref(r.link || '')}"${appTarget} aria-label="Xem trong app">${IC.ext}</a><button class="ad-ib danger" data-a="rpdel" data-id="${esc(r.id)}" aria-label="Xóa phản ánh">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="6" class="ad-empty">${rpFilter === 'new' ? 'Không có phản ánh mới.' : 'Không có phản ánh nào.'}</td></tr>`}</tbody></table></div></section>`;
+        <td class="act"><div class="ad-ra">${rpEdit(r) ? `<a class="ad-btn ghost sm" href="${rpEdit(r)}">${IC.edit} Sửa nội dung</a>` : ''}<a class="ad-ib" href="${appHref(r.link || '')}"${appTarget} aria-label="Xem trong app">${IC.ext}</a><button class="ad-ib danger" data-a="rpdel" data-id="${esc(r.id)}" aria-label="Xóa phản ánh">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="6" class="ad-empty">${rpFilter === 'new' ? 'Không có phản ánh mới.' : 'Không có phản ánh nào.'}</td></tr>`}</tbody></table></div></section>`;
   }
 
   /* ---------------- Tốc độ học (số liệu đo ở app, xem src/js/pace.js) ---------------- */
@@ -556,7 +570,7 @@
     KEYS.forEach((k) => walk(k, [], W[k]));
     const target = (key, path) => { let p = path.slice(0, -1); while (p.length) { const par = get(key, p.slice(0, -1)), v = get(key, p); if (!isScalar(v) && !(Array.isArray(v) && v.every(isScalar)) && !(Array.isArray(v) && Array.isArray(par) && v.every(isScalar) && v.length <= 4)) break; p = p.slice(0, -1); } return p; };
     const hl = (s) => { const n = norm(s), i = n.indexOf(nq); if (i < 0) return esc(s.slice(0, 140)); const a = Math.max(0, i - 50); return (a ? '…' : '') + esc(s.slice(a, i)) + '<mark>' + esc(s.slice(i, i + nq.length)) + '</mark>' + esc(s.slice(i + nq.length, i + nq.length + 80)) + (s.length > i + nq.length + 80 ? '…' : ''); };
-    return `<div class="ad-ph"><div><h1>Kết quả tìm “${esc(q)}”</h1><p class="ad-mute">${out.length >= 80 ? 'Hơn 80' : out.length} kết quả trong toàn bộ nội dung.</p></div></div><section class="ad-card flush"><ul class="ad-res">${out.map(([k, p, s]) => { const t = target(k, p); return `<li><a href="${enc(k, t)}" data-hl="${esc(q)}"><small>${esc(KEY_NAME[k] || k)}${t.map((x, i) => ' › ' + esc(crumbLabel(k, t, i))).join('')}</small><span>${hl(s)}</span></a></li>`; }).join('') || '<li class="ad-empty">Không tìm thấy.</li>'}</ul></section>`;
+    return `<div class="ad-ph"><div><h1>Kết quả tìm “${esc(q)}”</h1><p class="ad-mute">${out.length >= 80 ? 'Hơn 80' : out.length} kết quả trong toàn bộ nội dung.</p></div></div><section class="ad-card flush"><ul class="ad-res">${out.map(([k, p, s]) => { const t = target(k, p); return `<li><a href="${STUDIO_KEYS.includes(k) ? studioHash(k, p) : enc(k, t)}" data-hl="${esc(q)}"><small>${esc(KEY_NAME[k] || k)}${t.map((x, i) => ' › ' + esc(crumbLabel(k, t, i))).join('')}</small><span>${hl(s)}</span></a></li>`; }).join('') || '<li class="ad-empty">Không tìm thấy.</li>'}</ul></section>`;
   }
 
   /* ---------------- Vẽ và điều hướng ---------------- */
@@ -569,7 +583,14 @@
     if (key === 'VSTEP_SESSIONS') return '#/soan/khoa-hoc/' + MAIN + (n(0) != null ? tail(n(0), path[1] === 'parts' ? n(2) : null, path[1] === 'parts' && path[3] === 'pages' && n(2) != null ? n(4) : null) : '');
     if (key === 'SYLLABUS') return '#/soan/khoa-hoc' + (path[0] != null ? '/' + encodeURIComponent(path[0]) + (n(1) != null ? '/' + n(1) : '') : '');
     if (key === 'PRACTICE') { const t = n(0) != null && W.PRACTICE[n(0)]; return '#/soan/luyen-tap' + (t ? '/' + t.skill + '/' + n(0) + (path[1] === 'qs' && n(2) != null ? '/' + n(2) : '') : ''); }
-    return '#/soan/thi-thu' + (n(0) != null && W.MOCKS[n(0)] ? '/' + n(0) : '');
+    const mi = n(0), T = mi != null && W.MOCKS[mi]; if (!T) return '#/soan/thi-thu';
+    const b = '#/soan/thi-thu/' + mi, at = (i) => path[i];
+    if (T.secs) return b + (at(1) === 'secs' && n(2) != null ? '/' + n(2) + (at(3) === 'parts' && n(4) != null ? '/' + n(4) + (/^(qs|items|form)$/.test(at(5)) && n(6) != null ? '/' + n(6) : '') : '') : '');
+    if (at(1) === 'L') { if (at(2) === 'p1') return b + '/0/0' + (n(3) != null ? '/' + n(3) : ''); if (at(2) === 'p2' || at(2) === 'p3') return b + '/0/' + (at(2) === 'p2' ? 1 : 2) + (n(3) != null ? '/' + n(3) + (at(4) === 'qs' && n(5) != null ? '/' + n(5) : '') : ''); return b + '/0'; }
+    if (at(1) === 'R') return b + '/1' + (n(2) != null ? '/' + n(2) + (at(3) === 'qs' && n(4) != null ? '/' + n(4) : '') : '');
+    if (at(1) === 'W') return b + '/2' + (n(2) != null ? '/' + n(2) : '');
+    if (at(1) === 'S') return b + '/3' + (n(2) != null ? '/' + n(2) : '');
+    return b;
   }
   function render() {
     if (/^#\/soan(\/|$)/.test(location.hash) && A.studio) { A.studio.render(root); return 0; }
@@ -697,7 +718,7 @@
       const vals = Object.values(arr); arr[k] = vals.length ? blank(vals[0]) : ''; rerender();
     }
   });
-  root.addEventListener('click', (e) => { const a = e.target.closest('a[data-hl]'); if (a) { hlText = a.dataset.hl; q = ''; } }, true);
+  root.addEventListener('click', (e) => { const a = e.target.closest('a[data-hl]'); if (a) { hlText = a.dataset.hl; q = ''; if (/^#\/(noi-dung-buoi|lo-trinh-buoi|de-luyen-tap|de-thi-thu|soan)/.test(a.getAttribute('href') || '')) try { sessionStorage.setItem('st-find', a.dataset.hl); } catch (er) { /* bỏ qua */ } } }, true);
   window.addEventListener('beforeunload', (e) => { if (dirtyKeys().length) { e.preventDefault(); e.returnValue = ''; } });
   document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(); } if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName)) { e.preventDefault(); const i = document.getElementById('ad-q'); if (i) i.focus(); } });
   render();

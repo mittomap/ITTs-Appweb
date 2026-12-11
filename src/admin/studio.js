@@ -178,6 +178,13 @@
     }
     return null;
   }
+  /* Mở từ kết quả tìm (trong trình soạn hoặc ô tìm của trang quản trị): tới đúng ô chứa chữ đó */
+  function findNow() {
+    let f = null; try { f = sessionStorage.getItem('st-find'); sessionStorage.removeItem('st-find'); } catch (e) { /* bỏ qua */ }
+    if (!f) return; const q = fold1(f).trim();
+    const el = [...document.querySelectorAll('#st-main input[data-sp], #st-main textarea[data-sp]')].find((x) => fold1(x.value).includes(q)) || matchField([f]);
+    if (el) jumpTo(el);
+  }
   function jumpTo(el) {
     let h = el.closest('[hidden]'); while (h) { h.hidden = false; h = h.parentElement && h.parentElement.closest('[hidden]'); }
     el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true });
@@ -313,9 +320,9 @@
       : `<button type="button" class="st-tile st-new" data-sa="add" data-sp="${PA(p)}" data-tpl="${esc(o.adds ? o.adds[0][0] : '')}" data-go="${esc(o.go)}" title="Thêm ${esc(o.one || 'mục')}">${I.plus}<small>Thêm</small></button>`;
     const n = items.length, acts = cur != null && cur < n ? `<div class="st-sacts" data-sp="${PA(p)}" data-i="${cur}" data-go="${esc(o.go)}">
         <button type="button" class="st-ib" data-sa="mv" data-d="-1" ${cur ? '' : 'disabled'} title="Dời sang trái" aria-label="Dời sang trái">${I.left}</button><button type="button" class="st-ib" data-sa="mv" data-d="1" ${cur < n - 1 ? '' : 'disabled'} title="Dời sang phải" aria-label="Dời sang phải">${I.right}</button>
-        <button type="button" class="st-btn ghost sm" data-sa="dup">${I.copy} Nhân bản</button>${o.moveTo ? `<button type="button" class="st-btn ghost sm" data-sa="moveto">${I.move} Chuyển…</button>` : ''}${o.imp ? `<button type="button" class="st-btn ghost sm" data-sa="import" data-imp="${o.imp}">${I.file} Nhập / dán nhanh</button>` : ''}
+        <button type="button" class="st-btn ghost sm" data-sa="dup">${I.copy} Nhân bản</button>${o.moveTo ? `<button type="button" class="st-btn ghost sm" data-sa="moveto">${I.move} Chuyển…</button>` : ''}${o.imp ? `<button type="button" class="st-btn ghost sm" data-sa="import" data-imp="${o.imp}">${I.file} Dán nhanh</button>` : ''}
         <button type="button" class="st-btn ghost sm danger" data-sa="del" data-one="${esc(o.one || 'mục')}">${I.trash} Xóa</button></div>`
-      : o.imp ? `<div class="st-sacts" data-sp="${PA(p)}" data-go="${esc(o.go)}"><button type="button" class="st-btn ghost sm" data-sa="import" data-imp="${o.imp}">${I.file} Nhập / dán nhanh</button></div>` : '';
+      : o.imp ? `<div class="st-sacts" data-sp="${PA(p)}" data-go="${esc(o.go)}"><button type="button" class="st-btn ghost sm" data-sa="import" data-imp="${o.imp}">${I.file} Dán nhanh</button></div>` : '';
     return `<div class="st-stripw"><div class="st-strip" data-dnd="${PA(p)}" data-go="${esc(o.go)}" role="list" aria-label="${esc(o.label || 'Danh sách')}">${items.map((it, i) => `<a role="listitem" class="st-tile${i === cur ? ' on' : ''}${it.err ? ' err' : ''}" data-di="${i}" draggable="true" href="${it.href}" title="${esc((it.title || it.sub || '') + (it.err ? ' · còn ' + it.err + ' lỗi' : '') + ' · kéo để đổi thứ tự')}"${i === cur ? ' aria-current="true"' : ''}><b>${it.n != null ? esc(it.n) : i + 1}</b><small>${esc(it.sub || '')}</small></a>`).join('')}${add}</div>${acts}</div>`;
   }
 
@@ -599,6 +606,33 @@
     }
     return c.map((x, i) => (x[1] && i < c.length - 1 ? `<a href="${x[1]}">${esc(x[0])}</a>` : `<span>${esc(x[0])}</span>`)).join(I.chev);
   }
+  /* ---------------- Tìm nhanh trong toàn bộ nội dung soạn được ---------------- */
+  let findQ = '';
+  const flat = (v) => (v == null ? '' : typeof v === 'object' ? Object.keys(v).filter((k) => !/^(a|id|kind|key|ro|pic|lim|min|mins|prep|type)$/.test(k) || isNaN(+k) === false).map((k) => flat(v[k])).join(' \n ') : typeof v === 'string' ? v : '');
+  function findIndex() {
+    const out = [], MAINC = MAIN(), add = (label, hash, v) => out.push({ label, hash, t: flat(v) });
+    W.VSTEP_SESSIONS.forEach((S0, si) => { add('Buổi ' + S0.no + ' · thông tin', H.k(MAINC, si), { title: S0.title, sub: S0.sub, focus: S0.focus, self: S0.self });
+      S0.parts.forEach((P, pi) => P.pages.forEach((g, gi) => add('Buổi ' + S0.no + ' · Phần ' + (pi + 1) + ' · Hoạt động ' + (gi + 1) + ' · ' + (KN[g.type === 'Đúng hay sai' ? 'tf' : g.kind] || g.kind), H.k(MAINC, si, pi, gi), g))); });
+    Object.keys(W.SYLLABUS || {}).forEach((cid) => (W.SYLLABUS[cid] || []).forEach((row, i) => add(courseName(W.COURSES.find((c) => c.id === cid) || { id: cid }) + ' · Buổi ' + row[0], H.k(cid, i), row.slice(1, 3))));
+    W.PRACTICE.forEach((T, ti) => { add(T.title + ' · đề', H.l(T.skill, ti), { title: T.title, passage: T.passage, prompt: T.prompt, sample: T.sample });
+      (T.qs || T.stages || []).forEach((q, qi) => add(T.title + ' · Câu ' + (qi + 1), H.l(T.skill, ti, qi), q)); });
+    W.MOCKS.forEach((T, mi) => { const nm = 'Đề ' + (T.no || mi + 1);
+      if (T.secs) T.secs.forEach((S0, si) => S0.parts.forEach((P, pi) => add(nm + ' · ' + (SKN[S0.k] || S0.k) + ' · ' + (P.title || 'Phần ' + (pi + 1)), H.t(mi, si, pi), P)));
+      else {
+        T.L.p1.forEach((q, i) => add(nm + ' · Nghe phần 1 · Câu ' + (i + 1), H.t(mi, 0, 0, i), q));
+        ['p2', 'p3'].forEach((k, x) => T.L[k].forEach((G, gi) => add(nm + ' · Nghe phần ' + (x + 2) + ' · ' + (G.title || 'Bài ' + (gi + 1)), H.t(mi, 0, x + 1, gi), G)));
+        T.R.forEach((P, pi) => { add(nm + ' · Đọc bài ' + (pi + 1), H.t(mi, 1, pi), { title: P.title, text: P.text }); P.qs.forEach((q, qi) => add(nm + ' · Đọc bài ' + (pi + 1) + ' · Câu ' + (qi + 1), H.t(mi, 1, pi, qi), q)); });
+        T.W.forEach((x, i) => add(nm + ' · Viết bài ' + (i + 1), H.t(mi, 2, i), x)); T.S.forEach((x, i) => add(nm + ' · Nói phần ' + (i + 1), H.t(mi, 3, i), x));
+      } });
+    return out;
+  }
+  const fold1 = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  function findHTML() {
+    const q = fold1(findQ).trim(); if (q.length < 2) return '<p class="st-mute st-findn">Gõ ít nhất 2 chữ.</p>';
+    const hits = []; findIndex().some((it) => { const f = fold1(it.t), i = f.indexOf(q); if (i >= 0) { const raw = it.t.replace(/\s*\n\s*/g, ' · '), j = fold1(raw).indexOf(q); hits.push({ ...it, snip: (j > 30 ? '…' : '') + raw.slice(Math.max(0, j - 30), j + q.length + 50) }); } return hits.length >= 60; });
+    if (!hits.length) return `<p class="st-mute st-findn">Không thấy “${esc(findQ)}”.</p>`;
+    return `<p class="st-mute st-findn">${hits.length >= 60 ? 'Hơn 60' : hits.length} kết quả · bấm để mở đúng chỗ</p>` + hits.map((h) => `<a class="st-hit" href="${h.hash}" data-find="${esc(findQ)}"><b>${esc(h.label)}</b><small>${esc(h.snip)}</small></a>`).join('');
+  }
   function treeHTML() {
     const r = R, mc = MAIN(), li = (href, label, o = {}) => `<a class="st-tn${o.on ? ' on' : ''}${o.dim ? ' dim' : ''}" style="--lv:${o.lv || 0}" href="${href}"${o.on ? ' aria-current="page"' : ''}${o.fk ? ` data-fold="${esc(o.fk)}" aria-expanded="${!!o.tw}"` : ''}>${o.tw != null ? `<i class="st-tw">${o.tw ? I.chevd : I.chev}</i>` : '<i class="st-tw"></i>'}<span>${esc(label)}</span>${o.e ? `<i class="st-e">${o.e}</i>` : o.n != null ? `<small>${o.n}</small>` : ''}</a>`;
     let h = '';
@@ -694,7 +728,7 @@
     if (EMBED) document.body.classList.add('st-embed');
     root.innerHTML = `<div class="st${treeOn() ? '' : ' no-tree'}${ui.pv === 'off' || EMBED ? ' no-pv' : ''}" id="st" style="${ui.tw ? '--tw:' + ui.tw + 'px;' : ''}${ui.pw ? '--pw:' + ui.pw + 'px' : ''}">
       ${EMBED ? '' : '<header class="st-top" id="st-top"></header>'}
-      <div class="st-body">${EMBED ? '' : `<aside class="st-tree" id="st-tree-w" aria-label="Cây nội dung"><div class="st-treeh"><b>Nội dung</b><button type="button" class="st-ib" data-sa="tree" title="Thu gọn cây" aria-label="Thu gọn cây">${I.side}</button></div><nav id="st-tree"></nav></aside><button type="button" class="st-treeopen" data-sa="tree" title="Mở cây nội dung" aria-label="Mở cây nội dung">${I.side}</button>${rz('tree', 'Kéo để đổi độ rộng cây nội dung')}`}
+      <div class="st-body">${EMBED ? '' : `<aside class="st-tree" id="st-tree-w" aria-label="Cây nội dung"><div class="st-treeh"><b>Nội dung</b><button type="button" class="st-ib" data-sa="tree" title="Thu gọn cây" aria-label="Thu gọn cây">${I.side}</button></div><div class="st-find"><input id="st-q" class="st-in" type="search" placeholder="Tìm câu, từ, đề… (phím /)" aria-label="Tìm trong nội dung" autocomplete="off"></div><nav id="st-tree"></nav></aside><button type="button" class="st-treeopen" data-sa="tree" title="Mở cây nội dung" aria-label="Mở cây nội dung">${I.side}</button>${rz('tree', 'Kéo để đổi độ rộng cây nội dung')}`}
         <main class="st-main" id="st-main"></main>
         ${EMBED || ui.pv === 'off' ? '' : `${rz('pv', 'Kéo để đổi độ rộng khung xem trước')}<aside class="st-pv" id="st-pv">${pvHTML()}</aside>`}</div></div>`;
     pvFrame = document.getElementById('st-pvf'); pvReady = false;
@@ -705,7 +739,7 @@
     if (!built || !document.getElementById('st')) build();
     const main = document.getElementById('st-main'), y = main.scrollTop;
     const top = document.getElementById('st-top'); if (top) top.innerHTML = topHTML();
-    const tree = document.getElementById('st-tree'); if (tree) tree.innerHTML = treeHTML();
+    const tree = document.getElementById('st-tree'); if (tree) tree.innerHTML = findQ ? findHTML() : treeHTML();
     main.innerHTML = (EMBED ? `<div class="st-embedh"><nav class="st-crumb">${crumbs()}</nav><span id="st-status" class="st-status ${status}">Đã lưu nháp</span><button type="button" class="st-ib" data-sa="undo" ${undo.length ? '' : 'disabled'} title="Hoàn tác" aria-label="Hoàn tác">${I.undo}</button></div>` : '') + mainHTML();
     main.scrollTop = y;
     main.querySelectorAll('textarea.st-in').forEach((t) => { if (t.scrollHeight > t.clientHeight + 2) t.style.height = t.scrollHeight + 2 + 'px'; });
@@ -725,6 +759,7 @@
     paintAll();
     if (!scrollTop || lastArea !== R.area) document.getElementById('st-main').scrollTop = 0;
     lastArea = R.area;
+    setTimeout(findNow, 40);
     clearTimeout(pvT); if (skipGo) skipGo = false; else pvT = setTimeout(pvSend, 30);
   }
 
@@ -744,128 +779,14 @@
   }
 
   /* ---------------- Nhập từ file / dán nhanh ---------------- */
-  /* Đọc file .docx / .xlsx (zip) bằng DecompressionStream của trình duyệt, không cần thư viện */
-  async function unzip(buf) {
-    const dv = new DataView(buf), u8 = new Uint8Array(buf), out = {};
-    let e = u8.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
-    if (e < 0) throw new Error('Không phải file zip');
-    let p = dv.getUint32(e + 16, true); const n = dv.getUint16(e + 10, true);
-    for (let i = 0; i < n; i++) {
-      const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
-      const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl)); p += 46 + nl + xl + cl;
-      out[name] = async () => {
-        const ln = dv.getUint16(off + 26, true), lx = dv.getUint16(off + 28, true), data = u8.subarray(off + 30 + ln + lx, off + 30 + ln + lx + csize);
-        if (method === 0) return new TextDecoder().decode(data);
-        const ds = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
-        return await new Response(ds).text();
-      };
-    }
-    return out;
-  }
-  const xmlText = (s) => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d)).replace(/&amp;/g, '&');
-  async function docxText(buf) {
-    const z = await unzip(buf); if (!z['word/document.xml']) throw new Error('Không đọc được nội dung Word');
-    const x = await z['word/document.xml'](), lines = []; let qn = 0, on = 0, inQ = false;
-    /* Word đánh số tự động: số câu và chữ A/B/C không nằm trong chữ. Đọc numbering.xml + styles.xml để biết danh sách là số (câu) hay chữ cái/gạch đầu dòng (phương án) */
-    const fmt = {}, stl = {};
-    try {
-      const nx = z['word/numbering.xml'] ? await z['word/numbering.xml']() : '', abs = {};
-      (nx.match(/<w:abstractNum [\s\S]*?<\/w:abstractNum>/g) || []).forEach((a) => { const id = (a.match(/w:abstractNumId="(\d+)"/) || [])[1]; abs[id] = {}; (a.match(/<w:lvl [\s\S]*?<\/w:lvl>/g) || []).forEach((l) => { abs[id][(l.match(/w:ilvl="(\d+)"/) || [])[1]] = (l.match(/<w:numFmt w:val="(\w+)"/) || [])[1]; }); });
-      (nx.match(/<w:num w:numId="\d+"[\s\S]*?<\/w:num>/g) || []).forEach((n) => { fmt[(n.match(/w:numId="(\d+)"/) || [])[1]] = abs[(n.match(/w:abstractNumId w:val="(\d+)"/) || [])[1]] || {}; });
-      const sx = z['word/styles.xml'] ? await z['word/styles.xml']() : '';
-      (sx.match(/<w:style [\s\S]*?<\/w:style>/g) || []).forEach((st) => { const id = (st.match(/w:styleId="([^"]+)"/) || [])[1], ni = (st.match(/<w:numId w:val="(\d+)"/) || [])[1]; if (id && ni) stl[id] = { n: ni, l: (st.match(/<w:ilvl w:val="(\d+)"/) || [])[1] || '0' }; });
-    } catch (e) { /* không có thì đoán theo cấp */ }
-    const body = x.replace(/<w:tbl>[\s\S]*?<\/w:tbl>/g, (tb) => '<w:p></w:p>' + tb + '<w:p></w:p>');
-    body.split(/<\/w:p>/).forEach((para) => {
-      let t = xmlText(para.replace(/<w:tab\/>/g, '\t').replace(/<w:br\/>/g, '\n').replace(/<w:pPr>[\s\S]*?<\/w:pPr>/, (m) => m.replace(/<w:t[ >][\s\S]*?<\/w:t>/g, ''))).trim();
-      if (!t) { lines.push(''); return; }
-      const sid = (para.match(/<w:pStyle w:val="([^"]+)"/) || [])[1], num = (para.match(/<w:numId w:val="(\d+)"/) || [])[1] || (stl[sid] || {}).n;
-      if (num && num !== '0' && !/^\s*(\d+[.)]|[A-Ha-h][.)])\s/.test(t)) {
-        const lv = (para.match(/<w:ilvl w:val="(\d)"/) || [])[1] || (stl[sid] || {}).l || '0', f = (fmt[num] || {})[lv] || (lv === '0' ? 'decimal' : 'upperLetter');
-        if (f === 'decimal' || (f !== 'bullet' && !/letter/i.test(f) && lv === '0')) { qn++; on = 0; inQ = true; t = qn + '. ' + t; }
-        else if (inQ) t = 'ABCDEFGH'[on++] + '. ' + t;
-      } else if (/^\s*\d+[.)]\s/.test(t)) { on = 0; inQ = true; }
-      lines.push(t);
-    });
-    return lines.join('\n');
-  }
-  async function xlsxRows(buf) {
-    const z = await unzip(buf), ss = z['xl/sharedStrings.xml'] ? (await z['xl/sharedStrings.xml']()).split(/<\/si>/).map((s) => xmlText(s.replace(/<rPh[\s\S]*?<\/rPh>/g, ''))) : [];
-    const sheet = Object.keys(z).filter((k) => /^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort()[0]; if (!sheet) throw new Error('Không thấy trang tính');
-    const x = await z[sheet](), rows = [];
-    x.split(/<\/row>/).forEach((rw) => {
-      const row = []; (rw.match(/<c [^>]*?(\/>|>[\s\S]*?<\/c>)/g) || []).forEach((c) => {
-        const ref = (c.match(/ r="([A-Z]+)\d+"/) || [])[1] || ''; const col = ref.split('').reduce((t, ch) => t * 26 + ch.charCodeAt(0) - 64, 0) - 1;
-        const v = (c.match(/<v>([\s\S]*?)<\/v>/) || [])[1], is = (c.match(/<is>([\s\S]*?)<\/is>/) || [])[1];
-        row[col] = / t="s"/.test(c) ? ss[+v] || '' : is ? xmlText(is) : v != null ? xmlText(v) : '';
-      });
-      if (row.length) rows.push([...row].map((x2) => (x2 == null ? '' : String(x2))));
-    });
-    return rows;
-  }
-  const csvRows = (t) => { const rows = []; let row = [], cur = '', q = false; const sep = (t.split('\n')[0].match(/\t/g) || []).length > (t.split('\n')[0].match(/;/g) || []).length ? '\t' : (t.split('\n')[0].match(/;/g) || []).length > (t.split('\n')[0].match(/,/g) || []).length ? ';' : ','; for (let i = 0; i < t.length; i++) { const ch = t[i]; if (q) { if (ch === '"' && t[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; } else if (ch === '"') q = true; else if (ch === sep) { row.push(cur); cur = ''; } else if (ch === '\n') { row.push(cur.replace(/\r$/, '')); rows.push(row); row = []; cur = ''; } else cur += ch; } if (cur || row.length) { row.push(cur); rows.push(row); } return rows.filter((r) => r.some((x) => String(x).trim())); };
-  /* Văn bản kiểu handout → danh sách câu trung lập {t, p, s, opts, a, ex, acc, audio} */
-  function parseText(t) {
-    const out = []; let q = null, gap = false;
-    const hasNum = /^\s*(?:câu\s*)?\d+\s*[.):]\s*\S/im.test(t);
-    const push = () => { if (q && (q.p || q.opts.length || q.acc.length)) out.push(q); q = null; };
-    const fresh = (p) => ({ p, s: '', opts: [], a: -1, ex: '', acc: [], audio: '' });
-    t.replace(/\r/g, '').split('\n').forEach((raw) => {
-      const l = raw.trim();
-      if (!l) { gap = true; return; }
-      let m;
-      if ((m = l.match(/^(?:câu\s*)?(\d+)\s*[.):]\s*(.*)$/i))) { push(); q = fresh(m[2].trim()); gap = false; return; }
-      /* Chữ trước câu 1 (tiêu đề handout) thì bỏ qua */
-      if (!q) { if (hasNum) return; q = fresh(''); }
-      const g0 = gap; gap = false;
-      if ((m = l.match(/^([A-Ha-h])\s*[.)]\s*(.*)$/)) && (q.opts.length === 'ABCDEFGH'.indexOf(m[1].toUpperCase()))) { let o = m[2].trim(); if (/\*\s*$/.test(o) || /^\*/.test(o) || /\(đúng\)|✓|✔/i.test(o)) { q.a = q.opts.length; o = o.replace(/^\*|\*\s*$|\(đúng\)|[✓✔]/gi, '').trim(); } q.opts.push(o); return; }
-      if ((m = l.match(/^(?:đáp án|answer|key)\s*[:：]\s*(.*)$/i))) { const v = m[1].trim(); if (/^[A-Ha-h]$/.test(v) && q.opts.length) q.a = 'ABCDEFGH'.indexOf(v.toUpperCase()); else q.acc = v.split(/\s*[|/]\s*/).filter(Boolean); return; }
-      if ((m = l.match(/^(?:giải thích|explanation|ex)\s*[:：]\s*(.*)$/i))) { q.ex = m[1].trim(); return; }
-      if ((m = l.match(/^(?:lời đọc|audio|script|transcript)\s*[:：]\s*(.*)$/i))) { q.audio = m[1].trim(); return; }
-      if ((m = l.match(/^(?:câu|sentence)\s*[:：]\s*(.*)$/i))) { q.s = m[1].trim(); return; }
-      /* Dòng lạ sau một dòng trống, khi câu đã có phương án (bảng, ghi chú cuối trang): bỏ qua, không dính vào phương án */
-      if (g0 && (q.opts.length || q.acc.length)) { gap = true; return; }
-      if (q.ex) q.ex += ' ' + l; else if (q.opts.length) q.opts[q.opts.length - 1] += ' ' + l; else q.p = (q.p ? q.p + ' ' : '') + l;
-    });
-    push();
-    return out.map((x) => Object.assign(x, { t: x.opts.length ? 'mc' : 'type' }));
-  }
-  const NORM = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
-  function rowsToItems(rows) {
-    if (!rows.length) return [];
-    const hd = rows[0].map(NORM), col = (...names) => hd.findIndex((h) => names.includes(h));
-    const c = { t: col('dang', 'loai', 'type'), p: col('cau hoi', 'de', 'question', 'cau hoi de bai', 'yeu cau'), s: col('cau', 'cau cho san', 'cau vi du', 'sentence'), a: col('dap an', 'answer', 'dap an dung'), ex: col('giai thich', 'explanation'), au: col('loi doc', 'audio', 'script'), w: col('tu', 'tu vung', 'word'), m: col('nghia', 'meaning') };
-    const oc = ['a', 'b', 'c', 'd', 'e', 'f'].map((k) => hd.indexOf(k)).filter((i) => i >= 0);
-    if (c.p < 0 && c.w < 0) return null;
-    return rows.slice(1).map((r) => {
-      const g = (i) => (i >= 0 ? String(r[i] || '').trim() : '');
-      if (c.w >= 0 && c.p < 0) return { t: 'card', w: g(c.w), m: g(c.m), s: g(c.s) };
-      const opts = oc.map((i) => g(i)).filter((x) => x), av = g(c.a), t0 = NORM(g(c.t));
-      const t = /dung sai|true false/.test(t0) ? 'tf' : /go|dien|type|fill/.test(t0) || (!opts.length && av) ? 'type' : 'mc';
-      return { t, p: g(c.p), s: g(c.s), opts: t === 'tf' ? ['Đúng', 'Sai'] : opts, a: t === 'tf' ? (/^(s|sai|f|false|b)$/i.test(av) ? 1 : 0) : /^[A-Fa-f]$/.test(av) ? 'ABCDEF'.indexOf(av.toUpperCase()) : opts.findIndex((o) => NORM(o) === NORM(av)), acc: t === 'type' ? av.split(/\s*[|/]\s*/).filter(Boolean) : [], ex: g(c.ex), audio: g(c.au) };
-    }).filter((x) => x.p || x.w || x.opts.length);
-  }
-  /* Câu trung lập → dữ liệu đúng chỗ đang nhập */
-  function convert(it, imp) {
-    const a = it.a >= 0 ? it.a : -1;
-    if (imp === 'page') {
-      if (it.t === 'card') return { kind: 'cards', instr: 'Bấm vào thẻ để xem nghĩa.', items: [[it.w, it.m, it.s]] };
-      if (it.t === 'tf') return { kind: 'mc', type: 'Đúng hay sai', instr: 'Đúng hay sai?', s: it.s || it.p, p: 'Đúng hay sai?', opts: ['Đúng', 'Sai'], a, ex: it.ex };
-      if (it.t === 'type') return { kind: 'type', instr: 'Gõ đáp án.', p: it.p, s: it.s, acc: it.acc.length ? it.acc : [''], a: it.acc[0] || '', ex: it.ex };
-      const o = { kind: 'mc', instr: 'Chọn đáp án đúng.', p: it.p, opts: it.opts, a, ex: it.ex }; if (it.s) o.s = it.s; if (it.audio) o.audio = it.audio; return o;
-    }
-    if (imp === 'pq') return { p: it.p, opts: it.opts, a, ex: it.ex };
-    if (imp === 'pql') return { audio: it.audio, p: it.p, opts: it.opts, a, ex: it.ex };
-    if (imp === 'p1') return [it.audio, it.p, it.opts, a, it.ex];
-    if (imp === 'a2item') return { audio: it.audio, q: it.p, opts: it.opts, a, ex: it.ex };
-    return [it.p, it.opts, a, it.ex];
-  }
+  /* Tách văn bản / bảng thành câu hỏi: src/admin/import-parse.js (dùng chung với scripts/import-content.js) */
+  const { csvRows, parseText, rowsToItems, convert } = window.ITTS_PARSE;
   const describe = (it) => (it.t === 'card' ? `<b>Thẻ</b> ${esc(it.w)} – ${esc(it.m)}` : `<b>${it.t === 'tf' ? 'Đúng/sai' : it.t === 'type' ? 'Gõ đáp án' : 'Trắc nghiệm'}</b> ${esc(it.p || it.s || '(chưa có câu hỏi)')}${it.t === 'mc' || it.t === 'tf' ? `<span class="st-iopts">${it.opts.map((o, i) => `<i class="${i === it.a ? 'ok' : ''}">${'ABCDEFGH'[i]}. ${esc(o)}</i>`).join('')}</span>` : it.acc.length ? `<span class="st-iopts"><i class="ok">${esc(it.acc.join(' / '))}</i></span>` : ''}`);
   const warnOf = (it, imp) => { if (it.t === 'card') return !it.w || !it.m ? 'thiếu từ hoặc nghĩa' : ''; if (it.t === 'type') return imp !== 'page' ? 'chỗ này chỉ nhận câu trắc nghiệm' : !it.acc.length ? 'chưa có đáp án' : ''; if (it.opts.length < 2) return 'cần ít nhất 2 phương án'; if (it.a < 0) return 'chưa đánh dấu đáp án đúng (thêm * sau phương án đúng)'; if ((imp === 'p1' || imp === 'pql' || imp === 'a2item') && !it.audio) return 'chưa có lời đọc'; return ''; };
   function importDlg(p, imp, at, go) {
     const sample = `1. My sister ___ in a bank since 2019.\nA. works\nB. has worked *\nC. is working\nD. worked\nGiải thích: since + mốc thời gian → hiện tại hoàn thành.\n\n2. I usually ___ (take) the bus to work.\nĐáp án: take`;
     let items = [];
-    modal('Nhập nhanh: dán hoặc chọn file', `<div class="st-imp"><div><div class="st-imph"><label class="st-btn ghost sm">${I.file} Chọn file Word, Excel, CSV, TXT<input type="file" id="st-impf" accept=".docx,.xlsx,.csv,.tsv,.txt" hidden></label><button type="button" class="st-btn ghost sm" id="st-impt">${I.dl} Tải file Excel mẫu (CSV)</button></div>
+    modal('Dán nhanh nhiều câu', `<div class="st-imp"><div><div class="st-imph"><b>Dán nội dung</b><span class="st-mute">từ Word, Excel hoặc gõ tay</span></div>
         <textarea id="st-impx" class="st-in st-ta mono" rows="16" placeholder="${esc(sample)}"></textarea>
         <p class="st-hint">Quy ước: mỗi câu bắt đầu bằng số (1. 2. …), phương án A. B. C. D., đánh dấu * sau phương án đúng. Dòng “Đáp án:” cho câu gõ, “Giải thích:”, “Lời đọc:” cho câu nghe, “Câu:” cho câu cho sẵn. Dán từ Excel: dòng đầu là tên cột (Dạng, Câu hỏi, A, B, C, D, Đáp án, Giải thích, Lời đọc) hoặc (Từ, Nghĩa, Câu ví dụ).</p></div>
       <div><div class="st-imph"><b id="st-impn">Chưa có câu nào</b></div><div id="st-impl" class="st-impl"></div></div></div>`, 'Thêm vào').then((res) => {
@@ -885,25 +806,13 @@
     const show = () => { cnt.textContent = items.length ? 'Tách được ' + items.length + (imp === 'page' ? ' mục' : ' câu') + ' · soát lại rồi bấm Thêm vào' : 'Chưa có câu nào'; list0.innerHTML = items.map((it, i) => { const w = warnOf(it, imp); return `<div class="st-iit${w ? ' w' : ''}"><span class="st-n">${i + 1}</span><div>${describe(it)}${w ? `<small>${I.warn} ${esc(w)}</small>` : ''}</div></div>`; }).join(''); };
     const fromText = (t) => { const rows = t.includes('\t') ? csvRows(t) : null, viaRows = rows && rows.length > 1 ? rowsToItems(rows) : null; items = viaRows || parseText(t); show(); };
     ta.addEventListener('input', () => fromText(ta.value));
-    document.getElementById('st-impt').addEventListener('click', () => {
-      const csv = '﻿Dạng,Câu hỏi,Câu,A,B,C,D,Đáp án,Giải thích,Lời đọc\nTrắc nghiệm,My sister ___ in a bank since 2019.,,works,has worked,is working,worked,B,since + mốc thời gian → hiện tại hoàn thành.,\nĐúng sai,Đúng hay sai?,She is wanting a new phone.,,,,,Sai,Want không dùng tiếp diễn.,\nGõ đáp án,Hoàn thành câu,I usually ___ (take) the bus.,,,,,take,,\n';
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'mau-nhap-cau-hoi.csv'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 300);
-    });
-    document.getElementById('st-impf').addEventListener('change', async (e) => {
-      const f = e.target.files[0]; if (!f) return;
-      try {
-        const buf = await f.arrayBuffer(), ext = f.name.toLowerCase().split('.').pop();
-        if (ext === 'docx') { const t = await docxText(buf); ta.value = t; fromText(t); }
-        else if (ext === 'xlsx') { const rows = await xlsxRows(buf), it = rowsToItems(rows); if (!it) throw new Error('Dòng đầu cần tên cột: Câu hỏi, A, B, C, D, Đáp án… hoặc Từ, Nghĩa'); items = it; ta.value = rows.map((r) => r.join('\t')).join('\n'); show(); }
-        else { const t = new TextDecoder().decode(buf); ta.value = t; if (ext === 'csv' || ext === 'tsv') { const it = rowsToItems(csvRows(t)); if (it) { items = it; show(); return; } } fromText(t); }
-      } catch (err) { A.toast('Không đọc được file: ' + (err.message || err)); }
-    });
   }
 
   /* ---------------- Sự kiện ---------------- */
   const pj = (s) => JSON.parse(s);
   const goTo = (tpl, i) => { if (tpl) location.hash = tpl.replace('{i}', i); else changed(true); };
   function onInput(e) {
+    if (e.target && e.target.id === 'st-q') { findQ = e.target.value; const tree = document.getElementById('st-tree'); if (tree) tree.innerHTML = findQ ? findHTML() : treeHTML(); return; }
     const t = e.target;
     if (!t.closest || !t.closest('#st')) return;
     if (t.dataset.ord) {
@@ -945,6 +854,7 @@
   function onClick(e) {
     if (!e.target.closest || !e.target.closest('#st, .st-modalb')) return;
     if (NARROW() && mobTree && !e.target.closest('.st-tree, [data-sa=tree]')) { mobTree = false; document.getElementById('st').classList.add('no-tree'); }
+    const hit = e.target.closest('a.st-hit[data-find]'); if (hit) { try { sessionStorage.setItem('st-find', hit.dataset.find); } catch (er) { /* bỏ qua */ } if (hit.getAttribute('href') === location.hash) { e.preventDefault(); findNow(); } if (NARROW()) { mobTree = false; document.getElementById('st').classList.add('no-tree'); } return; }
     const fn = e.target.closest('.st-tn[data-fold]');
     if (fn && (e.target.closest('.st-tw') || fn.getAttribute('href') === location.hash)) {
       e.preventDefault(); const k = fn.dataset.fold; if (fold.has(k)) fold.delete(k); else fold.add(k);
@@ -1056,6 +966,8 @@
   function onKey(e) {
     if (!document.body.classList.contains('st-on')) return;
     const inField = /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName);
+    if (e.key === '/' && !inField && !EMBED) { const qi = document.getElementById('st-q'); if (qi) { e.preventDefault(); if (NARROW()) { mobTree = true; document.getElementById('st').classList.remove('no-tree'); } else if (!ui.tree) { ui.tree = true; saveUI(); document.getElementById('st').classList.remove('no-tree'); } qi.focus(); qi.select(); } return; }
+    if (e.key === 'Escape' && document.activeElement && document.activeElement.id === 'st-q') { const qi = document.activeElement; qi.value = ''; findQ = ''; const tree = document.getElementById('st-tree'); if (tree) tree.innerHTML = treeHTML(); qi.blur(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !inField) { e.preventDefault(); return e.shiftKey ? restore(redo, undo) : restore(undo, redo); }
   }
 
