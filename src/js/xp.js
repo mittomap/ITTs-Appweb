@@ -2,18 +2,18 @@
    vòng mục tiêu hôm nay, cột 7 ngày, cách kiếm điểm theo đúng cách tính trong app. */
 (function (A) {
   if (window.ITTS_ADMIN) return; /* trang quản trị chỉ dùng dữ liệu, không chạy giao diện học viên */
-  const { esc, store } = A;
+  const { esc, store, icon } = A;
   const isoKey = (d) => A.dayKey(d);
   const WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
   const EARN = [
-    ['📘', 'Bài học', 'mỗi hoạt động đúng', '+10'],
-    ['🔥', 'Combo', 'từ 3 hoạt động đúng liên tiếp, mỗi câu', '+5'],
-    ['🎓', 'Xong buổi học', 'gửi tự đánh giá', '+20'],
-    ['📝', 'Luyện Đọc, Nghe', 'mỗi câu đúng', '+5'],
-    ['✍️', 'Luyện Viết, Nói', 'nộp xong bài', '+20'],
-    ['⚡', 'Luyện nhanh 5 phút', 'xong lượt, thưởng thêm', '+10'],
-    ['⏱️', 'Thi thử', '+3 mỗi câu đúng, nộp đủ thêm', '+40'],
-    ['🧩', 'Module', 'theo độ chính xác', '+1–10']
+    ['book', 'Bài học', 'mỗi hoạt động đúng', '+10'],
+    ['flameO', 'Combo', 'từ 3 hoạt động đúng liên tiếp, mỗi câu', '+5'],
+    ['cap', 'Xong buổi học', 'gửi tự đánh giá', '+20'],
+    ['test', 'Luyện Đọc, Nghe', 'mỗi câu đúng', '+5'],
+    ['pen', 'Luyện Viết, Nói', 'nộp xong bài', '+20'],
+    ['boltO', 'Luyện nhanh 5 phút', 'xong lượt, thưởng thêm', '+10'],
+    ['timer', 'Thi thử', '+3 mỗi câu đúng, nộp đủ thêm', '+40'],
+    ['grid', 'Module', 'theo độ chính xác', '+1–10']
   ];
   const bolt = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#F59E0B"/></svg>`;
 
@@ -28,7 +28,7 @@
     const chart = `<div class="xp-chart" role="img" aria-label="XP 7 ngày gần nhất: ${days.map((x) => WD[x.d.getDay()] + ' ' + x.v).join(', ')}">
       <div class="xp-goal" style="bottom:${20 + Math.round(gy * 0.84)}px"></div><span class="xp-gl">Mục tiêu ${goal} XP</span>
       ${days.map((x, i) => `<div class="xp-col${i === 6 ? ' today' : ''}${x.v >= goal ? ' hit' : ''}"><em>${x.v || ''}</em><i style="height:${Math.max(x.v ? 4 : 0, Math.round(x.v / max * 100))}%"></i><span>${i === 6 ? 'Nay' : WD[x.d.getDay()]}</span></div>`).join('')}</div>`;
-    const earn = `<div class="xp-earn"><b>Cách kiếm XP</b><ul>${EARN.map((e) => `<li><span aria-hidden="true">${e[0]}</span><div><b>${esc(e[1])}</b> <small>${esc(e[2])}</small></div><em>${esc(e[3])}</em></li>`).join('')}</ul></div>
+    const earn = `<div class="xp-earn"><b>Cách kiếm XP</b><ul>${EARN.map((e) => `<li><span aria-hidden="true">${icon[e[0]](18)}</span><div><b>${esc(e[1])}</b> <small>${esc(e[2])}</small></div><em>${esc(e[3])}</em></li>`).join('')}</ul></div>
       <p class="xp-foot">Mục tiêu ${goal} XP mỗi ngày. Đổi trong <a href="#/profile">Hồ sơ</a>.</p>`;
     return A.dialog({ cls: 'dlg-streak dlg-xp', title: 'Điểm kinh nghiệm (XP)', html: head + chart + earn });
   };

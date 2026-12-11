@@ -4,7 +4,7 @@
   const NB = () => (store.get().notebook = store.get().notebook || {});
   const inNB = (w) => !!NB()[w];
   const done = (t) => t.words.filter((w) => inNB(w[0])).length;
-  const plus = (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`;
+  const plus = (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`;
   const speaker = (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 
   A.vcrumb = (items) => `<nav class="vcrumb" aria-label="Đường dẫn">${items.map((x, i) => x[1] && i < items.length - 1 ? `<a href="${x[1]}">${esc(x[0])}</a>` : `<span${i === items.length - 1 ? ' aria-current="page"' : ''}>${esc(x[0])}</span>`).join(`<i aria-hidden="true">›</i>`)}</nav>`;

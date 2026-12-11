@@ -68,7 +68,7 @@
     },
     slowList(S) {
       const L = S.slow.slice(0, 5); if (!L.length) return '';
-      return `<div class="tm-slow"><small>Câu tốn nhiều thời gian nhất</small><div>${L.map((r) => `<span class="${r.ok ? 'ok' : 'no'}">Câu ${r.no} · ${mmss(r.t)} ${r.ok ? '✓' : '✗'}</span>`).join('')}</div></div>`;
+      return `<div class="tm-slow"><small>Câu tốn nhiều thời gian nhất</small><div>${L.map((r) => `<span class="${r.ok ? 'ok' : 'no'}">Câu ${r.no} · ${mmss(r.t)} ${r.ok ? icon.check(14) : icon.x(14)}</span>`).join('')}</div></div>`;
     },
 
     /* Nhận xét cho cả bài Thi thử: bảng thời gian từng phần + lời khuyên chung (tối đa 4 ý) */

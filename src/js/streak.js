@@ -1,7 +1,7 @@
 /* Lịch chuỗi ngày học: bấm ô 🔥 ở thanh trên để mở. Dữ liệu lấy từ hoạt động học lưu trên máy. */
 (function (A) {
   if (window.ITTS_ADMIN) return; /* trang quản trị chỉ dùng dữ liệu, không chạy giao diện học viên */
-  const { esc, store } = A;
+  const { esc, store, icon } = A;
   const key = (d) => { const x = new Date(d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
   const isoKey = (d) => A.dayKey(d);
   const act = () => store.get().activity || {};
@@ -46,7 +46,7 @@
     };
     document.addEventListener('click', onClick, true);
     const html = `${head}<div id="stk-cal"></div>
-      <div class="stk-foot"><div class="stk-shield" title="Lỡ 1 ngày, lượt bảo vệ tự giữ chuỗi cho bạn. Đạt mục tiêu XP 7 ngày liền để nhận thêm."><span aria-hidden="true">🛡️</span><div><b>Bảo vệ chuỗi: ${sh} lượt</b><small>Tự giữ chuỗi nếu lỡ 1 ngày</small></div></div>
+      <div class="stk-foot"><div class="stk-shield" title="Lỡ 1 ngày, lượt bảo vệ tự giữ chuỗi cho bạn. Đạt mục tiêu XP 7 ngày liền để nhận thêm."><span aria-hidden="true">${icon.shield(18)}</span><div><b>Bảo vệ chuỗi: ${sh} lượt</b><small>Tự giữ chuỗi nếu lỡ 1 ngày</small></div></div>
       <button type="button" class="btn b-o stk-share" data-stkshare>Chia sẻ</button></div>`;
     const p = A.dialog({ cls: 'dlg-streak', title: 'Chuỗi ngày học', html });
     setTimeout(paint, 0);

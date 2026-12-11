@@ -10,7 +10,7 @@
     if (shown) return; shown = true;
     const el = document.createElement('div');
     el.className = 'upd-bar'; el.setAttribute('role', 'status');
-    el.innerHTML = '<span>✨ Đã có bản mới</span><button class="upd-go" type="button">Tải lại</button><button class="upd-x" type="button" aria-label="Để sau">×</button>';
+    el.innerHTML = '<span class="upd-t">' + A.icon.sparkle(16) + ' Đã có bản mới</span><button class="upd-go" type="button">Tải lại</button><button class="upd-x" type="button" aria-label="Để sau">×</button>';
     el.querySelector('.upd-x').onclick = () => el.remove();
     el.querySelector('.upd-go').onclick = () => {
       const msg = A.guardMsg && A.guardMsg();
