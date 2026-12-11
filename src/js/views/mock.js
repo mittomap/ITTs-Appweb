@@ -43,7 +43,7 @@
       const best = (id) => hist.filter((t) => t.id === id && t.score10 != null).reduce((m, t) => Math.max(m, t.score10), -1);
       return `<section class="course-hero"><div><span class="tag t-red">${icon.timer(14)} Thi thử</span><h2>Thi thử VSTEP</h2><p>Đề B1–C1 mô phỏng đầy đủ bài thi thật: Nghe 3 phần 35 câu, Đọc 4 bài 40 câu, Viết 2 bài, Nói 3 phần. Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần, nộp phần nào là khóa phần đó như đi thi thật. Có thêm đề dạng A2 cho người mới.</p></div>${cam('happy', 96)}</section>
         <div class="card"><div class="table-wrap"><table class="format"><thead><tr><th>Kỹ năng</th><th>Thời gian</th><th>Số phần / câu</th><th>Nội dung</th></tr></thead><tbody>${A.VSTEP_FORMAT.map((f) => { const m = A.skillMeta[f.skill]; return `<tr><td><span class="row" style="justify-content:flex-start;gap:8px;flex-wrap:nowrap"><span class="ico" style="width:32px;height:32px;border-radius:9px;background:${m.tint};color:${m.color}">${icon[m.icon](16)}</span><b>${m.name}</b></span></td><td>${f.time}</td><td>${f.parts}</td><td>${esc(f.what)}</td></tr>`; }).join('')}</tbody></table></div></div>
-        <h3 class="sec-h">Chọn đề</h3>
+        <div class="row c-tabs"><h3 class="sec-h">Chọn đề</h3>${A.wbook ? `<a class="btn btn-sm b-o ws-link" href="${A.url.mockWrong()}">${icon.redo(15)} Sổ câu sai${A.wbook.count('m') ? ` <i>${A.wbook.count('m')}</i>` : ''}</a>` : ''}</div>
         <div class="grid g-auto">${A.MOCKS.map((T) => { const D = load(T.id), b = best(T.id), a2 = !!T.secs, nS = a2 ? T.secs.length : 4, going = D && D.sec >= 0 && D.sec < nS, secName = going ? (a2 ? A.skillMeta[T.secs[D.sec].k].name : SECS[D.sec].name) : ''; return `<article class="test-card mock-card"><div class="row" style="align-items:flex-start"><span class="mk-no">${T.no}</span><span class="row" style="gap:6px">${a2 ? '<span class="tag t-grn">A2</span>' : '<span class="tag t-red">B1–C1</span>'}<span class="tag t-gray">${icon.clock(13)} ${a2 ? '100 phút' : '~3 giờ'}</span></span></div><h3>${esc(T.title)}</h3><p>${a2 ? `Dạng đề A2. Chủ đề: ${esc(T.theme)}. 30 câu Đọc · 25 câu Nghe · 3 phần Viết.` : `Chủ đề xuyên suốt: ${esc(T.theme)}. 35 câu Nghe · 40 câu Đọc · 2 bài Viết · 3 phần Nói.`}</p><div class="meta">${(a2 ? T.secs.map((s) => s.k) : SECS.map((s) => s.k)).map((k) => { const m = A.skillMeta[k]; return `<span class="tag ${m.tag}">${m.name}</span>`; }).join('')}${b >= 0 ? `<span class="tag t-grn">Cao nhất ${b.toFixed(1)}</span>` : ''}</div><a class="btn btn-sm ${going ? 'b-o' : 'b-r'}" href="${A.url.mock(T.id)}">${going ? 'Làm tiếp · phần ' + secName : 'Vào thi'}</a></article>`; }).join('')}</div>
         <p class="muted mk-note">Đề thi thử do The Tutors tự soạn theo định dạng đề VSTEP bậc 3-5 của Bộ GD&ĐT (Quyết định 729/QĐ-BGDĐT) và dạng đề A2, không phải đề thi chính thức. Điểm chỉ mang tính tham khảo.</p>`;
     }
@@ -145,7 +145,7 @@
       return `<div class="stack mk-res"><section class="card pad score">${cam(all == null ? 'happy' : all >= 4 ? 'happy' : 'sad', 84)}<div><div class="eyebrow">Kết quả thi thử</div><div class="big">${all == null ? '…' : all.toFixed(1)}<small style="font-size:20px;color:var(--mute)">/10</small></div><p class="muted">${all == null ? 'Tự chấm Viết và Nói để xem điểm tổng và trình độ ước tính.' : (/^Chưa/.test(A.mockBand(all)) ? A.mockBand(all) : 'Ước tính ' + A.mockBand(all)) + '. Điểm tổng là trung bình 4 kỹ năng, làm tròn 0,5.'}</p></div><div class="chips" style="margin-left:auto"><button class="btn b-o" data-act="again">Thi lại</button><a class="btn b-r" href="#/thi-thu">Đề khác</a></div></section>
         ${fl}<div class="mk-scores">${box('Nghe', 'listening', L, '<small>' + right(LI, D.pL) + '/35 câu đúng</small>')}${box('Đọc', 'reading', R, '<small>' + right(RI, D.pR) + '/40 câu đúng</small>')}${box('Viết', 'writing', W, pick('W'))}${box('Nói', 'speaking', S, pick('S'))}</div>
         <div class="mk-note-row"><p class="muted mk-note">Nghe và Đọc quy đổi tuyến tính sang thang 10 (bảng quy đổi chính thức có thể khác đôi chút). Viết và Nói hãy tự chấm theo tiêu chí và bài mẫu bên dưới, hoặc gửi cho Tutor chấm.</p>${A.comboBtn()}</div>${tmReview()}
-        <div class="mk-tabs">${[['L', 'Xem lại Nghe'], ['R', 'Xem lại Đọc'], ['W', 'Bài Viết + bài mẫu']].map((x) => `<button data-rev="${x[0]}" aria-pressed="${rev === x[0]}">${x[1]}</button>`).join('')}</div>
+        ${A.wbook && A.wbook.count('m', T.id) ? `<div class="ws-res">${A.wbook.link('m', T.id)}<span class="muted">Ôn lại các câu Nghe, Đọc làm sai của đề này, làm lại ngay trong sổ.</span></div>` : ''}<div class="mk-tabs">${[['L', 'Xem lại Nghe'], ['R', 'Xem lại Đọc'], ['W', 'Bài Viết + bài mẫu']].map((x) => `<button data-rev="${x[0]}" aria-pressed="${rev === x[0]}">${x[1]}</button>`).join('')}</div>
         ${rev === 'L' ? listening(true) : rev === 'R' ? reading(true) : writing(true)}</div>`;
     }
     function body() {
@@ -176,6 +176,13 @@
       D.at = new Date().toISOString(); D.rev = 'L';
       store.addTest({ id: T.id, title: 'Thi thử · ' + T.title + ' (Nghe + Đọc)', skill: 'mock', score10: half((scoreL() + scoreR()) / 2), flags: A.clk.sum(D.clk) });
       store.addXP(right(LI, D.pL) * 3 + right(RI, D.pR) * 3 + 40);
+      /* Sổ câu sai của Thi thử: ghi từng câu Nghe, Đọc */
+      if (A.wbook) {
+        const base = { src: T.id, src_t: T.title, src_o: A.MOCKS.indexOf(T) };
+        LI.forEach((q, i) => A.wbook.note('m', T.id + ':L' + i, D.pL[i] === q.a, () => Object.assign({ q: q.q, opts: q.opts, a: q.a, u: D.pL[i] == null ? '' : q.opts[D.pL[i]], ex: q.ex, au: q.audio || audioText(q.g), sk: 'Nghe', qn: i + 1, ty: 'Part ' + q.part, o: i }, base)));
+        RI.forEach((q, i) => A.wbook.note('m', T.id + ':R' + i, D.pR[i] === q.a, () => Object.assign({ q: q.q, opts: q.opts, a: q.a, u: D.pR[i] == null ? '' : q.opts[D.pR[i]], ex: q.ex, ctx: { k: 'mr', id: T.id, pass: q.pass }, sk: 'Đọc', qn: i + 1, ty: 'Passage ' + (q.pass + 1), o: 100 + i }, base)));
+        A.wbook.save();
+      }
     }
     function spk() {
       const s = T.S[D.st];

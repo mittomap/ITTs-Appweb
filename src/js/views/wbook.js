@@ -1,0 +1,132 @@
+/* Sổ câu sai riêng của Luyện tập và của Thi thử (sai ở đâu có sổ ở đó, không gom chung với sổ của buổi học).
+   Cùng giao diện và cùng nút với Sổ câu sai buổi học: Sửa câu sai, Làm lại câu này, Đã hiểu, Hỏi giáo viên.
+   Mỗi câu sai lưu một bản chụp gọn (đề bài, phương án, đáp án, giải thích, chỗ lấy ngữ cảnh) để sổ không phụ thuộc màn làm bài.
+   Làm lại ngay trong sổ: chọn lại đáp án (hoặc gõ lại với câu điền), đúng thì câu sang mục Đã xong. */
+(function (A) {
+  const { esc, icon, store } = A;
+  const BOOK = {
+    p: { key: 'pwrong', name: 'Luyện tập', url: () => A.url.practiceWrong(), back: '#/luyen-tap' },
+    m: { key: 'mwrong', name: 'Thi thử', url: () => A.url.mockWrong(), back: '#/thi-thu' }
+  };
+  const W = (b) => { const s = store.get(); return (s[BOOK[b].key] = s[BOOK[b].key] || {}); };
+  const norm = (s) => String(s || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9.:, ]/g, ' ').replace(/\s+/g, ' ').trim();
+
+  /* Ghi kết quả một câu: sai thì vào sổ (hoặc tăng số lần sai), đúng thì câu đang mở chuyển sang Đã xong */
+  A.wbook = {
+    note(b, key, ok, make) {
+      const B = W(b), e = B[key];
+      if (ok) { if (e && e.st === 'open') { e.st = 'fixed'; e.t = Date.now(); } return; }
+      B[key] = Object.assign(make(), { st: 'open', n: ((e && e.n) || 0) + 1, t: Date.now() });
+    },
+    save: () => store.save(),
+    count: (b, src) => Object.values(W(b)).filter((x) => x.st === 'open' && (!src || x.src === src)).length,
+    /* Nút dẫn vào sổ, đã lọc sẵn theo một đề (dùng ở màn kết quả) */
+    link(b, src, label) {
+      const n = A.wbook.count(b, src); if (!n) return '';
+      return `<button class="btn b-r" data-wbgo="${b}:${esc(src || '')}">${icon.redo(16)} ${label || 'Sửa câu sai'} <i class="ws-badge">${n}</i></button>`;
+    }
+  };
+
+  /* Ngữ cảnh của câu: đoạn văn đọc, bài nghe (đọc to bằng máy), thông báo, tài liệu */
+  function ctxHTML(r) {
+    const c = r.ctx || {}; let out = '';
+    if (c.k === 'pp') { const T = (A.PRACTICE || []).find((x) => x.id === c.id); if (T && T.passage) out = `<b>${esc(T.passage.title)}</b>${T.passage.text.map((p, i) => `<p><b>${i + 1}</b> ${esc(p)}</p>`).join('')}`; }
+    if (c.k === 'mr') { const T = (A.MOCKS || []).find((x) => x.id === c.id), P = T && T.R && T.R[c.pass]; if (P) out = `<b>${esc(P.title)}</b>${(Array.isArray(P.text) ? P.text : [P.text]).map((p) => `<p>${esc(p)}</p>`).join('')}`; }
+    if (c.k === 'a2') {
+      const T = (A.MOCKS || []).find((x) => x.id === c.id), P = T && T.secs && T.secs[c.si] && T.secs[c.si].parts[c.pi];
+      if (P && P.audio == null) {
+        if (P.text) out += (Array.isArray(P.text) ? P.text : [P.text]).map((p) => `<p>${esc(p)}</p>`).join('');
+        if (P.notices) out += P.notices.map((x) => `<p><b>${esc(x[0])}</b> ${esc(x[1])}</p>`).join('');
+        if (P.docs) out += P.docs.map((d) => `<p><b>${esc(d.h)}</b><br>${esc(d.body)}</p>`).join('');
+      }
+    }
+    const au = r.au ? `<button class="btn btn-sm b-o" data-wbplay="${esc(r.k)}">${icon.headphones(15)} Nghe lại</button>` : '';
+    return (out ? `<details class="ws-ctx"><summary>${icon.book ? icon.book(14) : ''} Xem đoạn văn</summary><div class="ws-ctx-b">${out}</div></details>` : '') + au;
+  }
+
+  const tries = {}; /* câu đang làm lại trong sổ: { key: { v, res } } */
+  let fixAll = false;
+  function card(b, r, open) {
+    const id = r.k, tr = tries[id], redo = fixAll && r.st === 'open' || !!tr, L = 'ABCDEFGHIJ';
+    const meta = `${esc(r.src_t || '')}${r.sk ? ' · ' + esc(r.sk) : ''}${r.qn ? ' · Câu ' + r.qn : ''}${r.ty ? ' · ' + esc(r.ty) : ''}`;
+    const badge = r.st === 'open' ? (r.n > 1 ? `<span class="ws-n">Sai ${r.n} lần</span>` : '') : `<span class="ws-done">${icon.check(13)} ${r.st === 'got' ? 'Đã hiểu' : 'Đã làm lại đúng'}</span>`;
+    const right = r.opts ? (r.opts.length > 4 || r.letters ? r.opts[r.a] : L[r.a] + '. ' + r.opts[r.a]) : (r.ans || [])[0];
+    let ans;
+    if (redo && (!tr || tr.res == null)) {
+      ans = r.opts
+        ? `<div class="ws-opts">${r.opts.map((o, i) => `<button class="opt${tr && tr.v === i ? ' sel' : ''}" data-wbtry="${b}|${esc(id)}|${i}">${r.letters ? '' : `<span class="key">${L[i]}</span>`}<span>${esc(o)}</span></button>`).join('')}</div>`
+        : `<div class="ws-fill"><input class="inp" data-wbin="${esc(id)}" placeholder="Gõ lại đáp án…" autocomplete="off" spellcheck="false"><button class="btn btn-sm b-g" data-wbtry="${b}|${esc(id)}|">Kiểm tra</button></div>`;
+    } else {
+      const fb = tr && tr.res != null ? `<p class="ws-fb ${tr.res ? 'ok' : 'no'}">${tr.res ? icon.check(15) + ' Đúng rồi! Câu đã chuyển sang mục Đã xong.' : icon.x(15) + ' Chưa đúng, xem lại giải thích bên dưới nhé.'}</p>` : '';
+      ans = `${fb}<div class="ws-ans">${r.u != null ? `<span class="ws-u">${icon.x(14)} ${r.u === '' ? 'Bạn bỏ trống' : `Bạn chọn: <s>${esc(r.u)}</s>`}</span>` : ''}<span class="ws-a">${icon.check(14)} Đáp án: <b>${esc(right)}</b></span></div>${r.ex ? `<p class="ws-ex">${esc(r.ex)}</p>` : ''}`;
+    }
+    const acts = `<div class="ws-acts">${redo && (!tr || tr.res == null) ? '' : `<button class="btn btn-sm b-o" data-wb="redo|${b}|${esc(id)}">${icon.redo(15)} Làm lại câu này</button>`}${r.st === 'open' ? `<button class="btn btn-sm b-o" data-wb="got|${b}|${esc(id)}">${icon.check(15)} Đã hiểu</button>` : `<button class="btn btn-sm b-o" data-wb="reopen|${b}|${esc(id)}">Đưa lại vào danh sách</button>`}<button class="btn btn-sm b-o" data-wb="ask|${b}|${esc(id)}">${icon.chat(15)} Hỏi giáo viên</button></div>`;
+    return `<details class="ws-card${r.st === 'open' ? '' : ' done'}"${open || redo ? ' open' : ''}><summary><span class="ws-meta">${meta}</span>${badge}<span class="ws-sq">${esc(r.q)}</span></summary>
+      <div class="ws-q">${esc(r.q)}</div><div class="ws-ctxrow">${ctxHTML(r)}</div>${ans}${acts}</details>`;
+  }
+
+  /* Trang sổ: lọc theo đề, kỹ năng, trạng thái */
+  A.views.wbook = (b) => {
+    const B = BOOK[b], SK = 'itts-wb-' + b;
+    const f = Object.assign({ src: 'all', sk: 'all', st: 'open' }, JSON.parse(sessionStorage.getItem(SK) || '{}'));
+    const keep = () => sessionStorage.setItem(SK, JSON.stringify(f));
+    fixAll = false; Object.keys(tries).forEach((k) => delete tries[k]);
+    return {
+      title: 'Sổ câu sai', crumb: [B.back, B.name],
+      path: () => B.url(),
+      html() {
+        const all = Object.keys(W(b)).map((k) => Object.assign({ k }, W(b)[k])).sort((x, y) => (x.src_o || 0) - (y.src_o || 0) || (x.o || 0) - (y.o || 0));
+        const srcs = []; all.forEach((r) => { if (!srcs.some((s) => s[0] === r.src)) srcs.push([r.src, r.src_t]); });
+        if (f.src !== 'all' && !srcs.some((s) => s[0] === f.src)) f.src = 'all';
+        const inSrc = all.filter((r) => f.src === 'all' || r.src === f.src), open = inSrc.filter((r) => r.st === 'open');
+        const pool = f.st === 'done' ? inSrc.filter((r) => r.st !== 'open') : open;
+        const sks = []; pool.forEach((r) => { if (r.sk && !sks.includes(r.sk)) sks.push(r.sk); });
+        if (f.sk !== 'all' && !sks.includes(f.sk)) f.sk = 'all';
+        const shown = pool.filter((r) => f.sk === 'all' || r.sk === f.sk);
+        const chip = (k, v, label, n) => `<button class="ws-chip" data-wbf="${k}|${esc(v)}" aria-pressed="${f[k] === v}">${label}${n != null ? ` <i>${n}</i>` : ''}</button>`;
+        const head = `<section class="card pad ws-head"><div><div class="eyebrow">${B.name}</div><h2>Sổ câu sai</h2><p class="muted">Câu bạn làm sai khi ${b === 'p' ? 'luyện đề và luyện nhanh' : 'thi thử (Nghe, Đọc)'}, kèm đáp án đúng và giải thích. Làm lại ngay tại đây, đúng thì câu tự sang mục Đã xong.</p></div>
+          ${open.length ? `<button class="btn b-r" data-wb="fix|${b}|">${icon.redo(16)} ${fixAll ? 'Thoát chế độ sửa' : 'Sửa câu sai'} <i class="ws-badge">${open.length}</i></button>` : ''}</section>`;
+        if (!all.length) return `<div class="stack ws-page">${head}<div class="card pad"><div class="ws-empty">${A.cam ? A.cam('happy', 64) : ''}<p>Chưa có câu sai nào. ${b === 'p' ? 'Làm đề Đọc, Nghe hoặc Luyện nhanh' : 'Làm xong một đề thi thử'}, câu sai sẽ tự vào sổ.</p><a class="btn b-o" href="${B.back}">Về ${B.name}</a></div></div></div>`;
+        return `<div class="stack ws-page">${head}
+          ${srcs.length > 1 ? `<div class="ws-f">${chip('src', 'all', b === 'p' ? 'Mọi bài' : 'Mọi đề')}${srcs.map((s) => chip('src', s[0], esc(s[1]))).join('')}</div>` : ''}
+          <div class="card pad"><div class="ws-f">${chip('st', 'open', 'Còn sai', open.length)}${chip('st', 'done', 'Đã xong', inSrc.length - open.length)}</div>
+          ${sks.length > 1 ? `<div class="ws-f">${chip('sk', 'all', 'Tất cả', pool.length)}${sks.map((s) => chip('sk', s, esc(s), pool.filter((r) => r.sk === s).length)).join('')}</div>` : ''}
+          ${shown.length ? `<div class="ws-list">${shown.map((r, i) => card(b, r, i === 0)).join('')}</div>` : `<p class="ws-none">${f.st === 'open' ? 'Không còn câu sai nào ở mục này. Giỏi lắm!' : 'Chưa có câu nào ở mục này.'}</p>`}
+          ${f.st === 'open' && shown.length ? '<p class="ws-foot">Bấm “Đã hiểu” hoặc làm lại đúng thì câu chuyển sang mục Đã xong.</p>' : ''}</div></div>`;
+      },
+      onClick(btn) {
+        const d = btn.dataset;
+        if (d.wbf) { const [k, v] = d.wbf.split('|'); f[k] = v; if (k !== 'sk') f.sk = 'all'; keep(); return true; }
+        if (d.wbplay) { const r = W(b)[d.wbplay]; if (r && r.au) { if (!A.tts.play(r.au)) A.toast('Trình duyệt chưa hỗ trợ đọc to.'); } return; }
+        if (d.wbtry) {
+          const [, id, v] = d.wbtry.split('|'), r = W(b)[id]; if (!r) return;
+          let ok;
+          if (r.opts) ok = +v === r.a;
+          else { const inp = document.querySelector(`[data-wbin="${CSS.escape(id)}"]`), val = inp ? inp.value : ''; if (!val.trim()) return A.toast('Gõ đáp án trước nhé.'); ok = (r.ans || []).some((x) => norm(x) === norm(val)); }
+          tries[id] = { v: r.opts ? +v : null, res: ok };
+          if (ok) { r.st = 'fixed'; r.t = Date.now(); } else r.n = (r.n || 1) + 1;
+          store.save(); return true;
+        }
+        if (d.wb) {
+          const [act, , id] = d.wb.split('|'), r = W(b)[id];
+          if (act === 'fix') { fixAll = !fixAll; Object.keys(tries).forEach((k) => delete tries[k]); f.st = 'open'; keep(); return true; }
+          if (!r) return;
+          if (act === 'redo') { tries[id] = { v: null, res: null }; return true; }
+          if (act === 'got') { r.st = 'got'; r.t = Date.now(); delete tries[id]; store.save(); A.toast('Đã chuyển sang mục Đã xong'); return true; }
+          if (act === 'reopen') { r.st = 'open'; r.t = Date.now(); delete tries[id]; store.save(); return true; }
+          if (act === 'ask') { window.dispatchEvent(new CustomEvent('tutor:open', { detail: `Em chưa hiểu câu này (${r.src_t}${r.qn ? ', câu ' + r.qn : ''}): "${r.q}". Vì sao đáp án là ${r.opts ? r.opts[r.a] : (r.ans || [])[0]}?` })); return; }
+        }
+      },
+      onKey(e) { const t = e.target; if (t.dataset && t.dataset.wbin != null && e.key === 'Enter') { const bt = t.parentElement.querySelector('[data-wbtry]'); if (bt) bt.click(); } }
+    };
+  };
+
+  /* Nút "Sửa câu sai" ở màn kết quả: mở sổ, lọc sẵn theo đề vừa làm */
+  document.addEventListener('click', (e) => {
+    const g = e.target.closest && e.target.closest('[data-wbgo]'); if (!g) return;
+    e.preventDefault(); e.stopPropagation();
+    const [b, src] = g.dataset.wbgo.split(':'); if (!BOOK[b]) return;
+    sessionStorage.setItem('itts-wb-' + b, JSON.stringify({ src: src || 'all', sk: 'all', st: 'open' }));
+    location.hash = BOOK[b].url();
+  }, true);
+})(window.App);

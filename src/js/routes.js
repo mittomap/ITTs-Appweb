@@ -28,6 +28,9 @@
       return base + (part >= s.parts.length ? '/tu-danh-gia' : '/phan-' + (part + 1));
     },
     practice: () => '#/luyen-tap',
+    /* Sổ câu sai riêng của Luyện tập và của Thi thử */
+    practiceWrong: () => '#/luyen-tap/so-cau-sai',
+    mockWrong: () => '#/thi-thu/so-cau-sai',
     exam: (id, untimed) => {
       const T = (A.PRACTICE || []).find((x) => x.id === id), sk = T ? T.skill : String(id).split('-')[0];
       return '#/luyen-tap/' + (SK[sk] || sk) + '/' + deOf(id, sk) + (untimed ? '/khong-bam-gio' : '');
@@ -103,6 +106,7 @@
     if (/^#\/khoa-hoc\/[\w-]+\/buoi-/.test(h)) return 'lesson';
     if (/^#\/khoa-hoc\/[\w-]+\/so-cau-sai/.test(h)) return 'mistakes';
     if (/^#\/khoa-hoc/.test(h)) return 'course';
+    if (/^#\/(luyen-tap|thi-thu)\/so-cau-sai/.test(h)) return h.indexOf('#/thi-thu') === 0 ? 'mock' : 'practice';
     if (/^#\/luyen-tap\/(doc|nghe|viet|noi)\//.test(h)) return 'exam';
     if (/^#\/luyen-tap/.test(h)) return 'practice';
     if (/^#\/thi-thu\/./.test(h)) return 'mockTest';

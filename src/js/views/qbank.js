@@ -48,11 +48,15 @@
   };
   A.passageHTML = (T, marks) => `<h4>${esc(T.passage.title)}</h4>${T.passage.text.map((p, i) => `<p><b>${i + 1}</b> ${A.markIn(p, marks.filter((m) => m.para === i))}</p>`).join('')}`;
 
-  A.recordQ = (T, i, ok) => {
+  A.recordQ = (T, i, ok, pick) => {
     const s = ST(), q = T.qs[i], t = A.qtype(T, q), k = T.id + ':' + i;
     const r = s.qstat[t] = s.qstat[t] || { r: 0, n: 0 };
     r.n++; if (ok) r.r++;
-    s.qseen[k] = ok ? 1 : 0; store.save();
+    s.qseen[k] = ok ? 1 : 0;
+    /* Sổ câu sai của Luyện tập */
+    if (A.wbook) A.wbook.note('p', k, ok, () => ({ q: q.p, opts: q.opts, a: q.a, u: pick == null ? '' : q.opts[pick], ex: q.ex, ctx: T.passage ? { k: 'pp', id: T.id } : null, au: q.audio || null,
+      src: T.id, src_t: T.title, src_o: A.PRACTICE.indexOf(T), o: i, sk: (A.skillMeta[T.skill] || {}).name, qn: i + 1, ty: (A.QTYPES[t] || {}).name }));
+    store.save();
   };
   A.allQs = () => { const out = []; A.PRACTICE.forEach((T) => (T.qs || []).forEach((q, i) => out.push({ T, q, i, t: A.qtype(T, q), k: T.id + ':' + i }))); return out; };
   const acc = (t) => { const r = ST().qstat[t]; return r && r.n ? r.r / r.n : null; };
@@ -171,7 +175,7 @@
           <div class="dr-tiles">${tile(`${r}/${n}`, 'Câu đúng', 'g')}${tile('+' + xp, 'XP nhận', 'x')}${tile('x' + best, 'Combo cao nhất', 'c')}${tile(A.fmt(sec), 'Thời gian', 't')}</div>
           ${daily ? `<p class="dr-streak">${icon.flame(16)} Đã giữ chuỗi ngày học hôm nay. Chuỗi hiện tại: <b>${store.streak()} ngày</b>.</p>` : ''}
           <div class="tb">${Q.map((x, i) => `<span class="${res[i] ? 'ok' : 'no'}">${i + 1}. ${esc(A.QTYPES[x.t].name)} ${res[i] ? icon.check(14) : icon.x(14)}</span>`).join('')}</div>
-          <div class="chips"><a class="btn b-o" href="#/luyen-tap">Về Luyện tập</a><button class="btn b-r" data-act="again">${daily ? 'Thêm 5 câu' : 'Luyện tiếp dạng này'}</button></div></div></section>`;
+          <div class="chips">${A.wbook && res.some((x) => x === false) ? A.wbook.link('p', '') : ''}<a class="btn b-o" href="#/luyen-tap">Về Luyện tập</a><button class="btn b-r" data-act="again">${daily ? 'Thêm 5 câu' : 'Luyện tiếp dạng này'}</button></div></div></section>`;
     }
     return {
       title: daily ? 'Luyện nhanh 5 phút' : 'Luyện dạng ' + A.QTYPES[kind].name,
@@ -188,7 +192,7 @@
         if (d.act === 'begin') { started = true; t0 = performance.now(); draw(); window.scrollTo({ top: 0 }); return; }
         if (d.pk != null && pick == null) {
           pick = +d.pk; A.tts.stop(); playing = false; const ok = pick === cur.q.a; res[qi] = ok;
-          A.recordQ(cur.T, cur.i, ok); store.addXP(ok ? 5 : 1); xp += ok ? 5 : 1;
+          A.recordQ(cur.T, cur.i, ok, pick); store.addXP(ok ? 5 : 1); xp += ok ? 5 : 1;
           combo = ok ? combo + 1 : 0; best = Math.max(best, combo); fx = true; draw();
           if (qi + 1 >= Q.length) A.weakNudge();
           const m = root.querySelector('mark.ev'); if (m) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
