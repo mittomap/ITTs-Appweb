@@ -160,18 +160,24 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 ## Quản trị
 
 ### 22. Trang quản trị
-- **Mô tả:** `admin.html`. Nhóm mục: Tổng quan (bảng điều khiển, Phản ánh), Soạn nội dung, Khóa học & bài học, Luyện tập & thi thử, Từ vựng, Module, Gói & giá, Đăng ký thi (hồ sơ, đơn vị, lịch thi), Bạn đồng hành, Hệ thống (Xuất bản & sao lưu, Lịch sử thay đổi).
+- **Mô tả:** `admin.html`. Nhóm mục: Tổng quan (bảng điều khiển, Phản ánh), Soạn nội dung (Khóa học & buổi học, Luyện tập, Thi thử, Dạng câu hỏi), Thông tin khóa & kỳ thi (Khóa học, Giới thiệu khóa, Thông tin kỳ thi), Từ vựng, Module, Gói & giá, Đăng ký thi (hồ sơ, đơn vị, lịch thi), Bạn đồng hành, Hệ thống (Xuất bản & sao lưu, Lịch sử thay đổi).
 - **File chính:** `src/admin/admin.js`, `admin.css`, `guard.js` (bảng lỗi thay cho trang trắng), `flag.js` / `flag-standalone.js`.
 - **Dữ liệu:** `itts-admin-draft` (bản nháp nội dung), `itts-admin-log` (lịch sử), `itts-admin-pub` (bản đã đánh dấu xuất bản), `itts-admin-preview` (bật xem trước bản nháp trên app cùng máy).
+- **Mỗi loại nội dung chỉ một chỗ sửa:** lộ trình buổi (`SYLLABUS`), nội dung buổi (`VSTEP_SESSIONS`), đề luyện tập (`PRACTICE`), đề thi thử (`MOCKS`) chỉ soạn ở trình soạn. Các mục bảng cũ của 4 khóa này đã ẩn khỏi menu (`hidden: true` trong `SECTIONS`); link cũ và kết quả tìm kiếm (`#/noi-dung-buoi/0/~parts/2/~pages/1`, `#/de-luyen-tap/4/~qs/1`, `#/de-thi-thu/2`, `#/lo-trinh-buoi`) tự chuyển sang đúng chỗ trong trình soạn (`studioHash` trong `admin.js`).
 - **Giới hạn:** không đăng nhập; ai có link đều vào được (`noindex` chỉ để tránh bị tìm thấy).
 
 ### 23. Trình soạn nội dung trực quan
 - **Mô tả:** `#/soan/khoa-hoc`, `#/soan/luyen-tap`, `#/soan/thi-thu`. Trái: cây nội dung (thu gọn được). Giữa: dải mục giống app (bấm số để sửa, kéo để đổi thứ tự, + để thêm từ mẫu) và form theo dạng câu. Phải: xem trước bằng chính app (khung `?pv=1`, không đụng tiến độ thật). Thanh kéo đổi độ rộng cột. Tự lưu nháp, hoàn tác nhiều bước, kiểm tra lỗi (chặn xuất bản khi còn lỗi), dán nhanh và nhập từ Word / Excel / CSV / TXT.
+- **Đường dẫn:** `#/soan/khoa-hoc/<khóa>/<buổi>/<phần>/<hoạt động>`, `#/soan/luyen-tap/<kỹ năng>/<đề>/<câu>`, `#/soan/thi-thu/<đề>/<kỹ năng>/<phần>/<nhóm>/<câu>` (vị trí đếm từ 0). Đề A2 (`secs`): `<đề>/<kỹ năng>/<phần>/<câu>`.
+- **Thao tác:** cây nội dung bấm lại mục đang mở (hoặc mũi tên) để thu gọn; thanh kéo giữa các cột (kiểu giống sidebar app, bấm đúp về mặc định, phím ← → khi đang chọn, nhớ trong `itts-studio-ui`); trên điện thoại cây nội dung là lớp phủ, mặc định đóng, tự đóng khi chọn mục.
+- **Nhập file:** `.docx` (đọc `numbering.xml` + `styles.xml` để hiểu số câu / A B C tự động của Word; bỏ tiêu đề trước câu 1 và chữ trong bảng sau phương án), `.xlsx` (sharedStrings và chữ nội dòng, giải mã `&#NNNN;`), `.csv/.tsv/.txt`. Quy ước văn bản: câu bắt đầu bằng số, phương án `A.`–`H.`, `*` sau phương án đúng, `Đáp án:`, `Giải thích:`, `Lời đọc:`, `Câu:`. Câu chưa đánh dấu đáp án bị báo lỗi.
+- **Giữ đúng kiểu dữ liệu:** ô chữ gắn với mảng (ví dụ bài đọc nhiều đoạn của đề A2 `text: []`) hiện thành mỗi dòng một đoạn và ghi lại thành mảng (`data-ty="lines"`); chạm vào ô trống không tạo trường mới. Kiểm thử: chạm 4.980 ô trên 356 màn hình không làm đổi dữ liệu.
 - **File chính:** `src/admin/studio.js`, `studio.css`, `src/js/pv.js`.
 - **Dữ liệu:** `itts-admin-draft`, giao diện `itts-studio-ui`.
+- **Giới hạn:** chỉ VSTEP B1 có nội dung buổi (`VSTEP_SESSIONS` ánh xạ theo vị trí với lộ trình khóa chính); các khóa khác mới sửa được lộ trình và thông tin khóa. Bấm trong khung xem trước chưa nhảy tới ô cần sửa. Bài nghe là lời đọc máy (TTS), chưa tải file âm thanh.
 
 ### 24. Sửa trực tiếp tại giao diện
-- **Mô tả:** Trên app học viên, bật quyền admin bằng nút trên thanh trên cùng; trang có nội dung soạn được hiện nút "Sửa trang này", mở ngăn bên phải chứa trình soạn (`studio.js?embed=1`) trỏ đúng mục đang xem. Sửa đến đâu trang cập nhật đến đó, lưu vào bản nháp trên máy.
+- **Mô tả:** Trên app học viên, bật công tắc **Sửa trực tiếp tại giao diện** trên thanh trên cùng (màn vừa hiện "Sửa trực tiếp", điện thoại chỉ còn biểu tượng, nhãn đầy đủ trong chú thích); trang có nội dung soạn được hiện nút "Sửa trang này", mở ngăn bên phải chứa trình soạn (`studio.js?embed=1`) trỏ đúng mục đang xem. Sửa đến đâu trang cập nhật đến đó, lưu vào bản nháp trên máy.
 - **File chính:** `src/js/adminmode.js`, `src/js/content.js`.
 - **Dữ liệu:** `itts-admin-mode`, `itts-admin-draft`.
 - **Giới hạn:** nút bật hiện cho mọi người (`A.SHOW_ADMIN_LINK`); khi có đăng nhập chỉ tài khoản quản trị được thấy.

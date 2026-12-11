@@ -133,7 +133,7 @@ App học viên (hash route, tiếng Việt không dấu; tạo link bằng `A.u
 | `#/ho-so`, `#/ho-so/ban-dong-hanh` | Hồ sơ, Bạn đồng hành |
 | `#/dang-ky-thi`, `/moi`, `/<mã>`, `/<mã>/sua` | Đăng ký thi |
 
-Trang quản trị: `#/<mục>` (`#/tong-quan`, `#/phan-anh`, `#/khoa-hoc`, `#/noi-dung-buoi`, `#/de-luyen-tap`, `#/de-thi-thu`, `#/ho-so-thi`, `#/lich-thi`, `#/xuat-ban`, `#/lich-su`…), `#/soan/<khoa-hoc|luyen-tap|thi-thu>` cho trình soạn, `#/<mục>/<vị trí>` để sửa sâu. Bảng đầy đủ kèm link cũ: [README gốc](../README.md#các-trang-sơ-đồ-url).
+Trang quản trị: `#/<mục>` (`#/tong-quan`, `#/phan-anh`, `#/khoa-hoc`, `#/dang-cau-hoi`, `#/ho-so-thi`, `#/lich-thi`, `#/xuat-ban`, `#/lich-su`…), `#/soan/<khoa-hoc|luyen-tap|thi-thu>` cho trình soạn (link cũ `#/noi-dung-buoi`, `#/lo-trinh-buoi`, `#/de-luyen-tap`, `#/de-thi-thu` tự chuyển sang trình soạn), `#/<mục>/<vị trí>` để sửa sâu. Bảng đầy đủ kèm link cũ: [README gốc](../README.md#các-trang-sơ-đồ-url).
 
 ## 8. Cấu trúc dữ liệu (localStorage)
 
@@ -189,6 +189,7 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 | App trắng ngay sau khi đăng | Trang HTML cũ trong bộ nhớ đệm trỏ tới file `dist/app-<V>` đã xóa | `onerror` trên thẻ script tự tải lại một lần với `?r=`; build giữ bản 2 ngày nên ít gặp. Người dùng: Ctrl+Shift+R |
 | Vẫn thấy bản cũ | Pages đệm ~10 phút | Đợi, hoặc tải lại cứng. App tự nhắc khi `version.json` mới hơn |
 | Admin trắng / hiện "Trang quản trị chưa mở được" | Bản cũ trong đệm, hoặc bản nháp admin không khớp cấu trúc mới | `guard.js` hiện lỗi cụ thể; tải lại cứng, nếu vẫn lỗi bấm "Xóa bản nháp quản trị và tải lại" (chỉ xóa `itts-admin-draft|log|pub` trên máy đó) |
+| Dữ liệu cũ/hỏng trong trình duyệt (bản nháp sai cấu trúc, bài thi làm dở từ bản cũ, hồ sơ thiếu trạng thái) | Sửa tay `localStorage`, bản cũ | Đã chặn: `A.contentOK` (`content.js`) kiểm hình dạng từng nhóm nội dung trước khi áp, nhóm nào sai thì dùng nội dung gốc; bài thi thử làm dở sai cấu trúc thì làm lại từ đầu; hồ sơ thiếu trạng thái hiện trạng thái đầu. Đã thử ghi rác vào mọi khóa `itts-*`: app và admin không trắng trang |
 | Nội dung sửa không hiện cho học viên | Mới lưu bản nháp, chưa xuất bản | Làm đủ mục 6 (thay `content-data.js` rồi đăng) |
 | Học viên mất tiến độ | Xóa dữ liệu trình duyệt / đổi máy / chế độ ẩn danh | Chưa khắc phục được cho đến khi có đồng bộ máy chủ |
 | `index.html` trỏ file không tồn tại | Quên commit `dist/` | `smoke-test.js` kiểm tra mục này; build lại và commit `dist/` |
