@@ -1645,7 +1645,6 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .course-card.other .c-cover{margin:-18px -18px 0}
 .c-cover.has-img{background:color-mix(in srgb,var(--cx) 18%,var(--soft))}
 .c-cover img{width:100%;height:100%;object-fit:cover;display:block}
-<<<<<<< HEAD
 .c-cover svg{display:block;width:100%;height:100%}
 .c-cover .cv-dot{fill:var(--cx);opacity:.13}
 .c-cover .cv-o1{fill:#fff;opacity:.4}
@@ -1659,15 +1658,6 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .c-cover .cv-fl{fill:var(--cx)}
 @media (max-width:600px){.c-cover{height:100px}}
 [data-theme=dark] .c-cover .cv-o1{opacity:.06}[data-theme=dark] .c-cover .cv-ic{fill:var(--card);opacity:.9}[data-theme=dark] .c-cover .cv-st{fill:#fff;opacity:.08}[data-theme=dark] .c-cover .cv-st.on{opacity:.22}[data-theme=dark] .c-cover .cv-st.top{fill:var(--cl);opacity:.9}[data-theme=dark] .c-cover .cv-ip{stroke:color-mix(in srgb,var(--cx) 55%,#fff)}
-=======
-.c-cover i{position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
-.c-cover .cv-o1{width:180px;height:180px;right:-40px;top:-70px;background:rgba(255,255,255,.45)}
-.c-cover .cv-o2{width:90px;height:90px;right:120px;bottom:-50px;background:color-mix(in srgb,var(--cx) 14%,transparent)}
-.c-cover .cv-ex{position:relative;font-size:13px;font-weight:700;letter-spacing:.14em;opacity:.9}
-.c-cover .cv-lv{position:relative;font-size:44px;font-weight:700;line-height:1;letter-spacing:-.02em;}
-.c-cover .cv-lv.sm{font-size:28px}
-@media (max-width:600px){.c-cover{height:96px}.c-cover .cv-lv{font-size:36px}}
-[data-theme=dark] .c-cover{color:color-mix(in srgb,var(--cx) 55%,#fff)}[data-theme=dark] .c-cover .cv-o1{background:rgba(255,255,255,.06)}
 
 /* Luyện nhanh 5 phút: dải bé đồng hành (màu theo bé), chấm tiến độ, combo/XP, màn tổng kết */
 .dr-wrap{gap:12px}
@@ -1742,4 +1732,3 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
   .dr-tiles{grid-template-columns:repeat(2,1fr)}
   .dr-dots span{width:26px;height:26px;font-size:12px}
 }
->>>>>>> origin/claude/project-thread-iitoep
