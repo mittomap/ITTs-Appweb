@@ -54,7 +54,7 @@
     reg: SVG('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M15 17l1.5 1.5L19 16"/>')
   };
   const SECTIONS = [
-    { g: 'Tổng quan', items: [{ id: 'dash', name: 'Bảng điều khiển', ic: 'dash' }, { id: 'reports', name: 'Phản ánh của học viên', ic: 'flag' }, { id: 'pace', name: 'Tốc độ học', ic: 'pace' }] },
+    { g: 'Tổng quan', items: [{ id: 'dash', name: 'Bảng điều khiển', ic: 'dash' }, { id: 'reports', name: 'Phản ánh của học viên', ic: 'flag' }, { id: 'pace', name: 'Nội dung cần xem lại', ic: 'pace' }] },
     { g: 'Soạn nội dung', ic: 'edit', items: [
       { id: 'soan-kh', name: 'Khóa học & buổi học', ic: 'course', href: '#/soan/khoa-hoc' },
       { id: 'soan-lt', name: 'Luyện tập', ic: 'test', href: '#/soan/luyen-tap' },
@@ -97,7 +97,7 @@
     ] },
     { g: 'Bạn đồng hành', ic: 'buddy', items: [
       { id: 'BUDDIES', name: 'Tính cách & câu thoại', desc: 'Tên, phong cách, màu và câu thoại của các bé trong bài học (khi đúng, khi sai, combo...).', cols: ['name', 'style', 'color'], one: 'bé' },
-      { id: 'BUBBLES', name: 'Lời nhắn theo ngữ cảnh', desc: 'Câu hiện ở bong bóng góc phải, theo tình huống, trang đang mở và giờ trong ngày.', one: 'bé' }
+      { id: 'BUBBLES', name: 'Lời nhắn theo ngữ cảnh', desc: 'Câu hiện ở bong bóng góc phải, theo tình huống, trang đang mở và giờ trong ngày.', one: 'tình huống' }
     ] },
     { g: 'Hệ thống', ic: 'sys', items: [
       { id: 'publish', name: 'Xuất bản & sao lưu', ic: 'sys' },
@@ -214,8 +214,8 @@
   const SLUG = { dash: 'tong-quan', reports: 'phan-anh', COURSES: 'khoa-hoc', COURSE_INFO: 'gioi-thieu-khoa', SYLLABUS: 'lo-trinh-buoi', VSTEP_SESSIONS: 'noi-dung-buoi', examinfo: 'thong-tin-ky-thi',
     PRACTICE: 'de-luyen-tap', MOCKS: 'de-thi-thu', QTYPES: 'dang-cau-hoi', VTOPICS: 'bo-tu-vung', VOCAB_TOPICS: 'tu-theo-chu-de', flash: 'hinh-flashcard',
     MODULES: 'module', PIC_SETS: 'nhin-tranh', SHADOW: 'shadowing', PHRASES: 'cau-mau', COPY_EXTRA: 'bai-chep', APP_PLANS: 'goi-app', mentor: 'mentor', pricing: 'gia-uu-dai',
-    examregs: 'ho-so-thi', pace: 'toc-do-hoc', EXAM_CENTERS: 'don-vi-thi', EXAM_SESSIONS: 'lich-thi', BUDDIES: 'ban-dong-hanh', BUBBLES: 'loi-nhan', publish: 'xuat-ban', history: 'lich-su' };
-  const UNSLUG = {}; Object.keys(SLUG).forEach((k) => { UNSLUG[SLUG[k]] = k; });
+    examregs: 'ho-so-thi', pace: 'noi-dung-can-xem-lai', EXAM_CENTERS: 'don-vi-thi', EXAM_SESSIONS: 'lich-thi', BUDDIES: 'ban-dong-hanh', BUBBLES: 'loi-nhan', publish: 'xuat-ban', history: 'lich-su' };
+  const UNSLUG = { 'toc-do-hoc': 'pace' /* link cũ */ }; Object.keys(SLUG).forEach((k) => { UNSLUG[SLUG[k]] = k; });
   const slugOf = (id) => SLUG[id] || String(id).toLowerCase().replace(/_/g, '-');
   const keySlug = (k) => k.toLowerCase().replace(/_/g, '-');
   const secHref = (id, sub) => (SEC[id] && SEC[id].href) || '#/' + slugOf(id) + (sub ? '/' + encodeURIComponent(sub) : '');
@@ -433,7 +433,7 @@
   }
   function history() {
     const log = readJSON(LK, []).slice().reverse();
-    return `<div class="ad-ph"><div><h1>Lịch sử thay đổi</h1><p class="ad-mute">50 lần lưu gần nhất trên trình duyệt này.</p></div></div><section class="ad-card flush"><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr><th>Thời gian</th><th>Thay đổi</th></tr></thead><tbody>${log.map((x) => `<tr><td class="ad-nowrap">${esc(new Date(x.at).toLocaleString('vi-VN'))}</td><td>${esc(x.what)}</td></tr>`).join('') || '<tr><td colspan="2" class="ad-empty">Chưa có thay đổi nào.</td></tr>'}</tbody></table></div></section>`;
+    return `<div class="ad-ph"><div><h1>Lịch sử thay đổi</h1><p class="ad-mute">50 lần lưu gần nhất trên trình duyệt này.</p></div></div><section class="ad-card flush"><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr><th>Thời gian</th><th>Thay đổi</th></tr></thead><tbody>${log.map((x) => `<tr><td class="ad-nowrap">${esc(new Date(x.at).toLocaleString('vi-VN'))}</td><td>${esc(x.what)}</td></tr>`).join('') || '<tr><td colspan="2" class="ad-empty">Chưa có lần lưu nào trên trình duyệt này. Mỗi lần bấm Lưu khi sửa nội dung sẽ được ghi lại ở đây.</td></tr>'}</tbody></table></div></section>`;
   }
 
   /* ---------------- Phản ánh của học viên ---------------- */
@@ -463,22 +463,44 @@
       ${list.map((r) => `<tr><td class="ad-nowrap">${esc(new Date(r.at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }))}</td>
         <td><b>${esc(r.where)}</b>${r.q ? `<br><small class="ad-mute">Câu ${esc(r.q)}</small>` : ''}</td><td>${esc(r.reason)}</td><td>${r.text ? esc(r.text) : '<span class="ad-mute">(không có)</span>'}</td>
         <td><select class="ad-in ad-st" data-rp="${esc(r.id)}" aria-label="Trạng thái">${RST.map((x) => `<option value="${x[0]}" ${r.status === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></td>
-        <td class="act"><div class="ad-ra">${rpEdit(r) ? `<a class="ad-btn ghost sm" href="${rpEdit(r)}">${IC.edit} Sửa nội dung</a>` : ''}<a class="ad-ib" href="${appHref(r.link || '')}"${appTarget} aria-label="Xem trong app">${IC.ext}</a><button class="ad-ib danger" data-a="rpdel" data-id="${esc(r.id)}" aria-label="Xóa phản ánh">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="6" class="ad-empty">${rpFilter === 'new' ? 'Không có phản ánh mới.' : 'Không có phản ánh nào.'}</td></tr>`}</tbody></table></div></section>`;
+        <td class="act"><div class="ad-ra">${rpEdit(r) ? `<a class="ad-btn ghost sm" href="${rpEdit(r)}">${IC.edit} Sửa nội dung</a>` : ''}<a class="ad-ib" href="${appHref(r.link || '')}"${appTarget} aria-label="Xem trong app">${IC.ext}</a><button class="ad-ib danger" data-a="rpdel" data-id="${esc(r.id)}" aria-label="Xóa phản ánh">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="6" class="ad-empty">${all.length ? (rpFilter === 'new' ? 'Không có phản ánh mới. Các phản ánh đã xử lý nằm ở bộ lọc khác.' : 'Không có phản ánh nào ở trạng thái này.') : 'Chưa có phản ánh nào. Học viên gửi bằng nút “Phản ánh” ở từng câu trong app; bản demo chỉ thấy phản ánh gửi từ trình duyệt này.'}</td></tr>`}</tbody></table></div></section>`;
   }
 
-  /* ---------------- Tốc độ học (số liệu đo ở app, xem src/js/pace.js) ---------------- */
+  /* ---------------- Nội dung cần xem lại (trước đây "Tốc độ học"; số liệu đo ở app, xem src/js/pace.js) ----------------
+     Dành cho người soạn nội dung: hoạt động nào học viên làm lâu bất thường hoặc hay sai, để sửa đề, thêm gợi ý.
+     Chưa đủ lượt làm thật (bản demo không có máy chủ) thì hiện số liệu mẫu, có nhãn rõ ràng. */
+  function paceSample() {
+    let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const out = [], t0 = Date.now() - 3 * 864e5;
+    /* hồ sơ: [chậm gấp, tỉ lệ đúng, khả năng làm vội khi sai] */
+    const add = (k, kd, e, prof, n) => { for (let i = 0; i < n; i++) { const ok = prof[1] == null ? null : rnd() < prof[1], rushed = ok === false && rnd() < prof[2];
+      out.push({ k: k + (k[0] === 'q' ? ':s' + i : ''), kd, e, t: Math.max(2, Math.round(e * (rushed ? 0.22 : prof[0] * (0.8 + rnd() * 0.4)))), ok, at: t0 + out.length * 9e4 }); } };
+    const L = []; (W.VSTEP_SESSIONS || []).slice(0, 3).forEach((ses) => (ses.parts || []).forEach((pt, pi) => (pt.pages || []).forEach((q, gi) => L.push({ k: `l:${ses.id}:${pi}:${gi}`, kd: 'l.' + q.kind, e: A.pace.est.lesson(q), soft: ['theory', 'cards', 'dialogue'].includes(q.kind) }))));
+    const graded = L.filter((x) => !x.soft), soft = L.filter((x) => x.soft);
+    const PROF = [[2.1, 0.45, 0.2], [1.9, 0.85, 0], [1.05, 0.5, 0.8], [1, 0.9, 0], [0.95, 0.8, 0.1], [1.1, 0.75, 0.1]];
+    graded.filter((x, i) => i % 3 === 0).slice(0, 12).forEach((x, i) => add(x.k, x.kd, x.e, PROF[i % PROF.length], 6 + (i % 4)));
+    soft.slice(0, 4).forEach((x, i) => add(x.k, x.kd, x.e, [i ? 1 : 1.8, null, 0], 6));
+    const Q = A.allQs ? A.allQs() : [];
+    Q.filter((x, i) => i % 5 === 0).slice(0, 8).forEach((c, i) => add('q:' + c.k, 'q.' + c.t, A.pace.est.drill(c.T, c.q), PROF[(i + 2) % PROF.length], 7));
+    return out;
+  }
   function paceReport() {
-    const P = A.pace, raw = ((A.store.get().pace || {}).s) || [], S = P.stats(), V = P.valid(raw);
+    const P = A.pace, real = ((A.store.get().pace || {}).s) || [], realS = P.stats();
+    const sample = realS.R == null, raw = sample ? paceSample() : real, S = sample ? P.stats(raw) : realS, V = P.valid(raw);
     const med = (L) => { const a = L.slice().sort((x, y) => x - y), m = a.length >> 1; return a.length ? (a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2) : 0; };
-    const x = (v) => v == null ? '–' : v.toFixed(1).replace('.', ',') + '×';
-    const pct = (v) => v == null ? '–' : Math.round(v * 100) + '%';
+    const x = (v) => v == null ? '–' : 'gấp ' + v.toFixed(1).replace('.', ',');
+    const pct = (v) => v == null ? '<span class="ad-mute">không chấm</span>' : Math.round(v * 100) + '%';
     const sec = (v) => v >= 60 ? A.fmt(Math.round(v)) : Math.round(v) + ' giây';
-    const note = `<p class="ad-mute">App đo thời gian học viên thật sự thao tác trên mỗi trang bài học và mỗi câu Luyện nhanh/Luyện dạng (không tính lúc rời tab, đứng yên quá ngưỡng; tải lại trang thì cộng tiếp). “So với dự kiến” = thời gian thật / thời gian ước theo độ dài nội dung. Học viên không thấy đồng hồ, chỉ nhận gợi ý bằng lời. <b>Bản demo chưa có máy chủ:</b> chỉ thấy số liệu của trình duyệt này${APP_URL ? ' (trang quản trị chạy riêng không thấy số liệu của app; mở admin.html trong app để thử)' : ''}. Cần backend: gửi mẫu đo về máy chủ, gộp nhiều học viên, lấy trung vị của mọi học viên làm mốc chuẩn cho từng hoạt động thay cho ước tính theo độ dài.</p>`;
-    const tiles = [['Lần đo hợp lệ', V.length], ['Bị loại do đứng yên quá lâu', S.excluded], ['Nhịp chung so với dự kiến', S.R == null ? `Cần thêm ${S.need}` : x(S.R)], ['Hệ số thời lượng buổi học', S.factor === 1 ? '1× (chưa chỉnh)' : x(S.factor)]];
-    const src = (kd) => kd[0] === 'l' ? 'Bài học' : 'Luyện tập';
-    const verdict = (k) => !k.enough ? '<span class="ad-tag">Chưa đủ dữ liệu</span>' : k.slow ? `<span class="ad-tag amb">Chậm${k.acc != null && k.acc < 0.7 ? ', còn sai nhiều' : ''}</span>` : k.rushy ? '<span class="ad-tag amb">Hay làm vội</span>' : '<span class="ad-tag grn">Bình thường</span>';
-    const kinds = S.kinds.slice().sort((a, b) => (b.Rk || 0) - (a.Rk || 0));
-    const kindRows = kinds.map((k) => { const L = V.filter((s) => s.kd === k.kd); return `<tr><td><b>${esc(k.name)}</b></td><td>${src(k.kd)}</td><td>${k.n}</td><td>${sec(med(L.map((s) => s.t)))}</td><td>${x(k.Rk)}</td><td>${pct(k.acc)}</td><td>${k.rush}/${Math.min(8, L.length)}</td><td class="ad-nowrap">${verdict(k)}</td></tr>`; }).join('');
+    const src = (kd) => kd[0] === 'l' ? 'Buổi học' : 'Luyện tập';
+    /* Nhận xét cho người soạn: nói thẳng nên làm gì */
+    const look = (o) => o.slow && o.acc != null && o.acc < 0.7 ? ['amb', 'Lâu và hay sai', 'Đề có thể khó hiểu hoặc đáp án gây tranh cãi. Đọc lại đề, đáp án, thêm giải thích.']
+      : o.rushy ? ['amb', 'Hay làm vội', 'Học viên chọn nhanh rồi sai. Cân nhắc thêm gợi ý hoặc nhắc đọc kỹ.']
+      : o.acc != null && o.acc < 0.6 ? ['amb', 'Hay sai', 'Kiểm tra đáp án đúng, câu nhiễu có quá giống đáp án không.']
+      : o.slow ? ['amb', 'Lâu hơn dự kiến', 'Nội dung dài hoặc hướng dẫn chưa rõ. Cân nhắc rút gọn, chia nhỏ.']
+      : ['grn', 'Ổn', ''];
+    const tag = (o) => { const l = look(o); return `<span class="ad-tag ${l[0]}"${l[2] ? ` title="${esc(l[2])}"` : ''}>${l[1]}</span>`; };
+    const kinds = S.kinds.filter((k) => k.enough).sort((a, b) => (b.Rk || 0) - (a.Rk || 0));
+    const kindRows = kinds.map((k) => { const L = V.filter((s) => s.kd === k.kd); return `<tr><td><b>${esc(k.name)}</b></td><td>${src(k.kd)}</td><td>${k.n}</td><td>${sec(med(L.map((s) => s.t)))}</td><td>${x(k.Rk)}</td><td>${pct(k.acc)}</td><td class="ad-nowrap">${tag(k)}</td></tr>`; }).join('');
     /* Từng hoạt động: gộp theo mã hoạt động (bỏ mã lượt của Luyện dạng) */
     const where = (k) => {
       const p = k.split(':');
@@ -486,18 +508,30 @@
       if (p[0] === 'q') { const ti = W.PRACTICE.findIndex((x) => x.id === p[1]), T = W.PRACTICE[ti]; return T ? { w: `${T.title} · Câu ${+p[2] + 1}`, ed: enc('PRACTICE', [ti, 'qs', +p[2]]), app: A.url.exam(p[1]) } : null; }
       return null;
     };
+    const slowAt = Math.max(1.3, 1.6 * (S.R || 1));
     const by = {}; V.forEach((s) => { const id = s.k.split(':').slice(0, s.k[0] === 'q' ? 3 : 4).join(':'); (by[id] = by[id] || []).push(s); });
-    const acts = Object.keys(by).map((id) => { const L = by[id], g = L.filter((s) => s.ok != null); return { id, L, w: where(id), kd: L[0].kd, t: med(L.map((s) => s.t)), r: med(L.map((s) => s.t / s.e)), acc: g.length ? g.filter((s) => s.ok).length / g.length : null, rush: L.filter(P.rushed).length }; })
-      .filter((a) => a.w).sort((a, b) => b.r - a.r).slice(0, 12);
-    const actRows = acts.map((a) => `<tr><td style="min-width:220px"><b>${esc(a.w.w)}</b></td><td>${esc(P.label(a.kd))}</td><td>${a.L.length}</td><td>${sec(a.t)}</td><td>${x(a.r)}</td><td>${pct(a.acc)}</td><td>${a.rush || ''}</td>
+    const acts = Object.keys(by).map((id) => { const L = by[id], g = L.filter((s) => s.ok != null), r = med(L.map((s) => s.t / s.e)), acc = g.length ? g.filter((s) => s.ok).length / g.length : null, rush = L.filter(P.rushed).length;
+      const o = { id, L, w: where(id), kd: L[0].kd, t: med(L.map((s) => s.t)), r, acc, rush, slow: L.length >= 3 && r >= slowAt, rushy: rush >= 3 };
+      o.score = (o.slow ? 2 : 0) + (acc != null && acc < 0.7 ? 2 : 0) + (o.rushy ? 1 : 0) + r / 10; return o; })
+      .filter((a) => a.w).sort((a, b) => b.score - a.score).slice(0, 12);
+    const flagged = acts.filter((a) => look(a)[1] !== 'Ổn').length;
+    const actRows = acts.map((a) => `<tr><td style="min-width:220px"><b>${esc(a.w.w)}</b><br><small class="ad-mute">${esc(P.label(a.kd))}</small></td><td>${a.L.length}</td><td>${sec(a.t)}</td><td>${x(a.r)}</td><td>${pct(a.acc)}</td><td style="min-width:220px">${tag(a)}${look(a)[2] ? `<br><small class="ad-mute">${esc(look(a)[2])}</small>` : ''}</td>
       <td class="act"><div class="ad-ra"><a class="ad-btn ghost sm" href="${esc(a.w.ed)}">${IC.edit} Sửa nội dung</a><a class="ad-ib" href="${appHref(a.w.app)}"${appTarget} aria-label="Xem trong app">${IC.ext}</a></div></td></tr>`).join('');
     const tbl = (head, rows, empty) => `<div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr>${head.map((h) => `<th${h === '' ? ' class="act"' : ''}>${h || '<span class="vh">Thao tác</span>'}</th>`).join('')}</tr></thead><tbody>${rows || `<tr><td colspan="${head.length}" class="ad-empty">${empty}</td></tr>`}</tbody></table></div>`;
-    return `<div class="ad-ph"><div><h1>Tốc độ học</h1>${note}</div></div>
+    const tiles = [['Lượt làm đã ghi nhận', V.length], ['Hoạt động nên xem lại', flagged], ['Dạng học viên làm lâu', kinds.filter((k) => k.slow).length]];
+    const banner = sample ? `<section class="ad-card er-alert"><span class="ad-tag amb">Số liệu mẫu</span> Chưa có đủ lượt làm thật nên bảng dưới đang dùng số liệu mẫu để xem trước cách đọc. Nút Sửa nội dung vẫn mở đúng hoạt động thật. ${realS.need < 15 ? `Trên máy này đã có ${15 - realS.need}/15 lượt làm thật.` : ''} Khi app có máy chủ, số liệu của mọi học viên sẽ thay vào đây.</section>` : '';
+    const tech = `<details class="ad-card ad-grp"><summary><b>Cách tính số liệu (dành cho kỹ thuật)</b></summary><div class="ad-help">
+      <p>App đo thời gian học viên thật sự thao tác trên mỗi trang bài học và mỗi câu Luyện nhanh, Luyện dạng (không tính lúc rời tab, đứng yên quá lâu; tải lại trang thì cộng tiếp). “So với dự kiến” = thời gian thật chia thời gian ước theo độ dài nội dung. Học viên không thấy đồng hồ, chỉ nhận gợi ý bằng lời.</p>
+      <p>“Lâu hơn dự kiến”: trung vị chậm hơn 1,6 lần nhịp chung (và hơn 1,3 lần dự kiến). Cần ít nhất 15 lượt chung và 5 lượt cùng dạng. “Làm vội”: trả lời dưới 1/3 thời gian dự kiến mà sai, từ 3 lần trở lên.</p>
+      <p>Bản demo chưa có máy chủ nên chỉ đọc được số liệu của trình duyệt này${APP_URL ? ' (trang quản trị chạy riêng không thấy số liệu của app)' : ''}. Cần backend: gửi lượt đo về máy chủ, gộp nhiều học viên, lấy trung vị của mọi học viên làm mốc cho từng hoạt động. Xem docs/02-ghi-chu-tinh-nang.md, mục Nhịp học.</p></div></details>`;
+    return `<div class="ad-ph"><div><h1>Nội dung cần xem lại</h1><p class="ad-mute">Những hoạt động học viên làm lâu bất thường hoặc hay sai, để người soạn biết chỗ nào nên sửa đề, thêm gợi ý hoặc giải thích rõ hơn.</p></div></div>
+      ${banner}
       <div class="ad-stats">${tiles.map((t) => `<div class="ad-stat"><small>${t[0]}</small><b>${t[1]}</b></div>`).join('')}</div>
-      <section class="ad-card flush"><div class="ad-ch"><h2>Theo dạng hoạt động</h2></div><p class="ad-help">“Chậm” khi trung vị 8 lần đo gần nhất của dạng chậm hơn 1,6 lần nhịp chung của học viên (và hơn 1,3 lần dự kiến). Cần ít nhất 15 lần đo chung và 5 lần của dạng. “Làm vội rồi sai”: trả lời dưới 1/3 thời gian dự kiến mà sai.</p>
-        ${tbl(['Dạng', 'Nguồn', 'Lần đo', 'Thời gian (trung vị)', 'So với dự kiến', 'Đúng', 'Làm vội rồi sai', 'Đánh giá'], kindRows, 'Chưa có lần đo nào. Học vài trang trong buổi học hoặc Luyện nhanh trên app (cùng trình duyệt) để có số liệu.')}</section>
-      <section class="ad-card flush"><div class="ad-ch"><h2>Hoạt động tốn thời gian nhất</h2></div><p class="ad-help">Xếp theo mức chậm so với dự kiến. Hoạt động chậm mà tỉ lệ đúng thấp thường cần sửa đề, thêm gợi ý hoặc giải thích rõ hơn.</p>
-        ${tbl(['Vị trí', 'Dạng', 'Lần đo', 'Thời gian (trung vị)', 'So với dự kiến', 'Đúng', 'Làm vội rồi sai', ''], actRows, 'Chưa có số liệu.')}</section>`;
+      <section class="ad-card flush"><div class="ad-ch"><h2>Hoạt động nên xem lại trước</h2></div><p class="ad-help">Xếp từ đáng xem nhất, kèm gợi ý nên sửa gì.</p>
+        ${tbl(['Vị trí', 'Lượt làm', 'Thời gian thường mất', 'So với dự kiến', 'Tỉ lệ đúng', 'Nhận xét', ''], actRows, 'Chưa có lượt làm nào.')}</section>
+      <section class="ad-card flush"><div class="ad-ch"><h2>Theo dạng hoạt động</h2></div><p class="ad-help">Dạng nào cả lớp làm lâu hoặc hay sai, để xem lại cách ra đề của cả dạng.</p>
+        ${tbl(['Dạng', 'Ở đâu', 'Lượt làm', 'Thời gian thường mất', 'So với dự kiến', 'Tỉ lệ đúng', 'Nhận xét'], kindRows, 'Chưa dạng nào đủ 5 lượt làm.')}</section>
+      ${tech}`;
   }
 
   /* ---------------- Hồ sơ đăng ký thi ---------------- */
@@ -507,7 +541,7 @@
   const erDays = (d) => d ? Math.round((new Date(d + 'T00:00:00') - new Date(A.today() + 'T00:00:00')) / 864e5) : null;
   function examRegs(id) {
     const all = A.examRegs.all().slice().reverse();
-    const note = `<p class="ad-mute">Học viên chọn kỳ thi, đơn vị, ngày thi và gửi hồ sơ trong app (Hồ sơ › Đăng ký thi). Trung tâm đăng ký hộ, cập nhật trạng thái ở đây; học viên thấy ngay trạng thái, lời nhắn, số báo danh, điểm. <b>Bản demo chưa có máy chủ:</b> chỉ thấy hồ sơ gửi từ trình duyệt này${APP_URL ? ' (trang quản trị chạy riêng không thấy hồ sơ của app; mở admin.html trong app để thử)' : ''}. Cần backend: lưu hồ sơ và ảnh giấy tờ có mã hóa, đăng nhập phân quyền nhân viên, gửi thông báo (email, Zalo) khi đổi trạng thái.</p>`;
+    const note = `<p class="ad-mute">Học viên chọn kỳ thi, đơn vị, ngày thi và gửi hồ sơ trong app (Hồ sơ › Đăng ký thi). Trung tâm đăng ký hộ, cập nhật trạng thái ở đây; học viên thấy ngay trạng thái, lời nhắn, số báo danh, điểm. Bản demo chỉ thấy hồ sơ gửi từ trình duyệt này${APP_URL ? ' (trang quản trị chạy riêng không thấy hồ sơ của app; mở admin.html trong app để thử)' : ''}.</p>`;
     if (id) return examRegOne(A.examRegs.find(id));
     const open = (r) => !['cert', 'cancelled'].includes(r.status);
     const list = erFilter === 'all' ? all : erFilter === 'open' ? all.filter(open) : all.filter((r) => r.status === erFilter);
@@ -521,7 +555,7 @@
         <td><b>${esc(i.fullName || '')}</b><br><small class="ad-mute">${esc(i.phone || '')} · ${esc(i.email || '')}</small></td><td>${esc(r.exam)} · ${esc(r.test || '')}<br><small class="ad-mute">${esc(c.name || r.centerName || '')}</small></td>
         <td class="ad-nowrap">${r.date ? esc(A.regDmy(r.date)) + (d != null && d >= 0 ? `<br><small class="ad-mute">còn ${d} ngày</small>` : '') : '<span class="ad-mute">Đợt tiếp theo</span>'}</td><td>${r.paid ? '<span class="tag t-grn">Đã thu</span>' : '<span class="tag t-gray">Chưa</span>'}</td>
         <td><select class="ad-in ad-st" data-ers="${esc(r.id)}" aria-label="Trạng thái">${ERS().map((s) => `<option value="${s.id}" ${r.status === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></td>
-        <td class="act"><a class="ad-btn ghost sm" href="${esc(secHref('examregs', r.id))}">${IC.edit} Mở hồ sơ</a></td></tr>`; }).join('') || '<tr><td colspan="7" class="ad-empty">Không có hồ sơ nào.</td></tr>'}</tbody></table></div></section>`;
+        <td class="act"><a class="ad-btn ghost sm" href="${esc(secHref('examregs', r.id))}">${IC.edit} Mở hồ sơ</a></td></tr>`; }).join('') || `<tr><td colspan="7" class="ad-empty">${all.length ? 'Không có hồ sơ nào ở trạng thái này.' : 'Chưa có hồ sơ nào. Hồ sơ xuất hiện khi học viên gửi ở mục Đăng ký thi trong app.'}</td></tr>`}</tbody></table></div></section>`;
   }
   function examRegOne(r) {
     if (!r) return '<div class="ad-ph"><div><h1>Không tìm thấy hồ sơ</h1><p><a href="' + secHref('examregs') + '">Về danh sách</a></p></div></div>';

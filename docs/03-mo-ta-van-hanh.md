@@ -77,7 +77,7 @@ node scripts/pace-test.js          # khi sửa đo tốc độ học (pace.js)
 | `url-test.js` | Mọi link mới mở đúng trang, link cũ chuyển sang link mới, tiêu đề tab, nút quay lại, URL theo phần học, URL trang quản trị |
 | `cover-test.js` | Bìa thẻ khóa, ảnh bìa từ admin, link ảnh hỏng không vỡ |
 | `cover-levels-test.js` | Cờ + logo nằm trọn trong bìa ở mọi trình độ và độ rộng |
-| `pace-test.js` | Đo tốc độ học: chỉ tính thao tác thật, rời tab không tính, đứng yên bị loại, tải lại cộng tiếp, ghi mẫu khi học thật, nhắc làm vội / chậm ở một dạng, hệ số lộ trình, thẻ Tiến độ, trang admin Tốc độ học |
+| `pace-test.js` | Đo tốc độ học: chỉ tính thao tác thật, rời tab không tính, đứng yên bị loại, tải lại cộng tiếp, ghi mẫu khi học thật, nhắc làm vội / chậm ở một dạng, hệ số lộ trình, thẻ Tiến độ, trang admin Nội dung cần xem lại (số liệu thật, link cũ, số liệu mẫu khi chưa có dữ liệu) |
 
 Biến `BASE` đổi địa chỉ thử (vd. `BASE=http://localhost:8765/dev.html node scripts/smoke-test.js`). `smoke-test.js` sinh tạm `admin-standalone.test.html` (đã có trong `.gitignore`).
 

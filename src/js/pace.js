@@ -115,8 +115,9 @@
 
     /* ---------- Phân tích ---------- */
     valid: (L) => L.filter((s) => !s.x && !s.rd && s.t >= 1 && s.e > 0),
-    stats() {
-      const all = pace.valid(P().s), last = all.slice(-WIN_ALL);
+    /* list: danh sách mẫu khác (vd. số liệu mẫu ở trang quản trị); bỏ trống = mẫu đo trên máy này */
+    stats(list) {
+      const src = list || P().s, all = pace.valid(src), last = all.slice(-WIN_ALL);
       const R = last.length >= MIN_ALL ? median(last.map((s) => s.t / s.e)) : null;
       const by = {};
       all.forEach((s) => { (by[s.kd] = by[s.kd] || []).push(s); });
@@ -128,7 +129,7 @@
         return { kd, name: pace.label(kd), n: by[kd].length, Rk, acc, rush, enough,
           slow: enough && Rk >= Math.max(SLOW_ABS, SLOW * R), rushy: enough && rush >= 3 };
       });
-      return { n: all.length, need: Math.max(0, MIN_ALL - last.length), R, kinds, factor: pace.factor(), excluded: P().s.filter((s) => s.x).length };
+      return { n: all.length, need: Math.max(0, MIN_ALL - last.length), R, kinds, factor: list ? 1 : pace.factor(), excluded: src.filter((s) => s.x).length };
     },
     rushed: (s) => s.ok === false && s.e >= RUSH_MIN_E && s.t < s.e * RUSH,
     /* Hệ số thời lượng buổi học: thời gian thật ở các phần học đã đo đủ (≥ 80% số trang) so với thời lượng chuẩn của phần.

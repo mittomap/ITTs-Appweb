@@ -51,7 +51,7 @@
       return `
       <section class="hero">
         <div><div class="eyebrow">${greet()}, ${esc(name)}</div><h2>Hôm nay học gì nào?</h2>
-          <p>Mỗi buổi khoảng 45 phút, đi lần lượt từng hoạt động, mỗi hoạt động một tương tác. Khóa đang học: ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}${days != null && days >= 0 ? `, còn ${days} ngày đến ngày thi` : ''}.</p>
+          <p>Mỗi buổi khoảng 45 phút, gồm nhiều hoạt động ngắn làm lần lượt. Khóa đang học: ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}${days != null && days >= 0 ? `, còn ${days} ngày đến ngày thi` : ''}.</p>
           <div class="acts"><a class="btn b-r" href="${A.url.lesson(ns.id)}">${ss.started ? 'Học tiếp' : 'Bắt đầu'} Buổi ${ns.no} →</a><a class="btn b-o" href="#/luyen-tap">Luyện tập</a></div></div>
         ${cam('hi', 120)}
       </section>
@@ -86,8 +86,8 @@
     const foot = !c.owned
       ? `<div class="price"><div class="pr-l"><b>${A.money(A.salePrice(c))}</b><div class="pr-old"><s>${A.money(c.price)}</s><em>−${Math.round(A.DISCOUNT * 100)}%</em></div><small class="muted">${c.sessions} buổi · 2 giờ/buổi</small></div><span class="btn b-r btn-sm">Mua ngay</span></div>`
       : A.courseHasLessons(c)
-        ? `<div class="stack" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${A.sessionsOf(c.id).length} buổi đang mở · ${A.upcomingOf(c.id).length} buổi đang cập nhật</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div><span class="btn b-r c-go">Vào khóa học ${icon.next()}</span>`
-        : `<div class="stack" style="gap:10px;margin-top:auto"><span class="muted" style="font-size:13px">Nội dung đang cập nhật, bài học sẽ mở khi sẵn sàng.</span><span class="btn b-o c-go">Xem khóa ${icon.next()}</span></div>`;
+        ? `<div class="stack" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${A.sessionsOf(c.id).length} buổi đã mở · ${A.upcomingOf(c.id).length} buổi sắp mở</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div><span class="btn b-r c-go">Vào khóa học ${icon.next()}</span>`
+        : `<div class="stack" style="gap:10px;margin-top:auto"><span class="muted" style="font-size:13px">Bài học trên app đang được soạn, buổi nào xong sẽ mở ngay.</span><span class="btn b-o c-go">Xem khóa ${icon.next()}</span></div>`;
     return `<a class="course-card${c.owned ? ' owned' : ' other'}" href="#/khoa-hoc/${c.id}">${A.courseCover(c)}
       <div class="c-head"><h3>${esc(A.courseName(c))}</h3>${status}</div>
       <p>${esc(c.short)}</p>${info}${foot}</a>`;
@@ -149,7 +149,7 @@
         let main = '';
         if (filter === 'all') {
           main = `<div class="path">${S.map((s, i) => sessionRow(s, i, S)).join('')}${UP.map((u) => `
-            <div class="sess locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(16)}</span></span><div class="tx"><span class="k">Buổi ${u.no} · Đang cập nhật</span><b>${esc(u.title)}</b><small>${esc(u.focus)}</small></div></div>`).join('')}</div>`;
+            <div class="sess locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(16)}</span></span><div class="tx"><span class="k">Buổi ${u.no} · Sắp mở</span><b>${esc(u.title)}</b><small>${esc(u.focus)}</small></div></div>`).join('')}</div>`;
         } else if (filter === 'info') {
           main = A.courseDetail(c, allSes);
         } else if (filter === 'format') {
@@ -189,10 +189,11 @@
   function soon(c) {
     let all = false;
     const hero = () => `<section class="course-hero cd-hero"><div>
-        <div class="row" style="justify-content:flex-start;gap:8px"><span class="tag ${c.owned ? 't-grn' : 't-gray'}">${c.owned ? icon.check(13) + ' Đã sở hữu · bài học đang cập nhật' : 'Chưa mua'}</span><span class="tag t-gray">${c.exam}</span></div>
+        <div class="row" style="justify-content:flex-start;gap:8px"><span class="tag ${c.owned ? 't-grn' : 't-gray'}">${c.owned ? icon.check(13) + ' Đã sở hữu' : 'Chưa mua'}</span><span class="tag t-gray">${c.exam}</span></div>
         <div class="row" style="justify-content:flex-start;gap:14px;flex-wrap:nowrap;margin-top:10px">${A.levelBadge(c, true)}<h2 style="margin:0">${esc(A.courseName(c))}<small class="h-sub">${esc(A.COURSE_INFO[c.id] ? A.COURSE_INFO[c.id].name : c.targetName + ' · ' + c.band)}</small></h2></div>
-        <p>${esc(c.short)}</p></div>
-        ${c.owned ? `<a class="btn b-o" href="#/khoa-hoc/${A.MAIN_COURSE}">Học ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))} trước</a>` : `<div class="price big"><div class="pr-l"><span class="pr-k">Mua ngay với giá ưu đãi ${Math.round(A.DISCOUNT * 100)}%, chỉ còn</span><b>${A.money(A.salePrice(c))}</b><div class="pr-old"><s>${A.money(c.price)}</s><em>−${Math.round(A.DISCOUNT * 100)}%</em></div></div><button class="btn b-r" data-buy="${c.id}">Mua ngay</button></div>`}</section>`;
+        <p>${esc(c.short)}</p>
+        <p class="muted" style="font-size:13px;margin:6px 0 0">${icon.clock ? icon.clock(13) + ' ' : ''}Bài học trên app của khóa này đang được soạn, buổi nào xong sẽ mở ngay.${c.owned ? ' Trong lúc chờ, bạn vẫn học tiếp khóa đang học, Luyện tập và Thi thử như bình thường.' : ''}</p></div>
+        ${c.owned ? `<div class="stack" style="gap:8px"><a class="btn b-o" href="#/khoa-hoc/${A.MAIN_COURSE}">Học tiếp ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}</a><a class="btn b-link" href="#/luyen-tap">Luyện tập</a></div>` : `<div class="price big"><div class="pr-l"><span class="pr-k">Mua ngay với giá ưu đãi ${Math.round(A.DISCOUNT * 100)}%, chỉ còn</span><b>${A.money(A.salePrice(c))}</b><div class="pr-old"><s>${A.money(c.price)}</s><em>−${Math.round(A.DISCOUNT * 100)}%</em></div></div><button class="btn b-r" data-buy="${c.id}">Mua ngay</button></div>`}</section>`;
     return {
       title: A.courseName(c), crumb: ['#/khoa-hoc', 'Khóa học'], edit: () => '#/soan/khoa-hoc/' + c.id,
       onClick(b) {
@@ -230,7 +231,7 @@
           const mocks = st.tests.filter((t) => t.skill === 'mock' && t.score10 != null && c.exam === 'VSTEP');
           courseHTML = `<div class="pg-ctabs" role="tablist" aria-label="Chọn khóa">${owned.map((x) => `<button role="tab" data-pc="${x.id}" aria-selected="${x.id === cid}">${esc(A.courseName(x))}</button>`).join('')}</div>
             <div class="kpis">
-              <div class="card kpi"><small>Buổi đã hoàn thành</small><b>${done}/${tot}</b><small>${S.length ? S.length + ' buổi đang mở' : 'Nội dung đang cập nhật'}</small></div>
+              <div class="card kpi"><small>Buổi đã hoàn thành</small><b>${done}/${tot}</b><small>${S.length ? S.length + ' buổi đã mở' : 'Bài học đang được soạn'}</small></div>
               <div class="card kpi"><small>Hoàn thành khóa</small><b>${pct}%</b><div class="bar" style="margin-top:6px"><i style="width:${pct}%"></i></div></div>
               <div class="card kpi"><small>Thi thử ${c.exam}</small><b>${mocks.length ? mocks[0].score10.toFixed(1) : '—'}</b><small>${mocks.length ? 'Lần gần nhất · ' + mocks.length + ' lần thi' : 'Chưa thi lần nào'}</small></div>
             </div>
