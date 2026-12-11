@@ -168,6 +168,7 @@
       }).join('')}</div>`;
     }
     return {
+      guard: () => (cur && t0 && !done ? 'Bạn đang chép dở bài này. Thoát ra thì lượt này sẽ không được lưu.' : null),
       title: MID === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh',
       unmount() { stop(); },
       html() {

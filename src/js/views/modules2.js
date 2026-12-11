@@ -68,6 +68,7 @@
     }
     return {
       title: 'Shadowing', crumb: ['#/module', 'Module khác'],
+      guard: () => (phase === 'rec' ? 'Bạn đang ghi âm. Thoát ra thì bản ghi này sẽ bị bỏ.' : null),
       html: () => '<div id="shd-root" class="stack"></div>',
       mount() { root = document.getElementById('shd-root'); draw(); },
       unmount() { stopAll(); if (myURL) URL.revokeObjectURL(myURL); },
@@ -191,6 +192,7 @@
     const draw = () => { if (root) root.innerHTML = !G ? list() : mode === 'ex' ? exercise() : learn(); };
     return {
       title: G ? 'Câu mẫu · ' + G.name : 'Câu mẫu Writing', crumb: G ? ['#/module/cau-mau', 'Câu mẫu Writing'] : ['#/module', 'Module khác'],
+      guard: () => (mode === 'ex' && ex && ex.i < ex.Q.length && (ex.i > 0 || ex.Q[0].built.length) ? 'Bạn đang làm dở bài ghép câu. Thoát ra thì lượt này sẽ không được tính.' : null),
       html: () => '<div id="ph-root" class="stack"></div>',
       mount() { root = document.getElementById('ph-root'); draw(); },
       unmount() { A.tts.stop(); },
