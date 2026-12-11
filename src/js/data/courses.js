@@ -31,11 +31,32 @@
       cover: '', short: 'Tăng độ chính xác và độ đa dạng ngôn ngữ để lên band 6.5.' }
   ];
   A.findCourse = (id) => A.COURSES.find((c) => c.id === id) || (id === 'vstep' ? A.COURSES[0] : null);
-  /* Ảnh bìa khóa: c.cover là link ảnh (tỉ lệ khoảng 3:1). Để trống thì vẽ bìa mặc định theo màu kỳ thi và trình độ. */
+  /* Ảnh bìa khóa: c.cover là link ảnh (tỉ lệ khoảng 3:1). Để trống thì vẽ bìa mặc định: tranh trang trí không có chữ
+     (tên kỳ thi và trình độ đã có ở thân thẻ). Màu theo kỳ thi; bậc thang lên đỉnh, cờ cắm ở bậc ứng với trình độ của khóa. */
+  const STEP = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, '5.5': 3, '6': 4, '6.5': 4 };
+  const SKILL_ICONS = [
+    'M5 13v-1a7 7 0 0 1 14 0v1M5 13h2.5v5H5zM16.5 13H19v5h-2.5z', /* nghe */
+    'M12 7c-2-1.6-4.6-2-7-1.6v11c2.4-.4 5 0 7 1.6 2-1.6 4.6-2 7-1.6v-11c-2.4-.4-5 0-7 1.6zM12 7v11', /* đọc */
+    'M15.5 5.5l3 3L9 18l-4 1 1-4zM13.5 7.5l3 3', /* viết */
+    'M5 6.5h14v9H11l-4 3v-3H5z' /* nói */
+  ];
   A.courseCover = (c) => {
     const ex = (A.EXAMS[c.exam] || {}).color || '#E11D2A', lv = A.LEVEL_COLORS[c.target] || '#334155';
     if (c.cover) return `<div class="c-cover has-img" style="--cx:${ex}"><img src="${A.esc(c.cover)}" alt="" loading="lazy" onerror="this.parentNode.classList.remove('has-img');this.remove()"></div>`;
-    return `<div class="c-cover" style="--cx:${ex};--cl:${lv}" aria-hidden="true"><i class="cv-o1"></i><i class="cv-o2"></i><span class="cv-ex">${A.esc(c.exam)}</span><span class="cv-lv${(c.lvlLabel || c.target).length > 4 ? ' sm' : ''}">${A.esc(c.lvlLabel || c.target)}</span></div>`;
+    const n = STEP[c.target] || 3, pid = 'cvd-' + String(c.id).replace(/[^\w-]/g, '');
+    const steps = [0, 1, 2, 3, 4].map((i) => {
+      const x = 340 + i * 44, h = 30 + i * 24, y = 186 - h, on = i < n, top = i === n - 1;
+      return `<rect class="cv-st${on ? ' on' : ''}${top ? ' top' : ''}" x="${x}" y="${y}" width="44" height="${h + 30}" rx="${top ? 6 : 2}"/>`;
+    }).join('');
+    const fx = 340 + (n - 1) * 44 + 22, fy = 186 - (30 + (n - 1) * 24);
+    const spots = [[86, 76, -8], [196, 128, 6], [262, 62, 5], [112, 156, -5]];
+    const icons = spots.map(([x, y, r], i) => `<g transform="translate(${x} ${y}) rotate(${r})"><circle class="cv-ic" r="29"/><path class="cv-ip" transform="scale(1.45) translate(-12 -12)" d="${SKILL_ICONS[i]}"/></g>`).join('');
+    return `<div class="c-cover" style="--cx:${ex};--cl:${lv}" aria-hidden="true"><svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">
+      <defs><pattern id="${pid}" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" class="cv-dot"/></pattern></defs>
+      <rect width="600" height="200" fill="url(#${pid})" class="cv-dots"/><circle class="cv-o1" cx="540" cy="-10" r="120"/>
+      <path class="cv-trail" d="M60 190 C 150 170, 220 175, 300 150 S 330 130, ${fx - 30} ${fy - 4}"/>
+      ${icons}${steps}
+      <g class="cv-flag" transform="translate(${fx} ${fy})"><path d="M0 0v-50" class="cv-pole"/><path d="M0 -50l30 10-30 10z" class="cv-fl"/></g></svg></div>`;
   };
   A.courseName = (c) => c.title || c.exam + ' ' + c.target;
   A.MAIN_COURSE = 'vstep-b1';

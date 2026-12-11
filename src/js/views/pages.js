@@ -75,19 +75,18 @@
   };
   const lvl = (c, big) => `<span class="lvl${big ? ' big' : ''}" style="--lc:${A.LEVEL_COLORS[c.target] || '#334155'}"><small>${esc(c.lvlLabel || "Đầu ra")}</small><b>${esc(c.target)}</b></span>`;
   A.levelBadge = lvl;
-  const examLogo = (c) => `<span class="logo" style="--lc:${A.EXAMS[c.exam].color}">${c.exam}</span>`;
-  /* Thẻ khóa: tên kỳ thi + mục tiêu đầu ra nổi bật, khóa đã sở hữu có tiến độ */
+  /* Thẻ khóa: bìa (tranh, không chữ) + tên khóa (kỳ thi và trình độ chỉ ghi một lần ở đây) + trạng thái, khóa đã sở hữu có tiến độ */
   A.courseCard = (c, detail) => {
     const p = A.courseProgress(c);
     const status = !c.owned ? `<span class="tag t-gray">Chưa mua</span>` : c.content ? `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>` : `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>`;
-    const info = detail ? `<div class="c-info"><div><small>Số buổi</small><b>${c.sessions} buổi</b></div><div><small>Mỗi buổi</small><b>2 giờ</b></div><div><small>Mục tiêu</small><b>${esc(c.targetName)}</b></div><div><small>Thang điểm</small><b>${esc(c.band)}</b></div></div>` : `<p class="c-band">${esc(c.targetName)} · ${esc(c.band)}</p>`;
+    const info = detail ? `<div class="c-info"><div><small>Số buổi</small><b>${c.sessions} buổi</b></div><div><small>Mỗi buổi</small><b>2 giờ</b></div><div><small>Mục tiêu</small><b>${esc(c.targetName)}</b></div><div><small>Thang điểm</small><b>${esc(c.band)}</b></div></div>` : `<p class="c-band">${c.targetName.includes(c.target) ? '' : esc(c.targetName) + ' · '}${esc(c.band)}</p>`;
     const foot = !c.owned
       ? `<div class="price"><div class="pr-l"><b>${A.money(A.salePrice(c))}</b><div class="pr-old"><s>${A.money(c.price)}</s><em>−${Math.round(A.DISCOUNT * 100)}%</em></div><small class="muted">${c.sessions} buổi · 2 giờ/buổi</small></div><span class="btn b-r btn-sm">Mua ngay</span></div>`
       : c.content
         ? `<div class="stack" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${A.VSTEP_SESSIONS.length} buổi đang mở · ${A.VSTEP_UPCOMING.length} buổi đang cập nhật</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div><span class="btn b-r c-go">Vào khóa học ${icon.next()}</span>`
         : `<div class="stack" style="gap:10px;margin-top:auto"><span class="muted" style="font-size:13px">Nội dung đang cập nhật, bài học sẽ mở khi sẵn sàng.</span><span class="btn b-o c-go">Xem khóa ${icon.next()}</span></div>`;
     return `<a class="course-card${c.owned ? ' owned' : ' other'}" href="#/course/${c.id}">${A.courseCover(c)}
-      <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="row" style="justify-content:flex-start;flex-wrap:nowrap;gap:12px">${examLogo(c)}<div><h3>${esc(A.courseName(c))}</h3>${status}</div></div>${lvl(c)}</div>
+      <div class="c-head"><h3>${esc(A.courseName(c))}</h3>${status}</div>
       <p>${esc(c.short)}</p>${info}${foot}</a>`;
   };
 
