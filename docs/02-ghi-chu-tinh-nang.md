@@ -121,8 +121,21 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Dữ liệu:** `S.modules` (đã mua), `S.copyBest`, `S.copyHist`, `S.picBest`, `S.shadowBest`, `S.phraseBest`; `sessionStorage itts-write-lv`.
 
 ### 14. Hồ sơ, thời hạn, cửa hàng
-- **Mô tả:** Thẻ "Thời hạn của bạn" (App, Mentor không giới hạn, Mentor theo buổi, Module); cửa hàng 3 tab Gói app / Mentor / Module; gia hạn 3/6/12 tháng; Combo Toàn diện. Mua thêm cộng số tháng vào hạn dùng.
-- **File chính:** `src/js/account.js` (giá: `A.APP_PLANS`, `A.MENTOR`, `A.MENTOR_MONTHLY`…), `views/pages.js`.
+- **Mô tả:** Thẻ "Thời hạn của bạn" (từng khóa, Mentor không giới hạn, Mentor theo buổi, Module); cửa hàng 3 tab Gói app / Mentor / Module. Mỗi khóa có hạn riêng; gói App mua thêm cộng đúng số tháng vào khóa được chọn. Mentor và Module không cộng tháng.
+- **Bảng giá (theo bảng "Cấu trúc gói sản phẩm" của sales, cập nhật 11/12):**
+
+  | Sản phẩm | Giá | Ghi chú |
+  |---|---|---|
+  | Gói App Tự học 6 tháng (PKG-01) | 490.000đ | Mua khóa = mua gói này cho khóa đó. Thẻ khóa và trang chi tiết khóa hiện giá này, **không giảm 30%** nữa |
+  | Gói App Tự học 12 tháng (PKG-02) | 790.000đ | |
+  | Mentor không giới hạn 1 / 3 tháng (PKG-03/04) | 500.000đ / 1.350.000đ | |
+  | Combo Toàn diện App 6T + Mentor 3T (PKG-05) | 1.690.000đ | Bảng sales ghi 1.990.000đ, anh chốt hạ còn 1.690.000đ ngày 10/12 |
+  | Chấm 10 bài 1-1 / Mock test (PKG-06) | 2.000.000đ | Tab Mentor, không cộng tháng |
+  | Mentor theo buổi | 120.000đ/buổi, combo 5 buổi 540.000đ | Anh chốt 10/12 |
+  | Module | 300.000đ/module, từ 2 module giảm 10% | Sở hữu vĩnh viễn, mở khi còn ≥1 khóa còn hạn |
+
+  Khóa học không còn giá riêng (đã bỏ `price` trong `COURSES`, `A.DISCOUNT`, `A.salePrice`). Đã bỏ các mục không có trong bảng sales: gia hạn theo % giá khóa (`A.RENEW`), tháng tặng thêm (`A.EXTRA_MONTHS`), `A.COURSE_PAID`, `A.COMBO` và popup combo cũ ghi "+3 tháng".
+- **File chính:** `src/js/account.js` (giá: `A.APP_PLANS`, `A.MENTOR`, `A.MENTOR_MONTHLY`), `views/modules.js` (`A.MODULE_PRICE`), `data/courses.js` (`A.coursePlans`), `views/pages.js` (`A.planPrice`). Sửa giá trong admin: Gói & giá.
 - **Dữ liệu:** `S.account`, `S.mentor`, `S.modules`, `S.profile`.
 - **Giới hạn:** **không có thanh toán thật**; dữ liệu đã mua là dữ liệu mẫu sinh sẵn.
 

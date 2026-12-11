@@ -2005,3 +2005,5 @@ body.adm-drawer-on #adm-fab{display:none}
 #adm-drawer iframe{flex:1;width:100%;border:0}
 @media (min-width:1100px){body.adm-drawer-on #app{margin-right:min(640px,100vw)}}
 html.itts-pv #adm-fab{display:none!important}
+.price b .pr-per{font-size:13px;font-weight:600;color:var(--mute)}
+.pr-old{font-size:13px;color:var(--mute)}

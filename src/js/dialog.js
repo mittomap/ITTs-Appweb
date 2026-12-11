@@ -34,21 +34,7 @@
       .then((ok) => { if (ok) { A._skipGuard = true; location.hash = a.getAttribute('href'); } });
   }, true);
 
-  /* Poster combo chấm Viết + Nói (nội dung chi tiết sẽ cập nhật) */
+  /* Nút mua gói chấm bài: mở cửa hàng, tab Mentor, chọn sẵn gói Chấm 10 bài 1-1 / Mock test */
   A.comboBtn = () => `<button class="btn btn-sm b-o combo-btn" data-combo>${A.icon.cart(18)} Mua gói chấm bài</button>`;
-  A.showComboPoster = () => A.dialog({
-    cls: 'dlg-combo', title: A.COMBO.name,
-    art: `<div class="cb-badge">${A.icon.cart(16)} Gói Tutor chấm bài</div>`,
-    html: `<p class="cb-sub">Tutor chấm và chữa chi tiết bài Viết và bài Nói của bạn theo tiêu chí VSTEP.</p>
-      <div class="cb-price"><b>${A.money(A.COMBO.price)}</b><span>/ combo</span></div><p class="acc-bonus">＋ Cộng thêm ${A.EXTRA_MONTHS ? A.EXTRA_MONTHS.combo : 3} tháng vào hạn tài khoản</p>
-      <ul class="cb-list">
-        <li>Chấm bài Viết Task 1 + Task 2, chữa lỗi từng câu <em>(số bài: đang cập nhật)</em></li>
-        <li>Chấm bài Nói Part 1–3 qua ghi âm, nhận xét phát âm và độ trôi chảy</li>
-        <li>Điểm theo 4 tiêu chí và trình độ ước tính</li>
-        <li>Gợi ý cải thiện riêng cho bạn <em>(chi tiết gói sẽ cập nhật)</em></li>
-      </ul>
-      <p class="cb-note">Thông tin gói đang được hoàn thiện. Bấm bên dưới để nhắn Tutor đăng ký hoặc hỏi thêm.</p>`,
-    ok: 'Nhắn Tutor đăng ký', cancel: 'Để sau'
-  }).then((ok) => { if (ok) window.dispatchEvent(new CustomEvent('tutor:open', { detail: 'Em muốn đăng ký ' + A.COMBO.name + ' (' + A.money(A.COMBO.price) + ').' })); });
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-combo]'); if (b) { e.preventDefault(); e.stopPropagation(); A.showCombo(); } }, true);
 })(window.App);
