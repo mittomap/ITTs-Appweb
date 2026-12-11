@@ -240,3 +240,4 @@ Nguyên tắc: mỗi đoạn chữ phải hợp với người đọc thật (h�
 - App: khóa đã mua nhưng chưa có bài trên app (VSTEP B2…) không còn ngõ cụt: bỏ nhãn “bài học đang cập nhật”, thêm câu giải thích, nút “Học tiếp <khóa đang học>” (trước ghi “Học VSTEP B1 trước”, nghe như điều kiện bắt buộc) và nút Luyện tập.
 - App: bỏ chữ “VSTEP B1” viết cứng ở thanh bên “Tiếp tục học”, đầu trang buổi học, mục lục buổi học và link “xem lộ trình”: lấy theo khóa đang học (`A.MAIN_COURSE`).
 - App: trang chủ bỏ cụm “mỗi hoạt động một tương tác” (từ của người thiết kế); ô chọn bé ghi “Chọn bé:” thay vì lặp “Bạn đồng hành:” dưới tiêu đề cùng tên.
+- App: trang chủ đưa thẻ Bạn đồng hành (ô chọn bé) lên ngay sau lời chào “Hôm nay học gì nào?”, trước thẻ Lộ trình đến ngày thi.
