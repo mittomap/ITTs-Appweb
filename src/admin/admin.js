@@ -216,7 +216,7 @@
       <div class="ad-main"><header class="ad-top"><button class="ad-ib ad-menu" data-a="menu" aria-label="Mở menu">${IC.menu}</button>
         <label class="ad-search">${IC.search}<input id="ad-q" type="search" placeholder="Tìm trong toàn bộ nội dung…" value="${esc(q)}" autocomplete="off" aria-label="Tìm trong toàn bộ nội dung"></label>
         <label class="ad-prev" title="Bật để app trên máy này dùng bản nháp"><input type="checkbox" data-a="preview" ${localStorage.getItem(PK) !== '0' ? 'checked' : ''}><span>Xem trước bản nháp</span></label>
-        <a class="ad-btn ghost" href="index.html" target="_blank" rel="noopener">${IC.ext} Mở app</a></header>
+        <a class="ad-btn ghost" href="index.html">${IC.ext} Mở app</a></header>
         <main class="ad-content" id="ad-content">${main}</main>
         ${dk.length ? `<div class="ad-save" role="region" aria-label="Thay đổi chưa lưu"><span><b>${dk.length}</b> mục có thay đổi chưa lưu: ${dk.map((k) => esc(KEY_NAME[k] || k)).join(', ')}</span><div><button class="ad-btn ghost" data-a="revert">${IC.undo} Hoàn tác</button><button class="ad-btn pri" data-a="save">Lưu thay đổi</button></div></div>` : ''}
       </div>`;
@@ -394,7 +394,7 @@
       ${list.map((r) => `<tr><td class="ad-nowrap">${esc(new Date(r.at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }))}</td>
         <td><b>${esc(r.where)}</b>${r.q ? `<br><small class="ad-mute">Câu ${esc(r.q)}</small>` : ''}</td><td>${esc(r.reason)}</td><td>${r.text ? esc(r.text) : '<span class="ad-mute">(không có)</span>'}</td>
         <td><select class="ad-in ad-st" data-rp="${esc(r.id)}" aria-label="Trạng thái">${RST.map((x) => `<option value="${x[0]}" ${r.status === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></td>
-        <td class="act"><div class="ad-ra">${canOpen(r) ? `<a class="ad-btn ghost sm" href="${enc(r.key, r.path)}">${IC.edit} Sửa nội dung</a>` : ''}<a class="ad-ib" href="index.html${esc(r.link || '')}" target="_blank" rel="noopener" aria-label="Xem trong app">${IC.ext}</a><button class="ad-ib danger" data-a="rpdel" data-id="${esc(r.id)}" aria-label="Xóa phản ánh">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="6" class="ad-empty">${rpFilter === 'new' ? 'Không có phản ánh mới.' : 'Không có phản ánh nào.'}</td></tr>`}</tbody></table></div></section>`;
+        <td class="act"><div class="ad-ra">${canOpen(r) ? `<a class="ad-btn ghost sm" href="${enc(r.key, r.path)}">${IC.edit} Sửa nội dung</a>` : ''}<a class="ad-ib" href="index.html${esc(r.link || '')}" aria-label="Xem trong app">${IC.ext}</a><button class="ad-ib danger" data-a="rpdel" data-id="${esc(r.id)}" aria-label="Xóa phản ánh">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="6" class="ad-empty">${rpFilter === 'new' ? 'Không có phản ánh mới.' : 'Không có phản ánh nào.'}</td></tr>`}</tbody></table></div></section>`;
   }
 
   /* ---------------- Tìm kiếm toàn bộ ---------------- */
