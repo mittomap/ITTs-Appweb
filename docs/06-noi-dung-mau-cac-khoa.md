@@ -1,0 +1,127 @@
+# Nội dung mẫu các khóa VSTEP và APTIS
+
+Nội dung buổi học do trung tâm tự soạn (Claude soạn theo yêu cầu, 12/2026) để dùng thật sau khi giáo viên duyệt. **Không phải đề thi chính thức, không chép từ sách**: chỉ lấy điểm ngữ pháp, chủ đề và dạng bài từ lộ trình của khóa.
+
+## Nguồn và khuôn
+
+- **Khuôn mỗi buổi:** theo bài mẫu *Handout B1 Booster Buổi 1* anh gửi: 1 Vocabulary (đoán nghĩa từ câu ví dụ) → 2 Noticing (tự tìm quy tắc) → 3 Grammar (bảng, lỗi người Việt hay mắc) → 4 Practice → 5 phần thi (VSTEP hoặc APTIS), mỗi phần 3 mẹo, cuối buổi bảng Tự đánh giá. Khoảng 22–26 hoạt động một buổi.
+- **Lộ trình từng buổi:** VSTEP theo file Excel *Course Map – Lộ trình VSTEP 4 khóa* (đã có ở `SYLLABUS` trong `src/js/data/roadmap.js`); APTIS theo *Syllabus Aptis tổng hợp (nội bộ)*: GĐ1 Foundation (`aptis-a2`), GĐ2 B1 Target (`aptis-b1`), B1 Fast Track (`aptis-b1ft`), GĐ3 B2 (`aptis-b2`).
+- **Dạng đề:** VSTEP.3-5 (Nghe 3 phần 35 câu, Đọc 4 bài 40 câu, Viết thư ≥120 từ + luận ≥250 từ, Nói 3 phần 12 phút); VSTEP.2 cho khóa A2 (Nghe trắc nghiệm + điền thông tin, Đọc biển báo / điền từ / trả lời ngắn, Viết câu – tin nhắn – thư, Nói 4 phần); APTIS General (Core 25 ngữ pháp + 25 từ vựng 3 lựa chọn, Đọc 4 phần, Nghe 4 phần, Viết 4 phần, Nói 4 phần).
+- **Buổi kiểm tra / Mock** là bản rút gọn đúng thứ tự và dạng câu của đề thật; đề đầy đủ nằm ở mục Thi thử.
+
+## File dữ liệu
+
+| Khóa | File | Số buổi | Ghi chú |
+|---|---|---|---|
+| VSTEP A2 (Pre-VSTEP) | `src/js/data/sessions-vstep-a2.js` | 24/24 | Buổi 11, 21 ôn tập; 12 kiểm tra giữa khóa; 22–23 Mini Test; 24 tổng kết |
+| VSTEP B1 | `data/vstep.js` (buổi 1–2) + `src/js/data/sessions-vstep-b1.js` (buổi 3–30) | 30/30 | 15 Mini Mock, 16 điều kiện loại 2 + chữa Mini Mock; 25, 28 Full Mock; 26, 29 chữa Mock; 27 clinic; 30 tổng kết. **Buổi 1–2 là bài cũ làm từ bài mẫu (All about you, Comparing places), chưa khớp tên lộ trình buổi 1–2 (Kỳ nghỉ; Tả ảnh, viết đoạn)**: anh quyết giữ hay soạn lại theo lộ trình |
+| VSTEP B2 | `src/js/data/sessions-vstep-b2.js` | 36/36 | 12 Mini Test; 18, 30, 35 Mock; 19, 31, 36 chữa Mock; 25, 32, 33 clinic. Ngữ pháp theo unit Destination B2 ghi trong course map; unit từ vựng thì chọn điểm ngữ pháp B2 phù hợp (ghi ở mục G của buổi) |
+| VSTEP Luyện đề | `src/js/data/sessions-vstep-ld.js` | 12/12 | Buổi A (lẻ): Chiến lược + Nghe 3 phần + Đọc 2 bài rút gọn; buổi B (chẵn): Viết 2 task + Nói 3 phần + Chữa lỗi; buổi 12 có thêm kế hoạch đến ngày thi. Đề đầy đủ vẫn dùng bộ đề sách và mục Thi thử |
+| APTIS A2 (GĐ1 Foundation) | `src/js/data/sessions-aptis-a2.js` | 24/24 | 11, 21 ôn tập; 12 kiểm tra giữa giai đoạn; 22 Mini Test 1 (Core, Đọc, Nghe); 23 Mini Test 2 (Nói, Viết); 24 tổng kết, xét chuyển GĐ2 |
+| APTIS B1 (GĐ2 B1 Target) | `src/js/data/sessions-aptis-b1.js` | 24/24 | buổi 1 theo Handout B1 Booster Buổi 1; Mock giữa khóa và cuối khóa theo lộ trình; buổi 24 xét thi B1 |
+| APTIS B1 Fast Track | `src/js/data/sessions-aptis-b1ft.js` | 16/16 | rút gọn, mỗi buổi gộp 2 kỹ năng; 8 và 16 là bài kiểm tra/đánh giá sẵn sàng |
+
+Lộ trình từng buổi của 4 khóa APTIS (trước đây chưa có) nằm ở `src/js/data/syllabus-aptis.js`, nạp sau `roadmap.js`; tên buổi, mục tiêu theo Syllabus Aptis nội bộ.
+
+Mỗi file gán `A.COURSE_SESSIONS['<mã khóa>']` (B1 nối tiếp `A.VSTEP_SESSIONS`), nằm ngay sau `data/vstep.js` trong `dev.html`. Số buổi (`no`) khớp dòng lộ trình `SYLLABUS[<mã khóa>]`.
+
+**Kiểm tra:** `node scripts/check-sessions.js [mã khóa]` soát mọi buổi chặt hơn luật chặn xuất bản của trình soạn: đáp án trong phạm vi, phương án không trùng, tối đa 4 phương án, câu gõ có đáp án nằm trong danh sách chấp nhận, ô chữ ghép đúng thành câu đáp án, cặp nối đủ, câu nghe có lời đọc, có giải thích, tranh có trong bộ tranh. Mã thoát 0 đạt, 2 còn lỗi. Mọi câu đã được soát đáp án lần hai (làm lại từng câu không nhìn đáp án).
+
+## Việc giáo viên cần soát trước khi dạy
+
+Chung cho mọi khóa:
+- **Quy tắc điểm và điều kiện đăng ký thi** do Claude viết theo course map, cần trung tâm thống nhất: điểm VSTEP = trung bình 4 kỹ năng làm tròn 0,5 (B1 buổi 26, 29; B2 buổi 19, 31, 36; Luyện đề buổi 6, 12); điều kiện thi B2 "Mock từ 6.5, không kỹ năng dưới 5.5" (B2 buổi 19, 36); thi B1 khi Mock từ 4.0 (B1 buổi 30); Luyện đề buổi 12 hiểu "không kỹ năng nào thấp hơn ngưỡng 0.5" là B1 ≥ 3.5, B2 ≥ 5.5.
+- Vài buổi chữa Mock mô tả "lớp mất nhiều điểm nhất ở…" như số liệu thật (B2 buổi 31, 36): thay bằng kết quả thật của lớp.
+- Đọc lướt từng buổi trong trình soạn (`admin.html#/soan/khoa-hoc/<mã khóa>`) hoặc trên app, đặc biệt phần thi và bài mẫu Viết / Nói.
+- Số liệu, giá vé, sự thật văn hóa trong bài đọc là minh họa; chỗ nào dễ bị học viên bắt bẻ thì sửa cho đúng thực tế.
+- Đáp án vị trí B, C hơi nhiều hơn A, D ở vài buổi (không ảnh hưởng chấm).
+
+### VSTEP A2
+- Buổi 4, Vocabulary: câu gõ "I ____ the bus to work" chấp nhận take / catch / get.
+- Buổi 5, Practice: "____ is that man? – He's my uncle" đáp án Who; phương án Which có thể bị học viên hỏi.
+- Buổi 6: "at the weekend" (Anh–Anh), không có phương án "on"; câu nghe 3 có cả giá người lớn 150.000 và giá trẻ em 75.000.
+- Buổi 8, Grammar A: phương án sai "Today I wear a coat because it's cold" chỉ là chưa tự nhiên, chưa hẳn sai ngữ pháp.
+- Buổi 9: ngày tháng đọc theo kiểu Anh ("the second of September").
+- Buổi 11, Đọc câu 1: "Hurry up! The bus ____." đáp án "is coming".
+- Buổi 12, Đọc câu 7–9: đoạn văn hiện ở ô câu cho sẵn; câu 7 có danh sách đáp án chấp nhận dài.
+- Buổi 16: dựa trên các sự thật Fansipan > 3.000 m, sông Mê Kông dài hơn sông Hồng, TP.HCM lớn nhất cả nước, Đà Lạt tháng 4 dưới 25°C.
+- Buổi 16 phần thi Nói dùng dạng "chọn 1 trong 3 phương án" (đúng course map, là dạng Nói P2 bậc 3, làm cầu nối B1).
+- Buổi 17: giá vé Đại Nội Huế 200.000đ trong lời nghe (tour giả định) cần khớp giá thật.
+- Buổi 17–18: phần thi 20 phút (2 bài Viết / Nói); buổi 18 có nội dung văn hóa (cửa hàng Đức đóng cửa Chủ nhật, người Busan nói nhanh).
+- Buổi 18, Ghép câu "I want to learn to swim": ô chữ cũng ghép được câu lạ "I learn to want to swim".
+
+### VSTEP B1
+- Buổi 3, Practice 3 (ghép câu): thứ tự đúng dựa vào dấu phẩy dính ở ô "arrived,".
+- Buổi 6, Grammar A dạy thêm "whose" (lộ trình chỉ ghi who, which, that, where).
+- Buổi 10: bài đọc ~230 từ chỉ 5 câu chi tiết (ngắn hơn bài đọc thi thật).
+- Buổi 11: "Can Tho floating market" nên đổi thành "Cai Rang floating market" cho chính xác.
+- Buổi 13, Vocabulary "What time did you ____ home": chỉ "get" đúng vì phương án ghi "arrive to", "reach to".
+- Buổi 14: phần thi có 2 bài viết 120 từ (thư phàn nàn, thư xin lỗi), 15 phút có thể chật.
+- Buổi 16, Practice: "If I ____ (be) you" chỉ nhận "were".
+- Buổi 16, Chiến lược A nhắc một lỗi ở Mini Mock buổi 15: cần học viên làm buổi 15 trước.
+- Buổi 19: "walked into the pitch" (đúng: onto), "ran through the bridge" (đúng: across/over) được chấm sai.
+- Buổi 20, Nghe P3 câu ngủ trưa: "early in the afternoon" diễn đạt lại "before three o'clock" hơi xa.
+- Buổi 22, Practice 5: nhận cả "didn't like" (quá khứ đơn) bên cạnh "used to".
+- Buổi 25, Đọc câu 10 (thái độ "balanced") là câu nâng cao B2.
+- Buổi 26 và 29: cách tính điểm (mỗi kỹ năng và tổng làm tròn 0,5; B1 4.0–5.5, B2 6.0–8.0, C1 8.5–10) cần đối chiếu quy định chính thức.
+- Buổi 26, Viết lại / Nói lại giả định giáo viên đã chữa 1-1 Mock 1.
+- Buổi 27: bài mẫu Nói P3 nói lễ hội đèn lồng Hội An diễn ra hằng tháng (đêm rằm).
+- Buổi 28: bài mẫu Nói P2–P3 hơi dài hơn thời gian nói; Đọc câu 12 diễn đạt lại khá xa câu trong bài.
+- Buổi 30: ngưỡng gợi ý (Mock từ 4.0 → đăng ký thi B1; từ 5.0, không kỹ năng nào dưới 4.0 → lên B2) do Claude đặt, cần trung tâm xác nhận; câu gõ "can ____ our sleep" nhận affect, harm, damage, ruin, disturb, disrupt.
+
+### VSTEP B2
+- Buổi 8, 11, 14, 17, 23, 27, 29: unit Destination là unit từ vựng, nên điểm ngữ pháp do Claude chọn (giới từ thời gian/nơi chốn; cấu tạo từ + giới từ đi kèm; unless/in case; so sánh nâng cao; từ nối và quy chiếu; bị động tường thuật; wish/would rather). Buổi 9 = từ quy chiếu + ôn Review 3; buổi 15 = câu điều kiện hỗn hợp (Review 5).
+- Buổi 12: Mini Test rút gọn (9 câu Nghe, 10 câu Đọc).
+- Buổi 15, 18, 22, 27, 30, 33, 35: số liệu nghiên cứu, môi trường (đảo nhiệt đô thị, repair café từ 2009 ở Hà Lan ~2.500 điểm, 2.700 lít nước/áo cotton, <1% quần áo được tái chế…) là số thường được trích, chưa đối chiếu nguồn; dự án san hô Nha Trang và công ty làm 4 ngày/tuần ở TP.HCM (buổi 35) là ví dụ hư cấu.
+- Buổi 16, 17, 23, 28: câu gõ nhận 2 đáp án (measure/way, breaking/against, widespread/common, next/following).
+- Buổi 22: "Hoa cut her own hair yesterday" đúng ngữ pháp, chỉ sai nghĩa so với đề.
+- Buổi 24: bẫy "put the event off until the twenty-first": nghe thử giọng máy đọc ngày.
+- Buổi 26: câu nhân–quả "More private cars have resulted in worse traffic jams" có thể bị cãi chiều ngược.
+
+### VSTEP Luyện đề
+- Buổi 1–6: chủ đề đề 1 công việc–học tập, đề 2 sức khỏe, đề 3 công nghệ–môi trường; buổi 7–12: tình nguyện, mua sắm online, giao thông công cộng, năng lượng tái tạo, làm việc từ xa, già hóa dân số.
+- Buổi 3: mốc 10.000 bước bắt nguồn từ tên máy đếm bước Nhật thập niên 1960 (bài viết có rào đón); buổi 5: "hơn 50 triệu tấn rác điện tử/năm, khoảng 1/5 được tái chế" là số ước tính; buổi 9: điện mặt trời mới rẻ hơn điện than mới "ở nhiều nơi"; buổi 11: Việt Nam "thường được mô tả là một trong những nước già hóa nhanh nhất".
+- Buổi 4, Chữa lỗi B: "Fast foods" bị chấm sai (giáo viên có thể chấp nhận số nhiều).
+- Buổi 10, bài mẫu Task 1: vé xe buýt Hà Nội "dưới 10.000 đồng", Hà Nội "đã có metro"; câu gõ nối nhận Although / Though / Even though / While / Whilst.
+- Buổi 12, Task 1: gọi quản lý bằng tên ("Dear Mr Long") theo thói quen công sở Việt Nam, đáp án kết thư "Yours sincerely".
+- Bài mẫu Task 2 buổi 2, 4 dài 256 từ, vừa trên mức 250.
+
+### APTIS A2
+- Mọi câu Core và Nghe đúng 3 phương án; Đọc P3, P4 có 4 phương án (tên 4 người / 4 tiêu đề).
+- Buổi 3, 20: Đọc P4 là bản nhập môn (4 đoạn, 4 tiêu đề), chưa đủ 7 đoạn / 8 tiêu đề như đề thật.
+- Buổi 4, 12: Đọc P1 khe 1 kiểm tra dạng động từ hơn là nghĩa (đề thật thiên về nghĩa).
+- Buổi 6: "at the weekend" (Anh–Anh), có ghi chú "on the weekend" (Mỹ); câu gõ nhận take/catch/get.
+- Buổi 9, Đọc P3 "Who enjoys seeing musicians perform?" đáp án Nam (Tuan tự chơi nhạc, dễ bị cãi).
+- Buổi 10, 12, 19: Đọc P2 dùng ô ghép là cả câu, cần xem cách hiện ô dài trên điện thoại.
+- Buổi 15: Nghe P2 làm thành từng câu cho từng người nói (3 lựa chọn), đề thật nối 4 người với 1 danh sách chung.
+- Buổi 17: email trang trọng ghi "luyện thêm" (lộ trình A2 chỉ yêu cầu email thân mật ~50 từ).
+- Buổi 18, 19: ô ghép câu có thể tạo câu lạ nhưng đúng ngữ pháp ("I'd like to dive to learn one day").
+- Buổi 22: chi tiết ghe ở chợ Cái Răng treo hàng trên cây bẹo; buổi 23 giả định câu lạc bộ ở Hà Nội (Ninh Bình gần hơn Hạ Long).
+- Buổi 24: điều kiện chuyển GĐ2 theo syllabus (Core từ 30/50; Nói, Viết P1–2 đủ ý, đúng giờ), dòng Đọc/Nghe "P1–P2 đạt A2" do Claude thêm.
+- Sự thật dùng trong câu: Phú Quốc là đảo lớn nhất, Sa Pa lạnh nhất mùa đông, Đà Lạt mát hơn TP.HCM.
+
+### APTIS B1
+- Buổi 3: phương án Reading Part 2 còn mang chữ "(c)" trong nội dung, cần bỏ khi dạy.
+- Buổi 5, 7: Reading Part 1 và Part 4 được rút ngắn so với đề thật.
+- Buổi 6, 15: Listening Part 2 làm đơn giản hơn đề thật.
+- Buổi 7: câu sắp xếp Reading Part 2 dựa vào đại từ "it", kiểm lại thứ tự duy nhất.
+- Buổi 9: câu too/very; buổi 10: came back/came home; buổi 16: chỉ chấp nhận "were". Soát xem có đáp án khác chấp nhận được không.
+- Buổi 12: bài nói mẫu khoảng 170 từ, dài hơn mức học viên B1 nói được trong 2 phút.
+- Buổi 14, 16: bảng điểm 0–5 là thang của trung tâm, không phải thang chính thức của British Council.
+- Buổi 17, 18: vận động viên trong bài là nhân vật hư cấu; các mốc phát minh (mì ăn liền 1958, bút bi thập niên 1930, Vinasat 2008...) cần đối chiếu lại.
+- Buổi 20: một mảnh trong câu sắp xếp có thể đứng đầu, kiểm lại.
+- Buổi 21: Listening Part 3 đáp án "Both" dựa vào câu "Me neither".
+- Buổi 22: thông tin làng gốm Bát Tràng (hơn 500 năm, lò ga) cần đối chiếu.
+- Buổi 23: Core không quy ra bậc CEFR riêng, bài chỉ dùng để xếp hạng nội bộ.
+- Buổi 24: quy trình ngày thi viết chung, cập nhật theo hội đồng thi thực tế.
+
+### APTIS B1 Fast Track
+- Buổi 1: thông tin cấu trúc đề và thời gian thi cần đối chiếu với thông báo mới nhất.
+- Buổi 2 (câu 7), buổi 3 (quá khứ hoàn thành, "whose"): câu nâng cao hơn mức B1, giữ làm câu thử sức.
+- Buổi 4, 8: Reading Part 2 dùng 4 mảnh thay vì 5–6 mảnh như đề thật.
+- Buổi 5, 7: bài nói mẫu 45 giây khá dài.
+- Buổi 6: Reading Part 3 câu 7 (Duc hay Kevin) cần đọc lại cho chắc đáp án.
+- Buổi 9, 16: thang 0–5 và bảng đánh giá sẵn sàng là của trung tâm.
+- Buổi 13: câu về đèo Hải Vân buổi sáng là chi tiết tự soạn.
+- Buổi 14: cách chia thời gian Writing là gợi ý.
+- Buổi 15: Listening Part 3 đáp án "Man", kiểm lại lời thoại.

@@ -1,6 +1,6 @@
 # Tài liệu bàn giao: Web app The Tutors (ITTs)
 
-Bộ tài liệu cho đội phát triển tiếp nhận bản demo app luyện thi VSTEP / APTIS / IELTS của The Tutors.
+Bộ tài liệu cho đội phát triển tiếp nhận bản demo app luyện thi VSTEP / APTIS của The Tutors.
 Đọc theo thứ tự dưới đây. Mọi đường dẫn file tính từ thư mục gốc của repo.
 
 | # | Tài liệu | Dùng để |
@@ -10,5 +10,6 @@ Bộ tài liệu cho đội phát triển tiếp nhận bản demo app luyện t
 | 3 | [Mô tả vận hành](03-mo-ta-van-hanh.md) | Build, test, đăng bản mới, cập nhật nội dung, xử lý sự cố, URL, dữ liệu |
 | 4 | [Việc dev còn phải triển khai](04-viec-can-trien-khai.md) | Danh sách việc theo mức ưu tiên để đưa lên bản thật |
 | 5 | [Quy trình nhập tài liệu](05-quy-trinh-nhap-tai-lieu.md) | Định dạng nội dung khi import, công cụ `scripts/import-content.js`, các bước Claude làm khi nhận file Word / Excel / PDF |
+| 6 | [Nội dung mẫu các khóa](06-noi-dung-mau-cac-khoa.md) | Nguồn, khuôn, file dữ liệu của nội dung buổi học từng khóa VSTEP / APTIS, cách kiểm tra, danh sách chỗ giáo viên cần soát |
 
 Tóm tắt một dòng: **app chạy hoàn toàn trên trình duyệt** (HTML + JS thuần, dữ liệu trong `localStorage`), **chưa có máy chủ, chưa có đăng nhập**. Toàn bộ giao diện học viên và trang quản trị đã có; phần còn thiếu chủ yếu là backend.

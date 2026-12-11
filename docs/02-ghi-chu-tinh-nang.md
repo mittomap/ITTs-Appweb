@@ -40,11 +40,12 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 ## Học viên
 
 ### 1. Khóa học, buổi, phần
-- **Mô tả:** Khóa chia theo kỳ thi (VSTEP, IELTS, APTIS) và mục tiêu đầu ra. Mỗi buổi có 5 phần *Vocabulary · Noticing · Grammar · Practice · VSTEP*, cuối buổi có Đáp án có giải thích và Tự đánh giá. Mỗi trang đúng một tương tác (thẻ từ, lý thuyết + câu kiểm tra, lời thoại, trắc nghiệm, đúng/sai, gõ đáp án, ghép câu, nối cặp, Speaking có ghi âm, Writing đếm từ). Thẻ bài kiểu trò chơi: thanh tiến độ, combo, 5 tim, màn hết tim, màn danh hiệu.
+- **Mô tả:** Khóa chia theo kỳ thi (VSTEP, APTIS; khóa IELTS đã bỏ) và mục tiêu đầu ra. Mỗi buổi có 5 phần *Vocabulary · Noticing · Grammar · Practice · VSTEP*, cuối buổi có Đáp án có giải thích và Tự đánh giá. Mỗi trang đúng một tương tác (thẻ từ, lý thuyết + câu kiểm tra, lời thoại, trắc nghiệm, đúng/sai, gõ đáp án, ghép câu, nối cặp, Speaking có ghi âm, Writing đếm từ). Thẻ bài kiểu trò chơi: thanh tiến độ, combo, 5 tim, màn hết tim, màn danh hiệu.
 - **Mở khóa:** phần sau mở khi phần trước đúng ≥ 90% số trang; buổi sau mở khi buổi trước đạt 90% (`S.unlockAll` để mở hết khi thử).
 - **File chính:** `src/js/views/lesson.js`, `src/js/views/pages.js` (trang chủ, danh sách khóa, chi tiết khóa), dữ liệu `src/js/data/courses.js`, `vstep.js`, `roadmap.js`.
 - **Dữ liệu:** `S.lessons[<mã buổi>]` (đáp án, phần, tim, combo, ghi chú hỏi giáo viên, `done`), `S.lastLesson`.
 - **Bài học mọi khóa:** khóa nào có buổi đã soạn (`COURSE_SESSIONS`) thì trang khóa hiện danh sách buổi, vào học từng phần như B1, có Sổ câu sai riêng (`#/khoa-hoc/<khóa>/so-cau-sai`). Khóa chưa mua chỉ hiện bài học khi xem trước trong trình soạn hoặc bật Sửa trực tiếp.
+- **Nội dung mẫu:** VSTEP A2 đủ 24 buổi (`data/sessions-vstep-a2.js`), VSTEP B1 đủ 30 buổi (`data/sessions-vstep-b1.js` nối tiếp buổi 1–2 trong `vstep.js`), VSTEP B2 36 buổi, Luyện đề 12 buổi (`data/sessions-vstep-b2.js`, `sessions-vstep-ld.js`); APTIS A2 24 buổi, APTIS B1 24 buổi, B1 Fast Track 16 buổi (`sessions-aptis-a2.js`, `sessions-aptis-b1.js`, `sessions-aptis-b1ft.js`, lộ trình APTIS ở `syllabus-aptis.js`), APTIS B2 đang bổ sung; nguồn, khuôn và danh sách cần giáo viên soát ở [06-noi-dung-mau-cac-khoa.md](06-noi-dung-mau-cac-khoa.md). Kiểm tra: `node scripts/check-sessions.js`.
 - **Giới hạn:** quyền sở hữu khóa (`owned`) là dữ liệu mẫu; Viết/Nói tự chấm.
 
 ### 2. Flashcard và Sổ tay
@@ -120,6 +121,8 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **File chính:** `src/js/views/modules.js`, `modules2.js`, `tools.js`, `vtopics.js`.
 - **Dữ liệu:** `S.modules` (đã mua), `S.copyBest`, `S.copyHist`, `S.picBest`, `S.shadowBest`, `S.phraseBest`; `sessionStorage itts-write-lv`.
 
+- **Thời lượng khóa (cập nhật 11/12):** app là tự học nên không ghi kiểu lớp học (2 giờ/buổi, 3 buổi/tuần, tuần 1, 2…). Thẻ và trang khóa ghi "X buổi · khoảng N phút/buổi", N = trung bình `mins` các buổi đã soạn của khóa (`A.lessonMins`, chưa có buổi nào thì 45 phút). Lộ trình buổi trên trang khóa chia **chặng theo mốc kiểm tra thật** trong `A.SYLLABUS`: mỗi chặng kết thúc ở buổi loại `test` (kiểm tra, Mini Test, Mock) cùng các buổi chữa/ôn liền sau; tiêu đề "Chặng n · Buổi a–b" và "Mốc cuối chặng: …". Khóa chỉ có 1 chặng (Luyện đề) thì không chia. Đã bỏ `mins: 120` trong `COURSES` và `hours`, `weeks` trong `COURSE_INFO`.
+
 ### 14. Hồ sơ, thời hạn, cửa hàng
 - **Mô tả:** Thẻ "Thời hạn của bạn" (từng khóa, Mentor không giới hạn, Mentor theo buổi, Module); cửa hàng 3 tab Gói app / Mentor / Module. Mỗi khóa có hạn riêng; gói App mua thêm cộng đúng số tháng vào khóa được chọn. Mentor và Module không cộng tháng.
 - **Bảng giá (theo bảng "Cấu trúc gói sản phẩm" của sales, cập nhật 11/12):**
@@ -137,7 +140,20 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
   Khóa học không còn giá riêng (đã bỏ `price` trong `COURSES`, `A.DISCOUNT`, `A.salePrice`). Đã bỏ các mục không có trong bảng sales: gia hạn theo % giá khóa (`A.RENEW`), tháng tặng thêm (`A.EXTRA_MONTHS`), `A.COURSE_PAID`, `A.COMBO` và popup combo cũ ghi "+3 tháng".
 - **File chính:** `src/js/account.js` (giá: `A.APP_PLANS`, `A.MENTOR`, `A.MENTOR_MONTHLY`), `views/modules.js` (`A.MODULE_PRICE`), `data/courses.js` (`A.coursePlans`), `views/pages.js` (`A.planPrice`). Sửa giá trong admin: Gói & giá.
 - **Dữ liệu:** `S.account`, `S.mentor`, `S.modules`, `S.profile`.
-- **Giới hạn:** **không có thanh toán thật**; dữ liệu đã mua là dữ liệu mẫu sinh sẵn.
+- **Giới hạn:** **không có thanh toán thật** (xem mục 14b); B1, B2 của tài khoản mẫu là dữ liệu sinh sẵn.
+
+### 14b. Thanh toán, giỏ hàng, mã giới thiệu, lịch sử mua (11/12)
+- **Mô tả:** Mọi nút mua dẫn về trang thanh toán riêng (không nhắn Tutor nữa): "Mua ngay" trên thẻ khóa và trang khóa, "Mua khóa" khi xem trước khóa, bảng Mua thêm (gia hạn, Mentor, Module), popup Module, gợi ý Mentor, Mua gói chấm bài.
+- **Thanh toán gọn một màn hình** (anh dặn: mobile rắc rối là người ta bỏ): gói của từng khóa (6 tháng chọn sẵn), mục "Thêm Mentor hoặc chấm bài" thu gọn, **Người mua** một dòng "Mua bằng tài khoản…" có nút Sửa, ô **Mã giới thiệu**, phương thức (Chuyển khoản VietQR, MoMo, ZaloPay, VNPay) dạng 4 ô, và **một nút "Thanh toán"**; trên mobile nút và tổng tiền dính đáy màn hình, linh vật ẩn để không che nút. Bấm Thanh toán sang màn QR (QR **minh họa**, số tiền, nội dung chuyển khoản `TT <mã>`, nút chép, giữ đơn 15 phút, nút "Tôi đã thanh toán (mô phỏng)"), rồi biên nhận. Mua 1 khóa: Mua ngay › Thanh toán › Tôi đã thanh toán = 3 lần bấm.
+- **Người mua = tài khoản:** họ tên, điện thoại, email lấy từ Hồ sơ (mục Thông tin học tập có thêm 3 ô này). Sửa ở trang thanh toán là sửa luôn Hồ sơ. App chưa có đăng nhập (xem 04 mục 2), nên bản demo có sẵn một tài khoản mẫu (Nguyễn Minh Anh) trên mỗi máy.
+- **Giỏ hàng:** nút giỏ cạnh "Mua ngay" ở thẻ khóa (đã thêm thì thành "Trong giỏ"), nút "Thêm vào giỏ" ở trang khóa; biểu tượng giỏ có số lượng trên thanh trên cùng; trang `#/gio-hang` đổi gói từng khóa, bỏ khóa, "Chọn thêm khóa", "Thanh toán" cả giỏ một đơn. Mua xong, khóa đã mua tự ra khỏi giỏ.
+- **Mã giới thiệu:** không phân biệt hoa thường, áp cho cả đơn. Mã **`ITTs`** giảm 100%: đơn về 0đ, bỏ màn QR, nút thành "Xác nhận đơn 0đ". Tạo, sửa, tắt mã trong admin **Gói & giá › Mã giới thiệu** (`A.PROMOS`: giảm %, giảm thêm số tiền, hạn dùng, bật/tắt).
+- **Hoàn tất:** mở khóa (`owned`), cộng hạn đúng quy tắc mục 14 (còn hạn thì cộng thêm, hết hạn thì tính từ hôm nay), Mentor/Module như mua thật; biên nhận `#/thanh-toan/don-hang/<mã đơn>`.
+- **Lịch sử mua (Hồ sơ):** nhóm theo đơn (ngày, mã đơn, số mục, tổng), từng dòng là một khóa/gói: Sản phẩm, Gói, Đã trả, Mã giới thiệu, Hạn dùng, Trạng thái. Gói có sẵn của tài khoản mẫu ghi "Tài khoản mẫu".
+- **URL:** `#/thanh-toan/<mã khóa>`, `#/thanh-toan` (giỏ, Mentor, Module; đơn chọn sẵn qua `sessionStorage itts-checkout`), `#/gio-hang`, `#/thanh-toan/don-hang/<mã đơn>`.
+- **File chính:** `src/js/views/checkout.js` (`A.checkout`, `A.cart`, `A.orderCalc`, `A.findPromo`, `A.orderHistory`, nút `data-checkout`, `data-addcart`), `account.js` (`A.PROMOS`), `pages.js`, `app.js` (biểu tượng giỏ), `views/modules.js`.
+- **Dữ liệu:** `S.orders`, `S.cart`, `S.ownedCourses`, `S.buyer`, `S.gradePacks`, `S.profile.fullName/phone/email`; thêm vào `S.account.items`, `S.mentor`, `S.modules`.
+- **Giới hạn:** không có cổng thanh toán, không có máy chủ xác nhận tiền; mã giới thiệu kiểm ở trình duyệt nên ai biết mã cũng dùng được. Việc cần làm khi nối cổng thật: [04 mục 9](04-viec-can-trien-khai.md#p1-vận-hành-thương-mại).
 
 ### 15. Hỏi giáo viên và popup Mentor
 - **Mô tả:** Trong bài có nút Hỏi giáo viên (ghi vị trí phần/hoạt động vào ghi chú); trang Tự đánh giá có ô ghi câu hỏi cho giáo viên; Sổ câu sai cũng có nút này. Sau khi ghi câu hỏi, popup Mentor hiện tối đa 1 lần/ngày: chưa có Mentor không giới hạn thì mời chọn gói, đang có thì xác nhận câu hỏi đã gửi.
@@ -197,6 +213,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Giữ đúng kiểu dữ liệu:** ô chữ gắn với mảng (ví dụ bài đọc nhiều đoạn của đề A2 `text: []`) hiện thành mỗi dòng một đoạn và ghi lại thành mảng (`data-ty="lines"`); chạm vào ô trống không tạo trường mới. Kiểm thử: chạm 4.980 ô trên 356 màn hình không làm đổi dữ liệu.
 - **File chính:** `src/admin/studio.js`, `studio.css`, `src/js/pv.js`.
 - **Dữ liệu:** `itts-admin-draft`, giao diện `itts-studio-ui`.
+- **Luyện tập và Thi thử xếp theo khóa:** cây trình soạn nhóm đề theo khóa (VSTEP A2, B1, B2, Luyện đề, APTIS…, thêm nhóm "Dùng chung" nếu có đề không thuộc khóa nào); bấm tên khóa để mở nhóm, đề thêm mới thuộc khóa đang chọn. Mỗi đề có trường `course` (mục **Thuộc khóa**); để trống thì tự suy theo kỳ thi (`exam`, mặc định VSTEP) + trình độ (`level`), không có trình độ thì về khóa chính (hàm `courseOfT` trong `studio.js`). Đường dẫn trình soạn không đổi.
 - **Soạn buổi cho mọi khóa:** buổi chưa có nội dung hiện nút **Thêm phần** (bắt đầu với một phần) hoặc **Tạo khung 5 phần**; sau đó sửa phần và hoạt động y như B1 (thêm, nhân bản, kéo đổi thứ tự, chuyển hoạt động sang phần khác, xem trước, tìm nhanh, báo lỗi). Khóa khác soạn buổi bất kỳ, không cần theo thứ tự; xóa dòng lộ trình thì nội dung buổi đó cũng xóa (có Hoàn tác).
 - **Giới hạn:** riêng B1 (`VSTEP_SESSIONS` ánh xạ theo vị trí) vẫn phải soạn buổi theo thứ tự. Bài nghe là lời đọc máy (TTS), chưa tải file âm thanh.
 
@@ -223,3 +240,4 @@ Nguyên tắc: mỗi đoạn chữ phải hợp với người đọc thật (h�
 - App: khóa đã mua nhưng chưa có bài trên app (VSTEP B2…) không còn ngõ cụt: bỏ nhãn “bài học đang cập nhật”, thêm câu giải thích, nút “Học tiếp <khóa đang học>” (trước ghi “Học VSTEP B1 trước”, nghe như điều kiện bắt buộc) và nút Luyện tập.
 - App: bỏ chữ “VSTEP B1” viết cứng ở thanh bên “Tiếp tục học”, đầu trang buổi học, mục lục buổi học và link “xem lộ trình”: lấy theo khóa đang học (`A.MAIN_COURSE`).
 - App: trang chủ bỏ cụm “mỗi hoạt động một tương tác” (từ của người thiết kế); ô chọn bé ghi “Chọn bé:” thay vì lặp “Bạn đồng hành:” dưới tiêu đề cùng tên.
+- App: trang chủ đưa thẻ Bạn đồng hành (ô chọn bé) lên ngay sau lời chào “Hôm nay học gì nào?”, trước thẻ Lộ trình đến ngày thi.

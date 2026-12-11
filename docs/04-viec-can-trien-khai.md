@@ -27,7 +27,7 @@ Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tươn
 
 | # | Việc | Mô tả | Chỗ gắn |
 |---|---|---|---|
-| 9 | Thanh toán gói | Cổng thanh toán nội địa (VNPay / MoMo / chuyển khoản QR), xác nhận qua webhook, hóa đơn; cộng thời hạn App / Mentor / Module theo quy tắc hiện có; mã giảm giá; hoàn tiền | `src/js/account.js` (đang là dữ liệu mẫu), cửa hàng 3 tab |
+| 9 | Thanh toán gói (nối cổng thật cho trang thanh toán) | Giao diện đã có ở `#/thanh-toan` (mô phỏng). Cần: **(a)** API tạo đơn: máy chủ tự tính giá từ bảng giá và mã giới thiệu (không tin số tiền trình duyệt gửi), trả mã đơn và hạn giữ đơn; **(b)** Chuyển khoản: tài khoản thật của công ty, sinh VietQR động (chuẩn NAPAS 247, có số tiền + nội dung `TT <mã đơn>`), nhận báo có qua dịch vụ đối soát ngân hàng (Casso, PayOS, SePay hoặc API ngân hàng) bằng webhook, khớp theo nội dung và số tiền, xử lý chuyển thiếu/thừa/sai nội dung; **(c)** MoMo, ZaloPay, VNPay: ký hợp đồng merchant, lấy khóa ở môi trường sandbox rồi production, tạo link thanh toán phía máy chủ, chuyển học viên sang trang của cổng (app không bao giờ nhận số thẻ), xử lý IPN/webhook có kiểm chữ ký (HMAC) và chống gọi lặp, trang trả về chỉ để hiển thị; **(d)** Mở quyền chỉ sau khi webhook xác nhận: cộng hạn khóa/Mentor/Module ở máy chủ theo quy tắc trong `checkout.js` (`finish`), gửi biên nhận qua email; **(e)** Hóa đơn điện tử (VAT) qua nhà cung cấp HĐĐT; **(f)** Mã giới thiệu kiểm ở máy chủ: giới hạn số lần, theo người, theo khóa, ghi ai giới thiệu ai; mã 100% (như `ITTs`) chỉ cấp cho tài khoản nội bộ; **(g)** Hoàn tiền, hủy đơn quá hạn, đối soát cuối ngày, báo cáo doanh thu trong admin; **(h)** Bỏ nút "Tôi đã thanh toán (mô phỏng)", QR minh họa và dải "Thanh toán mô phỏng" | `src/js/views/checkout.js` (`A.orderCalc`, `finish`, `stepPay`), `account.js` (`A.APP_PLANS`, `A.PROMOS`, `showShop`), admin Gói & giá |
 | 10 | Quyền truy cập theo gói | Máy chủ quyết định khóa / module / Mentor nào được mở và hết hạn khi nào (không tin cờ `owned` phía trình duyệt); chặn nội dung trả phí ở API | `courses.js` (`owned`), `S.modules`, `S.account` |
 | 11 | Tính giờ thi phía máy chủ | Máy chủ cấp hạn chót khi bấm Bắt đầu, nhận bài và từ chối nộp trễ; lưu số lần rời trang, sự kiện lùi giờ để giáo viên xem. Giữ `examclock.js` làm đồng hồ hiển thị | `src/js/examclock.js`, `practice.js`, `mock.js` |
 | 12 | Hỏi giáo viên / Mentor thật | Hàng đợi câu hỏi gửi giáo viên, giao việc, trả lời trong app, đếm buổi Mentor đã dùng, đặt lịch buổi 1-1 | `lesson.js` (`notes`), `mistakes.js`, `wbook.js`, `account.js`, `tutor.js` |
@@ -45,13 +45,13 @@ Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tươn
 | 19 | Đo tốc độ học | Gửi mẫu đo `S.pace.s` lên máy chủ; lấy trung vị của mọi học viên làm mốc chuẩn cho từng hoạt động thay cho ước tính theo độ dài; báo cáo admin gộp theo lớp, theo thời gian; mở rộng đo cho đề có bộ đếm, thi thử, module; khi có số liệu thật thì bỏ `paceSample()` (số liệu mẫu của trang admin Nội dung cần xem lại) | `pace.js`, `admin.js` (`paceReport`) |
 | 20 | Ôn tập ngắt quãng | Lịch ôn từ vựng và câu sai theo SRS | `notes.js`, `vtopics.js`, `mistakes.js` |
 | 21 | Kiểm thử và chất lượng mã | Thêm test đơn vị cho logic chấm, quy đổi điểm, lộ trình; test API; chuyển dần sang module ES / TypeScript nếu đội muốn | `scripts/` |
-| 22 | Tiếp cận và hiệu năng | Kiểm tra trợ năng (bàn phím, đọc màn hình), tách gói tải theo trang (bản đóng gói hiện ~720 KB JS), tối ưu ảnh | `scripts/build.sh` |
+| 22 | Tiếp cận và hiệu năng | Kiểm tra trợ năng (bàn phím, đọc màn hình), tách gói tải theo trang (bản đóng gói hiện ~3,2 MB JS, ~800 KB khi nén gzip, phần lớn là nội dung buổi học VSTEP; thêm APTIS sẽ lên khoảng 5 MB: nên tách `data/sessions-*.js` ra khỏi gói chính, tải theo khóa khi mở, hoặc đưa nội dung lên API), tối ưu ảnh | `scripts/build.sh`, `src/js/data/sessions-*.js` |
 
 ## P3: Mở rộng
 
 | # | Việc | Mô tả |
 |---|---|---|
-| 23 | Nội dung các khóa ngoài VSTEP B1 | Soạn bài cho VSTEP A2, B2, C1 (đã có lộ trình buổi trong `roadmap.js`), APTIS, IELTS; thêm đề luyện và thi thử theo bậc. Dùng trình soạn admin, không cần sửa code |
+| 23 | Nội dung các khóa ngoài VSTEP B1 | Soạn bài cho VSTEP A2, B2, C1 (đã có lộ trình buổi trong `roadmap.js`), APTIS; thêm đề luyện và thi thử theo bậc. Dùng trình soạn admin, không cần sửa code |
 | 24 | Ứng dụng di động | PWA (cài lên màn hình chính, học ngoại tuyến) rồi cân nhắc app gốc |
 | 25 | Lớp học và giáo viên | Giáo viên xem tiến độ lớp, giao bài, nhận xét |
 | 26 | Đa ngôn ngữ giao diện | Tách chuỗi tiếng Việt ra file ngôn ngữ nếu cần |

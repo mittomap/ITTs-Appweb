@@ -125,7 +125,7 @@ App học viên (hash route, tiếng Việt không dấu; tạo link bằng `A.u
 |---|---|
 | `#/` | Trang chủ |
 | `#/lo-trinh` | Lộ trình đến ngày thi |
-| `#/khoa-hoc`, `#/khoa-hoc/<mã khóa>` | Danh sách khóa, một khóa (`vstep-b1`, `vstep-b2`, `ielts-55`...) |
+| `#/khoa-hoc`, `#/khoa-hoc/<mã khóa>` | Danh sách khóa, một khóa (`vstep-b1`, `vstep-b2`, `aptis-b1`...) |
 | `#/khoa-hoc/<khóa>/buoi-<n>[/phan-<m>]`, `/tu-danh-gia` | Học buổi, phần, Tự đánh giá |
 | `#/khoa-hoc/<khóa>/so-cau-sai` | Sổ câu sai cả khóa |
 | `#/luyen-tap`, `#/luyen-tap/<doc|nghe|viet|noi>/de-<n>[/khong-bam-gio]` | Luyện tập, một đề |
@@ -135,6 +135,7 @@ App học viên (hash route, tiếng Việt không dấu; tạo link bằng `A.u
 | `#/tien-do` | Tiến độ |
 | `#/ho-so`, `#/ho-so/ban-dong-hanh` | Hồ sơ, Bạn đồng hành |
 | `#/dang-ky-thi`, `/moi`, `/<mã>`, `/<mã>/sua` | Đăng ký thi |
+| `#/thanh-toan/<mã khóa>`, `#/thanh-toan`, `#/thanh-toan/don-hang/<mã đơn>`, `#/gio-hang` | Thanh toán (mô phỏng), biên nhận đơn, giỏ hàng |
 
 Trang quản trị: `#/<mục>` (`#/tong-quan`, `#/phan-anh`, `#/khoa-hoc`, `#/dang-cau-hoi`, `#/ho-so-thi`, `#/lich-thi`, `#/xuat-ban`, `#/lich-su`…), `#/soan/<khoa-hoc|luyen-tap|thi-thu>` cho trình soạn (link cũ `#/noi-dung-buoi`, `#/lo-trinh-buoi`, `#/de-luyen-tap`, `#/de-thi-thu` tự chuyển sang trình soạn), `#/<mục>/<vị trí>` để sửa sâu. Bảng đầy đủ kèm link cũ: [README gốc](../README.md#các-trang-sơ-đồ-url).
 
@@ -159,6 +160,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `vocab`, `notebook` | Từ đã thuộc, Sổ tay |
 | `modules`, `copyBest`, `copyHist`, `picBest`, `shadowBest`, `phraseBest` | Module đã mua và kết quả |
 | `account`, `mentor`, `mentorAskDay` | Thời hạn, gói đã mua (dữ liệu mẫu), Mentor |
+| `orders`, `cart`, `ownedCourses`, `buyer`, `gradePacks` | Giỏ hàng; đơn mua qua trang thanh toán (lịch sử mua, biên nhận), khóa đã mua, thông tin người mua lần trước, lượt chấm bài đã mua. `sessionStorage itts-checkout`: giỏ đang thanh toán |
 | `buddy`, `buddyNames`, `tutorMsgs` | Bạn đồng hành |
 | `unlockAll`, `mig2` | Cờ mở khóa hết, cờ chuyển đổi dữ liệu |
 

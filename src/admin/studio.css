@@ -32,6 +32,7 @@ body.st-on #admin{display:block;min-height:0}
 .st-tn{display:flex;align-items:center;gap:6px;width:100%;padding:7px 8px 7px calc(8px + var(--lv,0) * 16px);border-radius:8px;text-decoration:none;color:var(--ink2);font-size:13.5px;border:0;background:none;font:inherit;text-align:left;cursor:pointer}
 .st-tn span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .st-tn small{color:var(--faint);font-size:11.5px}
+.st-grp{font-weight:650;color:var(--ink);margin-top:4px}.st-grp small{font-weight:500}
 .st-tn:hover{background:var(--soft2)}.st-tn.on{background:var(--redT);color:var(--redI,#b4141f);font-weight:600}
 .st-tn.dim span{color:var(--faint)}
 .st-tw{width:16px;flex:none;display:grid;place-items:center;color:var(--faint)}.st-tw svg{width:14px}

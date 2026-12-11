@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+/* Kiểm tra nội dung buổi học của mọi khóa (chặt hơn luật chặn xuất bản của trình soạn).
+   Nạp toàn bộ file dữ liệu theo đúng thứ tự trong dev.html, rồi soát:
+   - VSTEP_SESSIONS (khóa chính) và COURSE_SESSIONS[mã khóa] (các khóa còn lại, nếu có)
+   - mỗi buổi: mã buổi duy nhất toàn app, số buổi, tên, có phần, mỗi phần có hoạt động
+   - mỗi hoạt động: đúng luật trình soạn (src/admin/studio.js pageErr) + đáp án trong phạm vi, phương án không trùng,
+     tối đa 4 phương án, câu gõ có đáp án nằm trong danh sách chấp nhận, ô chữ ghép đúng thành đáp án, cặp nối đủ,
+     tranh minh họa có trong bộ tranh, câu nghe có lời đọc, có giải thích
+   Chạy: node scripts/check-sessions.js [mã khóa ...]   Mã thoát 0 = đạt, 2 = còn lỗi. */
+const fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '..');
+global.window = { App: {}, addEventListener() {}, location: { hash: '', search: '' } };
+global.localStorage = { getItem: () => null, setItem() {} };
+global.document = { addEventListener() {}, querySelector: () => null, documentElement: { dataset: {} } };
+const A = window.App; A.esc = (s) => String(s); A.views = {}; A.icon = new Proxy({}, { get: () => () => '' });
+const dev = fs.readFileSync(path.join(root, 'dev.html'), 'utf8');
+const files = [...dev.matchAll(/src="(src\/js\/data\/[^"?]+)/g)].map((m) => m[1]);
+files.forEach((f) => require(path.join(root, f)));
+try { require(path.join(root, 'src/js/art.js')); } catch (e) { /* art.js có thể cần DOM; bỏ qua */ }
+const PICS = A.art ? Object.keys(A.art) : ['station', 'library', 'phone', 'shop', 'lantern', 'letter', 'garden', 'laptop', 'home', 'family', 'words'];
+const norm = (x) => String(x).trim().toLowerCase().replace(/[’']/g, "'").replace(/[.?!,]/g, '').replace(/\s+/g, ' ');
+const blank = (x) => x == null || !String(x).trim();
+const argv = process.argv.slice(2), fi = argv.indexOf('--file');
+const FILE = fi >= 0 ? argv[fi + 1] : null;
+const only = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--file');
+const errs = [], warns = [];
+const ids = new Set();
+
+function pageErr(pg, listen) {
+  const e = [];
+  if (!pg || !pg.kind) return ['hoạt động không có dạng'];
+  const K = pg.kind;
+  const choice = () => {
+    const o = pg.opts || [];
+    if (o.filter((x) => !blank(x)).length < 2) e.push('cần ít nhất 2 phương án');
+    if (o.length > 4) e.push('tối đa 4 phương án (A–D)');
+    if (o.some(blank)) e.push('có phương án để trống');
+    if (!(Number.isInteger(pg.a) && pg.a >= 0 && pg.a < o.length)) e.push('đáp án ngoài phạm vi');
+    if (new Set(o.map((x) => String(x).trim().toLowerCase())).size !== o.length) e.push('có phương án trùng nhau');
+    if (blank(pg.ex)) e.push('thiếu giải thích');
+  };
+  if (!['cards', 'match', 'mc', 'dialogue', 'theory', 'type', 'order', 'speak', 'write'].includes(K)) return ['dạng hoạt động lạ: ' + K];
+  if (K === 'cards') { if (!(pg.items || []).length) e.push('chưa có thẻ'); (pg.items || []).forEach((w, i) => { if (blank(w[0]) || blank(w[1])) e.push('thẻ ' + (i + 1) + ' thiếu từ/nghĩa'); if (blank(w[2])) e.push('thẻ ' + (i + 1) + ' thiếu câu ví dụ'); }); }
+  if (K === 'match') {
+    const p = pg.pairs || [];
+    if (p.length < 2) e.push('cần ít nhất 2 cặp');
+    p.forEach((x, i) => { if (blank(x[0]) || blank(x[1])) e.push('cặp ' + (i + 1) + ' trống'); });
+    if (new Set(p.map((x) => norm(x[1]))).size !== p.length || new Set(p.map((x) => norm(x[0]))).size !== p.length) e.push('cặp nối bị trùng');
+    const ro = pg.ro || [];
+    if (ro.length !== p.length || [...ro].sort((a, b) => a - b).some((v, i) => v !== i)) e.push('ro phải là hoán vị 0..' + (p.length - 1));
+    if (blank(pg.p)) e.push('thiếu câu lệnh p');
+  }
+  if (K === 'mc') { if (blank(pg.p)) e.push('chưa có câu hỏi'); choice(); if (pg.type === 'Đúng hay sai' && JSON.stringify(pg.opts) !== '["Đúng","Sai"]') e.push('Đúng hay sai cần opts ["Đúng","Sai"]'); }
+  if (K === 'dialogue') { if (!(pg.lines || []).some((l) => !blank(l[1]))) e.push('chưa có lời thoại'); (pg.lines || []).forEach((l, i) => { if (blank(l[0]) || blank(l[1])) e.push('lời thoại ' + (i + 1) + ' thiếu người nói/câu'); }); if (blank(pg.p)) e.push('chưa có câu hỏi'); choice(); }
+  if (K === 'theory') { if (!(pg.rows || []).length) e.push('bảng chưa có dòng'); if (!(pg.head || []).length) e.push('bảng chưa có tiêu đề cột'); (pg.rows || []).forEach((r, i) => { if (r.length !== (pg.head || []).length) e.push('dòng ' + (i + 1) + ' lệch số cột'); }); if (blank(pg.title)) e.push('thiếu tên bảng'); if (blank(pg.p)) e.push('chưa có câu kiểm tra'); choice(); }
+  if (K === 'type') {
+    if (blank(pg.p) && blank(pg.s)) e.push('chưa có câu hỏi');
+    if (blank(pg.a)) e.push('chưa có đáp án');
+    if (!Array.isArray(pg.acc) || !pg.acc.length) e.push('thiếu danh sách acc');
+    else if (!pg.acc.some((x) => norm(x) === norm(pg.a))) e.push('đáp án a không nằm trong acc');
+    if (blank(pg.ex)) e.push('thiếu giải thích');
+  }
+  if (K === 'order') {
+    const b = pg.bank || [];
+    if (b.length < 2) e.push('cần ít nhất 2 ô chữ');
+    if (blank(pg.a)) e.push('thiếu câu đáp án');
+    else { const x = norm(b.join(' ')).split(' ').sort().join(' '), y = norm(pg.a).split(' ').sort().join(' '); if (x !== y) e.push('ô chữ không ghép được đúng thành đáp án'); }
+    if (norm(b.join(' ')) === norm(pg.a)) e.push('ô chữ đang xếp sẵn đúng thứ tự (cần xáo)');
+    if (blank(pg.ex)) e.push('thiếu giải thích');
+  }
+  if (K === 'speak') { if (blank(pg.q)) e.push('chưa có câu hỏi'); if (!(pg.lim > 0)) e.push('thiếu thời gian nói lim'); if (blank(pg.sample)) e.push('thiếu bài mẫu'); if (!(pg.checks || []).length) e.push('thiếu tiêu chí tự chấm'); }
+  if (K === 'write') { if (blank(pg.prompt)) e.push('chưa có đề bài'); if (!(pg.min > 0)) e.push('thiếu số từ tối thiểu min'); if (blank(pg.sample)) e.push('thiếu bài mẫu'); if (!(pg.checks || []).length) e.push('thiếu tiêu chí tự chấm'); }
+  if (pg.pic && !PICS.includes(pg.pic)) e.push('tranh "' + pg.pic + '" không có trong bộ tranh (' + PICS.join(', ') + ')');
+  if (listen && (K === 'mc') && blank(pg.audio) && blank(pg.passage && pg.passage.text)) e.push('câu nghe thiếu lời đọc (audio)');
+  if (pg.passage && (!Array.isArray(pg.passage.text) || !pg.passage.text.length)) e.push('đoạn đọc passage.text phải là mảng đoạn');
+  return e;
+}
+
+function checkCourse(label, list) {
+  if (!Array.isArray(list)) { errs.push(label + ': không phải danh sách buổi'); return 0; }
+  let n = 0;
+  list.forEach((S, si) => {
+    const w = `${label} · Buổi ${S.no}`;
+    if (blank(S.id)) errs.push(w + ': thiếu id'); else if (ids.has(S.id)) errs.push(w + ': id "' + S.id + '" bị trùng'); else ids.add(S.id);
+    if (S.no !== (list[0].no || 1) + si) errs.push(w + ": số buổi phải là " + ((list[0].no || 1) + si));
+    if (blank(S.title)) errs.push(w + ': thiếu tên buổi');
+    if (!(S.mins > 0)) errs.push(w + ': thiếu mins');
+    if (!(S.parts || []).length) errs.push(w + ': chưa có phần');
+    (S.parts || []).forEach((P, pi) => {
+      const wp = `${w} · Phần ${pi + 1} (${P.name})`;
+      ['key', 'name', 'title'].forEach((k) => { if (blank(P[k])) errs.push(wp + ': thiếu ' + k); });
+      if (!(P.pages || []).length) errs.push(wp + ': chưa có hoạt động');
+      const listenPart = /listen|nghe/i.test(P.title + ' ' + P.name) && !/speak|nói|read|đọc|writ|viết|core|grammar|vocab/i.test(P.title);
+      (P.pages || []).forEach((pg, gi) => {
+        n++;
+        const listen = /listening|nghe/i.test(pg.instr || '') || (listenPart && pg.kind === 'mc' && !pg.passage);
+        pageErr(pg, listen).forEach((m) => errs.push(`${wp} · HĐ ${gi + 1}: ${m}`));
+      });
+    });
+  });
+  return n;
+}
+
+let total = 0;
+if (FILE) {
+  /* Soát riêng một file nháp: module.exports = [buổi, ...] */
+  const list = require(path.resolve(FILE));
+  total = checkCourse(path.basename(FILE), list.map((x, i) => x));
+  console.log(`${path.basename(FILE)}: ${list.length} buổi, ${total} hoạt động`);
+  warns.forEach((x) => console.log('  ! ' + x));
+  if (errs.length) { console.log(`\nKIỂM TRA: ${errs.length} lỗi`); errs.forEach((x) => console.log('  ✗ ' + x)); process.exit(2); }
+  console.log('\nKIỂM TRA: đạt'); process.exit(0);
+}
+if (!only.length || only.includes(A.MAIN_COURSE || 'vstep-b1')) total += checkCourse(A.MAIN_COURSE || 'vstep-b1', A.VSTEP_SESSIONS);
+const CS = A.COURSE_SESSIONS || {};
+Object.keys(CS).forEach((cid) => {
+  if (only.length && !only.includes(cid)) return;
+  if (!A.COURSES.find((c) => c.id === cid)) errs.push(cid + ': không có khóa này trong COURSES');
+  const n = checkCourse(cid, CS[cid]); total += n;
+  const syl = (A.SYLLABUS || {})[cid];
+  if (syl && syl.length !== CS[cid].length) warns.push(`${cid}: lộ trình có ${syl.length} buổi, nội dung có ${CS[cid].length} buổi`);
+  console.log(`${cid}: ${CS[cid].length} buổi, ${n} hoạt động`);
+});
+warns.forEach((x) => console.log('  ! ' + x));
+if (errs.length) { console.log(`\nKIỂM TRA BUỔI HỌC: ${errs.length} lỗi`); errs.slice(0, 300).forEach((x) => console.log('  ✗ ' + x)); process.exitCode = 2; }
+else console.log(`\nKIỂM TRA BUỔI HỌC: đạt (${total} hoạt động)`);
