@@ -1,0 +1,82 @@
+/* Danh mục khóa học theo kỳ thi và mục tiêu đầu ra */
+(function (A) {
+  /* Mỗi kỳ thi có nhiều khóa theo mục tiêu đầu ra. owned: học viên đã sở hữu (dữ liệu mẫu cho bản demo).
+     content: khóa đã có bài học. Hiện chỉ VSTEP B1 có nội dung. */
+  A.EXAMS = {
+    VSTEP: { color: '#E11D2A', full: 'Chứng chỉ tiếng Anh bậc 3–5 theo khung năng lực ngoại ngữ 6 bậc dùng cho Việt Nam' },
+    IELTS: { color: '#1E3A8A', full: 'International English Language Testing System' },
+    APTIS: { color: '#0F766E', full: 'Bài thi tiếng Anh APTIS của Hội đồng Anh' }
+  };
+  A.LEVEL_COLORS = { A2: '#0E7490', B1: '#15803D', B2: '#1D4ED8', C1: '#6D28D9', '6': '#B45309', '5.5': '#B45309', '6.5': '#1D4ED8' };
+  A.COURSES = [
+    { id: 'vstep-a2', exam: 'VSTEP', target: 'A2', targetName: 'Nền tảng A2', band: 'Pre-VSTEP · cầu nối sang B1', owned: false, content: false, sessions: 24, mins: 120, price: 4000000,
+      cover: '', short: 'Xây nền ngữ pháp, từ vựng A1–A2 và làm quen dạng đề VSTEP trước khi vào khóa B1.' },
+    { id: 'vstep-b1', exam: 'VSTEP', target: 'B1', targetName: 'Đạt B1', band: 'Điểm VSTEP 4.0–5.5', owned: true, content: true, sessions: 30, mins: 120,
+      cover: '', short: 'Đạt B1 với đủ 4 kỹ năng theo đúng dạng đề VSTEP B1–C1, có 2 Full Mock trên máy và chữa 1-1.' },
+    { id: 'vstep-b2', exam: 'VSTEP', target: 'B2', targetName: 'Đạt B2', band: 'Điểm VSTEP 6.0–8.0', owned: true, content: false, sessions: 36, mins: 120,
+      cover: '', short: 'Bứt tốc lên B2: đọc bài học thuật, nghe bài giảng, luận 4 dạng, nói lập luận chủ đề xã hội.' },
+    { id: 'vstep-ld', title: 'VSTEP Luyện đề', exam: 'VSTEP', target: '6', lvlLabel: 'Full test', targetName: 'Giữ vững B1 / B2', band: 'Học ngay trước kỳ thi', owned: false, content: false, sessions: 12, mins: 120, price: 2500000,
+      cover: '', short: 'Luyện đề cấp tốc: 6 full test đúng giờ thi thật, chữa Nói và Viết 1-1 sau mỗi đề.' },
+    { id: 'aptis-a2', exam: 'APTIS', target: 'A2', targetName: 'Nền tảng A2', band: 'Aptis ESOL General', owned: false, content: false, sessions: 24, mins: 120, price: 4000000,
+      cover: '', short: 'Xây nền A2 và làm quen 5 phần thi Aptis: Core, Đọc, Nghe, Nói, Viết.' },
+    { id: 'aptis-b1', exam: 'APTIS', target: 'B1', targetName: 'B1 cả 4 kỹ năng', band: 'Core từ 35/50', owned: false, content: false, sessions: 24, mins: 120, price: 5000000,
+      cover: '', short: 'Đạt B1 ở cả 4 kỹ năng Aptis, luyện bằng đề mẫu chính thức của Hội đồng Anh.' },
+    { id: 'aptis-b1ft', title: 'APTIS B1 Fast Track', exam: 'APTIS', target: 'B1', lvlLabel: 'Cấp tốc', targetName: 'B1 cả 4 kỹ năng', band: '16 buổi cho người đã có nền', owned: false, content: false, sessions: 16, mins: 120, price: 3500000,
+      cover: '', short: 'Lộ trình rút gọn lên B1 cho học viên đã có nền khá, đi thẳng vào dạng đề.' },
+    { id: 'aptis-b2', exam: 'APTIS', target: 'B2', targetName: 'B2 cả 4 kỹ năng', band: 'Core từ 40/50', owned: false, content: false, sessions: 24, mins: 120, price: 5500000,
+      cover: '', short: 'Lên B2 với ngữ pháp nâng cao, đọc nghe bài dài và email trang trọng.' },
+    { id: 'ielts-55', exam: 'IELTS', target: '5.5', targetName: 'Band 5.5', band: 'IELTS Academic & General', owned: false, content: false, sessions: 24, mins: 120, price: 6000000,
+      cover: '', short: 'Nắm chắc 4 kỹ năng và chiến thuật làm bài để đạt band 5.5.' },
+    { id: 'ielts-65', exam: 'IELTS', target: '6.5', targetName: 'Band 6.5', band: 'IELTS Academic & General', owned: false, content: false, sessions: 30, mins: 120, price: 7500000,
+      cover: '', short: 'Tăng độ chính xác và độ đa dạng ngôn ngữ để lên band 6.5.' }
+  ];
+  A.findCourse = (id) => A.COURSES.find((c) => c.id === id) || (id === 'vstep' ? A.COURSES[0] : null);
+  /* Ảnh bìa khóa: c.cover là link ảnh (tỉ lệ khoảng 3:1). Để trống thì vẽ bìa mặc định: tranh trang trí không có chữ
+     (tên kỳ thi và trình độ đã có ở thân thẻ). Màu theo kỳ thi; bậc thang lên đỉnh, cờ cắm ở bậc ứng với trình độ của khóa. */
+  const STEP = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, '5.5': 3, '6': 4, '6.5': 4 };
+  const SKILL_ICONS = [
+    'M5 13v-1a7 7 0 0 1 14 0v1M5 13h2.5v5H5zM16.5 13H19v5h-2.5z', /* nghe */
+    'M12 7c-2-1.6-4.6-2-7-1.6v11c2.4-.4 5 0 7 1.6 2-1.6 4.6-2 7-1.6v-11c-2.4-.4-5 0-7 1.6zM12 7v11', /* đọc */
+    'M15.5 5.5l3 3L9 18l-4 1 1-4zM13.5 7.5l3 3', /* viết */
+    'M5 6.5h14v9H11l-4 3v-3H5z' /* nói */
+  ];
+  A.courseCover = (c) => {
+    const ex = (A.EXAMS[c.exam] || {}).color || '#E11D2A', lv = A.LEVEL_COLORS[c.target] || '#334155';
+    if (c.cover) return `<div class="c-cover has-img" style="--cx:${ex}"><img src="${A.esc(c.cover)}" alt="" loading="lazy" onerror="this.parentNode.classList.remove('has-img');this.remove()"></div>`;
+    const n = STEP[c.target] || 3, pid = 'cvd-' + String(c.id).replace(/[^\w-]/g, '');
+    const steps = [0, 1, 2, 3, 4].map((i) => {
+      const x = 340 + i * 44, h = 30 + i * 24, y = 186 - h, on = i < n, top = i === n - 1;
+      return `<rect class="cv-st${on ? ' on' : ''}${top ? ' top' : ''}" x="${x}" y="${y}" width="44" height="${h + 30}" rx="${top ? 6 : 2}"/>`;
+    }).join('');
+    const fx = 340 + (n - 1) * 44 + 22, fy = 186 - (30 + (n - 1) * 24);
+    const spots = [[86, 76, -8], [196, 128, 6], [262, 62, 5], [112, 156, -5]];
+    const icons = spots.map(([x, y, r], i) => `<g transform="translate(${x} ${y}) rotate(${r})"><circle class="cv-ic" r="29"/><path class="cv-ip" transform="scale(1.45) translate(-12 -12)" d="${SKILL_ICONS[i]}"/></g>`).join('');
+    return `<div class="c-cover" style="--cx:${ex};--cl:${lv}" aria-hidden="true"><svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">
+      <defs><pattern id="${pid}" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" class="cv-dot"/></pattern></defs>
+      <rect width="600" height="200" fill="url(#${pid})" class="cv-dots"/><circle class="cv-o1" cx="540" cy="-10" r="120"/>
+      <path class="cv-trail" d="M60 190 C 150 170, 220 175, 300 150 S 330 130, ${fx - 30} ${fy - 4}"/>
+      ${icons}${steps}
+      <g class="cv-flag" transform="translate(${fx} ${fy})"><path d="M0 0v-50" class="cv-pole"/><path d="M0 -50l30 10-30 10z" class="cv-fl"/></g></svg></div>`;
+  };
+  A.courseName = (c) => c.title || c.exam + ' ' + c.target;
+  A.MAIN_COURSE = 'vstep-b1';
+  /* Giá mẫu (tạm) và ưu đãi */
+  A.DISCOUNT = 0.3;
+  A.money = (n) => n.toLocaleString('vi-VN') + 'đ';
+  A.salePrice = (c) => Math.round(c.price * (1 - A.DISCOUNT) / 1000) * 1000;
+
+  /* Định dạng đề VSTEP.3-5 (nguồn: vstep.vnu.edu.vn/test-format) */
+  A.VSTEP_FORMAT = [
+    { skill: 'listening', time: '~40 phút', parts: '3 phần, 35 câu trắc nghiệm', what: 'Thông báo ngắn, hội thoại, bài nói chuyện/bài giảng' },
+    { skill: 'reading', time: '60 phút', parts: '4 bài đọc, 40 câu trắc nghiệm', what: 'Tổng độ dài khoảng 1.900–2.050 từ, độ khó tăng dần' },
+    { skill: 'writing', time: '60 phút', parts: '2 bài', what: 'Bài 1: thư/email khoảng 120 từ (1/3 điểm). Bài 2: bài luận khoảng 250 từ (2/3 điểm)' },
+    { skill: 'speaking', time: '12 phút', parts: '3 phần', what: 'Tương tác xã hội, thảo luận giải pháp, phát triển chủ đề' }
+  ];
+  A.VSTEP_LEVELS = [
+    { band: 'Dưới 4.0', level: 'Không xét', note: 'Chưa đạt B1' },
+    { band: '4.0 – 5.5', level: 'B1', note: 'Giao tiếp các tình huống quen thuộc' },
+    { band: '6.0 – 8.0', level: 'B2', note: 'Trình bày, lập luận rõ ràng' },
+    { band: '8.5 – 10', level: 'C1', note: 'Sử dụng linh hoạt, hiệu quả' }
+  ];
+  A.vstepLevel = (s) => s >= 8.5 ? 'C1' : s >= 6 ? 'B2' : s >= 4 ? 'B1' : 'Chưa đạt B1';
+})(window.App);

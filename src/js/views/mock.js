@@ -1,0 +1,218 @@
+/* Thi thử VSTEP bậc 3-5: đủ 4 kỹ năng, đồng hồ từng phần, nghe 1 lần, nộp bài, quy đổi điểm, giữ bài khi F5 */
+(function (A) {
+  const { esc, icon, cam, store } = A;
+  A.views = A.views || {};
+  const SECS = [
+    { k: 'listening', name: 'Nghe', mins: 40, n: 35 },
+    { k: 'reading', name: 'Đọc', mins: 60, n: 40 },
+    { k: 'writing', name: 'Viết', mins: 60, n: 2 },
+    { k: 'speaking', name: 'Nói', mins: 12, n: 3 }
+  ];
+  const KEY = (id) => 'itts-mock-' + id;
+  const half = (x) => Math.round(x * 2) / 2;
+  A.mockBand = (s) => s >= 8.5 ? 'C1' : s >= 6 ? 'B2' : s >= 4 ? 'B1' : 'Chưa đạt B1';
+
+  /* Đảo thứ tự phương án cố định theo đề + câu để đáp án phân bố đều A–D */
+  function seeded(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
+  function mix(item, seed) {
+    const r = seeded(seed), idx = [0, 1, 2, 3].slice(0, item.opts.length);
+    const num = (o) => parseFloat(String(o).replace(/[^\d.]/g, ''));
+    if (item.opts.every((o) => /^\d/.test(o))) idx.sort((x, y) => num(item.opts[x]) - num(item.opts[y]));
+    else for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    item.opts = idx.map((k) => item.opts[k]); item.a = idx.indexOf(item.a); return item;
+  }
+  /* Danh sách câu Nghe theo thứ tự 1–35 */
+  function listenItems(T) {
+    const out = [];
+    T.L.p1.forEach((q, i) => out.push({ part: 1, g: 'p1-' + i, audio: q[0], q: q[1], opts: q[2], a: q[3], ex: q[4] }));
+    T.L.p2.forEach((c, ci) => c.qs.forEach((q) => out.push({ part: 2, g: 'p2-' + ci, q: q[0], opts: q[1], a: q[2], ex: q[3] })));
+    T.L.p3.forEach((c, ci) => c.qs.forEach((q) => out.push({ part: 3, g: 'p3-' + ci, q: q[0], opts: q[1], a: q[2], ex: q[3] })));
+    return out.map((q, i) => mix(q, T.id + 'L' + i));
+  }
+  function readItems(T) {
+    const out = [];
+    T.R.forEach((p, pi) => p.qs.forEach((q) => out.push({ pass: pi, q: q[0], opts: q[1], a: q[2], ex: q[3] })));
+    return out.map((q, i) => mix(q, T.id + 'R' + i));
+  }
+  const load = (id) => { try { return JSON.parse(localStorage.getItem(KEY(id)) || 'null'); } catch (e) { return null; } };
+
+  A.views.mocks = () => ({
+    title: 'Thi thử VSTEP',
+    html() {
+      const hist = store.get().tests.filter((t) => t.skill === 'mock');
+      const best = (id) => hist.filter((t) => t.id === id && t.score10 != null).reduce((m, t) => Math.max(m, t.score10), -1);
+      return `<section class="course-hero"><div><span class="tag t-red">${icon.timer(14)} Thi thử</span><h2>Thi thử VSTEP</h2><p>Đề B1–C1 mô phỏng đầy đủ bài thi thật: Nghe 3 phần 35 câu, Đọc 4 bài 40 câu, Viết 2 bài, Nói 3 phần. Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần, nộp phần nào là khóa phần đó như đi thi thật. Có thêm đề dạng A2 cho người mới.</p></div>${cam('happy', 96)}</section>
+        <div class="card"><div class="table-wrap"><table class="format"><thead><tr><th>Kỹ năng</th><th>Thời gian</th><th>Số phần / câu</th><th>Nội dung</th></tr></thead><tbody>${A.VSTEP_FORMAT.map((f) => { const m = A.skillMeta[f.skill]; return `<tr><td><span class="row" style="justify-content:flex-start;gap:8px;flex-wrap:nowrap"><span class="ico" style="width:32px;height:32px;border-radius:9px;background:${m.tint};color:${m.color}">${icon[m.icon](16)}</span><b>${m.name}</b></span></td><td>${f.time}</td><td>${f.parts}</td><td>${esc(f.what)}</td></tr>`; }).join('')}</tbody></table></div></div>
+        <h3 class="sec-h">Chọn đề</h3>
+        <div class="grid g-auto">${A.MOCKS.map((T) => { const D = load(T.id), b = best(T.id), a2 = !!T.secs, nS = a2 ? T.secs.length : 4, going = D && D.sec >= 0 && D.sec < nS, secName = going ? (a2 ? A.skillMeta[T.secs[D.sec].k].name : SECS[D.sec].name) : ''; return `<article class="test-card mock-card"><div class="row" style="align-items:flex-start"><span class="mk-no">${T.no}</span><span class="row" style="gap:6px">${a2 ? '<span class="tag t-grn">A2</span>' : '<span class="tag t-red">B1–C1</span>'}<span class="tag t-gray">${icon.clock(13)} ${a2 ? '100 phút' : '~3 giờ'}</span></span></div><h3>${esc(T.title)}</h3><p>${a2 ? `Dạng đề A2. Chủ đề: ${esc(T.theme)}. 30 câu Đọc · 25 câu Nghe · 3 phần Viết.` : `Chủ đề xuyên suốt: ${esc(T.theme)}. 35 câu Nghe · 40 câu Đọc · 2 bài Viết · 3 phần Nói.`}</p><div class="meta">${(a2 ? T.secs.map((s) => s.k) : SECS.map((s) => s.k)).map((k) => { const m = A.skillMeta[k]; return `<span class="tag ${m.tag}">${m.name}</span>`; }).join('')}${b >= 0 ? `<span class="tag t-grn">Cao nhất ${b.toFixed(1)}</span>` : ''}</div><a class="btn btn-sm ${going ? 'b-o' : 'b-r'}" href="#/mock/${T.id}">${going ? 'Làm tiếp · phần ' + secName : 'Vào thi'}</a></article>`; }).join('')}</div>
+        <p class="muted mk-note">Đề thi thử do The Tutors tự soạn theo định dạng đề VSTEP bậc 3-5 của Bộ GD&ĐT (Quyết định 729/QĐ-BGDĐT) và dạng đề A2, không phải đề thi chính thức. Điểm chỉ mang tính tham khảo.</p>`;
+    }
+  });
+
+  A.views.mock = (id) => {
+    const T = A.MOCKS.find((x) => x.id === id);
+    if (!T) return A.views.notFound();
+    if (T.secs) return A.views.mockA2(T);
+    const LI = listenItems(T), RI = readItems(T);
+    const fresh = () => ({ sec: -1, left: SECS.map((s) => s.mins * 60), pL: {}, pR: {}, played: {}, texts: ['', ''], tab: 0, st: 0, self: {}, at: null });
+    let D = load(id) || fresh(), root, tick = null, playing = null, sp = null, sure = false;
+    const save = () => { try { localStorage.setItem(KEY(id), JSON.stringify(D)); } catch (e) { /* bỏ qua */ } };
+    const stop = () => { if (tick) clearInterval(tick); tick = null; A.tts.stop(); playing = null; if (sp && sp.t) clearInterval(sp.t); sp = null; };
+    const right = (items, picks) => items.filter((q, i) => picks[i] === q.a).length;
+    const scoreL = () => half(right(LI, D.pL) / 35 * 10), scoreR = () => half(right(RI, D.pR) / 40 * 10);
+
+    function bar() {
+      const s = D.sec;
+      const steps = SECS.map((x, i) => `<span class="mk-step${i === s ? ' on' : i < s || s === 4 ? ' done' : ''}">${i < s || s === 4 ? icon.check(13) : i + 1} ${x.name}</span>`).join('<i class="mk-sep"></i>');
+      const timer = s >= 0 && s < 3 ? `<div class="timer ${D.left[s] <= 120 ? 'low' : ''}" role="timer">${icon.clock(20)} <span id="tleft">${A.fmt(D.left[s])}</span></div>` : s === 3 ? `<span class="tag t-red">Nói ${D.st + 1}/${T.S.length}</span>` : s === 4 ? '<span class="tag t-grn">Đã nộp bài</span>' : '';
+      return `<header class="exam-bar"><div class="row" style="gap:12px"><a class="ib" href="#/mock" aria-label="Thoát (bài làm được giữ lại)"${s >= 0 && s < 4 ? ' data-guard="Bài làm và thời gian còn lại được lưu. Đồng hồ tạm dừng, bạn có thể vào thi tiếp sau ở mục Thi thử." data-guard-title="Bạn đang thi, thoát ra?"' : ''}>${icon.back()}</a><div><div class="eyebrow">Thi thử VSTEP</div><b>${esc(T.title)}</b></div></div><div class="mk-steps">${steps}</div>${timer}${A.reportBtn({ where: T.title, key: 'MOCKS', path: [A.MOCKS.indexOf(T)], ask: true }, 'bar')}</header>`;
+    }
+    function opts(q, i, picks, tag, done) {
+      return `<div class="opts">${q.opts.map((o, k) => { let cl = ''; if (done && k === q.a) cl = 'good'; else if (done && picks[i] === k) cl = 'bad'; else if (!done && picks[i] === k) cl = 'sel'; return `<button class="opt ${cl}" data-${tag}="${i}:${k}" ${done ? 'disabled' : ''}><span class="key">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>${done ? `<div class="fb ${picks[i] === q.a ? 'ok' : 'no'}">${esc(q.ex)}</div>` : ''}`;
+    }
+    function audioBtn(g, text, label, done) {
+      const used = D.played[g], on = playing === g;
+      if (done) return `<div class="mk-tr-audio"><div class="audio"><button class="play${on ? ' on' : ''}" data-play="${g}" aria-label="${on ? 'Dừng' : 'Nghe lại'} ${esc(label)}">${on ? icon.stop() : icon.play()}</button><div class="meta"><b>${esc(label)}</b>${on ? 'Đang phát…' : 'Nghe lại không giới hạn'}</div></div><details class="mk-tr"><summary>Xem lời thoại · ${esc(label)}</summary><div class="transcript">${esc(text)}</div></details></div>`;
+      return `<div class="audio"><button class="play${on ? ' on' : ''}" data-play="${g}" ${used && !on ? 'disabled' : ''} aria-label="Nghe ${esc(label)}">${on ? icon.stop() : icon.play()}</button><div class="meta"><b>${esc(label)}</b>${on ? 'Đang phát…' : used ? 'Đã nghe. Đi thi chỉ được nghe một lần.' : 'Bấm để nghe. Chỉ được nghe một lần.'}</div></div>`;
+    }
+    function nav(items, picks, tag, base) {
+      return `<div class="mk-nav" aria-label="Bảng câu hỏi">${items.map((q, i) => `<button class="mk-q${picks[i] != null ? ' ok' : ''}${base(i) ? ' cur' : ''}" data-${tag}go="${i}">${i + 1}</button>`).join('')}</div>`;
+    }
+    function listening(done) {
+      const part = D.tab || 0, P = part + 1;
+      const tabs = `<div class="mk-tabs">${['Part 1 · Thông báo ngắn (1–8)', 'Part 2 · Hội thoại (9–20)', 'Part 3 · Bài nói (21–35)'].map((t, i) => `<button data-tab="${i}" aria-pressed="${part === i}">${t}</button>`).join('')}</div>`;
+      let body = '';
+      if (P === 1) body = LI.map((q, i) => q.part !== 1 ? '' : `<article class="card eq"><h4>${i + 1}. ${esc(q.q)}</h4>${audioBtn(q.g, q.audio, 'Đoạn ' + (i + 1), done)}${opts(q, i, D.pL, 'l', done)}</article>`).join('');
+      else {
+        const src = P === 2 ? T.L.p2 : T.L.p3;
+        body = src.map((c, ci) => { const g = 'p' + P + '-' + ci; return `<article class="card eq"><div class="eyebrow">${esc(c.title)}</div>${audioBtn(g, c.audio, c.title, done)}${LI.map((q, i) => q.g !== g ? '' : `<div class="mk-sub"><h4>${i + 1}. ${esc(q.q)}</h4>${opts(q, i, D.pL, 'l', done)}</div>`).join('')}</article>`; }).join('');
+      }
+      return `<div class="exam" style="grid-template-columns:minmax(0,860px);justify-content:center"><div class="stack">${tabs}${nav(LI, D.pL, 'l', (i) => LI[i].part === P)}${body}${done ? '' : foot('Nghe', LI, D.pL, part < 2)}</div></div>`;
+    }
+    function reading(done) {
+      const p = D.tab || 0, Pg = T.R[p];
+      const tabs = `<div class="mk-tabs">${T.R.map((x, i) => `<button data-tab="${i}" aria-pressed="${p === i}">Bài ${i + 1} (${i * 10 + 1}–${i * 10 + 10})</button>`).join('')}</div>`;
+      return `<div class="stack mk-read">${tabs}${nav(RI, D.pR, 'r', (i) => RI[i].pass === p)}<div class="exam"><div class="sticky"><div class="passage" tabindex="0"><h4>${esc(Pg.title)}</h4>${Pg.text.map((t, i) => `<p><b>${i + 1}</b> ${esc(t)}</p>`).join('')}</div></div>
+        <div class="stack">${RI.map((q, i) => q.pass !== p ? '' : `<article class="card eq" id="rq${i}"><h4>${i + 1}. ${esc(q.q)}</h4>${opts(q, i, D.pR, 'r', done)}</article>`).join('')}${done ? '' : foot('Đọc', RI, D.pR, p < 3)}</div></div></div>`;
+    }
+    function foot(name, items, picks, more) {
+      const n = Object.keys(picks).length;
+      return `<div class="mk-foot"><span class="muted">Đã làm ${n}/${items.length} câu</span>${more ? '<button class="btn b-o" data-act="nexttab">Phần tiếp ›</button>' : ''}<button class="btn b-r" data-act="submitsec">${sure ? `Còn ${items.length - n} câu chưa làm. Bấm lần nữa để nộp` : 'Nộp bài ' + name}</button></div>`;
+    }
+    function writing(done) {
+      const t = D.tab || 0, W = T.W[t], n = A.words(D.texts[t]);
+      const tabs = `<div class="mk-tabs">${T.W.map((w, i) => `<button data-tab="${i}" aria-pressed="${t === i}">${w.task} · ${w.min}+ từ (${A.words(D.texts[i])} từ)</button>`).join('')}</div>`;
+      return `<div class="stack">${tabs}<div class="exam" style="grid-template-columns:minmax(0,1fr) minmax(0,.75fr)"><div class="stack"><div class="card pad stack"><div class="eyebrow">${W.task} · gợi ý ${W.mins} phút · chiếm ${t ? '2/3' : '1/3'} điểm Viết</div><p style="font-size:17px;line-height:1.6">${esc(W.prompt)}</p></div>
+        <label for="essay" class="vh">Bài viết</label><textarea id="essay" class="write" style="min-height:340px" placeholder="Bắt đầu viết…" ${done ? 'disabled' : ''}>${esc(D.texts[t])}</textarea>
+        <div class="row"><span class="wc ${n >= W.min ? 'ok' : ''}" id="wc">${n} / ${W.min} từ</span>${done ? '' : `<span class="row" style="gap:8px">${t === 0 ? '<button class="btn b-o" data-act="nexttab">Task 2 ›</button>' : ''}<button class="btn b-r" data-act="submitsec">${sure ? 'Bấm lần nữa để nộp phần Viết' : 'Nộp bài Viết'}</button></span>`}</div></div>
+        <div class="stack sticky"><div class="card pad stack"><b>Tiêu chí chấm</b><ul class="mk-ul">${W.checks.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>${done ? `<div class="card pad stack"><b>Bài mẫu / dàn ý</b><p style="white-space:pre-line;font-size:15px;line-height:1.7">${esc(W.sample)}</p></div>` : '<div class="card pad muted" style="font-size:14px">Bài mẫu hiện sau khi nộp toàn bộ bài thi.</div>'}</div></div></div>`;
+    }
+    function speaking() {
+      const s = T.S[D.st], ph = sp ? sp.phase : (s.prep ? 'prep' : 'ready'), tm = sp ? sp.time : (s.prep || s.lim);
+      return `<div class="exam" style="grid-template-columns:minmax(0,820px);justify-content:center"><div class="card q-card">
+        <div class="q-head"><span class="tag t-red">${esc(s.part)}</span><span class="muted" style="font-size:14px">Chuẩn bị ${s.prep ? A.fmt(s.prep) : 'không có'} · Nói ${A.fmt(s.lim)}</span></div>
+        <div class="q-stage"><div class="ask"><span class="bub">${icon.chat()}</span><span class="who">${s.mind ? 'Chủ đề' : s.options ? 'Tình huống' : 'Giám khảo hỏi'}</span><div class="say">“${esc(s.q)}”</div>
+          ${s.options ? `<div class="options3">${s.options.map((o, i) => `<div><b>${i + 1}.</b> ${esc(o)}</div>`).join('')}</div><p class="muted" style="font-size:14px">Chọn một giải pháp tốt nhất, giải thích vì sao và vì sao không chọn hai cái còn lại.</p>` : ''}
+          ${s.mind ? `<div class="mind"><div class="mind-h">Gợi ý triển khai</div>${s.mind.map((x, i) => `<div class="n"><span>${i + 1}</span>${esc(x)}</div>`).join('')}</div>${s.follow ? `<div class="mk-follow"><b>Câu hỏi mở rộng (giám khảo có thể hỏi thêm)</b><ul>${s.follow.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}` : ''}</div></div>
+        <div class="rec"><button class="btn btn-sm ${ph === 'speak' ? 'b-dark' : 'b-r'}" data-act="spk">${icon.mic()} ${ph === 'prep' && !sp ? 'Bắt đầu chuẩn bị' : ph === 'prep' ? 'Bỏ qua chuẩn bị' : ph === 'speak' ? 'Dừng' : ph === 'end' ? 'Nói lại' : 'Bắt đầu nói'}</button>
+          <span class="hint">${ph === 'prep' && sp ? 'Đang chuẩn bị, ghi nhanh ý chính…' : ph === 'speak' ? 'Đang tính giờ nói…' : ph === 'end' ? 'Hết giờ! Bấm Tiếp để sang câu sau.' : 'Bấm để bắt đầu.'}</span>
+          <span class="clock ${tm <= 5 && sp ? 'low' : ''}" id="sclock">${A.fmt(tm)}</span></div>
+        <div class="q-foot"><span></span><span class="mid">${D.st + 1}/${T.S.length}</span><button class="btn b-r" data-act="snext">${D.st === T.S.length - 1 ? 'Nộp bài thi' : 'Tiếp →'}</button></div></div></div>`;
+    }
+    function intro() {
+      return `<div class="exam" style="grid-template-columns:minmax(0,760px);justify-content:center"><div class="card pad stack mk-intro">${cam('happy', 88)}<h2>${esc(T.title)}</h2><p class="muted">Chủ đề xuyên suốt: ${esc(T.theme)}</p>
+        <div class="mk-rows">${SECS.map((s, i) => { const m = A.skillMeta[s.k]; return `<div><span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](18)}</span><b>${i + 1}. ${m.name}</b><span>${s.k === 'speaking' ? 'khoảng 12 phút · 3 phần' : s.mins + ' phút · ' + (s.k === 'writing' ? '2 bài' : s.n + ' câu')}</span></div>`; }).join('')}</div>
+        <ul class="mk-ul"><li>Làm lần lượt Nghe → Đọc → Viết → Nói. Nộp phần nào thì không quay lại phần đó.</li><li>Mỗi đoạn nghe chỉ phát một lần, nên đeo tai nghe và chuẩn bị trước.</li><li>Hết giờ phần nào, hệ thống tự nộp phần đó.</li><li>Thoát ra hoặc tải lại trang vẫn giữ nguyên bài đang làm.</li></ul>
+        <button class="btn b-r" data-act="start">Bắt đầu thi</button></div></div>`;
+    }
+    function result() {
+      const L = scoreL(), R = scoreR(), W = D.self.W, S = D.self.S;
+      const all = W != null && S != null ? half((L + R + W + S) / 4) : null;
+      const pick = (k) => `<select class="mk-sel" data-self="${k}" aria-label="Tự chấm ${k === 'W' ? 'Viết' : 'Nói'}"><option value="">Tự chấm…</option>${Array.from({ length: 21 }, (x, i) => i / 2).map((v) => `<option value="${v}" ${D.self[k] === v ? 'selected' : ''}>${v.toFixed(1)}</option>`).join('')}</select>`;
+      const box = (name, k, v, sub) => { const m = A.skillMeta[k]; return `<div class="mk-sc"><span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](18)}</span><small>${name}</small><b>${v == null ? '—' : v.toFixed(1)}</b>${sub}</div>`; };
+      const rev = D.rev || 'L';
+      return `<div class="stack mk-res"><section class="card pad score">${cam(all == null ? 'happy' : all >= 4 ? 'happy' : 'sad', 84)}<div><div class="eyebrow">Kết quả thi thử</div><div class="big">${all == null ? '…' : all.toFixed(1)}<small style="font-size:20px;color:var(--mute)">/10</small></div><p class="muted">${all == null ? 'Tự chấm Viết và Nói để xem điểm tổng và trình độ ước tính.' : (/^Chưa/.test(A.mockBand(all)) ? A.mockBand(all) : 'Ước tính ' + A.mockBand(all)) + '. Điểm tổng là trung bình 4 kỹ năng, làm tròn 0,5.'}</p></div><div class="chips" style="margin-left:auto"><button class="btn b-o" data-act="again">Thi lại</button><a class="btn b-r" href="#/mock">Đề khác</a></div></section>
+        <div class="mk-scores">${box('Nghe', 'listening', L, '<small>' + right(LI, D.pL) + '/35 câu đúng</small>')}${box('Đọc', 'reading', R, '<small>' + right(RI, D.pR) + '/40 câu đúng</small>')}${box('Viết', 'writing', W, pick('W'))}${box('Nói', 'speaking', S, pick('S'))}</div>
+        <div class="mk-note-row"><p class="muted mk-note">Nghe và Đọc quy đổi tuyến tính sang thang 10 (bảng quy đổi chính thức có thể khác đôi chút). Viết và Nói hãy tự chấm theo tiêu chí và bài mẫu bên dưới, hoặc gửi cho Tutor chấm.</p>${A.comboBtn()}</div>
+        <div class="mk-tabs">${[['L', 'Xem lại Nghe'], ['R', 'Xem lại Đọc'], ['W', 'Bài Viết + bài mẫu']].map((x) => `<button data-rev="${x[0]}" aria-pressed="${rev === x[0]}">${x[1]}</button>`).join('')}</div>
+        ${rev === 'L' ? listening(true) : rev === 'R' ? reading(true) : writing(true)}</div>`;
+    }
+    function body() {
+      if (D.sec === -1) return intro();
+      if (D.sec === 4) return result();
+      return [listening, reading, writing, speaking][D.sec](false);
+    }
+    function draw(keep) { if (!root) return; const y = scrollY; root.innerHTML = `<div class="lesson mock">${bar()}${body()}</div>`; if (keep !== false) scrollTo(0, y); }
+    function startTimer() {
+      if (tick) clearInterval(tick); tick = null;
+      if (D.sec < 0 || D.sec > 2) return;
+      tick = setInterval(() => {
+        const s = D.sec; D.left[s]--; if (D.left[s] % 5 === 0) save();
+        if (D.left[s] <= 0) { A.toast('Hết giờ phần ' + SECS[s].name + ', bài đã được nộp.'); return nextSec(); }
+        const el = document.getElementById('tleft'); if (el) { el.textContent = A.fmt(D.left[s]); el.parentElement.classList.toggle('low', D.left[s] <= 120); }
+      }, 1000);
+    }
+    function nextSec() {
+      stop(); sure = false; D.sec++; D.tab = 0;
+      if (D.sec === 4) finish();
+      save(); draw(false); scrollTo({ top: 0 }); startTimer();
+    }
+    function finish() {
+      D.at = new Date().toISOString(); D.rev = 'L';
+      store.addTest({ id: T.id, title: 'Thi thử · ' + T.title + ' (Nghe + Đọc)', skill: 'mock', score10: half((scoreL() + scoreR()) / 2) });
+      store.addXP(right(LI, D.pL) * 3 + right(RI, D.pR) * 3 + 40);
+    }
+    function spk() {
+      const s = T.S[D.st];
+      const run = (phase, secs) => {
+        if (sp && sp.t) clearInterval(sp.t);
+        sp = { phase, time: secs, t: setInterval(() => {
+          sp.time--; const el = document.getElementById('sclock');
+          if (sp.time <= 0) { clearInterval(sp.t); if (sp.phase === 'prep') run('speak', s.lim); else sp = { phase: 'end', time: 0 }; draw(); return; }
+          if (el) { el.textContent = A.fmt(sp.time); el.classList.toggle('low', sp.time <= 5); }
+        }, 1000) };
+        draw();
+      };
+      if (!sp) return run(s.prep ? 'prep' : 'speak', s.prep || s.lim);
+      if (sp.phase === 'prep') return run('speak', s.lim);
+      if (sp.phase === 'speak') { clearInterval(sp.t); sp = { phase: 'end', time: 0 }; return draw(); }
+      run('speak', s.lim);
+    }
+    function audioText(g) { const [p, i] = g.split('-'); return p === 'p1' ? T.L.p1[+i][0] : (p === 'p2' ? T.L.p2 : T.L.p3)[+i].audio; }
+    return {
+      title: T.title, full: true,
+      mount(el) { root = el; draw(); startTimer(); },
+      unmount() { stop(); save(); },
+      onClick(b) {
+        const d = b.dataset;
+        if (d.act === 'start') { D.sec = 0; D.tab = 0; save(); draw(false); startTimer(); return; }
+        if (d.l && D.sec === 0) { const [i, k] = d.l.split(':').map(Number); D.pL[i] = k; sure = false; save(); }
+        else if (d.r && D.sec === 1) { const [i, k] = d.r.split(':').map(Number); D.pR[i] = k; sure = false; save(); }
+        else if (d.lgo != null) { const i = +d.lgo; D.tab = LI[i].part - 1; draw(); const el = root.querySelector(`[data-l^="${i}:"]`); if (el) el.closest('.eq, .mk-sub').scrollIntoView({ block: 'center' }); return; }
+        else if (d.rgo != null) { const i = +d.rgo; D.tab = RI[i].pass; draw(); const el = document.getElementById('rq' + i); if (el) el.scrollIntoView({ block: 'center' }); return; }
+        else if (d.tab != null) { D.tab = +d.tab; sure = false; save(); draw(false); scrollTo({ top: 0 }); return; }
+        else if (d.rev) { D.rev = d.rev; D.tab = 0; save(); }
+        else if (d.act === 'nexttab') { D.tab = (D.tab || 0) + 1; save(); draw(false); scrollTo({ top: 0 }); return; }
+        else if (d.play) {
+          const g = d.play;
+          if (playing === g) { A.tts.stop(); playing = null; }
+          else if (!D.played[g] || D.sec === 4) { A.tts.stop(); if (A.tts.play(audioText(g), () => { playing = null; draw(); })) { playing = g; D.played[g] = 1; save(); } else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); }
+        }
+        else if (d.act === 'submitsec') {
+          const miss = D.sec === 0 ? 35 - Object.keys(D.pL).length : D.sec === 1 ? 40 - Object.keys(D.pR).length : 1;
+          if (!sure && miss > 0) { sure = true; draw(); return; }
+          return nextSec();
+        }
+        else if (d.act === 'spk') return spk();
+        else if (d.act === 'snext') { if (sp && sp.t) clearInterval(sp.t); sp = null; if (D.st < T.S.length - 1) { D.st++; save(); } else return nextSec(); }
+        else if (d.act === 'again') { stop(); D = fresh(); save(); draw(false); scrollTo({ top: 0 }); return; }
+        else return;
+        draw();
+      },
+      onChange(e) { const k = e.target.dataset && e.target.dataset.self; if (k) { D.self[k] = e.target.value === '' ? undefined : +e.target.value; save(); draw(); } },
+      onInput(e) {
+        if (e.target.id === 'essay' && D.sec === 2) { const t = D.tab || 0; D.texts[t] = e.target.value; sure = false; save(); const n = A.words(D.texts[t]), wc = document.getElementById('wc'); if (wc) { wc.textContent = n + ' / ' + T.W[t].min + ' từ'; wc.classList.toggle('ok', n >= T.W[t].min); } }
+      }
+    };
+  };
+})(window.App);

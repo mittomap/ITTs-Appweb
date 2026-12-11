@@ -1,0 +1,530 @@
+/* =========================================================
+   Trang quản trị nội dung The Tutors
+   - Đọc toàn bộ dữ liệu nội dung của app (khóa, buổi học, đề, từ vựng, module, giá, lời các bé).
+   - Sửa trên bản làm việc, bấm Lưu để ghi vào bản nháp (localStorage 'itts-admin-draft').
+   - App trên cùng máy dùng bản nháp ngay khi bật xem trước. Xuất file content-data.js để áp cho mọi học viên.
+   ========================================================= */
+(function (A) {
+  const esc = A.esc, icon = A.icon;
+  const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const DK = 'itts-admin-draft', LK = 'itts-admin-log', PK = 'itts-admin-preview';
+  const KEYS = A.CONTENT_KEYS, DEF = A.CONTENT_DEFAULTS;
+  /* Bản đã xuất bản: file content-data.js trên website, cộng mốc “đã xuất bản” ghi trên máy này */
+  const PUB = Object.assign({}, (() => { try { return JSON.parse(localStorage.getItem('itts-admin-pub') || '{}'); } catch (e) { return {}; } })(), A.CONTENT_PUBLISHED || {});
+  /* Trang admin độc lập (artifact riêng) đặt window.ITTS_APP_URL là link app học viên; chạy cạnh app thì dùng index.html. */
+  const APP_URL = window.ITTS_APP_URL || '';
+  const appHref = (hash) => esc((APP_URL || 'index.html') + (APP_URL ? '' : hash));
+  const appTarget = APP_URL ? ' target="_blank" rel="noopener"' : '';
+  const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || '') || d; } catch (e) { return d; } };
+  let DRAFT = readJSON(DK, {});
+  const base = (k) => (k in PUB ? PUB[k] : DEF[k]);
+  const saved = (k) => (k in DRAFT ? DRAFT[k] : base(k));
+  const W = {};
+  KEYS.forEach((k) => { W[k] = clone(saved(k)); });
+  const dirtyKeys = () => KEYS.filter((k) => !same(W[k], saved(k)));
+  const draftKeys = () => KEYS.filter((k) => k in DRAFT && !same(DRAFT[k], base(k)));
+
+  /* ---------------- Cấu trúc menu ---------------- */
+  const SVG = (d, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const IC = {
+    dash: SVG('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),
+    course: SVG('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>'),
+    test: SVG('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>'),
+    vocab: SVG('<rect x="3" y="5" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/>'),
+    module: SVG('<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/>'),
+    price: SVG('<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>'),
+    buddy: SVG('<circle cx="12" cy="13" r="8"/><path d="M9 12h.01M15 12h.01M9.5 16a3.5 3.5 0 0 0 5 0M12 5c0-2 1.5-3 3-3"/>'),
+    sys: SVG('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>'),
+    search: SVG('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>', 16),
+    plus: SVG('<path d="M12 5v14M5 12h14"/>', 16),
+    copy: SVG('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>', 15),
+    trash: SVG('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', 15),
+    up: SVG('<path d="M12 19V5M6 11l6-6 6 6"/>', 15),
+    down: SVG('<path d="M12 5v14M6 13l6 6 6-6"/>', 15),
+    edit: SVG('<path d="M4 20h4L19 9l-4-4L4 16z"/>', 15),
+    menu: SVG('<path d="M4 6h16M4 12h16M4 18h16"/>', 20),
+    ext: SVG('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>', 15),
+    undo: SVG('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', 15),
+    chev: SVG('<path d="M9 6l6 6-6 6"/>', 15),
+    flag: SVG('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>')
+  };
+  const SECTIONS = [
+    { g: 'Tổng quan', items: [{ id: 'dash', name: 'Bảng điều khiển', ic: 'dash' }, { id: 'reports', name: 'Phản ánh của học viên', ic: 'flag' }] },
+    { g: 'Khóa học & bài học', ic: 'course', items: [
+      { id: 'COURSES', name: 'Khóa học', desc: 'Các khóa hiển thị ở trang Khóa học và cửa hàng: tên, mục tiêu, số buổi, giá niêm yết.', cols: ['id', 'exam', 'targetName', 'sessions', 'price'], one: 'khóa học' },
+      { id: 'COURSE_INFO', name: 'Giới thiệu khóa', desc: 'Trang giới thiệu từng khóa: dành cho ai, trọng tâm, học xong làm được gì, tài liệu, mốc kiểm tra.', cols: ['name', 'from', 'to', 'weeks'], one: 'khóa' },
+      { id: 'SYLLABUS', name: 'Lộ trình buổi học', desc: 'Danh sách buổi của từng khóa, gồm cả các buổi đang cập nhật nội dung.', one: 'lộ trình' },
+      { id: 'VSTEP_SESSIONS', name: 'Nội dung buổi học', desc: 'Nội dung chi tiết từng buổi: 5 phần, từng hoạt động, đáp án và giải thích, phần tự đánh giá.', cols: ['no', 'title', 'sub', 'mins'], one: 'buổi học' },
+      { id: 'examinfo', name: 'Thông tin kỳ thi', desc: 'Tên kỳ thi, lộ trình khóa theo kỳ thi, cấu trúc đề VSTEP, bảng quy đổi điểm, màu theo trình độ.', keys: ['EXAMS', 'PATHS', 'VSTEP_FORMAT', 'VSTEP_LEVELS', 'LEVEL_COLORS'] }
+    ] },
+    { g: 'Luyện tập & thi thử', ic: 'test', items: [
+      { id: 'PRACTICE', name: 'Đề luyện tập', desc: 'Đề rút gọn theo kỹ năng ở mục Luyện tập: bài đọc, lời nghe, câu hỏi, đáp án, giải thích, bài mẫu.', cols: ['id', 'skill', 'title', 'level', 'mins'], one: 'đề', disc: 'skill' },
+      { id: 'MOCKS', name: 'Đề thi thử', desc: 'Đề thi thử đủ 4 kỹ năng ở mục Thi thử.', cols: ['id', 'no', 'title', 'theme'], one: 'đề thi thử' },
+      { id: 'QTYPES', name: 'Dạng câu hỏi', desc: 'Tên dạng câu và mẹo hiện cạnh lời giải thích, dùng để thống kê điểm yếu.', cols: ['name', 'skill', 'tip'], one: 'dạng câu' }
+    ] },
+    { g: 'Từ vựng', ic: 'vocab', items: [
+      { id: 'VTOPICS', name: 'Bộ sưu tập từ vựng', desc: 'Các topic trong module Bộ sưu tập từ vựng: ảnh bìa, màu, danh sách từ đầy đủ.', cols: ['id', 'name', 'vi', 'level'], one: 'topic' },
+      { id: 'VOCAB_TOPICS', name: 'Từ theo chủ đề', desc: 'Từ vựng theo chủ đề trong Sổ tay và bài chép.', one: 'chủ đề' },
+      { id: 'flash', name: 'Hình flashcard', desc: 'Hình cho từng từ trên flashcard. Từ không có hình riêng dùng hình và màu của chủ đề.', keys: ['WORD_PIC', 'TOPIC_ART', 'POS'] }
+    ] },
+    { g: 'Module luyện kỹ năng', ic: 'module', items: [
+      { id: 'MODULES', name: 'Danh sách module', desc: 'Tên, mô tả, giá và số bài dùng thử của từng module.', cols: ['price', 'trial', 'unit', 'desc'], one: 'module' },
+      { id: 'PIC_SETS', name: 'Nhìn tranh gõ từ', desc: 'Các bộ hình và từ của module Nhìn tranh gõ từ vựng.', cols: ['id', 'name'], one: 'bộ từ' },
+      { id: 'SHADOW', name: 'Shadowing', desc: 'Các bài nói theo câu mẫu.', cols: ['id', 'name', 'lv'], one: 'bài' },
+      { id: 'PHRASES', name: 'Câu mẫu Writing', desc: 'Nhóm câu mẫu và bài ghép câu.', cols: ['id', 'name', 'use'], one: 'nhóm câu' },
+      { id: 'COPY_EXTRA', name: 'Bài chép mẫu', desc: 'Đoạn mẫu bổ sung cho Luyện gõ nhanh và Nghe chép chính tả.', cols: ['lv', 'title'], one: 'bài chép' }
+    ] },
+    { g: 'Gói & giá', ic: 'price', items: [
+      { id: 'APP_PLANS', name: 'Gói App tự học', desc: 'Các gói thời hạn App bán trong cửa hàng.', cols: ['id', 'name', 'months', 'price'], one: 'gói' },
+      { id: 'mentor', name: 'Mentor', desc: 'Gói mentor theo buổi và theo tháng.', keys: ['MENTOR_PRICE', 'MENTOR', 'MENTOR_MONTHLY'] },
+      { id: 'pricing', name: 'Giá & ưu đãi chung', desc: 'Giá module mặc định, mức giảm, gia hạn, tháng tặng thêm, combo chấm bài.', keys: ['MODULE_PRICE', 'MODULE_OFF', 'DISCOUNT', 'COMBO', 'RENEW', 'EXTRA_MONTHS', 'COURSE_PAID', 'MAIN_COURSE'] }
+    ] },
+    { g: 'Bạn đồng hành', ic: 'buddy', items: [
+      { id: 'BUDDIES', name: 'Tính cách & câu thoại', desc: 'Tên, phong cách, màu và câu thoại của các bé trong bài học (khi đúng, khi sai, combo...).', cols: ['name', 'style', 'color'], one: 'bé' },
+      { id: 'BUBBLES', name: 'Lời nhắn theo ngữ cảnh', desc: 'Câu hiện ở bong bóng góc phải, theo tình huống, trang đang mở và giờ trong ngày.', one: 'bé' }
+    ] },
+    { g: 'Hệ thống', ic: 'sys', items: [
+      { id: 'publish', name: 'Xuất bản & sao lưu', ic: 'sys' },
+      { id: 'history', name: 'Lịch sử thay đổi', ic: 'sys' }
+    ] }
+  ];
+  const SEC = {}; SECTIONS.forEach((g) => g.items.forEach((s) => { SEC[s.id] = Object.assign({ g: g.g, ic: s.ic || g.ic }, s); }));
+  const secOfKey = (k) => SEC[k] || Object.values(SEC).find((s) => s.keys && s.keys.includes(k));
+
+  /* ---------------- Nhãn tiếng Việt ---------------- */
+  const KEY_NAME = {
+    EXAMS: 'Kỳ thi', PATHS: 'Lộ trình khóa theo kỳ thi', VSTEP_FORMAT: 'Cấu trúc đề VSTEP', VSTEP_LEVELS: 'Quy đổi điểm VSTEP', LEVEL_COLORS: 'Màu theo trình độ',
+    WORD_PIC: 'Hình riêng theo từ', TOPIC_ART: 'Hình & màu chủ đề', POS: 'Từ loại (viết tắt)',
+    MENTOR_PRICE: 'Giá một buổi mentor lẻ', MENTOR: 'Mentor theo buổi', MENTOR_MONTHLY: 'Mentor theo tháng',
+    MODULE_PRICE: 'Giá mặc định mỗi module', MODULE_OFF: 'Giảm khi mua từ 2 module', DISCOUNT: 'Mức giảm giá khóa học', COMBO: 'Combo chấm bài', RENEW: 'Ưu đãi gia hạn',
+    EXTRA_MONTHS: 'Tháng tặng thêm vào hạn tài khoản', COURSE_PAID: 'Giá khóa đã mua (tài khoản mẫu)', MAIN_COURSE: 'Khóa chính của tài khoản mẫu'
+  };
+  KEYS.forEach((k) => { if (!KEY_NAME[k] && SEC[k]) KEY_NAME[k] = SEC[k].name; });
+  const KEY_HELP = {
+    MODULE_PRICE: 'Giá gợi ý khi thêm module mới. Giá đang bán của từng module chỉnh ở mục Danh sách module.',
+    MODULE_OFF: 'Tỉ lệ, ví dụ 0.1 là giảm 10% tổng tiền khi mua từ 2 module trở lên.',
+    DISCOUNT: 'Tỉ lệ giảm so với giá niêm yết của khóa, ví dụ 0.3 là giảm 30%.',
+    RENEW: 'Gia hạn theo số tháng, “Tỉ lệ” là phần trăm giá khóa phải trả (0.5 = 50%).',
+    MAIN_COURSE: 'Mã khóa, ví dụ vstep-b1.', WORD_PIC: 'Từ (viết thường) → emoji hiện trên flashcard.',
+    TOPIC_ART: 'Tên chủ đề hoặc “Buổi n” → hình đại diện và 2 màu nền.', LEVEL_COLORS: 'Trình độ → màu huy hiệu.'
+  };
+  const F = {
+    id: 'Mã', no: 'Số thứ tự', name: 'Tên', title: 'Tiêu đề', sub: 'Dòng phụ', desc: 'Mô tả', short: 'Mô tả ngắn', exam: 'Kỳ thi', target: 'Mục tiêu',
+    targetName: 'Tên mục tiêu', band: 'Thang điểm', owned: 'Đã sở hữu (tài khoản mẫu)', content: 'Đã có nội dung bài học', sessions: 'Số buổi', mins: 'Thời lượng (phút)',
+    price: 'Giá (đồng)', skill: 'Kỹ năng', level: 'Trình độ', passage: 'Bài đọc', text: 'Nội dung', vocab: 'Từ vựng trong bài', qs: 'Câu hỏi', p: 'Câu hỏi',
+    opts: 'Phương án', a: 'Đáp án đúng', ex: 'Giải thích', audio: 'Lời đọc (phần nghe)', min: 'Số từ tối thiểu', prompt: 'Đề bài', checks: 'Tiêu chí tự chấm',
+    sample: 'Bài mẫu', stages: 'Các phần thi', part: 'Phần', q: 'Câu hỏi', prep: 'Chuẩn bị (giây)', lim: 'Thời gian nói (giây)', theme: 'Chủ đề', L: 'Nghe', R: 'Đọc',
+    W: 'Viết', S: 'Nói', p1: 'Phần 1', p2: 'Phần 2', p3: 'Phần 3', task: 'Nhiệm vụ', focus: 'Trọng tâm', parts: 'Các phần', key: 'Mã phần', tips: 'Mẹo', pages: 'Hoạt động',
+    self: 'Tự đánh giá', kind: 'Loại hoạt động', instr: 'Hướng dẫn', items: 'Thẻ từ', pic: 'Hình', s: 'Câu', pairs: 'Cặp nối', ro: 'Thứ tự hiển thị vế phải',
+    acc: 'Đáp án chấp nhận', lines: 'Lời thoại', head: 'Tiêu đề cột', rows: 'Hàng', note: 'Ghi chú', bank: 'Ô chữ', type: 'Dạng', from: 'Từ trình độ', to: 'Đến trình độ',
+    hours: 'Số giờ học', weeks: 'Số tuần', who: 'Dành cho', can: 'Học xong làm được', books: 'Tài liệu', next: 'Bước tiếp theo', style: 'Phong cách', color: 'Màu chính',
+    tint: 'Màu nền', unit: 'Đơn vị bài', href: 'Đường dẫn trong app', trial: 'Số bài dùng thử', use: 'Dùng cho', lv: 'Mức', words: 'Từ vựng', vi: 'Tên tiếng Việt',
+    cover: 'Ảnh bìa', c1: 'Màu nền 1', c2: 'Màu nền 2', art: 'Hình bìa', months: 'Số tháng', rate: 'Tỉ lệ', mentorMonths: 'Tháng mentor tặng kèm', best: 'Đánh dấu nổi bật', hero: 'Gói chính',
+    qty: 'Tính theo số buổi', full: 'Tên đầy đủ', time: 'Thời gian', what: 'Nội dung thi', tip: 'Mẹo', secs: 'Các phần thi', k: 'Kỹ năng', formTitle: 'Tiêu đề biểu mẫu',
+    form: 'Biểu mẫu', docs: 'Tài liệu', notices: 'Thông báo', module: 'Khi mua module', combo: 'Khi mua combo', course: 'Khi mua khóa'
+  };
+  const LINE_KIND = {
+    hi: 'Lời chào', think: 'Khi đang làm bài', ok: 'Khi trả lời đúng', combo: 'Khi đạt combo', no: 'Khi trả lời sai', tease: 'Nhắc nhở sau câu sai', cry: 'Khi hết tim',
+    win: 'Khi hoàn thành tốt', meh: 'Khi chưa đạt', write: 'Sau bài luyện gõ', tutor: 'Mời hỏi Tutor',
+    wrongStreak: 'Vừa sai 2 câu liền', lowHeart: 'Còn 1 tim', sessionDone: 'Vừa xong buổi học', weak: 'Dạng câu đang yếu · {t} = tên dạng', expiry: 'Khóa sắp hết hạn · {c} = khóa, {d} = số ngày',
+    back: 'Lâu rồi chưa học', streak: 'Đang giữ chuỗi ngày · {n} = số ngày', home: 'Ở Trang chủ', practice: 'Ở Luyện tập', mock: 'Ở Thi thử', modules: 'Ở các module', notebook: 'Ở Sổ tay',
+    progress: 'Ở Tiến độ', course: 'Ở trang khóa học', profile: 'Ở Hồ sơ', morning: 'Buổi sáng (5–11 giờ)', noon: 'Buổi trưa (11–14 giờ)', afternoon: 'Buổi chiều (14–18 giờ)',
+    evening: 'Buổi tối (18–23 giờ)', late: 'Đêm khuya (23–5 giờ)', general: 'Câu chung (khi không có ngữ cảnh)'
+  };
+  const SKILL = { reading: 'Đọc', listening: 'Nghe', writing: 'Viết', speaking: 'Nói' };
+  const KIND = { cards: 'Flashcard', match: 'Nối cặp', mc: 'Trắc nghiệm', type: 'Gõ đáp án', dialogue: 'Hội thoại', theory: 'Lý thuyết', order: 'Sắp xếp câu', speak: 'Luyện nói', write: 'Luyện viết' };
+  const ENUM = { skill: Object.keys(SKILL), exam: ['VSTEP', 'IELTS', 'APTIS'], lv: null };
+  const LONG = ['text', 'sample', 'desc', 'prompt', 'ex', 'note', 'who', 'short', 'full', 'tip', 'audio', 'q', 'what', 'books', 'next', 'instr', 'focus'];
+  /* Nhãn cho các bộ giá trị dạng hàng (mảng), theo vị trí trong dữ liệu */
+  const QT = ['Câu hỏi', 'Phương án', 'Đáp án đúng', 'Giải thích'];
+  const TUPLES = [
+    ['SYLLABUS.*.*', ['Buổi', 'Chủ đề', 'Mục tiêu', 'Loại buổi']],
+    ['MOCKS.*.L.p1.*', ['Lời đọc', 'Câu hỏi', 'Phương án', 'Đáp án đúng', 'Giải thích']],
+    ['MOCKS.*.L.*.*.qs.*', QT], ['MOCKS.*.R.*.qs.*', QT],
+    ['VSTEP_SESSIONS.*.focus.*', ['Ký hiệu', 'Nội dung']], ['VSTEP_SESSIONS.*.self.*', ['Tiêu chí', 'Gợi ý ôn lại']],
+    ['VSTEP_SESSIONS.*.parts.*.pages.*.items.*', ['Từ', 'Nghĩa', 'Câu ví dụ']], ['VSTEP_SESSIONS.*.parts.*.pages.*.pairs.*', ['Vế trái', 'Vế phải']],
+    ['VSTEP_SESSIONS.*.parts.*.pages.*.lines.*', ['Người nói', 'Lời']],
+    ['COURSE_INFO.*.checks.*', ['Mốc', 'Nội dung']],
+    ['VTOPICS.*.words.*', ['Từ', 'Từ loại', 'Phiên âm', 'Hình', 'Nghĩa tiếng Anh', 'Nghĩa tiếng Việt', 'Cấp độ', 'Trái nghĩa', 'Đồng nghĩa', 'Ví dụ']],
+    ['VTOPICS.*.art', ['Hình 1', 'Hình 2', 'Hình 3']],
+    ['PIC_SETS.*.words.*', ['Hình', 'Từ', 'Nghĩa']],
+    ['VOCAB_TOPICS.*', ['Chủ đề', 'Danh sách từ']], ['VOCAB_TOPICS.*.1.*', ['Từ', 'Nghĩa', 'Câu ví dụ']],
+    ['TOPIC_ART.*', ['Hình', 'Màu nền 1', 'Màu nền 2']],
+    ['PRACTICE.*.passage.vocab.*', ['Từ', 'Nghĩa']],
+    ['PHRASES.*.p.*', ['Câu mẫu', 'Nghĩa', 'Sắc thái']]
+  ];
+  const pat = (key, path) => [key].concat(path.map((x) => (typeof x === 'number' ? '*' : x))).join('.');
+  const match = (p, q) => { const a = p.split('.'), b = q.split('.'); return a.length === b.length && a.every((x, i) => x === '*' ? true : x === b[i]); };
+  const tupleLabels = (key, path) => { const t = TUPLES.find((x) => match(x[0], pat(key, path)) || match(x[0].replace(/\.\*$/, '.*'), pat(key, path))); return t ? t[1] : null; };
+  /* Ô dữ liệu là map (khóa do người dùng đặt) */
+  const MAPS = ['COURSE_INFO', 'SYLLABUS', 'EXAMS', 'PATHS', 'LEVEL_COLORS', 'QTYPES', 'WORD_PIC', 'TOPIC_ART', 'POS', 'MODULES', 'COURSE_PAID', 'BUDDIES', 'BUBBLES', 'BUBBLES.*', 'BUDDIES.*.lines', 'EXTRA_MONTHS'];
+  const FIXED_KEYS = ['MODULES', 'BUDDIES', 'BUBBLES', 'BUBBLES.*', 'BUDDIES.*.lines', 'EXTRA_MONTHS', 'QTYPES'];
+  const isMap = (key, path) => MAPS.some((m) => match(m, pat(key, path)));
+  const fixedKeys = (key, path) => FIXED_KEYS.some((m) => match(m, pat(key, path)));
+  const keyLabel = (key, path, k) => {
+    const p = pat(key, path);
+    if (match('BUDDIES.*.lines', p) || match('BUBBLES.*', p)) return LINE_KIND[k] || k;
+    if ((key === 'BUBBLES' || key === 'BUDDIES') && !path.length) return (W.BUDDIES[k] && W.BUDDIES[k].name) || k;
+    if ((key === 'COURSE_INFO' || key === 'SYLLABUS') && !path.length) { const c = (W.COURSES || []).find((x) => x.id === k); return c ? (c.title || c.exam + ' ' + c.target) + ' · ' + k : k; }
+    if (key === 'MODULES' && !path.length) return (W.MODULES[k] && W.MODULES[k].name) || k;
+    return F[k] || k;
+  };
+  const fieldLabel = (key, path, k) => {
+    if (key === 'PHRASES' && k === 'p') return 'Câu mẫu';
+    if (key === 'SHADOW' && k === 's') return 'Các câu nói mẫu';
+    if (key === 'PATHS') return k;
+    return isMap(key, path) ? keyLabel(key, path, k) : (F[k] || k);
+  };
+
+  /* ---------------- Truy cập dữ liệu theo đường dẫn ---------------- */
+  const get = (key, path) => path.reduce((v, s) => (v == null ? v : v[s]), W[key]);
+  const set = (key, path, val) => { if (!path.length) { W[key] = val; return; } const par = get(key, path.slice(0, -1)); par[path[path.length - 1]] = val; };
+  const isScalar = (v) => v === null || ['string', 'number', 'boolean'].includes(typeof v);
+  const titleOf = (v, i) => {
+    if (v === undefined) return '#' + (i + 1);
+    if (isScalar(v)) return String(v).slice(0, 60);
+    if (Array.isArray(v)) { const s = v.find((x) => typeof x === 'string' && x.trim()); return s ? s.slice(0, 60) : '#' + (i + 1); }
+    const t = v.title || v.name || v.p || v.q || v.task || v.part || v.id || v.instr;
+    const pre = v.no != null && v.parts ? 'Buổi ' + v.no + ' · ' : v.kind ? (KIND[v.kind] || v.kind) + ' · ' : '';
+    return (pre + (t != null ? String(t) : '#' + (i + 1))).slice(0, 70);
+  };
+  const crumbLabel = (key, path, i) => { const par = get(key, path.slice(0, i)), s = path[i]; return typeof s === 'number' ? titleOf(par[s], s) : fieldLabel(key, path.slice(0, i), s); };
+  const enc = (key, path) => '#/e/' + [key].concat(path.map((s) => (typeof s === 'number' ? s : '~' + encodeURIComponent(s)))).join('/');
+  const dec = (parts) => parts.map((s) => (s[0] === '~' ? decodeURIComponent(s.slice(1)) : +s));
+
+  /* Bản rỗng để thêm mục mới, giữ khung dữ liệu và các trường phân loại */
+  const KEEP = ['kind', 'skill', 'type', 'key', 'exam', 'unit', 'k'];
+  const blank = (v, k) => {
+    if (Array.isArray(v)) { if (!v.length) return []; return isScalar(v[0]) ? v.slice(0, 4).map((x) => blank(x)) : [blank(v[0])]; }
+    if (v && typeof v === 'object') { const o = {}; Object.keys(v).forEach((x) => { o[x] = KEEP.includes(x) ? v[x] : blank(v[x], x); }); return o; }
+    if (typeof v === 'number') return k === 'a' ? 0 : 0;
+    if (typeof v === 'boolean') return false;
+    return '';
+  };
+  const uniqId = (arr, id) => { let n = 2, x = (id || 'moi') + '-' + n; const has = (y) => arr.some((o) => o && o.id === y); if (!has(id + '-moi')) return id + '-moi'; while (has(x)) x = id + '-' + (++n); return x; };
+
+  /* ---------------- Khung trang ---------------- */
+  const root = document.getElementById('admin');
+  let route = '', q = '', filt = {};
+  const nav = () => SECTIONS.map((g) => `<div class="ad-g"><div class="ad-gh">${g.g}</div>${g.items.map((s) => {
+    const nr = s.id === 'reports' ? A.reports().filter((r) => r.status === 'new').length : 0;
+    const ch = ['dash', 'publish', 'history', 'reports'].includes(s.id) ? 0 : (s.keys || [s.id]).filter((k) => draftKeys().includes(k) || dirtyKeys().includes(k)).length;
+    const on = route === s.id || (route.startsWith('e/') && secOfKey(route.split('/')[1]) === SEC[s.id]);
+    return `<a href="#/${s.keys || ['dash', 'publish', 'history', 'reports'].includes(s.id) ? 's/' + s.id : 'e/' + s.id}" class="ad-ni${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${IC[s.ic || g.ic] || ''}<span>${s.name}</span>${ch ? '<i class="ad-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${nr ? `<b class="ad-badge" title="Phản ánh mới">${nr}</b>` : ''}</a>`;
+  }).join('')}</div>`).join('');
+  function shell(main) {
+    const dk = dirtyKeys();
+    return `<aside class="ad-side" id="ad-side"><a class="ad-brand" href="#/s/dash"><img src="assets/logo.png" alt="The Tutors"><span>Quản trị nội dung</span></a><nav aria-label="Mục quản trị">${nav()}</nav></aside>
+      <div class="ad-scrim" data-a="menu"></div>
+      <div class="ad-main"><header class="ad-top"><button class="ad-ib ad-menu" data-a="menu" aria-label="Mở menu">${IC.menu}</button>
+        <label class="ad-search">${IC.search}<input id="ad-q" type="search" placeholder="Tìm trong toàn bộ nội dung…" value="${esc(q)}" autocomplete="off" aria-label="Tìm trong toàn bộ nội dung"></label>
+        ${APP_URL ? '' : `<label class="ad-prev" title="Bật để app trên máy này dùng bản nháp"><input type="checkbox" data-a="preview" ${localStorage.getItem(PK) !== '0' ? 'checked' : ''}><span>Xem trước bản nháp</span></label>`}
+        <a class="ad-btn ghost" href="${appHref('')}"${appTarget}>${IC.ext} Mở app</a></header>
+        <main class="ad-content" id="ad-content">${main}</main>
+        ${dk.length ? `<div class="ad-save" role="region" aria-label="Thay đổi chưa lưu"><span><b>${dk.length}</b> mục có thay đổi chưa lưu: ${dk.map((k) => esc(KEY_NAME[k] || k)).join(', ')}</span><div><button class="ad-btn ghost" data-a="revert">${IC.undo} Hoàn tác</button><button class="ad-btn pri" data-a="save">Lưu thay đổi</button></div></div>` : ''}
+      </div>`;
+  }
+
+  /* ---------------- Các ô nhập ---------------- */
+  const fid = (key, path) => key + ':' + JSON.stringify(path);
+  function input(key, path, v, k, label) {
+    const id = 'f' + Math.random().toString(36).slice(2, 9), al = esc(String(label || k || 'Giá trị')), d = `data-p='${esc(fid(key, path))}' aria-label="${al}"`;
+    if (typeof v === 'boolean') return `<label class="ad-sw"><input type="checkbox" ${d} ${v ? 'checked' : ''}><i></i><span>${esc(label || '')}</span></label>`;
+    if (typeof v === 'number') {
+      const help = /price|PRICE|Giá/.test(String(k) + (label || '')) ? `<small class="ad-hint" data-money>${A.money ? esc(A.money(v)) : ''}</small>` : (k === 'rate' || /OFF|DISCOUNT/.test(key) && !path.length) ? `<small class="ad-hint" data-pct>${Math.round(v * 100)}%</small>` : '';
+      return `<input id="${id}" class="ad-in num" type="number" step="any" ${d} value="${v}">${help}`;
+    }
+    const s = v == null ? '' : String(v);
+    if (/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(s)) return `<span class="ad-color"><input type="color" ${d.replace(/aria-label="([^"]*)"/, 'aria-label="$1 (chọn màu)"')} data-c value="${s.length === 4 ? '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3] : s}"><input class="ad-in" ${d} value="${esc(s)}" spellcheck="false"></span>`;
+    if (k === 'cover') return `<div class="ad-cover"><div class="ad-cv-prev">${s ? `<img src="${esc(s)}" alt="Ảnh bìa hiện tại">` : '<span>Đang dùng bìa mặc định theo màu khóa</span>'}</div><div class="ad-cv-ctl"><input class="ad-in" ${d} value="${esc(s.startsWith('data:') ? '' : s)}" placeholder="Dán link ảnh (https://…)" spellcheck="false"><label class="ad-btn ghost sm">Tải ảnh lên<input type="file" accept="image/*" data-cover hidden></label>${s ? '<button type="button" class="ad-btn ghost sm" data-a="cvclear">Dùng bìa mặc định</button>' : ''}</div><small class="ad-hint">Tỉ lệ khoảng 3:1, ví dụ 1200×400. Ảnh tải lên được thu nhỏ còn 900×300.</small></div>`;
+    if (ENUM[k] && ENUM[k].includes(s)) return `<select class="ad-in" ${d}>${ENUM[k].map((o) => `<option value="${o}" ${o === s ? 'selected' : ''}>${esc(k === 'skill' ? SKILL[o] + ' (' + o + ')' : o)}</option>`).join('')}</select>`;
+    if (k === 'kind' && KIND[s]) return `<span class="ad-ro">${esc(KIND[s])}</span>`;
+    if (s.length > 70 || s.includes('\n') || LONG.includes(k)) return `<textarea class="ad-in ad-ta" rows="${Math.min(12, Math.max(2, Math.ceil(s.length / 90) + (s.split('\n').length - 1)))}" ${d}>${esc(s)}</textarea>`;
+    return `<input class="ad-in${k === 'id' ? ' mono' : ''}" ${d} value="${esc(s)}"${k === 'id' ? ' spellcheck="false"' : ''}>`;
+  }
+  const WIDE = ['p', 'q', 's', 'title', 'name', 'sub', 'band', 'targetName'];
+  const field = (key, path, k, v, label) => `<div class="ad-f${typeof v === 'boolean' ? ' sw' : ''}${typeof v === 'string' && (WIDE.includes(k) && v.length > 36) ? ' wide' : ''}"><label>${typeof v === 'boolean' ? '' : esc(label)}</label>${input(key, path, v, k, label)}${k === 'id' ? '<small class="ad-hint">Mã dùng để lưu tiến độ học viên, hạn chế đổi.</small>' : ''}</div>`;
+
+  /* Danh sách giá trị đơn (mỗi dòng một mục) */
+  function scalarList(key, path, arr, label) {
+    const ap = esc(JSON.stringify(path)), ty = typeof (arr[0] == null ? '' : arr[0]);
+    return `<div class="ad-list" data-key="${key}" data-path='${ap}'>${arr.map((v, i) => `<div class="ad-li"><span class="ad-n">${i + 1}</span>${input(key, path.concat(i), v, '', label)}<span class="ad-acts">${rowActs(i, arr.length)}</span></div>`).join('')}
+      <button class="ad-btn ghost sm" data-a="add" data-t="${ty}">${IC.plus} Thêm dòng</button></div>`;
+  }
+  const rowActs = (i, n) => `<button class="ad-ib" data-a="up" data-i="${i}" ${i ? '' : 'disabled'} aria-label="Lên">${IC.up}</button><button class="ad-ib" data-a="down" data-i="${i}" ${i < n - 1 ? '' : 'disabled'} aria-label="Xuống">${IC.down}</button><button class="ad-ib" data-a="dup" data-i="${i}" aria-label="Nhân bản">${IC.copy}</button><button class="ad-ib danger" data-a="del" data-i="${i}" aria-label="Xóa">${IC.trash}</button>`;
+
+  /* Phương án + đáp án đúng (dạng câu trắc nghiệm) */
+  function answers(key, path, opts, aPath, a) {
+    return `<div class="ad-f wide"><label>Phương án <small>· chọn ô tròn ở phương án đúng</small></label><div class="ad-list ad-opts" data-key="${key}" data-path='${esc(JSON.stringify(path))}'>${opts.map((o, i) => `<div class="ad-li"><label class="ad-rad" title="Đáp án đúng"><input type="radio" name="r${esc(JSON.stringify(aPath))}" data-ans='${esc(fid(key, aPath))}' value="${i}" ${a === i ? 'checked' : ''}><span>${'ABCDEFGH'[i]}</span></label>${input(key, path.concat(i), o, '', '')}<span class="ad-acts">${rowActs(i, opts.length)}</span></div>`).join('')}<button class="ad-btn ghost sm" data-a="add" data-t="string">${IC.plus} Thêm phương án</button></div></div>`;
+  }
+
+  /* Bảng các mục con (mảng đối tượng / bộ giá trị) */
+  function table(key, path, arr, opt = {}) {
+    const lab = arr.length && Array.isArray(arr[0]) ? tupleLabels(key, path.concat(0)) : null;
+    const inlineTuple = arr.length && Array.isArray(arr[0]) && arr.every((r) => Array.isArray(r) && r.every(isScalar)) && arr[0].length <= 4;
+    const sec = !path.length ? SEC[key] : null;
+    let cols = opt.cols || (sec && sec.cols);
+    const objs = arr.length && !Array.isArray(arr[0]) && typeof arr[0] === 'object';
+    if (!cols && objs) cols = Object.keys(arr[0]).filter((k) => isScalar(arr[0][k])).slice(0, 4);
+    const ap = esc(JSON.stringify(path)), fq = (filt[fid(key, path)] || '').toLowerCase();
+    const rows = arr.map((r, i) => [r, i]).filter(([r]) => !fq || JSON.stringify(r).toLowerCase().includes(fq));
+    const discs = sec && sec.disc ? [...new Set(arr.map((r) => r[sec.disc]))] : (objs && arr[0].kind ? [...new Set(arr.map((r) => r.kind))] : null);
+    const head = inlineTuple ? (lab || arr[0].map((x, i) => 'Cột ' + (i + 1))).slice(0, arr[0].length) : objs ? cols.map((c) => fieldLabel(key, path.concat(0), c)) : [lab ? lab[0] : 'Nội dung'];
+    const addBtn = discs && discs.length > 1 ? `<div class="ad-add"><span>Thêm:</span>${discs.map((d) => `<button class="ad-btn ghost sm" data-a="add" data-from="${esc(d)}">${IC.plus} ${esc((sec && sec.disc === 'skill' ? SKILL[d] : KIND[d]) || d)}</button>`).join('')}</div>` : `<button class="ad-btn ghost sm" data-a="add">${IC.plus} Thêm ${esc(opt.one || (sec && sec.one) || 'mục')}</button>`;
+    const searchBox = arr.length > 8 ? `<label class="ad-tsearch">${IC.search}<input data-filt='${esc(fid(key, path))}' placeholder="Lọc ${arr.length} mục…" value="${esc(filt[fid(key, path)] || '')}"></label>` : '';
+    const cell = (r, c) => { const v = r[c]; if (c === 'skill') return SKILL[v] || v; if (c === 'kind') return KIND[v] || v; if (typeof v === 'boolean') return v ? '✓' : '–'; if (typeof v === 'number' && /price/i.test(c)) return A.money(v); if (c === 'a' && typeof v === 'number') return 'ABCDEFGH'[v] || v; return v == null ? '' : String(v).slice(0, 80); };
+    return `<div class="ad-tbl-wrap" data-key="${key}" data-path='${ap}'><div class="ad-tbar">${searchBox}<span class="ad-cnt">${rows.length}${fq ? '/' + arr.length : ''} mục</span>${addBtn}</div>
+      <div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr><th class="n">#</th>${head.map((h) => `<th>${esc(h)}</th>`).join('')}<th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
+      ${rows.map(([r, i]) => {
+        const link = enc(key, path.concat(i));
+        const cells = inlineTuple ? r.map((v, j) => `<td>${input(key, path.concat(i, j), v, '', head[j])}</td>`).join('') : objs ? cols.map((c, j) => `<td>${j === 0 ? `<a href="${link}">${esc(cell(r, c)) || '<i class="ad-mute">(trống)</i>'}</a>` : esc(cell(r, c))}</td>`).join('') : `<td><a href="${link}">${esc(titleOf(r, i))}</a></td>`;
+        return `<tr><td class="n">${i + 1}</td>${cells}<td class="act">${inlineTuple ? '' : `<a class="ad-ib" href="${link}" aria-label="Sửa">${IC.edit}</a>`}${rowActs(i, arr.length)}</td></tr>`;
+      }).join('') || `<tr><td colspan="${head.length + 2}" class="ad-empty">Chưa có mục nào.</td></tr>`}</tbody></table></div></div>`;
+  }
+
+  /* Map: khóa → giá trị */
+  function mapView(key, path, obj) {
+    const ks = Object.keys(obj), vals = Object.values(obj), fixed = fixedKeys(key, path), ap = esc(JSON.stringify(path));
+    const scal = vals.every(isScalar), strList = vals.every((v) => Array.isArray(v) && v.every((x) => typeof x === 'string'));
+    const addK = fixed ? '' : `<div class="ad-addkey"><input class="ad-in" placeholder="Khóa mới" data-newkey aria-label="Khóa mới"><button class="ad-btn ghost sm" data-a="addkey">${IC.plus} Thêm</button></div>`;
+    if (scal) return `<div class="ad-tbl-wrap" data-key="${key}" data-path='${ap}'><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr><th>Khóa</th><th>Giá trị</th><th class="act"></th></tr></thead><tbody>${ks.map((k) => `<tr><td><b>${esc(keyLabel(key, path, k))}</b></td><td>${input(key, path.concat(k), obj[k], k, k)}</td><td class="act">${fixed ? '' : `<button class="ad-ib danger" data-a="delkey" data-k="${esc(k)}" aria-label="Xóa">${IC.trash}</button>`}</td></tr>`).join('')}</tbody></table></div>${addK}</div>`;
+    if (strList && (match('BUDDIES.*.lines', pat(key, path)) || match('BUBBLES.*', pat(key, path)))) return `<div class="ad-groups">${ks.map((k) => `<details class="ad-grp" ${ks.length < 4 ? 'open' : ''}><summary><b>${esc(keyLabel(key, path, k))}</b><span class="ad-cnt">${obj[k].length} câu</span></summary>${scalarList(key, path.concat(k), obj[k], '')}</details>`).join('')}</div>`;
+    const cols = vals[0] && typeof vals[0] === 'object' && !Array.isArray(vals[0]) ? Object.keys(vals[0]).filter((c) => isScalar(vals[0][c])).slice(0, 3) : [];
+    const sec = !path.length ? SEC[key] : null; const C = (sec && sec.cols) || cols;
+    return `<div class="ad-tbl-wrap" data-key="${key}" data-path='${ap}'><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr><th>Mục</th>${C.map((c) => `<th>${esc(F[c] || c)}</th>`).join('')}${C.length ? '' : '<th>Tóm tắt</th>'}<th class="act"></th></tr></thead><tbody>${ks.map((k) => { const v = obj[k], link = enc(key, path.concat(k)); return `<tr><td><a href="${link}"><b>${esc(keyLabel(key, path, k))}</b></a></td>${C.length ? C.map((c) => `<td>${esc(c === 'price' ? A.money(v[c]) : v[c] == null ? '' : String(v[c]).slice(0, 80))}</td>`).join('') : `<td class="ad-mute">${Array.isArray(v) ? v.length + ' mục' : esc(titleOf(v, 0))}</td>`}<td class="act"><a class="ad-ib" href="${link}" aria-label="Sửa">${IC.edit}</a>${fixed ? '' : `<button class="ad-ib danger" data-a="delkey" data-k="${esc(k)}" aria-label="Xóa">${IC.trash}</button>`}</td></tr>`; }).join('')}</tbody></table></div>${addK}</div>`;
+  }
+
+  /* Form cho một đối tượng hoặc bộ giá trị */
+  function form(key, path, v) {
+    const tuple = Array.isArray(v), lab = tuple ? tupleLabels(key, path) : null;
+    const entries = tuple ? v.map((x, i) => [i, x, (lab && lab[i]) || 'Mục ' + (i + 1)]) : Object.keys(v).map((k) => [k, v[k], fieldLabel(key, path, k)]);
+    const optE = entries.find((e) => Array.isArray(e[1]) && e[1].every((x) => typeof x === 'string') && (e[0] === 'opts' || e[2] === 'Phương án'));
+    const ansE = optE && entries.find((e) => typeof e[1] === 'number' && (e[0] === 'a' || e[2] === 'Đáp án đúng'));
+    const simple = [], complex = [];
+    entries.forEach((e) => { if (e === ansE) return; if (e === optE) complex.unshift(['__ans', e]); else if (isScalar(e[1])) simple.push(e); else complex.push(e); });
+    let h = simple.length ? `<section class="ad-card"><div class="ad-grid">${simple.map(([k, x, l]) => field(key, path.concat(k), k, x, l)).join('')}</div></section>` : '';
+    complex.forEach((e) => {
+      if (e[0] === '__ans') { const [k, x] = e[1]; h += `<section class="ad-card">${answers(key, path.concat(k), x, path.concat(ansE[0]), ansE[1])}</section>`; return; }
+      const [k, x, l] = e, p2 = path.concat(k);
+      if (Array.isArray(x) && (!x.length || x.every(isScalar))) h += `<section class="ad-card"><h3>${esc(l)}</h3>${scalarList(key, p2, x, l)}</section>`;
+      else if (Array.isArray(x)) h += `<section class="ad-card"><h3>${esc(l)}</h3>${table(key, p2, x)}</section>`;
+      else if (isMap(key, p2)) h += `<section class="ad-card"><h3>${esc(l)}</h3>${mapView(key, p2, x)}</section>`;
+      else if (Object.values(x).every(isScalar)) h += `<section class="ad-card"><h3>${esc(l)}</h3><div class="ad-grid">${Object.keys(x).map((kk) => field(key, p2.concat(kk), kk, x[kk], fieldLabel(key, p2, kk))).join('')}</div></section>`;
+      else h += `<a class="ad-card ad-link" href="${enc(key, p2)}"><div><h3>${esc(l)}</h3><p class="ad-mute">${esc(summary(x))}</p></div>${IC.chev}</a>`;
+    });
+    return h;
+  }
+  const summary = (x) => Object.keys(x).map((k) => (F[k] || k) + (Array.isArray(x[k]) ? ' (' + x[k].length + ')' : '')).join(' · ');
+
+  /* Một nút dữ liệu bất kỳ */
+  function node(key, path) {
+    const v = get(key, path);
+    if (v === undefined) return `<section class="ad-card"><p>Không tìm thấy mục này. Có thể nó vừa bị xóa.</p><a class="ad-btn ghost" href="${enc(key, [])}">Về danh sách</a></section>`;
+    if (isScalar(v)) return `<section class="ad-card"><div class="ad-grid one">${field(key, path, path.length ? path[path.length - 1] : key, v, path.length ? fieldLabel(key, path.slice(0, -1), path[path.length - 1]) : (KEY_NAME[key] || key))}</div>${KEY_HELP[key] ? `<p class="ad-help">${esc(KEY_HELP[key])}</p>` : ''}</section>`;
+    if (Array.isArray(v) && (!v.length || v.every(isScalar))) return `<section class="ad-card">${scalarList(key, path, v, '')}</section>`;
+    if (Array.isArray(v) && !(path.length && typeof path[path.length - 1] === 'number' && tupleLabels(key, path))) return `<section class="ad-card flush">${table(key, path, v)}</section>`;
+    if (isMap(key, path)) return `<section class="ad-card flush">${mapView(key, path, v)}</section>`;
+    return form(key, path, v);
+  }
+
+  function crumbs(key, path) {
+    const sec = secOfKey(key), items = [[sec ? sec.g : '', null], [sec && sec.keys ? sec.name : KEY_NAME[key] || key, sec && sec.keys ? '#/s/' + sec.id : enc(key, [])]];
+    if (sec && sec.keys) items.push([KEY_NAME[key] || key, enc(key, [])]);
+    path.forEach((s, i) => items.push([crumbLabel(key, path, i), enc(key, path.slice(0, i + 1))]));
+    return `<nav class="ad-crumb" aria-label="Đường dẫn">${items.map((x, i) => i === items.length - 1 || !x[1] ? `<span${i === items.length - 1 ? ' aria-current="page"' : ''}>${esc(x[0])}</span>` : `<a href="${x[1]}">${esc(x[0])}</a>`).join(IC.chev)}</nav>`;
+  }
+  function editPage(key, path) {
+    const sec = secOfKey(key), v = get(key, path), last = path[path.length - 1], par = path.length ? get(key, path.slice(0, -1)) : null;
+    const isItem = typeof last === 'number' && Array.isArray(par);
+    const title = path.length ? crumbLabel(key, path, path.length - 1) : KEY_NAME[key] || key;
+    const st = draftKeys().includes(key) ? '<span class="ad-tag amb">Bản nháp</span>' : key in PUB ? '<span class="ad-tag grn">Đã xuất bản</span>' : '<span class="ad-tag">Nội dung gốc</span>';
+    const sib = isItem ? `<div class="ad-sib">${last > 0 ? `<a class="ad-btn ghost sm" href="${enc(key, path.slice(0, -1).concat(last - 1))}">‹ Trước</a>` : ''}<span class="ad-mute">${last + 1}/${par.length}</span>${last < par.length - 1 ? `<a class="ad-btn ghost sm" href="${enc(key, path.slice(0, -1).concat(last + 1))}">Sau ›</a>` : ''}</div>` : '';
+    const acts = isItem ? `<div class="ad-acts2" data-key="${key}" data-path='${esc(JSON.stringify(path.slice(0, -1)))}'><button class="ad-btn ghost sm" data-a="dup" data-i="${last}" data-go="1">${IC.copy} Nhân bản</button><button class="ad-btn ghost sm danger" data-a="del" data-i="${last}" data-go="1">${IC.trash} Xóa</button></div>`
+      : !path.length && !isScalar(v) && (key in DRAFT || key in PUB || !same(W[key], DEF[key])) ? `<div class="ad-acts2"><button class="ad-btn ghost sm" data-a="reset" data-k="${key}">${IC.undo} Về nội dung gốc</button></div>` : '';
+    return `${crumbs(key, path)}<div class="ad-ph"><div><h1>${esc(title)} ${!path.length ? st : ''}</h1>${!path.length && sec && !sec.keys && sec.desc ? `<p class="ad-mute">${esc(sec.desc)}</p>` : ''}${!path.length && KEY_HELP[key] ? `<p class="ad-mute">${esc(KEY_HELP[key])}</p>` : ''}</div>${sib}${acts}</div>${node(key, path)}`;
+  }
+  function multiPage(sec) {
+    return `<nav class="ad-crumb"><span>${esc(sec.g)}</span>${IC.chev}<span aria-current="page">${esc(sec.name)}</span></nav><div class="ad-ph"><div><h1>${esc(sec.name)}</h1><p class="ad-mute">${esc(sec.desc || '')}</p></div></div>
+      ${sec.keys.map((k) => { const v = W[k], sc = isScalar(v), flat = !sc && !Array.isArray(v) && !isMap(k, []) && Object.values(v).every(isScalar); return `<section class="ad-card${sc || flat ? '' : ' flush'}"><div class="ad-ch"><h2>${esc(KEY_NAME[k] || k)}</h2>${draftKeys().includes(k) ? '<span class="ad-tag amb">Bản nháp</span>' : ''}${sc || flat ? '' : `<a class="ad-btn ghost sm" href="${enc(k, [])}">Mở riêng ${IC.chev}</a>`}</div>${KEY_HELP[k] ? `<p class="ad-help">${esc(KEY_HELP[k])}</p>` : ''}${sc ? `<div class="ad-grid one">${field(k, [], k, v, '')}</div>` : Array.isArray(v) && v.every(isScalar) ? scalarList(k, [], v, '') : Array.isArray(v) ? table(k, [], v) : isMap(k, []) ? mapView(k, [], v) : `<div class="ad-grid">${Object.keys(v).map((kk) => isScalar(v[kk]) ? field(k, [kk], kk, v[kk], fieldLabel(k, [], kk)) : '').join('')}</div>`}</section>`; }).join('')}`;
+  }
+
+  /* ---------------- Bảng điều khiển ---------------- */
+  const count = (f) => { try { return f(); } catch (e) { return 0; } };
+  function dash() {
+    const S = [
+      ['Khóa học', W.COURSES.length, 'COURSES'], ['Buổi có nội dung', W.VSTEP_SESSIONS.length + ' / ' + (W.SYLLABUS['vstep-b1'] || []).length, 'VSTEP_SESSIONS'],
+      ['Hoạt động trong buổi', count(() => W.VSTEP_SESSIONS.reduce((t, s) => t + s.parts.reduce((u, p) => u + p.pages.length, 0), 0)), 'VSTEP_SESSIONS'],
+      ['Đề luyện tập', W.PRACTICE.length, 'PRACTICE'], ['Câu hỏi luyện tập', count(() => W.PRACTICE.reduce((t, x) => t + (x.qs ? x.qs.length : 0), 0)), 'PRACTICE'],
+      ['Đề thi thử', W.MOCKS.length, 'MOCKS'], ['Từ trong Bộ sưu tập', count(() => W.VTOPICS.reduce((t, x) => t + x.words.length, 0)), 'VTOPICS'],
+      ['Phản ánh mới', A.reports().filter((r) => r.status === 'new').length, '#/s/reports'], ['Module', Object.keys(W.MODULES).length, 'MODULES'], ['Câu thoại của các bé', count(() => Object.values(W.BUDDIES).reduce((t, b) => t + Object.values(b.lines).flat().length, 0) + Object.values(W.BUBBLES).reduce((t, b) => t + Object.values(b).flat().length, 0)), 'BUDDIES']
+    ];
+    const dr = draftKeys(), log = readJSON(LK, []).slice(-5).reverse();
+    return `<div class="ad-ph"><div><h1>Bảng điều khiển</h1><p class="ad-mute">Quản lý toàn bộ nội dung học viên nhìn thấy trong app. Sửa xong bấm Lưu, mở app để xem trước, rồi xuất bản.</p></div></div>
+      <div class="ad-stats">${S.map((s) => `<a class="ad-stat" href="${s[2][0] === '#' ? s[2] : enc(s[2], [])}"><small>${s[0]}</small><b>${s[1]}</b></a>`).join('')}</div>
+      <div class="ad-cols"><section class="ad-card"><div class="ad-ch"><h2>Thay đổi chưa xuất bản</h2>${dr.length ? `<a class="ad-btn pri sm" href="#/s/publish">Xuất bản</a>` : ''}</div>
+        ${dr.length ? `<ul class="ad-ul">${dr.map((k) => `<li><a href="${enc(k, [])}">${esc(KEY_NAME[k] || k)}</a><span class="ad-mute">${esc((secOfKey(k) || {}).g || '')}</span></li>`).join('')}</ul><p class="ad-help">Bản nháp đang lưu trên trình duyệt này. ${localStorage.getItem(PK) !== '0' ? 'App trên máy này đang hiển thị bản nháp.' : 'Bật “Xem trước bản nháp” để thấy trong app.'}</p>` : '<p class="ad-mute">Không có thay đổi nào. Nội dung đang khớp với bản xuất bản.</p>'}</section>
+        <section class="ad-card"><div class="ad-ch"><h2>Hoạt động gần đây</h2><a class="ad-btn ghost sm" href="#/s/history">Xem tất cả</a></div>${log.length ? `<ul class="ad-ul">${log.map((x) => `<li><span>${esc(x.what)}</span><span class="ad-mute">${esc(new Date(x.at).toLocaleString('vi-VN'))}</span></li>`).join('')}</ul>` : '<p class="ad-mute">Chưa có thay đổi nào.</p>'}</section></div>
+      <section class="ad-card"><h2>Đi nhanh tới</h2><div class="ad-quick">${SECTIONS.slice(1, -1).map((g) => `<div><h3>${IC[g.ic]} ${g.g}</h3>${g.items.map((s) => `<a href="#/${s.keys ? 's/' + s.id : 'e/' + s.id}">${s.name}</a>`).join('')}</div>`).join('')}</div></section>`;
+  }
+
+  /* ---------------- Xuất bản & sao lưu ---------------- */
+  const merged = () => { const o = {}; KEYS.forEach((k) => { const v = saved(k); if (!same(v, DEF[k])) o[k] = v; }); return o; };
+  function publish() {
+    const dr = draftKeys(), m = merged();
+    return `<div class="ad-ph"><div><h1>Xuất bản & sao lưu</h1><p class="ad-mute">Trang quản trị chạy ngay trên trình duyệt, chưa có máy chủ riêng. Bản nháp lưu trên máy này. Muốn mọi học viên thấy nội dung mới thì tải file xuất bản và đưa lên thư mục gốc của website.</p></div></div>
+      <section class="ad-card"><h2>1. Xem trước</h2><p>Bật “Xem trước bản nháp” ở thanh trên rồi bấm “Mở app”. App trên máy này sẽ dùng bản nháp, học viên khác chưa bị ảnh hưởng.</p></section>
+      <section class="ad-card"><h2>2. Xuất bản cho mọi học viên</h2><p>Có <b>${Object.keys(m).length}</b> mục khác nội dung gốc${dr.length ? `, trong đó <b>${dr.length}</b> mục là bản nháp chưa xuất bản` : ''}.</p>
+        <ol class="ad-ol"><li>Tải file <code>content-data.js</code> bên dưới.</li><li>Thay file cùng tên ở thư mục gốc của website (cạnh index.html).</li><li>Học viên đang mở app sẽ thấy dải “Đã có bản mới” và tải lại để dùng nội dung mới.</li></ol>
+        <div class="ad-row"><button class="ad-btn pri" data-a="dlpub">Tải file content-data.js</button><button class="ad-btn ghost" data-a="markpub">Đánh dấu đã xuất bản</button></div>
+        <p class="ad-help">“Đánh dấu đã xuất bản” dùng sau khi đã đưa file lên website, để bảng điều khiển không còn báo bản nháp.</p></section>
+      <section class="ad-card"><h2>3. Sao lưu và khôi phục</h2><div class="ad-row"><button class="ad-btn ghost" data-a="backup">Tải bản sao lưu (.json)</button><label class="ad-btn ghost">Nhập từ file sao lưu<input type="file" accept=".json,application/json" data-a="import" hidden></label><button class="ad-btn ghost danger" data-a="dropdraft">Bỏ toàn bộ bản nháp</button></div>
+        <p class="ad-help">Bản sao lưu chứa mọi nội dung khác nội dung gốc. Nhập file sẽ đưa nội dung vào bản nháp để bạn xem lại trước khi xuất bản.</p></section>`;
+  }
+  function history() {
+    const log = readJSON(LK, []).slice().reverse();
+    return `<div class="ad-ph"><div><h1>Lịch sử thay đổi</h1><p class="ad-mute">50 lần lưu gần nhất trên trình duyệt này.</p></div></div><section class="ad-card flush"><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr><th>Thời gian</th><th>Thay đổi</th></tr></thead><tbody>${log.map((x) => `<tr><td class="ad-nowrap">${esc(new Date(x.at).toLocaleString('vi-VN'))}</td><td>${esc(x.what)}</td></tr>`).join('') || '<tr><td colspan="2" class="ad-empty">Chưa có thay đổi nào.</td></tr>'}</tbody></table></div></section>`;
+  }
+
+  /* ---------------- Phản ánh của học viên ---------------- */
+  const RST = [['new', 'Mới', 'red'], ['doing', 'Đang xử lý', 'amb'], ['fixed', 'Đã sửa', 'grn'], ['skip', 'Bỏ qua', '']];
+  let rpFilter = 'new';
+  function reports() {
+    const all = A.reports().slice().reverse(), cnt = (k) => all.filter((r) => r.status === k).length;
+    const list = rpFilter === 'all' ? all : all.filter((r) => r.status === rpFilter);
+    const canOpen = (r) => r.key && KEYS.includes(r.key) && Array.isArray(r.path) && get(r.key, r.path) !== undefined;
+    return `<div class="ad-ph"><div><h1>Phản ánh của học viên</h1><p class="ad-mute">Học viên bấm “Phản ánh” ở từng câu, hoạt động hoặc bài thi. Mỗi phản ánh kèm vị trí để mở đúng nội dung cần sửa. Bản demo chưa có máy chủ nên chỉ thấy phản ánh gửi từ trình duyệt này.</p></div></div>
+      <div class="ad-chips" role="group" aria-label="Lọc theo trạng thái">${[['all', 'Tất cả', all.length]].concat(RST.map((x) => [x[0], x[1], cnt(x[0])])).map((x) => `<button class="ad-chip" data-a="rpf" data-f="${x[0]}" aria-pressed="${rpFilter === x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('')}</div>
+      <section class="ad-card flush"><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl ad-rp"><thead><tr><th>Thời gian</th><th>Vị trí</th><th>Loại phản hồi</th><th>Mô tả của học viên</th><th>Trạng thái</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
+      ${list.map((r) => `<tr><td class="ad-nowrap">${esc(new Date(r.at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }))}</td>
+        <td><b>${esc(r.where)}</b>${r.q ? `<br><small class="ad-mute">Câu ${esc(r.q)}</small>` : ''}</td><td>${esc(r.reason)}</td><td>${r.text ? esc(r.text) : '<span class="ad-mute">(không có)</span>'}</td>
+        <td><select class="ad-in ad-st" data-rp="${esc(r.id)}" aria-label="Trạng thái">${RST.map((x) => `<option value="${x[0]}" ${r.status === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></td>
+        <td class="act"><div class="ad-ra">${canOpen(r) ? `<a class="ad-btn ghost sm" href="${enc(r.key, r.path)}">${IC.edit} Sửa nội dung</a>` : ''}<a class="ad-ib" href="${appHref(r.link || '')}"${appTarget} aria-label="Xem trong app">${IC.ext}</a><button class="ad-ib danger" data-a="rpdel" data-id="${esc(r.id)}" aria-label="Xóa phản ánh">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="6" class="ad-empty">${rpFilter === 'new' ? 'Không có phản ánh mới.' : 'Không có phản ánh nào.'}</td></tr>`}</tbody></table></div></section>`;
+  }
+
+  /* ---------------- Tìm kiếm toàn bộ ---------------- */
+  const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+  function search() {
+    const nq = norm(q.trim()), out = [];
+    const walk = (key, path, v) => {
+      if (out.length >= 80) return;
+      if (isScalar(v)) { if (v != null && norm(v).includes(nq)) out.push([key, path, String(v)]); return; }
+      if (Array.isArray(v)) v.forEach((x, i) => walk(key, path.concat(i), x)); else Object.keys(v).forEach((k) => { if (norm(k).includes(nq) && isScalar(v[k]) === false) out.push([key, path.concat(k), k]); walk(key, path.concat(k), v[k]); });
+    };
+    KEYS.forEach((k) => walk(k, [], W[k]));
+    const target = (key, path) => { let p = path.slice(0, -1); while (p.length) { const par = get(key, p.slice(0, -1)), v = get(key, p); if (!isScalar(v) && !(Array.isArray(v) && v.every(isScalar)) && !(Array.isArray(v) && Array.isArray(par) && v.every(isScalar) && v.length <= 4)) break; p = p.slice(0, -1); } return p; };
+    const hl = (s) => { const n = norm(s), i = n.indexOf(nq); if (i < 0) return esc(s.slice(0, 140)); const a = Math.max(0, i - 50); return (a ? '…' : '') + esc(s.slice(a, i)) + '<mark>' + esc(s.slice(i, i + nq.length)) + '</mark>' + esc(s.slice(i + nq.length, i + nq.length + 80)) + (s.length > i + nq.length + 80 ? '…' : ''); };
+    return `<div class="ad-ph"><div><h1>Kết quả tìm “${esc(q)}”</h1><p class="ad-mute">${out.length >= 80 ? 'Hơn 80' : out.length} kết quả trong toàn bộ nội dung.</p></div></div><section class="ad-card flush"><ul class="ad-res">${out.map(([k, p, s]) => { const t = target(k, p); return `<li><a href="${enc(k, t)}" data-hl="${esc(q)}"><small>${esc(KEY_NAME[k] || k)}${t.map((x, i) => ' › ' + esc(crumbLabel(k, t, i))).join('')}</small><span>${hl(s)}</span></a></li>`; }).join('') || '<li class="ad-empty">Không tìm thấy.</li>'}</ul></section>`;
+  }
+
+  /* ---------------- Vẽ và điều hướng ---------------- */
+  let hlText = '';
+  function render() {
+    const h = (location.hash || '#/s/dash').slice(2);
+    let main;
+    if (q.trim().length >= 2 && document.activeElement && document.activeElement.id === 'ad-q') main = search();
+    else if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; route = h; main = KEYS.includes(key) ? editPage(key, dec(parts.slice(1))) : '<p>Không có mục này.</p>'; }
+    else { const id = h.startsWith('s/') ? h.slice(2) : 'dash'; route = id; const s = SEC[id]; main = id === 'publish' ? publish() : id === 'history' ? history() : id === 'reports' ? reports() : s && s.keys ? multiPage(s) : dash(); }
+    const y = scrollY, focusId = document.activeElement && document.activeElement.id;
+    root.innerHTML = shell(main);
+    document.title = 'Quản trị · The Tutors';
+    if (focusId === 'ad-q') { const i = document.getElementById('ad-q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+    return y;
+  }
+  const rerender = () => { const y = scrollY; render(); scrollTo(0, y); };
+  window.addEventListener('hashchange', () => { document.body.classList.remove('ad-open'); if (document.activeElement && document.activeElement.id === 'ad-q') document.activeElement.blur(); render(); scrollTo(0, 0); if (hlText) { const t = norm(hlText); const el = [...document.querySelectorAll('.ad-content input, .ad-content textarea')].find((x) => norm(x.value).includes(t)); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('ad-flash'); el.focus({ preventScroll: true }); } hlText = ''; } });
+
+  const parseP = (s) => { const i = s.indexOf(':'); return [s.slice(0, i), JSON.parse(s.slice(i + 1))]; };
+  const ctx = (el) => { const w = el.closest('[data-key]'); return w ? [w.dataset.key, JSON.parse(w.dataset.path)] : null; };
+  const markDirty = () => { const bar = document.querySelector('.ad-save'), n = dirtyKeys().length; if (!!bar !== !!n) { const y = scrollY; const a = document.activeElement, id = a && a.dataset && a.dataset.p, pos = a && a.selectionStart; render(); scrollTo(0, y); if (id) { const el = [...document.querySelectorAll('[data-p]')].find((x) => x.dataset.p === id); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) { /* ô số */ } } } } else if (bar) bar.querySelector('b').textContent = n; };
+
+  root.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t.id === 'ad-q') { q = t.value; render(); return; }
+    if (t.dataset.filt != null) { filt[t.dataset.filt] = t.value; const pos = t.selectionStart, id = t.dataset.filt; rerender(); const el = [...document.querySelectorAll('[data-filt]')].find((x) => x.dataset.filt === id); if (el) { el.focus(); el.setSelectionRange(pos, pos); } return; }
+    if (!t.dataset.p) return;
+    const [key, path] = parseP(t.dataset.p), old = get(key, path);
+    let v = t.type === 'checkbox' ? t.checked : t.value;
+    if (typeof old === 'number') { if (t.value === '' || isNaN(+t.value)) return; v = +t.value; const m = t.parentElement.querySelector('[data-money]'), pc = t.parentElement.querySelector('[data-pct]'); if (m) m.textContent = A.money(v); if (pc) pc.textContent = Math.round(v * 100) + '%'; }
+    set(key, path, v);
+    if (t.dataset.c != null) { const tx = t.parentElement.querySelector('.ad-in'); if (tx) tx.value = v; } else if (t.parentElement.classList.contains('ad-color')) { const c = t.parentElement.querySelector('[data-c]'); if (c && /^#[0-9a-f]{6}$/i.test(v)) c.value = v; }
+    if (t.tagName === 'TEXTAREA') { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+    markDirty();
+  });
+  root.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.dataset.rp) { const L = A.reports(), r = L.find((x) => x.id === t.dataset.rp); if (r) { r.status = t.value; A.saveReports(L); log('Phản ánh “' + r.where + '” → ' + RST.find((x) => x[0] === t.value)[1]); rerender(); } return; }
+    if (t.dataset.cover != null && t.files && t.files[0]) {
+      const box = t.closest('.ad-cover'), inp = box.querySelector('[data-p]'), [key, path] = parseP(inp.dataset.p), img = new Image(), url = URL.createObjectURL(t.files[0]);
+      img.onload = () => { const W2 = 900, H2 = 300, cv = document.createElement('canvas'); cv.width = W2; cv.height = H2; const r = Math.max(W2 / img.width, H2 / img.height), w = img.width * r, h = img.height * r; cv.getContext('2d').drawImage(img, (W2 - w) / 2, (H2 - h) / 2, w, h); URL.revokeObjectURL(url); set(key, path, cv.toDataURL('image/jpeg', 0.78)); markDirty(); rerender(); A.toast('Đã đặt ảnh bìa, bấm Lưu để giữ'); };
+      img.onerror = () => A.toast('Không đọc được ảnh này'); img.src = url; return;
+    }
+    if (t.dataset.ans) { const [key, path] = parseP(t.dataset.ans); set(key, path, +t.value); markDirty(); return; }
+    if (t.dataset.a === 'preview') { localStorage.setItem(PK, t.checked ? '1' : '0'); A.toast(t.checked ? 'App trên máy này sẽ dùng bản nháp' : 'App trên máy này dùng bản đã xuất bản'); return; }
+    if (t.dataset.a === 'import' && t.files[0]) {
+      const r = new FileReader();
+      r.onload = () => { try { const o = JSON.parse(r.result), ks = Object.keys(o.content || o).filter((k) => KEYS.includes(k)); if (!ks.length) throw new Error('empty'); ks.forEach((k) => { W[k] = clone((o.content || o)[k]); }); A.toast('Đã nạp ' + ks.length + ' mục. Kiểm tra rồi bấm Lưu thay đổi.'); rerender(); } catch (x) { A.toast('File không đúng định dạng sao lưu.'); } };
+      r.readAsText(t.files[0]);
+    }
+  });
+  const dl = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+  const log = (what) => { const L = readJSON(LK, []); L.push({ at: Date.now(), what }); localStorage.setItem(LK, JSON.stringify(L.slice(-50))); };
+  function save() {
+    const dk = dirtyKeys(); if (!dk.length) return;
+    const ids = []; dk.forEach((k) => { const v = W[k]; if (Array.isArray(v) && v.length && v[0] && v[0].id !== undefined) { const seen = new Set(); v.forEach((o) => { if (seen.has(o.id)) ids.push(KEY_NAME[k] + ': ' + o.id); seen.add(o.id); }); } });
+    if (ids.length) { A.dialog({ title: 'Có mã bị trùng', html: `<p class="muted">Mỗi mục cần một mã riêng. Hãy sửa: ${esc(ids.join(', '))}</p>`, ok: 'Để tôi sửa', cls: 'dlg-sm' }); return; }
+    dk.forEach((k) => { if (same(W[k], base(k))) delete DRAFT[k]; else DRAFT[k] = clone(W[k]); });
+    localStorage.setItem(DK, JSON.stringify(DRAFT));
+    log('Lưu ' + dk.map((k) => KEY_NAME[k] || k).join(', '));
+    A.toast('Đã lưu. Mở app trên máy này để xem trước.');
+    rerender();
+  }
+  /* Mục đang mở không còn (vừa hoàn tác hoặc xóa) thì lùi về mục cha gần nhất */
+  const goExisting = () => { const h = (location.hash || '').slice(2); if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; let path = dec(parts.slice(1)); while (path.length && get(key, path) === undefined) path = path.slice(0, -1); const to = enc(key, path); if (to !== location.hash) { location.hash = to; return; } } rerender(); };
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-a]'); if (!b || b.tagName === 'INPUT') return;
+    const a = b.dataset.a;
+    if (a === 'menu') { document.body.classList.toggle('ad-open'); return; }
+    if (a === 'save') return save();
+    if (a === 'rpf') { rpFilter = b.dataset.f; return rerender(); }
+    if (a === 'cvclear') { const inp = b.closest('.ad-cover').querySelector('[data-p]'), [key, path] = parseP(inp.dataset.p); set(key, path, ''); markDirty(); rerender(); return; }
+    if (a === 'rpdel') { A.dialog({ title: 'Xóa phản ánh này?', html: '<p class="muted">Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.saveReports(A.reports().filter((x) => x.id !== b.dataset.id)); rerender(); } }); return; }
+    if (a === 'revert') { dirtyKeys().forEach((k) => { W[k] = clone(saved(k)); }); A.toast('Đã hoàn tác các thay đổi chưa lưu'); return goExisting(); }
+    if (a === 'reset') { A.dialog({ title: 'Đưa về nội dung gốc?', html: `<p class="muted">${esc(KEY_NAME[b.dataset.k])} sẽ quay về nội dung gốc trong code. Bạn vẫn cần bấm Lưu thay đổi.</p>`, ok: 'Đưa về gốc', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { W[b.dataset.k] = clone(DEF[b.dataset.k]); rerender(); } }); return; }
+    if (a === 'dlpub') { const m = merged(); dl('content-data.js', '/* Nội dung đã xuất bản từ trang quản trị The Tutors · ' + new Date().toLocaleString('vi-VN') + ' */\nwindow.ITTS_CONTENT = ' + JSON.stringify(m) + ';\n', 'text/javascript'); log('Tải file xuất bản (' + Object.keys(m).length + ' mục)'); return; }
+    if (a === 'markpub') { A.dialog({ title: 'Đánh dấu đã xuất bản?', html: '<p class="muted">Chỉ dùng sau khi đã thay file content-data.js trên website. Bản nháp sẽ được coi là bản đã xuất bản trên trình duyệt này.</p>', ok: 'Đã đưa lên website', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; Object.assign(PUB, merged()); localStorage.setItem('itts-admin-pub', JSON.stringify(PUB)); DRAFT = {}; localStorage.setItem(DK, '{}'); log('Đánh dấu đã xuất bản'); rerender(); }); return; }
+    if (a === 'backup') { dl('the-tutors-noi-dung-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ app: 'the-tutors', at: new Date().toISOString(), content: merged() }, null, 1), 'application/json'); return; }
+    if (a === 'dropdraft') { A.dialog({ title: 'Bỏ toàn bộ bản nháp?', html: '<p class="muted">Mọi thay đổi chưa xuất bản sẽ mất. Không hoàn tác được.</p>', ok: 'Bỏ bản nháp', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; DRAFT = {}; localStorage.setItem(DK, '{}'); KEYS.forEach((k) => { W[k] = clone(saved(k)); }); log('Bỏ toàn bộ bản nháp'); rerender(); }); return; }
+    const c = ctx(b); if (!c) return;
+    const [key, path] = c, arr = get(key, path);
+    const i = +b.dataset.i;
+    if (a === 'add') {
+      if (Array.isArray(arr)) {
+        let item;
+        if (b.dataset.t) item = b.dataset.t === 'number' ? 0 : '';
+        else { const from = b.dataset.from != null ? arr.find((r) => r && (r.kind === b.dataset.from || r.skill === b.dataset.from)) : arr[0]; item = from !== undefined ? blank(from) : ''; if (item && item.id !== undefined) item.id = uniqId(arr, (from && from.id) || 'moi'); if (item && item.no !== undefined && typeof item.no === 'number') item.no = arr.length + 1; }
+        arr.push(item); rerender();
+        if (!isScalar(item) && !(Array.isArray(item) && item.every(isScalar) && item.length <= 4)) location.hash = enc(key, path.concat(arr.length - 1));
+        else { const li = document.querySelectorAll(`[data-key="${key}"] .ad-li .ad-in, [data-key="${key}"] tbody tr:last-child .ad-in`); const last = li[li.length - 1]; if (last) last.focus(); }
+      }
+      return;
+    }
+    if (a === 'up' || a === 'down') { const j = a === 'up' ? i - 1 : i + 1; [arr[i], arr[j]] = [arr[j], arr[i]]; return rerender(); }
+    if (a === 'dup') { const cp = clone(arr[i]); if (cp && cp.id !== undefined) cp.id = uniqId(arr, cp.id); arr.splice(i + 1, 0, cp); if (b.dataset.go) location.hash = enc(key, path.concat(i + 1)); else rerender(); return; }
+    if (a === 'del') {
+      const name = titleOf(arr[i], i);
+      A.dialog({ title: 'Xóa mục này?', html: `<p class="muted">“${esc(name)}” sẽ bị xóa khỏi bản làm việc. Bạn vẫn có thể bấm Hoàn tác trước khi lưu.</p>`, ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; arr.splice(i, 1); if (b.dataset.go) location.hash = enc(key, path); else rerender(); });
+      return;
+    }
+    if (a === 'delkey') { const k = b.dataset.k; A.dialog({ title: 'Xóa mục này?', html: `<p class="muted">“${esc(keyLabel(key, path, k))}” sẽ bị xóa khỏi bản làm việc.</p>`, ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { delete arr[k]; rerender(); } }); return; }
+    if (a === 'addkey') {
+      const inp = b.parentElement.querySelector('[data-newkey]'), k = (inp.value || '').trim();
+      if (!k) { inp.focus(); return; } if (k in arr) { A.toast('Khóa này đã có'); return; }
+      const vals = Object.values(arr); arr[k] = vals.length ? blank(vals[0]) : ''; rerender();
+    }
+  });
+  root.addEventListener('click', (e) => { const a = e.target.closest('a[data-hl]'); if (a) { hlText = a.dataset.hl; q = ''; } }, true);
+  window.addEventListener('beforeunload', (e) => { if (dirtyKeys().length) { e.preventDefault(); e.returnValue = ''; } });
+  document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(); } if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName)) { e.preventDefault(); const i = document.getElementById('ad-q'); if (i) i.focus(); } });
+  render();
+})(window.App);
