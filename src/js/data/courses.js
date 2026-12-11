@@ -32,7 +32,7 @@
   ];
   A.findCourse = (id) => A.COURSES.find((c) => c.id === id) || (id === 'vstep' ? A.COURSES[0] : null);
   /* Ảnh bìa khóa: c.cover là link ảnh (tỉ lệ khoảng 3:1). Để trống thì vẽ bìa mặc định: tranh trang trí không có chữ
-     (tên kỳ thi và trình độ đã có ở thân thẻ). Màu theo kỳ thi; bậc thang lên đỉnh, cờ cắm ở bậc ứng với trình độ của khóa. */
+     (tên kỳ thi và trình độ đã có ở thân thẻ). Màu theo kỳ thi; bậc thang lên đỉnh, cờ (giữa cờ là logo trung tâm) cắm ở bậc ứng với trình độ của khóa. */
   const STEP = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, '5.5': 3, '6': 4, '6.5': 4 };
   const SKILL_ICONS = [
     'M5 13v-1a7 7 0 0 1 14 0v1M5 13h2.5v5H5zM16.5 13H19v5h-2.5z', /* nghe */
@@ -56,7 +56,7 @@
       <rect width="600" height="200" fill="url(#${pid})" class="cv-dots"/><circle class="cv-o1" cx="540" cy="-10" r="120"/>
       <path class="cv-trail" d="M60 190 C 150 170, 220 175, 300 150 S 330 130, ${fx - 30} ${fy - 4}"/>
       ${icons}${steps}
-      <g class="cv-flag" transform="translate(${fx} ${fy})"><path d="M0 0v-50" class="cv-pole"/><path d="M0 -50l30 10-30 10z" class="cv-fl"/></g></svg></div>`;
+      <g class="cv-flag" transform="translate(${fx} ${fy})"><path d="M0 0v-54" class="cv-pole"/><path d="M1 -54h56l-10 20 10 20H1z" class="cv-fl"/><image href="assets/favicon.png" x="6" y="-51" width="34" height="34"/></g></svg></div>`;
   };
   A.courseName = (c) => c.title || c.exam + ' ' + c.target;
   A.MAIN_COURSE = 'vstep-b1';

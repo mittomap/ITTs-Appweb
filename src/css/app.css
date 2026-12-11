@@ -1655,7 +1655,7 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .c-cover .cv-st.on{opacity:.9}
 .c-cover .cv-st.top{fill:var(--cl);opacity:.9}
 .c-cover .cv-pole{stroke:color-mix(in srgb,var(--cl) 80%,#000);stroke-width:3;stroke-linecap:round}
-.c-cover .cv-fl{fill:var(--cx)}
+.c-cover .cv-fl{fill:#fff;stroke:var(--cx);stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
 @media (max-width:600px){.c-cover{height:100px}}
 [data-theme=dark] .c-cover .cv-o1{opacity:.06}[data-theme=dark] .c-cover .cv-ic{fill:var(--card);opacity:.9}[data-theme=dark] .c-cover .cv-st{fill:#fff;opacity:.08}[data-theme=dark] .c-cover .cv-st.on{opacity:.22}[data-theme=dark] .c-cover .cv-st.top{fill:var(--cl);opacity:.9}[data-theme=dark] .c-cover .cv-ip{stroke:color-mix(in srgb,var(--cx) 55%,#fff)}
 
@@ -1827,3 +1827,10 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
   .pl-t .btn{height:36px;padding:0 12px}
   .pl-t .pl-tick{font-size:12.5px}
 }
+/* Gợi ý gói Mentor sau khi ghi câu hỏi cho giáo viên */
+.dlg-mup{width:min(520px,100%)}
+.dlg-mup h2{font-size:21px;line-height:1.35}
+.mup-head{display:flex;align-items:center;gap:12px}
+.mup-ok{padding:10px 14px;border-radius:12px;background:var(--grnT);color:var(--grnI);font-size:15px;font-weight:600}
+.mup-ok b{color:inherit}
+@media (max-width:520px){.dlg-mup .mup-head .mascot{display:none}.dlg-mup h2{font-size:19px}}
