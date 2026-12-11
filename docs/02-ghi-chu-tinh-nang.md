@@ -12,6 +12,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 4. [Luyện nhanh 5 phút và luyện theo dạng câu](#4-luyện-nhanh-5-phút-và-luyện-theo-dạng-câu)
 5. [Thi thử](#5-thi-thử)
 5b. [Bài Đọc và Nghe: đoạn liên quan, thanh số câu, đánh dấu](#5b-bài-đọc-và-nghe-đoạn-liên-quan-thanh-số-câu-đánh-dấu)
+5c. [Question template theo tài liệu đặc tả](#5c-question-template-theo-tài-liệu-đặc-tả)
 6. [Sổ câu sai](#6-sổ-câu-sai)
 7. [Đồng hồ chống gian lận và màn chờ Bắt đầu / Hủy](#7-đồng-hồ-chống-gian-lận-và-màn-chờ-bắt-đầu--hủy)
 8. [Nhận xét thời gian làm bài](#8-nhận-xét-thời-gian-làm-bài)
@@ -84,6 +85,17 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **File chính:** `src/js/rl.js` (dùng chung: `A.rl.paras/guess`, `passage`, `nav`, `tabs`, `flagBtn`, `say`, `explain`), gắn vào `views/practice.js`, `views/mock.js`, `views/mock-a2.js`, `views/lesson.js`; CSS cuối `src/css/app.css` (mục "Đọc – Nghe sinh động").
 - **Lưu trên máy:** đánh dấu nằm trong bài làm dở (`fl` trong `itts-exam-*` và `itts-mock-*`). Trạng thái câu đang chọn / tab chỉ trong phiên.
 - **Giới hạn:** câu Nghe chưa gắn mốc thời gian audio (khi có file audio thật nên tô theo đúng đoạn đang phát). Bài điền từ (cloze), nối thông báo, điền form của đề A2 không có đoạn liên quan.
+
+### 5c. Question template theo tài liệu đặc tả
+
+12 Question template theo "Tài liệu Đặc tả Dạng bài tập cho IT" (12/2026), dùng chung một mã nguồn `src/js/qt.js`:
+
+- **Giai đoạn 1:** Trắc nghiệm (MULTIPLE_CHOICE), Chọn nhiều đáp án (MULTI_SELECT), Đúng / Sai (TRUE_FALSE), Điền vào chỗ trống (FILL_BLANK, gõ hoặc bấm ô chữ khi có từ gây nhiễu), Nối cặp (MATCHING), Sắp xếp câu (REORDER, có ô gây nhiễu), Tự luận ngắn (OPEN_ENDED, đáp án chuẩn + đáp án phụ).
+- **Giai đoạn 2:** Bài đọc / nghe (PASSAGE: bài mẹ + câu con, bấm câu thì đoạn liên quan sáng lên, thanh số câu, tab Bài đọc / Câu hỏi trên điện thoại), Chọn từ thả xuống (DROPDOWN), Chạm chọn từ (HOT_TEXT), Phân loại (CATEGORIZE, bấm thẻ rồi bấm nhóm), Đọc to (AUDIO_RESPONSE, nghe mẫu, thu âm, app nhận giọng nói và chấm theo câu chuẩn).
+- Dùng được ở **buổi học** (mọi template) và **Luyện tập** (TRUE_FALSE, MULTI_SELECT, FILL_BLANK, DROPDOWN, OPEN_ENDED, HOT_TEXT xen giữa câu trắc nghiệm; chế độ không bấm giờ có nút Kiểm tra từng câu). Thi thử giữ dạng đề thật.
+- Mọi câu có giải thích (explanation) hiện sau khi trả lời; câu sai vào Sổ câu sai với câu trả lời của học viên. Bài đọc / nghe tính đúng khi đúng hết câu con, XP theo số câu con đúng.
+- Trình soạn: ô **Question template** (chia nhóm Giai đoạn 1, Giai đoạn 2, Trang học), menu "+ Thêm" theo nhóm, form riêng từng template, xem trước ngay, nút nghe thử giọng máy (TTS), **Nhập nhiều câu** từ Word / Excel / CSV / JSON với **file mẫu CSV**. Từ ngữ cho người soạn dùng "Question template" và "câu"; học viên thấy tên tiếng Việt.
+- Nội dung cũ tự chuyển khi nạp (Gõ đáp án → Điền vào chỗ trống hoặc Tự luận ngắn, trắc nghiệm Đúng/Sai → TRUE_FALSE). Định dạng chi tiết: docs/05, mục Question template.
 
 ### 6. Sổ câu sai
 - **Mô tả:** Ba sổ riêng: buổi học (theo khóa), Luyện tập, Thi thử. Lọc theo buổi/kỹ năng/trạng thái; nút Sửa câu sai, Làm lại câu này, Đã hiểu, Hỏi giáo viên. Làm lại đúng thì sang Đã xong.
@@ -221,7 +233,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Đường dẫn:** `#/soan/khoa-hoc/<khóa>/<buổi>/<phần>/<hoạt động>`, `#/soan/luyen-tap/<kỹ năng>/<đề>/<câu>`, `#/soan/thi-thu/<đề>/<kỹ năng>/<phần>/<nhóm>/<câu>` (vị trí đếm từ 0). Đề A2 (`secs`): `<đề>/<kỹ năng>/<phần>/<câu>`.
 - **Thao tác:** cây nội dung bấm lại mục đang mở (hoặc mũi tên) để thu gọn; thanh kéo giữa các cột (kiểu giống sidebar app, bấm đúp về mặc định, phím ← → khi đang chọn, nhớ trong `itts-studio-ui`); trên điện thoại cây nội dung là lớp phủ, mặc định đóng, tự đóng khi chọn mục.
 - **Liên kết hai chiều form ↔ xem trước:** focus một ô (câu hỏi, phương án, hướng dẫn, đoạn văn…) thì khung xem trước tìm chỗ hiện đúng chữ đó, tô viền xanh và cuộn tới; bấm chữ trong khung xem trước thì form cuộn tới, mở (nếu đang ẩn) và focus đúng ô đó. Người thử tự chuyển hoạt động / phần trong khung (nút tiếp, ô số) thì form đi theo. Cùng cơ chế cho ngăn "Sửa trang này" trên app. Khớp theo chữ (không cần gắn mã vào từng view): `window.ITTS_LINK` trong `src/js/pv.js`, tin nhắn `itts-pv-hl`, `itts-pv-click`, `itts-pv-at`; phía form: `matchField`, `jumpTo`, `sendHl` trong `studio.js`. Ô không hiện chữ trên trang (đáp án gõ, số phút) thì không tô.
-- **Dán nhanh:** nút cạnh dải hoạt động / dải câu: dán văn bản kiểu handout hoặc vùng bảng chép từ Excel (có dòng tiêu đề), xem danh sách tách được rồi thêm. Nhập file trực tiếp đã bỏ khỏi giao diện; tài liệu Word / Excel / PDF do Claude import bằng công cụ nội bộ `scripts/import-content.js` (bộ tách dùng chung `src/admin/import-parse.js`). Quy ước và quy trình: [05-quy-trinh-nhap-tai-lieu.md](05-quy-trinh-nhap-tai-lieu.md).
+- **Nhập nhiều câu:** nút cạnh dải câu (Question template) / dải câu luyện tập: chọn file (.docx, .xlsx, .csv, .tsv, .txt, .json theo đặc tả) hoặc dán văn bản / vùng bảng Excel (có dòng tiêu đề), xem danh sách tách được rồi thêm. Nút **Tải file mẫu (CSV)** cho sẵn ví dụ đủ 12 Question template. Bộ tách dùng chung `src/admin/import-parse.js`, công cụ dòng lệnh `scripts/import-content.js`. Popup **+ Thêm** luôn nằm gọn trong cột soạn, không đè cột xem trước. Quy ước và quy trình: [05-quy-trinh-nhap-tai-lieu.md](05-quy-trinh-nhap-tai-lieu.md).
 - **Tìm nhanh:** ô tìm trên cây nội dung (phím `/`) tìm trong mọi buổi, đề luyện, đề thi thử (không phân biệt dấu); bấm kết quả mở đúng hoạt động / câu và đặt con trỏ vào ô chứa chữ đó. Kết quả tìm ở trang quản trị cũng mở thẳng trình soạn.
 - **Từ phản ánh tới chỗ sửa:** phản ánh lưu vị trí trình soạn của trang học viên đang xem (`ed`); nút "Sửa nội dung" ở mục Phản ánh mở đúng hoạt động, hoặc đúng câu theo số câu học viên ghi (đề luyện, đề thi thử).
 - **Đoạn liên quan (câu Đọc):** ô chọn "Đoạn liên quan" dưới mỗi câu Đọc (đề luyện, bài đọc thi thử, phần trắc nghiệm có bài đọc của đề A2, trang trắc nghiệm có bài đọc trong buổi học). Mặc định "Tự nhận: đoạn N" (cho biết app đang tự nhận đoạn nào), chọn Cả bài hoặc một đoạn để ghi đè.

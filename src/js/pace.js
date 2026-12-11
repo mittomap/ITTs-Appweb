@@ -35,6 +35,7 @@
   const READ = 2.5, LISTEN = 2.3; /* từ mỗi giây: đọc kỹ khoảng 150 từ/phút, giọng đọc khoảng 140 từ/phút */
   const est = {
     lesson(q) {
+      if (A.qt && A.qt.owns(q.kind)) return A.qt.est(q);
       let e = 8 + W([q.instr, q.p, q.s, q.q].filter(Boolean)) / READ;
       const o = q.opts ? W(q.opts) / READ + 3 * q.opts.length : 0;
       switch (q.kind) {
@@ -171,7 +172,8 @@
     },
 
     /* Tên dạng hoạt động */
-    LESSON_KIND: { mc: 'Chọn đáp án', order: 'Ghép câu', match: 'Nối cặp', type: 'Gõ đáp án', cards: 'Flashcard', theory: 'Lý thuyết', dialogue: 'Lời thoại', speak: 'Speaking', write: 'Writing' },
+    LESSON_KIND: { mc: 'Trắc nghiệm', order: 'Sắp xếp câu', match: 'Nối cặp', type: 'Gõ đáp án', cards: 'Flashcard', theory: 'Lý thuyết', dialogue: 'Lời thoại', speak: 'Speaking', write: 'Writing',
+      ms: 'Chọn nhiều đáp án', tf: 'Đúng / Sai', fill: 'Điền vào chỗ trống', open: 'Tự luận ngắn', passage: 'Bài đọc / nghe', dd: 'Chọn từ thả xuống', hot: 'Chạm chọn từ', cat: 'Phân loại', ar: 'Đọc to' },
     label(kd) {
       const [src, k] = String(kd).split('.');
       if (src === 'l') return pace.LESSON_KIND[k] || k;
@@ -187,7 +189,8 @@
         return (K.acc != null && K.acc < 0.7 ? 'Còn sai khá nhiều, ' : '') + esc(tip) + ` <a href="${A.url.drill(k)}">Luyện riêng dạng này</a>`;
       }
       if (K.acc != null && K.acc < 0.7) return 'Còn sai khá nhiều. Xem lại phần Grammar, Vocabulary của buổi, đọc kỹ giải thích. Vẫn chưa hiểu thì ghi vào ô Hỏi giáo viên ở trang Tự đánh giá.';
-      return { match: 'Nối cặp chắc tay hơn khi đọc lướt cả 2 cột trước, nối cặp chắc chắn trước, cặp phân vân để sau.', order: 'Tìm chủ ngữ và động từ trước, rồi ghép phần còn lại quanh chúng.', type: 'Đọc cả câu để đoán từ loại cần điền trước khi gõ.',
+      return { match: 'Nối cặp chắc tay hơn khi đọc lướt cả 2 cột trước, nối cặp chắc chắn trước, cặp phân vân để sau.', order: 'Tìm chủ ngữ và động từ trước, rồi ghép phần còn lại quanh chúng.', type: 'Đọc cả câu để đoán từ loại cần điền trước khi gõ.', fill: 'Đọc cả câu để đoán từ loại cần điền trước khi gõ hoặc chọn.', dd: 'Đọc cả câu rồi mới mở ô chọn, loại trừ lựa chọn sai ngữ pháp trước.',
+        ms: 'Xét từng phương án là đúng hay sai, đừng dừng lại khi thấy phương án đúng đầu tiên.', passage: 'Đọc câu hỏi trước, bấm câu để thấy đoạn liên quan rồi mới đọc kỹ đoạn đó.', cat: 'Xếp các thẻ chắc chắn trước, thẻ phân vân để cuối.', hot: 'Đọc cả câu một lượt, rồi soi từng từ theo yêu cầu.',
         write: 'Lập dàn ý nhanh 1–2 phút rồi viết liền, sửa câu ở cuối.', speak: 'Nghĩ nhanh 2–3 ý chính trước khi bấm ghi âm.', cards: 'Đọc to từ và câu ví dụ, không cần nhớ hết ngay lần đầu.' }[k]
         || 'Đọc câu hỏi trước, gạch từ khóa rồi mới tìm thông tin.';
     },

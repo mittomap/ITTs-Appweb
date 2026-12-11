@@ -19,6 +19,8 @@
   /* Đọc dữ liệu lưu trên máy, sai kiểu (dữ liệu cũ, bị sửa tay) thì dùng mặc định để trang không hỏng */
   const readJSON = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || ''); if (Array.isArray(d)) return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : d; return v && typeof v === 'object' && !Array.isArray(v) ? v : d; } catch (e) { return d; } };
   let DRAFT = readJSON(DK, {});
+  /* Question template: bản nháp, bản xuất bản kiểu cũ được chuyển sang dạng theo đặc tả (giống app) để không báo “có thay đổi” giả */
+  if (A.qt) { A.qt.migrateAll(DRAFT); A.qt.migrateAll(PUB); }
   const ok = (k, v) => !A.contentOK || A.contentOK(k, v);
   const base = (k) => (k in PUB && ok(k, PUB[k]) ? PUB[k] : DEF[k]);
   const saved = (k) => (k in DRAFT && ok(k, DRAFT[k]) ? DRAFT[k] : base(k));
@@ -132,9 +134,9 @@
     price: 'Giá (đồng)', skill: 'Kỹ năng', level: 'Trình độ', passage: 'Bài đọc', para: 'Đoạn liên quan', ev: 'Câu chứa đáp án', text: 'Nội dung', vocab: 'Từ vựng trong bài', qs: 'Câu hỏi', p: 'Câu hỏi',
     opts: 'Phương án', a: 'Đáp án đúng', ex: 'Giải thích', audio: 'Lời đọc (phần nghe)', min: 'Số từ tối thiểu', prompt: 'Đề bài', checks: 'Tiêu chí tự chấm',
     sample: 'Bài mẫu', stages: 'Các phần thi', part: 'Phần', q: 'Câu hỏi', prep: 'Chuẩn bị (giây)', lim: 'Thời gian nói (giây)', theme: 'Chủ đề', L: 'Nghe', R: 'Đọc',
-    W: 'Viết', S: 'Nói', p1: 'Phần 1', p2: 'Phần 2', p3: 'Phần 3', task: 'Nhiệm vụ', focus: 'Trọng tâm', parts: 'Các phần', key: 'Mã phần', tips: 'Mẹo', pages: 'Hoạt động',
-    self: 'Tự đánh giá', kind: 'Loại hoạt động', instr: 'Hướng dẫn', items: 'Thẻ từ', pic: 'Hình', s: 'Câu', pairs: 'Cặp nối', ro: 'Thứ tự hiển thị vế phải',
-    acc: 'Đáp án chấp nhận', lines: 'Lời thoại', head: 'Tiêu đề cột', rows: 'Hàng', note: 'Ghi chú', bank: 'Ô chữ', type: 'Dạng', from: 'Từ trình độ', to: 'Đến trình độ',
+    W: 'Viết', S: 'Nói', p1: 'Phần 1', p2: 'Phần 2', p3: 'Phần 3', task: 'Nhiệm vụ', focus: 'Trọng tâm', parts: 'Các phần', key: 'Mã phần', tips: 'Mẹo', pages: 'Câu',
+    self: 'Tự đánh giá', kind: 'Question template', instr: 'Hướng dẫn', items: 'Thẻ từ', pic: 'Hình', s: 'Câu', pairs: 'Cặp nối', ro: 'Thứ tự hiển thị vế phải',
+    acc: 'Cách viết khác vẫn đúng', blanks: 'Chỗ trống', groups: 'Nhóm', dist: 'Từ gây nhiễu', ctx: 'Ngữ cảnh', img: 'Ảnh', ref: 'Câu chuẩn để chấm', lines: 'Lời thoại', head: 'Tiêu đề cột', rows: 'Hàng', note: 'Ghi chú', bank: 'Ô chữ', type: 'Dạng', from: 'Từ trình độ', to: 'Đến trình độ',
     who: 'Dành cho', can: 'Học xong làm được', books: 'Tài liệu', next: 'Bước tiếp theo', style: 'Phong cách', color: 'Màu chính',
     tint: 'Màu nền', unit: 'Đơn vị bài', href: 'Đường dẫn trong app', trial: 'Số bài dùng thử', use: 'Dùng cho', lv: 'Mức', words: 'Từ vựng', vi: 'Tên tiếng Việt',
     cover: 'Ảnh bìa', c1: 'Màu nền 1', c2: 'Màu nền 2', art: 'Hình bìa', months: 'Số tháng', rate: 'Tỉ lệ', mentorMonths: 'Tháng mentor tặng kèm', best: 'Đánh dấu nổi bật', hero: 'Gói chính',
@@ -406,7 +408,7 @@
   function dash() {
     const S = [
       ['Khóa học', W.COURSES.length, 'COURSES'], ['Buổi có nội dung', W.VSTEP_SESSIONS.length + ' / ' + (W.SYLLABUS['vstep-b1'] || []).length, 'VSTEP_SESSIONS'],
-      ['Hoạt động trong buổi', count(() => W.VSTEP_SESSIONS.reduce((t, s) => t + s.parts.reduce((u, p) => u + p.pages.length, 0), 0)), 'VSTEP_SESSIONS'],
+      ['Câu trong buổi học', count(() => W.VSTEP_SESSIONS.reduce((t, s) => t + s.parts.reduce((u, p) => u + p.pages.length, 0), 0)), 'VSTEP_SESSIONS'],
       ['Đề luyện tập', W.PRACTICE.length, 'PRACTICE'], ['Câu hỏi luyện tập', count(() => W.PRACTICE.reduce((t, x) => t + (x.qs ? x.qs.length : 0), 0)), 'PRACTICE'],
       ['Đề thi thử', W.MOCKS.length, 'MOCKS'], ['Từ trong Bộ sưu tập', count(() => W.VTOPICS.reduce((t, x) => t + x.words.length, 0)), 'VTOPICS'],
       ['Phản ánh mới', A.reports().filter((r) => r.status === 'new').length, secHref('reports')], ['Module', Object.keys(W.MODULES).length, 'MODULES'], ['Câu thoại của các bé', count(() => Object.values(W.BUDDIES).reduce((t, b) => t + Object.values(b.lines).flat().length, 0) + Object.values(W.BUBBLES).reduce((t, b) => t + Object.values(b).flat().length, 0)), 'BUDDIES']
@@ -506,7 +508,7 @@
     /* Từng hoạt động: gộp theo mã hoạt động (bỏ mã lượt của Luyện dạng) */
     const where = (k) => {
       const p = k.split(':');
-      if (p[0] === 'l') { const si = W.VSTEP_SESSIONS.findIndex((x) => x.id === p[1]), ses = W.VSTEP_SESSIONS[si]; return ses ? { w: `Buổi ${ses.no} · Phần ${+p[2] + 1} · Hoạt động ${+p[3] + 1}`, ed: `#/soan/khoa-hoc/${A.MAIN_COURSE || 'vstep-b1'}/${si}/${p[2]}/${p[3]}`, app: A.url.lesson(p[1], +p[2]) } : null; }
+      if (p[0] === 'l') { const si = W.VSTEP_SESSIONS.findIndex((x) => x.id === p[1]), ses = W.VSTEP_SESSIONS[si]; return ses ? { w: `Buổi ${ses.no} · Phần ${+p[2] + 1} · Câu ${+p[3] + 1}`, ed: `#/soan/khoa-hoc/${A.MAIN_COURSE || 'vstep-b1'}/${si}/${p[2]}/${p[3]}`, app: A.url.lesson(p[1], +p[2]) } : null; }
       if (p[0] === 'q') { const ti = W.PRACTICE.findIndex((x) => x.id === p[1]), T = W.PRACTICE[ti]; return T ? { w: `${T.title} · Câu ${+p[2] + 1}`, ed: enc('PRACTICE', [ti, 'qs', +p[2]]), app: A.url.exam(p[1]) } : null; }
       return null;
     };
@@ -520,19 +522,19 @@
     const actRows = acts.map((a) => `<tr><td style="min-width:220px"><b>${esc(a.w.w)}</b><br><small class="ad-mute">${esc(P.label(a.kd))}</small></td><td>${a.L.length}</td><td>${sec(a.t)}</td><td>${x(a.r)}</td><td>${pct(a.acc)}</td><td style="min-width:220px">${tag(a)}${look(a)[2] ? `<br><small class="ad-mute">${esc(look(a)[2])}</small>` : ''}</td>
       <td class="act"><div class="ad-ra"><a class="ad-btn ghost sm" href="${esc(a.w.ed)}">${IC.edit} Sửa nội dung</a><a class="ad-ib" href="${appHref(a.w.app)}"${appTarget} aria-label="Xem trong app">${IC.ext}</a></div></td></tr>`).join('');
     const tbl = (head, rows, empty) => `<div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr>${head.map((h) => `<th${h === '' ? ' class="act"' : ''}>${h || '<span class="vh">Thao tác</span>'}</th>`).join('')}</tr></thead><tbody>${rows || `<tr><td colspan="${head.length}" class="ad-empty">${empty}</td></tr>`}</tbody></table></div>`;
-    const tiles = [['Lượt làm đã ghi nhận', V.length], ['Hoạt động nên xem lại', flagged], ['Dạng học viên làm lâu', kinds.filter((k) => k.slow).length]];
-    const banner = sample ? `<section class="ad-card er-alert"><span class="ad-tag amb">Số liệu mẫu</span> Chưa có đủ lượt làm thật nên bảng dưới đang dùng số liệu mẫu để xem trước cách đọc. Nút Sửa nội dung vẫn mở đúng hoạt động thật. ${realS.need < 15 ? `Trên máy này đã có ${15 - realS.need}/15 lượt làm thật.` : ''} Khi app có máy chủ, số liệu của mọi học viên sẽ thay vào đây.</section>` : '';
+    const tiles = [['Lượt làm đã ghi nhận', V.length], ['Câu nên xem lại', flagged], ['Question template học viên làm lâu', kinds.filter((k) => k.slow).length]];
+    const banner = sample ? `<section class="ad-card er-alert"><span class="ad-tag amb">Số liệu mẫu</span> Chưa có đủ lượt làm thật nên bảng dưới đang dùng số liệu mẫu để xem trước cách đọc. Nút Sửa nội dung vẫn mở đúng câu thật. ${realS.need < 15 ? `Trên máy này đã có ${15 - realS.need}/15 lượt làm thật.` : ''} Khi app có máy chủ, số liệu của mọi học viên sẽ thay vào đây.</section>` : '';
     const tech = `<details class="ad-card ad-grp"><summary><b>Cách tính số liệu (dành cho kỹ thuật)</b></summary><div class="ad-help">
       <p>App đo thời gian học viên thật sự thao tác trên mỗi trang bài học và mỗi câu Luyện nhanh, Luyện dạng (không tính lúc rời tab, đứng yên quá lâu; tải lại trang thì cộng tiếp). “So với dự kiến” = thời gian thật chia thời gian ước theo độ dài nội dung. Học viên không thấy đồng hồ, chỉ nhận gợi ý bằng lời.</p>
       <p>“Lâu hơn dự kiến”: trung vị chậm hơn 1,6 lần nhịp chung (và hơn 1,3 lần dự kiến). Cần ít nhất 15 lượt chung và 5 lượt cùng dạng. “Làm vội”: trả lời dưới 1/3 thời gian dự kiến mà sai, từ 3 lần trở lên.</p>
-      <p>Bản demo chưa có máy chủ nên chỉ đọc được số liệu của trình duyệt này${APP_URL ? ' (trang quản trị chạy riêng không thấy số liệu của app)' : ''}. Cần backend: gửi lượt đo về máy chủ, gộp nhiều học viên, lấy trung vị của mọi học viên làm mốc cho từng hoạt động. Xem docs/02-ghi-chu-tinh-nang.md, mục Nhịp học.</p></div></details>`;
-    return `<div class="ad-ph"><div><h1>Nội dung cần xem lại</h1><p class="ad-mute">Những hoạt động học viên làm lâu bất thường hoặc hay sai, để người soạn biết chỗ nào nên sửa đề, thêm gợi ý hoặc giải thích rõ hơn.</p></div></div>
+      <p>Bản demo chưa có máy chủ nên chỉ đọc được số liệu của trình duyệt này${APP_URL ? ' (trang quản trị chạy riêng không thấy số liệu của app)' : ''}. Cần backend: gửi lượt đo về máy chủ, gộp nhiều học viên, lấy trung vị của mọi học viên làm mốc cho từng câu. Xem docs/02-ghi-chu-tinh-nang.md, mục Nhịp học.</p></div></details>`;
+    return `<div class="ad-ph"><div><h1>Nội dung cần xem lại</h1><p class="ad-mute">Những câu học viên làm lâu bất thường hoặc hay sai, để người soạn biết chỗ nào nên sửa đề, thêm gợi ý hoặc giải thích rõ hơn.</p></div></div>
       ${banner}
       <div class="ad-stats">${tiles.map((t) => `<div class="ad-stat"><small>${t[0]}</small><b>${t[1]}</b></div>`).join('')}</div>
-      <section class="ad-card flush"><div class="ad-ch"><h2>Hoạt động nên xem lại trước</h2></div><p class="ad-help">Xếp từ đáng xem nhất, kèm gợi ý nên sửa gì.</p>
+      <section class="ad-card flush"><div class="ad-ch"><h2>Câu nên xem lại trước</h2></div><p class="ad-help">Xếp từ đáng xem nhất, kèm gợi ý nên sửa gì.</p>
         ${tbl(['Vị trí', 'Lượt làm', 'Thời gian thường mất', 'So với dự kiến', 'Tỉ lệ đúng', 'Nhận xét', ''], actRows, 'Chưa có lượt làm nào.')}</section>
-      <section class="ad-card flush"><div class="ad-ch"><h2>Theo dạng hoạt động</h2></div><p class="ad-help">Dạng nào cả lớp làm lâu hoặc hay sai, để xem lại cách ra đề của cả dạng.</p>
-        ${tbl(['Dạng', 'Ở đâu', 'Lượt làm', 'Thời gian thường mất', 'So với dự kiến', 'Tỉ lệ đúng', 'Nhận xét'], kindRows, 'Chưa dạng nào đủ 5 lượt làm.')}</section>
+      <section class="ad-card flush"><div class="ad-ch"><h2>Theo Question template</h2></div><p class="ad-help">Question template nào cả lớp làm lâu hoặc hay sai, để xem lại cách ra đề của cả template.</p>
+        ${tbl(['Question template', 'Ở đâu', 'Lượt làm', 'Thời gian thường mất', 'So với dự kiến', 'Tỉ lệ đúng', 'Nhận xét'], kindRows, 'Chưa Question template nào đủ 5 lượt làm.')}</section>
       ${tech}`;
   }
 

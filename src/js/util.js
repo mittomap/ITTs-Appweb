@@ -88,6 +88,15 @@ window.App = window.App || {};
     /* Nút chọn tốc độ gọn, đặt cạnh nút nghe. Bấm để đổi vòng 0.5x → 0.75x → 1x → 1.25x. */
     speedBtn(cls) { const v = this.speed(); return `<button type="button" class="tts-spd${cls ? ' ' + cls : ''}${v !== 1 ? ' alt' : ''}" data-ttsspd aria-label="Tốc độ đọc ${this.label(v)}, bấm để đổi" title="Tốc độ đọc">${this.label(v)}</button>`; },
     play(text, onEnd, rate) {
+      /* Question template có file âm thanh thật (audio_url theo đặc tả): trường audio là đường dẫn http(s) thì phát file */
+      if (/^https?:\/\/\S+$/i.test(String(text || '').trim())) {
+        this.stop();
+        const exam = rate === this.EXAM, el = new Audio(String(text).trim()); el.playbackRate = exam ? 1 : this.speed();
+        el.onended = el.onerror = () => { if (el._dead) return; this.speaking = false; this._a = null; onEnd && onEnd(); };
+        this._a = el; this._cur = { text, onEnd, rate, exam }; this.speaking = true;
+        el.play().catch(() => { if (el._dead) return; this.speaking = false; this._a = null; onEnd && onEnd(); });
+        return true;
+      }
       if (!this.ok) { onEnd && onEnd(); return false; }
       if (this._u) this._u._dead = true;
       speechSynthesis.cancel();
@@ -101,7 +110,7 @@ window.App = window.App || {};
       speechSynthesis.speak(u);
       return true;
     },
-    stop() { if (this._u) this._u._dead = true; this._u = null; if (this.ok) speechSynthesis.cancel(); this.speaking = false; }
+    stop() { if (this._a) { this._a._dead = true; try { this._a.pause(); } catch (e) { /* bỏ qua */ } this._a = null; } if (this._u) this._u._dead = true; this._u = null; if (this.ok) speechSynthesis.cancel(); this.speaking = false; }
   };
   /* Bấm nút tốc độ ở bất kỳ màn nào: đổi tốc độ, cập nhật mọi nút đang hiện; nếu đang đọc thì đọc lại với tốc độ mới. */
   document.addEventListener('click', (e) => {

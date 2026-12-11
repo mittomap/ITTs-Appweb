@@ -95,29 +95,69 @@
   /* "2" → 2, "2, 3" → [2, 3], "cả bài" / "0" → 0, không hiểu → '' */
   const paraVal = (v) => { v = String(v || '').trim(); if (/^(cả bài|ca bai|toàn bài|whole|all|0)$/i.test(v)) return 0; const a = (v.match(/\d+/g) || []).map(Number).filter((x) => x > 0); return a.length > 1 ? a : a.length ? a[0] : ''; };
   const NORM = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
+  /* Tên Question template trong cột "Question template" (mã theo đặc tả hoặc tên tiếng Việt) → kind của app */
+  const TPL = { multiple_choice: 'mc', trac_nghiem: 'mc', mcq: 'mc', multi_select: 'ms', chon_nhieu_dap_an: 'ms', chon_nhieu: 'ms', true_false: 'tf', dung_sai: 'tf', dung_hay_sai: 'tf',
+    fill_blank: 'fill', dien_vao_cho_trong: 'fill', dien_tu: 'fill', go_dap_an: 'type', matching: 'match', noi_cap: 'match', reorder: 'order', sap_xep_cau: 'order', sap_xep: 'order',
+    open_ended: 'open', tu_luan_ngan: 'open', tu_luan: 'open', passage: 'passage', bai_doc_nghe: 'passage', bai_doc: 'passage', bai_nghe: 'passage', dropdown: 'dd', chon_tu_tha_xuong: 'dd',
+    hot_text: 'hot', cham_chon_tu: 'hot', categorize: 'cat', phan_loai: 'cat', audio_response: 'ar', doc_to: 'ar', flashcard: 'card', the_tu: 'card' };
+  const tplOf = (v) => { const k = NORM(v).replace(/ /g, '_'); return TPL[k] || (/dung sai|true false/.test(NORM(v)) ? 'tf' : /go|type/.test(NORM(v)) ? 'type' : /dien|fill/.test(NORM(v)) ? 'fill' : ''); };
+  const bar = (v) => String(v || '').split('|').map((x) => x.trim()).filter(Boolean);
+  const semi = (v) => String(v || '').split(';').map((x) => x.trim());
+  /* Bảng (Excel / CSV / Google Sheet). Dòng đầu là tên cột. Mẫu đầy đủ: TEMPLATE_CSV (nút "Tải file mẫu" trong trình soạn) */
   function rowsToItems(rows) {
     if (!rows.length) return [];
     const hd = rows[0].map(NORM), col = (...names) => hd.findIndex((h) => names.includes(h));
-    const c = { t: col('dang', 'loai', 'type'), p: col('cau hoi', 'de', 'question', 'cau hoi de bai', 'yeu cau'), s: col('cau', 'cau cho san', 'cau vi du', 'sentence'), a: col('dap an', 'answer', 'dap an dung'), ex: col('giai thich', 'explanation'), au: col('loi doc', 'audio', 'script'), pa: col('doan', 'doan lien quan', 'paragraph', 'para'), w: col('tu', 'tu vung', 'word'), m: col('nghia', 'meaning') };
+    const c = { t: col('question template', 'template', 'dang', 'loai', 'type', 'dang bai', 'question type'), id: col('ma', 'id', 'ma cau'), par: col('bai me', 'parent', 'parent id', 'ma bai me'), p: col('cau hoi', 'de', 'question', 'cau hoi de bai', 'yeu cau', 'de bai'), s: col('cau', 'cau cho san', 'cau vi du', 'sentence', 'cau doan chu', 'doan chu', 'cau hoac doan chu'), a: col('dap an', 'answer', 'dap an dung'), acc: col('cach viet khac', 'dap an phu', 'accepted answers'), dist: col('tu gay nhieu', 'distractors'), ex: col('giai thich', 'explanation'), au: col('loi doc', 'audio', 'script'), pa: col('doan', 'doan lien quan', 'paragraph', 'para'), w: col('tu', 'tu vung', 'word'), m: col('nghia', 'meaning') };
     const oc = ['a', 'b', 'c', 'd', 'e', 'f'].map((k) => hd.indexOf(k)).filter((i) => i >= 0);
-    if (c.p < 0 && c.w < 0) return null;
-    return rows.slice(1).map((r) => {
-      const g = (i) => (i >= 0 ? String(r[i] || '').trim() : '');
-      if (c.w >= 0 && c.p < 0) return { t: 'card', w: g(c.w), m: g(c.m), s: g(c.s) };
-      const opts = oc.map((i) => g(i)).filter((x) => x), av = g(c.a), t0 = NORM(g(c.t));
-      const t = /dung sai|true false/.test(t0) ? 'tf' : /go|dien|type|fill/.test(t0) || (!opts.length && av) ? 'type' : 'mc';
-      return { t, p: g(c.p), s: g(c.s), opts: t === 'tf' ? ['Đúng', 'Sai'] : opts, a: t === 'tf' ? (/^(s|sai|f|false|b)$/i.test(av) ? 1 : 0) : /^[A-Fa-f]$/.test(av) ? 'ABCDEF'.indexOf(av.toUpperCase()) : opts.findIndex((o) => NORM(o) === NORM(av)), acc: t === 'type' ? av.split(/\s*[|/]\s*/).filter(Boolean) : [], ex: g(c.ex), audio: g(c.au), para: paraVal(g(c.pa)) };
-    }).filter((x) => x.p || x.w || x.opts.length);
+    if (c.p < 0 && c.w < 0 && c.s < 0) return null;
+    const out = rows.slice(1).map((r) => {
+      const g = (i) => (i >= 0 ? String(r[i] == null ? '' : r[i]).trim() : '');
+      const t0 = tplOf(g(c.t));
+      if ((c.w >= 0 && c.p < 0 && !t0) || t0 === 'card') return { t: 'card', w: g(c.w) || g(c.p), m: g(c.m) || g(c.a), s: g(c.s) };
+      const opts = oc.map((i) => g(i)).filter((x) => x), av = g(c.a);
+      const t = t0 || (!opts.length && av ? 'type' : 'mc');
+      const base = { t, id: g(c.id), parent: g(c.par), p: g(c.p), s: g(c.s), opts: [], a: -1, acc: [], ex: g(c.ex), audio: g(c.au), para: paraVal(g(c.pa)) };
+      const letter = (x) => (/^[A-Fa-f]$/.test(x) ? 'ABCDEF'.indexOf(x.toUpperCase()) : opts.findIndex((o) => NORM(o) === NORM(x)));
+      if (t === 'mc') return Object.assign(base, { opts, a: letter(av) });
+      if (t === 'ms') return Object.assign(base, { opts, a: av.split(/[,;\s]+/).filter(Boolean).map(letter).filter((x) => x >= 0) });
+      if (t === 'tf') return Object.assign(base, { opts: ['Đúng', 'Sai'], a: /^(s|sai|f|false|b)$/i.test(av) ? 1 : 0, s: base.s || base.p, p: base.s ? base.p : 'Đúng hay sai?' });
+      if (t === 'type') return Object.assign(base, { acc: bar(av).concat(bar(g(c.acc))) });
+      if (t === 'fill') { const A0 = semi(av), C0 = semi(g(c.acc)), D0 = semi(g(c.dist)); return Object.assign(base, { blanks: A0.map((x, i) => [x, bar(C0[i]), bar(D0[i])]) }); }
+      if (t === 'dd') { const A0 = semi(av), D0 = semi(g(c.dist)); return Object.assign(base, { blanks: A0.map((x, i) => [x, bar(D0[i])]) }); }
+      if (t === 'open') return Object.assign(base, { a: av, acc: bar(g(c.acc)) });
+      if (t === 'match') return Object.assign(base, { pairs: opts.map((o) => o.split(/\s*(?:=|→|->|\t)\s*/)).filter((x) => x.length >= 2).map((x) => [x[0].trim(), x.slice(1).join(' = ').trim()]) });
+      if (t === 'order') return Object.assign(base, { a: av, dist: bar(g(c.dist)) });
+      if (t === 'hot') return base;
+      if (t === 'cat') return Object.assign(base, { groups: opts.map((o) => { const m = o.match(/^([^:：]+)[:：]\s*(.*)$/); return m ? [m[1].trim(), bar(m[2])] : [o, []]; }) });
+      if (t === 'ar') return Object.assign(base, { s: base.s || base.p, p: base.s ? base.p : 'Đọc to câu sau' });
+      if (t === 'passage') return Object.assign(base, { text: base.s ? base.s.split(/\n\s*\n|\n/).map((x) => x.trim()).filter(Boolean) : [], qs: [] });
+      return base;
+    }).filter((x) => x.p || x.w || x.s || (x.opts && x.opts.length) || x.audio);
+    /* Câu con có "Bài mẹ" = mã của một dòng PASSAGE thì gắn vào bài đó (quan hệ parent_id theo đặc tả) */
+    const byId = {}; out.forEach((x) => { if (x.t === 'passage' && x.id) byId[x.id] = x; });
+    return out.filter((x) => { if (x.parent && byId[x.parent] && x !== byId[x.parent]) { byId[x.parent].qs.push(x); return false; } return true; });
   }
   const hasPara = (it) => it.para !== '' && it.para != null;
   /* Câu trung lập → dữ liệu đúng chỗ đang nhập (para: đoạn liên quan của câu Đọc, chỉ ghi khi tài liệu có) */
+  const QT = () => (typeof window !== 'undefined' && window.App && window.App.qt) || (typeof require === 'function' ? (() => { try { return require('../js/qt.js'); } catch (e) { return null; } })() : null);
   function convert(it, imp) {
-    const a = it.a >= 0 ? it.a : -1;
-    if (imp === 'page') {
+    const a = typeof it.a === 'number' ? (it.a >= 0 ? it.a : -1) : it.a;
+    if (imp === 'page' || imp === 'sub') {
+      const q = QT(), mig = (o) => { if (hasPara(it)) o.para = it.para; if (it.ex) o.ex = it.ex; if (it.audio && o.kind !== 'passage') o.audio = it.audio; return q ? q.migrate(o) : o; };
       if (it.t === 'card') return { kind: 'cards', instr: 'Bấm vào thẻ để xem nghĩa.', items: [[it.w, it.m, it.s]] };
-      if (it.t === 'tf') return { kind: 'mc', type: 'Đúng hay sai', instr: 'Đúng hay sai?', s: it.s || it.p, p: 'Đúng hay sai?', opts: ['Đúng', 'Sai'], a, ex: it.ex };
-      if (it.t === 'type') return { kind: 'type', instr: 'Gõ đáp án.', p: it.p, s: it.s, acc: it.acc.length ? it.acc : [''], a: it.acc[0] || '', ex: it.ex };
-      const o = { kind: 'mc', instr: 'Chọn đáp án đúng.', p: it.p, opts: it.opts, a, ex: it.ex }; if (it.s) o.s = it.s; if (it.audio) o.audio = it.audio; if (hasPara(it)) o.para = it.para; return o;
+      if (it.t === 'tf') return mig({ kind: 'tf', instr: 'Đúng hay sai?', s: it.s || it.p, p: it.s ? it.p || 'Đúng hay sai?' : 'Đúng hay sai?', a: a === 0 || a === true });
+      if (it.t === 'type') return mig({ kind: 'type', instr: 'Gõ đáp án.', p: it.p, s: it.s, acc: it.acc.length ? it.acc : [''], a: it.acc[0] || '' });
+      if (it.t === 'ms') return mig({ kind: 'ms', instr: 'Chọn tất cả đáp án đúng.', p: it.p, s: it.s || undefined, opts: it.opts, a: Array.isArray(a) ? a : [] });
+      if (it.t === 'fill') return mig({ kind: 'fill', instr: 'Điền vào chỗ trống.', p: it.p || 'Hoàn thành câu', s: it.s, blanks: it.blanks || [] });
+      if (it.t === 'dd') return mig({ kind: 'dd', instr: 'Chọn từ đúng cho mỗi ô.', p: it.p || 'Hoàn thành câu', s: it.s, blanks: it.blanks || [] });
+      if (it.t === 'open') return mig({ kind: 'open', instr: 'Gõ câu trả lời.', p: it.p, s: it.s || undefined, a: it.a || '', acc: it.acc || [] });
+      if (it.t === 'match') { const P = it.pairs || [], q = QT(); return mig({ kind: 'match', p: it.p || 'Nối cặp', pairs: P, ro: q ? q.mix(P.length, JSON.stringify(P)) : P.map((x, i) => i) }); }
+      if (it.t === 'order') { const ch = String(it.a || '').includes('/') ? String(it.a).split('/').map((x) => x.trim()).filter(Boolean) : String(it.a || '').split(/\s+/).filter(Boolean); return mig({ kind: 'order', instr: 'Bấm các ô chữ theo đúng thứ tự để tạo câu.', p: it.p || 'Sắp xếp thành câu đúng', items: ch, dist: it.dist || [] }); }
+      if (it.t === 'hot') return mig({ kind: 'hot', p: it.p || 'Chạm vào từ đúng yêu cầu', s: it.s });
+      if (it.t === 'cat') return mig({ kind: 'cat', p: it.p || 'Xếp mỗi thẻ vào đúng nhóm', groups: it.groups || [] });
+      if (it.t === 'ar') return mig({ kind: 'ar', p: it.p || 'Đọc to câu sau', s: it.s });
+      if (it.t === 'passage') return mig({ kind: 'passage', p: it.p || (it.audio && !(it.text || []).length ? 'Nghe rồi trả lời các câu hỏi' : 'Đọc bài rồi trả lời các câu hỏi'), text: it.text || [], audio: it.audio || undefined, qs: (it.qs || []).map((c) => convert(c, 'sub')) });
+      const o = { kind: 'mc', instr: 'Chọn đáp án đúng.', p: it.p, opts: it.opts, a }; if (it.s) o.s = it.s; return mig(o);
     }
     if (imp === 'pq') { const o = { p: it.p, opts: it.opts, a, ex: it.ex }; if (hasPara(it)) o.para = it.para; return o; }
     if (imp === 'pql') return { audio: it.audio, p: it.p, opts: it.opts, a, ex: it.ex };
@@ -125,7 +165,26 @@
     if (imp === 'a2item') return { audio: it.audio, q: it.p, opts: it.opts, a, ex: it.ex };
     return hasPara(it) ? [it.p, it.opts, a, it.ex, it.para] : [it.p, it.opts, a, it.ex];
   }
-
-  const api = { paraVal, unzip, xmlText, docxText, xlsxRows, csvRows, parseText, rowsToItems, convert, NORM };
+  /* File mẫu để nhập hàng loạt (Excel / Google Sheet / CSV): mỗi dòng một câu, đủ 12 Question template theo đặc tả */
+  const TEMPLATE_ROWS = [
+    ['Mã', 'Bài mẹ', 'Question template', 'Câu hỏi', 'Câu / đoạn chữ', 'A', 'B', 'C', 'D', 'Đáp án', 'Cách viết khác', 'Từ gây nhiễu', 'Giải thích', 'Lời đọc', 'Đoạn'],
+    ['', '', 'MULTIPLE_CHOICE', 'Chọn nghĩa của từ "Apple"', '', 'Quả táo', 'Quả cam', 'Quả chuối', '', 'A', '', '', 'Apple = quả táo.', '', ''],
+    ['', '', 'MULTI_SELECT', 'Từ nào là động từ?', '', 'run', 'table', 'eat', 'happy', 'A, C', '', '', 'run (chạy), eat (ăn) là động từ.', '', ''],
+    ['', '', 'TRUE_FALSE', 'Đúng hay sai?', 'The sun rises in the west.', '', '', '', '', 'False', '', '', 'Mặt trời mọc ở hướng đông (east).', '', ''],
+    ['', '', 'FILL_BLANK', 'Hoàn thành câu', 'She {{1}} to school every day.', '', '', '', '', 'goes', 'Goes', 'go | going | went', 'Chủ ngữ She, hiện tại đơn → goes.', '', ''],
+    ['', '', 'MATCHING', 'Nối từ với nghĩa', '', 'Book = Quyển sách', 'Pen = Cây bút', 'Bag = Cái cặp', 'Desk = Cái bàn', '', '', '', 'Đồ dùng học tập.', '', ''],
+    ['', '', 'REORDER', 'Sắp xếp thành câu đúng', '', '', '', '', '', 'I / like / coffee', '', 'am', 'Chủ ngữ + động từ + tân ngữ.', '', ''],
+    ['', '', 'OPEN_ENDED', 'Dịch sang tiếng Anh: "Tôi đang học bài"', '', '', '', '', '', 'I am studying', "I'm studying | I am learning", '', 'Hiện tại tiếp diễn: am + V-ing.', '', ''],
+    ['', '', 'DROPDOWN', 'Chọn từ đúng', 'He has lived here {{1}} 2020.', '', '', '', '', 'since', '', 'for | in', 'since + mốc thời gian.', '', ''],
+    ['', '', 'HOT_TEXT', 'Chạm vào từ sai ngữ pháp', 'They [[was]] very happy yesterday.', '', '', '', '', '', '', '', 'They đi với were.', '', ''],
+    ['', '', 'CATEGORIZE', 'Xếp từ vào đúng nhóm', '', 'Danh từ: cat | table', 'Động từ: run | eat', '', '', '', '', '', 'Danh từ chỉ vật, động từ chỉ hành động.', '', ''],
+    ['', '', 'AUDIO_RESPONSE', 'Đọc to câu sau', 'How are you today?', '', '', '', '', '', '', '', '', '', ''],
+    ['bai1', '', 'PASSAGE', 'Đọc bài rồi trả lời các câu hỏi', 'Lan lives in Hanoi. She works in a bank.\nEvery morning she takes the bus to work.', '', '', '', '', '', '', '', '', '', ''],
+    ['', 'bai1', 'MULTIPLE_CHOICE', 'Where does Lan work?', '', 'In a school', 'In a bank', 'In a hospital', '', 'B', '', '', '"She works in a bank."', '', '1'],
+    ['', 'bai1', 'TRUE_FALSE', 'Lan drives to work.', '', '', '', '', '', 'False', '', '', '"she takes the bus to work".', '', '2']
+  ];
+  const csvCell = (v) => (/[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v));
+  const TEMPLATE_CSV = TEMPLATE_ROWS.map((r) => r.map((x) => csvCell(String(x).replace(/\\n/g, '\n'))).join(',')).join('\r\n');
+  const api = { paraVal, unzip, xmlText, docxText, xlsxRows, csvRows, parseText, rowsToItems, convert, NORM, TEMPLATE_ROWS, TEMPLATE_CSV, tplOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ITTS_PARSE = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -15,7 +15,8 @@
       const W = book(sid), k = pi + ':' + gi, e = W[k];
       if (right) { if (e && e.st === 'open') { e.st = 'fixed'; e.t = Date.now(); } return; }
       let u = '';
-      if (q.kind === 'mc' || q.kind === 'theory' || q.kind === 'dialogue') u = q.opts[G.picked];
+      if (A.qt && A.qt.owns(q.kind)) u = A.qt.userText(q, G.x);
+      else if (q.kind === 'mc' || q.kind === 'theory' || q.kind === 'dialogue') u = q.opts[G.picked];
       else if (q.kind === 'order') u = G.sel.map((i) => q.bank[i]).join(' ');
       else if (q.kind === 'type') u = G.typed;
       else if (q.kind === 'match') u = 'Nối sai ' + G.miss + ' lần';
@@ -40,7 +41,7 @@
   A.mistakes.count = (S) => openOf(S).length;
   A.mistakes.total = (cid) => (cid ? A.sessionsOf(cid) : A.VSTEP_SESSIONS).reduce((n, S) => n + openOf(S).length, 0);
 
-  const answerText = (q) => (q.kind === 'match' ? q.pairs.map((x) => x[0] + ' – ' + x[1]).join(' · ') : q.opts ? q.opts[q.a] : q.a || '');
+  const answerText = (q) => (A.qt && A.qt.owns(q.kind) ? A.qt.answerText(q) : q.kind === 'match' ? q.pairs.map((x) => x[0] + ' – ' + x[1]).join(' · ') : q.opts ? q.opts[q.a] : q.a || '');
   const prompt = (q) => (q.kind === 'theory' || q.kind === 'dialogue' ? q.p || q.instr : q.p || q.instr || '');
 
   /* Một câu trong sổ: câu đầu mở sẵn, các câu sau thu gọn (bấm để mở) */
@@ -48,7 +49,7 @@
     const { S, pi, gi, q, p, st } = it, id = S.id + ':' + pi + ':' + gi;
     const meta = `${where === 'all' ? 'Buổi ' + S.no + ' · ' : ''}Phần ${pi + 1} · ${esc(p.name)} · Hoạt động ${gi + 1}`;
     const badge = st === 'open' ? (it.n > 1 ? `<span class="ws-n">Sai ${it.n} lần</span>` : '') : `<span class="ws-done">${icon.check(13)} ${st === 'got' ? 'Đã hiểu' : 'Đã làm lại đúng'}</span>`;
-    const body = `<div class="ws-q">${esc(prompt(q))}</div>${q.s ? `<div class="ws-s">${esc(q.s)}</div>` : ''}
+    const body = `<div class="ws-q">${esc(prompt(q))}</div>${q.s ? `<div class="ws-s">${esc(String(q.s).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, ''))}</div>` : ''}
       <div class="ws-ans">${it.u != null && it.u !== '' ? `<span class="ws-u">${icon.x(14)} Bạn chọn: <s>${esc(it.u)}</s></span>` : ''}<span class="ws-a">${icon.check(14)} Đáp án: <b>${esc(answerText(q))}</b></span></div>
       ${q.ex ? `<p class="ws-ex">${esc(q.ex)}</p>` : ''}
       <div class="ws-acts"><button class="btn btn-sm b-o" data-mk="redo:${id}">${icon.redo(15)} Làm lại câu này</button>${st === 'open' ? `<button class="btn btn-sm b-o" data-mk="got:${id}">${icon.check(15)} Đã hiểu</button>` : `<button class="btn btn-sm b-o" data-mk="reopen:${id}">Đưa lại vào danh sách</button>`}<button class="btn btn-sm b-o" data-mk="ask:${id}">${icon.chat(15)} Hỏi giáo viên</button></div>`;

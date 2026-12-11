@@ -9,9 +9,13 @@
 (function (A) {
   const { esc, norm, icon, cam, store } = A;
   const KIND = {
-    mc: ['Chọn đáp án', 't-pur'], order: ['Ghép câu', 't-blu'], match: ['Nối cặp', 't-amb'], type: ['Gõ đáp án', 't-grn'],
-    cards: ['Flashcard', 't-red'], theory: ['Lý thuyết', 't-red'], dialogue: ['Lời thoại', 't-blu'], speak: ['Speaking', 't-red'], write: ['Writing', 't-amb']
+    mc: ['Trắc nghiệm', 't-pur'], order: ['Sắp xếp câu', 't-blu'], match: ['Nối cặp', 't-amb'], type: ['Gõ đáp án', 't-grn'],
+    cards: ['Flashcard', 't-red'], theory: ['Lý thuyết', 't-red'], dialogue: ['Lời thoại', 't-blu'], speak: ['Speaking', 't-red'], write: ['Writing', 't-amb'],
+    /* Question template theo tài liệu đặc tả (qt.js) */
+    ms: ['Chọn nhiều đáp án', 't-pur'], tf: ['Đúng / Sai', 't-blu'], fill: ['Điền vào chỗ trống', 't-grn'], open: ['Tự luận ngắn', 't-grn'], passage: ['Bài đọc / nghe', 't-blu'],
+    dd: ['Chọn từ thả xuống', 't-amb'], hot: ['Chạm chọn từ', 't-red'], cat: ['Phân loại', 't-amb'], ar: ['Đọc to', 't-red']
   };
+  const QT = (k) => A.qt && A.qt.owns(k);
   const RIGHT = ['Đỉnh của chóp!', 'Ủa giỏi vậy trời?', 'Não to thật sự!', 'Chuẩn không cần chỉnh!', 'Ai cho bạn giỏi vậy?'];
   const WRONG = ['Ối dồi ôi, trật lất!', 'Toang nhẹ rồi bạn ơi', 'Sai mà vẫn duyên ghê', 'Não vừa đi uống trà sữa', 'Suýt đúng… xa lắm'];
   const RANKS = [
@@ -42,7 +46,9 @@
     G = fresh();
     const part = () => S.parts[L.part];
     const page = () => part().pages[PS(L.part).qi];
-    const stopAll = () => { if (timer) { clearInterval(timer); timer = null; } A.tts.stop(); if (rec && rec.state === 'recording') rec.stop(); };
+    const stopAll = () => { if (timer) { clearInterval(timer); timer = null; } A.tts.stop(); if (A.qt) A.qt.stop(); if (rec && rec.state === 'recording') rec.stop(); };
+    /* Trạng thái làm bài của các Question template dùng qt.js */
+    const QX = () => G.x || (G.x = A.qt.fresh(page()));
 
     /* ---------- tiến độ chung ---------- */
     const flat = A.flatPages(S);
@@ -136,6 +142,7 @@
 
     /* ---------- nội dung từng loại trang ---------- */
     function canCheck(q) {
+      if (QT(q.kind)) return A.qt.done(q, QX());
       switch (q.kind) {
         case 'mc': case 'theory': case 'dialogue': return G.picked != null;
         case 'order': return G.sel.length > 0;
@@ -170,6 +177,8 @@
     }
     function body(q) {
       const c = G.checked;
+      if (q.kind === 'passage') return A.qt.body(q, QX(), { checked: c, key: 'ls:' + sid + ':' + L.part + ':' + PS(L.part).qi });
+      if (QT(q.kind)) return `<div class="q-body">${q.audio && q.kind !== 'ar' ? audioBox(q.audio, 'Đoạn ghi âm') : ''}${A.qt.body(q, QX(), { checked: c, main: true })}</div>`;
       if (q.kind === 'mc') {
         let pre = '';
         /* Bài đọc: bấm vào câu hỏi thì đoạn liên quan sáng lên; làm xong thì tự sáng đoạn chứa đáp án */
@@ -231,6 +240,7 @@
       return '';
     }
     function answerText(q) {
+      if (QT(q.kind)) return A.qt.answerText(q);
       if (q.kind === 'mc' || q.kind === 'theory' || q.kind === 'dialogue') return q.opts[q.a];
       if (q.kind === 'match') return 'các cặp màu xanh ở trên';
       return q.a || '';
@@ -241,13 +251,15 @@
         const can = canCheck(q);
         return `<div class="foot row"><button class="btn b-o" data-act="next">Bỏ qua</button>${q.kind === 'match' ? `<button class="btn b-x" disabled>${checkLabel(q)}</button>` : `<button class="btn ${can ? 'b-g' : 'b-x'}" data-act="check" ${can ? '' : 'disabled'}>${checkLabel(q)}</button>`}</div>`;
       }
-      const soft = ['cards', 'speak', 'write'].includes(q.kind);
+      const soft = ['cards', 'speak', 'write'].includes(q.kind) || (q.kind === 'ar' && A.qt.soft(q, QX()));
+      const pp = q.kind === 'passage' ? A.qt.partial(q, QX()) : null;
       if (G.res === true) {
         const combo = ps.streak >= 3 && !soft;
-        const msg = soft ? ({ cards: 'Xem hết thẻ rồi!', speak: 'Nói xong rồi, giỏi lắm!', write: 'Đã nộp bài!' }[q.kind]) : A.line('ok', ps.qi);
-        const extra = q.kind === 'speak' ? `<p><b>Bài mẫu:</b> ${esc(q.sample)}</p>` : q.kind === 'write' ? `<p>Bạn viết ${A.words(G.text)} từ. Mở mục Đáp án bên dưới để so với bài mẫu.</p>` : q.kind === 'cards' ? '<p>Giờ làm bài tập để nhớ lâu hơn nhé.</p>' : `<p>${esc(q.ex)}</p>`;
+        const msg = soft ? ({ cards: 'Xem hết thẻ rồi!', speak: 'Nói xong rồi, giỏi lắm!', write: 'Đã nộp bài!', ar: 'Đọc xong rồi, giỏi lắm!' }[q.kind]) : A.line('ok', ps.qi);
+        const extra = pp ? `<p>Đúng cả ${pp.total}/${pp.total} câu.${q.ex ? ' ' + esc(q.ex) : ''}</p>` : q.kind === 'ar' && soft ? '<p>Nghe lại giọng đọc mẫu để so cách phát âm nhé.</p>' : q.kind === 'speak' ? `<p><b>Bài mẫu:</b> ${esc(q.sample)}</p>` : q.kind === 'write' ? `<p>Bạn viết ${A.words(G.text)} từ. Mở mục Đáp án bên dưới để so với bài mẫu.</p>` : q.kind === 'cards' ? '<p>Giờ làm bài tập để nhớ lâu hơn nhé.</p>' : `<p>${esc(q.ex)}</p>`;
         return `<div class="fb-bar ok"><div class="m">${cam(combo ? 'combo' : 'ok')}<div><strong>${msg}<span class="xp-pill" style="background:var(--grn)">+${G.gain} XP</span></strong>${combo ? `<p style="color:var(--org);font-weight:700">${A.line('combo', ps.streak, ps.streak)}</p>` : ''}${extra}</div></div><button class="btn b-g" data-act="next">Tiếp tục</button></div>`;
       }
+      if (pp) return `<div class="fb-bar no"><div class="m">${cam('sad')}<div><strong>${A.line('no', ps.qi)}<span class="xp-pill" style="background:#E03131">−1 tim</span></strong><p>Bạn đúng <b>${pp.right}/${pp.total}</b> câu. Xem lời giải từng câu ở trên.${q.ex ? ' ' + esc(q.ex) : ''}</p><p class="bd-tease">${A.line('tease', ps.qi + 1)}</p></div></div><button class="btn b-r" data-act="next">Tiếp tục</button></div>`;
       const ans = q.kind === 'match' ? `Bạn nối sai ${G.miss} lần, lần sau nối một phát ăn ngay nhé.` : esc(q.ex);
       return `<div class="fb-bar no"><div class="m">${cam('sad')}<div><strong>${A.line('no', ps.qi)}<span class="xp-pill" style="background:#E03131">−1 tim</span></strong><p>Đáp án đúng: <b>${esc(answerText(q))}</b>. ${ans}</p><p class="bd-tease">${A.line('tease', ps.qi + 1)}</p></div></div><button class="btn b-r" data-act="next">Tiếp tục</button></div>`;
     }
@@ -268,9 +280,10 @@
           ${pass ? '' : `<p class="lock-msg">${icon.lock(14)} Cần đúng ít nhất <b>${need}/${T}</b> hoạt động để mở ${last ? 'Tự đánh giá' : 'phần tiếp theo'}${need === T ? ' (mốc mở khóa là đúng từ 90%, phần này có ' + T + ' hoạt động nên cần đúng hết)' : ' (mốc mở khóa là đúng từ 90%)'}. Bấm <b>Làm lại câu sai</b> để chỉ làm lại những trang chưa đúng.</p>`}</div></div>`;
       }
       const q = page(), pct = Math.round(Object.keys(ps.res).length / T * 100);
-      const label = q.type || KIND[q.kind][0];
-      const prompt = q.kind === 'cards' ? q.instr : q.kind === 'theory' ? q.instr : q.kind === 'dialogue' ? q.instr : q.kind === 'speak' || q.kind === 'write' ? q.instr : q.p;
-      const sub = ['mc', 'type', 'order', 'match'].includes(q.kind) && q.instr && q.instr !== q.p ? `<p class="q-sub">${esc(q.instr)}</p>` : '';
+      const label = q.type || (KIND[q.kind] || [q.kind])[0];
+      const prompt = q.kind === 'cards' ? q.instr : q.kind === 'theory' ? q.instr : q.kind === 'dialogue' ? q.instr : q.kind === 'speak' || q.kind === 'write' ? q.instr : q.p || q.instr || '';
+      const sub = (['mc', 'type', 'order', 'match'].includes(q.kind) || QT(q.kind)) && q.instr && q.instr !== prompt ? `<p class="q-sub">${esc(q.instr)}</p>` : '';
+      const showS = q.s && !(A.qt && A.qt.ownsS(q.kind));
       return head + `<div class="card quiz">
         <div class="qtop"><button class="nav" data-act="restart" aria-label="Làm lại phần này từ đầu" style="border:0">${X}</button>
           <div class="bar big" role="progressbar" aria-label="Tiến trình phần" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
@@ -279,8 +292,8 @@
           <span class="stat" style="color:#E03131">${HEART}<span class="vh">Số tim</span>${ps.hearts}</span>
           <button class="nav" data-act="prev" aria-label="Hoạt động trước" ${ps.qi === 0 ? 'disabled' : ''}>${PREV}</button>
           <button class="nav" data-act="next" aria-label="Hoạt động tiếp theo">${icon.next()}</button></div>
-        <div class="qb"><div class="row" style="align-items:flex-start"><span class="tag up ${KIND[q.kind][1]}">${esc(label)}</span>${L.redoN ? `<span class="tag t-amb">Ôn câu sai ${L.redoAt}/${L.redoN}</span>` : ps.redo && ps.redo.includes(ps.qi) ? `<span class="tag t-amb">Làm lại câu sai ${ps.redo.indexOf(ps.qi) + 1}/${ps.redo.length}</span>` : ''}<div class="qb-acts">${A.askBtn('data-act="askteacher"')}${A.reportBtn({ where: `Buổi ${S.no} · Phần ${L.part + 1} (${part().name}) · Hoạt động ${ps.qi + 1}`, key: CID === A.MAIN_COURSE ? 'VSTEP_SESSIONS' : 'COURSE_SESSIONS', path: (CID === A.MAIN_COURSE ? [] : [CID]).concat([SS.indexOf(S), 'parts', L.part, 'pages', ps.qi]) })}</div></div>
-          <h3>${esc(prompt)}</h3>${G.checked ? '' : A.buddySay('think', ps.qi + L.part)}${sub}${q.s ? `<div class="sent">${esc(q.s)}</div>` : ''}
+        <div class="qb"><div class="row" style="align-items:flex-start"><span class="tag up ${(KIND[q.kind] || ['', 't-gray'])[1]}">${esc(label)}</span>${L.redoN ? `<span class="tag t-amb">Ôn câu sai ${L.redoAt}/${L.redoN}</span>` : ps.redo && ps.redo.includes(ps.qi) ? `<span class="tag t-amb">Làm lại câu sai ${ps.redo.indexOf(ps.qi) + 1}/${ps.redo.length}</span>` : ''}<div class="qb-acts">${A.askBtn('data-act="askteacher"')}${A.reportBtn({ where: `Buổi ${S.no} · Phần ${L.part + 1} (${part().name}) · Hoạt động ${ps.qi + 1}`, key: CID === A.MAIN_COURSE ? 'VSTEP_SESSIONS' : 'COURSE_SESSIONS', path: (CID === A.MAIN_COURSE ? [] : [CID]).concat([SS.indexOf(S), 'parts', L.part, 'pages', ps.qi]) })}</div></div>
+          <h3>${esc(prompt)}</h3>${G.checked ? '' : A.buddySay('think', ps.qi + L.part)}${sub}${q.ctx ? `<div class="sent">${esc(q.ctx)}</div>` : ''}${showS ? `<div class="sent">${esc(q.s)}</div>` : ''}${q.img ? `<div class="pic"><img src="${esc(q.img)}" alt="" loading="lazy"></div>` : ''}
           ${q.pic && A.art[q.pic] ? `<div class="pic"><div>${A.art[q.pic]()}</div></div>` : ''}
           ${q.kind === 'mc' && (q.passage || q.audio) ? '' : ''}</div>
         ${body(q)}
@@ -295,6 +308,7 @@
         else if (q.kind === 'speak') { head += 'Câu trả lời mẫu'; bodyT = q.sample; }
         else if (q.kind === 'write') { head += 'Bài mẫu'; bodyT = q.sample; }
         else if (q.kind === 'match') { head += 'Nối cặp'; bodyT = q.pairs.map((x) => x[0] + ' – ' + x[1]).join(' · '); }
+        else if (QT(q.kind)) { head += A.qt.name(q.kind); bodyT = A.qt.answerText(q) + (q.ex ? '\n' + q.ex : ''); }
         else if (q.kind === 'order' || q.kind === 'type') head += q.a;
         else head += 'ABCD'[q.a] + '. ' + q.opts[q.a];
         return `<div class="ans"><b>${esc(head)}</b><p style="white-space:pre-line">${esc(bodyT)}</p></div>`;
@@ -326,9 +340,9 @@
     /* ---------- hành động ---------- */
     function finish(right, gain) {
       const ps = PS(L.part), q = page();
-      const soft = ['cards', 'speak', 'write'].includes(q.kind);
+      const soft = ['cards', 'speak', 'write'].includes(q.kind) || (q.kind === 'ar' && A.qt.soft(q, QX()));
       ps.res[ps.qi] = right; G.checked = true; G.res = right;
-      if (A.mistakes) A.mistakes.record(sid, L.part, ps.qi, q, right, G);
+      if (A.mistakes && !soft) A.mistakes.record(sid, L.part, ps.qi, q, right, G);
       if (!soft) { ps.streak = right ? ps.streak + 1 : 0; ps.best = Math.max(ps.best, ps.streak); }
       G.gain = right ? (gain != null ? gain : 10 + (ps.streak >= 3 ? 5 : 0)) : 0;
       ps.xp += G.gain; store.addXP(G.gain);
@@ -355,7 +369,9 @@
     function check() {
       const q = page(); if (!q || G.checked || !canCheck(q)) return;
       stopAll(); G.running = false; G.playing = false;
-      if (q.kind === 'mc' || q.kind === 'theory' || q.kind === 'dialogue') finish(G.picked === q.a);
+      if (q.kind === 'ar' && A.qt.soft(q, QX())) finish(true, 10);
+      else if (QT(q.kind)) { const pp = A.qt.partial(q, QX()); finish(A.qt.grade(q, QX()), pp ? pp.right * 5 + 5 : null); }
+      else if (q.kind === 'mc' || q.kind === 'theory' || q.kind === 'dialogue') finish(G.picked === q.a);
       else if (q.kind === 'order') finish(norm(G.sel.map((i) => q.bank[i]).join(' ')) === norm(q.a));
       else if (q.kind === 'type') finish(q.acc.some((a) => norm(a) === norm(G.typed)));
       else if (q.kind === 'cards') finish(true, 5);
@@ -448,7 +464,8 @@
           return;
         }
         const q = page(), ps = PS(L.part);
-        if (d.pick != null && !G.checked) G.picked = +d.pick;
+        if (d.qa && QT(q.kind)) { if (G.checked && !['pplay', 'pscript', 'arplay'].includes(d.qa)) return; if (!A.qt.click(q, QX(), d, draw)) return; if (d.qa === 'pplay' || d.qa === 'arplay') G.playing = false; }
+        else if (d.pick != null && !G.checked) G.picked = +d.pick;
         else if (d.add != null && !G.checked && !G.sel.includes(+d.add)) G.sel.push(+d.add);
         else if (d.rm != null && !G.checked) G.sel.splice(+d.rm, 1);
         else if (d.flip != null) { const i = +d.flip; if (!G.flipped.includes(i)) G.flipped.push(i); }
@@ -490,6 +507,7 @@
       },
       onInput(e) {
         const t = e.target;
+        if (t.dataset && t.dataset.qin != null) { if (!G.checked && page() && QT(page().kind)) { A.qt.input(page(), QX(), t); updateCheck(); } return; }
         if (t.id === 'ans') { G.typed = t.value; updateCheck(); }
         if (t.id === 'essay') {
           G.text = t.value; const n = A.words(G.text), q = page(), wc = document.getElementById('wc');
