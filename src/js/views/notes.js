@@ -34,7 +34,7 @@
     const TABS = [['vocab', 'Sổ từ vựng'], ['grammar', 'Sổ ngữ pháp'], ['wrong', 'Sổ câu sai']].filter((t) => H[t[0]]);
     const mf = { sk: 'all', st: 'open' };
     const wrongHTML = () => { const list = A.mistakes.items(S), n = list.filter((x) => x.st === 'open').length;
-      return `${n ? `<div class="ws-top"><p class="nt-sum">Còn <b>${n}</b> câu sai trong buổi này</p><button class="btn btn-sm b-r" data-mk="all:${S.id}">${icon.redo(15)} Làm lại cả ${n} câu</button></div>` : ''}${A.mistakes.listHTML(list, mf, 'ses')}
+      return `${n ? `<div class="ws-top"><p class="nt-sum">Còn <b>${n}</b> câu sai trong buổi này</p><button class="btn btn-sm b-r" data-mk="all:${S.id}">${icon.redo(15)} Sửa câu sai <i class="ws-badge">${n}</i></button></div>` : ''}${A.mistakes.listHTML(list, mf, 'ses')}
         <a class="btn b-o btn-sm" href="${A.url.mistakes()}">${icon.redo(16)} Mở Sổ câu sai của cả khóa</a>`; };
     if (open) open.close();
     const prev = document.activeElement;

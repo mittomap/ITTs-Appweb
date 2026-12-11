@@ -116,7 +116,7 @@
         const open = list.filter((x) => x.st === 'open').length, one = f.ses !== 'all' && A.findSession(f.ses);
         return `<div class="stack ws-page">
           <section class="card pad ws-head"><div><div class="eyebrow">Khóa ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}</div><h2>Sổ câu sai</h2><p class="muted">Mọi câu bạn làm sai trong các buổi học đều nằm ở đây, kèm đáp án đúng và giải thích. Làm lại cho tới khi đúng thì câu tự sang mục Đã xong.</p></div>
-            ${one && open ? `<button class="btn b-r" data-mk="all:${one.id}">${icon.redo(16)} Làm lại ${open} câu của Buổi ${one.no}</button>` : ''}</section>
+            ${one && open ? `<button class="btn b-r" data-mk="all:${one.id}">${icon.redo(16)} Sửa câu sai Buổi ${one.no} <i class="ws-badge">${open}</i></button>` : ''}</section>
           ${SS.length > 1 ? `<div class="ws-f">${[['all', 'Mọi buổi']].concat(SS.map((S) => [S.id, 'Buổi ' + S.no])).map((x) => `<button class="ws-chip" data-mkf="ses:${x[0]}" aria-pressed="${f.ses === x[0]}">${x[1]}</button>`).join('')}</div>` : ''}
           <div class="card pad">${A.mistakes.listHTML(list, f, 'all')}</div></div>`;
       },

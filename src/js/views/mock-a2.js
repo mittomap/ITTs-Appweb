@@ -114,6 +114,7 @@
       return `<div class="stack mk-res"><section class="card pad score">${cam(pct >= 60 ? 'happy' : 'sad', 84)}<div><div class="eyebrow">Kết quả thi thử A2</div><div class="big">${R + L}<small style="font-size:20px;color:var(--mute)">/${tot}</small></div><p class="muted">Đúng ${pct}% phần Đọc và Nghe. Phần Viết tự đối chiếu với câu mẫu và bài mẫu.</p></div><div class="chips" style="margin-left:auto"><button class="btn b-o" data-act="again">Thi lại</button><a class="btn b-r" href="#/thi-thu">Đề khác</a></div></section>
         ${A.clk.note(A.clk.sum(D.clk))}<div class="mk-scores">${box('reading', R + '/' + SX[0].qs.length, 'câu đúng')}${box('listening', L + '/' + SX[1].qs.length, 'câu đúng')}${box('writing', '3 phần', 'xem bài mẫu bên dưới')}</div>
         <div class="mk-note-row"><p class="muted mk-note">Phần Viết hãy tự đối chiếu với câu mẫu và bài mẫu, hoặc gửi cho Tutor chấm và chữa chi tiết.</p>${A.comboBtn()}</div>
+        ${A.wbook && A.wbook.count('m', T.id) ? `<div class="ws-res">${A.wbook.link('m', T.id)}<span class="muted">Ôn lại các câu Đọc, Nghe làm sai của đề này, làm lại ngay trong sổ.</span></div>` : ''}
         <div class="mk-tabs">${SX.map((s, i) => `<button data-rev="${i}" aria-pressed="${rv === i}">Xem lại ${NAMES[s.k]}</button>`).join('')}</div>
         ${section(rv, true)}</div>`;
     }
@@ -134,8 +135,21 @@
     }
     function nextSec() {
       stop(); sure = false; D.sec++; D.tab = 0;
-      if (isDone()) { D.rev = 0; const R = score(0), L = score(1), tot = SX[0].qs.length + SX[1].qs.length; store.addTest({ id: T.id, title: 'Thi thử A2 · ' + T.title + ' (Đọc + Nghe)', skill: 'mock', score10: Math.round((R + L) / tot * 20) / 2, flags: A.clk.sum(D.clk) }); store.addXP((R + L) * 3 + 30); }
+      if (isDone()) { D.rev = 0; const R = score(0), L = score(1), tot = SX[0].qs.length + SX[1].qs.length; store.addTest({ id: T.id, title: 'Thi thử A2 · ' + T.title + ' (Đọc + Nghe)', skill: 'mock', score10: Math.round((R + L) / tot * 20) / 2, flags: A.clk.sum(D.clk) }); store.addXP((R + L) * 3 + 30); wrongs(); }
       save(); draw(false); scrollTo({ top: 0 }); startTimer();
+    }
+    /* Sổ câu sai của Thi thử: ghi từng câu Đọc, Nghe (Viết tự chấm nên không đưa vào) */
+    function wrongs() {
+      if (!A.wbook) return;
+      SX.forEach((S, si) => { if (S.k === 'writing') return; S.parts.forEach((P, pi) => P.items.forEach((q) => {
+        const v = D.ans[si][q.n], base = { src: T.id, src_t: T.title, src_o: A.MOCKS.indexOf(T), sk: NAMES[S.k], qn: q.n, ty: P.title, o: si * 100 + q.n, ex: q.ex, ctx: { k: 'a2', id: T.id, si, pi }, au: S.k === 'listening' ? (q.audio || P.audio || null) : null };
+        A.wbook.note('m', T.id + ':' + S.k[0].toUpperCase() + q.n, correct(q, v), () => {
+          if (q.kind === 'fl') return Object.assign({ q: q.label + (q.pre || q.suf ? ` (${q.pre || ''}…${q.suf || ''})` : ''), ans: q.ans, u: v || '' }, base);
+          if (q.kind === 'mt') { const L = P.notices.map((x) => x[0]); return Object.assign({ q: q.q, opts: P.notices.map((x) => x[0] + ' – ' + x[1].split('\n')[0]), letters: true, a: L.indexOf(q.a), u: v ? (P.notices.find((x) => x[0] === v) || [v])[0] : '' }, base); }
+          return Object.assign({ q: q.q || 'Chỗ trống (' + q.n + ') trong đoạn văn', opts: q.opts, a: q.a, u: v == null ? '' : q.opts[v] }, base);
+        });
+      })); });
+      A.wbook.save();
     }
     function audioText(g) { for (const S of SX) for (const P of S.parts) { if (P.g === g) return P.audio; const it = P.items.find((q) => q.g === g); if (it) return it.audio; } return ''; }
     const mark = (n, v) => { const el = document.getElementById('nq' + n); if (el) el.classList.toggle('ok', v != null && v !== ''); };
