@@ -190,7 +190,7 @@
       onClick(b) {
         const d = b.dataset;
         if (d.lv) { lv = d.lv; sessionStorage.setItem('itts-write-lv', lv); return true; }
-        if (d.how) { go('#/write/' + d.how); return; }
+        if (d.how) { go(A.url.write(d.how)); return; }
         if (b.hasAttribute('data-hint') && cur) {
           const T = nz(cur.text), inp = document.getElementById('cp-in'), U = nz(inp ? inp.value : '');
           let k = 0; while (k < U.length && U[k] === T[k]) k++;

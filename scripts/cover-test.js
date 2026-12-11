@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
   for (const file of ['index.html', 'dev.html']) {
     const p = await (await b.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
     p.on('pageerror', (e) => errs.push(file + ': ' + e.message));
-    for (const r of ['#/', '#/courses', '#/course/vstep-b1', '#/course/vstep-a2', '#/practice', '#/progress', '#/profile']) {
+    for (const r of ['#/', '#/courses', '#/course/vstep-b1', '#/khoa-hoc/vstep-a2', '#/practice', '#/progress', '#/profile']) {
       await p.goto(`http://localhost:8765/${file}${r}`); await p.waitForTimeout(400);
     }
     await p.goto(`http://localhost:8765/${file}#/courses`); await p.waitForSelector('.course-card');
@@ -24,7 +24,7 @@ const { chromium } = require('playwright');
     ok(r.dup === 0, `${file}: thân thẻ không còn ô logo / huy hiệu trình độ`);
     ok(r.ids === r.pats, `${file}: id hoa văn không trùng`);
     // ảnh bìa từ admin (bản nháp xem trước), rồi link hỏng
-    const setCover = async (url) => { await p.evaluate((url) => { const C = App.COURSES.map((x) => Object.assign({}, x)); C.find((x) => x.id === 'vstep-a2').cover = url; localStorage.setItem('itts-admin-draft', JSON.stringify({ COURSES: C })); }, url); await p.reload(); await p.waitForSelector('.course-card'); await p.waitForTimeout(600); return p.evaluate(() => { const a = document.querySelector('a[href="#/course/vstep-a2"] .c-cover'); return { cls: a.className, img: !!a.querySelector('img'), svg: !!a.querySelector('svg') }; }); };
+    const setCover = async (url) => { await p.evaluate((url) => { const C = App.COURSES.map((x) => Object.assign({}, x)); C.find((x) => x.id === 'vstep-a2').cover = url; localStorage.setItem('itts-admin-draft', JSON.stringify({ COURSES: C })); }, url); await p.reload(); await p.waitForSelector('.course-card'); await p.waitForTimeout(600); return p.evaluate(() => { const a = document.querySelector('a[href="#/khoa-hoc/vstep-a2"] .c-cover'); return { cls: a.className, img: !!a.querySelector('img'), svg: !!a.querySelector('svg') }; }); };
     const u = await setCover('assets/logo.png');
     ok(u.cls.includes('has-img') && u.img && !u.svg, `${file}: ảnh bìa từ admin hiển thị thay bìa mặc định`);
     const bad = await setCover('nope/missing.png');
