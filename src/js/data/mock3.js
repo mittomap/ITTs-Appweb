@@ -2,7 +2,7 @@
 (function (A) {
   A.MOCKS = A.MOCKS || [];
   A.MOCKS.push({
-    id: 'mock-3', no: 3, title: 'Đề thi thử số 3', theme: 'Sức khỏe và môi trường',
+    id: 'mock-3', course: 'vstep-ld', no: 3, title: 'Đề thi thử số 3', theme: 'Sức khỏe và môi trường',
     L: {
       p1: [
         ['Good morning, shoppers. Today only, all fruit and vegetables are fifteen percent cheaper if you pay with our store card. The offer does not include imported apples.', 'Which item is NOT included in the offer?', ['Local vegetables', 'Imported apples', 'Bananas', 'All fruit'], 1, '“does not include imported apples”.'],

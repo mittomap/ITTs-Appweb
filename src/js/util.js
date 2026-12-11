@@ -66,6 +66,9 @@ window.App = window.App || {};
     writing: { name: 'Viết', en: 'Writing', icon: 'pen', tag: 't-amb', color: '#B26A00', tint: 'var(--ambT)' },
     speaking: { name: 'Nói', en: 'Speaking', icon: 'mic', tag: 't-red', color: '#E11D2A', tint: 'var(--redT)' }
   };
+  /* Core (Ngữ pháp & Từ vựng) chỉ có ở APTIS: để riêng, không lẫn vào 4 kỹ năng VSTEP; A.skMeta lấy được cả hai */
+  A.coreMeta = { name: 'Core', en: 'Grammar & Vocabulary', icon: 'cards', tag: 't-grn', color: '#137A42', tint: 'var(--grnT)' };
+  A.skMeta = (k) => A.skillMeta[k] || (k === 'core' ? A.coreMeta : A.skillMeta.reading);
 
   /* Linh vật quả cam (giữ từ thiết kế gốc) */
   A.cam = (mood, sz = 56) => `<svg class="mascot" width="${sz}" height="${sz}" viewBox="0 0 56 56" aria-hidden="true" style="flex:none"><ellipse cx="28" cy="31" rx="24" ry="22" fill="#FF8A3D"/><path d="M20 10c2-6 8-7 9-2" fill="none" stroke="#2F9E44" stroke-width="3" stroke-linecap="round"/>` +

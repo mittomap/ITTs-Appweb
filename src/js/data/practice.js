@@ -2,7 +2,7 @@
 (function (A) {
   A.PRACTICE = [
     {
-      id: 'reading-1', skill: 'reading', title: 'Reading mini test 1', mins: 12, level: 'B1–B2',
+      id: 'reading-1', course: 'vstep-b1', skill: 'reading', title: 'Reading mini test 1', mins: 12, level: 'B1–B2',
       desc: '1 bài đọc, 6 câu hỏi: ý chính, chi tiết, từ vựng trong ngữ cảnh, suy luận.',
       passage: { title: 'The rise of urban gardens', text: [
         'In many Vietnamese cities, people are turning rooftops, balconies and small empty spaces into gardens. In Ho Chi Minh City alone, the number of rooftop gardens has grown quickly over the last ten years, as more families worry about the safety of vegetables sold in markets.',
@@ -20,7 +20,7 @@
       ]
     },
     {
-      id: 'listening-1', skill: 'listening', title: 'Listening mini test 1', mins: 10, level: 'B1',
+      id: 'listening-1', course: 'vstep-b1', skill: 'listening', title: 'Listening mini test 1', mins: 10, level: 'B1',
       desc: '5 câu dạng Part 1 và Part 2: thông báo ngắn và hội thoại. Bấm nghe từng đoạn.',
       qs: [
         { audio: 'Customers are reminded that the shop no longer accepts cheques. You can pay by cash or by card at any till.', p: 'Which payment method is NOT accepted?', opts: ['Cash', 'Card', 'Cheque', 'All are accepted'], a: 2, ex: '“no longer accepts cheques”.' },
@@ -31,21 +31,21 @@
       ]
     },
     {
-      id: 'writing-1', skill: 'writing', title: 'Writing Task 1 – Email', mins: 20, level: 'B1–B2', min: 120,
+      id: 'writing-1', course: 'vstep-b1', skill: 'writing', title: 'Writing Task 1 – Email', mins: 20, level: 'B1–B2', min: 120,
       desc: 'Viết thư/email khoảng 120 từ. Có bộ đếm từ, đồng hồ và tiêu chí tự chấm.',
       prompt: 'You have just moved to a new city for work. Your friend, Nam, wrote to you: “How is your new life? What is your new job like, and what do you do in your free time?” Write an email to Nam. You should write at least 120 words.',
       checks: ['Trả lời đủ các ý của đề', 'Đúng định dạng thư (chào, mở, thân, kết)', 'Đa dạng cấu trúc câu', 'Dùng từ nối (however, because, so…)', 'Ít lỗi ngữ pháp, chính tả'],
       sample: 'Hi Nam,\n\nThanks for your email. Sorry I didn’t write sooner, but I’ve been really busy since I moved to Da Nang.\n\nMy new job is great. I work for a travel company, so I spend most of the day answering customers’ emails and planning tours. My colleagues are friendly and always ready to help me. However, I sometimes have to work late in the peak season.\n\nIn my free time, I usually go swimming at My Khe beach, which is only ten minutes from my flat. At the weekend, I often explore the city with my new friends and try local food like mi Quang.\n\nWhy don’t you come and visit me next month? I’d love to show you around.\n\nBest wishes,\nLan'
     },
     {
-      id: 'writing-2', skill: 'writing', title: 'Writing Task 2 – Essay', mins: 40, level: 'B2–C1', min: 250,
+      id: 'writing-2', course: 'vstep-ld', skill: 'writing', title: 'Writing Task 2 – Essay', mins: 40, level: 'B2–C1', min: 250,
       desc: 'Viết bài luận khoảng 250 từ, nêu quan điểm và lập luận có ví dụ.',
       prompt: 'Some people think that students should study online at home, while others believe that studying in a classroom is better. Discuss both views and give your own opinion. You should write at least 250 words.',
       checks: ['Mở bài nêu rõ quan điểm', 'Mỗi đoạn thân bài có 1 ý chính + ví dụ', 'Có kết luận', 'Từ nối mạch lạc', 'Từ vựng học thuật, ít lỗi'],
       sample: 'Mở bài: Diễn đạt lại đề + nêu quan điểm (ví dụ: học kết hợp là tốt nhất).\nThân bài 1: Lợi ích của học trực tuyến – linh hoạt thời gian, tiết kiệm chi phí đi lại, học lại bài giảng; ví dụ cụ thể.\nThân bài 2: Lợi ích của học trên lớp – tương tác trực tiếp, kỷ luật, kỹ năng xã hội; ví dụ cụ thể.\nKết luận: Tóm tắt hai phía và nhắc lại quan điểm của bạn.'
     },
     {
-      id: 'speaking-1', skill: 'speaking', title: 'Speaking – 3 phần', mins: 12, level: 'B1–C1',
+      id: 'speaking-1', course: 'vstep-ld', skill: 'speaking', title: 'Speaking – 3 phần', mins: 12, level: 'B1–C1',
       desc: 'Tương tác xã hội, thảo luận giải pháp, phát triển chủ đề. Có đồng hồ chuẩn bị và nói.',
       stages: [
         { part: 'Part 1 – Social interaction', q: 'Let’s talk about your free time. What do you usually do at the weekend?', prep: 0, lim: 30 },

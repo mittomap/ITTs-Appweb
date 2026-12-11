@@ -4,7 +4,7 @@
   /* ---------- Thêm đề luyện ---------- */
   A.PRACTICE.push(
     {
-      id: 'reading-2', skill: 'reading', title: 'Reading mini test 2', mins: 12, level: 'B1',
+      id: 'reading-2', course: 'vstep-b1', skill: 'reading', title: 'Reading mini test 2', mins: 12, level: 'B1',
       desc: '1 bài đọc về làm việc từ xa, 6 câu hỏi: chi tiết, từ vựng, quan điểm tác giả.',
       passage: { title: 'Working from home: a new normal?', text: [
         'A few years ago, working from home was rare in Vietnam. Today, many companies, especially in technology and marketing, allow staff to work remotely for two or three days a week.',
@@ -22,7 +22,7 @@
       ]
     },
     {
-      id: 'reading-3', skill: 'reading', title: 'Reading mini test 3', mins: 14, level: 'B2',
+      id: 'reading-3', course: 'vstep-b2', skill: 'reading', title: 'Reading mini test 3', mins: 14, level: 'B2',
       desc: '1 bài đọc về rác thải nhựa, 6 câu hỏi: ý chính, suy luận, mục đích đoạn văn.',
       passage: { title: 'Saying no to single-use plastic', text: [
         'Every day, Vietnamese households throw away thousands of tonnes of plastic bags, cups and straws. Because most of this waste is used only once, environmental groups call it “single-use plastic”.',
@@ -40,7 +40,7 @@
       ]
     },
     {
-      id: 'listening-2', skill: 'listening', title: 'Listening mini test 2', mins: 10, level: 'B1',
+      id: 'listening-2', course: 'vstep-b1', skill: 'listening', title: 'Listening mini test 2', mins: 10, level: 'B1',
       desc: '5 câu: thông báo ở trường, sân bay và hội thoại đặt lịch.',
       qs: [
         { audio: 'Attention students. The library will close early today, at four thirty, because of staff training. It will open as usual tomorrow at seven.', p: 'What time will the library close today?', opts: ['4:00', '4:30', '7:00', '7:30'], a: 1, ex: '“close early today, at four thirty”.' },
@@ -51,7 +51,7 @@
       ]
     },
     {
-      id: 'listening-3', skill: 'listening', title: 'Listening mini test 3', mins: 12, level: 'B2',
+      id: 'listening-3', course: 'vstep-b2', skill: 'listening', title: 'Listening mini test 3', mins: 12, level: 'B2',
       desc: '5 câu dạng Part 3: bài nói ngắn về sức khỏe và thói quen ngủ.',
       qs: [
         { audio: 'Today I want to talk about sleep. Research shows that adults need between seven and nine hours of sleep a night, yet one in three people regularly get less than six.', p: 'How many hours of sleep do adults need?', opts: ['5 to 6', '6 to 7', '7 to 9', '9 to 10'], a: 2, ex: '“between seven and nine hours”.' },
@@ -62,21 +62,21 @@
       ]
     },
     {
-      id: 'writing-3', skill: 'writing', title: 'Writing Task 1 – Email phàn nàn', mins: 20, level: 'B1–B2', min: 120,
+      id: 'writing-3', course: 'vstep-b1', skill: 'writing', title: 'Writing Task 1 – Email phàn nàn', mins: 20, level: 'B1–B2', min: 120,
       desc: 'Viết email phàn nàn lịch sự khoảng 120 từ, nêu vấn đề và đề xuất cách giải quyết.',
       prompt: 'You bought a pair of headphones online, but they stopped working after one week. Write an email to the shop. In your email, explain what you bought, describe the problem and say what you want the shop to do. You should write at least 120 words.',
       checks: ['Nêu rõ sản phẩm và thời gian mua', 'Mô tả vấn đề cụ thể', 'Nêu yêu cầu (đổi, trả, hoàn tiền)', 'Giọng văn lịch sự, trang trọng', 'Có lời chào và kết thư phù hợp'],
       sample: 'Dear Sir or Madam,\n\nI am writing to complain about a pair of wireless headphones that I bought from your website on 2nd March (order number 4581).\n\nAt first, the headphones worked well. However, after only one week, the left side stopped producing any sound, even when fully charged. I have tried connecting them to two different phones, but the problem is still there.\n\nAs the headphones are still under warranty, I would like you to replace them with a new pair. If this is not possible, I would prefer a full refund.\n\nI have attached a copy of my receipt. I look forward to hearing from you soon.\n\nYours faithfully,\nMinh Tran'
     },
     {
-      id: 'writing-4', skill: 'writing', title: 'Writing Task 2 – Essay công nghệ', mins: 40, level: 'B2–C1', min: 250,
+      id: 'writing-4', course: 'vstep-ld', skill: 'writing', title: 'Writing Task 2 – Essay công nghệ', mins: 40, level: 'B2–C1', min: 250,
       desc: 'Bài luận quan điểm khoảng 250 từ về điện thoại thông minh và trẻ em.',
       prompt: 'Many children now have their own smartphones at a young age. Do the advantages of this outweigh the disadvantages? Give reasons and examples. You should write at least 250 words.',
       checks: ['Trả lời thẳng câu hỏi ở mở bài', 'Cân nhắc cả lợi và hại', 'Ví dụ cụ thể', 'Kết luận nhất quán với mở bài', 'Từ nối và từ vựng chủ đề công nghệ'],
       sample: 'Mở bài: Ngày càng nhiều trẻ có điện thoại riêng; quan điểm: tác hại lớn hơn lợi ích nếu không có giới hạn.\nThân bài 1 (lợi ích): liên lạc với bố mẹ, an toàn; học trực tuyến, tra cứu nhanh. Ví dụ: ứng dụng học từ vựng.\nThân bài 2 (tác hại): nghiện mạng xã hội, giảm vận động, ảnh hưởng giấc ngủ; nguy cơ gặp nội dung xấu. Ví dụ: trẻ thức khuya chơi game.\nKết bài: Tác hại lớn hơn; nên chờ đến tuổi lớn hơn hoặc dùng điện thoại có giới hạn, bố mẹ quản lý thời gian.'
     },
     {
-      id: 'speaking-2', skill: 'speaking', title: 'Speaking – chủ đề du lịch', mins: 12, level: 'B1–B2',
+      id: 'speaking-2', course: 'vstep-b1', skill: 'speaking', title: 'Speaking – chủ đề du lịch', mins: 12, level: 'B1–B2',
       desc: 'Bộ câu hỏi 3 phần về du lịch và quê hương, có đồng hồ chuẩn bị và nói.',
       stages: [
         { part: 'Part 1 – Social interaction', q: 'Let’s talk about travel. Where did you go on your last holiday?', prep: 0, lim: 30 },

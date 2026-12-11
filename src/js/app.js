@@ -29,7 +29,7 @@
     [/^#\/thi-thu\/so-cau-sai$/, () => A.views.wbook('m')],
     [/^#\/luyen-tap\/luyen-nhanh$/, () => A.views.drill('daily')],
     [/^#\/luyen-tap\/dang-cau\/([\w-]+)$/, (m) => A.views.drill(ID.drill(m[1]))],
-    [/^#\/luyen-tap\/(doc|nghe|viet|noi)\/([^/]+)(\/khong-bam-gio)?$/, (m) => A.views.exam(ID.exam(m[1], m[2]), m[3] ? 'luyen' : undefined)],
+    [/^#\/luyen-tap\/(core|doc|nghe|viet|noi)\/([^/]+)(\/khong-bam-gio)?$/, (m) => A.views.exam(ID.exam(m[1], m[2]), m[3] ? 'luyen' : undefined)],
     [/^#\/thi-thu$/, () => A.views.mocks()],
     [/^#\/thi-thu\/([^/]+)$/, (m) => A.views.mock(ID.mock(m[1]))],
     [/^#\/module$/, () => A.views.more()],

@@ -23,7 +23,7 @@
     const [k, id] = key.split(':');
     if (k === 's') { const s = A.findSession(id); return s && { key, kind: 'learn', ic: 'book', title: `Học Buổi ${s.no}: ${s.title}`, mins: A.pace ? A.pace.mins(s.mins || 45) : s.mins || 45, href: A.url.lesson(id), done: () => A.sessionStats(s).done }; }
     if (k === 'p' || k === 'pr') {
-      const T = A.PRACTICE.find((x) => x.id === id); if (!T) return null; const m = A.skillMeta[T.skill];
+      const T = A.PRACTICE.find((x) => x.id === id); if (!T) return null; const m = A.skMeta(T.skill);
       return { key, kind: T.skill, ic: m.icon, title: `${k === 'pr' ? 'Làm lại đề' : 'Luyện đề'} ${m.name}: ${T.title}`, mins: T.mins + 5, href: A.url.exam(id), note: T.skill === 'speaking' ? 'Ghi âm và tự chấm' : 'Có bộ đếm, xem nhận xét thời gian sau khi nộp', done: () => tested(id, k === 'pr' ? P().day : null) };
     }
     if (k === 'm1' || k === 'm2') {
@@ -41,7 +41,7 @@
   /* Thứ tự đề luyện: kỹ năng yếu trước (xoay vòng các kỹ năng), trong mỗi kỹ năng ưu tiên độ khó gần mục tiêu */
   function practiceOrder() {
     const tn = { B1: 1, B2: 2, C1: 3 }[prof().target] || 2, tests = store.get().tests;
-    const pool = A.PRACTICE.filter((T) => !tested(T.id) && !(tn === 1 && A.diff(T.level).n === 3));
+    const pool = A.PRACTICE.filter((T) => (A.isV35(T) || (A.examOf(T) === 'VSTEP' && A.courseOfT(T) !== 'vstep-a2')) && !tested(T.id) && !(tn === 1 && A.diff(T.level).n === 3));
     const sc = (k) => { const L = tests.filter((t) => t.skill === k && t.score10 != null); return L.length ? L.reduce((s, t) => s + t.score10, 0) / L.length : 5.5; };
     const skills = Object.keys(A.skillMeta).sort((a, b) => sc(a) - sc(b));
     const by = skills.map((k) => pool.filter((T) => T.skill === k).sort((x, y) => Math.abs(A.diff(x.level).n - tn) - Math.abs(A.diff(y.level).n - tn) || A.diff(x.level).n - A.diff(y.level).n));

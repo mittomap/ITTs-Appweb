@@ -67,6 +67,23 @@
     { skill: 'writing', time: '60 phút', parts: '2 bài', what: 'Bài 1: thư/email khoảng 120 từ (1/3 điểm). Bài 2: bài luận khoảng 250 từ (2/3 điểm)' },
     { skill: 'speaking', time: '12 phút', parts: '3 phần', what: 'Tương tác xã hội, thảo luận giải pháp, phát triển chủ đề' }
   ];
+  A.APTIS_FORMAT = [
+    { skill: 'core', time: '25 phút', parts: '50 câu, mỗi câu 3 phương án', what: '25 câu ngữ pháp và 25 câu từ vựng (đồng nghĩa, định nghĩa, điền câu, kết hợp từ)' },
+    { skill: 'reading', time: '35 phút', parts: '4 phần', what: 'Điền từ vào email, sắp xếp câu, ghép ý kiến, chọn tiêu đề cho đoạn của bài dài' },
+    { skill: 'listening', time: '~40 phút', parts: '4 phần, nghe tối đa 2 lần', what: 'Nhận diện thông tin, ghép người nói, ý kiến của Man / Woman / Both, bài nói dài' },
+    { skill: 'writing', time: '50 phút', parts: '4 phần', what: 'Điền mẫu đơn, 20–30 từ, trả lời 3 câu trong nhóm chat, email thân mật ~50 từ và trang trọng 120–150 từ' },
+    { skill: 'speaking', time: '12 phút', parts: '4 phần', what: 'Trả lời về bản thân, tả ảnh, so sánh 2 ảnh, thảo luận chủ đề trừu tượng (chuẩn bị 1 phút, nói 2 phút)' }
+  ];
+  /* Đề luyện tập / thi thử thuộc khóa nào và kỳ thi nào: trường course; thiếu thì suy theo kỳ thi + trình độ (giống trang soạn) */
+  A.courseOfT = (T) => {
+    if (!T) return '';
+    if (T.course && A.findCourse(T.course)) return T.course;
+    const ex = String(T.exam || 'VSTEP').toLowerCase(), lv = String(T.level || '').split(/[–-]/)[0].trim().toLowerCase();
+    return A.findCourse(ex + '-' + lv) ? ex + '-' + lv : ex === 'vstep' ? A.MAIN_COURSE : '';
+  };
+  /* Đề Đọc/Nghe VSTEP bậc 3-5: dùng cho thống kê và luyện theo dạng câu */
+  A.isV35 = (T) => (T.skill === 'reading' || T.skill === 'listening') && A.examOf(T) === 'VSTEP' && A.courseOfT(T) !== 'vstep-a2';
+  A.examOf = (T) => { const c = A.findCourse(A.courseOfT(T)); return T.exam || (c && c.exam) || 'VSTEP'; };
   A.VSTEP_LEVELS = [
     { band: 'Dưới 4.0', level: 'Không xét', note: 'Chưa đạt B1' },
     { band: '4.0 – 5.5', level: 'B1', note: 'Giao tiếp các tình huống quen thuộc' },

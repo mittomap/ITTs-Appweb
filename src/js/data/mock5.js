@@ -2,7 +2,7 @@
 (function (A) {
   A.MOCKS = A.MOCKS || [];
   A.MOCKS.push({
-    id: 'mock-5', no: 5, level: 'A2', title: 'Đề thi thử số 5 · A2', theme: 'Cuộc sống hằng ngày',
+    id: 'mock-5', course: 'vstep-a2', no: 5, level: 'A2', title: 'Đề thi thử số 5 · A2', theme: 'Cuộc sống hằng ngày',
     secs: [
       { k: 'reading', mins: 40, parts: [
         { type: 'cloze', title: 'Part 1', note: 'Read the passage. Choose the best word (A, B or C) for each space (1–8).',

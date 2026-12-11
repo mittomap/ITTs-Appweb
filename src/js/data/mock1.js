@@ -2,7 +2,7 @@
 (function (A) {
   A.MOCKS = A.MOCKS || [];
   A.MOCKS.push({
-    id: 'mock-1', no: 1, title: 'Đề thi thử số 1', theme: 'Cuộc sống đô thị',
+    id: 'mock-1', course: 'vstep-b1', no: 1, title: 'Đề thi thử số 1', theme: 'Cuộc sống đô thị',
     L: {
       p1: [
         ['Attention, please. The 9:15 train to Hai Phong will now leave from platform four instead of platform two. Passengers for Hai Phong, please go to platform four.', 'Where will the Hai Phong train leave from?', ['Platform 2', 'Platform 4', 'Platform 9', 'Platform 15'], 1, '“will now leave from platform four instead of platform two”.'],

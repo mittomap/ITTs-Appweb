@@ -2,7 +2,7 @@
 (function (A) {
   A.MOCKS = A.MOCKS || [];
   A.MOCKS.push({
-    id: 'mock-4', no: 4, title: 'Đề thi thử số 4', theme: 'Công nghệ và du lịch',
+    id: 'mock-4', course: 'vstep-ld', no: 4, title: 'Đề thi thử số 4', theme: 'Công nghệ và du lịch',
     L: {
       p1: [
         ['Welcome to Hoi An Ancient Town. Please note that from seven p.m., motorbikes are not allowed in the old streets. You can park at the car park next to the market.', 'What is not allowed after 7 p.m.?', ['Walking in the old streets', 'Riding motorbikes in the old streets', 'Parking near the market', 'Visiting shops'], 1, '“motorbikes are not allowed in the old streets”.'],

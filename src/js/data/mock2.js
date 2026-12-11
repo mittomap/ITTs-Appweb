@@ -2,7 +2,7 @@
 (function (A) {
   A.MOCKS = A.MOCKS || [];
   A.MOCKS.push({
-    id: 'mock-2', no: 2, title: 'Đề thi thử số 2', theme: 'Giáo dục và công việc',
+    id: 'mock-2', course: 'vstep-b2', no: 2, title: 'Đề thi thử số 2', theme: 'Giáo dục và công việc',
     L: {
       p1: [
         ['Good afternoon, students. The computer room on the second floor is closed today for repairs. If you need to print documents, please use the machines in the library.', 'Where can students print today?', ['In the computer room', 'In the library', 'On the second floor', 'At the reception'], 1, '“please use the machines in the library”.'],

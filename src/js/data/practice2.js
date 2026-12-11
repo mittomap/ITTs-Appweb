@@ -4,7 +4,7 @@
   A.PRACTICE.push(
     /* ---------- Reading ---------- */
     {
-      id: 'reading-4', skill: 'reading', title: 'Reading mini test 4', mins: 12, level: 'B1',
+      id: 'reading-4', course: 'vstep-b1', skill: 'reading', title: 'Reading mini test 4', mins: 12, level: 'B1',
       desc: '1 bài đọc về ẩm thực đường phố, 6 câu hỏi: ý chính, chi tiết, từ vựng, suy luận.',
       passage: { title: 'Street food goes online', text: [
         'For decades, street food stalls have been part of daily life in Vietnam. Office workers stop for a bowl of noodles on the way to work, and students gather around small plastic tables after class.',
@@ -22,7 +22,7 @@
       ]
     },
     {
-      id: 'reading-5', skill: 'reading', title: 'Reading mini test 5', mins: 12, level: 'B1–B2',
+      id: 'reading-5', course: 'vstep-b1', skill: 'reading', title: 'Reading mini test 5', mins: 12, level: 'B1–B2',
       desc: '1 bài đọc về hoạt động tình nguyện của giới trẻ, 6 câu hỏi.',
       passage: { title: 'Young volunteers', text: [
         'Every summer, thousands of Vietnamese university students join volunteer programmes. They build classrooms in mountain villages, teach English to children and help farmers bring in the harvest.',
@@ -40,7 +40,7 @@
       ]
     },
     {
-      id: 'reading-6', skill: 'reading', title: 'Reading mini test 6', mins: 14, level: 'B2',
+      id: 'reading-6', course: 'vstep-b2', skill: 'reading', title: 'Reading mini test 6', mins: 14, level: 'B2',
       desc: '1 bài đọc về xe máy điện, 6 câu hỏi: chi tiết, suy luận, quan điểm.',
       passage: { title: 'The quiet revolution on Vietnam’s roads', text: [
         'With more than seventy million motorbikes, Vietnam has one of the highest rates of motorbike ownership in the world. Most of them run on petrol, and in big cities they are a major source of air pollution.',
@@ -58,7 +58,7 @@
       ]
     },
     {
-      id: 'reading-7', skill: 'reading', title: 'Reading mini test 7', mins: 14, level: 'B2',
+      id: 'reading-7', course: 'vstep-b2', skill: 'reading', title: 'Reading mini test 7', mins: 14, level: 'B2',
       desc: '1 bài đọc về làng nghề truyền thống, 6 câu hỏi.',
       passage: { title: 'Keeping craft villages alive', text: [
         'Not far from Hanoi, there are dozens of villages where families have made the same products for hundreds of years: ceramics, silk, conical hats and wooden furniture. These skills are usually passed from parents to children.',
@@ -76,7 +76,7 @@
       ]
     },
     {
-      id: 'reading-8', skill: 'reading', title: 'Reading mini test 8', mins: 15, level: 'B2–C1',
+      id: 'reading-8', course: 'vstep-ld', skill: 'reading', title: 'Reading mini test 8', mins: 15, level: 'B2–C1',
       desc: '1 bài đọc học thuật về tuần làm việc 4 ngày, 6 câu hỏi suy luận và quan điểm.',
       passage: { title: 'Is a four-day week the future?', text: [
         'The idea of working four days instead of five has moved from the edges of business thinking into the mainstream. Several large trials, involving thousands of employees, have tested whether staff can keep the same output while working fewer hours for the same pay.',
@@ -96,7 +96,7 @@
 
     /* ---------- Listening ---------- */
     {
-      id: 'listening-4', skill: 'listening', title: 'Listening mini test 4', mins: 10, level: 'B1',
+      id: 'listening-4', course: 'vstep-b1', skill: 'listening', title: 'Listening mini test 4', mins: 10, level: 'B1',
       desc: '5 câu Part 1: thông báo ở siêu thị, ga tàu, bảo tàng, phòng gym.',
       qs: [
         { t: 'ann', audio: 'Good afternoon shoppers. For the next thirty minutes, all fresh fruit is twenty percent off. You can find the offer in aisle three.', p: 'Where is the special offer?', opts: ['Aisle 2', 'Aisle 3', 'Aisle 13', 'Aisle 30'], a: 1, ex: '“You can find the offer in aisle three”.' },
@@ -107,7 +107,7 @@
       ]
     },
     {
-      id: 'listening-5', skill: 'listening', title: 'Listening mini test 5', mins: 10, level: 'B1–B2',
+      id: 'listening-5', course: 'vstep-b1', skill: 'listening', title: 'Listening mini test 5', mins: 10, level: 'B1–B2',
       desc: '5 câu Part 2: hội thoại về công việc, mua sắm và kế hoạch cuối tuần.',
       qs: [
         { t: 'conv', audio: 'Woman: Are you coming to the meeting at two? Man: I can’t, I have to see a client. Could you send me the notes afterwards?', p: 'What does the man ask the woman to do?', opts: ['Cancel the meeting', 'Meet the client', 'Send him the notes', 'Call him at two'], a: 2, ex: '“Could you send me the notes afterwards?”' },
@@ -118,7 +118,7 @@
       ]
     },
     {
-      id: 'listening-6', skill: 'listening', title: 'Listening mini test 6', mins: 12, level: 'B2',
+      id: 'listening-6', course: 'vstep-b2', skill: 'listening', title: 'Listening mini test 6', mins: 12, level: 'B2',
       desc: '5 câu Part 3: bài nói ngắn về lịch sử cà phê Việt Nam.',
       qs: [
         { t: 'talk', audio: 'Coffee was first brought to Vietnam by French missionaries in the eighteen fifties, and the first plantations were set up in the north.', p: 'Who first brought coffee to Vietnam?', opts: ['Dutch traders', 'French missionaries', 'Local farmers', 'Chinese merchants'], a: 1, ex: '“first brought to Vietnam by French missionaries”.' },
@@ -129,7 +129,7 @@
       ]
     },
     {
-      id: 'listening-7', skill: 'listening', title: 'Listening mini test 7', mins: 12, level: 'B1–B2',
+      id: 'listening-7', course: 'vstep-b1', skill: 'listening', title: 'Listening mini test 7', mins: 12, level: 'B1–B2',
       desc: '5 câu trộn Part 1–2: thông báo và hội thoại ở trường đại học.',
       qs: [
         { t: 'ann', audio: 'All first-year students must register for their classes online before Friday the twelfth. Late registration will not be accepted.', p: 'What is the deadline for registration?', opts: ['Thursday the 11th', 'Friday the 12th', 'Friday the 20th', 'Monday the 15th'], a: 1, ex: '“before Friday the twelfth”.' },
@@ -140,7 +140,7 @@
       ]
     },
     {
-      id: 'listening-8', skill: 'listening', title: 'Listening mini test 8', mins: 12, level: 'B2–C1',
+      id: 'listening-8', course: 'vstep-ld', skill: 'listening', title: 'Listening mini test 8', mins: 12, level: 'B2–C1',
       desc: '5 câu Part 3: bài giảng ngắn về thành phố thân thiện với xe đạp.',
       qs: [
         { t: 'talk', audio: 'In many European cities, more than a third of all trips are now made by bicycle. This did not happen by chance; it was the result of careful planning over several decades.', p: 'According to the speaker, why do so many people cycle in these cities?', opts: ['By chance', 'Because of careful planning', 'Because cars are banned', 'Because the weather is good'], a: 1, ex: '“it was the result of careful planning over several decades”.' },
@@ -153,28 +153,28 @@
 
     /* ---------- Writing ---------- */
     {
-      id: 'writing-5', skill: 'writing', title: 'Writing Task 1 – Email hỏi thông tin', mins: 20, level: 'B1', min: 120,
+      id: 'writing-5', course: 'vstep-b1', skill: 'writing', title: 'Writing Task 1 – Email hỏi thông tin', mins: 20, level: 'B1', min: 120,
       desc: 'Viết email hỏi thông tin khóa học khoảng 120 từ.',
       prompt: 'You saw an advertisement for a weekend cooking course at a local community centre. Write an email to the centre. In your email, introduce yourself, ask about the time and cost of the course, and ask what you need to bring. You should write at least 120 words.',
       checks: ['Giới thiệu bản thân ngắn gọn', 'Hỏi đủ 3 ý: thời gian, học phí, cần mang gì', 'Câu hỏi lịch sự (Could you…, I would like to know…)', 'Giọng văn trang trọng vừa phải', 'Có lời chào và kết thư phù hợp'],
       sample: 'Dàn ý gợi ý:\nChào: Dear Sir or Madam,\nMở: I am writing to ask for more information about the weekend cooking course I saw advertised…\nGiới thiệu: tên, công việc, lý do muốn học nấu ăn.\nCâu hỏi 1: Could you tell me what time the classes start and how long each lesson lasts?\nCâu hỏi 2: I would also like to know the total cost and whether I can pay in instalments.\nCâu hỏi 3: Finally, do I need to bring my own ingredients or equipment?\nKết: I look forward to hearing from you. Yours faithfully, …'
     },
     {
-      id: 'writing-6', skill: 'writing', title: 'Writing Task 1 – Email cảm ơn', mins: 20, level: 'B1–B2', min: 120,
+      id: 'writing-6', course: 'vstep-b1', skill: 'writing', title: 'Writing Task 1 – Email cảm ơn', mins: 20, level: 'B1–B2', min: 120,
       desc: 'Viết email cảm ơn đồng nghiệp đã giúp đỡ, khoảng 120 từ.',
       prompt: 'Last week, a colleague helped you finish an important report while you were ill. Write an email to your colleague. In your email, thank them, explain how their help made a difference, and suggest a way to thank them in person. You should write at least 120 words.',
       checks: ['Cảm ơn rõ ràng ngay đoạn đầu', 'Giải thích sự giúp đỡ đã tạo khác biệt gì', 'Đề xuất cách cảm ơn cụ thể (thời gian, địa điểm)', 'Giọng thân thiện, tự nhiên', 'Dùng từ nối và ít lỗi'],
       sample: 'Dàn ý gợi ý:\nChào: Hi Linh,\nCảm ơn: I just wanted to say a huge thank you for helping me with the sales report last week.\nKhác biệt: Without your help, I would have missed the deadline, and our manager was really pleased with the final version.\nĐề xuất: Let me buy you lunch on Friday at the new Thai restaurant near the office – my treat!\nKết: Thanks again, I really owe you one. Best wishes, …'
     },
     {
-      id: 'writing-7', skill: 'writing', title: 'Writing Task 2 – Essay thành phố lớn', mins: 40, level: 'B2–C1', min: 250,
+      id: 'writing-7', course: 'vstep-ld', skill: 'writing', title: 'Writing Task 2 – Essay thành phố lớn', mins: 40, level: 'B2–C1', min: 250,
       desc: 'Bài luận ưu nhược điểm khoảng 250 từ.',
       prompt: 'More and more young people are moving from the countryside to big cities. What are the advantages and disadvantages of this trend? You should write at least 250 words.',
       checks: ['Mở bài diễn đạt lại đề và nêu hướng bài', 'Một đoạn ưu điểm, một đoạn nhược điểm, mỗi đoạn có ví dụ', 'Câu chủ đề rõ ở đầu mỗi đoạn', 'Kết luận tóm tắt và có nhận xét riêng', 'Từ vựng chủ đề đô thị hóa (urbanisation, job opportunities…)'],
       sample: 'Dàn ý gợi ý:\nMở bài: Ngày càng nhiều người trẻ rời nông thôn lên thành phố; bài viết bàn về lợi và hại.\nThân bài 1 (ưu): cơ hội việc làm và thu nhập cao hơn; giáo dục, y tế tốt hơn; ví dụ người trẻ lên Hà Nội làm công nghệ.\nThân bài 2 (nhược): chi phí sống cao, nhà ở chật; áp lực, ô nhiễm; nông thôn thiếu lao động trẻ.\nKết luận: Xu hướng có lợi cho cá nhân nhưng cần chính sách phát triển nông thôn để cân bằng.'
     },
     {
-      id: 'writing-8', skill: 'writing', title: 'Writing Task 2 – Essay giải pháp giao thông', mins: 40, level: 'B2–C1', min: 250,
+      id: 'writing-8', course: 'vstep-ld', skill: 'writing', title: 'Writing Task 2 – Essay giải pháp giao thông', mins: 40, level: 'B2–C1', min: 250,
       desc: 'Bài luận nguyên nhân và giải pháp khoảng 250 từ.',
       prompt: 'Traffic congestion is becoming a serious problem in many cities. What are the main causes of this problem, and what solutions can you suggest? You should write at least 250 words.',
       checks: ['Nêu 2–3 nguyên nhân rõ ràng', 'Mỗi giải pháp gắn với một nguyên nhân', 'Ví dụ cụ thể (Hà Nội, TP.HCM, thành phố nước ngoài)', 'Từ nối nguyên nhân – kết quả (due to, as a result…)', 'Kết luận nhấn mạnh giải pháp quan trọng nhất'],
@@ -183,7 +183,7 @@
 
     /* ---------- Speaking ---------- */
     {
-      id: 'speaking-3', skill: 'speaking', title: 'Speaking – chủ đề công việc & học tập', mins: 12, level: 'B1–B2',
+      id: 'speaking-3', course: 'vstep-b1', skill: 'speaking', title: 'Speaking – chủ đề công việc & học tập', mins: 12, level: 'B1–B2',
       desc: 'Đủ 3 phần về công việc, học tập và kỹ năng mềm.',
       stages: [
         { part: 'Part 1 – Social interaction', q: 'Do you work or are you a student? What do you like most about it?', prep: 0, lim: 30 },
@@ -193,7 +193,7 @@
       ]
     },
     {
-      id: 'speaking-4', skill: 'speaking', title: 'Speaking – chủ đề môi trường', mins: 12, level: 'B2',
+      id: 'speaking-4', course: 'vstep-b2', skill: 'speaking', title: 'Speaking – chủ đề môi trường', mins: 12, level: 'B2',
       desc: 'Đủ 3 phần về thói quen xanh và bảo vệ môi trường.',
       stages: [
         { part: 'Part 1 – Social interaction', q: 'What do you do to protect the environment in your daily life?', prep: 0, lim: 30 },
@@ -203,7 +203,7 @@
       ]
     },
     {
-      id: 'speaking-5', skill: 'speaking', title: 'Speaking – chủ đề công nghệ', mins: 12, level: 'B2–C1',
+      id: 'speaking-5', course: 'vstep-ld', skill: 'speaking', title: 'Speaking – chủ đề công nghệ', mins: 12, level: 'B2–C1',
       desc: 'Đủ 3 phần về điện thoại, mạng xã hội và học trực tuyến.',
       stages: [
         { part: 'Part 1 – Social interaction', q: 'How many hours a day do you spend on your phone? What do you use it for?', prep: 0, lim: 30 },

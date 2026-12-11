@@ -50,15 +50,15 @@
 
   A.recordQ = (T, i, ok, pick) => {
     const s = ST(), q = T.qs[i], t = A.qtype(T, q), k = T.id + ':' + i;
-    const r = s.qstat[t] = s.qstat[t] || { r: 0, n: 0 };
-    r.n++; if (ok) r.r++;
+    /* Thống kê theo dạng câu chỉ tính đề VSTEP bậc 3-5 (các dạng câu ở Luyện dạng) */
+    if (A.isV35(T)) { const r = s.qstat[t] = s.qstat[t] || { r: 0, n: 0 }; r.n++; if (ok) r.r++; }
     s.qseen[k] = ok ? 1 : 0;
     /* Sổ câu sai của Luyện tập */
     if (A.wbook) A.wbook.note('p', k, ok, () => ({ q: q.p, opts: q.opts, a: q.a, u: pick == null ? '' : q.opts[pick], ex: q.ex, ctx: T.passage ? { k: 'pp', id: T.id } : null, au: q.audio || null,
-      src: T.id, src_t: T.title, src_o: A.PRACTICE.indexOf(T), o: i, sk: (A.skillMeta[T.skill] || {}).name, qn: i + 1, ty: (A.QTYPES[t] || {}).name }));
+      src: T.id, src_t: T.title, src_o: A.PRACTICE.indexOf(T), o: i, sk: A.skMeta(T.skill).name, qn: i + 1, ty: (A.QTYPES[t] || {}).name }));
     store.save();
   };
-  A.allQs = () => { const out = []; A.PRACTICE.forEach((T) => (T.qs || []).forEach((q, i) => out.push({ T, q, i, t: A.qtype(T, q), k: T.id + ':' + i }))); return out; };
+  A.allQs = () => { const out = []; A.PRACTICE.filter(A.isV35).forEach((T) => (T.qs || []).forEach((q, i) => out.push({ T, q, i, t: A.qtype(T, q), k: T.id + ':' + i }))); return out; };
   const acc = (t) => { const r = ST().qstat[t]; return r && r.n ? r.r / r.n : null; };
   A.weakTypes = () => Object.keys(A.QTYPES).map((t) => ({ t, a: acc(t), n: (ST().qstat[t] || {}).n || 0 })).sort((x, y) => (x.a == null ? 0.6 : x.a) - (y.a == null ? 0.6 : y.a) || x.n - y.n);
 
@@ -69,7 +69,7 @@
   A.qExplain = (T, q, pick, evBtn) => {
     const ok = pick === q.a, t = A.QTYPES[A.qtype(T, q)];
     return `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? `${icon.check(18)} Chính xác: <b>${'ABCD'[q.a]}</b>` : `${icon.x(18)} Đáp án đúng: <b>${'ABCD'[q.a]}</b>`}</div><div class="qx-say">${cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${esc(q.ex)}</p></div>
-      <div class="qx-tip"><span class="tag t-gray">${esc(t.name)}</span><span>${icon.bulb(14)} ${esc(t.tip)}</span></div>${evBtn || ''}</div>`;
+      ${A.isV35(T) && t ? `<div class="qx-tip"><span class="tag t-gray">${esc(t.name)}</span><span>${icon.bulb(14)} ${esc(t.tip)}</span></div>` : ''}${evBtn || ''}</div>`;
   };
 
   /* Độ khó: một mức duy nhất, kèm trình độ tương đương (lấy mức cao của khoảng) */

@@ -37,19 +37,34 @@
   /* Bài đang làm dở lưu trên máy; dữ liệu cũ hoặc hỏng thì bỏ qua, làm lại từ đầu */
   const load = (id) => { try { const v = JSON.parse(localStorage.getItem(KEY(id)) || 'null'); return v && typeof v === 'object' && !Array.isArray(v) && Number.isInteger(v.sec) && v.sec >= -1 && v.sec <= SECS.length && Array.isArray(v.left) ? v : null; } catch (e) { return null; } };
 
-  A.views.mocks = () => ({
+  A.views.mocks = () => { let ex = (A.findCourse(A.MAIN_COURSE) || {}).exam || 'VSTEP'; return {
     edit: () => '#/soan/thi-thu',
-    title: 'Thi thử VSTEP',
+    title: 'Thi thử',
+    onClick(b) { if (b.dataset.ex) { ex = b.dataset.ex; return true; } },
     html() {
       const hist = store.get().tests.filter((t) => t.skill === 'mock');
       const best = (id) => hist.filter((t) => t.id === id && t.score10 != null).reduce((m, t) => Math.max(m, t.score10), -1);
-      return `<section class="course-hero"><div><span class="tag t-red">${icon.timer(14)} Thi thử</span><h2>Thi thử VSTEP</h2><p>Đề B1–C1 mô phỏng đầy đủ bài thi thật: Nghe 3 phần 35 câu, Đọc 4 bài 40 câu, Viết 2 bài, Nói 3 phần. Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần, nộp phần nào là khóa phần đó như đi thi thật. Có thêm đề dạng A2 cho người mới.</p></div>${cam('happy', 96)}</section>
-        <div class="card"><div class="table-wrap"><table class="format"><thead><tr><th>Kỹ năng</th><th>Thời gian</th><th>Số phần / câu</th><th>Nội dung</th></tr></thead><tbody>${A.VSTEP_FORMAT.map((f) => { const m = A.skillMeta[f.skill]; return `<tr><td><span class="row" style="justify-content:flex-start;gap:8px;flex-wrap:nowrap"><span class="ico" style="width:32px;height:32px;border-radius:9px;background:${m.tint};color:${m.color}">${icon[m.icon](16)}</span><b>${m.name}</b></span></td><td>${f.time}</td><td>${f.parts}</td><td>${esc(f.what)}</td></tr>`; }).join('')}</tbody></table></div></div>
+      const exams = [...new Set(A.MOCKS.map(A.examOf))].sort((x, y) => (x === 'VSTEP' ? -1 : y === 'VSTEP' ? 1 : x < y ? -1 : 1));
+      if (!exams.includes(ex)) ex = exams[0] || 'VSTEP';
+      const list = A.MOCKS.filter((T) => A.examOf(T) === ex), apt = ex === 'APTIS';
+      const FMT = apt ? A.APTIS_FORMAT : A.VSTEP_FORMAT;
+      const card = (T) => {
+        const D = load(T.id), b = best(T.id), a2 = !!T.secs, nS = a2 ? T.secs.length : 4, going = D && D.sec >= 0 && D.sec < nS, secName = going ? (a2 ? A.skMeta(T.secs[D.sec].k).name : SECS[D.sec].name) : '';
+        const mins = a2 ? T.secs.reduce((t, x) => t + (x.mins || 0), 0) : 0, lv = a2 ? (A.examOf(T) === 'APTIS' ? 'APTIS ' : '') + (T.level || 'A2') : 'B1–C1';
+        const what = !a2 ? `Chủ đề xuyên suốt: ${esc(T.theme)}. 35 câu Nghe · 40 câu Đọc · 2 bài Viết · 3 phần Nói.` : A.examOf(T) === 'APTIS' ? `Dạng đề APTIS rút gọn đủ 5 phần. Chủ đề: ${esc(T.theme)}.` : `Dạng đề A2. Chủ đề: ${esc(T.theme)}. 30 câu Đọc · 25 câu Nghe · 3 phần Viết.`;
+        return `<article class="test-card mock-card"><div class="row" style="align-items:flex-start"><span class="mk-no">${T.no}</span><span class="row" style="gap:6px"><span class="tag ${a2 ? 't-grn' : 't-red'}">${esc(lv)}</span><span class="tag t-gray">${icon.clock(13)} ${a2 ? mins + ' phút' : '~3 giờ'}</span></span></div><h3>${esc(T.title)}</h3><p>${what}</p><div class="meta">${(a2 ? T.secs.map((x) => x.k) : SECS.map((x) => x.k)).map((k) => { const m = A.skMeta(k); return `<span class="tag ${m.tag}">${m.name}</span>`; }).join('')}${b >= 0 ? `<span class="tag t-grn">Cao nhất ${b.toFixed(1)}</span>` : ''}</div><a class="btn btn-sm ${going ? 'b-o' : 'b-r'}" href="${A.url.mock(T.id)}">${going ? 'Làm tiếp · phần ' + secName : 'Vào thi'}</a></article>`;
+      };
+      const cids = A.COURSES.map((c) => c.id).filter((id) => list.some((T) => A.courseOfT(T) === id)).sort((x, y) => (x === A.MAIN_COURSE ? -1 : y === A.MAIN_COURSE ? 1 : 0));
+      const rest = list.filter((T) => !cids.includes(A.courseOfT(T)));
+      const group = (title, sub, L) => `<section class="stack"><div class="sec-h"><h2>${esc(title)}</h2><span class="muted" style="font-size:14px">${sub}${L.length} đề</span></div><div class="grid g-auto">${L.map(card).join('')}</div></section>`;
+      return `<section class="course-hero"><div><span class="tag t-red">${icon.timer(14)} Thi thử</span><h2>Thi thử ${esc(ex)}</h2><p>${apt ? 'Đề APTIS rút gọn đủ 5 phần theo thứ tự thi thật: Core, Đọc, Nghe, Viết, Nói. Mỗi phần có đồng hồ riêng, bài nghe được nghe tối đa 2 lần, nộp phần nào là khóa phần đó. Core, Đọc, Nghe chấm ngay; Viết và Nói có bài mẫu để tự đối chiếu.' : 'Đề B1–C1 mô phỏng đầy đủ bài thi thật: Nghe 3 phần 35 câu, Đọc 4 bài 40 câu, Viết 2 bài, Nói 3 phần. Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần, nộp phần nào là khóa phần đó như đi thi thật. Có thêm đề dạng A2 cho người mới.'}</p></div>${cam('happy', 96)}</section>
+        ${exams.length > 1 ? `<div class="filters" role="group" aria-label="Chọn kỳ thi">${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e} <small>${A.MOCKS.filter((T) => A.examOf(T) === e).length}</small></button>`).join('')}</div>` : ''}
+        <div class="card"><div class="table-wrap"><table class="format"><thead><tr><th>Kỹ năng</th><th>Thời gian</th><th>Số phần / câu</th><th>Nội dung</th></tr></thead><tbody>${FMT.map((f) => { const m = A.skMeta(f.skill); return `<tr><td><span class="row" style="justify-content:flex-start;gap:8px;flex-wrap:nowrap"><span class="ico" style="width:32px;height:32px;border-radius:9px;background:${m.tint};color:${m.color}">${icon[m.icon](16)}</span><b>${m.name}</b></span></td><td>${f.time}</td><td>${f.parts}</td><td>${esc(f.what)}</td></tr>`; }).join('')}</tbody></table></div></div>
         <div class="row c-tabs"><h3 class="sec-h">Chọn đề</h3>${A.wbook ? `<a class="btn btn-sm b-o ws-link" href="${A.url.mockWrong()}">${icon.redo(15)} Sổ câu sai${A.wbook.count('m') ? ` <i>${A.wbook.count('m')}</i>` : ''}</a>` : ''}</div>
-        <div class="grid g-auto">${A.MOCKS.map((T) => { const D = load(T.id), b = best(T.id), a2 = !!T.secs, nS = a2 ? T.secs.length : 4, going = D && D.sec >= 0 && D.sec < nS, secName = going ? (a2 ? A.skillMeta[T.secs[D.sec].k].name : SECS[D.sec].name) : ''; return `<article class="test-card mock-card"><div class="row" style="align-items:flex-start"><span class="mk-no">${T.no}</span><span class="row" style="gap:6px">${a2 ? '<span class="tag t-grn">A2</span>' : '<span class="tag t-red">B1–C1</span>'}<span class="tag t-gray">${icon.clock(13)} ${a2 ? '100 phút' : '~3 giờ'}</span></span></div><h3>${esc(T.title)}</h3><p>${a2 ? `Dạng đề A2. Chủ đề: ${esc(T.theme)}. 30 câu Đọc · 25 câu Nghe · 3 phần Viết.` : `Chủ đề xuyên suốt: ${esc(T.theme)}. 35 câu Nghe · 40 câu Đọc · 2 bài Viết · 3 phần Nói.`}</p><div class="meta">${(a2 ? T.secs.map((s) => s.k) : SECS.map((s) => s.k)).map((k) => { const m = A.skillMeta[k]; return `<span class="tag ${m.tag}">${m.name}</span>`; }).join('')}${b >= 0 ? `<span class="tag t-grn">Cao nhất ${b.toFixed(1)}</span>` : ''}</div><a class="btn btn-sm ${going ? 'b-o' : 'b-r'}" href="${A.url.mock(T.id)}">${going ? 'Làm tiếp · phần ' + secName : 'Vào thi'}</a></article>`; }).join('')}</div>
-        <p class="muted mk-note">Đề thi thử do The Tutors tự soạn theo định dạng đề VSTEP bậc 3-5 của Bộ GD&ĐT (Quyết định 729/QĐ-BGDĐT) và dạng đề A2, không phải đề thi chính thức. Điểm chỉ mang tính tham khảo.</p>`;
+        ${cids.map((id) => group(A.courseName(A.findCourse(id)), id === A.MAIN_COURSE ? 'Khóa đang học · ' : '', list.filter((T) => A.courseOfT(T) === id))).join('')}${rest.length ? group('Dùng chung', '', rest) : ''}
+        <p class="muted mk-note">${apt ? 'Đề thi thử do The Tutors tự soạn theo dạng đề APTIS General của Hội đồng Anh, không phải đề thi chính thức. Kết quả chỉ mang tính tham khảo.' : 'Đề thi thử do The Tutors tự soạn theo định dạng đề VSTEP bậc 3-5 của Bộ GD&ĐT (Quyết định 729/QĐ-BGDĐT) và dạng đề A2, không phải đề thi chính thức. Điểm chỉ mang tính tham khảo.'}</p>`;
     }
-  });
+  }; };
 
   A.views.mock = (id) => {
     const T = A.MOCKS.find((x) => x.id === id);
