@@ -64,7 +64,7 @@
   /* Lời giải thích kiểu bé đồng hành + mẹo theo dạng câu */
   A.qExplain = (T, q, pick, evBtn) => {
     const ok = pick === q.a, t = A.QTYPES[A.qtype(T, q)];
-    return `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? `✓ Chính xác: <b>${'ABCD'[q.a]}</b>` : `✗ Đáp án đúng: <b>${'ABCD'[q.a]}</b>`}</div><div class="qx-say">${cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${esc(q.ex)}</p></div>
+    return `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? `${icon.check(18)} Chính xác: <b>${'ABCD'[q.a]}</b>` : `${icon.x(18)} Đáp án đúng: <b>${'ABCD'[q.a]}</b>`}</div><div class="qx-say">${cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${esc(q.ex)}</p></div>
       <div class="qx-tip"><span class="tag t-gray">${esc(t.name)}</span><span>${icon.bulb(14)} ${esc(t.tip)}</span></div>${evBtn || ''}</div>`;
   };
 
@@ -130,7 +130,7 @@
     const left = () => Math.max(0, 300 - Math.floor((performance.now() - t0) / 1000));
     const draw = () => { if (!root) return; root.innerHTML = qi >= Q.length ? end() : one(); fx = false; };
     /* Hàng chấm tiến độ: mỗi câu một chấm, đúng xanh, sai đỏ, câu đang làm viền màu bé */
-    const dots = () => `<ol class="dr-dots" aria-label="Tiến độ ${Math.min(qi + 1, Q.length)}/${Q.length}">${Q.map((x, i) => { const st = res[i] === true ? 'ok' : res[i] === false ? 'no' : i === qi ? 'cur' : ''; return `<li class="${st}${fx && i === qi ? ' pop' : ''}" title="Câu ${i + 1}: ${esc(A.QTYPES[x.t].name)}"><span>${st === 'ok' ? '✓' : st === 'no' ? '✗' : i + 1}</span></li>`; }).join('')}</ol>`;
+    const dots = () => `<ol class="dr-dots" aria-label="Tiến độ ${Math.min(qi + 1, Q.length)}/${Q.length}">${Q.map((x, i) => { const st = res[i] === true ? 'ok' : res[i] === false ? 'no' : i === qi ? 'cur' : ''; return `<li class="${st}${fx && i === qi ? ' pop' : ''}" title="Câu ${i + 1}: ${esc(A.QTYPES[x.t].name)}"><span>${st === 'ok' ? icon.check(14) : st === 'no' ? icon.x(14) : i + 1}</span></li>`; }).join('')}</ol>`;
     function hero() {
       const ok = pick != null && pick === Q[qi].q.a, M = A.QTYPES[Q[qi].t];
       const mood = pick == null ? 'think' : ok ? (combo >= 3 ? 'combo' : 'ok') : 'sad';
@@ -168,7 +168,7 @@
           ${dots()}
           <div class="dr-tiles">${tile(`${r}/${n}`, 'Câu đúng', 'g')}${tile('+' + xp, 'XP nhận', 'x')}${tile('x' + best, 'Combo cao nhất', 'c')}${tile(A.fmt(sec), 'Thời gian', 't')}</div>
           ${daily ? `<p class="dr-streak">${icon.flame(16)} Đã giữ chuỗi ngày học hôm nay. Chuỗi hiện tại: <b>${store.streak()} ngày</b>.</p>` : ''}
-          <div class="tb">${Q.map((x, i) => `<span class="${res[i] ? 'ok' : 'no'}">${i + 1}. ${esc(A.QTYPES[x.t].name)} ${res[i] ? '✓' : '✗'}</span>`).join('')}</div>
+          <div class="tb">${Q.map((x, i) => `<span class="${res[i] ? 'ok' : 'no'}">${i + 1}. ${esc(A.QTYPES[x.t].name)} ${res[i] ? icon.check(14) : icon.x(14)}</span>`).join('')}</div>
           <div class="chips"><a class="btn b-o" href="#/luyen-tap">Về Luyện tập</a><button class="btn b-r" data-act="again">${daily ? 'Thêm 5 câu' : 'Luyện tiếp dạng này'}</button></div></div></section>`;
     }
     return {

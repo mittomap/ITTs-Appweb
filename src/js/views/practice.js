@@ -65,7 +65,7 @@
         return `${done && !pm ? `<div class="tm-wrap">${A.tm.practice(T, tmr, picks, left, text)}</div>` : ''}<div class="exam" style="grid-template-columns:minmax(0,1fr) minmax(0,.8fr)"><div class="stack"><div class="card pad stack"><div class="eyebrow">Đề bài</div><p style="font-size:17px;line-height:1.6">${esc(T.prompt)}</p></div>
           <label for="essay" class="vh">Bài viết</label><textarea id="essay" class="write" style="min-height:360px" placeholder="Bắt đầu viết…" ${done ? 'disabled' : ''}>${esc(text)}</textarea>
           <div class="row"><span class="wc ${n >= T.min ? 'ok' : ''}" id="wc">${n} / ${T.min} từ</span>${done ? '' : `<button class="btn b-r" data-act="submit">Nộp bài</button>`}</div></div>
-          <div class="stack sticky"><div class="card pad stack"><b>Tiêu chí tự chấm</b><div class="checks">${T.checks.map((c, i) => `<button class="ck" data-ck="${i}" aria-pressed="${!!checks[i]}">${checks[i] ? '✓' : '○'} ${esc(c)}</button>`).join('')}</div></div>
+          <div class="stack sticky"><div class="card pad stack"><b>Tiêu chí tự chấm</b><div class="checks">${T.checks.map((c, i) => `<button class="ck" data-ck="${i}" aria-pressed="${!!checks[i]}">${checks[i] ? icon.check(16) : icon.circle(16)} ${esc(c)}</button>`).join('')}</div></div>
           ${done || pm ? `<div class="card pad stack"><b>Bài mẫu / dàn ý</b><p style="white-space:pre-line;font-size:15px;line-height:1.7">${esc(T.sample)}</p>${done ? '<button class="btn b-o" data-act="again">Viết lại</button>' : ''}</div>` : '<div class="card pad muted" style="font-size:14px">Bài mẫu sẽ hiện sau khi bạn nộp bài. Muốn xem trước, hãy bỏ tích Có bộ đếm.</div>'}</div></div>`;
       }
       // speaking

@@ -1892,3 +1892,20 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .mup-ok{padding:10px 14px;border-radius:12px;background:var(--grnT);color:var(--grnI);font-size:15px;font-weight:600}
 .mup-ok b{color:inherit}
 @media (max-width:520px){.dlg-mup .mup-head .mascot{display:none}.dlg-mup h2{font-size:19px}}
+
+/* Đồng bộ icon: toàn app dùng một bộ line icon (viewBox 24, nét 2, màu theo chữ). Emoji chỉ giữ ở hình minh họa từ vựng/flashcard. */
+.lim-ic,.acc-ic{color:var(--ink2)}
+.lim.warn .lim-ic{color:#B26A00}
+.exp-note .exp-ic{display:grid;place-items:center;flex:none}
+.exp-note.warn .exp-ic{color:#B26A00}
+.exp-note.bad .exp-ic{color:var(--bad,#C2410C)}
+.stk-shield>span{color:#2563EB;display:grid;place-items:center}
+.xp-earn li>span{color:#B26A00;display:grid;place-items:center}
+.kpi-ic{display:inline-flex;vertical-align:-2px}
+.mod-art span{display:grid;place-items:center}
+.fbs-res,.mup-ok,.upd-t,.cb-badge{display:flex;align-items:center;gap:6px}
+.upd-t,.cb-badge{display:inline-flex}
+.ck,.tb span,.tm-slow span{gap:6px}
+.ck{display:inline-flex;align-items:center}
+.tb span,.tm-slow span{display:inline-flex;align-items:center}
+.dr-dots li span svg{display:block}

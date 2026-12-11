@@ -48,7 +48,7 @@
     return { items, active, end: last ? last.end : now, left: last ? last.left : 0, soon: items.filter((x) => x.left > 0 && x.left <= 30), expired: items.filter((x) => x.left <= 0) };
   };
 
-  const plusSvg = (s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`;
+  const plusSvg = (s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`;
   const state = (left) => left <= 0 ? ['t-red', 'Đã hết hạn'] : left <= 30 ? ['t-amb', 'Sắp hết hạn'] : ['t-grn', 'Đang hoạt động'];
 
   /* Mentor: tính theo buổi (dữ liệu giá đã chốt: 120.000đ/buổi, combo 5 buổi giảm 10%) */
@@ -77,8 +77,8 @@
   /* Nhắc sắp hết hạn / đã hết hạn */
   A.expiryNote = () => {
     const a = A.account(), mods = Object.keys(store.get().modules || {}).filter((k) => store.get().modules[k]).length;
-    if (!a.active.length) return `<div class="exp-note bad"><span aria-hidden="true">🔒</span><p>Tất cả khóa học của bạn đã hết hạn.${mods ? ' Các module đã mua đang tạm khóa, gia hạn bất kỳ khóa nào là mở lại, không cần mua lại.' : ''}</p><button class="btn btn-sm b-r" data-renew="${a.items[a.items.length - 1].cid}">Gia hạn</button></div>`;
-    return a.soon.map((c) => `<div class="exp-note warn"><span aria-hidden="true">⏰</span><p>Khóa <b>${esc(c.short)}</b> còn <b>${c.left} ngày</b> (hết hạn ${A.fmtDate(c.end)}). Gia hạn sớm để học liền mạch.${mods && a.active.length === 1 ? ' Đây là khóa còn hạn cuối cùng, hết hạn thì module cũng tạm khóa.' : ''}</p><button class="btn btn-sm b-r" data-renew="${c.cid}">Gia hạn</button></div>`).join('');
+    if (!a.active.length) return `<div class="exp-note bad"><span class="exp-ic" aria-hidden="true">${icon.lock(20)}</span><p>Tất cả khóa học của bạn đã hết hạn.${mods ? ' Các module đã mua đang tạm khóa, gia hạn bất kỳ khóa nào là mở lại, không cần mua lại.' : ''}</p><button class="btn btn-sm b-r" data-renew="${a.items[a.items.length - 1].cid}">Gia hạn</button></div>`;
+    return a.soon.map((c) => `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>Khóa <b>${esc(c.short)}</b> còn <b>${c.left} ngày</b> (hết hạn ${A.fmtDate(c.end)}). Gia hạn sớm để học liền mạch.${mods && a.active.length === 1 ? ' Đây là khóa còn hạn cuối cùng, hết hạn thì module cũng tạm khóa.' : ''}</p><button class="btn btn-sm b-r" data-renew="${c.cid}">Gia hạn</button></div>`).join('');
   };
   /* Khung trong trang module: dùng thử (chưa mua) hoặc tạm khóa (đã mua nhưng App hết hạn) */
   A.modBanner = (id, trialHTML) => {
@@ -91,10 +91,10 @@
   const limits = () => {
     const a = A.account(), M = A.mentor(), mods = Object.keys(store.get().modules || {}).filter((k) => store.get().modules[k] && A.MODULES[k]);
     return [
-      ...a.items.map((c) => ({ ic: '📘', name: 'Khóa ' + c.short, val: c.left > 0 ? 'Còn ' + c.left + ' ngày' : 'Đã hết hạn', sub: (c.left > 0 ? 'Hết hạn ' : 'Hết hạn từ ') + A.fmtDate(c.end), pct: c.pct, tab: 'app', warn: c.left <= 30 })),
-      M.unl ? { ic: '💬', name: 'Mentor không giới hạn', val: M.uLeft > 0 ? 'Còn ' + M.uLeft + ' ngày' : 'Đã hết hạn', sub: 'Hết hạn ' + A.fmtDate(M.uEnd), pct: M.uPct, tab: 'mentor', warn: M.uLeft <= 7 } : null,
-      { ic: '🧑‍🏫', name: 'Mentor theo buổi', val: 'Còn ' + M.left + ' buổi', sub: 'Đã học ' + M.used + '/' + M.total + ' buổi', pct: Math.round(M.left / Math.max(M.total, 1) * 100), tab: 'mentor', warn: M.left <= 1 },
-      { ic: '🧩', name: 'Module', val: mods.length ? 'Đã sở hữu ' + mods.length : 'Chưa mua', sub: mods.length ? (a.left > 0 ? 'Mở khi còn ít nhất 1 khóa còn hạn' : 'Tạm khóa · gia hạn 1 khóa để mở') : 'Dùng thử miễn phí vài bài', tab: 'module', muted: !mods.length, warn: mods.length && a.left <= 0 }
+      ...a.items.map((c) => ({ ic: icon.book(20), name: 'Khóa ' + c.short, val: c.left > 0 ? 'Còn ' + c.left + ' ngày' : 'Đã hết hạn', sub: (c.left > 0 ? 'Hết hạn ' : 'Hết hạn từ ') + A.fmtDate(c.end), pct: c.pct, tab: 'app', warn: c.left <= 30 })),
+      M.unl ? { ic: icon.chat(20), name: 'Mentor không giới hạn', val: M.uLeft > 0 ? 'Còn ' + M.uLeft + ' ngày' : 'Đã hết hạn', sub: 'Hết hạn ' + A.fmtDate(M.uEnd), pct: M.uPct, tab: 'mentor', warn: M.uLeft <= 7 } : null,
+      { ic: icon.mentor(20), name: 'Mentor theo buổi', val: 'Còn ' + M.left + ' buổi', sub: 'Đã học ' + M.used + '/' + M.total + ' buổi', pct: Math.round(M.left / Math.max(M.total, 1) * 100), tab: 'mentor', warn: M.left <= 1 },
+      { ic: icon.grid(20), name: 'Module', val: mods.length ? 'Đã sở hữu ' + mods.length : 'Chưa mua', sub: mods.length ? (a.left > 0 ? 'Mở khi còn ít nhất 1 khóa còn hạn' : 'Tạm khóa · gia hạn 1 khóa để mở') : 'Dùng thử miễn phí vài bài', tab: 'module', muted: !mods.length, warn: mods.length && a.left <= 0 }
     ].filter(Boolean);
   };
   const limitRow = (x) => `<div class="lim${x.warn ? ' warn' : ''}${x.muted ? ' mute' : ''}"><span class="lim-ic" aria-hidden="true">${x.ic}</span><div class="lim-tx"><small>${x.name}</small><b>${x.val}</b><span>${x.sub}</span>${x.pct != null ? `<i class="lim-bar"><i style="width:${x.pct}%"></i></i>` : ''}</div></div>`;
@@ -106,12 +106,12 @@
   /* Hồ sơ: cùng các ô thời hạn + danh sách đã sở hữu, mua ở một nút duy nhất */
   A.accountTable = () => {
     const a = A.account(), M = A.mentor(), mods = store.get().modules || {};
-    const own = a.items.map((x) => [x.name, 'Mua ' + A.fmtDate(x.at) + ' · ' + x.months + (x.ext ? '+' + x.ext : '') + ' tháng', (x.left > 0 ? 'Hết hạn ' : 'Đã hết hạn ') + A.fmtDate(x.end), '📘', x.cid])
-      .concat(M.unl ? [[M.unl.name, 'Mua ' + A.fmtDate(M.unl.at), 'Dùng đến ' + A.fmtDate(M.uEnd), '💬']] : [])
-      .concat(M.buys.map((x) => [x.name, 'Mua ' + A.fmtDate(x.at), 'Còn ' + M.left + '/' + M.total + ' buổi', '🧑‍🏫']))
-      .concat(Object.keys(mods).filter((k) => mods[k] && A.MODULES[k]).map((k) => ['Module ' + A.MODULES[k].name, 'Mua ' + A.fmtDate(mods[k]), a.left > 0 ? 'Đã sở hữu · mở khi còn ≥1 khóa còn hạn' : 'Tạm khóa · gia hạn 1 khóa để mở', '🧩']));
+    const own = a.items.map((x) => [x.name, 'Mua ' + A.fmtDate(x.at) + ' · ' + x.months + (x.ext ? '+' + x.ext : '') + ' tháng', (x.left > 0 ? 'Hết hạn ' : 'Đã hết hạn ') + A.fmtDate(x.end), icon.book(20), x.cid])
+      .concat(M.unl ? [[M.unl.name, 'Mua ' + A.fmtDate(M.unl.at), 'Dùng đến ' + A.fmtDate(M.uEnd), icon.chat(20)]] : [])
+      .concat(M.buys.map((x) => [x.name, 'Mua ' + A.fmtDate(x.at), 'Còn ' + M.left + '/' + M.total + ' buổi', icon.mentor(20)]))
+      .concat(Object.keys(mods).filter((k) => mods[k] && A.MODULES[k]).map((k) => ['Module ' + A.MODULES[k].name, 'Mua ' + A.fmtDate(mods[k]), a.left > 0 ? 'Đã sở hữu · mở khi còn ≥1 khóa còn hạn' : 'Tạm khóa · gia hạn 1 khóa để mở', icon.grid(20)]));
     return `<section class="card pad stack" id="account"><div class="row"><h2 style="font-size:18px">Tài khoản của tôi</h2><button class="btn btn-sm b-r" data-renew>${plusSvg(16)} Mua thêm</button></div>
-      ${A.expiryNote()}<div class="lims">${limits().map(limitRow).join('')}</div>${Object.keys(mods).length ? `<p class="acc-rule">📘 Mỗi khóa có hạn riêng, tính từ ngày mua khóa đó. 🧩 Module đã mua là của bạn vĩnh viễn, dùng được khi còn ít nhất 1 khóa còn hạn.</p>` : ''}
+      ${A.expiryNote()}<div class="lims">${limits().map(limitRow).join('')}</div>${Object.keys(mods).length ? `<p class="acc-rule">Mỗi khóa có hạn riêng, tính từ ngày mua khóa đó. Module đã mua là của bạn vĩnh viễn, dùng được khi còn ít nhất 1 khóa còn hạn.</p>` : ''}
       <div class="acc-own">${own.map((x) => `<div class="acc-item"><span class="acc-ic" aria-hidden="true">${x[3]}</span><div><b>${esc(x[0])}</b><small>${x[1]}</small></div><span class="acc-end">${x[2]}${x[4] ? `<button class="btn btn-sm b-o acc-renew" data-renew="${x[4]}">Gia hạn</button>` : ''}</span></div>`).join('')}</div></section>`;
   };
 
@@ -195,9 +195,9 @@
     document.addEventListener('change', onCh);
     const q = n ? `<b>${n} câu hỏi</b> của bạn` : 'Câu hỏi của bạn';
     const html = on
-      ? `<div class="mup-ok">✓ ${q} đã được gửi cho Mentor. Bạn đang có Mentor không giới hạn, còn <b>${M.uLeft} ngày</b> (đến ${A.fmtDate(M.uEnd)}).</div><p class="cb-sub">Muốn Mentor đồng hành lâu hơn? Gia hạn sớm để không bị gián đoạn.</p><div class="sh-list mup-list">${opts.map(row).join('')}</div>`
+      ? `<div class="mup-ok">${icon.check(16)} ${q} đã được gửi cho Mentor. Bạn đang có Mentor không giới hạn, còn <b>${M.uLeft} ngày</b> (đến ${A.fmtDate(M.uEnd)}).</div><p class="cb-sub">Muốn Mentor đồng hành lâu hơn? Gia hạn sớm để không bị gián đoạn.</p><div class="sh-list mup-list">${opts.map(row).join('')}</div>`
       : `<p class="cb-sub">${q} đã được lưu. Mentor sẽ giải đáp từng câu khi bạn có gói Mentor: hỏi bài, chữa bài Viết và Nói, theo sát lộ trình của bạn.</p><div class="sh-list mup-list">${opts.map(row).join('')}</div><p class="sh-note">Gói Mentor theo tháng hỏi không giới hạn. Có thể xem thêm gói khác ở bước sau.</p>`;
-    return A.dialog({ cls: 'dlg-shop dlg-mup', art: `<div class="mup-head">${A.cam ? A.cam(on ? 'win' : 'hi', 64) : ''}<div class="cb-badge">💬 Mentor đồng hành</div></div>`, title: on ? 'Đã gửi câu hỏi cho Mentor' : 'Để được hỗ trợ tốt hơn, hãy chọn đồng hành cùng Mentor', html, ok: on ? 'Gia hạn Mentor' : 'Chọn gói Mentor', cancel: on ? 'Đóng' : 'Để sau' })
+    return A.dialog({ cls: 'dlg-shop dlg-mup', art: `<div class="mup-head">${A.cam ? A.cam(on ? 'win' : 'hi', 64) : ''}<div class="cb-badge">${icon.chat(14)} Mentor đồng hành</div></div>`, title: on ? 'Đã gửi câu hỏi cho Mentor' : 'Để được hỗ trợ tốt hơn, hãy chọn đồng hành cùng Mentor', html, ok: on ? 'Gia hạn Mentor' : 'Chọn gói Mentor', cancel: on ? 'Đóng' : 'Để sau' })
       .then((ok) => { document.removeEventListener('change', onCh); if (ok) A.showShop('mentor', pick); return true; });
   };
   A.showRenew = () => A.showShop('app');

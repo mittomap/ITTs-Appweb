@@ -241,8 +241,8 @@
         return `
         <section class="stack"><div class="sec-h"><h2>Thói quen học</h2><span class="muted" style="font-size:13px">Chung cho mọi khóa</span></div>
           <div class="kpis">
-            <button class="card kpi kpi-btn" data-streak><small>Chuỗi ngày học 🔥</small><b>${store.streak()} ngày</b><small>Bấm để xem lịch</small></button>
-            <button class="card kpi kpi-btn" data-xp><small>XP hôm nay ⚡</small><b>${store.todayXP()}/${st.profile.dailyGoal}</b><small>Tổng ${st.xp} XP · bấm để xem</small></button>
+            <button class="card kpi kpi-btn" data-streak><small>Chuỗi ngày học <span class="kpi-ic" style="color:var(--org)">${icon.flame(14)}</span></small><b>${store.streak()} ngày</b><small>Bấm để xem lịch</small></button>
+            <button class="card kpi kpi-btn" data-xp><small>XP hôm nay <span class="kpi-ic" style="color:#B26A00">${icon.bolt(14)}</span></small><b>${store.todayXP()}/${st.profile.dailyGoal}</b><small>Tổng ${st.xp} XP · bấm để xem</small></button>
           </div>
           <section class="card pad stack"><h3 style="font-size:16px;margin:0">XP 7 ngày qua</h3>
             <div class="week" role="img" aria-label="Biểu đồ XP 7 ngày">${days.map((d) => `<div><span>${d.v || ''}</span><i class="${d.v ? '' : 'zero'}" style="height:${Math.max(3, d.v / max * 100)}%"></i><small>${d.l}</small></div>`).join('')}</div></section></section>
