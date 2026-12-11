@@ -19,6 +19,8 @@
     plan: () => '#/lo-trinh',
     courses: () => '#/khoa-hoc',
     course: (cid) => '#/khoa-hoc/' + cid,
+    /* Sổ câu sai của khóa: gom câu sai mọi buổi */
+    mistakes: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/so-cau-sai',
     /* part: số thứ tự phần (0..), bằng số phần của buổi là trang Tự đánh giá */
     lesson: (sid, part) => {
       const s = sess(sid), base = '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/' + (s ? 'buoi-' + s.no : 'buoi-' + sid);
@@ -97,6 +99,7 @@
     h = A.legacyHash(h) || h || '#/';
     if (/^#\/?$/.test(h) || /^#\/lo-trinh/.test(h)) return 'home';
     if (/^#\/khoa-hoc\/[\w-]+\/buoi-/.test(h)) return 'lesson';
+    if (/^#\/khoa-hoc\/[\w-]+\/so-cau-sai/.test(h)) return 'mistakes';
     if (/^#\/khoa-hoc/.test(h)) return 'course';
     if (/^#\/luyen-tap\/(doc|nghe|viet|noi)\//.test(h)) return 'exam';
     if (/^#\/luyen-tap/.test(h)) return 'practice';

@@ -161,7 +161,7 @@
             <div class="facts">${Object.keys(A.skillMeta).map((k) => { const m = A.skillMeta[k]; return `<span class="tag ${m.tag}">${icon[m.icon](14)} ${m.name}</span>`; }).join('')}</div></div>
           <div class="ring lg" style="--p:${p}"><span>${p}%<small>hoàn thành</small></span></div>
         </section>
-        <div class="filters" role="group" aria-label="Mục">${tabs.map((t) => `<button data-filter="${t[0]}" aria-pressed="${filter === t[0]}">${t[1]}</button>`).join('')}</div>
+        <div class="row c-tabs"><div class="filters" role="group" aria-label="Mục">${tabs.map((t) => `<button data-filter="${t[0]}" aria-pressed="${filter === t[0]}">${t[1]}</button>`).join('')}</div>${A.mistakes ? (() => { const w = A.mistakes.total(); return `<a class="btn btn-sm b-o ws-link" href="${A.url.mistakes()}">${icon.redo(15)} Sổ câu sai${w ? ` <i>${w}</i>` : ''}</a>`; })() : ''}</div>
         ${main}`;
       },
       onClick(b) {

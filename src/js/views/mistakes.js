@@ -1,0 +1,129 @@
+/* Sổ câu sai: gom mọi câu làm sai trong các buổi học về MỘT chỗ.
+   - Ghi lại khi làm bài (lesson.js gọi A.mistakes.record): đáp án đã chọn, trạng thái còn sai / đã hiểu / đã làm lại đúng.
+   - Ba lối vào cùng một dữ liệu: ngăn Sổ tay trong buổi (tab Sổ câu sai), dòng nhắc ở trang Tự đánh giá, trang toàn khóa #/khoa-hoc/<khóa>/so-cau-sai.
+   - Bài Viết, Nói, Flashcard là tự chấm nên không đưa vào. */
+(function (A) {
+  const { esc, icon, store } = A;
+  const SOFT = ['cards', 'speak', 'write'];
+  const lessonOf = (sid) => store.get().lessons[sid] || {};
+  const book = (sid) => { const L = store.lesson(sid); return (L.wrong = L.wrong || {}); };
+
+  /* Đáp án học viên đã chọn, dạng chữ để hiện lại trong sổ */
+  A.mistakes = {
+    record(sid, pi, gi, q, right, G) {
+      if (!q || SOFT.includes(q.kind)) return;
+      const W = book(sid), k = pi + ':' + gi, e = W[k];
+      if (right) { if (e && e.st === 'open') { e.st = 'fixed'; e.t = Date.now(); } return; }
+      let u = '';
+      if (q.kind === 'mc' || q.kind === 'theory' || q.kind === 'dialogue') u = q.opts[G.picked];
+      else if (q.kind === 'order') u = G.sel.map((i) => q.bank[i]).join(' ');
+      else if (q.kind === 'type') u = G.typed;
+      else if (q.kind === 'match') u = 'Nối sai ' + G.miss + ' lần';
+      W[k] = { u, st: 'open', t: Date.now(), n: ((e && e.n) || 0) + 1 };
+    }
+  };
+
+  /* Danh sách câu sai của một buổi. Câu sai từ trước khi có sổ (chưa ghi đáp án) vẫn được đưa vào. */
+  const items = (S) => {
+    const L = lessonOf(S.id), W = L.wrong || {}, P = L.parts || {}, out = [];
+    S.parts.forEach((p, pi) => p.pages.forEach((q, gi) => {
+      if (SOFT.includes(q.kind)) return;
+      const k = pi + ':' + gi, e = W[k], r = ((P[pi] || {}).res || {})[gi];
+      let st = e ? e.st : r === false ? 'open' : null;
+      if (st === 'open' && r === true) st = 'fixed';
+      if (st) out.push({ S, pi, gi, q, p, k, st, u: e ? e.u : null, n: e ? e.n : 1 });
+    }));
+    return out;
+  };
+  const openOf = (S) => items(S).filter((x) => x.st === 'open');
+  A.mistakes.items = items;
+  A.mistakes.count = (S) => openOf(S).length;
+  A.mistakes.total = () => A.VSTEP_SESSIONS.reduce((n, S) => n + openOf(S).length, 0);
+
+  const answerText = (q) => (q.kind === 'match' ? q.pairs.map((x) => x[0] + ' – ' + x[1]).join(' · ') : q.opts ? q.opts[q.a] : q.a || '');
+  const prompt = (q) => (q.kind === 'theory' || q.kind === 'dialogue' ? q.p || q.instr : q.p || q.instr || '');
+
+  /* Một câu trong sổ: câu đầu mở sẵn, các câu sau thu gọn (bấm để mở) */
+  A.mistakes.card = (it, open, where) => {
+    const { S, pi, gi, q, p, st } = it, id = S.id + ':' + pi + ':' + gi;
+    const meta = `${where === 'all' ? 'Buổi ' + S.no + ' · ' : ''}Phần ${pi + 1} · ${esc(p.name)} · Hoạt động ${gi + 1}`;
+    const badge = st === 'open' ? (it.n > 1 ? `<span class="ws-n">Sai ${it.n} lần</span>` : '') : `<span class="ws-done">${icon.check(13)} ${st === 'got' ? 'Đã hiểu' : 'Đã làm lại đúng'}</span>`;
+    const body = `<div class="ws-q">${esc(prompt(q))}</div>${q.s ? `<div class="ws-s">${esc(q.s)}</div>` : ''}
+      <div class="ws-ans">${it.u != null && it.u !== '' ? `<span class="ws-u">${icon.x(14)} Bạn chọn: <s>${esc(it.u)}</s></span>` : ''}<span class="ws-a">${icon.check(14)} Đáp án: <b>${esc(answerText(q))}</b></span></div>
+      ${q.ex ? `<p class="ws-ex">${esc(q.ex)}</p>` : ''}
+      <div class="ws-acts"><button class="btn btn-sm b-o" data-mk="redo:${id}">${icon.redo(15)} Làm lại câu này</button>${st === 'open' ? `<button class="btn btn-sm b-o" data-mk="got:${id}">${icon.check(15)} Đã hiểu</button>` : `<button class="btn btn-sm b-o" data-mk="reopen:${id}">Đưa lại vào danh sách</button>`}<button class="btn btn-sm b-o" data-mk="ask:${id}">${icon.chat(15)} Hỏi giáo viên</button></div>`;
+    return `<details class="ws-card${st === 'open' ? '' : ' done'}"${open ? ' open' : ''}><summary><span class="ws-meta">${meta}</span>${badge}<span class="ws-sq">${esc(q.s || (q.kind === 'theory' && q.title ? q.title + ' · ' + prompt(q) : prompt(q)))}</span></summary>${body}</details>`;
+  };
+
+  /* Khung danh sách dùng chung cho ngăn Sổ tay và trang toàn khóa: lọc theo kỹ năng và trạng thái */
+  A.mistakes.listHTML = (list, f, where) => {
+    const open = list.filter((x) => x.st === 'open'), done = list.length - open.length;
+    if (!list.length) return `<div class="ws-empty">${A.cam ? A.cam('happy', 64) : ''}<p>Chưa có câu sai nào${where === 'all' ? '' : ' trong buổi này'}. Làm bài tới đâu, câu sai sẽ tự vào sổ tới đó.</p></div>`;
+    const names = []; list.forEach((x) => { if (!names.includes(x.p.name)) names.push(x.p.name); });
+    const pool = f.st === 'done' ? list.filter((x) => x.st !== 'open') : open;
+    const shown = pool.filter((x) => f.sk === 'all' || x.p.name === f.sk);
+    const chip = (k, v, label, n) => `<button class="ws-chip" data-mkf="${k}:${esc(v)}" aria-pressed="${f[k] === v}">${label} <i>${n}</i></button>`;
+    return `<div class="ws-f">${chip('st', 'open', 'Còn sai', open.length)}${chip('st', 'done', 'Đã xong', done)}</div>
+      ${names.length > 1 ? `<div class="ws-f">${chip('sk', 'all', 'Tất cả', pool.length)}${names.map((n) => chip('sk', n, esc(n), pool.filter((x) => x.p.name === n).length)).join('')}</div>` : ''}
+      ${shown.length ? `<div class="ws-list">${shown.map((x, i) => A.mistakes.card(x, i === 0, where)).join('')}</div>` : `<p class="muted ws-none">${f.st === 'open' ? 'Không còn câu sai nào ở mục này. Giỏi lắm!' : 'Chưa có câu nào ở mục này.'}</p>`}
+      ${f.st === 'open' && shown.length ? '<p class="ws-foot">Bấm “Đã hiểu” hoặc làm lại đúng thì câu chuyển sang mục Đã xong.</p>' : ''}`;
+  };
+
+  /* Làm lại: đưa học viên vào đúng câu trong buổi học; nhiều câu thì chạy lần lượt qua các phần */
+  A.mistakes.redo = (sid, keys) => {
+    const S = A.findSession(sid); if (!S || !keys.length) return;
+    const L = store.lesson(sid); if (!L.parts || Array.isArray(L.parts)) L.parts = {};
+    const q = keys.map((k) => k.split(':').map(Number)).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    q.forEach(([pi]) => { const ps = (L.parts[pi] = L.parts[pi] || { qi: 0, res: {}, hearts: 5, streak: 0, best: 0, xp: 0, done: false }); Object.assign(ps, { hearts: 5, streak: 0, redo: null }); });
+    const [pi, gi] = q.shift();
+    L.redoQ = q.length ? q : null; L.redoN = q.length + 1; L.redoAt = 1;
+    L.part = pi; L.parts[pi].qi = gi; store.get().lastLesson = sid; store.save();
+    const h = A.url.lesson(sid, pi);
+    if (location.hash === h) window.dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = h;
+    A.toast(L.redoN > 1 ? 'Làm lại ' + L.redoN + ' câu sai' : 'Làm lại câu sai');
+  };
+
+  /* Bấm trong sổ (cả ngăn bên phải lẫn trang toàn khóa) */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-mk]'); if (!b) return;
+    const [act, sid, pi, gi] = b.dataset.mk.split(':'), k = pi + ':' + gi, S = A.findSession(sid); if (!S) return;
+    if (act === 'all') { A.mistakes.redo(sid, openOf(S).map((x) => x.k)); return; }
+    if (act === 'redo') { A.mistakes.redo(sid, [k]); return; }
+    const W = book(sid);
+    if (act === 'got') { W[k] = Object.assign(W[k] || { u: null, n: 1 }, { st: 'got', t: Date.now() }); A.toast('Đã chuyển sang mục Đã xong'); }
+    else if (act === 'reopen') { W[k] = Object.assign(W[k] || { u: null, n: 1 }, { st: 'open', t: Date.now() }); }
+    else if (act === 'ask') {
+      const L = store.lesson(sid); L.notes = L.notes || [];
+      const note = `Phần ${+pi + 1} (${S.parts[pi].name}), hoạt động ${+gi + 1}: `;
+      if (!L.notes.includes(note)) L.notes.push(note);
+      A.toast('Đã ghi vào sổ hỏi giáo viên ở trang Tự đánh giá của Buổi ' + S.no);
+    }
+    store.save();
+    if (!b.closest('.nt') && A.rerenderView) A.rerenderView();
+  }, true);
+
+  /* Trang toàn khóa: mọi câu sai của mọi buổi, lọc theo buổi / kỹ năng / trạng thái */
+  A.views.mistakes = () => {
+    const f = Object.assign({ ses: 'all', sk: 'all', st: 'open' }, JSON.parse(sessionStorage.getItem('itts-mk') || '{}'));
+    const keep = () => sessionStorage.setItem('itts-mk', JSON.stringify(f));
+    return {
+      title: 'Sổ câu sai', crumb: ['#/khoa-hoc/' + A.MAIN_COURSE, A.courseName(A.findCourse(A.MAIN_COURSE))],
+      path: () => A.url.mistakes(),
+      html() {
+        const SS = A.VSTEP_SESSIONS.filter((S) => items(S).length);
+        if (f.ses !== 'all' && !SS.some((S) => S.id === f.ses)) f.ses = 'all';
+        const list = (f.ses === 'all' ? SS : SS.filter((S) => S.id === f.ses)).reduce((a, S) => a.concat(items(S)), []);
+        const open = list.filter((x) => x.st === 'open').length, one = f.ses !== 'all' && A.findSession(f.ses);
+        return `<div class="stack ws-page">
+          <section class="card pad ws-head"><div><div class="eyebrow">Khóa ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}</div><h2>Sổ câu sai</h2><p class="muted">Mọi câu bạn làm sai trong các buổi học đều nằm ở đây, kèm đáp án đúng và giải thích. Làm lại cho tới khi đúng thì câu tự sang mục Đã xong.</p></div>
+            ${one && open ? `<button class="btn b-r" data-mk="all:${one.id}">${icon.redo(16)} Làm lại ${open} câu của Buổi ${one.no}</button>` : ''}</section>
+          ${SS.length > 1 ? `<div class="ws-f">${[['all', 'Mọi buổi']].concat(SS.map((S) => [S.id, 'Buổi ' + S.no])).map((x) => `<button class="ws-chip" data-mkf="ses:${x[0]}" aria-pressed="${f.ses === x[0]}">${x[1]}</button>`).join('')}</div>` : ''}
+          <div class="card pad">${A.mistakes.listHTML(list, f, 'all')}</div></div>`;
+      },
+      onClick(b) {
+        const v = b.dataset.mkf; if (!v) return;
+        const i = v.indexOf(':'), k = v.slice(0, i); f[k] = v.slice(i + 1); if (k !== 'sk') f.sk = 'all'; keep(); return true;
+      }
+    };
+  };
+})(window.App);

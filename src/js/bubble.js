@@ -86,7 +86,7 @@
   const page = (h) => {
     h = h || location.hash || '#/';
     const r = A.routeArea(h); /* khu vực theo sơ đồ URL ở routes.js */
-    return { home: 'home', practice: 'practice', exam: 'practice', mock: 'mock', mockTest: 'mock', notebook: 'notebook', modules: 'modules', progress: 'progress', course: 'course', profile: 'profile' }[r] || null;
+    return { home: 'home', practice: 'practice', exam: 'practice', mock: 'mock', mockTest: 'mock', notebook: 'notebook', mistakes: 'course', modules: 'modules', progress: 'progress', course: 'course', profile: 'profile' }[r] || null;
   };
   const tod = () => { const h = new Date().getHours(); return h >= 23 || h < 5 ? 'late' : h < 11 ? 'morning' : h < 14 ? 'noon' : h < 18 ? 'afternoon' : 'evening'; };
   const daysIdle = () => { const k = Object.keys(store.get().activity || {}).sort().pop(); return k ? Math.floor((Date.now() - new Date(k + 'T00:00:00').getTime()) / 864e5) : null; };

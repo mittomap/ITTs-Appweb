@@ -23,26 +23,35 @@
 
   /* Buổi có gì thì hiện sổ đó: có thẻ từ vựng → Sổ từ vựng, có lý thuyết ngữ pháp → Sổ ngữ pháp */
   A.notesHas = (S) => ({ vocab: words(S).length > 0, grammar: grammar(S).some((g) => g.pages.some((q) => q.kind === 'theory')) });
-  A.notesBtns = (S, cls) => { const h = A.notesHas(S); return (h.vocab ? `<button class="${cls}" data-notes="${S.id}:vocab">${icon.cards(15)} Sổ từ vựng</button>` : '') + (h.grammar ? `<button class="${cls}" data-notes="${S.id}:grammar">${icon.book(15)} Sổ ngữ pháp</button>` : ''); };
+  A.notesBtns = (S, cls) => { const h = A.notesHas(S), w = A.mistakes ? A.mistakes.count(S) : 0; return (h.vocab ? `<button class="${cls}" data-notes="${S.id}:vocab">${icon.cards(15)} Sổ từ vựng</button>` : '') + (h.grammar ? `<button class="${cls}" data-notes="${S.id}:grammar">${icon.book(15)} Sổ ngữ pháp</button>` : '') + (w ? `<button class="${cls} sn-wrong" data-notes="${S.id}:wrong">${icon.redo(15)} Sổ câu sai <i>${w}</i></button>` : ''); };
   let open = null;
   A.showNotes = (sid, tab) => {
     const S = A.VSTEP_SESSIONS.find((x) => x.id === sid); if (!S) return;
-    const H = A.notesHas(S); if (!H.vocab && !H.grammar) return;
-    if (!H[tab]) tab = H.vocab ? 'vocab' : 'grammar';
+    const H = Object.assign({}, A.notesHas(S), { wrong: !!A.mistakes && A.mistakes.items(S).length > 0 });
+    if (tab === 'wrong') H.wrong = true; /* mở thẳng Sổ câu sai: luôn hiện tab, kể cả khi chưa sai câu nào */
+    if (!H.vocab && !H.grammar && !H.wrong) return;
+    if (!H[tab]) tab = H.vocab ? 'vocab' : H.grammar ? 'grammar' : 'wrong';
+    const TABS = [['vocab', 'Sổ từ vựng'], ['grammar', 'Sổ ngữ pháp'], ['wrong', 'Sổ câu sai']].filter((t) => H[t[0]]);
+    const mf = { sk: 'all', st: 'open' };
+    const wrongHTML = () => { const list = A.mistakes.items(S), n = list.filter((x) => x.st === 'open').length;
+      return `${n ? `<div class="ws-top"><p class="nt-sum">Còn <b>${n}</b> câu sai trong buổi này</p><button class="btn btn-sm b-r" data-mk="all:${S.id}">${icon.redo(15)} Làm lại cả ${n} câu</button></div>` : ''}${A.mistakes.listHTML(list, mf, 'ses')}
+        <a class="btn b-o btn-sm" href="${A.url.mistakes()}">${icon.redo(16)} Mở Sổ câu sai của cả khóa</a>`; };
     if (open) open.close();
     const prev = document.activeElement;
     const el = document.createElement('div'); el.className = 'nt-back';
     const paint = () => {
       el.innerHTML = `<aside class="nt" role="dialog" aria-modal="true" aria-labelledby="nt-t">
-        <header class="nt-h"><div><small>Buổi ${S.no} · ${esc(S.title)}</small><h2 id="nt-t">${H.vocab && H.grammar ? 'Sổ tay buổi học' : H.vocab ? 'Sổ từ vựng' : 'Sổ ngữ pháp'}</h2></div><button class="dlg-x" data-ntclose aria-label="Đóng">×</button></header>
-        ${H.vocab && H.grammar ? '' : '<!--'}<div class="nt-tabs" role="tablist">${[['vocab', 'Sổ từ vựng'], ['grammar', 'Sổ ngữ pháp']].map((t) => `<button role="tab" data-nttab="${t[0]}" aria-selected="${tab === t[0]}">${t[1]}</button>`).join('')}</div>${H.vocab && H.grammar ? '' : '-->'}
-        <div class="nt-body">${tab === 'grammar' ? grammarHTML(S) : vocabHTML(S)}</div></aside>`;
+        <header class="nt-h"><div><small>Buổi ${S.no} · ${esc(S.title)}</small><h2 id="nt-t">${TABS.length > 1 ? 'Sổ tay buổi học' : TABS[0][1]}</h2></div><button class="dlg-x" data-ntclose aria-label="Đóng">×</button></header>
+        ${TABS.length > 1 ? `<div class="nt-tabs" role="tablist">${TABS.map((t) => `<button role="tab" data-nttab="${t[0]}" aria-selected="${tab === t[0]}">${t[1]}</button>`).join('')}</div>` : ''}
+        <div class="nt-body">${tab === 'grammar' ? grammarHTML(S) : tab === 'wrong' ? wrongHTML() : vocabHTML(S)}</div></aside>`;
     };
     const close = () => { if (!el.isConnected) return; el.remove(); window.removeEventListener('hashchange', close); document.removeEventListener('keydown', key, true); A.tts.stop(); open = null; if (prev && prev.focus) prev.focus({ preventScroll: true }); };
     const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
     el.addEventListener('click', (e) => {
       if (e.target === el || e.target.closest('[data-ntclose]')) return close();
       const t = e.target.closest('[data-nttab]'); if (t) { tab = t.dataset.nttab; paint(); el.querySelector(`[data-nttab="${tab}"]`).focus(); return; }
+      const f = e.target.closest('[data-mkf]'); if (f) { const v = f.dataset.mkf, i = v.indexOf(':'); mf[v.slice(0, i)] = v.slice(i + 1); if (v.slice(0, i) === 'st') mf.sk = 'all'; const y = el.querySelector('.nt-body').scrollTop; paint(); el.querySelector('.nt-body').scrollTop = y; return; }
+      if (e.target.closest('[data-mk]')) { if (!el.isConnected) return; const y = el.querySelector('.nt-body').scrollTop; paint(); el.querySelector('.nt-body').scrollTop = y; return; }
       const s = e.target.closest('[data-ntsay]'); if (s) { A.tts.play(s.dataset.ntsay); return; }
       const k = e.target.closest('[data-ntk]'); if (k) { const K = known(), w = k.dataset.ntk; if (K[w]) delete K[w]; else K[w] = 1; store.save(); const y = el.querySelector('.nt-body').scrollTop; paint(); el.querySelector('.nt-body').scrollTop = y; }
     });

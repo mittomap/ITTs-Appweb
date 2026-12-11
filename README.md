@@ -25,6 +25,7 @@ Mọi màn hình có URL riêng dạng `#/...` (hash route: chạy được cả
 | `#/khoa-hoc/vstep-b1` | Một khóa (mã khóa: `vstep-b2`, `ielts-55`...) | `#/course/:id` |
 | `#/khoa-hoc/vstep-b1/buoi-2` | Học một buổi (tự thêm phần đang học) | `#/learn/v2` |
 | `#/khoa-hoc/vstep-b1/buoi-2/phan-3` | Phần 3 của buổi 2; `/tu-danh-gia` là trang Tự đánh giá | |
+| `#/khoa-hoc/vstep-b1/so-cau-sai` | Sổ câu sai của cả khóa (lọc theo buổi, kỹ năng, còn sai / đã xong). Trong buổi học mở dạng ngăn bên phải, tab Sổ câu sai | |
 | `#/luyen-tap` | Luyện tập theo kỹ năng | `#/practice` |
 | `#/luyen-tap/doc/de-4` | Một đề luyện (`doc`, `nghe`, `viet`, `noi`), có bấm giờ | `#/exam/reading-4` |
 | `#/luyen-tap/doc/de-4/khong-bam-gio` | Làm đề không bấm giờ | `#/exam/reading-4/luyen` |
