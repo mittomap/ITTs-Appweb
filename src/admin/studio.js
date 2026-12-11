@@ -70,6 +70,7 @@
   const UK = 'itts-studio-ui';
   let ui = { tree: true, pv: 'phone' }; try { ui = Object.assign(ui, JSON.parse(localStorage.getItem(UK) || '{}')); } catch (e) { /* mặc định */ }
   const saveUI = () => localStorage.setItem(UK, J(ui));
+  const fold = new Set(); let lastHash = '';
   let R = {}, undo = [], redo = [], lastIn = 0, saveT = null, pvT = null, errT = null, status = 'saved', root = null, pvFrame = null, pvReady = false;
 
   /* ---------------- Định tuyến #/soan/... ---------------- */
@@ -561,35 +562,36 @@
     return c.map((x, i) => (x[1] && i < c.length - 1 ? `<a href="${x[1]}">${esc(x[0])}</a>` : `<span>${esc(x[0])}</span>`)).join(I.chev);
   }
   function treeHTML() {
-    const r = R, mc = MAIN(), li = (href, label, o = {}) => `<a class="st-tn${o.on ? ' on' : ''}${o.dim ? ' dim' : ''}" style="--lv:${o.lv || 0}" href="${href}"${o.on ? ' aria-current="page"' : ''}>${o.tw != null ? `<i class="st-tw">${o.tw ? I.chevd : I.chev}</i>` : '<i class="st-tw"></i>'}<span>${esc(label)}</span>${o.e ? `<i class="st-e">${o.e}</i>` : o.n != null ? `<small>${o.n}</small>` : ''}</a>`;
+    const r = R, mc = MAIN(), li = (href, label, o = {}) => `<a class="st-tn${o.on ? ' on' : ''}${o.dim ? ' dim' : ''}" style="--lv:${o.lv || 0}" href="${href}"${o.on ? ' aria-current="page"' : ''}${o.fk ? ` data-fold="${esc(o.fk)}" aria-expanded="${!!o.tw}"` : ''}>${o.tw != null ? `<i class="st-tw">${o.tw ? I.chevd : I.chev}</i>` : '<i class="st-tw"></i>'}<span>${esc(label)}</span>${o.e ? `<i class="st-e">${o.e}</i>` : o.n != null ? `<small>${o.n}</small>` : ''}</a>`;
     let h = '';
     if (r.area === 'khoa-hoc') {
       W.COURSES.forEach((c) => {
-        const open = c.id === r.cid, rows = W.SYLLABUS[c.id] || [], ss = sessionsOf(c.id);
-        h += li(H.k(c.id), courseName(c), { tw: open, on: open && r.si == null, n: rows.length || '' });
+        const inr = c.id === r.cid, open = inr && !fold.has(H.k(c.id)), rows = W.SYLLABUS[c.id] || [], ss = sessionsOf(c.id);
+        h += li(H.k(c.id), courseName(c), { tw: open, fk: inr ? H.k(c.id) : '', on: inr && r.si == null, n: rows.length || '' });
         if (!open) return;
         rows.forEach((row, i) => {
-          const S0 = ss[i], on = r.si === i;
-          h += li(H.k(c.id, i), 'Buổi ' + (S0 ? S0.no : row[0]) + ' · ' + ((S0 ? S0.title : row[1]) || ''), { lv: 1, tw: S0 ? on : null, on: on && (r.pi == null || !S0), dim: !S0, e: S0 ? errAt(H.k(c.id, i)) : 0 });
-          if (S0 && on) S0.parts.forEach((P, pi) => { h += li(H.k(c.id, i, pi), (pi + 1) + ' ' + (P.name || 'Phần'), { lv: 2, on: r.pi === pi, n: P.pages.length, e: errAt(H.k(c.id, i, pi)) }); });
+          const S0 = ss[i], on = r.si === i, ex = on && !fold.has(H.k(c.id, i));
+          h += li(H.k(c.id, i), 'Buổi ' + (S0 ? S0.no : row[0]) + ' · ' + ((S0 ? S0.title : row[1]) || ''), { lv: 1, tw: S0 ? ex : null, fk: S0 && on ? H.k(c.id, i) : '', on: on && (r.pi == null || !S0), dim: !S0, e: S0 ? errAt(H.k(c.id, i)) : 0 });
+          if (S0 && ex) S0.parts.forEach((P, pi) => { h += li(H.k(c.id, i, pi), (pi + 1) + ' ' + (P.name || 'Phần'), { lv: 2, on: r.pi === pi, n: P.pages.length, e: errAt(H.k(c.id, i, pi)) }); });
         });
         h += `<button type="button" class="st-tn st-tadd" style="--lv:1" data-sa="addses" data-cid="${esc(c.id)}"><i class="st-tw">${I.plus}</i><span>Thêm buổi</span></button>`;
       });
     } else if (r.area === 'luyen-tap') {
       SKILLS.forEach(([k, n]) => {
-        const open = r.sk === k, L = W.PRACTICE.map((t, i) => [t, i]).filter(([t]) => t.skill === k);
-        h += li(H.l(k), n, { tw: open, on: open && r.ti == null, n: L.length, e: open ? 0 : errAt(H.l(k)) });
+        const inr = r.sk === k, open = inr && !fold.has(H.l(k)), L = W.PRACTICE.map((t, i) => [t, i]).filter(([t]) => t.skill === k);
+        h += li(H.l(k), n, { tw: open, fk: inr ? H.l(k) : '', on: inr && r.ti == null, n: L.length, e: open ? 0 : errAt(H.l(k)) });
         if (open) { L.forEach(([t, i]) => { h += li(H.l(k, i), t.title || t.id, { lv: 1, on: r.ti === i, e: errAt(H.l(k, i)), n: t.qs ? t.qs.length : '' }); }); h += `<button type="button" class="st-tn st-tadd" style="--lv:1" data-sa="addtest" data-sk="${k}"><i class="st-tw">${I.plus}</i><span>Thêm đề</span></button>`; }
       });
     } else {
       W.MOCKS.forEach((T, mi) => {
-        const open = r.mi === mi;
-        h += li(H.t(mi), 'Đề ' + (T.no || mi + 1) + (T.theme ? ' · ' + T.theme : T.level ? ' · ' + T.level : ''), { tw: open, on: open && r.sec == null, e: open ? 0 : errAt(H.t(mi)) });
+        const inr = r.mi === mi, open = inr && !fold.has(H.t(mi));
+        h += li(H.t(mi), 'Đề ' + (T.no || mi + 1) + (T.theme ? ' · ' + T.theme : T.level ? ' · ' + T.level : ''), { tw: open, fk: inr ? H.t(mi) : '', on: inr && r.sec == null, e: open ? 0 : errAt(H.t(mi)) });
         if (!open) return;
         const secs = T.secs ? T.secs.map((s) => SKN[s.k] || s.k) : VSEC.map((x) => x[1]);
         secs.forEach((n, si) => {
-          h += li(H.t(mi, si), n, { lv: 1, tw: null, on: r.sec === si && (T.secs || si > 1), e: errAt(H.t(mi, si)) });
-          if (r.sec !== si) return;
+          const sub = T.secs || si < 2, sex = r.sec === si && !fold.has(H.t(mi, si));
+          h += li(H.t(mi, si), n, { lv: 1, tw: sub ? sex : null, fk: sub && r.sec === si ? H.t(mi, si) : '', on: r.sec === si && (T.secs || si > 1), e: errAt(H.t(mi, si)) });
+          if (!sex) return;
           if (T.secs) T.secs[si].parts.forEach((P, pi) => { h += li(H.t(mi, si, pi), P.title || 'Phần ' + (pi + 1), { lv: 2, on: r.part === pi, e: errAt(H.t(mi, si, pi)) }); });
           else if (si === 0) ['Phần 1', 'Phần 2', 'Phần 3'].forEach((x, pi) => { h += li(H.t(mi, 0, pi), x, { lv: 2, on: (r.part || 0) === pi, e: errAt(H.t(mi, 0, pi)) }); });
           else if (si === 1) T.R.forEach((P, pi) => { h += li(H.t(mi, 1, pi), 'Bài ' + (pi + 1) + ' · ' + (P.title || ''), { lv: 2, on: (r.part || 0) === pi, e: errAt(H.t(mi, 1, pi)) }); });
@@ -651,6 +653,7 @@
   let lastArea = null;
   function render(el) {
     root = el; const prev = R; R = parse();
+    const hh = location.hash; if (hh !== lastHash) { lastHash = hh; [...fold].forEach((k) => { if (hh === k || hh.startsWith(k + '/')) fold.delete(k); }); }
     if (!built || !document.getElementById('st')) build();
     const scrollTop = prev.area !== R.area || J(prev) === J(R);
     paintAll();
@@ -854,6 +857,11 @@
   }
   function onClick(e) {
     if (!e.target.closest || !e.target.closest('#st, .st-modalb')) return;
+    const fn = e.target.closest('.st-tn[data-fold]');
+    if (fn && (e.target.closest('.st-tw') || fn.getAttribute('href') === location.hash)) {
+      e.preventDefault(); const k = fn.dataset.fold; if (fold.has(k)) fold.delete(k); else fold.add(k);
+      const tree = document.getElementById('st-tree'); if (tree) { tree.innerHTML = treeHTML(); const f = tree.querySelector(`[data-fold="${k}"]`); if (f) f.focus(); } return;
+    }
     const tog = e.target.closest('[data-tog]'); if (tog) { const el = document.getElementById(tog.dataset.tog); if (el) el.hidden = !el.hidden; return; }
     const menu = e.target.closest('[data-menu]'); document.querySelectorAll('.st-add.open').forEach((x) => { if (!menu || x !== menu.parentElement) x.classList.remove('open'); });
     if (menu) { menu.parentElement.classList.toggle('open'); return; }

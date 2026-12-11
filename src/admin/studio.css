@@ -202,3 +202,4 @@ body.st-embed .st-main{padding:12px 14px 80px}
   .st-pv{display:none}.st-tree{position:absolute;z-index:6;top:56px;bottom:0;box-shadow:0 0 30px rgba(0,0,0,.15)}
   .st-tabs a{padding:6px 8px}.st-brand span{display:none}.st-imp{grid-template-columns:1fr}.st-kind{grid-template-columns:1fr}
 }
+.st-tn[data-fold] .st-tw{border-radius:5px;cursor:pointer}.st-tn[data-fold] .st-tw:hover{background:rgba(0,0,0,.08)}
