@@ -126,9 +126,11 @@
     const make = () => daily ? pickDaily() : shuffle(A.allQs().filter((x) => x.t === kind)).slice(0, 8);
     let Q = make();
     let qi = 0, pick = null, res = [], t0 = performance.now(), tEnd = 0, tick = null, root, showP = false, playing = false;
-    let combo = 0, best = 0, xp = 0, fx = false;
+    let combo = 0, best = 0, xp = 0, fx = false, started = !daily;
     const left = () => Math.max(0, 300 - Math.floor((performance.now() - t0) / 1000));
-    const draw = () => { if (!root) return; root.innerHTML = qi >= Q.length ? end() : one(); fx = false; };
+    const intro = () => A.clk.intro({ title: 'Luyện nhanh 5 phút', cancel: '#/luyen-tap', sub: `${Q.length} câu Đọc và Nghe · 5 phút`,
+      rules: ['Đồng hồ chỉ chạy khi bạn bấm Bắt đầu.', 'Mỗi câu chấm ngay, có giải thích sau khi chọn.', 'Bấm Hủy để quay lại, lượt này không được tính.'] });
+    const draw = () => { if (!root) return; root.innerHTML = !started ? intro() : qi >= Q.length ? end() : one(); fx = false; };
     /* Hàng chấm tiến độ: mỗi câu một chấm, đúng xanh, sai đỏ, câu đang làm viền màu bé */
     const dots = () => `<ol class="dr-dots" aria-label="Tiến độ ${Math.min(qi + 1, Q.length)}/${Q.length}">${Q.map((x, i) => { const st = res[i] === true ? 'ok' : res[i] === false ? 'no' : i === qi ? 'cur' : ''; return `<li class="${st}${fx && i === qi ? ' pop' : ''}" title="Câu ${i + 1}: ${esc(A.QTYPES[x.t].name)}"><span>${st === 'ok' ? icon.check(14) : st === 'no' ? icon.x(14) : i + 1}</span></li>`; }).join('')}</ol>`;
     function hero() {
@@ -177,12 +179,13 @@
       html: () => `<div id="dr-root" class="stack dr-wrap"></div>`,
       mount() {
         root = document.getElementById('dr-root'); draw();
-        if (daily) tick = setInterval(() => { const el = document.getElementById('dr-t'); if (!el) return; const L = left(); el.lastElementChild.textContent = A.fmt(L); el.classList.toggle('low', L < 60); }, 1000);
+        if (daily) tick = setInterval(() => { if (!started) return; const el = document.getElementById('dr-t'); if (!el) return; const L = left(); el.lastElementChild.textContent = A.fmt(L); el.classList.toggle('low', L < 60); }, 1000);
       },
-      guard: () => (qi < Q.length ? 'Bạn đang làm dở lượt luyện này. Thoát ra thì các câu đã làm vẫn được tính, nhưng lượt này sẽ không hoàn thành.' : null),
+      guard: () => (started && qi < Q.length && (daily || qi > 0 || pick != null) ? 'Bạn đang làm dở lượt luyện này. Thoát ra thì các câu đã làm vẫn được tính, nhưng lượt này sẽ không hoàn thành.' : null),
       unmount() { if (tick) clearInterval(tick); A.tts.stop(); },
       onClick(b) {
         const d = b.dataset, cur = Q[qi];
+        if (d.act === 'begin') { started = true; t0 = performance.now(); draw(); window.scrollTo({ top: 0 }); return; }
         if (d.pk != null && pick == null) {
           pick = +d.pk; A.tts.stop(); playing = false; const ok = pick === cur.q.a; res[qi] = ok;
           A.recordQ(cur.T, cur.i, ok); store.addXP(ok ? 5 : 1); xp += ok ? 5 : 1;

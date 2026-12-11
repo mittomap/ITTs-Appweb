@@ -83,9 +83,14 @@
           <span class="clock ${tm <= 5 && sp ? 'low' : ''}" id="sclock">${A.fmt(tm)}</span></div>
         <div class="q-foot"><button class="btn b-o" data-act="sprev" ${stage === 0 ? 'disabled' : ''}>‹ Câu trước</button><span class="mid">${stage + 1}/${T.stages.length}</span><button class="btn b-r" data-act="snext">${stage === T.stages.length - 1 ? 'Hoàn thành' : 'Tiếp →'}</button></div></div></div>`;
     }
-    function draw() { if (root) { const y = scrollY; root.innerHTML = `<div class="lesson">${bar()}${body()}</div>`; scrollTo(0, y); } }
+    /* Bài có bộ đếm: chờ học viên bấm Bắt đầu rồi mới hiện đề và chạy giờ */
+    let started = T.skill === 'speaking' || pm || !!clk;
+    const intro = () => A.clk.intro({ title: T.title, cancel: '#/luyen-tap', tag: `<span class="tag ${m.tag}">${m.name}</span>`,
+      sub: `${T.qs ? T.qs.length + ' câu' : 'Viết tối thiểu ' + T.min + ' từ'} · ${T.mins} phút`,
+      rules: ['Đồng hồ chỉ chạy khi bạn bấm Bắt đầu. Hết giờ, bài sẽ tự nộp.', 'Thoát ra hoặc tải lại trang vẫn giữ bài trong phiên này, nhưng đồng hồ vẫn chạy.', 'Bấm Hủy để quay lại, bài này không được tính.'] });
+    function draw() { if (root) { const y = scrollY; root.innerHTML = started ? `<div class="lesson">${bar()}${body()}</div>` : `<div class="lesson">${intro()}</div>`; scrollTo(0, y); } }
     function startTimer() {
-      if (T.skill === 'speaking' || pm || done) return;
+      if (T.skill === 'speaking' || pm || done || !started) return;
       if (run) run(); run = null;
       if (!clk) clk = A.clk.make(left);
       else if (A.clk.resume(clk)) A.clk.warn(DK);
@@ -124,6 +129,7 @@
       unmount() { stop(); saveDraft(); },
       onClick(b) {
         const d = b.dataset;
+        if (d.act === 'begin') { started = true; draw(); scrollTo({ top: 0 }); startTimer(); return; }
         if (d.q && !done) { const [i, k] = d.q.split(':').map(Number); if (pm && picks[i] != null) return; if (!pm) A.tm.pick(tmr, i, k, picks[i], T.mins * 60 - left); picks[i] = k; saveDraft(); if (pm) { A.recordQ(T, i, k === T.qs[i].a); evOn = i; A.tts.stop(); playing = null; draw(); const mk = root.querySelector(`mark[data-evn="${i}"]`); if (mk && innerWidth > 900) mk.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; } }
         else if (d.ev != null) { evOn = +d.ev; draw(); const mk = root.querySelector(`mark[data-evn="${evOn}"]`); if (mk) mk.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
         else if (d.play != null) { const i = +d.play; if (playing === i) { A.tts.stop(); playing = null; } else if (A.tts.play(T.qs[i].audio, () => { playing = null; draw(); })) playing = i; else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); }
