@@ -23,7 +23,7 @@
   A.REG_PURPOSES = ['Chuẩn đầu ra tốt nghiệp', 'Xét tuyển, miễn học tiếng Anh', 'Tuyển dụng, thi công chức, viên chức', 'Học thạc sĩ, tiến sĩ', 'Nâng hạng, bổ nhiệm', 'Du học, làm việc nước ngoài', 'Khác'];
 
   /* ---------- Lưu trữ ---------- */
-  const all = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { return []; } };
+  const all = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []); } catch (e) { return []; } };
   const saveAll = (L) => { try { localStorage.setItem(KEY, JSON.stringify(L)); return true; } catch (e) { A.toast('Bộ nhớ trình duyệt đã đầy, chưa lưu được. Hãy dùng ảnh nhỏ hơn.'); return false; } };
   const find = (id) => all().find((r) => r.id === id);
   const put = (r) => { const L = all(), i = L.findIndex((x) => x.id === r.id); if (i < 0) L.push(r); else L[i] = r; return saveAll(L); };

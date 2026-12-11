@@ -5,7 +5,7 @@
   const KEY = 'itts-reports';
   const FLAG = (s = 15) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>`;
   A.REPORT_REASONS = ['Đáp án chưa đúng', 'Lỗi chính tả, ngữ pháp', 'Giải thích chưa rõ', 'Âm thanh, lời đọc có lỗi', 'Hiển thị bị lỗi', 'Khác'];
-  A.reports = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { return []; } };
+  A.reports = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []); } catch (e) { return []; } };
   const save = (list) => { try { localStorage.setItem(KEY, JSON.stringify(list.slice(-300))); } catch (e) { /* bộ nhớ đầy */ } };
   A.saveReports = save;
 

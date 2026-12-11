@@ -16,7 +16,8 @@
   const APP_URL = window.ITTS_APP_URL || '';
   const appHref = (hash) => esc((APP_URL || 'index.html') + (APP_URL ? '' : hash));
   const appTarget = APP_URL ? ' target="_blank" rel="noopener"' : '';
-  const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || '') || d; } catch (e) { return d; } };
+  /* Đọc dữ liệu lưu trên máy, sai kiểu (dữ liệu cũ, bị sửa tay) thì dùng mặc định để trang không hỏng */
+  const readJSON = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || ''); if (Array.isArray(d)) return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : d; return v && typeof v === 'object' && !Array.isArray(v) ? v : d; } catch (e) { return d; } };
   let DRAFT = readJSON(DK, {});
   const base = (k) => (k in PUB ? PUB[k] : DEF[k]);
   const saved = (k) => (k in DRAFT ? DRAFT[k] : base(k));
