@@ -11,7 +11,11 @@ V=$(date +%s)
 ESB=${ESBUILD:-"npx --yes esbuild@0.28.2"}
 sed -i -E "s/\?v=[0-9]+/?v=$V/g" dev.html admin.html src/js/app.js
 sed -i -E "s#dist/app(-[0-9]+)?\.(js|css)#dist/app-$V.\2#g" admin.html
-rm -f dist/app.js dist/app.css dist/app-*.js dist/app-*.css
+grep -q 'dist/app-[0-9]*\.js[^"]*" onerror' admin.html || sed -i -E 's#(<script src="dist/app-[0-9]+\.js\?v=[0-9]+")>#\1 onerror="if(!/[?\&]r=/.test(location.search))location.replace(location.pathname+\x27?r=\x27+Date.now()+location.hash)">#' admin.html
+# Giữ lại 4 bản đóng gói gần nhất: trang HTML cũ còn trong bộ nhớ đệm (GitHub Pages để đệm tới 10 phút) vẫn tìm thấy file
+# nó trỏ tới, không bị trang trắng. Bản cũ hơn thì xóa.
+rm -f dist/app.js dist/app.css
+ls dist/app-*.js 2>/dev/null | sort | head -n -4 | while read f; do rm -f "$f" "${f%.js}.css"; done
 mkdir -p dist
 : > dist/app.src.js
 for f in $(grep -o 'src="src/js/[^"?]*' dev.html | sed 's/src="//'); do
@@ -23,7 +27,7 @@ $ESB src/css/app.css --minify --log-level=warning --outfile=dist/app-$V.css
 rm dist/app.src.js
 # index.html = dev.html nhưng chỉ nạp 1 file JS và 1 file CSS
 awk -v V="$V" '
-  /<script src="src\/js\// { if (!done) { print "<script src=\"dist/app-" V ".js?v=" V "\"></script>"; done = 1 } next }
+  /<script src="src\/js\// { if (!done) { print "<script src=\"dist/app-" V ".js?v=" V "\" onerror=\"if(!/[?&]r=/.test(location.search))location.replace(location.pathname+\047?r=\047+Date.now()+location.hash)\"></script>"; done = 1 } next }
   { gsub(/src\/css\/app\.css\?v=[0-9]+/, "dist/app-" V ".css?v=" V); print }
 ' dev.html > index.html
 printf '{"v":"%s"}\n' "$V" > version.json

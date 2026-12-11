@@ -26,5 +26,25 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
     check(!errs.length, 'drill: no JS errors ' + errs.join(' | '));
     await p.close();
   }
+  /* Trang quản trị: mở được, không trắng, không lỗi JS (cả bản chạy riêng như artifact quản trị: flag-standalone.js) */
+  const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..'), ORIGIN = BASE.replace(/\/[^/]*$/, '/');
+  for (const f of ['index.html', 'admin.html']) { /* mọi file nội bộ trang HTML trỏ tới phải có thật (tránh trang trắng vì file đóng gói đã xóa) */
+    const refs = [...fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/(?:src|href)="(?!https?:|#|data:)([^"?#]+)/g)].map((m) => m[1]);
+    const miss = refs.filter((r) => !fs.existsSync(path.join(ROOT, r)));
+    check(!miss.length, `${f}: đủ ${refs.length} file được trỏ tới${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
+  }
+  fs.writeFileSync(path.join(ROOT, 'admin-standalone.test.html'), fs.readFileSync(path.join(ROOT, 'admin.html'), 'utf8').replace('src/admin/flag.js', 'src/admin/flag-standalone.js'));
+  try {
+    for (const page of ['admin.html', 'admin-standalone.test.html']) {
+      const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); const errs = [];
+      p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+      for (const r of ['', '#/tong-quan', '#/phan-anh', '#/khoa-hoc', '#/dang-ky-thi', '#/s/dash', '#/e/COURSES']) {
+        await p.goto('about:blank'); await p.goto(ORIGIN + page + r); await p.waitForTimeout(400);
+        const len = (await p.locator('#admin').innerText()).length;
+        check(!errs.length && len > 200, `admin ${page}${r}: ${len} ký tự${errs.length ? ': ' + errs.join(' | ') : ''}`); errs.length = 0;
+      }
+      await p.close();
+    }
+  } finally { fs.unlinkSync(path.join(ROOT, 'admin-standalone.test.html')); }
   await b.close(); console.log(fail ? `${fail} failed` : 'all passed'); process.exit(fail ? 1 : 0);
 })();
