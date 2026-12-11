@@ -58,7 +58,7 @@
       title: 'Sổ tay từ vựng',
       html() {
         const all = A.vocabList(), k = all.filter((v) => known()[v.w]).length, pct = all.length ? Math.round(k / all.length * 100) : 0;
-        return `${A.vcrumb([['Module khác', '#/more'], ['Bộ sưu tập từ vựng', '#/vocab'], ['Sổ tay của tôi']])}<section class="card pad v-head">
+        return `${A.vcrumb([['Module khác', '#/module'], ['Bộ sưu tập từ vựng', '#/module/tu-vung'], ['Sổ tay của tôi']])}<section class="card pad v-head">
             <div class="ring" style="--p:${pct};width:72px;height:72px"><span style="width:58px;height:58px">${pct}%</span></div>
             <div><div class="eyebrow">Từ vựng của bạn</div><h2 style="font-size:24px">${k}/${all.length} từ đã thuộc</h2><p class="muted" style="font-size:14px">Gom từ các buổi học và các chủ đề hay gặp trong đề VSTEP. Bấm loa để nghe, đánh dấu từ đã thuộc để ôn phần còn lại.</p></div></section>
           <div class="row v-tools">
@@ -171,7 +171,7 @@
       unmount() { stop(); },
       html() {
         if (!cur) return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Module · ${MID === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh'}</div><h2 style="font-size:24px">${MID === 'dict' ? 'Nghe và gõ lại thật chuẩn' : 'Chép lại câu mẫu thật nhanh, thật chuẩn'}</h2><p class="muted" style="font-size:14px">Gõ đúng tới đâu, chữ tô <b style="color:var(--grnI)">xanh</b> tới đó. Chép sai sẽ tô <b class="tx-amb">vàng</b>. Đồng hồ chạy khi bạn bắt đầu gõ.</p></div></section>
-          <div class="row" style="gap:12px;align-items:center"><a class="btn btn-sm b-o" href="#/more">${icon.back()} Module khác</a><span class="muted" style="font-size:13px">${how === 'dict' ? 'Đoạn mẫu bị ẩn. Bấm Nghe, gõ lại những gì bạn nghe được.' : 'Nhìn đoạn mẫu và chép lại.'}</span></div>
+          <div class="row" style="gap:12px;align-items:center"><a class="btn btn-sm b-o" href="#/module">${icon.back()} Module khác</a><span class="muted" style="font-size:13px">${how === 'dict' ? 'Đoạn mẫu bị ẩn. Bấm Nghe, gõ lại những gì bạn nghe được.' : 'Nhìn đoạn mẫu và chép lại.'}</span></div>
           ${statsHtml()}
           <div class="filters">${LV.map((l) => `<button data-lv="${l[0]}" aria-pressed="${lv === l[0]}">${l[1]} <small>${A.copyTexts().filter((x) => x.lv === l[0]).length}</small></button>`).join('')}</div>${itemsHtml()}`;
         const p = paint('');
@@ -205,10 +205,10 @@
           const inp = document.getElementById('cp-in'); document.getElementById('cp-model').innerHTML = paint(inp ? inp.value : '').html; return;
         }
         if (b.hasAttribute('data-listen')) { startT(); A.tts.play(nz(cur.text).replace(/\n+/g, ' '), null); return; }
-        if (d.pick) { go('#/write/' + how + '/' + d.pick); return; }
-        if (b.hasAttribute('data-backlist')) { stop(); A.tts.stop(); sessionStorage.setItem('itts-write-lv', cur.lv); go('#/write/' + how); return; }
+        if (d.pick) { go(A.url.write(how, d.pick)); return; }
+        if (b.hasAttribute('data-backlist')) { stop(); A.tts.stop(); sessionStorage.setItem('itts-write-lv', cur.lv); go(A.url.write(how)); return; }
         if (b.hasAttribute('data-again')) { A.tts.stop(); secs = 0; t0 = 0; done = null; reveal = 0; hints = 0; shown = false; lastTyped = 0; stop(); return true; }
-        if (b.hasAttribute('data-nextt')) { const L = A.copyTexts().filter((x) => x.lv === cur.lv), k = L.findIndex((x) => x.id === cur.id); if (isLk(L[(k + 1) % L.length])) { A.showModule(MID); return; } stop(); go('#/write/' + how + '/' + L[(k + 1) % L.length].id); return; }
+        if (b.hasAttribute('data-nextt')) { const L = A.copyTexts().filter((x) => x.lv === cur.lv), k = L.findIndex((x) => x.id === cur.id); if (isLk(L[(k + 1) % L.length])) { A.showModule(MID); return; } stop(); go(A.url.write(how, L[(k + 1) % L.length].id)); return; }
       },
       onInput(e) {
         if (e.target.id !== 'cp-in' || !cur || done) return;

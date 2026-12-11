@@ -196,7 +196,40 @@
     return (pre + (t != null ? String(t) : '#' + (i + 1))).slice(0, 70);
   };
   const crumbLabel = (key, path, i) => { const par = get(key, path.slice(0, i)), s = path[i]; return typeof s === 'number' ? titleOf(par[s], s) : fieldLabel(key, path.slice(0, i), s); };
-  const enc = (key, path) => '#/e/' + [key].concat(path.map((s) => (typeof s === 'number' ? s : '~' + encodeURIComponent(s)))).join('/');
+  /* ---------------- Sơ đồ URL trang quản trị ----------------
+     #/<mục>                      trang của một mục (slug tiếng Việt không dấu, xem SLUG)
+     #/<mục>/<đường dẫn>          sửa một phần nội dung: số là vị trí trong danh sách, ~tên là khóa (vd. #/noi-dung-buoi/0/parts/2)
+     #/<nhóm>/<khóa>/<đường dẫn>  mục gồm nhiều khóa dữ liệu (vd. #/thong-tin-ky-thi/vstep-format)
+     #/ho-so-thi/<mã>             một hồ sơ đăng ký thi
+     Link cũ #/s/... và #/e/... tự chuyển sang link mới. Bên trong vẫn dùng dạng 's/<id>' và 'e/<KHÓA>/...' (biến route). */
+  const SLUG = { dash: 'tong-quan', reports: 'phan-anh', COURSES: 'khoa-hoc', COURSE_INFO: 'gioi-thieu-khoa', SYLLABUS: 'lo-trinh-buoi', VSTEP_SESSIONS: 'noi-dung-buoi', examinfo: 'thong-tin-ky-thi',
+    PRACTICE: 'de-luyen-tap', MOCKS: 'de-thi-thu', QTYPES: 'dang-cau-hoi', VTOPICS: 'bo-tu-vung', VOCAB_TOPICS: 'tu-theo-chu-de', flash: 'hinh-flashcard',
+    MODULES: 'module', PIC_SETS: 'nhin-tranh', SHADOW: 'shadowing', PHRASES: 'cau-mau', COPY_EXTRA: 'bai-chep', APP_PLANS: 'goi-app', mentor: 'mentor', pricing: 'gia-uu-dai',
+    examregs: 'ho-so-thi', EXAM_CENTERS: 'don-vi-thi', EXAM_SESSIONS: 'lich-thi', BUDDIES: 'ban-dong-hanh', BUBBLES: 'loi-nhan', publish: 'xuat-ban', history: 'lich-su' };
+  const UNSLUG = {}; Object.keys(SLUG).forEach((k) => { UNSLUG[SLUG[k]] = k; });
+  const slugOf = (id) => SLUG[id] || String(id).toLowerCase().replace(/_/g, '-');
+  const keySlug = (k) => k.toLowerCase().replace(/_/g, '-');
+  const secHref = (id, sub) => '#/' + slugOf(id) + (sub ? '/' + encodeURIComponent(sub) : '');
+  const encPath = (path) => path.map((s) => '/' + (typeof s === 'number' ? s : '~' + encodeURIComponent(s))).join('');
+  const enc = (key, path) => { const sec = secOfKey(key); return (sec && sec.keys ? '#/' + slugOf(sec.id) + '/' + keySlug(key) : SEC[key] ? '#/' + slugOf(key) : '#/du-lieu/' + key) + encPath(path); };
+  /* Link (mới hoặc cũ) → dạng bên trong 's/<id>' hoặc 'e/<KHÓA>/...' */
+  const toInternal = (hash) => {
+    const h = (hash || '').replace(/^#\/?/, '').replace(/\/+$/, '');
+    if (!h) return 's/dash';
+    if (/^[se]\//.test(h)) return h;
+    const seg = h.split('/'), id = UNSLUG[seg[0]], rest = seg.slice(1);
+    if (seg[0] === 'du-lieu') return 'e/' + rest.join('/');
+    if (!id || !SEC[id]) return 's/?';
+    if (id === 'examregs') return 's/examregs' + (rest[0] ? '/' + decodeURIComponent(rest[0]) : '');
+    if (!SEC[id].keys && KEYS.includes(id)) return ['e', id].concat(rest).join('/');
+    const k = rest[0] && SEC[id].keys && SEC[id].keys.find((x) => keySlug(x) === rest[0]);
+    return k ? ['e', k].concat(rest.slice(1)).join('/') : 's/' + id;
+  };
+  /* Dạng bên trong → link mới (dùng để đổi link cũ) */
+  const toHash = (r) => {
+    if (r.startsWith('e/')) { const p = r.slice(2).split('/'); return KEYS.includes(p[0]) ? enc(p[0], dec(p.slice(1))) : '#/' + slugOf('dash'); }
+    const p = r.slice(2).split('/'); return SEC[p[0]] ? secHref(p[0], p[1]) : '#/' + slugOf('dash');
+  };
   const dec = (parts) => parts.map((s) => (s[0] === '~' ? decodeURIComponent(s.slice(1)) : +s));
 
   /* Bản rỗng để thêm mục mới, giữ khung dữ liệu và các trường phân loại */
@@ -217,11 +250,11 @@
     const nr = s.id === 'reports' ? A.reports().filter((r) => r.status === 'new').length : s.id === 'examregs' ? A.examRegs.all().filter((r) => r.status === 'received').length : 0;
     const ch = ['dash', 'publish', 'history', 'reports', 'examregs'].includes(s.id) ? 0 : (s.keys || [s.id]).filter((k) => draftKeys().includes(k) || dirtyKeys().includes(k)).length;
     const on = route === s.id || route.split('/')[0] === s.id || (route.startsWith('e/') && secOfKey(route.split('/')[1]) === SEC[s.id]);
-    return `<a href="#/${s.keys || ['dash', 'publish', 'history', 'reports', 'examregs'].includes(s.id) ? 's/' + s.id : 'e/' + s.id}" class="ad-ni${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${IC[s.ic || g.ic] || ''}<span>${s.name}</span>${ch ? '<i class="ad-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${nr ? `<b class="ad-badge" title="Phản ánh mới">${nr}</b>` : ''}</a>`;
+    return `<a href="${secHref(s.id)}" class="ad-ni${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${IC[s.ic || g.ic] || ''}<span>${s.name}</span>${ch ? '<i class="ad-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${nr ? `<b class="ad-badge" title="Phản ánh mới">${nr}</b>` : ''}</a>`;
   }).join('')}</div>`).join('');
   function shell(main) {
     const dk = dirtyKeys();
-    return `<aside class="ad-side" id="ad-side"><a class="ad-brand" href="#/s/dash"><img src="assets/logo.png" alt="The Tutors"><span>Quản trị nội dung</span></a><nav aria-label="Mục quản trị">${nav()}</nav></aside>
+    return `<aside class="ad-side" id="ad-side"><a class="ad-brand" href="${secHref('dash')}"><img src="assets/logo.png" alt="The Tutors"><span>Quản trị nội dung</span></a><nav aria-label="Mục quản trị">${nav()}</nav></aside>
       <div class="ad-scrim" data-a="menu"></div>
       <div class="ad-main"><header class="ad-top"><button class="ad-ib ad-menu" data-a="menu" aria-label="Mở menu">${IC.menu}</button>
         <label class="ad-search">${IC.search}<input id="ad-q" type="search" placeholder="Tìm trong toàn bộ nội dung…" value="${esc(q)}" autocomplete="off" aria-label="Tìm trong toàn bộ nội dung"></label>
@@ -335,7 +368,7 @@
   }
 
   function crumbs(key, path) {
-    const sec = secOfKey(key), items = [[sec ? sec.g : '', null], [sec && sec.keys ? sec.name : KEY_NAME[key] || key, sec && sec.keys ? '#/s/' + sec.id : enc(key, [])]];
+    const sec = secOfKey(key), items = [[sec ? sec.g : '', null], [sec && sec.keys ? sec.name : KEY_NAME[key] || key, sec && sec.keys ? secHref(sec.id) : enc(key, [])]];
     if (sec && sec.keys) items.push([KEY_NAME[key] || key, enc(key, [])]);
     path.forEach((s, i) => items.push([crumbLabel(key, path, i), enc(key, path.slice(0, i + 1))]));
     return `<nav class="ad-crumb" aria-label="Đường dẫn">${items.map((x, i) => i === items.length - 1 || !x[1] ? `<span${i === items.length - 1 ? ' aria-current="page"' : ''}>${esc(x[0])}</span>` : `<a href="${x[1]}">${esc(x[0])}</a>`).join(IC.chev)}</nav>`;
@@ -363,15 +396,15 @@
       ['Hoạt động trong buổi', count(() => W.VSTEP_SESSIONS.reduce((t, s) => t + s.parts.reduce((u, p) => u + p.pages.length, 0), 0)), 'VSTEP_SESSIONS'],
       ['Đề luyện tập', W.PRACTICE.length, 'PRACTICE'], ['Câu hỏi luyện tập', count(() => W.PRACTICE.reduce((t, x) => t + (x.qs ? x.qs.length : 0), 0)), 'PRACTICE'],
       ['Đề thi thử', W.MOCKS.length, 'MOCKS'], ['Từ trong Bộ sưu tập', count(() => W.VTOPICS.reduce((t, x) => t + x.words.length, 0)), 'VTOPICS'],
-      ['Phản ánh mới', A.reports().filter((r) => r.status === 'new').length, '#/s/reports'], ['Module', Object.keys(W.MODULES).length, 'MODULES'], ['Câu thoại của các bé', count(() => Object.values(W.BUDDIES).reduce((t, b) => t + Object.values(b.lines).flat().length, 0) + Object.values(W.BUBBLES).reduce((t, b) => t + Object.values(b).flat().length, 0)), 'BUDDIES']
+      ['Phản ánh mới', A.reports().filter((r) => r.status === 'new').length, secHref('reports')], ['Module', Object.keys(W.MODULES).length, 'MODULES'], ['Câu thoại của các bé', count(() => Object.values(W.BUDDIES).reduce((t, b) => t + Object.values(b.lines).flat().length, 0) + Object.values(W.BUBBLES).reduce((t, b) => t + Object.values(b).flat().length, 0)), 'BUDDIES']
     ];
     const dr = draftKeys(), log = readJSON(LK, []).slice(-5).reverse();
     return `<div class="ad-ph"><div><h1>Bảng điều khiển</h1><p class="ad-mute">Quản lý toàn bộ nội dung học viên nhìn thấy trong app. Sửa xong bấm Lưu, mở app để xem trước, rồi xuất bản.</p></div></div>
       <div class="ad-stats">${S.map((s) => `<a class="ad-stat" href="${s[2][0] === '#' ? s[2] : enc(s[2], [])}"><small>${s[0]}</small><b>${s[1]}</b></a>`).join('')}</div>
-      <div class="ad-cols"><section class="ad-card"><div class="ad-ch"><h2>Thay đổi chưa xuất bản</h2>${dr.length ? `<a class="ad-btn pri sm" href="#/s/publish">Xuất bản</a>` : ''}</div>
+      <div class="ad-cols"><section class="ad-card"><div class="ad-ch"><h2>Thay đổi chưa xuất bản</h2>${dr.length ? `<a class="ad-btn pri sm" href="${secHref('publish')}">Xuất bản</a>` : ''}</div>
         ${dr.length ? `<ul class="ad-ul">${dr.map((k) => `<li><a href="${enc(k, [])}">${esc(KEY_NAME[k] || k)}</a><span class="ad-mute">${esc((secOfKey(k) || {}).g || '')}</span></li>`).join('')}</ul><p class="ad-help">Bản nháp đang lưu trên trình duyệt này. ${localStorage.getItem(PK) !== '0' ? 'App trên máy này đang hiển thị bản nháp.' : 'Bật “Xem trước bản nháp” để thấy trong app.'}</p>` : '<p class="ad-mute">Không có thay đổi nào. Nội dung đang khớp với bản xuất bản.</p>'}</section>
-        <section class="ad-card"><div class="ad-ch"><h2>Hoạt động gần đây</h2><a class="ad-btn ghost sm" href="#/s/history">Xem tất cả</a></div>${log.length ? `<ul class="ad-ul">${log.map((x) => `<li><span>${esc(x.what)}</span><span class="ad-mute">${esc(new Date(x.at).toLocaleString('vi-VN'))}</span></li>`).join('')}</ul>` : '<p class="ad-mute">Chưa có thay đổi nào.</p>'}</section></div>
-      <section class="ad-card"><h2>Đi nhanh tới</h2><div class="ad-quick">${SECTIONS.slice(1, -1).map((g) => `<div><h3>${IC[g.ic]} ${g.g}</h3>${g.items.map((s) => `<a href="#/${s.keys ? 's/' + s.id : 'e/' + s.id}">${s.name}</a>`).join('')}</div>`).join('')}</div></section>`;
+        <section class="ad-card"><div class="ad-ch"><h2>Hoạt động gần đây</h2><a class="ad-btn ghost sm" href="${secHref('history')}">Xem tất cả</a></div>${log.length ? `<ul class="ad-ul">${log.map((x) => `<li><span>${esc(x.what)}</span><span class="ad-mute">${esc(new Date(x.at).toLocaleString('vi-VN'))}</span></li>`).join('')}</ul>` : '<p class="ad-mute">Chưa có thay đổi nào.</p>'}</section></div>
+      <section class="ad-card"><h2>Đi nhanh tới</h2><div class="ad-quick">${SECTIONS.slice(1, -1).map((g) => `<div><h3>${IC[g.ic]} ${g.g}</h3>${g.items.map((s) => `<a href="${secHref(s.id)}">${s.name}</a>`).join('')}</div>`).join('')}</div></section>`;
   }
 
   /* ---------------- Xuất bản & sao lưu ---------------- */
@@ -421,23 +454,23 @@
     const list = erFilter === 'all' ? all : erFilter === 'open' ? all.filter(open) : all.filter((r) => r.status === erFilter);
     const chips = [['open', 'Đang xử lý', all.filter(open).length], ['all', 'Tất cả', all.length]].concat(ERS().map((s) => [s.id, s.name, all.filter((r) => r.status === s.id).length]));
     const near = all.filter((r) => ['registered'].includes(r.status) && erDays(r.date) != null && erDays(r.date) >= 0 && erDays(r.date) <= 7);
-    return `<div class="ad-ph"><div><h1>Hồ sơ đăng ký thi</h1>${note}</div><div class="ad-ra"><a class="ad-btn ghost" href="#/e/EXAM_SESSIONS">Sửa lịch thi</a><a class="ad-btn ghost" href="#/e/EXAM_CENTERS">Đơn vị tổ chức</a></div></div>
-      ${near.length ? `<section class="ad-card er-alert"><b>${near.length} hồ sơ thi trong 7 ngày tới chưa được nhắc:</b> ${near.map((r) => `<a href="#/s/examregs/${esc(r.id)}">${esc((r.info || {}).fullName || r.id)} (${esc(A.regDmy(r.date))})</a>`).join(', ')}. Mở hồ sơ, chọn “Nhắc ngày thi” để học viên thấy lời nhắc.</section>` : ''}
+    return `<div class="ad-ph"><div><h1>Hồ sơ đăng ký thi</h1>${note}</div><div class="ad-ra"><a class="ad-btn ghost" href="${secHref('EXAM_SESSIONS')}">Sửa lịch thi</a><a class="ad-btn ghost" href="${secHref('EXAM_CENTERS')}">Đơn vị tổ chức</a></div></div>
+      ${near.length ? `<section class="ad-card er-alert"><b>${near.length} hồ sơ thi trong 7 ngày tới chưa được nhắc:</b> ${near.map((r) => `<a href="${esc(secHref('examregs', r.id))}">${esc((r.info || {}).fullName || r.id)} (${esc(A.regDmy(r.date))})</a>`).join(', ')}. Mở hồ sơ, chọn “Nhắc ngày thi” để học viên thấy lời nhắc.</section>` : ''}
       <div class="ad-chips" role="group" aria-label="Lọc theo trạng thái">${chips.map((x) => `<button class="ad-chip" data-a="erf" data-f="${x[0]}" aria-pressed="${erFilter === x[0]}">${esc(x[1])} <small>${x[2]}</small></button>`).join('')}</div>
       <section class="ad-card flush"><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr><th>Gửi lúc</th><th>Thí sinh</th><th>Kỳ thi, đơn vị</th><th>Ngày thi</th><th>Lệ phí</th><th>Trạng thái</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
       ${list.map((r) => { const i = r.info || {}, c = (A.EXAM_CENTERS || []).find((x) => x.id === r.center) || {}, d = erDays(r.date); return `<tr><td class="ad-nowrap">${esc(new Date(r.at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }))}</td>
         <td><b>${esc(i.fullName || '')}</b><br><small class="ad-mute">${esc(i.phone || '')} · ${esc(i.email || '')}</small></td><td>${esc(r.exam)} · ${esc(r.test || '')}<br><small class="ad-mute">${esc(c.name || r.centerName || '')}</small></td>
         <td class="ad-nowrap">${r.date ? esc(A.regDmy(r.date)) + (d != null && d >= 0 ? `<br><small class="ad-mute">còn ${d} ngày</small>` : '') : '<span class="ad-mute">Đợt tiếp theo</span>'}</td><td>${r.paid ? '<span class="tag t-grn">Đã thu</span>' : '<span class="tag t-gray">Chưa</span>'}</td>
         <td><select class="ad-in ad-st" data-ers="${esc(r.id)}" aria-label="Trạng thái">${ERS().map((s) => `<option value="${s.id}" ${r.status === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></td>
-        <td class="act"><a class="ad-btn ghost sm" href="#/s/examregs/${esc(r.id)}">${IC.edit} Mở hồ sơ</a></td></tr>`; }).join('') || '<tr><td colspan="7" class="ad-empty">Không có hồ sơ nào.</td></tr>'}</tbody></table></div></section>`;
+        <td class="act"><a class="ad-btn ghost sm" href="${esc(secHref('examregs', r.id))}">${IC.edit} Mở hồ sơ</a></td></tr>`; }).join('') || '<tr><td colspan="7" class="ad-empty">Không có hồ sơ nào.</td></tr>'}</tbody></table></div></section>`;
   }
   function examRegOne(r) {
-    if (!r) return '<div class="ad-ph"><div><h1>Không tìm thấy hồ sơ</h1><p><a href="#/s/examregs">Về danh sách</a></p></div></div>';
+    if (!r) return '<div class="ad-ph"><div><h1>Không tìm thấy hồ sơ</h1><p><a href="' + secHref('examregs') + '">Về danh sách</a></p></div></div>';
     const i = r.info || {}, c = (A.EXAM_CENTERS || []).find((x) => x.id === r.center) || {}, s = (A.EXAM_SESSIONS || []).find((x) => x.id === r.session);
     const kv = (k, v) => v ? `<div><span>${k}</span><b>${v}</b></div>` : '';
     const cur = ERS().findIndex((x) => x.id === r.status), next = ERS()[cur + 1] && !ERS()[cur + 1].side ? ERS()[cur + 1] : null;
     const inp = (k, label, ph) => `<label class="ad-f"><span>${label}</span><input class="ad-in" data-erf="${k}" value="${esc(r[k] || '')}" placeholder="${esc(ph || '')}"></label>`;
-    return `<div class="ad-ph"><div><p><a href="#/s/examregs">‹ Hồ sơ đăng ký thi</a></p><h1>${esc(i.fullName || r.id)} ${erTag(r.status)}</h1><p class="ad-mute">${esc(r.exam)} · ${esc(r.test || '')} · ${esc(c.name || '')} · ${s ? esc(A.regSessDate(s)) : 'Đợt tiếp theo'}${r.shift ? ' · ca ' + esc(r.shift.toLowerCase()) : ''}</p></div><div class="ad-ra"><button class="ad-ib danger" data-a="erdel" data-id="${esc(r.id)}" aria-label="Xóa hồ sơ">${IC.trash}</button></div></div>
+    return `<div class="ad-ph"><div><p><a href="${secHref('examregs')}">‹ Hồ sơ đăng ký thi</a></p><h1>${esc(i.fullName || r.id)} ${erTag(r.status)}</h1><p class="ad-mute">${esc(r.exam)} · ${esc(r.test || '')} · ${esc(c.name || '')} · ${s ? esc(A.regSessDate(s)) : 'Đợt tiếp theo'}${r.shift ? ' · ca ' + esc(r.shift.toLowerCase()) : ''}</p></div><div class="ad-ra"><button class="ad-ib danger" data-a="erdel" data-id="${esc(r.id)}" aria-label="Xóa hồ sơ">${IC.trash}</button></div></div>
       <div class="er-ad-grid"><section class="ad-card"><h2>Cập nhật cho học viên</h2>
         <label class="ad-f"><span>Trạng thái</span><select class="ad-in" data-erf="status">${ERS().map((x) => `<option value="${x.id}" ${r.status === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
         <label class="ad-f"><span>Lời nhắn cho học viên</span><textarea class="ad-in" data-erf="msg" rows="3" placeholder="Ví dụ: Ảnh CCCD bị lóa, bạn chụp lại giúp trung tâm.">${esc(r.msg || '')}</textarea></label>
@@ -454,7 +487,7 @@
       <section class="ad-card flush"><table class="ad-tbl"><thead><tr><th>Thời gian</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead><tbody>${(r.hist || []).slice().reverse().map((h) => `<tr><td class="ad-nowrap">${esc(new Date(h.at).toLocaleString('vi-VN'))}</td><td>${erTag(h.s)}</td><td>${esc(h.note || '')}</td></tr>`).join('')}</tbody></table></section>`;
   }
   function erSave(b) {
-    const id = (location.hash.split('/')[3] || ''), L = A.examRegs.all(), r = L.find((x) => x.id === id); if (!r) return;
+    const id = (toInternal(location.hash).split('/')[2] || ''), L = A.examRegs.all(), r = L.find((x) => x.id === id); if (!r) return;
     const v = {}; document.querySelectorAll('[data-erf]').forEach((el) => { v[el.dataset.erf] = el.type === 'checkbox' ? el.checked : el.value.trim(); });
     if (b.dataset.s) v.status = b.dataset.s;
     if (v.status === 'remind' && !v.msg) v.msg = 'Sắp đến ngày thi. Mang CCCD bản gốc, đến sớm 30 phút.';
@@ -484,14 +517,18 @@
   /* ---------------- Vẽ và điều hướng ---------------- */
   let hlText = '';
   function render() {
-    const h = (location.hash || '#/s/dash').slice(2);
+    const h = toInternal(location.hash);
+    if (/^#\/[se]\//.test(location.hash)) window.history.replaceState(null, '', toHash(h)); /* link cũ → link mới */
     let main;
     if (q.trim().length >= 2 && document.activeElement && document.activeElement.id === 'ad-q') main = search();
     else if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; route = h; main = KEYS.includes(key) ? editPage(key, dec(parts.slice(1))) : '<p>Không có mục này.</p>'; }
     else { const id = h.startsWith('s/') ? h.slice(2) : 'dash'; route = id; const s = SEC[id]; main = id === 'publish' ? publish() : id === 'history' ? history() : id === 'reports' ? reports() : id.split('/')[0] === 'examregs' ? examRegs(id.split('/')[1]) : s && s.keys ? multiPage(s) : dash(); }
     const y = scrollY, focusId = document.activeElement && document.activeElement.id;
     root.innerHTML = shell(main);
-    document.title = 'Quản trị · The Tutors';
+    /* Tiêu đề tab theo trang đang mở */
+    const tk = h.startsWith('e/') ? h.split('/')[1] : null, ts = tk ? null : SEC[h.slice(2).split('/')[0]];
+    const tName = main && /Kết quả tìm/.test(main.slice(0, 300)) ? 'Tìm kiếm' : tk ? KEY_NAME[tk] || (secOfKey(tk) || {}).name || tk : ts ? ts.name : '';
+    document.title = (tName ? tName + ' · ' : '') + 'Quản trị · The Tutors';
     if (focusId === 'ad-q') { const i = document.getElementById('ad-q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
     return y;
   }
@@ -545,7 +582,7 @@
     rerender();
   }
   /* Mục đang mở không còn (vừa hoàn tác hoặc xóa) thì lùi về mục cha gần nhất */
-  const goExisting = () => { const h = (location.hash || '').slice(2); if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; let path = dec(parts.slice(1)); while (path.length && get(key, path) === undefined) path = path.slice(0, -1); const to = enc(key, path); if (to !== location.hash) { location.hash = to; return; } } rerender(); };
+  const goExisting = () => { const h = toInternal(location.hash); if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; let path = dec(parts.slice(1)); while (path.length && get(key, path) === undefined) path = path.slice(0, -1); const to = enc(key, path); if (to !== location.hash) { location.hash = to; return; } } rerender(); };
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-a]'); if (!b || b.tagName === 'INPUT') return;
     const a = b.dataset.a;
@@ -556,7 +593,7 @@
     if (a === 'erid') { erShowId = !erShowId; return rerender(); }
     if (a === 'erimg') { A.dialog({ title: b.dataset.t, html: `<img src="${b.querySelector('img').src}" alt="" style="max-width:100%;border-radius:10px">`, ok: 'Đóng', cls: 'dlg-md' }); return; }
     if (a === 'ersave' || a === 'erstep') { erSave(b); return; }
-    if (a === 'erdel') { A.dialog({ title: 'Xóa hồ sơ này?', html: '<p class="muted">Xóa toàn bộ thông tin và ảnh giấy tờ của hồ sơ khỏi trình duyệt. Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.examRegs.saveAll(A.examRegs.all().filter((x) => x.id !== b.dataset.id)); log('Xóa hồ sơ thi ' + b.dataset.id); location.hash = '#/s/examregs'; } }); return; }
+    if (a === 'erdel') { A.dialog({ title: 'Xóa hồ sơ này?', html: '<p class="muted">Xóa toàn bộ thông tin và ảnh giấy tờ của hồ sơ khỏi trình duyệt. Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.examRegs.saveAll(A.examRegs.all().filter((x) => x.id !== b.dataset.id)); log('Xóa hồ sơ thi ' + b.dataset.id); location.hash = secHref('examregs'); } }); return; }
     if (a === 'cvclear') { const inp = b.closest('.ad-cover').querySelector('[data-p]'), [key, path] = parseP(inp.dataset.p); set(key, path, ''); markDirty(); rerender(); return; }
     if (a === 'rpdel') { A.dialog({ title: 'Xóa phản ánh này?', html: '<p class="muted">Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.saveReports(A.reports().filter((x) => x.id !== b.dataset.id)); rerender(); } }); return; }
     if (a === 'revert') { dirtyKeys().forEach((k) => { W[k] = clone(saved(k)); }); A.toast('Đã hoàn tác các thay đổi chưa lưu'); return goExisting(); }

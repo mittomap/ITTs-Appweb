@@ -1,0 +1,76 @@
+/* Kiểm tra sơ đồ URL: mỗi link mới mở đúng trang (không lỗi JS, không "Không tìm thấy"), link cũ tự chuyển sang link mới,
+   tiêu đề tab đổi theo trang, nút quay lại của trình duyệt, URL theo phần đang học, và URL trang quản trị.
+   Chạy: python3 -m http.server 8765 (ở thư mục gốc), rồi node scripts/url-test.js  (cần Playwright) */
+const { chromium } = require('playwright');
+const BASE = process.env.BASE || 'http://localhost:8765/';
+const NEW = ['#/', '#/lo-trinh', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/ielts-55', '#/khoa-hoc/vstep-b1/buoi-1', '#/khoa-hoc/vstep-b1/buoi-1/phan-1',
+  '#/luyen-tap', '#/luyen-tap/doc/de-1', '#/luyen-tap/nghe/de-4/khong-bam-gio', '#/luyen-tap/viet/de-1', '#/luyen-tap/noi/de-1', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/suy-luan',
+  '#/thi-thu', '#/thi-thu/de-1', '#/thi-thu/de-5', '#/module', '#/module/tu-vung', '#/module/tu-vung/so-tay', '#/module/tu-vung/food', '#/module/luyen-go', '#/module/nghe-chep',
+  '#/module/nhin-tranh', '#/module/nhin-tranh/animals', '#/module/shadowing', '#/module/cau-mau', '#/tien-do', '#/ho-so', '#/ho-so/ban-dong-hanh', '#/dang-ky-thi', '#/dang-ky-thi/moi'];
+const OLD = { '#/plan': '#/lo-trinh', '#/courses': '#/khoa-hoc', '#/course/vstep-b1': '#/khoa-hoc/vstep-b1', '#/learn/v2': '#/khoa-hoc/vstep-b1/buoi-2/phan-1',
+  '#/practice': '#/luyen-tap', '#/exam/reading-4': '#/luyen-tap/doc/de-4', '#/exam/listening-1/luyen': '#/luyen-tap/nghe/de-1/khong-bam-gio', '#/drill/daily': '#/luyen-tap/luyen-nhanh',
+  '#/drill/conv': '#/luyen-tap/dang-cau/hoi-thoai', '#/mock': '#/thi-thu', '#/mock/mock-2': '#/thi-thu/de-2', '#/more': '#/module', '#/vocab': '#/module/tu-vung', '#/vocab/mine': '#/module/tu-vung/so-tay',
+  '#/vocab/t/food': '#/module/tu-vung/food', '#/write': '#/module/luyen-go', '#/write/dict': '#/module/nghe-chep', '#/pic': '#/module/nhin-tranh', '#/shadow': '#/module/shadowing', '#/phrases': '#/module/cau-mau',
+  '#/progress': '#/tien-do', '#/profile': '#/ho-so', '#/profile/buddy': '#/ho-so/ban-dong-hanh', '#/exam-reg': '#/dang-ky-thi', '#/exam-reg/new': '#/dang-ky-thi/moi', '#/ho-so/dang-ky-thi': '#/dang-ky-thi', '#/ho-so/dang-ky-thi/moi': '#/dang-ky-thi/moi' };
+const ADMIN = { '#/tong-quan': 'Bảng điều khiển', '#/noi-dung-buoi': 'Nội dung buổi học', '#/noi-dung-buoi/0': 'Nội dung buổi học', '#/thong-tin-ky-thi': 'Thông tin kỳ thi',
+  '#/thong-tin-ky-thi/vstep-format': '', '#/ho-so-thi': 'Hồ sơ đăng ký thi', '#/lich-thi': 'Lịch thi', '#/xuat-ban': 'Xuất bản', '#/lich-su': 'Lịch sử' };
+const ADMIN_OLD = { '#/s/dash': '#/tong-quan', '#/e/VSTEP_SESSIONS/0': '#/noi-dung-buoi/0', '#/e/EXAMS': '#/thong-tin-ky-thi/exams', '#/s/examregs': '#/ho-so-thi', '#/s/publish': '#/xuat-ban' };
+(async () => {
+  const b = await chromium.launch(); let fail = 0;
+  const check = (c, msg) => { console.log((c ? 'ok   ' : 'FAIL ') + msg); if (!c) fail++; };
+  const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); const errs = [];
+  p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+  /* Mỗi link mở bằng một lần tải trang mới (như dán link vào trình duyệt) */
+  const open = async (u) => { await p.goto('about:blank'); await p.goto(u); await p.waitForTimeout(250); };
+  const titles = new Set();
+  for (const r of NEW) {
+    await open(BASE + 'index.html' + r);
+    const t = await p.title(), nf = /Không tìm thấy/.test(await p.locator('#app').innerText()), h = await p.evaluate(() => location.hash || '#/');
+    titles.add(t);
+    check(!errs.length && !nf && (h === r || r.indexOf('/buoi-') > 0), `${r} → ${h} · ${t}${errs.length ? ' · ' + errs.join(' | ') : ''}${nf ? ' · KHÔNG TÌM THẤY' : ''}`); errs.length = 0;
+  }
+  check(titles.size > NEW.length * 0.6, `tiêu đề tab khác nhau theo trang (${titles.size}/${NEW.length})`);
+  for (const [o, n] of Object.entries(OLD)) {
+    await open(BASE + 'index.html' + o);
+    const h = await p.evaluate(() => location.hash);
+    check(h === n && !errs.length, `link cũ ${o} → ${h}${h !== n ? ' (cần ' + n + ')' : ''}`); errs.length = 0;
+  }
+  /* Nút quay lại: link cũ không làm kẹt lịch sử */
+  await open(BASE + 'index.html#/luyen-tap');
+  await p.evaluate(() => { location.hash = '#/mock'; }); await p.waitForTimeout(250);
+  check(await p.evaluate(() => location.hash) === '#/thi-thu', 'bấm link cũ trong app → URL mới');
+  await p.goBack(); await p.waitForTimeout(250);
+  check(await p.evaluate(() => location.hash) === '#/luyen-tap' && /Luyện tập/.test(await p.title()), 'quay lại về Luyện tập');
+  await p.goForward(); await p.waitForTimeout(250);
+  check(await p.evaluate(() => location.hash) === '#/thi-thu', 'tiến tới Thi thử');
+  /* Bấm menu: aria-current đúng mục */
+  await p.click('.side a[href="#/module"]'); await p.waitForTimeout(250);
+  check(await p.evaluate(() => location.hash) === '#/module' && await p.locator('.side a[aria-current="page"]').getAttribute('href') === '#/module', 'menu Module khác');
+  /* Buổi học: URL theo phần */
+  await open(BASE + 'index.html#/khoa-hoc/vstep-b1/buoi-1');
+  check(/\/buoi-1\/phan-\d$/.test(await p.evaluate(() => location.hash)), 'buổi học: URL ghi phần đang học ' + await p.evaluate(() => location.hash));
+  const parts = await p.locator('[data-part]').count();
+  if (parts > 1) {
+    await p.evaluate(() => { App.store.get().unlockAll = true; App.store.save(); });
+    await open(BASE + 'index.html#/khoa-hoc/vstep-b1/buoi-1/phan-3');
+    check(await p.evaluate(() => location.hash) === '#/khoa-hoc/vstep-b1/buoi-1/phan-3', 'mở thẳng Phần 3 từ URL');
+    await p.locator('[data-part="1"]').first().click(); await p.waitForTimeout(250);
+    check(await p.evaluate(() => location.hash) === '#/khoa-hoc/vstep-b1/buoi-1/phan-2', 'chọn Phần 2 → URL đổi theo');
+    await p.evaluate(() => { App.store.get().unlockAll = false; App.store.save(); });
+  }
+  check(!errs.length, 'không lỗi JS ' + errs.join(' | ')); errs.length = 0;
+  /* Trang quản trị */
+  for (const [r, name] of Object.entries(ADMIN)) {
+    await open(BASE + 'admin.html' + r);
+    const t = await p.title(), on = await p.locator('.ad-ni.on').count();
+    check(!errs.length && (!name || t.indexOf(name) === 0) && on === 1 && await p.evaluate(() => location.hash) === r, `admin ${r} · ${t}${errs.length ? ' · ' + errs.join(' | ') : ''}`); errs.length = 0;
+  }
+  for (const [o, n] of Object.entries(ADMIN_OLD)) {
+    await open(BASE + 'admin.html' + o);
+    const h = await p.evaluate(() => location.hash);
+    check(h === n && !errs.length, `admin link cũ ${o} → ${h}`); errs.length = 0;
+  }
+  const bad = await p.evaluate(() => [...document.querySelectorAll('a[href^="#/"]')].map((a) => a.getAttribute('href')).filter((h) => /^#\/[se]\//.test(h)));
+  check(!bad.length, 'admin không còn link dạng cũ ' + bad.slice(0, 5).join(', '));
+  await b.close(); console.log(fail ? `${fail} failed` : 'all passed'); process.exit(fail ? 1 : 0);
+})();

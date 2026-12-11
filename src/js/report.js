@@ -30,7 +30,7 @@
       cls: 'dlg-sm dlg-rp', title: 'Phản ánh lỗi nội dung',
       html: `<p class="muted rp-where">${FLAG(14)} ${A.esc(o.where)}</p>
         <fieldset class="rp-rs"><legend>Bạn muốn phản hồi nội dung gì?</legend>${reasons}</fieldset>
-        ${o.ask ? '<label class="rp-f"><span>Câu số (nếu có)</span><input id="rp-q" inputmode="numeric" maxlength="6" autocomplete="off" value="${A.esc(last.q || '')}"></label>' : ''}
+        ${o.ask ? `<label class="rp-f"><span>Câu số (nếu có)</span><input id="rp-q" inputmode="numeric" maxlength="6" autocomplete="off" value="${A.esc(last.q || '')}"></label>` : ''}
         <label class="rp-f"><span>Mô tả thêm (không bắt buộc)</span><textarea id="rp-t" rows="3" maxlength="600" placeholder="Ví dụ: đáp án đúng phải là C vì…">${A.esc(last.text || '')}</textarea></label>
         <p class="rp-note">Phản ánh gửi tới đội nội dung kèm vị trí bài, không kèm thông tin cá nhân.</p>`,
       ok: 'Gửi phản ánh', cancel: 'Hủy'

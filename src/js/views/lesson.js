@@ -26,7 +26,7 @@
   const HEART = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.4 3.3 5 6.7 5c2 0 3.6 1.1 4.3 2.6h2C13.7 6.1 15.3 5 17.3 5c3.4 0 5.5 3.4 4.2 6.7C19.5 16.4 12 21 12 21z"/></svg>';
 
   A.views = A.views || {};
-  A.views.lesson = function (sid) {
+  A.views.lesson = function (sid, part0) {
     const S = A.findSession(sid);
     if (!S) return A.views.notFound();
     const L = store.lesson(sid);
@@ -34,6 +34,7 @@
     if (L.part == null) L.part = 0;
     L.self = L.self || {}; L.notes = L.notes || [];
     const NP = S.parts.length;
+    if (part0 != null && part0 >= 0) L.part = Math.min(NP, part0); /* mở thẳng một phần từ URL; phần đang khóa sẽ lùi về phần mở gần nhất khi vẽ */
     const PS = (pi) => (L.parts[pi] = L.parts[pi] || { qi: 0, res: {}, hearts: 5, streak: 0, best: 0, xp: 0, done: false });
     let G, ansKey = null, timer = null, rec = null;
     const fresh = () => ({ picked: null, sel: [], typed: '', l: null, r: null, matched: [], miss: 0, flash: null, flipped: [], checked: false, gain: 0, pop: false, playing: false, showScript: false, spoke: false, time: null, running: false, audioURL: null, checks: {}, text: '' });
@@ -50,7 +51,7 @@
     function topbar() {
       const p = pctAll();
       return `<header class="l-top">
-        <div class="l"><a class="ib" href="#/course/vstep-b1" aria-label="Quay lại khóa VSTEP B1">${icon.back()}</a><h1>Buổi ${S.no} - ${esc(S.title)}</h1></div>
+        <div class="l"><a class="ib" href="#/khoa-hoc/vstep-b1" aria-label="Quay lại khóa VSTEP B1">${icon.back()}</a><h1>Buổi ${S.no} - ${esc(S.title)}</h1></div>
         <div class="row" style="gap:12px">${(() => { const h = A.notesHas(S); return h.vocab || h.grammar ? `<button class="btn btn-sm b-o l-notes" data-notes="${S.id}:${h.vocab ? 'vocab' : 'grammar'}" aria-haspopup="dialog" aria-label="Mở ${h.vocab && h.grammar ? 'sổ tay' : h.vocab ? 'sổ từ vựng' : 'sổ ngữ pháp'}">${h.vocab ? icon.cards(16) : icon.book(16)}<span>${h.vocab && h.grammar ? 'Sổ tay' : h.vocab ? 'Sổ từ vựng' : 'Sổ ngữ pháp'}</span></button>` : ''; })()}<div class="ring" style="--p:${p}"><span>${p}%</span></div><span style="font-size:15px;font-weight:500;color:var(--mute)">${answered()}/${flat.length} hoạt động đã làm</span></div>
       </header>`;
     }
@@ -97,7 +98,7 @@
             ${s.id === sid ? `<button class="l-item st-${L.done ? 'passed' : selfOpen ? 'new' : 'locked'}" data-part="${NP}" aria-current="${L.part === NP ? 'page' : 'false'}" ${selfOpen ? '' : 'aria-disabled="true"'}><span class="dot">${!selfOpen ? icon.lock(14) : L.done ? icon.check(16) : icon.pen(14)}</span><span class="l-tx"><span class="t"><b>Tự đánh giá</b> · cuối buổi</span><span class="m">${!selfOpen ? icon.lock(12) + ' Cần đạt 90% phần ' + NP : L.done ? 'Đã hoàn thành' : 'Sẵn sàng'}</span></span></button>` : ''}</div>` : ''}
         </div>`;
       }).join('');
-      const up = A.VSTEP_UPCOMING.slice(0, 3).map((u) => `<div class="ses"><div class="ses-h st-locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(14)}</span></span><span class="l-tx"><span class="k">Buổi ${u.no} · Đang cập nhật</span><span class="t">${esc(u.title)}</span><span class="m">${esc(u.focus)}</span></span></div></div>`).join('') + (A.VSTEP_UPCOMING.length > 3 ? `<a class="l-more" href="#/course/vstep-b1">+ ${A.VSTEP_UPCOMING.length - 3} buổi nữa đang cập nhật · xem lộ trình</a>` : '');
+      const up = A.VSTEP_UPCOMING.slice(0, 3).map((u) => `<div class="ses"><div class="ses-h st-locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(14)}</span></span><span class="l-tx"><span class="k">Buổi ${u.no} · Đang cập nhật</span><span class="t">${esc(u.title)}</span><span class="m">${esc(u.focus)}</span></span></div></div>`).join('') + (A.VSTEP_UPCOMING.length > 3 ? `<a class="l-more" href="#/khoa-hoc/vstep-b1">+ ${A.VSTEP_UPCOMING.length - 3} buổi nữa đang cập nhật · xem lộ trình</a>` : '');
       const curName = L.part === NP ? 'Tự đánh giá' : `Phần ${L.part + 1}: ${part().name}`;
       return `<nav class="l-nav${navOpen ? ' show' : ''}" aria-label="Nội dung khóa học">
         <div class="l-grip" role="separator" aria-orientation="vertical" aria-valuenow="320" aria-valuemin="0" aria-valuemax="560" tabindex="0" aria-label="Kéo để đổi độ rộng mục lục, bấm đúp để thu gọn hoặc mở ra" title="Kéo để đổi độ rộng · bấm đúp để thu gọn/mở"><i></i></div>
@@ -399,6 +400,7 @@
     return {
       title: `Buổi ${S.no} - ${S.title}`,
       full: true,
+      path: () => A.url.lesson(sid, L.part),
       mount(el) { root = el; while (L.part > 0 && !unlocked(L.part)) L.part--; store.get().lastLesson = sid; store.save(); draw(); },
       unmount() { stopAll(); },
       onClick(b) {
@@ -406,7 +408,7 @@
         if (d.act === 'navtoggle') { navOpen = !navOpen; return draw(); }
         if (d.act === 'unlockall') { const st = store.get(); st.unlockAll = !st.unlockAll; store.save(); A.toast(st.unlockAll ? 'Đã mở khóa toàn bộ buổi và phần' : 'Đã bật lại khóa: cần đạt 90% để mở phần sau'); if (!st.unlockAll) { while (L.part > 0 && !unlocked(L.part)) L.part--; G = fresh(); } return draw(); }
         if (d.ses) { const si = A.VSTEP_SESSIONS.findIndex((x) => x.id === d.ses); if (!A.sessionUnlocked(si)) return A.toast(`Buổi này đang khóa. Hãy đạt từ 90% ở Buổi ${si} trước nhé.`); if (openSes.has(d.ses)) openSes.delete(d.ses); else openSes.add(d.ses); return draw(); }
-        if (d.goto) { const [gs, gp] = d.goto.split(':'); const os = A.findSession(gs), si = A.VSTEP_SESSIONS.indexOf(os); if (!partOpen(os, si, +gp)) return A.toast('Phần này đang khóa.'); store.lesson(gs).part = +gp; store.save(); location.hash = '#/learn/' + gs; return; }
+        if (d.goto) { const [gs, gp] = d.goto.split(':'); const os = A.findSession(gs), si = A.VSTEP_SESSIONS.indexOf(os); if (!partOpen(os, si, +gp)) return A.toast('Phần này đang khóa.'); store.lesson(gs).part = +gp; store.save(); location.hash = A.url.lesson(gs, +gp); return; }
         const lockedMsg = (pi) => A.toast(`Phần này đang khóa. Hãy đạt từ 90% ở phần ${pi} trước nhé.`);
         if (d.part != null) { if (!unlocked(+d.part)) return lockedMsg(+d.part); goPart(+d.part); navOpen = false; return draw(); }
         if (d.jump) { const [pi, gi] = d.jump.split(':').map(Number); if (!unlocked(pi)) return lockedMsg(pi); goPart(pi); go(gi); return draw(); }

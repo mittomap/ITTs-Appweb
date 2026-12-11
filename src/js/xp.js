@@ -29,7 +29,7 @@
       <div class="xp-goal" style="bottom:${20 + Math.round(gy * 0.84)}px"></div><span class="xp-gl">Mục tiêu ${goal} XP</span>
       ${days.map((x, i) => `<div class="xp-col${i === 6 ? ' today' : ''}${x.v >= goal ? ' hit' : ''}"><em>${x.v || ''}</em><i style="height:${Math.max(x.v ? 4 : 0, Math.round(x.v / max * 100))}%"></i><span>${i === 6 ? 'Nay' : WD[x.d.getDay()]}</span></div>`).join('')}</div>`;
     const earn = `<div class="xp-earn"><b>Cách kiếm XP</b><ul>${EARN.map((e) => `<li><span aria-hidden="true">${icon[e[0]](18)}</span><div><b>${esc(e[1])}</b> <small>${esc(e[2])}</small></div><em>${esc(e[3])}</em></li>`).join('')}</ul></div>
-      <p class="xp-foot">Mục tiêu ${goal} XP mỗi ngày. Đổi trong <a href="#/profile">Hồ sơ</a>.</p>`;
+      <p class="xp-foot">Mục tiêu ${goal} XP mỗi ngày. Đổi trong <a href="#/ho-so">Hồ sơ</a>.</p>`;
     return A.dialog({ cls: 'dlg-streak dlg-xp', title: 'Điểm kinh nghiệm (XP)', html: head + chart + earn });
   };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-xp]'); if (b) { e.preventDefault(); e.stopPropagation(); A.showXP(); } }, true);

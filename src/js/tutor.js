@@ -41,7 +41,7 @@
   el.addEventListener('input', (e) => { if (e.target.id === 'tp-msg') { const v = e.target.value; if (v.trim()) localStorage.setItem(DRAFT, v); else localStorage.removeItem(DRAFT); } });
   window.addEventListener('tutor:open', (e) => { open = true; draw(); const t = document.getElementById('tp-msg'); if (t && e.detail) { t.value = e.detail; localStorage.setItem(DRAFT, e.detail); } });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { open = false; draw(); } });
-  const sync = () => el.classList.toggle('in-lesson', /^#\/(learn|exam|mock)\//.test(location.hash));
+  const sync = () => el.classList.toggle('in-lesson', ['lesson', 'exam', 'mockTest'].includes(A.routeArea(location.hash)));
   window.addEventListener('hashchange', sync);
   /* Hiện bong bóng vài giây rồi thu lại để không che nội dung; rê chuột vào bé để xem lại.
      Đổi câu khi có sự kiện, hoặc khi đã hơn 90 giây kể từ câu trước. */

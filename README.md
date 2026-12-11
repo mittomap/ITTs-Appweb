@@ -13,19 +13,37 @@ python3 -m http.server 8000
 
 Có thể đăng lên GitHub Pages (Settings › Pages › Deploy from branch) để chia sẻ bản demo.
 
-## Các trang
+## Các trang (sơ đồ URL)
 
-| Đường dẫn | Trang |
-|---|---|
-| `#/` | Trang chủ: mục tiêu ngày, chuỗi ngày học, XP, chọn khóa học |
-| `#/plan` | Lộ trình đến ngày thi: chia buổi học, đề luyện, thi thử ra từng ngày theo ngày thi, mục tiêu, số phút mỗi ngày; việc chưa xong tự dồn sang ngày sau |
-| `#/course/vstep` | Khóa VSTEP: lộ trình các buổi (mở khóa ≥ 90%), cấu trúc đề, thang điểm |
-| `#/course/ielts`, `#/course/aptis` | Trang "Sắp ra mắt" |
-| `#/learn/v1` | Trang học một buổi (bố cục theo bản phác thảo) |
-| `#/practice`, `#/exam/:id` | Luyện đề theo kỹ năng, có đồng hồ; làm có bộ đếm thì màn kết quả có Nhận xét thời gian làm bài (câu tốn giờ, câu làm vội rồi sai, đổi đúng thành sai, lời khuyên). Thi thử cũng có nhận xét này theo từng phần |
-| `#/progress` | Tiến độ theo kỹ năng, XP 7 ngày, lịch sử luyện đề |
-| `#/profile` | Tên, bậc mục tiêu, ngày thi, mục tiêu XP, giao diện sáng/tối |
-| `#/exam-reg` | Đăng ký thi VSTEP, APTIS: chọn kỳ thi, đơn vị, ngày (lịch thật, có nguồn và ngày cập nhật), điền hồ sơ, theo dõi trạng thái do trung tâm cập nhật |
+Mọi màn hình có URL riêng dạng `#/...` (hash route: chạy được cả trên GitHub Pages lẫn trong khung artifact, không cần 404.html), tiếng Việt không dấu, chữ thường, có thứ bậc. Nút quay lại của trình duyệt và tiêu đề tab đổi theo trang. Tạo link trong code bằng `A.url.*` ở `src/js/routes.js`; link cũ (`#/learn/v1`, `#/exam-reg`...) tự chuyển sang link mới.
+
+| URL | Trang | Link cũ |
+|---|---|---|
+| `#/` | Trang chủ | |
+| `#/lo-trinh` | Lộ trình đến ngày thi | `#/plan` |
+| `#/khoa-hoc` | Danh sách khóa học | `#/courses` |
+| `#/khoa-hoc/vstep-b1` | Một khóa (mã khóa: `vstep-b2`, `ielts-55`...) | `#/course/:id` |
+| `#/khoa-hoc/vstep-b1/buoi-2` | Học một buổi (tự thêm phần đang học) | `#/learn/v2` |
+| `#/khoa-hoc/vstep-b1/buoi-2/phan-3` | Phần 3 của buổi 2; `/tu-danh-gia` là trang Tự đánh giá | |
+| `#/luyen-tap` | Luyện tập theo kỹ năng | `#/practice` |
+| `#/luyen-tap/doc/de-4` | Một đề luyện (`doc`, `nghe`, `viet`, `noi`), có bấm giờ | `#/exam/reading-4` |
+| `#/luyen-tap/doc/de-4/khong-bam-gio` | Làm đề không bấm giờ | `#/exam/reading-4/luyen` |
+| `#/luyen-tap/luyen-nhanh` | Luyện nhanh 5 phút | `#/drill/daily` |
+| `#/luyen-tap/dang-cau/suy-luan` | Luyện một dạng câu (`y-chinh`, `chi-tiet`, `tu-trong-ngu-canh`, `suy-luan`, `muc-dich-quan-diem`, `thong-bao-ngan`, `hoi-thoai`, `bai-noi-dai`) | `#/drill/infer` |
+| `#/thi-thu`, `#/thi-thu/de-2` | Thi thử, một đề thi thử | `#/mock`, `#/mock/mock-2` |
+| `#/module` | Module khác | `#/more` |
+| `#/module/tu-vung`, `/tu-vung/food`, `/tu-vung/so-tay` | Bộ sưu tập từ vựng, một topic, Sổ tay | `#/vocab`, `#/vocab/t/food`, `#/vocab/mine` |
+| `#/module/luyen-go[/mã-bài]`, `#/module/nghe-chep[/mã-bài]` | Luyện gõ nhanh, Nghe chép chính tả | `#/write/copy`, `#/write/dict` |
+| `#/module/nhin-tranh[/mã-bộ]`, `#/module/shadowing[/mã]`, `#/module/cau-mau[/mã]` | Nhìn tranh gõ từ, Shadowing, Câu mẫu Writing | `#/pic`, `#/shadow`, `#/phrases` |
+| `#/tien-do` | Tiến độ | `#/progress` |
+| `#/ho-so`, `#/ho-so/ban-dong-hanh` | Hồ sơ, mục Bạn đồng hành | `#/profile`, `#/profile/buddy` |
+| `#/ho-so/dang-ky-thi` | Đăng ký thi: danh sách hồ sơ | `#/exam-reg` |
+| `#/ho-so/dang-ky-thi/moi` | Đăng ký kỳ thi mới | `#/exam-reg/new` |
+| `#/ho-so/dang-ky-thi/:mã`, `/:mã/sua` | Xem, sửa một hồ sơ | `#/exam-reg/r/:id`, `#/exam-reg/edit/:id` |
+
+Trang quản trị (`admin.html`): `#/<mục>` cho từng mục (`#/tong-quan`, `#/phan-anh`, `#/khoa-hoc`, `#/noi-dung-buoi`, `#/de-luyen-tap`, `#/de-thi-thu`, `#/bo-tu-vung`, `#/ho-so-thi`, `#/lich-thi`, `#/xuat-ban`, `#/lich-su`...), `#/<mục>/<vị trí>/~<khóa>...` để sửa sâu (vd. `#/noi-dung-buoi/0`), `#/<nhóm>/<khóa>` cho mục nhiều khóa (vd. `#/thong-tin-ky-thi/vstep-format`), `#/ho-so-thi/:mã` cho một hồ sơ thi. Link cũ `#/s/...`, `#/e/...` tự chuyển.
+
+Kiểm tra: `node scripts/url-test.js` (mở mọi link mới, link cũ, nút quay lại, URL theo phần học, trang quản trị).
 
 ## Cấu trúc một buổi học
 
@@ -49,6 +67,7 @@ src/js/data/courses.js   Danh mục khóa học, định dạng đề VSTEP
 src/js/data/vstep.js     Nội dung các buổi VSTEP (sửa/thêm buổi ở đây)
 src/js/data/practice.js  Đề luyện theo kỹ năng
 src/js/views/*.js        Các trang
+src/js/routes.js         Sơ đồ URL: tạo link (A.url), đổi link cũ
 src/js/app.js            Định tuyến theo hash
 ```
 

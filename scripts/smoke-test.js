@@ -2,7 +2,7 @@
    Chạy: python3 -m http.server 8765 (ở thư mục gốc), rồi node scripts/smoke-test.js  (cần Playwright) */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
-const ROUTES = ['#/', '#/courses', '#/course/vstep', '#/learn/v1', '#/practice', '#/mock', '#/more', '#/progress', '#/profile', '#/drill/daily', '#/drill/main', '#/drill/conv', '#/exam-reg', '#/exam-reg/new'];
+const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/buoi-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/tien-do', '#/ho-so', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/y-chinh', '#/luyen-tap/dang-cau/hoi-thoai', '#/dang-ky-thi', '#/dang-ky-thi/moi', '#/ho-so/dang-ky-thi', '#/exam-reg/new'];
 (async () => {
   const b = await chromium.launch(); let fail = 0;
   const check = (c, msg) => { console.log((c ? 'ok   ' : 'FAIL ') + msg); if (!c) fail++; };
@@ -10,7 +10,7 @@ const ROUTES = ['#/', '#/courses', '#/course/vstep', '#/learn/v1', '#/practice',
     const p = await b.newPage({ viewport: vp }); const errs = [];
     p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
     for (const r of ROUTES) { await p.goto(BASE + r); await p.waitForTimeout(300); check(!errs.length && (await p.locator('#app').innerText()).length > 50, `${vp.width}px ${r}${errs.length ? ': ' + errs.join(' | ') : ''}`); errs.length = 0; }
-    await p.goto(BASE + '#/drill/daily'); await p.waitForTimeout(300);
+    await p.goto(BASE + '#/luyen-tap/luyen-nhanh'); await p.waitForTimeout(300);
     check(await p.locator('.dr-hero .mascot, .dr-hero svg').count() > 0, 'drill: buddy in hero');
     check(await p.locator('.dr-dots li').count() === 5, 'drill: 5 progress dots');
     for (let i = 0; i < 5; i++) {

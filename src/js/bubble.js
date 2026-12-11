@@ -85,15 +85,8 @@
   const short = (n) => n.replace(/^Bé\s+/i, '');
   const page = (h) => {
     h = h || location.hash || '#/';
-    if (/^#\/?$/.test(h)) return 'home';
-    if (/^#\/(practice|exam|drill)/.test(h)) return 'practice';
-    if (/^#\/mock/.test(h)) return 'mock';
-    if (/^#\/vocab\/mine/.test(h)) return 'notebook';
-    if (/^#\/(more|vocab|write|pic|shadow|phrases)/.test(h)) return 'modules';
-    if (/^#\/progress/.test(h)) return 'progress';
-    if (/^#\/(course|courses)/.test(h)) return 'course';
-    if (/^#\/profile/.test(h)) return 'profile';
-    return null;
+    const r = A.routeArea(h); /* khu vực theo sơ đồ URL ở routes.js */
+    return { home: 'home', practice: 'practice', exam: 'practice', mock: 'mock', mockTest: 'mock', notebook: 'notebook', modules: 'modules', progress: 'progress', course: 'course', profile: 'profile' }[r] || null;
   };
   const tod = () => { const h = new Date().getHours(); return h >= 23 || h < 5 ? 'late' : h < 11 ? 'morning' : h < 14 ? 'noon' : h < 18 ? 'afternoon' : 'evening'; };
   const daysIdle = () => { const k = Object.keys(store.get().activity || {}).sort().pop(); return k ? Math.floor((Date.now() - new Date(k + 'T00:00:00').getTime()) / 864e5) : null; };
@@ -107,7 +100,7 @@
     let e = null; try { e = JSON.parse(sessionStorage.getItem(EK) || 'null'); } catch (x) { /* bỏ qua */ }
     if (!e) return null;
     /* Xong buổi được giữ tới trang kế tiếp; các sự kiện khác chỉ còn ý nghĩa trong 20 giây */
-    if (e.kind === 'sessionDone' && /^#\/learn\//.test(location.hash)) return null;
+    if (e.kind === 'sessionDone' && A.routeArea(location.hash) === 'lesson') return null;
     sessionStorage.removeItem(EK);
     return e.kind === 'sessionDone' || Date.now() - e.at < 20000 ? e : null;
   };
