@@ -197,6 +197,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Giữ đúng kiểu dữ liệu:** ô chữ gắn với mảng (ví dụ bài đọc nhiều đoạn của đề A2 `text: []`) hiện thành mỗi dòng một đoạn và ghi lại thành mảng (`data-ty="lines"`); chạm vào ô trống không tạo trường mới. Kiểm thử: chạm 4.980 ô trên 356 màn hình không làm đổi dữ liệu.
 - **File chính:** `src/admin/studio.js`, `studio.css`, `src/js/pv.js`.
 - **Dữ liệu:** `itts-admin-draft`, giao diện `itts-studio-ui`.
+- **Luyện tập và Thi thử xếp theo khóa:** cây trình soạn nhóm đề theo khóa (VSTEP A2, B1, B2, Luyện đề, APTIS…, thêm nhóm "Dùng chung" nếu có đề không thuộc khóa nào); bấm tên khóa để mở nhóm, đề thêm mới thuộc khóa đang chọn. Mỗi đề có trường `course` (mục **Thuộc khóa**); để trống thì tự suy theo kỳ thi (`exam`, mặc định VSTEP) + trình độ (`level`), không có trình độ thì về khóa chính (hàm `courseOfT` trong `studio.js`). Đường dẫn trình soạn không đổi.
 - **Soạn buổi cho mọi khóa:** buổi chưa có nội dung hiện nút **Thêm phần** (bắt đầu với một phần) hoặc **Tạo khung 5 phần**; sau đó sửa phần và hoạt động y như B1 (thêm, nhân bản, kéo đổi thứ tự, chuyển hoạt động sang phần khác, xem trước, tìm nhanh, báo lỗi). Khóa khác soạn buổi bất kỳ, không cần theo thứ tự; xóa dòng lộ trình thì nội dung buổi đó cũng xóa (có Hoàn tác).
 - **Giới hạn:** riêng B1 (`VSTEP_SESSIONS` ánh xạ theo vị trí) vẫn phải soạn buổi theo thứ tự. Bài nghe là lời đọc máy (TTS), chưa tải file âm thanh.
 
