@@ -153,6 +153,10 @@ for i in range(N):
     # chú thích
     for name, a, dy in caption_state(t):
         im, bb = png(name)
+        # kính mờ: làm nhòe phần hình nằm dưới khung chú thích
+        box = (bb[0], int(bb[1] + dy), bb[0] + im.width, int(bb[1] + dy) + im.height)
+        mask = im.getchannel('A').point(lambda v, a=a: int(255 * a) if v > 90 else 0)
+        base.paste(base.crop(box).filter(ImageFilter.GaussianBlur(10)), box[:2], mask)
         if a < 1:
             im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v, a=a: int(v * a)))
         base.paste(im, (bb[0], int(bb[1] + dy)), im)

@@ -12,7 +12,7 @@ PORT=${PORT:-8765}
 mkdir -p "$(dirname "$OUT")"
 python3 -m http.server "$PORT" >/dev/null 2>&1 &
 SRV=$!
-trap 'kill $SRV 2>/dev/null' EXIT
+trap 'kill $SRV 2>/dev/null || true' EXIT
 sleep 1
 node scripts/demo-video/record.js "$WORK" "http://localhost:$PORT/"
 DUR=$(python3 -c "import json;e=json.load(open('$WORK/timeline.json'))['events'];t={x['type']:x['t'] for x in e};print(t['end']-t['start'])")

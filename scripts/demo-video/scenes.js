@@ -54,8 +54,35 @@ module.exports.list = [
     await D.zoomOut(0.3);
   } },
 
+  { name: 'buy', run: async (D) => {
+    await section(D, '03', 'Mua khóa học', 'Thêm vào giỏ, thanh toán một lần cho nhiều khóa', () => D.go(L + '/khoa-hoc'));
+    await closeToasts(D);
+    await D.scrollTo('text=Khóa học khác', 80);
+    await D.cap('Mua khóa|Khóa chưa mua có nút Thêm vào giỏ; giỏ hàng ở thanh trên cùng');
+    await D.click('[data-addcart="vstep-a2"]', 0.9);
+    await D.click('[data-addcart="vstep-ld"]', 0.9);
+    await D.zoom('.chip-cart', 1.8, 0.4);
+    await D.click('.chip-cart', 1);
+    await D.zoomOut();
+    await closeToasts(D);
+    await D.cap('Giỏ hàng|Chọn gói thời hạn cho từng khóa, xem tạm tính rồi bấm Thanh toán');
+    await D.zoom({ x: 280, y: 60, width: 990, height: 300 }, 1.25, 2.4);
+    await D.zoomOut();
+    await D.click('[data-cartgo]', 1);
+    await D.cap('Thanh toán|Người mua lấy từ Hồ sơ; nhập mã giới thiệu, ví dụ mã nội bộ ITTs giảm 100%');
+    await D.type('#co-promo', 'ITTs', 0.3);
+    await D.click('[data-promo]', 0.8);
+    await D.zoom({ x: 1090, y: 60, width: 190, height: 400 }, 1.5, 2.6);
+    await D.zoomOut();
+    await D.click('[data-nav="1"]', 1.2);
+    await closeToasts(D);
+    await D.cap('Biên nhận|Xác nhận xong là khóa mở ngay, đơn lưu ở Hồ sơ › Lịch sử mua');
+    await D.zoom({ x: 280, y: 60, width: 720, height: 340 }, 1.35, 2.8);
+    await D.zoomOut();
+  } },
+
   { name: 'lesson', run: async (D) => {
-    await section(D, '03', 'Học một buổi', 'Mỗi trang một hoạt động ngắn, làm đúng mới mở phần sau', () => D.go(L + '/khoa-hoc/vstep-b1/buoi-1'));
+    await section(D, '04', 'Học một buổi', 'Mỗi trang một hoạt động ngắn, làm đúng mới mở phần sau', () => D.go(L + '/khoa-hoc/vstep-b1/buoi-1'));
     await closeToasts(D);
     await D.cap('Buổi học|Mỗi buổi có 5 phần: Vocabulary, Noticing, Grammar, Practice, VSTEP. Đúng từ 90% mới mở phần sau');
     await D.zoom({ x: 0, y: 200, width: 340, height: 520 }, 1.5, 3.2);
@@ -96,7 +123,7 @@ module.exports.list = [
   } },
 
   { name: 'ask', run: async (D) => {
-    await section(D, '04', 'Hỏi giáo viên và Phản ánh', 'Chưa hiểu thì hỏi, thấy nội dung sai thì báo, ngay tại câu đang làm');
+    await section(D, '05', 'Hỏi giáo viên và Phản ánh', 'Chưa hiểu thì hỏi, thấy nội dung sai thì báo, ngay tại câu đang làm');
     await D.cap('Hỏi giáo viên|Bấm Hỏi giáo viên: câu đang làm được ghi sẵn vào sổ hỏi giáo viên của buổi');
     await D.zoom('[data-act="askteacher"]', 1.8, 0.6);
     await D.click('[data-act="askteacher"]', 2);
@@ -112,7 +139,7 @@ module.exports.list = [
   } },
 
   { name: 'mistakes', run: async (D) => {
-    await section(D, '05', 'Sổ câu sai', 'Mọi câu làm sai được gom lại để ôn đến khi hiểu', () => D.go(L + '/khoa-hoc/vstep-b1/so-cau-sai'));
+    await section(D, '06', 'Sổ câu sai', 'Mọi câu làm sai được gom lại để ôn đến khi hiểu', () => D.go(L + '/khoa-hoc/vstep-b1/so-cau-sai'));
     await closeToasts(D);
     await D.cap('Sổ câu sai|Mỗi câu sai có đáp án đúng, giải thích, lọc theo buổi và kỹ năng');
     await D.zoom({ x: 280, y: 60, width: 990, height: 560 }, 1.2, 2.8);
@@ -121,7 +148,7 @@ module.exports.list = [
   } },
 
   { name: 'drill', run: async (D) => {
-    await section(D, '06', 'Luyện tập', 'Luyện nhanh 5 phút, đề theo kỹ năng, luyện theo dạng câu', () => D.go(L + '/luyen-tap'));
+    await section(D, '07', 'Luyện tập', 'Luyện nhanh 5 phút, đề theo kỹ năng, luyện theo dạng câu', () => D.go(L + '/luyen-tap'));
     await closeToasts(D);
     await D.cap('Luyện nhanh|Luyện nhanh 5 phút: 5 câu chọn theo dạng bạn còn yếu; bên cạnh là điểm mạnh, yếu từng dạng câu');
     await D.zoom({ x: 280, y: 320, width: 970, height: 280 }, 1.3, 2.4);
@@ -141,9 +168,28 @@ module.exports.list = [
   { name: 'tests', run: async (D) => {
     await D.go(L + '/luyen-tap/doc/de-4'); await closeToasts(D);
     await D.cap('Đề luyện|Đề theo kỹ năng có bấm giờ như đi thi: đồng hồ chạy khi bấm Bắt đầu, hết giờ tự nộp');
-    await D.zoom('.clk-intro', 1.4, 3.2);
-    await D.zoomOut(0.2);
-    await section(D, '07', 'Thi thử', 'Đề đủ 4 kỹ năng Nghe, Đọc, Viết, Nói như phòng thi', () => D.go(L + '/thi-thu/de-2'));
+    await D.zoom('.clk-intro', 1.4, 2.6);
+    await D.zoomOut();
+    await D.go(L + '/luyen-tap/doc/de-4/khong-bam-gio'); await closeToasts(D);
+    const ans = await D.page.evaluate(() => { const T = App.PRACTICE.find((t) => t.title === 'Reading mini test 4'); return T ? T.qs.map((q) => q.a) : [0, 0, 0]; });
+    await D.cap('Bài đọc|Thanh số câu luôn hiện trên cột câu hỏi: câu đã làm, chưa làm, đánh dấu');
+    await D.zoom('.mk-q', 1.6, 0.3);
+    await D.click(`[data-q="0:${ans[0]}"]`, 0.8);
+    await D.zoomOut();
+    await D.cap('Bài đọc|Bấm nút Đoạn ở mỗi câu: đoạn văn chứa đáp án sáng lên để đối chiếu');
+    await D.click('[data-rlgo]:has-text("Đoạn 2")', 1.4);
+    await D.click(`[data-q="1:${ans[1]}"]`, 0.6);
+    await D.cap('Bài đọc|Câu còn phân vân thì bấm Đánh dấu để quay lại sau');
+    await D.click('[data-flag="2"]', 0.6);
+    await D.click(`[data-q="2:${(ans[2] + 1) % 4}"]`, 0.6);
+    for (const i of [3, 4, 5]) await D.click(`[data-q="${i}:${ans[i]}"]`, 0.3);
+    await D.click('[data-act="submit"]', 0.9);
+    if (await D.exists('[data-act="submit"]')) await D.click('[data-act="submit"]', 1.2); /* còn câu chưa làm: bấm lần nữa để nộp */
+    await D.cap('Kết quả|Màn kết quả: điểm quy đổi, bé đồng hành nhận xét, lọc riêng câu sai và bỏ trống');
+    await D.scroll(0, 500);
+    await D.zoom({ x: 660, y: 60, width: 600, height: 400 }, 1.6, 3.4);
+    await D.zoomOut(0.4);
+    await section(D, '08', 'Thi thử', 'Đề đủ 4 kỹ năng Nghe, Đọc, Viết, Nói như phòng thi', () => D.go(L + '/thi-thu/de-2'));
     await closeToasts(D);
     await D.cap('Thi thử|Làm lần lượt Nghe, Đọc, Viết, Nói. Nộp phần nào thì không quay lại phần đó');
     await D.zoom('.card:has(button:has-text("Bắt đầu thi"))', 1.25, 3.4);
@@ -151,7 +197,7 @@ module.exports.list = [
   } },
 
   { name: 'plan', run: async (D) => {
-    await section(D, '08', 'Lộ trình đến ngày thi', 'Đặt ngày thi, app chia việc từng ngày', () => D.go(L + '/lo-trinh'));
+    await section(D, '09', 'Lộ trình đến ngày thi', 'Đặt ngày thi, app chia việc từng ngày', () => D.go(L + '/lo-trinh'));
     await closeToasts(D);
     await D.cap('Lộ trình|Chọn ngày thi, mục tiêu, thời gian học mỗi ngày và các ngày học trong tuần');
     await D.move('#pl-date'); await D.page.fill('#pl-date', '2027-04-18'); await S(0.8);
@@ -164,7 +210,7 @@ module.exports.list = [
   } },
 
   { name: 'examreg', run: async (D) => {
-    await section(D, '09', 'Đăng ký thi', 'Đăng ký kỳ thi thật ngay trong app', () => D.go(L + '/ho-so/dang-ky-thi/moi'));
+    await section(D, '10', 'Đăng ký thi', 'Đăng ký kỳ thi thật ngay trong app', () => D.go(L + '/ho-so/dang-ky-thi/moi'));
     await closeToasts(D);
     await D.cap('Đăng ký thi|5 bước: kỳ thi, đơn vị và ngày thi, thông tin cá nhân, giấy tờ, xem lại');
     await D.zoom({ x: 280, y: 60, width: 990, height: 150 }, 1.5, 2.4);
@@ -176,7 +222,7 @@ module.exports.list = [
   } },
 
   { name: 'admin', run: async (D) => {
-    await section(D, '10', 'Dành cho đội ngũ: quản trị nội dung', 'Soạn bài, sửa ngay trên giao diện, xem phản ánh của học viên', () => D.go('admin.html#/tong-quan'));
+    await section(D, '11', 'Dành cho đội ngũ: quản trị nội dung', 'Soạn bài, sửa ngay trên giao diện, xem phản ánh của học viên', () => D.go('admin.html#/tong-quan'));
     await D.cap('Quản trị|Bảng điều khiển: số khóa, buổi, đề, câu hỏi và thay đổi chưa xuất bản');
     await D.zoom({ x: 280, y: 170, width: 980, height: 200 }, 1.3, 2.4);
     await D.zoomOut(0.2);

@@ -112,10 +112,13 @@ const sleep = (s) => new Promise((r) => setTimeout(r, s * 1000));
       if (e.type === 'cap') {
         const [tag, ...rest] = e.text.split('|');
         const txt = rest.length ? rest.join('|') : tag;
+        /* Nền đen bóng trong suốt ~74%, chữ trắng; render.py làm mờ hình phía sau khung cho cảm giác kính */
         document.body.innerHTML = `<div style="position:absolute;left:0;right:0;bottom:56px;display:flex;justify-content:center">
-          <div style="max-width:1480px;display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.97);border-radius:22px;padding:22px 34px 22px 24px;box-shadow:0 10px 40px rgba(18,21,28,.22),0 2px 6px rgba(18,21,28,.1);border-left:8px solid #E11D2A">
-          ${rest.length ? `<span style="flex:none;background:#FDECEC;color:#C21824;font-weight:700;font-size:22px;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;border-radius:999px">${esc(tag)}</span>` : ''}
-          <span style="color:#12151C;font-size:36px;font-weight:500;line-height:1.35">${esc(txt)}</span></div></div>`;
+          <div style="max-width:1480px;display:flex;align-items:center;gap:22px;border-radius:22px;padding:22px 36px 22px ${rest.length ? 22 : 36}px;
+            background:linear-gradient(180deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.04) 48%,rgba(255,255,255,0) 52%),rgba(10,12,16,.74);
+            box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.10)">
+          ${rest.length ? `<span style="flex:none;background:#E11D2A;color:#fff;font-weight:700;font-size:21px;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;border-radius:999px">${esc(tag)}</span>` : ''}
+          <span style="color:#fff;font-size:36px;font-weight:500;line-height:1.35;text-shadow:0 1px 2px rgba(0,0,0,.35)">${esc(txt)}</span></div></div>`;
       } else {
         const big = e.kind === 'intro' || e.kind === 'outro';
         const art = window.App && App.buddyArt ? App.buddyArt(big ? 'combo' : 'hi', big ? 230 : 190) : '';
