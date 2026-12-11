@@ -1737,3 +1737,10 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .clk-note { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--bg); color: var(--mute); font-size: 14px; line-height: 1.5; }
 .clk-note.bad { background: var(--badT); color: var(--redI); border: 1px solid currentColor; }
 .clk-tag { font-style: normal; font-size: 11px; padding: 2px 7px; margin-left: 4px; vertical-align: 1px; }
+/* Gợi ý gói Mentor sau khi ghi câu hỏi cho giáo viên */
+.dlg-mup{width:min(520px,100%)}
+.dlg-mup h2{font-size:21px;line-height:1.35}
+.mup-head{display:flex;align-items:center;gap:12px}
+.mup-ok{padding:10px 14px;border-radius:12px;background:var(--grnT);color:var(--grnI);font-size:15px;font-weight:600}
+.mup-ok b{color:inherit}
+@media (max-width:520px){.dlg-mup .mup-head .mascot{display:none}.dlg-mup h2{font-size:19px}}

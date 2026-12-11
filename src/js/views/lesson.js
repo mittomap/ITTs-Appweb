@@ -415,7 +415,10 @@
           if (d.act === 'finish') {
             const n = document.getElementById('notes'); if (n) L.notes = n.value.split('\n').filter((x) => x.trim());
             if (!L.done) { L.done = true; store.addXP(20); if (A.buddyEvent) A.buddyEvent('sessionDone'); A.toast('Hoàn thành buổi ' + S.no + '! +20 XP'); } else A.toast('Đã lưu tự đánh giá');
-            store.save(); return draw();
+            store.save(); draw();
+            /* Có câu hỏi cho giáo viên: gợi ý gói Mentor (mỗi ngày 1 lần) */
+            if (L.notes.length && A.mentorUpsell) setTimeout(() => A.mentorUpsell(L.notes.length), 350);
+            return;
           }
           return;
         }
@@ -450,7 +453,7 @@
           else { G.showScript = true; A.toast('Trình duyệt chưa hỗ trợ đọc to, đã mở lời thoại.'); }
         }
         else if (d.act === 'rec') toggleRec();
-        else if (d.act === 'askteacher') { const note = `Phần ${L.part + 1} (${part().name}), hoạt động ${ps.qi + 1}: `; if (!L.notes.includes(note)) L.notes.push(note); store.save(); A.toast('Đã ghi vào sổ hỏi giáo viên ở trang Tự đánh giá'); return; }
+        else if (d.act === 'askteacher') { const note = `Phần ${L.part + 1} (${part().name}), hoạt động ${ps.qi + 1}: `; if (!L.notes.includes(note)) L.notes.push(note); store.save(); A.toast('Đã ghi vào sổ hỏi giáo viên ở trang Tự đánh giá'); if (A.mentorUpsell) setTimeout(() => A.mentorUpsell(L.notes.length), 600); return; }
         else return;
         draw();
       },
