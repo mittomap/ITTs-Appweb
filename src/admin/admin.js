@@ -24,6 +24,9 @@
   const saved = (k) => (k in DRAFT && ok(k, DRAFT[k]) ? DRAFT[k] : base(k));
   const W = {};
   KEYS.forEach((k) => { W[k] = clone(saved(k)); });
+  /* Khóa IELTS đã bỏ: bản nháp / xuất bản cũ còn giữ thì lọc khỏi chỗ soạn */
+  if (Array.isArray(W.COURSES)) W.COURSES = W.COURSES.filter((c) => !(c && (/^ielts-/.test(c.id || '') || c.exam === 'IELTS')));
+  ['SYLLABUS', 'COURSE_INFO', 'COURSE_SESSIONS'].forEach((k) => { const o = W[k]; if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).forEach((id) => { if (/^ielts-/.test(id)) delete o[id]; }); });
   const dirtyKeys = () => KEYS.filter((k) => !same(W[k], saved(k)));
   const draftKeys = () => KEYS.filter((k) => k in DRAFT && !same(DRAFT[k], base(k)));
 
@@ -149,7 +152,7 @@
   };
   const SKILL = { reading: 'Đọc', listening: 'Nghe', writing: 'Viết', speaking: 'Nói' };
   const KIND = { cards: 'Flashcard', match: 'Nối cặp', mc: 'Trắc nghiệm', type: 'Gõ đáp án', dialogue: 'Hội thoại', theory: 'Lý thuyết', order: 'Sắp xếp câu', speak: 'Luyện nói', write: 'Luyện viết' };
-  const ENUM = { skill: Object.keys(SKILL), exam: ['VSTEP', 'IELTS', 'APTIS'], lv: null, center: (A.EXAM_CENTERS || []).map((c) => c.id) };
+  const ENUM = { skill: Object.keys(SKILL), exam: ['VSTEP', 'APTIS'], lv: null, center: (A.EXAM_CENTERS || []).map((c) => c.id) };
   const LONG = ['text', 'sample', 'desc', 'prompt', 'ex', 'note', 'who', 'short', 'full', 'tip', 'audio', 'q', 'what', 'books', 'next', 'instr', 'focus'];
   /* Nhãn cho các bộ giá trị dạng hàng (mảng), theo vị trí trong dữ liệu */
   const QT = ['Câu hỏi', 'Phương án', 'Đáp án đúng', 'Giải thích'];

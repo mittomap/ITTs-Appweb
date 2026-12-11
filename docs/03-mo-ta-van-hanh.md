@@ -124,7 +124,7 @@ App học viên (hash route, tiếng Việt không dấu; tạo link bằng `A.u
 |---|---|
 | `#/` | Trang chủ |
 | `#/lo-trinh` | Lộ trình đến ngày thi |
-| `#/khoa-hoc`, `#/khoa-hoc/<mã khóa>` | Danh sách khóa, một khóa (`vstep-b1`, `vstep-b2`, `ielts-55`...) |
+| `#/khoa-hoc`, `#/khoa-hoc/<mã khóa>` | Danh sách khóa, một khóa (`vstep-b1`, `vstep-b2`, `aptis-b1`...) |
 | `#/khoa-hoc/<khóa>/buoi-<n>[/phan-<m>]`, `/tu-danh-gia` | Học buổi, phần, Tự đánh giá |
 | `#/khoa-hoc/<khóa>/so-cau-sai` | Sổ câu sai cả khóa |
 | `#/luyen-tap`, `#/luyen-tap/<doc|nghe|viet|noi>/de-<n>[/khong-bam-gio]` | Luyện tập, một đề |

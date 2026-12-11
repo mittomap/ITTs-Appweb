@@ -51,7 +51,7 @@ Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tươn
 
 | # | Việc | Mô tả |
 |---|---|---|
-| 23 | Nội dung các khóa ngoài VSTEP B1 | Soạn bài cho VSTEP A2, B2, C1 (đã có lộ trình buổi trong `roadmap.js`), APTIS, IELTS; thêm đề luyện và thi thử theo bậc. Dùng trình soạn admin, không cần sửa code |
+| 23 | Nội dung các khóa ngoài VSTEP B1 | Soạn bài cho VSTEP A2, B2, C1 (đã có lộ trình buổi trong `roadmap.js`), APTIS; thêm đề luyện và thi thử theo bậc. Dùng trình soạn admin, không cần sửa code |
 | 24 | Ứng dụng di động | PWA (cài lên màn hình chính, học ngoại tuyến) rồi cân nhắc app gốc |
 | 25 | Lớp học và giáo viên | Giáo viên xem tiến độ lớp, giao bài, nhận xét |
 | 26 | Đa ngôn ngữ giao diện | Tách chuỗi tiếng Việt ra file ngôn ngữ nếu cần |

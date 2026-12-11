@@ -40,7 +40,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 ## Học viên
 
 ### 1. Khóa học, buổi, phần
-- **Mô tả:** Khóa chia theo kỳ thi (VSTEP, IELTS, APTIS) và mục tiêu đầu ra. Mỗi buổi có 5 phần *Vocabulary · Noticing · Grammar · Practice · VSTEP*, cuối buổi có Đáp án có giải thích và Tự đánh giá. Mỗi trang đúng một tương tác (thẻ từ, lý thuyết + câu kiểm tra, lời thoại, trắc nghiệm, đúng/sai, gõ đáp án, ghép câu, nối cặp, Speaking có ghi âm, Writing đếm từ). Thẻ bài kiểu trò chơi: thanh tiến độ, combo, 5 tim, màn hết tim, màn danh hiệu.
+- **Mô tả:** Khóa chia theo kỳ thi (VSTEP, APTIS; khóa IELTS đã bỏ) và mục tiêu đầu ra. Mỗi buổi có 5 phần *Vocabulary · Noticing · Grammar · Practice · VSTEP*, cuối buổi có Đáp án có giải thích và Tự đánh giá. Mỗi trang đúng một tương tác (thẻ từ, lý thuyết + câu kiểm tra, lời thoại, trắc nghiệm, đúng/sai, gõ đáp án, ghép câu, nối cặp, Speaking có ghi âm, Writing đếm từ). Thẻ bài kiểu trò chơi: thanh tiến độ, combo, 5 tim, màn hết tim, màn danh hiệu.
 - **Mở khóa:** phần sau mở khi phần trước đúng ≥ 90% số trang; buổi sau mở khi buổi trước đạt 90% (`S.unlockAll` để mở hết khi thử).
 - **File chính:** `src/js/views/lesson.js`, `src/js/views/pages.js` (trang chủ, danh sách khóa, chi tiết khóa), dữ liệu `src/js/data/courses.js`, `vstep.js`, `roadmap.js`.
 - **Dữ liệu:** `S.lessons[<mã buổi>]` (đáp án, phần, tim, combo, ghi chú hỏi giáo viên, `done`), `S.lastLesson`.

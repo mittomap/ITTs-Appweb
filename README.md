@@ -2,7 +2,7 @@
 
 > **Tài liệu bàn giao cho dev:** [docs/](docs/README.md) gồm Biên bản bàn giao, Ghi chú tính năng, Mô tả vận hành và Việc còn phải triển khai.
 
-Mã nguồn demo cho **app học tiếng Anh The Tutors** (slogan: *You deserve better*): web app responsive, gồm 3 loại khóa học **VSTEP**, **IELTS**, **APTIS**. Bản này làm trước khóa **VSTEP**; IELTS và APTIS đang ở trạng thái "Sắp ra mắt".
+Mã nguồn demo cho **app học tiếng Anh The Tutors** (slogan: *You deserve better*): web app responsive, gồm 2 loại khóa học **VSTEP** và **APTIS**. Bản này làm trước khóa **VSTEP**; các khóa APTIS đang soạn bài.
 
 ## Chạy thử
 
@@ -24,7 +24,7 @@ Mọi màn hình có URL riêng dạng `#/...` (hash route: chạy được cả
 | `#/` | Trang chủ | |
 | `#/lo-trinh` | Lộ trình đến ngày thi | `#/plan` |
 | `#/khoa-hoc` | Danh sách khóa học | `#/courses` |
-| `#/khoa-hoc/vstep-b1` | Một khóa (mã khóa: `vstep-b2`, `ielts-55`...) | `#/course/:id` |
+| `#/khoa-hoc/vstep-b1` | Một khóa (mã khóa: `vstep-b2`, `aptis-b1`...) | `#/course/:id` |
 | `#/khoa-hoc/vstep-b1/buoi-2` | Học một buổi (tự thêm phần đang học) | `#/learn/v2` |
 | `#/khoa-hoc/vstep-b1/buoi-2/phan-3` | Phần 3 của buổi 2; `/tu-danh-gia` là trang Tự đánh giá | |
 | `#/khoa-hoc/vstep-b1/so-cau-sai` | Sổ câu sai của cả khóa (lọc theo buổi, kỹ năng, còn sai / đã xong). Trong buổi học mở dạng ngăn bên phải, tab Sổ câu sai | |

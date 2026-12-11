@@ -1,6 +1,6 @@
 # Tài liệu bàn giao: Web app The Tutors (ITTs)
 
-Bộ tài liệu cho đội phát triển tiếp nhận bản demo app luyện thi VSTEP / APTIS / IELTS của The Tutors.
+Bộ tài liệu cho đội phát triển tiếp nhận bản demo app luyện thi VSTEP / APTIS của The Tutors.
 Đọc theo thứ tự dưới đây. Mọi đường dẫn file tính từ thư mục gốc của repo.
 
 | # | Tài liệu | Dùng để |
