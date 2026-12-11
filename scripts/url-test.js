@@ -12,9 +12,12 @@ const OLD = { '#/plan': '#/lo-trinh', '#/courses': '#/khoa-hoc', '#/course/vstep
   '#/drill/conv': '#/luyen-tap/dang-cau/hoi-thoai', '#/mock': '#/thi-thu', '#/mock/mock-2': '#/thi-thu/de-2', '#/more': '#/module', '#/vocab': '#/module/tu-vung', '#/vocab/mine': '#/module/tu-vung/so-tay',
   '#/vocab/t/food': '#/module/tu-vung/food', '#/write': '#/module/luyen-go', '#/write/dict': '#/module/nghe-chep', '#/pic': '#/module/nhin-tranh', '#/shadow': '#/module/shadowing', '#/phrases': '#/module/cau-mau',
   '#/progress': '#/tien-do', '#/profile': '#/ho-so', '#/profile/buddy': '#/ho-so/ban-dong-hanh', '#/exam-reg': '#/dang-ky-thi', '#/exam-reg/new': '#/dang-ky-thi/moi', '#/ho-so/dang-ky-thi': '#/dang-ky-thi', '#/ho-so/dang-ky-thi/moi': '#/dang-ky-thi/moi' };
-const ADMIN = { '#/tong-quan': 'Bảng điều khiển', '#/noi-dung-buoi': 'Nội dung buổi học', '#/noi-dung-buoi/0': 'Nội dung buổi học', '#/thong-tin-ky-thi': 'Thông tin kỳ thi',
+const ADMIN = { '#/tong-quan': 'Bảng điều khiển', '#/thong-tin-ky-thi': 'Thông tin kỳ thi',
   '#/thong-tin-ky-thi/vstep-format': '', '#/ho-so-thi': 'Hồ sơ đăng ký thi', '#/lich-thi': 'Lịch thi', '#/xuat-ban': 'Xuất bản', '#/lich-su': 'Lịch sử' };
-const ADMIN_OLD = { '#/s/dash': '#/tong-quan', '#/e/VSTEP_SESSIONS/0': '#/noi-dung-buoi/0', '#/e/EXAMS': '#/thong-tin-ky-thi/exams', '#/s/examregs': '#/ho-so-thi', '#/s/publish': '#/xuat-ban' };
+const ADMIN_OLD = { '#/s/dash': '#/tong-quan', '#/e/VSTEP_SESSIONS/0': '#/soan/khoa-hoc/vstep-b1/0',
+  /* Mục đã gộp vào trình soạn trực quan: link cũ mở đúng chỗ trong trình soạn */
+  '#/noi-dung-buoi': '#/soan/khoa-hoc/vstep-b1', '#/noi-dung-buoi/0/~parts/2/~pages/1': '#/soan/khoa-hoc/vstep-b1/0/2/1', '#/lo-trinh-buoi': '#/soan/khoa-hoc',
+  '#/de-luyen-tap': '#/soan/luyen-tap', '#/de-luyen-tap/0/~qs/1': '#/soan/luyen-tap/reading/0/1', '#/de-thi-thu/2': '#/soan/thi-thu/2', '#/e/EXAMS': '#/thong-tin-ky-thi/exams', '#/s/examregs': '#/ho-so-thi', '#/s/publish': '#/xuat-ban' };
 (async () => {
   const b = await chromium.launch(); let fail = 0;
   const check = (c, msg) => { console.log((c ? 'ok   ' : 'FAIL ') + msg); if (!c) fail++; };

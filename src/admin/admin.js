@@ -57,19 +57,20 @@
     { g: 'Soạn nội dung', ic: 'edit', items: [
       { id: 'soan-kh', name: 'Khóa học & buổi học', ic: 'course', href: '#/soan/khoa-hoc' },
       { id: 'soan-lt', name: 'Luyện tập', ic: 'test', href: '#/soan/luyen-tap' },
-      { id: 'soan-tt', name: 'Thi thử', ic: 'test', href: '#/soan/thi-thu' }
+      { id: 'soan-tt', name: 'Thi thử', ic: 'test', href: '#/soan/thi-thu' },
+      { id: 'QTYPES', name: 'Dạng câu hỏi', ic: 'test', desc: 'Tên dạng câu và mẹo hiện cạnh lời giải thích, dùng để thống kê điểm yếu.', cols: ['name', 'skill', 'tip'], one: 'dạng câu' }
     ] },
-    { g: 'Khóa học & bài học', ic: 'course', items: [
+    { g: 'Thông tin khóa & kỳ thi', ic: 'course', items: [
       { id: 'COURSES', name: 'Khóa học', desc: 'Các khóa hiển thị ở trang Khóa học và cửa hàng: tên, mục tiêu, số buổi, giá niêm yết.', cols: ['id', 'exam', 'targetName', 'sessions', 'price'], one: 'khóa học' },
       { id: 'COURSE_INFO', name: 'Giới thiệu khóa', desc: 'Trang giới thiệu từng khóa: dành cho ai, trọng tâm, học xong làm được gì, tài liệu, mốc kiểm tra.', cols: ['name', 'from', 'to', 'weeks'], one: 'khóa' },
-      { id: 'SYLLABUS', name: 'Lộ trình buổi học', desc: 'Danh sách buổi của từng khóa, gồm cả các buổi đang cập nhật nội dung.', one: 'lộ trình' },
-      { id: 'VSTEP_SESSIONS', name: 'Nội dung buổi học', desc: 'Nội dung chi tiết từng buổi: 5 phần, từng hoạt động, đáp án và giải thích, phần tự đánh giá.', cols: ['no', 'title', 'sub', 'mins'], one: 'buổi học' },
+      /* Lộ trình, nội dung buổi, đề luyện tập, đề thi thử: soạn ở trình soạn trực quan (#/soan). Giữ mục ẩn để link cũ và kết quả tìm kiếm chuyển thẳng sang đúng chỗ trong trình soạn. */
+      { id: 'SYLLABUS', hidden: true, href: '#/soan/khoa-hoc', name: 'Lộ trình buổi học', desc: 'Danh sách buổi của từng khóa, gồm cả các buổi đang cập nhật nội dung.', one: 'lộ trình' },
+      { id: 'VSTEP_SESSIONS', hidden: true, href: '#/soan/khoa-hoc', name: 'Nội dung buổi học', desc: 'Nội dung chi tiết từng buổi: 5 phần, từng hoạt động, đáp án và giải thích, phần tự đánh giá.', cols: ['no', 'title', 'sub', 'mins'], one: 'buổi học' },
       { id: 'examinfo', name: 'Thông tin kỳ thi', desc: 'Tên kỳ thi, lộ trình khóa theo kỳ thi, cấu trúc đề VSTEP, bảng quy đổi điểm, màu theo trình độ.', keys: ['EXAMS', 'PATHS', 'VSTEP_FORMAT', 'VSTEP_LEVELS', 'LEVEL_COLORS'] }
     ] },
-    { g: 'Luyện tập & thi thử', ic: 'test', items: [
-      { id: 'PRACTICE', name: 'Đề luyện tập', desc: 'Đề rút gọn theo kỹ năng ở mục Luyện tập: bài đọc, lời nghe, câu hỏi, đáp án, giải thích, bài mẫu.', cols: ['id', 'skill', 'title', 'level', 'mins'], one: 'đề', disc: 'skill' },
-      { id: 'MOCKS', name: 'Đề thi thử', desc: 'Đề thi thử đủ 4 kỹ năng ở mục Thi thử.', cols: ['id', 'no', 'title', 'theme'], one: 'đề thi thử' },
-      { id: 'QTYPES', name: 'Dạng câu hỏi', desc: 'Tên dạng câu và mẹo hiện cạnh lời giải thích, dùng để thống kê điểm yếu.', cols: ['name', 'skill', 'tip'], one: 'dạng câu' }
+    { g: 'Luyện tập & thi thử', ic: 'test', hidden: true, items: [
+      { id: 'PRACTICE', hidden: true, href: '#/soan/luyen-tap', name: 'Đề luyện tập', desc: 'Đề rút gọn theo kỹ năng ở mục Luyện tập: bài đọc, lời nghe, câu hỏi, đáp án, giải thích, bài mẫu.', cols: ['id', 'skill', 'title', 'level', 'mins'], one: 'đề', disc: 'skill' },
+      { id: 'MOCKS', hidden: true, href: '#/soan/thi-thu', name: 'Đề thi thử', desc: 'Đề thi thử đủ 4 kỹ năng ở mục Thi thử.', cols: ['id', 'no', 'title', 'theme'], one: 'đề thi thử' }
     ] },
     { g: 'Từ vựng', ic: 'vocab', items: [
       { id: 'VTOPICS', name: 'Bộ sưu tập từ vựng', desc: 'Các topic trong module Bộ sưu tập từ vựng: ảnh bìa, màu, danh sách từ đầy đủ.', cols: ['id', 'name', 'vi', 'level'], one: 'topic' },
@@ -253,7 +254,7 @@
   /* ---------------- Khung trang ---------------- */
   const root = document.getElementById('admin');
   let route = '', q = '', filt = {};
-  const nav = () => SECTIONS.map((g) => `<div class="ad-g"><div class="ad-gh">${g.g}</div>${g.items.map((s) => {
+  const nav = () => SECTIONS.filter((g) => !g.hidden).map((g) => `<div class="ad-g"><div class="ad-gh">${g.g}</div>${g.items.filter((s) => !s.hidden).map((s) => {
     const nr = s.id === 'reports' ? A.reports().filter((r) => r.status === 'new').length : s.id === 'examregs' ? A.examRegs.all().filter((r) => r.status === 'received').length : 0;
     const ch = ['dash', 'publish', 'history', 'reports', 'examregs'].includes(s.id) || s.href ? 0 : (s.keys || [s.id]).filter((k) => draftKeys().includes(k) || dirtyKeys().includes(k)).length;
     const on = route === s.id || route.split('/')[0] === s.id || (route.startsWith('e/') && secOfKey(route.split('/')[1]) === SEC[s.id]);
@@ -409,11 +410,11 @@
     ];
     const dr = draftKeys(), log = readJSON(LK, []).slice(-5).reverse();
     return `<div class="ad-ph"><div><h1>Bảng điều khiển</h1><p class="ad-mute">Quản lý toàn bộ nội dung học viên nhìn thấy trong app. Sửa xong bấm Lưu, mở app để xem trước, rồi xuất bản.</p></div></div>
-      <div class="ad-stats">${S.map((s) => `<a class="ad-stat" href="${s[2][0] === '#' ? s[2] : enc(s[2], [])}"><small>${s[0]}</small><b>${s[1]}</b></a>`).join('')}</div>
+      <div class="ad-stats">${S.map((s) => `<a class="ad-stat" href="${s[2][0] === '#' ? s[2] : STUDIO_KEYS.includes(s[2]) ? studioHash(s[2], []) : enc(s[2], [])}"><small>${s[0]}</small><b>${s[1]}</b></a>`).join('')}</div>
       <div class="ad-cols"><section class="ad-card"><div class="ad-ch"><h2>Thay đổi chưa xuất bản</h2>${dr.length ? `<a class="ad-btn pri sm" href="${secHref('publish')}">Xuất bản</a>` : ''}</div>
         ${dr.length ? `<ul class="ad-ul">${dr.map((k) => `<li><a href="${enc(k, [])}">${esc(KEY_NAME[k] || k)}</a><span class="ad-mute">${esc((secOfKey(k) || {}).g || '')}</span></li>`).join('')}</ul><p class="ad-help">Bản nháp đang lưu trên trình duyệt này. ${localStorage.getItem(PK) !== '0' ? 'App trên máy này đang hiển thị bản nháp.' : 'Bật “Xem trước bản nháp” để thấy trong app.'}</p>` : '<p class="ad-mute">Không có thay đổi nào. Nội dung đang khớp với bản xuất bản.</p>'}</section>
         <section class="ad-card"><div class="ad-ch"><h2>Hoạt động gần đây</h2><a class="ad-btn ghost sm" href="${secHref('history')}">Xem tất cả</a></div>${log.length ? `<ul class="ad-ul">${log.map((x) => `<li><span>${esc(x.what)}</span><span class="ad-mute">${esc(new Date(x.at).toLocaleString('vi-VN'))}</span></li>`).join('')}</ul>` : '<p class="ad-mute">Chưa có thay đổi nào.</p>'}</section></div>
-      <section class="ad-card"><h2>Đi nhanh tới</h2><div class="ad-quick">${SECTIONS.slice(1, -1).map((g) => `<div><h3>${IC[g.ic]} ${g.g}</h3>${g.items.map((s) => `<a href="${secHref(s.id)}">${s.name}</a>`).join('')}</div>`).join('')}</div></section>`;
+      <section class="ad-card"><h2>Đi nhanh tới</h2><div class="ad-quick">${SECTIONS.slice(1, -1).filter((g) => !g.hidden).map((g) => `<div><h3>${IC[g.ic]} ${g.g}</h3>${g.items.filter((s) => !s.hidden).map((s) => `<a href="${secHref(s.id)}">${s.name}</a>`).join('')}</div>`).join('')}</div></section>`;
   }
 
   /* ---------------- Xuất bản & sao lưu ---------------- */
@@ -525,6 +526,16 @@
 
   /* ---------------- Vẽ và điều hướng ---------------- */
   let hlText = '';
+  /* Nội dung soạn ở trình soạn trực quan: link cũ (#/noi-dung-buoi/0/parts/2/pages/3, #/de-luyen-tap/4/qs/1...) mở đúng chỗ trong trình soạn */
+  const STUDIO_KEYS = ['SYLLABUS', 'VSTEP_SESSIONS', 'PRACTICE', 'MOCKS'];
+  function studioHash(key, path) {
+    const n = (i) => (typeof path[i] === 'number' ? path[i] : null), MAIN = A.MAIN_COURSE || 'vstep-b1';
+    const tail = (...xs) => xs.filter((x) => x != null).map((x) => '/' + x).join('');
+    if (key === 'VSTEP_SESSIONS') return '#/soan/khoa-hoc/' + MAIN + (n(0) != null ? tail(n(0), path[1] === 'parts' ? n(2) : null, path[1] === 'parts' && path[3] === 'pages' && n(2) != null ? n(4) : null) : '');
+    if (key === 'SYLLABUS') return '#/soan/khoa-hoc' + (path[0] != null ? '/' + encodeURIComponent(path[0]) + (n(1) != null ? '/' + n(1) : '') : '');
+    if (key === 'PRACTICE') { const t = n(0) != null && W.PRACTICE[n(0)]; return '#/soan/luyen-tap' + (t ? '/' + t.skill + '/' + n(0) + (path[1] === 'qs' && n(2) != null ? '/' + n(2) : '') : ''); }
+    return '#/soan/thi-thu' + (n(0) != null && W.MOCKS[n(0)] ? '/' + n(0) : '');
+  }
   function render() {
     if (/^#\/soan(\/|$)/.test(location.hash) && A.studio) { A.studio.render(root); return 0; }
     document.body.classList.remove('st-on');
@@ -532,6 +543,8 @@
     if (/^#\/[se]\//.test(location.hash)) window.history.replaceState(null, '', toHash(h)); /* link cũ → link mới */
     let main;
     if (q.trim().length >= 2 && document.activeElement && document.activeElement.id === 'ad-q') main = search();
+    else if (h.startsWith('e/') && STUDIO_KEYS.includes(h.slice(2).split('/')[0])) { const parts = h.slice(2).split('/'); location.replace(studioHash(parts[0], dec(parts.slice(1)))); return 0; }
+    else if (h.startsWith('s/') && STUDIO_KEYS.includes(h.slice(2))) { location.replace(SEC[h.slice(2)].href); return 0; }
     else if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; route = h; main = KEYS.includes(key) ? editPage(key, dec(parts.slice(1))) : '<p>Không có mục này.</p>'; }
     else { const id = h.startsWith('s/') ? h.slice(2) : 'dash'; route = id; const s = SEC[id]; main = id === 'publish' ? publish() : id === 'history' ? history() : id === 'reports' ? reports() : id.split('/')[0] === 'examregs' ? examRegs(id.split('/')[1]) : s && s.keys ? multiPage(s) : dash(); }
     const y = scrollY, focusId = document.activeElement && document.activeElement.id;
