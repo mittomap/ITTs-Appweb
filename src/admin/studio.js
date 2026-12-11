@@ -466,9 +466,9 @@
     const rows = syl(r.cid), ss = sessionsOf(r.cid);
     if (r.si == null) {
       return head(courseName(c), 'Bấm một buổi để soạn các phần và câu hỏi. Buổi có nội dung được học viên học từng trang; buổi chưa có nội dung hiện “Đang cập nhật”.', `<span class="st-pill">${esc(c.exam)}</span>`)
-        + card('Thông tin khóa', text(['COURSES', ci, 'targetName'], 'Tên mục tiêu', { wide: true }) + text(['COURSES', ci, 'band'], 'Thang điểm / mô tả ngắn', { wide: true }) + num(['COURSES', ci, 'sessions'], 'Số buổi (hiện trên thẻ khóa)', { suf: 'buổi' }) + text(['COURSES', ci, 'short'], 'Giới thiệu ngắn', { wide: true, area: true, rows: 2 }) + `<p class="st-hint wide">Ảnh bìa, kỳ thi và các trường khác của khóa: <a href="#/khoa-hoc/${ci}">Thông tin khóa</a>. Trang giới thiệu (dành cho ai, trọng tâm, mốc kiểm tra): <a href="#/gioi-thieu-khoa/~${encodeURIComponent(c.id)}">Giới thiệu khóa</a>.</p>`)
+        + card('Thông tin khóa', text(['COURSES', ci, 'targetName'], 'Tên mục tiêu', { wide: true }) + text(['COURSES', ci, 'band'], 'Thang điểm / mô tả ngắn', { wide: true }) + num(['COURSES', ci, 'sessions'], 'Số buổi (hiện trên thẻ khóa)', { suf: 'buổi' }) + text(['COURSES', ci, 'short'], 'Giới thiệu ngắn', { wide: true, area: true, rows: 2 }) + `<p class="st-hint wide">Ảnh bìa, kỳ thi và các trường khác của khóa: <a href="#/khoa-hoc/${ci}">Thông tin khóa</a>. Trang giới thiệu (dành cho ai, trọng tâm, mốc kiểm tra): <a href="#/gioi-thieu-khoa/~${encodeURIComponent(c.id)}">Giới thiệu khóa</a>.</p>`, { acts: `<div class="st-cacts"><button type="button" class="st-btn ghost sm danger" data-sa="delcourse" data-cid="${esc(r.cid)}">${I.trash} Xóa khóa</button></div>` })
         + card('Các buổi trong lộ trình', `<div class="st-sess" data-dnd="${PA(['SYLLABUS', r.cid])}">${rows.map((row, i) => { const has = !!ss[i], e = has ? errAt(H.k(r.cid, i)) : 0; return `<a class="st-ses${has ? ' has' : ''}" href="${H.k(r.cid, i)}" data-di="${i}"${has && r.cid === mc ? '' : ' draggable="true"'}><b>${has ? ss[i].no : row[0]}</b><span>${esc((has ? ss[i].title : row[1]) || 'Buổi mới')}<small>${has ? ss[i].parts.reduce((t, p) => t + p.pages.length, 0) + ' hoạt động' : 'Chưa có nội dung'}</small></span>${e ? `<i class="st-e">${e}</i>` : ''}</a>`; }).join('')}
-          <button type="button" class="st-ses st-new" data-sa="addses" data-cid="${esc(r.cid)}">${I.plus}<span>Thêm buổi</span></button></div>`);
+          <button type="button" class="st-ses st-new" data-sa="addses" data-cid="${esc(r.cid)}">${I.plus}<span>Thêm buổi</span></button></div>`, { acts: rows.length ? `<div class="st-cacts"><button type="button" class="st-btn ghost sm danger" data-sa="clrses" data-cid="${esc(r.cid)}">${I.trash} Xóa toàn bộ buổi</button></div>` : '' });
     }
     const row = rows[r.si], S0 = ss[r.si], sp = S0 ? sesAt(r.cid, r.si).sp : null;
     if (!row && !S0) return head('Không tìm thấy buổi này', '') + `<a class="st-btn" href="${H.k(r.cid)}">Về khóa</a>`;
@@ -484,7 +484,7 @@
     const partItems = S0.parts.map((P, pi) => ({ n: pi + 1, sub: P.name || 'Phần', title: (P.title || '') + ' · ' + P.pages.length + ' câu', err: errAt(H.k(r.cid, r.si, pi)), href: H.k(r.cid, r.si, pi) }));
     if (r.pi == null || r.pi >= NP) {
       return head(`Buổi ${S0.no} · ${S0.title || 'Chưa đặt tên'}`, 'Bấm một phần để soạn các câu. Kéo để đổi thứ tự phần, nút + để thêm phần.', `<span class="st-pill">${esc(courseName(c))}</span>`)
-        + card('Các phần của buổi', strip(sp.concat('parts'), partItems, null, { go: H.k(r.cid, r.si, '{i}'), adds: [['part', 'Phần mới']], one: 'phần', label: 'Các phần' }))
+        + card('Các phần của buổi', strip(sp.concat('parts'), partItems, null, { go: H.k(r.cid, r.si, '{i}'), adds: [['part', 'Phần mới']], one: 'phần', label: 'Các phần' }), { acts: NP ? `<div class="st-cacts"><button type="button" class="st-btn ghost sm danger" data-sa="clrparts" data-p="${PA(sp.concat('parts'))}" data-go="${esc(H.k(r.cid, r.si))}">${I.trash} Xóa toàn bộ phần</button></div>` : '' })
         + card('Thông tin buổi', text(sp.concat('title'), 'Tên buổi', { wide: true }) + text(sp.concat('sub'), 'Dòng phụ', { wide: true }) + num(sp.concat('mins'), 'Thời lượng', { suf: 'phút' }) + text(sp.concat('id'), 'Mã buổi', { mono: true, hint: 'Dùng để lưu tiến độ học viên, hạn chế đổi.' }))
         + card('Trọng tâm buổi', grid(sp.concat('focus'), 'Hiện ở đầu buổi học', [{ label: 'Ký hiệu', w: '110px' }, { label: 'Nội dung', area: true }], { add: 'Thêm trọng tâm' }))
         + card('Tự đánh giá cuối buổi', grid(sp.concat('self'), 'Học viên tự chấm từng tiêu chí', [{ label: 'Tiêu chí', area: true }, { label: 'Gợi ý ôn lại', area: true }], { add: 'Thêm tiêu chí' }))
@@ -493,7 +493,7 @@
     const pp = sp.concat('parts', r.pi), P = gv(pp), gi = Math.min(r.gi || 0, Math.max(0, P.pages.length - 1));
     const pageItems = P.pages.map((pg, i) => ({ n: i + 1, sub: pageSub(pg), title: pg.p || pg.instr || '', err: pageErr(pg).length, href: H.k(r.cid, r.si, r.pi, i) }));
     const partHead = `<section class="st-card st-phead"><div class="st-phrow"><span class="st-pill">BUỔI ${S0.no} · PHẦN ${r.pi + 1}</span><input class="st-in st-pname" data-sp="${PA(pp.concat('name'))}" value="${esc(P.name || '')}" aria-label="Tên phần" placeholder="Tên phần (Vocabulary...)"><span class="st-mute">${P.pages.length} câu ·</span><span class="st-mins"><input type="number" class="st-in" data-sp="${PA(pp.concat('mins'))}" data-ty="n" value="${esc(P.mins || 0)}" aria-label="Thời lượng phần (phút)"> phút</span>
-        <button type="button" class="st-btn ghost sm" data-tog="st-pmore">Mẹo &amp; thông tin phần ${I.chevd}</button></div>
+        <button type="button" class="st-btn ghost sm" data-tog="st-pmore">Mẹo &amp; thông tin phần ${I.chevd}</button>${P.pages.length ? `<button type="button" class="st-btn ghost sm danger" data-sa="clrpages" data-p="${PA(pp.concat('pages'))}" data-go="${esc(H.k(r.cid, r.si, r.pi))}">${I.trash} Xóa toàn bộ hoạt động</button>` : ''}</div>
       <input class="st-in st-ptitle" data-sp="${PA(pp.concat('title'))}" value="${esc(P.title || '')}" aria-label="Tiêu đề phần" placeholder="Tiêu đề phần, ví dụ Daily routines">
       <div id="st-pmore" class="st-more" hidden>${list(pp.concat('tips'), 'Mẹo của phần', { area: true, add: 'Thêm mẹo' })}</div>
       ${strip(pp.concat('pages'), pageItems, gi, { go: H.k(r.cid, r.si, r.pi, '{i}'), adds: kindAdds(), one: 'câu', moveTo: true, imp: 'page', label: 'Các câu' })}</section>`;
@@ -653,6 +653,8 @@
 
   /* ---------------- Mẫu khi thêm ---------------- */
   function make(tpl, p) {
+    /* Phần của đề A2 (MOCKS[..].secs[..].parts) dùng mẫu A2PT, không lẫn với mẫu hoạt động cùng tên (match, fill, write...) */
+    if (p && p[0] === 'MOCKS' && p[p.length - 1] === 'parts') { const t = A2PT.find((x) => x[0] === tpl); if (t) return t[2](); }
     if (TPL[tpl]) return TPL[tpl]();
     const Q4 = () => ['', '', '', ''];
     switch (tpl) {
@@ -1074,6 +1076,26 @@
     }
     if (a === 'moveto') return moveTo(p, i);
     if (a === 'import') { const arr = gv(p); return importDlg(p, d.imp, i != null ? i + 1 : arr.length, d.go); }
+    /* Xóa hàng loạt: hộp xác nhận ghi rõ số mục, xóa xong vẫn bấm Hoàn tác được */
+    const bulk = (title, html, ok, run) => A.dialog({ title, html: html + '<p class="muted">Có thể bấm Hoàn tác ngay sau khi xóa.</p>', ok, cancel: 'Hủy', cls: 'dlg-sm' }).then((y) => { if (!y) return; snap(); run(); changed(true); });
+    const pgN = (S0) => (S0 && S0.parts ? S0.parts.reduce((t, P) => t + ((P && P.pages) || []).length, 0) : 0);
+    if (a === 'clrpages') { const arr = gv(JSON.parse(d.p)); if (!Array.isArray(arr) || !arr.length) return; return bulk('Xóa toàn bộ ' + arr.length + ' hoạt động của phần này?', '<p>Phần vẫn giữ lại, chỉ trống hoạt động.</p>', 'Xóa ' + arr.length + ' hoạt động', () => { arr.splice(0); location.hash = d.go; }); }
+    if (a === 'clrparts') { const arr = gv(JSON.parse(d.p)); if (!Array.isArray(arr) || !arr.length) return; const n = arr.reduce((t, P) => t + ((P && P.pages) || []).length, 0); return bulk('Xóa toàn bộ ' + arr.length + ' phần của buổi này?', '<p>Gồm ' + n + ' hoạt động. Thông tin buổi (tên, trọng tâm, tự đánh giá) vẫn giữ.</p>', 'Xóa ' + arr.length + ' phần', () => { arr.splice(0); location.hash = d.go; }); }
+    if (a === 'clrses') {
+      const cid = d.cid, rows = syl(cid), main = cid === MAIN(), ss = main ? W.VSTEP_SESSIONS : (Array.isArray(CSO()[cid]) ? CSO()[cid] : []), n = ss.reduce((t, S0) => t + pgN(S0), 0);
+      return bulk('Xóa toàn bộ ' + rows.length + ' buổi của khóa ' + esc(cshort(cid)) + '?', '<p>Xóa cả lộ trình ' + rows.length + ' buổi và nội dung ' + ss.length + ' buổi đã soạn (' + n + ' hoạt động). Khóa vẫn giữ lại.</p>', 'Xóa ' + rows.length + ' buổi', () => { rows.splice(0); ss.splice(0); location.hash = H.k(cid); });
+    }
+    if (a === 'delcourse') {
+      const cid = d.cid, ci = W.COURSES.findIndex((c) => c.id === cid); if (ci < 0) return;
+      if (cid === MAIN()) return A.dialog({ title: 'Không xóa được khóa chính', html: '<p>' + esc(cshort(cid)) + ' là khóa chính của app (học viên vào học mặc định). Muốn xóa, hãy đổi khóa chính sang khóa khác trước ở Thông tin khóa &amp; kỳ thi.</p>', ok: 'Đã hiểu', cls: 'dlg-sm' });
+      const rows = syl(cid), ss = Array.isArray(CSO()[cid]) ? CSO()[cid] : [], n = ss.reduce((t, S0) => t + pgN(S0), 0);
+      const tn = W.PRACTICE.filter((t) => t && t.course === cid).length + W.MOCKS.filter((t) => t && t.course === cid).length;
+      return bulk('Xóa khóa ' + esc(cshort(cid)) + '?', '<p>Khóa biến mất khỏi app và trình soạn, cùng lộ trình ' + rows.length + ' buổi và nội dung ' + ss.length + ' buổi đã soạn (' + n + ' hoạt động).' + (tn ? ' ' + tn + ' đề luyện tập / thi thử gắn khóa này vẫn giữ, chuyển về nhóm theo trình độ.' : '') + '</p>', 'Xóa khóa', () => {
+        W.COURSES.splice(ci, 1); delete W.SYLLABUS[cid]; delete CSO()[cid];
+        [W.PRACTICE, W.MOCKS].forEach((arr) => arr.forEach((t) => { if (t && t.course === cid) delete t.course; }));
+        location.hash = H.k();
+      });
+    }
     if (a === 'addses') {
       snap(); const rows = syl(d.cid), no = rows.length ? Math.max(...rows.map((x) => +x[0] || 0)) + 1 : 1;
       rows.push([no, 'Buổi mới', '', 'learn']); changed(false); location.hash = H.k(d.cid, rows.length - 1); return;

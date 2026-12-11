@@ -40,6 +40,12 @@
     const NP = S.parts.length;
     const CID = A.courseOfSession(sid) || A.MAIN_COURSE, SS = A.sessionsOf(CID), UP = A.upcomingOf(CID), CNAME = A.courseName(A.findCourse(CID)) || 'khóa học';
     if (part0 != null && part0 >= 0) L.part = Math.min(NP, part0); /* mở thẳng một phần từ URL; phần đang khóa sẽ lùi về phần mở gần nhất khi vẽ */
+    /* Buổi chưa có phần, hoặc phần chưa có hoạt động (đang soạn): hiện trang chờ thay vì lỗi */
+    if (!NP || (L.part < NP && !((S.parts[L.part] || {}).pages || []).length)) {
+      const empty = !NP;
+      return { title: 'Buổi ' + S.no + ' · ' + S.title, crumb: ['#/khoa-hoc/' + CID, CNAME], edit: () => '#/soan/khoa-hoc/' + CID + '/' + A.studioSi(CID, S) + (empty ? '' : '/' + L.part),
+        html: () => `<section class="card pad stack" style="max-width:640px"><div class="eyebrow">Buổi ${esc(String(S.no))}${empty ? '' : ' · Phần ' + (L.part + 1)}</div><h2 style="margin:0">${esc(S.title || '')}</h2><p class="muted">${empty ? 'Buổi này chưa có phần nào, nội dung đang được soạn.' : 'Phần này chưa có hoạt động nào, nội dung đang được soạn.'}</p><div class="row" style="justify-content:flex-start;gap:8px">${!empty ? S.parts.map((P, i) => (P.pages || []).length && i !== L.part ? `<a class="btn btn-sm b-o" href="${A.url.lesson(S.id, i)}">Phần ${i + 1}: ${esc(P.name || '')}</a>` : '').join('') : ''}<a class="btn btn-sm b-r" href="#/khoa-hoc/${CID}">Về khóa học</a></div></section>` };
+    }
     const PS = (pi) => (L.parts[pi] = L.parts[pi] || { qi: 0, res: {}, hearts: 5, streak: 0, best: 0, xp: 0, done: false });
     let G, ansKey = null, timer = null, rec = null;
     const fresh = () => ({ picked: null, sel: [], typed: '', l: null, r: null, matched: [], miss: 0, flash: null, flipped: [], checked: false, gain: 0, pop: false, playing: false, showScript: false, spoke: false, time: null, running: false, audioURL: null, checks: {}, text: '' });
