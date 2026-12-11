@@ -2007,3 +2007,46 @@ body.adm-drawer-on #adm-fab{display:none}
 html.itts-pv #adm-fab{display:none!important}
 .price b .pr-per{font-size:13px;font-weight:600;color:var(--mute)}
 .pr-old{font-size:13px;color:var(--mute)}
+
+/* Trang thanh toán (#/thanh-toan): dùng lại khung bước của Đăng ký thi, hàng chọn gói của bảng Mua thêm */
+.co-demo{margin-bottom:16px;background:var(--ambT);color:var(--ink)}
+.co-demo .exp-ic{color:var(--amb)}
+.co-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.co-main{gap:22px}
+.co-sum{position:sticky;top:84px;gap:14px}
+.co-lines{display:flex;flex-direction:column;gap:10px}
+.co-line{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.co-line>div{display:flex;flex-direction:column;min-width:0}
+.co-line small{color:var(--mute);font-size:12px}
+.co-line>span{font-weight:700;white-space:nowrap}
+.co-tot{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.co-tot>div{display:flex;justify-content:space-between;gap:12px}
+.co-promo-ok{color:var(--grnI);font-weight:600}
+.co-sumrow b{font-size:22px;font-weight:800}
+.co-code{display:flex;flex-direction:column;gap:6px}
+.co-code label{font-size:14px;font-weight:600;color:var(--ink2)}
+.co-code input{flex:1;min-width:0;height:40px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-size:15px;text-transform:uppercase}
+.co-code .b-link{align-self:flex-start;padding:0}
+.co-ok{color:var(--grnI);font-size:13px}
+.co-pic{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--ink2)}
+.co-pay{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.co-qr{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.co-qr-svg{width:180px;height:180px;color:#12151C;display:block}
+.co-qr figcaption{font-size:12px;color:#646B79}
+.co-kv{flex:1;min-width:240px;display:flex;flex-direction:column}
+.co-kv-r{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.co-kv-r span{color:var(--mute);width:150px;flex:none}
+.co-kv-r b{flex:1;word-break:break-word}
+.co-hold{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin:10px 0 0}
+.co-busy{display:flex;align-items:center;gap:10px}
+.co-spin{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:coSpin .8s linear infinite}
+@keyframes coSpin{to{transform:rotate(360deg)}}
+.co-buy{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.co-buy .muted{font-size:13px}
+.co-hist td,.co-hist th{white-space:nowrap}
+.co-hist td:nth-child(2),.co-hist td:nth-child(3){white-space:normal;min-width:140px}
+.co-oid{font-size:12px}
+@media (max-width:900px){.co-grid{grid-template-columns:1fr}.co-sum{position:static}}
+@media (max-width:520px){.co-kv-r{flex-wrap:wrap}.co-kv-r span{width:100%}.co-qr-svg{width:150px;height:150px}}
+.co-code input::placeholder{text-transform:none}
+.co-kv-r b{white-space:nowrap}@media (max-width:520px){.co-kv-r b{white-space:normal}}

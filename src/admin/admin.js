@@ -91,6 +91,7 @@
     { g: 'Gói & giá', ic: 'price', items: [
       { id: 'APP_PLANS', name: 'Gói App tự học', desc: 'Giá bán khóa học: mua khóa là mua gói App 6 hoặc 12 tháng cho khóa đó. Gói có Mentor là Combo Toàn diện.', cols: ['id', 'name', 'months', 'price'], one: 'gói' },
       { id: 'mentor', name: 'Mentor', desc: 'Gói mentor theo buổi và theo tháng.', keys: ['MENTOR_PRICE', 'MENTOR', 'MENTOR_MONTHLY'] },
+      { id: 'PROMOS', name: 'Mã giới thiệu', desc: 'Mã học viên nhập ở trang thanh toán (không phân biệt hoa thường). Giảm % là phần trăm tổng đơn (100 = đơn 0đ, bỏ qua bước thanh toán); Giảm thêm là số tiền trừ thêm. Hạn dùng dạng năm-tháng-ngày, để trống là không hạn. Tắt “Đang nhận mã” để ngừng.', cols: ['code', 'name', 'pct', 'amount', 'until', 'active'], one: 'mã' },
       { id: 'pricing', name: 'Giá module & tài khoản mẫu', desc: 'Giá module mặc định, mức giảm khi mua từ 2 module, khóa chính của tài khoản mẫu.', keys: ['MODULE_PRICE', 'MODULE_OFF', 'MAIN_COURSE'] }
     ] },
     { g: 'Đăng ký thi', ic: 'reg', items: [
@@ -126,7 +127,7 @@
     TOPIC_ART: 'Tên chủ đề hoặc “Buổi n” → hình đại diện và 2 màu nền.', LEVEL_COLORS: 'Trình độ → màu huy hiệu.'
   };
   const F = {
-    id: 'Mã', no: 'Số thứ tự', name: 'Tên', title: 'Tiêu đề', sub: 'Dòng phụ', desc: 'Mô tả', short: 'Mô tả ngắn', exam: 'Kỳ thi', target: 'Mục tiêu',
+    code: 'Mã học viên nhập', pct: 'Giảm % tổng đơn', amount: 'Giảm thêm (đồng)', until: 'Hạn dùng (năm-tháng-ngày)', active: 'Đang nhận mã', id: 'Mã', no: 'Số thứ tự', name: 'Tên', title: 'Tiêu đề', sub: 'Dòng phụ', desc: 'Mô tả', short: 'Mô tả ngắn', exam: 'Kỳ thi', target: 'Mục tiêu',
     targetName: 'Tên mục tiêu', band: 'Thang điểm', owned: 'Đã sở hữu (tài khoản mẫu)', content: 'Đã có nội dung bài học', sessions: 'Số buổi', mins: 'Thời lượng (phút)',
     price: 'Giá (đồng)', skill: 'Kỹ năng', level: 'Trình độ', passage: 'Bài đọc', text: 'Nội dung', vocab: 'Từ vựng trong bài', qs: 'Câu hỏi', p: 'Câu hỏi',
     opts: 'Phương án', a: 'Đáp án đúng', ex: 'Giải thích', audio: 'Lời đọc (phần nghe)', min: 'Số từ tối thiểu', prompt: 'Đề bài', checks: 'Tiêu chí tự chấm',
@@ -214,7 +215,7 @@
      Link cũ #/s/... và #/e/... tự chuyển sang link mới. Bên trong vẫn dùng dạng 's/<id>' và 'e/<KHÓA>/...' (biến route). */
   const SLUG = { dash: 'tong-quan', reports: 'phan-anh', COURSES: 'khoa-hoc', COURSE_INFO: 'gioi-thieu-khoa', SYLLABUS: 'lo-trinh-buoi', VSTEP_SESSIONS: 'noi-dung-buoi', examinfo: 'thong-tin-ky-thi',
     PRACTICE: 'de-luyen-tap', MOCKS: 'de-thi-thu', QTYPES: 'dang-cau-hoi', VTOPICS: 'bo-tu-vung', VOCAB_TOPICS: 'tu-theo-chu-de', flash: 'hinh-flashcard',
-    MODULES: 'module', PIC_SETS: 'nhin-tranh', SHADOW: 'shadowing', PHRASES: 'cau-mau', COPY_EXTRA: 'bai-chep', APP_PLANS: 'goi-app', mentor: 'mentor', pricing: 'gia-uu-dai',
+    MODULES: 'module', PIC_SETS: 'nhin-tranh', SHADOW: 'shadowing', PHRASES: 'cau-mau', COPY_EXTRA: 'bai-chep', APP_PLANS: 'goi-app', PROMOS: 'ma-gioi-thieu', mentor: 'mentor', pricing: 'gia-uu-dai',
     examregs: 'ho-so-thi', pace: 'noi-dung-can-xem-lai', EXAM_CENTERS: 'don-vi-thi', EXAM_SESSIONS: 'lich-thi', BUDDIES: 'ban-dong-hanh', BUBBLES: 'loi-nhan', publish: 'xuat-ban', history: 'lich-su' };
   const UNSLUG = { 'toc-do-hoc': 'pace' /* link cũ */ }; Object.keys(SLUG).forEach((k) => { UNSLUG[SLUG[k]] = k; });
   const slugOf = (id) => SLUG[id] || String(id).toLowerCase().replace(/_/g, '-');
@@ -327,7 +328,7 @@
       <div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr><th class="n">#</th>${head.map((h) => `<th>${esc(h)}</th>`).join('')}<th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
       ${rows.map(([r, i]) => {
         const link = enc(key, path.concat(i));
-        const cells = inlineTuple ? r.map((v, j) => `<td>${input(key, path.concat(i, j), v, '', head[j])}</td>`).join('') : objs ? cols.map((c, j) => `<td>${j === 0 ? `<a href="${link}">${esc(cell(r, c)) || '<i class="ad-mute">(trống)</i>'}</a>` : esc(cell(r, c))}</td>`).join('') : `<td><a href="${link}">${esc(titleOf(r, i))}</a></td>`;
+        const cells = inlineTuple ? r.map((v, j) => `<td>${input(key, path.concat(i, j), v, '', head[j])}</td>`).join('') : objs ? cols.map((c, j) => `<td>${j === 0 ? `<a href="${link}">${esc(cell(r, c)) || '<i class="ad-mute">(trống)</i>'}</a>` : typeof r[c] === 'boolean' ? cell(r, c) : esc(cell(r, c))}</td>`).join('') : `<td><a href="${link}">${esc(titleOf(r, i))}</a></td>`;
         return `<tr><td class="n">${i + 1}</td>${cells}<td class="act">${inlineTuple ? '' : `<a class="ad-ib" href="${link}" aria-label="Sửa">${IC.edit}</a>`}${rowActs(i, arr.length)}</td></tr>`;
       }).join('') || `<tr><td colspan="${head.length + 2}" class="ad-empty">Chưa có mục nào.</td></tr>`}</tbody></table></div></div>`;
   }

@@ -16,6 +16,12 @@
     { id: 'pkg02', name: 'App Tự học 12 tháng', sub: '65.800đ/tháng · tiết kiệm 190.000đ', price: 790000, months: 12 }
   ];
   A.MODULE_OFF = 0.1; /* mua từ 2 module giảm 10% tổng */
+  /* Mã giới thiệu nhập ở trang thanh toán (không phân biệt hoa thường). pct: giảm % tổng đơn, amount: giảm thêm số tiền (đồng),
+     until: hạn dùng năm-tháng-ngày (để trống = không hạn), active: tắt để ngừng nhận. Sửa trong admin: Gói & giá › Mã giới thiệu.
+     ITTs: anh chốt 11/12, đưa đơn về 0đ để mua thử các khóa đã soạn nội dung. */
+  A.PROMOS = [
+    { code: 'ITTs', name: 'Giới thiệu nội bộ ITTs', pct: 100, amount: 0, until: '', active: true, note: 'Đơn về 0đ, bỏ qua bước thanh toán' }
+  ];
 
   /* Mỗi khóa có hạn riêng, tính từ ngày mua (6 hoặc 12 tháng), gia hạn theo từng khóa.
      Module dùng được khi còn ít nhất 1 khóa còn hạn. Dữ liệu mẫu: B1 sắp hết hạn, B2 còn dài. */
@@ -146,7 +152,7 @@
       el.innerHTML = body();
       document.querySelectorAll('[data-shoptab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.shoptab === cur));
       const ok = document.querySelector('.dlg [data-dlg="1"]'), c = cart();
-      if (ok) { ok.disabled = !c; ok.textContent = c ? 'Đăng ký · ' + A.money(c.price) : 'Đăng ký'; }
+      if (ok) { ok.disabled = !c; ok.textContent = c ? 'Thanh toán · ' + A.money(c.price) : 'Thanh toán'; }
     };
     const onChange = (e) => {
       const n = e.target.name; if (!n || n.indexOf('sh-') !== 0) return;
@@ -165,12 +171,14 @@
     };
     document.addEventListener('change', onChange); document.addEventListener('click', onClick, true);
     const html = `<div class="shop-tabs" role="tablist" aria-label="Loại sản phẩm">${TABS.map((t) => `<button role="tab" data-shoptab="${t[0]}" aria-selected="${t[0] === cur}">${t[1]}</button>`).join('')}</div><div id="shop-body" role="tabpanel">${body()}</div>`;
-    const p = A.dialog({ cls: 'dlg-shop', title: 'Mua thêm', art: `<div class="cb-badge">${a.active.length}/${a.items.length} khóa còn hạn</div>`, html, ok: 'Đăng ký' });
+    const p = A.dialog({ cls: 'dlg-shop', title: 'Mua thêm', art: `<div class="cb-badge">${a.active.length}/${a.items.length} khóa còn hạn</div>`, html, ok: 'Thanh toán' });
     setTimeout(paint, 0);
     return p.then((ok) => {
       document.removeEventListener('change', onChange); document.removeEventListener('click', onClick, true);
       const c = cart();
-      if (ok && c) window.dispatchEvent(new CustomEvent('tutor:open', { detail: `Em muốn đăng ký ${c.name} (${A.money(c.price)}${c.off ? ', đã giảm ' + A.money(c.off) : ''}${c.months ? ', +' + c.months + ' tháng' : ''}).` }));
+      if (ok && c) A.checkout(cur === 'app' ? { cid: ccid, plan: pickOf.app }
+        : cur === 'mentor' ? (mmode === 'month' ? { mentor: pickOf.month } : pickOf.mentor === 'combo' ? { grade: true } : { mentor: pickOf.mentor, qty })
+          : { mods: [...modSel].filter((id) => !A.modOwned(id)) });
     });
   };
   /* Gợi ý gói Mentor sau khi học viên ghi câu hỏi cho giáo viên (Tự đánh giá cuối buổi, nút Hỏi giáo viên trong bài).

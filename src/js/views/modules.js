@@ -20,9 +20,9 @@
       html: `<p class="cb-sub">${esc(M.desc)}</p>
         <div class="cb-price"><b>${A.money(M.price)}</b><span>/ module</span></div><p class="acc-bonus">Mua một lần, sở hữu vĩnh viễn · dùng khi còn ít nhất 1 khóa còn hạn</p>
         <ul class="cb-list"><li>Mở khóa toàn bộ bài trong module</li><li>Lưu kỷ lục và lịch sử luyện tập</li><li>Bài mới cập nhật thường xuyên <em>(chi tiết sẽ cập nhật)</em></li></ul>
-        <p class="cb-note">Bạn đang dùng thử ${id === 'vocab' ? M.trial + ' topic đầu' : id !== 'pic' ? M.trial + ' bài đầu mỗi mức' : M.trial + ' bài đầu'} miễn phí. Bấm bên dưới để nhắn Tutor mua module.</p>`,
-      ok: 'Nhắn Tutor mua module', cancel: 'Để sau'
-    }).then((ok) => { if (ok) window.dispatchEvent(new CustomEvent('tutor:open', { detail: 'Em muốn mua module ' + M.name + ' (' + A.money(M.price) + ').' })); });
+        <p class="cb-note">Bạn đang dùng thử ${id === 'vocab' ? M.trial + ' topic đầu' : id !== 'pic' ? M.trial + ' bài đầu mỗi mức' : M.trial + ' bài đầu'} miễn phí. Bấm bên dưới để sang trang thanh toán.</p>`,
+      ok: 'Mua module · ' + A.money(M.price), cancel: 'Để sau'
+    }).then((ok) => { if (ok) A.checkout({ mods: [id] }); });
   };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-buymod]'); if (b) { e.preventDefault(); e.stopPropagation(); A.showModule(b.dataset.buymod); } }, true);
 

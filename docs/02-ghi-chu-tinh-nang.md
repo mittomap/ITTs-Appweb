@@ -140,7 +140,20 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
   Khóa học không còn giá riêng (đã bỏ `price` trong `COURSES`, `A.DISCOUNT`, `A.salePrice`). Đã bỏ các mục không có trong bảng sales: gia hạn theo % giá khóa (`A.RENEW`), tháng tặng thêm (`A.EXTRA_MONTHS`), `A.COURSE_PAID`, `A.COMBO` và popup combo cũ ghi "+3 tháng".
 - **File chính:** `src/js/account.js` (giá: `A.APP_PLANS`, `A.MENTOR`, `A.MENTOR_MONTHLY`), `views/modules.js` (`A.MODULE_PRICE`), `data/courses.js` (`A.coursePlans`), `views/pages.js` (`A.planPrice`). Sửa giá trong admin: Gói & giá.
 - **Dữ liệu:** `S.account`, `S.mentor`, `S.modules`, `S.profile`.
-- **Giới hạn:** **không có thanh toán thật**; dữ liệu đã mua là dữ liệu mẫu sinh sẵn.
+- **Giới hạn:** **không có thanh toán thật** (xem mục 14b); B1, B2 của tài khoản mẫu là dữ liệu sinh sẵn.
+
+### 14b. Trang thanh toán, mã giới thiệu, lịch sử mua (11/12)
+- **Mô tả:** Mọi nút mua dẫn về trang thanh toán riêng thay vì nhắn Tutor: "Mua ngay" trên thẻ khóa và trang khóa, nút "Mua khóa" khi xem trước khóa, bảng Mua thêm (gia hạn, Mentor, Module), popup Module, gợi ý Mentor, nút Mua gói chấm bài. 4 bước *Chọn gói › Người mua › Thanh toán › Hoàn tất*, bên phải luôn có tóm tắt đơn và ô **Mã giới thiệu**.
+  - Chọn gói: Gói App 6 tháng 490.000đ (chọn sẵn), 12 tháng 790.000đ, Combo Toàn diện 1.690.000đ; thêm Mentor (1 tháng, 3 tháng, combo 5 buổi; Combo Toàn diện đã gồm Mentor 3 tháng nên tắt 2 gói tháng), Chấm 10 bài 1-1; Module (khi đến từ nút mua module). Khóa đã có thì là **gia hạn**: hiện hạn hiện tại và hạn mới.
+  - Người mua: họ tên, số điện thoại, email nhận biên nhận (nhớ cho lần sau). Phương thức: chuyển khoản ngân hàng (VietQR), MoMo, ZaloPay, VNPay.
+  - Thanh toán: QR **minh họa** (không quét được), số tiền, ngân hàng mẫu, nội dung chuyển khoản `TT <mã>`, nút chép, giữ đơn 15 phút; nút "Tôi đã thanh toán (mô phỏng)". Đầu trang luôn có dải "Thanh toán mô phỏng".
+  - Hoàn tất: mở khóa (`owned`), cộng hạn đúng quy tắc mục 14 (còn hạn thì cộng thêm, hết hạn thì tính từ hôm nay), Mentor/Module như mua thật; chuyển sang biên nhận `#/thanh-toan/don-hang/<mã đơn>`.
+- **Mã giới thiệu:** nhập ở ô Mã giới thiệu, không phân biệt hoa thường. Mã **`ITTs`** giảm 100%: đơn về 0đ, bỏ bước thanh toán, nút đổi thành "Xác nhận đơn 0đ" (dùng để mua thử các khóa đã soạn nội dung). Mã có giảm % tổng đơn và/hoặc giảm số tiền, hạn dùng, bật/tắt; tạo và sửa trong admin **Gói & giá › Mã giới thiệu** (`A.PROMOS`).
+- **Lịch sử mua (Hồ sơ):** bảng Ngày mua (kèm link biên nhận), Sản phẩm, Gói, Đã trả, Mã giới thiệu, Hạn dùng, Trạng thái (Đang dùng / Sắp hết hạn / Hết hạn). Gói có sẵn của tài khoản mẫu ghi "Tài khoản mẫu".
+- **URL:** `#/thanh-toan/<mã khóa>` (mua/gia hạn khóa), `#/thanh-toan` (Mentor, Module, chấm bài; giỏ chọn sẵn qua `sessionStorage itts-checkout`), `#/thanh-toan/don-hang/<mã đơn>`.
+- **File chính:** `src/js/views/checkout.js` (`A.checkout(cart)`, `A.orderCalc`, `A.findPromo`, `A.orderHistory`, nút `data-checkout`), `account.js` (`A.PROMOS`, bảng Mua thêm chuyển sang thanh toán), `pages.js`, `views/modules.js`.
+- **Dữ liệu:** `S.orders` (đơn: dòng hàng, mã giới thiệu, tổng, phương thức, người mua), `S.ownedCourses`, `S.buyer`, `S.gradePacks`; thêm vào `S.account.items`, `S.mentor`, `S.modules`.
+- **Giới hạn:** không có cổng thanh toán, không có máy chủ xác nhận tiền; mã giới thiệu kiểm ở trình duyệt nên ai biết mã cũng dùng được. Việc cần làm khi nối cổng thật: [04 mục 9](04-viec-can-trien-khai.md#p1-vận-hành-thương-mại).
 
 ### 15. Hỏi giáo viên và popup Mentor
 - **Mô tả:** Trong bài có nút Hỏi giáo viên (ghi vị trí phần/hoạt động vào ghi chú); trang Tự đánh giá có ô ghi câu hỏi cho giáo viên; Sổ câu sai cũng có nút này. Sau khi ghi câu hỏi, popup Mentor hiện tối đa 1 lần/ngày: chưa có Mentor không giới hạn thì mời chọn gói, đang có thì xác nhận câu hỏi đã gửi.
