@@ -1,0 +1,54 @@
+/* Quyền admin ngay trên app học viên (bản demo: bật bằng nút trên thanh trên cùng; khi có đăng nhập thì chỉ tài khoản quản trị thấy nút này).
+   Bật lên: mỗi trang có nội dung soạn được (buổi học, đề luyện, đề thi thử, khóa học) hiện nút "Sửa trang này".
+   Bấm nút mở ngăn bên phải chứa trình soạn của trang quản trị, trỏ đúng mục đang xem. Sửa đến đâu, trang học viên cập nhật đến đó
+   (lưu vào bản nháp trên máy này, chưa tới học viên khác cho đến khi xuất bản). */
+(function (A) {
+  if (window.ITTS_ADMIN || window.ITTS_PV) return;
+  const K = 'itts-admin-mode';
+  const ADMIN_PAGE = window.ITTS_ADMIN_PAGE || 'admin.html';
+  A.adminMode = () => !!A.SHOW_ADMIN_LINK && localStorage.getItem(K) === '1';
+  const PEN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
+  const SHIELD = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>';
+  A.adminToggle = () => (A.SHOW_ADMIN_LINK ? `<button type="button" class="adm-tog" data-admtog role="switch" aria-checked="${A.adminMode()}" title="Bật để sửa nội dung ngay trên trang (quyền admin)">${SHIELD}<span>Quyền admin</span><i aria-hidden="true"></i></button>` : '');
+  const target = () => { const v = A.curView && A.curView(); try { return v && v.edit ? v.edit() : null; } catch (e) { return null; } };
+  let open = null;
+  function paint() {
+    let fab = document.getElementById('adm-fab');
+    const show = A.adminMode() && target();
+    if (!show) { if (fab) fab.remove(); return; }
+    if (!fab) {
+      fab = document.createElement('div'); fab.id = 'adm-fab';
+      fab.innerHTML = `<button type="button" class="adm-fab-b" data-admedit>${PEN}<span>Sửa trang này</span></button><button type="button" class="adm-fab-x" data-admoff aria-label="Tắt quyền admin" title="Tắt quyền admin">×</button>`;
+      document.body.appendChild(fab);
+    }
+  }
+  function drawer(hash) {
+    close();
+    const d = document.createElement('aside'); d.id = 'adm-drawer'; d.setAttribute('aria-label', 'Sửa nội dung');
+    d.innerHTML = `<header><b>${PEN} Sửa nội dung</b><span>Lưu vào bản nháp trên máy này. Học viên khác chỉ thấy sau khi xuất bản.</span><a href="${ADMIN_PAGE}${hash}" target="_blank" rel="noopener">Mở trình soạn đầy đủ ↗</a><button type="button" data-admclose aria-label="Đóng">×</button></header>
+      <iframe title="Trình soạn nội dung" src="${ADMIN_PAGE}?embed=1${hash}"></iframe>`;
+    document.body.appendChild(d); document.body.classList.add('adm-drawer-on'); open = d;
+  }
+  function close() { if (open) { open.remove(); open = null; document.body.classList.remove('adm-drawer-on'); } }
+  A.onRendered = paint;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-admtog],[data-admedit],[data-admoff],[data-admclose]'); if (!b) return;
+    if (b.dataset.admtog != null || b.dataset.admoff != null) {
+      const on = b.dataset.admoff != null ? false : !A.adminMode();
+      localStorage.setItem(K, on ? '1' : '0'); close();
+      document.querySelectorAll('[data-admtog]').forEach((x) => x.setAttribute('aria-checked', on));
+      A.toast(on ? 'Đã bật quyền admin: bấm “Sửa trang này” để sửa ngay trên trang' : 'Đã tắt quyền admin');
+      if (on) { try { A.applyContent(JSON.parse(localStorage.getItem('itts-admin-draft') || '{}')); } catch (err) { /* bỏ qua */ } A.reroute(); }
+      paint(); return;
+    }
+    if (b.dataset.admclose != null) return close();
+    if (b.dataset.admedit != null) { const t = target(); if (t) drawer(t); }
+  });
+  /* Trình soạn trong ngăn báo đã sửa: áp nội dung mới và vẽ lại trang đang xem */
+  window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin) return;
+    const m = e.data; if (!m || m.type !== 'itts-draft' || !A.adminMode()) return;
+    A.applyContent(m.keys || {}); A.reroute();
+  });
+  window.addEventListener('hashchange', () => { if (open) close(); });
+})(window.App);

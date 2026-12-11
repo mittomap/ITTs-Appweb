@@ -53,6 +53,11 @@
   };
   const SECTIONS = [
     { g: 'Tổng quan', items: [{ id: 'dash', name: 'Bảng điều khiển', ic: 'dash' }, { id: 'reports', name: 'Phản ánh của học viên', ic: 'flag' }] },
+    { g: 'Soạn nội dung', ic: 'edit', items: [
+      { id: 'soan-kh', name: 'Khóa học & buổi học', ic: 'course', href: '#/soan/khoa-hoc' },
+      { id: 'soan-lt', name: 'Luyện tập', ic: 'test', href: '#/soan/luyen-tap' },
+      { id: 'soan-tt', name: 'Thi thử', ic: 'test', href: '#/soan/thi-thu' }
+    ] },
     { g: 'Khóa học & bài học', ic: 'course', items: [
       { id: 'COURSES', name: 'Khóa học', desc: 'Các khóa hiển thị ở trang Khóa học và cửa hàng: tên, mục tiêu, số buổi, giá niêm yết.', cols: ['id', 'exam', 'targetName', 'sessions', 'price'], one: 'khóa học' },
       { id: 'COURSE_INFO', name: 'Giới thiệu khóa', desc: 'Trang giới thiệu từng khóa: dành cho ai, trọng tâm, học xong làm được gì, tài liệu, mốc kiểm tra.', cols: ['name', 'from', 'to', 'weeks'], one: 'khóa' },
@@ -210,7 +215,7 @@
   const UNSLUG = {}; Object.keys(SLUG).forEach((k) => { UNSLUG[SLUG[k]] = k; });
   const slugOf = (id) => SLUG[id] || String(id).toLowerCase().replace(/_/g, '-');
   const keySlug = (k) => k.toLowerCase().replace(/_/g, '-');
-  const secHref = (id, sub) => '#/' + slugOf(id) + (sub ? '/' + encodeURIComponent(sub) : '');
+  const secHref = (id, sub) => (SEC[id] && SEC[id].href) || '#/' + slugOf(id) + (sub ? '/' + encodeURIComponent(sub) : '');
   const encPath = (path) => path.map((s) => '/' + (typeof s === 'number' ? s : '~' + encodeURIComponent(s))).join('');
   const enc = (key, path) => { const sec = secOfKey(key); return (sec && sec.keys ? '#/' + slugOf(sec.id) + '/' + keySlug(key) : SEC[key] ? '#/' + slugOf(key) : '#/du-lieu/' + key) + encPath(path); };
   /* Link (mới hoặc cũ) → dạng bên trong 's/<id>' hoặc 'e/<KHÓA>/...' */
@@ -249,7 +254,7 @@
   let route = '', q = '', filt = {};
   const nav = () => SECTIONS.map((g) => `<div class="ad-g"><div class="ad-gh">${g.g}</div>${g.items.map((s) => {
     const nr = s.id === 'reports' ? A.reports().filter((r) => r.status === 'new').length : s.id === 'examregs' ? A.examRegs.all().filter((r) => r.status === 'received').length : 0;
-    const ch = ['dash', 'publish', 'history', 'reports', 'examregs'].includes(s.id) ? 0 : (s.keys || [s.id]).filter((k) => draftKeys().includes(k) || dirtyKeys().includes(k)).length;
+    const ch = ['dash', 'publish', 'history', 'reports', 'examregs'].includes(s.id) || s.href ? 0 : (s.keys || [s.id]).filter((k) => draftKeys().includes(k) || dirtyKeys().includes(k)).length;
     const on = route === s.id || route.split('/')[0] === s.id || (route.startsWith('e/') && secOfKey(route.split('/')[1]) === SEC[s.id]);
     return `<a href="${secHref(s.id)}" class="ad-ni${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${IC[s.ic || g.ic] || ''}<span>${s.name}</span>${ch ? '<i class="ad-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${nr ? `<b class="ad-badge" title="Phản ánh mới">${nr}</b>` : ''}</a>`;
   }).join('')}</div>`).join('');
@@ -382,7 +387,9 @@
     const sib = isItem ? `<div class="ad-sib">${last > 0 ? `<a class="ad-btn ghost sm" href="${enc(key, path.slice(0, -1).concat(last - 1))}">‹ Trước</a>` : ''}<span class="ad-mute">${last + 1}/${par.length}</span>${last < par.length - 1 ? `<a class="ad-btn ghost sm" href="${enc(key, path.slice(0, -1).concat(last + 1))}">Sau ›</a>` : ''}</div>` : '';
     const acts = isItem ? `<div class="ad-acts2" data-key="${key}" data-path='${esc(JSON.stringify(path.slice(0, -1)))}'><button class="ad-btn ghost sm" data-a="dup" data-i="${last}" data-go="1">${IC.copy} Nhân bản</button><button class="ad-btn ghost sm danger" data-a="del" data-i="${last}" data-go="1">${IC.trash} Xóa</button></div>`
       : !path.length && !isScalar(v) && (key in DRAFT || key in PUB || !same(W[key], DEF[key])) ? `<div class="ad-acts2"><button class="ad-btn ghost sm" data-a="reset" data-k="${key}">${IC.undo} Về nội dung gốc</button></div>` : '';
-    return `${crumbs(key, path)}<div class="ad-ph"><div><h1>${esc(title)} ${!path.length ? st : ''}</h1>${!path.length && sec && !sec.keys && sec.desc ? `<p class="ad-mute">${esc(sec.desc)}</p>` : ''}${!path.length && KEY_HELP[key] ? `<p class="ad-mute">${esc(KEY_HELP[key])}</p>` : ''}</div>${sib}${acts}</div>${node(key, path)}`;
+    const stu = { VSTEP_SESSIONS: '#/soan/khoa-hoc', SYLLABUS: '#/soan/khoa-hoc', PRACTICE: '#/soan/luyen-tap', MOCKS: '#/soan/thi-thu' }[key];
+    const stuBar = stu ? `<a class="ad-card ad-link st-promo" href="${stu}"><div><h3>${IC.edit} Mở trình soạn trực quan</h3><p class="ad-mute">Soạn theo đúng tầng, thêm bằng nút +, kéo thả đổi thứ tự, xem trước như học viên ngay bên cạnh.</p></div>${IC.chev}</a>` : '';
+    return `${crumbs(key, path)}${stuBar}<div class="ad-ph"><div><h1>${esc(title)} ${!path.length ? st : ''}</h1>${!path.length && sec && !sec.keys && sec.desc ? `<p class="ad-mute">${esc(sec.desc)}</p>` : ''}${!path.length && KEY_HELP[key] ? `<p class="ad-mute">${esc(KEY_HELP[key])}</p>` : ''}</div>${sib}${acts}</div>${node(key, path)}`;
   }
   function multiPage(sec) {
     return `<nav class="ad-crumb"><span>${esc(sec.g)}</span>${IC.chev}<span aria-current="page">${esc(sec.name)}</span></nav><div class="ad-ph"><div><h1>${esc(sec.name)}</h1><p class="ad-mute">${esc(sec.desc || '')}</p></div></div>
@@ -518,6 +525,8 @@
   /* ---------------- Vẽ và điều hướng ---------------- */
   let hlText = '';
   function render() {
+    if (/^#\/soan(\/|$)/.test(location.hash) && A.studio) { A.studio.render(root); return 0; }
+    document.body.classList.remove('st-on');
     const h = toInternal(location.hash);
     if (/^#\/[se]\//.test(location.hash)) window.history.replaceState(null, '', toHash(h)); /* link cũ → link mới */
     let main;
@@ -582,6 +591,13 @@
     A.toast('Đã lưu. Mở app trên máy này để xem trước.');
     rerender();
   }
+  /* Cho trình soạn trực quan (studio.js): dùng chung bản làm việc W, tự lưu nháp các khóa nó sửa */
+  A.adm = {
+    W, KEYS, IC, esc, log, rerender: () => render(),
+    saveKeys(keys) { let n = 0; keys.forEach((k) => { if (same(W[k], saved(k))) return; n++; if (same(W[k], base(k))) delete DRAFT[k]; else DRAFT[k] = clone(W[k]); }); if (n) localStorage.setItem(DK, JSON.stringify(DRAFT)); return n; },
+    isDraft: (k) => draftKeys().includes(k),
+    appUrl: APP_URL
+  };
   /* Mục đang mở không còn (vừa hoàn tác hoặc xóa) thì lùi về mục cha gần nhất */
   const goExisting = () => { const h = toInternal(location.hash); if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; let path = dec(parts.slice(1)); while (path.length && get(key, path) === undefined) path = path.slice(0, -1); const to = enc(key, path); if (to !== location.hash) { location.hash = to; return; } } rerender(); };
   root.addEventListener('click', (e) => {
@@ -599,6 +615,7 @@
     if (a === 'rpdel') { A.dialog({ title: 'Xóa phản ánh này?', html: '<p class="muted">Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.saveReports(A.reports().filter((x) => x.id !== b.dataset.id)); rerender(); } }); return; }
     if (a === 'revert') { dirtyKeys().forEach((k) => { W[k] = clone(saved(k)); }); A.toast('Đã hoàn tác các thay đổi chưa lưu'); return goExisting(); }
     if (a === 'reset') { A.dialog({ title: 'Đưa về nội dung gốc?', html: `<p class="muted">${esc(KEY_NAME[b.dataset.k])} sẽ quay về nội dung gốc trong code. Bạn vẫn cần bấm Lưu thay đổi.</p>`, ok: 'Đưa về gốc', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { W[b.dataset.k] = clone(DEF[b.dataset.k]); rerender(); } }); return; }
+    if (a === 'dlpub' && A.studio && A.studio.errors().length && !b.dataset.force) { A.studio.blockPublish(b); return; }
     if (a === 'dlpub') { const m = merged(); dl('content-data.js', '/* Nội dung đã xuất bản từ trang quản trị The Tutors · ' + new Date().toLocaleString('vi-VN') + ' */\nwindow.ITTS_CONTENT = ' + JSON.stringify(m) + ';\n', 'text/javascript'); log('Tải file xuất bản (' + Object.keys(m).length + ' mục)'); return; }
     if (a === 'markpub') { A.dialog({ title: 'Đánh dấu đã xuất bản?', html: '<p class="muted">Chỉ dùng sau khi đã thay file content-data.js trên website. Bản nháp sẽ được coi là bản đã xuất bản trên trình duyệt này.</p>', ok: 'Đã đưa lên website', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; Object.assign(PUB, merged()); localStorage.setItem('itts-admin-pub', JSON.stringify(PUB)); DRAFT = {}; localStorage.setItem(DK, '{}'); log('Đánh dấu đã xuất bản'); rerender(); }); return; }
     if (a === 'backup') { dl('the-tutors-noi-dung-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ app: 'the-tutors', at: new Date().toISOString(), content: merged() }, null, 1), 'application/json'); return; }

@@ -40,6 +40,7 @@
     const fresh = () => ({ sec: -1, left: SX.map((s) => s.mins * 60), ans: SX.map(() => ({})), played: {}, wb: [], wt: [], tab: 0, rev: 0 });
     let D; try { D = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { D = null; }
     D = D || fresh();
+    if (A.PV && A.PV.mock && A.PV.mock.id === T.id) { D = fresh(); D.sec = A.PV.mock.sec; }
     let root, tick = null, playing = null, sure = false;
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { /* bỏ qua */ } };
     let run = null;
@@ -155,6 +156,7 @@
     const mark = (n, v) => { const el = document.getElementById('nq' + n); if (el) el.classList.toggle('ok', v != null && v !== ''); };
     return {
       title: T.title, full: true,
+      edit: () => '#/soan/thi-thu/' + A.MOCKS.indexOf(T) + (D.sec >= 0 && D.sec < SX.length ? '/' + D.sec : ''),
       mount(el) { root = el; draw(); startTimer(); },
       unmount() { stop(); save(); },
       onClick(b) {

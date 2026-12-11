@@ -117,7 +117,7 @@
   };
 
   /* ---------- Danh sách khóa học ---------- */
-  A.views.courses = () => { let ex = 'all'; return {
+  A.views.courses = () => { let ex = 'all'; return { edit: () => '#/soan/khoa-hoc',
     title: 'Khóa học',
     onClick(b) { if (b.dataset.ex) { ex = b.dataset.ex; return true; } },
     html() {
@@ -137,7 +137,7 @@
     if (!c.content) return soon(c);
     let filter = sessionStorage.getItem('itts-ctab-' + c.id) || 'all', allSes = false;
     return {
-      title: A.courseName(c), crumb: ['#/khoa-hoc', 'Khóa học'],
+      title: A.courseName(c), crumb: ['#/khoa-hoc', 'Khóa học'], edit: () => '#/soan/khoa-hoc/' + c.id,
       html() {
         const S = A.VSTEP_SESSIONS;
         const tot = S.reduce((s, x) => s + A.sessionStats(x).right, 0), all = S.reduce((s, x) => s + A.sessionStats(x).total, 0);
@@ -191,7 +191,7 @@
         <p>${esc(c.short)}</p></div>
         ${c.owned ? `<a class="btn b-o" href="#/khoa-hoc/${A.MAIN_COURSE}">Học ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))} trước</a>` : `<div class="price big"><div class="pr-l"><span class="pr-k">Mua ngay với giá ưu đãi ${Math.round(A.DISCOUNT * 100)}%, chỉ còn</span><b>${A.money(A.salePrice(c))}</b><div class="pr-old"><s>${A.money(c.price)}</s><em>−${Math.round(A.DISCOUNT * 100)}%</em></div></div><button class="btn b-r" data-buy="${c.id}">Mua ngay</button></div>`}</section>`;
     return {
-      title: A.courseName(c), crumb: ['#/khoa-hoc', 'Khóa học'],
+      title: A.courseName(c), crumb: ['#/khoa-hoc', 'Khóa học'], edit: () => '#/soan/khoa-hoc/' + c.id,
       onClick(b) {
         if (b.dataset.buy) window.dispatchEvent(new CustomEvent('tutor:open', { detail: `Mình muốn mua khóa ${A.courseName(c)} với giá ưu đãi ${A.money(A.salePrice(c))}.` }));
         if (b.hasAttribute('data-allses')) { all = !all; return true; }

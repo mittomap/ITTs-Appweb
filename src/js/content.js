@@ -14,12 +14,16 @@
   const pub = window.ITTS_CONTENT || {};
   let draft = {};
   try { draft = JSON.parse(localStorage.getItem('itts-admin-draft') || '{}') || {}; } catch (e) { draft = {}; }
-  const preview = localStorage.getItem('itts-admin-preview') !== '0';
+  /* Bật "Quyền admin" trên app thì luôn dùng bản nháp để sửa trực tiếp */
+  const preview = localStorage.getItem('itts-admin-preview') !== '0' || localStorage.getItem('itts-admin-mode') === '1';
   const apply = (src) => Object.keys(src).forEach((k) => { if (KEYS.includes(k) && src[k] !== undefined) A[k] = clone(src[k]); });
+  const upcoming = () => { const m = A.MAIN_COURSE || 'vstep-b1'; if (A.SYLLABUS && A.SYLLABUS[m] && A.VSTEP_SESSIONS) A.VSTEP_UPCOMING = A.SYLLABUS[m].slice(A.VSTEP_SESSIONS.length).map((x) => ({ no: x[0], title: x[1], focus: x[2] })); };
+  /* Áp nội dung mới khi app đang chạy (khung xem trước của trình soạn, hoặc sửa trực tiếp bằng quyền admin) */
+  A.applyContent = (src) => { try { apply(src || {}); upcoming(); } catch (e) { /* bỏ qua */ } };
   try {
     apply(pub);
     A.CONTENT_PUBLISHED = pub;
     if (preview && !window.ITTS_ADMIN) apply(draft);
-    if (A.SYLLABUS && A.SYLLABUS['vstep-b1'] && A.VSTEP_SESSIONS) A.VSTEP_UPCOMING = A.SYLLABUS['vstep-b1'].slice(A.VSTEP_SESSIONS.length).map((x) => ({ no: x[0], title: x[1], focus: x[2] }));
+    upcoming();
   } catch (e) { /* dữ liệu chỉnh hỏng thì vẫn chạy bằng nội dung gốc */ }
 })(window.App);

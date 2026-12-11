@@ -11,7 +11,7 @@
     const per = timerMap();
     const tOn = (id) => per[id] === 1;
     return {
-      title: 'Luyện tập VSTEP',
+      title: 'Luyện tập VSTEP', edit: () => '#/soan/luyen-tap',
       html() {
         const list = A.PRACTICE.filter((t) => filter === 'all' || t.skill === filter);
         const best = (id) => store.get().tests.filter((x) => x.id === id && x.score10 != null).reduce((m, x) => Math.max(m, x.score10), -1);
@@ -125,6 +125,7 @@
     }
     return {
       title: T.title, full: true,
+      edit: () => '#/soan/luyen-tap/' + T.skill + '/' + A.PRACTICE.indexOf(T),
       mount(el) { root = el; draw(); startTimer(); },
       unmount() { stop(); saveDraft(); },
       onClick(b) {

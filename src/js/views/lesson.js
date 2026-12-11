@@ -404,6 +404,8 @@
 
     return {
       title: `Buổi ${S.no} - ${S.title}`,
+      /* Quyền admin: mở đúng buổi/phần/hoạt động đang xem trong trình soạn */
+      edit: () => '#/soan/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/' + A.VSTEP_SESSIONS.indexOf(S) + (L.part < NP ? '/' + L.part + '/' + PS(L.part).qi : ''),
       full: true,
       path: () => A.url.lesson(sid, L.part),
       mount(el) { root = el; while (L.part > 0 && !unlocked(L.part)) L.part--; store.get().lastLesson = sid; store.save(); draw(); },
