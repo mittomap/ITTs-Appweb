@@ -1,0 +1,195 @@
+# Mô tả vận hành
+
+## Mục lục
+1. [Cấu trúc thư mục](#1-cấu-trúc-thư-mục)
+2. [Chạy trên máy](#2-chạy-trên-máy)
+3. [Build](#3-build)
+4. [Chạy kiểm thử](#4-chạy-kiểm-thử)
+5. [Đăng bản mới](#5-đăng-bản-mới)
+6. [Cập nhật nội dung qua admin](#6-cập-nhật-nội-dung-qua-admin)
+7. [Sơ đồ URL](#7-sơ-đồ-url)
+8. [Cấu trúc dữ liệu (localStorage)](#8-cấu-trúc-dữ-liệu-localstorage)
+9. [Xử lý sự cố: cache, trang trắng](#9-xử-lý-sự-cố-cache-trang-trắng)
+
+## 1. Cấu trúc thư mục
+
+```
+index.html            App học viên, bản đóng gói (SINH RA bởi build, không sửa tay)
+dev.html              App học viên nạp từng file nguồn; thứ tự <script> ở đây là thứ tự đóng gói
+admin.html            Trang quản trị (nạp bản đóng gói app + src/admin/*)
+content-data.js       Nội dung đã xuất bản từ admin (window.ITTS_CONTENT). {} = dùng nội dung gốc trong code
+version.json          Số phiên bản hiện tại, app đọc để nhắc tải lại
+dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ các bản trong 2 ngày gần nhất)
+assets/               Logo, favicon
+src/css/app.css       Toàn bộ giao diện app
+src/js/               Lõi: util, routes, store, content, examclock, timing, buddy, bubble, report, account, streak, xp, update...
+src/js/data/          Nội dung: courses, roadmap, vstep, practice*, extra, mock1-5, vtopics, wordpics, examreg
+src/js/views/         Các trang: pages, lesson, practice, qbank, mock, mock-a2, mistakes, wbook, notes, plan, tools, modules*, vtopics, examreg
+src/admin/            admin.js, studio.js (trình soạn), guard.js, flag.js, flag-standalone.js, css
+scripts/              build.sh và các script kiểm thử Playwright
+docs/                 Tài liệu bàn giao này
+```
+
+Toàn bộ code dùng chung một đối tượng `window.App` (viết tắt `A`). Mỗi file là một IIFE gắn thêm hàm / dữ liệu vào `A`. Không có bundler module: **thứ tự nạp trong `dev.html` quan trọng** (dữ liệu trước `content.js`, `content.js` trước `app.js`).
+
+## 2. Chạy trên máy
+
+```bash
+python3 -m http.server 8000
+# App:      http://localhost:8000/            (bản đóng gói)
+# Sửa lỗi:  http://localhost:8000/dev.html    (nạp từng file nguồn, không cần build)
+# Admin:    http://localhost:8000/admin.html
+```
+
+Sửa ở `src/` rồi xem bằng `dev.html`. Trước khi đăng phải build để `index.html` / `admin.html` trỏ tới bản đóng gói mới.
+
+## 3. Build
+
+```bash
+./scripts/build.sh      # cần Node; esbuild tải tự động qua npx
+```
+
+Script làm:
+1. Lấy số phiên bản `V = date +%s`, thay mọi `?v=` trong `dev.html`, `admin.html`, `src/js/app.js`.
+2. Gộp các file `src/js/*` theo đúng thứ tự trong `dev.html`, nén thành `dist/app-<V>.js`; nén CSS thành `dist/app-<V>.css`.
+3. Sinh `index.html` từ `dev.html` (chỉ nạp 1 JS + 1 CSS, có `onerror` tự tải lại một lần nếu file đóng gói không tồn tại).
+4. Ghi `version.json`.
+5. Xóa bản đóng gói cũ hơn 2 ngày (luôn giữ ít nhất 4 bản) để trang HTML cũ còn trong bộ nhớ đệm vẫn tìm thấy file.
+
+Tên file mang số phiên bản để không trình duyệt / CDN nào dùng lại bản cũ (chỉ thêm `?v=` là chưa đủ). Commit cả thư mục `dist/` sau khi build.
+
+## 4. Chạy kiểm thử
+
+Cần Playwright + Chromium. Mở máy chủ tĩnh ở cổng 8765 rồi chạy:
+
+```bash
+python3 -m http.server 8765 &
+node scripts/smoke-test.js         # bắt buộc trước khi đăng
+node scripts/url-test.js           # khi sửa URL / điều hướng
+node scripts/cover-test.js         # khi sửa thẻ khóa / ảnh bìa
+node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ảnh ở /tmp/shots)
+```
+
+| Script | Kiểm tra |
+|---|---|
+| `smoke-test.js` | Mở các trang chính ở 1280px và 390px không lỗi JS; chơi một lượt Luyện nhanh (màn chờ Bắt đầu/Hủy, chơi lại về 0 XP); `index.html`, `admin.html` trỏ tới file có thật; trang quản trị (cả bản chạy riêng `flag-standalone.js`) không trắng, không hiện bảng lỗi |
+| `url-test.js` | Mọi link mới mở đúng trang, link cũ chuyển sang link mới, tiêu đề tab, nút quay lại, URL theo phần học, URL trang quản trị |
+| `cover-test.js` | Bìa thẻ khóa, ảnh bìa từ admin, link ảnh hỏng không vỡ |
+| `cover-levels-test.js` | Cờ + logo nằm trọn trong bìa ở mọi trình độ và độ rộng |
+
+Biến `BASE` đổi địa chỉ thử (vd. `BASE=http://localhost:8765/dev.html node scripts/smoke-test.js`). `smoke-test.js` sinh tạm `admin-standalone.test.html` (đã có trong `.gitignore`).
+
+## 5. Đăng bản mới
+
+Quy trình hiện tại (nhiều người / nhiều đợt sửa song song):
+
+```bash
+git checkout main && git pull origin main      # luôn kéo main ngay trước khi đẩy
+# ... gộp thay đổi ...
+./scripts/build.sh
+python3 -m http.server 8765 & node scripts/smoke-test.js
+git add -A && git commit -m "..."
+git push origin main
+git push origin main:claude/project-thread-hwxu91   # GitHub Pages chạy từ nhánh này
+```
+
+- **GitHub Pages**: Settings › Pages › Deploy from branch `claude/project-thread-hwxu91`, thư mục gốc. Pages cho đệm khoảng 10 phút.
+- **Artifact app** (`LSCkJMtjztdv6jK8soFxGh`): đăng các file của bản đã gộp `main`: `index.html`, `admin.html`, `dev.html`, `content-data.js`, `version.json`, `assets/*`, `dist/app-<V>.*` mới, `src/**` (cần cho `dev.html` và admin).
+- **Artifact admin** (`3hkMLTCkHBXALd3whKPkYc`, khi có đổi admin): `index.html` = `admin.html` nhưng thay `src/admin/flag.js` bằng `src/admin/flag-standalone.js`; `app.html` = bản sao `index.html` của app (khung xem trước của trình soạn); kèm `dist/app-<V>.*`, `content-data.js`, `assets/*`, `src/admin/*`.
+- Không đăng từ nhánh riêng chưa gộp `main`.
+
+Khi có máy chủ thật: thay bằng CI (build + test + deploy) và tên miền riêng; bỏ bước đẩy nhánh Pages.
+
+## 6. Cập nhật nội dung qua admin
+
+1. Mở `admin.html` (hoặc bật quyền admin trên app và bấm "Sửa trang này").
+2. Sửa nội dung, bấm **Lưu thay đổi** (trình soạn tự lưu). Nội dung vào bản nháp `itts-admin-draft` **trên trình duyệt đó**.
+3. Xem trước: bật "Xem trước bản nháp" rồi mở app trên cùng máy, hoặc xem ở cột phải trình soạn.
+4. Sửa hết lỗi trình soạn báo (lỗi chặn xuất bản).
+5. **Xuất bản & sao lưu** › tải `content-data.js`.
+6. Thay file `content-data.js` ở gốc repo, commit, đẩy theo mục 5 (và đăng lại artifact). Mọi học viên nhận nội dung mới.
+7. Bấm **Đánh dấu đã xuất bản** để bản nháp khớp bản đã đăng.
+
+`content.js` áp nội dung theo thứ tự: nội dung gốc trong `src/js/data` → `ITTS_CONTENT` (đã xuất bản) → bản nháp (chỉ máy admin, khi bật xem trước). Nhóm nội dung sửa được: `A.CONTENT_KEYS` trong `src/js/content.js`. Trước khi áp, `A.contentOK` kiểm tra hình dạng dữ liệu; nhóm nào hỏng (sửa tay, bản cũ) thì bỏ qua và dùng nội dung gốc, không làm trắng trang.
+
+Thay nội dung lớn bằng code (thêm buổi mới): thêm mục vào `A.VSTEP_SESSIONS` trong `src/js/data/vstep.js` theo mẫu (5 phần, mỗi phần có `tips` và `pages`), rồi build.
+
+## 7. Sơ đồ URL
+
+App học viên (hash route, tiếng Việt không dấu; tạo link bằng `A.url.*` trong `src/js/routes.js`, link cũ tự chuyển):
+
+| URL | Trang |
+|---|---|
+| `#/` | Trang chủ |
+| `#/lo-trinh` | Lộ trình đến ngày thi |
+| `#/khoa-hoc`, `#/khoa-hoc/<mã khóa>` | Danh sách khóa, một khóa (`vstep-b1`, `vstep-b2`, `ielts-55`...) |
+| `#/khoa-hoc/<khóa>/buoi-<n>[/phan-<m>]`, `/tu-danh-gia` | Học buổi, phần, Tự đánh giá |
+| `#/khoa-hoc/<khóa>/so-cau-sai` | Sổ câu sai cả khóa |
+| `#/luyen-tap`, `#/luyen-tap/<doc|nghe|viet|noi>/de-<n>[/khong-bam-gio]` | Luyện tập, một đề |
+| `#/luyen-tap/luyen-nhanh`, `#/luyen-tap/dang-cau/<dạng>` | Luyện nhanh, luyện theo dạng |
+| `#/thi-thu`, `#/thi-thu/de-<n>` | Thi thử |
+| `#/module`, `#/module/<tu-vung|luyen-go|nghe-chep|nhin-tranh|shadowing|cau-mau>[/...]` | Module |
+| `#/tien-do` | Tiến độ |
+| `#/ho-so`, `#/ho-so/ban-dong-hanh` | Hồ sơ, Bạn đồng hành |
+| `#/dang-ky-thi`, `/moi`, `/<mã>`, `/<mã>/sua` | Đăng ký thi |
+
+Trang quản trị: `#/<mục>` (`#/tong-quan`, `#/phan-anh`, `#/khoa-hoc`, `#/noi-dung-buoi`, `#/de-luyen-tap`, `#/de-thi-thu`, `#/ho-so-thi`, `#/lich-thi`, `#/xuat-ban`, `#/lich-su`…), `#/soan/<khoa-hoc|luyen-tap|thi-thu>` cho trình soạn, `#/<mục>/<vị trí>` để sửa sâu. Bảng đầy đủ kèm link cũ: [README gốc](../README.md#các-trang-sơ-đồ-url).
+
+## 8. Cấu trúc dữ liệu (localStorage)
+
+Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend cần thay thế.**
+
+**Tiến độ học viên: `itts-app-v1`** (một JSON, `src/js/store.js`)
+
+| Trường | Ý nghĩa |
+|---|---|
+| `profile` | `name`, `target`, `examDate`, `dailyGoal`, `theme` |
+| `course`, `lastLesson` | Khóa đang học, buổi học gần nhất |
+| `xp`, `activity` | Tổng XP, XP theo ngày `{ 'YYYY-MM-DD': n }` (dùng tính streak) |
+| `streakShield` | Số khiên giữ chuỗi |
+| `lessons` | Theo mã buổi: đáp án, phần, tim, combo, `notes` (hỏi giáo viên), `done` |
+| `tests` | 50 kết quả luyện tập / thi thử gần nhất |
+| `pwrong`, `mwrong` | Sổ câu sai Luyện tập, Thi thử |
+| `qstat`, `qseen`, `daily`, `pvocab` | Ngân hàng câu, Luyện nhanh |
+| `plan` | Lộ trình đến ngày thi |
+| `vocab`, `notebook` | Từ đã thuộc, Sổ tay |
+| `modules`, `copyBest`, `copyHist`, `picBest`, `shadowBest`, `phraseBest` | Module đã mua và kết quả |
+| `account`, `mentor`, `mentorAskDay` | Thời hạn, gói đã mua (dữ liệu mẫu), Mentor |
+| `buddy`, `buddyNames`, `tutorMsgs` | Bạn đồng hành |
+| `unlockAll`, `mig2` | Cờ mở khóa hết, cờ chuyển đổi dữ liệu |
+
+**Khóa khác**
+
+| Khóa | Nội dung | Nơi dùng |
+|---|---|---|
+| `itts-exam-<mã>[-l]` | Bài luyện tập làm dở + đồng hồ | `practice.js` |
+| `itts-mock-<mã>` | Bài thi thử làm dở + đồng hồ | `mock.js`, `mock-a2.js` |
+| `itts-timer-per` | Đề nào bật bấm giờ | `practice.js` |
+| `itts-exam-regs` | Hồ sơ đăng ký thi (**CCCD, ảnh giấy tờ**) | `examreg.js`, admin |
+| `itts-exam-reg-draft[-<mã>]` | Nháp hồ sơ đăng ký thi | `examreg.js` |
+| `itts-reports`, `itts-report-draft` | Phản ánh, nháp phản ánh | `report.js`, admin |
+| `itts-tutor-bubble`, `itts-tutor-draft` | Trạng thái nút Tutor, nháp câu hỏi | `tutor.js` |
+| `itts-bub-recent` | Câu bong bóng vừa hiện | `bubble.js` |
+| `itts-tts-speed` | Tốc độ audio | `util.js` |
+| `itts-navw` | Độ rộng sidebar khóa học | `navgrip.js` |
+| `itts-reload-<V>` | Đã tự tải lại cho phiên bản V | `update.js` |
+| `itts-admin-draft` | Bản nháp nội dung | admin, `content.js` |
+| `itts-admin-log`, `itts-admin-pub` | Lịch sử thay đổi, bản đã đánh dấu xuất bản | admin |
+| `itts-admin-preview`, `itts-admin-mode` | Xem trước bản nháp, quyền admin trên app | `content.js`, `adminmode.js` |
+| `itts-studio-ui` | Trạng thái giao diện trình soạn | `studio.js` |
+
+`sessionStorage` (chỉ trạng thái giao diện, mất khi đóng tab): `itts-vocab`, `itts-write-lv`, `itts-mk`, `itts-wb-p|m`, `itts-ctab-<khóa>`, `itts-prog-c`, `itts-bub-ev`, `itts-bub-once`.
+
+Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi thứ trong bộ nhớ, không ghi vào các khóa trên.
+
+## 9. Xử lý sự cố: cache, trang trắng
+
+| Hiện tượng | Nguyên nhân thường gặp | Cách xử lý |
+|---|---|---|
+| App trắng ngay sau khi đăng | Trang HTML cũ trong bộ nhớ đệm trỏ tới file `dist/app-<V>` đã xóa | `onerror` trên thẻ script tự tải lại một lần với `?r=`; build giữ bản 2 ngày nên ít gặp. Người dùng: Ctrl+Shift+R |
+| Vẫn thấy bản cũ | Pages đệm ~10 phút | Đợi, hoặc tải lại cứng. App tự nhắc khi `version.json` mới hơn |
+| Admin trắng / hiện "Trang quản trị chưa mở được" | Bản cũ trong đệm, hoặc bản nháp admin không khớp cấu trúc mới | `guard.js` hiện lỗi cụ thể; tải lại cứng, nếu vẫn lỗi bấm "Xóa bản nháp quản trị và tải lại" (chỉ xóa `itts-admin-draft|log|pub` trên máy đó) |
+| Nội dung sửa không hiện cho học viên | Mới lưu bản nháp, chưa xuất bản | Làm đủ mục 6 (thay `content-data.js` rồi đăng) |
+| Học viên mất tiến độ | Xóa dữ liệu trình duyệt / đổi máy / chế độ ẩn danh | Chưa khắc phục được cho đến khi có đồng bộ máy chủ |
+| `index.html` trỏ file không tồn tại | Quên commit `dist/` | `smoke-test.js` kiểm tra mục này; build lại và commit `dist/` |
+| Ở artifact không đọc được dữ liệu của Pages | Mỗi nguồn (origin) một `localStorage` | Hành vi đúng, không phải lỗi |

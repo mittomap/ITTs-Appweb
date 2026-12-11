@@ -1,0 +1,66 @@
+# Việc dev còn phải triển khai
+
+Sắp theo mức ưu tiên. **P0** = bắt buộc trước khi cho học viên thật dùng. **P1** = cần cho vận hành thương mại. **P2** = nâng chất lượng. **P3** = mở rộng.
+Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tương ứng, để thay bằng API mà không phải đổi giao diện.
+
+## Mục lục
+- [P0: Nền tảng bắt buộc](#p0-nền-tảng-bắt-buộc)
+- [P1: Vận hành thương mại](#p1-vận-hành-thương-mại)
+- [P2: Chất lượng học và thi](#p2-chất-lượng-học-và-thi)
+- [P3: Mở rộng](#p3-mở-rộng)
+- [Gợi ý thứ tự làm](#gợi-ý-thứ-tự-làm)
+
+## P0: Nền tảng bắt buộc
+
+| # | Việc | Mô tả | Chỗ gắn |
+|---|---|---|---|
+| 1 | Backend + cơ sở dữ liệu | API cho người dùng, tiến độ, nội dung, phản ánh, hồ sơ thi. Thiết kế bảng theo [cấu trúc dữ liệu hiện tại](03-mo-ta-van-hanh.md#8-cấu-trúc-dữ-liệu-localstorage) | `src/js/store.js` (`save()` / đọc ban đầu) |
+| 2 | Đăng nhập học viên | Email/điện thoại + mật khẩu hoặc OTP, đăng nhập Google; quên mật khẩu; phiên đăng nhập | Thêm màn đăng nhập trong `app.js`, `routes.js` |
+| 3 | Phân quyền admin | Vai trò: quản trị, soạn nội dung, nhân viên đăng ký thi, giáo viên/Mentor. Chặn `admin.html` và API quản trị khi chưa đăng nhập đúng quyền. Ẩn nút quyền admin với học viên | `src/admin/*`, `src/js/adminmode.js`, `A.SHOW_ADMIN_LINK` (`util.js`) |
+| 4 | Bảo mật dữ liệu CCCD | Hồ sơ đăng ký thi lưu máy chủ, mã hóa khi lưu, ảnh giấy tờ ở kho lưu trữ riêng (link ký có hạn), chỉ nhân viên được giao xem; ghi nhật ký truy cập; xóa khỏi trình duyệt sau khi gửi; điều khoản đồng ý xử lý dữ liệu cá nhân (Nghị định 13/2023) | `src/js/views/examreg.js` (`all()` / `saveAll()`), `itts-exam-regs` |
+| 5 | Đồng bộ tiến độ nhiều máy | Lưu tiến độ lên máy chủ, gộp khi học trên nhiều thiết bị (theo thời gian cập nhật từng buổi / từng câu), làm được khi mất mạng rồi đồng bộ lại. Chuyển dữ liệu `localStorage` hiện có lên tài khoản ở lần đăng nhập đầu | `store.js`, `itts-exam-*`, `itts-mock-*` |
+| 6 | Gom Phản ánh, Đăng ký thi, hồ sơ về máy chủ | Phản ánh gửi API (kèm vị trí bài); admin đọc từ API thay vì cùng trình duyệt; thông báo khi trạng thái đổi | `report.js` (`save()`), `examreg.js`, `admin.js` |
+| 7 | Xuất bản nội dung qua API | Thay việc tải và thay tay `content-data.js` bằng lưu nội dung trên máy chủ có phiên bản, duyệt trước khi xuất bản, quay lại bản cũ. Bản nháp dùng chung giữa các admin (không còn theo từng trình duyệt) | `src/js/content.js`, `admin.js` (Xuất bản), `studio.js` |
+| 8 | Hạ tầng triển khai | Tên miền riêng, HTTPS, CI build + `smoke-test` + deploy, môi trường staging, sao lưu CSDL, giám sát lỗi (Sentry…). Thôi dùng nhánh `hwxu91` / artifact làm nơi chạy chính | `scripts/build.sh`, `scripts/*-test.js` |
+
+## P1: Vận hành thương mại
+
+| # | Việc | Mô tả | Chỗ gắn |
+|---|---|---|---|
+| 9 | Thanh toán gói | Cổng thanh toán nội địa (VNPay / MoMo / chuyển khoản QR), xác nhận qua webhook, hóa đơn; cộng thời hạn App / Mentor / Module theo quy tắc hiện có; mã giảm giá; hoàn tiền | `src/js/account.js` (đang là dữ liệu mẫu), cửa hàng 3 tab |
+| 10 | Quyền truy cập theo gói | Máy chủ quyết định khóa / module / Mentor nào được mở và hết hạn khi nào (không tin cờ `owned` phía trình duyệt); chặn nội dung trả phí ở API | `courses.js` (`owned`), `S.modules`, `S.account` |
+| 11 | Tính giờ thi phía máy chủ | Máy chủ cấp hạn chót khi bấm Bắt đầu, nhận bài và từ chối nộp trễ; lưu số lần rời trang, sự kiện lùi giờ để giáo viên xem. Giữ `examclock.js` làm đồng hồ hiển thị | `src/js/examclock.js`, `practice.js`, `mock.js` |
+| 12 | Hỏi giáo viên / Mentor thật | Hàng đợi câu hỏi gửi giáo viên, giao việc, trả lời trong app, đếm buổi Mentor đã dùng, đặt lịch buổi 1-1 | `lesson.js` (`notes`), `mistakes.js`, `wbook.js`, `account.js`, `tutor.js` |
+| 13 | Thông báo nhắc học | Web push / email / Zalo OA: nhắc giữ streak, việc hôm nay trong Lộ trình, sắp hết hạn gói, đổi trạng thái hồ sơ thi, sắp tới ngày thi | `plan.js`, `streak.js`, `bubble.js` (đang có logic tình huống) |
+| 14 | Quản lý lịch thi | Công cụ cập nhật lịch thi định kỳ (nhập tay có người duyệt, ghi nguồn); tự ẩn đợt hết hạn nộp | `src/js/data/examreg.js`, admin mục Lịch thi |
+| 15 | Báo cáo cho trung tâm | Bảng điều khiển: học viên hoạt động, tỉ lệ hoàn thành buổi, điểm yếu theo dạng câu, doanh thu, phản ánh tồn | `admin.js` (Bảng điều khiển hiện đọc dữ liệu một máy) |
+
+## P2: Chất lượng học và thi
+
+| # | Việc | Mô tả | Chỗ gắn |
+|---|---|---|---|
+| 16 | File audio thật | Thu âm hoặc TTS chất lượng cao, lưu file (CDN), trình phát có tốc độ, đếm số lần nghe trong thi; admin tải file lên theo từng câu. Giữ giọng trình duyệt làm dự phòng | `A.tts` trong `util.js`, các trường lời nghe trong `data/*` |
+| 17 | Chấm Viết / Nói | Lưu bài viết và file ghi âm lên máy chủ; giáo viên chấm theo tiêu chí VSTEP; có thể thêm chấm sơ bộ bằng AI | `lesson.js`, `practice.js`, `mock.js`, `modules2.js` (`MediaRecorder`) |
+| 18 | Chống gian lận XP / streak | Tính XP và streak ở máy chủ từ sự kiện học, không nhận tổng từ trình duyệt | `store.addXP`, `streak.js`, `xp.js` |
+| 19 | Đo tốc độ học | Hoàn thiện / chuyển số liệu đo tốc độ học (đợt làm song song) lên máy chủ để so sánh theo lớp, theo thời gian | Xem commit trên `main` |
+| 20 | Ôn tập ngắt quãng | Lịch ôn từ vựng và câu sai theo SRS | `notes.js`, `vtopics.js`, `mistakes.js` |
+| 21 | Kiểm thử và chất lượng mã | Thêm test đơn vị cho logic chấm, quy đổi điểm, lộ trình; test API; chuyển dần sang module ES / TypeScript nếu đội muốn | `scripts/` |
+| 22 | Tiếp cận và hiệu năng | Kiểm tra trợ năng (bàn phím, đọc màn hình), tách gói tải theo trang (bản đóng gói hiện ~720 KB JS), tối ưu ảnh | `scripts/build.sh` |
+
+## P3: Mở rộng
+
+| # | Việc | Mô tả |
+|---|---|---|
+| 23 | Nội dung các khóa ngoài VSTEP B1 | Soạn bài cho VSTEP A2, B2, C1 (đã có lộ trình buổi trong `roadmap.js`), APTIS, IELTS; thêm đề luyện và thi thử theo bậc. Dùng trình soạn admin, không cần sửa code |
+| 24 | Ứng dụng di động | PWA (cài lên màn hình chính, học ngoại tuyến) rồi cân nhắc app gốc |
+| 25 | Lớp học và giáo viên | Giáo viên xem tiến độ lớp, giao bài, nhận xét |
+| 26 | Đa ngôn ngữ giao diện | Tách chuỗi tiếng Việt ra file ngôn ngữ nếu cần |
+
+## Gợi ý thứ tự làm
+
+1. **Đợt 1 (nền tảng):** mục 1, 2, 3, 8 → học viên đăng nhập, admin có quyền.
+2. **Đợt 2 (dữ liệu):** mục 4, 5, 6, 7 → không còn dữ liệu quan trọng nằm trong trình duyệt.
+3. **Đợt 3 (bán hàng):** mục 9, 10, 11, 12.
+4. **Đợt 4 trở đi:** thông báo, audio, chấm bài, nội dung mới song song với đội học thuật.
+
+Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà các file `views/*` đang đọc (như trình soạn admin đang làm), chỉ đổi lớp lưu / đọc. Như vậy giao diện không phải sửa.
