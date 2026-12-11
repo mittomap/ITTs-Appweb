@@ -125,9 +125,9 @@
     if (!daily && !A.QTYPES[kind]) return A.views.notFound();
     const make = () => daily ? pickDaily() : shuffle(A.allQs().filter((x) => x.t === kind)).slice(0, 8);
     let Q = make();
-    let qi = 0, pick = null, res = [], t0 = Date.now(), tEnd = 0, tick = null, root, showP = false, playing = false;
+    let qi = 0, pick = null, res = [], t0 = performance.now(), tEnd = 0, tick = null, root, showP = false, playing = false;
     let combo = 0, best = 0, xp = 0, fx = false;
-    const left = () => Math.max(0, 300 - Math.floor((Date.now() - t0) / 1000));
+    const left = () => Math.max(0, 300 - Math.floor((performance.now() - t0) / 1000));
     const draw = () => { if (!root) return; root.innerHTML = qi >= Q.length ? end() : one(); fx = false; };
     /* Hàng chấm tiến độ: mỗi câu một chấm, đúng xanh, sai đỏ, câu đang làm viền màu bé */
     const dots = () => `<ol class="dr-dots" aria-label="Tiến độ ${Math.min(qi + 1, Q.length)}/${Q.length}">${Q.map((x, i) => { const st = res[i] === true ? 'ok' : res[i] === false ? 'no' : i === qi ? 'cur' : ''; return `<li class="${st}${fx && i === qi ? ' pop' : ''}" title="Câu ${i + 1}: ${esc(A.QTYPES[x.t].name)}"><span>${st === 'ok' ? '✓' : st === 'no' ? '✗' : i + 1}</span></li>`; }).join('')}</ol>`;
@@ -156,7 +156,7 @@
     }
     function end() {
       const r = res.filter(Boolean).length, n = Q.length, k = r >= n - 1 ? 'win' : r >= n / 2 ? 'ok' : 'meh';
-      const sec = Math.round(((tEnd || Date.now()) - t0) / 1000);
+      const sec = Math.round(((tEnd || performance.now()) - t0) / 1000);
       const conf = k === 'win' ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 5) * 0.12}s;--r:${(i * 53) % 360}deg"></i>`).join('')}</div>` : '';
       const tile = (v, l, c) => `<div class="dr-tile ${c}"><b>${v}</b><small>${l}</small></div>`;
       return `<section class="card dr-end">
@@ -196,10 +196,10 @@
         if (d.act === 'next') {
           qi++; pick = null; showP = false;
           if (qi >= Q.length && daily) { const s = ST(), r = res.filter(Boolean).length, p = s.daily[A.today()]; s.daily[A.today()] = { r: Math.max(r, p ? p.r : 0), n: Q.length }; store.addXP(10); xp += 10; }
-          if (qi >= Q.length) tEnd = Date.now();
+          if (qi >= Q.length) tEnd = performance.now();
           draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
         }
-        if (d.act === 'again') { Q = make(); qi = 0; pick = null; res = []; t0 = Date.now(); tEnd = 0; combo = 0; best = 0; xp = 0; draw(); window.scrollTo({ top: 0 }); }
+        if (d.act === 'again') { Q = make(); qi = 0; pick = null; res = []; t0 = performance.now(); tEnd = 0; combo = 0; best = 0; xp = 0; draw(); window.scrollTo({ top: 0 }); }
       }
     };
   };

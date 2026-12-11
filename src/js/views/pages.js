@@ -252,7 +252,7 @@
             <div class="card kpi"><small>Dạng câu cần luyện</small><b style="font-size:18px">${W.length ? esc(A.QTYPES[W[0].t].name) : '—'}</b><small>${W.length ? Math.round((W[0].a || 0) * 100) + '% đúng · <a href="#/drill/' + W[0].t + '">luyện ngay</a>' : 'Làm vài đề để xem'}</small></div>
           </div>
           <section class="card pad stack"><h3 style="font-size:16px;margin:0">Lịch sử luyện tập & thi thử</h3>
-            ${st.tests.length ? `<div class="hist">${st.tests.slice(0, 10).map((t) => `<div><span>${esc(t.title)}</span><span class="muted">${new Date(t.date).toLocaleDateString('vi-VN')}</span><b>${t.score10 != null ? t.score10.toFixed(1) + '/10' : t.skill === 'speaking' ? 'Đã nói' : t.words + ' từ'}</b></div>`).join('')}</div>` : '<p class="muted">Chưa có bài nào. Vào Luyện tập để làm đề đầu tiên.</p>'}
+            ${st.tests.length ? `<div class="hist">${st.tests.slice(0, 10).map((t) => `<div><span>${esc(t.title)}${t.flags ? ` <i class="tag ${A.clk.cheated(t.flags) ? 't-red' : 't-gray'} clk-tag" title="${esc(A.clk.text(t.flags))}">${A.clk.cheated(t.flags) ? 'Có can thiệp' : 'Rời trang'}</i>` : ''}</span><span class="muted">${new Date(t.date).toLocaleDateString('vi-VN')}</span><b>${t.score10 != null ? t.score10.toFixed(1) + '/10' : t.skill === 'speaking' ? 'Đã nói' : t.words + ' từ'}</b></div>`).join('')}</div>` : '<p class="muted">Chưa có bài nào. Vào Luyện tập để làm đề đầu tiên.</p>'}
           </section></section>`;
       },
       onClick(b) { if (b.dataset.pc) { cid = b.dataset.pc; sessionStorage.setItem('itts-prog-c', cid); return true; } }

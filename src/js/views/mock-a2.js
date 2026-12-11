@@ -42,7 +42,8 @@
     D = D || fresh();
     let root, tick = null, playing = null, sure = false;
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { /* bỏ qua */ } };
-    const stop = () => { if (tick) clearInterval(tick); tick = null; A.tts.stop(); playing = null; };
+    let run = null;
+    const stop = () => { if (run) run(); run = null; if (tick) clearInterval(tick); tick = null; A.tts.stop(); playing = null; };
     const plays = (SX.find((s) => s.k === 'listening') || {}).plays || 2;
     const correct = (q, v) => v == null || v === '' ? false : q.kind === 'fl' ? okFill(v, q.ans) : v === q.a;
     const score = (si) => SX[si].qs.filter((q) => correct(q, D.ans[si][q.n])).length;
@@ -52,7 +53,7 @@
       const s = D.sec;
       const steps = SX.map((x, i) => `<span class="mk-step${i === s ? ' on' : i < s ? ' done' : ''}">${i < s ? icon.check(13) : i + 1} ${NAMES[x.k]}</span>`).join('<i class="mk-sep"></i>');
       const timer = s >= 0 && s < SX.length ? `<div class="timer ${D.left[s] <= 120 ? 'low' : ''}" role="timer">${icon.clock(20)} <span id="tleft">${A.fmt(D.left[s])}</span></div>` : isDone() ? '<span class="tag t-grn">Đã nộp bài</span>' : '';
-      return `<header class="exam-bar"><div class="row" style="gap:12px"><a class="ib" href="#/mock" aria-label="Thoát (bài làm được giữ lại)"${s >= 0 && s < SX.length ? ' data-guard="Bài làm và thời gian còn lại được lưu. Đồng hồ tạm dừng, bạn có thể vào thi tiếp sau ở mục Thi thử." data-guard-title="Bạn đang thi, thoát ra?"' : ''}>${icon.back()}</a><div><div class="eyebrow">Thi thử · A2</div><b>${esc(T.title)}</b></div></div><div class="mk-steps">${steps}</div>${timer}${A.reportBtn({ where: T.title, key: 'MOCKS', path: [A.MOCKS.indexOf(T)], ask: true }, 'bar')}</header>`;
+      return `<header class="exam-bar"><div class="row" style="gap:12px"><a class="ib" href="#/mock" aria-label="Thoát (bài làm được giữ lại)"${s >= 0 && s < SX.length ? ' data-guard="Bài làm được lưu, nhưng đồng hồ vẫn chạy như phòng thi thật. Hết giờ, phần đang làm sẽ tự nộp." data-guard-title="Bạn đang thi, thoát ra?"' : ''}>${icon.back()}</a><div><div class="eyebrow">Thi thử · A2</div><b>${esc(T.title)}</b></div></div><div class="mk-steps">${steps}</div>${timer}${A.reportBtn({ where: T.title, key: 'MOCKS', path: [A.MOCKS.indexOf(T)], ask: true }, 'bar')}</header>`;
     }
     const sel = (si, q) => D.ans[si][q.n];
     function choice(si, q, done) {
@@ -103,7 +104,7 @@
     function intro() {
       return `<div class="exam" style="grid-template-columns:minmax(0,760px);justify-content:center"><div class="card pad stack mk-intro">${cam('happy', 88)}<span class="tag t-grn">A2</span><h2>${esc(T.title)}</h2><p class="muted">Dạng đề A2: Đọc → Nghe → Viết. Chủ đề: ${esc(T.theme)}.</p>
         <div class="mk-rows">${SX.map((s, i) => { const m = A.skillMeta[s.k]; return `<div><span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](18)}</span><b>${i + 1}. ${m.name}</b><span>${s.mins} phút · ${s.qs.length ? s.qs.length + ' câu' : s.parts.length + ' phần'}</span></div>`; }).join('')}</div>
-        <ul class="mk-ul"><li>Mỗi bài nghe được nghe 2 lần.</li><li>Câu điền từ: viết không quá 3 từ và/hoặc một con số.</li><li>Nộp phần nào thì không quay lại phần đó. Hết giờ hệ thống tự nộp.</li><li>Thoát ra hoặc tải lại trang vẫn giữ nguyên bài đang làm.</li></ul>
+        <ul class="mk-ul"><li>Mỗi bài nghe được nghe 2 lần.</li><li>Câu điền từ: viết không quá 3 từ và/hoặc một con số.</li><li>Nộp phần nào thì không quay lại phần đó. Hết giờ hệ thống tự nộp.</li><li>Thoát ra hoặc tải lại trang vẫn giữ nguyên bài đang làm, nhưng đồng hồ vẫn chạy.</li></ul>
         <button class="btn b-r" data-act="start">Bắt đầu thi</button></div></div>`;
     }
     function result() {
@@ -111,7 +112,7 @@
       const box = (k, v, sub) => { const m = A.skillMeta[k]; return `<div class="mk-sc"><span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](18)}</span><small>${m.name}</small><b>${v}</b><small>${sub}</small></div>`; };
       const rv = Math.min(D.rev || 0, SX.length - 1);
       return `<div class="stack mk-res"><section class="card pad score">${cam(pct >= 60 ? 'happy' : 'sad', 84)}<div><div class="eyebrow">Kết quả thi thử A2</div><div class="big">${R + L}<small style="font-size:20px;color:var(--mute)">/${tot}</small></div><p class="muted">Đúng ${pct}% phần Đọc và Nghe. Phần Viết tự đối chiếu với câu mẫu và bài mẫu.</p></div><div class="chips" style="margin-left:auto"><button class="btn b-o" data-act="again">Thi lại</button><a class="btn b-r" href="#/mock">Đề khác</a></div></section>
-        <div class="mk-scores">${box('reading', R + '/' + SX[0].qs.length, 'câu đúng')}${box('listening', L + '/' + SX[1].qs.length, 'câu đúng')}${box('writing', '3 phần', 'xem bài mẫu bên dưới')}</div>
+        ${A.clk.note(A.clk.sum(D.clk))}<div class="mk-scores">${box('reading', R + '/' + SX[0].qs.length, 'câu đúng')}${box('listening', L + '/' + SX[1].qs.length, 'câu đúng')}${box('writing', '3 phần', 'xem bài mẫu bên dưới')}</div>
         <div class="mk-note-row"><p class="muted mk-note">Phần Viết hãy tự đối chiếu với câu mẫu và bài mẫu, hoặc gửi cho Tutor chấm và chữa chi tiết.</p>${A.comboBtn()}</div>
         <div class="mk-tabs">${SX.map((s, i) => `<button data-rev="${i}" aria-pressed="${rv === i}">Xem lại ${NAMES[s.k]}</button>`).join('')}</div>
         ${section(rv, true)}</div>`;
@@ -119,17 +120,21 @@
     function body() { if (D.sec === -1) return intro(); if (isDone()) return result(); return section(D.sec, false); }
     function draw(keep) { if (!root) return; const y = scrollY; root.innerHTML = `<div class="lesson mock">${bar()}${body()}</div>`; if (keep !== false) scrollTo(0, y); }
     function startTimer() {
-      if (tick) clearInterval(tick); tick = null;
+      if (run) run(); run = null;
       if (D.sec < 0 || isDone()) return;
-      tick = setInterval(() => {
-        const s = D.sec; D.left[s]--; if (D.left[s] % 5 === 0) save();
-        if (D.left[s] <= 0) { A.toast('Hết giờ phần ' + NAMES[SX[s].k] + ', bài đã được nộp.'); return nextSec(); }
-        const el = document.getElementById('tleft'); if (el) { el.textContent = A.fmt(D.left[s]); el.parentElement.classList.toggle('low', D.left[s] <= 120); }
-      }, 1000);
+      const s = D.sec; D.clk = D.clk || [];
+      if (!D.clk[s]) D.clk[s] = A.clk.make(D.left[s]);
+      else if (A.clk.resume(D.clk[s])) A.clk.warn(KEY);
+      D.left[s] = A.clk.secs(D.clk[s]); save();
+      const out = () => { D.left[s] = 0; A.toast('Hết giờ phần ' + NAMES[SX[s].k] + ', bài đã được nộp.'); nextSec(); };
+      if (D.left[s] <= 0) return out();
+      run = A.clk.run(D.clk[s], { save, end: out, flag: () => A.clk.warn(KEY), tick(L) {
+        D.left[s] = L; const el = document.getElementById('tleft'); if (el) { el.textContent = A.fmt(L); el.parentElement.classList.toggle('low', L <= 120); }
+      } });
     }
     function nextSec() {
       stop(); sure = false; D.sec++; D.tab = 0;
-      if (isDone()) { D.rev = 0; const R = score(0), L = score(1), tot = SX[0].qs.length + SX[1].qs.length; store.addTest({ id: T.id, title: 'Thi thử A2 · ' + T.title + ' (Đọc + Nghe)', skill: 'mock', score10: Math.round((R + L) / tot * 20) / 2 }); store.addXP((R + L) * 3 + 30); }
+      if (isDone()) { D.rev = 0; const R = score(0), L = score(1), tot = SX[0].qs.length + SX[1].qs.length; store.addTest({ id: T.id, title: 'Thi thử A2 · ' + T.title + ' (Đọc + Nghe)', skill: 'mock', score10: Math.round((R + L) / tot * 20) / 2, flags: A.clk.sum(D.clk) }); store.addXP((R + L) * 3 + 30); }
       save(); draw(false); scrollTo({ top: 0 }); startTimer();
     }
     function audioText(g) { for (const S of SX) for (const P of S.parts) { if (P.g === g) return P.audio; const it = P.items.find((q) => q.g === g); if (it) return it.audio; } return ''; }

@@ -55,9 +55,9 @@
     if (T.secs) return A.views.mockA2(T);
     const LI = listenItems(T), RI = readItems(T);
     const fresh = () => ({ sec: -1, left: SECS.map((s) => s.mins * 60), pL: {}, pR: {}, played: {}, texts: ['', ''], tab: 0, st: 0, self: {}, at: null });
-    let D = load(id) || fresh(), root, tick = null, playing = null, sp = null, sure = false;
+    let D = load(id) || fresh(), root, tick = null, run = null, playing = null, sp = null, sure = false;
     const save = () => { try { localStorage.setItem(KEY(id), JSON.stringify(D)); } catch (e) { /* bỏ qua */ } };
-    const stop = () => { if (tick) clearInterval(tick); tick = null; A.tts.stop(); playing = null; if (sp && sp.t) clearInterval(sp.t); sp = null; };
+    const stop = () => { if (run) run(); run = null; if (tick) clearInterval(tick); tick = null; A.tts.stop(); playing = null; if (sp && sp.t) clearInterval(sp.t); sp = null; };
     const right = (items, picks) => items.filter((q, i) => picks[i] === q.a).length;
     const scoreL = () => half(right(LI, D.pL) / 35 * 10), scoreR = () => half(right(RI, D.pR) / 40 * 10);
 
@@ -65,7 +65,7 @@
       const s = D.sec;
       const steps = SECS.map((x, i) => `<span class="mk-step${i === s ? ' on' : i < s || s === 4 ? ' done' : ''}">${i < s || s === 4 ? icon.check(13) : i + 1} ${x.name}</span>`).join('<i class="mk-sep"></i>');
       const timer = s >= 0 && s < 3 ? `<div class="timer ${D.left[s] <= 120 ? 'low' : ''}" role="timer">${icon.clock(20)} <span id="tleft">${A.fmt(D.left[s])}</span></div>` : s === 3 ? `<span class="tag t-red">Nói ${D.st + 1}/${T.S.length}</span>` : s === 4 ? '<span class="tag t-grn">Đã nộp bài</span>' : '';
-      return `<header class="exam-bar"><div class="row" style="gap:12px"><a class="ib" href="#/mock" aria-label="Thoát (bài làm được giữ lại)"${s >= 0 && s < 4 ? ' data-guard="Bài làm và thời gian còn lại được lưu. Đồng hồ tạm dừng, bạn có thể vào thi tiếp sau ở mục Thi thử." data-guard-title="Bạn đang thi, thoát ra?"' : ''}>${icon.back()}</a><div><div class="eyebrow">Thi thử VSTEP</div><b>${esc(T.title)}</b></div></div><div class="mk-steps">${steps}</div>${timer}${A.reportBtn({ where: T.title, key: 'MOCKS', path: [A.MOCKS.indexOf(T)], ask: true }, 'bar')}</header>`;
+      return `<header class="exam-bar"><div class="row" style="gap:12px"><a class="ib" href="#/mock" aria-label="Thoát (bài làm được giữ lại)"${s >= 0 && s < 4 ? ' data-guard="Bài làm được lưu, nhưng đồng hồ vẫn chạy như phòng thi thật. Hết giờ, phần đang làm sẽ tự nộp." data-guard-title="Bạn đang thi, thoát ra?"' : ''}>${icon.back()}</a><div><div class="eyebrow">Thi thử VSTEP</div><b>${esc(T.title)}</b></div></div><div class="mk-steps">${steps}</div>${timer}${A.reportBtn({ where: T.title, key: 'MOCKS', path: [A.MOCKS.indexOf(T)], ask: true }, 'bar')}</header>`;
     }
     function opts(q, i, picks, tag, done) {
       return `<div class="opts">${q.opts.map((o, k) => { let cl = ''; if (done && k === q.a) cl = 'good'; else if (done && picks[i] === k) cl = 'bad'; else if (!done && picks[i] === k) cl = 'sel'; return `<button class="opt ${cl}" data-${tag}="${i}:${k}" ${done ? 'disabled' : ''}><span class="key">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>${done ? `<div class="fb ${picks[i] === q.a ? 'ok' : 'no'}">${esc(q.ex)}</div>` : ''}`;
@@ -127,12 +127,12 @@
     }
     function result() {
       const L = scoreL(), R = scoreR(), W = D.self.W, S = D.self.S;
-      const all = W != null && S != null ? half((L + R + W + S) / 4) : null;
+      const all = W != null && S != null ? half((L + R + W + S) / 4) : null, fl = A.clk.note(A.clk.sum(D.clk));
       const pick = (k) => `<select class="mk-sel" data-self="${k}" aria-label="Tự chấm ${k === 'W' ? 'Viết' : 'Nói'}"><option value="">Tự chấm…</option>${Array.from({ length: 21 }, (x, i) => i / 2).map((v) => `<option value="${v}" ${D.self[k] === v ? 'selected' : ''}>${v.toFixed(1)}</option>`).join('')}</select>`;
       const box = (name, k, v, sub) => { const m = A.skillMeta[k]; return `<div class="mk-sc"><span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](18)}</span><small>${name}</small><b>${v == null ? '—' : v.toFixed(1)}</b>${sub}</div>`; };
       const rev = D.rev || 'L';
       return `<div class="stack mk-res"><section class="card pad score">${cam(all == null ? 'happy' : all >= 4 ? 'happy' : 'sad', 84)}<div><div class="eyebrow">Kết quả thi thử</div><div class="big">${all == null ? '…' : all.toFixed(1)}<small style="font-size:20px;color:var(--mute)">/10</small></div><p class="muted">${all == null ? 'Tự chấm Viết và Nói để xem điểm tổng và trình độ ước tính.' : (/^Chưa/.test(A.mockBand(all)) ? A.mockBand(all) : 'Ước tính ' + A.mockBand(all)) + '. Điểm tổng là trung bình 4 kỹ năng, làm tròn 0,5.'}</p></div><div class="chips" style="margin-left:auto"><button class="btn b-o" data-act="again">Thi lại</button><a class="btn b-r" href="#/mock">Đề khác</a></div></section>
-        <div class="mk-scores">${box('Nghe', 'listening', L, '<small>' + right(LI, D.pL) + '/35 câu đúng</small>')}${box('Đọc', 'reading', R, '<small>' + right(RI, D.pR) + '/40 câu đúng</small>')}${box('Viết', 'writing', W, pick('W'))}${box('Nói', 'speaking', S, pick('S'))}</div>
+        ${fl}<div class="mk-scores">${box('Nghe', 'listening', L, '<small>' + right(LI, D.pL) + '/35 câu đúng</small>')}${box('Đọc', 'reading', R, '<small>' + right(RI, D.pR) + '/40 câu đúng</small>')}${box('Viết', 'writing', W, pick('W'))}${box('Nói', 'speaking', S, pick('S'))}</div>
         <div class="mk-note-row"><p class="muted mk-note">Nghe và Đọc quy đổi tuyến tính sang thang 10 (bảng quy đổi chính thức có thể khác đôi chút). Viết và Nói hãy tự chấm theo tiêu chí và bài mẫu bên dưới, hoặc gửi cho Tutor chấm.</p>${A.comboBtn()}</div>
         <div class="mk-tabs">${[['L', 'Xem lại Nghe'], ['R', 'Xem lại Đọc'], ['W', 'Bài Viết + bài mẫu']].map((x) => `<button data-rev="${x[0]}" aria-pressed="${rev === x[0]}">${x[1]}</button>`).join('')}</div>
         ${rev === 'L' ? listening(true) : rev === 'R' ? reading(true) : writing(true)}</div>`;
@@ -144,13 +144,17 @@
     }
     function draw(keep) { if (!root) return; const y = scrollY; root.innerHTML = `<div class="lesson mock">${bar()}${body()}</div>`; if (keep !== false) scrollTo(0, y); }
     function startTimer() {
-      if (tick) clearInterval(tick); tick = null;
+      if (run) run(); run = null;
       if (D.sec < 0 || D.sec > 2) return;
-      tick = setInterval(() => {
-        const s = D.sec; D.left[s]--; if (D.left[s] % 5 === 0) save();
-        if (D.left[s] <= 0) { A.toast('Hết giờ phần ' + SECS[s].name + ', bài đã được nộp.'); return nextSec(); }
-        const el = document.getElementById('tleft'); if (el) { el.textContent = A.fmt(D.left[s]); el.parentElement.classList.toggle('low', D.left[s] <= 120); }
-      }, 1000);
+      const s = D.sec; D.clk = D.clk || [];
+      if (!D.clk[s]) D.clk[s] = A.clk.make(D.left[s]);
+      else if (A.clk.resume(D.clk[s])) A.clk.warn(KEY(id));
+      D.left[s] = A.clk.secs(D.clk[s]); save();
+      const out = () => { D.left[s] = 0; A.toast('Hết giờ phần ' + SECS[s].name + ', bài đã được nộp.'); nextSec(); };
+      if (D.left[s] <= 0) return out();
+      run = A.clk.run(D.clk[s], { save, end: out, flag: () => A.clk.warn(KEY(id)), tick(L) {
+        D.left[s] = L; const el = document.getElementById('tleft'); if (el) { el.textContent = A.fmt(L); el.parentElement.classList.toggle('low', L <= 120); }
+      } });
     }
     function nextSec() {
       stop(); sure = false; D.sec++; D.tab = 0;
@@ -159,7 +163,7 @@
     }
     function finish() {
       D.at = new Date().toISOString(); D.rev = 'L';
-      store.addTest({ id: T.id, title: 'Thi thử · ' + T.title + ' (Nghe + Đọc)', skill: 'mock', score10: half((scoreL() + scoreR()) / 2) });
+      store.addTest({ id: T.id, title: 'Thi thử · ' + T.title + ' (Nghe + Đọc)', skill: 'mock', score10: half((scoreL() + scoreR()) / 2), flags: A.clk.sum(D.clk) });
       store.addXP(right(LI, D.pL) * 3 + right(RI, D.pR) * 3 + 40);
     }
     function spk() {
