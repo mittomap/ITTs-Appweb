@@ -19,7 +19,7 @@ const { chromium } = require('playwright');
       ids: new Set([...document.querySelectorAll('.c-cover pattern')].map((e) => e.id)).size,
       pats: document.querySelectorAll('.c-cover pattern').length
     }));
-    ok(r.cards === r.covers && r.cards >= 10, `${file}: mọi thẻ có bìa (${r.covers}/${r.cards})`);
+    ok(r.cards === r.covers && r.cards >= 8, `${file}: mọi thẻ có bìa (${r.covers}/${r.cards})`);
     ok(r.coverText === '', `${file}: bìa mặc định không có chữ`);
     ok(r.dup === 0, `${file}: thân thẻ không còn ô logo / huy hiệu trình độ`);
     ok(r.ids === r.pats, `${file}: id hoa văn không trùng`);

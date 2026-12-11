@@ -45,6 +45,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **File chính:** `src/js/views/lesson.js`, `src/js/views/pages.js` (trang chủ, danh sách khóa, chi tiết khóa), dữ liệu `src/js/data/courses.js`, `vstep.js`, `roadmap.js`.
 - **Dữ liệu:** `S.lessons[<mã buổi>]` (đáp án, phần, tim, combo, ghi chú hỏi giáo viên, `done`), `S.lastLesson`.
 - **Bài học mọi khóa:** khóa nào có buổi đã soạn (`COURSE_SESSIONS`) thì trang khóa hiện danh sách buổi, vào học từng phần như B1, có Sổ câu sai riêng (`#/khoa-hoc/<khóa>/so-cau-sai`). Khóa chưa mua chỉ hiện bài học khi xem trước trong trình soạn hoặc bật Sửa trực tiếp.
+- **Nội dung mẫu:** VSTEP A2 đủ 24 buổi (`data/sessions-vstep-a2.js`), các khóa khác đang bổ sung; nguồn, khuôn và danh sách cần giáo viên soát ở [06-noi-dung-mau-cac-khoa.md](06-noi-dung-mau-cac-khoa.md). Kiểm tra: `node scripts/check-sessions.js`.
 - **Giới hạn:** quyền sở hữu khóa (`owned`) là dữ liệu mẫu; Viết/Nói tự chấm.
 
 ### 2. Flashcard và Sổ tay
@@ -119,6 +120,8 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Mô tả:** Bộ sưu tập từ vựng, Luyện gõ nhanh, Nghe chép chính tả, Nhìn tranh gõ từ, Shadowing (ghi âm nói theo), Câu mẫu Writing. Mỗi module có vài bài dùng thử, còn lại khóa.
 - **File chính:** `src/js/views/modules.js`, `modules2.js`, `tools.js`, `vtopics.js`.
 - **Dữ liệu:** `S.modules` (đã mua), `S.copyBest`, `S.copyHist`, `S.picBest`, `S.shadowBest`, `S.phraseBest`; `sessionStorage itts-write-lv`.
+
+- **Thời lượng khóa (cập nhật 11/12):** app là tự học nên không ghi kiểu lớp học (2 giờ/buổi, 3 buổi/tuần, tuần 1, 2…). Thẻ và trang khóa ghi "X buổi · khoảng N phút/buổi", N = trung bình `mins` các buổi đã soạn của khóa (`A.lessonMins`, chưa có buổi nào thì 45 phút). Lộ trình buổi trên trang khóa nhóm 6 buổi một chặng ("Buổi 1–6"). Đã bỏ `mins: 120` trong `COURSES` và `hours`, `weeks` trong `COURSE_INFO`.
 
 ### 14. Hồ sơ, thời hạn, cửa hàng
 - **Mô tả:** Thẻ "Thời hạn của bạn" (từng khóa, Mentor không giới hạn, Mentor theo buổi, Module); cửa hàng 3 tab Gói app / Mentor / Module. Mỗi khóa có hạn riêng; gói App mua thêm cộng đúng số tháng vào khóa được chọn. Mentor và Module không cộng tháng.
