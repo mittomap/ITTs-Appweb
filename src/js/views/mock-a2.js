@@ -39,6 +39,7 @@
     const SX = build(T), KEY = 'itts-mock-' + T.id;
     const fresh = () => ({ sec: -1, left: SX.map((s) => s.mins * 60), ans: SX.map(() => ({})), played: {}, wb: [], wt: [], tab: 0, rev: 0 });
     let D; try { D = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { D = null; }
+    if (!D || typeof D !== 'object' || !Number.isInteger(D.sec) || D.sec < -1 || D.sec > SX.length || !Array.isArray(D.left) || !Array.isArray(D.ans)) D = null;
     D = D || fresh();
     if (A.PV && A.PV.mock && A.PV.mock.id === T.id) { D = fresh(); D.sec = A.PV.mock.sec; }
     let root, tick = null, playing = null, sure = false;

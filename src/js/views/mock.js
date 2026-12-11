@@ -34,7 +34,8 @@
     T.R.forEach((p, pi) => p.qs.forEach((q) => out.push({ pass: pi, q: q[0], opts: q[1], a: q[2], ex: q[3] })));
     return out.map((q, i) => mix(q, T.id + 'R' + i));
   }
-  const load = (id) => { try { return JSON.parse(localStorage.getItem(KEY(id)) || 'null'); } catch (e) { return null; } };
+  /* Bài đang làm dở lưu trên máy; dữ liệu cũ hoặc hỏng thì bỏ qua, làm lại từ đầu */
+  const load = (id) => { try { const v = JSON.parse(localStorage.getItem(KEY(id)) || 'null'); return v && typeof v === 'object' && !Array.isArray(v) && Number.isInteger(v.sec) && v.sec >= -1 && v.sec <= SECS.length && Array.isArray(v.left) ? v : null; } catch (e) { return null; } };
 
   A.views.mocks = () => ({
     edit: () => '#/soan/thi-thu',

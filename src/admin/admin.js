@@ -19,8 +19,9 @@
   /* Đọc dữ liệu lưu trên máy, sai kiểu (dữ liệu cũ, bị sửa tay) thì dùng mặc định để trang không hỏng */
   const readJSON = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || ''); if (Array.isArray(d)) return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : d; return v && typeof v === 'object' && !Array.isArray(v) ? v : d; } catch (e) { return d; } };
   let DRAFT = readJSON(DK, {});
-  const base = (k) => (k in PUB ? PUB[k] : DEF[k]);
-  const saved = (k) => (k in DRAFT ? DRAFT[k] : base(k));
+  const ok = (k, v) => !A.contentOK || A.contentOK(k, v);
+  const base = (k) => (k in PUB && ok(k, PUB[k]) ? PUB[k] : DEF[k]);
+  const saved = (k) => (k in DRAFT && ok(k, DRAFT[k]) ? DRAFT[k] : base(k));
   const W = {};
   KEYS.forEach((k) => { W[k] = clone(saved(k)); });
   const dirtyKeys = () => KEYS.filter((k) => !same(W[k], saved(k)));

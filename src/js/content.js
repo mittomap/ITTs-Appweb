@@ -10,13 +10,26 @@
     'BUDDIES', 'BUBBLES', 'EXAM_CENTERS', 'EXAM_SESSIONS'];
   const clone = (v) => JSON.parse(JSON.stringify(v));
   A.CONTENT_KEYS = KEYS;
+  /* Kiểm tra hình dạng dữ liệu trước khi áp: bản nháp/bản xuất bản hỏng (sửa tay, bản cũ) thì bỏ khóa đó, dùng nội dung gốc, không làm trắng trang */
+  const kind = (v) => (Array.isArray(v) ? 'arr' : v === null ? 'null' : typeof v);
+  const isO = (v) => kind(v) === 'object', isA = Array.isArray, every = (a, f) => isA(a) && a.every(f);
+  const SHAPE = {
+    VSTEP_SESSIONS: (v) => every(v, (s) => isO(s) && every(s.parts, (p) => isO(p) && every(p.pages, (g) => isO(g) && typeof g.kind === 'string'))),
+    MOCKS: (v) => every(v, (m) => isO(m) && typeof m.id === 'string' && (m.secs ? every(m.secs, (s) => isO(s) && typeof s.k === 'string' && every(s.parts, (p) => isO(p) && typeof p.type === 'string'))
+      : isO(m.L) && isA(m.L.p1) && isA(m.L.p2) && isA(m.L.p3) && every(m.R, (r) => isO(r) && isA(r.qs) && isA(r.text)) && every(m.W, isO) && every(m.S, isO))),
+    PRACTICE: (v) => every(v, (t) => isO(t) && typeof t.id === 'string' && typeof t.skill === 'string'),
+    COURSES: (v) => every(v, (c) => isO(c) && typeof c.id === 'string'),
+    SYLLABUS: (v) => isO(v) && Object.values(v).every((rows) => every(rows, isA))
+  };
+  const DEF0 = {}; KEYS.forEach((k) => { DEF0[k] = kind(A[k]); });
+  A.contentOK = (k, v) => { try { return v !== undefined && (DEF0[k] === 'undefined' || kind(v) === DEF0[k]) && (!SHAPE[k] || SHAPE[k](v)); } catch (e) { return false; } };
   if (window.ITTS_ADMIN) { A.CONTENT_DEFAULTS = {}; KEYS.forEach((k) => { if (A[k] !== undefined) A.CONTENT_DEFAULTS[k] = clone(A[k]); }); }
   const pub = window.ITTS_CONTENT || {};
   let draft = {};
-  try { draft = JSON.parse(localStorage.getItem('itts-admin-draft') || '{}') || {}; } catch (e) { draft = {}; }
+  try { draft = JSON.parse(localStorage.getItem('itts-admin-draft') || '{}') || {}; if (!isO(draft)) draft = {}; } catch (e) { draft = {}; }
   /* Bật "Quyền admin" trên app thì luôn dùng bản nháp để sửa trực tiếp */
   const preview = localStorage.getItem('itts-admin-preview') !== '0' || localStorage.getItem('itts-admin-mode') === '1';
-  const apply = (src) => Object.keys(src).forEach((k) => { if (KEYS.includes(k) && src[k] !== undefined) A[k] = clone(src[k]); });
+  const apply = (src) => Object.keys(src).forEach((k) => { if (KEYS.includes(k) && A.contentOK(k, src[k])) A[k] = clone(src[k]); });
   const upcoming = () => { const m = A.MAIN_COURSE || 'vstep-b1'; if (A.SYLLABUS && A.SYLLABUS[m] && A.VSTEP_SESSIONS) A.VSTEP_UPCOMING = A.SYLLABUS[m].slice(A.VSTEP_SESSIONS.length).map((x) => ({ no: x[0], title: x[1], focus: x[2] })); };
   /* Áp nội dung mới khi app đang chạy (khung xem trước của trình soạn, hoặc sửa trực tiếp bằng quyền admin) */
   A.applyContent = (src) => { try { apply(src || {}); upcoming(); } catch (e) { /* bỏ qua */ } };

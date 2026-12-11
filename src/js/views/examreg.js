@@ -48,7 +48,7 @@
   };
   A.regExamDate = (r) => { const s = r.date || (session(r.session) || {}).date; return s || ''; };
   const money = (n) => n ? A.money(n) : 'Theo thông báo của đơn vị';
-  const tag = (s) => `<span class="tag er-t-${ST[s].tone}">${esc(ST[s].name)}</span>`;
+  const tag = (s) => { const t = ST[s] || ST[Object.keys(ST)[0]]; return `<span class="tag er-t-${t.tone}">${esc(t.name)}</span>`; };
   const mask = (v) => v ? '•'.repeat(Math.max(0, String(v).length - 4)) + String(v).slice(-4) : '';
   const latin = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase().trim().replace(/\s+/g, ' ');
   A.regMask = mask; A.regLatin = latin; A.regSessDate = sessDate; A.regDmy = dmy;

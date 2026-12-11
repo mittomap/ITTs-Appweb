@@ -71,6 +71,9 @@
   let ui = { tree: true, pv: 'phone' }; try { ui = Object.assign(ui, JSON.parse(localStorage.getItem(UK) || '{}')); } catch (e) { /* mặc định */ }
   const saveUI = () => localStorage.setItem(UK, J(ui));
   const fold = new Set(); let lastHash = '';
+  /* Màn hình hẹp (điện thoại, máy tính bảng dọc): cây nội dung là lớp phủ, mặc định đóng, tự đóng khi chọn mục */
+  const NARROW = () => matchMedia('(max-width:900px)').matches; let mobTree = false;
+  const treeOn = () => (NARROW() ? mobTree : ui.tree);
   let R = {}, undo = [], redo = [], lastIn = 0, saveT = null, pvT = null, errT = null, status = 'saved', root = null, pvFrame = null, pvReady = false;
 
   /* ---------------- Định tuyến #/soan/... ---------------- */
@@ -608,9 +611,9 @@
       <nav class="st-crumb" aria-label="Đường dẫn">${crumbs()}</nav>
       <span id="st-status" class="st-status ${status}">${status === 'saving' ? 'Đang lưu…' : 'Đã lưu nháp'}</span>
       <button type="button" class="st-ib" data-sa="undo" ${undo.length ? '' : 'disabled'} title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác">${I.undo}</button><button type="button" class="st-ib" data-sa="redo" ${redo.length ? '' : 'disabled'} title="Làm lại (Ctrl+Shift+Z)" aria-label="Làm lại">${I.redo}</button>
-      <button type="button" class="st-btn ${n ? 'warn' : 'okb'}" data-sa="errs" id="st-errb" aria-haspopup="dialog">${n ? I.warn + ' ' + n + ' lỗi' : I.ok + ' Không có lỗi'}</button>
+      <button type="button" class="st-btn ${n ? 'warn' : 'okb'}" data-sa="errs" id="st-errb" aria-haspopup="dialog">${n ? I.warn + ' ' + n + '<span class="st-bl"> lỗi</span>' : I.ok + '<span class="st-bl"> Không có lỗi</span>'}</button>
       ${ui.pv === 'off' ? `<button type="button" class="st-btn ghost" data-sa="pv" data-v="phone">${I.eye} Xem trước</button>` : ''}
-      <a class="st-btn pri" href="#/xuat-ban">Xuất bản…</a>`;
+      <a class="st-btn pri" href="#/xuat-ban">Xuất bản<span class="st-bl">…</span></a>`;
   }
   function pvHTML() {
     return `<div class="st-pvh"><b>Xem trước như học viên</b><span class="st-seg2"><button type="button" data-sa="pv" data-v="phone" class="${ui.pv === 'phone' ? 'on' : ''}" title="Điện thoại" aria-label="Xem trên điện thoại">${I.phone}</button><button type="button" data-sa="pv" data-v="desk" class="${ui.pv === 'desk' ? 'on' : ''}" title="Máy tính" aria-label="Xem trên máy tính">${I.desk}</button></span><button type="button" class="st-ib" data-sa="pvreload" title="Tải lại xem trước" aria-label="Tải lại xem trước">${I.reload}</button><button type="button" class="st-ib" data-sa="pv" data-v="off" title="Ẩn xem trước" aria-label="Ẩn xem trước">${I.x}</button></div>
@@ -632,9 +635,9 @@
   function rzDown(e) {
     const h = e.target.closest && e.target.closest('[data-rz]'); if (!h || e.button) return;
     e.preventDefault(); const w = h.dataset.rz, c = RZ[w], box = document.getElementById(c.el); if (!box) return;
-    const x0 = e.clientX, w0 = box.offsetWidth; document.body.classList.add('st-rzing'); h.setPointerCapture(e.pointerId);
+    const x0 = e.clientX, w0 = box.offsetWidth; document.body.classList.add('st-rzing'); h.classList.add('on'); h.setPointerCapture(e.pointerId);
     const mv = (ev) => rzSet(w, w0 + c.dir * (ev.clientX - x0));
-    const up = () => { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up); document.body.classList.remove('st-rzing'); saveUI(); };
+    const up = () => { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up); document.body.classList.remove('st-rzing'); h.classList.remove('on'); saveUI(); };
     h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
   }
   function rzKey(e) {
@@ -654,7 +657,7 @@
   function build() {
     document.body.classList.add('st-on');
     if (EMBED) document.body.classList.add('st-embed');
-    root.innerHTML = `<div class="st${ui.tree ? '' : ' no-tree'}${ui.pv === 'off' || EMBED ? ' no-pv' : ''}" id="st" style="${ui.tw ? '--tw:' + ui.tw + 'px;' : ''}${ui.pw ? '--pw:' + ui.pw + 'px' : ''}">
+    root.innerHTML = `<div class="st${treeOn() ? '' : ' no-tree'}${ui.pv === 'off' || EMBED ? ' no-pv' : ''}" id="st" style="${ui.tw ? '--tw:' + ui.tw + 'px;' : ''}${ui.pw ? '--pw:' + ui.pw + 'px' : ''}">
       ${EMBED ? '' : '<header class="st-top" id="st-top"></header>'}
       <div class="st-body">${EMBED ? '' : `<aside class="st-tree" id="st-tree-w" aria-label="Cây nội dung"><div class="st-treeh"><b>Nội dung</b><button type="button" class="st-ib" data-sa="tree" title="Thu gọn cây" aria-label="Thu gọn cây">${I.side}</button></div><nav id="st-tree"></nav></aside><button type="button" class="st-treeopen" data-sa="tree" title="Mở cây nội dung" aria-label="Mở cây nội dung">${I.side}</button>${rz('tree', 'Kéo để đổi độ rộng cây nội dung')}`}
         <main class="st-main" id="st-main"></main>
@@ -680,7 +683,8 @@
   let lastArea = null;
   function render(el) {
     root = el; const prev = R; R = parse();
-    const hh = location.hash; if (hh !== lastHash) { lastHash = hh; [...fold].forEach((k) => { if (hh === k || hh.startsWith(k + '/')) fold.delete(k); }); }
+    const hh = location.hash; if (hh !== lastHash && NARROW() && mobTree) { mobTree = false; const st0 = document.getElementById('st'); if (st0) st0.classList.add('no-tree'); }
+    if (hh !== lastHash) { lastHash = hh; [...fold].forEach((k) => { if (hh === k || hh.startsWith(k + '/')) fold.delete(k); }); }
     if (!built || !document.getElementById('st')) build();
     const scrollTop = prev.area !== R.area || J(prev) === J(R);
     paintAll();
@@ -723,17 +727,29 @@
     }
     return out;
   }
-  const xmlText = (s) => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+  const xmlText = (s) => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d)).replace(/&amp;/g, '&');
   async function docxText(buf) {
     const z = await unzip(buf); if (!z['word/document.xml']) throw new Error('Không đọc được nội dung Word');
-    const x = await z['word/document.xml'](), lines = []; let qn = 0, on = 0;
-    x.split(/<\/w:p>/).forEach((para) => {
-      let t = xmlText(para.replace(/<w:tab\/>/g, '\t').replace(/<w:br\/>/g, '\n')).trim();
+    const x = await z['word/document.xml'](), lines = []; let qn = 0, on = 0, inQ = false;
+    /* Word đánh số tự động: số câu và chữ A/B/C không nằm trong chữ. Đọc numbering.xml + styles.xml để biết danh sách là số (câu) hay chữ cái/gạch đầu dòng (phương án) */
+    const fmt = {}, stl = {};
+    try {
+      const nx = z['word/numbering.xml'] ? await z['word/numbering.xml']() : '', abs = {};
+      (nx.match(/<w:abstractNum [\s\S]*?<\/w:abstractNum>/g) || []).forEach((a) => { const id = (a.match(/w:abstractNumId="(\d+)"/) || [])[1]; abs[id] = {}; (a.match(/<w:lvl [\s\S]*?<\/w:lvl>/g) || []).forEach((l) => { abs[id][(l.match(/w:ilvl="(\d+)"/) || [])[1]] = (l.match(/<w:numFmt w:val="(\w+)"/) || [])[1]; }); });
+      (nx.match(/<w:num w:numId="\d+"[\s\S]*?<\/w:num>/g) || []).forEach((n) => { fmt[(n.match(/w:numId="(\d+)"/) || [])[1]] = abs[(n.match(/w:abstractNumId w:val="(\d+)"/) || [])[1]] || {}; });
+      const sx = z['word/styles.xml'] ? await z['word/styles.xml']() : '';
+      (sx.match(/<w:style [\s\S]*?<\/w:style>/g) || []).forEach((st) => { const id = (st.match(/w:styleId="([^"]+)"/) || [])[1], ni = (st.match(/<w:numId w:val="(\d+)"/) || [])[1]; if (id && ni) stl[id] = { n: ni, l: (st.match(/<w:ilvl w:val="(\d+)"/) || [])[1] || '0' }; });
+    } catch (e) { /* không có thì đoán theo cấp */ }
+    const body = x.replace(/<w:tbl>[\s\S]*?<\/w:tbl>/g, (tb) => '<w:p></w:p>' + tb + '<w:p></w:p>');
+    body.split(/<\/w:p>/).forEach((para) => {
+      let t = xmlText(para.replace(/<w:tab\/>/g, '\t').replace(/<w:br\/>/g, '\n').replace(/<w:pPr>[\s\S]*?<\/w:pPr>/, (m) => m.replace(/<w:t[ >][\s\S]*?<\/w:t>/g, ''))).trim();
       if (!t) { lines.push(''); return; }
-      /* Word đánh số tự động: số câu và chữ A/B/C không có trong chữ, đoán theo cấp danh sách */
-      const lv = para.match(/<w:ilvl w:val="(\d)"/), isList = /<w:numPr>/.test(para);
-      if (isList && !/^\s*(\d+[.)]|[A-Da-d][.)])\s/.test(t)) { if (lv && +lv[1] > 0) { t = 'ABCDEFGH'[on++] + '. ' + t; } else { qn++; on = 0; t = qn + '. ' + t; } }
-      else if (/^\s*\d+[.)]\s/.test(t)) on = 0;
+      const sid = (para.match(/<w:pStyle w:val="([^"]+)"/) || [])[1], num = (para.match(/<w:numId w:val="(\d+)"/) || [])[1] || (stl[sid] || {}).n;
+      if (num && num !== '0' && !/^\s*(\d+[.)]|[A-Ha-h][.)])\s/.test(t)) {
+        const lv = (para.match(/<w:ilvl w:val="(\d)"/) || [])[1] || (stl[sid] || {}).l || '0', f = (fmt[num] || {})[lv] || (lv === '0' ? 'decimal' : 'upperLetter');
+        if (f === 'decimal' || (f !== 'bullet' && !/letter/i.test(f) && lv === '0')) { qn++; on = 0; inQ = true; t = qn + '. ' + t; }
+        else if (inQ) t = 'ABCDEFGH'[on++] + '. ' + t;
+      } else if (/^\s*\d+[.)]\s/.test(t)) { on = 0; inQ = true; }
       lines.push(t);
     });
     return lines.join('\n');
@@ -755,20 +771,25 @@
   const csvRows = (t) => { const rows = []; let row = [], cur = '', q = false; const sep = (t.split('\n')[0].match(/\t/g) || []).length > (t.split('\n')[0].match(/;/g) || []).length ? '\t' : (t.split('\n')[0].match(/;/g) || []).length > (t.split('\n')[0].match(/,/g) || []).length ? ';' : ','; for (let i = 0; i < t.length; i++) { const ch = t[i]; if (q) { if (ch === '"' && t[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; } else if (ch === '"') q = true; else if (ch === sep) { row.push(cur); cur = ''; } else if (ch === '\n') { row.push(cur.replace(/\r$/, '')); rows.push(row); row = []; cur = ''; } else cur += ch; } if (cur || row.length) { row.push(cur); rows.push(row); } return rows.filter((r) => r.some((x) => String(x).trim())); };
   /* Văn bản kiểu handout → danh sách câu trung lập {t, p, s, opts, a, ex, acc, audio} */
   function parseText(t) {
-    const out = []; let q = null;
+    const out = []; let q = null, gap = false;
+    const hasNum = /^\s*(?:câu\s*)?\d+\s*[.):]\s*\S/im.test(t);
     const push = () => { if (q && (q.p || q.opts.length || q.acc.length)) out.push(q); q = null; };
     const fresh = (p) => ({ p, s: '', opts: [], a: -1, ex: '', acc: [], audio: '' });
     t.replace(/\r/g, '').split('\n').forEach((raw) => {
       const l = raw.trim();
-      if (!l) return;
+      if (!l) { gap = true; return; }
       let m;
-      if ((m = l.match(/^(?:câu\s*)?(\d+)\s*[.):]\s*(.*)$/i))) { push(); q = fresh(m[2].trim()); return; }
-      if (!q) q = fresh('');
+      if ((m = l.match(/^(?:câu\s*)?(\d+)\s*[.):]\s*(.*)$/i))) { push(); q = fresh(m[2].trim()); gap = false; return; }
+      /* Chữ trước câu 1 (tiêu đề handout) thì bỏ qua */
+      if (!q) { if (hasNum) return; q = fresh(''); }
+      const g0 = gap; gap = false;
       if ((m = l.match(/^([A-Ha-h])\s*[.)]\s*(.*)$/)) && (q.opts.length === 'ABCDEFGH'.indexOf(m[1].toUpperCase()))) { let o = m[2].trim(); if (/\*\s*$/.test(o) || /^\*/.test(o) || /\(đúng\)|✓|✔/i.test(o)) { q.a = q.opts.length; o = o.replace(/^\*|\*\s*$|\(đúng\)|[✓✔]/gi, '').trim(); } q.opts.push(o); return; }
       if ((m = l.match(/^(?:đáp án|answer|key)\s*[:：]\s*(.*)$/i))) { const v = m[1].trim(); if (/^[A-Ha-h]$/.test(v) && q.opts.length) q.a = 'ABCDEFGH'.indexOf(v.toUpperCase()); else q.acc = v.split(/\s*[|/]\s*/).filter(Boolean); return; }
       if ((m = l.match(/^(?:giải thích|explanation|ex)\s*[:：]\s*(.*)$/i))) { q.ex = m[1].trim(); return; }
       if ((m = l.match(/^(?:lời đọc|audio|script|transcript)\s*[:：]\s*(.*)$/i))) { q.audio = m[1].trim(); return; }
       if ((m = l.match(/^(?:câu|sentence)\s*[:：]\s*(.*)$/i))) { q.s = m[1].trim(); return; }
+      /* Dòng lạ sau một dòng trống, khi câu đã có phương án (bảng, ghi chú cuối trang): bỏ qua, không dính vào phương án */
+      if (g0 && (q.opts.length || q.acc.length)) { gap = true; return; }
       if (q.ex) q.ex += ' ' + l; else if (q.opts.length) q.opts[q.opts.length - 1] += ' ' + l; else q.p = (q.p ? q.p + ' ' : '') + l;
     });
     push();
@@ -851,7 +872,9 @@
     const t = e.target;
     if (!t.closest || !t.closest('#st')) return;
     if (t.dataset.ord) {
-      const p = pj(t.dataset.ord), pg = gv(p), raw = t.value.trim(); if (Date.now() - lastIn > 1200) snap(); lastIn = Date.now();
+      const p = pj(t.dataset.ord), pg = gv(p), raw = t.value.trim();
+      const same0 = (raw.includes('/') ? raw.split('/').map((x) => x.trim()).filter(Boolean) : raw.split(/\s+/).filter(Boolean)).join(' ') === String(pg.a || '').trim(); if (same0) return;
+      if (Date.now() - lastIn > 1200) snap(); lastIn = Date.now();
       const ch = raw ? (raw.includes('/') ? raw.split('/').map((x) => x.trim()).filter(Boolean) : raw.split(/\s+/)) : [];
       pg.a = ch.join(' '); const ix = shuffled(ch.length, pg.a); pg.bank = ix.map((i) => ch[i]);
       const bank = t.closest('.st-fields').querySelector('.st-bank'); if (bank) bank.innerHTML = pg.bank.map((b) => `<span>${esc(b)}</span>`).join('') || '<i class="st-mute">Chưa có</i>';
@@ -861,6 +884,7 @@
     const p = pj(t.dataset.sp), ty = t.dataset.ty;
     let v = t.value;
     if (ty === 'n') { if (v === '' || isNaN(+v)) return; v = +v; }
+    if (gv(p) === undefined && (v === '' || (ty === 'n' && v === 0))) return;
     if (ty === 'lines') v = v.split('\n').map((x) => x.trim()).filter(Boolean);
     if (ty === 'bar') v = v.split('|').map((x) => x.trim()).filter((x, i, a) => x || a.length === 1);
     if (t.tagName === 'SELECT' && typeof gv(p) === 'number') v = +v;
@@ -885,6 +909,7 @@
   }
   function onClick(e) {
     if (!e.target.closest || !e.target.closest('#st, .st-modalb')) return;
+    if (NARROW() && mobTree && !e.target.closest('.st-tree, [data-sa=tree]')) { mobTree = false; document.getElementById('st').classList.add('no-tree'); }
     const fn = e.target.closest('.st-tn[data-fold]');
     if (fn && (e.target.closest('.st-tw') || fn.getAttribute('href') === location.hash)) {
       e.preventDefault(); const k = fn.dataset.fold; if (fold.has(k)) fold.delete(k); else fold.add(k);
@@ -898,7 +923,7 @@
     const p = d.sp ? pj(d.sp) : null, i = d.i != null ? +d.i : null;
     if (a === 'undo') return restore(undo, redo);
     if (a === 'redo') return restore(redo, undo);
-    if (a === 'tree') { ui.tree = !ui.tree; saveUI(); document.getElementById('st').classList.toggle('no-tree', !ui.tree); return setTimeout(fitPv, 260); }
+    if (a === 'tree') { if (NARROW()) mobTree = !treeOn(); else { ui.tree = !ui.tree; saveUI(); } document.getElementById('st').classList.toggle('no-tree', !treeOn()); return setTimeout(fitPv, 260); }
     if (a === 'pv') { ui.pv = d.v; saveUI(); built = false; return render(root); }
     if (a === 'pvreload') { if (pvFrame) { pvReady = false; pvFrame.src = PV_URL + '?pv=1&r=' + Date.now() + goNow().hash; } return; }
     if (a === 'errs') return showErrs();
