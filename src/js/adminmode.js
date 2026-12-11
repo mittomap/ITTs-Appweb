@@ -11,7 +11,9 @@
   const SHIELD = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>';
   A.adminToggle = () => (A.SHOW_ADMIN_LINK ? `<button type="button" class="adm-tog" data-admtog role="switch" aria-checked="${A.adminMode()}" aria-label="Sửa trực tiếp tại giao diện" title="Sửa trực tiếp tại giao diện: bật để sửa nội dung ngay trên trang học viên">${SHIELD}<span class="adm-tog-l">Sửa trực tiếp tại giao diện</span><span class="adm-tog-s" aria-hidden="true">Sửa trực tiếp</span><i aria-hidden="true"></i></button>` : '');
   const target = () => { const v = A.curView && A.curView(); try { return v && v.edit ? v.edit() : null; } catch (e) { return null; } };
-  let open = null;
+  let open = null, LK = null;
+  /* Liên kết hai chiều trang ↔ ngăn soạn (pv.js: ITTS_LINK): bấm chữ trên trang thì ngăn mở đúng ô, focus ô trong ngăn thì trang tô sáng chỗ đó */
+  const link = () => { if (!LK && window.ITTS_LINK) LK = window.ITTS_LINK((m) => { const f = open && open.querySelector('iframe'); if (f && f.contentWindow) try { f.contentWindow.postMessage(m, location.origin); } catch (e) { /* bỏ qua */ } }); if (LK) { LK.on = !!open; LK.reset(); } };
   function paint() {
     let fab = document.getElementById('adm-fab');
     const show = A.adminMode() && target();
@@ -27,9 +29,9 @@
     const d = document.createElement('aside'); d.id = 'adm-drawer'; d.setAttribute('aria-label', 'Sửa nội dung');
     d.innerHTML = `<header><b>${PEN} Sửa nội dung</b><span>Lưu vào bản nháp trên máy này. Học viên khác chỉ thấy sau khi xuất bản.</span><a href="${ADMIN_PAGE}${hash}" target="_blank" rel="noopener">Mở trình soạn đầy đủ ↗</a><button type="button" data-admclose aria-label="Đóng">×</button></header>
       <iframe title="Trình soạn nội dung" src="${ADMIN_PAGE}?embed=1${hash}"></iframe>`;
-    document.body.appendChild(d); document.body.classList.add('adm-drawer-on'); open = d;
+    document.body.appendChild(d); document.body.classList.add('adm-drawer-on'); open = d; link();
   }
-  function close() { if (open) { open.remove(); open = null; document.body.classList.remove('adm-drawer-on'); } }
+  function close() { if (open) { open.remove(); open = null; document.body.classList.remove('adm-drawer-on'); } if (LK) { LK.on = false; LK.text = ''; LK.hl(false); } }
   A.onRendered = paint;
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-admtog],[data-admedit],[data-admoff],[data-admclose]'); if (!b) return;
@@ -47,8 +49,11 @@
   /* Trình soạn trong ngăn báo đã sửa: áp nội dung mới và vẽ lại trang đang xem */
   window.addEventListener('message', (e) => {
     if (e.origin !== location.origin) return;
-    const m = e.data; if (!m || m.type !== 'itts-draft' || !A.adminMode()) return;
-    A.applyContent(m.keys || {}); A.reroute();
+    const m = e.data; if (!m || !A.adminMode()) return;
+    if (m.type === 'itts-pv-hl' && LK) { LK.text = m.text || ''; LK.hl(true); return; }
+    if (m.type !== 'itts-draft') return;
+    A.applyContent(m.keys || {}); A.reroute(); if (LK) setTimeout(() => LK.hl(false), 30);
   });
-  window.addEventListener('hashchange', () => { if (open) close(); });
+  /* Đổi trang khi ngăn đang mở: trang mới soạn được thì ngăn đi theo (qua itts-pv-at), không thì đóng ngăn */
+  window.addEventListener('hashchange', () => { if (open) setTimeout(() => { if (!target()) close(); }, 50); });
 })(window.App);

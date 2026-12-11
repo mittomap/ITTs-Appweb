@@ -157,8 +157,43 @@
   }
   function pvSend() {
     if (!pvFrame || !pvReady || !pvFrame.contentWindow) return;
-    try { pvFrame.contentWindow.postMessage({ type: 'itts-pv', keys: pick(), go: goNow() }, location.origin); } catch (e) { /* khung chưa sẵn sàng */ }
+    try { pvFrame.contentWindow.postMessage({ type: 'itts-pv', keys: pick(), go: goNow(), hl: hlNow() }, location.origin); } catch (e) { /* khung chưa sẵn sàng */ }
   }
+  /* ---------------- Liên kết hai chiều form ↔ khung xem trước ---------------- */
+  /* Ô đang sửa → chữ để khung xem trước tìm và tô sáng */
+  const isField = (el) => el && el.matches && el.matches('#st-main input[data-sp]:not([type=radio]):not([type=checkbox]):not([type=number]), #st-main textarea[data-sp], #st-main input[data-ord]');
+  const hlNow = () => { const el = document.activeElement; return isField(el) ? el.value : ''; };
+  const pvPost = (m) => { const w = EMBED ? (parent !== window ? parent : null) : pvFrame && pvReady ? pvFrame.contentWindow : null; if (w) try { w.postMessage(m, location.origin); } catch (e) { /* bỏ qua */ } };
+  let hlT = null, skipGo = false;
+  const sendHl = () => { clearTimeout(hlT); hlT = setTimeout(() => pvPost({ type: 'itts-pv-hl', text: hlNow() }), 60); };
+  /* Bấm trong khung xem trước → mở đúng ô trong form */
+  const nrm = (t) => String(t || '').toLowerCase().replace(/[*_`]+/g, ' ').replace(/\s+/g, ' ').trim();
+  function matchField(texts) {
+    const fields = [...document.querySelectorAll('#st-main input[data-sp]:not([type=radio]):not([type=checkbox]):not([type=number]), #st-main textarea[data-sp]')].map((el) => ({ el, v: nrm(el.value) })).filter((f) => f.v.length >= 2);
+    for (const raw of texts) {
+      const c = nrm(raw); if (c.length < 2) continue;
+      let f = fields.find((x) => x.v === c); if (f) return f.el;
+      f = fields.filter((x) => x.v.length >= 4 && c.includes(x.v)).sort((a, b) => b.v.length - a.v.length)[0]; if (f && f.v.length >= c.length * 0.5) return f.el;
+      f = fields.filter((x) => c.length >= 4 && x.v.includes(c)).sort((a, b) => a.v.length - b.v.length)[0]; if (f) return f.el;
+    }
+    return null;
+  }
+  function jumpTo(el) {
+    let h = el.closest('[hidden]'); while (h) { h.hidden = false; h = h.parentElement && h.parentElement.closest('[hidden]'); }
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true });
+    const box = el.closest('.st-f, .st-opt, .st-row, td') || el; box.classList.remove('st-flash'); void box.offsetWidth; box.classList.add('st-flash'); setTimeout(() => box.classList.remove('st-flash'), 1600);
+  }
+  window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || e.source !== (EMBED ? parent : pvFrame && pvFrame.contentWindow)) return;
+    const m = e.data || {};
+    if (m.type === 'itts-pv-at' && m.user && m.hash && m.hash !== location.hash && !location.hash.startsWith(m.hash + '/')) { skipGo = true; location.hash = m.hash; }
+    if (m.type === 'itts-pv-click' && Array.isArray(m.texts)) {
+      const tryIt = () => { const el = matchField(m.texts); if (el) jumpTo(el); return !!el; };
+      setTimeout(() => { if (!tryIt()) setTimeout(tryIt, 500); }, 120);
+    }
+  });
+  document.addEventListener('focusin', (e) => { if (isField(e.target)) sendHl(); });
+  document.addEventListener('focusout', (e) => { if (isField(e.target)) setTimeout(() => { if (!isField(document.activeElement)) sendHl(); }, 120); });
 
   /* ---------------- Kiểm tra lỗi ---------------- */
   const blankS = (x) => x == null || !String(x).trim();
@@ -617,7 +652,7 @@
   }
   function pvHTML() {
     return `<div class="st-pvh"><b>Xem trước như học viên</b><span class="st-seg2"><button type="button" data-sa="pv" data-v="phone" class="${ui.pv === 'phone' ? 'on' : ''}" title="Điện thoại" aria-label="Xem trên điện thoại">${I.phone}</button><button type="button" data-sa="pv" data-v="desk" class="${ui.pv === 'desk' ? 'on' : ''}" title="Máy tính" aria-label="Xem trên máy tính">${I.desk}</button></span><button type="button" class="st-ib" data-sa="pvreload" title="Tải lại xem trước" aria-label="Tải lại xem trước">${I.reload}</button><button type="button" class="st-ib" data-sa="pv" data-v="off" title="Ẩn xem trước" aria-label="Ẩn xem trước">${I.x}</button></div>
-      <div class="st-pvbox ${ui.pv}" id="st-pvbox"><iframe id="st-pvf" title="Xem trước như học viên" src="${esc(PV_URL)}?pv=1${esc(goNow().hash)}"></iframe></div><p class="st-pvnote">Đúng giao diện app, cập nhật ngay khi gõ. Làm thử thoải mái: không ảnh hưởng tiến độ thật.</p>`;
+      <div class="st-pvbox ${ui.pv}" id="st-pvbox"><iframe id="st-pvf" title="Xem trước như học viên" src="${esc(PV_URL)}?pv=1${esc(goNow().hash)}"></iframe></div><p class="st-pvnote">Bấm vào ô bên trái thì khung này tô sáng chỗ đó; bấm chữ trong khung thì mở đúng ô để sửa. Làm thử thoải mái, không ảnh hưởng tiến độ thật.</p>`;
   }
   /* Thanh kéo đổi độ rộng cột: kéo chuột, phím mũi tên, bấm đúp để về mặc định. Nhớ trên máy này. */
   const RZ = { tree: { k: 'tw', v: '--tw', def: 268, min: 200, max: 440, el: 'st-tree-w', dir: 1 }, pv: { k: 'pw', v: '--pw', def: 430, min: 320, max: 1100, el: 'st-pv', dir: -1 } };
@@ -690,7 +725,7 @@
     paintAll();
     if (!scrollTop || lastArea !== R.area) document.getElementById('st-main').scrollTop = 0;
     lastArea = R.area;
-    clearTimeout(pvT); pvT = setTimeout(pvSend, 30);
+    clearTimeout(pvT); if (skipGo) skipGo = false; else pvT = setTimeout(pvSend, 30);
   }
 
   /* ---------------- Hộp thoại nhập ---------------- */

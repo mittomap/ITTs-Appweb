@@ -228,3 +228,5 @@ body.st-rzing{cursor:col-resize;user-select:none}body.st-rzing iframe{pointer-ev
 .st-status{margin-left:auto}
 @media (max-width:1440px){.st:not(.no-tree) .st-crumb{display:none}}
 @media (max-width:700px){.st-bl{display:none}.st-top{overflow-x:visible}.st-tabs{flex:0 1 auto;min-width:0}}
+@keyframes st-flash{0%{box-shadow:0 0 0 0 rgba(37,99,235,.55);background-color:rgba(37,99,235,.10)}100%{box-shadow:0 0 0 10px rgba(37,99,235,0);background-color:transparent}}
+.st-flash{animation:st-flash 1.4s ease-out;border-radius:10px}
