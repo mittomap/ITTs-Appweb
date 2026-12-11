@@ -108,7 +108,7 @@
     if (pg.kind === 'match') { const n = (pg.pairs || []).length, ro = pg.ro || []; if (ro.length !== n || [...ro].sort((x, y) => x - y).some((x, i) => x !== i)) pg.ro = shuffled(n, J(pg.pairs)); }
     if (pg.kind === 'mc' || pg.kind === 'dialogue' || pg.kind === 'theory') { if (pg.a >= (pg.opts || []).length) pg.a = 0; }
   }
-  const uniq = (arr, pre) => { let n = arr.length + 1; while (arr.some((x) => x.id === pre + '-' + n)) n++; return pre + '-' + n; };
+  const uniq = (arr, pre) => { let n = 1 + Math.max(0, ...arr.map((x) => { const m = String(x.id || '').match(new RegExp('^' + pre + '-(\\d+)$')); return m ? +m[1] : 0; })); while (arr.some((x) => x.id === pre + '-' + n)) n++; return pre + '-' + n; };
 
   /* ---------------- Lưu, hoàn tác, xem trước ---------------- */
   const pick = () => { const o = {}; SKEYS.forEach((k) => { o[k] = W[k]; }); return o; };
@@ -235,8 +235,8 @@
   /* ---------------- Ô nhập ---------------- */
   const fid = () => 'sf' + Math.random().toString(36).slice(2, 8);
   function text(p, label, o = {}) {
-    const v = S(p), id = fid();
-    const inp = o.area ? `<textarea id="${id}" class="st-in st-ta" rows="${o.rows || Math.min(10, Math.max(2, Math.ceil(String(v).length / 80) + String(v).split('\n').length - 1))}" data-sp="${PA(p)}" placeholder="${esc(o.ph || '')}">${esc(v)}</textarea>`
+    const raw = S(p), arr = Array.isArray(raw), v = arr ? raw.join('\n') : raw, id = fid(); if (arr) o = Object.assign({}, o, { area: true });
+    const inp = o.area ? `<textarea id="${id}" class="st-in st-ta" rows="${o.rows || Math.min(10, Math.max(2, Math.ceil(String(v).length / 80) + String(v).split('\n').length - 1))}" data-sp="${PA(p)}" placeholder="${esc(o.ph || (arr ? 'Mỗi dòng một đoạn' : ''))}"${arr ? ' data-ty="lines"' : ''}>${esc(v)}</textarea>`
       : `<input id="${id}" class="st-in${o.mono ? ' mono' : ''}" data-sp="${PA(p)}" value="${esc(v)}" placeholder="${esc(o.ph || '')}"${o.mono ? ' spellcheck="false"' : ''}>`;
     return `<div class="st-f${o.wide ? ' wide' : ''}${o.cls ? ' ' + o.cls : ''}"><label for="${id}">${esc(label)}${o.opt ? ' <small>(không bắt buộc)</small>' : ''}</label>${inp}${o.hint ? `<small class="st-hint">${o.hint}</small>` : ''}${o.drop ? `<button type="button" class="st-drop" data-sa="unset" data-sp="${PA(p)}" title="Bỏ mục này">${I.x}</button>` : ''}</div>`;
   }
@@ -413,7 +413,7 @@
      ========================================================= */
   const VSEC = [['L', 'Nghe'], ['R', 'Đọc'], ['W', 'Viết'], ['S', 'Nói']];
   const MTPL = () => ({ id: '', no: 0, title: 'Đề thi thử mới', theme: '', L: { p1: [['', '', ['', '', '', ''], 0, '']], p2: [{ title: 'Conversation 1', audio: '', qs: [['', ['', '', '', ''], 0, '']] }], p3: [{ title: 'Talk 1', audio: '', qs: [['', ['', '', '', ''], 0, '']] }] }, R: [{ title: 'Passage 1', text: [''], qs: [['', ['', '', '', ''], 0, '']] }], W: [{ task: 'Task 1', min: 120, mins: 20, prompt: '', checks: [''], sample: '' }, { task: 'Task 2', min: 250, mins: 40, prompt: '', checks: [''], sample: '' }], S: [{ part: 'Part 1 – Social interaction', q: '', prep: 0, lim: 45 }] });
-  const A2PT = [['mcq', 'Trắc nghiệm có bài đọc', () => ({ type: 'mcq', title: 'Part', note: '', text: '', qs: [['', ['', '', ''], 0, '']] })],
+  const A2PT = [['mcq', 'Trắc nghiệm có bài đọc', () => ({ type: 'mcq', title: 'Part', note: '', text: [], qs: [['', ['', '', ''], 0, '']] })],
     ['mcqa', 'Trắc nghiệm nghe (mỗi câu một đoạn)', () => ({ type: 'mcq', title: 'Part', note: '', items: [{ audio: '', q: '', opts: ['', '', ''], a: 0, ex: '' }] })],
     ['mcq1', 'Trắc nghiệm nghe (một đoạn dài)', () => ({ type: 'mcq1', title: 'Part', note: '', audio: '', qs: [['', ['', '', ''], 0, '']] })],
     ['cloze', 'Điền vào đoạn văn (chọn từ)', () => ({ type: 'cloze', title: 'Part', note: '', text: '', qs: [[['', '', ''], 0, '']] })],
@@ -616,6 +616,33 @@
     return `<div class="st-pvh"><b>Xem trước như học viên</b><span class="st-seg2"><button type="button" data-sa="pv" data-v="phone" class="${ui.pv === 'phone' ? 'on' : ''}" title="Điện thoại" aria-label="Xem trên điện thoại">${I.phone}</button><button type="button" data-sa="pv" data-v="desk" class="${ui.pv === 'desk' ? 'on' : ''}" title="Máy tính" aria-label="Xem trên máy tính">${I.desk}</button></span><button type="button" class="st-ib" data-sa="pvreload" title="Tải lại xem trước" aria-label="Tải lại xem trước">${I.reload}</button><button type="button" class="st-ib" data-sa="pv" data-v="off" title="Ẩn xem trước" aria-label="Ẩn xem trước">${I.x}</button></div>
       <div class="st-pvbox ${ui.pv}" id="st-pvbox"><iframe id="st-pvf" title="Xem trước như học viên" src="${esc(PV_URL)}?pv=1${esc(goNow().hash)}"></iframe></div><p class="st-pvnote">Đúng giao diện app, cập nhật ngay khi gõ. Làm thử thoải mái: không ảnh hưởng tiến độ thật.</p>`;
   }
+  /* Thanh kéo đổi độ rộng cột: kéo chuột, phím mũi tên, bấm đúp để về mặc định. Nhớ trên máy này. */
+  const RZ = { tree: { k: 'tw', v: '--tw', def: 268, min: 200, max: 440, el: 'st-tree-w', dir: 1 }, pv: { k: 'pw', v: '--pw', def: 430, min: 320, max: 1100, el: 'st-pv', dir: -1 } };
+  const rz = (w, label) => `<div class="st-rz st-rz-${w}" data-rz="${w}" role="separator" aria-orientation="vertical" tabindex="0" aria-label="${label}" title="${label} · bấm đúp để về mặc định"><i></i></div>`;
+  function rzMax(w) {
+    const st = document.getElementById('st'), other = w === 'tree' ? (document.getElementById('st-pv') || {}).offsetWidth || 0 : (ui.tree ? (document.getElementById('st-tree-w') || {}).offsetWidth || 0 : 0);
+    return Math.max(RZ[w].min, Math.min(RZ[w].max, (st ? st.clientWidth : innerWidth) - other - 540));
+  }
+  function rzSet(w, px) {
+    const c = RZ[w], st = document.getElementById('st'); if (!st) return;
+    if (px == null) { delete ui[c.k]; st.style.removeProperty(c.v); } else { ui[c.k] = Math.round(Math.max(c.min, Math.min(rzMax(w), px))); st.style.setProperty(c.v, ui[c.k] + 'px'); }
+    const h = st.querySelector(`[data-rz="${w}"]`); if (h) h.setAttribute('aria-valuenow', ui[c.k] || c.def);
+    fitPv();
+  }
+  function rzDown(e) {
+    const h = e.target.closest && e.target.closest('[data-rz]'); if (!h || e.button) return;
+    e.preventDefault(); const w = h.dataset.rz, c = RZ[w], box = document.getElementById(c.el); if (!box) return;
+    const x0 = e.clientX, w0 = box.offsetWidth; document.body.classList.add('st-rzing'); h.setPointerCapture(e.pointerId);
+    const mv = (ev) => rzSet(w, w0 + c.dir * (ev.clientX - x0));
+    const up = () => { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up); document.body.classList.remove('st-rzing'); saveUI(); };
+    h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+  }
+  function rzKey(e) {
+    const h = e.target.closest && e.target.closest('[data-rz]'); if (!h || !/^Arrow(Left|Right)$|^Home$/.test(e.key)) return false;
+    e.preventDefault(); const w = h.dataset.rz, c = RZ[w], box = document.getElementById(c.el);
+    if (e.key === 'Home') rzSet(w, null); else rzSet(w, (box ? box.offsetWidth : c.def) + c.dir * (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 64 : 16));
+    saveUI(); return true;
+  }
   function fitPv() {
     const box = document.getElementById('st-pvbox'), f = pvFrame; if (!box || !f) return;
     if (ui.pv === 'desk') { const w = 1280, s = box.clientWidth / w; f.style.width = w + 'px'; f.style.height = (box.clientHeight / s) + 'px'; f.style.transform = `scale(${s})`; }
@@ -627,11 +654,11 @@
   function build() {
     document.body.classList.add('st-on');
     if (EMBED) document.body.classList.add('st-embed');
-    root.innerHTML = `<div class="st${ui.tree ? '' : ' no-tree'}${ui.pv === 'off' || EMBED ? ' no-pv' : ''}" id="st">
+    root.innerHTML = `<div class="st${ui.tree ? '' : ' no-tree'}${ui.pv === 'off' || EMBED ? ' no-pv' : ''}" id="st" style="${ui.tw ? '--tw:' + ui.tw + 'px;' : ''}${ui.pw ? '--pw:' + ui.pw + 'px' : ''}">
       ${EMBED ? '' : '<header class="st-top" id="st-top"></header>'}
-      <div class="st-body">${EMBED ? '' : `<aside class="st-tree" id="st-tree-w" aria-label="Cây nội dung"><div class="st-treeh"><b>Nội dung</b><button type="button" class="st-ib" data-sa="tree" title="Thu gọn cây" aria-label="Thu gọn cây">${I.side}</button></div><nav id="st-tree"></nav></aside><button type="button" class="st-treeopen" data-sa="tree" title="Mở cây nội dung" aria-label="Mở cây nội dung">${I.side}</button>`}
+      <div class="st-body">${EMBED ? '' : `<aside class="st-tree" id="st-tree-w" aria-label="Cây nội dung"><div class="st-treeh"><b>Nội dung</b><button type="button" class="st-ib" data-sa="tree" title="Thu gọn cây" aria-label="Thu gọn cây">${I.side}</button></div><nav id="st-tree"></nav></aside><button type="button" class="st-treeopen" data-sa="tree" title="Mở cây nội dung" aria-label="Mở cây nội dung">${I.side}</button>${rz('tree', 'Kéo để đổi độ rộng cây nội dung')}`}
         <main class="st-main" id="st-main"></main>
-        ${EMBED || ui.pv === 'off' ? '' : `<aside class="st-pv" id="st-pv">${pvHTML()}</aside>`}</div></div>`;
+        ${EMBED || ui.pv === 'off' ? '' : `${rz('pv', 'Kéo để đổi độ rộng khung xem trước')}<aside class="st-pv" id="st-pv">${pvHTML()}</aside>`}</div></div>`;
     pvFrame = document.getElementById('st-pvf'); pvReady = false;
     if (pvFrame) { pvFrame.addEventListener('load', () => { pvReady = true; fitPv(); pvSend(); }); fitPv(); }
     built = true;
@@ -834,6 +861,7 @@
     const p = pj(t.dataset.sp), ty = t.dataset.ty;
     let v = t.value;
     if (ty === 'n') { if (v === '' || isNaN(+v)) return; v = +v; }
+    if (ty === 'lines') v = v.split('\n').map((x) => x.trim()).filter(Boolean);
     if (ty === 'bar') v = v.split('|').map((x) => x.trim()).filter((x, i, a) => x || a.length === 1);
     if (t.tagName === 'SELECT' && typeof gv(p) === 'number') v = +v;
     if (Date.now() - lastIn > 1200) snap(); lastIn = Date.now();
@@ -983,6 +1011,9 @@
     document.addEventListener('dragend', onDragEnd);
     document.addEventListener('keydown', onKey);
     window.addEventListener('resize', fitPv);
+    document.addEventListener('pointerdown', rzDown);
+    document.addEventListener('dblclick', (e) => { const h = e.target.closest && e.target.closest('[data-rz]'); if (h) { rzSet(h.dataset.rz, null); saveUI(); } });
+    document.addEventListener('keydown', (e) => { if (rzKey(e)) e.stopPropagation(); }, true);
   }
 
   A.studio = {

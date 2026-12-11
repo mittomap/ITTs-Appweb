@@ -1981,12 +1981,14 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .tts-spd-l{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute);font-weight:600}
 
 /* ---------- Quyền admin trên app: sửa trực tiếp (adminmode.js) ---------- */
-.adm-tog{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 9px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;margin-right:8px}
+.adm-tog{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 9px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;margin:0 8px 0 auto}
 .adm-tog i{position:relative;width:28px;height:16px;border-radius:999px;background:var(--line2,#cfd3da);transition:background .2s}
 .adm-tog i::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .2s}
 .adm-tog[aria-checked="true"]{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
 .adm-tog[aria-checked="true"] i{background:var(--red)}.adm-tog[aria-checked="true"] i::after{transform:translateX(12px)}
-@media (max-width:700px){.adm-tog span{display:none}.adm-tog{padding:0 8px;margin-right:4px}}
+.adm-tog-s{display:none}
+@media (max-width:1180px){.adm-tog-l{display:none}.adm-tog-s{display:inline}}
+@media (max-width:700px){.adm-tog span{display:none!important}.adm-tog{padding:0 8px;margin:0 4px 0 auto}}
 #adm-fab{position:fixed;left:16px;bottom:84px;z-index:90;display:flex;align-items:center;border-radius:999px;background:#1d2230;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 @media (min-width:900px){#adm-fab{bottom:20px;left:auto;right:96px}}
 #adm-fab button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
