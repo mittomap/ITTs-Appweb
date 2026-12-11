@@ -4,7 +4,7 @@ Mã nguồn demo cho **app học tiếng Anh The Tutors** (slogan: *You deserve 
 
 ## Chạy thử
 
-Mở `index.html` (bản đóng gói, tải nhanh) hoặc `dev.html` (nạp từng file nguồn, tiện sửa lỗi) bằng trình duyệt, hoặc chạy một máy chủ tĩnh. Sau khi sửa code trong `src/`, chạy `./scripts/build.sh` (cần Node) để đóng gói lại vào `dist/` và tạo số phiên bản mới:
+Mở `index.html` (bản đóng gói, tải nhanh) hoặc `dev.html` (nạp từng file nguồn, tiện sửa lỗi) bằng trình duyệt, hoặc chạy một máy chủ tĩnh. Sau khi sửa code trong `src/`, chạy `./scripts/build.sh` (cần Node) để đóng gói lại vào `dist/app-<V>.js` / `dist/app-<V>.css` (tên file mang số phiên bản để không dính bộ nhớ đệm) và tạo số phiên bản mới. Khi mở app, nếu `version.json` trên máy chủ mới hơn trang đang chạy thì app tự tải lại một lần:
 
 ```bash
 python3 -m http.server 8000

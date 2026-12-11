@@ -30,6 +30,22 @@
     } catch (e) { /* mất mạng hoặc không có file: bỏ qua */ }
   }
   A.checkUpdate = (force) => { if (force) last = 0; return check(); };
+  /* Ngay lúc mở app: nếu máy còn giữ trang cũ trong bộ nhớ đệm mà trên máy chủ đã có bản mới, tự tải lại một lần
+     bằng địa chỉ có số phiên bản mới (trình duyệt buộc phải lấy trang mới). Chưa làm gì nên tải lại không mất bài.
+     Ghi nhớ trong phiên để không tải lại vòng lặp nếu máy chủ vẫn trả bản cũ; khi đó vẫn còn dải "Đã có bản mới". */
+  (async () => {
+    try {
+      const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const v = String((await r.json()).v || '');
+      if (!v || v === RUN) return;
+      const k = 'itts-reload-' + v;
+      if (sessionStorage.getItem(k)) { last = Date.now(); bar(); return; }
+      sessionStorage.setItem(k, '1');
+      const q = new URLSearchParams(location.search); q.set('v', v);
+      location.replace(location.pathname + '?' + q.toString() + location.hash);
+    } catch (e) { /* bỏ qua */ }
+  })();
   setTimeout(check, 20000);
   setInterval(check, 5 * 60000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });

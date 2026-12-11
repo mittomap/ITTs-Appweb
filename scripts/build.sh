@@ -2,25 +2,29 @@
 # Đóng gói để tải nhanh: gộp toàn bộ JS theo thứ tự trong dev.html thành 1 file nén, nén CSS,
 # rồi sinh index.html dùng bản đóng gói. Sửa code ở src/ và dev.html, sau đó chạy:
 #   ./scripts/build.sh            (cần Node; esbuild được tải tự động qua npx)
-# Mỗi lần build đổi số phiên bản: chống cache + ghi version.json để app nhắc người dùng tải lại.
+# Mỗi lần build đổi số phiên bản: tên file đóng gói mang số phiên bản (dist/app-<V>.js, dist/app-<V>.css) nên trình duyệt
+# và máy chủ không thể dùng lại bản cũ trong bộ nhớ đệm (thêm ?v= là chưa đủ: có nơi lưu đệm bỏ qua phần ?v=).
+# Ghi version.json để app đang mở nhận ra có bản mới.
 set -e
 cd "$(dirname "$0")/.."
 V=$(date +%s)
 ESB=${ESBUILD:-"npx --yes esbuild@0.28.2"}
 sed -i -E "s/\?v=[0-9]+/?v=$V/g" dev.html admin.html src/js/app.js
+sed -i -E "s#dist/app(-[0-9]+)?\.(js|css)#dist/app-$V.\2#g" admin.html
+rm -f dist/app.js dist/app.css dist/app-*.js dist/app-*.css
 mkdir -p dist
 : > dist/app.src.js
 for f in $(grep -o 'src="src/js/[^"?]*' dev.html | sed 's/src="//'); do
   printf '\n;/* %s */\n' "$f" >> dist/app.src.js
   cat "$f" >> dist/app.src.js
 done
-$ESB dist/app.src.js --minify --target=es2019 --legal-comments=none --log-level=warning --outfile=dist/app.js
-$ESB src/css/app.css --minify --log-level=warning --outfile=dist/app.css
+$ESB dist/app.src.js --minify --target=es2019 --legal-comments=none --log-level=warning --outfile=dist/app-$V.js
+$ESB src/css/app.css --minify --log-level=warning --outfile=dist/app-$V.css
 rm dist/app.src.js
 # index.html = dev.html nhưng chỉ nạp 1 file JS và 1 file CSS
 awk -v V="$V" '
-  /<script src="src\/js\// { if (!done) { print "<script src=\"dist/app.js?v=" V "\"></script>"; done = 1 } next }
-  { gsub(/src\/css\/app\.css\?v=[0-9]+/, "dist/app.css?v=" V); print }
+  /<script src="src\/js\// { if (!done) { print "<script src=\"dist/app-" V ".js?v=" V "\"></script>"; done = 1 } next }
+  { gsub(/src\/css\/app\.css\?v=[0-9]+/, "dist/app-" V ".css?v=" V); print }
 ' dev.html > index.html
 printf '{"v":"%s"}\n' "$V" > version.json
-echo "build $V: $(wc -c < dist/app.js) B js, $(wc -c < dist/app.css) B css"
+echo "build $V: $(wc -c < dist/app-$V.js) B js, $(wc -c < dist/app-$V.css) B css"
