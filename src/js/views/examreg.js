@@ -88,12 +88,12 @@
     <p class="muted">Lịch trong app lấy từ thông báo của đơn vị, có ghi nguồn và ngày cập nhật. Lịch có thể đổi, trung tâm sẽ xác nhận lại khi đăng ký hộ.</p></div></details>`;
 
   A.views.examReg = () => ({
-    title: 'Đăng ký thi', crumb: ['#/profile', 'Hồ sơ'],
+    title: 'Đăng ký thi',
     html() {
       const L = all().slice().reverse(), act = L.filter((r) => !['cert', 'cancelled'].includes(r.status)), old = L.filter((r) => ['cert', 'cancelled'].includes(r.status));
       return `<section class="card pad v-head er-hero">${A.cam('happy', 80)}<div><div class="eyebrow">Trung tâm đăng ký hộ</div><h2 style="font-size:24px">Đăng ký thi VSTEP, APTIS</h2>
         <p class="muted" style="font-size:14px">Chọn kỳ thi, đơn vị và ngày thi, điền hồ sơ một lần. The Tutors nộp hồ sơ hộ bạn và cập nhật từng bước: nhận hồ sơ, đăng ký, nhắc ngày thi, điểm thi, nhận bằng.</p>
-        <div class="acts" style="margin-top:12px"><a class="btn b-r" href="#/exam-reg/new">Đăng ký kỳ thi mới</a></div></div></section>
+        <div class="acts" style="margin-top:12px">${(() => { let d = null; try { d = JSON.parse(localStorage.getItem('itts-exam-reg-draft') || 'null'); } catch (e) { d = null; } return d && d.F && d.F.exam ? `<a class="btn b-r" href="#/exam-reg/new">Điền tiếp hồ sơ ${esc(d.F.exam)} đang dở</a>` : '<a class="btn b-r" href="#/exam-reg/new">Đăng ký kỳ thi mới</a>'; })()}</div></div></section>
         ${A.examRegReminder()}
         <section class="stack"><div class="sec-h"><h2>Hồ sơ của bạn</h2></div>${act.length ? act.map(regCard).join('') : `<div class="card empty">${A.cam('think', 72)}<p class="muted">Chưa có hồ sơ nào. Bấm “Đăng ký kỳ thi mới” để bắt đầu.</p></div>`}</section>
         ${old.length ? `<section class="stack"><div class="sec-h"><h2>Đã xong hoặc đã hủy</h2></div>${old.map(regCard).join('')}</section>` : ''}
@@ -140,9 +140,16 @@
   A.views.examRegNew = (editId) => {
     const old = editId ? find(editId) : null;
     const p = A.store.get().profile;
-    const F = old ? JSON.parse(JSON.stringify(old)) : { exam: '', center: '', session: '', test: '', shift: '', info: { fullName: p.name || '', nationality: 'Việt Nam', idType: 'CCCD', pickup: 'self' }, photo: '', idFront: '', idBack: '', useDate: !p.examDate };
-    let step = old ? 2 : 0, city = '', errs = {};
-    const I = F.info;
+    /* Tự lưu nháp hồ sơ đang điền (mỗi lần gõ, chọn, tải ảnh): rời trang không mất gì, quay lại điền tiếp, nên không cần hỏi khi thoát */
+    const DKEY = 'itts-exam-reg-draft' + (old ? '-' + old.id : '');
+    let saved = null; try { saved = JSON.parse(localStorage.getItem(DKEY) || 'null'); } catch (e) { saved = null; }
+    const fresh = () => old ? JSON.parse(JSON.stringify(old)) : { exam: '', center: '', session: '', test: '', shift: '', info: { fullName: p.name || '', nationality: 'Việt Nam', idType: 'CCCD', pickup: 'self' }, photo: '', idFront: '', idBack: '', useDate: !p.examDate };
+    let F = saved && saved.F ? saved.F : fresh();
+    let step = saved && saved.F ? saved.step : old ? 2 : 0, city = '', errs = {}, restored = !!(saved && saved.F);
+    let I = F.info;
+    let tmr = 0;
+    const draft = (now) => { clearTimeout(tmr); const w = () => { try { localStorage.setItem(DKEY, JSON.stringify({ F, step, at: Date.now() })); } catch (e) { try { localStorage.setItem(DKEY, JSON.stringify({ F: Object.assign({}, F, { photo: '', idFront: '', idBack: '' }), step, at: Date.now() })); } catch (x) { /* bộ nhớ đầy */ } } }; if (now) w(); else tmr = setTimeout(w, 300); };
+    const dropDraft = () => { clearTimeout(tmr); localStorage.removeItem(DKEY); };
     const C = () => center(F.center);
     const field = (k, label, attrs, hint) => `<div class="field${errs[k] ? ' er-bad' : ''}"><label for="er-${k}">${label}</label><input id="er-${k}" data-i="${k}" value="${esc(I[k] || '')}" ${attrs || ''}>${errs[k] ? `<small class="er-err">${esc(errs[k])}</small>` : hint ? `<small class="muted">${hint}</small>` : ''}</div>`;
     const select = (k, label, opts, hint) => `<div class="field${errs[k] ? ' er-bad' : ''}"><label for="er-${k}">${label}</label><select id="er-${k}" data-i="${k}"><option value="">Chọn…</option>${opts.map((o) => `<option ${I[k] === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>${errs[k] ? `<small class="er-err">${esc(errs[k])}</small>` : hint ? `<small class="muted">${hint}</small>` : ''}</div>`;
@@ -238,26 +245,32 @@
       Object.assign(r, { exam: F.exam, center: F.center, centerName: c.name, session: F.session, date: s ? s.date : '', test: F.test, shift: F.shift || '', info: I, photo: F.photo, idFront: F.idFront, idBack: F.idBack });
       if (old) { if (r.status === 'fix') r.status = 'received'; r.hist.push({ s: r.status, at: now, note: 'Học viên sửa hồ sơ' }); } else r.hist.push({ s: 'received', at: now, note: 'Học viên gửi hồ sơ' });
       if (!put(r)) return;
+      dropDraft();
       if (s && F.useDate) { A.store.get().profile.examDate = s.date; A.store.save(); }
       A.toast(old ? 'Đã cập nhật hồ sơ' : 'Đã gửi hồ sơ. Trung tâm sẽ liên hệ xác nhận và thu lệ phí.');
-      A._skipGuard = true; location.hash = '#/exam-reg/r/' + r.id;
+      location.hash = '#/exam-reg/r/' + r.id;
     };
     const BODY = [stepExam, stepCenter, stepInfo, stepDocs, stepReview];
     const TIPS = ['Chọn kỳ thi bạn muốn đăng ký.', 'Chọn đơn vị tổ chức và ngày thi còn hạn nộp hồ sơ. Lịch có thể đổi, trung tâm sẽ xác nhận lại.', 'Điền đúng như trên giấy tờ tùy thân. Thông tin này in trên chứng chỉ.', F.exam === 'VSTEP' ? 'Đơn vị tổ chức VSTEP yêu cầu ảnh chân dung và ảnh 2 mặt CCCD.' : 'Aptis không bắt buộc ảnh, nhưng có ảnh CCCD giúp trung tâm đối chiếu nhanh hơn.', 'Kiểm tra lại rồi gửi hồ sơ cho trung tâm.'];
     return {
       title: old ? 'Sửa hồ sơ đăng ký thi' : 'Đăng ký kỳ thi mới', crumb: ['#/exam-reg', 'Đăng ký thi'],
-      guard: () => (step > 0 || F.exam) && !old ? 'Hồ sơ đang điền chưa được gửi sẽ mất.' : null,
+      unmount: () => { if (F.exam) draft(true); },
       html() {
         return `<section class="card pad stack er-wiz"><ol class="er-wsteps">${STEPS.map((t, i) => `<li class="${i < step ? 'done' : i === step ? 'cur' : ''}"><i>${i < step ? A.icon.check(12) : i + 1}</i><span>${t}</span></li>`).join('')}</ol>
+          ${restored ? `<div class="er-restore"><span>${A.icon.check(14)} Đã mở lại hồ sơ bạn đang điền dở. Hồ sơ tự lưu nháp trên máy này, rời trang không mất.</span><button class="btn b-link" data-er-reset>${old ? 'Bỏ thay đổi' : 'Điền lại từ đầu'}</button></div>` : ''}
           <div><h2 style="font-size:20px">${STEPS[step]}${F.exam && step > 0 ? ` · ${F.exam}` : ''}</h2><p class="muted" style="font-size:14px">${TIPS[step]}</p></div>
           ${BODY[step]()}
           <div class="row er-nav">${step > (old ? 2 : 0) ? '<button class="btn b-o" data-nav="-1">Quay lại</button>' : '<span></span>'}<button class="btn b-r" data-nav="1">${step === 4 ? (old ? 'Lưu hồ sơ' : 'Gửi hồ sơ') : 'Tiếp tục'}</button></div></section>`;
       },
       onClick(b) {
+        const r = this._click(b); if (F.exam) draft(); return r;
+      },
+      _click(b) {
+        if (b.dataset.erReset != null) { dropDraft(); F = fresh(); I = F.info; step = old ? 2 : 0; errs = {}; restored = false; return true; }
         if (b.dataset.ex) { if (F.exam !== b.dataset.ex) { F.exam = b.dataset.ex; F.center = ''; F.session = ''; F.test = ''; city = ''; } step = 1; errs = {}; scrollTo(0, 0); return true; }
         if (b.dataset.city != null) { city = b.dataset.city; return true; }
         if (b.dataset.se) { F.center = b.dataset.c; F.session = b.dataset.se; const c = C(); if (!c.tests.includes(F.test)) F.test = c.tests.length === 1 ? c.tests[0] : ''; errs = {}; return true; }
-        if (b.dataset.rm) { F[b.dataset.rm] = ''; return true; }
+        if (b.dataset.rm) { F[b.dataset.rm] = ''; draft(true); return true; }
         if (b.dataset.nav) {
           const d = +b.dataset.nav;
           if (d < 0) { step--; errs = {}; scrollTo(0, 0); return true; }
@@ -266,10 +279,11 @@
           step++; scrollTo(0, 0); return true;
         }
       },
-      onInput(e) { const t = e.target; if (t.dataset.i && t.type !== 'checkbox') { I[t.dataset.i] = t.value; if (t.dataset.i === 'fullName' && F.exam === 'APTIS') { const h = t.parentElement.querySelector('small.muted'); if (h) h.textContent = 'Chứng chỉ Aptis in không dấu: ' + (latin(t.value) || 'NGUYEN VAN A'); } } },
+      onInput(e) { const t = e.target; if (t.dataset.i || t.dataset.f) draft(); if (t.dataset.i && t.type !== 'checkbox') { I[t.dataset.i] = t.value; if (t.dataset.i === 'fullName' && F.exam === 'APTIS') { const h = t.parentElement.querySelector('small.muted'); if (h) h.textContent = 'Chứng chỉ Aptis in không dấu: ' + (latin(t.value) || 'NGUYEN VAN A'); } } },
       onChange(e) {
         const t = e.target;
-        if (t.dataset.up && t.files && t.files[0]) { shrink(t.files[0], t.dataset.up === 'photo' ? 600 : 1000).then((url) => { F[t.dataset.up] = url; delete errs[t.dataset.up]; A.rerenderView(); }).catch(() => A.toast('Không đọc được ảnh này')); return; }
+        if (t.dataset.up && t.files && t.files[0]) { shrink(t.files[0], t.dataset.up === 'photo' ? 600 : 1000).then((url) => { F[t.dataset.up] = url; delete errs[t.dataset.up]; draft(true); A.rerenderView(); }).catch(() => A.toast('Không đọc được ảnh này')); return; }
+        if (t.dataset.f || t.dataset.i) draft();
         if (t.dataset.f) { F[t.dataset.f] = t.type === 'checkbox' ? t.checked : t.value; return t.type === 'checkbox' && false; }
         if (t.dataset.i) { I[t.dataset.i] = t.type === 'checkbox' ? t.checked : t.value; if (['special', 'idType'].includes(t.dataset.i)) return true; }
       }
