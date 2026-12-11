@@ -77,6 +77,7 @@
     }
     return {
       title: 'Nhìn tranh gõ từ vựng',
+      guard: () => (S && qi < S.words.length && (qi > 0 || typed) ? 'Bạn đang làm dở bộ từ này. Thoát ra thì kết quả lượt này sẽ không được lưu.' : null),
       html: () => '<div id="pic-root" class="stack"></div>',
       mount() { root = document.getElementById('pic-root'); draw(); },
       unmount() { A.tts.stop(); },

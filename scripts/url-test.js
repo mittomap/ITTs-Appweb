@@ -59,6 +59,14 @@ const ADMIN_OLD = { '#/s/dash': '#/tong-quan', '#/e/VSTEP_SESSIONS/0': '#/noi-du
     await p.evaluate(() => { App.store.get().unlockAll = false; App.store.save(); });
   }
   check(!errs.length, 'không lỗi JS ' + errs.join(' | ')); errs.length = 0;
+  /* Đang làm dở mà bấm Back trình duyệt hoặc nút quay lại trong app: phải hỏi trước khi thoát */
+  for (const [start, how] of [['#/luyen-tap/luyen-nhanh', 'back'], ['#/luyen-tap/luyen-nhanh', 'app'], ['#/luyen-tap/doc/de-1', 'back'], ['#/luyen-tap/doc/de-1', 'app']]) {
+    await open(BASE + 'index.html#/luyen-tap'); await p.evaluate((h) => { location.hash = h; }, start); await p.waitForTimeout(300);
+    if (how === 'back') await p.goBack(); else await p.click('.crumb a.ib, .exam-bar a.ib');
+    await p.waitForTimeout(300);
+    const dlg = await p.locator('[role=dialog]').count(), h = await p.evaluate(() => location.hash);
+    check(dlg > 0 && h === start, `hỏi trước khi thoát ${start} (${how === 'back' ? 'Back trình duyệt' : 'nút trong app'})`);
+  }
   /* Trang quản trị */
   for (const [r, name] of Object.entries(ADMIN)) {
     await open(BASE + 'admin.html' + r);

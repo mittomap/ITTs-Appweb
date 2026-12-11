@@ -179,7 +179,7 @@
         root = document.getElementById('dr-root'); draw();
         if (daily) tick = setInterval(() => { const el = document.getElementById('dr-t'); if (!el) return; const L = left(); el.lastElementChild.textContent = A.fmt(L); el.classList.toggle('low', L < 60); }, 1000);
       },
-      guard: () => (qi < Q.length && (qi > 0 || pick != null) ? 'Bạn đang làm dở lượt luyện này. Thoát ra thì các câu đã làm vẫn được tính, nhưng lượt này sẽ không hoàn thành.' : null),
+      guard: () => (qi < Q.length ? 'Bạn đang làm dở lượt luyện này. Thoát ra thì các câu đã làm vẫn được tính, nhưng lượt này sẽ không hoàn thành.' : null),
       unmount() { if (tick) clearInterval(tick); A.tts.stop(); },
       onClick(b) {
         const d = b.dataset, cur = Q[qi];
