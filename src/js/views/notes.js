@@ -26,7 +26,7 @@
   A.notesBtns = (S, cls) => { const h = A.notesHas(S), w = A.mistakes ? A.mistakes.count(S) : 0; return (h.vocab ? `<button class="${cls}" data-notes="${S.id}:vocab">${icon.cards(15)} Sổ từ vựng</button>` : '') + (h.grammar ? `<button class="${cls}" data-notes="${S.id}:grammar">${icon.book(15)} Sổ ngữ pháp</button>` : '') + (w ? `<button class="${cls} sn-wrong" data-notes="${S.id}:wrong">${icon.redo(15)} Sổ câu sai <i>${w}</i></button>` : ''); };
   let open = null;
   A.showNotes = (sid, tab) => {
-    const S = A.VSTEP_SESSIONS.find((x) => x.id === sid); if (!S) return;
+    const S = A.findSession(sid); if (!S) return;
     const H = Object.assign({}, A.notesHas(S), { wrong: !!A.mistakes && A.mistakes.items(S).length > 0 });
     if (tab === 'wrong') H.wrong = true; /* mở thẳng Sổ câu sai: luôn hiện tab, kể cả khi chưa sai câu nào */
     if (!H.vocab && !H.grammar && !H.wrong) return;
@@ -35,7 +35,7 @@
     const mf = { sk: 'all', st: 'open' };
     const wrongHTML = () => { const list = A.mistakes.items(S), n = list.filter((x) => x.st === 'open').length;
       return `${n ? `<div class="ws-top"><p class="nt-sum">Còn <b>${n}</b> câu sai trong buổi này</p><button class="btn btn-sm b-r" data-mk="all:${S.id}">${icon.redo(15)} Sửa câu sai <i class="ws-badge">${n}</i></button></div>` : ''}${A.mistakes.listHTML(list, mf, 'ses')}
-        <a class="btn b-o btn-sm" href="${A.url.mistakes()}">${icon.redo(16)} Mở Sổ câu sai của cả khóa</a>`; };
+        <a class="btn b-o btn-sm" href="${A.url.mistakes(A.courseOfSession(S.id))}">${icon.redo(16)} Mở Sổ câu sai của cả khóa</a>`; };
     if (open) open.close();
     const prev = document.activeElement;
     const el = document.createElement('div'); el.className = 'nt-back';

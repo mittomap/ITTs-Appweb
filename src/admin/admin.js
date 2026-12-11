@@ -109,7 +109,7 @@
 
   /* ---------------- Nhãn tiếng Việt ---------------- */
   const KEY_NAME = {
-    EXAMS: 'Kỳ thi', PATHS: 'Lộ trình khóa theo kỳ thi', VSTEP_FORMAT: 'Cấu trúc đề VSTEP', VSTEP_LEVELS: 'Quy đổi điểm VSTEP', LEVEL_COLORS: 'Màu theo trình độ',
+    COURSE_SESSIONS: 'Nội dung buổi học các khóa khác', EXAMS: 'Kỳ thi', PATHS: 'Lộ trình khóa theo kỳ thi', VSTEP_FORMAT: 'Cấu trúc đề VSTEP', VSTEP_LEVELS: 'Quy đổi điểm VSTEP', LEVEL_COLORS: 'Màu theo trình độ',
     WORD_PIC: 'Hình riêng theo từ', TOPIC_ART: 'Hình & màu chủ đề', POS: 'Từ loại (viết tắt)',
     MENTOR_PRICE: 'Giá một buổi mentor lẻ', MENTOR: 'Mentor theo buổi', MENTOR_MONTHLY: 'Mentor theo tháng',
     MODULE_PRICE: 'Giá mặc định mỗi module', MODULE_OFF: 'Giảm khi mua từ 2 module', DISCOUNT: 'Mức giảm giá khóa học', COMBO: 'Combo chấm bài', RENEW: 'Ưu đãi gia hạn',
@@ -576,11 +576,13 @@
   /* ---------------- Vẽ và điều hướng ---------------- */
   let hlText = '';
   /* Nội dung soạn ở trình soạn trực quan: link cũ (#/noi-dung-buoi/0/parts/2/pages/3, #/de-luyen-tap/4/qs/1...) mở đúng chỗ trong trình soạn */
-  const STUDIO_KEYS = ['SYLLABUS', 'VSTEP_SESSIONS', 'PRACTICE', 'MOCKS'];
+  const STUDIO_KEYS = ['SYLLABUS', 'VSTEP_SESSIONS', 'COURSE_SESSIONS', 'PRACTICE', 'MOCKS'];
   function studioHash(key, path) {
     const n = (i) => (typeof path[i] === 'number' ? path[i] : null), MAIN = A.MAIN_COURSE || 'vstep-b1';
     const tail = (...xs) => xs.filter((x) => x != null).map((x) => '/' + x).join('');
     if (key === 'VSTEP_SESSIONS') return '#/soan/khoa-hoc/' + MAIN + (n(0) != null ? tail(n(0), path[1] === 'parts' ? n(2) : null, path[1] === 'parts' && path[3] === 'pages' && n(2) != null ? n(4) : null) : '');
+    if (key === 'COURSE_SESSIONS') { const cid = path[0], S = cid != null && n(1) != null && (W.COURSE_SESSIONS[cid] || [])[n(1)], si = S ? (W.SYLLABUS[cid] || []).findIndex((r) => String(r[0]) === String(S.no)) : -1;
+      return '#/soan/khoa-hoc' + (cid != null ? '/' + encodeURIComponent(cid) + (si >= 0 ? tail(si, path[2] === 'parts' ? n(3) : null, path[2] === 'parts' && path[4] === 'pages' && n(3) != null ? n(5) : null) : '') : ''); }
     if (key === 'SYLLABUS') return '#/soan/khoa-hoc' + (path[0] != null ? '/' + encodeURIComponent(path[0]) + (n(1) != null ? '/' + n(1) : '') : '');
     if (key === 'PRACTICE') { const t = n(0) != null && W.PRACTICE[n(0)]; return '#/soan/luyen-tap' + (t ? '/' + t.skill + '/' + n(0) + (path[1] === 'qs' && n(2) != null ? '/' + n(2) : '') : ''); }
     const mi = n(0), T = mi != null && W.MOCKS[mi]; if (!T) return '#/soan/thi-thu';

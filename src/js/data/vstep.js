@@ -215,7 +215,19 @@
     { no: 8, title: 'Mock test', focus: 'Thi thử 4 kỹ năng · Speaking Part 3' }
   ];
 
-  A.findSession = (id) => A.VSTEP_SESSIONS.find((s) => s.id === id);
+  /* Nội dung buổi của các khóa khác khóa chính: { mã khóa: [buổi, ...] }, buổi gắn với dòng lộ trình qua số buổi (no) */
+  A.COURSE_SESSIONS = A.COURSE_SESSIONS || {};
+  const MAINC = () => A.MAIN_COURSE || 'vstep-b1';
+  const okS = (s) => s && typeof s === 'object' && Array.isArray(s.parts);
+  A.sessionsOf = (cid) => (cid === MAINC() ? A.VSTEP_SESSIONS : (((A.COURSE_SESSIONS || {})[cid]) || []).filter(okS));
+  A.courseOfSession = (id) => { if (A.VSTEP_SESSIONS.some((s) => s.id === id)) return MAINC(); const C = A.COURSE_SESSIONS || {}; return Object.keys(C).find((k) => k !== MAINC() && (C[k] || []).some((s) => okS(s) && s.id === id)) || null; };
+  A.findSession = (id) => { const c = A.courseOfSession(id); return c ? A.sessionsOf(c).find((s) => s.id === id) : undefined; };
+  /* Khóa có bài học để vào học: khóa chính, hoặc khóa đã soạn ít nhất một buổi */
+  A.courseHasLessons = (c) => !!c && (c.id === MAINC() ? !!c.content || A.VSTEP_SESSIONS.length > 0 : A.sessionsOf(c.id).length > 0);
+  /* Vị trí buổi trong trình soạn (#/soan/khoa-hoc/<khóa>/<vị trí>): khóa chính theo thứ tự buổi, khóa khác theo dòng lộ trình cùng số buổi */
+  A.studioSi = (cid, S) => (cid === MAINC() ? A.VSTEP_SESSIONS.indexOf(S) : ((A.SYLLABUS || {})[cid] || []).findIndex((r) => String(r[0]) === String(S.no)));
+  /* Các dòng lộ trình chưa có nội dung, hiện "Đang cập nhật" */
+  A.upcomingOf = (cid) => { if (cid === MAINC()) return A.VSTEP_UPCOMING || []; const ss = A.sessionsOf(cid); return ((A.SYLLABUS || {})[cid] || []).filter((r) => !ss.some((s) => String(s.no) === String(r[0]))).map((x) => ({ no: x[0], title: x[1], focus: x[2] })); };
   /* Trải phẳng các trang của một buổi: [{pi, gi, page}] */
   A.flatPages = (s) => { const out = []; s.parts.forEach((p, pi) => p.pages.forEach((page, gi) => out.push({ pi, gi, page }))); return out; };
 })(window.App);

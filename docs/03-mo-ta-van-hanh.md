@@ -114,7 +114,7 @@ Khi có máy chủ thật: thay bằng CI (build + test + deploy) và tên miề
 
 `content.js` áp nội dung theo thứ tự: nội dung gốc trong `src/js/data` → `ITTS_CONTENT` (đã xuất bản) → bản nháp (chỉ máy admin, khi bật xem trước). Nhóm nội dung sửa được: `A.CONTENT_KEYS` trong `src/js/content.js`. Trước khi áp, `A.contentOK` kiểm tra hình dạng dữ liệu; nhóm nào hỏng (sửa tay, bản cũ) thì bỏ qua và dùng nội dung gốc, không làm trắng trang.
 
-Thay nội dung lớn bằng code (thêm buổi mới): thêm mục vào `A.VSTEP_SESSIONS` trong `src/js/data/vstep.js` theo mẫu (5 phần, mỗi phần có `tips` và `pages`), rồi build.
+Thay nội dung lớn bằng code (thêm buổi mới): khóa chính (B1) thêm mục vào `A.VSTEP_SESSIONS` trong `src/js/data/vstep.js`; khóa khác thêm vào `A.COURSE_SESSIONS[<mã khóa>]` (một file `src/js/data/sessions-<mã khóa>.js` tự khởi tạo `A.COURSE_SESSIONS = A.COURSE_SESSIONS || {}`, khai báo trong `dev.html` sau `vstep.js`). Buổi của khóa khác gắn với dòng lộ trình `A.SYLLABUS[<mã khóa>]` qua số buổi (`no` = cột đầu của dòng), `id` buổi duy nhất toàn app; mảng xếp theo `no` tăng dần. Rồi build.
 
 ## 7. Sơ đồ URL
 

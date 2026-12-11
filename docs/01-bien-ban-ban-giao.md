@@ -65,7 +65,7 @@ Lưu ý: hai artifact là hai nguồn khác nhau, nên **bản nháp và dữ li
 
 ## 5. Nội dung đã có
 
-- Khóa có bài học: **VSTEP B1** (`A.VSTEP_SESSIONS` trong `src/js/data/vstep.js`). Các khóa khác (VSTEP A2/B2/C1, IELTS, APTIS) mới có thông tin khóa và lộ trình buổi (`src/js/data/roadmap.js`), các buổi chưa soạn hiện "đang cập nhật".
+- Bài học theo khóa: **VSTEP B1** ở `A.VSTEP_SESSIONS` (`src/js/data/vstep.js`); mọi khóa khác ở `A.COURSE_SESSIONS[<mã khóa>]` (soạn được ngay ở trình soạn, mỗi buổi gắn với dòng lộ trình qua số buổi). Buổi chưa soạn hiện "đang cập nhật". Hàm dùng chung: `A.sessionsOf(cid)`, `A.findSession(id)` (mọi khóa), `A.upcomingOf(cid)`, `A.courseHasLessons(c)`, `A.studioSi(cid, S)`.
 - Đề luyện tập: `src/js/data/practice.js`, `practice2.js`, `extra.js`.
 - Đề thi thử: `src/js/data/mock1.js` … `mock4.js` (bậc 3–5), `mock5.js` (A2).
 - Từ vựng theo topic, bộ tranh, câu mẫu, bài shadowing, bài chép.

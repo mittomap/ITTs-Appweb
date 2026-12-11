@@ -44,7 +44,8 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Mở khóa:** phần sau mở khi phần trước đúng ≥ 90% số trang; buổi sau mở khi buổi trước đạt 90% (`S.unlockAll` để mở hết khi thử).
 - **File chính:** `src/js/views/lesson.js`, `src/js/views/pages.js` (trang chủ, danh sách khóa, chi tiết khóa), dữ liệu `src/js/data/courses.js`, `vstep.js`, `roadmap.js`.
 - **Dữ liệu:** `S.lessons[<mã buổi>]` (đáp án, phần, tim, combo, ghi chú hỏi giáo viên, `done`), `S.lastLesson`.
-- **Giới hạn:** chỉ VSTEP B1 có bài; quyền sở hữu khóa (`owned`) là dữ liệu mẫu; Viết/Nói tự chấm.
+- **Bài học mọi khóa:** khóa nào có buổi đã soạn (`COURSE_SESSIONS`) thì trang khóa hiện danh sách buổi, vào học từng phần như B1, có Sổ câu sai riêng (`#/khoa-hoc/<khóa>/so-cau-sai`). Khóa chưa mua chỉ hiện bài học khi xem trước trong trình soạn hoặc bật Sửa trực tiếp.
+- **Giới hạn:** quyền sở hữu khóa (`owned`) là dữ liệu mẫu; Viết/Nói tự chấm.
 
 ### 2. Flashcard và Sổ tay
 - **Mô tả:** Thẻ từ lật xem nghĩa trong buổi; Sổ tay của buổi (Sổ từ vựng, Sổ ngữ pháp) mở dạng ngăn bên phải. Bộ sưu tập từ vựng theo topic, Sổ tay từ cá nhân.
@@ -169,7 +170,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Mô tả:** `admin.html`. Nhóm mục: Tổng quan (bảng điều khiển, Phản ánh, Tốc độ học), Soạn nội dung (Khóa học & buổi học, Luyện tập, Thi thử, Dạng câu hỏi), Thông tin khóa & kỳ thi (Khóa học, Giới thiệu khóa, Thông tin kỳ thi), Từ vựng, Module, Gói & giá, Đăng ký thi (hồ sơ, đơn vị, lịch thi), Bạn đồng hành, Hệ thống (Xuất bản & sao lưu, Lịch sử thay đổi).
 - **File chính:** `src/admin/admin.js`, `admin.css`, `guard.js` (bảng lỗi thay cho trang trắng), `flag.js` / `flag-standalone.js`.
 - **Dữ liệu:** `itts-admin-draft` (bản nháp nội dung), `itts-admin-log` (lịch sử), `itts-admin-pub` (bản đã đánh dấu xuất bản), `itts-admin-preview` (bật xem trước bản nháp trên app cùng máy).
-- **Mỗi loại nội dung chỉ một chỗ sửa:** lộ trình buổi (`SYLLABUS`), nội dung buổi (`VSTEP_SESSIONS`), đề luyện tập (`PRACTICE`), đề thi thử (`MOCKS`) chỉ soạn ở trình soạn. Các mục bảng cũ của 4 khóa này đã ẩn khỏi menu (`hidden: true` trong `SECTIONS`); link cũ và kết quả tìm kiếm (`#/noi-dung-buoi/0/~parts/2/~pages/1`, `#/de-luyen-tap/4/~qs/1`, `#/de-thi-thu/2`, `#/lo-trinh-buoi`) tự chuyển sang đúng chỗ trong trình soạn (`studioHash` trong `admin.js`).
+- **Mỗi loại nội dung chỉ một chỗ sửa:** lộ trình buổi (`SYLLABUS`), nội dung buổi (`VSTEP_SESSIONS` cho B1, `COURSE_SESSIONS` cho khóa khác), đề luyện tập (`PRACTICE`), đề thi thử (`MOCKS`) chỉ soạn ở trình soạn. Các mục bảng cũ của 4 khóa này đã ẩn khỏi menu (`hidden: true` trong `SECTIONS`); link cũ và kết quả tìm kiếm (`#/noi-dung-buoi/0/~parts/2/~pages/1`, `#/de-luyen-tap/4/~qs/1`, `#/de-thi-thu/2`, `#/lo-trinh-buoi`) tự chuyển sang đúng chỗ trong trình soạn (`studioHash` trong `admin.js`).
 - **Giới hạn:** không đăng nhập; ai có link đều vào được (`noindex` chỉ để tránh bị tìm thấy).
 
 ### 23. Trình soạn nội dung trực quan
@@ -183,7 +184,8 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Giữ đúng kiểu dữ liệu:** ô chữ gắn với mảng (ví dụ bài đọc nhiều đoạn của đề A2 `text: []`) hiện thành mỗi dòng một đoạn và ghi lại thành mảng (`data-ty="lines"`); chạm vào ô trống không tạo trường mới. Kiểm thử: chạm 4.980 ô trên 356 màn hình không làm đổi dữ liệu.
 - **File chính:** `src/admin/studio.js`, `studio.css`, `src/js/pv.js`.
 - **Dữ liệu:** `itts-admin-draft`, giao diện `itts-studio-ui`.
-- **Giới hạn:** chỉ VSTEP B1 có nội dung buổi (`VSTEP_SESSIONS` ánh xạ theo vị trí với lộ trình khóa chính); các khóa khác mới sửa được lộ trình và thông tin khóa. Bài nghe là lời đọc máy (TTS), chưa tải file âm thanh.
+- **Soạn buổi cho mọi khóa:** buổi chưa có nội dung hiện nút **Thêm phần** (bắt đầu với một phần) hoặc **Tạo khung 5 phần**; sau đó sửa phần và hoạt động y như B1 (thêm, nhân bản, kéo đổi thứ tự, chuyển hoạt động sang phần khác, xem trước, tìm nhanh, báo lỗi). Khóa khác soạn buổi bất kỳ, không cần theo thứ tự; xóa dòng lộ trình thì nội dung buổi đó cũng xóa (có Hoàn tác).
+- **Giới hạn:** riêng B1 (`VSTEP_SESSIONS` ánh xạ theo vị trí) vẫn phải soạn buổi theo thứ tự. Bài nghe là lời đọc máy (TTS), chưa tải file âm thanh.
 
 ### 24. Sửa trực tiếp tại giao diện
 - **Mô tả:** Trên app học viên, bật công tắc **Sửa trực tiếp tại giao diện** trên thanh trên cùng (màn vừa hiện "Sửa trực tiếp", điện thoại chỉ còn biểu tượng, nhãn đầy đủ trong chú thích); trang có nội dung soạn được hiện nút "Sửa trang này", mở ngăn bên phải chứa trình soạn (`studio.js?embed=1`) trỏ đúng mục đang xem. Sửa đến đâu trang cập nhật đến đó, lưu vào bản nháp trên máy.

@@ -38,7 +38,7 @@
   const openOf = (S) => items(S).filter((x) => x.st === 'open');
   A.mistakes.items = items;
   A.mistakes.count = (S) => openOf(S).length;
-  A.mistakes.total = () => A.VSTEP_SESSIONS.reduce((n, S) => n + openOf(S).length, 0);
+  A.mistakes.total = (cid) => (cid ? A.sessionsOf(cid) : A.VSTEP_SESSIONS).reduce((n, S) => n + openOf(S).length, 0);
 
   const answerText = (q) => (q.kind === 'match' ? q.pairs.map((x) => x[0] + ' – ' + x[1]).join(' · ') : q.opts ? q.opts[q.a] : q.a || '');
   const prompt = (q) => (q.kind === 'theory' || q.kind === 'dialogue' ? q.p || q.instr : q.p || q.instr || '');
@@ -103,19 +103,20 @@
   }, true);
 
   /* Trang toàn khóa: mọi câu sai của mọi buổi, lọc theo buổi / kỹ năng / trạng thái */
-  A.views.mistakes = () => {
+  A.views.mistakes = (cid0) => {
+    const cid = cid0 || A.MAIN_COURSE, CN = A.courseName(A.findCourse(cid));
     const f = Object.assign({ ses: 'all', sk: 'all', st: 'open' }, JSON.parse(sessionStorage.getItem('itts-mk') || '{}'));
     const keep = () => sessionStorage.setItem('itts-mk', JSON.stringify(f));
     return {
-      title: 'Sổ câu sai', crumb: ['#/khoa-hoc/' + A.MAIN_COURSE, A.courseName(A.findCourse(A.MAIN_COURSE))],
-      path: () => A.url.mistakes(),
+      title: 'Sổ câu sai', crumb: ['#/khoa-hoc/' + cid, CN],
+      path: () => A.url.mistakes(cid),
       html() {
-        const SS = A.VSTEP_SESSIONS.filter((S) => items(S).length);
+        const SS = A.sessionsOf(cid).filter((S) => items(S).length);
         if (f.ses !== 'all' && !SS.some((S) => S.id === f.ses)) f.ses = 'all';
         const list = (f.ses === 'all' ? SS : SS.filter((S) => S.id === f.ses)).reduce((a, S) => a.concat(items(S)), []);
         const open = list.filter((x) => x.st === 'open').length, one = f.ses !== 'all' && A.findSession(f.ses);
         return `<div class="stack ws-page">
-          <section class="card pad ws-head"><div><div class="eyebrow">Khóa ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}</div><h2>Sổ câu sai</h2><p class="muted">Mọi câu bạn làm sai trong các buổi học đều nằm ở đây, kèm đáp án đúng và giải thích. Làm lại cho tới khi đúng thì câu tự sang mục Đã xong.</p></div>
+          <section class="card pad ws-head"><div><div class="eyebrow">Khóa ${esc(CN)}</div><h2>Sổ câu sai</h2><p class="muted">Mọi câu bạn làm sai trong các buổi học đều nằm ở đây, kèm đáp án đúng và giải thích. Làm lại cho tới khi đúng thì câu tự sang mục Đã xong.</p></div>
             ${one && open ? `<button class="btn b-r" data-mk="all:${one.id}">${icon.redo(16)} Sửa câu sai Buổi ${one.no} <i class="ws-badge">${open}</i></button>` : ''}</section>
           ${SS.length > 1 ? `<div class="ws-f">${[['all', 'Mọi buổi']].concat(SS.map((S) => [S.id, 'Buổi ' + S.no])).map((x) => `<button class="ws-chip" data-mkf="ses:${x[0]}" aria-pressed="${f.ses === x[0]}">${x[1]}</button>`).join('')}</div>` : ''}
           <div class="card pad">${A.mistakes.listHTML(list, f, 'all')}</div></div>`;

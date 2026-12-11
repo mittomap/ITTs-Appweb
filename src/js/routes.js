@@ -20,10 +20,10 @@
     courses: () => '#/khoa-hoc',
     course: (cid) => '#/khoa-hoc/' + cid,
     /* Sổ câu sai của khóa: gom câu sai mọi buổi */
-    mistakes: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/so-cau-sai',
+    mistakes: (cid) => '#/khoa-hoc/' + (cid || A.MAIN_COURSE || 'vstep-b1') + '/so-cau-sai',
     /* part: số thứ tự phần (0..), bằng số phần của buổi là trang Tự đánh giá */
     lesson: (sid, part) => {
-      const s = sess(sid), base = '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/' + (s ? 'buoi-' + s.no : 'buoi-' + sid);
+      const s = sess(sid), base = '#/khoa-hoc/' + ((A.courseOfSession && A.courseOfSession(sid)) || A.MAIN_COURSE || 'vstep-b1') + '/' + (s ? 'buoi-' + s.no : 'buoi-' + sid);
       if (part == null || !s) return base;
       return base + (part >= s.parts.length ? '/tu-danh-gia' : '/phan-' + (part + 1));
     },
@@ -56,7 +56,7 @@
 
   /* Đọc các đoạn có mã nội dung trong link mới */
   A.routeIds = {
-    session: (n) => { const s = (A.VSTEP_SESSIONS || []).find((x) => String(x.no) === n); return s ? s.id : null; },
+    session: (n, cid) => { const s = ((A.sessionsOf && cid ? A.sessionsOf(cid) : A.VSTEP_SESSIONS) || []).find((x) => String(x.no) === n); return s ? s.id : null; },
     exam: (skSlug, slug) => { const sk = SKR[skSlug]; if (!sk) return null; const id = idOf(slug, sk); return (A.PRACTICE || []).some((x) => x.id === id) ? id : decodeURIComponent(slug); },
     drill: (slug) => QTR[slug] || slug,
     mock: (slug) => { const id = idOf(slug, 'mock'); return (A.MOCKS || []).some((x) => x.id === id) ? id : decodeURIComponent(slug); },

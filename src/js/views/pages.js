@@ -16,7 +16,7 @@
     return { total, right, doneN, pct: total ? right / total : 0, done: !!L.done, started: doneN > 0 };
   };
   /* Buổi sau mở khi buổi trước đạt từ 90% số trang đúng */
-  A.sessionUnlocked = (i) => !!store.get().unlockAll || i === 0 || A.sessionStats(A.VSTEP_SESSIONS[i - 1]).pct >= 0.9;
+  A.sessionUnlocked = (i, S) => !!store.get().unlockAll || i === 0 || (S = S || A.VSTEP_SESSIONS, !S[i - 1] || A.sessionStats(S[i - 1]).pct >= 0.9);
   A.skillProgress = () => {
     const out = { listening: [0, 0], reading: [0, 0], writing: [0, 0], speaking: [0, 0] };
     const map = (q) => q.kind === 'speak' ? 'speaking' : q.kind === 'write' ? 'writing' : q.audio || q.kind === 'dialogue' ? 'listening' : 'reading';
@@ -72,21 +72,21 @@
     onClick(b) { if (A.planClick && A.planClick(b)) return true; }
   });
   A.courseProgress = (c) => {
-    if (!c.content) return 0;
-    const S = A.VSTEP_SESSIONS, tot = S.reduce((x, y) => x + A.sessionStats(y).right, 0), all = S.reduce((x, y) => x + A.sessionStats(y).total, 0);
-    return Math.round(tot / all * 100);
+    if (!A.courseHasLessons(c)) return 0;
+    const S = A.sessionsOf(c.id), tot = S.reduce((x, y) => x + A.sessionStats(y).right, 0), all = S.reduce((x, y) => x + A.sessionStats(y).total, 0);
+    return all ? Math.round(tot / all * 100) : 0;
   };
   const lvl = (c, big) => `<span class="lvl${big ? ' big' : ''}" style="--lc:${A.LEVEL_COLORS[c.target] || '#334155'}"><small>${esc(c.lvlLabel || "Đầu ra")}</small><b>${esc(c.target)}</b></span>`;
   A.levelBadge = lvl;
   /* Thẻ khóa: bìa (tranh, không chữ) + tên khóa (kỳ thi và trình độ chỉ ghi một lần ở đây) + trạng thái, khóa đã sở hữu có tiến độ */
   A.courseCard = (c, detail) => {
     const p = A.courseProgress(c);
-    const status = !c.owned ? `<span class="tag t-gray">Chưa mua</span>` : c.content ? `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>` : `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>`;
+    const status = !c.owned ? `<span class="tag t-gray">Chưa mua</span>` : A.courseHasLessons(c) ? `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>` : `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>`;
     const info = detail ? `<div class="c-info"><div><small>Số buổi</small><b>${c.sessions} buổi</b></div><div><small>Mỗi buổi</small><b>2 giờ</b></div><div><small>Mục tiêu</small><b>${esc(c.targetName)}</b></div><div><small>Thang điểm</small><b>${esc(c.band)}</b></div></div>` : `<p class="c-band">${c.targetName.includes(c.target) ? '' : esc(c.targetName) + ' · '}${esc(c.band)}</p>`;
     const foot = !c.owned
       ? `<div class="price"><div class="pr-l"><b>${A.money(A.salePrice(c))}</b><div class="pr-old"><s>${A.money(c.price)}</s><em>−${Math.round(A.DISCOUNT * 100)}%</em></div><small class="muted">${c.sessions} buổi · 2 giờ/buổi</small></div><span class="btn b-r btn-sm">Mua ngay</span></div>`
-      : c.content
-        ? `<div class="stack" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${A.VSTEP_SESSIONS.length} buổi đang mở · ${A.VSTEP_UPCOMING.length} buổi đang cập nhật</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div><span class="btn b-r c-go">Vào khóa học ${icon.next()}</span>`
+      : A.courseHasLessons(c)
+        ? `<div class="stack" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${A.sessionsOf(c.id).length} buổi đang mở · ${A.upcomingOf(c.id).length} buổi đang cập nhật</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div><span class="btn b-r c-go">Vào khóa học ${icon.next()}</span>`
         : `<div class="stack" style="gap:10px;margin-top:auto"><span class="muted" style="font-size:13px">Nội dung đang cập nhật, bài học sẽ mở khi sẵn sàng.</span><span class="btn b-o c-go">Xem khóa ${icon.next()}</span></div>`;
     return `<a class="course-card${c.owned ? ' owned' : ' other'}" href="#/khoa-hoc/${c.id}">${A.courseCover(c)}
       <div class="c-head"><h3>${esc(A.courseName(c))}</h3>${status}</div>
@@ -134,18 +134,21 @@
   A.views.course = (id) => {
     const c = A.findCourse(id);
     if (!c) return A.views.notFound();
-    if (!c.content) return soon(c);
+    /* Khóa có bài học: học viên đã mua thì vào học; người soạn (xem trước, sửa trực tiếp) luôn thấy bài học */
+    if (!A.courseHasLessons(c) || (!c.owned && !c.content && !A.PV && !(A.adminMode && A.adminMode()))) return soon(c);
+    const VS = c.exam === 'VSTEP';
     let filter = sessionStorage.getItem('itts-ctab-' + c.id) || 'all', allSes = false;
     return {
       title: A.courseName(c), crumb: ['#/khoa-hoc', 'Khóa học'], edit: () => '#/soan/khoa-hoc/' + c.id,
       html() {
-        const S = A.VSTEP_SESSIONS;
+        const S = A.sessionsOf(c.id), UP = A.upcomingOf(c.id);
         const tot = S.reduce((s, x) => s + A.sessionStats(x).right, 0), all = S.reduce((s, x) => s + A.sessionStats(x).total, 0);
-        const p = Math.round(tot / all * 100);
-        const tabs = [['all', 'Bài học'], ['info', 'Thông tin khóa'], ['format', 'Cấu trúc đề'], ['levels', 'Thang điểm']];
+        const p = all ? Math.round(tot / all * 100) : 0;
+        const tabs = [['all', 'Bài học'], ['info', 'Thông tin khóa']].concat(VS ? [['format', 'Cấu trúc đề'], ['levels', 'Thang điểm']] : []);
+        if (!tabs.some((t) => t[0] === filter)) filter = 'all';
         let main = '';
         if (filter === 'all') {
-          main = `<div class="path">${S.map((s, i) => sessionRow(s, i)).join('')}${A.VSTEP_UPCOMING.map((u) => `
+          main = `<div class="path">${S.map((s, i) => sessionRow(s, i, S)).join('')}${UP.map((u) => `
             <div class="sess locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(16)}</span></span><div class="tx"><span class="k">Buổi ${u.no} · Đang cập nhật</span><b>${esc(u.title)}</b><small>${esc(u.focus)}</small></div></div>`).join('')}</div>`;
         } else if (filter === 'info') {
           main = A.courseDetail(c, allSes);
@@ -157,11 +160,11 @@
         }
         return `
         <section class="course-hero">
-          <div><div class="row" style="justify-content:flex-start;gap:10px"><span class="tag t-grn">${icon.check(13)} Đã sở hữu</span><span class="tag t-gray">${c.sessions} buổi · 2 giờ/buổi</span></div><div class="row" style="justify-content:flex-start;gap:14px;flex-wrap:nowrap;margin-top:10px">${A.levelBadge(c, true)}<h2 style="margin:0">${esc(A.courseName(c))}<small class="h-sub">${esc(c.targetName)} · ${esc(c.band)}</small></h2></div><p>${esc(c.short)} Mỗi buổi gồm 5 phần: Vocabulary, Noticing, Grammar, Practice và VSTEP, kèm đáp án giải thích và tự đánh giá.</p>
+          <div><div class="row" style="justify-content:flex-start;gap:10px">${c.owned ? `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>` : '<span class="tag t-gray">Chưa mua · đang xem trước</span>'}<span class="tag t-gray">${c.sessions} buổi · 2 giờ/buổi</span></div><div class="row" style="justify-content:flex-start;gap:14px;flex-wrap:nowrap;margin-top:10px">${A.levelBadge(c, true)}<h2 style="margin:0">${esc(A.courseName(c))}<small class="h-sub">${esc(c.targetName)} · ${esc(c.band)}</small></h2></div><p>${esc(c.short)} ${c.id === A.MAIN_COURSE ? 'Mỗi buổi gồm 5 phần: Vocabulary, Noticing, Grammar, Practice và VSTEP, kèm đáp án giải thích và tự đánh giá.' : 'Mỗi buổi gồm nhiều phần, đi lần lượt từng hoạt động, kèm đáp án giải thích và tự đánh giá.'}</p>
             <div class="facts">${Object.keys(A.skillMeta).map((k) => { const m = A.skillMeta[k]; return `<span class="tag ${m.tag}">${icon[m.icon](14)} ${m.name}</span>`; }).join('')}</div></div>
           <div class="ring lg" style="--p:${p}"><span>${p}%<small>hoàn thành</small></span></div>
         </section>
-        <div class="row c-tabs"><div class="filters" role="group" aria-label="Mục">${tabs.map((t) => `<button data-filter="${t[0]}" aria-pressed="${filter === t[0]}">${t[1]}</button>`).join('')}</div>${A.mistakes ? (() => { const w = A.mistakes.total(); return `<a class="btn btn-sm b-o ws-link" href="${A.url.mistakes()}">${icon.redo(15)} Sổ câu sai${w ? ` <i>${w}</i>` : ''}</a>`; })() : ''}</div>
+        <div class="row c-tabs"><div class="filters" role="group" aria-label="Mục">${tabs.map((t) => `<button data-filter="${t[0]}" aria-pressed="${filter === t[0]}">${t[1]}</button>`).join('')}</div>${A.mistakes ? (() => { const w = A.mistakes.total(c.id); return `<a class="btn btn-sm b-o ws-link" href="${A.url.mistakes(c.id)}">${icon.redo(15)} Sổ câu sai${w ? ` <i>${w}</i>` : ''}</a>`; })() : ''}</div>
         ${main}`;
       },
       onClick(b) {
@@ -171,8 +174,8 @@
       }
     };
   };
-  function sessionRow(s, i) {
-    const st = A.sessionStats(s), open = A.sessionUnlocked(i), pct = Math.round(st.pct * 100);
+  function sessionRow(s, i, SS) {
+    const st = A.sessionStats(s), open = A.sessionUnlocked(i, SS), pct = Math.round(st.pct * 100);
     const state = !open ? 'locked' : pct >= 90 ? 'passed' : st.started ? 'doing' : 'new';
     const inner = !open ? icon.lock(16) : state === 'passed' ? icon.check(18) : pct + '%';
     const badge = { locked: `${icon.lock(13)} Cần đạt 90% Buổi ${i}`, passed: `${icon.check(13)} Đã đạt ${pct}%`, doing: `Đang học · ${pct}% đúng`, new: 'Sẵn sàng' }[state];
@@ -208,7 +211,7 @@
     sessions.forEach((s) => { const L = store.get().lessons[s.id] || {}, parts = L.parts || {}; s.parts.forEach((p, pi) => p.pages.forEach((q, gi) => { const k = map(q); out[k][1]++; if ((parts[pi] || { res: {} }).res[gi]) out[k][0]++; })); });
     return out;
   };
-  const courseSessions = (c) => c.id === A.MAIN_COURSE ? A.VSTEP_SESSIONS : [];
+  const courseSessions = (c) => A.sessionsOf(c.id);
   A.views.progress = () => {
     const owned = A.COURSES.filter((c) => c.owned);
     let cid = sessionStorage.getItem('itts-prog-c'); if (!owned.find((c) => c.id === cid)) cid = (owned.find((c) => c.id === A.MAIN_COURSE) || owned[0] || {}).id;
