@@ -43,19 +43,19 @@
   A.courseCover = (c) => {
     const ex = (A.EXAMS[c.exam] || {}).color || '#E11D2A', lv = A.LEVEL_COLORS[c.target] || '#334155';
     if (c.cover) return `<div class="c-cover has-img" style="--cx:${ex}"><img src="${A.esc(c.cover)}" alt="" loading="lazy" onerror="this.parentNode.classList.remove('has-img');this.remove()"></div>`;
-    const n = STEP[c.target] || 3, pid = 'cvd-' + String(c.id).replace(/[^\w-]/g, '');
+    const n = STEP[c.target] || 3;
     const steps = [0, 1, 2, 3, 4].map((i) => {
-      const x = 340 + i * 44, h = 30 + i * 24, y = 186 - h, on = i < n, top = i === n - 1;
+      const x = 340 + i * 44, h = 26 + i * 22, y = 196 - h, on = i < n, top = i === n - 1;
       return `<rect class="cv-st${on ? ' on' : ''}${top ? ' top' : ''}" x="${x}" y="${y}" width="44" height="${h + 30}" rx="${top ? 6 : 2}"/>`;
     }).join('');
-    const fx = 340 + (n - 1) * 44 + 22, fy = 186 - (30 + (n - 1) * 24);
+    const fx = 340 + (n - 1) * 44 + 22, fy = 196 - (26 + (n - 1) * 22);
     const spots = [[86, 76, -8], [196, 128, 6], [262, 62, 5], [112, 156, -5]];
     const icons = spots.map(([x, y, r], i) => `<g transform="translate(${x} ${y}) rotate(${r})"><circle class="cv-ic" r="29"/><path class="cv-ip" transform="scale(1.45) translate(-12 -12)" d="${SKILL_ICONS[i]}"/></g>`).join('');
-    return `<div class="c-cover" style="--cx:${ex};--cl:${lv}" aria-hidden="true"><svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">
-      <defs><pattern id="${pid}" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" class="cv-dot"/></pattern></defs>
-      <rect width="600" height="200" fill="url(#${pid})" class="cv-dots"/><circle class="cv-o1" cx="540" cy="-10" r="120"/>
-      <path class="cv-trail" d="M60 190 C 150 170, 220 175, 300 150 S 330 130, ${fx - 30} ${fy - 4}"/>
-      ${icons}${steps}
+    /* Nền chấm và vòng tròn vẽ bằng CSS; biểu tượng kỹ năng neo trái, bậc thang + cờ luôn nằm trọn ở góc phải dưới,
+       co theo chiều cao bìa, nên cờ và logo không bao giờ bị cắt ở mọi trình độ và mọi cỡ màn hình. */
+    return `<div class="c-cover" style="--cx:${ex};--cl:${lv}" aria-hidden="true"><svg class="cv-bg" viewBox="40 20 270 180" preserveAspectRatio="xMinYMid meet">${icons}</svg>
+      <svg class="cv-climb" viewBox="250 0 350 200" preserveAspectRatio="xMaxYMax meet">
+      <path class="cv-trail" d="M250 196 C 280 186, 300 180, 318 168 S ${fx - 60} ${fy + 4}, ${fx - 30} ${fy - 4}"/>${steps}
       <g class="cv-flag" transform="translate(${fx} ${fy})"><path d="M0 0v-54" class="cv-pole"/><path d="M1 -54h56l-10 20 10 20H1z" class="cv-fl"/><image href="assets/favicon.png" x="6" y="-51" width="34" height="34"/></g></svg></div>`;
   };
   A.courseName = (c) => c.title || c.exam + ' ' + c.target;
