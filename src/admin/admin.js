@@ -12,6 +12,10 @@
   const KEYS = A.CONTENT_KEYS, DEF = A.CONTENT_DEFAULTS;
   /* Bản đã xuất bản: file content-data.js trên website, cộng mốc “đã xuất bản” ghi trên máy này */
   const PUB = Object.assign({}, (() => { try { return JSON.parse(localStorage.getItem('itts-admin-pub') || '{}'); } catch (e) { return {}; } })(), A.CONTENT_PUBLISHED || {});
+  /* Trang admin độc lập (artifact riêng) đặt window.ITTS_APP_URL là link app học viên; chạy cạnh app thì dùng index.html. */
+  const APP_URL = window.ITTS_APP_URL || '';
+  const appHref = (hash) => esc((APP_URL || 'index.html') + (APP_URL ? '' : hash));
+  const appTarget = APP_URL ? ' target="_blank" rel="noopener"' : '';
   const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || '') || d; } catch (e) { return d; } };
   let DRAFT = readJSON(DK, {});
   const base = (k) => (k in PUB ? PUB[k] : DEF[k]);
@@ -215,8 +219,8 @@
       <div class="ad-scrim" data-a="menu"></div>
       <div class="ad-main"><header class="ad-top"><button class="ad-ib ad-menu" data-a="menu" aria-label="Mở menu">${IC.menu}</button>
         <label class="ad-search">${IC.search}<input id="ad-q" type="search" placeholder="Tìm trong toàn bộ nội dung…" value="${esc(q)}" autocomplete="off" aria-label="Tìm trong toàn bộ nội dung"></label>
-        <label class="ad-prev" title="Bật để app trên máy này dùng bản nháp"><input type="checkbox" data-a="preview" ${localStorage.getItem(PK) !== '0' ? 'checked' : ''}><span>Xem trước bản nháp</span></label>
-        <a class="ad-btn ghost" href="index.html">${IC.ext} Mở app</a></header>
+        ${APP_URL ? '' : `<label class="ad-prev" title="Bật để app trên máy này dùng bản nháp"><input type="checkbox" data-a="preview" ${localStorage.getItem(PK) !== '0' ? 'checked' : ''}><span>Xem trước bản nháp</span></label>`}
+        <a class="ad-btn ghost" href="${appHref('')}"${appTarget}>${IC.ext} Mở app</a></header>
         <main class="ad-content" id="ad-content">${main}</main>
         ${dk.length ? `<div class="ad-save" role="region" aria-label="Thay đổi chưa lưu"><span><b>${dk.length}</b> mục có thay đổi chưa lưu: ${dk.map((k) => esc(KEY_NAME[k] || k)).join(', ')}</span><div><button class="ad-btn ghost" data-a="revert">${IC.undo} Hoàn tác</button><button class="ad-btn pri" data-a="save">Lưu thay đổi</button></div></div>` : ''}
       </div>`;
@@ -390,11 +394,11 @@
     const canOpen = (r) => r.key && KEYS.includes(r.key) && Array.isArray(r.path) && get(r.key, r.path) !== undefined;
     return `<div class="ad-ph"><div><h1>Phản ánh của học viên</h1><p class="ad-mute">Học viên bấm “Phản ánh” ở từng câu, hoạt động hoặc bài thi. Mỗi phản ánh kèm vị trí để mở đúng nội dung cần sửa. Bản demo chưa có máy chủ nên chỉ thấy phản ánh gửi từ trình duyệt này.</p></div></div>
       <div class="ad-chips" role="group" aria-label="Lọc theo trạng thái">${[['all', 'Tất cả', all.length]].concat(RST.map((x) => [x[0], x[1], cnt(x[0])])).map((x) => `<button class="ad-chip" data-a="rpf" data-f="${x[0]}" aria-pressed="${rpFilter === x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('')}</div>
-      <section class="ad-card flush"><div class="ad-scroll"><table class="ad-tbl ad-rp"><thead><tr><th>Thời gian</th><th>Vị trí</th><th>Lỗi</th><th>Mô tả của học viên</th><th>Trạng thái</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
+      <section class="ad-card flush"><div class="ad-scroll"><table class="ad-tbl ad-rp"><thead><tr><th>Thời gian</th><th>Vị trí</th><th>Loại phản hồi</th><th>Mô tả của học viên</th><th>Trạng thái</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
       ${list.map((r) => `<tr><td class="ad-nowrap">${esc(new Date(r.at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }))}</td>
         <td><b>${esc(r.where)}</b>${r.q ? `<br><small class="ad-mute">Câu ${esc(r.q)}</small>` : ''}</td><td>${esc(r.reason)}</td><td>${r.text ? esc(r.text) : '<span class="ad-mute">(không có)</span>'}</td>
         <td><select class="ad-in ad-st" data-rp="${esc(r.id)}" aria-label="Trạng thái">${RST.map((x) => `<option value="${x[0]}" ${r.status === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></td>
-        <td class="act"><div class="ad-ra">${canOpen(r) ? `<a class="ad-btn ghost sm" href="${enc(r.key, r.path)}">${IC.edit} Sửa nội dung</a>` : ''}<a class="ad-ib" href="index.html${esc(r.link || '')}" aria-label="Xem trong app">${IC.ext}</a><button class="ad-ib danger" data-a="rpdel" data-id="${esc(r.id)}" aria-label="Xóa phản ánh">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="6" class="ad-empty">${rpFilter === 'new' ? 'Không có phản ánh mới.' : 'Không có phản ánh nào.'}</td></tr>`}</tbody></table></div></section>`;
+        <td class="act"><div class="ad-ra">${canOpen(r) ? `<a class="ad-btn ghost sm" href="${enc(r.key, r.path)}">${IC.edit} Sửa nội dung</a>` : ''}<a class="ad-ib" href="${appHref(r.link || '')}"${appTarget} aria-label="Xem trong app">${IC.ext}</a><button class="ad-ib danger" data-a="rpdel" data-id="${esc(r.id)}" aria-label="Xóa phản ánh">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="6" class="ad-empty">${rpFilter === 'new' ? 'Không có phản ánh mới.' : 'Không có phản ánh nào.'}</td></tr>`}</tbody></table></div></section>`;
   }
 
   /* ---------------- Tìm kiếm toàn bộ ---------------- */
