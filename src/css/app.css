@@ -1737,3 +1737,93 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .clk-note { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--bg); color: var(--mute); font-size: 14px; line-height: 1.5; }
 .clk-note.bad { background: var(--badT); color: var(--redI); border: 1px solid currentColor; }
 .clk-tag { font-style: normal; font-size: 11px; padding: 2px 7px; margin-left: 4px; vertical-align: 1px; }
+
+/* ---------- Lộ trình đến ngày thi ---------- */
+.pl-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.pl-cta>div{flex:1 1 280px}
+.pl-cta h3{font-size:18px;margin:4px 0}
+.pl-cta p{font-size:14px}
+.pl-home{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start}
+.pl-count{display:flex;flex-direction:column;align-items:center;justify-content:center;width:104px;height:104px;border-radius:50%;background:var(--redT);color:var(--redI);text-decoration:none;text-align:center;flex:none}
+.pl-count b{font-size:34px;line-height:1;font-weight:700}
+.pl-count small{font-size:11.5px;font-weight:600;line-height:1.25;margin-top:4px}
+.pl-count.big{width:124px;height:124px}.pl-count.big b{font-size:42px}
+.pl-today h3{font-size:18px;margin-top:2px}
+.pl-today>.row{align-items:flex-end}
+.pl-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pl-t{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft2)}
+.pl-t.ok{background:var(--grnT);border-color:transparent}
+.pl-t.ok .pl-tt b{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent);color:var(--mute)}
+.pl-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--card);color:var(--mute);flex:none;border:1px solid var(--line)}
+.pl-t.ok .pl-ic{background:var(--grn);color:#fff;border-color:transparent}
+.pl-tt{flex:1;display:flex;flex-direction:column;gap:2px}
+.pl-tt b{font-size:15px;font-weight:600}
+.pl-tt small{font-size:12.5px;color:var(--mute)}
+.pl-t .btn{flex:none}
+.pl-miss,.pl-warn,.pl-ok{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-top:10px;color:var(--mute)}
+.pl-warn{color:var(--amb);background:var(--ambT);padding:10px 12px;border-radius:12px}
+.pl-ok{color:var(--grnI)}
+.pl-hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
+.pl-sum h2{font-size:clamp(20px,2.4vw,26px);margin-top:6px}
+.pl-ph{display:flex;gap:6px}
+.pl-ph>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pl-ph i{height:10px;border-radius:6px;background:var(--red);margin-bottom:6px}
+.pl-ph .ph1 i{background:var(--pur)}.pl-ph .ph2 i{background:var(--org)}
+.pl-ph b{font-size:14px}
+.pl-ph small{font-size:12px;color:var(--mute)}
+.pl-week{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pl-day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pl-day.rest{background:var(--soft2)}
+.pl-dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.pl-dh small{color:var(--mute);font-size:12.5px}
+.pl-day ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.pl-day li{display:flex;gap:8px;align-items:baseline}
+.pl-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--line2);transform:translateY(-1px)}
+.pl-dot.k-learn{background:var(--red)}.pl-dot.k-reading{background:var(--pur)}.pl-dot.k-listening{background:var(--blu)}
+.pl-dot.k-writing{background:var(--amb)}.pl-dot.k-speaking{background:var(--org)}.pl-dot.k-mock{background:var(--ink)}
+.pl-dot.k-drill{background:var(--grn)}
+.pl-all summary{cursor:pointer}
+.pl-all .pl-week{margin-top:14px}
+.pl-lb{font-size:14px;font-weight:600;color:var(--ink2)}
+.pl-wd button{min-width:48px}
+.pf-plan{font-size:13px;font-weight:600;text-decoration:none;margin-top:2px}
+@media (max-width:640px){
+  .pl-home{grid-template-columns:1fr}
+  .pl-home .pl-count{width:auto;height:auto;border-radius:14px;flex-direction:row;gap:10px;padding:10px 16px;justify-content:flex-start}
+  .pl-home .pl-count small br{display:none}
+  .pl-hero{grid-template-columns:auto minmax(0,1fr)}
+  .pl-hero>.mascot{display:none}
+  .pl-count.big{width:96px;height:96px}.pl-count.big b{font-size:32px}
+  .pl-ph{flex-direction:column}
+  .pl-ph>div{flex:none!important}
+  .pl-t{flex-wrap:wrap}
+  .pl-tt{flex:1 1 160px}
+}
+
+/* ---------- Nhận xét thời gian làm bài ---------- */
+.tm-wrap{max-width:1100px;margin:0 auto 18px;padding:0 4px}
+.tm-box{display:flex;flex-direction:column;gap:14px}
+.tm-h{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.tm-h b{font-size:16px}
+.tm-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tm-tile{background:var(--soft2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.tm-tile b{font-size:20px;font-weight:700}
+.tm-tile small{font-size:12px;color:var(--mute);line-height:1.3}
+.tm-tile.bad b{color:var(--bad)}.tm-tile.good b{color:var(--grnI)}
+.tm-slow small{font-size:12.5px;font-weight:600;color:var(--mute)}
+.tm-slow div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tm-slow span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--grnT);color:var(--grnI)}
+.tm-slow span.no{background:var(--badT);color:var(--bad)}
+.tm-tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tm-tips li{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.55}
+.tm-tips svg{flex:none;margin-top:3px;color:var(--amb)}
+.tm-tab{width:100%;border-collapse:collapse;font-size:14px}
+.tm-tab th,.tm-tab td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.tm-tab tr:first-child th,.tm-tab tr:first-child td{border-top:0}
+.tm-tab th{width:70px}.tm-tab td:nth-child(2){white-space:nowrap}
+.tm-tab td:last-child{color:var(--mute)}
+@media (max-width:640px){
+  .pl-t{flex-wrap:nowrap;align-items:flex-start}
+  .pl-t .btn{height:36px;padding:0 12px}
+  .pl-t .pl-tick{font-size:12.5px}
+}

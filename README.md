@@ -18,10 +18,11 @@ Có thể đăng lên GitHub Pages (Settings › Pages › Deploy from branch) �
 | Đường dẫn | Trang |
 |---|---|
 | `#/` | Trang chủ: mục tiêu ngày, chuỗi ngày học, XP, chọn khóa học |
+| `#/plan` | Lộ trình đến ngày thi: chia buổi học, đề luyện, thi thử ra từng ngày theo ngày thi, mục tiêu, số phút mỗi ngày; việc chưa xong tự dồn sang ngày sau |
 | `#/course/vstep` | Khóa VSTEP: lộ trình các buổi (mở khóa ≥ 90%), cấu trúc đề, thang điểm |
 | `#/course/ielts`, `#/course/aptis` | Trang "Sắp ra mắt" |
 | `#/learn/v1` | Trang học một buổi (bố cục theo bản phác thảo) |
-| `#/practice`, `#/exam/:id` | Luyện đề theo kỹ năng, có đồng hồ |
+| `#/practice`, `#/exam/:id` | Luyện đề theo kỹ năng, có đồng hồ; làm có bộ đếm thì màn kết quả có Nhận xét thời gian làm bài (câu tốn giờ, câu làm vội rồi sai, đổi đúng thành sai, lời khuyên). Thi thử cũng có nhận xét này theo từng phần |
 | `#/progress` | Tiến độ theo kỹ năng, XP 7 ngày, lịch sử luyện đề |
 | `#/profile` | Tên, bậc mục tiêu, ngày thi, mục tiêu XP, giao diện sáng/tối |
 

@@ -55,6 +55,7 @@
           <div class="acts"><a class="btn b-r" href="#/learn/${ns.id}">${ss.started ? 'Học tiếp' : 'Bắt đầu'} Buổi ${ns.no} →</a><a class="btn b-o" href="#/practice">Luyện tập</a></div></div>
         ${cam('hi', 120)}
       </section>
+      ${A.planCard ? A.planCard() : ''}
       ${A.accountCard()}
       <section class="card pad bd-home"><div class="row"><h2 style="font-size:18px">Bạn đồng hành</h2><a class="btn b-link" href="#/profile/buddy">Xem phong cách từng bé ›</a></div>${A.buddyChips()}${A.buddySay('hi', new Date().getDate())}</section>
       <div class="grid g-3">
@@ -66,7 +67,8 @@
         <div class="sec-h"><h2>Khóa học của bạn</h2><a class="muted" style="font-size:14px" href="#/courses">Xem tất cả</a></div>
         <div class="grid g-2">${A.COURSES.filter((c) => c.owned).map((c) => A.courseCard(c)).join('')}</div>
       </section>`;
-    }
+    },
+    onClick(b) { if (A.planClick && A.planClick(b)) return true; }
   });
   A.courseProgress = (c) => {
     if (!c.content) return 0;
@@ -271,7 +273,7 @@
         <div class="form">
           <div class="field"><label for="f-name">Tên hiển thị</label><input id="f-name" data-f="name" value="${esc(p.name)}" placeholder="Ví dụ: Lan" autocomplete="nickname"></div>
           <div class="field"><label for="f-target">Trình độ mục tiêu</label><select id="f-target" data-f="target">${['B1', 'B2', 'C1'].map((x) => `<option ${x === p.target ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
-          <div class="field"><label for="f-date">Ngày thi dự kiến</label><input id="f-date" type="date" data-f="examDate" value="${esc(p.examDate)}"></div>
+          <div class="field"><label for="f-date">Ngày thi dự kiến</label><input id="f-date" type="date" data-f="examDate" value="${esc(p.examDate)}"><a class="pf-plan" href="#/plan">Xem lộ trình đến ngày thi ›</a></div>
           <div class="field"><label for="f-goal">Mục tiêu XP mỗi ngày</label><select id="f-goal" data-f="dailyGoal">${[30, 50, 100, 150].map((x) => `<option value="${x}" ${x === +p.dailyGoal ? 'selected' : ''}>${x} XP</option>`).join('')}</select></div>
         </div></section>
       <section class="card pad stack"><h2 style="font-size:18px">Giao diện</h2>

@@ -54,9 +54,13 @@
     if (!T) return A.views.notFound();
     if (T.secs) return A.views.mockA2(T);
     const LI = listenItems(T), RI = readItems(T);
-    const fresh = () => ({ sec: -1, left: SECS.map((s) => s.mins * 60), pL: {}, pR: {}, played: {}, texts: ['', ''], tab: 0, st: 0, self: {}, at: null });
-    let D = load(id) || fresh(), root, tick = null, run = null, playing = null, sp = null, sure = false;
+    const tmBlank = () => ({ L: A.tm.blank(), R: A.tm.blank(), tab: { R: [0, 0, 0, 0], W: [0, 0] }, mk: 0 });
+    const fresh = () => ({ sec: -1, left: SECS.map((s) => s.mins * 60), pL: {}, pR: {}, played: {}, texts: ['', ''], tab: 0, st: 0, self: {}, at: null, tm: tmBlank() });
+    let D = load(id) || fresh(); D.tm = D.tm || tmBlank(); let root, tick = null, run = null, playing = null, sp = null, sure = false;
     const save = () => { try { localStorage.setItem(KEY(id), JSON.stringify(D)); } catch (e) { /* bỏ qua */ } };
+    /* Thời gian đã dùng của phần đang thi (theo đồng hồ làm bài); cộng dồn thời gian cho bài đọc / task viết đang mở */
+    const el = (s) => SECS[s].mins * 60 - D.left[s];
+    const acct = () => { const s = D.sec; if (s !== 1 && s !== 2) return; const e = el(s), k = s === 1 ? 'R' : 'W', t = D.tab || 0; D.tm.tab[k][t] = (D.tm.tab[k][t] || 0) + Math.max(0, e - (D.tm.mk || 0)); D.tm.mk = e; if (s === 1) A.tm.mark(D.tm.R, e); };
     const stop = () => { if (run) run(); run = null; if (tick) clearInterval(tick); tick = null; A.tts.stop(); playing = null; if (sp && sp.t) clearInterval(sp.t); sp = null; };
     const right = (items, picks) => items.filter((q, i) => picks[i] === q.a).length;
     const scoreL = () => half(right(LI, D.pL) / 35 * 10), scoreR = () => half(right(RI, D.pR) / 40 * 10);
@@ -125,6 +129,13 @@
         <ul class="mk-ul"><li>Làm lần lượt Nghe → Đọc → Viết → Nói. Nộp phần nào thì không quay lại phần đó.</li><li>Mỗi đoạn nghe chỉ phát một lần, nên đeo tai nghe và chuẩn bị trước.</li><li>Hết giờ phần nào, hệ thống tự nộp phần đó.</li><li>Thoát ra hoặc tải lại trang vẫn giữ nguyên bài đang làm.</li></ul>
         <button class="btn b-r" data-act="start">Bắt đầu thi</button></div></div>`;
     }
+    function tmReview() {
+      const tm = D.tm, lim = (k) => SECS[k].mins * 60, used = (k) => Math.min(lim(k), Math.max(0, el(k)));
+      const SL = A.tm.mcq(tm.L, LI, D.pL, lim(0), used(0), true), SR = A.tm.mcq(tm.R, RI, D.pR, lim(1), used(1), false);
+      const pass = T.R.map((p, pi) => { const ids = RI.map((q, i) => i).filter((i) => RI[i].pass === pi); return { t: tm.tab.R[pi] || 0, n: ids.length, r: ids.filter((i) => D.pR[i] === RI[i].a).length }; });
+      const tasks = T.W.map((w, i) => ({ t: tm.tab.W[i] || 0, w: A.words(D.texts[i]), min: w.min }));
+      return A.tm.mock({ L: { S: SL }, R: { S: SR, pass }, W: { used: used(2), limit: lim(2), tasks } });
+    }
     function result() {
       const L = scoreL(), R = scoreR(), W = D.self.W, S = D.self.S;
       const all = W != null && S != null ? half((L + R + W + S) / 4) : null, fl = A.clk.note(A.clk.sum(D.clk));
@@ -133,7 +144,7 @@
       const rev = D.rev || 'L';
       return `<div class="stack mk-res"><section class="card pad score">${cam(all == null ? 'happy' : all >= 4 ? 'happy' : 'sad', 84)}<div><div class="eyebrow">Kết quả thi thử</div><div class="big">${all == null ? '…' : all.toFixed(1)}<small style="font-size:20px;color:var(--mute)">/10</small></div><p class="muted">${all == null ? 'Tự chấm Viết và Nói để xem điểm tổng và trình độ ước tính.' : (/^Chưa/.test(A.mockBand(all)) ? A.mockBand(all) : 'Ước tính ' + A.mockBand(all)) + '. Điểm tổng là trung bình 4 kỹ năng, làm tròn 0,5.'}</p></div><div class="chips" style="margin-left:auto"><button class="btn b-o" data-act="again">Thi lại</button><a class="btn b-r" href="#/mock">Đề khác</a></div></section>
         ${fl}<div class="mk-scores">${box('Nghe', 'listening', L, '<small>' + right(LI, D.pL) + '/35 câu đúng</small>')}${box('Đọc', 'reading', R, '<small>' + right(RI, D.pR) + '/40 câu đúng</small>')}${box('Viết', 'writing', W, pick('W'))}${box('Nói', 'speaking', S, pick('S'))}</div>
-        <div class="mk-note-row"><p class="muted mk-note">Nghe và Đọc quy đổi tuyến tính sang thang 10 (bảng quy đổi chính thức có thể khác đôi chút). Viết và Nói hãy tự chấm theo tiêu chí và bài mẫu bên dưới, hoặc gửi cho Tutor chấm.</p>${A.comboBtn()}</div>
+        <div class="mk-note-row"><p class="muted mk-note">Nghe và Đọc quy đổi tuyến tính sang thang 10 (bảng quy đổi chính thức có thể khác đôi chút). Viết và Nói hãy tự chấm theo tiêu chí và bài mẫu bên dưới, hoặc gửi cho Tutor chấm.</p>${A.comboBtn()}</div>${tmReview()}
         <div class="mk-tabs">${[['L', 'Xem lại Nghe'], ['R', 'Xem lại Đọc'], ['W', 'Bài Viết + bài mẫu']].map((x) => `<button data-rev="${x[0]}" aria-pressed="${rev === x[0]}">${x[1]}</button>`).join('')}</div>
         ${rev === 'L' ? listening(true) : rev === 'R' ? reading(true) : writing(true)}</div>`;
     }
@@ -157,7 +168,7 @@
       } });
     }
     function nextSec() {
-      stop(); sure = false; D.sec++; D.tab = 0;
+      stop(); acct(); sure = false; D.sec++; D.tab = 0; D.tm.mk = 0;
       if (D.sec === 4) finish();
       save(); draw(false); scrollTo({ top: 0 }); startTimer();
     }
@@ -190,13 +201,13 @@
       onClick(b) {
         const d = b.dataset;
         if (d.act === 'start') { D.sec = 0; D.tab = 0; save(); draw(false); startTimer(); return; }
-        if (d.l && D.sec === 0) { const [i, k] = d.l.split(':').map(Number); D.pL[i] = k; sure = false; save(); }
-        else if (d.r && D.sec === 1) { const [i, k] = d.r.split(':').map(Number); D.pR[i] = k; sure = false; save(); }
+        if (d.l && D.sec === 0) { const [i, k] = d.l.split(':').map(Number); A.tm.pick(D.tm.L, i, k, D.pL[i], el(0)); D.pL[i] = k; sure = false; save(); }
+        else if (d.r && D.sec === 1) { const [i, k] = d.r.split(':').map(Number); A.tm.pick(D.tm.R, i, k, D.pR[i], el(1)); D.pR[i] = k; sure = false; save(); }
         else if (d.lgo != null) { const i = +d.lgo; D.tab = LI[i].part - 1; draw(); const el = root.querySelector(`[data-l^="${i}:"]`); if (el) el.closest('.eq, .mk-sub').scrollIntoView({ block: 'center' }); return; }
-        else if (d.rgo != null) { const i = +d.rgo; D.tab = RI[i].pass; draw(); const el = document.getElementById('rq' + i); if (el) el.scrollIntoView({ block: 'center' }); return; }
-        else if (d.tab != null) { D.tab = +d.tab; sure = false; save(); draw(false); scrollTo({ top: 0 }); return; }
+        else if (d.rgo != null) { const i = +d.rgo; if (RI[i].pass !== (D.tab || 0)) acct(); D.tab = RI[i].pass; draw(); const el = document.getElementById('rq' + i); if (el) el.scrollIntoView({ block: 'center' }); return; }
+        else if (d.tab != null) { if (D.sec < 4) acct(); D.tab = +d.tab; sure = false; save(); draw(false); scrollTo({ top: 0 }); return; }
         else if (d.rev) { D.rev = d.rev; D.tab = 0; save(); }
-        else if (d.act === 'nexttab') { D.tab = (D.tab || 0) + 1; save(); draw(false); scrollTo({ top: 0 }); return; }
+        else if (d.act === 'nexttab') { acct(); D.tab = (D.tab || 0) + 1; save(); draw(false); scrollTo({ top: 0 }); return; }
         else if (d.play) {
           const g = d.play;
           if (playing === g) { A.tts.stop(); playing = null; }
