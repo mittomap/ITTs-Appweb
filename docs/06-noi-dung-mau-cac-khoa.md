@@ -17,6 +17,9 @@ Nội dung buổi học do trung tâm tự soạn (Claude soạn theo yêu cầu
 | VSTEP B1 | `data/vstep.js` (buổi 1–2) + `src/js/data/sessions-vstep-b1.js` (buổi 3–30) | 30/30 | 15 Mini Mock, 16 điều kiện loại 2 + chữa Mini Mock; 25, 28 Full Mock; 26, 29 chữa Mock; 27 clinic; 30 tổng kết. **Buổi 1–2 là bài cũ làm từ bài mẫu (All about you, Comparing places), chưa khớp tên lộ trình buổi 1–2 (Kỳ nghỉ; Tả ảnh, viết đoạn)**: anh quyết giữ hay soạn lại theo lộ trình |
 | VSTEP B2 | `src/js/data/sessions-vstep-b2.js` | 36/36 | 12 Mini Test; 18, 30, 35 Mock; 19, 31, 36 chữa Mock; 25, 32, 33 clinic. Ngữ pháp theo unit Destination B2 ghi trong course map; unit từ vựng thì chọn điểm ngữ pháp B2 phù hợp (ghi ở mục G của buổi) |
 | VSTEP Luyện đề | `src/js/data/sessions-vstep-ld.js` | 12/12 | Buổi A (lẻ): Chiến lược + Nghe 3 phần + Đọc 2 bài rút gọn; buổi B (chẵn): Viết 2 task + Nói 3 phần + Chữa lỗi; buổi 12 có thêm kế hoạch đến ngày thi. Đề đầy đủ vẫn dùng bộ đề sách và mục Thi thử |
+| APTIS A2 (GĐ1 Foundation) | `src/js/data/sessions-aptis-a2.js` | 24/24 | 11, 21 ôn tập; 12 kiểm tra giữa giai đoạn; 22 Mini Test 1 (Core, Đọc, Nghe); 23 Mini Test 2 (Nói, Viết); 24 tổng kết, xét chuyển GĐ2 |
+
+Lộ trình từng buổi của 4 khóa APTIS (trước đây chưa có) nằm ở `src/js/data/syllabus-aptis.js`, nạp sau `roadmap.js`; tên buổi, mục tiêu theo Syllabus Aptis nội bộ.
 
 Mỗi file gán `A.COURSE_SESSIONS['<mã khóa>']` (B1 nối tiếp `A.VSTEP_SESSIONS`), nằm ngay sau `data/vstep.js` trong `dev.html`. Số buổi (`no`) khớp dòng lộ trình `SYLLABUS[<mã khóa>]`.
 
@@ -80,3 +83,17 @@ Chung cho mọi khóa:
 - Buổi 10, bài mẫu Task 1: vé xe buýt Hà Nội "dưới 10.000 đồng", Hà Nội "đã có metro"; câu gõ nối nhận Although / Though / Even though / While / Whilst.
 - Buổi 12, Task 1: gọi quản lý bằng tên ("Dear Mr Long") theo thói quen công sở Việt Nam, đáp án kết thư "Yours sincerely".
 - Bài mẫu Task 2 buổi 2, 4 dài 256 từ, vừa trên mức 250.
+
+### APTIS A2
+- Mọi câu Core và Nghe đúng 3 phương án; Đọc P3, P4 có 4 phương án (tên 4 người / 4 tiêu đề).
+- Buổi 3, 20: Đọc P4 là bản nhập môn (4 đoạn, 4 tiêu đề), chưa đủ 7 đoạn / 8 tiêu đề như đề thật.
+- Buổi 4, 12: Đọc P1 khe 1 kiểm tra dạng động từ hơn là nghĩa (đề thật thiên về nghĩa).
+- Buổi 6: "at the weekend" (Anh–Anh), có ghi chú "on the weekend" (Mỹ); câu gõ nhận take/catch/get.
+- Buổi 9, Đọc P3 "Who enjoys seeing musicians perform?" đáp án Nam (Tuan tự chơi nhạc, dễ bị cãi).
+- Buổi 10, 12, 19: Đọc P2 dùng ô ghép là cả câu, cần xem cách hiện ô dài trên điện thoại.
+- Buổi 15: Nghe P2 làm thành từng câu cho từng người nói (3 lựa chọn), đề thật nối 4 người với 1 danh sách chung.
+- Buổi 17: email trang trọng ghi "luyện thêm" (lộ trình A2 chỉ yêu cầu email thân mật ~50 từ).
+- Buổi 18, 19: ô ghép câu có thể tạo câu lạ nhưng đúng ngữ pháp ("I'd like to dive to learn one day").
+- Buổi 22: chi tiết ghe ở chợ Cái Răng treo hàng trên cây bẹo; buổi 23 giả định câu lạc bộ ở Hà Nội (Ninh Bình gần hơn Hạ Long).
+- Buổi 24: điều kiện chuyển GĐ2 theo syllabus (Core từ 30/50; Nói, Viết P1–2 đủ ý, đúng giờ), dòng Đọc/Nghe "P1–P2 đạt A2" do Claude thêm.
+- Sự thật dùng trong câu: Phú Quốc là đảo lớn nhất, Sa Pa lạnh nhất mùa đông, Đà Lạt mát hơn TP.HCM.

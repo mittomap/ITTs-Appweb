@@ -90,7 +90,7 @@ function checkCourse(label, list) {
       const wp = `${w} · Phần ${pi + 1} (${P.name})`;
       ['key', 'name', 'title'].forEach((k) => { if (blank(P[k])) errs.push(wp + ': thiếu ' + k); });
       if (!(P.pages || []).length) errs.push(wp + ': chưa có hoạt động');
-      const listenPart = /listen|nghe/i.test(P.title + ' ' + P.name) && !/speak|nói|read|đọc|writ|viết/i.test(P.title);
+      const listenPart = /listen|nghe/i.test(P.title + ' ' + P.name) && !/speak|nói|read|đọc|writ|viết|core|grammar|vocab/i.test(P.title);
       (P.pages || []).forEach((pg, gi) => {
         n++;
         const listen = /listening|nghe/i.test(pg.instr || '') || (listenPart && pg.kind === 'mc' && !pg.passage);
