@@ -12,10 +12,15 @@ ESB=${ESBUILD:-"npx --yes esbuild@0.28.2"}
 sed -i -E "s/\?v=[0-9]+/?v=$V/g" dev.html admin.html src/js/app.js
 sed -i -E "s#dist/app(-[0-9]+)?\.(js|css)#dist/app-$V.\2#g" admin.html
 grep -q 'dist/app-[0-9]*\.js[^"]*" onerror' admin.html || sed -i -E 's#(<script src="dist/app-[0-9]+\.js\?v=[0-9]+")>#\1 onerror="if(!/[?\&]r=/.test(location.search))location.replace(location.pathname+\x27?r=\x27+Date.now()+location.hash)">#' admin.html
-# Giữ lại 4 bản đóng gói gần nhất: trang HTML cũ còn trong bộ nhớ đệm (GitHub Pages để đệm tới 10 phút) vẫn tìm thấy file
-# nó trỏ tới, không bị trang trắng. Bản cũ hơn thì xóa.
+# Giữ lại các bản đóng gói trong 2 ngày gần nhất (ít nhất 4 bản): trang HTML cũ còn trong bộ nhớ đệm của trình duyệt
+# (GitHub Pages cho đệm 10 phút, có máy giữ lâu hơn) vẫn tìm thấy đúng file nó trỏ tới, không bị trang trắng
+# khi nhiều người đăng bản mới liên tục. Bản cũ hơn thì xóa.
 rm -f dist/app.js dist/app.css
-ls dist/app-*.js 2>/dev/null | sort | head -n -4 | while read f; do rm -f "$f" "${f%.js}.css"; done
+KEEP_AFTER=$((V - 172800))
+ls dist/app-*.js 2>/dev/null | sort | head -n -4 | while read f; do
+  n=$(basename "$f" .js); n=${n#app-}
+  if [ "$n" -lt "$KEEP_AFTER" ]; then rm -f "$f" "${f%.js}.css"; fi
+done
 mkdir -p dist
 : > dist/app.src.js
 for f in $(grep -o 'src="src/js/[^"?]*' dev.html | sed 's/src="//'); do
