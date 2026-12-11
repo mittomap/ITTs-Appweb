@@ -273,7 +273,7 @@
           <span class="stat" style="color:#E03131">${HEART}<span class="vh">Số tim</span>${ps.hearts}</span>
           <button class="nav" data-act="prev" aria-label="Hoạt động trước" ${ps.qi === 0 ? 'disabled' : ''}>${PREV}</button>
           <button class="nav" data-act="next" aria-label="Hoạt động tiếp theo">${icon.next()}</button></div>
-        <div class="qb"><div class="row" style="align-items:flex-start"><span class="tag up ${KIND[q.kind][1]}">${esc(label)}</span>${ps.redo && ps.redo.includes(ps.qi) ? `<span class="tag t-amb">Làm lại câu sai ${ps.redo.indexOf(ps.qi) + 1}/${ps.redo.length}</span>` : ''}<button class="btn b-link" data-act="askteacher">Hỏi giáo viên câu này</button>${A.reportBtn({ where: `Buổi ${S.no} · Phần ${L.part + 1} (${part().name}) · Hoạt động ${ps.qi + 1}`, key: 'VSTEP_SESSIONS', path: [A.VSTEP_SESSIONS.indexOf(S), 'parts', L.part, 'pages', ps.qi] })}</div>
+        <div class="qb"><div class="row" style="align-items:flex-start"><span class="tag up ${KIND[q.kind][1]}">${esc(label)}</span>${ps.redo && ps.redo.includes(ps.qi) ? `<span class="tag t-amb">Làm lại câu sai ${ps.redo.indexOf(ps.qi) + 1}/${ps.redo.length}</span>` : ''}<div class="qb-acts">${A.askBtn('data-act="askteacher"')}${A.reportBtn({ where: `Buổi ${S.no} · Phần ${L.part + 1} (${part().name}) · Hoạt động ${ps.qi + 1}`, key: 'VSTEP_SESSIONS', path: [A.VSTEP_SESSIONS.indexOf(S), 'parts', L.part, 'pages', ps.qi] })}</div></div>
           <h3>${esc(prompt)}</h3>${G.checked ? '' : A.buddySay('think', ps.qi + L.part)}${sub}${q.s ? `<div class="sent">${esc(q.s)}</div>` : ''}
           ${q.pic && A.art[q.pic] ? `<div class="pic"><div>${A.art[q.pic]()}</div></div>` : ''}
           ${q.kind === 'mc' && (q.passage || q.audio) ? '' : ''}</div>

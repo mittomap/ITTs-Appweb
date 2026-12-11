@@ -12,6 +12,10 @@
   /* where: nhãn cho người đọc; key + path: vị trí nội dung để trang quản trị mở đúng chỗ; ask: cho nhập số câu */
   A.reportBtn = (o, cls) => `<button type="button" class="rp-btn${cls ? ' ' + cls : ''}" data-report='${A.esc(JSON.stringify(o))}' aria-label="Phản ánh lỗi: ${A.esc(o.where)}" title="Phản ánh lỗi nội dung">${FLAG()}<span>Phản ánh</span></button>`;
 
+  /* Nút "Hỏi giáo viên": cùng kiểu với "Phản ánh", icon bong bóng hỏi đáp. attrs: thuộc tính data-* để màn hình tự xử lý bấm */
+  const ASK = (s = 15) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M10 9.6a2.1 2.1 0 1 1 2.6 2c-.4.1-.6.5-.6.9v.6"/><path d="M12 15.9h.01"/></svg>`;
+  A.askBtn = (attrs, cls) => `<button type="button" class="rp-btn ask-btn${cls ? ' ' + cls : ''}" ${attrs} aria-label="Hỏi giáo viên câu này" title="Ghi câu này vào sổ hỏi giáo viên">${ASK()}<span>Hỏi giáo viên</span></button>`;
+
   function open(o) {
     const reasons = A.REPORT_REASONS.map((r, i) => `<label class="rp-r"><input type="radio" name="rp-r" value="${i}" ${i === 0 ? 'checked' : ''}><span>${A.esc(r)}</span></label>`).join('');
     A.dialog({
