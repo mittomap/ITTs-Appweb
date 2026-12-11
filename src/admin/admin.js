@@ -120,7 +120,7 @@
     acc: 'Đáp án chấp nhận', lines: 'Lời thoại', head: 'Tiêu đề cột', rows: 'Hàng', note: 'Ghi chú', bank: 'Ô chữ', type: 'Dạng', from: 'Từ trình độ', to: 'Đến trình độ',
     hours: 'Số giờ học', weeks: 'Số tuần', who: 'Dành cho', can: 'Học xong làm được', books: 'Tài liệu', next: 'Bước tiếp theo', style: 'Phong cách', color: 'Màu chính',
     tint: 'Màu nền', unit: 'Đơn vị bài', href: 'Đường dẫn trong app', trial: 'Số bài dùng thử', use: 'Dùng cho', lv: 'Mức', words: 'Từ vựng', vi: 'Tên tiếng Việt',
-    c1: 'Màu nền 1', c2: 'Màu nền 2', art: 'Hình bìa', months: 'Số tháng', rate: 'Tỉ lệ', mentorMonths: 'Tháng mentor tặng kèm', best: 'Đánh dấu nổi bật', hero: 'Gói chính',
+    cover: 'Ảnh bìa', c1: 'Màu nền 1', c2: 'Màu nền 2', art: 'Hình bìa', months: 'Số tháng', rate: 'Tỉ lệ', mentorMonths: 'Tháng mentor tặng kèm', best: 'Đánh dấu nổi bật', hero: 'Gói chính',
     qty: 'Tính theo số buổi', full: 'Tên đầy đủ', time: 'Thời gian', what: 'Nội dung thi', tip: 'Mẹo', secs: 'Các phần thi', k: 'Kỹ năng', formTitle: 'Tiêu đề biểu mẫu',
     form: 'Biểu mẫu', docs: 'Tài liệu', notices: 'Thông báo', module: 'Khi mua module', combo: 'Khi mua combo', course: 'Khi mua khóa'
   };
@@ -229,14 +229,15 @@
   /* ---------------- Các ô nhập ---------------- */
   const fid = (key, path) => key + ':' + JSON.stringify(path);
   function input(key, path, v, k, label) {
-    const id = 'f' + Math.random().toString(36).slice(2, 9), d = `data-p='${esc(fid(key, path))}'`;
+    const id = 'f' + Math.random().toString(36).slice(2, 9), al = esc(String(label || k || 'Giá trị')), d = `data-p='${esc(fid(key, path))}' aria-label="${al}"`;
     if (typeof v === 'boolean') return `<label class="ad-sw"><input type="checkbox" ${d} ${v ? 'checked' : ''}><i></i><span>${esc(label || '')}</span></label>`;
     if (typeof v === 'number') {
       const help = /price|PRICE|Giá/.test(String(k) + (label || '')) ? `<small class="ad-hint" data-money>${A.money ? esc(A.money(v)) : ''}</small>` : (k === 'rate' || /OFF|DISCOUNT/.test(key) && !path.length) ? `<small class="ad-hint" data-pct>${Math.round(v * 100)}%</small>` : '';
       return `<input id="${id}" class="ad-in num" type="number" step="any" ${d} value="${v}">${help}`;
     }
     const s = v == null ? '' : String(v);
-    if (/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(s)) return `<span class="ad-color"><input type="color" ${d} data-c value="${s.length === 4 ? '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3] : s}"><input class="ad-in" ${d} value="${esc(s)}" spellcheck="false"></span>`;
+    if (/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(s)) return `<span class="ad-color"><input type="color" ${d.replace(/aria-label="([^"]*)"/, 'aria-label="$1 (chọn màu)"')} data-c value="${s.length === 4 ? '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3] : s}"><input class="ad-in" ${d} value="${esc(s)}" spellcheck="false"></span>`;
+    if (k === 'cover') return `<div class="ad-cover"><div class="ad-cv-prev">${s ? `<img src="${esc(s)}" alt="Ảnh bìa hiện tại">` : '<span>Đang dùng bìa mặc định theo màu khóa</span>'}</div><div class="ad-cv-ctl"><input class="ad-in" ${d} value="${esc(s.startsWith('data:') ? '' : s)}" placeholder="Dán link ảnh (https://…)" spellcheck="false"><label class="ad-btn ghost sm">Tải ảnh lên<input type="file" accept="image/*" data-cover hidden></label>${s ? '<button type="button" class="ad-btn ghost sm" data-a="cvclear">Dùng bìa mặc định</button>' : ''}</div><small class="ad-hint">Tỉ lệ khoảng 3:1, ví dụ 1200×400. Ảnh tải lên được thu nhỏ còn 900×300.</small></div>`;
     if (ENUM[k] && ENUM[k].includes(s)) return `<select class="ad-in" ${d}>${ENUM[k].map((o) => `<option value="${o}" ${o === s ? 'selected' : ''}>${esc(k === 'skill' ? SKILL[o] + ' (' + o + ')' : o)}</option>`).join('')}</select>`;
     if (k === 'kind' && KIND[s]) return `<span class="ad-ro">${esc(KIND[s])}</span>`;
     if (s.length > 70 || s.includes('\n') || LONG.includes(k)) return `<textarea class="ad-in ad-ta" rows="${Math.min(12, Math.max(2, Math.ceil(s.length / 90) + (s.split('\n').length - 1)))}" ${d}>${esc(s)}</textarea>`;
@@ -274,7 +275,7 @@
     const searchBox = arr.length > 8 ? `<label class="ad-tsearch">${IC.search}<input data-filt='${esc(fid(key, path))}' placeholder="Lọc ${arr.length} mục…" value="${esc(filt[fid(key, path)] || '')}"></label>` : '';
     const cell = (r, c) => { const v = r[c]; if (c === 'skill') return SKILL[v] || v; if (c === 'kind') return KIND[v] || v; if (typeof v === 'boolean') return v ? '✓' : '–'; if (typeof v === 'number' && /price/i.test(c)) return A.money(v); if (c === 'a' && typeof v === 'number') return 'ABCDEFGH'[v] || v; return v == null ? '' : String(v).slice(0, 80); };
     return `<div class="ad-tbl-wrap" data-key="${key}" data-path='${ap}'><div class="ad-tbar">${searchBox}<span class="ad-cnt">${rows.length}${fq ? '/' + arr.length : ''} mục</span>${addBtn}</div>
-      <div class="ad-scroll"><table class="ad-tbl"><thead><tr><th class="n">#</th>${head.map((h) => `<th>${esc(h)}</th>`).join('')}<th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
+      <div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr><th class="n">#</th>${head.map((h) => `<th>${esc(h)}</th>`).join('')}<th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
       ${rows.map(([r, i]) => {
         const link = enc(key, path.concat(i));
         const cells = inlineTuple ? r.map((v, j) => `<td>${input(key, path.concat(i, j), v, '', head[j])}</td>`).join('') : objs ? cols.map((c, j) => `<td>${j === 0 ? `<a href="${link}">${esc(cell(r, c)) || '<i class="ad-mute">(trống)</i>'}</a>` : esc(cell(r, c))}</td>`).join('') : `<td><a href="${link}">${esc(titleOf(r, i))}</a></td>`;
@@ -287,11 +288,11 @@
     const ks = Object.keys(obj), vals = Object.values(obj), fixed = fixedKeys(key, path), ap = esc(JSON.stringify(path));
     const scal = vals.every(isScalar), strList = vals.every((v) => Array.isArray(v) && v.every((x) => typeof x === 'string'));
     const addK = fixed ? '' : `<div class="ad-addkey"><input class="ad-in" placeholder="Khóa mới" data-newkey aria-label="Khóa mới"><button class="ad-btn ghost sm" data-a="addkey">${IC.plus} Thêm</button></div>`;
-    if (scal) return `<div class="ad-tbl-wrap" data-key="${key}" data-path='${ap}'><div class="ad-scroll"><table class="ad-tbl"><thead><tr><th>Khóa</th><th>Giá trị</th><th class="act"></th></tr></thead><tbody>${ks.map((k) => `<tr><td><b>${esc(keyLabel(key, path, k))}</b></td><td>${input(key, path.concat(k), obj[k], k, k)}</td><td class="act">${fixed ? '' : `<button class="ad-ib danger" data-a="delkey" data-k="${esc(k)}" aria-label="Xóa">${IC.trash}</button>`}</td></tr>`).join('')}</tbody></table></div>${addK}</div>`;
+    if (scal) return `<div class="ad-tbl-wrap" data-key="${key}" data-path='${ap}'><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr><th>Khóa</th><th>Giá trị</th><th class="act"></th></tr></thead><tbody>${ks.map((k) => `<tr><td><b>${esc(keyLabel(key, path, k))}</b></td><td>${input(key, path.concat(k), obj[k], k, k)}</td><td class="act">${fixed ? '' : `<button class="ad-ib danger" data-a="delkey" data-k="${esc(k)}" aria-label="Xóa">${IC.trash}</button>`}</td></tr>`).join('')}</tbody></table></div>${addK}</div>`;
     if (strList && (match('BUDDIES.*.lines', pat(key, path)) || match('BUBBLES.*', pat(key, path)))) return `<div class="ad-groups">${ks.map((k) => `<details class="ad-grp" ${ks.length < 4 ? 'open' : ''}><summary><b>${esc(keyLabel(key, path, k))}</b><span class="ad-cnt">${obj[k].length} câu</span></summary>${scalarList(key, path.concat(k), obj[k], '')}</details>`).join('')}</div>`;
     const cols = vals[0] && typeof vals[0] === 'object' && !Array.isArray(vals[0]) ? Object.keys(vals[0]).filter((c) => isScalar(vals[0][c])).slice(0, 3) : [];
     const sec = !path.length ? SEC[key] : null; const C = (sec && sec.cols) || cols;
-    return `<div class="ad-tbl-wrap" data-key="${key}" data-path='${ap}'><div class="ad-scroll"><table class="ad-tbl"><thead><tr><th>Mục</th>${C.map((c) => `<th>${esc(F[c] || c)}</th>`).join('')}${C.length ? '' : '<th>Tóm tắt</th>'}<th class="act"></th></tr></thead><tbody>${ks.map((k) => { const v = obj[k], link = enc(key, path.concat(k)); return `<tr><td><a href="${link}"><b>${esc(keyLabel(key, path, k))}</b></a></td>${C.length ? C.map((c) => `<td>${esc(c === 'price' ? A.money(v[c]) : v[c] == null ? '' : String(v[c]).slice(0, 80))}</td>`).join('') : `<td class="ad-mute">${Array.isArray(v) ? v.length + ' mục' : esc(titleOf(v, 0))}</td>`}<td class="act"><a class="ad-ib" href="${link}" aria-label="Sửa">${IC.edit}</a>${fixed ? '' : `<button class="ad-ib danger" data-a="delkey" data-k="${esc(k)}" aria-label="Xóa">${IC.trash}</button>`}</td></tr>`; }).join('')}</tbody></table></div>${addK}</div>`;
+    return `<div class="ad-tbl-wrap" data-key="${key}" data-path='${ap}'><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr><th>Mục</th>${C.map((c) => `<th>${esc(F[c] || c)}</th>`).join('')}${C.length ? '' : '<th>Tóm tắt</th>'}<th class="act"></th></tr></thead><tbody>${ks.map((k) => { const v = obj[k], link = enc(key, path.concat(k)); return `<tr><td><a href="${link}"><b>${esc(keyLabel(key, path, k))}</b></a></td>${C.length ? C.map((c) => `<td>${esc(c === 'price' ? A.money(v[c]) : v[c] == null ? '' : String(v[c]).slice(0, 80))}</td>`).join('') : `<td class="ad-mute">${Array.isArray(v) ? v.length + ' mục' : esc(titleOf(v, 0))}</td>`}<td class="act"><a class="ad-ib" href="${link}" aria-label="Sửa">${IC.edit}</a>${fixed ? '' : `<button class="ad-ib danger" data-a="delkey" data-k="${esc(k)}" aria-label="Xóa">${IC.trash}</button>`}</td></tr>`; }).join('')}</tbody></table></div>${addK}</div>`;
   }
 
   /* Form cho một đối tượng hoặc bộ giá trị */
@@ -382,7 +383,7 @@
   }
   function history() {
     const log = readJSON(LK, []).slice().reverse();
-    return `<div class="ad-ph"><div><h1>Lịch sử thay đổi</h1><p class="ad-mute">50 lần lưu gần nhất trên trình duyệt này.</p></div></div><section class="ad-card flush"><div class="ad-scroll"><table class="ad-tbl"><thead><tr><th>Thời gian</th><th>Thay đổi</th></tr></thead><tbody>${log.map((x) => `<tr><td class="ad-nowrap">${esc(new Date(x.at).toLocaleString('vi-VN'))}</td><td>${esc(x.what)}</td></tr>`).join('') || '<tr><td colspan="2" class="ad-empty">Chưa có thay đổi nào.</td></tr>'}</tbody></table></div></section>`;
+    return `<div class="ad-ph"><div><h1>Lịch sử thay đổi</h1><p class="ad-mute">50 lần lưu gần nhất trên trình duyệt này.</p></div></div><section class="ad-card flush"><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr><th>Thời gian</th><th>Thay đổi</th></tr></thead><tbody>${log.map((x) => `<tr><td class="ad-nowrap">${esc(new Date(x.at).toLocaleString('vi-VN'))}</td><td>${esc(x.what)}</td></tr>`).join('') || '<tr><td colspan="2" class="ad-empty">Chưa có thay đổi nào.</td></tr>'}</tbody></table></div></section>`;
   }
 
   /* ---------------- Phản ánh của học viên ---------------- */
@@ -394,7 +395,7 @@
     const canOpen = (r) => r.key && KEYS.includes(r.key) && Array.isArray(r.path) && get(r.key, r.path) !== undefined;
     return `<div class="ad-ph"><div><h1>Phản ánh của học viên</h1><p class="ad-mute">Học viên bấm “Phản ánh” ở từng câu, hoạt động hoặc bài thi. Mỗi phản ánh kèm vị trí để mở đúng nội dung cần sửa. Bản demo chưa có máy chủ nên chỉ thấy phản ánh gửi từ trình duyệt này.</p></div></div>
       <div class="ad-chips" role="group" aria-label="Lọc theo trạng thái">${[['all', 'Tất cả', all.length]].concat(RST.map((x) => [x[0], x[1], cnt(x[0])])).map((x) => `<button class="ad-chip" data-a="rpf" data-f="${x[0]}" aria-pressed="${rpFilter === x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('')}</div>
-      <section class="ad-card flush"><div class="ad-scroll"><table class="ad-tbl ad-rp"><thead><tr><th>Thời gian</th><th>Vị trí</th><th>Loại phản hồi</th><th>Mô tả của học viên</th><th>Trạng thái</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
+      <section class="ad-card flush"><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl ad-rp"><thead><tr><th>Thời gian</th><th>Vị trí</th><th>Loại phản hồi</th><th>Mô tả của học viên</th><th>Trạng thái</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
       ${list.map((r) => `<tr><td class="ad-nowrap">${esc(new Date(r.at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }))}</td>
         <td><b>${esc(r.where)}</b>${r.q ? `<br><small class="ad-mute">Câu ${esc(r.q)}</small>` : ''}</td><td>${esc(r.reason)}</td><td>${r.text ? esc(r.text) : '<span class="ad-mute">(không có)</span>'}</td>
         <td><select class="ad-in ad-st" data-rp="${esc(r.id)}" aria-label="Trạng thái">${RST.map((x) => `<option value="${x[0]}" ${r.status === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></td>
@@ -453,6 +454,11 @@
   root.addEventListener('change', (e) => {
     const t = e.target;
     if (t.dataset.rp) { const L = A.reports(), r = L.find((x) => x.id === t.dataset.rp); if (r) { r.status = t.value; A.saveReports(L); log('Phản ánh “' + r.where + '” → ' + RST.find((x) => x[0] === t.value)[1]); rerender(); } return; }
+    if (t.dataset.cover != null && t.files && t.files[0]) {
+      const box = t.closest('.ad-cover'), inp = box.querySelector('[data-p]'), [key, path] = parseP(inp.dataset.p), img = new Image(), url = URL.createObjectURL(t.files[0]);
+      img.onload = () => { const W2 = 900, H2 = 300, cv = document.createElement('canvas'); cv.width = W2; cv.height = H2; const r = Math.max(W2 / img.width, H2 / img.height), w = img.width * r, h = img.height * r; cv.getContext('2d').drawImage(img, (W2 - w) / 2, (H2 - h) / 2, w, h); URL.revokeObjectURL(url); set(key, path, cv.toDataURL('image/jpeg', 0.78)); markDirty(); rerender(); A.toast('Đã đặt ảnh bìa, bấm Lưu để giữ'); };
+      img.onerror = () => A.toast('Không đọc được ảnh này'); img.src = url; return;
+    }
     if (t.dataset.ans) { const [key, path] = parseP(t.dataset.ans); set(key, path, +t.value); markDirty(); return; }
     if (t.dataset.a === 'preview') { localStorage.setItem(PK, t.checked ? '1' : '0'); A.toast(t.checked ? 'App trên máy này sẽ dùng bản nháp' : 'App trên máy này dùng bản đã xuất bản'); return; }
     if (t.dataset.a === 'import' && t.files[0]) {
@@ -481,6 +487,7 @@
     if (a === 'menu') { document.body.classList.toggle('ad-open'); return; }
     if (a === 'save') return save();
     if (a === 'rpf') { rpFilter = b.dataset.f; return rerender(); }
+    if (a === 'cvclear') { const inp = b.closest('.ad-cover').querySelector('[data-p]'), [key, path] = parseP(inp.dataset.p); set(key, path, ''); markDirty(); rerender(); return; }
     if (a === 'rpdel') { A.dialog({ title: 'Xóa phản ánh này?', html: '<p class="muted">Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.saveReports(A.reports().filter((x) => x.id !== b.dataset.id)); rerender(); } }); return; }
     if (a === 'revert') { dirtyKeys().forEach((k) => { W[k] = clone(saved(k)); }); A.toast('Đã hoàn tác các thay đổi chưa lưu'); return goExisting(); }
     if (a === 'reset') { A.dialog({ title: 'Đưa về nội dung gốc?', html: `<p class="muted">${esc(KEY_NAME[b.dataset.k])} sẽ quay về nội dung gốc trong code. Bạn vẫn cần bấm Lưu thay đổi.</p>`, ok: 'Đưa về gốc', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { W[b.dataset.k] = clone(DEF[b.dataset.k]); rerender(); } }); return; }

@@ -123,6 +123,8 @@
   A.bName = (id) => { id = id || A.buddy(); const n = ((store.get().buddyNames || {})[id] || '').trim(); return n || A.BUDDIES[id].name; };
   const short = (n) => n.replace(/^Bé\s+/i, '');
   A.buddy = () => { const b = store.get().buddy; return A.BUDDIES[b] ? b : 'cam'; };
+  /* Màu thẻ (Flashcard…) theo bé đang chọn: CSS đọc html[data-buddy] */
+  try { document.documentElement.dataset.bd = A.buddy(); } catch (e) { /* chưa có store */ }
   A.buddyInfo = (id) => A.BUDDIES[id || A.buddy()];
   A.buddyArt = (mood = 'hi', sz = 56, fixed) => {
     const id = fixed || A.buddy(); mood = ALIAS[mood] || mood; if (!FACE[id][mood]) mood = 'hi';
@@ -152,6 +154,7 @@
     document.querySelectorAll('[data-bname-of]').forEach((el) => { el.textContent = A.bName(el.dataset.bnameOf); });
     document.querySelectorAll('.bd-chip').forEach((el) => el.setAttribute('aria-checked', el.dataset.buddy === A.buddy()));
     const c = document.querySelector('.bd-cards'); if (c && cards) c.outerHTML = A.buddyCards();
+    document.documentElement.dataset.bd = A.buddy();
     window.dispatchEvent(new CustomEvent('buddy:change'));
   };
   A.setBuddy = (id) => {

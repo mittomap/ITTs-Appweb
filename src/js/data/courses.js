@@ -10,27 +10,33 @@
   A.LEVEL_COLORS = { A2: '#0E7490', B1: '#15803D', B2: '#1D4ED8', C1: '#6D28D9', '6': '#B45309', '5.5': '#B45309', '6.5': '#1D4ED8' };
   A.COURSES = [
     { id: 'vstep-a2', exam: 'VSTEP', target: 'A2', targetName: 'Nền tảng A2', band: 'Pre-VSTEP · cầu nối sang B1', owned: false, content: false, sessions: 24, mins: 120, price: 4000000,
-      short: 'Xây nền ngữ pháp, từ vựng A1–A2 và làm quen dạng đề VSTEP trước khi vào khóa B1.' },
+      cover: '', short: 'Xây nền ngữ pháp, từ vựng A1–A2 và làm quen dạng đề VSTEP trước khi vào khóa B1.' },
     { id: 'vstep-b1', exam: 'VSTEP', target: 'B1', targetName: 'Đạt B1', band: 'Điểm VSTEP 4.0–5.5', owned: true, content: true, sessions: 30, mins: 120,
-      short: 'Đạt B1 với đủ 4 kỹ năng theo đúng dạng đề VSTEP B1–C1, có 2 Full Mock trên máy và chữa 1-1.' },
+      cover: '', short: 'Đạt B1 với đủ 4 kỹ năng theo đúng dạng đề VSTEP B1–C1, có 2 Full Mock trên máy và chữa 1-1.' },
     { id: 'vstep-b2', exam: 'VSTEP', target: 'B2', targetName: 'Đạt B2', band: 'Điểm VSTEP 6.0–8.0', owned: true, content: false, sessions: 36, mins: 120,
-      short: 'Bứt tốc lên B2: đọc bài học thuật, nghe bài giảng, luận 4 dạng, nói lập luận chủ đề xã hội.' },
+      cover: '', short: 'Bứt tốc lên B2: đọc bài học thuật, nghe bài giảng, luận 4 dạng, nói lập luận chủ đề xã hội.' },
     { id: 'vstep-ld', title: 'VSTEP Luyện đề', exam: 'VSTEP', target: '6', lvlLabel: 'Full test', targetName: 'Giữ vững B1 / B2', band: 'Học ngay trước kỳ thi', owned: false, content: false, sessions: 12, mins: 120, price: 2500000,
-      short: 'Luyện đề cấp tốc: 6 full test đúng giờ thi thật, chữa Nói và Viết 1-1 sau mỗi đề.' },
+      cover: '', short: 'Luyện đề cấp tốc: 6 full test đúng giờ thi thật, chữa Nói và Viết 1-1 sau mỗi đề.' },
     { id: 'aptis-a2', exam: 'APTIS', target: 'A2', targetName: 'Nền tảng A2', band: 'Aptis ESOL General', owned: false, content: false, sessions: 24, mins: 120, price: 4000000,
-      short: 'Xây nền A2 và làm quen 5 phần thi Aptis: Core, Đọc, Nghe, Nói, Viết.' },
+      cover: '', short: 'Xây nền A2 và làm quen 5 phần thi Aptis: Core, Đọc, Nghe, Nói, Viết.' },
     { id: 'aptis-b1', exam: 'APTIS', target: 'B1', targetName: 'B1 cả 4 kỹ năng', band: 'Core từ 35/50', owned: false, content: false, sessions: 24, mins: 120, price: 5000000,
-      short: 'Đạt B1 ở cả 4 kỹ năng Aptis, luyện bằng đề mẫu chính thức của Hội đồng Anh.' },
+      cover: '', short: 'Đạt B1 ở cả 4 kỹ năng Aptis, luyện bằng đề mẫu chính thức của Hội đồng Anh.' },
     { id: 'aptis-b1ft', title: 'APTIS B1 Fast Track', exam: 'APTIS', target: 'B1', lvlLabel: 'Cấp tốc', targetName: 'B1 cả 4 kỹ năng', band: '16 buổi cho người đã có nền', owned: false, content: false, sessions: 16, mins: 120, price: 3500000,
-      short: 'Lộ trình rút gọn lên B1 cho học viên đã có nền khá, đi thẳng vào dạng đề.' },
+      cover: '', short: 'Lộ trình rút gọn lên B1 cho học viên đã có nền khá, đi thẳng vào dạng đề.' },
     { id: 'aptis-b2', exam: 'APTIS', target: 'B2', targetName: 'B2 cả 4 kỹ năng', band: 'Core từ 40/50', owned: false, content: false, sessions: 24, mins: 120, price: 5500000,
-      short: 'Lên B2 với ngữ pháp nâng cao, đọc nghe bài dài và email trang trọng.' },
+      cover: '', short: 'Lên B2 với ngữ pháp nâng cao, đọc nghe bài dài và email trang trọng.' },
     { id: 'ielts-55', exam: 'IELTS', target: '5.5', targetName: 'Band 5.5', band: 'IELTS Academic & General', owned: false, content: false, sessions: 24, mins: 120, price: 6000000,
-      short: 'Nắm chắc 4 kỹ năng và chiến thuật làm bài để đạt band 5.5.' },
+      cover: '', short: 'Nắm chắc 4 kỹ năng và chiến thuật làm bài để đạt band 5.5.' },
     { id: 'ielts-65', exam: 'IELTS', target: '6.5', targetName: 'Band 6.5', band: 'IELTS Academic & General', owned: false, content: false, sessions: 30, mins: 120, price: 7500000,
-      short: 'Tăng độ chính xác và độ đa dạng ngôn ngữ để lên band 6.5.' }
+      cover: '', short: 'Tăng độ chính xác và độ đa dạng ngôn ngữ để lên band 6.5.' }
   ];
   A.findCourse = (id) => A.COURSES.find((c) => c.id === id) || (id === 'vstep' ? A.COURSES[0] : null);
+  /* Ảnh bìa khóa: c.cover là link ảnh (tỉ lệ khoảng 3:1). Để trống thì vẽ bìa mặc định theo màu kỳ thi và trình độ. */
+  A.courseCover = (c) => {
+    const ex = (A.EXAMS[c.exam] || {}).color || '#E11D2A', lv = A.LEVEL_COLORS[c.target] || '#334155';
+    if (c.cover) return `<div class="c-cover has-img" style="--cx:${ex}"><img src="${A.esc(c.cover)}" alt="" loading="lazy" onerror="this.parentNode.classList.remove('has-img');this.remove()"></div>`;
+    return `<div class="c-cover" style="--cx:${ex};--cl:${lv}" aria-hidden="true"><i class="cv-o1"></i><i class="cv-o2"></i><span class="cv-ex">${A.esc(c.exam)}</span><span class="cv-lv${(c.lvlLabel || c.target).length > 4 ? ' sm' : ''}">${A.esc(c.lvlLabel || c.target)}</span></div>`;
+  };
   A.courseName = (c) => c.title || c.exam + ' ' + c.target;
   A.MAIN_COURSE = 'vstep-b1';
   /* Giá mẫu (tạm) và ưu đãi */

@@ -1621,3 +1621,28 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 @media (max-width:1023px){.side-dev{align-items:center;margin-top:auto}.side-dev small{display:none}}
 .pf-adm{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border:1px dashed var(--line2);border-radius:12px;color:var(--mute);text-decoration:none;font-size:14px;font-weight:600}
 @media (min-width:760px){.pf-adm{display:none}}
+
+/* Thẻ Flashcard đổi màu theo bé đang đồng hành */
+:root,[data-bd=cam]{--bf1:#FFF4E6;--bf2:#FFDDB8;--bfk:#B8480A;--bfw:rgba(255,248,240,.8)}
+[data-bd=dao]{--bf1:#FFF4F8;--bf2:#FBD6E6;--bfk:#B8336E;--bfw:rgba(255,247,251,.82)}
+[data-bd=dau]{--bf1:#FFEFEC;--bf2:#FFC4BF;--bfk:#A8121F;--bfw:rgba(255,246,245,.82)}
+.fc.fc-art{background:linear-gradient(135deg,var(--bf1),var(--bf2));transition:background .3s}
+.fc.fc-art:not(.on){border-color:color-mix(in srgb,var(--bfk) 22%,transparent)}
+.fc.fc-art b{color:var(--bfk)}
+.fc.fc-art span{background:var(--bfw)}
+.vflash .f-front{background:linear-gradient(135deg,var(--bf1),var(--bf2))}
+.vflash .f-front b{color:var(--bfk)}
+
+/* Ảnh bìa khóa học (khoảng 1/3 chiều cao thẻ) */
+.course-card{overflow:hidden}
+.c-cover{position:relative;margin:-22px -22px 0;height:118px;overflow:hidden;background:linear-gradient(125deg,color-mix(in srgb,var(--cx) 10%,var(--card)),color-mix(in srgb,var(--cx) 26%,var(--card)));color:color-mix(in srgb,var(--cx) 85%,#000);display:flex;align-items:flex-end;justify-content:space-between;padding:14px 20px;flex:none}
+.c-cover.has-img{background:color-mix(in srgb,var(--cx) 18%,var(--soft));padding:0}
+.c-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.c-cover i{position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.c-cover .cv-o1{width:180px;height:180px;right:-40px;top:-70px;background:rgba(255,255,255,.45)}
+.c-cover .cv-o2{width:90px;height:90px;right:120px;bottom:-50px;background:color-mix(in srgb,var(--cx) 14%,transparent)}
+.c-cover .cv-ex{position:relative;font-size:13px;font-weight:700;letter-spacing:.14em;opacity:.9}
+.c-cover .cv-lv{position:relative;font-size:44px;font-weight:700;line-height:1;letter-spacing:-.02em;}
+.c-cover .cv-lv.sm{font-size:28px}
+@media (max-width:600px){.c-cover{height:96px}.c-cover .cv-lv{font-size:36px}}
+[data-theme=dark] .c-cover{color:color-mix(in srgb,var(--cx) 55%,#fff)}[data-theme=dark] .c-cover .cv-o1{background:rgba(255,255,255,.06)}
