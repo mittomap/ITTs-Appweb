@@ -15,6 +15,8 @@ Nội dung buổi học do trung tâm tự soạn (Claude soạn theo yêu cầu
 |---|---|---|---|
 | VSTEP A2 (Pre-VSTEP) | `src/js/data/sessions-vstep-a2.js` | 24/24 | Buổi 11, 21 ôn tập; 12 kiểm tra giữa khóa; 22–23 Mini Test; 24 tổng kết |
 | VSTEP B1 | `data/vstep.js` (buổi 1–2) + `src/js/data/sessions-vstep-b1.js` (buổi 3–30) | 30/30 | 15 Mini Mock, 16 điều kiện loại 2 + chữa Mini Mock; 25, 28 Full Mock; 26, 29 chữa Mock; 27 clinic; 30 tổng kết. **Buổi 1–2 là bài cũ làm từ bài mẫu (All about you, Comparing places), chưa khớp tên lộ trình buổi 1–2 (Kỳ nghỉ; Tả ảnh, viết đoạn)**: anh quyết giữ hay soạn lại theo lộ trình |
+| VSTEP B2 | `src/js/data/sessions-vstep-b2.js` | 36/36 | 12 Mini Test; 18, 30, 35 Mock; 19, 31, 36 chữa Mock; 25, 32, 33 clinic. Ngữ pháp theo unit Destination B2 ghi trong course map; unit từ vựng thì chọn điểm ngữ pháp B2 phù hợp (ghi ở mục G của buổi) |
+| VSTEP Luyện đề | `src/js/data/sessions-vstep-ld.js` | 12/12 | Buổi A (lẻ): Chiến lược + Nghe 3 phần + Đọc 2 bài rút gọn; buổi B (chẵn): Viết 2 task + Nói 3 phần + Chữa lỗi; buổi 12 có thêm kế hoạch đến ngày thi. Đề đầy đủ vẫn dùng bộ đề sách và mục Thi thử |
 
 Mỗi file gán `A.COURSE_SESSIONS['<mã khóa>']` (B1 nối tiếp `A.VSTEP_SESSIONS`), nằm ngay sau `data/vstep.js` trong `dev.html`. Số buổi (`no`) khớp dòng lộ trình `SYLLABUS[<mã khóa>]`.
 
@@ -23,6 +25,8 @@ Mỗi file gán `A.COURSE_SESSIONS['<mã khóa>']` (B1 nối tiếp `A.VSTEP_SES
 ## Việc giáo viên cần soát trước khi dạy
 
 Chung cho mọi khóa:
+- **Quy tắc điểm và điều kiện đăng ký thi** do Claude viết theo course map, cần trung tâm thống nhất: điểm VSTEP = trung bình 4 kỹ năng làm tròn 0,5 (B1 buổi 26, 29; B2 buổi 19, 31, 36; Luyện đề buổi 6, 12); điều kiện thi B2 "Mock từ 6.5, không kỹ năng dưới 5.5" (B2 buổi 19, 36); thi B1 khi Mock từ 4.0 (B1 buổi 30); Luyện đề buổi 12 hiểu "không kỹ năng nào thấp hơn ngưỡng 0.5" là B1 ≥ 3.5, B2 ≥ 5.5.
+- Vài buổi chữa Mock mô tả "lớp mất nhiều điểm nhất ở…" như số liệu thật (B2 buổi 31, 36): thay bằng kết quả thật của lớp.
 - Đọc lướt từng buổi trong trình soạn (`admin.html#/soan/khoa-hoc/<mã khóa>`) hoặc trên app, đặc biệt phần thi và bài mẫu Viết / Nói.
 - Số liệu, giá vé, sự thật văn hóa trong bài đọc là minh họa; chỗ nào dễ bị học viên bắt bẻ thì sửa cho đúng thực tế.
 - Đáp án vị trí B, C hơi nhiều hơn A, D ở vài buổi (không ảnh hưởng chấm).
@@ -59,3 +63,20 @@ Chung cho mọi khóa:
 - Buổi 27: bài mẫu Nói P3 nói lễ hội đèn lồng Hội An diễn ra hằng tháng (đêm rằm).
 - Buổi 28: bài mẫu Nói P2–P3 hơi dài hơn thời gian nói; Đọc câu 12 diễn đạt lại khá xa câu trong bài.
 - Buổi 30: ngưỡng gợi ý (Mock từ 4.0 → đăng ký thi B1; từ 5.0, không kỹ năng nào dưới 4.0 → lên B2) do Claude đặt, cần trung tâm xác nhận; câu gõ "can ____ our sleep" nhận affect, harm, damage, ruin, disturb, disrupt.
+
+### VSTEP B2
+- Buổi 8, 11, 14, 17, 23, 27, 29: unit Destination là unit từ vựng, nên điểm ngữ pháp do Claude chọn (giới từ thời gian/nơi chốn; cấu tạo từ + giới từ đi kèm; unless/in case; so sánh nâng cao; từ nối và quy chiếu; bị động tường thuật; wish/would rather). Buổi 9 = từ quy chiếu + ôn Review 3; buổi 15 = câu điều kiện hỗn hợp (Review 5).
+- Buổi 12: Mini Test rút gọn (9 câu Nghe, 10 câu Đọc).
+- Buổi 15, 18, 22, 27, 30, 33, 35: số liệu nghiên cứu, môi trường (đảo nhiệt đô thị, repair café từ 2009 ở Hà Lan ~2.500 điểm, 2.700 lít nước/áo cotton, <1% quần áo được tái chế…) là số thường được trích, chưa đối chiếu nguồn; dự án san hô Nha Trang và công ty làm 4 ngày/tuần ở TP.HCM (buổi 35) là ví dụ hư cấu.
+- Buổi 16, 17, 23, 28: câu gõ nhận 2 đáp án (measure/way, breaking/against, widespread/common, next/following).
+- Buổi 22: "Hoa cut her own hair yesterday" đúng ngữ pháp, chỉ sai nghĩa so với đề.
+- Buổi 24: bẫy "put the event off until the twenty-first": nghe thử giọng máy đọc ngày.
+- Buổi 26: câu nhân–quả "More private cars have resulted in worse traffic jams" có thể bị cãi chiều ngược.
+
+### VSTEP Luyện đề
+- Buổi 1–6: chủ đề đề 1 công việc–học tập, đề 2 sức khỏe, đề 3 công nghệ–môi trường; buổi 7–12: tình nguyện, mua sắm online, giao thông công cộng, năng lượng tái tạo, làm việc từ xa, già hóa dân số.
+- Buổi 3: mốc 10.000 bước bắt nguồn từ tên máy đếm bước Nhật thập niên 1960 (bài viết có rào đón); buổi 5: "hơn 50 triệu tấn rác điện tử/năm, khoảng 1/5 được tái chế" là số ước tính; buổi 9: điện mặt trời mới rẻ hơn điện than mới "ở nhiều nơi"; buổi 11: Việt Nam "thường được mô tả là một trong những nước già hóa nhanh nhất".
+- Buổi 4, Chữa lỗi B: "Fast foods" bị chấm sai (giáo viên có thể chấp nhận số nhiều).
+- Buổi 10, bài mẫu Task 1: vé xe buýt Hà Nội "dưới 10.000 đồng", Hà Nội "đã có metro"; câu gõ nối nhận Although / Though / Even though / While / Whilst.
+- Buổi 12, Task 1: gọi quản lý bằng tên ("Dear Mr Long") theo thói quen công sở Việt Nam, đáp án kết thư "Yours sincerely".
+- Bài mẫu Task 2 buổi 2, 4 dài 256 từ, vừa trên mức 250.
