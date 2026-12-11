@@ -1598,6 +1598,9 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .rp-btn.bar{border:1.5px solid var(--line);height:38px;padding:0 12px;margin-left:8px}
 @media (max-width:760px){.rp-btn.bar span{display:none}.rp-btn.bar{padding:0 9px}}
 .qb>.row .rp-btn{margin-left:auto}
+.qb-acts{display:flex;align-items:center;gap:2px;margin-left:auto;flex:none}
+.qb>.row .qb-acts .rp-btn{margin-left:0}
+@media (max-width:480px){.qb-acts .rp-btn span{display:none}.qb-acts .rp-btn{padding:6px}}
 .eq-h{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}.eq-h h4{flex:1}
 .dlg-rp .rp-where{display:flex;align-items:center;gap:6px;font-size:13.5px;margin-bottom:10px}
 .rp-rs{border:0;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
