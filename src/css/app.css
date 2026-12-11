@@ -1910,3 +1910,4 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .tb span,.tm-slow span{display:inline-flex;align-items:center}
 .dr-dots li span svg{display:block}
 .er-restore{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 14px;border-radius:10px;background:var(--grnT);color:var(--grnI);font-size:13px;font-weight:600}.er-restore span{display:flex;gap:6px;align-items:center}
+.clk-acts{justify-content:flex-start;gap:10px;flex-wrap:wrap}

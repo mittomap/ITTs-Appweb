@@ -104,8 +104,8 @@
     function intro() {
       return `<div class="exam" style="grid-template-columns:minmax(0,760px);justify-content:center"><div class="card pad stack mk-intro">${cam('happy', 88)}<span class="tag t-grn">A2</span><h2>${esc(T.title)}</h2><p class="muted">Dạng đề A2: Đọc → Nghe → Viết. Chủ đề: ${esc(T.theme)}.</p>
         <div class="mk-rows">${SX.map((s, i) => { const m = A.skillMeta[s.k]; return `<div><span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](18)}</span><b>${i + 1}. ${m.name}</b><span>${s.mins} phút · ${s.qs.length ? s.qs.length + ' câu' : s.parts.length + ' phần'}</span></div>`; }).join('')}</div>
-        <ul class="mk-ul"><li>Mỗi bài nghe được nghe 2 lần.</li><li>Câu điền từ: viết không quá 3 từ và/hoặc một con số.</li><li>Nộp phần nào thì không quay lại phần đó. Hết giờ hệ thống tự nộp.</li><li>Thoát ra hoặc tải lại trang vẫn giữ nguyên bài đang làm, nhưng đồng hồ vẫn chạy.</li></ul>
-        <button class="btn b-r" data-act="start">Bắt đầu thi</button></div></div>`;
+        <ul class="mk-ul"><li>Mỗi bài nghe được nghe 2 lần.</li><li>Câu điền từ: viết không quá 3 từ và/hoặc một con số.</li><li>Nộp phần nào thì không quay lại phần đó. Hết giờ hệ thống tự nộp.</li><li>Đồng hồ chỉ chạy khi bạn bấm Bắt đầu thi. Thoát ra hoặc tải lại trang vẫn giữ nguyên bài, nhưng đồng hồ vẫn chạy.</li><li>Không chỉnh giờ máy hay can thiệp vào bài làm. Mọi can thiệp đều được ghi lại trong kết quả.</li></ul>
+        <div class="row clk-acts"><a class="btn b-o" href="#/thi-thu">Hủy</a><button class="btn b-r" data-act="start">Bắt đầu thi</button></div></div></div>`;
     }
     function result() {
       const R = score(0), L = score(1), tot = SX[0].qs.length + SX[1].qs.length, pct = Math.round((R + L) / tot * 100);
