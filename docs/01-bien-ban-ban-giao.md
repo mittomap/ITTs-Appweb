@@ -2,7 +2,7 @@
 
 **Ngày lập:** 11/12/2026
 **Dự án:** Web app học tiếng Anh The Tutors (ITTs), slogan *You deserve better*
-**Repo:** https://github.com/mittomap/itts-appweb
+**Repo:** https://github.com/mittomap/ITTs-Appweb
 
 ## Mục lục
 1. [Nơi đang chạy](#1-nơi-đang-chạy)
@@ -19,7 +19,7 @@
 |---|---|---|
 | App học viên (artifact) | https://claude.ai/artifact/LSCkJMtjztdv6jK8soFxGh | Bản demo chính để xem và chia sẻ. Có kèm `admin.html` |
 | Trang quản trị (artifact riêng) | https://claude.ai/artifact/3hkMLTCkHBXALd3whKPkYc | `index.html` của artifact này là `admin.html` dùng `flag-standalone.js`; `app.html` là bản sao app để xem trước |
-| GitHub Pages | https://mittomap.github.io/itts-appweb/ (trang quản trị: `/admin.html`) | Chạy từ nhánh `claude/project-thread-hwxu91` |
+| GitHub Pages | https://mittomap.github.io/ITTs-Appweb/ (trang quản trị: `/admin.html`) | Chạy từ nhánh `claude/project-thread-hwxu91` |
 
 Lưu ý: hai artifact là hai nguồn khác nhau, nên **bản nháp và dữ liệu học viên không dùng chung** giữa artifact app, artifact admin và GitHub Pages (mỗi nơi một `localStorage`).
 
@@ -79,7 +79,7 @@ Xem [Việc dev còn phải triển khai](04-viec-can-trien-khai.md). Nổi bậ
 
 ## 7. Danh sách bàn giao
 
-- [x] Mã nguồn đầy đủ trên `main` (repo `mittomap/itts-appweb`)
+- [x] Mã nguồn đầy đủ trên `main` (repo `mittomap/ITTs-Appweb`)
 - [x] Bản đóng gói `index.html` + `dist/app-<V>.*` + `version.json`
 - [x] Trang quản trị `admin.html` + `src/admin/*`
 - [x] Script build và kiểm thử trong `scripts/`
