@@ -1,0 +1,28 @@
+/* Kiểm tra nhanh bản đóng gói: mở các trang chính, không được có lỗi JS; chơi hết một lượt Luyện nhanh 5 phút.
+   Chạy: python3 -m http.server 8765 (ở thư mục gốc), rồi node scripts/smoke-test.js  (cần Playwright) */
+const { chromium } = require('playwright');
+const BASE = process.env.BASE || 'http://localhost:8765/index.html';
+const ROUTES = ['#/', '#/courses', '#/course/vstep', '#/learn/v1', '#/practice', '#/mock', '#/more', '#/progress', '#/profile', '#/drill/daily', '#/drill/main', '#/drill/conv'];
+(async () => {
+  const b = await chromium.launch(); let fail = 0;
+  const check = (c, msg) => { console.log((c ? 'ok   ' : 'FAIL ') + msg); if (!c) fail++; };
+  for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    const p = await b.newPage({ viewport: vp }); const errs = [];
+    p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+    for (const r of ROUTES) { await p.goto(BASE + r); await p.waitForTimeout(300); check(!errs.length && (await p.locator('#app').innerText()).length > 50, `${vp.width}px ${r}${errs.length ? ': ' + errs.join(' | ') : ''}`); errs.length = 0; }
+    await p.goto(BASE + '#/drill/daily'); await p.waitForTimeout(300);
+    check(await p.locator('.dr-hero .mascot, .dr-hero svg').count() > 0, 'drill: buddy in hero');
+    check(await p.locator('.dr-dots li').count() === 5, 'drill: 5 progress dots');
+    for (let i = 0; i < 5; i++) {
+      await p.click('.dr [data-pk="0"]'); await p.waitForTimeout(100);
+      check(await p.locator('.dr-dots li.ok, .dr-dots li.no').count() === i + 1, `drill: dot ${i + 1} marked`);
+      await p.click('[data-act="next"]'); await p.waitForTimeout(100);
+    }
+    check(await p.locator('.dr-end .dr-tile').count() === 4, 'drill: summary tiles');
+    await p.click('[data-act="again"]'); await p.waitForTimeout(100);
+    check(await p.locator('.dr-dots li.cur').count() === 1 && /0 XP/.test(await p.locator('.dr-pill.xp').innerText()), 'drill: replay resets');
+    check(!errs.length, 'drill: no JS errors ' + errs.join(' | '));
+    await p.close();
+  }
+  await b.close(); console.log(fail ? `${fail} failed` : 'all passed'); process.exit(fail ? 1 : 0);
+})();

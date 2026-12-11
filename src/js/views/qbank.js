@@ -125,28 +125,51 @@
     if (!daily && !A.QTYPES[kind]) return A.views.notFound();
     const make = () => daily ? pickDaily() : shuffle(A.allQs().filter((x) => x.t === kind)).slice(0, 8);
     let Q = make();
-    let qi = 0, pick = null, res = [], t0 = Date.now(), tick = null, root, showP = false, playing = false;
-    const draw = () => { if (!root) return; root.innerHTML = qi >= Q.length ? end() : one(); };
+    let qi = 0, pick = null, res = [], t0 = Date.now(), tEnd = 0, tick = null, root, showP = false, playing = false;
+    let combo = 0, best = 0, xp = 0, fx = false;
+    const left = () => Math.max(0, 300 - Math.floor((Date.now() - t0) / 1000));
+    const draw = () => { if (!root) return; root.innerHTML = qi >= Q.length ? end() : one(); fx = false; };
+    /* Hàng chấm tiến độ: mỗi câu một chấm, đúng xanh, sai đỏ, câu đang làm viền màu bé */
+    const dots = () => `<ol class="dr-dots" aria-label="Tiến độ ${Math.min(qi + 1, Q.length)}/${Q.length}">${Q.map((x, i) => { const st = res[i] === true ? 'ok' : res[i] === false ? 'no' : i === qi ? 'cur' : ''; return `<li class="${st}${fx && i === qi ? ' pop' : ''}" title="Câu ${i + 1}: ${esc(A.QTYPES[x.t].name)}"><span>${st === 'ok' ? '✓' : st === 'no' ? '✗' : i + 1}</span></li>`; }).join('')}</ol>`;
+    function hero() {
+      const ok = pick != null && pick === Q[qi].q.a, M = A.QTYPES[Q[qi].t];
+      const mood = pick == null ? 'think' : ok ? (combo >= 3 ? 'combo' : 'ok') : 'sad';
+      const say = pick == null ? A.line('think', qi) : ok ? (combo >= 3 ? A.line('combo', combo, combo) : A.line('ok', qi + res.length)) : A.line('no', qi);
+      const L = left();
+      return `<div class="dr-hero${fx ? ' fx' : ''}">
+        <div class="dr-bd">${A.buddyArt(mood, 64)}</div>
+        <div class="dr-say"><small>Câu ${qi + 1}/${Q.length} · <b>${esc(M.name)}</b> · ${M.skill === 'reading' ? 'Đọc' : 'Nghe'}</small><p>${say}</p></div>
+        <div class="dr-pills">${daily ? `<span class="dr-pill tm${L < 60 ? ' low' : ''}" id="dr-t" aria-label="Thời gian còn lại">${icon.clock(15)} <span>${A.fmt(L)}</span></span>` : ''}
+          <span class="dr-pill cb${combo >= 2 ? ' on' : ''}${fx && combo >= 2 ? ' pop' : ''}" title="Số câu đúng liên tiếp">${icon.flame(15)} x${combo}</span>
+          <span class="dr-pill xp${fx && ok ? ' pop' : ''}" title="XP nhận trong lượt này">${icon.bolt(15)} ${xp} XP</span></div>
+      </div>`;
+    }
     function one() {
-      const { T, q } = Q[qi], R = T.skill === 'reading', ev = pick != null ? A.qEvidence(T, q) : null, M = A.QTYPES[Q[qi].t];
-      const ctx = R ? `<div class="dr-ctx"><button class="btn btn-sm b-o" data-act="ptoggle" aria-expanded="${showP || pick != null}">${showP || pick != null ? 'Thu gọn bài đọc' : 'Xem bài đọc'}</button>${showP || pick != null ? `<div class="passage" tabindex="0">${A.passageHTML(T, ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : `<p class="muted">${esc(T.passage.title)} · ${T.passage.text.length} đoạn</p>`}</div>`
+      const { T, q } = Q[qi], R = T.skill === 'reading', ev = pick != null ? A.qEvidence(T, q) : null, open = showP || pick != null;
+      const ctx = R ? `<div class="dr-src"><span class="dr-src-k">Bài đọc</span><div class="dr-src-t"><b>${esc(T.passage.title)}</b><small>${T.passage.text.length} đoạn · ${esc(T.title)}</small></div><button class="btn btn-sm b-o" data-act="ptoggle" aria-expanded="${open}">${open ? 'Thu gọn' : 'Xem bài đọc'}</button></div>${open ? `<div class="passage" tabindex="0">${A.passageHTML(T, ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : ''}`
         : `<div class="audio"><button class="play${playing ? ' on' : ''}" data-act="play" aria-label="Nghe đoạn">${playing ? icon.stop() : icon.play()}</button><div class="meta"><b>Bấm để nghe</b>${pick == null ? 'Có thể nghe lại khi luyện.' : ''}</div></div>${pick != null ? `<div class="transcript">${A.markIn(q.audio, ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : ''}`;
-      return `<section class="card pad dr">
-        <div class="row"><span class="muted">${daily ? 'Luyện nhanh 5 phút' : 'Luyện dạng ' + esc(M.name)} · ${qi + 1}/${Q.length}</span><span class="tag t-gray">${esc(M.name)}</span>${daily ? `<span class="timer" id="dr-t">${icon.clock(16)} <span>${A.fmt(Math.max(0, 300 - Math.floor((Date.now() - t0) / 1000)))}</span></span>` : ''}</div>
-        <div class="bar" style="height:8px"><i style="width:${Math.round(qi / Q.length * 100)}%"></i></div>
+      return `${hero()}${dots()}<section class="card pad dr">
         ${ctx}
         <div class="eq-h"><h4>${esc(q.p)}</h4>${A.reportBtn({ where: `${T.title} · Câu ${Q[qi].i + 1}`, key: 'PRACTICE', path: [A.PRACTICE.indexOf(T), 'qs', Q[qi].i] }, 'sm')}</div>
-        <div class="opts">${q.opts.map((o, k) => { let cl = ''; if (pick != null && k === q.a) cl = 'good'; else if (pick === k) cl = 'bad'; return `<button class="opt ${cl}" data-pk="${k}" ${pick != null ? 'disabled' : ''}><span class="key">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>
-        ${pick != null ? A.qExplain(T, q, pick) + `<div class="chips"><button class="btn b-r" data-act="next">${qi + 1 < Q.length ? 'Câu tiếp' : 'Xem kết quả'} ${icon.next(16)}</button></div>` : ''}
-        <small class="muted">Từ đề: ${esc(T.title)}</small></section>`;
+        <div class="opts">${q.opts.map((o, k) => { let cl = ''; if (pick != null && k === q.a) cl = 'good'; else if (pick === k) cl = 'bad'; const fly = fx && pick === k ? `<span class="xp-fly ${k === q.a ? 'ok' : ''}" aria-hidden="true">+${k === q.a ? 5 : 1} XP</span>` : ''; return `<button class="opt ${cl}" data-pk="${k}" ${pick != null ? 'disabled' : ''}><span class="key">${'ABCD'[k]}</span><span>${esc(o)}</span>${fly}</button>`; }).join('')}</div>
+        ${pick != null ? A.qExplain(T, q, pick) + `<div class="chips dr-next"><button class="btn b-r" data-act="next">${qi + 1 < Q.length ? 'Câu tiếp' : 'Xem kết quả'} ${icon.next(16)}</button></div>` : ''}</section>`;
     }
     function end() {
-      const r = res.filter(Boolean).length;
-      return `<section class="card pad pic-end">${cam(r >= Q.length - 1 ? 'win' : r >= Q.length / 2 ? 'ok' : 'sad', 96)}<h2>Đúng ${r}/${Q.length} câu</h2>
-        <p class="bd-tease">${A.buddyName()}: ${A.line(r >= Q.length - 1 ? 'win' : r >= Q.length / 2 ? 'ok' : 'meh', r)}</p>
-        ${daily ? `<p class="muted">${icon.flame(16)} Đã giữ chuỗi ngày học hôm nay. Chuỗi hiện tại: <b>${store.streak()} ngày</b>.</p>` : ''}
-        <div class="tb">${Q.map((x, i) => `<span class="${res[i] ? 'ok' : 'no'}">${i + 1}. ${esc(A.QTYPES[x.t].name)} ${res[i] ? '✓' : '✗'}</span>`).join('')}</div>
-        <div class="chips"><a class="btn b-o" href="#/practice">Về Luyện tập</a><button class="btn b-r" data-act="again">${daily ? 'Thêm 5 câu' : 'Luyện tiếp dạng này'}</button></div></section>`;
+      const r = res.filter(Boolean).length, n = Q.length, k = r >= n - 1 ? 'win' : r >= n / 2 ? 'ok' : 'meh';
+      const sec = Math.round(((tEnd || Date.now()) - t0) / 1000);
+      const conf = k === 'win' ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 5) * 0.12}s;--r:${(i * 53) % 360}deg"></i>`).join('')}</div>` : '';
+      const tile = (v, l, c) => `<div class="dr-tile ${c}"><b>${v}</b><small>${l}</small></div>`;
+      return `<section class="card dr-end">
+        <div class="dr-end-hero">${conf}${A.buddyArt(k === 'win' ? 'win' : k === 'ok' ? 'ok' : 'sad', 104)}
+          <div class="eyebrow">${daily ? 'Luyện nhanh 5 phút' : 'Luyện dạng ' + esc(A.QTYPES[kind].name)}</div>
+          <h2>${k === 'win' ? 'Xuất sắc!' : k === 'ok' ? 'Làm tốt lắm!' : 'Cố thêm chút nữa nhé!'}</h2>
+          <p class="dr-end-say">${A.buddyName()}: ${A.line(k, r)}</p></div>
+        <div class="dr-end-body">
+          ${dots()}
+          <div class="dr-tiles">${tile(`${r}/${n}`, 'Câu đúng', 'g')}${tile('+' + xp, 'XP nhận', 'x')}${tile('x' + best, 'Combo cao nhất', 'c')}${tile(A.fmt(sec), 'Thời gian', 't')}</div>
+          ${daily ? `<p class="dr-streak">${icon.flame(16)} Đã giữ chuỗi ngày học hôm nay. Chuỗi hiện tại: <b>${store.streak()} ngày</b>.</p>` : ''}
+          <div class="tb">${Q.map((x, i) => `<span class="${res[i] ? 'ok' : 'no'}">${i + 1}. ${esc(A.QTYPES[x.t].name)} ${res[i] ? '✓' : '✗'}</span>`).join('')}</div>
+          <div class="chips"><a class="btn b-o" href="#/practice">Về Luyện tập</a><button class="btn b-r" data-act="again">${daily ? 'Thêm 5 câu' : 'Luyện tiếp dạng này'}</button></div></div></section>`;
     }
     return {
       title: daily ? 'Luyện nhanh 5 phút' : 'Luyện dạng ' + A.QTYPES[kind].name,
@@ -154,7 +177,7 @@
       html: () => `<div id="dr-root" class="stack dr-wrap"></div>`,
       mount() {
         root = document.getElementById('dr-root'); draw();
-        if (daily) tick = setInterval(() => { const el = document.querySelector('#dr-t span'); if (el) el.textContent = A.fmt(Math.max(0, 300 - Math.floor((Date.now() - t0) / 1000))); }, 1000);
+        if (daily) tick = setInterval(() => { const el = document.getElementById('dr-t'); if (!el) return; const L = left(); el.lastElementChild.textContent = A.fmt(L); el.classList.toggle('low', L < 60); }, 1000);
       },
       guard: () => (qi < Q.length && (qi > 0 || pick != null) ? 'Bạn đang làm dở lượt luyện này. Thoát ra thì các câu đã làm vẫn được tính, nhưng lượt này sẽ không hoàn thành.' : null),
       unmount() { if (tick) clearInterval(tick); A.tts.stop(); },
@@ -162,7 +185,8 @@
         const d = b.dataset, cur = Q[qi];
         if (d.pk != null && pick == null) {
           pick = +d.pk; A.tts.stop(); playing = false; const ok = pick === cur.q.a; res[qi] = ok;
-          A.recordQ(cur.T, cur.i, ok); store.addXP(ok ? 5 : 1); draw();
+          A.recordQ(cur.T, cur.i, ok); store.addXP(ok ? 5 : 1); xp += ok ? 5 : 1;
+          combo = ok ? combo + 1 : 0; best = Math.max(best, combo); fx = true; draw();
           if (qi + 1 >= Q.length) A.weakNudge();
           const m = root.querySelector('mark.ev'); if (m) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
           return;
@@ -171,10 +195,11 @@
         if (d.act === 'play') { if (playing) { A.tts.stop(); playing = false; } else if (A.tts.play(cur.q.audio, () => { playing = false; draw(); })) playing = true; else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); draw(); return; }
         if (d.act === 'next') {
           qi++; pick = null; showP = false;
-          if (qi >= Q.length && daily) { const s = ST(), r = res.filter(Boolean).length, p = s.daily[A.today()]; s.daily[A.today()] = { r: Math.max(r, p ? p.r : 0), n: Q.length }; store.addXP(10); }
+          if (qi >= Q.length && daily) { const s = ST(), r = res.filter(Boolean).length, p = s.daily[A.today()]; s.daily[A.today()] = { r: Math.max(r, p ? p.r : 0), n: Q.length }; store.addXP(10); xp += 10; }
+          if (qi >= Q.length) tEnd = Date.now();
           draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
         }
-        if (d.act === 'again') { Q = make(); qi = 0; pick = null; res = []; t0 = Date.now(); draw(); window.scrollTo({ top: 0 }); }
+        if (d.act === 'again') { Q = make(); qi = 0; pick = null; res = []; t0 = Date.now(); tEnd = 0; combo = 0; best = 0; xp = 0; draw(); window.scrollTo({ top: 0 }); }
       }
     };
   };
