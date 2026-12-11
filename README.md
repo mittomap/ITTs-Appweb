@@ -25,6 +25,7 @@ Có thể đăng lên GitHub Pages (Settings › Pages › Deploy from branch) �
 | `#/practice`, `#/exam/:id` | Luyện đề theo kỹ năng, có đồng hồ; làm có bộ đếm thì màn kết quả có Nhận xét thời gian làm bài (câu tốn giờ, câu làm vội rồi sai, đổi đúng thành sai, lời khuyên). Thi thử cũng có nhận xét này theo từng phần |
 | `#/progress` | Tiến độ theo kỹ năng, XP 7 ngày, lịch sử luyện đề |
 | `#/profile` | Tên, bậc mục tiêu, ngày thi, mục tiêu XP, giao diện sáng/tối |
+| `#/exam-reg` | Đăng ký thi VSTEP, APTIS: chọn kỳ thi, đơn vị, ngày (lịch thật, có nguồn và ngày cập nhật), điền hồ sơ, theo dõi trạng thái do trung tâm cập nhật |
 
 ## Cấu trúc một buổi học
 
@@ -62,3 +63,10 @@ Mở `admin.html` để quản lý toàn bộ nội dung: khóa học, buổi h�
 - Sửa xong bấm **Lưu thay đổi**: nội dung vào bản nháp trên trình duyệt đó. Bật “Xem trước bản nháp” rồi mở app trên cùng máy để xem.
 - Vào **Xuất bản & sao lưu** để tải `content-data.js`, rồi thay file cùng tên ở thư mục gốc website. Mọi học viên sẽ dùng nội dung mới.
 - Chưa có máy chủ và đăng nhập: trang quản trị chạy hoàn toàn trên trình duyệt. Khi có backend thì thay phần lưu và xuất bản bằng API.
+
+## Đăng ký thi hộ
+
+- Lịch thi và đơn vị tổ chức ở `src/js/data/examreg.js` (`EXAM_CENTERS`, `EXAM_SESSIONS`), sửa được trong trang quản trị mục **Đăng ký thi**. Mỗi đơn vị ghi nguồn lịch và ngày cập nhật.
+- VSTEP không có lịch chung: mỗi trường được Bộ GD&ĐT cấp phép tự ra lịch. APTIS: đề của British Council, các công ty liên kết được Bộ phê duyệt tổ chức thi, đăng ký trước ngày thi 11 ngày.
+- Hồ sơ học viên lưu trên trình duyệt (`localStorage 'itts-exam-regs'`), kể cả số CCCD và ảnh giấy tờ đã thu nhỏ. Trang quản trị cùng trình duyệt (admin.html) cập nhật trạng thái, lời nhắn, số báo danh, điểm.
+- Cần backend: lưu hồ sơ và ảnh có mã hóa, đăng nhập và phân quyền nhân viên, gửi thông báo khi đổi trạng thái, tự nhắc ngày thi.

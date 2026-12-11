@@ -2,7 +2,7 @@
    Chạy: python3 -m http.server 8765 (ở thư mục gốc), rồi node scripts/smoke-test.js  (cần Playwright) */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
-const ROUTES = ['#/', '#/courses', '#/course/vstep', '#/learn/v1', '#/practice', '#/mock', '#/more', '#/progress', '#/profile', '#/drill/daily', '#/drill/main', '#/drill/conv'];
+const ROUTES = ['#/', '#/courses', '#/course/vstep', '#/learn/v1', '#/practice', '#/mock', '#/more', '#/progress', '#/profile', '#/drill/daily', '#/drill/main', '#/drill/conv', '#/exam-reg', '#/exam-reg/new'];
 (async () => {
   const b = await chromium.launch(); let fail = 0;
   const check = (c, msg) => { console.log((c ? 'ok   ' : 'FAIL ') + msg); if (!c) fail++; };

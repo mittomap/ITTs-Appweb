@@ -56,6 +56,7 @@
         ${cam('hi', 120)}
       </section>
       ${A.planCard ? A.planCard() : ''}
+      ${A.examRegReminder ? A.examRegReminder() : ''}
       ${A.accountCard()}
       <section class="card pad bd-home"><div class="row"><h2 style="font-size:18px">Bạn đồng hành</h2><a class="btn b-link" href="#/profile/buddy">Xem phong cách từng bé ›</a></div>${A.buddyChips()}${A.buddySay('hi', new Date().getDate())}</section>
       <div class="grid g-3">
@@ -268,6 +269,7 @@
       const p = store.get().profile;
       return `<section class="card pad row" style="justify-content:flex-start;gap:18px"><span class="avatar">${esc((p.name || 'B').trim().charAt(0).toUpperCase())}</span><div><h2 style="font-size:22px">${esc(p.name || 'Học viên The Tutors')}</h2><p class="muted">Mục tiêu VSTEP ${esc(p.target)} · ${store.get().xp} XP</p></div></section>
       ${A.accountTable()}
+      ${A.examRegCard ? A.examRegCard() : ''}
       <section class="card pad stack" id="buddy"><div><h2 style="font-size:18px">Chọn bạn đồng hành</h2><p class="muted" style="font-size:14px">Bạn đồng hành khen, chọc và động viên bạn trong bài học, tập viết và thi thử. Mỗi bé một giọng, đổi lúc nào cũng được. Bạn có thể đặt tên riêng cho bé, tên mới hiện ở mọi lời thoại (lưu trên máy này).</p></div>${A.buddyCards()}</section>
       <section class="card pad stack"><h2 style="font-size:18px">Thông tin học tập</h2>
         <div class="form">
