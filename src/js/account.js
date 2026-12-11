@@ -125,7 +125,7 @@
     if (a.items.some((x) => x.cid === tab)) cur = 'app';
     const course = () => a.items.find((x) => x.cid === ccid);
     const modSel = new Set(cur === 'module' && sel ? [sel] : []);
-    if (sel && cur !== 'module') pickOf[cur] = sel;
+    if (sel && cur !== 'module') { if (cur === 'mentor' && A.MENTOR_MONTHLY.some((m) => m.id === sel)) { mmode = 'month'; pickOf.month = sel; } else pickOf[cur] = sel; }
     const newEnd = (m) => { const c = course(); return A.fmtDate(addM(c && c.left > 0 ? c.end : d0(Date.now()), m)); };
     const opt = (o, on, type) => `<label class="sh-opt${on ? ' on' : ''}${o.owned ? ' owned' : ''}${o.hero ? ' hero' : ''}"><input type="${type}" name="sh-${cur}" value="${o.id}" ${on ? 'checked' : ''} ${o.owned ? 'disabled' : ''}>
       <span class="sh-tx"><b>${esc(o.name)}${o.hero ? ' <i class="sh-best hot">Recommended</i>' : o.best ? ' <i class="sh-best">Recommended</i>' : ''}</b><small>${o.sub}</small></span>
@@ -180,6 +180,25 @@
       const c = cart();
       if (ok && c) window.dispatchEvent(new CustomEvent('tutor:open', { detail: `Em muốn đăng ký ${c.name} (${A.money(c.price)}${c.off ? ', đã giảm ' + A.money(c.off) : ''}${c.months ? ', +' + c.months + ' tháng' : ''}).` }));
     });
+  };
+  /* Gợi ý gói Mentor sau khi học viên ghi câu hỏi cho giáo viên (Tự đánh giá cuối buổi, nút Hỏi giáo viên trong bài).
+     Chưa có Mentor không giới hạn còn hạn: mời chọn gói. Đang có: xác nhận câu hỏi đã gửi Mentor.
+     Mỗi ngày hiện tối đa 1 lần; các lần sau chỉ báo nhanh. */
+  A.mentorUpsell = (n) => {
+    const st = store.get(), today = d0(Date.now()).getTime(), M = A.mentor(), on = M.unl && M.uLeft > 0;
+    if (st.mentorAskDay === today) return false;
+    st.mentorAskDay = today; store.save();
+    let pick = 'mu3';
+    const opts = A.MENTOR_MONTHLY.concat(A.MENTOR.filter((m) => m.id === 'mt5'));
+    const row = (o) => `<label class="sh-opt${pick === o.id ? ' on' : ''}"><input type="radio" name="mup" value="${o.id}" ${pick === o.id ? 'checked' : ''}><span class="sh-tx"><b>${esc('Mentor ' + o.name.toLowerCase())}${o.best && o.id !== 'mt5' ? ' <i class="sh-best">Recommended</i>' : ''}</b><small>${o.sub}</small></span><span class="sh-price">${A.money(o.price)}</span></label>`;
+    const onCh = (e) => { if (e.target.name !== 'mup') return; pick = e.target.value; document.querySelectorAll('.mup-list .sh-opt').forEach((l) => l.classList.toggle('on', l.querySelector('input').value === pick)); };
+    document.addEventListener('change', onCh);
+    const q = n ? `<b>${n} câu hỏi</b> của bạn` : 'Câu hỏi của bạn';
+    const html = on
+      ? `<div class="mup-ok">✓ ${q} đã được gửi cho Mentor. Bạn đang có Mentor không giới hạn, còn <b>${M.uLeft} ngày</b> (đến ${A.fmtDate(M.uEnd)}).</div><p class="cb-sub">Muốn Mentor đồng hành lâu hơn? Gia hạn sớm để không bị gián đoạn.</p><div class="sh-list mup-list">${opts.map(row).join('')}</div>`
+      : `<p class="cb-sub">${q} đã được lưu. Mentor sẽ giải đáp từng câu khi bạn có gói Mentor: hỏi bài, chữa bài Viết và Nói, theo sát lộ trình của bạn.</p><div class="sh-list mup-list">${opts.map(row).join('')}</div><p class="sh-note">Gói Mentor theo tháng hỏi không giới hạn. Có thể xem thêm gói khác ở bước sau.</p>`;
+    return A.dialog({ cls: 'dlg-shop dlg-mup', art: `<div class="mup-head">${A.cam ? A.cam(on ? 'win' : 'hi', 64) : ''}<div class="cb-badge">💬 Mentor đồng hành</div></div>`, title: on ? 'Đã gửi câu hỏi cho Mentor' : 'Để được hỗ trợ tốt hơn, hãy chọn đồng hành cùng Mentor', html, ok: on ? 'Gia hạn Mentor' : 'Chọn gói Mentor', cancel: on ? 'Đóng' : 'Để sau' })
+      .then((ok) => { document.removeEventListener('change', onCh); if (ok) A.showShop('mentor', pick); return true; });
   };
   A.showRenew = () => A.showShop('app');
   A.appActive = () => A.account().left > 0;
