@@ -155,7 +155,7 @@
         else if (d.play) {
           const g = d.play;
           if (playing === g) { A.tts.stop(); playing = null; }
-          else if ((D.played[g] || 0) < plays || isDone()) { A.tts.stop(); if (A.tts.play(audioText(g), () => { playing = null; draw(); })) { playing = g; D.played[g] = (D.played[g] || 0) + 1; save(); } else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); }
+          else if ((D.played[g] || 0) < plays || isDone()) { A.tts.stop(); if (A.tts.play(audioText(g), () => { playing = null; draw(); }, A.tts.EXAM)) { playing = g; D.played[g] = (D.played[g] || 0) + 1; save(); } else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); }
         }
         else if (d.act === 'submitsec') {
           const S = SX[si], miss = S.qs.length - S.qs.filter((q) => D.ans[si][q.n] != null && D.ans[si][q.n] !== '').length;

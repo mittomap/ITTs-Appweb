@@ -48,7 +48,7 @@
         <td data-h="Ví dụ" class="c-ex">${esc(w[9])}</td></tr>`; }).join('');
       const n = done(T);
       return `${A.vcrumb([MC, ['Bộ sưu tập từ vựng', '#/module/tu-vung'], [T.name]])}
-        <div class="row vt-head"><div><h2>Topic ${esc(T.name)}</h2><p class="muted">${esc(T.vi)} · ${T.words.length} từ · Đã lưu ${n}/${T.words.length} vào sổ tay</p></div><a class="btn b-o btn-sm" href="#/module/tu-vung/so-tay">${icon.cards(16)} Sổ tay của tôi</a></div>
+        <div class="row vt-head"><div><h2>Topic ${esc(T.name)}</h2><p class="muted">${esc(T.vi)} · ${T.words.length} từ · Đã lưu ${n}/${T.words.length} vào sổ tay</p></div><div class="row" style="gap:8px">${A.tts.ok ? A.tts.speedBtn() : ''}<a class="btn b-o btn-sm" href="#/module/tu-vung/so-tay">${icon.cards(16)} Sổ tay của tôi</a></div></div>
         <div class="vt-table-wrap" tabindex="0" aria-label="Bảng từ vựng"><table class="vt-table">
           <thead><tr><th class="c-add"><button class="vt-plus head${all ? ' on' : ''}" data-nball aria-label="${all ? 'Bỏ tất cả khỏi sổ tay' : 'Thêm tất cả vào sổ tay'}" title="${all ? 'Bỏ tất cả khỏi sổ tay' : 'Thêm tất cả vào sổ tay'}">${all ? icon.check(18) : plus()}</button></th><th>New word</th><th>Image</th><th>Meaning in English</th><th>Meaning in Vietnamese</th><th>Level</th><th>Antonyms</th><th>Synonyms</th><th>Example</th></tr></thead>
           <tbody>${rows}</tbody></table></div>`;

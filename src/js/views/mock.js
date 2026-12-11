@@ -211,7 +211,7 @@
         else if (d.play) {
           const g = d.play;
           if (playing === g) { A.tts.stop(); playing = null; }
-          else if (!D.played[g] || D.sec === 4) { A.tts.stop(); if (A.tts.play(audioText(g), () => { playing = null; draw(); })) { playing = g; D.played[g] = 1; save(); } else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); }
+          else if (!D.played[g] || D.sec === 4) { A.tts.stop(); if (A.tts.play(audioText(g), () => { playing = null; draw(); }, A.tts.EXAM)) { playing = g; D.played[g] = 1; save(); } else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); }
         }
         else if (d.act === 'submitsec') {
           const miss = D.sec === 0 ? 35 - Object.keys(D.pL).length : D.sec === 1 ? 40 - Object.keys(D.pR).length : 1;

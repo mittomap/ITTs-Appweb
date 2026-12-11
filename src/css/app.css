@@ -1956,3 +1956,9 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 @media (max-width:640px){.ws-nudge{flex-wrap:wrap}.ws-nudge .btn{width:100%}.l-wrong i{display:inline-grid}}
 .er-restore{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 14px;border-radius:10px;background:var(--grnT);color:var(--grnI);font-size:13px;font-weight:600}.er-restore span{display:flex;gap:6px;align-items:center}
 .clk-acts{justify-content:flex-start;gap:10px;flex-wrap:wrap}
+/* Nút chọn tốc độ đọc (0.5x, 0.75x, 1x, 1.25x), dùng chung mọi chỗ có audio */
+.tts-spd{flex:none;min-width:52px;height:34px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:700;font-size:13.5px;line-height:1;font-variant-numeric:tabular-nums;cursor:pointer;display:inline-grid;place-items:center}
+.tts-spd:hover{border-color:var(--redI);color:var(--redI)}
+.tts-spd.alt{background:var(--redT);border-color:color-mix(in srgb,var(--red) 35%,transparent);color:var(--redI)}
+.tts-spd.sm{height:30px;min-width:46px;font-size:12.5px}
+.tts-spd-l{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute);font-weight:600}

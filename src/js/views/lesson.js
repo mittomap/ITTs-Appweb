@@ -160,7 +160,7 @@
       }).join('')}</div>`;
     }
     function audioBox(text, label) {
-      return `<div class="audio"><button class="play${G.playing ? ' on' : ''}" data-act="play" aria-label="${G.playing ? 'Dừng' : 'Nghe'}">${G.playing ? icon.stop() : icon.play()}</button>
+      return `<div class="audio"><button class="play${G.playing ? ' on' : ''}" data-act="play" aria-label="${G.playing ? 'Dừng' : 'Nghe'}">${G.playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}
         <div class="meta"><b>${esc(label)}</b>${A.tts.ok ? 'Bấm để nghe. Có thể nghe lại nhiều lần khi luyện, đi thi chỉ được nghe một lần.' : 'Trình duyệt chưa hỗ trợ đọc to, hãy bấm Xem lời thoại.'}</div>
         <button class="btn btn-sm b-o" data-act="script">${G.showScript ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button></div>
         ${G.showScript ? `<div class="transcript">${esc(text)}</div>` : ''}`;

@@ -149,7 +149,7 @@
     function one() {
       const { T, q } = Q[qi], R = T.skill === 'reading', ev = pick != null ? A.qEvidence(T, q) : null, open = showP || pick != null;
       const ctx = R ? `<div class="dr-src"><span class="dr-src-k">Bài đọc</span><div class="dr-src-t"><b>${esc(T.passage.title)}</b><small>${T.passage.text.length} đoạn · ${esc(T.title)}</small></div><button class="btn btn-sm b-o" data-act="ptoggle" aria-expanded="${open}">${open ? 'Thu gọn' : 'Xem bài đọc'}</button></div>${open ? `<div class="passage" tabindex="0">${A.passageHTML(T, ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : ''}`
-        : `<div class="audio"><button class="play${playing ? ' on' : ''}" data-act="play" aria-label="Nghe đoạn">${playing ? icon.stop() : icon.play()}</button><div class="meta"><b>Bấm để nghe</b>${pick == null ? 'Có thể nghe lại khi luyện.' : ''}</div></div>${pick != null ? `<div class="transcript">${A.markIn(q.audio, ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : ''}`;
+        : `<div class="audio"><button class="play${playing ? ' on' : ''}" data-act="play" aria-label="Nghe đoạn">${playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}<div class="meta"><b>Bấm để nghe</b>${pick == null ? 'Có thể nghe lại khi luyện.' : ''}</div></div>${pick != null ? `<div class="transcript">${A.markIn(q.audio, ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : ''}`;
       return `${hero()}${dots()}<section class="card pad dr">
         ${ctx}
         <div class="eq-h"><h4>${esc(q.p)}</h4>${A.reportBtn({ where: `${T.title} · Câu ${Q[qi].i + 1}`, key: 'PRACTICE', path: [A.PRACTICE.indexOf(T), 'qs', Q[qi].i] }, 'sm')}</div>

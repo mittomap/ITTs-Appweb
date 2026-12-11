@@ -24,9 +24,9 @@
     const si = sid ? A.SHADOW.findIndex((x) => x.id === sid) : -1, S = A.SHADOW[si];
     if (sid && !S) return A.views.notFound();
     if (S && A.modLocked('shadow', si)) { setTimeout(() => A.showModule('shadow'), 50); return A.views.shadow(); }
-    let sDiff = 'all', qi = 0, hide = false, slow = false, rec = null, chunks = [], myURL = null, myAudio = null, rate = [], phase = 'idle', root;
+    let sDiff = 'all', qi = 0, hide = false, rec = null, chunks = [], myURL = null, myAudio = null, rate = [], phase = 'idle', root;
     const stopAll = () => { A.tts.stop(); if (myAudio) { myAudio.pause(); myAudio = null; } if (rec && rec.state === 'recording') rec.stop(); };
-    const say = (t, cb) => { const ok = A.tts.play(t, cb, slow ? 0.75 : undefined); if (!ok) A.toast('Trình duyệt chưa hỗ trợ đọc to.'); return ok; };
+    const say = (t, cb) => { const ok = A.tts.play(t, cb); if (!ok) A.toast('Trình duyệt chưa hỗ trợ đọc to.'); return ok; };
     function list() {
       return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Module · Shadowing</div><h2 style="font-size:24px">Nghe, nói theo, nghe lại</h2><p class="muted" style="font-size:14px">Mỗi bài 5 câu nói mẫu cho phần Nói VSTEP. Nghe mẫu, bấm ghi âm và nói theo đúng nhịp, rồi nghe lại để so với mẫu. Giọng của bạn chỉ lưu tạm trong trình duyệt, không gửi đi đâu.</p></div></section>
         ${trialBox('shadow', A.SHADOW.length, 'bài')}
@@ -44,7 +44,7 @@
         <div class="row"><button class="btn btn-sm b-o" data-act="back">${icon.back()} Danh sách</button><span class="muted">Bài ${si + 1} · ${esc(S.name)} · ${qi + 1}/5</span></div>
         <div class="bar" style="height:8px"><i style="width:${qi * 20}%"></i></div>
         <div class="shd-line${hide ? ' blur' : ''}" aria-live="polite">${hide ? '<span class="vh">Câu đang ẩn</span>' : ''}<p ${hide ? 'aria-hidden="true"' : ''}>${esc(t)}</p></div>
-        <div class="shd-opts"><button class="sh-tog" data-act="hide" aria-pressed="${hide}">${hide ? 'Hiện câu' : 'Ẩn câu (nghe không nhìn)'}</button><button class="sh-tog" data-act="slow" aria-pressed="${slow}">${slow ? 'Tốc độ: chậm' : 'Tốc độ: thường'}</button></div>
+        <div class="shd-opts"><button class="sh-tog" data-act="hide" aria-pressed="${hide}">${hide ? 'Hiện câu' : 'Ẩn câu (nghe không nhìn)'}</button>${A.tts.ok ? `<span class="tts-spd-l">Tốc độ đọc ${A.tts.speedBtn()}</span>` : ''}</div>
         <div class="shd-steps">
           <button class="shd-step" data-act="listen"><span>1</span><b>${phase === 'model' ? 'Đang phát…' : 'Nghe mẫu'}</b><small>Nghe kỹ nhịp và trọng âm</small></button>
           <button class="shd-step${phase === 'rec' ? ' rec' : ''}" data-act="rec"><span>2</span><b>${phase === 'rec' ? '■ Dừng ghi âm' : myURL ? 'Ghi âm lại' : 'Ghi âm nói theo'}</b><small>${phase === 'rec' ? 'Đang ghi, nói xong bấm dừng' : 'Bấm và nói theo câu mẫu'}</small></button>
@@ -78,7 +78,6 @@
         if (d.diff) { sDiff = d.diff; draw(); return; }
         if (d.act === 'back') { stopAll(); location.hash = '#/module/shadowing'; return; }
         if (d.act === 'hide') { hide = !hide; draw(); return; }
-        if (d.act === 'slow') { slow = !slow; draw(); return; }
         if (d.act === 'listen') { stopAll(); phase = 'model'; draw(); if (!say(S.s[qi], () => { phase = 'idle'; draw(); })) { phase = 'idle'; draw(); } return; }
         if (d.act === 'rec') { record(); return; }
         if (d.act === 'compare') { stopAll(); say(S.s[qi], () => { myAudio = new Audio(myURL); myAudio.play().catch(() => {}); }); return; }

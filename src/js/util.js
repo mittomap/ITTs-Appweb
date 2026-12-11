@@ -68,24 +68,46 @@ window.App = window.App || {};
       ? `<path d="M15 27c2-3 6-3 8 0M33 27c2-3 6-3 8 0" fill="none" stroke="#1F2430" stroke-width="2.6" stroke-linecap="round"/><path d="M18 35c4 8 16 8 20 0z" fill="#1F2430"/><path d="M23 39c3 2 7 2 10 0" fill="none" stroke="#FF5C5C" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="34" r="3" fill="#FFB38A"/><circle cx="43" cy="34" r="3" fill="#FFB38A"/>`
       : `<circle cx="19" cy="28" r="3.2" fill="#1F2430"/><circle cx="37" cy="28" r="3.2" fill="#1F2430"/><path d="M14 22l8 2M42 22l-8 2" stroke="#1F2430" stroke-width="2.4" stroke-linecap="round"/><path d="M19 42c3-3 5 1 9-2s6 1 9-1" fill="none" stroke="#1F2430" stroke-width="2.6" stroke-linecap="round"/><path d="M44 14c-3 5-3 8 0 9 3-1 3-4 0-9z" fill="#4DABF7"/>`) + `</svg>`;
 
-  /* Đọc to đoạn nghe bằng giọng tiếng Anh của trình duyệt (bản demo chưa có file audio) */
+  /* Đọc to đoạn nghe bằng giọng tiếng Anh của trình duyệt (bản demo chưa có file audio).
+     Tốc độ đọc học viên chọn (0.5x đến 1.25x) được nhớ trong máy và áp dụng cho mọi chỗ có audio;
+     riêng Thi thử truyền rate = A.tts.EXAM để luôn đọc tốc độ chuẩn 1x như thi thật. */
+  const BASE = 0.92, SPD_KEY = 'itts-tts-speed';
   A.tts = {
     ok: 'speechSynthesis' in window,
     speaking: false,
+    EXAM: 'exam',
+    SPEEDS: [0.5, 0.75, 1, 1.25],
+    speed() { let v = 1; try { v = +localStorage.getItem(SPD_KEY); } catch (e) { /* bỏ qua */ } return this.SPEEDS.includes(v) ? v : 1; },
+    setSpeed(v) { try { localStorage.setItem(SPD_KEY, String(v)); } catch (e) { /* bỏ qua */ } },
+    label(v) { return v + 'x'; },
+    /* Nút chọn tốc độ gọn, đặt cạnh nút nghe. Bấm để đổi vòng 0.5x → 0.75x → 1x → 1.25x. */
+    speedBtn(cls) { const v = this.speed(); return `<button type="button" class="tts-spd${cls ? ' ' + cls : ''}${v !== 1 ? ' alt' : ''}" data-ttsspd aria-label="Tốc độ đọc ${this.label(v)}, bấm để đổi" title="Tốc độ đọc">${this.label(v)}</button>`; },
     play(text, onEnd, rate) {
       if (!this.ok) { onEnd && onEnd(); return false; }
+      if (this._u) this._u._dead = true;
       speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-GB'; u.rate = rate || 0.92;
+      const exam = rate === this.EXAM, u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = exam ? BASE : Math.min(10, (rate || BASE) * this.speed());
       const v = speechSynthesis.getVoices().find((x) => /^en(-|_)(GB|US)/i.test(x.lang));
       if (v) u.voice = v;
-      u.onend = u.onerror = () => { this.speaking = false; onEnd && onEnd(); };
+      u.onend = u.onerror = () => { if (u._dead) return; this.speaking = false; this._u = null; onEnd && onEnd(); };
+      this._u = u; this._cur = { text, onEnd, rate, exam };
       this.speaking = true;
       speechSynthesis.speak(u);
       return true;
     },
-    stop() { if (this.ok) speechSynthesis.cancel(); this.speaking = false; }
+    stop() { if (this._u) this._u._dead = true; this._u = null; if (this.ok) speechSynthesis.cancel(); this.speaking = false; }
   };
+  /* Bấm nút tốc độ ở bất kỳ màn nào: đổi tốc độ, cập nhật mọi nút đang hiện; nếu đang đọc thì đọc lại với tốc độ mới. */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-ttsspd]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const T = A.tts, S = T.SPEEDS, v = S[(S.indexOf(T.speed()) + 1) % S.length];
+    T.setSpeed(v);
+    document.querySelectorAll('[data-ttsspd]').forEach((x) => { x.textContent = T.label(v); x.classList.toggle('alt', v !== 1); x.setAttribute('aria-label', 'Tốc độ đọc ' + T.label(v) + ', bấm để đổi'); });
+    if (T.speaking && T._cur && !T._cur.exam) { const c = T._cur; T.play(c.text, c.onEnd, c.rate); }
+    else A.toast('Tốc độ đọc: ' + T.label(v));
+  }, true);
 
   A.toast = (msg) => {
     document.querySelectorAll('.toast').forEach((t) => t.remove());

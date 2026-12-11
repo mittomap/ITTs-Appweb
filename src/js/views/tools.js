@@ -48,7 +48,7 @@
             <span class="f-front"><i class="vf-wm" aria-hidden="true">${art.pic}</i><i class="vf-pic" aria-hidden="true">${art.pic}</i><small>${esc(v.topic ? srcName(v) : srcName(v) + " · " + v.stitle)}</small><b>${esc(v.w)}</b><em>Bấm để xem nghĩa</em></span>
             <span class="f-back"><b>${esc(v.m)}</b>${v.ex ? `<small>${esc(v.ex)}</small>` : ''}</span></button>
           <div class="vflash-ctl"><button class="btn b-o" data-nav="-1" ${idx ? '' : 'disabled'}>${icon.back()} Trước</button><span class="muted">${idx + 1}/${L.length}</span>
-            <button class="btn b-o" data-say="${esc(v.w)}">${icon.ear(16)} Nghe</button>
+            <button class="btn b-o" data-say="${esc(v.w)}">${icon.ear(16)} Nghe</button>${A.tts.ok ? A.tts.speedBtn() : ''}
             <button class="btn ${known()[v.w] ? 'b-g' : 'b-o'}" data-known="${esc(v.w)}">${known()[v.w] ? icon.check(15) + ' Đã thuộc' : 'Đã thuộc'}</button>
             <button class="btn b-r" data-nav="1" ${idx < L.length - 1 ? '' : 'disabled'}>Tiếp ${icon.next(16)}</button></div></div>`;
       }
@@ -65,7 +65,7 @@
           <div class="row v-tools">
             <div class="filters" role="group" aria-label="Lọc">${[['all', 'Tất cả', all.length], ['learning', 'Đang học', all.length - k], ['known', 'Đã thuộc', k]].map((f) => `<button data-filter="${f[0]}" aria-pressed="${filter === f[0]}">${f[1]} <small>${f[2]}</small></button>`).join('')}</div>
             <div class="row" style="gap:10px"><select class="v-search v-src-sel" data-src aria-label="Nguồn từ">${['all', ...new Set(all.map(srcName))].map((x) => `<option value="${esc(x)}" ${src === x ? 'selected' : ''}>${x === 'all' ? 'Tất cả nguồn' : esc(x)}</option>`).join('')}</select><input class="v-search" data-q placeholder="Tìm từ hoặc nghĩa..." value="${esc(q)}" aria-label="Tìm từ">
-              <div class="seg">${[['list', 'Danh sách'], ['cards', 'Flashcard']].map((m) => `<button data-mode="${m[0]}" aria-pressed="${mode === m[0]}">${m[1]}</button>`).join('')}</div></div></div>
+              <div class="seg">${[['list', 'Danh sách'], ['cards', 'Flashcard']].map((m) => `<button data-mode="${m[0]}" aria-pressed="${mode === m[0]}">${m[1]}</button>`).join('')}</div>${A.tts.ok ? A.tts.speedBtn() : ''}</div></div>
           <div id="v-body">${listHtml()}</div>`;
       },
       onClick(b) {
@@ -180,7 +180,7 @@
         return `<section class="card pad cp">
           <div class="row"><div><button class="btn btn-sm b-o" data-backlist>${icon.back()} Danh sách</button></div><div class="cp-time" aria-live="off">${icon.clock(18)} <span id="cp-time">${mmss(secs)}</span></div></div>
           ${A.buddyChips()}
-          <div class="row" style="align-items:flex-end"><div><div class="eyebrow">${esc(cur.sub)} · ${how === 'dict' ? 'Nghe chép chính tả' : 'Chép theo mẫu'}</div><h2 style="font-size:20px">${esc(cur.title)}</h2></div><div class="row" style="gap:8px">${how === 'dict' ? `<button class="btn b-o btn-sm" data-listen>${icon.ear(16)} Nghe${A.tts.ok ? '' : ' (trình duyệt chưa hỗ trợ)'}</button>` : ''}<button class="btn b-o btn-sm" data-hint>${icon.bulb(16)} Gợi ý</button><button class="btn b-o btn-sm" data-showans>${icon.check(16)} Xem đáp án</button></div></div>
+          <div class="row" style="align-items:flex-end"><div><div class="eyebrow">${esc(cur.sub)} · ${how === 'dict' ? 'Nghe chép chính tả' : 'Chép theo mẫu'}</div><h2 style="font-size:20px">${esc(cur.title)}</h2></div><div class="row" style="gap:8px">${how === 'dict' ? `<button class="btn b-o btn-sm" data-listen>${icon.ear(16)} Nghe${A.tts.ok ? '' : ' (trình duyệt chưa hỗ trợ)'}</button>${A.tts.ok ? A.tts.speedBtn('sm') : ''}` : ''}<button class="btn b-o btn-sm" data-hint>${icon.bulb(16)} Gợi ý</button><button class="btn b-o btn-sm" data-showans>${icon.check(16)} Xem đáp án</button></div></div>
           <div id="cp-hint" class="cp-hint" hidden></div>
           <div class="cp-model" id="cp-model" aria-label="Đoạn mẫu">${p.html}</div>
           <div class="cp-bar"><div class="bar"><i id="cp-prog" style="width:0%"></i></div><span id="cp-stat" class="muted">0/${p.total} ký tự</span></div>
