@@ -46,7 +46,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **File chính:** `src/js/views/lesson.js`, `src/js/views/pages.js` (trang chủ, danh sách khóa, chi tiết khóa), dữ liệu `src/js/data/courses.js`, `vstep.js`, `roadmap.js`.
 - **Dữ liệu:** `S.lessons[<mã buổi>]` (đáp án, phần, tim, combo, ghi chú hỏi giáo viên, `done`), `S.lastLesson`.
 - **Bài học mọi khóa:** khóa nào có buổi đã soạn (`COURSE_SESSIONS`) thì trang khóa hiện danh sách buổi, vào học từng phần như B1, có Sổ câu sai riêng (`#/khoa-hoc/<khóa>/so-cau-sai`). Khóa chưa mua chỉ hiện bài học khi xem trước trong trình soạn hoặc bật Sửa trực tiếp.
-- **Nội dung mẫu:** VSTEP A2 đủ 24 buổi (`data/sessions-vstep-a2.js`), VSTEP B1 đủ 30 buổi (`data/sessions-vstep-b1.js` nối tiếp buổi 1–2 trong `vstep.js`), VSTEP B2 36 buổi, Luyện đề 12 buổi (`data/sessions-vstep-b2.js`, `sessions-vstep-ld.js`); APTIS A2 24 buổi (`sessions-aptis-a2.js`, lộ trình APTIS ở `syllabus-aptis.js`), các khóa APTIS khác đang bổ sung; nguồn, khuôn và danh sách cần giáo viên soát ở [06-noi-dung-mau-cac-khoa.md](06-noi-dung-mau-cac-khoa.md). Kiểm tra: `node scripts/check-sessions.js`.
+- **Nội dung mẫu:** VSTEP A2 đủ 24 buổi (`data/sessions-vstep-a2.js`), VSTEP B1 đủ 30 buổi (`data/sessions-vstep-b1.js` nối tiếp buổi 1–2 trong `vstep.js`), VSTEP B2 36 buổi, Luyện đề 12 buổi (`data/sessions-vstep-b2.js`, `sessions-vstep-ld.js`); APTIS A2 24 buổi, APTIS B1 24 buổi, B1 Fast Track 16 buổi (`sessions-aptis-a2.js`, `sessions-aptis-b1.js`, `sessions-aptis-b1ft.js`, lộ trình APTIS ở `syllabus-aptis.js`), APTIS B2 đang bổ sung; nguồn, khuôn và danh sách cần giáo viên soát ở [06-noi-dung-mau-cac-khoa.md](06-noi-dung-mau-cac-khoa.md). Kiểm tra: `node scripts/check-sessions.js`.
 - **Giới hạn:** quyền sở hữu khóa (`owned`) là dữ liệu mẫu; Viết/Nói tự chấm.
 
 ### 2. Flashcard và Sổ tay
@@ -255,3 +255,4 @@ Nguyên tắc: mỗi đoạn chữ phải hợp với người đọc thật (h�
 - App: khóa đã mua nhưng chưa có bài trên app (VSTEP B2…) không còn ngõ cụt: bỏ nhãn “bài học đang cập nhật”, thêm câu giải thích, nút “Học tiếp <khóa đang học>” (trước ghi “Học VSTEP B1 trước”, nghe như điều kiện bắt buộc) và nút Luyện tập.
 - App: bỏ chữ “VSTEP B1” viết cứng ở thanh bên “Tiếp tục học”, đầu trang buổi học, mục lục buổi học và link “xem lộ trình”: lấy theo khóa đang học (`A.MAIN_COURSE`).
 - App: trang chủ bỏ cụm “mỗi hoạt động một tương tác” (từ của người thiết kế); ô chọn bé ghi “Chọn bé:” thay vì lặp “Bạn đồng hành:” dưới tiêu đề cùng tên.
+- App: trang chủ đưa thẻ Bạn đồng hành (ô chọn bé) lên ngay sau lời chào “Hôm nay học gì nào?”, trước thẻ Lộ trình đến ngày thi.

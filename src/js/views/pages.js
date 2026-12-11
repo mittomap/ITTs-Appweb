@@ -55,10 +55,10 @@
           <div class="acts"><a class="btn b-r" href="${A.url.lesson(ns.id)}">${ss.started ? 'Học tiếp' : 'Bắt đầu'} Buổi ${ns.no} →</a><a class="btn b-o" href="#/luyen-tap">Luyện tập</a></div></div>
         ${cam('hi', 120)}
       </section>
+      <section class="card pad bd-home"><div class="row"><h2 style="font-size:18px">Bạn đồng hành</h2><a class="btn b-link" href="#/ho-so/ban-dong-hanh">Xem phong cách từng bé ›</a></div>${A.buddyChips()}${A.buddySay('hi', new Date().getDate())}</section>
       ${A.planCard ? A.planCard() : ''}
       ${A.examRegReminder ? A.examRegReminder() : ''}
       ${A.accountCard()}
-      <section class="card pad bd-home"><div class="row"><h2 style="font-size:18px">Bạn đồng hành</h2><a class="btn b-link" href="#/ho-so/ban-dong-hanh">Xem phong cách từng bé ›</a></div>${A.buddyChips()}${A.buddySay('hi', new Date().getDate())}</section>
       <div class="grid g-3">
         <div class="card pad goal"><div class="ring" style="--p:${gp};width:64px;height:64px"><span style="width:52px;height:52px">${gp}%</span></div><div><div class="eyebrow">Mục tiêu hôm nay</div><b style="font-size:20px">${today}/${goal} XP</b><p class="muted" style="font-size:13px">${gp >= 100 ? 'Xong mục tiêu rồi, quá đỉnh!' : 'Làm thêm vài hoạt động là đạt.'}</p></div></div>
         <div class="card pad goal"><span class="ico" style="background:#FFE8DC;color:var(--org);width:64px;height:64px;border-radius:50%">${icon.flame(30)}</span><div><div class="eyebrow">Chuỗi ngày học</div><b style="font-size:20px">${store.streak()} ngày</b><p class="muted" style="font-size:13px">Học mỗi ngày để giữ lửa.</p></div></div>

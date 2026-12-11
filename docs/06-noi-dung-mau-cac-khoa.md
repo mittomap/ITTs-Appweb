@@ -18,6 +18,8 @@ Nội dung buổi học do trung tâm tự soạn (Claude soạn theo yêu cầu
 | VSTEP B2 | `src/js/data/sessions-vstep-b2.js` | 36/36 | 12 Mini Test; 18, 30, 35 Mock; 19, 31, 36 chữa Mock; 25, 32, 33 clinic. Ngữ pháp theo unit Destination B2 ghi trong course map; unit từ vựng thì chọn điểm ngữ pháp B2 phù hợp (ghi ở mục G của buổi) |
 | VSTEP Luyện đề | `src/js/data/sessions-vstep-ld.js` | 12/12 | Buổi A (lẻ): Chiến lược + Nghe 3 phần + Đọc 2 bài rút gọn; buổi B (chẵn): Viết 2 task + Nói 3 phần + Chữa lỗi; buổi 12 có thêm kế hoạch đến ngày thi. Đề đầy đủ vẫn dùng bộ đề sách và mục Thi thử |
 | APTIS A2 (GĐ1 Foundation) | `src/js/data/sessions-aptis-a2.js` | 24/24 | 11, 21 ôn tập; 12 kiểm tra giữa giai đoạn; 22 Mini Test 1 (Core, Đọc, Nghe); 23 Mini Test 2 (Nói, Viết); 24 tổng kết, xét chuyển GĐ2 |
+| APTIS B1 (GĐ2 B1 Target) | `src/js/data/sessions-aptis-b1.js` | 24/24 | buổi 1 theo Handout B1 Booster Buổi 1; Mock giữa khóa và cuối khóa theo lộ trình; buổi 24 xét thi B1 |
+| APTIS B1 Fast Track | `src/js/data/sessions-aptis-b1ft.js` | 16/16 | rút gọn, mỗi buổi gộp 2 kỹ năng; 8 và 16 là bài kiểm tra/đánh giá sẵn sàng |
 
 Lộ trình từng buổi của 4 khóa APTIS (trước đây chưa có) nằm ở `src/js/data/syllabus-aptis.js`, nạp sau `roadmap.js`; tên buổi, mục tiêu theo Syllabus Aptis nội bộ.
 
@@ -97,3 +99,29 @@ Chung cho mọi khóa:
 - Buổi 22: chi tiết ghe ở chợ Cái Răng treo hàng trên cây bẹo; buổi 23 giả định câu lạc bộ ở Hà Nội (Ninh Bình gần hơn Hạ Long).
 - Buổi 24: điều kiện chuyển GĐ2 theo syllabus (Core từ 30/50; Nói, Viết P1–2 đủ ý, đúng giờ), dòng Đọc/Nghe "P1–P2 đạt A2" do Claude thêm.
 - Sự thật dùng trong câu: Phú Quốc là đảo lớn nhất, Sa Pa lạnh nhất mùa đông, Đà Lạt mát hơn TP.HCM.
+
+### APTIS B1
+- Buổi 3: phương án Reading Part 2 còn mang chữ "(c)" trong nội dung, cần bỏ khi dạy.
+- Buổi 5, 7: Reading Part 1 và Part 4 được rút ngắn so với đề thật.
+- Buổi 6, 15: Listening Part 2 làm đơn giản hơn đề thật.
+- Buổi 7: câu sắp xếp Reading Part 2 dựa vào đại từ "it", kiểm lại thứ tự duy nhất.
+- Buổi 9: câu too/very; buổi 10: came back/came home; buổi 16: chỉ chấp nhận "were". Soát xem có đáp án khác chấp nhận được không.
+- Buổi 12: bài nói mẫu khoảng 170 từ, dài hơn mức học viên B1 nói được trong 2 phút.
+- Buổi 14, 16: bảng điểm 0–5 là thang của trung tâm, không phải thang chính thức của British Council.
+- Buổi 17, 18: vận động viên trong bài là nhân vật hư cấu; các mốc phát minh (mì ăn liền 1958, bút bi thập niên 1930, Vinasat 2008...) cần đối chiếu lại.
+- Buổi 20: một mảnh trong câu sắp xếp có thể đứng đầu, kiểm lại.
+- Buổi 21: Listening Part 3 đáp án "Both" dựa vào câu "Me neither".
+- Buổi 22: thông tin làng gốm Bát Tràng (hơn 500 năm, lò ga) cần đối chiếu.
+- Buổi 23: Core không quy ra bậc CEFR riêng, bài chỉ dùng để xếp hạng nội bộ.
+- Buổi 24: quy trình ngày thi viết chung, cập nhật theo hội đồng thi thực tế.
+
+### APTIS B1 Fast Track
+- Buổi 1: thông tin cấu trúc đề và thời gian thi cần đối chiếu với thông báo mới nhất.
+- Buổi 2 (câu 7), buổi 3 (quá khứ hoàn thành, "whose"): câu nâng cao hơn mức B1, giữ làm câu thử sức.
+- Buổi 4, 8: Reading Part 2 dùng 4 mảnh thay vì 5–6 mảnh như đề thật.
+- Buổi 5, 7: bài nói mẫu 45 giây khá dài.
+- Buổi 6: Reading Part 3 câu 7 (Duc hay Kevin) cần đọc lại cho chắc đáp án.
+- Buổi 9, 16: thang 0–5 và bảng đánh giá sẵn sàng là của trung tâm.
+- Buổi 13: câu về đèo Hải Vân buổi sáng là chi tiết tự soạn.
+- Buổi 14: cách chia thời gian Writing là gợi ý.
+- Buổi 15: Listening Part 3 đáp án "Man", kiểm lại lời thoại.
