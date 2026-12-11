@@ -1,0 +1,87 @@
+# Biên bản bàn giao
+
+**Ngày lập:** 11/12/2026
+**Dự án:** Web app học tiếng Anh The Tutors (ITTs), slogan *You deserve better*
+**Repo:** https://github.com/mittomap/itts-appweb
+
+## Mục lục
+1. [Nơi đang chạy](#1-nơi-đang-chạy)
+2. [Nhánh và phiên bản](#2-nhánh-và-phiên-bản)
+3. [Phạm vi đã làm](#3-phạm-vi-đã-làm)
+4. [Trạng thái kỹ thuật](#4-trạng-thái-kỹ-thuật)
+5. [Nội dung đã có](#5-nội-dung-đã-có)
+6. [Chưa làm / ngoài phạm vi](#6-chưa-làm--ngoài-phạm-vi)
+7. [Danh sách bàn giao](#7-danh-sách-bàn-giao)
+
+## 1. Nơi đang chạy
+
+| Bản | Link | Ghi chú |
+|---|---|---|
+| App học viên (artifact) | https://claude.ai/artifact/LSCkJMtjztdv6jK8soFxGh | Bản demo chính để xem và chia sẻ. Có kèm `admin.html` |
+| Trang quản trị (artifact riêng) | https://claude.ai/artifact/3hkMLTCkHBXALd3whKPkYc | `index.html` của artifact này là `admin.html` dùng `flag-standalone.js`; `app.html` là bản sao app để xem trước |
+| GitHub Pages | https://mittomap.github.io/itts-appweb/ (trang quản trị: `/admin.html`) | Chạy từ nhánh `claude/project-thread-hwxu91` |
+
+Lưu ý: hai artifact là hai nguồn khác nhau, nên **bản nháp và dữ liệu học viên không dùng chung** giữa artifact app, artifact admin và GitHub Pages (mỗi nơi một `localStorage`).
+
+## 2. Nhánh và phiên bản
+
+- `main`: bản chuẩn. Mọi thay đổi gộp vào đây trước.
+- `claude/project-thread-hwxu91`: nhánh GitHub Pages đang chạy. Luôn đẩy **cùng commit** với `main`.
+- Các nhánh `claude/project-thread-*` khác: nhánh làm việc tạm của từng đợt sửa, đã gộp vào `main`, không cần giữ.
+- Số phiên bản = thời điểm build (giây Unix), ghi ở `version.json` và trong tên file `dist/app-<V>.js|css`. Xem số hiện tại trong `version.json`.
+
+## 3. Phạm vi đã làm
+
+**Phía học viên** (chi tiết ở [Ghi chú tính năng](02-ghi-chu-tinh-nang.md)):
+- Trang chủ, Khóa học (theo kỳ thi và mục tiêu đầu ra), chi tiết khóa, học từng buổi (5 phần, mỗi trang một tương tác, mở khóa 90%), Tự đánh giá cuối buổi.
+- Flashcard, Sổ tay từ vựng / ngữ pháp, Sổ câu sai (buổi học, Luyện tập, Thi thử).
+- Luyện tập theo kỹ năng (Đọc, Nghe, Viết, Nói), Luyện nhanh 5 phút, luyện theo dạng câu, thống kê điểm yếu.
+- Thi thử VSTEP bậc 3–5 (4 đề) và bậc A2 (1 đề), quy đổi điểm.
+- Đồng hồ làm bài chống gian lận cơ bản, màn chờ Bắt đầu / Hủy, nhận xét thời gian làm bài.
+- Lộ trình đến ngày thi, Tiến độ, streak, XP, bạn đồng hành (3 bé) và bong bóng lời nhắn theo ngữ cảnh.
+- Module mua thêm: Bộ sưu tập từ vựng, Luyện gõ nhanh, Nghe chép, Nhìn tranh gõ từ, Shadowing, Câu mẫu Writing.
+- Hồ sơ: thời hạn tài khoản, cửa hàng (Gói app / Mentor / Module), popup Mentor, Đăng ký thi hộ.
+- Phản ánh lỗi nội dung, Hỏi giáo viên, lưu nháp mọi ô nhập dài, tốc độ audio, hệ thống URL tiếng Việt, nhắc tải lại khi có bản mới.
+
+**Phía quản trị** (`admin.html`):
+- Bảng điều khiển, xử lý Phản ánh, sửa mọi nhóm nội dung (khóa, buổi, đề, từ vựng, module, gói và giá, lời các bé, lịch thi), hồ sơ đăng ký thi.
+- Trình soạn trực quan cho Khóa học, Luyện tập, Thi thử (cây nội dung, kéo thả, xem trước trực tiếp, kiểm tra lỗi, nhập từ Word/Excel/CSV/TXT).
+- Chế độ **Sửa trực tiếp tại giao diện** ngay trên app học viên.
+- Xuất bản bằng file `content-data.js`, sao lưu, lịch sử thay đổi.
+
+## 4. Trạng thái kỹ thuật
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Kiến trúc | Trang tĩnh, JS thuần (không framework), định tuyến hash `#/...` |
+| Máy chủ / API | **Chưa có** |
+| Đăng nhập, phân quyền | **Chưa có**. Ai mở `admin.html` cũng vào được; nút bật quyền admin hiện trên app (cờ `A.SHOW_ADMIN_LINK` trong `src/js/util.js`) |
+| Lưu dữ liệu | `localStorage` / `sessionStorage` của từng trình duyệt |
+| Thanh toán | Chỉ giao diện, dữ liệu mua là dữ liệu mẫu (`src/js/account.js`) |
+| Audio | Giọng đọc của trình duyệt (Web Speech API), chưa có file audio |
+| Ghi âm | `MediaRecorder` trên trình duyệt, chỉ nghe lại tại chỗ, không lưu |
+| Chấm Viết / Nói | Học viên tự chấm theo tiêu chí, có bài mẫu |
+| Kiểm thử | Script Playwright trong `scripts/` (smoke, URL, bìa khóa) |
+
+## 5. Nội dung đã có
+
+- Khóa có bài học: **VSTEP B1** (`A.VSTEP_SESSIONS` trong `src/js/data/vstep.js`). Các khóa khác (VSTEP A2/B2/C1, IELTS, APTIS) mới có thông tin khóa và lộ trình buổi (`src/js/data/roadmap.js`), các buổi chưa soạn hiện "đang cập nhật".
+- Đề luyện tập: `src/js/data/practice.js`, `practice2.js`, `extra.js`.
+- Đề thi thử: `src/js/data/mock1.js` … `mock4.js` (bậc 3–5), `mock5.js` (A2).
+- Từ vựng theo topic, bộ tranh, câu mẫu, bài shadowing, bài chép.
+- Lịch thi và đơn vị tổ chức thi: `src/js/data/examreg.js` (lịch thật, cần cập nhật định kỳ).
+
+Toàn bộ câu hỏi do trung tâm tự soạn theo dạng đề, không phải đề thi chính thức.
+
+## 6. Chưa làm / ngoài phạm vi
+
+Xem [Việc dev còn phải triển khai](04-viec-can-trien-khai.md). Nổi bật: backend, đăng nhập, đồng bộ nhiều máy, bảo mật dữ liệu CCCD, thanh toán, audio thật, chấm Viết/Nói, nội dung các khóa ngoài B1.
+
+## 7. Danh sách bàn giao
+
+- [x] Mã nguồn đầy đủ trên `main` (repo `mittomap/itts-appweb`)
+- [x] Bản đóng gói `index.html` + `dist/app-<V>.*` + `version.json`
+- [x] Trang quản trị `admin.html` + `src/admin/*`
+- [x] Script build và kiểm thử trong `scripts/`
+- [x] Hai artifact demo (app, admin) và GitHub Pages
+- [x] Bộ tài liệu này (`docs/`)

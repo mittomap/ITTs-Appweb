@@ -1,5 +1,7 @@
 # ITTs - Appweb
 
+> **Tài liệu bàn giao cho dev:** [docs/](docs/README.md) gồm Biên bản bàn giao, Ghi chú tính năng, Mô tả vận hành và Việc còn phải triển khai.
+
 Mã nguồn demo cho **app học tiếng Anh The Tutors** (slogan: *You deserve better*): web app responsive, gồm 3 loại khóa học **VSTEP**, **IELTS**, **APTIS**. Bản này làm trước khóa **VSTEP**; IELTS và APTIS đang ở trạng thái "Sắp ra mắt".
 
 ## Chạy thử

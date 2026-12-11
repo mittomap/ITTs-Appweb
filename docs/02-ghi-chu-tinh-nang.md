@@ -1,0 +1,182 @@
+# Ghi chú tính năng
+
+Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở đâu), **giới hạn hiện tại**.
+`S` là đối tượng tiến độ học trong `localStorage['itts-app-v1']` (xem `src/js/store.js`). Bảng đầy đủ các khóa lưu trữ ở [Mô tả vận hành › Cấu trúc dữ liệu](03-mo-ta-van-hanh.md#8-cấu-trúc-dữ-liệu-localstorage).
+
+## Mục lục
+
+**Học viên**
+1. [Khóa học, buổi, phần](#1-khóa-học-buổi-phần)
+2. [Flashcard và Sổ tay](#2-flashcard-và-sổ-tay)
+3. [Luyện tập theo kỹ năng](#3-luyện-tập-theo-kỹ-năng)
+4. [Luyện nhanh 5 phút và luyện theo dạng câu](#4-luyện-nhanh-5-phút-và-luyện-theo-dạng-câu)
+5. [Thi thử](#5-thi-thử)
+6. [Sổ câu sai](#6-sổ-câu-sai)
+7. [Đồng hồ chống gian lận và màn chờ Bắt đầu / Hủy](#7-đồng-hồ-chống-gian-lận-và-màn-chờ-bắt-đầu--hủy)
+8. [Nhận xét thời gian làm bài](#8-nhận-xét-thời-gian-làm-bài)
+9. [Đo tốc độ học](#9-đo-tốc-độ-học)
+10. [Lộ trình đến ngày thi](#10-lộ-trình-đến-ngày-thi)
+11. [Tiến độ, streak, XP](#11-tiến-độ-streak-xp)
+12. [Bạn đồng hành và bong bóng lời nhắn](#12-bạn-đồng-hành-và-bong-bóng-lời-nhắn)
+13. [Module mua thêm](#13-module-mua-thêm)
+14. [Hồ sơ, thời hạn, cửa hàng](#14-hồ-sơ-thời-hạn-cửa-hàng)
+15. [Hỏi giáo viên và popup Mentor](#15-hỏi-giáo-viên-và-popup-mentor)
+16. [Đăng ký thi](#16-đăng-ký-thi)
+17. [Phản ánh](#17-phản-ánh)
+18. [Lưu nháp](#18-lưu-nháp)
+19. [Tốc độ audio](#19-tốc-độ-audio)
+20. [Hệ thống URL](#20-hệ-thống-url)
+21. [Nhắc tải lại khi có bản mới](#21-nhắc-tải-lại-khi-có-bản-mới)
+
+**Quản trị**
+
+22. [Trang quản trị](#22-trang-quản-trị)
+23. [Trình soạn nội dung trực quan](#23-trình-soạn-nội-dung-trực-quan)
+24. [Sửa trực tiếp tại giao diện](#24-sửa-trực-tiếp-tại-giao-diện)
+25. [Xuất bản và sao lưu](#25-xuất-bản-và-sao-lưu)
+
+---
+
+## Học viên
+
+### 1. Khóa học, buổi, phần
+- **Mô tả:** Khóa chia theo kỳ thi (VSTEP, IELTS, APTIS) và mục tiêu đầu ra. Mỗi buổi có 5 phần *Vocabulary · Noticing · Grammar · Practice · VSTEP*, cuối buổi có Đáp án có giải thích và Tự đánh giá. Mỗi trang đúng một tương tác (thẻ từ, lý thuyết + câu kiểm tra, lời thoại, trắc nghiệm, đúng/sai, gõ đáp án, ghép câu, nối cặp, Speaking có ghi âm, Writing đếm từ). Thẻ bài kiểu trò chơi: thanh tiến độ, combo, 5 tim, màn hết tim, màn danh hiệu.
+- **Mở khóa:** phần sau mở khi phần trước đúng ≥ 90% số trang; buổi sau mở khi buổi trước đạt 90% (`S.unlockAll` để mở hết khi thử).
+- **File chính:** `src/js/views/lesson.js`, `src/js/views/pages.js` (trang chủ, danh sách khóa, chi tiết khóa), dữ liệu `src/js/data/courses.js`, `vstep.js`, `roadmap.js`.
+- **Dữ liệu:** `S.lessons[<mã buổi>]` (đáp án, phần, tim, combo, ghi chú hỏi giáo viên, `done`), `S.lastLesson`.
+- **Giới hạn:** chỉ VSTEP B1 có bài; quyền sở hữu khóa (`owned`) là dữ liệu mẫu; Viết/Nói tự chấm.
+
+### 2. Flashcard và Sổ tay
+- **Mô tả:** Thẻ từ lật xem nghĩa trong buổi; Sổ tay của buổi (Sổ từ vựng, Sổ ngữ pháp) mở dạng ngăn bên phải. Bộ sưu tập từ vựng theo topic, Sổ tay từ cá nhân.
+- **File chính:** `src/js/views/notes.js`, `vtopics.js`, `tools.js`, hình `src/js/data/wordpics.js`, từ `src/js/data/vtopics.js`.
+- **Dữ liệu:** `S.vocab` (từ đã thuộc), `S.notebook` (Sổ tay), `sessionStorage['itts-vocab']` (bộ lọc).
+- **Giới hạn:** hình là emoji/SVG, chưa có ảnh; chưa có lặp lại ngắt quãng (SRS).
+
+### 3. Luyện tập theo kỹ năng
+- **Mô tả:** Đề rút gọn Đọc, Nghe, Viết, Nói; làm có bấm giờ hoặc không bấm giờ (`/khong-bam-gio`); Nghe nghe một lần khi bấm giờ; Viết có tiêu chí và bài mẫu; Nói có đồng hồ chuẩn bị / nói.
+- **File chính:** `src/js/views/practice.js`, dữ liệu `src/js/data/practice.js`, `practice2.js`, `extra.js`.
+- **Dữ liệu:** bài làm dở `localStorage['itts-exam-<mã đề>']` (thêm `-l` khi không bấm giờ), lựa chọn bấm giờ `itts-timer-per`, kết quả `S.tests` (50 bài gần nhất).
+- **Giới hạn:** chấm Viết/Nói chưa có giáo viên hoặc AI.
+
+### 4. Luyện nhanh 5 phút và luyện theo dạng câu
+- **Mô tả:** Ngân hàng câu Đọc/Nghe gắn dạng câu (ý chính, chi tiết, suy luận…), thống kê điểm yếu theo dạng, tô sáng chỗ chứa đáp án; Luyện nhanh 5 phút mỗi ngày và luyện riêng từng dạng.
+- **File chính:** `src/js/views/qbank.js` (`A.QTYPES`).
+- **Dữ liệu:** `S.qstat`, `S.qseen`, `S.daily`, `S.pvocab`.
+
+### 5. Thi thử
+- **Mô tả:** VSTEP bậc 3–5 đủ 4 kỹ năng, đồng hồ từng phần, Nghe một lần, nộp bài, quy đổi điểm, giữ bài khi F5. Đề A2: Đọc, Nghe (nghe 2 lần), Viết 3 phần.
+- **File chính:** `src/js/views/mock.js`, `mock-a2.js`, dữ liệu `src/js/data/mock1–5.js`.
+- **Dữ liệu:** `localStorage['itts-mock-<mã đề>']` (bài làm + đồng hồ), kết quả `S.tests`.
+- **Giới hạn:** điểm Viết/Nói tự đánh giá; giờ thi tính trên máy học viên.
+
+### 6. Sổ câu sai
+- **Mô tả:** Ba sổ riêng: buổi học (theo khóa), Luyện tập, Thi thử. Lọc theo buổi/kỹ năng/trạng thái; nút Sửa câu sai, Làm lại câu này, Đã hiểu, Hỏi giáo viên. Làm lại đúng thì sang Đã xong.
+- **File chính:** `src/js/views/mistakes.js` (buổi học, đọc từ `S.lessons`), `src/js/views/wbook.js` (Luyện tập, Thi thử).
+- **Dữ liệu:** buổi học trong `S.lessons`; Luyện tập `S.pwrong`; Thi thử `S.mwrong` (mỗi câu lưu bản chụp đề, phương án, đáp án, giải thích). Bộ lọc ở `sessionStorage` (`itts-mk`, `itts-wb-p|m`).
+- **Giới hạn:** Viết, Nói, Flashcard không vào sổ (tự chấm).
+
+### 7. Đồng hồ chống gian lận và màn chờ Bắt đầu / Hủy
+- **Mô tả:** Mọi bài có giờ mở bằng màn chờ (luật làm bài, nút **Hủy** và **Bắt đầu**); đồng hồ chỉ chạy sau khi bấm Bắt đầu. Đồng hồ lưu **hạn chót** chứ không lưu thời gian còn lại, nên F5 hay thoát ra vào lại không reset giờ. Đo thời gian trôi bằng `performance.now`, phát hiện lùi giờ máy, dữ liệu đồng hồ có chữ ký để phát hiện sửa tay, đếm số lần và thời gian rời trang. Kết quả hiện dòng "Ghi nhận khi làm bài".
+- **File chính:** `src/js/examclock.js` (`A.clk`), dùng trong `practice.js`, `mock.js`, `mock-a2.js`, `qbank.js`.
+- **Dữ liệu:** nằm trong bản ghi bài làm (`itts-exam-*`, `itts-mock-*`).
+- **Giới hạn:** chạy hoàn toàn trên máy học viên nên chỉ phát hiện và ghi nhận, không chặn tuyệt đối. Cần giờ phía máy chủ (xem tài liệu 4).
+
+### 8. Nhận xét thời gian làm bài
+- **Mô tả:** Ghi thời gian từng câu khi làm có bộ đếm; màn kết quả chỉ ra câu tốn thời gian, câu làm vội rồi sai, câu đổi đáp án đúng thành sai, kèm lời khuyên chiến thuật.
+- **File chính:** `src/js/timing.js` (dựa trên số giây còn lại của `A.clk`).
+- **Dữ liệu:** đi kèm bài làm, không có khóa riêng.
+
+### 9. Đo tốc độ học
+- **Mô tả:** Đang được làm ở một đợt song song tại thời điểm viết tài liệu; xem lịch sử commit trên `main` để biết file và dữ liệu cụ thể khi đã gộp.
+- **Giới hạn:** số liệu chỉ tính trên một máy cho đến khi có đồng bộ tiến độ.
+
+### 10. Lộ trình đến ngày thi
+- **Mô tả:** Từ ngày thi, mục tiêu, số phút mỗi ngày và các ngày học trong tuần, chia việc còn lại (buổi học, đề luyện theo kỹ năng yếu, thi thử, Luyện nhanh) ra từng ngày. Việc hôm nay chốt lúc mở app trong ngày; việc chưa xong dồn sang ngày sau.
+- **File chính:** `src/js/views/plan.js` (URL `#/lo-trinh`).
+- **Dữ liệu:** `S.plan` (`mins`, `wd`, `tasks`, `tick`…), `S.profile.examDate`, `S.profile.target`.
+
+### 11. Tiến độ, streak, XP
+- **Mô tả:** Trang Tiến độ theo khóa; lịch chuỗi ngày học (bấm ô 🔥) có khiên giữ chuỗi; bảng XP (bấm ô tia sét): vòng mục tiêu hôm nay, cột 7 ngày, cách kiếm điểm.
+- **Cách cộng XP:** theo từng câu đúng trong buổi, +20 khi xong buổi, Luyện nhanh +5/+1, thi thử theo số câu đúng +40, module theo kết quả (`store.addXP`).
+- **File chính:** `src/js/store.js`, `streak.js`, `xp.js`, `views/pages.js`.
+- **Dữ liệu:** `S.xp`, `S.activity` (XP theo ngày), `S.streakShield`, `S.profile.dailyGoal`.
+- **Giới hạn:** XP và streak tính trên máy, sửa được bằng công cụ trình duyệt.
+
+### 12. Bạn đồng hành và bong bóng lời nhắn
+- **Mô tả:** Ba bé (Bé Cam nhây, Bé Đào ngọt ngào, Bé Dâu đanh đá), mỗi bé có biểu cảm SVG và câu thoại riêng, đổi được tên. Bong bóng góc phải chọn câu theo sự kiện, tình trạng, trang đang mở, giờ trong ngày, không lặp câu vừa hiện. Nút nổi "Cần Tutor? nhắn mình nha!".
+- **File chính:** `src/js/buddy.js`, `bubble.js`, `tutor.js`; nội dung `A.BUDDIES`, `A.BUBBLES`.
+- **Dữ liệu:** `S.buddy`, `S.buddyNames`, `S.tutorMsgs`, `itts-tutor-bubble`, `itts-tutor-draft`, `itts-bub-recent`, `sessionStorage itts-bub-ev|itts-bub-once`.
+- **Giới hạn:** tin nhắn Tutor chưa gửi đi đâu.
+
+### 13. Module mua thêm
+- **Mô tả:** Bộ sưu tập từ vựng, Luyện gõ nhanh, Nghe chép chính tả, Nhìn tranh gõ từ, Shadowing (ghi âm nói theo), Câu mẫu Writing. Mỗi module có vài bài dùng thử, còn lại khóa.
+- **File chính:** `src/js/views/modules.js`, `modules2.js`, `tools.js`, `vtopics.js`.
+- **Dữ liệu:** `S.modules` (đã mua), `S.copyBest`, `S.copyHist`, `S.picBest`, `S.shadowBest`, `S.phraseBest`; `sessionStorage itts-write-lv`.
+
+### 14. Hồ sơ, thời hạn, cửa hàng
+- **Mô tả:** Thẻ "Thời hạn của bạn" (App, Mentor không giới hạn, Mentor theo buổi, Module); cửa hàng 3 tab Gói app / Mentor / Module; gia hạn 3/6/12 tháng; Combo Toàn diện. Mua thêm cộng số tháng vào hạn dùng.
+- **File chính:** `src/js/account.js` (giá: `A.APP_PLANS`, `A.MENTOR`, `A.MENTOR_MONTHLY`…), `views/pages.js`.
+- **Dữ liệu:** `S.account`, `S.mentor`, `S.modules`, `S.profile`.
+- **Giới hạn:** **không có thanh toán thật**; dữ liệu đã mua là dữ liệu mẫu sinh sẵn.
+
+### 15. Hỏi giáo viên và popup Mentor
+- **Mô tả:** Trong bài có nút Hỏi giáo viên (ghi vị trí phần/hoạt động vào ghi chú); trang Tự đánh giá có ô ghi câu hỏi cho giáo viên; Sổ câu sai cũng có nút này. Sau khi ghi câu hỏi, popup Mentor hiện tối đa 1 lần/ngày: chưa có Mentor không giới hạn thì mời chọn gói, đang có thì xác nhận câu hỏi đã gửi.
+- **File chính:** `src/js/views/lesson.js`, `mistakes.js`, `account.js` (phần gợi ý Mentor).
+- **Dữ liệu:** `S.lessons[id].notes`, `S.mentorAskDay`.
+- **Giới hạn:** câu hỏi **chưa tới giáo viên nào**; cần hàng đợi câu hỏi phía máy chủ.
+
+### 16. Đăng ký thi
+- **Mô tả:** Học viên chọn kỳ thi (VSTEP, APTIS), đơn vị, đợt thi; điền hồ sơ (thông tin cá nhân, CCCD, ảnh giấy tờ thu nhỏ); xem, sửa, hủy, theo dõi trạng thái. Trung tâm đăng ký hộ và cập nhật trạng thái, số báo danh, điểm trong admin.
+- **File chính:** `src/js/views/examreg.js`, dữ liệu `src/js/data/examreg.js` (`EXAM_CENTERS`, `EXAM_SESSIONS`).
+- **Dữ liệu:** `localStorage['itts-exam-regs']` (**gồm số CCCD và ảnh**), nháp `itts-exam-reg-draft[-<mã>]`.
+- **Giới hạn:** dữ liệu nhạy cảm lưu không mã hóa trên trình duyệt; admin chỉ thấy hồ sơ trên **cùng trình duyệt**; lịch thi nhập tay.
+
+### 17. Phản ánh
+- **Mô tả:** Nút cờ ở bài, câu, hoạt động; học viên chọn lý do (đáp án chưa đúng, chính tả, giải thích, âm thanh, hiển thị, khác), số câu, mô tả. Admin xem ở mục Phản ánh, đổi trạng thái Mới / Đang xử lý / Đã sửa / Bỏ qua, mở thẳng tới chỗ cần sửa.
+- **File chính:** `src/js/report.js` (hàm `save()` là chỗ gắn API), `src/admin/admin.js`.
+- **Dữ liệu:** `localStorage['itts-reports']`, nháp `itts-report-draft`.
+- **Giới hạn:** chỉ admin trên cùng trình duyệt thấy.
+
+### 18. Lưu nháp
+- **Mô tả:** Ô nhập dài tự lưu khi gõ, F5 hay rời trang vẫn còn: bài viết trong buổi, hồ sơ đăng ký thi, phản ánh, câu hỏi cho Tutor, bài làm dở của đề luyện / thi thử; admin tự lưu bản nháp nội dung.
+- **Dữ liệu:** các khóa `*-draft`, `itts-exam-*`, `itts-mock-*`, `S.lessons`.
+
+### 19. Tốc độ audio
+- **Mô tả:** Nút tốc độ 0.5× / 0.75× / 1× / 1.25× cạnh nút nghe; khi làm bài thi dùng tốc độ chuẩn cố định.
+- **File chính:** `src/js/util.js` (`A.tts`, giọng en-GB của trình duyệt).
+- **Dữ liệu:** `localStorage['itts-tts-speed']`.
+- **Giới hạn:** chất lượng giọng phụ thuộc trình duyệt / hệ điều hành; cần file audio thật.
+
+### 20. Hệ thống URL
+- **Mô tả:** Mọi màn hình có URL `#/...` tiếng Việt không dấu, có thứ bậc; nút quay lại và tiêu đề tab đổi theo trang; link cũ tự chuyển. Sơ đồ ở [Mô tả vận hành](03-mo-ta-van-hanh.md#7-sơ-đồ-url).
+- **File chính:** `src/js/routes.js` (`A.url.*`, `A.parseRoute`, `A.legacyHash`), `src/js/app.js`.
+
+### 21. Nhắc tải lại khi có bản mới
+- **Mô tả:** So phiên bản đang chạy với `version.json` mỗi 5 phút và khi quay lại tab; có bản mới thì nhắc, đang làm bài dở thì hỏi trước.
+- **File chính:** `src/js/update.js`.
+
+---
+
+## Quản trị
+
+### 22. Trang quản trị
+- **Mô tả:** `admin.html`. Nhóm mục: Tổng quan (bảng điều khiển, Phản ánh), Soạn nội dung, Khóa học & bài học, Luyện tập & thi thử, Từ vựng, Module, Gói & giá, Đăng ký thi (hồ sơ, đơn vị, lịch thi), Bạn đồng hành, Hệ thống (Xuất bản & sao lưu, Lịch sử thay đổi).
+- **File chính:** `src/admin/admin.js`, `admin.css`, `guard.js` (bảng lỗi thay cho trang trắng), `flag.js` / `flag-standalone.js`.
+- **Dữ liệu:** `itts-admin-draft` (bản nháp nội dung), `itts-admin-log` (lịch sử), `itts-admin-pub` (bản đã đánh dấu xuất bản), `itts-admin-preview` (bật xem trước bản nháp trên app cùng máy).
+- **Giới hạn:** không đăng nhập; ai có link đều vào được (`noindex` chỉ để tránh bị tìm thấy).
+
+### 23. Trình soạn nội dung trực quan
+- **Mô tả:** `#/soan/khoa-hoc`, `#/soan/luyen-tap`, `#/soan/thi-thu`. Trái: cây nội dung (thu gọn được). Giữa: dải mục giống app (bấm số để sửa, kéo để đổi thứ tự, + để thêm từ mẫu) và form theo dạng câu. Phải: xem trước bằng chính app (khung `?pv=1`, không đụng tiến độ thật). Thanh kéo đổi độ rộng cột. Tự lưu nháp, hoàn tác nhiều bước, kiểm tra lỗi (chặn xuất bản khi còn lỗi), dán nhanh và nhập từ Word / Excel / CSV / TXT.
+- **File chính:** `src/admin/studio.js`, `studio.css`, `src/js/pv.js`.
+- **Dữ liệu:** `itts-admin-draft`, giao diện `itts-studio-ui`.
+
+### 24. Sửa trực tiếp tại giao diện
+- **Mô tả:** Trên app học viên, bật quyền admin bằng nút trên thanh trên cùng; trang có nội dung soạn được hiện nút "Sửa trang này", mở ngăn bên phải chứa trình soạn (`studio.js?embed=1`) trỏ đúng mục đang xem. Sửa đến đâu trang cập nhật đến đó, lưu vào bản nháp trên máy.
+- **File chính:** `src/js/adminmode.js`, `src/js/content.js`.
+- **Dữ liệu:** `itts-admin-mode`, `itts-admin-draft`.
+- **Giới hạn:** nút bật hiện cho mọi người (`A.SHOW_ADMIN_LINK`); khi có đăng nhập chỉ tài khoản quản trị được thấy.
+
+### 25. Xuất bản và sao lưu
+- **Mô tả:** Mục Xuất bản & sao lưu tải về `content-data.js` chứa toàn bộ nội dung đã sửa (`window.ITTS_CONTENT`); thay file cùng tên ở gốc website để áp cho mọi học viên. Có sao lưu / khôi phục bản nháp, "Đánh dấu đã xuất bản".
+- **File chính:** `src/admin/admin.js`, `src/js/content.js` (danh sách nhóm nội dung `A.CONTENT_KEYS`).
+- **Giới hạn:** xuất bản thủ công qua file; cần API nội dung có phiên bản.
