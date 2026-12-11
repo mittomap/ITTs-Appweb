@@ -14,6 +14,7 @@ Nội dung buổi học do trung tâm tự soạn (Claude soạn theo yêu cầu
 | Khóa | File | Số buổi | Ghi chú |
 |---|---|---|---|
 | VSTEP A2 (Pre-VSTEP) | `src/js/data/sessions-vstep-a2.js` | 24/24 | Buổi 11, 21 ôn tập; 12 kiểm tra giữa khóa; 22–23 Mini Test; 24 tổng kết |
+| VSTEP B1 | `data/vstep.js` (buổi 1–2) + `src/js/data/sessions-vstep-b1.js` (buổi 3–30) | 30/30 | 15 Mini Mock, 16 điều kiện loại 2 + chữa Mini Mock; 25, 28 Full Mock; 26, 29 chữa Mock; 27 clinic; 30 tổng kết. **Buổi 1–2 là bài cũ làm từ bài mẫu (All about you, Comparing places), chưa khớp tên lộ trình buổi 1–2 (Kỳ nghỉ; Tả ảnh, viết đoạn)**: anh quyết giữ hay soạn lại theo lộ trình |
 
 Mỗi file gán `A.COURSE_SESSIONS['<mã khóa>']` (B1 nối tiếp `A.VSTEP_SESSIONS`), nằm ngay sau `data/vstep.js` trong `dev.html`. Số buổi (`no`) khớp dòng lộ trình `SYLLABUS[<mã khóa>]`.
 
@@ -39,3 +40,22 @@ Chung cho mọi khóa:
 - Buổi 17: giá vé Đại Nội Huế 200.000đ trong lời nghe (tour giả định) cần khớp giá thật.
 - Buổi 17–18: phần thi 20 phút (2 bài Viết / Nói); buổi 18 có nội dung văn hóa (cửa hàng Đức đóng cửa Chủ nhật, người Busan nói nhanh).
 - Buổi 18, Ghép câu "I want to learn to swim": ô chữ cũng ghép được câu lạ "I learn to want to swim".
+
+### VSTEP B1
+- Buổi 3, Practice 3 (ghép câu): thứ tự đúng dựa vào dấu phẩy dính ở ô "arrived,".
+- Buổi 6, Grammar A dạy thêm "whose" (lộ trình chỉ ghi who, which, that, where).
+- Buổi 10: bài đọc ~230 từ chỉ 5 câu chi tiết (ngắn hơn bài đọc thi thật).
+- Buổi 11: "Can Tho floating market" nên đổi thành "Cai Rang floating market" cho chính xác.
+- Buổi 13, Vocabulary "What time did you ____ home": chỉ "get" đúng vì phương án ghi "arrive to", "reach to".
+- Buổi 14: phần thi có 2 bài viết 120 từ (thư phàn nàn, thư xin lỗi), 15 phút có thể chật.
+- Buổi 16, Practice: "If I ____ (be) you" chỉ nhận "were".
+- Buổi 16, Chiến lược A nhắc một lỗi ở Mini Mock buổi 15: cần học viên làm buổi 15 trước.
+- Buổi 19: "walked into the pitch" (đúng: onto), "ran through the bridge" (đúng: across/over) được chấm sai.
+- Buổi 20, Nghe P3 câu ngủ trưa: "early in the afternoon" diễn đạt lại "before three o'clock" hơi xa.
+- Buổi 22, Practice 5: nhận cả "didn't like" (quá khứ đơn) bên cạnh "used to".
+- Buổi 25, Đọc câu 10 (thái độ "balanced") là câu nâng cao B2.
+- Buổi 26 và 29: cách tính điểm (mỗi kỹ năng và tổng làm tròn 0,5; B1 4.0–5.5, B2 6.0–8.0, C1 8.5–10) cần đối chiếu quy định chính thức.
+- Buổi 26, Viết lại / Nói lại giả định giáo viên đã chữa 1-1 Mock 1.
+- Buổi 27: bài mẫu Nói P3 nói lễ hội đèn lồng Hội An diễn ra hằng tháng (đêm rằm).
+- Buổi 28: bài mẫu Nói P2–P3 hơi dài hơn thời gian nói; Đọc câu 12 diễn đạt lại khá xa câu trong bài.
+- Buổi 30: ngưỡng gợi ý (Mock từ 4.0 → đăng ký thi B1; từ 5.0, không kỹ năng nào dưới 4.0 → lên B2) do Claude đặt, cần trung tâm xác nhận; câu gõ "can ____ our sleep" nhận affect, harm, damage, ruin, disturb, disrupt.
