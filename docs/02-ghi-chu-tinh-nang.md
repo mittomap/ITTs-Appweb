@@ -121,7 +121,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **File chính:** `src/js/views/modules.js`, `modules2.js`, `tools.js`, `vtopics.js`.
 - **Dữ liệu:** `S.modules` (đã mua), `S.copyBest`, `S.copyHist`, `S.picBest`, `S.shadowBest`, `S.phraseBest`; `sessionStorage itts-write-lv`.
 
-- **Thời lượng khóa (cập nhật 11/12):** app là tự học nên không ghi kiểu lớp học (2 giờ/buổi, 3 buổi/tuần, tuần 1, 2…). Thẻ và trang khóa ghi "X buổi · khoảng N phút/buổi", N = trung bình `mins` các buổi đã soạn của khóa (`A.lessonMins`, chưa có buổi nào thì 45 phút). Lộ trình buổi trên trang khóa nhóm 6 buổi một chặng ("Buổi 1–6"). Đã bỏ `mins: 120` trong `COURSES` và `hours`, `weeks` trong `COURSE_INFO`.
+- **Thời lượng khóa (cập nhật 11/12):** app là tự học nên không ghi kiểu lớp học (2 giờ/buổi, 3 buổi/tuần, tuần 1, 2…). Thẻ và trang khóa ghi "X buổi · khoảng N phút/buổi", N = trung bình `mins` các buổi đã soạn của khóa (`A.lessonMins`, chưa có buổi nào thì 45 phút). Lộ trình buổi trên trang khóa chia **chặng theo mốc kiểm tra thật** trong `A.SYLLABUS`: mỗi chặng kết thúc ở buổi loại `test` (kiểm tra, Mini Test, Mock) cùng các buổi chữa/ôn liền sau; tiêu đề "Chặng n · Buổi a–b" và "Mốc cuối chặng: …". Khóa chỉ có 1 chặng (Luyện đề) thì không chia. Đã bỏ `mins: 120` trong `COURSES` và `hours`, `weeks` trong `COURSE_INFO`.
 
 ### 14. Hồ sơ, thời hạn, cửa hàng
 - **Mô tả:** Thẻ "Thời hạn của bạn" (từng khóa, Mentor không giới hạn, Mentor theo buổi, Module); cửa hàng 3 tab Gói app / Mentor / Module. Mỗi khóa có hạn riêng; gói App mua thêm cộng đúng số tháng vào khóa được chọn. Mentor và Module không cộng tháng.

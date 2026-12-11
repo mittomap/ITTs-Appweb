@@ -103,9 +103,15 @@
     const I = A.COURSE_INFO[c.id]; if (!I) return '';
     const S = A.SYLLABUS[c.id] || [], path = A.PATHS[c.exam] || [];
     const list = showAll ? S : S.slice(0, 9);
-    const weeks = [];
-    /* Nhóm 6 buổi một chặng cho dễ đọc (app tự học, không chia theo tuần lớp học) */
-    list.forEach((x) => { const w = Math.ceil(x[0] / 6); (weeks[w] = weeks[w] || []).push(x); });
+    /* Chia chặng theo mốc kiểm tra thật trong lộ trình: mỗi chặng gồm các buổi học, kết thúc ở bài kiểm tra / Mock (kèm buổi chữa, ôn ngay sau đó).
+       Khóa chỉ có 1 chặng (vd Luyện đề toàn full test) thì không chia. */
+    const stages = []; let cur = null, closing = false;
+    S.forEach((x) => {
+      if (!cur || (closing && x[3] === 'learn')) { cur = { items: [], test: null }; stages.push(cur); closing = false; }
+      cur.items.push(x); if (x[3] === 'test') { closing = true; if (!cur.test) cur.test = x[1]; }
+    });
+    const shown = new Set(list.map((x) => x[0]));
+    const weeks = (stages.length > 1 ? stages : [{ items: S }]).map((g, i) => ({ g, i, W: g.items.filter((x) => shown.has(x[0])) })).filter((o) => o.W.length);
     return `<section class="cd-facts">
         <div><small>Thời lượng</small><b>${c.sessions} buổi tự học · khoảng ${Math.round(c.sessions * A.lessonMins(c) / 60)} giờ</b><span>Mỗi buổi khoảng ${A.lessonMins(c)} phút, học lúc nào cũng được. <a href="#/lo-trinh">Lộ trình</a> chia việc mỗi ngày theo ngày thi của bạn.</span></div>
         <div><small>Đầu vào → đầu ra</small><b>${esc(I.from)} → ${esc(I.to)}</b><span>${esc(c.targetName)} · ${esc(c.band)}</span></div>
@@ -117,7 +123,7 @@
       </div>
       <section class="card pad"><h3 class="cd-h">Kiểm tra và đánh giá</h3><div class="cd-checks">${I.checks.map((x) => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div><p class="cd-next">${icon.bulb(16)} ${esc(I.next)}</p></section>
       ${S.length ? `<section class="card pad"><div class="row"><h3 class="cd-h" style="margin:0">Lộ trình ${S.length} buổi</h3><span class="muted" style="font-size:13px">Học theo thứ tự, xong buổi trước mở buổi sau</span></div>
-        <div class="cd-weeks">${weeks.map((W, w) => W ? `<div class="cd-week"><span class="cd-wk">Buổi ${W[0][0]}–${W[W.length - 1][0]}</span><div>${W.map((x) => `<div class="cd-ses${x[3] !== 'learn' ? ' ' + x[3] : ''}"><span class="n">${x[0]}</span><div><b>${esc(x[1])}</b>${KIND_TAG[x[3]][1] ? ` <span class="tag ${KIND_TAG[x[3]][0]}">${KIND_TAG[x[3]][1]}</span>` : ''}<small>${esc(x[2])}</small></div></div>`).join('')}</div></div>` : '').join('')}</div>
+        <div class="cd-weeks">${weeks.map(({ g, i, W }) => `<div class="cd-week${stages.length > 1 ? '' : ' flat'}">${stages.length > 1 ? `<div class="cd-wk"><b>Chặng ${i + 1} · Buổi ${g.items[0][0]}–${g.items[g.items.length - 1][0]}</b>${g.test ? `<small>Mốc cuối chặng: ${esc(g.test)}</small>` : ''}</div>` : ''}<div>${W.map((x) => `<div class="cd-ses${x[3] !== 'learn' ? ' ' + x[3] : ''}"><span class="n">${x[0]}</span><div><b>${esc(x[1])}</b>${KIND_TAG[x[3]][1] ? ` <span class="tag ${KIND_TAG[x[3]][0]}">${KIND_TAG[x[3]][1]}</span>` : ''}<small>${esc(x[2])}</small></div></div>`).join('')}</div></div>`).join('')}</div>
         ${S.length > list.length || showAll ? `<button class="btn b-o btn-sm" data-allses style="align-self:center">${showAll ? 'Thu gọn' : `Xem đủ ${S.length} buổi`}</button>` : ''}</section>` : ''}`;
   };
 
