@@ -73,7 +73,7 @@
         'Universities can help, too. Some have opened job centres on campus, offering flexible positions in libraries, laboratories and offices. These jobs allow students to work between classes and reduce the time spent travelling.'
       ], qs: [
         ['What is the passage mainly about?', ['How to find a job in a café', 'Students working part-time: reasons, risks and advice', 'Living costs in big cities', 'University grading systems'], 1, 'Lý do, rủi ro và lời khuyên về việc làm thêm.'],
-        ['Which job is NOT mentioned as popular?', ['Working in cafés', 'Tutoring', 'Delivering food', 'Working in hotels'], 3, 'Không nhắc khách sạn.'],
+        ['Which job is NOT mentioned as popular?', ['Working in cafés', 'Tutoring', 'Delivering food', 'Working in hotels'], 3, 'Không nhắc khách sạn.', 1],
         ['According to paragraph 2, what is the main reason students work?', ['To meet friends', 'To earn money', 'To travel', 'To please parents'], 1, '“The most obvious reason students work is money.”'],
         ['The word “motivation” in paragraph 2 is closest in meaning to…', ['reason', 'result', 'problem', 'salary'], 0, 'Motivation = động lực, lý do.'],
         ['What did the university survey find?', ['Working students had higher grades.', 'Students working over 20 hours had lower grades.', 'Most students did not work.', 'Grades were not affected.'], 1, '“more than twenty hours a week had lower average grades”.'],

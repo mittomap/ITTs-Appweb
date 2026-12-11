@@ -11,6 +11,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 3. [Luyện tập theo kỹ năng](#3-luyện-tập-theo-kỹ-năng)
 4. [Luyện nhanh 5 phút và luyện theo dạng câu](#4-luyện-nhanh-5-phút-và-luyện-theo-dạng-câu)
 5. [Thi thử](#5-thi-thử)
+5b. [Bài Đọc và Nghe: đoạn liên quan, thanh số câu, đánh dấu](#5b-bài-đọc-và-nghe-đoạn-liên-quan-thanh-số-câu-đánh-dấu)
 6. [Sổ câu sai](#6-sổ-câu-sai)
 7. [Đồng hồ chống gian lận và màn chờ Bắt đầu / Hủy](#7-đồng-hồ-chống-gian-lận-và-màn-chờ-bắt-đầu--hủy)
 8. [Nhận xét thời gian làm bài](#8-nhận-xét-thời-gian-làm-bài)
@@ -70,6 +71,19 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **File chính:** `src/js/views/mock.js`, `mock-a2.js`, dữ liệu `src/js/data/mock1–5.js`.
 - **Dữ liệu:** `localStorage['itts-mock-<mã đề>']` (bài làm + đồng hồ), kết quả `S.tests`.
 - **Giới hạn:** điểm Viết/Nói tự đánh giá; giờ thi tính trên máy học viên.
+
+### 5b. Bài Đọc và Nghe: đoạn liên quan, thanh số câu, đánh dấu
+- **Mô tả:** dùng chung cho Luyện tập (Đọc, Nghe), Thi thử (B1–C1 và A2) và trang Đọc trong buổi học; giữ đúng bố cục đề thật (bài đọc trái, câu hỏi phải).
+  - **Đoạn liên quan sáng lên:** bấm (hoặc chọn phương án) ở một câu thì đoạn văn chứa đáp án được tô nền vàng, cột bài đọc tự cuộn tới; câu đang chọn có viền. Mỗi câu có nút nhỏ "Đoạn 2" / "Cả bài". **Chỉ bật khi làm không bấm giờ, khi xem lại sau nộp bài, và trong buổi học**; làm có bộ đếm và đang thi thử thì tắt hẳn (không có nút, không tô).
+  - **Bài nghe:** sau khi trả lời (không bấm giờ) hoặc khi xem lại thi thử, lời thoại hiện ra với câu chứa đáp án được tô; bấm câu hỏi thì chỗ tô của câu đó đậm lên.
+  - **Thanh số câu 1..N** dính trên cột câu hỏi: ô xanh = đã làm, ô trắng = chưa làm, viền cam = đánh dấu, gạch dưới = phần đang mở; có chú thích đếm từng loại. Sau khi nộp: xanh đúng, đỏ sai, nét đứt bỏ trống. Bấm số thì nhảy tới câu (thi thử: chuyển đúng bài / phần rồi nhảy).
+  - **Đánh dấu** (biểu tượng dấu trang, khác nút Phản ánh): đánh dấu câu muốn xem lại trước khi nộp, lưu cùng bài làm dở.
+  - **Điện thoại (≤ 900px):** hai tab "Bài đọc / Câu hỏi" dính dưới thanh đầu bài, tab Câu hỏi có số câu đã làm; nút "Đoạn 2" chuyển sang tab Bài đọc và cuộn tới đoạn đó. Trang Đọc trong buổi học không chia tab (mỗi trang một câu).
+  - **Kết quả:** bé đồng hành (Cam / Đào / Dâu theo lựa chọn) nhận xét theo tỉ lệ đúng, nhắc câu bỏ trống và dạng câu (hoặc phần đề) sai nhiều nhất; mỗi câu có lời giải bé nói; Luyện tập có bộ lọc "Câu sai, bỏ trống".
+- **Dữ liệu nội dung:** trường `para` (đoạn liên quan) của câu Đọc, xem [quy ước nhập](05-quy-trinh-nhap-tai-lieu.md#trường-đoạn-liên-quan-para). Không có `para` thì app tự nhận: câu hỏi ghi "paragraph 2 / the last paragraph", câu hỏi về cả bài (mainly about, best title…), giải thích ghi "đoạn 2 / đoạn cuối", hoặc câu trích “…” trong giải thích nằm nguyên văn trong bài. Hiện 283/283 câu Đọc có bài nhiều đoạn đã nhận được đoạn (6 câu ghi `para` tay). Kiểm tra: `node scripts/para-coverage.js --list`.
+- **File chính:** `src/js/rl.js` (dùng chung: `A.rl.paras/guess`, `passage`, `nav`, `tabs`, `flagBtn`, `say`, `explain`), gắn vào `views/practice.js`, `views/mock.js`, `views/mock-a2.js`, `views/lesson.js`; CSS cuối `src/css/app.css` (mục "Đọc – Nghe sinh động").
+- **Lưu trên máy:** đánh dấu nằm trong bài làm dở (`fl` trong `itts-exam-*` và `itts-mock-*`). Trạng thái câu đang chọn / tab chỉ trong phiên.
+- **Giới hạn:** câu Nghe chưa gắn mốc thời gian audio (khi có file audio thật nên tô theo đúng đoạn đang phát). Bài điền từ (cloze), nối thông báo, điền form của đề A2 không có đoạn liên quan.
 
 ### 6. Sổ câu sai
 - **Mô tả:** Ba sổ riêng: buổi học (theo khóa), Luyện tập, Thi thử. Lọc theo buổi/kỹ năng/trạng thái; nút Sửa câu sai, Làm lại câu này, Đã hiểu, Hỏi giáo viên. Làm lại đúng thì sang Đã xong.
@@ -210,6 +224,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Dán nhanh:** nút cạnh dải hoạt động / dải câu: dán văn bản kiểu handout hoặc vùng bảng chép từ Excel (có dòng tiêu đề), xem danh sách tách được rồi thêm. Nhập file trực tiếp đã bỏ khỏi giao diện; tài liệu Word / Excel / PDF do Claude import bằng công cụ nội bộ `scripts/import-content.js` (bộ tách dùng chung `src/admin/import-parse.js`). Quy ước và quy trình: [05-quy-trinh-nhap-tai-lieu.md](05-quy-trinh-nhap-tai-lieu.md).
 - **Tìm nhanh:** ô tìm trên cây nội dung (phím `/`) tìm trong mọi buổi, đề luyện, đề thi thử (không phân biệt dấu); bấm kết quả mở đúng hoạt động / câu và đặt con trỏ vào ô chứa chữ đó. Kết quả tìm ở trang quản trị cũng mở thẳng trình soạn.
 - **Từ phản ánh tới chỗ sửa:** phản ánh lưu vị trí trình soạn của trang học viên đang xem (`ed`); nút "Sửa nội dung" ở mục Phản ánh mở đúng hoạt động, hoặc đúng câu theo số câu học viên ghi (đề luyện, đề thi thử).
+- **Đoạn liên quan (câu Đọc):** ô chọn "Đoạn liên quan" dưới mỗi câu Đọc (đề luyện, bài đọc thi thử, phần trắc nghiệm có bài đọc của đề A2, trang trắc nghiệm có bài đọc trong buổi học). Mặc định "Tự nhận: đoạn N" (cho biết app đang tự nhận đoạn nào), chọn Cả bài hoặc một đoạn để ghi đè.
 - **Giữ đúng kiểu dữ liệu:** ô chữ gắn với mảng (ví dụ bài đọc nhiều đoạn của đề A2 `text: []`) hiện thành mỗi dòng một đoạn và ghi lại thành mảng (`data-ty="lines"`); chạm vào ô trống không tạo trường mới. Kiểm thử: chạm 4.980 ô trên 356 màn hình không làm đổi dữ liệu.
 - **File chính:** `src/admin/studio.js`, `studio.css`, `src/js/pv.js`.
 - **Dữ liệu:** `itts-admin-draft`, giao diện `itts-studio-ui`.

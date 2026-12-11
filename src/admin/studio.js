@@ -310,7 +310,13 @@
     return `<div class="st-f${o.wide ? ' wide' : ''}${o.cls ? ' ' + o.cls : ''}"><label for="${id}">${esc(label)}${o.opt ? ' <small>(không bắt buộc)</small>' : ''}</label>${inp}${o.hint ? `<small class="st-hint">${o.hint}</small>` : ''}${o.drop ? `<button type="button" class="st-drop" data-sa="unset" data-sp="${PA(p)}" title="Bỏ mục này">${I.x}</button>` : ''}</div>`;
   }
   function num(p, label, o = {}) { const id = fid(); return `<div class="st-f sm"><label for="${id}">${esc(label)}</label><span class="st-num"><input id="${id}" type="number" class="st-in" data-sp="${PA(p)}" data-ty="n" value="${esc(S(p, 0))}" min="0" step="${o.step || 1}">${o.suf ? `<i>${esc(o.suf)}</i>` : ''}</span>${o.hint ? `<small class="st-hint">${o.hint}</small>` : ''}</div>`; }
-  function sel(p, label, opts, o = {}) { const v = S(p), id = fid(); return `<div class="st-f${o.sm ? ' sm' : ''}"><label for="${id}">${esc(label)}</label><select id="${id}" class="st-in" data-sp="${PA(p)}"${o.ty ? ` data-ty="${o.ty}"` : ''}>${opts.map(([k, t]) => `<option value="${esc(k)}"${String(k) === String(v) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`; }
+  function sel(p, label, opts, o = {}) { const v = S(p), id = fid(); return `<div class="st-f${o.sm ? ' sm' : ''}"><label for="${id}">${esc(label)}</label><select id="${id}" class="st-in" data-sp="${PA(p)}"${o.ty ? ` data-ty="${o.ty}"` : ''}>${opts.map(([k, t]) => `<option value="${esc(k)}"${String(k) === String(v) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>${o.hint ? `<small class="st-hint">${o.hint}</small>` : ''}</div>`; }
+  /* Đoạn liên quan của câu Đọc (trường para): học viên bấm câu hỏi thì đoạn này sáng lên. Để trống = app tự nhận theo câu hỏi, giải thích */
+  function paraSel(p, paras, q, ex) {
+    if (!Array.isArray(paras) || paras.length < 2) return '';
+    const auto = A.rl ? A.rl.guess(paras, q, ex) : null;
+    return sel(p, 'Đoạn liên quan', [['', 'Tự nhận: ' + (auto == null ? 'chưa nhận ra, nên chọn' : A.rl.label(auto).toLowerCase())], ['0', 'Cả bài']].concat(paras.map((x, i) => [String(i + 1), 'Đoạn ' + (i + 1) + ' · ' + String(x || '').slice(0, 36) + (String(x || '').length > 36 ? '…' : '')])), { hint: 'Học viên bấm vào câu hỏi (lúc làm không bấm giờ hoặc khi xem lại bài) thì đoạn này sáng lên. Để Tự nhận nếu câu hỏi hay giải thích đã nêu rõ đoạn.' });
+  }
   /* Danh sách chữ (mỗi dòng một mục), kéo để đổi thứ tự */
   function list(p, label, o = {}) {
     const arr = gv(p) || [];
@@ -368,6 +374,7 @@
         + (gv(p.concat('audio')) !== undefined ? text(p.concat('audio'), 'Đoạn ghi âm (lời đọc; app đọc bằng giọng máy)', { wide: true, area: true, drop: true }) : '')
         + extra
         + `<div class="st-addons wide">${addon(p, 's', 'Câu cho sẵn', '')}${addon(p, 'pic', 'Hình', Object.keys(A.art || { home: 1 })[0])}${addon(p, 'audio', 'Đoạn ghi âm', '')}${addon(p, 'passage', 'Bài đọc', { title: '', text: [''] })}</div>`
+        + (pg.passage && k === 'mc' ? paraSel(p.concat('para'), pg.passage.text, pg.p, pg.ex) : '')
         + (k === 'tf' ? `<div class="st-f wide"><label>Đáp án đúng</label><div class="st-seg">${['Đúng', 'Sai'].map((t, i) => `<label><input type="radio" name="tf${p.join('')}" data-sans="${PA(p.concat('a'))}" value="${i}"${pg.a === i ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></div>` : choice(p.concat('opts'), p.concat('a')))
         + ex));
     }
@@ -467,7 +474,7 @@
       const items = T.qs.map((q, i) => ({ n: i + 1, sub: 'Câu', title: q.p, err: qErr(q).length + (T.skill === 'listening' && blankS(q.audio) ? 1 : 0), href: H.l(r.sk, r.ti, i) }));
       if (T.skill === 'reading') body += card('Bài đọc', text(tp.concat('passage', 'title'), 'Tiêu đề', { wide: true }) + list(tp.concat('passage', 'text'), 'Các đoạn', { area: true, add: 'Thêm đoạn' }) + grid(tp.concat('passage', 'vocab'), 'Từ vựng trong bài', [{ label: 'Từ' }, { label: 'Nghĩa' }], { add: 'Thêm từ' }));
       body += `<section class="st-card"><div class="st-ch"><h3>Câu hỏi</h3></div>${strip(tp.concat('qs'), items, T.qs.length ? qi : null, { go: H.l(r.sk, r.ti, '{i}'), adds: [['pq', 'Câu hỏi']], one: 'câu', imp: T.skill === 'listening' ? 'pql' : 'pq', label: 'Các câu' })}</section>`;
-      if (T.qs.length) body += `<div class="st-pageh"><h2>Câu ${qi + 1}</h2></div>` + card('', (T.skill === 'listening' ? text(qp.concat('audio'), 'Lời đọc (đoạn nghe)', { wide: true, area: true }) : '') + text(qp.concat('p'), 'Câu hỏi', { wide: true }) + choice(qp.concat('opts'), qp.concat('a')) + text(qp.concat('ex'), 'Giải thích', { wide: true, area: true, rows: 2 }));
+      if (T.qs.length) body += `<div class="st-pageh"><h2>Câu ${qi + 1}</h2></div>` + card('', (T.skill === 'listening' ? text(qp.concat('audio'), 'Lời đọc (đoạn nghe)', { wide: true, area: true }) : '') + text(qp.concat('p'), 'Câu hỏi', { wide: true }) + choice(qp.concat('opts'), qp.concat('a')) + text(qp.concat('ex'), 'Giải thích', { wide: true, area: true, rows: 2 }) + (T.skill === 'reading' && T.passage ? paraSel(qp.concat('para'), T.passage.text, T.qs[qi].p, T.qs[qi].ex) : ''));
     } else if (T.skill === 'writing') {
       body = card('Đề viết', text(tp.concat('prompt'), 'Đề bài', { wide: true, area: true, rows: 5 }) + num(tp.concat('min'), 'Số từ yêu cầu', { suf: 'từ' }) + list(tp.concat('checks'), 'Tiêu chí tự chấm', { add: 'Thêm tiêu chí' }) + text(tp.concat('sample'), 'Bài mẫu', { wide: true, area: true, rows: 8 }));
     } else if (T.stages) {
@@ -539,7 +546,7 @@
         const qi = Math.min(r.grp || 0, Math.max(0, P.qs.length - 1)), qp = pp.concat('qs', qi);
         h += `<div class="st-split">${card('Bài đọc ' + (pi + 1), text(pp.concat('title'), 'Tiêu đề', { wide: true }) + list(pp.concat('text'), 'Các đoạn', { area: true, add: 'Thêm đoạn' }))}<div>`
           + `<section class="st-card"><div class="st-ch"><h3>Câu hỏi</h3></div>${strip(pp.concat('qs'), P.qs.map((q, i) => ({ n: i + 1, sub: 'Câu', title: q[0], err: qErr(q, TQ).length, href: go(pi, i) })), P.qs.length ? qi : null, { go: go(pi, '{i}'), adds: [['tq', 'Câu']], one: 'câu', imp: 'tq' })}</section>`
-          + (P.qs.length ? card('Câu ' + (qi + 1), qTuple(qp, TQ)) : '') + '</div></div>';
+          + (P.qs.length ? card('Câu ' + (qi + 1), qTuple(qp, TQ) + paraSel(qp.concat(4), P.text, P.qs[qi][0], P.qs[qi][3])) : '') + '</div></div>';
       }
       return h;
     }
@@ -581,7 +588,7 @@
         if (P.type === 'cloze') h += card('Chỗ trống ' + (qi + 1), qTuple(qp, CZ));
         else if (P.type === 'match') h += card('Câu ' + (qi + 1), text(qp.concat(0), 'Câu mô tả', { wide: true }) + sel(qp.concat(1), 'Thông báo đúng', (P.notices || []).map((n) => [n[0], n[0] + ' · ' + String(n[1]).split('\n')[0].slice(0, 40)]), { sm: false }) + text(qp.concat(2), 'Giải thích', { wide: true, area: true, rows: 2 }));
         else if (P.items) h += card('Câu ' + (qi + 1), text(qp.concat('audio'), 'Lời đọc', { wide: true, area: true }) + text(qp.concat('q'), 'Câu hỏi', { wide: true }) + choice(qp.concat('opts'), qp.concat('a')) + text(qp.concat('ex'), 'Giải thích', { wide: true, area: true, rows: 2 }));
-        else h += card('Câu ' + (qi + 1), qTuple(qp, TQ));
+        else h += card('Câu ' + (qi + 1), qTuple(qp, TQ) + (P.type === 'mcq' && Array.isArray(P.text) ? paraSel(qp.concat(4), P.text, qsArr[qi][0], qsArr[qi][3]) : ''));
       }
     }
     return h;
@@ -886,7 +893,7 @@
     if (t.dataset.sans && t.type === 'radio') { snap(); sv(pj(t.dataset.sans), +t.value); return changed(true); }
     if (t.dataset.kind) {
       const p = pj(t.dataset.kind), old = gv(p), nk = t.value, nw = make(nk);
-      const keep = ['instr', 'p', 's', 'ex', 'opts', 'a', 'pic', 'audio', 'passage'].filter((k) => old[k] !== undefined && nw[k] !== undefined && !(k === 'opts' && nk === 'tf') && !(k === 'a' && typeof old.a !== typeof nw.a));
+      const keep = ['instr', 'p', 's', 'ex', 'opts', 'a', 'pic', 'audio', 'passage', 'para'].filter((k) => old[k] !== undefined && nw[k] !== undefined && !(k === 'opts' && nk === 'tf') && !(k === 'a' && typeof old.a !== typeof nw.a));
       const lost = Object.keys(old).filter((k) => !['kind', 'type', 'ro', 'a'].includes(k) && !keep.includes(k) && J(old[k]) !== J(TPL[kindOf(old)] ? TPL[kindOf(old)]()[k] : undefined) && String(old[k]).trim());
       const go = () => { snap(); keep.forEach((k) => { nw[k] = old[k]; }); if (nk === 'tf' && !nw.s && old.p && old.p !== 'Đúng hay sai?') nw.s = old.p; fixPage(nw); sv(p, nw); changed(true); A.toast('Đã đổi sang ' + KN[nk] + '. Bấm Hoàn tác nếu muốn quay lại.'); };
       if (!lost.length) return go();

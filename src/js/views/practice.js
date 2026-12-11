@@ -30,35 +30,49 @@
     const T = A.PRACTICE.find((x) => x.id === id);
     if (!T) return A.views.notFound();
     const m = A.skillMeta[T.skill];
-    let left = T.mins * 60, clk = null, run = null, tick = null, done = false, picks = {}, text = '', checks = {}, playing = null, stage = 0, sp = null, root, tmr = A.tm.blank();
+    let left = T.mins * 60, clk = null, run = null, tick = null, done = false, picks = {}, text = '', checks = {}, playing = null, stage = 0, sp = null, root, tmr = A.tm.blank(), fl = {}, only = 'all';
+    const K = 'p:' + id + (pm ? ':l' : ''); A.rl.reset(K);
     const stop = () => { if (run) run(); run = null; if (tick) clearInterval(tick); tick = null; A.tts.stop(); if (sp && sp.t) clearInterval(sp.t); };
     /* Giữ bài đang làm khi tải lại trang (F5) */
     const DK = 'itts-exam-' + id + (pm ? '-l' : '');
-    const saveDraft = () => { if (done) return; try { sessionStorage.setItem(DK, JSON.stringify({ left, clk, picks, text, checks, tmr })); } catch (e) { /* bỏ qua */ } };
-    try { const D = JSON.parse(sessionStorage.getItem(DK) || 'null'); if (D) { left = D.left; clk = D.clk || null; picks = D.picks || {}; text = D.text || ''; checks = D.checks || {}; tmr = D.tmr || tmr; } } catch (e) { /* bỏ qua */ }
+    const saveDraft = () => { if (done) return; try { sessionStorage.setItem(DK, JSON.stringify({ left, clk, picks, text, checks, tmr, fl })); } catch (e) { /* bỏ qua */ } };
+    try { const D = JSON.parse(sessionStorage.getItem(DK) || 'null'); if (D) { left = D.left; clk = D.clk || null; picks = D.picks || {}; text = D.text || ''; checks = D.checks || {}; tmr = D.tmr || tmr; fl = D.fl || {}; } } catch (e) { /* bỏ qua */ }
 
     function bar() {
       return `<header class="exam-bar"><div class="row" style="gap:12px"><a class="ib" href="#/luyen-tap" aria-label="Thoát bài luyện"${!done && (!pm || Object.keys(picks).length || text.trim() || stage > 0) ? ` data-guard="${pm ? 'Bài đang làm dở được giữ trong phiên này. Quay lại bài này để làm tiếp.' : 'Bài làm dở được giữ trong phiên này, nhưng đồng hồ vẫn chạy khi bạn thoát. Hết giờ, bài sẽ tự nộp.'}"` : ''}>${icon.back()}</a><div><div class="eyebrow">${m.name} · VSTEP</div><b>${esc(T.title)}</b></div></div>
         ${done ? '<span class="tag t-grn">Đã nộp bài</span>' : pm ? '<span class="tag mode-l">Không bấm giờ</span>' : T.skill === 'speaking' ? `<span class="tag t-red">${stage + 1}/${T.stages.length}</span>` : `<div class="timer ${left <= 60 ? 'low' : ''}" role="timer">${icon.clock(20)} <span id="tleft">${A.fmt(left)}</span></div>`}${A.reportBtn({ where: T.title, key: 'PRACTICE', path: [A.PRACTICE.indexOf(T)], ask: !!T.qs }, 'bar')}</header>`;
     }
+    /* Đoạn liên quan: chỉ gợi ý khi không bấm giờ hoặc đã nộp bài */
+    const paraOf = (q) => (T.passage ? A.rl.paras(T.passage.text, { para: q.para, q: q.p, ex: q.ex, ev: q.ev }) : null);
+    const resOf = (q, i) => (done ? (picks[i] == null ? 'skip' : picks[i] === q.a ? 'good' : 'bad') : pm && picks[i] != null ? (picks[i] === q.a ? 'good' : 'bad') : null);
     function mcq(q, i) {
-      const c = done || (pm && picks[i] != null), ev = c ? A.qEvidence(T, q) : null;
-      return `<article class="card eq"><div class="eq-h"><h4>${i + 1}. ${esc(q.p)}</h4>${A.reportBtn({ where: `${T.title} · Câu ${i + 1}`, key: 'PRACTICE', path: [A.PRACTICE.indexOf(T), 'qs', i] }, 'sm')}</div>${q.audio ? `<div class="audio"><button class="play${playing === i ? ' on' : ''}" data-play="${i}" aria-label="Nghe đoạn ${i + 1}">${playing === i ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}<div class="meta"><b>Đoạn ${i + 1}</b>Bấm để nghe${c || pm ? '' : ', đi thi chỉ được nghe một lần'}.</div></div>${c ? `<div class="transcript"><small>Lời thoại</small>${A.markIn(q.audio, ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : ''}` : ''}
+      const c = done || (pm && picks[i] != null), ev = c ? A.qEvidence(T, q) : null, hl = (pm || done) && T.passage ? paraOf(q) : null;
+      if (done && only === 'bad' && picks[i] === q.a) return '';
+      return `<article class="card eq${A.rl.cur(K, i)}" ${A.rl.q(K, i, hl)}><div class="eq-h"><h4>${i + 1}. ${esc(q.p)}</h4><div class="rl-acts">${A.rl.chip(hl)}${done ? '' : A.rl.flagBtn(fl[i], `data-flag="${i}"`)}${A.reportBtn({ where: `${T.title} · Câu ${i + 1}`, key: 'PRACTICE', path: [A.PRACTICE.indexOf(T), 'qs', i] }, 'sm')}</div></div>${q.audio ? `<div class="audio"><button class="play${playing === i ? ' on' : ''}" data-play="${i}" aria-label="Nghe đoạn ${i + 1}">${playing === i ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}<div class="meta"><b>Đoạn ${i + 1}</b>Bấm để nghe${c || pm ? '' : ', đi thi chỉ được nghe một lần'}.</div></div>${c ? `<div class="transcript"><small>Lời thoại</small>${A.markIn(q.audio, ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : ''}` : ''}
         <div class="opts">${q.opts.map((o, k) => { let cl = ''; if (c && k === q.a) cl = 'good'; else if (c && picks[i] === k) cl = 'bad'; else if (!c && picks[i] === k) cl = 'sel'; return `<button class="opt ${cl}" data-q="${i}:${k}" ${c ? 'disabled' : ''}><span class="key">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>
         ${c ? A.qExplain(T, q, picks[i], T.passage && ev ? `<button class="btn btn-sm b-o ev-btn" data-ev="${i}">${icon.book ? icon.book(15) : ''} Xem trong bài</button>` : '') : ''}</article>`;
+    }
+    /* Thanh số câu: đã làm / chưa làm / đánh dấu; sau khi nộp: đúng / sai / bỏ trống */
+    function qnav() {
+      const nBad = done ? T.qs.filter((q, i) => picks[i] !== q.a).length : 0;
+      const extra = done && nBad ? `<div class="filters rl-only" role="group" aria-label="Lọc câu"><button data-only="all" aria-pressed="${only === 'all'}">Tất cả <small>${T.qs.length}</small></button><button data-only="bad" aria-pressed="${only === 'bad'}">Câu sai, bỏ trống <small>${nBad}</small></button></div>` : '';
+      return A.rl.nav(T.qs.map((q, i) => ({ n: i + 1, attr: `data-rlnav="${i}"`, ans: picks[i] != null, fl: !done && fl[i], res: resOf(q, i) })), { sticky: true, hint: done ? 'Bấm số câu để xem lại lời giải.' : pm ? '' : 'Bấm số câu để nhảy tới câu đó.', extra });
     }
     function result() {
       if (!done || !T.qs) return '';
       const right = T.qs.filter((q, i) => picks[i] === q.a).length, s10 = Math.round(right / T.qs.length * 20) / 2;
-      return A.clk.note(A.clk.sum([clk])) + `<section class="card pad score">${cam(s10 >= 6 ? 'happy' : 'sad', 80)}<div><div class="eyebrow">Kết quả</div><div class="big">${s10.toFixed(1)}<small style="font-size:20px;color:var(--mute)">/10</small></div><p class="muted">Đúng ${right}/${T.qs.length} câu · ${/^Chưa/.test(A.vstepLevel(s10)) ? A.vstepLevel(s10).toLowerCase() : 'ước tính ' + A.vstepLevel(s10)} (đề rút gọn chỉ mang tính tham khảo)</p>${A.typeBreak(T, picks)}</div><div class="chips" style="margin-left:auto">${A.wbook ? A.wbook.link('p', T.id) : ''}<button class="btn b-o" data-act="again">Làm lại</button><a class="btn b-r" href="#/luyen-tap">Đề khác</a></div></section>` + (pm ? '' : A.tm.practice(T, tmr, picks, left));
+      const g = {}; T.qs.forEach((q, i) => { if (picks[i] !== q.a) { const t = A.qtype(T, q); g[t] = (g[t] || 0) + 1; } }); const wk = Object.keys(g).sort((x, y) => g[y] - g[x])[0];
+      const say = A.rl.say({ right, total: T.qs.length, skip: T.qs.filter((q, i) => picks[i] == null).length, weak: wk && g[wk] > 1 && A.QTYPES[wk] ? A.QTYPES[wk].name : '' });
+      return A.clk.note(A.clk.sum([clk])) + `<section class="card pad score rl-score"><div><div class="eyebrow">Kết quả</div><div class="big">${s10.toFixed(1)}<small style="font-size:20px;color:var(--mute)">/10</small></div><p class="muted">Đúng ${right}/${T.qs.length} câu · ${/^Chưa/.test(A.vstepLevel(s10)) ? A.vstepLevel(s10).toLowerCase() : 'ước tính ' + A.vstepLevel(s10)} (đề rút gọn chỉ mang tính tham khảo)</p>${A.typeBreak(T, picks)}${say}</div><div class="chips" style="margin-left:auto">${A.wbook ? A.wbook.link('p', T.id) : ''}<button class="btn b-o" data-act="again">Làm lại</button><a class="btn b-r" href="#/luyen-tap">Đề khác</a></div></section>` + (pm ? '' : A.tm.practice(T, tmr, picks, left));
     }
     function body() {
       if (T.skill === 'reading') {
-        return `<div class="exam"><div class="sticky"><div class="passage" tabindex="0" id="ex-passage">${A.passageHTML(T, T.qs.map((q, i) => (done || (pm && picks[i] != null)) ? Object.assign({ n: i, on: evOn === i }, A.qEvidence(T, q) || { para: -1 }) : null).filter((x) => x && x.text))}</div></div>
-          <div class="stack">${result()}${T.qs.map(mcq).join('')}${done ? A.vocabChips(T) : `<button class="btn b-r" data-act="submit">${pm ? 'Xem kết quả' : 'Nộp bài'}</button>`}</div></div>`;
+        const marks = T.qs.map((q, i) => (done || (pm && picks[i] != null)) ? Object.assign({ n: i, on: evOn === i }, A.qEvidence(T, q) || { para: -1 }) : null).filter((x) => x && x.text);
+        return `<div class="exam rl-exam" ${A.rl.wrap(K)}>${A.rl.tabs(K, Object.keys(picks).length, T.qs.length)}<div class="sticky rl-col-p">${A.rl.passage({ key: K, title: T.passage.title, paras: T.passage.text, html: (t, k) => A.markIn(t, marks.filter((m) => m.para === k)) })}</div>
+          <div class="stack rl-col-q">${result()}${qnav()}${T.qs.map(mcq).join('')}${done ? A.vocabChips(T) : `<button class="btn b-r" data-act="submit">${pm ? 'Xem kết quả' : 'Nộp bài'}</button>`}</div></div>`;
       }
       if (T.skill === 'listening') {
-        return `<div class="exam" style="grid-template-columns:minmax(0,820px);justify-content:center"><div class="stack">${result()}${T.qs.map(mcq).join('')}${done ? '' : `<button class="btn b-r" data-act="submit">${pm ? 'Xem kết quả' : 'Nộp bài'}</button>`}</div></div>`;
+        return `<div class="exam" style="grid-template-columns:minmax(0,820px);justify-content:center" ${A.rl.wrap(K)}><div class="stack">${result()}${qnav()}${T.qs.map(mcq).join('')}${done ? '' : `<button class="btn b-r" data-act="submit">${pm ? 'Xem kết quả' : 'Nộp bài'}</button>`}</div></div>`;
       }
       if (T.skill === 'writing') {
         const n = A.words(text);
@@ -131,12 +145,14 @@
       onClick(b) {
         const d = b.dataset;
         if (d.act === 'begin') { started = true; draw(); scrollTo({ top: 0 }); startTimer(); return; }
+        if (d.flag != null && !done) { const i = +d.flag; if (fl[i]) delete fl[i]; else fl[i] = 1; saveDraft(); draw(); return; }
+        if (d.only) { only = d.only; draw(); return; }
         if (d.q && !done) { const [i, k] = d.q.split(':').map(Number); if (pm && picks[i] != null) return; if (!pm) A.tm.pick(tmr, i, k, picks[i], T.mins * 60 - left); picks[i] = k; saveDraft(); if (pm) { A.recordQ(T, i, k === T.qs[i].a, k); evOn = i; A.tts.stop(); playing = null; draw(); const mk = root.querySelector(`mark[data-evn="${i}"]`); if (mk && innerWidth > 900) mk.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; } }
         else if (d.ev != null) { evOn = +d.ev; draw(); const mk = root.querySelector(`mark[data-evn="${evOn}"]`); if (mk) mk.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
         else if (d.play != null) { const i = +d.play; if (playing === i) { A.tts.stop(); playing = null; } else if (A.tts.play(T.qs[i].audio, () => { playing = null; draw(); })) playing = i; else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); }
         else if (d.ck != null) checks[+d.ck] = !checks[+d.ck];
         else if (d.act === 'submit') { if (T.qs && Object.keys(picks).length < T.qs.length && !d.sure) { b.dataset.sure = '1'; b.textContent = `Còn ${T.qs.length - Object.keys(picks).length} câu chưa làm. Bấm lần nữa để nộp`; return; } return submit(false); }
-        else if (d.act === 'again') { stop(); sessionStorage.removeItem(DK); left = T.mins * 60; clk = null; tmr = A.tm.blank(); done = false; picks = {}; evOn = null; checks = {}; stage = 0; sp = null; if (T.skill === 'writing') text = ''; draw(); startTimer(); return; }
+        else if (d.act === 'again') { stop(); sessionStorage.removeItem(DK); left = T.mins * 60; clk = null; tmr = A.tm.blank(); done = false; picks = {}; fl = {}; only = 'all'; A.rl.reset(K); evOn = null; checks = {}; stage = 0; sp = null; if (T.skill === 'writing') text = ''; draw(); startTimer(); return; }
         else if (d.act === 'spk') return spk();
         else if (d.act === 'snext' || d.act === 'sprev') { if (sp && sp.t) clearInterval(sp.t); sp = null; stage += d.act === 'snext' ? 1 : -1; if (stage >= T.stages.length) { store.addTest({ id: T.id, title: T.title, skill: 'speaking', words: 0 }); store.addXP(20); } }
         else return;

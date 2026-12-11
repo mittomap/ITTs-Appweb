@@ -96,7 +96,7 @@
         ['Why is online shopping important for people in small towns?', ['It is cheaper there.', 'It gives access to products once only in cities.', 'They have no shops.', 'Delivery is free.'], 1, '“previously available only in big cities”.'],
         ['What is the example of the woman selling bags meant to show?', ['Handmade bags are popular.', 'Small businesses can reach national customers.', 'Villages need shops.', 'Live-streaming is difficult.'], 1, '“reach customers across the country without opening a shop”.'],
         ['The phrase “in real time” in paragraph 3 means…', ['later', 'immediately, as it happens', 'slowly', 'on a fixed day'], 1, 'Trực tiếp, ngay lúc đó.'],
-        ['Which downside is NOT mentioned?', ['Fake products', 'Packaging waste', 'Unnecessary buying', 'Slow internet'], 3, 'Không nhắc internet chậm.'],
+        ['Which downside is NOT mentioned?', ['Fake products', 'Packaging waste', 'Unnecessary buying', 'Slow internet'], 3, 'Không nhắc internet chậm.', 4],
         ['The word “misleading” in paragraph 4 is closest in meaning to…', ['accurate', 'giving a false idea', 'beautiful', 'expensive'], 1, 'Misleading = gây hiểu lầm.'],
         ['What do experts ask platforms to do?', ['Stop sales events', 'Act against fake goods and offer greener packaging', 'Lower prices', 'Close small shops'], 1, 'Đoạn cuối.'],
         ['What is the writer’s overall view?', ['Online shopping should be banned.', 'It has clear benefits but also problems.', 'It only helps big companies.', 'It is better than all shops.'], 1, 'Bài cân bằng ưu và nhược.']
@@ -130,7 +130,7 @@
         ['The word “abundance” in paragraph 1 is closest in meaning to…', ['shortage', 'large quantity', 'variety of prices', 'quality'], 1, 'Abundance = sự dồi dào.'],
         ['What happened in the jam experiment?', ['The larger display led to more purchases.', 'The smaller selection led to more purchases.', 'No one bought jam.', 'Shoppers preferred no tasting.'], 1, '“smaller selection were far more likely to make a purchase”.'],
         ['What is “choice overload”?', ['Buying too much', 'When comparing too many options becomes discouraging', 'A sale event', 'A type of jam'], 1, 'Định nghĩa trong đoạn 2.'],
-        ['Why might more options increase regret?', ['Prices are higher.', 'It is easier to imagine a better option was missed.', 'Products are worse.', 'Shops are crowded.'], 1, '“easier to imagine that a better one was missed”.'],
+        ['Why might more options increase regret?', ['Prices are higher.', 'It is easier to imagine a better option was missed.', 'Products are worse.', 'Shops are crowded.'], 1, '“easier to imagine that a better one was missed”.', 3],
         ['How do “satisficers” differ from “maximisers”?', ['They want the best option.', 'They accept a good-enough option.', 'They never choose.', 'They are experts.'], 1, '“content with one that is good enough”.'],
         ['What is surprising about maximisers?', ['They get worse results.', 'They get better results but feel less happy.', 'They are always happy.', 'They avoid shopping.'], 1, '“better outcomes but feel less happy”.'],
         ['According to paragraph 4, when is choice overload likely?', ['When people are experts', 'When options are hard to compare and preferences unclear', 'When there are only two options', 'When people have lots of time'], 1, 'Các điều kiện ở đoạn 4.'],

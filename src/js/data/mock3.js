@@ -76,7 +76,7 @@
         ['How long should people walk daily to reduce health risks?', ['10 minutes', '20 minutes', '30 minutes', '60 minutes'], 2, '“thirty minutes a day”.'],
         ['Why is walking suitable for people of all ages?', ['It is fast.', 'It puts little pressure on the knees.', 'It is fun.', 'It is done indoors.'], 1, '“puts little pressure on the knees”.'],
         ['The word “impressive” in paragraph 3 is closest in meaning to…', ['remarkable', 'doubtful', 'small', 'surprising'], 0, 'Impressive = ấn tượng ≈ remarkable.'],
-        ['Which mental benefit is NOT mentioned?', ['Less stress', 'Better sleep', 'More creativity', 'Better memory for numbers'], 3, 'Không nhắc trí nhớ con số.'],
+        ['Which mental benefit is NOT mentioned?', ['Less stress', 'Better sleep', 'More creativity', 'Better memory for numbers'], 3, 'Không nhắc trí nhớ con số.', 3],
         ['Why does the writer mention writers and scientists?', ['To show walking helps thinking', 'To criticise them', 'To compare their incomes', 'To recommend their books'], 0, '“taking long daily walks to help them think”.'],
         ['According to paragraph 4, why do many city residents walk little?', ['They are lazy.', 'Conditions for walking are poor.', 'Walking is banned.', 'They prefer running.'], 1, 'Đường đông, vỉa hè hỏng, nóng.'],
         ['The word “pedestrians” in paragraph 4 means…', ['drivers', 'people walking', 'sellers', 'police'], 1, 'Pedestrian = người đi bộ.'],

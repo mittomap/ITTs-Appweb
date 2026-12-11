@@ -22,10 +22,24 @@ Giải thích: since + mốc thời gian → hiện tại hoàn thành.
 - Mỗi câu bắt đầu bằng số (`1.`, `2)`, `Câu 3:`). Chữ trước câu 1 (tiêu đề handout) bị bỏ qua.
 - Phương án `A.` … `H.`; đánh dấu đúng bằng `*` (đầu hoặc cuối), `(đúng)` hoặc ✓. Hoặc dòng `Đáp án: B`.
 - Câu gõ: dòng `Đáp án:` (nhiều đáp án chấp nhận cách nhau bằng `|` hoặc `/`).
-- `Giải thích:`, `Lời đọc:` (đoạn nghe, app đọc bằng giọng máy), `Câu:` (câu cho sẵn).
+- `Giải thích:`, `Lời đọc:` (đoạn nghe, app đọc bằng giọng máy), `Câu:` (câu cho sẵn), `Đoạn:` (đoạn liên quan của câu Đọc, xem dưới).
 - Phương án đúng là `Đúng` / `Sai` → dạng Đúng hay sai.
 - Bảng Excel / CSV: dòng đầu là tên cột — `Dạng, Câu hỏi, Câu, A, B, C, D, Đáp án, Giải thích, Lời đọc`; hoặc `Từ, Nghĩa, Ví dụ` cho thẻ từ (các thẻ liền nhau gộp thành một hoạt động Flashcard).
 - Câu chưa có đáp án vẫn được thêm nhưng trình soạn báo lỗi và chặn xuất bản cho đến khi sửa.
+
+## Trường đoạn liên quan (`para`)
+
+Câu Đọc có thể ghi đoạn văn chứa đáp án để app làm sáng đoạn đó khi học viên bấm vào câu hỏi (chỉ lúc làm không bấm giờ, xem lại bài và trong buổi học).
+
+| Nơi | Cách ghi |
+|---|---|
+| Văn bản / Dán nhanh | dòng `Đoạn: 2`, `Đoạn: 2, 3` hoặc `Đoạn: cả bài` |
+| Excel / CSV | cột `Đoạn` (cùng giá trị như trên) |
+| `PRACTICE[đề].qs`, trang `mc` có `passage` trong buổi học | `para: 2`, `para: [2, 3]`, `para: 0` (cả bài) |
+| `MOCKS[đề].R[bài].qs`, đề A2 phần `mcq` có `text` | phần tử thứ 5 của bộ câu: `['Câu hỏi', [phương án], 1, 'Giải thích', 3]` |
+| Trình soạn | ô chọn "Đoạn liên quan" dưới câu |
+
+Đánh số đoạn từ 1 theo thứ tự các đoạn của bài đọc. **Không bắt buộc**: để trống thì app tự nhận khi câu hỏi ghi "paragraph 2 / the last paragraph", câu hỏi về cả bài (mainly about, best title, writer's attitude…), giải thích ghi "đoạn 2 / đoạn cuối", hoặc giải thích có câu trích “…” nằm nguyên văn trong bài. Chỉ cần ghi khi các cách trên không ra, thường là câu "NOT mentioned" hoặc câu trích đã bị diễn đạt lại. Sau khi thêm nội dung chạy `node scripts/para-coverage.js --list` để thấy câu nào còn thiếu.
 
 ## Công cụ nội bộ: `scripts/import-content.js`
 
@@ -39,10 +53,10 @@ node scripts/import-content.js de-doc.xlsx  --as pq --out q.json # câu đề lu
 | `--as` | Đưa vào | Hình dạng mỗi mục |
 |---|---|---|
 | `page` | `VSTEP_SESSIONS[buổi].parts[phần].pages` | `{kind, instr, p, opts, a, ex, …}` (mc, type, cards, Đúng hay sai) |
-| `pq` | `PRACTICE[đề].qs` (Đọc) | `{p, opts, a, ex}` |
+| `pq` | `PRACTICE[đề].qs` (Đọc) | `{p, opts, a, ex, para?}` |
 | `pql` | `PRACTICE[đề].qs` (Nghe) | `{audio, p, opts, a, ex}` |
 | `p1` | `MOCKS[đề].L.p1` | `[audio, câu hỏi, phương án, đáp án, giải thích]` |
-| `mq` | `MOCKS[đề].L.p2/p3[bài].qs`, `MOCKS[đề].R[bài].qs` | `[câu hỏi, phương án, đáp án, giải thích]` |
+| `mq` | `MOCKS[đề].L.p2/p3[bài].qs`, `MOCKS[đề].R[bài].qs` | `[câu hỏi, phương án, đáp án, giải thích, đoạn?]` |
 | `a2item` | đề A2: `secs[kỹ năng].parts[phần].items` | `{audio, q, opts, a, ex}` |
 
 **Kiểm tra đầu ra:** công cụ kiểm từng mục theo đúng luật trình soạn dùng để chặn xuất bản (đủ câu hỏi, ≥ 2 phương án không trống, đáp án đúng trong phạm vi, câu gõ có đáp án, câu nghe có lời đọc, thẻ đủ từ và nghĩa), in `KIỂM TRA ĐẦU RA: đạt` hoặc danh sách lỗi. Mã thoát `0` đạt, `2` còn lỗi, `1` không đọc được file — chỉ đưa vào dữ liệu khi đạt.

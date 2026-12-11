@@ -172,9 +172,12 @@
       const c = G.checked;
       if (q.kind === 'mc') {
         let pre = '';
-        if (q.passage) pre += `<div class="passage" tabindex="0"><h4>${esc(q.passage.title)}</h4>${q.passage.text.map((t) => `<p>${esc(t)}</p>`).join('')}</div>`;
+        /* Bài đọc: bấm vào câu hỏi thì đoạn liên quan sáng lên; làm xong thì tự sáng đoạn chứa đáp án */
+        const K = 'ls:' + sid + ':' + L.part + ':' + PS(L.part).qi, hl = q.passage ? A.rl.paras(q.passage.text, { para: q.para, q: q.p, ex: q.ex, ev: q.ev }) : null;
+        if (q.passage && c && hl) A.rl.set(K, 0, hl);
+        if (q.passage) pre += A.rl.passage({ key: K, title: q.passage.title, paras: q.passage.text, num: q.passage.text.length > 1 });
         if (q.audio) pre += audioBox(q.audio, 'Đoạn ghi âm');
-        return `<div class="q-body${q.passage ? ' has-side' : ''}">${q.passage ? `<div>${pre}</div><div class="stack">${opts(q)}</div>` : pre + opts(q)}</div>`;
+        return `<div class="q-body${q.passage ? ' has-side' : ''}"${q.passage ? ' ' + A.rl.wrap(K) : ''}>${q.passage ? `<div>${pre}</div><div class="stack${A.rl.cur(K, 0)}" ${A.rl.q(K, 0, hl)}>${hl && q.passage.text.length > 1 ? `<div>${A.rl.chip(hl)}</div>` : ''}${opts(q)}</div>` : pre + opts(q)}</div>`;
       }
       if (q.kind === 'theory') {
         return `<div class="q-body has-side"><div class="theory-box"><h4>${esc(q.title)}</h4><div class="table-wrap"><table class="format"><thead><tr>${q.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${q.rows.map((r) => `<tr>${r.map((x, i) => `<td>${q.head[0] === 'Sai' && i === 0 ? `<s style="color:var(--bad)">${esc(x)}</s>` : i === 0 ? `<b>${esc(x)}</b>` : esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${q.note ? `<div class="note">${esc(q.note)}</div>` : ''}</div>

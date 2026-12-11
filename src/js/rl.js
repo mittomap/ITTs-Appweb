@@ -1,0 +1,138 @@
+/* Đọc – Nghe sinh động, dùng chung cho Luyện tập, Thi thử và Buổi học (giữ đúng bố cục đề thật):
+   - A.rl.paras(...)   câu hỏi liên quan đoạn nào: trường `para` trong dữ liệu, chưa có thì tự nhận
+   - A.rl.passage(...) bài đọc đánh số đoạn; bấm vào câu hỏi thì đoạn liên quan sáng lên
+   - A.rl.q / chip     thuộc tính cho thẻ câu hỏi, nút "Đoạn 2" (chuyển sang bài đọc trên điện thoại)
+   - A.rl.tabs(...)    điện thoại: chuyển Bài đọc / Câu hỏi
+   - A.rl.nav(...)     thanh số câu: đã làm, chưa làm, đánh dấu; sau khi nộp: đúng, sai
+   - A.rl.flagBtn      nút Đánh dấu xem lại
+   - A.rl.say / explain  bé đồng hành nhận xét kết quả và giải thích từng câu
+   Chế độ bấm giờ và thi thử đang làm bài: không truyền danh sách đoạn → không có gợi ý. */
+(function (A) {
+  const { esc, icon } = A;
+  const ST = {};
+  const st = (k) => (ST[k] = ST[k] || { q: null, p: [], tab: 'q' });
+  const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7 };
+  const norm = (s) => String(s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
+  const rl = A.rl = {};
+
+  /* Trường para: 2 (đoạn 2), "2,3" hoặc [2,3]; 0 = cả bài. Trả về chỉ số từ 0; [] = cả bài; null = chưa có */
+  rl.parse = (v, n) => {
+    if (v == null || v === '') return null;
+    const a = (Array.isArray(v) ? v : String(v).split(/[^\d]+/)).filter((x) => x !== '').map(Number).filter(Number.isInteger);
+    if (!a.length) return null;
+    if (a.includes(0)) return [];
+    const out = [...new Set(a.filter((x) => x >= 1 && x <= n).map((x) => x - 1))].sort((x, y) => x - y);
+    return out.length ? out : null;
+  };
+  /* Tự nhận: 1) câu hỏi nhắc "paragraph 2", "the last paragraph", "đoạn 2"; 2) câu hỏi về cả bài; 3) câu trích trong giải thích (hoặc từ được hỏi) nằm ở đoạn nào */
+  rl.guess = (paras, qt, ex, ev) => {
+    const n = (paras || []).length; if (!n) return null;
+    const q = norm(qt), out = [], add = (k) => { if (k >= 1 && k <= n && !out.includes(k - 1)) out.push(k - 1); };
+    let m; const w = (x) => (/^\d+$/.test(x) ? +x : NUM[x]);
+    const r1 = /paragraphs?\s+(\d+|one|two|three|four|five|six|seven)(?:\s*(?:and|&|,|or|-|–)\s*(\d+|one|two|three|four|five|six|seven))?/g;
+    while ((m = r1.exec(q))) { add(w(m[1])); if (m[2]) add(w(m[2])); }
+    const r2 = /\b(first|second|third|fourth|fifth|sixth|seventh|last|final|opening|closing|concluding)\s+paragraph/g;
+    while ((m = r2.exec(q))) add(/last|final|closing|concluding/.test(m[1]) ? n : m[1] === 'opening' ? 1 : NUM[m[1]]);
+    const r3 = /đoạn\s+(\d+)/g; while ((m = r3.exec(q))) add(+m[1]);
+    if (out.length) return out.sort((x, y) => x - y);
+    if (/mainly (about|discuss)|main (idea|point|topic|purpose|aim)|best title|title for the passage|passage as a whole|whole passage|the passage (is|was) (mostly|mainly)|primary purpose|purpose of the passage|writer'?s? (main )?purpose|author'?s? (main )?purpose|summar|overall (attitude|tone|opinion|view|position)|main conclusion|(writer|author)'?s? (overall |general )?(attitude|view|position|opinion|conclusion)/.test(q)) return [];
+    /* Giải thích ghi rõ "đoạn 2", "đoạn cuối", "đoạn đầu" */
+    const e = norm(ex); const r4 = /đoạn\s+(\d+|đầu|cuối)/g;
+    while ((m = r4.exec(e))) add(m[1] === 'đầu' ? 1 : m[1] === 'cuối' ? n : +m[1]);
+    if (out.length) return out.sort((x, y) => x - y);
+    const P = paras.map(norm);
+    const find = (s) => { s = norm(s).replace(/^[\s.,;:"']+|[\s.,;:"'!?]+$/g, ''); if (s.length < 3) return -1; return P.findIndex((p) => p.includes(s)); };
+    const quotes = (t) => { const r = [], re = /"([^"]{3,})"/g; let x; t = norm(t); while ((x = re.exec(t))) x[1].split(/\s*(?:…|\.\.\.)\s*/).forEach((y) => { if (y.trim().length >= 3) r.push(y); }); return r; };
+    [].concat(ev ? [ev] : [], quotes(ex)).forEach((s) => { const i = find(s); if (i >= 0 && !out.includes(i)) out.push(i); });
+    if (out.length) return out.sort((x, y) => x - y);
+    quotes(qt).forEach((s) => { const i = find(s); if (i >= 0 && !out.includes(i)) out.push(i); });
+    return out.length ? out.sort((x, y) => x - y) : null;
+  };
+  /* o: { para, q (chữ câu hỏi), ex, ev } */
+  rl.paras = (paras, o) => { const n = (paras || []).length; if (!n) return null; const v = rl.parse(o.para, n); return v != null ? v : rl.guess(paras, o.q, o.ex, o.ev); };
+  /* Câu chứa đáp án trong lời thoại (bài nghe): trường ev, không có thì lấy câu trích trong giải thích */
+  rl.evText = (text, ex, ev) => { const t = norm(text), c = [].concat(ev ? [ev] : [], (norm(ex).match(/"([^"]{4,})"/g) || []).map((x) => x.slice(1, -1).split(/\s*(?:…|\.\.\.)\s*/)[0])); for (const x of c) { const y = norm(x).replace(/[\s.,;:!?]+$/, ''); const i = t.indexOf(y); if (y.length >= 4 && i >= 0) { const r = String(text).replace(/\s+/g, ' ').trim(); return r.length === t.length ? r.slice(i, i + y.length) : y; } } return null; };
+  rl.label = (list) => (list == null ? '' : list.length ? 'Đoạn ' + list.map((x) => x + 1).join(', ') : 'Cả bài');
+
+  /* Bài đọc: o = { key, title, paras, num (mặc định có số đoạn), html(text, i) để tô câu trích } */
+  rl.passage = (o) => {
+    const s = st(o.key);
+    return `<div class="passage rl-pass${o.cls ? ' ' + o.cls : ''}" tabindex="0" data-rlpass aria-label="Bài đọc">${o.title ? `<h4>${esc(o.title)}</h4>` : ''}${o.paras.map((t, i) => `<p data-para="${i}"${s.p.includes(i) ? ' class="rl-hi"' : ''}>${o.num === false ? '' : `<b>${i + 1}</b> `}${o.html ? o.html(t, i) : esc(t)}</p>`).join('')}</div>`;
+  };
+  /* Thẻ câu hỏi: thêm vào thẻ article. list = đoạn liên quan (null: không gợi ý) */
+  rl.q = (key, i, list) => `data-rlq="${i}"${list ? ` data-rlp="${list.join(',')}"` : ''} tabindex="-1"`;
+  rl.cur = (key, i) => (String(st(key).q) === String(i) ? ' rl-cur' : '');
+  rl.chip = (list) => (list == null ? '' : `<button type="button" class="rl-chip" data-rlgo title="Xem ${esc(rl.label(list).toLowerCase())} trong bài đọc">${icon.read(14)} ${esc(rl.label(list))}</button>`);
+  /* Khung chứa bài + câu hỏi; trên điện thoại hiện một trong hai theo tab */
+  rl.wrap = (key) => `data-rlwrap="${esc(key)}" data-rlt="${st(key).tab}"`;
+  rl.tabs = (key, done, total, pLabel) => { const t = st(key).tab; return `<div class="mk-tabs rl-tabs" role="group" aria-label="Chọn phần đang xem"><button type="button" data-rltab="p" aria-pressed="${t === 'p'}">${icon.read(15)} ${esc(pLabel || 'Bài đọc')}</button><button type="button" data-rltab="q" aria-pressed="${t === 'q'}">${icon.test(15)} Câu hỏi${total ? ` <small>${done}/${total}</small>` : ''}</button></div>`; };
+  rl.reset = (key) => { delete ST[key]; };
+  rl.set = (key, q, list) => { const s = st(key); s.q = String(q); s.p = list || []; };
+
+  /* Thanh số câu. cells: [{ n, attr, ans, fl, res: 'good'|'bad'|'skip', cur }] */
+  rl.nav = (cells, o = {}) => {
+    const cnt = (f) => cells.filter(f).length;
+    const say = (c) => `Câu ${c.n}: ${c.res === 'good' ? 'đúng' : c.res === 'bad' ? 'sai' : c.res === 'skip' ? 'bỏ trống' : c.ans ? 'đã làm' : 'chưa làm'}${c.fl ? ', đã đánh dấu' : ''}`;
+    const leg = [['good', 'Đúng', cnt((c) => c.res === 'good')], ['bad', 'Sai', cnt((c) => c.res === 'bad')], ['skip', 'Bỏ trống', cnt((c) => c.res === 'skip')], ['ok', 'Đã làm', cnt((c) => c.ans && !c.res)], ['', 'Chưa làm', cnt((c) => !c.ans && !c.res)], ['fl', 'Đánh dấu', cnt((c) => c.fl)]]
+      .filter((x) => x[2]).map((x) => `<span><i class="mk-q ${x[0]}"></i>${x[1]} ${x[2]}</span>`).join('');
+    return `<div class="rl-navw${o.sticky ? ' rl-sticky' : ''}"><div class="mk-nav" role="group" aria-label="Bảng câu hỏi">${cells.map((c) => `<button type="button" class="mk-q${c.ans ? ' ok' : ''}${c.fl ? ' fl' : ''}${c.res ? ' ' + c.res : ''}${c.cur ? ' cur' : ''}" ${c.attr} aria-label="${say(c)}" title="${say(c)}">${c.n}</button>`).join('')}</div><div class="rl-leg">${leg}${o.hint ? `<em>${esc(o.hint)}</em>` : ''}</div>${o.extra || ''}</div>`;
+  };
+  rl.flagBtn = (on, attr) => `<button type="button" class="rp-btn rl-flag" ${attr} aria-pressed="${!!on}" title="Đánh dấu để xem lại trước khi nộp">${icon.mark(14)}<span>${on ? 'Đã đánh dấu' : 'Đánh dấu'}</span></button>`;
+
+  /* Bé đồng hành nhận xét kết quả. o = { right, total, weak: tên dạng câu sai nhiều nhất, skip: số câu bỏ trống } */
+  rl.say = (o) => {
+    const p = o.total ? o.right / o.total : 0, wrong = o.total - o.right;
+    const mood = p >= 0.9 ? 'win' : p >= 0.7 ? 'happy' : p >= 0.5 ? 'think' : 'sad';
+    const head = p >= 0.9 ? `Xuất sắc! Đúng ${o.right}/${o.total} câu.` : p >= 0.7 ? `Làm tốt lắm, đúng ${o.right}/${o.total} câu.` : p >= 0.5 ? `Đúng ${o.right}/${o.total} câu, gần tới rồi.` : `Mới đúng ${o.right}/${o.total} câu, mình cùng xem lại nha.`;
+    const tail = !wrong ? 'Không sai câu nào, giữ phong độ này nhé!'
+      : (o.skip ? `Có ${o.skip} câu bỏ trống, lần sau nhớ chọn đáp án cho mọi câu vì không bị trừ điểm. ` : '') + (o.weak ? `Câu sai nhiều nhất ở dạng ${o.weak}. ` : o.where ? `Sai nhiều nhất ở ${o.where}. ` : '') + 'Bấm số câu màu đỏ trên thanh để xem lời giải thích và đoạn chứa đáp án.';
+    return `<div class="bd-say rl-say">${A.cam(mood, 56)}<p>${A.buddyName()}: <b>${esc(head)}</b> ${esc(tail)}</p></div>`;
+  };
+  /* Giải thích từng câu (thi thử): cùng kiểu với lời giải ở Luyện tập */
+  rl.explain = (ok, letter, ex, blank, extra) => `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? `${icon.check(18)} Chính xác: <b>${esc(letter)}</b>` : `${icon.x(18)} ${blank ? 'Bỏ trống. ' : ''}Đáp án đúng: <b>${esc(letter)}</b>`}</div>${ex ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${esc(ex)}</p></div>` : ''}${extra || ''}</div>`;
+
+  /* ---------- Tương tác (dùng chung, không cần màn hình tự xử lý) ---------- */
+  const mobile = () => innerWidth <= 900;
+  function apply(wrap) {
+    const s = st(wrap.dataset.rlwrap);
+    wrap.querySelectorAll('[data-rlpass] [data-para]').forEach((p) => p.classList.toggle('rl-hi', s.p.includes(+p.dataset.para)));
+    wrap.querySelectorAll('[data-rlq]').forEach((el) => el.classList.toggle('rl-cur', String(s.q) === el.dataset.rlq));
+    wrap.querySelectorAll('mark[data-evn]').forEach((m) => m.classList.toggle('on', String(s.q) === m.dataset.evn));
+  }
+  function scrollPass(wrap, smooth) {
+    const s = st(wrap.dataset.rlwrap), p = s.p.length && wrap.querySelector(`[data-rlpass] [data-para="${s.p[0]}"]`); if (!p) return;
+    const box = p.closest('[data-rlpass]');
+    if (mobile()) { p.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' }); return; }
+    if (box.scrollHeight > box.clientHeight + 4) { const d = p.getBoundingClientRect().top - box.getBoundingClientRect().top - 12; box.scrollBy({ top: d, behavior: smooth ? 'smooth' : 'auto' }); }
+  }
+  function pick(el) {
+    const wrap = el.closest('[data-rlwrap]'); if (!wrap) return null;
+    const s = st(wrap.dataset.rlwrap), same = String(s.q) === el.dataset.rlq;
+    s.q = el.dataset.rlq; s.p = el.dataset.rlp != null ? (el.dataset.rlp ? el.dataset.rlp.split(',').map(Number) : []) : [];
+    apply(wrap); if (!same && !mobile()) scrollPass(wrap, true);
+    return wrap;
+  }
+  function setTab(wrap, t) {
+    st(wrap.dataset.rlwrap).tab = t; wrap.dataset.rlt = t;
+    wrap.querySelectorAll('[data-rltab]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.rltab === t));
+  }
+  rl.jump = (wrap, i) => {
+    const el = wrap && wrap.querySelector(`[data-rlq="${i}"]`); if (!el) return;
+    if (mobile()) setTab(wrap, 'q');
+    pick(el); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true });
+  };
+  /* Thanh số câu, tab Bài đọc / Câu hỏi dính ngay dưới thanh đầu bài (cao thấp tùy màn hình) */
+  let raf = 0; const topVar = () => { raf = 0; const b = document.querySelector('.exam-bar'); if (b) document.documentElement.style.setProperty('--rl-top', b.offsetHeight + 'px'); };
+  ['scroll', 'resize'].forEach((ev) => addEventListener(ev, () => { if (!raf) raf = requestAnimationFrame(topVar); }, { passive: true }));
+  addEventListener('hashchange', () => setTimeout(topVar, 60)); setTimeout(topVar, 300);
+  document.addEventListener('focusin', (e) => { const el = e.target.closest && e.target.closest('[data-rlq]'); if (el) pick(el); });
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest && e.target.closest('[data-rltab],[data-rlgo],[data-rlnav],[data-rlq]'); if (!t) return;
+    const wrap = t.closest('[data-rlwrap]'); if (!wrap) return;
+    topVar();
+    if (t.dataset.rltab) { setTab(wrap, t.dataset.rltab); const top = wrap.getBoundingClientRect().top; if (top < 0) wrap.scrollIntoView({ block: 'start' }); return; }
+    if (t.dataset.rlnav != null) { rl.jump(wrap, t.dataset.rlnav); return; }
+    if (t.dataset.rlgo != null) { const q = t.closest('[data-rlq]'); if (q) pick(q); if (mobile()) setTab(wrap, 'p'); scrollPass(wrap, true); return; }
+    pick(t);
+  });
+})(window.App);

@@ -69,7 +69,7 @@
     const out = []; let q = null, gap = false;
     const hasNum = /^\s*(?:câu\s*)?\d+\s*[.):]\s*\S/im.test(t);
     const push = () => { if (q && (q.p || q.opts.length || q.acc.length)) out.push(q); q = null; };
-    const fresh = (p) => ({ p, s: '', opts: [], a: -1, ex: '', acc: [], audio: '' });
+    const fresh = (p) => ({ p, s: '', opts: [], a: -1, ex: '', acc: [], audio: '', para: '' });
     t.replace(/\r/g, '').split('\n').forEach((raw) => {
       const l = raw.trim();
       if (!l) { gap = true; return; }
@@ -82,6 +82,8 @@
       if ((m = l.match(/^(?:đáp án|answer|key)\s*[:：]\s*(.*)$/i))) { const v = m[1].trim(); if (/^[A-Ha-h]$/.test(v) && q.opts.length) q.a = 'ABCDEFGH'.indexOf(v.toUpperCase()); else q.acc = v.split(/\s*[|/]\s*/).filter(Boolean); return; }
       if ((m = l.match(/^(?:giải thích|explanation|ex)\s*[:：]\s*(.*)$/i))) { q.ex = m[1].trim(); return; }
       if ((m = l.match(/^(?:lời đọc|audio|script|transcript)\s*[:：]\s*(.*)$/i))) { q.audio = m[1].trim(); return; }
+      /* Đoạn liên quan của câu Đọc: "Đoạn: 2", "Đoạn: 2, 3", "Đoạn: cả bài" */
+      if ((m = l.match(/^(?:đoạn|đoạn liên quan|paragraph|para)\s*[:：]\s*(.*)$/i))) { q.para = paraVal(m[1]); return; }
       if ((m = l.match(/^(?:câu|sentence)\s*[:：]\s*(.*)$/i))) { q.s = m[1].trim(); return; }
       /* Dòng lạ sau một dòng trống, khi câu đã có phương án (bảng, ghi chú cuối trang): bỏ qua, không dính vào phương án */
       if (g0 && (q.opts.length || q.acc.length)) { gap = true; return; }
@@ -90,11 +92,13 @@
     push();
     return out.map((x) => Object.assign(x, { t: x.opts.length === 2 && /^(đúng|true|t)$/i.test(x.opts[0]) && /^(sai|false|f)$/i.test(x.opts[1]) ? 'tf' : x.opts.length ? 'mc' : 'type' }));
   }
+  /* "2" → 2, "2, 3" → [2, 3], "cả bài" / "0" → 0, không hiểu → '' */
+  const paraVal = (v) => { v = String(v || '').trim(); if (/^(cả bài|ca bai|toàn bài|whole|all|0)$/i.test(v)) return 0; const a = (v.match(/\d+/g) || []).map(Number).filter((x) => x > 0); return a.length > 1 ? a : a.length ? a[0] : ''; };
   const NORM = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
   function rowsToItems(rows) {
     if (!rows.length) return [];
     const hd = rows[0].map(NORM), col = (...names) => hd.findIndex((h) => names.includes(h));
-    const c = { t: col('dang', 'loai', 'type'), p: col('cau hoi', 'de', 'question', 'cau hoi de bai', 'yeu cau'), s: col('cau', 'cau cho san', 'cau vi du', 'sentence'), a: col('dap an', 'answer', 'dap an dung'), ex: col('giai thich', 'explanation'), au: col('loi doc', 'audio', 'script'), w: col('tu', 'tu vung', 'word'), m: col('nghia', 'meaning') };
+    const c = { t: col('dang', 'loai', 'type'), p: col('cau hoi', 'de', 'question', 'cau hoi de bai', 'yeu cau'), s: col('cau', 'cau cho san', 'cau vi du', 'sentence'), a: col('dap an', 'answer', 'dap an dung'), ex: col('giai thich', 'explanation'), au: col('loi doc', 'audio', 'script'), pa: col('doan', 'doan lien quan', 'paragraph', 'para'), w: col('tu', 'tu vung', 'word'), m: col('nghia', 'meaning') };
     const oc = ['a', 'b', 'c', 'd', 'e', 'f'].map((k) => hd.indexOf(k)).filter((i) => i >= 0);
     if (c.p < 0 && c.w < 0) return null;
     return rows.slice(1).map((r) => {
@@ -102,25 +106,26 @@
       if (c.w >= 0 && c.p < 0) return { t: 'card', w: g(c.w), m: g(c.m), s: g(c.s) };
       const opts = oc.map((i) => g(i)).filter((x) => x), av = g(c.a), t0 = NORM(g(c.t));
       const t = /dung sai|true false/.test(t0) ? 'tf' : /go|dien|type|fill/.test(t0) || (!opts.length && av) ? 'type' : 'mc';
-      return { t, p: g(c.p), s: g(c.s), opts: t === 'tf' ? ['Đúng', 'Sai'] : opts, a: t === 'tf' ? (/^(s|sai|f|false|b)$/i.test(av) ? 1 : 0) : /^[A-Fa-f]$/.test(av) ? 'ABCDEF'.indexOf(av.toUpperCase()) : opts.findIndex((o) => NORM(o) === NORM(av)), acc: t === 'type' ? av.split(/\s*[|/]\s*/).filter(Boolean) : [], ex: g(c.ex), audio: g(c.au) };
+      return { t, p: g(c.p), s: g(c.s), opts: t === 'tf' ? ['Đúng', 'Sai'] : opts, a: t === 'tf' ? (/^(s|sai|f|false|b)$/i.test(av) ? 1 : 0) : /^[A-Fa-f]$/.test(av) ? 'ABCDEF'.indexOf(av.toUpperCase()) : opts.findIndex((o) => NORM(o) === NORM(av)), acc: t === 'type' ? av.split(/\s*[|/]\s*/).filter(Boolean) : [], ex: g(c.ex), audio: g(c.au), para: paraVal(g(c.pa)) };
     }).filter((x) => x.p || x.w || x.opts.length);
   }
-  /* Câu trung lập → dữ liệu đúng chỗ đang nhập */
+  const hasPara = (it) => it.para !== '' && it.para != null;
+  /* Câu trung lập → dữ liệu đúng chỗ đang nhập (para: đoạn liên quan của câu Đọc, chỉ ghi khi tài liệu có) */
   function convert(it, imp) {
     const a = it.a >= 0 ? it.a : -1;
     if (imp === 'page') {
       if (it.t === 'card') return { kind: 'cards', instr: 'Bấm vào thẻ để xem nghĩa.', items: [[it.w, it.m, it.s]] };
       if (it.t === 'tf') return { kind: 'mc', type: 'Đúng hay sai', instr: 'Đúng hay sai?', s: it.s || it.p, p: 'Đúng hay sai?', opts: ['Đúng', 'Sai'], a, ex: it.ex };
       if (it.t === 'type') return { kind: 'type', instr: 'Gõ đáp án.', p: it.p, s: it.s, acc: it.acc.length ? it.acc : [''], a: it.acc[0] || '', ex: it.ex };
-      const o = { kind: 'mc', instr: 'Chọn đáp án đúng.', p: it.p, opts: it.opts, a, ex: it.ex }; if (it.s) o.s = it.s; if (it.audio) o.audio = it.audio; return o;
+      const o = { kind: 'mc', instr: 'Chọn đáp án đúng.', p: it.p, opts: it.opts, a, ex: it.ex }; if (it.s) o.s = it.s; if (it.audio) o.audio = it.audio; if (hasPara(it)) o.para = it.para; return o;
     }
-    if (imp === 'pq') return { p: it.p, opts: it.opts, a, ex: it.ex };
+    if (imp === 'pq') { const o = { p: it.p, opts: it.opts, a, ex: it.ex }; if (hasPara(it)) o.para = it.para; return o; }
     if (imp === 'pql') return { audio: it.audio, p: it.p, opts: it.opts, a, ex: it.ex };
     if (imp === 'p1') return [it.audio, it.p, it.opts, a, it.ex];
     if (imp === 'a2item') return { audio: it.audio, q: it.p, opts: it.opts, a, ex: it.ex };
-    return [it.p, it.opts, a, it.ex];
+    return hasPara(it) ? [it.p, it.opts, a, it.ex, it.para] : [it.p, it.opts, a, it.ex];
   }
 
-  const api = { unzip, xmlText, docxText, xlsxRows, csvRows, parseText, rowsToItems, convert, NORM };
+  const api = { paraVal, unzip, xmlText, docxText, xlsxRows, csvRows, parseText, rowsToItems, convert, NORM };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ITTS_PARSE = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -22,7 +22,7 @@ version.json          Số phiên bản hiện tại, app đọc để nhắc t�
 dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ các bản trong 2 ngày gần nhất)
 assets/               Logo, favicon
 src/css/app.css       Toàn bộ giao diện app
-src/js/               Lõi: util, routes, store, content, examclock, timing, buddy, bubble, report, account, streak, xp, update...
+src/js/               Lõi: util, routes, store, content, examclock, timing, buddy, bubble, report, account, streak, xp, update, rl (bài Đọc / Nghe dùng chung)...
 src/js/data/          Nội dung: courses, roadmap, vstep, practice*, extra, mock1-5, vtopics, wordpics, examreg
 src/js/views/         Các trang: pages, lesson, practice, qbank, mock, mock-a2, mistakes, wbook, notes, plan, tools, modules*, vtopics, examreg
 src/admin/            admin.js, studio.js (trình soạn), guard.js, flag.js, flag-standalone.js, css
@@ -69,6 +69,8 @@ node scripts/url-test.js           # khi sửa URL / điều hướng
 node scripts/cover-test.js         # khi sửa thẻ khóa / ảnh bìa
 node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ảnh ở /tmp/shots)
 node scripts/pace-test.js          # khi sửa đo tốc độ học (pace.js)
+node scripts/rl-test.js            # khi sửa bài Đọc / Nghe (rl.js, practice, mock)
+node scripts/para-coverage.js      # sau khi thêm câu Đọc: câu nào chưa nhận được đoạn liên quan (không cần máy chủ)
 ```
 
 | Script | Kiểm tra |
@@ -77,6 +79,7 @@ node scripts/pace-test.js          # khi sửa đo tốc độ học (pace.js)
 | `url-test.js` | Mọi link mới mở đúng trang, link cũ chuyển sang link mới, tiêu đề tab, nút quay lại, URL theo phần học, URL trang quản trị |
 | `cover-test.js` | Bìa thẻ khóa, ảnh bìa từ admin, link ảnh hỏng không vỡ |
 | `cover-levels-test.js` | Cờ + logo nằm trọn trong bìa ở mọi trình độ và độ rộng |
+| `rl-test.js` | Bài Đọc / Nghe: bấm câu sáng đúng đoạn, nút Đoạn / Cả bài, đánh dấu hiện trên thanh số câu, nhảy câu, có bộ đếm và đang thi thử thì không gợi ý, màn kết quả có bé nhận xét + lọc câu sai, tab Bài đọc / Câu hỏi trên điện thoại |
 | `pace-test.js` | Đo tốc độ học: chỉ tính thao tác thật, rời tab không tính, đứng yên bị loại, tải lại cộng tiếp, ghi mẫu khi học thật, nhắc làm vội / chậm ở một dạng, hệ số lộ trình, thẻ Tiến độ, trang admin Nội dung cần xem lại (số liệu thật, link cũ, số liệu mẫu khi chưa có dữ liệu) |
 
 Biến `BASE` đổi địa chỉ thử (vd. `BASE=http://localhost:8765/dev.html node scripts/smoke-test.js`). `smoke-test.js` sinh tạm `admin-standalone.test.html` (đã có trong `.gitignore`).

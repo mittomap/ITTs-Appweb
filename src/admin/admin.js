@@ -129,7 +129,7 @@
   const F = {
     code: 'Mã học viên nhập', pct: 'Giảm % tổng đơn', amount: 'Giảm thêm (đồng)', until: 'Hạn dùng (năm-tháng-ngày)', active: 'Đang nhận mã', id: 'Mã', no: 'Số thứ tự', name: 'Tên', title: 'Tiêu đề', sub: 'Dòng phụ', desc: 'Mô tả', short: 'Mô tả ngắn', exam: 'Kỳ thi', target: 'Mục tiêu',
     targetName: 'Tên mục tiêu', band: 'Thang điểm', owned: 'Đã sở hữu (tài khoản mẫu)', content: 'Đã có nội dung bài học', sessions: 'Số buổi', mins: 'Thời lượng (phút)',
-    price: 'Giá (đồng)', skill: 'Kỹ năng', level: 'Trình độ', passage: 'Bài đọc', text: 'Nội dung', vocab: 'Từ vựng trong bài', qs: 'Câu hỏi', p: 'Câu hỏi',
+    price: 'Giá (đồng)', skill: 'Kỹ năng', level: 'Trình độ', passage: 'Bài đọc', para: 'Đoạn liên quan', ev: 'Câu chứa đáp án', text: 'Nội dung', vocab: 'Từ vựng trong bài', qs: 'Câu hỏi', p: 'Câu hỏi',
     opts: 'Phương án', a: 'Đáp án đúng', ex: 'Giải thích', audio: 'Lời đọc (phần nghe)', min: 'Số từ tối thiểu', prompt: 'Đề bài', checks: 'Tiêu chí tự chấm',
     sample: 'Bài mẫu', stages: 'Các phần thi', part: 'Phần', q: 'Câu hỏi', prep: 'Chuẩn bị (giây)', lim: 'Thời gian nói (giây)', theme: 'Chủ đề', L: 'Nghe', R: 'Đọc',
     W: 'Viết', S: 'Nói', p1: 'Phần 1', p2: 'Phần 2', p3: 'Phần 3', task: 'Nhiệm vụ', focus: 'Trọng tâm', parts: 'Các phần', key: 'Mã phần', tips: 'Mẹo', pages: 'Hoạt động',
@@ -158,7 +158,7 @@
   const TUPLES = [
     ['SYLLABUS.*.*', ['Buổi', 'Chủ đề', 'Mục tiêu', 'Loại buổi']],
     ['MOCKS.*.L.p1.*', ['Lời đọc', 'Câu hỏi', 'Phương án', 'Đáp án đúng', 'Giải thích']],
-    ['MOCKS.*.L.*.*.qs.*', QT], ['MOCKS.*.R.*.qs.*', QT],
+    ['MOCKS.*.L.*.*.qs.*', QT], ['MOCKS.*.R.*.qs.*', QT.concat('Đoạn liên quan')],
     ['VSTEP_SESSIONS.*.focus.*', ['Ký hiệu', 'Nội dung']], ['VSTEP_SESSIONS.*.self.*', ['Tiêu chí', 'Gợi ý ôn lại']],
     ['VSTEP_SESSIONS.*.parts.*.pages.*.items.*', ['Từ', 'Nghĩa', 'Câu ví dụ']], ['VSTEP_SESSIONS.*.parts.*.pages.*.pairs.*', ['Vế trái', 'Vế phải']],
     ['VSTEP_SESSIONS.*.parts.*.pages.*.lines.*', ['Người nói', 'Lời']],

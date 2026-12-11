@@ -65,7 +65,7 @@
           ],
           qs: [
             ['How did Minh get his first job?', ['He saw an advert online.', 'His uncle offered it to him.', 'A teacher recommended him.'], 1, '“My uncle … offered me a job”.'],
-            ['What mistake did Minh make on his first day?', ['He booked a taxi to the wrong place.', 'He gave a guest the wrong room.', 'He arrived late for work.'], 0, 'Đặt taxi ra bến xe buýt thay vì sân bay.'],
+            ['What mistake did Minh make on his first day?', ['He booked a taxi to the wrong place.', 'He gave a guest the wrong room.', 'He arrived late for work.'], 0, 'Đặt taxi ra bến xe buýt thay vì sân bay.', 2],
             ['How did the guest react?', ['She complained to his uncle.', 'She was very angry.', 'She was kind about it.'], 2, '“She just laughed and said that everyone makes mistakes.”'],
             ['Who helped Minh with his speaking?', ['a guest from Australia', 'his uncle’s wife', 'a university teacher'], 1, '“My uncle’s wife … helped me practise speaking”.'],
             ['How long did Minh work at the hotel the first time?', ['three months', 'six months', 'one year'], 2, '“I stayed for a whole year.”'],

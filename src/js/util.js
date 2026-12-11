@@ -18,6 +18,7 @@ window.App = window.App || {};
     test: (s) => svg('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>', s),
     chart: (s) => svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', s),
     user: (s) => svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', s),
+    mark: (s = 16) => svg('<path d="M6 3h12v18l-6-4.5L6 21z"/>', s),
     back: (s = 16) => svg('<path d="M19 12H5M12 19l-7-7 7-7"/>', s),
     next: (s = 18) => svg('<path d="M9 18l6-6-6-6"/>', s),
     grid: (s = 20) => svg('<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/>', s),
