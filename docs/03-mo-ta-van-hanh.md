@@ -10,6 +10,7 @@
 7. [Sơ đồ URL](#7-sơ-đồ-url)
 8. [Cấu trúc dữ liệu (localStorage)](#8-cấu-trúc-dữ-liệu-localstorage)
 9. [Xử lý sự cố: cache, trang trắng](#9-xử-lý-sự-cố-cache-trang-trắng)
+10. [Video giới thiệu app](#10-video-giới-thiệu-app)
 
 ## 1. Cấu trúc thư mục
 
@@ -26,7 +27,7 @@ src/js/               Lõi: util, routes, store, content, examclock, timing, bud
 src/js/data/          Nội dung: courses, roadmap, vstep, practice*, extra, mock1-5, vtopics, wordpics, examreg
 src/js/views/         Các trang: pages, lesson, practice, qbank, mock, mock-a2, mistakes, wbook, notes, plan, tools, modules*, vtopics, examreg
 src/admin/            admin.js, studio.js (trình soạn), guard.js, flag.js, flag-standalone.js, css
-scripts/              build.sh và các script kiểm thử Playwright
+scripts/              build.sh, các script kiểm thử Playwright, demo-video/ (quay video giới thiệu app)
 docs/                 Tài liệu bàn giao này
 ```
 
@@ -197,3 +198,14 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 | Học viên mất tiến độ | Xóa dữ liệu trình duyệt / đổi máy / chế độ ẩn danh | Chưa khắc phục được cho đến khi có đồng bộ máy chủ |
 | `index.html` trỏ file không tồn tại | Quên commit `dist/` | `smoke-test.js` kiểm tra mục này; build lại và commit `dist/` |
 | Ở artifact không đọc được dữ liệu của Pages | Mỗi nguồn (origin) một `localStorage` | Hành vi đúng, không phải lỗi |
+
+## 10. Video giới thiệu app
+
+Video ~3,5 phút cho học viên và nhân sự (chú thích tiếng Việt, phóng to vùng đang nói, nhạc piano nhẹ tự tạo) được quay tự động từ app bằng `scripts/demo-video/`. Sau mỗi đợt đổi giao diện đáng kể, kéo `main`, rồi chạy:
+
+```bash
+./scripts/demo-video/make.sh        # ra demo-video/gioi-thieu-app.mp4 (không commit; gửi file qua thư mục dự án)
+```
+
+Sửa chữ chú thích, thứ tự cảnh trong `scripts/demo-video/scenes.js`. Cảnh nào lỗi vì giao diện đổi thì script dừng, báo tên cảnh và lưu ảnh `loi.png`; chi tiết ở [scripts/demo-video/README.md](../scripts/demo-video/README.md).
+
