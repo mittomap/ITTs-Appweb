@@ -13,12 +13,12 @@
         'Most managers now prefer a mixed model. Staff come to the office for meetings and teamwork, and stay at home for tasks that need concentration. In the writer’s view, this balance is likely to last.'
       ] },
       qs: [
-        { p: 'Which industries are mentioned as allowing remote work?', opts: ['Banking and tourism', 'Technology and marketing', 'Education and health', 'Food and retail'], a: 1, ex: '“especially in technology and marketing”.' },
-        { p: 'What does Thanh do with the time she saves?', opts: ['She works longer hours.', 'She sleeps more.', 'She exercises and cooks.', 'She studies English.'], a: 2, ex: '“I use that time to exercise and cook proper meals”.' },
-        { p: 'The word “separate” in paragraph 3 is closest in meaning to…', opts: ['mix', 'keep apart', 'enjoy', 'repeat'], a: 1, ex: 'Separate = tách riêng ≈ keep apart.' },
-        { p: 'Which is a problem of remote work mentioned in the text?', opts: ['Higher costs', 'Slow internet', 'Feeling less motivated', 'Losing the job'], a: 2, ex: '“feel less motivated”.' },
-        { p: 'What do most managers prefer?', opts: ['Full-time office work', 'Full-time remote work', 'A mix of office and home', 'Working at night'], a: 2, ex: '“Most managers now prefer a mixed model”.' },
-        { p: 'What is the writer’s opinion about the mixed model?', opts: ['It will probably continue.', 'It will soon end.', 'It is too expensive.', 'It only suits designers.'], a: 0, ex: '“this balance is likely to last”.' }
+        { p: 'Which industries are mentioned as allowing remote work?', opts: ['Technology and marketing', 'Banking and tourism', 'Education and health', 'Food and retail'], a: 0, ex: '“especially in technology and marketing”.' },
+        { p: 'What does Thanh do with the time she saves?', opts: ['She works longer hours.', 'She exercises and cooks.', 'She sleeps more.', 'She studies English.'], a: 1, ex: '“I use that time to exercise and cook proper meals”.' },
+        { p: 'The word “separate” in paragraph 3 is closest in meaning to…', opts: ['mix', 'enjoy', 'keep apart', 'repeat'], a: 2, ex: 'Separate = tách riêng ≈ keep apart.' },
+        { p: 'Which is a problem of remote work mentioned in the text?', opts: ['Higher costs', 'Slow internet', 'Losing the job', 'Feeling less motivated'], a: 3, ex: '“feel less motivated”.' },
+        { p: 'What do most managers prefer?', opts: ['A mix of office and home', 'Full-time office work', 'Full-time remote work', 'Working at night'], a: 0, ex: '“Most managers now prefer a mixed model”.' },
+        { p: 'What is the writer’s opinion about the mixed model?', opts: ['It will soon end.', 'It will probably continue.', 'It is too expensive.', 'It only suits designers.'], a: 1, ex: '“this balance is likely to last”.' }
       ]
     },
     {
@@ -31,12 +31,12 @@
         'Individuals can still make a difference. Carrying a reusable bottle or shopping bag may seem minor, but when millions of people do it, the effect on the environment can be significant.'
       ] },
       qs: [
-        { p: 'Why is it called “single-use plastic”?', opts: ['It is made in one factory.', 'It is used only once.', 'It costs very little.', 'It is only one colour.'], a: 1, ex: '“most of this waste is used only once”.' },
-        { p: 'What have some supermarkets started to use?', opts: ['Paper boxes', 'Banana leaves', 'Glass jars', 'Metal cans'], a: 1, ex: '“wrap vegetables in banana leaves”.' },
-        { p: 'What do critics want?', opts: ['More coffee shops', 'Cheaper plastic', 'Stricter laws', 'More supermarkets'], a: 2, ex: '“real progress requires stricter laws”.' },
-        { p: 'The word “significant” in the last paragraph is closest in meaning to…', opts: ['important', 'strange', 'harmful', 'expensive'], a: 0, ex: 'Significant = đáng kể ≈ important.' },
-        { p: 'What is the purpose of the last paragraph?', opts: ['To criticise shoppers', 'To show individuals can help', 'To describe European laws', 'To sell reusable bottles'], a: 1, ex: '“Individuals can still make a difference”.' },
-        { p: 'What can be inferred about European countries?', opts: ['They ban all plastic.', 'Customers there pay for plastic bags.', 'They use banana leaves.', 'They produce no waste.'], a: 1, ex: '“charging customers for every plastic bag, as many European countries already do”.' }
+        { p: 'Why is it called “single-use plastic”?', opts: ['It is made in one factory.', 'It costs very little.', 'It is used only once.', 'It is only one colour.'], a: 2, ex: '“most of this waste is used only once”.' },
+        { p: 'What have some supermarkets started to use?', opts: ['Paper boxes', 'Glass jars', 'Metal cans', 'Banana leaves'], a: 3, ex: '“wrap vegetables in banana leaves”.' },
+        { p: 'What do critics want?', opts: ['Stricter laws', 'More coffee shops', 'Cheaper plastic', 'More supermarkets'], a: 0, ex: '“real progress requires stricter laws”.' },
+        { p: 'The word “significant” in the last paragraph is closest in meaning to…', opts: ['strange', 'important', 'harmful', 'expensive'], a: 1, ex: 'Significant = đáng kể ≈ important.' },
+        { p: 'What is the purpose of the last paragraph?', opts: ['To criticise shoppers', 'To describe European laws', 'To show individuals can help', 'To sell reusable bottles'], a: 2, ex: '“Individuals can still make a difference”.' },
+        { p: 'What can be inferred about European countries?', opts: ['They ban all plastic.', 'They use banana leaves.', 'They produce no waste.', 'Customers there pay for plastic bags.'], a: 3, ex: '“charging customers for every plastic bag, as many European countries already do”.' }
       ]
     },
     {
@@ -44,7 +44,7 @@
       desc: '5 câu: thông báo ở trường, sân bay và hội thoại đặt lịch.',
       qs: [
         { audio: 'Attention students. The library will close early today, at four thirty, because of staff training. It will open as usual tomorrow at seven.', p: 'What time will the library close today?', opts: ['4:00', '4:30', '7:00', '7:30'], a: 1, ex: '“close early today, at four thirty”.' },
-        { audio: 'Passengers on flight VN two one five to Ho Chi Minh City, please go to gate twelve. Boarding will begin in ten minutes.', p: 'Which gate should passengers go to?', opts: ['Gate 2', 'Gate 10', 'Gate 12', 'Gate 15'], a: 2, ex: '“please go to gate twelve”.' },
+        { audio: 'Passengers on flight VN two one five to Ho Chi Minh City, please go to gate twelve. Boarding will begin in ten minutes.', p: 'Which gate should passengers go to?', opts: ['Gate 12', 'Gate 2', 'Gate 10', 'Gate 15'], a: 0, ex: '“please go to gate twelve”.' },
         { audio: 'Woman: I’d like to book a table for Saturday evening. Man: For how many people? Woman: Six, but two of them are children.', p: 'How many people is the table for?', opts: ['2', '4', '6', '8'], a: 2, ex: '“Six, but two of them are children”.' },
         { audio: 'Man: Is the English club still on Thursday? Woman: No, it moved to Wednesday because the room is busy on Thursdays.', p: 'Why did the English club change its day?', opts: ['The teacher is busy.', 'The room is not free.', 'Students asked for it.', 'It is a holiday.'], a: 1, ex: '“the room is busy on Thursdays”.' },
         { audio: 'Man: Shall we take a taxi to the museum? Woman: It’s only ten minutes on foot, and the weather is lovely. Let’s walk.', p: 'How will they get to the museum?', opts: ['By taxi', 'By bus', 'On foot', 'By bike'], a: 2, ex: '“Let’s walk”.' }
@@ -55,10 +55,10 @@
       desc: '5 câu dạng Part 3: bài nói ngắn về sức khỏe và thói quen ngủ.',
       qs: [
         { audio: 'Today I want to talk about sleep. Research shows that adults need between seven and nine hours of sleep a night, yet one in three people regularly get less than six.', p: 'How many hours of sleep do adults need?', opts: ['5 to 6', '6 to 7', '7 to 9', '9 to 10'], a: 2, ex: '“between seven and nine hours”.' },
-        { audio: 'One of the main reasons is screen time. The blue light from phones tells the brain that it is still daytime, so we find it harder to fall asleep.', p: 'Why does screen time affect sleep?', opts: ['Phones are noisy.', 'Blue light confuses the brain.', 'People read too much.', 'Phones are expensive.'], a: 1, ex: '“blue light ... tells the brain that it is still daytime”.' },
-        { audio: 'Lack of sleep does not only make us tired. It also weakens our memory and makes us more likely to catch colds.', p: 'Which effect of poor sleep is mentioned?', opts: ['Weight gain', 'Weaker memory', 'Bad eyesight', 'Back pain'], a: 1, ex: '“weakens our memory”.' },
+        { audio: 'One of the main reasons is screen time. The blue light from phones tells the brain that it is still daytime, so we find it harder to fall asleep.', p: 'Why does screen time affect sleep?', opts: ['Phones are noisy.', 'People read too much.', 'Phones are expensive.', 'Blue light confuses the brain.'], a: 3, ex: '“blue light ... tells the brain that it is still daytime”.' },
+        { audio: 'Lack of sleep does not only make us tired. It also weakens our memory and makes us more likely to catch colds.', p: 'Which effect of poor sleep is mentioned?', opts: ['Weaker memory', 'Weight gain', 'Bad eyesight', 'Back pain'], a: 0, ex: '“weakens our memory”.' },
         { audio: 'So what can we do? My first tip is simple: keep the same bedtime every day, even at weekends.', p: 'What is the speaker’s first tip?', opts: ['Sleep longer at weekends', 'Keep the same bedtime', 'Drink warm milk', 'Exercise at night'], a: 1, ex: '“keep the same bedtime every day”.' },
-        { audio: 'And finally, try to leave your phone outside the bedroom. Many of my students say this small change made the biggest difference.', p: 'According to the speaker, what made the biggest difference for students?', opts: ['Buying a new bed', 'Leaving the phone outside', 'Drinking less coffee', 'Going to bed early'], a: 1, ex: '“leave your phone outside the bedroom ... made the biggest difference”.' }
+        { audio: 'And finally, try to leave your phone outside the bedroom. Many of my students say this small change made the biggest difference.', p: 'According to the speaker, what made the biggest difference for students?', opts: ['Buying a new bed', 'Drinking less coffee', 'Leaving the phone outside', 'Going to bed early'], a: 2, ex: '“leave your phone outside the bedroom ... made the biggest difference”.' }
       ]
     },
     {
@@ -66,7 +66,7 @@
       desc: 'Viết email phàn nàn lịch sự khoảng 120 từ, nêu vấn đề và đề xuất cách giải quyết.',
       prompt: 'You bought a pair of headphones online, but they stopped working after one week. Write an email to the shop. In your email, explain what you bought, describe the problem and say what you want the shop to do. You should write at least 120 words.',
       checks: ['Nêu rõ sản phẩm và thời gian mua', 'Mô tả vấn đề cụ thể', 'Nêu yêu cầu (đổi, trả, hoàn tiền)', 'Giọng văn lịch sự, trang trọng', 'Có lời chào và kết thư phù hợp'],
-      sample: 'Dear Sir or Madam,\n\nI am writing to complain about a pair of wireless headphones that I bought from your website on 2nd March (order number 4581).\n\nAt first, the headphones worked well. However, after only one week, the left side stopped producing any sound, even when fully charged. I have tried connecting them to two different phones, but the problem is still there.\n\nAs the headphones are still under warranty, I would like you to replace them with a new pair. If this is not possible, I would prefer a full refund.\n\nI have attached a copy of my receipt. I look forward to hearing from you soon.\n\nYours faithfully,\nMinh Tran'
+      sample: 'Dear Sir or Madam,\n\nI am writing to complain about a pair of wireless headphones that I bought from your website on 2nd March (order number 4581).\n\nAt first, the headphones worked well. However, after only one week, the left side stopped producing any sound, even when fully charged. I have tried connecting them to two different phones, but the problem is still there. I have also reset them as the user guide explains, but nothing has changed.\n\nAs the headphones are still under warranty, I would like you to replace them with a new pair. If this is not possible, I would prefer a full refund.\n\nI have attached a copy of my receipt. I look forward to hearing from you soon.\n\nYours faithfully,\nMinh Tran'
     },
     {
       id: 'writing-4', course: 'vstep-ld', skill: 'writing', title: 'Writing Task 2 – Essay công nghệ', mins: 40, level: 'B2–C1', min: 250,

@@ -142,3 +142,27 @@ Chung cho mọi khóa:
 - Buổi 20, 21, 23: chi tiết văn hóa (homestay không Wi-Fi ở Sa Pa/Hà Giang, Nguyễn Du, Trịnh Công Sơn) để làm ngữ cảnh.
 - Buổi 23: Listening P2 bốn người nói đọc cùng một giọng máy; câu "It ____ rain any minute" đáp án "is going to".
 - Buổi 24: câu "điểm Core có thể quyết định khi kỹ năng sát ngưỡng" chưa chắc là quy định chính thức, xác nhận hoặc bỏ.
+
+## Luyện tập và Thi thử theo khóa
+
+Mỗi đề có trường `course`; app và trang soạn nhóm theo khóa. Đề mới (Core, Đọc, Nghe, Viết, Nói) ở `src/js/data/practice-aptis.js` và `mock-aptis.js`, cùng nguồn tự soạn và quy tắc như bài học.
+
+| Khóa | Luyện tập | Thi thử |
+|---|---|---|
+| VSTEP A2 | 7 đề mới (Đọc 2, Nghe 2, Viết 2, Nói 1) | đề 5 |
+| VSTEP B1 | 15 đề có sẵn | đề 1 |
+| VSTEP B2 | 6 đề có sẵn | đề 2 |
+| VSTEP Luyện đề | 8 đề có sẵn (B2–C1) | đề 3, 4 |
+| APTIS A2 | 10 đề mới | đề 6 |
+| APTIS B1 (và B1 Fast Track) | 11 đề mới | đề 7 |
+| APTIS B2 | 11 đề mới | đề 8 |
+
+**Đã rà soát đề có sẵn (29 đề luyện tập, đề thi thử 1–5):** không có câu sai đáp án. Đã sửa: đáp án đề luyện tập dồn vào B (50/88 câu) nay chia đều A–D; 2 câu mơ hồ (listening-4 câu 4, reading-6 câu 2); bài mẫu writing-3 thiếu từ; dạng câu của câu 6 reading-4, 5, 7, 8; đề 3 câu Nghe 1 có phương án gây nhiễu cũng đúng; đề 5 thêm các cách viết đáp án được chấp nhận ở phần điền (level two, on Sunday, Mr. Hung, 2.5 million…), bỏ "a apron", sửa lời giải "where"; đề 1 tiêu chí Viết bài 2 khớp thứ tự với dàn ý mẫu. Đề thi thử VSTEP vốn được app đảo phương án khi hiện nên không cần chia lại đáp án.
+
+### Giáo viên cần soát (Luyện tập, Thi thử)
+- Bài mẫu Viết của writing-2, 4, 5, 6, 7, 8 là dàn ý tiếng Việt, chưa phải bài viết hoàn chỉnh. Nên bổ sung bài mẫu đầy đủ (250 từ cho bài luận, 120 từ cho email).
+- Đề 1 (Đọc bài 3 câu 8) hỏi "it" chỉ cái gì nhưng "it" là chủ ngữ giả; nên đổi câu hỏi.
+- Đề luyện tập APTIS: thang 0–5, mốc Core 40/50 và các mô tả bậc là quy ước của trung tâm. Một số câu nâng cao có ghi "câu nâng cao" trong lời giải (B1 Core câu "will have left", B2 Core "needn't have / It's high time").
+- APTIS A2: Viết Part 3 yêu cầu 20–30 từ/câu, email trang trọng 80–100 từ (thấp hơn đề thật cho vừa sức A2). Listening Part 2 dùng "he/she" cho người nói, giọng đọc máy chỉ có một giọng.
+- Đề thi thử APTIS: Reading Part 3 mỗi câu chỉ hiện 3 trong 4 tên người (app hiện tối đa 3 phương án ở đề dạng nhiều phần); Reading Part 2 làm dạng chọn câu tiếp theo, không kéo thả 6 câu.
+- Một số dữ kiện thực tế cần đối chiếu: đường sắt Bắc Nam (APTIS B1 Reading P4), thời tiết Hà Nội tháng 3 (VSTEP A2 viết), Ngũ Hành Sơn (APTIS A2 nói).

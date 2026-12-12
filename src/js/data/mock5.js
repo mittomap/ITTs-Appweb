@@ -12,7 +12,7 @@
             [['located', 'moved', 'built'], 0, '“is located about six kilometres from …” – nằm ở.'],
             [['on', 'at', 'in'], 1, 'Giờ cụ thể dùng “at”: at five o’clock.'],
             [['so', 'because', 'instead'], 2, 'Instead = thay vào đó (không hét, thay vào đó buộc hàng lên cây sào).'],
-            [['which', 'where', 'who'], 1, '“where” thay cho nơi chốn (small boat → ở đó họ mua dứa).'],
+            [['which', 'where', 'who'], 1, '“where” thay cho nơi chốn (trên sông, ở chợ nổi – nơi du khách mua dứa, uống cà phê); “which/who” không dùng để chỉ nơi chốn ở đây.'],
             [['live', 'lives', 'living'], 0, 'Chủ ngữ số nhiều “Many families” → live.'],
             [['for', 'to', 'at'], 1, 'Travel … to school.'],
             [['attracts', 'arrives', 'allows'], 0, 'Attract visitors = thu hút du khách.']
@@ -47,13 +47,13 @@
           ],
           formTitle: 'Nam’s notes – Cooking class',
           form: [
-            ['Name of school', ['green hill cooking school', 'green hill', 'green hill school'], 'Tên trường ở đầu thông báo.'],
-            ['Level', ['2', 'two', 'level 2'], 'Đã học Level 1 → lên Level 2.'],
-            ['Day', ['sunday'], 'Level 2 học Chủ nhật.'],
+            ['Name of school', ['green hill', 'green hill school', 'green hill cooking school'], 'Tên trường ở đầu thông báo.'],
+            ['Level', ['2', 'two', 'level 2', 'level two'], 'Đã học Level 1 → lên Level 2.'],
+            ['Day', ['sunday', 'on sunday'], 'Level 2 học Chủ nhật.'],
             ['Class starts at', ['9.30', '9:30', '9.30 am', '9:30 am', '930', '9.30am', '9:30am'], 'Classes start at 9.30 a.m.'],
-            ['Teacher’s name', ['mr hung', 'hung'], 'Level 2 – teacher: Mr Hung.'],
+            ['Teacher’s name', ['mr hung', 'hung', 'mr. hung'], 'Level 2 – teacher: Mr Hung.'],
             ['Price for one person', ['450000', '450,000', '450 000', '450.000'], 'Level 2 – 450,000 VND.', '', 'VND'],
-            ['Thing to bring', ['apron', 'an apron', 'a apron'], '“Don’t forget to bring an apron”.']
+            ['Thing to bring', ['apron', 'an apron'], '“Don’t forget to bring an apron”.']
           ] },
         { type: 'mcq', title: 'Part 4', note: 'Read the passage and choose A, B or C (24–30). Minh talks about his first job.',
           text: [
@@ -95,10 +95,10 @@
           formTitle: 'SUMMER ENGLISH COURSE', given: [['Start date', '8 July']],
           form: [
             ['Length of course', ['4', 'four', '4 weeks', 'four weeks'], '“lasts four weeks”.', '', 'weeks'],
-            ['Price', ['2500000', '2,500,000', '2.500.000', '2 500 000', '2 million 500 thousand', 'two million five hundred thousand'], '“two million five hundred thousand dong”.', '', 'dong'],
+            ['Price', ['2500000', '2,500,000', '2.500.000', '2 500 000', '2.5 million', '2,5 million', '2 million 500 thousand', 'two million five hundred thousand'], '“two million five hundred thousand dong”.', '', 'dong'],
             ['Maximum students per class', ['14', 'fourteen'], '“No more than fourteen”.'],
             ['Students must bring', ['notebook', 'a notebook'], '“Just a notebook.”', 'a'],
-            ['Best day for placement test', ['friday'], '“Friday is best”.']
+            ['Best day for placement test', ['friday', 'on friday'], '“Friday is best”.']
           ] },
         { type: 'mcq1', title: 'Part 4', note: 'You will hear a longer conversation between Hoa and Nam. Listen twice and choose A, B or C (16–20).',
           audio: 'Hoa: Hi Nam, are we still going to the picnic at West Lake on Sunday? Nam: Yes, but Minh can’t come. He has to visit his grandparents. Hoa: That’s a pity. Who’s bringing the food? Nam: I’ll bring sandwiches and fruit. Can you bring something to drink? Hoa: Sure, I’ll bring lemonade. I made some yesterday, and it’s better than the drinks in the shop. Nam: Great. How are you getting there? Hoa: I was going to cycle, but my bike is broken, so I’ll take the bus. Nam: OK, let’s meet at the lake gate at half past nine. Hoa: Can we make it ten? The first bus on Sunday is quite late. Nam: No problem. And if it rains, we can go to the museum instead. Hoa: Good idea.',
@@ -113,7 +113,7 @@
           audio: 'Good morning, everyone. Here is some information about next week’s sports day. It will be on Thursday, the twelfth of November, at the city stadium, not at school this year. Each class will wear a different colour, and our class will wear green, so please bring your green T-shirt on the day. There will be six events, including running, football and tug of war. Each team has eight students. We will meet at the school gate at seven fifteen, and the bus will leave at seven thirty, so please don’t be late. Lunch is free, but please bring a bottle of water. The winning class will get a trip to the water park. Good luck, everyone!',
           formTitle: 'SCHOOL SPORTS DAY', given: [['Date', 'Thursday 12 November']],
           form: [
-            ['Place', ['city stadium', 'the city stadium', 'stadium'], '“at the city stadium”.'],
+            ['Place', ['city stadium', 'the city stadium', 'stadium', 'at the city stadium'], '“at the city stadium”.'],
             ['Class colour', ['green'], '“our class will wear green”.'],
             ['Students in each team', ['8', 'eight'], '“Each team has eight students.”'],
             ['Bus leaves at', ['7.30', '7:30', '730', 'seven thirty', '7.30 am', '7:30 am', '7.30am'], '“the bus will leave at seven thirty”.', '', 'a.m.'],

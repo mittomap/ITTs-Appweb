@@ -57,6 +57,7 @@ Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tươn
 | 24 | Ứng dụng di động | PWA (cài lên màn hình chính, học ngoại tuyến) rồi cân nhắc app gốc |
 | 25 | Lớp học và giáo viên | Giáo viên xem tiến độ lớp, giao bài, nhận xét |
 | 26 | Đa ngôn ngữ giao diện | Tách chuỗi tiếng Việt ra file ngôn ngữ nếu cần |
+| 27 | Đề APTIS đầy đủ hơn | Trang soạn: thêm, xóa câu trong phần Nói (`speak`) của đề nhiều phần và bật/tắt `fixed` (giữ thứ tự phương án) chưa có nút, đang sửa được nội dung từng câu; Reading Part 2 dạng kéo thả 6 câu; ảnh thật cho Speaking Part 2–3 (hiện mô tả bằng chữ); ghi âm phần Nói trong đề thi thử; giọng đọc 2 người cho hội thoại | `src/admin/studio.js`, `src/js/views/mock-a2.js` |
 
 ## Gợi ý thứ tự làm
 

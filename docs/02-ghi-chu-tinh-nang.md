@@ -57,8 +57,10 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Giới hạn:** hình là emoji/SVG, chưa có ảnh; chưa có lặp lại ngắt quãng (SRS).
 
 ### 3. Luyện tập theo kỹ năng
-- **Mô tả:** Đề rút gọn Đọc, Nghe, Viết, Nói; làm có bấm giờ hoặc không bấm giờ (`/khong-bam-gio`); Nghe nghe một lần khi bấm giờ; Viết có tiêu chí và bài mẫu; Nói có đồng hồ chuẩn bị / nói.
-- **File chính:** `src/js/views/practice.js`, dữ liệu `src/js/data/practice.js`, `practice2.js`, `extra.js`.
+- **Mô tả:** Đề rút gọn Đọc, Nghe, Viết, Nói (APTIS thêm **Core**: ngữ pháp, từ vựng); làm có bấm giờ hoặc không bấm giờ (`/khong-bam-gio`); Nghe nghe một lần khi bấm giờ (APTIS ghi chú được nghe tối đa 2 lần); Viết có tiêu chí và bài mẫu; Nói có đồng hồ chuẩn bị / nói và câu trả lời mẫu (trường `sample` của từng phần).
+- **Chia theo kỳ thi và khóa:** hàng nút VSTEP / APTIS (mặc định theo kỳ thi của khóa đang học), rồi lọc kỹ năng; đề xếp thành nhóm theo khóa (trường `course`, thiếu thì suy theo kỳ thi + trình độ, giống trang soạn), khóa đang học lên đầu. Đề APTIS và VSTEP A2 không quy đổi bậc VSTEP, không tính vào thống kê dạng câu và Luyện nhanh (`A.isV35`).
+- **Hiện có:** VSTEP B1 15 đề, B2 6, Luyện đề 8, A2 7; APTIS A2 10, B1 11, B2 11 (khóa B1 Fast Track dùng chung bộ B1). Đường dẫn Core: `#/luyen-tap/core/<mã đề>`.
+- **File chính:** `src/js/views/practice.js`, dữ liệu `src/js/data/practice.js`, `practice2.js`, `extra.js`, `practice-aptis.js` (APTIS + VSTEP A2).
 - **Dữ liệu:** bài làm dở `localStorage['itts-exam-<mã đề>']` (thêm `-l` khi không bấm giờ), lựa chọn bấm giờ `itts-timer-per`, kết quả `S.tests` (50 bài gần nhất).
 - **Giới hạn:** chấm Viết/Nói chưa có giáo viên hoặc AI.
 
@@ -68,8 +70,9 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Dữ liệu:** `S.qstat`, `S.qseen`, `S.daily`, `S.pvocab`.
 
 ### 5. Thi thử
-- **Mô tả:** VSTEP bậc 3–5 đủ 4 kỹ năng, đồng hồ từng phần, Nghe một lần, nộp bài, quy đổi điểm, giữ bài khi F5. Đề A2: Đọc, Nghe (nghe 2 lần), Viết 3 phần.
-- **File chính:** `src/js/views/mock.js`, `mock-a2.js`, dữ liệu `src/js/data/mock1–5.js`.
+- **Mô tả:** VSTEP bậc 3–5 đủ 4 kỹ năng, đồng hồ từng phần, Nghe một lần, nộp bài, quy đổi điểm, giữ bài khi F5. Đề dạng nhiều phần (`secs`): A2 (Đọc, Nghe nghe 2 lần, Viết 3 phần) và APTIS A2, B1, B2 (Core → Đọc → Nghe → Viết → Nói). Phần Nói của đề APTIS: dạng phần `speak`, học viên tự nói theo đồng hồ chuẩn bị / nói, câu mẫu hiện sau khi nộp, không chấm. Phần có `fixed: true` giữ nguyên thứ tự phương án (Man / Woman / Both, tên người).
+- **Chia theo kỳ thi và khóa:** như Luyện tập. Đề 1 thuộc VSTEP B1, đề 2 VSTEP B2, đề 3–4 Luyện đề, đề 5 VSTEP A2, đề 6–8 APTIS A2, B1, B2. Bảng cấu trúc đề đổi theo kỳ thi (`A.VSTEP_FORMAT`, `A.APTIS_FORMAT`).
+- **File chính:** `src/js/views/mock.js`, `mock-a2.js`, dữ liệu `src/js/data/mock1–5.js`, `mock-aptis.js`.
 - **Dữ liệu:** `localStorage['itts-mock-<mã đề>']` (bài làm + đồng hồ), kết quả `S.tests`.
 - **Giới hạn:** điểm Viết/Nói tự đánh giá; giờ thi tính trên máy học viên.
 
