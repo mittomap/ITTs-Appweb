@@ -28,14 +28,18 @@
   const CID = { 'Khóa VSTEP B1': 'vstep-b1', 'Khóa VSTEP B2': 'vstep-b2' };
   A.account = () => {
     const st = store.get();
+    /* Tài khoản mẫu (2 khóa đã mua) chỉ tạo khi bật "Tài khoản mẫu" trong admin › Cài đặt app › Quy tắc học. Tắt thì gỡ 2 khóa mẫu, giữ khóa học viên tự mua */
+    const demo = A.rule('demoAccount') !== false;
     if (!st.account || !st.account.v2) {
       const now = d0(Date.now());
-      st.account = { v2: 1, items: [
-        { name: 'Khóa VSTEP B1', cid: 'vstep-b1', kind: 'Khóa học', at: +now - 157 * DAY, months: 6, price: 490000 },
-        { name: 'Khóa VSTEP B2', cid: 'vstep-b2', kind: 'Khóa học', at: +now - 40 * DAY, months: 12, price: 790000 }
-      ] };
+      st.account = { v2: 1, v3: 1, items: demo ? [
+        { name: 'Khóa VSTEP B1', cid: 'vstep-b1', kind: 'Khóa học', at: +now - 157 * DAY, months: 6, price: 490000, demo: 1 },
+        { name: 'Khóa VSTEP B2', cid: 'vstep-b2', kind: 'Khóa học', at: +now - 40 * DAY, months: 12, price: 790000, demo: 1 }
+      ] : [] };
       store.save();
     }
+    if (!st.account.v3) { st.account.v3 = 1; st.account.items.forEach((x, i) => { if (i < 2 && /^Khóa VSTEP B[12]$/.test(x.name) && !x.ext) x.demo = 1; }); store.save(); }
+    if (!demo && st.account.items.some((x) => x.demo)) { st.account.items = st.account.items.filter((x) => !x.demo); store.save(); }
     const now = d0(Date.now());
     const items = st.account.items.slice().sort((a, b) => a.at - b.at).map((x) => {
       const end = addM(x.at, x.months + (x.ext || 0)), left = Math.max(0, Math.round((end - now) / DAY)), total = Math.round((end - x.at) / DAY);
@@ -63,8 +67,12 @@
   ];
   A.mentor = () => {
     const st = store.get();
-    if (!st.mentor) { st.mentor = { buys: [{ name: 'Combo Mentor 5 buổi', n: 5, at: +d0(Date.now() - 40 * DAY), price: 540000 }], used: 3 }; store.save(); }
-    if (!st.mentor.unl) { st.mentor.unl = { name: 'Mentor không giới hạn 1 tháng', at: +d0(Date.now() - 14 * DAY), months: 1, price: 500000 }; store.save(); }
+    /* Mentor mẫu chỉ có khi bật Tài khoản mẫu; tắt thì gỡ phần mẫu, giữ phần học viên tự mua */
+    const demo = A.rule('demoAccount') !== false;
+    if (!st.mentor) { st.mentor = demo ? { buys: [{ name: 'Combo Mentor 5 buổi', n: 5, at: +d0(Date.now() - 40 * DAY), price: 540000, demo: 1 }], used: 3, usedDemo: 3 } : { buys: [], used: 0 }; store.save(); }
+    if (!st.mentor.v2) { st.mentor.v2 = 1; (st.mentor.buys || []).forEach((x) => { if (x.name === 'Combo Mentor 5 buổi' && x.price === 540000 && st.mentor.usedDemo == null) { x.demo = 1; st.mentor.usedDemo = Math.min(3, st.mentor.used || 0); } }); if (st.mentor.unl && st.mentor.unl.name === 'Mentor không giới hạn 1 tháng' && st.mentor.unl.price === 500000) st.mentor.unl.demo = 1; store.save(); }
+    if (demo && !st.mentor.unl && !st.mentor.unlSeeded) { st.mentor.unl = { name: 'Mentor không giới hạn 1 tháng', at: +d0(Date.now() - 14 * DAY), months: 1, price: 500000, demo: 1 }; st.mentor.unlSeeded = 1; store.save(); }
+    if (!demo && ((st.mentor.buys || []).some((x) => x.demo) || (st.mentor.unl && st.mentor.unl.demo))) { st.mentor.buys = st.mentor.buys.filter((x) => !x.demo); st.mentor.used = Math.max(0, (st.mentor.used || 0) - (st.mentor.usedDemo || 0)); st.mentor.usedDemo = 0; if (st.mentor.unl && st.mentor.unl.demo) st.mentor.unl = null; store.save(); }
     const M = st.mentor, total = M.buys.reduce((t, x) => t + x.n, 0), U = M.unl;
     const uEnd = U ? addM(U.at, U.months) : null, uLeft = uEnd ? Math.max(0, Math.round((uEnd - d0(Date.now())) / DAY)) : 0, uTotal = uEnd ? Math.round((uEnd - U.at) / DAY) : 1;
     return { buys: M.buys, used: M.used, total, left: Math.max(0, total - M.used), unl: U, uEnd, uLeft, uPct: Math.round(uLeft / uTotal * 100) };
@@ -75,6 +83,7 @@
   /* Nhắc sắp hết hạn / đã hết hạn */
   A.expiryNote = () => {
     const a = A.account(), mods = Object.keys(store.get().modules || {}).filter((k) => store.get().modules[k]).length;
+    if (!a.items.length) return `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${icon.book(20)}</span><p>Bạn chưa mua khóa học nào. Mua một khóa để mở bài học, thời hạn tính từ ngày mua.</p><a class="btn btn-sm b-r" href="#/khoa-hoc">Xem khóa học</a></div>`;
     if (!a.active.length) return `<div class="exp-note bad"><span class="exp-ic" aria-hidden="true">${icon.lock(20)}</span><p>Tất cả khóa học của bạn đã hết hạn.${mods ? ' Các module đã mua đang tạm khóa, gia hạn bất kỳ khóa nào là mở lại, không cần mua lại.' : ''}</p><button class="btn btn-sm b-r" data-renew="${a.items[a.items.length - 1].cid}">Gia hạn</button></div>`;
     return a.soon.map((c) => `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>Khóa <b>${esc(c.short)}</b> còn <b>${c.left} ngày</b> (hết hạn ${A.fmtDate(c.end)}). Gia hạn sớm để học liền mạch.${mods && a.active.length === 1 ? ' Đây là khóa còn hạn cuối cùng, hết hạn thì module cũng tạm khóa.' : ''}</p><button class="btn btn-sm b-r" data-renew="${c.cid}">Gia hạn</button></div>`).join('');
   };

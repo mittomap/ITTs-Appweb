@@ -15,8 +15,8 @@
     });
     return { total, right, doneN, pct: total ? right / total : 0, done: !!L.done, started: doneN > 0 };
   };
-  /* Buổi sau mở khi buổi trước đạt từ 90% số trang đúng */
-  A.sessionUnlocked = (i, S) => !!store.get().unlockAll || i === 0 || (S = S || A.VSTEP_SESSIONS, !S[i - 1] || A.sessionStats(S[i - 1]).pct >= 0.9);
+  /* Buổi sau mở khi buổi trước đạt mốc mở khóa (admin › Cài đặt app › Quy tắc học, mặc định 90%) */
+  A.sessionUnlocked = (i, S) => !!store.get().unlockAll || i === 0 || (S = S || A.VSTEP_SESSIONS, !S[i - 1] || A.sessionStats(S[i - 1]).pct >= A.pass());
   A.skillProgress = () => {
     const out = { listening: [0, 0], reading: [0, 0], writing: [0, 0], speaking: [0, 0] };
     const map = (q) => q.kind === 'speak' || q.kind === 'ar' ? 'speaking' : q.kind === 'write' ? 'writing' : q.audio || q.kind === 'dialogue' ? 'listening' : 'reading';
@@ -42,16 +42,16 @@
 
   /* ---------- Trang chủ ---------- */
   A.views.home = () => ({
-    title: 'Trang chủ',
+    title: 'Trang chủ', edit: () => '#/chu-giao-dien',
     html() {
-      const st = store.get(), name = st.profile.name || 'bạn', goal = st.profile.dailyGoal, today = store.todayXP();
+      const st = store.get(), name = st.profile.name || 'bạn', goal = A.dailyGoal(st.profile), today = store.todayXP();
       const gp = Math.min(100, Math.round(today / goal * 100));
       const ns = nextSession(), ss = A.sessionStats(ns);
       const days = st.profile.examDate ? Math.ceil((new Date(st.profile.examDate) - new Date(A.today())) / 864e5) : null;
       return `
       <section class="hero">
-        <div><div class="eyebrow">${greet()}, ${esc(name)}</div><h2>Hôm nay học gì nào?</h2>
-          <p>Mỗi buổi khoảng 45 phút, gồm nhiều hoạt động ngắn làm lần lượt. Khóa đang học: ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}${days != null && days >= 0 ? `, còn ${days} ngày đến ngày thi` : ''}.</p>
+        <div><div class="eyebrow">${greet()}, ${esc(name)}</div><h2>${esc((A.UI_TEXT || {}).heroTitle || 'Hôm nay học gì nào?')}</h2>
+          <p>${esc((A.UI_TEXT || {}).heroNote || '')} Khóa đang học: ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}${days != null && days >= 0 ? `, còn ${days} ngày đến ngày thi` : ''}.</p>
           <div class="acts"><a class="btn b-r" href="${A.url.lesson(ns.id)}">${ss.started ? 'Học tiếp' : 'Bắt đầu'} Buổi ${ns.no} →</a><a class="btn b-o" href="#/luyen-tap">Luyện tập</a></div></div>
         ${cam('hi', 120)}
       </section>
@@ -66,7 +66,7 @@
       </div>
       <section class="stack">
         <div class="sec-h"><h2>Khóa học của bạn</h2><a class="muted" style="font-size:14px" href="#/khoa-hoc">Xem tất cả</a></div>
-        <div class="grid g-2">${A.COURSES.filter((c) => c.owned).map((c) => A.courseCard(c)).join('')}</div>
+        ${A.COURSES.some((c) => c.owned) ? `<div class="grid g-2">${A.COURSES.filter((c) => c.owned).map((c) => A.courseCard(c)).join('')}</div>` : `<div class="card empty">${cam('hi', 72)}<p class="muted">Bạn chưa có khóa học nào. Chọn khóa theo kỳ thi và trình độ mục tiêu để bắt đầu.</p><a class="btn b-r" href="#/khoa-hoc">Xem các khóa học</a></div>`}
       </section>`;
     },
     onClick(b) { if (A.planClick && A.planClick(b)) return true; }
@@ -181,7 +181,7 @@
       onClick(b) {
         if (b.dataset.filter) { filter = b.dataset.filter; sessionStorage.setItem('itts-ctab-' + c.id, filter); return true; }
         if (b.hasAttribute('data-allses')) { allSes = !allSes; return true; }
-        if (b.dataset.locked) { A.toast(`Buổi này đang khóa. Hãy đạt từ 90% ở Buổi ${b.dataset.locked} trước nhé.`); }
+        if (b.dataset.locked) { A.toast(`Buổi này đang khóa. Hãy đạt từ ${A.passPct()}% ở Buổi ${b.dataset.locked} trước nhé.`); }
       }
     };
   };
@@ -189,7 +189,7 @@
     const st = A.sessionStats(s), open = A.sessionUnlocked(i, SS), pct = Math.round(st.pct * 100);
     const state = !open ? 'locked' : pct >= 90 ? 'passed' : st.started ? 'doing' : 'new';
     const inner = !open ? icon.lock(16) : state === 'passed' ? icon.check(18) : pct + '%';
-    const badge = { locked: `${icon.lock(13)} Cần đạt 90% Buổi ${i}`, passed: `${icon.check(13)} Đã đạt ${pct}%`, doing: `Đang học · ${pct}% đúng`, new: 'Sẵn sàng' }[state];
+    const badge = { locked: `${icon.lock(13)} Cần đạt ${A.passPct()}% Buổi ${i}`, passed: `${icon.check(13)} Đã đạt ${pct}%`, doing: `Đang học · ${pct}% đúng`, new: 'Sẵn sàng' }[state];
     const parts = s.parts.map((p) => p.name).join(' · ');
     const inside = `<span class="pring ${state}" style="--p:${open ? pct : 0}"><span>${inner}</span></span>
       <div class="tx"><span class="k">Buổi ${s.no} · ${s.mins} phút · ${st.total} hoạt động</span><b>${esc(s.title)}</b><small>${s.focus.map((f) => `<span class="fx">${f[0]}</span> ${esc(f[1])}`).join('<br>')}</small><small class="muted">${parts}</small><span class="badge b-${state}">${badge}</span></div>
@@ -228,11 +228,11 @@
     const owned = A.COURSES.filter((c) => c.owned);
     let cid = sessionStorage.getItem('itts-prog-c'); if (!owned.find((c) => c.id === cid)) cid = (owned.find((c) => c.id === A.MAIN_COURSE) || owned[0] || {}).id;
     return {
-      title: 'Tiến độ học tập',
+      title: 'Tiến độ học tập', edit: () => '#/quy-tac-hoc',
       html() {
         const st = store.get(), c = owned.find((x) => x.id === cid);
         const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const k = A.dayKey(d); return { k, v: st.activity[k] || 0, l: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][d.getDay()] }; });
-        const max = Math.max(st.profile.dailyGoal, ...days.map((d) => d.v));
+        const max = Math.max(A.dailyGoal(st.profile), ...days.map((d) => d.v));
         const skillRows = (sk) => `<div class="skill-rows">${Object.keys(sk).map((k) => { const m = A.skillMeta[k], v = sk[k][1] ? Math.round(sk[k][0] / sk[k][1] * 100) : 0; return `<div class="skill-row"><span class="nm"><span class="ico" style="width:30px;height:30px;border-radius:8px;background:${m.tint};color:${m.color}">${icon[m.icon](15)}</span>${m.name}</span><div class="bar"><i style="width:${v}%;background:${m.color}"></i></div><span class="v">${sk[k][1] ? v + '%' : '–'}</span></div>`; }).join('')}</div>`;
         /* Tầng 2: theo khóa */
         let courseHTML = '<p class="muted">Bạn chưa sở hữu khóa nào.</p>';
@@ -257,7 +257,7 @@
         <section class="stack"><div class="sec-h"><h2>Thói quen học</h2><span class="muted" style="font-size:13px">Chung cho mọi khóa</span></div>
           <div class="kpis">
             <button class="card kpi kpi-btn" data-streak><small>Chuỗi ngày học <span class="kpi-ic" style="color:var(--org)">${icon.flame(14)}</span></small><b>${store.streak()} ngày</b><small>Bấm để xem lịch</small></button>
-            <button class="card kpi kpi-btn" data-xp><small>XP hôm nay <span class="kpi-ic" style="color:#B26A00">${icon.bolt(14)}</span></small><b>${store.todayXP()}/${st.profile.dailyGoal}</b><small>Tổng ${st.xp} XP · bấm để xem</small></button>
+            <button class="card kpi kpi-btn" data-xp><small>XP hôm nay <span class="kpi-ic" style="color:#B26A00">${icon.bolt(14)}</span></small><b>${store.todayXP()}/${A.dailyGoal(st.profile)}</b><small>Tổng ${st.xp} XP · bấm để xem</small></button>
           </div>
           <section class="card pad stack"><h3 style="font-size:16px;margin:0">XP 7 ngày qua</h3>
             <div class="week" role="img" aria-label="Biểu đồ XP 7 ngày">${days.map((d) => `<div><span>${d.v || ''}</span><i class="${d.v ? '' : 'zero'}" style="height:${Math.max(3, d.v / max * 100)}%"></i><small>${d.l}</small></div>`).join('')}</div></section>${A.pace ? A.pace.card() : ''}</section>
@@ -279,7 +279,7 @@
 
   /* ---------- Hồ sơ ---------- */
   A.views.profile = () => ({
-    title: 'Hồ sơ',
+    title: 'Hồ sơ', edit: () => (/ban-dong-hanh/.test(location.hash) ? '#/ban-dong-hanh' : '#/thong-tin-trung-tam'),
     html() {
       const p = store.get().profile;
       return `<section class="card pad row" style="justify-content:flex-start;gap:18px"><span class="avatar">${esc((p.name || 'B').trim().charAt(0).toUpperCase())}</span><div><h2 style="font-size:22px">${esc(p.name || 'Học viên The Tutors')}</h2><p class="muted">Mục tiêu VSTEP ${esc(p.target)} · ${store.get().xp} XP</p></div></section>
@@ -294,8 +294,11 @@
           <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" data-f="email" value="${esc(p.email || '')}" autocomplete="email" maxlength="80"><small class="muted">Dùng khi mua khóa và nhận biên nhận</small></div>
           <div class="field"><label for="f-target">Trình độ mục tiêu</label><select id="f-target" data-f="target">${['B1', 'B2', 'C1'].map((x) => `<option ${x === p.target ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
           <div class="field"><label for="f-date">Ngày thi dự kiến</label><input id="f-date" type="date" data-f="examDate" value="${esc(p.examDate)}"><a class="pf-plan" href="#/lo-trinh">Xem lộ trình đến ngày thi ›</a></div>
-          <div class="field"><label for="f-goal">Mục tiêu XP mỗi ngày</label><select id="f-goal" data-f="dailyGoal">${[30, 50, 100, 150].map((x) => `<option value="${x}" ${x === +p.dailyGoal ? 'selected' : ''}>${x} XP</option>`).join('')}</select></div>
+          <div class="field"><label for="f-goal">Mục tiêu XP mỗi ngày</label><select id="f-goal" data-f="dailyGoal">${[...new Set([].concat(A.rule('goalOptions') || [], A.dailyGoal(p)).map(Number).filter((x) => x > 0))].sort((a, b) => a - b).map((x) => `<option value="${x}" ${x === A.dailyGoal(p) ? 'selected' : ''}>${x} XP</option>`).join('')}</select></div>
         </div></section>
+      ${(() => { const C = A.contact(), tel = String(C.hotline || '').replace(/[^\d+]/g, ''), row = (k, v) => (v ? `<div class="co-kv-r"><span>${k}</span><b>${v}</b></div>` : '');
+        return C.hotline || C.email || (C.branches || []).length ? `<section class="card pad stack" id="lien-he"><div><h2 style="font-size:18px">Liên hệ trung tâm</h2><p class="muted" style="font-size:14px">Cần hỗ trợ về khóa học, thanh toán hay đăng ký thi, bạn gọi hoặc nhắn cho ${esc(C.brand || 'trung tâm')}.</p></div>
+          <div class="co-kv">${row('Hotline', tel ? `<a href="tel:${esc(tel)}">${esc(C.hotline)}</a>` : '')}${row('Email', C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : '')}${row('Website', /^https?:\/\//.test(C.website || '') ? `<a href="${esc(C.website)}" target="_blank" rel="noopener">${esc(String(C.website).replace(/^https?:\/\//, ''))}</a>` : '')}${(C.branches || []).filter(Boolean).map((b, i) => row('Cơ sở ' + (i + 1), esc(b))).join('')}</div>${C.company ? `<small class="muted">${esc(C.company)}</small>` : ''}</section>` : ''; })()}
       <section class="card pad stack"><h2 style="font-size:18px">Giao diện</h2>
         <div class="seg" role="group" aria-label="Chế độ màu">${[['light', 'Sáng'], ['dark', 'Tối'], ['system', 'Theo máy']].map((t) => `<button data-theme="${t[0]}" aria-pressed="${p.theme === t[0]}">${t[1]}</button>`).join('')}</div></section>
       <section class="card pad row"><div><b>Xóa tiến độ trên máy này</b><p class="muted" style="font-size:14px">Tiến độ được lưu trong trình duyệt này. Xóa sẽ không khôi phục được.</p></div><button class="btn b-o" data-act="reset">Xóa tiến độ</button></section>${A.SHOW_ADMIN_LINK ? `<a class="pf-adm" href="admin.html">${A.icon.gear(18)} Trang quản trị</a>` : ''}`;

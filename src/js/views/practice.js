@@ -145,8 +145,8 @@
     }
     function submit(auto) {
       stop(); done = true; sessionStorage.removeItem(DK);
-      if (T.qs) { const right = T.qs.filter(ok).length, s10 = Math.round(right / T.qs.length * 20) / 2; if (!pm) T.qs.forEach((q, i) => A.recordQ(T, i, ok(q, i), picks[i])); A.weakNudge(); store.addTest({ id: T.id, title: T.title + (pm ? '' : ' (có bộ đếm)'), skill: T.skill, score10: s10, flags: A.clk.sum([clk]) }); store.addXP(right * 5); }
-      else { store.addTest({ id: T.id, title: T.title, skill: T.skill, words: A.words(text), flags: A.clk.sum([clk]) }); store.addXP(20); }
+      if (T.qs) { const right = T.qs.filter(ok).length, s10 = Math.round(right / T.qs.length * 20) / 2; if (!pm) T.qs.forEach((q, i) => A.recordQ(T, i, ok(q, i), picks[i])); A.weakNudge(); store.addTest({ id: T.id, title: T.title + (pm ? '' : ' (có bộ đếm)'), skill: T.skill, score10: s10, flags: A.clk.sum([clk]) }); store.addXP(right * A.xpRule('practiceQ')); }
+      else { store.addTest({ id: T.id, title: T.title, skill: T.skill, words: A.words(text), flags: A.clk.sum([clk]) }); store.addXP(A.xpRule('practiceSubmit')); }
       if (auto) A.toast('Hết giờ, bài đã được nộp.');
       draw(); window.scrollTo({ top: 0, behavior: 'smooth' });
     }

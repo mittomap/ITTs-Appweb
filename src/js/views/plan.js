@@ -5,7 +5,6 @@
   const { esc, icon, cam, store } = A;
   A.views = A.views || {};
   const DOW = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
-  const MINS = [30, 45, 60, 90, 120];
   const P = () => { const s = store.get(), d = { mins: 60, wd: [0, 1, 2, 3, 4, 5, 6], day: '', sig: '', tasks: [], miss: 0, tick: {} }; s.plan = s.plan || {}; Object.keys(d).forEach((k) => { if (s.plan[k] == null) s.plan[k] = d[k]; }); return s.plan; };
   const prof = () => store.get().profile;
   const parse = (k) => { const [y, m, d] = String(k).split('-').map(Number); return new Date(y, m - 1, d); };
@@ -136,11 +135,12 @@
         <div class="field"><label for="pl-date">Ngày thi</label><input id="pl-date" type="date" data-pf="examDate" min="${A.today()}" value="${esc(p.examDate)}"></div>
         <div class="field"><label for="pl-target">Mục tiêu</label><select id="pl-target" data-pf="target">${['B1', 'B2', 'C1'].map((x) => `<option ${x === p.target ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
       </div>
-      <div class="field"><span class="pl-lb">Thời gian học mỗi ngày</span><div class="seg" role="group" aria-label="Thời gian học mỗi ngày">${MINS.map((m) => `<button data-pmins="${m}" aria-pressed="${pl.mins === m}">${hm(m)}</button>`).join('')}</div></div>
+      <div class="field"><span class="pl-lb">Thời gian học mỗi ngày</span><div class="seg" role="group" aria-label="Thời gian học mỗi ngày">${(A.rule('planMins') || [60]).map((m) => `<button data-pmins="${m}" aria-pressed="${pl.mins === m}">${hm(m)}</button>`).join('')}</div></div>
       <div class="field"><span class="pl-lb">Ngày học trong tuần</span><div class="seg pl-wd" role="group" aria-label="Ngày học trong tuần">${[1, 2, 3, 4, 5, 6, 0].map((d) => `<button data-pwd="${d}" aria-pressed="${pl.wd.includes(d)}">${DOW[d]}</button>`).join('')}</div></div></section>`;
   }
 
   A.views.plan = () => ({
+    edit: () => '#/quy-tac-hoc',
     title: 'Lộ trình đến ngày thi',
     crumb: ['#/', 'Trang chủ'],
     html() {

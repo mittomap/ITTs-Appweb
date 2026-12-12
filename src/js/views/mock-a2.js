@@ -153,7 +153,7 @@
     }
     function nextSec() {
       stop(); sure = false; D.sec++; D.tab = 0;
-      if (isDone()) { D.rev = 0; const got = AUTO.reduce((t, si) => t + score(si), 0), tot = AUTO.reduce((t, si) => t + SX[si].qs.length, 0) || 1; store.addTest({ id: T.id, title: 'Thi thử ' + LV + ' · ' + T.title + ' (' + autoNames + ')', skill: 'mock', score10: Math.round(got / tot * 20) / 2, flags: A.clk.sum(D.clk) }); store.addXP(got * 3 + 30); wrongs(); }
+      if (isDone()) { D.rev = 0; const got = AUTO.reduce((t, si) => t + score(si), 0), tot = AUTO.reduce((t, si) => t + SX[si].qs.length, 0) || 1; store.addTest({ id: T.id, title: 'Thi thử ' + LV + ' · ' + T.title + ' (' + autoNames + ')', skill: 'mock', score10: Math.round(got / tot * 20) / 2, flags: A.clk.sum(D.clk) }); store.addXP(got * A.xpRule('mockQ') + A.xpRule('mockDone')); wrongs(); }
       save(); draw(false); scrollTo({ top: 0 }); startTimer();
     }
     /* Sổ câu sai của Thi thử: ghi từng câu Đọc, Nghe (Viết tự chấm nên không đưa vào) */

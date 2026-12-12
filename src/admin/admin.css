@@ -168,3 +168,7 @@ code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:13px}
 .er-img{border:0;background:none;padding:0;cursor:zoom-in;display:flex;flex-direction:column;gap:4px;font:inherit;color:var(--mute)}
 .er-img img{width:150px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 @media (max-width:900px){.er-ad-grid{grid-template-columns:1fr}}
+/* Mở trong ngăn "Sửa trang này" của app: chỉ phần nội dung, tự lưu nháp */
+body.ad-embed #admin{display:block}
+body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
+.ad-embh{display:flex;justify-content:flex-end;position:sticky;top:0;z-index:4;background:var(--bg);padding:6px 0;margin-bottom:-8px}

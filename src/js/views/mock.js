@@ -2,15 +2,17 @@
 (function (A) {
   const { esc, icon, cam, store } = A;
   A.views = A.views || {};
-  const SECS = [
+  /* Giờ làm từng phần lấy từ Cấu trúc đề VSTEP (admin › Thông tin kỳ thi); số trong code chỉ là dự phòng */
+  const SEC0 = [
     { k: 'listening', name: 'Nghe', mins: 40, n: 35 },
     { k: 'reading', name: 'Đọc', mins: 60, n: 40 },
     { k: 'writing', name: 'Viết', mins: 60, n: 2 },
     { k: 'speaking', name: 'Nói', mins: 12, n: 3 }
   ];
+  const SECS = new Proxy(SEC0, { get: (t, p) => { const x = t[p]; return x && typeof x === 'object' && x.k ? Object.assign({}, x, { mins: A.formatMins(A.VSTEP_FORMAT, x.k, x.mins) }) : x; } });
   const KEY = (id) => 'itts-mock-' + id;
   const half = (x) => Math.round(x * 2) / 2;
-  A.mockBand = (s) => s >= 8.5 ? 'C1' : s >= 6 ? 'B2' : s >= 4 ? 'B1' : 'Chưa đạt B1';
+  A.mockBand = (s) => A.vstepLevel(s);
 
   /* Đảo thứ tự phương án cố định theo đề + câu để đáp án phân bố đều A–D */
   function seeded(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
@@ -201,7 +203,7 @@
     function finish() {
       D.at = new Date().toISOString(); D.rev = 'L';
       store.addTest({ id: T.id, title: 'Thi thử · ' + T.title + ' (Nghe + Đọc)', skill: 'mock', score10: half((scoreL() + scoreR()) / 2), flags: A.clk.sum(D.clk) });
-      store.addXP(right(LI, D.pL) * 3 + right(RI, D.pR) * 3 + 40);
+      store.addXP((right(LI, D.pL) + right(RI, D.pR)) * A.xpRule('mockQ') + A.xpRule('mockDone'));
       /* Sổ câu sai của Thi thử: ghi từng câu Nghe, Đọc */
       if (A.wbook) {
         const base = { src: T.id, src_t: T.title, src_o: A.MOCKS.indexOf(T) };

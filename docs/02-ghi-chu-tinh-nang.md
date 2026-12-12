@@ -254,6 +254,19 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Dữ liệu:** `itts-admin-mode`, `itts-admin-draft`.
 - **Giới hạn:** nút bật hiện cho mọi người (`A.SHOW_ADMIN_LINK`); khi có đăng nhập chỉ tài khoản quản trị được thấy.
 
+### 24b. Cài đặt app: phần trước đây code cứng (12/12)
+- **Mô tả:** nhóm mới **Cài đặt app** trong admin, mọi thứ ở đây cũng sửa được ngay trên app bằng nút **Sửa trang này** (ngăn bên phải mở đúng mục, sửa đến đâu trang đổi đến đó, tự lưu nháp):
+  - **Thông tin trung tâm** (`CONTACT`): tên công ty, hotline 0907345178, email, website, 5 cơ sở (lấy từ ieltsthetutors.edu.vn, trang Giới thiệu, 12/12/2026). Hiện ở Hồ sơ › Liên hệ trung tâm và ở bước chuyển khoản khi chưa có số tài khoản. Sửa từ trang Hồ sơ.
+  - **Quy tắc học & điểm XP** (`RULES`): mốc mở khóa phần/buổi (90%), số tim (5), mục tiêu XP mặc định (50) và các lựa chọn, lựa chọn số phút học mỗi ngày trong Lộ trình, lượt giữ chuỗi tặng học viên mới, điểm XP từng việc (bảng "Cách kiếm XP" tự đổi theo), công tắc **Tài khoản mẫu**. Sửa từ trang Tiến độ, Lộ trình hoặc màn hết tim.
+  - **Thanh toán** (`PAYMENT`): ngân hàng, số tài khoản, chủ tài khoản (đang **để trống**: trung tâm chưa công bố, app báo "đang cập nhật" và chỉ hotline), tiền tố nội dung chuyển khoản, thời gian giữ đơn, bật/tắt và đổi chữ từng cách thanh toán. Sửa từ bước Thanh toán.
+  - **Danh hiệu cuối phần** (`LESSON_RANKS`): danh hiệu theo % đúng ở màn cuối mỗi phần học. Lời cũ viết riêng cho Speaking ("Thánh Bắt Chuyện"...) nhưng hiện ở mọi phần, nay đổi thành lời dùng chung. Sửa từ màn cuối phần.
+  - **Chữ trên giao diện**: tiêu đề và dòng giới thiệu trang chủ (`UI_TEXT`), nhãn độ khó (`DIFFS`), lý do phản ánh (`REPORT_REASONS`), mục đích thi (`REG_PURPOSES`). Sửa từ Trang chủ hoặc bước Thông tin của đơn đăng ký thi.
+- **Thông tin kỳ thi:** thêm **Cấu trúc đề APTIS** (`APTIS_FORMAT`). Bảng **Quy đổi điểm VSTEP** nay là mốc chấm thật (`A.vstepLevel` đọc số nhỏ nhất ở cột Thang điểm), cột Thời gian của **Cấu trúc đề VSTEP** là giờ làm bài thật của đề thi thử VSTEP (`A.formatMins`).
+- **Tài khoản mẫu:** tắt công tắc thì app không tạo họ tên mẫu, 2 khóa B1/B2 mẫu và gói Mentor mẫu; cờ "Đã sở hữu (tài khoản mẫu)" của khóa bị bỏ qua, chỉ khóa tự mua mới mở. Trang chủ và Hồ sơ khi chưa có khóa nói rõ "Bạn chưa mua khóa học nào" kèm nút Xem khóa học.
+- **Nút Sửa trang này ở thêm các trang:** Trang chủ, Tiến độ, Lộ trình, Hồ sơ, Bạn đồng hành, giỏ hàng, thanh toán, biên nhận, Đăng ký thi (danh sách, từng bước, từng hồ sơ), Module khác, Nhìn tranh, Shadowing, Câu mẫu, Bộ sưu tập từ vựng, Sổ tay, Luyện gõ / Nghe chép.
+- **File chính:** `src/js/data/settings.js` (giá trị gốc và hàm đọc `A.rule`, `A.xpRule`, `A.pass`, `A.payInfo`, `A.payMethods`, `A.lessonRank`, `A.contact`), `src/admin/admin.js` (nhóm Cài đặt app, chế độ `?embed=1` cho mục thường).
+- **Giới hạn:** câu thoại các bé có nhắc "90%" là chữ trong mục Bạn đồng hành, đổi mốc mở khóa thì sửa cả câu đó. Mã cách thanh toán (bank, momo, zalopay, vnpay) và mã độ khó (d1, d2, d3) là mã hệ thống, chỉ đổi chữ. Các thứ còn trong code vì là khung giao diện, không phải nội dung: menu, tên trang, logo và slogan, trạng thái hồ sơ thi (gắn với luồng xử lý).
+
 ### 25. Xuất bản và sao lưu
 - **Mô tả:** Mục Xuất bản & sao lưu tải về `content-data.js` chứa toàn bộ nội dung đã sửa (`window.ITTS_CONTENT`); thay file cùng tên ở gốc website để áp cho mọi học viên. Có sao lưu / khôi phục bản nháp, "Đánh dấu đã xuất bản".
 - **File chính:** `src/admin/admin.js`, `src/js/content.js` (danh sách nhóm nội dung `A.CONTENT_KEYS`).

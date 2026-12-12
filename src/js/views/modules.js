@@ -76,7 +76,7 @@
       A.tts.play(ans, null); draw();
     }
     return {
-      title: 'Nhìn tranh gõ từ vựng',
+      title: 'Nhìn tranh gõ từ vựng', edit: () => '#/nhin-tranh',
       guard: () => (S && qi < S.words.length && (qi > 0 || typed) ? 'Bạn đang làm dở bộ từ này. Thoát ra thì kết quả lượt này sẽ không được lưu.' : null),
       html: () => '<div id="pic-root" class="stack"></div>',
       mount() { root = document.getElementById('pic-root'); draw(); },
@@ -99,7 +99,7 @@
 
   /* ---------- Trang Module khác ---------- */
   A.views.more = () => ({
-    title: 'Module khác',
+    title: 'Module khác', edit: () => '#/module',
     html() {
       const card = (M, n, art, free) => {
         const own = owned(M.id), u = M.unit || 'bài', act = A.appActive();

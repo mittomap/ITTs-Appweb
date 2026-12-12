@@ -88,7 +88,7 @@
     <p class="muted">Lịch trong app lấy từ thông báo của đơn vị, có ghi nguồn và ngày cập nhật. Lịch có thể đổi, trung tâm sẽ xác nhận lại khi đăng ký hộ.</p></div></details>`;
 
   A.views.examReg = () => ({
-    title: 'Đăng ký thi',
+    title: 'Đăng ký thi', edit: () => '#/don-vi-thi',
     html() {
       const L = all().slice().reverse(), act = L.filter((r) => !['cert', 'cancelled'].includes(r.status)), old = L.filter((r) => ['cert', 'cancelled'].includes(r.status));
       return `<section class="card pad v-head er-hero">${A.cam('happy', 80)}<div><div class="eyebrow">Trung tâm đăng ký hộ</div><h2 style="font-size:24px">Đăng ký thi VSTEP, APTIS</h2>
@@ -104,7 +104,7 @@
 
   /* ---------- Trang chi tiết hồ sơ ---------- */
   A.views.examRegDetail = (id) => ({
-    title: 'Hồ sơ đăng ký thi', crumb: ['#/dang-ky-thi', 'Đăng ký thi'],
+    title: 'Hồ sơ đăng ký thi', edit: () => '#/ho-so-thi/' + encodeURIComponent(id), crumb: ['#/dang-ky-thi', 'Đăng ký thi'],
     html() {
       const r = find(id); if (!r) return `<div class="card empty">${A.cam('sad', 80)}<h2>Không tìm thấy hồ sơ</h2><a class="btn b-r" href="#/dang-ky-thi">Về danh sách</a></div>`;
       const c = center(r.center) || {}, s = session(r.session), d = A.regExamDate(r), i = r.info || {}, n = d ? days(d) : null;
@@ -253,7 +253,7 @@
     const BODY = [stepExam, stepCenter, stepInfo, stepDocs, stepReview];
     const TIPS = ['Chọn kỳ thi bạn muốn đăng ký.', 'Chọn đơn vị tổ chức và ngày thi còn hạn nộp hồ sơ. Lịch có thể đổi, trung tâm sẽ xác nhận lại.', 'Điền đúng như trên giấy tờ tùy thân. Thông tin này in trên chứng chỉ.', F.exam === 'VSTEP' ? 'Đơn vị tổ chức VSTEP yêu cầu ảnh chân dung và ảnh 2 mặt CCCD.' : 'Aptis không bắt buộc ảnh, nhưng có ảnh CCCD giúp trung tâm đối chiếu nhanh hơn.', 'Kiểm tra lại rồi gửi hồ sơ cho trung tâm.'];
     return {
-      title: old ? 'Sửa hồ sơ đăng ký thi' : 'Đăng ký kỳ thi mới', crumb: [A.url.examRegs(), 'Đăng ký thi'],
+      title: old ? 'Sửa hồ sơ đăng ký thi' : 'Đăng ký kỳ thi mới', edit: () => (step === 1 ? '#/lich-thi' : step === 2 ? '#/chu-giao-dien/reg-purposes' : '#/don-vi-thi'), crumb: [A.url.examRegs(), 'Đăng ký thi'],
       unmount: () => { if (F.exam) draft(true); },
       html() {
         return `<section class="card pad stack er-wiz"><ol class="er-wsteps">${STEPS.map((t, i) => `<li class="${i < step ? 'done' : i === step ? 'cur' : ''}"><i>${i < step ? A.icon.check(12) : i + 1}</i><span>${t}</span></li>`).join('')}</ol>

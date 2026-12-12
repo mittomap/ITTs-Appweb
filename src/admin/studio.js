@@ -1206,5 +1206,5 @@
       A.dialog({ title: 'Còn ' + L.length + ' lỗi trong nội dung', html: `<p class="muted">Sửa hết lỗi trước khi xuất bản để học viên không gặp câu thiếu đáp án hay phần trống.</p><ul class="st-errl">${L.slice(0, 8).map((x) => `<li><a href="${x.href}"><b>${esc(x.where)}</b><span>${esc(x.m)}</span></a></li>`).join('')}</ul>${L.length > 8 ? `<p class="muted">… và ${L.length - 8} lỗi khác.</p>` : ''}`, ok: 'Đi sửa lỗi', cancel: 'Đóng', cls: 'dlg-md' }).then((ok) => { if (ok) location.hash = L[0].href; });
     }
   };
-  if (/^#\/soan(\/|$)/.test(location.hash) || EMBED) { if (EMBED && !/^#\/soan/.test(location.hash)) location.hash = '#/soan/khoa-hoc'; M.rerender(); }
+  if (/^#\/soan(\/|$)/.test(location.hash) || (EMBED && !/^#\/./.test(location.hash))) { if (EMBED && !/^#\/./.test(location.hash)) location.hash = '#/soan/khoa-hoc'; M.rerender(); }
 })(window.App);

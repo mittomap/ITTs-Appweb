@@ -54,7 +54,7 @@
           <tbody>${rows}</tbody></table></div>`;
     }
     return {
-      title: T ? 'Topic ' + T.name : 'Bộ sưu tập từ vựng',
+      title: T ? 'Topic ' + T.name : 'Bộ sưu tập từ vựng', edit: () => '#/bo-tu-vung',
       html: () => `<div class="stack vt">${T ? detail() : list()}</div>`,
       onClick(b) {
         const d = b.dataset;

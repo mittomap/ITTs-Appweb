@@ -2,7 +2,7 @@
 (function (A) {
   const KEY = 'itts-app-v1';
   const blank = () => ({
-    profile: { name: '', target: 'B2', examDate: '', dailyGoal: 50, theme: 'light' },
+    profile: { name: '', target: 'B2', examDate: '', dailyGoal: 0, /* 0 = theo mục tiêu mặc định trong admin (A.dailyGoal) */ theme: 'light' },
     course: 'vstep-b1',
     xp: 0,
     activity: {},

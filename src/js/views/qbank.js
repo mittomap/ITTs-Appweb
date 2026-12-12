@@ -198,7 +198,7 @@
         if (d.act === 'begin') { started = true; t0 = performance.now(); draw(); window.scrollTo({ top: 0 }); return; }
         if (d.pk != null && pick == null) {
           pick = +d.pk; A.tts.stop(); playing = false; const ok = pick === cur.q.a; res[qi] = ok;
-          A.recordQ(cur.T, cur.i, ok, pick); store.addXP(ok ? 5 : 1);
+          A.recordQ(cur.T, cur.i, ok, pick); store.addXP(ok ? A.xpRule('practiceQ') : A.xpRule('drillWrong'));
           if (A.pace) A.pace.after(A.pace.answer('q:' + cur.k + ':' + run + qi, ok)); xp += ok ? 5 : 1;
           combo = ok ? combo + 1 : 0; best = Math.max(best, combo); fx = true; draw();
           if (qi + 1 >= Q.length) A.weakNudge();
@@ -209,7 +209,7 @@
         if (d.act === 'play') { if (playing) { A.tts.stop(); playing = false; } else if (A.tts.play(cur.q.audio, () => { playing = false; draw(); })) playing = true; else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); draw(); return; }
         if (d.act === 'next') {
           qi++; pick = null; showP = false;
-          if (qi >= Q.length && daily) { const s = ST(), r = res.filter(Boolean).length, p = s.daily[A.today()]; s.daily[A.today()] = { r: Math.max(r, p ? p.r : 0), n: Q.length }; store.addXP(10); xp += 10; }
+          if (qi >= Q.length && daily) { const s = ST(), r = res.filter(Boolean).length, p = s.daily[A.today()]; s.daily[A.today()] = { r: Math.max(r, p ? p.r : 0), n: Q.length }; store.addXP(A.xpRule('drillBonus')); xp += A.xpRule('drillBonus'); }
           if (qi >= Q.length) tEnd = performance.now();
           draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
         }

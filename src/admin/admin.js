@@ -72,7 +72,7 @@
       /* Lộ trình, nội dung buổi, đề luyện tập, đề thi thử: soạn ở trình soạn trực quan (#/soan). Giữ mục ẩn để link cũ và kết quả tìm kiếm chuyển thẳng sang đúng chỗ trong trình soạn. */
       { id: 'SYLLABUS', hidden: true, href: '#/soan/khoa-hoc', name: 'Lộ trình buổi học', desc: 'Danh sách buổi của từng khóa, gồm cả các buổi đang cập nhật nội dung.', one: 'lộ trình' },
       { id: 'VSTEP_SESSIONS', hidden: true, href: '#/soan/khoa-hoc', name: 'Nội dung buổi học', desc: 'Nội dung chi tiết từng buổi: 5 phần, từng hoạt động, đáp án và giải thích, phần tự đánh giá.', cols: ['no', 'title', 'sub', 'mins'], one: 'buổi học' },
-      { id: 'examinfo', name: 'Thông tin kỳ thi', desc: 'Tên kỳ thi, lộ trình khóa theo kỳ thi, cấu trúc đề VSTEP, bảng quy đổi điểm, màu theo trình độ.', keys: ['EXAMS', 'PATHS', 'VSTEP_FORMAT', 'VSTEP_LEVELS', 'LEVEL_COLORS'] }
+      { id: 'examinfo', name: 'Thông tin kỳ thi', desc: 'Tên kỳ thi, lộ trình khóa theo kỳ thi, cấu trúc đề VSTEP, bảng quy đổi điểm, màu theo trình độ.', keys: ['EXAMS', 'PATHS', 'VSTEP_FORMAT', 'APTIS_FORMAT', 'VSTEP_LEVELS', 'LEVEL_COLORS'] }
     ] },
     { g: 'Luyện tập & thi thử', ic: 'test', hidden: true, items: [
       { id: 'PRACTICE', hidden: true, href: '#/soan/luyen-tap', name: 'Đề luyện tập', desc: 'Đề rút gọn theo kỹ năng ở mục Luyện tập: bài đọc, lời nghe, câu hỏi, đáp án, giải thích, bài mẫu.', cols: ['id', 'skill', 'title', 'level', 'mins'], one: 'đề', disc: 'skill' },
@@ -105,6 +105,13 @@
       { id: 'BUDDIES', name: 'Tính cách & câu thoại', desc: 'Tên, phong cách, màu và câu thoại của các bé trong bài học (khi đúng, khi sai, combo...).', cols: ['name', 'style', 'color'], one: 'bé' },
       { id: 'BUBBLES', name: 'Lời nhắn theo ngữ cảnh', desc: 'Câu hiện ở bong bóng góc phải, theo tình huống, trang đang mở và giờ trong ngày.', one: 'tình huống' }
     ] },
+    { g: 'Cài đặt app', ic: 'sys', items: [
+      { id: 'CONTACT', name: 'Thông tin trung tâm', desc: 'Tên công ty, hotline, email, website, các cơ sở. Hiện ở Hồ sơ (mục Liên hệ trung tâm) và ở bước chuyển khoản khi chưa có số tài khoản.' },
+      { id: 'RULES', name: 'Quy tắc học & điểm XP', desc: 'Mốc mở khóa phần và buổi, số tim, mục tiêu XP mặc định, lựa chọn số phút học, lượt giữ chuỗi, điểm XP từng việc, bật tắt tài khoản mẫu.' },
+      { id: 'PAYMENT', name: 'Thanh toán', desc: 'Tài khoản nhận chuyển khoản, tiền tố nội dung chuyển khoản, thời gian giữ đơn, các cách thanh toán hiện ở trang thanh toán (tắt “Đang dùng” để ẩn).', cols: ['short', 'name', 'on'], one: 'cách thanh toán' },
+      { id: 'LESSON_RANKS', name: 'Danh hiệu cuối phần', desc: 'Danh hiệu ở màn cuối mỗi phần học, theo % hoạt động đúng. Dùng cho mọi phần (từ vựng, ngữ pháp, nói...), nên lời cần hợp với mọi kỹ năng.', cols: ['min', 'title', 'desc'], one: 'danh hiệu' },
+      { id: 'uitext', name: 'Chữ trên giao diện', desc: 'Chữ ở trang chủ, nhãn độ khó, lý do phản ánh, mục đích thi trong đơn đăng ký thi.', keys: ['UI_TEXT', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES'] }
+    ] },
     { g: 'Hệ thống', ic: 'sys', items: [
       { id: 'publish', name: 'Xuất bản & sao lưu', ic: 'sys' },
       { id: 'history', name: 'Lịch sử thay đổi', ic: 'sys' }
@@ -119,14 +126,30 @@
     WORD_PIC: 'Hình riêng theo từ', TOPIC_ART: 'Hình & màu chủ đề', POS: 'Từ loại (viết tắt)',
     MENTOR_PRICE: 'Giá một buổi mentor lẻ', MENTOR: 'Mentor theo buổi', MENTOR_MONTHLY: 'Mentor theo tháng',
     MODULE_PRICE: 'Giá mặc định mỗi module', MODULE_OFF: 'Giảm khi mua từ 2 module',
-    MAIN_COURSE: 'Khóa chính của tài khoản mẫu'
+    MAIN_COURSE: 'Khóa chính của tài khoản mẫu', APTIS_FORMAT: 'Cấu trúc đề APTIS',
+    UI_TEXT: 'Trang chủ', DIFFS: 'Nhãn độ khó', REPORT_REASONS: 'Lý do phản ánh', REG_PURPOSES: 'Mục đích thi (đơn đăng ký thi)'
   };
   KEYS.forEach((k) => { if (!KEY_NAME[k] && SEC[k]) KEY_NAME[k] = SEC[k].name; });
   const KEY_HELP = {
     MODULE_PRICE: 'Giá gợi ý khi thêm module mới. Giá đang bán của từng module chỉnh ở mục Danh sách module.',
     MODULE_OFF: 'Tỉ lệ, ví dụ 0.1 là giảm 10% tổng tiền khi mua từ 2 module trở lên.',
     MAIN_COURSE: 'Mã khóa, ví dụ vstep-b1.', WORD_PIC: 'Từ (viết thường) → emoji hiện trên flashcard.',
-    TOPIC_ART: 'Tên chủ đề hoặc “Buổi n” → hình đại diện và 2 màu nền.', LEVEL_COLORS: 'Trình độ → màu huy hiệu.'
+    TOPIC_ART: 'Tên chủ đề hoặc “Buổi n” → hình đại diện và 2 màu nền.', LEVEL_COLORS: 'Trình độ → màu huy hiệu.',
+    VSTEP_LEVELS: 'Cột Thang điểm là mốc chấm thật: kết quả thi thử và luyện tập xếp bậc theo số nhỏ nhất ghi ở đây (vd. “6.0 – 8.0” là từ 6.0 trở lên đạt B2).',
+    VSTEP_FORMAT: 'Cột Thời gian của Nghe, Đọc, Viết, Nói cũng là giờ làm bài thật của đề thi thử VSTEP (lấy số phút đầu tiên, vd. “~40 phút” là 40 phút).',
+    DIFFS: 'Chỉ đổi tên hiển thị. Mã d1, d2, d3 là mã hệ thống, giữ nguyên.'
+  };
+  /* Nhãn riêng theo khóa dữ liệu (cùng tên trường nhưng nghĩa khác) */
+  const KF = {
+    RULES: { unlockPct: 'Mốc mở khóa (% hoạt động đúng)', hearts: 'Số tim mỗi phần', dailyGoal: 'Mục tiêu XP mặc định mỗi ngày', goalOptions: 'Lựa chọn mục tiêu XP (Hồ sơ)', planMins: 'Lựa chọn số phút học mỗi ngày (Lộ trình)',
+      streakShields: 'Lượt giữ chuỗi tặng học viên mới', demoAccount: 'Tài khoản mẫu (bản demo: họ tên, 2 khóa đã mua). Tắt khi chạy thật', xp: 'Điểm XP từng việc',
+      right: 'Bài học: mỗi hoạt động đúng', combo: 'Bài học: thưởng combo (từ 3 câu đúng liền)', session: 'Xong buổi học', practiceQ: 'Luyện Đọc, Nghe: mỗi câu đúng', practiceSubmit: 'Luyện Viết, Nói: nộp bài',
+      drillWrong: 'Luyện theo dạng câu: câu sai vẫn được', drillBonus: 'Luyện nhanh 5 phút: thưởng khi xong', mockQ: 'Thi thử: mỗi câu đúng', mockDone: 'Thi thử: thưởng khi nộp đủ' },
+    PAYMENT: { bankName: 'Ngân hàng', accountNo: 'Số tài khoản', accountName: 'Chủ tài khoản', refPrefix: 'Tiền tố nội dung chuyển khoản', holdMins: 'Giữ đơn (phút)', methods: 'Cách thanh toán',
+      on: 'Đang dùng', short: 'Tên ngắn (nút chọn)', name: 'Tên đầy đủ', sub: 'Hướng dẫn dưới nút', ic: 'Biểu tượng (bank, wallet, card)', id: 'Mã hệ thống (không đổi)' },
+    LESSON_RANKS: { min: 'Từ % đúng', title: 'Danh hiệu', desc: 'Lời nhận xét' },
+    CONTACT: { company: 'Tên công ty', brand: 'Tên thương hiệu', hotline: 'Hotline', email: 'Email', website: 'Website', facebook: 'Fanpage Facebook', branches: 'Các cơ sở' },
+    UI_TEXT: { heroTitle: 'Tiêu đề lời chào', heroNote: 'Dòng giới thiệu dưới tiêu đề' }
   };
   const F = {
     code: 'Mã học viên nhập', pct: 'Giảm % tổng đơn', amount: 'Giảm thêm (đồng)', until: 'Hạn dùng (năm-tháng-ngày)', active: 'Đang nhận mã', id: 'Mã', no: 'Số thứ tự', name: 'Tên', title: 'Tiêu đề', sub: 'Dòng phụ', desc: 'Mô tả', short: 'Mô tả ngắn', exam: 'Kỳ thi', target: 'Mục tiêu',
@@ -171,7 +194,8 @@
     ['VOCAB_TOPICS.*', ['Chủ đề', 'Danh sách từ']], ['VOCAB_TOPICS.*.1.*', ['Từ', 'Nghĩa', 'Câu ví dụ']],
     ['TOPIC_ART.*', ['Hình', 'Màu nền 1', 'Màu nền 2']],
     ['PRACTICE.*.passage.vocab.*', ['Từ', 'Nghĩa']],
-    ['PHRASES.*.p.*', ['Câu mẫu', 'Nghĩa', 'Sắc thái']]
+    ['PHRASES.*.p.*', ['Câu mẫu', 'Nghĩa', 'Sắc thái']],
+    ['DIFFS.*', ['Mã hệ thống', 'Tên hiển thị']]
   ];
   const pat = (key, path) => [key].concat(path.map((x) => (typeof x === 'number' ? '*' : x))).join('.');
   const match = (p, q) => { const a = p.split('.'), b = q.split('.'); return a.length === b.length && a.every((x, i) => x === '*' ? true : x === b[i]); };
@@ -190,6 +214,7 @@
     return F[k] || k;
   };
   const fieldLabel = (key, path, k) => {
+    if (KF[key] && KF[key][k]) return KF[key][k];
     if (key === 'PHRASES' && k === 'p') return 'Câu mẫu';
     if (key === 'SHADOW' && k === 's') return 'Các câu nói mẫu';
     if (key === 'PATHS') return k;
@@ -218,6 +243,7 @@
   const SLUG = { dash: 'tong-quan', reports: 'phan-anh', COURSES: 'khoa-hoc', COURSE_INFO: 'gioi-thieu-khoa', SYLLABUS: 'lo-trinh-buoi', VSTEP_SESSIONS: 'noi-dung-buoi', examinfo: 'thong-tin-ky-thi',
     PRACTICE: 'de-luyen-tap', MOCKS: 'de-thi-thu', QTYPES: 'dang-cau-hoi', VTOPICS: 'bo-tu-vung', VOCAB_TOPICS: 'tu-theo-chu-de', flash: 'hinh-flashcard',
     MODULES: 'module', PIC_SETS: 'nhin-tranh', SHADOW: 'shadowing', PHRASES: 'cau-mau', COPY_EXTRA: 'bai-chep', APP_PLANS: 'goi-app', PROMOS: 'ma-gioi-thieu', mentor: 'mentor', pricing: 'gia-uu-dai',
+    CONTACT: 'thong-tin-trung-tam', RULES: 'quy-tac-hoc', PAYMENT: 'thanh-toan', LESSON_RANKS: 'danh-hieu', uitext: 'chu-giao-dien',
     examregs: 'ho-so-thi', pace: 'noi-dung-can-xem-lai', EXAM_CENTERS: 'don-vi-thi', EXAM_SESSIONS: 'lich-thi', BUDDIES: 'ban-dong-hanh', BUBBLES: 'loi-nhan', publish: 'xuat-ban', history: 'lich-su' };
   const UNSLUG = { 'toc-do-hoc': 'pace' /* link cũ */ }; Object.keys(SLUG).forEach((k) => { UNSLUG[SLUG[k]] = k; });
   const slugOf = (id) => SLUG[id] || String(id).toLowerCase().replace(/_/g, '-');
@@ -265,7 +291,22 @@
     const on = route === s.id || route.split('/')[0] === s.id || (route.startsWith('e/') && secOfKey(route.split('/')[1]) === SEC[s.id]);
     return `<a href="${secHref(s.id)}" class="ad-ni${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${IC[s.ic || g.ic] || ''}<span>${s.name}</span>${ch ? '<i class="ad-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${nr ? `<b class="ad-badge" title="Phản ánh mới">${nr}</b>` : ''}</a>`;
   }).join('')}</div>`).join('');
+  /* Mở trong ngăn "Sửa trang này" của app (admin.html?embed=1#/...): bỏ menu và thanh trên, sửa đến đâu tự lưu nháp
+     và báo app vẽ lại đến đó (giống trình soạn trực quan) */
+  const EMBED = /[?&]embed=1\b/.test(location.search) && window.parent !== window;
+  if (EMBED) document.body.classList.add('ad-embed');
+  let embT = null;
+  const embedSave = () => { clearTimeout(embT); embT = setTimeout(() => {
+    const dk = dirtyKeys(); if (!dk.length) return;
+    dk.forEach((k) => { if (same(W[k], base(k))) delete DRAFT[k]; else DRAFT[k] = clone(W[k]); });
+    localStorage.setItem(DK, JSON.stringify(DRAFT));
+    if (Date.now() - (embedSave.logAt || 0) > 60000) { embedSave.logAt = Date.now(); log('Sửa trên giao diện: ' + dk.map((k) => KEY_NAME[k] || k).join(', ')); }
+    const o = {}; dk.forEach((k) => { o[k] = W[k]; });
+    try { window.parent.postMessage({ type: 'itts-draft', keys: o }, location.origin); } catch (e) { /* bỏ qua */ }
+    const st = document.getElementById('ad-emb-st'); if (st) st.textContent = 'Đã lưu nháp';
+  }, 400); const st = document.getElementById('ad-emb-st'); if (st) st.textContent = 'Đang lưu…'; };
   function shell(main) {
+    if (EMBED) return `<div class="ad-main"><main class="ad-content" id="ad-content"><div class="ad-embh"><span id="ad-emb-st" class="ad-tag grn">Đã lưu nháp</span></div>${main}</main></div>`;
     const dk = dirtyKeys();
     return `<aside class="ad-side" id="ad-side"><a class="ad-brand" href="${secHref('dash')}"><img src="assets/logo.png" alt="The Tutors"><span>Quản trị nội dung</span></a><nav aria-label="Mục quản trị">${nav()}</nav></aside>
       <div class="ad-scrim" data-a="menu"></div>
@@ -650,6 +691,7 @@
     const tName = main && /Kết quả tìm/.test(main.slice(0, 300)) ? 'Tìm kiếm' : tk ? KEY_NAME[tk] || (secOfKey(tk) || {}).name || tk : ts ? ts.name : '';
     document.title = (tName ? tName + ' · ' : '') + 'Quản trị · The Tutors';
     if (focusId === 'ad-q') { const i = document.getElementById('ad-q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+    if (EMBED) embedSave();
     return y;
   }
   const rerender = () => { const y = scrollY; render(); scrollTo(0, y); };
@@ -657,7 +699,7 @@
 
   const parseP = (s) => { const i = s.indexOf(':'); return [s.slice(0, i), JSON.parse(s.slice(i + 1))]; };
   const ctx = (el) => { const w = el.closest('[data-key]'); return w ? [w.dataset.key, JSON.parse(w.dataset.path)] : null; };
-  const markDirty = () => { const bar = document.querySelector('.ad-save'), n = dirtyKeys().length; if (!!bar !== !!n) { const y = scrollY; const a = document.activeElement, id = a && a.dataset && a.dataset.p, pos = a && a.selectionStart; render(); scrollTo(0, y); if (id) { const el = [...document.querySelectorAll('[data-p]')].find((x) => x.dataset.p === id); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) { /* ô số */ } } } } else if (bar) bar.querySelector('b').textContent = n; };
+  const markDirty = () => { if (EMBED) return embedSave(); const bar = document.querySelector('.ad-save'), n = dirtyKeys().length; if (!!bar !== !!n) { const y = scrollY; const a = document.activeElement, id = a && a.dataset && a.dataset.p, pos = a && a.selectionStart; render(); scrollTo(0, y); if (id) { const el = [...document.querySelectorAll('[data-p]')].find((x) => x.dataset.p === id); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) { /* ô số */ } } } } else if (bar) bar.querySelector('b').textContent = n; };
 
   root.addEventListener('input', (e) => {
     const t = e.target;

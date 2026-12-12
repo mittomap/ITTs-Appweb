@@ -90,5 +90,13 @@
     { band: '6.0 – 8.0', level: 'B2', note: 'Trình bày, lập luận rõ ràng' },
     { band: '8.5 – 10', level: 'C1', note: 'Sử dụng linh hoạt, hiệu quả' }
   ];
-  A.vstepLevel = (s) => s >= 8.5 ? 'C1' : s >= 6 ? 'B2' : s >= 4 ? 'B1' : 'Chưa đạt B1';
+  /* Xếp bậc theo đúng bảng Quy đổi điểm VSTEP (sửa được trong admin): mốc là số nhỏ nhất ở cột Thang điểm của mỗi bậc */
+  A.vstepLevel = (s) => {
+    const L = (A.VSTEP_LEVELS || []).map((x) => { const m = String((x && x.band) || '').replace(',', '.').match(/\d+(\.\d+)?/); return { min: m ? +m[0] : NaN, lv: String((x && x.level) || '') }; })
+      .filter((x) => /^[ABC][12]$/.test(x.lv) && !isNaN(x.min)).sort((a, b) => b.min - a.min);
+    if (!L.length) return s >= 8.5 ? 'C1' : s >= 6 ? 'B2' : s >= 4 ? 'B1' : 'Chưa đạt B1';
+    const hit = L.find((x) => s >= x.min); return hit ? hit.lv : 'Chưa đạt ' + L[L.length - 1].lv;
+  };
+  /* Số phút làm bài từ cột Thời gian của Cấu trúc đề (vd. "~40 phút" → 40) */
+  A.formatMins = (fmt, skill, d) => { const r = (fmt || []).find((x) => x && x.skill === skill), m = r && String(r.time || '').match(/\d+/); return m && +m[0] > 0 ? +m[0] : d; };
 })(window.App);

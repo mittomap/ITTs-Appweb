@@ -55,7 +55,7 @@
       return `<div class="card v-list">${L.map(row).join('')}</div>`;
     }
     return {
-      title: 'Sổ tay từ vựng',
+      title: 'Sổ tay từ vựng', edit: () => '#/tu-theo-chu-de',
       html() {
         const all = A.vocabList(), k = all.filter((v) => known()[v.w]).length, pct = all.length ? Math.round(k / all.length * 100) : 0;
         return `${A.vcrumb([['Module khác', '#/module'], ['Bộ sưu tập từ vựng', '#/module/tu-vung'], ['Sổ tay của tôi']])}<section class="card pad v-head">
@@ -169,7 +169,7 @@
     }
     return {
       guard: () => (cur && t0 && !done ? 'Bạn đang chép dở bài này. Thoát ra thì lượt này sẽ không được lưu.' : null),
-      title: MID === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh',
+      title: MID === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh', edit: () => '#/bai-chep',
       unmount() { stop(); },
       html() {
         if (!cur) return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Module · ${MID === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh'}</div><h2 style="font-size:24px">${MID === 'dict' ? 'Nghe và gõ lại thật chuẩn' : 'Chép lại câu mẫu thật nhanh, thật chuẩn'}</h2><p class="muted" style="font-size:14px">Gõ đúng tới đâu, chữ tô <b style="color:var(--grnI)">xanh</b> tới đó. Chép sai sẽ tô <b class="tx-amb">vàng</b>. Đồng hồ chạy khi bạn bắt đầu gõ.</p></div></section>
