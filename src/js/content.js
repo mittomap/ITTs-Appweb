@@ -24,6 +24,9 @@
   };
   const DEF0 = {}; KEYS.forEach((k) => { DEF0[k] = kind(A[k]); });
   A.contentOK = (k, v) => { try { return v !== undefined && (DEF0[k] === 'undefined' || kind(v) === DEF0[k]) && (!SHAPE[k] || SHAPE[k](v)); } catch (e) { return false; } };
+  /* Question template theo đặc tả: nội dung cũ (kind type, mc Đúng/Sai…) chuyển sang dạng mới trước khi dùng */
+  const mig = () => { if (A.qt) A.qt.migrateAll(A); };
+  mig();
   if (window.ITTS_ADMIN) { A.CONTENT_DEFAULTS = {}; KEYS.forEach((k) => { if (A[k] !== undefined) A.CONTENT_DEFAULTS[k] = clone(A[k]); }); }
   const pub = window.ITTS_CONTENT || {};
   let draft = {};
@@ -36,11 +39,12 @@
   const prune = () => { if (Array.isArray(A.COURSES)) A.COURSES = A.COURSES.filter((c) => !(c && (GONE(c.id) || c.exam === 'IELTS'))); ['SYLLABUS', 'COURSE_INFO', 'COURSE_SESSIONS'].forEach((k) => { const o = A[k]; if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).forEach((id) => { if (GONE(id)) delete o[id]; }); }); if (A.EXAMS && A.EXAMS.IELTS) delete A.EXAMS.IELTS; if (A.PATHS && A.PATHS.IELTS) delete A.PATHS.IELTS; };
   const upcoming = () => { const m = A.MAIN_COURSE || 'vstep-b1'; if (A.SYLLABUS && A.SYLLABUS[m] && A.VSTEP_SESSIONS) A.VSTEP_UPCOMING = A.SYLLABUS[m].slice(A.VSTEP_SESSIONS.length).map((x) => ({ no: x[0], title: x[1], focus: x[2] })); };
   /* Áp nội dung mới khi app đang chạy (khung xem trước của trình soạn, hoặc sửa trực tiếp bằng quyền admin) */
-  A.applyContent = (src) => { try { apply(src || {}); prune(); upcoming(); } catch (e) { /* bỏ qua */ } };
+  A.applyContent = (src) => { try { apply(src || {}); mig(); prune(); upcoming(); } catch (e) { /* bỏ qua */ } };
   try {
     apply(pub);
     A.CONTENT_PUBLISHED = pub;
     if (preview && !window.ITTS_ADMIN) apply(draft);
+    mig();
     prune();
     upcoming();
   } catch (e) { /* dữ liệu chỉnh hỏng thì vẫn chạy bằng nội dung gốc */ }
