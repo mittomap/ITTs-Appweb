@@ -1,5 +1,7 @@
-/* Tour hướng dẫn dùng app: bé đồng hành dẫn học viên đi qua các khu chính của app.
-   - Tự chạy một lần khi học viên mở Trang chủ lần đầu; xem lại bằng nút dấu hỏi trên thanh trên cùng (A.tourBtn).
+/* Tour hướng dẫn dùng app và mẹo lần đầu.
+   - Tour chính (Trang chủ, 7 bước): tự chạy lần đầu vào app. Tour ngắn của từng trang (Khóa học, buổi học, Luyện tập, Thi thử):
+     tự chạy lần đầu vào trang đó. Nút dấu hỏi trên thanh trên cùng (A.tourBtn) mở lại tour của trang đang xem (trang không có tour riêng: tour chính).
+   - Mẹo lần đầu (A.hintSay, A.hintBtn): lần đầu gặp một dạng câu hỏi hoặc loại phần học, bé nói cách làm ngay trên câu đó.
    - Nội dung từng bước ở A.TOUR (src/js/data/settings.js), sửa được trong trang quản trị: Bạn đồng hành > Tour hướng dẫn.
    - Mỗi bước chỉ vào một chỗ (A.TOUR_AT). Chỗ không hiện trên màn hình đang dùng thì bỏ qua bước đó.
    - Màn hình hẹp: thẻ lời nằm sát mép dưới (hoặc mép trên nếu chỗ được chỉ ở nửa dưới). Màn hình rộng: thẻ đặt cạnh chỗ được chỉ, có mũi nhọn.
@@ -11,6 +13,9 @@
      Trang quản trị đọc danh sách này để làm ô chọn "Chỉ vào". Thêm chỗ mới: gắn data-tour-at vào phần tử + thêm một dòng ở đây. */
   A.TOUR_AT = {
     center: { name: 'Giữa màn hình (không chỉ vào đâu)' },
+    pick: { name: 'Màn chọn bé (3 bé tự giới thiệu, giữa màn hình)' },
+    custom: { name: 'Chỗ chọn trên app (Sửa trực tiếp › Thêm bước tour)' },
+    nav: { name: 'Menu chính (cả menu)', all: true, side: 'right' },
     resume: { name: 'Trang chủ: nút Học tiếp' },
     buddy: { name: 'Trang chủ: chọn bé đồng hành' },
     today: { name: 'Trang chủ: Việc hôm nay' },
@@ -24,7 +29,25 @@
     cart: { name: 'Thanh trên: giỏ hàng' },
     profile: { name: 'Thanh trên: Hồ sơ' },
     tutor: { name: 'Góc dưới: bé nhắn Tutor', side: 'left' },
-    help: { name: 'Thanh trên: nút xem lại hướng dẫn' }
+    help: { name: 'Thanh trên: nút xem lại hướng dẫn' },
+    sessions: { name: 'Trang khóa: danh sách buổi' },
+    'course-tabs': { name: 'Trang khóa: các tab thông tin' },
+    wrongbook: { name: 'Nút Sổ câu sai (trang khóa, Luyện tập, Thi thử)' },
+    'lesson-prog': { name: 'Buổi học: thẻ tiến trình phần' },
+    'lesson-nav': { name: 'Buổi học: danh sách buổi và phần', side: 'right' },
+    'lesson-notes': { name: 'Buổi học: nút Sổ tay, Câu sai' },
+    daily: { name: 'Luyện tập: Luyện nhanh 5 phút' },
+    weak: { name: 'Luyện tập: điểm mạnh, yếu theo dạng câu' },
+    timer: { name: 'Luyện tập: ô Bộ đếm trên thẻ đề' },
+    'mock-card': { name: 'Thi thử: thẻ đề đầu tiên' }
+  };
+  /* Trang có tour riêng. re: đường dẫn của trang. Tour Trang chủ là tour chính. */
+  A.TOUR_PAGES = {
+    home: { name: 'Trang chủ (tour chính)', re: /^#\/?$/, go: () => '#/' },
+    course: { name: 'Trang một khóa học', re: /^#\/khoa-hoc\/[\w-]+$/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') },
+    lesson: { name: 'Trong buổi học', re: /^#\/khoa-hoc\/[\w-]+\/buoi-\d+/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/buoi-1' },
+    practice: { name: 'Luyện tập', re: /^#\/luyen-tap$/, go: () => '#/luyen-tap' },
+    mock: { name: 'Thi thử', re: /^#\/thi-thu$/, go: () => '#/thi-thu' }
   };
   A.TOUR_MOODS = { hi: 'Chào', ok: 'Vui', think: 'Suy nghĩ', combo: 'Hào hứng', win: 'Chiến thắng', sad: 'Lo lắng' };
   if (window.ITTS_ADMIN || window.ITTS_PV) return;
@@ -38,12 +61,24 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
   const isHome = () => /^#\/?$/.test(location.hash || '#/');
+  const pageNow = () => { const h = location.hash || '#/'; return Object.keys(A.TOUR_PAGES).find((k) => A.TOUR_PAGES[k].re.test(h)) || null; };
+  /* Trạng thái tour trên máy này (localStorage 'itts-tour-state'):
+     pages[pg] = { done: đã xem xong hoặc đã đóng, ids: mã các bước đã gặp, tries: số lần tự chạy mà bị cắt ngang }, quiet: đã bỏ qua tour chính.
+     Mã bước = trang + chỗ chỉ (không gồm lời), nên admin sửa lời không làm học viên xem lại; thêm bước ở chỗ mới thì lần sau vào trang chỉ chạy các bước mới. */
+  const STATE = 'itts-tour-state';
+  const stGet = () => { let o = {}; try { o = JSON.parse(localStorage.getItem(STATE) || '{}') || {}; } catch (e) { o = {}; } o.pages = o.pages || {};
+    if (localStorage.getItem(SEEN) === '1' && !o.pages.home) o.pages.home = { done: 1, ids: steps('home').map(sid) }; /* bản đầu chỉ lưu cờ đã xem */
+    return o; };
+  const stSet = (o) => { try { localStorage.setItem(STATE, JSON.stringify(o)); } catch (e) { /* bộ nhớ đầy */ } };
+  const sid = (s) => (s.page || 'home') + ':' + (s.sel || s.at);
 
   const shown = (el) => {
     if (!el || !el.getClientRects().length) return false;
     const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
     return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && +cs.opacity !== 0;
   };
+  /* Bước chọn trên app bằng chế độ "chỉ vào để thêm bước" (at: 'custom') lưu bộ chọn CSS trong sel */
+  const tgt = (s) => { if (s.sel) { let els = []; try { els = [...document.querySelectorAll(s.sel)].filter(shown); } catch (e) { /* bộ chọn hỏng */ } return els.slice(0, 1); } return targets(s.at); };
   const targets = (at) => {
     const T = A.TOUR_AT[at]; if (!T || at === 'center') return [];
     const els = [...document.querySelectorAll(`[data-tour-at="${at}"]`)].filter(shown);
@@ -57,9 +92,11 @@
   /* Phần tử nằm trong khung cố định (thanh trên, menu, thanh dưới, bé góc phải) thì không cần cuộn */
   const pinned = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const p = getComputedStyle(e).position; if (p === 'fixed' || p === 'sticky') return true; } return false; };
   const fill = (s) => String(s || '').replace(/\{be\}/g, A.bName ? A.bName() : 'Bé Cam').replace(/\{pct\}/g, (A.rule ? A.rule('unlockPct') : (A.RULES || {}).unlockPct) || 90);
-  const steps = () => (Array.isArray(A.TOUR) ? A.TOUR : []).filter((s) => s && s.on !== false && (s.title || s.text));
+  const steps = (pg) => (Array.isArray(A.TOUR) ? A.TOUR : []).filter((s) => s && s.on !== false && (s.title || s.text) && (s.page || 'home') === pg);
+  const free = (at) => at === 'center' || at === 'pick'; /* bước giữa màn hình, không chỉ vào đâu */
+  const usable = (L) => L.filter((s) => free(s.at) || tgt(s).length);
 
-  let root = null, hole = null, card = null, list = [], idx = 0, busy = false, raf = 0, ownNav = false, prevFocus = null;
+  let root = null, hole = null, card = null, list = [], idx = 0, busy = false, raf = 0, ownNav = false, prevFocus = null, curPage = 'home', onlyNew = false, picking = false;
 
   function build() {
     root = document.createElement('div');
@@ -75,21 +112,34 @@
     requestAnimationFrame(() => root && root.classList.add('in'));
   }
 
+  /* Màn chọn bé: 3 bé tự giới thiệu (câu pitch trong A.BUDDIES, sửa ở admin › Bạn đồng hành › Tính cách & câu thoại).
+     Bấm bé nào là áp ngay tên, màu nhấn toàn trang, câu thoại của bé đó để học viên xem thử. */
+  const pickHtml = () => `<div class="tour-pick" role="radiogroup" aria-label="Chọn bạn đồng hành">${Object.keys(A.BUDDIES || {}).map((id) => {
+    const B = A.BUDDIES[id], on = A.buddy && A.buddy() === id;
+    return `<button type="button" class="tp-bd${on ? ' on' : ''}" role="radio" aria-checked="${on}" data-tour-pick="${id}" style="--bc:${B.color}">${A.buddyArt ? A.buddyArt(on ? 'ok' : 'hi', 52, id) : ''}<span class="tp-n"><b>${A.esc(A.bName ? A.bName(id) : B.name)}</b><small>${A.esc(B.style || '')}</small></span><span class="tp-say">${A.esc(B.pitch || B.desc || '')}</span></button>`;
+  }).join('')}</div>`;
   function content(s, i) {
     const n = list.length, last = i === n - 1;
     const dots = list.map((_, k) => `<i class="${k === i ? 'on' : k < i ? 'done' : ''}"></i>`).join('');
-    const conf = last ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 14 }, (_, k) => `<i style="--x:${(k * 37) % 100}%;--d:${(k % 5) * 0.12}s;--r:${(k * 53) % 360}deg"></i>`).join('')}</div>` : '';
+    const conf = last && curPage === 'home' && !onlyNew ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 14 }, (_, k) => `<i style="--x:${(k * 37) % 100}%;--d:${(k % 5) * 0.12}s;--r:${(k * 53) % 360}deg"></i>`).join('')}</div>` : '';
     return `${conf}<button type="button" class="dlg-x" data-tour="close" aria-label="Đóng hướng dẫn">×</button>
-      <div class="tour-h">${A.cam ? A.cam(s.mood || 'hi', 48) : ''}<div><small>${A.buddyName ? A.buddyName() : ''} · Bước ${i + 1}/${n}</small><h2 id="tour-t">${A.esc(fill(s.title))}</h2></div></div>
+      <div class="tour-h">${A.cam ? A.cam(s.mood || 'hi', 48) : ''}<div><small>${A.buddyName ? A.buddyName() : ''} · ${onlyNew ? 'Mới cập nhật · ' : ''}Bước ${i + 1}/${n}</small><h2 id="tour-t">${A.esc(fill(s.title))}</h2></div></div>
       <p id="tour-p">${A.esc(fill(s.text))}</p>
+      ${s.at === 'pick' ? pickHtml() : ''}
       <div class="tour-f"><div class="tour-dots" aria-hidden="true">${dots}</div>
-        <div class="tour-acts">${i ? '<button type="button" class="btn btn-sm b-o" data-tour="prev">Trước</button>' : '<button type="button" class="btn btn-sm b-o" data-tour="close">Bỏ qua</button>'}
-        <button type="button" class="btn btn-sm b-r" data-tour="next">${last ? 'Xong' : i ? 'Tiếp' : 'Bắt đầu'}</button></div></div>`;
+        <div class="tour-acts">${s.at === 'pick' ? '<button type="button" class="btn btn-sm b-o" data-tour="next">Để sau</button>' : i ? '<button type="button" class="btn btn-sm b-o" data-tour="prev">Trước</button>' : '<button type="button" class="btn btn-sm b-o" data-tour="close">Bỏ qua</button>'}
+        <button type="button" class="btn btn-sm b-r" data-tour="next">${s.at === 'pick' ? 'Chọn ' + A.esc(A.bName ? A.bName() : '') : last ? 'Xong' : i ? 'Tiếp' : 'Bắt đầu'}</button></div></div>`;
   }
 
   /* Cuộn để chỗ được chỉ nằm gọn trong vùng nhìn thấy, chừa chỗ cho thẻ lời */
   async function bring(els) {
-    if (!els.length || els.some(pinned)) return;
+    if (!els.length) return;
+    /* Chỗ nằm trong khung cuộn riêng (vd. danh sách buổi bên trái buổi học): cuộn khung đó trước */
+    for (let e = els[0].parentElement; e && e !== document.body; e = e.parentElement) {
+      const o = getComputedStyle(e).overflowY;
+      if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 2) { const er = e.getBoundingClientRect(), r0 = els[0].getBoundingClientRect(); if (r0.top < er.top || r0.bottom > er.bottom) e.scrollTop += r0.top - er.top - (er.height - r0.height) / 2; break; }
+    }
+    if (els.some(pinned)) return;
     const r = unionRect(els), top = (document.querySelector('.topbar') || {}).offsetHeight || 0;
     const sheet = narrow() ? card.offsetHeight + 24 : 0;
     const room = innerHeight - top - sheet - 24;
@@ -106,7 +156,7 @@
   function place() {
     raf = 0;
     if (!root) return;
-    const s = list[idx], els = s.at === 'center' ? [] : targets(s.at), vw = innerWidth, vh = innerHeight, M = 12, G = 16;
+    const s = list[idx], els = free(s.at) ? [] : tgt(s), vw = innerWidth, vh = innerHeight, M = 12, G = 16;
     const cw = card.offsetWidth, ch = card.offsetHeight;
     root.classList.toggle('sheet', narrow());
     if (!els.length) { /* giữa màn hình: lỗ tối thu về tâm, thẻ ở giữa */
@@ -146,26 +196,36 @@
 
   async function go(i) {
     if (!root || busy || i < 0) return;
-    if (i >= list.length) return finish(true);
+    if (i >= list.length) return finish('done');
     busy = true;
     const first = !card.innerHTML;
     if (!first && !reduce()) { card.classList.add('swap'); await wait(140); }
     if (!root) return;
     idx = i; const s = list[i];
     card.innerHTML = content(s, i);
-    card.dataset.mood = s.mood || 'hi';
-    const els = s.at === 'center' ? [] : targets(s.at);
+    card.dataset.mood = s.mood || 'hi'; card.dataset.at = s.at;
+    const els = free(s.at) ? [] : tgt(s);
     await bring(els);
     if (!root) return;
     busy = false; place();
     if (first) { await frame(); root.classList.remove('tour-noanim'); }
     card.classList.remove('swap');
-    const nb = card.querySelector('[data-tour="next"]'); if (nb) nb.focus({ preventScroll: true });
+    const nb = card.querySelector('.b-r[data-tour="next"]'); if (nb) nb.focus({ preventScroll: true });
   }
 
-  function finish(done) {
+  /* how: 'done' xem hết, 'closed' học viên đóng (Bỏ qua, ×, Esc), 'cut' bị cắt ngang (chuyển trang bằng nút quay lại...).
+     Xem hết hoặc đóng: ghi đã xem cùng mọi bước của trang (kể cả bước bị bỏ qua vì không hiện trên màn hình này).
+     Đóng tour chính khi chưa qua nửa: coi như không muốn xem tour, các trang khác không tự chạy tour nữa (vẫn mở được bằng nút dấu hỏi).
+     Bị cắt ngang: chưa ghi đã xem, lần sau vào trang chạy lại, tối đa 2 lần tự chạy. */
+  function finish(how) {
     if (!root) return;
-    localStorage.setItem(SEEN, '1');
+    const done = how === 'done';
+    if (how !== 'cut') {
+      const o = stGet(), P = o.pages[curPage] = o.pages[curPage] || {};
+      P.done = 1; P.ids = [...new Set((P.ids || []).concat(steps(curPage).map(sid)))];
+      if (how === 'closed' && curPage === 'home' && !onlyNew && idx < list.length / 2) o.quiet = 1;
+      stSet(o);
+    }
     const r = root; root = null; busy = false;
     document.removeEventListener('keydown', onKey, true);
     removeEventListener('resize', schedule); removeEventListener('scroll', schedule, true); removeEventListener('hashchange', onHash);
@@ -173,17 +233,19 @@
     r.classList.remove('in'); r.classList.add('out');
     setTimeout(() => r.remove(), reduce() ? 0 : 260);
     if (prevFocus && prevFocus.isConnected) try { prevFocus.focus({ preventScroll: true }); } catch (e) { /* bỏ qua */ }
-    if (done) A.toast('Xong rồi! Bấm nút dấu hỏi trên cùng để xem lại hướng dẫn');
+    if (done && curPage === 'home') A.toast('Xong rồi! Bấm nút dấu hỏi trên cùng để xem lại hướng dẫn');
   }
 
   function onClick(e) {
-    const b = e.target.closest('[data-tour]'); if (!b) return;
+    const b = e.target.closest('[data-tour],[data-tour-pick]'); if (!b) return;
+    const pk = e.target.closest('[data-tour-pick]');
+    if (pk) { if (A.setBuddy) A.setBuddy(pk.dataset.tourPick); card.innerHTML = content(list[idx], idx); place(); const f = card.querySelector(`[data-tour-pick="${pk.dataset.tourPick}"]`); if (f) f.focus({ preventScroll: true }); return; }
     const t = b.dataset.tour;
-    if (t === 'next') go(idx + 1); else if (t === 'prev') go(idx - 1); else if (t === 'close') finish(false);
+    if (t === 'next') go(idx + 1); else if (t === 'prev') go(idx - 1); else if (t === 'close') finish('closed');
   }
   function onKey(e) {
     if (!root) return;
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(false); return; }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish('closed'); return; }
     if (e.key === 'ArrowRight' && !e.target.closest('input,textarea')) { e.preventDefault(); go(idx + 1); return; }
     if (e.key === 'ArrowLeft' && !e.target.closest('input,textarea')) { e.preventDefault(); go(idx - 1); return; }
     if (e.key === 'Tab') { /* giữ focus trong thẻ */
@@ -194,33 +256,175 @@
       else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     }
   }
-  const onHash = () => { if (ownNav) return; finish(false); };
+  const onHash = () => { if (ownNav) return; finish('cut'); };
 
-  /* Mở tour. Đang ở trang khác thì về Trang chủ trước (trang đang làm bài sẽ hỏi trước khi thoát như mọi lối ra khác). */
-  A.tour = async () => {
-    if (root) return;
-    list = steps(); if (!list.length) return;
+  /* Mở tour của trang pg (mặc định: trang đang xem nếu có tour riêng, không thì tour chính).
+     Tour chính mở từ trang khác thì về Trang chủ trước (trang đang làm bài sẽ hỏi trước khi thoát như mọi lối ra khác). */
+  A.tour = async (pg, only) => {
+    if (root || picking) return;
+    onlyNew = !!only;
+    pg = pg || (pageNow() && usable(steps(pageNow())).length ? pageNow() : 'home');
+    if (!steps(pg).length) return;
     prevFocus = document.activeElement;
-    if (!isHome()) {
+    if (pg === 'home' && !isHome()) {
       ownNav = true; location.hash = '#/';
       await wait(60); ownNav = false;
       if (!isHome()) return; /* học viên chọn ở lại bài đang làm */
     }
-    /* Bỏ bước không có chỗ để chỉ trên màn hình này (vd. menu Tiến độ trên điện thoại) */
-    list = list.filter((s) => s.at === 'center' || !A.TOUR_AT[s.at] || targets(s.at).length);
+    /* Bỏ bước không có chỗ để chỉ trên màn hình này (vd. danh sách buổi học bị ẩn trên điện thoại) */
+    list = usable(only ? steps(pg).filter((s) => only.includes(sid(s))) : steps(pg));
     if (!list.length) return;
+    curPage = pg;
     document.querySelectorAll('.dlg-back').forEach((d) => d.remove());
     build(); go(0);
   };
 
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-tour-open]'); if (b) { e.preventDefault(); A.tour(); } });
 
-  /* Tự chạy lần đầu: chỉ ở Trang chủ, khi chưa xem lần nào. Trình duyệt tự động (bộ test) thì không tự chạy, trừ khi link có ?tour */
+  /* Tự chạy lần đầu vào mỗi trang có tour. Tour trang khác không chen trước tour chính khi học viên vào thẳng Trang chủ.
+     Trình duyệt tự động (bộ test) thì không tự chạy, trừ khi link có ?tour */
+  /* Link có ?tour=<trang> (nút Xem thử trong admin) hoặc ?tour=1: chạy tour của trang đó ngay, kể cả đã xem; ?hints=lai: xem lại mẹo lần đầu như học viên mới */
+  const Q = new URLSearchParams(location.search), forced = { v: Q.get('tour') };
+  if (Q.get('hints')) localStorage.removeItem('itts-hints-seen');
+  /* Thứ tự ưu tiên khi tự chạy (mỗi lần chỉ một tour; không chạy khi đang có hộp thoại, ngăn soạn admin, đang chọn chỗ thêm bước):
+     - Trang chưa xem: chạy cả tour của trang. Tour các trang khác không tự chạy nếu học viên đã bỏ qua tour chính (quiet).
+     - Trang đã xem mà admin vừa thêm bước ở chỗ mới: chỉ chạy các bước mới (ghi "Mới cập nhật").
+     - Bị cắt ngang 2 lần thì thôi tự chạy. Mẹo lần đầu nằm ngay trong câu hỏi, không che màn hình, nên đi cùng tour được. */
+  const plan = (pg) => {
+    const o = stGet(), P = o.pages[pg] || {};
+    if (P.done) { const fresh = usable(steps(pg)).filter((s) => !(P.ids || []).includes(sid(s))).map(sid); return fresh.length ? fresh : null; }
+    if ((o.quiet && pg !== 'home') || (P.tries || 0) >= 2) return null;
+    return usable(steps(pg)).length ? 'all' : null;
+  };
+  A.tourPlan = plan;
   const auto = () => {
-    if (root || localStorage.getItem(SEEN) || !isHome() || !document.querySelector('.topbar')) return;
-    if (navigator.webdriver && !/[?&]tour\b/.test(location.search)) return;
-    setTimeout(() => { if (!root && isHome() && !localStorage.getItem(SEEN) && !document.querySelector('.dlg-back')) { localStorage.setItem(SEEN, '1'); A.tour(); } }, 900);
+    const pg = pageNow(), force = forced.v && (forced.v === '1' || forced.v === pg);
+    if (root || !pg) return;
+    if (navigator.webdriver && !Q.has('tour')) return;
+    setTimeout(() => {
+      if (root || pageNow() !== pg || document.querySelector('.dlg-back') || document.body.classList.contains('adm-drawer-on') || picking) return;
+      const how = force ? 'all' : plan(pg); if (!how) return;
+      if (force) forced.v = null;
+      const o = stGet(), P = o.pages[pg] = o.pages[pg] || {};
+      if (how === 'all' && !force) { P.tries = (P.tries || 0) + 1; stSet(o); }
+      A.tour(pg, how === 'all' ? null : how);
+    }, 900);
   };
   addEventListener('hashchange', auto);
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', auto); else setTimeout(auto, 0);
+
+
+  /* ---------- Chỉ vào để thêm bước tour (chỉ khi bật Sửa trực tiếp tại giao diện) ----------
+     Bấm "Thêm bước tour" ở nút nổi của admin, rê chuột (hoặc chạm trên điện thoại) thấy khung sáng, bấm vào chỗ muốn giới thiệu,
+     gõ tiêu đề và lời, chọn đứng sau bước nào. Bước lưu vào bản nháp của admin (khóa TOUR), giống mọi chỗ sửa trực tiếp khác;
+     học viên chỉ thấy sau khi xuất bản trong trang quản trị.
+     Chỗ được chọn: phần tử (hoặc phần tử cha gần nhất) đã có data-tour-at thì dùng mã đó; không có thì tự tạo bộ chọn CSS (sel). */
+  const BAD_CLS = /^(on|off|show|open|active|sel|cur|done|pop|quiet|ev|in|out|swap|good|bad|ok|no|locked|st-.*|has-.*|is-.*)$/;
+  const selOf = (el) => {
+    if (el.dataset && el.dataset.tourAt) return { at: el.dataset.tourAt };
+    const parts = [];
+    for (let e = el; e && e !== document.body; e = e.parentElement) {
+      if (e !== el && e.dataset && e.dataset.tourAt) return { sel: `[data-tour-at="${e.dataset.tourAt}"] > ` + parts.join(' > ') };
+      if (e.id) return { sel: '#' + CSS.escape(e.id) + (parts.length ? ' > ' + parts.join(' > ') : '') };
+      let p = e.tagName.toLowerCase(); const cls = [...e.classList].filter((c) => !BAD_CLS.test(c)).slice(0, 2);
+      if (cls.length) p += '.' + cls.map((c) => CSS.escape(c)).join('.');
+      const sib = e.parentElement ? [...e.parentElement.children].filter((x) => x.tagName === e.tagName) : [];
+      if (sib.length > 1) p += `:nth-of-type(${sib.indexOf(e) + 1})`;
+      parts.unshift(p);
+    }
+    return { sel: parts.join(' > ') };
+  };
+  const draftGet = () => { try { return JSON.parse(localStorage.getItem('itts-admin-draft') || '{}') || {}; } catch (e) { return {}; } };
+  A.tourPick = () => {
+    const pg = pageNow(); if (picking || root || !pg) return;
+    picking = true;
+    const box = document.createElement('div'); box.className = 'tpk-box';
+    const bar = document.createElement('div'); bar.className = 'tpk-bar'; bar.setAttribute('role', 'status');
+    bar.innerHTML = `<span>Chạm vào chỗ muốn thêm vào tour</span><button type="button" class="btn btn-sm b-o" data-tpk="x">Hủy</button>`;
+    document.body.append(box, bar); document.body.classList.add('tpk-on');
+    let cur = null;
+    const pickable = (el) => el && !el.closest('.tpk-bar,#adm-fab,#adm-drawer,.dlg-back,.tour') && el !== document.body && el !== document.documentElement && !/^(app|full)$/.test(el.id);
+    const show = (el) => { cur = el; if (!el) { box.style.display = 'none'; return; } const r = el.getBoundingClientRect(); Object.assign(box.style, { display: 'block', left: r.left - 4 + 'px', top: r.top - 4 + 'px', width: r.width + 8 + 'px', height: r.height + 8 + 'px' }); };
+    const move = (e) => { const el = document.elementFromPoint(e.clientX, e.clientY); show(pickable(el) ? el : null); };
+    const end = () => { picking = false; box.remove(); bar.remove(); document.body.classList.remove('tpk-on'); removeEventListener('pointermove', move, true); removeEventListener('click', click, true); removeEventListener('keydown', key, true); removeEventListener('scroll', rs, true); };
+    const rs = () => cur && show(cur);
+    const key = (e) => { if (e.key === 'Escape') { e.preventDefault(); end(); } };
+    const click = (e) => {
+      if (e.target.closest('[data-tpk="x"]')) { e.preventDefault(); e.stopPropagation(); end(); return; }
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      if (!pickable(el)) return;
+      e.preventDefault(); e.stopPropagation(); show(el);
+      const where = selOf(el); end(); form(pg, where, el);
+    };
+    addEventListener('pointermove', move, true); addEventListener('click', click, true); addEventListener('keydown', key, true); addEventListener('scroll', rs, true);
+  };
+  function form(pg, where, el) {
+    const all = Array.isArray(A.TOUR) ? A.TOUR : [], mine = all.map((s, i) => [s, i]).filter(([s]) => s && (s.page || 'home') === pg);
+    const name = where.at ? (A.TOUR_AT[where.at] || {}).name || where.at : 'Chỗ vừa chọn trên trang';
+    const dup = mine.find(([s]) => sid(s) === sid({ page: pg, at: where.at || 'custom', sel: where.sel }));
+    el.classList.add('tpk-picked');
+    const back = document.createElement('div'); back.className = 'dlg-back';
+    back.innerHTML = `<section class="dlg tpk-form" role="dialog" aria-modal="true" aria-labelledby="tpk-t">
+      <button class="dlg-x" data-f="x" aria-label="Đóng">×</button><h2 id="tpk-t">Thêm bước tour</h2>
+      <p class="muted tpk-where">Chỉ vào: <b>${A.esc(name)}</b>${dup ? ' · chỗ này đã có trong tour' : ''} <button type="button" class="btn b-link" data-f="up">Chọn khung lớn hơn</button></p>
+      <label>Tiêu đề<input class="tpk-in" id="tpk-title" maxlength="60" placeholder="Ví dụ: Sổ câu sai"></label>
+      <label>Lời hướng dẫn (1–2 câu)<textarea class="tpk-in" id="tpk-text" rows="3" maxlength="220" placeholder="Nói ngắn: chỗ này để làm gì, bấm vào thì sao."></textarea></label>
+      <label>Vị trí trong tour<select class="tpk-in" id="tpk-pos">${mine.map(([s], k) => `<option value="${k}">Sau bước ${k + 1}: ${A.esc(fill(s.title))}</option>`).join('')}<option value="-1"${mine.length ? '' : ' selected'}>Đầu tour</option></select></label>
+      <div class="dlg-acts"><button class="btn b-o" data-f="x">Hủy</button><button class="btn b-r" data-f="ok">Lưu và xem thử</button></div></section>`;
+    document.body.appendChild(back);
+    const pos = back.querySelector('#tpk-pos'); if (mine.length) pos.value = String(mine.length - 1);
+    back.querySelector('#tpk-title').focus();
+    const close = () => { back.remove(); el.classList.remove('tpk-picked'); };
+    back.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+    back.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-f]'); if (!b && e.target !== back) return;
+      if (!b || b.dataset.f === 'x') return close();
+      if (b.dataset.f === 'up') { /* chỗ vừa bấm quá nhỏ: lấy khung bao ngoài */
+        const up = el.parentElement; if (!up || up === document.body || /^(app|full)$/.test(up.id)) return;
+        el.classList.remove('tpk-picked'); el = up; el.classList.add('tpk-picked'); where = selOf(el);
+        back.querySelector('.tpk-where b').textContent = where.at ? (A.TOUR_AT[where.at] || {}).name || where.at : 'Khung lớn hơn chỗ vừa chọn';
+        return;
+      }
+      const title = back.querySelector('#tpk-title').value.trim(), text = back.querySelector('#tpk-text').value.trim();
+      if (!title) { back.querySelector('#tpk-title').focus(); return; }
+      const step = { page: pg, at: where.at || 'custom', sel: where.sel || '', title, text, mood: 'hi', on: true };
+      const k = +pos.value, at = k < 0 ? (mine.length ? mine[0][1] : all.length) : mine[k][1] + 1;
+      const next = all.map((s) => Object.assign({}, s)); next.splice(at, 0, step);
+      const d = draftGet(); d.TOUR = next; localStorage.setItem('itts-admin-draft', JSON.stringify(d));
+      if (A.applyContent) A.applyContent({ TOUR: next });
+      close(); A.toast('Đã thêm bước vào bản nháp. Xuất bản trong trang quản trị để học viên thấy.');
+      setTimeout(() => A.tour(pg, [sid(step)]), 300);
+    });
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-tourpick]'); if (b) { e.preventDefault(); e.stopPropagation(); A.tourPick(); } }, true);
+  A.tourPageNow = pageNow;
+
+  /* ---------- Mẹo lần đầu theo dạng câu hỏi / loại phần học ----------
+     ids: mã mẹo theo thứ tự ưu tiên (vd. ['part:vocab', 'kind:match']). key: mã câu đang xem.
+     Mẹo chưa xem thì hiện ở câu này (vẽ lại câu vẫn còn), sang câu khác thì thôi. */
+  const HS = 'itts-hints-seen';
+  const seenH = () => { try { return JSON.parse(localStorage.getItem(HS) || '{}') || {}; } catch (e) { return {}; } };
+  const pinH = {};
+  const hintOf = (id) => (Array.isArray(A.HINTS) ? A.HINTS : []).find((h) => h && h.id === id && h.on !== false && h.text);
+  A.hintSay = (ids, key) => {
+    const S = seenH();
+    for (const id of ids) {
+      const h = hintOf(id); if (!h) continue;
+      if (S[id] && pinH[id] !== key) continue;
+      if (!S[id]) { S[id] = 1; localStorage.setItem(HS, JSON.stringify(S)); pinH[id] = key; }
+      return `<div class="bd-say hint-say" data-hint-box="${A.esc(id)}">${A.cam ? A.cam('hi', 40) : ''}<p>${A.buddyName ? A.buddyName() + ': ' : ''}<b>Lần đầu gặp ${A.esc(h.name)}.</b> ${A.esc(fill(h.text))}</p><button type="button" class="btn btn-sm b-o" data-hint-ok="${A.esc(id)}">Đã hiểu</button></div>`;
+    }
+    return '';
+  };
+  /* Nút dấu hỏi cạnh nhãn dạng câu: xem lại cách làm bất cứ lúc nào */
+  A.hintBtn = (id) => (hintOf(id) ? `<button type="button" class="hint-q" data-hint-show="${A.esc(id)}" aria-label="Cách làm dạng ${A.esc(hintOf(id).name)}" title="Cách làm dạng này">${A.icon && A.icon.help ? A.icon.help(16) : HELP}</button>` : '');
+  document.addEventListener('click', (e) => {
+    const ok = e.target.closest && e.target.closest('[data-hint-ok]');
+    if (ok) { e.preventDefault(); e.stopPropagation(); delete pinH[ok.dataset.hintOk]; const box = ok.closest('.hint-say'); if (box) box.remove(); return; }
+    const sh = e.target.closest && e.target.closest('[data-hint-show]');
+    if (sh) {
+      e.preventDefault(); e.stopPropagation(); const h = hintOf(sh.dataset.hintShow); if (!h || !A.dialog) return;
+      A.dialog({ title: 'Cách làm: ' + A.esc(h.name), html: `<p class="muted">${A.esc(fill(h.text))}</p>`, art: A.cam ? A.cam('hi', 64) : '', ok: 'Đã hiểu', cls: 'dlg-sm' });
+    }
+  }, true);
 })(window.App);
