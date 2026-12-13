@@ -173,7 +173,7 @@
           <div class="tt-hero-m">${w ? medal(w, 96) : near ? medal(near.t, 96, true) : ''}</div>
           <div class="stack" style="gap:6px"><div class="eyebrow">${w ? 'Danh hiệu đang đeo' : 'Bộ sưu tập danh hiệu'}</div><h2>${w ? esc(w.title) : got.length ? 'Chọn một danh hiệu để đeo' : 'Danh hiệu đầu tiên đang chờ bạn'}</h2>
             <p>${w ? 'Danh hiệu này hiện cạnh tên bạn ở Hồ sơ và Trang chủ. Bấm danh hiệu khác bên dưới để đổi.' : near ? `Gần nhất: <b>${esc(near.t.title)}</b>. ${esc(how(near.t))}.` : 'Xong buổi học, xong khóa hay đạt điểm thi thử là mở được danh hiệu.'}</p>
-            <div class="tt-count"><span class="bar"><i style="width:${L.length ? Math.round(got.length / L.length * 100) : 0}%"></i></span><b>${got.length}/${L.length}</b> danh hiệu</div></div></section>
+            <div class="tt-count"><span class="bar"><i style="width:${L.length ? Math.round(got.length / L.length * 100) : 0}%"></i></span><span><b>${got.length}/${L.length}</b> danh hiệu</span></div></div></section>
         ${L.length ? '' : `<div class="card empty">${A.cam ? A.cam('think', 72) : ''}<p class="muted">Trung tâm chưa mở danh hiệu nào. Khi có, danh hiệu sẽ hiện ở đây.</p></div>`}
         ${got.length ? `<section class="stack" style="gap:10px"${not.length ? '' : ' data-tour-at="titles-grid"'}><h3 class="tt-h">Đã đạt <span class="muted">${got.length}</span></h3><div class="tt-grid">${got.map(card).join('')}</div></section>` : ''}
         ${not.length ? `<section class="stack" style="gap:10px" data-tour-at="titles-grid"><h3 class="tt-h">Chưa đạt <span class="muted">${not.length}</span></h3><div class="tt-grid">${not.map(card).join('')}</div></section>` : ''}`;

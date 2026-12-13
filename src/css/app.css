@@ -2432,12 +2432,68 @@ button.tt-card:hover{border-color:var(--line2)}
 .course-card.mini .c-info .c-exp{color:var(--redI)}
 .course-card.offer .price{margin-top:auto}
 .course-card.mini.owned .c-go{align-self:flex-end}
-/* Khung giá lớn khi có ưu đãi: giá + lý do + đếm ngược ở trên, hai nút xuống hàng dưới, chia đều bề ngang */
-.price.big.offer{flex-direction:column;align-items:stretch;gap:12px;max-width:440px}
-.price.big.offer .pr-l{gap:6px}
-.price.big.offer b{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}
-.price.big.offer .pr-acts{margin-left:0;width:100%}
-.price.big.offer .pr-acts>*{flex:1 1 0;justify-content:center;white-space:nowrap;min-width:0}
+/* Khung giá lớn (trang khóa, có hay không có ưu đãi): giá + lý do + đếm ngược ở trên, hai nút xuống hàng dưới, chia đều bề ngang */
+.price.big{flex-direction:column;align-items:stretch;gap:12px;max-width:440px}
+.price.big .pr-l{gap:6px}
+.price.big b{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}
+.price.big .pr-acts{margin-left:0;width:100%}
+.price.big .pr-acts>*{flex:1 1 0;justify-content:center;white-space:nowrap;min-width:0}
 .price.big.offer .pr-offer{display:flex;align-items:center;gap:6px}
 .price.big.offer .up-cd{margin-top:2px}
 .price b s{white-space:nowrap}
+
+/* ===== Audit 13/12: sửa lỗi bố cục chung ===== */
+.nw{white-space:nowrap}
+/* Tên khóa dài (APTIS B1 Fast Track): tên xuống dòng, nhãn trạng thái vẫn đứng góc phải như các thẻ khác */
+.course-card .c-head{flex-wrap:nowrap;align-items:flex-start}
+.course-card .c-head h3{flex:1 1 auto;min-width:0;white-space:normal}
+.course-card .c-head .tag{margin-top:3px}
+/* Nhóm đề theo khóa (Thi thử, Luyện tập): nhóm ít đề đứng cạnh nhau trên một hàng thay vì mỗi nhóm một thẻ nằm chơ vơ; cột thẳng hàng giữa các nhóm */
+.grp-flow{display:flex;flex-wrap:wrap;gap:24px 16px;align-items:stretch}
+.grp-flow>section{flex:var(--n,1) 1 calc(var(--n,1) * 260px + (var(--n,1) - 1) * 16px);min-width:0}
+.grp-flow>section>.grid{flex:1}
+@media (max-width:640px){.grp-flow>section{flex-basis:100%}}
+/* Bảng cấu trúc đề trên điện thoại: mỗi kỹ năng thành một khối, nhãn cột đứng trước giá trị (bảng 4 cột bị ép thành cột chữ hẹp) */
+@media (max-width:640px){
+  table.format thead{display:none}
+  table.format,table.format tbody,table.format tr,table.format td{display:block;width:100%}
+  table.format tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  table.format tr:last-child{border-bottom:0}
+  table.format td{border:0;padding:3px 0}
+  table.format td:first-child{padding-bottom:8px}
+  table.format td[data-l]{display:grid;grid-template-columns:104px 1fr;gap:10px;font-size:14px}
+  table.format td[data-l]::before{content:attr(data-l);color:var(--mute);font-size:13px}
+}
+/* Dòng gợi ý có icon + chữ có in đậm: icon một cột, chữ chảy liền một khối (trước đây mỗi đoạn chữ bị tách thành một cột) */
+.lock-msg{align-items:flex-start;text-align:left;justify-content:flex-start}
+.lock-msg>svg,.pl-warn>svg,.pl-ok>svg,.pl-miss>svg{flex:none;margin-top:2px}
+/* Ô thời hạn (Trang chủ, Hồ sơ): đủ ô trên một hàng ở màn rộng, không để ô lẻ chơ vơ; điện thoại 2 cột, ô lẻ cuối trải hết hàng */
+.lims-w{container-type:inline-size}
+@container (min-width:560px){.lims{grid-template-columns:repeat(var(--cols-m,3),minmax(0,1fr))}}
+@container (min-width:1000px){.lims{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}}
+@container (max-width:559px){.lims{grid-template-columns:repeat(2,minmax(0,1fr))}.lims>.lim:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:640px){.lims>.lim:last-child:nth-child(odd){grid-column:1/-1}}
+/* Nút ở khối chào (Trang chủ) trên điện thoại: hai nút chia đều một hàng, không đủ chỗ thì mỗi nút trải hết hàng (trước đây hai nút lệch bề ngang) */
+@media (max-width:640px){.hero .acts>.btn{flex:1 1 auto;justify-content:center;text-align:center}}
+/* Phương thức thanh toán: số cột theo số phương thức (4 cách thì 2×2) để không còn một ô lẻ hàng cuối */
+.co-paygrid{grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+@media (max-width:900px){.co-paygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.co-paygrid>.co-pm:last-child:nth-child(odd){grid-column:1/-1}}
+.course-card .c-offer-why{margin:-2px 0 0;font-size:13px;color:var(--acI)}
+.course-card .c-offer-why b{font-weight:700}
+/* Lộ trình trên điện thoại: số ngày đến ngày thi thành dải ngang như ở Trang chủ, chữ bên dưới dùng hết bề ngang (trước đây bị ép thành cột hẹp cạnh vòng tròn) */
+@media (max-width:640px){
+  .pl-hero{grid-template-columns:1fr;gap:14px}
+  .pl-hero .pl-count.big{width:auto;height:auto;border-radius:14px;flex-direction:row;gap:10px;padding:10px 16px;justify-content:flex-start}
+  .pl-hero .pl-count.big b{font-size:32px}
+  .pl-hero .pl-count small br{display:none}
+}
+/* Sổ câu sai: mũi tên mở/đóng luôn ở góc trên bên phải (trước đây câu thu gọn có mũi tên rơi xuống dòng dưới, câu mở thì ở trên) */
+.ws-card>summary{position:relative;padding-right:36px}
+.ws-card>summary::after{position:absolute;right:14px;top:16px;margin:0}
+.ws-card[open]>summary::after{top:19px}
+/* Nút lọc trong Sổ câu sai cùng kiểu với hàng lọc ở Khóa học, Luyện tập, Thi thử (chọn: nền màu nhấn, không phải nền đen) */
+.ws-chip[aria-pressed="true"]{background:var(--acT);border-color:var(--ac);color:var(--acI)}
+.ws-chip[aria-pressed="true"] i{color:inherit;opacity:1}
+/* Màn xong phần trên điện thoại: các nút cùng bề ngang, xếp thành cột gọn (trước đây mỗi nút rộng một kiểu, lệch nhau) */
+@media (max-width:640px){.done-acts{flex-direction:column;align-items:stretch;width:100%;max-width:360px;margin-left:auto;margin-right:auto}.done-acts>.btn{justify-content:center}}
+.lock-msg{flex-wrap:nowrap}

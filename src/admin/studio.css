@@ -250,3 +250,10 @@ body.st-rzing{cursor:col-resize;user-select:none}body.st-rzing iframe{pointer-ev
 .st-qtprev{display:block;padding:8px 12px;border:1.5px dashed var(--line);border-radius:9px;font-size:14px;line-height:1.6}
 .st-menu b,.st-menu small{overflow-wrap:anywhere}
 .st-nogrid-add .st-row-add{display:none}
+/* Audit 13/12: thanh trên trình soạn ở điện thoại. Ba thẻ Khóa học / Luyện tập / Thi thử không còn dính chữ vào nhau,
+   cuộn ngang được khi chật; nút Xuất bản và các nút bên phải giữ đủ chữ */
+@media (max-width:700px){
+  .st-tabs{overflow-x:auto;scrollbar-width:none;flex:0 1 auto;min-width:0}.st-tabs::-webkit-scrollbar{display:none}
+  .st-tabs a{flex:none}
+  .st-top>.st-btn,.st-top>.st-ib,.st-top>.st-status,.st-top>.st-brand,.st-top>button,.st-top>a:not(.st-brand){flex:none}
+}

@@ -173,7 +173,7 @@
     LESSON_RANKS: { min: 'Từ % đúng', title: 'Danh hiệu', desc: 'Lời nhận xét' },
     COURSE_TITLES: { id: 'Mã', title: 'Tên danh hiệu', desc: 'Lời chúc khi nhận', pic: 'Hình (emoji)', color: 'Màu nền huy hiệu', rule: 'Điều kiện', n: 'Mốc (số buổi, %, số khóa hoặc điểm tùy điều kiện)', course: 'Chỉ tính khóa', exam: 'Chỉ tính kỳ thi', how: 'Cách mở (để trống: app tự viết theo điều kiện)', on: 'Đang dùng' },
     CONTACT: { company: 'Tên công ty', brand: 'Tên thương hiệu', hotline: 'Hotline', email: 'Email', website: 'Website', facebook: 'Fanpage Facebook', branches: 'Các cơ sở' },
-    UI_TEXT: { heroTitle: 'Tiêu đề lời chào', heroNote: 'Dòng giới thiệu dưới tiêu đề' },
+    UI_TEXT: { heroTitle: 'Tiêu đề lời chào', heroNote: 'Dòng giới thiệu dưới tiêu đề', bestLabel: 'Nhãn gói nên chọn (trang mua, gia hạn)' },
     ADMIN_GUIDES: { group: 'Nhóm', title: 'Tên việc', when: 'Khi nào cần', steps: 'Các bước', open: 'Link mở trang', tour: 'Hướng dẫn chạy khi bấm Chỉ tôi làm', on: 'Đang dùng' },
     ADMIN_TOUR: { page: 'Trang', sel: 'Bộ chọn (chỗ cụ thể, không cần sửa)', at: 'Chỉ vào', title: 'Tiêu đề', text: 'Lời hướng dẫn', mood: 'Biểu cảm của bé', on: 'Đang dùng' },
     TOUR: { page: 'Trang', sel: 'Chỗ chọn trên app (tự điền khi dùng Thêm bước tour, không cần sửa)', at: 'Chỉ vào', title: 'Tiêu đề', text: 'Lời hướng dẫn', mood: 'Biểu cảm của bé', on: 'Đang dùng' },
@@ -325,12 +325,12 @@
   /* ---------------- Khung trang ---------------- */
   const root = document.getElementById('admin');
   let route = '', q = '', filt = {};
-  const nav = () => SECTIONS.filter((g) => !g.hidden).map((g) => `<div class="ad-g"><div class="ad-gh">${g.g}</div>${g.items.filter((s) => !s.hidden).map((s) => {
+  const nav = () => { const dk = dirtyKeys(), drk = draftKeys(); return SECTIONS.filter((g) => !g.hidden).map((g) => `<div class="ad-g"><div class="ad-gh">${g.g}</div>${g.items.filter((s) => !s.hidden).map((s) => {
     const nr = s.id === 'reports' ? A.reports().filter((r) => r.status === 'new').length : s.id === 'examregs' ? A.examRegs.all().filter((r) => r.status === 'received').length : 0;
-    const ch = ['dash', 'guide', 'publish', 'history', 'reports', 'examregs', 'pace'].includes(s.id) || s.href ? 0 : (s.keys || [s.id]).filter((k) => draftKeys().includes(k) || dirtyKeys().includes(k)).length;
+    const ch = ['dash', 'guide', 'publish', 'history', 'reports', 'examregs', 'pace'].includes(s.id) || s.href ? 0 : (s.keys || [s.id]).filter((k) => drk.includes(k) || dk.includes(k)).length;
     const on = route === s.id || route.split('/')[0] === s.id || (route.startsWith('e/') && secOfKey(route.split('/')[1]) === SEC[s.id]);
     return `<a href="${secHref(s.id)}" data-tour-at="m-${s.id}" class="ad-ni${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${IC[s.ic || g.ic] || ''}<span>${s.name}</span>${ch ? '<i class="ad-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${nr ? `<b class="ad-badge" title="Phản ánh mới">${nr}</b>` : ''}</a>`;
-  }).join('')}</div>`).join('');
+  }).join('')}</div>`).join(''); };
   /* Mở trong ngăn "Sửa trang này" của app (admin.html?embed=1#/...): bỏ menu và thanh trên, sửa đến đâu tự lưu nháp
      và báo app vẽ lại đến đó (giống trình soạn trực quan) */
   const EMBED = /[?&]embed=1\b/.test(location.search) && window.parent !== window;

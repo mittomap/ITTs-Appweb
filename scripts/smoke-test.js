@@ -9,7 +9,11 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
   for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     const p = await b.newPage({ viewport: vp }); const errs = [];
     p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
-    for (const r of ROUTES) { await p.goto('about:blank'); await p.goto(BASE + r); await p.waitForTimeout(300); check(!errs.length && (await p.locator('#app').innerText()).length > 50, `${vp.width}px ${r}${errs.length ? ': ' + errs.join(' | ') : ''}`); errs.length = 0; }
+    for (const r of ROUTES.concat(['#/lo-trinh'])) { await p.goto('about:blank'); await p.goto(BASE + r); await p.waitForTimeout(300); check(!errs.length && (await p.locator('#app').innerText()).length > 50, `${vp.width}px ${r}${errs.length ? ': ' + errs.join(' | ') : ''}`); errs.length = 0;
+      /* Chữ vỡ cột: khối flex / grid có chữ trần lẫn chữ in đậm (b, a…) thì mỗi đoạn chữ thành một cột riêng. Bọc phần chữ trong <span>. */
+      const split = await p.evaluate(() => [...document.querySelectorAll('#app p, #app div, #app li')].filter((e) => /flex|grid/.test(getComputedStyle(e).display) && e.getClientRects().length
+        && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1) && [...e.children].some((c) => /^(B|STRONG|A|EM|I|S)$/.test(c.tagName))).map((e) => e.className + ': ' + e.textContent.trim().slice(0, 40)));
+      check(!split.length, `${vp.width}px ${r}: không có dòng chữ bị vỡ thành cột${split.length ? ': ' + split.join(' | ') : ''}`); }
     /* Tour hướng dẫn: mọi bước đang dùng phải tìm thấy chỗ để chỉ (thuộc tính data-tour-at) trên trang của nó.
        Lỗi ở đây nghĩa là giao diện vừa đổi làm mất chỗ tour chỉ vào: gắn lại data-tour-at hoặc sửa bước trong A.TOUR (docs/03 mục 11). */
     const TOUR_AT_PAGE = { home: '#/', courses: '#/khoa-hoc', course: '#/khoa-hoc/vstep-b1', lesson: '#/khoa-hoc/vstep-b1/buoi-4', practice: '#/luyen-tap', mock: '#/thi-thu', titles: '#/ho-so/danh-hieu' };

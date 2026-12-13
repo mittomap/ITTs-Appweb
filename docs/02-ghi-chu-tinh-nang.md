@@ -368,3 +368,26 @@ Người quản trị app là nhân sự khác người dựng app, nên trang q
 - **Kiểm thử:** `scripts/filter-jump-test.js` (docs/03 mục 4). Trang mới có hàng lọc thì thêm vào `CASES`.
 - Không đổi nội dung, không có phần admin mới; tour không đổi (các chỗ tour chỉ vẫn giữ nguyên).
 
+
+## Audit giao diện, bố cục, trùng lặp, tốc độ (13/12/2026)
+
+Soát toàn bộ app học viên (38 trang) và admin (24 mục) ở máy tính 1280px và điện thoại 390px bằng công cụ dò tự động (tràn ngang, nút đè chữ, thẻ lệch cao, chữ bị cắt, chữ vỡ cột) rồi xem ảnh từng trang. Đã sửa:
+
+- **Chữ vỡ cột**: khối có icon + chữ + chữ in đậm dùng `display:flex` làm mỗi đoạn chữ thành một cột hẹp (Lộ trình: “Lộ trình đang quá dày…”, màn xong phần trong buổi học, số danh hiệu). Sửa: bọc phần chữ trong `<span>`. `scripts/smoke-test.js` kiểm lỗi này trên mọi trang chính.
+- **Khung giá trang khóa chưa mua** (vd APTIS B1): nút “Thêm vào giỏ” đè chữ “/ 6 tháng”. Mọi khung giá lớn giờ cùng một bố cục với khung có ưu đãi: giá ở trên, hai nút chia đều ở hàng dưới (`.price.big`).
+- **Khóa lặp hai lần ở trang Khóa học**: khóa có thẻ ưu đãi ở mục Khóa đã sở hữu không lặp lại trong mục Khóa học khác; nếu khóa đó cũng là khóa gợi ý thì dòng “Gợi ý cho bạn: …” hiện ngay trên thẻ ưu đãi (bước tour `reco` chỉ vào dòng này).
+- **Đề nằm chơ vơ ở Thi thử / Luyện tập**: nhóm đề theo khóa (`.grp-flow`) đứng cạnh nhau khi ít đề, cột thẳng hàng giữa các nhóm.
+- **Bảng cấu trúc đề trên điện thoại** (Thi thử, tab Cấu trúc đề): bảng 4 cột thành từng khối theo kỹ năng, nhãn cột đứng trước giá trị.
+- **Ô thời hạn** (Trang chủ, Hồ sơ): số cột theo số ô và bề ngang khung (`container query`), không còn ô Module nằm lẻ hàng cuối; điện thoại 2 cột, ô lẻ trải hết hàng.
+- **Phương thức thanh toán**: 4 cách thì 2×2 (trước đây 3 + 1 lẻ).
+- **Tên khóa dài** (APTIS B1 Fast Track): nhãn “Chưa mua” vẫn ở góc phải như thẻ khác.
+- **Thang điểm** “4.0–5.5”, “6.0–8.0” không bị ngắt giữa dải số (`A.escNw`).
+- **Lộ trình trên điện thoại**: số ngày đến ngày thi thành dải ngang như Trang chủ, chữ không còn bị ép thành cột hẹp.
+- **Nút ở khối chào Trang chủ, nút ở màn xong phần** trên điện thoại: cùng bề ngang, không lệch.
+- **Sổ câu sai**: mũi tên mở/đóng luôn ở góc trên phải; nút lọc cùng kiểu với hàng lọc ở các trang khác (nền màu nhấn thay vì nền đen).
+- **Nhãn tiếng Anh “Recommended”** ở trang mua và gia hạn → “Nên chọn”, sửa được trong admin (Cài đặt app › Chữ trên giao diện › Nhãn gói nên chọn, khóa `UI_TEXT.bestLabel`).
+- **Admin, Bảng điều khiển trên điện thoại**: số liệu 2 ô một hàng.
+- **Trình soạn trên điện thoại**: ba thẻ Khóa học / Luyện tập / Thi thử không dính chữ, nút Xuất bản không bị cắt.
+- **Tốc độ admin**: menu trái tính lại “mục có thay đổi” cho từng dòng menu (so sánh JSON toàn bộ nội dung khoảng 50 lần) mỗi lần vẽ trang, mất khoảng 1 giây mỗi lần chuyển mục. Giờ tính một lần mỗi lần vẽ: mở admin từ ~1,9 giây còn ~0,9 giây (máy dev, không giả lập chậm).
+
+Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).

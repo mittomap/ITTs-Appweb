@@ -33,6 +33,7 @@
     recoOn: true, reco: '', recoMax: 3, recoLabel: 'Gợi ý cho bạn', recoWhy: 'Bước tiếp theo trong lộ trình {kythi} của bạn', recoWhyPick: 'Trung tâm gợi ý cho bạn' };
   /* Khóa gợi ý ở mục Khóa học khác (trang Khóa học): xếp lên đầu, có nhãn và lý do ngắn. reco = mã khóa cách nhau dấu phẩy (trung tâm tự chọn),
      để trống = các khóa chưa mua nằm sau khóa cao nhất đã có trong lộ trình mỗi kỳ thi (đi cho hết lộ trình). recoMax = tối đa bao nhiêu khóa. */
+  A.bestLabel = () => (A.UI_TEXT || {}).bestLabel || 'Nên chọn';
   A.recoCourses = () => {
     const U = A.UPSELL || {}, C = A.COURSES || [], P = A.PATHS || {}, max = Math.max(0, +U.recoMax || 0);
     if (U.recoOn === false || !max) return [];
@@ -151,9 +152,11 @@
   };
   const limitRow = (x) => `<div class="lim${x.warn ? ' warn' : ''}${x.muted ? ' mute' : ''}"><span class="lim-ic" aria-hidden="true">${x.ic}</span><div class="lim-tx"><small>${x.name}</small><b>${x.val}</b><span>${x.sub}</span>${x.pct != null ? `<i class="lim-bar"><i style="width:${x.pct}%"></i></i>` : ''}</div></div>`;
 
+  /* Lưới ô thời hạn: số cột theo số ô và bề ngang khung (5 ô: 5 cột khi rộng, 3 + 2 khi vừa) để không còn một ô nằm lẻ ở hàng cuối */
+  const limsGrid = () => { const L = limits(), n = L.length, w = n <= 5 ? n : n % 4 === 0 || n % 4 === 3 ? 4 : 3, m = n <= 3 ? n : n === 4 ? 2 : n <= 6 ? 3 : 4; return `<div class="lims-w"><div class="lims" style="--cols:${w};--cols-m:${m}">${L.map(limitRow).join('')}</div></div>`; };
   /* Thẻ trên Trang chủ */
   A.accountCard = () => `<section class="card pad acc-card"><div class="row acc-top"><div class="eyebrow">Thời hạn của bạn</div><button class="acc-plus" data-renew aria-label="Mua thêm: gia hạn, Mentor, Module" title="Mua thêm">${plusSvg(20)}</button></div>
-      ${A.expiryNote()}<div class="lims">${limits().map(limitRow).join('')}</div></section>`;
+      ${A.expiryNote()}${limsGrid()}</section>`;
 
   /* Hồ sơ: cùng các ô thời hạn + danh sách đã sở hữu, mua ở một nút duy nhất */
   A.accountTable = () => {
@@ -163,7 +166,7 @@
       .concat(M.buys.map((x) => [x.name, 'Mua ' + A.fmtDate(x.at), 'Còn ' + M.left + '/' + M.total + ' buổi', icon.mentor(20)]))
       .concat(Object.keys(mods).filter((k) => mods[k] && A.MODULES[k]).map((k) => ['Module ' + A.MODULES[k].name, 'Mua ' + A.fmtDate(mods[k]), a.left > 0 ? 'Đã sở hữu · mở khi còn ≥1 khóa còn hạn' : 'Tạm khóa · gia hạn 1 khóa để mở', icon.grid(20)]));
     return `<section class="card pad stack" id="account"><div class="row"><h2 style="font-size:18px">Tài khoản của tôi</h2><button class="btn btn-sm b-r" data-renew>${plusSvg(16)} Mua thêm</button></div>
-      ${A.expiryNote()}<div class="lims">${limits().map(limitRow).join('')}</div>${Object.keys(mods).length ? `<p class="acc-rule">Mỗi khóa có hạn riêng, tính từ ngày mua khóa đó. Module đã mua là của bạn vĩnh viễn, dùng được khi còn ít nhất 1 khóa còn hạn.</p>` : ''}
+      ${A.expiryNote()}${limsGrid()}${Object.keys(mods).length ? `<p class="acc-rule">Mỗi khóa có hạn riêng, tính từ ngày mua khóa đó. Module đã mua là của bạn vĩnh viễn, dùng được khi còn ít nhất 1 khóa còn hạn.</p>` : ''}
       <div class="acc-own">${own.map((x) => `<div class="acc-item"><span class="acc-ic" aria-hidden="true">${x[3]}</span><div><b>${esc(x[0])}</b><small>${x[1]}</small></div><span class="acc-end">${x[2]}${x[4] ? `<button class="btn btn-sm b-o acc-renew" data-renew="${x[4]}">Gia hạn</button>` : ''}</span></div>`).join('')}</div></section>`;
   };
 
@@ -180,7 +183,7 @@
     if (sel && cur !== 'module') { if (cur === 'mentor' && A.MENTOR_MONTHLY.some((m) => m.id === sel)) { mmode = 'month'; pickOf.month = sel; } else pickOf[cur] = sel; }
     const newEnd = (m) => { const c = course(); return A.fmtDate(addM(c && c.left > 0 ? c.end : d0(Date.now()), m)); };
     const opt = (o, on, type) => `<label class="sh-opt${on ? ' on' : ''}${o.owned ? ' owned' : ''}${o.hero ? ' hero' : ''}"><input type="${type}" name="sh-${cur}" value="${o.id}" ${on ? 'checked' : ''} ${o.owned ? 'disabled' : ''}>
-      <span class="sh-tx"><b>${esc(o.name)}${o.hero ? ' <i class="sh-best hot">Recommended</i>' : o.best ? ' <i class="sh-best">Recommended</i>' : ''}</b><small>${o.sub}</small></span>
+      <span class="sh-tx"><b>${esc(o.name)}${o.hero ? ' <i class="sh-best hot">' + esc(A.bestLabel()) + '</i>' : o.best ? ' <i class="sh-best">' + esc(A.bestLabel()) + '</i>' : ''}</b><small>${o.sub}</small></span>
       ${o.qty ? `<span class="qty"><button type="button" data-qty="-1" aria-label="Bớt 1 buổi">−</button><b>${qty}</b><button type="button" data-qty="1" aria-label="Thêm 1 buổi">+</button></span>` : ''}
       <span class="sh-price">${o.owned ? 'Đã có' : A.money(o.qty ? qty * A.MENTOR_PRICE : o.price)}</span></label>`;
     function cart() {
@@ -244,7 +247,7 @@
     st.mentorAskDay = today; store.save();
     let pick = 'mu3';
     const opts = A.MENTOR_MONTHLY.concat(A.MENTOR.filter((m) => m.id === 'mt5'));
-    const row = (o) => `<label class="sh-opt${pick === o.id ? ' on' : ''}"><input type="radio" name="mup" value="${o.id}" ${pick === o.id ? 'checked' : ''}><span class="sh-tx"><b>${esc('Mentor ' + o.name.toLowerCase())}${o.best && o.id !== 'mt5' ? ' <i class="sh-best">Recommended</i>' : ''}</b><small>${o.sub}</small></span><span class="sh-price">${A.money(o.price)}</span></label>`;
+    const row = (o) => `<label class="sh-opt${pick === o.id ? ' on' : ''}"><input type="radio" name="mup" value="${o.id}" ${pick === o.id ? 'checked' : ''}><span class="sh-tx"><b>${esc('Mentor ' + o.name.toLowerCase())}${o.best && o.id !== 'mt5' ? ' <i class="sh-best">' + esc(A.bestLabel()) + '</i>' : ''}</b><small>${o.sub}</small></span><span class="sh-price">${A.money(o.price)}</span></label>`;
     const onCh = (e) => { if (e.target.name !== 'mup') return; pick = e.target.value; document.querySelectorAll('.mup-list .sh-opt').forEach((l) => l.classList.toggle('on', l.querySelector('input').value === pick)); };
     document.addEventListener('change', onCh);
     const q = n ? `<b>${n} câu hỏi</b> của bạn` : 'Câu hỏi của bạn';

@@ -98,3 +98,11 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 - Mốc 90% giờ chỉ là gợi ý: học viên đã mua khóa tự mở được buổi/phần bất kỳ (nút Mở trên thẻ buổi, hỏi nhẹ một câu). Danh sách buổi đã tự mở lưu trong `openSes` trên máy học viên; khi có backend cần lưu theo tài khoản để đổi máy không mất.
 - Khi có backend: kiểm quyền mở buổi theo việc đã mua khóa (không theo % đúng), API trả về nội dung buổi kể cả khi buổi trước chưa đạt.
 - Báo cáo cho trung tâm (tùy chọn): đếm số học viên mở trước và buổi hay bị bỏ qua, để xem buổi nào quá khó hoặc quá dễ.
+
+## Audit 13/12/2026: việc cố ý để lại
+
+- **Gói JS 5,5 MB (1,4 MB nén)**: gần 4 MB là nội dung buổi học của 8 khóa nạp ngay khi mở app. Tải trên máy dev nhanh, nhưng 4G yếu mất vài giây lần đầu. Muốn nhẹ hơn cần tách nội dung từng khóa ra file riêng và nạp khi mở khóa đó; nhiều chỗ (tiến độ, danh hiệu, lộ trình, nhà tiên tri) đang đọc nội dung mọi khóa một cách đồng bộ nên phải đổi sang nạp bất đồng bộ. Khi có máy chủ thật thì nội dung lấy qua API theo khóa, việc này tự giải quyết. Chưa làm trong bản demo vì rủi ro vỡ nhiều trang.
+- **“Question template”** trong trình soạn và báo cáo admin: giữ nguyên vì là thuật ngữ trong tài liệu đặc tả và là tiêu đề cột trong file Excel nhập câu (import-parse.js đọc theo tên cột). Menu admin gọi là “Dạng câu hỏi”; nếu muốn đổi chữ trong trình soạn cần đổi cùng lúc tên cột nhập và hướng dẫn nhập.
+- **Khối “Đi nhanh tới” ở Bảng điều khiển admin** lặp lại menu trái: giữ vì trên điện thoại menu trái ẩn, đây là lối vào nhanh nhất.
+- **Ô thời hạn ở cả Trang chủ và Hồ sơ**: cùng một khối dùng chung (A.accountCard / A.accountTable); Trang chủ là chỗ nhắc, Hồ sơ là chỗ quản lý có thêm danh sách đã mua. Giữ cả hai.
+- **Bong bóng lời bé ở góc phải** che một phần nội dung vài giây khi vào trang: tự thu lại sau 7–9 giây và có nút ẩn, giữ nguyên.

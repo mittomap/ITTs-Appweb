@@ -197,11 +197,11 @@
       const n = T.filter(isDone).length, exam = parse(prof().examDate);
       const sesLeft = A.VSTEP_SESSIONS.filter((s) => !A.sessionStats(s).done).length, mkLeft = A.MOCKS.filter((x) => !x.secs && !tested(x.id)).length;
       const status = pj.over.length
-        ? `<p class="pl-warn">${icon.bulb(15)} Lộ trình đang quá dày: còn <b>${pj.over.length} việc</b> không xếp kịp trước ngày thi. Tăng lên khoảng <b>${hm(Math.min(240, pj.need))}</b> mỗi ngày hoặc thêm ngày học trong tuần.</p>`
-        : `<p class="pl-ok">${icon.check(15)} Kịp lộ trình với ${hm(pl.mins)} mỗi ngày, ${pl.wd.length} ngày một tuần.</p>`;
+        ? `<p class="pl-warn">${icon.bulb(15)}<span>Lộ trình đang quá dày: còn <b>${pj.over.length} việc</b> không xếp kịp trước ngày thi. Tăng lên khoảng <b>${hm(Math.min(240, pj.need))}</b> mỗi ngày hoặc thêm ngày học trong tuần.</span></p>`
+        : `<p class="pl-ok">${icon.check(15)}<span>Kịp lộ trình với ${hm(pl.mins)} mỗi ngày, ${pl.wd.length} ngày một tuần.</span></p>`;
       /* Thời lượng buổi học đã chỉnh theo nhịp học thật (xem pace.js) */
       const pf = A.pace ? A.pace.factor() : 1;
-      const paceNote = pf !== 1 ? `<p class="pl-miss">${icon.bulb(14)} Thời lượng mỗi buổi học đã tính theo nhịp học thật của bạn: khoảng ${hm(A.pace.mins(45))} cho một buổi chuẩn 45 phút.</p>` : '';
+      const paceNote = pf !== 1 ? `<p class="pl-miss">${icon.bulb(14)}<span>Thời lượng mỗi buổi học đã tính theo nhịp học thật của bạn: khoảng ${hm(A.pace.mins(45))} cho một buổi chuẩn 45 phút.</span></p>` : '';
       const week = fut.days.slice(0, 7);
       const dayCard = (o) => `<li class="pl-day${o.rest ? ' rest' : ''}"><div class="pl-dh"><b>${short(o.d)}</b><small>${hm(o.keys.map(task).filter(Boolean).reduce((s, t) => s + t.mins, 0))}</small></div><ul>${o.keys.map(task).filter(Boolean).filter((t) => t.kind !== 'quick').map((t) => `<li><span class="pl-dot k-${t.kind}"></span>${esc(t.title)}</li>`).join('') || '<li class="muted">Luyện nhanh 5 phút</li>'}</ul></li>`;
       return `<section class="pl-hero card pad"><div class="pl-count big"><b>${days}</b><small>ngày đến ngày thi</small></div>

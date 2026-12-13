@@ -7,6 +7,8 @@ window.App = window.App || {};
      texts là chữ có sẵn trong code (đã an toàn), i là bản đang hiện; các bản kia ẩn, chỉ để giữ chỗ */
   A.keepH = (i, texts) => `<p class="keep-h">${texts.map((t, k) => (k === i ? `<span>${t}</span>` : `<span aria-hidden="true">${t}</span>`)).join('')}</p>`;
   A.esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /* Giữ nguyên một khối các dải số như “4.0–5.5”, “A1–A2” để không bị ngắt dòng giữa chừng */
+  A.escNw = (t) => A.esc(t).replace(/(\S+[–-]\S+)/g, '<span class="nw">$1</span>');
   A.norm = (x) => String(x).trim().toLowerCase().replace(/[’']/g, "'").replace(/[.?!,]/g, '').replace(/\s+/g, ' ');
   A.fmt = (n) => Math.floor(n / 60) + ':' + String(Math.max(0, n) % 60).padStart(2, '0');
   A.words = (t) => (String(t).trim().match(/[A-Za-zÀ-ỹ0-9’'-]+/g) || []).length;
