@@ -1744,6 +1744,19 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .pl-count small{font-size:11.5px;font-weight:600;line-height:1.25;margin-top:4px}
 .pl-count.big{width:124px;height:124px}.pl-count.big b{font-size:42px}
 .pl-today h3{font-size:18px;margin-top:2px}
+/* Nhà tiên tri: hàng dưới thẻ Việc hôm nay, ô tỷ lệ cùng kiểu và thẳng cột với ô đếm ngày thi */
+.pl-odds{grid-column:1/-1;display:grid;grid-template-columns:104px minmax(0,1fr);gap:22px;align-items:start;border-top:1px solid var(--line);padding-top:18px}
+.pl-pct b{font-size:28px}
+.pl-pct.wait b{font-size:34px}
+.po-body{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0}
+.po-body .bd-say{margin:2px 0 0}
+.po-need{font-size:14px;margin:0}
+.po-why{font-size:14px;width:100%}.po-why summary{cursor:pointer;color:var(--mute);font-weight:600}
+.po-f{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;max-width:560px}
+.po-fh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}.po-fh span{color:var(--mute);font-size:13px}
+.po-f small{color:var(--mute);font-size:13px;display:block;margin-top:3px}
+.po-f .bar{height:8px}
+.po-note{font-size:13px;margin:10px 0 0}
 .pl-today>.row{align-items:flex-end}
 .pl-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .pl-t{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft2)}
@@ -1786,6 +1799,7 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
   .pl-home{grid-template-columns:1fr}
   .pl-home .pl-count{width:auto;height:auto;border-radius:14px;flex-direction:row;gap:10px;padding:10px 16px;justify-content:flex-start}
   .pl-home .pl-count small br{display:none}
+  .pl-odds{grid-template-columns:1fr;gap:12px}
   .pl-hero{grid-template-columns:auto minmax(0,1fr)}
   .pl-hero>.mascot{display:none}
   .pl-count.big{width:96px;height:96px}.pl-count.big b{font-size:32px}

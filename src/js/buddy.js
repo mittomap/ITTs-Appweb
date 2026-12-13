@@ -81,7 +81,12 @@
         win: ['Bạn làm Cam tự hào muốn lăn tròn luôn!', 'Xuất sắc! Cam đeo kính râm ăn mừng cái đã.'],
         meh: ['Chưa đủ 90% đâu nha, làm lại phát nữa là ngon!'],
         write: ['Tay gõ nhanh hơn Cam lăn nữa!', 'Gõ chuẩn ghê, Cam nể!'],
-        tutor: ['Cần Tutor? nhắn Cam nha!']
+        tutor: ['Cần Tutor? nhắn Cam nha!'],
+        odds0: ['Quả cầu của Cam thấy… mây mù, mới {n}%. Học thêm cho trời quang nha!', 'Mới {n}% thôi, giờ mà thi là Cam lăn đi trốn luôn.'],
+        odds1: ['{n}%! Nửa đường rồi, rán thêm xíu là thành nước cam ép thơm lừng.', 'Quả cầu báo {n}%, kèo chưa chắc đâu, luyện thêm đề nha!'],
+        odds2: ['{n}% nè! Quả cầu sáng lấp lánh rồi, giữ nhịp này là ngon.', 'Kèo thơm {n}%, Cam đặt cược vô bạn luôn!'],
+        odds3: ['{n}%! Quả cầu chói quá, Cam phải đeo kính râm.', 'Cam phán: đậu chắc như cam sành, {n}% luôn!'],
+        oddsWait: ['Quả cầu của Cam còn mờ tịt. Làm thêm {n} bài có chấm điểm là Cam phán liền!']
       }
     },
     dao: {
@@ -99,7 +104,12 @@
         win: ['Bạn giỏi quá, Đào tặng bạn cả vườn hoa luôn!', 'Hoàn thành rồi nè, Đào tự hào về bạn lắm!'],
         meh: ['Mình gần tới rồi, làm lại một lần nữa là đạt nha.'],
         write: ['Chữ bạn gõ đẹp như hoa luôn!', 'Gõ đều tay ghê, giỏi quá!'],
-        tutor: ['Cần Tutor? nhắn Đào nha!']
+        tutor: ['Cần Tutor? nhắn Đào nha!'],
+        odds0: ['Giờ mới {n}% thôi, nhưng còn thời gian mà, mình học từng chút nha.', 'Đào thấy {n}%. Đừng lo, mỗi ngày tiến một bước là được.'],
+        odds1: ['{n}% rồi nè, bạn đang tiến bộ đó, cố thêm chút nữa nha.', 'Đào đoán {n}%, mình chăm luyện đề thêm là lên nhanh lắm.'],
+        odds2: ['{n}%! Đào tin bạn sắp chạm đích rồi.', 'Đào thấy {n}% đó, bạn giỏi quá, giữ nhịp học này nha.'],
+        odds3: ['{n}%! Đào thấy bạn đậu chắc rồi, nhớ giữ sức khỏe nha.', 'Tận {n}% luôn, Đào tự hào về bạn lắm!'],
+        oddsWait: ['Đào chưa đủ dữ liệu để đoán. Bạn làm thêm {n} bài có chấm điểm nha, Đào xem liền.']
       }
     },
     dau: {
@@ -117,7 +127,12 @@
         win: ['Được lắm. Lần này Dâu công nhận, nhưng đừng có kiêu.', 'Xong rồi à? Cũng nhanh đó. Mai học tiếp.'],
         meh: ['Chưa tới 90% mà đòi qua bài hả? Làm lại!'],
         write: ['Gõ chuẩn ghê! Nhanh thêm chút nữa là Dâu phục luôn.', 'Đúng hết luôn! Giỏi đó, mai giữ phong độ nha.'],
-        tutor: ['Không hiểu thì hỏi Tutor đi, đừng đoán bừa!']
+        tutor: ['Không hiểu thì hỏi Tutor đi, đừng đoán bừa!'],
+        odds0: ['{n}% thôi đó. Học kiểu này mà đòi đậu hả? Vô luyện đề lẹ.', 'Dâu phán {n}%. Muốn đổi số thì đổi cách học đi.'],
+        odds1: ['{n}%. Không tệ, nhưng cũng chưa có gì để khoe.', '{n}%, lưng chừng y như độ chăm của bạn vậy.'],
+        odds2: ['{n}%. Được đó, lơ là một cái là tụt liền nha.', 'Dâu phán {n}%. Cũng ra gì đó, đừng có xả hơi.'],
+        odds3: ['Dâu phán: {n}%. Lần này Dâu công nhận, nhưng đừng có kiêu.', '{n}% luôn. Cứ giữ vậy tới ngày thi, nghe chưa?'],
+        oddsWait: ['Chưa làm đề mà đòi Dâu phán? Làm thêm {n} bài có chấm điểm rồi tính.']
       }
     }
   };

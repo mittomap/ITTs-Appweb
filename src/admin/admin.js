@@ -22,8 +22,9 @@
   /* Question template: bản nháp, bản xuất bản kiểu cũ được chuyển sang dạng theo đặc tả (giống app) để không báo “có thay đổi” giả */
   if (A.qt) { A.qt.migrateAll(DRAFT); A.qt.migrateAll(PUB); }
   const ok = (k, v) => !A.contentOK || A.contentOK(k, v);
-  const base = (k) => (k in PUB && ok(k, PUB[k]) ? PUB[k] : DEF[k]);
-  const saved = (k) => (k in DRAFT && ok(k, DRAFT[k]) ? DRAFT[k] : base(k));
+  const fill = (k, v) => (A.contentFill ? A.contentFill(k, v, DEF[k]) : v);
+  const base = (k) => (k in PUB && ok(k, PUB[k]) ? fill(k, PUB[k]) : DEF[k]);
+  const saved = (k) => (k in DRAFT && ok(k, DRAFT[k]) ? fill(k, DRAFT[k]) : base(k));
   const W = {};
   KEYS.forEach((k) => { W[k] = clone(saved(k)); });
   /* Hướng dẫn trang quản trị chạy theo bản đang sửa (W): sửa lời, bấm Xem thử là thấy ngay, chưa cần lưu */
@@ -104,12 +105,12 @@
       { id: 'EXAM_SESSIONS', name: 'Lịch thi', desc: 'Các đợt thi học viên chọn khi đăng ký. Ngày dạng năm-tháng-ngày (2027-01-16). “Hạn nộp” để trống nếu đơn vị chưa công bố. Đợt đã qua ngày thi tự ẩn với học viên.', cols: ['center', 'date', 'date2', 'close', 'note'], one: 'đợt thi' }
     ] },
     { g: 'Bạn đồng hành', ic: 'buddy', items: [
-      { id: 'BUDDIES', name: 'Tính cách & câu thoại', desc: 'Tên, phong cách, màu và câu thoại của các bé trong bài học (khi đúng, khi sai, combo...). Màu chính: tên và thẻ của bé. Màu nhấn toàn trang: khi học viên chọn bé này, nút chính, mục đang chọn, liên kết và khung chào Trang chủ đổi sang màu này; app tự chỉnh đậm nhạt để chữ luôn dễ đọc (tương phản AA), ô xem trước cho thấy màu thật sẽ dùng.', cols: ['name', 'style', 'color', 'accent'], one: 'bé' },
+      { id: 'BUDDIES', name: 'Tính cách & câu thoại', desc: 'Tên, phong cách, màu và câu thoại của các bé trong bài học (khi đúng, khi sai, combo...) và ở Nhà tiên tri (theo mức tỷ lệ đậu). Màu chính: tên và thẻ của bé. Màu nhấn toàn trang: khi học viên chọn bé này, nút chính, mục đang chọn, liên kết và khung chào Trang chủ đổi sang màu này; app tự chỉnh đậm nhạt để chữ luôn dễ đọc (tương phản AA), ô xem trước cho thấy màu thật sẽ dùng.', cols: ['name', 'style', 'color', 'accent'], one: 'bé' },
       { id: 'BUBBLES', name: 'Lời nhắn theo ngữ cảnh', desc: 'Câu hiện ở bong bóng góc phải, theo tình huống, trang đang mở và giờ trong ngày.', one: 'tình huống' }
 
     ] },
     { g: 'Hướng dẫn học viên', ic: 'buddy', items: [
-      { id: 'TOUR', name: 'Tour hướng dẫn', desc: 'Bấm “Xem thử” để mở app và chạy ngay tour của trang đó (dùng bản nháp trên máy này). Các bước bé dẫn học viên làm quen app. Tour Trang chủ là tour chính (nên giữ khoảng 7 bước), tự chạy lần đầu vào app; Khóa học, Trong buổi học, Luyện tập, Thi thử có tour ngắn 2–3 bước, tự chạy lần đầu vào trang đó. Nút dấu hỏi trên thanh trên cùng mở lại tour của trang đang xem. Mỗi bước chọn trang, chỗ chỉ vào, tiêu đề, lời ngắn (1–2 câu) và biểu cảm của bé; tắt “Đang dùng” để ẩn bước. {be} = tên bé đang chọn, {pct} = mốc mở khóa buổi sau. Chỗ không có trên màn hình của học viên (vd. menu Tiến độ trên điện thoại) thì bước đó tự bỏ qua.', cols: ['title', 'page', 'at', 'on'], one: 'bước' },
+      { id: 'TOUR', name: 'Tour hướng dẫn', desc: 'Bấm “Xem thử” để mở app và chạy ngay tour của trang đó (dùng bản nháp trên máy này). Các bước bé dẫn học viên làm quen app. Tour Trang chủ là tour chính (nên giữ khoảng 7–8 bước), tự chạy lần đầu vào app; Khóa học, Trong buổi học, Luyện tập, Thi thử có tour ngắn 2–3 bước, tự chạy lần đầu vào trang đó. Nút dấu hỏi trên thanh trên cùng mở lại tour của trang đang xem. Mỗi bước chọn trang, chỗ chỉ vào, tiêu đề, lời ngắn (1–2 câu) và biểu cảm của bé; tắt “Đang dùng” để ẩn bước. {be} = tên bé đang chọn, {pct} = mốc mở khóa buổi sau. Chỗ không có trên màn hình của học viên (vd. menu Tiến độ trên điện thoại) thì bước đó tự bỏ qua.', cols: ['title', 'page', 'at', 'on'], one: 'bước' },
       { id: 'HINTS', name: 'Mẹo lần đầu', desc: 'Bấm “Xem thử mẹo” để mở một buổi học như học viên mới. Lần đầu học viên gặp một dạng câu hỏi (mã kind:…) hoặc một loại phần học (mã part:…), bé nói cách làm ngay trên câu đó; nút dấu hỏi cạnh nhãn dạng câu mở lại mẹo. Lời 1–2 câu, nói cách thao tác. Thêm dạng câu hoặc loại phần mới thì thêm mẹo ở đây với mã tương ứng (bài kiểm tra trước khi đăng bản mới sẽ báo nếu thiếu).', cols: ['name', 'id', 'on'], one: 'mẹo' },
       { id: 'pitch', name: 'Màn chọn bé lần đầu', href: '#/ban-dong-hanh', desc: 'Câu tự giới thiệu của từng bé: sửa ở Bạn đồng hành › Tính cách & câu thoại, ô “Câu tự giới thiệu”.' }
     ] },
@@ -118,7 +119,7 @@
     ] },
     { g: 'Cài đặt app', ic: 'sys', items: [
       { id: 'CONTACT', name: 'Thông tin trung tâm', desc: 'Tên công ty, hotline, email, website, các cơ sở. Hiện ở Hồ sơ (mục Liên hệ trung tâm) và ở bước chuyển khoản khi chưa có số tài khoản.' },
-      { id: 'RULES', name: 'Quy tắc học & điểm XP', desc: 'Mốc mở khóa phần và buổi, số tim, mục tiêu XP mặc định, lựa chọn số phút học, lượt giữ chuỗi, điểm XP từng việc, bật tắt tài khoản mẫu (dữ liệu demo tự làm mới mỗi ngày).' },
+      { id: 'RULES', name: 'Quy tắc học & điểm XP', desc: 'Mốc mở khóa phần và buổi, số tim, mục tiêu XP mặc định, lựa chọn số phút học, lượt giữ chuỗi, điểm XP từng việc, trọng số và các mốc của Nhà tiên tri (tỷ lệ đậu ở Trang chủ), bật tắt tài khoản mẫu (dữ liệu demo tự làm mới mỗi ngày).' },
       { id: 'PAYMENT', name: 'Thanh toán', desc: 'Tài khoản nhận chuyển khoản, tiền tố nội dung chuyển khoản, thời gian giữ đơn, các cách thanh toán hiện ở trang thanh toán (tắt “Đang dùng” để ẩn).', cols: ['short', 'name', 'on'], one: 'cách thanh toán' },
       { id: 'LESSON_RANKS', name: 'Danh hiệu cuối phần', desc: 'Danh hiệu ở màn cuối mỗi phần học, theo % hoạt động đúng. Dùng cho mọi phần (từ vựng, ngữ pháp, nói...), nên lời cần hợp với mọi kỹ năng.', cols: ['min', 'title', 'desc'], one: 'danh hiệu' },
       { id: 'uitext', name: 'Chữ trên giao diện', desc: 'Chữ ở trang chủ, nhãn độ khó, lý do phản ánh, mục đích thi trong đơn đăng ký thi.', keys: ['UI_TEXT', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES'] }
@@ -155,7 +156,9 @@
     RULES: { unlockPct: 'Mốc mở khóa (% hoạt động đúng)', hearts: 'Số tim mỗi phần', dailyGoal: 'Mục tiêu XP mặc định mỗi ngày', goalOptions: 'Lựa chọn mục tiêu XP (Hồ sơ)', planMins: 'Lựa chọn số phút học mỗi ngày (Lộ trình)',
       streakShields: 'Lượt giữ chuỗi tặng học viên mới', demoAccount: 'Tài khoản mẫu: người dùng có sẵn dữ liệu demo đầy đủ (tiến độ, câu sai, kết quả, đơn mua, hồ sơ thi...), tự làm mới mỗi ngày. Tắt khi chạy thật', xp: 'Điểm XP từng việc',
       right: 'Bài học: mỗi hoạt động đúng', combo: 'Bài học: thưởng combo (từ 3 câu đúng liền)', session: 'Xong buổi học', practiceQ: 'Luyện Đọc, Nghe: mỗi câu đúng', practiceSubmit: 'Luyện Viết, Nói: nộp bài',
-      drillWrong: 'Luyện theo dạng câu: câu sai vẫn được', drillBonus: 'Luyện nhanh 5 phút: thưởng khi xong', mockQ: 'Thi thử: mỗi câu đúng', mockDone: 'Thi thử: thưởng khi nộp đủ' },
+      drillWrong: 'Luyện theo dạng câu: câu sai vẫn được', drillBonus: 'Luyện nhanh 5 phút: thưởng khi xong', mockQ: 'Thi thử: mỗi câu đúng', mockDone: 'Thi thử: thưởng khi nộp đủ',
+      odds: 'Nhà tiên tri: dự đoán tỷ lệ đậu (Trang chủ)', wScore: 'Trọng số: điểm các bài gần đây so với mốc mục tiêu', wProgress: 'Trọng số: tiến độ khóa', wHabit: 'Trọng số: học đều theo lịch (14 ngày gần nhất)', wTime: 'Trọng số: lộ trình kịp trước ngày thi',
+      minTests: 'Số bài có chấm điểm tối thiểu để bé dự đoán', recent: 'Lấy bao nhiêu bài gần nhất để tính điểm', lv1: 'Mốc 1 (%): từ đây đổi sang câu thoại mức trung bình', lv2: 'Mốc 2 (%): câu thoại mức khá', lv3: 'Mốc 3 (%): câu thoại mức cao' },
     PAYMENT: { bankName: 'Ngân hàng', accountNo: 'Số tài khoản', accountName: 'Chủ tài khoản', refPrefix: 'Tiền tố nội dung chuyển khoản', holdMins: 'Giữ đơn (phút)', methods: 'Cách thanh toán',
       on: 'Đang dùng', short: 'Tên ngắn (nút chọn)', name: 'Tên đầy đủ', sub: 'Hướng dẫn dưới nút', ic: 'Biểu tượng (bank, wallet, card)', id: 'Mã hệ thống (không đổi)' },
     LESSON_RANKS: { min: 'Từ % đúng', title: 'Danh hiệu', desc: 'Lời nhận xét' },
@@ -182,7 +185,8 @@
   };
   const LINE_KIND = {
     hi: 'Lời chào', think: 'Khi đang làm bài', ok: 'Khi trả lời đúng', combo: 'Khi đạt combo', no: 'Khi trả lời sai', tease: 'Nhắc nhở sau câu sai', cry: 'Khi hết tim',
-    win: 'Khi hoàn thành tốt', meh: 'Khi chưa đạt', write: 'Sau bài luyện gõ', tutor: 'Mời hỏi Tutor',
+    win: 'Khi hoàn thành tốt', meh: 'Khi chưa đạt',
+    odds0: 'Nhà tiên tri: tỷ lệ đậu thấp (dưới mốc 1) · {n} = tỷ lệ', odds1: 'Nhà tiên tri: tỷ lệ đậu trung bình (mốc 1 đến dưới mốc 2) · {n} = tỷ lệ', odds2: 'Nhà tiên tri: tỷ lệ đậu khá (mốc 2 đến dưới mốc 3) · {n} = tỷ lệ', odds3: 'Nhà tiên tri: tỷ lệ đậu cao (từ mốc 3) · {n} = tỷ lệ', oddsWait: 'Nhà tiên tri: chưa đủ dữ liệu · {n} = số bài cần làm thêm', write: 'Sau bài luyện gõ', tutor: 'Mời hỏi Tutor',
     wrongStreak: 'Vừa sai 2 câu liền', rush: 'Làm vội mà sai nhiều (3/6 câu gần nhất)', slowWrong: 'Chậm và còn sai ở một dạng · {t} = tên dạng', slowOk: 'Đúng nhưng chậm ở một dạng · {t} = tên dạng', lowHeart: 'Còn 1 tim', sessionDone: 'Vừa xong buổi học', weak: 'Dạng câu đang yếu · {t} = tên dạng', expiry: 'Khóa sắp hết hạn · {c} = khóa, {d} = số ngày',
     back: 'Lâu rồi chưa học', streak: 'Đang giữ chuỗi ngày · {n} = số ngày', home: 'Ở Trang chủ', practice: 'Ở Luyện tập', mock: 'Ở Thi thử', modules: 'Ở các module', notebook: 'Ở Sổ tay',
     progress: 'Ở Tiến độ', course: 'Ở trang khóa học', profile: 'Ở Hồ sơ', morning: 'Buổi sáng (5–11 giờ)', noon: 'Buổi trưa (11–14 giờ)', afternoon: 'Buổi chiều (14–18 giờ)',

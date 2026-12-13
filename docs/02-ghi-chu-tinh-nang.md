@@ -131,6 +131,13 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Mô tả:** Từ ngày thi, mục tiêu, số phút mỗi ngày và các ngày học trong tuần, chia việc còn lại (buổi học, đề luyện theo kỹ năng yếu, thi thử, Luyện nhanh) ra từng ngày. Việc hôm nay chốt lúc mở app trong ngày; việc chưa xong dồn sang ngày sau.
 - **File chính:** `src/js/views/plan.js` (URL `#/lo-trinh`).
 - **Dữ liệu:** `S.plan` (`mins`, `wd`, `tasks`, `tick`…), `S.profile.examDate`, `S.profile.target`.
+- **Nhà tiên tri (13/12/2026):** hàng dưới thẻ Việc hôm nay ở Trang chủ, ô tỷ lệ cùng kiểu và thẳng cột với ô đếm ngày thi. Bé đang chọn (theo tên học viên đặt) đoán **tỷ lệ đậu bậc mục tiêu** kèm câu thoại theo mức, mục "Dựa vào gì?" mở ra từng yếu tố (thanh, % đạt, phần trăm tính vào tổng, câu giải thích). `A.passOdds()` trong `plan.js`:
+  - **Điểm làm đề** (mặc định 55%): trung bình các bài VSTEP có chấm điểm gần nhất (`RULES.odds.recent`, mặc định 6; thi thử tính gấp đôi; bỏ APTIS và đề A2) so với mốc của bậc mục tiêu trong bảng **Quy đổi điểm VSTEP** (admin). Đúng mốc = 50%, hơn 1 điểm ≈ 80%, kém 1 điểm ≈ 20% (logistic, độ dốc 0,72).
+  - **Tiến độ khóa** (20%): số buổi đã xong / tổng buổi khóa chính. **Học đều theo lịch** (10%): ngày có học / ngày học theo lịch (Lộ trình) trong 14 ngày qua. **Lộ trình kịp** (15%): phần việc còn lại xếp kịp trước ngày thi / tổng việc còn lại.
+  - Kết quả làm tròn, giới hạn 1–99% (không bao giờ hứa 100%). Chưa đủ `RULES.odds.minTests` bài (mặc định 2) thì hiện "?" + câu `oddsWait`, nói rõ cần làm thêm mấy bài và nút Làm đề luyện; không đưa số.
+  - Câu thoại: `BUDDIES.*.lines.odds0`…`odds3` (theo mốc `lv1`/`lv2`/`lv3` = 40/70/90%), `oddsWait`; `{n}` = tỷ lệ (hoặc số bài cần thêm). Biểu cảm bé: sad / think / ok / win theo mức. Câu đổi mỗi ngày.
+  - Admin: câu thoại ở Bạn đồng hành › Tính cách & câu thoại; trọng số, số bài tối thiểu, các mốc ở Cài đặt app › Quy tắc học & điểm XP › Nhà tiên tri. Bản nháp / bản xuất bản cũ thiếu nhóm mới thì tự lấy từ code (`A.contentFill` trong `content.js`).
+  - Tour: bước `odds` ngay sau bước Việc hôm nay.
 
 ### 11. Tiến độ, streak, XP
 - **Mô tả:** Trang Tiến độ theo khóa; lịch chuỗi ngày học (bấm ô 🔥) có khiên giữ chuỗi; bảng XP (bấm ô tia sét): vòng mục tiêu hôm nay, cột 7 ngày, cách kiếm điểm.
@@ -301,7 +308,7 @@ Nguyên tắc: mỗi đoạn chữ phải hợp với người đọc thật (h�
 
 ## Tour hướng dẫn, chọn bé lần đầu, mẹo theo dạng bài (13/12/2026)
 
-- **Tour chính (Trang chủ, 7 bước):** mở đầu bằng **màn chọn bé**: 3 bé tự giới thiệu đúng tính cách (câu `pitch` trong `BUDDIES`), bấm bé nào là áp ngay tên, màu nhấn và giọng của bé đó để xem thử; nút “Chọn Bé …” hoặc “Để sau” (giữ bé đang chọn, mặc định Bé Cam). Bé được chọn dẫn tiếp: Học tiếp, Việc hôm nay, các khu của app (cả menu một bước), chuỗi ngày và XP, nhắn Tutor, nút dấu hỏi. Lý do rút từ 14 còn 7 bước: học viên mới chỉ nhớ vài chỗ chính, chi tiết từng khu để dành lúc lần đầu mở khu đó.
+- **Tour chính (Trang chủ, 8 bước, thêm bước Nhà tiên tri 13/12):** mở đầu bằng **màn chọn bé**: 3 bé tự giới thiệu đúng tính cách (câu `pitch` trong `BUDDIES`), bấm bé nào là áp ngay tên, màu nhấn và giọng của bé đó để xem thử; nút “Chọn Bé …” hoặc “Để sau” (giữ bé đang chọn, mặc định Bé Cam). Bé được chọn dẫn tiếp: Học tiếp, Việc hôm nay, Nhà tiên tri (tỷ lệ đậu), các khu của app (cả menu một bước), chuỗi ngày và XP, nhắn Tutor, nút dấu hỏi. Lý do rút từ 14 còn 7 bước: học viên mới chỉ nhớ vài chỗ chính, chi tiết từng khu để dành lúc lần đầu mở khu đó.
 - **Tour ngắn từng trang (2–3 bước, tự chạy lần đầu vào trang):** Khóa học (danh sách buổi, tab thông tin, Sổ câu sai), Trong buổi học (thẻ tiến trình và tim, danh sách buổi/phần, Sổ tay), Luyện tập (Luyện nhanh 5 phút, điểm mạnh yếu, Bộ đếm), Thi thử (luật thi như thật, Sổ câu sai).
 - **Mẹo lần đầu theo dạng bài:** lần đầu gặp một dạng câu hỏi (12 question template + Flashcard, Lý thuyết, Lời thoại, Gõ đáp án, Luyện nói, Luyện viết) hoặc một loại phần học (Vocabulary, Noticing, Grammar, Practice, luyện dạng đề, Nghe, Đọc, Viết, Nói, Chữa lỗi, Chiến lược), bé nói 1–2 câu cách làm ngay trên câu đó, thay câu cổ vũ thường lệ, có nút “Đã hiểu”. Không che màn hình. Nút dấu hỏi cạnh nhãn dạng câu (buổi học và đề luyện) mở lại mẹo bất cứ lúc nào.
 - **Xem lại:** nút dấu hỏi trên thanh trên cùng (và trên thanh buổi học) mở tour của trang đang xem; trang không có tour riêng thì mở tour chính.

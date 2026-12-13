@@ -20,6 +20,7 @@
     resume: { name: 'Trang chủ: nút Học tiếp' },
     buddy: { name: 'Trang chủ: chọn bé đồng hành' },
     today: { name: 'Trang chủ: Việc hôm nay' },
+    odds: { name: 'Trang chủ: Nhà tiên tri (tỷ lệ đậu)' },
     courses: { name: 'Menu: Khóa học', side: 'right' },
     practice: { name: 'Menu: Luyện tập', side: 'right' },
     mock: { name: 'Menu: Thi thử', side: 'right' },

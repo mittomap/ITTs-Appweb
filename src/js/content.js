@@ -34,7 +34,16 @@
   try { draft = JSON.parse(localStorage.getItem('itts-admin-draft') || '{}') || {}; if (!isO(draft)) draft = {}; } catch (e) { draft = {}; }
   /* Bật "Quyền admin" trên app thì luôn dùng bản nháp để sửa trực tiếp */
   const preview = localStorage.getItem('itts-admin-preview') !== '0' || localStorage.getItem('itts-admin-mode') === '1';
-  const apply = (src) => Object.keys(src).forEach((k) => { if (KEYS.includes(k) && A.contentOK(k, src[k])) A[k] = clone(src[k]); });
+  /* Mục mới thêm vào code sau khi admin đã lưu bản nháp / xuất bản (vd. nhóm câu thoại mới của bé, quy tắc mới) thì lấy từ nội dung gốc,
+     để bản đã lưu không làm mất mục mới, và trang quản trị vẫn hiện mục đó để sửa */
+  const FILL0 = { BUDDIES: clone(A.BUDDIES || {}), RULES: clone(A.RULES || {}) };
+  A.contentFill = (k, v, def) => {
+    def = def || FILL0[k]; if (!def || !isO(v)) return v; v = clone(v);
+    if (k === 'BUDDIES') Object.keys(def).forEach((id) => { const L = v[id] && v[id].lines, D = def[id] && def[id].lines; if (isO(L) && isO(D)) Object.keys(D).forEach((t) => { if (!isA(L[t])) L[t] = clone(D[t]); }); });
+    if (k === 'RULES') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = clone(def[r]); else if (isO(def[r]) && isO(v[r])) Object.keys(def[r]).forEach((x) => { if (v[r][x] == null) v[r][x] = def[r][x]; }); });
+    return v;
+  };
+  const apply = (src) => Object.keys(src).forEach((k) => { if (KEYS.includes(k) && A.contentOK(k, src[k])) A[k] = A.contentFill(k, src[k]); });
   /* Khóa đã bỏ (IELTS): bản nháp / bản xuất bản cũ còn giữ thì lọc đi */
   const GONE = (id) => /^ielts-/.test(String(id || ''));
   const prune = () => { if (Array.isArray(A.COURSES)) A.COURSES = A.COURSES.filter((c) => !(c && (GONE(c.id) || c.exam === 'IELTS'))); ['SYLLABUS', 'COURSE_INFO', 'COURSE_SESSIONS'].forEach((k) => { const o = A[k]; if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).forEach((id) => { if (GONE(id)) delete o[id]; }); }); if (A.EXAMS && A.EXAMS.IELTS) delete A.EXAMS.IELTS; if (A.PATHS && A.PATHS.IELTS) delete A.PATHS.IELTS; };
