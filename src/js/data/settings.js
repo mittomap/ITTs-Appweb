@@ -10,7 +10,9 @@
     planMins: [30, 45, 60, 90, 120], /* lựa chọn số phút học mỗi ngày trong Lộ trình */
     streakShields: 1, /* lượt giữ chuỗi tặng sẵn cho học viên mới */
     demoAccount: true, /* bản demo: người dùng có sẵn dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày (src/js/demo.js). Tắt khi chạy thật */
-    xp: { right: 10, combo: 5, session: 20, practiceQ: 5, practiceSubmit: 20, drillWrong: 1, drillBonus: 10, mockQ: 3, mockDone: 40 }
+    xp: { right: 10, combo: 5, session: 20, practiceQ: 5, practiceSubmit: 20, drillWrong: 1, drillBonus: 10, mockQ: 3, mockDone: 40 },
+    /* Nhà tiên tri (thẻ Việc hôm nay ở Trang chủ): trọng số từng yếu tố khi tính tỷ lệ đậu, số bài có chấm điểm tối thiểu, các mốc đổi câu thoại */
+    odds: { wScore: 55, wProgress: 20, wHabit: 10, wTime: 15, minTests: 2, recent: 6, lv1: 40, lv2: 70, lv3: 90 }
   };
   /* Thanh toán: tài khoản nhận tiền và các cách thanh toán. id của cách thanh toán là mã hệ thống (bank, momo, zalopay, vnpay), không đổi */
   /* Ngân hàng, số tài khoản, chủ tài khoản: trung tâm chưa công bố công khai, để trống cho admin điền (app báo "đang cập nhật" và chỉ hotline) */
@@ -57,6 +59,7 @@
     { at: 'resume', title: 'Học tiếp bài đang dở', text: 'Bấm đây để vào đúng buổi bạn đang học. Mỗi buổi gồm nhiều hoạt động ngắn, làm lần lượt từng trang.', mood: 'ok', on: true },
     { at: 'buddy', title: 'Chọn bạn đồng hành', text: 'Mỗi bé một tính cách. Bé cổ vũ khi bạn làm đúng và nhắc bài khi bạn sai. Đổi bé lúc nào cũng được.', mood: 'hi', on: true },
     { at: 'today', title: 'Việc hôm nay', text: 'App chia sẵn việc từng ngày đến ngày thi. Làm hết việc hôm nay là bạn đang đi đúng lộ trình.', mood: 'think', on: true },
+    { at: 'odds', title: 'Nhà tiên tri {be}', text: 'Mình đoán tỷ lệ bạn đậu mục tiêu từ điểm làm đề, tiến độ khóa, độ đều đặn và lộ trình. Bấm “Dựa vào gì?” để xem chi tiết.', mood: 'think', on: true },
     { at: 'courses', title: 'Khóa học', text: 'Các khóa VSTEP, APTIS của bạn và danh sách buổi học. Làm đúng từ {pct}% là mở buổi sau.', mood: 'ok', on: true },
     { at: 'practice', title: 'Luyện tập', text: 'Luyện riêng Nghe, Đọc, Viết, Nói và từng dạng câu. Câu làm sai tự vào Sổ câu sai để ôn lại.', mood: 'think', on: true },
     { at: 'mock', title: 'Thi thử', text: 'Làm đề đủ kỹ năng, bấm giờ như thi thật. Xong có điểm quy đổi và lời giải từng câu.', mood: 'think', on: true },
@@ -74,6 +77,7 @@
   const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
   A.rule = (k) => { const R = A.RULES || {}; return k in DEF.RULES && typeof DEF.RULES[k] === 'number' ? num(R[k], DEF.RULES[k]) : R[k] != null ? R[k] : DEF.RULES[k]; };
   A.xpRule = (k) => num(((A.RULES || {}).xp || {})[k], DEF.RULES.xp[k]);
+  A.oddsRule = (k) => num(((A.RULES || {}).odds || {})[k], DEF.RULES.odds[k]);
   A.passPct = () => Math.max(0, Math.min(100, A.rule('unlockPct')));
   A.pass = () => A.passPct() / 100;
   A.dailyGoal = (p) => +(p && p.dailyGoal) || A.rule('dailyGoal');

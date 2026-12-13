@@ -101,6 +101,50 @@
       ${today && t.manual ? `<button class="btn btn-sm b-o pl-tick" data-ptick="${esc(t.key)}" aria-pressed="${ok}">${ok ? 'Đã xong' : 'Đánh dấu xong'}</button>` : ''}${today && !ok ? `<a class="btn btn-sm b-r" href="${t.href}">Làm</a>` : ''}</li>`;
   }
 
+  /* Nhà tiên tri: tỷ lệ đậu mục tiêu, tính từ dữ liệu thật của học viên. Trọng số, số bài tối thiểu, các mốc đổi câu thoại ở RULES.odds (admin).
+     - Điểm: trung bình các bài VSTEP có chấm điểm gần nhất (thi thử tính gấp đôi) so với mốc của bậc mục tiêu trong bảng Quy đổi điểm VSTEP;
+       đúng mốc = 50%, hơn mốc 1 điểm ≈ 80%, kém 1 điểm ≈ 20% (đường cong logistic).
+     - Tiến độ: số buổi đã xong / tổng buổi của khóa. Học đều: số ngày có học / số ngày học theo lịch trong 14 ngày qua.
+     - Lộ trình: phần việc còn lại xếp kịp trước ngày thi với số phút mỗi ngày đang chọn.
+     Chưa đủ số bài có chấm điểm thì không đưa ra số. */
+  const R = (k) => (A.oddsRule ? A.oddsRule(k) : 0);
+  const lvMin = (lv) => { const x = (A.VSTEP_LEVELS || []).find((r) => r && r.level === lv), m = x && String(x.band || '').replace(',', '.').match(/\d+(\.\d+)?/); return m ? +m[0] : { B1: 4, B2: 6, C1: 8.5 }[lv] || 6; };
+  const vstepTest = (t) => { if (t.score10 == null) return 0; const M = A.MOCKS.find((x) => x.id === t.id); if (M) return M.secs ? 0 : 2; const T = A.PRACTICE.find((x) => x.id === t.id); return T && A.examOf(T) === 'VSTEP' && A.courseOfT(T) !== 'vstep-a2' ? 1 : 0; };
+  A.passOdds = () => {
+    const tg = prof().target || 'B2', min = lvMin(tg), need = Math.max(1, R('minTests'));
+    const L = store.get().tests.map((t) => ({ t, w: vstepTest(t) })).filter((x) => x.w).sort((a, b) => new Date(b.t.date) - new Date(a.t.date)).slice(0, Math.max(need, R('recent')));
+    if (L.length < need) return { tg, min, wait: need - L.length, have: L.length };
+    const W = L.reduce((s, x) => s + x.w, 0), avg = L.reduce((s, x) => s + x.t.score10 * x.w, 0) / W;
+    const ses = A.VSTEP_SESSIONS || [], doneS = ses.filter((x) => A.sessionStats(x).done).length;
+    const pl = P(), act = store.get().activity || {}; let planned = 0, active = 0;
+    for (let i = 0; i < 14; i++) { const d = addD(parse(A.today()), -i); if (pl.wd.includes(d.getDay())) planned++; if (act[A.dayKey(d)]) active++; }
+    let fit = 1, left = 0, over = 0;
+    try { const pj = project(parse(A.today())); left = pj.days.reduce((s, o) => s + o.keys.filter((k) => /^(s|p|m1|m2):/.test(k)).length, 0); over = pj.over.length; fit = left + over ? left / (left + over) : 1; } catch (e) { /* bỏ qua */ }
+    const F = [
+      { k: 'score', w: R('wScore'), v: 1 / (1 + Math.exp(-(avg - min) / 0.72)), name: 'Điểm làm đề gần đây', note: `Trung bình ${avg.toFixed(1)}/10 của ${L.length} bài gần nhất (thi thử tính gấp đôi), mốc ${tg} là ${min.toFixed(1)}` },
+      { k: 'progress', w: R('wProgress'), v: ses.length ? doneS / ses.length : 0, name: 'Tiến độ khóa', note: `Đã xong ${doneS}/${ses.length} buổi` },
+      { k: 'habit', w: R('wHabit'), v: planned ? Math.min(1, active / planned) : 0, name: 'Học đều theo lịch', note: `Có học ${active}/${planned} ngày học theo lịch trong 14 ngày qua` },
+      { k: 'time', w: R('wTime'), v: fit, name: 'Lộ trình kịp trước ngày thi', note: over ? `Còn ${over} việc chưa xếp kịp với ${hm(pl.mins)} mỗi ngày` : 'Việc còn lại xếp vừa đủ đến ngày thi' }
+    ].filter((f) => f.w > 0);
+    const tw = F.reduce((s, f) => s + f.w, 0) || 1;
+    const pct = Math.max(1, Math.min(99, Math.round(F.reduce((s, f) => s + f.v * f.w, 0) / tw * 100)));
+    return { tg, min, pct, F: F.map((f) => Object.assign(f, { share: Math.round(f.w / tw * 100) })), lv: pct >= R('lv3') ? 3 : pct >= R('lv2') ? 2 : pct >= R('lv1') ? 1 : 0 };
+  };
+  const MOOD = ['sad', 'think', 'ok', 'win'];
+  function oddsBlock() {
+    let o; try { o = A.passOdds(); } catch (e) { return ''; }
+    const head = `<div class="eyebrow">Nhà tiên tri ${A.buddyName()}</div>`;
+    if (o.wait) return `<div class="pl-odds" data-tour-at="odds"><div class="pl-count pl-pct wait"><b>?</b><small>chưa đủ <br>dữ liệu</small></div>
+      <div class="po-body">${head}<div class="bd-say">${cam('think', 40)}<p>${A.line('oddsWait', 0, o.wait)}</p></div>
+      <p class="po-need muted">Để bé dự đoán tỷ lệ đậu ${esc(o.tg)}, cần ít nhất ${o.have + o.wait} bài VSTEP có chấm điểm (đề luyện Đọc, Nghe hoặc thi thử). Bạn mới có ${o.have} bài.</p>
+      <a class="btn btn-sm b-o" href="#/luyen-tap">Làm đề luyện ${icon.next(14)}</a></div></div>`;
+    const seed = Math.floor(Date.now() / 864e5);
+    return `<div class="pl-odds" data-tour-at="odds"><div class="pl-count pl-pct lv${o.lv}" role="img" aria-label="Tỷ lệ đậu ${esc(o.tg)} khoảng ${o.pct}%"><b>${o.pct}%</b><small>tỷ lệ đậu <br>${esc(o.tg)}</small></div>
+      <div class="po-body">${head}<div class="bd-say">${cam(MOOD[o.lv], 40)}<p>${A.line('odds' + o.lv, seed, o.pct)}</p></div>
+      <details class="po-why"><summary>Dựa vào gì?</summary><ul class="po-f">${o.F.map((f) => `<li><div class="po-fh"><b>${f.name}</b><span>Đạt ${Math.round(f.v * 100)}% · tính ${f.share}% tổng</span></div><div class="bar"><i style="width:${Math.round(f.v * 100)}%"></i></div><small>${esc(f.note)}</small></li>`).join('')}</ul>
+      <p class="muted po-note">Bé tính lại mỗi khi bạn làm bài. Đây là ước đoán để tham khảo, không phải kết quả thi.</p></details></div></div>`;
+  }
+
   /* Thẻ ở Trang chủ */
   A.planCard = () => {
     const days = A.examDays();
@@ -109,7 +153,7 @@
     const T = todayTasks(), n = T.filter(isDone).length, all = n === T.length;
     return `<section class="card pad pl-home" data-tour-at="today"><a class="pl-count" href="#/lo-trinh" aria-label="Còn ${days} ngày đến ngày thi, xem lộ trình"><b>${days}</b><small>ngày đến <br>ngày thi</small></a>
       <div class="pl-today"><div class="row"><div><div class="eyebrow">Việc hôm nay · ${n}/${T.length} xong</div><h3>${all ? 'Xong hết việc hôm nay rồi!' : 'Lộ trình hôm nay'}</h3></div><a class="btn b-link" href="#/lo-trinh">Xem cả lộ trình ›</a></div>
-      <ul class="pl-list">${T.map((t) => taskRow(t, true)).join('')}</ul>${P().miss ? `<p class="pl-miss">${icon.bulb(14)} Hôm trước còn ${P().miss} việc chưa xong, đã dồn sang các ngày tới.</p>` : ''}</div></section>`;
+      <ul class="pl-list">${T.map((t) => taskRow(t, true)).join('')}</ul>${P().miss ? `<p class="pl-miss">${icon.bulb(14)} Hôm trước còn ${P().miss} việc chưa xong, đã dồn sang các ngày tới.</p>` : ''}</div>${oddsBlock()}</section>`;
   };
 
   /* Bấm Đánh dấu xong cho việc không tự nhận biết được */

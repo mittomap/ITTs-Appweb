@@ -131,6 +131,13 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Mô tả:** Từ ngày thi, mục tiêu, số phút mỗi ngày và các ngày học trong tuần, chia việc còn lại (buổi học, đề luyện theo kỹ năng yếu, thi thử, Luyện nhanh) ra từng ngày. Việc hôm nay chốt lúc mở app trong ngày; việc chưa xong dồn sang ngày sau.
 - **File chính:** `src/js/views/plan.js` (URL `#/lo-trinh`).
 - **Dữ liệu:** `S.plan` (`mins`, `wd`, `tasks`, `tick`…), `S.profile.examDate`, `S.profile.target`.
+- **Nhà tiên tri (13/12/2026):** hàng dưới thẻ Việc hôm nay ở Trang chủ, ô tỷ lệ cùng kiểu và thẳng cột với ô đếm ngày thi. Bé đang chọn (theo tên học viên đặt) đoán **tỷ lệ đậu bậc mục tiêu** kèm câu thoại theo mức, mục "Dựa vào gì?" mở ra từng yếu tố (thanh, % đạt, phần trăm tính vào tổng, câu giải thích). `A.passOdds()` trong `plan.js`:
+  - **Điểm làm đề** (mặc định 55%): trung bình các bài VSTEP có chấm điểm gần nhất (`RULES.odds.recent`, mặc định 6; thi thử tính gấp đôi; bỏ APTIS và đề A2) so với mốc của bậc mục tiêu trong bảng **Quy đổi điểm VSTEP** (admin). Đúng mốc = 50%, hơn 1 điểm ≈ 80%, kém 1 điểm ≈ 20% (logistic, độ dốc 0,72).
+  - **Tiến độ khóa** (20%): số buổi đã xong / tổng buổi khóa chính. **Học đều theo lịch** (10%): ngày có học / ngày học theo lịch (Lộ trình) trong 14 ngày qua. **Lộ trình kịp** (15%): phần việc còn lại xếp kịp trước ngày thi / tổng việc còn lại.
+  - Kết quả làm tròn, giới hạn 1–99% (không bao giờ hứa 100%). Chưa đủ `RULES.odds.minTests` bài (mặc định 2) thì hiện "?" + câu `oddsWait`, nói rõ cần làm thêm mấy bài và nút Làm đề luyện; không đưa số.
+  - Câu thoại: `BUDDIES.*.lines.odds0`…`odds3` (theo mốc `lv1`/`lv2`/`lv3` = 40/70/90%), `oddsWait`; `{n}` = tỷ lệ (hoặc số bài cần thêm). Biểu cảm bé: sad / think / ok / win theo mức. Câu đổi mỗi ngày.
+  - Admin: câu thoại ở Bạn đồng hành › Tính cách & câu thoại; trọng số, số bài tối thiểu, các mốc ở Cài đặt app › Quy tắc học & điểm XP › Nhà tiên tri. Bản nháp / bản xuất bản cũ thiếu nhóm mới thì tự lấy từ code (`A.contentFill` trong `content.js`).
+  - Tour: bước `odds` ngay sau bước Việc hôm nay.
 
 ### 11. Tiến độ, streak, XP
 - **Mô tả:** Trang Tiến độ theo khóa; lịch chuỗi ngày học (bấm ô 🔥) có khiên giữ chuỗi; bảng XP (bấm ô tia sét): vòng mục tiêu hôm nay, cột 7 ngày, cách kiếm điểm.

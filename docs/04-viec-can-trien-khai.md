@@ -77,3 +77,9 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 - Khi có đăng nhập: lưu "đã xem tour" theo tài khoản trên máy chủ (hiện lưu trong trình duyệt, `itts-tour-seen`, đổi máy sẽ tự chạy lại một lần).
 - Tour hiện chỉ giới thiệu từ Trang chủ. Nếu cần hướng dẫn riêng trong buổi học hoặc phòng thi thử, dùng lại `A.tour` với danh sách bước riêng và gắn `data-tour-at` trong các màn đó.
 - Mọi thread sửa giao diện: giữ `data-tour-at` và cập nhật bước tour theo 03-mo-ta-van-hanh.md mục 11.
+
+## Nhà tiên tri tỷ lệ đậu (13/12/2026)
+- Công thức hiện là ước đoán theo luật (trọng số chỉnh ở admin). Khi có máy chủ và đủ dữ liệu kết quả thi thật của học viên, nên hiệu chỉnh độ dốc đường cong điểm và trọng số bằng dữ liệu đó (so tỷ lệ dự đoán với tỷ lệ đậu thật).
+- Điểm Viết, Nói hiện chưa có chấm thật nên chỉ điểm Đọc, Nghe và thi thử Nghe + Đọc vào phần Điểm làm đề. Khi có chấm Viết/Nói (giáo viên hoặc AI) thì đưa vào `vstepTest()` trong `plan.js`.
+- APTIS chưa có dự đoán riêng (Lộ trình hiện chỉ theo VSTEP).
+
