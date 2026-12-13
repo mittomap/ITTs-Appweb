@@ -350,7 +350,7 @@ Người quản trị app là nhân sự khác người dựng app, nên trang q
 - Logic chi tiết: docs/03 mục 13.
 
 ## Trang Khóa học: khóa đã sở hữu thu gọn, ưu đãi mua thêm, khóa gợi ý (13/12/2026)
-- **Khóa đã sở hữu thu gọn** (`A.courseCardMini`, pages.js): bìa thấp (ẩn trên điện thoại), tên, nhãn Đã sở hữu, số buổi đã mở + % tiến độ, nút Vào khóa học. Bỏ mô tả và bảng số buổi/mục tiêu/thang điểm (xem ở trang khóa, tab Thông tin khóa). Trang chủ vẫn dùng thẻ cũ.
+- **Khóa đã sở hữu thu gọn** (`A.courseCardMini`, pages.js): bìa thấp (ẩn trên điện thoại), tên, nhãn Đã sở hữu, ô thông tin gọn (mục tiêu, thang điểm, số buổi · phút mỗi buổi, hạn dùng theo gói đã mua), số buổi đã mở + % tiến độ, nút Vào khóa học. Bỏ mô tả dài. Các thẻ trong hàng (kể cả thẻ ưu đãi) cao bằng nhau, nút dồn đáy thẳng hàng. Trang chủ vẫn dùng thẻ cũ.
 - **Thẻ ưu đãi mua thêm** (`A.upsellCard`, `A.upsell()` ở account.js): nằm cuối hàng khóa đã sở hữu, chỉ hiện khi học viên có ít nhất 1 khóa. Khác hẳn thẻ đã mua: viền nét đứt đỏ, nền hồng nhạt, nhãn "Chưa mua · Ưu đãi riêng cho bạn", nhãn "Giảm 50%", giá gạch, **đồng hồ đếm ngược** chạy từng giây, không có thanh tiến độ. Nút "Mua giá ưu đãi" mở trang thanh toán của khóa đó.
 - **Khóa được mời**: để Tự chọn thì lấy khóa chưa mua tiếp theo trong lộ trình (`A.PATHS`) sau khóa cao nhất đã có (tài khoản mẫu có B1, B2 → mời VSTEP Luyện đề); không còn thì khóa chưa mua cùng kỳ thi, rồi khóa chưa mua bất kỳ.
 - **Đếm ngược**: mặc định 72 giờ tính từ lần đầu học viên thấy thẻ (lưu `upsellSeen` trong dữ liệu học viên trên máy), hoặc ngày kết thúc chung nếu admin điền. Hết giờ: thẻ tự ẩn, trang thanh toán thôi giảm. Đồng hồ hiện ở thẻ ưu đãi, thẻ khóa ở Khóa học khác, trang khóa chưa có bài, và trang thanh toán.

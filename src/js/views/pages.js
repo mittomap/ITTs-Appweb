@@ -112,9 +112,11 @@
 
   /* Thẻ khóa thu gọn (trang Khóa học, mục Khóa đã sở hữu): bìa thấp, tên, tiến độ, nút vào học */
   A.courseCardMini = (c) => {
-    const p = A.courseProgress(c), has = A.courseHasLessons(c);
+    const p = A.courseProgress(c), has = A.courseHasLessons(c), it = A.account ? (A.account().items || []).find((x) => x.cid === c.id) : null;
+    const until = it && it.end ? (it.left > 0 ? A.fmtDate(it.end) : 'Đã hết hạn') : '—';
     return `<a class="course-card mini owned" href="#/khoa-hoc/${c.id}" data-tour-at="owned">${A.courseCover(c)}
       <div class="c-head"><h3>${esc(A.courseName(c))}</h3><span class="tag t-grn">${icon.check(13)} Đã sở hữu</span></div>
+      <div class="c-info"><div><small>Mục tiêu</small><b>${esc(c.targetName)}</b></div><div><small>Thang điểm</small><b>${esc(c.band)}</b></div><div><small>Số buổi</small><b>${c.sessions} buổi · ${A.lessonMins(c)} phút</b></div><div><small>Hạn dùng</small><b${it && it.left <= 0 ? ' class="c-exp"' : ''}>${esc(until)}</b></div></div>
       ${has ? `<div class="stack c-prog" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${A.sessionsOf(c.id).length}/${c.sessions} buổi đã mở</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div>` : '<span class="muted c-prog" style="font-size:13px">Bài học đang được soạn, buổi nào xong sẽ mở ngay.</span>'}
       <span class="btn ${has ? 'b-r' : 'b-o'} c-go">${has ? 'Vào khóa học' : 'Xem khóa'} ${icon.next()}</span></a>`;
   };

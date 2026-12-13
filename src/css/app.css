@@ -2424,3 +2424,11 @@ button.tt-card:hover{border-color:var(--line2)}
 .dlg-skip .skip-edit{order:6;margin-top:2px}
 /* Đoạn chữ giữ chiều cao của bản dài nhất (A.keepH) */
 .keep-h{display:grid}.keep-h>span{grid-area:1/1}.keep-h>span[aria-hidden]{visibility:hidden}
+/* Hàng khóa đã sở hữu + ưu đãi: thẻ cao bằng nhau, phần dưới (tiến độ + nút / giá + nút) dồn đáy cho thẳng hàng */
+.grid.g-own{align-items:stretch}
+.course-card.mini .c-prog{margin-top:auto}
+.course-card.mini .c-info{padding:10px 12px;gap:8px 12px}
+.course-card.mini .c-info b{font-size:13px}
+.course-card.mini .c-info .c-exp{color:var(--redI)}
+.course-card.offer .price{margin-top:auto}
+.course-card.mini.owned .c-go{align-self:flex-end}
