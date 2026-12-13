@@ -48,6 +48,7 @@
     progress: () => '#/tien-do',
     profile: () => '#/ho-so',
     buddy: () => '#/ho-so/ban-dong-hanh',
+    titles: () => '#/ho-so/danh-hieu',
     examRegs: () => '#/dang-ky-thi',
     examRegNew: () => '#/dang-ky-thi/moi',
     examReg: (id) => '#/dang-ky-thi/' + id,

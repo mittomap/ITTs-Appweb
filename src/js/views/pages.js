@@ -50,7 +50,7 @@
       const days = st.profile.examDate ? Math.ceil((new Date(st.profile.examDate) - new Date(A.today())) / 864e5) : null;
       return `
       <section class="hero bd-hero">
-        <div><div class="eyebrow">${greet()}, ${esc(name)}</div><h2>${esc((A.UI_TEXT || {}).heroTitle || 'Hôm nay học gì nào?')}</h2>
+        <div><div class="eyebrow">${greet()}, ${esc(name)}</div>${A.titles ? A.titles.chip() : ''}<h2>${esc((A.UI_TEXT || {}).heroTitle || 'Hôm nay học gì nào?')}</h2>
           <p>${esc((A.UI_TEXT || {}).heroNote || '')} Khóa đang học: ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}${days != null && days >= 0 ? `, còn ${days} ngày đến ngày thi` : ''}.</p>
           <div class="acts"><a class="btn b-r" data-tour-at="resume" href="${A.url.lesson(ns.id)}">${ss.started ? 'Học tiếp' : 'Bắt đầu'} Buổi ${ns.no} →</a><a class="btn b-o" href="#/luyen-tap">Luyện tập</a></div></div>
         <div class="bd-stage" data-tour-at="buddy"><div class="bd-stage-top">${cam('hi', 112)}<p class="bd-bub">${A.buddyName()}: ${A.line('hi', new Date().getDate())}</p></div>${A.buddyChips('stage')}<a class="b-link bd-more" href="#/ho-so/ban-dong-hanh">Xem phong cách từng bé ›</a></div>
@@ -89,7 +89,7 @@
     const foot = !c.owned
       ? `<div class="price"><div class="pr-l">${A.planPrice()}<small class="muted">${c.sessions} buổi · khoảng ${A.lessonMins(c)} phút/buổi</small></div><span class="pr-acts">${A.cart && A.cart.has(c.id) ? `<span class="btn btn-sm b-o co-incart" role="button" data-gocart>${icon.check(14)} Trong giỏ</span>` : `<span class="btn btn-sm b-o pr-cart" role="button" data-addcart="${c.id}" aria-label="Thêm ${esc(A.courseName(c))} vào giỏ" title="Thêm vào giỏ">${icon.cart(16)}<span class="vh">Thêm vào giỏ</span></span>`}<span class="btn b-r btn-sm" role="button" data-checkout="${c.id}">Mua ngay</span></span></div>`
       : A.courseHasLessons(c)
-        ? `<div class="stack" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${A.sessionsOf(c.id).length} buổi đã mở · ${A.upcomingOf(c.id).length} buổi sắp mở</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div><span class="btn b-r c-go">Vào khóa học ${icon.next()}</span>`
+        ? `<div class="stack" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${A.sessionsOf(c.id).length} buổi đã mở · ${A.upcomingOf(c.id).length} buổi sắp mở</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div>${c.owned && A.titles ? A.titles.hint(c.id) : ''}<span class="btn b-r c-go">Vào khóa học ${icon.next()}</span>`
         : `<div class="stack" style="gap:10px;margin-top:auto"><span class="muted" style="font-size:13px">Bài học trên app đang được soạn, buổi nào xong sẽ mở ngay.</span><span class="btn b-o c-go">Xem khóa ${icon.next()}</span></div>`;
     return `<a class="course-card${c.owned ? ' owned' : ' other'}" href="#/khoa-hoc/${c.id}">${A.courseCover(c)}
       <div class="c-head"><h3>${esc(A.courseName(c))}</h3>${status}</div>
@@ -171,7 +171,7 @@
         return `
         <section class="course-hero">
           <div><div class="row" style="justify-content:flex-start;gap:10px">${c.owned ? `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>` : '<span class="tag t-gray">Chưa mua · đang xem trước</span>'}<span class="tag t-gray">${c.sessions} buổi · 2 giờ/buổi</span></div><div class="row" style="justify-content:flex-start;gap:14px;flex-wrap:nowrap;margin-top:10px">${A.levelBadge(c, true)}<h2 style="margin:0">${esc(A.courseName(c))}<small class="h-sub">${esc(c.targetName)} · ${esc(c.band)}</small></h2></div><p>${esc(c.short)} ${c.id === A.MAIN_COURSE ? 'Mỗi buổi gồm 5 phần: Vocabulary, Noticing, Grammar, Practice và VSTEP, kèm đáp án giải thích và tự đánh giá.' : 'Mỗi buổi gồm nhiều phần, đi lần lượt từng hoạt động, kèm đáp án giải thích và tự đánh giá.'}</p>
-            <div class="facts">${Object.keys(A.skillMeta).map((k) => { const m = A.skillMeta[k]; return `<span class="tag ${m.tag}">${icon[m.icon](14)} ${m.name}</span>`; }).join('')}</div>${c.owned ? '' : `<div class="acts co-buy">${A.cartBtn ? A.cartBtn(c) : ''}<button class="btn b-r" data-checkout="${c.id}">${icon.cart(18)} Mua khóa · ${A.money((A.coursePlans()[0] || {}).price || 0)}</button><span class="muted">Đang xem trước, mua để học đủ ${c.sessions} buổi</span></div>`}</div>
+            <div class="facts">${Object.keys(A.skillMeta).map((k) => { const m = A.skillMeta[k]; return `<span class="tag ${m.tag}">${icon[m.icon](14)} ${m.name}</span>`; }).join('')}</div>${c.owned && A.titles ? A.titles.hint(c.id) : ''}${c.owned ? '' : `<div class="acts co-buy">${A.cartBtn ? A.cartBtn(c) : ''}<button class="btn b-r" data-checkout="${c.id}">${icon.cart(18)} Mua khóa · ${A.money((A.coursePlans()[0] || {}).price || 0)}</button><span class="muted">Đang xem trước, mua để học đủ ${c.sessions} buổi</span></div>`}</div>
           <div class="ring lg" style="--p:${p}"><span>${p}%<small>hoàn thành</small></span></div>
         </section>
         <div class="row c-tabs"><div class="filters" role="group" aria-label="Mục" data-tour-at="course-tabs">${tabs.map((t) => `<button data-filter="${t[0]}" aria-pressed="${filter === t[0]}">${t[1]}</button>`).join('')}</div>${A.mistakes ? (() => { const w = A.mistakes.total(c.id); return `<a class="btn btn-sm b-o ws-link" data-tour-at="wrongbook" href="${A.url.mistakes(c.id)}">${icon.redo(15)} Sổ câu sai${w ? ` <i>${w}</i>` : ''}</a>`; })() : ''}</div>
@@ -281,7 +281,8 @@
     title: 'Hồ sơ', edit: () => (/ban-dong-hanh/.test(location.hash) ? '#/ban-dong-hanh' : '#/thong-tin-trung-tam'),
     html() {
       const p = store.get().profile;
-      return `<section class="card pad row" style="justify-content:flex-start;gap:18px"><span class="avatar">${esc((p.name || 'B').trim().charAt(0).toUpperCase())}</span><div><h2 style="font-size:22px">${esc(p.name || 'Học viên The Tutors')}</h2><p class="muted">Mục tiêu VSTEP ${esc(p.target)} · ${store.get().xp} XP</p></div></section>
+      return `<section class="card pad row" style="justify-content:flex-start;gap:18px"><span class="avatar">${esc((p.name || 'B').trim().charAt(0).toUpperCase())}</span><div><h2 style="font-size:22px">${esc(p.name || 'Học viên The Tutors')}</h2><p class="muted">Mục tiêu VSTEP ${esc(p.target)} · ${store.get().xp} XP</p>${A.titles ? A.titles.chip() : ''}</div></section>
+      ${A.titles ? A.titles.profileCard() : ''}
       ${A.accountTable()}${A.orderHistory ? A.orderHistory() : ''}
       ${A.examRegCard ? A.examRegCard() : ''}
       <section class="card pad stack" id="buddy"><div><h2 style="font-size:18px">Chọn bạn đồng hành</h2><p class="muted" style="font-size:14px">Bạn đồng hành khen, chọc và động viên bạn trong bài học, tập viết và thi thử. Mỗi bé một giọng, đổi lúc nào cũng được. Bạn có thể đặt tên riêng cho bé, tên mới hiện ở mọi lời thoại (lưu trên máy này).</p></div>${A.buddyCards()}</section>

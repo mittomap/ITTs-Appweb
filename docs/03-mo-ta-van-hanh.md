@@ -139,7 +139,7 @@ App học viên (hash route, tiếng Việt không dấu; tạo link bằng `A.u
 | `#/thi-thu`, `#/thi-thu/de-<n>` | Thi thử |
 | `#/module`, `#/module/<tu-vung|luyen-go|nghe-chep|nhin-tranh|shadowing|cau-mau>[/...]` | Module |
 | `#/tien-do` | Tiến độ |
-| `#/ho-so`, `#/ho-so/ban-dong-hanh` | Hồ sơ, Bạn đồng hành |
+| `#/ho-so`, `#/ho-so/ban-dong-hanh`, `#/ho-so/danh-hieu` | Hồ sơ, Bạn đồng hành, Bộ sưu tập danh hiệu |
 | `#/dang-ky-thi`, `/moi`, `/<mã>`, `/<mã>/sua` | Đăng ký thi |
 | `#/thanh-toan/<mã khóa>`, `#/thanh-toan`, `#/thanh-toan/don-hang/<mã đơn>`, `#/gio-hang` | Thanh toán (mô phỏng), biên nhận đơn, giỏ hàng |
 
@@ -168,6 +168,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `account`, `mentor`, `mentorAskDay` | Thời hạn, gói đã mua (dữ liệu mẫu), Mentor |
 | `orders`, `cart`, `ownedCourses`, `buyer`, `gradePacks` | Giỏ hàng; đơn mua qua trang thanh toán (lịch sử mua, biên nhận), khóa đã mua, thông tin người mua lần trước, lượt chấm bài đã mua. `sessionStorage itts-checkout`: giỏ đang thanh toán |
 | `buddy`, `buddyNames`, `tutorMsgs`, `profile.bdTheme` | Bạn đồng hành; `bdTheme` = `brand` thì giữ màu đỏ chuẩn, còn lại màu nhấn theo bé (`html[data-bd][data-bdt]`, biến `--bac*` do `A.applyBuddyTheme` tính từ `BUDDIES.*.accent`) |
+| `titles` | Danh hiệu: `got` = `{ mã: ngày nhận }`, `wear` = mã danh hiệu đang đeo (`titles.js`). Trạng thái đạt luôn tính lại từ `lessons`, `tests`; `got` chỉ để biết đã chúc mừng chưa và ngày nhận |
 | `unlockAll`, `mig2` | Cờ mở khóa hết, cờ chuyển đổi dữ liệu |
 
 **Khóa khác**
@@ -274,3 +275,15 @@ Cùng bộ máy với tour học viên (mục 11): cùng quy tắc tự chạy l
 - **Kiểm tra:** `scripts/smoke-test.js` mở từng trang admin có hướng dẫn, báo `FAIL hướng dẫn admin <trang>: thiếu <mã>`, kiểm tra nút dấu hỏi, tour chính, nút Xem thử và ngăn nhúng.
 - **Xem thử như người quản trị mới:** nút Xem thử trong admin, hoặc `admin.html?tour=<trang>#/...` (`main`, `soan`, `edit`, `reports`, `examregs`, `examreg`, `publish`, `pace`), hoặc xóa `itts-admtour-state` trong localStorage.
 
+
+## 13. Danh hiệu sưu tầm: logic và giữ đồng bộ
+
+- **File:** logic và trang ở `src/js/titles.js`; dữ liệu mặc định `A.COURSE_TITLES` trong `src/js/data/settings.js`; admin › nhóm **Danh hiệu** (`COURSE_TITLES`, cùng nhóm với Danh hiệu cuối phần `LESSON_RANKS`); CSS `.tt-*` cuối `src/css/app.css`.
+- **Điều kiện** (`rule`): `ses` số buổi xong, `pct` % số buổi của một khóa, `done` xong trọn khóa, `ace` xong khóa với trung bình % đúng, `count` số khóa xong, `mock` điểm cao nhất một đề thi thử (thang 10). `course`/`exam` giới hạn khóa, kỳ thi. Tổng buổi của khóa = buổi đã mở trên app + buổi sắp mở (`A.upcomingOf`), nên khóa còn buổi chưa soạn thì chưa tính là xong. Buổi xong = `lessons[id].done` (đã gửi Tự đánh giá).
+- **Khi nào chúc mừng:** sau khi bấm Hoàn thành buổi (`lesson.js`, đi trước gợi ý Mentor), sau khi lưu kết quả thi thử (`store.addTest` với `skill: 'mock'`), và mỗi lần vẽ một trang không phải màn toàn trang (`app.js` render). Không hiện khi tour đang chạy, khi đang có hộp thoại khác, hoặc khi trang đang chặn thoát (bài đang làm); lúc đó để lần sau, chưa ghi nhận. Nhận nhiều cái cùng lúc thì chúc mừng cái lớn nhất (đếm khóa, học bá, xong khóa theo kỳ thi...), cái còn lại ghi nhận và báo số lượng.
+- **Lần đầu** (chưa có `titles`, kể cả dữ liệu mẫu): ghi nhận lặng lẽ những cái đã đủ, đeo cái cuối cùng, không bật chúc mừng.
+- **Đổi mã `id`** của một danh hiệu làm học viên mất ngày nhận (vẫn tự đạt lại nếu đủ điều kiện, và sẽ được chúc mừng lại).
+- **Gợi ý trên thẻ khóa:** khóa đã sở hữu, đã học từ `RULES.titleHint`% số buổi (mặc định 80) thì hiện "Còn n buổi nữa là nhận danh hiệu ...", chọn danh hiệu theo khóa gần nhất chưa nhận.
+- **Chia sẻ ảnh:** vẽ ảnh 1080×1080 bằng canvas (font Lexend của trang), điện thoại có bảng chia sẻ thì chia sẻ file, máy tính thì tải ảnh `danh-hieu-<mã>.png`.
+- **Sửa trên app:** bật Sửa trực tiếp, ở trang Danh hiệu bấm **Sửa trang này** (mở admin `#/danh-hieu-suu-tam`); khi bật Sửa trực tiếp, thẻ danh hiệu chưa đạt cũng bấm được để xem trước màn nhận danh hiệu.
+- **Tour:** trang `titles` (2 bước, `titles-wear`, `titles-grid`); smoke test kiểm chỗ chỉ ở `#/ho-so/danh-hieu`.

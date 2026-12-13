@@ -117,11 +117,14 @@
     { g: 'Hướng dẫn người quản trị', ic: 'buddy', items: [
       { id: 'ADMIN_TOUR', name: 'Hướng dẫn trang quản trị', desc: 'Hướng dẫn cho người quản trị mới (chính trang này). Bảng điều khiển có tour chính, tự chạy lần đầu mở trang quản trị; trình soạn, trang sửa nội dung, Phản ánh, Hồ sơ đăng ký thi, Xuất bản, Nội dung cần xem lại có hướng dẫn ngắn, tự chạy lần đầu mở trang đó. Nút dấu hỏi trên thanh trên cùng mở lại hướng dẫn của trang đang xem. Mỗi bước: Trang, Chỉ vào, Tiêu đề, Lời 1–2 câu, Biểu cảm; tắt “Đang dùng” để ẩn. Chỗ không hiện trên màn hình lúc đó thì bước tự bỏ qua. Bấm “Xem thử” để chạy ngay hướng dẫn của trang đó với nội dung đang sửa (chưa cần lưu).', cols: ['page', 'title', 'at', 'on'], one: 'bước' }
     ] },
+    { g: 'Danh hiệu', ic: 'buddy', items: [
+      { id: 'COURSE_TITLES', name: 'Bộ sưu tập danh hiệu', desc: 'Danh hiệu học viên sưu tầm khi xong buổi, xong khóa hoặc đạt điểm thi thử. Đủ điều kiện là app hiện màn nhận danh hiệu (pháo giấy, bé chúc mừng, nút đeo và chia sẻ ảnh) ngay sau buổi học hoặc đề thi thử, không bật giữa lúc làm bài. Học viên xem ở Hồ sơ › Danh hiệu, chọn một danh hiệu để đeo cạnh tên. Mỗi danh hiệu: tên, lời chúc, hình (emoji), màu nền huy hiệu, điều kiện và mốc. “Chỉ tính khóa” / “Chỉ tính kỳ thi” để trống là tính mọi khóa. “Cách mở” để trống thì app tự viết theo điều kiện. Mã dùng để lưu danh hiệu đã nhận, hạn chế đổi. Tắt “Đang dùng” để ẩn. Mốc nhắc “còn n buổi nữa là nhận danh hiệu” trên thẻ khóa chỉnh ở Cài đặt app › Quy tắc học.', cols: ['title', 'rule', 'exam', 'on'], one: 'danh hiệu' },
+      { id: 'LESSON_RANKS', name: 'Danh hiệu cuối phần', desc: 'Lời nhận xét ở màn cuối mỗi phần học, theo % hoạt động đúng (không sưu tầm, không hiện ở Hồ sơ). Dùng cho mọi phần (từ vựng, ngữ pháp, nói...), nên lời cần hợp với mọi kỹ năng.', cols: ['min', 'title', 'desc'], one: 'danh hiệu' }
+    ] },
     { g: 'Cài đặt app', ic: 'sys', items: [
       { id: 'CONTACT', name: 'Thông tin trung tâm', desc: 'Tên công ty, hotline, email, website, các cơ sở. Hiện ở Hồ sơ (mục Liên hệ trung tâm) và ở bước chuyển khoản khi chưa có số tài khoản.' },
       { id: 'RULES', name: 'Quy tắc học & điểm XP', desc: 'Mốc mở khóa phần và buổi, số tim, mục tiêu XP mặc định, lựa chọn số phút học, lượt giữ chuỗi, điểm XP từng việc, trọng số và các mốc của Nhà tiên tri (tỷ lệ đậu ở Trang chủ), bật tắt tài khoản mẫu (dữ liệu demo tự làm mới mỗi ngày).' },
       { id: 'PAYMENT', name: 'Thanh toán', desc: 'Tài khoản nhận chuyển khoản, tiền tố nội dung chuyển khoản, thời gian giữ đơn, các cách thanh toán hiện ở trang thanh toán (tắt “Đang dùng” để ẩn).', cols: ['short', 'name', 'on'], one: 'cách thanh toán' },
-      { id: 'LESSON_RANKS', name: 'Danh hiệu cuối phần', desc: 'Danh hiệu ở màn cuối mỗi phần học, theo % hoạt động đúng. Dùng cho mọi phần (từ vựng, ngữ pháp, nói...), nên lời cần hợp với mọi kỹ năng.', cols: ['min', 'title', 'desc'], one: 'danh hiệu' },
       { id: 'uitext', name: 'Chữ trên giao diện', desc: 'Chữ ở trang chủ, nhãn độ khó, lý do phản ánh, mục đích thi trong đơn đăng ký thi.', keys: ['UI_TEXT', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES'] }
     ] },
     { g: 'Hệ thống', ic: 'sys', items: [
@@ -154,7 +157,7 @@
   /* Nhãn riêng theo khóa dữ liệu (cùng tên trường nhưng nghĩa khác) */
   const KF = {
     RULES: { unlockPct: 'Mốc mở khóa (% hoạt động đúng)', hearts: 'Số tim mỗi phần', dailyGoal: 'Mục tiêu XP mặc định mỗi ngày', goalOptions: 'Lựa chọn mục tiêu XP (Hồ sơ)', planMins: 'Lựa chọn số phút học mỗi ngày (Lộ trình)',
-      streakShields: 'Lượt giữ chuỗi tặng học viên mới', demoAccount: 'Tài khoản mẫu: người dùng có sẵn dữ liệu demo đầy đủ (tiến độ, câu sai, kết quả, đơn mua, hồ sơ thi...), tự làm mới mỗi ngày. Tắt khi chạy thật', xp: 'Điểm XP từng việc',
+      streakShields: 'Lượt giữ chuỗi tặng học viên mới', titleHint: 'Danh hiệu: khóa đã học từ bao nhiêu % số buổi thì thẻ khóa nhắc “còn n buổi nữa là nhận danh hiệu”', demoAccount: 'Tài khoản mẫu: người dùng có sẵn dữ liệu demo đầy đủ (tiến độ, câu sai, kết quả, đơn mua, hồ sơ thi...), tự làm mới mỗi ngày. Tắt khi chạy thật', xp: 'Điểm XP từng việc',
       right: 'Bài học: mỗi hoạt động đúng', combo: 'Bài học: thưởng combo (từ 3 câu đúng liền)', session: 'Xong buổi học', practiceQ: 'Luyện Đọc, Nghe: mỗi câu đúng', practiceSubmit: 'Luyện Viết, Nói: nộp bài',
       drillWrong: 'Luyện theo dạng câu: câu sai vẫn được', drillBonus: 'Luyện nhanh 5 phút: thưởng khi xong', mockQ: 'Thi thử: mỗi câu đúng', mockDone: 'Thi thử: thưởng khi nộp đủ',
       odds: 'Nhà tiên tri: dự đoán tỷ lệ đậu (Trang chủ)', wScore: 'Trọng số: điểm các bài gần đây so với mốc mục tiêu', wProgress: 'Trọng số: tiến độ khóa', wHabit: 'Trọng số: học đều theo lịch (14 ngày gần nhất)', wTime: 'Trọng số: lộ trình kịp trước ngày thi',
@@ -162,6 +165,7 @@
     PAYMENT: { bankName: 'Ngân hàng', accountNo: 'Số tài khoản', accountName: 'Chủ tài khoản', refPrefix: 'Tiền tố nội dung chuyển khoản', holdMins: 'Giữ đơn (phút)', methods: 'Cách thanh toán',
       on: 'Đang dùng', short: 'Tên ngắn (nút chọn)', name: 'Tên đầy đủ', sub: 'Hướng dẫn dưới nút', ic: 'Biểu tượng (bank, wallet, card)', id: 'Mã hệ thống (không đổi)' },
     LESSON_RANKS: { min: 'Từ % đúng', title: 'Danh hiệu', desc: 'Lời nhận xét' },
+    COURSE_TITLES: { id: 'Mã', title: 'Tên danh hiệu', desc: 'Lời chúc khi nhận', pic: 'Hình (emoji)', color: 'Màu nền huy hiệu', rule: 'Điều kiện', n: 'Mốc (số buổi, %, số khóa hoặc điểm tùy điều kiện)', course: 'Chỉ tính khóa', exam: 'Chỉ tính kỳ thi', how: 'Cách mở (để trống: app tự viết theo điều kiện)', on: 'Đang dùng' },
     CONTACT: { company: 'Tên công ty', brand: 'Tên thương hiệu', hotline: 'Hotline', email: 'Email', website: 'Website', facebook: 'Fanpage Facebook', branches: 'Các cơ sở' },
     UI_TEXT: { heroTitle: 'Tiêu đề lời chào', heroNote: 'Dòng giới thiệu dưới tiêu đề' },
     ADMIN_TOUR: { page: 'Trang', at: 'Chỉ vào', title: 'Tiêu đề', text: 'Lời hướng dẫn', mood: 'Biểu cảm của bé', on: 'Đang dùng' },
@@ -199,8 +203,10 @@
   const ENUM_NAME = { at: Object.fromEntries(Object.entries(A.TOUR_AT || {}).map(([k, v]) => [k, v.name])), mood: A.TOUR_MOODS || {}, page: Object.fromEntries(Object.entries(A.TOUR_PAGES || {}).map(([k, v]) => [k, v.name])) };
   /* Hướng dẫn trang quản trị: chỗ chỉ và trang riêng (src/js/data/admin-tour.js) */
   const ENUM_ADM = { at: Object.fromEntries(Object.entries(A.ADMIN_TOUR_AT || {}).map(([k, v]) => [k, v.name])), page: Object.fromEntries(Object.entries(A.ADMIN_TOUR_PAGES || {}).map(([k, v]) => [k, v.name])) };
-  const enumOf = (key, k) => (key === 'ADMIN_TOUR' && ENUM_ADM[k] ? [Object.keys(ENUM_ADM[k]), ENUM_ADM[k]] : [ENUM[k], ENUM_NAME[k]]);
-  const TOURISH = (key) => key === 'TOUR' || key === 'ADMIN_TOUR';
+  /* Bộ sưu tập danh hiệu: điều kiện, khóa, kỳ thi (giá trị rỗng = mọi khóa) */
+  const ENUM_TT = { rule: A.TITLE_RULES || {}, course: Object.assign({ '': 'Mọi khóa' }, Object.fromEntries((A.COURSES || []).map((c) => [c.id, A.courseName(c)]))), exam: { '': 'Mọi kỳ thi', VSTEP: 'VSTEP', APTIS: 'APTIS' } };
+  const enumOf = (key, k) => (key === 'ADMIN_TOUR' && ENUM_ADM[k] ? [Object.keys(ENUM_ADM[k]), ENUM_ADM[k]] : key === 'COURSE_TITLES' && ENUM_TT[k] ? [Object.keys(ENUM_TT[k]), ENUM_TT[k]] : [ENUM[k], ENUM_NAME[k]]);
+  const TOURISH = (key) => key === 'TOUR' || key === 'ADMIN_TOUR' || key === 'COURSE_TITLES';
   ENUM.at = Object.keys(ENUM_NAME.at); ENUM.mood = Object.keys(ENUM_NAME.mood); ENUM.page = Object.keys(ENUM_NAME.page);
   const LONG = ['text', 'sample', 'desc', 'prompt', 'ex', 'note', 'who', 'short', 'full', 'tip', 'audio', 'q', 'what', 'books', 'next', 'instr', 'focus'];
   /* Nhãn cho các bộ giá trị dạng hàng (mảng), theo vị trí trong dữ liệu */
@@ -268,7 +274,7 @@
   const SLUG = { dash: 'tong-quan', reports: 'phan-anh', COURSES: 'khoa-hoc', COURSE_INFO: 'gioi-thieu-khoa', SYLLABUS: 'lo-trinh-buoi', VSTEP_SESSIONS: 'noi-dung-buoi', examinfo: 'thong-tin-ky-thi',
     PRACTICE: 'de-luyen-tap', MOCKS: 'de-thi-thu', QTYPES: 'dang-cau-hoi', VTOPICS: 'bo-tu-vung', VOCAB_TOPICS: 'tu-theo-chu-de', flash: 'hinh-flashcard',
     MODULES: 'module', PIC_SETS: 'nhin-tranh', SHADOW: 'shadowing', PHRASES: 'cau-mau', COPY_EXTRA: 'bai-chep', APP_PLANS: 'goi-app', PROMOS: 'ma-gioi-thieu', mentor: 'mentor', pricing: 'gia-uu-dai',
-    CONTACT: 'thong-tin-trung-tam', RULES: 'quy-tac-hoc', PAYMENT: 'thanh-toan', LESSON_RANKS: 'danh-hieu', uitext: 'chu-giao-dien',
+    CONTACT: 'thong-tin-trung-tam', RULES: 'quy-tac-hoc', PAYMENT: 'thanh-toan', LESSON_RANKS: 'danh-hieu', COURSE_TITLES: 'danh-hieu-suu-tam', uitext: 'chu-giao-dien',
     examregs: 'ho-so-thi', pace: 'noi-dung-can-xem-lai', EXAM_CENTERS: 'don-vi-thi', EXAM_SESSIONS: 'lich-thi', BUDDIES: 'ban-dong-hanh', BUBBLES: 'loi-nhan', TOUR: 'tour-huong-dan', ADMIN_TOUR: 'huong-dan-quan-tri', HINTS: 'meo-lan-dau', publish: 'xuat-ban', history: 'lich-su' };
   const UNSLUG = { 'toc-do-hoc': 'pace' /* link cũ */ }; Object.keys(SLUG).forEach((k) => { UNSLUG[SLUG[k]] = k; });
   const slugOf = (id) => SLUG[id] || String(id).toLowerCase().replace(/_/g, '-');

@@ -434,7 +434,7 @@
     return {
       title: `Buổi ${S.no} - ${S.title}`,
       /* Quyền admin: mở đúng buổi/phần/hoạt động đang xem trong trình soạn */
-      /* Màn cuối phần (danh hiệu, mốc mở khóa) và màn hết tim: sửa ở Cài đặt app; còn lại mở đúng câu trong trình soạn */
+      /* Màn cuối phần (danh hiệu cuối phần: admin › Danh hiệu; mốc mở khóa: Cài đặt app) và màn hết tim; còn lại mở đúng câu trong trình soạn */
       edit: () => (L.part < NP && PS(L.part).qi >= S.parts[L.part].pages.length ? '#/danh-hieu' : L.part < NP && PS(L.part).hearts <= 0 ? '#/quy-tac-hoc' : '#/soan/khoa-hoc/' + CID + '/' + A.studioSi(CID, S) + (L.part < NP ? '/' + L.part + '/' + PS(L.part).qi : '')),
       full: true,
       path: () => A.url.lesson(sid, L.part),
@@ -457,7 +457,9 @@
             if (!L.done) { L.done = true; store.addXP(A.xpRule('session')); if (A.buddyEvent) A.buddyEvent('sessionDone'); A.toast('Hoàn thành buổi ' + S.no + '! +20 XP'); } else A.toast('Đã lưu tự đánh giá');
             store.save(); draw();
             /* Có câu hỏi cho giáo viên: gợi ý gói Mentor (mỗi ngày 1 lần) */
-            if (L.notes.length && A.mentorUpsell) setTimeout(() => A.mentorUpsell(L.notes.length), 350);
+            /* Vừa đủ điều kiện danh hiệu (vd. xong buổi cuối khóa): màn nhận danh hiệu trước, gợi ý Mentor để lần sau */
+            if (A.titles && A.titles.pending()) A.titles.check(450);
+            else if (L.notes.length && A.mentorUpsell) setTimeout(() => A.mentorUpsell(L.notes.length), 350);
             return;
           }
           return;

@@ -42,6 +42,7 @@
     [/^#\/module\/cau-mau(?:\/([^/]+))?$/, (m) => A.views.phrases(m[1] && D(m[1]))],
     [/^#\/tien-do$/, () => A.views.progress()],
     [/^#\/ho-so(?:\/ban-dong-hanh)?$/, () => A.views.profile()],
+    [/^#\/ho-so\/danh-hieu$/, () => A.views.titles()],
     [/^#\/gio-hang$/, () => A.views.cart()],
     [/^#\/thanh-toan\/don-hang\/([\w-]+)$/, (m) => A.views.order(m[1])],
     [/^#\/thanh-toan(?:\/([\w-]+))?$/, (m) => A.views.checkout(m[1])],
@@ -62,7 +63,7 @@
   function shell(v, hash) {
     const TA = { '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
     const navLinks = (cls) => NAV.filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so)$/.test(n[0])).map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span></a>`).join('');
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797175842" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797175842" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797176575" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797176575" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px" data-tour-at="nav">${navLinks('nav-a')}</nav>
         ${sideResume()}${A.SHOW_ADMIN_LINK ? `<div class="side-dev"><a class="nav-a side-adm" href="admin.html" aria-label="Trang quản trị" title="Trang quản trị">${icon.gear(20)}<span>Trang quản trị</span></a></div>` : ''}</aside>
@@ -115,6 +116,7 @@
     window.scrollTo(0, isBack && scrollMem[hash] ? scrollMem[hash] : 0);
     if (/\/ban-dong-hanh$/.test(hash)) { const el = document.getElementById('buddy'); if (el) el.scrollIntoView(); }
     if (A.onRendered) A.onRendered();
+    if (A.titles && !v.full) A.titles.check(600); /* danh hiệu mới đủ điều kiện mà chưa chúc mừng (không bật giữa bài đang làm) */
   }
   A.rerenderView = () => rerender();
   /* Vẽ lại màn hình hiện tại từ đầu (sau khi nội dung vừa được sửa): không hỏi "thoát bài", giữ nguyên URL */

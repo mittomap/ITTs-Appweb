@@ -269,7 +269,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
   - **Thông tin trung tâm** (`CONTACT`): tên công ty, hotline 0907345178, email, website, 5 cơ sở (lấy từ ieltsthetutors.edu.vn, trang Giới thiệu, 12/12/2026). Hiện ở Hồ sơ › Liên hệ trung tâm và ở bước chuyển khoản khi chưa có số tài khoản. Sửa từ trang Hồ sơ.
   - **Quy tắc học & điểm XP** (`RULES`): mốc mở khóa phần/buổi (90%), số tim (5), mục tiêu XP mặc định (50) và các lựa chọn, lựa chọn số phút học mỗi ngày trong Lộ trình, lượt giữ chuỗi tặng học viên mới, điểm XP từng việc (bảng "Cách kiếm XP" tự đổi theo), công tắc **Tài khoản mẫu**. Sửa từ trang Tiến độ, Lộ trình hoặc màn hết tim.
   - **Thanh toán** (`PAYMENT`): ngân hàng, số tài khoản, chủ tài khoản (đang **để trống**: trung tâm chưa công bố, app báo "đang cập nhật" và chỉ hotline), tiền tố nội dung chuyển khoản, thời gian giữ đơn, bật/tắt và đổi chữ từng cách thanh toán. Sửa từ bước Thanh toán.
-  - **Danh hiệu cuối phần** (`LESSON_RANKS`): danh hiệu theo % đúng ở màn cuối mỗi phần học. Lời cũ viết riêng cho Speaking ("Thánh Bắt Chuyện"...) nhưng hiện ở mọi phần, nay đổi thành lời dùng chung. Sửa từ màn cuối phần.
+  - **Danh hiệu cuối phần** (`LESSON_RANKS`, nay nằm ở nhóm **Danh hiệu** của admin): danh hiệu theo % đúng ở màn cuối mỗi phần học. Lời cũ viết riêng cho Speaking ("Thánh Bắt Chuyện"...) nhưng hiện ở mọi phần, nay đổi thành lời dùng chung. Sửa từ màn cuối phần.
   - **Chữ trên giao diện**: tiêu đề và dòng giới thiệu trang chủ (`UI_TEXT`), nhãn độ khó (`DIFFS`), lý do phản ánh (`REPORT_REASONS`), mục đích thi (`REG_PURPOSES`). Sửa từ Trang chủ hoặc bước Thông tin của đơn đăng ký thi.
 - **Thông tin kỳ thi:** thêm **Cấu trúc đề APTIS** (`APTIS_FORMAT`). Bảng **Quy đổi điểm VSTEP** nay là mốc chấm thật (`A.vstepLevel` đọc số nhỏ nhất ở cột Thang điểm), cột Thời gian của **Cấu trúc đề VSTEP** là giờ làm bài thật của đề thi thử VSTEP (`A.formatMins`).
 - **Tài khoản mẫu:** tắt công tắc thì app không tạo dữ liệu mẫu (xem mục Dữ liệu mẫu bên dưới); cờ "Đã sở hữu (tài khoản mẫu)" của khóa bị bỏ qua, chỉ khóa tự mua mới mở. Trang chủ và Hồ sơ khi chưa có khóa nói rõ "Bạn chưa mua khóa học nào" kèm nút Xem khóa học.
@@ -332,3 +332,14 @@ Người quản trị app là nhân sự khác người dựng app, nên trang q
 - **Không chạy** trong ngăn “Sửa trang này” của app (admin nhúng `?embed=1`).
 - **File:** nội dung, danh sách chỗ chỉ (`A.ADMIN_TOUR_AT`) và trang (`A.ADMIN_TOUR_PAGES`) ở `src/js/data/admin-tour.js`; bộ máy chung `src/js/tour.js` (khi `window.ITTS_ADMIN` thì dùng bộ dữ liệu admin, trạng thái riêng `itts-admtour-state`); mốc `data-tour-at` trong `src/admin/admin.js`, `src/admin/studio.js`. Logic giống tour học viên: 03 mục 11, phần riêng của admin: 03 mục 12.
 
+
+## Bộ sưu tập danh hiệu (13/12/2026)
+- **Feedback:** cần trang hệ thống danh hiệu khi hoàn thành khóa, tên vui nhộn. Trước đây chỉ có Danh hiệu cuối phần (lời nhận xét theo % đúng mỗi phần, không sưu tầm), nay mở rộng thành bộ sưu tập, không làm hệ thống thứ hai: cả hai nằm chung nhóm **Danh hiệu** trong admin.
+- **Trang Danh hiệu** (`#/ho-so/danh-hieu`, vào từ Hồ sơ): khung danh hiệu đang đeo + số đã sưu tầm; mục Đã đạt (ngày nhận, nhãn Đang đeo, bấm để xem lại màn nhận và đeo); mục Chưa đạt (huy hiệu mờ có ổ khóa, cách mở, thanh tiến độ và "còn n buổi · khóa").
+- **Màn nhận danh hiệu:** pháo giấy, huy hiệu nảy lên, bé chúc mừng, cách đạt và ngày, nút **Đeo danh hiệu này**, **Chia sẻ ảnh** (ảnh vuông có logo chữ The Tutors), **Xem bộ sưu tập**. Hiện ngay sau khi xong buổi (xong buổi cuối khóa là nhận danh hiệu xong khóa), sau khi nộp đề thi thử, không bật giữa lúc làm bài hay khi tour đang chạy.
+- **Danh hiệu đang đeo** hiện cạnh tên ở Hồ sơ và khung chào Trang chủ; Hồ sơ có thẻ Danh hiệu (6 huy hiệu, số đã sưu tầm, nút Xem bộ sưu tập).
+- **Thẻ khóa** (Khóa học, trang khóa): học từ 80% số buổi thì nhắc "Còn n buổi nữa là nhận danh hiệu ...".
+- **10 danh hiệu mặc định:** Tân Binh Xuất Kích (1 buổi), Mười Buổi Bất Bại (10 buổi), Nửa Đường Không Quay Đầu (50% khóa), Tốt Nghiệp Hạng Chăm (xong một khóa), Chiến Thần VSTEP, Phù Thủy APTIS (xong khóa theo kỳ thi), Học Bá Không Rớt Mic (xong khóa, trung bình từ 90%), Thánh Phá Đề (thi thử từ 6/10), Nhà Sưu Tầm Khóa Học (2 khóa), Huyền Thoại Bảng Vàng (3 khóa).
+- **Sửa:** admin › Danh hiệu › **Bộ sưu tập danh hiệu**: tên, lời chúc, hình (emoji), màu nền huy hiệu, điều kiện, mốc, chỉ tính khóa / kỳ thi, cách mở (trống thì app tự viết), bật tắt; thêm, nhân bản, xóa, đổi thứ tự. Mốc nhắc trên thẻ khóa: Cài đặt app › Quy tắc học. Sửa ngay trên app: trang Danh hiệu › Sửa trang này.
+- **Tour:** trang Danh hiệu có tour ngắn 2 bước (danh hiệu đang đeo, cách mở thêm).
+- Logic chi tiết: docs/03 mục 13.
