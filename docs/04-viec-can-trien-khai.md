@@ -78,6 +78,7 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 - Bước thêm bằng “Thêm bước tour” lưu bộ chọn CSS: bền vừa phải. Bước quan trọng nên được dev đổi sang mã `data-tour-at` cố định (03 mục 11).
 - Chưa có tour riêng cho phòng thi thử đang làm bài và trang Module; nếu cần, thêm trang vào `A.TOUR_PAGES`.
 - Mọi thread sửa giao diện: giữ `data-tour-at`, thêm mẹo cho dạng câu mới, chạy smoke test (03 mục 11).
+- Hướng dẫn trang quản trị: khi có đăng nhập, lưu `itts-admtour-state` theo tài khoản quản trị; khi có máy chủ thật (không còn bản nháp trong trình duyệt, xuất bản không cần tải file) phải sửa lời các bước `main`/Xuất bản đang nói về sao lưu và tải `content-data.js` (admin › Hướng dẫn người quản trị). Thêm hướng dẫn riêng cho Lịch sử thay đổi nếu cần (03 mục 12).
 
 ## Nhà tiên tri tỷ lệ đậu (13/12/2026)
 - Công thức hiện là ước đoán theo luật (trọng số chỉnh ở admin). Khi có máy chủ và đủ dữ liệu kết quả thi thật của học viên, nên hiệu chỉnh độ dốc đường cong điểm và trọng số bằng dữ liệu đó (so tỷ lệ dự đoán với tỷ lệ đậu thật).

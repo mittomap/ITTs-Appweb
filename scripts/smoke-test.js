@@ -88,5 +88,33 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
       await p.close();
     }
   } finally { fs.unlinkSync(path.join(ROOT, 'admin-standalone.test.html')); }
+  /* Hướng dẫn trang quản trị (A.ADMIN_TOUR, src/js/data/admin-tour.js): mọi bước đang dùng phải tìm thấy chỗ chỉ trên trang của nó.
+     Lỗi ở đây nghĩa là giao diện admin vừa đổi làm mất chỗ chỉ: gắn lại data-tour-at hoặc sửa bước (docs/03 mục 12). */
+  {
+    const ADM_PAGE = { main: '#/tong-quan', soan: '#/soan/khoa-hoc/vstep-b1/0/0', edit: '#/goi-app', reports: '#/phan-anh', examregs: '#/ho-so-thi', publish: '#/xuat-ban', pace: '#/noi-dung-can-xem-lai' };
+    const LATER = ['savebar', 'er-update']; /* chỉ hiện khi có thay đổi chưa lưu / khi mở một hồ sơ */
+    const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); const errs = [];
+    p.on('pageerror', (e) => errs.push(e.message));
+    for (const [pg, route] of Object.entries(ADM_PAGE)) {
+      await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html' + route); await p.waitForTimeout(500);
+      const miss = await p.evaluate(([pg, later]) => (window.App.ADMIN_TOUR || []).filter((s) => s.on !== false && s.page === pg && s.at !== 'center' && !later.includes(s.at))
+        .map((s) => s.at).filter((at) => ![...document.querySelectorAll(`[data-tour-at="${at}"]`)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0)), [pg, LATER]);
+      check(!miss.length, `hướng dẫn admin ${pg}: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
+      check(await p.evaluate((pg) => window.App.tourPageNow() === pg, pg), `hướng dẫn admin ${pg}: nhận đúng trang ${route}`);
+    }
+    await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html#/xuat-ban'); await p.waitForTimeout(400);
+    await p.click('.ad-top [data-tour-open]'); await p.waitForTimeout(700);
+    check(/Bước 1\/3/.test(await p.locator('.tour-card').innerText()), 'hướng dẫn admin: nút dấu hỏi trên thanh trên mở hướng dẫn của trang đang xem');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+    await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html?tour=main#/tong-quan'); await p.waitForTimeout(1500);
+    check(await p.locator('.tour .tour-card').count() === 1 && /trang quản trị/.test(await p.locator('.tour-card').innerText()), 'hướng dẫn admin: tour chính chạy ở Bảng điều khiển');
+    await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html#/huong-dan-quan-tri'); await p.waitForTimeout(400);
+    await p.click('[data-a="admtour"][data-pg="soan"]'); await p.waitForTimeout(1200);
+    check(/#\/soan/.test(await p.evaluate(() => location.hash)) && await p.locator('.tour .tour-card').count() === 1, 'hướng dẫn admin: Xem thử mở trình soạn và chạy hướng dẫn');
+    await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html?embed=1#/goi-app'); await p.waitForTimeout(300);
+    check(await p.evaluate(() => !window.App.tour), 'hướng dẫn admin: ngăn Sửa trang này không chạy hướng dẫn');
+    check(!errs.length, 'hướng dẫn admin: không lỗi JS ' + errs.join(' | '));
+    await p.close();
+  }
   await b.close(); console.log(fail ? `${fail} failed` : 'all passed'); process.exit(fail ? 1 : 0);
 })();

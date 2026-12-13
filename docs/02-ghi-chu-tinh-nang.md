@@ -318,3 +318,18 @@ Nguyên tắc: mỗi đoạn chữ phải hợp với người đọc thật (h�
 - **Chỉ vào để thêm bước:** bật “Sửa trực tiếp tại giao diện” trên app, ở trang có tour bấm **Thêm bước tour** (nút nổi), rê chuột hoặc chạm thấy khung sáng, bấm vào chỗ muốn giới thiệu (chỗ quá nhỏ thì bấm “Chọn khung lớn hơn”), gõ tiêu đề, lời, chọn đứng sau bước nào, **Lưu và xem thử**. Bước lưu vào bản nháp như mọi chỗ sửa trực tiếp, xuất bản trong trang quản trị thì học viên mới thấy.
 - **File:** `src/js/tour.js` (tour, màn chọn bé, mẹo lần đầu, chọn chỗ thêm bước), `A.TOUR` và `A.HINTS` trong `src/js/data/settings.js`, câu `pitch` trong `src/js/buddy.js`, nút “Thêm bước tour” trong `src/js/adminmode.js`, CSS cuối `src/css/app.css`.
 - **Logic và tình huống biên:** 03-mo-ta-van-hanh.md mục 11.
+
+## Hướng dẫn cho người quản trị (13/12/2026)
+
+Người quản trị app là nhân sự khác người dựng app, nên trang quản trị có hướng dẫn riêng, chạy bằng **cùng bộ máy tour và cùng kiểu thẻ** với app học viên (bé đồng hành, vùng sáng viền màu nhấn, thẻ cạnh chỗ chỉ trên màn rộng, sát mép trên điện thoại).
+
+- **Tour chính (Bảng điều khiển, 8 bước), tự chạy lần đầu mở trang quản trị:** chào → menu các mục (trên điện thoại chỉ vào nút menu) → Khóa học & buổi học (trình soạn, dán nhanh từ handout) → việc hằng ngày (Phản ánh, Hồ sơ đăng ký thi) → ô tìm kiếm → Xem trước bản nháp và Mở app (nhắc nút Sửa trực tiếp trong app) → Lưu và xuất bản (nói rõ bản nháp nằm trong trình duyệt, nhắc sao lưu) → nút dấu hỏi.
+- **Hướng dẫn ngắn từng trang (1–9 bước), tự chạy lần đầu mở trang đó:**
+  - *Trình soạn* (Khóa học, Luyện tập, Thi thử): ba khu soạn, cây nội dung, dải câu, Nhập nhiều câu (dán từ Word/Excel), sửa một câu, khung xem trước, tự lưu nháp và Hoàn tác, kiểm tra lỗi, Xuất bản. Chỉ tự chạy khi đã vào tới một buổi/đề (có dải câu) để không bỏ phí các bước.
+  - *Trang sửa nội dung* (thông tin khóa, giá, cài đặt app, bạn đồng hành...): sửa thẳng vào ô, nút cuối dòng, thanh Lưu thay đổi; ý nghĩa nhãn Nội dung gốc / Bản nháp / Đã xuất bản.
+  - *Phản ánh của học viên*, *Hồ sơ đăng ký thi*, *Một hồ sơ*, *Xuất bản & sao lưu* (3 bước, nhấn mạnh sao lưu), *Nội dung cần xem lại* (giải thích số liệu mẫu).
+- **Xem lại:** nút dấu hỏi trên thanh trên cùng của trang quản trị và của trình soạn mở hướng dẫn của trang đang xem; trang không có hướng dẫn riêng thì mở tour chính (về Bảng điều khiển).
+- **Sửa được:** admin › nhóm **Hướng dẫn người quản trị › Hướng dẫn trang quản trị**. Mỗi bước: Trang, Chỉ vào (chọn từ danh sách tên dễ hiểu), Tiêu đề, Lời, Biểu cảm, Đang dùng. Nút **Xem thử: <trang>** mở trang đó và chạy ngay hướng dẫn với nội dung đang sửa (chưa cần bấm Lưu).
+- **Không chạy** trong ngăn “Sửa trang này” của app (admin nhúng `?embed=1`).
+- **File:** nội dung, danh sách chỗ chỉ (`A.ADMIN_TOUR_AT`) và trang (`A.ADMIN_TOUR_PAGES`) ở `src/js/data/admin-tour.js`; bộ máy chung `src/js/tour.js` (khi `window.ITTS_ADMIN` thì dùng bộ dữ liệu admin, trạng thái riêng `itts-admtour-state`); mốc `data-tour-at` trong `src/admin/admin.js`, `src/admin/studio.js`. Logic giống tour học viên: 03 mục 11, phần riêng của admin: 03 mục 12.
+

@@ -5,6 +5,7 @@
    - Nội dung từng bước ở A.TOUR (src/js/data/settings.js), sửa được trong trang quản trị: Bạn đồng hành > Tour hướng dẫn.
    - Mỗi bước chỉ vào một chỗ (A.TOUR_AT). Chỗ không hiện trên màn hình đang dùng thì bỏ qua bước đó.
    - Màn hình hẹp: thẻ lời nằm sát mép dưới (hoặc mép trên nếu chỗ được chỉ ở nửa dưới). Màn hình rộng: thẻ đặt cạnh chỗ được chỉ, có mũi nhọn.
+   - Trang quản trị (admin.html) dùng chính bộ máy này với dữ liệu riêng: A.ADMIN_TOUR, A.ADMIN_TOUR_AT, A.ADMIN_TOUR_PAGES (src/js/data/admin-tour.js).
    - Tôn trọng prefers-reduced-motion: không cuộn mượt, không hiệu ứng chuyển (CSS chung đã tắt animation/transition). */
 (function (A) {
   /* Các chỗ tour có thể chỉ vào. Phần tử trên giao diện gắn thuộc tính ổn định data-tour-at="<mã>" (không dựa vào class hay
@@ -70,27 +71,37 @@
     const e = A.esc, be = (x) => String(x).replace(/\{be\}/g, A.bName ? A.bName() : 'Bé Cam');
     return `<div class="mk-how"><div class="eyebrow">Cách làm từng dạng câu</div><ul class="mk-ul">${hs.map((h) => `<li><b>${e(h.name)}:</b> ${e(be(h.text))}</li>`).join('')}</ul></div>`; };
   A.TOUR_MOODS = { hi: 'Chào', ok: 'Vui', think: 'Suy nghĩ', combo: 'Hào hứng', win: 'Chiến thắng', sad: 'Lo lắng' };
-  if (window.ITTS_ADMIN || window.ITTS_PV) return;
+  if (window.ITTS_PV) return;
+  /* Cùng bộ máy cho trang quản trị (admin.html): chỗ chỉ, trang, nội dung và trạng thái riêng, khai báo ở src/js/data/admin-tour.js.
+     Ngăn "Sửa trang này" (admin.html?embed=1 trong app) thì không chạy hướng dẫn. */
+  const ADM = !!window.ITTS_ADMIN;
+  if (ADM && /[?&]embed=1\b/.test(location.search)) return;
+  const AT = () => (ADM ? A.ADMIN_TOUR_AT : A.TOUR_AT) || {};
+  const PAGES = () => (ADM ? A.ADMIN_TOUR_PAGES : A.TOUR_PAGES) || {};
+  const DATA = () => (ADM ? A.ADMIN_TOUR : A.TOUR);
+  const HOME = ADM ? 'main' : 'home', BAR = ADM ? '.ad-top,.st-top' : '.topbar';
 
   const SEEN = 'itts-tour-seen';
   const HELP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.3h.01"/></svg>';
+  /* Nút dấu hỏi trên thanh trên cùng của trang quản trị: st = thanh của trình soạn */
+  A.admTourBtn = (st) => `<button type="button" class="${st ? 'st-ib' : 'ad-ib'} ad-help" data-tour-open data-tour-at="help" title="Hướng dẫn dùng trang quản trị" aria-label="Xem hướng dẫn dùng trang quản trị" aria-haspopup="dialog">${HELP}</button>`;
   A.tourBtn = () => `<button type="button" class="chip-stat chip-btn chip-help" data-tour-open data-tour-at="help" title="Hướng dẫn dùng app" aria-label="Xem hướng dẫn dùng app" aria-haspopup="dialog">${A.icon && A.icon.help ? A.icon.help(18) : HELP}</button>`;
 
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const narrow = () => innerWidth < 640;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
-  const isHome = () => /^#\/?$/.test(location.hash || '#/');
-  const pageNow = () => { const h = location.hash || '#/'; return Object.keys(A.TOUR_PAGES).find((k) => A.TOUR_PAGES[k].re.test(h)) || null; };
+  const isHome = () => PAGES()[HOME].re.test(location.hash || '#/');
+  const pageNow = () => { const h = location.hash || '#/', P = PAGES(); return Object.keys(P).find((k) => P[k].re.test(h)) || null; };
   /* Trạng thái tour trên máy này (localStorage 'itts-tour-state'):
      pages[pg] = { done: đã xem xong hoặc đã đóng, ids: mã các bước đã gặp, tries: số lần tự chạy mà bị cắt ngang }, quiet: đã bỏ qua tour chính.
      Mã bước = trang + chỗ chỉ (không gồm lời), nên admin sửa lời không làm học viên xem lại; thêm bước ở chỗ mới thì lần sau vào trang chỉ chạy các bước mới. */
-  const STATE = 'itts-tour-state';
+  const STATE = ADM ? 'itts-admtour-state' : 'itts-tour-state';
   const stGet = () => { let o = {}; try { o = JSON.parse(localStorage.getItem(STATE) || '{}') || {}; } catch (e) { o = {}; } o.pages = o.pages || {};
-    if (localStorage.getItem(SEEN) === '1' && !o.pages.home) o.pages.home = { done: 1, ids: steps('home').map(sid) }; /* bản đầu chỉ lưu cờ đã xem */
+    if (!ADM && localStorage.getItem(SEEN) === '1' && !o.pages.home) o.pages.home = { done: 1, ids: steps('home').map(sid) }; /* bản đầu chỉ lưu cờ đã xem */
     return o; };
   const stSet = (o) => { try { localStorage.setItem(STATE, JSON.stringify(o)); } catch (e) { /* bộ nhớ đầy */ } };
-  const sid = (s) => (s.page || 'home') + ':' + (s.sel || s.at);
+  const sid = (s) => (s.page || HOME) + ':' + (s.sel || s.at);
 
   const shown = (el) => {
     if (!el || !el.getClientRects().length) return false;
@@ -100,7 +111,7 @@
   /* Bước chọn trên app bằng chế độ "chỉ vào để thêm bước" (at: 'custom') lưu bộ chọn CSS trong sel */
   const tgt = (s) => { if (s.sel) { let els = []; try { els = [...document.querySelectorAll(s.sel)].filter(shown); } catch (e) { /* bộ chọn hỏng */ } return els.slice(0, 1); } return targets(s.at); };
   const targets = (at) => {
-    const T = A.TOUR_AT[at]; if (!T || at === 'center') return [];
+    const T = AT()[at]; if (!T || at === 'center') return [];
     const els = [...document.querySelectorAll(`[data-tour-at="${at}"]`)].filter(shown);
     return T.all ? els : els.slice(0, 1);
   };
@@ -112,11 +123,11 @@
   /* Phần tử nằm trong khung cố định (thanh trên, menu, thanh dưới, bé góc phải) thì không cần cuộn */
   const pinned = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const p = getComputedStyle(e).position; if (p === 'fixed' || p === 'sticky') return true; } return false; };
   const fill = (s) => String(s || '').replace(/\{be\}/g, A.bName ? A.bName() : 'Bé Cam').replace(/\{pct\}/g, (A.rule ? A.rule('unlockPct') : (A.RULES || {}).unlockPct) || 90);
-  const steps = (pg) => (Array.isArray(A.TOUR) ? A.TOUR : []).filter((s) => s && s.on !== false && (s.title || s.text) && (s.page || 'home') === pg);
+  const steps = (pg) => (Array.isArray(DATA()) ? DATA() : []).filter((s) => s && s.on !== false && (s.title || s.text) && (s.page || HOME) === pg);
   const free = (at) => at === 'center' || at === 'pick'; /* bước giữa màn hình, không chỉ vào đâu */
   const usable = (L) => L.filter((s) => free(s.at) || tgt(s).length);
 
-  let root = null, hole = null, card = null, list = [], idx = 0, busy = false, raf = 0, ownNav = false, prevFocus = null, curPage = 'home', onlyNew = false, picking = false;
+  let root = null, hole = null, card = null, list = [], idx = 0, busy = false, raf = 0, ownNav = false, prevFocus = null, curPage = HOME, onlyNew = false, picking = false;
 
   function build() {
     root = document.createElement('div');
@@ -141,7 +152,7 @@
   function content(s, i) {
     const n = list.length, last = i === n - 1;
     const dots = list.map((_, k) => `<i class="${k === i ? 'on' : k < i ? 'done' : ''}"></i>`).join('');
-    const conf = last && curPage === 'home' && !onlyNew ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 14 }, (_, k) => `<i style="--x:${(k * 37) % 100}%;--d:${(k % 5) * 0.12}s;--r:${(k * 53) % 360}deg"></i>`).join('')}</div>` : '';
+    const conf = last && curPage === HOME && !onlyNew ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 14 }, (_, k) => `<i style="--x:${(k * 37) % 100}%;--d:${(k % 5) * 0.12}s;--r:${(k * 53) % 360}deg"></i>`).join('')}</div>` : '';
     return `${conf}<button type="button" class="dlg-x" data-tour="close" aria-label="Đóng hướng dẫn">×</button>
       <div class="tour-h">${A.cam ? A.cam(s.mood || 'hi', 48) : ''}<div><small>${A.buddyName ? A.buddyName() : ''} · ${onlyNew ? 'Mới cập nhật · ' : ''}Bước ${i + 1}/${n}</small><h2 id="tour-t">${A.esc(fill(s.title))}</h2></div></div>
       <p id="tour-p">${A.esc(fill(s.text))}</p>
@@ -160,7 +171,7 @@
       if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 2) { const er = e.getBoundingClientRect(), r0 = els[0].getBoundingClientRect(); if (r0.top < er.top || r0.bottom > er.bottom) e.scrollTop += r0.top - er.top - (er.height - r0.height) / 2; break; }
     }
     if (els.some(pinned)) return;
-    const r = unionRect(els), top = (document.querySelector('.topbar') || {}).offsetHeight || 0;
+    const r = unionRect(els), top = (document.querySelector(BAR) || {}).offsetHeight || 0;
     const sheet = narrow() ? card.offsetHeight + 24 : 0;
     const room = innerHeight - top - sheet - 24;
     let dy = 0;
@@ -198,7 +209,7 @@
       if (side === 'top-edge' && top < ch + 2 * M && bot + ch + 2 * M < vh) { side = 'bottom-edge'; y = vh - ch - M; }
     } else {
       const fits = { bottom: vh - bot - G >= ch + M, top: top - G >= ch + M, right: vw - (r.left + r.width + P) - G >= cw + M, left: r.left - P - G >= cw + M };
-      const pref = A.TOUR_AT[s.at].side;
+      const pref = (AT()[s.at] || {}).side;
       side = [pref, 'bottom', 'top', 'right', 'left'].find((k) => k && fits[k]) || 'over';
       const clampX = (v) => Math.max(M, Math.min(vw - cw - M, v)), clampY = (v) => Math.max(M, Math.min(vh - ch - M, v));
       if (side === 'bottom') { x = clampX(cx - cw / 2); y = bot + G; }
@@ -243,7 +254,7 @@
     if (how !== 'cut') {
       const o = stGet(), P = o.pages[curPage] = o.pages[curPage] || {};
       P.done = 1; P.ids = [...new Set((P.ids || []).concat(steps(curPage).map(sid)))];
-      if (how === 'closed' && curPage === 'home' && !onlyNew && idx < list.length / 2) o.quiet = 1;
+      if (how === 'closed' && curPage === HOME && !onlyNew && idx < list.length / 2) o.quiet = 1;
       stSet(o);
     }
     const r = root; root = null; busy = false;
@@ -253,7 +264,7 @@
     r.classList.remove('in'); r.classList.add('out');
     setTimeout(() => r.remove(), reduce() ? 0 : 260);
     if (prevFocus && prevFocus.isConnected) try { prevFocus.focus({ preventScroll: true }); } catch (e) { /* bỏ qua */ }
-    if (done && curPage === 'home') A.toast('Xong rồi! Bấm nút dấu hỏi trên cùng để xem lại hướng dẫn');
+    if (done && curPage === HOME) A.toast('Xong rồi! Bấm nút dấu hỏi trên cùng để xem lại hướng dẫn');
   }
 
   function onClick(e) {
@@ -283,11 +294,11 @@
   A.tour = async (pg, only) => {
     if (root || picking) return;
     onlyNew = !!only;
-    pg = pg || (pageNow() && usable(steps(pageNow())).length ? pageNow() : 'home');
+    pg = pg || (pageNow() && usable(steps(pageNow())).length ? pageNow() : HOME);
     if (!steps(pg).length) return;
     prevFocus = document.activeElement;
-    if (pg === 'home' && !isHome()) {
-      ownNav = true; location.hash = '#/';
+    if (pg === HOME && !isHome()) {
+      ownNav = true; location.hash = PAGES()[HOME].go();
       await wait(60); ownNav = false;
       if (!isHome()) return; /* học viên chọn ở lại bài đang làm */
     }
@@ -313,7 +324,7 @@
   const plan = (pg) => {
     const o = stGet(), P = o.pages[pg] || {};
     if (P.done) { const fresh = usable(steps(pg)).filter((s) => !(P.ids || []).includes(sid(s))).map(sid); return fresh.length ? fresh : null; }
-    if ((o.quiet && pg !== 'home') || (P.tries || 0) >= 2) return null;
+    if ((o.quiet && pg !== HOME) || (P.tries || 0) >= 2) return null;
     return usable(steps(pg)).length ? 'all' : null;
   };
   A.tourPlan = plan;
@@ -322,7 +333,7 @@
     if (root || !pg) return;
     if (navigator.webdriver && !Q.has('tour')) return;
     setTimeout(() => {
-      if (root || pageNow() !== pg || document.querySelector('.dlg-back') || document.body.classList.contains('adm-drawer-on') || picking) return;
+      if (root || pageNow() !== pg || document.querySelector('.dlg-back') || document.body.classList.contains('adm-drawer-on') || document.querySelector('.st-modal') || picking) return;
       const how = force ? 'all' : plan(pg); if (!how) return;
       if (force) forced.v = null;
       const o = stGet(), P = o.pages[pg] = o.pages[pg] || {};
@@ -332,6 +343,8 @@
   };
   addEventListener('hashchange', auto);
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', auto); else setTimeout(auto, 0);
+  A.tourPageNow = pageNow;
+  if (ADM) return; /* phần dưới (thêm bước bằng cách chỉ vào app, mẹo lần đầu) chỉ có trên app học viên */
 
 
   /* ---------- Chỉ vào để thêm bước tour (chỉ khi bật Sửa trực tiếp tại giao diện) ----------
@@ -417,7 +430,6 @@
     });
   }
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-tourpick]'); if (b) { e.preventDefault(); e.stopPropagation(); A.tourPick(); } }, true);
-  A.tourPageNow = pageNow;
 
   /* ---------- Mẹo lần đầu theo dạng câu hỏi / loại phần học ----------
      ids: mã mẹo theo thứ tự ưu tiên (vd. ['part:vocab', 'kind:match']). key: mã câu đang xem.

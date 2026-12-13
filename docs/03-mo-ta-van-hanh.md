@@ -11,6 +11,8 @@
 8. [Cấu trúc dữ liệu (localStorage)](#8-cấu-trúc-dữ-liệu-localstorage)
 9. [Xử lý sự cố: cache, trang trắng](#9-xử-lý-sự-cố-cache-trang-trắng)
 10. [Video giới thiệu app](#10-video-giới-thiệu-app)
+11. [Tour hướng dẫn và mẹo lần đầu](#11-tour-hướng-dẫn-và-mẹo-lần-đầu-logic-giữ-đồng-bộ-khi-sửa-app)
+12. [Hướng dẫn trang quản trị](#12-hướng-dẫn-trang-quản-trị-giữ-đồng-bộ-khi-sửa-admin)
 
 ## 1. Cấu trúc thư mục
 
@@ -251,3 +253,25 @@ Tour chỉ vào phần tử bằng thuộc tính ổn định `data-tour-at="<m�
 - **Dạng phần mới trong đề thi thử** (kiểu `type` mới trong `secs[].parts[]`): thêm vào hàm `howOf` trong `tour.js` (đổi kiểu phần sang mã `de:…`) và thêm mẹo `de:<mã>`. Smoke test gom mã `de:` của mọi đề trong `A.MOCKS` và báo nếu thiếu mẹo; đồng thời kiểm tra màn trước giờ thi của đề 1 (VSTEP), đề 5 (A2) và APTIS B1 có đủ số dạng.
 - **Kiểm tra:** `scripts/smoke-test.js` mở từng trang có tour ở 1280px và 390px, báo bước thiếu chỗ chỉ, kiểm tra nút dấu hỏi, Esc, và đủ mẹo cho mọi dạng câu, loại phần.
 - **Xem thử như học viên mới:** nút Xem thử trong admin, hoặc link `?tour=<trang>` (`home`, `course`, `lesson`, `practice`, `mock`, `1` = trang đang mở) và `?hints=lai` (xóa mẹo đã xem). Bộ test tự động không tự chạy tour trừ khi có `?tour`.
+
+## 12. Hướng dẫn trang quản trị: giữ đồng bộ khi sửa admin
+
+Cùng bộ máy với tour học viên (mục 11): cùng quy tắc tự chạy lần đầu, bỏ bước thiếu chỗ chỉ, cắt ngang 2 lần thì thôi, sửa lời không làm hiện lại, thêm bước ở chỗ mới thì chỉ chạy bước mới. Khác biệt:
+
+| Điểm | Trang quản trị |
+|---|---|
+| Dữ liệu | `A.ADMIN_TOUR` (khóa nội dung `ADMIN_TOUR`, xuất bản cùng `content-data.js`), chỗ chỉ `A.ADMIN_TOUR_AT`, trang `A.ADMIN_TOUR_PAGES` trong `src/js/data/admin-tour.js`. |
+| Tour chính | Trang `main` (Bảng điều khiển `#/` hoặc `#/tong-quan`). Đóng tour chính khi chưa qua nửa thì các trang khác không tự chạy nữa. |
+| Trạng thái | localStorage `itts-admtour-state`, tách khỏi `itts-tour-state` của học viên (một máy vừa thử app vừa quản trị không lẫn). |
+| Nội dung đang sửa | Trong admin, `A.ADMIN_TOUR` đọc thẳng bản làm việc, nên Xem thử chạy ngay lời vừa gõ chưa lưu. |
+| Không chạy | Ngăn “Sửa trang này” trong app (`admin.html?embed=1`). Không tự chạy khi đang mở hộp thoại của trình soạn. |
+| Nút dấu hỏi | `A.admTourBtn()` trên thanh `ad-top`, `A.admTourBtn(true)` trên thanh trình soạn `st-top`. |
+
+**Mã chỗ chỉ** (`data-tour-at`): menu `nav` (thanh menu bên trái; trên điện thoại là nút mở menu), mỗi mục menu tự có `m-<mã mục>` (vd. `m-soan-kh`, `m-reports`, `m-publish`); thanh trên `search`, `preview`, `openapp`, `help`, thanh lưu `savebar`; Bảng điều khiển `dash-stats`, `dash-draft`, `dash-quick`; trang sửa `ed-form`, `ed-status`; trình soạn `st-tabs`, `st-tree`, `st-strip`, `st-import`, `st-form`, `st-pv`, `st-status`, `st-errs`, `st-publish`; Phản ánh `rp-filter`, `rp-table`; Hồ sơ thi `er-filter`, `er-links`, `er-update`; Xuất bản `pub-preview`, `pub-file`, `pub-backup`.
+
+- **Đổi giao diện admin một chỗ đang được chỉ:** giữ `data-tour-at` trên phần tử mới.
+- **Thêm chỗ mới / mục menu mới cần giới thiệu:** mục menu đã tự có `m-<mã>`; chỗ khác gắn `data-tour-at`. Thêm một dòng vào `A.ADMIN_TOUR_AT` để hiện trong ô “Chỉ vào”, rồi thêm bước trong admin.
+- **Trang admin mới cần hướng dẫn riêng:** thêm vào `A.ADMIN_TOUR_PAGES` (`re` theo đường dẫn admin, `go` link Xem thử). Trang `edit` bắt mọi trang sửa không thuộc trang khác; thêm trang mới nhớ thêm đường dẫn của nó vào `NOT_EDIT`.
+- **Kiểm tra:** `scripts/smoke-test.js` mở từng trang admin có hướng dẫn, báo `FAIL hướng dẫn admin <trang>: thiếu <mã>`, kiểm tra nút dấu hỏi, tour chính, nút Xem thử và ngăn nhúng.
+- **Xem thử như người quản trị mới:** nút Xem thử trong admin, hoặc `admin.html?tour=<trang>#/...` (`main`, `soan`, `edit`, `reports`, `examregs`, `examreg`, `publish`, `pace`), hoặc xóa `itts-admtour-state` trong localStorage.
+
