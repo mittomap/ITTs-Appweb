@@ -796,7 +796,7 @@
       <button type="button" class="st-ib" data-sa="undo" ${undo.length ? '' : 'disabled'} title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác">${I.undo}</button><button type="button" class="st-ib" data-sa="redo" ${redo.length ? '' : 'disabled'} title="Làm lại (Ctrl+Shift+Z)" aria-label="Làm lại">${I.redo}</button>
       <button type="button" class="st-btn ${n ? 'warn' : 'okb'}" data-sa="errs" data-tour-at="st-errs" id="st-errb" aria-haspopup="dialog">${n ? I.warn + ' ' + n + '<span class="st-bl"> lỗi</span>' : I.ok + '<span class="st-bl"> Không có lỗi</span>'}</button>
       ${ui.pv === 'off' ? `<button type="button" class="st-btn ghost" data-sa="pv" data-v="phone">${I.eye} Xem trước</button>` : ''}
-      <a class="st-btn pri" data-tour-at="st-publish" href="#/xuat-ban">Xuất bản<span class="st-bl">…</span></a>${A.admTourBtn ? A.admTourBtn() : ''}`;
+      <a class="st-btn pri" data-tour-at="st-publish" href="#/xuat-ban">Xuất bản<span class="st-bl">…</span></a>${A.admTourBtn ? A.admTourBtn(true) : ''}`;
   }
   function pvHTML() {
     return `<div class="st-pvh"><b>Xem trước như học viên</b><span class="st-seg2"><button type="button" data-sa="pv" data-v="phone" class="${ui.pv === 'phone' ? 'on' : ''}" title="Điện thoại" aria-label="Xem trên điện thoại">${I.phone}</button><button type="button" data-sa="pv" data-v="desk" class="${ui.pv === 'desk' ? 'on' : ''}" title="Máy tính" aria-label="Xem trên máy tính">${I.desk}</button></span><button type="button" class="st-ib" data-sa="pvreload" title="Tải lại xem trước" aria-label="Tải lại xem trước">${I.reload}</button><button type="button" class="st-ib" data-sa="pv" data-v="off" title="Ẩn xem trước" aria-label="Ẩn xem trước">${I.x}</button></div>

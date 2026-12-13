@@ -11,6 +11,8 @@
 8. [Cấu trúc dữ liệu (localStorage)](#8-cấu-trúc-dữ-liệu-localstorage)
 9. [Xử lý sự cố: cache, trang trắng](#9-xử-lý-sự-cố-cache-trang-trắng)
 10. [Video giới thiệu app](#10-video-giới-thiệu-app)
+11. [Tour hướng dẫn và mẹo lần đầu](#11-tour-hướng-dẫn-và-mẹo-lần-đầu-logic-giữ-đồng-bộ-khi-sửa-app)
+12. [Hướng dẫn trang quản trị](#12-hướng-dẫn-trang-quản-trị-giữ-đồng-bộ-khi-sửa-admin)
 
 ## 1. Cấu trúc thư mục
 
@@ -182,7 +184,8 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `itts-bub-recent` | Câu bong bóng vừa hiện | `bubble.js` |
 | `itts-tts-speed` | Tốc độ audio | `util.js` |
 | `itts-navw` | Độ rộng sidebar khóa học | `navgrip.js` |
-| `itts-tour-seen` | Đã xem tour hướng dẫn (có thì không tự chạy lần nữa) | `tour.js` |
+| `itts-tour-state` | Tour đã xem theo từng trang, mã các bước đã gặp, số lần bị cắt ngang, cờ đã bỏ qua tour chính (`itts-tour-seen` là cờ của bản đầu, vẫn đọc được) | `tour.js` |
+| `itts-hints-seen` | Mẹo lần đầu đã hiện (theo mã `kind:…`, `part:…`) | `tour.js` |
 | `itts-reload-<V>` | Đã tự tải lại cho phiên bản V | `update.js` |
 | `itts-admin-draft` | Bản nháp nội dung | admin, `content.js` |
 | `itts-admin-log`, `itts-admin-pub` | Lịch sử thay đổi, bản đã đánh dấu xuất bản | admin |
@@ -217,13 +220,57 @@ Video ~3,5 phút cho học viên và nhân sự (chú thích tiếng Việt, ph�
 Sửa chữ chú thích, thứ tự cảnh trong `scripts/demo-video/scenes.js`. Cảnh nào lỗi vì giao diện đổi thì script dừng, báo tên cảnh và lưu ảnh `loi.png`; chi tiết ở [scripts/demo-video/README.md](../scripts/demo-video/README.md).
 
 
-## 11. Tour hướng dẫn: giữ đồng bộ khi sửa app
+## 11. Tour hướng dẫn và mẹo lần đầu: logic, giữ đồng bộ khi sửa app
 
-Tour (`src/js/tour.js`, nội dung `A.TOUR` trong `src/js/data/settings.js`) chỉ vào phần tử bằng thuộc tính ổn định `data-tour-at="<mã>"`, không dựa vào class hay vị trí. Mỗi lần thêm, sửa, xóa giao diện có liên quan:
+### Quyết định logic (tình huống biên)
 
-- **Đổi giao diện một chỗ tour đang chỉ** (trang chủ, menu, thanh trên cùng, bé góc phải): giữ thuộc tính `data-tour-at` trên phần tử mới. Bảng mã: `resume` nút Học tiếp, `buddy` khung chọn bé, `today` thẻ Việc hôm nay (`plan.js`), `courses` `practice` `mock` `modules` `examreg` `progress` mục menu (`app.js`, bảng `TA`), `stats` chuỗi ngày và XP, `cart` giỏ hàng (`checkout.js`), `profile` nút Hồ sơ, `help` nút dấu hỏi, `tutor` bé góc phải (`tutor.js`).
-- **Xóa một khu**: xóa hoặc tắt bước tương ứng trong `A.TOUR` (hoặc trong admin). Nếu quên, bước đó tự bỏ qua, không làm hỏng tour, nhưng smoke test sẽ báo.
-- **Thêm khu mới cần giới thiệu**: gắn `data-tour-at="<mã-mới>"` vào phần tử, thêm một dòng vào `A.TOUR_AT` (tên hiện trong ô chọn "Chỉ vào" của admin, `side` nếu muốn thẻ nằm bên phải/trái), rồi thêm bước vào `A.TOUR`. Lời ngắn 1–2 câu, nói với học viên.
-- **Đổi tên/chức năng một khu**: sửa lời bước đó cho khớp (admin › Bạn đồng hành › Tour hướng dẫn, hoặc `A.TOUR`).
-- **Kiểm tra**: `scripts/smoke-test.js` mở tour ở 1280px và 390px, báo `FAIL tour ...: thiếu <mã>` nếu một bước đang dùng không còn chỗ để chỉ trên Trang chủ.
-- **Xem thử như lần đầu**: mở app với `?tour` (vd. `index.html?tour#/`) hoặc xóa `itts-tour-seen` trong localStorage; bộ test tự động không tự chạy tour (trừ khi có `?tour`).
+| Tình huống | Cách app xử lý |
+|---|---|
+| Thứ tự ưu tiên | Màn chọn bé là bước 1 của tour chính, không phải màn riêng, nên không chồng nhau. Mỗi lúc chỉ một tour; không tự chạy khi đang có hộp thoại, ngăn soạn admin hay đang chọn chỗ thêm bước. Mẹo lần đầu nằm trong câu hỏi, không che màn hình, nên đi cùng tour trang buổi học được. |
+| Vào thẳng một trang khác trước Trang chủ (link chia sẻ) | Trang đó chạy tour ngắn của nó; tour chính chạy khi lần đầu về Trang chủ. |
+| Học viên bấm Bỏ qua tour chính khi chưa qua nửa | Hiểu là không muốn tour: tour các trang khác không tự chạy nữa (vẫn mở bằng nút dấu hỏi). Mẹo lần đầu vẫn hiện vì nhẹ và đúng lúc cần. |
+| Bỏ ngang: đóng tab, tải lại, bấm quay lại của trình duyệt giữa tour | Chưa tính là đã xem, lần sau vào trang chạy lại từ đầu; bị cắt ngang 2 lần thì thôi tự chạy. Xem hết hoặc tự đóng thì ghi đã xem. |
+| Màn chọn bé bấm “Để sau” | Giữ bé đang chọn (mặc định Bé Cam, hoặc bé vừa bấm xem thử). Đổi lại ở Trang chủ hoặc Hồ sơ. |
+| Đổi kích thước, xoay màn hình giữa tour | Thẻ và vùng sáng tự đặt lại; chỗ chỉ biến mất thì thẻ ra giữa màn hình. |
+| Đổi thiết bị, trình duyệt | Trạng thái lưu trên trình duyệt nên máy mới xem lại một lần (khi có đăng nhập: lưu theo tài khoản, xem 04). |
+| Chỗ chỉ bị ẩn (menu Tiến độ trên điện thoại, danh sách buổi gập lại), chưa tải xong | Tour chạy sau khi trang vẽ xong 0,9 giây; bước không tìm thấy chỗ đang hiện thì bỏ qua bước đó. Chỗ nằm trong khung cuộn riêng thì cuộn khung đó trước. |
+| Chỗ chỉ bị xóa khỏi giao diện | Bước tự bỏ qua, tour không vỡ; smoke test báo `FAIL tour <trang>: thiếu <mã>` để sửa. |
+| Tài khoản mẫu làm mới mỗi ngày | Không đụng tới trạng thái tour và mẹo (khóa localStorage riêng), nên tour không hiện lại mỗi ngày. |
+| Admin sửa lời một bước học viên đã xem | Không hiện lại (mã bước = trang + chỗ chỉ, không gồm lời), tránh làm phiền vì sửa câu chữ. |
+| Admin thêm bước ở chỗ mới | Lần sau vào trang, học viên đã xem chỉ thấy các bước mới, ghi “Mới cập nhật”. |
+| Admin thêm dạng câu hoặc loại phần mới | Lần đầu học viên gặp dạng đó thì hiện mẹo; chưa có mẹo thì smoke test báo `FAIL mẹo lần đầu: thiếu kind:… / part:…`. Loại phần chỉ bắt buộc có mẹo khi dùng lặp lại (từ 20 phần trở lên), phần đặc thù một buổi thì không. |
+| Sửa lời một mẹo | Không hiện lại với học viên đã thấy; vẫn xem được bằng nút dấu hỏi. |
+
+### Giữ đồng bộ khi sửa app
+
+Tour chỉ vào phần tử bằng thuộc tính ổn định `data-tour-at="<mã>"`, không dựa vào class hay vị trí. Mỗi lần thêm, sửa, xóa giao diện có liên quan:
+
+- **Đổi giao diện một chỗ tour đang chỉ:** giữ `data-tour-at` trên phần tử mới. Mã: Trang chủ `resume`, `buddy`, `today`, `nav` (cả menu trái và thanh dưới), `courses` `practice` `mock` `modules` `examreg` `progress` (từng mục menu, `app.js`), `stats`, `cart`, `profile`, `help`, `tutor`; trang khóa `sessions`, `course-tabs`, `wrongbook`; buổi học `lesson-prog`, `lesson-nav`, `lesson-notes`; Luyện tập `daily`, `weak`, `timer`; Thi thử `mock-card`, `wrongbook`.
+- **Xóa một khu:** xóa hoặc tắt bước trong admin. Quên thì bước tự bỏ qua, smoke test báo.
+- **Thêm khu cần giới thiệu:** cách nhanh: Sửa trực tiếp › Thêm bước tour, chỉ vào chỗ đó (lưu bộ chọn CSS, dễ lạc khi đổi giao diện). Cách bền: gắn `data-tour-at="<mã-mới>"`, thêm một dòng vào `A.TOUR_AT` trong `tour.js` (tên hiện ở ô “Chỉ vào” của admin), rồi thêm bước.
+- **Trang mới cần tour riêng:** thêm vào `A.TOUR_PAGES` (tên, `re` đường dẫn, `go` link xem thử) và thêm bước có `page` tương ứng.
+- **Dạng câu hỏi / loại phần mới:** thêm mẹo `kind:<mã>` / `part:<mã>` trong admin › Hướng dẫn học viên › Mẹo lần đầu.
+- **Kiểm tra:** `scripts/smoke-test.js` mở từng trang có tour ở 1280px và 390px, báo bước thiếu chỗ chỉ, kiểm tra nút dấu hỏi, Esc, và đủ mẹo cho mọi dạng câu, loại phần.
+- **Xem thử như học viên mới:** nút Xem thử trong admin, hoặc link `?tour=<trang>` (`home`, `course`, `lesson`, `practice`, `mock`, `1` = trang đang mở) và `?hints=lai` (xóa mẹo đã xem). Bộ test tự động không tự chạy tour trừ khi có `?tour`.
+
+## 12. Hướng dẫn trang quản trị: giữ đồng bộ khi sửa admin
+
+Cùng bộ máy với tour học viên (mục 11): cùng quy tắc tự chạy lần đầu, bỏ bước thiếu chỗ chỉ, cắt ngang 2 lần thì thôi, sửa lời không làm hiện lại, thêm bước ở chỗ mới thì chỉ chạy bước mới. Khác biệt:
+
+| Điểm | Trang quản trị |
+|---|---|
+| Dữ liệu | `A.ADMIN_TOUR` (khóa nội dung `ADMIN_TOUR`, xuất bản cùng `content-data.js`), chỗ chỉ `A.ADMIN_TOUR_AT`, trang `A.ADMIN_TOUR_PAGES` trong `src/js/data/admin-tour.js`. |
+| Tour chính | Trang `main` (Bảng điều khiển `#/` hoặc `#/tong-quan`). Đóng tour chính khi chưa qua nửa thì các trang khác không tự chạy nữa. |
+| Trạng thái | localStorage `itts-admtour-state`, tách khỏi `itts-tour-state` của học viên (một máy vừa thử app vừa quản trị không lẫn). |
+| Nội dung đang sửa | Trong admin, `A.ADMIN_TOUR` đọc thẳng bản làm việc, nên Xem thử chạy ngay lời vừa gõ chưa lưu. |
+| Không chạy | Ngăn “Sửa trang này” trong app (`admin.html?embed=1`). Không tự chạy khi đang mở hộp thoại của trình soạn. |
+| Nút dấu hỏi | `A.admTourBtn()` trên thanh `ad-top`, `A.admTourBtn(true)` trên thanh trình soạn `st-top`. |
+
+**Mã chỗ chỉ** (`data-tour-at`): menu `nav` (thanh menu bên trái; trên điện thoại là nút mở menu), mỗi mục menu tự có `m-<mã mục>` (vd. `m-soan-kh`, `m-reports`, `m-publish`); thanh trên `search`, `preview`, `openapp`, `help`, thanh lưu `savebar`; Bảng điều khiển `dash-stats`, `dash-draft`, `dash-quick`; trang sửa `ed-form`, `ed-status`; trình soạn `st-tabs`, `st-tree`, `st-strip`, `st-import`, `st-form`, `st-pv`, `st-status`, `st-errs`, `st-publish`; Phản ánh `rp-filter`, `rp-table`; Hồ sơ thi `er-filter`, `er-links`, `er-update`; Xuất bản `pub-preview`, `pub-file`, `pub-backup`.
+
+- **Đổi giao diện admin một chỗ đang được chỉ:** giữ `data-tour-at` trên phần tử mới.
+- **Thêm chỗ mới / mục menu mới cần giới thiệu:** mục menu đã tự có `m-<mã>`; chỗ khác gắn `data-tour-at`. Thêm một dòng vào `A.ADMIN_TOUR_AT` để hiện trong ô “Chỉ vào”, rồi thêm bước trong admin.
+- **Trang admin mới cần hướng dẫn riêng:** thêm vào `A.ADMIN_TOUR_PAGES` (`re` theo đường dẫn admin, `go` link Xem thử). Trang `edit` bắt mọi trang sửa không thuộc trang khác; thêm trang mới nhớ thêm đường dẫn của nó vào `NOT_EDIT`.
+- **Kiểm tra:** `scripts/smoke-test.js` mở từng trang admin có hướng dẫn, báo `FAIL hướng dẫn admin <trang>: thiếu <mã>`, kiểm tra nút dấu hỏi, tour chính, nút Xem thử và ngăn nhúng.
+- **Xem thử như người quản trị mới:** nút Xem thử trong admin, hoặc `admin.html?tour=<trang>#/...` (`main`, `soan`, `edit`, `reports`, `examregs`, `examreg`, `publish`, `pace`), hoặc xóa `itts-admtour-state` trong localStorage.
+

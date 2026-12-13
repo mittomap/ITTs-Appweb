@@ -26,6 +26,8 @@
   const saved = (k) => (k in DRAFT && ok(k, DRAFT[k]) ? DRAFT[k] : base(k));
   const W = {};
   KEYS.forEach((k) => { W[k] = clone(saved(k)); });
+  /* Hướng dẫn trang quản trị chạy theo bản đang sửa (W): sửa lời, bấm Xem thử là thấy ngay, chưa cần lưu */
+  Object.defineProperty(A, 'ADMIN_TOUR', { configurable: true, get: () => W.ADMIN_TOUR, set: (v) => { W.ADMIN_TOUR = v; } });
   /* Khóa IELTS đã bỏ: bản nháp / xuất bản cũ còn giữ thì lọc khỏi chỗ soạn */
   if (Array.isArray(W.COURSES)) W.COURSES = W.COURSES.filter((c) => !(c && (/^ielts-/.test(c.id || '') || c.exam === 'IELTS')));
   ['SYLLABUS', 'COURSE_INFO', 'COURSE_SESSIONS'].forEach((k) => { const o = W[k]; if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).forEach((id) => { if (/^ielts-/.test(id)) delete o[id]; }); });
@@ -103,8 +105,16 @@
     ] },
     { g: 'Bạn đồng hành', ic: 'buddy', items: [
       { id: 'BUDDIES', name: 'Tính cách & câu thoại', desc: 'Tên, phong cách, màu và câu thoại của các bé trong bài học (khi đúng, khi sai, combo...). Màu chính: tên và thẻ của bé. Màu nhấn toàn trang: khi học viên chọn bé này, nút chính, mục đang chọn, liên kết và khung chào Trang chủ đổi sang màu này; app tự chỉnh đậm nhạt để chữ luôn dễ đọc (tương phản AA), ô xem trước cho thấy màu thật sẽ dùng.', cols: ['name', 'style', 'color', 'accent'], one: 'bé' },
-      { id: 'BUBBLES', name: 'Lời nhắn theo ngữ cảnh', desc: 'Câu hiện ở bong bóng góc phải, theo tình huống, trang đang mở và giờ trong ngày.', one: 'tình huống' },
-      { id: 'TOUR', name: 'Tour hướng dẫn', desc: 'Các bước bé dẫn học viên làm quen app: tự chạy lần đầu vào Trang chủ, xem lại bằng nút dấu hỏi trên thanh trên cùng. Mỗi bước chọn chỗ chỉ vào, tiêu đề, lời ngắn (1–2 câu) và biểu cảm của bé; tắt “Đang dùng” để ẩn bước. {be} = tên bé đang chọn, {pct} = mốc mở khóa buổi sau. Chỗ không có trên màn hình của học viên (vd. menu Tiến độ trên điện thoại) thì bước đó tự bỏ qua.', cols: ['title', 'at', 'on'], one: 'bước' }
+      { id: 'BUBBLES', name: 'Lời nhắn theo ngữ cảnh', desc: 'Câu hiện ở bong bóng góc phải, theo tình huống, trang đang mở và giờ trong ngày.', one: 'tình huống' }
+
+    ] },
+    { g: 'Hướng dẫn học viên', ic: 'buddy', items: [
+      { id: 'TOUR', name: 'Tour hướng dẫn', desc: 'Bấm “Xem thử” để mở app và chạy ngay tour của trang đó (dùng bản nháp trên máy này). Các bước bé dẫn học viên làm quen app. Tour Trang chủ là tour chính (nên giữ khoảng 7 bước), tự chạy lần đầu vào app; Khóa học, Trong buổi học, Luyện tập, Thi thử có tour ngắn 2–3 bước, tự chạy lần đầu vào trang đó. Nút dấu hỏi trên thanh trên cùng mở lại tour của trang đang xem. Mỗi bước chọn trang, chỗ chỉ vào, tiêu đề, lời ngắn (1–2 câu) và biểu cảm của bé; tắt “Đang dùng” để ẩn bước. {be} = tên bé đang chọn, {pct} = mốc mở khóa buổi sau. Chỗ không có trên màn hình của học viên (vd. menu Tiến độ trên điện thoại) thì bước đó tự bỏ qua.', cols: ['title', 'page', 'at', 'on'], one: 'bước' },
+      { id: 'HINTS', name: 'Mẹo lần đầu', desc: 'Bấm “Xem thử mẹo” để mở một buổi học như học viên mới. Lần đầu học viên gặp một dạng câu hỏi (mã kind:…) hoặc một loại phần học (mã part:…), bé nói cách làm ngay trên câu đó; nút dấu hỏi cạnh nhãn dạng câu mở lại mẹo. Lời 1–2 câu, nói cách thao tác. Thêm dạng câu hoặc loại phần mới thì thêm mẹo ở đây với mã tương ứng (bài kiểm tra trước khi đăng bản mới sẽ báo nếu thiếu).', cols: ['name', 'id', 'on'], one: 'mẹo' },
+      { id: 'pitch', name: 'Màn chọn bé lần đầu', href: '#/ban-dong-hanh', desc: 'Câu tự giới thiệu của từng bé: sửa ở Bạn đồng hành › Tính cách & câu thoại, ô “Câu tự giới thiệu”.' }
+    ] },
+    { g: 'Hướng dẫn người quản trị', ic: 'buddy', items: [
+      { id: 'ADMIN_TOUR', name: 'Hướng dẫn trang quản trị', desc: 'Hướng dẫn cho người quản trị mới (chính trang này). Bảng điều khiển có tour chính, tự chạy lần đầu mở trang quản trị; trình soạn, trang sửa nội dung, Phản ánh, Hồ sơ đăng ký thi, Xuất bản, Nội dung cần xem lại có hướng dẫn ngắn, tự chạy lần đầu mở trang đó. Nút dấu hỏi trên thanh trên cùng mở lại hướng dẫn của trang đang xem. Mỗi bước: Trang, Chỉ vào, Tiêu đề, Lời 1–2 câu, Biểu cảm; tắt “Đang dùng” để ẩn. Chỗ không hiện trên màn hình lúc đó thì bước tự bỏ qua. Bấm “Xem thử” để chạy ngay hướng dẫn của trang đó với nội dung đang sửa (chưa cần lưu).', cols: ['page', 'title', 'at', 'on'], one: 'bước' }
     ] },
     { g: 'Cài đặt app', ic: 'sys', items: [
       { id: 'CONTACT', name: 'Thông tin trung tâm', desc: 'Tên công ty, hotline, email, website, các cơ sở. Hiện ở Hồ sơ (mục Liên hệ trung tâm) và ở bước chuyển khoản khi chưa có số tài khoản.' },
@@ -151,7 +161,9 @@
     LESSON_RANKS: { min: 'Từ % đúng', title: 'Danh hiệu', desc: 'Lời nhận xét' },
     CONTACT: { company: 'Tên công ty', brand: 'Tên thương hiệu', hotline: 'Hotline', email: 'Email', website: 'Website', facebook: 'Fanpage Facebook', branches: 'Các cơ sở' },
     UI_TEXT: { heroTitle: 'Tiêu đề lời chào', heroNote: 'Dòng giới thiệu dưới tiêu đề' },
-    TOUR: { at: 'Chỉ vào', title: 'Tiêu đề', text: 'Lời hướng dẫn', mood: 'Biểu cảm của bé', on: 'Đang dùng' }
+    ADMIN_TOUR: { page: 'Trang', at: 'Chỉ vào', title: 'Tiêu đề', text: 'Lời hướng dẫn', mood: 'Biểu cảm của bé', on: 'Đang dùng' },
+    TOUR: { page: 'Trang', sel: 'Chỗ chọn trên app (tự điền khi dùng Thêm bước tour, không cần sửa)', at: 'Chỉ vào', title: 'Tiêu đề', text: 'Lời hướng dẫn', mood: 'Biểu cảm của bé', on: 'Đang dùng' },
+    HINTS: { id: 'Mã (kind:dạng câu, part:loại phần)', name: 'Tên dạng', text: 'Lời hướng dẫn', on: 'Đang dùng' }
   };
   const F = {
     code: 'Mã học viên nhập', pct: 'Giảm % tổng đơn', amount: 'Giảm thêm (đồng)', until: 'Hạn dùng (năm-tháng-ngày)', active: 'Đang nhận mã', id: 'Mã', no: 'Số thứ tự', name: 'Tên', title: 'Tiêu đề', sub: 'Dòng phụ', desc: 'Mô tả', short: 'Mô tả ngắn', exam: 'Kỳ thi', target: 'Mục tiêu',
@@ -162,7 +174,7 @@
     W: 'Viết', S: 'Nói', p1: 'Phần 1', p2: 'Phần 2', p3: 'Phần 3', task: 'Nhiệm vụ', focus: 'Trọng tâm', parts: 'Các phần', key: 'Mã phần', tips: 'Mẹo', pages: 'Câu',
     self: 'Tự đánh giá', kind: 'Question template', instr: 'Hướng dẫn', items: 'Thẻ từ', pic: 'Hình', s: 'Câu', pairs: 'Cặp nối', ro: 'Thứ tự hiển thị vế phải',
     acc: 'Cách viết khác vẫn đúng', blanks: 'Chỗ trống', groups: 'Nhóm', dist: 'Từ gây nhiễu', ctx: 'Ngữ cảnh', img: 'Ảnh', ref: 'Câu chuẩn để chấm', lines: 'Lời thoại', head: 'Tiêu đề cột', rows: 'Hàng', note: 'Ghi chú', bank: 'Ô chữ', type: 'Dạng', from: 'Từ trình độ', to: 'Đến trình độ',
-    who: 'Dành cho', can: 'Học xong làm được', books: 'Tài liệu', next: 'Bước tiếp theo', style: 'Phong cách', color: 'Màu chính', accent: 'Màu nhấn toàn trang',
+    who: 'Dành cho', can: 'Học xong làm được', books: 'Tài liệu', next: 'Bước tiếp theo', style: 'Phong cách', pitch: 'Câu tự giới thiệu (màn chọn bé lần đầu vào app)', color: 'Màu chính', accent: 'Màu nhấn toàn trang',
     tint: 'Màu nền', unit: 'Đơn vị bài', href: 'Đường dẫn trong app', trial: 'Số bài dùng thử', use: 'Dùng cho', lv: 'Mức', words: 'Từ vựng', vi: 'Tên tiếng Việt',
     cover: 'Ảnh bìa', c1: 'Màu nền 1', c2: 'Màu nền 2', art: 'Hình bìa', months: 'Số tháng', rate: 'Tỉ lệ', mentorMonths: 'Tháng mentor tặng kèm', best: 'Đánh dấu nổi bật', hero: 'Gói chính',
     qty: 'Tính theo số buổi', full: 'Tên đầy đủ', time: 'Thời gian', what: 'Nội dung thi', tip: 'Mẹo', secs: 'Các phần thi', k: 'Kỹ năng', formTitle: 'Tiêu đề biểu mẫu',
@@ -180,8 +192,12 @@
   const KIND = { cards: 'Flashcard', match: 'Nối cặp', mc: 'Trắc nghiệm', type: 'Gõ đáp án', dialogue: 'Hội thoại', theory: 'Lý thuyết', order: 'Sắp xếp câu', speak: 'Luyện nói', write: 'Luyện viết' };
   const ENUM = { skill: Object.keys(SKILL), exam: ['VSTEP', 'APTIS'], lv: null, center: (A.EXAM_CENTERS || []).map((c) => c.id) };
   /* Ô chọn có tên hiển thị riêng cho từng giá trị (tour hướng dẫn: chỗ chỉ vào, biểu cảm của bé) */
-  const ENUM_NAME = { at: Object.fromEntries(Object.entries(A.TOUR_AT || {}).map(([k, v]) => [k, v.name])), mood: A.TOUR_MOODS || {} };
-  ENUM.at = Object.keys(ENUM_NAME.at); ENUM.mood = Object.keys(ENUM_NAME.mood);
+  const ENUM_NAME = { at: Object.fromEntries(Object.entries(A.TOUR_AT || {}).map(([k, v]) => [k, v.name])), mood: A.TOUR_MOODS || {}, page: Object.fromEntries(Object.entries(A.TOUR_PAGES || {}).map(([k, v]) => [k, v.name])) };
+  /* Hướng dẫn trang quản trị: chỗ chỉ và trang riêng (src/js/data/admin-tour.js) */
+  const ENUM_ADM = { at: Object.fromEntries(Object.entries(A.ADMIN_TOUR_AT || {}).map(([k, v]) => [k, v.name])), page: Object.fromEntries(Object.entries(A.ADMIN_TOUR_PAGES || {}).map(([k, v]) => [k, v.name])) };
+  const enumOf = (key, k) => (key === 'ADMIN_TOUR' && ENUM_ADM[k] ? [Object.keys(ENUM_ADM[k]), ENUM_ADM[k]] : [ENUM[k], ENUM_NAME[k]]);
+  const TOURISH = (key) => key === 'TOUR' || key === 'ADMIN_TOUR';
+  ENUM.at = Object.keys(ENUM_NAME.at); ENUM.mood = Object.keys(ENUM_NAME.mood); ENUM.page = Object.keys(ENUM_NAME.page);
   const LONG = ['text', 'sample', 'desc', 'prompt', 'ex', 'note', 'who', 'short', 'full', 'tip', 'audio', 'q', 'what', 'books', 'next', 'instr', 'focus'];
   /* Nhãn cho các bộ giá trị dạng hàng (mảng), theo vị trí trong dữ liệu */
   const QT = ['Câu hỏi', 'Phương án', 'Đáp án đúng', 'Giải thích'];
@@ -249,7 +265,7 @@
     PRACTICE: 'de-luyen-tap', MOCKS: 'de-thi-thu', QTYPES: 'dang-cau-hoi', VTOPICS: 'bo-tu-vung', VOCAB_TOPICS: 'tu-theo-chu-de', flash: 'hinh-flashcard',
     MODULES: 'module', PIC_SETS: 'nhin-tranh', SHADOW: 'shadowing', PHRASES: 'cau-mau', COPY_EXTRA: 'bai-chep', APP_PLANS: 'goi-app', PROMOS: 'ma-gioi-thieu', mentor: 'mentor', pricing: 'gia-uu-dai',
     CONTACT: 'thong-tin-trung-tam', RULES: 'quy-tac-hoc', PAYMENT: 'thanh-toan', LESSON_RANKS: 'danh-hieu', uitext: 'chu-giao-dien',
-    examregs: 'ho-so-thi', pace: 'noi-dung-can-xem-lai', EXAM_CENTERS: 'don-vi-thi', EXAM_SESSIONS: 'lich-thi', BUDDIES: 'ban-dong-hanh', BUBBLES: 'loi-nhan', TOUR: 'tour-huong-dan', publish: 'xuat-ban', history: 'lich-su' };
+    examregs: 'ho-so-thi', pace: 'noi-dung-can-xem-lai', EXAM_CENTERS: 'don-vi-thi', EXAM_SESSIONS: 'lich-thi', BUDDIES: 'ban-dong-hanh', BUBBLES: 'loi-nhan', TOUR: 'tour-huong-dan', ADMIN_TOUR: 'huong-dan-quan-tri', HINTS: 'meo-lan-dau', publish: 'xuat-ban', history: 'lich-su' };
   const UNSLUG = { 'toc-do-hoc': 'pace' /* link cũ */ }; Object.keys(SLUG).forEach((k) => { UNSLUG[SLUG[k]] = k; });
   const slugOf = (id) => SLUG[id] || String(id).toLowerCase().replace(/_/g, '-');
   const keySlug = (k) => k.toLowerCase().replace(/_/g, '-');
@@ -313,9 +329,9 @@
   function shell(main) {
     if (EMBED) return `<div class="ad-main"><main class="ad-content" id="ad-content"><div class="ad-embh"><span id="ad-emb-st" class="ad-tag grn">Đã lưu nháp</span></div>${main}</main></div>`;
     const dk = dirtyKeys();
-    return `<aside class="ad-side" id="ad-side"><a class="ad-brand" href="${secHref('dash')}"><img src="assets/logo.png" alt="The Tutors"><span>Quản trị nội dung</span></a><nav aria-label="Mục quản trị" data-tour-at="nav">${nav()}</nav></aside>
+    return `<aside class="ad-side" id="ad-side" data-tour-at="nav"><a class="ad-brand" href="${secHref('dash')}"><img src="assets/logo.png" alt="The Tutors"><span>Quản trị nội dung</span></a><nav aria-label="Mục quản trị">${nav()}</nav></aside>
       <div class="ad-scrim" data-a="menu"></div>
-      <div class="ad-main"><header class="ad-top"><button class="ad-ib ad-menu" data-a="menu" aria-label="Mở menu">${IC.menu}</button>
+      <div class="ad-main"><header class="ad-top"><button class="ad-ib ad-menu" data-a="menu" data-tour-at="nav" aria-label="Mở menu">${IC.menu}</button>
         <label class="ad-search" data-tour-at="search">${IC.search}<input id="ad-q" type="search" placeholder="Tìm trong toàn bộ nội dung…" value="${esc(q)}" autocomplete="off" aria-label="Tìm trong toàn bộ nội dung"></label>
         ${APP_URL ? '' : `<label class="ad-prev" data-tour-at="preview" title="Bật để app trên máy này dùng bản nháp"><input type="checkbox" data-a="preview" ${localStorage.getItem(PK) !== '0' ? 'checked' : ''}><span>Xem trước bản nháp</span></label>`}
         <a class="ad-btn ghost" data-tour-at="openapp" href="${appHref('')}"${appTarget}>${IC.ext} Mở app</a>${A.admTourBtn ? A.admTourBtn() : ''}</header>
@@ -339,7 +355,8 @@
     if (k === 'accent' && A.accentSet && (!s || /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(s))) return `<span class="ad-color"><input type="color" ${d.replace(/aria-label="([^"]*)"/, 'aria-label="$1 (chọn màu)"')} data-c value="${A.accentSet(s).ac}"><input class="ad-in" ${d} value="${esc(s)}" spellcheck="false" placeholder="Trống: dùng Màu chính"></span>${accPrev(s)}`;
     if (/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(s)) return `<span class="ad-color"><input type="color" ${d.replace(/aria-label="([^"]*)"/, 'aria-label="$1 (chọn màu)"')} data-c value="${s.length === 4 ? '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3] : s}"><input class="ad-in" ${d} value="${esc(s)}" spellcheck="false"></span>`;
     if (k === 'cover') return `<div class="ad-cover"><div class="ad-cv-prev">${s ? `<img src="${esc(s)}" alt="Ảnh bìa hiện tại">` : '<span>Đang dùng bìa mặc định theo màu khóa</span>'}</div><div class="ad-cv-ctl"><input class="ad-in" ${d} value="${esc(s.startsWith('data:') ? '' : s)}" placeholder="Dán link ảnh (https://…)" spellcheck="false"><label class="ad-btn ghost sm">Tải ảnh lên<input type="file" accept="image/*" data-cover hidden></label>${s ? '<button type="button" class="ad-btn ghost sm" data-a="cvclear">Dùng bìa mặc định</button>' : ''}</div><small class="ad-hint">Tỉ lệ khoảng 3:1, ví dụ 1200×400. Ảnh tải lên được thu nhỏ còn 900×300.</small></div>`;
-    if (ENUM[k] && (ENUM[k].includes(s) || (key === 'TOUR' && ENUM_NAME[k]))) return `<select class="ad-in" ${d}>${ENUM[k].includes(s) ? '' : '<option value="" selected>Chọn…</option>'}${ENUM[k].map((o) => `<option value="${o}" ${o === s ? 'selected' : ''}>${esc(k === 'skill' ? SKILL[o] + ' (' + o + ')' : ENUM_NAME[k] && ENUM_NAME[k][o] ? ENUM_NAME[k][o] : o)}</option>`).join('')}</select>`;
+    { const [EL, EN] = enumOf(key, k);
+      if (EL && (EL.includes(s) || (TOURISH(key) && EN))) return `<select class="ad-in" ${d}>${EL.includes(s) ? '' : '<option value="" selected>Chọn…</option>'}${EL.map((o) => `<option value="${o}" ${o === s ? 'selected' : ''}>${esc(k === 'skill' ? SKILL[o] + ' (' + o + ')' : EN && EN[o] ? EN[o] : o)}</option>`).join('')}</select>`; }
     if (k === 'kind' && KIND[s]) return `<span class="ad-ro">${esc(KIND[s])}</span>`;
     if (s.length > 70 || s.includes('\n') || LONG.includes(k)) return `<textarea class="ad-in ad-ta" rows="${Math.min(12, Math.max(2, Math.ceil(s.length / 90) + (s.split('\n').length - 1)))}" ${d}>${esc(s)}</textarea>`;
     return `<input class="ad-in${k === 'id' ? ' mono' : ''}" ${d} value="${esc(s)}"${k === 'id' ? ' spellcheck="false"' : ''}>`;
@@ -374,7 +391,7 @@
     const head = inlineTuple ? (lab || arr[0].map((x, i) => 'Cột ' + (i + 1))).slice(0, arr[0].length) : objs ? cols.map((c) => fieldLabel(key, path.concat(0), c)) : [lab ? lab[0] : 'Nội dung'];
     const addBtn = discs && discs.length > 1 ? `<div class="ad-add"><span>Thêm:</span>${discs.map((d) => `<button class="ad-btn ghost sm" data-a="add" data-from="${esc(d)}">${IC.plus} ${esc((sec && sec.disc === 'skill' ? SKILL[d] : KIND[d]) || d)}</button>`).join('')}</div>` : `<button class="ad-btn ghost sm" data-a="add">${IC.plus} Thêm ${esc(opt.one || (sec && sec.one) || 'mục')}</button>`;
     const searchBox = arr.length > 8 ? `<label class="ad-tsearch">${IC.search}<input data-filt='${esc(fid(key, path))}' placeholder="Lọc ${arr.length} mục…" value="${esc(filt[fid(key, path)] || '')}"></label>` : '';
-    const cell = (r, c) => { const v = r[c]; if (c === 'skill') return SKILL[v] || v; if (c === 'kind') return KIND[v] || v; if (ENUM_NAME[c] && key === 'TOUR') return ENUM_NAME[c][v] || v; if (typeof v === 'boolean') return v ? SVG('<path d="M5 12l5 5L20 7"/>', 16) : '–'; if (typeof v === 'number' && /price/i.test(c)) return A.money(v); if (c === 'a' && typeof v === 'number') return 'ABCDEFGH'[v] || v; return v == null ? '' : String(v).slice(0, 80); };
+    const cell = (r, c) => { const v = r[c]; if (c === 'skill') return SKILL[v] || v; if (c === 'kind') return KIND[v] || v; if (TOURISH(key) && enumOf(key, c)[1]) return enumOf(key, c)[1][v] || v; if (typeof v === 'boolean') return v ? SVG('<path d="M5 12l5 5L20 7"/>', 16) : '–'; if (typeof v === 'number' && /price/i.test(c)) return A.money(v); if (c === 'a' && typeof v === 'number') return 'ABCDEFGH'[v] || v; return v == null ? '' : String(v).slice(0, 80); };
     return `<div class="ad-tbl-wrap" data-key="${key}" data-path='${ap}'><div class="ad-tbar">${searchBox}<span class="ad-cnt">${rows.length}${fq ? '/' + arr.length : ''} mục</span>${addBtn}</div>
       <div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr><th class="n">#</th>${head.map((h) => `<th>${esc(h)}</th>`).join('')}<th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
       ${rows.map(([r, i]) => {
@@ -443,9 +460,14 @@
     const sib = isItem ? `<div class="ad-sib">${last > 0 ? `<a class="ad-btn ghost sm" href="${enc(key, path.slice(0, -1).concat(last - 1))}">‹ Trước</a>` : ''}<span class="ad-mute">${last + 1}/${par.length}</span>${last < par.length - 1 ? `<a class="ad-btn ghost sm" href="${enc(key, path.slice(0, -1).concat(last + 1))}">Sau ›</a>` : ''}</div>` : '';
     const acts = isItem ? `<div class="ad-acts2" data-key="${key}" data-path='${esc(JSON.stringify(path.slice(0, -1)))}'><button class="ad-btn ghost sm" data-a="dup" data-i="${last}" data-go="1">${IC.copy} Nhân bản</button><button class="ad-btn ghost sm danger" data-a="del" data-i="${last}" data-go="1">${IC.trash} Xóa</button></div>`
       : !path.length && !isScalar(v) && (key in DRAFT || key in PUB || !same(W[key], DEF[key])) ? `<div class="ad-acts2"><button class="ad-btn ghost sm" data-a="reset" data-k="${key}">${IC.undo} Về nội dung gốc</button></div>` : '';
+    /* Tour hướng dẫn, mẹo lần đầu: nút xem thử mở app ở trang tương ứng và chạy ngay (bản nháp trên máy này) */
+    const PV = (window.ITTS_PREVIEW_URL || 'index.html');
+    const tourPv = !path.length && key === 'TOUR' ? `<div class="ad-acts2">${Object.entries(A.TOUR_PAGES || {}).map(([pg, P]) => `<a class="ad-btn ghost sm" target="_blank" rel="noopener" href="${esc(PV + '?tour=' + pg + P.go())}">${IC.ext} Xem thử: ${esc(P.name.replace(/ \(.*\)/, ''))}</a>`).join('')}</div>`
+      : !path.length && key === 'ADMIN_TOUR' ? `<div class="ad-acts2">${Object.entries(A.ADMIN_TOUR_PAGES || {}).map(([pg, P]) => `<button type="button" class="ad-btn ghost sm" data-a="admtour" data-pg="${esc(pg)}">${esc('Xem thử: ' + P.name.replace(/ \(.*\)/, ''))}</button>`).join('')}</div>`
+      : !path.length && key === 'HINTS' ? `<div class="ad-acts2"><a class="ad-btn ghost sm" target="_blank" rel="noopener" href="${esc(PV + '?hints=lai&tour=0#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/buoi-1/phan-1')}">${IC.ext} Xem thử mẹo</a></div>` : '';
     const stu = { VSTEP_SESSIONS: '#/soan/khoa-hoc', SYLLABUS: '#/soan/khoa-hoc', PRACTICE: '#/soan/luyen-tap', MOCKS: '#/soan/thi-thu' }[key];
     const stuBar = stu ? `<a class="ad-card ad-link st-promo" href="${stu}"><div><h3>${IC.edit} Mở trình soạn trực quan</h3><p class="ad-mute">Soạn theo đúng tầng, thêm bằng nút +, kéo thả đổi thứ tự, xem trước như học viên ngay bên cạnh.</p></div>${IC.chev}</a>` : '';
-    return `${crumbs(key, path)}${stuBar}<div class="ad-ph"><div><h1>${esc(title)} ${!path.length ? `<span data-tour-at="ed-status">${st}</span>` : ''}</h1>${!path.length && sec && !sec.keys && sec.desc ? `<p class="ad-mute">${esc(sec.desc)}</p>` : ''}${!path.length && KEY_HELP[key] ? `<p class="ad-mute">${esc(KEY_HELP[key])}</p>` : ''}</div>${sib}${acts}</div><div data-tour-at="ed-form">${node(key, path)}</div>`;
+    return `${crumbs(key, path)}${stuBar}<div class="ad-ph"><div><h1>${esc(title)} ${!path.length ? `<span data-tour-at="ed-status">${st}</span>` : ''}</h1>${tourPv}${!path.length && sec && !sec.keys && sec.desc ? `<p class="ad-mute">${esc(sec.desc)}</p>` : ''}${!path.length && KEY_HELP[key] ? `<p class="ad-mute">${esc(KEY_HELP[key])}</p>` : ''}</div>${sib}${acts}</div><div data-tour-at="ed-form">${node(key, path)}</div>`;
   }
   function multiPage(sec) {
     return `<nav class="ad-crumb"><span>${esc(sec.g)}</span>${IC.chev}<span aria-current="page">${esc(sec.name)}</span></nav><div class="ad-ph"><div><h1>${esc(sec.name)}</h1><p class="ad-mute">${esc(sec.desc || '')}</p></div></div>
@@ -766,6 +788,7 @@
     const a = b.dataset.a;
     if (a === 'menu') { document.body.classList.toggle('ad-open'); return; }
     if (a === 'save') return save();
+    if (a === 'admtour') { const pg = b.dataset.pg, P = (A.ADMIN_TOUR_PAGES || {})[pg]; if (!P || !A.tour) return; location.hash = P.go(); setTimeout(() => A.tour(pg), 400); return; }
     if (a === 'rpf') { rpFilter = b.dataset.f; return rerender(); }
     if (a === 'erf') { erFilter = b.dataset.f; return rerender(); }
     if (a === 'erid') { erShowId = !erShowId; return rerender(); }

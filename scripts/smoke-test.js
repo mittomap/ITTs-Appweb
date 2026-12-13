@@ -10,15 +10,42 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
     const p = await b.newPage({ viewport: vp }); const errs = [];
     p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
     for (const r of ROUTES) { await p.goto('about:blank'); await p.goto(BASE + r); await p.waitForTimeout(300); check(!errs.length && (await p.locator('#app').innerText()).length > 50, `${vp.width}px ${r}${errs.length ? ': ' + errs.join(' | ') : ''}`); errs.length = 0; }
-    /* Tour hướng dẫn: mọi bước đang dùng phải tìm thấy chỗ để chỉ (thuộc tính data-tour-at) trên Trang chủ; Tiến độ không có trên điện thoại.
-       Lỗi ở đây nghĩa là giao diện vừa đổi làm mất chỗ tour chỉ vào: gắn lại data-tour-at hoặc sửa bước trong A.TOUR. */
-    await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc'); await p.waitForTimeout(300);
+    /* Tour hướng dẫn: mọi bước đang dùng phải tìm thấy chỗ để chỉ (thuộc tính data-tour-at) trên trang của nó.
+       Lỗi ở đây nghĩa là giao diện vừa đổi làm mất chỗ tour chỉ vào: gắn lại data-tour-at hoặc sửa bước trong A.TOUR (docs/03 mục 11). */
+    const TOUR_AT_PAGE = { home: '#/', course: '#/khoa-hoc/vstep-b1', lesson: '#/khoa-hoc/vstep-b1/buoi-4', practice: '#/luyen-tap', mock: '#/thi-thu' };
+    const ONLY_WIDE = ['progress', 'lesson-nav']; /* chỗ chỉ có trên màn hình rộng */
+    for (const [pg, route] of Object.entries(TOUR_AT_PAGE)) {
+      await p.goto('about:blank'); await p.goto(BASE + route); await p.waitForTimeout(350);
+      const miss = await p.evaluate(([pg, wide]) => (window.App.TOUR || []).filter((s) => s.on !== false && (s.page || 'home') === pg && !['center', 'pick'].includes(s.at) && !(wide.includes(s.at) && innerWidth < 1024))
+        .map((s) => s.sel || s.at).filter((at) => ![...document.querySelectorAll(/^[\w-]+$/.test(at) ? `[data-tour-at="${at}"]` : at)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0)), [pg, ONLY_WIDE]);
+      check(!miss.length, `tour ${pg} ${vp.width}px: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
+    }
+    await p.goto('about:blank'); await p.goto(BASE + '#/dang-ky-thi'); await p.waitForTimeout(300);
     await p.click('[data-tour-open]'); await p.waitForTimeout(700);
-    const miss = await p.evaluate(() => (window.App.TOUR || []).filter((s) => s.on !== false && s.at !== 'center' && !(s.at === 'progress' && innerWidth < 760)).map((s) => s.at).filter((at) => ![...document.querySelectorAll(`[data-tour-at="${at}"]`)].some((e) => e.getClientRects().length)));
-    check(!miss.length, `tour ${vp.width}px: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
-    check(await p.evaluate(() => location.hash) === '#/' && await p.locator('.tour .tour-card [data-tour="next"]').count() === 1, `tour ${vp.width}px: nút dấu hỏi mở tour ở Trang chủ`);
+    check(await p.evaluate(() => location.hash) === '#/' && await p.locator('.tour .tour-card .tour-pick').count() === 1, `tour ${vp.width}px: nút dấu hỏi ở trang không có tour riêng mở tour chính (mở đầu bằng màn chọn bé)`);
     await p.keyboard.press('Escape'); await p.waitForTimeout(400);
     check(await p.locator('.tour').count() === 0, `tour ${vp.width}px: Esc đóng tour`);
+    await p.goto('about:blank'); await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(300);
+    await p.click('[data-tour-open]'); await p.waitForTimeout(700);
+    check(await p.evaluate(() => location.hash) === '#/luyen-tap' && /Luyện nhanh/.test(await p.locator('.tour-card').innerText()), `tour ${vp.width}px: nút dấu hỏi ở Luyện tập mở tour của Luyện tập`);
+    await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+    /* Mẹo lần đầu: mọi dạng câu hỏi (question template trong qt.js, dạng trang của buổi học, dạng đang có trong dữ liệu) và mọi loại phần học
+       dùng lặp lại (từ 20 phần) phải có mẹo trong A.HINTS. Thêm dạng / loại phần mới thì thêm mẹo (admin › Bạn đồng hành › Mẹo lần đầu). */
+    if (vp.width > 1000) {
+      const lack = await p.evaluate(() => {
+        const A = window.App, H = new Set((A.HINTS || []).filter((h) => h && h.on !== false && h.text).map((h) => h.id)), kinds = new Set(), parts = {};
+        if (A.qt && A.qt.LIST) A.qt.LIST.forEach((x) => kinds.add(x.k));
+        ['mc', 'type', 'order', 'match', 'cards', 'theory', 'dialogue', 'speak', 'write'].forEach((k) => kinds.add(k));
+        [].concat(A.VSTEP_SESSIONS || [], ...Object.values(A.COURSE_SESSIONS || {})).forEach((s) => (s.parts || []).forEach((pt) => { parts[pt.key] = (parts[pt.key] || 0) + 1; (pt.pages || []).forEach((g) => g.kind && kinds.add(g.kind)); }));
+        return [...kinds].map((k) => 'kind:' + k).concat(Object.keys(parts).filter((k) => parts[k] >= 20).map((k) => 'part:' + k)).filter((id) => !H.has(id));
+      });
+      check(!lack.length, `mẹo lần đầu: đủ cho mọi dạng câu và loại phần${lack.length ? ', thiếu: ' + lack.join(', ') : ''}`);
+      await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc/vstep-b1/buoi-1/phan-1'); await p.evaluate(() => { localStorage.removeItem('itts-hints-seen'); localStorage.setItem('itts-demo-off', '1'); localStorage.removeItem('itts-app-v1'); }); await p.reload(); await p.waitForTimeout(500);
+      check(await p.locator('.hint-say').count() === 1, 'mẹo lần đầu: hiện trên câu đầu của dạng chưa gặp');
+      await p.click('[data-hint-ok]'); await p.waitForTimeout(150);
+      check(await p.locator('.hint-say').count() === 0 && await p.locator('.qb .hint-q').count() === 1, 'mẹo lần đầu: Đã hiểu ẩn mẹo, còn nút dấu hỏi xem lại');
+      await p.evaluate(() => { localStorage.removeItem('itts-demo-off'); localStorage.removeItem('itts-app-v1'); });
+    }
     await p.goto('about:blank'); await p.goto(BASE + '#/luyen-tap/luyen-nhanh'); await p.waitForTimeout(300);
     check(await p.locator('.clk-intro [data-act="begin"]').count() === 1 && await p.locator('.clk-intro a[href="#/luyen-tap"]').count() === 1, 'drill: start screen has Bắt đầu + Hủy');
     await p.click('[data-act="begin"]'); await p.waitForTimeout(200);
@@ -55,5 +82,33 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
       await p.close();
     }
   } finally { fs.unlinkSync(path.join(ROOT, 'admin-standalone.test.html')); }
+  /* Hướng dẫn trang quản trị (A.ADMIN_TOUR, src/js/data/admin-tour.js): mọi bước đang dùng phải tìm thấy chỗ chỉ trên trang của nó.
+     Lỗi ở đây nghĩa là giao diện admin vừa đổi làm mất chỗ chỉ: gắn lại data-tour-at hoặc sửa bước (docs/03 mục 12). */
+  {
+    const ADM_PAGE = { main: '#/tong-quan', soan: '#/soan/khoa-hoc/vstep-b1/0/0', edit: '#/goi-app', reports: '#/phan-anh', examregs: '#/ho-so-thi', publish: '#/xuat-ban', pace: '#/noi-dung-can-xem-lai' };
+    const LATER = ['savebar', 'er-update']; /* chỉ hiện khi có thay đổi chưa lưu / khi mở một hồ sơ */
+    const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); const errs = [];
+    p.on('pageerror', (e) => errs.push(e.message));
+    for (const [pg, route] of Object.entries(ADM_PAGE)) {
+      await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html' + route); await p.waitForTimeout(500);
+      const miss = await p.evaluate(([pg, later]) => (window.App.ADMIN_TOUR || []).filter((s) => s.on !== false && s.page === pg && s.at !== 'center' && !later.includes(s.at))
+        .map((s) => s.at).filter((at) => ![...document.querySelectorAll(`[data-tour-at="${at}"]`)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0)), [pg, LATER]);
+      check(!miss.length, `hướng dẫn admin ${pg}: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
+      check(await p.evaluate((pg) => window.App.tourPageNow() === pg, pg), `hướng dẫn admin ${pg}: nhận đúng trang ${route}`);
+    }
+    await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html#/xuat-ban'); await p.waitForTimeout(400);
+    await p.click('.ad-top [data-tour-open]'); await p.waitForTimeout(700);
+    check(/Bước 1\/3/.test(await p.locator('.tour-card').innerText()), 'hướng dẫn admin: nút dấu hỏi trên thanh trên mở hướng dẫn của trang đang xem');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+    await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html?tour=main#/tong-quan'); await p.waitForTimeout(1500);
+    check(await p.locator('.tour .tour-card').count() === 1 && /trang quản trị/.test(await p.locator('.tour-card').innerText()), 'hướng dẫn admin: tour chính chạy ở Bảng điều khiển');
+    await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html#/huong-dan-quan-tri'); await p.waitForTimeout(400);
+    await p.click('[data-a="admtour"][data-pg="soan"]'); await p.waitForTimeout(1200);
+    check(/#\/soan/.test(await p.evaluate(() => location.hash)) && await p.locator('.tour .tour-card').count() === 1, 'hướng dẫn admin: Xem thử mở trình soạn và chạy hướng dẫn');
+    await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html?embed=1#/goi-app'); await p.waitForTimeout(300);
+    check(await p.evaluate(() => !window.App.tour), 'hướng dẫn admin: ngăn Sửa trang này không chạy hướng dẫn');
+    check(!errs.length, 'hướng dẫn admin: không lỗi JS ' + errs.join(' | '));
+    await p.close();
+  }
   await b.close(); console.log(fail ? `${fail} failed` : 'all passed'); process.exit(fail ? 1 : 0);
 })();

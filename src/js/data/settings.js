@@ -48,25 +48,68 @@
     heroNote: 'Mỗi buổi khoảng 45 phút, gồm nhiều hoạt động ngắn làm lần lượt.'
   };
 
-  /* Tour hướng dẫn dùng app (src/js/tour.js): bé đồng hành dẫn học viên đi một vòng, tự chạy lần đầu vào Trang chủ,
-     xem lại bằng nút dấu hỏi trên thanh trên cùng. Mỗi bước chỉ vào một chỗ trên giao diện (at: mã trong A.TOUR_AT).
-     Chỗ không có trên màn hình đang dùng (vd. Tiến độ trên điện thoại) thì tự bỏ qua bước đó.
-     Trong lời: {be} = tên bé đang chọn, {pct} = mốc mở khóa buổi sau. */
+  /* Tour hướng dẫn dùng app (src/js/tour.js). page: trang có tour (A.TOUR_PAGES): tour Trang chủ là tour chính, tự chạy lần đầu vào app;
+     tour các trang khác ngắn 2–3 bước, tự chạy lần đầu vào trang đó. Nút dấu hỏi trên thanh trên cùng mở lại tour của trang đang xem.
+     at: chỗ chỉ vào (mã trong A.TOUR_AT, gắn bằng data-tour-at trên giao diện). Chỗ không có trên màn hình đang dùng thì bước đó tự bỏ qua.
+     Trong lời: {be} = tên bé đang chọn, {pct} = mốc mở khóa. */
   A.TOUR = [
-    { at: 'center', title: 'Chào bạn, mình là {be}!', text: 'Mình dẫn bạn đi một vòng app, chưa tới 1 phút. Bấm Tiếp nhé.', mood: 'hi', on: true },
-    { at: 'resume', title: 'Học tiếp bài đang dở', text: 'Bấm đây để vào đúng buổi bạn đang học. Mỗi buổi gồm nhiều hoạt động ngắn, làm lần lượt từng trang.', mood: 'ok', on: true },
-    { at: 'buddy', title: 'Chọn bạn đồng hành', text: 'Mỗi bé một tính cách. Bé cổ vũ khi bạn làm đúng và nhắc bài khi bạn sai. Đổi bé lúc nào cũng được.', mood: 'hi', on: true },
-    { at: 'today', title: 'Việc hôm nay', text: 'App chia sẵn việc từng ngày đến ngày thi. Làm hết việc hôm nay là bạn đang đi đúng lộ trình.', mood: 'think', on: true },
-    { at: 'courses', title: 'Khóa học', text: 'Các khóa VSTEP, APTIS của bạn và danh sách buổi học. Làm đúng từ {pct}% là mở buổi sau.', mood: 'ok', on: true },
-    { at: 'practice', title: 'Luyện tập', text: 'Luyện riêng Nghe, Đọc, Viết, Nói và từng dạng câu. Câu làm sai tự vào Sổ câu sai để ôn lại.', mood: 'think', on: true },
-    { at: 'mock', title: 'Thi thử', text: 'Làm đề đủ kỹ năng, bấm giờ như thi thật. Xong có điểm quy đổi và lời giải từng câu.', mood: 'think', on: true },
-    { at: 'modules', title: 'Module khác', text: 'Học thêm từ vựng theo chủ đề, luyện gõ, nghe chép, nhìn tranh đoán từ, shadowing.', mood: 'ok', on: true },
-    { at: 'examreg', title: 'Đăng ký thi', text: 'Xem lịch thi, lệ phí và nộp hồ sơ đăng ký thi ngay trên app.', mood: 'ok', on: true },
-    { at: 'progress', title: 'Tiến độ', text: 'Xem bạn đã học tới đâu, kỹ năng nào mạnh, kỹ năng nào cần luyện thêm.', mood: 'think', on: true },
-    { at: 'stats', title: 'Chuỗi ngày và XP', text: 'Học mỗi ngày để giữ chuỗi, làm đúng để nhận XP. Bấm vào để xem lịch và chi tiết.', mood: 'combo', on: true },
-    { at: 'profile', title: 'Hồ sơ', text: 'Tên, ngày thi, mục tiêu mỗi ngày, bé đồng hành và giao diện sáng hoặc tối.', mood: 'ok', on: true },
-    { at: 'tutor', title: 'Hỏi Tutor', text: 'Vướng chỗ nào thì bấm vào bé ở góc này, ghi câu hỏi để Tutor trả lời.', mood: 'hi', on: true },
-    { at: 'help', title: 'Xem lại hướng dẫn', text: 'Cần xem lại thì bấm nút này. Chúc bạn học vui!', mood: 'win', on: true }
+    { page: 'home', at: 'pick', title: 'Chọn một bé học cùng bạn', text: 'Mỗi bé một tính cách và màu riêng. Bấm vào bé để xem thử, đổi lúc nào cũng được.', mood: 'hi', on: true },
+    { page: 'home', at: 'resume', title: 'Mình là {be}, bắt đầu nhé!', text: 'Mỗi ngày chỉ cần bấm Học tiếp là vào đúng buổi bạn đang học.', mood: 'ok', on: true },
+    { page: 'home', at: 'today', title: 'Việc hôm nay', text: 'App chia sẵn việc từng ngày tới ngày thi. Làm hết là bạn đang đi đúng lộ trình.', mood: 'think', on: true },
+    { page: 'home', at: 'nav', title: 'Các khu của app', text: 'Khóa học, Luyện tập, Thi thử, Module, Đăng ký thi. Lần đầu mở mỗi khu, mình sẽ chỉ thêm vài chỗ cần biết.', mood: 'ok', on: true },
+    { page: 'home', at: 'stats', title: 'Chuỗi ngày và XP', text: 'Học mỗi ngày để giữ chuỗi, làm đúng để nhận XP. Bấm vào để xem chi tiết.', mood: 'combo', on: true },
+    { page: 'home', at: 'tutor', title: 'Cần hỏi thì bấm mình', text: 'Vướng chỗ nào, bấm vào mình ở góc này để ghi câu hỏi cho Tutor.', mood: 'hi', on: true },
+    { page: 'home', at: 'help', title: 'Xem lại hướng dẫn', text: 'Trang nào cũng có nút này để xem lại hướng dẫn của trang đó. Chúc bạn học vui!', mood: 'win', on: true },
+
+    { page: 'course', at: 'sessions', title: 'Các buổi học', text: 'Mỗi buổi gồm vài phần ngắn, làm lần lượt. Đúng từ {pct}% là mở phần và buổi tiếp theo.', mood: 'ok', on: true },
+    { page: 'course', at: 'course-tabs', title: 'Thông tin khóa', text: 'Mục tiêu, cấu trúc đề và thang điểm của khóa xem ở các tab này.', mood: 'think', on: true },
+    { page: 'course', at: 'wrongbook', title: 'Sổ câu sai', text: 'Câu làm sai trong các buổi tự vào đây. Làm lại tới khi đúng để nhớ lâu.', mood: 'think', on: true },
+
+    { page: 'lesson', at: 'lesson-prog', title: 'Tiến trình phần học', text: 'Mỗi ô là một hoạt động: xanh là đúng, hồng là sai. Mỗi phần có 5 tim, sai mất 1 tim.', mood: 'think', on: true },
+    { page: 'lesson', at: 'lesson-nav', title: 'Danh sách buổi và phần', text: 'Bấm để chuyển phần. Phần có ổ khóa sẽ mở khi phần trước đúng từ {pct}%.', mood: 'ok', on: true },
+    { page: 'lesson', at: 'lesson-notes', title: 'Sổ tay của buổi', text: 'Từ mới, ngữ pháp và câu sai của buổi này gom ở đây để ôn lại.', mood: 'ok', on: true },
+
+    { page: 'practice', at: 'daily', title: 'Luyện nhanh 5 phút', text: '5 câu chọn theo dạng bạn còn yếu. Ngày bận thì làm cái này để giữ chuỗi.', mood: 'combo', on: true },
+    { page: 'practice', at: 'weak', title: 'Điểm mạnh, yếu', text: 'Tỉ lệ đúng theo từng dạng câu. Bấm một dạng để luyện riêng dạng đó.', mood: 'think', on: true },
+    { page: 'practice', at: 'timer', title: 'Có bấm giờ hay không', text: 'Mặc định không bấm giờ và xem đáp án ngay. Tích Bộ đếm nếu muốn làm như đi thi.', mood: 'think', on: true },
+
+    { page: 'mock', at: 'mock-card', title: 'Thi như thật', text: 'Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần, nộp phần nào là khóa phần đó. Đang làm dở có thể quay lại làm tiếp.', mood: 'think', on: true },
+    { page: 'mock', at: 'wrongbook', title: 'Chữa câu sai', text: 'Câu sai trong đề thi thử gom ở đây kèm lời giải, để bạn làm lại.', mood: 'ok', on: true }
+  ];
+
+  /* Mẹo lần đầu (src/js/tour.js, A.hintSay): lần đầu học viên gặp một dạng câu hỏi (kind:<mã dạng>) hoặc một loại phần học
+     (part:<mã phần>), bé nói 1–2 câu cách làm ngay trên câu đó (thay câu cổ vũ thường lệ). Nút dấu hỏi cạnh nhãn dạng câu mở lại mẹo.
+     Dạng hoặc loại phần mới thêm vào app mà chưa có mẹo thì scripts/smoke-test.js báo lỗi. */
+  A.HINTS = [
+    { id: 'kind:mc', name: 'Trắc nghiệm', text: 'Chọn một đáp án rồi bấm Kiểm tra. Sai thì mất 1 tim, đọc lời giải rồi làm tiếp.', on: true },
+    { id: 'kind:ms', name: 'Chọn nhiều đáp án', text: 'Câu này có từ 2 đáp án đúng. Chọn đủ, không chọn thừa, rồi bấm Kiểm tra.', on: true },
+    { id: 'kind:tf', name: 'Đúng / Sai', text: 'Đọc hoặc nghe ngữ cảnh, rồi chọn câu được hỏi là Đúng hay Sai.', on: true },
+    { id: 'kind:fill', name: 'Điền vào chỗ trống', text: 'Điền từ còn thiếu vào từng chỗ trống. Có sẵn ô chữ thì bấm ô để điền.', on: true },
+    { id: 'kind:match', name: 'Nối cặp', text: 'Bấm một ô bên trái, rồi bấm ô bên phải đi cùng. Nối hết các cặp là xong.', on: true },
+    { id: 'kind:order', name: 'Sắp xếp câu', text: 'Bấm các ô chữ theo đúng thứ tự để ghép thành câu. Bấm lại ô đã chọn để bỏ ra.', on: true },
+    { id: 'kind:open', name: 'Tự luận ngắn', text: 'Gõ câu trả lời của bạn rồi bấm Kiểm tra để so với đáp án gợi ý.', on: true },
+    { id: 'kind:passage', name: 'Bài đọc / nghe', text: 'Đọc hoặc nghe bài trước, rồi trả lời lần lượt các câu hỏi bên dưới.', on: true },
+    { id: 'kind:dd', name: 'Chọn từ thả xuống', text: 'Bấm vào từng ô thả xuống và chọn từ hợp với chỗ đó.', on: true },
+    { id: 'kind:hot', name: 'Chạm chọn từ', text: 'Chạm vào từ hoặc cụm từ đúng theo yêu cầu. Chạm lại để bỏ chọn.', on: true },
+    { id: 'kind:cat', name: 'Phân loại', text: 'Bấm một thẻ trước, rồi bấm nhóm để xếp thẻ vào. Bấm thẻ trong nhóm để đưa ra lại.', on: true },
+    { id: 'kind:ar', name: 'Đọc to', text: 'Bấm Thu âm rồi đọc to câu mẫu. App nghe và chấm theo câu chuẩn. Lần đầu trình duyệt sẽ hỏi quyền dùng micro.', on: true },
+    { id: 'kind:type', name: 'Gõ đáp án', text: 'Gõ đáp án vào ô rồi bấm Kiểm tra. Chú ý chính tả.', on: true },
+    { id: 'kind:cards', name: 'Flashcard', text: 'Bấm từng thẻ để lật xem nghĩa và nghe đọc. Lật hết thẻ là qua bước tiếp.', on: true },
+    { id: 'kind:theory', name: 'Lý thuyết', text: 'Đọc bảng tóm tắt bên cạnh, rồi chọn đáp án để kiểm tra mình đã hiểu chưa.', on: true },
+    { id: 'kind:dialogue', name: 'Lời thoại', text: 'Nghe hoặc đọc đoạn hội thoại, rồi chọn đáp án đúng.', on: true },
+    { id: 'kind:speak', name: 'Luyện nói', text: 'Bấm để bắt đầu tính giờ và nói to câu trả lời. Xong thì so với bài mẫu và tự chấm.', on: true },
+    { id: 'kind:write', name: 'Luyện viết', text: 'Viết bài vào ô, đủ số từ tối thiểu thì nộp được. Nộp xong có bài mẫu và tiêu chí để tự chấm.', on: true },
+    { id: 'part:vocab', name: 'Phần Vocabulary', text: 'Học từ mới của buổi: lật thẻ, nghe đọc, rồi làm bài để nhớ từ.', on: true },
+    { id: 'part:notice', name: 'Phần Noticing', text: 'Đọc ví dụ và tự tìm ra quy tắc trước khi học lý thuyết. Sai cũng không sao, đó là cách nhớ lâu.', on: true },
+    { id: 'part:grammar', name: 'Phần Grammar', text: 'Xem bảng ngữ pháp rồi làm bài áp dụng ngay.', on: true },
+    { id: 'part:practice', name: 'Phần Practice', text: 'Luyện tổng hợp từ và ngữ pháp vừa học, có cả nghe, nói, viết.', on: true },
+    { id: 'part:exam', name: 'Phần luyện dạng đề', text: 'Câu hỏi theo đúng dạng đề thi thật. Làm như đi thi, rồi đọc kỹ lời giải.', on: true },
+    { id: 'part:listening', name: 'Phần Nghe', text: 'Nghe đoạn băng rồi trả lời. Khi luyện được nghe lại nhiều lần, cần thì bấm Xem lời thoại.', on: true },
+    { id: 'part:reading', name: 'Phần Đọc', text: 'Đọc câu hỏi trước rồi mới đọc bài, tìm ý sẽ nhanh hơn.', on: true },
+    { id: 'part:writing', name: 'Phần Viết', text: 'Viết theo đề, đủ số từ thì nộp được. Nộp xong so với bài mẫu và tự chấm theo tiêu chí.', on: true },
+    { id: 'part:speaking', name: 'Phần Nói', text: 'Đọc đề, chuẩn bị ý rồi nói to câu trả lời. Xong so với bài mẫu.', on: true },
+    { id: 'part:errors', name: 'Phần chữa lỗi', text: 'Đây là những lỗi hay gặp ở dạng này. Đọc kỹ câu sai và cách sửa trước khi làm bài.', on: true },
+    { id: 'part:strategy', name: 'Phần chiến lược', text: 'Mẹo làm bài và cách chia thời gian cho dạng đề này. Đọc xong áp dụng ngay vào câu luyện.', on: true }
   ];
 
   /* ---------- Đọc cài đặt (có giá trị dự phòng nếu bản nháp thiếu hoặc sai) ---------- */

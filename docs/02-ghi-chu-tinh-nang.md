@@ -299,12 +299,29 @@ Nguyên tắc: mỗi đoạn chữ phải hợp với người đọc thật (h�
 - **File:** `src/js/demo.js` (`A.demo.ensure()`, `A.demo.seed()`, số `VER` để buộc mọi máy dựng lại khi đổi cách dựng), `src/js/views/mock.js` (xuất `A.mockItems`). Script kiểm thử cần trạng thái trống đặt `localStorage['itts-demo-off'] = '1'`.
 
 
-## Tour hướng dẫn dùng app (13/12/2026)
+## Tour hướng dẫn, chọn bé lần đầu, mẹo theo dạng bài (13/12/2026)
 
-- **Học viên thấy gì:** lần đầu vào Trang chủ, bé đồng hành đang chọn dẫn đi 14 bước (chào, Học tiếp, chọn bé, Việc hôm nay, Khóa học, Luyện tập + Sổ câu sai, Thi thử, Module khác, Đăng ký thi, Tiến độ, chuỗi ngày và XP, Hồ sơ, Hỏi Tutor, nút xem lại). Vùng được chỉ sáng lên giữa nền tối, viền màu nhấn theo bé, thẻ lời có bé, số bước, chấm tiến độ, nút Trước/Tiếp/Bỏ qua; bước cuối có pháo giấy.
-- **Xem lại:** nút dấu hỏi (line icon chung) trên thanh trên cùng, cạnh giỏ hàng, ở mọi trang có thanh trên. Đang ở trang khác thì về Trang chủ rồi chạy tour (đang làm bài thì hỏi trước khi thoát như mọi lối ra).
-- **Mọi kích thước:** màn hình rộng: thẻ đặt cạnh chỗ được chỉ, có mũi nhọn, mục menu bên trái thì thẻ bên phải. Điện thoại (< 640px): thẻ trải ngang sát mép dưới, hoặc mép trên khi chỗ được chỉ ở nửa dưới (thanh menu dưới, bé góc phải); trang tự cuộn để chỗ được chỉ không bị thẻ che. Bước không có chỗ trên màn hình đó (Tiến độ trên điện thoại) tự bỏ qua. Thanh trên cùng ở điện thoại nhỏ (320–440px) thu gọn nút để đủ chỗ nút hướng dẫn, không nút nào bị cắt icon.
-- **Bàn phím, trợ năng:** Esc đóng, mũi tên trái/phải chuyển bước, Tab xoay vòng trong thẻ, thẻ là hộp thoại có tiêu đề và mô tả. Bật giảm chuyển động (prefers-reduced-motion) thì không cuộn mượt, không hiệu ứng.
-- **Sửa nội dung:** admin › Bạn đồng hành › **Tour hướng dẫn** (khóa `TOUR`): mỗi bước có Chỉ vào (ô chọn), Tiêu đề, Lời hướng dẫn, Biểu cảm của bé, Đang dùng. `{be}` = tên bé, `{pct}` = mốc mở khóa.
-- **Giữ đồng bộ khi app đổi:** xem 03-mo-ta-van-hanh.md mục 11.
-- **File:** `src/js/tour.js`, `A.TOUR` trong `src/js/data/settings.js`, CSS cuối `src/css/app.css` (mục Tour hướng dẫn), icon `A.icon.help`.
+- **Tour chính (Trang chủ, 7 bước):** mở đầu bằng **màn chọn bé**: 3 bé tự giới thiệu đúng tính cách (câu `pitch` trong `BUDDIES`), bấm bé nào là áp ngay tên, màu nhấn và giọng của bé đó để xem thử; nút “Chọn Bé …” hoặc “Để sau” (giữ bé đang chọn, mặc định Bé Cam). Bé được chọn dẫn tiếp: Học tiếp, Việc hôm nay, các khu của app (cả menu một bước), chuỗi ngày và XP, nhắn Tutor, nút dấu hỏi. Lý do rút từ 14 còn 7 bước: học viên mới chỉ nhớ vài chỗ chính, chi tiết từng khu để dành lúc lần đầu mở khu đó.
+- **Tour ngắn từng trang (2–3 bước, tự chạy lần đầu vào trang):** Khóa học (danh sách buổi, tab thông tin, Sổ câu sai), Trong buổi học (thẻ tiến trình và tim, danh sách buổi/phần, Sổ tay), Luyện tập (Luyện nhanh 5 phút, điểm mạnh yếu, Bộ đếm), Thi thử (luật thi như thật, Sổ câu sai).
+- **Mẹo lần đầu theo dạng bài:** lần đầu gặp một dạng câu hỏi (12 question template + Flashcard, Lý thuyết, Lời thoại, Gõ đáp án, Luyện nói, Luyện viết) hoặc một loại phần học (Vocabulary, Noticing, Grammar, Practice, luyện dạng đề, Nghe, Đọc, Viết, Nói, Chữa lỗi, Chiến lược), bé nói 1–2 câu cách làm ngay trên câu đó, thay câu cổ vũ thường lệ, có nút “Đã hiểu”. Không che màn hình. Nút dấu hỏi cạnh nhãn dạng câu (buổi học và đề luyện) mở lại mẹo bất cứ lúc nào.
+- **Xem lại:** nút dấu hỏi trên thanh trên cùng (và trên thanh buổi học) mở tour của trang đang xem; trang không có tour riêng thì mở tour chính.
+- **Mọi kích thước, trợ năng:** như bản đầu: thẻ cạnh chỗ chỉ trên màn rộng, sát mép trên/dưới trên điện thoại, tự cuộn (cả khung cuộn riêng như danh sách buổi), Esc, phím mũi tên, giữ focus trong thẻ, tôn trọng giảm chuyển động. Pháo giấy chỉ ở cuối tour chính.
+- **Admin › nhóm “Hướng dẫn học viên”:** *Tour hướng dẫn* (mỗi bước: Trang, Chỉ vào chọn từ danh sách tên dễ hiểu, Tiêu đề, Lời, Biểu cảm, Đang dùng; nút mũi tên lên, xuống để đổi thứ tự; nút **Xem thử** từng trang mở app và chạy ngay tour đó bằng bản nháp), *Mẹo lần đầu* (nút **Xem thử mẹo**), *Màn chọn bé lần đầu* (dẫn tới ô Câu tự giới thiệu của từng bé). Không phải nhập mã kỹ thuật nào.
+- **Chỉ vào để thêm bước:** bật “Sửa trực tiếp tại giao diện” trên app, ở trang có tour bấm **Thêm bước tour** (nút nổi), rê chuột hoặc chạm thấy khung sáng, bấm vào chỗ muốn giới thiệu (chỗ quá nhỏ thì bấm “Chọn khung lớn hơn”), gõ tiêu đề, lời, chọn đứng sau bước nào, **Lưu và xem thử**. Bước lưu vào bản nháp như mọi chỗ sửa trực tiếp, xuất bản trong trang quản trị thì học viên mới thấy.
+- **File:** `src/js/tour.js` (tour, màn chọn bé, mẹo lần đầu, chọn chỗ thêm bước), `A.TOUR` và `A.HINTS` trong `src/js/data/settings.js`, câu `pitch` trong `src/js/buddy.js`, nút “Thêm bước tour” trong `src/js/adminmode.js`, CSS cuối `src/css/app.css`.
+- **Logic và tình huống biên:** 03-mo-ta-van-hanh.md mục 11.
+
+## Hướng dẫn cho người quản trị (13/12/2026)
+
+Người quản trị app là nhân sự khác người dựng app, nên trang quản trị có hướng dẫn riêng, chạy bằng **cùng bộ máy tour và cùng kiểu thẻ** với app học viên (bé đồng hành, vùng sáng viền màu nhấn, thẻ cạnh chỗ chỉ trên màn rộng, sát mép trên điện thoại).
+
+- **Tour chính (Bảng điều khiển, 8 bước), tự chạy lần đầu mở trang quản trị:** chào → menu các mục (trên điện thoại chỉ vào nút menu) → Khóa học & buổi học (trình soạn, dán nhanh từ handout) → việc hằng ngày (Phản ánh, Hồ sơ đăng ký thi) → ô tìm kiếm → Xem trước bản nháp và Mở app (nhắc nút Sửa trực tiếp trong app) → Lưu và xuất bản (nói rõ bản nháp nằm trong trình duyệt, nhắc sao lưu) → nút dấu hỏi.
+- **Hướng dẫn ngắn từng trang (1–9 bước), tự chạy lần đầu mở trang đó:**
+  - *Trình soạn* (Khóa học, Luyện tập, Thi thử): ba khu soạn, cây nội dung, dải câu, Nhập nhiều câu (dán từ Word/Excel), sửa một câu, khung xem trước, tự lưu nháp và Hoàn tác, kiểm tra lỗi, Xuất bản. Chỉ tự chạy khi đã vào tới một buổi/đề (có dải câu) để không bỏ phí các bước.
+  - *Trang sửa nội dung* (thông tin khóa, giá, cài đặt app, bạn đồng hành...): sửa thẳng vào ô, nút cuối dòng, thanh Lưu thay đổi; ý nghĩa nhãn Nội dung gốc / Bản nháp / Đã xuất bản.
+  - *Phản ánh của học viên*, *Hồ sơ đăng ký thi*, *Một hồ sơ*, *Xuất bản & sao lưu* (3 bước, nhấn mạnh sao lưu), *Nội dung cần xem lại* (giải thích số liệu mẫu).
+- **Xem lại:** nút dấu hỏi trên thanh trên cùng của trang quản trị và của trình soạn mở hướng dẫn của trang đang xem; trang không có hướng dẫn riêng thì mở tour chính (về Bảng điều khiển).
+- **Sửa được:** admin › nhóm **Hướng dẫn người quản trị › Hướng dẫn trang quản trị**. Mỗi bước: Trang, Chỉ vào (chọn từ danh sách tên dễ hiểu), Tiêu đề, Lời, Biểu cảm, Đang dùng. Nút **Xem thử: <trang>** mở trang đó và chạy ngay hướng dẫn với nội dung đang sửa (chưa cần bấm Lưu).
+- **Không chạy** trong ngăn “Sửa trang này” của app (admin nhúng `?embed=1`).
+- **File:** nội dung, danh sách chỗ chỉ (`A.ADMIN_TOUR_AT`) và trang (`A.ADMIN_TOUR_PAGES`) ở `src/js/data/admin-tour.js`; bộ máy chung `src/js/tour.js` (khi `window.ITTS_ADMIN` thì dùng bộ dữ liệu admin, trạng thái riêng `itts-admtour-state`); mốc `data-tour-at` trong `src/admin/admin.js`, `src/admin/studio.js`. Logic giống tour học viên: 03 mục 11, phần riêng của admin: 03 mục 12.
+

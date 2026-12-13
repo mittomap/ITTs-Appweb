@@ -73,7 +73,9 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 ## Màu nhấn theo bé (13/12/2026)
 - Màu nhấn đã đưa vào admin (`BUDDIES.*.accent`), app tự tính bộ màu đạt AA. Còn lại: họa tiết khung chào theo bé vẫn nằm trong CSS; nếu cần bé mới có họa tiết thì thêm ô tải ảnh họa tiết vào admin.
 
-## Tour hướng dẫn (13/12/2026)
-- Khi có đăng nhập: lưu "đã xem tour" theo tài khoản trên máy chủ (hiện lưu trong trình duyệt, `itts-tour-seen`, đổi máy sẽ tự chạy lại một lần).
-- Tour hiện chỉ giới thiệu từ Trang chủ. Nếu cần hướng dẫn riêng trong buổi học hoặc phòng thi thử, dùng lại `A.tour` với danh sách bước riêng và gắn `data-tour-at` trong các màn đó.
-- Mọi thread sửa giao diện: giữ `data-tour-at` và cập nhật bước tour theo 03-mo-ta-van-hanh.md mục 11.
+## Tour hướng dẫn và mẹo lần đầu (13/12/2026)
+- Khi có đăng nhập: lưu `itts-tour-state`, `itts-hints-seen` theo tài khoản trên máy chủ (hiện lưu trong trình duyệt, đổi máy sẽ xem lại một lần).
+- Bước thêm bằng “Thêm bước tour” lưu bộ chọn CSS: bền vừa phải. Bước quan trọng nên được dev đổi sang mã `data-tour-at` cố định (03 mục 11).
+- Chưa có tour riêng cho phòng thi thử đang làm bài và trang Module; nếu cần, thêm trang vào `A.TOUR_PAGES`.
+- Mọi thread sửa giao diện: giữ `data-tour-at`, thêm mẹo cho dạng câu mới, chạy smoke test (03 mục 11).
+- Hướng dẫn trang quản trị: khi có đăng nhập, lưu `itts-admtour-state` theo tài khoản quản trị; khi có máy chủ thật (không còn bản nháp trong trình duyệt, xuất bản không cần tải file) phải sửa lời các bước `main`/Xuất bản đang nói về sao lưu và tải `content-data.js` (admin › Hướng dẫn người quản trị). Thêm hướng dẫn riêng cho Lịch sử thay đổi nếu cần (03 mục 12).
