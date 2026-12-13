@@ -2026,7 +2026,7 @@ html.itts-pv #adm-fab{display:none!important}
 .co-line{display:flex;justify-content:space-between;gap:12px;font-size:14px}
 .co-line>div{display:flex;flex-direction:column;min-width:0}
 .co-line small{color:var(--mute);font-size:12px}
-.co-line>span{font-weight:700;white-space:nowrap}
+.co-line>span{font-weight:700;white-space:nowrap;flex:none;text-align:right}
 .co-tot{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
 .co-tot>div{display:flex;justify-content:space-between;gap:12px}
 .co-promo-ok{color:var(--grnI);font-weight:600}
@@ -2387,6 +2387,37 @@ button.tt-card:hover{border-color:var(--line2)}
 .tt-dlg-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 @keyframes ttPop{from{transform:scale(.3);opacity:0}}
 @media (max-width:640px){.tt-hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding:22px}.tt-hero .tt-count{margin:6px auto 0}.tt-grid{grid-template-columns:1fr}}
+/* Trang Khóa học: khóa đã sở hữu thu gọn + thẻ ưu đãi khóa thêm (A.courseCardMini, A.upsellCard) */
+.grid.g-own{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));align-items:start}
+.course-card.mini{padding:16px;gap:10px;box-shadow:0 3px 0 var(--line)}
+.course-card.mini .c-cover{margin:-16px -16px 0;height:64px}
+.course-card.mini h3{font-size:19px;white-space:normal}
+.course-card.mini .c-prog{margin-top:4px}
+.course-card.mini .c-go{margin-top:2px}
+.course-card.mini p{font-size:13px;line-height:1.45;margin:0}
+.course-card.offer{border:2px dashed color-mix(in srgb,var(--red) 55%,transparent);background:linear-gradient(180deg,var(--redT),var(--card) 70%);box-shadow:none}
+.course-card.offer .c-cover{filter:saturate(.75);opacity:.85}
+.course-card.offer .price{padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--red) 35%,transparent)}
+.course-card.offer .price b{font-size:18px}
+.course-card.offer .price s{font-weight:600}
+.c-offer-l{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--redI);text-transform:uppercase;letter-spacing:.3px}
+.c-offer-l>span:first-child{display:inline-flex;align-items:center;gap:5px}
+.c-offer-ed{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--ink2);text-transform:none;letter-spacing:0;cursor:pointer}
+.pr-offer{color:var(--redI);font-weight:600;align-items:center}
+.co-was{color:var(--mute);font-weight:600;font-size:.85em;margin-right:6px}
+.mup-ok.co-offer{font-size:14px;flex-direction:column;align-items:flex-start;gap:8px}.co-offer>span:first-child svg{vertical-align:-3px}.up-cd{flex:none;white-space:nowrap}.co-line .co-was{display:block;margin:0;text-align:right}
+@media (max-width:600px){.course-card.mini .c-cover{height:56px}.course-card.mini h3{font-size:18px}}
+.up-cd{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:5px 10px;border-radius:999px;background:var(--red);color:#fff;font-size:13px;font-weight:700;line-height:1.2}
+.up-cd b{font-variant-numeric:tabular-nums;font-weight:800;color:inherit;font-size:inherit}
+.up-cd.in-ok{padding:3px 9px;font-size:12px}
+.price .up-cd b{color:#fff;font-size:inherit}
+.price.big .up-cd{margin-top:6px}
+/* Khóa gợi ý ở mục Khóa học khác: viền màu nhấn, dải nhãn + lý do ngay dưới bìa */
+.course-card.reco{border-color:var(--ac);box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 45%,transparent)}
+.c-reco{display:flex;flex-direction:column;gap:2px;margin:-4px 0 0;padding:8px 12px;border-radius:10px;background:var(--acT);color:var(--acI);font-size:13px}
+.c-reco b{display:inline-flex;align-items:center;gap:5px;font-size:12px;text-transform:uppercase;letter-spacing:.3px;color:inherit}
+.c-reco span{font-weight:600}
+@media (max-width:600px){.course-card.mini.owned .c-cover{display:none}.course-card.mini.owned{gap:8px}}
 
 /* Hộp hỏi mở trước buổi/phần (A.askSkip) */
 .dlg-skip .skip-all{order:5;font-size:14px;padding:4px 8px;min-height:0}

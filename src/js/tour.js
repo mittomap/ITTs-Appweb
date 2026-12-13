@@ -32,6 +32,9 @@
     profile: { name: 'Thanh trên: Hồ sơ' },
     tutor: { name: 'Góc dưới: bé nhắn Tutor', side: 'left' },
     help: { name: 'Thanh trên: nút xem lại hướng dẫn' },
+    owned: { name: 'Khóa học: các khóa đã sở hữu' },
+    upsell: { name: 'Khóa học: thẻ ưu đãi mua thêm khóa' },
+    reco: { name: 'Khóa học: khóa gợi ý ở mục Khóa học khác' },
     sessions: { name: 'Trang khóa: danh sách buổi' },
     'course-tabs': { name: 'Trang khóa: các tab thông tin' },
     wrongbook: { name: 'Nút Sổ câu sai (trang khóa, Luyện tập, Thi thử)' },
@@ -48,6 +51,7 @@
   /* Trang có tour riêng. re: đường dẫn của trang. Tour Trang chủ là tour chính. */
   A.TOUR_PAGES = {
     home: { name: 'Trang chủ (tour chính)', re: /^#\/?$/, go: () => '#/' },
+    courses: { name: 'Danh sách khóa học', re: /^#\/khoa-hoc$/, go: () => '#/khoa-hoc' },
     course: { name: 'Trang một khóa học', re: /^#\/khoa-hoc\/[\w-]+$/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') },
     lesson: { name: 'Trong buổi học', re: /^#\/khoa-hoc\/[\w-]+\/buoi-\d+/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/buoi-1' },
     practice: { name: 'Luyện tập', re: /^#\/luyen-tap$/, go: () => '#/luyen-tap' },

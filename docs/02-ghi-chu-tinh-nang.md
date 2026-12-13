@@ -349,6 +349,16 @@ Người quản trị app là nhân sự khác người dựng app, nên trang q
 - **Tour:** trang Danh hiệu có tour ngắn 2 bước (danh hiệu đang đeo, cách mở thêm).
 - Logic chi tiết: docs/03 mục 13.
 
+## Trang Khóa học: khóa đã sở hữu thu gọn, ưu đãi mua thêm, khóa gợi ý (13/12/2026)
+- **Khóa đã sở hữu thu gọn** (`A.courseCardMini`, pages.js): bìa thấp (ẩn trên điện thoại), tên, nhãn Đã sở hữu, số buổi đã mở + % tiến độ, nút Vào khóa học. Bỏ mô tả và bảng số buổi/mục tiêu/thang điểm (xem ở trang khóa, tab Thông tin khóa). Trang chủ vẫn dùng thẻ cũ.
+- **Thẻ ưu đãi mua thêm** (`A.upsellCard`, `A.upsell()` ở account.js): nằm cuối hàng khóa đã sở hữu, chỉ hiện khi học viên có ít nhất 1 khóa. Khác hẳn thẻ đã mua: viền nét đứt đỏ, nền hồng nhạt, nhãn "Chưa mua · Ưu đãi riêng cho bạn", nhãn "Giảm 50%", giá gạch, **đồng hồ đếm ngược** chạy từng giây, không có thanh tiến độ. Nút "Mua giá ưu đãi" mở trang thanh toán của khóa đó.
+- **Khóa được mời**: để Tự chọn thì lấy khóa chưa mua tiếp theo trong lộ trình (`A.PATHS`) sau khóa cao nhất đã có (tài khoản mẫu có B1, B2 → mời VSTEP Luyện đề); không còn thì khóa chưa mua cùng kỳ thi, rồi khóa chưa mua bất kỳ.
+- **Đếm ngược**: mặc định 72 giờ tính từ lần đầu học viên thấy thẻ (lưu `upsellSeen` trong dữ liệu học viên trên máy), hoặc ngày kết thúc chung nếu admin điền. Hết giờ: thẻ tự ẩn, trang thanh toán thôi giảm. Đồng hồ hiện ở thẻ ưu đãi, thẻ khóa ở Khóa học khác, trang khóa chưa có bài, và trang thanh toán.
+- **Giá ở trang thanh toán** (`A.orderCalc`): dòng gói App tự học của khóa được mời, mua mới, trả giá giảm (làm tròn nghìn đồng), hiện giá gạch ở danh sách gói, giỏ hàng, tóm tắt đơn; ghi "ưu đãi giảm 50%" trong dòng đơn. Không áp cho Combo có Mentor và khi gia hạn. Mã giới thiệu vẫn cộng dồn sau đó.
+- **Khóa gợi ý ở mục Khóa học khác** (`A.recoCourses`): khóa còn lại trong lộ trình sau khóa cao nhất đã có, xếp lên đầu, viền màu nhấn, dải "Gợi ý cho bạn · Bước tiếp theo trong lộ trình VSTEP của bạn". Admin có thể tự chọn danh sách mã khóa thay cho tự gợi ý. Khóa vừa gợi ý vừa đang ưu đãi thì thẻ ở Khóa học khác cũng hiện giá giảm và đồng hồ, cùng một con số với thẻ ưu đãi.
+- **Admin**: Gói & giá › **Gợi ý & ưu đãi khóa thêm** (`A.UPSELL`, link `#/uu-dai-khoa-them`): bật/tắt, mức giảm %, khóa mời mua, số giờ đếm ngược / ngày kết thúc, nhãn, lời mời ({khoa}, {pct}), chữ nút; bật/tắt gợi ý, danh sách khóa gợi ý, số khóa tối đa, nhãn và lý do ({kythi}). Sửa trực tiếp trên app: bật Sửa trực tiếp tại giao diện, thẻ ưu đãi có nút "Sửa ưu đãi" mở ngăn soạn đúng mục này.
+- **Tour**: trang Khóa học có tour riêng 3 bước (khóa của bạn, ưu đãi mua thêm, khóa gợi ý), tự chạy lần đầu; admin có hướng dẫn riêng cho trang Gợi ý & ưu đãi và một việc trong Sổ tay công việc.
+
 ## Bấm lọc không làm trang nhảy (13/12/2026)
 - **Feedback:** bấm các nút lọc ở Luyện tập (VSTEP/APTIS, Tất cả, Core, Nghe, Đọc, Viết, Nói) trang nhảy lung tung.
 - **Nguyên nhân:** mỗi lần bấm lọc app vẽ lại cả trang rồi cuộn về đúng số pixel cũ. Danh sách ngắn đi (vd. Nói còn 3 đề) thì trang không đủ dài, trình duyệt tự kéo lên; đổi VSTEP sang APTIS thì khối Luyện nhanh, dạng câu phía trên biến mất nên hàng nút tụt lên khoảng 300px; đoạn giới thiệu VSTEP và APTIS dài ngắn khác nhau nên hàng nút lệch thêm một dòng.

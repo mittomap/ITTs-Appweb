@@ -23,6 +23,51 @@
     { code: 'ITTs', name: 'Giới thiệu nội bộ ITTs', pct: 100, amount: 0, until: '', active: true, note: 'Đơn về 0đ, bỏ qua bước thanh toán' }
   ];
 
+  /* Ưu đãi khóa thêm: học viên đã có ít nhất 1 khóa thấy ở trang Khóa học (cạnh các khóa đã sở hữu) một thẻ mời mua thêm 1 khóa với giá giảm.
+     pct: % giảm trên giá gói App (50 = trả một nửa); course: mã khóa mời mua, để trống = app tự chọn khóa tiếp theo trong lộ trình của kỳ thi đang học
+     (sau khóa cao nhất đã có), hết thì khóa chưa mua cùng kỳ thi, rồi khóa chưa mua bất kỳ. {khoa} = tên khóa, {pct} = mức giảm.
+     Đếm ngược: hours = số giờ ưu đãi còn hiệu lực, tính từ lần đầu học viên thấy thẻ (lưu trên máy); until = ngày kết thúc chung năm-tháng-ngày
+     (có thì dùng ngày này, hết ngày là hết). Hết hạn thì thẻ ẩn và trang thanh toán không giảm nữa (hours 0 và until trống = không đếm ngược, không hết hạn).
+     Giá giảm áp ở trang thanh toán cho gói App tự học (không áp cho Combo có Mentor, không áp khi gia hạn). Sửa trong admin: Gói & giá › Ưu đãi khóa thêm. */
+  A.UPSELL = { on: true, pct: 50, course: '', hours: 72, until: '', label: 'Chưa mua · Ưu đãi riêng cho bạn', text: 'Bạn đã có khóa trên app nên được giảm {pct}% khi mua thêm {khoa}.', btn: 'Mua giá ưu đãi',
+    recoOn: true, reco: '', recoMax: 3, recoLabel: 'Gợi ý cho bạn', recoWhy: 'Bước tiếp theo trong lộ trình {kythi} của bạn', recoWhyPick: 'Trung tâm gợi ý cho bạn' };
+  /* Khóa gợi ý ở mục Khóa học khác (trang Khóa học): xếp lên đầu, có nhãn và lý do ngắn. reco = mã khóa cách nhau dấu phẩy (trung tâm tự chọn),
+     để trống = các khóa chưa mua nằm sau khóa cao nhất đã có trong lộ trình mỗi kỳ thi (đi cho hết lộ trình). recoMax = tối đa bao nhiêu khóa. */
+  A.recoCourses = () => {
+    const U = A.UPSELL || {}, C = A.COURSES || [], P = A.PATHS || {}, max = Math.max(0, +U.recoMax || 0);
+    if (U.recoOn === false || !max) return [];
+    const free = (c) => c && !c.owned, out = [];
+    const add = (c, why) => { if (free(c) && !out.some((x) => x.c.id === c.id)) out.push({ c, why }); };
+    String(U.reco || '').split(/[\s,;]+/).filter(Boolean).forEach((id) => add(A.findCourse(id), U.recoWhyPick || ''));
+    if (!out.length) Object.keys(P).forEach((ex) => { const path = P[ex] || [], top = Math.max(-1, ...path.map((id, i) => ((A.findCourse(id) || {}).owned ? i : -1))); if (top >= 0) path.slice(top + 1).forEach((id) => add(A.findCourse(id), String(U.recoWhy || '').replace(/\{kythi\}/g, ex))); });
+    return out.slice(0, max);
+  };
+  A.upsell = () => {
+    const U = A.UPSELL || {}, pct = Math.max(0, Math.min(100, +U.pct || 0)), C = A.COURSES || [];
+    if (U.on === false || !pct || !C.some((c) => c && c.owned)) return null;
+    const free = (c) => c && !c.owned;
+    let c = U.course ? C.find((x) => x && x.id === U.course) : null;
+    if (!free(c)) {
+      c = null;
+      const mine = C.filter((x) => x && x.owned), P = A.PATHS || {};
+      mine.slice().sort((a, b) => (P[b.exam] || []).indexOf(b.id) - (P[a.exam] || []).indexOf(a.id)).some((m) => { const path = P[m.exam] || [], i = path.indexOf(m.id); c = path.slice(i + 1).map((id) => A.findCourse(id)).find(free) || path.map((id) => A.findCourse(id)).find(free) || null; return c; });
+      if (!c) c = C.find((x) => free(x) && mine.some((m) => m.exam === x.exam)) || C.find(free) || null;
+    }
+    if (!c) return null;
+    /* Hạn ưu đãi: ngày chung (until) hoặc số giờ tính từ lần đầu thấy */
+    let end = 0;
+    if (U.until && /^\d{4}-\d{2}-\d{2}$/.test(String(U.until).trim())) end = new Date(String(U.until).trim() + 'T23:59:59').getTime();
+    else if (+U.hours > 0) { const st = store.get(), seen = st.upsellSeen = st.upsellSeen || {}; if (!seen[c.id]) { seen[c.id] = Date.now(); store.save(); } end = seen[c.id] + U.hours * 36e5; }
+    if (end && end <= Date.now()) return null;
+    const fill = (t) => String(t || '').replace(/\{khoa\}/g, A.courseName(c)).replace(/\{pct\}/g, pct);
+    return { c, pct, end, price: (p) => Math.round(p * (100 - pct) / 100 / 1000) * 1000, label: fill(U.label), text: fill(U.text), btn: fill(U.btn) || 'Mua giá ưu đãi' };
+  };
+
+  /* Đồng hồ đếm ngược ưu đãi: phần tử [data-upcd="<mốc ms>"] tự chạy từng giây; hết giờ thì vẽ lại trang (thẻ ưu đãi ẩn đi) */
+  A.upCountdown = (end, cls) => { if (!end) return ''; const t = A.upLeft(end); return `<span class="up-cd${cls ? ' ' + cls : ''}" role="timer" aria-label="Ưu đãi còn ${t}">${icon.clock(14)}<span>Còn</span><b data-upcd="${end}">${t}</b></span>`; };
+  A.upLeft = (end) => { const s = Math.max(0, Math.floor((end - Date.now()) / 1000)), d = Math.floor(s / 86400), p = (n) => String(n).padStart(2, '0'), hms = `${p(Math.floor(s % 86400 / 3600))}:${p(Math.floor(s % 3600 / 60))}:${p(s % 60)}`; return d ? `${d} ngày ${hms}` : hms; };
+  if (!window.ITTS_ADMIN) setInterval(() => { const L = document.querySelectorAll('[data-upcd]'); let gone = false; L.forEach((el) => { const e = +el.dataset.upcd; el.textContent = A.upLeft(e); if (e <= Date.now()) gone = true; }); if (gone && A.rerenderView) A.rerenderView(); }, 1000);
+
   /* Mỗi khóa có hạn riêng, tính từ ngày mua (6 hoặc 12 tháng), gia hạn theo từng khóa.
      Module dùng được khi còn ít nhất 1 khóa còn hạn. Dữ liệu mẫu: B1 sắp hết hạn, B2 còn dài. */
   const CID = { 'Khóa VSTEP B1': 'vstep-b1', 'Khóa VSTEP B2': 'vstep-b2' };
