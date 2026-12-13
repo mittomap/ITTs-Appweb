@@ -112,6 +112,15 @@
     { id: 'part:writing', name: 'Phần Viết', text: 'Viết theo đề, đủ số từ thì nộp được. Nộp xong so với bài mẫu và tự chấm theo tiêu chí.', on: true },
     { id: 'part:speaking', name: 'Phần Nói', text: 'Đọc đề, chuẩn bị ý rồi nói to câu trả lời. Xong so với bài mẫu.', on: true },
     { id: 'part:errors', name: 'Phần chữa lỗi', text: 'Đây là những lỗi hay gặp ở dạng này. Đọc kỹ câu sai và cách sửa trước khi làm bài.', on: true },
+    { id: 'de:chon', name: 'Chọn đáp án', text: 'Chọn đáp án hợp nhất cho từng câu. Chưa chắc thì bấm Đánh dấu, trước khi nộp bấm số câu ở thanh trên để quay lại.', on: true },
+    { id: 'de:nghe', name: 'Nghe rồi chọn đáp án', text: 'Đọc câu hỏi trước, rồi bấm nút phát để nghe và chọn đáp án. Số lần được nghe ghi ngay cạnh nút phát.', on: true },
+    { id: 'de:doc', name: 'Đọc bài rồi chọn đáp án', text: 'Đọc câu hỏi trước rồi tìm ý trong bài. Trên điện thoại, bấm Bài đọc hoặc Câu hỏi để chuyển qua lại.', on: true },
+    { id: 'de:cloze', name: 'Điền từ vào đoạn văn', text: 'Mỗi chỗ trống trong đoạn có số. Chọn đáp án ở câu cùng số, từ đã chọn hiện ngay trong đoạn để bạn đọc lại.', on: true },
+    { id: 'de:match', name: 'Nối với thông báo', text: 'Đọc các thông báo có chữ cái A, B, C… Với mỗi câu, bấm chữ cái của thông báo phù hợp.', on: true },
+    { id: 'de:fill', name: 'Điền thông tin', text: 'Nghe hoặc đọc rồi gõ vào từng ô. Viết không quá 3 từ và/hoặc một con số, chú ý chính tả.', on: true },
+    { id: 'de:build', name: 'Viết câu từ gợi ý', text: 'Dùng các từ gợi ý, giữ đúng thứ tự, thêm từ và chia động từ để thành câu hoàn chỉnh.', on: true },
+    { id: 'de:viet', name: 'Viết bài', text: 'Đọc đề rồi gõ bài vào ô, app đếm số từ giúp bạn. Có nhiều bài thì chuyển bằng các thẻ phía trên.', on: true },
+    { id: 'de:noi', name: 'Nói', text: 'Bấm nút micro: có thời gian chuẩn bị thì đồng hồ chuẩn bị chạy trước, sau đó nói to tới hết giờ. Câu trả lời mẫu hiện sau khi nộp.', on: true },
     { id: 'part:strategy', name: 'Phần chiến lược', text: 'Mẹo làm bài và cách chia thời gian cho dạng đề này. Đọc xong áp dụng ngay vào câu luyện.', on: true }
   ];
 

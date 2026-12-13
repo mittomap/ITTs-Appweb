@@ -29,7 +29,7 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
     await p.click('[data-tour-open]'); await p.waitForTimeout(700);
     check(await p.evaluate(() => location.hash) === '#/luyen-tap' && /Luyện nhanh/.test(await p.locator('.tour-card').innerText()), `tour ${vp.width}px: nút dấu hỏi ở Luyện tập mở tour của Luyện tập`);
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
-    /* Mẹo lần đầu: mọi dạng câu hỏi (question template trong qt.js, dạng trang của buổi học, dạng đang có trong dữ liệu) và mọi loại phần học
+    /* Mẹo lần đầu: mọi dạng câu hỏi (kể cả dạng câu trong đề thi thử, mã de:…) (question template trong qt.js, dạng trang của buổi học, dạng đang có trong dữ liệu) và mọi loại phần học
        dùng lặp lại (từ 20 phần) phải có mẹo trong A.HINTS. Thêm dạng / loại phần mới thì thêm mẹo (admin › Bạn đồng hành › Mẹo lần đầu). */
     if (vp.width > 1000) {
       const lack = await p.evaluate(() => {
@@ -37,7 +37,8 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
         if (A.qt && A.qt.LIST) A.qt.LIST.forEach((x) => kinds.add(x.k));
         ['mc', 'type', 'order', 'match', 'cards', 'theory', 'dialogue', 'speak', 'write'].forEach((k) => kinds.add(k));
         [].concat(A.VSTEP_SESSIONS || [], ...Object.values(A.COURSE_SESSIONS || {})).forEach((s) => (s.parts || []).forEach((pt) => { parts[pt.key] = (parts[pt.key] || 0) + 1; (pt.pages || []).forEach((g) => g.kind && kinds.add(g.kind)); }));
-        return [...kinds].map((k) => 'kind:' + k).concat(Object.keys(parts).filter((k) => parts[k] >= 20).map((k) => 'part:' + k)).filter((id) => !H.has(id));
+        const de = new Set(); (A.MOCKS || []).forEach((T) => (A.examHowIds ? A.examHowIds(T) : []).forEach((id) => de.add(id)));
+        return [...kinds].map((k) => 'kind:' + k).concat(Object.keys(parts).filter((k) => parts[k] >= 20).map((k) => 'part:' + k), [...de]).filter((id) => !H.has(id));
       });
       check(!lack.length, `mẹo lần đầu: đủ cho mọi dạng câu và loại phần${lack.length ? ', thiếu: ' + lack.join(', ') : ''}`);
       await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc/vstep-b1/buoi-1/phan-1'); await p.evaluate(() => { localStorage.removeItem('itts-hints-seen'); localStorage.setItem('itts-demo-off', '1'); localStorage.removeItem('itts-app-v1'); }); await p.reload(); await p.waitForTimeout(500);
@@ -45,6 +46,11 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
       await p.click('[data-hint-ok]'); await p.waitForTimeout(150);
       check(await p.locator('.hint-say').count() === 0 && await p.locator('.qb .hint-q').count() === 1, 'mẹo lần đầu: Đã hiểu ẩn mẹo, còn nút dấu hỏi xem lại');
       await p.evaluate(() => { localStorage.removeItem('itts-demo-off'); localStorage.removeItem('itts-app-v1'); });
+      /* Màn trước giờ thi: có khối Cách làm từng dạng câu (VSTEP và A2/APTIS) */
+      for (const [mid, n] of [['mock-1', 4], ['mock-5', 7], ['mock-aptis-b1', 6]]) {
+        await p.goto('about:blank'); await p.goto(BASE + '#/thi-thu/' + mid.replace(/^mock-(\d+)$/, 'de-$1')); await p.evaluate((k) => localStorage.removeItem('itts-mock-' + k), mid); await p.reload(); await p.waitForTimeout(400);
+        check(await p.locator('.mk-intro .mk-how li').count() === n, `thi thử ${mid}: màn trước giờ thi có Cách làm từng dạng câu (${n} dạng)`);
+      }
     }
     await p.goto('about:blank'); await p.goto(BASE + '#/luyen-tap/luyen-nhanh'); await p.waitForTimeout(300);
     check(await p.locator('.clk-intro [data-act="begin"]').count() === 1 && await p.locator('.clk-intro a[href="#/luyen-tap"]').count() === 1, 'drill: start screen has Bắt đầu + Hủy');

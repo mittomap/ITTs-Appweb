@@ -50,6 +50,25 @@
     practice: { name: 'Luyện tập', re: /^#\/luyen-tap$/, go: () => '#/luyen-tap' },
     mock: { name: 'Thi thử', re: /^#\/thi-thu$/, go: () => '#/thi-thu' }
   };
+  /* Cách làm từng dạng câu trong đề thi thử (mã de:…, lời ở A.HINTS). A.examHowIds(T): các mã theo thứ tự trong đề;
+     A.examHow(T): khối "Cách làm từng dạng câu" trên màn trước giờ thi. Dạng phần mới trong đề thi thử: thêm vào howOf + thêm mẹo. */
+  const howOf = (k, P) => {
+    if (!P) return { listening: 'de:nghe', reading: 'de:doc', writing: 'de:viet', speaking: 'de:noi' }[k] || '';
+    const t = P.type;
+    if (t === 'write') return 'de:viet'; if (t === 'speak') return 'de:noi'; if (t === 'build') return 'de:build';
+    if (t === 'match') return 'de:match'; if (t === 'cloze') return 'de:cloze'; if (t === 'fill') return 'de:fill';
+    if (t === 'mcq' || t === 'mcq1') return P.audio || (P.items || []).some((x) => x && x.audio) ? 'de:nghe' : P.text ? 'de:doc' : 'de:chon';
+    return 'de:' + t;
+  };
+  A.examHowOf = howOf;
+  A.examHowIds = (T) => { const ids = []; const add = (id) => { if (id && ids.indexOf(id) < 0) ids.push(id); };
+    if (T && T.secs) T.secs.forEach((S) => (S.parts || []).forEach((P) => add(howOf(S.k, P))));
+    else if (T) ['listening', 'reading', 'writing', 'speaking'].forEach((k) => add(howOf(k)));
+    return ids; };
+  const hintGet = (id) => (Array.isArray(A.HINTS) ? A.HINTS : []).find((h) => h && h.id === id && h.on !== false && h.text);
+  A.examHow = (T) => { const hs = A.examHowIds(T).map(hintGet).filter(Boolean); if (!hs.length) return '';
+    const e = A.esc, be = (x) => String(x).replace(/\{be\}/g, A.bName ? A.bName() : 'Bé Cam');
+    return `<div class="mk-how"><div class="eyebrow">Cách làm từng dạng câu</div><ul class="mk-ul">${hs.map((h) => `<li><b>${e(h.name)}:</b> ${e(be(h.text))}</li>`).join('')}</ul></div>`; };
   A.TOUR_MOODS = { hi: 'Chào', ok: 'Vui', think: 'Suy nghĩ', combo: 'Hào hứng', win: 'Chiến thắng', sad: 'Lo lắng' };
   if (window.ITTS_ADMIN || window.ITTS_PV) return;
 

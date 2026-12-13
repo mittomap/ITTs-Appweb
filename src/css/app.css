@@ -2346,3 +2346,4 @@ body.tpk-on #adm-fab{display:none}
 #adm-fab [hidden]{display:none}
 @media (max-width:560px){.adm-fab-b span{display:none}.adm-fab-b{padding:0 12px}}
 body.tpk-on .tutor-bubble,body.tpk-on .toast{display:none}
+.mk-how{display:flex;flex-direction:column;gap:8px;width:100%}
