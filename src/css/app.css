@@ -2386,3 +2386,6 @@ button.tt-card:hover{border-color:var(--line2)}
 .tt-dlg-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 @keyframes ttPop{from{transform:scale(.3);opacity:0}}
 @media (max-width:640px){.tt-hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding:22px}.tt-hero .tt-count{margin:6px auto 0}.tt-grid{grid-template-columns:1fr}}
+
+/* Đoạn chữ giữ chiều cao của bản dài nhất (A.keepH) */
+.keep-h{display:grid}.keep-h>span{grid-area:1/1}.keep-h>span[aria-hidden]{visibility:hidden}

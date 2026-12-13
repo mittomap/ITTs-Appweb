@@ -122,15 +122,42 @@
   /* Vẽ lại màn hình hiện tại từ đầu (sau khi nội dung vừa được sửa): không hỏi "thoát bài", giữ nguyên URL */
   A.reroute = () => { const y = scrollY; A._skipGuard = true; shown = canon(); render(); scrollTo(0, y); };
   A.curView = () => cur;
-  function rerender() { if (!cur || cur.full) return; const y = scrollY; app.innerHTML = shell(cur, location.hash || '#/'); scrollTo(0, y); }
+  /* Vẽ lại màn hình hiện tại (bấm lọc, đổi tab, chọn kỳ thi...) mà không làm trang nhảy:
+     neo vào chính nút vừa bấm, vẽ xong thì cuộn sao cho nút đó đứng đúng chỗ cũ trên màn hình (phần phía trên có cao thấp đi cũng không xê dịch).
+     Nội dung ngắn đi (lọc còn ít thẻ) thì giữ tạm khoảng trống cuối trang để trình duyệt không tự kéo trang lên; khoảng trống tự thu lại khi cuộn lên.
+     Giữ cả vị trí cuộn của menu bên trái và chỗ đang chọn bằng bàn phím. */
+  const anchorKey = (el) => { const d = Object.keys(el.dataset || {}); return el.tagName.toLowerCase() + d.map((k) => `[data-${k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}="${CSS.escape(el.dataset[k])}"]`).join('') + (el.name ? `[name="${CSS.escape(el.name)}"]` : '') + (!d.length && !el.name && el.id ? '#' + CSS.escape(el.id) : ''); };
+  function rerender(anchor) {
+    if (!cur || cur.full) return;
+    const y = scrollY, side = app.querySelector('.side'), sideY = side ? side.scrollTop : 0;
+    let key = null, idx = 0, top = 0, focused = false;
+    if (anchor && anchor.isConnected && app.contains(anchor) && !anchor.closest('.side, .tabbar, .topbar')) {
+      key = anchorKey(anchor);
+      if (/\[|#/.test(key)) { idx = [...app.querySelectorAll(key)].indexOf(anchor); top = anchor.getBoundingClientRect().top; focused = document.activeElement === anchor; } else key = null;
+    }
+    app.innerHTML = shell(cur, location.hash || '#/');
+    const side2 = app.querySelector('.side'); if (side2) side2.scrollTop = sideY;
+    let ty = y;
+    const el = key && idx >= 0 ? app.querySelectorAll(key)[idx] : null;
+    if (el && el.getClientRects().length) { ty = Math.max(0, scrollY + el.getBoundingClientRect().top - top); if (focused) el.focus({ preventScroll: true }); }
+    const view = document.getElementById('view'), lack = ty + innerHeight - document.documentElement.scrollHeight;
+    if (view && lack > 0) view.style.minHeight = view.offsetHeight + lack + 'px';
+    scrollTo(0, ty);
+  }
+  /* Thu khoảng trống tạm ở trên khi người học cuộn lên (không bao giờ làm trang tự dịch) */
+  addEventListener('scroll', () => {
+    const view = document.getElementById('view'); if (!view || !view.style.minHeight) return;
+    const extra = document.documentElement.scrollHeight - (scrollY + innerHeight); if (extra <= 0) return;
+    const h = view.offsetHeight - extra; view.style.minHeight = h > 0 ? h + 'px' : '';
+  }, { passive: true });
 
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || b.disabled || !cur || !cur.onClick) return;
     if (b.getAttribute('aria-disabled') === 'true' && !b.dataset.part && !b.dataset.jump && !b.dataset.locked && !b.dataset.ses && !b.dataset.goto) return;
-    const r = cur.onClick(b, e); if (r === true) rerender(); syncPath();
+    const r = cur.onClick(b, e); if (r === true) rerender(b); syncPath();
   });
   document.addEventListener('input', (e) => { if (cur && cur.onInput) cur.onInput(e); });
-  document.addEventListener('change', (e) => { if (cur && cur.onChange && cur.onChange(e) === true) rerender(); });
+  document.addEventListener('change', (e) => { if (cur && cur.onChange && cur.onChange(e) === true) rerender(e.target); });
   document.addEventListener('keydown', (e) => { if (cur && cur.onKey) { cur.onKey(e); syncPath(); } });
   window.addEventListener('hashchange', render);
   window.addEventListener('pagehide', () => { if (A.tts) A.tts.stop(); });
