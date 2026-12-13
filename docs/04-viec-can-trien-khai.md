@@ -90,3 +90,8 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 - Khi có đăng nhập: lưu `titles` (ngày nhận, danh hiệu đang đeo) theo tài khoản trên máy chủ; máy chủ nên tự xét điều kiện khi ghi nhận buổi xong / kết quả thi thử để danh hiệu không phụ thuộc trình duyệt.
 - Khi có trang công khai cho học viên: ảnh chia sẻ có thể kèm link giới thiệu (hiện chỉ là ảnh).
 - Có thể thêm điều kiện mới (chuỗi ngày học, số từ đã thuộc, điểm Viết/Nói khi có chấm thật) bằng cách thêm mã vào `A.TITLE_RULES` và nhánh trong `prog()` của `src/js/titles.js`.
+
+## Mở trước buổi/phần chưa tới lượt (13/12/2026)
+- Mốc 90% giờ chỉ là gợi ý: học viên đã mua khóa tự mở được buổi/phần bất kỳ (nút Mở trên thẻ buổi, hỏi nhẹ một câu). Danh sách buổi đã tự mở lưu trong `openSes` trên máy học viên; khi có backend cần lưu theo tài khoản để đổi máy không mất.
+- Khi có backend: kiểm quyền mở buổi theo việc đã mua khóa (không theo % đúng), API trả về nội dung buổi kể cả khi buổi trước chưa đạt.
+- Báo cáo cho trung tâm (tùy chọn): đếm số học viên mở trước và buổi hay bị bỏ qua, để xem buổi nào quá khó hoặc quá dễ.

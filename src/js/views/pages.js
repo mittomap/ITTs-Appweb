@@ -15,8 +15,20 @@
     });
     return { total, right, doneN, pct: total ? right / total : 0, done: !!L.done, started: doneN > 0 };
   };
-  /* Buổi sau mở khi buổi trước đạt mốc mở khóa (admin › Cài đặt app › Quy tắc học, mặc định 90%) */
-  A.sessionUnlocked = (i, S) => !!store.get().unlockAll || i === 0 || (S = S || A.VSTEP_SESSIONS, !S[i - 1] || A.sessionStats(S[i - 1]).pct >= A.pass());
+  /* Buổi sau mở khi buổi trước đạt mốc mở khóa (admin › Cài đặt app › Quy tắc học, mặc định 90%).
+     Mốc này chỉ là gợi ý tiến độ: học viên đã mua khóa có quyền mở bất kỳ buổi nào (nút Mở buổi này trên thẻ buổi, lưu ở store.openSes)
+     hoặc mở toàn bộ (store.unlockAll). Buổi đã tự mở thì mọi phần trong buổi cũng mở. */
+  A.sesFree = (id) => { const st = store.get(); return !!st.unlockAll || !!(id && (st.openSes || {})[id]); };
+  A.sessionUnlocked = (i, S) => { S = S || A.VSTEP_SESSIONS; return !!store.get().unlockAll || i === 0 || !S[i - 1] || A.sesFree(S[i] && S[i].id) || A.sessionStats(S[i - 1]).pct >= A.pass(); };
+  /* Lời nhắc khi mở trước (admin › Quy tắc học, sửa trực tiếp được): {s} = buổi/phần định mở, {prev} = buổi/phần nên học trước, {pct} = mốc gợi ý, {be} = tên bé đang chọn */
+  A.skipText = (k, v) => String(A.rule(k) || '').replace(/\{(s|prev|pct|be)\}/g, (_, x) => (x === 'pct' ? A.passPct() : x === 'be' ? (A.bName ? A.bName() : 'Bé') : v[x] || ''));
+  /* Hỏi nhẹ trước khi mở: trả về true (mở mục này), 'all' (mở toàn bộ) hoặc false (học theo gợi ý) */
+  A.askSkip = (v) => A.dialog({
+    title: esc(A.skipText('skipTitle', v)), art: A.cam ? A.cam('think', 72) : '', cls: 'dlg-sm dlg-skip',
+    html: `<p class="muted">${esc(A.skipText('skipAsk', v))}</p><button type="button" class="btn b-link skip-all" data-dlg="all">${esc(A.skipText('skipAll', v))}</button>${A.adminMode && A.adminMode() ? `<button type="button" class="btn btn-sm b-o skip-edit" data-dlg="edit">${icon.pen(14)} Sửa lời nhắc này</button>` : ''}`,
+    ok: esc(A.skipText('skipOk', v)), cancel: esc(A.skipText('skipBack', v))
+  }).then((r) => { if (r === 'edit' && A.adminEdit) { A.adminEdit('#/quy-tac-hoc'); return false; } return r; });
+  A.openSession = (id, all) => { const st = store.get(); if (all) st.unlockAll = true; else (st.openSes = st.openSes || {})[id] = true; store.save(); };
   A.skillProgress = () => {
     const out = { listening: [0, 0], reading: [0, 0], writing: [0, 0], speaking: [0, 0] };
     const map = (q) => q.kind === 'speak' || q.kind === 'ar' ? 'speaking' : q.kind === 'write' ? 'writing' : q.audio || q.kind === 'dialogue' ? 'listening' : 'reading';
@@ -180,7 +192,11 @@
       onClick(b) {
         if (b.dataset.filter) { filter = b.dataset.filter; sessionStorage.setItem('itts-ctab-' + c.id, filter); return true; }
         if (b.hasAttribute('data-allses')) { allSes = !allSes; return true; }
-        if (b.dataset.locked) { A.toast(`Buổi này đang khóa. Hãy đạt từ ${A.passPct()}% ở Buổi ${b.dataset.locked} trước nhé.`); }
+        if (b.dataset.locked) {
+          const si = +b.dataset.locked, ses = A.sessionsOf(c.id)[si];
+          if (!ses) return;
+          A.askSkip({ s: 'Buổi ' + ses.no, prev: 'Buổi ' + si }).then((r) => { if (!r) return; A.openSession(ses.id, r === 'all'); A.toast(r === 'all' ? 'Đã mở toàn bộ buổi và phần' : 'Đã mở Buổi ' + ses.no); location.hash = A.url.lesson(ses.id); });
+        }
       }
     };
   };
@@ -188,13 +204,13 @@
     const st = A.sessionStats(s), open = A.sessionUnlocked(i, SS), pct = Math.round(st.pct * 100);
     const state = !open ? 'locked' : pct >= 90 ? 'passed' : st.started ? 'doing' : 'new';
     const inner = !open ? icon.lock(16) : state === 'passed' ? icon.check(18) : pct + '%';
-    const badge = { locked: `${icon.lock(13)} Cần đạt ${A.passPct()}% Buổi ${i}`, passed: `${icon.check(13)} Đã đạt ${pct}%`, doing: `Đang học · ${pct}% đúng`, new: 'Sẵn sàng' }[state];
+    const badge = { locked: `${icon.bulb(13)} ${esc(A.skipText('skipBadge', { prev: 'Buổi ' + i }))}`, passed: `${icon.check(13)} Đã đạt ${pct}%`, doing: `Đang học · ${pct}% đúng`, new: 'Sẵn sàng' }[state];
     const parts = s.parts.map((p) => p.name).join(' · ');
     const inside = `<span class="pring ${state}" style="--p:${open ? pct : 0}"><span>${inner}</span></span>
       <div class="tx"><span class="k">Buổi ${s.no} · ${s.mins} phút · ${st.total} hoạt động</span><b>${esc(s.title)}</b><small>${s.focus.map((f) => `<span class="fx">${f[0]}</span> ${esc(f[1])}`).join('<br>')}</small><small class="muted">${parts}</small><span class="badge b-${state}">${badge}</span></div>
       `;
-    const side = `<div class="sess-side">${open ? `<a class="btn btn-sm ${state === 'new' ? 'b-r' : 'b-o'}" href="${A.url.lesson(s.id)}" tabindex="-1">${state === 'new' ? 'Bắt đầu' : state === 'passed' ? 'Ôn lại' : 'Học tiếp'}</a>` : ''}${A.notesBtns ? `<div class="sess-nb">${A.notesBtns(s, 'sn-btn')}</div>` : ''}</div>`;
-    return `<div class="sess-row" data-tour-at="sessions">${open ? `<a class="sess ${state}" href="${A.url.lesson(s.id)}">${inside}</a>` : `<button class="sess locked" data-locked="${i}" aria-disabled="true">${inside}</button>`}${side}</div>`;
+    const side = `<div class="sess-side">${open ? `<a class="btn btn-sm ${state === 'new' ? 'b-r' : 'b-o'}" href="${A.url.lesson(s.id)}" tabindex="-1">${state === 'new' ? 'Bắt đầu' : state === 'passed' ? 'Ôn lại' : 'Học tiếp'}</a>` : `<button class="btn btn-sm b-o" data-locked="${i}" tabindex="-1">${esc(A.skipText('skipBtn', { s: 'Buổi ' + s.no }))}</button>`}${A.notesBtns ? `<div class="sess-nb">${A.notesBtns(s, 'sn-btn')}</div>` : ''}</div>`;
+    return `<div class="sess-row" data-tour-at="sessions">${open ? `<a class="sess ${state}" href="${A.url.lesson(s.id)}">${inside}</a>` : `<button class="sess locked" data-locked="${i}" aria-label="Buổi ${s.no}: ${esc(s.title)}. ${esc(A.skipText('skipBadge', { prev: 'Buổi ' + i }))}. Bấm để mở">${inside}</button>`}${side}</div>`;
   }
   function soon(c) {
     let all = false;

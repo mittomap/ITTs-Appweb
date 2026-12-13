@@ -448,8 +448,9 @@ button.ses-h:hover{background:var(--soft2)}
 .sess:hover{border-color:var(--line2)}
 .sess.doing{border-color:var(--org);box-shadow:0 3px 0 var(--org)}
 .sess.passed{border-color:var(--grn);box-shadow:0 3px 0 var(--grn)}
-.sess.locked{cursor:not-allowed;box-shadow:none;border-style:dashed}
-.sess.locked>*{opacity:.5}
+.sess.locked{cursor:pointer;box-shadow:none;border-style:dashed}
+.sess.locked>*{opacity:.6}
+.sess.locked:hover>*{opacity:.85}
 .sess .pring{width:56px;height:56px;font-size:13px}.sess .pring>span{width:44px;height:44px}
 .sess .tx{flex:1;display:flex;flex-direction:column;gap:3px}
 .sess .k{font-size:12px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--mute)}
@@ -2387,5 +2388,8 @@ button.tt-card:hover{border-color:var(--line2)}
 @keyframes ttPop{from{transform:scale(.3);opacity:0}}
 @media (max-width:640px){.tt-hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding:22px}.tt-hero .tt-count{margin:6px auto 0}.tt-grid{grid-template-columns:1fr}}
 
+/* Hộp hỏi mở trước buổi/phần (A.askSkip) */
+.dlg-skip .skip-all{order:5;font-size:14px;padding:4px 8px;min-height:0}
+.dlg-skip .skip-edit{order:6;margin-top:2px}
 /* Đoạn chữ giữ chiều cao của bản dài nhất (A.keepH) */
 .keep-h{display:grid}.keep-h>span{grid-area:1/1}.keep-h>span[aria-hidden]{visibility:hidden}
