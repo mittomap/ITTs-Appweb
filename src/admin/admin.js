@@ -59,10 +59,11 @@
     chev: SVG('<path d="M9 6l6 6-6 6"/>', 15),
     flag: SVG('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
     pace: SVG('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4"/>'),
+    help: SVG('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.3h.01"/>'),
     reg: SVG('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M15 17l1.5 1.5L19 16"/>')
   };
   const SECTIONS = [
-    { g: 'Tổng quan', items: [{ id: 'dash', name: 'Bảng điều khiển', ic: 'dash' }, { id: 'reports', name: 'Phản ánh của học viên', ic: 'flag' }, { id: 'pace', name: 'Nội dung cần xem lại', ic: 'pace' }] },
+    { g: 'Tổng quan', items: [{ id: 'dash', name: 'Bảng điều khiển', ic: 'dash' }, { id: 'guide', name: 'Hướng dẫn sử dụng', ic: 'help' }, { id: 'reports', name: 'Phản ánh của học viên', ic: 'flag' }, { id: 'pace', name: 'Nội dung cần xem lại', ic: 'pace' }] },
     { g: 'Soạn nội dung', ic: 'edit', items: [
       { id: 'soan-kh', name: 'Khóa học & buổi học', ic: 'course', href: '#/soan/khoa-hoc' },
       { id: 'soan-lt', name: 'Luyện tập', ic: 'test', href: '#/soan/luyen-tap' },
@@ -114,7 +115,8 @@
       { id: 'HINTS', name: 'Mẹo lần đầu', desc: 'Bấm “Xem thử mẹo” để mở một buổi học như học viên mới. Lần đầu học viên gặp một dạng câu hỏi (mã kind:…) hoặc một loại phần học (mã part:…), bé nói cách làm ngay trên câu đó; nút dấu hỏi cạnh nhãn dạng câu mở lại mẹo. Mã de:… là cách làm từng dạng câu trong đề thi thử: hiện ở màn trước giờ thi và ở nút dấu hỏi trên thanh đề. Lời 1–2 câu, nói cách thao tác. Thêm dạng câu hoặc loại phần mới thì thêm mẹo ở đây với mã tương ứng (bài kiểm tra trước khi đăng bản mới sẽ báo nếu thiếu).', cols: ['name', 'id', 'on'], one: 'mẹo' },
       { id: 'pitch', name: 'Màn chọn bé lần đầu', href: '#/ban-dong-hanh', desc: 'Câu tự giới thiệu của từng bé: sửa ở Bạn đồng hành › Tính cách & câu thoại, ô “Câu tự giới thiệu”.' }
     ] },
-    { g: 'Hướng dẫn người quản trị', ic: 'buddy', items: [
+    { g: 'Hướng dẫn người quản trị', ic: 'help', items: [
+      { id: 'ADMIN_GUIDES', name: 'Sổ tay công việc', desc: 'Các việc hiện ở trang Hướng dẫn sử dụng: nhóm, tên việc, khi nào cần, các bước (mỗi dòng một bước, lời thường), link Mở trang và trang có hướng dẫn để nút “Chỉ tôi làm” chạy. Tắt “Đang dùng” để ẩn một việc.', cols: ['group', 'title', 'tour', 'on'], one: 'việc' },
       { id: 'ADMIN_TOUR', name: 'Hướng dẫn trang quản trị', desc: 'Hướng dẫn cho người quản trị mới (chính trang này). Bảng điều khiển có tour chính, tự chạy lần đầu mở trang quản trị; trình soạn, trang sửa nội dung, Phản ánh, Hồ sơ đăng ký thi, Xuất bản, Nội dung cần xem lại có hướng dẫn ngắn, tự chạy lần đầu mở trang đó. Nút dấu hỏi trên thanh trên cùng mở lại hướng dẫn của trang đang xem. Mỗi bước: Trang, Chỉ vào, Tiêu đề, Lời 1–2 câu, Biểu cảm; tắt “Đang dùng” để ẩn. Chỗ không hiện trên màn hình lúc đó thì bước tự bỏ qua. Bấm “Xem thử” để chạy ngay hướng dẫn của trang đó với nội dung đang sửa (chưa cần lưu).', cols: ['page', 'title', 'at', 'on'], one: 'bước' }
     ] },
     { g: 'Cài đặt app', ic: 'sys', items: [
@@ -164,7 +166,8 @@
     LESSON_RANKS: { min: 'Từ % đúng', title: 'Danh hiệu', desc: 'Lời nhận xét' },
     CONTACT: { company: 'Tên công ty', brand: 'Tên thương hiệu', hotline: 'Hotline', email: 'Email', website: 'Website', facebook: 'Fanpage Facebook', branches: 'Các cơ sở' },
     UI_TEXT: { heroTitle: 'Tiêu đề lời chào', heroNote: 'Dòng giới thiệu dưới tiêu đề' },
-    ADMIN_TOUR: { page: 'Trang', at: 'Chỉ vào', title: 'Tiêu đề', text: 'Lời hướng dẫn', mood: 'Biểu cảm của bé', on: 'Đang dùng' },
+    ADMIN_GUIDES: { group: 'Nhóm', title: 'Tên việc', when: 'Khi nào cần', steps: 'Các bước', open: 'Link mở trang', tour: 'Hướng dẫn chạy khi bấm Chỉ tôi làm', on: 'Đang dùng' },
+    ADMIN_TOUR: { page: 'Trang', sel: 'Bộ chọn (chỗ cụ thể, không cần sửa)', at: 'Chỉ vào', title: 'Tiêu đề', text: 'Lời hướng dẫn', mood: 'Biểu cảm của bé', on: 'Đang dùng' },
     TOUR: { page: 'Trang', sel: 'Chỗ chọn trên app (tự điền khi dùng Thêm bước tour, không cần sửa)', at: 'Chỉ vào', title: 'Tiêu đề', text: 'Lời hướng dẫn', mood: 'Biểu cảm của bé', on: 'Đang dùng' },
     HINTS: { id: 'Mã (kind:dạng câu, part:loại phần, de:dạng câu trong đề thi thử)', name: 'Tên dạng', text: 'Lời hướng dẫn', on: 'Đang dùng' }
   };
@@ -199,8 +202,9 @@
   const ENUM_NAME = { at: Object.fromEntries(Object.entries(A.TOUR_AT || {}).map(([k, v]) => [k, v.name])), mood: A.TOUR_MOODS || {}, page: Object.fromEntries(Object.entries(A.TOUR_PAGES || {}).map(([k, v]) => [k, v.name])) };
   /* Hướng dẫn trang quản trị: chỗ chỉ và trang riêng (src/js/data/admin-tour.js) */
   const ENUM_ADM = { at: Object.fromEntries(Object.entries(A.ADMIN_TOUR_AT || {}).map(([k, v]) => [k, v.name])), page: Object.fromEntries(Object.entries(A.ADMIN_TOUR_PAGES || {}).map(([k, v]) => [k, v.name])) };
-  const enumOf = (key, k) => (key === 'ADMIN_TOUR' && ENUM_ADM[k] ? [Object.keys(ENUM_ADM[k]), ENUM_ADM[k]] : [ENUM[k], ENUM_NAME[k]]);
-  const TOURISH = (key) => key === 'TOUR' || key === 'ADMIN_TOUR';
+  ENUM_ADM.tour = Object.assign({ '': '(không có)' }, ENUM_ADM.page);
+  const enumOf = (key, k) => ((key === 'ADMIN_TOUR' || (key === 'ADMIN_GUIDES' && k === 'tour')) && ENUM_ADM[k] ? [Object.keys(ENUM_ADM[k]), ENUM_ADM[k]] : [ENUM[k], ENUM_NAME[k]]);
+  const TOURISH = (key) => key === 'TOUR' || key === 'ADMIN_TOUR' || key === 'ADMIN_GUIDES';
   ENUM.at = Object.keys(ENUM_NAME.at); ENUM.mood = Object.keys(ENUM_NAME.mood); ENUM.page = Object.keys(ENUM_NAME.page);
   const LONG = ['text', 'sample', 'desc', 'prompt', 'ex', 'note', 'who', 'short', 'full', 'tip', 'audio', 'q', 'what', 'books', 'next', 'instr', 'focus'];
   /* Nhãn cho các bộ giá trị dạng hàng (mảng), theo vị trí trong dữ liệu */
@@ -269,7 +273,7 @@
     PRACTICE: 'de-luyen-tap', MOCKS: 'de-thi-thu', QTYPES: 'dang-cau-hoi', VTOPICS: 'bo-tu-vung', VOCAB_TOPICS: 'tu-theo-chu-de', flash: 'hinh-flashcard',
     MODULES: 'module', PIC_SETS: 'nhin-tranh', SHADOW: 'shadowing', PHRASES: 'cau-mau', COPY_EXTRA: 'bai-chep', APP_PLANS: 'goi-app', PROMOS: 'ma-gioi-thieu', mentor: 'mentor', pricing: 'gia-uu-dai',
     CONTACT: 'thong-tin-trung-tam', RULES: 'quy-tac-hoc', PAYMENT: 'thanh-toan', LESSON_RANKS: 'danh-hieu', uitext: 'chu-giao-dien',
-    examregs: 'ho-so-thi', pace: 'noi-dung-can-xem-lai', EXAM_CENTERS: 'don-vi-thi', EXAM_SESSIONS: 'lich-thi', BUDDIES: 'ban-dong-hanh', BUBBLES: 'loi-nhan', TOUR: 'tour-huong-dan', ADMIN_TOUR: 'huong-dan-quan-tri', HINTS: 'meo-lan-dau', publish: 'xuat-ban', history: 'lich-su' };
+    examregs: 'ho-so-thi', pace: 'noi-dung-can-xem-lai', EXAM_CENTERS: 'don-vi-thi', EXAM_SESSIONS: 'lich-thi', BUDDIES: 'ban-dong-hanh', BUBBLES: 'loi-nhan', TOUR: 'tour-huong-dan', ADMIN_TOUR: 'huong-dan-quan-tri', ADMIN_GUIDES: 'so-tay-cong-viec', guide: 'huong-dan', HINTS: 'meo-lan-dau', publish: 'xuat-ban', history: 'lich-su' };
   const UNSLUG = { 'toc-do-hoc': 'pace' /* link cũ */ }; Object.keys(SLUG).forEach((k) => { UNSLUG[SLUG[k]] = k; });
   const slugOf = (id) => SLUG[id] || String(id).toLowerCase().replace(/_/g, '-');
   const keySlug = (k) => k.toLowerCase().replace(/_/g, '-');
@@ -312,7 +316,7 @@
   let route = '', q = '', filt = {};
   const nav = () => SECTIONS.filter((g) => !g.hidden).map((g) => `<div class="ad-g"><div class="ad-gh">${g.g}</div>${g.items.filter((s) => !s.hidden).map((s) => {
     const nr = s.id === 'reports' ? A.reports().filter((r) => r.status === 'new').length : s.id === 'examregs' ? A.examRegs.all().filter((r) => r.status === 'received').length : 0;
-    const ch = ['dash', 'publish', 'history', 'reports', 'examregs', 'pace'].includes(s.id) || s.href ? 0 : (s.keys || [s.id]).filter((k) => draftKeys().includes(k) || dirtyKeys().includes(k)).length;
+    const ch = ['dash', 'guide', 'publish', 'history', 'reports', 'examregs', 'pace'].includes(s.id) || s.href ? 0 : (s.keys || [s.id]).filter((k) => draftKeys().includes(k) || dirtyKeys().includes(k)).length;
     const on = route === s.id || route.split('/')[0] === s.id || (route.startsWith('e/') && secOfKey(route.split('/')[1]) === SEC[s.id]);
     return `<a href="${secHref(s.id)}" data-tour-at="m-${s.id}" class="ad-ni${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${IC[s.ic || g.ic] || ''}<span>${s.name}</span>${ch ? '<i class="ad-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${nr ? `<b class="ad-badge" title="Phản ánh mới">${nr}</b>` : ''}</a>`;
   }).join('')}</div>`).join('');
@@ -396,12 +400,12 @@
     const addBtn = discs && discs.length > 1 ? `<div class="ad-add"><span>Thêm:</span>${discs.map((d) => `<button class="ad-btn ghost sm" data-a="add" data-from="${esc(d)}">${IC.plus} ${esc((sec && sec.disc === 'skill' ? SKILL[d] : KIND[d]) || d)}</button>`).join('')}</div>` : `<button class="ad-btn ghost sm" data-a="add">${IC.plus} Thêm ${esc(opt.one || (sec && sec.one) || 'mục')}</button>`;
     const searchBox = arr.length > 8 ? `<label class="ad-tsearch">${IC.search}<input data-filt='${esc(fid(key, path))}' placeholder="Lọc ${arr.length} mục…" value="${esc(filt[fid(key, path)] || '')}"></label>` : '';
     const cell = (r, c) => { const v = r[c]; if (c === 'skill') return SKILL[v] || v; if (c === 'kind') return KIND[v] || v; if (TOURISH(key) && enumOf(key, c)[1]) return enumOf(key, c)[1][v] || v; if (typeof v === 'boolean') return v ? SVG('<path d="M5 12l5 5L20 7"/>', 16) : '–'; if (typeof v === 'number' && /price/i.test(c)) return A.money(v); if (c === 'a' && typeof v === 'number') return 'ABCDEFGH'[v] || v; return v == null ? '' : String(v).slice(0, 80); };
-    return `<div class="ad-tbl-wrap" data-key="${key}" data-path='${ap}'><div class="ad-tbar">${searchBox}<span class="ad-cnt">${rows.length}${fq ? '/' + arr.length : ''} mục</span>${addBtn}</div>
+    return `<div class="ad-tbl-wrap" data-key="${key}" data-path='${ap}'><div class="ad-tbar"${path.length ? '' : ' data-tour-at="ed-add"'}>${searchBox}<span class="ad-cnt">${rows.length}${fq ? '/' + arr.length : ''} mục</span>${addBtn}</div>
       <div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr><th class="n">#</th>${head.map((h) => `<th>${esc(h)}</th>`).join('')}<th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
-      ${rows.map(([r, i]) => {
+      ${rows.map(([r, i], ri) => {
         const link = enc(key, path.concat(i));
         const cells = inlineTuple ? r.map((v, j) => `<td>${input(key, path.concat(i, j), v, '', head[j])}</td>`).join('') : objs ? cols.map((c, j) => `<td>${j === 0 ? `<a href="${link}">${esc(cell(r, c)) || '<i class="ad-mute">(trống)</i>'}</a>` : typeof r[c] === 'boolean' ? cell(r, c) : esc(cell(r, c))}</td>`).join('') : `<td><a href="${link}">${esc(titleOf(r, i))}</a></td>`;
-        return `<tr><td class="n">${i + 1}</td>${cells}<td class="act">${inlineTuple ? '' : `<a class="ad-ib" href="${link}" aria-label="Sửa">${IC.edit}</a>`}${rowActs(i, arr.length)}</td></tr>`;
+        return `<tr${!ri && !path.length ? ' data-tour-at="ed-row"' : ''}><td class="n">${i + 1}</td>${cells}<td class="act">${inlineTuple ? '' : `<a class="ad-ib" href="${link}" aria-label="Sửa">${IC.edit}</a>`}${rowActs(i, arr.length)}</td></tr>`;
       }).join('') || `<tr><td colspan="${head.length + 2}" class="ad-empty">Chưa có mục nào.</td></tr>`}</tbody></table></div></div>`;
   }
 
@@ -495,6 +499,26 @@
         ${dr.length ? `<ul class="ad-ul">${dr.map((k) => `<li><a href="${enc(k, [])}">${esc(KEY_NAME[k] || k)}</a><span class="ad-mute">${esc((secOfKey(k) || {}).g || '')}</span></li>`).join('')}</ul><p class="ad-help">Bản nháp đang lưu trên trình duyệt này. ${localStorage.getItem(PK) !== '0' ? 'App trên máy này đang hiển thị bản nháp.' : 'Bật “Xem trước bản nháp” để thấy trong app.'}</p>` : '<p class="ad-mute">Không có thay đổi nào. Nội dung đang khớp với bản xuất bản.</p>'}</section>
         <section class="ad-card"><div class="ad-ch"><h2>Hoạt động gần đây</h2><a class="ad-btn ghost sm" href="${secHref('history')}">Xem tất cả</a></div>${log.length ? `<ul class="ad-ul">${log.map((x) => `<li><span>${esc(x.what)}</span><span class="ad-mute">${esc(new Date(x.at).toLocaleString('vi-VN'))}</span></li>`).join('')}</ul>` : '<p class="ad-mute">Chưa có thay đổi nào.</p>'}</section></div>
       <section class="ad-card" data-tour-at="dash-quick"><h2>Đi nhanh tới</h2><div class="ad-quick">${SECTIONS.slice(1, -1).filter((g) => !g.hidden).map((g) => `<div><h3>${IC[g.ic]} ${g.g}</h3>${g.items.filter((s) => !s.hidden).map((s) => `<a href="${secHref(s.id)}">${s.name}</a>`).join('')}</div>`).join('')}</div></section>`;
+  }
+
+  /* ---------------- Hướng dẫn sử dụng (sổ tay công việc cho người quản trị) ----------------
+     Việc lấy từ W.ADMIN_GUIDES (src/js/data/admin-tour.js), sửa ở Hướng dẫn người quản trị › Sổ tay công việc.
+     “Chỉ tôi làm” mở trang và chạy hướng dẫn của trang đó (A.ADMIN_TOUR, bộ máy tour.js). */
+  function guides() {
+    const L = (Array.isArray(W.ADMIN_GUIDES) ? W.ADMIN_GUIDES : []).filter((t) => t && t.on !== false && t.title);
+    const P = A.ADMIN_TOUR_PAGES || {}, st = readJSON('itts-admtour-state', {}), seen = (pg) => !!((st.pages || {})[pg] || {}).done;
+    const groups = [...new Set(L.map((t) => t.group || 'Khác'))];
+    const task = (t) => `<details class="ad-grp"><summary><b>${esc(t.title)}</b>${t.tour && seen(t.tour) ? '<span class="ad-tag grn">Đã xem hướng dẫn</span>' : ''}<span class="ad-cnt">${(t.steps || []).length} bước</span></summary><div class="ad-gbody">
+      ${t.when ? `<p class="ad-mute">${esc(t.when)}</p>` : ''}<ol class="ad-ol">${(t.steps || []).filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+      <div class="ad-row">${t.tour && P[t.tour] && A.tour ? `<button type="button" class="ad-btn pri sm" data-a="admtour" data-pg="${esc(t.tour)}">Chỉ tôi làm</button>` : ''}${t.open ? `<a class="ad-btn ghost sm" href="${esc(t.open)}">Mở trang ${IC.chev}</a>` : ''}</div></div></details>`;
+    return `<div class="ad-ph"><div><h1>Hướng dẫn sử dụng</h1><p class="ad-mute">Sổ tay cho người quản trị: những việc hay làm, mỗi việc các bước bằng lời thường. “Chỉ tôi làm” mở đúng trang và dẫn từng bước ngay trên đó. Nút Hướng dẫn trên thanh trên cùng mở lại hướng dẫn của trang đang xem.</p></div>
+        <div class="ad-ra" data-tour-at="gd-start">${A.tour ? '<button type="button" class="ad-btn ghost" data-a="admtour" data-pg="main">Xem lại tour chính</button>' : ''}<button type="button" class="ad-btn ghost" data-a="admtourreset">Hiện lại mọi hướng dẫn</button></div></div>
+      <section class="ad-card er-alert" data-tour-at="gd-limits"><h2>Giới hạn hiện tại của bản này</h2><ul class="ad-ol">
+        <li>Chưa có máy chủ và đăng nhập: bản nháp, lịch sử thay đổi nằm trong trình duyệt đang dùng. Xóa dữ liệu duyệt web hoặc đổi máy là mất, nên <a href="${secHref('publish')}">tải bản sao lưu</a> sau mỗi buổi làm việc.</li>
+        <li>Xuất bản bằng cách tải file content-data.js rồi đưa lên website, chưa bấm một nút là xong.</li>
+        <li>Phản ánh, hồ sơ đăng ký thi, số liệu Nội dung cần xem lại chỉ thấy những gì gửi từ trình duyệt này${APP_URL ? ' (trang quản trị chạy riêng không thấy dữ liệu của app)' : ''}.</li>
+        <li>Đoạn nghe dùng giọng đọc của máy nếu chưa dán link file ghi âm.</li></ul></section>
+      <div data-tour-at="gd-tasks">${groups.map((g) => `<section class="ad-card flush"><div class="ad-ch"><h2>${esc(g)}</h2></div>${L.filter((t) => (t.group || 'Khác') === g).map(task).join('')}</section>`).join('') || '<section class="ad-card"><p class="ad-mute">Chưa có việc nào. Thêm ở Hướng dẫn người quản trị › Sổ tay công việc.</p></section>'}</div>`;
   }
 
   /* ---------------- Xuất bản & sao lưu ---------------- */
@@ -717,7 +741,7 @@
     else if (h.startsWith('e/') && STUDIO_KEYS.includes(h.slice(2).split('/')[0])) { const parts = h.slice(2).split('/'); location.replace(studioHash(parts[0], dec(parts.slice(1)))); return 0; }
     else if (h.startsWith('s/') && STUDIO_KEYS.includes(h.slice(2))) { location.replace(SEC[h.slice(2)].href); return 0; }
     else if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; route = h; main = KEYS.includes(key) ? editPage(key, dec(parts.slice(1))) : '<p>Không có mục này.</p>'; }
-    else { const id = h.startsWith('s/') ? h.slice(2) : 'dash'; route = id; const s = SEC[id]; main = id === 'publish' ? publish() : id === 'history' ? history() : id === 'reports' ? reports() : id === 'pace' ? paceReport() : id.split('/')[0] === 'examregs' ? examRegs(id.split('/')[1]) : s && s.keys ? multiPage(s) : dash(); }
+    else { const id = h.startsWith('s/') ? h.slice(2) : 'dash'; route = id; const s = SEC[id]; main = id === 'publish' ? publish() : id === 'guide' ? guides() : id === 'history' ? history() : id === 'reports' ? reports() : id === 'pace' ? paceReport() : id.split('/')[0] === 'examregs' ? examRegs(id.split('/')[1]) : s && s.keys ? multiPage(s) : dash(); }
     const y = scrollY, focusId = document.activeElement && document.activeElement.id;
     root.innerHTML = shell(main);
     /* Tiêu đề tab theo trang đang mở */
@@ -792,6 +816,7 @@
     const a = b.dataset.a;
     if (a === 'menu') { document.body.classList.toggle('ad-open'); return; }
     if (a === 'save') return save();
+    if (a === 'admtourreset') { localStorage.removeItem('itts-admtour-state'); A.toast('Đã đặt lại. Mỗi trang sẽ hiện hướng dẫn như lần đầu mở.'); rerender(); return; }
     if (a === 'admtour') { const pg = b.dataset.pg, P = (A.ADMIN_TOUR_PAGES || {})[pg]; if (!P || !A.tour) return; location.hash = P.go(); setTimeout(() => A.tour(pg), 400); return; }
     if (a === 'rpf') { rpFilter = b.dataset.f; return rerender(); }
     if (a === 'erf') { erFilter = b.dataset.f; return rerender(); }

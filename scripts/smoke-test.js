@@ -91,17 +91,21 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
   /* Hướng dẫn trang quản trị (A.ADMIN_TOUR, src/js/data/admin-tour.js): mọi bước đang dùng phải tìm thấy chỗ chỉ trên trang của nó.
      Lỗi ở đây nghĩa là giao diện admin vừa đổi làm mất chỗ chỉ: gắn lại data-tour-at hoặc sửa bước (docs/03 mục 12). */
   {
-    const ADM_PAGE = { main: '#/tong-quan', soan: '#/soan/khoa-hoc/vstep-b1/0/0', edit: '#/goi-app', reports: '#/phan-anh', examregs: '#/ho-so-thi', publish: '#/xuat-ban', pace: '#/noi-dung-can-xem-lai' };
     const LATER = ['savebar', 'er-update']; /* chỉ hiện khi có thay đổi chưa lưu / khi mở một hồ sơ */
     const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); const errs = [];
     p.on('pageerror', (e) => errs.push(e.message));
+    await p.goto(ORIGIN + 'admin.html#/tong-quan'); await p.waitForTimeout(300);
+    const ADM_PAGE = await p.evaluate(() => Object.fromEntries(Object.entries(window.App.ADMIN_TOUR_PAGES).filter(([k]) => k !== 'examreg').map(([k, P]) => [k, P.go()])));
     for (const [pg, route] of Object.entries(ADM_PAGE)) {
       await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html' + route); await p.waitForTimeout(500);
       const miss = await p.evaluate(([pg, later]) => (window.App.ADMIN_TOUR || []).filter((s) => s.on !== false && s.page === pg && s.at !== 'center' && !later.includes(s.at))
-        .map((s) => s.at).filter((at) => ![...document.querySelectorAll(`[data-tour-at="${at}"]`)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0)), [pg, LATER]);
+        .map((s) => s.sel || s.at).filter((at) => ![...document.querySelectorAll(/^[\w-]+$/.test(at) ? `[data-tour-at="${at}"]` : at)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0)), [pg, LATER]);
       check(!miss.length, `hướng dẫn admin ${pg}: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
       check(await p.evaluate((pg) => window.App.tourPageNow() === pg, pg), `hướng dẫn admin ${pg}: nhận đúng trang ${route}`);
     }
+    /* Sổ tay công việc: mỗi việc có nút Chỉ tôi làm thì trang đó phải có hướng dẫn */
+    const badG = await p.evaluate(() => (window.App.ADMIN_GUIDES || []).filter((g) => g.on !== false && g.tour && !(window.App.ADMIN_TOUR || []).some((s) => s.page === g.tour && s.on !== false)).map((g) => g.title));
+    check(!badG.length, 'sổ tay công việc: việc nào có Chỉ tôi làm cũng có hướng dẫn' + (badG.length ? ', thiếu: ' + badG.join(', ') : ''));
     await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html#/xuat-ban'); await p.waitForTimeout(400);
     await p.click('.ad-top [data-tour-open]'); await p.waitForTimeout(700);
     check(/Bước 1\/3/.test(await p.locator('.tour-card').innerText()), 'hướng dẫn admin: nút dấu hỏi trên thanh trên mở hướng dẫn của trang đang xem');

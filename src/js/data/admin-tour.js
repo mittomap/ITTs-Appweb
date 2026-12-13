@@ -7,41 +7,183 @@
    Sửa được trong trang quản trị: Hướng dẫn > Hướng dẫn người quản trị. */
 (function (A) {
   const S = (page, at, title, text, mood) => ({ page, at, title, text, mood: mood || 'ok', on: true });
+  /* Chỗ cụ thể trong một trang sửa (ô nhập của một mục): bước dùng bộ chọn CSS (sel) thay cho mã chỗ chỉ */
+  const C = (page, sel, title, text, mood) => ({ page, at: 'custom', sel, title, text, mood: mood || 'ok', on: true });
+  const F = (key, path) => `.ad-f:has([data-p='${key}:${JSON.stringify(path)}'])`;
   A.ADMIN_TOUR = [
-    S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Ở đây bạn soạn và sửa mọi thứ học viên thấy trong app, không cần biết code. Mình dẫn bạn đi một vòng, khoảng 1 phút.', 'hi'),
-    S('main', 'nav', 'Menu các mục', 'Các mục xếp theo nhóm: soạn bài, thông tin khóa, giá bán, đăng ký thi, bạn đồng hành, cài đặt app (thanh toán, quy tắc học, tài khoản mẫu). Chấm màu cạnh tên là mục có thay đổi chưa xuất bản.'),
-    S('main', 'm-soan-kh', 'Soạn bài học, luyện tập, thi thử', 'Mở trình soạn: chọn khóa, buổi, phần rồi sửa từng câu, xem trước ngay bên cạnh. Có nút Nhập nhiều câu để dán nhanh từ handout Word hoặc Excel.', 'think'),
-    S('main', 'm-reports', 'Việc cần xem hằng ngày', 'Phản ánh của học viên và Hồ sơ đăng ký thi. Số màu đỏ cạnh tên là việc mới chưa xử lý.', 'think'),
-    S('main', 'search', 'Tìm nhanh', 'Gõ một từ, một câu hay tên đề để nhảy thẳng tới chỗ cần sửa.'),
-    S('main', 'preview', 'Xem trước bản nháp', 'Bật ô này rồi bấm Mở app: app trên máy này hiện đúng bản bạn đang sửa. Trong app có nút Sửa trực tiếp để sửa ngay trên trang học viên.'),
-    S('main', 'm-publish', 'Lưu và xuất bản', 'Bấm Lưu là thành bản nháp, chỉ máy này thấy. Học viên chỉ thấy sau khi xuất bản. Bản nháp nằm trong trình duyệt này, nên tải bản sao lưu thường xuyên.', 'think'),
-    S('main', 'help', 'Cần xem lại?', 'Bấm nút này bất cứ lúc nào. Mỗi mục lần đầu mở cũng có hướng dẫn ngắn riêng.', 'win'),
+    /* Tour chính: Bảng điều khiển */
+    S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Ở đây bạn soạn và sửa mọi thứ học viên thấy trong app, không cần biết code. Mình dẫn bạn đi một vòng khoảng 2 phút, sau đó mỗi trang lần đầu mở sẽ có hướng dẫn riêng.', 'hi'),
+    S('main', 'nav', 'Menu các mục', 'Các mục xếp theo nhóm: soạn bài, thông tin khóa và kỳ thi, từ vựng, module, gói và giá, đăng ký thi, bạn đồng hành, hướng dẫn học viên, cài đặt app. Chấm màu cạnh tên là mục có thay đổi chưa xuất bản.'),
+    S('main', 'm-guide', 'Sổ tay công việc', 'Không nhớ làm một việc thế nào? Mở Hướng dẫn sử dụng: mỗi việc thường làm có các bước cụ thể và nút Chỉ tôi làm để mình dẫn tận nơi.', 'think'),
+    S('main', 'dash-stats', 'Nội dung đang có', 'Số khóa, buổi, câu hỏi, đề luyện, đề thi thử, từ vựng. Bấm vào một ô để mở thẳng mục đó.'),
+    S('main', 'm-soan-kh', 'Soạn bài học, luyện tập, thi thử', 'Ba mục này mở trình soạn: chọn khóa, buổi, phần rồi sửa từng câu, xem trước ngay bên cạnh như học viên thấy. Có nút Nhập nhiều câu để dán nhanh từ handout Word hoặc Excel.'),
+    S('main', 'm-reports', 'Việc cần xem hằng ngày', 'Phản ánh của học viên và Hồ sơ đăng ký thi. Số màu đỏ cạnh tên là việc mới chưa xử lý, nên xem mỗi ngày.', 'think'),
+    S('main', 'm-PAYMENT', 'Cài đặt app', 'Thông tin trung tâm, quy tắc học và điểm XP, thanh toán (số tài khoản nhận tiền), danh hiệu, chữ trên giao diện. Công tắc tài khoản mẫu nằm ở Quy tắc học.'),
+    S('main', 'search', 'Tìm nhanh', 'Gõ một từ, một câu hay tên đề để nhảy thẳng tới chỗ cần sửa, kể cả câu nằm sâu trong một buổi học.'),
+    S('main', 'preview', 'Xem trước bản nháp', 'Bật ô này rồi bấm Mở app: app trên máy này hiện đúng bản bạn đang sửa. Trong app, công tắc Sửa trực tiếp cho sửa ngay trên trang học viên.'),
+    S('main', 'dash-draft', 'Thay đổi chưa xuất bản', 'Mục nào đã lưu nháp mà học viên chưa thấy sẽ hiện ở đây, kèm nút Xuất bản.'),
+    S('main', 'm-publish', 'Lưu, xuất bản, sao lưu', 'Bấm Lưu là thành bản nháp, chỉ máy này thấy. Học viên chỉ thấy sau khi xuất bản. Bản nháp nằm trong trình duyệt này, nên tải bản sao lưu sau mỗi buổi làm việc.', 'sad'),
+    S('main', 'help', 'Cần xem lại?', 'Nút dấu hỏi mở hướng dẫn của trang đang xem. Chúc bạn làm việc suôn sẻ!', 'win'),
+
+    /* Sổ tay công việc */
+    S('guide', 'gd-start', 'Bắt đầu từ đây', 'Xem lại tour chính, hoặc bấm Hiện lại mọi hướng dẫn để mỗi trang dẫn lại như lần đầu (khi bàn giao cho người mới).', 'hi'),
+    S('guide', 'gd-limits', 'Giới hạn hiện tại', 'Bản này chưa có máy chủ: bản nháp, phản ánh, hồ sơ thi chỉ nằm trên trình duyệt đang dùng. Đọc kỹ trước khi làm việc thật.', 'sad'),
+    S('guide', 'gd-tasks', 'Từng việc, từng bước', 'Bấm vào một việc để xem các bước. Nút Mở trang đưa tới đúng chỗ, nút Chỉ tôi làm chạy hướng dẫn ngay trên trang đó.', 'think'),
+
+    /* Trình soạn: Khóa học & buổi học */
     S('soan', 'st-tabs', 'Ba khu soạn', 'Khóa học, Luyện tập, Thi thử. Mỗi khu đi từ lớn đến nhỏ: khóa, buổi, phần rồi tới từng câu.', 'hi'),
-    S('soan', 'st-tree', 'Cây nội dung', 'Bấm để mở đúng buổi, đúng đề. Ô tìm phía trên tìm được cả câu, từ và tên đề.'),
-    S('soan', 'st-strip', 'Dải câu', 'Mỗi ô là một câu, đúng thứ tự học viên làm. Bấm để sửa, kéo để đổi chỗ, ô + để thêm câu từ mẫu có sẵn.'),
-    S('soan', 'st-import', 'Dán nhanh từ handout', 'Nhập nhiều câu: dán chữ từ Word, Excel hoặc chọn file, app tự tách thành từng câu để bạn xem lại trước khi thêm.', 'think'),
-    S('soan', 'st-form', 'Sửa một câu', 'Điền đề, đáp án và lời giải thích. Câu còn thiếu thông tin có dòng cảnh báo màu đỏ.'),
-    S('soan', 'st-pv', 'Xem trước như học viên', 'Khung này chạy chính app học viên, sửa đến đâu thấy đến đó. Đổi được dạng điện thoại hoặc máy tính.'),
-    S('soan', 'st-status', 'Tự lưu nháp', 'Mọi thay đổi tự lưu vào bản nháp trên máy này. Lỡ tay thì bấm Hoàn tác ngay bên cạnh.'),
-    S('soan', 'st-errs', 'Kiểm tra lỗi', 'Còn lỗi thì chưa xuất bản được. Bấm để xem danh sách và nhảy tới từng chỗ cần sửa.', 'think'),
+    S('soan', 'st-tree', 'Cây nội dung', 'Bấm để mở đúng khóa, buổi, phần. Ô tìm phía trên tìm được cả câu, từ và tên đề (phím tắt /).'),
+    S('soan', 'st-strip', 'Dải câu', 'Mỗi ô là một câu, đúng thứ tự học viên làm. Bấm để sửa, kéo để đổi chỗ, ô + để thêm câu từ mẫu có sẵn (trắc nghiệm, điền từ, nối, nghe, nói, viết...).'),
+    S('soan', 'st-import', 'Dán nhanh từ handout', 'Nhập nhiều câu: dán chữ từ Word, Excel hoặc chọn file (Word, Excel, CSV, TXT). App tự tách thành từng câu, bạn xem lại rồi mới thêm.', 'think'),
+    S('soan', 'st-form', 'Sửa một câu', 'Điền đề, đáp án và lời giải thích. Bấm chữ cái để chọn đáp án đúng. Câu còn thiếu thông tin có dòng cảnh báo màu đỏ.'),
+    S('soan', 'st-pv', 'Xem trước như học viên', 'Khung này chạy chính app học viên, sửa đến đâu thấy đến đó. Đổi được dạng điện thoại hoặc máy tính, kéo mép để rộng hẹp.'),
+    S('soan', 'st-status', 'Tự lưu nháp', 'Trình soạn tự lưu vào bản nháp trên máy này, không cần bấm Lưu. Lỡ tay thì bấm Hoàn tác (Ctrl+Z) ngay bên cạnh.'),
+    S('soan', 'st-errs', 'Kiểm tra lỗi', 'Còn lỗi (câu thiếu đáp án, ô trống...) thì chưa xuất bản được. Bấm để xem danh sách và nhảy tới từng chỗ.', 'think'),
     S('soan', 'st-publish', 'Xuất bản', 'Xong thì bấm đây để đưa bản mới tới mọi học viên.', 'win'),
-    S('edit', 'ed-form', 'Sửa thẳng vào ô', 'Mỗi ô là chữ hoặc con số học viên nhìn thấy. Cuối mỗi dòng có nút sửa, nhân bản, xóa và mũi tên đổi thứ tự. Sửa xong bấm Lưu thay đổi ở thanh hiện ra phía dưới.', 'hi'),
-    S('edit', 'ed-status', 'Trạng thái của mục', 'Nội dung gốc: chưa ai sửa. Bản nháp: đã lưu trên máy này, học viên chưa thấy. Đã xuất bản: học viên đang dùng.', 'think'),
-    S('reports', 'rp-filter', 'Lọc theo trạng thái', 'Mặc định hiện phản ánh Mới. Xử lý xong thì đổi trạng thái để danh sách gọn lại.', 'hi'),
-    S('reports', 'rp-table', 'Mở đúng chỗ cần sửa', 'Mỗi dòng ghi chỗ học viên gặp lỗi. Bấm Sửa nội dung để mở đúng câu đó trong trình soạn, hoặc nút mũi tên để xem trong app.', 'think'),
-    S('examregs', 'er-filter', 'Hồ sơ theo trạng thái', 'Đang xử lý gồm mọi hồ sơ chưa xong. Đổi trạng thái ngay trên dòng hoặc bấm Mở hồ sơ để xem đủ thông tin.', 'hi'),
+
+    /* Trình soạn: Luyện tập */
+    S('soan-lt', 'st-tree', 'Chọn khóa và kỹ năng', 'Đề luyện xếp theo khóa, rồi theo kỹ năng Nghe, Đọc, Viết, Nói. Bấm một đề ở cây để sửa.', 'hi'),
+    S('soan-lt', 'st-meta', 'Thông tin đề', 'Tên đề, trình độ, thời gian làm bài và khóa mà đề thuộc về. Đổi Thuộc khóa là đề chuyển sang khóa khác. Mã đề dùng để lưu kết quả, hạn chế đổi.'),
+    S('soan-lt', 'st-strip', 'Các câu của đề', 'Bấm số để sửa câu, kéo để đổi thứ tự, ô + để thêm câu.'),
+    S('soan-lt', 'st-import', 'Nhập nhiều câu', 'Dán cả bộ câu hỏi từ Word hoặc Excel, app tự tách câu, phương án và đáp án.', 'think'),
+    S('soan-lt', 'st-pv', 'Xem trước', 'Xem đề như học viên làm, cả bấm giờ và chấm điểm.', 'win'),
+
+    /* Trình soạn: Thi thử */
+    S('soan-tt', 'st-tree', 'Các đề thi thử', 'Đề thi thử xếp theo khóa. Thêm đề mới bằng nút Thêm đề (chọn dạng VSTEP, A2 hoặc APTIS) trong trang danh sách.', 'hi'),
+    S('soan-tt', 'st-meta', 'Thông tin đề', 'Tên đề, số thứ tự, chủ đề, khóa. Có nút nhân bản đề để làm đề mới từ khung có sẵn.'),
+    S('soan-tt', 'st-skills', 'Kỹ năng của đề', 'Mỗi đề gồm các kỹ năng. Bấm một kỹ năng để vào dải phần, bài, câu của kỹ năng đó; bài đọc, bài nghe soạn một lần cho các câu con. Số màu đỏ là số lỗi còn lại.', 'think'),
+    S('soan-tt', 'st-pv', 'Xem trước', 'Làm thử đề như học viên, có đồng hồ và màn kết quả.'),
+    S('soan-tt', 'st-errs', 'Đủ đề mới xuất bản', 'Đề thi thử dài, dễ sót câu. Nút này đếm lỗi của cả đề.', 'win'),
+
+    /* Trang sửa nội dung chung (thông tin khóa, từ vựng, module, câu thoại...) */
+    S('edit', 'ed-add', 'Bảng các mục', 'Lọc nhanh khi bảng dài, nút Thêm để tạo mục mới từ khung của mục đầu tiên.', 'hi'),
+    S('edit', 'ed-row', 'Sửa một dòng', 'Bấm tên hoặc nút bút để mở chi tiết. Cuối dòng có mũi tên đổi thứ tự, nhân bản và xóa.'),
+    S('edit', 'ed-form', 'Sửa thẳng vào ô', 'Mỗi ô là chữ hoặc con số học viên nhìn thấy. Sửa xong bấm Lưu thay đổi ở thanh hiện ra phía dưới, Hoàn tác để bỏ.'),
+    S('edit', 'ed-status', 'Trạng thái của mục', 'Nội dung gốc: chưa ai sửa. Bản nháp: đã lưu trên máy này, học viên chưa thấy. Đã xuất bản: học viên đang dùng. Nút Về nội dung gốc đưa mục về như ban đầu.', 'think'),
+
+    /* Quy tắc học & XP */
+    C('rules', F('RULES', ['unlockPct']), 'Mốc mở khóa', 'Học viên phải đúng ít nhất bao nhiêu % một phần thì mở phần sau, một buổi thì mở buổi sau. Hạ mốc là học dễ qua hơn.', 'hi'),
+    C('rules', F('RULES', ['hearts']), 'Số tim', 'Số lần được sai trong một phần trước khi phải làm lại.'),
+    C('rules', F('RULES', ['dailyGoal']), 'Mục tiêu XP mỗi ngày', 'Mức mặc định cho học viên mới. Học viên tự đổi trong Hồ sơ, chọn trong danh sách Lựa chọn mục tiêu XP bên dưới.'),
+    C('rules', F('RULES', ['demoAccount']), 'Tài khoản mẫu', 'Bật thì người dùng hiện tại có sẵn dữ liệu demo (tiến độ, câu sai, đơn mua...) tự làm mới mỗi ngày, để giới thiệu app. Tắt khi dùng thật.', 'think'),
+    C('rules', `.ad-card:has([data-p^='RULES:["xp"'])`, 'Điểm XP từng việc', 'Mỗi câu đúng, combo, hết buổi, nộp đề... được bao nhiêu XP. Đổi ở đây là đổi cho mọi học viên.'),
+    S('rules', 'ed-status', 'Nhớ lưu', 'Sửa xong bấm Lưu thay đổi ở thanh dưới, mở app để thử rồi xuất bản.', 'win'),
+
+    /* Thanh toán */
+    C('payment', F('PAYMENT', ['bankName']), 'Tài khoản nhận tiền', 'Ngân hàng, số tài khoản, tên chủ tài khoản. Điền đủ thì bước chuyển khoản có mã VietQR quét được; để trống thì app hiện thông tin liên hệ trung tâm.', 'hi'),
+    C('payment', F('PAYMENT', ['refPrefix']), 'Nội dung chuyển khoản', 'Tiền tố đứng trước mã đơn (vd. TT1234) để kế toán đối soát.'),
+    C('payment', F('PAYMENT', ['holdMins']), 'Thời gian giữ đơn', 'Số phút đơn chờ thanh toán trước khi tự hủy.'),
+    C('payment', `.ad-tbl-wrap[data-key="PAYMENT"]`, 'Cách thanh toán', 'Các cách hiện ở trang thanh toán. Tắt Đang dùng để ẩn một cách, mũi tên để đổi thứ tự.', 'think'),
+
+    /* Gói & giá */
+    S('plans', 'ed-row', 'Gói bán khóa học', 'Mua khóa là mua một gói App 6 hoặc 12 tháng. Bấm gói để đổi tên, giá, số tháng, dòng mô tả dưới giá.', 'hi'),
+    S('plans', 'ed-add', 'Thêm gói', 'Thêm gói mới từ khung gói đầu. Gói có số tháng Mentor là gói Combo Toàn diện.', 'think'),
+
+    /* Mã giới thiệu */
+    S('promos', 'ed-row', 'Mã giới thiệu', 'Mã học viên nhập ở trang thanh toán, không phân biệt hoa thường. Giảm % tính trên tổng đơn (100 = miễn phí), Giảm thêm là số tiền trừ thêm, Hạn dùng dạng năm-tháng-ngày.', 'hi'),
+    S('promos', 'ed-add', 'Tạo mã mới', 'Bấm Thêm, điền mã và mức giảm, nhớ bật Đang nhận mã. Muốn ngừng một mã thì tắt chứ không cần xóa, để còn tra đơn cũ.', 'think'),
+
+    /* Bạn đồng hành: một bé */
+    C('buddy', `.ad-f:has([data-p$='"color"]'])`, 'Màu chính của bé', 'Màu tên và thẻ của bé trong bài học.', 'hi'),
+    C('buddy', `.ad-f:has([data-p$='"accent"]'])`, 'Màu nhấn toàn trang', 'Khi học viên chọn bé này, nút chính, mục đang chọn, liên kết đổi sang màu này. App tự chỉnh đậm nhạt cho dễ đọc; ô xem trước cho thấy màu thật sẽ dùng.'),
+    C('buddy', `.ad-f:has([data-p$='"pitch"]'])`, 'Câu tự giới thiệu', 'Câu bé nói ở màn chọn bé lần đầu vào app. Ngắn, đúng tính cách.'),
+    C('buddy', '.ad-groups', 'Câu thoại theo tình huống', 'Khi đúng, khi sai, combo, hết tim... Mỗi tình huống nhiều câu, app chọn ngẫu nhiên. Thêm câu mới bằng Thêm dòng.', 'combo'),
+
+    /* Lịch thi */
+    S('examsessions', 'ed-row', 'Các đợt thi', 'Học viên chọn đợt thi ở đây khi đăng ký. Ngày dạng năm-tháng-ngày (2027-01-16). Đợt đã qua ngày thi tự ẩn với học viên.', 'hi'),
+    S('examsessions', 'ed-add', 'Thêm đợt thi', 'Thêm đợt mới khi đơn vị tổ chức công bố lịch. Hạn nộp để trống nếu chưa công bố. Lệ phí và địa chỉ sửa ở mục Đơn vị tổ chức thi.', 'think'),
+
+    /* Khóa học */
+    S('courses', 'ed-row', 'Các khóa học', 'Tên, kỳ thi, mục tiêu, số buổi của từng khóa ở trang Khóa học. Bấm khóa để đổi ảnh bìa, mô tả. Giá khóa lấy theo Gói App tự học.', 'hi'),
+    S('courses', 'm-COURSE_INFO', 'Trang giới thiệu khóa', 'Dành cho ai, trọng tâm, học xong làm được gì: sửa ở mục Giới thiệu khóa. Nội dung từng buổi soạn trong trình soạn.', 'think'),
+
+    /* Tour, mẹo, hướng dẫn quản trị */
+    S('tourcfg', 'ed-row', 'Các bước hướng dẫn', 'Mỗi dòng là một bước: trang, chỗ chỉ vào, tiêu đề, lời. Tắt Đang dùng để ẩn bước, mũi tên để đổi thứ tự. Lời nên 1–2 câu.', 'hi'),
+    S('tourcfg', 'ed-status', 'Xem thử ngay', 'Các nút Xem thử ở trên chạy hướng dẫn của trang đó như người mới. Sửa lời không làm người đã xem phải xem lại; thêm bước ở chỗ mới thì họ chỉ thấy bước mới.', 'think'),
+
+    /* Phản ánh */
+    S('reports', 'rp-filter', 'Lọc theo trạng thái', 'Mặc định hiện phản ánh Mới. Xử lý xong thì đổi sang Đang xử lý, Đã sửa hoặc Bỏ qua để danh sách gọn lại.', 'hi'),
+    S('reports', 'rp-table', 'Mở đúng chỗ cần sửa', 'Mỗi dòng ghi chỗ học viên gặp lỗi và lời mô tả. Bấm Sửa nội dung để mở đúng câu đó trong trình soạn, nút mũi tên để xem trong app.', 'think'),
+
+    /* Hồ sơ đăng ký thi */
+    S('examregs', 'er-filter', 'Hồ sơ theo trạng thái', 'Đang xử lý gồm mọi hồ sơ chưa xong. Đổi trạng thái ngay trên dòng hoặc bấm Mở hồ sơ để xem đủ thông tin và ảnh giấy tờ.', 'hi'),
     S('examregs', 'er-links', 'Lịch thi và đơn vị tổ chức', 'Học viên chọn đợt thi từ danh sách này. Cập nhật khi đơn vị tổ chức đổi lịch hoặc lệ phí.', 'think'),
-    S('examreg', 'er-update', 'Cập nhật cho học viên', 'Đổi trạng thái, ghi lời nhắn, số báo danh, điểm thi rồi bấm Lưu cập nhật. Học viên thấy ngay trong mục Đăng ký thi của app.', 'hi'),
+    S('examreg', 'er-update', 'Cập nhật cho học viên', 'Đi lần lượt: Đã nhận hồ sơ → Đang đăng ký → Đã đăng ký thành công → Nhắc ngày thi → Đang chờ điểm → Đã có điểm → Đã nhận bằng. Thiếu giấy tờ thì chọn Cần bổ sung và ghi lời nhắn. Bấm Lưu cập nhật, học viên thấy ngay.', 'hi'),
+
+    /* Xuất bản & sao lưu */
     S('publish', 'pub-preview', 'Bước 1: xem trước', 'Bật Xem trước bản nháp rồi mở app trên máy này để kiểm tra. Học viên khác chưa bị ảnh hưởng.', 'hi'),
-    S('publish', 'pub-file', 'Bước 2: xuất bản', 'Tải file content-data.js và đưa lên website (thường nhờ người phụ trách kỹ thuật). Học viên đang mở app sẽ được báo có bản mới.', 'think'),
-    S('publish', 'pub-backup', 'Nhớ sao lưu', 'Bản nháp chỉ nằm trong trình duyệt này: xóa dữ liệu duyệt web hoặc đổi máy là mất. Tải bản sao lưu sau mỗi buổi làm việc.', 'sad'),
-    S('pace', 'center', 'Câu nên sửa trước', 'Trang này gom những câu học viên làm lâu bất thường hoặc hay sai. Khi chưa đủ số liệu thật, bảng dùng số liệu mẫu và có nhãn ghi rõ.', 'think')
+    S('publish', 'pub-file', 'Bước 2: xuất bản', 'Tải file content-data.js và đưa lên website (thường nhờ người phụ trách kỹ thuật). Xong bấm Đánh dấu đã xuất bản. Học viên đang mở app sẽ được báo có bản mới.', 'think'),
+    S('publish', 'pub-backup', 'Nhớ sao lưu', 'Bản nháp chỉ nằm trong trình duyệt này: xóa dữ liệu duyệt web hoặc đổi máy là mất. Tải bản sao lưu sau mỗi buổi làm việc; sang máy khác thì Nhập từ file sao lưu.', 'sad'),
+
+    /* Nội dung cần xem lại */
+    S('pace', 'center', 'Câu nên sửa trước', 'Trang này gom những câu học viên làm lâu bất thường hoặc hay sai, kèm gợi ý nên sửa gì. Khi chưa đủ số liệu thật, bảng dùng số liệu mẫu và có nhãn ghi rõ.', 'think'),
+
+    /* Lịch sử */
+    S('history', 'center', 'Lịch sử thay đổi', '50 lần lưu gần nhất trên trình duyệt này, để biết ai sửa gì lúc nào. Muốn quay lại bản trước: dùng Về nội dung gốc ở từng mục, hoặc nhập lại file sao lưu.', 'think')
+  ];
+
+  /* Sổ tay công việc (trang Hướng dẫn sử dụng): việc người quản trị hay làm, các bước bằng lời thường.
+     open: link mở trang; tour: mã trang có hướng dẫn để nút Chỉ tôi làm chạy. Sửa được ở admin › Hướng dẫn người quản trị › Sổ tay công việc. */
+  const G = (group, title, when, steps, open, tour) => ({ group, title, when, steps, open: open || '', tour: tour || '', on: true });
+  A.ADMIN_GUIDES = [
+    G('Soạn nội dung', 'Sửa hoặc thêm câu trong một buổi học', 'Khi phát hiện câu sai đáp án, lời giải thích chưa rõ, hoặc cần thêm hoạt động.', [
+      'Mở Soạn nội dung › Khóa học & buổi học.', 'Ở cây bên trái chọn khóa, rồi buổi, rồi phần.', 'Bấm số câu trên dải để sửa, hoặc ô + để thêm câu từ mẫu.', 'Điền đề, phương án, bấm chữ cái để chọn đáp án đúng, viết lời giải thích.', 'Nhìn khung xem trước bên phải để chắc học viên thấy đúng.', 'Trình soạn tự lưu nháp. Khi xong cả đợt, sang Xuất bản & sao lưu.'], '#/soan/khoa-hoc', 'soan'),
+    G('Soạn nội dung', 'Dán nhanh cả bài từ handout Word, Excel', 'Khi đã có sẵn handout và muốn đưa vào app thay vì gõ từng câu.', [
+      'Mở đúng buổi và phần trong trình soạn.', 'Bấm Nhập nhiều câu ở dưới dải câu.', 'Dán chữ từ Word, Excel, hoặc chọn file (Word, Excel, CSV, TXT).', 'App tách thành từng câu: xem lại, sửa câu tách sai, rồi bấm thêm.', 'Danh sách dài (từ vựng, phương án) còn có nút Dán nhiều dòng hoặc Dán từ Excel ngay trong ô.', 'Bấm nút lỗi trên cùng để chắc không còn câu thiếu đáp án.'], '#/soan/khoa-hoc', 'soan'),
+    G('Soạn nội dung', 'Tạo buổi học mới', 'Khi buổi trong lộ trình chưa có nội dung.', [
+      'Trong trình soạn chọn khóa, rồi buổi còn trống.', 'Bấm Thêm phần, hoặc Tạo khung 5 phần (Vocabulary, Noticing, Grammar, Practice, phần kỳ thi).', 'Đổi tên phần, số phút cho đúng handout.', 'Thêm câu cho từng phần bằng ô + hoặc Nhập nhiều câu.'], '#/soan/khoa-hoc', 'soan'),
+    G('Soạn nội dung', 'Soạn đề luyện tập', 'Khi thêm đề luyện Nghe, Đọc, Viết, Nói cho một khóa.', [
+      'Mở Soạn nội dung › Luyện tập.', 'Chọn khóa và kỹ năng ở cây bên trái, mở đề hoặc thêm đề.', 'Điền Thông tin đề: tên, trình độ, thời gian, Thuộc khóa.', 'Thêm câu bằng ô + hoặc Nhập nhiều câu; đề nghe cần lời đọc hoặc link file mp3.', 'Xem trước để thử bấm giờ và chấm điểm.'], '#/soan/luyen-tap', 'soan-lt'),
+    G('Soạn nội dung', 'Soạn đề thi thử', 'Khi thêm đề thi thử đủ kỹ năng.', [
+      'Mở Soạn nội dung › Thi thử, bấm Thêm đề và chọn dạng (VSTEP, A2, APTIS), hoặc nhân bản một đề có sẵn.', 'Đi lần lượt từng kỹ năng, phần, bài, câu.', 'Bài đọc, bài nghe soạn một lần, các câu con dùng chung.', 'Không còn lỗi mới xuất bản được.'], '#/soan/thi-thu', 'soan-tt'),
+    G('Soạn nội dung', 'Sửa ngay trên app học viên', 'Khi đang xem app và thấy chỗ cần sửa, không muốn đi tìm trong trang quản trị.', [
+      'Mở app trên máy này, bật công tắc Sửa trực tiếp tại giao diện ở thanh trên cùng.', 'Trang có nội dung soạn được hiện nút Sửa trang này: bấm để mở ngăn soạn bên phải, đúng mục đang xem.', 'Sửa đến đâu trang học viên đổi đến đó; bấm chữ trên trang để nhảy tới đúng ô.', 'Ở trang có tour, nút Thêm bước tour cho chỉ vào một chỗ để thêm bước hướng dẫn học viên.', 'Thay đổi vào bản nháp; vẫn phải xuất bản trong trang quản trị.'], '', ''),
+    G('Soạn nội dung', 'Sửa thông tin khóa, giới thiệu khóa, từ vựng, module', 'Khi đổi tên khóa, ảnh bìa, mô tả, danh sách từ, bài module.', [
+      'Chọn mục trong menu (Thông tin khóa & kỳ thi, Từ vựng, Module luyện kỹ năng).', 'Bấm dòng cần sửa, sửa vào ô.', 'Bấm Lưu thay đổi ở thanh dưới.', 'Mở app để xem trước.'], '#/khoa-hoc', 'courses'),
+    G('Bán hàng & thanh toán', 'Đổi giá gói học', 'Khi trung tâm đổi bảng giá.', [
+      'Mở Gói & giá › Gói App tự học.', 'Bấm gói, sửa Giá và dòng mô tả dưới giá (vd. giá mỗi tháng, tiết kiệm bao nhiêu).', 'Giá Mentor ở mục Mentor; giá module và mức giảm khi mua nhiều ở Giá module & tài khoản mẫu.', 'Lưu, mở app xem trang thanh toán, rồi xuất bản.'], '#/goi-app', 'plans'),
+    G('Bán hàng & thanh toán', 'Tạo mã giới thiệu', 'Khi chạy ưu đãi hoặc cho học viên nội bộ.', [
+      'Mở Gói & giá › Mã giới thiệu, bấm Thêm mã.', 'Điền mã, tên, Giảm % hoặc Giảm thêm (số tiền), Hạn dùng.', 'Bật Đang nhận mã. Muốn ngừng thì tắt, không cần xóa.', 'Lưu và xuất bản.'], '#/ma-gioi-thieu', 'promos'),
+    G('Bán hàng & thanh toán', 'Cài tài khoản nhận tiền', 'Trước khi mở bán thật.', [
+      'Mở Cài đặt app › Thanh toán.', 'Điền ngân hàng, số tài khoản, tên chủ tài khoản: app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'Đặt tiền tố nội dung chuyển khoản và số phút giữ đơn.', 'Tắt các cách thanh toán chưa dùng (MoMo, ZaloPay, VNPay).', 'Lưu, xuất bản, rồi thử một đơn trên app.'], '#/thanh-toan', 'payment'),
+    G('Học viên & kỳ thi', 'Xử lý phản ánh của học viên', 'Mỗi ngày, khi menu Phản ánh có số đỏ.', [
+      'Mở Phản ánh của học viên (mặc định lọc Mới).', 'Đọc vị trí và mô tả, bấm Sửa nội dung để mở đúng câu.', 'Sửa xong đổi trạng thái thành Đã sửa; phản ánh không đúng thì Bỏ qua.', 'Nhớ xuất bản để học viên thấy bản đã sửa.'], '#/phan-anh', 'reports'),
+    G('Học viên & kỳ thi', 'Xử lý hồ sơ đăng ký thi', 'Khi học viên gửi hồ sơ trong app (menu có số đỏ).', [
+      'Mở Hồ sơ đăng ký thi, bấm Mở hồ sơ.', 'Kiểm tra thông tin và ảnh giấy tờ; thiếu thì chọn Cần bổ sung và ghi lời nhắn.', 'Nộp cho đơn vị tổ chức, chuyển dần trạng thái: Đang đăng ký, Đã đăng ký thành công (điền số báo danh, phòng thi).', 'Trước ngày thi chọn Nhắc ngày thi; sau thi điền điểm, kết quả.', 'Mỗi lần bấm Lưu cập nhật, học viên thấy ngay trong app.'], '#/ho-so-thi', 'examregs'),
+    G('Học viên & kỳ thi', 'Cập nhật lịch thi và đơn vị tổ chức', 'Khi đơn vị tổ chức công bố đợt thi mới hoặc đổi lệ phí.', [
+      'Mở Đăng ký thi › Lịch thi, bấm Thêm đợt thi.', 'Chọn đơn vị, ngày thi (năm-tháng-ngày), hạn nộp nếu có.', 'Lệ phí, địa chỉ, giấy tờ cần có: sửa ở Đơn vị tổ chức thi, nhớ cập nhật Ngày cập nhật.', 'Đợt đã qua tự ẩn với học viên.'], '#/lich-thi', 'examsessions'),
+    G('Học viên & kỳ thi', 'Tìm câu nên sửa', 'Hằng tuần, để nâng chất lượng bài.', [
+      'Mở Nội dung cần xem lại.', 'Xem câu học viên làm lâu hoặc hay sai, đọc gợi ý ở cột Nhận xét.', 'Bấm Sửa nội dung để thêm gợi ý, làm rõ đề hoặc giải thích.'], '#/noi-dung-can-xem-lai', 'pace'),
+    G('Cài đặt app', 'Đổi quy tắc học, điểm XP, tài khoản mẫu', 'Khi muốn học dễ hoặc khó hơn, hoặc trước khi dùng thật.', [
+      'Mở Cài đặt app › Quy tắc học & điểm XP.', 'Mốc mở khóa: % đúng để mở phần, buổi sau. Số tim: số lần được sai.', 'Điểm XP từng việc, các lựa chọn mục tiêu XP và số phút học.', 'Tắt Tài khoản mẫu khi dùng thật để học viên không thấy dữ liệu demo.', 'Lưu, xem trước, xuất bản.'], '#/quy-tac-hoc', 'rules'),
+    G('Cài đặt app', 'Thông tin trung tâm, chữ giao diện, danh hiệu', 'Khi đổi hotline, cơ sở, câu chào trang chủ.', [
+      'Thông tin trung tâm: tên, hotline, email, website, các cơ sở.', 'Chữ trên giao diện: câu chào trang chủ, nhãn độ khó, lý do phản ánh.', 'Danh hiệu cuối phần: tên danh hiệu theo % đúng.', 'Lưu và xuất bản.'], '#/thong-tin-trung-tam', 'edit'),
+    G('Bạn đồng hành & hướng dẫn', 'Sửa bé đồng hành và màu nhấn', 'Khi đổi tính cách, câu thoại hay màu của các bé.', [
+      'Mở Bạn đồng hành › Tính cách & câu thoại, bấm một bé.', 'Màu chính: tên và thẻ của bé. Màu nhấn toàn trang: màu nút, mục đang chọn khi học viên chọn bé này; xem ô xem trước.', 'Câu tự giới thiệu hiện ở màn chọn bé lần đầu.', 'Câu thoại theo tình huống: mỗi tình huống nhiều câu, app chọn ngẫu nhiên.', 'Lời nhắn theo ngữ cảnh (bong bóng góc phải) ở mục riêng.'], '#/ban-dong-hanh', 'edit'),
+    G('Bạn đồng hành & hướng dẫn', 'Sửa tour và mẹo cho học viên', 'Khi đổi giao diện app hoặc thêm dạng câu hỏi mới.', [
+      'Mở Hướng dẫn học viên › Tour hướng dẫn hoặc Mẹo lần đầu.', 'Sửa lời, tắt bước không cần, đổi thứ tự.', 'Bấm Xem thử để chạy như học viên mới.', 'Muốn thêm bước ở một chỗ mới: trên app bật Sửa trực tiếp, bấm Thêm bước tour và chỉ vào chỗ đó.'], '#/tour-huong-dan', 'tourcfg'),
+    G('Bạn đồng hành & hướng dẫn', 'Sửa hướng dẫn cho người quản trị', 'Khi bàn giao cho người mới hoặc đổi cách làm.', [
+      'Mở Hướng dẫn người quản trị › Hướng dẫn trang quản trị (các bước chạy trên từng trang) hoặc Sổ tay công việc (trang này).', 'Sửa lời, thêm bước, tắt bước.', 'Bấm Xem thử để chạy ngay, chưa cần lưu. Lưu và xuất bản để máy khác cũng thấy.'], '#/huong-dan-quan-tri', 'tourcfg'),
+    G('Lưu & xuất bản', 'Đưa thay đổi tới học viên', 'Sau mỗi đợt sửa.', [
+      'Bấm Lưu thay đổi (trình soạn tự lưu): thay đổi vào bản nháp, chỉ máy này thấy.', 'Bật Xem trước bản nháp, bấm Mở app để kiểm tra.', 'Mở Xuất bản & sao lưu, tải file content-data.js.', 'Đưa file lên website, thay file cùng tên (thường nhờ người phụ trách kỹ thuật).', 'Bấm Đánh dấu đã xuất bản. Học viên đang mở app sẽ được báo có bản mới.'], '#/xuat-ban', 'publish'),
+    G('Lưu & xuất bản', 'Sao lưu, chuyển máy, khôi phục', 'Cuối mỗi buổi làm việc, hoặc khi đổi máy, đổi trình duyệt.', [
+      'Mở Xuất bản & sao lưu, bấm Tải bản sao lưu (.json), cất vào Drive hoặc máy.', 'Sang máy khác: mở trang quản trị, Nhập từ file sao lưu, kiểm tra rồi bấm Lưu.', 'Sửa nhầm một mục: mở mục đó, Hoàn tác (nếu chưa lưu) hoặc Về nội dung gốc.', 'Xem ai sửa gì ở Lịch sử thay đổi.'], '#/xuat-ban', 'publish')
   ];
 
   /* Chỗ hướng dẫn có thể chỉ vào trên trang quản trị: phần tử gắn data-tour-at="<mã>" (src/admin/admin.js, studio.js).
      Thêm chỗ mới: gắn data-tour-at vào phần tử + thêm một dòng ở đây. side: phía ưu tiên đặt thẻ trên màn hình rộng. */
   A.ADMIN_TOUR_AT = {
     center: { name: 'Giữa màn hình (không chỉ vào đâu)' },
+    custom: { name: 'Chỗ cụ thể trên trang (theo ô Bộ chọn, giữ nguyên)' },
+    'm-guide': { name: 'Menu: Hướng dẫn sử dụng', side: 'right' },
+    'm-COURSE_INFO': { name: 'Menu: Giới thiệu khóa', side: 'right' },
+    'gd-start': { name: 'Hướng dẫn sử dụng: nút xem lại tour' },
+    'gd-limits': { name: 'Hướng dẫn sử dụng: Giới hạn hiện tại' },
+    'gd-tasks': { name: 'Hướng dẫn sử dụng: danh sách việc' },
+    'ed-add': { name: 'Trang sửa: thanh trên bảng (lọc, Thêm)' },
+    'ed-row': { name: 'Trang sửa: dòng đầu của bảng' },
+    'st-meta': { name: 'Trình soạn: Thông tin đề' },
+    'st-skills': { name: 'Trình soạn: các kỹ năng của đề thi thử' },
     nav: { name: 'Menu bên trái (cả menu)', side: 'right' },
     'm-soan-kh': { name: 'Menu: Khóa học & buổi học', side: 'right' },
     'm-soan-lt': { name: 'Menu: Luyện tập', side: 'right' },
@@ -52,6 +194,7 @@
     'm-PAYMENT': { name: 'Menu: Thanh toán', side: 'right' },
     'm-BUDDIES': { name: 'Menu: Bạn đồng hành', side: 'right' },
     'm-TOUR': { name: 'Menu: Tour hướng dẫn học viên', side: 'right' },
+    'm-ADMIN_GUIDES': { name: 'Menu: Sổ tay công việc', side: 'right' },
     'm-ADMIN_TOUR': { name: 'Menu: Hướng dẫn người quản trị', side: 'right' },
     'm-publish': { name: 'Menu: Xuất bản & sao lưu', side: 'right' },
     search: { name: 'Thanh trên: ô tìm kiếm' },
@@ -82,16 +225,29 @@
     'pub-file': { name: 'Xuất bản: bước Xuất bản cho mọi học viên' },
     'pub-backup': { name: 'Xuất bản: Sao lưu và khôi phục' }
   };
-  /* Trang có hướng dẫn riêng. re: đường dẫn trang quản trị; go: link mở trang đó để xem thử. */
-  const NOT_EDIT = /^#\/?($|tong-quan|soan|phan-anh|ho-so-thi|xuat-ban|noi-dung-can-xem-lai|lich-su)/;
+  /* Trang có hướng dẫn riêng. re: đường dẫn trang quản trị; go: link mở trang đó để xem thử.
+     Thứ tự có nghĩa: trang đầu tiên khớp đường dẫn được chọn, 'edit' (mọi trang sửa còn lại) để cuối. */
+  const R = (s) => new RegExp('^#\\/' + s + '$');
   A.ADMIN_TOUR_PAGES = {
     main: { name: 'Bảng điều khiển (tour chính)', re: /^#\/?(tong-quan)?$/, go: () => '#/tong-quan' },
-    soan: { name: 'Trình soạn bài, luyện tập, thi thử', re: /^#\/soan(\/|$)/, go: () => '#/soan/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/0/0' },
-    edit: { name: 'Trang sửa nội dung (khóa, giá, cài đặt...)', re: { test: (h) => /^#\/[\w-]/.test(h) && !NOT_EDIT.test(h) }, go: () => '#/goi-app' },
-    reports: { name: 'Phản ánh của học viên', re: /^#\/phan-anh$/, go: () => '#/phan-anh' },
-    examregs: { name: 'Hồ sơ đăng ký thi', re: /^#\/ho-so-thi$/, go: () => '#/ho-so-thi' },
+    guide: { name: 'Hướng dẫn sử dụng (sổ tay công việc)', re: R('huong-dan'), go: () => '#/huong-dan' },
+    soan: { name: 'Trình soạn: Khóa học & buổi học', re: /^#\/soan(\/khoa-hoc.*)?$/, go: () => '#/soan/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/0/0' },
+    'soan-lt': { name: 'Trình soạn: Luyện tập', re: /^#\/soan\/luyen-tap/, go: () => '#/soan/luyen-tap/reading/0' },
+    'soan-tt': { name: 'Trình soạn: Thi thử', re: /^#\/soan\/thi-thu/, go: () => '#/soan/thi-thu/0' },
+    rules: { name: 'Quy tắc học & điểm XP', re: R('quy-tac-hoc'), go: () => '#/quy-tac-hoc' },
+    payment: { name: 'Thanh toán', re: R('thanh-toan'), go: () => '#/thanh-toan' },
+    plans: { name: 'Gói App tự học', re: R('goi-app'), go: () => '#/goi-app' },
+    promos: { name: 'Mã giới thiệu', re: R('ma-gioi-thieu'), go: () => '#/ma-gioi-thieu' },
+    buddy: { name: 'Một bé đồng hành', re: /^#\/ban-dong-hanh\/~[^/]+$/, go: () => '#/ban-dong-hanh/~cam' },
+    examsessions: { name: 'Lịch thi', re: R('lich-thi'), go: () => '#/lich-thi' },
+    courses: { name: 'Khóa học (thông tin khóa)', re: R('khoa-hoc'), go: () => '#/khoa-hoc' },
+    tourcfg: { name: 'Sửa tour, mẹo, hướng dẫn', re: /^#\/(tour-huong-dan|meo-lan-dau|huong-dan-quan-tri|so-tay-cong-viec)$/, go: () => '#/huong-dan-quan-tri' },
+    reports: { name: 'Phản ánh của học viên', re: R('phan-anh'), go: () => '#/phan-anh' },
+    examregs: { name: 'Hồ sơ đăng ký thi', re: R('ho-so-thi'), go: () => '#/ho-so-thi' },
     examreg: { name: 'Một hồ sơ đăng ký thi', re: /^#\/ho-so-thi\/[^/]+$/, go: () => '#/ho-so-thi' },
-    publish: { name: 'Xuất bản & sao lưu', re: /^#\/xuat-ban$/, go: () => '#/xuat-ban' },
-    pace: { name: 'Nội dung cần xem lại', re: /^#\/noi-dung-can-xem-lai$/, go: () => '#/noi-dung-can-xem-lai' }
+    publish: { name: 'Xuất bản & sao lưu', re: R('xuat-ban'), go: () => '#/xuat-ban' },
+    pace: { name: 'Nội dung cần xem lại', re: R('noi-dung-can-xem-lai'), go: () => '#/noi-dung-can-xem-lai' },
+    history: { name: 'Lịch sử thay đổi', re: R('lich-su'), go: () => '#/lich-su' },
+    edit: { name: 'Trang sửa nội dung khác (từ vựng, module, câu thoại...)', re: /^#\/(?!soan)[\w-]/, go: () => '#/bo-tu-vung' }
   };
 })(window.App);
