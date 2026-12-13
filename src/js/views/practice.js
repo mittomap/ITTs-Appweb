@@ -31,8 +31,8 @@
           'Đề rút gọn theo đúng dạng bài thi. Đọc và Nghe được chấm ngay, quy đổi thang 10. Viết và Nói có bài mẫu và tiêu chí tự chấm.'];
         return `<section class="course-hero"><div><span class="tag t-red">${icon.test(14)} Luyện tập</span><h2>Luyện tập ${esc(ex)} theo kỹ năng</h2>${A.keepH(ex === 'APTIS' ? 0 : 1, intros)}<p class="pr-modes">Mặc định không bấm giờ, xem đáp án và giải thích ngay sau mỗi câu. Tích <b>Bộ đếm</b> nếu muốn tính giờ như đi thi.</p></div>${cam('happy', 96)}</section>
         ${exams.length > 1 ? `<div class="filters" role="group" aria-label="Chọn kỳ thi">${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e} <small>${A.PRACTICE.filter((t) => A.examOf(t) === e).length}</small></button>`).join('')}</div>` : ''}
-        ${ex === 'VSTEP' ? A.practiceTop() : ''}
         <div class="row c-tabs"><div class="filters" role="group" aria-label="Lọc theo kỹ năng">${[['all', 'Tất cả']].concat(sks.map((k) => [k, A.skMeta(k).name])).map((f) => `<button data-filter="${f[0]}" aria-pressed="${filter === f[0]}">${f[0] !== 'all' ? icon[A.skMeta(f[0]).icon](15) : ''}${f[1]} <small>${inEx.filter((t) => f[0] === 'all' || t.skill === f[0]).length}</small></button>`).join('')}</div>${A.wbook ? `<a class="btn btn-sm b-o ws-link" href="${A.url.practiceWrong()}">${icon.redo(15)} Sổ câu sai${A.wbook.count('p') ? ` <i>${A.wbook.count('p')}</i>` : ''}</a>` : ''}</div>
+        ${ex === 'VSTEP' ? A.practiceTop() : ''}
         ${cids.map((id) => group(A.courseName(A.findCourse(id)), id === A.MAIN_COURSE ? 'Khóa đang học · ' : '', list.filter((t) => A.courseOfT(t) === id))).join('')}${rest.length ? group('Dùng chung', '', rest) : ''}
         ${!list.length ? `<div class="card empty">${cam('think', 72)}<p>Chưa có đề ${esc(ex)} cho kỹ năng này.</p></div>` : ''}`;
       },
