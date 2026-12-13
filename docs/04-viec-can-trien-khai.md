@@ -85,3 +85,8 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 - Điểm Viết, Nói hiện chưa có chấm thật nên chỉ điểm Đọc, Nghe và thi thử Nghe + Đọc vào phần Điểm làm đề. Khi có chấm Viết/Nói (giáo viên hoặc AI) thì đưa vào `vstepTest()` trong `plan.js`.
 - APTIS chưa có dự đoán riêng (Lộ trình hiện chỉ theo VSTEP).
 
+
+## Bộ sưu tập danh hiệu (13/12/2026)
+- Khi có đăng nhập: lưu `titles` (ngày nhận, danh hiệu đang đeo) theo tài khoản trên máy chủ; máy chủ nên tự xét điều kiện khi ghi nhận buổi xong / kết quả thi thử để danh hiệu không phụ thuộc trình duyệt.
+- Khi có trang công khai cho học viên: ảnh chia sẻ có thể kèm link giới thiệu (hiện chỉ là ảnh).
+- Có thể thêm điều kiện mới (chuỗi ngày học, số từ đã thuộc, điểm Viết/Nói khi có chấm thật) bằng cách thêm mã vào `A.TITLE_RULES` và nhánh trong `prog()` của `src/js/titles.js`.

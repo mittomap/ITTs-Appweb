@@ -43,7 +43,7 @@
       }
       return n;
     },
-    addTest(r) { S.tests.unshift(Object.assign({ date: new Date().toISOString() }, r)); S.tests = S.tests.slice(0, 50); save(); }
+    addTest(r) { S.tests.unshift(Object.assign({ date: new Date().toISOString() }, r)); S.tests = S.tests.slice(0, 50); save(); if (r.skill === 'mock' && A.titles) A.titles.check(900); /* điểm thi thử có thể mở danh hiệu */ }
   };
 
   A.applyTheme = () => {

@@ -41,7 +41,9 @@
     daily: { name: 'Luyện tập: Luyện nhanh 5 phút' },
     weak: { name: 'Luyện tập: điểm mạnh, yếu theo dạng câu' },
     timer: { name: 'Luyện tập: ô Bộ đếm trên thẻ đề' },
-    'mock-card': { name: 'Thi thử: thẻ đề đầu tiên' }
+    'mock-card': { name: 'Thi thử: thẻ đề đầu tiên' },
+    'titles-wear': { name: 'Danh hiệu: danh hiệu đang đeo' },
+    'titles-grid': { name: 'Danh hiệu: danh sách danh hiệu (chưa đạt, hoặc đã đạt nếu đủ hết)' }
   };
   /* Trang có tour riêng. re: đường dẫn của trang. Tour Trang chủ là tour chính. */
   A.TOUR_PAGES = {
@@ -49,7 +51,8 @@
     course: { name: 'Trang một khóa học', re: /^#\/khoa-hoc\/[\w-]+$/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') },
     lesson: { name: 'Trong buổi học', re: /^#\/khoa-hoc\/[\w-]+\/buoi-\d+/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/buoi-1' },
     practice: { name: 'Luyện tập', re: /^#\/luyen-tap$/, go: () => '#/luyen-tap' },
-    mock: { name: 'Thi thử', re: /^#\/thi-thu$/, go: () => '#/thi-thu' }
+    mock: { name: 'Thi thử', re: /^#\/thi-thu$/, go: () => '#/thi-thu' },
+    titles: { name: 'Danh hiệu (Hồ sơ)', re: /^#\/ho-so\/danh-hieu$/, go: () => '#/ho-so/danh-hieu' }
   };
   /* Cách làm từng dạng câu trong đề thi thử (mã de:…, lời ở A.HINTS). A.examHowIds(T): các mã theo thứ tự trong đề;
      A.examHow(T): khối "Cách làm từng dạng câu" trên màn trước giờ thi. Dạng phần mới trong đề thi thử: thêm vào howOf + thêm mẹo. */

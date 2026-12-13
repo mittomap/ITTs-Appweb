@@ -12,6 +12,7 @@
     demoAccount: true, /* bản demo: người dùng có sẵn dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày (src/js/demo.js). Tắt khi chạy thật */
     xp: { right: 10, combo: 5, session: 20, practiceQ: 5, practiceSubmit: 20, drillWrong: 1, drillBonus: 10, mockQ: 3, mockDone: 40 },
     /* Nhà tiên tri (thẻ Việc hôm nay ở Trang chủ): trọng số từng yếu tố khi tính tỷ lệ đậu, số bài có chấm điểm tối thiểu, các mốc đổi câu thoại */
+    titleHint: 80, /* Danh hiệu: khóa đã học từ bao nhiêu % số buổi thì thẻ khóa nhắc "còn n buổi nữa là nhận danh hiệu..." */
     odds: { wScore: 55, wProgress: 20, wHabit: 10, wTime: 15, minTests: 2, recent: 6, lv1: 40, lv2: 70, lv3: 90 }
   };
   /* Thanh toán: tài khoản nhận tiền và các cách thanh toán. id của cách thanh toán là mã hệ thống (bank, momo, zalopay, vnpay), không đổi */
@@ -43,6 +44,23 @@
     { min: 60, title: 'Cao Thủ Đang Lên', desc: 'Nắm được phần lớn rồi, xem lại vài câu sai là chắc.' },
     { min: 30, title: 'Tập Sự Chăm Chỉ', desc: 'Đã hiểu một phần, làm lại câu sai để nhớ lâu hơn.' },
     { min: 0, title: 'Chiến Binh Không Bỏ Cuộc', desc: 'Ai cũng từng vấp. Làm lại lượt nữa là khác ngay!' }
+  ];
+  /* Danh hiệu sưu tầm (trang Hồ sơ › Danh hiệu, src/js/titles.js): học viên mở khóa khi đạt điều kiện, nhận ở màn chúc mừng, chọn một cái để đeo
+     (hiện cạnh tên ở Hồ sơ và Trang chủ). Khác Danh hiệu cuối phần ở trên: cái đó chỉ là lời nhận xét theo điểm từng phần, không sưu tầm.
+     rule: ses = hoàn thành n buổi · pct = học xong n% số buổi của một khóa · done = hoàn thành trọn một khóa · ace = hoàn thành khóa với trung bình từ n% đúng
+           · count = hoàn thành n khóa · mock = đạt từ n/10 ở một đề thi thử. course / exam: chỉ tính khóa đó / kỳ thi đó (để trống = mọi khóa).
+     how: lời "cách mở" tự viết theo điều kiện, điền vào để thay. id: mã lưu tiến độ học viên, hạn chế đổi. pic: emoji minh họa. */
+  A.COURSE_TITLES = [
+    { id: 'tan-binh', title: 'Tân Binh Xuất Kích', desc: 'Buổi học đầu tiên xong rồi! Hành trình vạn dặm bắt đầu từ một cú bấm.', pic: '🐣', color: '#FFE08A', rule: 'ses', n: 1, course: '', exam: '', how: '', on: true },
+    { id: 'muoi-buoi', title: 'Mười Buổi Bất Bại', desc: 'Mười buổi rồi đó! Học đã thành nếp, giữ lửa đều tay nhé.', pic: '🔥', color: '#FFC9A8', rule: 'ses', n: 10, course: '', exam: '', how: '', on: true },
+    { id: 'nua-duong', title: 'Nửa Đường Không Quay Đầu', desc: 'Qua nửa khóa rồi. Giờ quay lại còn xa hơn đi tiếp!', pic: '🏃', color: '#BDE7FF', rule: 'pct', n: 50, course: '', exam: '', how: '', on: true },
+    { id: 've-dich', title: 'Tốt Nghiệp Hạng Chăm', desc: 'Hoàn thành trọn một khóa. Chăm cỡ này thì phòng thi cũng phải nể!', pic: '🎓', color: '#C8F0D5', rule: 'done', n: 100, course: '', exam: '', how: '', on: true },
+    { id: 'chien-than-vstep', title: 'Chiến Thần VSTEP', desc: 'Phá đảo trọn một khóa VSTEP. Phòng thi ơi, đợi đấy!', pic: '⚔️', color: '#FFD1D4', rule: 'done', n: 100, course: '', exam: 'VSTEP', how: '', on: true },
+    { id: 'phu-thuy-aptis', title: 'Phù Thủy APTIS', desc: 'Xong trọn một khóa APTIS. Bốn kỹ năng, một cây đũa phép!', pic: '🧙', color: '#E2D4FF', rule: 'done', n: 100, course: '', exam: 'APTIS', how: '', on: true },
+    { id: 'hoc-ba', title: 'Học Bá Không Rớt Mic', desc: 'Xong khóa với trung bình từ 90% câu đúng. Đỉnh của chóp!', pic: '🎤', color: '#FFE3F1', rule: 'ace', n: 90, course: '', exam: '', how: '', on: true },
+    { id: 'pha-de', title: 'Thánh Phá Đề', desc: 'Đạt từ 6/10 ở một đề thi thử. Đề khó mấy cũng xử gọn!', pic: '💥', color: '#FFF1B8', rule: 'mock', n: 6, course: '', exam: '', how: '', on: true },
+    { id: 'suu-tam', title: 'Nhà Sưu Tầm Khóa Học', desc: 'Hai khóa về đích. Kệ sách nhà bạn bắt đầu ghen tị rồi.', pic: '📚', color: '#D6ECFF', rule: 'count', n: 2, course: '', exam: '', how: '', on: true },
+    { id: 'huyen-thoai', title: 'Huyền Thoại Bảng Vàng', desc: 'Ba khóa trọn vẹn. Tên bạn xứng đáng được khắc lên bảng vàng!', pic: '🏆', color: '#FFE6A3', rule: 'count', n: 3, course: '', exam: '', how: '', on: true }
   ];
   /* Chữ trang chủ */
   A.UI_TEXT = {
@@ -77,7 +95,9 @@
     { page: 'practice', at: 'timer', title: 'Có bấm giờ hay không', text: 'Mặc định không bấm giờ và xem đáp án ngay. Tích Bộ đếm nếu muốn làm như đi thi.', mood: 'think', on: true },
 
     { page: 'mock', at: 'mock-card', title: 'Thi như thật', text: 'Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần, nộp phần nào là khóa phần đó. Đang làm dở có thể quay lại làm tiếp.', mood: 'think', on: true },
-    { page: 'mock', at: 'wrongbook', title: 'Chữa câu sai', text: 'Câu sai trong đề thi thử gom ở đây kèm lời giải, để bạn làm lại.', mood: 'ok', on: true }
+    { page: 'mock', at: 'wrongbook', title: 'Chữa câu sai', text: 'Câu sai trong đề thi thử gom ở đây kèm lời giải, để bạn làm lại.', mood: 'ok', on: true },
+    { page: 'titles', at: 'titles-wear', title: 'Danh hiệu đang đeo', text: 'Danh hiệu bạn chọn hiện cạnh tên ở Hồ sơ và Trang chủ. Bấm một danh hiệu đã đạt để đổi.', mood: 'win', on: true },
+    { page: 'titles', at: 'titles-grid', title: 'Mở thêm danh hiệu', text: 'Mỗi thẻ ghi cách mở và còn bao nhiêu nữa. Xong buổi, xong khóa hay đạt điểm thi thử là có quà!', mood: 'combo', on: true }
   ];
 
   /* Mẹo lần đầu (src/js/tour.js, A.hintSay): lần đầu học viên gặp một dạng câu hỏi (kind:<mã dạng>) hoặc một loại phần học
