@@ -165,7 +165,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `modules`, `copyBest`, `copyHist`, `picBest`, `shadowBest`, `phraseBest` | Module đã mua và kết quả |
 | `account`, `mentor`, `mentorAskDay` | Thời hạn, gói đã mua (dữ liệu mẫu), Mentor |
 | `orders`, `cart`, `ownedCourses`, `buyer`, `gradePacks` | Giỏ hàng; đơn mua qua trang thanh toán (lịch sử mua, biên nhận), khóa đã mua, thông tin người mua lần trước, lượt chấm bài đã mua. `sessionStorage itts-checkout`: giỏ đang thanh toán |
-| `buddy`, `buddyNames`, `tutorMsgs`, `profile.bdTheme` | Bạn đồng hành; `bdTheme` = `brand` thì giữ màu đỏ chuẩn, còn lại màu nhấn theo bé (`html[data-bd][data-bdt]`) |
+| `buddy`, `buddyNames`, `tutorMsgs`, `profile.bdTheme` | Bạn đồng hành; `bdTheme` = `brand` thì giữ màu đỏ chuẩn, còn lại màu nhấn theo bé (`html[data-bd][data-bdt]`, biến `--bac*` do `A.applyBuddyTheme` tính từ `BUDDIES.*.accent`) |
 | `unlockAll`, `mig2` | Cờ mở khóa hết, cờ chuyển đổi dữ liệu |
 
 **Khóa khác**

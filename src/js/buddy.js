@@ -67,7 +67,7 @@
   /* ---------- Thông tin & câu thoại ---------- */
   A.BUDDIES = {
     cam: {
-      name: 'Bé Cam', style: 'nhây', color: '#C2410C', tint: '#FFF0E3',
+      name: 'Bé Cam', style: 'nhây', color: '#C2410C', tint: '#FFF0E3', accent: '#C2410C',
       desc: 'Lầy lội, hay chọc cười. Sai cũng được an ủi bằng một câu đùa.',
       lines: {
         hi: ['Hế lô! Cam đây, học xíu rồi đi ăn vặt nha!', 'Ủa bạn tới rồi hả? Cam chờ nãy giờ mỏi cả cuống!'],
@@ -84,7 +84,7 @@
       }
     },
     dao: {
-      name: 'Bé Đào', style: 'ngọt ngào', color: '#D6336C', tint: '#FFF0F3',
+      name: 'Bé Đào', style: 'ngọt ngào', color: '#D6336C', tint: '#FFF0F3', accent: '#BE2366',
       desc: 'Dịu dàng, luôn khen và động viên. Hợp với ai mới học hoặc dễ nản.',
       lines: {
         hi: ['Chào bạn yêu! Hôm nay mình học cùng nhau nha.', 'Đào nhớ bạn quá, vào học thôi nè!'],
@@ -101,7 +101,7 @@
       }
     },
     dau: {
-      name: 'Bé Dâu', style: 'đanh đá', color: '#C92A2A', tint: '#FFF0F0',
+      name: 'Bé Dâu', style: 'đanh đá', color: '#C92A2A', tint: '#FFF0F0', accent: '#D0182F',
       desc: 'Khó tính, nói thẳng, chê thì cay. Hợp với ai cần bị "ép" mới chịu học.',
       lines: {
         hi: ['Tới rồi đó hả? Vô học lẹ, đừng lướt điện thoại nữa.', 'Hôm qua bỏ học đúng không? Dâu biết hết đó.'],
@@ -126,7 +126,25 @@
   /* Màu thẻ (Flashcard…) theo bé đang chọn: CSS đọc html[data-buddy] */
   /* Phong cách bé áp cho toàn trang: html[data-bd] đổi màu nhấn (nút chính, mục đang chọn, liên kết, khung chào).
      Học viên tắt được ở Hồ sơ > Giao diện (profile.bdTheme = 'brand' giữ màu chuẩn The Tutors). */
-  A.applyBuddyTheme = () => { const h = document.documentElement; h.dataset.bd = A.buddy(); h.dataset.bdt = ((store.get().profile || {}).bdTheme === 'brand') ? 'off' : 'on'; };
+  /* Bộ màu nhấn tính từ 1 màu (BUDDIES.*.accent, sửa ở admin; trống thì dùng color). Tự chỉnh đậm/nhạt để luôn đạt AA:
+     ac: nền nút chính, chữ trắng >= 4.5:1; acI: chữ trên nền nhạt acT >= 4.5:1; dI: chữ ở chế độ tối trên nền thẻ #1E2128 >= 4.5:1. */
+  const hex = (c) => { c = String(c || '').trim(); if (/^#[0-9a-f]{3}$/i.test(c)) c = '#' + c[1] + c[1] + c[2] + c[2] + c[3] + c[3]; return /^#[0-9a-f]{6}$/i.test(c) ? [1, 3, 5].map((i) => parseInt(c.substr(i, 2), 16)) : null; };
+  const toHex = (r) => '#' + r.map((x) => Math.round(Math.max(0, Math.min(255, x))).toString(16).padStart(2, '0')).join('').toUpperCase();
+  const mix = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
+  const lum = (r) => { const c = r.map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const toward = (c, to, bg, min) => { let t = 0, r = c; while (ratio(r, bg) < min && t < 1) { t += 0.04; r = mix(c, to, t); } return r; };
+  A.accentSet = (color) => {
+    const base = hex(color) || [225, 29, 42], W = [255, 255, 255], K = [0, 0, 0], CARD = [30, 33, 40];
+    const ac = toward(base, K, W, 4.6), acT = mix(base, W, 0.9), acI = toward(mix(ac, K, 0.12), K, acT, 4.8), dI = toward(mix(base, W, 0.35), W, CARD, 5);
+    return { ac: toHex(ac), acD: toHex(mix(ac, K, 0.25)), acT: toHex(acT), acI: toHex(acI), dI: toHex(dI), ratio: Math.round(Math.min(ratio(ac, W), ratio(acI, acT)) * 10) / 10, adjusted: toHex(ac) !== toHex(base) };
+  };
+  A.applyBuddyTheme = () => {
+    const h = document.documentElement, B = A.BUDDIES[A.buddy()] || {}, on = ((store.get().profile || {}).bdTheme !== 'brand');
+    h.dataset.bd = A.buddy(); h.dataset.bdt = on ? 'on' : 'off';
+    const S = A.accentSet(B.accent || B.color), st = h.style;
+    [['--bac', S.ac], ['--bacD', S.acD], ['--bacT', S.acT], ['--bacI', S.acI], ['--bacDI', S.dI]].forEach(([k, v]) => st.setProperty(k, v));
+  };
   try { A.applyBuddyTheme(); } catch (e) { /* chưa có store */ }
   A.buddyInfo = (id) => A.BUDDIES[id || A.buddy()];
   A.buddyArt = (mood = 'hi', sz = 56, fixed) => {

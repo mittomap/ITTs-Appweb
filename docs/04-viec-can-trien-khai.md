@@ -71,4 +71,4 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 
 
 ## Màu nhấn theo bé (13/12/2026)
-- Nếu sau này cho admin thêm bé mới hoặc đổi màu bé, cần đưa bộ màu nhấn (`--ac`, `--acD`, `--acT`, `--acI`, bản sáng và tối) ra dữ liệu bé và kiểm tương phản AA tự động khi lưu; hiện bộ màu 3 bé viết sẵn trong CSS.
+- Màu nhấn đã đưa vào admin (`BUDDIES.*.accent`), app tự tính bộ màu đạt AA. Còn lại: họa tiết khung chào theo bé vẫn nằm trong CSS; nếu cần bé mới có họa tiết thì thêm ô tải ảnh họa tiết vào admin.

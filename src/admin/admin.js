@@ -102,7 +102,7 @@
       { id: 'EXAM_SESSIONS', name: 'Lịch thi', desc: 'Các đợt thi học viên chọn khi đăng ký. Ngày dạng năm-tháng-ngày (2027-01-16). “Hạn nộp” để trống nếu đơn vị chưa công bố. Đợt đã qua ngày thi tự ẩn với học viên.', cols: ['center', 'date', 'date2', 'close', 'note'], one: 'đợt thi' }
     ] },
     { g: 'Bạn đồng hành', ic: 'buddy', items: [
-      { id: 'BUDDIES', name: 'Tính cách & câu thoại', desc: 'Tên, phong cách, màu và câu thoại của các bé trong bài học (khi đúng, khi sai, combo...).', cols: ['name', 'style', 'color'], one: 'bé' },
+      { id: 'BUDDIES', name: 'Tính cách & câu thoại', desc: 'Tên, phong cách, màu và câu thoại của các bé trong bài học (khi đúng, khi sai, combo...). Màu chính: tên và thẻ của bé. Màu nhấn toàn trang: khi học viên chọn bé này, nút chính, mục đang chọn, liên kết và khung chào Trang chủ đổi sang màu này; app tự chỉnh đậm nhạt để chữ luôn dễ đọc (tương phản AA), ô xem trước cho thấy màu thật sẽ dùng.', cols: ['name', 'style', 'color', 'accent'], one: 'bé' },
       { id: 'BUBBLES', name: 'Lời nhắn theo ngữ cảnh', desc: 'Câu hiện ở bong bóng góc phải, theo tình huống, trang đang mở và giờ trong ngày.', one: 'tình huống' }
     ] },
     { g: 'Cài đặt app', ic: 'sys', items: [
@@ -160,7 +160,7 @@
     W: 'Viết', S: 'Nói', p1: 'Phần 1', p2: 'Phần 2', p3: 'Phần 3', task: 'Nhiệm vụ', focus: 'Trọng tâm', parts: 'Các phần', key: 'Mã phần', tips: 'Mẹo', pages: 'Câu',
     self: 'Tự đánh giá', kind: 'Question template', instr: 'Hướng dẫn', items: 'Thẻ từ', pic: 'Hình', s: 'Câu', pairs: 'Cặp nối', ro: 'Thứ tự hiển thị vế phải',
     acc: 'Cách viết khác vẫn đúng', blanks: 'Chỗ trống', groups: 'Nhóm', dist: 'Từ gây nhiễu', ctx: 'Ngữ cảnh', img: 'Ảnh', ref: 'Câu chuẩn để chấm', lines: 'Lời thoại', head: 'Tiêu đề cột', rows: 'Hàng', note: 'Ghi chú', bank: 'Ô chữ', type: 'Dạng', from: 'Từ trình độ', to: 'Đến trình độ',
-    who: 'Dành cho', can: 'Học xong làm được', books: 'Tài liệu', next: 'Bước tiếp theo', style: 'Phong cách', color: 'Màu chính',
+    who: 'Dành cho', can: 'Học xong làm được', books: 'Tài liệu', next: 'Bước tiếp theo', style: 'Phong cách', color: 'Màu chính', accent: 'Màu nhấn toàn trang',
     tint: 'Màu nền', unit: 'Đơn vị bài', href: 'Đường dẫn trong app', trial: 'Số bài dùng thử', use: 'Dùng cho', lv: 'Mức', words: 'Từ vựng', vi: 'Tên tiếng Việt',
     cover: 'Ảnh bìa', c1: 'Màu nền 1', c2: 'Màu nền 2', art: 'Hình bìa', months: 'Số tháng', rate: 'Tỉ lệ', mentorMonths: 'Tháng mentor tặng kèm', best: 'Đánh dấu nổi bật', hero: 'Gói chính',
     qty: 'Tính theo số buổi', full: 'Tên đầy đủ', time: 'Thời gian', what: 'Nội dung thi', tip: 'Mẹo', secs: 'Các phần thi', k: 'Kỹ năng', formTitle: 'Tiêu đề biểu mẫu',
@@ -321,6 +321,8 @@
 
   /* ---------------- Các ô nhập ---------------- */
   const fid = (key, path) => key + ':' + JSON.stringify(path);
+  /* Xem trước màu nhấn của bé: nút chính, nhãn trên nền nhạt, chữ ở chế độ tối, kèm tỉ lệ tương phản */
+  const accPrev = (c) => { const S = A.accentSet(c); return `<div class="ad-acc" data-accprev><span class="ad-acc-b" style="background:${S.ac};box-shadow:0 3px 0 ${S.acD}">Học tiếp</span><span class="ad-acc-t" style="background:${S.acT};color:${S.acI}">Đang chọn</span><span class="ad-acc-d" style="color:${S.dI}">Chế độ tối</span><small>Tương phản ${S.ratio}:1 (đạt AA)${S.adjusted ? `. Màu gốc quá nhạt, app dùng ${S.ac}` : ''}</small></div>`; };
   function input(key, path, v, k, label) {
     const id = 'f' + Math.random().toString(36).slice(2, 9), al = esc(String(label || k || 'Giá trị')), d = `data-p='${esc(fid(key, path))}' aria-label="${al}"`;
     if (typeof v === 'boolean') return `<label class="ad-sw"><input type="checkbox" ${d} ${v ? 'checked' : ''}><i></i><span>${esc(label || '')}</span></label>`;
@@ -329,6 +331,7 @@
       return `<input id="${id}" class="ad-in num" type="number" step="any" ${d} value="${v}">${help}`;
     }
     const s = v == null ? '' : String(v);
+    if (k === 'accent' && A.accentSet && (!s || /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(s))) return `<span class="ad-color"><input type="color" ${d.replace(/aria-label="([^"]*)"/, 'aria-label="$1 (chọn màu)"')} data-c value="${A.accentSet(s).ac}"><input class="ad-in" ${d} value="${esc(s)}" spellcheck="false" placeholder="Trống: dùng Màu chính"></span>${accPrev(s)}`;
     if (/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(s)) return `<span class="ad-color"><input type="color" ${d.replace(/aria-label="([^"]*)"/, 'aria-label="$1 (chọn màu)"')} data-c value="${s.length === 4 ? '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3] : s}"><input class="ad-in" ${d} value="${esc(s)}" spellcheck="false"></span>`;
     if (k === 'cover') return `<div class="ad-cover"><div class="ad-cv-prev">${s ? `<img src="${esc(s)}" alt="Ảnh bìa hiện tại">` : '<span>Đang dùng bìa mặc định theo màu khóa</span>'}</div><div class="ad-cv-ctl"><input class="ad-in" ${d} value="${esc(s.startsWith('data:') ? '' : s)}" placeholder="Dán link ảnh (https://…)" spellcheck="false"><label class="ad-btn ghost sm">Tải ảnh lên<input type="file" accept="image/*" data-cover hidden></label>${s ? '<button type="button" class="ad-btn ghost sm" data-a="cvclear">Dùng bìa mặc định</button>' : ''}</div><small class="ad-hint">Tỉ lệ khoảng 3:1, ví dụ 1200×400. Ảnh tải lên được thu nhỏ còn 900×300.</small></div>`;
     if (ENUM[k] && ENUM[k].includes(s)) return `<select class="ad-in" ${d}>${ENUM[k].map((o) => `<option value="${o}" ${o === s ? 'selected' : ''}>${esc(k === 'skill' ? SKILL[o] + ' (' + o + ')' : o)}</option>`).join('')}</select>`;
@@ -710,6 +713,7 @@
     let v = t.type === 'checkbox' ? t.checked : t.value;
     if (typeof old === 'number') { if (t.value === '' || isNaN(+t.value)) return; v = +t.value; const m = t.parentElement.querySelector('[data-money]'), pc = t.parentElement.querySelector('[data-pct]'); if (m) m.textContent = A.money(v); if (pc) pc.textContent = Math.round(v * 100) + '%'; }
     set(key, path, v);
+    { const pv = t.closest('.ad-color') && t.closest('.ad-color').nextElementSibling; if (pv && pv.matches('[data-accprev]')) pv.outerHTML = accPrev(v); }
     if (t.dataset.c != null) { const tx = t.parentElement.querySelector('.ad-in'); if (tx) tx.value = v; } else if (t.parentElement.classList.contains('ad-color')) { const c = t.parentElement.querySelector('[data-c]'); if (c && /^#[0-9a-f]{6}$/i.test(v)) c.value = v; }
     if (t.tagName === 'TEXTAREA') { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
     markDirty();

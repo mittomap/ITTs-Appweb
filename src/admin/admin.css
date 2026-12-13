@@ -172,3 +172,9 @@ code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:13px}
 body.ad-embed #admin{display:block}
 body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .ad-embh{display:flex;justify-content:flex-end;position:sticky;top:0;z-index:4;background:var(--bg);padding:6px 0;margin-bottom:-8px}
+
+.ad-acc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ad-acc-b{color:#fff;font-weight:700;font-size:13px;padding:6px 14px;border-radius:10px}
+.ad-acc-t{font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
+.ad-acc-d{font-weight:700;font-size:13px;padding:5px 12px;border-radius:10px;background:#1E2128}
+.ad-acc small{flex-basis:100%;color:var(--mute);font-size:12px}
