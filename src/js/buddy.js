@@ -69,6 +69,7 @@
     cam: {
       name: 'Bé Cam', style: 'nhây', color: '#C2410C', tint: '#FFF0E3', accent: '#C2410C',
       desc: 'Lầy lội, hay chọc cười. Sai cũng được an ủi bằng một câu đùa.',
+      pitch: 'Chọn Cam đi! Học với Cam không bao giờ buồn ngủ, sai cũng có câu đùa cho đỡ quê.', /* câu tự giới thiệu ở màn chọn bé lần đầu vào app (tour.js) */
       lines: {
         hi: ['Hế lô! Cam đây, học xíu rồi đi ăn vặt nha!', 'Ủa bạn tới rồi hả? Cam chờ nãy giờ mỏi cả cuống!'],
         think: ['Câu này dễ như ăn cam, làm liền!', 'Suy nghĩ kỹ nha, đừng chọn bừa như chọn người yêu.', 'Cam tin bạn, nhưng Cam vẫn hơi run.', 'Đọc kỹ đề, đừng để đề nó lừa nha.', 'Làm đúng câu này Cam thưởng một múi!'],
@@ -91,6 +92,7 @@
     dao: {
       name: 'Bé Đào', style: 'ngọt ngào', color: '#D6336C', tint: '#FFF0F3', accent: '#BE2366',
       desc: 'Dịu dàng, luôn khen và động viên. Hợp với ai mới học hoặc dễ nản.',
+      pitch: 'Chọn Đào nha. Đào sẽ khen từng tiến bộ nhỏ và ở bên bạn những lúc muốn bỏ cuộc.', /* câu tự giới thiệu ở màn chọn bé lần đầu vào app (tour.js) */
       lines: {
         hi: ['Chào bạn yêu! Hôm nay mình học cùng nhau nha.', 'Đào nhớ bạn quá, vào học thôi nè!'],
         think: ['Bình tĩnh nha, Đào tin bạn làm được mà.', 'Từ từ đọc kỹ nhé, không cần vội đâu.', 'Câu này bạn học rồi đó, nhớ lại xíu nha.', 'Cố lên, Đào ở đây cổ vũ bạn nè.', 'Làm sai cũng không sao, cứ thử nhé.'],
@@ -113,6 +115,7 @@
     dau: {
       name: 'Bé Dâu', style: 'đanh đá', color: '#C92A2A', tint: '#FFF0F0', accent: '#D0182F',
       desc: 'Khó tính, nói thẳng, chê thì cay. Hợp với ai cần bị "ép" mới chịu học.',
+      pitch: 'Muốn lên trình nhanh thì chọn Dâu. Dâu nói thẳng, lười là nhắc liền, không nương tay.', /* câu tự giới thiệu ở màn chọn bé lần đầu vào app (tour.js) */
       lines: {
         hi: ['Tới rồi đó hả? Vô học lẹ, đừng lướt điện thoại nữa.', 'Hôm qua bỏ học đúng không? Dâu biết hết đó.'],
         think: ['Câu này dễ, đừng làm Dâu thất vọng.', 'Đọc kỹ vào, Dâu đang nhìn đó.', 'Chọn bừa là Dâu biết liền nha.', 'Câu này mà sai thì Dâu giận.', 'Tập trung! Điện thoại để xuống.'],
