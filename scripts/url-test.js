@@ -22,6 +22,7 @@ const ADMIN_OLD = { '#/s/dash': '#/tong-quan', '#/e/VSTEP_SESSIONS/0': '#/soan/k
   const b = await chromium.launch(); let fail = 0;
   const check = (c, msg) => { console.log((c ? 'ok   ' : 'FAIL ') + msg); if (!c) fail++; };
   const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); const errs = [];
+  await p.addInitScript(() => { try { localStorage.setItem('itts-demo-off', '1'); } catch (e) { /* about:blank */ } }); /* cần trạng thái trống, không dữ liệu mẫu */
   p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
   /* Mỗi link mở bằng một lần tải trang mới (như dán link vào trình duyệt) */
   const open = async (u) => { await p.goto('about:blank'); await p.goto(u); await p.waitForTimeout(250); };

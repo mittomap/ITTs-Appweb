@@ -36,6 +36,7 @@
     T.R.forEach((p, pi) => p.qs.forEach((q) => out.push({ pass: pi, q: q[0], opts: q[1], a: q[2], ex: q[3], para: q[4] })));
     return out.map((q, i) => mix(q, T.id + 'R' + i));
   }
+  A.mockItems = { L: listenItems, R: readItems }; /* dùng cho dữ liệu mẫu (src/js/demo.js) */
   /* Bài đang làm dở lưu trên máy; dữ liệu cũ hoặc hỏng thì bỏ qua, làm lại từ đầu */
   const load = (id) => { try { const v = JSON.parse(localStorage.getItem(KEY(id)) || 'null'); return v && typeof v === 'object' && !Array.isArray(v) && Number.isInteger(v.sec) && v.sec >= -1 && v.sec <= SECS.length && Array.isArray(v.left) ? v : null; } catch (e) { return null; } };
 

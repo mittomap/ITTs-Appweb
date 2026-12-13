@@ -107,7 +107,7 @@
     ] },
     { g: 'Cài đặt app', ic: 'sys', items: [
       { id: 'CONTACT', name: 'Thông tin trung tâm', desc: 'Tên công ty, hotline, email, website, các cơ sở. Hiện ở Hồ sơ (mục Liên hệ trung tâm) và ở bước chuyển khoản khi chưa có số tài khoản.' },
-      { id: 'RULES', name: 'Quy tắc học & điểm XP', desc: 'Mốc mở khóa phần và buổi, số tim, mục tiêu XP mặc định, lựa chọn số phút học, lượt giữ chuỗi, điểm XP từng việc, bật tắt tài khoản mẫu.' },
+      { id: 'RULES', name: 'Quy tắc học & điểm XP', desc: 'Mốc mở khóa phần và buổi, số tim, mục tiêu XP mặc định, lựa chọn số phút học, lượt giữ chuỗi, điểm XP từng việc, bật tắt tài khoản mẫu (dữ liệu demo tự làm mới mỗi ngày).' },
       { id: 'PAYMENT', name: 'Thanh toán', desc: 'Tài khoản nhận chuyển khoản, tiền tố nội dung chuyển khoản, thời gian giữ đơn, các cách thanh toán hiện ở trang thanh toán (tắt “Đang dùng” để ẩn).', cols: ['short', 'name', 'on'], one: 'cách thanh toán' },
       { id: 'LESSON_RANKS', name: 'Danh hiệu cuối phần', desc: 'Danh hiệu ở màn cuối mỗi phần học, theo % hoạt động đúng. Dùng cho mọi phần (từ vựng, ngữ pháp, nói...), nên lời cần hợp với mọi kỹ năng.', cols: ['min', 'title', 'desc'], one: 'danh hiệu' },
       { id: 'uitext', name: 'Chữ trên giao diện', desc: 'Chữ ở trang chủ, nhãn độ khó, lý do phản ánh, mục đích thi trong đơn đăng ký thi.', keys: ['UI_TEXT', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES'] }
@@ -142,7 +142,7 @@
   /* Nhãn riêng theo khóa dữ liệu (cùng tên trường nhưng nghĩa khác) */
   const KF = {
     RULES: { unlockPct: 'Mốc mở khóa (% hoạt động đúng)', hearts: 'Số tim mỗi phần', dailyGoal: 'Mục tiêu XP mặc định mỗi ngày', goalOptions: 'Lựa chọn mục tiêu XP (Hồ sơ)', planMins: 'Lựa chọn số phút học mỗi ngày (Lộ trình)',
-      streakShields: 'Lượt giữ chuỗi tặng học viên mới', demoAccount: 'Tài khoản mẫu (bản demo: họ tên, 2 khóa đã mua). Tắt khi chạy thật', xp: 'Điểm XP từng việc',
+      streakShields: 'Lượt giữ chuỗi tặng học viên mới', demoAccount: 'Tài khoản mẫu: người dùng có sẵn dữ liệu demo đầy đủ (tiến độ, câu sai, kết quả, đơn mua, hồ sơ thi...), tự làm mới mỗi ngày. Tắt khi chạy thật', xp: 'Điểm XP từng việc',
       right: 'Bài học: mỗi hoạt động đúng', combo: 'Bài học: thưởng combo (từ 3 câu đúng liền)', session: 'Xong buổi học', practiceQ: 'Luyện Đọc, Nghe: mỗi câu đúng', practiceSubmit: 'Luyện Viết, Nói: nộp bài',
       drillWrong: 'Luyện theo dạng câu: câu sai vẫn được', drillBonus: 'Luyện nhanh 5 phút: thưởng khi xong', mockQ: 'Thi thử: mỗi câu đúng', mockDone: 'Thi thử: thưởng khi nộp đủ' },
     PAYMENT: { bankName: 'Ngân hàng', accountNo: 'Số tài khoản', accountName: 'Chủ tài khoản', refPrefix: 'Tiền tố nội dung chuyển khoản', holdMins: 'Giữ đơn (phút)', methods: 'Cách thanh toán',

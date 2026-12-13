@@ -7,6 +7,7 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html', ORIGIN = BA
   const b = await chromium.launch(); let fail = 0;
   const check = (c, msg) => { console.log((c ? 'ok   ' : 'FAIL ') + msg); if (!c) fail++; };
   const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }), p = await ctx.newPage(), errs = [];
+  await ctx.addInitScript(() => { try { localStorage.setItem('itts-demo-off', '1'); } catch (e) { /* about:blank */ } }); /* cần trạng thái trống, không dữ liệu mẫu */
   p.on('pageerror', (e) => errs.push(e.message));
   await p.clock.install();
   await p.goto(BASE + '#/'); await p.evaluate(() => localStorage.clear()); await p.goto('about:blank'); await p.goto(BASE + '#/');
@@ -87,7 +88,7 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html', ORIGIN = BA
   const adm = await p.locator('#admin').innerText();
   check(/Nội dung cần xem lại/.test(adm) && /Nối cặp/.test(adm) && /Theo Question template/.test(adm) && !/Số liệu mẫu/.test(adm), 'quản trị: link cũ mở trang Nội dung cần xem lại, đủ số liệu thật thì không hiện số liệu mẫu');
   /* máy chưa có lượt đo: hiện số liệu mẫu có nhãn, không để trống */
-  const p2 = await b.newPage(); p2.on('pageerror', (e) => errs.push(e.message));
+  const p2 = await b.newPage(); p2.on('pageerror', (e) => errs.push(e.message)); await p2.addInitScript(() => { try { localStorage.setItem('itts-demo-off', '1'); } catch (e) { /* about:blank */ } });
   await p2.goto(ORIGIN + 'admin.html#/noi-dung-can-xem-lai'); await p2.waitForTimeout(600);
   const adm2 = await p2.locator('#admin').innerText();
   check(/Số liệu mẫu/.test(adm2) && /Sửa nội dung/.test(adm2) && /Buổi \d+ · Phần/.test(adm2), 'quản trị: chưa có số liệu thì hiện số liệu mẫu có nhãn và link sửa');

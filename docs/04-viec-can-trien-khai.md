@@ -22,6 +22,7 @@ Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tươn
 | 6 | Gom Phản ánh, Đăng ký thi, hồ sơ về máy chủ | Phản ánh gửi API (kèm vị trí bài); admin đọc từ API thay vì cùng trình duyệt; thông báo khi trạng thái đổi | `report.js` (`save()`), `examreg.js`, `admin.js` |
 | 7 | Xuất bản nội dung qua API | Thay việc tải và thay tay `content-data.js` bằng lưu nội dung trên máy chủ có phiên bản, duyệt trước khi xuất bản, quay lại bản cũ. Bản nháp dùng chung giữa các admin (không còn theo từng trình duyệt) | `src/js/content.js`, `admin.js` (Xuất bản), `studio.js` |
 | 8 | Hạ tầng triển khai | Tên miền riêng, HTTPS, CI build + `smoke-test` + deploy, môi trường staging, sao lưu CSDL, giám sát lỗi (Sentry…). Thôi dùng nhánh `hwxu91` / artifact làm nơi chạy chính | `scripts/build.sh`, `scripts/*-test.js` |
+| 9 | Dữ liệu mẫu khi có máy chủ | Bản demo dựng dữ liệu mẫu trên trình duyệt, tự làm mới mỗi ngày (`src/js/demo.js`, công tắc Tài khoản mẫu). Khi có backend: tắt công tắc cho học viên thật; nếu cần tài khoản demo cho sales, làm một tài khoản riêng trên máy chủ, dựng lại dữ liệu bằng job hằng ngày theo cùng kịch bản | `src/js/demo.js`, `RULES.demoAccount` |
 
 ## P1: Vận hành thương mại
 
