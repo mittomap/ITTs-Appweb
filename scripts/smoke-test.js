@@ -29,6 +29,23 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
       const tot = await p.locator('.co-sumrow b').first().innerText();
       check((await p.evaluate(() => location.hash)) === '#/thanh-toan/' + up.id && tot.trim() === up.want, `${vp.width}px ưu đãi khóa thêm: trang thanh toán tính giá giảm (${tot.trim()} = ${up.want})`);
     }
+    /* Khung giá (có ưu đãi giá gạch + đếm ngược): nút không được đè lên chữ giá, chữ trong nút không bị cắt */
+    if (up && up.id) {
+      for (const r of ['#/khoa-hoc', '#/khoa-hoc/' + up.id, '#/thanh-toan/' + up.id]) {
+        await p.goto('about:blank'); await p.goto(BASE + r); await p.waitForTimeout(350);
+        const bad = await p.evaluate(() => {
+          const out = [], hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+          document.querySelectorAll('.price, .co-sum, .sh-list, .co-offer').forEach((box) => {
+            const btns = [...box.querySelectorAll('.btn')].filter((x) => x.getClientRects().length);
+            const txt = [...box.querySelectorAll('b, s, small, .pr-per, .pr-offer, .up-cd, .sh-price')].filter((x) => x.getClientRects().length && !x.closest('.btn'));
+            btns.forEach((bt) => { if (bt.scrollWidth > bt.clientWidth + 2) out.push('chữ nút bị cắt: ' + bt.textContent.trim()); const R = bt.getBoundingClientRect(); txt.forEach((t) => { if (!t.contains(bt) && hit(R, t.getBoundingClientRect())) out.push(`nút "${bt.textContent.trim()}" đè lên "${t.textContent.trim().slice(0, 30)}"`); }); });
+            const B = box.getBoundingClientRect(); txt.forEach((t) => { const R = t.getBoundingClientRect(); if (R.right > B.right + 1 || R.left < B.left - 1) out.push('chữ tràn khung: ' + t.textContent.trim().slice(0, 30)); });
+          });
+          return [...new Set(out)];
+        });
+        check(!bad.length, `${vp.width}px ${r}: khung giá không đè, không cắt chữ${bad.length ? ': ' + bad.join(' | ') : ''}`);
+      }
+    }
     await p.goto('about:blank'); await p.goto(BASE + '#/dang-ky-thi'); await p.waitForTimeout(300);
     await p.click('[data-tour-open]'); await p.waitForTimeout(700);
     check(await p.evaluate(() => location.hash) === '#/' && await p.locator('.tour .tour-card .tour-pick').count() === 1, `tour ${vp.width}px: nút dấu hỏi ở trang không có tour riêng mở tour chính (mở đầu bằng màn chọn bé)`);

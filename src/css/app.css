@@ -2432,3 +2432,12 @@ button.tt-card:hover{border-color:var(--line2)}
 .course-card.mini .c-info .c-exp{color:var(--redI)}
 .course-card.offer .price{margin-top:auto}
 .course-card.mini.owned .c-go{align-self:flex-end}
+/* Khung giá lớn khi có ưu đãi: giá + lý do + đếm ngược ở trên, hai nút xuống hàng dưới, chia đều bề ngang */
+.price.big.offer{flex-direction:column;align-items:stretch;gap:12px;max-width:440px}
+.price.big.offer .pr-l{gap:6px}
+.price.big.offer b{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}
+.price.big.offer .pr-acts{margin-left:0;width:100%}
+.price.big.offer .pr-acts>*{flex:1 1 0;justify-content:center;white-space:nowrap;min-width:0}
+.price.big.offer .pr-offer{display:flex;align-items:center;gap:6px}
+.price.big.offer .up-cd{margin-top:2px}
+.price b s{white-space:nowrap}
