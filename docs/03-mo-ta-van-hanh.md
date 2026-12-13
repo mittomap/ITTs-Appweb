@@ -170,6 +170,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `buddy`, `buddyNames`, `tutorMsgs`, `profile.bdTheme` | Bạn đồng hành; `bdTheme` = `brand` thì giữ màu đỏ chuẩn, còn lại màu nhấn theo bé (`html[data-bd][data-bdt]`, biến `--bac*` do `A.applyBuddyTheme` tính từ `BUDDIES.*.accent`) |
 | `titles` | Danh hiệu: `got` = `{ mã: ngày nhận }`, `wear` = mã danh hiệu đang đeo (`titles.js`). Trạng thái đạt luôn tính lại từ `lessons`, `tests`; `got` chỉ để biết đã chúc mừng chưa và ngày nhận |
 | `unlockAll`, `mig2` | Cờ mở khóa hết, cờ chuyển đổi dữ liệu |
+| `openSes` | Các buổi học viên tự mở trước (`{ mã buổi: true }`), buổi đã mở thì mọi phần mở |
 
 **Khóa khác**
 

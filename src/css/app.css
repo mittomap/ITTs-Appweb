@@ -448,8 +448,9 @@ button.ses-h:hover{background:var(--soft2)}
 .sess:hover{border-color:var(--line2)}
 .sess.doing{border-color:var(--org);box-shadow:0 3px 0 var(--org)}
 .sess.passed{border-color:var(--grn);box-shadow:0 3px 0 var(--grn)}
-.sess.locked{cursor:not-allowed;box-shadow:none;border-style:dashed}
-.sess.locked>*{opacity:.5}
+.sess.locked{cursor:pointer;box-shadow:none;border-style:dashed}
+.sess.locked>*{opacity:.6}
+.sess.locked:hover>*{opacity:.85}
 .sess .pring{width:56px;height:56px;font-size:13px}.sess .pring>span{width:44px;height:44px}
 .sess .tx{flex:1;display:flex;flex-direction:column;gap:3px}
 .sess .k{font-size:12px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--mute)}
@@ -2417,3 +2418,7 @@ button.tt-card:hover{border-color:var(--line2)}
 .c-reco b{display:inline-flex;align-items:center;gap:5px;font-size:12px;text-transform:uppercase;letter-spacing:.3px;color:inherit}
 .c-reco span{font-weight:600}
 @media (max-width:600px){.course-card.mini.owned .c-cover{display:none}.course-card.mini.owned{gap:8px}}
+
+/* Hộp hỏi mở trước buổi/phần (A.askSkip) */
+.dlg-skip .skip-all{order:5;font-size:14px;padding:4px 8px;min-height:0}
+.dlg-skip .skip-edit{order:6;margin-top:2px}

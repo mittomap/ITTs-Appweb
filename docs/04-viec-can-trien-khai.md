@@ -94,3 +94,7 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 ## Ưu đãi mua thêm khóa (13/12/2026)
 - Hạn đếm ngược đang lưu trên máy học viên (localStorage). Khi có tài khoản thật: lưu thời điểm bắt đầu ưu đãi trên máy chủ theo học viên, và máy chủ kiểm lại giá giảm khi tạo đơn (không tin giá gửi từ trình duyệt).
 - Quyết định với trung tâm: hết hạn thì ẩn hẳn (đang làm vậy) hay mở lại đợt mới sau một thời gian.
+## Mở trước buổi/phần chưa tới lượt (13/12/2026)
+- Mốc 90% giờ chỉ là gợi ý: học viên đã mua khóa tự mở được buổi/phần bất kỳ (nút Mở trên thẻ buổi, hỏi nhẹ một câu). Danh sách buổi đã tự mở lưu trong `openSes` trên máy học viên; khi có backend cần lưu theo tài khoản để đổi máy không mất.
+- Khi có backend: kiểm quyền mở buổi theo việc đã mua khóa (không theo % đúng), API trả về nội dung buổi kể cả khi buổi trước chưa đạt.
+- Báo cáo cho trung tâm (tùy chọn): đếm số học viên mở trước và buổi hay bị bỏ qua, để xem buổi nào quá khó hoặc quá dễ.
