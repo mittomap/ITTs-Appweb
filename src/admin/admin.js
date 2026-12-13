@@ -111,7 +111,7 @@
     ] },
     { g: 'Hướng dẫn học viên', ic: 'buddy', items: [
       { id: 'TOUR', name: 'Tour hướng dẫn', desc: 'Bấm “Xem thử” để mở app và chạy ngay tour của trang đó (dùng bản nháp trên máy này). Các bước bé dẫn học viên làm quen app. Tour Trang chủ là tour chính (nên giữ khoảng 7–8 bước), tự chạy lần đầu vào app; Khóa học, Trong buổi học, Luyện tập, Thi thử có tour ngắn 2–3 bước, tự chạy lần đầu vào trang đó. Nút dấu hỏi trên thanh trên cùng mở lại tour của trang đang xem. Mỗi bước chọn trang, chỗ chỉ vào, tiêu đề, lời ngắn (1–2 câu) và biểu cảm của bé; tắt “Đang dùng” để ẩn bước. {be} = tên bé đang chọn, {pct} = mốc mở khóa buổi sau. Chỗ không có trên màn hình của học viên (vd. menu Tiến độ trên điện thoại) thì bước đó tự bỏ qua.', cols: ['title', 'page', 'at', 'on'], one: 'bước' },
-      { id: 'HINTS', name: 'Mẹo lần đầu', desc: 'Bấm “Xem thử mẹo” để mở một buổi học như học viên mới. Lần đầu học viên gặp một dạng câu hỏi (mã kind:…) hoặc một loại phần học (mã part:…), bé nói cách làm ngay trên câu đó; nút dấu hỏi cạnh nhãn dạng câu mở lại mẹo. Lời 1–2 câu, nói cách thao tác. Thêm dạng câu hoặc loại phần mới thì thêm mẹo ở đây với mã tương ứng (bài kiểm tra trước khi đăng bản mới sẽ báo nếu thiếu).', cols: ['name', 'id', 'on'], one: 'mẹo' },
+      { id: 'HINTS', name: 'Mẹo lần đầu', desc: 'Bấm “Xem thử mẹo” để mở một buổi học như học viên mới. Lần đầu học viên gặp một dạng câu hỏi (mã kind:…) hoặc một loại phần học (mã part:…), bé nói cách làm ngay trên câu đó; nút dấu hỏi cạnh nhãn dạng câu mở lại mẹo. Mã de:… là cách làm từng dạng câu trong đề thi thử: hiện ở màn trước giờ thi và ở nút dấu hỏi trên thanh đề. Lời 1–2 câu, nói cách thao tác. Thêm dạng câu hoặc loại phần mới thì thêm mẹo ở đây với mã tương ứng (bài kiểm tra trước khi đăng bản mới sẽ báo nếu thiếu).', cols: ['name', 'id', 'on'], one: 'mẹo' },
       { id: 'pitch', name: 'Màn chọn bé lần đầu', href: '#/ban-dong-hanh', desc: 'Câu tự giới thiệu của từng bé: sửa ở Bạn đồng hành › Tính cách & câu thoại, ô “Câu tự giới thiệu”.' }
     ] },
     { g: 'Hướng dẫn người quản trị', ic: 'buddy', items: [
@@ -170,7 +170,7 @@
     UI_TEXT: { heroTitle: 'Tiêu đề lời chào', heroNote: 'Dòng giới thiệu dưới tiêu đề' },
     ADMIN_TOUR: { page: 'Trang', at: 'Chỉ vào', title: 'Tiêu đề', text: 'Lời hướng dẫn', mood: 'Biểu cảm của bé', on: 'Đang dùng' },
     TOUR: { page: 'Trang', sel: 'Chỗ chọn trên app (tự điền khi dùng Thêm bước tour, không cần sửa)', at: 'Chỉ vào', title: 'Tiêu đề', text: 'Lời hướng dẫn', mood: 'Biểu cảm của bé', on: 'Đang dùng' },
-    HINTS: { id: 'Mã (kind:dạng câu, part:loại phần)', name: 'Tên dạng', text: 'Lời hướng dẫn', on: 'Đang dùng' }
+    HINTS: { id: 'Mã (kind:dạng câu, part:loại phần, de:dạng câu trong đề thi thử)', name: 'Tên dạng', text: 'Lời hướng dẫn', on: 'Đang dùng' }
   };
   const F = {
     code: 'Mã học viên nhập', pct: 'Giảm % tổng đơn', amount: 'Giảm thêm (đồng)', until: 'Hạn dùng (năm-tháng-ngày)', active: 'Đang nhận mã', id: 'Mã', no: 'Số thứ tự', name: 'Tên', title: 'Tiêu đề', sub: 'Dòng phụ', desc: 'Mô tả', short: 'Mô tả ngắn', exam: 'Kỳ thi', target: 'Mục tiêu',
