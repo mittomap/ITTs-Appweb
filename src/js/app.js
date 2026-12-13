@@ -63,7 +63,7 @@
   function shell(v, hash) {
     const TA = { '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
     const navLinks = (cls) => NAV.filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so)$/.test(n[0])).map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span></a>`).join('');
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797177177" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797177177" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797178082" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797178082" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px" data-tour-at="nav">${navLinks('nav-a')}</nav>
         ${sideResume()}${A.SHOW_ADMIN_LINK ? `<div class="side-dev"><a class="nav-a side-adm" href="admin.html" aria-label="Trang quản trị" title="Trang quản trị">${icon.gear(20)}<span>Trang quản trị</span></a></div>` : ''}</aside>
@@ -135,10 +135,13 @@
       key = anchorKey(anchor);
       if (/\[|#/.test(key)) { idx = [...app.querySelectorAll(key)].indexOf(anchor); top = anchor.getBoundingClientRect().top; focused = document.activeElement === anchor; } else key = null;
     }
+    /* Hàng nút cuộn ngang (điện thoại): nhớ đã kéo sang đâu để vẽ lại không bật về đầu hàng */
+    const sx = []; if (key) for (let e = anchor.parentElement, d = 1; e && e !== app; e = e.parentElement, d++) if (e.scrollLeft || e.scrollTop) sx.push([d, e.scrollLeft, e.scrollTop]);
     app.innerHTML = shell(cur, location.hash || '#/');
     const side2 = app.querySelector('.side'); if (side2) side2.scrollTop = sideY;
     let ty = y;
     const el = key && idx >= 0 ? app.querySelectorAll(key)[idx] : null;
+    if (el) sx.forEach(([d, l, t]) => { let e = el; for (let k = 0; k < d && e; k++) e = e.parentElement; if (e) { e.scrollLeft = l; e.scrollTop = t; } });
     if (el && el.getClientRects().length) { ty = Math.max(0, scrollY + el.getBoundingClientRect().top - top); if (focused) el.focus({ preventScroll: true }); }
     const view = document.getElementById('view'), lack = ty + innerHeight - document.documentElement.scrollHeight;
     if (view && lack > 0) view.style.minHeight = view.offsetHeight + lack + 'px';
