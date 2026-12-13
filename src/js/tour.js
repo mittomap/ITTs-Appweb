@@ -87,7 +87,7 @@
   const SEEN = 'itts-tour-seen';
   const HELP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.3h.01"/></svg>';
   /* Nút dấu hỏi trên thanh trên cùng của trang quản trị: st = thanh của trình soạn */
-  A.admTourBtn = (st) => `<button type="button" class="${st ? 'st-ib' : 'ad-ib'} ad-help" data-tour-open data-tour-at="help" title="Hướng dẫn dùng trang quản trị" aria-label="Xem hướng dẫn dùng trang quản trị" aria-haspopup="dialog">${HELP}</button>`;
+  A.admTourBtn = (st) => `<button type="button" class="${st ? 'st-btn ghost' : 'ad-btn ghost'}" data-tour-open data-tour-at="help" title="Xem lại hướng dẫn của trang này" aria-label="Xem lại hướng dẫn" aria-haspopup="dialog">${HELP}${st ? '<span class="st-bl"> Hướng dẫn</span>' : ' Hướng dẫn'}</button>`;
   A.tourBtn = () => `<button type="button" class="chip-stat chip-btn chip-help" data-tour-open data-tour-at="help" title="Hướng dẫn dùng app" aria-label="Xem hướng dẫn dùng app" aria-haspopup="dialog">${A.icon && A.icon.help ? A.icon.help(18) : HELP}</button>`;
 
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

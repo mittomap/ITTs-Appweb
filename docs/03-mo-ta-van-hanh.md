@@ -267,15 +267,17 @@ Cùng bộ máy với tour học viên (mục 11): cùng quy tắc tự chạy l
 | Trạng thái | localStorage `itts-admtour-state`, tách khỏi `itts-tour-state` của học viên (một máy vừa thử app vừa quản trị không lẫn). |
 | Nội dung đang sửa | Trong admin, `A.ADMIN_TOUR` đọc thẳng bản làm việc, nên Xem thử chạy ngay lời vừa gõ chưa lưu. |
 | Không chạy | Ngăn “Sửa trang này” trong app (`admin.html?embed=1`). Không tự chạy khi đang mở hộp thoại của trình soạn. |
-| Nút dấu hỏi | `A.admTourBtn()` trên thanh `ad-top`, `A.admTourBtn(true)` trên thanh trình soạn `st-top`. |
+| Nút Hướng dẫn | `A.admTourBtn()` trên thanh `ad-top`, `A.admTourBtn(true)` trên thanh trình soạn `st-top` (nút có chữ, cùng kiểu nút Mở app / Xuất bản). |
+| Bước chỉ vào một ô cụ thể | `at: 'custom'` + `sel` là bộ chọn CSS, vd. `.ad-f:has([data-p='RULES:["demoAccount"]'])` (ô nhập có `data-p` = mã nội dung + đường dẫn). Đổi tên trường dữ liệu thì sửa bộ chọn; smoke test báo. |
+| Sổ tay công việc | `A.ADMIN_GUIDES` (khóa nội dung `ADMIN_GUIDES`), vẽ ở trang `#/huong-dan`. `tour` = mã trang trong `A.ADMIN_TOUR_PAGES`; smoke test báo việc có Chỉ tôi làm mà trang đó không có bước nào. |
 
-**Mã chỗ chỉ** (`data-tour-at`): menu `nav` (thanh menu bên trái; trên điện thoại là nút mở menu), mỗi mục menu tự có `m-<mã mục>` (vd. `m-soan-kh`, `m-reports`, `m-publish`); thanh trên `search`, `preview`, `openapp`, `help`, thanh lưu `savebar`; Bảng điều khiển `dash-stats`, `dash-draft`, `dash-quick`; trang sửa `ed-form`, `ed-status`; trình soạn `st-tabs`, `st-tree`, `st-strip`, `st-import`, `st-form`, `st-pv`, `st-status`, `st-errs`, `st-publish`; Phản ánh `rp-filter`, `rp-table`; Hồ sơ thi `er-filter`, `er-links`, `er-update`; Xuất bản `pub-preview`, `pub-file`, `pub-backup`.
+**Mã chỗ chỉ** (`data-tour-at`): menu `nav` (thanh menu bên trái; trên điện thoại là nút mở menu), mỗi mục menu tự có `m-<mã mục>` (vd. `m-soan-kh`, `m-reports`, `m-publish`); thanh trên `search`, `preview`, `openapp`, `help`, thanh lưu `savebar`; Bảng điều khiển `dash-stats`, `dash-draft`, `dash-quick`; Hướng dẫn sử dụng `gd-start`, `gd-limits`, `gd-tasks`; trang sửa `ed-add` (thanh trên bảng), `ed-row` (dòng đầu), `ed-form`, `ed-status`; trình soạn đề `st-meta`, `st-skills`; trình soạn `st-tabs`, `st-tree`, `st-strip`, `st-import`, `st-form`, `st-pv`, `st-status`, `st-errs`, `st-publish`; Phản ánh `rp-filter`, `rp-table`; Hồ sơ thi `er-filter`, `er-links`, `er-update`; Xuất bản `pub-preview`, `pub-file`, `pub-backup`.
 
 - **Đổi giao diện admin một chỗ đang được chỉ:** giữ `data-tour-at` trên phần tử mới.
 - **Thêm chỗ mới / mục menu mới cần giới thiệu:** mục menu đã tự có `m-<mã>`; chỗ khác gắn `data-tour-at`. Thêm một dòng vào `A.ADMIN_TOUR_AT` để hiện trong ô “Chỉ vào”, rồi thêm bước trong admin.
-- **Trang admin mới cần hướng dẫn riêng:** thêm vào `A.ADMIN_TOUR_PAGES` (`re` theo đường dẫn admin, `go` link Xem thử). Trang `edit` bắt mọi trang sửa không thuộc trang khác; thêm trang mới nhớ thêm đường dẫn của nó vào `NOT_EDIT`.
-- **Kiểm tra:** `scripts/smoke-test.js` mở từng trang admin có hướng dẫn, báo `FAIL hướng dẫn admin <trang>: thiếu <mã>`, kiểm tra nút dấu hỏi, tour chính, nút Xem thử và ngăn nhúng.
-- **Xem thử như người quản trị mới:** nút Xem thử trong admin, hoặc `admin.html?tour=<trang>#/...` (`main`, `soan`, `edit`, `reports`, `examregs`, `examreg`, `publish`, `pace`), hoặc xóa `itts-admtour-state` trong localStorage.
+- **Trang admin mới cần hướng dẫn riêng:** thêm vào `A.ADMIN_TOUR_PAGES` (`re` theo đường dẫn admin, `go` link Xem thử). Trang được chọn theo thứ tự khai báo; `edit` đứng cuối, bắt mọi trang sửa còn lại. Thêm trang mới thì đặt trước `edit`.
+- **Kiểm tra:** `scripts/smoke-test.js` mở từng trang admin có hướng dẫn, báo `FAIL hướng dẫn admin <trang>: thiếu <mã>`, kiểm tra mọi trang trong `A.ADMIN_TOUR_PAGES` (mở bằng `go()`), Sổ tay công việc, nút Hướng dẫn, tour chính, nút Xem thử và ngăn nhúng.
+- **Xem thử như người quản trị mới:** nút Xem thử trong admin, hoặc `admin.html?tour=<trang>#/...` (mã trang trong `A.ADMIN_TOUR_PAGES`: `main`, `guide`, `soan`, `soan-lt`, `soan-tt`, `rules`, `payment`, `plans`, `promos`, `buddy`, `examsessions`, `courses`, `tourcfg`, `reports`, `examregs`, `examreg`, `publish`, `pace`, `history`, `edit`), hoặc xóa `itts-admtour-state` trong localStorage.
 
 
 ## 13. Danh hiệu sưu tầm: logic và giữ đồng bộ
