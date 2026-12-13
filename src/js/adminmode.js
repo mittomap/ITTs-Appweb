@@ -38,7 +38,7 @@
   function close() { if (open) { open.remove(); open = null; document.body.classList.remove('adm-drawer-on'); } if (LK) { LK.on = false; LK.text = ''; LK.hl(false); } }
   A.onRendered = paint;
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-admtog],[data-admedit],[data-admoff],[data-admclose]'); if (!b) return;
+    const b = e.target.closest('[data-admtog],[data-admedit],[data-admoff],[data-admclose],[data-admat]'); if (!b) return;
     if (b.dataset.admtog != null || b.dataset.admoff != null) {
       const on = b.dataset.admoff != null ? false : !A.adminMode();
       localStorage.setItem(K, on ? '1' : '0'); close();
@@ -48,6 +48,7 @@
       paint(); return;
     }
     if (b.dataset.admclose != null) return close();
+    if (b.dataset.admat != null) { e.preventDefault(); e.stopPropagation(); return drawer(b.dataset.admat); }
     if (b.dataset.admedit != null) { const t = target(); if (t) drawer(t); }
   });
   /* Trình soạn trong ngăn báo đã sửa: áp nội dung mới và vẽ lại trang đang xem */

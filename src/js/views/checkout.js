@@ -76,12 +76,15 @@
   A.orderCalc = (S) => {
     const L = [], acc = A.account();
     let combo = false;
+    const UP = A.upsell && A.upsell();
     (S.items || []).forEach((it) => {
       const c = A.findCourse(it.cid), item = c && acc.items.find((x) => x.cid === c.id), P = c && (A.APP_PLANS || []).find((p) => p.id === it.plan);
       if (!P) return;
       if (P.mentorMonths) combo = true;
       const from = item && item.left > 0 ? item.end : d0(Date.now());
-      L.push({ k: 'app', id: P.id, name: P.name + (P.mentorMonths ? ` (App ${P.months} tháng + Mentor không giới hạn ${P.mentorMonths} tháng)` : ''), sub: (item ? 'Gia hạn khóa ' : 'Khóa ') + A.courseName(c), price: P.price, months: P.months, mentorMonths: P.mentorMonths || 0, cid: c.id, course: A.courseName(c), renew: !!item, end: addM(from, P.months) });
+      /* Ưu đãi khóa thêm (A.UPSELL): khóa được mời, mua mới, gói App tự học (không Combo) thì trả giá giảm */
+      const off = UP && UP.c.id === c.id && !item && !P.mentorMonths ? UP.pct : 0;
+      L.push({ k: 'app', id: P.id, name: P.name + (P.mentorMonths ? ` (App ${P.months} tháng + Mentor không giới hạn ${P.mentorMonths} tháng)` : ''), sub: (item ? 'Gia hạn khóa ' : 'Khóa ') + A.courseName(c) + (off ? ` · ưu đãi giảm ${off}%` : ''), price: off ? UP.price(P.price) : P.price, full: off ? P.price : 0, offer: off, months: P.months, mentorMonths: P.mentorMonths || 0, cid: c.id, course: A.courseName(c), renew: !!item, end: addM(from, P.months) });
     });
     const P = combo ? { mentorMonths: 1 } : null;
     const MM = (A.MENTOR_MONTHLY || []).find((m) => m.id === S.mentor), MS = (A.MENTOR || []).find((m) => m.id === S.mentor && m.id !== 'combo');
@@ -116,12 +119,14 @@
   const opt = (name, o, on, type, extra) => `<label class="sh-opt${on ? ' on' : ''}${o.dis ? ' owned' : ''}${o.hero ? ' hero' : ''}"><input type="${type || 'radio'}" name="${name}" value="${esc(o.id)}" ${on ? 'checked' : ''} ${o.dis ? 'disabled' : ''}>${o.ic ? `<span class="co-pic" aria-hidden="true">${icon[o.ic](20)}</span>` : ''}
       <span class="sh-tx"><b>${esc(o.name)}${o.hero ? ' <i class="sh-best hot">Recommended</i>' : o.best ? ' <i class="sh-best">Recommended</i>' : ''}</b>${o.sub ? `<small>${o.sub}</small>` : ''}</span>${extra || ''}${o.price != null ? `<span class="sh-price">${typeof o.price === 'number' ? A.money(o.price) : o.price}</span>` : ''}</label>`;
 
+  /* Ưu đãi khóa thêm đang áp cho khóa k (mua mới, chưa sở hữu) */
+  const UPc = (k, own) => { const U = !own && A.upsell && A.upsell(); return U && U.c.id === k.id ? U : null; };
   /* Một dòng khóa trong giỏ / trong đơn nhiều khóa: tên, hạn, chọn gói, bỏ */
   const cartRow = (it, pre) => {
     const k = A.findCourse(it.cid), own = A.account().items.find((x) => x.cid === k.id), P = (A.APP_PLANS || []).find((p) => p.id === it.plan) || {};
     return `<div class="co-item"><a class="co-it-n" href="${A.url.course(k.id)}">${A.levelBadge ? A.levelBadge(k) : ''}<span><b>${esc(A.courseName(k))}</b><small>${own ? 'Gia hạn · đang có đến ' + A.fmtDate(own.end) : esc(k.targetName) + ' · ' + k.sessions + ' buổi'}</small></span></a>
       <div class="field co-it-p"><label for="${pre}-p-${k.id}" class="vh">Gói cho ${esc(A.courseName(k))}</label><select id="${pre}-p-${k.id}" data-${pre}plan="${k.id}">${(A.APP_PLANS || []).map((p) => `<option value="${p.id}" ${p.id === it.plan ? 'selected' : ''}>${esc(p.name)} · ${A.money(p.price)}</option>`).join('')}</select></div>
-      <b class="co-it-pr">${A.money(P.price || 0)}</b><button class="ib co-it-x" data-${pre}rm="${k.id}" aria-label="Bỏ ${esc(A.courseName(k))}" title="Bỏ khỏi ${pre === 'co' ? 'đơn' : 'giỏ'}">${icon.x(18)}</button></div>`;
+      <b class="co-it-pr">${UPc(k, own) && P.price && !P.mentorMonths ? `<s class="co-was">${A.money(P.price)}</s>${A.money(UPc(k, own).price(P.price))}` : A.money(P.price || 0)}</b><button class="ib co-it-x" data-${pre}rm="${k.id}" aria-label="Bỏ ${esc(A.courseName(k))}" title="Bỏ khỏi ${pre === 'co' ? 'đơn' : 'giỏ'}">${icon.x(18)}</button></div>`;
   };
 
   /* Trang giỏ hàng */
@@ -134,7 +139,7 @@
       return `<div class="co-grid"><section class="card pad stack co-main"><div><h2 style="font-size:18px">${L.length} khóa trong giỏ</h2><p class="muted" style="font-size:14px">Chọn gói cho từng khóa. Mã giới thiệu nhập ở bước thanh toán, áp cho cả đơn.</p></div>
         <div class="co-items">${L.map((it) => cartRow(it, 'cart')).join('')}</div>
         <div class="row er-nav"><a class="btn b-o" href="${A.url.courses()}">Chọn thêm khóa</a><button class="btn b-r" data-cartgo>Thanh toán · ${A.money(O.total)}</button></div></section>
-        <aside class="card pad stack co-sum"><h2 style="font-size:18px">Tạm tính</h2><div class="co-lines">${O.lines.map((x) => `<div class="co-line"><div><b>${esc(x.course)}</b><small>${esc(x.name)}</small></div><span>${A.money(x.price)}</span></div>`).join('')}</div><div class="co-tot"><div class="co-sumrow"><span>Tổng</span><b>${A.money(O.total)}</b></div></div></aside></div>`;
+        <aside class="card pad stack co-sum"><h2 style="font-size:18px">Tạm tính</h2><div class="co-lines">${O.lines.map((x) => `<div class="co-line"><div><b>${esc(x.course)}</b><small>${esc(x.name)}${x.offer ? ` · ưu đãi giảm ${x.offer}%` : ''}</small></div><span>${x.full ? `<s class="co-was">${A.money(x.full)}</s>` : ''}${A.money(x.price)}</span></div>`).join('')}</div><div class="co-tot"><div class="co-sumrow"><span>Tổng</span><b>${A.money(O.total)}</b></div></div></aside></div>`;
     },
     onClick(b) {
       if (b.dataset.cartrm) { A.cart.remove(b.dataset.cartrm); return true; }
@@ -167,7 +172,7 @@
     const mode = c ? (item ? 'renew' : 'buy') : S.fromCart ? 'cart' : 'extra';
 
     const summary = (O) => `<aside class="card pad stack co-sum co-sum-co" aria-label="Tóm tắt đơn hàng"><h2 style="font-size:18px">Đơn hàng</h2>
-      ${O.lines.length ? `<div class="co-lines">${O.lines.map((x) => `<div class="co-line"><div><b>${esc(x.name)}</b><small>${esc(x.sub || '')}${x.end ? ` · hạn mới ${A.fmtDate(x.end)}` : ''}</small></div><span>${A.money(x.price)}</span></div>`).join('')}</div>` : '<p class="muted" style="font-size:14px">Chưa chọn gói nào.</p>'}
+      ${O.lines.length ? `<div class="co-lines">${O.lines.map((x) => `<div class="co-line"><div><b>${esc(x.name)}</b><small>${esc(x.sub || '')}${x.end ? ` · hạn mới ${A.fmtDate(x.end)}` : ''}</small></div><span>${x.full ? `<s class="co-was">${A.money(x.full)}</s>` : ''}${A.money(x.price)}</span></div>`).join('')}</div>` : '<p class="muted" style="font-size:14px">Chưa chọn gói nào.</p>'}
       <div class="co-tot">${O.modOff ? `<div><span>Giảm 10% khi mua từ 2 module</span><span>−${A.money(O.modOff)}</span></div>` : ''}${O.promo ? `<div class="co-promo-ok"><span>Mã ${esc(O.promo.code)}${O.promo.name ? ' · ' + esc(O.promo.name) : ''}</span><span>−${A.money(O.promoOff)}</span></div>` : ''}
         <div class="co-sumrow"><span>Tổng thanh toán</span><b>${A.money(O.total)}</b></div></div>
       <p class="er-priv">${icon.lock(13)} Bản demo không lưu thông tin thẻ. Khi có cổng thật, bạn trả tiền trên trang của ngân hàng hoặc ví.</p></aside>`;
@@ -178,7 +183,8 @@
       if (its.length === 1) {
         const k = A.findCourse(its[0].cid), it0 = acc.items.find((x) => x.cid === k.id);
         h += `<section class="stack"><div><h2 style="font-size:18px">${it0 ? 'Gia hạn khóa ' : 'Khóa '}${esc(A.courseName(k))}</h2><p class="muted" style="font-size:14px">${it0 ? (it0.left > 0 ? `Đang có đến ${A.fmtDate(it0.end)}, gói mới cộng thêm vào hạn này.` : `Đã hết hạn từ ${A.fmtDate(it0.end)}, gói mới tính từ hôm nay.`) : `${esc(k.targetName)} · ${k.sessions} buổi · hạn tính từ ngày mua`}</p></div>
-          <div class="sh-list">${(A.APP_PLANS || []).map((p) => opt('co-plan', { id: p.id, name: p.name, sub: p.sub, price: p.price, best: p.best }, its[0].plan === p.id)).join('')}</div></section>`;
+          ${UPc(k, it0) ? `<div class="mup-ok co-offer"><span>${icon.sparkle(16)} Ưu đãi cho học viên đã có khóa: gói App tự học của khóa này giảm <b>${UPc(k, it0).pct}%</b>.</span>${A.upCountdown(UPc(k, it0).end, 'in-ok')}</div>` : ''}
+          <div class="sh-list">${(A.APP_PLANS || []).map((p) => { const U = UPc(k, it0), d = U && !p.mentorMonths; return opt('co-plan', { id: p.id, name: p.name, sub: p.sub, price: d ? `<s class="co-was">${A.money(p.price)}</s>${A.money(U.price(p.price))}` : p.price, best: p.best }, its[0].plan === p.id); }).join('')}</div></section>`;
       } else if (its.length > 1) {
         h += `<section class="stack"><div><h2 style="font-size:18px">${its.length} khóa học</h2><p class="muted" style="font-size:14px">Chọn gói cho từng khóa. Mỗi khóa có hạn riêng, tính từ ngày mua.</p></div>
           <div class="co-items">${its.map((it) => cartRow(it, 'co')).join('')}</div></section>`;

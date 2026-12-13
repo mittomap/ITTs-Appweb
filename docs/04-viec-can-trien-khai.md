@@ -90,3 +90,7 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 - Khi có đăng nhập: lưu `titles` (ngày nhận, danh hiệu đang đeo) theo tài khoản trên máy chủ; máy chủ nên tự xét điều kiện khi ghi nhận buổi xong / kết quả thi thử để danh hiệu không phụ thuộc trình duyệt.
 - Khi có trang công khai cho học viên: ảnh chia sẻ có thể kèm link giới thiệu (hiện chỉ là ảnh).
 - Có thể thêm điều kiện mới (chuỗi ngày học, số từ đã thuộc, điểm Viết/Nói khi có chấm thật) bằng cách thêm mã vào `A.TITLE_RULES` và nhánh trong `prog()` của `src/js/titles.js`.
+
+## Ưu đãi mua thêm khóa (13/12/2026)
+- Hạn đếm ngược đang lưu trên máy học viên (localStorage). Khi có tài khoản thật: lưu thời điểm bắt đầu ưu đãi trên máy chủ theo học viên, và máy chủ kiểm lại giá giảm khi tạo đơn (không tin giá gửi từ trình duyệt).
+- Quyết định với trung tâm: hết hạn thì ẩn hẳn (đang làm vậy) hay mở lại đợt mới sau một thời gian.

@@ -12,13 +12,22 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
     for (const r of ROUTES) { await p.goto('about:blank'); await p.goto(BASE + r); await p.waitForTimeout(300); check(!errs.length && (await p.locator('#app').innerText()).length > 50, `${vp.width}px ${r}${errs.length ? ': ' + errs.join(' | ') : ''}`); errs.length = 0; }
     /* Tour hướng dẫn: mọi bước đang dùng phải tìm thấy chỗ để chỉ (thuộc tính data-tour-at) trên trang của nó.
        Lỗi ở đây nghĩa là giao diện vừa đổi làm mất chỗ tour chỉ vào: gắn lại data-tour-at hoặc sửa bước trong A.TOUR (docs/03 mục 11). */
-    const TOUR_AT_PAGE = { home: '#/', course: '#/khoa-hoc/vstep-b1', lesson: '#/khoa-hoc/vstep-b1/buoi-4', practice: '#/luyen-tap', mock: '#/thi-thu', titles: '#/ho-so/danh-hieu' };
+    const TOUR_AT_PAGE = { home: '#/', courses: '#/khoa-hoc', course: '#/khoa-hoc/vstep-b1', lesson: '#/khoa-hoc/vstep-b1/buoi-4', practice: '#/luyen-tap', mock: '#/thi-thu', titles: '#/ho-so/danh-hieu' };
     const ONLY_WIDE = ['progress', 'lesson-nav']; /* chỗ chỉ có trên màn hình rộng */
     for (const [pg, route] of Object.entries(TOUR_AT_PAGE)) {
       await p.goto('about:blank'); await p.goto(BASE + route); await p.waitForTimeout(350);
       const miss = await p.evaluate(([pg, wide]) => (window.App.TOUR || []).filter((s) => s.on !== false && (s.page || 'home') === pg && !['center', 'pick'].includes(s.at) && !(wide.includes(s.at) && innerWidth < 1024))
         .map((s) => s.sel || s.at).filter((at) => ![...document.querySelectorAll(/^[\w-]+$/.test(at) ? `[data-tour-at="${at}"]` : at)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0)), [pg, ONLY_WIDE]);
       check(!miss.length, `tour ${pg} ${vp.width}px: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
+    }
+    /* Ưu đãi khóa thêm (A.UPSELL): thẻ mời ở trang Khóa học, bấm mua ra trang thanh toán với giá đã giảm */
+    await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc'); await p.waitForTimeout(350);
+    const up = await p.evaluate(() => { const U = window.App.upsell(), P = window.App.coursePlans()[0]; return U && { id: U.c.id, want: window.App.money(U.price(P.price)), mini: document.querySelectorAll('.course-card.mini.owned').length, card: !!document.querySelector(`.course-card.offer [data-checkout="${U.c.id}"]`) }; });
+    check(up && up.card && up.mini > 0, `${vp.width}px ưu đãi khóa thêm: khóa đã sở hữu thu gọn + thẻ mời mua ${up ? up.id : '(không có)'}`);
+    if (up && up.card) {
+      await p.click('.course-card.offer [data-checkout]'); await p.waitForTimeout(400);
+      const tot = await p.locator('.co-sumrow b').first().innerText();
+      check((await p.evaluate(() => location.hash)) === '#/thanh-toan/' + up.id && tot.trim() === up.want, `${vp.width}px ưu đãi khóa thêm: trang thanh toán tính giá giảm (${tot.trim()} = ${up.want})`);
     }
     await p.goto('about:blank'); await p.goto(BASE + '#/dang-ky-thi'); await p.waitForTimeout(300);
     await p.click('[data-tour-open]'); await p.waitForTimeout(700);

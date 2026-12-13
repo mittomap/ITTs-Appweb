@@ -82,6 +82,10 @@
     { page: 'home', at: 'tutor', title: 'Cần hỏi thì bấm mình', text: 'Vướng chỗ nào, bấm vào mình ở góc này để ghi câu hỏi cho Tutor.', mood: 'hi', on: true },
     { page: 'home', at: 'help', title: 'Xem lại hướng dẫn', text: 'Trang nào cũng có nút này để xem lại hướng dẫn của trang đó. Chúc bạn học vui!', mood: 'win', on: true },
 
+    { page: 'courses', at: 'owned', title: 'Khóa của bạn', text: 'Mỗi thẻ là một khóa bạn đã có, kèm tiến độ. Bấm Vào khóa học để học tiếp.', mood: 'ok', on: true },
+    { page: 'courses', at: 'upsell', title: 'Ưu đãi mua thêm', text: 'Thẻ viền đỏ nét đứt là khóa bạn chưa mua. Đã có khóa nên bạn được giá ưu đãi khi học thêm khóa này.', mood: 'combo', on: true },
+    { page: 'courses', at: 'reco', title: 'Khóa gợi ý', text: 'Khóa có nhãn Gợi ý là bước tiếp theo để bạn đi hết lộ trình. Bấm để xem bài học và lộ trình của khóa.', mood: 'think', on: true },
+
     { page: 'course', at: 'sessions', title: 'Các buổi học', text: 'Mỗi buổi gồm vài phần ngắn, làm lần lượt. Đúng từ {pct}% là mở phần và buổi tiếp theo.', mood: 'ok', on: true },
     { page: 'course', at: 'course-tabs', title: 'Thông tin khóa', text: 'Mục tiêu, cấu trúc đề và thang điểm của khóa xem ở các tab này.', mood: 'think', on: true },
     { page: 'course', at: 'wrongbook', title: 'Sổ câu sai', text: 'Câu làm sai trong các buổi tự vào đây. Làm lại tới khi đúng để nhớ lâu.', mood: 'think', on: true },

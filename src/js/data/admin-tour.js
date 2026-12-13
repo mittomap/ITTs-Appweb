@@ -83,6 +83,13 @@
     S('promos', 'ed-row', 'Mã giới thiệu', 'Mã học viên nhập ở trang thanh toán, không phân biệt hoa thường. Giảm % tính trên tổng đơn (100 = miễn phí), Giảm thêm là số tiền trừ thêm, Hạn dùng dạng năm-tháng-ngày.', 'hi'),
     S('promos', 'ed-add', 'Tạo mã mới', 'Bấm Thêm, điền mã và mức giảm, nhớ bật Đang nhận mã. Muốn ngừng một mã thì tắt chứ không cần xóa, để còn tra đơn cũ.', 'think'),
 
+    /* Ưu đãi khóa thêm */
+    C('upsell', F('UPSELL', ['pct']), 'Mức giảm', 'Phần trăm giảm trên giá gói App tự học khi học viên đã có khóa mua thêm khóa được mời. 50 là trả một nửa.', 'hi'),
+    C('upsell', F('UPSELL', ['course']), 'Khóa mời mua', 'Để Tự chọn thì app lấy khóa tiếp theo trong lộ trình của học viên (vd. đã có B1, B2 thì mời Luyện đề). Chọn một khóa cụ thể để mời mọi người cùng một khóa.', 'think'),
+    C('upsell', F('UPSELL', ['hours']), 'Đồng hồ đếm ngược', 'Số giờ ưu đãi còn hiệu lực, tính từ lần đầu học viên thấy thẻ. Hết giờ thì thẻ ẩn, không giảm nữa. Muốn mọi người cùng hạn thì điền ngày kết thúc ở ô dưới.', 'think'),
+    C('upsell', F('UPSELL', ['reco']), 'Khóa gợi ý', 'Để trống thì mục Khóa học khác tự đưa các khóa còn lại trong lộ trình lên đầu, kèm lý do. Điền mã khóa để trung tâm tự chọn khóa gợi ý.', 'think'),
+    C('upsell', F('UPSELL', ['text']), 'Lời mời trên thẻ', 'Câu ngắn hiện trên thẻ ưu đãi ở trang Khóa học. {khoa} là tên khóa, {pct} là mức giảm.'),
+
     /* Bạn đồng hành: một bé */
     C('buddy', `.ad-f:has([data-p$='"color"]'])`, 'Màu chính của bé', 'Màu tên và thẻ của bé trong bài học.', 'hi'),
     C('buddy', `.ad-f:has([data-p$='"accent"]'])`, 'Màu nhấn toàn trang', 'Khi học viên chọn bé này, nút chính, mục đang chọn, liên kết đổi sang màu này. App tự chỉnh đậm nhạt cho dễ đọc; ô xem trước cho thấy màu thật sẽ dùng.'),
@@ -144,6 +151,8 @@
       'Mở Gói & giá › Gói App tự học.', 'Bấm gói, sửa Giá và dòng mô tả dưới giá (vd. giá mỗi tháng, tiết kiệm bao nhiêu).', 'Giá Mentor ở mục Mentor; giá module và mức giảm khi mua nhiều ở Giá module & tài khoản mẫu.', 'Lưu, mở app xem trang thanh toán, rồi xuất bản.'], '#/goi-app', 'plans'),
     G('Bán hàng & thanh toán', 'Tạo mã giới thiệu', 'Khi chạy ưu đãi hoặc cho học viên nội bộ.', [
       'Mở Gói & giá › Mã giới thiệu, bấm Thêm mã.', 'Điền mã, tên, Giảm % hoặc Giảm thêm (số tiền), Hạn dùng.', 'Bật Đang nhận mã. Muốn ngừng thì tắt, không cần xóa.', 'Lưu và xuất bản.'], '#/ma-gioi-thieu', 'promos'),
+    G('Bán hàng & thanh toán', 'Đổi gợi ý và ưu đãi mua thêm khóa', 'Khi đổi khóa gợi ý, mức giảm cho học viên đã có khóa, khóa được mời, hoặc tạm ngừng ưu đãi.', [
+      'Mở Gói & giá › Gợi ý & ưu đãi khóa thêm.', 'Khóa gợi ý: để trống là tự theo lộ trình, hoặc điền mã khóa trung tâm muốn gợi ý.', 'Sửa Mức giảm (%), chọn Khóa mời mua (Tự chọn = khóa tiếp theo trong lộ trình).', 'Đặt thời gian đếm ngược (số giờ từ lần đầu học viên thấy) hoặc ngày kết thúc chung.', 'Sửa nhãn, lời mời, chữ trên nút nếu cần. Tắt Đang mời mua để ẩn thẻ.', 'Lưu, mở app xem trang Khóa học và trang thanh toán, rồi xuất bản.'], '#/uu-dai-khoa-them', 'upsell'),
     G('Bán hàng & thanh toán', 'Cài tài khoản nhận tiền', 'Trước khi mở bán thật.', [
       'Mở Cài đặt app › Thanh toán.', 'Điền ngân hàng, số tài khoản, tên chủ tài khoản: app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'Đặt tiền tố nội dung chuyển khoản và số phút giữ đơn.', 'Tắt các cách thanh toán chưa dùng (MoMo, ZaloPay, VNPay).', 'Lưu, xuất bản, rồi thử một đơn trên app.'], '#/thanh-toan', 'payment'),
     G('Học viên & kỳ thi', 'Xử lý phản ánh của học viên', 'Mỗi ngày, khi menu Phản ánh có số đỏ.', [
@@ -238,6 +247,7 @@
     payment: { name: 'Thanh toán', re: R('thanh-toan'), go: () => '#/thanh-toan' },
     plans: { name: 'Gói App tự học', re: R('goi-app'), go: () => '#/goi-app' },
     promos: { name: 'Mã giới thiệu', re: R('ma-gioi-thieu'), go: () => '#/ma-gioi-thieu' },
+    upsell: { name: 'Gợi ý & ưu đãi khóa thêm', re: R('uu-dai-khoa-them'), go: () => '#/uu-dai-khoa-them' },
     buddy: { name: 'Một bé đồng hành', re: /^#\/ban-dong-hanh\/~[^/]+$/, go: () => '#/ban-dong-hanh/~cam' },
     examsessions: { name: 'Lịch thi', re: R('lich-thi'), go: () => '#/lich-thi' },
     courses: { name: 'Khóa học (thông tin khóa)', re: R('khoa-hoc'), go: () => '#/khoa-hoc' },
