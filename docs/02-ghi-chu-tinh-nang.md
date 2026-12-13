@@ -143,7 +143,9 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Mô tả:** Ba bé (Bé Cam nhây, Bé Đào ngọt ngào, Bé Dâu đanh đá), mỗi bé có biểu cảm SVG và câu thoại riêng, đổi được tên. Bong bóng góc phải chọn câu theo sự kiện, tình trạng, trang đang mở, giờ trong ngày, không lặp câu vừa hiện. Nút nổi "Cần Tutor? nhắn mình nha!".
 - **File chính:** `src/js/buddy.js`, `bubble.js`, `tutor.js`; nội dung `A.BUDDIES`, `A.BUBBLES`.
 - **Dữ liệu:** `S.buddy`, `S.buddyNames`, `S.tutorMsgs`, `itts-tutor-bubble`, `itts-tutor-draft`, `itts-bub-recent`, `sessionStorage itts-bub-ev|itts-bub-once`.
-- **Giới hạn:** tin nhắn Tutor chưa gửi đi đâu.
+- **Chọn bé (13/12/2026):** Trang chủ gộp phần Bạn đồng hành vào khung chào: bé lớn kèm lời thoại, dưới là thanh chọn 3 bé (dùng lại thanh chọn dạng viên `.sh-seg` của cửa hàng), có link Xem phong cách từng bé. Trong bài học và Luyện gõ, thanh chọn bé gọn một dòng (điện thoại ẩn chữ phong cách).
+- **Phong cách bé cho toàn trang (13/12/2026):** chọn bé nào thì màu nhấn của app đổi theo bé đó: nút chính, mục menu và tab đang chọn, liên kết, ô số ngày đến kỳ thi, thanh buổi học đang mở, viền focus; khung chào Trang chủ có nền nhạt và họa tiết riêng (Cam: lát cam, Đào: tim, Dâu: hạt dâu). Giữ nguyên: màu đúng/sai, giá và nút mua, logo, nhãn loại phần. Hồ sơ > Giao diện > Màu nhấn: "Theo bé đồng hành" (mặc định) hoặc "Đỏ The Tutors". Mọi cặp màu đạt tương phản AA cả chế độ sáng và tối.
+- **Giới hạn:** tin nhắn Tutor chưa gửi đi đâu. Màu nhấn từng bé nằm trong CSS (`src/css/app.css`, khối "Phong cách bé áp cho toàn trang", biến `--ac --acD --acT --acI`); đổi "màu" của bé trong admin chỉ đổi màu tên và thẻ bé, không đổi màu nhấn toàn trang. Thêm bé mới thì app dùng màu đỏ chuẩn cho tới khi dev thêm bộ màu cho bé đó.
 
 ### 13. Module mua thêm
 - **Mô tả:** Bộ sưu tập từ vựng, Luyện gõ nhanh, Nghe chép chính tả, Nhìn tranh gõ từ, Shadowing (ghi âm nói theo), Câu mẫu Writing. Mỗi module có vài bài dùng thử, còn lại khóa.

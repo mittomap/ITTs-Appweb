@@ -124,7 +124,10 @@
   const short = (n) => n.replace(/^Bé\s+/i, '');
   A.buddy = () => { const b = store.get().buddy; return A.BUDDIES[b] ? b : 'cam'; };
   /* Màu thẻ (Flashcard…) theo bé đang chọn: CSS đọc html[data-buddy] */
-  try { document.documentElement.dataset.bd = A.buddy(); } catch (e) { /* chưa có store */ }
+  /* Phong cách bé áp cho toàn trang: html[data-bd] đổi màu nhấn (nút chính, mục đang chọn, liên kết, khung chào).
+     Học viên tắt được ở Hồ sơ > Giao diện (profile.bdTheme = 'brand' giữ màu chuẩn The Tutors). */
+  A.applyBuddyTheme = () => { const h = document.documentElement; h.dataset.bd = A.buddy(); h.dataset.bdt = ((store.get().profile || {}).bdTheme === 'brand') ? 'off' : 'on'; };
+  try { A.applyBuddyTheme(); } catch (e) { /* chưa có store */ }
   A.buddyInfo = (id) => A.BUDDIES[id || A.buddy()];
   A.buddyArt = (mood = 'hi', sz = 56, fixed) => {
     const id = fixed || A.buddy(); mood = ALIAS[mood] || mood; if (!FACE[id][mood]) mood = 'hi';
@@ -142,7 +145,8 @@
   /* Phản hồi sau mỗi câu: dòng kết quả trung tính trước, câu của bé (có hình + tên) sau */
   A.fbSay = (ok, result, kind, seed = 0, extra) => `<div class="fb ${ok ? 'ok' : 'no'} fbs"><div class="fbs-res">${ok ? A.icon.check(18) : A.icon.x(18)} ${result}</div><div class="fbs-say">${A.buddyArt(ok ? 'ok' : 'sad', 32)}<p>${A.buddyName()}: ${extra != null ? extra : A.line(kind || (ok ? 'ok' : 'no'), seed)}</p></div></div>`;
   /* Hàng chip chọn nhanh */
-  A.buddyChips = () => `<div class="bd-row" role="radiogroup" aria-label="Bạn đồng hành"><span class="muted">Chọn bé:</span>${Object.keys(A.BUDDIES).map((id) => { const B = A.BUDDIES[id]; return `<button class="bd-chip" role="radio" data-buddy="${id}" aria-checked="${A.buddy() === id}" title="${A.esc(B.desc)}" style="--bc:${B.color};--bt:${B.tint}">${A.buddyArt('hi', 26, id)}<b data-bname-of="${id}">${A.esc(A.bName(id))}</b><small>(${B.style})</small></button>`; }).join('')}</div>`;
+  /* Chọn bé: dùng chung thanh chọn dạng viên (.sh-seg) của app. 'stage' = bản lớn trong khung chào ở Trang chủ */
+  A.buddyChips = (mode) => `<div class="bd-row${mode === 'stage' ? ' bd-row-stage' : ''}">${mode === 'stage' ? '' : '<span class="muted">Bạn đồng hành</span>'}<div class="sh-seg bd-seg" role="radiogroup" aria-label="Chọn bạn đồng hành">${Object.keys(A.BUDDIES).map((id) => { const B = A.BUDDIES[id]; return `<button class="bd-chip" role="radio" data-buddy="${id}" aria-checked="${A.buddy() === id}" title="${A.esc(B.name + ': ' + B.desc)}" style="--bc:${B.color};--bt:${B.tint}">${A.buddyArt('hi', mode === 'stage' ? 34 : 24, id)}<span><b data-bname-of="${id}">${A.esc(A.bName(id))}</b><small>${B.style}</small></span></button>`; }).join('')}</div></div>`;
   /* Thẻ chọn đầy đủ, có câu ví dụ để hiểu phong cách */
   A.buddyCards = () => `<div class="bd-cards">${Object.keys(A.BUDDIES).map((id) => { const B = A.BUDDIES[id], on = A.buddy() === id, ex = (k, m, label) => `<div class="bd-ex">${A.buddyArt(m, 30, id)}<div><small>${label}</small><span>${A.esc(A.lineText(k, 0, 5, id))}</span></div></div>`; return `<article class="bd-card${on ? ' on' : ''}" style="--bc:${B.color};--bt:${B.tint}" data-bcard="${id}"><div class="bd-top">${A.buddyArt('hi', 64, id)}<div><h3>${A.esc(A.bName(id))}</h3><span class="bd-tag">${B.style}</span></div></div><label class="bd-rename"><span>Đặt tên riêng</span><input data-brename="${id}" value="${A.esc((store.get().buddyNames || {})[id] || '')}" maxlength="16" placeholder="${B.name}" autocomplete="off"></label><p class="muted">${A.esc(B.desc)}</p>${ex('ok', 'ok', 'Khi bạn làm đúng')}${ex('no', 'sad', 'Khi bạn làm sai')}${ex('think', 'think', 'Khi đang làm bài')}<div class="bd-moods" aria-label="Bộ biểu cảm">${['hi', 'think', 'ok', 'combo', 'sad', 'cry', 'win'].map((m) => `<span title="${{ hi: 'Chào', think: 'Đang nghĩ', ok: 'Đúng', combo: 'Combo', sad: 'Sai', cry: 'Hết tim', win: 'Hoàn thành' }[m]}">${A.buddyArt(m, 34, id)}</span>`).join('')}</div><button class="btn btn-sm ${on ? 'b-g' : 'b-o'}" data-buddy="${id}">${on ? A.icon.check(16) + ' Đang đồng hành' : 'Chọn ' + A.esc(A.bName(id))}</button></article>`; }).join('')}</div>`;
 
@@ -154,7 +158,7 @@
     document.querySelectorAll('[data-bname-of]').forEach((el) => { el.textContent = A.bName(el.dataset.bnameOf); });
     document.querySelectorAll('.bd-chip').forEach((el) => el.setAttribute('aria-checked', el.dataset.buddy === A.buddy()));
     const c = document.querySelector('.bd-cards'); if (c && cards) c.outerHTML = A.buddyCards();
-    document.documentElement.dataset.bd = A.buddy();
+    A.applyBuddyTheme();
     window.dispatchEvent(new CustomEvent('buddy:change'));
   };
   A.setBuddy = (id) => {

@@ -68,3 +68,7 @@ Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tươn
 4. **Đợt 4 trở đi:** thông báo, audio, chấm bài, nội dung mới song song với đội học thuật.
 
 Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà các file `views/*` đang đọc (như trình soạn admin đang làm), chỉ đổi lớp lưu / đọc. Như vậy giao diện không phải sửa.
+
+
+## Màu nhấn theo bé (13/12/2026)
+- Nếu sau này cho admin thêm bé mới hoặc đổi màu bé, cần đưa bộ màu nhấn (`--ac`, `--acD`, `--acT`, `--acI`, bản sáng và tối) ra dữ liệu bé và kiểm tương phản AA tự động khi lưu; hiện bộ màu 3 bé viết sẵn trong CSS.
