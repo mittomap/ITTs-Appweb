@@ -182,6 +182,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `itts-bub-recent` | Câu bong bóng vừa hiện | `bubble.js` |
 | `itts-tts-speed` | Tốc độ audio | `util.js` |
 | `itts-navw` | Độ rộng sidebar khóa học | `navgrip.js` |
+| `itts-tour-seen` | Đã xem tour hướng dẫn (có thì không tự chạy lần nữa) | `tour.js` |
 | `itts-reload-<V>` | Đã tự tải lại cho phiên bản V | `update.js` |
 | `itts-admin-draft` | Bản nháp nội dung | admin, `content.js` |
 | `itts-admin-log`, `itts-admin-pub` | Lịch sử thay đổi, bản đã đánh dấu xuất bản | admin |
@@ -215,3 +216,14 @@ Video ~3,5 phút cho học viên và nhân sự (chú thích tiếng Việt, ph�
 
 Sửa chữ chú thích, thứ tự cảnh trong `scripts/demo-video/scenes.js`. Cảnh nào lỗi vì giao diện đổi thì script dừng, báo tên cảnh và lưu ảnh `loi.png`; chi tiết ở [scripts/demo-video/README.md](../scripts/demo-video/README.md).
 
+
+## 11. Tour hướng dẫn: giữ đồng bộ khi sửa app
+
+Tour (`src/js/tour.js`, nội dung `A.TOUR` trong `src/js/data/settings.js`) chỉ vào phần tử bằng thuộc tính ổn định `data-tour-at="<mã>"`, không dựa vào class hay vị trí. Mỗi lần thêm, sửa, xóa giao diện có liên quan:
+
+- **Đổi giao diện một chỗ tour đang chỉ** (trang chủ, menu, thanh trên cùng, bé góc phải): giữ thuộc tính `data-tour-at` trên phần tử mới. Bảng mã: `resume` nút Học tiếp, `buddy` khung chọn bé, `today` thẻ Việc hôm nay (`plan.js`), `courses` `practice` `mock` `modules` `examreg` `progress` mục menu (`app.js`, bảng `TA`), `stats` chuỗi ngày và XP, `cart` giỏ hàng (`checkout.js`), `profile` nút Hồ sơ, `help` nút dấu hỏi, `tutor` bé góc phải (`tutor.js`).
+- **Xóa một khu**: xóa hoặc tắt bước tương ứng trong `A.TOUR` (hoặc trong admin). Nếu quên, bước đó tự bỏ qua, không làm hỏng tour, nhưng smoke test sẽ báo.
+- **Thêm khu mới cần giới thiệu**: gắn `data-tour-at="<mã-mới>"` vào phần tử, thêm một dòng vào `A.TOUR_AT` (tên hiện trong ô chọn "Chỉ vào" của admin, `side` nếu muốn thẻ nằm bên phải/trái), rồi thêm bước vào `A.TOUR`. Lời ngắn 1–2 câu, nói với học viên.
+- **Đổi tên/chức năng một khu**: sửa lời bước đó cho khớp (admin › Bạn đồng hành › Tour hướng dẫn, hoặc `A.TOUR`).
+- **Kiểm tra**: `scripts/smoke-test.js` mở tour ở 1280px và 390px, báo `FAIL tour ...: thiếu <mã>` nếu một bước đang dùng không còn chỗ để chỉ trên Trang chủ.
+- **Xem thử như lần đầu**: mở app với `?tour` (vd. `index.html?tour#/`) hoặc xóa `itts-tour-seen` trong localStorage; bộ test tự động không tự chạy tour (trừ khi có `?tour`).

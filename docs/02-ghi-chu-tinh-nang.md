@@ -298,3 +298,13 @@ Nguyên tắc: mỗi đoạn chữ phải hợp với người đọc thật (h�
 - **Dựng từ nội dung thật:** dữ liệu lấy từ các buổi, đề luyện, đề thi thử đang có (kể cả nội dung admin đã xuất bản), nên đổi nội dung thì hôm sau dữ liệu mẫu đi theo.
 - **File:** `src/js/demo.js` (`A.demo.ensure()`, `A.demo.seed()`, số `VER` để buộc mọi máy dựng lại khi đổi cách dựng), `src/js/views/mock.js` (xuất `A.mockItems`). Script kiểm thử cần trạng thái trống đặt `localStorage['itts-demo-off'] = '1'`.
 
+
+## Tour hướng dẫn dùng app (13/12/2026)
+
+- **Học viên thấy gì:** lần đầu vào Trang chủ, bé đồng hành đang chọn dẫn đi 14 bước (chào, Học tiếp, chọn bé, Việc hôm nay, Khóa học, Luyện tập + Sổ câu sai, Thi thử, Module khác, Đăng ký thi, Tiến độ, chuỗi ngày và XP, Hồ sơ, Hỏi Tutor, nút xem lại). Vùng được chỉ sáng lên giữa nền tối, viền màu nhấn theo bé, thẻ lời có bé, số bước, chấm tiến độ, nút Trước/Tiếp/Bỏ qua; bước cuối có pháo giấy.
+- **Xem lại:** nút dấu hỏi (line icon chung) trên thanh trên cùng, cạnh giỏ hàng, ở mọi trang có thanh trên. Đang ở trang khác thì về Trang chủ rồi chạy tour (đang làm bài thì hỏi trước khi thoát như mọi lối ra).
+- **Mọi kích thước:** màn hình rộng: thẻ đặt cạnh chỗ được chỉ, có mũi nhọn, mục menu bên trái thì thẻ bên phải. Điện thoại (< 640px): thẻ trải ngang sát mép dưới, hoặc mép trên khi chỗ được chỉ ở nửa dưới (thanh menu dưới, bé góc phải); trang tự cuộn để chỗ được chỉ không bị thẻ che. Bước không có chỗ trên màn hình đó (Tiến độ trên điện thoại) tự bỏ qua. Thanh trên cùng ở điện thoại nhỏ (320–440px) thu gọn nút để đủ chỗ nút hướng dẫn, không nút nào bị cắt icon.
+- **Bàn phím, trợ năng:** Esc đóng, mũi tên trái/phải chuyển bước, Tab xoay vòng trong thẻ, thẻ là hộp thoại có tiêu đề và mô tả. Bật giảm chuyển động (prefers-reduced-motion) thì không cuộn mượt, không hiệu ứng.
+- **Sửa nội dung:** admin › Bạn đồng hành › **Tour hướng dẫn** (khóa `TOUR`): mỗi bước có Chỉ vào (ô chọn), Tiêu đề, Lời hướng dẫn, Biểu cảm của bé, Đang dùng. `{be}` = tên bé, `{pct}` = mốc mở khóa.
+- **Giữ đồng bộ khi app đổi:** xem 03-mo-ta-van-hanh.md mục 11.
+- **File:** `src/js/tour.js`, `A.TOUR` trong `src/js/data/settings.js`, CSS cuối `src/css/app.css` (mục Tour hướng dẫn), icon `A.icon.help`.

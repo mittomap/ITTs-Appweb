@@ -19,7 +19,7 @@
         <textarea id="tp-msg" rows="3" placeholder="Ví dụ: Em chưa hiểu khi nào dùng hiện tại tiếp diễn...">${esc(localStorage.getItem(DRAFT) || '')}</textarea>
         <button class="btn b-r btn-sm" data-t="send">Gửi câu hỏi</button>
       </section>` : (bubbleHidden() ? '' : `<div class="tutor-bubble"><button class="tb-txt" data-t="open">${esc((bub || {}).text || A.lineText('tutor', 0))}</button><button class="tp-x" data-t="hide" aria-label="Ẩn lời nhắn">×</button></div>`)}
-      <button class="tutor-cam" data-t="toggle" aria-label="Cần Tutor? Nhắn cho Tutor" aria-expanded="${open}">${A.cam('hi', 64)}</button>`;
+      <button class="tutor-cam" data-t="toggle" data-tour-at="tutor" aria-label="Cần Tutor? Nhắn cho Tutor" aria-expanded="${open}">${A.cam('hi', 64)}</button>`;
     if (open) setTimeout(() => { const t = document.getElementById('tp-msg'); if (t) t.focus(); }, 0);
   }
   el.addEventListener('click', (e) => {

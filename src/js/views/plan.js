@@ -104,10 +104,10 @@
   /* Thẻ ở Trang chủ */
   A.planCard = () => {
     const days = A.examDays();
-    if (days == null || days < 0) return `<section class="card pad pl-cta">${cam('hi', 64)}<div><div class="eyebrow">Lộ trình đến ngày thi</div><h3>${days == null ? 'Đặt ngày thi để có lộ trình học riêng' : 'Ngày thi đã qua, cập nhật ngày thi mới nhé'}</h3><p class="muted">App chia sẵn việc từng ngày đến hôm thi: buổi học, đề luyện theo kỹ năng còn yếu, thi thử. Bỏ lỡ hôm nào thì tự dồn sang hôm sau.</p></div><a class="btn b-r" href="#/lo-trinh">${days == null ? 'Lập lộ trình' : 'Cập nhật'} ${icon.next(16)}</a></section>`;
-    if (days === 0) return `<section class="card pad pl-cta">${cam('happy', 64)}<div><div class="eyebrow">Hôm nay thi</div><h3>Chúc bạn thi thật tốt!</h3><p class="muted">Ăn sáng đầy đủ, mang giấy tờ tùy thân, đến sớm 30 phút. Bạn đã chuẩn bị rồi, tự tin lên.</p></div></section>`;
+    if (days == null || days < 0) return `<section class="card pad pl-cta" data-tour-at="today">${cam('hi', 64)}<div><div class="eyebrow">Lộ trình đến ngày thi</div><h3>${days == null ? 'Đặt ngày thi để có lộ trình học riêng' : 'Ngày thi đã qua, cập nhật ngày thi mới nhé'}</h3><p class="muted">App chia sẵn việc từng ngày đến hôm thi: buổi học, đề luyện theo kỹ năng còn yếu, thi thử. Bỏ lỡ hôm nào thì tự dồn sang hôm sau.</p></div><a class="btn b-r" href="#/lo-trinh">${days == null ? 'Lập lộ trình' : 'Cập nhật'} ${icon.next(16)}</a></section>`;
+    if (days === 0) return `<section class="card pad pl-cta" data-tour-at="today">${cam('happy', 64)}<div><div class="eyebrow">Hôm nay thi</div><h3>Chúc bạn thi thật tốt!</h3><p class="muted">Ăn sáng đầy đủ, mang giấy tờ tùy thân, đến sớm 30 phút. Bạn đã chuẩn bị rồi, tự tin lên.</p></div></section>`;
     const T = todayTasks(), n = T.filter(isDone).length, all = n === T.length;
-    return `<section class="card pad pl-home"><a class="pl-count" href="#/lo-trinh" aria-label="Còn ${days} ngày đến ngày thi, xem lộ trình"><b>${days}</b><small>ngày đến <br>ngày thi</small></a>
+    return `<section class="card pad pl-home" data-tour-at="today"><a class="pl-count" href="#/lo-trinh" aria-label="Còn ${days} ngày đến ngày thi, xem lộ trình"><b>${days}</b><small>ngày đến <br>ngày thi</small></a>
       <div class="pl-today"><div class="row"><div><div class="eyebrow">Việc hôm nay · ${n}/${T.length} xong</div><h3>${all ? 'Xong hết việc hôm nay rồi!' : 'Lộ trình hôm nay'}</h3></div><a class="btn b-link" href="#/lo-trinh">Xem cả lộ trình ›</a></div>
       <ul class="pl-list">${T.map((t) => taskRow(t, true)).join('')}</ul>${P().miss ? `<p class="pl-miss">${icon.bulb(14)} Hôm trước còn ${P().miss} việc chưa xong, đã dồn sang các ngày tới.</p>` : ''}</div></section>`;
   };

@@ -10,6 +10,15 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
     const p = await b.newPage({ viewport: vp }); const errs = [];
     p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
     for (const r of ROUTES) { await p.goto('about:blank'); await p.goto(BASE + r); await p.waitForTimeout(300); check(!errs.length && (await p.locator('#app').innerText()).length > 50, `${vp.width}px ${r}${errs.length ? ': ' + errs.join(' | ') : ''}`); errs.length = 0; }
+    /* Tour hướng dẫn: mọi bước đang dùng phải tìm thấy chỗ để chỉ (thuộc tính data-tour-at) trên Trang chủ; Tiến độ không có trên điện thoại.
+       Lỗi ở đây nghĩa là giao diện vừa đổi làm mất chỗ tour chỉ vào: gắn lại data-tour-at hoặc sửa bước trong A.TOUR. */
+    await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc'); await p.waitForTimeout(300);
+    await p.click('[data-tour-open]'); await p.waitForTimeout(700);
+    const miss = await p.evaluate(() => (window.App.TOUR || []).filter((s) => s.on !== false && s.at !== 'center' && !(s.at === 'progress' && innerWidth < 760)).map((s) => s.at).filter((at) => ![...document.querySelectorAll(`[data-tour-at="${at}"]`)].some((e) => e.getClientRects().length)));
+    check(!miss.length, `tour ${vp.width}px: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
+    check(await p.evaluate(() => location.hash) === '#/' && await p.locator('.tour .tour-card [data-tour="next"]').count() === 1, `tour ${vp.width}px: nút dấu hỏi mở tour ở Trang chủ`);
+    await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+    check(await p.locator('.tour').count() === 0, `tour ${vp.width}px: Esc đóng tour`);
     await p.goto('about:blank'); await p.goto(BASE + '#/luyen-tap/luyen-nhanh'); await p.waitForTimeout(300);
     check(await p.locator('.clk-intro [data-act="begin"]').count() === 1 && await p.locator('.clk-intro a[href="#/luyen-tap"]').count() === 1, 'drill: start screen has Bắt đầu + Hủy');
     await p.click('[data-act="begin"]'); await p.waitForTimeout(200);

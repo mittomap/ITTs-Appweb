@@ -42,7 +42,7 @@
     remove(cid) { store.get().cart = cartL().filter((x) => x.cid !== cid); store.save(); },
     setPlan(cid, plan) { const x = cartL().find((y) => y.cid === cid); if (x) { x.plan = plan; store.save(); } }
   };
-  A.cartChip = () => { const n = A.cart.count(); return `<a class="chip-stat chip-cart" href="${A.url.cart()}" title="Giỏ hàng" aria-label="Giỏ hàng${n ? ', ' + n + ' khóa' : ''}">${icon.cart(18)}${n ? `<i class="cart-n">${n}</i>` : ''}</a>`; };
+  A.cartChip = () => { const n = A.cart.count(); return `<a class="chip-stat chip-cart" data-tour-at="cart" href="${A.url.cart()}" title="Giỏ hàng" aria-label="Giỏ hàng${n ? ', ' + n + ' khóa' : ''}">${icon.cart(18)}${n ? `<i class="cart-n">${n}</i>` : ''}</a>`; };
   A.cartBtn = (c, small) => A.cart.has(c.id)
     ? `<a class="btn ${small ? 'btn-sm ' : ''}b-o co-incart" href="${A.url.cart()}" data-gocart>${icon.check(16)} Trong giỏ</a>`
     : `<button type="button" class="btn ${small ? 'btn-sm ' : ''}b-o" data-addcart="${c.id}" aria-label="Thêm ${esc(A.courseName(c))} vào giỏ">${icon.cart(16)} Thêm vào giỏ</button>`;

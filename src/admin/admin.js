@@ -103,7 +103,8 @@
     ] },
     { g: 'Bạn đồng hành', ic: 'buddy', items: [
       { id: 'BUDDIES', name: 'Tính cách & câu thoại', desc: 'Tên, phong cách, màu và câu thoại của các bé trong bài học (khi đúng, khi sai, combo...). Màu chính: tên và thẻ của bé. Màu nhấn toàn trang: khi học viên chọn bé này, nút chính, mục đang chọn, liên kết và khung chào Trang chủ đổi sang màu này; app tự chỉnh đậm nhạt để chữ luôn dễ đọc (tương phản AA), ô xem trước cho thấy màu thật sẽ dùng.', cols: ['name', 'style', 'color', 'accent'], one: 'bé' },
-      { id: 'BUBBLES', name: 'Lời nhắn theo ngữ cảnh', desc: 'Câu hiện ở bong bóng góc phải, theo tình huống, trang đang mở và giờ trong ngày.', one: 'tình huống' }
+      { id: 'BUBBLES', name: 'Lời nhắn theo ngữ cảnh', desc: 'Câu hiện ở bong bóng góc phải, theo tình huống, trang đang mở và giờ trong ngày.', one: 'tình huống' },
+      { id: 'TOUR', name: 'Tour hướng dẫn', desc: 'Các bước bé dẫn học viên làm quen app: tự chạy lần đầu vào Trang chủ, xem lại bằng nút dấu hỏi trên thanh trên cùng. Mỗi bước chọn chỗ chỉ vào, tiêu đề, lời ngắn (1–2 câu) và biểu cảm của bé; tắt “Đang dùng” để ẩn bước. {be} = tên bé đang chọn, {pct} = mốc mở khóa buổi sau. Chỗ không có trên màn hình của học viên (vd. menu Tiến độ trên điện thoại) thì bước đó tự bỏ qua.', cols: ['title', 'at', 'on'], one: 'bước' }
     ] },
     { g: 'Cài đặt app', ic: 'sys', items: [
       { id: 'CONTACT', name: 'Thông tin trung tâm', desc: 'Tên công ty, hotline, email, website, các cơ sở. Hiện ở Hồ sơ (mục Liên hệ trung tâm) và ở bước chuyển khoản khi chưa có số tài khoản.' },
@@ -149,7 +150,8 @@
       on: 'Đang dùng', short: 'Tên ngắn (nút chọn)', name: 'Tên đầy đủ', sub: 'Hướng dẫn dưới nút', ic: 'Biểu tượng (bank, wallet, card)', id: 'Mã hệ thống (không đổi)' },
     LESSON_RANKS: { min: 'Từ % đúng', title: 'Danh hiệu', desc: 'Lời nhận xét' },
     CONTACT: { company: 'Tên công ty', brand: 'Tên thương hiệu', hotline: 'Hotline', email: 'Email', website: 'Website', facebook: 'Fanpage Facebook', branches: 'Các cơ sở' },
-    UI_TEXT: { heroTitle: 'Tiêu đề lời chào', heroNote: 'Dòng giới thiệu dưới tiêu đề' }
+    UI_TEXT: { heroTitle: 'Tiêu đề lời chào', heroNote: 'Dòng giới thiệu dưới tiêu đề' },
+    TOUR: { at: 'Chỉ vào', title: 'Tiêu đề', text: 'Lời hướng dẫn', mood: 'Biểu cảm của bé', on: 'Đang dùng' }
   };
   const F = {
     code: 'Mã học viên nhập', pct: 'Giảm % tổng đơn', amount: 'Giảm thêm (đồng)', until: 'Hạn dùng (năm-tháng-ngày)', active: 'Đang nhận mã', id: 'Mã', no: 'Số thứ tự', name: 'Tên', title: 'Tiêu đề', sub: 'Dòng phụ', desc: 'Mô tả', short: 'Mô tả ngắn', exam: 'Kỳ thi', target: 'Mục tiêu',
@@ -177,6 +179,9 @@
   const SKILL = { reading: 'Đọc', listening: 'Nghe', writing: 'Viết', speaking: 'Nói' };
   const KIND = { cards: 'Flashcard', match: 'Nối cặp', mc: 'Trắc nghiệm', type: 'Gõ đáp án', dialogue: 'Hội thoại', theory: 'Lý thuyết', order: 'Sắp xếp câu', speak: 'Luyện nói', write: 'Luyện viết' };
   const ENUM = { skill: Object.keys(SKILL), exam: ['VSTEP', 'APTIS'], lv: null, center: (A.EXAM_CENTERS || []).map((c) => c.id) };
+  /* Ô chọn có tên hiển thị riêng cho từng giá trị (tour hướng dẫn: chỗ chỉ vào, biểu cảm của bé) */
+  const ENUM_NAME = { at: Object.fromEntries(Object.entries(A.TOUR_AT || {}).map(([k, v]) => [k, v.name])), mood: A.TOUR_MOODS || {} };
+  ENUM.at = Object.keys(ENUM_NAME.at); ENUM.mood = Object.keys(ENUM_NAME.mood);
   const LONG = ['text', 'sample', 'desc', 'prompt', 'ex', 'note', 'who', 'short', 'full', 'tip', 'audio', 'q', 'what', 'books', 'next', 'instr', 'focus'];
   /* Nhãn cho các bộ giá trị dạng hàng (mảng), theo vị trí trong dữ liệu */
   const QT = ['Câu hỏi', 'Phương án', 'Đáp án đúng', 'Giải thích'];
@@ -244,7 +249,7 @@
     PRACTICE: 'de-luyen-tap', MOCKS: 'de-thi-thu', QTYPES: 'dang-cau-hoi', VTOPICS: 'bo-tu-vung', VOCAB_TOPICS: 'tu-theo-chu-de', flash: 'hinh-flashcard',
     MODULES: 'module', PIC_SETS: 'nhin-tranh', SHADOW: 'shadowing', PHRASES: 'cau-mau', COPY_EXTRA: 'bai-chep', APP_PLANS: 'goi-app', PROMOS: 'ma-gioi-thieu', mentor: 'mentor', pricing: 'gia-uu-dai',
     CONTACT: 'thong-tin-trung-tam', RULES: 'quy-tac-hoc', PAYMENT: 'thanh-toan', LESSON_RANKS: 'danh-hieu', uitext: 'chu-giao-dien',
-    examregs: 'ho-so-thi', pace: 'noi-dung-can-xem-lai', EXAM_CENTERS: 'don-vi-thi', EXAM_SESSIONS: 'lich-thi', BUDDIES: 'ban-dong-hanh', BUBBLES: 'loi-nhan', publish: 'xuat-ban', history: 'lich-su' };
+    examregs: 'ho-so-thi', pace: 'noi-dung-can-xem-lai', EXAM_CENTERS: 'don-vi-thi', EXAM_SESSIONS: 'lich-thi', BUDDIES: 'ban-dong-hanh', BUBBLES: 'loi-nhan', TOUR: 'tour-huong-dan', publish: 'xuat-ban', history: 'lich-su' };
   const UNSLUG = { 'toc-do-hoc': 'pace' /* link cũ */ }; Object.keys(SLUG).forEach((k) => { UNSLUG[SLUG[k]] = k; });
   const slugOf = (id) => SLUG[id] || String(id).toLowerCase().replace(/_/g, '-');
   const keySlug = (k) => k.toLowerCase().replace(/_/g, '-');
@@ -334,7 +339,7 @@
     if (k === 'accent' && A.accentSet && (!s || /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(s))) return `<span class="ad-color"><input type="color" ${d.replace(/aria-label="([^"]*)"/, 'aria-label="$1 (chọn màu)"')} data-c value="${A.accentSet(s).ac}"><input class="ad-in" ${d} value="${esc(s)}" spellcheck="false" placeholder="Trống: dùng Màu chính"></span>${accPrev(s)}`;
     if (/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(s)) return `<span class="ad-color"><input type="color" ${d.replace(/aria-label="([^"]*)"/, 'aria-label="$1 (chọn màu)"')} data-c value="${s.length === 4 ? '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3] : s}"><input class="ad-in" ${d} value="${esc(s)}" spellcheck="false"></span>`;
     if (k === 'cover') return `<div class="ad-cover"><div class="ad-cv-prev">${s ? `<img src="${esc(s)}" alt="Ảnh bìa hiện tại">` : '<span>Đang dùng bìa mặc định theo màu khóa</span>'}</div><div class="ad-cv-ctl"><input class="ad-in" ${d} value="${esc(s.startsWith('data:') ? '' : s)}" placeholder="Dán link ảnh (https://…)" spellcheck="false"><label class="ad-btn ghost sm">Tải ảnh lên<input type="file" accept="image/*" data-cover hidden></label>${s ? '<button type="button" class="ad-btn ghost sm" data-a="cvclear">Dùng bìa mặc định</button>' : ''}</div><small class="ad-hint">Tỉ lệ khoảng 3:1, ví dụ 1200×400. Ảnh tải lên được thu nhỏ còn 900×300.</small></div>`;
-    if (ENUM[k] && ENUM[k].includes(s)) return `<select class="ad-in" ${d}>${ENUM[k].map((o) => `<option value="${o}" ${o === s ? 'selected' : ''}>${esc(k === 'skill' ? SKILL[o] + ' (' + o + ')' : o)}</option>`).join('')}</select>`;
+    if (ENUM[k] && (ENUM[k].includes(s) || (key === 'TOUR' && ENUM_NAME[k]))) return `<select class="ad-in" ${d}>${ENUM[k].includes(s) ? '' : '<option value="" selected>Chọn…</option>'}${ENUM[k].map((o) => `<option value="${o}" ${o === s ? 'selected' : ''}>${esc(k === 'skill' ? SKILL[o] + ' (' + o + ')' : ENUM_NAME[k] && ENUM_NAME[k][o] ? ENUM_NAME[k][o] : o)}</option>`).join('')}</select>`;
     if (k === 'kind' && KIND[s]) return `<span class="ad-ro">${esc(KIND[s])}</span>`;
     if (s.length > 70 || s.includes('\n') || LONG.includes(k)) return `<textarea class="ad-in ad-ta" rows="${Math.min(12, Math.max(2, Math.ceil(s.length / 90) + (s.split('\n').length - 1)))}" ${d}>${esc(s)}</textarea>`;
     return `<input class="ad-in${k === 'id' ? ' mono' : ''}" ${d} value="${esc(s)}"${k === 'id' ? ' spellcheck="false"' : ''}>`;
@@ -369,7 +374,7 @@
     const head = inlineTuple ? (lab || arr[0].map((x, i) => 'Cột ' + (i + 1))).slice(0, arr[0].length) : objs ? cols.map((c) => fieldLabel(key, path.concat(0), c)) : [lab ? lab[0] : 'Nội dung'];
     const addBtn = discs && discs.length > 1 ? `<div class="ad-add"><span>Thêm:</span>${discs.map((d) => `<button class="ad-btn ghost sm" data-a="add" data-from="${esc(d)}">${IC.plus} ${esc((sec && sec.disc === 'skill' ? SKILL[d] : KIND[d]) || d)}</button>`).join('')}</div>` : `<button class="ad-btn ghost sm" data-a="add">${IC.plus} Thêm ${esc(opt.one || (sec && sec.one) || 'mục')}</button>`;
     const searchBox = arr.length > 8 ? `<label class="ad-tsearch">${IC.search}<input data-filt='${esc(fid(key, path))}' placeholder="Lọc ${arr.length} mục…" value="${esc(filt[fid(key, path)] || '')}"></label>` : '';
-    const cell = (r, c) => { const v = r[c]; if (c === 'skill') return SKILL[v] || v; if (c === 'kind') return KIND[v] || v; if (typeof v === 'boolean') return v ? SVG('<path d="M5 12l5 5L20 7"/>', 16) : '–'; if (typeof v === 'number' && /price/i.test(c)) return A.money(v); if (c === 'a' && typeof v === 'number') return 'ABCDEFGH'[v] || v; return v == null ? '' : String(v).slice(0, 80); };
+    const cell = (r, c) => { const v = r[c]; if (c === 'skill') return SKILL[v] || v; if (c === 'kind') return KIND[v] || v; if (ENUM_NAME[c] && key === 'TOUR') return ENUM_NAME[c][v] || v; if (typeof v === 'boolean') return v ? SVG('<path d="M5 12l5 5L20 7"/>', 16) : '–'; if (typeof v === 'number' && /price/i.test(c)) return A.money(v); if (c === 'a' && typeof v === 'number') return 'ABCDEFGH'[v] || v; return v == null ? '' : String(v).slice(0, 80); };
     return `<div class="ad-tbl-wrap" data-key="${key}" data-path='${ap}'><div class="ad-tbar">${searchBox}<span class="ad-cnt">${rows.length}${fq ? '/' + arr.length : ''} mục</span>${addBtn}</div>
       <div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl"><thead><tr><th class="n">#</th>${head.map((h) => `<th>${esc(h)}</th>`).join('')}<th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
       ${rows.map(([r, i]) => {

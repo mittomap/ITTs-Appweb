@@ -48,6 +48,27 @@
     heroNote: 'Mỗi buổi khoảng 45 phút, gồm nhiều hoạt động ngắn làm lần lượt.'
   };
 
+  /* Tour hướng dẫn dùng app (src/js/tour.js): bé đồng hành dẫn học viên đi một vòng, tự chạy lần đầu vào Trang chủ,
+     xem lại bằng nút dấu hỏi trên thanh trên cùng. Mỗi bước chỉ vào một chỗ trên giao diện (at: mã trong A.TOUR_AT).
+     Chỗ không có trên màn hình đang dùng (vd. Tiến độ trên điện thoại) thì tự bỏ qua bước đó.
+     Trong lời: {be} = tên bé đang chọn, {pct} = mốc mở khóa buổi sau. */
+  A.TOUR = [
+    { at: 'center', title: 'Chào bạn, mình là {be}!', text: 'Mình dẫn bạn đi một vòng app, chưa tới 1 phút. Bấm Tiếp nhé.', mood: 'hi', on: true },
+    { at: 'resume', title: 'Học tiếp bài đang dở', text: 'Bấm đây để vào đúng buổi bạn đang học. Mỗi buổi gồm nhiều hoạt động ngắn, làm lần lượt từng trang.', mood: 'ok', on: true },
+    { at: 'buddy', title: 'Chọn bạn đồng hành', text: 'Mỗi bé một tính cách. Bé cổ vũ khi bạn làm đúng và nhắc bài khi bạn sai. Đổi bé lúc nào cũng được.', mood: 'hi', on: true },
+    { at: 'today', title: 'Việc hôm nay', text: 'App chia sẵn việc từng ngày đến ngày thi. Làm hết việc hôm nay là bạn đang đi đúng lộ trình.', mood: 'think', on: true },
+    { at: 'courses', title: 'Khóa học', text: 'Các khóa VSTEP, APTIS của bạn và danh sách buổi học. Làm đúng từ {pct}% là mở buổi sau.', mood: 'ok', on: true },
+    { at: 'practice', title: 'Luyện tập', text: 'Luyện riêng Nghe, Đọc, Viết, Nói và từng dạng câu. Câu làm sai tự vào Sổ câu sai để ôn lại.', mood: 'think', on: true },
+    { at: 'mock', title: 'Thi thử', text: 'Làm đề đủ kỹ năng, bấm giờ như thi thật. Xong có điểm quy đổi và lời giải từng câu.', mood: 'think', on: true },
+    { at: 'modules', title: 'Module khác', text: 'Học thêm từ vựng theo chủ đề, luyện gõ, nghe chép, nhìn tranh đoán từ, shadowing.', mood: 'ok', on: true },
+    { at: 'examreg', title: 'Đăng ký thi', text: 'Xem lịch thi, lệ phí và nộp hồ sơ đăng ký thi ngay trên app.', mood: 'ok', on: true },
+    { at: 'progress', title: 'Tiến độ', text: 'Xem bạn đã học tới đâu, kỹ năng nào mạnh, kỹ năng nào cần luyện thêm.', mood: 'think', on: true },
+    { at: 'stats', title: 'Chuỗi ngày và XP', text: 'Học mỗi ngày để giữ chuỗi, làm đúng để nhận XP. Bấm vào để xem lịch và chi tiết.', mood: 'combo', on: true },
+    { at: 'profile', title: 'Hồ sơ', text: 'Tên, ngày thi, mục tiêu mỗi ngày, bé đồng hành và giao diện sáng hoặc tối.', mood: 'ok', on: true },
+    { at: 'tutor', title: 'Hỏi Tutor', text: 'Vướng chỗ nào thì bấm vào bé ở góc này, ghi câu hỏi để Tutor trả lời.', mood: 'hi', on: true },
+    { at: 'help', title: 'Xem lại hướng dẫn', text: 'Cần xem lại thì bấm nút này. Chúc bạn học vui!', mood: 'win', on: true }
+  ];
+
   /* ---------- Đọc cài đặt (có giá trị dự phòng nếu bản nháp thiếu hoặc sai) ---------- */
   const DEF = JSON.parse(JSON.stringify({ RULES: A.RULES, PAYMENT: A.PAYMENT }));
   const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
