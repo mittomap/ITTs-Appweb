@@ -66,6 +66,16 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
     await p.click('[data-act="again"]'); await p.waitForTimeout(100);
     check(await p.locator('.dr-dots li.cur').count() === 1 && /0 XP/.test(await p.locator('.dr-pill.xp').innerText()), 'drill: replay resets');
     check(!errs.length, 'drill: no JS errors ' + errs.join(' | '));
+    /* Mở trước buổi chưa tới lượt: nút Mở trên thẻ buổi → hộp hỏi nhẹ → mở đúng buổi đó và vào học (mốc % chỉ là gợi ý) */
+    await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc/vstep-b1'); await p.waitForTimeout(400);
+    const lk = p.locator('.sess-side [data-locked]').first();
+    if (await lk.count()) {
+      await lk.click(); await p.waitForTimeout(250);
+      check(await p.locator('.dlg-skip [data-dlg="all"]').count() === 1, `skip ${vp.width}px: hộp hỏi mở trước có lựa chọn mở toàn bộ`);
+      await p.click('.dlg-skip [data-dlg="1"]'); await p.waitForTimeout(400);
+      const op = await p.evaluate(() => { const st = JSON.parse(localStorage.getItem('itts-app-v1') || '{}'); return { h: location.hash, o: Object.keys(st.openSes || {}) }; });
+      check(op.o.length === 1 && /\/buoi-/.test(op.h) && !errs.length, `skip ${vp.width}px: mở đúng buổi rồi vào học${errs.length ? ': ' + errs.join(' | ') : ''}`);
+    } else check(false, `skip ${vp.width}px: không thấy buổi chưa tới lượt trên trang khóa`);
     await p.close();
   }
   /* Trang quản trị: mở được, không trắng, không lỗi JS (cả bản chạy riêng như artifact quản trị: flag-standalone.js) */

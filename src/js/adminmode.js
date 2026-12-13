@@ -37,6 +37,8 @@
   }
   function close() { if (open) { open.remove(); open = null; document.body.classList.remove('adm-drawer-on'); } if (LK) { LK.on = false; LK.text = ''; LK.hl(false); } }
   A.onRendered = paint;
+  /* Mở ngăn soạn tại một mục cụ thể (vd. lời nhắc trong hộp thoại, không thuộc trang đang xem) */
+  A.adminEdit = (hash) => { if (A.adminMode()) drawer(hash); };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-admtog],[data-admedit],[data-admoff],[data-admclose]'); if (!b) return;
     if (b.dataset.admtog != null || b.dataset.admoff != null) {
