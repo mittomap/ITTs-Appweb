@@ -84,6 +84,11 @@
     S('promos', 'ed-row', 'Mã giới thiệu', 'Mã học viên nhập ở trang thanh toán, không phân biệt hoa thường. Giảm % tính trên tổng đơn (100 = miễn phí), Giảm thêm là số tiền trừ thêm, Hạn dùng dạng năm-tháng-ngày.', 'hi'),
     S('promos', 'ed-add', 'Tạo mã mới', 'Bấm Thêm, điền mã và mức giảm, nhớ bật Đang nhận mã. Muốn ngừng một mã thì tắt chứ không cần xóa, để còn tra đơn cũ.', 'think'),
 
+    /* Early bird */
+    C('early', F('EARLY', ['start']), 'Giờ bắt đầu', 'Năm-tháng-ngày giờ:phút theo giờ Việt Nam, giống nhau cho mọi người. Tới giờ này dải Early bird tự hiện trong app và trên website.', 'hi'),
+    C('early', F('EARLY', ['hours']), 'Diễn ra bao lâu', 'Số giờ ưu đãi. Hết giờ thì dải tự ẩn, trang thanh toán về giá thường.', 'think'),
+    C('early', F('EARLY', ['price']), 'Giá ưu đãi', 'Giá mỗi gói App tự học khi mua mới trong thời gian ưu đãi. 0 là miễn phí, đơn 0đ bỏ qua bước thanh toán.'),
+
     /* Ưu đãi khóa thêm */
     C('upsell', F('UPSELL', ['pct']), 'Mức giảm', 'Phần trăm giảm trên giá gói App tự học khi học viên đã có khóa mua thêm khóa được mời. 50 là trả một nửa.', 'hi'),
     C('upsell', F('UPSELL', ['course']), 'Khóa mời mua', 'Để Tự chọn thì app lấy khóa tiếp theo trong lộ trình của học viên (vd. đã có B1, B2 thì mời Luyện đề). Chọn một khóa cụ thể để mời mọi người cùng một khóa.', 'think'),
@@ -251,6 +256,7 @@
     payment: { name: 'Thanh toán', re: R('thanh-toan'), go: () => '#/thanh-toan' },
     plans: { name: 'Gói App tự học', re: R('goi-app'), go: () => '#/goi-app' },
     promos: { name: 'Mã giới thiệu', re: R('ma-gioi-thieu'), go: () => '#/ma-gioi-thieu' },
+    early: { name: 'Early bird', re: R('early-bird'), go: () => '#/early-bird' },
     upsell: { name: 'Gợi ý & ưu đãi khóa thêm', re: R('uu-dai-khoa-them'), go: () => '#/uu-dai-khoa-them' },
     buddy: { name: 'Một bé đồng hành', re: /^#\/ban-dong-hanh\/~[^/]+$/, go: () => '#/ban-dong-hanh/~cam' },
     examsessions: { name: 'Lịch thi', re: R('lich-thi'), go: () => '#/lich-thi' },

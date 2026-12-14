@@ -25,12 +25,13 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
       check(!gb.out.length && !bad.length, `sổ tay bằng ảnh: ${gb.imgs.length} ảnh, đủ ảnh và số chú thích${gb.out.length || bad.length ? ': ' + gb.out.concat(bad).join(' | ') : ''}`);
     }
     /* Tour hướng dẫn: mọi bước đang dùng phải tìm thấy chỗ để chỉ (thuộc tính data-tour-at) trên trang của nó.
+       Bước 'early' (dải Early bird) chỉ có khi đang có ưu đãi nên không kiểm ở đây.
        Lỗi ở đây nghĩa là giao diện vừa đổi làm mất chỗ tour chỉ vào: gắn lại data-tour-at hoặc sửa bước trong A.TOUR (docs/03 mục 11). */
     const TOUR_AT_PAGE = { home: '#/', courses: '#/khoa-hoc', course: '#/khoa-hoc/vstep-b1', lesson: '#/khoa-hoc/vstep-b1/buoi-4', practice: '#/luyen-tap', mock: '#/thi-thu', titles: '#/ho-so/danh-hieu' };
     const ONLY_WIDE = ['progress', 'lesson-nav']; /* chỗ chỉ có trên màn hình rộng */
     for (const [pg, route] of Object.entries(TOUR_AT_PAGE)) {
       await p.goto('about:blank'); await p.goto(BASE + route); await p.waitForTimeout(350);
-      const miss = await p.evaluate(([pg, wide]) => (window.App.TOUR || []).filter((s) => s.on !== false && (s.page || 'home') === pg && !['center', 'pick'].includes(s.at) && !(wide.includes(s.at) && innerWidth < 1024))
+      const miss = await p.evaluate(([pg, wide]) => (window.App.TOUR || []).filter((s) => s.on !== false && (s.page || 'home') === pg && !['center', 'pick', 'early'].includes(s.at) && !(wide.includes(s.at) && innerWidth < 1024))
         .map((s) => s.sel || s.at).filter((at) => ![...document.querySelectorAll(/^[\w-]+$/.test(at) ? `[data-tour-at="${at}"]` : at)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0)), [pg, ONLY_WIDE]);
       check(!miss.length, `tour ${pg} ${vp.width}px: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
     }

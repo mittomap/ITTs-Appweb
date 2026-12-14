@@ -1417,6 +1417,9 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .exp-note p{margin:0;flex:1}
 .exp-note.warn{background:#FFF7E6;border:1px solid #FDE2A8}
 .exp-note.bad{background:#FFF1EC;border:1px solid #FAD3C4}
+/* Dải Early bird (A.earlyBanner): thông báo .exp-note + đồng hồ .up-cd + nút */
+.eb-note{flex-wrap:wrap}.eb-note p{min-width:220px}.eb-note .eb-l{color:var(--redI);font-size:12px;text-transform:uppercase;letter-spacing:.3px;margin-right:4px}.eb-note .muted{font-size:13px}.eb-note .up-cd{align-self:center}
+@media (max-width:560px){.eb-note p{flex-basis:calc(100% - 40px)}.eb-note .btn{margin-left:auto}}
 .exp-note .btn{flex:none}
 @media (max-width:560px){.exp-note{flex-wrap:wrap}.exp-note .btn{width:100%}}
 .mod-trial.exp{background:#FFF1EC;border-color:#FAD3C4}

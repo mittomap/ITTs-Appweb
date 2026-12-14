@@ -34,6 +34,7 @@
     tutor: { name: 'Góc dưới: bé nhắn Tutor', side: 'left' },
     help: { name: 'Thanh trên: nút xem lại hướng dẫn' },
     owned: { name: 'Khóa học: các khóa đã sở hữu' },
+    early: { name: 'Trang chủ, Khóa học: dải Early bird (chỉ khi đang có ưu đãi)' },
     upsell: { name: 'Khóa học: thẻ ưu đãi mua thêm khóa' },
     reco: { name: 'Khóa học: khóa gợi ý ở mục Khóa học khác' },
     sessions: { name: 'Trang khóa: danh sách buổi' },

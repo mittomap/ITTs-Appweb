@@ -35,6 +35,7 @@ Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tươn
 | 13 | Thông báo nhắc học | Web push / email / Zalo OA: nhắc giữ streak, việc hôm nay trong Lộ trình, sắp hết hạn gói, đổi trạng thái hồ sơ thi, sắp tới ngày thi | `plan.js`, `streak.js`, `bubble.js` (đang có logic tình huống) |
 | 14 | Quản lý lịch thi | Công cụ cập nhật lịch thi định kỳ (nhập tay có người duyệt, ghi nguồn); tự ẩn đợt hết hạn nộp | `src/js/data/examreg.js`, admin mục Lịch thi |
 | 15 | Báo cáo cho trung tâm | Bảng điều khiển: học viên hoạt động, tỉ lệ hoàn thành buổi, điểm yếu theo dạng câu, doanh thu, phản ánh tồn | `admin.js` (Bảng điều khiển hiện đọc dữ liệu một máy) |
+| 15b | Early bird phía máy chủ | Hiện app tự tính giá Early bird theo đồng hồ của máy người mua (`A.early`, `A.orderCalc`). Khi nối thanh toán thật, máy chủ phải tự kiểm khung giờ `A.EARLY` (giờ máy chủ), giới hạn mỗi tài khoản một lần mỗi khóa và ghi đơn 0đ để chống chỉnh giờ máy hay mở nhiều tài khoản. | `src/js/account.js` (`A.early`), `src/js/views/checkout.js` |
 
 ## P2: Chất lượng học và thi
 

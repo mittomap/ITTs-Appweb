@@ -31,6 +31,27 @@
      Giá giảm áp ở trang thanh toán cho gói App tự học (không áp cho Combo có Mentor, không áp khi gia hạn). Sửa trong admin: Gói & giá › Ưu đãi khóa thêm. */
   A.UPSELL = { on: true, pct: 50, course: '', hours: 72, until: '', label: 'Chưa mua · Ưu đãi riêng cho bạn', text: 'Bạn đã có khóa trên app nên được giảm {pct}% khi mua thêm {khoa}.', btn: 'Mua giá ưu đãi',
     recoOn: true, reco: '', recoMax: 3, recoLabel: 'Gợi ý cho bạn', recoWhy: 'Bước tiếp theo trong lộ trình {kythi} của bạn', recoWhyPick: 'Trung tâm gợi ý cho bạn' };
+  /* Early bird: trong một khung giờ chung cho mọi người (start + hours), gói App tự học mua mới (không Combo có Mentor, không gia hạn)
+     có giá price (đồng, 0 = miễn phí). Trước giờ bắt đầu và sau khi hết giờ thì không hiện, không giảm. Website giới thiệu đọc đúng cấu hình này.
+     start: năm-tháng-ngày giờ:phút theo giờ Việt Nam (vd. 2026-12-15 20:00). Sửa trong admin: Gói & giá › Early bird. */
+  A.EARLY = { on: false, start: '', hours: 48, price: 0, label: 'Early bird', title: 'Mua app {gia} trong {gio} giờ', text: 'Gói App Tự học {gia} cho mọi khóa khi mua mới trong thời gian ưu đãi. Hết giờ là về giá thường.', btn: 'Chọn khóa {gia}' };
+  A.earlyStart = (s) => { const m = String(s || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?$/); return m ? Date.parse(`${m[1]}-${m[2]}-${m[3]}T${String(m[4] || 0).padStart(2, '0')}:${m[5] || '00'}:00+07:00`) : NaN; };
+  A.early = (at) => {
+    const E = A.EARLY || {}, t0 = A.earlyStart(E.start), h = +E.hours, now = at || Date.now();
+    if (E.on === false || isNaN(t0) || !(h > 0)) return null;
+    const end = t0 + h * 36e5; if (now < t0 || now >= end) return null;
+    const price = Math.max(0, Math.round(+E.price || 0)), gia = price ? A.money(price) : '0đ';
+    const fill = (x) => String(x || '').replace(/\{gia\}/g, gia).replace(/\{gio\}/g, h);
+    return { start: t0, end, price, label: fill(E.label) || 'Early bird', title: fill(E.title), text: fill(E.text), btn: fill(E.btn) || 'Chọn khóa' };
+  };
+  /* Giá Early bird của một gói khi mua mới (null = không áp) */
+  A.earlyPrice = (P, owned) => { const E = !owned && P && !P.mentorMonths && A.early(); return E && E.price < P.price ? E.price : null; };
+  /* Dải Early bird (Trang chủ, Khóa học): cùng kiểu thông báo .exp-note của app, đồng hồ đếm ngược .up-cd */
+  A.earlyBanner = () => {
+    const E = A.early(); if (!E) return '';
+    return `<div class="exp-note bad eb-note" data-tour-at="early"><span class="exp-ic" aria-hidden="true">${icon.sparkle(20)}</span><p><b class="eb-l">${esc(E.label)}</b> <b>${esc(E.title)}</b><br><span class="muted">${esc(E.text)}</span></p>${A.upCountdown(E.end)}<a class="btn btn-sm b-r" href="#/khoa-hoc">${esc(E.btn)}</a>${A.adminMode && A.adminMode() ? `<span class="c-offer-ed" role="button" tabindex="0" data-admat="#/early-bird" title="Sửa Early bird trong trình soạn">${icon.pen(13)} Sửa</span>` : ''}</div>`;
+  };
+
   /* Khóa gợi ý ở mục Khóa học khác (trang Khóa học): xếp lên đầu, có nhãn và lý do ngắn. reco = mã khóa cách nhau dấu phẩy (trung tâm tự chọn),
      để trống = các khóa chưa mua nằm sau khóa cao nhất đã có trong lộ trình mỗi kỳ thi (đi cho hết lộ trình). recoMax = tối đa bao nhiêu khóa. */
   A.bestLabel = () => (A.UI_TEXT || {}).bestLabel || 'Nên chọn';
