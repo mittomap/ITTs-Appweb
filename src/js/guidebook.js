@@ -92,6 +92,17 @@
     document.querySelectorAll('[data-gbwide]').forEach((g) => { g.setAttribute('aria-pressed', on); g.setAttribute('aria-label', gripTxt()); g.title = gripTxt(); });
   });
 
+  /* Mục lục bên trái luôn đưa trang đang xem (aria-current) vào giữa khung mục lục: khi mở bằng link, bấm trước/sau, bấm trong mục lục */
+  const syncToc = () => document.querySelectorAll('.gb-toc').forEach((t) => {
+    const a = t.querySelector('[aria-current=page]'); if (!a || t.dataset.gbsync === a.getAttribute('href')) return;
+    t.dataset.gbsync = a.getAttribute('href');
+    if (t.scrollHeight <= t.clientHeight + 2) return;
+    const top = a.getBoundingClientRect().top - t.getBoundingClientRect().top + t.scrollTop;
+    t.scrollTop = Math.max(0, top - (t.clientHeight - a.offsetHeight) / 2);
+  });
+  let gbSyncT = 0;
+  new MutationObserver(() => { cancelAnimationFrame(gbSyncT); gbSyncT = requestAnimationFrame(syncToc); }).observe(document.documentElement, { childList: true, subtree: true });
+
   /* Rê chuột, chạm, focus vào số: sáng cả ô trên ảnh lẫn dòng giải thích cùng số */
   const lit = (root, n) => { document.querySelectorAll('.gb .on[data-gbn]').forEach((e) => e.classList.remove('on')); if (root && n) root.querySelectorAll(`[data-gbn="${n}"]`).forEach((e) => e.classList.add('on')); };
   const pick = (e) => { const t = e.target.closest && e.target.closest('.gb-page [data-gbn]'); return t ? [t.closest('.gb-page'), t.dataset.gbn, t] : null; };
