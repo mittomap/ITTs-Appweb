@@ -409,3 +409,12 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Bây giờ:** mỗi tiêu chí là một dòng: chữ tiêu chí, bên phải là thanh chọn dạng viên `.sh-seg` (cùng mẫu với thanh chọn bé, chọn khóa gia hạn) gồm **Chắc chắn** (xanh) / **Chưa chắc** (vàng), bấm lại để bỏ chọn. Dưới là dòng gợi ý có icon bóng đèn “Nếu chưa chắc: …”, đậm hơn khi đã chọn Chưa chắc. Điện thoại: thanh chọn nằm ngay dưới tiêu chí, thẳng lề trái (không đủ chỗ đứng cạnh chữ).
 - **Sửa được:** tiêu chí và gợi ý ôn lại vẫn ở admin › buổi học › Tự đánh giá cuối buổi (hoặc Sửa trang này trên app). Chữ 2 nút và nhãn “Nếu chưa chắc:” ở admin › Cài đặt app › Quy tắc học (`selfYes`, `selfNo`, `selfTip`).
 - **File:** `src/js/views/lesson.js` (`selfPage`), `src/css/app.css` (`.self-row`, `.self-seg`, `.self-tip`), `src/js/data/settings.js`.
+
+## Early bird: giá ưu đãi chung trong một khung giờ (14/12/2026)
+- **Cấu hình** (`A.EARLY` ở account.js): `on`, `start` (năm-tháng-ngày giờ:phút, giờ Việt Nam), `hours` (mặc định 48), `price` (đồng, 0 = miễn phí), `label`, `title`, `text`, `btn` ({gia} = giá ưu đãi, {gio} = số giờ). Mặc định tắt.
+- **Khung giờ chung cho mọi người**: `A.early()` chỉ trả ưu đãi khi đang bật và giờ hiện tại nằm trong [start, start + hours). Trước giờ và sau giờ đều không hiện, không giảm. Không có kiểu "đếm ngược từ lúc mới thấy" để đồng hồ luôn trung thực.
+- **Áp giá** (`A.earlyPrice`, `A.orderCalc`): gói App tự học mua mới (không Combo có Mentor, không gia hạn) lấy giá Early bird; trùng ưu đãi khóa thêm thì lấy giá thấp hơn. Đơn 0đ đi đường "Không cần thanh toán" có sẵn.
+- **Hiện ở đâu**: dải `A.earlyBanner()` (kiểu `.exp-note` + đồng hồ `.up-cd` + nút) ở Trang chủ và đầu trang Khóa học; giá gạch + giá Early bird + đồng hồ trên thẻ khóa chưa mua (`A.planPrice`) và ở danh sách gói trang thanh toán. Hết giờ đồng hồ có sẵn tự vẽ lại trang, dải và giá giảm biến mất.
+- **Admin**: Gói & giá › **Early bird** (`#/early-bird`), có hướng dẫn quản trị 3 bước. Sửa trực tiếp trên app: bật Sửa trực tiếp tại giao diện, dải Early bird có nút "Sửa".
+- **Tour**: trang Khóa học thêm bước "Early bird" (chỉ hiện khi đang có ưu đãi, không có thì tour tự bỏ qua).
+- **Website giới thiệu** (repo itts-app-web-info) đọc `A.EARLY` khi đồng bộ, và đọc thêm bản đã xuất bản (`content-data.js` của app) ngay lúc người xem mở trang, nên bật trong admin rồi xuất bản là web hiện dải Early bird, không cần chờ đồng bộ.

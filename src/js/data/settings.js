@@ -96,6 +96,7 @@
     { page: 'home', at: 'help', title: 'Xem lại hướng dẫn', text: 'Trang nào cũng có nút này để xem lại hướng dẫn của trang đó. Muốn xem kỹ từng màn hình có ảnh thì mở Sổ tay hướng dẫn ở menu (trên điện thoại: trong Hồ sơ). Chúc bạn học vui!', mood: 'win', on: true },
 
     { page: 'courses', at: 'owned', title: 'Khóa của bạn', text: 'Mỗi thẻ là một khóa bạn đã có, kèm tiến độ. Bấm Vào khóa học để học tiếp.', mood: 'ok', on: true },
+    { page: 'courses', at: 'early', title: 'Early bird', text: 'Dải này chỉ hiện trong thời gian ưu đãi chung của trung tâm. Đồng hồ cho biết còn bao lâu, mua mới trong lúc này là được giá ưu đãi.', mood: 'combo', on: true },
     { page: 'courses', at: 'upsell', title: 'Ưu đãi mua thêm', text: 'Thẻ viền đỏ nét đứt là khóa bạn chưa mua. Đã có khóa nên bạn được giá ưu đãi khi học thêm khóa này.', mood: 'combo', on: true },
     { page: 'courses', at: 'reco', title: 'Khóa gợi ý', text: 'Khóa có nhãn Gợi ý là bước tiếp theo để bạn đi hết lộ trình. Bấm để xem bài học và lộ trình của khóa.', mood: 'think', on: true },
 

@@ -84,7 +84,9 @@
       const from = item && item.left > 0 ? item.end : d0(Date.now());
       /* Ưu đãi khóa thêm (A.UPSELL): khóa được mời, mua mới, gói App tự học (không Combo) thì trả giá giảm */
       const off = UP && UP.c.id === c.id && !item && !P.mentorMonths ? UP.pct : 0;
-      L.push({ k: 'app', id: P.id, name: P.name + (P.mentorMonths ? ` (App ${P.months} tháng + Mentor không giới hạn ${P.mentorMonths} tháng)` : ''), sub: (item ? 'Gia hạn khóa ' : 'Khóa ') + A.courseName(c) + (off ? ` · ưu đãi giảm ${off}%` : ''), price: off ? UP.price(P.price) : P.price, full: off ? P.price : 0, offer: off, months: P.months, mentorMonths: P.mentorMonths || 0, cid: c.id, course: A.courseName(c), renew: !!item, end: addM(from, P.months) });
+      /* Early bird (A.EARLY): gói App tự học mua mới trong khung giờ ưu đãi, lấy giá thấp hơn nếu trùng ưu đãi khóa thêm */
+      const ep = A.earlyPrice(P, !!item), eb = ep != null && ep < (off ? UP.price(P.price) : P.price);
+      L.push({ k: 'app', id: P.id, name: P.name + (P.mentorMonths ? ` (App ${P.months} tháng + Mentor không giới hạn ${P.mentorMonths} tháng)` : ''), sub: (item ? 'Gia hạn khóa ' : 'Khóa ') + A.courseName(c) + (eb ? ` · ${A.early().label}` : off ? ` · ưu đãi giảm ${off}%` : ''), price: eb ? ep : off ? UP.price(P.price) : P.price, full: eb || off ? P.price : 0, offer: eb ? 0 : off, early: eb, months: P.months, mentorMonths: P.mentorMonths || 0, cid: c.id, course: A.courseName(c), renew: !!item, end: addM(from, P.months) });
     });
     const P = combo ? { mentorMonths: 1 } : null;
     const MM = (A.MENTOR_MONTHLY || []).find((m) => m.id === S.mentor), MS = (A.MENTOR || []).find((m) => m.id === S.mentor && m.id !== 'combo');
@@ -184,7 +186,7 @@
         const k = A.findCourse(its[0].cid), it0 = acc.items.find((x) => x.cid === k.id);
         h += `<section class="stack"><div><h2 style="font-size:18px">${it0 ? 'Gia hạn khóa ' : 'Khóa '}${esc(A.courseName(k))}</h2><p class="muted" style="font-size:14px">${it0 ? (it0.left > 0 ? `Đang có đến ${A.fmtDate(it0.end)}, gói mới cộng thêm vào hạn này.` : `Đã hết hạn từ ${A.fmtDate(it0.end)}, gói mới tính từ hôm nay.`) : `${esc(k.targetName)} · ${k.sessions} buổi · hạn tính từ ngày mua`}</p></div>
           ${UPc(k, it0) ? `<div class="mup-ok co-offer"><span>${icon.sparkle(16)} Ưu đãi cho học viên đã có khóa: gói App tự học của khóa này giảm <b>${UPc(k, it0).pct}%</b>.</span>${A.upCountdown(UPc(k, it0).end, 'in-ok')}</div>` : ''}
-          <div class="sh-list">${(A.APP_PLANS || []).map((p) => { const U = UPc(k, it0), d = U && !p.mentorMonths; return opt('co-plan', { id: p.id, name: p.name, sub: p.sub, price: d ? `<s class="co-was">${A.money(p.price)}</s>${A.money(U.price(p.price))}` : p.price, best: p.best }, its[0].plan === p.id); }).join('')}</div></section>`;
+          <div class="sh-list">${(A.APP_PLANS || []).map((p) => { const U = UPc(k, it0), ep = A.earlyPrice(p, !!it0), d = U && !p.mentorMonths, np = ep != null ? Math.min(ep, d ? U.price(p.price) : p.price) : d ? U.price(p.price) : null; return opt('co-plan', { id: p.id, name: p.name, sub: p.sub, price: np != null ? `<s class="co-was">${A.money(p.price)}</s>${A.money(np)}` : p.price, best: p.best }, its[0].plan === p.id); }).join('')}</div></section>`;
       } else if (its.length > 1) {
         h += `<section class="stack"><div><h2 style="font-size:18px">${its.length} khóa học</h2><p class="muted" style="font-size:14px">Chọn gói cho từng khóa. Mỗi khóa có hạn riêng, tính từ ngày mua.</p></div>
           <div class="co-items">${its.map((it) => cartRow(it, 'co')).join('')}</div></section>`;

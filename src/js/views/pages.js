@@ -67,6 +67,7 @@
           <div class="acts"><a class="btn b-r" data-tour-at="resume" href="${A.url.lesson(ns.id)}">${ss.started ? 'Học tiếp' : 'Bắt đầu'} Buổi ${ns.no} →</a><a class="btn b-o" href="#/luyen-tap">Luyện tập</a></div></div>
         <div class="bd-stage" data-tour-at="buddy"><div class="bd-stage-top">${cam('hi', 112)}<p class="bd-bub">${A.buddyName()}: ${A.line('hi', new Date().getDate())}</p></div>${A.buddyChips('stage')}<a class="b-link bd-more" href="#/ho-so/ban-dong-hanh">Xem phong cách từng bé ›</a></div>
       </section>
+      ${A.earlyBanner()}
       ${A.planCard ? A.planCard() : ''}
       ${A.examRegReminder ? A.examRegReminder() : ''}
       ${A.accountCard()}
@@ -92,6 +93,7 @@
   /* Thẻ khóa: bìa (tranh, không chữ) + tên khóa (kỳ thi và trình độ chỉ ghi một lần ở đây) + trạng thái, khóa đã sở hữu có tiến độ */
   /* Giá khóa chưa mua: gói ngắn nhất làm giá chính, gói dài ghi bên dưới */
   A.planPrice = (c) => { const P = A.coursePlans(); if (!P.length) return '';
+    const EP = A.earlyPrice(P[0], c && c.owned); if (EP != null) { const E = A.early(); return `<b><s>${A.money(P[0].price)}</s>${A.money(EP)}<span class="pr-per"> / ${P[0].months} tháng</span></b><div class="pr-old pr-offer">${icon.sparkle(13)} ${esc(E.label)}: mọi gói App Tự học ${A.money(EP)}</div>${A.upCountdown(E.end)}`; }
     const U = c && A.upsell && A.upsell(); if (U && U.c.id === c.id) return `<b><s>${A.money(P[0].price)}</s>${A.money(U.price(P[0].price))}<span class="pr-per"> / ${P[0].months} tháng</span></b><div class="pr-old pr-offer">${icon.sparkle(13)} Giảm ${U.pct}% vì bạn đã có khóa trên app</div>${A.upCountdown(U.end)}`; const [a, ...r] = P; return `<b>${A.money(a.price)}<span class="pr-per"> / ${a.months} tháng</span></b>${r.length ? `<div class="pr-old">${r.map((p) => 'hoặc ' + A.money(p.price) + ' / ' + p.months + ' tháng').join(' · ')}</div>` : ''}`; };
   /* Thời lượng một buổi tự học: trung bình thời lượng các buổi đã soạn của khóa, chưa có thì 45 phút (mức chuẩn của một buổi handout) */
   A.lessonMins = (c) => { const L = (A.sessionsOf ? A.sessionsOf(c.id) : []).filter((s) => s.mins); return L.length ? Math.round(L.reduce((t, s) => t + s.mins, 0) / L.length / 5) * 5 : 45; };
@@ -176,7 +178,7 @@
       /* Khóa đang có thẻ ưu đãi ở mục Khóa đã sở hữu thì không lặp lại ở mục Khóa học khác */
       const UP = A.upsell && A.upsell(), mine = A.COURSES.filter((c) => c.owned), others = A.COURSES.filter((c) => !c.owned && !(UP && UP.c.id === c.id && A.coursePlans()[0])), other = others.filter((c) => ex === 'all' || c.exam === ex).map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map((x) => x[0]);
       const exams = ['all', ...new Set(others.map((c) => c.exam))];
-      return `<section class="stack"><div class="sec-h"><h2>Khóa đã sở hữu</h2><span class="muted" style="font-size:14px">${mine.length} khóa</span></div>
+      return `${A.earlyBanner()}<section class="stack"><div class="sec-h"><h2>Khóa đã sở hữu</h2><span class="muted" style="font-size:14px">${mine.length} khóa</span></div>
         <div class="grid g-own">${mine.map((c) => A.courseCardMini(c)).join('')}${A.upsellCard()}</div></section>
         <section class="stack"><div class="sec-h"><h2>Khóa học khác</h2><div class="filters" role="group" aria-label="Lọc theo kỳ thi">${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e === 'all' ? 'Tất cả' : e} <small>${e === 'all' ? others.length : others.filter((c) => c.exam === e).length}</small></button>`).join('')}</div></div>
         <div class="grid g-other">${other.map((c) => A.courseCard(c, false, RC.find((x) => x.c.id === c.id))).join('')}</div></section>`;
