@@ -1,9 +1,8 @@
-/* Cấu trúc menu và các mục của trang quản trị (chép từ SECTIONS trong src/admin/admin.js của admin cũ, giữ nguyên chữ).
-   Mỗi mục là một trang:
+/* SINH TỰ ĐỘNG từ admin cũ bằng npm run sync (scripts/sync-schema.mjs). Không sửa tay. */
+/* Cấu trúc menu và các mục của trang quản trị. Mỗi mục là một trang:
    - id là khóa dữ liệu (COURSES...): trang sửa chung cho khóa đó (bảng / biểu mẫu tự sinh theo dữ liệu)
    - có keys: trang gộp nhiều khóa dữ liệu
-   - id khác (dash, publish...): trang riêng, khai báo ở components/pages/registry.tsx
-   Thêm mục nội dung mới: thêm một dòng ở nhóm phù hợp, không cần viết trang mới. */
+   - id khác (dash, publish...): trang riêng, khai báo ở components/pages/Router.tsx */
 import type { IconName } from '@/components/ui/icons';
 
 export interface SectionItem {
@@ -63,6 +62,7 @@ export const SECTIONS: SectionGroup[] = [
       { id: 'mentor', name: 'Mentor', desc: 'Gói mentor theo buổi và theo tháng.', keys: ['MENTOR_PRICE', 'MENTOR', 'MENTOR_MONTHLY'] },
       { id: 'PROMOS', name: 'Mã giới thiệu', desc: 'Mã học viên nhập ở trang thanh toán (không phân biệt hoa thường). Giảm % là phần trăm tổng đơn (100 = đơn 0đ, bỏ qua bước thanh toán); Giảm thêm là số tiền trừ thêm. Hạn dùng dạng năm-tháng-ngày, để trống là không hạn. Tắt “Đang nhận mã” để ngừng.', cols: ['code', 'name', 'pct', 'amount', 'until', 'active'], one: 'mã' },
       { id: 'UPSELL', name: 'Gợi ý & ưu đãi khóa thêm', desc: 'Hai việc mời học viên học tiếp. (1) Gợi ý: mục Khóa học khác đưa các khóa gợi ý lên đầu, có nhãn và lý do ngắn (mặc định là các khóa còn lại trong lộ trình). (2) Ưu đãi: học viên đã có ít nhất 1 khóa thấy ở trang Khóa học, cạnh các khóa đã sở hữu, một thẻ mời mua thêm 1 khóa với giá giảm (viền nét đứt đỏ, giá gạch, khác hẳn thẻ đã mua). Bấm mua đi vào trang thanh toán với giá đã giảm. Giảm áp cho gói App tự học khi mua mới, không áp cho Combo có Mentor và khi gia hạn. Thẻ có đồng hồ đếm ngược: hết giờ thì thẻ ẩn và không còn giảm giá. Khóa mời mua để “Tự chọn” thì app lấy khóa tiếp theo trong lộ trình của kỳ thi học viên đang học. {khoa} = tên khóa, {pct} = mức giảm.' },
+      { id: 'EARLY', name: 'Early bird', desc: 'Ưu đãi chung cho mọi người trong một khung giờ: gói App tự học mua mới có giá ưu đãi (0 = miễn phí). Không áp cho Combo có Mentor và khi gia hạn. Chọn giờ bắt đầu và số giờ diễn ra rồi bật Đang chạy, xuất bản. Đúng giờ thì Trang chủ, trang Khóa học và trang thanh toán của app, cùng website giới thiệu, tự hiện dải Early bird có đồng hồ đếm ngược; hết giờ tự ẩn và về giá thường. {gia} = giá ưu đãi, {gio} = số giờ.' },
       { id: 'pricing', name: 'Giá module & tài khoản mẫu', desc: 'Giá module mặc định, mức giảm khi mua từ 2 module, khóa chính của tài khoản mẫu.', keys: ['MODULE_PRICE', 'MODULE_OFF', 'MAIN_COURSE'] }
     ] },
     { g: 'Đăng ký thi', ic: 'reg', items: [
@@ -100,11 +100,9 @@ export const SECTIONS: SectionGroup[] = [
       { id: 'publish', name: 'Xuất bản & sao lưu', ic: 'sys' },
       { id: 'history', name: 'Lịch sử thay đổi', ic: 'sys' }
     ] }
-];
+  ];
 
 export type Section = SectionItem & { g: string };
 export const SEC: Record<string, Section> = {};
 SECTIONS.forEach((g) => g.items.forEach((s) => { SEC[s.id] = { ...s, g: g.g, ic: s.ic || g.ic }; }));
 export const secOfKey = (k: string): Section | undefined => SEC[k] || Object.values(SEC).find((s) => s.keys && s.keys.includes(k));
-/** Các mục không phải khóa dữ liệu (trang riêng) */
-export const SPECIAL_PAGES = ['dash', 'guide', 'sotay', 'reports', 'pace', 'examregs', 'publish', 'history'] as const;

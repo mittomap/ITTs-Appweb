@@ -1,8 +1,9 @@
-/* Nhãn tiếng Việt cho trình sửa chung (chép từ src/admin/admin.js của admin cũ, giữ nguyên chữ).
+/* SINH TỰ ĐỘNG từ admin cũ bằng npm run sync (scripts/sync-schema.mjs). Không sửa tay. */
+/* Nhãn tiếng Việt cho trình sửa chung.
    - KEY_NAME: tên khóa dữ liệu; KEY_HELP: lời giải thích dưới tên
    - F: nhãn theo tên trường (dùng chung mọi khóa); KF: nhãn riêng theo khóa (cùng tên trường, nghĩa khác)
-   - TUPLES: nhãn cột cho dữ liệu dạng hàng (mảng) theo mẫu đường dẫn; MAPS: chỗ dữ liệu là map (khóa do người dùng đặt)
-   Đổi chữ trên trang quản trị: sửa ở đây. */
+   - TUPLES: nhãn cột cho dữ liệu dạng hàng (mảng) theo mẫu đường dẫn; MAPS: chỗ dữ liệu là map (khóa do người dùng đặt) */
+import { SECTIONS } from './sections';
 type Dict = Record<string, string>;
 const QT = ['Câu hỏi', 'Phương án', 'Đáp án đúng', 'Giải thích'];
 
@@ -34,6 +35,7 @@ export const KF: Record<string, Dict> = {
       drillWrong: 'Luyện theo dạng câu: câu sai vẫn được', drillBonus: 'Luyện nhanh 5 phút: thưởng khi xong', mockQ: 'Thi thử: mỗi câu đúng', mockDone: 'Thi thử: thưởng khi nộp đủ',
       odds: 'Nhà tiên tri: dự đoán tỷ lệ đậu (Trang chủ)', wScore: 'Trọng số: điểm các bài gần đây so với mốc mục tiêu', wProgress: 'Trọng số: tiến độ khóa', wHabit: 'Trọng số: học đều theo lịch (14 ngày gần nhất)', wTime: 'Trọng số: lộ trình kịp trước ngày thi',
       minTests: 'Số bài có chấm điểm tối thiểu để bé dự đoán', recent: 'Lấy bao nhiêu bài gần nhất để tính điểm', lv1: 'Mốc 1 (%): từ đây đổi sang câu thoại mức trung bình', lv2: 'Mốc 2 (%): câu thoại mức khá', lv3: 'Mốc 3 (%): câu thoại mức cao' },
+    EARLY: { on: 'Đang chạy (tắt để dừng ngay, dù chưa hết giờ)', start: 'Bắt đầu lúc: năm-tháng-ngày giờ:phút, giờ Việt Nam (vd. 2026-12-15 20:00)', hours: 'Diễn ra bao nhiêu giờ (48 = hai ngày)', price: 'Giá gói App tự học trong thời gian ưu đãi (đồng, 0 = miễn phí)', label: 'Nhãn ngắn (vd. Early bird)', title: 'Tiêu đề · {gia} = giá ưu đãi, {gio} = số giờ', text: 'Câu giải thích dưới tiêu đề', btn: 'Chữ trên nút' },
     UPSELL: { on: 'Đang mời mua (tắt để ẩn thẻ ưu đãi)', pct: 'Mức giảm (%): 50 là trả một nửa giá', hours: 'Đếm ngược: ưu đãi còn bao nhiêu giờ, tính từ lần đầu học viên thấy thẻ (0 = không đếm ngược)', until: 'Hoặc ngày kết thúc chung (năm-tháng-ngày, vd. 2027-01-31). Có ngày này thì dùng ngày này thay cho số giờ', course: 'Khóa mời mua', label: 'Nhãn trên thẻ', text: 'Lời mời · {khoa} = tên khóa, {pct} = mức giảm', btn: 'Chữ trên nút mua', recoOn: 'Gợi ý khóa ở mục Khóa học khác (xếp lên đầu, có nhãn và lý do)', reco: 'Khóa gợi ý do trung tâm chọn: mã khóa cách nhau dấu phẩy (vd. vstep-b2, vstep-ld). Để trống = tự gợi ý các khóa còn lại trong lộ trình', recoMax: 'Gợi ý tối đa bao nhiêu khóa', recoLabel: 'Nhãn khóa gợi ý', recoWhy: 'Lý do khi tự gợi ý theo lộ trình · {kythi} = VSTEP, APTIS', recoWhyPick: 'Lý do khi trung tâm tự chọn khóa' },
     PAYMENT: { bankName: 'Ngân hàng', accountNo: 'Số tài khoản', accountName: 'Chủ tài khoản', refPrefix: 'Tiền tố nội dung chuyển khoản', holdMins: 'Giữ đơn (phút)', methods: 'Cách thanh toán',
       on: 'Đang dùng', short: 'Tên ngắn (nút chọn)', name: 'Tên đầy đủ', sub: 'Hướng dẫn dưới nút', ic: 'Biểu tượng (bank, wallet, card)', id: 'Mã hệ thống (không đổi)' },
@@ -109,5 +111,4 @@ export const MAPS: string[] = ['COURSE_INFO', 'SYLLABUS', 'EXAMS', 'PATHS', 'LEV
 export const FIXED_KEYS: string[] = ['MODULES', 'BUDDIES', 'BUBBLES', 'BUBBLES.*', 'BUDDIES.*.lines', 'QTYPES'];
 
 /* Khóa dữ liệu có mục riêng trên menu thì lấy tên mục làm tên khóa (giống admin cũ) */
-import { SECTIONS } from './sections';
 SECTIONS.forEach((g) => g.items.forEach((s) => { if (!KEY_NAME[s.id] && /^[A-Z_]+$/.test(s.id)) KEY_NAME[s.id] = s.name; }));

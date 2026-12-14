@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 
 const PORT = 3123, URL0 = 'http://localhost:' + PORT, DIR = '.data-smoke';
 fs.rmSync(DIR, { recursive: true, force: true });
-const srv = spawn('npx', ['next', 'start', '-p', String(PORT)], { env: { ...process.env, DATA_DIR: DIR, NEXT_TELEMETRY_DISABLED: '1' }, stdio: 'ignore' });
+const srv = spawn('npx', ['next', 'start', '-p', String(PORT)], { env: { ...process.env, DATA_DIR: DIR, NEXT_TELEMETRY_DISABLED: '1' }, stdio: 'ignore', detached: true });
 const fail = [];
 try {
   for (let i = 0; i < 60; i++) { try { if ((await fetch(URL0 + '/api/content')).ok) break; } catch { /* chờ */ } await new Promise((r) => setTimeout(r, 500)); }
@@ -32,6 +32,6 @@ try {
   if (!js.includes('Smoke test')) fail.push('xuất bản: file content-data.js chưa có nội dung vừa sửa');
   console.log('Đã mở ' + (links.length + deep.length) + ' trang.');
   await b.close();
-} finally { srv.kill(); fs.rmSync(DIR, { recursive: true, force: true }); }
+} finally { try { process.kill(-srv.pid); } catch { /* đã tắt */ } fs.rmSync(DIR, { recursive: true, force: true }); }
 if (fail.length) { console.error('LỖI:\n  ' + fail.join('\n  ')); process.exit(1); }
 console.log('Smoke test admin Next.js: đạt');

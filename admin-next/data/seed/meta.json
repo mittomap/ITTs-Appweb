@@ -26,6 +26,7 @@
   "APP_PLANS",
   "PROMOS",
   "UPSELL",
+  "EARLY",
   "MENTOR",
   "MENTOR_MONTHLY",
   "MENTOR_PRICE",
@@ -75,6 +76,7 @@
   "tutor": "Góc dưới: bé nhắn Tutor",
   "help": "Thanh trên: nút xem lại hướng dẫn",
   "owned": "Khóa học: các khóa đã sở hữu",
+  "early": "Trang chủ, Khóa học: dải Early bird (chỉ khi đang có ưu đãi)",
   "upsell": "Khóa học: thẻ ưu đãi mua thêm khóa",
   "reco": "Khóa học: khóa gợi ý ở mục Khóa học khác",
   "sessions": "Trang khóa: danh sách buổi",
@@ -219,6 +221,10 @@
   "promos": {
    "name": "Mã giới thiệu",
    "go": "#/ma-gioi-thieu"
+  },
+  "early": {
+   "name": "Early bird",
+   "go": "#/early-bird"
   },
   "upsell": {
    "name": "Gợi ý & ưu đãi khóa thêm",

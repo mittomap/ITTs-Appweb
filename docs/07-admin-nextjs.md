@@ -16,8 +16,7 @@ Trang quản trị viết lại để chạy trên máy chủ thật. Code nằm
 ```sh
 cd admin-next
 npm install
-npm run seed          # xuất nội dung gốc của app (src/js/...) ra data/seed/*.json
-npm run sync-styles   # chép app.css, admin.css, studio.css, logo từ app sang
+npm run sync          # lấy từ app demo: cấu hình trình sửa (menu, nhãn, icon, khóa), nội dung gốc, CSS, logo
 npm run dev           # http://localhost:3000
 npm run build && NODE_PATH=$(npm root -g) npm run smoke   # mở mọi trang + thử sửa → lưu → xuất bản
 ```
@@ -44,10 +43,16 @@ admin-next/
   src/styles/legacy/    CSS chép từ app (KHÔNG sửa tay, chạy npm run sync-styles); admin-next.css: kiểu riêng
 ```
 
+**Đồng bộ với admin cũ.** Trong thời gian admin cũ (`admin.html`) còn dùng và các thread vẫn thêm tính năng vào đó,
+admin cũ là nguồn gốc của cấu hình: `npm run sync` sinh lại `keys.ts`, `sections.ts`, `labels.ts`, `slugs.ts`, `icons.tsx`
+(`scripts/sync-schema.mjs`), `data/seed/*` (`export-seed.mjs`) và `src/styles/legacy/*` (`sync-styles.mjs`). Không sửa tay các file này.
+**Mỗi lần thêm / đổi mục nội dung ở admin cũ thì chạy `npm run sync` trong `admin-next/` và đẩy cùng lần.**
+Khi bỏ hẳn admin cũ: xóa 3 script trên, từ đó sửa trực tiếp các file sinh ra.
+
 Nguyên tắc để dễ nâng cấp:
 
 - **Trình sửa chạy theo cấu hình.** Thêm nội dung mới cho app: thêm khóa ở `CONTENT_KEYS` (`src/lib/content/keys.ts` và `src/js/content.js` của app),
-  thêm một dòng mục ở `sections.ts`, nhãn ở `labels.ts`, chạy `npm run seed`. Không phải viết trang mới.
+  thêm mục ở `SECTIONS` và nhãn ở admin cũ (`src/admin/admin.js`), chạy `npm run sync`. Không phải viết trang mới.
 - **Giao diện dùng chung CSS với app.** Lớp `ad-*`, `dlg`, `toast`, `btn` giữ nguyên tên. Đổi kiểu ở app rồi `npm run sync-styles` là admin đổi theo.
 - **Giao diện không gọi thẳng kho dữ liệu.** Trình duyệt → `src/lib/api.ts` → `/api/content/*` → `ContentRepository`. Đổi sang Supabase chỉ viết lớp mới.
 - **URL giống admin cũ, bỏ dấu `#`**: `/khoa-hoc/0`, `/ban-dong-hanh/~cam/~lines`, `/thong-tin-ky-thi/vstep-format`, `/du-lieu/<KHÓA>`.

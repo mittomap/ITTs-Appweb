@@ -1,4 +1,5 @@
-/* Bộ line icon chung (nét 2, màu theo chữ), chép từ IC trong src/admin/admin.js. Thêm icon: thêm một dòng [đường vẽ, cỡ mặc định]. */
+/* SINH TỰ ĐỘNG từ admin cũ bằng npm run sync (scripts/sync-schema.mjs). Không sửa tay. */
+/* Bộ line icon chung (nét 2, màu theo chữ), lấy từ IC trong src/admin/admin.js. */
 const PATHS = {
   dash: ["<rect x=\"3\" y=\"3\" width=\"7\" height=\"9\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" rx=\"1.5\"/><rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" rx=\"1.5\"/><rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" rx=\"1.5\"/>", 18],
   course: ["<path d=\"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z\"/><path d=\"M4 19V5M8 7h7\"/>", 18],
