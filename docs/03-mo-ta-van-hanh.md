@@ -240,6 +240,7 @@ Sửa chữ chú thích, thứ tự cảnh trong `scripts/demo-video/scenes.js`.
 | Tình huống | Cách app xử lý |
 |---|---|
 | Thứ tự ưu tiên | Màn chọn bé là bước 1 của tour chính, không phải màn riêng, nên không chồng nhau. Mỗi lúc chỉ một tour; không tự chạy khi đang có hộp thoại, ngăn soạn admin hay đang chọn chỗ thêm bước. Mẹo lần đầu nằm trong câu hỏi, không che màn hình, nên đi cùng tour trang buổi học được. |
+| Trượt, cuộn trang hoặc bấm ra ngoài khi tour đang chạy (14/12/2026) | Trang bị khóa: chặn cuộn bằng chuột, chạm, phím (PageUp/Down, Home/End, mũi tên lên xuống, Space) và kéo thanh cuộn (lệch là kéo về chỗ cũ); lớp phủ chặn mọi cú bấm ngoài thẻ lời. Chỉ tour tự cuộn tới chỗ cần chỉ. Đổi cỡ cửa sổ, xoay máy: khung tô bám ngay không trượt theo hiệu ứng, rồi cuộn lại cho chỗ được chỉ nằm gọn. Thẻ lời trên điện thoại cao quá màn hình thì cuộn trong thẻ. Đóng tour là mở khóa. Áp dụng cho mọi tour dùng bộ máy `tour.js`: tour học viên, màn chọn bé, tour quản trị, nút Chỉ tôi làm. |
 | Vào thẳng một trang khác trước Trang chủ (link chia sẻ) | Trang đó chạy tour ngắn của nó; tour chính chạy khi lần đầu về Trang chủ. |
 | Học viên bấm Bỏ qua tour chính khi chưa qua nửa | Hiểu là không muốn tour: tour các trang khác không tự chạy nữa (vẫn mở bằng nút dấu hỏi). Mẹo lần đầu vẫn hiện vì nhẹ và đúng lúc cần. |
 | Bỏ ngang: đóng tab, tải lại, bấm quay lại của trình duyệt giữa tour | Chưa tính là đã xem, lần sau vào trang chạy lại từ đầu; bị cắt ngang 2 lần thì thôi tự chạy. Xem hết hoặc tự đóng thì ghi đã xem. |

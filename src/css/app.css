@@ -2597,3 +2597,6 @@ button.tt-card:hover{border-color:var(--line2)}
   .l-grip:hover i::before,.gb-grip:hover i::before{border-color:#fff}
   .gb-grip{cursor:pointer}.gb-wide .gb-grip{cursor:pointer}
 }
+/* Đang chạy tour: khóa cuộn trang (tour.js chặn chuột, chạm, phím); thẻ lời trên điện thoại quá cao thì cuộn bên trong thẻ */
+html.tour-lock,html.tour-lock body{overscroll-behavior:none}
+.tour.sheet .tour-card{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}

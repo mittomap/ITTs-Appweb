@@ -135,6 +135,19 @@
   const free = (at) => at === 'center' || at === 'pick'; /* bước giữa màn hình, không chỉ vào đâu */
   const usable = (L) => L.filter((s) => free(s.at) || tgt(s).length);
 
+  /* Khóa trang khi đang chạy tour: không cuộn được bằng chuột, chạm, phím hay kéo thanh cuộn (lệch là kéo về chỗ cũ), không bấm được
+     gì ngoài thẻ lời (lớp .tour-catch phủ kín). Chỉ tour tự cuộn tới chỗ cần chỉ. Thẻ lời quá cao so với màn hình thì cuộn được bên trong thẻ. */
+  let lockY = 0, lockX = 0, rsT = 0;
+  const inCard = (e) => card && e.target && e.target.nodeType === 1 && card.contains(e.target) && card.scrollHeight > card.clientHeight + 1;
+  const stopScroll = (e) => { if (root && !inCard(e) && e.cancelable) e.preventDefault(); };
+  const holdScroll = () => { if (!root || busy) return; if (Math.abs(scrollY - lockY) > 1 || Math.abs(scrollX - lockX) > 1) scrollTo(lockX, lockY); };
+  const pin = () => { lockY = scrollY; lockX = scrollX; };
+  /* Đổi cỡ cửa sổ, xoay máy: khung tô bám ngay (không trượt theo hiệu ứng), xong thì cuộn lại cho chỗ được chỉ nằm gọn trong màn hình */
+  const onResize = () => {
+    schedule();
+    clearTimeout(rsT);
+    rsT = setTimeout(async () => { if (!root || busy) return; const s = list[idx]; busy = true; await bring(free(s.at) ? [] : tgt(s)); busy = false; if (!root) return; pin(); snap(); }, 250);
+  };
   let root = null, hole = null, card = null, list = [], idx = 0, busy = false, raf = 0, ownNav = false, prevFocus = null, curPage = HOME, onlyNew = false, picking = false;
 
   function build() {
@@ -146,8 +159,10 @@
     document.body.appendChild(root); document.body.classList.add('tour-on');
     root.addEventListener('click', onClick);
     document.addEventListener('keydown', onKey, true);
-    addEventListener('resize', schedule); addEventListener('scroll', schedule, true);
+    addEventListener('resize', onResize); addEventListener('scroll', schedule, true); addEventListener('scroll', holdScroll);
+    addEventListener('wheel', stopScroll, { passive: false, capture: true }); addEventListener('touchmove', stopScroll, { passive: false, capture: true });
     addEventListener('hashchange', onHash);
+    document.documentElement.classList.add('tour-lock'); pin();
     requestAnimationFrame(() => root && root.classList.add('in'));
   }
 
@@ -231,7 +246,9 @@
     card.dataset.side = side;
     Object.assign(card.style, { left: x + 'px', top: y + 'px' });
   }
-  const schedule = () => { if (root && !raf && !busy) raf = requestAnimationFrame(place); };
+  const schedule = () => { if (root && !busy) snap(); };
+  /* Đặt lại ngay, không hiệu ứng trượt (dùng khi cửa sổ đổi cỡ hoặc khung bên trong cuộn) */
+  function snap() { if (!root || raf) return; root.classList.add('tour-noanim'); raf = requestAnimationFrame(() => { place(); requestAnimationFrame(() => { if (root && card.innerHTML) root.classList.remove('tour-noanim'); }); }); }
 
   async function go(i) {
     if (!root || busy || i < 0) return;
@@ -246,7 +263,7 @@
     const els = free(s.at) ? [] : tgt(s);
     await bring(els);
     if (!root) return;
-    busy = false; place();
+    pin(); busy = false; place();
     if (first) { await frame(); root.classList.remove('tour-noanim'); }
     card.classList.remove('swap');
     const nb = card.querySelector('.b-r[data-tour="next"]'); if (nb) nb.focus({ preventScroll: true });
@@ -267,7 +284,9 @@
     }
     const r = root; root = null; busy = false;
     document.removeEventListener('keydown', onKey, true);
-    removeEventListener('resize', schedule); removeEventListener('scroll', schedule, true); removeEventListener('hashchange', onHash);
+    removeEventListener('resize', onResize); removeEventListener('scroll', schedule, true); removeEventListener('scroll', holdScroll); clearTimeout(rsT);
+    removeEventListener('wheel', stopScroll, { capture: true }); removeEventListener('touchmove', stopScroll, { capture: true });
+    removeEventListener('hashchange', onHash); document.documentElement.classList.remove('tour-lock');
     document.body.classList.remove('tour-on');
     r.classList.remove('in'); r.classList.add('out');
     setTimeout(() => r.remove(), reduce() ? 0 : 260);
@@ -287,6 +306,7 @@
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish('closed'); return; }
     if (e.key === 'ArrowRight' && !e.target.closest('input,textarea')) { e.preventDefault(); go(idx + 1); return; }
     if (e.key === 'ArrowLeft' && !e.target.closest('input,textarea')) { e.preventDefault(); go(idx - 1); return; }
+    if (['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].includes(e.key) || (e.key === ' ' && !e.target.closest('button,input,textarea'))) { e.preventDefault(); return; } /* phím cuộn trang */
     if (e.key === 'Tab') { /* giữ focus trong thẻ */
       const f = [...card.querySelectorAll('button')]; if (!f.length) return;
       const a = f[0], z = f[f.length - 1];
