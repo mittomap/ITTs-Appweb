@@ -2498,7 +2498,7 @@ button.tt-card:hover{border-color:var(--line2)}
 @media (max-width:640px){.done-acts{flex-direction:column;align-items:stretch;width:100%;max-width:360px;margin-left:auto;margin-right:auto}.done-acts>.btn{justify-content:center}}
 .lock-msg{flex-wrap:nowrap}
 /* Sổ tay hướng dẫn bằng ảnh (src/js/guidebook.js): app #/so-tay và trang quản trị #/so-tay. Dùng lại thẻ .card, nút .btn, ô tìm .v-search, nút lọc .filters, lời bé .bd-say */
-.gb{display:flex;flex-direction:column;gap:16px}
+.gb{display:flex;flex-direction:column;gap:16px;position:relative;--gbpad:clamp(16px,3vw,32px)}
 .filters a.gb-tab{height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--mute);white-space:nowrap;display:flex;align-items:center;gap:8px;text-decoration:none}
 .filters a.gb-tab[aria-pressed=true]{background:var(--acT);border-color:var(--ac);color:var(--acI)}
 .gb-intro{padding:20px;display:flex;flex-direction:column;gap:14px}
@@ -2564,3 +2564,22 @@ button.tt-card:hover{border-color:var(--line2)}
 @media (max-width:640px){.gb-pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gb-pn .gb-up{grid-column:1/-1;order:3}.gb-pn .btn span{max-width:14ch}}
 @media (prefers-reduced-motion:reduce){.gb-mk,.gb-bd{transition:none}}
 .gb-pcard{justify-content:flex-start;gap:14px;text-decoration:none;color:var(--ink)}.gb-pcard>span{flex:1;min-width:0;display:flex;flex-direction:column}.gb-pcard>svg:first-child{color:var(--acI)}.gb-pcard:hover{border-color:var(--ac)}
+
+/* Sổ tay và menu trái: thanh cuộn cùng chuẩn thanh cuộn sidebar (.l-panel: mảnh, đỏ) */
+.gb-toc,.side{scrollbar-width:auto;scrollbar-color:auto}
+@supports not selector(::-webkit-scrollbar){.gb-toc,.side{scrollbar-width:thin;scrollbar-color:rgba(225,29,42,.55) transparent}}
+.gb-toc::-webkit-scrollbar,.side::-webkit-scrollbar{width:4px}.gb-toc::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:transparent}
+.gb-toc::-webkit-scrollbar-thumb,.side::-webkit-scrollbar-thumb{background:rgba(225,29,42,.55);border-radius:4px}.gb-toc::-webkit-scrollbar-thumb:hover,.side::-webkit-scrollbar-thumb:hover{background:var(--ac)}
+/* Sổ tay: núm ẩn/hiện menu bên trái (cùng hình núm .l-grip), nằm ở khe giữa menu và nội dung */
+.gb-grip{display:none}
+@media (min-width:1001px){
+  .gb-grip{display:block;position:absolute;top:0;bottom:0;left:calc(var(--gbpad) / -2 - 7px);width:14px;padding:0;margin:0;border:0;background:none;cursor:w-resize;z-index:6}
+  .gb-grip i{position:sticky;top:calc(50vh - 18px);display:block;width:12px;height:36px;margin:0 auto;border-radius:8px;background:var(--card);border:1px solid var(--line2);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+  .gb-grip i::before{content:"";position:absolute;left:3px;right:3px;top:12px;height:10px;background:repeating-linear-gradient(to bottom,var(--faint) 0 2px,transparent 2px 4px);border-radius:1px}
+  .gb-grip:hover i,.gb-grip:focus-visible i{border-color:#94A3B8}
+  .gb-wide .gb-grip{cursor:e-resize}.gb-wide .gb-grip i{height:44px;border-color:#94A3B8}
+  .gb-wide body:has(.gb) .side{display:none}
+  .gb-wide .content:has(.gb){max-width:1640px}
+  .gb-wide .gb-two{grid-template-columns:270px minmax(0,1fr)}.gb-wide .gb-toc{display:block}
+}
+@media print{.gb-grip{display:none!important}}

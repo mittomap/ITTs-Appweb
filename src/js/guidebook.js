@@ -62,14 +62,14 @@
     const toc = (cur) => `<nav class="gb-toc card" aria-label="Mục lục"><b class="gb-toc-h">${esc(B.name)}</b>${CH.map((c, ci) => `<div class="gb-ch">${ci + 1}. ${esc(c.title)}</div><ol>${c.pages.map((x) => `<li><a href="${esc(o.href(book, x.id))}"${cur && cur.id === x.id ? ' aria-current="page"' : ''}><span class="gb-no">${x._no}</span><span>${esc(fill(x.title))}</span></a></li>`).join('')}</ol>`).join('')}</nav>`;
     const print = o.print ? `<a class="btn btn-sm b-o" href="${esc(o.print(book))}" target="_blank" rel="noopener">${ic.share(16)} Bản in, PDF</a>` : '';
     if (!p) {
-      return `<div class="gb">${tabs}<section class="card gb-intro"><div><h2>${esc(B.name)}</h2><p class="muted">${esc(fill(B.intro))}</p></div>
+      return `<div class="gb">${grip()}${tabs}<section class="card gb-intro"><div><h2>${esc(B.name)}</h2><p class="muted">${esc(fill(B.intro))}</p></div>
         <div class="gb-find"><input class="v-search" type="search" data-gbq data-gbbook="${esc(book)}" placeholder="Tìm trong sổ tay, ví dụ: gia hạn, câu sai…" aria-label="Tìm trong sổ tay" value="${esc(o.q || '')}">${print}</div>
         <div data-gbres>${o.q ? A.gbSearch(book, o.q, o.href) : ''}</div></section>
         <div class="gb-chs">${CH.map((c, ci) => { const t = c.pages.map((x) => shots(x)[0]).find(Boolean);
           return `<section class="card gb-chc">${t ? `<img src="${esc(IMG() + t.img)}" alt="" loading="lazy" width="${t.w}" height="${t.h}">` : ''}<div><h3>${ci + 1}. ${esc(c.title)}</h3><ol>${c.pages.map((x) => `<li><a href="${esc(o.href(book, x.id))}"><span class="gb-no">${x._no}</span><span>${esc(fill(x.title))}</span></a></li>`).join('')}</ol></div></section>`; }).join('')}</div></div>`;
     }
     const k = flat.indexOf(p), prev = flat[k - 1], next = flat[k + 1], open = o.open && o.open(p);
-    return `<div class="gb">${tabs}<div class="gb-two">${toc(p)}<article class="card gb-page" data-gbpage="${esc(p.id)}">
+    return `<div class="gb">${grip()}${tabs}<div class="gb-two">${toc(p)}<article class="card gb-page" data-gbpage="${esc(p.id)}">
       <div class="gb-ph"><div><a class="gb-crumb" href="${esc(o.href(book))}">${esc(B.name)} › ${p._ch}. ${esc(p.chapter || '')}</a><h2><span class="gb-no">${p._no}</span> ${esc(fill(p.title))}</h2>${p.lead ? `<p class="muted gb-lead">${esc(fill(p.lead))}</p>` : ''}</div>
         ${open ? `<a class="btn btn-sm b-o" href="${esc(open)}"${/^https?:|\.html/.test(open) ? ' target="_blank" rel="noopener"' : ''}>${ic.next(16)} Mở màn hình này</a>` : ''}</div>
       ${body(p)}
@@ -79,6 +79,18 @@
         ${next ? `<a class="btn btn-sm b-r" href="${esc(o.href(book, next.id))}"><span>${esc(fill(next.title))}</span> ${ic.next(16)}</a>` : '<span></span>'}</nav>
     </article></div></div>`;
   };
+
+  /* Núm ẩn/hiện menu bên trái để đọc rộng (máy tính), cùng kiểu núm kéo sidebar "Nội dung khóa học" (.l-grip). Nhớ lựa chọn khi F5. */
+  const WK = 'itts-gbwide', wide = () => document.documentElement.classList.contains('gb-wide');
+  const gripTxt = () => (wide() ? 'Hiện lại menu bên trái' : 'Ẩn menu bên trái để đọc rộng hơn');
+  function grip() { return `<button type="button" class="gb-grip" data-gbwide aria-pressed="${wide()}" aria-label="${gripTxt()}" title="${gripTxt()}"><i></i></button>`; }
+  try { if (localStorage.getItem(WK) === '1') document.documentElement.classList.add('gb-wide'); } catch (e) {}
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-gbwide]'); if (!b) return;
+    const on = !wide(); document.documentElement.classList.toggle('gb-wide', on);
+    try { localStorage.setItem(WK, on ? '1' : '0'); } catch (x) {}
+    document.querySelectorAll('[data-gbwide]').forEach((g) => { g.setAttribute('aria-pressed', on); g.setAttribute('aria-label', gripTxt()); g.title = gripTxt(); });
+  });
 
   /* Rê chuột, chạm, focus vào số: sáng cả ô trên ảnh lẫn dòng giải thích cùng số */
   const lit = (root, n) => { document.querySelectorAll('.gb .on[data-gbn]').forEach((e) => e.classList.remove('on')); if (root && n) root.querySelectorAll(`[data-gbn="${n}"]`).forEach((e) => e.classList.add('on')); };

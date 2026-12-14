@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sổ tay hướng dẫn bằng ảnh</title>
 <meta name="claude:search" content="Sổ tay hướng dẫn bằng ảnh cho app học tiếng Anh: một cuốn cho học viên, một cuốn cho người quản trị. Mỗi trang là ảnh chụp thật của một màn hình, có số tròn đỏ đánh dấu từng chỗ và lời giải thích bên dưới. Giống sách hướng dẫn sử dụng có mục lục, in ra PDF được.">
@@ -10,10 +11,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Cùng bộ màu, chữ với app (src/css/app.css): nền xám nhạt, thẻ trắng bo 16px, đỏ The Tutors làm màu nhấn */
-:root{color-scheme:light dark;
-  --bg:light-dark(#F2F3F6,#14161B);--card:light-dark(#fff,#1E2128);--ink:light-dark(#12151C,#ECEEF2);--mute:light-dark(#454C5A,#A3A9B6);--faint:light-dark(#646B79,#8B92A0);
-  --line:light-dark(#DADDE3,#2E323B);--soft:light-dark(#ECEEF2,#2A2E37);--red:#E11D2A;--redI:light-dark(#B4141F,#FF7A82);--redT:light-dark(#FDECEC,#3A1D20);--amb:light-dark(#8A5200,#F2B85B);--ambT:light-dark(#FFF4E0,#33290F)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Sổ tay luôn nền sáng (cả khi máy để giao diện tối) cho dễ đọc và in */
+:root{color-scheme:light only;
+  --bg:#F2F3F6;--card:#fff;--ink:#12151C;--mute:#454C5A;--faint:#646B79;
+  --line:#DADDE3;--soft:#ECEEF2;--red:#E11D2A;--redI:#B4141F;--redT:#FDECEC;--amb:#8A5200;--ambT:#FFF4E0}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
@@ -26,8 +27,6 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .top{background:var(--card);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:14px;padding:18px 0 0}
 .brand img{height:38px;width:auto}
-:root[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand img{filter:invert(1) hue-rotate(180deg)}}
 .brand span{color:var(--faint);font-size:14px;border-left:1px solid var(--line);padding-left:14px}
 h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:22px 0 8px;font-weight:700;letter-spacing:-.01em}
 .sub{color:var(--mute);max-width:62ch;margin:0 0 22px}
