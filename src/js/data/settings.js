@@ -20,6 +20,10 @@
     skipOk: 'Mở {s}',
     skipBack: 'Học {prev} trước',
     skipAll: 'Mở toàn bộ buổi và phần của khóa',
+    /* Tự đánh giá cuối buổi: chữ trên 2 nút chọn của mỗi tiêu chí và nhãn trước gợi ý ôn lại (tiêu chí, gợi ý soạn trong từng buổi) */
+    selfYes: 'Chắc chắn',
+    selfNo: 'Chưa chắc',
+    selfTip: 'Nếu chưa chắc:',
     titleHint: 80, /* Danh hiệu: khóa đã học từ bao nhiêu % số buổi thì thẻ khóa nhắc "còn n buổi nữa là nhận danh hiệu..." */
     odds: { wScore: 55, wProgress: 20, wHabit: 10, wTime: 15, minTests: 2, recent: 6, lv1: 40, lv2: 70, lv3: 90 }
   };

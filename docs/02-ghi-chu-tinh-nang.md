@@ -403,3 +403,9 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Bản in/PDF** luôn nền trắng chữ tối, kể cả khi máy để giao diện tối.
 - **Sửa được:** admin › Hướng dẫn học viên › *Nội dung sổ tay bằng ảnh* (mỗi trang một dòng) và *Tên và lời mở đầu sổ tay*; trong app bật Chế độ sửa, Sửa trang này. Tour: bước Trợ giúp ở Trang chủ nhắc Sổ tay; tour admin chính có bước Sổ tay bằng ảnh.
 - **File:** `src/js/data/guidebook.js`, `src/js/data/guidebook-shots.js` (sinh ra), `src/js/guidebook.js` (vẽ dùng chung app/admin), `scripts/guidebook/` (chụp ảnh, xem README).
+
+## Tự đánh giá cuối buổi: nút chọn có chữ (14/12/2026)
+- **Lỗi cũ:** trang Tự đánh giá dùng bảng 4 cột (Tôi có thể… / Chắc chắn / Chưa chắc / Nếu chưa chắc). Trên điện thoại bảng bị chuyển thành khối và ẩn dòng tiêu đề, nên mỗi tiêu chí còn 2 nút tròn xếp dọc không có chữ, lệch và rớt hàng.
+- **Bây giờ:** mỗi tiêu chí là một dòng: chữ tiêu chí, bên phải là thanh chọn dạng viên `.sh-seg` (cùng mẫu với thanh chọn bé, chọn khóa gia hạn) gồm **Chắc chắn** (xanh) / **Chưa chắc** (vàng), bấm lại để bỏ chọn. Dưới là dòng gợi ý có icon bóng đèn “Nếu chưa chắc: …”, đậm hơn khi đã chọn Chưa chắc. Điện thoại: thanh chọn nằm ngay dưới tiêu chí, thẳng lề trái (không đủ chỗ đứng cạnh chữ).
+- **Sửa được:** tiêu chí và gợi ý ôn lại vẫn ở admin › buổi học › Tự đánh giá cuối buổi (hoặc Sửa trang này trên app). Chữ 2 nút và nhãn “Nếu chưa chắc:” ở admin › Cài đặt app › Quy tắc học (`selfYes`, `selfNo`, `selfTip`).
+- **File:** `src/js/views/lesson.js` (`selfPage`), `src/css/app.css` (`.self-row`, `.self-seg`, `.self-tip`), `src/js/data/settings.js`.

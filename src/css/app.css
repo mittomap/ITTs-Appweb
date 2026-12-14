@@ -2600,3 +2600,20 @@ button.tt-card:hover{border-color:var(--line2)}
 /* Đang chạy tour: khóa cuộn trang (tour.js chặn chuột, chạm, phím); thẻ lời trên điện thoại quá cao thì cuộn bên trong thẻ */
 html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .tour.sheet .tour-card{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+/* Tự đánh giá cuối buổi (14/12): mỗi tiêu chí một dòng, nút chọn dạng viên .sh-seg có chữ (Chắc chắn / Chưa chắc) nằm cùng hàng với tiêu chí; điện thoại xuống dòng gọn ngay dưới tiêu chí. Trước đây là bảng 4 cột, điện thoại ẩn tiêu đề cột nên 2 nút tròn mất chữ và rớt hàng */
+.self-list{display:flex;flex-direction:column}
+.self-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.self-row:first-child{border-top:0;padding-top:4px}
+.self-q{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.self-seg{align-self:center}
+.self-seg button{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.self-seg button[data-self$=":1"][aria-checked=true]{background:var(--grnT);color:var(--grnI)}
+.self-seg button[data-self$=":0"][aria-checked=true]{background:var(--ambT);color:#9A5B00}
+.self-tip{grid-column:1/-1;display:flex;gap:6px;align-items:flex-start;margin:0;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.self-tip>svg{flex:none;margin-top:2px}
+.self-tip b{font-weight:600}
+.self-row.unsure .self-tip{color:var(--ink2)}
+@media (max-width:640px){
+  .self-row{grid-template-columns:1fr}
+  .self-seg{justify-self:start}
+}
