@@ -392,10 +392,11 @@ Soát toàn bộ app học viên (38 trang) và admin (24 mục) ở máy tính 
 
 Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 
-## Sổ tay hướng dẫn bằng ảnh, bản thử (14/12/2026)
+## Sổ tay hướng dẫn bằng ảnh (14/12/2026)
 
-- Thay video giới thiệu: trang web `huong-dan/` gồm **Sổ tay học viên** (8 chương, 26 trang) và **Sổ tay quản trị** (chương Làm quen + các nhóm việc của Sổ tay công việc). Bản thử có mục lục đầy đủ và 4 trang mẫu: Trang chủ (máy tính + điện thoại), Học một buổi, Bảng điều khiển và menu, Sửa hoặc thêm câu trong một buổi học.
-- Mỗi trang: ảnh chụp thật, số tròn đỏ trên ảnh (khung đỏ quanh chỗ được chỉ), lời giải thích đánh số bên dưới; rê chuột hoặc chạm vào số thì sáng cả hai. Nút Mở màn hình này mở đúng trang trong app. In ra PDF được.
-- Không có chữ mới viết cứng cho chú thích: lấy từ tour học viên, tour quản trị, Sổ tay công việc (sửa trong admin). Câu mở đầu từng trang của cuốn học viên và chương Làm quen hiện còn ở `scripts/guidebook/book.js` (xem 04).
-- File: `scripts/guidebook/` (book.js, build.js, template.html, README.md).
-
+- **Mô tả:** thay video giới thiệu. Hai cuốn: **Sổ tay học viên** (8 chương, 30 trang: Bắt đầu, Khóa học và buổi học, Luyện tập, Thi thử, Module khác, Lộ trình và tiến độ, Hồ sơ và mua khóa, Đăng ký thi và hỗ trợ) và **Sổ tay quản trị** (7 chương, 24 trang: Làm quen, Soạn nội dung, Bán hàng và thanh toán, Học viên và kỳ thi, Cài đặt app, Bạn đồng hành và hướng dẫn, Lưu và xuất bản). 97 ảnh chụp thật.
+- **Mỗi trang:** câu mở đầu, nút Mở màn hình này, ảnh máy tính (và điện thoại với cuốn học viên) có số tròn đỏ, lời giải thích đánh số, mẹo cuối trang (lời bé), nút trang trước/sau và Mục lục. Rê chuột hoặc chạm vào số thì sáng cả ô trên ảnh lẫn dòng giải thích; bấm ảnh để phóng to (Esc đóng).
+- **Tra cứu:** trang mục lục chia chương, đánh số 1.1, 1.2…; ô tìm kiếm (không cần dấu) tìm trong tên trang, lời mở đầu và từng dòng giải thích; trên màn hình rộng có mục lục bên trái.
+- **Ở đâu:** app: menu **Sổ tay hướng dẫn** (`#/so-tay`, `#/so-tay/<trang>`), điện thoại: thẻ Sổ tay hướng dẫn trong Hồ sơ; admin: **Tổng quan › Sổ tay bằng ảnh** (`#/so-tay`, xem cả hai cuốn); bản in/PDF: `huong-dan/index.html`.
+- **Sửa được:** admin › Hướng dẫn học viên › *Nội dung sổ tay bằng ảnh* (mỗi trang một dòng) và *Tên và lời mở đầu sổ tay*; trong app bật Chế độ sửa, Sửa trang này. Tour: bước Trợ giúp ở Trang chủ nhắc Sổ tay; tour admin chính có bước Sổ tay bằng ảnh.
+- **File:** `src/js/data/guidebook.js`, `src/js/data/guidebook-shots.js` (sinh ra), `src/js/guidebook.js` (vẽ dùng chung app/admin), `scripts/guidebook/` (chụp ảnh, xem README).

@@ -2,7 +2,7 @@
    Chạy: python3 -m http.server 8765 (ở thư mục gốc), rồi node scripts/smoke-test.js  (cần Playwright) */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
-const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/buoi-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/tien-do', '#/ho-so', '#/ho-so/danh-hieu', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/y-chinh', '#/luyen-tap/dang-cau/hoi-thoai', '#/dang-ky-thi', '#/dang-ky-thi/moi', '#/thanh-toan/vstep-a2', '#/thanh-toan', '#/gio-hang', '#/ho-so/dang-ky-thi', '#/exam-reg/new'];
+const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/buoi-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/tien-do', '#/ho-so', '#/ho-so/danh-hieu', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/y-chinh', '#/luyen-tap/dang-cau/hoi-thoai', '#/dang-ky-thi', '#/dang-ky-thi/moi', '#/thanh-toan/vstep-a2', '#/thanh-toan', '#/gio-hang', '#/ho-so/dang-ky-thi', '#/exam-reg/new', '#/so-tay', '#/so-tay/trang-chu', '#/so-tay/mot-khoa'];
 (async () => {
   const b = await chromium.launch(); let fail = 0;
   const check = (c, msg) => { console.log((c ? 'ok   ' : 'FAIL ') + msg); if (!c) fail++; };
@@ -14,6 +14,16 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
       const split = await p.evaluate(() => [...document.querySelectorAll('#app p, #app div, #app li')].filter((e) => /flex|grid/.test(getComputedStyle(e).display) && e.getClientRects().length
         && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1) && [...e.children].some((c) => /^(B|STRONG|A|EM|I|S)$/.test(c.tagName))).map((e) => e.className + ': ' + e.textContent.trim().slice(0, 40)));
       check(!split.length, `${vp.width}px ${r}: không có dòng chữ bị vỡ thành cột${split.length ? ': ' + split.join(' | ') : ''}`); }
+    /* Sổ tay bằng ảnh: trang nào cũng có ảnh, file ảnh có thật, chỗ chỉ của mỗi dòng giải thích có trên ít nhất một ảnh (thiếu: chạy lại scripts/guidebook/build.js) */
+    if (vp.width > 1000) {
+      const gb = await p.evaluate(() => { const S = window.App.GUIDEBOOK_SHOTS || {}; const out = []; const imgs = new Set();
+        (window.App.GUIDEBOOK || []).filter((g) => g.on !== false).forEach((g) => { const f = S[g.id] || []; if (!f.length) out.push(g.id + ': chưa có ảnh'); f.forEach((x) => imgs.add(x.img));
+          (g.items || []).forEach((it) => { if (it[2] && !f.some((x) => x.marks[it[2]])) out.push(g.id + ': không thấy ' + it[2]); }); });
+        return { out, imgs: [...imgs] }; });
+      const bad = [];
+      for (const src of gb.imgs) { const r = await p.request.get(BASE.replace(/index\.html$/, '') + src); if (!r.ok()) bad.push(src); }
+      check(!gb.out.length && !bad.length, `sổ tay bằng ảnh: ${gb.imgs.length} ảnh, đủ ảnh và số chú thích${gb.out.length || bad.length ? ': ' + gb.out.concat(bad).join(' | ') : ''}`);
+    }
     /* Tour hướng dẫn: mọi bước đang dùng phải tìm thấy chỗ để chỉ (thuộc tính data-tour-at) trên trang của nó.
        Lỗi ở đây nghĩa là giao diện vừa đổi làm mất chỗ tour chỉ vào: gắn lại data-tour-at hoặc sửa bước trong A.TOUR (docs/03 mục 11). */
     const TOUR_AT_PAGE = { home: '#/', courses: '#/khoa-hoc', course: '#/khoa-hoc/vstep-b1', lesson: '#/khoa-hoc/vstep-b1/buoi-4', practice: '#/luyen-tap', mock: '#/thi-thu', titles: '#/ho-so/danh-hieu' };

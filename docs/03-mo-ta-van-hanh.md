@@ -216,7 +216,11 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 
 ## 10. Video giới thiệu app, Sổ tay hướng dẫn bằng ảnh
 
-**Video đang tạm dừng** theo yêu cầu, thay bằng **Sổ tay hướng dẫn bằng ảnh** (`huong-dan/`, sinh bằng `node scripts/guidebook/build.js`, chi tiết ở [scripts/guidebook/README.md](../scripts/guidebook/README.md)). Chữ chú thích lấy từ tour và Sổ tay công việc trong admin, vị trí số theo `data-tour-at`, nên khi đổi giao diện hay sửa tour chỉ cần chạy lại build. Build in ra chú thích nào không thấy trên màn hình để kiểm.
+**Video đang tạm dừng** theo yêu cầu, thay bằng **Sổ tay hướng dẫn bằng ảnh** (menu Sổ tay hướng dẫn trong app, Tổng quan › Sổ tay bằng ảnh trong admin, bản in `huong-dan/`). Chi tiết ở [scripts/guidebook/README.md](../scripts/guidebook/README.md).
+
+- Chữ sửa trong admin (Nội dung sổ tay bằng ảnh), xuất bản như nội dung khác.
+- **Ảnh không tự cập nhật.** Sau mỗi đợt đổi giao diện: `node scripts/guidebook/build.js` (cần server ở cổng 8765), kiểm dòng "không thấy", chạy smoke test, đẩy cả `huong-dan/` và `src/js/data/guidebook-shots.js`.
+- Khi đăng artifact app/admin phải kèm `huong-dan/img/*` (ảnh dùng trong trang sổ tay).
 
 Phần video cũ (giữ lại để dùng khi bật lại):
 

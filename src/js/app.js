@@ -10,7 +10,8 @@
     ['#/module', 'Module khác', 'grid', /^#\/module/, 'Module'],
     ['#/dang-ky-thi', 'Đăng ký thi', 'reg', /^#\/dang-ky-thi/, 'Đăng ký'],
     ['#/tien-do', 'Tiến độ', 'chart', /^#\/tien-do/],
-    ['#/ho-so', 'Hồ sơ', 'user', /^#\/ho-so/]
+    ['#/ho-so', 'Hồ sơ', 'user', /^#\/ho-so/],
+    ['#/so-tay', 'Sổ tay hướng dẫn', 'guide', /^#\/so-tay/]
   ];
   /* Sơ đồ URL: xem src/js/routes.js (tạo link bằng A.url.*). Link cũ (#/learn/v1, #/exam-reg...) tự chuyển sang link mới. */
   const ID = A.routeIds, D = decodeURIComponent;
@@ -41,6 +42,7 @@
     [/^#\/module\/shadowing(?:\/([^/]+))?$/, (m) => A.views.shadow(m[1] && D(m[1]))],
     [/^#\/module\/cau-mau(?:\/([^/]+))?$/, (m) => A.views.phrases(m[1] && D(m[1]))],
     [/^#\/tien-do$/, () => A.views.progress()],
+    [/^#\/so-tay(?:\/([\w-]+))?$/, (m) => A.views.guidebook(m[1] && D(m[1]))],
     [/^#\/ho-so(?:\/ban-dong-hanh)?$/, () => A.views.profile()],
     [/^#\/ho-so\/danh-hieu$/, () => A.views.titles()],
     [/^#\/gio-hang$/, () => A.views.cart()],
@@ -61,9 +63,9 @@
       <span class="bar"><i style="width:${pct}%"></i></span><span class="sc-go">${st.started ? 'Học tiếp' : 'Bắt đầu'} ${icon.next(16)}</span></a>`;
   }
   function shell(v, hash) {
-    const TA = { '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-    const navLinks = (cls) => NAV.filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so)$/.test(n[0])).map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span></a>`).join('');
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797180391" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797180391" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
+    const TA = { '#/so-tay': 'guidebook', '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
+    const navLinks = (cls) => NAV.filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so|so-tay)$/.test(n[0])).map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span></a>`).join('');
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797214603" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797214603" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px" data-tour-at="nav">${navLinks('nav-a')}</nav>
         ${sideResume()}${A.SHOW_ADMIN_LINK ? `<div class="side-dev"><a class="nav-a side-adm" href="admin.html" aria-label="Trang quản trị" title="Trang quản trị">${icon.gear(20)}<span>Trang quản trị</span></a></div>` : ''}</aside>

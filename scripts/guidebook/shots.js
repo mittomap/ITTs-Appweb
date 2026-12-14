@@ -1,0 +1,41 @@
+/* Chụp màn hình nào cho từng trang sổ tay (chữ của trang ở src/js/data/guidebook.js, sửa được trong admin).
+   Mặc định: trang của cuốn học viên chụp máy tính + điện thoại ở link "open" của trang; trang của cuốn quản trị chụp máy tính ở admin.html.
+   Khai báo riêng ở đây khi cần: mỗi phần tử là một ảnh
+     app: 'index.html' | 'admin.html'   route: '#/...'   query: '?tour=1'   vp: 'd' (máy tính) | 'm' (điện thoại)
+     click: bộ chọn Playwright hoặc danh sách, bấm lần lượt trước khi chụp   h: chiều cao khung (px, mặc định 800 / 844)
+     clip: { x, y, width, height } chỉ chụp một vùng   scroll: chỗ chỉ (như ô chỗ chỉ của dòng giải thích) cuộn lên đầu màn hình
+     ls: { khóa: giá trị } ghi vào localStorage trước khi mở
+   Ảnh điện thoại thuộc cùng nhóm với ảnh máy tính ngay trước nó; tiền tố "2|" ở chỗ chỉ nghĩa là nhóm ảnh thứ 2. */
+const A = 'index.html', AD = 'admin.html';
+const dm = (o) => [Object.assign({ vp: 'd' }, o), Object.assign({ vp: 'm' }, o)];
+const RE = 'button:has-text("Làm lại cả phần")';
+module.exports = {
+  'chon-be': [...dm({ query: '?tour=1', route: '#/' }), { route: '#/', vp: 'd' }],
+  'chuoi-ngay': dm({ route: '#/', click: '[data-streak]' }),
+  'tren-dien-thoai': [{ route: '#/', vp: 'm' }],
+  'mo-truoc': dm({ route: '#/khoa-hoc/vstep-b1', click: 'button:has-text("Mở Buổi 5")' }),
+  'hoc-mot-buoi': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4', click: RE }),
+  'dang-hoat-dong': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4', click: RE }),
+  'het-phan': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4' }),
+  'so-tay-buoi': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4', click: 'button:has-text("Sổ tay")' }),
+  'luyen-nhanh': [...dm({ route: '#/luyen-tap/luyen-nhanh' }), ...dm({ route: '#/luyen-tap/luyen-nhanh', click: 'button:has-text("Bắt đầu")' })],
+  'de-luyen': [...dm({ route: '#/luyen-tap/doc/de-4' }), ...dm({ route: '#/luyen-tap/doc/de-4', click: 'button:has-text("Bắt đầu")' })],
+  'tu-vung': [...dm({ route: '#/module/tu-vung' }), ...dm({ route: '#/module/tu-vung/so-tay' })],
+  'nhin-tranh': [{ route: '#/module/nhin-tranh', vp: 'd' }, { route: '#/module/shadowing', vp: 'd' }, { route: '#/module/cau-mau', vp: 'd' }],
+  'nha-tien-tri': dm({ route: '#/', click: 'text=Dựa vào gì?', scroll: 'odds' }),
+  'dang-ky-thi': [...dm({ route: '#/dang-ky-thi' }), ...dm({ route: '#/dang-ky-thi/moi' })],
+  'hoi-tutor': dm({ route: '#/', click: '[data-tour-at="tutor"]' }),
+  /* cuốn quản trị */
+  'sua-cau-trong-buoi': [{ app: AD, route: '#/tong-quan', vp: 'd', clip: { x: 0, y: 0, width: 560, height: 440 } }, { app: AD, route: '#/soan/khoa-hoc/vstep-b1/0/1/2', vp: 'd' }],
+  'dan-handout': [{ app: AD, route: '#/soan/khoa-hoc/vstep-b1/0/1/2', vp: 'd' }, { app: AD, route: '#/soan/khoa-hoc/vstep-b1/0/1/2', vp: 'd', click: 'button:has-text("Nhập nhiều câu")' }],
+  'tao-buoi': [{ app: AD, route: '#/soan/khoa-hoc/vstep-b1/0/0', vp: 'd' }],
+  'sua-tren-app': [{ app: A, route: '#/khoa-hoc/vstep-b1', vp: 'd', ls: { 'itts-admin-mode': '1' } }, { app: A, route: '#/khoa-hoc/vstep-b1', vp: 'd', ls: { 'itts-admin-mode': '1' }, click: ['[data-admedit]'] }],
+  'luyen-tap': [{ route: '#/luyen-tap', vp: 'd', h: 1300 }, { route: '#/luyen-tap', vp: 'm' }],
+  'thi-thu': [{ route: '#/thi-thu', vp: 'd', h: 1100 }, { route: '#/thi-thu', vp: 'm' }],
+  'de-luyen-tap': [{ app: AD, route: '#/soan/luyen-tap/reading/0/0', vp: 'd' }, { app: AD, route: '#/soan/luyen-tap/reading/0/0', vp: 'd', scroll: 'st-strip' }],
+  'mot-khoa': [{ route: '#/khoa-hoc/vstep-b1', vp: 'd', h: 1250 }, { route: '#/khoa-hoc/vstep-b1', vp: 'm' }],
+  'uu-dai': [{ app: AD, route: '#/uu-dai-khoa-them', vp: 'd', h: 1100 }],
+  'tai-khoan-nhan-tien': [{ app: AD, route: '#/thanh-toan', vp: 'd', h: 1200 }],
+  'quy-tac-hoc': [{ app: AD, route: '#/quy-tac-hoc', vp: 'd', h: 1200 }],
+  'ban-dong-hanh': [{ app: AD, route: '#/ban-dong-hanh/~cam', vp: 'd', h: 1300 }]
+};

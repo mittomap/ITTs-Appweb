@@ -89,7 +89,7 @@
     { page: 'home', at: 'nav', title: 'Các khu của app', text: 'Khóa học, Luyện tập, Thi thử, Module, Đăng ký thi. Lần đầu mở mỗi khu, mình sẽ chỉ thêm vài chỗ cần biết.', mood: 'ok', on: true },
     { page: 'home', at: 'stats', title: 'Chuỗi ngày và XP', text: 'Học mỗi ngày để giữ chuỗi, làm đúng để nhận XP. Bấm vào để xem chi tiết.', mood: 'combo', on: true },
     { page: 'home', at: 'tutor', title: 'Cần hỏi thì bấm mình', text: 'Vướng chỗ nào, bấm vào mình ở góc này để ghi câu hỏi cho Tutor.', mood: 'hi', on: true },
-    { page: 'home', at: 'help', title: 'Xem lại hướng dẫn', text: 'Trang nào cũng có nút này để xem lại hướng dẫn của trang đó. Chúc bạn học vui!', mood: 'win', on: true },
+    { page: 'home', at: 'help', title: 'Xem lại hướng dẫn', text: 'Trang nào cũng có nút này để xem lại hướng dẫn của trang đó. Muốn xem kỹ từng màn hình có ảnh thì mở Sổ tay hướng dẫn ở menu (trên điện thoại: trong Hồ sơ). Chúc bạn học vui!', mood: 'win', on: true },
 
     { page: 'courses', at: 'owned', title: 'Khóa của bạn', text: 'Mỗi thẻ là một khóa bạn đã có, kèm tiến độ. Bấm Vào khóa học để học tiếp.', mood: 'ok', on: true },
     { page: 'courses', at: 'upsell', title: 'Ưu đãi mua thêm', text: 'Thẻ viền đỏ nét đứt là khóa bạn chưa mua. Đã có khóa nên bạn được giá ưu đãi khi học thêm khóa này.', mood: 'combo', on: true },

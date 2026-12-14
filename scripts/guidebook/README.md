@@ -1,26 +1,37 @@
 # Sổ tay hướng dẫn bằng ảnh
 
-Thay cho video giới thiệu (đang tạm dừng): hai cuốn sổ tay dạng trang web, **Sổ tay học viên** và **Sổ tay quản trị**. Mỗi trang là ảnh chụp thật một màn hình, số tròn đỏ chỉ vào từng chỗ, lời giải thích bên dưới. Rê chuột (hoặc chạm) vào số thì sáng cả ô trên ảnh lẫn dòng giải thích. In ra PDF được (mỗi trang sổ tay một trang giấy).
+Hai cuốn sổ tay có ảnh chụp thật từng màn hình, số tròn đỏ chỉ vào từng chỗ, lời giải thích đánh số bên dưới:
 
-- Kết quả: `huong-dan/index.html` + `huong-dan/img/` (SINH RA, không sửa tay). Trên GitHub Pages: `/huong-dan/`.
-- `book.js`: mục lục hai cuốn, trang nào có ảnh, chụp màn hình nào, bấm gì trước khi chụp.
-- `template.html`: giao diện sổ tay (cùng màu, chữ Lexend với app).
-- `build.js`: mở app bằng Chromium, đọc chữ, chụp, ghép.
+- **Sổ tay học viên** (8 chương, 30 trang): đọc trong app ở menu **Sổ tay hướng dẫn** (`#/so-tay`; trên điện thoại: thẻ Sổ tay hướng dẫn trong trang Hồ sơ).
+- **Sổ tay quản trị** (7 chương, 24 trang): đọc trong trang quản trị ở **Tổng quan › Sổ tay bằng ảnh** (`admin.html#/so-tay`). Trang này cũng xem được cuốn học viên.
+- **Bản in, PDF**: `huong-dan/index.html` (cả hai cuốn, mỗi trang sổ tay một trang giấy). Nút "Bản in, PDF" trong app mở bản này.
 
-## Chữ lấy từ đâu (sửa trong admin)
+## Chữ ở đâu (sửa trong admin)
 
-Số chú thích và lời giải thích **không viết trong code sổ tay**: lấy từ
-- tour học viên (`A.TOUR`, admin › Hướng dẫn học viên › Tour hướng dẫn),
-- tour quản trị (`A.ADMIN_TOUR`, admin › Hướng dẫn người quản trị),
-- Sổ tay công việc (`A.ADMIN_GUIDES`): tên việc, "Khi nào cần", các bước. Các chương của cuốn quản trị (trừ chương Làm quen) sinh từ các nhóm việc này.
+- Nội dung từng trang: `src/js/data/guidebook.js` (`A.GUIDEBOOK`, khóa nội dung `GUIDEBOOK`). Admin › Hướng dẫn học viên › **Nội dung sổ tay bằng ảnh**; trong app bật Chế độ sửa rồi bấm Sửa trang này trên trang sổ tay.
+- Tên cuốn, dành cho ai, lời mở đầu: `A.GUIDEBOOK_BOOKS` (admin › **Tên và lời mở đầu sổ tay**).
+- Mỗi trang: `book` (hoc-vien / quan-tri), `chapter`, `id` (dùng cho link và tên ảnh), `title`, `lead`, `items` = [tiêu đề, lời giải thích, chỗ chỉ], `tip`, `open` (link màn hình).
+- **Chỗ chỉ** (ô thứ ba của mỗi số):
+  - tên `data-tour-at` (vd `continue`), hoặc
+  - `text:Chữ trên màn hình` (phần tử nhỏ nhất chứa chữ), `box:Chữ` (thẻ bao quanh chữ đó), `css:bộ chọn`;
+  - tiền tố `2|` = chỉ tìm trong nhóm ảnh thứ 2 của trang;
+  - để trống = dòng giải thích không có số trên ảnh (hiện chấm).
+  - `{pct}` trong chữ thay bằng % hoạt động cần làm để qua buổi, `{be}` bằng tên bé.
 
-Vị trí số trên ảnh lấy theo đúng chỗ tour chỉ vào (`data-tour-at`). Sửa trong admin, xuất bản (thay `content-data.js`), chạy lại build là sổ tay đổi theo.
-
-## Chạy lại sau khi đổi giao diện
+## Ảnh: chụp lại sau khi đổi giao diện
 
 ```bash
-python3 -m http.server 8765 &      # ở thư mục gốc
-node scripts/guidebook/build.js     # in ra số chú thích mỗi ảnh, chỗ nào không thấy trên màn hình
+python3 -m http.server 8765 &          # ở thư mục gốc
+node scripts/guidebook/build.js         # tất cả trang
+ONLY=trang-chu,mot-khoa node scripts/guidebook/build.js   # vài trang
 ```
 
-Thêm trang có ảnh: trong `book.js` thêm `tour`, `lead`, `shots` cho trang đó (xem chú thích đầu file).
+Build chạy `scripts/build.sh`, đọc sổ tay từ app, chụp từng trang (máy tính + điện thoại cho cuốn học viên), tìm vị trí từng chỗ chỉ, rồi ghi:
+- `huong-dan/img/<id>-<n>.jpg` (xóa ảnh không dùng),
+- `src/js/data/guidebook-shots.js` (ảnh nào, kích thước, vị trí số theo %; SINH RA, không sửa tay),
+- `huong-dan/index.html` từ `template.html`,
+rồi chạy `build.sh` lần nữa. Build in ra chỗ chỉ nào không thấy trên ảnh; `scripts/smoke-test.js` cũng báo lỗi nếu thiếu ảnh hoặc thiếu số.
+
+Trang cần chụp khác mặc định (bấm gì trước, cuộn, khung cao hơn, cắt một vùng, nhiều ảnh): khai báo trong `shots.js` (chú thích đầu file).
+
+Thêm trang mới: thêm trong admin (hoặc `guidebook.js`), rồi nhờ người phụ trách kỹ thuật chạy build để có ảnh. Trang chưa có ảnh vẫn hiện chữ.

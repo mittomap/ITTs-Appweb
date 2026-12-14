@@ -1,91 +1,101 @@
-/* Dựng Sổ tay hướng dẫn bằng ảnh vào thư mục huong-dan/ (index.html + img/).
-   1. Mở app và trang quản trị bằng Chromium, đọc chữ tour (A.TOUR, A.ADMIN_TOUR) và Sổ tay công việc (A.ADMIN_GUIDES).
-   2. Chụp từng màn hình khai báo trong book.js (độ nét gấp đôi), ghi lại vị trí các chỗ tour chỉ vào để đánh số.
-   3. Ghép vào template.html: số chú thích là chữ HTML đè lên ảnh (nét ở mọi cỡ, in được), không vẽ vào ảnh.
-   Chạy (ở thư mục gốc): python3 -m http.server 8765 & node scripts/guidebook/build.js
-   Biến BASE đổi địa chỉ app (mặc định http://localhost:8765/). */
-const fs = require('fs'), path = require('path');
+/* Chụp ảnh cho Sổ tay hướng dẫn bằng ảnh.
+   1. Đóng gói app (scripts/build.sh) để ảnh đúng giao diện mới nhất.
+   2. Đọc chữ sổ tay (A.GUIDEBOOK, A.GUIDEBOOK_BOOKS) từ app, chụp từng trang theo shots.js (độ nét gấp đôi, JPEG),
+      tìm vị trí từng "chỗ chỉ" của các dòng giải thích trên ảnh.
+   3. Ghi src/js/data/guidebook-shots.js (ảnh + vị trí số), huong-dan/img/*.jpg và bản in huong-dan/index.html (cả hai cuốn, in ra PDF được),
+      rồi đóng gói lại để app có dữ liệu ảnh mới.
+   Chạy ở thư mục gốc: python3 -m http.server 8765 &  node scripts/guidebook/build.js
+   Biến ONLY=ma-trang,ma-trang chỉ chụp lại vài trang (giữ ảnh các trang khác). */
+const fs = require('fs'), path = require('path'), { execSync } = require('child_process');
 const { chromium } = require('playwright');
-const BOOK = require('./book.js');
+const SHOTS = require('./shots.js');
 const ROOT = path.resolve(__dirname, '../..'), OUT = path.join(ROOT, 'huong-dan'), IMG = path.join(OUT, 'img');
+const DATA = path.join(ROOT, 'src/js/data/guidebook-shots.js');
 const BASE = (process.env.BASE || 'http://localhost:8765/').replace(/\/?$/, '/');
-const LIVE = 'https://mittomap.github.io/ITTs-Appweb/'; /* nút "Mở màn hình này" trỏ tới bản đang chạy */
+const ONLY = (process.env.ONLY || '').split(',').filter(Boolean);
 const VP = { d: { width: 1280, height: 800 }, m: { width: 390, height: 844 } };
-const SKIP_AT = ['center', 'pick'];
+
+/* Tìm phần tử của một "chỗ chỉ" (chạy trong trang) */
+function findAt(spec) {
+  const W = innerWidth, H = innerHeight;
+  const vis = (e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < H && r.right > 0 && r.left < W && cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity !== 0; };
+  const area = (e) => { const r = e.getBoundingClientRect(); return r.width * r.height; };
+  const byText = (t) => {
+    const n = (s) => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(), want = n(t);
+    const L = [...document.querySelectorAll('body *:not(script):not(style)')].filter((e) => !(e.closest('svg')) && n(e.textContent).includes(want) && vis(e));
+    L.sort((a, b) => area(a) - area(b)); return L[0] || null;
+  };
+  let el = null;
+  if (/^text:/.test(spec)) el = byText(spec.slice(5));
+  else if (/^box:/.test(spec)) { const t = byText(spec.slice(4)); el = t && t.closest('.sess-row, .card, .dlg, article, li, section, [class*="card"], [class*="-item"], .tour-card, aside'); }
+  else if (/^css:/.test(spec)) { try { el = [...document.querySelectorAll(spec.slice(4))].find(vis) || null; } catch (e) { el = null; } }
+  else el = [...document.querySelectorAll(`[data-tour-at="${spec}"]`)].find(vis) || null;
+  return el;
+}
 
 (async () => {
-  fs.rmSync(IMG, { recursive: true, force: true }); fs.mkdirSync(IMG, { recursive: true });
-  fs.copyFileSync(path.join(ROOT, 'assets/logo.png'), path.join(IMG, 'logo.png'));
+  console.log('Đóng gói app...'); execSync('./scripts/build.sh', { cwd: ROOT, stdio: 'inherit' });
+  fs.mkdirSync(IMG, { recursive: true });
+  let old = {}; try { const m = fs.readFileSync(DATA, 'utf8').match(/GUIDEBOOK_SHOTS = (\{[\s\S]*\});/); old = m ? JSON.parse(m[1]) : {}; } catch (e) { old = {}; }
   const browser = await chromium.launch();
-  const ctxFor = (vp) => browser.newContext({ viewport: VP[vp], deviceScaleFactor: 2, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh', isMobile: vp === 'm', hasTouch: vp === 'm' });
-
-  /* 1. Chữ từ app (đã gồm nội dung đã xuất bản trong content-data.js) */
+  const ctxFor = (vp, h) => browser.newContext({ viewport: { width: VP[vp].width, height: h || VP[vp].height }, deviceScaleFactor: 2, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh', isMobile: vp === 'm', hasTouch: vp === 'm' });
   const c0 = await ctxFor('d'), p0 = await c0.newPage();
   await p0.goto(BASE + 'index.html#/'); await p0.waitForTimeout(800);
-  const D = await p0.evaluate(() => ({ TOUR: App.TOUR, ADMIN_TOUR: App.ADMIN_TOUR, GUIDES: App.ADMIN_GUIDES, pct: App.RULES.unlockPct }));
+  const D = await p0.evaluate(() => ({ pages: App.GUIDEBOOK, books: App.GUIDEBOOK_BOOKS, pct: App.RULES.unlockPct }));
   await c0.close();
-  const fill = (s) => String(s || '').replace(/\{be\}/g, 'Bé Cam').replace(/\{pct\}/g, D.pct);
-
-  /* Cuốn quản trị: thêm các chương sinh từ Sổ tay công việc */
-  const qt = BOOK.books.find((b) => b.id === 'quan-tri');
-  const groups = [];
-  D.GUIDES.forEach((g, i) => { if (g.on === false) return; let ch = groups.find((x) => x.title === g.group); if (!ch) groups.push(ch = { title: g.group, pages: [] });
-    const extra = qt.guidePages[i] || {};
-    ch.pages.push({ id: extra.id || 'viec-' + (i + 1), title: g.title, guide: i, lead: g.when, shots: extra.shots }); });
-  qt.chapters = qt.chapters.concat(groups);
-
-  /* 2. Chụp và đánh số */
-  const stepsOf = (pg) => {
-    if (pg.tour) { const src = pg.tour === 'main' || /^(soan|guide)/.test(pg.tour) ? D.ADMIN_TOUR : D.TOUR;
-      return src.filter((s) => s.on !== false && (s.page || 'home') === pg.tour && !SKIP_AT.includes(s.at)).map((s) => ({ title: fill(s.title), text: fill(s.text), at: s.at, sel: s.sel })); }
-    if (pg.guide != null) return (D.GUIDES[pg.guide].steps || []).map((t) => ({ text: fill(t) }));
-    return [];
-  };
-  let shotNo = 0;
-  for (const book of BOOK.books) for (const ch of book.chapters) for (const pg of ch.pages) {
-    if (!pg.shots) continue;
-    pg.items = stepsOf(pg);
-    pg.figs = [];
-    for (const sh of pg.shots) {
-      const ctx = await ctxFor(sh.vp), p = await ctx.newPage();
-      p.on('pageerror', (e) => console.log('  [lỗi trang]', e.message));
-      await p.goto(BASE + sh.app + sh.route); await p.waitForTimeout(1300);
-      /* đóng thông báo nổi (nhắc gia hạn...) để ảnh gọn */
-      await p.evaluate(() => document.querySelectorAll('[data-t="hide"]').forEach((x) => x.offsetParent && x.click())); await p.waitForTimeout(300);
-      for (const c of [].concat(sh.click || [])) { await p.locator(c).first().click(); await p.waitForTimeout(700); } /* thao tác trước khi chụp (vd. mở một câu) */
-      const want = pg.items.map((it, i) => {
-        if (sh.marks.tour) return it.at === 'custom' ? it.sel : it.at ? `[data-tour-at="${it.at}"]` : null;
-        const a = (sh.marks.at || [])[i]; return a ? `[data-tour-at="${a}"]` : null;
-      });
-      const clip = sh.clip || { x: 0, y: 0, width: VP[sh.vp].width, height: VP[sh.vp].height }; /* clip: chỉ chụp một vùng (px) */
-      const marks = await p.evaluate(([want, C]) => {
-        const W = innerWidth, H = innerHeight, out = [];
-        want.forEach((sel, i) => {
-          if (!sel) return;
-          const el = [...document.querySelectorAll(sel)].find((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < H && r.right > 0 && r.left < W && getComputedStyle(e).visibility !== 'hidden'; });
-          if (!el) return;
-          const r = el.getBoundingClientRect(), x = Math.max(0, r.left), y = Math.max(0, r.top), x2 = Math.min(W, r.right), y2 = Math.min(H, r.bottom);
-          const cx = Math.max(x, C.x), cy = Math.max(y, C.y), cx2 = Math.min(x2, C.x + C.width), cy2 = Math.min(y2, C.y + C.height);
-          if (cx2 <= cx || cy2 <= cy) return;
-          out.push({ n: i + 1, x: (cx - C.x) / C.width * 100, y: (cy - C.y) / C.height * 100, w: (cx2 - cx) / C.width * 100, h: (cy2 - cy) / C.height * 100 });
+  const out = {}; let miss = 0;
+  for (const pg of D.pages) {
+    if (pg.on === false) continue;
+    if (ONLY.length && !ONLY.includes(pg.id)) { if (old[pg.id]) out[pg.id] = old[pg.id]; continue; }
+    const app = pg.book === 'quan-tri' ? 'admin.html' : 'index.html';
+    const list = SHOTS[pg.id] || (pg.book === 'quan-tri' ? [{ app, route: pg.open || '#/tong-quan', vp: 'd' }] : [{ app, route: pg.open || '#/', vp: 'd' }, { app, route: pg.open || '#/', vp: 'm' }]);
+    const ats = (pg.items || []).map((it) => it[2]).filter(Boolean);
+    const figs = []; let g = 0;
+    for (const [k, sh0] of list.entries()) {
+      const sh = Object.assign({ app }, sh0); if (sh.vp !== 'm') g++;
+      const ctx = await ctxFor(sh.vp, sh.h), p = await ctx.newPage();
+      p.on('pageerror', (e) => console.log(`  [${pg.id}] lỗi trang:`, e.message));
+      if (sh.ls) { await p.goto(BASE + sh.app); await p.evaluate((o) => Object.entries(o).forEach(([a, b]) => localStorage.setItem(a, b)), sh.ls); }
+      await p.goto(BASE + sh.app + (sh.query || '') + (sh.route || '')); await p.waitForTimeout(1300);
+      await p.evaluate(() => document.querySelectorAll('[data-t="hide"]').forEach((x) => x.offsetParent && x.click())); await p.waitForTimeout(250);
+      for (const c of [].concat(sh.click || [])) { try { await p.locator(c).first().click({ timeout: 4000 }); } catch (e) { console.log(`  [${pg.id}] không bấm được ${c}`); } await p.waitForTimeout(800); }
+      if (sh.scroll) { await p.evaluate(([f, s]) => { const el = new Function('return ' + f)()(s) || document.querySelector(/^[\w-]+$/.test(s) ? `[data-tour-at="${s}"]` : s.replace(/^css:/, '')); if (el) { el.scrollIntoView({ block: 'start' }); scrollBy(0, -90); } }, [findAt.toString(), sh.scroll]); await p.waitForTimeout(300); }
+      /* Mục menu admin nằm dưới khung nhìn: cuộn menu tới mục đó (menu cuộn riêng, trang không đổi) */
+      await p.evaluate((ats) => ats.map((a) => a.replace(/^\d+\|/, '')).filter((a) => /^m-/.test(a)).forEach((a) => { const el = document.querySelector(`[data-tour-at="${a}"]`); if (el) { const r = el.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) el.scrollIntoView({ block: 'center' }); } }), ats);
+      const vw = VP[sh.vp].width, vh = sh.h || VP[sh.vp].height;
+      const clip = sh.clip || { x: 0, y: 0, width: vw, height: vh };
+      const marks = await p.evaluate(([f, ats, C, g]) => {
+        const find = new Function('return ' + f)(), o = {};
+        ats.forEach((full) => {
+          const m = full.match(/^(\d+)\|(.*)$/); if (m && +m[1] !== g) return;
+          const el = find(m ? m[2] : full); if (!el) return;
+          const r = el.getBoundingClientRect(), x = Math.max(r.left, C.x), y = Math.max(r.top, C.y), x2 = Math.min(r.right, C.x + C.width), y2 = Math.min(r.bottom, C.y + C.height);
+          if (x2 - x < 2 || y2 - y < 2) return;
+          const q = (v) => Math.round(v * 100) / 100;
+          o[full] = [q((x - C.x) / C.width * 100), q((y - C.y) / C.height * 100), q((x2 - x) / C.width * 100), q((y2 - y) / C.height * 100)];
         });
-        return out;
-      }, [want, clip]);
-      const file = `${pg.id}-${++shotNo}.jpg`;
-      await p.screenshot({ path: path.join(IMG, file), type: 'jpeg', quality: 82, clip });
-      const miss = want.map((s, i) => s && !marks.some((m) => m.n === i + 1) ? i + 1 : 0).filter(Boolean);
-      console.log(`${file}: ${marks.length} chú thích${miss.length ? ' (không thấy trên màn hình này: ' + miss.join(', ') + ')' : ''}`);
-      pg.figs.push({ img: 'img/' + file, vp: sh.vp, w: clip.width, h: clip.height, marks, open: LIVE + sh.app + sh.route });
+        return o;
+      }, [findAt.toString(), ats, clip, g]);
+      const file = `${pg.id}-${k + 1}.jpg`;
+      await p.screenshot({ path: path.join(IMG, file), type: 'jpeg', quality: 80, clip });
+      figs.push({ img: 'huong-dan/img/' + file, vp: sh.vp, w: clip.width, h: clip.height, marks });
       await ctx.close();
     }
-    delete pg.shots;
+    const lost = ats.filter((a) => !figs.some((f) => f.marks[a]));
+    miss += lost.length;
+    console.log(`${pg.id}: ${figs.length} ảnh, ${ats.length - lost.length}/${ats.length} số${lost.length ? '  · không thấy: ' + lost.join(' ; ') : ''}`);
+    out[pg.id] = figs;
   }
   await browser.close();
-
-  /* 3. Ghép trang */
-  const data = { books: BOOK.books.map((b) => ({ id: b.id, name: b.name, who: b.who, intro: b.intro, chapters: b.chapters.map((c) => ({ title: c.title, pages: c.pages.map((p) => ({ id: p.id, title: p.title, lead: p.lead || '', items: p.items || null, figs: p.figs || null, guide: p.guide != null })) })) })) };
+  fs.writeFileSync(DATA, '/* SINH RA bởi scripts/guidebook/build.js: ảnh và vị trí số chú thích của Sổ tay bằng ảnh ([trái, trên, rộng, cao] theo % ảnh). Không sửa tay. */\nwindow.App.GUIDEBOOK_SHOTS = ' + JSON.stringify(out) + ';\n');
+  /* Ảnh cũ không còn dùng thì xóa */
+  const used = new Set(Object.values(out).flat().map((f) => path.basename(f.img)));
+  fs.readdirSync(IMG).forEach((f) => { if (/\.jpg$/.test(f) && !used.has(f)) fs.unlinkSync(path.join(IMG, f)); });
+  /* Bản in: cả hai cuốn trong một trang, dữ liệu nhúng sẵn */
   const tpl = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
-  const json = JSON.stringify(data).replace(/</g, '\\u003c');
+  const json = JSON.stringify({ books: D.books, pages: D.pages.filter((x) => x.on !== false), shots: out, pct: D.pct }).replace(/</g, '\\u003c');
   fs.writeFileSync(path.join(OUT, 'index.html'), tpl.replace('/*__DATA__*/null', json));
-  console.log('Xong: huong-dan/index.html');
+  fs.copyFileSync(path.join(ROOT, 'assets/logo.png'), path.join(IMG, 'logo.png'));
+  console.log(`Xong: ${Object.keys(out).length} trang, ${used.size} ảnh${miss ? `, ${miss} chỗ chỉ không thấy (sửa ô chỗ chỉ hoặc shots.js)` : ''}. Đóng gói lại...`);
+  execSync('./scripts/build.sh', { cwd: ROOT, stdio: 'inherit' });
 })();

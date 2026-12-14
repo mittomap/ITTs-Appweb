@@ -330,6 +330,7 @@
       const p = store.get().profile;
       return `<section class="card pad row" style="justify-content:flex-start;gap:18px"><span class="avatar">${esc((p.name || 'B').trim().charAt(0).toUpperCase())}</span><div><h2 style="font-size:22px">${esc(p.name || 'Học viên The Tutors')}</h2><p class="muted">Mục tiêu VSTEP ${esc(p.target)} · ${store.get().xp} XP</p>${A.titles ? A.titles.chip() : ''}</div></section>
       ${A.titles ? A.titles.profileCard() : ''}
+      <a class="card pad row gb-pcard" href="#/so-tay">${A.icon.guide(22)}<span><b>Sổ tay hướng dẫn</b><small class="muted">Ảnh chụp từng màn hình của app, đánh số chỗ cần biết</small></span>${A.icon.next(18)}</a>
       ${A.accountTable()}${A.orderHistory ? A.orderHistory() : ''}
       ${A.examRegCard ? A.examRegCard() : ''}
       <section class="card pad stack" id="buddy"><div><h2 style="font-size:18px">Chọn bạn đồng hành</h2><p class="muted" style="font-size:14px">Bạn đồng hành khen, chọc và động viên bạn trong bài học, tập viết và thi thử. Mỗi bé một giọng, đổi lúc nào cũng được. Bạn có thể đặt tên riêng cho bé, tên mới hiện ở mọi lời thoại (lưu trên máy này).</p></div>${A.buddyCards()}</section>

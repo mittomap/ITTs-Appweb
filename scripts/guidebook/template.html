@@ -54,7 +54,7 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:22px 0 8px;font-weig
 .toc .ch{font-weight:600;font-size:14.5px;margin:14px 0 4px}
 .toc .ch:first-child{margin-top:0}
 .toc a,.toc .soon{display:flex;gap:8px;font-size:14px;line-height:1.4;padding:6px 8px;border-radius:8px;text-decoration:none}
-.toc a{color:var(--ink);background:var(--redT)}
+.toc a{color:var(--ink)}.toc a:hover{background:var(--redT)}
 .toc a:hover{text-decoration:underline}
 .toc .soon{color:var(--faint)}
 .toc .no{flex:none;width:2.4em;color:var(--faint);font-variant-numeric:tabular-nums}
@@ -92,7 +92,8 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:22px 0 8px;font-weig
 .items li{display:flex;gap:12px;padding:10px 12px;border-radius:12px;cursor:default}
 .items li.on{background:var(--redT)}
 .items .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;margin-top:1px}
-.items .n.off{background:var(--soft);color:var(--mute)}
+.items .n.off{background:none}.items .n.off::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
+.tip{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;padding:12px 14px;border-radius:12px;background:var(--ambT);color:var(--ink);font-size:15px}.tip svg{color:var(--amb);margin-top:3px}
 .items b{display:block;font-size:15.5px;line-height:1.35;margin-bottom:2px}
 .items span{font-size:15px;color:var(--mute);line-height:1.5}
 .items.steps span{color:var(--ink)}
@@ -111,7 +112,7 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:22px 0 8px;font-weig
     <div class="brand"><img src="img/logo.png" alt="The Tutors" width="152" height="38"><span>Hướng dẫn sử dụng app</span></div>
     <h1>Sổ tay hướng dẫn bằng ảnh</h1>
     <p class="sub">Ảnh chụp thật từng màn hình, số tròn đỏ chỉ vào chỗ cần biết, lời giải thích ngay bên dưới. Chọn cuốn phù hợp với bạn.</p>
-    <p class="note"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg><span>Bản thử để duyệt hình thức: mục lục đã đủ, trang tô đỏ trong mục lục là trang mẫu đã có ảnh. Các trang còn lại làm sau khi duyệt.</span></p>
+    <p class="note"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg><span>Bản in và chia sẻ của sổ tay. Trong app, học viên mở ở menu Sổ tay hướng dẫn; người quản trị mở ở mục Sổ tay bằng ảnh. Muốn có PDF: dùng lệnh In của trình duyệt, chọn Lưu thành PDF.</span></p>
     <div class="books" id="books"></div>
   </div>
 </header>
@@ -121,7 +122,16 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:22px 0 8px;font-weig
 </main>
 <script>
 {
-const DATA = /*__DATA__*/null;
+const RAW = /*__DATA__*/null;
+/* Dữ liệu từ build.js: chữ sổ tay (giống trong app) + ảnh. Đổi sang dạng cuốn › chương › trang để dựng bản in. */
+const LIVE = 'https://mittomap.github.io/ITTs-Appweb/';
+const fill = (s) => String(s == null ? '' : s).replace(/\{pct\}/g, RAW.pct || 90).replace(/\{be\}/g, 'Bé Cam');
+const DATA = { books: RAW.books.map((b) => { const chapters = [];
+  RAW.pages.filter((p) => p.book === b.id).forEach((p) => { let c = chapters.find((x) => x.title === (p.chapter || 'Khác')); if (!c) chapters.push(c = { title: p.chapter || 'Khác', pages: [] });
+    const its = (p.items || []).map((it, i) => ({ n: i + 1, title: fill(it[0]), text: fill(it[1]), at: it[2] || '' }));
+    const figs = (RAW.shots[p.id] || []).map((f) => ({ img: f.img.replace(/^huong-dan\//, ''), vp: f.vp, w: f.w, h: f.h, marks: its.filter((it) => it.at && f.marks[it.at]).map((it) => { const r = f.marks[it.at]; return { n: it.n, x: r[0], y: r[1], w: r[2], h: r[3] }; }) }));
+    c.pages.push({ id: p.id, title: fill(p.title), lead: fill(p.lead), tip: fill(p.tip), items: its, figs: figs.length ? figs : null, open: p.open ? LIVE + (b.id === 'quan-tri' ? 'admin.html' : 'index.html') + p.open : '' }); });
+  return { id: b.id, name: b.name, who: b.who, intro: fill(b.intro), chapters }; }) };
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const IC_OPEN = '<svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 const done = (b) => b.chapters.reduce((n, c) => n + c.pages.filter((p) => p.figs).length, 0);
@@ -143,25 +153,26 @@ const page = (p, no) => {
   const home = (n) => { const g = groups.findIndex((g) => g.some((f) => f.marks.some((m) => m.n === n))); return g < 0 ? groups.length - 1 : g; };
   const items = p.items.map((it, i) => ({ ...it, n: i + 1 }));
   return `<section class="pg" id="${esc(p.id)}">
-    <div class="pg-h"><div><span class="no">${no}</span><h3>${esc(p.title)}</h3>${p.lead ? `<p class="lead">${p.guide ? 'Khi nào cần: ' : ''}${esc(p.lead)}</p>` : ''}</div>
-      <a class="open" href="${esc(p.figs[p.figs.length - 1].open)}" target="_blank" rel="noopener">${IC_OPEN}Mở màn hình này</a></div>
+    <div class="pg-h"><div><span class="no">${no}</span><h3>${esc(p.title)}</h3>${p.lead ? `<p class="lead">${esc(p.lead)}</p>` : ''}</div>
+      ${p.open ? `<a class="open" href="${esc(p.open)}" target="_blank" rel="noopener">${IC_OPEN}Mở màn hình này</a>` : ''}</div>
     ${groups.map((g, gi) => { const mine = items.filter((it) => home(it.n) === gi); return `<div class="grp">
       <div class="figs${g.length > 1 ? ' two' : ''}">${g.map((f, k) => fig(f, p.id, k)).join('')}</div>
       ${mine.length ? `<ol class="items${p.guide ? ' steps' : ''}">${mine.map((it) => { const has = p.figs.some((f) => f.marks.some((m) => m.n === it.n));
-        return `<li data-n="${p.id}-${it.n}"><span class="n${has ? '' : ' off'}">${it.n}</span><div>${it.title ? `<b>${esc(it.title)}</b>` : ''}<span>${esc(it.text)}</span></div></li>`; }).join('')}</ol>` : ''}
+        return `<li data-n="${p.id}-${it.n}"><span class="n${has ? '' : ' off'}">${has ? it.n : ''}</span><div>${it.title ? `<b>${esc(it.title)}</b>` : ''}<span>${esc(it.text)}</span></div></li>`; }).join('')}</ol>` : ''}
     </div>`; }).join('')}
+    ${p.tip ? `<p class="tip"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span><b>Mẹo:</b> ${esc(p.tip)}</span></p>` : ''}
   </section>`;
 };
 
 const render = () => {
   const b = DATA.books.find((x) => x.id === cur);
   document.getElementById('books').innerHTML = DATA.books.map((x) => `<button type="button" class="bk" data-book="${x.id}" aria-pressed="${x.id === cur}">
-    <span><b>${esc(x.name)}</b><small>${esc(x.who)}</small><span class="cnt">${total(x)} trang · ${done(x)} trang mẫu</span></span>
+    <span><b>${esc(x.name)}</b><small>${esc(x.who)}</small><span class="cnt">${x.chapters.length} chương · ${total(x)} trang</span></span>
     <img src="${esc(thumb(x))}" alt=""></button>`).join('');
   document.getElementById('toc').innerHTML = `<h2>${esc(b.name)}</h2><p>Mục lục</p><ol>${b.chapters.map((c, ci) => `<li><div class="ch">${ci + 1}. ${esc(c.title)}</div><ol>${c.pages.map((p, pi) => p.figs
       ? `<li><a href="#${esc(p.id)}"><span class="no">${ci + 1}.${pi + 1}</span><span>${esc(p.title)}</span></a></li>`
       : `<li><span class="soon"><span class="no">${ci + 1}.${pi + 1}</span><span>${esc(p.title)}</span></span></li>`).join('')}</ol></li>`).join('')}</ol>
-    <div class="legend"><span><i></i>Trang mẫu đã có ảnh</span><span>Chữ xám: làm sau khi duyệt</span></div>`;
+`;
   document.getElementById('pages').innerHTML = `<div class="intro"><h2>${esc(b.name)}</h2><p>${esc(b.intro)}</p></div>`
     + b.chapters.map((c, ci) => c.pages.map((p, pi) => page(p, `${ci + 1}.${pi + 1} · ${c.title}`)).join('')).join('');
 };

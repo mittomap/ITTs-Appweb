@@ -27,6 +27,7 @@
     modules: { name: 'Menu: Module khác', side: 'right' },
     examreg: { name: 'Menu: Đăng ký thi', side: 'right' },
     progress: { name: 'Menu: Tiến độ (chỉ có trên máy tính, máy tính bảng)', side: 'right' },
+    guidebook: { name: 'Menu: Sổ tay hướng dẫn (chỉ có trên máy tính, máy tính bảng)', side: 'right' },
     stats: { name: 'Thanh trên: chuỗi ngày và XP', all: true },
     cart: { name: 'Thanh trên: giỏ hàng' },
     profile: { name: 'Thanh trên: Hồ sơ' },

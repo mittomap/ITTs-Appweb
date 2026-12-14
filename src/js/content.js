@@ -8,7 +8,7 @@
     'MODULES', 'PIC_SETS', 'SHADOW', 'PHRASES', 'COPY_EXTRA',
     'APP_PLANS', 'PROMOS', 'UPSELL', 'MENTOR', 'MENTOR_MONTHLY', 'MENTOR_PRICE', 'MODULE_PRICE', 'MODULE_OFF', 'MAIN_COURSE',
     'BUDDIES', 'BUBBLES', 'EXAM_CENTERS', 'EXAM_SESSIONS',
-    'APTIS_FORMAT', 'RULES', 'PAYMENT', 'LESSON_RANKS', 'COURSE_TITLES', 'UI_TEXT', 'TOUR', 'ADMIN_TOUR', 'ADMIN_GUIDES', 'HINTS', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES', 'CONTACT'];
+    'APTIS_FORMAT', 'RULES', 'PAYMENT', 'LESSON_RANKS', 'COURSE_TITLES', 'UI_TEXT', 'TOUR', 'ADMIN_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'HINTS', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES', 'CONTACT'];
   const clone = (v) => JSON.parse(JSON.stringify(v));
   A.CONTENT_KEYS = KEYS;
   /* Kiểm tra hình dạng dữ liệu trước khi áp: bản nháp/bản xuất bản hỏng (sửa tay, bản cũ) thì bỏ khóa đó, dùng nội dung gốc, không làm trắng trang */
@@ -21,7 +21,8 @@
       : isO(m.L) && isA(m.L.p1) && isA(m.L.p2) && isA(m.L.p3) && every(m.R, (r) => isO(r) && isA(r.qs) && isA(r.text)) && every(m.W, isO) && every(m.S, isO))),
     PRACTICE: (v) => every(v, (t) => isO(t) && typeof t.id === 'string' && typeof t.skill === 'string'),
     COURSES: (v) => every(v, (c) => isO(c) && typeof c.id === 'string'),
-    SYLLABUS: (v) => isO(v) && Object.values(v).every((rows) => every(rows, isA))
+    SYLLABUS: (v) => isO(v) && Object.values(v).every((rows) => every(rows, isA)),
+    GUIDEBOOK: (v) => every(v, (p) => isO(p) && typeof p.id === 'string' && isA(p.items))
   };
   const DEF0 = {}; KEYS.forEach((k) => { DEF0[k] = kind(A[k]); });
   A.contentOK = (k, v) => { try { return v !== undefined && (DEF0[k] === 'undefined' || kind(v) === DEF0[k]) && (!SHAPE[k] || SHAPE[k](v)); } catch (e) { return false; } };

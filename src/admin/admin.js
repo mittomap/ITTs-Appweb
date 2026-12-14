@@ -59,11 +59,12 @@
     chev: SVG('<path d="M9 6l6 6-6 6"/>', 15),
     flag: SVG('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
     pace: SVG('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4"/>'),
+    guide: SVG('<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>'),
     help: SVG('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.3h.01"/>'),
     reg: SVG('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M15 17l1.5 1.5L19 16"/>')
   };
   const SECTIONS = [
-    { g: 'Tổng quan', items: [{ id: 'dash', name: 'Bảng điều khiển', ic: 'dash' }, { id: 'guide', name: 'Hướng dẫn sử dụng', ic: 'help' }, { id: 'reports', name: 'Phản ánh của học viên', ic: 'flag' }, { id: 'pace', name: 'Nội dung cần xem lại', ic: 'pace' }] },
+    { g: 'Tổng quan', items: [{ id: 'dash', name: 'Bảng điều khiển', ic: 'dash' }, { id: 'guide', name: 'Hướng dẫn sử dụng', ic: 'help' }, { id: 'sotay', name: 'Sổ tay bằng ảnh', ic: 'guide' }, { id: 'reports', name: 'Phản ánh của học viên', ic: 'flag' }, { id: 'pace', name: 'Nội dung cần xem lại', ic: 'pace' }] },
     { g: 'Soạn nội dung', ic: 'edit', items: [
       { id: 'soan-kh', name: 'Khóa học & buổi học', ic: 'course', href: '#/soan/khoa-hoc' },
       { id: 'soan-lt', name: 'Luyện tập', ic: 'test', href: '#/soan/luyen-tap' },
@@ -114,6 +115,8 @@
     { g: 'Hướng dẫn học viên', ic: 'buddy', items: [
       { id: 'TOUR', name: 'Tour hướng dẫn', desc: 'Bấm “Xem thử” để mở app và chạy ngay tour của trang đó (dùng bản nháp trên máy này). Các bước bé dẫn học viên làm quen app. Tour Trang chủ là tour chính (nên giữ khoảng 7–8 bước), tự chạy lần đầu vào app; Danh sách khóa học, Trang một khóa học, Trong buổi học, Luyện tập, Thi thử có tour ngắn 2–3 bước, tự chạy lần đầu vào trang đó. Nút dấu hỏi trên thanh trên cùng mở lại tour của trang đang xem. Mỗi bước chọn trang, chỗ chỉ vào, tiêu đề, lời ngắn (1–2 câu) và biểu cảm của bé; tắt “Đang dùng” để ẩn bước. {be} = tên bé đang chọn, {pct} = mốc mở khóa buổi sau. Chỗ không có trên màn hình của học viên (vd. menu Tiến độ trên điện thoại) thì bước đó tự bỏ qua.', cols: ['title', 'page', 'at', 'on'], one: 'bước' },
       { id: 'HINTS', name: 'Mẹo lần đầu', desc: 'Bấm “Xem thử mẹo” để mở một buổi học như học viên mới. Lần đầu học viên gặp một dạng câu hỏi (mã kind:…) hoặc một loại phần học (mã part:…), bé nói cách làm ngay trên câu đó; nút dấu hỏi cạnh nhãn dạng câu mở lại mẹo. Mã de:… là cách làm từng dạng câu trong đề thi thử: hiện ở màn trước giờ thi và ở nút dấu hỏi trên thanh đề. Lời 1–2 câu, nói cách thao tác. Thêm dạng câu hoặc loại phần mới thì thêm mẹo ở đây với mã tương ứng (bài kiểm tra trước khi đăng bản mới sẽ báo nếu thiếu).', cols: ['name', 'id', 'on'], one: 'mẹo' },
+      { id: 'GUIDEBOOK', name: 'Nội dung sổ tay bằng ảnh', desc: 'Chữ của Sổ tay hướng dẫn bằng ảnh (menu Sổ tay hướng dẫn của app, mục Sổ tay bằng ảnh ở trang này): mỗi dòng một trang sổ tay. Các số chú thích là [tiêu đề, lời giải thích, chỗ chỉ trên ảnh]; chỗ chỉ là mã kỹ thuật, không cần sửa. Sửa lời ở đây thì học viên thấy sau khi xuất bản. Thêm trang mới hoặc đổi giao diện thì nhờ người phụ trách kỹ thuật chụp lại ảnh (scripts/guidebook).', cols: ['book', 'chapter', 'title'], one: 'trang' },
+      { id: 'GUIDEBOOK_BOOKS', name: 'Tên và lời mở đầu sổ tay', desc: 'Tên, dành cho ai và lời mở đầu của hai cuốn: Sổ tay học viên (hoc-vien) và Sổ tay quản trị (quan-tri).', cols: ['id', 'name', 'who'], one: 'cuốn' },
       { id: 'pitch', name: 'Màn chọn bé lần đầu', href: '#/ban-dong-hanh', desc: 'Câu tự giới thiệu của từng bé: sửa ở Bạn đồng hành › Tính cách & câu thoại, ô “Câu tự giới thiệu”.' }
     ] },
     { g: 'Hướng dẫn người quản trị', ic: 'help', items: [
@@ -174,6 +177,8 @@
     COURSE_TITLES: { id: 'Mã', title: 'Tên danh hiệu', desc: 'Lời chúc khi nhận', pic: 'Hình (emoji)', color: 'Màu nền huy hiệu', rule: 'Điều kiện', n: 'Mốc (số buổi, %, số khóa hoặc điểm tùy điều kiện)', course: 'Chỉ tính khóa', exam: 'Chỉ tính kỳ thi', how: 'Cách mở (để trống: app tự viết theo điều kiện)', on: 'Đang dùng' },
     CONTACT: { company: 'Tên công ty', brand: 'Tên thương hiệu', hotline: 'Hotline', email: 'Email', website: 'Website', facebook: 'Fanpage Facebook', branches: 'Các cơ sở' },
     UI_TEXT: { heroTitle: 'Tiêu đề lời chào', heroNote: 'Dòng giới thiệu dưới tiêu đề', bestLabel: 'Nhãn gói nên chọn (trang mua, gia hạn)' },
+    GUIDEBOOK: { book: 'Cuốn', chapter: 'Chương', id: 'Mã trang (dùng cho link và ảnh, hạn chế đổi)', title: 'Tên trang', lead: 'Câu mở đầu', items: 'Các số chú thích', tip: 'Mẹo cuối trang', open: 'Link mở màn hình (#/... của app, của trang quản trị với cuốn quản trị)', on: 'Đang dùng' },
+    GUIDEBOOK_BOOKS: { id: 'Mã cuốn (không đổi)', name: 'Tên cuốn', who: 'Dành cho ai', intro: 'Lời mở đầu' },
     ADMIN_GUIDES: { group: 'Nhóm', title: 'Tên việc', when: 'Khi nào cần', steps: 'Các bước', open: 'Link mở trang', tour: 'Hướng dẫn chạy khi bấm Chỉ tôi làm', on: 'Đang dùng' },
     ADMIN_TOUR: { page: 'Trang', sel: 'Bộ chọn (chỗ cụ thể, không cần sửa)', at: 'Chỉ vào', title: 'Tiêu đề', text: 'Lời hướng dẫn', mood: 'Biểu cảm của bé', on: 'Đang dùng' },
     TOUR: { page: 'Trang', sel: 'Chỗ chọn trên app (tự điền khi dùng Thêm bước tour, không cần sửa)', at: 'Chỉ vào', title: 'Tiêu đề', text: 'Lời hướng dẫn', mood: 'Biểu cảm của bé', on: 'Đang dùng' },
@@ -214,7 +219,8 @@
   /* Bộ sưu tập danh hiệu: điều kiện, khóa, kỳ thi (giá trị rỗng = mọi khóa) */
   const ENUM_TT = { rule: A.TITLE_RULES || {}, course: Object.assign({ '': 'Mọi khóa' }, Object.fromEntries((A.COURSES || []).map((c) => [c.id, A.courseName(c)]))), exam: { '': 'Mọi kỳ thi', VSTEP: 'VSTEP', APTIS: 'APTIS' } };
   const ENUM_UP = { course: Object.assign({ '': 'Tự chọn: khóa tiếp theo trong lộ trình' }, Object.fromEntries((A.COURSES || []).map((c) => [c.id, A.courseName(c)]))) };
-  const enumOf = (key, k) => (key === 'UPSELL' && ENUM_UP[k] ? [Object.keys(ENUM_UP[k]), ENUM_UP[k]] : (key === 'ADMIN_TOUR' || (key === 'ADMIN_GUIDES' && k === 'tour')) && ENUM_ADM[k] ? [Object.keys(ENUM_ADM[k]), ENUM_ADM[k]] : key === 'COURSE_TITLES' && ENUM_TT[k] ? [Object.keys(ENUM_TT[k]), ENUM_TT[k]] : [ENUM[k], ENUM_NAME[k]]);
+  const ENUM_GB = { book: { 'hoc-vien': 'Sổ tay học viên', 'quan-tri': 'Sổ tay quản trị' } };
+  const enumOf = (key, k) => (key === 'GUIDEBOOK' && ENUM_GB[k] ? [Object.keys(ENUM_GB[k]), ENUM_GB[k]] : key === 'UPSELL' && ENUM_UP[k] ? [Object.keys(ENUM_UP[k]), ENUM_UP[k]] : (key === 'ADMIN_TOUR' || (key === 'ADMIN_GUIDES' && k === 'tour')) && ENUM_ADM[k] ? [Object.keys(ENUM_ADM[k]), ENUM_ADM[k]] : key === 'COURSE_TITLES' && ENUM_TT[k] ? [Object.keys(ENUM_TT[k]), ENUM_TT[k]] : [ENUM[k], ENUM_NAME[k]]);
   const TOURISH = (key) => key === 'UPSELL' || key === 'TOUR' || key === 'ADMIN_TOUR' || key === 'ADMIN_GUIDES' || key === 'COURSE_TITLES';
   ENUM.at = Object.keys(ENUM_NAME.at); ENUM.mood = Object.keys(ENUM_NAME.mood); ENUM.page = Object.keys(ENUM_NAME.page);
   const LONG = ['text', 'sample', 'desc', 'prompt', 'ex', 'note', 'who', 'short', 'full', 'tip', 'audio', 'q', 'what', 'books', 'next', 'instr', 'focus'];
@@ -228,6 +234,7 @@
     ['VSTEP_SESSIONS.*.parts.*.pages.*.items.*', ['Từ', 'Nghĩa', 'Câu ví dụ']], ['VSTEP_SESSIONS.*.parts.*.pages.*.pairs.*', ['Vế trái', 'Vế phải']],
     ['VSTEP_SESSIONS.*.parts.*.pages.*.lines.*', ['Người nói', 'Lời']],
     ['COURSE_INFO.*.checks.*', ['Mốc', 'Nội dung']],
+    ['GUIDEBOOK.*.items.*', ['Tiêu đề', 'Lời giải thích', 'Chỗ chỉ trên ảnh (mã kỹ thuật, không cần sửa)']],
     ['VTOPICS.*.words.*', ['Từ', 'Từ loại', 'Phiên âm', 'Hình', 'Nghĩa tiếng Anh', 'Nghĩa tiếng Việt', 'Cấp độ', 'Trái nghĩa', 'Đồng nghĩa', 'Ví dụ']],
     ['VTOPICS.*.art', ['Hình 1', 'Hình 2', 'Hình 3']],
     ['PIC_SETS.*.words.*', ['Hình', 'Từ', 'Nghĩa']],
@@ -284,7 +291,7 @@
     PRACTICE: 'de-luyen-tap', MOCKS: 'de-thi-thu', QTYPES: 'dang-cau-hoi', VTOPICS: 'bo-tu-vung', VOCAB_TOPICS: 'tu-theo-chu-de', flash: 'hinh-flashcard',
     MODULES: 'module', PIC_SETS: 'nhin-tranh', SHADOW: 'shadowing', PHRASES: 'cau-mau', COPY_EXTRA: 'bai-chep', APP_PLANS: 'goi-app', PROMOS: 'ma-gioi-thieu', UPSELL: 'uu-dai-khoa-them', mentor: 'mentor', pricing: 'gia-uu-dai',
     CONTACT: 'thong-tin-trung-tam', RULES: 'quy-tac-hoc', PAYMENT: 'thanh-toan', LESSON_RANKS: 'danh-hieu', COURSE_TITLES: 'danh-hieu-suu-tam', uitext: 'chu-giao-dien',
-    examregs: 'ho-so-thi', pace: 'noi-dung-can-xem-lai', EXAM_CENTERS: 'don-vi-thi', EXAM_SESSIONS: 'lich-thi', BUDDIES: 'ban-dong-hanh', BUBBLES: 'loi-nhan', TOUR: 'tour-huong-dan', ADMIN_TOUR: 'huong-dan-quan-tri', ADMIN_GUIDES: 'so-tay-cong-viec', guide: 'huong-dan', HINTS: 'meo-lan-dau', publish: 'xuat-ban', history: 'lich-su' };
+    examregs: 'ho-so-thi', pace: 'noi-dung-can-xem-lai', EXAM_CENTERS: 'don-vi-thi', EXAM_SESSIONS: 'lich-thi', BUDDIES: 'ban-dong-hanh', BUBBLES: 'loi-nhan', TOUR: 'tour-huong-dan', ADMIN_TOUR: 'huong-dan-quan-tri', ADMIN_GUIDES: 'so-tay-cong-viec', guide: 'huong-dan', sotay: 'so-tay', GUIDEBOOK: 'noi-dung-so-tay', GUIDEBOOK_BOOKS: 'ten-so-tay', HINTS: 'meo-lan-dau', publish: 'xuat-ban', history: 'lich-su' };
   const UNSLUG = { 'toc-do-hoc': 'pace' /* link cũ */ }; Object.keys(SLUG).forEach((k) => { UNSLUG[SLUG[k]] = k; });
   const slugOf = (id) => SLUG[id] || String(id).toLowerCase().replace(/_/g, '-');
   const keySlug = (k) => k.toLowerCase().replace(/_/g, '-');
@@ -300,6 +307,7 @@
     if (seg[0] === 'du-lieu') return 'e/' + rest.join('/');
     if (!id || !SEC[id]) return 's/?';
     if (id === 'examregs') return 's/examregs' + (rest[0] ? '/' + decodeURIComponent(rest[0]) : '');
+    if (id === 'sotay') return 's/sotay' + rest.map((x) => '/' + decodeURIComponent(x)).join('');
     if (!SEC[id].keys && KEYS.includes(id)) return ['e', id].concat(rest).join('/');
     const k = rest[0] && SEC[id].keys && SEC[id].keys.find((x) => keySlug(x) === rest[0]);
     return k ? ['e', k].concat(rest.slice(1)).join('/') : 's/' + id;
@@ -381,7 +389,7 @@
     return `<input class="ad-in${k === 'id' ? ' mono' : ''}" ${d} value="${esc(s)}"${k === 'id' ? ' spellcheck="false"' : ''}>`;
   }
   const WIDE = ['p', 'q', 's', 'title', 'name', 'sub', 'band', 'targetName'];
-  const field = (key, path, k, v, label) => `<div class="ad-f${typeof v === 'boolean' ? ' sw' : ''}${typeof v === 'string' && (WIDE.includes(k) && v.length > 36) ? ' wide' : ''}"><label>${typeof v === 'boolean' ? '' : esc(label)}</label>${input(key, path, v, k, label)}${k === 'id' ? '<small class="ad-hint">Mã dùng để lưu tiến độ học viên, hạn chế đổi.</small>' : ''}</div>`;
+  const field = (key, path, k, v, label) => `<div class="ad-f${typeof v === 'boolean' ? ' sw' : ''}${typeof v === 'string' && (WIDE.includes(k) && v.length > 36) ? ' wide' : ''}"><label>${typeof v === 'boolean' ? '' : esc(label)}</label>${input(key, path, v, k, label)}${k === 'id' ? `<small class="ad-hint">${/^GUIDEBOOK/.test(key) ? 'Mã dùng cho link và tên ảnh chụp, hạn chế đổi.' : 'Mã dùng để lưu tiến độ học viên, hạn chế đổi.'}</small>` : ''}</div>`;
 
   /* Danh sách giá trị đơn (mỗi dòng một mục) */
   function scalarList(key, path, arr, label) {
@@ -530,6 +538,16 @@
         <li>Phản ánh, hồ sơ đăng ký thi, số liệu Nội dung cần xem lại chỉ thấy những gì gửi từ trình duyệt này${APP_URL ? ' (trang quản trị chạy riêng không thấy dữ liệu của app)' : ''}.</li>
         <li>Đoạn nghe dùng giọng đọc của máy nếu chưa dán link file ghi âm.</li></ul></section>
       <div data-tour-at="gd-tasks">${groups.map((g) => `<section class="ad-card flush"><div class="ad-ch"><h2>${esc(g)}</h2></div>${L.filter((t) => (t.group || 'Khác') === g).map(task).join('')}</section>`).join('') || '<section class="ad-card"><p class="ad-mute">Chưa có việc nào. Thêm ở Hướng dẫn người quản trị › Sổ tay công việc.</p></section>'}</div>`;
+  }
+
+  /* ---------------- Sổ tay bằng ảnh (đọc): cùng bộ dựng với app (src/js/guidebook.js), xem được cả hai cuốn ---------------- */
+  function sotay(book, page) {
+    const PV = window.ITTS_PREVIEW_URL || 'index.html';
+    A.gbHref = (b, p) => '#/so-tay/' + b + (p ? '/' + encodeURIComponent(p) : '');
+    const L = Array.isArray(W.GUIDEBOOK) ? W.GUIDEBOOK : [], i = L.findIndex((x) => x && x.id === page);
+    return `<div class="ad-ph"><div><h1>Sổ tay bằng ảnh</h1><p class="ad-mute">Hai cuốn sổ tay có ảnh chụp từng màn hình: cuốn học viên (học viên đọc ở menu Sổ tay hướng dẫn của app) và cuốn quản trị cho nhân sự. Sửa chữ ở Hướng dẫn học viên › Nội dung sổ tay bằng ảnh.</p></div>
+      <div class="ad-ra"><a class="ad-btn ghost" href="${i >= 0 ? enc('GUIDEBOOK', [i]) : enc('GUIDEBOOK', [])}">${IC.edit} Sửa ${i >= 0 ? 'trang này' : 'nội dung'}</a></div></div>
+      ${A.gbHtml ? A.gbHtml({ books: ['quan-tri', 'hoc-vien'], book: book || 'quan-tri', page, q: A.gbQ || '', href: A.gbHref, open: (p) => (p.book === 'quan-tri' ? p.open : p.open ? PV + p.open : ''), print: (b) => 'huong-dan/index.html#' + b }) : ''}`;
   }
 
   /* ---------------- Xuất bản & sao lưu ---------------- */
@@ -752,7 +770,7 @@
     else if (h.startsWith('e/') && STUDIO_KEYS.includes(h.slice(2).split('/')[0])) { const parts = h.slice(2).split('/'); location.replace(studioHash(parts[0], dec(parts.slice(1)))); return 0; }
     else if (h.startsWith('s/') && STUDIO_KEYS.includes(h.slice(2))) { location.replace(SEC[h.slice(2)].href); return 0; }
     else if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; route = h; main = KEYS.includes(key) ? editPage(key, dec(parts.slice(1))) : '<p>Không có mục này.</p>'; }
-    else { const id = h.startsWith('s/') ? h.slice(2) : 'dash'; route = id; const s = SEC[id]; main = id === 'publish' ? publish() : id === 'guide' ? guides() : id === 'history' ? history() : id === 'reports' ? reports() : id === 'pace' ? paceReport() : id.split('/')[0] === 'examregs' ? examRegs(id.split('/')[1]) : s && s.keys ? multiPage(s) : dash(); }
+    else { const id = h.startsWith('s/') ? h.slice(2) : 'dash'; route = id; const s = SEC[id]; main = id === 'publish' ? publish() : id === 'guide' ? guides() : id.split('/')[0] === 'sotay' ? sotay(id.split('/')[1], id.split('/')[2]) : id === 'history' ? history() : id === 'reports' ? reports() : id === 'pace' ? paceReport() : id.split('/')[0] === 'examregs' ? examRegs(id.split('/')[1]) : s && s.keys ? multiPage(s) : dash(); }
     const y = scrollY, focusId = document.activeElement && document.activeElement.id;
     root.innerHTML = shell(main);
     /* Tiêu đề tab theo trang đang mở */

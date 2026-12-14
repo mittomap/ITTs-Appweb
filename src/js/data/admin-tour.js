@@ -15,6 +15,7 @@
     S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Ở đây bạn soạn và sửa mọi thứ học viên thấy trong app, không cần biết code. Mình dẫn bạn đi một vòng khoảng 2 phút, sau đó mỗi trang lần đầu mở sẽ có hướng dẫn riêng.', 'hi'),
     S('main', 'nav', 'Menu các mục', 'Các mục xếp theo nhóm: soạn bài, thông tin khóa và kỳ thi, từ vựng, module, gói và giá, đăng ký thi, bạn đồng hành, hướng dẫn học viên, cài đặt app. Chấm màu cạnh tên là mục có thay đổi chưa xuất bản.'),
     S('main', 'm-guide', 'Sổ tay công việc', 'Không nhớ làm một việc thế nào? Mở Hướng dẫn sử dụng: mỗi việc thường làm có các bước cụ thể và nút Chỉ tôi làm để mình dẫn tận nơi.', 'think'),
+    S('main', 'm-sotay', 'Sổ tay bằng ảnh', 'Hai cuốn sổ tay có ảnh chụp từng màn hình, đánh số chỗ cần bấm: cuốn quản trị cho bạn, cuốn học viên để trả lời học viên. In ra PDF được.'),
     S('main', 'dash-stats', 'Nội dung đang có', 'Số khóa, buổi, câu hỏi, đề luyện, đề thi thử, từ vựng. Bấm vào một ô để mở thẳng mục đó.'),
     S('main', 'm-soan-kh', 'Soạn bài học, luyện tập, thi thử', 'Ba mục này mở trình soạn: chọn khóa, buổi, phần rồi sửa từng câu, xem trước ngay bên cạnh như học viên thấy. Có nút Nhập nhiều câu để dán nhanh từ handout Word hoặc Excel.'),
     S('main', 'm-reports', 'Việc cần xem hằng ngày', 'Phản ánh của học viên và Hồ sơ đăng ký thi. Số màu đỏ cạnh tên là việc mới chưa xử lý, nên xem mỗi ngày.', 'think'),
@@ -106,6 +107,7 @@
 
     /* Tour, mẹo, hướng dẫn quản trị */
     S('tourcfg', 'ed-row', 'Các bước hướng dẫn', 'Mỗi dòng là một bước: trang, chỗ chỉ vào, tiêu đề, lời. Tắt Đang dùng để ẩn bước, mũi tên để đổi thứ tự. Lời nên 1–2 câu.', 'hi'),
+    S('tourcfg', 'm-GUIDEBOOK', 'Sổ tay bằng ảnh', 'Chữ của sổ tay bằng ảnh sửa ở mục này, mỗi dòng một trang. Học viên thấy sau khi xuất bản.', 'think'),
     S('tourcfg', 'ed-status', 'Xem thử ngay', 'Các nút Xem thử ở trên chạy hướng dẫn của trang đó như người mới. Sửa lời không làm người đã xem phải xem lại; thêm bước ở chỗ mới thì họ chỉ thấy bước mới.', 'think'),
 
     /* Phản ánh */
@@ -185,6 +187,8 @@
     center: { name: 'Giữa màn hình (không chỉ vào đâu)' },
     custom: { name: 'Chỗ cụ thể trên trang (theo ô Bộ chọn, giữ nguyên)' },
     'm-guide': { name: 'Menu: Hướng dẫn sử dụng', side: 'right' },
+    'm-sotay': { name: 'Menu: Sổ tay bằng ảnh', side: 'right' },
+    'm-GUIDEBOOK': { name: 'Menu: Nội dung sổ tay bằng ảnh', side: 'right' },
     'm-COURSE_INFO': { name: 'Menu: Giới thiệu khóa', side: 'right' },
     'gd-start': { name: 'Hướng dẫn sử dụng: nút xem lại tour' },
     'gd-limits': { name: 'Hướng dẫn sử dụng: Giới hạn hiện tại' },
@@ -251,7 +255,7 @@
     buddy: { name: 'Một bé đồng hành', re: /^#\/ban-dong-hanh\/~[^/]+$/, go: () => '#/ban-dong-hanh/~cam' },
     examsessions: { name: 'Lịch thi', re: R('lich-thi'), go: () => '#/lich-thi' },
     courses: { name: 'Khóa học (thông tin khóa)', re: R('khoa-hoc'), go: () => '#/khoa-hoc' },
-    tourcfg: { name: 'Sửa tour, mẹo, hướng dẫn', re: /^#\/(tour-huong-dan|meo-lan-dau|huong-dan-quan-tri|so-tay-cong-viec)$/, go: () => '#/huong-dan-quan-tri' },
+    tourcfg: { name: 'Sửa tour, mẹo, hướng dẫn', re: /^#\/(tour-huong-dan|meo-lan-dau|huong-dan-quan-tri|so-tay-cong-viec|noi-dung-so-tay)$/, go: () => '#/huong-dan-quan-tri' },
     reports: { name: 'Phản ánh của học viên', re: R('phan-anh'), go: () => '#/phan-anh' },
     examregs: { name: 'Hồ sơ đăng ký thi', re: R('ho-so-thi'), go: () => '#/ho-so-thi' },
     examreg: { name: 'Một hồ sơ đăng ký thi', re: /^#\/ho-so-thi\/[^/]+$/, go: () => '#/ho-so-thi' },

@@ -109,7 +109,6 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 
 ## Sổ tay hướng dẫn bằng ảnh (14/12/2026)
 
-- Đang là bản thử chờ duyệt hình thức. Sau khi duyệt: làm đủ các trang còn lại theo mục lục trong `scripts/guidebook/book.js`.
-- Câu mở đầu từng trang (lead) và mục lục cuốn học viên đang nằm trong `book.js`. Khi làm bản đầy đủ: đưa vào admin (một mục "Sổ tay bằng ảnh" trong nhóm Hướng dẫn học viên) để nhân sự sửa được như tour.
-- Ảnh không tự cập nhật: sau mỗi đợt đổi giao diện, chạy lại `node scripts/guidebook/build.js` và đẩy `huong-dan/`.
-
+- Ảnh chụp từ dữ liệu demo, không tự cập nhật: sau mỗi đợt đổi giao diện hoặc thêm trang sổ tay, chạy lại `node scripts/guidebook/build.js` (xem scripts/guidebook/README.md). Nhân sự thêm trang mới trong admin thì trang đó chưa có ảnh cho tới khi chạy build.
+- Ảnh nằm cùng website (~97 ảnh JPEG). Nếu sau này có máy chủ, có thể chuyển ảnh lên kho ảnh/CDN.
+- Chỗ chỉ trên ảnh (`text:`, `css:`…) là mã kỹ thuật; đổi chữ trên giao diện có thể làm mất số, build và smoke test sẽ báo.
