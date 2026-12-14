@@ -391,3 +391,11 @@ Soát toàn bộ app học viên (38 trang) và admin (24 mục) ở máy tính 
 - **Tốc độ admin**: menu trái tính lại “mục có thay đổi” cho từng dòng menu (so sánh JSON toàn bộ nội dung khoảng 50 lần) mỗi lần vẽ trang, mất khoảng 1 giây mỗi lần chuyển mục. Giờ tính một lần mỗi lần vẽ: mở admin từ ~1,9 giây còn ~0,9 giây (máy dev, không giả lập chậm).
 
 Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
+
+## Sổ tay hướng dẫn bằng ảnh, bản thử (14/12/2026)
+
+- Thay video giới thiệu: trang web `huong-dan/` gồm **Sổ tay học viên** (8 chương, 26 trang) và **Sổ tay quản trị** (chương Làm quen + các nhóm việc của Sổ tay công việc). Bản thử có mục lục đầy đủ và 4 trang mẫu: Trang chủ (máy tính + điện thoại), Học một buổi, Bảng điều khiển và menu, Sửa hoặc thêm câu trong một buổi học.
+- Mỗi trang: ảnh chụp thật, số tròn đỏ trên ảnh (khung đỏ quanh chỗ được chỉ), lời giải thích đánh số bên dưới; rê chuột hoặc chạm vào số thì sáng cả hai. Nút Mở màn hình này mở đúng trang trong app. In ra PDF được.
+- Không có chữ mới viết cứng cho chú thích: lấy từ tour học viên, tour quản trị, Sổ tay công việc (sửa trong admin). Câu mở đầu từng trang của cuốn học viên và chương Làm quen hiện còn ở `scripts/guidebook/book.js` (xem 04).
+- File: `scripts/guidebook/` (book.js, build.js, template.html, README.md).
+

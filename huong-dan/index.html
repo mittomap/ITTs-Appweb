@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ tay hướng dẫn bằng ảnh</title>
+<meta name="claude:search" content="Sổ tay hướng dẫn bằng ảnh cho app học tiếng Anh: một cuốn cho học viên, một cuốn cho người quản trị. Mỗi trang là ảnh chụp thật của một màn hình, có số tròn đỏ đánh dấu từng chỗ và lời giải thích bên dưới. Giống sách hướng dẫn sử dụng có mục lục, in ra PDF được.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Cùng bộ màu, chữ với app (src/css/app.css): nền xám nhạt, thẻ trắng bo 16px, đỏ The Tutors làm màu nhấn */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F2F3F6,#14161B);--card:light-dark(#fff,#1E2128);--ink:light-dark(#12151C,#ECEEF2);--mute:light-dark(#454C5A,#A3A9B6);--faint:light-dark(#646B79,#8B92A0);
+  --line:light-dark(#DADDE3,#2E323B);--soft:light-dark(#ECEEF2,#2A2E37);--red:#E11D2A;--redI:light-dark(#B4141F,#FF7A82);--redT:light-dark(#FDECEC,#3A1D20);--amb:light-dark(#8A5200,#F2B85B);--ambT:light-dark(#FFF4E0,#33290F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--redI)}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Bìa: hai cuốn */
+.top{background:var(--card);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px;padding:18px 0 0}
+.brand img{height:38px;width:auto}
+:root[data-theme=dark] .brand img{filter:invert(1) hue-rotate(180deg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand img{filter:invert(1) hue-rotate(180deg)}}
+.brand span{color:var(--faint);font-size:14px;border-left:1px solid var(--line);padding-left:14px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:22px 0 8px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--mute);max-width:62ch;margin:0 0 22px}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--ambT);color:var(--amb);border-radius:12px;padding:10px 14px;font-size:14.5px;margin-bottom:22px}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:28px}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) 42%;gap:16px;align-items:end;text-align:left;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:18px 18px 0;cursor:pointer;overflow:hidden;min-height:200px}
+.bk:hover{border-color:var(--red)}
+.bk:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bk[aria-pressed=true]{border-color:var(--red);background:var(--redT)}
+.bk b{display:block;font-size:22px;line-height:1.2}
+.bk small{display:block;color:var(--mute);font-size:14px;margin:4px 0 12px}
+.bk .cnt{display:inline-block;font-size:13px;font-weight:600;background:var(--card);border-radius:999px;padding:3px 10px;margin-bottom:18px}
+.bk img{border-radius:10px 10px 0 0;box-shadow:0 4px 18px rgba(18,21,28,.14);align-self:end;object-fit:cover;object-position:top;height:180px;width:100%}
+@media(max-width:760px){.books{grid-template-columns:minmax(0,1fr)}.bk{min-height:0}.bk img{height:130px}}
+
+/* Thân: mục lục + trang */
+.body{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;padding-top:28px;padding-bottom:60px}
+@media(max-width:960px){.body{grid-template-columns:minmax(0,1fr)}}
+.toc{align-self:start;background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--line)}
+@media(min-width:961px){.toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+.toc h2{font-size:18px;margin:0 0 2px}
+.toc p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc .ch{font-weight:600;font-size:14.5px;margin:14px 0 4px}
+.toc .ch:first-child{margin-top:0}
+.toc a,.toc .soon{display:flex;gap:8px;font-size:14px;line-height:1.4;padding:6px 8px;border-radius:8px;text-decoration:none}
+.toc a{color:var(--ink);background:var(--redT)}
+.toc a:hover{text-decoration:underline}
+.toc .soon{color:var(--faint)}
+.toc .no{flex:none;width:2.4em;color:var(--faint);font-variant-numeric:tabular-nums}
+.toc a .no{color:var(--redI);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--faint);margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--redT);vertical-align:-1px;margin-right:6px}
+
+.intro{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:22px}
+.intro h2{margin:0 0 6px;font-size:clamp(24px,3vw,32px);line-height:1.15}
+.intro p{margin:0;color:var(--mute)}
+.pg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,28px);margin-bottom:22px}
+.pg-h{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 16px;margin-bottom:16px}
+.pg-h div{flex:1 1 420px}
+.pg-h .no{color:var(--redI);font-weight:600;font-size:14px}
+.pg h3{margin:2px 0 6px;font-size:clamp(22px,2.6vw,28px);line-height:1.2}
+.pg .lead{margin:0;color:var(--mute);max-width:70ch}
+.open{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;background:var(--card);white-space:nowrap}
+.open:hover{border-color:var(--red);color:var(--redI)}
+.grp+.grp{margin-top:26px;padding-top:22px;border-top:1px dashed var(--line)}
+.figs{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.figs.two{grid-template-columns:minmax(0,1fr) minmax(0,27%)}
+@media(max-width:700px){.figs.two{grid-template-columns:minmax(0,1fr)}.figs.two .fig.m{max-width:300px;margin:0 auto}}
+.fig{margin:0}
+.shot{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 2px 12px rgba(18,21,28,.08)}
+.fig.m .shot{border-radius:26px;border:8px solid #12151C}
+.fig.part{margin:0 auto 0 0}
+.fig figcaption{font-size:13px;color:var(--faint);margin-top:8px;text-align:center}
+.mk{position:absolute;border:2px solid var(--red);border-radius:10px;pointer-events:none;transition:box-shadow .15s,background .15s}
+.mk.big{border-style:dashed;border-color:rgba(225,29,42,.55)}
+.mk.on{background:rgba(225,29,42,.10);box-shadow:0 0 0 3px rgba(225,29,42,.35)}
+.bd{position:absolute;width:clamp(22px,2.4vw,30px);height:clamp(22px,2.4vw,30px);margin:calc(clamp(22px,2.4vw,30px) / -2.2) 0 0 calc(clamp(22px,2.4vw,30px) / -2.2);border-radius:50%;background:var(--red);color:#fff;font:700 clamp(12px,1.2vw,15px)/1 Lexend,sans-serif;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer;padding:0}
+.fig.m .bd{width:24px;height:24px;margin:-10px 0 0 -10px;font-size:12px}
+.bd.on{transform:scale(1.18);background:#A3141F}
+.items{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px 18px}
+.items li{display:flex;gap:12px;padding:10px 12px;border-radius:12px;cursor:default}
+.items li.on{background:var(--redT)}
+.items .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;margin-top:1px}
+.items .n.off{background:var(--soft);color:var(--mute)}
+.items b{display:block;font-size:15.5px;line-height:1.35;margin-bottom:2px}
+.items span{font-size:15px;color:var(--mute);line-height:1.5}
+.items.steps span{color:var(--ink)}
+.empty{color:var(--faint);font-size:15px;padding:6px 0}
+
+@media print{
+  body{background:#fff}.top .books,.note,.toc,.open{display:none}
+  .body{display:block;padding:0}.pg{break-before:page;border:0;padding:0}.intro{border:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="img/logo.png" alt="The Tutors" width="152" height="38"><span>Hướng dẫn sử dụng app</span></div>
+    <h1>Sổ tay hướng dẫn bằng ảnh</h1>
+    <p class="sub">Ảnh chụp thật từng màn hình, số tròn đỏ chỉ vào chỗ cần biết, lời giải thích ngay bên dưới. Chọn cuốn phù hợp với bạn.</p>
+    <p class="note"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg><span>Bản thử để duyệt hình thức: mục lục đã đủ, trang tô đỏ trong mục lục là trang mẫu đã có ảnh. Các trang còn lại làm sau khi duyệt.</span></p>
+    <div class="books" id="books"></div>
+  </div>
+</header>
+<main class="wrap body">
+  <nav class="toc" id="toc" aria-label="Mục lục"></nav>
+  <div id="pages"></div>
+</main>
+<script>
+{
+const DATA = {"books":[{"id":"hoc-vien","name":"Sổ tay học viên","who":"Cho học viên mới vào app","intro":"Mỗi trang là một màn hình của app, đánh số những chỗ cần biết. Đọc lần lượt hoặc nhảy thẳng tới màn hình đang thắc mắc.","chapters":[{"title":"Bắt đầu","pages":[{"id":"chon-be","title":"Chọn bé học cùng bạn","lead":"","items":null,"figs":null,"guide":false},{"id":"trang-chu","title":"Trang chủ: mở app là biết hôm nay học gì","lead":"Mỗi ngày chỉ cần mở Trang chủ: app nhắc buổi đang học, việc hôm nay và còn bao nhiêu ngày tới ngày thi.","items":[{"title":"Mình là Bé Cam, bắt đầu nhé!","text":"Mỗi ngày chỉ cần bấm Học tiếp là vào đúng buổi bạn đang học.","at":"resume"},{"title":"Việc hôm nay","text":"App chia sẵn việc từng ngày tới ngày thi. Làm hết là bạn đang đi đúng lộ trình.","at":"today"},{"title":"Nhà tiên tri Bé Cam","text":"Mình đoán tỷ lệ bạn đậu mục tiêu từ điểm làm đề, tiến độ khóa và độ đều đặn. Bấm “Dựa vào gì?” để xem chi tiết.","at":"odds"},{"title":"Các khu của app","text":"Khóa học, Luyện tập, Thi thử, Module, Đăng ký thi. Lần đầu mở mỗi khu, mình sẽ chỉ thêm vài chỗ cần biết.","at":"nav"},{"title":"Chuỗi ngày và XP","text":"Học mỗi ngày để giữ chuỗi, làm đúng để nhận XP. Bấm vào để xem chi tiết.","at":"stats"},{"title":"Cần hỏi thì bấm mình","text":"Vướng chỗ nào, bấm vào mình ở góc này để ghi câu hỏi cho Tutor.","at":"tutor"},{"title":"Xem lại hướng dẫn","text":"Trang nào cũng có nút này để xem lại hướng dẫn của trang đó. Chúc bạn học vui!","at":"help"}],"figs":[{"img":"img/trang-chu-1.jpg","vp":"d","w":1280,"h":800,"marks":[{"n":1,"x":24.140625,"y":34.9296875,"w":14.60205078125,"h":6},{"n":2,"x":21.875,"y":48.498046875,"w":75.625,"h":47.88671875},{"n":3,"x":23.828125,"y":78.134765625,"w":71.71875,"h":15.375},{"n":4,"x":1.09375,"y":17.28125,"w":17.109375,"h":51.5},{"n":5,"x":72.928466796875,"y":1.5,"w":5.29296875,"h":5},{"n":6,"x":93.28125,"y":89.25,"w":5.15625,"h":8.25},{"n":7,"x":90.3125,"y":1.5,"w":3.125,"h":5}],"open":"https://mittomap.github.io/ITTs-Appweb/index.html#/"},{"img":"img/trang-chu-2.jpg","vp":"m","w":390,"h":844,"marks":[{"n":1,"x":10,"y":35.58019845971564,"w":80,"h":5.687203791469194},{"n":2,"x":4.102564102564102,"y":79.18394549763033,"w":91.7948717948718,"h":20.816054502369667},{"n":4,"x":0,"y":92.239336492891,"w":100,"h":7.760663507109005},{"n":5,"x":35.30849358974359,"y":1.6587677725118484,"w":13.185096153846153,"h":4.265402843601896},{"n":6,"x":79.48717948717949,"y":82.22748815165876,"w":16.923076923076923,"h":7.819905213270142},{"n":7,"x":78.2051282051282,"y":1.6587677725118484,"w":8.717948717948717,"h":4.265402843601896}],"open":"https://mittomap.github.io/ITTs-Appweb/index.html#/"}],"guide":false},{"id":"tren-dien-thoai","title":"Dùng app trên điện thoại","lead":"","items":null,"figs":null,"guide":false}]},{"title":"Khóa học và buổi học","pages":[{"id":"khoa-hoc","title":"Khóa của bạn, ưu đãi và khóa gợi ý","lead":"","items":null,"figs":null,"guide":false},{"id":"mot-khoa","title":"Trang một khóa: các buổi, thông tin khóa","lead":"","items":null,"figs":null,"guide":false},{"id":"hoc-mot-buoi","title":"Học một buổi: từng phần, từng hoạt động","lead":"Mỗi buổi có 5 phần ngắn, mỗi trang một hoạt động. Làm đúng thì ô chuyển xanh, sai mất một tim.","items":[{"title":"Tiến trình phần học","text":"Mỗi ô là một hoạt động: xanh là đúng, hồng là sai. Mỗi phần có 5 tim, sai mất 1 tim.","at":"lesson-prog"},{"title":"Danh sách buổi và phần","text":"Bấm để chuyển phần. Mình gợi ý làm lần lượt, đúng từ 90% rồi sang phần sau. Muốn làm trước thì cứ bấm vào phần đó, mình hỏi một câu rồi mở cho bạn.","at":"lesson-nav"},{"title":"Sổ tay của buổi","text":"Từ mới, ngữ pháp và câu sai của buổi này gom ở đây để ôn lại.","at":"lesson-notes"}],"figs":[{"img":"img/hoc-mot-buoi-3.jpg","vp":"d","w":1280,"h":800,"marks":[{"n":1,"x":29.062500000000004,"y":10.625,"w":68.4375,"h":9.0859375},{"n":2,"x":0,"y":8.625,"w":26.5625,"h":91.375},{"n":3,"x":59.793701171875,"y":1.7500000000000002,"w":19.600830078125,"h":5}],"open":"https://mittomap.github.io/ITTs-Appweb/index.html#/khoa-hoc/vstep-b1/buoi-4"}],"guide":false},{"id":"dang-cau","title":"Các dạng hoạt động: lật thẻ, chọn, gõ, nối, nói, viết","lead":"","items":null,"figs":null,"guide":false},{"id":"mo-khoa","title":"Tim, combo và mở phần sau","lead":"","items":null,"figs":null,"guide":false},{"id":"so-tay-cau-sai","title":"Sổ tay của buổi và Sổ câu sai","lead":"","items":null,"figs":null,"guide":false}]},{"title":"Luyện tập","pages":[{"id":"luyen-nhanh","title":"Luyện nhanh 5 phút","lead":"","items":null,"figs":null,"guide":false},{"id":"diem-yeu","title":"Điểm mạnh, yếu và luyện theo dạng câu","lead":"","items":null,"figs":null,"guide":false},{"id":"de-luyen","title":"Làm đề luyện, có hoặc không bấm giờ","lead":"","items":null,"figs":null,"guide":false}]},{"title":"Thi thử","pages":[{"id":"thi-thu","title":"Làm đề thi thử như đi thi thật","lead":"","items":null,"figs":null,"guide":false},{"id":"ket-qua-thi","title":"Xem kết quả và chữa câu sai","lead":"","items":null,"figs":null,"guide":false}]},{"title":"Module khác","pages":[{"id":"tu-vung","title":"Bộ sưu tập từ vựng và Sổ tay từ","lead":"","items":null,"figs":null,"guide":false},{"id":"luyen-go","title":"Luyện gõ nhanh, Nghe chép chính tả","lead":"","items":null,"figs":null,"guide":false},{"id":"nhin-tranh","title":"Nhìn tranh gõ từ, Shadowing, Câu mẫu Writing","lead":"","items":null,"figs":null,"guide":false}]},{"title":"Lộ trình và tiến độ","pages":[{"id":"lo-trinh","title":"Đặt ngày thi và lộ trình từng ngày","lead":"","items":null,"figs":null,"guide":false},{"id":"tien-do","title":"Trang Tiến độ","lead":"","items":null,"figs":null,"guide":false},{"id":"nha-tien-tri","title":"Nhà tiên tri: tỷ lệ đậu dựa vào gì","lead":"","items":null,"figs":null,"guide":false}]},{"title":"Hồ sơ và mua khóa","pages":[{"id":"danh-hieu","title":"Danh hiệu và bộ sưu tập","lead":"","items":null,"figs":null,"guide":false},{"id":"ban-dong-hanh","title":"Bạn đồng hành","lead":"","items":null,"figs":null,"guide":false},{"id":"thoi-han","title":"Thời hạn khóa và gia hạn","lead":"","items":null,"figs":null,"guide":false},{"id":"thanh-toan","title":"Mua khóa, thanh toán, mã giới thiệu","lead":"","items":null,"figs":null,"guide":false}]},{"title":"Đăng ký thi và hỏi đáp","pages":[{"id":"dang-ky-thi","title":"Đăng ký thi và theo dõi hồ sơ","lead":"","items":null,"figs":null,"guide":false},{"id":"hoi-tutor","title":"Hỏi Tutor và báo lỗi nội dung","lead":"","items":null,"figs":null,"guide":false}]}]},{"id":"quan-tri","name":"Sổ tay quản trị","who":"Cho người quản lý, nhân sự soạn nội dung","intro":"Phần đầu giúp làm quen trang quản trị. Các chương sau là những việc hay làm, mỗi việc các bước bằng lời thường, đánh số trên ảnh đúng thứ tự bấm.","chapters":[{"title":"Làm quen trang quản trị","pages":[{"id":"bang-dieu-khien","title":"Bảng điều khiển và menu","lead":"Mở trang quản trị là vào Bảng điều khiển. Menu bên trái xếp các mục theo nhóm, thanh trên cùng có tìm kiếm và xem trước.","items":[{"title":"Menu các mục","text":"Các mục xếp theo nhóm: soạn bài, thông tin khóa và kỳ thi, từ vựng, module, gói và giá, đăng ký thi, bạn đồng hành, hướng dẫn học viên, cài đặt app. Chấm màu cạnh tên là mục có thay đổi chưa xuất bản.","at":"nav"},{"title":"Sổ tay công việc","text":"Không nhớ làm một việc thế nào? Mở Hướng dẫn sử dụng: mỗi việc thường làm có các bước cụ thể và nút Chỉ tôi làm để mình dẫn tận nơi.","at":"m-guide"},{"title":"Nội dung đang có","text":"Số khóa, buổi, câu hỏi, đề luyện, đề thi thử, từ vựng. Bấm vào một ô để mở thẳng mục đó.","at":"dash-stats"},{"title":"Soạn bài học, luyện tập, thi thử","text":"Ba mục này mở trình soạn: chọn khóa, buổi, phần rồi sửa từng câu, xem trước ngay bên cạnh như học viên thấy. Có nút Nhập nhiều câu để dán nhanh từ handout Word hoặc Excel.","at":"m-soan-kh"},{"title":"Việc cần xem hằng ngày","text":"Phản ánh của học viên và Hồ sơ đăng ký thi. Số màu đỏ cạnh tên là việc mới chưa xử lý, nên xem mỗi ngày.","at":"m-reports"},{"title":"Cài đặt app","text":"Thông tin trung tâm, quy tắc học và điểm XP, thanh toán (số tài khoản nhận tiền), danh hiệu, chữ trên giao diện. Công tắc tài khoản mẫu nằm ở Quy tắc học.","at":"m-PAYMENT"},{"title":"Tìm nhanh","text":"Gõ một từ, một câu hay tên đề để nhảy thẳng tới chỗ cần sửa, kể cả câu nằm sâu trong một buổi học.","at":"search"},{"title":"Xem trước bản nháp","text":"Bật ô này rồi bấm Mở app: app trên máy này hiện đúng bản bạn đang sửa. Trong app, công tắc Sửa trực tiếp cho sửa ngay trên trang học viên.","at":"preview"},{"title":"Thay đổi chưa xuất bản","text":"Mục nào đã lưu nháp mà học viên chưa thấy sẽ hiện ở đây, kèm nút Xuất bản.","at":"dash-draft"},{"title":"Lưu, xuất bản, sao lưu","text":"Bấm Lưu là thành bản nháp, chỉ máy này thấy. Học viên chỉ thấy sau khi xuất bản. Bản nháp nằm trong trình duyệt này, nên tải bản sao lưu sau mỗi buổi làm việc.","at":"m-publish"},{"title":"Cần xem lại?","text":"Nút dấu hỏi mở hướng dẫn của trang đang xem. Chúc bạn làm việc suôn sẻ!","at":"help"}],"figs":[{"img":"img/bang-dieu-khien-4.jpg","vp":"d","w":1280,"h":800,"marks":[{"n":1,"x":0,"y":0,"w":20.3125,"h":100},{"n":2,"x":0.9375,"y":18,"w":18.359375,"h":4.71875},{"n":3,"x":22.5,"y":22.162109375,"w":75.3125,"h":23.375},{"n":4,"x":0.9375,"y":39.78125,"w":18.359375,"h":4.71875},{"n":5,"x":0.9375,"y":22.71875,"w":18.359375,"h":7.4375},{"n":7,"x":22.5,"y":1.25,"w":40.269775390625,"h":5.25},{"n":8,"x":63.70727539062499,"y":2.5,"w":13.215332031249998,"h":2.75},{"n":9,"x":22.5,"y":47.537109375,"w":37.03125,"h":14.998046875000002},{"n":11,"x":87.2119140625,"y":1.375,"w":10.6005859375,"h":5}],"open":"https://mittomap.github.io/ITTs-Appweb/admin.html#/tong-quan"}],"guide":false},{"id":"nhap-xuat-ban","title":"Lưu nháp, xem trước, xuất bản: học viên thấy khi nào","lead":"","items":null,"figs":null,"guide":false},{"id":"gioi-han","title":"Giới hạn hiện tại của bản này","lead":"","items":null,"figs":null,"guide":false},{"id":"xem-huong-dan","title":"Xem lại hướng dẫn trên từng trang","lead":"","items":null,"figs":null,"guide":false}]},{"title":"Soạn nội dung","pages":[{"id":"sua-cau-trong-buoi","title":"Sửa hoặc thêm câu trong một buổi học","lead":"Khi phát hiện câu sai đáp án, lời giải thích chưa rõ, hoặc cần thêm hoạt động.","items":[{"text":"Mở Soạn nội dung › Khóa học & buổi học."},{"text":"Ở cây bên trái chọn khóa, rồi buổi, rồi phần."},{"text":"Bấm số câu trên dải để sửa, hoặc ô + để thêm câu từ mẫu."},{"text":"Điền đề, phương án, bấm chữ cái để chọn đáp án đúng, viết lời giải thích."},{"text":"Nhìn khung xem trước bên phải để chắc học viên thấy đúng."},{"text":"Trình soạn tự lưu nháp. Khi xong cả đợt, sang Xuất bản & sao lưu."}],"figs":[{"img":"img/sua-cau-trong-buoi-5.jpg","vp":"d","w":560,"h":440,"marks":[{"n":1,"x":2.142857142857143,"y":72.32954545454545,"w":41.964285714285715,"h":8.579545454545455}],"open":"https://mittomap.github.io/ITTs-Appweb/admin.html#/tong-quan"},{"img":"img/sua-cau-trong-buoi-6.jpg","vp":"d","w":1280,"h":800,"marks":[{"n":2,"x":0,"y":7.000000000000001,"w":20.9375,"h":93},{"n":3,"x":23.984375,"y":39.4375,"w":43.28125,"h":12.75},{"n":4,"x":22.65625,"y":56.06250000000001,"w":45.9375,"h":2.548828125},{"n":5,"x":70.3125,"y":7.000000000000001,"w":29.6875,"h":93}],"open":"https://mittomap.github.io/ITTs-Appweb/admin.html#/soan/khoa-hoc/vstep-b1/0/1/2"}],"guide":true},{"id":"viec-2","title":"Dán nhanh cả bài từ handout Word, Excel","lead":"Khi đã có sẵn handout và muốn đưa vào app thay vì gõ từng câu.","items":null,"figs":null,"guide":true},{"id":"viec-3","title":"Tạo buổi học mới","lead":"Khi buổi trong lộ trình chưa có nội dung.","items":null,"figs":null,"guide":true},{"id":"viec-4","title":"Soạn đề luyện tập","lead":"Khi thêm đề luyện Nghe, Đọc, Viết, Nói cho một khóa.","items":null,"figs":null,"guide":true},{"id":"viec-5","title":"Soạn đề thi thử","lead":"Khi thêm đề thi thử đủ kỹ năng.","items":null,"figs":null,"guide":true},{"id":"viec-6","title":"Sửa ngay trên app học viên","lead":"Khi đang xem app và thấy chỗ cần sửa, không muốn đi tìm trong trang quản trị.","items":null,"figs":null,"guide":true},{"id":"viec-7","title":"Sửa thông tin khóa, giới thiệu khóa, từ vựng, module","lead":"Khi đổi tên khóa, ảnh bìa, mô tả, danh sách từ, bài module.","items":null,"figs":null,"guide":true}]},{"title":"Bán hàng & thanh toán","pages":[{"id":"viec-8","title":"Đổi giá gói học","lead":"Khi trung tâm đổi bảng giá.","items":null,"figs":null,"guide":true},{"id":"viec-9","title":"Tạo mã giới thiệu","lead":"Khi chạy ưu đãi hoặc cho học viên nội bộ.","items":null,"figs":null,"guide":true},{"id":"viec-10","title":"Đổi gợi ý và ưu đãi mua thêm khóa","lead":"Khi đổi khóa gợi ý, mức giảm cho học viên đã có khóa, khóa được mời, hoặc tạm ngừng ưu đãi.","items":null,"figs":null,"guide":true},{"id":"viec-11","title":"Cài tài khoản nhận tiền","lead":"Trước khi mở bán thật.","items":null,"figs":null,"guide":true}]},{"title":"Học viên & kỳ thi","pages":[{"id":"viec-12","title":"Xử lý phản ánh của học viên","lead":"Mỗi ngày, khi menu Phản ánh có số đỏ.","items":null,"figs":null,"guide":true},{"id":"viec-13","title":"Xử lý hồ sơ đăng ký thi","lead":"Khi học viên gửi hồ sơ trong app (menu có số đỏ).","items":null,"figs":null,"guide":true},{"id":"viec-14","title":"Cập nhật lịch thi và đơn vị tổ chức","lead":"Khi đơn vị tổ chức công bố đợt thi mới hoặc đổi lệ phí.","items":null,"figs":null,"guide":true},{"id":"viec-15","title":"Tìm câu nên sửa","lead":"Hằng tuần, để nâng chất lượng bài.","items":null,"figs":null,"guide":true}]},{"title":"Cài đặt app","pages":[{"id":"viec-16","title":"Đổi quy tắc học, điểm XP, tài khoản mẫu","lead":"Khi muốn học dễ hoặc khó hơn, hoặc trước khi dùng thật.","items":null,"figs":null,"guide":true},{"id":"viec-17","title":"Thông tin trung tâm, chữ giao diện, danh hiệu","lead":"Khi đổi hotline, cơ sở, câu chào trang chủ.","items":null,"figs":null,"guide":true}]},{"title":"Bạn đồng hành & hướng dẫn","pages":[{"id":"viec-18","title":"Sửa bé đồng hành và màu nhấn","lead":"Khi đổi tính cách, câu thoại hay màu của các bé.","items":null,"figs":null,"guide":true},{"id":"viec-19","title":"Sửa tour và mẹo cho học viên","lead":"Khi đổi giao diện app hoặc thêm dạng câu hỏi mới.","items":null,"figs":null,"guide":true},{"id":"viec-20","title":"Sửa hướng dẫn cho người quản trị","lead":"Khi bàn giao cho người mới hoặc đổi cách làm.","items":null,"figs":null,"guide":true}]},{"title":"Lưu & xuất bản","pages":[{"id":"viec-21","title":"Đưa thay đổi tới học viên","lead":"Sau mỗi đợt sửa.","items":null,"figs":null,"guide":true},{"id":"viec-22","title":"Sao lưu, chuyển máy, khôi phục","lead":"Cuối mỗi buổi làm việc, hoặc khi đổi máy, đổi trình duyệt.","items":null,"figs":null,"guide":true}]}]}]};
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const IC_OPEN = '<svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+const done = (b) => b.chapters.reduce((n, c) => n + c.pages.filter((p) => p.figs).length, 0);
+const total = (b) => b.chapters.reduce((n, c) => n + c.pages.length, 0);
+const thumb = (b) => { for (const c of b.chapters) for (const p of c.pages) if (p.figs) { const f = p.figs.find((x) => x.vp === 'm') || p.figs[0]; return f.img; } return ''; };
+let cur = DATA.books[0].id;
+
+const fig = (f, pid, k) => `<figure class="fig ${f.vp}${f.w < 900 && f.vp === 'd' ? ' part' : ''}"${f.w < 900 && f.vp === 'd' ? ` style="max-width:${f.w}px"` : ''}><div class="shot">
+  <img src="${esc(f.img)}" alt="" loading="lazy" width="${f.w}" height="${f.h}">
+  ${f.marks.map((m) => `<span class="mk${m.w * m.h > 1800 ? ' big' : ''}" data-n="${pid}-${m.n}" style="left:${m.x}%;top:${m.y}%;width:${m.w}%;height:${m.h}%"></span>`).join('')}
+  ${f.marks.map((m) => `<button type="button" class="bd" data-n="${pid}-${m.n}" style="left:${Math.min(m.x + 1, 97)}%;top:${Math.min(m.y + 1.4, 97)}%" aria-label="Chú thích số ${m.n}">${m.n}</button>`).join('')}
+</div><figcaption>${f.vp === 'm' ? 'Trên điện thoại' : f.w < 900 ? 'Trên máy tính (một phần màn hình)' : 'Trên máy tính'}</figcaption></figure>`;
+
+const page = (p, no) => {
+  if (!p.figs) return '';
+  /* Nhóm ảnh: ảnh điện thoại đi cùng ảnh máy tính ngay trước nó. Mỗi chú thích nằm dưới nhóm ảnh đầu tiên có số đó. */
+  const groups = [];
+  p.figs.forEach((f) => { if (f.vp === 'm' && groups.length) groups[groups.length - 1].push(f); else groups.push([f]); });
+  const home = (n) => { const g = groups.findIndex((g) => g.some((f) => f.marks.some((m) => m.n === n))); return g < 0 ? groups.length - 1 : g; };
+  const items = p.items.map((it, i) => ({ ...it, n: i + 1 }));
+  return `<section class="pg" id="${esc(p.id)}">
+    <div class="pg-h"><div><span class="no">${no}</span><h3>${esc(p.title)}</h3>${p.lead ? `<p class="lead">${p.guide ? 'Khi nào cần: ' : ''}${esc(p.lead)}</p>` : ''}</div>
+      <a class="open" href="${esc(p.figs[p.figs.length - 1].open)}" target="_blank" rel="noopener">${IC_OPEN}Mở màn hình này</a></div>
+    ${groups.map((g, gi) => { const mine = items.filter((it) => home(it.n) === gi); return `<div class="grp">
+      <div class="figs${g.length > 1 ? ' two' : ''}">${g.map((f, k) => fig(f, p.id, k)).join('')}</div>
+      ${mine.length ? `<ol class="items${p.guide ? ' steps' : ''}">${mine.map((it) => { const has = p.figs.some((f) => f.marks.some((m) => m.n === it.n));
+        return `<li data-n="${p.id}-${it.n}"><span class="n${has ? '' : ' off'}">${it.n}</span><div>${it.title ? `<b>${esc(it.title)}</b>` : ''}<span>${esc(it.text)}</span></div></li>`; }).join('')}</ol>` : ''}
+    </div>`; }).join('')}
+  </section>`;
+};
+
+const render = () => {
+  const b = DATA.books.find((x) => x.id === cur);
+  document.getElementById('books').innerHTML = DATA.books.map((x) => `<button type="button" class="bk" data-book="${x.id}" aria-pressed="${x.id === cur}">
+    <span><b>${esc(x.name)}</b><small>${esc(x.who)}</small><span class="cnt">${total(x)} trang · ${done(x)} trang mẫu</span></span>
+    <img src="${esc(thumb(x))}" alt=""></button>`).join('');
+  document.getElementById('toc').innerHTML = `<h2>${esc(b.name)}</h2><p>Mục lục</p><ol>${b.chapters.map((c, ci) => `<li><div class="ch">${ci + 1}. ${esc(c.title)}</div><ol>${c.pages.map((p, pi) => p.figs
+      ? `<li><a href="#${esc(p.id)}"><span class="no">${ci + 1}.${pi + 1}</span><span>${esc(p.title)}</span></a></li>`
+      : `<li><span class="soon"><span class="no">${ci + 1}.${pi + 1}</span><span>${esc(p.title)}</span></span></li>`).join('')}</ol></li>`).join('')}</ol>
+    <div class="legend"><span><i></i>Trang mẫu đã có ảnh</span><span>Chữ xám: làm sau khi duyệt</span></div>`;
+  document.getElementById('pages').innerHTML = `<div class="intro"><h2>${esc(b.name)}</h2><p>${esc(b.intro)}</p></div>`
+    + b.chapters.map((c, ci) => c.pages.map((p, pi) => page(p, `${ci + 1}.${pi + 1} · ${c.title}`)).join('')).join('');
+};
+
+const route = () => {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const bk = DATA.books.find((b) => b.id === h) || DATA.books.find((b) => b.chapters.some((c) => c.pages.some((p) => p.id === h)));
+  if (bk && bk.id !== cur) { cur = bk.id; render(); } else if (!document.getElementById('toc').innerHTML) render();
+  const el = h && document.getElementById(h);
+  if (el && el.classList.contains('pg')) el.scrollIntoView();
+};
+
+/* Rê chuột hoặc chạm vào số: sáng cả ô trên ảnh lẫn dòng giải thích */
+const lit = (n) => document.querySelectorAll('.on').forEach((e) => e.classList.remove('on')) || (n && document.querySelectorAll(`[data-n="${n}"]`).forEach((e) => e.classList.add('on')));
+document.addEventListener('mouseover', (e) => { const t = e.target.closest('.items li,.bd'); lit(t ? t.dataset.n : null); });
+document.addEventListener('focusin', (e) => { const t = e.target.closest('.bd'); if (t) lit(t.dataset.n); });
+document.addEventListener('click', (e) => {
+  const bk = e.target.closest('[data-book]');
+  if (bk) { cur = bk.dataset.book; history.replaceState(null, '', '#' + cur); render(); document.getElementById('toc').scrollIntoView({ block: 'start' }); return; }
+  const bd = e.target.closest('.bd');
+  if (bd) { lit(bd.dataset.n); const li = document.querySelector(`.items li[data-n="${bd.dataset.n}"]`); if (li) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  const li = e.target.closest('.items li'); if (li) lit(li.dataset.n);
+});
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>

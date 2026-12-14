@@ -10,7 +10,7 @@
 7. [Sơ đồ URL](#7-sơ-đồ-url)
 8. [Cấu trúc dữ liệu (localStorage)](#8-cấu-trúc-dữ-liệu-localstorage)
 9. [Xử lý sự cố: cache, trang trắng](#9-xử-lý-sự-cố-cache-trang-trắng)
-10. [Video giới thiệu app](#10-video-giới-thiệu-app)
+10. [Video giới thiệu app, Sổ tay hướng dẫn bằng ảnh](#10-video-giới-thiệu-app-sổ-tay-hướng-dẫn-bằng-ảnh)
 11. [Tour hướng dẫn và mẹo lần đầu](#11-tour-hướng-dẫn-và-mẹo-lần-đầu-logic-giữ-đồng-bộ-khi-sửa-app)
 12. [Hướng dẫn trang quản trị](#12-hướng-dẫn-trang-quản-trị-giữ-đồng-bộ-khi-sửa-admin)
 
@@ -29,7 +29,8 @@ src/js/               Lõi: util, routes, store, content, examclock, timing, bud
 src/js/data/          Nội dung: courses, roadmap, vstep, practice*, extra, mock1-5, vtopics, wordpics, examreg
 src/js/views/         Các trang: pages, lesson, practice, qbank, mock, mock-a2, mistakes, wbook, notes, plan, tools, modules*, vtopics, examreg
 src/admin/            admin.js, studio.js (trình soạn), guard.js, flag.js, flag-standalone.js, css
-scripts/              build.sh, các script kiểm thử Playwright, demo-video/ (quay video giới thiệu app)
+scripts/              build.sh, các script kiểm thử Playwright, demo-video/ (quay video, tạm dừng), guidebook/ (dựng Sổ tay hướng dẫn bằng ảnh)
+huong-dan/            Sổ tay hướng dẫn bằng ảnh (SINH RA bởi scripts/guidebook/build.js)
 docs/                 Tài liệu bàn giao này
 ```
 
@@ -213,7 +214,11 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 | `index.html` trỏ file không tồn tại | Quên commit `dist/` | `smoke-test.js` kiểm tra mục này; build lại và commit `dist/` |
 | Ở artifact không đọc được dữ liệu của Pages | Mỗi nguồn (origin) một `localStorage` | Hành vi đúng, không phải lỗi |
 
-## 10. Video giới thiệu app
+## 10. Video giới thiệu app, Sổ tay hướng dẫn bằng ảnh
+
+**Video đang tạm dừng** theo yêu cầu, thay bằng **Sổ tay hướng dẫn bằng ảnh** (`huong-dan/`, sinh bằng `node scripts/guidebook/build.js`, chi tiết ở [scripts/guidebook/README.md](../scripts/guidebook/README.md)). Chữ chú thích lấy từ tour và Sổ tay công việc trong admin, vị trí số theo `data-tour-at`, nên khi đổi giao diện hay sửa tour chỉ cần chạy lại build. Build in ra chú thích nào không thấy trên màn hình để kiểm.
+
+Phần video cũ (giữ lại để dùng khi bật lại):
 
 Video ~3,5 phút cho học viên và nhân sự (chú thích tiếng Việt, phóng to vùng đang nói, nhạc piano nhẹ tự tạo) được quay tự động từ app bằng `scripts/demo-video/`. Sau mỗi đợt đổi giao diện đáng kể, kéo `main`, rồi chạy:
 

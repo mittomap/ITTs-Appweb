@@ -106,3 +106,10 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 - **Khối “Đi nhanh tới” ở Bảng điều khiển admin** lặp lại menu trái: giữ vì trên điện thoại menu trái ẩn, đây là lối vào nhanh nhất.
 - **Ô thời hạn ở cả Trang chủ và Hồ sơ**: cùng một khối dùng chung (A.accountCard / A.accountTable); Trang chủ là chỗ nhắc, Hồ sơ là chỗ quản lý có thêm danh sách đã mua. Giữ cả hai.
 - **Bong bóng lời bé ở góc phải** che một phần nội dung vài giây khi vào trang: tự thu lại sau 7–9 giây và có nút ẩn, giữ nguyên.
+
+## Sổ tay hướng dẫn bằng ảnh (14/12/2026)
+
+- Đang là bản thử chờ duyệt hình thức. Sau khi duyệt: làm đủ các trang còn lại theo mục lục trong `scripts/guidebook/book.js`.
+- Câu mở đầu từng trang (lead) và mục lục cuốn học viên đang nằm trong `book.js`. Khi làm bản đầy đủ: đưa vào admin (một mục "Sổ tay bằng ảnh" trong nhóm Hướng dẫn học viên) để nhân sự sửa được như tour.
+- Ảnh không tự cập nhật: sau mỗi đợt đổi giao diện, chạy lại `node scripts/guidebook/build.js` và đẩy `huong-dan/`.
+
