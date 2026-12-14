@@ -1,0 +1,346 @@
+{
+ "keys": [
+  "COURSES",
+  "COURSE_INFO",
+  "SYLLABUS",
+  "VSTEP_SESSIONS",
+  "COURSE_SESSIONS",
+  "EXAMS",
+  "PATHS",
+  "VSTEP_FORMAT",
+  "VSTEP_LEVELS",
+  "LEVEL_COLORS",
+  "PRACTICE",
+  "MOCKS",
+  "QTYPES",
+  "VTOPICS",
+  "VOCAB_TOPICS",
+  "WORD_PIC",
+  "TOPIC_ART",
+  "POS",
+  "MODULES",
+  "PIC_SETS",
+  "SHADOW",
+  "PHRASES",
+  "COPY_EXTRA",
+  "APP_PLANS",
+  "PROMOS",
+  "UPSELL",
+  "MENTOR",
+  "MENTOR_MONTHLY",
+  "MENTOR_PRICE",
+  "MODULE_PRICE",
+  "MODULE_OFF",
+  "MAIN_COURSE",
+  "BUDDIES",
+  "BUBBLES",
+  "EXAM_CENTERS",
+  "EXAM_SESSIONS",
+  "APTIS_FORMAT",
+  "RULES",
+  "PAYMENT",
+  "LESSON_RANKS",
+  "COURSE_TITLES",
+  "UI_TEXT",
+  "TOUR",
+  "ADMIN_TOUR",
+  "ADMIN_GUIDES",
+  "GUIDEBOOK",
+  "GUIDEBOOK_BOOKS",
+  "HINTS",
+  "DIFFS",
+  "REPORT_REASONS",
+  "REG_PURPOSES",
+  "CONTACT"
+ ],
+ "tourAt": {
+  "center": "Giữa màn hình (không chỉ vào đâu)",
+  "pick": "Màn chọn bé (3 bé tự giới thiệu, giữa màn hình)",
+  "custom": "Chỗ chọn trên app (Sửa trực tiếp › Thêm bước tour)",
+  "nav": "Menu chính (cả menu)",
+  "resume": "Trang chủ: nút Học tiếp",
+  "buddy": "Trang chủ: chọn bé đồng hành",
+  "today": "Trang chủ: Việc hôm nay",
+  "odds": "Trang chủ: Nhà tiên tri (tỷ lệ đậu)",
+  "courses": "Menu: Khóa học",
+  "practice": "Menu: Luyện tập",
+  "mock": "Menu: Thi thử",
+  "modules": "Menu: Module khác",
+  "examreg": "Menu: Đăng ký thi",
+  "progress": "Menu: Tiến độ (chỉ có trên máy tính, máy tính bảng)",
+  "guidebook": "Menu: Sổ tay hướng dẫn (chỉ có trên máy tính, máy tính bảng)",
+  "stats": "Thanh trên: chuỗi ngày và XP",
+  "cart": "Thanh trên: giỏ hàng",
+  "profile": "Thanh trên: Hồ sơ",
+  "tutor": "Góc dưới: bé nhắn Tutor",
+  "help": "Thanh trên: nút xem lại hướng dẫn",
+  "owned": "Khóa học: các khóa đã sở hữu",
+  "upsell": "Khóa học: thẻ ưu đãi mua thêm khóa",
+  "reco": "Khóa học: khóa gợi ý ở mục Khóa học khác",
+  "sessions": "Trang khóa: danh sách buổi",
+  "course-tabs": "Trang khóa: các tab thông tin",
+  "wrongbook": "Nút Sổ câu sai (trang khóa, Luyện tập, Thi thử)",
+  "lesson-prog": "Buổi học: thẻ tiến trình phần",
+  "lesson-nav": "Buổi học: danh sách buổi và phần",
+  "lesson-notes": "Buổi học: nút Sổ tay, Câu sai",
+  "daily": "Luyện tập: Luyện nhanh 5 phút",
+  "weak": "Luyện tập: điểm mạnh, yếu theo dạng câu",
+  "timer": "Luyện tập: ô Bộ đếm trên thẻ đề",
+  "mock-card": "Thi thử: thẻ đề đầu tiên",
+  "titles-wear": "Danh hiệu: danh hiệu đang đeo",
+  "titles-grid": "Danh hiệu: danh sách danh hiệu (chưa đạt, hoặc đã đạt nếu đủ hết)"
+ },
+ "tourMoods": {
+  "hi": "Chào",
+  "ok": "Vui",
+  "think": "Suy nghĩ",
+  "combo": "Hào hứng",
+  "win": "Chiến thắng",
+  "sad": "Lo lắng"
+ },
+ "tourPages": {
+  "home": {
+   "name": "Trang chủ (tour chính)",
+   "go": "#/"
+  },
+  "courses": {
+   "name": "Danh sách khóa học",
+   "go": "#/khoa-hoc"
+  },
+  "course": {
+   "name": "Trang một khóa học",
+   "go": "#/khoa-hoc/vstep-b1"
+  },
+  "lesson": {
+   "name": "Trong buổi học",
+   "go": "#/khoa-hoc/vstep-b1/buoi-1"
+  },
+  "practice": {
+   "name": "Luyện tập",
+   "go": "#/luyen-tap"
+  },
+  "mock": {
+   "name": "Thi thử",
+   "go": "#/thi-thu"
+  },
+  "titles": {
+   "name": "Danh hiệu (Hồ sơ)",
+   "go": "#/ho-so/danh-hieu"
+  }
+ },
+ "adminTourAt": {
+  "center": "Giữa màn hình (không chỉ vào đâu)",
+  "custom": "Chỗ cụ thể trên trang (theo ô Bộ chọn, giữ nguyên)",
+  "m-guide": "Menu: Hướng dẫn sử dụng",
+  "m-sotay": "Menu: Sổ tay bằng ảnh",
+  "m-GUIDEBOOK": "Menu: Nội dung sổ tay bằng ảnh",
+  "m-COURSE_INFO": "Menu: Giới thiệu khóa",
+  "gd-start": "Hướng dẫn sử dụng: nút xem lại tour",
+  "gd-limits": "Hướng dẫn sử dụng: Giới hạn hiện tại",
+  "gd-tasks": "Hướng dẫn sử dụng: danh sách việc",
+  "ed-add": "Trang sửa: thanh trên bảng (lọc, Thêm)",
+  "ed-row": "Trang sửa: dòng đầu của bảng",
+  "st-meta": "Trình soạn: Thông tin đề",
+  "st-skills": "Trình soạn: các kỹ năng của đề thi thử",
+  "nav": "Menu bên trái (cả menu)",
+  "m-soan-kh": "Menu: Khóa học & buổi học",
+  "m-soan-lt": "Menu: Luyện tập",
+  "m-soan-tt": "Menu: Thi thử",
+  "m-reports": "Menu: Phản ánh của học viên",
+  "m-examregs": "Menu: Hồ sơ đăng ký thi",
+  "m-RULES": "Menu: Quy tắc học & điểm XP",
+  "m-PAYMENT": "Menu: Thanh toán",
+  "m-BUDDIES": "Menu: Bạn đồng hành",
+  "m-TOUR": "Menu: Tour hướng dẫn học viên",
+  "m-ADMIN_GUIDES": "Menu: Sổ tay công việc",
+  "m-ADMIN_TOUR": "Menu: Hướng dẫn người quản trị",
+  "m-publish": "Menu: Xuất bản & sao lưu",
+  "search": "Thanh trên: ô tìm kiếm",
+  "preview": "Thanh trên: Xem trước bản nháp",
+  "openapp": "Thanh trên: nút Mở app",
+  "help": "Thanh trên: nút xem lại hướng dẫn",
+  "savebar": "Thanh Lưu thay đổi (chỉ hiện khi có thay đổi)",
+  "dash-stats": "Bảng điều khiển: các ô số liệu",
+  "dash-draft": "Bảng điều khiển: Thay đổi chưa xuất bản",
+  "dash-quick": "Bảng điều khiển: Đi nhanh tới",
+  "ed-form": "Trang sửa: vùng các ô nhập",
+  "ed-status": "Trang sửa: nhãn trạng thái (gốc, nháp, đã xuất bản)",
+  "st-tabs": "Trình soạn: 3 khu Khóa học, Luyện tập, Thi thử",
+  "st-tree": "Trình soạn: cây nội dung",
+  "st-strip": "Trình soạn: dải câu",
+  "st-import": "Trình soạn: nút Nhập nhiều câu",
+  "st-form": "Trình soạn: câu đang sửa",
+  "st-pv": "Trình soạn: khung xem trước",
+  "st-status": "Trình soạn: Đã lưu nháp, Hoàn tác",
+  "st-errs": "Trình soạn: nút kiểm tra lỗi",
+  "st-publish": "Trình soạn: nút Xuất bản",
+  "rp-filter": "Phản ánh: lọc theo trạng thái",
+  "rp-table": "Phản ánh: bảng phản ánh",
+  "er-filter": "Hồ sơ thi: lọc theo trạng thái",
+  "er-links": "Hồ sơ thi: nút Sửa lịch thi, Đơn vị tổ chức",
+  "er-update": "Một hồ sơ thi: Cập nhật cho học viên",
+  "pub-preview": "Xuất bản: bước Xem trước",
+  "pub-file": "Xuất bản: bước Xuất bản cho mọi học viên",
+  "pub-backup": "Xuất bản: Sao lưu và khôi phục"
+ },
+ "adminTourPages": {
+  "main": {
+   "name": "Bảng điều khiển (tour chính)",
+   "go": "#/tong-quan"
+  },
+  "guide": {
+   "name": "Hướng dẫn sử dụng (sổ tay công việc)",
+   "go": "#/huong-dan"
+  },
+  "soan": {
+   "name": "Trình soạn: Khóa học & buổi học",
+   "go": "#/soan/khoa-hoc/vstep-b1/0/0"
+  },
+  "soan-lt": {
+   "name": "Trình soạn: Luyện tập",
+   "go": "#/soan/luyen-tap/reading/0"
+  },
+  "soan-tt": {
+   "name": "Trình soạn: Thi thử",
+   "go": "#/soan/thi-thu/0"
+  },
+  "rules": {
+   "name": "Quy tắc học & điểm XP",
+   "go": "#/quy-tac-hoc"
+  },
+  "payment": {
+   "name": "Thanh toán",
+   "go": "#/thanh-toan"
+  },
+  "plans": {
+   "name": "Gói App tự học",
+   "go": "#/goi-app"
+  },
+  "promos": {
+   "name": "Mã giới thiệu",
+   "go": "#/ma-gioi-thieu"
+  },
+  "upsell": {
+   "name": "Gợi ý & ưu đãi khóa thêm",
+   "go": "#/uu-dai-khoa-them"
+  },
+  "buddy": {
+   "name": "Một bé đồng hành",
+   "go": "#/ban-dong-hanh/~cam"
+  },
+  "examsessions": {
+   "name": "Lịch thi",
+   "go": "#/lich-thi"
+  },
+  "courses": {
+   "name": "Khóa học (thông tin khóa)",
+   "go": "#/khoa-hoc"
+  },
+  "tourcfg": {
+   "name": "Sửa tour, mẹo, hướng dẫn",
+   "go": "#/huong-dan-quan-tri"
+  },
+  "reports": {
+   "name": "Phản ánh của học viên",
+   "go": "#/phan-anh"
+  },
+  "examregs": {
+   "name": "Hồ sơ đăng ký thi",
+   "go": "#/ho-so-thi"
+  },
+  "examreg": {
+   "name": "Một hồ sơ đăng ký thi",
+   "go": "#/ho-so-thi"
+  },
+  "publish": {
+   "name": "Xuất bản & sao lưu",
+   "go": "#/xuat-ban"
+  },
+  "pace": {
+   "name": "Nội dung cần xem lại",
+   "go": "#/noi-dung-can-xem-lai"
+  },
+  "history": {
+   "name": "Lịch sử thay đổi",
+   "go": "#/lich-su"
+  },
+  "edit": {
+   "name": "Trang sửa nội dung khác (từ vựng, module, câu thoại...)",
+   "go": "#/bo-tu-vung"
+  }
+ },
+ "titleRules": {
+  "ses": "Hoàn thành số buổi học (Mốc = số buổi)",
+  "pct": "Học xong % số buổi của một khóa (Mốc = %)",
+  "done": "Hoàn thành trọn một khóa",
+  "ace": "Hoàn thành khóa với trung bình % câu đúng (Mốc = %)",
+  "count": "Hoàn thành số khóa (Mốc = số khóa)",
+  "mock": "Điểm một đề thi thử, thang 10 (Mốc = điểm)"
+ },
+ "regStatus": [
+  {
+   "id": "received",
+   "name": "Đã nhận hồ sơ",
+   "tone": "blu",
+   "desc": "Trung tâm đã nhận hồ sơ và đang kiểm tra thông tin, giấy tờ."
+  },
+  {
+   "id": "registering",
+   "name": "Đang đăng ký",
+   "tone": "amb",
+   "desc": "Trung tâm đang nộp hồ sơ và lệ phí cho đơn vị tổ chức thi."
+  },
+  {
+   "id": "registered",
+   "name": "Đã đăng ký thành công",
+   "tone": "grn",
+   "desc": "Đơn vị tổ chức thi đã xác nhận. Chờ số báo danh và phòng thi."
+  },
+  {
+   "id": "remind",
+   "name": "Nhắc ngày thi",
+   "tone": "red",
+   "desc": "Sắp đến ngày thi. Mang CCCD bản gốc, đến sớm 30 phút."
+  },
+  {
+   "id": "waiting",
+   "name": "Đang chờ điểm",
+   "tone": "amb",
+   "desc": "Đã thi xong, đang chờ đơn vị tổ chức công bố điểm."
+  },
+  {
+   "id": "scored",
+   "name": "Đã có điểm",
+   "tone": "grn",
+   "desc": "Đã có điểm thi. Chứng chỉ sẽ được phát theo lịch của đơn vị."
+  },
+  {
+   "id": "cert",
+   "name": "Đã nhận bằng",
+   "tone": "grn",
+   "desc": "Đã nhận chứng chỉ. Chúc mừng bạn!"
+  },
+  {
+   "id": "fix",
+   "name": "Cần bổ sung",
+   "tone": "red",
+   "side": true,
+   "desc": "Hồ sơ cần sửa hoặc bổ sung. Xem lời nhắn của trung tâm rồi sửa hồ sơ."
+  },
+  {
+   "id": "cancelled",
+   "name": "Đã hủy",
+   "tone": "gray",
+   "side": true,
+   "desc": "Hồ sơ đã hủy."
+  }
+ ],
+ "reportReasons": [
+  "Đáp án chưa đúng",
+  "Lỗi chính tả, ngữ pháp",
+  "Giải thích chưa rõ",
+  "Âm thanh, lời đọc có lỗi",
+  "Hiển thị bị lỗi",
+  "Khác"
+ ]
+}

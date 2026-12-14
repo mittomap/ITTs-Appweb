@@ -112,3 +112,9 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 - Ảnh chụp từ dữ liệu demo, không tự cập nhật: sau mỗi đợt đổi giao diện hoặc thêm trang sổ tay, chạy lại `node scripts/guidebook/build.js` (xem scripts/guidebook/README.md). Nhân sự thêm trang mới trong admin thì trang đó chưa có ảnh cho tới khi chạy build.
 - Ảnh nằm cùng website (~97 ảnh JPEG). Nếu sau này có máy chủ, có thể chuyển ảnh lên kho ảnh/CDN.
 - Chỗ chỉ trên ảnh (`text:`, `css:`…) là mã kỹ thuật; đổi chữ trên giao diện có thể làm mất số, build và smoke test sẽ báo.
+
+## Admin bản thật bằng Next.js (14/12/2026)
+
+Đã dựng giai đoạn 1 ở `admin-next/` (xem [07-admin-nextjs.md](07-admin-nextjs.md)): khung trang, mọi trang sửa nội dung, xuất bản qua API, lớp dữ liệu tách riêng.
+Việc còn lại: trình soạn trực quan (giai đoạn 2); đăng nhập, phân quyền, kho Supabase, trang dữ liệu học viên, tour quản trị (giai đoạn 3).
+Việc P0 #3 (phân quyền admin) và #7 (xuất bản nội dung qua API) nên làm trên `admin-next/` thay vì `src/admin/`.
