@@ -1,4 +1,4 @@
-/* Núm kéo đổi độ rộng sidebar "Nội dung khóa học" (máy tính). Nhớ độ rộng khi F5. */
+/* Nút tròn ở mép sidebar "Nội dung khóa học" (máy tính): bấm để thu gọn / mở, kéo để đổi độ rộng. Nhớ độ rộng khi F5. */
 (function () {
   if (window.ITTS_ADMIN) return;
   const KEY = 'itts-navw', MIN = 240, MAX = 560, DEF = 340, SNAP = 170;
@@ -39,13 +39,12 @@
     const d = drag; drag = null;
     root.classList.remove('nav-drag');
     try { d.g.releasePointerCapture(d.id); } catch (x) {}
-    if (!d.moved) { if (collapsed()) toggle(); return; }
+    if (!d.moved) { toggle(); return; }
     if (collapsed()) last = d.start;
     apply(collapsed() ? 0 : last, true);
   }
   document.addEventListener('pointerup', end);
   document.addEventListener('pointercancel', end);
-  document.addEventListener('dblclick', (e) => { if (e.target.closest && e.target.closest('.l-grip')) toggle(); });
   document.addEventListener('keydown', (e) => {
     if (!(e.target.classList && e.target.classList.contains('l-grip'))) return;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {

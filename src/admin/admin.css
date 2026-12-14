@@ -182,11 +182,11 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 @media (max-width:640px){.ad-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ad-stat{padding:10px 12px}}
 
 /* Sổ tay bằng ảnh: núm ẩn menu trái để đọc rộng (vẽ ở app.css .gb-grip) */
-.ad-content .gb{--gbpad:28px}
+.ad-content .gb-grip{--sbw:260px}
 @media (min-width:1001px){
   .gb-wide #admin:has(.gb){grid-template-columns:minmax(0,1fr)}
   .gb-wide #admin:has(.gb) .ad-side{display:none}
-  .gb-wide .ad-content:has(.gb){max-width:1640px}
+  .gb-wide .ad-content:has(.gb){max-width:1640px;padding-left:56px}
 }
 /* Thanh cuộn menu trái cùng chuẩn app (.l-panel) */
 .ad-side{scrollbar-width:auto;scrollbar-color:auto}

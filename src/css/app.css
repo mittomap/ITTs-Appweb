@@ -2570,16 +2570,30 @@ button.tt-card:hover{border-color:var(--line2)}
 @supports not selector(::-webkit-scrollbar){.gb-toc,.side{scrollbar-width:thin;scrollbar-color:rgba(225,29,42,.55) transparent}}
 .gb-toc::-webkit-scrollbar,.side::-webkit-scrollbar{width:4px}.gb-toc::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:transparent}
 .gb-toc::-webkit-scrollbar-thumb,.side::-webkit-scrollbar-thumb{background:rgba(225,29,42,.55);border-radius:4px}.gb-toc::-webkit-scrollbar-thumb:hover,.side::-webkit-scrollbar-thumb:hover{background:var(--ac)}
-/* Sổ tay: núm ẩn/hiện menu bên trái (cùng hình núm .l-grip), nằm ở khe giữa menu và nội dung */
+/* Sổ tay: nút tròn ẩn/hiện menu bên trái, luôn hiện, đứng ngay trên mép phải menu (khi menu ẩn thì nằm sát mép trái màn hình) */
 .gb-grip{display:none}
 @media (min-width:1001px){
-  .gb-grip{display:block;position:absolute;top:0;bottom:0;left:calc(var(--gbpad) / -2 - 7px);width:14px;padding:0;margin:0;border:0;background:none;cursor:w-resize;z-index:6}
-  .gb-grip i{position:sticky;top:calc(50vh - 18px);display:block;width:12px;height:36px;margin:0 auto;border-radius:8px;background:var(--card);border:1px solid var(--line2);box-shadow:0 1px 3px rgba(15,23,42,.12)}
-  .gb-grip i::before{content:"";position:absolute;left:3px;right:3px;top:12px;height:10px;background:repeating-linear-gradient(to bottom,var(--faint) 0 2px,transparent 2px 4px);border-radius:1px}
-  .gb-grip:hover i,.gb-grip:focus-visible i{border-color:#94A3B8}
-  .gb-wide .gb-grip{cursor:e-resize}.gb-wide .gb-grip i{height:44px;border-color:#94A3B8}
+  .gb-grip{display:block;position:fixed;top:50%;left:calc(var(--sbw,248px) - 14px);width:28px;height:28px;margin:-14px 0 0;padding:0;border:0;background:none;cursor:pointer;z-index:40}
+  .gb-grip i{margin:0!important}
+  .gb-wide .gb-grip{left:10px}
   .gb-wide body:has(.gb) .side{display:none}
-  .gb-wide .content:has(.gb){max-width:1640px}
+  .gb-wide .content:has(.gb){max-width:1640px;padding-left:56px}
   .gb-wide .gb-two{grid-template-columns:270px minmax(0,1fr)}.gb-wide .gb-toc{display:block}
 }
+@media (min-width:1001px) and (max-width:1023px){.gb-grip{--sbw:76px}}
+/* Ảnh sổ tay vừa mắt: ảnh máy tính tối đa ~1100px, ảnh điện thoại đứng một mình giữ khổ điện thoại, nằm giữa */
+.gb-figs{max-width:1360px}
+.gb-figs:not(.two) .gb-fig.d{width:100%;max-width:1100px}
+.gb-figs:not(.two) .gb-fig.m{width:100%;max-width:340px;justify-self:center}
 @media print{.gb-grip{display:none!important}}
+/* Nút tròn thu gọn / mở menu (dùng chung: núm sidebar Nội dung khóa học .l-grip và núm ẩn menu trái của Sổ tay .gb-grip):
+   nền đỏ nhạt, viền đỏ mờ, mũi tên đỏ; rê chuột thì đỏ đặc, mũi tên trắng. Mũi tên chỉ trái = thu gọn, chỉ phải = mở lại. */
+@media (min-width:861px){
+  .l-grip i,.gb-grip i{width:28px;height:28px;margin:0 0 0 calc(50% - 14px);border-radius:50%;background:var(--acT);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);box-shadow:0 1px 4px rgba(15,23,42,.10);display:grid;place-items:center;transition:background .15s,border-color .15s}
+  .l-grip i::before,.gb-grip i::before{content:"";position:static;width:7px;height:7px;background:none;border:0;border-left:2px solid var(--acI);border-bottom:2px solid var(--acI);border-radius:1px;transform:translateX(1.5px) rotate(45deg)}
+  .nav-min .l-grip i::before,.gb-wide .gb-grip i::before{transform:translateX(-1.5px) rotate(-135deg)}
+  .l-grip:hover i,.l-grip:focus-visible i,.nav-drag .l-grip i,.gb-grip:hover i,.gb-grip:focus-visible i,.nav-min .l-grip i,.gb-wide .gb-grip i{border-color:color-mix(in srgb,var(--ac) 55%,transparent);height:28px}
+  .l-grip:hover i,.gb-grip:hover i{background:var(--ac)}
+  .l-grip:hover i::before,.gb-grip:hover i::before{border-color:#fff}
+  .gb-grip{cursor:pointer}.gb-wide .gb-grip{cursor:pointer}
+}
