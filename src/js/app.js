@@ -145,13 +145,29 @@
     const el = key && idx >= 0 ? app.querySelectorAll(key)[idx] : null;
     if (el) sx.forEach(([d, l, t]) => { let e = el; for (let k = 0; k < d && e; k++) e = e.parentElement; if (e) { e.scrollLeft = l; e.scrollTop = t; } });
     if (el && el.getClientRects().length) { ty = Math.max(0, scrollY + el.getBoundingClientRect().top - top); if (focused) el.focus({ preventScroll: true }); }
-    const view = document.getElementById('view'), lack = ty + innerHeight - document.documentElement.scrollHeight;
-    if (view && lack > 0) view.style.minHeight = view.offsetHeight + lack + 'px';
-    scrollTo(0, ty);
+    const view = document.getElementById('view');
+    const room = (y2) => { const lack = y2 + innerHeight - document.documentElement.scrollHeight; if (view && lack > 0) view.style.minHeight = view.offsetHeight + lack + 'px'; };
+    room(ty); scrollTo(0, ty);
+    /* Bấm nút lọc: sau đó trượt nhẹ để cả cụm nút lọc nằm sát dưới thanh trên cùng, người học thấy ngay danh sách bên dưới đã đổi */
+    const grp = el && filterTop(el);
+    if (grp) {
+      const bar = app.querySelector('.topbar'), off = (bar ? bar.getBoundingClientRect().bottom : 0) + 12;
+      const y2 = Math.max(0, Math.round(scrollY + grp.getBoundingClientRect().top - off));
+      if (Math.abs(y2 - scrollY) > 4) { room(y2); padHold = Date.now() + 1200; scrollTo({ top: y2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    }
   }
-  /* Thu khoảng trống tạm ở trên khi người học cuộn lên (không bao giờ làm trang tự dịch) */
+  /* Cụm nút lọc chứa nút vừa bấm: lấy hàng trên cùng của các hàng lọc liền nhau (vd. VSTEP/APTIS + kỹ năng ở Luyện tập) */
+  const FROW = '.filters, .seg, .ws-f, .c-tabs';
+  function filterTop(el) {
+    const f = el.closest('.filters, .seg, .ws-f'); if (!f || !app.querySelector('#view').contains(f)) return null;
+    let t = f.closest('.c-tabs, .sec-h') || f;
+    while (t.previousElementSibling && t.previousElementSibling.matches(FROW)) t = t.previousElementSibling;
+    return t;
+  }
+  let padHold = 0;
+  /* Thu khoảng trống tạm ở trên khi người học cuộn lên (không bao giờ làm trang tự dịch; chờ trượt xong mới thu) */
   addEventListener('scroll', () => {
-    const view = document.getElementById('view'); if (!view || !view.style.minHeight) return;
+    const view = document.getElementById('view'); if (!view || !view.style.minHeight || Date.now() < padHold) return;
     const extra = document.documentElement.scrollHeight - (scrollY + innerHeight); if (extra <= 0) return;
     const h = view.offsetHeight - extra; view.style.minHeight = h > 0 ? h + 'px' : '';
   }, { passive: true });

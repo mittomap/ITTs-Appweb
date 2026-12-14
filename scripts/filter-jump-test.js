@@ -1,4 +1,5 @@
-/* Bấm nút lọc / đổi kỳ thi / đổi tab trong trang: nút vừa bấm phải đứng yên trên màn hình, cả dọc lẫn ngang (hàng nút cuộn ngang trên điện thoại không bật về đầu), lệch tối đa 2px, ở 1440, 1024, 390px, khi hàng nút nằm gần đầu (120px) và giữa màn hình (500px).
+/* Bấm nút lọc / đổi kỳ thi / đổi tab trong trang: trang không giật, rồi trượt nhẹ để cả cụm nút lọc nằm sát dưới thanh trên cùng (cách 12px),
+   ở 1440, 1024, 390px, dù trước đó hàng nút nằm gần đầu, giữa hay cuối màn hình. Hàng nút cuộn ngang trên điện thoại không bật về đầu hàng.
    Chạy: python3 -m http.server 8765, rồi node scripts/filter-jump-test.js. Thêm trang có hàng lọc mới vào CASES. */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
@@ -9,18 +10,26 @@ const CASES = [['#/luyen-tap', '.filters button'], ['#/khoa-hoc', '.filters butt
     const p = await b.newPage({ viewport: vp }); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
     for (const [r, sel] of CASES) {
       await p.goto('about:blank'); await p.goto(BASE + r); await p.waitForTimeout(500);
-      const n = await p.locator(sel).count(); if (!n) { console.log(vp.width, r, 'no chips'); continue; }
+      const n = await p.locator(sel).count(); if (!n) { console.log(vp.width, r, 'không thấy nút lọc'); bad++; continue; }
       const res = [];
-      for (const startTop of [120, 500]) for (let i = 0; i < n; i++) {
-        const k = await p.evaluate(([sel, i, st]) => { const e = document.querySelectorAll(sel)[i]; if (!e) return null; e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); scrollTo(0, e.getBoundingClientRect().top + scrollY - st); const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.left)]; }, [sel, i, startTop]);
+      for (const st of [150, 450]) for (let i = 0; i < n; i++) {
+        const k = await p.evaluate(([sel, i, st]) => { const e = document.querySelectorAll(sel)[i]; if (!e) return null; e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); scrollTo(0, e.getBoundingClientRect().top + scrollY - st); return Math.round(e.getBoundingClientRect().left); }, [sel, i, st]);
         if (k == null) continue;
         const txt = (await p.locator(sel).nth(i).innerText()).split('\n')[0];
-        await p.locator(sel).nth(i).click(); await p.waitForTimeout(150);
-        const t2 = await p.evaluate(([sel, txt]) => { const e = [...document.querySelectorAll(sel)].find((x) => x.innerText.split('\n')[0] === txt); if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.left)]; }, [sel, txt]);
-        const d = t2 == null ? 'gone' : `${t2[0] - k[0]}/${t2[1] - k[1]}`; if (d === 'gone' || Math.abs(t2[0] - k[0]) > 2 || Math.abs(t2[1] - k[1]) > 2) { bad++; res.push(`${txt}@${k[0]}:${d}`); }
+        await p.locator(sel).nth(i).click(); await p.waitForTimeout(1000);
+        const o = await p.evaluate(([sel, txt]) => {
+          const e = [...document.querySelectorAll(sel)].find((x) => x.innerText.split('\n')[0] === txt); if (!e) return null;
+          const f = e.closest('.filters, .seg, .ws-f'); let t = f.closest('.c-tabs, .sec-h') || f;
+          while (t.previousElementSibling && t.previousElementSibling.matches('.filters, .seg, .ws-f, .c-tabs')) t = t.previousElementSibling;
+          const bar = document.querySelector('.topbar');
+          return { gap: Math.round(t.getBoundingClientRect().top - bar.getBoundingClientRect().bottom), left: Math.round(e.getBoundingClientRect().left), y: scrollY };
+        }, [sel, txt]);
+        if (!o) { bad++; res.push(`${txt}: mất nút`); continue; }
+        /* y = 0: cụm nút gần đầu trang, không cuộn được lên nữa thì thôi */
+        if ((Math.abs(o.gap - 12) > 3 && o.y > 0) || Math.abs(o.left - k) > 2) { bad++; res.push(`${txt}@${st}: cách thanh trên ${o.gap}px, lệch ngang ${o.left - k}px`); }
       }
-      console.log(vp.width, r, n, 'chips', res.length ? 'JUMP ' + res.join(', ') : 'ok', errs.splice(0).join('|'));
+      console.log(vp.width, r, n, 'nút', res.length ? 'SAI ' + res.join(', ') : 'ok', errs.splice(0).join('|'));
     }
   }
-  console.log(bad ? 'FAIL ' + bad + ' lần bấm làm nút xê dịch' : 'ok   mọi hàng lọc đứng yên'); await b.close(); process.exit(bad ? 1 : 0);
+  console.log(bad ? 'FAIL ' + bad + ' lần bấm sai vị trí' : 'ok   bấm lọc trượt cụm nút lên sát đầu trang'); await b.close(); process.exit(bad ? 1 : 0);
 })();
