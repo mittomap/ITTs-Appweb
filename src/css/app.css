@@ -2801,3 +2801,17 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-dev.bad{align-items:flex-start;border-color:var(--badT);background:var(--badT)}
 .mq-dev-a{background:none;border:0;padding:0;color:var(--blu);text-decoration:underline;cursor:pointer;font:inherit}
 .mq-dev-help{text-align:left}
+/* Chọn chỗ để sửa (liveedit.js): hộp sửa chữ / ảnh, danh sách chỗ trong nội dung */
+.le-form{max-width:520px}
+.le-srcs{display:flex;flex-direction:column;gap:8px;width:100%}
+.le-srcs p{margin:0}
+.le-src{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.le-src:hover,.le-src:focus-visible{border-color:var(--ac);background:var(--acT,var(--soft))}
+.le-src b{font-size:13px;color:var(--ac);font-weight:700}
+.le-src span{font-size:14px;color:var(--ink2);overflow-wrap:anywhere}
+.le-or{margin:4px 0 0}
+.le-was b{color:var(--ink)}
+.le-img{display:flex;flex-direction:column;gap:10px;width:100%}
+.le-img img{max-width:100%;max-height:200px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:var(--soft);align-self:center}
+.le-up{align-self:flex-start;cursor:pointer}
+#adm-fab.adm-fab-1 [data-lepick]{border-left:0!important;padding-left:16px!important}

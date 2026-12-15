@@ -140,7 +140,8 @@
       { id: 'RULES', name: 'Quy tắc học & điểm XP', desc: 'Mốc mở khóa phần và buổi, số tim, mục tiêu XP mặc định, lựa chọn số phút học, lượt giữ chuỗi, điểm XP từng việc, trọng số và các mốc của Nhà tiên tri (tỷ lệ đậu ở Trang chủ), bật tắt tài khoản mẫu (dữ liệu demo tự làm mới mỗi ngày).' },
       { id: 'DISPLAY', name: 'Cỡ hiển thị', desc: 'Cỡ chữ, nút và khoảng cách của app và trang quản trị trên máy tính (màn rộng từ 1024px). Điện thoại luôn giữ cỡ gốc để chữ không quá nhỏ. Lưu xong, chuyển sang trang khác là thấy cỡ mới.' },
       { id: 'PAYMENT', name: 'Thanh toán', desc: 'Tài khoản nhận chuyển khoản, tiền tố nội dung chuyển khoản, thời gian giữ đơn, các cách thanh toán hiện ở trang thanh toán (tắt “Đang dùng” để ẩn).', cols: ['short', 'name', 'on'], one: 'cách thanh toán' },
-      { id: 'uitext', name: 'Chữ trên giao diện', desc: 'Chữ ở trang chủ, nhãn độ khó, lý do phản ánh, mục đích thi trong đơn đăng ký thi.', keys: ['UI_TEXT', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES'] }
+      { id: 'uitext', name: 'Chữ trên giao diện', desc: 'Chữ ở trang chủ, nhãn độ khó, lý do phản ánh, mục đích thi trong đơn đăng ký thi.', keys: ['UI_TEXT', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES'] },
+      { id: 'UI_EDITS', name: 'Chữ & ảnh sửa trên app', desc: 'Chữ và ảnh nằm trong giao diện app (menu, tên trang, nút, nhãn, lời trong hộp thoại) đã đổi bằng nút Chọn chỗ để sửa trên app. Mỗi dòng: Chữ gốc là chữ app đang hiện, Chữ mới là chữ thay vào ở mọi chỗ hiện đúng chữ gốc đó; Trang là nơi đã sửa. Xóa dòng là trả về chữ gốc. Bấm vào ô rồi bấm Xem trên app để thấy chỗ đó.' }
     ] },
     { g: 'Hệ thống', ic: 'sys', items: [
       { id: 'publish', name: 'Xuất bản & sao lưu', ic: 'sys' },
@@ -172,6 +173,7 @@
   };
   /* Nhãn riêng theo khóa dữ liệu (cùng tên trường nhưng nghĩa khác) */
   const KF = {
+    UI_EDITS: { text: 'Chữ đã đổi', img: 'Ảnh đã đổi', from: 'Chữ / ảnh gốc (đang hiện trên app)', to: 'Thay bằng', at: 'Trang đã sửa (link trong app)', attr: 'Loại chữ (placeholder = chữ gợi ý trong ô nhập)', on: 'Đang dùng' },
     RULES: { unlockPct: 'Mốc mở khóa (% hoạt động đúng)', trialSes: 'Số buổi học thử khi chưa mua hoặc khóa đã hết hạn', lockNoneTitle: 'Chưa mua khóa: tiêu đề trang khóa bài', lockNoneText: 'Chưa mua khóa: lời nhắn · {khoa} = tên khóa, {n} = số buổi học thử', lockExpTitle: 'Khóa hết hạn: tiêu đề trang khóa bài', lockExpText: 'Khóa hết hạn: lời nhắn · {khoa} = tên khóa, {ngay} = ngày hết hạn', hearts: 'Số tim mỗi phần', dailyGoal: 'Mục tiêu XP mặc định mỗi ngày', goalOptions: 'Lựa chọn mục tiêu XP (Hồ sơ)', planMins: 'Lựa chọn số phút học mỗi ngày (Lộ trình)',
       streakShields: 'Lượt giữ chuỗi tặng học viên mới',
       skipBadge: 'Mở trước: nhãn trên thẻ buổi chưa tới lượt · {prev} = buổi nên học trước', skipBtn: 'Mở trước: chữ trên nút cạnh thẻ buổi · {s} = buổi đó', skipTitle: 'Mở trước: tiêu đề hộp hỏi · {s} = buổi/phần định mở',
@@ -295,7 +297,7 @@
     if (v === undefined) return '#' + (i + 1);
     if (isScalar(v)) return String(v).slice(0, 60);
     if (Array.isArray(v)) { const s = v.find((x) => typeof x === 'string' && x.trim()); return s ? s.slice(0, 60) : '#' + (i + 1); }
-    const t = v.title || v.name || v.p || v.q || v.task || v.part || v.id || v.instr;
+    const t = v.title || v.name || v.p || v.q || v.task || v.part || v.id || v.instr || (typeof v.from === "string" && v.to != null ? v.from + " → " + v.to : null);
     const pre = v.no != null && v.parts ? 'Buổi ' + v.no + ' · ' : v.kind ? (KIND[v.kind] || v.kind) + ' · ' : '';
     return (pre + (t != null ? String(t) : '#' + (i + 1))).slice(0, 70);
   };
@@ -306,7 +308,7 @@
      #/<nhóm>/<khóa>/<đường dẫn>  mục gồm nhiều khóa dữ liệu (vd. #/thong-tin-ky-thi/vstep-format)
      #/ho-so-thi/<mã>             một hồ sơ đăng ký thi
      Link cũ #/s/... và #/e/... tự chuyển sang link mới. Bên trong vẫn dùng dạng 's/<id>' và 'e/<KHÓA>/...' (biến route). */
-  const SLUG = { dash: 'tong-quan', reports: 'phan-anh', COURSES: 'khoa-hoc', COURSE_INFO: 'gioi-thieu-khoa', SYLLABUS: 'lo-trinh-buoi', VSTEP_SESSIONS: 'noi-dung-buoi', examinfo: 'thong-tin-ky-thi',
+  const SLUG = { UI_EDITS: 'chu-anh-tren-app', dash: 'tong-quan', reports: 'phan-anh', COURSES: 'khoa-hoc', COURSE_INFO: 'gioi-thieu-khoa', SYLLABUS: 'lo-trinh-buoi', VSTEP_SESSIONS: 'noi-dung-buoi', examinfo: 'thong-tin-ky-thi',
     PRACTICE: 'de-luyen-tap', MOCKS: 'de-thi-thu', QTYPES: 'dang-cau-hoi', VTOPICS: 'bo-tu-vung', VOCAB_TOPICS: 'tu-theo-chu-de', flash: 'hinh-flashcard',
     MODULES: 'module', PIC_SETS: 'nhin-tranh', SHADOW: 'shadowing', PHRASES: 'cau-mau', COPY_EXTRA: 'bai-chep', APP_PLANS: 'goi-app', PROMOS: 'ma-gioi-thieu', UPSELL: 'uu-dai-khoa-them', EARLY: 'early-bird', CONSULT: 'tu-van-truoc', consults: 'yeu-cau-tu-van', mentor: 'mentor', mentorq: 'hang-cho-mentor', mqhost: 'dieu-hanh-mentor', MENTOR_ROOM: 'khung-gio-mentor', pricing: 'gia-uu-dai',
     CONTACT: 'thong-tin-trung-tam', RULES: 'quy-tac-hoc', DISPLAY: 'co-hien-thi', PAYMENT: 'thanh-toan', LESSON_RANKS: 'danh-hieu', COURSE_TITLES: 'danh-hieu-suu-tam', uitext: 'chu-giao-dien',
@@ -1110,5 +1112,50 @@
   root.addEventListener('click', (e) => { const a = e.target.closest('a[data-hl]'); if (a) { hlText = a.dataset.hl; q = ''; if (/^#\/(noi-dung-buoi|lo-trinh-buoi|de-luyen-tap|de-thi-thu|soan)/.test(a.getAttribute('href') || '')) try { sessionStorage.setItem('st-find', a.dataset.hl); } catch (er) { /* bỏ qua */ } } }, true);
   window.addEventListener('beforeunload', (e) => { if (dirtyKeys().length) { e.preventDefault(); e.returnValue = ''; } });
   document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(); } if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName)) { e.preventDefault(); const i = document.getElementById('ad-q'); if (i) i.focus(); } });
+  /* ---------------- Nối hai chiều với app (Sửa trực tiếp tại giao diện, liveedit.js) ----------------
+     - App bấm "Chọn chỗ để sửa" → ngăn soạn mở mục, nhận itts-adm-focus { p: 'KHÓA:[đường dẫn]', text } → tới đúng ô, tô sáng.
+     - Bấm chữ trên app khi ngăn đang mở (itts-pv-click) → tìm ô có chữ đó.
+     - Focus một ô trong ngăn → app tô sáng chỗ hiện chữ đó (itts-pv-hl).
+     - Trang quản trị đầy đủ: ô đang focus có nút "Xem trên app" mở app đúng trang và tô sáng chữ đó (?hl=). */
+  const nrm2 = (t) => String(t || '').toLowerCase().replace(/[*_`]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const lit2 = (t) => String(t || '').split(/\{[\w.]+\}/).map((x) => x.trim()).sort((a, b) => b.length - a.length)[0] || '';
+  const FIELDS = '.ad-content input[data-p]:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]), .ad-content textarea[data-p], .ad-content select[data-p]';
+  function goTo(el) {
+    let h = el.closest('[hidden]'); while (h) { h.hidden = false; h = h.parentElement && h.parentElement.closest('[hidden]'); }
+    let d = el.closest('details'); while (d) { d.open = true; d = d.parentElement && d.parentElement.closest('details'); }
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true });
+    const box = el.closest('.ad-f, .ad-li') || el; box.classList.remove('ad-flash'); void box.offsetWidth; box.classList.add('ad-flash');
+  }
+  function fieldByText(texts) {
+    const F = [...document.querySelectorAll(FIELDS)].map((el) => ({ el, v: nrm2(el.value) })).filter((f) => f.v.length >= 2);
+    for (const raw of texts) {
+      const c = nrm2(raw); if (c.length < 2) continue;
+      let f = F.find((x) => x.v === c); if (f) return f.el;
+      f = F.filter((x) => x.v.length >= 4 && c.includes(x.v)).sort((a, b) => b.v.length - a.v.length)[0]; if (f && f.v.length >= c.length * 0.5) return f.el;
+      f = F.filter((x) => c.length >= 4 && x.v.includes(c)).sort((a, b) => a.v.length - b.v.length)[0]; if (f) return f.el;
+      const L = nrm2(lit2(raw)); if (L.length >= 6) { f = F.find((x) => x.v.includes(L)); if (f) return f.el; }
+    }
+    return null;
+  }
+  window.addEventListener('message', (e) => {
+    if (!EMBED || e.origin !== location.origin || e.source !== window.parent || document.body.classList.contains('st-on')) return;
+    const m = e.data || {};
+    if (m.type === 'itts-adm-focus') { const t = () => { const el = (m.p && [...document.querySelectorAll('[data-p]')].find((x) => x.dataset.p === m.p && !x.matches('[type=color]'))) || fieldByText([m.text]); if (el) goTo(el); return !!el; }; if (!t()) setTimeout(t, 400); }
+    if (m.type === 'itts-pv-click' && Array.isArray(m.texts)) { const el = fieldByText(m.texts); if (el) goTo(el); }
+  });
+  let hlT2 = null;
+  document.addEventListener('focusin', (e) => {
+    const el = e.target; if (!el.matches || !el.matches(FIELDS)) return;
+    if (EMBED) { clearTimeout(hlT2); hlT2 = setTimeout(() => { try { window.parent.postMessage({ type: 'itts-pv-hl', text: el.tagName === 'SELECT' ? '' : el.value }, location.origin); } catch (er) { /* bỏ qua */ } }, 60); return; }
+    const box = el.closest('.ad-f, .ad-li'); if (!box || box.querySelector('.ad-seeapp') || !A.editRoute) return;
+    document.querySelectorAll('.ad-seeapp').forEach((x) => x.remove());
+    const [key, path] = parseP(el.dataset.p);
+    const item = key === 'UI_EDITS' && path.length > 1 ? get(key, path.slice(0, 2)) : null;
+    const a = document.createElement('a'); a.className = 'ad-btn ghost sm ad-seeapp'; a.target = '_blank'; a.rel = 'noopener';
+    a.title = 'Mở app ở trang có chỗ này và tô sáng chữ đang sửa'; a.innerHTML = IC.ext + ' Xem trên app';
+    a.addEventListener('mousedown', () => { const v = item && item.to ? item.to : el.tagName === 'SELECT' ? '' : el.value, base = APP_URL || window.ITTS_PREVIEW_URL || 'index.html'; a.href = base + (v && !/^data:/.test(v) && v.length < 400 ? (base.includes('?') ? '&' : '?') + 'hl=' + encodeURIComponent(v) : '') + (APP_URL ? '' : A.editRoute(key, path, item)); });
+    a.href = (APP_URL || 'index.html') + (APP_URL ? '' : A.editRoute(key, path, item));
+    box.appendChild(a);
+  });
   render();
 })(window.App);

@@ -72,7 +72,7 @@
     const keep = () => sessionStorage.setItem(SK, JSON.stringify(f));
     fixAll = false; Object.keys(tries).forEach((k) => delete tries[k]);
     return {
-      title: 'Sổ câu sai', crumb: [B.back, B.name],
+      title: 'Sổ câu sai', crumb: [B.back, B.name], edit: () => (b === 'm' ? '#/soan/thi-thu' : '#/soan/luyen-tap'),
       path: () => B.url(),
       html() {
         const all = Object.keys(W(b)).map((k) => Object.assign({ k }, W(b)[k])).sort((x, y) => (x.src_o || 0) - (y.src_o || 0) || (x.o || 0) - (y.o || 0));

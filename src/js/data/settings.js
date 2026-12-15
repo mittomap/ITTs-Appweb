@@ -396,6 +396,9 @@
     { id: 'suu-tam', title: 'Nhà Sưu Tầm Khóa Học', desc: 'Hai khóa về đích. Kệ sách nhà bạn bắt đầu ghen tị rồi.', pic: '📚', color: '#D6ECFF', rule: 'count', n: 2, course: '', exam: '', how: '', on: true },
     { id: 'huyen-thoai', title: 'Huyền Thoại Bảng Vàng', desc: 'Ba khóa trọn vẹn. Tên bạn xứng đáng được khắc lên bảng vàng!', pic: '🏆', color: '#FFE6A3', rule: 'count', n: 3, course: '', exam: '', how: '', on: true }
   ];
+  /* Chữ & ảnh sửa trên app (liveedit.js): chữ, ảnh nằm trong code giao diện được thay theo danh sách này.
+     text: [{ from: chữ gốc, to: chữ mới, at: trang đã sửa, attr: 'placeholder' nếu là chữ gợi ý trong ô }], img: [{ from: link ảnh gốc, to: ảnh mới, at }] */
+  A.UI_EDITS = { text: [], img: [] };
   /* Chữ trên giao diện: lời chào Trang chủ, nhãn gói nên chọn (trang mua, gia hạn) */
   A.UI_TEXT = {
     heroTitle: 'Hôm nay học gì? Bấm vào là đi',

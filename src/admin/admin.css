@@ -240,3 +240,5 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mqh-zhost{width:100%;min-height:360px}
 .mqh-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
 @media (max-width:900px){.mqh-grid{grid-template-columns:1fr}}
+/* Nút "Xem trên app" cạnh ô đang sửa (nối hai chiều với app) */
+.ad-seeapp{margin-top:6px;width:max-content}

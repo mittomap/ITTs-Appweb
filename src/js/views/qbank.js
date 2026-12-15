@@ -184,7 +184,7 @@
           <div class="chips">${A.wbook && res.some((x) => x === false) ? A.wbook.link('p', '') : ''}<a class="btn b-o" href="#/luyen-tap">Về Luyện tập</a><button class="btn b-r" data-act="again">${daily ? 'Thêm 5 câu' : 'Luyện tiếp dạng này'}</button></div></div></section>`;
     }
     return {
-      title: daily ? 'Luyện nhanh 5 phút' : 'Luyện dạng ' + A.QTYPES[kind].name,
+      title: daily ? 'Luyện nhanh 5 phút' : 'Luyện dạng ' + A.QTYPES[kind].name, edit: () => (daily ? '#/soan/luyen-tap' : '#/dang-cau-hoi'),
       crumb: ['#/luyen-tap', 'Luyện tập'],
       html: () => `<div id="dr-root" class="stack dr-wrap"></div>`,
       mount() {

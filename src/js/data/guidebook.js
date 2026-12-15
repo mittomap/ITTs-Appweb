@@ -342,8 +342,8 @@
       P(Q, 'Soạn nội dung', 'sua-tren-app', 'Sửa ngay trên app học viên',
         'Khi đang xem app và thấy chỗ cần sửa, không muốn đi tìm trong trang quản trị.', [
           I('Bật Sửa trực tiếp', 'Mở app trên máy này, bật công tắc Sửa trực tiếp tại giao diện ở thanh trên cùng.', '1|css:[data-admtog]'),
-          I('Sửa trang này', 'Trang có nội dung soạn được hiện nút Sửa trang này: mở ngăn soạn bên phải, đúng mục đang xem.', '1|css:#adm-fab'),
-          I('Sửa trong ngăn', 'Sửa tới đâu trang học viên đổi tới đó; bấm chữ trên trang để nhảy tới đúng ô. Vẫn là bản nháp cho tới khi xuất bản.', '2|css:#adm-drawer')
+          I('Chọn chỗ để sửa, Sửa trang này', 'Nút Chọn chỗ để sửa có ở mọi trang: bấm vào bất kỳ chữ, ảnh nào để sửa (chữ nội dung mở đúng ô trong ngăn soạn, chữ giao diện sửa ngay tại chỗ). Trang có mục soạn riêng có thêm Sửa trang này.', '1|css:#adm-fab'),
+          I('Sửa trong ngăn', 'Sửa tới đâu trang học viên đổi tới đó; bấm chữ trên trang để nhảy tới đúng ô, bấm vào ô thì trang tô sáng chỗ đó. Trong trang quản trị, ô đang sửa có nút Xem trên app. Vẫn là bản nháp cho tới khi xuất bản.', '2|css:#adm-drawer')
         ], 'Ở trang có tour, nút Thêm bước tour cho chỉ vào một chỗ trên trang để thêm bước hướng dẫn.', ''),
       P(Q, 'Soạn nội dung', 'thong-tin-khoa', 'Sửa thông tin khóa, giới thiệu khóa, từ vựng, module',
         'Khi đổi tên khóa, ảnh bìa, mô tả, danh sách từ, bài module.', [

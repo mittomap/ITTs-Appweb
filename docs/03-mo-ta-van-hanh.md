@@ -113,7 +113,8 @@ Khi có máy chủ thật: thay bằng CI (build + test + deploy) và tên miề
 
 ## 6. Cập nhật nội dung qua admin
 
-1. Mở `admin.html` (hoặc bật quyền admin trên app và bấm "Sửa trang này": mọi trang có nút này, kể cả Trang chủ, Hồ sơ, Thanh toán, Tiến độ; ngăn bên phải mở đúng mục và tự lưu nháp).
+1. Mở `admin.html`, hoặc trên app bật **Sửa trực tiếp tại giao diện** rồi bấm **Chọn chỗ để sửa** và bấm vào chữ / ảnh cần sửa (mọi trang, mọi hộp thoại): chữ nội dung mở ngăn soạn đúng ô, chữ giao diện sửa ngay trong hộp (vào Cài đặt app › Chữ & ảnh sửa trên app). Nút "Sửa trang này" vẫn mở cả mục của trang. Ngăn bên phải tự lưu nháp.
+   Ngược lại, đang ở trang quản trị: bấm vào một ô rồi bấm **Xem trên app** để thấy chỗ đó trên app (tô sáng).
    Trước khi chạy thật: vào **Cài đặt app › Thanh toán** điền ngân hàng, số tài khoản, chủ tài khoản; vào **Quy tắc học & điểm XP** tắt **Tài khoản mẫu** (bản demo có sẵn dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày; tắt thì lần mở app sau xóa sạch, học viên bắt đầu trống).
 2. Sửa nội dung, bấm **Lưu thay đổi** (trình soạn tự lưu). Nội dung vào bản nháp `itts-admin-draft` **trên trình duyệt đó**.
 3. Xem trước: bật "Xem trước bản nháp" rồi mở app trên cùng máy, hoặc xem ở cột phải trình soạn.

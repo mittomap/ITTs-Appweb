@@ -312,10 +312,20 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Giới hạn:** riêng B1 (`VSTEP_SESSIONS` ánh xạ theo vị trí) vẫn phải soạn buổi theo thứ tự. Bài nghe là lời đọc máy (TTS), chưa tải file âm thanh.
 
 ### 24. Sửa trực tiếp tại giao diện
-- **Mô tả:** Trên app học viên, bật công tắc **Sửa trực tiếp tại giao diện** trên thanh trên cùng (màn vừa hiện "Sửa trực tiếp", điện thoại chỉ còn biểu tượng, nhãn đầy đủ trong chú thích); trang có nội dung soạn được hiện nút "Sửa trang này", mở ngăn bên phải chứa trình soạn (`studio.js?embed=1`) trỏ đúng mục đang xem. Sửa đến đâu trang cập nhật đến đó, lưu vào bản nháp trên máy.
-- **File chính:** `src/js/adminmode.js`, `src/js/content.js`.
-- **Dữ liệu:** `itts-admin-mode`, `itts-admin-draft`.
-- **Giới hạn:** nút bật hiện cho mọi người (`A.SHOW_ADMIN_LINK`); khi có đăng nhập chỉ tài khoản quản trị được thấy.
+- **Mô tả:** Trên app học viên, bật công tắc **Sửa trực tiếp tại giao diện** trên thanh trên cùng (màn vừa hiện "Sửa trực tiếp", điện thoại chỉ còn biểu tượng, nhãn đầy đủ trong chú thích). Nút nổi hiện trên **mọi trang**:
+  - **Chọn chỗ để sửa** (15/12/2026, `src/js/liveedit.js`): bấm vào bất kỳ chữ hay ảnh nào trên trang, kể cả menu, tên trang, nút, nhãn, hộp thoại.
+    - Chữ có trong nội dung admin (khóa, buổi, đề, lời các bé, giá, quy tắc, chữ Hỏi Mentor...): app tìm đúng chỗ trong dữ liệu (`A.CONTENT_KEYS`, khớp cả chữ, khớp mẫu có `{biến}`, rồi chữ dài nằm trong khung) và mở ngăn soạn tại đúng mục, focus và tô sáng đúng ô. Một chữ có ở nhiều chỗ thì hộp sửa liệt kê để chọn. Chữ ngắn trùng với nội dung của trang khác (vd. "Luyện tập" vừa là menu vừa là tên chương Sổ tay) không tính là nguồn.
+    - Chữ, ảnh của giao diện (không nằm trong nội dung): sửa ngay trong hộp, lưu vào bản nháp khóa **`UI_EDITS`** (admin › Cài đặt app › **Chữ & ảnh sửa trên app**, link `#/chu-anh-tren-app`). Mọi chỗ hiện đúng chữ gốc đó đổi theo, cho mọi học viên sau khi xuất bản. Chữ gợi ý trong ô nhập (`placeholder`) cũng sửa được. Ảnh: dán link hoặc tải ảnh lên (thu nhỏ còn tối đa 1200px). Nút "Về chữ gốc" xóa dòng sửa.
+    - Biểu tượng (line icon) và hình vẽ các bé không sửa riêng từng chỗ (báo rõ khi bấm).
+  - **Sửa trang này**: trang có mục soạn riêng mở ngăn bên phải chứa trình soạn (`admin.html?embed=1`) trỏ đúng mục đang xem (nay có thêm Sổ câu sai Luyện tập / Thi thử, Luyện nhanh, Luyện dạng câu).
+  - **Thêm bước tour** (trang có tour).
+- **Hai chiều app ↔ admin:**
+  - Ngăn đang mở: bấm chữ trên trang → ngăn tới đúng ô (`itts-pv-click`, cả trình soạn lẫn các mục thường của admin); focus một ô → trang tô sáng chỗ hiện chữ đó (`itts-pv-hl`). Mở từ Chọn chỗ để sửa: ngăn nhận `itts-adm-focus { p: 'KHÓA:[đường dẫn]', text }`.
+  - Trang quản trị đầy đủ: bấm vào một ô, nút **Xem trên app** hiện dưới ô, mở app ở trang có chỗ đó (`A.EDIT_ROUTES` / `A.editRoute(key, path)` trong `liveedit.js`) với `?hl=<chữ>` → app cuộn tới và tô sáng chỗ đó (không thấy thì báo chữ chỉ hiện trong hộp thoại hoặc theo tình huống). Dòng của Chữ & ảnh sửa trên app mở đúng trang đã sửa (`at`).
+- **File chính:** `src/js/adminmode.js` (công tắc, nút nổi, ngăn), `src/js/liveedit.js` (chọn chỗ, áp `UI_EDITS`, `?hl=`, bản đồ khóa → trang), `src/js/pv.js` (liên kết chữ ↔ ô), `src/admin/admin.js` (nhận focus/click, nút Xem trên app), `src/js/content.js`.
+- **Dữ liệu:** `itts-admin-mode`, `itts-admin-draft` (khóa `UI_EDITS`: `{ text: [{ from, to, at, attr? }], img: [{ from, to, at }] }`).
+- **Giới hạn:** nút bật hiện cho mọi người (`A.SHOW_ADMIN_LINK`); khi có đăng nhập chỉ tài khoản quản trị được thấy. `UI_EDITS` thay theo chữ khớp nguyên văn của một đoạn chữ (text node): chữ ghép từ nhiều phần (vd. "Buổi 3 · Tên buổi") thì từng phần sửa riêng; chữ do code tạo theo số (đếm ngược, số buổi) đổi theo số nên không giữ được chữ sửa. Chữ giao diện đổi bằng `UI_EDITS` mà sau này dev đổi chữ gốc trong code thì dòng sửa hết tác dụng (admin vẫn giữ dòng, xóa đi được).
+- **Website giới thiệu:** máy đã mở Quản trị web thấy nút nổi **Sửa trực tiếp trang này** trên web; xem README của repo `itts-app-web-info`.
 
 ### 24b. Cài đặt app: phần trước đây code cứng (12/12)
 - **Mô tả:** nhóm mới **Cài đặt app** trong admin, mọi thứ ở đây cũng sửa được ngay trên app bằng nút **Sửa trang này** (ngăn bên phải mở đúng mục, sửa đến đâu trang đổi đến đó, tự lưu nháp):
