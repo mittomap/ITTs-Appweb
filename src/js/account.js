@@ -26,6 +26,13 @@
   A.coursePlans = () => (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths);
   A.bundlePlans = () => (A.APP_PLANS || []).filter((p) => p.bundle);
   A.pathOf = (exam) => ((A.PATHS || {})[exam] || []).filter((id) => A.findCourse(id));
+  /* Các khóa trong Trọn bộ một kỳ thi (theo PATHS), dạng chip ngắn: A2 · B1 · B2 · Luyện đề, kèm dòng thời hạn. Chữ sửa ở UI_TEXT.bundleInc / bundleTerm */
+  A.bundleInc = (exam, P) => {
+    const T = A.UI_TEXT || {}, ids = A.pathOf(exam); if (!ids.length) return '';
+    const nm = (id) => A.courseName(A.findCourse(id)).replace(new RegExp('^' + exam + '\\s+', 'i'), '');
+    const term = String(T.bundleTerm == null ? '{thang} tháng, một hạn chung' : T.bundleTerm).replace('{thang}', (P && P.months) || 12);
+    return `<div class="co-inc"><span class="co-inc-l">${A.esc(T.bundleInc || 'Gồm các khóa:')}</span>${ids.map((id) => `<span class="co-inc-c">${A.esc(nm(id))}</span>`).join('')}${term ? `<small>${A.esc(term)}</small>` : ''}</div>`;
+  };
   A.planText = (t, exam) => String(t || '').replace(/\{kythi\}/g, exam || '').replace(/\{n\}/g, A.pathOf(exam).length);
   A.planName = (P, exam) => A.planText(P && P.name, exam);
   /* Mua thêm module: cả bộ module một giá */
@@ -72,6 +79,8 @@
   /* Khóa gợi ý ở mục Khóa học khác (trang Khóa học): xếp lên đầu, có nhãn và lý do ngắn. reco = mã khóa cách nhau dấu phẩy (trung tâm tự chọn),
      để trống = các khóa chưa mua nằm sau khóa cao nhất đã có trong lộ trình mỗi kỳ thi (đi cho hết lộ trình). recoMax = tối đa bao nhiêu khóa. */
   A.bestLabel = () => (A.UI_TEXT || {}).bestLabel || 'Nên chọn';
+  /* Dấu gợi ý trên dòng chọn gói: huy hiệu tròn ngôi sao ở góc trên bên phải (giống popup đăng ký trên website); chữ bestLabel thành title và chữ cho trình đọc màn hình */
+  A.bestMark = () => { const l = A.esc(A.bestLabel()); return `<i class="sh-best" title="${l}"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><span class="vh">, ${l}</span></i>`; };
   A.recoCourses = () => {
     const U = A.UPSELL || {}, C = A.COURSES || [], P = A.PATHS || {}, max = Math.max(0, +U.recoMax || 0);
     if (U.recoOn === false || !max) return [];
@@ -278,7 +287,7 @@
     const modSel = new Set(cur === 'module' && sel ? [sel] : []);
     if (sel && cur !== 'module') { if (cur === 'mentor' && A.MENTOR_MONTHLY.some((m) => m.id === sel)) { mmode = 'month'; pickOf.month = sel; } else pickOf[cur] = sel; }
     const opt = (o, on, type) => (on = on && !consult, `<label class="sh-opt${on ? ' on' : ''}${o.owned ? ' owned' : ''}${o.hero ? ' hero' : ''}"><input type="${type}" name="sh-${cur}" value="${o.id}" ${on ? 'checked' : ''} ${o.owned ? 'disabled' : ''}>
-      <span class="sh-tx"><b>${esc(o.name)}${o.hero ? ' <i class="sh-best hot">' + esc(A.bestLabel()) + '</i>' : o.best ? ' <i class="sh-best">' + esc(A.bestLabel()) + '</i>' : ''}</b><small>${o.sub}</small></span>
+      <span class="sh-tx"><b>${esc(o.name)}${o.hero || o.best ? A.bestMark() : ''}</b><small>${o.sub}</small></span>
       ${o.qty ? `<span class="qty"><button type="button" data-qty="-1" aria-label="Bớt 1 buổi">−</button><b>${qty}</b><button type="button" data-qty="1" aria-label="Thêm 1 buổi">+</button></span>` : ''}
       <span class="sh-price">${o.owned ? 'Đã có' : (o.was ? `<s class="co-was">${A.money(o.was)}</s>` : '') + A.money(o.qty ? qty * A.MENTOR_PRICE : o.price)}</span></label>`);
     /* Lựa chọn đầu danh sách ở mọi tab: chưa chọn gói, để lại số điện thoại cho trung tâm tư vấn */
@@ -382,7 +391,7 @@
     st.mentorAskDay = today; store.save();
     let pick = 'mu3';
     const opts = A.MENTOR_MONTHLY.concat(A.MENTOR.filter((m) => m.id === 'mt5'));
-    const row = (o) => `<label class="sh-opt${pick === o.id ? ' on' : ''}"><input type="radio" name="mup" value="${o.id}" ${pick === o.id ? 'checked' : ''}><span class="sh-tx"><b>${esc('Mentor ' + o.name.toLowerCase())}${o.best && o.id !== 'mt5' ? ' <i class="sh-best">' + esc(A.bestLabel()) + '</i>' : ''}</b><small>${o.sub}</small></span><span class="sh-price">${A.money(o.price)}</span></label>`;
+    const row = (o) => `<label class="sh-opt${pick === o.id ? ' on' : ''}"><input type="radio" name="mup" value="${o.id}" ${pick === o.id ? 'checked' : ''}><span class="sh-tx"><b>${esc('Mentor ' + o.name.toLowerCase())}${o.best && o.id !== 'mt5' ? A.bestMark() : ''}</b><small>${o.sub}</small></span><span class="sh-price">${A.money(o.price)}</span></label>`;
     const onCh = (e) => { if (e.target.name !== 'mup') return; pick = e.target.value; document.querySelectorAll('.mup-list .sh-opt').forEach((l) => l.classList.toggle('on', l.querySelector('input').value === pick)); };
     document.addEventListener('change', onCh);
     const q = n ? `<b>${n} câu hỏi</b> của bạn` : 'Câu hỏi của bạn';

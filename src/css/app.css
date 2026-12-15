@@ -2651,3 +2651,21 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 @media (max-width:440px){.topbar .chip-adm{width:34px;margin-right:0}.topbar .adm-tog{margin-right:0}
   .topbar:has(.chip-adm){gap:4px;padding-left:8px;padding-right:8px}.topbar:has(.chip-adm) .stats{gap:3px}.topbar:has(.chip-adm) .brand{min-width:0;flex:1 1 auto}.topbar:has(.chip-adm) .brand img{max-width:100%;height:auto}.topbar:has(.chip-adm) .chip-btn{padding:0 4px;gap:2px}.topbar:has(.chip-adm) h1:empty{display:none}}
 @media (max-width:359px){.topbar .chip-adm{width:32px}}
+
+/* Trang thanh toán: lý do giảm giá dưới tổng tiền, danh sách khóa trong Trọn bộ (giống popup đăng ký trên website) */
+.co-tot>small.co-why{display:block;text-align:right;color:var(--red);font-size:12.5px;font-weight:600;line-height:1.5;margin-top:-2px}
+.co-why b{font-variant-numeric:tabular-nums}
+.co-inc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;margin:-2px 0 2px}
+.co-inc-l{color:var(--mute);font-weight:600}
+.co-inc-c{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:12.5px}
+.co-inc small{flex-basis:100%;color:var(--mute);font-size:12.5px}
+.co-bar-t small.co-why-bar{display:none;color:var(--red);font-size:11.5px;font-weight:600;line-height:1.4;text-align:left;margin:2px 0 0}
+@media (max-width:1023px){.co-bar-t small.co-why-bar{display:block}}
+.co-why b{font-size:inherit!important;font-weight:800;white-space:normal}
+.co-bar-t{min-width:0;flex:1 1 auto}
+.co-bar .btn{flex:none}
+
+/* Dấu gợi ý (A.bestMark): huy hiệu tròn 20px góc trên bên phải dòng chọn gói, nền màu nhấn, viền trắng, ngôi sao trắng. Thay chữ "Nên chọn" trên dòng chọn */
+.sh-opt{position:relative}
+.sh-opt .sh-best{position:absolute;top:-8px;right:-8px;margin:0!important;padding:0;width:20px;height:20px;border-radius:50%;background:var(--red);border:2px solid #fff;color:#fff;display:inline-flex!important;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.18);vertical-align:0}
+.sh-opt .sh-best svg{fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round}

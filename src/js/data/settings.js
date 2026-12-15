@@ -91,7 +91,12 @@
     heroTitle: 'Hôm nay học gì nào?',
     heroNote: 'Mỗi buổi khoảng 45 phút, gồm nhiều hoạt động ngắn làm lần lượt.',
     bestLabel: 'Nên chọn',
-    swapNote: 'Chọn nhầm bậc? Được đổi sang khóa khác cùng giá trong 7 ngày đầu, nếu chưa học quá 3 buổi.'
+    swapNote: 'Chọn nhầm bậc? Được đổi sang khóa khác cùng giá trong 7 ngày đầu, nếu chưa học quá 3 buổi.',
+    bundleInc: 'Gồm các khóa:',
+    bundleTerm: '{thang} tháng, một hạn chung',
+    whyEarly: '{label} · còn {con}',
+    whyPromo: 'Mã {ma} · giảm {tien}',
+    whyPromoNone: 'Mã {ma} · mã không giảm thêm'
   };
 
   /* Tour hướng dẫn dùng app (src/js/tour.js). page: trang có tour (A.TOUR_PAGES): tour Trang chủ là tour chính, tự chạy lần đầu vào app;

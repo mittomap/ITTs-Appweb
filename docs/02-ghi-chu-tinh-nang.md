@@ -451,3 +451,10 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 
 - **Early bird đang mở** từ 11:05 ngày 15/12/2026 (giờ Việt Nam), 48 giờ, tới 11:05 ngày 17/12/2026: Khóa lẻ 0đ, Trọn bộ 0đ (gói có Mentor, gia hạn, nâng cấp giữ giá thường). Đặt trong `content-data.js` (khóa `EARLY`), sửa hoặc tắt ở admin › Gói & giá › Early bird rồi xuất bản lại. Website giới thiệu đọc cùng file này nên đếm ngược trùng giờ.
 - **Nút Trang quản trị** chuyển từ cuối sidebar ra thanh trên cùng, bên phải, cạnh nút Sửa trực tiếp (`.chip-adm`, hiện khi `A.SHOW_ADMIN_LINK`). Máy tính rộng hiện icon bánh răng + chữ "Quản trị", màn hẹp và điện thoại chỉ hiện icon. Trước đây điện thoại không có lối vào admin. Tour có thêm chỗ chỉ "Thanh trên: Trang quản trị" (`data-tour-at="admin"`).
+
+## Thanh toán đồng bộ với popup đăng ký trên website (15/12/2026)
+
+- **Lý do giảm giá** dưới "Tổng thanh toán" (`whyOff` trong checkout.js, `.co-why`): "Early bird · còn hh:mm:ss" đếm theo giây (dùng `[data-upcd]` có sẵn), "Mã X · giảm Y", hoặc "Mã X · mã không giảm thêm" khi đơn đã 0đ. Điện thoại hiện ở thanh tổng tiền dính dưới (`.co-why-bar`). Dòng "Mã ... −0đ" không hiện nữa. Chữ sửa ở admin › Chữ trên giao diện (`UI_TEXT.whyEarly`, `whyPromo`, `whyPromoNone`).
+- **Danh sách khóa trong Trọn bộ** (`A.bundleInc`, `.co-inc`): nhóm "Cả lộ trình" ở trang thanh toán hiện "Gồm các khóa: A2 · B1 · B2 · Luyện đề" (theo `PATHS`) và "12 tháng, một hạn chung" (`UI_TEXT.bundleInc`, `bundleTerm`).
+- **Dấu gợi ý** (`A.bestMark`): dòng chọn gói ở thanh toán, hộp Mua thêm, gia hạn, Mentor không còn chữ "Nên chọn"; thay bằng huy hiệu tròn 20px ngôi sao trắng trên nền màu nhấn ở góc trên bên phải, chữ `bestLabel` thành title và chữ cho trình đọc màn hình. Nhãn trên thẻ khóa (trang Khóa học) vẫn giữ chữ.
+- Mã giới thiệu (`A.PROMOS`) giữ nguyên cấu trúc; website băm mã (FNV-1a mã viết hoa) và tính như `A.orderCalc`.
