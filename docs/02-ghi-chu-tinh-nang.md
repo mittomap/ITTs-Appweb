@@ -436,7 +436,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 ## Early bird: giá ưu đãi chung trong một khung giờ (14/12/2026)
 - **Cấu hình** (`A.EARLY` ở account.js): `on`, `start` (năm-tháng-ngày giờ:phút, giờ Việt Nam), `hours` (mặc định 48), `price` (đồng, 0 = miễn phí), `label`, `title`, `text`, `btn` ({gia} = giá ưu đãi, {gio} = số giờ). Mặc định tắt.
 - **Khung giờ chung cho mọi người**: `A.early()` chỉ trả ưu đãi khi đang bật và giờ hiện tại nằm trong [start, start + hours). Trước giờ và sau giờ đều không hiện, không giảm. Không có kiểu "đếm ngược từ lúc mới thấy" để đồng hồ luôn trung thực.
-- **Áp giá** (`A.earlyPrice`, `A.orderCalc`): gói App tự học mua mới (không Combo có Mentor, không gia hạn) lấy giá Early bird; trùng ưu đãi khóa thêm thì lấy giá thấp hơn. Đơn 0đ đi đường "Không cần thanh toán" có sẵn.
+- **Áp giá** (`A.earlyPrice`, `A.orderCalc`): Khóa lẻ mua mới hoặc mua lại khóa đã hết hạn lấy giá Early bird; gia hạn khóa còn hạn giữ giá thường. Trọn bộ (mua mới và nâng cấp) và Trọn bộ + Mentor: xem mục audit vòng 2 bên dưới (chính sách hiện hành). Đơn 0đ đi đường "Không cần thanh toán" có sẵn.
 - **Hiện ở đâu**: dải `A.earlyBanner()` (kiểu `.exp-note` + đồng hồ `.up-cd` + nút) ở Trang chủ và đầu trang Khóa học; giá gạch + giá Early bird + đồng hồ trên thẻ khóa chưa mua (`A.planPrice`) và ở danh sách gói trang thanh toán. Hết giờ đồng hồ có sẵn tự vẽ lại trang, dải và giá giảm biến mất.
 - **Admin**: Gói & giá › **Early bird** (`#/early-bird`), có hướng dẫn quản trị 3 bước. Sửa trực tiếp trên app: bật Sửa trực tiếp tại giao diện, dải Early bird có nút "Sửa".
 - **Tour**: trang Khóa học thêm bước "Early bird" (chỉ hiện khi đang có ưu đãi, không có thì tour tự bỏ qua).
@@ -461,7 +461,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Mentor kèm Trọn bộ** (`S.mentor.pend`): chưa chạy cho tới khi học viên bấm **Bắt đầu Mentor** (ô Mentor ở thẻ Thời hạn, biên nhận). `A.startMentor()`. Mua Mentor riêng vẫn tính từ ngày mua.
 - **Quà:** buổi Mentor định hướng cộng vào Mentor theo buổi; module quà (`S.giftMods`) là module đầu tiên học viên chọn có giá 0đ (hộp Mua thêm tab Module, ô Module có nút Chọn module).
 - **Module:** thêm giá cả bộ `A.MODULE_ALL` (790.000đ, admin › Giá module & tài khoản mẫu), lựa chọn "Cả 6 module" trong hộp Mua thêm khi chưa có module nào.
-- **Early bird:** thêm `EARLY.priceFull` (giá Trọn bộ; để trống = giá thường), `{giatb}` trong chữ. Không áp cho gói có Mentor, gia hạn, nâng cấp.
+- **Early bird:** thêm `EARLY.priceFull` (giá Trọn bộ; để trống = giá thường), `{giatb}` trong chữ. Áp cho gói nào: xem mục audit vòng 2 (chính sách hiện hành).
 - **Hộp Mua thêm giữ bố cục cố định:** lúc mở đo chiều cao lớn nhất của mọi tab / lựa chọn, khung nội dung giữ chiều cao đó, ô tổng tiền dồn đáy, đổi tab hay đổi lựa chọn không làm hộp nhảy (anh góp ý 15/12). Giá gạch nằm trên giá mới để chữ gói không bị ép trên điện thoại.
 - **Bản nháp / xuất bản cũ:** `A.contentFill` tự đổi `APP_PLANS` cũ (không có Trọn bộ) sang bảng mới, giữ giá Khóa lẻ đã sửa; `UPSELL` cũ (có `pct`) lấy lại chữ mới.
 - **Admin:** Gói & giá › Gói học trên app (bật Trọn bộ, tháng Mentor, quà), Gợi ý & nâng lên Trọn bộ, Early bird (thêm Giá Trọn bộ), Giá module (thêm Giá cả bộ module); Chữ trên giao diện › Chính sách đổi khóa. Tour quản trị, Sổ tay bằng ảnh (chụp lại trang Khóa học, Thanh toán, Đổi giá, Gợi ý) đã cập nhật.
@@ -471,7 +471,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 
 ## Mở Early bird 48 giờ và nút Trang quản trị trên thanh trên (15/12/2026)
 
-- **Early bird đang mở** từ 11:05 ngày 15/12/2026 (giờ Việt Nam), 48 giờ, tới 11:05 ngày 17/12/2026: Khóa lẻ 0đ, Trọn bộ 0đ (gói có Mentor, gia hạn, nâng cấp giữ giá thường). Đặt trong `content-data.js` (khóa `EARLY`), sửa hoặc tắt ở admin › Gói & giá › Early bird rồi xuất bản lại. Website giới thiệu đọc cùng file này nên đếm ngược trùng giờ.
+- **Early bird đang mở** từ 11:05 ngày 15/12/2026 (giờ Việt Nam), 48 giờ, tới 11:05 ngày 17/12/2026: Khóa lẻ 0đ, Trọn bộ 0đ (nâng cấp cùng giá người mới, Trọn bộ + Mentor 700.000đ, gia hạn khóa còn hạn giữ giá thường; xem mục audit vòng 2). Đặt trong `content-data.js` (khóa `EARLY`), sửa hoặc tắt ở admin › Gói & giá › Early bird rồi xuất bản lại. Website giới thiệu đọc cùng file này nên đếm ngược trùng giờ.
 - **Nút Trang quản trị** chuyển từ cuối sidebar ra thanh trên cùng, bên phải, cạnh nút Sửa trực tiếp (`.chip-adm`, hiện khi `A.SHOW_ADMIN_LINK`). Máy tính rộng hiện icon bánh răng + chữ "Quản trị", màn hẹp và điện thoại chỉ hiện icon. Trước đây điện thoại không có lối vào admin. Tour có thêm chỗ chỉ "Thanh trên: Trang quản trị" (`data-tour-at="admin"`).
 
 ## Thanh toán đồng bộ với popup đăng ký trên website (15/12/2026)
@@ -517,6 +517,15 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 ## Early bird: bỏ giữ chỗ, kích hoạt 1/2027 (15/12/2026)
 
 - Anh đã bỏ ý "đăng ký hôm nay là giữ chỗ, kích hoạt khi ra mắt". Early bird giữ như app đang chạy: mua xong học ngay, hạn tính từ ngày mua. Không còn `EARLY.activate`, `EARLY.hold`.
+
+## Sửa theo audit vòng 4: logic giá và quyền (15/12/2026)
+
+- **Chặn vào bài theo quyền:** `A.courseAccess(cid)` ('on' còn hạn, 'exp' hết hạn, 'none' chưa mua), `A.sessionOpen(cid, sid)`. Chưa mua hoặc hết hạn chỉ học thử `RULES.trialSes` buổi đầu (mặc định 1); buổi khác hiện trang `A.lessonLockView` (bé + lời nhắn + nút Mua khóa / Gia hạn khóa + Về trang khóa). Trang khóa ghi "Chưa mua · học thử 1 buổi đầu" hoặc "Đã hết hạn · học thử 1 buổi đầu". Người soạn (xem trước, Sửa trực tiếp) vẫn vào mọi buổi. Chữ sửa ở admin › Cài đặt app › Quy tắc học (`trialSes`, `lockNoneTitle`, `lockNoneText`, `lockExpTitle`, `lockExpText`).
+- **Chốt giá lúc tạo đơn:** bấm Thanh toán sang bước QR thì ghi `S.lockAt`; `A.orderCalc` tính giá (Early bird) theo giờ đó (`A.priceAt`), nên Early bird hết giờ giữa lúc quét QR thì đơn vẫn giữ giá, dòng lý do ghi `UI_TEXT.whyLocked`. Quá thời gian giữ đơn (`PAYMENT.holdMins`) thì không xác nhận được: quay về bước chọn gói, giá tính lại, báo `UI_TEXT.holdExpired`.
+- **Hai tab:** `store.js` nghe sự kiện `storage`, tab kia ghi thì đọc lại và vẽ lại màn hình; `finish()` đọc lại (`store.reload()`) trước khi ghi đơn. Không còn mất đơn khi mở 2 tab.
+- **Khóa lẻ hết hạn mua lại trong Early bird** có giá người mới, dòng đơn ghi "Mua lại 6/12 tháng" (không gọi là gia hạn). Gia hạn khóa còn hạn và gia hạn cả Trọn bộ giữ giá thường.
+- **Nâng cấp không rút ngắn hạn:** hạn chung của Trọn bộ lấy mốc xa hơn giữa hôm nay + 12 tháng và hạn dài nhất của khóa lẻ đang có (cộng tháng `ext`). Giá vẫn là Trọn bộ trừ tiền đã trả, không âm.
+- **Giỏ:** phần Tạm tính có dòng lý do giảm và đồng hồ Early bird, hết giờ tự tính lại tổng. Chọn 2 Trọn bộ khác nhau cùng kỳ thi thì các khóa đổi theo gói vừa chọn và báo `UI_TEXT.bundleSwap`; tính tiền giữ gói cao hơn.
 
 ## Cỡ hiển thị gọn hơn trên máy tính (15/12/2026)
 

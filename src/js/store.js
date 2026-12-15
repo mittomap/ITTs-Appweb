@@ -10,16 +10,24 @@
     tests: [],
     lastLesson: null
   });
-  let S;
-  try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = blank(); }
-  S.profile = Object.assign(blank().profile, S.profile || {});
+  const load = () => { let n; try { n = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return null; } n.profile = Object.assign(blank().profile, n.profile || {}); return n; };
+  let S = load() || blank();
   if (!S.mig2) { S.unlockAll = false; S.mig2 = 1; delete S.mig1; } /* mặc định khóa: học theo thứ tự 90% */
 
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* bộ nhớ đầy hoặc bị chặn */ } };
 
+  /* Mở app ở hai tab (audit 4): tab kia vừa ghi thì tab này đọc lại ngay và vẽ lại màn hình, để lần ghi sau không đè mất đơn hay tiến độ của tab kia.
+     Bản thật ghi đơn ở máy chủ (docs/04). */
+  window.addEventListener('storage', (e) => {
+    if (e.key !== KEY || e.newValue == null) return;
+    const n = load(); if (!n) return; S = n;
+    if (A.reroute && document.getElementById('app')) A.reroute();
+  });
+
   A.store = {
     get: () => S,
     save,
+    reload() { const n = load(); if (n) S = n; return S; },
     reset() { S = blank(); save(); },
     addXP(n) {
       if (!n) return;

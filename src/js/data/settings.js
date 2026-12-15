@@ -24,6 +24,12 @@
     selfYes: 'Chắc chắn',
     selfNo: 'Chưa chắc',
     selfTip: 'Nếu chưa chắc:',
+    /* Quyền vào bài: chưa mua hoặc khóa đã hết hạn thì chỉ học thử trialSes buổi đầu; buổi sau hiện trang mời mua / gia hạn. {khoa} = tên khóa, {ngay} = ngày hết hạn, {n} = số buổi học thử */
+    trialSes: 1,
+    lockNoneTitle: 'Buổi này dành cho học viên của khóa',
+    lockNoneText: 'Bạn đang học thử {n} buổi đầu của {khoa}. Mua khóa để học tiếp toàn bộ, tiến độ đã làm vẫn giữ nguyên.',
+    lockExpTitle: 'Khóa đã hết hạn',
+    lockExpText: '{khoa} đã hết hạn từ {ngay}. Gia hạn để học tiếp, tiến độ và ghi chú của bạn vẫn còn nguyên.',
     titleHint: 80, /* Danh hiệu: khóa đã học từ bao nhiêu % số buổi thì thẻ khóa nhắc "còn n buổi nữa là nhận danh hiệu..." */
     odds: { wScore: 55, wProgress: 20, wHabit: 10, wTime: 15, minTests: 2, recent: 6, lv1: 40, lv2: 70, lv3: 90 }
   };
@@ -143,7 +149,10 @@
     bundleTerm: '{thang} tháng, một hạn chung',
     whyEarly: '{label} · còn {con}',
     whyPromo: 'Mã {ma} · giảm {tien}',
-    whyPromoNone: 'Mã {ma} · mã không giảm thêm'
+    whyPromoNone: 'Mã {ma} · mã không giảm thêm',
+    whyLocked: '{label} · giá đã giữ cho đơn này',
+    holdExpired: 'Đơn đã hết thời gian giữ. Giá vừa được tính lại theo giờ hiện tại, kiểm tra rồi bấm Thanh toán để tạo đơn mới.',
+    bundleSwap: 'Mỗi kỳ thi chỉ chọn một Trọn bộ: đã đổi các khóa {kythi} trong giỏ sang {goi}.'
   };
 
   /* Tour hướng dẫn dùng app (src/js/tour.js). page: trang có tour (A.TOUR_PAGES): tour Trang chủ là tour chính, tự chạy lần đầu vào app;
