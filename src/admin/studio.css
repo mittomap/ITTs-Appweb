@@ -177,14 +177,14 @@ select.st-in{cursor:pointer}
 .st-pvnote{font-size:11.5px;color:var(--faint);text-align:center;margin:6px 0 0}
 /* Hộp thoại */
 .st-modalb{position:fixed;inset:0;z-index:1000;background:rgba(17,20,28,.45);display:grid;place-items:center;padding:20px}
-.st-modal{width:min(1040px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.st-modal{width:min(1040px,100%);max-height:calc(calc(100vh * var(--vf, 1)) - 40px);display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
 .st-modal header,.st-modal footer{display:flex;align-items:center;gap:10px;padding:14px 18px}
 .st-modal header{border-bottom:1px solid var(--line)}.st-modal header h2{flex:1;font-size:17px;margin:0}
 .st-modal footer{border-top:1px solid var(--line);justify-content:flex-end}
 .st-mbody{padding:16px 18px;overflow:auto;min-height:0}
 .st-imp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
 .st-imph{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
-.st-impl{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto}
+.st-impl{display:flex;flex-direction:column;gap:6px;max-height:calc(52vh * var(--vf, 1));overflow:auto}
 .st-iit{display:flex;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font-size:13.5px}
 .st-iit.w{background:var(--ambT);border-color:color-mix(in srgb,var(--amb) 40%,transparent)}
 .st-iit small{display:flex;align-items:center;gap:4px;color:#8a4b00;margin-top:4px}.st-iit small svg{width:14px}
@@ -192,7 +192,7 @@ select.st-in{cursor:pointer}
 .st-errl{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:4px}
 .st-errl a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:var(--ambT);text-decoration:none;color:var(--ink);font-size:13.5px}
 .st-errl a b{flex:none}.st-errl a span{flex:1;color:#8a4b00}.st-errl a:hover{outline:1.5px solid var(--amb)}
-.st-mvl{display:flex;flex-direction:column;gap:4px;max-height:50vh;overflow:auto}
+.st-mvl{display:flex;flex-direction:column;gap:4px;max-height:calc(50vh * var(--vf, 1));overflow:auto}
 .st-mvo{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:9px;border:1px solid var(--line);cursor:pointer}.st-mvo:has(input:checked){border-color:var(--red);background:var(--redT)}
 /* Trong ngăn "Sửa trang này" của app */
 body.st-embed .st-main{padding:12px 14px 80px}

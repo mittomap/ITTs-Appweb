@@ -132,3 +132,7 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
   - Giáo viên hoặc Mentor có hộp thư trong admin để trả lời và chữa bài.
   - Học viên xem câu trả lời ngay trong app, có thông báo khi có trả lời mới.
   - Chỉ mở cho người có gói Mentor (không giới hạn hoặc còn buổi).
+
+## Cỡ hiển thị trên máy tính (15/12/2026)
+
+- Đã kiểm trên Chrome (máy tính 1280, 1440px; điện thoại 390px). Cần kiểm thêm Safari và Firefox trên máy tính: tour hướng dẫn, menu “+ Thêm” trong trình soạn, kéo đổi độ rộng danh sách buổi. Trình duyệt quá cũ không hỗ trợ CSS zoom thì app hiện 100% như trước, không lỗi.

@@ -137,6 +137,7 @@
     { g: 'Cài đặt app', ic: 'sys', items: [
       { id: 'CONTACT', name: 'Thông tin trung tâm', desc: 'Tên công ty, hotline, Zalo, email, website, 2 fanpage, các cơ sở. Hiện ở Hồ sơ (mục Liên hệ trung tâm) và ở bước chuyển khoản khi chưa có số tài khoản.' },
       { id: 'RULES', name: 'Quy tắc học & điểm XP', desc: 'Mốc mở khóa phần và buổi, số tim, mục tiêu XP mặc định, lựa chọn số phút học, lượt giữ chuỗi, điểm XP từng việc, trọng số và các mốc của Nhà tiên tri (tỷ lệ đậu ở Trang chủ), bật tắt tài khoản mẫu (dữ liệu demo tự làm mới mỗi ngày).' },
+      { id: 'DISPLAY', name: 'Cỡ hiển thị', desc: 'Cỡ chữ, nút và khoảng cách của app và trang quản trị trên máy tính (màn rộng từ 1024px). Điện thoại luôn giữ cỡ gốc để chữ không quá nhỏ. Lưu xong, chuyển sang trang khác là thấy cỡ mới.' },
       { id: 'PAYMENT', name: 'Thanh toán', desc: 'Tài khoản nhận chuyển khoản, tiền tố nội dung chuyển khoản, thời gian giữ đơn, các cách thanh toán hiện ở trang thanh toán (tắt “Đang dùng” để ẩn).', cols: ['short', 'name', 'on'], one: 'cách thanh toán' },
       { id: 'uitext', name: 'Chữ trên giao diện', desc: 'Chữ ở trang chủ, nhãn độ khó, lý do phản ánh, mục đích thi trong đơn đăng ký thi.', keys: ['UI_TEXT', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES'] }
     ] },
@@ -188,6 +189,7 @@
       rooms: 'Phòng Zoom', mentor: 'Mentor của phòng', mentors: 'Danh sách mentor', skills: 'Mentor giỏi phần nào (hiện dưới tên)', intro: 'Giới thiệu ngắn', turnMins: 'Thời lượng mỗi lượt (phút)', warnMins: 'Báo sắp hết lượt trước (phút)',
       callSecs: 'Thời gian chờ học viên bấm Vào phòng (giây)', maxCalls: 'Số lần gọi, quá thì chuyển người kế tiếp', maxQueue: 'Số người tối đa trong hàng chờ (0 = không giới hạn)', freeAsks: 'Số câu hỏi bằng chữ dùng thử cho học viên chưa có gói Mentor (0 = không cho)', qBtn: 'Chữ trên nút hỏi trong bài học', qPh: 'Gợi ý trong ô hỏi nhanh từ bài học', qBuy: 'Lời mời mua gói trong ô hỏi nhanh (học viên chưa có gói)', autoNext: 'Tự mời người kế tiếp khi phòng trống (tắt = mentor bấm mời)',
       id: 'Mã (không đổi)', name: 'Tên', on: 'Đang dùng', offText: 'Lời giải thích ngoài giờ trực', askPh: 'Gợi ý trong ô câu hỏi' },
+    DISPLAY: { uiZoom: 'Cỡ chữ và khoảng cách trên máy tính (%): 90 = gọn, thoáng như khi thu nhỏ trình duyệt 90%; 100 = cỡ gốc; từ 70 đến 110' },
     CONSULT: { on: 'Đang dùng (tắt để ẩn lựa chọn tư vấn trong hộp Mua thêm)', title: 'Tên lựa chọn', sub: 'Dòng phụ dưới tên', intro: 'Lời mời phía trên ô họ tên, số điện thoại', notePh: 'Gợi ý trong ô câu hỏi', ok: 'Chữ trên nút gửi', doneTitle: 'Tiêu đề khi gửi xong', doneText: 'Lời báo khi gửi xong' },
     CONTACT: { company: 'Tên công ty', brand: 'Tên thương hiệu', hotline: 'Hotline', zalo: 'Zalo (số điện thoại)', email: 'Email', website: 'Website', facebook: 'Fanpage IELTS The Tutors', facebook2: 'Fanpage The Tutors Education', branches: 'Các cơ sở' },
     UI_TEXT: { heroTitle: 'Tiêu đề lời chào', heroNote: 'Dòng giới thiệu dưới tiêu đề', bestLabel: 'Nhãn gói nên chọn (trang mua, gia hạn)', otherNote: 'Trang Khóa học: dòng dưới tiêu đề Khóa học khác (để trống = ẩn)', bundleBtn: 'Nút trên thẻ Trọn bộ (trang Khóa học)', cartEmptyTitle: 'Giỏ hàng trống: tiêu đề', cartEmptyText: 'Giỏ hàng trống: lời nhắn', swapNote: 'Chính sách đổi khóa (dưới danh sách gói ở trang thanh toán)', inBundle: 'Giỏ hàng: khóa đã nằm trong Trọn bộ cùng đơn', noRefund: 'Câu không hoàn tiền (gia hạn, nâng cấp)', upEarly: 'Nâng cấp trong Early bird: chữ ở dòng đơn hàng, {label} = nhãn', upEarlyCard: 'Nâng cấp trong Early bird: chữ dưới giá ở thẻ nâng cấp, {label} = nhãn', bundleInc: 'Trọn bộ: chữ trước danh sách khóa (trang thanh toán)', bundleTerm: 'Trọn bộ: dòng thời hạn, {thang} = số tháng', whyEarly: 'Lý do giảm: Early bird, {label} = nhãn, {con} = đồng hồ đếm ngược', whyPromo: 'Lý do giảm: mã giới thiệu, {ma} = mã, {tien} = số tiền giảm', whyPromoNone: 'Lý do giảm: mã không giảm thêm (đơn đã 0đ), {ma} = mã' },
@@ -823,6 +825,7 @@
     return b;
   }
   function render() {
+    if (A.applyUiZoom) A.applyUiZoom(); /* cỡ hiển thị trên máy tính, như app (Cài đặt app › Cỡ hiển thị) */
     if (/^#\/soan(\/|$)/.test(location.hash) && A.studio) { A.studio.render(root); return 0; }
     document.body.classList.remove('st-on');
     const h = toInternal(location.hash);

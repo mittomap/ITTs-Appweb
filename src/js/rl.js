@@ -103,7 +103,7 @@
     const s = st(wrap.dataset.rlwrap), p = s.p.length && wrap.querySelector(`[data-rlpass] [data-para="${s.p[0]}"]`); if (!p) return;
     const box = p.closest('[data-rlpass]');
     if (mobile()) { p.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' }); return; }
-    if (box.scrollHeight > box.clientHeight + 4) { const d = p.getBoundingClientRect().top - box.getBoundingClientRect().top - 12; box.scrollBy({ top: d, behavior: smooth ? 'smooth' : 'auto' }); }
+    if (box.scrollHeight > box.clientHeight + 4) { const d = (p.getBoundingClientRect().top - box.getBoundingClientRect().top) / (A.zf ? A.zf() : 1) - 12; box.scrollBy({ top: d, behavior: smooth ? 'smooth' : 'auto' }); }
   }
   function pick(el) {
     const wrap = el.closest('[data-rlwrap]'); if (!wrap) return null;

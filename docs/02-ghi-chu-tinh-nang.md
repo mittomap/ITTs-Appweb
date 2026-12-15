@@ -509,3 +509,10 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 ## Early bird: bỏ giữ chỗ, kích hoạt 1/2027 (15/12/2026)
 
 - Anh đã bỏ ý "đăng ký hôm nay là giữ chỗ, kích hoạt khi ra mắt". Early bird giữ như app đang chạy: mua xong học ngay, hạn tính từ ngày mua. Không còn `EARLY.activate`, `EARLY.hold`.
+
+## Cỡ hiển thị gọn hơn trên máy tính (15/12/2026)
+
+- Trên màn từ 1024px trở lên, app và trang quản trị mặc định hiện ở cỡ 90%, giống như người dùng tự thu nhỏ trình duyệt xuống 90%: chữ, nút, khoảng cách đều nhỏ lại theo cùng tỉ lệ, mỗi màn chứa được nhiều nội dung hơn, trông thoáng hơn.
+- Điện thoại và máy tính bảng dọc (dưới 1024px) giữ 100% để chữ không quá nhỏ.
+- Chỉnh trong admin: Cài đặt app › Cỡ hiển thị (`A.DISPLAY.uiZoom`, 70 đến 110; 100 = cỡ gốc). Lưu xong, chuyển sang trang khác là thấy cỡ mới.
+- Người học vẫn tự phóng to, thu nhỏ trình duyệt được như bình thường; mức của app nhân thêm vào mức của trình duyệt.

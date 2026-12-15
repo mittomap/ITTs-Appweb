@@ -92,6 +92,7 @@
   A.guardMsg = guardMsg;
   function render() {
     if (A.applyBuddyTheme) A.applyBuddyTheme(); /* màu nhấn theo bé, sau khi nội dung từ admin đã nạp */
+    if (A.applyUiZoom) A.applyUiZoom(); /* cỡ hiển thị trên máy tính (admin: Cài đặt app › Cỡ hiển thị) */
     const hash = canon();
     const msg = !A._skipGuard && hash !== shown ? guardMsg() : null;
     A._skipGuard = false;
@@ -148,7 +149,9 @@
     if (el) sx.forEach(([d, l, t]) => { let e = el; for (let k = 0; k < d && e; k++) e = e.parentElement; if (e) { e.scrollLeft = l; e.scrollTop = t; } });
     if (el && el.getClientRects().length) { ty = Math.max(0, scrollY + el.getBoundingClientRect().top - top); if (focused) el.focus({ preventScroll: true }); }
     const view = document.getElementById('view');
-    const room = (y2) => { const lack = y2 + innerHeight - document.documentElement.scrollHeight; if (view && lack > 0) view.style.minHeight = view.offsetHeight + lack + 'px'; };
+    /* scrollY, innerHeight, getBoundingClientRect, scrollHeight của trang: px màn hình; offsetHeight, style: px trang (khác nhau khi thu cỡ hiển thị, xem A.zf) */
+    const zf = A.zf ? A.zf() : 1;
+    const room = (y2) => { const lack = y2 + innerHeight - document.documentElement.scrollHeight; if (view && lack > 0) view.style.minHeight = view.offsetHeight + lack / zf + 'px'; };
     room(ty); scrollTo(0, ty);
     /* Bấm nút lọc: sau đó trượt nhẹ để cả cụm nút lọc nằm sát dưới thanh trên cùng, người học thấy ngay danh sách bên dưới đã đổi */
     const grp = el && filterTop(el);
@@ -170,8 +173,8 @@
   /* Thu khoảng trống tạm ở trên khi người học cuộn lên (không bao giờ làm trang tự dịch; chờ trượt xong mới thu) */
   addEventListener('scroll', () => {
     const view = document.getElementById('view'); if (!view || !view.style.minHeight || Date.now() < padHold) return;
-    const extra = document.documentElement.scrollHeight - (scrollY + innerHeight); if (extra <= 0) return;
-    const h = view.offsetHeight - extra; view.style.minHeight = h > 0 ? h + 'px' : '';
+    const zf = A.zf ? A.zf() : 1, extra = document.documentElement.scrollHeight - (scrollY + innerHeight); if (extra <= 0) return;
+    const h = view.offsetHeight - extra / zf; view.style.minHeight = h > 0 ? h + 'px' : '';
   }, { passive: true });
 
   document.addEventListener('click', (e) => {

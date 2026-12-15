@@ -31,7 +31,7 @@
     if (!drag) return;
     if (Math.abs(e.clientX - drag.x) > 3) drag.moved = true;
     if (!drag.moved) return;
-    const w = e.clientX - drag.left;
+    const w = (e.clientX - drag.left) / (window.App && App.zf ? App.zf() : 1); /* px màn hình → px trang khi app thu cỡ hiển thị */
     apply(w < SNAP ? 0 : w, false);
   });
   function end(e) {

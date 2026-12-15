@@ -819,7 +819,7 @@
     const h = e.target.closest && e.target.closest('[data-rz]'); if (!h || e.button) return;
     e.preventDefault(); const w = h.dataset.rz, c = RZ[w], box = document.getElementById(c.el); if (!box) return;
     const x0 = e.clientX, w0 = box.offsetWidth; document.body.classList.add('st-rzing'); h.classList.add('on'); h.setPointerCapture(e.pointerId);
-    const mv = (ev) => rzSet(w, w0 + c.dir * (ev.clientX - x0));
+    const mv = (ev) => rzSet(w, w0 + c.dir * (ev.clientX - x0) / (A.zf ? A.zf() : 1));
     const up = () => { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up); document.body.classList.remove('st-rzing'); h.classList.remove('on'); saveUI(); };
     h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
   }
@@ -1009,7 +1009,9 @@
   /* Menu "+ Thêm": đặt cố định theo nút, luôn nằm trọn trong cột soạn (không đè khung xem trước), không vượt mép màn hình */
   function placeMenu(btn, m) {
     if (!m) return;
-    const r = btn.getBoundingClientRect(), col = (btn.closest('.st-card, .st-cardw, section') || document.body).getBoundingClientRect(), pad = 8;
+    /* Đo theo px trang (chia A.zf() khi trang thu cỡ hiển thị bằng zoom) để ghi vào style */
+    const z = A.zf ? A.zf() : 1, px = (b) => ({ left: b.left / z, right: b.right / z, top: b.top / z, bottom: b.bottom / z }), innerWidth = window.innerWidth / z, innerHeight = window.innerHeight / z;
+    const r = px(btn.getBoundingClientRect()), col = px((btn.closest('.st-card, .st-cardw, section') || document.body).getBoundingClientRect()), pad = 8;
     const left0 = Math.max(col.left, pad), right0 = Math.min(col.right, innerWidth - pad), w = Math.min(360, right0 - left0);
     m.style.position = 'fixed'; m.style.width = w + 'px';
     m.style.left = Math.max(left0, Math.min(r.left, right0 - w)) + 'px';
