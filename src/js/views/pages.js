@@ -96,10 +96,10 @@
     /* Dòng nhắc Trọn bộ: khóa này còn có trong Trọn bộ cả lộ trình kỳ thi (giá đã trừ phần học viên đã trả nếu là nâng cấp) */
     const B = c && A.bundlePlans().find((p) => !p.mentorMonths), Q = B && A.pathOf(c.exam).length > 1 && A.bundleQuote(B, c.exam);
     const tb = Q && !Q.has ? `<div class="pr-old pr-tb">${Q.from.length ? 'Nâng lên' : 'hoặc'} Trọn bộ ${Q.path.length} khóa ${esc(c.exam)}: ${A.money(Q.price)}</div>` : '';
-    const it0 = c && A.account && A.account().items.find((x) => x.cid === c.id), EP = A.earlyPrice(P[0], !!(it0 && it0.left > 0)); if (EP != null) { const E = A.early(); return `<b><s>${A.money(P[0].price)}</s>${A.money(EP)}<span class="pr-per"> / ${P[0].months} tháng</span></b><div class="pr-old pr-offer">${icon.sparkle(13)} ${esc(E.label)}: Khóa lẻ ${A.money(EP)}</div>${tb}${A.upCountdown(E.end)}`; }
+    const it0 = c && A.account && A.account().items.find((x) => x.cid === c.id), EP = A.earlyPrice(P[0], !!it0); if (EP != null) { const E = A.early(); return `<b><s>${A.money(P[0].price)}</s>${A.money(EP)}<span class="pr-per"> / ${P[0].months} tháng</span></b><div class="pr-old pr-offer">${icon.sparkle(13)} ${esc(E.label)}: Khóa lẻ ${A.money(EP)}</div>${tb}${A.upCountdown(E.end)}`; }
     const [a, ...r] = P; return `<b>${A.money(a.price)}<span class="pr-per"> / ${a.months} tháng</span></b>${r.length ? `<div class="pr-old">${r.map((p) => 'hoặc ' + A.money(p.price) + ' / ' + p.months + ' tháng').join(' · ')}</div>` : ''}${tb}`; };
   /* Thời lượng một buổi tự học: trung bình thời lượng các buổi đã soạn của khóa, chưa có thì 45 phút (mức chuẩn của một buổi handout) */
-  A.lessonMins = (c) => { const L = (A.sessionsOf ? A.sessionsOf(c.id) : []).filter((s) => s.mins); return L.length ? Math.round(L.reduce((t, s) => t + s.mins, 0) / L.length / 5) * 5 : 45; };
+  A.lessonMins = (c) => { const id = c && typeof c === 'object' ? c.id : c; /* nhận cả mã khóa (website đồng bộ gọi bằng mã) */ const L = (A.sessionsOf ? A.sessionsOf(id) : []).filter((s) => s.mins); return L.length ? Math.round(L.reduce((t, s) => t + s.mins, 0) / L.length / 5) * 5 : 45; };
   A.courseCard = (c, detail, reco) => {
     const p = A.courseProgress(c);
     const status = !c.owned ? `<span class="tag t-gray">Chưa mua</span>` : A.courseHasLessons(c) ? `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>` : `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>`;
@@ -140,7 +140,7 @@
   /* Thẻ Trọn bộ của một kỳ thi (trang Khóa học, đầu mục Khóa học khác) cho kỳ thi học viên chưa có khóa nào: cả lộ trình một giá, một hạn chung */
   A.bundleCard = (exam) => {
     const B = A.bundlePlans().find((p) => !p.mentorMonths), M = A.bundlePlans().find((p) => p.mentorMonths), path = A.pathOf(exam); if (!B || path.length < 2) return '';
-    const Q = A.bundleQuote(B, exam); if (Q.owned) return '';
+    const Q = A.bundleQuote(B, exam); if (Q.has || Q.from.length) return ''; /* khóa lẻ còn hạn: đã có thẻ nâng cấp; khóa đã hết hạn vẫn thấy thẻ Trọn bộ */
     const L = path.map(A.findCourse), one = (A.coursePlans()[0] || {}).price || 0, save = one * path.length - B.price, EP = A.earlyPrice(B, false), E = EP != null && A.early();
     return `<a class="course-card bundle other" href="#/khoa-hoc/${path[0]}" data-tour-at="bundle">${A.courseCover(L[L.length - 1])}
       <div class="c-head"><h3>${esc(A.planName(B, exam))}</h3>${save > 0 ? `<span class="tag t-red">Tiết kiệm ${A.money(save)}</span>` : ''}</div>

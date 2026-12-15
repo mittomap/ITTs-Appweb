@@ -96,6 +96,7 @@
     cartEmptyTitle: 'Giỏ còn trống, chọn khóa đi bạn',
     cartEmptyText: 'Thấy khóa nào hợp thì bấm Thêm vào giỏ. Chọn xong vài khóa, thanh toán một lần là gọn.',
     swapNote: 'Chọn nhầm bậc? Được đổi sang khóa khác cùng giá trong 7 ngày đầu, nếu chưa học quá 3 buổi. Học phí không hoàn lại.',
+    noRefund: 'Học phí không hoàn lại.',
     upEarly: '{label}: giá như người mới',
     upEarlyCard: '{label}: nâng cấp cùng giá người mới, không cần trừ tiền đã trả',
     inBundle: 'Đã gồm trong Trọn bộ',

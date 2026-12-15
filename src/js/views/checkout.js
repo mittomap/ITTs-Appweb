@@ -98,7 +98,7 @@
       if (unit && unit.bundle) { if (done.has(unit.bundle)) return; done.add(unit.bundle); }
       const from = unit && unit.left > 0 ? unit.end : d0(Date.now());
       /* Early bird (A.EARLY): Khóa lẻ mua mới trong khung giờ ưu đãi */
-      const ep = A.earlyPrice(P, !!(unit && unit.left > 0)), eb = ep != null && ep < P.price; /* khóa đã hết hạn mua lại cũng được giá Early bird */
+      const ep = A.earlyPrice(P, !!item), eb = ep != null && ep < P.price; /* gia hạn (kể cả khóa đã hết hạn) giữ giá thường; muốn giá Early bird thì chọn Trọn bộ */
       const nm = unit && unit.bundle ? 'Gia hạn ' + unit.title + ' ' + P.months + ' tháng' : item ? 'Gia hạn ' + P.months + ' tháng' : P.name;
       L.push({ k: 'app', id: P.id, name: nm, sub: (unit && unit.bundle ? unit.sub : (item ? 'Gia hạn khóa ' : 'Khóa ') + A.courseName(c)) + (eb ? ` · ${A.early().label}` : ''), price: eb ? ep : P.price, full: eb ? P.price : 0, early: eb, months: P.months, mentorMonths: 0, cid: c.id, course: unit && unit.bundle ? unit.title : A.courseName(c), bundle: unit && unit.bundle ? unit.bundle : '', cids: unit && unit.bundle ? unit.cids : [c.id], renew: !!item, end: addM(from, P.months) });
     });
@@ -140,6 +140,8 @@
   /* Các gói chọn được cho khóa k: khóa thuộc Trọn bộ đang có thì chỉ có gia hạn cả bộ; còn lại là Khóa lẻ 6 / 12 tháng và Trọn bộ của kỳ thi */
   const plansFor = (k) => { const it = A.account().items.find((x) => x.cid === k.id), inB = it && it.bundle, has = (P) => P.bundle && A.bundleQuote(P, k.exam).has;
     return (A.APP_PLANS || []).filter((p) => (inB ? !p.bundle && !p.mentorMonths : !has(p))); };
+  /* Câu "không hoàn tiền" ở mọi đường mua (gia hạn, nâng cấp, giỏ nhiều khóa). swap: kèm chính sách đổi khóa (đơn có khóa mua mới) */
+  const noRefund = (swap) => { const T = A.UI_TEXT || {}, t = swap && T.swapNote ? T.swapNote : T.noRefund == null ? 'Học phí không hoàn lại.' : T.noRefund; return t ? `<p class="sh-note">${esc(t)}</p>` : ''; };
   const lineOf = (cid, plan) => A.orderCalc({ items: [{ cid, plan }] }).lines[0] || null;
   /* Một dòng khóa trong giỏ / trong đơn nhiều khóa: tên, hạn, chọn gói, bỏ */
   const cartRow = (it, pre, list) => {
@@ -159,7 +161,7 @@
       if (!L.length) return `<div class="card empty">${A.cam('think', 88)}<h2>${esc((A.UI_TEXT || {}).cartEmptyTitle || 'Giỏ hàng đang trống')}</h2><p class="muted">${esc((A.UI_TEXT || {}).cartEmptyText || 'Bấm “Thêm vào giỏ” ở khóa bạn muốn học. Chọn xong vài khóa thì thanh toán một lần.')}</p><a class="btn b-r" href="${A.url.courses()}">Xem khóa học</a></div>`;
       const O = A.orderCalc({ items: L });
       return `<div class="co-grid"><section class="card pad stack co-main"><div><h2 style="font-size:18px">${L.length} khóa trong giỏ</h2><p class="muted" style="font-size:14px">Chọn gói cho từng khóa. Mã giới thiệu nhập ở bước thanh toán, áp cho cả đơn.</p></div>
-        <div class="co-items">${L.map((it) => cartRow(it, 'cart', L)).join('')}</div>
+        <div class="co-items">${L.map((it) => cartRow(it, 'cart', L)).join('')}</div>${noRefund(true)}
         <div class="row er-nav"><a class="btn b-o" href="${A.url.courses()}">Chọn thêm khóa</a><button class="btn b-r" data-cartgo>Thanh toán · ${A.money(O.total)}</button></div></section>
         <aside class="card pad stack co-sum"><h2 style="font-size:18px">Tạm tính</h2><div class="co-lines">${O.lines.map((x) => `<div class="co-line"><div><b>${esc(x.course)}</b><small>${esc(x.name === x.course ? x.sub : x.name)}</small></div><span>${x.full ? `<s class="co-was">${A.money(x.full)}</s>` : ''}${A.money(x.price)}</span></div>`).join('')}</div><div class="co-tot"><div class="co-sumrow"><span>Tổng</span><b>${A.money(O.total)}</b></div></div></aside></div>`;
     },
@@ -214,13 +216,16 @@
         const PL = plansFor(k); if (!PL.some((p) => p.id === its[0].plan) && PL[0]) its[0].plan = PL[0].id;
         const row = (p) => { const Ln = lineOf(k.id, p.id); if (!Ln) return ''; return opt('co-plan', { id: p.id, name: inB ? 'Gia hạn ' + p.months + ' tháng' : it0 && !p.bundle ? 'Gia hạn ' + p.months + ' tháng' : p.bundle && Ln.upgrade ? 'Nâng lên ' + Ln.name : Ln.name, sub: p.bundle ? (Ln.upgrade ? Ln.sub : A.planText(p.sub, k.exam)) : inB ? 'Cộng cho cả ' + unit.title : p.sub, price: Ln.full ? `<s class="co-was">${A.money(Ln.full)}</s>${A.money(Ln.price)}` : Ln.price, best: p.best }, its[0].plan === p.id); };
         const one = PL.filter((p) => !p.bundle), all = PL.filter((p) => p.bundle), sw = (A.UI_TEXT || {}).swapNote;
-        h += `<section class="stack"><div><h2 style="font-size:18px">${inB ? 'Gia hạn ' + esc(unit.title) : (it0 ? 'Gia hạn khóa ' : 'Khóa ') + esc(A.courseName(k)) + (!it0 && all.length ? ' hoặc Trọn bộ ' + esc(k.exam) : '')}</h2><p class="muted" style="font-size:14px">${unit ? (unit.left > 0 ? `Đang có đến ${A.fmtDate(unit.end)}, gói mới cộng thêm vào hạn này.` : `Đã hết hạn từ ${A.fmtDate(unit.end)}, gói mới tính từ hôm nay.`) : `${esc(k.targetName)} · ${k.sessions} buổi · hạn tính từ ngày mua`}</p></div>
-          ${all.length ? `<div class="eyebrow co-q">${inB ? '' : 'Chỉ khóa này'}</div>` : ''}<div class="sh-list">${one.map(row).join('')}</div>
-          ${all.length ? `<div class="eyebrow co-q">Cả lộ trình ${esc(k.exam)} · ${A.pathOf(k.exam).length} khóa</div>${A.bundleInc(k.exam, all[0])}<div class="sh-list">${all.map(row).join('')}</div>` : ''}
-          ${!it0 && sw !== '' ? `<p class="sh-note">${esc(sw || 'Chọn nhầm bậc? Được đổi sang khóa khác cùng giá trong 7 ngày đầu, nếu chưa học quá 3 buổi. Học phí không hoàn lại.')}</p>` : ''}</section>`;
+        /* Đang chọn Trọn bộ (vd. bấm từ thẻ nâng cấp): nhóm Cả lộ trình lên trước để gói đã chọn nằm ngay màn đầu, tiêu đề nói đúng việc nâng cấp */
+        const tbFirst = all.some((p) => p.id === its[0].plan), upTb = tbFirst && A.bundleQuote(all.find((p) => p.id === its[0].plan), k.exam).from.length > 0;
+        h += `<section class="stack"><div><h2 style="font-size:18px">${inB ? 'Gia hạn ' + esc(unit.title) : upTb ? 'Nâng lên Trọn bộ ' + esc(k.exam) : (it0 ? 'Gia hạn khóa ' : 'Khóa ') + esc(A.courseName(k)) + (!it0 && all.length ? ' hoặc Trọn bộ ' + esc(k.exam) : '')}</h2><p class="muted" style="font-size:14px">${upTb ? 'Bạn đã có ' + esc(A.bundleQuote(all.find((p) => p.id === its[0].plan), k.exam).from.map((x) => x.short).join(', ')) + '. Lên Trọn bộ là đủ cả lộ trình, chung một hạn.' : unit ? (unit.left > 0 ? `Đang có đến ${A.fmtDate(unit.end)}, gói mới cộng thêm vào hạn này.` : `Đã hết hạn từ ${A.fmtDate(unit.end)}, gói mới tính từ hôm nay.`) : `${esc(k.targetName)} · ${k.sessions} buổi · hạn tính từ ngày mua`}</p></div>
+          ${(() => { const g1 = `${all.length ? `<div class="eyebrow co-q">${inB ? '' : upTb ? 'Hoặc chỉ mua khóa ' + esc(A.courseName(k)) : 'Chỉ khóa này'}</div>` : ''}<div class="sh-list">${one.map(row).join('')}</div>`,
+            g2 = all.length ? `<div class="eyebrow co-q">Cả lộ trình ${esc(k.exam)} · ${A.pathOf(k.exam).length} khóa</div>${A.bundleInc(k.exam, all[0])}<div class="sh-list">${all.map(row).join('')}</div>` : '';
+            return tbFirst ? g2 + g1 : g1 + g2; })()}
+          ${!it0 && sw !== '' ? `<p class="sh-note">${esc(sw || 'Chọn nhầm bậc? Được đổi sang khóa khác cùng giá trong 7 ngày đầu, nếu chưa học quá 3 buổi. Học phí không hoàn lại.')}</p>` : noRefund()}</section>`;
       } else if (its.length > 1) {
         h += `<section class="stack"><div><h2 style="font-size:18px">${its.length} khóa học</h2><p class="muted" style="font-size:14px">Chọn gói cho từng khóa. Mỗi khóa có hạn riêng, tính từ ngày mua.</p></div>
-          <div class="co-items">${its.map((it) => cartRow(it, 'co', its)).join('')}</div></section>`;
+          <div class="co-items">${its.map((it) => cartRow(it, 'co', its)).join('')}</div>${noRefund(true)}</section>`;
       }
       const combo = O.lines.some((x) => x.mentorMonths);
       const ments = [{ id: '', name: 'Không thêm Mentor', price: null }].concat((A.MENTOR_MONTHLY || []).map((m) => ({ id: m.id, name: 'Mentor ' + m.name.toLowerCase(), sub: combo ? 'Đã có Mentor trong gói Trọn bộ + Mentor' : m.sub, price: m.price, dis: !!combo })))
@@ -320,7 +325,7 @@
       st.cart = (st.cart || []).filter((x) => !order.lines.some((l) => l.cid === x.cid));
       store.save(); applyOwned();
       try { sessionStorage.removeItem(KEY); } catch (e) { /* bỏ qua */ }
-      A.toast(ends.length ? 'Đã mở: ' + ends.join(' · ') : 'Đã ghi nhận đơn hàng');
+      /* Không bật toast ở đây: biên nhận đã ghi rõ những gì vừa mở, toast từng đè lên mã đơn trên điện thoại */
       location.hash = A.url.order(id);
     };
 

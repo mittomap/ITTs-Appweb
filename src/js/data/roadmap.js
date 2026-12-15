@@ -16,19 +16,19 @@
     'vstep-b1': {
       name: 'VSTEP B1 – Đạt B1', from: 'A2', to: 'B1',
       who: 'Đã hoàn thành Pre-VSTEP, hoặc kiểm tra đầu vào đạt từ 6.5/10 (đề VSTEP.2) hay từ 3.0/10 (đề VSTEP B1–C1 rút gọn).',
-      focus: ['Mỗi buổi: nền ngôn ngữ B1 rồi chuyển ngay sang dạng bài VSTEP cùng chủ đề', '4 kỹ năng xoay vòng từ buổi đầu tiên', 'Buổi 16–24 tập trung luận 250 từ và Nói Part 3', 'Buổi 25–30: 2 Full Mock trên máy kèm bài chữa'],
+      focus: ['Mỗi buổi: nền ngôn ngữ B1 rồi chuyển ngay sang dạng bài VSTEP cùng chủ đề', '4 kỹ năng xoay vòng từ buổi đầu tiên', 'Buổi 16–24 tập trung luận 250 từ và Nói Part 3', 'Buổi 25–30: 2 Full Mock trên máy, đáp án và tự chấm'],
       can: ['Nghe hiểu thông báo, hội thoại, bài nói ngắn về chủ đề quen thuộc', 'Đọc 4 bài trong 60 phút, làm đúng câu hỏi chi tiết, ý chính, quy chiếu, tổng hợp', 'Viết thư 120 từ đúng văn phong và bài luận 250 từ có bố cục rõ trong 60 phút', 'Nói đủ 3 phần tự nhiên, có lý do và ví dụ, không phụ thuộc câu mẫu'],
       books: 'English File 5th Pre-intermediate (Oxford) + Luyện thi B1 VSTEP 4 kỹ năng (NXB ĐHQG HN); bài về nhà Destination B1',
-      checks: [['Buổi 15', 'Mini Mock giữa khóa'], ['Buổi 25', 'Full Mock 1 trên máy + bài chữa'], ['Buổi 28', 'Full Mock 2 trên máy + bài chữa'], ['Buổi 30', 'Tổng kết, xét đăng ký thi / lên B2']],
+      checks: [['Buổi 15', 'Mini Mock giữa khóa'], ['Buổi 25', 'Full Mock 1 trên máy + đáp án, tự chấm'], ['Buổi 28', 'Full Mock 2 trên máy + đáp án, tự chấm'], ['Buổi 30', 'Tổng kết, xét đăng ký thi / lên B2']],
       next: 'Đăng ký thi B1 khi Mock cuối khóa từ 4.5/10, không kỹ năng nào dưới 3.5. Lên khóa B2 khi Mock cuối khóa từ 5.0/10.'
     },
     'vstep-b2': {
       name: 'VSTEP B2 – Bứt tốc B2', from: 'B1', to: 'B2',
       who: 'Đã đạt B1 (Mock hoặc điểm thi từ 5.0/10).',
-      focus: ['Dạng bài khó của từng kỹ năng: Đọc bài 3–4, Nghe Part 2–3', 'Ngữ pháp B2 cho bài viết: điều kiện hỗn hợp, đảo ngữ, bị động, mệnh đề quan hệ', 'Luận 4 dạng: opinion, discussion, advantages–disadvantages, problem–solution', 'Nói Part 3 lập luận chủ đề xã hội', '3 Mock kèm bài chữa'],
+      focus: ['Dạng bài khó của từng kỹ năng: Đọc bài 3–4, Nghe Part 2–3', 'Ngữ pháp B2 cho bài viết: điều kiện hỗn hợp, đảo ngữ, bị động, mệnh đề quan hệ', 'Luận 4 dạng: opinion, discussion, advantages–disadvantages, problem–solution', 'Nói Part 3 lập luận chủ đề xã hội', '3 Mock có đáp án và tự chấm'],
       can: ['Đọc bài học thuật 400–500 từ, nhận ra paraphrase, suy luận, thái độ tác giả', 'Nghe bài giảng và hội thoại dài, ghi chú ý chính', 'Viết thư trang trọng và bài luận 250+ từ mạch lạc, ít lỗi', 'Nói trôi chảy, lập luận và phản biện chủ đề trừu tượng'],
       books: 'Luyện thi B2 VSTEP 4 kỹ năng (NXB ĐHQG HN); bài về nhà Destination B2 (Macmillan)',
-      checks: [['Buổi 12', 'Mini Test Nghe + Đọc'], ['Buổi 18', 'Mock 1 + bài chữa'], ['Buổi 30', 'Mock 2 + bài chữa'], ['Buổi 35', 'Mock 3 cuối khóa']],
+      checks: [['Buổi 12', 'Mini Test Nghe + Đọc'], ['Buổi 18', 'Mock 1 + đáp án, tự chấm'], ['Buổi 30', 'Mock 2 + đáp án, tự chấm'], ['Buổi 35', 'Mock 3 cuối khóa']],
       next: 'Đăng ký thi B2 khi Mock cuối khóa từ 6.5/10, không kỹ năng nào dưới 5.5.'
     },
     'vstep-ld': {
@@ -37,7 +37,7 @@
       focus: ['Làm 4 kỹ năng đúng thứ tự và thời gian thi: Nghe → Đọc → Viết → Nói', 'Mỗi full test 2 buổi: buổi A Nghe + Đọc, buổi B Viết + thi Nói theo cặp', 'Theo dõi điểm từng kỹ năng qua 6 đề', 'Vá kỹ năng yếu nhất'],
       can: ['Làm trọn đề đúng giờ, không bỏ câu', 'Phân bổ thời gian hợp lý giữa 4 bài đọc và 2 bài viết', 'Điểm 3 đề cuối ổn định ở mức mục tiêu'],
       books: 'Bộ đề thi theo định dạng VSTEP Bậc 3–5 (NXB Giáo dục VN) + 7 VSTEP Tests',
-      checks: [['Mỗi 2 buổi', '1 full test, có bài chữa Nói và Viết'], ['Buổi 12', 'Xét sẵn sàng thi']],
+      checks: [['Mỗi 2 buổi', '1 full test, có bài mẫu và tiêu chí tự chấm Nói, Viết'], ['Buổi 12', 'Xét sẵn sàng thi']],
       next: 'Sẵn sàng thi khi điểm trung bình 3 đề cuối đạt mục tiêu + 0.5.'
     },
     'aptis-a2': {

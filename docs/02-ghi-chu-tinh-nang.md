@@ -481,3 +481,13 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - `CONTACT` vào `FILL0` của content.js: bản nháp / bản xuất bản cũ thiếu ô (Zalo, fanpage 2) hoặc để trống thì lấy giá trị đang chạy; hotline ghi kiểu cũ (0907345178, 090 7345178) tự đổi thành 0907 345 178. Admin đọc qua cùng hàm nên ô không còn trống.
 - Chữ tiêu đề và câu kêu gọi chính viết lại theo lối có vần tự nhiên như website, đều sửa trong admin: lời chào Trang chủ (`UI_TEXT.heroTitle` "Hôm nay học gì? Bấm vào là đi", `heroNote`), dòng dưới Khóa học khác (`otherNote` "Học một khóa vừa cần, hay trọn lộ trình cho chắc phần."), nút thẻ Trọn bộ (`bundleBtn` "Học trọn lộ trình"), giỏ trống (`cartEmptyTitle`, `cartEmptyText`), Early bird (`EARLY.title` "Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ", `text`, `btn` "Chọn khóa ngay", cả trong `content-data.js` nên web đọc theo), thẻ nâng cấp (`UPSELL.text`, `textEarly`), lời mời tư vấn (`CONSULT.intro`).
 - Xóa thư mục `admin-next/` (bản admin Next.js đã hủy) và tài liệu 07.
+
+## Sửa theo audit vòng 3 (15/12/2026)
+
+- **Khóa lẻ đã hết hạn vẫn thấy thẻ Trọn bộ** của kỳ thi đó (`A.bundleCard` chỉ ẩn khi đã có Trọn bộ hoặc có khóa lẻ còn hạn, vì lúc đó đã có thẻ nâng cấp), giá Early bird như người mới.
+- **Gia hạn giữ giá thường**, kể cả khóa đã hết hạn (khớp web "Gia hạn theo giá thường"); muốn giá Early bird thì chọn Trọn bộ. Thay cho ghi chú vòng 2.
+- **"Học phí không hoàn lại"** (`UI_TEXT.noRefund`) ở gia hạn, nâng cấp; giỏ và đơn nhiều khóa hiện `swapNote` (đã gồm câu không hoàn lại).
+- **Thanh toán mở từ thẻ nâng cấp:** tiêu đề "Nâng lên Trọn bộ {kỳ thi}", dòng dưới nêu khóa đã có; đang chọn Trọn bộ thì nhóm Cả lộ trình lên trước để gói đã chọn nằm ngay màn đầu, nhóm khóa lẻ thành "Hoặc chỉ mua khóa …". Biên nhận không bật toast nữa (từng đè mã đơn).
+- **Thẻ Luyện đề, lộ trình:** "có bài mẫu và tiêu chí tự chấm Nói, Viết", Mock "đáp án và tự chấm" (Viết, Nói học viên tự chấm, chữa 1-1 chỉ có ở Mentor).
+- **Thời lượng buổi cho website:** `A.lessonMins` nhận cả mã khóa (web đồng bộ gọi bằng mã); trước đây gọi bằng mã luôn ra 45. Số chuẩn là số app tính từ bài đã soạn.
+- **Số đề:** app không có câu giới thiệu kiểu "có X đề"; bộ đếm ở Luyện tập, Thi thử là số thật, giữ nguyên.
