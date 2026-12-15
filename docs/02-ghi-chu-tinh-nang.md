@@ -492,8 +492,6 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Thời lượng buổi cho website:** `A.lessonMins` nhận cả mã khóa (web đồng bộ gọi bằng mã); trước đây gọi bằng mã luôn ra 45. Số chuẩn là số app tính từ bài đã soạn.
 - **Số đề:** app không có câu giới thiệu kiểu "có X đề"; bộ đếm ở Luyện tập, Thi thử là số thật, giữ nguyên.
 
-## Early bird là giữ chỗ, giữ giá; kích hoạt khi ra mắt 1/2027 (15/12/2026)
+## Early bird: bỏ giữ chỗ, kích hoạt 1/2027 (15/12/2026)
 
-- `A.EARLY.activate` (năm-tháng-ngày, mặc định và bản xuất bản `2027-01-01`): gói mua mới trong giờ Early bird (Khóa lẻ mua mới, Trọn bộ mua mới hoặc nâng cấp) có hạn tính từ ngày này nếu còn ở tương lai (`line.start`, khi ghi đơn `at` = ngày kích hoạt). Để trống = tính từ ngày mua như cũ. Gia hạn giữ cách cộng hạn cũ.
-- `A.EARLY.hold` (chữ, `{kichhoat}` = ngày kích hoạt): hiện ở dải Early bird, dưới tổng tiền trang thanh toán (không hiện ở thanh tổng dính dưới trên điện thoại cho gọn) và trên biên nhận (`order.hold`). Sửa ở admin › Gói & giá › Early bird.
-- Bản demo vẫn cho vào học ngay vì hạn chưa hết; khi có máy chủ thật cần chặn mở bài trước ngày kích hoạt (ghi ở docs/04).
+- Anh đã bỏ ý "đăng ký hôm nay là giữ chỗ, kích hoạt khi ra mắt". Early bird giữ như app đang chạy: mua xong học ngay, hạn tính từ ngày mua. Không còn `EARLY.activate`, `EARLY.hold`.
