@@ -491,3 +491,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Thẻ Luyện đề, lộ trình:** "có bài mẫu và tiêu chí tự chấm Nói, Viết", Mock "đáp án và tự chấm" (Viết, Nói học viên tự chấm, chữa 1-1 chỉ có ở Mentor).
 - **Thời lượng buổi cho website:** `A.lessonMins` nhận cả mã khóa (web đồng bộ gọi bằng mã); trước đây gọi bằng mã luôn ra 45. Số chuẩn là số app tính từ bài đã soạn.
 - **Số đề:** app không có câu giới thiệu kiểu "có X đề"; bộ đếm ở Luyện tập, Thi thử là số thật, giữ nguyên.
+
+## Early bird: bỏ giữ chỗ, kích hoạt 1/2027 (15/12/2026)
+
+- Anh đã bỏ ý "đăng ký hôm nay là giữ chỗ, kích hoạt khi ra mắt". Early bird giữ như app đang chạy: mua xong học ngay, hạn tính từ ngày mua. Không còn `EARLY.activate`, `EARLY.hold`.
