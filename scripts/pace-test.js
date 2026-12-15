@@ -82,7 +82,9 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html', ORIGIN = BA
   check(f.factor === 1.4 && f.mins === 65, `hệ số lộ trình ${f.factor}, buổi 45 phút → ${f.mins} phút`);
   await p.goto(BASE + '#/tien-do'); await p.clock.runFor(300);
   const card = await p.locator('.pc-card').innerText();
-  check(/Nhịp học của bạn/.test(card) && /65 phút/.test(card) && !/giây/.test(card), 'Tiến độ: thẻ Nhịp học bằng lời, không có số giây');
+  /* thẻ so với số phút chuẩn một buổi của khóa đang học (A.lessonMins), không ghi cứng 45 */
+  const exp = await p.evaluate(() => App.pace.mins(App.lessonMins(App.MAIN_COURSE)));
+  check(/Nhịp học của bạn/.test(card) && card.includes(exp + ' phút') && !/giây/.test(card), 'Tiến độ: thẻ Nhịp học bằng lời, không có số giây');
   /* 9. trang quản trị */
   await p.goto(ORIGIN + 'admin.html#/toc-do-hoc'); await p.clock.runFor(400);
   const adm = await p.locator('#admin').innerText();
