@@ -45,7 +45,7 @@
     module: SVG('<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/>'),
     price: SVG('<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>'),
     buddy: SVG('<circle cx="12" cy="13" r="8"/><path d="M9 12h.01M15 12h.01M9.5 16a3.5 3.5 0 0 0 5 0M12 5c0-2 1.5-3 3-3"/>'),
-    sys: SVG('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>'),
+    sys: SVG('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
     search: SVG('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>', 16),
     plus: SVG('<path d="M12 5v14M5 12h14"/>', 16),
     copy: SVG('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>', 15),
@@ -65,6 +65,13 @@
     reg: SVG('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M15 17l1.5 1.5L19 16"/>'),
     inbox: SVG('<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/>'),
     cal: SVG('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')
+  };
+  /* Lời giới thiệu trang: chỉ hiện câu đầu, phần hướng dẫn dài gập vào “Xem cách dùng” để đầu trang gọn. */
+  const descHtml = (t) => {
+    t = String(t || ''); if (!t) return '';
+    const m = t.length > 170 && t.slice(40).match(/[.:]\s/), cut = m ? 40 + m.index + 1 : 0;
+    if (!cut || t.length - cut < 40) return `<p class="ad-mute">${esc(t)}</p>`;
+    return `<p class="ad-mute">${esc(t.slice(0, cut))}</p><details class="ad-desc"><summary>Xem cách dùng ${IC.chev}</summary><p class="ad-mute">${esc(t.slice(cut).trim())}</p></details>`;
   };
   const SECTIONS = [
     { g: 'Hôm nay', ic: 'dash', items: [
@@ -119,13 +126,13 @@
       { id: 'EXAM_SESSIONS', name: 'Lịch thi', desc: 'Các đợt thi học viên chọn khi đăng ký. Ngày dạng năm-tháng-ngày (2027-01-16). “Hạn nộp” để trống nếu đơn vị chưa công bố. Đợt đã qua ngày thi tự ẩn với học viên.', cols: ['center', 'date', 'date2', 'close', 'note'], one: 'đợt thi' }
     ] },
     { g: 'Trải nghiệm học viên', ic: 'buddy', items: [
-      { id: 'BUDDIES', name: 'Bạn đồng hành', desc: 'Tên, phong cách, màu và câu thoại của các bé trong bài học (khi đúng, khi sai, combo...) và ở Nhà tiên tri (theo mức tỷ lệ đậu). Màu chính: tên và thẻ của bé. Màu nhấn toàn trang: khi học viên chọn bé này, nút chính, mục đang chọn, liên kết và khung chào Trang chủ đổi sang màu này; app tự chỉnh đậm nhạt để chữ luôn dễ đọc (tương phản AA), ô xem trước cho thấy màu thật sẽ dùng.', cols: ['name', 'style', 'color', 'accent'], one: 'bé' },
+      { id: 'BUDDIES', name: 'Bạn đồng hành', desc: 'Tên, phong cách, màu và câu thoại của các bé trong bài học (khi đúng, khi sai, combo...) và ở Nhà tiên tri (theo mức tỷ lệ đậu). Màu chính: tên và thẻ của bé. Màu nhấn toàn trang: khi học viên chọn bé này, nút chính, mục đang chọn, liên kết và khung chào Trang chủ đổi sang màu này; app tự chỉnh đậm nhạt để chữ luôn dễ đọc (luôn đủ tương phản), ô xem trước cho thấy màu thật sẽ dùng.', cols: ['name', 'style', 'color', 'accent'], one: 'bé' },
       { id: 'BUBBLES', name: 'Lời nhắn theo ngữ cảnh', desc: 'Câu hiện ở bong bóng góc phải, theo tình huống, trang đang mở và giờ trong ngày.', one: 'tình huống' },
       { id: 'COURSE_TITLES', name: 'Danh hiệu sưu tầm', desc: 'Danh hiệu học viên sưu tầm khi xong buổi, xong khóa hoặc đạt điểm thi thử. Đủ điều kiện là app hiện màn nhận danh hiệu (pháo giấy, bé chúc mừng, nút đeo và chia sẻ ảnh) ngay sau buổi học hoặc đề thi thử, không bật giữa lúc làm bài. Học viên xem ở Hồ sơ › Danh hiệu, chọn một danh hiệu để đeo cạnh tên. Mỗi danh hiệu: tên, lời chúc, hình (emoji), màu nền huy hiệu, điều kiện và mốc. “Chỉ tính khóa” / “Chỉ tính kỳ thi” để trống là tính mọi khóa. “Cách mở” để trống thì app tự viết theo điều kiện. Mã dùng để lưu danh hiệu đã nhận, hạn chế đổi. Tắt “Đang dùng” để ẩn. Mốc nhắc “còn n buổi nữa là nhận danh hiệu” trên thẻ khóa chỉnh ở Cài đặt › Quy tắc học.', cols: ['title', 'rule', 'exam', 'on'], one: 'danh hiệu' },
       { id: 'LESSON_RANKS', name: 'Danh hiệu cuối phần', desc: 'Lời nhận xét ở màn cuối mỗi phần học, theo % hoạt động đúng (không sưu tầm, không hiện ở Hồ sơ). Dùng cho mọi phần (từ vựng, ngữ pháp, nói...), nên lời cần hợp với mọi kỹ năng.', cols: ['min', 'title', 'desc'], one: 'danh hiệu' },
       { id: 'TOUR', name: 'Tour hướng dẫn', desc: 'Bấm “Xem thử” để mở app và chạy ngay tour của trang đó (dùng bản nháp trên máy này). Các bước bé dẫn học viên làm quen app. Tour Trang chủ là tour chính (nên giữ khoảng 7–8 bước), tự chạy lần đầu vào app; Danh sách khóa học, Trang một khóa học, Trong buổi học, Luyện tập, Thi thử có tour ngắn 2–3 bước, tự chạy lần đầu vào trang đó. Nút dấu hỏi trên thanh trên cùng mở lại tour của trang đang xem. Mỗi bước chọn trang, chỗ chỉ vào, tiêu đề, lời ngắn (1–2 câu) và biểu cảm của bé; tắt “Đang dùng” để ẩn bước. {be} = tên bé đang chọn, {pct} = mốc mở khóa buổi sau. Chỗ không có trên màn hình của học viên (vd. menu Tiến độ trên điện thoại) thì bước đó tự bỏ qua.', cols: ['title', 'page', 'at', 'on'], one: 'bước' },
       { id: 'HINTS', name: 'Mẹo lần đầu', desc: 'Bấm “Xem thử mẹo” để mở một buổi học như học viên mới. Lần đầu học viên gặp một dạng câu hỏi (mã kind:…) hoặc một loại phần học (mã part:…), bé nói cách làm ngay trên câu đó; nút dấu hỏi cạnh nhãn dạng câu mở lại mẹo. Mã de:… là cách làm từng dạng câu trong đề thi thử: hiện ở màn trước giờ thi và ở nút dấu hỏi trên thanh đề. Lời 1–2 câu, nói cách thao tác. Thêm dạng câu hoặc loại phần mới thì thêm mẹo ở đây với mã tương ứng (bài kiểm tra trước khi đăng bản mới sẽ báo nếu thiếu).', cols: ['name', 'id', 'on'], one: 'mẹo' },
-      { id: 'GUIDEBOOK', name: 'Nội dung sổ tay', desc: 'Chữ của Sổ tay hướng dẫn bằng ảnh (menu Sổ tay hướng dẫn của app, mục Sổ tay bằng ảnh ở trang này): mỗi dòng một trang sổ tay. Các số chú thích là [tiêu đề, lời giải thích, chỗ chỉ trên ảnh]; chỗ chỉ là mã kỹ thuật, không cần sửa. Sửa lời ở đây thì học viên thấy sau khi xuất bản. Thêm trang mới hoặc đổi giao diện thì nhờ người phụ trách kỹ thuật chụp lại ảnh (scripts/guidebook).', cols: ['book', 'chapter', 'title'], one: 'trang' },
+      { id: 'GUIDEBOOK', name: 'Nội dung sổ tay', desc: 'Chữ của Sổ tay hướng dẫn bằng ảnh (menu Sổ tay hướng dẫn của app, mục Sổ tay bằng ảnh ở trang này): mỗi dòng một trang sổ tay. Các số chú thích là [tiêu đề, lời giải thích, chỗ chỉ trên ảnh]; chỗ chỉ là mã kỹ thuật, không cần sửa. Sửa lời ở đây thì học viên thấy sau khi xuất bản. Thêm trang mới hoặc đổi giao diện thì nhờ người phụ trách kỹ thuật chụp lại ảnh.', cols: ['book', 'chapter', 'title'], one: 'trang' },
       { id: 'GUIDEBOOK_BOOKS', name: 'Tên các sổ tay', desc: 'Tên, dành cho ai và lời mở đầu của hai cuốn: Sổ tay học viên (hoc-vien) và Sổ tay quản trị (quan-tri).', cols: ['id', 'name', 'who'], one: 'cuốn' },
       { id: 'uitext', name: 'Chữ trên giao diện', desc: 'Chữ ở trang chủ, nhãn độ khó, lý do phản ánh, mục đích thi trong đơn đăng ký thi.', keys: ['UI_TEXT', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES'] },
       { id: 'UI_EDITS', name: 'Chữ & ảnh sửa trên app', desc: 'Chữ và ảnh nằm trong giao diện app (menu, tên trang, nút, nhãn, lời trong hộp thoại) đã đổi bằng nút Chọn chỗ để sửa trên app. Mỗi dòng: Chữ gốc là chữ app đang hiện, Chữ mới là chữ thay vào ở mọi chỗ hiện đúng chữ gốc đó; Trang là nơi đã sửa. Xóa dòng là trả về chữ gốc. Bấm vào ô rồi bấm Xem trên app để thấy chỗ đó.' }
@@ -133,8 +140,8 @@
     { g: 'Cài đặt', ic: 'sys', items: [
       { id: 'CONTACT', name: 'Thông tin trung tâm', desc: 'Tên công ty, hotline, Zalo, email, website, 2 fanpage, các cơ sở. Hiện ở Hồ sơ (mục Liên hệ trung tâm) và ở bước chuyển khoản khi chưa có số tài khoản.' },
       { id: 'RULES', name: 'Quy tắc học & điểm XP', desc: 'Mốc mở khóa phần và buổi, số tim, mục tiêu XP mặc định, lựa chọn số phút học, lượt giữ chuỗi, điểm XP từng việc, trọng số và các mốc của Nhà tiên tri (tỷ lệ đậu ở Trang chủ), bật tắt tài khoản mẫu (dữ liệu demo tự làm mới mỗi ngày).' },
-      { id: 'demo', name: 'Tài khoản mẫu', desc: 'Khóa chính của tài khoản mẫu (tài khoản demo cho người xem thử app). Bật tắt tài khoản mẫu ở Quy tắc học & điểm XP.', keys: ['MAIN_COURSE'] },
-      { id: 'DISPLAY', name: 'Cỡ hiển thị', desc: 'Cỡ chữ, nút và khoảng cách của app và trang quản trị trên máy tính (màn rộng từ 1024px). Điện thoại luôn giữ cỡ gốc để chữ không quá nhỏ. Lưu xong, chuyển sang trang khác là thấy cỡ mới.' },
+      { id: 'demo', name: 'Tài khoản mẫu', desc: 'Tài khoản demo cho người xem thử app: chọn khóa họ thấy đầu tiên. Nút bật tắt tài khoản mẫu nằm ở Cài đặt › Quy tắc học & điểm XP.', keys: ['MAIN_COURSE'] },
+      { id: 'DISPLAY', name: 'Cỡ hiển thị', desc: 'Cỡ chữ, nút và khoảng cách của app và trang quản trị trên máy tính và màn hình rộng. Điện thoại luôn giữ cỡ gốc để chữ không quá nhỏ. Lưu xong, chuyển sang trang khác là thấy cỡ mới.' },
       { id: 'publish', name: 'Xuất bản & sao lưu', ic: 'sys' },
       { id: 'history', name: 'Lịch sử thay đổi', ic: 'sys' }
     ] },
@@ -162,7 +169,7 @@
     MODULE_PRICE: 'Giá gợi ý khi thêm module mới. Giá đang bán của từng module chỉnh ở mục Danh sách module.',
     MODULE_OFF: 'Tỉ lệ, ví dụ 0.1 là giảm 10% tổng tiền khi mua từ 2 module trở lên.',
     MODULE_ALL: 'Giá khi mua cùng lúc tất cả module (đồng). 0 = không bán cả bộ, chỉ giảm theo số lượng.',
-    MAIN_COURSE: 'Mã khóa, ví dụ vstep-b1.', WORD_PIC: 'Từ (viết thường) → emoji hiện trên flashcard.',
+    MAIN_COURSE: 'Khóa người xem thử thấy đầu tiên khi vào tài khoản mẫu.', WORD_PIC: 'Từ (viết thường) → emoji hiện trên flashcard.',
     TOPIC_ART: 'Tên chủ đề hoặc “Buổi n” → hình đại diện và 2 màu nền.', LEVEL_COLORS: 'Trình độ → màu huy hiệu.',
     VSTEP_LEVELS: 'Cột Thang điểm là mốc chấm thật: kết quả thi thử và luyện tập xếp bậc theo số nhỏ nhất ghi ở đây (vd. “6.0 – 8.0” là từ 6.0 trở lên đạt B2).',
     VSTEP_FORMAT: 'Cột Thời gian của Nghe, Đọc, Viết, Nói cũng là giờ làm bài thật của đề thi thử VSTEP (lấy số phút đầu tiên, vd. “~40 phút” là 40 phút).',
@@ -237,7 +244,8 @@
   const ENUM_TT = { rule: A.TITLE_RULES || {}, course: Object.assign({ '': 'Mọi khóa' }, Object.fromEntries((A.COURSES || []).map((c) => [c.id, A.courseName(c)]))), exam: { '': 'Mọi kỳ thi', VSTEP: 'VSTEP', APTIS: 'APTIS' } };
   const ENUM_UP = {};
   const ENUM_GB = { book: { 'hoc-vien': 'Sổ tay học viên', 'quan-tri': 'Sổ tay quản trị' } };
-  const enumOf = (key, k) => (key === 'GUIDEBOOK' && ENUM_GB[k] ? [Object.keys(ENUM_GB[k]), ENUM_GB[k]] : key === 'UPSELL' && ENUM_UP[k] ? [Object.keys(ENUM_UP[k]), ENUM_UP[k]] : (key === 'ADMIN_TOUR' || (key === 'ADMIN_GUIDES' && k === 'tour')) && ENUM_ADM[k] ? [Object.keys(ENUM_ADM[k]), ENUM_ADM[k]] : key === 'COURSE_TITLES' && ENUM_TT[k] ? [Object.keys(ENUM_TT[k]), ENUM_TT[k]] : [ENUM[k], ENUM_NAME[k]]);
+  const ENUM_MC = Object.fromEntries((A.COURSES || []).map((c) => [c.id, A.courseName(c) + ' (' + c.id + ')']));
+  const enumOf = (key, k) => (key === 'MAIN_COURSE' ? [Object.keys(ENUM_MC), ENUM_MC] : key === 'GUIDEBOOK' && ENUM_GB[k] ? [Object.keys(ENUM_GB[k]), ENUM_GB[k]] : key === 'UPSELL' && ENUM_UP[k] ? [Object.keys(ENUM_UP[k]), ENUM_UP[k]] : (key === 'ADMIN_TOUR' || (key === 'ADMIN_GUIDES' && k === 'tour')) && ENUM_ADM[k] ? [Object.keys(ENUM_ADM[k]), ENUM_ADM[k]] : key === 'COURSE_TITLES' && ENUM_TT[k] ? [Object.keys(ENUM_TT[k]), ENUM_TT[k]] : [ENUM[k], ENUM_NAME[k]]);
   const TOURISH = (key) => key === 'UPSELL' || key === 'TOUR' || key === 'ADMIN_TOUR' || key === 'ADMIN_GUIDES' || key === 'COURSE_TITLES';
   ENUM.at = Object.keys(ENUM_NAME.at); ENUM.mood = Object.keys(ENUM_NAME.mood); ENUM.page = Object.keys(ENUM_NAME.page);
   const LONG = ['text', 'sample', 'desc', 'prompt', 'ex', 'note', 'who', 'short', 'full', 'tip', 'audio', 'q', 'what', 'books', 'next', 'instr', 'focus'];
@@ -527,10 +535,10 @@
       : !path.length && key === 'HINTS' ? `<div class="ad-acts2"><a class="ad-btn ghost sm" target="_blank" rel="noopener" href="${esc(PV + '?hints=lai&tour=0#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/buoi-1/phan-1')}">${IC.ext} Xem thử mẹo</a></div>` : '';
     const stu = { VSTEP_SESSIONS: '#/soan/khoa-hoc', SYLLABUS: '#/soan/khoa-hoc', PRACTICE: '#/soan/luyen-tap', MOCKS: '#/soan/thi-thu' }[key];
     const stuBar = stu ? `<a class="ad-card ad-link st-promo" href="${stu}"><div><h3>${IC.edit} Mở trình soạn trực quan</h3><p class="ad-mute">Soạn theo đúng tầng, thêm bằng nút +, kéo thả đổi thứ tự, xem trước như học viên ngay bên cạnh.</p></div>${IC.chev}</a>` : '';
-    return `${crumbs(key, path)}${stuBar}<div class="ad-ph"><div><h1>${esc(title)} ${!path.length ? `<span data-tour-at="ed-status">${st}</span>` : ''}</h1>${tourPv}${!path.length && sec && !sec.keys && sec.desc ? `<p class="ad-mute">${esc(sec.desc)}</p>` : ''}${!path.length && KEY_HELP[key] ? `<p class="ad-mute">${esc(KEY_HELP[key])}</p>` : ''}</div>${sib}${acts}</div><div data-tour-at="ed-form">${node(key, path)}</div>`;
+    return `${crumbs(key, path)}${stuBar}<div class="ad-ph"><div><h1>${esc(title)} ${!path.length ? `<span data-tour-at="ed-status">${st}</span>` : ''}</h1>${tourPv}${!path.length && sec && !sec.keys && sec.desc ? descHtml(sec.desc) : ''}${!path.length && KEY_HELP[key] ? `<p class="ad-mute">${esc(KEY_HELP[key])}</p>` : ''}</div>${sib}${acts}</div><div data-tour-at="ed-form">${node(key, path)}</div>`;
   }
   function multiPage(sec) {
-    return `<nav class="ad-crumb"><span>${esc(sec.g)}</span>${IC.chev}<span aria-current="page">${esc(sec.name)}</span></nav><div class="ad-ph"><div><h1>${esc(sec.name)}</h1><p class="ad-mute">${esc(sec.desc || '')}</p></div></div>
+    return `<nav class="ad-crumb"><span>${esc(sec.g)}</span>${IC.chev}<span aria-current="page">${esc(sec.name)}</span></nav><div class="ad-ph"><div><h1>${esc(sec.name)}</h1>${descHtml(sec.desc)}</div></div>
       ${sec.keys.map((k) => { const v = W[k], sc = isScalar(v), flat = !sc && !Array.isArray(v) && !isMap(k, []) && Object.values(v).every(isScalar); return `<section class="ad-card${sc || flat ? '' : ' flush'}"><div class="ad-ch"><h2>${esc(KEY_NAME[k] || k)}</h2>${draftKeys().includes(k) ? '<span class="ad-tag amb">Bản nháp</span>' : ''}${sc || flat ? '' : `<a class="ad-btn ghost sm" href="${enc(k, [])}">Mở riêng ${IC.chev}</a>`}</div>${KEY_HELP[k] ? `<p class="ad-help">${esc(KEY_HELP[k])}</p>` : ''}${sc ? `<div class="ad-grid one">${field(k, [], k, v, '')}</div>` : Array.isArray(v) && v.every(isScalar) ? scalarList(k, [], v, '') : Array.isArray(v) ? table(k, [], v) : isMap(k, []) ? mapView(k, [], v) : `<div class="ad-grid">${Object.keys(v).map((kk) => isScalar(v[kk]) ? field(k, [kk], kk, v[kk], fieldLabel(k, [], kk)) : '').join('')}</div>`}</section>`; }).join('')}`;
   }
 
