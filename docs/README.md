@@ -11,6 +11,7 @@ Bộ tài liệu cho đội phát triển tiếp nhận bản demo app luyện t
 | 4 | [Việc dev còn phải triển khai](04-viec-can-trien-khai.md) | Danh sách việc theo mức ưu tiên để đưa lên bản thật |
 | 5 | [Quy trình nhập tài liệu](05-quy-trinh-nhap-tai-lieu.md) | Định dạng nội dung khi import, công cụ `scripts/import-content.js`, các bước Claude làm khi nhận file Word / Excel / PDF |
 | 7 | [Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md) | Hàng chờ gặp Mentor qua Zoom và câu hỏi bằng chữ: luật, bảng, API, nối Zoom Meeting SDK |
+| 8 | [Hướng dẫn nối Zoom chạy thử](08-huong-dan-noi-zoom-chay-thu.md) | Từng bước cho trung tâm: app Meeting SDK trên Zoom, Script Properties, file mentor.gs, triển khai, bật trong admin |
 | 6 | [Nội dung mẫu các khóa](06-noi-dung-mau-cac-khoa.md) | Nguồn, khuôn, file dữ liệu của nội dung buổi học từng khóa VSTEP / APTIS, cách kiểm tra, danh sách chỗ giáo viên cần soát |
 
 Tóm tắt một dòng: **app chạy hoàn toàn trên trình duyệt** (HTML + JS thuần, dữ liệu trong `localStorage`), **chưa có máy chủ, chưa có đăng nhập**. Toàn bộ giao diện học viên và trang quản trị đã có; phần còn thiếu chủ yếu là backend.

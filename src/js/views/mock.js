@@ -97,7 +97,12 @@
       return `<div class="opts">${q.opts.map((o, k) => { let cl = ''; if (done && k === q.a) cl = 'good'; else if (done && picks[i] === k) cl = 'bad'; else if (!done && picks[i] === k) cl = 'sel'; return `<button class="opt ${cl}" data-${tag}="${i}:${k}" ${done ? 'disabled' : ''}><span class="key">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>${done ? A.rl.explain(picks[i] === q.a, 'ABCD'[q.a], q.ex, picks[i] == null) : ''}`;
     }
     /* Tiêu đề câu: số câu + nút Đánh dấu (đang thi) hoặc nút xem đoạn liên quan (xem lại) */
-    function qHead(i, text, tag, done, list) { return `<div class="eq-h"><h4>${i + 1}. ${esc(text)}</h4><div class="rl-acts">${done ? A.rl.chip(list) : A.rl.flagBtn(D.fl[tag + i], `data-flag="${tag + i}"`)}</div></div>`; }
+    /* Hỏi Mentor câu này chỉ có ở màn xem lại sau khi nộp (đang thi thì không, như phòng thi thật) */
+    function qHead(i, text, tag, done, list) {
+      const q = (tag === 'L' ? LI : RI)[i] || {}, pk = (tag === 'L' ? D.pL : D.pR)[i];
+      const ask = done ? A.askCtx({ where: `Thi thử · ${T.title} · ${tag === 'L' ? 'Nghe' : 'Đọc'} câu ${i + 1}`, part: tag === 'L' ? 'listen' : 'reading', q: text || '', mine: pk == null ? 'Bỏ trống' : A.optTxt(q.opts, pk), right: A.optTxt(q.opts, q.a) }, 'sm') : '';
+      return `<div class="eq-h"><h4>${i + 1}. ${esc(text)}</h4><div class="rl-acts">${done ? A.rl.chip(list) + ask : A.rl.flagBtn(D.fl[tag + i], `data-flag="${tag + i}"`)}</div></div>`;
+    }
     function audioBtn(g, text, label, done) {
       const used = D.played[g], on = playing === g;
       if (done) return `<div class="mk-tr-audio"><div class="audio"><button class="play${on ? ' on' : ''}" data-play="${g}" aria-label="${on ? 'Dừng' : 'Nghe lại'} ${esc(label)}">${on ? icon.stop() : icon.play()}</button><div class="meta"><b>${esc(label)}</b>${on ? 'Đang phát…' : 'Nghe lại không giới hạn'}</div></div><details class="mk-tr" open><summary>Xem lời thoại · ${esc(label)}</summary><div class="transcript">${A.markIn(text, LI.map((q, i) => (q.g === g ? { n: i, text: A.rl.evText(text, q.ex, q.ev) } : null)).filter((x) => x && x.text))}</div></details></div>`;

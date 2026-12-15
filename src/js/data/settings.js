@@ -67,7 +67,9 @@
   /* Hỏi Mentor qua Zoom (trang #/hoi-mentor, src/js/mentorq.js, src/js/views/mentor.js): mỗi ngày có các khung giờ trực, mỗi phòng Zoom một mentor.
      Học viên có gói Mentor ghi câu hỏi rồi xếp hàng; ai xếp trước vào trước. Mentor bấm mời người kế tiếp ở trang quản trị › Hàng chờ Mentor.
      Đến lượt mà không vào trong callSecs giây thì gọi lại, quá maxCalls lần thì chuyển người kế tiếp. Ngoài giờ trực thì gửi câu hỏi bằng chữ.
-     days: ngày trực trong tuần (1 = Thứ 2 … 6 = Thứ 7, 0 = Chủ nhật). rooms[].mentor: mã mentor trong danh sách mentors. Giờ dạng 09:00, giờ Việt Nam. */
+     days: ngày trực trong tuần (1 = Thứ 2 … 6 = Thứ 7, 0 = Chủ nhật). Giờ dạng 09:00, giờ Việt Nam.
+     Tên mentor không nhập ở đây: lấy theo phòng Zoom (tên cuộc họp, tên chủ phòng) khi đã nối máy chủ; chưa nối thì chỉ hiện tên phòng.
+     api: địa chỉ máy chủ chạy thử (Apps Script, đuôi /exec), để trống = bản demo trong trình duyệt. zoomVer: phiên bản Zoom Meeting SDK (npm @zoom/meetingsdk). */
   A.MENTOR_ROOM = {
     on: true,
     slots: [
@@ -76,13 +78,13 @@
     ],
     days: [1, 2, 3, 4, 5, 6, 0],
     rooms: [
-      { id: 'p1', name: 'Phòng 1', mentor: 'm1', on: true },
-      { id: 'p2', name: 'Phòng 2', mentor: 'm2', on: true }
+      { id: 'p1', name: 'Phòng 1', on: true },
+      { id: 'p2', name: 'Phòng 2', on: true },
+      /* Phòng đặc biệt: có giờ riêng (slots), mở thêm ngoài 2 ca chung. Phòng không có slots thì theo các ca chung ở trên */
+      { id: 'p3', name: 'Phòng đặc biệt', on: true, slots: [{ from: '12:00', to: '15:00', on: true }, { from: '20:00', to: '22:00', on: true }] }
     ],
-    mentors: [
-      { id: 'm1', name: 'Cô Lan', skills: 'Viết, Nói', intro: 'Chữa bài Viết, luyện Nói theo đề VSTEP và APTIS', on: true },
-      { id: 'm2', name: 'Thầy Huy', skills: 'Đọc, Nghe, ngữ pháp', intro: 'Giải đáp câu Đọc, Nghe, ngữ pháp và từ vựng', on: true }
-    ],
+    api: '',
+    zoomVer: '6.10.5',
     turnMins: 15,
     warnMins: 2,
     callSecs: 60,
@@ -149,7 +151,7 @@
      at: chỗ chỉ vào (mã trong A.TOUR_AT, gắn bằng data-tour-at trên giao diện). Chỗ không có trên màn hình đang dùng thì bước đó tự bỏ qua.
      Trong lời: {be} = tên bé đang chọn, {pct} = mốc mở khóa. */
   /* Trang của tính năng mới: tour trang tự chạy một lần kể cả khi học viên đã bỏ qua tour chính (src/js/tour.js). Bước mới thêm vào trang đã xem thì tự chạy riêng bước mới. */
-  A.TOUR_NEW = ['mentor', 'home:mentor-go', 'lesson:ask-mentor']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
+  A.TOUR_NEW = ['mentor', 'home:mentor-go', 'lesson:ask-mentor', 'mentor:mq-rooms']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
   A.TOUR = [
     { page: 'home', at: 'pick', title: 'Chọn một bé học cùng bạn', text: 'Mỗi bé một tính cách và màu riêng. Bấm vào bé để xem thử, đổi lúc nào cũng được.', mood: 'hi', on: true },
     { page: 'home', at: 'resume', title: 'Mình là {be}, bắt đầu nhé!', text: 'Mỗi ngày chỉ cần bấm Học tiếp là vào đúng buổi bạn đang học.', mood: 'ok', on: true },
@@ -174,7 +176,7 @@
     { page: 'lesson', at: 'lesson-prog', title: 'Tiến trình phần học', text: 'Mỗi ô là một hoạt động: xanh là đúng, hồng là sai. Mỗi phần có 5 tim, sai mất 1 tim.', mood: 'think', on: true },
     { page: 'lesson', at: 'lesson-nav', title: 'Danh sách buổi và phần', text: 'Bấm để chuyển phần. Mình gợi ý làm lần lượt, đúng từ {pct}% rồi sang phần sau. Muốn làm trước thì cứ bấm vào phần đó, mình hỏi một câu rồi mở cho bạn.', mood: 'ok', on: true },
     { page: 'lesson', at: 'lesson-notes', title: 'Sổ tay của buổi', text: 'Từ mới, ngữ pháp và câu sai của buổi này gom ở đây để ôn lại.', mood: 'ok', on: true },
-    { page: 'lesson', at: 'ask-mentor', title: 'Mới: Hỏi Mentor câu này', text: 'Đọc giải thích rồi vẫn chưa hiểu? Bấm nút này ngay trên câu: câu hỏi tự kèm buổi, câu và đáp án bạn chọn. Gửi bằng chữ, hoặc xếp hàng gặp Mentor qua Zoom trong giờ trực.', mood: 'combo', on: true },
+    { page: 'lesson', at: 'ask-mentor', title: 'Mới: Hỏi Mentor câu này', text: 'Đọc giải thích rồi vẫn chưa hiểu? Bấm nút này ngay trên câu: câu hỏi tự kèm buổi, câu và đáp án bạn chọn. Gửi bằng chữ, hoặc xếp hàng gặp Mentor qua Zoom trong giờ trực. Nút này cũng có ở đề Luyện tập, Luyện nhanh và màn xem lại sau khi nộp bài thi thử.', mood: 'combo', on: true },
 
     { page: 'practice', at: 'daily', title: 'Luyện nhanh 5 phút', text: '5 câu chọn theo dạng bạn còn yếu. Ngày bận thì làm cái này để giữ chuỗi.', mood: 'combo', on: true },
     { page: 'practice', at: 'weak', title: 'Điểm mạnh, yếu', text: 'Tỉ lệ đúng theo từng dạng câu. Bấm một dạng để luyện riêng dạng đó.', mood: 'think', on: true },
@@ -184,7 +186,8 @@
     { page: 'mock', at: 'wrongbook', title: 'Chữa câu sai', text: 'Câu sai trong đề thi thử gom ở đây kèm lời giải, để bạn làm lại.', mood: 'ok', on: true },
     { page: 'titles', at: 'titles-wear', title: 'Danh hiệu đang đeo', text: 'Danh hiệu bạn chọn hiện cạnh tên ở Hồ sơ và Trang chủ. Bấm một danh hiệu đã đạt để đổi.', mood: 'win', on: true },
     { page: 'titles', at: 'titles-grid', title: 'Mở thêm danh hiệu', text: 'Mỗi thẻ ghi cách mở và còn bao nhiêu nữa. Xong buổi, xong khóa hay đạt điểm thi thử là có quà!', mood: 'combo', on: true },
-    { page: 'mentor', at: 'mq-status', title: 'Gói Mentor, giờ trực và phòng Zoom', text: 'Ô đầu trang là gói Mentor của bạn: còn bao nhiêu ngày, hoặc còn mấy buổi. Mỗi ngày Mentor trực theo các khung giờ ở đây, mỗi phòng một Mentor. Thẻ phòng cho biết Mentor đang bận hay trống và còn bao nhiêu người chờ.', mood: 'hi', on: true },
+    { page: 'mentor', at: 'mq-status', title: 'Gói Mentor, giờ trực và phòng Zoom', text: 'Ô đầu trang là gói Mentor của bạn: còn bao nhiêu ngày, hoặc còn mấy buổi. Mỗi ngày Mentor trực theo các khung giờ ở đây, mỗi phòng một Mentor (tên phòng là tên Mentor). Phòng đặc biệt có giờ riêng, mở thêm ngoài các ca chung.', mood: 'hi', on: true },
+    { page: 'mentor', at: 'mq-rooms', title: 'Mới: xem phòng nào chờ ít', text: 'Mỗi thẻ phòng cho biết có bao nhiêu người chọn phòng đó và phải chờ khoảng bao lâu. Chọn Phòng nào trống trước để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp. Đang chờ thì đổi phòng được một lần.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Chọn kỹ năng, gõ câu hỏi, đính kèm bài làm. Xếp hàng xong bạn cứ học tiếp, đến lượt {be} báo ngay để bạn vào phòng. Ngoài giờ trực thì gửi câu hỏi bằng chữ.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-asks', title: 'Câu hỏi và câu trả lời', text: 'Câu hỏi bằng chữ và câu trả lời của Mentor nằm ở đây, cùng các lượt bạn đã gặp Mentor. Chưa được trả lời thì bạn còn Sửa, Bổ sung hoặc Rút lại; đã trả lời mà còn vướng thì bấm Hỏi thêm.', mood: 'ok', on: true }
   ];

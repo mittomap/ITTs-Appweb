@@ -7,11 +7,21 @@
    - Phòng trống thì mentor bấm Mời người kế tiếp (hoặc bật autoNext để tự mời). Người được mời có callSecs giây để bấm Vào phòng;
      không vào thì gọi lại, quá maxCalls lần thì bỏ qua người đó và mời người kế tiếp.
    - Mỗi lượt tối đa turnMins phút, có đồng hồ đếm. Hết giờ thì lượt tự kết thúc, phòng trống.
-   - Dùng Mentor theo buổi thì mỗi lượt vào phòng trừ 1 buổi; Mentor không giới hạn thì không trừ.
+   - Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi, các lượt sau cùng ngày không trừ. Mỗi lượt tối đa turnMins phút,
+     hỏi tiếp thì xếp hàng lại; hết ngày là hết buổi. Mentor không giới hạn thì không trừ.
    - Hết khung giờ mà còn người chờ: câu hỏi của họ chuyển thành câu hỏi bằng chữ, mentor trả lời trong ca kế tiếp.
    - Ngoài giờ trực: gửi câu hỏi bằng chữ.
 
-   BẢN DEMO CHƯA CÓ MÁY CHỦ: hàng chờ nằm trong localStorage 'itts-mentor-q' của trình duyệt này; app và trang quản trị mở cùng trình duyệt
+   - Học viên thấy số người chờ và giờ chờ dự kiến của từng phòng. Mặc định "Phòng nào trống trước" (want = ''), hoặc chọn đích danh
+     một phòng (want = mã phòng). Đang chờ thì đổi phòng được một lần (moved), đổi xong xếp lại cuối hàng.
+   - Tên phòng và tên mentor lấy theo phòng Zoom (máy chủ đọc tên cuộc họp và tên chủ phòng); chưa nối Zoom thì chỉ hiện "Phòng 1, Phòng 2".
+   - Cộng bù: trung tâm ghi nhận sai sót và cộng lại buổi cho học viên ở admin (d.cred: số buổi, lý do, người cộng, giờ); học viên thấy ở trang Hỏi Mentor.
+
+   CHẠY THỬ CÓ MÁY CHỦ (Google Apps Script, scripts/apps-script/mentor.gs): admin điền địa chỉ /exec vào MENTOR_ROOM.api.
+   Khi đó hàng chờ, câu hỏi, cộng bù nằm ở máy chủ (Sheet); app hỏi máy chủ 4 giây/lần khi ở trang Hỏi Mentor hoặc đang trong hàng,
+   30 giây/lần ở trang khác; mọi thao tác gửi lên máy chủ (remote() bên dưới). Vào phòng dùng Zoom Meeting SDK (vé ký ở máy chủ).
+
+   BẢN DEMO CHƯA CÓ MÁY CHỦ (api trống): hàng chờ nằm trong localStorage 'itts-mentor-q' của trình duyệt này; app và trang quản trị mở cùng trình duyệt
    thấy chung một hàng. Tài khoản mẫu có sẵn vài học viên mẫu đang chờ, mentor mẫu tự mời người kế tiếp để thử được trọn vòng.
    Khi có máy chủ (docs/07-dac-ta-mentor-zoom.md): thay load()/save() bằng bảng Supabase + Realtime, tick() chạy ở máy chủ (cron hoặc Edge Function),
    join() lấy chữ ký Zoom Meeting SDK từ API của máy chủ rồi nhúng phòng Zoom vào app. */
@@ -23,13 +33,16 @@
   const hm = (t) => { const d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
   const at = (day, s) => { const [h, m] = String(s || '0:0').split(':').map((x) => +x || 0); const d = new Date(day + 'T00:00:00'); d.setHours(h, m, 0, 0); return +d; };
   const isDemo = () => !A.RULES || A.RULES.demoAccount !== false;
+  /* Máy chủ chạy thử (Apps Script /exec) đã điền trong admin: hàng chờ nằm ở máy chủ, không dùng học viên mẫu */
+  const api = () => { const u = String(cfg().api || '').trim(); return /^https:\/\/[^\s]+$/.test(u) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u + '/') ? u : ''; };
+  let RS = {}; /* bản hàng chờ mới nhất lấy từ máy chủ */
 
   /* ---------- Lưu trữ ---------- */
-  const blank = () => ({ day: A.today(), seq: 0, list: [], asks: [], hist: [] });
+  const blank = () => ({ day: A.today(), seq: 0, list: [], asks: [], hist: [], cred: [] });
   const load = () => {
     let d; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { d = null; }
     if (!d || typeof d !== 'object' || !Array.isArray(d.list)) d = blank();
-    d.asks = Array.isArray(d.asks) ? d.asks : []; d.hist = Array.isArray(d.hist) ? d.hist : [];
+    d.asks = Array.isArray(d.asks) ? d.asks : []; d.hist = Array.isArray(d.hist) ? d.hist : []; d.cred = Array.isArray(d.cred) ? d.cred : [];
     if (d.day !== A.today()) { /* qua ngày mới: hàng chờ làm lại từ đầu, lượt của mình giữ vào lịch sử */
       d.list.filter((x) => x.me && ['done', 'skip', 'left'].includes(x.status)).forEach((x) => d.hist.push(x));
       d.list.filter((x) => ['wait', 'call'].includes(x.status)).forEach((x) => toAsk(d, x));
@@ -45,29 +58,40 @@
   /* ---------- Khung giờ ---------- */
   const slots = () => (cfg().slots || []).filter((s) => s && s.on !== false && s.from && s.to);
   const rooms = () => (cfg().rooms || []).filter((r) => r && r.on !== false);
-  const mentorOf = (r) => (cfg().mentors || []).find((m) => m.id === r.mentor) || { name: r.mentor || 'Mentor' };
+  /* Tên mentor = tên phòng Zoom (máy chủ đọc tên cuộc họp: rooms[id].topic, vd. "Cô Lan - Viết, Nói"); chưa nối Zoom thì tên phòng trong admin ("Phòng 1") */
+  const zr = (r) => (RS.rooms && r && RS.rooms[r.id]) || {};
+  const roomName = (r) => (r ? zr(r).topic || r.name || 'Phòng' : '');
+  const mentorOf = (r) => ({ name: roomName(r) });
+  const roomLabel = roomName;
   const dayOn = (t) => { const D = cfg().days; return !Array.isArray(D) || !D.length || D.map(Number).includes(new Date(t).getDay()); };
   /* Ca đang mở lúc t, ca kế tiếp (trong 7 ngày tới). Bản demo có nút xem như trong giờ / ngoài giờ (localStorage 'itts-mq-force', app và trang quản trị dùng chung) */
   const forced = () => { if (!isDemo()) return ''; try { return localStorage.getItem(FORCE) || ''; } catch (e) { return ''; } };
+  /* Khung giờ của một phòng: phòng có giờ riêng (rooms[].slots, vd. Phòng đặc biệt mở thêm ngoài 2 ca chung) theo giờ riêng; phòng khác theo các ca chung */
+  const own = (r) => (Array.isArray(r.slots) ? r.slots.filter((x) => x && x.on !== false && x.from && x.to) : []);
+  const wins = (day) => slots().map((x) => ({ slot: x, start: at(day, x.from), end: at(day, x.to), rooms: rooms().filter((r) => !own(r).length).map((r) => r.id) }))
+    .concat(...rooms().map((r) => own(r).map((x) => ({ slot: Object.assign({ name: r.name }, x), start: at(day, x.from), end: at(day, x.to), rooms: [r.id], special: true }))))
+    .filter((w) => w.rooms.length && w.end > w.start);
+  const roomOpen = (r, t = Date.now()) => { if (!r || cfg().on === false) return false; const f = forced(); if (f === 'closed') return false; if (f === 'open') return true; const day = A.dayKey(new Date(t)); return dayOn(t) && wins(day).some((w) => w.rooms.includes(r.id) && t >= w.start && t < w.end); };
   const nowSlot = (t = Date.now()) => {
     if (cfg().on === false) return null;
     const f = forced(); if (f === 'closed') return null;
     const day = A.dayKey(new Date(t));
-    const s = dayOn(t) && slots().find((x) => t >= at(day, x.from) && t < at(day, x.to));
-    if (s) return { slot: s, start: at(day, s.from), end: at(day, s.to) };
-    if (f === 'open') { const s0 = slots()[0] || { name: 'Ca trực', from: '00:00', to: '23:59' }; return { slot: s0, start: t - 30 * MIN, end: Math.max(t + 2 * 60 * MIN, at(day, '23:59')), forced: true }; }
+    const W = dayOn(t) ? wins(day).filter((w) => t >= w.start && t < w.end).sort((a, b) => (a.special ? 1 : 0) - (b.special ? 1 : 0)) : [];
+    if (W.length) return { slot: W[0].slot, start: Math.min(...W.map((w) => w.start)), end: Math.max(...W.map((w) => w.end)), rooms: [...new Set([].concat(...W.map((w) => w.rooms)))], special: W.every((w) => w.special) };
+    if (f === 'open') { const s0 = slots()[0] || { name: 'Ca trực', from: '00:00', to: '23:59' }; return { slot: s0, start: t - 30 * MIN, end: Math.max(t + 2 * 60 * MIN, at(day, '23:59')), forced: true, rooms: rooms().map((r) => r.id) }; }
     return null;
   };
   const nextSlot = (t = Date.now()) => {
     for (let i = 0; i < 8; i++) {
       const d = new Date(t); d.setDate(d.getDate() + i); const day = A.dayKey(d);
       if (!dayOn(+d)) continue;
-      const s = slots().map((x) => ({ slot: x, start: at(day, x.from), end: at(day, x.to) })).sort((a, b) => a.start - b.start).find((x) => x.start > t);
+      const s = wins(day).sort((a, b) => a.start - b.start).find((x) => x.start > t);
       if (s) return s;
     }
     return null;
   };
-  const todaySlots = () => slots().map((s) => s.from + '–' + s.to);
+  /* "09:00–12:00, 15:00–20:00" + phòng giờ riêng: "Phòng đặc biệt 12:00–15:00" */
+  const todaySlots = () => slots().map((s) => s.from + '–' + s.to).concat(rooms().filter((r) => own(r).length).map((r) => (r.name || 'Phòng') + ' ' + own(r).map((x) => x.from + '–' + x.to).join(', ')));
 
   /* ---------- Quyền dùng: Mentor không giới hạn còn hạn, hoặc còn buổi Mentor ---------- */
   const right = () => {
@@ -81,26 +105,33 @@
      Mỗi phòng rảnh lúc nào (người đang trong phòng hết lượt, người đang được gọi vào rồi hết lượt), rồi xếp lần lượt
      những người đứng trước vào phòng rảnh sớm nhất. */
   const turnMs = () => Math.max(1, +cfg().turnMins || 15) * MIN;
-  const estimate = (d, id) => {
-    const R = rooms(); if (!R.length) return null;
+  /* Mỗi người chờ chỉ vào được phòng mình chọn (want), hoặc phòng nào rảnh sớm nhất nếu chọn "Phòng nào trống trước".
+     want: phòng của người mới định xếp (khi chưa có id), '' = phòng nào trống trước. pos: thứ tự trong những người cùng lối vào. */
+  /* Người chọn đích danh một phòng mà phòng đó đang đóng (hết giờ riêng, tắt) thì vào phòng nào trống trước */
+  const fits = (e, r) => !e.want || e.want === r.id || !roomOpen(rooms().find((x) => x.id === e.want));
+  const estimate = (d, id, want) => {
+    const R0 = rooms(), op = R0.filter((r) => roomOpen(r)), R = op.length ? op : R0; if (!R.length) return null;
     const now = Date.now(), T = turnMs();
     const free = R.map((r) => { const x = d.list.find((e) => e.room === r.id && ['in', 'call'].includes(e.status)); return !x ? now : x.status === 'in' ? Math.max(now, x.inAt + T) : now + T; });
     const wait = d.list.filter((e) => e.status === 'wait').sort((a, b) => a.at - b.at);
+    const pick = (e) => { let k = -1; R.forEach((r, i) => { if (fits(e, r) && (k < 0 || free[i] < free[k])) k = i; }); return k < 0 ? 0 : k; };
+    const done = [];
+    const out = (k) => { const n = done.filter((x) => fits(x, R[k])).length; return { start: free[k], mins: Math.max(0, Math.ceil((free[k] - now) / MIN)), pos: n + 1, ahead: n, room: R[k].id }; };
     for (const e of wait) {
-      let k = 0; free.forEach((f, i) => { if (f < free[k]) k = i; });
-      const start = free[k];
-      if (e.id === id) return { start, mins: Math.max(0, Math.ceil((start - now) / MIN)), pos: wait.indexOf(e) + 1, ahead: wait.indexOf(e) };
-      free[k] = start + T;
+      const k = pick(e);
+      if (e.id === id) return out(k);
+      done.push(e); free[k] += T;
     }
-    let k = 0; free.forEach((f, i) => { if (f < free[k]) k = i; });
-    return { start: free[k], mins: Math.max(0, Math.ceil((free[k] - now) / MIN)), pos: wait.length + 1, ahead: wait.length };
+    return out(pick({ want: want || '' }));
   };
+  /* Số người đang chờ và giờ chờ dự kiến của từng phòng (cho học viên chọn phòng) */
+  const roomStats = (d) => rooms().map((r) => { const E = estimate(d, null, r.id); return { r, open: roomOpen(r), wait: d.list.filter((e) => e.status === 'wait' && e.want === r.id).length, mins: E ? E.mins : 0 }; });
 
   /* ---------- Hành động ---------- */
   const callNext = (d, roomId) => {
-    const r = rooms().find((x) => x.id === roomId); if (!r) return null;
+    const r = rooms().find((x) => x.id === roomId); if (!r || !roomOpen(r)) return null;
     if (d.list.some((e) => e.room === roomId && ['in', 'call'].includes(e.status))) return null;
-    const e = d.list.filter((x) => x.status === 'wait').sort((a, b) => a.at - b.at)[0]; if (!e) return null;
+    const e = d.list.filter((x) => x.status === 'wait' && fits(x, r)).sort((a, b) => a.at - b.at)[0]; if (!e) return null;
     e.status = 'call'; e.room = roomId; e.calls = (e.calls || 0) + 1; e.callAt = Date.now();
     return e;
   };
@@ -132,11 +163,11 @@
     ['Đỗ Gia Linh', 'Đọc', 'Bài đọc 4 em làm không kịp giờ, nên đọc câu hỏi trước hay đọc bài trước?']
   ];
   const seed = (d) => {
-    if (d.seeded || !isDemo() || !nowSlot()) return false;
+    if (d.seeded || !isDemo() || api() || !nowSlot()) return false;
     d.seeded = true;
     const now = Date.now(), R = rooms();
     FAKE.forEach((f, i) => {
-      const e = { id: nid(d, 'q'), fake: true, name: f[0], skill: f[1], text: f[2], files: i === 0 ? [{ name: 'task1-bai-viet.jpg', size: 182000 }] : [], kind: 'live', status: 'wait', at: now - (40 - i * 6) * MIN, calls: 0 };
+      const e = { id: nid(d, 'q'), fake: true, name: f[0], skill: f[1], text: f[2], files: i === 0 ? [{ name: 'task1-bai-viet.jpg', size: 182000 }] : [], kind: 'live', status: 'wait', want: i === 3 && R[0] ? R[0].id : '', at: now - (40 - i * 6) * MIN, calls: 0 };
       if (i < R.length) { e.status = 'in'; e.room = R[i].id; e.calls = 1; e.callAt = now - (6 + i * 4) * MIN; e.inAt = e.callAt + 20000; }
       d.list.push(e);
     });
@@ -144,7 +175,7 @@
       d.asks.push({ id: nid(d, 'a'), demo: true, name: 'Nguyễn Hoài An', skill: 'Viết', text: 'Viết thư xin lỗi thì nên dùng "I apologise for" hay "I am sorry for" ạ?', files: [], at: now - 20 * 60 * MIN, from: 'text', status: 'new' });
       /* Câu hỏi mẫu của chính học viên, gửi từ nút Hỏi Mentor câu này trong bài, đã có Mentor trả lời */
       const S2 = A.sessionsOf && A.MAIN_COURSE ? (A.sessionsOf(A.MAIN_COURSE) || [])[1] : null;
-      if (S2 && S2.parts && S2.parts[1]) d.asks.push({ id: nid(d, 'a'), demo: true, me: true, name: meName(), skill: 'Ngữ pháp, từ vựng', text: 'Vì sao đáp án này đúng mà phương án kia sai ạ?', files: [], ctx: { where: `Buổi ${S2.no} · Phần 2 (${S2.parts[1].name}) · Hoạt động 3` }, at: now - 26 * 60 * MIN, from: 'lesson', status: 'ans', seen: true, answer: 'Câu này hỏi thói quen ở hiện tại nên dùng hiện tại đơn. Phương án kia là hiện tại tiếp diễn, chỉ dùng cho việc đang diễn ra lúc nói. Em để ý các từ chỉ tần suất như usually, often nhé.', ansBy: 'Thầy Huy', ansAt: now - 22 * 60 * MIN });
+      if (S2 && S2.parts && S2.parts[1]) d.asks.push({ id: nid(d, 'a'), demo: true, me: true, name: meName(), skill: 'Ngữ pháp, từ vựng', text: 'Vì sao đáp án này đúng mà phương án kia sai ạ?', files: [], ctx: { where: `Buổi ${S2.no} · Phần 2 (${S2.parts[1].name}) · Hoạt động 3` }, at: now - 26 * 60 * MIN, from: 'lesson', status: 'ans', seen: true, answer: 'Câu này hỏi thói quen ở hiện tại nên dùng hiện tại đơn. Phương án kia là hiện tại tiếp diễn, chỉ dùng cho việc đang diễn ra lúc nói. Em để ý các từ chỉ tần suất như usually, often nhé.', ansBy: 'Mentor', ansAt: now - 22 * 60 * MIN });
     }
     return true;
   };
@@ -152,48 +183,101 @@
   const lastMine = (d) => d.list.filter((e) => e.me).sort((a, b) => b.at - a.at)[0] || null;
 
   /* Đọc hàng chờ đã chạy luật (mỗi lần vẽ, mỗi giây) */
-  const read = (auto) => { const d = load(); const a = seed(d), b = tick(d, auto == null ? isDemo() : auto); if (a || b || d.fresh) { delete d.fresh; save(d); } return d; };
-  const mut = (fn) => { const d = read(); const r = fn(d); save(d); return r; };
+  const read = (auto) => {
+    if (api()) return RS.state || (RS.state = rload());
+    const d = load(); const a = seed(d), b = tick(d, auto == null ? isDemo() : auto); if (a || b || d.fresh) { delete d.fresh; save(d); } return d;
+  };
+  /* Có máy chủ: đổi ngay trên bản đang có (để màn hình phản hồi tức thì), rồi gửi lên máy chủ; máy chủ trả bản chuẩn thay vào */
+  const mut = (fn) => { const d = read(); const r = fn(d); if (!api()) save(d); return r; };
+
+  /* ---------- Máy chủ chạy thử (Apps Script) ---------- */
+  const ADM = !!window.ITTS_ADMIN, UID = 'itts-mq-uid', RKEY = 'itts-mq-remote', AKEY = 'itts-mq-key';
+  const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ''; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* bỏ qua */ } return ''; };
+  /* Mã ngẫu nhiên của trình duyệt này (máy chủ chỉ lưu bản băm): học viên chỉ xem, sửa được câu hỏi và lượt của chính mình */
+  const uid = () => { let u = ls(UID); if (u.length < 16) { const b = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(b) : b.forEach((x, i) => { b[i] = Math.random() * 256; }); u = [...b].map((x) => x.toString(16).padStart(2, '0')).join(''); ls(UID, u); } return u; };
+  const rload = () => { let v = null; if (!ADM) try { v = JSON.parse(ls(RKEY) || 'null'); } catch (e) { v = null; } const d = blank(); if (v && v.api === api() && Array.isArray(v.list)) { Object.assign(d, v); RS.rooms = v.rooms || {}; } return d; };
+  const adapt = (st) => ({ day: st.day || A.today(), seq: 0, list: st.list || [], asks: st.asks || [], hist: st.hist || [], cred: st.cred || [] });
+  const subs = [];
+  const apply = (res) => {
+    RS.state = adapt(res.state); if (res.rooms) RS.rooms = res.rooms; if ('zoomReady' in res) RS.zoom = res.zoomReady; RS.open = res.open; RS.at = Date.now(); RS.net = true;
+    if (!ADM) ls(RKEY, JSON.stringify(Object.assign({ api: api(), rooms: RS.rooms }, RS.state)));
+    subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } });
+  };
+  const send = (act, p) => {
+    const u = api(); if (!u) return Promise.resolve(null);
+    const body = new URLSearchParams(Object.assign({ action: 'mentor_' + act }, ADM ? { key: ls(AKEY) } : { uid: uid(), name: meName() }));
+    Object.keys(p || {}).forEach((k) => { const v = p[k]; if (v != null) body.set(k, typeof v === 'object' ? JSON.stringify(v) : String(v)); });
+    RS.busy = (RS.busy || 0) + 1;
+    return fetch(u, { method: 'POST', body }).then((r) => r.json()).then((res) => {
+      RS.busy--; RS.lastPoll = Date.now();
+      if (res && 'zoom' in res && !res.state) RS.zoom = !!res.zoom;
+      if (res && res.state) apply(res);
+      if (res && res.ok === false) { RS.err = res.error; if (/\s/.test(res.error || '') && A.toast) A.toast(res.error); else if (res.error === 'key' && A.toast && act !== 'state') A.toast('Sai mật khẩu Mentor. Nhập lại ở đầu trang Hàng chờ Mentor'); } else RS.err = '';
+      return res;
+    }).catch(() => { RS.busy--; RS.net = false; RS.lastPoll = Date.now(); return null; });
+  };
+  const poll = (force) => { if (!api() || RS.busy) return; const e = mine(read()), page = ADM || /^#\/hoi-mentor/.test(location.hash) || e; if (force || Date.now() - (RS.lastPoll || 0) >= (page ? 4000 : 30000)) { RS.lastPoll = Date.now(); send(ADM ? 'admin' : 'state'); } };
+  /* Thay đổi tại chỗ + gửi lên máy chủ (nếu có) */
+  const both = (fn, act, p) => { const r = mut(fn); if (api()) send(act, typeof p === 'function' ? p(r) : p); return r; };
+  const bonus = () => ((api() ? read() : load()).cred || []).filter((c) => c.me).reduce((t, c) => t + (+c.n || 0), 0);
 
   A.mq = {
-    KEY, FORCE, cfg, slots, rooms, mentorOf, nowSlot, nextSlot, todaySlots, right, estimate, hm, isDemo, forced, read, mut, mine, lastMine, turnMs,
+    KEY, FORCE, cfg, slots, rooms, roomOpen, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, todaySlots, right, estimate, hm, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
+    api, poll, send, uid, meName, onSync: (f) => subs.push(f), net: () => RS, AKEY,
     setForce: (v) => { try { if (v) localStorage.setItem(FORCE, v); else localStorage.removeItem(FORCE); } catch (e) { /* bỏ qua */ } },
     /* Học viên xếp hàng (kind live) hoặc gửi câu hỏi bằng chữ (kind text) */
-    join: (q) => mut((d) => {
+    join: (q) => both((d) => {
       if (mine(d)) return { err: 'Bạn đang trong hàng chờ rồi.' };
       const max = +cfg().maxQueue || 0, n = d.list.filter((e) => e.status === 'wait').length;
       if (max && n >= max) return { err: 'Hàng chờ đã đủ ' + max + ' người. Bạn gửi câu hỏi bằng chữ, hoặc thử lại sau ít phút nhé.' };
-      const e = { id: nid(d, 'q'), me: true, name: meName(), skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || null, kind: 'live', status: 'wait', at: Date.now(), calls: 0 };
+      const e = { id: nid(d, 'q'), me: true, name: meName(), skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || null, want: q.want || '', kind: 'live', status: 'wait', at: Date.now(), calls: 0 };
       d.list.push(e); return { ok: e };
-    }),
-    ask: (q) => mut((d) => { const a = { id: nid(d, 'a'), me: true, name: meName(), skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || null, trial: !!q.trial, at: Date.now(), from: q.from || 'text', status: 'new' }; d.asks.push(a); return a; }),
+    }, 'join', (r) => (r.ok ? { skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || '', want: q.want || '' } : null)),
+    /* Đổi phòng khi đang chờ: một lần, xếp lại cuối hàng của phòng mới (want '' = phòng nào trống trước) */
+    moveRoom: (id, want) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && e.status === 'wait' && !e.moved) { e.want = want || ''; e.moved = true; e.at = Date.now(); } return e; }, 'move', { id, want: want || '' }),
+    ask: (q) => both((d) => { const a = { id: nid(d, 'a'), me: true, name: meName(), skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || null, trial: !!q.trial, at: Date.now(), from: q.from || 'text', status: 'new' }; d.asks.push(a); return a; }, 'ask', { skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || '', trial: q.trial ? '1' : '', from: q.from || 'text' }),
     /* Câu hỏi dùng thử miễn phí cho học viên chưa có gói Mentor (cfg().freeAsks, mặc định 1) */
     freeLeft: () => { const st = A.store ? A.store.get() : {}; return Math.max(0, (cfg().freeAsks == null ? 1 : +cfg().freeAsks || 0) - (+st.mentorFree || 0)); },
     useFree: () => { if (!A.store) return; const st = A.store.get(); st.mentorFree = (+st.mentorFree || 0) + 1; A.store.save(); },
     /* Ngữ cảnh câu hỏi gửi từ bài học (chỗ học, câu, đáp án học viên chọn): một dòng dùng chung cho app và admin */
     ctxHTML: (c, cls) => (c && (c.where || c.q) ? `<span class="mq-ctx${cls ? ' ' + cls : ''}"><b>${A.esc(c.where || '')}</b>${c.q ? `<span>“${A.esc(c.q)}”</span>` : ''}${c.mine ? `<span>${cls === 'ad' ? 'Học viên chọn' : 'Bạn chọn'}: <b>${A.esc(c.mine)}</b>${c.right ? ` · đáp án đúng: <b>${A.esc(c.right)}</b>` : ''}</span>` : ''}</span>` : ''),
-    edit: (id, q) => mut((d) => { const e = d.list.find((x) => x.id === id); if (e) Object.assign(e, { skill: q.skill, text: q.text, files: q.files || e.files }); return e; }),
-    leave: (id) => mut((d) => { const e = d.list.find((x) => x.id === id); if (e && ['wait', 'call'].includes(e.status)) { e.status = 'left'; e.endAt = Date.now(); e.endWhy = 'self'; } return e; }),
-    /* Vào phòng: dùng Mentor theo buổi thì trừ 1 buổi. ZOOM: chỗ này gọi join() thật (xem cuối file) */
-    enter: (id) => mut((d) => {
-      const e = d.list.find((x) => x.id === id); if (!e || e.status !== 'call') return null;
-      e.status = 'in'; e.inAt = Date.now();
-      const R = right(); if (e.me && !R.unl && A.store) { const st = A.store.get(); if (st.mentor) { st.mentor.used = (st.mentor.used || 0) + 1; e.usedSession = true; A.store.save(); } }
-      return e;
-    }),
-    end: (id, why) => mut((d) => { const e = d.list.find((x) => x.id === id); if (e && e.status === 'in') finish(d, e, why); return e; }),
+    edit: (id, q) => both((d) => { const e = d.list.find((x) => x.id === id); if (e) Object.assign(e, { skill: q.skill, text: q.text, files: q.files || e.files }); return e; }, 'edit', { id, skill: q.skill, text: q.text, files: q.files || [] }),
+    leave: (id) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && ['wait', 'call'].includes(e.status)) { e.status = 'left'; e.endAt = Date.now(); e.endWhy = 'self'; } return e; }, 'leave', { id }),
+    /* Mentor theo buổi tính theo NGÀY: lượt vào phòng đầu tiên trong ngày (Zoom báo đã vào phòng, hoặc học viên mở app Zoom trên điện thoại)
+       trừ 1 buổi; các lượt sau cùng ngày không trừ nữa. Mỗi lượt tối đa turnMins phút, hỏi tiếp thì xếp hàng lại. Hết ngày là hết buổi.
+       Trung tâm cộng bù ở admin khi có sai sót (credit). st.mentor.day: ngày đã trừ buổi gần nhất. */
+    enter: (id) => {
+      let used = false;
+      const r = mut((d) => {
+        const e = d.list.find((x) => x.id === id); if (!e || e.status !== 'call') return null;
+        e.status = 'in'; e.inAt = Date.now();
+        const R = right(); if (e.me && !R.unl && A.store) { const st = A.store.get(); if (st.mentor && st.mentor.day !== A.today()) { st.mentor.used = (st.mentor.used || 0) + 1; st.mentor.day = A.today(); e.usedSession = used = true; A.store.save(); } }
+        return e;
+      });
+      if (r && api()) send('enter', { id, session: used ? '1' : '' });
+      return r;
+    },
+    /* Vé vào phòng Zoom (chỉ cấp cho người đang được mời hoặc đang trong phòng): { sdkKey, signature, meetingNumber, password, joinUrl } */
+    ticket: (id) => (api() ? send('ticket', { id }).then((r) => (r && r.zoom) || null) : Promise.resolve(null)),
+    /* Trung tâm cộng bù buổi cho học viên khi có sai sót (lỗi Zoom, mentor vắng, trừ nhầm): ghi lý do, người cộng, giờ. entry: mã lượt liên quan */
+    credit: (entry, n, why, by) => both((d) => {
+      const e = d.list.concat(d.hist).find((x) => x.id === entry) || {};
+      const c = { id: nid(d, 'c'), entry, me: !!e.me, name: e.name || '', n: Math.max(1, Math.min(10, +n || 1)), why: String(why || '').slice(0, 300), by: String(by || '').slice(0, 80), at: Date.now() };
+      d.cred = d.cred || []; d.cred.push(c); return c;
+    }, 'credit', { id: entry, n: n || 1, why: why || '', by: by || '' }),
+    end: (id, why) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && e.status === 'in') finish(d, e, why); return e; }, 'end', { id }),
     /* Mentor (trang quản trị) */
-    callNext: (roomId) => mut((d) => callNext(d, roomId)),
-    callTo: (id, roomId) => mut((d) => { const e = d.list.find((x) => x.id === id); if (!e || e.status !== 'wait' || d.list.some((x) => x.room === roomId && ['in', 'call'].includes(x.status))) return null; e.status = 'call'; e.room = roomId; e.calls = (e.calls || 0) + 1; e.callAt = Date.now(); return e; }),
-    remove: (id) => mut((d) => { const e = d.list.find((x) => x.id === id); if (e && ['wait', 'call'].includes(e.status)) { e.status = 'skip'; e.endAt = Date.now(); e.endWhy = 'mentor'; } return e; }),
-    finishRoom: (roomId, next) => mut((d) => { const e = d.list.find((x) => x.room === roomId && (x.status === 'in' || (x.status === 'call' && x.fake))); if (e) finish(d, e, 'mentor'); return next ? callNext(d, roomId) : e; }),
+    callNext: (roomId) => both((d) => callNext(d, roomId), 'next', { room: roomId }),
+    callTo: (id, roomId) => both((d) => { const e = d.list.find((x) => x.id === id); if (!e || e.status !== 'wait' || d.list.some((x) => x.room === roomId && ['in', 'call'].includes(x.status))) return null; e.status = 'call'; e.room = roomId; e.calls = (e.calls || 0) + 1; e.callAt = Date.now(); return e; }, 'callto', { id, room: roomId }),
+    remove: (id) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && ['wait', 'call'].includes(e.status)) { e.status = 'skip'; e.endAt = Date.now(); e.endWhy = 'mentor'; } return e; }, 'remove', { id }),
+    finishRoom: (roomId, next) => both((d) => { const e = d.list.find((x) => x.room === roomId && (x.status === 'in' || (x.status === 'call' && x.fake))); if (e) finish(d, e, 'mentor'); return next ? callNext(d, roomId) : e; }, 'finish', { room: roomId, next: next ? '1' : '' }),
     /* Mentor trả lời: vào phần đang chờ (câu hỏi thêm mới nhất nếu có, không thì câu gốc) */
-    answer: (id, text, by) => mut((d) => { const a = d.asks.find((x) => x.id === id); if (a) { Object.assign(cur(a), { answer: text, ansBy: by || '', ansAt: Date.now() }); a.status = 'ans'; a.seen = false; } return a; }),
+    answer: (id, text, by) => both((d) => { const a = d.asks.find((x) => x.id === id); if (a) { Object.assign(cur(a), { answer: text, ansBy: by || '', ansAt: Date.now() }); a.status = 'ans'; a.seen = false; } return a; }, 'answer', { id, text, by: by || '' }),
     /* Học viên sửa, bổ sung, rút lại câu hỏi khi còn Chờ trả lời; đã có trả lời thì Hỏi thêm (nối tiếp chung một chuỗi) */
-    editAsk: (id, text) => mut((d) => { const a = d.asks.find((x) => x.id === id && x.me); if (a && a.status === 'new') { const c = cur(a); c.text = text; c.editedAt = Date.now(); } return a; }),
-    addTo: (id, text, files) => mut((d) => { const a = d.asks.find((x) => x.id === id && x.me); if (a && a.status === 'new') { const c = cur(a); (c.adds = c.adds || []).push({ text, files: files || [], at: Date.now() }); } return a; }),
-    withdraw: (id) => mut((d) => { const a = d.asks.find((x) => x.id === id && x.me); if (a && a.status === 'new') { if (a.more && a.more.length && !a.more[a.more.length - 1].answer) { a.more.pop(); a.status = 'ans'; } else { a.status = 'off'; a.offAt = Date.now(); } } return a; }),
-    followUp: (id, text, files) => mut((d) => { const a = d.asks.find((x) => x.id === id && x.me); if (a && a.status === 'ans') { (a.more = a.more || []).push({ text, files: files || [], at: Date.now() }); a.status = 'new'; a.seen = true; } return a; }),
+    editAsk: (id, text) => both((d) => { const a = d.asks.find((x) => x.id === id && x.me); if (a && a.status === 'new') { const c = cur(a); c.text = text; c.editedAt = Date.now(); } return a; }, 'askedit', { id, text }),
+    addTo: (id, text, files) => both((d) => { const a = d.asks.find((x) => x.id === id && x.me); if (a && a.status === 'new') { const c = cur(a); (c.adds = c.adds || []).push({ text, files: files || [], at: Date.now() }); } return a; }, 'askadd', { id, text, files: files || [] }),
+    withdraw: (id) => both((d) => { const a = d.asks.find((x) => x.id === id && x.me); if (a && a.status === 'new') { if (a.more && a.more.length && !a.more[a.more.length - 1].answer) { a.more.pop(); a.status = 'ans'; } else { a.status = 'off'; a.offAt = Date.now(); } } return a; }, 'withdraw', { id }),
+    followUp: (id, text, files) => both((d) => { const a = d.asks.find((x) => x.id === id && x.me); if (a && a.status === 'ans') { (a.more = a.more || []).push({ text, files: files || [], at: Date.now() }); a.status = 'new'; a.seen = true; } return a; }, 'followup', { id, text, files: files || [] }),
     cur: (a) => cur(a),
     /* Chuỗi của một câu hỏi (dùng chung app và admin): dấu đã sửa, phần bổ sung, trả lời, các câu hỏi thêm.
        ad: trang quản trị (phần đang chờ trả lời không in câu trả lời, vì ô trả lời nằm ở cột bên) */
@@ -205,15 +289,31 @@
       const M = a.more || [];
       return meta(a) + ans(a, !M.length) + M.map((m, i) => `<div class="mq-more"><small>${ad ? 'Học viên hỏi thêm' : 'Bạn hỏi thêm'} lúc ${t(m.at)}</small><p>${E(m.text)}</p>${fl(m.files)}${meta(m)}</div>${ans(m, i === M.length - 1)}`).join('');
     },
-    seenAll: () => mut((d) => { d.asks.forEach((a) => { if (a.me && a.status === 'ans') a.seen = true; }); }),
-    /* Ô Zoom. Bản demo chỉ mô phỏng khung gọi video.
-       Bản thật (Zoom Meeting SDK, Component View nhúng trong trang):
-         const { signature, sdkKey, meetingNumber, password } = await fetch('/api/mentor/zoom-signature', { method: 'POST', body: JSON.stringify({ entryId }) }).then((r) => r.json());
-         const client = ZoomMtgEmbedded.createClient();
-         await client.init({ zoomAppRoot: el, language: 'vi-VN', patchJsMedia: true });
-         await client.join({ signature, sdkKey, meetingNumber, password, userName: tên học viên });
-       Chữ ký (JWT) ký ở máy chủ bằng SDK secret, chỉ cấp cho người đang được gọi vào đúng phòng. Xem docs/07-dac-ta-mentor-zoom.md. */
-    zoom: { demo: true, join: () => Promise.resolve({ demo: true }), leave: () => Promise.resolve() }
+    seenAll: () => both((d) => { d.asks.forEach((a) => { if (a.me && a.status === 'ans') a.seen = true; }); }, 'seen', {}),
+    /* Phòng Zoom thật (Zoom Meeting SDK for Web, Component View: khung Zoom nhúng ngay trong trang).
+       SDK tải từ CDN jsDelivr (bản npm @zoom/meetingsdk, số phiên bản sửa ở admin: zoomVer). Vé (JWT) do máy chủ ký bằng Client Secret,
+       app không bao giờ thấy khóa. Điện thoại: Component View chỉ hỗ trợ máy tính, nên mở link mời trong app Zoom.
+       Zoom báo đã vào phòng thì tính lượt (enter); Zoom báo đã rời phòng thì xong lượt (end). */
+    zoom: (() => {
+      let zc = null;
+      const ver = () => String(cfg().zoomVer || '6.10.5').replace(/[^\d.]/g, '') || '6.10.5';
+      const js = (src) => new Promise((ok, no) => { if ([...document.scripts].some((x) => x.src === src)) return ok(); const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = () => no(new Error('load')); document.head.appendChild(t); });
+      const load = () => { if (window.ZoomMtgEmbedded) return Promise.resolve(); const v = ver(), b = 'https://cdn.jsdelivr.net/npm/@zoom/meetingsdk@' + v + '/dist/'; return js(b + 'lib/vendor/react.min.js').then(() => js(b + 'lib/vendor/react-dom.min.js')).then(() => js(b + 'zoom-meeting-embedded-' + v + '.min.js')); };
+      return {
+        demo: () => !api(),
+        mobile: () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || matchMedia('(max-width: 820px)').matches,
+        /* el: khung chứa; t: vé; onEnd: Zoom báo đã rời phòng hoặc phòng đóng */
+        join: (el, t, name, onEnd) => load().then(async () => {
+          zc = window.ZoomMtgEmbedded.createClient();
+          const w = Math.max(320, el.clientWidth || 640);
+          await zc.init({ zoomAppRoot: el, language: 'vi-VN', patchJsMedia: true, leaveOnPageUnload: true, customize: { video: { isResizable: true, viewSizes: { default: { width: w, height: Math.round(w * 9 / 16) } } } } });
+          zc.on('connection-change', (p) => { if (p && p.state === 'Closed' && onEnd) onEnd(); });
+          await zc.join({ signature: t.signature, meetingNumber: t.meetingNumber, password: t.password || '', userName: name });
+        }),
+        leave: () => { const c = zc; zc = null; return c ? Promise.resolve().then(() => c.leaveMeeting()).catch(() => {}) : Promise.resolve(); },
+        on: () => !!zc
+      };
+    })()
   };
 
   /* ---------- Báo đến lượt khi học viên đang ở trang khác ----------
@@ -242,6 +342,7 @@
   let bar = null, lastCall = '';
   const beep = () => { try { const C = new (window.AudioContext || window.webkitAudioContext)(), o = C.createOscillator(), g = C.createGain(); o.frequency.value = 880; g.gain.value = 0.08; o.connect(g); g.connect(C.destination); o.start(); setTimeout(() => { o.stop(); C.close(); }, 260); } catch (e) { /* không có âm thanh */ } try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) { /* bỏ qua */ } };
   const loop = () => {
+    poll();
     let d; try { d = read(); } catch (e) { return; }
     const e = mine(d), onPage = /^#\/hoi-mentor/.test(location.hash);
     if (e && e.status === 'call') {
@@ -249,11 +350,12 @@
       const left = Math.max(0, Math.ceil(((+cfg().callSecs || 60) * 1000 - (Date.now() - e.callAt)) / 1000)), r = rooms().find((x) => x.id === e.room) || {};
       if (!onPage) {
         if (!bar) { bar = document.createElement('div'); bar.className = 'mq-callbar'; bar.setAttribute('role', 'alert'); document.body.appendChild(bar); }
-        bar.innerHTML = `<span class="mq-cb-ic">${A.icon.bell(20)}</span><span class="mq-cb-tx"><b>Đến lượt bạn gặp Mentor</b><small>${A.esc(r.name || '')} · ${A.esc(mentorOf(r).name)} · còn ${left} giây để vào (lần gọi ${e.calls}/${+cfg().maxCalls || 2})</small></span><a class="btn btn-sm b-r" href="#/hoi-mentor">Vào phòng</a>`;
+        bar.innerHTML = `<span class="mq-cb-ic">${A.icon.bell(20)}</span><span class="mq-cb-tx"><b>Đến lượt bạn gặp Mentor</b><small>${A.esc(roomLabel(r))} · còn ${left} giây để vào (lần gọi ${e.calls}/${+cfg().maxCalls || 2})</small></span><a class="btn btn-sm b-r" href="#/hoi-mentor">Vào phòng</a>`;
       } else if (bar) { bar.remove(); bar = null; }
     } else if (bar) { bar.remove(); bar = null; }
     if (onPage && A.curView && A.curView() && A.curView().tickMq) A.curView().tickMq(d);
   };
   setInterval(loop, 1000);
   addEventListener('storage', (ev) => { if (ev.key === KEY) loop(); });
+  subs.push(loop);
 })(window.App);

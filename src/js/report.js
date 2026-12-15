@@ -13,8 +13,14 @@
   A.reportBtn = (o, cls) => `<button type="button" class="rp-btn${cls ? ' ' + cls : ''}" data-report='${A.esc(JSON.stringify(o))}' aria-label="Phản ánh lỗi: ${A.esc(o.where)}" title="Phản ánh lỗi nội dung">${FLAG()}<span>Phản ánh</span></button>`;
 
   /* Nút "Hỏi Mentor câu này" (thay nút Hỏi giáo viên cũ): nút viên thuốc có viền, màu nhấn, line icon bong bóng chat; đứng cạnh Phản ánh trên câu hỏi.
-     Chữ trên nút sửa trong admin (Khung giờ, phòng & mentor › Chữ trên nút hỏi trong bài học). attrs: thuộc tính data-* để màn hình tự xử lý bấm */
+     Chữ trên nút sửa trong admin (Khung giờ & phòng Mentor › Chữ trên nút hỏi trong bài học). attrs: thuộc tính data-* để màn hình tự xử lý bấm */
   A.askBtn = (attrs, cls) => { const t = ((A.mq && A.mq.cfg()) || A.MENTOR_ROOM || {}).qBtn || 'Hỏi Mentor câu này'; return `<button type="button" class="btn btn-sm b-r ask-btn${cls ? ' ' + cls : ''}" ${attrs} data-tour-at="ask-mentor" aria-label="${A.esc(t)}">${A.icon.chat(15)}<span class="ask-l">${A.esc(t)}</span><span class="ask-s" aria-hidden="true">Hỏi Mentor</span></button>`; };
+
+  /* Nút Hỏi Mentor câu này mang sẵn ngữ cảnh (JSON trong data-mqask): Luyện tập, Luyện nhanh, màn xem lại Thi thử.
+     Bấm thì mở hộp A.mentorAsk (src/js/views/mentor.js). L: chữ cái đáp án theo số thứ tự. */
+  A.askCtx = (o, cls) => A.askBtn(`data-mqask='${A.esc(JSON.stringify(o))}'`, cls);
+  A.optTxt = (opts, i) => (opts && i != null && i !== '' && opts[i] != null ? 'ABCD'[i] + '. ' + opts[i] : '');
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-mqask]'); if (!b || !A.mentorAsk) return; e.preventDefault(); e.stopPropagation(); let o = {}; try { o = JSON.parse(b.dataset.mqask); } catch (x) { /* bỏ qua */ } A.mentorAsk(o); }, true);
 
   /* Nháp phản ánh theo vị trí: lỡ đóng hộp thoại hay tải lại trang, mở lại đúng chỗ đó vẫn còn chữ đã gõ */
   const DK = 'itts-report-draft';

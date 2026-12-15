@@ -56,6 +56,8 @@
     if (k === 'EARLY') ['title', 'text', 'btn'].forEach((r) => { if (OLD_TEXT.test(v[r] || '') || v[r] === 'Chọn khóa {gia}') v[r] = def[r]; });
     /* Thông tin trung tâm: ô mới (Zalo, fanpage thứ hai) lấy giá trị đang chạy; số cũ viết kiểu khác hoặc ô bỏ trống trong nháp cũ thì lấy giá trị mới */
     if (k === 'CONTACT') Object.keys(def).forEach((r) => { const x = v[r]; if (x == null || x === '' || (r === 'hotline' && /^0907\s?345\s?178$|^090 7345178$/.test(String(x).trim()))) v[r] = clone(def[r]); });
+    /* Hỏi Mentor: tên mentor lấy theo phòng Zoom (15/12/2026), bỏ danh sách mentor nhập tay và mentor gắn với phòng trong bản đã lưu */
+    if (k === 'MENTOR_ROOM') { delete v.mentors; if (isA(v.rooms)) { v.rooms.forEach((r) => { if (isO(r)) delete r.mentor; }); if (!v.rooms.some((r) => r && r.id === 'p3') && isA(def.rooms)) { const sp = def.rooms.find((r) => r && r.id === 'p3'); if (sp) v.rooms.push(clone(sp)); } } }
     if (k === 'UPSELL' || k === 'EARLY' || k === 'CONSULT' || k === 'MENTOR_ROOM') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
     return v;
   };
