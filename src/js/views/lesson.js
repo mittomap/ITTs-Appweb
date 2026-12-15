@@ -316,9 +316,9 @@
       }).join('');
       return `<section class="helpers" aria-label="Mẹo và đáp án">
         <div class="card"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--ambT);color:var(--amb);width:32px;height:32px;border-radius:10px">${icon.bulb()}</span><h3>Mẹo</h3></div>${p.tips.map((t) => `<div class="tip">${esc(t)}</div>`).join('')}</div>
-        <div class="card"><div class="row"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--grnT);color:var(--grnI);width:32px;height:32px;border-radius:10px">${icon.check()}</span><h3>Đáp án có giải thích · Hoạt động ${qi + 1}</h3></div>
+        ${p.pages[qi] ? `<div class="card"><div class="row"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--grnT);color:var(--grnI);width:32px;height:32px;border-radius:10px">${icon.check()}</span><h3>Đáp án có giải thích · Hoạt động ${qi + 1}</h3></div>
           <button class="btn btn-sm b-o" data-act="toggleans" aria-expanded="${showAns}">${showAns ? 'Ẩn đáp án' : 'Hiện đáp án'}</button></div>
-          ${showAns ? `<div class="stack" style="gap:10px">${items}</div>` : '<p class="muted" style="font-size:14px">Làm xong hoạt động này rồi hãy mở đáp án để so nhé.</p>'}</div>
+          ${showAns ? `<div class="stack" style="gap:10px">${items}</div>` : '<p class="muted" style="font-size:14px">Làm xong hoạt động này rồi hãy mở đáp án để so nhé.</p>'}</div>` : '' /* màn hết phần: không có hoạt động nào để xem đáp án */}
       </section>`;
     }
     function selfPage() {

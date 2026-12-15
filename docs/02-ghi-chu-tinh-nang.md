@@ -274,6 +274,11 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - Lịch sử mua trên điện thoại: mỗi dòng có nhãn (Gói, Đã trả, Hạn dùng, Trạng thái), bỏ dòng "–" khi không có mã giới thiệu.
 - Màu chữ cam, vàng đậm hơn cho đủ tương phản 4.5:1 (số chuỗi ngày, XP, nhãn "Đang học", nhãn Writing, cảnh báo lộ trình): biến `--amb`, `--orgI` trong `src/css/app.css`. Mục đang khóa vẫn làm mờ theo thiết kế anh chọn.
 - Thanh bước của hồ sơ đăng ký thi cuộn ngang được bằng bàn phím.
+- Trang khóa học: nhãn đầu trang ghi đúng số phút một buổi của khóa (trước ghi cứng "2 giờ/buổi"); thẻ khóa không còn "· 0 buổi sắp mở".
+- Nhịp học (Tiến độ) và Lộ trình so với số phút chuẩn của khóa đang học, không còn ghi cứng 45 phút.
+- Màn hết phần trong buổi học không còn khung "Đáp án có giải thích · Hoạt động 8" khi phần chỉ có 7 hoạt động.
+- Lịch sử luyện tập & thi thử: ngày và điểm thẳng cột.
+- Module đã sở hữu không hiện giá nữa, thay bằng "Sở hữu vĩnh viễn" (hoặc "Tạm khóa" khi chưa có khóa còn hạn).
 
 ### 22. Mở app nhanh: màn mở app, tải sau nội dung khóa phụ (16/12/2026)
 - **Mô tả:** `index.html` hiện logo ngay khi trang vừa tải (trước đây màn trắng tới khi tải xong toàn bộ JS). Nội dung từng trang của các buổi thuộc khóa phụ (VSTEP A2, B2, Luyện đề, các khóa APTIS) không nằm trong gói đầu mà tải ngầm ngay sau khi trang đầu hiện. Vào học một buổi khóa phụ trước khi tải xong thì thấy màn chờ "Đang mở bài học…" vài giây; mạng lỗi thì có nút Thử lại.

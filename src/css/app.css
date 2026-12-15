@@ -370,8 +370,9 @@ button.ses-h:hover{background:var(--soft2)}
 .week small{font-size:12px;color:var(--mute)}
 .week span{font-size:12px;font-weight:600;color:var(--ink2)}
 .hist{display:flex;flex-direction:column}
-.hist div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hist div{display:grid;grid-template-columns:minmax(0,1fr) 92px 64px;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
 .hist div:last-child{border-bottom:0}
+.hist div>:last-child{text-align:right} /* ngày và điểm thẳng cột */
 
 /* ---------- Hồ sơ ---------- */
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}

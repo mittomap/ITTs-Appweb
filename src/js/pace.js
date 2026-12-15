@@ -209,7 +209,7 @@
       tips.push(S.R <= 0.8 ? 'Bạn làm bài nhanh hơn dự kiến. Thời gian dư hãy dùng để đọc kỹ giải thích và làm lại câu sai.'
         : S.R <= 1.25 ? 'Nhịp làm bài của bạn đúng như dự kiến, cứ giữ đều như vậy.'
         : 'Bạn cần nhiều thời gian hơn dự kiến một chút. Không sao cả, lộ trình đã tính thêm thời gian cho bạn.');
-      if (f !== 1) tips.push(`Lộ trình đã chỉnh theo nhịp thật của bạn: mỗi buổi học khoảng <b>${pace.mins(45)} phút</b> thay vì 45 phút. <a href="#/lo-trinh">Xem lộ trình</a>`);
+      if (f !== 1) tips.push(`Lộ trình đã chỉnh theo nhịp thật của bạn: mỗi buổi học khoảng <b>${pace.mins(A.lessonMins ? A.lessonMins(A.MAIN_COURSE) : 45)} phút</b> thay vì ${A.lessonMins ? A.lessonMins(A.MAIN_COURSE) : 45} phút. <a href="#/lo-trinh">Xem lộ trình</a>`);
       const slow = S.kinds.filter((k) => k.slow).sort((a, b) => b.Rk - a.Rk).slice(0, 2), rushy = S.kinds.filter((k) => k.rushy && !k.slow).slice(0, 1);
       slow.forEach((k) => tips.push(`Dạng <b>${esc(k.name)}</b> đang cần nhiều thời gian hơn các dạng khác. ${pace.advice(k)}`));
       rushy.forEach((k) => tips.push(`Dạng <b>${esc(k.name)}</b>: ${pace.advice(k)}`));
