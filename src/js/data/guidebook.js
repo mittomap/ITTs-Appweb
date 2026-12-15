@@ -400,7 +400,7 @@
         ], 'Lưu, xem trước, rồi xuất bản.', '#/quy-tac-hoc'),
       P(Q, 'Cài đặt app', 'thong-tin-trung-tam', 'Thông tin trung tâm, chữ giao diện, danh hiệu',
         'Khi đổi hotline, cơ sở, câu chào trang chủ.', [
-          I('Thông tin trung tâm', 'Tên, hotline, email, website, các cơ sở.', 'ed-form'),
+          I('Thông tin trung tâm', 'Tên, hotline, Zalo, email, website, các cơ sở.', 'ed-form'),
           I('Chữ trên giao diện', 'Câu chào trang chủ, nhãn gói nên chọn.', 'm-uitext'),
           I('Danh hiệu', 'Danh hiệu sưu tầm và danh hiệu cuối phần.', 'm-COURSE_TITLES')
         ], '', '#/thong-tin-trung-tam'),
