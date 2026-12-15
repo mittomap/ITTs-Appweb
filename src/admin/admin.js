@@ -64,8 +64,7 @@
     help: SVG('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.3h.01"/>'),
     reg: SVG('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M15 17l1.5 1.5L19 16"/>'),
     inbox: SVG('<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/>'),
-    cal: SVG('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
-    globe: SVG('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>')
+    cal: SVG('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')
   };
   const SECTIONS = [
     { g: 'Hôm nay', ic: 'dash', items: [
@@ -126,15 +125,10 @@
       { id: 'LESSON_RANKS', name: 'Danh hiệu cuối phần', desc: 'Lời nhận xét ở màn cuối mỗi phần học, theo % hoạt động đúng (không sưu tầm, không hiện ở Hồ sơ). Dùng cho mọi phần (từ vựng, ngữ pháp, nói...), nên lời cần hợp với mọi kỹ năng.', cols: ['min', 'title', 'desc'], one: 'danh hiệu' },
       { id: 'TOUR', name: 'Tour hướng dẫn', desc: 'Bấm “Xem thử” để mở app và chạy ngay tour của trang đó (dùng bản nháp trên máy này). Các bước bé dẫn học viên làm quen app. Tour Trang chủ là tour chính (nên giữ khoảng 7–8 bước), tự chạy lần đầu vào app; Danh sách khóa học, Trang một khóa học, Trong buổi học, Luyện tập, Thi thử có tour ngắn 2–3 bước, tự chạy lần đầu vào trang đó. Nút dấu hỏi trên thanh trên cùng mở lại tour của trang đang xem. Mỗi bước chọn trang, chỗ chỉ vào, tiêu đề, lời ngắn (1–2 câu) và biểu cảm của bé; tắt “Đang dùng” để ẩn bước. {be} = tên bé đang chọn, {pct} = mốc mở khóa buổi sau. Chỗ không có trên màn hình của học viên (vd. menu Tiến độ trên điện thoại) thì bước đó tự bỏ qua.', cols: ['title', 'page', 'at', 'on'], one: 'bước' },
       { id: 'HINTS', name: 'Mẹo lần đầu', desc: 'Bấm “Xem thử mẹo” để mở một buổi học như học viên mới. Lần đầu học viên gặp một dạng câu hỏi (mã kind:…) hoặc một loại phần học (mã part:…), bé nói cách làm ngay trên câu đó; nút dấu hỏi cạnh nhãn dạng câu mở lại mẹo. Mã de:… là cách làm từng dạng câu trong đề thi thử: hiện ở màn trước giờ thi và ở nút dấu hỏi trên thanh đề. Lời 1–2 câu, nói cách thao tác. Thêm dạng câu hoặc loại phần mới thì thêm mẹo ở đây với mã tương ứng (bài kiểm tra trước khi đăng bản mới sẽ báo nếu thiếu).', cols: ['name', 'id', 'on'], one: 'mẹo' },
-      { id: 'GUIDEBOOK', name: 'Sổ tay bằng ảnh: nội dung', desc: 'Chữ của Sổ tay hướng dẫn bằng ảnh (menu Sổ tay hướng dẫn của app, mục Sổ tay bằng ảnh ở trang này): mỗi dòng một trang sổ tay. Các số chú thích là [tiêu đề, lời giải thích, chỗ chỉ trên ảnh]; chỗ chỉ là mã kỹ thuật, không cần sửa. Sửa lời ở đây thì học viên thấy sau khi xuất bản. Thêm trang mới hoặc đổi giao diện thì nhờ người phụ trách kỹ thuật chụp lại ảnh (scripts/guidebook).', cols: ['book', 'chapter', 'title'], one: 'trang' },
-      { id: 'GUIDEBOOK_BOOKS', name: 'Sổ tay bằng ảnh: tên cuốn', desc: 'Tên, dành cho ai và lời mở đầu của hai cuốn: Sổ tay học viên (hoc-vien) và Sổ tay quản trị (quan-tri).', cols: ['id', 'name', 'who'], one: 'cuốn' },
+      { id: 'GUIDEBOOK', name: 'Nội dung sổ tay', desc: 'Chữ của Sổ tay hướng dẫn bằng ảnh (menu Sổ tay hướng dẫn của app, mục Sổ tay bằng ảnh ở trang này): mỗi dòng một trang sổ tay. Các số chú thích là [tiêu đề, lời giải thích, chỗ chỉ trên ảnh]; chỗ chỉ là mã kỹ thuật, không cần sửa. Sửa lời ở đây thì học viên thấy sau khi xuất bản. Thêm trang mới hoặc đổi giao diện thì nhờ người phụ trách kỹ thuật chụp lại ảnh (scripts/guidebook).', cols: ['book', 'chapter', 'title'], one: 'trang' },
+      { id: 'GUIDEBOOK_BOOKS', name: 'Tên các sổ tay', desc: 'Tên, dành cho ai và lời mở đầu của hai cuốn: Sổ tay học viên (hoc-vien) và Sổ tay quản trị (quan-tri).', cols: ['id', 'name', 'who'], one: 'cuốn' },
       { id: 'uitext', name: 'Chữ trên giao diện', desc: 'Chữ ở trang chủ, nhãn độ khó, lý do phản ánh, mục đích thi trong đơn đăng ký thi.', keys: ['UI_TEXT', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES'] },
       { id: 'UI_EDITS', name: 'Chữ & ảnh sửa trên app', desc: 'Chữ và ảnh nằm trong giao diện app (menu, tên trang, nút, nhãn, lời trong hộp thoại) đã đổi bằng nút Chọn chỗ để sửa trên app. Mỗi dòng: Chữ gốc là chữ app đang hiện, Chữ mới là chữ thay vào ở mọi chỗ hiện đúng chữ gốc đó; Trang là nơi đã sửa. Xóa dòng là trả về chữ gốc. Bấm vào ô rồi bấm Xem trên app để thấy chỗ đó.' }
-    ] },
-    { g: 'Website giới thiệu', ic: 'globe', items: [
-      { id: 'web-trang', name: 'Trang & khối nội dung', ext: 'trang-chu' },
-      { id: 'web-ban', name: 'Bán hàng trên web', ext: 'hoc-phi' },
-      { id: 'web-xb', name: 'Xuất bản website', ext: 'xuat-ban' }
     ] },
     { g: 'Cài đặt', ic: 'sys', items: [
       { id: 'CONTACT', name: 'Thông tin trung tâm', desc: 'Tên công ty, hotline, Zalo, email, website, 2 fanpage, các cơ sở. Hiện ở Hồ sơ (mục Liên hệ trung tâm) và ở bước chuyển khoản khi chưa có số tài khoản.' },
@@ -198,7 +192,7 @@
       id: 'Mã (không đổi)', name: 'Tên', on: 'Đang dùng', offText: 'Lời giải thích ngoài giờ trực', askPh: 'Gợi ý trong ô câu hỏi' },
     DISPLAY: { uiZoom: 'Cỡ chữ và khoảng cách trên máy tính (%): 90 = gọn, thoáng như khi thu nhỏ trình duyệt 90%; 100 = cỡ gốc; từ 70 đến 110' },
     CONSULT: { on: 'Đang dùng (tắt để ẩn lựa chọn tư vấn trong hộp Mua thêm)', title: 'Tên lựa chọn', sub: 'Dòng phụ dưới tên', intro: 'Lời mời phía trên ô họ tên, số điện thoại', notePh: 'Gợi ý trong ô câu hỏi', ok: 'Chữ trên nút gửi', doneTitle: 'Tiêu đề khi gửi xong', doneText: 'Lời báo khi gửi xong' },
-    CONTACT: { company: 'Tên công ty', brand: 'Tên thương hiệu', hotline: 'Hotline', zalo: 'Zalo (số điện thoại)', email: 'Email', website: 'Website trung tâm', webInfo: 'Website giới thiệu app (menu Website giới thiệu mở admin của web)', facebook: 'Fanpage IELTS The Tutors', facebook2: 'Fanpage The Tutors Education', branches: 'Các cơ sở' },
+    CONTACT: { company: 'Tên công ty', brand: 'Tên thương hiệu', hotline: 'Hotline', zalo: 'Zalo (số điện thoại)', email: 'Email', website: 'Website', facebook: 'Fanpage IELTS The Tutors', facebook2: 'Fanpage The Tutors Education', branches: 'Các cơ sở' },
     UI_TEXT: { heroTitle: 'Tiêu đề lời chào', heroNote: 'Dòng giới thiệu dưới tiêu đề', bestLabel: 'Nhãn gói nên chọn (trang mua, gia hạn)', otherNote: 'Trang Khóa học: dòng dưới tiêu đề Khóa học khác (để trống = ẩn)', bundleBtn: 'Nút trên thẻ Trọn bộ (trang Khóa học)', cartEmptyTitle: 'Giỏ hàng trống: tiêu đề', cartEmptyText: 'Giỏ hàng trống: lời nhắn', swapNote: 'Chính sách đổi khóa (dưới danh sách gói ở trang thanh toán)', inBundle: 'Giỏ hàng: khóa đã nằm trong Trọn bộ cùng đơn', noRefund: 'Câu không hoàn tiền (gia hạn, nâng cấp)', upEarly: 'Nâng cấp trong Early bird: chữ ở dòng đơn hàng, {label} = nhãn', upEarlyCard: 'Nâng cấp trong Early bird: chữ dưới giá ở thẻ nâng cấp, {label} = nhãn', bundleInc: 'Trọn bộ: chữ trước danh sách khóa (trang thanh toán)', bundleTerm: 'Trọn bộ: dòng thời hạn, {thang} = số tháng', whyEarly: 'Lý do giảm: Early bird, {label} = nhãn, {con} = đồng hồ đếm ngược', whyPromo: 'Lý do giảm: mã giới thiệu, {ma} = mã, {tien} = số tiền giảm', whyPromoNone: 'Lý do giảm: mã không giảm thêm (đơn đã 0đ), {ma} = mã', whyLocked: 'Lý do giảm khi Early bird vừa hết mà đơn đã giữ giá, {label} = nhãn', holdExpired: 'Thanh toán: báo đơn hết thời gian giữ', bundleSwap: 'Giỏ hàng: báo khi chọn 2 Trọn bộ cùng kỳ thi, {kythi} = kỳ thi, {goi} = gói giữ lại' },
     GUIDEBOOK: { book: 'Cuốn', chapter: 'Chương', id: 'Mã trang (dùng cho link và ảnh, hạn chế đổi)', title: 'Tên trang', lead: 'Câu mở đầu', items: 'Các số chú thích', tip: 'Mẹo cuối trang', open: 'Link mở màn hình (#/... của app, của trang quản trị với cuốn quản trị)', on: 'Đang dùng' },
     GUIDEBOOK_BOOKS: { id: 'Mã cuốn (không đổi)', name: 'Tên cuốn', who: 'Dành cho ai', intro: 'Lời mở đầu' },
@@ -319,10 +313,7 @@
   const UNSLUG = { 'toc-do-hoc': 'pace', 'dieu-hanh-mentor': 'mentorq' /* link cũ (Điều hành phiên Mentor đã gộp vào Điều hành Mentor) */ }; Object.keys(SLUG).forEach((k) => { UNSLUG[SLUG[k]] = k; });
   const slugOf = (id) => SLUG[id] || String(id).toLowerCase().replace(/_/g, '-');
   const keySlug = (k) => k.toLowerCase().replace(/_/g, '-');
-  /* Cửa sang admin website giới thiệu (repo itts-app-web-info, trang quan-tri/): chỉ là link mở thẻ mới, hai admin vẫn tách rời, dữ liệu riêng.
-     Địa chỉ web sửa ở Cài đặt › Thông tin trung tâm, ô Website giới thiệu app. */
-  const webAdmin = (page) => String((W.CONTACT || {}).webInfo || '').trim().replace(/\/?$/, '/') + 'quan-tri/#/' + (page || '');
-  const secHref = (id, sub) => (SEC[id] && SEC[id].ext ? webAdmin(SEC[id].ext) : '') || (SEC[id] && SEC[id].href) || '#/' + slugOf(id) + (sub ? '/' + encodeURIComponent(sub) : '');
+  const secHref = (id, sub) => (SEC[id] && SEC[id].href) || '#/' + slugOf(id) + (sub ? '/' + encodeURIComponent(sub) : '');
   const encPath = (path) => path.map((s) => '/' + (typeof s === 'number' ? s : '~' + encodeURIComponent(s))).join('');
   const enc = (key, path) => { const sec = secOfKey(key); return (sec && sec.keys ? '#/' + slugOf(sec.id) + '/' + keySlug(key) : SEC[key] ? '#/' + slugOf(key) : '#/du-lieu/' + key) + encPath(path); };
   /* Link (mới hoặc cũ) → dạng bên trong 's/<id>' hoặc 'e/<KHÓA>/...' */
@@ -360,12 +351,24 @@
   /* ---------------- Khung trang ---------------- */
   const root = document.getElementById('admin');
   let route = '', q = '', filt = {};
-  const nav = () => { const dk = dirtyKeys(), drk = draftKeys(); return SECTIONS.filter((g) => !g.hidden).map((g) => `<div class="ad-g"><div class="ad-gh">${g.g}</div>${g.items.filter((s) => !s.hidden).map((s) => {
+  /* Menu gọn: mỗi nhóm thu gọn được, mặc định chỉ mở nhóm đang dùng (và nhóm vừa bấm mở). Nhóm đang đóng vẫn báo số việc mới (số đỏ)
+     và chấm vàng nếu có mục chưa xuất bản. Nhóm đầu (Bảng điều khiển) không có tiêu đề. navOpen: nhóm người dùng mở; navShut: nhóm đang dùng mà người dùng đóng lại. */
+  let navOpen = sessionStorage.getItem('itts-adm-nav') || '', navShut = '';
+  const navGroup = (g) => { const p = (s) => route === s.id || route.split('/')[0] === s.id || (route.startsWith('e/') && secOfKey(route.split('/')[1]) === SEC[s.id]); return g.items.some(p); };
+  const navOpenG = (g) => (navGroup(g) && navShut !== g.g) || navOpen === g.g;
+  const nav = () => { const dk = dirtyKeys(), drk = draftKeys(); return SECTIONS.filter((g) => !g.hidden).map((g, gi) => { let nrSum = 0, chSum = 0; const items = g.items.filter((s) => !s.hidden).map((s) => {
     const nr = s.id === 'reports' ? A.reports().filter((r) => r.status === 'new').length : s.id === 'consults' ? A.consults().filter((r) => r.status === 'new').length : s.id === 'examregs' ? A.examRegs.all().filter((r) => r.status === 'received').length : s.id === 'mentorq' && A.mq ? (() => { try { const d = JSON.parse(localStorage.getItem(A.mq.KEY) || '{}'); return (d.list || []).filter((e) => e.status === 'wait').length + (d.asks || []).filter((a) => a.status === 'new').length; } catch (e) { return 0; } })() : 0;
-    const ch = ['dash', 'guide', 'publish', 'history', 'reports', 'consults', 'examregs', 'pace', 'mentorq'].includes(s.id) || s.href || s.ext ? 0 : (s.keys || [s.id]).filter((k) => drk.includes(k) || dk.includes(k)).length;
+    const ch = ['dash', 'guide', 'publish', 'history', 'reports', 'consults', 'examregs', 'pace', 'mentorq'].includes(s.id) || s.href ? 0 : (s.keys || [s.id]).filter((k) => drk.includes(k) || dk.includes(k)).length;
     const on = route === s.id || route.split('/')[0] === s.id || (route.startsWith('e/') && secOfKey(route.split('/')[1]) === SEC[s.id]);
-    return `<a href="${secHref(s.id)}" data-tour-at="m-${s.id}" class="ad-ni${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}${s.ext ? ' target="_blank" rel="noopener" title="Mở admin website giới thiệu ở thẻ mới"' : ''}>${IC[s.ic || g.ic] || ''}<span>${s.name}</span>${s.ext ? IC.ext : ''}${ch ? '<i class="ad-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${nr ? `<b class="ad-badge" title="${s.id === 'consults' ? 'Yêu cầu tư vấn mới' : 'Phản ánh mới'}">${nr}</b>` : ''}</a>`;
-  }).join('')}</div>`).join(''); };
+    nrSum += nr; chSum += ch;
+    return `<a href="${secHref(s.id)}" data-tour-at="m-${s.id}" class="ad-ni${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${IC[s.ic || g.ic] || ''}<span>${s.name}</span>${ch ? '<i class="ad-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${nr ? `<b class="ad-badge" title="${s.id === 'consults' ? 'Yêu cầu tư vấn mới' : 'Phản ánh mới'}">${nr}</b>` : ''}</a>`;
+  }).join('');
+    if (!gi) return `<div class="ad-g ad-g0">${items}</div>`;
+    const open = navOpenG(g);
+    return `<div class="ad-g${open ? ' open' : ''}"><button type="button" class="ad-gh" data-a="navg" data-g="${esc(g.g)}" aria-expanded="${open}" data-tour-at="g-${gi}">${IC[g.ic] || ''}<span>${esc(g.g)}</span>${!open && nrSum ? `<b class="ad-badge">${nrSum}</b>` : ''}${!open && chSum ? '<i class="ad-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${IC.chev}</button><div class="ad-gi">${items}</div></div>`; }).join(''); };
+  const navRedraw = () => { const el = document.querySelector('#ad-side nav'); if (el) el.innerHTML = nav(); };
+  /* Hướng dẫn chỉ vào một mục trong nhóm đang đóng: mở nhóm đó trước (src/js/tour.js gọi) */
+  A.admReveal = (at) => { if (!/^m-/.test(at || '')) return; const g = SECTIONS.find((x) => x.items.some((s) => 'm-' + s.id === at)); if (g && !navOpenG(g)) { navOpen = g.g; navShut = ''; navRedraw(); } };
   /* Mở trong ngăn "Sửa trang này" của app (admin.html?embed=1#/...): bỏ menu và thanh trên, sửa đến đâu tự lưu nháp
      và báo app vẽ lại đến đó (giống trình soạn trực quan) */
   const EMBED = /[?&]embed=1\b/.test(location.search) && window.parent !== window;
@@ -547,7 +550,7 @@
       <div class="ad-cols"><section class="ad-card" data-tour-at="dash-draft"><div class="ad-ch"><h2>Thay đổi chưa xuất bản</h2>${dr.length ? `<a class="ad-btn pri sm" href="${secHref('publish')}">Xuất bản</a>` : ''}</div>
         ${dr.length ? `<ul class="ad-ul">${dr.map((k) => `<li><a href="${enc(k, [])}">${esc(KEY_NAME[k] || k)}</a><span class="ad-mute">${esc((secOfKey(k) || {}).g || '')}</span></li>`).join('')}</ul><p class="ad-help">Bản nháp đang lưu trên trình duyệt này. ${localStorage.getItem(PK) !== '0' ? 'App trên máy này đang hiển thị bản nháp.' : 'Bật “Xem trước bản nháp” để thấy trong app.'}</p>` : '<p class="ad-mute">Không có thay đổi nào. Nội dung đang khớp với bản xuất bản.</p>'}</section>
         <section class="ad-card"><div class="ad-ch"><h2>Hoạt động gần đây</h2><a class="ad-btn ghost sm" href="${secHref('history')}">Xem tất cả</a></div>${log.length ? `<ul class="ad-ul">${log.map((x) => `<li><span>${esc(x.what)}</span><span class="ad-mute">${esc(new Date(x.at).toLocaleString('vi-VN'))}</span></li>`).join('')}</ul>` : '<p class="ad-mute">Chưa có thay đổi nào.</p>'}</section></div>
-      <section class="ad-card" data-tour-at="dash-quick"><h2>Đi nhanh tới</h2><div class="ad-quick">${SECTIONS.slice(1, -1).filter((g) => !g.hidden).map((g) => `<div><h3>${IC[g.ic]} ${g.g}</h3>${g.items.filter((s) => !s.hidden).map((s) => `<a href="${secHref(s.id)}"${s.ext ? ' target="_blank" rel="noopener"' : ''}>${s.name}</a>`).join('')}</div>`).join('')}</div></section>`;
+      <section class="ad-card" data-tour-at="dash-quick"><h2>Đi nhanh tới</h2><div class="ad-quick">${SECTIONS.slice(1, -1).filter((g) => !g.hidden).map((g) => `<div><h3>${IC[g.ic]} ${g.g}</h3>${g.items.filter((s) => !s.hidden).map((s) => `<a href="${secHref(s.id)}">${s.name}</a>`).join('')}</div>`).join('')}</div></section>`;
   }
 
   /* ---------------- Hướng dẫn sử dụng (sổ tay công việc cho người quản trị) ----------------
@@ -575,7 +578,7 @@
     const PV = window.ITTS_PREVIEW_URL || 'index.html';
     A.gbHref = (b, p) => '#/so-tay/' + b + (p ? '/' + encodeURIComponent(p) : '');
     const L = Array.isArray(W.GUIDEBOOK) ? W.GUIDEBOOK : [], i = L.findIndex((x) => x && x.id === page);
-    return `<div class="ad-ph"><div><h1>Sổ tay bằng ảnh</h1><p class="ad-mute">Hai cuốn sổ tay có ảnh chụp từng màn hình: cuốn học viên (học viên đọc ở menu Sổ tay hướng dẫn của app) và cuốn quản trị cho nhân sự. Sửa chữ ở Trải nghiệm học viên › Sổ tay bằng ảnh: nội dung.</p></div>
+    return `<div class="ad-ph"><div><h1>Sổ tay bằng ảnh</h1><p class="ad-mute">Hai cuốn sổ tay có ảnh chụp từng màn hình: cuốn học viên (học viên đọc ở menu Sổ tay hướng dẫn của app) và cuốn quản trị cho nhân sự. Sửa chữ ở Trải nghiệm học viên › Nội dung sổ tay.</p></div>
       <div class="ad-ra"><a class="ad-btn ghost" href="${i >= 0 ? enc('GUIDEBOOK', [i]) : enc('GUIDEBOOK', [])}">${IC.edit} Sửa ${i >= 0 ? 'trang này' : 'nội dung'}</a></div></div>
       ${A.gbHtml ? A.gbHtml({ books: ['quan-tri', 'hoc-vien'], book: book || 'quan-tri', page, q: A.gbQ || '', href: A.gbHref, open: (p) => (p.book === 'quan-tri' ? p.open : p.open ? PV + p.open : ''), print: (b) => 'huong-dan/index.html#' + b }) : ''}`;
   }
@@ -1022,6 +1025,7 @@
     const b = e.target.closest('[data-a]'); if (!b || b.tagName === 'INPUT') return;
     const a = b.dataset.a;
     if (a === 'menu') { document.body.classList.toggle('ad-open'); return; }
+    if (a === 'navg') { const g = SECTIONS.find((x) => x.g === b.dataset.g); if (!g) return; if (navOpenG(g)) { if (navOpen === g.g) navOpen = ''; if (navGroup(g)) navShut = g.g; } else { navOpen = g.g; navShut = ''; } try { sessionStorage.setItem('itts-adm-nav', navOpen); } catch (x) { /* riêng tư */ } navRedraw(); return; }
     if (a === 'save') return save();
     if (a === 'admtourreset') { localStorage.removeItem('itts-admtour-state'); A.toast('Đã đặt lại. Mỗi trang sẽ hiện hướng dẫn như lần đầu mở.'); rerender(); return; }
     if (a === 'admtour') { const pg = b.dataset.pg, P = (A.ADMIN_TOUR_PAGES || {})[pg]; if (!P || !A.tour) return; location.hash = P.go(); setTimeout(() => A.tour(pg), 400); return; }

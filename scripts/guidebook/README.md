@@ -8,8 +8,8 @@ Hai cuốn sổ tay có ảnh chụp thật từng màn hình, số tròn đỏ 
 
 ## Chữ ở đâu (sửa trong admin)
 
-- Nội dung từng trang: `src/js/data/guidebook.js` (`A.GUIDEBOOK`, khóa nội dung `GUIDEBOOK`). Admin › Trải nghiệm học viên › **Sổ tay bằng ảnh: nội dung**; trong app bật Chế độ sửa rồi bấm Sửa trang này trên trang sổ tay.
-- Tên cuốn, dành cho ai, lời mở đầu: `A.GUIDEBOOK_BOOKS` (admin › Trải nghiệm học viên › **Sổ tay bằng ảnh: tên cuốn**).
+- Nội dung từng trang: `src/js/data/guidebook.js` (`A.GUIDEBOOK`, khóa nội dung `GUIDEBOOK`). Admin › Trải nghiệm học viên › **Nội dung sổ tay**; trong app bật Chế độ sửa rồi bấm Sửa trang này trên trang sổ tay.
+- Tên cuốn, dành cho ai, lời mở đầu: `A.GUIDEBOOK_BOOKS` (admin › Trải nghiệm học viên › **Tên các sổ tay**).
 - Mỗi trang: `book` (hoc-vien / quan-tri), `chapter`, `id` (dùng cho link và tên ảnh), `title`, `lead`, `items` = [tiêu đề, lời giải thích, chỗ chỉ], `tip`, `open` (link màn hình).
 - **Chỗ chỉ** (ô thứ ba của mỗi số):
   - tên `data-tour-at` (vd `continue`), hoặc
