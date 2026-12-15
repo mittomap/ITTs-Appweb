@@ -86,7 +86,7 @@
           I('Tiến trình phần', 'Mỗi ô là một hoạt động của phần: xanh là đúng, hồng là sai, ô đang làm có màu nhấn.', 'lesson-prog'),
           I('Bạn đồng hành', 'Đổi bé ngay trong bài, lời nhắc đổi theo tính cách bé.', 'text:Bạn đồng hành'),
           I('Tim và combo', 'Mỗi phần có 5 tim, sai mất một tim. Đúng liền từ 3 câu được combo, cộng thêm XP.', 'css:.qtop'),
-          I('Hỏi giáo viên, Phản ánh', 'Hỏi giáo viên khi chưa hiểu câu. Phản ánh khi thấy câu sai đề, sai đáp án.', 'text:Hỏi giáo viên'),
+          I('Hỏi Mentor câu này, Phản ánh', 'Hỏi Mentor khi đọc giải thích vẫn chưa hiểu: câu hỏi tự kèm buổi, câu và đáp án bạn chọn. Phản ánh khi thấy câu sai đề, sai đáp án.', 'ask-mentor'),
           I('Sổ tay, Câu sai', 'Từ mới, ngữ pháp và câu sai của buổi gom ở đây để ôn.', 'lesson-notes'),
           I('Tiến độ buổi', 'Số hoạt động đã làm trên tổng số của buổi.', 'text:hoạt động đã làm')
         ], 'Lần đầu gặp một dạng câu mới, bé nói cách làm ngay trên câu đó. Bấm Đã hiểu để ẩn.', '#/khoa-hoc/vstep-b1/buoi-4'),
@@ -97,7 +97,7 @@
           I('Chọn đáp án', 'Bấm một phương án, app chấm ngay và hiện giải thích.', 'box:Tàu hỏa'),
           I('Thẻ từ, lý thuyết, gõ, nối, sắp xếp', 'Thẻ từ bấm để lật xem nghĩa. Lý thuyết đọc xong có câu kiểm tra. Gõ đáp án, nối cặp, sắp xếp câu đều chấm ngay.', ''),
           I('Speaking, Writing', 'Speaking có đồng hồ, ghi âm nếu trình duyệt cho phép, tự chấm theo tiêu chí. Writing đếm số từ, có bài mẫu và tiêu chí tự chấm.', '')
-        ], 'Bấm Hỏi giáo viên ở góc câu hỏi nếu đọc giải thích vẫn chưa hiểu.', '#/khoa-hoc/vstep-b1/buoi-4'),
+        ], 'Bấm Hỏi Mentor câu này ở góc câu hỏi nếu đọc giải thích vẫn chưa hiểu.', '#/khoa-hoc/vstep-b1/buoi-4'),
       P(H, 'Khóa học và buổi học', 'het-phan', 'Hết một phần: kết quả và mở phần sau',
         'Làm hết một phần, app cho biết đúng bao nhiêu, XP nhận được và gợi ý làm lại hay đi tiếp.', [
           I('Danh hiệu cuối phần', 'Lời nhận xét theo tỷ lệ đúng của phần vừa làm.', 'css:h3'),
@@ -120,7 +120,7 @@
           I('Còn sai, đã xong', 'Câu còn sai cần làm lại; câu đã làm đúng hoặc đã hiểu chuyển sang Đã xong.', 'text:Còn sai'),
           I('Lọc theo phần', 'Chỉ xem câu sai ở Vocabulary, Grammar, phần kỳ thi...', 'text:Noticing'),
           I('Bạn chọn và đáp án', 'Câu trả lời của bạn (gạch đỏ) và đáp án đúng kèm giải thích.', 'text:Bạn chọn'),
-          I('Làm lại, Đã hiểu, Hỏi giáo viên', 'Làm lại câu này để chấm lại. Đã hiểu khi chỉ cần đọc giải thích. Hỏi giáo viên khi vẫn thắc mắc.', 'text:Làm lại câu này')
+          I('Làm lại, Đã hiểu, Hỏi Mentor câu này', 'Làm lại câu này để chấm lại. Đã hiểu khi chỉ cần đọc giải thích. Hỏi Mentor câu này khi vẫn thắc mắc.', 'text:Làm lại câu này')
         ], 'Luyện tập và Thi thử cũng có Sổ câu sai riêng, mở bằng nút Sổ câu sai ở đầu mỗi trang.', '#/khoa-hoc/vstep-b1/so-cau-sai'),
 
       P(H, 'Luyện tập', 'luyen-tap', 'Trang Luyện tập',
@@ -254,11 +254,17 @@
           I('Chọn kỳ thi', 'Bước 1: VSTEP hoặc APTIS, kèm lệ phí và cách thi.', '2|text:Chọn kỳ thi bạn muốn')
         ], 'Lịch thi do từng đơn vị công bố. Hồ sơ thiếu giấy tờ, trung tâm sẽ báo Cần bổ sung.', '#/dang-ky-thi'),
       P(H, 'Đăng ký thi và hỗ trợ', 'hoi-tutor', 'Hỏi Tutor và báo lỗi nội dung',
-        'Bé ở góc dưới mở ô nhắn cho Tutor. Trong câu hỏi có nút Hỏi giáo viên và Phản ánh.', [
+        'Bé ở góc dưới mở ô nhắn cho Tutor. Trong câu hỏi có nút Hỏi Mentor câu này và Phản ánh.', [
           I('Nhắn cho Tutor', 'Ghi chỗ đang vướng, Tutor trả lời trong buổi học kèm.', 'text:Nhắn cho Tutor'),
           I('Gửi câu hỏi', 'Câu hỏi được lưu, gửi kèm chỗ bạn đang học.', 'text:Gửi câu hỏi'),
           I('Bé ở góc dưới', 'Bấm bé bất cứ lúc nào để mở ô nhắn.', 'tutor')
         ], 'Gặp câu sai đề, sai đáp án thì bấm Phản ánh ngay trên câu đó: trung tâm biết chính xác câu nào để sửa.', '#/'),
+      P(H, 'Đăng ký thi và hỗ trợ', 'hoi-mentor', 'Hỏi Mentor qua Zoom',
+        'Có gói Mentor, bạn ghi câu hỏi, xếp hàng và gặp Mentor qua Zoom ngay trong app, trong giờ trực mỗi ngày.', [
+          I('Gói Mentor, giờ trực và phòng', 'Gói Mentor bạn đang dùng (còn bao nhiêu ngày hoặc mấy buổi), ca đang mở, các phòng Mentor và số người đang chờ.', 'mq-status'),
+          I('Ghi câu hỏi rồi xếp hàng', 'Chọn kỹ năng, ghi câu hỏi, đính kèm ảnh bài nếu cần, rồi bấm Xếp hàng. App báo vị trí và thời gian chờ dự kiến.', 'mq-main'),
+          I('Câu hỏi và lượt đã gặp', 'Ngoài giờ trực vẫn gửi được câu hỏi bằng chữ, Mentor trả lời ở đây.', 'mq-asks')
+        ], 'Trong bài học, nút Hỏi Mentor câu này mở hộp hỏi nhanh kèm sẵn câu đang làm. Đến lượt gặp Zoom, app đổ chuông và hiện thanh Vào phòng dù bạn đang ở trang khác; không vào sau 2 lần gọi thì lượt chuyển cho người kế tiếp.', '#/hoi-mentor'),
 
       /* ============ SỔ TAY QUẢN TRỊ ============ */
       P(Q, 'Làm quen trang quản trị', 'bang-dieu-khien', 'Bảng điều khiển và menu',
@@ -385,6 +391,13 @@
           I('Các đợt thi', 'Ngày dạng năm-tháng-ngày. Đợt đã qua ngày thi tự ẩn với học viên.', 'ed-row'),
           I('Thêm đợt thi', 'Chọn đơn vị, ngày thi, hạn nộp nếu có.', 'ed-add')
         ], 'Lệ phí, địa chỉ, giấy tờ cần có sửa ở Đơn vị tổ chức thi, nhớ cập nhật Ngày cập nhật.', '#/lich-thi'),
+      P(Q, 'Học viên và kỳ thi', 'hang-cho-mentor', 'Trực Hỏi Mentor qua Zoom',
+        'Trong giờ trực, khi menu Hàng chờ Mentor có số đỏ.', [
+          I('Tình trạng hôm nay', 'Đang trong hay ngoài giờ trực, các ca hôm nay, có tự mời người kế tiếp không.', 'mq-now'),
+          I('Các phòng', 'Mỗi phòng một Mentor: Xong lượt và mời người kế, hoặc bỏ qua người không vào.', 'mq-rooms'),
+          I('Người đang chờ', 'Thứ tự theo giờ xếp hàng, kèm câu hỏi và file. Mời thẳng vào phòng nào cũng được.', 'mq-wait'),
+          I('Câu hỏi bằng chữ', 'Gửi ngoài giờ hoặc từ nút Hỏi Mentor câu này trong bài (kèm sẵn buổi, câu, đáp án học viên chọn). Trả lời bằng chữ, học viên thấy ở trang Hỏi Mentor.', 'mq-asks')
+        ], 'Giờ trực, số phòng, Mentor, thời gian mỗi lượt sửa ở Khung giờ, phòng & mentor.', '#/hang-cho-mentor'),
       P(Q, 'Học viên và kỳ thi', 'cau-nen-sua', 'Tìm câu nên sửa',
         'Hằng tuần, để nâng chất lượng bài: câu học viên làm lâu bất thường hoặc hay sai.', [
           I('Bảng câu nên xem lại', 'Mỗi dòng kèm Nhận xét gợi ý nên sửa gì; bấm Sửa nội dung để mở đúng câu.', 'css:.ad-card table, table'),

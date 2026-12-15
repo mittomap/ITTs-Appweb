@@ -1,6 +1,6 @@
 /* Nhịp học: đo thời gian học viên thật sự thao tác trên mỗi trang/câu, để
    1) Lộ trình tự chỉnh thời lượng buổi học theo tốc độ thật,
-   2) nhắc nhẹ khi làm vội mà sai nhiều, hoặc khi chậm ở một dạng (gợi ý mẹo, ôn lại, hỏi giáo viên),
+   2) nhắc nhẹ khi làm vội mà sai nhiều, hoặc khi chậm ở một dạng (gợi ý mẹo, ôn lại, hỏi Mentor),
    3) trang quản trị xem dạng bài/hoạt động nào học viên chậm hoặc làm vội.
    Không bao giờ hiện đồng hồ hay số giây cho học viên.
 
@@ -188,7 +188,7 @@
         const tip = ((A.QTYPES || {})[k] || {}).tip || '';
         return (K.acc != null && K.acc < 0.7 ? 'Còn sai khá nhiều, ' : '') + esc(tip) + ` <a href="${A.url.drill(k)}">Luyện riêng dạng này</a>`;
       }
-      if (K.acc != null && K.acc < 0.7) return 'Còn sai khá nhiều. Xem lại phần Grammar, Vocabulary của buổi, đọc kỹ giải thích. Vẫn chưa hiểu thì ghi vào ô Hỏi giáo viên ở trang Tự đánh giá.';
+      if (K.acc != null && K.acc < 0.7) return 'Còn sai khá nhiều. Xem lại phần Grammar, Vocabulary của buổi, đọc kỹ giải thích. Vẫn chưa hiểu thì bấm Hỏi Mentor câu này ngay trên câu đó.';
       return { match: 'Nối cặp chắc tay hơn khi đọc lướt cả 2 cột trước, nối cặp chắc chắn trước, cặp phân vân để sau.', order: 'Tìm chủ ngữ và động từ trước, rồi ghép phần còn lại quanh chúng.', type: 'Đọc cả câu để đoán từ loại cần điền trước khi gõ.', fill: 'Đọc cả câu để đoán từ loại cần điền trước khi gõ hoặc chọn.', dd: 'Đọc cả câu rồi mới mở ô chọn, loại trừ lựa chọn sai ngữ pháp trước.',
         ms: 'Xét từng phương án là đúng hay sai, đừng dừng lại khi thấy phương án đúng đầu tiên.', passage: 'Đọc câu hỏi trước, bấm câu để thấy đoạn liên quan rồi mới đọc kỹ đoạn đó.', cat: 'Xếp các thẻ chắc chắn trước, thẻ phân vân để cuối.', hot: 'Đọc cả câu một lượt, rồi soi từng từ theo yêu cầu.',
         write: 'Lập dàn ý nhanh 1–2 phút rồi viết liền, sửa câu ở cuối.', speak: 'Nghĩ nhanh 2–3 ý chính trước khi bấm ghi âm.', cards: 'Đọc to từ và câu ví dụ, không cần nhớ hết ngay lần đầu.' }[k]

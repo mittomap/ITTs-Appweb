@@ -101,7 +101,7 @@
     return null;
   };
 
-  /* Tên khu vực của một link (dùng cho bong bóng lời nhắn, nút Hỏi giáo viên...) */
+  /* Tên khu vực của một link (dùng cho bong bóng lời nhắn...) */
   A.routeArea = (h) => {
     h = A.legacyHash(h) || h || '#/';
     if (/^#\/?$/.test(h) || /^#\/lo-trinh/.test(h)) return 'home';

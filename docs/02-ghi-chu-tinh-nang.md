@@ -22,7 +22,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 12. [Bạn đồng hành và bong bóng lời nhắn](#12-bạn-đồng-hành-và-bong-bóng-lời-nhắn)
 13. [Module mua thêm](#13-module-mua-thêm)
 14. [Hồ sơ, thời hạn, cửa hàng](#14-hồ-sơ-thời-hạn-cửa-hàng)
-15. [Hỏi giáo viên và popup Mentor](#15-hỏi-giáo-viên-và-popup-mentor)
+15. [Hỏi Mentor câu này (thay Hỏi giáo viên)](#15-hỏi-mentor-câu-này-thay-hỏi-giáo-viên)
 15b. [Hỏi Mentor qua Zoom (hàng chờ)](#15b-hỏi-mentor-qua-zoom-hàng-chờ)
 16. [Đăng ký thi](#16-đăng-ký-thi)
 17. [Phản ánh](#17-phản-ánh)
@@ -50,7 +50,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
   - Nút gạt "Mở khóa toàn bộ" ở đầu mục lục trang học vẫn giữ (`S.unlockAll`), tắt đi thì các buổi đã tự mở vẫn mở.
   - Chữ trên nhãn, nút và hộp hỏi sửa ở admin › Quy tắc học (`RULES.skipBadge`, `skipBtn`, `skipTitle`, `skipAsk`, `skipOk`, `skipBack`, `skipAll`; `{s}` = buổi/phần định mở, `{prev}` = buổi/phần nên học trước, `{pct}` = mốc, `{be}` = tên bé). Bật Sửa trực tiếp trên app thì hộp hỏi có nút "Sửa lời nhắc này" mở ngay ngăn soạn tại Quy tắc học.
 - **File chính:** `src/js/views/lesson.js`, `src/js/views/pages.js` (trang chủ, danh sách khóa, chi tiết khóa), dữ liệu `src/js/data/courses.js`, `vstep.js`, `roadmap.js`.
-- **Dữ liệu:** `S.lessons[<mã buổi>]` (đáp án, phần, tim, combo, ghi chú hỏi giáo viên, `done`), `S.lastLesson`.
+- **Dữ liệu:** `S.lessons[<mã buổi>]` (đáp án, phần, tim, combo, `done`; `notes` cũ đã chuyển sang câu hỏi Mentor), `S.lastLesson`.
 - **Bài học mọi khóa:** khóa nào có buổi đã soạn (`COURSE_SESSIONS`) thì trang khóa hiện danh sách buổi, vào học từng phần như B1, có Sổ câu sai riêng (`#/khoa-hoc/<khóa>/so-cau-sai`). Khóa chưa mua chỉ hiện bài học khi xem trước trong trình soạn hoặc bật Sửa trực tiếp.
 - **Nội dung mẫu:** VSTEP A2 đủ 24 buổi (`data/sessions-vstep-a2.js`), VSTEP B1 đủ 30 buổi (`data/sessions-vstep-b1.js` nối tiếp buổi 1–2 trong `vstep.js`), VSTEP B2 36 buổi, Luyện đề 12 buổi (`data/sessions-vstep-b2.js`, `sessions-vstep-ld.js`); APTIS A2 24 buổi, APTIS B1 24 buổi, B1 Fast Track 16 buổi, APTIS B2 24 buổi (`sessions-aptis-a2.js`, `sessions-aptis-b1.js`, `sessions-aptis-b1ft.js`, `sessions-aptis-b2.js`, lộ trình APTIS ở `syllabus-aptis.js`); nguồn, khuôn và danh sách cần giáo viên soát ở [06-noi-dung-mau-cac-khoa.md](06-noi-dung-mau-cac-khoa.md). Kiểm tra: `node scripts/check-sessions.js`.
 - **Giới hạn:** quyền sở hữu khóa (`owned`) là dữ liệu mẫu; Viết/Nói tự chấm.
@@ -106,7 +106,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - Nội dung cũ tự chuyển khi nạp (Gõ đáp án → Điền vào chỗ trống hoặc Tự luận ngắn, trắc nghiệm Đúng/Sai → TRUE_FALSE). Định dạng chi tiết: docs/05, mục Question template.
 
 ### 6. Sổ câu sai
-- **Mô tả:** Ba sổ riêng: buổi học (theo khóa), Luyện tập, Thi thử. Lọc theo buổi/kỹ năng/trạng thái; nút Sửa câu sai, Làm lại câu này, Đã hiểu, Hỏi giáo viên. Làm lại đúng thì sang Đã xong.
+- **Mô tả:** Ba sổ riêng: buổi học (theo khóa), Luyện tập, Thi thử. Lọc theo buổi/kỹ năng/trạng thái; nút Sửa câu sai, Làm lại câu này, Đã hiểu, Hỏi Mentor câu này. Làm lại đúng thì sang Đã xong.
 - **File chính:** `src/js/views/mistakes.js` (buổi học, đọc từ `S.lessons`), `src/js/views/wbook.js` (Luyện tập, Thi thử).
 - **Dữ liệu:** buổi học trong `S.lessons`; Luyện tập `S.pwrong`; Thi thử `S.mwrong` (mỗi câu lưu bản chụp đề, phương án, đáp án, giải thích). Bộ lọc ở `sessionStorage` (`itts-mk`, `itts-wb-p|m`).
 - **Giới hạn:** Viết, Nói, Flashcard không vào sổ (tự chấm).
@@ -200,14 +200,19 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Dữ liệu:** `S.orders`, `S.cart`, `S.ownedCourses`, `S.buyer`, `S.gradePacks`, `S.profile.fullName/phone/email`; thêm vào `S.account.items`, `S.mentor`, `S.modules`.
 - **Giới hạn:** không có cổng thanh toán, không có máy chủ xác nhận tiền; mã giới thiệu kiểm ở trình duyệt nên ai biết mã cũng dùng được. Việc cần làm khi nối cổng thật: [04 mục 9](04-viec-can-trien-khai.md#p1-vận-hành-thương-mại).
 
-### 15. Hỏi giáo viên và popup Mentor
-- **Mô tả:** Trong bài có nút Hỏi giáo viên (ghi vị trí phần/hoạt động vào ghi chú); trang Tự đánh giá có ô ghi câu hỏi cho giáo viên; Sổ câu sai cũng có nút này. Sau khi ghi câu hỏi, popup Mentor hiện tối đa 1 lần/ngày: chưa có Mentor không giới hạn thì mời chọn gói, đang có thì xác nhận câu hỏi đã gửi.
-- **File chính:** `src/js/views/lesson.js`, `mistakes.js`, `account.js` (phần gợi ý Mentor).
-- **Dữ liệu:** `S.lessons[id].notes`, `S.mentorAskDay`.
-- **Giới hạn:** câu hỏi ghi trong bài **chưa tới giáo viên nào**; học viên chép sang trang Hỏi Mentor (mục 15b, có nút chép câu đã ghi) để gửi Mentor.
+### 15. Hỏi Mentor câu này (thay Hỏi giáo viên)
+- **Mô tả (15/12/2026):** bỏ hẳn luồng "Hỏi giáo viên" cũ (nút ghi vị trí vào ghi chú, ô ghi chú ở Tự đánh giá, popup Mentor sau khi ghi). Thay bằng một luồng duy nhất đi vào Hỏi Mentor:
+  - Trên mỗi câu hỏi trong buổi học, Sổ câu sai buổi học (`mistakes.js`) và Sổ câu sai Luyện tập/Thi thử (`wbook.js`) có nút **Hỏi Mentor câu này** (nút viên thuốc màu nhấn `btn btn-sm b-r ask-btn`, line icon chat, cạnh nút Phản ánh; điện thoại hẹp ghi gọn "Hỏi Mentor"). Trang Tự đánh giá có nút **Hỏi Mentor về buổi này**.
+  - Bấm mở hộp `A.mentorAsk` (`views/mentor.js`): tự kèm ngữ cảnh (buổi, phần, hoạt động, đề câu, đáp án học viên đã chọn, đáp án đúng nếu đã kiểm tra), học viên chỉ gõ thêm chỗ chưa hiểu. Có gói Mentor: **Gửi câu hỏi** (bằng chữ, không trừ buổi) hoặc **Xếp hàng gặp Zoom** (chỉ khi đang trong giờ trực và chưa trong hàng). Kỹ năng tự đoán theo tên phần (câu có audio là Nghe).
+  - Chưa có gói Mentor: hộp vẫn mở, có lời mời mua gói (`qBuy`), nút **Chọn gói Mentor** (giữ chữ đã gõ làm nháp ở trang Hỏi Mentor) và **Gửi thử miễn phí** nếu còn lượt (`MENTOR_ROOM.freeAsks`, mặc định 1, 0 = tắt). Có Mentor không giới hạn chưa bắt đầu thì mời mở trang Hỏi Mentor để bấm Bắt đầu.
+  - Câu hỏi cũ: ghi chú "hỏi giáo viên" còn trong máy học viên (`S.lessons[id].notes`) được chuyển một lần thành câu hỏi bằng chữ gửi Mentor (nguồn "từ sổ hỏi giáo viên cũ"); dòng chỉ có vị trí mà chưa ghi gì thì bỏ.
+- **Admin:** câu hỏi hiện kèm khối ngữ cảnh, nguồn (từ nút trong bài, từ sổ cũ, từ hàng chờ khi hết ca) và nhãn "hỏi thử miễn phí". Chữ trên nút, gợi ý trong ô, lời mời mua gói, số câu hỏi thử sửa ở Khung giờ, phòng & mentor (`qBtn`, `qPh`, `qBuy`, `freeAsks`).
+- **Tour:** bước mới `lesson:ask-mentor` (trong `A.TOUR_NEW`, tự chạy cả với học viên đã xem tour buổi học, chạy khi nút hiện).
+- **File chính:** `src/js/report.js` (`A.askBtn`), `views/lesson.js`, `mistakes.js`, `wbook.js`, `views/mentor.js` (`A.mentorAsk`), `mentorq.js` (`ctx`, `freeLeft`, chuyển ghi chú cũ).
+- **Dữ liệu:** câu hỏi nằm trong `localStorage['itts-mentor-q'].asks` (thêm `ctx`, `trial`, `from: 'lesson' | 'note'`), lượt hỏi thử đã dùng `S.mentorFree`.
 
 ### 15b. Hỏi Mentor qua Zoom (hàng chờ)
-- **Mô tả:** trang `#/hoi-mentor` (menu Hỏi Mentor trên máy tính; điện thoại mở bằng nút Hỏi Mentor trên ô Mentor ở Trang chủ và Hồ sơ). Mỗi ngày có các khung giờ trực (mặc định 9:00–12:00, 15:00–20:00), mỗi phòng Zoom một Mentor (mặc định 2 phòng). Học viên có gói Mentor chọn kỹ năng, ghi câu hỏi, đính kèm bài (tối đa 3 tệp), có thể chép câu đã ghi khi học, rồi bấm Xếp hàng. Màn chờ hiện vị trí và giờ vào phòng dự kiến; học viên học tiếp ở trang khác, đến lượt thì thanh báo hiện trên mọi trang (bíp, rung), có `callSecs` giây để vào, gọi `maxCalls` lần không vào thì chuyển người kế tiếp. Trong phòng có đồng hồ lượt (`turnMins` phút, báo trước `warnMins` phút), mic, camera, Rời phòng. Ngoài giờ trực (hoặc hết ca khi chưa tới lượt) thì thành câu hỏi bằng chữ, Mentor trả lời trong admin, học viên thấy ở mục Câu hỏi và các lượt của bạn. Chưa có gói Mentor thì trang mời chọn gói. Mentor theo buổi: mỗi lượt vào phòng trừ 1 buổi.
+- **Mô tả:** trang `#/hoi-mentor` (menu Hỏi Mentor trên máy tính; điện thoại mở bằng nút Hỏi Mentor trên ô Mentor ở Trang chủ và Hồ sơ). Mỗi ngày có các khung giờ trực (mặc định 9:00–12:00, 15:00–20:00), mỗi phòng Zoom một Mentor (mặc định 2 phòng). Đầu trang hiện gói Mentor đang dùng (Mentor không giới hạn còn bao nhiêu ngày, hết hạn ngày nào; Mentor theo buổi còn mấy buổi), cùng kiểu ô thời hạn ở Hồ sơ (`A.mentorLimits`). Học viên có gói Mentor chọn kỹ năng, ghi câu hỏi, đính kèm bài (tối đa 3 tệp), rồi bấm Xếp hàng (hoặc hỏi thẳng từ bài học, mục 15). Màn chờ hiện vị trí và giờ vào phòng dự kiến; học viên học tiếp ở trang khác, đến lượt thì thanh báo hiện trên mọi trang (bíp, rung), có `callSecs` giây để vào, gọi `maxCalls` lần không vào thì chuyển người kế tiếp. Trong phòng có đồng hồ lượt (`turnMins` phút, báo trước `warnMins` phút), mic, camera, Rời phòng. Ngoài giờ trực (hoặc hết ca khi chưa tới lượt) thì thành câu hỏi bằng chữ, Mentor trả lời trong admin, học viên thấy ở mục Câu hỏi và các lượt của bạn. Câu hỏi còn **Chờ trả lời** thì học viên **Sửa**, **Bổ sung** (thêm chữ, đính kèm) hoặc **Rút lại** (có hỏi xác nhận); đã trả lời thì khóa sửa, thay bằng **Hỏi thêm**: câu hỏi nối tiếp nằm chung một chuỗi với câu trả lời, trở lại Chờ trả lời. Admin thấy dấu "Đã sửa lúc…", phần bổ sung và cả chuỗi; ô trả lời luôn trả lời phần mới nhất. Chưa có gói Mentor thì trang mời chọn gói. Mentor theo buổi: mỗi lượt vào phòng trừ 1 buổi.
 - **Admin:** Mentor trực tuyến › **Hàng chờ Mentor** (`#/hang-cho-mentor`: phòng, Mời người kế tiếp, Xong lượt, bảng người chờ, mời thẳng vào phòng trống, bỏ khỏi hàng, trả lời câu hỏi bằng chữ; menu có số đỏ = người chờ + câu hỏi chưa trả lời) và **Khung giờ, phòng & mentor** (`#/khung-gio-mentor`, `A.MENTOR_ROOM`: khung giờ, ngày trực, phòng, mentor, thời lượng, số giây chờ, số lần gọi, số người tối đa, tự mời người kế tiếp, kỹ năng, chữ). Bật Sửa trực tiếp trên trang Hỏi Mentor mở thẳng phần cài đặt này.
 - **Bản demo:** thanh "Bản demo: thử các tình huống" (xem như trong giờ / ngoài giờ, Mentor xong lượt mời người kế tiếp, làm lại hàng chờ), 5 học viên mẫu, mentor mẫu tự mời người kế tiếp. Phòng Zoom là khung mô phỏng.
 - **File chính:** `src/js/views/mentor.js`, `src/js/mentorq.js` (`A.mq`), `src/admin/admin.js` (`mentorQ`), cài đặt `src/js/data/settings.js` (`A.MENTOR_ROOM`), tour `page: 'mentor'`.

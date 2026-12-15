@@ -102,7 +102,7 @@
       const L = store.lesson(s.id);
       L.part = s.parts.length; L.done = true; L.last = t; xp += A.xpRule('session');
       L.self = {}; (s.self || []).forEach((r, k) => { L.self[k] = hash('s' + s.id + k) < 0.75 ? 1 : 0; });
-      L.notes = i === 1 && s.parts[1] ? [`Phần 2 (${s.parts[1].name}), hoạt động 3: vì sao đáp án này đúng mà phương án kia sai?`] : [];
+      L.notes = [];
     });
     /* Buổi đang học dở: xong phần 1; phần 2 làm hết nhưng còn câu sai, chưa đạt mốc nên phải làm lại câu sai mới mở phần 3 */
     if (cur) {

@@ -52,7 +52,7 @@
     const body = `<div class="ws-q">${esc(prompt(q))}</div>${q.s ? `<div class="ws-s">${esc(String(q.s).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, ''))}</div>` : ''}
       <div class="ws-ans">${it.u != null && it.u !== '' ? `<span class="ws-u">${icon.x(14)} Bạn chọn: <s>${esc(it.u)}</s></span>` : ''}<span class="ws-a">${icon.check(14)} Đáp án: <b>${esc(answerText(q))}</b></span></div>
       ${q.ex ? `<p class="ws-ex">${esc(q.ex)}</p>` : ''}
-      <div class="ws-acts"><button class="btn btn-sm b-o" data-mk="redo:${id}">${icon.redo(15)} Làm lại câu này</button>${st === 'open' ? `<button class="btn btn-sm b-o" data-mk="got:${id}">${icon.check(15)} Đã hiểu</button>` : `<button class="btn btn-sm b-o" data-mk="reopen:${id}">Đưa lại vào danh sách</button>`}<button class="btn btn-sm b-o" data-mk="ask:${id}">${icon.chat(15)} Hỏi giáo viên</button></div>`;
+      <div class="ws-acts"><button class="btn btn-sm b-o" data-mk="redo:${id}">${icon.redo(15)} Làm lại câu này</button>${st === 'open' ? `<button class="btn btn-sm b-o" data-mk="got:${id}">${icon.check(15)} Đã hiểu</button>` : `<button class="btn btn-sm b-o" data-mk="reopen:${id}">Đưa lại vào danh sách</button>`}${A.askBtn(`data-mk="ask:${id}"`)}</div>`;
     return `<details class="ws-card${st === 'open' ? '' : ' done'}"${open ? ' open' : ''}><summary><span class="ws-meta">${meta}</span>${badge}<span class="ws-sq">${esc(q.s || (q.kind === 'theory' && q.title ? q.title + ' · ' + prompt(q) : prompt(q)))}</span></summary>${body}</details>`;
   };
 
@@ -94,10 +94,9 @@
     if (act === 'got') { W[k] = Object.assign(W[k] || { u: null, n: 1 }, { st: 'got', t: Date.now() }); A.toast('Đã chuyển sang mục Đã xong'); }
     else if (act === 'reopen') { W[k] = Object.assign(W[k] || { u: null, n: 1 }, { st: 'open', t: Date.now() }); }
     else if (act === 'ask') {
-      const L = store.lesson(sid); L.notes = L.notes || [];
-      const note = `Phần ${+pi + 1} (${S.parts[pi].name}), hoạt động ${+gi + 1}: `;
-      if (!L.notes.includes(note)) L.notes.push(note);
-      A.toast('Đã ghi vào sổ hỏi giáo viên ở trang Tự đánh giá của Buổi ' + S.no);
+      const q = ((S.parts[pi] || {}).pages || [])[gi] || {}, u = (W[k] || {}).u, opt = (i) => (q.opts && i != null && q.opts[i] != null ? 'ABCD'[i] + '. ' + q.opts[i] : '');
+      A.mentorAsk({ where: `Buổi ${S.no} · Phần ${+pi + 1} (${S.parts[pi].name}) · Hoạt động ${+gi + 1}`, part: S.parts[pi].name, q: [q.p || q.instr || '', q.s || q.ctx || ''].filter(Boolean).join(' · '), mine: u || '', right: opt(q.a) });
+      return;
     }
     store.save();
     if (!b.closest('.nt') && A.rerenderView) A.rerenderView();

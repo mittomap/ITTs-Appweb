@@ -199,3 +199,12 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mq-adroom h3{font-size:16px;margin:0 0 8px}
 .mq-adroom p{margin:0 0 10px;line-height:1.5}
 .mq-adroom .ad-ra{flex-wrap:wrap}
+/* Ngữ cảnh câu hỏi gửi từ bài học (nút Hỏi Mentor câu này): chỗ học, đề câu, đáp án học viên chọn */
+.mq-ctx{display:flex;flex-direction:column;gap:2px;margin-top:6px;padding:6px 10px;border-left:3px solid var(--red, #E11D2A);background:#F6F7F9;border-radius:0 8px 8px 0;font-size:13px;line-height:1.45}
+.mq-ctx>b{color:#454C5A}
+/* Chuỗi câu hỏi: đã sửa, bổ sung, trả lời trước, hỏi thêm */
+.mq-ed{display:block;margin-top:4px;color:#B26A00;font-weight:600}
+.mq-add,.mq-more,.ad-tbl .mq-ans{margin-top:6px;padding:6px 10px;border-radius:8px;background:#F6F7F9;font-size:13px}
+.mq-more{background:#FFF4E0}
+.ad-tbl .mq-ans{background:#E3F7EA}
+.mq-add small,.mq-more small{color:#454C5A;font-weight:600}

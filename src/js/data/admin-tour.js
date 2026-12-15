@@ -10,6 +10,8 @@
   /* Chỗ cụ thể trong một trang sửa (ô nhập của một mục): bước dùng bộ chọn CSS (sel) thay cho mã chỗ chỉ */
   const C = (page, sel, title, text, mood) => ({ page, at: 'custom', sel, title, text, mood: mood || 'ok', on: true });
   const F = (key, path) => `.ad-f:has([data-p='${key}:${JSON.stringify(path)}'])`;
+  /* Như A.TOUR_NEW của app: trang mới tự chạy hướng dẫn kể cả khi đã bỏ qua tour chính; bước mới được thêm vào bản đã lưu */
+  A.ADMIN_TOUR_NEW = ['mentorq', 'main:m-mentorq'];
   A.ADMIN_TOUR = [
     /* Tour chính: Bảng điều khiển */
     S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Ở đây bạn soạn và sửa mọi thứ học viên thấy trong app, không cần biết code. Mình dẫn bạn đi một vòng khoảng 2 phút, sau đó mỗi trang lần đầu mở sẽ có hướng dẫn riêng.', 'hi'),
@@ -19,6 +21,7 @@
     S('main', 'dash-stats', 'Nội dung đang có', 'Số khóa, buổi, câu hỏi, đề luyện, đề thi thử, từ vựng. Bấm vào một ô để mở thẳng mục đó.'),
     S('main', 'm-soan-kh', 'Soạn bài học, luyện tập, thi thử', 'Ba mục này mở trình soạn: chọn khóa, buổi, phần rồi sửa từng câu, xem trước ngay bên cạnh như học viên thấy. Có nút Nhập nhiều câu để dán nhanh từ handout Word hoặc Excel.'),
     S('main', 'm-reports', 'Việc cần xem hằng ngày', 'Phản ánh của học viên, Yêu cầu tư vấn và Hồ sơ đăng ký thi. Số màu đỏ cạnh tên là việc mới chưa xử lý, nên xem mỗi ngày.', 'think'),
+    S('main', 'm-mentorq', 'Mới: Hàng chờ Mentor', 'Học viên có gói Mentor xếp hàng trong app để gặp Mentor qua Zoom. Trong ca trực, mentor mở mục này để mời người kế tiếp và trả lời câu hỏi bằng chữ. Khung giờ, số phòng, danh sách mentor sửa ở mục ngay dưới.', 'combo'),
     S('main', 'm-PAYMENT', 'Cài đặt app', 'Thông tin trung tâm, quy tắc học và điểm XP, thanh toán (số tài khoản nhận tiền), danh hiệu, chữ trên giao diện. Công tắc tài khoản mẫu nằm ở Quy tắc học.'),
     S('main', 'search', 'Tìm nhanh', 'Gõ một từ, một câu hay tên đề để nhảy thẳng tới chỗ cần sửa, kể cả câu nằm sâu trong một buổi học.'),
     S('main', 'preview', 'Xem trước bản nháp', 'Bật ô này rồi bấm Mở app: app trên máy này hiện đúng bản bạn đang sửa. Trong app, công tắc Sửa trực tiếp cho sửa ngay trên trang học viên.'),
@@ -125,7 +128,7 @@
     S('mentorq', 'mq-now', 'Hàng chờ Mentor', 'Học viên có gói Mentor xếp hàng trong app để gặp Mentor qua Zoom. Dòng này cho biết đang trong hay ngoài giờ trực. Khung giờ, phòng và mentor sửa ở nút Khung giờ, phòng, mentor.', 'hi'),
     S('mentorq', 'mq-rooms', 'Mỗi phòng một mentor', 'Phòng trống thì bấm Mời người kế tiếp. Học viên có ít giây để vào, không vào thì app tự gọi lại rồi chuyển người sau. Xong thì bấm Xong lượt, mời người kế tiếp.', 'think'),
     S('mentorq', 'mq-wait', 'Người đang chờ', 'Xếp theo thứ tự ai đến trước. Đọc trước câu hỏi và bài đính kèm để lượt gặp nhanh hơn. Mời thẳng một người vào phòng trống được nếu cần.'),
-    S('mentorq', 'mq-asks', 'Trả lời câu hỏi bằng chữ', 'Câu hỏi gửi ngoài giờ, hoặc của người chưa tới lượt khi hết ca, nằm ở đây. Gõ trả lời rồi bấm Gửi, học viên thấy ngay ở trang Hỏi Mentor.', 'ok'),
+    S('mentorq', 'mq-asks', 'Trả lời câu hỏi bằng chữ', 'Câu hỏi gửi ngoài giờ, gửi từ nút Hỏi Mentor câu này trong bài học (kèm sẵn buổi, câu và đáp án học viên chọn), hoặc của người chưa tới lượt khi hết ca, nằm ở đây. Gõ trả lời rồi bấm Gửi, học viên thấy ngay ở trang Hỏi Mentor.', 'ok'),
 
     /* Hồ sơ đăng ký thi */
     S('examregs', 'er-filter', 'Hồ sơ theo trạng thái', 'Đang xử lý gồm mọi hồ sơ chưa xong. Đổi trạng thái ngay trên dòng hoặc bấm Mở hồ sơ để xem đủ thông tin và ảnh giấy tờ.', 'hi'),

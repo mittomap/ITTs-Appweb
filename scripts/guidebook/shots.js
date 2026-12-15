@@ -25,6 +25,7 @@ module.exports = {
   'nha-tien-tri': dm({ route: '#/', click: 'text=Dựa vào gì?', scroll: 'odds' }),
   'dang-ky-thi': [...dm({ route: '#/dang-ky-thi' }), ...dm({ route: '#/dang-ky-thi/moi' })],
   'hoi-tutor': dm({ route: '#/', click: '[data-tour-at="tutor"]' }),
+  'hoi-mentor': [{ route: '#/hoi-mentor', vp: 'd', h: 1200, ls: { 'itts-mq-force': 'open' } }, { route: '#/hoi-mentor', vp: 'm', ls: { 'itts-mq-force': 'open' } }],
   /* cuốn quản trị */
   'sua-cau-trong-buoi': [{ app: AD, route: '#/tong-quan', vp: 'd', clip: { x: 0, y: 0, width: 560, height: 440 } }, { app: AD, route: '#/soan/khoa-hoc/vstep-b1/0/1/2', vp: 'd' }],
   'dan-handout': [{ app: AD, route: '#/soan/khoa-hoc/vstep-b1/0/1/2', vp: 'd' }, { app: AD, route: '#/soan/khoa-hoc/vstep-b1/0/1/2', vp: 'd', click: 'button:has-text("Nhập nhiều câu")' }],
@@ -37,5 +38,6 @@ module.exports = {
   'uu-dai': [{ app: AD, route: '#/uu-dai-khoa-them', vp: 'd', h: 1100 }],
   'tai-khoan-nhan-tien': [{ app: AD, route: '#/thanh-toan', vp: 'd', h: 1200 }],
   'quy-tac-hoc': [{ app: AD, route: '#/quy-tac-hoc', vp: 'd', h: 1200 }],
+  'hang-cho-mentor': [{ app: AD, route: '#/hang-cho-mentor', vp: 'd', h: 1200, ls: { 'itts-mq-force': 'open' } }],
   'ban-dong-hanh': [{ app: AD, route: '#/ban-dong-hanh/~cam', vp: 'd', h: 1300 }]
 };

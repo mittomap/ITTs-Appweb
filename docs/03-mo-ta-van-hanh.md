@@ -160,7 +160,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `course`, `lastLesson` | Khóa đang học, buổi học gần nhất |
 | `xp`, `activity` | Tổng XP, XP theo ngày `{ 'YYYY-MM-DD': n }` (dùng tính streak) |
 | `streakShield` | Số khiên giữ chuỗi |
-| `lessons` | Theo mã buổi: đáp án, phần, tim, combo, `notes` (hỏi giáo viên), `done` |
+| `lessons` | Theo mã buổi: đáp án, phần, tim, combo, `done` (`notes` cũ của Hỏi giáo viên tự chuyển sang câu hỏi Mentor rồi xóa) |
 | `tests` | 50 kết quả luyện tập / thi thử gần nhất |
 | `pwrong`, `mwrong` | Sổ câu sai Luyện tập, Thi thử |
 | `qstat`, `qseen`, `daily`, `pvocab` | Ngân hàng câu, Luyện nhanh |
@@ -168,7 +168,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `pace` | Đo tốc độ học: `s` mẫu đo, `nudge` lần nhắc gần nhất (`pace.js`) |
 | `vocab`, `notebook` | Từ đã thuộc, Sổ tay |
 | `modules`, `copyBest`, `copyHist`, `picBest`, `shadowBest`, `phraseBest` | Module đã mua và kết quả |
-| `account`, `mentor`, `mentorAskDay` | Thời hạn, gói đã mua (dữ liệu mẫu), Mentor |
+| `account`, `mentor`, `mentorFree` | Thời hạn, gói đã mua (dữ liệu mẫu), Mentor, số câu hỏi Mentor dùng thử đã gửi |
 | `orders`, `cart`, `ownedCourses`, `buyer`, `gradePacks` | Giỏ hàng; đơn mua qua trang thanh toán (lịch sử mua, biên nhận), khóa đã mua, thông tin người mua lần trước, lượt chấm bài đã mua. `sessionStorage itts-checkout`: giỏ đang thanh toán |
 | `buddy`, `buddyNames`, `tutorMsgs`, `profile.bdTheme` | Bạn đồng hành; `bdTheme` = `brand` thì giữ màu đỏ chuẩn, còn lại màu nhấn theo bé (`html[data-bd][data-bdt]`, biến `--bac*` do `A.applyBuddyTheme` tính từ `BUDDIES.*.accent`) |
 | `titles` | Danh hiệu: `got` = `{ mã: ngày nhận }`, `wear` = mã danh hiệu đang đeo (`titles.js`). Trạng thái đạt luôn tính lại từ `lessons`, `tests`; `got` chỉ để biết đã chúc mừng chưa và ngày nhận |
@@ -205,7 +205,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi thứ trong bộ nhớ, không ghi vào các khóa trên.
 
 ### Vận hành Hỏi Mentor qua Zoom
-- Trong ca trực, mentor mở admin › Mentor trực tuyến › Hàng chờ Mentor: phòng trống bấm Mời người kế tiếp, xong lượt bấm Xong lượt, mời người kế tiếp; cuối ca trả lời câu hỏi bằng chữ ở bảng cuối trang. Admin › Sổ tay công việc có mục "Trực Hỏi Mentor qua Zoom".
+- Trong ca trực, mentor mở admin › Mentor trực tuyến › Hàng chờ Mentor: phòng trống bấm Mời người kế tiếp, xong lượt bấm Xong lượt, mời người kế tiếp; cuối ca trả lời câu hỏi bằng chữ ở bảng cuối trang. Câu hỏi gửi từ nút Hỏi Mentor câu này có khối ngữ cảnh (buổi, câu, đáp án học viên chọn); câu học viên đã sửa có dấu Đã sửa, câu Hỏi thêm hiện cả chuỗi, ô trả lời trả lời phần mới nhất. Admin › Sổ tay công việc có mục "Trực Hỏi Mentor qua Zoom".
 - Đổi khung giờ, ngày trực, số phòng, mentor, thời lượng mỗi lượt, số giây chờ, số lần gọi: Khung giờ, phòng & mentor, rồi xuất bản.
 - Bản demo chưa có máy chủ: hàng chờ chỉ chung giữa app và admin mở trên cùng một trình duyệt. Luật và việc nối máy chủ, Zoom: [07 Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md).
 
@@ -260,6 +260,8 @@ Sửa chữ chú thích, thứ tự cảnh trong `scripts/demo-video/scenes.js`.
 | Tài khoản mẫu làm mới mỗi ngày | Không đụng tới trạng thái tour và mẹo (khóa localStorage riêng), nên tour không hiện lại mỗi ngày. |
 | Admin sửa lời một bước học viên đã xem | Không hiện lại (mã bước = trang + chỗ chỉ, không gồm lời), tránh làm phiền vì sửa câu chữ. |
 | Admin thêm bước ở chỗ mới | Lần sau vào trang, học viên đã xem chỉ thấy các bước mới, ghi “Mới cập nhật”. |
+| Tính năng mới mà học viên đã bỏ qua tour chính (15/12/2026) | Trang hoặc bước liệt kê ở `A.TOUR_NEW` (`settings.js`; admin: `A.ADMIN_TOUR_NEW` ở `admin-tour.js`) vẫn tự chạy một lần. Dạng `'mentor'` (cả trang) hoặc `'home:mentor-go'` (một bước). Bản tour đã lưu trong admin tự được chèn các bước này (`content.js`). Mỗi tính năng mới: thêm bước có tiêu đề “Mới: …” và ghi vào danh sách này. |
+| Bước có chỗ chỉ chỉ hiện ở một màn (vd. nút Hỏi Mentor câu này chỉ có khi đang làm câu hỏi) | Xem xong tour trang chỉ ghi các bước đã có chỗ chỉ; bước chưa thấy chạy sau, khi chỗ đó hiện. Màn đổi mà không đổi link thì view gọi `A.tourCheck()` (buổi học gọi khi nút Hỏi Mentor câu này hiện). Thanh dính trên cùng của buổi học, phòng thi được tính khi cuộn tới chỗ chỉ. |
 | Admin thêm dạng câu hoặc loại phần mới | Lần đầu học viên gặp dạng đó thì hiện mẹo; chưa có mẹo thì smoke test báo `FAIL mẹo lần đầu: thiếu kind:… / part:…`. Loại phần chỉ bắt buộc có mẹo khi dùng lặp lại (từ 20 phần trở lên), phần đặc thù một buổi thì không. |
 | Sửa lời một mẹo | Không hiện lại với học viên đã thấy; vẫn xem được bằng nút dấu hỏi. |
 

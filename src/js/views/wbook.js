@@ -1,5 +1,5 @@
 /* Sổ câu sai riêng của Luyện tập và của Thi thử (sai ở đâu có sổ ở đó, không gom chung với sổ của buổi học).
-   Cùng giao diện và cùng nút với Sổ câu sai buổi học: Sửa câu sai, Làm lại câu này, Đã hiểu, Hỏi giáo viên.
+   Cùng giao diện và cùng nút với Sổ câu sai buổi học: Sửa câu sai, Làm lại câu này, Đã hiểu, Hỏi Mentor câu này.
    Mỗi câu sai lưu một bản chụp gọn (đề bài, phương án, đáp án, giải thích, chỗ lấy ngữ cảnh) để sổ không phụ thuộc màn làm bài.
    Làm lại ngay trong sổ: chọn lại đáp án (hoặc gõ lại với câu điền), đúng thì câu sang mục Đã xong. */
 (function (A) {
@@ -60,7 +60,7 @@
       const fb = tr && tr.res != null ? `<p class="ws-fb ${tr.res ? 'ok' : 'no'}">${tr.res ? icon.check(15) + ' Đúng rồi! Câu đã chuyển sang mục Đã xong.' : icon.x(15) + ' Chưa đúng, xem lại giải thích bên dưới nhé.'}</p>` : '';
       ans = `${fb}<div class="ws-ans">${r.u != null ? `<span class="ws-u">${icon.x(14)} ${r.u === '' ? 'Bạn bỏ trống' : `Bạn chọn: <s>${esc(r.u)}</s>`}</span>` : ''}<span class="ws-a">${icon.check(14)} Đáp án: <b>${esc(right)}</b></span></div>${r.ex ? `<p class="ws-ex">${esc(r.ex)}</p>` : ''}`;
     }
-    const acts = `<div class="ws-acts">${redo && (!tr || tr.res == null) ? '' : `<button class="btn btn-sm b-o" data-wb="redo|${b}|${esc(id)}">${icon.redo(15)} Làm lại câu này</button>`}${r.st === 'open' ? `<button class="btn btn-sm b-o" data-wb="got|${b}|${esc(id)}">${icon.check(15)} Đã hiểu</button>` : `<button class="btn btn-sm b-o" data-wb="reopen|${b}|${esc(id)}">Đưa lại vào danh sách</button>`}<button class="btn btn-sm b-o" data-wb="ask|${b}|${esc(id)}">${icon.chat(15)} Hỏi giáo viên</button></div>`;
+    const acts = `<div class="ws-acts">${redo && (!tr || tr.res == null) ? '' : `<button class="btn btn-sm b-o" data-wb="redo|${b}|${esc(id)}">${icon.redo(15)} Làm lại câu này</button>`}${r.st === 'open' ? `<button class="btn btn-sm b-o" data-wb="got|${b}|${esc(id)}">${icon.check(15)} Đã hiểu</button>` : `<button class="btn btn-sm b-o" data-wb="reopen|${b}|${esc(id)}">Đưa lại vào danh sách</button>`}${A.askBtn(`data-wb="ask|${b}|${esc(id)}"`)}</div>`;
     return `<details class="ws-card${r.st === 'open' ? '' : ' done'}"${open || redo ? ' open' : ''}><summary><span class="ws-meta">${meta}</span>${badge}<span class="ws-sq">${esc(r.q)}</span></summary>
       <div class="ws-q">${esc(r.q)}</div><div class="ws-ctxrow">${ctxHTML(r)}</div>${ans}${acts}</details>`;
   }
@@ -114,7 +114,7 @@
           if (act === 'redo') { tries[id] = { v: null, res: null }; return true; }
           if (act === 'got') { r.st = 'got'; r.t = Date.now(); delete tries[id]; store.save(); A.toast('Đã chuyển sang mục Đã xong'); return true; }
           if (act === 'reopen') { r.st = 'open'; r.t = Date.now(); delete tries[id]; store.save(); return true; }
-          if (act === 'ask') { window.dispatchEvent(new CustomEvent('tutor:open', { detail: `Em chưa hiểu câu này (${r.src_t}${r.qn ? ', câu ' + r.qn : ''}): "${r.q}". Vì sao đáp án là ${r.opts ? r.opts[r.a] : (r.ans || [])[0]}?` })); return; }
+          if (act === 'ask') { const ans = r.opts ? r.opts[r.a] : (r.ans || [])[0]; A.mentorAsk({ where: `${r.src_t || 'Sổ câu sai'}${r.qn ? ' · Câu ' + r.qn : ''}`, part: r.src_t, q: r.q, mine: r.u || '', right: ans || '' }); return; }
         }
       },
       onKey(e) { const t = e.target; if (t.dataset && t.dataset.wbin != null && e.key === 'Enter') { const bt = t.parentElement.querySelector('[data-wbtry]'); if (bt) bt.click(); } }

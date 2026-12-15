@@ -11,6 +11,8 @@ Stack đã chốt: **TypeScript, Next.js, Supabase, Vercel**.
 |---|---|---|
 | Trang học viên `#/hoi-mentor` | `src/js/views/mentor.js` | Giờ trực, các phòng, ô ghi câu hỏi (kỹ năng, câu hỏi, đính kèm, chép câu đã ghi khi học), vị trí trong hàng + giờ dự kiến, đến lượt (đếm ngược), phòng Zoom mô phỏng (đồng hồ lượt, mic, camera, rời phòng), câu hỏi bằng chữ + câu trả lời, lịch sử lượt |
 | Luật hàng chờ, dữ liệu | `src/js/mentorq.js` (`A.mq`) | Dùng chung cho app và admin. Lưu ở `localStorage['itts-mentor-q']` |
+| Hỏi Mentor câu này (trong bài học, Sổ câu sai, Tự đánh giá) | `A.mentorAsk` (`views/mentor.js`), nút `A.askBtn` (`report.js`) | Kèm ngữ cảnh `ctx` (`where`, `q`, `mine`, `right`), gửi chữ hoặc xếp hàng Zoom; chưa có gói: mời mua + `freeAsks` câu hỏi thử |
+| Sửa, bổ sung, rút lại, hỏi thêm | `A.mq.editAsk`, `addTo`, `withdraw`, `followUp`, `threadHTML` | Chỉ khi câu còn Chờ trả lời (Hỏi thêm khi đã trả lời); câu trả lời đi vào phần mới nhất (`A.mq.cur`) |
 | Thanh báo đến lượt | `src/js/mentorq.js` (cuối file) | Hiện trên mọi trang, bíp + rung, nút Vào phòng |
 | Admin › Mentor trực tuyến › Hàng chờ Mentor `#/hang-cho-mentor` | `src/admin/admin.js` (`mentorQ`) | Phòng: người đang trong phòng, Mời người kế tiếp, Xong lượt; bảng người chờ; trả lời câu hỏi bằng chữ |
 | Admin › Khung giờ, phòng & mentor `#/khung-gio-mentor` | `A.MENTOR_ROOM` (`src/js/data/settings.js`) | Khung giờ, ngày trực, phòng, mentor, thời lượng lượt, số giây chờ vào phòng, số lần gọi, số người tối đa, tự mời người kế tiếp, kỹ năng, chữ |
@@ -52,7 +54,8 @@ Trạng thái một lượt (`entry.status`): `wait` (đang chờ) › `call` (�
 | `mentor_rooms` | `id`, `name`, `mentor_id`, `zoom_meeting_number`, `zoom_password` (mã hóa / chỉ server đọc), `on` |
 | `mentors` | `id`, `user_id` (tài khoản admin vai trò mentor), `name`, `skills`, `intro`, `on` |
 | `mentor_queue` | `id`, `user_id`, `day`, `skill`, `text`, `files` (đường dẫn Storage), `status`, `room_id`, `calls`, `call_at`, `in_at`, `end_at`, `end_why`, `used_session`, `created_at` |
-| `mentor_asks` | `id`, `user_id`, `skill`, `text`, `files`, `from` (`text`/`queue`), `status`, `answer`, `answered_by`, `answered_at`, `seen` |
+| `mentor_asks` | `id`, `user_id`, `skill`, `text`, `files`, `ctx` (jsonb: buổi/câu/đáp án học viên chọn), `from` (`text`/`queue`/`lesson`/`note`), `trial`, `status` (`new`/`ans`/`off` rút lại), `answer`, `answered_by`, `answered_at`, `edited_at`, `seen` |
+| `mentor_ask_parts` | `id`, `ask_id`, `kind` (`add` bổ sung / `more` hỏi thêm), `text`, `files`, `answer`, `answered_by`, `answered_at`, `edited_at`, `created_at` (bản demo giữ trong `adds`, `more` của câu hỏi) |
 
 - Học viên chỉ đọc được dòng của mình; xem số người chờ và trạng thái phòng qua view rút gọn (không lộ tên người khác). Mentor/quản trị đọc hết.
 - Tệp đính kèm lên **Supabase Storage** (bucket riêng, link ký có hạn), giới hạn 3 tệp, 10 MB/tệp, ảnh/PDF/Word.
@@ -66,7 +69,8 @@ Trạng thái một lượt (`entry.status`): `wait` (đang chờ) › `call` (�
 | `POST /api/mentor/queue/:id/enter` | Vào phòng: chỉ khi `status = call`; trừ 1 buổi nếu cần (trong cùng giao dịch); trả về chữ ký Zoom |
 | `POST /api/mentor/queue/:id/end` | Kết thúc lượt |
 | `POST /api/mentor/rooms/:id/next` | Mentor mời người kế tiếp (khóa dòng `FOR UPDATE SKIP LOCKED` để 2 phòng không mời trùng một người) |
-| `POST /api/mentor/asks`, `POST /api/mentor/asks/:id/answer` | Câu hỏi bằng chữ, trả lời |
+| `POST /api/mentor/asks`, `POST /api/mentor/asks/:id/answer` | Câu hỏi bằng chữ (kèm `ctx`; chưa có gói thì kiểm `freeAsks` phía máy chủ), trả lời (vào phần mới nhất) |
+| `PATCH /api/mentor/asks/:id`, `POST /api/mentor/asks/:id/parts`, `DELETE /api/mentor/asks/:id` | Học viên sửa, bổ sung, hỏi thêm, rút lại: máy chủ chỉ cho khi đúng trạng thái (sửa/bổ sung/rút lại khi `new`, hỏi thêm khi `ans`) |
 
 - **Thời gian thực:** Supabase Realtime (postgres_changes trên `mentor_queue`, `mentor_asks`) để app cập nhật vị trí, báo đến lượt, admin thấy người mới, không cần tải lại.
 - **Luật theo giờ** (gọi lại, bỏ lượt, hết giờ lượt, hết ca chuyển câu hỏi bằng chữ, `autoNext`): một hàm chạy mỗi 10–15 giây (Supabase Edge Function + pg_cron, hoặc Vercel Cron mỗi phút kết hợp kiểm tra khi có thao tác). Logic giống `tick()` trong `src/js/mentorq.js`.

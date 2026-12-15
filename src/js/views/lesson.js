@@ -28,7 +28,7 @@
     const L = store.lesson(sid);
     if (!L.parts || Array.isArray(L.parts)) L.parts = {};
     if (L.part == null) L.part = 0;
-    L.self = L.self || {}; L.notes = L.notes || [];
+    L.self = L.self || {};
     const NP = S.parts.length;
     const CID = A.courseOfSession(sid) || A.MAIN_COURSE, SS = A.sessionsOf(CID), UP = A.upcomingOf(CID), CNAME = A.courseName(A.findCourse(CID)) || 'khóa học';
     if (part0 != null && part0 >= 0) L.part = Math.min(NP, part0); /* mở thẳng một phần từ URL; phần đang khóa sẽ lùi về phần mở gần nhất khi vẽ */
@@ -292,7 +292,7 @@
           <span class="stat" style="color:#E03131">${HEART}<span class="vh">Số tim</span>${ps.hearts}</span>
           <button class="nav" data-act="prev" aria-label="Hoạt động trước" ${ps.qi === 0 ? 'disabled' : ''}>${PREV}</button>
           <button class="nav" data-act="next" aria-label="Hoạt động tiếp theo">${icon.next()}</button></div>
-        <div class="qb"><div class="row" style="align-items:flex-start"><span class="tag up ${(KIND[q.kind] || ['', 't-gray'])[1]}">${esc(label)}</span>${A.hintBtn ? A.hintBtn('kind:' + q.kind) : ''}${L.redoN ? `<span class="tag t-amb">Ôn câu sai ${L.redoAt}/${L.redoN}</span>` : ps.redo && ps.redo.includes(ps.qi) ? `<span class="tag t-amb">Làm lại câu sai ${ps.redo.indexOf(ps.qi) + 1}/${ps.redo.length}</span>` : ''}<div class="qb-acts">${A.askBtn('data-act="askteacher"')}${A.reportBtn({ where: `Buổi ${S.no} · Phần ${L.part + 1} (${part().name}) · Hoạt động ${ps.qi + 1}`, key: CID === A.MAIN_COURSE ? 'VSTEP_SESSIONS' : 'COURSE_SESSIONS', path: (CID === A.MAIN_COURSE ? [] : [CID]).concat([SS.indexOf(S), 'parts', L.part, 'pages', ps.qi]) })}</div></div>
+        <div class="qb"><div class="row" style="align-items:flex-start"><span class="tag up ${(KIND[q.kind] || ['', 't-gray'])[1]}">${esc(label)}</span>${A.hintBtn ? A.hintBtn('kind:' + q.kind) : ''}${L.redoN ? `<span class="tag t-amb">Ôn câu sai ${L.redoAt}/${L.redoN}</span>` : ps.redo && ps.redo.includes(ps.qi) ? `<span class="tag t-amb">Làm lại câu sai ${ps.redo.indexOf(ps.qi) + 1}/${ps.redo.length}</span>` : ''}<div class="qb-acts">${A.askBtn('data-act="askmentor"')}${A.reportBtn({ where: `Buổi ${S.no} · Phần ${L.part + 1} (${part().name}) · Hoạt động ${ps.qi + 1}`, key: CID === A.MAIN_COURSE ? 'VSTEP_SESSIONS' : 'COURSE_SESSIONS', path: (CID === A.MAIN_COURSE ? [] : [CID]).concat([SS.indexOf(S), 'parts', L.part, 'pages', ps.qi]) })}</div></div>
           <h3>${esc(prompt)}</h3>${G.checked ? '' : (A.hintSay ? A.hintSay((ps.qi === 0 ? ['part:' + part().key] : []).concat('kind:' + q.kind), sid + ':' + L.part + ':' + ps.qi) : '') || A.buddySay('think', ps.qi + L.part)}${sub}${q.ctx ? `<div class="sent">${esc(q.ctx)}</div>` : ''}${showS ? `<div class="sent">${esc(q.s)}</div>` : ''}${q.img ? `<div class="pic"><img src="${esc(q.img)}" alt="" loading="lazy"></div>` : ''}
           ${q.pic && A.art[q.pic] ? `<div class="pic"><div>${A.art[q.pic]()}</div></div>` : ''}
           ${q.kind === 'mc' && (q.passage || q.audio) ? '' : ''}</div>
@@ -330,9 +330,8 @@
           <div class="chips" style="justify-content:flex-start"><span>Đúng ${right}/${tot} hoạt động</span><span style="color:#9A5B00;background:#FFF4E0">+${xp} XP trong buổi</span>${S.parts.map((p, i) => `<span class="${PS(i).done ? 't-grn' : ''}" style="${PS(i).done ? 'background:var(--grnT);color:var(--grnI)' : ''}">${i + 1}. ${esc(p.name)}</span>`).join('')}</div>
           <div class="self-list" role="list">${S.self.map((r, i) => `<div class="self-row${L.self[i] === 0 ? ' unsure' : ''}" role="listitem"><p class="self-q">${esc(r[0])}</p><div class="sh-seg self-seg" role="radiogroup" aria-label="Tự đánh giá: ${esc(r[0])}">${[[1, A.rule('selfYes')], [0, A.rule('selfNo')]].map((o) => `<button type="button" role="radio" data-self="${i}:${o[0]}" aria-checked="${L.self[i] === o[0]}">${L.self[i] === o[0] ? icon.check(14) : ''}${esc(o[1])}</button>`).join('')}</div>${r[1] ? `<p class="self-tip">${icon.bulb(14)}<span><b>${esc(A.rule('selfTip'))}</b> ${esc(r[1])}</span></p>` : ''}</div>`).join('')}</div>
         </div>
-        <div class="card pad stack ask-teacher"><b>Khi nào nên hỏi giáo viên?</b><p class="muted" style="font-size:14px">Khi phần VSTEP sai từ 3 câu trở lên sau khi đã đọc lại Grammar, hoặc khi đọc giải thích rồi vẫn chưa hiểu. Ghi lại câu và điều bạn thắc mắc để mang đến buổi học.</p>
-          <label for="notes" class="vh">Ghi chú hỏi giáo viên</label><textarea id="notes" class="write" style="min-height:120px" placeholder="Ví dụ: Phần 4, hoạt động 3 – vì sao không dùng is working?">${esc(L.notes.join('\n'))}</textarea>
-          <div class="row"><span class="muted" style="font-size:13px">Ghi chú được lưu trên máy này.</span><button class="btn b-r" data-act="finish">${L.done ? 'Đã hoàn thành buổi học ' + icon.check(16) : 'Hoàn thành buổi học'}</button></div></div>`;
+        <div class="card pad stack ask-teacher"><b>Còn chỗ nào chưa hiểu?</b><p class="muted" style="font-size:14px">Đọc lại giải thích, làm lại câu sai mà vẫn vướng thì hỏi Mentor: trong bài, bấm ${esc((A.mq ? A.mq.cfg() : {}).qBtn || 'Hỏi Mentor câu này')} ngay trên câu đó; câu hỏi chung về buổi này thì bấm nút bên dưới.</p>
+          <div class="row"><button class="btn b-o ask-btn" data-act="askmentor" data-tour-at="ask-mentor-self">${icon.chat(16)} Hỏi Mentor về buổi này</button><button class="btn b-r" data-act="finish">${L.done ? 'Đã hoàn thành buổi học ' + icon.check(16) : 'Hoàn thành buổi học'}</button></div></div>`;
     }
 
     /* ---------- hành động ---------- */
@@ -423,6 +422,8 @@
       root.innerHTML = view();
       window.scrollTo(0, y);
       track();
+      /* Nút Hỏi Mentor câu này vừa hiện (vd. từ màn tổng kết phần sang câu hỏi): cho tour chạy bước mới chưa xem */
+      if (A.tourCheck && root.querySelector('[data-tour-at="ask-mentor"]')) A.tourCheck();
       const a = document.getElementById('ans');
       if (a && !G.checked) { a.focus({ preventScroll: true }); a.setSelectionRange(a.value.length, a.value.length); }
     }
@@ -452,14 +453,12 @@
         if (d.jump) { const [pi, gi] = d.jump.split(':').map(Number); if (!unlocked(pi)) return lockedMsg(pi); goPart(pi); go(gi); return draw(); }
         if (d.self) { const [i, v] = d.self.split(':').map(Number); L.self[i] = L.self[i] === v ? null : v; store.save(); return draw(); }
         if (L.part === NP) {
+          if (d.act === 'askmentor') { A.mentorAsk({ where: `Buổi ${S.no} · ${S.title || ''} · Tự đánh giá`.replace(' ·  ·', ' ·'), title: 'Hỏi Mentor về buổi này' }); return; }
           if (d.act === 'finish') {
-            const n = document.getElementById('notes'); if (n) L.notes = n.value.split('\n').filter((x) => x.trim());
             if (!L.done) { L.done = true; store.addXP(A.xpRule('session')); if (A.buddyEvent) A.buddyEvent('sessionDone'); A.toast('Hoàn thành buổi ' + S.no + '! +20 XP'); } else A.toast('Đã lưu tự đánh giá');
             store.save(); draw();
-            /* Có câu hỏi cho giáo viên: gợi ý gói Mentor (mỗi ngày 1 lần) */
-            /* Vừa đủ điều kiện danh hiệu (vd. xong buổi cuối khóa): màn nhận danh hiệu trước, gợi ý Mentor để lần sau */
+            /* Vừa đủ điều kiện danh hiệu (vd. xong buổi cuối khóa): màn nhận danh hiệu */
             if (A.titles && A.titles.pending()) A.titles.check(450);
-            else if (L.notes.length && A.mentorUpsell) setTimeout(() => A.mentorUpsell(L.notes.length), 350);
             return;
           }
           return;
@@ -502,7 +501,13 @@
           else { G.showScript = true; G.hideDlg = false; A.toast('Trình duyệt chưa hỗ trợ đọc to, đã mở lời thoại.'); }
         }
         else if (d.act === 'rec') toggleRec();
-        else if (d.act === 'askteacher') { const note = `Phần ${L.part + 1} (${part().name}), hoạt động ${ps.qi + 1}: `; if (!L.notes.includes(note)) L.notes.push(note); store.save(); A.toast('Đã ghi vào sổ hỏi giáo viên ở trang Tự đánh giá'); if (A.mentorUpsell) setTimeout(() => A.mentorUpsell(L.notes.length), 600); return; }
+        else if (d.act === 'askmentor') {
+          /* Hỏi Mentor câu này: kèm sẵn chỗ học, đề câu, đáp án học viên đã chọn (và đáp án đúng nếu đã kiểm tra) */
+          const opt = (i) => (q.opts && i != null && q.opts[i] != null ? 'ABCD'[i] + '. ' + q.opts[i] : '');
+          const mine = A.qt && A.qt.owns(q.kind) ? (G.checked ? A.qt.userText(q, G.x) : '') : q.opts ? opt(G.picked) : q.kind === 'type' ? G.typed : q.kind === 'order' && q.bank ? G.sel.map((i) => q.bank[i]).join(' ') : '';
+          A.mentorAsk({ where: `Buổi ${S.no} · Phần ${L.part + 1} (${part().name}) · Hoạt động ${ps.qi + 1}`, part: q.audio ? 'listen' : part().name, q: [q.p || q.instr || '', q.s || q.ctx || ''].filter(Boolean).join(' · '), mine: String(mine || '').trim(), right: G.checked && q.opts && q.a != null ? opt(q.a) : '' });
+          return;
+        }
         else return;
         draw();
       },
@@ -517,7 +522,6 @@
           if (wc) { wc.textContent = n + ' / ' + q.min + ' từ'; wc.classList.toggle('ok', n >= q.min); }
           updateCheck();
         }
-        if (t.id === 'notes') { L.notes = t.value.split('\n').filter((x) => x.trim()); store.save(); }
       },
       onKey(e) { if (e.target.id === 'ans' && e.key === 'Enter') { check(); draw(); } }
     };

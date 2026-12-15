@@ -27,6 +27,7 @@
     modules: { name: 'Menu: Module khác', side: 'right' },
     examreg: { name: 'Menu: Đăng ký thi', side: 'right' },
     mentor: { name: 'Menu: Hỏi Mentor (chỉ có trên máy tính, máy tính bảng; điện thoại mở từ ô Mentor ở Trang chủ)', side: 'right' },
+    'mentor-go': { name: 'Trang chủ, Hồ sơ: nút Hỏi Mentor trên ô Mentor (chỉ khi có gói Mentor dùng được)' },
     progress: { name: 'Menu: Tiến độ (chỉ có trên máy tính, máy tính bảng)', side: 'right' },
     guidebook: { name: 'Menu: Sổ tay hướng dẫn (chỉ có trên máy tính, máy tính bảng)', side: 'right' },
     stats: { name: 'Thanh trên: chuỗi ngày và XP', all: true },
@@ -46,6 +47,7 @@
     'lesson-prog': { name: 'Buổi học: thẻ tiến trình phần' },
     'lesson-nav': { name: 'Buổi học: danh sách buổi và phần', side: 'right' },
     'lesson-notes': { name: 'Buổi học: nút Sổ tay, Câu sai' },
+    'ask-mentor': { name: 'Buổi học, Sổ câu sai: nút Hỏi Mentor câu này' },
     daily: { name: 'Luyện tập: Luyện nhanh 5 phút' },
     weak: { name: 'Luyện tập: điểm mạnh, yếu theo dạng câu' },
     timer: { name: 'Luyện tập: ô Bộ đếm trên thẻ đề' },
@@ -95,7 +97,7 @@
   const AT = () => (ADM ? A.ADMIN_TOUR_AT : A.TOUR_AT) || {};
   const PAGES = () => (ADM ? A.ADMIN_TOUR_PAGES : A.TOUR_PAGES) || {};
   const DATA = () => (ADM ? A.ADMIN_TOUR : A.TOUR);
-  const HOME = ADM ? 'main' : 'home', BAR = ADM ? '.ad-top,.st-top' : '.topbar';
+  const HOME = ADM ? 'main' : 'home', BAR = ADM ? '.ad-top,.st-top' : '.topbar,.l-top,.exam-bar'; /* thanh dính trên cùng (buổi học, phòng thi có thanh riêng) */
 
   const SEEN = 'itts-tour-seen';
   const HELP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.3h.01"/></svg>';
@@ -202,7 +204,7 @@
       if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 2) { const er = e.getBoundingClientRect(), r0 = els[0].getBoundingClientRect(); if (r0.top < er.top || r0.bottom > er.bottom) e.scrollTop += r0.top - er.top - (er.height - r0.height) / 2; break; }
     }
     if (els.some(pinned)) return;
-    const r = unionRect(els), top = (document.querySelector(BAR) || {}).offsetHeight || 0;
+    const r = unionRect(els), top = Math.max(0, ...[...document.querySelectorAll(BAR)].map((e) => e.offsetHeight || 0));
     const sheet = narrow() ? card.offsetHeight + 24 : 0;
     const room = innerHeight - top - sheet - 24;
     let dy = 0;
@@ -286,7 +288,7 @@
     const done = how === 'done';
     if (how !== 'cut') {
       const o = stGet(), P = o.pages[curPage] = o.pages[curPage] || {};
-      P.done = 1; P.ids = [...new Set((P.ids || []).concat(steps(curPage).map(sid)))];
+      P.done = 1; P.ids = [...new Set((P.ids || []).concat(usable(steps(curPage)).map(sid)))]; /* chỉ ghi bước đã có chỗ chỉ: bước chưa thấy (vd. nút trên câu hỏi khi đang ở màn tổng kết phần) chạy lần sau khi hiện */
       if (how === 'closed' && curPage === HOME && !onlyNew && idx < list.length / 2) o.quiet = 1;
       stSet(o);
     }
@@ -360,7 +362,8 @@
   const plan = (pg) => {
     const o = stGet(), P = o.pages[pg] || {};
     if (P.done) { const fresh = usable(steps(pg)).filter((s) => !(P.ids || []).includes(sid(s))).map(sid); return fresh.length ? fresh : null; }
-    if ((o.quiet && pg !== HOME) || (P.tries || 0) >= 2) return null;
+    /* Trang của tính năng mới (A.TOUR_NEW) vẫn tự chạy tour một lần dù học viên đã bỏ qua tour chính, để ai cũng biết tính năng mới */
+    if ((o.quiet && pg !== HOME && !((ADM ? A.ADMIN_TOUR_NEW : A.TOUR_NEW) || []).includes(pg)) || (P.tries || 0) >= 2) return null;
     return usable(steps(pg)).length ? 'all' : null;
   };
   A.tourPlan = plan;
@@ -380,6 +383,7 @@
   addEventListener('hashchange', auto);
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', auto); else setTimeout(auto, 0);
   A.tourPageNow = pageNow;
+  A.tourCheck = auto; /* màn hình vẽ lại mà không đổi link (vd. buổi học sang câu hỏi): xem có bước mới để chạy không */
   if (ADM) return; /* phần dưới (thêm bước bằng cách chỉ vào app, mẹo lần đầu) chỉ có trên app học viên */
 
 

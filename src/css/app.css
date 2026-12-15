@@ -2752,3 +2752,30 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
   .mq-go .btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:no-preference){.mq-callbar{animation:mqIn .25s ease-out}@keyframes mqIn{from{opacity:0;transform:translate(-50%,-10px)}}}
+/* Hỏi Mentor câu này: nút viên thuốc màu nhấn trên câu hỏi, Sổ câu sai, Tự đánh giá (thay Hỏi giáo viên cũ) */
+.ask-btn{gap:6px;white-space:nowrap}
+.ask-btn .ask-s{display:none}
+.qb-acts .ask-btn{margin-right:6px}
+@media (max-width:480px){.qb-acts .ask-btn .ask-l{display:none}.qb-acts .ask-btn .ask-s{display:inline}}
+/* Ngữ cảnh câu hỏi gửi từ bài học (app và admin dùng chung) */
+.mq-ctx{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-left:3px solid var(--red);background:var(--soft2);border-radius:0 10px 10px 0;font-size:14px;color:var(--ink2);align-self:stretch}
+.mq-ctx>b{font-size:13px;color:var(--mute)}
+.mq-ctx span b{color:var(--ink)}
+.dlg-mqa{width:min(540px,100%)}
+.dlg-mqa>.dlg-acts:empty{display:none}
+.dlg-mqa .mqa-ctx{margin:4px 0 10px}
+.dlg-mqa textarea{width:100%;min-height:96px}
+.mqa-buy{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--redT);color:var(--redI);font-size:14px;margin-top:10px}
+.mqa-buy svg{flex:none;margin-top:2px}
+.mqa-use{font-size:13px;margin-top:8px}
+.mqa-acts{margin-top:14px;flex-wrap:wrap}
+@media (max-width:520px){.dlg-mqa .mup-head .mascot{display:none}.mqa-acts .btn{flex:1 1 100%}}
+.dlg-mqa .mq-ctx,.dlg-mqa .mqa-buy,.dlg-mqa .mqa-use{text-align:left}
+.mqa-buy b{color:inherit}
+/* Chuỗi câu hỏi Mentor của học viên: đã sửa, bổ sung, hỏi thêm */
+.mq-ed{font-size:12px;color:var(--amb);font-weight:600}
+.mq-add,.mq-more{align-self:stretch;padding:8px 12px;border-radius:10px;background:var(--soft2);border:1px solid var(--line);font-size:14px}
+.mq-more{background:var(--ambT);border-color:transparent}
+.mq-add small,.mq-more small{font-weight:700;color:var(--mute)}
+.mq-add p,.mq-more p{white-space:pre-line}
+.mq-hacts{justify-content:flex-start;gap:8px;flex-wrap:wrap}

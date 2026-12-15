@@ -39,7 +39,8 @@
   };
   const save = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* bộ nhớ đầy */ } };
   const nid = (d, p) => p + (++d.seq).toString(36) + Date.now().toString(36).slice(-3);
-  const toAsk = (d, x) => { d.asks.push({ id: 'h' + x.id, me: x.me, name: x.name, skill: x.skill, text: x.text, files: x.files || [], at: Date.now(), from: 'queue', status: 'new' }); };
+  const cur = (a) => (a.more && a.more.length ? a.more[a.more.length - 1] : a);
+  const toAsk = (d, x) => { d.asks.push({ id: 'h' + x.id, me: x.me, name: x.name, skill: x.skill, text: x.text, files: x.files || [], ctx: x.ctx || null, at: Date.now(), from: 'queue', status: 'new' }); };
 
   /* ---------- Khung giờ ---------- */
   const slots = () => (cfg().slots || []).filter((s) => s && s.on !== false && s.from && s.to);
@@ -141,6 +142,9 @@
     });
     if (!d.asks.some((a) => a.demo)) {
       d.asks.push({ id: nid(d, 'a'), demo: true, name: 'Nguyễn Hoài An', skill: 'Viết', text: 'Viết thư xin lỗi thì nên dùng "I apologise for" hay "I am sorry for" ạ?', files: [], at: now - 20 * 60 * MIN, from: 'text', status: 'new' });
+      /* Câu hỏi mẫu của chính học viên, gửi từ nút Hỏi Mentor câu này trong bài, đã có Mentor trả lời */
+      const S2 = A.sessionsOf && A.MAIN_COURSE ? (A.sessionsOf(A.MAIN_COURSE) || [])[1] : null;
+      if (S2 && S2.parts && S2.parts[1]) d.asks.push({ id: nid(d, 'a'), demo: true, me: true, name: meName(), skill: 'Ngữ pháp, từ vựng', text: 'Vì sao đáp án này đúng mà phương án kia sai ạ?', files: [], ctx: { where: `Buổi ${S2.no} · Phần 2 (${S2.parts[1].name}) · Hoạt động 3` }, at: now - 26 * 60 * MIN, from: 'lesson', status: 'ans', seen: true, answer: 'Câu này hỏi thói quen ở hiện tại nên dùng hiện tại đơn. Phương án kia là hiện tại tiếp diễn, chỉ dùng cho việc đang diễn ra lúc nói. Em để ý các từ chỉ tần suất như usually, often nhé.', ansBy: 'Thầy Huy', ansAt: now - 22 * 60 * MIN });
     }
     return true;
   };
@@ -159,10 +163,15 @@
       if (mine(d)) return { err: 'Bạn đang trong hàng chờ rồi.' };
       const max = +cfg().maxQueue || 0, n = d.list.filter((e) => e.status === 'wait').length;
       if (max && n >= max) return { err: 'Hàng chờ đã đủ ' + max + ' người. Bạn gửi câu hỏi bằng chữ, hoặc thử lại sau ít phút nhé.' };
-      const e = { id: nid(d, 'q'), me: true, name: meName(), skill: q.skill, text: q.text, files: q.files || [], kind: 'live', status: 'wait', at: Date.now(), calls: 0 };
+      const e = { id: nid(d, 'q'), me: true, name: meName(), skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || null, kind: 'live', status: 'wait', at: Date.now(), calls: 0 };
       d.list.push(e); return { ok: e };
     }),
-    ask: (q) => mut((d) => { const a = { id: nid(d, 'a'), me: true, name: meName(), skill: q.skill, text: q.text, files: q.files || [], at: Date.now(), from: 'text', status: 'new' }; d.asks.push(a); return a; }),
+    ask: (q) => mut((d) => { const a = { id: nid(d, 'a'), me: true, name: meName(), skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || null, trial: !!q.trial, at: Date.now(), from: q.from || 'text', status: 'new' }; d.asks.push(a); return a; }),
+    /* Câu hỏi dùng thử miễn phí cho học viên chưa có gói Mentor (cfg().freeAsks, mặc định 1) */
+    freeLeft: () => { const st = A.store ? A.store.get() : {}; return Math.max(0, (cfg().freeAsks == null ? 1 : +cfg().freeAsks || 0) - (+st.mentorFree || 0)); },
+    useFree: () => { if (!A.store) return; const st = A.store.get(); st.mentorFree = (+st.mentorFree || 0) + 1; A.store.save(); },
+    /* Ngữ cảnh câu hỏi gửi từ bài học (chỗ học, câu, đáp án học viên chọn): một dòng dùng chung cho app và admin */
+    ctxHTML: (c, cls) => (c && (c.where || c.q) ? `<span class="mq-ctx${cls ? ' ' + cls : ''}"><b>${A.esc(c.where || '')}</b>${c.q ? `<span>“${A.esc(c.q)}”</span>` : ''}${c.mine ? `<span>${cls === 'ad' ? 'Học viên chọn' : 'Bạn chọn'}: <b>${A.esc(c.mine)}</b>${c.right ? ` · đáp án đúng: <b>${A.esc(c.right)}</b>` : ''}</span>` : ''}</span>` : ''),
     edit: (id, q) => mut((d) => { const e = d.list.find((x) => x.id === id); if (e) Object.assign(e, { skill: q.skill, text: q.text, files: q.files || e.files }); return e; }),
     leave: (id) => mut((d) => { const e = d.list.find((x) => x.id === id); if (e && ['wait', 'call'].includes(e.status)) { e.status = 'left'; e.endAt = Date.now(); e.endWhy = 'self'; } return e; }),
     /* Vào phòng: dùng Mentor theo buổi thì trừ 1 buổi. ZOOM: chỗ này gọi join() thật (xem cuối file) */
@@ -178,7 +187,24 @@
     callTo: (id, roomId) => mut((d) => { const e = d.list.find((x) => x.id === id); if (!e || e.status !== 'wait' || d.list.some((x) => x.room === roomId && ['in', 'call'].includes(x.status))) return null; e.status = 'call'; e.room = roomId; e.calls = (e.calls || 0) + 1; e.callAt = Date.now(); return e; }),
     remove: (id) => mut((d) => { const e = d.list.find((x) => x.id === id); if (e && ['wait', 'call'].includes(e.status)) { e.status = 'skip'; e.endAt = Date.now(); e.endWhy = 'mentor'; } return e; }),
     finishRoom: (roomId, next) => mut((d) => { const e = d.list.find((x) => x.room === roomId && (x.status === 'in' || (x.status === 'call' && x.fake))); if (e) finish(d, e, 'mentor'); return next ? callNext(d, roomId) : e; }),
-    answer: (id, text, by) => mut((d) => { const a = d.asks.find((x) => x.id === id); if (a) { a.answer = text; a.ansBy = by || ''; a.ansAt = Date.now(); a.status = 'ans'; a.seen = false; } return a; }),
+    /* Mentor trả lời: vào phần đang chờ (câu hỏi thêm mới nhất nếu có, không thì câu gốc) */
+    answer: (id, text, by) => mut((d) => { const a = d.asks.find((x) => x.id === id); if (a) { Object.assign(cur(a), { answer: text, ansBy: by || '', ansAt: Date.now() }); a.status = 'ans'; a.seen = false; } return a; }),
+    /* Học viên sửa, bổ sung, rút lại câu hỏi khi còn Chờ trả lời; đã có trả lời thì Hỏi thêm (nối tiếp chung một chuỗi) */
+    editAsk: (id, text) => mut((d) => { const a = d.asks.find((x) => x.id === id && x.me); if (a && a.status === 'new') { const c = cur(a); c.text = text; c.editedAt = Date.now(); } return a; }),
+    addTo: (id, text, files) => mut((d) => { const a = d.asks.find((x) => x.id === id && x.me); if (a && a.status === 'new') { const c = cur(a); (c.adds = c.adds || []).push({ text, files: files || [], at: Date.now() }); } return a; }),
+    withdraw: (id) => mut((d) => { const a = d.asks.find((x) => x.id === id && x.me); if (a && a.status === 'new') { if (a.more && a.more.length && !a.more[a.more.length - 1].answer) { a.more.pop(); a.status = 'ans'; } else { a.status = 'off'; a.offAt = Date.now(); } } return a; }),
+    followUp: (id, text, files) => mut((d) => { const a = d.asks.find((x) => x.id === id && x.me); if (a && a.status === 'ans') { (a.more = a.more || []).push({ text, files: files || [], at: Date.now() }); a.status = 'new'; a.seen = true; } return a; }),
+    cur: (a) => cur(a),
+    /* Chuỗi của một câu hỏi (dùng chung app và admin): dấu đã sửa, phần bổ sung, trả lời, các câu hỏi thêm.
+       ad: trang quản trị (phần đang chờ trả lời không in câu trả lời, vì ô trả lời nằm ở cột bên) */
+    threadHTML: (a, ad) => {
+      const E = A.esc, t = (v) => hm(v) + (A.dayKey(new Date(v)) === A.today() ? '' : ' ' + new Date(v).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' }));
+      const fl = (L) => (L && L.length ? `<span class="mq-files">${L.map((f) => `<span class="mq-file">${A.icon.clip(13)} ${E(f.name)}</span>`).join('')}</span>` : '');
+      const meta = (c) => (c.editedAt ? `<small class="mq-ed">Đã sửa lúc ${t(c.editedAt)}</small>` : '') + (c.adds || []).map((x) => `<div class="mq-add"><small>Bổ sung lúc ${t(x.at)}</small>${x.text ? `<p>${E(x.text)}</p>` : ''}${fl(x.files)}</div>`).join('');
+      const ans = (c, last) => (c.answer && !(ad && last) ? `<div class="mq-ans"><b>${E(c.ansBy || 'Mentor')} trả lời</b><p>${E(c.answer)}</p><small class="muted">${t(c.ansAt)}</small></div>` : '');
+      const M = a.more || [];
+      return meta(a) + ans(a, !M.length) + M.map((m, i) => `<div class="mq-more"><small>${ad ? 'Học viên hỏi thêm' : 'Bạn hỏi thêm'} lúc ${t(m.at)}</small><p>${E(m.text)}</p>${fl(m.files)}${meta(m)}</div>${ans(m, i === M.length - 1)}`).join('');
+    },
     seenAll: () => mut((d) => { d.asks.forEach((a) => { if (a.me && a.status === 'ans') a.seen = true; }); }),
     /* Ô Zoom. Bản demo chỉ mô phỏng khung gọi video.
        Bản thật (Zoom Meeting SDK, Component View nhúng trong trang):
@@ -194,6 +220,25 @@
      Thanh báo dính trên cùng màn hình (mọi trang), đếm ngược thời gian còn lại để vào phòng, kèm tiếng bíp và rung nhẹ (nếu máy cho phép).
      Bản thật: thêm thông báo đẩy (Web Push) để báo cả khi đã đóng app. */
   if (window.ITTS_ADMIN) return;
+  /* Bỏ sổ "Hỏi giáo viên" cũ (ghi chú cuối buổi, L.notes): câu đã ghi có nội dung chuyển thành câu hỏi bằng chữ gửi Mentor, không để mất.
+     Dòng chỉ có chỗ học mà chưa ghi gì (vd. "Phần 2 (Noticing), hoạt động 3: ") thì bỏ. Chạy một lần mỗi khi còn ghi chú cũ. */
+  const migrateNotes = () => {
+    if (!A.store) return;
+    const st = A.store.get(), Ls = st.lessons || {}, moved = []; let changed = false;
+    Object.keys(Ls).forEach((sid) => {
+      const L = Ls[sid]; if (!L || !Array.isArray(L.notes) || !L.notes.length) return;
+      const S = A.findSession && A.findSession(sid);
+      L.notes.forEach((n) => {
+        const t = String(n || '').trim(), m = t.match(/^(Phần \d+[^:]*):\s*(.*)$/), body = (m ? m[2] : t).trim();
+        if (body.length < 4) return;
+        moved.push({ skill: 'Ngữ pháp, từ vựng', text: body, ctx: { where: (S ? 'Buổi ' + S.no : '') + (m ? (S ? ' · ' : '') + m[1] : '') }, from: 'note' });
+      });
+      L.notes = []; changed = true;
+    });
+    if (!changed) return;
+    moved.forEach((q) => A.mq.ask(q)); A.store.save();
+  };
+  setTimeout(() => { try { migrateNotes(); } catch (e) { /* bỏ qua */ } }, 0);
   let bar = null, lastCall = '';
   const beep = () => { try { const C = new (window.AudioContext || window.webkitAudioContext)(), o = C.createOscillator(), g = C.createGain(); o.frequency.value = 880; g.gain.value = 0.08; o.connect(g); g.connect(C.destination); o.start(); setTimeout(() => { o.stop(); C.close(); }, 260); } catch (e) { /* không có âm thanh */ } try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) { /* bỏ qua */ } };
   const loop = () => {

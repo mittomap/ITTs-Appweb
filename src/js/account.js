@@ -185,14 +185,14 @@
   /* Mentor theo buổi (anh chốt 10/12: 120.000đ/buổi, combo 5 buổi giảm 10%); chấm 10 bài 1-1 / Mock test = PKG-06 */
   A.MENTOR_PRICE = 120000;
   A.MENTOR = [
-    { id: 'mt1', name: 'Buổi lẻ', qty: true, months: 0, sub: '120.000đ/buổi · dùng trong 6 tháng' },
-    { id: 'mt5', name: 'Combo 5 buổi', price: 540000, months: 0, sub: 'Giảm 10% · gốc 600.000đ · dùng trong 6 tháng', best: true },
+    { id: 'mt1', name: 'Buổi lẻ', qty: true, months: 0, sub: '120.000đ/buổi · mỗi buổi là một lượt gặp Mentor qua Zoom trong app · dùng trong 6 tháng' },
+    { id: 'mt5', name: 'Combo 5 buổi', price: 540000, months: 0, sub: 'Giảm 10% · gốc 600.000đ · 5 lượt gặp Mentor qua Zoom · dùng trong 6 tháng', best: true },
     { id: 'combo', name: 'Chấm Mock test 1-1 (10 bài)', price: 2000000, months: 0, sub: 'Chấm và chữa full đề Viết, Nói cùng giáo viên' }
   ];
-  /* Mentor không giới hạn theo tháng: hỏi bài và chữa bài ngắn (chấm full đề Viết, Nói là gói Chấm Mock test). Mua riêng thì tính từ ngày mua */
+  /* Mentor không giới hạn theo tháng: hỏi bài và chữa bài ngắn qua hàng chờ Zoom trong app, không giới hạn số lượt (chấm full đề Viết, Nói là gói Chấm Mock test). Mua riêng thì tính từ ngày mua */
   A.MENTOR_MONTHLY = [
-    { id: 'mu1', name: 'Không giới hạn 1 tháng', sub: 'Hỏi bài và chữa bài ngắn với Mentor, không giới hạn số lần', price: 500000 },
-    { id: 'mu3', name: 'Không giới hạn 3 tháng', sub: '450.000đ/tháng · tiết kiệm 150.000đ', price: 1350000, best: true }
+    { id: 'mu1', name: 'Không giới hạn 1 tháng', sub: 'Hỏi bài, chữa bài ngắn với Mentor qua Zoom trong giờ trực, không giới hạn số lượt', price: 500000 },
+    { id: 'mu3', name: 'Không giới hạn 3 tháng', sub: '450.000đ/tháng · tiết kiệm 150.000đ · không giới hạn số lượt gặp Mentor', price: 1350000, best: true }
   ];
   A.mentor = () => {
     const st = store.get();
@@ -239,7 +239,7 @@
   };
 
   /* Nút mở trang Hỏi Mentor (xếp hàng gặp Mentor qua Zoom) trên ô Mentor đang dùng được */
-  const mqAct = () => (A.MENTOR_ROOM && A.MENTOR_ROOM.on === false ? '' : `<a class="btn btn-sm b-r lim-act" href="#/hoi-mentor">${icon.video(16)} Hỏi Mentor</a>`);
+  const mqAct = () => (A.MENTOR_ROOM && A.MENTOR_ROOM.on === false ? '' : `<a class="btn btn-sm b-r lim-act" href="#/hoi-mentor" data-tour-at="mentor-go">${icon.video(16)} Hỏi Mentor</a>`);
   /* Từng loại thời hạn: App · Mentor không giới hạn · Mentor theo buổi · Module */
   const limits = () => {
     const a = A.account(), M = A.mentor(), mods = Object.keys(store.get().modules || {}).filter((k) => store.get().modules[k] && A.MODULES[k]);
@@ -253,6 +253,11 @@
   };
   const limitRow = (x) => `<div class="lim${x.warn ? ' warn' : ''}${x.muted ? ' mute' : ''}"><span class="lim-ic" aria-hidden="true">${x.ic}</span><div class="lim-tx"><small>${x.name}</small><b>${x.val}</b><span>${x.sub}</span>${x.pct != null ? `<i class="lim-bar"><i style="width:${x.pct}%"></i></i>` : ''}${x.act || ''}</div></div>`;
 
+  /* Ô gói Mentor (không giới hạn: còn bao nhiêu ngày, hạn; theo buổi: còn mấy buổi) cho đầu trang Hỏi Mentor: cùng kiểu ô thời hạn ở Hồ sơ, bỏ nút Hỏi Mentor vì đang ở đúng trang */
+  A.mentorLimits = () => {
+    const L = limits().filter((x) => x.tab === 'mentor').map((x) => Object.assign({}, x, { act: /data-mentorstart/.test(x.act || '') ? x.act : '' }));
+    return `<div class="lims mq-lims" style="--cols:${L.length}">${L.map(limitRow).join('')}</div>`;
+  };
   /* Lưới ô thời hạn: số cột theo số ô và bề ngang khung (5 ô: 5 cột khi rộng, 3 + 2 khi vừa) để không còn một ô nằm lẻ ở hàng cuối */
   const limsGrid = () => { const L = limits(), n = L.length, w = n <= 5 ? n : n % 4 === 0 || n % 4 === 3 ? 4 : 3, m = n <= 3 ? n : n === 4 ? 2 : n <= 6 ? 3 : 4; return `<div class="lims-w"><div class="lims" style="--cols:${w};--cols-m:${m}">${L.map(limitRow).join('')}</div></div>`; };
   /* Thẻ trên Trang chủ */
@@ -393,25 +398,6 @@
         : cur === 'mentor' ? (mmode === 'month' ? { mentor: pickOf.month } : pickOf.mentor === 'combo' ? { grade: true } : { mentor: pickOf.mentor, qty })
           : { mods: [...modSel].filter((id) => !A.modOwned(id)) });
     });
-  };
-  /* Gợi ý gói Mentor sau khi học viên ghi câu hỏi cho giáo viên (Tự đánh giá cuối buổi, nút Hỏi giáo viên trong bài).
-     Chưa có Mentor không giới hạn còn hạn: mời chọn gói. Đang có: xác nhận câu hỏi đã gửi Mentor.
-     Mỗi ngày hiện tối đa 1 lần; các lần sau chỉ báo nhanh. */
-  A.mentorUpsell = (n) => {
-    const st = store.get(), today = d0(Date.now()).getTime(), M = A.mentor(), on = M.unl && M.uLeft > 0;
-    if (st.mentorAskDay === today) return false;
-    st.mentorAskDay = today; store.save();
-    let pick = 'mu3';
-    const opts = A.MENTOR_MONTHLY.concat(A.MENTOR.filter((m) => m.id === 'mt5'));
-    const row = (o) => `<label class="sh-opt${pick === o.id ? ' on' : ''}"><input type="radio" name="mup" value="${o.id}" ${pick === o.id ? 'checked' : ''}><span class="sh-tx"><b>${esc('Mentor ' + o.name.toLowerCase())}${o.best && o.id !== 'mt5' ? A.bestMark() : ''}</b><small>${o.sub}</small></span><span class="sh-price">${A.money(o.price)}</span></label>`;
-    const onCh = (e) => { if (e.target.name !== 'mup') return; pick = e.target.value; document.querySelectorAll('.mup-list .sh-opt').forEach((l) => l.classList.toggle('on', l.querySelector('input').value === pick)); };
-    document.addEventListener('change', onCh);
-    const q = n ? `<b>${n} câu hỏi</b> của bạn` : 'Câu hỏi của bạn';
-    const html = on
-      ? `<div class="mup-ok">${icon.check(16)} ${q} đã được lưu. Bạn đang có Mentor không giới hạn, còn <b>${M.uLeft} ngày</b> (đến ${A.fmtDate(M.uEnd)}). Gửi câu hỏi cho Mentor hoặc xếp hàng gặp Mentor qua Zoom ở trang <a href="#/hoi-mentor">Hỏi Mentor</a>.</div><p class="cb-sub">Muốn Mentor đồng hành lâu hơn? Gia hạn sớm để không bị gián đoạn.</p><div class="sh-list mup-list">${opts.map(row).join('')}</div>`
-      : `<p class="cb-sub">${q} đã được lưu. Mentor sẽ giải đáp từng câu khi bạn có gói Mentor: hỏi bài, chữa bài Viết và Nói, theo sát lộ trình của bạn.</p><div class="sh-list mup-list">${opts.map(row).join('')}</div><p class="sh-note">Gói Mentor theo tháng hỏi không giới hạn. Có thể xem thêm gói khác ở bước sau.</p>`;
-    return A.dialog({ cls: 'dlg-shop dlg-mup', art: `<div class="mup-head">${A.cam ? A.cam(on ? 'win' : 'hi', 64) : ''}<div class="cb-badge">${icon.chat(14)} Mentor đồng hành</div></div>`, title: on ? 'Đã lưu câu hỏi của bạn' : 'Để được hỗ trợ tốt hơn, hãy chọn đồng hành cùng Mentor', html, ok: on ? 'Gia hạn Mentor' : 'Chọn gói Mentor', cancel: on ? 'Đóng' : 'Để sau' })
-      .then((ok) => { document.removeEventListener('change', onCh); if (ok) A.showShop('mentor', pick); return true; });
   };
   A.showRenew = () => A.showShop('app');
   A.appActive = () => A.account().left > 0;

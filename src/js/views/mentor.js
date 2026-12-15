@@ -11,11 +11,51 @@
   const when = (t) => A.mq.hm(t) + (A.dayKey(new Date(t)) === A.today() ? '' : ', ' + new Date(t).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' }));
   const files = (L) => (L && L.length ? `<span class="mq-files">${L.map((f) => `<span class="mq-file">${icon.clip(13)} ${esc(f.name)}</span>`).join('')}</span>` : '');
 
-  /* Câu đã ghi khi học (ô Hỏi giáo viên trong bài, trang Tự đánh giá): gợi ý chép vào câu hỏi */
-  const lessonNotes = () => {
-    const L = (A.store.get().lessons) || {}, out = [];
-    Object.keys(L).forEach((sid) => (L[sid].notes || []).forEach((n) => { const t = String(n || '').trim(); if (t.length > 3) out.push({ sid, t }); }));
-    return out.slice(-3).reverse();
+  const C0 = () => A.mq.cfg();
+  /* Kỹ năng gợi ý theo tên phần học (học viên không phải chọn lại) */
+  const skillOf = (n) => { const t = String(n || '').toLowerCase(), sk = C0().skills || []; const g = /read|đọc/.test(t) ? 'Đọc' : /listen|nghe/.test(t) ? 'Nghe' : /writ|viết/.test(t) ? 'Viết' : /speak|nói|pronun|phát âm/.test(t) ? 'Nói' : 'Ngữ pháp, từ vựng'; return sk.includes(g) ? g : sk[0] || g; };
+
+  /* Hộp "Hỏi Mentor câu này" (nút trong bài học, Sổ câu sai, Tự đánh giá): kèm sẵn chỗ đang học, câu, đáp án học viên chọn.
+     Có gói: Gửi câu hỏi (bằng chữ) hoặc Xếp hàng gặp Zoom khi đang trong giờ trực.
+     Chưa có gói: lời mời mua gói ngay trong hộp, kèm số câu hỏi thử miễn phí (A.MENTOR_ROOM.freeAsks, sửa trong admin). */
+  A.mentorAsk = (x) => {
+    x = x || {};
+    const C = C0(), ctx = { where: x.where || '', q: String(x.q || '').replace(/\s+/g, ' ').trim().slice(0, 300), mine: x.mine || '', right: x.right || '' };
+    const skill = x.skill || skillOf(x.part), R = A.mq.right(), free = A.mq.freeLeft(), d = A.mq.read(), queued = !!A.mq.mine(d);
+    const zoom = R.ok && C.on !== false && !!A.mq.nowSlot() && !queued, canSend = R.ok || free > 0;
+    let text = '';
+    const box = `<div class="mqa-ctx">${A.mq.ctxHTML(ctx)}</div>`;
+    const inp = canSend ? `<label class="vh" for="mqa-text">Câu hỏi của bạn</label><textarea id="mqa-text" class="write" rows="3" maxlength="800" placeholder="${esc(C.qPh || '')}"></textarea><p class="mq-err" id="mqa-err" role="alert" hidden></p>` : '';
+    const buy = R.ok ? '' : `<div class="mqa-buy">${icon.chat(16)}<span>${R.pend ? 'Bạn có Mentor không giới hạn chưa bắt đầu. Mở trang Hỏi Mentor và bấm Bắt đầu Mentor để dùng.' : esc(C.qBuy || '') + (free > 0 ? ` Bạn được gửi thử miễn phí <b>${free} câu hỏi bằng chữ</b>.` : ' Bạn đã dùng hết câu hỏi thử miễn phí.')}</span></div>`;
+    const use = R.ok ? `<p class="muted mqa-use">${R.unl ? `Mentor không giới hạn, còn ${R.M.uLeft} ngày.` : `Bạn còn ${R.left} buổi Mentor. Gửi bằng chữ không trừ buổi, vào phòng Zoom trừ 1 buổi.`}${queued ? ' Bạn đang trong hàng chờ Zoom, câu này gửi bằng chữ.' : !zoom && C.on !== false ? ' Ngoài giờ trực, Mentor trả lời bằng chữ trong ca kế tiếp.' : ''}</p>` : '';
+    const btns = R.ok ? `<button class="btn ${zoom ? 'b-o' : 'b-r'}" data-dlg="send">${icon.chat(16)} Gửi câu hỏi</button>${zoom ? `<button class="btn b-r" data-dlg="zoom">${icon.video(16)} Xếp hàng gặp Zoom</button>` : ''}`
+      : R.pend ? '<button class="btn b-r" data-dlg="page">Mở Hỏi Mentor</button>'
+        : `${free > 0 ? `<button class="btn b-o" data-dlg="send">${icon.chat(16)} Gửi thử miễn phí</button>` : ''}<button class="btn b-r" data-dlg="shop">Chọn gói Mentor</button>`;
+    const onIn = (e) => { if (e.target.id === 'mqa-text') text = e.target.value; };
+    const guard = (e) => { const b = e.target.closest && e.target.closest('.dlg-mqa [data-dlg="send"],.dlg-mqa [data-dlg="zoom"]'); if (!b || text.trim().length >= 5) return; e.stopPropagation(); e.preventDefault(); const m = document.getElementById('mqa-err'); if (m) { m.hidden = false; m.textContent = 'Ghi thêm chỗ bạn chưa hiểu (ít nhất vài chữ) để Mentor trả lời đúng ý.'; } const t = document.getElementById('mqa-text'); if (t) t.focus(); };
+    document.addEventListener('input', onIn); document.addEventListener('click', guard, true);
+    setTimeout(() => { const t = document.getElementById('mqa-text'); if (t) t.focus(); }, 60);
+    return A.dialog({ cls: 'dlg-mqa', art: `<div class="mup-head">${A.cam ? A.cam(R.ok ? 'hi' : 'think', 56) : ''}<div class="cb-badge">${icon.chat(14)} Hỏi Mentor</div></div>`, title: x.title || 'Hỏi Mentor câu này',
+      html: `${box}${inp}${buy}${use}<div class="dlg-acts mqa-acts">${btns}</div>` }).then((v) => {
+      document.removeEventListener('input', onIn); document.removeEventListener('click', guard, true);
+      const q = { skill, text: text.trim(), files: [], ctx, from: 'lesson' };
+      if (v === 'send') { A.mq.ask(Object.assign(q, { trial: !R.ok })); if (!R.ok) A.mq.useFree(); A.toast('Đã gửi câu hỏi cho Mentor. Câu trả lời hiện ở trang Hỏi Mentor'); }
+      else if (v === 'zoom') { const r = A.mq.join(q); if (r.err) A.toast(r.err); else { A.toast('Đã xếp hàng. Đến lượt app sẽ báo'); location.hash = '#/hoi-mentor'; } }
+      else if (v === 'shop') { try { sessionStorage.setItem(DK, JSON.stringify({ skill, text: (ctx.where ? ctx.where + (ctx.q ? ': ' + ctx.q : '') + '\n' : '') + text.trim(), files: [] })); } catch (e) { /* bỏ qua */ } A.showShop('mentor'); }
+      else if (v === 'page') location.hash = '#/hoi-mentor';
+      return v;
+    });
+  };
+
+  /* Hộp sửa, bổ sung, hỏi thêm một câu hỏi đã gửi (cùng kiểu hộp Hỏi Mentor câu này) */
+  const textDlg = (title, val, withFile, ok) => {
+    let text = val || ''; const fl = [];
+    const onIn = (e) => { if (e.target.id === 'mqk-text') text = e.target.value; };
+    const onCh = (e) => { if (!e.target.matches || !e.target.matches('[data-mqkfile]')) return; [...(e.target.files || [])].filter((f) => f.size <= 10 * 1048576).slice(0, 3 - fl.length).forEach((f) => fl.push({ name: f.name, size: f.size, type: f.type })); const o = document.getElementById('mqk-files'); if (o) o.innerHTML = fl.map((f) => `<span class="mq-file">${icon.clip(13)} ${esc(f.name)}</span>`).join(''); };
+    document.addEventListener('input', onIn); document.addEventListener('change', onCh);
+    setTimeout(() => { const t = document.getElementById('mqk-text'); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }, 60);
+    return A.dialog({ cls: 'dlg-mqa', title, html: `<label class="vh" for="mqk-text">${esc(title)}</label><textarea id="mqk-text" class="write" rows="4" maxlength="800">${esc(val || '')}</textarea>${withFile ? `<div class="mq-att"><span id="mqk-files" class="mq-files"></span><label class="btn btn-sm b-o mq-pick">${icon.clip(16)} Đính kèm<input type="file" class="vh" data-mqkfile multiple accept="image/*,.pdf,.doc,.docx"></label></div>` : ''}`, ok, cancel: 'Hủy' })
+      .then((v) => { document.removeEventListener('input', onIn); document.removeEventListener('change', onCh); return v ? { text: text.trim(), files: fl } : null; });
   };
 
   A.views.mentor = () => {
@@ -42,12 +82,11 @@
 
     /* ---------- Ô ghi câu hỏi ---------- */
     const form = (live, d) => {
-      const R = A.mq.right(), sk = C().skills || [], N = lessonNotes(), est = live ? A.mq.estimate(d) : null;
+      const R = A.mq.right(), sk = C().skills || [], est = live ? A.mq.estimate(d) : null;
       const use = !live ? '' : R.unl ? `Lượt này dùng Mentor không giới hạn của bạn (còn ${R.M.uLeft} ngày).` : `Vào phòng là trừ 1 buổi Mentor. Bạn còn ${R.left} buổi.`;
       return `<div class="stack mq-form">
         <div class="field"><span class="mq-lb" id="mq-sk-l">Bạn cần hỏi về</span><div class="filters mq-sk" role="group" aria-labelledby="mq-sk-l">${sk.map((s) => `<button type="button" data-mqsk="${esc(s)}" aria-pressed="${F.skill === s}">${esc(s)}</button>`).join('')}</div></div>
-        <div class="field"><label for="mq-text">Câu hỏi của bạn</label><textarea id="mq-text" data-mq="text" rows="4" maxlength="800" placeholder="${esc(C().askPh || '')}">${esc(F.text)}</textarea>
-          ${N.length ? `<div class="mq-notes"><small class="muted">Câu bạn đã ghi khi học, bấm để chép vào:</small>${N.map((n, i) => `<button type="button" class="mq-note" data-mqnote="${i}">${esc(n.t.length > 70 ? n.t.slice(0, 70) + '…' : n.t)}</button>`).join('')}</div>` : ''}</div>
+        <div class="field"><label for="mq-text">Câu hỏi của bạn</label><textarea id="mq-text" data-mq="text" rows="4" maxlength="800" placeholder="${esc(C().askPh || '')}">${esc(F.text)}</textarea></div>
         <div class="field"><span class="mq-lb">Đính kèm bài làm <small class="muted">(ảnh, PDF hoặc Word, tối đa 3 tệp, mỗi tệp dưới 10 MB)</small></span>
           <div class="mq-att">${F.files.map((f, i) => `<span class="mq-file">${icon.clip(13)} ${esc(f.name)} <small class="muted">${kb(f.size)}</small><button type="button" class="ib mq-fx" data-mqrm="${i}" aria-label="Bỏ tệp ${esc(f.name)}">${icon.x(14)}</button></span>`).join('')}
           ${F.files.length < 3 ? `<label class="btn btn-sm b-o mq-pick">${icon.clip(16)} Chọn tệp<input type="file" class="vh" data-mqfile multiple accept="image/*,.pdf,.doc,.docx"></label>` : ''}</div></div>
@@ -77,7 +116,7 @@
         <div class="mq-pos"><div class="mq-big"><small>Bạn đứng thứ</small><b data-mq-pos>${E.pos}</b></div><div class="mq-pos-tx"><b data-mq-est>${E.mins ? 'Dự kiến vào phòng khoảng ' + A.mq.hm(E.start) + ', còn chừng ' + E.mins + ' phút' : 'Sắp tới lượt bạn'}</b>
           <p class="muted">Bạn cứ học tiếp ở trang khác. Đến lượt, app hiện thanh báo trên mọi trang và kêu bíp. Bạn có ${+C().callSecs || 60} giây để bấm Vào phòng, Mentor gọi tối đa ${+C().maxCalls || 2} lần.</p></div></div>
         ${late ? `<div class="mq-warn">${icon.clock(16)} <span>Có thể hết ca (${A.mq.hm(S.end)}) trước khi tới lượt bạn. Khi đó câu hỏi tự chuyển thành câu hỏi bằng chữ, Mentor trả lời trong ca kế tiếp.</span></div>` : ''}
-        <div class="mq-q"><span class="tag t-blu">${esc(e.skill)}</span><p>${esc(e.text)}</p>${files(e.files)}</div>
+        <div class="mq-q"><span class="tag t-blu">${esc(e.skill)}</span>${A.mq.ctxHTML(e.ctx)}<p>${esc(e.text)}</p>${files(e.files)}</div>
         <div class="row" style="justify-content:flex-start;gap:8px"><button class="btn b-o btn-sm" data-mqa="edit">${icon.pen(16)} Sửa câu hỏi</button><button class="btn b-o btn-sm" data-mqa="leave">Rời hàng chờ</button></div></section>`;
     };
     const callCard = (e) => {
@@ -96,14 +135,14 @@
           <button class="mq-z-b${cam ? '' : ' off'}" data-mqa="cam" aria-pressed="${cam}">${cam ? icon.video(20) : icon.videoOff(20)}<small>${cam ? 'Tắt camera' : 'Bật camera'}</small></button>
           <button class="mq-z-b end" data-mqa="end">${icon.phoneOff(20)}<small>Rời phòng</small></button></div>
         <p class="mq-z-note">Bản demo: khung gọi Zoom mô phỏng. Bản chính thức nhúng phòng Zoom thật vào đúng chỗ này.</p></section>
-        <section class="card pad mq-q"><div class="eyebrow">Câu hỏi bạn đã gửi</div><span class="tag t-blu">${esc(e.skill)}</span><p>${esc(e.text)}</p>${files(e.files)}</section>`;
+        <section class="card pad mq-q"><div class="eyebrow">Câu hỏi bạn đã gửi</div><span class="tag t-blu">${esc(e.skill)}</span>${A.mq.ctxHTML(e.ctx)}<p>${esc(e.text)}</p>${files(e.files)}</section>`;
     };
     const noRight = (R) => `<section class="card empty mq-buy" data-tour-at="mq-main">${A.cam('think', 80)}<h2>Hỏi Mentor dành cho học viên có gói Mentor</h2>
       <p class="muted">${R.pend ? 'Bạn đang có Mentor không giới hạn chưa bắt đầu. Bấm Bắt đầu Mentor để dùng ngay.' : 'Bạn chưa có gói Mentor còn hạn hoặc đã dùng hết buổi Mentor. Chọn gói theo buổi hoặc theo tháng để xếp hàng gặp Mentor qua Zoom và gửi câu hỏi bằng chữ.'}</p>
       ${R.pend ? '<button class="btn b-r" data-mentorstart>Bắt đầu Mentor</button>' : '<button class="btn b-r" data-shop="mentor">Chọn gói Mentor</button>'}</section>`;
     const main = (d) => {
       const R = A.mq.right(), e = A.mq.mine(d), S = A.mq.nowSlot();
-      if (C().on === false) return `<section class="card empty" data-tour-at="mq-main">${A.cam('sad', 72)}<p class="muted">Hỏi Mentor qua Zoom đang tạm dừng. Bạn vẫn hỏi được bằng nút Hỏi giáo viên trong bài học.</p></section>`;
+      if (C().on === false) return `<section class="card empty" data-tour-at="mq-main">${A.cam('sad', 72)}<p class="muted">Hỏi Mentor qua Zoom đang tạm dừng. Bạn vẫn gửi câu hỏi bằng chữ được: bấm Hỏi Mentor câu này ngay trong bài học.</p></section>`;
       if (e && e.status === 'in') return roomCard(e);
       if (e && e.status === 'call') return callCard(e);
       if (e) return waitCard(d, e);
@@ -113,8 +152,10 @@
 
     /* ---------- Câu hỏi bằng chữ và các lượt đã gặp ---------- */
     const history = (d) => {
-      const asks = d.asks.filter((a) => a.me).map((a) => ({ t: a.at, h: `<li class="mq-h"><div class="row"><span class="tag t-blu">${esc(a.skill || 'Câu hỏi')}</span>${a.status === 'ans' ? '<span class="tag t-grn">Đã trả lời</span>' : '<span class="tag t-amb">Chờ trả lời</span>'}</div>
-        <p>${esc(a.text)}</p>${files(a.files)}<small class="muted">Gửi ${when(a.at)}${a.from === 'queue' ? ' · chuyển từ hàng chờ khi hết ca' : ''}</small>${a.answer ? `<div class="mq-ans"><b>${esc(a.ansBy || 'Mentor')} trả lời</b><p>${esc(a.answer)}</p><small class="muted">${when(a.ansAt)}</small></div>` : ''}</li>` }));
+      const asks = d.asks.filter((a) => a.me).map((a) => ({ t: a.at, h: `<li class="mq-h"><div class="row"><span class="tag t-blu">${esc(a.skill || 'Câu hỏi')}</span>${a.status === 'ans' ? '<span class="tag t-grn">Đã trả lời</span>' : a.status === 'off' ? '<span class="tag t-gray">Đã rút lại</span>' : '<span class="tag t-amb">Chờ trả lời</span>'}</div>
+        ${A.mq.ctxHTML(a.ctx)}<p>${esc(a.text)}</p>${files(a.files)}${A.mq.threadHTML(a)}<small class="muted">Gửi ${when(a.at)}${a.from === 'queue' ? ' · chuyển từ hàng chờ khi hết ca' : a.from === 'note' ? ' · chuyển từ sổ hỏi giáo viên cũ' : a.trial ? ' · câu hỏi thử miễn phí' : ''}</small>
+        ${a.status === 'new' ? `<div class="row mq-hacts"><button class="btn btn-sm b-o" data-mqk="edit|${esc(a.id)}">${icon.pen(15)} Sửa</button><button class="btn btn-sm b-o" data-mqk="add|${esc(a.id)}">${icon.plus ? icon.plus(15) : ''} Bổ sung</button><button class="btn btn-sm b-o" data-mqk="off|${esc(a.id)}">Rút lại</button></div>`
+          : a.status === 'ans' ? `<div class="row mq-hacts"><button class="btn btn-sm b-o" data-mqk="more|${esc(a.id)}">${icon.chat(15)} Hỏi thêm</button></div>` : ''}</li>` }));
       const turns = d.list.concat(d.hist).filter((e) => e.me && ['done', 'skip'].includes(e.status)).map((e) => { const r = A.mq.rooms().find((x) => x.id === e.room) || {}; return { t: e.endAt || e.at, h: `<li class="mq-h"><div class="row"><span class="tag t-blu">${esc(e.skill || '')}</span>${e.status === 'done' ? `<span class="tag t-grn">${icon.video(13)} Đã gặp ${esc(A.mq.mentorOf(r).name)}</span>` : '<span class="tag t-gray">Lỡ lượt</span>'}</div><p>${esc(e.text)}</p><small class="muted">${esc(r.name || '')} · ${when(e.inAt || e.at)}</small></li>` }; });
       const all = asks.concat(turns).sort((a, b) => b.t - a.t);
       return `<section class="stack" data-tour-at="mq-asks"><div class="sec-h"><h2>Câu hỏi và các lượt của bạn</h2></div>${all.length ? `<ul class="card pad mq-hist">${all.map((x) => x.h).join('')}</ul>` : `<div class="card empty"><p class="muted">Chưa có câu hỏi nào. Câu hỏi bằng chữ, câu trả lời của Mentor và các lượt bạn đã gặp Mentor sẽ hiện ở đây.</p></div>`}</section>`;
@@ -139,7 +180,7 @@
         const d = A.mq.read(); sig = state(d);
         if (d.asks.some((a) => a.me && a.status === 'ans' && !a.seen)) setTimeout(() => A.mq.seenAll(), 0);
         return `<section class="card pad stack mq-head" data-tour-at="mq-status"><div class="v-head">${A.cam('hi', 72)}<div><div class="eyebrow">Mentor trực tuyến qua Zoom</div><h2 style="font-size:24px">Hỏi Mentor</h2><p class="muted">${esc(C().intro || '')}</p></div></div>
-          <div class="mq-now">${statusLine()}</div><div class="mq-rooms" id="mq-rooms">${roomsHTML(d)}</div></section>
+          ${A.mentorLimits ? A.mentorLimits() : ''}<div class="mq-now">${statusLine()}</div><div class="mq-rooms" id="mq-rooms">${roomsHTML(d)}</div></section>
           ${main(d)}${history(d)}${howto()}${demoBar()}`;
       },
       guard() { const e = A.mq.mine(A.mq.read()); return e && e.status === 'in' ? 'Bạn đang trong phòng với Mentor. Rời trang này thì khung gọi đóng lại, lượt vẫn tiếp tục tính giờ.' : null; },
@@ -167,7 +208,15 @@
       onClick(b) {
         if (b.dataset.mqsk != null) { F.skill = b.dataset.mqsk; err = ''; keep(F); return true; }
         if (b.dataset.mqrm != null) { F.files.splice(+b.dataset.mqrm, 1); keep(F); return true; }
-        if (b.dataset.mqnote != null) { const n = lessonNotes()[+b.dataset.mqnote]; if (n) { F.text = (F.text.trim() ? F.text.trim() + '\n' : '') + n.t; keep(F); } return true; }
+        if (b.dataset.mqk) {
+          const [k, id] = b.dataset.mqk.split('|'), q = A.mq.read().asks.find((x) => x.id === id); if (!q) return;
+          const c = A.mq.cur(q), done = () => A.rerenderView();
+          if (k === 'edit') textDlg('Sửa câu hỏi', c.text, false, 'Lưu').then((r) => { if (r && r.text.length >= 5) { A.mq.editAsk(id, r.text); A.toast('Đã sửa. Mentor thấy dấu Đã sửa'); done(); } else if (r) A.toast('Câu hỏi cần ít nhất vài chữ'); });
+          if (k === 'add') textDlg('Bổ sung câu hỏi', '', true, 'Gửi bổ sung').then((r) => { if (r && (r.text || r.files.length)) { A.mq.addTo(id, r.text, r.files); A.toast('Đã gửi phần bổ sung'); done(); } });
+          if (k === 'more') textDlg('Hỏi thêm Mentor', '', true, 'Gửi câu hỏi thêm').then((r) => { if (r && r.text.length >= 5) { A.mq.followUp(id, r.text, r.files); A.toast('Đã gửi. Câu hỏi thêm nằm chung chuỗi với câu trả lời'); done(); } else if (r) A.toast('Câu hỏi cần ít nhất vài chữ'); });
+          if (k === 'off') A.dialog({ title: 'Rút lại câu hỏi?', html: `<p class="muted">${q.more && q.more.length ? 'Câu hỏi thêm này sẽ bị bỏ, phần đã trả lời vẫn giữ.' : 'Mentor sẽ không thấy câu hỏi này nữa.'}</p>`, ok: 'Rút lại', cancel: 'Giữ lại', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.mq.withdraw(id); A.toast('Đã rút lại câu hỏi'); done(); } });
+          return;
+        }
         if (b.dataset.mqforce != null) { A.mq.setForce(b.dataset.mqforce); A.mq.read(); return true; }
         const a = b.dataset.mqa; if (!a) return;
         const d = A.mq.read(), e = A.mq.mine(d);

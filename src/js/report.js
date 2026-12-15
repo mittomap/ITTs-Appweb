@@ -12,9 +12,9 @@
   /* where: nhãn cho người đọc; key + path: vị trí nội dung để trang quản trị mở đúng chỗ; ask: cho nhập số câu */
   A.reportBtn = (o, cls) => `<button type="button" class="rp-btn${cls ? ' ' + cls : ''}" data-report='${A.esc(JSON.stringify(o))}' aria-label="Phản ánh lỗi: ${A.esc(o.where)}" title="Phản ánh lỗi nội dung">${FLAG()}<span>Phản ánh</span></button>`;
 
-  /* Nút "Hỏi giáo viên": cùng kiểu với "Phản ánh", icon bong bóng hỏi đáp. attrs: thuộc tính data-* để màn hình tự xử lý bấm */
-  const ASK = (s = 15) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M10 9.6a2.1 2.1 0 1 1 2.6 2c-.4.1-.6.5-.6.9v.6"/><path d="M12 15.9h.01"/></svg>`;
-  A.askBtn = (attrs, cls) => `<button type="button" class="rp-btn ask-btn${cls ? ' ' + cls : ''}" ${attrs} aria-label="Hỏi giáo viên câu này" title="Ghi câu này vào sổ hỏi giáo viên">${ASK()}<span>Hỏi giáo viên</span></button>`;
+  /* Nút "Hỏi Mentor câu này" (thay nút Hỏi giáo viên cũ): nút viên thuốc có viền, màu nhấn, line icon bong bóng chat; đứng cạnh Phản ánh trên câu hỏi.
+     Chữ trên nút sửa trong admin (Khung giờ, phòng & mentor › Chữ trên nút hỏi trong bài học). attrs: thuộc tính data-* để màn hình tự xử lý bấm */
+  A.askBtn = (attrs, cls) => { const t = ((A.mq && A.mq.cfg()) || A.MENTOR_ROOM || {}).qBtn || 'Hỏi Mentor câu này'; return `<button type="button" class="btn btn-sm b-r ask-btn${cls ? ' ' + cls : ''}" ${attrs} data-tour-at="ask-mentor" aria-label="${A.esc(t)}">${A.icon.chat(15)}<span class="ask-l">${A.esc(t)}</span><span class="ask-s" aria-hidden="true">Hỏi Mentor</span></button>`; };
 
   /* Nháp phản ánh theo vị trí: lỡ đóng hộp thoại hay tải lại trang, mở lại đúng chỗ đó vẫn còn chữ đã gõ */
   const DK = 'itts-report-draft';
