@@ -62,8 +62,8 @@ function findAt(spec) {
       await p.evaluate(() => document.querySelectorAll('[data-t="hide"]').forEach((x) => x.offsetParent && x.click())); await p.waitForTimeout(250);
       for (const c of [].concat(sh.click || [])) { try { await p.locator(c).first().click({ timeout: 4000 }); } catch (e) { console.log(`  [${pg.id}] không bấm được ${c}`); } await p.waitForTimeout(800); }
       if (sh.scroll) { await p.evaluate(([f, s]) => { const el = new Function('return ' + f)()(s) || document.querySelector(/^[\w-]+$/.test(s) ? `[data-tour-at="${s}"]` : s.replace(/^css:/, '')); if (el) { el.scrollIntoView({ block: 'start' }); scrollBy(0, -90); } }, [findAt.toString(), sh.scroll]); await p.waitForTimeout(300); }
-      /* Mục menu admin nằm dưới khung nhìn: cuộn menu tới mục đó (menu cuộn riêng, trang không đổi) */
-      await p.evaluate((ats) => ats.map((a) => a.replace(/^\d+\|/, '')).filter((a) => /^m-/.test(a)).forEach((a) => { const el = document.querySelector(`[data-tour-at="${a}"]`); if (el) { const r = el.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) el.scrollIntoView({ block: 'center' }); } }), ats);
+      /* Mục menu admin nằm trong nhóm đang đóng thì mở nhóm (A.admReveal); nằm dưới khung nhìn thì cuộn menu tới mục đó */
+      await p.evaluate((ats) => ats.map((a) => a.replace(/^\d+\|/, '')).filter((a) => /^m-/.test(a)).forEach((a) => { if (window.App && window.App.admReveal) window.App.admReveal(a); const el = document.querySelector(`[data-tour-at="${a}"]`); if (el) { const r = el.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) el.scrollIntoView({ block: 'center' }); } }), ats);
       const vw = VP[sh.vp].width, vh = sh.h || VP[sh.vp].height;
       const clip = sh.clip || { x: 0, y: 0, width: vw, height: vh };
       const marks = await p.evaluate(([f, ats, C, g]) => {

@@ -295,7 +295,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 ## Quản trị
 
 ### 22. Trang quản trị
-- **Mô tả:** `admin.html`. Nhóm mục (sắp lại 15/12/2026, xem mục Bố cục admin mới ở cuối file): Hôm nay, Việc cần xử lý, Khóa học & đề, Module & từ vựng, Bán hàng, Mentor, Lịch thi, Trải nghiệm học viên, Website giới thiệu, Cài đặt, Trợ giúp.
+- **Mô tả:** `admin.html`. Nhóm mục (sắp lại 15/12/2026, xem mục Bố cục admin mới ở cuối file): Bảng điều khiển, Việc cần xử lý, Khóa học & đề, Module & từ vựng, Bán hàng, Mentor, Lịch thi, Trải nghiệm học viên, Cài đặt, Trợ giúp.
 - **File chính:** `src/admin/admin.js`, `admin.css`, `guard.js` (bảng lỗi thay cho trang trắng), `flag.js` / `flag-standalone.js`.
 - **Dữ liệu:** `itts-admin-draft` (bản nháp nội dung), `itts-admin-log` (lịch sử), `itts-admin-pub` (bản đã đánh dấu xuất bản), `itts-admin-preview` (bật xem trước bản nháp trên app cùng máy).
 - **Mỗi loại nội dung chỉ một chỗ sửa:** lộ trình buổi (`SYLLABUS`), nội dung buổi (`VSTEP_SESSIONS` cho B1, `COURSE_SESSIONS` cho khóa khác), đề luyện tập (`PRACTICE`), đề thi thử (`MOCKS`) chỉ soạn ở trình soạn. Các mục bảng cũ của 4 khóa này đã ẩn khỏi menu (`hidden: true` trong `SECTIONS`); link cũ và kết quả tìm kiếm (`#/noi-dung-buoi/0/~parts/2/~pages/1`, `#/de-luyen-tap/4/~qs/1`, `#/de-thi-thu/2`, `#/lo-trinh-buoi`) tự chuyển sang đúng chỗ trong trình soạn (`studioHash` trong `admin.js`).
@@ -579,7 +579,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 
 ## Bố cục admin mới (15/12/2026)
 
-- **Vì sao:** menu cũ 15 nhóm, chữ "Khóa học" xuất hiện hai lần, hướng dẫn rải 3 nơi, việc xử lý hằng ngày lẫn với tài liệu. Nay nhóm theo việc nhân sự làm, 11 nhóm.
+- **Vì sao:** menu cũ 15 nhóm, chữ "Khóa học" xuất hiện hai lần, hướng dẫn rải 3 nơi, việc xử lý hằng ngày lẫn với tài liệu. Nay nhóm theo việc nhân sự làm, 10 nhóm.
 - **Menu admin app** (`SECTIONS` trong `src/admin/admin.js`):
   - Hôm nay: Bảng điều khiển.
   - Việc cần xử lý: Yêu cầu tư vấn, Phản ánh của học viên, Hồ sơ đăng ký thi, Nội dung cần xem lại.
@@ -589,11 +589,12 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
   - Mentor: Điều hành Mentor, Khung giờ & phòng Mentor.
   - Lịch thi: Đơn vị tổ chức thi, Lịch thi.
   - Trải nghiệm học viên: Bạn đồng hành, Lời nhắn theo ngữ cảnh, Danh hiệu sưu tầm, Danh hiệu cuối phần, Tour hướng dẫn, Mẹo lần đầu, Sổ tay bằng ảnh (nội dung, tên cuốn), Chữ trên giao diện.
-  - Website giới thiệu: 3 link mở admin web ở thẻ mới (Trang & khối nội dung, Bán hàng trên web, Xuất bản website). Địa chỉ web: Cài đặt › Thông tin trung tâm, ô Website giới thiệu app (`A.CONTACT.webInfo`).
   - Cài đặt: Thông tin trung tâm, Quy tắc học & điểm XP, Tài khoản mẫu (`MAIN_COURSE`, mục mới `#/tai-khoan-mau`), Cỡ hiển thị, Xuất bản & sao lưu, Lịch sử thay đổi.
   - Trợ giúp: Hướng dẫn sử dụng, Sổ tay bằng ảnh, Sửa sổ tay công việc, Sửa hướng dẫn trang quản trị.
 - **Bỏ:** mục "Màn chọn bé lần đầu" (chỉ là link, câu tự giới thiệu sửa ở Bạn đồng hành). "Giá module" tách thành Giá module và Tài khoản mẫu.
 - **Giữ nguyên** id mục và đường dẫn `#/...` nên link cũ, link Sửa trực tiếp trên app vẫn đúng.
-- **Admin web** (repo itts-app-web-info) sắp lại cùng kiểu: Hôm nay, Việc cần xử lý, Trang, Giới thiệu app, Bán hàng, Tin tưởng, Cài đặt, Admin app (link mở admin app). Hai admin vẫn tách riêng dữ liệu và code, chỉ giống nhau ở tên nhóm, thứ tự để nhân sự quen tay.
-- **Hướng dẫn cập nhật theo:** tour chính trang quản trị (bước menu, Việc cần xử lý, Website giới thiệu, Cài đặt; thêm vào `A.ADMIN_TOUR_NEW` để người đã xem tour vẫn thấy bước mới), Sổ tay công việc, Sổ tay quản trị bằng ảnh (chữ). Ảnh chụp sổ tay quản trị cần chụp lại bằng `scripts/guidebook` khi tiện.
+- **Admin web** (repo itts-app-web-info) sắp lại cùng kiểu: Hôm nay, Việc cần xử lý, Trang, Giới thiệu app, Bán hàng, Tin tưởng, Cài đặt. Hai admin tách riêng hoàn toàn (không có link qua lại), dữ liệu và code riêng, chỉ giống nhau ở tên nhóm, thứ tự để nhân sự quen tay.
+- **Hướng dẫn cập nhật theo:** tour chính trang quản trị (bước menu, Việc cần xử lý, Cài đặt; thêm vào `A.ADMIN_TOUR_NEW` để người đã xem tour vẫn thấy bước mới), Sổ tay công việc, Sổ tay quản trị bằng ảnh (chữ). Ảnh chụp sổ tay quản trị cần chụp lại bằng `scripts/guidebook` khi tiện.
+- **Sidebar gọn (15/12/2026, cả admin app và admin web):** mỗi nhóm là một dòng bấm mở/đóng; mặc định chỉ mở nhóm chứa trang đang xem (và nhóm vừa bấm mở, nhớ trong phiên). Nhóm đang đóng vẫn hiện số đỏ (việc mới) và chấm vàng (chưa xuất bản). Mục con thụt vào, không icon, cao gọn hơn, nên menu không phải cuộn trên laptop 1366×768. Hướng dẫn quản trị chỉ vào một mục trong nhóm đang đóng thì tự mở nhóm đó (`A.admReveal`, gọi từ `src/js/tour.js`). Code: `nav()` trong `src/admin/admin.js`, CSS `.ad-gh`, `.ad-gi` trong `src/admin/admin.css` (admin web chép cùng CSS sang `assets/admin/admin.css`).
+- **Bỏ link qua lại giữa hai admin** theo yêu cầu: không còn nhóm Website giới thiệu ở admin app, không còn mục và nút Admin app ở admin web.
 

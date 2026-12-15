@@ -1,5 +1,5 @@
 /* Sổ tay hướng dẫn bằng ảnh: hiển thị trong app (#/so-tay, chỉ cuốn học viên) và trong trang quản trị (#/so-tay, cả hai cuốn).
-   - Chữ: A.GUIDEBOOK (src/js/data/guidebook.js), sửa trong admin › Trải nghiệm học viên › Sổ tay bằng ảnh: nội dung.
+   - Chữ: A.GUIDEBOOK (src/js/data/guidebook.js), sửa trong admin › Trải nghiệm học viên › Nội dung sổ tay.
    - Ảnh và vị trí số: A.GUIDEBOOK_SHOTS (src/js/data/guidebook-shots.js, do scripts/guidebook/build.js tạo), ảnh ở huong-dan/img/.
      Số trên ảnh khớp với dòng giải thích theo ô "chỗ chỉ" của dòng đó, nên đổi thứ tự hay sửa lời không làm lệch số.
    - A.gbHtml(opt) dựng trang; opt: { books: mã các cuốn được xem, book, page, href(book, page), open(page) }. */

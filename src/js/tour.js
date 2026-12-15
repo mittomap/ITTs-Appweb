@@ -136,6 +136,7 @@
   const tgt = (s) => { if (s.sel) { let els = []; try { els = [...document.querySelectorAll(s.sel)].filter(shown); } catch (e) { /* bộ chọn hỏng */ } return els.slice(0, 1); } return targets(s.at); };
   const targets = (at) => {
     const T = AT()[at]; if (!T || at === 'center') return [];
+    if (ADM && A.admReveal) A.admReveal(at); /* mục menu nằm trong nhóm đang đóng: mở nhóm */
     const els = [...document.querySelectorAll(`[data-tour-at="${at}"]`)].filter(shown);
     return T.all ? els : els.slice(0, 1);
   };
