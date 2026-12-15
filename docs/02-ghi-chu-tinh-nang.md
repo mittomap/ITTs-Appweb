@@ -279,6 +279,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - Màn hết phần trong buổi học không còn khung "Đáp án có giải thích · Hoạt động 8" khi phần chỉ có 7 hoạt động.
 - Lịch sử luyện tập & thi thử: ngày và điểm thẳng cột.
 - Module đã sở hữu không hiện giá nữa, thay bằng "Sở hữu vĩnh viễn" (hoặc "Tạm khóa" khi chưa có khóa còn hạn).
+- Cột bên trái của buổi học: buổi đang mở không còn hiện ổ khóa và mờ (trước đó mở buổi bằng link thì chính buổi đó hiện "Đang học" kèm ổ khóa).
 
 ### 22. Mở app nhanh: màn mở app, tải sau nội dung khóa phụ (16/12/2026)
 - **Mô tả:** `index.html` hiện logo ngay khi trang vừa tải (trước đây màn trắng tới khi tải xong toàn bộ JS). Nội dung từng trang của các buổi thuộc khóa phụ (VSTEP A2, B2, Luyện đề, các khóa APTIS) không nằm trong gói đầu mà tải ngầm ngay sau khi trang đầu hiện. Vào học một buổi khóa phụ trước khi tải xong thì thấy màn chờ "Đang mở bài học…" vài giây; mạng lỗi thì có nút Thử lại.

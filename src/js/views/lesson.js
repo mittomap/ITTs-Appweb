@@ -93,7 +93,7 @@
     const skip = (id, what, prev, go) => A.askSkip({ s: what, prev }).then((r) => { if (!r) return; A.openSession(id, r === 'all'); A.toast(r === 'all' ? 'Đã mở toàn bộ buổi và phần' : 'Đã mở ' + what); go(); });
     function nav() {
       const sesHtml = SS.map((s, si) => {
-        const open = A.sessionUnlocked(si, SS), st = A.sessionStats(s), pct = Math.round(st.pct * 100), exp = openSes.has(s.id) && open;
+        const open = A.sessionUnlocked(si, SS) || s.id === sid, st = A.sessionStats(s), pct = Math.round(st.pct * 100), exp = openSes.has(s.id) && open;
         const state = !open ? 'locked' : pct >= 90 ? 'passed' : st.started ? 'doing' : 'new';
         const total = s.parts.reduce((x, p) => x + p.pages.length, 0);
         const selfOpen = s.id === sid ? unlocked(NP) : false;
