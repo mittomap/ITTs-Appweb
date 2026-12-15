@@ -62,7 +62,7 @@
       const days = st.profile.examDate ? Math.ceil((new Date(st.profile.examDate) - new Date(A.today())) / 864e5) : null;
       return `
       <section class="hero bd-hero">
-        <div><div class="eyebrow">${greet()}, ${esc(name)}</div>${A.titles ? A.titles.chip() : ''}<h2>${esc((A.UI_TEXT || {}).heroTitle || 'Hôm nay học gì nào?')}</h2>
+        <div><div class="eyebrow">${greet()}, ${esc(name)}</div>${A.titles ? A.titles.chip() : ''}<h2>${esc((A.UI_TEXT || {}).heroTitle || 'Hôm nay học gì? Bấm vào là đi')}</h2>
           <p>${esc((A.UI_TEXT || {}).heroNote || '')} Khóa đang học: ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}${days != null && days >= 0 ? `, còn ${days} ngày đến ngày thi` : ''}.</p>
           <div class="acts"><a class="btn b-r" data-tour-at="resume" href="${A.url.lesson(ns.id)}">${ss.started ? 'Học tiếp' : 'Bắt đầu'} Buổi ${ns.no} →</a><a class="btn b-o" href="#/luyen-tap">Luyện tập</a></div></div>
         <div class="bd-stage" data-tour-at="buddy"><div class="bd-stage-top">${cam('hi', 112)}<p class="bd-bub">${A.buddyName()}: ${A.line('hi', new Date().getDate())}</p></div>${A.buddyChips('stage')}<a class="b-link bd-more" href="#/ho-so/ban-dong-hanh">Xem phong cách từng bé ›</a></div>
@@ -146,7 +146,7 @@
       <div class="c-head"><h3>${esc(A.planName(B, exam))}</h3>${save > 0 ? `<span class="tag t-red">Tiết kiệm ${A.money(save)}</span>` : ''}</div>
       <div class="c-tb">${L.map((k) => lvl(k)).join('')}</div>
       <p>${esc(A.planText(B.sub, exam))}</p>
-      <div class="price"><div class="pr-l"><b>${E ? `<s>${A.money(B.price)}</s>${A.money(EP)}` : A.money(B.price)}<span class="pr-per"> / ${B.months} tháng</span></b>${M ? `<div class="pr-old">hoặc ${A.money(M.price)} kèm Mentor ${M.mentorMonths} tháng</div>` : ''}${E ? A.upCountdown(E.end) : ''}</div><span class="pr-acts"><span class="btn b-r btn-sm" role="button" data-checkout="${path[0]}" data-plan="${esc(B.id)}">Mua Trọn bộ</span></span></div></a>`;
+      <div class="price"><div class="pr-l"><b>${E ? `<s>${A.money(B.price)}</s>${A.money(EP)}` : A.money(B.price)}<span class="pr-per"> / ${B.months} tháng</span></b>${M ? `<div class="pr-old">hoặc ${A.money(A.earlyPrice(M) != null ? A.earlyPrice(M) : M.price)} kèm Mentor ${M.mentorMonths} tháng</div>` : ''}${E ? A.upCountdown(E.end) : ''}</div><span class="pr-acts"><span class="btn b-r btn-sm" role="button" data-checkout="${path[0]}" data-plan="${esc(B.id)}">${esc((A.UI_TEXT || {}).bundleBtn || 'Mua Trọn bộ')}</span></span></div></a>`;
   };
 
 
@@ -192,7 +192,7 @@
       const exams = ['all', ...new Set(others.map((c) => c.exam))];
       return `${A.earlyBanner()}<section class="stack"><div class="sec-h"><h2>Khóa đã sở hữu</h2><span class="muted" style="font-size:14px">${mine.length} khóa</span></div>
         <div class="grid g-own">${mine.map((c) => A.courseCardMini(c)).join('')}${A.upsellCard()}</div></section>
-        <section class="stack"><div class="sec-h"><h2>Khóa học khác</h2><div class="filters" role="group" aria-label="Lọc theo kỳ thi">${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e === 'all' ? 'Tất cả' : e} <small>${e === 'all' ? others.length : others.filter((c) => c.exam === e).length}</small></button>`).join('')}</div></div>
+        <section class="stack"><div class="sec-h"><div><h2>Khóa học khác</h2>${(A.UI_TEXT || {}).otherNote ? `<p class="muted sec-note">${esc(A.UI_TEXT.otherNote)}</p>` : ''}</div><div class="filters" role="group" aria-label="Lọc theo kỳ thi">${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e === 'all' ? 'Tất cả' : e} <small>${e === 'all' ? others.length : others.filter((c) => c.exam === e).length}</small></button>`).join('')}</div></div>
         <div class="grid g-other">${Object.keys(A.PATHS || {}).filter((e) => ex === 'all' || e === ex).map(A.bundleCard).join('')}${other.map((c) => A.courseCard(c, false, RC.find((x) => x.c.id === c.id))).join('')}</div></section>`;
     }
   }; };
@@ -360,7 +360,7 @@
         </div></section>
       ${(() => { const C = A.contact(), tel = String(C.hotline || '').replace(/[^\d+]/g, ''), row = (k, v) => (v ? `<div class="co-kv-r"><span>${k}</span><b>${v}</b></div>` : '');
         return C.hotline || C.zalo || C.email || (C.branches || []).length ? `<section class="card pad stack" id="lien-he"><div><h2 style="font-size:18px">Liên hệ trung tâm</h2><p class="muted" style="font-size:14px">Cần hỗ trợ về khóa học, thanh toán hay đăng ký thi, bạn gọi hoặc nhắn cho ${esc(C.brand || 'trung tâm')}.</p></div>
-          <div class="co-kv">${row('Hotline', tel ? `<a href="tel:${esc(tel)}">${esc(C.hotline)}</a>` : '')}${row('Zalo', C.zalo ? `<a href="https://zalo.me/${esc(String(C.zalo).replace(/[^\d]/g, ''))}" target="_blank" rel="noopener">${esc(C.zalo)}</a>` : '')}${row('Email', C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : '')}${row('Website', /^https?:\/\//.test(C.website || '') ? `<a href="${esc(C.website)}" target="_blank" rel="noopener">${esc(String(C.website).replace(/^https?:\/\//, ''))}</a>` : '')}${(C.branches || []).filter(Boolean).map((b, i) => row('Cơ sở ' + (i + 1), esc(b))).join('')}</div>${C.company ? `<small class="muted">${esc(C.company)}</small>` : ''}</section>` : ''; })()}
+          <div class="co-kv">${row('Hotline', tel ? `<a href="tel:${esc(tel)}">${esc(C.hotline)}</a>` : '')}${row('Zalo', C.zalo ? `<a href="https://zalo.me/${esc(String(C.zalo).replace(/[^\d]/g, ''))}" target="_blank" rel="noopener">${esc(C.zalo)}</a>` : '')}${row('Email', C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : '')}${row('Website', /^https?:\/\//.test(C.website || '') ? `<a href="${esc(C.website)}" target="_blank" rel="noopener">${esc(String(C.website).replace(/^https?:\/\//, ''))}</a>` : '')}${[C.facebook, C.facebook2].filter((u) => /^https?:\/\//.test(u || '')).map((u, i, L) => row(L.length > 1 ? 'Fanpage ' + (i + 1) : 'Fanpage', `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(String(u).replace(/^https?:\/\/(www\.)?/, ''))}</a>`)).join('')}${(C.branches || []).filter(Boolean).map((b, i) => row('Cơ sở ' + (i + 1), esc(b))).join('')}</div>${C.company ? `<small class="muted">${esc(C.company)}</small>` : ''}</section>` : ''; })()}
       <section class="card pad stack"><h2 style="font-size:18px">Giao diện</h2>
         <div class="stack" style="gap:6px"><b style="font-size:14px">Chế độ màu</b><div class="seg" role="group" aria-label="Chế độ màu">${[['light', 'Sáng'], ['dark', 'Tối'], ['system', 'Theo máy']].map((t) => `<button data-theme="${t[0]}" aria-pressed="${p.theme === t[0]}">${t[1]}</button>`).join('')}</div></div>
         <div class="stack" style="gap:6px"><b style="font-size:14px">Màu nhấn</b><div class="seg" role="group" aria-label="Màu nhấn">${[['buddy', 'Theo bé đồng hành'], ['brand', 'Đỏ The Tutors']].map((t) => `<button data-bdtheme="${t[0]}" aria-pressed="${(p.bdTheme || 'buddy') === t[0]}">${t[1]}</button>`).join('')}</div><p class="muted" style="font-size:13px">Theo bé: nút chính, mục đang chọn và khung chào đổi sang màu của ${A.buddyName()}. Màu báo đúng/sai không đổi.</p></div></section>

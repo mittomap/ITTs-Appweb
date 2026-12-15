@@ -1,9 +1,0 @@
-node_modules/
-.next/
-out/
-# Dữ liệu chạy thử trên máy (bản nháp, bản xuất bản, nhật ký) của kho dữ liệu dạng file
-.data/
-.env*.local
-*.tsbuildinfo
-next-env.d.ts
-.data-smoke/

@@ -50,13 +50,13 @@
      off: giảm thêm (đồng) nếu nâng cấp trong thời hạn ưu đãi; hours: số giờ ưu đãi tính từ lần đầu thấy thẻ, until: ngày kết thúc chung.
      Không giảm thêm (off 0) thì không có đồng hồ, thẻ luôn hiện. {khoa} = các khóa đã có, {tronbo} = tên Trọn bộ, {n} = số khóa, {thang} = số tháng,
      {gia} = giá phải trả. Sửa trong admin: Gói & giá › Gợi ý & nâng lên Trọn bộ. */
-  A.UPSELL = { on: true, off: 0, hours: 0, until: '', label: 'Ưu đãi riêng cho bạn', text: 'Bạn đã có {khoa}. Nâng lên {tronbo} để mở cả {n} khóa, một hạn chung {thang} tháng. Số tiền đã trả được trừ vào giá.', textEarly: 'Bạn đã có {khoa}. Trong giờ Early bird, nâng lên {tronbo} cùng giá người mới: {gia} cho cả {n} khóa, một hạn chung {thang} tháng.', btn: 'Nâng lên Trọn bộ',
+  A.UPSELL = { on: true, off: 0, hours: 0, until: '', label: 'Ưu đãi riêng cho bạn', text: 'Bạn đã có {khoa}. Lên {tronbo} là đủ cả {n} khóa, chung một hạn {thang} tháng, tiền đã trả được trừ vào giá.', textEarly: 'Bạn đã có {khoa}. Đang giờ Early bird, lên {tronbo} cùng giá người mới: {gia} cho cả {n} khóa, chung một hạn {thang} tháng.', btn: 'Nâng lên Trọn bộ',
     recoOn: true, reco: '', recoMax: 3, recoLabel: 'Gợi ý cho bạn', recoWhy: 'Bước tiếp theo trong lộ trình {kythi} của bạn', recoWhyPick: 'Trung tâm gợi ý cho bạn' };
   /* Early bird: trong một khung giờ chung cho mọi người (start + hours), mua mới Khóa lẻ có giá price, mua mới Trọn bộ có giá priceFull
      (đồng; 0 = miễn phí; priceFull để trống = Trọn bộ giữ giá thường). Không áp cho gói có Mentor, gia hạn, nâng cấp.
      Trước giờ bắt đầu và sau khi hết giờ thì không hiện, không giảm. Website giới thiệu đọc đúng cấu hình này.
      start: năm-tháng-ngày giờ:phút theo giờ Việt Nam (vd. 2026-12-15 20:00). {gia} = giá Khóa lẻ, {giatb} = giá Trọn bộ, {gio} = số giờ. Sửa trong admin: Gói & giá › Early bird. */
-  A.EARLY = { on: false, start: '', hours: 48, price: 0, priceFull: '', label: 'Early bird', title: 'Giá Early bird trong {gio} giờ', text: 'Mua mới Khóa lẻ {gia}, Trọn bộ cả lộ trình {giatb}. Hết giờ là về giá thường.', btn: 'Chọn khóa' };
+  A.EARLY = { on: false, start: '', hours: 48, price: 0, priceFull: '', label: 'Early bird', title: 'Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ', text: 'Khóa lẻ còn {gia}, Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.', btn: 'Chọn khóa ngay' };
   A.earlyStart = (s) => { const m = String(s || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?$/); return m ? Date.parse(`${m[1]}-${m[2]}-${m[3]}T${String(m[4] || 0).padStart(2, '0')}:${m[5] || '00'}:00+07:00`) : NaN; };
   A.early = (at) => {
     const E = A.EARLY || {}, t0 = A.earlyStart(E.start), h = +E.hours, now = at || Date.now();

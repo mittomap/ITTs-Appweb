@@ -156,7 +156,7 @@
     title: 'Giỏ hàng', edit: () => '#/goi-app', crumb: [A.url.courses(), 'Khóa học'],
     html() {
       const L = A.cart.items();
-      if (!L.length) return `<div class="card empty">${A.cam('think', 88)}<h2>Giỏ hàng đang trống</h2><p class="muted">Bấm “Thêm vào giỏ” ở khóa bạn muốn học. Chọn xong vài khóa thì thanh toán một lần.</p><a class="btn b-r" href="${A.url.courses()}">Xem khóa học</a></div>`;
+      if (!L.length) return `<div class="card empty">${A.cam('think', 88)}<h2>${esc((A.UI_TEXT || {}).cartEmptyTitle || 'Giỏ hàng đang trống')}</h2><p class="muted">${esc((A.UI_TEXT || {}).cartEmptyText || 'Bấm “Thêm vào giỏ” ở khóa bạn muốn học. Chọn xong vài khóa thì thanh toán một lần.')}</p><a class="btn b-r" href="${A.url.courses()}">Xem khóa học</a></div>`;
       const O = A.orderCalc({ items: L });
       return `<div class="co-grid"><section class="card pad stack co-main"><div><h2 style="font-size:18px">${L.length} khóa trong giỏ</h2><p class="muted" style="font-size:14px">Chọn gói cho từng khóa. Mã giới thiệu nhập ở bước thanh toán, áp cho cả đơn.</p></div>
         <div class="co-items">${L.map((it) => cartRow(it, 'cart', L)).join('')}</div>

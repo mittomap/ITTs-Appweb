@@ -1,6 +1,0 @@
-/* Kiểu riêng của admin Next.js. Kiểu chung nằm ở legacy/ (chép từ app, không sửa tay).
-   Chỉ thêm ở đây những gì bản Next.js cần mà admin cũ không có. */
-.ad-btn[disabled]{opacity:.6;cursor:default}
-.ad-stat b + small{margin-top:4px}
-/* Admin cũ có ô “Xem trước bản nháp” đẩy các nút sang phải; bản mới không có ô đó nên đẩy bằng nút đầu tiên */
-.ad-top .ad-search + .ad-btn{margin-left:auto}

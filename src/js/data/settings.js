@@ -41,7 +41,7 @@
   /* Thông tin trung tâm (lấy từ ieltsthetutors.edu.vn, trang Giới thiệu, 12/12/2026; Zalo và hotline anh cập nhật 15/12/2026) */
   A.CONTACT = {
     company: 'Công ty TNHH Dịch vụ Giáo dục The Tutors', brand: 'The Tutors', hotline: '0907 345 178', zalo: '0359 253 864', email: 'meandyourstutor@gmail.com',
-    website: 'https://ieltsthetutors.edu.vn', facebook: 'https://www.facebook.com/ieltsthetutors',
+    website: 'https://ieltsthetutors.edu.vn', facebook: 'https://www.facebook.com/ieltsthetutors', facebook2: 'https://www.facebook.com/thetutorseducation',
     branches: [
       '04 Trần Văn Giáp, phường Phú Thạnh, TP. HCM (cũ: Q. Tân Phú)',
       '18 Thống Nhất, phường Phú Thọ Hòa, TP. HCM (cũ: Q. Tân Phú)',
@@ -56,7 +56,7 @@
     on: true,
     title: 'Được tư vấn trước',
     sub: 'Chưa chọn gói, cần hỏi thêm',
-    intro: 'Để lại số điện thoại, trung tâm gọi hoặc nhắn Zalo tư vấn gói vừa sức, miễn phí.',
+    intro: 'Để lại số điện thoại, trung tâm gọi lại tư vấn, chọn gói vừa sức, không tốn phí.',
     notePh: 'Ví dụ: nên gia hạn 6 hay 12 tháng, có cần Mentor không',
     ok: 'Gửi yêu cầu tư vấn',
     doneTitle: 'Đã gửi yêu cầu tư vấn',
@@ -88,9 +88,13 @@
   ];
   /* Chữ trên giao diện: lời chào Trang chủ, nhãn gói nên chọn (trang mua, gia hạn) */
   A.UI_TEXT = {
-    heroTitle: 'Hôm nay học gì nào?',
-    heroNote: 'Mỗi buổi khoảng 45 phút, gồm nhiều hoạt động ngắn làm lần lượt.',
+    heroTitle: 'Hôm nay học gì? Bấm vào là đi',
+    heroNote: 'Mỗi buổi chừng 45 phút, từng phần ngắn đi lần lượt.',
     bestLabel: 'Nên chọn',
+    otherNote: 'Học một khóa vừa cần, hay trọn lộ trình cho chắc phần.',
+    bundleBtn: 'Học trọn lộ trình',
+    cartEmptyTitle: 'Giỏ còn trống, chọn khóa đi bạn',
+    cartEmptyText: 'Thấy khóa nào hợp thì bấm Thêm vào giỏ. Chọn xong vài khóa, thanh toán một lần là gọn.',
     swapNote: 'Chọn nhầm bậc? Được đổi sang khóa khác cùng giá trong 7 ngày đầu, nếu chưa học quá 3 buổi. Học phí không hoàn lại.',
     upEarly: '{label}: giá như người mới',
     upEarlyCard: '{label}: nâng cấp cùng giá người mới, không cần trừ tiền đã trả',

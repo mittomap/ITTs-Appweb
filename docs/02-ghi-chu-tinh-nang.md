@@ -474,3 +474,10 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 
 - `A.CONTACT` thêm trường `zalo` (0359 253 864); hotline ghi 0907 345 178. Hồ sơ › Liên hệ trung tâm có dòng Zalo (mở zalo.me). Sửa ở admin › Thông tin trung tâm (ô "Zalo (số điện thoại)").
 - Cách ghi số thống nhất mọi nơi (app, web): Hotline **0907 345 178** (tel:0907345178), Zalo **0359 253 864** (https://zalo.me/0359253864).
+
+## Fanpage thứ hai, nháp cũ không che thông tin trung tâm, chữ có vần (15/12/2026)
+
+- `A.CONTACT.facebook2` (facebook.com/thetutorseducation) bên cạnh `facebook` (ieltsthetutors); Hồ sơ › Liên hệ trung tâm hiện 2 dòng Fanpage. Admin › Thông tin trung tâm có 2 ô fanpage.
+- `CONTACT` vào `FILL0` của content.js: bản nháp / bản xuất bản cũ thiếu ô (Zalo, fanpage 2) hoặc để trống thì lấy giá trị đang chạy; hotline ghi kiểu cũ (0907345178, 090 7345178) tự đổi thành 0907 345 178. Admin đọc qua cùng hàm nên ô không còn trống.
+- Chữ tiêu đề và câu kêu gọi chính viết lại theo lối có vần tự nhiên như website, đều sửa trong admin: lời chào Trang chủ (`UI_TEXT.heroTitle` "Hôm nay học gì? Bấm vào là đi", `heroNote`), dòng dưới Khóa học khác (`otherNote` "Học một khóa vừa cần, hay trọn lộ trình cho chắc phần."), nút thẻ Trọn bộ (`bundleBtn` "Học trọn lộ trình"), giỏ trống (`cartEmptyTitle`, `cartEmptyText`), Early bird (`EARLY.title` "Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ", `text`, `btn` "Chọn khóa ngay", cả trong `content-data.js` nên web đọc theo), thẻ nâng cấp (`UPSELL.text`, `textEarly`), lời mời tư vấn (`CONSULT.intro`).
+- Xóa thư mục `admin-next/` (bản admin Next.js đã hủy) và tài liệu 07.

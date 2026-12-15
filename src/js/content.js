@@ -37,7 +37,7 @@
   const preview = localStorage.getItem('itts-admin-preview') !== '0' || localStorage.getItem('itts-admin-mode') === '1';
   /* Mục mới thêm vào code sau khi admin đã lưu bản nháp / xuất bản (vd. nhóm câu thoại mới của bé, quy tắc mới) thì lấy từ nội dung gốc,
      để bản đã lưu không làm mất mục mới, và trang quản trị vẫn hiện mục đó để sửa */
-  const FILL0 = { BUDDIES: clone(A.BUDDIES || {}), RULES: clone(A.RULES || {}), UPSELL: clone(A.UPSELL || {}), EARLY: clone(A.EARLY || {}), CONSULT: clone(A.CONSULT || {}), APP_PLANS: clone(A.APP_PLANS || []) };
+  const FILL0 = { BUDDIES: clone(A.BUDDIES || {}), RULES: clone(A.RULES || {}), UPSELL: clone(A.UPSELL || {}), EARLY: clone(A.EARLY || {}), CONSULT: clone(A.CONSULT || {}), APP_PLANS: clone(A.APP_PLANS || []), CONTACT: clone(A.CONTACT || {}) };
   /* Cách bán mới (15/12/2026): bản nháp / bản xuất bản cũ còn Combo Toàn diện, ưu đãi giảm % khóa thêm, chữ Early bird "Gói App Tự học" thì đổi sang bảng mới, giữ giá Khóa lẻ đã sửa */
   const OLD_TEXT = /\{pct\}|Gói App Tự học \{gia\} cho mọi khóa|^Mua app \{gia\}/;
   A.contentFill = (k, v, def) => {
@@ -48,6 +48,8 @@
     if (k === 'RULES') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = clone(def[r]); else if (isO(def[r]) && isO(v[r])) Object.keys(def[r]).forEach((x) => { if (v[r][x] == null) v[r][x] = def[r][x]; }); });
     if (k === 'UPSELL' && ('pct' in v || OLD_TEXT.test(v.text || ''))) { ['label', 'text', 'btn'].forEach((r) => { v[r] = def[r]; }); delete v.pct; delete v.course; v.off = 0; v.hours = 0; }
     if (k === 'EARLY') ['title', 'text', 'btn'].forEach((r) => { if (OLD_TEXT.test(v[r] || '') || v[r] === 'Chọn khóa {gia}') v[r] = def[r]; });
+    /* Thông tin trung tâm: ô mới (Zalo, fanpage thứ hai) lấy giá trị đang chạy; số cũ viết kiểu khác hoặc ô bỏ trống trong nháp cũ thì lấy giá trị mới */
+    if (k === 'CONTACT') Object.keys(def).forEach((r) => { const x = v[r]; if (x == null || x === '' || (r === 'hotline' && /^0907\s?345\s?178$|^090 7345178$/.test(String(x).trim()))) v[r] = clone(def[r]); });
     if (k === 'UPSELL' || k === 'EARLY' || k === 'CONSULT') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
     return v;
   };
