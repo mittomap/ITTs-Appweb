@@ -42,6 +42,9 @@
   const OLD_TEXT = /\{pct\}|Gói App Tự học \{gia\} cho mọi khóa|^Mua app \{gia\}/;
   A.contentFill = (k, v, def) => {
     def = def || FILL0[k];
+    /* Bỏ kênh "Nhắn cho Tutor" (gộp vào Hỏi Mentor): lời bé và bước tour cũ còn trong bản đã lưu thì đổi sang chữ mới */
+    if (k === 'BUDDIES' || k === 'BUBBLES' || k === 'TOUR' || k === 'MENTOR') { const old = { 'Chấm và chữa full đề Viết, Nói cùng giáo viên': 'Mentor chấm và chữa full đề Viết, Nói 1-1 với bạn', 'Cần Tutor? nhắn Cam nha!': 'Chưa hiểu chỗ nào? Bấm Cam để hỏi Mentor nha!', 'Cần Tutor? nhắn Đào nha!': 'Chưa hiểu chỗ nào? Bấm Đào để hỏi Mentor nha!', 'Không hiểu thì hỏi Tutor đi, đừng đoán bừa!': 'Không hiểu thì hỏi Mentor đi, đừng đoán bừa!', 'Có câu nào chưa hiểu thì bấm vào Cam, gửi cho Tutor.': 'Có câu nào chưa hiểu thì bấm vào Cam, gửi câu hỏi cho Mentor.', 'Có gì chưa hiểu cứ bấm vào Đào để hỏi Tutor nha.': 'Có gì chưa hiểu cứ bấm vào Đào để hỏi Mentor nha.', 'Bấm vào Dâu để gửi câu hỏi cho Tutor nè.': 'Bấm vào Dâu để gửi câu hỏi cho Mentor nè.', 'Vướng chỗ nào, bấm vào mình ở góc này để ghi câu hỏi cho Tutor.': 'Vướng chỗ nào, bấm vào mình ở góc này để hỏi Mentor. Câu hỏi kèm sẵn trang bạn đang xem, câu trả lời hiện ở trang Hỏi Mentor.' };
+      const fix = (x) => (typeof x === 'string' ? (old[x] || x) : isA(x) ? x.map(fix) : isO(x) ? (Object.keys(x).forEach((r) => { x[r] = fix(x[r]); }), x) : x); v = fix(clone(v)); }
     if (k === 'APP_PLANS' && isA(v) && isA(def) && !v.some((p) => p && p.bundle)) { const by = {}; v.forEach((p) => { if (p && p.id) by[p.id] = p; }); return clone(def).map((p) => (by[p.id] && !p.bundle && +by[p.id].price > 0 ? Object.assign(p, { price: +by[p.id].price }) : p)); }
     /* Tour đã lưu trong admin: thêm các bước của tính năng mới (A.TOUR_NEW, A.ADMIN_TOUR_NEW) mà bản đã lưu chưa có, chèn đúng chỗ như bản gốc */
     if ((k === 'TOUR' || k === 'ADMIN_TOUR') && isA(v) && isA(def)) {
@@ -59,6 +62,8 @@
     /* Hỏi Mentor: tên mentor lấy theo phòng Zoom (15/12/2026), bỏ danh sách mentor nhập tay và mentor gắn với phòng trong bản đã lưu */
     if (k === 'MENTOR_ROOM') { delete v.mentors; if (isA(v.rooms)) { v.rooms.forEach((r) => { if (isO(r)) delete r.mentor; }); if (!v.rooms.some((r) => r && r.id === 'p3') && isA(def.rooms)) { const sp = def.rooms.find((r) => r && r.id === 'p3'); if (sp) v.rooms.push(clone(sp)); } } }
     if (k === 'UPSELL' || k === 'EARLY' || k === 'CONSULT' || k === 'MENTOR_ROOM') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
+    /* Chữ trên trang Hỏi Mentor: bản đã lưu thiếu dòng mới thì lấy chữ mặc định */
+    if (k === 'MENTOR_ROOM' && isO(def.text)) { if (!isO(v.text)) v.text = {}; Object.keys(def.text).forEach((r) => { if (v.text[r] == null) v.text[r] = def.text[r]; }); }
     return v;
   };
   const apply = (src) => Object.keys(src).forEach((k) => { if (KEYS.includes(k) && A.contentOK(k, src[k])) A[k] = A.contentFill(k, src[k]); });

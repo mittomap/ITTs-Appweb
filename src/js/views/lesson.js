@@ -331,8 +331,8 @@
           <div class="chips" style="justify-content:flex-start"><span>Đúng ${right}/${tot} hoạt động</span><span style="color:#9A5B00;background:#FFF4E0">+${xp} XP trong buổi</span>${S.parts.map((p, i) => `<span class="${PS(i).done ? 't-grn' : ''}" style="${PS(i).done ? 'background:var(--grnT);color:var(--grnI)' : ''}">${i + 1}. ${esc(p.name)}</span>`).join('')}</div>
           <div class="self-list" role="list">${S.self.map((r, i) => `<div class="self-row${L.self[i] === 0 ? ' unsure' : ''}" role="listitem"><p class="self-q">${esc(r[0])}</p><div class="sh-seg self-seg" role="radiogroup" aria-label="Tự đánh giá: ${esc(r[0])}">${[[1, A.rule('selfYes')], [0, A.rule('selfNo')]].map((o) => `<button type="button" role="radio" data-self="${i}:${o[0]}" aria-checked="${L.self[i] === o[0]}">${L.self[i] === o[0] ? icon.check(14) : ''}${esc(o[1])}</button>`).join('')}</div>${r[1] ? `<p class="self-tip">${icon.bulb(14)}<span><b>${esc(A.rule('selfTip'))}</b> ${esc(r[1])}</span></p>` : ''}</div>`).join('')}</div>
         </div>
-        <div class="card pad stack ask-teacher"><b>Còn chỗ nào chưa hiểu?</b><p class="muted" style="font-size:14px">Đọc lại giải thích, làm lại câu sai mà vẫn vướng thì hỏi Mentor: trong bài, bấm ${esc((A.mq ? A.mq.cfg() : {}).qBtn || 'Hỏi Mentor câu này')} ngay trên câu đó; câu hỏi chung về buổi này thì bấm nút bên dưới.</p>
-          <div class="row"><button class="btn b-o ask-btn" data-act="askmentor" data-tour-at="ask-mentor-self">${icon.chat(16)} Hỏi Mentor về buổi này</button><button class="btn b-r" data-act="finish">${L.done ? 'Đã hoàn thành buổi học ' + icon.check(16) : 'Hoàn thành buổi học'}</button></div></div>`;
+        <div class="card pad stack ask-teacher"><b>${esc(A.mq.tx('selfTitle'))}</b><p class="muted" style="font-size:14px">${esc(A.mq.tx('selfText', { btn: A.mq.cfg().qBtn || '' }))}</p>
+          <div class="row"><button class="btn b-o ask-btn" data-act="askmentor" data-tour-at="ask-mentor-self">${icon.chat(16)} ${esc(A.mq.tx('selfBtn'))}</button><button class="btn b-r" data-act="finish">${L.done ? 'Đã hoàn thành buổi học ' + icon.check(16) : 'Hoàn thành buổi học'}</button></div></div>`;
     }
 
     /* ---------- hành động ---------- */
@@ -454,7 +454,7 @@
         if (d.jump) { const [pi, gi] = d.jump.split(':').map(Number); if (!unlocked(pi)) return lockedMsg(pi); goPart(pi); go(gi); return draw(); }
         if (d.self) { const [i, v] = d.self.split(':').map(Number); L.self[i] = L.self[i] === v ? null : v; store.save(); return draw(); }
         if (L.part === NP) {
-          if (d.act === 'askmentor') { A.mentorAsk({ where: `Buổi ${S.no} · ${S.title || ''} · Tự đánh giá`.replace(' ·  ·', ' ·'), title: 'Hỏi Mentor về buổi này' }); return; }
+          if (d.act === 'askmentor') { A.mentorAsk({ where: `Buổi ${S.no} · ${S.title || ''} · Tự đánh giá`.replace(' ·  ·', ' ·'), title: A.mq.tx('selfBtn') }); return; }
           if (d.act === 'finish') {
             if (!L.done) { L.done = true; store.addXP(A.xpRule('session')); if (A.buddyEvent) A.buddyEvent('sessionDone'); A.toast('Hoàn thành buổi ' + S.no + '! +20 XP'); } else A.toast('Đã lưu tự đánh giá');
             store.save(); draw();

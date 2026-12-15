@@ -107,7 +107,7 @@
     ] },
     { g: 'Mentor trực tuyến', ic: 'chat', items: [
       { id: 'mentorq', name: 'Hàng chờ Mentor', ic: 'chat' },
-      { id: 'MENTOR_ROOM', name: 'Khung giờ & phòng Mentor', ic: 'pace', desc: 'Hỏi Mentor qua Zoom trong app: khung giờ trực mỗi ngày, ngày trực trong tuần (1 = Thứ 2 … 6 = Thứ 7, 0 = Chủ nhật), các phòng (tên phòng và tên mentor lấy theo phòng Zoom khi đã nối máy chủ), địa chỉ máy chủ chạy thử (Apps Script) và phiên bản Zoom, thời lượng mỗi lượt, số giây chờ học viên vào phòng, số lần gọi trước khi chuyển người kế tiếp, số người tối đa trong hàng, các kỹ năng học viên chọn và chữ trên trang Hỏi Mentor.' }
+      { id: 'MENTOR_ROOM', name: 'Khung giờ & phòng Mentor', ic: 'pace', desc: 'Hỏi Mentor qua Zoom trong app: khung giờ trực mỗi ngày, ngày trực trong tuần, các phòng (tên phòng và tên mentor lấy theo phòng Zoom khi đã nối máy chủ), địa chỉ máy chủ chạy thử (Apps Script) và phiên bản Zoom, thời lượng mỗi lượt, số giây chờ học viên vào phòng, số lần gọi trước khi chuyển người kế tiếp, số người tối đa trong hàng, các kỹ năng học viên chọn, số câu hỏi thử, hạn dùng buổi Mentor và toàn bộ chữ trên trang Hỏi Mentor.' }
     ] },
     { g: 'Đăng ký thi', ic: 'reg', items: [
       { id: 'examregs', name: 'Hồ sơ đăng ký thi', ic: 'reg' },
@@ -184,10 +184,10 @@
       on: 'Đang dùng', short: 'Tên ngắn (nút chọn)', name: 'Tên đầy đủ', sub: 'Hướng dẫn dưới nút', ic: 'Biểu tượng (bank, wallet, card)', id: 'Mã hệ thống (không đổi)' },
     LESSON_RANKS: { min: 'Từ % đúng', title: 'Danh hiệu', desc: 'Lời nhận xét' },
     COURSE_TITLES: { id: 'Mã', title: 'Tên danh hiệu', desc: 'Lời chúc khi nhận', pic: 'Hình (emoji)', color: 'Màu nền huy hiệu', rule: 'Điều kiện', n: 'Mốc (số buổi, %, số khóa hoặc điểm tùy điều kiện)', course: 'Chỉ tính khóa', exam: 'Chỉ tính kỳ thi', how: 'Cách mở (để trống: app tự viết theo điều kiện)', on: 'Đang dùng' },
-    MENTOR_ROOM: { slots: 'Khung giờ trực mỗi ngày', from: 'Từ (giờ:phút, vd. 09:00)', to: 'Đến (giờ:phút, vd. 12:00)', days: 'Ngày trực trong tuần (1 = Thứ 2 … 6 = Thứ 7, 0 = Chủ nhật)',
+    MENTOR_ROOM: { slots: 'Khung giờ trực mỗi ngày', from: 'Từ (giờ:phút, vd. 09:00)', to: 'Đến (giờ:phút, vd. 12:00)', days: 'Ngày trực trong tuần',
       rooms: 'Phòng (mã p1, p2, p3 khớp với ROOM_p1, ROOM_p2, ROOM_p3 ở máy chủ; tên hiện khi chưa đọc được tên phòng Zoom; phòng có khung giờ riêng như Phòng đặc biệt mở theo giờ riêng, không có thì theo các ca chung)', skills: 'Kỹ năng học viên chọn khi hỏi', intro: 'Giới thiệu ngắn',
       api: 'Máy chủ chạy thử: địa chỉ Apps Script (đuôi /exec). Để trống = bản demo trong trình duyệt', zoomVer: 'Phiên bản Zoom Meeting SDK (vd. 6.10.5)', turnMins: 'Thời lượng mỗi lượt (phút)', warnMins: 'Báo sắp hết lượt trước (phút)',
-      callSecs: 'Thời gian chờ học viên bấm Vào phòng (giây)', maxCalls: 'Số lần gọi, quá thì chuyển người kế tiếp', maxQueue: 'Số người tối đa trong hàng chờ (0 = không giới hạn)', freeAsks: 'Số câu hỏi bằng chữ dùng thử cho học viên chưa có gói Mentor (0 = không cho)', qBtn: 'Chữ trên nút hỏi trong bài học', qPh: 'Gợi ý trong ô hỏi nhanh từ bài học', qBuy: 'Lời mời mua gói trong ô hỏi nhanh (học viên chưa có gói)', autoNext: 'Tự mời người kế tiếp khi phòng trống (tắt = mentor bấm mời)',
+      callSecs: 'Thời gian chờ học viên bấm Vào phòng (giây)', maxCalls: 'Số lần gọi, quá thì chuyển người kế tiếp', maxQueue: 'Số người tối đa trong hàng chờ (0 = không giới hạn)', freeAsks: 'Số câu hỏi bằng chữ dùng thử cho học viên chưa có gói Mentor trả phí, tính cả câu Hỏi thêm (0 = không cho)', validMonths: 'Buổi Mentor (kể cả buổi quà Trọn bộ) dùng trong bao nhiêu tháng kể từ ngày mua', text: 'Chữ trên trang Hỏi Mentor', qBtn: 'Chữ trên nút hỏi trong bài học', qPh: 'Gợi ý trong ô hỏi nhanh từ bài học', qBuy: 'Lời mời mua gói trong ô hỏi nhanh (học viên chưa có gói)', autoNext: 'Tự mời người kế tiếp khi phòng trống (tắt = mentor bấm mời)',
       id: 'Mã (không đổi)', name: 'Tên', on: 'Đang dùng', offText: 'Lời giải thích ngoài giờ trực', askPh: 'Gợi ý trong ô câu hỏi' },
     CONSULT: { on: 'Đang dùng (tắt để ẩn lựa chọn tư vấn trong hộp Mua thêm)', title: 'Tên lựa chọn', sub: 'Dòng phụ dưới tên', intro: 'Lời mời phía trên ô họ tên, số điện thoại', notePh: 'Gợi ý trong ô câu hỏi', ok: 'Chữ trên nút gửi', doneTitle: 'Tiêu đề khi gửi xong', doneText: 'Lời báo khi gửi xong' },
     CONTACT: { company: 'Tên công ty', brand: 'Tên thương hiệu', hotline: 'Hotline', zalo: 'Zalo (số điện thoại)', email: 'Email', website: 'Website', facebook: 'Fanpage IELTS The Tutors', facebook2: 'Fanpage The Tutors Education', branches: 'Các cơ sở' },
@@ -280,6 +280,7 @@
     if (key === 'PHRASES' && k === 'p') return 'Câu mẫu';
     if (key === 'SHADOW' && k === 's') return 'Các câu nói mẫu';
     if (key === 'PATHS') return k;
+    if (key === 'MENTOR_ROOM' && path[path.length - 1] === 'text') { const r = (A.MQ_TEXT || []).find((x) => x[0] === k); return r ? r[1] : k; }
     return isMap(key, path) ? keyLabel(key, path, k) : (F[k] || k);
   };
 
@@ -463,10 +464,13 @@
     const ansE = optE && entries.find((e) => typeof e[1] === 'number' && (e[0] === 'a' || e[2] === 'Đáp án đúng'));
     const simple = [], complex = [];
     entries.forEach((e) => { if (e === ansE) return; if (e === optE) complex.unshift(['__ans', e]); else if (isScalar(e[1])) simple.push(e); else complex.push(e); });
-    let h = simple.length ? `<section class="ad-card"><div class="ad-grid">${simple.map(([k, x, l]) => field(key, path.concat(k), k, x, l)).join('')}</div></section>` : '';
+    let h = simple.length ? `<section class="ad-card"${key === 'MENTOR_ROOM' && !path.length ? ' data-tour-at="mq-cfg"' : ''}><div class="ad-grid">${simple.map(([k, x, l]) => field(key, path.concat(k), k, x, l)).join('')}</div></section>` : '';
     complex.forEach((e) => {
       if (e[0] === '__ans') { const [k, x] = e[1]; h += `<section class="ad-card">${answers(key, path.concat(k), x, path.concat(ansE[0]), ansE[1])}</section>`; return; }
       const [k, x, l] = e, p2 = path.concat(k);
+      /* Ngày trực Mentor: ô tích Thứ 2 … Chủ nhật thay cho nhập số 0–6 */
+      if (key === 'MENTOR_ROOM' && !path.length && k === 'days' && Array.isArray(x)) { const on = x.map(Number); h += `<section class="ad-card" data-tour-at="mq-days"><h3>Ngày trực trong tuần</h3><div class="ad-days" role="group" aria-label="Ngày trực trong tuần">${[1, 2, 3, 4, 5, 6, 0].map((n) => `<label class="ad-day"><input type="checkbox" data-mqday="${n}" ${on.includes(n) ? 'checked' : ''}><span>${n ? 'Thứ ' + (n + 1) : 'Chủ nhật'}</span></label>`).join('')}</div><p class="ad-mute">Bỏ tích hết = trực mọi ngày.</p></section>`; return; }
+      if (key === 'MENTOR_ROOM' && !path.length && k === 'text' && x && typeof x === 'object') { h += `<details class="ad-card ad-mqtext" data-tour-at="mq-text"><summary><h3 style="display:inline">${esc(l)}</h3> <span class="ad-mute">(${Object.keys(x).length} dòng chữ trên trang Hỏi Mentor, hộp hỏi nhanh và thanh báo đến lượt; {n}, {time}, {room}... là chỗ app tự điền)</span></summary><div class="ad-grid">${Object.keys(x).map((kk) => field(key, p2.concat(kk), kk, x[kk], fieldLabel(key, p2, kk))).join('')}</div></details>`; return; }
       if (Array.isArray(x) && (!x.length || x.every(isScalar))) h += `<section class="ad-card"><h3>${esc(l)}</h3>${scalarList(key, p2, x, l)}</section>`;
       else if (Array.isArray(x)) h += `<section class="ad-card"><h3>${esc(l)}</h3>${table(key, p2, x)}</section>`;
       else if (isMap(key, p2)) h += `<section class="ad-card"><h3>${esc(l)}</h3>${mapView(key, p2, x)}</section>`;
@@ -704,7 +708,7 @@
      Mentor xem ai đang trong phòng, ai đang chờ, mời người kế tiếp, trả lời câu hỏi bằng chữ. Dùng cài đặt đang sửa (W.MENTOR_ROOM). */
   A.mqCfg = () => W.MENTOR_ROOM;
   let mqAsk = 'new';
-  const mqTime = (t) => new Date(t).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+  const mqTime = (t) => A.mq.when(t); /* "15:09" hôm nay, "15:09 14/12" ngày khác, theo giờ VN (giống trang Hỏi Mentor) */
   const mqFiles = (L) => (L && L.length ? '<br>' + L.map((f) => `<span class="tag">${esc(f.name)}</span>`).join(' ') : '');
   /* Máy chủ chạy thử (Apps Script): mật khẩu Mentor lưu trên máy này; cài đặt hàng chờ gửi lên máy chủ khi đổi */
   const MQ_CFG_KEYS = ['on', 'slots', 'days', 'rooms', 'turnMins', 'callSecs', 'maxCalls', 'maxQueue', 'autoNext'];
@@ -913,6 +917,7 @@
   });
   root.addEventListener('change', (e) => {
     const t = e.target;
+    if (t.dataset.mqday != null) { const n = +t.dataset.mqday, D = (Array.isArray(W.MENTOR_ROOM.days) ? W.MENTOR_ROOM.days : []).map(Number).filter((x) => x !== n); if (t.checked) D.push(n); W.MENTOR_ROOM.days = [1, 2, 3, 4, 5, 6, 0].filter((x) => D.includes(x)); markDirty(); return; }
     if (t.dataset.ers) { const L = A.examRegs.all(), r = L.find((x) => x.id === t.dataset.ers); if (r) { r.status = t.value; r.hist = r.hist || []; r.hist.push({ s: t.value, at: Date.now(), note: 'Trung tâm cập nhật' }); A.examRegs.saveAll(L); log('Hồ sơ thi “' + ((r.info || {}).fullName || r.id) + '” → ' + A.REG_STATUS.find((x) => x.id === t.value).name); rerender(); } return; }
     if (t.dataset.cs) { const L = A.consults(), r = L.find((x) => x.id === t.dataset.cs); if (r) { r.status = t.value; A.saveConsults(L); log('Yêu cầu tư vấn của ' + (r.name || r.phone) + ' → ' + CST.find((x) => x[0] === t.value)[1]); rerender(); } return; }
     if (t.dataset.rp) { const L = A.reports(), r = L.find((x) => x.id === t.dataset.rp); if (r) { r.status = t.value; A.saveReports(L); log('Phản ánh “' + r.where + '” → ' + RST.find((x) => x[0] === t.value)[1]); rerender(); } return; }

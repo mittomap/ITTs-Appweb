@@ -285,7 +285,7 @@ function mqHandle(p) {
     else if (act === 'askedit' && q.status === 'new') { var c1 = mqCur(q); c1.text = txt('text'); c1.editedAt = now; ch[q.id] = q; }
     else if (act === 'askadd' && q.status === 'new') { var c2 = mqCur(q); (c2.adds = c2.adds || []).push({ text: txt('text'), files: mqFiles(p.files), at: now }); ch[q.id] = q; }
     else if (act === 'withdraw' && q.status === 'new') { if (q.more && q.more.length && !q.more[q.more.length - 1].answer) { q.more.pop(); q.status = 'ans'; } else { q.status = 'off'; q.offAt = now; } ch[q.id] = q; }
-    else if (act === 'followup' && q.status === 'ans') { (q.more = q.more || []).push({ text: txt('text'), files: mqFiles(p.files), at: now }); q.status = 'new'; q.seen = true; ch[q.id] = q; }
+    else if (act === 'followup' && q.status === 'ans') { (q.more = q.more || []).push({ text: txt('text'), files: mqFiles(p.files), at: now, trial: p.trial === '1' }); q.status = 'new'; q.seen = true; ch[q.id] = q; }
     else res = { ok: false, error: 'state' };
   } else if (act === 'seen') {
     S.asks.forEach(function (a) { if (a.owner === owner && a.status === 'ans' && !a.seen) { a.seen = true; ch[a.id] = a; } });

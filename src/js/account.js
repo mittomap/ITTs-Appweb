@@ -187,13 +187,17 @@
   A.MENTOR = [
     { id: 'mt1', name: 'Buổi lẻ', qty: true, months: 0, sub: '120.000đ/buổi · mỗi buổi là một ngày gặp Mentor qua Zoom trong app (trong ngày vào phòng mấy lượt cũng được) · dùng trong 6 tháng' },
     { id: 'mt5', name: 'Combo 5 buổi', price: 540000, months: 0, sub: 'Giảm 10% · gốc 600.000đ · 5 ngày gặp Mentor qua Zoom · dùng trong 6 tháng', best: true },
-    { id: 'combo', name: 'Chấm Mock test 1-1 (10 bài)', price: 2000000, months: 0, sub: 'Chấm và chữa full đề Viết, Nói cùng giáo viên' }
+    { id: 'combo', name: 'Chấm Mock test 1-1 (10 bài)', price: 2000000, months: 0, sub: 'Mentor chấm và chữa full đề Viết, Nói 1-1 với bạn' }
   ];
   /* Mentor không giới hạn theo tháng: hỏi bài và chữa bài ngắn qua hàng chờ Zoom trong app, không giới hạn số lượt (chấm full đề Viết, Nói là gói Chấm Mock test). Mua riêng thì tính từ ngày mua */
   A.MENTOR_MONTHLY = [
     { id: 'mu1', name: 'Không giới hạn 1 tháng', sub: 'Hỏi bài, chữa bài ngắn với Mentor qua Zoom trong giờ trực, không giới hạn số lượt', price: 500000 },
     { id: 'mu3', name: 'Không giới hạn 3 tháng', sub: '450.000đ/tháng · tiết kiệm 150.000đ · không giới hạn số lượt gặp Mentor', price: 1350000, best: true }
   ];
+  /* Hạn dùng buổi Mentor (tháng, sửa trong admin › Khung giờ & phòng Mentor: validMonths) */
+  Object.defineProperty(A, 'MENTOR_VALID', { get: () => Math.max(1, +(A.MENTOR_ROOM || {}).validMonths || 6), configurable: true });
+  /* Buổi quà tặng kèm Trọn bộ (bản cũ chưa có cờ gift: giá 0đ, tên "Buổi Mentor định hướng...") */
+  A.mentorGift = (x) => !!(x && (x.gift || (!x.price && /^Buổi Mentor định hướng/.test(x.name || ''))));
   A.mentor = () => {
     const st = store.get();
     /* Mentor mẫu chỉ có khi bật Tài khoản mẫu; tắt thì gỡ phần mẫu, giữ phần học viên tự mua */
@@ -204,20 +208,31 @@
     if (!demo && ((st.mentor.buys || []).some((x) => x.demo) || (st.mentor.unl && st.mentor.unl.demo))) { st.mentor.buys = st.mentor.buys.filter((x) => !x.demo); st.mentor.used = Math.max(0, (st.mentor.used || 0) - (st.mentor.usedDemo || 0)); st.mentor.usedDemo = 0; if (st.mentor.unl && st.mentor.unl.demo) st.mentor.unl = null; store.save(); }
     /* bonus: số buổi trung tâm cộng bù (ghi nhận sai sót ở admin › Hàng chờ Mentor, src/js/mentorq.js) */
     const M = st.mentor, bonus = A.mq && A.mq.bonus ? A.mq.bonus() : 0, total = M.buys.reduce((t, x) => t + x.n, 0) + bonus, U = M.unl;
+    /* Buổi Mentor dùng trong A.MENTOR_VALID tháng kể từ ngày mua (buổi quà Trọn bộ cũng vậy). Buổi đã học trừ vào lần mua cũ nhất trước,
+       buổi cộng bù không hết hạn và được trừ sau cùng. gLeft: số buổi còn lại là buổi quà (chỉ dùng để gặp Zoom, không mở hỏi bằng chữ không giới hạn) */
+    const now0 = +d0(Date.now()); let u = +M.used || 0, left = 0, gLeft = 0, expired = 0, nextExp = 0;
+    M.buys.slice().sort((a, b) => a.at - b.at).forEach((x) => {
+      const take = Math.min(x.n, u), rem = x.n - take, end = +addM(x.at, A.MENTOR_VALID); u -= take;
+      if (end <= now0) { expired += rem; return; }
+      left += rem; if (A.mentorGift(x)) gLeft += rem; if (rem && (!nextExp || end < nextExp)) nextExp = end;
+    });
+    left += Math.max(0, bonus - u);
     /* pend: số tháng Mentor không giới hạn đã mua kèm Trọn bộ, chưa bắt đầu (học viên bấm Bắt đầu Mentor khi cần) */
     const uEnd = U ? addM(U.at, U.months) : null, uLeft = uEnd ? Math.max(0, Math.round((uEnd - d0(Date.now())) / DAY)) : 0, uTotal = uEnd ? Math.round((uEnd - U.at) / DAY) : 1;
-    return { buys: M.buys, used: M.used, total, bonus, left: Math.max(0, total - M.used), unl: U, uEnd, uLeft, uPct: Math.round(uLeft / uTotal * 100), pend: +M.pend || 0 };
+    return { buys: M.buys, used: M.used, total, bonus, left, gLeft, paidLeft: left - gLeft, expired, nextExp, unl: U, uEnd, uLeft, uPct: Math.round(uLeft / uTotal * 100), pend: +M.pend || 0 };
   };
   /* Bắt đầu Mentor đã mua kèm Trọn bộ: tính từ hôm nay (đang có Mentor còn hạn thì cộng nối tiếp) */
-  A.startMentor = () => {
-    const M = A.mentor(); if (!M.pend) return;
+  A.startMentor = (quiet) => {
+    const M = A.mentor(); if (!M.pend) return Promise.resolve(false);
     const end = A.fmtDate(addM(M.unl && M.uLeft > 0 ? M.uEnd : d0(Date.now()), M.pend));
-    return A.dialog({ cls: 'dlg-sm', art: A.cam ? A.cam('hi', 72) : '', title: 'Bắt đầu Mentor ' + M.pend + ' tháng?', html: `<p class="muted">${M.unl && M.uLeft > 0 ? 'Bạn đang có Mentor đến ' + A.fmtDate(M.uEnd) + ', phần mới nối tiếp sau đó' : 'Tính từ hôm nay'}, dùng đến <b>${end}</b>. Trong thời gian này bạn hỏi bài, chữa bài với Mentor không giới hạn.</p>`, ok: 'Bắt đầu Mentor', cancel: 'Để sau' }).then((ok) => {
-      if (!ok) return;
+    const go = () => {
       const st = store.get(), m = st.mentor, U = m.unl, on = U && A.mentor().uLeft > 0;
       if (on) U.months += m.pend; else m.unl = { name: 'Mentor không giới hạn', at: +d0(Date.now()), months: m.pend, price: 0 };
-      m.pend = 0; store.save(); A.toast('Đã bắt đầu Mentor, dùng đến ' + end); if (A.rerenderView) A.rerenderView();
-    });
+      m.pend = 0; store.save(); A.toast('Đã bắt đầu Mentor, dùng đến ' + end); if (A.rerenderView) A.rerenderView(); return true;
+    };
+    /* quiet: học viên đã đồng ý ở hộp khác (vd. trước khi xếp hàng Zoom) thì bắt đầu luôn, không hỏi lại */
+    if (quiet) return Promise.resolve(go());
+    return A.dialog({ cls: 'dlg-sm', art: A.cam ? A.cam('hi', 72) : '', title: 'Bắt đầu Mentor ' + M.pend + ' tháng?', html: `<p class="muted">${M.unl && M.uLeft > 0 ? 'Bạn đang có Mentor đến ' + A.fmtDate(M.uEnd) + ', phần mới nối tiếp sau đó' : 'Tính từ hôm nay'}, dùng đến <b>${end}</b>. Trong thời gian này bạn hỏi bài, chữa bài với Mentor không giới hạn.</p>`, ok: 'Bắt đầu Mentor', cancel: 'Để sau' }).then((ok) => (ok ? go() : false));
   };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-mentorstart]'); if (b) { e.preventDefault(); e.stopPropagation(); A.startMentor(); } }, true);
   /* Module quà tặng của Trọn bộ chưa chọn */
@@ -248,7 +263,7 @@
       ...A.units().map((c) => ({ ic: icon.book(20), name: c.title, val: c.left > 0 ? 'Còn ' + c.left + ' ngày' : 'Đã hết hạn', sub: (c.bundle ? c.cids.length + ' khóa · ' : '') + (c.left > 0 ? 'Hết hạn ' : 'Hết hạn từ ') + A.fmtDate(c.end), pct: c.pct, tab: 'app', warn: c.left <= 30 })),
       M.unl ? { ic: icon.chat(20), name: 'Mentor không giới hạn', val: M.uLeft > 0 ? 'Còn ' + M.uLeft + ' ngày' : 'Đã hết hạn', sub: 'Hết hạn ' + A.fmtDate(M.uEnd) + (M.pend ? ' · còn ' + M.pend + ' tháng chưa dùng' : ''), pct: M.uPct, tab: 'mentor', warn: M.uLeft <= 7 && !M.pend, act: M.pend ? `<button class="btn btn-sm b-r lim-act" data-mentorstart>Bắt đầu Mentor</button>` : M.uLeft > 0 ? mqAct() : '' }
         : M.pend ? { ic: icon.chat(20), name: 'Mentor không giới hạn', val: M.pend + ' tháng · chưa bắt đầu', sub: 'Bấm khi bạn cần Mentor kèm', act: `<button class="btn btn-sm b-r lim-act" data-mentorstart>Bắt đầu Mentor</button>`, tab: 'mentor' } : null,
-      { ic: icon.mentor(20), name: 'Mentor theo buổi', val: 'Còn ' + M.left + ' buổi', sub: 'Đã học ' + M.used + '/' + M.total + ' buổi' + (M.bonus ? ' · có ' + M.bonus + ' buổi cộng bù' : ''), pct: Math.round(M.left / Math.max(M.total, 1) * 100), tab: 'mentor', warn: M.left <= 1, act: M.left > 0 && !(M.unl && M.uLeft > 0) ? mqAct() : '' },
+      { ic: icon.mentor(20), name: 'Mentor theo buổi', val: 'Còn ' + M.left + ' buổi', sub: 'Đã học ' + M.used + '/' + M.total + ' buổi' + (M.bonus ? ' · có ' + M.bonus + ' buổi cộng bù' : '') + (M.left && M.nextExp ? ' · dùng trước ' + A.fmtDate(M.nextExp) : '') + (M.expired ? ' · ' + M.expired + ' buổi đã quá hạn' : ''), pct: Math.round(M.left / Math.max(M.total, 1) * 100), tab: 'mentor', warn: M.left <= 1, act: M.left > 0 && !(M.unl && M.uLeft > 0) ? mqAct() : '' },
       { ic: icon.grid(20), name: 'Module', val: mods.length ? 'Đã sở hữu ' + mods.length : A.giftMods() ? 'Có ' + A.giftMods() + ' module quà tặng' : 'Chưa mua', sub: A.giftMods() ? 'Chọn module bạn thích, giá 0đ' : mods.length ? (a.left > 0 ? 'Mở khi còn ít nhất 1 khóa còn hạn' : 'Tạm khóa · gia hạn 1 khóa để mở') : 'Dùng thử miễn phí vài bài', tab: 'module', muted: !mods.length && !A.giftMods(), warn: mods.length && a.left <= 0, act: A.giftMods() ? `<button class="btn btn-sm b-r lim-act" data-shop="module">Chọn module</button>` : '' }
     ].filter(Boolean);
   };

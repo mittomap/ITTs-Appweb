@@ -27,12 +27,12 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     /* Tour hướng dẫn: mọi bước đang dùng phải tìm thấy chỗ để chỉ (thuộc tính data-tour-at) trên trang của nó.
        Bước 'early' (dải Early bird) chỉ có khi đang có ưu đãi nên không kiểm ở đây.
        Lỗi ở đây nghĩa là giao diện vừa đổi làm mất chỗ tour chỉ vào: gắn lại data-tour-at hoặc sửa bước trong A.TOUR (docs/03 mục 11). */
-    const TOUR_AT_PAGE = { home: '#/', courses: '#/khoa-hoc', course: '#/khoa-hoc/vstep-b1', lesson: '#/khoa-hoc/vstep-b1/buoi-4', practice: '#/luyen-tap', mock: '#/thi-thu', titles: '#/ho-so/danh-hieu', mentor: '#/hoi-mentor' };
+    const TOUR_AT_PAGE = { home: '#/', courses: '#/khoa-hoc', course: '#/khoa-hoc/vstep-b1', lesson: '#/khoa-hoc/vstep-b1/buoi-4', practice: '#/luyen-tap', mock: '#/thi-thu', titles: '#/ho-so/danh-hieu', mentor: '#/hoi-mentor', mistakes: '#/khoa-hoc/vstep-b1/so-cau-sai' };
     const ONLY_WIDE = ['progress', 'lesson-nav']; /* chỗ chỉ có trên màn hình rộng */
-    /* ask-mentor: nút Hỏi Mentor câu này chỉ có khi đang làm câu hỏi (buổi 4 mẫu mở ở màn tổng kết phần); tour chạy bước này khi nút hiện */
+    /* ask-mentor: nút Hỏi Mentor câu này chỉ có khi đang làm câu hỏi (buổi 4 mẫu mở ở màn tổng kết phần); ask-mentor-self chỉ có ở màn Tự đánh giá cuối buổi; tour chạy bước này khi nút hiện */
     for (const [pg, route] of Object.entries(TOUR_AT_PAGE)) {
       await p.goto('about:blank'); await p.goto(BASE + route); await p.waitForTimeout(350);
-      const miss = await p.evaluate(([pg, wide]) => (window.App.TOUR || []).filter((s) => s.on !== false && (s.page || 'home') === pg && !['center', 'pick', 'early', 'ask-mentor'].includes(s.at) && !(wide.includes(s.at) && innerWidth < 1024))
+      const miss = await p.evaluate(([pg, wide]) => (window.App.TOUR || []).filter((s) => s.on !== false && (s.page || 'home') === pg && !['center', 'pick', 'early', 'ask-mentor', 'ask-mentor-self'].includes(s.at) && !(wide.includes(s.at) && innerWidth < 1024))
         .map((s) => s.sel || s.at).filter((at) => ![...document.querySelectorAll(/^[\w-]+$/.test(at) ? `[data-tour-at="${at}"]` : at)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0)), [pg, ONLY_WIDE]);
       check(!miss.length, `tour ${pg} ${vp.width}px: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
     }
@@ -49,6 +49,27 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       const room = await p.locator('[data-mq-turn]').count();
       check(pos && bar && room, `${vp.width}px Hỏi Mentor: xếp hàng (${pos}), thanh báo đến lượt ở trang khác (${bar}), vào phòng có đồng hồ lượt (${room})`);
       await p.evaluate(() => { localStorage.removeItem('itts-mq-force'); localStorage.removeItem('itts-mentor-q'); });
+    }
+    /* Quyền Hỏi Mentor (audit vòng 4): chưa có gói trả phí thì gửi bằng chữ theo số câu thử, Hỏi thêm cũng tính, rút lại thì trả lượt;
+       buổi quá hạn (validMonths) không còn dùng; buổi quà chỉ mở gặp Zoom; giờ trực theo giờ VN; bấm bé mở hộp Hỏi Mentor; chữ trên trang lấy từ MENTOR_ROOM.text */
+    if (vp.width > 1000) {
+      await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.waitForTimeout(300);
+      const r = await p.evaluate(() => {
+        const A = window.App, st = A.store.get(), keep = JSON.stringify({ m: st.mentor, f: st.mentorFree, d: A.RULES.demoAccount }), q0 = localStorage.getItem('itts-mentor-q');
+        A.RULES.demoAccount = false; st.mentor = { buys: [], used: 0, v2: 1, unlSeeded: 1 }; st.mentorFree = 0; localStorage.removeItem('itts-mentor-q');
+        const o = {}; let R = A.mq.right(); o.nopkg = !R.ok && !R.text && A.mq.freeLeft() === 1;
+        const a = A.mq.ask({ skill: 'Viết', text: 'Câu hỏi thử tự động', trial: true }); A.mq.useFree(); o.used = A.mq.freeLeft() === 0;
+        A.mq.withdraw(a.id); o.back = A.mq.freeLeft() === 1;
+        st.mentor.buys = [{ name: 'Combo', n: 5, at: Date.now() - 210 * 864e5, price: 540000 }, { name: 'Lẻ', n: 1, at: Date.now(), price: 120000 }]; st.mentor.used = 0;
+        let M = A.mentor(); o.expire = M.left === 1 && M.expired === 5;
+        st.mentor.buys = [{ name: 'Buổi Mentor định hướng (quà Trọn bộ VSTEP)', n: 1, at: Date.now(), price: 0, gift: 1 }]; R = A.mq.right(); o.gift = R.ok && !R.text && R.gift;
+        o.vn = A.mq.hm(Date.parse('2026-12-16T10:00:00+07:00')) === '10:00' && !!A.mq.nowSlot(Date.parse('2026-12-16T10:00:00+07:00'));
+        const T0 = A.MENTOR_ROOM.text.hTitle; A.MENTOR_ROOM.text.hTitle = 'Chữ thử từ admin'; o.text = A.mq.tx('hTitle') === 'Chữ thử từ admin'; A.MENTOR_ROOM.text.hTitle = T0;
+        const k = JSON.parse(keep); st.mentor = k.m; st.mentorFree = k.f; A.RULES.demoAccount = k.d; A.store.save(); if (q0) localStorage.setItem('itts-mentor-q', q0); else localStorage.removeItem('itts-mentor-q');
+        return o;
+      });
+      await p.click('.tutor-cam'); await p.waitForTimeout(400); const fab = await p.locator('.dlg-mqa').count(); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+      check(Object.values(r).every(Boolean) && fab, `quyền Hỏi Mentor: chưa có gói, câu thử, rút lại trả lượt, buổi quá hạn, buổi quà, giờ VN, chữ từ admin, bấm bé mở hộp hỏi (${JSON.stringify(r)}, bé ${fab})`);
     }
     /* Nâng lên Trọn bộ (A.UPSELL): thẻ mời ở trang Khóa học, bấm ra trang thanh toán với giá Trọn bộ trừ phần đã trả cho khóa lẻ cùng kỳ thi */
     await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc'); await p.waitForTimeout(350);

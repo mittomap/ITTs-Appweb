@@ -34,7 +34,7 @@
     cart: { name: 'Thanh trên: giỏ hàng' },
     profile: { name: 'Thanh trên: Hồ sơ' },
     admin: { name: 'Thanh trên: Trang quản trị' },
-    tutor: { name: 'Góc dưới: bé nhắn Tutor', side: 'left' },
+    tutor: { name: 'Góc dưới: bé, bấm để hỏi Mentor', side: 'left' },
     help: { name: 'Thanh trên: nút xem lại hướng dẫn' },
     owned: { name: 'Khóa học: các khóa đã sở hữu' },
     early: { name: 'Trang chủ, Khóa học: dải Early bird (chỉ khi đang có ưu đãi)' },
@@ -48,6 +48,9 @@
     'lesson-nav': { name: 'Buổi học: danh sách buổi và phần', side: 'right' },
     'lesson-notes': { name: 'Buổi học: nút Sổ tay, Câu sai' },
     'ask-mentor': { name: 'Buổi học, Luyện tập, Sổ câu sai, xem lại Thi thử: nút Hỏi Mentor câu này' },
+    'ask-mentor-self': { name: 'Cuối buổi học (Tự đánh giá): nút Hỏi Mentor về buổi này' },
+    'ws-head': { name: 'Sổ câu sai: đầu trang' },
+    'ws-redo': { name: 'Sổ câu sai: nút Làm lại câu này' },
     daily: { name: 'Luyện tập: Luyện nhanh 5 phút' },
     weak: { name: 'Luyện tập: điểm mạnh, yếu theo dạng câu' },
     timer: { name: 'Luyện tập: ô Bộ đếm trên thẻ đề' },
@@ -64,6 +67,7 @@
     home: { name: 'Trang chủ (tour chính)', re: /^#\/?$/, go: () => '#/' },
     courses: { name: 'Danh sách khóa học', re: /^#\/khoa-hoc$/, go: () => '#/khoa-hoc' },
     course: { name: 'Trang một khóa học', re: /^#\/khoa-hoc\/[\w-]+$/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') },
+    mistakes: { name: 'Sổ câu sai của khóa', re: /^#\/khoa-hoc\/[\w-]+\/so-cau-sai/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/so-cau-sai' },
     lesson: { name: 'Trong buổi học', re: /^#\/khoa-hoc\/[\w-]+\/buoi-\d+/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/buoi-1' },
     practice: { name: 'Luyện tập', re: /^#\/luyen-tap$/, go: () => '#/luyen-tap' },
     mock: { name: 'Thi thử', re: /^#\/thi-thu$/, go: () => '#/thi-thu' },
@@ -188,7 +192,7 @@
     const dots = list.map((_, k) => `<i class="${k === i ? 'on' : k < i ? 'done' : ''}"></i>`).join('');
     const conf = last && curPage === HOME && !onlyNew ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 14 }, (_, k) => `<i style="--x:${(k * 37) % 100}%;--d:${(k % 5) * 0.12}s;--r:${(k * 53) % 360}deg"></i>`).join('')}</div>` : '';
     return `${conf}<button type="button" class="dlg-x" data-tour="close" aria-label="Đóng hướng dẫn">×</button>
-      <div class="tour-h">${A.cam ? A.cam(s.mood || 'hi', 48) : ''}<div><small>${A.buddyName ? A.buddyName() : ''} · ${onlyNew ? 'Mới cập nhật · ' : ''}Bước ${i + 1}/${n}</small><h2 id="tour-t">${A.esc(fill(s.title))}</h2></div></div>
+      <div class="tour-h">${A.cam ? A.cam(s.mood || 'hi', 48) : ''}<div><small>${A.buddyName ? A.buddyName() : ''} · ${onlyNew ? 'Mới cập nhật · ' : ''}Bước ${i + 1}/${n}</small><h2 id="tour-t">${A.esc(onlyNew ? fill(s.title) : fill(s.title).replace(/^Mới:\s*/, ''))}</h2></div></div>
       <p id="tour-p">${A.esc(fill(s.text))}</p>
       ${s.at === 'pick' ? pickHtml() : ''}
       <div class="tour-f"><div class="tour-dots" aria-hidden="true">${dots}</div>
@@ -289,7 +293,7 @@
     const done = how === 'done';
     if (how !== 'cut') {
       const o = stGet(), P = o.pages[curPage] = o.pages[curPage] || {};
-      P.done = 1; P.ids = [...new Set((P.ids || []).concat(usable(steps(curPage)).map(sid)))]; /* chỉ ghi bước đã có chỗ chỉ: bước chưa thấy (vd. nút trên câu hỏi khi đang ở màn tổng kết phần) chạy lần sau khi hiện */
+      P.done = 1; P.ids = [...new Set((P.ids || []).concat(usable(steps(curPage)).map(sid)))]; P.all = [...new Set((P.all || []).concat(steps(curPage).map(sid)))]; /* chỉ ghi bước đã có chỗ chỉ: bước chưa thấy (vd. nút trên câu hỏi khi đang ở màn tổng kết phần) chạy lần sau khi hiện */
       if (how === 'closed' && curPage === HOME && !onlyNew && idx < list.length / 2) o.quiet = 1;
       stSet(o);
     }
@@ -332,7 +336,9 @@
      Tour chính mở từ trang khác thì về Trang chủ trước (trang đang làm bài sẽ hỏi trước khi thoát như mọi lối ra khác). */
   A.tour = async (pg, only) => {
     if (root || picking) return;
-    onlyNew = !!only;
+    /* Chỉ ghi "Mới cập nhật" khi có bước admin thêm sau lần xem trước (P.all). Bước đã có sẵn mà lần trước chưa hiện chỗ chỉ
+       (vd. nút trên câu hỏi khi đang ở màn tổng kết phần) chạy tiếp như bình thường, không gọi là mới */
+    { const P0 = (stGet().pages[pg || pageNow()] || {}); onlyNew = !!only && (!P0.all || only.some((x) => !P0.all.includes(x))); }
     pg = pg || (pageNow() && usable(steps(pageNow())).length ? pageNow() : HOME);
     if (!steps(pg).length) return;
     prevFocus = document.activeElement;

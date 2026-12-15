@@ -600,16 +600,8 @@ button.ses-h:hover{background:var(--soft2)}
 .tb-txt:hover{color:var(--ac)}
 .tp-x{width:26px;height:26px;flex:none;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:18px;line-height:1;cursor:pointer}
 .tp-x:hover{background:var(--soft)}
-.tutor-pop{width:min(340px,calc(100vw - 40px));background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(20,24,32,.18);padding:14px 16px;display:flex;flex-direction:column;gap:10px;animation:pop .25s}
 .tp-h{display:flex;align-items:center;justify-content:space-between}
 .tp-h b{font-size:16px}
-.tutor-pop p{font-size:13px;margin:0}
-.tutor-pop textarea{width:100%;font:inherit;font-size:14px;border:1.5px solid var(--line2);border-radius:12px;padding:10px 12px;resize:vertical;background:var(--card);color:var(--ink)}
-.tutor-pop textarea:focus{outline:none;border-color:var(--ac)}
-.tutor-pop .btn{align-self:flex-end}
-.tp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:140px;overflow:auto}
-.tp-list li{font-size:13px;background:var(--soft2);border-radius:10px;padding:6px 10px;display:flex;flex-direction:column}
-.tp-list small{color:var(--mute);font-size:11px}
 /* trong bài học: chỉ hiện Bé Cam nhỏ, không che nút Kiểm tra */
 .tutor-fab.in-lesson .tutor-bubble{display:none}
 .tutor-fab.in-lesson .tutor-cam{width:56px;height:56px}
@@ -2772,7 +2764,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .dlg-mqa>.dlg-acts:empty{display:none}
 .dlg-mqa .mqa-ctx{margin:4px 0 10px}
 .dlg-mqa textarea{width:100%;min-height:96px}
-.mqa-buy{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--redT);color:var(--redI);font-size:14px;margin-top:10px}
+.mqa-buy{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--soft2);border:1px solid var(--line);color:var(--ink);font-size:14px;margin-top:10px}
 .mqa-buy svg{flex:none;margin-top:2px}
 .mqa-use{font-size:13px;margin-top:8px}
 .mqa-acts{margin-top:14px;flex-wrap:wrap}

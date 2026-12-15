@@ -14,7 +14,7 @@
 
   /* Nút "Hỏi Mentor câu này" (thay nút Hỏi giáo viên cũ): nút viên thuốc có viền, màu nhấn, line icon bong bóng chat; đứng cạnh Phản ánh trên câu hỏi.
      Chữ trên nút sửa trong admin (Khung giờ & phòng Mentor › Chữ trên nút hỏi trong bài học). attrs: thuộc tính data-* để màn hình tự xử lý bấm */
-  A.askBtn = (attrs, cls) => { const t = ((A.mq && A.mq.cfg()) || A.MENTOR_ROOM || {}).qBtn || 'Hỏi Mentor câu này'; return `<button type="button" class="btn btn-sm b-r ask-btn${cls ? ' ' + cls : ''}" ${attrs} data-tour-at="ask-mentor" aria-label="${A.esc(t)}">${A.icon.chat(15)}<span class="ask-l">${A.esc(t)}</span><span class="ask-s" aria-hidden="true">Hỏi Mentor</span></button>`; };
+  A.askBtn = (attrs, cls) => { const t = ((A.mq && A.mq.cfg()) || A.MENTOR_ROOM || {}).qBtn || 'Hỏi Mentor câu này'; return `<button type="button" class="btn btn-sm b-r ask-btn${cls ? ' ' + cls : ''}" ${attrs} data-tour-at="ask-mentor" aria-label="${A.esc(t)}">${A.icon.chat(15)}<span class="ask-l">${A.esc(t)}</span><span class="ask-s" aria-hidden="true">${A.esc(A.mq ? A.mq.tx('qBtnS') : 'Hỏi Mentor')}</span></button>`; };
 
   /* Nút Hỏi Mentor câu này mang sẵn ngữ cảnh (JSON trong data-mqask): Luyện tập, Luyện nhanh, màn xem lại Thi thử.
      Bấm thì mở hộp A.mentorAsk (src/js/views/mentor.js). L: chữ cái đáp án theo số thứ tự. */

@@ -127,11 +127,11 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 
 ## Bắt buộc: Mentor trả lời trong app (15/12/2026)
 
-- **Mentor trả lời ngay trong app** (anh đã chốt, web và fanpage ghi "ngay trong app"). Cách làm đã chốt 15/12: **hàng chờ gặp Mentor qua Zoom trong 2 khung giờ mỗi ngày + câu hỏi bằng chữ ngoài giờ**; giao diện app, admin và luật chạy đã có trong bản demo, phần máy chủ và Zoom làm theo [07 Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md). Các ý dưới đây vẫn đúng:
-  - Gửi câu hỏi và bài ngắn của học viên (kèm vị trí: khóa, buổi, phần, câu) lên máy chủ. Hiện "Nhắn cho Tutor" (`src/js/tutor.js`) chỉ lưu trên máy học viên (`store.tutorMsgs`).
-  - Giáo viên hoặc Mentor có hộp thư trong admin để trả lời và chữa bài.
-  - Học viên xem câu trả lời ngay trong app, có thông báo khi có trả lời mới.
-  - Chỉ mở cho người có gói Mentor (không giới hạn hoặc còn buổi).
+- **Mentor trả lời ngay trong app** (anh đã chốt, web và fanpage ghi "ngay trong app"). Cách làm đã chốt 15/12: **hàng chờ gặp Mentor qua Zoom trong 2 khung giờ mỗi ngày + câu hỏi bằng chữ ngoài giờ**; giao diện app, admin và luật chạy đã có. **Đang chạy thử với Zoom thật qua Google Apps Script** (`scripts/apps-script/mentor.gs`, cách nối ở [08](08-huong-dan-noi-zoom-chay-thu.md)): đủ để mở cho học viên thật số ít. Bản chính thức (Vercel + Supabase, Zoom webhook, thông báo đẩy) làm theo [07 Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md) trước khi mở rộng. Đã có:
+  - Câu hỏi và bài ngắn của học viên (kèm vị trí: khóa, buổi, phần, câu) lên máy chủ chạy thử. Kênh "Nhắn cho Tutor" cũ (chỉ lưu trên máy) đã bỏ: bấm bé ở góc dưới mở hộp Hỏi Mentor, tin cũ tự chuyển thành câu hỏi gửi Mentor.
+  - Mentor trả lời câu hỏi bằng chữ ở admin › Hàng chờ Mentor; học viên thấy câu trả lời ở trang Hỏi Mentor. Còn thiếu: thông báo đẩy khi có trả lời mới (bản chính thức).
+  - Quyền: gửi bằng chữ không giới hạn khi có gói Mentor trả phí còn hạn; chưa có gói thì theo số câu thử (`freeAsks`, tính cả Hỏi thêm); buổi quà Trọn bộ chỉ dùng gặp Zoom. Buổi Mentor dùng trong `validMonths` tháng (mặc định 6).
+  - Máy chủ thật phải kiểm lại quyền (gói, số câu thử, hạn buổi) thay vì tin app, vì bản chạy thử tính quyền trên máy học viên.
 
 ## Audit vòng 4: việc phía máy chủ (15/12/2026)
 

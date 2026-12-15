@@ -37,7 +37,7 @@
           I('Menu các khu', 'Khóa học, Luyện tập, Thi thử, Module khác, Đăng ký thi, Tiến độ, Hồ sơ và Sổ tay hướng dẫn này.', 'nav'),
           I('Chuỗi ngày và XP', 'Ngọn lửa là số ngày học liền nhau, tia sét là tổng XP. Bấm vào để xem lịch chuỗi và XP từng ngày.', 'stats'),
           I('Nút xem lại hướng dẫn', 'Trang nào cũng có nút dấu hỏi này: bấm để bé dẫn lại các chỗ cần biết của trang đang xem.', 'help'),
-          I('Hỏi Tutor', 'Vướng chỗ nào thì bấm bé ở góc dưới, ghi câu hỏi cho Tutor.', 'tutor')
+          I('Hỏi Mentor qua bé', 'Vướng chỗ nào thì bấm bé ở góc dưới để hỏi Mentor.', 'tutor')
         ], 'Bận quá thì ít nhất làm Luyện nhanh 5 phút để giữ chuỗi ngày học.', '#/'),
       P(H, 'Bắt đầu', 'chuoi-ngay', 'Chuỗi ngày học, XP và lượt giữ chuỗi',
         'Học mỗi ngày giữ được chuỗi, làm đúng nhận XP. Bấm ngọn lửa ở thanh trên cùng để xem lịch chuỗi.', [
@@ -254,11 +254,11 @@
           I('Lời nhắn của trung tâm', 'Việc trung tâm đã làm, việc bạn cần bổ sung.', '1|text:Trung tâm nhắn'),
           I('Chọn kỳ thi', 'Bước 1: VSTEP hoặc APTIS, kèm lệ phí và cách thi.', '2|text:Chọn kỳ thi bạn muốn')
         ], 'Lịch thi do từng đơn vị công bố. Hồ sơ thiếu giấy tờ, trung tâm sẽ báo Cần bổ sung.', '#/dang-ky-thi'),
-      P(H, 'Đăng ký thi và hỗ trợ', 'hoi-tutor', 'Hỏi Tutor và báo lỗi nội dung',
-        'Bé ở góc dưới mở ô nhắn cho Tutor. Trong câu hỏi có nút Hỏi Mentor câu này và Phản ánh.', [
-          I('Nhắn cho Tutor', 'Ghi chỗ đang vướng, Tutor trả lời trong buổi học kèm.', 'text:Nhắn cho Tutor'),
-          I('Gửi câu hỏi', 'Câu hỏi được lưu, gửi kèm chỗ bạn đang học.', 'text:Gửi câu hỏi'),
-          I('Bé ở góc dưới', 'Bấm bé bất cứ lúc nào để mở ô nhắn.', 'tutor')
+      P(H, 'Đăng ký thi và hỗ trợ', 'hoi-tutor', 'Hỏi Mentor qua bé và báo lỗi nội dung',
+        'Bấm bé ở góc dưới là mở hộp Hỏi Mentor, kèm sẵn trang bạn đang xem. Trong câu hỏi có nút Hỏi Mentor câu này và Phản ánh.', [
+          I('Hộp Hỏi Mentor', 'Ghi chỗ đang vướng. Hộp ghi sẵn trang bạn đang xem để Mentor biết bạn hỏi về đâu.', 'text:Đang xem'),
+          I('Gửi câu hỏi', 'Câu hỏi đi thẳng tới Mentor, câu trả lời hiện ở trang Hỏi Mentor. Chưa có gói Mentor thì gửi thử miễn phí.', 'text:Gửi câu hỏi'),
+          I('Bé ở góc dưới', 'Bấm bé bất cứ lúc nào, ở trang nào cũng được.', 'tutor')
         ], 'Gặp câu sai đề, sai đáp án thì bấm Phản ánh ngay trên câu đó: trung tâm biết chính xác câu nào để sửa.', '#/'),
       P(H, 'Đăng ký thi và hỗ trợ', 'hoi-mentor', 'Hỏi Mentor qua Zoom',
         'Có gói Mentor, bạn ghi câu hỏi, xếp hàng và gặp Mentor qua Zoom ngay trong app, trong giờ trực mỗi ngày.', [
@@ -402,6 +402,12 @@
           I('Lượt đã gặp và cộng bù', 'Lượt vào phòng đầu tiên trong ngày trừ 1 buổi. Có sai sót thì bấm Cộng bù, ghi lý do và người cộng.', 'mq-turns'),
           I('Câu hỏi bằng chữ', 'Gửi ngoài giờ hoặc từ nút Hỏi Mentor câu này trong bài (kèm sẵn buổi, câu, đáp án học viên chọn). Trả lời bằng chữ, học viên thấy ở trang Hỏi Mentor.', 'mq-asks')
         ], 'Giờ trực, giờ riêng của Phòng đặc biệt, số phòng, thời gian mỗi lượt, địa chỉ máy chủ sửa ở Khung giờ & phòng Mentor.', '#/hang-cho-mentor'),
+      P(Q, 'Học viên và kỳ thi', 'cai-dat-mentor', 'Cài đặt Hỏi Mentor và chữ trên trang',
+        'Khi đổi giờ trực, ngày trực, số câu hỏi thử, hạn dùng buổi Mentor hoặc bất kỳ chữ nào học viên thấy ở Hỏi Mentor.', [
+          I('Các ô cài đặt', 'Chữ trên nút Hỏi Mentor câu này (qBtn), gợi ý trong ô hỏi nhanh (qPh), lời mời mua gói (qBuy), số câu hỏi thử cho người chưa có gói trả phí, tính cả Hỏi thêm (freeAsks), hạn dùng buổi Mentor theo tháng (validMonths), thời lượng lượt, số giây chờ, số lần gọi.', 'mq-cfg'),
+          I('Ngày trực', 'Tích các ngày có Mentor trực, bỏ tích hết là trực mọi ngày.', 'mq-days'),
+          I('Chữ trên trang Hỏi Mentor', 'Bấm để mở. Mỗi dòng có nhãn nói chữ hiện ở đâu; giữ nguyên {n}, {time}, {room} vì app tự điền.', 'mq-text')
+        ], 'Sửa xong bấm Lưu rồi Xuất bản như nội dung khác. Đang ở app, bật Sửa trực tiếp tại giao diện rồi bấm Sửa trên hộp hỏi cũng mở đúng mục này.', '#/khung-gio-mentor'),
       P(Q, 'Học viên và kỳ thi', 'cau-nen-sua', 'Tìm câu nên sửa',
         'Hằng tuần, để nâng chất lượng bài: câu học viên làm lâu bất thường hoặc hay sai.', [
           I('Bảng câu nên xem lại', 'Mỗi dòng kèm Nhận xét gợi ý nên sửa gì; bấm Sửa nội dung để mở đúng câu.', 'css:.ad-card table, table'),

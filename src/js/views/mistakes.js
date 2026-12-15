@@ -52,7 +52,7 @@
     const body = `<div class="ws-q">${esc(prompt(q))}</div>${q.s ? `<div class="ws-s">${esc(String(q.s).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, ''))}</div>` : ''}
       <div class="ws-ans">${it.u != null && it.u !== '' ? `<span class="ws-u">${icon.x(14)} Bạn chọn: <s>${esc(it.u)}</s></span>` : ''}<span class="ws-a">${icon.check(14)} Đáp án: <b>${esc(answerText(q))}</b></span></div>
       ${q.ex ? `<p class="ws-ex">${esc(q.ex)}</p>` : ''}
-      <div class="ws-acts"><button class="btn btn-sm b-o" data-mk="redo:${id}">${icon.redo(15)} Làm lại câu này</button>${st === 'open' ? `<button class="btn btn-sm b-o" data-mk="got:${id}">${icon.check(15)} Đã hiểu</button>` : `<button class="btn btn-sm b-o" data-mk="reopen:${id}">Đưa lại vào danh sách</button>`}${A.askBtn(`data-mk="ask:${id}"`)}</div>`;
+      <div class="ws-acts"><button class="btn btn-sm b-o" data-mk="redo:${id}" data-tour-at="ws-redo">${icon.redo(15)} Làm lại câu này</button>${st === 'open' ? `<button class="btn btn-sm b-o" data-mk="got:${id}">${icon.check(15)} Đã hiểu</button>` : `<button class="btn btn-sm b-o" data-mk="reopen:${id}">Đưa lại vào danh sách</button>`}${A.askBtn(`data-mk="ask:${id}"`)}</div>`;
     return `<details class="ws-card${st === 'open' ? '' : ' done'}"${open ? ' open' : ''}><summary><span class="ws-meta">${meta}</span>${badge}<span class="ws-sq">${esc(q.s || (q.kind === 'theory' && q.title ? q.title + ' · ' + prompt(q) : prompt(q)))}</span></summary>${body}</details>`;
   };
 
@@ -109,6 +109,8 @@
     const keep = () => sessionStorage.setItem('itts-mk', JSON.stringify(f));
     return {
       title: 'Sổ câu sai', crumb: ['#/khoa-hoc/' + cid, CN],
+      /* Sửa trang này: chữ nút Hỏi Mentor câu này và hộp hỏi (admin › Khung giờ & phòng Mentor) */
+      edit: () => '#/khung-gio-mentor',
       path: () => A.url.mistakes(cid),
       html() {
         const SS = A.sessionsOf(cid).filter((S) => items(S).length);
@@ -116,7 +118,7 @@
         const list = (f.ses === 'all' ? SS : SS.filter((S) => S.id === f.ses)).reduce((a, S) => a.concat(items(S)), []);
         const open = list.filter((x) => x.st === 'open').length, one = f.ses !== 'all' && A.findSession(f.ses);
         return `<div class="stack ws-page">
-          <section class="card pad ws-head"><div><div class="eyebrow">Khóa ${esc(CN)}</div><h2>Sổ câu sai</h2><p class="muted">Mọi câu bạn làm sai trong các buổi học đều nằm ở đây, kèm đáp án đúng và giải thích. Làm lại cho tới khi đúng thì câu tự sang mục Đã xong.</p></div>
+          <section class="card pad ws-head" data-tour-at="ws-head"><div><div class="eyebrow">Khóa ${esc(CN)}</div><h2>Sổ câu sai</h2><p class="muted">Mọi câu bạn làm sai trong các buổi học đều nằm ở đây, kèm đáp án đúng và giải thích. Làm lại cho tới khi đúng thì câu tự sang mục Đã xong.</p></div>
             ${one && open ? `<button class="btn b-r" data-mk="all:${one.id}">${icon.redo(16)} Sửa câu sai Buổi ${one.no} <i class="ws-badge">${open}</i></button>` : ''}</section>
           ${SS.length > 1 ? `<div class="ws-f">${[['all', 'Mọi buổi']].concat(SS.map((S) => [S.id, 'Buổi ' + S.no])).map((x) => `<button class="ws-chip" data-mkf="ses:${x[0]}" aria-pressed="${f.ses === x[0]}">${x[1]}</button>`).join('')}</div>` : ''}
           <div class="card pad">${A.mistakes.listHTML(list, f, 'all')}</div></div>`;

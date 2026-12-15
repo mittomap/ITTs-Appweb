@@ -1,4 +1,4 @@
-/* Bạn đồng hành nổi góc dưới bên phải: "Cần Tutor? nhắn mình nha!" */
+/* Bạn đồng hành nổi góc dưới bên phải: bấm bé để hỏi Mentor (hộp Hỏi Mentor kèm sẵn trang đang xem) */
 (function (A) {
   if (window.ITTS_ADMIN) return; /* trang quản trị chỉ dùng dữ liệu, không chạy giao diện học viên */
   const { esc, store } = A;
@@ -6,41 +6,33 @@
   const el = document.createElement('div');
   el.className = 'tutor-fab';
   document.body.appendChild(el);
-  let open = false, bub = null, lastShow = 0, tq = null;
+  let bub = null, lastShow = 0, tq = null;
   const newLine = () => { bub = A.bubbleLine ? A.bubbleLine() : { text: A.lineText('tutor', 0) }; lastShow = Date.now(); };
   const bubbleHidden = () => sessionStorage.getItem(KEY) === '0';
+  /* Bấm bé: mở hộp Hỏi Mentor (A.mentorAsk) kèm sẵn trang đang xem. Kênh "Nhắn cho Tutor" cũ chỉ lưu trên máy nên đã gộp vào Hỏi Mentor. */
+  const ask = () => {
+    if (!A.mentorAsk) return;
+    const v = A.curView && A.curView(), page = (v && v.title) || document.title.replace(/\s*[·|–-].*$/, '');
+    A.mentorAsk({ where: A.mq.tx('fabWhere', { page }), title: A.mq.tx('fabTitle') });
+  };
   function draw() {
-    const msgs = (store.get().tutorMsgs || []).slice(-3);
-    el.innerHTML = `
-      ${open ? `<section class="tutor-pop" role="dialog" aria-label="Nhắn cho Tutor">
-        <div class="tp-h"><b>Nhắn cho Tutor</b><button class="tp-x" data-t="close" aria-label="Đóng">×</button></div>
-        <p class="muted">Bạn đang vướng ở đâu? Ghi câu hỏi, Tutor sẽ xem và trả lời trong buổi học kèm.</p>
-        ${msgs.length ? `<ul class="tp-list">${msgs.map((m) => `<li>${esc(m.text)}<small>${esc(m.when)}</small></li>`).join('')}</ul>` : ''}
-        <textarea id="tp-msg" rows="3" placeholder="Ví dụ: Em chưa hiểu khi nào dùng hiện tại tiếp diễn...">${esc(localStorage.getItem(DRAFT) || '')}</textarea>
-        <button class="btn b-r btn-sm" data-t="send">Gửi câu hỏi</button>
-      </section>` : (bubbleHidden() ? '' : `<div class="tutor-bubble"><button class="tb-txt" data-t="open">${esc((bub || {}).text || A.lineText('tutor', 0))}</button><button class="tp-x" data-t="hide" aria-label="Ẩn lời nhắn">×</button></div>`)}
-      <button class="tutor-cam" data-t="toggle" data-tour-at="tutor" aria-label="Cần Tutor? Nhắn cho Tutor" aria-expanded="${open}">${A.cam('hi', 64)}</button>`;
-    if (open) setTimeout(() => { const t = document.getElementById('tp-msg'); if (t) t.focus(); }, 0);
+    el.innerHTML = `${bubbleHidden() ? '' : `<div class="tutor-bubble"><button class="tb-txt" data-t="open">${esc((bub || {}).text || A.lineText('tutor', 0))}</button><button class="tp-x" data-t="hide" aria-label="Ẩn lời nhắn">×</button></div>`}
+      <button class="tutor-cam" data-t="open" data-tour-at="tutor" aria-label="${esc(A.mq ? A.mq.tx('fabTitle') : 'Hỏi Mentor')}">${A.cam('hi', 64)}</button>`;
   }
   el.addEventListener('click', (e) => {
     const b = e.target.closest('[data-t]'); if (!b) return;
-    const t = b.dataset.t;
-    if (t === 'toggle') open = !open;
-    else if (t === 'open') open = true;
-    else if (t === 'close') open = false;
-    else if (t === 'hide') sessionStorage.setItem(KEY, '0');
-    else if (t === 'send') {
-      const box = document.getElementById('tp-msg'), text = (box.value || '').trim();
-      if (!text) { box.focus(); return; }
-      const s = store.get(); s.tutorMsgs = s.tutorMsgs || [];
-      s.tutorMsgs.push({ text, when: new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }), route: location.hash });
-      store.save(); localStorage.removeItem(DRAFT); A.toast('Đã lưu câu hỏi cho Tutor');
-    }
-    draw();
+    if (b.dataset.t === 'hide') { sessionStorage.setItem(KEY, '0'); draw(); return; }
+    if (b.dataset.t === 'open') ask();
   });
-  el.addEventListener('input', (e) => { if (e.target.id === 'tp-msg') { const v = e.target.value; if (v.trim()) localStorage.setItem(DRAFT, v); else localStorage.removeItem(DRAFT); } });
-  window.addEventListener('tutor:open', (e) => { open = true; draw(); const t = document.getElementById('tp-msg'); if (t && e.detail) { t.value = e.detail; localStorage.setItem(DRAFT, e.detail); } });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { open = false; draw(); } });
+  /* Tin nhắn cho Tutor cũ (store.tutorMsgs, nháp itts-tutor-draft): chuyển thành câu hỏi bằng chữ gửi Mentor, không để mất */
+  setTimeout(() => {
+    try {
+      const s = store.get(), L = (s.tutorMsgs || []).filter((m) => m && String(m.text || '').trim());
+      if (L.length && A.mq) { L.forEach((m) => A.mq.ask({ skill: 'Câu hỏi', text: String(m.text).trim(), ctx: { where: m.when ? 'Nhắn lúc ' + m.when : '' }, from: 'tutor' })); }
+      if (s.tutorMsgs) { delete s.tutorMsgs; store.save(); }
+      localStorage.removeItem(DRAFT);
+    } catch (x) { /* bỏ qua */ }
+  }, 0);
   const sync = () => el.classList.toggle('in-lesson', ['lesson', 'exam', 'mockTest'].includes(A.routeArea(location.hash)));
   window.addEventListener('hashchange', sync);
   /* Hiện bong bóng vài giây rồi thu lại để không che nội dung; rê chuột vào bé để xem lại.
@@ -48,10 +40,10 @@
   const show = (ms, ev) => { el.classList.remove('quiet'); el.classList.toggle('ev', !!ev); clearTimeout(tq); tq = setTimeout(() => (el.classList.add("quiet"), el.classList.remove("ev")), ms); };
   window.addEventListener('hashchange', () => {
     const pending = !!sessionStorage.getItem('itts-bub-ev');
-    if (open || (!pending && Date.now() - lastShow < 90000)) return;
+    if ((!pending && Date.now() - lastShow < 90000)) return;
     newLine(); draw(); show(7000, bub && bub.ev);
   });
-  window.addEventListener('buddy:event', () => { if (open || bubbleHidden()) return; newLine(); draw(); show(5000, true); });
-  window.addEventListener('buddy:change', () => { if (open) return; newLine(); draw(); });
+  window.addEventListener('buddy:event', () => { if (bubbleHidden()) return; newLine(); draw(); show(5000, true); });
+  window.addEventListener('buddy:change', () => { newLine(); draw(); });
   sync(); newLine(); draw(); show(9000);
 })(window.App);
