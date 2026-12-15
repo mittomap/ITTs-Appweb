@@ -185,8 +185,8 @@
   /* Mentor theo buổi (anh chốt 10/12: 120.000đ/buổi, combo 5 buổi giảm 10%); chấm 10 bài 1-1 / Mock test = PKG-06 */
   A.MENTOR_PRICE = 120000;
   A.MENTOR = [
-    { id: 'mt1', name: 'Buổi lẻ', qty: true, months: 0, sub: '120.000đ/buổi · mỗi buổi là một lượt gặp Mentor qua Zoom trong app · dùng trong 6 tháng' },
-    { id: 'mt5', name: 'Combo 5 buổi', price: 540000, months: 0, sub: 'Giảm 10% · gốc 600.000đ · 5 lượt gặp Mentor qua Zoom · dùng trong 6 tháng', best: true },
+    { id: 'mt1', name: 'Buổi lẻ', qty: true, months: 0, sub: '120.000đ/buổi · mỗi buổi là một ngày gặp Mentor qua Zoom trong app (trong ngày vào phòng mấy lượt cũng được) · dùng trong 6 tháng' },
+    { id: 'mt5', name: 'Combo 5 buổi', price: 540000, months: 0, sub: 'Giảm 10% · gốc 600.000đ · 5 ngày gặp Mentor qua Zoom · dùng trong 6 tháng', best: true },
     { id: 'combo', name: 'Chấm Mock test 1-1 (10 bài)', price: 2000000, months: 0, sub: 'Chấm và chữa full đề Viết, Nói cùng giáo viên' }
   ];
   /* Mentor không giới hạn theo tháng: hỏi bài và chữa bài ngắn qua hàng chờ Zoom trong app, không giới hạn số lượt (chấm full đề Viết, Nói là gói Chấm Mock test). Mua riêng thì tính từ ngày mua */
