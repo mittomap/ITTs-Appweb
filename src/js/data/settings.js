@@ -153,6 +153,7 @@
     ['skipTitle', 'Popup khi lượt kết thúc không gặp được: tiêu đề', 'Lượt gặp Mentor đã kết thúc'],
     ['doneOk', 'Popup khi Mentor kết thúc lượt: nút', 'Đã hiểu'],
     ['hTip', 'Các lượt của bạn: tiêu đề lời dặn và tài liệu Mentor gửi ({who})', '{who} dặn bạn'],
+    ['tipNew', 'Thông báo nhỏ khi Mentor vừa gửi lời dặn hoặc tài liệu ({who})', '{who} vừa gửi lời dặn cho bạn, xem ở trang Hỏi Mentor'],
     ['sayCall', 'Đọc thành tiếng cho học viên khi tới lượt ({name}, {room})', 'Chào bạn, đã tới lượt bạn gặp Mentor. Bạn bấm Vào phòng nhé.'],
     ['sayNew', 'Báo Mentor (chữ và đọc) khi có học viên mới vào hàng chờ ({name})', 'Có học viên mới vào hàng chờ: {name}'],
     ['sayIn', 'Báo Mentor (chữ và đọc) khi học viên được tự cho vào phòng ({name})', '{name} đã vào phòng'],
