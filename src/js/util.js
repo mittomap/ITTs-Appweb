@@ -16,7 +16,7 @@ window.App = window.App || {};
   A.dayKey = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   A.today = () => A.dayKey(new Date());
 
-  /* Cỡ hiển thị trên máy tính (admin: Cài đặt app › Cỡ hiển thị, A.DISPLAY.uiZoom, mặc định 90%): thu cả giao diện như khi thu nhỏ trình duyệt,
+  /* Cỡ hiển thị trên máy tính (admin: Cài đặt › Cỡ hiển thị, A.DISPLAY.uiZoom, mặc định 90%): thu cả giao diện như khi thu nhỏ trình duyệt,
      bằng CSS zoom trên thẻ html. Chỉ áp khi màn rộng từ 1024px; điện thoại, máy tính bảng dọc giữ 100%.
      Dưới zoom, trình duyệt đo theo 2 hệ: getBoundingClientRect, scrollY, innerWidth/innerHeight, clientX là điểm ảnh màn hình;
      còn giá trị ghi vào style (left, top, width…), offsetWidth/Height, scrollTop của khung cuộn bên trong là điểm ảnh của trang (đã nhân zoom).

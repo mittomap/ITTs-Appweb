@@ -49,7 +49,7 @@
   /* Thông tin trung tâm (lấy từ ieltsthetutors.edu.vn, trang Giới thiệu, 12/12/2026; Zalo và hotline anh cập nhật 15/12/2026) */
   A.CONTACT = {
     company: 'Công ty TNHH Dịch vụ Giáo dục The Tutors', brand: 'The Tutors', hotline: '0907 345 178', zalo: '0359 253 864', email: 'meandyourstutor@gmail.com',
-    website: 'https://ieltsthetutors.edu.vn', facebook: 'https://www.facebook.com/ieltsthetutors', facebook2: 'https://www.facebook.com/thetutorseducation',
+    website: 'https://ieltsthetutors.edu.vn', webInfo: 'https://mittomap.github.io/itts-app-web-info/', facebook: 'https://www.facebook.com/ieltsthetutors', facebook2: 'https://www.facebook.com/thetutorseducation',
     branches: [
       '04 Trần Văn Giáp, phường Phú Thạnh, TP. HCM (cũ: Q. Tân Phú)',
       '18 Thống Nhất, phường Phú Thọ Hòa, TP. HCM (cũ: Q. Tân Phú)',
@@ -71,7 +71,7 @@
     doneText: 'Trung tâm sẽ gọi hoặc nhắn Zalo cho bạn trong giờ làm việc. Bạn cứ học tiếp nhé!'
   };
   /* Hỏi Mentor qua Zoom (trang #/hoi-mentor, src/js/mentorq.js, src/js/views/mentor.js): mỗi ngày có các khung giờ trực, mỗi phòng Zoom một mentor.
-     Học viên có gói Mentor ghi câu hỏi rồi xếp hàng; ai xếp trước vào trước. Mentor bấm mời người kế tiếp ở trang quản trị › Hàng chờ Mentor.
+     Học viên có gói Mentor ghi câu hỏi rồi xếp hàng; ai xếp trước vào trước. Mentor bấm mời người kế tiếp ở trang quản trị › Điều hành Mentor.
      Đến lượt mà không vào trong callSecs giây thì gọi lại, quá maxCalls lần thì chuyển người kế tiếp. Ngoài giờ trực thì gửi câu hỏi bằng chữ.
      days: ngày trực trong tuần (1 = Thứ 2 … 6 = Thứ 7, 0 = Chủ nhật). Giờ dạng 09:00, giờ Việt Nam.
      Tên mentor không nhập ở đây: lấy theo phòng Zoom (tên cuộc họp, tên chủ phòng) khi đã nối máy chủ; chưa nối thì chỉ hiện tên phòng.
@@ -93,13 +93,14 @@
     ['nextAt', 'Ca kế tiếp: {time}, {day} (dùng trong lời "Mentor trả lời...")', 'từ {time} {day}'],
     ['nextNone', 'Ca kế tiếp: khi chưa có lịch', 'trong ca trực kế tiếp'],
     ['rOff', 'Phòng: nhãn ngoài giờ', 'Ngoài giờ'],
-    ['rLiveOff', 'Phòng ngoài giờ: khi Mentor chưa vào ca', 'Sáng khi Mentor vào ca'],
-    ['rLiveTag', 'Phòng ngoài giờ: nhãn khi chưa có Mentor', 'Chưa có Mentor'],
+    ['rLiveTag', 'Phòng: nhãn khi chưa có Mentor trực', 'Chưa có Mentor'],
+    ['rDuty', 'Phòng: ai đang trực · {name} = tên Mentor tự nhập khi bắt đầu ca', '{name} đang trực'],
     ['loading', 'Màn chờ khi đang tải phòng Mentor từ máy chủ', 'Đang tải phòng Mentor…'],
-    ['stOnLive', 'Giờ trực: nhãn khi chỉ có phòng ngoài giờ đang mở', 'Mentor đang trực'],
-    ['liveSlot', 'Giờ trực: tên ca khi chỉ có phòng ngoài giờ đang mở', 'Mentor đang trực ngoài giờ'],
-    ['stLive', 'Giờ trực: dòng khi chỉ có phòng ngoài giờ đang mở · {rooms} = tên phòng', 'Mentor đang trực ở {rooms}, vào hàng chờ được ngay'],
-    ['stLiveRooms', 'Giờ trực: nhắc phòng ngoài giờ · {rooms} = tên phòng', '{rooms} mở bất cứ lúc nào Mentor vào ca'],
+    ['liveSlot', 'Giờ trực: tên ca khi Mentor trực ngoài khung giờ', 'Ca ngoài giờ'],
+    ['stDuty', 'Giờ trực: ai đang trực · {who} = tên Mentor (phòng)', '{who} đang trực'],
+    ['stNoMentor', 'Giờ trực: nhãn trong giờ mà chưa có Mentor trực', 'Chưa có Mentor trực'],
+    ['stNoMentorText', 'Giờ trực: giải thích khi trong giờ mà chưa có Mentor trực', 'Đang trong giờ trực nhưng chưa có Mentor vào phòng. Bạn gửi câu hỏi bằng chữ, hoặc chờ Mentor vào rồi xếp hàng.'],
+    ['stLive', 'Giờ trực: dòng khi Mentor trực ngoài khung giờ · {who} = tên Mentor (phòng)', '{who} đang trực, bạn vẫn xếp hàng gặp Mentor được'],
     ['rFree', 'Phòng: nhãn đang trống', 'Đang trống'],
     ['rCall', 'Phòng: nhãn đang mời', 'Đang mời người kế tiếp'],
     ['rBusy', 'Phòng: nhãn đang hỗ trợ · {n} phút', 'Đang hỗ trợ · còn {n} phút'],
@@ -109,7 +110,7 @@
     ['rOwnHrs', 'Phòng giờ riêng: giờ mở · {s}', 'Phòng giờ riêng, mở {s} mỗi ngày'],
     ['rHrs', 'Phòng: giờ mở · {s}', 'Mở {s} mỗi ngày'],
     ['qCount', 'Hàng chờ: số người · {n}', '{n} người đang chờ'],
-    ['qClosed', 'Hàng chờ: ngoài giờ', 'Hàng chờ mở trong giờ trực'],
+    ['qClosed', 'Hàng chờ: chưa có Mentor trực', 'Hàng chờ mở khi có Mentor trực'],
     ['qAny', 'Hàng chờ: chọn phòng nào trống trước · {n}', '{n} người chọn phòng nào trống trước'],
     ['qTurn', 'Hàng chờ: thời lượng lượt · {n}', 'Mỗi lượt tối đa {n} phút'],
     ['wAny', 'Chọn phòng: lựa chọn hàng chung', 'Phòng nào trống trước'],
@@ -344,13 +345,11 @@
     ],
     days: [1, 2, 3, 4, 5, 6, 0],
     rooms: [
-      { id: 'p1', name: 'Phòng 1', on: true, live: false },
-      { id: 'p2', name: 'Phòng 2', on: true, live: false },
-      /* Phòng đặc biệt: có giờ riêng (slots), mở thêm ngoài 2 ca chung. Phòng không có slots thì theo các ca chung ở trên */
-      { id: 'p3', name: 'Phòng đặc biệt', on: true, live: false, slots: [{ from: '12:00', to: '15:00', on: true }, { from: '20:00', to: '22:00', on: true }] },
-      /* Phòng ngoài giờ (live): không theo khung giờ, chỉ sáng và nhận học viên khi Mentor bấm Bắt đầu ca trực ở admin › Điều hành phiên Mentor */
-      { id: 'p4', name: 'Phòng ngoài giờ', on: true, live: true }
+      /* Mỗi phòng một Mentor. Phòng mở khi có Mentor bấm Bắt đầu ca trực ở admin › Điều hành Mentor (trong hay ngoài khung giờ đều được) */
+      { id: 'p1', name: 'Phòng 1', on: true },
+      { id: 'p2', name: 'Phòng 2', on: true }
     ],
+
     api: 'https://script.google.com/macros/s/AKfycbyb1NDmhkjAStIghZ2erJeifrQPQtnjHZua6WvPskKqfblc41vWR8cm_XHBYREFnGvUlg/exec',
     zoomVer: '6.10.5',
     turnMins: 5,
@@ -364,7 +363,7 @@
     askSkill: false, /* bật thì học viên chọn kỹ năng khi hỏi; mặc định tắt cho gọn */
     skills: ['Viết', 'Nói', 'Đọc', 'Nghe', 'Ngữ pháp, từ vựng', 'Lộ trình, cách học'],
     intro: 'Gặp Mentor qua Zoom ngay trong app. Ghi câu hỏi, xếp hàng, đến lượt app báo bạn vào phòng.',
-    offText: 'Ngoài giờ trực, bạn gửi câu hỏi bằng chữ. Mentor trả lời trong ca trực kế tiếp, câu trả lời hiện ngay ở trang này.',
+    offText: 'Chưa có Mentor trực, bạn gửi câu hỏi bằng chữ. Mentor trả lời khi vào ca, câu trả lời hiện ngay ở trang này.',
     text: Object.fromEntries(A.MQ_TEXT.map((x) => [x[0], x[2]])),
     askPh: 'Ví dụ: Bài Viết task 2 của em bị trừ điểm mạch lạc, em nên sửa đoạn mở bài thế nào?',
     /* Nút Hỏi Mentor câu này trong bài học, Sổ câu sai: hộp hỏi nhanh kèm sẵn chỗ đang học */
@@ -467,8 +466,8 @@
     { page: 'mock', at: 'wrongbook', title: 'Chữa câu sai', text: 'Câu sai trong đề thi thử gom ở đây kèm lời giải, để bạn làm lại.', mood: 'ok', on: true },
     { page: 'titles', at: 'titles-wear', title: 'Danh hiệu đang đeo', text: 'Danh hiệu bạn chọn hiện cạnh tên ở Hồ sơ và Trang chủ. Bấm một danh hiệu đã đạt để đổi.', mood: 'win', on: true },
     { page: 'titles', at: 'titles-grid', title: 'Mở thêm danh hiệu', text: 'Mỗi thẻ ghi cách mở và còn bao nhiêu nữa. Xong buổi, xong khóa hay đạt điểm thi thử là có quà!', mood: 'combo', on: true },
-    { page: 'mentor', at: 'mq-status', title: 'Gói Mentor, giờ trực và phòng Zoom', text: 'Ô đầu trang là gói Mentor của bạn: còn bao nhiêu ngày, hoặc còn mấy buổi. Mỗi ngày Mentor trực theo các khung giờ ở đây, mỗi phòng một Mentor (tên phòng là tên Mentor). Phòng đặc biệt có giờ riêng, mở thêm ngoài các ca chung.', mood: 'hi', on: true },
-    { page: 'mentor', at: 'mq-rooms', title: 'Mới: xem phòng nào chờ ít', text: 'Mỗi thẻ phòng cho biết có bao nhiêu người chọn phòng đó và phải chờ khoảng bao lâu. Chọn Phòng nào trống trước để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp. Đang chờ thì đổi phòng được một lần. Phòng ngoài giờ sáng lên khi có Mentor trực, lúc đó ngoài giờ bạn vẫn xếp hàng gặp Zoom được.', mood: 'think', on: true },
+    { page: 'mentor', at: 'mq-status', title: 'Gói Mentor, giờ trực và phòng Zoom', text: 'Ô đầu trang là gói Mentor của bạn: còn bao nhiêu ngày, hoặc còn mấy buổi. Dòng dưới cho biết đang trong hay ngoài giờ trực và Mentor nào đang trực. Mỗi phòng một Mentor; có Mentor trực là bạn xếp hàng được, kể cả ngoài khung giờ.', mood: 'hi', on: true },
+    { page: 'mentor', at: 'mq-rooms', title: 'Mới: xem phòng nào chờ ít', text: 'Mỗi thẻ phòng cho biết Mentor nào đang trực, bao nhiêu người chọn phòng đó và phải chờ khoảng bao lâu. Phòng chỉ mở khi có Mentor trực, kể cả ngoài khung giờ. Chọn Phòng nào trống trước để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp. Đang chờ thì đổi phòng được một lần.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Gõ câu hỏi (không bắt buộc, vào phòng hỏi trực tiếp cũng được), đính kèm bài nếu cần rồi bấm Xếp hàng. Bạn cứ học tiếp, đến lượt app hiện hộp báo lớn ở mọi trang, đổ chuông và nháy tab để bạn vào phòng. Ngoài giờ trực thì gửi câu hỏi bằng chữ.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-dev', title: 'Cho phép mic, camera trước', text: 'Bấm Cho phép để app dùng mic, camera và báo khi tới lượt (bấm Xếp hàng app cũng tự hỏi). Đủ quyền thì chỉ còn một dòng tick xanh. Bị chặn thì làm theo hướng dẫn hiện ngay ở dòng đó.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-asks', title: 'Câu hỏi và câu trả lời', text: 'Câu hỏi bằng chữ và câu trả lời của Mentor nằm ở đây, cùng các lượt bạn đã gặp Mentor. Chưa được trả lời thì bạn còn Sửa, Bổ sung hoặc Rút lại; đã trả lời mà còn vướng thì bấm Hỏi thêm.', mood: 'ok', on: true }

@@ -13,14 +13,14 @@
      đặt ở Cài đặt dự án › Thuộc tính tập lệnh (Script Properties):
        ZOOM_SDK_KEY      Client ID của app Meeting SDK (Zoom Marketplace)
        ZOOM_SDK_SECRET   Client Secret của app đó
-       MENTOR_KEY        mật khẩu cho Mentor / quản trị (ít nhất 8 ký tự), nhập một lần ở admin › Hàng chờ Mentor
+       MENTOR_KEY        mật khẩu cho Mentor / quản trị (ít nhất 8 ký tự), nhập một lần ở admin › Điều hành Mentor
        ROOM_p1, ROOM_p2, ROOM_p3  phòng Zoom của từng phòng trong app (mã phòng p1, p2, p3 như trong admin › Khung giờ & phòng Mentor),
                          dạng: số phòng họp|mật mã|link mời (link mời để học viên trên điện thoại mở bằng app Zoom), ví dụ
                          81234567890|abc123|https://us06web.zoom.us/j/81234567890?pwd=xxxx
                          thêm phần thứ 4 là tên phòng hiện trong app (tên Mentor), ví dụ ...?pwd=xxxx|Thầy Luân - Mentor
                          (có khóa API Zoom thì app tự đọc tên cuộc họp, không cần phần này). Phòng chưa có ROOM_ thì app ẩn.
    - Cài đặt (khung giờ, ngày trực, phòng, số giây chờ, số lần gọi, thời lượng lượt...) do trang quản trị app gửi lên (action mentor_cfg)
-     và lưu ở Script Properties MENTOR_CFG. Sửa cài đặt trong admin app, mở trang Hàng chờ Mentor là máy chủ nhận bản mới.
+     và lưu ở Script Properties MENTOR_CFG. Sửa cài đặt trong admin app, mở trang Điều hành Mentor là máy chủ nhận bản mới.
    - Tên phòng và tên mentor lấy theo Zoom (không nhập tay): nếu đặt thêm 3 khóa của app Server-to-Server OAuth
        ZOOM_API_ACCOUNT, ZOOM_API_ID, ZOOM_API_SECRET
      thì máy chủ đọc tên cuộc họp (topic) của từng phòng, lưu đệm 6 giờ; tên mentor hiện trong app chính là tên phòng Zoom
@@ -74,7 +74,7 @@ function mqCfg() {
   var c = {};
   try { c = JSON.parse(mqProp('MENTOR_CFG') || '{}') || {}; } catch (e) { c = {}; }
   if (!Array.isArray(c.slots)) c.slots = [{ name: 'Ca sáng', from: '09:00', to: '12:00' }, { name: 'Ca chiều tối', from: '15:00', to: '20:00' }];
-  if (!Array.isArray(c.rooms)) c.rooms = [{ id: 'p1', name: 'Phòng 1' }, { id: 'p2', name: 'Phòng 2' }, { id: 'p3', name: 'Phòng đặc biệt', slots: [{ from: '12:00', to: '15:00' }, { from: '20:00', to: '22:00' }] }];
+  if (!Array.isArray(c.rooms)) c.rooms = [{ id: 'p1', name: 'Phòng 1' }, { id: 'p2', name: 'Phòng 2' }];
   return c;
 }
 /* Phòng dùng được: bật trong admin và đã có ROOM_<mã> trong Script Properties (chưa đặt phòng Zoom nào thì coi như bản thử, dùng hết) */
@@ -91,31 +91,25 @@ function mqAt(day, hm) { return Date.parse(day + 'T' + (String(hm).length === 4 
 function mqWeekday(t) { var u = +Utilities.formatDate(new Date(t), MQ_TZ, 'u'); return u === 7 ? 0 : u; } // 0 = Chủ nhật
 /* Khung giờ của từng phòng: phòng có slots riêng theo giờ riêng, phòng khác theo các ca chung (giống src/js/mentorq.js) */
 function mqOwn(r) { return Array.isArray(r.slots) ? r.slots.filter(function (s) { return s && s.on !== false && s.from && s.to; }) : []; }
-/* Phòng ngoài giờ (rooms[].live): không theo khung giờ, chỉ mở khi Mentor đang trực (bấm Bắt đầu ca trực ở trang Điều hành phiên).
-   Trang Điều hành gửi nhịp (live=p4) mỗi lần cập nhật; quá MQ_LIVE_MS không có nhịp (đóng trang, mất mạng) thì phòng tự tắt */
+/* Phòng mở khi có Mentor đang trực ở phòng đó (bấm Bắt đầu ca trực ở admin › Điều hành Mentor), trong hay ngoài khung giờ đều được.
+   Khung giờ chỉ để ghi "Trong giờ" / "Ngoài giờ". Mỗi phòng một Mentor: S.live[phòng] = { at: nhịp cuối, by: tên, cid: mã máy }.
+   Trang Điều hành gửi nhịp (live=p1, cid=…) mỗi lần cập nhật; quá MQ_LIVE_MS không có nhịp (đóng trang, mất mạng) thì phòng tự tắt */
 var MQ_LIVE = {}, MQ_LIVE_MS = 10 * 60 * 1000;
-function mqIsLive(r) { return !!(r && r.live); }
-function mqLiveOn(id, t) { return !!MQ_LIVE[id] && (t || Date.now()) - MQ_LIVE[id] < MQ_LIVE_MS; }
-function mqLiveNow(C, t) { return mqRooms(C).filter(function (r) { return mqIsLive(r) && mqLiveOn(r.id, t); }).map(function (r) { return r.id; }); }
+function mqLiveAt(id) { var v = MQ_LIVE[id]; return v && typeof v === 'object' ? +v.at || 0 : +v || 0; }
+function mqLiveOn(id, t) { return (t || Date.now()) - mqLiveAt(id) < MQ_LIVE_MS; }
+function mqLiveNow(C, t) { return mqRooms(C).filter(function (r) { return mqLiveOn(r.id, t); }).map(function (r) { return r.id; }); }
+function mqLiveWho(C, t) { var o = {}; mqLiveNow(C, t).forEach(function (id) { var v = MQ_LIVE[id] || {}; o[id] = { by: String(v.by || 'Mentor'), cid: String(v.cid || '') }; }); return o; }
 function mqWins(C, day) {
-  var R = mqRooms(C).filter(function (r) { return !mqIsLive(r); }), plain = R.filter(function (r) { return !mqOwn(r).length; }).map(function (r) { return r.id; }), W = [];
+  var R = mqRooms(C), plain = R.filter(function (r) { return !mqOwn(r).length; }).map(function (r) { return r.id; }), W = [];
   mqSlots(C).forEach(function (s) { if (plain.length) W.push({ start: mqAt(day, s.from), end: mqAt(day, s.to), rooms: plain }); });
   R.forEach(function (r) { mqOwn(r).forEach(function (s) { W.push({ start: mqAt(day, s.from), end: mqAt(day, s.to), rooms: [r.id] }); }); });
   return W;
 }
 function mqDayOn(C, t) { var D = C.days; return !(Array.isArray(D) && D.length && D.map(Number).indexOf(mqWeekday(t)) < 0); }
-function mqRoomOpen(C, id, t) {
-  if (C.on === false) return false;
-  var rr = (C.rooms || []).filter(function (r) { return r && r.id === id; })[0];
-  if (mqIsLive(rr)) return mqLiveOn(id, t);
-  if (!mqDayOn(C, t)) return false;
-  return mqWins(C, mqDay(t)).some(function (w) { return w.rooms.indexOf(id) >= 0 && t >= w.start && t < w.end; });
-}
+function mqRoomOpen(C, id, t) { return C.on !== false && mqLiveOn(id, t); }
 function mqNowSlot(C, t) {
   if (C.on === false) return null;
-  var W = mqDayOn(C, t) ? mqWins(C, mqDay(t)).filter(function (w) { return t >= w.start && t < w.end; }) : [];
-  if (W.length) return { start: W[0].start, end: Math.max.apply(null, W.map(function (w) { return w.end; })) };
-  return mqLiveNow(C, t).length ? { start: t, end: t + 60 * MQ_MIN, live: true } : null;
+  return mqLiveNow(C, t).length ? { start: t, end: t + 60 * MQ_MIN } : null;
 }
 /* Người chọn đích danh một phòng đang đóng thì vào phòng nào trống trước */
 function mqFits(C, e, roomId, t) { return !e.want || e.want === roomId || !mqRoomOpen(C, e.want, t); }
@@ -262,9 +256,16 @@ function mqHandle(p) {
   if (admin && !mqIsMentor(p)) return { ok: false, error: 'key' };
   var owner = admin ? '' : mqOwner(p.uid);
   if (!admin && !owner) return { ok: false, error: 'uid' };
-  /* Nhịp của trang Điều hành phiên: các phòng ngoài giờ Mentor đang trực */
-  if (admin && p.live) String(p.live).split(',').forEach(function (id) { if (/^\w{1,20}$/.test(id)) S.live[id] = Date.now(); });
-  if (act === 'live') { var lid = String(p.room || ''); if (/^\w{1,20}$/.test(lid)) { if (p.on === '1') S.live[lid] = Date.now(); else delete S.live[lid]; } }
+  /* Ca trực: mỗi phòng một Mentor. Nhịp của trang Điều hành chỉ gia hạn phòng do chính máy đó đang trực */
+  var cid = String(p.cid || '').slice(0, 40), by = String(p.by || '').slice(0, 60).trim() || 'Mentor';
+  var mine = function (id) { var v = S.live[id]; return v && typeof v === 'object' && v.cid === cid; };
+  if (admin && p.live && cid) String(p.live).split(',').forEach(function (id) { if (/^\w{1,20}$/.test(id) && (mine(id) || !mqLiveOn(id, Date.now()))) S.live[id] = { at: Date.now(), by: by, cid: cid }; });
+  if (act === 'live') {
+    var lid = String(p.room || '');
+    if (!/^\w{1,20}$/.test(lid) || !cid) res = { ok: false, error: 'room' };
+    else if (p.on === '1') { if (mqLiveOn(lid, Date.now()) && !mine(lid)) res = { ok: false, error: 'Phòng này đang có ' + (S.live[lid].by || 'Mentor khác') + ' trực. Bạn chọn phòng còn lại nhé.' }; else S.live[lid] = { at: Date.now(), by: by, cid: cid }; }
+    else if (mine(lid) || p.force === '1') delete S.live[lid];
+  }
   if (act === 'cfg') { var c = mqJson(p.cfg, 8500); if (!c) return { ok: false, error: 'cfg' }; PropertiesService.getScriptProperties().setProperty('MENTOR_CFG', JSON.stringify(c)); C = mqCfg(); }
   mqTick(S, C, ch);
   var now = Date.now(), find = function (L, id) { return L.filter(function (x) { return x.id === id; })[0]; };
@@ -272,7 +273,7 @@ function mqHandle(p) {
   var txt = function (k, n) { return String(p[k] || '').slice(0, n || 800).trim(); };
 
   if (act === 'join') {
-    if (!mqNowSlot(C, now)) res = { ok: false, error: 'Đang ngoài giờ trực, bạn gửi câu hỏi bằng chữ nhé.' };
+    if (!mqNowSlot(C, now)) res = { ok: false, error: 'Chưa có Mentor trực, bạn gửi câu hỏi bằng chữ nhé.' };
     else if (myEntry()) res = { ok: false, error: 'Bạn đang trong hàng chờ rồi.' };
     else {
       var max = +C.maxQueue || 0, n = S.list.filter(function (e) { return e.status === 'wait'; }).length;
@@ -310,7 +311,7 @@ function mqHandle(p) {
     else res = { ok: false, error: 'state' };
   } else if (act === 'seen') {
     S.asks.forEach(function (a) { if (a.owner === owner && a.status === 'ans' && !a.seen) { a.seen = true; ch[a.id] = a; } });
-  } else if (act === 'host') { /* Mentor mở phòng Zoom vai chủ trì ngay trong trang Điều hành phiên: vé role 1 + ZAK của chủ phòng */
+  } else if (act === 'host') { /* Mentor mở phòng Zoom vai chủ trì ngay trong trang Điều hành Mentor: vé role 1 + ZAK của chủ phòng */
     var h0 = mqRooms(C).some(function (r) { return r.id === p.room; }) ? mqZoom(p.room, 0) : null;
     if (!h0) res = { ok: false, error: 'Phòng này chưa có ROOM_' + String(p.room || '').replace(/\W/g, '') + ' hoặc chưa có khóa Zoom.' };
     else { /* có ZAK: vào với vai chủ trì (bắt đầu được cuộc họp); chưa có: vào như người tham gia, chủ phòng phải mở cuộc họp bằng app Zoom */
@@ -340,6 +341,7 @@ function mqHandle(p) {
   res.now = now;
   res.open = !!mqNowSlot(C, now);
   res.live = mqLiveNow(C, now);
+  res.liveBy = mqLiveWho(C, now);
   res.rooms = mqRoomInfo(C);
   res.ready = mqRooms(C).map(function (r) { return r.id; });
   res.zoomReady = mqZoomReady();
@@ -347,7 +349,7 @@ function mqHandle(p) {
 }
 
 /* ---------- Tên phòng (= tên mentor) theo Zoom (tùy chọn: app Server-to-Server OAuth, quyền đọc cuộc họp meeting:read) ---------- */
-/* ZAK của chủ phòng (để Mentor bắt đầu cuộc họp với vai chủ trì từ trang Điều hành phiên). Cần app Server-to-Server OAuth:
+/* ZAK của chủ phòng (để Mentor bắt đầu cuộc họp với vai chủ trì từ trang Điều hành Mentor). Cần app Server-to-Server OAuth:
    ZOOM_API_ACCOUNT, ZOOM_API_ID, ZOOM_API_SECRET; quyền meeting:read:meeting:admin và user:read:token:admin (hoặc user:read:zak:admin) */
 function mqZak(mn) {
   var tok = ''; try { tok = mqApiToken(); } catch (e) { tok = ''; }

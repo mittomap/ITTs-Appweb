@@ -5,7 +5,7 @@
   const { esc, store, icon } = A;
   const isoKey = (d) => A.dayKey(d);
   const WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
-  /* Cách kiếm điểm: số lấy từ admin › Cài đặt app › Quy tắc học & điểm XP, đúng với cách app cộng điểm */
+  /* Cách kiếm điểm: số lấy từ admin › Cài đặt › Quy tắc học & điểm XP, đúng với cách app cộng điểm */
   const EARN = () => { const x = A.xpRule; return [
     ['book', 'Bài học', 'mỗi hoạt động đúng', '+' + x('right')],
     ['flameO', 'Combo', 'từ 3 hoạt động đúng liên tiếp, mỗi câu', '+' + x('combo')],

@@ -1,5 +1,5 @@
 /* Trang Hỏi Mentor (#/hoi-mentor): xếp hàng gặp Mentor qua Zoom trong giờ trực, gửi câu hỏi bằng chữ ngoài giờ.
-   Luật hàng chờ và dữ liệu: src/js/mentorq.js (A.mq). Cài đặt: A.MENTOR_ROOM (admin › Mentor trực tuyến › Khung giờ & phòng Mentor).
+   Luật hàng chờ và dữ liệu: src/js/mentorq.js (A.mq). Cài đặt: A.MENTOR_ROOM (admin › Mentor › Khung giờ & phòng Mentor).
    Các trạng thái của học viên: chưa có gói Mentor › ghi câu hỏi › đang chờ (vị trí, giờ dự kiến) › đến lượt (đếm ngược để vào) › trong phòng (đồng hồ lượt) › xong. */
 (function (A) {
   const { esc, icon } = A;
@@ -84,11 +84,13 @@
     const statusLine = () => {
       const S = A.mq.nowSlot(), N = A.mq.nextSlot(), sl = A.mq.todaySlots();
       if (C().on === false) return `<span class="tag t-gray">${H('stPaused')}</span><span class="muted">${H('stPausedText')}</span>`;
-      const LR = A.mq.rooms().filter((r) => A.mq.isLive(r)), lname = (L) => L.map((r) => A.mq.roomLabel(r)).join(', ');
-      const daily = (sl.length ? ' · ' + H('stDaily', { s: sl.join(', ') }) : '') + (LR.length ? ' · ' + H('stLiveRooms', { rooms: lname(LR) }) : '');
-      if (S && S.live) return `<span class="tag t-grn">${icon.video(14)} ${H('stOnLive')}</span><span class="muted">${H('stLive', { rooms: lname(LR.filter((r) => S.rooms.includes(r.id))) })}${daily}</span>`;
-      return S ? `<span class="tag t-grn">${icon.video(14)} ${H('stOn')}</span><span class="muted">${H('stUntil', { slot: S.slot.name || 'Ca trực', time: S.forced ? T('demoDay') : A.mq.hm(S.end) })}${daily}</span>`
-        : `<span class="tag t-amb">${icon.clock(14)} ${H('stOff')}</span><span class="muted">${N ? H('stReopen', { time: A.mq.hm(N.start), day: A.mq.dayTxt(N.start) }) : H('stNone')}${daily}</span>`;
+      const daily = sl.length ? ' · ' + H('stDaily', { s: sl.join(', ') }) : '', Hh = A.mq.hoursNow();
+      /* Ai đang trực: "Thầy Luân (Phòng 1), Cô Lan (Phòng 2)". Phòng chỉ mở khi có Mentor trực; khung giờ chỉ để ghi trong giờ / ngoài giờ */
+      const who = S && !S.forced ? A.mq.rooms().filter((r) => S.rooms.includes(r.id)).map((r) => { const L = A.mq.liveBy(r.id); return (L ? L.by : 'Mentor') + ' (' + A.mq.roomLabel(r) + ')'; }).join(', ') : '';
+      if (S && (Hh || S.forced)) return `<span class="tag t-grn">${icon.video(14)} ${H('stOn')}</span><span class="muted">${who ? H('stDuty', { who }) + ' · ' : ''}${H('stUntil', { slot: S.slot.name || 'Ca trực', time: S.forced ? T('demoDay') : A.mq.hm(S.end) })}${daily}</span>`;
+      if (S) return `<span class="tag t-amb">${icon.clock(14)} ${H('stOff')}</span><span class="muted">${H('stLive', { who })}${daily}</span>`;
+      if (Hh) return `<span class="tag t-amb">${icon.clock(14)} ${H('stNoMentor')}</span><span class="muted">${H('stNoMentorText')}${daily}</span>`;
+      return `<span class="tag t-amb">${icon.clock(14)} ${H('stOff')}</span><span class="muted">${N ? H('stReopen', { time: A.mq.hm(N.start), day: A.mq.dayTxt(N.start) }) : H('stNone')}${daily}</span>`;
     };
     /* Mỗi phòng: tên theo phòng Zoom (kèm tên chủ phòng nếu máy chủ đọc được), đang trống hay đang hỗ trợ, số người chọn phòng này và giờ chờ dự kiến */
     const av = (r) => { const n = String(A.mq.roomName(r)), d = n.match(/\d+/); return esc(d ? d[0] : n.replace(/^(Phòng|Phong)\s*/i, '').charAt(0).toUpperCase() || 'P'); };
@@ -98,8 +100,8 @@
       return RS.map(({ r, wait, mins, open: ro }) => {
         const x = d.list.find((e) => e.room === r.id && ['in', 'call'].includes(e.status));
         const hrs = (A.mq.own(r).length ? A.mq.own(r) : A.mq.slots()).map((x) => x.from + '–' + x.to).join(', '), sp = A.mq.own(r).length;
-        const lv = A.mq.isLive(r), st = !ro ? ['t-gray', T(lv ? 'rLiveTag' : 'rOff')] : !x ? ['t-grn', T('rFree')] : x.status === 'call' ? ['t-amb', T('rCall')] : ['t-red', T('rBusy', { n: Math.max(1, Math.ceil((x.inAt + TM - Date.now()) / 6e4)) })];
-        return `<div class="mq-room"><span class="mq-av" aria-hidden="true">${av(r)}</span><div class="mq-room-tx"><b>${esc(A.mq.roomLabel(r))}</b><small>${ro ? (multi ? H('rPick', { n: wait }) + ' · ' : '') + (mins ? H('rWait', { n: mins }) : H('rNow')) : lv ? H('rLiveOff') : hrs ? H(sp ? 'rOwnHrs' : 'rHrs', { s: hrs }) : H('stNone')}</small><span class="tag ${st[0]}">${esc(st[1])}</span></div></div>`;
+        const L = A.mq.liveBy(r.id), st = !ro ? ['t-gray', T('rLiveTag')] : !x ? ['t-grn', T('rFree')] : x.status === 'call' ? ['t-amb', T('rCall')] : ['t-red', T('rBusy', { n: Math.max(1, Math.ceil((x.inAt + TM - Date.now()) / 6e4)) })];
+        return `<div class="mq-room"><span class="mq-av" aria-hidden="true">${av(r)}</span><div class="mq-room-tx"><b>${esc(A.mq.roomLabel(r))}</b><small>${ro ? (L ? H('rDuty', { name: L.by }) + ' · ' : '') + (multi ? H('rPick', { n: wait }) + ' · ' : '') + (mins ? H('rWait', { n: mins }) : H('rNow')) : hrs ? H(sp ? 'rOwnHrs' : 'rHrs', { s: hrs }) : H('stNone')}</small><span class="tag ${st[0]}">${esc(st[1])}</span></div></div>`;
       }).join('') + `<div class="mq-room mq-wait-n"><span class="mq-av" aria-hidden="true">${icon.users(18)}</span><div class="mq-room-tx"><b>${open ? H('qCount', { n: waiting.length }) : H('qClosed')}</b><small>${open && multi ? H('qAny', { n: any }) + (anyE ? ' · ' + H('rWait', { n: anyE.mins }) : '') : H('qTurn', { n: +C().turnMins || 5 })}</small></div></div>`;
     };
     /* Chọn phòng khi xếp hàng: mặc định "Phòng nào trống trước" (hàng chung), hoặc chọn đích danh một phòng */

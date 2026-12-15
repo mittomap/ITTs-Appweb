@@ -1,5 +1,5 @@
 /* Sửa trực tiếp mọi chữ, mọi ảnh trên app (mở rộng của adminmode.js, 15/12/2026).
-   1) Chữ & ảnh sửa trên app (A.UI_EDITS, admin › Cài đặt app › Chữ & ảnh sửa trên app): chữ, ảnh nằm trong code giao diện
+   1) Chữ & ảnh sửa trên app (A.UI_EDITS, admin › Trải nghiệm học viên › Chữ & ảnh sửa trên app): chữ, ảnh nằm trong code giao diện
       (menu, tên trang, nút, nhãn, lời trong hộp thoại...) được thay theo danh sách này cho MỌI học viên sau khi xuất bản.
       Mỗi dòng { from, to, at, attr }: from = chữ gốc đang hiện, to = chữ mới, at = trang đã sửa (để admin bấm "Xem trên app"),
       attr = 'placeholder' nếu là chữ gợi ý trong ô nhập. Ảnh: { from: link ảnh gốc, to: link ảnh mới hoặc ảnh tải lên, at }.
