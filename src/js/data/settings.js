@@ -152,6 +152,7 @@
     ['doneTitle', 'Popup khi Mentor kết thúc lượt: tiêu đề', 'Lượt gặp Mentor đã xong'],
     ['skipTitle', 'Popup khi lượt kết thúc không gặp được: tiêu đề', 'Lượt gặp Mentor đã kết thúc'],
     ['doneOk', 'Popup khi Mentor kết thúc lượt: nút', 'Đã hiểu'],
+    ['hTip', 'Các lượt của bạn: tiêu đề lời dặn và tài liệu Mentor gửi ({who})', '{who} dặn bạn'],
     ['sayCall', 'Đọc thành tiếng cho học viên khi tới lượt ({name}, {room})', 'Chào bạn, đã tới lượt bạn gặp Mentor. Bạn bấm Vào phòng nhé.'],
     ['sayNew', 'Báo Mentor (chữ và đọc) khi có học viên mới vào hàng chờ ({name})', 'Có học viên mới vào hàng chờ: {name}'],
     ['sayIn', 'Báo Mentor (chữ và đọc) khi học viên được tự cho vào phòng ({name})', '{name} đã vào phòng'],
@@ -367,6 +368,8 @@
     freeAsks: 1,
     validMonths: 6, /* buổi Mentor (kể cả buổi quà Trọn bộ) dùng trong bao nhiêu tháng kể từ ngày mua */
     autoNext: false,
+    rateLabels: ['Chưa hiểu', 'Hiểu một phần', 'Tạm ổn', 'Hiểu tốt', 'Rất tốt'], /* đánh giá nhanh 1–5 sau mỗi lượt (Mentor bấm ở trang Điều hành) */
+    noteTags: ['Tiến bộ', 'Cần luyện thêm', 'Hỏi lại lần sau', 'Cần tư vấn lộ trình', 'Nên học kèm 1-1'], /* nhãn bấm nhanh khi ghi chú lượt */
     speak: true, /* đọc thành tiếng các thông báo (giọng tiếng Việt của trình duyệt) */
     autoAdmit: true, /* học viên đang tới lượt vào phòng chờ Zoom thì trang Điều hành tự cho vào */
     askSkill: false, /* bật thì học viên chọn kỹ năng khi hỏi; mặc định tắt cho gọn */

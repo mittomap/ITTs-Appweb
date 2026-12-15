@@ -34,6 +34,7 @@ Stack đã chốt: **TypeScript, Next.js, Supabase, Vercel**.
 | Admin › Mentor › Điều hành Mentor `#/hang-cho-mentor` | `src/admin/admin.js` (`mentorQ`) | Phòng: người đang trong phòng, Mời người kế tiếp, Xong lượt; bảng người chờ; trả lời câu hỏi bằng chữ |
 | Admin › Khung giờ & phòng Mentor `#/khung-gio-mentor` | `A.MENTOR_ROOM` (`src/js/data/settings.js`) | Khung giờ, ngày trực, phòng (Phòng 1, Phòng 2), thời lượng lượt, số giây chờ vào phòng, số lần gọi, số người tối đa, tự mời người kế tiếp, kỹ năng, chữ, `api` (máy chủ chạy thử), `zoomVer` |
 | Chọn phòng, đổi phòng, cộng bù | `A.mq.estimate(d, id, want)`, `roomStats`, `moveRoom`, `credit`, `bonus` | Học viên thấy số người chờ, giờ chờ từng phòng; admin cộng bù buổi kèm lý do, người cộng, giờ |
+| Hồ sơ, ghi chú, đánh giá nhanh, tài liệu | `A.mq.prof`, `turnNote`, `turnsOf` (mentorq.js), `mqStudent`, `mqNoteSave` (admin.js), hành động `turnnote` (mentor.gs) | Ghi chú, mức chấm, nhãn chỉ admin thấy; lời dặn và link tài liệu học viên thấy ở lượt đã gặp |
 | Quyền dùng | `A.mq.right()` dựa trên `A.mentor()` (`src/js/account.js`) | Mentor không giới hạn còn hạn, hoặc còn buổi Mentor |
 
 Bản demo có thanh "Bản demo: thử các tình huống" (xem như trong giờ / ngoài giờ, Mentor xong lượt mời người kế tiếp, làm lại hàng chờ) và 5 học viên mẫu. Tắt tài khoản mẫu (`RULES.demoAccount = false`) thì thanh và học viên mẫu ẩn.

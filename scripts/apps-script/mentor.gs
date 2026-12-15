@@ -232,7 +232,8 @@ function mqIsMentor(p) {
 }
 /* Học viên chỉ thấy đầy đủ dòng của mình; người khác chỉ còn trạng thái, phòng, giờ (để đếm người chờ, ước tính giờ vào) */
 function mqView(S, owner, all) {
-  var strip = function (x) { var o = JSON.parse(JSON.stringify(x)); var me = !!owner && o.owner === owner; delete o.owner; o.me = me; return o; };
+  /* Admin thấy sid (mã học viên rút gọn, để gộp các lượt của cùng một người); học viên không thấy ghi chú, đánh giá, nhãn riêng của Mentor */
+  var strip = function (x) { var o = JSON.parse(JSON.stringify(x)); var me = !!owner && o.owner === owner; if (all && o.owner) o.sid = String(o.owner).slice(0, 12); delete o.owner; if (!all) { delete o.note; delete o.rate; delete o.tags; delete o.zc; } o.me = me; return o; };
   var mine = function (x) { return all || (owner && x.owner === owner); };
   return {
     day: S.day,
@@ -252,7 +253,7 @@ function mqHandle(p) {
   var S = mqLoad(), C = mqCfg(), ch = {}, res = { ok: true };
   S.live = S.live || {}; MQ_LIVE = S.live;
   if (act === 'ping') return { ok: true, zoom: mqZoomReady(), key: mqProp('MENTOR_KEY').length >= 8, rooms: mqRoomInfo(C), ready: mqRooms(C).map(function (r) { return r.id; }), live: mqLiveNow(C, Date.now()), now: Date.now() };
-  var admin = /^(admin|cfg|next|callto|remove|finish|answer|credit|host|live|roomset)$/.test(act);
+  var admin = /^(admin|cfg|next|callto|remove|finish|answer|credit|host|live|roomset|turnnote)$/.test(act);
   if (admin && !mqIsMentor(p)) return { ok: false, error: 'key' };
   var owner = admin ? '' : mqOwner(p.uid);
   if (!admin && !owner) return { ok: false, error: 'uid' };
@@ -279,7 +280,7 @@ function mqHandle(p) {
       var max = +C.maxQueue || 0, n = S.list.filter(function (e) { return e.status === 'wait'; }).length;
       if (max && n >= max) res = { ok: false, error: 'Hàng chờ đã đủ ' + max + ' người. Bạn gửi câu hỏi bằng chữ, hoặc thử lại sau ít phút nhé.' };
       else if (txt('text').length < 5) res = { ok: false, error: 'Câu hỏi quá ngắn.' };
-      else { var want = mqRooms(C).some(function (r) { return r.id === p.want; }) ? String(p.want) : ''; var e = { id: mqId(S, 'q'), day: S.day, owner: owner, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), want: want, kind: 'live', status: 'wait', at: now, calls: 0 }; S.list.push(e); ch[e.id] = e; res.id = e.id; }
+      else { var want = mqRooms(C).some(function (r) { return r.id === p.want; }) ? String(p.want) : ''; var e = { id: mqId(S, 'q'), day: S.day, owner: owner, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), prof: mqJson(p.prof, 2500), want: want, kind: 'live', status: 'wait', at: now, calls: 0 }; S.list.push(e); ch[e.id] = e; res.id = e.id; }
     }
   } else if (act === 'ask') {
     if (txt('text').length < 5) res = { ok: false, error: 'Câu hỏi quá ngắn.' };
@@ -315,6 +316,17 @@ function mqHandle(p) {
     else res = { ok: false, error: 'state' };
   } else if (act === 'seen') {
     S.asks.forEach(function (a) { if (a.owner === owner && a.status === 'ans' && !a.seen) { a.seen = true; ch[a.id] = a; } });
+  } else if (act === 'turnnote') { /* Mentor ghi chú (riêng), đánh giá nhanh, nhãn, lời dặn và tài liệu gửi học viên cho một lượt */
+    var tx0 = find(S.list, p.id) || find(S.hist, p.id);
+    if (!tx0) res = { ok: false, error: 'not_found' };
+    else {
+      if ('note' in p) tx0.note = txt('note', 2000);
+      if ('tip' in p) tx0.tip = txt('tip', 1000);
+      if ('rate' in p) tx0.rate = /^[1-5]$/.test(String(p.rate)) ? +p.rate : 0;
+      if ('tags' in p) tx0.tags = String(p.tags || '').split(',').map(function (s) { return s.trim().slice(0, 40); }).filter(String).slice(0, 8);
+      if ('docs' in p) { var dv = mqJson(p.docs, 3000); tx0.docs = Array.isArray(dv) ? dv.filter(function (d) { return d && /^https:\/\//.test(String(d.u || '')); }).slice(0, 8).map(function (d) { return { t: String(d.t || d.u).slice(0, 120), u: String(d.u).slice(0, 500) }; }) : []; }
+      tx0.noteBy = txt('by', 60) || tx0.noteBy || ''; tx0.noteAt = now; ch[tx0.id] = tx0;
+    }
   } else if (act === 'roomset') { /* Nối phòng Zoom từ admin (thay cho dán ROOM_<mã> tay vào Script Properties): số phòng|mật mã|link */
     var rid = String(p.room || ''), okRoom = (C.rooms || []).some(function (r) { return r && r.id === rid; }), num = String(p.num || '').replace(/\D/g, ''), pw = String(p.pw || '').trim().slice(0, 40), url = String(p.url || '').trim();
     if (!okRoom || !/^\w{1,20}$/.test(rid)) res = { ok: false, error: 'Không có phòng này trong Khung giờ & phòng Mentor.' };
