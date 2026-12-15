@@ -132,7 +132,7 @@
     S('mentorq', 'mq-turns', 'Mới: lượt đã gặp và cộng bù', 'Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi. Có sai sót (Zoom lỗi, mentor vắng, trừ nhầm) thì bấm Cộng bù, ghi lý do và người cộng; học viên được cộng lại buổi và thấy lý do trong app.', 'ok'),
     S('mentorcfg', 'mq-cfg', 'Mới: cài đặt Hỏi Mentor', 'Ô ở đây sửa luật chạy: chữ trên nút Hỏi Mentor câu này trong bài (qBtn), gợi ý trong ô hỏi nhanh (qPh), lời mời mua gói (qBuy), số câu hỏi thử cho người chưa có gói trả phí, tính cả câu Hỏi thêm (freeAsks), hạn dùng buổi Mentor (validMonths), thời lượng mỗi lượt, số giây chờ, số lần gọi.', 'think'),
     S('mentorcfg', 'mq-days', 'Ngày trực trong tuần', 'Tích những ngày có Mentor trực. Bỏ tích hết là trực mọi ngày.', 'ok'),
-    S('mentorcfg', 'mq-text', 'Mới: chữ trên trang Hỏi Mentor', 'Bấm để mở toàn bộ chữ trên trang Hỏi Mentor, hộp hỏi nhanh và thanh báo đến lượt. Mỗi dòng có nhãn nói chữ đó hiện ở đâu; giữ nguyên {n}, {time}, {room} vì app tự điền số, giờ, tên phòng.', 'hi'),
+    S('mentorcfg', 'mq-text', 'Mới: chữ trên trang Hỏi Mentor', 'Bấm để mở toàn bộ chữ trên trang Hỏi Mentor, hộp hỏi nhanh, hộp báo đến lượt và ô kiểm tra mic, camera. Mỗi dòng có nhãn nói chữ đó hiện ở đâu; giữ nguyên {n}, {time}, {room} vì app tự điền số, giờ, tên phòng.', 'hi'),
     S('mentorq', 'mq-asks', 'Trả lời câu hỏi bằng chữ', 'Câu hỏi gửi ngoài giờ, gửi từ nút Hỏi Mentor câu này trong bài học (kèm sẵn buổi, câu và đáp án học viên chọn), hoặc của người chưa tới lượt khi hết ca, nằm ở đây. Gõ trả lời rồi bấm Gửi, học viên thấy ngay ở trang Hỏi Mentor.', 'ok'),
 
     /* Hồ sơ đăng ký thi */

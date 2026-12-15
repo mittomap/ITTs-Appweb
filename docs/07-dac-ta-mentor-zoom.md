@@ -101,7 +101,7 @@ Trạng thái một lượt (`entry.status`): `wait` (đang chờ) › `call` (�
 
 - **Thời gian thực:** Supabase Realtime (postgres_changes trên `mentor_queue`, `mentor_asks`) để app cập nhật vị trí, báo đến lượt, admin thấy người mới, không cần tải lại.
 - **Luật theo giờ** (gọi lại, bỏ lượt, hết giờ lượt, hết ca chuyển câu hỏi bằng chữ, `autoNext`): một hàm chạy mỗi 10–15 giây (Supabase Edge Function + pg_cron, hoặc Vercel Cron mỗi phút kết hợp kiểm tra khi có thao tác). Logic giống `tick()` trong `src/js/mentorq.js`.
-- **Báo đến lượt khi đã đóng app:** Web Push (service worker) hoặc Zalo ZNS; trong app đã có thanh báo + bíp.
+- **Báo đến lượt khi đã đóng app:** Web Push (service worker) hoặc Zalo ZNS; trong app đã có hộp báo lớn ở mọi trang, chuông lặp lại, rung, nháy tiêu đề tab và thông báo của trình duyệt (khi học viên bật ở ô kiểm tra mic/camera, app còn mở ở tab khác).
 
 ## 5. Chi phí và việc trung tâm chuẩn bị
 

@@ -74,7 +74,7 @@ Lưu ý:
 ## Bước 6. Bật trong admin app
 
 1. Mở admin app › Mentor trực tuyến › **Khung giờ & phòng Mentor**.
-2. Ô **Máy chủ chạy thử** dán link `/exec` (link đang dùng ở Quản trị web › Cài đặt › Nơi nhận form). Kiểm tra mã phòng p1, p2, p3 khớp với `ROOM_p1`, `ROOM_p2`, `ROOM_p3`. Bấm **Lưu**, rồi **Xuất bản**.
+2. Ô **Máy chủ chạy thử** đã điền sẵn link `/exec` của Sheet đăng ký (từ 15/12/2026), không cần dán. App chỉ dùng máy chủ khi máy chủ trả lời như máy chủ Hỏi Mentor (đã có mentor.gs và đã triển khai Phiên bản mới); chưa thì app vẫn chạy như bản demo và không gửi gì lên, nên điền sẵn trước không làm hỏng phần đăng ký. Mã phòng trong app là p1 (Phòng 1), p2 (Phòng 2), p3 (Phòng đặc biệt), khớp với `ROOM_p1`, `ROOM_p2`, `ROOM_p3`. Muốn ép chạy bản demo thì gõ `demo` vào ô này.
 3. Mở **Hàng chờ Mentor**, nhập **mật khẩu Mentor** (MENTOR_KEY), bấm **Lưu mật khẩu**. Thấy nhãn "Đã nối máy chủ" và "Zoom sẵn sàng" là xong. Cài đặt khung giờ, phòng và thời lượng lượt sẽ tự gửi lên máy chủ.
 
 ## Thử một vòng

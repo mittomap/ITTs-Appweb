@@ -75,7 +75,7 @@
      Đến lượt mà không vào trong callSecs giây thì gọi lại, quá maxCalls lần thì chuyển người kế tiếp. Ngoài giờ trực thì gửi câu hỏi bằng chữ.
      days: ngày trực trong tuần (1 = Thứ 2 … 6 = Thứ 7, 0 = Chủ nhật). Giờ dạng 09:00, giờ Việt Nam.
      Tên mentor không nhập ở đây: lấy theo phòng Zoom (tên cuộc họp, tên chủ phòng) khi đã nối máy chủ; chưa nối thì chỉ hiện tên phòng.
-     api: địa chỉ máy chủ chạy thử (Apps Script, đuôi /exec), để trống = bản demo trong trình duyệt. zoomVer: phiên bản Zoom Meeting SDK (npm @zoom/meetingsdk). */
+     api: địa chỉ máy chủ chạy thử (Apps Script, đuôi /exec), điền sẵn link Sheet đăng ký; app chỉ dùng khi máy chủ trả lời ping như máy chủ Hỏi Mentor (mentor.gs), chưa thì chạy như bản demo; gõ "demo" để ép bản demo. zoomVer: phiên bản Zoom Meeting SDK (npm @zoom/meetingsdk). */
   /* Chữ trên trang Hỏi Mentor, hộp Hỏi Mentor câu này, thanh báo đến lượt: sửa trong admin › Khung giờ & phòng Mentor › Chữ trên trang.
      Mỗi dòng: [mã, nhãn trong admin, chữ mặc định]. {n}, {m}, {s}, {time}, {room}, {next}... là chỗ app tự điền số, giờ, tên phòng */
   A.MQ_TEXT = [
@@ -144,7 +144,7 @@
     ['wPos', 'Đang chờ: chữ trên số thứ tự', 'Bạn đứng thứ'],
     ['wEst', 'Đang chờ: giờ dự kiến · {time}, {n} phút', 'Dự kiến vào phòng khoảng {time}, còn chừng {n} phút'],
     ['wSoon', 'Đang chờ: sắp tới lượt', 'Sắp tới lượt bạn'],
-    ['wHow', 'Đang chờ: cách báo đến lượt · {s} giây, {n} lần', 'Bạn cứ học tiếp ở trang khác. Đến lượt, app hiện thanh báo trên mọi trang và kêu bíp. Bạn có {s} giây để bấm Vào phòng, Mentor gọi tối đa {n} lần.'],
+    ['wHow', 'Đang chờ: cách báo đến lượt · {s} giây, {n} lần', 'Bạn cứ học tiếp ở trang khác. Đến lượt, app hiện hộp báo lớn trên mọi trang, đổ chuông và nháy tiêu đề tab. Bạn có {s} giây để bấm Vào phòng, Mentor gọi tối đa {n} lần.'],
     ['wLate', 'Đang chờ: có thể hết ca · {time}', 'Có thể hết ca ({time}) trước khi tới lượt bạn. Khi đó câu hỏi tự chuyển thành câu hỏi bằng chữ, Mentor trả lời {next}.'],
     ['wRoom', 'Đang chờ: phòng đã chọn · {room}', 'Phòng: {room}'],
     ['wMoved', 'Đang chờ: đã đổi phòng', 'đã đổi phòng một lần'],
@@ -270,14 +270,45 @@
     ['ctxRight', 'Ngữ cảnh câu hỏi: đáp án đúng', 'đáp án đúng'],
     ['eQueued', 'Lỗi: đã trong hàng', 'Bạn đang trong hàng chờ rồi.'],
     ['eFull', 'Lỗi: hàng chờ đầy · {n}', 'Hàng chờ đã đủ {n} người. Bạn gửi câu hỏi bằng chữ, hoặc thử lại sau ít phút nhé.'],
-    ['cbTitle', 'Thanh báo đến lượt (mọi trang): tiêu đề', 'Đến lượt bạn gặp Mentor'],
-    ['cbSub', 'Thanh báo đến lượt: dòng phụ · {room}, {s} giây, {n}/{m}', '{room} · còn {s} giây để vào (lần gọi {n}/{m})'],
-    ['cbBtn', 'Thanh báo đến lượt: nút', 'Vào phòng'],
+    ['cbTitle', 'Báo đến lượt (mọi trang): nhãn đỏ trên hộp báo, thanh báo và thông báo máy', 'Đến lượt bạn gặp Mentor'],
+    ['alText', 'Hộp báo đến lượt: giải thích · {s} giây, {n}/{m} lần gọi', 'Bấm Vào phòng ngay, còn {s} giây (lần gọi {n}/{m}). Quá giờ thì Mentor gọi lại, gọi đủ số lần không vào thì lượt chuyển cho người kế tiếp.'],
+    ['alSecs', 'Hộp báo đến lượt: chữ dưới số giây', 'giây để vào phòng'],
+    ['alReady', 'Hộp báo đến lượt: dòng cuối khi mic đã sẵn sàng', 'Mic đã được cho phép. Vào phòng là nói được ngay.'],
+    ['alNoMic', 'Hộp báo đến lượt: dòng cuối khi chưa cho phép mic', 'Trình duyệt sẽ hỏi quyền dùng mic, camera: chọn Cho phép để Mentor nghe được bạn.'],
+    ['alHide', 'Hộp báo đến lượt: chữ nút đóng (đọc cho máy đọc màn hình)', 'Ẩn hộp báo, vẫn giữ lượt'],
+    ['alTab', 'Tiêu đề tab nhấp nháy khi đến lượt', 'Đến lượt bạn vào phòng Mentor'],
+    ['cbSub', 'Thanh báo nhỏ (sau khi ẩn hộp báo) và thông báo máy: dòng phụ · {room}, {s} giây, {n}/{m}', '{room} · còn {s} giây để vào (lần gọi {n}/{m})'],
+    ['cbBtn', 'Thanh báo nhỏ: nút', 'Vào phòng'],
+    ['dTitle', 'Kiểm tra thiết bị: tiêu đề', 'Kiểm tra mic và camera trước'],
+    ['dText', 'Kiểm tra thiết bị: giải thích', 'Phòng Mentor cần mic để bạn hỏi, camera bật hay không tùy bạn. Cho phép trước khi xếp hàng để tới lượt là vào được ngay, không mất giây chờ.'],
+    ['dMobile', 'Kiểm tra thiết bị: thêm trên điện thoại', 'Trên điện thoại, phòng Mentor mở bằng app Zoom: cài app Zoom trước và cho Zoom dùng Micrô, Máy ảnh trong Cài đặt của máy.'],
+    ['dZoomApp', 'Kiểm tra thiết bị: chữ link tải app Zoom', 'Tải app Zoom'],
+    ['dBtn', 'Kiểm tra thiết bị: nút kiểm tra', 'Kiểm tra mic, camera'],
+    ['dAgain', 'Kiểm tra thiết bị: nút kiểm tra lại', 'Kiểm tra lại'],
+    ['dNotiBtn', 'Kiểm tra thiết bị: nút bật thông báo', 'Bật thông báo'],
+    ['dMic', 'Kiểm tra thiết bị: tên mục mic', 'Mic'],
+    ['dCam', 'Kiểm tra thiết bị: tên mục camera', 'Camera'],
+    ['dNoti', 'Kiểm tra thiết bị: tên mục thông báo', 'Báo khi tới lượt'],
+    ['dOk', 'Kiểm tra thiết bị: trạng thái đã cho phép', 'Đã cho phép'],
+    ['dBlock', 'Kiểm tra thiết bị: trạng thái bị chặn', 'Đang bị chặn'],
+    ['dNone', 'Kiểm tra thiết bị: không có thiết bị hoặc đang bị app khác dùng', 'Không dùng được'],
+    ['dNa', 'Kiểm tra thiết bị: trình duyệt không hỗ trợ', 'Trình duyệt không hỗ trợ'],
+    ['dUnk', 'Kiểm tra thiết bị: chưa kiểm tra', 'Chưa kiểm tra'],
+    ['dNotiOk', 'Kiểm tra thiết bị: dòng khi đã bật thông báo', 'Đang ở trang khác hay thu nhỏ trình duyệt, máy vẫn báo khi tới lượt.'],
+    ['dSound', 'Kiểm tra thiết bị: nhắc âm lượng', 'Tới lượt, app hiện hộp báo lớn, đổ chuông, rung (điện thoại Android) và nháy tiêu đề tab. Bật âm lượng máy để nghe chuông.'],
+    ['dNoneText', 'Kiểm tra thiết bị: khi không dùng được mic', 'Không tìm thấy mic, hoặc mic đang bị app khác dùng (Zoom, Meet, Teams…). Cắm tai nghe có mic hoặc tắt app kia rồi bấm Kiểm tra lại.'],
+    ['dHelpPc', 'Hướng dẫn bật lại quyền: máy tính', 'Bật lại trên máy tính: bấm biểu tượng ổ khóa hoặc nút cài đặt bên trái thanh địa chỉ, chọn Cho phép ở Micrô và Máy ảnh, rồi tải lại trang.'],
+    ['dHelpIos', 'Hướng dẫn bật lại quyền: iPhone, iPad', 'Bật lại trên iPhone, iPad: bấm "aA" (Safari) hoặc biểu tượng bên trái thanh địa chỉ, chọn Cài đặt trang web, đặt Micrô và Máy ảnh là Cho phép; hoặc vào Cài đặt › Safari › Micrô, Máy ảnh. Rồi tải lại trang.'],
+    ['dHelpAnd', 'Hướng dẫn bật lại quyền: Android', 'Bật lại trên Android: bấm biểu tượng bên trái thanh địa chỉ › Quyền, bật Micrô và Máy ảnh; hoặc Cài đặt › Ứng dụng › Chrome › Quyền. Rồi tải lại trang.'],
+    ['dBlkTitle', 'Hộp nhắc khi mic bị chặn lúc xếp hàng: tiêu đề', 'Mic đang bị chặn'],
+    ['dBlkText', 'Hộp nhắc khi mic bị chặn: giải thích', 'Chưa có mic thì Mentor không nghe được bạn. Bật lại theo hướng dẫn dưới đây, hoặc cứ xếp hàng rồi bật trước khi tới lượt.'],
+    ['dBlkOk', 'Hộp nhắc khi mic bị chặn: nút vẫn xếp hàng', 'Vẫn xếp hàng'],
+    ['dBlkNo', 'Hộp nhắc khi mic bị chặn: nút để bật lại', 'Để mình bật lại'],
     ['howTitle', 'Hướng dẫn cuối trang: tiêu đề', 'Hỏi Mentor hoạt động thế nào?'],
     ['how1', 'Hướng dẫn 1 · {s} = giờ trực', 'Mỗi ngày Mentor trực qua Zoom theo khung giờ {s}, mỗi phòng một Mentor.'],
     ['how2', 'Hướng dẫn 2', 'Bạn chọn kỹ năng, ghi câu hỏi, đính kèm bài rồi bấm Xếp hàng. Ai xếp trước vào trước.'],
     ['how2b', 'Hướng dẫn 2 (khi có nhiều phòng)', 'Chọn "Phòng nào trống trước" để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp (xem số người chờ và giờ chờ của từng phòng). Đang chờ thì đổi phòng được một lần, đổi xong xếp lại cuối hàng phòng mới.'],
-    ['how3', 'Hướng dẫn 3 · {s} giây, {n} lần', 'Đến lượt, app báo trên mọi trang. Bấm Vào phòng trong {s} giây; gọi {n} lần không vào thì lượt chuyển cho người kế tiếp.'],
+    ['how3', 'Hướng dẫn 3 · {s} giây, {n} lần', 'Đến lượt, app hiện hộp báo lớn ở mọi trang, đổ chuông, rung và nháy tiêu đề tab. Bấm Vào phòng trong {s} giây; gọi {n} lần không vào thì lượt chuyển cho người kế tiếp.'],
     ['how4', 'Hướng dẫn 4 · {n} phút', 'Mỗi lượt tối đa {n} phút, có đồng hồ đếm. Hết lượt muốn hỏi tiếp thì xếp hàng lại. Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi, các lượt sau cùng ngày không trừ, hết ngày là hết buổi. Có sự cố (Zoom lỗi, trừ nhầm), trung tâm cộng bù và bạn thấy ở danh sách bên trên.'],
     ['how5', 'Hướng dẫn 5', 'Ngoài giờ trực, hoặc hết ca khi chưa tới lượt: câu hỏi thành câu hỏi bằng chữ, Mentor trả lời trong ca kế tiếp. Có gói Mentor trả phí thì gửi bằng chữ không giới hạn; buổi quà tặng của Trọn bộ chỉ dùng gặp Zoom.'],
     ['demoTitle', 'Bản demo: tiêu đề thanh thử', 'Bản demo: thử các tình huống'],
@@ -302,7 +333,7 @@
       /* Phòng đặc biệt: có giờ riêng (slots), mở thêm ngoài 2 ca chung. Phòng không có slots thì theo các ca chung ở trên */
       { id: 'p3', name: 'Phòng đặc biệt', on: true, slots: [{ from: '12:00', to: '15:00', on: true }, { from: '20:00', to: '22:00', on: true }] }
     ],
-    api: '',
+    api: 'https://script.google.com/macros/s/AKfycbyb1NDmhkjAStIghZ2erJeifrQPQtnjHZua6WvPskKqfblc41vWR8cm_XHBYREFnGvUlg/exec',
     zoomVer: '6.10.5',
     turnMins: 15,
     warnMins: 2,
@@ -375,7 +406,7 @@
      at: chỗ chỉ vào (mã trong A.TOUR_AT, gắn bằng data-tour-at trên giao diện). Chỗ không có trên màn hình đang dùng thì bước đó tự bỏ qua.
      Trong lời: {be} = tên bé đang chọn, {pct} = mốc mở khóa. */
   /* Trang của tính năng mới: tour trang tự chạy một lần kể cả khi học viên đã bỏ qua tour chính (src/js/tour.js). Bước mới thêm vào trang đã xem thì tự chạy riêng bước mới. */
-  A.TOUR_NEW = ['mentor', 'home:mentor-go', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'mistakes']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
+  A.TOUR_NEW = ['mentor', 'home:mentor-go', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'mistakes', 'mentor:mq-dev']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
   A.TOUR = [
     { page: 'home', at: 'pick', title: 'Chọn một bé học cùng bạn', text: 'Mỗi bé một tính cách và màu riêng. Bấm vào bé để xem thử, đổi lúc nào cũng được.', mood: 'hi', on: true },
     { page: 'home', at: 'resume', title: 'Mình là {be}, bắt đầu nhé!', text: 'Mỗi ngày chỉ cần bấm Học tiếp là vào đúng buổi bạn đang học.', mood: 'ok', on: true },
@@ -416,7 +447,8 @@
     { page: 'titles', at: 'titles-grid', title: 'Mở thêm danh hiệu', text: 'Mỗi thẻ ghi cách mở và còn bao nhiêu nữa. Xong buổi, xong khóa hay đạt điểm thi thử là có quà!', mood: 'combo', on: true },
     { page: 'mentor', at: 'mq-status', title: 'Gói Mentor, giờ trực và phòng Zoom', text: 'Ô đầu trang là gói Mentor của bạn: còn bao nhiêu ngày, hoặc còn mấy buổi. Mỗi ngày Mentor trực theo các khung giờ ở đây, mỗi phòng một Mentor (tên phòng là tên Mentor). Phòng đặc biệt có giờ riêng, mở thêm ngoài các ca chung.', mood: 'hi', on: true },
     { page: 'mentor', at: 'mq-rooms', title: 'Mới: xem phòng nào chờ ít', text: 'Mỗi thẻ phòng cho biết có bao nhiêu người chọn phòng đó và phải chờ khoảng bao lâu. Chọn Phòng nào trống trước để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp. Đang chờ thì đổi phòng được một lần.', mood: 'think', on: true },
-    { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Chọn kỹ năng, gõ câu hỏi, đính kèm bài làm. Xếp hàng xong bạn cứ học tiếp, đến lượt {be} báo ngay để bạn vào phòng. Ngoài giờ trực thì gửi câu hỏi bằng chữ.', mood: 'think', on: true },
+    { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Chọn kỹ năng, gõ câu hỏi, đính kèm bài làm. Xếp hàng xong bạn cứ học tiếp, đến lượt app hiện hộp báo lớn ở mọi trang, đổ chuông và nháy tab để bạn vào phòng. Ngoài giờ trực thì gửi câu hỏi bằng chữ.', mood: 'think', on: true },
+    { page: 'mentor', at: 'mq-dev', title: 'Mới: cho phép mic, camera trước', text: 'Bấm Kiểm tra mic, camera rồi chọn Cho phép để tới lượt là vào phòng được ngay. Bị chặn thì làm theo hướng dẫn hiện ngay dưới đó. Bật thông báo để máy vẫn báo khi bạn đang ở trang khác.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-asks', title: 'Câu hỏi và câu trả lời', text: 'Câu hỏi bằng chữ và câu trả lời của Mentor nằm ở đây, cùng các lượt bạn đã gặp Mentor. Chưa được trả lời thì bạn còn Sửa, Bổ sung hoặc Rút lại; đã trả lời mà còn vướng thì bấm Hỏi thêm.', mood: 'ok', on: true }
   ];
 

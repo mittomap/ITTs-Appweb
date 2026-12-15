@@ -78,7 +78,7 @@
     const C = () => A.mq.cfg();
     /* Ô thời hạn gói (Còn n buổi...) chỉ hiện khi học viên đã có hoặc từng có gói Mentor */
     const hasPkg = () => { const M = A.mentor ? A.mentor() : null; return !!(M && (M.total || M.unl || M.pend)); };
-    const state = (d) => { const e = A.mq.mine(d), L = A.mq.lastMine(d), R = A.mq.right(); return [e ? e.id + e.status + e.calls + (e.want || '') + (e.moved ? 1 : 0) : '', zmode, joining, (d.cred || []).length, JSON.stringify(A.mq.net().rooms || {}), A.mq.nowSlot() ? 1 : 0, R.ok ? 1 : 0, R.text ? 1 : 0, R.pend, L ? L.id + L.status : '', d.asks.filter((a) => a.me && a.status === 'ans').length, editing].join('|'); };
+    const state = (d) => { const e = A.mq.mine(d), L = A.mq.lastMine(d), R = A.mq.right(); return [e ? e.id + e.status + e.calls + (e.want || '') + (e.moved ? 1 : 0) : '', zmode, joining, (d.cred || []).length, JSON.stringify(A.mq.net().rooms || {}), A.mq.nowSlot() ? 1 : 0, R.ok ? 1 : 0, R.text ? 1 : 0, R.pend, L ? L.id + L.status : '', d.asks.filter((a) => a.me && a.status === 'ans').length, editing, JSON.stringify(A.mq.dev())].join('|'); };
 
     /* ---------- Giờ trực và các phòng ---------- */
     const statusLine = () => {
@@ -116,6 +116,7 @@
         <div class="field"><span class="mq-lb">${H('fFiles')} <small class="muted">${H('fFilesHint')}</small></span>
           <div class="mq-att">${F.files.map((f, i) => `<span class="mq-file">${icon.clip(13)} ${esc(f.name)} <small class="muted">${kb(f.size)}</small><button type="button" class="ib mq-fx" data-mqrm="${i}" aria-label="Bỏ tệp ${esc(f.name)}">${icon.x(14)}</button></span>`).join('')}
           ${F.files.length < 3 ? `<label class="btn btn-sm b-o mq-pick">${icon.clip(16)} ${H('fPick')}<input type="file" class="vh" data-mqfile multiple accept="image/*,.pdf,.doc,.docx"></label>` : ''}</div></div>
+        ${live && !editing ? devCard() : ''}
         ${err ? `<p class="mq-err" role="alert">${esc(err)}</p>` : ''}
         <div class="row mq-go">${use ? `<span class="muted mq-use">${use}</span>` : '<span></span>'}${editing ? `<span class="row" style="gap:8px"><button class="btn b-o" data-mqa="cancelEdit">${H('fCancel')}</button><button class="btn b-r" data-mqa="saveEdit">${H('fSave')}</button></span>`
           : live ? `<button class="btn b-r" data-mqa="join">${icon.users(18)} ${H('fJoin')}<span data-mq-jest>${est ? ` · ${est.mins ? H('rWait', { n: est.mins }) : H('wNow')}` : ''}</span></button>` : `<button class="btn b-r" data-mqa="ask">${icon.chat(18)} ${H(R.text ? 'fAsk' : 'bTrial')}</button>`}</div></div>`;
@@ -145,7 +146,27 @@
         ${late ? `<div class="mq-warn">${icon.clock(16)} <span>${H('wLate', { time: A.mq.hm(S.end), next: A.mq.nextTxt() })}</span></div>` : ''}
         ${A.mq.rooms().length > 1 ? `<p class="mq-wantnow">${icon.video(16)} <span>${H('wRoom', { room: '\u0000' }).replace('\u0000', '<b>' + esc(wantLabel(e.want)) + '</b>')}${e.moved ? ' · ' + H('wMoved') : ''}</span></p>` : ''}
         <div class="mq-q"><span class="tag t-blu">${esc(e.skill)}</span>${A.mq.ctxHTML(e.ctx)}<p>${esc(e.text)}</p>${files(e.files)}</div>
+        ${devCard()}
         <div class="row" style="justify-content:flex-start;gap:8px"><button class="btn b-o btn-sm" data-mqa="edit">${icon.pen(16)} ${H('bEditQ')}</button>${A.mq.rooms().length > 1 && !e.moved ? `<button class="btn b-o btn-sm" data-mqa="move" data-tour-at="mq-move">${H('bMove')}</button>` : ''}<button class="btn b-o btn-sm" data-mqa="leave">${H('bLeave')}</button></div></section>`;
+    };
+    /* Kiểm tra mic, camera, thông báo trước khi tới lượt: trạng thái từng mục, cách bật lại khi bị chặn (máy tính, iPhone, Android) */
+    const devCard = () => {
+      const D = A.mq.dev(), mob = A.mq.zoom.mobile();
+      const st = (v) => (v === 'ok' ? ['t-grn', icon.check(13), 'dOk'] : v === 'block' ? ['t-red', icon.x(13), 'dBlock'] : v === 'none' ? ['t-amb', '', 'dNone'] : v === 'na' ? ['t-gray', '', 'dNa'] : ['t-gray', '', 'dUnk']);
+      const chip = (lb, ic, v) => { const s = st(v); return `<span class="mq-dev-i">${ic} <b>${H(lb)}</b><span class="tag ${s[0]}">${s[1]} ${H(s[2])}</span></span>`; };
+      const bad = D.mic === 'block' || D.cam === 'block';
+      return `<section class="mq-dev" data-tour-at="mq-dev"><b class="mq-dev-h">${H('dTitle')}</b>
+        <p class="muted">${H('dText')}${mob ? ` ${H('dMobile')} <a href="https://zoom.us/download" target="_blank" rel="noopener">${H('dZoomApp')}</a>` : ''}</p>
+        <div class="mq-dev-l">${chip('dMic', icon.mic(16), D.mic)}${chip('dCam', icon.video(16), D.cam)}${chip('dNoti', icon.bell(16), D.noti)}</div>
+        ${bad ? `<div class="mq-warn" role="alert">${icon.lock(16)} <span>${H(A.mq.devHelp())}</span></div>` : D.mic === 'none' ? `<div class="mq-warn">${icon.micOff(16)} <span>${H('dNoneText')}</span></div>` : ''}
+        <div class="row" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-sm b-o" data-mqa="devCheck">${icon.mic(15)} ${H(D.mic ? 'dAgain' : 'dBtn')}</button>${D.noti === '' ? `<button type="button" class="btn btn-sm b-o" data-mqa="devNoti">${icon.bell(15)} ${H('dNotiBtn')}</button>` : ''}</div>
+        <small class="muted">${H(D.noti === 'ok' ? 'dNotiOk' : 'dSound')}</small></section>`;
+    };
+    /* Xếp hàng: chưa kiểm thì hỏi quyền mic, camera ngay lúc bấm; mic bị chặn thì nhắc cách bật lại, vẫn cho xếp hàng */
+    const devFirst = () => {
+      const D = A.mq.dev();
+      const p = D.mic === 'ok' || D.mic === 'na' ? Promise.resolve(D) : A.mq.devCheck();
+      return p.then((R) => (R.mic !== 'block' && R.mic !== 'none' ? true : A.dialog({ cls: 'dlg-sm', art: A.cam('think', 64), title: T(R.mic === 'block' ? 'dBlkTitle' : 'dNone'), html: `<p class="muted">${H(R.mic === 'block' ? 'dBlkText' : 'dNoneText')}</p>${R.mic === 'block' ? `<p class="muted mq-dev-help">${H(A.mq.devHelp())}</p>` : ''}`, ok: T('dBlkOk'), cancel: T('dBlkNo') })));
     };
     const callCard = (e) => {
       const r = A.mq.rooms().find((x) => x.id === e.room) || {}, left = (+C().callSecs || 60) * 1000 - (Date.now() - e.callAt);
@@ -272,6 +293,8 @@
         if (b.dataset.mqforce != null) { A.mq.setForce(b.dataset.mqforce); A.mq.read(); return true; }
         const a = b.dataset.mqa; if (!a) return;
         const d = A.mq.read(), e = A.mq.mine(d);
+        if (a === 'devCheck') { A.mq.devCheck().then(() => A.rerenderView()); return; }
+        if (a === 'devNoti') { A.mq.devNoti().then(() => A.rerenderView()); return; }
         if (a === 'try') { A.mentorAsk({ title: T('bTry') }).then(() => A.rerenderView()); return; }
         if (a === 'join' || a === 'ask' || a === 'saveEdit') {
           err = check(); if (err) return true;
@@ -279,7 +302,7 @@
           const clear = () => { F.skill = ''; F.text = ''; F.files = []; keep(F); };
           if (a === 'saveEdit') { if (e) A.mq.edit(e.id, q); editing = false; A.toast(T('tSaved')); }
           else if (a === 'ask') { const trial = !A.mq.right().text; if (trial && A.mq.freeLeft() <= 0) { err = T('aFreeOut'); return true; } A.mq.ask(Object.assign(q, { trial })); if (trial) A.mq.useFree(); A.toast(T('tAsked', { next: A.mq.nextTxt() })); }
-          else { pendFirst().then((go) => { if (!go) return; const r = A.mq.join(q); if (r.err) err = r.err; else { A.toast(T('tQueued')); clear(); } A.rerenderView(); }); return; }
+          else { devFirst().then((ok) => (ok ? pendFirst() : false)).then((go) => { if (!go) { A.rerenderView(); return; } const r = A.mq.join(q); if (r.err) err = r.err; else { A.toast(T('tQueued')); clear(); } A.rerenderView(); }); return; }
           clear(); return true;
         }
         if (a === 'edit' && e) { F.skill = e.skill; F.text = e.text; F.files = (e.files || []).slice(); editing = true; return true; }

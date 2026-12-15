@@ -7,7 +7,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   const b = await chromium.launch(); let fail = 0;
   const check = (c, msg) => { console.log((c ? 'ok   ' : 'FAIL ') + msg); if (!c) fail++; };
   for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
-    const p = await b.newPage({ viewport: vp }); const errs = [];
+    const p = await b.newPage({ viewport: vp }); const errs = []; /* Máy chủ Apps Script đã điền sẵn (bản Sheet đăng ký cũ, chưa có mentor.gs): trả lời như bản cũ để kiểm app vẫn chạy demo */ await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true,"sheet":"ITTs - App data"}' }));
     p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
     for (const r of ROUTES.concat(['#/lo-trinh'])) { await p.goto('about:blank'); await p.goto(BASE + r); await p.waitForTimeout(300); check(!errs.length && (await p.locator('#app').innerText()).length > 50, `${vp.width}px ${r}${errs.length ? ': ' + errs.join(' | ') : ''}`); errs.length = 0;
       /* Chữ vỡ cột: khối flex / grid có chữ trần lẫn chữ in đậm (b, a…) thì mỗi đoạn chữ thành một cột riêng. Bọc phần chữ trong <span>. */
@@ -40,14 +40,20 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     {
       await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.evaluate(() => { localStorage.setItem('itts-mq-force', 'open'); localStorage.removeItem('itts-mentor-q'); });
       await p.goto(BASE + '#/hoi-mentor'); await p.waitForTimeout(500);
-      await p.click('[data-mqsk]'); await p.fill('#mq-text', 'Câu hỏi kiểm tra tự động cho Mentor'); await p.click('[data-mqa="join"]'); await p.waitForTimeout(400);
+      await p.click('[data-mqsk]'); await p.fill('#mq-text', 'Câu hỏi kiểm tra tự động cho Mentor'); await p.click('[data-mqa="join"]'); await p.waitForTimeout(600);
+      /* Máy kiểm thử không có mic: hộp nhắc mic hiện, bấm Vẫn xếp hàng */
+      const devDlg = await p.locator('.dlg-back [data-dlg="1"]').count(); if (devDlg) { await p.click('.dlg-back [data-dlg="1"]'); await p.waitForTimeout(400); }
+      const devCard = await p.locator('[data-tour-at="mq-dev"]').count();
       const pos = await p.locator('[data-mq-pos]').count();
       for (let i = 0; i < 8 && !(await p.locator('[data-mqa="enter"]').count()); i++) { await p.click('[data-mqa="demoNext"]'); await p.waitForTimeout(400); }
       await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(1300);
-      const bar = await p.locator('.mq-callbar').count();
-      if (bar) { await p.click('.mq-callbar a'); await p.waitForTimeout(500); await p.click('[data-mqa="enter"]'); await p.waitForTimeout(500); }
+      /* Ở trang khác: hộp báo lớn, tiêu đề tab nháy; ẩn hộp thì còn thanh báo nhỏ; bấm Vào phòng thì về trang Hỏi Mentor và vào phòng luôn */
+      const pop = await p.locator('.mq-alert [data-mqal-cd]').count(), flash = await p.evaluate(() => new Promise((ok) => { const s = new Set(); let k = 0; const t = setInterval(() => { s.add(document.title); if (++k > 6) { clearInterval(t); ok([...s].some((x) => x.startsWith('(!)'))); } }, 300); }));
+      await p.click('.mq-alert [data-mqal="hide"]'); await p.waitForTimeout(1300);
+      const bar = (await p.locator('.mq-callbar').count()) && !(await p.locator('.mq-alert').count());
+      if (bar) { await p.click('.mq-callbar [data-mqal="go"]'); await p.waitForTimeout(1600); }
       const room = await p.locator('[data-mq-turn]').count();
-      check(pos && bar && room, `${vp.width}px Hỏi Mentor: xếp hàng (${pos}), thanh báo đến lượt ở trang khác (${bar}), vào phòng có đồng hồ lượt (${room})`);
+      check(pos && devCard && pop && flash && bar && room, `${vp.width}px Hỏi Mentor: xếp hàng (${pos}), ô kiểm tra mic/camera (${devCard}), hộp báo lớn ở trang khác (${pop}), nháy tab (${flash}), ẩn thì còn thanh báo (${bar}), bấm Vào phòng là vào luôn (${room})`);
       await p.evaluate(() => { localStorage.removeItem('itts-mq-force'); localStorage.removeItem('itts-mentor-q'); });
     }
     /* Quyền Hỏi Mentor (audit vòng 4): chưa có gói trả phí thì gửi bằng chữ theo số câu thử, Hỏi thêm cũng tính, rút lại thì trả lượt;
@@ -170,7 +176,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   fs.writeFileSync(path.join(ROOT, 'admin-standalone.test.html'), fs.readFileSync(path.join(ROOT, 'admin.html'), 'utf8').replace('src/admin/flag.js', 'src/admin/flag-standalone.js'));
   try {
     for (const page of ['admin.html', 'admin-standalone.test.html']) {
-      const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); const errs = [];
+      const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); const errs = []; /* Máy chủ Apps Script đã điền sẵn (bản Sheet đăng ký cũ, chưa có mentor.gs): trả lời như bản cũ để kiểm app vẫn chạy demo */ await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true,"sheet":"ITTs - App data"}' }));
       p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
       for (const r of ['', '#/tong-quan', '#/phan-anh', '#/khoa-hoc', '#/dang-ky-thi', '#/s/dash', '#/e/COURSES', '#/toc-do-hoc', '#/hang-cho-mentor', '#/khung-gio-mentor']) {
         await p.goto('about:blank'); await p.goto(ORIGIN + page + r); await p.waitForTimeout(400);
@@ -184,7 +190,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
      Lỗi ở đây nghĩa là giao diện admin vừa đổi làm mất chỗ chỉ: gắn lại data-tour-at hoặc sửa bước (docs/03 mục 12). */
   {
     const LATER = ['savebar', 'er-update']; /* chỉ hiện khi có thay đổi chưa lưu / khi mở một hồ sơ */
-    const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); const errs = [];
+    const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); const errs = []; /* Máy chủ Apps Script đã điền sẵn (bản Sheet đăng ký cũ, chưa có mentor.gs): trả lời như bản cũ để kiểm app vẫn chạy demo */ await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true,"sheet":"ITTs - App data"}' }));
     p.on('pageerror', (e) => errs.push(e.message));
     await p.goto(ORIGIN + 'admin.html#/tong-quan'); await p.waitForTimeout(300);
     const ADM_PAGE = await p.evaluate(() => Object.fromEntries(Object.entries(window.App.ADMIN_TOUR_PAGES).filter(([k]) => k !== 'examreg').map(([k, P]) => [k, P.go()])));

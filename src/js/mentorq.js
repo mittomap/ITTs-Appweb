@@ -46,8 +46,22 @@
   const when = (t) => { if (!t) return ''; const d = vd(t); return hm(t) + (vday(t) === today() ? '' : ' ' + pad(d.getUTCDate()) + '/' + pad(d.getUTCMonth() + 1)); };
   const isDemo = () => !A.RULES || A.RULES.demoAccount !== false;
   /* Máy chủ chạy thử (Apps Script /exec) đã điền trong admin: hàng chờ nằm ở máy chủ, không dùng học viên mẫu */
-  const api = () => { const u = String(cfg().api || '').trim(); return /^https:\/\/[^\s]+$/.test(u) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u + '/') ? u : ''; };
+  const url = () => { const u = String(cfg().api || '').trim(); return /^https:\/\/[^\s]+$/.test(u) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u + '/') ? u : ''; };
   let RS = {}; /* bản hàng chờ mới nhất lấy từ máy chủ */
+  /* Chỉ chạy hàng chờ ở máy chủ khi máy chủ đã có mã Hỏi Mentor (mentor.gs): hỏi thử bằng GET action=mentor_ping (không ghi gì),
+     trả về JSON có zoom và key (mentor.gs trả lời ping) mới dùng. Máy chủ chưa cập nhật (Sheet đăng ký bản cũ) thì app vẫn chạy như bản demo và không gửi gì lên,
+     nên điền sẵn link /exec trước khi thêm mentor.gs vẫn an toàn. Chưa sẵn sàng thì 5 phút hỏi lại một lần (admin có nút Kiểm tra lại). */
+  const PROBE = { u: '', st: '', at: 0 };
+  const probe = () => {
+    const u = url(); if (!u) return;
+    if (PROBE.u === u && (PROBE.st === 'ok' || PROBE.st === 'wait' || Date.now() - PROBE.at < 300000)) return;
+    Object.assign(PROBE, { u, st: 'wait', at: Date.now() });
+    fetch(u + (u.includes('?') ? '&' : '?') + 'action=mentor_ping').then((r) => r.json()).then((j) => !!(j && j.ok && 'zoom' in j && 'key' in j)).catch(() => false)
+      .then((ok) => { if (PROBE.u !== u) return; PROBE.st = ok ? 'ok' : 'no'; PROBE.at = Date.now(); if (ok) RS = {}; subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); });
+  };
+  const api = () => { const u = url(); if (!u) return ''; if (PROBE.u !== u || PROBE.st !== 'ok') { probe(); return ''; } return u; };
+  /* Trạng thái máy chủ cho admin: '' chưa điền, 'wait' đang hỏi, 'no' máy chủ chưa có mã Hỏi Mentor, 'ok' đã nối */
+  const srv = () => { const u = url(); if (!u) return ''; api(); return PROBE.u === u ? PROBE.st : 'wait'; };
 
   /* ---------- Lưu trữ ---------- */
   const blank = () => ({ day: today(), seq: 0, list: [], asks: [], hist: [], cred: [] });
@@ -221,13 +235,15 @@
     subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } });
   };
   const send = (act, p) => {
-    const u = api(); if (!u) return Promise.resolve(null);
+    const u = act === 'ping' ? url() : api(); if (!u) return Promise.resolve(null); /* ping dùng để kiểm tra nên gửi cả khi máy chủ chưa sẵn sàng */
     const body = new URLSearchParams(Object.assign({ action: 'mentor_' + act }, ADM ? { key: ls(AKEY) } : { uid: uid(), name: meName() }));
     Object.keys(p || {}).forEach((k) => { const v = p[k]; if (v != null) body.set(k, typeof v === 'object' ? JSON.stringify(v) : String(v)); });
     RS.busy = (RS.busy || 0) + 1;
     return fetch(u, { method: 'POST', body }).then((r) => r.json()).then((res) => {
       RS.busy--; RS.lastPoll = Date.now();
       if (res && 'zoom' in res && !res.state) RS.zoom = !!res.zoom;
+      if (act === 'ping' && res && res.ok && 'zoom' in res && 'key' in res && PROBE.st !== 'ok') { Object.assign(PROBE, { u, st: 'ok', at: Date.now() }); RS = { zoom: !!res.zoom }; subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); }
+      else if (act === 'ping' && PROBE.st !== 'ok') Object.assign(PROBE, { u, st: 'no', at: Date.now() });
       if (res && res.state) apply(res);
       if (res && res.ok === false) { RS.err = res.error; if (/\s/.test(res.error || '') && A.toast) A.toast(res.error); else if (res.error === 'key' && A.toast && act !== 'state') A.toast('Sai mật khẩu Mentor. Nhập lại ở đầu trang Hàng chờ Mentor'); } else RS.err = '';
       return res;
@@ -240,7 +256,7 @@
 
   A.mq = {
     KEY, FORCE, cfg, slots, rooms, roomOpen, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, nextTxt, dayTxt, tx, todaySlots, right, estimate, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
-    api, poll, send, uid, meName, onSync: (f) => subs.push(f), net: () => RS, AKEY,
+    api, url, srv, poll, send, uid, meName, onSync: (f) => subs.push(f), net: () => RS, AKEY,
     setForce: (v) => { try { if (v) localStorage.setItem(FORCE, v); else localStorage.removeItem(FORCE); } catch (e) { /* bỏ qua */ } },
     /* Học viên xếp hàng (kind live) hoặc gửi câu hỏi bằng chữ (kind text) */
     join: (q) => both((d) => {
@@ -364,22 +380,91 @@
     moved.forEach((q) => A.mq.ask(q)); A.store.save();
   };
   setTimeout(() => { try { migrateNotes(); } catch (e) { /* bỏ qua */ } }, 0);
-  let bar = null, lastCall = '';
-  const beep = () => { try { const C = new (window.AudioContext || window.webkitAudioContext)(), o = C.createOscillator(), g = C.createGain(); o.frequency.value = 880; g.gain.value = 0.08; o.connect(g); g.connect(C.destination); o.start(); setTimeout(() => { o.stop(); C.close(); }, 260); } catch (e) { /* không có âm thanh */ } try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) { /* bỏ qua */ } };
+  /* ---------- Kiểm tra mic, camera, thông báo trước khi vào phòng ----------
+     Hỏi quyền ngay lúc xếp hàng (bấm nút là cử chỉ của người dùng nên trình duyệt hiện hộp hỏi), tắt luồng ngay sau khi có quyền.
+     Trạng thái: 'ok' đã cho phép · 'block' bị chặn · 'none' không có thiết bị hoặc đang bị app khác dùng · 'na' trình duyệt không hỗ trợ · '' chưa kiểm */
+  const DEV = { mic: '', cam: '', noti: '' };
+  try { Object.assign(DEV, JSON.parse(sessionStorage.getItem('itts-mq-dev') || '{}')); } catch (e) { /* bỏ qua */ }
+  const devSave = () => { try { sessionStorage.setItem('itts-mq-dev', JSON.stringify(DEV)); } catch (e) { /* bỏ qua */ } subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); };
+  const notiSt = () => (!('Notification' in window) ? 'na' : Notification.permission === 'granted' ? 'ok' : Notification.permission === 'denied' ? 'block' : '');
+  const devPeek = () => {
+    DEV.noti = notiSt();
+    if (!navigator.permissions || !navigator.permissions.query) return;
+    [['microphone', 'mic'], ['camera', 'cam']].forEach(([n, k]) => navigator.permissions.query({ name: n }).then((p) => {
+      const v = p.state === 'granted' ? 'ok' : p.state === 'denied' ? 'block' : DEV[k] === 'none' ? 'none' : '';
+      if (v !== DEV[k]) { DEV[k] = v; devSave(); }
+    }).catch(() => { /* Safari, Firefox cũ không hỏi được trước */ }));
+  };
+  const devCheck = () => {
+    const md = navigator.mediaDevices;
+    if (!md || !md.getUserMedia) { DEV.mic = DEV.cam = 'na'; devSave(); return Promise.resolve(DEV); }
+    const stop = (s) => s.getTracks().forEach((t) => t.stop());
+    const why = (e) => (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? 'block' : 'none');
+    return md.getUserMedia({ audio: true, video: true }).then((s) => { stop(s); DEV.mic = 'ok'; DEV.cam = 'ok'; })
+      .catch((e) => {
+        if (why(e) === 'block') { DEV.mic = 'block'; DEV.cam = 'block'; return; }
+        /* Không có camera (hoặc camera đang bận): thử riêng mic */
+        return md.getUserMedia({ audio: true }).then((s) => { stop(s); DEV.mic = 'ok'; DEV.cam = 'none'; }).catch((e2) => { DEV.mic = why(e2); DEV.cam = 'none'; });
+      })
+      .then(() => { devSave(); return DEV; });
+  };
+  const devNoti = () => (!('Notification' in window) ? Promise.resolve('na') : Promise.resolve(Notification.requestPermission()).catch(() => '').then(() => { DEV.noti = notiSt(); devSave(); return DEV.noti; }));
+  const devHelp = () => (/iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'dHelpIos' : /Android/i.test(navigator.userAgent) ? 'dHelpAnd' : 'dHelpPc');
+  setTimeout(devPeek, 0);
+
+  /* ---------- Báo đến lượt: hộp lớn giữa màn hình ở mọi trang, chuông lặp lại, rung, nháy tiêu đề tab, thông báo hệ thống khi đang ở tab khác ---------- */
+  let AC = null;
+  const ac = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { AC = null; } return AC; };
+  /* Trình duyệt chỉ cho phát tiếng sau khi người dùng bấm vào trang: mở sẵn bộ âm thanh ở lần bấm đầu tiên */
+  addEventListener('pointerdown', ac, { once: true, capture: true });
+  const ring = () => {
+    const C = ac();
+    if (C) { try { [660, 880, 1175, 880, 1175].forEach((f, k) => { const o = C.createOscillator(), g = C.createGain(), t = C.currentTime + k * 0.2; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18); o.connect(g); g.connect(C.destination); o.start(t); o.stop(t + 0.2); }); } catch (e) { /* không có âm thanh */ } }
+    try { navigator.vibrate && navigator.vibrate([400, 150, 400, 150, 400]); } catch (e) { /* bỏ qua */ }
+  };
+  let bar = null, pop = null, lastCall = '', hid = '', rang = 0, base = '', flip = 0, autoGo = false;
+  const unflash = () => { if (base) { document.title = base; base = ''; } };
+  const closePop = () => { if (pop) { pop.remove(); pop = null; } };
+  const go = () => { hid = lastCall; closePop(); if (/^#\/hoi-mentor/.test(location.hash)) { const b = document.querySelector('[data-mqa="enter"]'); if (b) b.click(); } else { autoGo = true; location.hash = '#/hoi-mentor'; } };
+  document.addEventListener('click', (ev) => { const b = ev.target.closest && ev.target.closest('[data-mqal]'); if (!b) return; ev.preventDefault(); if (b.dataset.mqal === 'go') go(); else { hid = lastCall; closePop(); loop(); } });
+  document.addEventListener('keydown', (ev) => { if (pop && ev.key === 'Escape') { hid = lastCall; closePop(); loop(); } });
+  const popHTML = (e, r, left) => `<section class="dlg dlg-mqcall" role="alertdialog" aria-modal="true" aria-labelledby="mqal-t" aria-describedby="mqal-d">
+      <button class="dlg-x" data-mqal="hide" aria-label="${A.esc(tx('alHide'))}">×</button>
+      <div class="mup-head">${A.cam ? A.cam('combo', 72) : ''}<div class="cb-badge mqal-badge">${A.icon.bell(14)} ${A.esc(tx('cbTitle'))}</div></div>
+      <h2 id="mqal-t">${A.esc(tx('cTitle', { room: roomLabel(r) }))}</h2>
+      <div class="mqal-cd" aria-hidden="true"><b data-mqal-cd>${left}</b><small>${A.esc(tx('alSecs'))}</small></div>
+      <p class="muted" id="mqal-d">${A.esc(tx('alText', { s: left, n: e.calls, m: +cfg().maxCalls || 2 }))}</p>
+      <div class="dlg-acts"><button class="btn b-r mqal-go" data-mqal="go">${A.icon.video(20)} ${A.esc(tx('cEnter'))}</button></div>
+      <small class="muted mqal-note">${A.esc(tx(DEV.mic === 'ok' ? 'alReady' : 'alNoMic'))}</small></section>`;
   const loop = () => {
     poll();
     let d; try { d = read(); } catch (e) { return; }
     const e = mine(d), onPage = /^#\/hoi-mentor/.test(location.hash);
     if (e && e.status === 'call') {
-      const key = e.id + ':' + e.calls; if (key !== lastCall) { lastCall = key; beep(); }
-      const left = Math.max(0, Math.ceil(((+cfg().callSecs || 60) * 1000 - (Date.now() - e.callAt)) / 1000)), r = rooms().find((x) => x.id === e.room) || {};
-      if (!onPage) {
+      const key = e.id + ':' + e.calls, r = rooms().find((x) => x.id === e.room) || {};
+      const left = Math.max(0, Math.ceil(((+cfg().callSecs || 60) * 1000 - (Date.now() - e.callAt)) / 1000));
+      if (key !== lastCall) {
+        lastCall = key; rang = 0;
+        if (document.hidden && DEV.noti === 'ok') { try { const n = new Notification(tx('cbTitle'), { body: tx('cbSub', { room: roomLabel(r), s: left, n: e.calls, m: +cfg().maxCalls || 2 }), tag: 'itts-mq', requireInteraction: true }); n.onclick = () => { window.focus(); n.close(); location.hash = '#/hoi-mentor'; }; } catch (x) { /* bỏ qua */ } }
+      }
+      /* Chuông lặp lại mỗi 4 giây cho tới khi học viên bấm Vào phòng hoặc ẩn hộp báo */
+      if (hid !== key && Date.now() - rang >= 4000) { rang = Date.now(); ring(); }
+      if (!base || (document.title !== base && !document.title.startsWith('(!)'))) base = document.title;
+      flip++; document.title = flip % 2 ? '(!) ' + tx('alTab') : base;
+      const inSdk = onPage && document.querySelector('.mq-zhost');
+      if (hid !== key && !inSdk) {
+        if (!pop) { pop = document.createElement('div'); pop.className = 'dlg-back mq-alert'; document.body.appendChild(pop); pop.innerHTML = popHTML(e, r, left); const f = pop.querySelector('.mqal-go'); if (f) f.focus(); }
+        else { const c = pop.querySelector('[data-mqal-cd]'); if (c) c.textContent = left; const p = pop.querySelector('#mqal-d'); if (p) p.textContent = tx('alText', { s: left, n: e.calls, m: +cfg().maxCalls || 2 }); }
+      } else closePop();
+      if (!onPage && !pop) {
         if (!bar) { bar = document.createElement('div'); bar.className = 'mq-callbar'; bar.setAttribute('role', 'alert'); document.body.appendChild(bar); }
-        bar.innerHTML = `<span class="mq-cb-ic">${A.icon.bell(20)}</span><span class="mq-cb-tx"><b>${A.esc(tx('cbTitle'))}</b><small>${A.esc(tx('cbSub', { room: roomLabel(r), s: left, n: e.calls, m: +cfg().maxCalls || 2 }))}</small></span><a class="btn btn-sm b-r" href="#/hoi-mentor">${A.esc(tx('cbBtn'))}</a>`;
+        bar.innerHTML = `<span class="mq-cb-ic">${A.icon.bell(20)}</span><span class="mq-cb-tx"><b>${A.esc(tx('cbTitle'))}</b><small>${A.esc(tx('cbSub', { room: roomLabel(r), s: left, n: e.calls, m: +cfg().maxCalls || 2 }))}</small></span><button class="btn btn-sm b-r" data-mqal="go">${A.esc(tx('cbBtn'))}</button>`;
       } else if (bar) { bar.remove(); bar = null; }
-    } else if (bar) { bar.remove(); bar = null; }
+    } else { closePop(); unflash(); if (bar) { bar.remove(); bar = null; } }
+    if (onPage && autoGo) { const b = document.querySelector('[data-mqa="enter"]'); if (b) { autoGo = false; b.click(); } else if (!e || e.status !== 'call') autoGo = false; }
     if (onPage && A.curView && A.curView() && A.curView().tickMq) A.curView().tickMq(d);
   };
+  Object.assign(A.mq, { dev: () => DEV, devCheck, devNoti, devHelp, devPeek, ring });
   setInterval(loop, 1000);
   addEventListener('storage', (ev) => { if (ev.key === KEY) loop(); });
   subs.push(loop);
