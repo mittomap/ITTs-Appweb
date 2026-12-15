@@ -229,7 +229,10 @@
     FAKE.forEach((f, i) => {
       const e = { id: nid(d, 'q'), fake: true, name: f[0], skill: f[1], text: f[2], files: i === 0 ? [{ name: 'task1-bai-viet.jpg', size: 182000 }] : [], kind: 'live', status: 'wait', want: i === 3 && R[0] ? R[0].id : '', at: now - (40 - i * 6) * MIN, calls: 0 };
       if (i < R.length) { e.status = 'in'; e.room = R[i].id; e.calls = 1; e.callAt = now - Math.max(1, Math.round((+cfg().turnMins || 5) * (0.3 + 0.25 * i))) * MIN; /* đang giữa lượt, theo độ dài lượt trong admin */ e.inAt = e.callAt + 20000; }
+      /* Hồ sơ học tập mẫu, và một lượt trước có ghi chú để thử bảng hồ sơ học viên ở trang Điều hành */
+      e.prof = { course: ['VSTEP B1', 'VSTEP B2', 'VSTEP B1', 'VSTEP A2', 'VSTEP B2'][i], prog: [46, 72, 18, 55, 63][i], last: ['Buổi 9: Letters of complaint', 'Buổi 14: Listening Part 3', 'Buổi 4: Speaking Part 2', 'Buổi 11: Conditionals', 'Buổi 16: Reading speed'][i], tests: [{ n: 'Thi thử VSTEP 2', s: [5.5, 6.5, 4.5, 5, 6][i], d: '' }], odds: ['B1 68%', 'B2 54%', 'B1 41%', 'A2 80%', 'B2 61%'][i], weak: [['Viết thư 58%'], ['Suy luận ý người nói 52%'], ['Nói Part 2 60%'], [], ['Tìm ý chính 64%']][i], streak: [12, 5, 2, 30, 8][i] };
       d.list.push(e);
+      if (i < 2) d.hist.push({ id: nid(d, 'q'), fake: true, name: f[0], skill: f[1], text: i ? 'Part 3 em nghe không kịp, nên ghi chú thế nào ạ?' : 'Thư phàn nàn nên mở bài thế nào?', files: [], kind: 'live', status: 'done', room: R[0] ? R[0].id : 'p1', at: now - 3 * 1440 * MIN, inAt: now - 3 * 1440 * MIN, endAt: now - 3 * 1440 * MIN + 5 * MIN, rate: i ? 3 : 4, tags: i ? ['Cần luyện thêm'] : ['Tiến bộ'], note: i ? 'Ghi chú chưa có hệ thống, đã gợi ý ghi từ khóa theo cột.' : 'Đã nắm cấu trúc thư, còn sai giọng trang trọng ở câu kết.', tip: i ? 'Luyện 2 bài Part 3 mỗi ngày, ghi từ khóa.' : 'Ôn mẫu câu kết thư trang trọng.', docs: [], noteBy: 'Mentor mẫu' });
     });
     if (!d.asks.some((a) => a.demo)) {
       d.asks.push({ id: nid(d, 'a'), demo: true, name: 'Nguyễn Hoài An', skill: 'Viết', text: 'Viết thư xin lỗi thì nên dùng "I apologise for" hay "I am sorry for" ạ?', files: [], at: now - 20 * 60 * MIN, from: 'text', status: 'new' });
@@ -283,6 +286,17 @@
   };
   const poll = (force) => { if (!api() || RS.busy) return; const e = mine(read()), page = ADM || /^#\/hoi-mentor/.test(location.hash) || e; if (force || Date.now() - (RS.lastPoll || 0) >= (page ? 4000 : 30000)) { RS.lastPoll = Date.now(); send(ADM ? 'admin' : 'state'); } };
   /* Thay đổi tại chỗ + gửi lên máy chủ (nếu có) */
+  /* Hồ sơ học tập rút gọn gửi kèm khi xếp hàng: Mentor thấy ngay khi học viên vào phòng (khóa, tiến độ, buổi gần nhất, điểm gần đây, tỷ lệ đậu, dạng câu yếu) */
+  const prof = () => {
+    try {
+      const st = A.store ? A.store.get() : {}, last = st.lastLesson && A.findSession ? A.findSession(st.lastLesson) : null;
+      const c = A.findCourse ? A.findCourse((last && A.courseOfSession(last.id)) || A.MAIN_COURSE) : null;
+      const tests = (st.tests || []).filter((t) => t.score10 != null).sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3).map((t) => ({ n: String(t.title || '').slice(0, 60), s: Math.round(t.score10 * 10) / 10, d: String(t.date || '').slice(0, 10) }));
+      const od = A.passOdds ? A.passOdds() : null;
+      const weak = A.weakTypes && A.QTYPES ? A.weakTypes().filter((w) => w.n >= 3 && w.a != null && w.a < 0.7).slice(0, 3).map((w) => (A.QTYPES[w.t] || {}).name + ' ' + Math.round(w.a * 100) + '%') : [];
+      return { course: c && A.courseName ? A.courseName(c) : '', prog: c && A.courseProgress ? A.courseProgress(c) : 0, last: last ? 'Buổi ' + last.no + ': ' + last.title : '', tests, odds: od && od.pct ? od.tg + ' ' + od.pct + '%' : '', weak, streak: A.store && A.store.streak ? +A.store.streak() || 0 : 0 };
+    } catch (e) { return null; }
+  };
   const both = (fn, act, p) => { const r = mut(fn); if (api()) send(act, typeof p === 'function' ? p(r) : p); return r; };
   const bonus = () => ((api() ? read() : load()).cred || []).filter((c) => c.me).reduce((t, c) => t + (+c.n || 0), 0);
 
@@ -297,9 +311,9 @@
       if (mine(d)) return { err: tx('eQueued') };
       const max = +cfg().maxQueue || 0, n = d.list.filter((e) => e.status === 'wait').length;
       if (max && n >= max) return { err: tx('eFull', { n: max }) };
-      const e = { id: nid(d, 'q'), me: true, name: meName(), skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || null, want: q.want || '', kind: 'live', status: 'wait', at: Date.now(), calls: 0 };
+      const e = { id: nid(d, 'q'), me: true, name: meName(), skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || null, prof: prof(), want: q.want || '', kind: 'live', status: 'wait', at: Date.now(), calls: 0 };
       d.list.push(e); return { ok: e };
-    }, 'join', (r) => (r.ok ? { skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || '', want: q.want || '' } : null)),
+    }, 'join', (r) => (r.ok ? { skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || '', prof: r.ok.prof || '', want: q.want || '' } : null)),
     /* Đổi phòng khi đang chờ: một lần, xếp lại cuối hàng của phòng mới (want '' = phòng nào trống trước) */
     moveRoom: (id, want) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && e.status === 'wait' && !e.moved) { e.want = want || ''; e.moved = true; e.at = Date.now(); } return e; }, 'move', { id, want: want || '' }),
     ask: (q) => both((d) => { const a = { id: nid(d, 'a'), me: true, name: meName(), skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || null, trial: !!q.trial, at: Date.now(), from: q.from || 'text', status: 'new' }; d.asks.push(a); return a; }, 'ask', { skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || '', trial: q.trial ? '1' : '', from: q.from || 'text' }),
@@ -341,6 +355,11 @@
     }, 'credit', { id: entry, n: n || 1, why: why || '', by: by || '' }),
     end: (id, why) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && e.status === 'in') finish(d, e, why); return e; }, 'end', { id }),
     /* Mentor (trang quản trị) */
+    /* Ghi chú riêng, đánh giá nhanh (1–5), nhãn, lời dặn và tài liệu gửi học viên cho một lượt: f = {note, rate, tags, tip, docs:[{t,u}]} */
+    turnNote: (id, f) => both((d) => { const e = d.list.concat(d.hist).find((x) => x.id === id); if (e) { Object.assign(e, f, { noteBy: myName(), noteAt: Date.now() }); if ('tags' in f && !Array.isArray(f.tags)) e.tags = String(f.tags || '').split(',').map((s) => s.trim()).filter(Boolean); } return e; }, 'turnnote', Object.assign({ id, by: myName() }, f, 'tags' in f ? { tags: Array.isArray(f.tags) ? f.tags.join(',') : f.tags } : {})),
+    /* Mọi lượt của cùng một học viên (theo sid ở máy chủ, bản demo theo tên), mới nhất trước */
+    turnsOf: (e) => { const d = read(false), k = (x) => (x.sid ? 's' + x.sid : 'n' + String(x.name || '').trim().toLowerCase()); return e ? d.list.concat(d.hist).filter((x) => x.id !== e.id && k(x) === k(e)).sort((a, b) => (b.endAt || b.at) - (a.endAt || a.at)) : []; },
+    asksOf: (e) => { const d = read(false), n = String((e && e.name) || '').trim().toLowerCase(); return e ? d.asks.filter((a) => (e.sid && a.sid ? a.sid === e.sid : String(a.name || '').trim().toLowerCase() === n)).sort((a, b) => b.at - a.at) : []; },
     callNext: (roomId) => both((d) => callNext(d, roomId), 'next', { room: roomId }),
     callTo: (id, roomId) => both((d) => { const e = d.list.find((x) => x.id === id); if (!e || e.status !== 'wait' || d.list.some((x) => x.room === roomId && ['in', 'call'].includes(x.status))) return null; e.status = 'call'; e.room = roomId; e.calls = (e.calls || 0) + 1; e.callAt = Date.now(); return e; }, 'callto', { id, room: roomId }),
     remove: (id) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && ['wait', 'call'].includes(e.status)) { e.status = 'skip'; e.endAt = Date.now(); e.endWhy = 'mentor'; } return e; }, 'remove', { id }),
