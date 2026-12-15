@@ -18,7 +18,9 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
   check(/Cả bài/.test(await p.locator('[data-rlq="0"] .rl-chip').innerText()), 'practice: câu ý chính ghi "Cả bài"');
   await p.click('[data-flag="2"]'); await p.waitForTimeout(150);
   check(await p.locator('.mk-nav .mk-q.fl').count() === 1 && await p.locator('[data-flag="2"][aria-pressed="true"]').count() === 1, 'practice: đánh dấu câu 3 hiện trên thanh số câu');
-  await p.click('[data-q="0:1"]'); await p.waitForTimeout(150);
+  /* chọn đúng đáp án câu 1 theo dữ liệu đề (thứ tự phương án có thể đổi khi soạn lại đề) */
+  const a0 = await p.evaluate(() => App.PRACTICE.find((x) => x.id === 'reading-1').qs[0].a);
+  await p.click(`[data-q="0:${a0}"]`); await p.waitForTimeout(150);
   check(await p.locator('.mk-nav .mk-q').first().evaluate((e) => e.classList.contains('good')), 'practice: câu 1 đúng → ô số 1 xanh');
   check(await p.locator('.rl-hi').count() === 0, 'practice: câu ý chính không làm sáng đoạn nào');
   await p.click('[data-rlnav="4"]'); await p.waitForTimeout(500);

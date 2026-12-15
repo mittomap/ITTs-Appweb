@@ -74,7 +74,7 @@
   const progressBar = (r) => {
     if (r.status === 'cancelled') return `<p class="er-side">${tag('cancelled')}</p>`;
     const cur = r.status === 'fix' ? 0 : MAIN.indexOf(r.status);
-    return `<ol class="er-steps" aria-label="Tiến trình hồ sơ">${MAIN.map((id, i) => `<li class="${i < cur ? 'done' : i === cur ? 'cur' : ''}"${i === cur ? ' aria-current="step"' : ''}><i>${i < cur ? A.icon.check(12) : i + 1}</i><span>${esc(ST[id].name)}</span></li>`).join('')}</ol>${r.status === 'fix' ? `<p class="er-side">${tag('fix')}</p>` : ''}`;
+    return `<ol class="er-steps" aria-label="Tiến trình hồ sơ" tabindex="0">${MAIN.map((id, i) => `<li class="${i < cur ? 'done' : i === cur ? 'cur' : ''}"${i === cur ? ' aria-current="step"' : ''}><i>${i < cur ? A.icon.check(12) : i + 1}</i><span>${esc(ST[id].name)}</span></li>`).join('')}</ol>${r.status === 'fix' ? `<p class="er-side">${tag('fix')}</p>` : ''}`;
   };
   const regCard = (r) => {
     const c = center(r.center) || {}, d = A.regExamDate(r), s = session(r.session);

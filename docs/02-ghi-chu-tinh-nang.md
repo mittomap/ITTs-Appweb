@@ -64,6 +64,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 ### 3. Luyện tập theo kỹ năng
 - **Mô tả:** Đề rút gọn Đọc, Nghe, Viết, Nói (APTIS thêm **Core**: ngữ pháp, từ vựng); làm có bấm giờ hoặc không bấm giờ (`/khong-bam-gio`); Nghe nghe một lần khi bấm giờ (APTIS ghi chú được nghe tối đa 2 lần); Viết có tiêu chí và bài mẫu; Nói có đồng hồ chuẩn bị / nói và câu trả lời mẫu (trường `sample` của từng phần).
 - **Chia theo kỳ thi và khóa:** hàng nút VSTEP / APTIS (mặc định theo kỳ thi của khóa đang học), rồi lọc kỹ năng; đề xếp thành nhóm theo khóa (trường `course`, thiếu thì suy theo kỳ thi + trình độ, giống trang soạn), khóa đang học lên đầu. Đề APTIS và VSTEP A2 không quy đổi bậc VSTEP, không tính vào thống kê dạng câu và Luyện nhanh (`A.isV35`).
+- **Gọn trên điện thoại (16/12/2026):** ở bộ lọc Tất cả, mỗi khóa chỉ hiện vài đề đầu (điện thoại 3, máy tính 6), nút **Xem đủ N đề** / **Thu gọn** như danh sách buổi ở trang khóa học. Lọc theo một kỹ năng thì hiện hết.
 - **Hiện có:** VSTEP B1 15 đề, B2 6, Luyện đề 8, A2 7; APTIS A2 10, B1 11, B2 11 (khóa B1 Fast Track dùng chung bộ B1). Đường dẫn Core: `#/luyen-tap/core/<mã đề>`.
 - **File chính:** `src/js/views/practice.js`, dữ liệu `src/js/data/practice.js`, `practice2.js`, `extra.js`, `practice-aptis.js` (APTIS + VSTEP A2).
 - **Dữ liệu:** bài làm dở `localStorage['itts-exam-<mã đề>']` (thêm `-l` khi không bấm giờ), lựa chọn bấm giờ `itts-timer-per`, kết quả `S.tests` (50 bài gần nhất).
@@ -267,6 +268,12 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 ### 21. Nhắc tải lại khi có bản mới
 - **Mô tả:** So phiên bản đang chạy với `version.json` mỗi 5 phút và khi quay lại tab; có bản mới thì nhắc, đang làm bài dở thì hỏi trước.
 - **File chính:** `src/js/update.js`.
+
+### 21b. Rà soát 16/12/2026 (trải nghiệm, truy cập)
+- Lời chào trang chủ lấy số phút một buổi theo khóa đang học: `UI_TEXT.heroNote` có biến `{phut}` (trước ghi cứng 45 phút trong khi khóa B1 khoảng 55 phút).
+- Lịch sử mua trên điện thoại: mỗi dòng có nhãn (Gói, Đã trả, Hạn dùng, Trạng thái), bỏ dòng "–" khi không có mã giới thiệu.
+- Màu chữ cam, vàng đậm hơn cho đủ tương phản 4.5:1 (số chuỗi ngày, XP, nhãn "Đang học", nhãn Writing, cảnh báo lộ trình): biến `--amb`, `--orgI` trong `src/css/app.css`. Mục đang khóa vẫn làm mờ theo thiết kế anh chọn.
+- Thanh bước của hồ sơ đăng ký thi cuộn ngang được bằng bàn phím.
 
 ### 22. Mở app nhanh: màn mở app, tải sau nội dung khóa phụ (16/12/2026)
 - **Mô tả:** `index.html` hiện logo ngay khi trang vừa tải (trước đây màn trắng tới khi tải xong toàn bộ JS). Nội dung từng trang của các buổi thuộc khóa phụ (VSTEP A2, B2, Luyện đề, các khóa APTIS) không nằm trong gói đầu mà tải ngầm ngay sau khi trang đầu hiện. Vào học một buổi khóa phụ trước khi tải xong thì thấy màn chờ "Đang mở bài học…" vài giây; mạng lỗi thì có nút Thử lại.

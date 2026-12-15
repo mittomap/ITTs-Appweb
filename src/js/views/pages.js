@@ -76,7 +76,7 @@
       return `
       <section class="hero bd-hero">
         <div><div class="eyebrow">${greet()}, ${esc(name)}</div>${A.titles ? A.titles.chip() : ''}<h2>${esc((A.UI_TEXT || {}).heroTitle || 'Hôm nay học gì? Bấm vào là đi')}</h2>
-          <p>${esc((A.UI_TEXT || {}).heroNote || '')} Khóa đang học: ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}${days != null && days >= 0 ? `, còn ${days} ngày đến ngày thi` : ''}.</p>
+          <p>${esc(((A.UI_TEXT || {}).heroNote || '').replace('{phut}', A.lessonMins ? A.lessonMins(A.MAIN_COURSE) : 45))} Khóa đang học: ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}${days != null && days >= 0 ? `, còn ${days} ngày đến ngày thi` : ''}.</p>
           <div class="acts"><a class="btn b-r" data-tour-at="resume" href="${A.url.lesson(ns.id)}">${ss.started ? 'Học tiếp' : 'Bắt đầu'} Buổi ${ns.no} →</a><a class="btn b-o" href="#/luyen-tap">Luyện tập</a></div></div>
         <div class="bd-stage" data-tour-at="buddy"><div class="bd-stage-top">${cam('hi', 112)}<p class="bd-bub">${A.buddyName()}: ${A.line('hi', new Date().getDate())}</p></div>${A.buddyChips('stage')}<a class="b-link bd-more" href="#/ho-so/ban-dong-hanh">Xem phong cách từng bé ›</a></div>
       </section>
@@ -87,7 +87,7 @@
       <div class="grid g-3">
         <div class="card pad goal"><div class="ring" style="--p:${gp};width:64px;height:64px"><span style="width:52px;height:52px">${gp}%</span></div><div><div class="eyebrow">Mục tiêu hôm nay</div><b style="font-size:20px">${today}/${goal} XP</b><p class="muted" style="font-size:13px">${gp >= 100 ? 'Xong mục tiêu rồi, quá đỉnh!' : 'Làm thêm vài hoạt động là đạt.'}</p></div></div>
         <div class="card pad goal"><span class="ico" style="background:#FFE8DC;color:var(--org);width:64px;height:64px;border-radius:50%">${icon.flame(30)}</span><div><div class="eyebrow">Chuỗi ngày học</div><b style="font-size:20px">${store.streak()} ngày</b><p class="muted" style="font-size:13px">Học mỗi ngày để giữ lửa.</p></div></div>
-        <div class="card pad goal"><span class="ico" style="background:#FFF4E0;color:#B26A00;width:64px;height:64px;border-radius:50%">${icon.bolt(30)}</span><div><div class="eyebrow">Tổng điểm kinh nghiệm</div><b style="font-size:20px">${st.xp} XP</b><p class="muted" style="font-size:13px">Đúng liên tiếp 3 câu được thưởng combo.</p></div></div>
+        <div class="card pad goal"><span class="ico" style="background:#FFF4E0;color:#975A00;width:64px;height:64px;border-radius:50%">${icon.bolt(30)}</span><div><div class="eyebrow">Tổng điểm kinh nghiệm</div><b style="font-size:20px">${st.xp} XP</b><p class="muted" style="font-size:13px">Đúng liên tiếp 3 câu được thưởng combo.</p></div></div>
       </div>
       <section class="stack">
         <div class="sec-h"><h2>Khóa học của bạn</h2><a class="muted" style="font-size:14px" href="#/khoa-hoc">Xem tất cả</a></div>
@@ -330,7 +330,7 @@
         <section class="stack"><div class="sec-h"><h2>Thói quen học</h2><span class="muted" style="font-size:13px">Chung cho mọi khóa</span></div>
           <div class="kpis">
             <button class="card kpi kpi-btn" data-streak><small>Chuỗi ngày học <span class="kpi-ic" style="color:var(--org)">${icon.flame(14)}</span></small><b>${store.streak()} ngày</b><small>Bấm để xem lịch</small></button>
-            <button class="card kpi kpi-btn" data-xp><small>XP hôm nay <span class="kpi-ic" style="color:#B26A00">${icon.bolt(14)}</span></small><b>${store.todayXP()}/${A.dailyGoal(st.profile)}</b><small>Tổng ${st.xp} XP · bấm để xem</small></button>
+            <button class="card kpi kpi-btn" data-xp><small>XP hôm nay <span class="kpi-ic" style="color:#975A00">${icon.bolt(14)}</span></small><b>${store.todayXP()}/${A.dailyGoal(st.profile)}</b><small>Tổng ${st.xp} XP · bấm để xem</small></button>
           </div>
           <section class="card pad stack"><h3 style="font-size:16px;margin:0">XP 7 ngày qua</h3>
             <div class="week" role="img" aria-label="Biểu đồ XP 7 ngày">${days.map((d) => `<div><span>${d.v || ''}</span><i class="${d.v ? '' : 'zero'}" style="height:${Math.max(3, d.v / max * 100)}%"></i><small>${d.l}</small></div>`).join('')}</div></section>${A.pace ? A.pace.card() : ''}</section>

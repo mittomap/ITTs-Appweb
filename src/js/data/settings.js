@@ -414,7 +414,7 @@
   /* Chữ trên giao diện: lời chào Trang chủ, nhãn gói nên chọn (trang mua, gia hạn) */
   A.UI_TEXT = {
     heroTitle: 'Hôm nay học gì? Bấm vào là đi',
-    heroNote: 'Mỗi buổi chừng 45 phút, từng phần ngắn đi lần lượt.',
+    heroNote: 'Mỗi buổi chừng {phut} phút, từng phần ngắn đi lần lượt.', /* {phut}: số phút một buổi của khóa đang học */
     lessonLoading: 'Đang mở bài học…',
     lessonLoadFail: 'Chưa tải được bài học. Kiểm tra mạng rồi thử lại.',
     lessonLoadRetry: 'Thử lại',

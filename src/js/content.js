@@ -63,6 +63,8 @@
     if (k === 'CONTACT') Object.keys(def).forEach((r) => { const x = v[r]; if (x == null || x === '' || (r === 'hotline' && /^0907\s?345\s?178$|^090 7345178$/.test(String(x).trim()))) v[r] = clone(def[r]); });
     /* Hỏi Mentor: tên mentor lấy theo phòng Zoom (15/12/2026), bỏ danh sách mentor nhập tay và mentor gắn với phòng trong bản đã lưu */
     if (k === 'MENTOR_ROOM') { delete v.mentors; if (isA(v.rooms)) { v.rooms.forEach((r) => { if (isO(r)) { delete r.mentor; delete r.live; } }); v.rooms = v.rooms.filter((r) => !(r && ((r.id === 'p3' && r.name === 'Phòng đặc biệt') || (r.id === 'p4' && r.name === 'Phòng ngoài giờ')))); /* chỉ còn Phòng 1, Phòng 2: phòng mở khi có Mentor trực */ } }
+    /* 16/12/2026: lời chào ghi cứng 45 phút, nay theo số phút của khóa đang học ({phut}) */
+    if (k === 'UI_TEXT' && isO(v) && v.heroNote === 'Mỗi buổi chừng 45 phút, từng phần ngắn đi lần lượt.') { v = clone(v); v.heroNote = 'Mỗi buổi chừng {phut} phút, từng phần ngắn đi lần lượt.'; }
     if (k === 'UPSELL' || k === 'EARLY' || k === 'CONSULT' || k === 'MENTOR_ROOM') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
     /* Chữ trên trang Hỏi Mentor: bản đã lưu thiếu dòng mới thì lấy chữ mặc định */
     if (k === 'MENTOR_ROOM' && !String(v.api || '').trim() && def.api) v.api = def.api;

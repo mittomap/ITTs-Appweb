@@ -101,7 +101,7 @@ window.App = window.App || {};
   A.skillMeta = {
     listening: { name: 'Nghe', en: 'Listening', icon: 'ear', tag: 't-blu', color: '#1D4ED8', tint: 'var(--bluT)' },
     reading: { name: 'Đọc', en: 'Reading', icon: 'read', tag: 't-pur', color: '#5B2DB3', tint: 'var(--purT)' },
-    writing: { name: 'Viết', en: 'Writing', icon: 'pen', tag: 't-amb', color: '#B26A00', tint: 'var(--ambT)' },
+    writing: { name: 'Viết', en: 'Writing', icon: 'pen', tag: 't-amb', color: '#975A00', tint: 'var(--ambT)' },
     speaking: { name: 'Nói', en: 'Speaking', icon: 'mic', tag: 't-red', color: '#E11D2A', tint: 'var(--redT)' }
   };
   /* Core (Ngữ pháp & Từ vựng) chỉ có ở APTIS: để riêng, không lẫn vào 4 kỹ năng VSTEP; A.skMeta lấy được cả hai */

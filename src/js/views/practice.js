@@ -8,7 +8,7 @@
   /* Kỳ thi mặc định: kỳ thi của khóa đang học */
   const mainExam = () => { const c = A.findCourse(A.MAIN_COURSE); return (c && c.exam) || 'VSTEP'; };
   A.views.practice = () => {
-    let filter = 'all', ex = mainExam();
+    let filter = 'all', ex = mainExam(); const openG = new Set(); /* khóa đang mở hết đề */
     /* Mỗi đề một ô tích riêng; lựa chọn gần nhất chỉ làm mặc định ban đầu cho các đề chưa chạm tới */
     const per = timerMap();
     const tOn = (id) => per[id] === 1;
@@ -26,17 +26,20 @@
         const cids = A.COURSES.map((c) => c.id).filter((id) => list.some((t) => A.courseOfT(t) === id)).sort((x, y) => (x === A.MAIN_COURSE ? -1 : y === A.MAIN_COURSE ? 1 : 0));
         const rest = list.filter((t) => !cids.includes(A.courseOfT(t)));
         const card = (t) => { const m = A.skMeta(t.skill), b = best(t.id); return `<article class="test-card"><div class="row" style="align-items:flex-start"><span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](20)}</span><span class="tag t-gray">${icon.clock(13)} ${t.mins} phút</span></div><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p><div class="meta"><span class="tag ${m.tag}">${m.name}</span>${A.diffTag(t.level)}${b >= 0 ? `<span class="tag t-grn">Cao nhất ${b.toFixed(1)}</span>` : ''}</div><div class="tc-acts"><button class="btn btn-sm b-r" data-start="${t.id}">Bắt đầu</button><label class="tc-timer" data-tour-at="timer" title="Tích để tính giờ ${t.mins} phút, nộp bài mới xem đáp án"><input type="checkbox" data-timer="${t.id}" ${tOn(t.id) ? 'checked' : ''}><span>Bộ đếm</span></label></div></article>`; };
-        const group = (title, sub, L) => `<section class="stack" style="--n:${Math.max(1, Math.min(L.length, 3))}"><div class="sec-h"><h2>${esc(title)}</h2><span class="muted" style="font-size:14px">${sub}${L.length} đề</span></div><div class="grid g-auto">${L.map(card).join('')}</div></section>`;
+        /* Xem Tất cả: mỗi khóa hiện vài đề đầu (điện thoại 3, máy tính 6), bấm Xem đủ để mở hết, giống danh sách buổi ở trang khóa học */
+        const cap = matchMedia('(max-width: 700px)').matches ? 3 : 6;
+        const group = (title, sub, L, gid) => { const all = filter !== 'all' || openG.has(gid) || L.length <= cap + 1, S = all ? L : L.slice(0, cap);
+          return `<section class="stack" style="--n:${Math.max(1, Math.min(L.length, 3))}"><div class="sec-h"><h2>${esc(title)}</h2><span class="muted" style="font-size:14px">${sub}${L.length} đề</span></div><div class="grid g-auto">${S.map(card).join('')}</div>${filter === 'all' && L.length > cap + 1 ? `<button class="btn b-o btn-sm" data-allg="${esc(gid)}" style="align-self:center">${all ? 'Thu gọn' : `Xem đủ ${L.length} đề`}</button>` : ''}</section>`; };
         const intros = ['Đề rút gọn theo đúng dạng bài thi APTIS: Core (ngữ pháp, từ vựng), Đọc, Nghe, Viết, Nói. Core, Đọc và Nghe được chấm ngay; Viết và Nói có bài mẫu và tiêu chí tự chấm.',
           'Đề rút gọn theo đúng dạng bài thi. Đọc và Nghe được chấm ngay, quy đổi thang 10. Viết và Nói có bài mẫu và tiêu chí tự chấm.'];
         return `<section class="course-hero"><div><span class="tag t-red">${icon.test(14)} Luyện tập</span><h2>Luyện tập ${esc(ex)} theo kỹ năng</h2>${A.keepH(ex === 'APTIS' ? 0 : 1, intros)}<p class="pr-modes">Mặc định không bấm giờ, xem đáp án và giải thích ngay sau mỗi câu. Tích <b>Bộ đếm</b> nếu muốn tính giờ như đi thi.</p></div>${cam('happy', 96)}</section>
         ${exams.length > 1 ? `<div class="filters" role="group" aria-label="Chọn kỳ thi">${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e} <small>${A.PRACTICE.filter((t) => A.examOf(t) === e).length}</small></button>`).join('')}</div>` : ''}
         <div class="row c-tabs"><div class="filters" role="group" aria-label="Lọc theo kỹ năng">${[['all', 'Tất cả']].concat(sks.map((k) => [k, A.skMeta(k).name])).map((f) => `<button data-filter="${f[0]}" aria-pressed="${filter === f[0]}">${f[0] !== 'all' ? icon[A.skMeta(f[0]).icon](15) : ''}${f[1]} <small>${inEx.filter((t) => f[0] === 'all' || t.skill === f[0]).length}</small></button>`).join('')}</div>${A.wbook ? `<a class="btn btn-sm b-o ws-link" href="${A.url.practiceWrong()}">${icon.redo(15)} Sổ câu sai${A.wbook.count('p') ? ` <i>${A.wbook.count('p')}</i>` : ''}</a>` : ''}</div>
         ${ex === 'VSTEP' ? A.practiceTop() : ''}
-        <div class="grp-flow">${cids.map((id) => group(A.courseName(A.findCourse(id)), id === A.MAIN_COURSE ? 'Khóa đang học · ' : '', list.filter((t) => A.courseOfT(t) === id))).join('')}${rest.length ? group('Dùng chung', '', rest) : ''}</div>
+        <div class="grp-flow">${cids.map((id) => group(A.courseName(A.findCourse(id)), id === A.MAIN_COURSE ? 'Khóa đang học · ' : '', list.filter((t) => A.courseOfT(t) === id), id)).join('')}${rest.length ? group('Dùng chung', '', rest, '_') : ''}</div>
         ${!list.length ? `<div class="card empty">${cam('think', 72)}<p>Chưa có đề ${esc(ex)} cho kỹ năng này.</p></div>` : ''}`;
       },
-      onClick(b) { if (b.dataset.ex) { ex = b.dataset.ex; return true; } if (b.dataset.filter) { filter = b.dataset.filter; return true; } if (b.dataset.start) { location.hash = A.url.exam(b.dataset.start, !tOn(b.dataset.start)); } },
+      onClick(b) { if (b.dataset.allg) { const g = b.dataset.allg; if (openG.has(g)) openG.delete(g); else openG.add(g); return true; } if (b.dataset.ex) { ex = b.dataset.ex; return true; } if (b.dataset.filter) { filter = b.dataset.filter; return true; } if (b.dataset.start) { location.hash = A.url.exam(b.dataset.start, !tOn(b.dataset.start)); } },
       onChange(e) { const id = e.target.dataset && e.target.dataset.timer; if (id) { if (e.target.checked) per[id] = 1; else delete per[id]; localStorage.setItem('itts-timer-per', JSON.stringify(per)); } }
     };
   };
