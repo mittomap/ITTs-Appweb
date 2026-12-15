@@ -251,6 +251,13 @@
       guard() { const e = A.mq.mine(A.mq.read()); return e && e.status === 'in' ? T('guardIn') : null; },
       /* Mỗi giây (src/js/mentorq.js): trạng thái đổi thì vẽ lại, không thì chỉ cập nhật số đếm */
       tickMq(d) {
+        /* Mentor bấm Xong lượt: app tự rời Zoom thay học viên (không để Zoom hiện thông báo bị mời ra) rồi hiện popup kết thúc lượt của app */
+        if (zmode === 'sdk' && !joining) { const L = A.mq.lastMine(d); if (L && !['wait', 'call', 'in'].includes(L.status)) {
+          zreset(); A.mq.zoom.leave(); A.rerenderView();
+          const r = A.mq.rooms().find((x) => x.id === L.room) || {};
+          A.dialog({ title: T(L.status === 'done' ? 'doneTitle' : 'skipTitle'), html: `<p class="muted">${[L.status === 'done' ? H('nDone', { room: A.mq.roomLabel(r), time: A.mq.hm(L.endAt || Date.now()) }) : '', L.usedSession ? H('nDoneSes') : '', H('nAgain')].filter(Boolean).join(' ')}</p>`, art: A.cam ? A.cam('happy', 72) : '', ok: T('doneOk'), cls: 'dlg-sm' });
+          return;
+        } }
         const s = state(d); if (s !== sig) { A.rerenderView(); return; }
         const box = document.getElementById('mq-rooms'); if (box) box.innerHTML = roomsHTML(d);
         const je = document.querySelector('[data-mq-jest]'); if (je) { const E = A.mq.estimate(d, null, F.want || ''); je.textContent = E ? ' · ' + (E.mins ? T('rWait', { n: E.mins }) : T('wNow')) : ''; }
