@@ -95,6 +95,8 @@
     ['rOff', 'Phòng: nhãn ngoài giờ', 'Ngoài giờ'],
     ['rLiveOff', 'Phòng ngoài giờ: khi Mentor chưa vào ca', 'Sáng khi Mentor vào ca'],
     ['rLiveTag', 'Phòng ngoài giờ: nhãn khi chưa có Mentor', 'Chưa có Mentor'],
+    ['loading', 'Màn chờ khi đang tải phòng Mentor từ máy chủ', 'Đang tải phòng Mentor…'],
+    ['stOnLive', 'Giờ trực: nhãn khi chỉ có phòng ngoài giờ đang mở', 'Mentor đang trực'],
     ['liveSlot', 'Giờ trực: tên ca khi chỉ có phòng ngoài giờ đang mở', 'Mentor đang trực ngoài giờ'],
     ['stLive', 'Giờ trực: dòng khi chỉ có phòng ngoài giờ đang mở · {rooms} = tên phòng', 'Mentor đang trực ở {rooms}, vào hàng chờ được ngay'],
     ['stLiveRooms', 'Giờ trực: nhắc phòng ngoài giờ · {rooms} = tên phòng', '{rooms} mở bất cứ lúc nào Mentor vào ca'],

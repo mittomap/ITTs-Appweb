@@ -57,7 +57,7 @@
     if (PROBE.u === u && (PROBE.st === 'ok' || PROBE.st === 'wait' || Date.now() - PROBE.at < 300000)) return;
     Object.assign(PROBE, { u, st: 'wait', at: Date.now() });
     fetch(u + (u.includes('?') ? '&' : '?') + 'action=mentor_ping').then((r) => r.json()).then((j) => !!(j && j.ok && 'zoom' in j && 'key' in j)).catch(() => false)
-      .then((ok) => { if (PROBE.u !== u) return; PROBE.st = ok ? 'ok' : 'no'; PROBE.at = Date.now(); if (ok) RS = {}; subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); });
+      .then((ok) => { if (PROBE.u !== u) return; PROBE.st = ok ? 'ok' : 'no'; PROBE.at = Date.now(); if (ok) { RS = {}; setTimeout(() => poll(true), 0); } subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); });
   };
   const api = () => { const u = url(); if (!u) return ''; if (PROBE.u !== u || PROBE.st !== 'ok') { probe(); return ''; } return u; };
   /* Trạng thái máy chủ cho admin: '' chưa điền, 'wait' đang hỏi, 'no' máy chủ chưa có mã Hỏi Mentor, 'ok' đã nối */
@@ -279,6 +279,8 @@
 
   A.mq = {
     KEY, FORCE, cfg, slots, rooms, roomOpen, isLive, liveOn, liveNow, setLive, liveBeat, hb: () => HB, hbSet: (r) => { HB = r || ''; }, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, nextTxt, dayTxt, tx, todaySlots, right, estimate, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
+    /* Đang tải: có máy chủ mà chưa biết máy chủ có trả lời không, hoặc chưa nhận bản hàng chờ đầu tiên. Lúc này không hiện phòng mẫu trong cài đặt */
+    loading: () => { const s = srv(); if (s === 'wait') return true; if (s !== 'ok') return false; read(); return !RS.at && !Array.isArray(RS.ready); },
     roomsOff, api, url, srv, poll, send, uid, meName, onSync: (f) => subs.push(f), net: () => RS, AKEY,
     setForce: (v) => { try { if (v) localStorage.setItem(FORCE, v); else localStorage.removeItem(FORCE); } catch (e) { /* bỏ qua */ } },
     /* Học viên xếp hàng (kind live) hoặc gửi câu hỏi bằng chữ (kind text) */

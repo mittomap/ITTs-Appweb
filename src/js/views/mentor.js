@@ -78,7 +78,7 @@
     const C = () => A.mq.cfg();
     /* Ô thời hạn gói (Còn n buổi...) chỉ hiện khi học viên đã có hoặc từng có gói Mentor */
     const hasPkg = () => { const M = A.mentor ? A.mentor() : null; return !!(M && (M.total || M.unl || M.pend)); };
-    const state = (d) => { const e = A.mq.mine(d), L = A.mq.lastMine(d), R = A.mq.right(); return [e ? e.id + e.status + e.calls + (e.want || '') + (e.moved ? 1 : 0) : '', zmode, joining, (d.cred || []).length, JSON.stringify(A.mq.net().rooms || {}), A.mq.nowSlot() ? 1 : 0, R.ok ? 1 : 0, R.text ? 1 : 0, R.pend, L ? L.id + L.status : '', d.asks.filter((a) => a.me && a.status === 'ans').length, editing, JSON.stringify(A.mq.dev()), A.mq.rooms().map((r) => r.id).join(',')].join('|'); };
+    const state = (d) => { const e = A.mq.mine(d), L = A.mq.lastMine(d), R = A.mq.right(); return [e ? e.id + e.status + e.calls + (e.want || '') + (e.moved ? 1 : 0) : '', zmode, joining, (d.cred || []).length, JSON.stringify(A.mq.net().rooms || {}), A.mq.nowSlot() ? 1 : 0, R.ok ? 1 : 0, R.text ? 1 : 0, R.pend, L ? L.id + L.status : '', d.asks.filter((a) => a.me && a.status === 'ans').length, editing, JSON.stringify(A.mq.dev()), A.mq.rooms().map((r) => r.id).join(','), A.mq.loading() ? 1 : 0, A.mq.liveNow().join()].join('|'); };
 
     /* ---------- Giờ trực và các phòng ---------- */
     const statusLine = () => {
@@ -86,7 +86,7 @@
       if (C().on === false) return `<span class="tag t-gray">${H('stPaused')}</span><span class="muted">${H('stPausedText')}</span>`;
       const LR = A.mq.rooms().filter((r) => A.mq.isLive(r)), lname = (L) => L.map((r) => A.mq.roomLabel(r)).join(', ');
       const daily = (sl.length ? ' · ' + H('stDaily', { s: sl.join(', ') }) : '') + (LR.length ? ' · ' + H('stLiveRooms', { rooms: lname(LR) }) : '');
-      if (S && S.live) return `<span class="tag t-grn">${icon.video(14)} ${H('stOn')}</span><span class="muted">${H('stLive', { rooms: lname(LR.filter((r) => S.rooms.includes(r.id))) })}${daily}</span>`;
+      if (S && S.live) return `<span class="tag t-grn">${icon.video(14)} ${H('stOnLive')}</span><span class="muted">${H('stLive', { rooms: lname(LR.filter((r) => S.rooms.includes(r.id))) })}${daily}</span>`;
       return S ? `<span class="tag t-grn">${icon.video(14)} ${H('stOn')}</span><span class="muted">${H('stUntil', { slot: S.slot.name || 'Ca trực', time: S.forced ? T('demoDay') : A.mq.hm(S.end) })}${daily}</span>`
         : `<span class="tag t-amb">${icon.clock(14)} ${H('stOff')}</span><span class="muted">${N ? H('stReopen', { time: A.mq.hm(N.start), day: A.mq.dayTxt(N.start) }) : H('stNone')}${daily}</span>`;
     };
@@ -239,6 +239,8 @@
       title: T('title'), edit: () => '#/khung-gio-mentor',
       html() {
         const d = A.mq.read(); sig = state(d); if (zhost) setTimeout(zattach, 0);
+        /* Đang tải từ máy chủ: chỉ hiện màn chờ, không hiện phòng mẫu (Phòng 1, Phòng 2…) rồi mới đổi sang phòng thật */
+        if (A.mq.loading()) return `<section class="card empty mq-load" data-tour-at="mq-status" aria-busy="true">${A.cam('think', 72)}<p class="muted">${H('loading')}</p></section>`;
         if (d.asks.some((a) => a.me && a.status === 'ans' && !a.seen)) setTimeout(() => A.mq.seenAll(), 0);
         return `<section class="card pad stack mq-head" data-tour-at="mq-status"><div class="v-head">${A.cam('hi', 72)}<div><div class="eyebrow">${H('eyebrow')}</div><h2 style="font-size:24px">${H('title')}</h2><p class="muted">${esc(C().intro || '')}</p></div></div>
           ${A.mentorLimits && hasPkg() ? A.mentorLimits() : ''}<div class="mq-now">${statusLine()}</div><div class="mq-rooms" id="mq-rooms" data-tour-at="mq-rooms">${roomsHTML(d)}</div></section>
