@@ -215,6 +215,13 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 - Đổi chữ trên trang Hỏi Mentor, hộp Hỏi Mentor câu này, thanh báo đến lượt: Khung giờ & phòng Mentor › Chữ trên trang Hỏi Mentor (bấm để mở, mỗi dòng có nhãn nói chữ đó hiện ở đâu; giữ nguyên `{n}`, `{time}`, `{room}`... vì app tự điền). Chữ trên nút hỏi trong bài: `qBtn`; gợi ý trong ô hỏi nhanh: `qPh`; lời mời mua gói trong hộp hỏi: `qBuy`; số câu hỏi thử cho người chưa có gói trả phí (tính cả Hỏi thêm): `freeAsks`; hạn dùng buổi Mentor: `validMonths` (tháng). Hoặc bật Sửa trực tiếp tại giao diện rồi bấm "Sửa" trên hộp hỏi.
 - Bản demo chưa có máy chủ: hàng chờ chỉ chung giữa app và admin mở trên cùng một trình duyệt. Luật và việc nối máy chủ, Zoom: [07 Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md).
 
+### Cỡ hiển thị trên máy tính (CSS zoom)
+
+- `A.applyUiZoom()` (src/js/util.js) đặt `zoom` trên thẻ `html` theo `A.DISPLAY.uiZoom` (admin: Cài đặt app › Cỡ hiển thị) khi màn rộng từ 1024px; gọi ở mỗi lần vẽ trang (app.js `render`, admin.js `render`) và khi cửa sổ qua lại mốc 1024px.
+- Dưới zoom có 2 hệ đo: `getBoundingClientRect`, `scrollY`, `innerWidth/innerHeight`, `clientX`, `scrollHeight` của trang là px màn hình; giá trị ghi vào `style` (left, top, width, minHeight), `offsetWidth/Height`, `scrollTop` của khung cuộn bên trong là px trang. Đổi: px trang = px màn hình / `A.zf()`.
+- Code mới đặt vị trí theo số đo (popup bám nút, kéo đổi độ rộng, tour) phải chia `A.zf()` trước khi ghi vào style; xem mẫu trong tour.js (`unionRect`), studio.js (`placeMenu`), navgrip.js.
+- vh, vw trong CSS cũng bị nhân zoom nên viết `calc(100vh * var(--vf, 1))`; `--vf` do `applyUiZoom` đo thật và đặt (1 khi không thu). Không dùng vh trần trong CSS mới.
+
 ## 9. Xử lý sự cố: cache, trang trắng
 
 | Hiện tượng | Nguyên nhân thường gặp | Cách xử lý |

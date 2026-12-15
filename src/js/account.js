@@ -365,7 +365,7 @@
       const st = [['app', 'session', false], ['mentor', 'session', false], ['mentor', 'month', false], ['module', 'session', false], ['app', 'session', true]];
       st.forEach(([t, m, c]) => (t === 'app' && !c ? (UN.length ? UN : [{}]).map((u) => u.key) : [ccid]).forEach((k) => { cur = t; mmode = m; consult = c && A.consultOn(); ccid = k; el.innerHTML = body(); H.push(el.scrollHeight); }));
       ({ cur, mmode, consult, ccid } = keep);
-      el.style.minHeight = Math.min(Math.max(...H), Math.round(innerHeight * 0.7)) + 'px'; fixed = true;
+      el.style.minHeight = Math.min(Math.max(...H), Math.round(innerHeight / (A.zf ? A.zf() : 1) * 0.7)) + 'px'; fixed = true;
     };
     const paint = () => {
       const el = document.getElementById('shop-body'); if (!el) return;

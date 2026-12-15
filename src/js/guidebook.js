@@ -97,7 +97,7 @@
     const a = t.querySelector('[aria-current=page]'); if (!a || t.dataset.gbsync === a.getAttribute('href')) return;
     t.dataset.gbsync = a.getAttribute('href');
     if (t.scrollHeight <= t.clientHeight + 2) return;
-    const top = a.getBoundingClientRect().top - t.getBoundingClientRect().top + t.scrollTop;
+    const top = (a.getBoundingClientRect().top - t.getBoundingClientRect().top) / (A.zf ? A.zf() : 1) + t.scrollTop;
     t.scrollTop = Math.max(0, top - (t.clientHeight - a.offsetHeight) / 2);
   });
   let gbSyncT = 0;

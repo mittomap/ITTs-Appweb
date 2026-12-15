@@ -16,6 +16,28 @@ window.App = window.App || {};
   A.dayKey = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   A.today = () => A.dayKey(new Date());
 
+  /* Cỡ hiển thị trên máy tính (admin: Cài đặt app › Cỡ hiển thị, A.DISPLAY.uiZoom, mặc định 90%): thu cả giao diện như khi thu nhỏ trình duyệt,
+     bằng CSS zoom trên thẻ html. Chỉ áp khi màn rộng từ 1024px; điện thoại, máy tính bảng dọc giữ 100%.
+     Dưới zoom, trình duyệt đo theo 2 hệ: getBoundingClientRect, scrollY, innerWidth/innerHeight, clientX là điểm ảnh màn hình;
+     còn giá trị ghi vào style (left, top, width…), offsetWidth/Height, scrollTop của khung cuộn bên trong là điểm ảnh của trang (đã nhân zoom).
+     Đổi qua lại bằng A.zf(): px trang = px màn hình / A.zf(). Đơn vị vh/vw trong CSS cũng bị nhân zoom, nên CSS dùng calc(100vh * var(--vf, 1)).
+     A.zf() đo thật (không suy từ cài đặt) để trình duyệt cũ không nhân zoom vào getBoundingClientRect vẫn đúng (khi đó trả 1). */
+  const DESK = typeof matchMedia === 'function' ? matchMedia('(min-width: 1024px)') : null;
+  let zf = 1;
+  A.zf = () => zf;
+  A.applyUiZoom = () => {
+    const de = document.documentElement; if (!de) return;
+    const want = DESK && DESK.matches ? Math.max(70, Math.min(110, Number((A.DISPLAY || {}).uiZoom) || 100)) / 100 : 1;
+    if (String(want) !== (de.style.zoom || '1')) de.style.zoom = want === 1 ? '' : String(want);
+    /* Đo lại: hộp 1000px trang hiện ra bao nhiêu px màn hình; 100vh hiện ra bao nhiêu so với cao màn hình */
+    const p = document.createElement('div'); p.style.cssText = 'position:fixed;left:0;top:0;width:1000px;height:100vh;visibility:hidden;pointer-events:none';
+    (document.body || de).appendChild(p); const r = p.getBoundingClientRect(); p.remove();
+    zf = r.width ? Math.round(r.width) / 1000 : 1;
+    const vf = r.height && innerHeight ? innerHeight / r.height : 1;
+    de.style.setProperty('--vf', Math.abs(vf - 1) < 0.002 ? '1' : vf.toFixed(4));
+  };
+  if (DESK) { const re = () => A.applyUiZoom(); if (DESK.addEventListener) DESK.addEventListener('change', re); else if (DESK.addListener) DESK.addListener(re); }
+
   const svg = (d, s = 20, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   A.icon = {
     home: (s) => svg('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', s),

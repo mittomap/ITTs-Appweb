@@ -534,6 +534,13 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Chặn vào bài theo quyền:** `A.courseAccess(cid)` ('on' còn hạn, 'exp' hết hạn, 'none' chưa mua), `A.sessionOpen(cid, sid)`. Chưa mua hoặc hết hạn chỉ học thử `RULES.trialSes` buổi đầu (mặc định 1); buổi khác hiện trang `A.lessonLockView` (bé + lời nhắn + nút Mua khóa / Gia hạn khóa + Về trang khóa). Trang khóa ghi "Chưa mua · học thử 1 buổi đầu" hoặc "Đã hết hạn · học thử 1 buổi đầu". Người soạn (xem trước, Sửa trực tiếp) vẫn vào mọi buổi. Chữ sửa ở admin › Cài đặt app › Quy tắc học (`trialSes`, `lockNoneTitle`, `lockNoneText`, `lockExpTitle`, `lockExpText`).
 - **Chốt giá lúc tạo đơn:** bấm Thanh toán sang bước QR thì ghi `S.lockAt`; `A.orderCalc` tính giá (Early bird) theo giờ đó (`A.priceAt`), nên Early bird hết giờ giữa lúc quét QR thì đơn vẫn giữ giá, dòng lý do ghi `UI_TEXT.whyLocked`. Quá thời gian giữ đơn (`PAYMENT.holdMins`) thì không xác nhận được: quay về bước chọn gói, giá tính lại, báo `UI_TEXT.holdExpired`.
 - **Hai tab:** `store.js` nghe sự kiện `storage`, tab kia ghi thì đọc lại và vẽ lại màn hình; `finish()` đọc lại (`store.reload()`) trước khi ghi đơn. Không còn mất đơn khi mở 2 tab.
-- **Khóa lẻ hết hạn mua lại trong Early bird** có giá người mới, dòng đơn ghi "Mua lại 6/12 tháng" (không gọi là gia hạn). Gia hạn khóa còn hạn và gia hạn cả Trọn bộ giữ giá thường.
+- **Khóa lẻ hết hạn mua lại trong Early bird** có giá người mới, dòng đơn ghi "Mua lại 6/12 tháng" (không gọi là gia hạn). Thẻ khóa (`A.planPrice`) dùng cùng quy tắc: khóa lẻ hết hạn hiện giá gạch, giá Early bird và đồng hồ; khóa thuộc Trọn bộ đã hết hạn giữ giá gia hạn thường (mua lại Trọn bộ thì có giá Early bird). Gia hạn khóa còn hạn và gia hạn cả Trọn bộ giữ giá thường.
 - **Nâng cấp không rút ngắn hạn:** hạn chung của Trọn bộ lấy mốc xa hơn giữa hôm nay + 12 tháng và hạn dài nhất của khóa lẻ đang có (cộng tháng `ext`). Giá vẫn là Trọn bộ trừ tiền đã trả, không âm.
 - **Giỏ:** phần Tạm tính có dòng lý do giảm và đồng hồ Early bird, hết giờ tự tính lại tổng. Chọn 2 Trọn bộ khác nhau cùng kỳ thi thì các khóa đổi theo gói vừa chọn và báo `UI_TEXT.bundleSwap`; tính tiền giữ gói cao hơn.
+
+## Cỡ hiển thị gọn hơn trên máy tính (15/12/2026)
+
+- Trên màn từ 1024px trở lên, app và trang quản trị mặc định hiện ở cỡ 90%, giống như người dùng tự thu nhỏ trình duyệt xuống 90%: chữ, nút, khoảng cách đều nhỏ lại theo cùng tỉ lệ, mỗi màn chứa được nhiều nội dung hơn, trông thoáng hơn.
+- Điện thoại và máy tính bảng dọc (dưới 1024px) giữ 100% để chữ không quá nhỏ.
+- Chỉnh trong admin: Cài đặt app › Cỡ hiển thị (`A.DISPLAY.uiZoom`, 70 đến 110; 100 = cỡ gốc). Lưu xong, chuyển sang trang khác là thấy cỡ mới.
+- Người học vẫn tự phóng to, thu nhỏ trình duyệt được như bình thường; mức của app nhân thêm vào mức của trình duyệt.

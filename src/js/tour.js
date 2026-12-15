@@ -138,10 +138,12 @@
     const els = [...document.querySelectorAll(`[data-tour-at="${at}"]`)].filter(shown);
     return T.all ? els : els.slice(0, 1);
   };
+  /* Đo theo px trang (chia A.zf() khi app thu cỡ hiển thị bằng zoom), để ghi thẳng vào style left/top */
+  const Z = () => (A.zf ? A.zf() : 1);
   const unionRect = (els) => {
-    const R = els.map((e) => e.getBoundingClientRect());
+    const R = els.map((e) => e.getBoundingClientRect()), z = Z();
     const l = Math.min(...R.map((r) => r.left)), t = Math.min(...R.map((r) => r.top));
-    return { left: l, top: t, width: Math.max(...R.map((r) => r.right)) - l, height: Math.max(...R.map((r) => r.bottom)) - t };
+    return { left: l / z, top: t / z, width: (Math.max(...R.map((r) => r.right)) - l) / z, height: (Math.max(...R.map((r) => r.bottom)) - t) / z };
   };
   /* Phần tử nằm trong khung cố định (thanh trên, menu, thanh dưới, bé góc phải) thì không cần cuộn */
   const pinned = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const p = getComputedStyle(e).position; if (p === 'fixed' || p === 'sticky') return true; } return false; };
@@ -206,17 +208,17 @@
     /* Chỗ nằm trong khung cuộn riêng (vd. danh sách buổi bên trái buổi học): cuộn khung đó trước */
     for (let e = els[0].parentElement; e && e !== document.body; e = e.parentElement) {
       const o = getComputedStyle(e).overflowY;
-      if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 2) { const er = e.getBoundingClientRect(), r0 = els[0].getBoundingClientRect(); if (r0.top < er.top || r0.bottom > er.bottom) e.scrollTop += r0.top - er.top - (er.height - r0.height) / 2; break; }
+      if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 2) { const er = e.getBoundingClientRect(), r0 = els[0].getBoundingClientRect(); if (r0.top < er.top || r0.bottom > er.bottom) e.scrollTop += (r0.top - er.top - (er.height - r0.height) / 2) / Z(); break; }
     }
     if (els.some(pinned)) return;
     const r = unionRect(els), top = Math.max(0, ...[...document.querySelectorAll(BAR)].map((e) => e.offsetHeight || 0));
-    const sheet = narrow() ? card.offsetHeight + 24 : 0;
-    const room = innerHeight - top - sheet - 24;
+    const sheet = narrow() ? card.offsetHeight + 24 : 0, ih = innerHeight / Z();
+    const room = ih - top - sheet - 24;
     let dy = 0;
-    if (r.height <= room) { if (r.top < top + 12 || r.top + r.height > innerHeight - sheet - 12) dy = r.top - top - 12 - Math.max(0, (room - r.height) / (narrow() ? 4 : 2)); }
+    if (r.height <= room) { if (r.top < top + 12 || r.top + r.height > ih - sheet - 12) dy = r.top - top - 12 - Math.max(0, (room - r.height) / (narrow() ? 4 : 2)); }
     else dy = r.top - top - 12;
     if (Math.abs(dy) < 2) return;
-    scrollBy({ top: dy, behavior: reduce() ? 'auto' : 'smooth' });
+    scrollBy({ top: dy * Z(), behavior: reduce() ? 'auto' : 'smooth' });
     /* Chờ cuộn xong: vị trí đứng yên 3 khung hình liên tiếp, tối đa ~800ms */
     let last = -1, still = 0;
     for (let k = 0; k < 50 && still < 3; k++) { await frame(); const y = scrollY; still = y === last ? still + 1 : 0; last = y; }
@@ -225,7 +227,7 @@
   function place() {
     raf = 0;
     if (!root) return;
-    const s = list[idx], els = free(s.at) ? [] : tgt(s), vw = innerWidth, vh = innerHeight, M = 12, G = 16;
+    const s = list[idx], els = free(s.at) ? [] : tgt(s), vw = innerWidth / Z(), vh = innerHeight / Z(), M = 12, G = 16;
     const cw = card.offsetWidth, ch = card.offsetHeight;
     root.classList.toggle('sheet', narrow());
     if (!els.length) { /* giữa màn hình: lỗ tối thu về tâm, thẻ ở giữa */
@@ -424,7 +426,7 @@
     document.body.append(box, bar); document.body.classList.add('tpk-on');
     let cur = null;
     const pickable = (el) => el && !el.closest('.tpk-bar,#adm-fab,#adm-drawer,.dlg-back,.tour') && el !== document.body && el !== document.documentElement && !/^(app|full)$/.test(el.id);
-    const show = (el) => { cur = el; if (!el) { box.style.display = 'none'; return; } const r = el.getBoundingClientRect(); Object.assign(box.style, { display: 'block', left: r.left - 4 + 'px', top: r.top - 4 + 'px', width: r.width + 8 + 'px', height: r.height + 8 + 'px' }); };
+    const show = (el) => { cur = el; if (!el) { box.style.display = 'none'; return; } const b = el.getBoundingClientRect(), z = A.zf ? A.zf() : 1, r = { left: b.left / z, top: b.top / z, width: b.width / z, height: b.height / z }; Object.assign(box.style, { display: 'block', left: r.left - 4 + 'px', top: r.top - 4 + 'px', width: r.width + 8 + 'px', height: r.height + 8 + 'px' }); };
     const move = (e) => { const el = document.elementFromPoint(e.clientX, e.clientY); show(pickable(el) ? el : null); };
     const end = () => { picking = false; box.remove(); bar.remove(); document.body.classList.remove('tpk-on'); removeEventListener('pointermove', move, true); removeEventListener('click', click, true); removeEventListener('keydown', key, true); removeEventListener('scroll', rs, true); };
     const rs = () => cur && show(cur);
