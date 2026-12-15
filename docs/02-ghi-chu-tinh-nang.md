@@ -271,7 +271,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 
 ### 24b. Cài đặt app: phần trước đây code cứng (12/12)
 - **Mô tả:** nhóm mới **Cài đặt app** trong admin, mọi thứ ở đây cũng sửa được ngay trên app bằng nút **Sửa trang này** (ngăn bên phải mở đúng mục, sửa đến đâu trang đổi đến đó, tự lưu nháp):
-  - **Thông tin trung tâm** (`CONTACT`): tên công ty, hotline 090 7345178, Zalo 035 9253864, email, website, 5 cơ sở (lấy từ ieltsthetutors.edu.vn, trang Giới thiệu, 12/12/2026). Hiện ở Hồ sơ › Liên hệ trung tâm và ở bước chuyển khoản khi chưa có số tài khoản. Sửa từ trang Hồ sơ.
+  - **Thông tin trung tâm** (`CONTACT`): tên công ty, hotline 0907 345 178, Zalo 0359 253 864, email, website, 5 cơ sở (lấy từ ieltsthetutors.edu.vn, trang Giới thiệu, 12/12/2026). Hiện ở Hồ sơ › Liên hệ trung tâm và ở bước chuyển khoản khi chưa có số tài khoản. Sửa từ trang Hồ sơ.
   - **Quy tắc học & điểm XP** (`RULES`): mốc mở khóa phần/buổi (90%), số tim (5), mục tiêu XP mặc định (50) và các lựa chọn, lựa chọn số phút học mỗi ngày trong Lộ trình, lượt giữ chuỗi tặng học viên mới, điểm XP từng việc (bảng "Cách kiếm XP" tự đổi theo), công tắc **Tài khoản mẫu**. Sửa từ trang Tiến độ, Lộ trình hoặc màn hết tim.
   - **Thanh toán** (`PAYMENT`): ngân hàng, số tài khoản, chủ tài khoản (đang **để trống**: trung tâm chưa công bố, app báo "đang cập nhật" và chỉ hotline), tiền tố nội dung chuyển khoản, thời gian giữ đơn, bật/tắt và đổi chữ từng cách thanh toán. Sửa từ bước Thanh toán.
   - **Danh hiệu cuối phần** (`LESSON_RANKS`, nay nằm ở nhóm **Danh hiệu** của admin): danh hiệu theo % đúng ở màn cuối mỗi phần học. Lời cũ viết riêng cho Speaking ("Thánh Bắt Chuyện"...) nhưng hiện ở mọi phần, nay đổi thành lời dùng chung. Sửa từ màn cuối phần.
@@ -472,4 +472,5 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 
 ## Số liên hệ mới (15/12/2026)
 
-- `A.CONTACT` thêm trường `zalo` (035 9253864); hotline ghi 090 7345178. Hồ sơ › Liên hệ trung tâm có dòng Zalo (mở zalo.me). Sửa ở admin › Thông tin trung tâm (ô "Zalo (số điện thoại)").
+- `A.CONTACT` thêm trường `zalo` (0359 253 864); hotline ghi 0907 345 178. Hồ sơ › Liên hệ trung tâm có dòng Zalo (mở zalo.me). Sửa ở admin › Thông tin trung tâm (ô "Zalo (số điện thoại)").
+- Cách ghi số thống nhất mọi nơi (app, web): Hotline **0907 345 178** (tel:0907345178), Zalo **0359 253 864** (https://zalo.me/0359253864).
