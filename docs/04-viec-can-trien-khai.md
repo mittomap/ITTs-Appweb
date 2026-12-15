@@ -124,3 +124,12 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 - Báo cho sales khi có yêu cầu mới (Zalo OA, email hoặc thông báo trong admin), kèm mã học viên để biết khóa và hạn đang có.
 - Admin Next.js: trang Yêu cầu tư vấn đang báo "Đang chuyển sang bản mới" (giai đoạn 3), chữ và công tắc đã sửa được.
 
+
+## Bắt buộc trước khi ra mắt 1/2027 (15/12/2026)
+
+- **Early bird giữ chỗ:** gói mua trong giờ Early bird có `at` = ngày kích hoạt (`EARLY.activate`). Máy chủ cần chặn mở bài trước ngày này (bản demo chưa chặn) và gửi email nhắc khi kích hoạt.
+- **Mentor trả lời ngay trong app** (anh đã chốt, web và fanpage ghi "ngay trong app"):
+  - Gửi câu hỏi và bài ngắn của học viên (kèm vị trí: khóa, buổi, phần, câu) lên máy chủ. Hiện "Nhắn cho Tutor" (`src/js/tutor.js`) chỉ lưu trên máy học viên (`store.tutorMsgs`).
+  - Giáo viên hoặc Mentor có hộp thư trong admin để trả lời và chữa bài.
+  - Học viên xem câu trả lời ngay trong app, có thông báo khi có trả lời mới.
+  - Chỉ mở cho người có gói Mentor (không giới hạn hoặc còn buổi).
