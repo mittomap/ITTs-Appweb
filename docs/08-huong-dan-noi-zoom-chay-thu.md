@@ -104,19 +104,18 @@ Có app này thì app còn tự đọc tên cuộc họp làm tên phòng. Chưa
 
 ## Tự cập nhật mã Apps Script (không phải dán tay)
 
-Từ 15/12/2026 repo app có GitHub Action `.github/workflows/apps-script.yml`. Mỗi khi main của app có mentor.gs mới (và mỗi sáng 8:15 để lấy file nhận form mới của repo web), Action lấy mã đang chạy trong dự án Apps Script của Sheet "ITTs - App data", thay **mentor.gs** bằng bản trong repo app, thay **file nhận form** bằng `scripts/google-apps-script.gs` của repo web (giữ nguyên `ADMIN_KEY`, `NOTIFY_EMAIL` đang điền trong Apps Script), rồi triển khai lại **đúng bản triển khai đang dùng** nên link `/exec` không đổi. Không có gì mới thì không triển khai. Script Properties (khóa Zoom, ROOM_…) không bị đụng tới.
+Từ 15/12/2026 repo app có GitHub Action `.github/workflows/apps-script.yml`. Mỗi khi main của app có mentor.gs mới (và mỗi sáng 8:15 để lấy file nhận form mới của repo web), Action lấy mã đang chạy trong dự án Apps Script của Sheet "ITTs - App data", thay **mentor.gs** bằng bản trong repo app, thay **file nhận form** bằng `scripts/google-apps-script.gs` của repo web (giữ nguyên `ADMIN_KEY`, `NOTIFY_EMAIL` đang điền trong Apps Script), rồi triển khai lại **đúng bản triển khai của link `/exec` app đang dùng** (lấy từ `MENTOR_ROOM.api` trong `src/js/data/settings.js`) nên link không đổi. Không có gì mới thì không triển khai. Script Properties (khóa Zoom, ROOM_…) không bị đụng tới.
 
 Cài một lần (anh làm, không gửi gì qua chat):
 1. Bật Apps Script API cho tài khoản Google sở hữu Sheet: mở https://script.google.com/home/usersettings, bật **Google Apps Script API**.
 2. Trên máy tính đã cài Node.js (https://nodejs.org, bản LTS), mở Terminal / Command Prompt, chạy `npx @google/clasp@2.4.2 login`, đăng nhập đúng tài khoản Google đó và bấm Cho phép. Lệnh tạo file `.clasprc.json` trong thư mục người dùng (Windows: `C:\Users\<tên>\.clasprc.json`, Mac: `~/.clasprc.json`).
-3. Mở Apps Script của Sheet › **Cài đặt dự án** (bánh răng), chép **Mã tập lệnh (Script ID)**. Mở **Triển khai › Quản lý các bản triển khai**, chọn bản Ứng dụng web đang dùng, chép **Mã triển khai (Deployment ID)**.
-4. Trên GitHub repo app: **Settings › Secrets and variables › Actions › New repository secret**, thêm 3 secret:
+3. Mở Apps Script của Sheet › **Cài đặt dự án** (bánh răng), chép **Mã tập lệnh (Script ID)**.
+4. Trên GitHub repo app: **Settings › Secrets and variables › Actions › New repository secret**, thêm 2 secret:
    - `CLASPRC_JSON`: toàn bộ nội dung file `.clasprc.json` ở bước 2.
    - `SCRIPT_ID`: Script ID ở bước 3.
-   - `DEPLOYMENT_ID`: Deployment ID ở bước 3.
 5. Vào tab **Actions › Cập nhật mã Apps Script › Run workflow** để chạy thử. Chạy xong, mở link `/exec?action=mentor_ping` thấy `"ok":true` là được.
 
-Chưa có đủ 3 secret thì Action tự bỏ qua, không báo lỗi. Đăng nhập clasp hết hạn hoặc bị thu hồi thì Action báo đỏ: chạy lại bước 2 và thay secret `CLASPRC_JSON`. Muốn dừng tự cập nhật: xóa secret `DEPLOYMENT_ID`. Code gộp file: `scripts/apps-script/sync.js`.
+Chưa có đủ 2 secret thì Action tự bỏ qua, không báo lỗi. Đăng nhập clasp hết hạn hoặc bị thu hồi thì Action báo đỏ: chạy lại bước 2 và thay secret `CLASPRC_JSON`. Secret `DEPLOYMENT_ID` (nếu có) chỉ dùng khi settings.js không có link `/exec`; đừng dùng mã của bản Head (bản thử) vì Google không cho sửa bản đó (lỗi "Read-only deployments may not be modified"). Bấm Run workflow thì luôn triển khai lại. Muốn dừng tự cập nhật: xóa secret `SCRIPT_ID`. Code gộp file: `scripts/apps-script/sync.js`.
 
 ## Thử một vòng
 

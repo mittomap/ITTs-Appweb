@@ -2,7 +2,9 @@
 # giữ nguyên link /exec. Chạy khi main của app có commit mới, mỗi sáng 8:15 giờ Việt Nam (để lấy file nhận form
 # mới của repo web), hoặc bấm "Run workflow" trong tab Actions.
 # Cài một lần (xem docs/08, mục "Tự cập nhật mã Apps Script"): bật Apps Script API, thêm 3 secret
-# CLASPRC_JSON, SCRIPT_ID, DEPLOYMENT_ID trong Settings › Secrets and variables › Actions.
+# CLASPRC_JSON, SCRIPT_ID trong Settings › Secrets and variables › Actions.
+# Bản triển khai cần cập nhật lấy từ link /exec app đang dùng (MENTOR_ROOM.api trong src/js/data/settings.js),
+# nên link không đổi. Secret DEPLOYMENT_ID chỉ dùng khi settings.js không có link /exec.
 # Chưa có secret thì workflow tự bỏ qua, không báo lỗi.
 name: Cập nhật mã Apps Script
 
@@ -29,8 +31,8 @@ jobs:
       - name: Kiểm tra đã cài secret chưa
         id: ready
         run: |
-          if [ -n "$CLASPRC_JSON" ] && [ -n "$SCRIPT_ID" ] && [ -n "$DEPLOYMENT_ID" ]; then echo "ok=1" >> $GITHUB_OUTPUT
-          else echo "Chưa có đủ CLASPRC_JSON, SCRIPT_ID, DEPLOYMENT_ID: bỏ qua."; fi
+          if [ -n "$CLASPRC_JSON" ] && [ -n "$SCRIPT_ID" ]; then echo "ok=1" >> $GITHUB_OUTPUT
+          else echo "Chưa có đủ CLASPRC_JSON, SCRIPT_ID: bỏ qua."; fi
 
       - uses: actions/checkout@v4
         if: steps.ready.outputs.ok
@@ -63,13 +65,19 @@ jobs:
         run: echo "state=$(node scripts/apps-script/sync.js _gas scripts/apps-script/mentor.gs _web/scripts/google-apps-script.gs)" >> $GITHUB_OUTPUT
 
       - name: Đẩy lên và triển khai phiên bản mới (giữ link /exec)
-        if: steps.ready.outputs.ok && steps.sync.outputs.state == 'changed'
+        # Bấm Run workflow thì luôn triển khai lại (kể cả khi mã đã đẩy lên từ lần trước)
+        if: steps.ready.outputs.ok && (steps.sync.outputs.state == 'changed' || github.event_name == 'workflow_dispatch')
         run: |
+          # Mã bản triển khai = đoạn giữa /macros/s/ và /exec của link app đang dùng
+          DEP=$(grep -o "script.google.com/macros/s/[A-Za-z0-9_-]*/exec" src/js/data/settings.js | head -1 | sed 's#.*/s/##; s#/exec##')
+          [ -n "$DEP" ] || DEP="$DEPLOYMENT_ID"
+          [ -n "$DEP" ] || { echo "Không tìm thấy link /exec trong settings.js và chưa có DEPLOYMENT_ID"; exit 1; }
+          echo "Triển khai lại bản ${DEP:0:12}…"
           clasp push -f
-          clasp deploy -i "$DEPLOYMENT_ID" -d "Tự động từ GitHub ${GITHUB_SHA::7}"
+          clasp deploy -i "$DEP" -d "Tự động từ GitHub ${GITHUB_SHA::7}"
 
       - name: Không có gì mới
-        if: steps.ready.outputs.ok && steps.sync.outputs.state != 'changed'
+        if: steps.ready.outputs.ok && steps.sync.outputs.state != 'changed' && github.event_name != 'workflow_dispatch'
         run: echo "Mã trên Apps Script đã là bản mới nhất."
 
       - name: Xóa thông tin đăng nhập
