@@ -104,6 +104,7 @@ Nên thử trên trang GitHub của app. Khung Zoom có thể không chạy bên
 ## Lỗi hay gặp
 
 - **Zoom mở ở tab riêng thay vì trong trang:** trên máy tính app nhúng Zoom ngay trong trang; chỉ điện thoại, máy tính bảng mới mở bằng app Zoom. Nếu máy tính vẫn mở tab riêng thì nhúng bị lỗi: thông báo hiện "mã lỗi Zoom …" (mở Console của trình duyệt thấy dòng `[Hỏi Mentor] Zoom không nhúng được`). Phòng Zoom chưa bắt đầu (Mentor chưa bấm Bắt đầu, phòng tắt "Cho phép vào trước chủ phòng") thì app không mở tab riêng mà báo học viên chờ Mentor mở phòng rồi bấm Vào phòng lại.
+- **Mã lỗi Zoom `load`:** trình duyệt không tải được thư viện Zoom. App tải từ CDN chính của Zoom `source.zoom.us` (bản cũ tải từ jsDelivr bị chặn vì gói Zoom quá 50 MB). Nếu vẫn gặp: tắt tiện ích chặn quảng cáo cho trang app, hoặc mạng công ty đang chặn `source.zoom.us`.
 
 | Hiện tượng | Cách xử lý |
 |---|---|

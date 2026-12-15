@@ -342,7 +342,8 @@
       let zc = null;
       const ver = () => String(cfg().zoomVer || '6.10.5').replace(/[^\d.]/g, '') || '6.10.5';
       const js = (src) => new Promise((ok, no) => { if ([...document.scripts].some((x) => x.src === src)) return ok(); const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = () => no(new Error('load')); document.head.appendChild(t); });
-      const load = () => { if (window.ZoomMtgEmbedded) return Promise.resolve(); const v = ver(), b = 'https://cdn.jsdelivr.net/npm/@zoom/meetingsdk@' + v + '/dist/'; return js(b + 'lib/vendor/react.min.js').then(() => js(b + 'lib/vendor/react-dom.min.js')).then(() => js(b + 'zoom-meeting-embedded-' + v + '.min.js')); };
+      /* Tải SDK từ CDN chính của Zoom (source.zoom.us). Không dùng jsDelivr: gói @zoom/meetingsdk hơn 150 MB, vượt giới hạn 50 MB của jsDelivr nên bị chặn */
+      const load = () => { if (window.ZoomMtgEmbedded) return Promise.resolve(); const v = ver(), b = 'https://source.zoom.us/' + v + '/lib/vendor/'; return ['react', 'react-dom', 'redux', 'redux-thunk', 'lodash', 'react-redux'].reduce((p, n) => p.then(() => js(b + n + '.min.js')), Promise.resolve()).then(() => js('https://source.zoom.us/zoom-meeting-embedded-' + v + '.min.js')); };
       return {
         demo: () => !api(),
         /* Điện thoại, máy tính bảng (kể cả iPad báo là Mac): mở bằng app Zoom. Cửa sổ máy tính hẹp vẫn nhúng trong trang */
