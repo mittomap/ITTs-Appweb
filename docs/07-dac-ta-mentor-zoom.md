@@ -31,7 +31,7 @@ Stack đã chốt: **TypeScript, Next.js, Supabase, Vercel**.
 | Hỏi Mentor câu này (trong bài học, Sổ câu sai, Tự đánh giá) | `A.mentorAsk` (`views/mentor.js`), nút `A.askBtn` (`report.js`) | Kèm ngữ cảnh `ctx` (`where`, `q`, `mine`, `right`), gửi chữ hoặc xếp hàng Zoom; chưa có gói: mời mua + `freeAsks` câu hỏi thử |
 | Sửa, bổ sung, rút lại, hỏi thêm | `A.mq.editAsk`, `addTo`, `withdraw`, `followUp`, `threadHTML` | Chỉ khi câu còn Chờ trả lời (Hỏi thêm khi đã trả lời); câu trả lời đi vào phần mới nhất (`A.mq.cur`) |
 | Thanh báo đến lượt | `src/js/mentorq.js` (cuối file) | Hiện trên mọi trang, bíp + rung, nút Vào phòng |
-| Admin › Mentor trực tuyến › Điều hành Mentor `#/hang-cho-mentor` | `src/admin/admin.js` (`mentorQ`) | Phòng: người đang trong phòng, Mời người kế tiếp, Xong lượt; bảng người chờ; trả lời câu hỏi bằng chữ |
+| Admin › Mentor › Điều hành Mentor `#/hang-cho-mentor` | `src/admin/admin.js` (`mentorQ`) | Phòng: người đang trong phòng, Mời người kế tiếp, Xong lượt; bảng người chờ; trả lời câu hỏi bằng chữ |
 | Admin › Khung giờ & phòng Mentor `#/khung-gio-mentor` | `A.MENTOR_ROOM` (`src/js/data/settings.js`) | Khung giờ, ngày trực, phòng (Phòng 1, Phòng 2), thời lượng lượt, số giây chờ vào phòng, số lần gọi, số người tối đa, tự mời người kế tiếp, kỹ năng, chữ, `api` (máy chủ chạy thử), `zoomVer` |
 | Chọn phòng, đổi phòng, cộng bù | `A.mq.estimate(d, id, want)`, `roomStats`, `moveRoom`, `credit`, `bonus` | Học viên thấy số người chờ, giờ chờ từng phòng; admin cộng bù buổi kèm lý do, người cộng, giờ |
 | Quyền dùng | `A.mq.right()` dựa trên `A.mentor()` (`src/js/account.js`) | Mentor không giới hạn còn hạn, hoặc còn buổi Mentor |
@@ -106,7 +106,7 @@ Trạng thái một lượt (`entry.status`): `wait` (đang chờ) › `call` (�
 ## 5. Chi phí và việc trung tâm chuẩn bị
 
 - Mỗi phòng một tài khoản Zoom trả phí (gói Pro trở lên) làm host; ứng dụng Meeting SDK miễn phí tạo trong Marketplace.
-- Phòng, khung giờ nhập ở admin › Mentor trực tuyến › Khung giờ & phòng Mentor. Tên Mentor do Mentor nhập khi bắt đầu ca.
+- Phòng, khung giờ nhập ở admin › Mentor › Khung giờ & phòng Mentor. Tên Mentor do Mentor nhập khi bắt đầu ca.
 - Quy định nội bộ: mentor mở Zoom trước giờ trực 5 phút, ghi chú ngắn sau mỗi lượt (có thể thêm ô ghi chú sau lượt ở bước sau).
 
 ## 6. Việc còn để ngỏ (cần anh quyết)

@@ -1,5 +1,5 @@
 /* Danh hiệu sưu tầm: học viên mở khóa khi xong buổi, xong khóa, đạt điểm thi thử (điều kiện và lời ở A.COURSE_TITLES, src/js/data/settings.js;
-   sửa ở trang quản trị › Danh hiệu › Danh hiệu sưu tầm, hoặc Sửa trực tiếp ngay trên trang Danh hiệu).
+   sửa ở trang quản trị › Trải nghiệm học viên › Danh hiệu sưu tầm, hoặc Sửa trực tiếp ngay trên trang Danh hiệu).
    - Trạng thái đạt tính lại từ tiến độ mỗi lần xem (không cần máy chủ). Ngày nhận và danh hiệu đang đeo lưu trong store: S.titles = { got: { id: ngày }, wear: id }.
    - Màn nhận danh hiệu (pháo giấy, bé chúc mừng, đeo, chia sẻ ảnh): hiện ngay sau khi xong buổi học, sau khi nộp đề thi thử, hoặc lần tới mở một trang
      không phải bài đang làm. Không bao giờ hiện giữa lúc làm bài hay khi tour đang chạy.

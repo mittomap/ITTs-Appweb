@@ -141,7 +141,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
   - **Tiến độ khóa** (20%): số buổi đã xong / tổng buổi khóa chính. **Học đều theo lịch** (10%): ngày có học / ngày học theo lịch (Lộ trình) trong 14 ngày qua. **Lộ trình kịp** (15%): phần việc còn lại xếp kịp trước ngày thi / tổng việc còn lại.
   - Kết quả làm tròn, giới hạn 1–99% (không bao giờ hứa 100%). Chưa đủ `RULES.odds.minTests` bài (mặc định 2) thì hiện "?" + câu `oddsWait`, nói rõ cần làm thêm mấy bài và nút Làm đề luyện; không đưa số.
   - Câu thoại: `BUDDIES.*.lines.odds0`…`odds3` (theo mốc `lv1`/`lv2`/`lv3` = 40/70/90%), `oddsWait`; `{n}` = tỷ lệ (hoặc số bài cần thêm). Biểu cảm bé: sad / think / ok / win theo mức. Câu đổi mỗi ngày.
-  - Admin: câu thoại ở Bạn đồng hành › Tính cách & câu thoại; trọng số, số bài tối thiểu, các mốc ở Cài đặt app › Quy tắc học & điểm XP › Nhà tiên tri. Bản nháp / bản xuất bản cũ thiếu nhóm mới thì tự lấy từ code (`A.contentFill` trong `content.js`).
+  - Admin: câu thoại ở Trải nghiệm học viên › Bạn đồng hành; trọng số, số bài tối thiểu, các mốc ở Cài đặt › Quy tắc học & điểm XP › Nhà tiên tri. Bản nháp / bản xuất bản cũ thiếu nhóm mới thì tự lấy từ code (`A.contentFill` trong `content.js`).
   - Tour: bước `odds` ngay sau bước Việc hôm nay.
 
 ### 11. Tiến độ, streak, XP
@@ -157,7 +157,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Dữ liệu:** `S.buddy`, `S.buddyNames`, `S.tutorMsgs`, `itts-tutor-bubble`, `itts-tutor-draft`, `itts-bub-recent`, `sessionStorage itts-bub-ev|itts-bub-once`.
 - **Chọn bé (13/12/2026):** Trang chủ gộp phần Bạn đồng hành vào khung chào: bé lớn kèm lời thoại, dưới là thanh chọn 3 bé (dùng lại thanh chọn dạng viên `.sh-seg` của cửa hàng), có link Xem phong cách từng bé. Trong bài học và Luyện gõ, thanh chọn bé gọn một dòng (điện thoại ẩn chữ phong cách).
 - **Phong cách bé cho toàn trang (13/12/2026):** chọn bé nào thì màu nhấn của app đổi theo bé đó: nút chính, mục menu và tab đang chọn, liên kết, ô số ngày đến kỳ thi, thanh buổi học đang mở, viền focus; khung chào Trang chủ có nền nhạt và họa tiết riêng (Cam: lát cam, Đào: tim, Dâu: hạt dâu). Giữ nguyên: màu đúng/sai, giá và nút mua, logo, nhãn loại phần. Hồ sơ > Giao diện > Màu nhấn: "Theo bé đồng hành" (mặc định) hoặc "Đỏ The Tutors". Mọi cặp màu đạt tương phản AA cả chế độ sáng và tối.
-- **Màu nhấn sửa ở admin (13/12/2026):** Bạn đồng hành > Tính cách & câu thoại > từng bé có ô "Màu nhấn toàn trang" (trống thì dùng Màu chính). App tự tính cả bộ màu từ 1 màu (`A.accentSet` trong `buddy.js`): nền nút chính, bóng nút, nền nhạt mục đang chọn, chữ trên nền nhạt, chữ ở chế độ tối; màu nào chưa đủ tương phản AA thì tự làm đậm hoặc sáng hơn. Ô xem trước trong admin hiện nút, nhãn, chữ chế độ tối, tỉ lệ tương phản và báo khi màu gốc bị chỉnh. Bật "Xem trước bản nháp" hoặc Sửa trực tiếp tại giao diện (trang Hồ sơ > Bạn đồng hành) để thấy ngay trên app.
+- **Màu nhấn sửa ở admin (13/12/2026):** Trải nghiệm học viên > Bạn đồng hành > từng bé có ô "Màu nhấn toàn trang" (trống thì dùng Màu chính). App tự tính cả bộ màu từ 1 màu (`A.accentSet` trong `buddy.js`): nền nút chính, bóng nút, nền nhạt mục đang chọn, chữ trên nền nhạt, chữ ở chế độ tối; màu nào chưa đủ tương phản AA thì tự làm đậm hoặc sáng hơn. Ô xem trước trong admin hiện nút, nhãn, chữ chế độ tối, tỉ lệ tương phản và báo khi màu gốc bị chỉnh. Bật "Xem trước bản nháp" hoặc Sửa trực tiếp tại giao diện (trang Hồ sơ > Bạn đồng hành) để thấy ngay trên app.
 - **Giới hạn:** tin nhắn Tutor chưa gửi đi đâu. Họa tiết khung chào (lát cam, tim, hạt dâu) vẫn viết trong CSS theo mã bé; bé mới thêm sẽ không có họa tiết nhưng vẫn có màu nhấn riêng.
 
 ### 13. Module mua thêm
@@ -192,7 +192,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Thanh toán gọn một màn hình** (anh dặn: mobile rắc rối là người ta bỏ): gói của từng khóa (6 tháng chọn sẵn), mục "Thêm Mentor hoặc chấm bài" thu gọn, **Người mua** một dòng "Mua bằng tài khoản…" có nút Sửa, ô **Mã giới thiệu**, phương thức (Chuyển khoản VietQR, MoMo, ZaloPay, VNPay) dạng 4 ô, và **một nút "Thanh toán"**; trên mobile nút và tổng tiền dính đáy màn hình, linh vật ẩn để không che nút. Bấm Thanh toán sang màn QR (QR **minh họa**, số tiền, nội dung chuyển khoản `TT <mã>`, nút chép, giữ đơn 15 phút, nút "Tôi đã thanh toán (mô phỏng)"), rồi biên nhận. Mua 1 khóa: Mua ngay › Thanh toán › Tôi đã thanh toán = 3 lần bấm.
 - **Người mua = tài khoản:** họ tên, điện thoại, email lấy từ Hồ sơ (mục Thông tin học tập có thêm 3 ô này). Sửa ở trang thanh toán là sửa luôn Hồ sơ. App chưa có đăng nhập (xem 04 mục 2), nên bản demo có sẵn một tài khoản mẫu (Nguyễn Minh Anh) trên mỗi máy.
 - **Giỏ hàng:** nút giỏ cạnh "Mua ngay" ở thẻ khóa (đã thêm thì thành "Trong giỏ"), nút "Thêm vào giỏ" ở trang khóa; biểu tượng giỏ có số lượng trên thanh trên cùng; trang `#/gio-hang` đổi gói từng khóa, bỏ khóa, "Chọn thêm khóa", "Thanh toán" cả giỏ một đơn. Mua xong, khóa đã mua tự ra khỏi giỏ.
-- **Mã giới thiệu:** không phân biệt hoa thường, áp cho cả đơn. Mã **`ITTs`** giảm 100%: đơn về 0đ, bỏ màn QR, nút thành "Xác nhận đơn 0đ". Tạo, sửa, tắt mã trong admin **Gói & giá › Mã giới thiệu** (`A.PROMOS`: giảm %, giảm thêm số tiền, hạn dùng, bật/tắt).
+- **Mã giới thiệu:** không phân biệt hoa thường, áp cho cả đơn. Mã **`ITTs`** giảm 100%: đơn về 0đ, bỏ màn QR, nút thành "Xác nhận đơn 0đ". Tạo, sửa, tắt mã trong admin **Bán hàng › Mã giới thiệu** (`A.PROMOS`: giảm %, giảm thêm số tiền, hạn dùng, bật/tắt).
 - **Hoàn tất:** mở khóa (`owned`), cộng hạn đúng quy tắc mục 14 (còn hạn thì cộng thêm, hết hạn thì tính từ hôm nay), Mentor/Module như mua thật; biên nhận `#/thanh-toan/don-hang/<mã đơn>`.
 - **Lịch sử mua (Hồ sơ):** nhóm theo đơn (ngày, mã đơn, số mục, tổng), từng dòng là một khóa/gói: Sản phẩm, Gói, Đã trả, Mã giới thiệu, Hạn dùng, Trạng thái. Gói có sẵn của tài khoản mẫu ghi "Tài khoản mẫu".
 - **URL:** `#/thanh-toan/<mã khóa>`, `#/thanh-toan` (giỏ, Mentor, Module; đơn chọn sẵn qua `sessionStorage itts-checkout`), `#/gio-hang`, `#/thanh-toan/don-hang/<mã đơn>`.
@@ -221,7 +221,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
   - **Buổi Mentor tính theo ngày:** lượt vào phòng đầu tiên trong ngày trừ 1 buổi (`S.mentor.day` ghi ngày đã trừ), các lượt sau cùng ngày không trừ; mỗi lượt tối đa `turnMins` phút, hỏi tiếp thì xếp hàng lại; hết ngày là hết buổi.
   - **Cộng bù:** admin › Điều hành Mentor › bảng **Lượt đã gặp và cộng bù**: bấm Cộng bù trên một lượt, ghi số buổi, lý do, người cộng (bắt buộc), giờ tự ghi. Học viên thấy dòng "Cộng bù N buổi Mentor" kèm lý do, người cộng, giờ trong Câu hỏi và các lượt của bạn; ô Mentor theo buổi cộng thêm (`A.mentor().bonus`).
   - **Zoom thật (chạy thử):** khi admin điền `MENTOR_ROOM.api` (link Apps Script `/exec`), hàng chờ nằm ở máy chủ; bấm Vào phòng trên máy tính thì khung Zoom nhúng ngay trong trang (Zoom Meeting SDK, phiên bản `zoomVer`), trên điện thoại thì mở app Zoom; tải Zoom lỗi thì tự mở link Zoom. Cài đặt: [08 Hướng dẫn nối Zoom chạy thử](08-huong-dan-noi-zoom-chay-thu.md).
-- **Admin:** Mentor trực tuyến › **Điều hành Mentor** (`#/hang-cho-mentor`: phòng, Mời người kế tiếp, Xong lượt, bảng người chờ, mời thẳng vào phòng trống, bỏ khỏi hàng, trả lời câu hỏi bằng chữ; menu có số đỏ = người chờ + câu hỏi chưa trả lời) và **Khung giờ & phòng Mentor** (`#/khung-gio-mentor`, `A.MENTOR_ROOM`: khung giờ, ngày trực, phòng và giờ riêng của phòng, thời lượng, số giây chờ, số lần gọi, số người tối đa, tự mời người kế tiếp, kỹ năng, chữ, máy chủ chạy thử `api`, phiên bản Zoom `zoomVer`). Điều hành Mentor có thêm: ô máy chủ (đã nối chưa, Zoom sẵn sàng chưa, mật khẩu Mentor), cột Phòng chọn trong bảng người chờ (chỉ mời vào phòng hợp lệ), bảng Lượt đã gặp và cộng bù. Bật Sửa trực tiếp trên trang Hỏi Mentor mở thẳng phần cài đặt này.
+- **Admin:** Mentor › **Điều hành Mentor** (`#/hang-cho-mentor`: phòng, Mời người kế tiếp, Xong lượt, bảng người chờ, mời thẳng vào phòng trống, bỏ khỏi hàng, trả lời câu hỏi bằng chữ; menu có số đỏ = người chờ + câu hỏi chưa trả lời) và **Khung giờ & phòng Mentor** (`#/khung-gio-mentor`, `A.MENTOR_ROOM`: khung giờ, ngày trực, phòng và giờ riêng của phòng, thời lượng, số giây chờ, số lần gọi, số người tối đa, tự mời người kế tiếp, kỹ năng, chữ, máy chủ chạy thử `api`, phiên bản Zoom `zoomVer`). Điều hành Mentor có thêm: ô máy chủ (đã nối chưa, Zoom sẵn sàng chưa, mật khẩu Mentor), cột Phòng chọn trong bảng người chờ (chỉ mời vào phòng hợp lệ), bảng Lượt đã gặp và cộng bù. Bật Sửa trực tiếp trên trang Hỏi Mentor mở thẳng phần cài đặt này.
 - **Bản demo:** thanh "Bản demo: thử các tình huống" (xem như trong giờ / ngoài giờ, Mentor xong lượt mời người kế tiếp, làm lại hàng chờ), 5 học viên mẫu, mentor mẫu tự mời người kế tiếp. Phòng Zoom là khung mô phỏng.
 - **File chính:** `src/js/views/mentor.js`, `src/js/mentorq.js` (`A.mq`), `src/admin/admin.js` (`mentorQ`), cài đặt `src/js/data/settings.js` (`A.MENTOR_ROOM`), tour `page: 'mentor'`.
 - **Dữ liệu:** `localStorage['itts-mentor-q']` (hàng chờ trong ngày, câu hỏi bằng chữ, lịch sử lượt, `cred` cộng bù), bản có máy chủ: `itts-mq-uid`, `itts-mq-remote`, admin `itts-mq-key`, `itts-mq-cfgsent`, `itts-mq-by`; `localStorage['itts-mq-force']` (nút xem như trong giờ / ngoài giờ của bản demo), `sessionStorage['itts-mq-draft']` (câu hỏi đang gõ), buổi đã dùng cộng vào `S.mentor.used`.
@@ -290,7 +290,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 ## Quản trị
 
 ### 22. Trang quản trị
-- **Mô tả:** `admin.html`. Nhóm mục: Tổng quan (bảng điều khiển, Phản ánh, Nội dung cần xem lại), Soạn nội dung (Khóa học & buổi học, Luyện tập, Thi thử, Dạng câu hỏi), Thông tin khóa & kỳ thi (Khóa học, Giới thiệu khóa, Thông tin kỳ thi), Từ vựng, Module, Gói & giá, Đăng ký thi (hồ sơ, đơn vị, lịch thi), Bạn đồng hành, Hệ thống (Xuất bản & sao lưu, Lịch sử thay đổi).
+- **Mô tả:** `admin.html`. Nhóm mục (sắp lại 15/12/2026, xem mục Bố cục admin mới ở cuối file): Hôm nay, Việc cần xử lý, Khóa học & đề, Module & từ vựng, Bán hàng, Mentor, Lịch thi, Trải nghiệm học viên, Website giới thiệu, Cài đặt, Trợ giúp.
 - **File chính:** `src/admin/admin.js`, `admin.css`, `guard.js` (bảng lỗi thay cho trang trắng), `flag.js` / `flag-standalone.js`.
 - **Dữ liệu:** `itts-admin-draft` (bản nháp nội dung), `itts-admin-log` (lịch sử), `itts-admin-pub` (bản đã đánh dấu xuất bản), `itts-admin-preview` (bật xem trước bản nháp trên app cùng máy).
 - **Mỗi loại nội dung chỉ một chỗ sửa:** lộ trình buổi (`SYLLABUS`), nội dung buổi (`VSTEP_SESSIONS` cho B1, `COURSE_SESSIONS` cho khóa khác), đề luyện tập (`PRACTICE`), đề thi thử (`MOCKS`) chỉ soạn ở trình soạn. Các mục bảng cũ của 4 khóa này đã ẩn khỏi menu (`hidden: true` trong `SECTIONS`); link cũ và kết quả tìm kiếm (`#/noi-dung-buoi/0/~parts/2/~pages/1`, `#/de-luyen-tap/4/~qs/1`, `#/de-thi-thu/2`, `#/lo-trinh-buoi`) tự chuyển sang đúng chỗ trong trình soạn (`studioHash` trong `admin.js`).
@@ -354,7 +354,7 @@ Nguyên tắc: mỗi đoạn chữ phải hợp với người đọc thật (h�
 ## Dữ liệu mẫu tự làm mới mỗi ngày (13/12/2026)
 
 - **Mục đích:** bản demo mở ra là xem được toàn bộ vận hành app, không phải tự học vài buổi mới thấy tiến độ, câu sai, kết quả.
-- **Bật/tắt:** cùng công tắc **Tài khoản mẫu** (admin › Cài đặt app › Quy tắc học & điểm XP, khóa `RULES.demoAccount`, mặc định bật). Tắt khi chạy thật: lần mở app sau xóa sạch dữ liệu mẫu.
+- **Bật/tắt:** cùng công tắc **Tài khoản mẫu** (admin › Cài đặt › Quy tắc học & điểm XP, khóa `RULES.demoAccount`, mặc định bật). Tắt khi chạy thật: lần mở app sau xóa sạch dữ liệu mẫu.
 - **Có sẵn gì (mọi ngày tháng tính theo hôm nay):** học viên "Minh Anh" (Nguyễn Minh Anh) mục tiêu B1; khóa chính đã xong 3 buổi (câu sai đã làm lại đúng nằm ở mục Đã xong), Buổi 4 đang học: phần 1 xong, phần 2 còn câu sai nên phần 3 chưa mở; chuỗi 12 ngày, có học rải rác 3 tuần trước, hôm nay 60% mục tiêu XP; 4 đề luyện Đọc/Nghe có câu sai vào sổ của Luyện tập, 1 bài Viết, 1 bài Nói; 1 đề thi thử VSTEP (Nghe + Đọc) có câu sai vào sổ của Thi thử; thống kê dạng câu (Luyện dạng); nhịp học đủ mẫu để thẻ Nhịp học có nhận xét và lộ trình chỉnh thời lượng; 2 khóa B1 (sắp hết hạn) và B2, Mentor mẫu; 1 đơn mua Module Bộ sưu tập từ vựng (MoMo) và 6 từ trong sổ tay; 1 hồ sơ thi VSTEP đã đăng ký thành công, ngày thi sau 45 ngày, cũng là ngày thi của Lộ trình; 2 phản ánh (1 mới, 1 đã sửa) hiện ở trang quản trị.
 - **Làm mới:** lần đầu mở app trong ngày (hoặc quay lại tab đã để qua đêm) thì dựng lại từ đầu. Việc người xem tự làm trong ngày giữ tới hết ngày. Giữ lại: giao diện sáng/tối, bé đồng hành và tên tự đặt. Phản ánh và hồ sơ thi mẫu mang cờ `demo`; làm mới chỉ thay phần mẫu, phản ánh và hồ sơ người xem tự gửi được giữ. Hồ sơ có nút **Làm mới ngay** (thay cho Xóa tiến độ khi đang bật dữ liệu mẫu).
 - **Dựng từ nội dung thật:** dữ liệu lấy từ các buổi, đề luyện, đề thi thử đang có (kể cả nội dung admin đã xuất bản), nên đổi nội dung thì hôm sau dữ liệu mẫu đi theo.
@@ -396,7 +396,7 @@ Người quản trị app là nhân sự khác người dựng app, nên trang q
 - **Danh hiệu đang đeo** hiện cạnh tên ở Hồ sơ và khung chào Trang chủ; Hồ sơ có thẻ Danh hiệu (6 huy hiệu, số đã sưu tầm, nút Xem bộ sưu tập).
 - **Thẻ khóa** (Khóa học, trang khóa): học từ 80% số buổi thì nhắc "Còn n buổi nữa là nhận danh hiệu ...".
 - **10 danh hiệu mặc định:** Tân Binh Xuất Kích (1 buổi), Mười Buổi Bất Bại (10 buổi), Nửa Đường Không Quay Đầu (50% khóa), Tốt Nghiệp Hạng Chăm (xong một khóa), Chiến Thần VSTEP, Phù Thủy APTIS (xong khóa theo kỳ thi), Học Bá Không Rớt Mic (xong khóa, trung bình từ 90%), Thánh Phá Đề (thi thử từ 6/10), Nhà Sưu Tầm Khóa Học (2 khóa), Huyền Thoại Bảng Vàng (3 khóa).
-- **Sửa:** admin › Danh hiệu › **Bộ sưu tập danh hiệu**: tên, lời chúc, hình (emoji), màu nền huy hiệu, điều kiện, mốc, chỉ tính khóa / kỳ thi, cách mở (trống thì app tự viết), bật tắt; thêm, nhân bản, xóa, đổi thứ tự. Mốc nhắc trên thẻ khóa: Cài đặt app › Quy tắc học. Sửa ngay trên app: trang Danh hiệu › Sửa trang này.
+- **Sửa:** admin › Danh hiệu › **Bộ sưu tập danh hiệu**: tên, lời chúc, hình (emoji), màu nền huy hiệu, điều kiện, mốc, chỉ tính khóa / kỳ thi, cách mở (trống thì app tự viết), bật tắt; thêm, nhân bản, xóa, đổi thứ tự. Mốc nhắc trên thẻ khóa: Cài đặt › Quy tắc học. Sửa ngay trên app: trang Danh hiệu › Sửa trang này.
 - **Tour:** trang Danh hiệu có tour ngắn 2 bước (danh hiệu đang đeo, cách mở thêm).
 - Logic chi tiết: docs/03 mục 13.
 
@@ -408,7 +408,7 @@ Người quản trị app là nhân sự khác người dựng app, nên trang q
 - **Khung giá lớn ở trang khóa chưa mua** khi có ưu đãi: giá gạch + giá mới, lý do, đồng hồ ở trên; hai nút Thêm vào giỏ, Mua ngay xuống hàng dưới, chia đều. Smoke test kiểm nút không đè chữ giá, chữ trong nút không bị cắt (trang Khóa học, trang khóa, thanh toán; máy tính và điện thoại).
 - **Giá ở trang thanh toán** (`A.orderCalc`): dòng gói App tự học của khóa được mời, mua mới, trả giá giảm (làm tròn nghìn đồng), hiện giá gạch ở danh sách gói, giỏ hàng, tóm tắt đơn; ghi "ưu đãi giảm 50%" trong dòng đơn. Không áp cho Combo có Mentor và khi gia hạn. Mã giới thiệu vẫn cộng dồn sau đó.
 - **Khóa gợi ý ở mục Khóa học khác** (`A.recoCourses`): khóa còn lại trong lộ trình sau khóa cao nhất đã có, xếp lên đầu, viền màu nhấn, dải "Gợi ý cho bạn · Bước tiếp theo trong lộ trình VSTEP của bạn". Admin có thể tự chọn danh sách mã khóa thay cho tự gợi ý. Khóa vừa gợi ý vừa đang ưu đãi thì thẻ ở Khóa học khác cũng hiện giá giảm và đồng hồ, cùng một con số với thẻ ưu đãi.
-- **Admin**: Gói & giá › **Gợi ý & ưu đãi khóa thêm** (`A.UPSELL`, link `#/uu-dai-khoa-them`): bật/tắt, mức giảm %, khóa mời mua, số giờ đếm ngược / ngày kết thúc, nhãn, lời mời ({khoa}, {pct}), chữ nút; bật/tắt gợi ý, danh sách khóa gợi ý, số khóa tối đa, nhãn và lý do ({kythi}). Sửa trực tiếp trên app: bật Sửa trực tiếp tại giao diện, thẻ ưu đãi có nút "Sửa ưu đãi" mở ngăn soạn đúng mục này.
+- **Admin**: Bán hàng › **Gợi ý & ưu đãi khóa thêm** (`A.UPSELL`, link `#/uu-dai-khoa-them`): bật/tắt, mức giảm %, khóa mời mua, số giờ đếm ngược / ngày kết thúc, nhãn, lời mời ({khoa}, {pct}), chữ nút; bật/tắt gợi ý, danh sách khóa gợi ý, số khóa tối đa, nhãn và lý do ({kythi}). Sửa trực tiếp trên app: bật Sửa trực tiếp tại giao diện, thẻ ưu đãi có nút "Sửa ưu đãi" mở ngăn soạn đúng mục này.
 - **Tour**: trang Khóa học có tour riêng 3 bước (khóa của bạn, ưu đãi mua thêm, khóa gợi ý), tự chạy lần đầu; admin có hướng dẫn riêng cho trang Gợi ý & ưu đãi và một việc trong Sổ tay công việc.
 
 ## Bấm lọc không làm trang nhảy (13/12/2026)
@@ -437,7 +437,7 @@ Soát toàn bộ app học viên (38 trang) và admin (24 mục) ở máy tính 
 - **Lộ trình trên điện thoại**: số ngày đến ngày thi thành dải ngang như Trang chủ, chữ không còn bị ép thành cột hẹp.
 - **Nút ở khối chào Trang chủ, nút ở màn xong phần** trên điện thoại: cùng bề ngang, không lệch.
 - **Sổ câu sai**: mũi tên mở/đóng luôn ở góc trên phải; nút lọc cùng kiểu với hàng lọc ở các trang khác (nền màu nhấn thay vì nền đen).
-- **Nhãn tiếng Anh “Recommended”** ở trang mua và gia hạn → “Nên chọn”, sửa được trong admin (Cài đặt app › Chữ trên giao diện › Nhãn gói nên chọn, khóa `UI_TEXT.bestLabel`).
+- **Nhãn tiếng Anh “Recommended”** ở trang mua và gia hạn → “Nên chọn”, sửa được trong admin (Cài đặt › Chữ trên giao diện › Nhãn gói nên chọn, khóa `UI_TEXT.bestLabel`).
 - **Admin, Bảng điều khiển trên điện thoại**: số liệu 2 ô một hàng.
 - **Trình soạn trên điện thoại**: ba thẻ Khóa học / Luyện tập / Thi thử không dính chữ, nút Xuất bản không bị cắt.
 - **Tốc độ admin**: menu trái tính lại “mục có thay đổi” cho từng dòng menu (so sánh JSON toàn bộ nội dung khoảng 50 lần) mỗi lần vẽ trang, mất khoảng 1 giây mỗi lần chuyển mục. Giờ tính một lần mỗi lần vẽ: mở admin từ ~1,9 giây còn ~0,9 giây (máy dev, không giả lập chậm).
@@ -449,16 +449,16 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Mô tả:** thay video giới thiệu. Hai cuốn: **Sổ tay học viên** (8 chương, 30 trang: Bắt đầu, Khóa học và buổi học, Luyện tập, Thi thử, Module khác, Lộ trình và tiến độ, Hồ sơ và mua khóa, Đăng ký thi và hỗ trợ) và **Sổ tay quản trị** (7 chương, 24 trang: Làm quen, Soạn nội dung, Bán hàng và thanh toán, Học viên và kỳ thi, Cài đặt app, Bạn đồng hành và hướng dẫn, Lưu và xuất bản). 97 ảnh chụp thật.
 - **Mỗi trang:** câu mở đầu, nút Mở màn hình này, ảnh máy tính (và điện thoại với cuốn học viên) có số tròn đỏ, lời giải thích đánh số, mẹo cuối trang (lời bé), nút trang trước/sau và Mục lục. Rê chuột hoặc chạm vào số thì sáng cả ô trên ảnh lẫn dòng giải thích; bấm ảnh để phóng to (Esc đóng).
 - **Tra cứu:** trang mục lục chia chương, đánh số 1.1, 1.2…; ô tìm kiếm (không cần dấu) tìm trong tên trang, lời mở đầu và từng dòng giải thích; trên màn hình rộng có mục lục bên trái.
-- **Ở đâu:** app: menu **Sổ tay hướng dẫn** (`#/so-tay`, `#/so-tay/<trang>`), điện thoại: thẻ Sổ tay hướng dẫn trong Hồ sơ; admin: **Tổng quan › Sổ tay bằng ảnh** (`#/so-tay`, xem cả hai cuốn); bản in/PDF: `huong-dan/index.html`.
+- **Ở đâu:** app: menu **Sổ tay hướng dẫn** (`#/so-tay`, `#/so-tay/<trang>`), điện thoại: thẻ Sổ tay hướng dẫn trong Hồ sơ; admin: **Trợ giúp › Sổ tay bằng ảnh** (`#/so-tay`, xem cả hai cuốn); bản in/PDF: `huong-dan/index.html`.
 - **Đọc rộng:** trên máy tính có nút tròn đỏ nhạt có mũi tên ở khe giữa menu trái và nội dung (cùng nút với mép sidebar Nội dung khóa học, nơi nút này bấm để thu gọn/mở và kéo để đổi độ rộng), luôn hiện ở mép phải menu, khi menu ẩn thì nằm sát mép trái màn hình; bấm để ẩn/hiện menu trái, mũi tên đổi chiều. Ảnh máy tính tối đa ~1100px, ảnh điện thoại đứng một mình giữ khổ điện thoại (340px) và nằm giữa, khi ẩn thì nội dung rộng hơn và mục lục sổ tay luôn hiện. Mục lục tự tô sáng và cuộn trang đang xem vào giữa (mở bằng link, bấm trước/sau, bấm trong mục lục). Nhớ lựa chọn (`localStorage itts-gbwide`). Thanh cuộn mục lục sổ tay, menu trái app và admin dùng chuẩn thanh cuộn mảnh màu đỏ như sidebar Nội dung khóa học.
 - **Bản in/PDF** luôn nền trắng chữ tối, kể cả khi máy để giao diện tối.
-- **Sửa được:** admin › Hướng dẫn học viên › *Nội dung sổ tay bằng ảnh* (mỗi trang một dòng) và *Tên và lời mở đầu sổ tay*; trong app bật Chế độ sửa, Sửa trang này. Tour: bước Trợ giúp ở Trang chủ nhắc Sổ tay; tour admin chính có bước Sổ tay bằng ảnh.
+- **Sửa được:** admin › Trải nghiệm học viên › *Nội dung sổ tay bằng ảnh* (mỗi trang một dòng) và *Tên và lời mở đầu sổ tay*; trong app bật Chế độ sửa, Sửa trang này. Tour: bước Trợ giúp ở Trang chủ nhắc Sổ tay; tour admin chính có bước Sổ tay bằng ảnh.
 - **File:** `src/js/data/guidebook.js`, `src/js/data/guidebook-shots.js` (sinh ra), `src/js/guidebook.js` (vẽ dùng chung app/admin), `scripts/guidebook/` (chụp ảnh, xem README).
 
 ## Tự đánh giá cuối buổi: nút chọn có chữ (14/12/2026)
 - **Lỗi cũ:** trang Tự đánh giá dùng bảng 4 cột (Tôi có thể… / Chắc chắn / Chưa chắc / Nếu chưa chắc). Trên điện thoại bảng bị chuyển thành khối và ẩn dòng tiêu đề, nên mỗi tiêu chí còn 2 nút tròn xếp dọc không có chữ, lệch và rớt hàng.
 - **Bây giờ:** mỗi tiêu chí là một dòng: chữ tiêu chí, bên phải là thanh chọn dạng viên `.sh-seg` (cùng mẫu với thanh chọn bé, chọn khóa gia hạn) gồm **Chắc chắn** (xanh) / **Chưa chắc** (vàng), bấm lại để bỏ chọn. Dưới là dòng gợi ý có icon bóng đèn “Nếu chưa chắc: …”, đậm hơn khi đã chọn Chưa chắc. Điện thoại: thanh chọn nằm ngay dưới tiêu chí, thẳng lề trái (không đủ chỗ đứng cạnh chữ).
-- **Sửa được:** tiêu chí và gợi ý ôn lại vẫn ở admin › buổi học › Tự đánh giá cuối buổi (hoặc Sửa trang này trên app). Chữ 2 nút và nhãn “Nếu chưa chắc:” ở admin › Cài đặt app › Quy tắc học (`selfYes`, `selfNo`, `selfTip`).
+- **Sửa được:** tiêu chí và gợi ý ôn lại vẫn ở admin › buổi học › Tự đánh giá cuối buổi (hoặc Sửa trang này trên app). Chữ 2 nút và nhãn “Nếu chưa chắc:” ở admin › Cài đặt › Quy tắc học (`selfYes`, `selfNo`, `selfTip`).
 - **File:** `src/js/views/lesson.js` (`selfPage`), `src/css/app.css` (`.self-row`, `.self-seg`, `.self-tip`), `src/js/data/settings.js`.
 
 ## Early bird: giá ưu đãi chung trong một khung giờ (14/12/2026)
@@ -466,14 +466,14 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Khung giờ chung cho mọi người**: `A.early()` chỉ trả ưu đãi khi đang bật và giờ hiện tại nằm trong [start, start + hours). Trước giờ và sau giờ đều không hiện, không giảm. Không có kiểu "đếm ngược từ lúc mới thấy" để đồng hồ luôn trung thực.
 - **Áp giá** (`A.earlyPrice`, `A.orderCalc`): Khóa lẻ mua mới hoặc mua lại khóa đã hết hạn lấy giá Early bird; gia hạn khóa còn hạn giữ giá thường. Trọn bộ (mua mới và nâng cấp) và Trọn bộ + Mentor: xem mục audit vòng 2 bên dưới (chính sách hiện hành). Đơn 0đ đi đường "Không cần thanh toán" có sẵn.
 - **Hiện ở đâu**: dải `A.earlyBanner()` (kiểu `.exp-note` + đồng hồ `.up-cd` + nút) ở Trang chủ và đầu trang Khóa học; giá gạch + giá Early bird + đồng hồ trên thẻ khóa chưa mua (`A.planPrice`) và ở danh sách gói trang thanh toán. Hết giờ đồng hồ có sẵn tự vẽ lại trang, dải và giá giảm biến mất.
-- **Admin**: Gói & giá › **Early bird** (`#/early-bird`), có hướng dẫn quản trị 3 bước. Sửa trực tiếp trên app: bật Sửa trực tiếp tại giao diện, dải Early bird có nút "Sửa".
+- **Admin**: Bán hàng › **Early bird** (`#/early-bird`), có hướng dẫn quản trị 3 bước. Sửa trực tiếp trên app: bật Sửa trực tiếp tại giao diện, dải Early bird có nút "Sửa".
 - **Tour**: trang Khóa học thêm bước "Early bird" (chỉ hiện khi đang có ưu đãi, không có thì tour tự bỏ qua).
 - **Website giới thiệu** (repo itts-app-web-info) đọc `A.EARLY` khi đồng bộ, và đọc thêm bản đã xuất bản (`content-data.js` của app) ngay lúc người xem mở trang, nên bật trong admin rồi xuất bản là web hiện dải Early bird, không cần chờ đồng bộ.
 
 ## Được tư vấn trước trong hộp Mua thêm (15/12/2026)
 - **Mô tả:** hộp **Mua thêm** (nút + ở thẻ Thời hạn, nút Mua thêm / Gia hạn ở Hồ sơ) có lựa chọn đầu tiên **"Được tư vấn trước · Chưa chọn gói, cần hỏi thêm"** ở cả 3 tab Gói app, Mentor, Module, giống popup đăng ký của website giới thiệu. Chọn nó thì bỏ chọn gói, ô tổng tiền thay bằng ô **Họ và tên**, **Số điện thoại (Zalo)** (lấy sẵn từ Hồ sơ), **Bạn muốn hỏi gì** (không bắt buộc), nút Thanh toán thành **Gửi yêu cầu tư vấn**. Kiểm họ tên đủ 2 chữ, số điện thoại 10 số bắt đầu bằng 0; sai thì báo ngay dưới ô, hộp không đóng. Gửi xong hiện hộp báo đã gửi (bé vui); họ tên, số điện thoại điền vào Hồ sơ nếu Hồ sơ còn trống. Bấm lại một gói là quay về Thanh toán.
-- **Cấu hình:** `A.CONSULT` (data/settings.js): `on`, `title`, `sub`, `intro`, `notePh`, `ok`, `doneTitle`, `doneText`. Admin: **Gói & giá › Được tư vấn trước** (`#/tu-van-truoc`), tắt "Đang dùng" để ẩn lựa chọn. Sửa trực tiếp trên app: bật Sửa trực tiếp tại giao diện, chọn Được tư vấn trước, bấm "Sửa lựa chọn tư vấn".
-- **Danh sách yêu cầu:** admin **Tổng quan › Yêu cầu tư vấn** (`#/yeu-cau-tu-van`), số đỏ trên menu là yêu cầu mới. Cột Gửi lúc, Học viên (tên, số gọi được), Đang xem (tab và khóa lúc gửi, vd. "Gia hạn khóa VSTEP B1"), Muốn hỏi, Trạng thái (Mới, Đã liên hệ, Đã mua, Chưa mua), xóa. Có hướng dẫn quản trị 2 bước và việc "Gọi lại học viên cần tư vấn" trong Sổ tay công việc.
+- **Cấu hình:** `A.CONSULT` (data/settings.js): `on`, `title`, `sub`, `intro`, `notePh`, `ok`, `doneTitle`, `doneText`. Admin: **Bán hàng › Được tư vấn trước** (`#/tu-van-truoc`), tắt "Đang dùng" để ẩn lựa chọn. Sửa trực tiếp trên app: bật Sửa trực tiếp tại giao diện, chọn Được tư vấn trước, bấm "Sửa lựa chọn tư vấn".
+- **Danh sách yêu cầu:** admin **Việc cần xử lý › Yêu cầu tư vấn** (`#/yeu-cau-tu-van`), số đỏ trên menu là yêu cầu mới. Cột Gửi lúc, Học viên (tên, số gọi được), Đang xem (tab và khóa lúc gửi, vd. "Gia hạn khóa VSTEP B1"), Muốn hỏi, Trạng thái (Mới, Đã liên hệ, Đã mua, Chưa mua), xóa. Có hướng dẫn quản trị 2 bước và việc "Gọi lại học viên cần tư vấn" trong Sổ tay công việc.
 - **File chính:** `src/js/account.js` (`A.showShop`, `A.consults`, `A.saveConsults`), `src/admin/admin.js` (`consults()`), `src/js/data/admin-tour.js`, CSS `.sh-consult`, `.sh-cs`.
 - **Dữ liệu:** `localStorage['itts-consults']` (giữ 300 yêu cầu gần nhất): `{ id, at, name, phone, note, topic, tab, status }`.
 - **Giới hạn:** bản demo chưa có máy chủ nên admin chỉ thấy yêu cầu gửi từ cùng trình duyệt; chưa báo cho nhân viên sales khi có yêu cầu mới (xem 04).
@@ -488,18 +488,18 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Trang Khóa học:** kỳ thi chưa có khóa nào có thẻ Trọn bộ ở đầu mục Khóa học khác (`A.bundleCard`, `data-tour-at="bundle"`); thẻ khóa ghi thêm dòng "hoặc Trọn bộ 4 khóa ...".
 - **Mentor kèm Trọn bộ** (`S.mentor.pend`): chưa chạy cho tới khi học viên bấm **Bắt đầu Mentor** (ô Mentor ở thẻ Thời hạn, biên nhận). `A.startMentor()`. Mua Mentor riêng vẫn tính từ ngày mua.
 - **Quà:** buổi Mentor định hướng cộng vào Mentor theo buổi; module quà (`S.giftMods`) là module đầu tiên học viên chọn có giá 0đ (hộp Mua thêm tab Module, ô Module có nút Chọn module).
-- **Module:** thêm giá cả bộ `A.MODULE_ALL` (790.000đ, admin › Giá module & tài khoản mẫu), lựa chọn "Cả 6 module" trong hộp Mua thêm khi chưa có module nào.
+- **Module:** thêm giá cả bộ `A.MODULE_ALL` (790.000đ, admin › Giá module), lựa chọn "Cả 6 module" trong hộp Mua thêm khi chưa có module nào.
 - **Early bird:** thêm `EARLY.priceFull` (giá Trọn bộ; để trống = giá thường), `{giatb}` trong chữ. Áp cho gói nào: xem mục audit vòng 2 (chính sách hiện hành).
 - **Hộp Mua thêm giữ bố cục cố định:** lúc mở đo chiều cao lớn nhất của mọi tab / lựa chọn, khung nội dung giữ chiều cao đó, ô tổng tiền dồn đáy, đổi tab hay đổi lựa chọn không làm hộp nhảy (anh góp ý 15/12). Giá gạch nằm trên giá mới để chữ gói không bị ép trên điện thoại.
 - **Bản nháp / xuất bản cũ:** `A.contentFill` tự đổi `APP_PLANS` cũ (không có Trọn bộ) sang bảng mới, giữ giá Khóa lẻ đã sửa; `UPSELL` cũ (có `pct`) lấy lại chữ mới.
-- **Admin:** Gói & giá › Gói học trên app (bật Trọn bộ, tháng Mentor, quà), Gợi ý & nâng lên Trọn bộ, Early bird (thêm Giá Trọn bộ), Giá module (thêm Giá cả bộ module); Chữ trên giao diện › Chính sách đổi khóa. Tour quản trị, Sổ tay bằng ảnh (chụp lại trang Khóa học, Thanh toán, Đổi giá, Gợi ý) đã cập nhật.
+- **Admin:** Bán hàng › Gói học trên app (bật Trọn bộ, tháng Mentor, quà), Gợi ý & nâng lên Trọn bộ, Early bird (thêm Giá Trọn bộ), Giá module (thêm Giá cả bộ module); Chữ trên giao diện › Chính sách đổi khóa. Tour quản trị, Sổ tay bằng ảnh (chụp lại trang Khóa học, Thanh toán, Đổi giá, Gợi ý) đã cập nhật.
 - **Tour app:** trang Khóa học: bước "Nâng lên Trọn bộ" (thẻ nâng cấp) và bước mới "Trọn bộ cả lộ trình".
 - **Dữ liệu mẫu:** khóa VSTEP B2 của tài khoản mẫu đổi thành gói 6 tháng (490.000đ) để giá nâng cấp mẫu hợp lý (1.290.000 − 980.000 = 310.000đ).
 - **Website giới thiệu:** cần làm theo cùng dữ liệu (3 thẻ: Khóa lẻ, Trọn bộ, Trọn bộ + Mentor; nút Chưa chắc, cần tư vấn).
 
 ## Mở Early bird 48 giờ và nút Trang quản trị trên thanh trên (15/12/2026)
 
-- **Early bird đang mở** từ 11:05 ngày 15/12/2026 (giờ Việt Nam), 48 giờ, tới 11:05 ngày 17/12/2026: Khóa lẻ 0đ, Trọn bộ 0đ (nâng cấp cùng giá người mới, Trọn bộ + Mentor 700.000đ, gia hạn khóa còn hạn giữ giá thường; xem mục audit vòng 2). Đặt trong `content-data.js` (khóa `EARLY`), sửa hoặc tắt ở admin › Gói & giá › Early bird rồi xuất bản lại. Website giới thiệu đọc cùng file này nên đếm ngược trùng giờ.
+- **Early bird đang mở** từ 11:05 ngày 15/12/2026 (giờ Việt Nam), 48 giờ, tới 11:05 ngày 17/12/2026: Khóa lẻ 0đ, Trọn bộ 0đ (nâng cấp cùng giá người mới, Trọn bộ + Mentor 700.000đ, gia hạn khóa còn hạn giữ giá thường; xem mục audit vòng 2). Đặt trong `content-data.js` (khóa `EARLY`), sửa hoặc tắt ở admin › Bán hàng › Early bird rồi xuất bản lại. Website giới thiệu đọc cùng file này nên đếm ngược trùng giờ.
 - **Nút Trang quản trị** chuyển từ cuối sidebar ra thanh trên cùng, bên phải, cạnh nút Sửa trực tiếp (`.chip-adm`, hiện khi `A.SHOW_ADMIN_LINK`). Máy tính rộng hiện icon bánh răng + chữ "Quản trị", màn hẹp và điện thoại chỉ hiện icon. Trước đây điện thoại không có lối vào admin. Tour có thêm chỗ chỉ "Thanh trên: Trang quản trị" (`data-tour-at="admin"`).
 
 ## Thanh toán đồng bộ với popup đăng ký trên website (15/12/2026)
@@ -548,7 +548,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 
 ## Sửa theo audit vòng 4: logic giá và quyền (15/12/2026)
 
-- **Chặn vào bài theo quyền:** `A.courseAccess(cid)` ('on' còn hạn, 'exp' hết hạn, 'none' chưa mua), `A.sessionOpen(cid, sid)`. Chưa mua hoặc hết hạn chỉ học thử `RULES.trialSes` buổi đầu (mặc định 1); buổi khác hiện trang `A.lessonLockView` (bé + lời nhắn + nút Mua khóa / Gia hạn khóa + Về trang khóa). Trang khóa ghi "Chưa mua · học thử 1 buổi đầu" hoặc "Đã hết hạn · học thử 1 buổi đầu". Người soạn (xem trước, Sửa trực tiếp) vẫn vào mọi buổi. Chữ sửa ở admin › Cài đặt app › Quy tắc học (`trialSes`, `lockNoneTitle`, `lockNoneText`, `lockExpTitle`, `lockExpText`).
+- **Chặn vào bài theo quyền:** `A.courseAccess(cid)` ('on' còn hạn, 'exp' hết hạn, 'none' chưa mua), `A.sessionOpen(cid, sid)`. Chưa mua hoặc hết hạn chỉ học thử `RULES.trialSes` buổi đầu (mặc định 1); buổi khác hiện trang `A.lessonLockView` (bé + lời nhắn + nút Mua khóa / Gia hạn khóa + Về trang khóa). Trang khóa ghi "Chưa mua · học thử 1 buổi đầu" hoặc "Đã hết hạn · học thử 1 buổi đầu". Người soạn (xem trước, Sửa trực tiếp) vẫn vào mọi buổi. Chữ sửa ở admin › Cài đặt › Quy tắc học (`trialSes`, `lockNoneTitle`, `lockNoneText`, `lockExpTitle`, `lockExpText`).
 - **Chốt giá lúc tạo đơn:** bấm Thanh toán sang bước QR thì ghi `S.lockAt`; `A.orderCalc` tính giá (Early bird) theo giờ đó (`A.priceAt`), nên Early bird hết giờ giữa lúc quét QR thì đơn vẫn giữ giá, dòng lý do ghi `UI_TEXT.whyLocked`. Quá thời gian giữ đơn (`PAYMENT.holdMins`) thì không xác nhận được: quay về bước chọn gói, giá tính lại, báo `UI_TEXT.holdExpired`.
 - **Hai tab:** `store.js` nghe sự kiện `storage`, tab kia ghi thì đọc lại và vẽ lại màn hình; `finish()` đọc lại (`store.reload()`) trước khi ghi đơn. Không còn mất đơn khi mở 2 tab.
 - **Khóa lẻ hết hạn mua lại trong Early bird** có giá người mới, dòng đơn ghi "Mua lại 6/12 tháng" (không gọi là gia hạn). Thẻ khóa (`A.planPrice`) dùng cùng quy tắc: khóa lẻ hết hạn hiện giá gạch, giá Early bird và đồng hồ; khóa thuộc Trọn bộ đã hết hạn giữ giá gia hạn thường (mua lại Trọn bộ thì có giá Early bird). Gia hạn khóa còn hạn và gia hạn cả Trọn bộ giữ giá thường.
@@ -559,5 +559,26 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 
 - Trên màn từ 1024px trở lên, app và trang quản trị mặc định hiện ở cỡ 90%, giống như người dùng tự thu nhỏ trình duyệt xuống 90%: chữ, nút, khoảng cách đều nhỏ lại theo cùng tỉ lệ, mỗi màn chứa được nhiều nội dung hơn, trông thoáng hơn.
 - Điện thoại và máy tính bảng dọc (dưới 1024px) giữ 100% để chữ không quá nhỏ.
-- Chỉnh trong admin: Cài đặt app › Cỡ hiển thị (`A.DISPLAY.uiZoom`, 70 đến 110; 100 = cỡ gốc). Lưu xong, chuyển sang trang khác là thấy cỡ mới.
+- Chỉnh trong admin: Cài đặt › Cỡ hiển thị (`A.DISPLAY.uiZoom`, 70 đến 110; 100 = cỡ gốc). Lưu xong, chuyển sang trang khác là thấy cỡ mới.
 - Người học vẫn tự phóng to, thu nhỏ trình duyệt được như bình thường; mức của app nhân thêm vào mức của trình duyệt.
+
+## Bố cục admin mới (15/12/2026)
+
+- **Vì sao:** menu cũ 15 nhóm, chữ "Khóa học" xuất hiện hai lần, hướng dẫn rải 3 nơi, việc xử lý hằng ngày lẫn với tài liệu. Nay nhóm theo việc nhân sự làm, 11 nhóm.
+- **Menu admin app** (`SECTIONS` trong `src/admin/admin.js`):
+  - Hôm nay: Bảng điều khiển.
+  - Việc cần xử lý: Yêu cầu tư vấn, Phản ánh của học viên, Hồ sơ đăng ký thi, Nội dung cần xem lại.
+  - Khóa học & đề: Soạn buổi học, Danh sách khóa, Trang giới thiệu khóa, Luyện tập, Thi thử, Dạng câu hỏi, Thông tin kỳ thi.
+  - Module & từ vựng: Danh sách module, Giá module, Bộ sưu tập từ vựng, Từ theo chủ đề, Hình flashcard, Nhìn tranh gõ từ, Shadowing, Câu mẫu Writing, Bài chép mẫu.
+  - Bán hàng: Gói học trên app, Giá Mentor, Early bird, Mã giới thiệu, Gợi ý & nâng lên Trọn bộ, Được tư vấn trước, Thanh toán.
+  - Mentor: Điều hành Mentor, Khung giờ & phòng Mentor.
+  - Lịch thi: Đơn vị tổ chức thi, Lịch thi.
+  - Trải nghiệm học viên: Bạn đồng hành, Lời nhắn theo ngữ cảnh, Danh hiệu sưu tầm, Danh hiệu cuối phần, Tour hướng dẫn, Mẹo lần đầu, Sổ tay bằng ảnh (nội dung, tên cuốn), Chữ trên giao diện.
+  - Website giới thiệu: 3 link mở admin web ở thẻ mới (Trang & khối nội dung, Bán hàng trên web, Xuất bản website). Địa chỉ web: Cài đặt › Thông tin trung tâm, ô Website giới thiệu app (`A.CONTACT.webInfo`).
+  - Cài đặt: Thông tin trung tâm, Quy tắc học & điểm XP, Tài khoản mẫu (`MAIN_COURSE`, mục mới `#/tai-khoan-mau`), Cỡ hiển thị, Xuất bản & sao lưu, Lịch sử thay đổi.
+  - Trợ giúp: Hướng dẫn sử dụng, Sổ tay bằng ảnh, Sửa sổ tay công việc, Sửa hướng dẫn trang quản trị.
+- **Bỏ:** mục "Màn chọn bé lần đầu" (chỉ là link, câu tự giới thiệu sửa ở Bạn đồng hành). "Giá module" tách thành Giá module và Tài khoản mẫu.
+- **Giữ nguyên** id mục và đường dẫn `#/...` nên link cũ, link Sửa trực tiếp trên app vẫn đúng.
+- **Admin web** (repo itts-app-web-info) sắp lại cùng kiểu: Hôm nay, Việc cần xử lý, Trang, Giới thiệu app, Bán hàng, Tin tưởng, Cài đặt, Admin app (link mở admin app). Hai admin vẫn tách riêng dữ liệu và code, chỉ giống nhau ở tên nhóm, thứ tự để nhân sự quen tay.
+- **Hướng dẫn cập nhật theo:** tour chính trang quản trị (bước menu, Việc cần xử lý, Website giới thiệu, Cài đặt; thêm vào `A.ADMIN_TOUR_NEW` để người đã xem tour vẫn thấy bước mới), Sổ tay công việc, Sổ tay quản trị bằng ảnh (chữ). Ảnh chụp sổ tay quản trị cần chụp lại bằng `scripts/guidebook` khi tiện.
+

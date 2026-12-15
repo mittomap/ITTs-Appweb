@@ -436,7 +436,7 @@
     return {
       title: `Buổi ${S.no} - ${S.title}`,
       /* Quyền admin: mở đúng buổi/phần/hoạt động đang xem trong trình soạn */
-      /* Màn cuối phần (danh hiệu cuối phần: admin › Danh hiệu; mốc mở khóa: Cài đặt app) và màn hết tim; còn lại mở đúng câu trong trình soạn */
+      /* Màn cuối phần (danh hiệu cuối phần: admin › Trải nghiệm học viên › Danh hiệu cuối phần; mốc mở khóa: Cài đặt app) và màn hết tim; còn lại mở đúng câu trong trình soạn */
       edit: () => (L.part < NP && PS(L.part).qi >= S.parts[L.part].pages.length ? '#/danh-hieu' : L.part < NP && PS(L.part).hearts <= 0 ? '#/quy-tac-hoc' : '#/soan/khoa-hoc/' + CID + '/' + A.studioSi(CID, S) + (L.part < NP ? '/' + L.part + '/' + PS(L.part).qi : '')),
       full: true,
       path: () => A.url.lesson(sid, L.part),

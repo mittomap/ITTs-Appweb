@@ -184,7 +184,7 @@
     requestAnimationFrame(() => root && root.classList.add('in'));
   }
 
-  /* Màn chọn bé: 3 bé tự giới thiệu (câu pitch trong A.BUDDIES, sửa ở admin › Bạn đồng hành › Tính cách & câu thoại).
+  /* Màn chọn bé: 3 bé tự giới thiệu (câu pitch trong A.BUDDIES, sửa ở admin › Trải nghiệm học viên › Bạn đồng hành).
      Bấm bé nào là áp ngay tên, màu nhấn toàn trang, câu thoại của bé đó để học viên xem thử. */
   const pickHtml = () => `<div class="tour-pick" role="radiogroup" aria-label="Chọn bạn đồng hành">${Object.keys(A.BUDDIES || {}).map((id) => {
     const B = A.BUDDIES[id], on = A.buddy && A.buddy() === id;

@@ -13,7 +13,7 @@
      - Trọn bộ (bundle): mở cả các khóa trong lộ trình của kỳ thi (A.PATHS), một hạn chung, tặng buổi Mentor định hướng (giftMentor) và module tự chọn (giftModule).
      - Trọn bộ + Mentor: như Trọn bộ, kèm mentorMonths tháng Mentor không giới hạn, bắt đầu tính khi học viên bấm Bắt đầu Mentor.
      Đã có khóa lẻ còn hạn mà mua Trọn bộ cùng kỳ thi = nâng cấp: trả giá Trọn bộ trừ số đã trả cho các khóa đó (A.bundleQuote).
-     Tên, mô tả có thể dùng {kythi} (VSTEP / APTIS) và {n} (số khóa trong lộ trình). Sửa trong admin: Gói & giá › Gói học trên app. */
+     Tên, mô tả có thể dùng {kythi} (VSTEP / APTIS) và {n} (số khóa trong lộ trình). Sửa trong admin: Bán hàng › Gói học trên app. */
   A.APP_PLANS = [
     { id: 'pkg01', name: 'Khóa lẻ 6 tháng', sub: '1 khóa · 81.700đ/tháng', price: 490000, months: 6 },
     { id: 'pkg02', name: 'Khóa lẻ 12 tháng', sub: '1 khóa · 65.800đ/tháng · tiết kiệm 190.000đ', price: 790000, months: 12 },
@@ -39,7 +39,7 @@
   A.MODULE_ALL = 790000;
   A.MODULE_OFF = 0.1; /* mua từ 2 module giảm 10% tổng */
   /* Mã giới thiệu nhập ở trang thanh toán (không phân biệt hoa thường). pct: giảm % tổng đơn, amount: giảm thêm số tiền (đồng),
-     until: hạn dùng năm-tháng-ngày (để trống = không hạn), active: tắt để ngừng nhận. Sửa trong admin: Gói & giá › Mã giới thiệu.
+     until: hạn dùng năm-tháng-ngày (để trống = không hạn), active: tắt để ngừng nhận. Sửa trong admin: Bán hàng › Mã giới thiệu.
      ITTs: anh chốt 11/12, đưa đơn về 0đ để mua thử các khóa đã soạn nội dung. */
   A.PROMOS = [
     { code: 'ITTs', name: 'Giới thiệu nội bộ ITTs', pct: 100, amount: 0, until: '', active: true, note: 'Đơn về 0đ, bỏ qua bước thanh toán' }
@@ -49,13 +49,13 @@
      một thẻ mời nâng lên Trọn bộ của kỳ thi đó, chỉ trả phần chênh lệch (giá Trọn bộ trừ số đã trả cho các khóa cùng kỳ thi còn hạn).
      off: giảm thêm (đồng) nếu nâng cấp trong thời hạn ưu đãi; hours: số giờ ưu đãi tính từ lần đầu thấy thẻ, until: ngày kết thúc chung.
      Không giảm thêm (off 0) thì không có đồng hồ, thẻ luôn hiện. {khoa} = các khóa đã có, {tronbo} = tên Trọn bộ, {n} = số khóa, {thang} = số tháng,
-     {gia} = giá phải trả. Sửa trong admin: Gói & giá › Gợi ý & nâng lên Trọn bộ. */
+     {gia} = giá phải trả. Sửa trong admin: Bán hàng › Gợi ý & nâng lên Trọn bộ. */
   A.UPSELL = { on: true, off: 0, hours: 0, until: '', label: 'Ưu đãi riêng cho bạn', text: 'Bạn đã có {khoa}. Lên {tronbo} là đủ cả {n} khóa, chung một hạn {thang} tháng, tiền đã trả được trừ vào giá.', textEarly: 'Bạn đã có {khoa}. Đang giờ Early bird, lên {tronbo} cùng giá người mới: {gia} cho cả {n} khóa, chung một hạn {thang} tháng.', btn: 'Nâng lên Trọn bộ',
     recoOn: true, reco: '', recoMax: 3, recoLabel: 'Gợi ý cho bạn', recoWhy: 'Bước tiếp theo trong lộ trình {kythi} của bạn', recoWhyPick: 'Trung tâm gợi ý cho bạn' };
   /* Early bird: trong một khung giờ chung cho mọi người (start + hours), mua mới Khóa lẻ có giá price, mua mới Trọn bộ có giá priceFull
      (đồng; 0 = miễn phí; priceFull để trống = Trọn bộ giữ giá thường). Không áp cho gói có Mentor, gia hạn, nâng cấp.
      Trước giờ bắt đầu và sau khi hết giờ thì không hiện, không giảm. Website giới thiệu đọc đúng cấu hình này.
-     start: năm-tháng-ngày giờ:phút theo giờ Việt Nam (vd. 2026-12-15 20:00). {gia} = giá Khóa lẻ, {giatb} = giá Trọn bộ, {gio} = số giờ. Sửa trong admin: Gói & giá › Early bird. */
+     start: năm-tháng-ngày giờ:phút theo giờ Việt Nam (vd. 2026-12-15 20:00). {gia} = giá Khóa lẻ, {giatb} = giá Trọn bộ, {gio} = số giờ. Sửa trong admin: Bán hàng › Early bird. */
   A.EARLY = { on: false, start: '', hours: 48, price: 0, priceFull: '', label: 'Early bird', title: 'Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ', text: 'Khóa lẻ còn {gia}, Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.', btn: 'Chọn khóa ngay' };
   A.earlyStart = (s) => { const m = String(s || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?$/); return m ? Date.parse(`${m[1]}-${m[2]}-${m[3]}T${String(m[4] || 0).padStart(2, '0')}:${m[5] || '00'}:00+07:00`) : NaN; };
   A.early = (at) => {
@@ -146,7 +146,7 @@
   const CID = { 'Khóa VSTEP B1': 'vstep-b1', 'Khóa VSTEP B2': 'vstep-b2' };
   A.account = () => {
     const st = store.get();
-    /* Tài khoản mẫu (2 khóa đã mua) chỉ tạo khi bật "Tài khoản mẫu" trong admin › Cài đặt app › Quy tắc học. Tắt thì gỡ 2 khóa mẫu, giữ khóa học viên tự mua */
+    /* Tài khoản mẫu (2 khóa đã mua) chỉ tạo khi bật "Tài khoản mẫu" trong admin › Cài đặt › Quy tắc học. Tắt thì gỡ 2 khóa mẫu, giữ khóa học viên tự mua */
     const demo = A.rule('demoAccount') !== false;
     if (!st.account || !st.account.v2) {
       const now = d0(Date.now());

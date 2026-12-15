@@ -1,5 +1,5 @@
 /* Lịch thi thật và đơn vị tổ chức thi VSTEP, APTIS cho trang Đăng ký thi.
-   Lịch đổi thường xuyên: sửa ở trang quản trị (mục Đăng ký thi › Đơn vị tổ chức thi, Lịch thi) rồi xuất bản.
+   Lịch đổi thường xuyên: sửa ở trang quản trị (mục Lịch thi › Đơn vị tổ chức thi, Lịch thi) rồi xuất bản.
    Mỗi đơn vị ghi nguồn (src) và ngày cập nhật (updated) để học viên biết lịch lấy từ đâu, khi nào.
    Ngày dạng YYYY-MM-DD. close = hạn cuối nộp hồ sơ; để trống nếu đơn vị chưa công bố hạn. */
 (function (A) {

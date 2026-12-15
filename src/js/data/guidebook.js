@@ -1,7 +1,7 @@
 /* Sổ tay hướng dẫn bằng ảnh (menu Sổ tay hướng dẫn của app, mục Sổ tay bằng ảnh của trang quản trị, bản in huong-dan/).
-   Sửa được trong trang quản trị: Hướng dẫn học viên › Nội dung sổ tay bằng ảnh.
+   Sửa được trong trang quản trị: Trải nghiệm học viên › Sổ tay bằng ảnh: nội dung.
    - A.GUIDEBOOK_BOOKS: tên, dành cho ai, lời mở đầu của hai cuốn: hoc-vien (học viên), quan-tri (người quản lý, nhân sự soạn nội dung).
-     Sửa ở Hướng dẫn học viên › Tên và lời mở đầu sổ tay.
+     Sửa ở Trải nghiệm học viên › Sổ tay bằng ảnh: tên cuốn.
    - A.GUIDEBOOK: các trang, mỗi trang một màn hình. Chương lấy theo ô chapter (các trang cùng chương đứng liền nhau).
      items: các số chú thích [tiêu đề, lời giải thích, chỗ chỉ trên ảnh]. Chỗ chỉ: tên chỗ tour (vd. resume), text:Chữ trên màn hình
      (ô nhỏ nhất chứa chữ đó), box:Chữ (cả khung/thẻ chứa chữ đó), css:bộ chọn; thêm "2|" phía trước để chỉ tìm ở ảnh thứ 2.
@@ -272,9 +272,9 @@
       /* ============ SỔ TAY QUẢN TRỊ ============ */
       P(Q, 'Làm quen trang quản trị', 'bang-dieu-khien', 'Bảng điều khiển và menu',
         'Mở trang quản trị là vào Bảng điều khiển: nội dung đang có, thay đổi chưa xuất bản và lối đi nhanh tới mọi mục.', [
-          I('Menu các mục', 'Xếp theo nhóm: Tổng quan, Soạn nội dung, Thông tin khóa và kỳ thi, Từ vựng, Module, Gói và giá, Đăng ký thi, Bạn đồng hành, Hướng dẫn, Cài đặt app. Chấm màu cạnh tên là mục có thay đổi chưa xuất bản.', 'nav'),
-          I('Hướng dẫn sử dụng, Sổ tay bằng ảnh', 'Sổ tay công việc có nút Chỉ tôi làm; Sổ tay bằng ảnh là cuốn bạn đang đọc.', 'm-guide'),
-          I('Việc cần xem hằng ngày', 'Phản ánh của học viên, Yêu cầu tư vấn và Hồ sơ đăng ký thi; số đỏ là việc mới chưa xử lý.', 'm-reports'),
+          I('Menu các mục', 'Xếp theo việc bạn làm: Hôm nay, Việc cần xử lý (tư vấn, phản ánh, hồ sơ thi, nội dung cần xem lại), Khóa học & đề, Module & từ vựng, Bán hàng, Mentor, Lịch thi, Trải nghiệm học viên, Website giới thiệu, Cài đặt, Trợ giúp. Chấm màu cạnh tên là mục có thay đổi chưa xuất bản.', 'nav'),
+          I('Trợ giúp', 'Nhóm Trợ giúp cuối menu có Hướng dẫn sử dụng (sổ tay công việc, nút Chỉ tôi làm) và Sổ tay bằng ảnh (cuốn bạn đang đọc). Nút dấu hỏi trên thanh trên cùng mở hướng dẫn của trang đang xem.', 'help'),
+          I('Việc cần xử lý', 'Yêu cầu tư vấn, Phản ánh của học viên, Hồ sơ đăng ký thi, Nội dung cần xem lại; số đỏ là việc mới chưa xử lý.', 'm-consults'),
           I('Tìm nhanh', 'Gõ một từ, một câu hay tên đề để nhảy thẳng tới chỗ cần sửa.', 'search'),
           I('Xem trước bản nháp', 'Bật rồi bấm Mở app: app trên máy này hiện đúng bản đang sửa.', 'preview'),
           I('Mở app', 'Mở app học viên ở thẻ mới.', 'openapp'),
@@ -303,7 +303,7 @@
 
       P(Q, 'Soạn nội dung', 'sua-cau-trong-buoi', 'Sửa hoặc thêm câu trong một buổi học',
         'Khi phát hiện câu sai đáp án, lời giải thích chưa rõ, hoặc cần thêm hoạt động.', [
-          I('Mở trình soạn', 'Menu Soạn nội dung › Khóa học & buổi học.', '1|m-soan-kh'),
+          I('Mở trình soạn', 'Menu Khóa học & đề › Soạn buổi học.', '1|m-soan-kh'),
           I('Chọn khóa, buổi, phần', 'Ở cây bên trái mở khóa, buổi rồi phần. Ô tìm phía trên tìm được cả câu và từ (phím tắt /).', '2|st-tree'),
           I('Chọn câu trên dải', 'Mỗi ô là một câu theo đúng thứ tự học viên làm. Bấm để sửa, kéo để đổi chỗ, ô + để thêm câu từ mẫu.', '2|st-strip'),
           I('Sửa câu', 'Điền đề, phương án, bấm chữ cái để chọn đáp án đúng, viết lời giải thích. Thiếu thông tin thì có dòng cảnh báo đỏ.', '2|st-form'),
@@ -347,29 +347,29 @@
         ], 'Ở trang có tour, nút Thêm bước tour cho chỉ vào một chỗ trên trang để thêm bước hướng dẫn.', ''),
       P(Q, 'Soạn nội dung', 'thong-tin-khoa', 'Sửa thông tin khóa, giới thiệu khóa, từ vựng, module',
         'Khi đổi tên khóa, ảnh bìa, mô tả, danh sách từ, bài module.', [
-          I('Chọn mục', 'Thông tin khóa & kỳ thi, Từ vựng, Module luyện kỹ năng trên menu.', 'm-COURSES'),
+          I('Chọn mục', 'Khóa học & đề (Danh sách khóa, Trang giới thiệu khóa, Thông tin kỳ thi) hoặc Module & từ vựng trên menu.', 'm-COURSES'),
           I('Các khóa', 'Bấm một khóa để đổi ảnh bìa, mô tả. Giá khóa lấy theo Gói học trên app.', 'ed-row'),
           I('Giới thiệu khóa', 'Dành cho ai, trọng tâm, học xong làm được gì.', 'm-COURSE_INFO')
         ], 'Lưu xong mở app để xem trước rồi mới xuất bản.', '#/khoa-hoc'),
 
-      P(Q, 'Bán hàng và thanh toán', 'doi-gia', 'Đổi giá gói học',
+      P(Q, 'Bán hàng', 'doi-gia', 'Đổi giá gói học',
         'Khóa lẻ 6 / 12 tháng cho 1 khóa (cũng là giá gia hạn), Trọn bộ cho cả lộ trình kỳ thi.', [
           I('Các gói', 'Bấm gói để đổi tên, giá, số tháng, quà tặng, dòng mô tả dưới giá.', 'ed-row'),
           I('Thêm gói', 'Bật Trọn bộ để gói mở cả lộ trình; điền Tháng Mentor để gói kèm Mentor.', 'ed-add'),
-          I('Giá khác', 'Giá Mentor ở mục Mentor; giá module, mức giảm khi mua nhiều ở Giá module & tài khoản mẫu.', 'm-APP_PLANS')
+          I('Giá khác', 'Giá Mentor ở Bán hàng › Giá Mentor; giá module, mức giảm khi mua nhiều ở Module & từ vựng › Giá module.', 'm-APP_PLANS')
         ], 'Sau khi lưu, mở app xem trang thanh toán rồi xuất bản.', '#/goi-app'),
-      P(Q, 'Bán hàng và thanh toán', 'ma-gioi-thieu', 'Tạo mã giới thiệu',
+      P(Q, 'Bán hàng', 'ma-gioi-thieu', 'Tạo mã giới thiệu',
         'Khi chạy ưu đãi hoặc cho học viên nội bộ.', [
           I('Các mã', 'Giảm % tính trên tổng đơn (100 là miễn phí), Giảm thêm là số tiền trừ thêm, Hạn dùng dạng năm-tháng-ngày.', 'ed-row'),
           I('Tạo mã mới', 'Bấm Thêm, điền mã, mức giảm, bật Đang nhận mã.', 'ed-add')
         ], 'Muốn ngừng một mã thì tắt chứ không xóa, để còn tra đơn cũ.', '#/ma-gioi-thieu'),
-      P(Q, 'Bán hàng và thanh toán', 'uu-dai', 'Đổi gợi ý và thẻ nâng lên Trọn bộ',
+      P(Q, 'Bán hàng', 'uu-dai', 'Đổi gợi ý và thẻ nâng lên Trọn bộ',
         'Mời học viên có khóa lẻ nâng lên Trọn bộ (chỉ trả phần chênh lệch), và gợi ý khóa nên học.', [
           I('Giảm thêm', 'Số tiền giảm thêm khi nâng cấp trong thời hạn. 0 là không giảm thêm, thẻ không có đồng hồ.', 'css:.ad-f:has([data-p=\'UPSELL:["off"]\'])'),
           I('Đồng hồ đếm ngược', 'Số giờ của phần giảm thêm, tính từ lần đầu học viên thấy thẻ; hoặc ngày kết thúc chung.', 'css:.ad-f:has([data-p=\'UPSELL:["hours"]\'])'),
           I('Khóa gợi ý', 'Để trống là tự theo lộ trình; điền mã khóa để trung tâm tự chọn.', 'css:.ad-f:has([data-p=\'UPSELL:["reco"]\'])')
         ], 'Tắt Đang mời nâng cấp để tạm ẩn thẻ.', '#/uu-dai-khoa-them'),
-      P(Q, 'Bán hàng và thanh toán', 'tai-khoan-nhan-tien', 'Cài tài khoản nhận tiền',
+      P(Q, 'Bán hàng', 'tai-khoan-nhan-tien', 'Cài tài khoản nhận tiền',
         'Trước khi mở bán thật.', [
           I('Tài khoản nhận tiền', 'Ngân hàng, số tài khoản, chủ tài khoản: điền đủ thì app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'css:.ad-f:has([data-p=\'PAYMENT:["bankName"]\'])'),
           I('Nội dung chuyển khoản', 'Tiền tố trước mã đơn để kế toán đối soát.', 'css:.ad-f:has([data-p=\'PAYMENT:["refPrefix"]\'])'),
@@ -419,14 +419,14 @@
           I('Số liệu mẫu', 'Chưa đủ số liệu thật thì bảng dùng số liệu mẫu và có nhãn ghi rõ.', '')
         ], '', '#/noi-dung-can-xem-lai'),
 
-      P(Q, 'Cài đặt app', 'quy-tac-hoc', 'Đổi quy tắc học, điểm XP, tài khoản mẫu',
+      P(Q, 'Cài đặt', 'quy-tac-hoc', 'Đổi quy tắc học, điểm XP, tài khoản mẫu',
         'Khi muốn học dễ hoặc khó hơn, hoặc trước khi dùng thật.', [
           I('Mốc mở khóa', '% đúng để mở phần sau, buổi sau.', 'css:.ad-f:has([data-p=\'RULES:["unlockPct"]\'])'),
           I('Số tim', 'Số lần được sai trong một phần.', 'css:.ad-f:has([data-p=\'RULES:["hearts"]\'])'),
           I('Mục tiêu XP', 'Mức mặc định cho học viên mới.', 'css:.ad-f:has([data-p=\'RULES:["dailyGoal"]\'])'),
           I('Tài khoản mẫu', 'Bật để có sẵn dữ liệu demo. Tắt khi dùng thật.', 'css:.ad-f:has([data-p=\'RULES:["demoAccount"]\'])')
         ], 'Lưu, xem trước, rồi xuất bản.', '#/quy-tac-hoc'),
-      P(Q, 'Cài đặt app', 'thong-tin-trung-tam', 'Thông tin trung tâm, chữ giao diện, danh hiệu',
+      P(Q, 'Cài đặt', 'thong-tin-trung-tam', 'Thông tin trung tâm, chữ giao diện, danh hiệu',
         'Khi đổi hotline, cơ sở, câu chào trang chủ.', [
           I('Thông tin trung tâm', 'Tên, hotline, Zalo, email, website, các cơ sở.', 'ed-form'),
           I('Chữ trên giao diện', 'Câu chào trang chủ, nhãn gói nên chọn.', 'm-uitext'),
@@ -444,7 +444,7 @@
         'Khi đổi giao diện app, thêm dạng câu mới, hoặc muốn lời hướng dẫn dễ hiểu hơn.', [
           I('Các bước hướng dẫn', 'Mỗi dòng một bước: trang, chỗ chỉ vào, tiêu đề, lời. Tắt Đang dùng để ẩn bước.', 'ed-row'),
           I('Xem thử', 'Các nút Xem thử chạy hướng dẫn của trang đó như người mới.', 'css:.ad-acts2, .ad-ph .ad-btn'),
-          I('Nội dung sổ tay bằng ảnh', 'Chữ của cuốn sổ tay này sửa ở Hướng dẫn học viên › Nội dung sổ tay bằng ảnh.', 'm-GUIDEBOOK')
+          I('Nội dung sổ tay bằng ảnh', 'Chữ của cuốn sổ tay này sửa ở Trải nghiệm học viên › Sổ tay bằng ảnh: nội dung.', 'm-GUIDEBOOK')
         ], 'Sửa chữ sổ tay thì học viên thấy ngay sau khi xuất bản. Đổi giao diện thì nhờ người phụ trách kỹ thuật chụp lại ảnh.', '#/tour-huong-dan'),
 
       P(Q, 'Lưu và xuất bản', 'sao-luu', 'Sao lưu, chuyển máy, khôi phục',

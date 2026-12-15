@@ -114,7 +114,7 @@ Khi có máy chủ thật: thay bằng CI (build + test + deploy) và tên miề
 ## 6. Cập nhật nội dung qua admin
 
 1. Mở `admin.html` (hoặc bật quyền admin trên app và bấm "Sửa trang này": mọi trang có nút này, kể cả Trang chủ, Hồ sơ, Thanh toán, Tiến độ; ngăn bên phải mở đúng mục và tự lưu nháp).
-   Trước khi chạy thật: vào **Cài đặt app › Thanh toán** điền ngân hàng, số tài khoản, chủ tài khoản; vào **Quy tắc học & điểm XP** tắt **Tài khoản mẫu** (bản demo có sẵn dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày; tắt thì lần mở app sau xóa sạch, học viên bắt đầu trống).
+   Trước khi chạy thật: vào **Bán hàng › Thanh toán** điền ngân hàng, số tài khoản, chủ tài khoản; vào **Quy tắc học & điểm XP** tắt **Tài khoản mẫu** (bản demo có sẵn dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày; tắt thì lần mở app sau xóa sạch, học viên bắt đầu trống).
 2. Sửa nội dung, bấm **Lưu thay đổi** (trình soạn tự lưu). Nội dung vào bản nháp `itts-admin-draft` **trên trình duyệt đó**.
 3. Xem trước: bật "Xem trước bản nháp" rồi mở app trên cùng máy, hoặc xem ở cột phải trình soạn.
 4. Sửa hết lỗi trình soạn báo (lỗi chặn xuất bản).
@@ -207,7 +207,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi thứ trong bộ nhớ, không ghi vào các khóa trên.
 
 ### Vận hành Hỏi Mentor qua Zoom
-- Trong ca trực, mentor mở admin › Mentor trực tuyến › Điều hành Mentor: phòng trống bấm Mời người kế tiếp, xong lượt bấm Xong lượt, mời người kế tiếp; cuối ca trả lời câu hỏi bằng chữ ở bảng cuối trang. Câu hỏi gửi từ nút Hỏi Mentor câu này có khối ngữ cảnh (buổi, câu, đáp án học viên chọn); câu học viên đã sửa có dấu Đã sửa, câu Hỏi thêm hiện cả chuỗi, ô trả lời trả lời phần mới nhất. Admin › Sổ tay công việc có mục "Trực Hỏi Mentor qua Zoom".
+- Trong ca trực, mentor mở admin › Mentor › Điều hành Mentor: phòng trống bấm Mời người kế tiếp, xong lượt bấm Xong lượt, mời người kế tiếp; cuối ca trả lời câu hỏi bằng chữ ở bảng cuối trang. Câu hỏi gửi từ nút Hỏi Mentor câu này có khối ngữ cảnh (buổi, câu, đáp án học viên chọn); câu học viên đã sửa có dấu Đã sửa, câu Hỏi thêm hiện cả chuỗi, ô trả lời trả lời phần mới nhất. Admin › Sổ tay công việc có mục "Trực Hỏi Mentor qua Zoom".
 - Đổi khung giờ (chỉ dùng để ghi Trong giờ / Ngoài giờ), ngày trực, tên Phòng 1 và Phòng 2, thời lượng mỗi lượt, số giây chờ, số lần gọi: Khung giờ & phòng Mentor, rồi xuất bản. Phòng mở khi có Mentor bắt đầu ca ở admin › Điều hành Mentor; tên Mentor do Mentor tự nhập khi bắt đầu ca.
 - Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi. Có sai sót (Zoom lỗi, mentor vắng, trừ nhầm): Điều hành Mentor › Lượt đã gặp và cộng bù › Cộng bù, ghi lý do và người cộng.
 - Chạy thử Zoom thật: làm theo [08 Hướng dẫn nối Zoom chạy thử](08-huong-dan-noi-zoom-chay-thu.md) (Script Properties, file mentor.gs, triển khai Phiên bản mới giữ link /exec, điền link vào admin, nhập mật khẩu Mentor).
@@ -217,7 +217,7 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 
 ### Cỡ hiển thị trên máy tính (CSS zoom)
 
-- `A.applyUiZoom()` (src/js/util.js) đặt `zoom` trên thẻ `html` theo `A.DISPLAY.uiZoom` (admin: Cài đặt app › Cỡ hiển thị) khi màn rộng từ 1024px; gọi ở mỗi lần vẽ trang (app.js `render`, admin.js `render`) và khi cửa sổ qua lại mốc 1024px.
+- `A.applyUiZoom()` (src/js/util.js) đặt `zoom` trên thẻ `html` theo `A.DISPLAY.uiZoom` (admin: Cài đặt › Cỡ hiển thị) khi màn rộng từ 1024px; gọi ở mỗi lần vẽ trang (app.js `render`, admin.js `render`) và khi cửa sổ qua lại mốc 1024px.
 - Dưới zoom có 2 hệ đo: `getBoundingClientRect`, `scrollY`, `innerWidth/innerHeight`, `clientX`, `scrollHeight` của trang là px màn hình; giá trị ghi vào `style` (left, top, width, minHeight), `offsetWidth/Height`, `scrollTop` của khung cuộn bên trong là px trang. Đổi: px trang = px màn hình / `A.zf()`.
 - Code mới đặt vị trí theo số đo (popup bám nút, kéo đổi độ rộng, tour) phải chia `A.zf()` trước khi ghi vào style; xem mẫu trong tour.js (`unionRect`), studio.js (`placeMenu`), navgrip.js.
 - vh, vw trong CSS cũng bị nhân zoom nên viết `calc(100vh * var(--vf, 1))`; `--vf` do `applyUiZoom` đo thật và đặt (1 khi không thu). Không dùng vh trần trong CSS mới.
@@ -237,7 +237,7 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 
 ## 10. Video giới thiệu app, Sổ tay hướng dẫn bằng ảnh
 
-**Video đang tạm dừng** theo yêu cầu, thay bằng **Sổ tay hướng dẫn bằng ảnh** (menu Sổ tay hướng dẫn trong app, Tổng quan › Sổ tay bằng ảnh trong admin, bản in `huong-dan/`). Chi tiết ở [scripts/guidebook/README.md](../scripts/guidebook/README.md).
+**Video đang tạm dừng** theo yêu cầu, thay bằng **Sổ tay hướng dẫn bằng ảnh** (menu Sổ tay hướng dẫn trong app, Trợ giúp › Sổ tay bằng ảnh trong admin, bản in `huong-dan/`). Chi tiết ở [scripts/guidebook/README.md](../scripts/guidebook/README.md).
 
 - Chữ sửa trong admin (Nội dung sổ tay bằng ảnh), xuất bản như nội dung khác.
 - **Ảnh không tự cập nhật.** Sau mỗi đợt đổi giao diện: `node scripts/guidebook/build.js` (cần server ở cổng 8765), kiểm dòng "không thấy", chạy smoke test, đẩy cả `huong-dan/` và `src/js/data/guidebook-shots.js`.
@@ -286,7 +286,7 @@ Tour chỉ vào phần tử bằng thuộc tính ổn định `data-tour-at="<m�
 - **Xóa một khu:** xóa hoặc tắt bước trong admin. Quên thì bước tự bỏ qua, smoke test báo.
 - **Thêm khu cần giới thiệu:** cách nhanh: Sửa trực tiếp › Thêm bước tour, chỉ vào chỗ đó (lưu bộ chọn CSS, dễ lạc khi đổi giao diện). Cách bền: gắn `data-tour-at="<mã-mới>"`, thêm một dòng vào `A.TOUR_AT` trong `tour.js` (tên hiện ở ô “Chỉ vào” của admin), rồi thêm bước.
 - **Trang mới cần tour riêng:** thêm vào `A.TOUR_PAGES` (tên, `re` đường dẫn, `go` link xem thử) và thêm bước có `page` tương ứng.
-- **Dạng câu hỏi / loại phần mới:** thêm mẹo `kind:<mã>` / `part:<mã>` trong admin › Hướng dẫn học viên › Mẹo lần đầu.
+- **Dạng câu hỏi / loại phần mới:** thêm mẹo `kind:<mã>` / `part:<mã>` trong admin › Trải nghiệm học viên › Mẹo lần đầu.
 - **Dạng phần mới trong đề thi thử** (kiểu `type` mới trong `secs[].parts[]`): thêm vào hàm `howOf` trong `tour.js` (đổi kiểu phần sang mã `de:…`) và thêm mẹo `de:<mã>`. Smoke test gom mã `de:` của mọi đề trong `A.MOCKS` và báo nếu thiếu mẹo; đồng thời kiểm tra màn trước giờ thi của đề 1 (VSTEP), đề 5 (A2) và APTIS B1 có đủ số dạng.
 - **Kiểm tra:** `scripts/smoke-test.js` mở từng trang có tour ở 1280px và 390px, báo bước thiếu chỗ chỉ, kiểm tra nút dấu hỏi, Esc, và đủ mẹo cho mọi dạng câu, loại phần.
 - **Xem thử như học viên mới:** nút Xem thử trong admin, hoặc link `?tour=<trang>` (`home`, `course`, `lesson`, `practice`, `mock`, `1` = trang đang mở) và `?hints=lai` (xóa mẹo đã xem). Bộ test tự động không tự chạy tour trừ khi có `?tour`.

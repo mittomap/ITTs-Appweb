@@ -1,6 +1,6 @@
 /* Trang thanh toán: mọi nút mua (thẻ khóa, trang khóa, bảng Mua thêm, Module, gợi ý Mentor, gói chấm bài) đều dẫn về đây.
    Link: #/thanh-toan/<mã khóa> (mua hoặc gia hạn khóa), #/thanh-toan (Mentor, Module, chấm bài), #/thanh-toan/don-hang/<mã đơn> (biên nhận).
-   Một màn hình (gói từng khóa, thêm Mentor thu gọn, người mua = tài khoản Hồ sơ, mã giới thiệu, phương thức, 1 nút) › màn QR › biên nhận. Mã giới thiệu (A.PROMOS, sửa trong admin: Gói & giá › Mã giới thiệu) giảm tiền;
+   Một màn hình (gói từng khóa, thêm Mentor thu gọn, người mua = tài khoản Hồ sơ, mã giới thiệu, phương thức, 1 nút) › màn QR › biên nhận. Mã giới thiệu (A.PROMOS, sửa trong admin: Bán hàng › Mã giới thiệu) giảm tiền;
    tổng 0đ thì bỏ bước thanh toán. THANH TOÁN MÔ PHỎNG: không có cổng thật, không thu thẻ, QR chỉ là hình minh họa.
    Xác nhận xong: mở khóa trong tài khoản demo, đặt hạn dùng, lưu đơn vào S.orders (Hồ sơ › Lịch sử mua). Việc cần làm khi nối cổng thật: docs/04. */
 (function (A) {
@@ -63,7 +63,7 @@
   /* Nút mua khóa ở mọi chỗ: data-checkout="<mã khóa>" */
   document.addEventListener('click', (e) => { const b = e.target.closest && !e.target.closest('[data-admat]') && e.target.closest('[data-checkout]'); if (b) { e.preventDefault(); e.stopPropagation(); A.checkout({ cid: b.dataset.checkout, plan: b.dataset.plan || '' }); } }, true);
 
-  /* Cách thanh toán, tài khoản nhận tiền, thời gian giữ đơn: admin › Cài đặt app › Thanh toán (A.PAYMENT ở src/js/data/settings.js) */
+  /* Cách thanh toán, tài khoản nhận tiền, thời gian giữ đơn: admin › Bán hàng › Thanh toán (A.PAYMENT ở src/js/data/settings.js) */
   const PAY = () => A.payMethods().map((p) => Object.assign({}, p, { ic: icon[p.ic] ? p.ic : 'card', short: p.short || p.name || p.id, name: p.name || p.short || p.id, sub: p.sub || '' }));
   const HOLD = () => Math.max(1, +A.payInfo().holdMins || 15) * 60;
   const REF = (oid) => (String(A.payInfo().refPrefix || '').trim() || 'TT') + ' ' + oid;
