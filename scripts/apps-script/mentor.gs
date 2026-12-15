@@ -17,6 +17,8 @@
        ROOM_p1, ROOM_p2, ROOM_p3  phòng Zoom của từng phòng trong app (mã phòng p1, p2, p3 như trong admin › Khung giờ & phòng Mentor),
                          dạng: số phòng họp|mật mã|link mời (link mời để học viên trên điện thoại mở bằng app Zoom), ví dụ
                          81234567890|abc123|https://us06web.zoom.us/j/81234567890?pwd=xxxx
+                         thêm phần thứ 4 là tên phòng hiện trong app (tên Mentor), ví dụ ...?pwd=xxxx|Thầy Luân - Mentor
+                         (có khóa API Zoom thì app tự đọc tên cuộc họp, không cần phần này). Phòng chưa có ROOM_ thì app ẩn.
    - Cài đặt (khung giờ, ngày trực, phòng, số giây chờ, số lần gọi, thời lượng lượt...) do trang quản trị app gửi lên (action mentor_cfg)
      và lưu ở Script Properties MENTOR_CFG. Sửa cài đặt trong admin app, mở trang Hàng chờ Mentor là máy chủ nhận bản mới.
    - Tên phòng và tên mentor lấy theo Zoom (không nhập tay): nếu đặt thêm 3 khóa của app Server-to-Server OAuth
@@ -349,7 +351,9 @@ function mqRoomInfo(C) {
       if (mj.topic) out[r.id] = { topic: String(mj.topic).slice(0, 60) };
     } catch (e) { /* bỏ qua phòng này */ }
   });
-  c.put('mq_rooms', JSON.stringify(out), tok ? 21600 : 600);
+  /* Không có khóa API Zoom (hoặc đọc lỗi): lấy tên ở phần thứ 4 của ROOM_<mã>, vd. "8123456789|123456|https://zoom.us/j/...|Thầy Luân - Mentor" */
+  mqRooms(C).forEach(function (r) { if (out[r.id]) return; var nm = String(mqProp('ROOM_' + r.id).split('|')[3] || '').trim(); if (nm) out[r.id] = { topic: nm.slice(0, 60) }; });
+  c.put('mq_rooms', JSON.stringify(out), tok ? 21600 : 120);
   return out;
 }
 
