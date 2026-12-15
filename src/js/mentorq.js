@@ -138,7 +138,7 @@
   /* ---------- Ước tính giờ vào phòng ----------
      Mỗi phòng rảnh lúc nào (người đang trong phòng hết lượt, người đang được gọi vào rồi hết lượt), rồi xếp lần lượt
      những người đứng trước vào phòng rảnh sớm nhất. */
-  const turnMs = () => Math.max(1, +cfg().turnMins || 15) * MIN;
+  const turnMs = () => Math.max(1, +cfg().turnMins || 5) * MIN;
   /* Mỗi người chờ chỉ vào được phòng mình chọn (want), hoặc phòng nào rảnh sớm nhất nếu chọn "Phòng nào trống trước".
      want: phòng của người mới định xếp (khi chưa có id), '' = phòng nào trống trước. pos: thứ tự trong những người cùng lối vào. */
   /* Người chọn đích danh một phòng mà phòng đó đang đóng (hết giờ riêng, tắt) thì vào phòng nào trống trước */
@@ -202,7 +202,7 @@
     const now = Date.now(), R = rooms();
     FAKE.forEach((f, i) => {
       const e = { id: nid(d, 'q'), fake: true, name: f[0], skill: f[1], text: f[2], files: i === 0 ? [{ name: 'task1-bai-viet.jpg', size: 182000 }] : [], kind: 'live', status: 'wait', want: i === 3 && R[0] ? R[0].id : '', at: now - (40 - i * 6) * MIN, calls: 0 };
-      if (i < R.length) { e.status = 'in'; e.room = R[i].id; e.calls = 1; e.callAt = now - (6 + i * 4) * MIN; e.inAt = e.callAt + 20000; }
+      if (i < R.length) { e.status = 'in'; e.room = R[i].id; e.calls = 1; e.callAt = now - Math.max(1, Math.round((+cfg().turnMins || 5) * (0.3 + 0.25 * i))) * MIN; /* đang giữa lượt, theo độ dài lượt trong admin */ e.inAt = e.callAt + 20000; }
       d.list.push(e);
     });
     if (!d.asks.some((a) => a.demo)) {

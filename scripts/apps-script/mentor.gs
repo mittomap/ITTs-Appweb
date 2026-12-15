@@ -167,7 +167,7 @@ function mqId(S, p) { S.seq = (S.seq || 0) + 1; return p + S.seq.toString(36) + 
 
 /* ---------- Luật theo thời gian (chạy mỗi lần có yêu cầu) ---------- */
 function mqTick(S, C, ch) {
-  var now = Date.now(), today = mqDay(now), T = Math.max(1, +C.turnMins || 15) * MQ_MIN;
+  var now = Date.now(), today = mqDay(now), T = Math.max(1, +C.turnMins || 5) * MQ_MIN;
   var callMs = Math.max(10, +C.callSecs || 60) * 1000, maxCalls = Math.max(1, +C.maxCalls || 2);
   if (S.day !== today) { /* qua ngày mới: người còn chờ chuyển thành câu hỏi bằng chữ, lượt xong vào lịch sử */
     S.list.forEach(function (e) {

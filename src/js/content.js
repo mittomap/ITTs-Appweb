@@ -64,7 +64,9 @@
     if (k === 'MENTOR_ROOM') { delete v.mentors; if (isA(v.rooms)) { v.rooms.forEach((r) => { if (isO(r)) delete r.mentor; }); if (!v.rooms.some((r) => r && r.id === 'p3') && isA(def.rooms)) { const sp = def.rooms.find((r) => r && r.id === 'p3'); if (sp) v.rooms.push(clone(sp)); } } }
     if (k === 'UPSELL' || k === 'EARLY' || k === 'CONSULT' || k === 'MENTOR_ROOM') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
     /* Chữ trên trang Hỏi Mentor: bản đã lưu thiếu dòng mới thì lấy chữ mặc định */
-    if (k === 'MENTOR_ROOM' && !String(v.api || '').trim() && def.api) v.api = def.api; /* nội dung đã lưu trước khi có máy chủ: dùng link mặc định */
+    if (k === 'MENTOR_ROOM' && !String(v.api || '').trim() && def.api) v.api = def.api;
+    /* 15/12/2026 anh hạ mỗi lượt từ 15 xuống 5 phút: bản đã lưu còn số cũ (15 phút, báo trước 2 phút) thì đổi theo */
+    if (k === 'MENTOR_ROOM' && isO(v) && +v.turnMins === 15) { v.turnMins = 5; if (+v.warnMins === 2) v.warnMins = 1; } /* nội dung đã lưu trước khi có máy chủ: dùng link mặc định */
     if (k === 'MENTOR_ROOM' && isO(def.text)) { if (!isO(v.text)) v.text = {}; Object.keys(def.text).forEach((r) => { if (v.text[r] == null) v.text[r] = def.text[r]; }); }
     return v;
   };
