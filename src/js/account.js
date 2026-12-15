@@ -50,7 +50,7 @@
      off: giảm thêm (đồng) nếu nâng cấp trong thời hạn ưu đãi; hours: số giờ ưu đãi tính từ lần đầu thấy thẻ, until: ngày kết thúc chung.
      Không giảm thêm (off 0) thì không có đồng hồ, thẻ luôn hiện. {khoa} = các khóa đã có, {tronbo} = tên Trọn bộ, {n} = số khóa, {thang} = số tháng,
      {gia} = giá phải trả. Sửa trong admin: Gói & giá › Gợi ý & nâng lên Trọn bộ. */
-  A.UPSELL = { on: true, off: 0, hours: 0, until: '', label: 'Ưu đãi riêng cho bạn', text: 'Bạn đã có {khoa}. Nâng lên {tronbo} để mở cả {n} khóa, một hạn chung {thang} tháng. Số tiền đã trả được trừ vào giá.', btn: 'Nâng lên Trọn bộ',
+  A.UPSELL = { on: true, off: 0, hours: 0, until: '', label: 'Ưu đãi riêng cho bạn', text: 'Bạn đã có {khoa}. Nâng lên {tronbo} để mở cả {n} khóa, một hạn chung {thang} tháng. Số tiền đã trả được trừ vào giá.', textEarly: 'Bạn đã có {khoa}. Trong giờ Early bird, nâng lên {tronbo} cùng giá người mới: {gia} cho cả {n} khóa, một hạn chung {thang} tháng.', btn: 'Nâng lên Trọn bộ',
     recoOn: true, reco: '', recoMax: 3, recoLabel: 'Gợi ý cho bạn', recoWhy: 'Bước tiếp theo trong lộ trình {kythi} của bạn', recoWhyPick: 'Trung tâm gợi ý cho bạn' };
   /* Early bird: trong một khung giờ chung cho mọi người (start + hours), mua mới Khóa lẻ có giá price, mua mới Trọn bộ có giá priceFull
      (đồng; 0 = miễn phí; priceFull để trống = Trọn bộ giữ giá thường). Không áp cho gói có Mentor, gia hạn, nâng cấp.
@@ -69,11 +69,20 @@
     return { start: t0, end, price, priceFull: pf, label: fill(E.label) || 'Early bird', title: fill(E.title), text: fill(E.text), btn: fill(E.btn) || 'Chọn khóa' };
   };
   /* Giá Early bird của một gói khi mua mới (null = không áp). owned: đã có khóa này (Khóa lẻ) hoặc đã có khóa cùng kỳ thi (Trọn bộ) */
-  A.earlyPrice = (P, owned) => { const E = !owned && P && !P.mentorMonths && A.early(); if (!E) return null; const v = P.bundle ? E.priceFull : E.price; return v != null && v < P.price ? v : null; };
+  /* Trọn bộ trong Early bird: mọi người (mua mới, nâng cấp từ khóa lẻ, có khóa đã hết hạn) cùng giá Early bird của Trọn bộ.
+     Trọn bộ + Mentor giảm đúng phần giảm của Trọn bộ (giá gói − (giá Trọn bộ − giá Early bird)), để không rẻ hơn Trọn bộ Early bird + Mentor mua riêng */
+  A.earlyBundle = (P) => {
+    const E = P && P.bundle && A.early(); if (!E || E.priceFull == null) return null;
+    const B = A.bundlePlans().find((p) => !p.mentorMonths); if (!B) return null;
+    const v = P.mentorMonths ? Math.max(0, P.price - Math.max(0, B.price - E.priceFull)) : E.priceFull;
+    return v < P.price ? v : null;
+  };
+  /* Giá Early bird của một gói (null = không áp). Khóa lẻ: owned = đang có khóa này còn hạn (gia hạn giữ giá thường). Trọn bộ: xem A.earlyBundle */
+  A.earlyPrice = (P, owned) => { if (P && P.bundle) return A.earlyBundle(P); const E = !owned && P && A.early(); if (!E) return null; const v = E.price; return v != null && v < P.price ? v : null; };
   /* Dải Early bird (Trang chủ, Khóa học): cùng kiểu thông báo .exp-note của app, đồng hồ đếm ngược .up-cd */
-  A.earlyBanner = () => {
+  A.earlyBanner = (noBtn) => {
     const E = A.early(); if (!E) return '';
-    return `<div class="exp-note bad eb-note" data-tour-at="early"><span class="exp-ic" aria-hidden="true">${icon.sparkle(20)}</span><p><b class="eb-l">${esc(E.label)}</b> <b>${esc(E.title)}</b><br><span class="muted">${esc(E.text)}</span></p>${A.upCountdown(E.end)}<a class="btn btn-sm b-r" href="#/khoa-hoc">${esc(E.btn)}</a>${A.adminMode && A.adminMode() ? `<span class="c-offer-ed" role="button" tabindex="0" data-admat="#/early-bird" title="Sửa Early bird trong trình soạn">${icon.pen(13)} Sửa</span>` : ''}</div>`;
+    return `<div class="exp-note bad eb-note" data-tour-at="early"><span class="exp-ic" aria-hidden="true">${icon.sparkle(20)}</span><p><b class="eb-l">${esc(E.label)}</b> <b>${esc(E.title)}</b><br><span class="muted">${esc(E.text)}</span></p>${A.upCountdown(E.end)}${noBtn ? '' : `<a class="btn btn-sm b-r" href="#/khoa-hoc">${esc(E.btn)}</a>`}${A.adminMode && A.adminMode() ? `<span class="c-offer-ed" role="button" tabindex="0" data-admat="#/early-bird" title="Sửa Early bird trong trình soạn">${icon.pen(13)} Sửa</span>` : ''}</div>`;
   };
 
   /* Khóa gợi ý ở mục Khóa học khác (trang Khóa học): xếp lên đầu, có nhãn và lý do ngắn. reco = mã khóa cách nhau dấu phẩy (trung tâm tự chọn),
@@ -96,7 +105,8 @@
     const has = mine.find((x) => x.bundle === exam && x.left > 0);
     const from = mine.filter((x) => !x.bundle && x.left > 0), credit = from.reduce((t, x) => t + (+(x.paid != null ? x.paid : x.price) || 0), 0);
     const U = from.length ? A.upsellFor(exam) : null, extra = U && U.off ? U.off : 0;
-    return { exam, path, has: !!has, owned: mine.length > 0, from, credit: Math.min(credit, P.price), extra, price: Math.max(0, P.price - credit - extra), full: P.price };
+    const normal = Math.max(0, P.price - credit - extra), ep = A.earlyBundle(P), early = ep != null && ep < normal;
+    return { exam, path, has: !!has, owned: mine.length > 0, from, credit: early ? 0 : Math.min(credit, P.price), paid: Math.min(credit, P.price), extra: early ? 0 : extra, normal, early, price: early ? ep : normal, full: P.price };
   };
   /* Thẻ mời nâng lên Trọn bộ cho một kỳ thi: chỉ khi học viên có khóa lẻ còn hạn của kỳ thi đó và chưa có Trọn bộ */
   A.upsellFor = (exam) => {
@@ -121,7 +131,7 @@
       const top = Math.max(-1, ...path.map((id, i) => (own(id) ? i : -1))), c = A.findCourse(path.slice(top + 1).find((id) => !own(id)) || path.find((id) => !own(id)));
       const names = Q.from.map((x) => x.short).join(', '), tb = A.planName(P, exam);
       const fill = (t) => String(t || '').replace(/\{khoa\}/g, names).replace(/\{tronbo\}/g, tb).replace(/\{n\}/g, path.length).replace(/\{thang\}/g, P.months).replace(/\{gia\}/g, A.money(Q.price)).replace(/\{kythi\}/g, exam).replace(/\{pct\}/g, '');
-      return { exam, c, plan: P, quote: Q, end: W.end, off: W.off, name: tb, label: fill(U.label), text: fill(U.text), btn: fill(U.btn) || 'Nâng lên Trọn bộ' };
+      return { exam, c, plan: P, quote: Q, end: W.end, off: W.off, name: tb, label: fill(U.label), text: fill(Q.early && U.textEarly ? U.textEarly : U.text), btn: fill(U.btn) || 'Nâng lên Trọn bộ' };
     }
     return null;
   };
@@ -283,7 +293,7 @@
     const appLine = () => { const u = course(); return u && pickOf.app ? (A.orderCalc({ items: [{ cid: u.cid, plan: pickOf.app }] }).lines[0] || null) : null; };
     const appPlans = () => { const u = course(); if (!u) return []; const ex = (A.findCourse(u.cid) || {}).exam;
       return A.coursePlans().map((p) => ({ id: p.id, name: 'Gia hạn ' + p.months + ' tháng', sub: u.bundle ? 'Cộng cho cả ' + u.title : 'Cộng cho khóa ' + u.short, price: p.price, best: p.best }))
-        .concat(u.bundle || !ex ? [] : A.bundlePlans().map((p) => { const Q = A.bundleQuote(p, ex); return Q.has ? null : { id: p.id, name: 'Nâng lên ' + A.planName(p, ex), sub: `Cả ${Q.path.length} khóa, một hạn chung` + (p.mentorMonths ? ', kèm Mentor ' + p.mentorMonths + ' tháng' : '') + (Q.credit ? ' · đã trừ ' + A.money(Q.credit) + ' bạn đã trả' : ''), price: Q.price, was: Q.credit || Q.extra ? p.price : 0, best: p.best }; }).filter(Boolean)); };
+        .concat(u.bundle || !ex ? [] : A.bundlePlans().map((p) => { const Q = A.bundleQuote(p, ex); return Q.has ? null : { id: p.id, name: 'Nâng lên ' + A.planName(p, ex), sub: `Cả ${Q.path.length} khóa, một hạn chung` + (p.mentorMonths ? ', kèm Mentor ' + p.mentorMonths + ' tháng' : '') + (Q.early ? ' · ' + A.early().label + ', giá như người mới' : Q.credit ? ' · đã trừ ' + A.money(Q.credit) + ' bạn đã trả' : ''), price: Q.price, was: Q.early || Q.credit || Q.extra ? p.price : 0, best: p.best }; }).filter(Boolean)); };
     const modSel = new Set(cur === 'module' && sel ? [sel] : []);
     if (sel && cur !== 'module') { if (cur === 'mentor' && A.MENTOR_MONTHLY.some((m) => m.id === sel)) { mmode = 'month'; pickOf.month = sel; } else pickOf[cur] = sel; }
     const opt = (o, on, type) => (on = on && !consult, `<label class="sh-opt${on ? ' on' : ''}${o.owned ? ' owned' : ''}${o.hero ? ' hero' : ''}"><input type="${type}" name="sh-${cur}" value="${o.id}" ${on ? 'checked' : ''} ${o.owned ? 'disabled' : ''}>

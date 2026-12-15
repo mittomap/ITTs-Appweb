@@ -458,3 +458,14 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Danh sách khóa trong Trọn bộ** (`A.bundleInc`, `.co-inc`): nhóm "Cả lộ trình" ở trang thanh toán hiện "Gồm các khóa: A2 · B1 · B2 · Luyện đề" (theo `PATHS`) và "12 tháng, một hạn chung" (`UI_TEXT.bundleInc`, `bundleTerm`).
 - **Dấu gợi ý** (`A.bestMark`): dòng chọn gói ở thanh toán, hộp Mua thêm, gia hạn, Mentor không còn chữ "Nên chọn"; thay bằng huy hiệu tròn 20px ngôi sao trắng trên nền màu nhấn ở góc trên bên phải, chữ `bestLabel` thành title và chữ cho trình đọc màn hình. Nhãn trên thẻ khóa (trang Khóa học) vẫn giữ chữ.
 - Mã giới thiệu (`A.PROMOS`) giữ nguyên cấu trúc; website băm mã (FNV-1a mã viết hoa) và tính như `A.orderCalc`.
+
+## Sửa theo audit vòng 2 (15/12/2026)
+
+- **Nâng cấp trong Early bird cùng giá người mới** (chính sách anh chốt, chuyển qua thread audit): `A.earlyBundle(P)` áp cho mọi người, kể cả đang có khóa lẻ còn hạn hay đã hết hạn. `A.bundleQuote` trả thêm `early`, `normal`, `paid`; khi `early` thì không trừ tiền đã trả nữa (giá Early bird đã thấp hơn). Thẻ nâng cấp dùng chữ `UPSELL.textEarly` và dòng dưới giá `UI_TEXT.upEarlyCard`; dòng đơn hàng ghi `UI_TEXT.upEarly` ("Early bird: giá như người mới"). Khóa lẻ đã hết hạn mua lại cũng được giá Early bird; gia hạn khóa còn hạn giữ giá thường.
+- **Trọn bộ + Mentor trong Early bird** giảm đúng phần giảm của Trọn bộ: giá gói − (giá Trọn bộ − giá Early bird Trọn bộ). Đang mở 0đ thì 1.990.000 − 1.290.000 = 700.000đ, không còn rẻ hơn khi mua Trọn bộ 0đ rồi thêm Mentor 3 tháng (1.350.000đ).
+- **Trang thanh toán có dải Early bird** (`A.earlyBanner(true)`, không nút "Chọn khóa").
+- **Giỏ hàng**: khóa cùng kỳ thi với một Trọn bộ trong cùng đơn hiện "Đã gồm trong Trọn bộ" (`UI_TEXT.inBundle`) thay giá 490.000đ.
+- **Thẻ nâng cấp**: bấm bất kỳ đâu trên thẻ đều mở Thanh toán với Trọn bộ chọn sẵn (trước đây bấm ngoài nút thì mở trang khóa Luyện đề). Nút "Sửa thẻ" khi bật Sửa trực tiếp vẫn mở trình soạn.
+- **Lời nhắc hết hạn của bé** không bật ở trang danh sách Khóa học (trước che dòng giá nâng cấp).
+- **Không hoàn tiền**: thêm "Học phí không hoàn lại." vào `UI_TEXT.swapNote`.
+- **Câu chữ khớp web**: mô tả APTIS B1 không còn "đề mẫu chính thức"; bỏ "chữa 1-1" trong mô tả khóa, lộ trình, tên buổi APTIS (1-1 chỉ có ở Mentor); Sổ tay ghi mỗi buổi khoảng 45 phút.

@@ -72,7 +72,7 @@
           I('Buổi đang học', 'Viền màu, vòng phần trăm cho biết đã làm được bao nhiêu. Bấm Học tiếp.', 'css:.sess-row:has(.sess.doing)'),
           I('Buổi chưa tới lượt', 'Ổ khóa nghĩa là app gợi ý học buổi trước trước. Bạn vẫn mở được bằng nút Mở Buổi.', 'text:Mở Buổi 5'),
           I('Sổ từ vựng, Sổ ngữ pháp', 'Mở nhanh từ mới và ngữ pháp của từng buổi để ôn mà không cần vào bài.', 'text:Sổ từ vựng')
-        ], 'Mỗi buổi khoảng 45 đến 55 phút. Chia buổi làm hai lần cũng được, app nhớ chỗ bạn đang làm.', '#/khoa-hoc/vstep-b1'),
+        ], 'Mỗi buổi khoảng 45 phút. Chia buổi làm hai lần cũng được, app nhớ chỗ bạn đang làm.', '#/khoa-hoc/vstep-b1'),
       P(H, 'Khóa học và buổi học', 'mo-truoc', 'Học trước buổi chưa tới lượt',
         'App gợi ý học lần lượt, đúng từ {pct}% mới sang buổi sau. Khóa đã mua thì buổi nào cũng mở được, bé chỉ hỏi lại một câu cho chắc.', [
           I('Lời khuyên của bé', 'Bé nhắc buổi nên học trước và mốc đúng gợi ý.', 'text:khuyên học xong'),

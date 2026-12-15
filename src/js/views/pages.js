@@ -95,8 +95,8 @@
   A.planPrice = (c) => { const P = A.coursePlans(); if (!P.length) return '';
     /* Dòng nhắc Trọn bộ: khóa này còn có trong Trọn bộ cả lộ trình kỳ thi (giá đã trừ phần học viên đã trả nếu là nâng cấp) */
     const B = c && A.bundlePlans().find((p) => !p.mentorMonths), Q = B && A.pathOf(c.exam).length > 1 && A.bundleQuote(B, c.exam);
-    const tb = Q && !Q.has ? `<div class="pr-old pr-tb">${Q.from.length ? 'Nâng lên' : 'hoặc'} Trọn bộ ${Q.path.length} khóa ${esc(c.exam)}: ${A.money(Q.from.length ? Q.price : A.earlyPrice(B, Q.owned) != null ? A.earlyPrice(B, Q.owned) : B.price)}</div>` : '';
-    const EP = A.earlyPrice(P[0], c && c.owned); if (EP != null) { const E = A.early(); return `<b><s>${A.money(P[0].price)}</s>${A.money(EP)}<span class="pr-per"> / ${P[0].months} tháng</span></b><div class="pr-old pr-offer">${icon.sparkle(13)} ${esc(E.label)}: Khóa lẻ ${A.money(EP)}</div>${tb}${A.upCountdown(E.end)}`; }
+    const tb = Q && !Q.has ? `<div class="pr-old pr-tb">${Q.from.length ? 'Nâng lên' : 'hoặc'} Trọn bộ ${Q.path.length} khóa ${esc(c.exam)}: ${A.money(Q.price)}</div>` : '';
+    const it0 = c && A.account && A.account().items.find((x) => x.cid === c.id), EP = A.earlyPrice(P[0], !!(it0 && it0.left > 0)); if (EP != null) { const E = A.early(); return `<b><s>${A.money(P[0].price)}</s>${A.money(EP)}<span class="pr-per"> / ${P[0].months} tháng</span></b><div class="pr-old pr-offer">${icon.sparkle(13)} ${esc(E.label)}: Khóa lẻ ${A.money(EP)}</div>${tb}${A.upCountdown(E.end)}`; }
     const [a, ...r] = P; return `<b>${A.money(a.price)}<span class="pr-per"> / ${a.months} tháng</span></b>${r.length ? `<div class="pr-old">${r.map((p) => 'hoặc ' + A.money(p.price) + ' / ' + p.months + ' tháng').join(' · ')}</div>` : ''}${tb}`; };
   /* Thời lượng một buổi tự học: trung bình thời lượng các buổi đã soạn của khóa, chưa có thì 45 phút (mức chuẩn của một buổi handout) */
   A.lessonMins = (c) => { const L = (A.sessionsOf ? A.sessionsOf(c.id) : []).filter((s) => s.mins); return L.length ? Math.round(L.reduce((t, s) => t + s.mins, 0) / L.length / 5) * 5 : 45; };
@@ -130,12 +130,12 @@
   A.upsellCard = () => {
     const U = A.upsell && A.upsell(); if (!U || !U.c) return '';
     const c = U.c, Q = U.quote, R = (A.recoCourses ? A.recoCourses() : []).find((x) => x.c.id === c.id);
-    return `<a class="course-card mini offer" href="#/khoa-hoc/${c.id}" data-tour-at="upsell">${A.courseCover(c)}
+    return `<a class="course-card mini offer" href="#/khoa-hoc/${c.id}" data-checkout="${c.id}" data-plan="${esc(U.plan.id)}" data-tour-at="upsell">${A.courseCover(c)}
       <div class="c-offer-l"><span>${icon.sparkle(14)} ${esc(U.label)}</span>${A.adminMode && A.adminMode() ? `<span class="c-offer-ed" role="button" tabindex="0" data-admat="#/uu-dai-khoa-them" title="Sửa thẻ nâng cấp trong trình soạn">${icon.pen(13)} Sửa thẻ</span>` : ''}</div>
       <div class="c-head"><h3>${esc(U.name)}</h3><span class="tag t-red">${Q.path.length} khóa</span></div>
       ${R ? `<p class="c-offer-why" data-tour-at="reco"><b>${esc((A.UPSELL || {}).recoLabel || 'Gợi ý cho bạn')}:</b> ${esc(R.why || '')}</p>` : ''}
-      <p>${esc(U.text)}</p>${A.upCountdown(U.end)}
-      <div class="price"><div class="pr-l"><b>${Q.price < Q.full ? `<s>${A.money(Q.full)}</s>` : ''}${A.money(Q.price)}<span class="pr-per"> / ${U.plan.months} tháng</span></b><small class="muted">${Q.credit ? 'Đã trừ ' + A.money(Q.credit) + ' bạn trả cho ' + esc(Q.from.map((x) => x.short).join(', ')) : ''}${U.off ? ' · ưu đãi thêm ' + A.money(U.off) : ''}</small></div><span class="btn b-r btn-sm" role="button" data-checkout="${c.id}" data-plan="${esc(U.plan.id)}">${esc(U.btn)}</span></div></a>`;
+      <p>${esc(U.text)}</p>${A.upCountdown(Q.early ? A.early().end : U.end)}
+      <div class="price"><div class="pr-l"><b>${Q.price < Q.full ? `<s>${A.money(Q.full)}</s>` : ''}${A.money(Q.price)}<span class="pr-per"> / ${U.plan.months} tháng</span></b><small class="muted">${Q.early ? esc(String((A.UI_TEXT || {}).upEarlyCard || '{label}: nâng cấp cùng giá người mới, không cần trừ tiền đã trả').replace('{label}', A.early().label)) : (Q.credit ? 'Đã trừ ' + A.money(Q.credit) + ' bạn trả cho ' + esc(Q.from.map((x) => x.short).join(', ')) : '') + (U.off ? ' · ưu đãi thêm ' + A.money(U.off) : '')}</small></div><span class="btn b-r btn-sm" role="button" data-checkout="${c.id}" data-plan="${esc(U.plan.id)}">${esc(U.btn)}</span></div></a>`;
   };
   /* Thẻ Trọn bộ của một kỳ thi (trang Khóa học, đầu mục Khóa học khác) cho kỳ thi học viên chưa có khóa nào: cả lộ trình một giá, một hạn chung */
   A.bundleCard = (exam) => {

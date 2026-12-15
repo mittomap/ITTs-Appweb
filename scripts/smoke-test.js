@@ -37,8 +37,8 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
     }
     /* Nâng lên Trọn bộ (A.UPSELL): thẻ mời ở trang Khóa học, bấm ra trang thanh toán với giá Trọn bộ trừ phần đã trả cho khóa lẻ cùng kỳ thi */
     await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc'); await p.waitForTimeout(350);
-    const up = await p.evaluate(() => { const U = window.App.upsell(); return U && { id: U.c.id, want: window.App.money(U.quote.price), credit: U.quote.credit, mini: document.querySelectorAll('.course-card.mini.owned').length, card: !!document.querySelector(`.course-card.offer [data-checkout="${U.c.id}"]`), bundle: document.querySelectorAll('.course-card.bundle').length }; });
-    check(up && up.card && up.mini > 0 && up.credit > 0, `${vp.width}px nâng lên Trọn bộ: khóa đã sở hữu thu gọn + thẻ nâng cấp từ ${up ? up.id : '(không có)'}, trừ ${up ? up.credit : 0}`);
+    const up = await p.evaluate(() => { const U = window.App.upsell(); return U && { id: U.c.id, want: window.App.money(U.quote.price), credit: U.quote.credit, early: U.quote.early, mini: document.querySelectorAll('.course-card.mini.owned').length, card: !!document.querySelector(`.course-card.offer [data-checkout="${U.c.id}"]`), bundle: document.querySelectorAll('.course-card.bundle').length }; });
+    check(up && up.card && up.mini > 0 && (up.credit > 0 || up.early), `${vp.width}px nâng lên Trọn bộ: khóa đã sở hữu thu gọn + thẻ nâng cấp từ ${up ? up.id : '(không có)'}, ${up && up.early ? 'Early bird giá người mới' : 'trừ ' + (up ? up.credit : 0)}`);
     check(up && up.bundle > 0, `${vp.width}px thẻ Trọn bộ của kỳ thi chưa có khóa`);
     if (up && up.card) {
       await p.click('.course-card.offer [data-checkout]'); await p.waitForTimeout(400);
