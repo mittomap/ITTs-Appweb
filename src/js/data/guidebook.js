@@ -406,7 +406,7 @@
           I('Người đang chờ', 'Thứ tự theo giờ xếp hàng, kèm câu hỏi, file và phòng học viên chọn.', 'mq-wait'),
           I('Lượt đã gặp và cộng bù', 'Lượt vào phòng đầu tiên trong ngày trừ 1 buổi. Có sai sót thì bấm Cộng bù, ghi lý do và người cộng.', 'mq-turns'),
           I('Câu hỏi bằng chữ', 'Gửi ngoài giờ hoặc từ nút Hỏi Mentor câu này trong bài (kèm sẵn buổi, câu, đáp án học viên chọn). Trả lời bằng chữ, học viên thấy ở trang Hỏi Mentor.', 'mq-asks')
-        ], 'Cho học viên vào từ phòng chờ Zoom, tắt mic, mời ra có nút ở ô Điều hành cuộc họp (khi bạn là chủ trì, cần app Server-to-Server OAuth trên máy chủ). Giờ trực, phòng, phòng ngoài giờ, tên phòng, thời gian mỗi lượt sửa ở Khung giờ & phòng Mentor.', '#/hang-cho-mentor'),
+        ], 'Học viên đang tới lượt vào phòng chờ Zoom thì trang tự cho vào (tắt được ở Khung giờ & phòng Mentor). Người khác ở phòng chờ hiện ở hộp vàng với nút Cho vào; tắt mic, mời ra có nút ở ô Điều hành cuộc họp (khi bạn là chủ trì, cần app Server-to-Server OAuth trên máy chủ). Thông báo phòng chờ của Zoom được ẩn để mọi thao tác nằm trên nút của trang. Giờ trực, phòng, tên phòng, thời gian mỗi lượt sửa ở Khung giờ & phòng Mentor.', '#/hang-cho-mentor'),
       P(Q, 'Học viên và kỳ thi', 'cai-dat-mentor', 'Cài đặt Hỏi Mentor và chữ trên trang',
         'Khi đổi giờ trực, ngày trực, số câu hỏi thử, hạn dùng buổi Mentor hoặc bất kỳ chữ nào học viên thấy ở Hỏi Mentor.', [
           I('Các ô cài đặt', 'Chữ trên nút Hỏi Mentor câu này (qBtn), gợi ý trong ô hỏi nhanh (qPh), lời mời mua gói (qBuy), số câu hỏi thử cho người chưa có gói trả phí, tính cả Hỏi thêm (freeAsks), hạn dùng buổi Mentor theo tháng (validMonths), thời lượng lượt, số giây chờ, số lần gọi.', 'mq-cfg'),

@@ -242,3 +242,7 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 @media (max-width:900px){.mqh-grid{grid-template-columns:1fr}}
 /* Nút "Xem trên app" cạnh ô đang sửa (nối hai chiều với app) */
 .ad-seeapp{margin-top:6px;width:max-content}
+/* Điều hành Mentor: ẩn thông báo phòng chờ của Zoom ("… đã vào Phòng chờ · Xem · Thừa nhận"); trang tự cho học viên đang tới lượt vào, người khác hiện ở hộp .mqh-held với nút Cho vào của app */
+[aria-label="Waiting Room Controls"]{display:none!important}
+.mqh-held{border-color:var(--amb);background:var(--ambT)}
+.mqh-held h3{margin:0 0 8px}

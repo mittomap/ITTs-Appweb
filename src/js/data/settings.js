@@ -149,6 +149,9 @@
     ['nDoneSes', 'Sau lượt: đã trừ buổi hôm nay', 'Đã dùng buổi Mentor của hôm nay, các lượt sau trong ngày không trừ thêm.'],
     ['nTime', 'Sau lượt: hết thời gian', 'Lượt kết thúc vì hết thời gian.'],
     ['nAgain', 'Sau lượt: mời hỏi tiếp', 'Còn thắc mắc thì xếp hàng lại hoặc gửi câu hỏi bằng chữ.'],
+    ['doneTitle', 'Popup khi Mentor kết thúc lượt: tiêu đề', 'Lượt gặp Mentor đã xong'],
+    ['skipTitle', 'Popup khi lượt kết thúc không gặp được: tiêu đề', 'Lượt gặp Mentor đã kết thúc'],
+    ['doneOk', 'Popup khi Mentor kết thúc lượt: nút', 'Đã hiểu'],
     ['nNoCall', 'Lỡ lượt: gọi không vào · {n} lần', 'Mentor đã gọi {n} lần mà bạn chưa vào phòng, nên lượt đã chuyển cho người kế tiếp. Khi sẵn sàng, bạn xếp hàng lại nhé.'],
     ['nSkip', 'Lỡ lượt: Mentor bỏ lượt', 'Mentor đã bỏ lượt này khỏi hàng chờ. Khi sẵn sàng, bạn xếp hàng lại nhé.'],
     ['nClosed', 'Hết ca trước khi tới lượt', 'Hết ca trực trước khi tới lượt bạn. Câu hỏi đã chuyển thành câu hỏi bằng chữ, Mentor trả lời {next} (xem bên dưới).'],
@@ -360,6 +363,7 @@
     freeAsks: 1,
     validMonths: 6, /* buổi Mentor (kể cả buổi quà Trọn bộ) dùng trong bao nhiêu tháng kể từ ngày mua */
     autoNext: false,
+    autoAdmit: true, /* học viên đang tới lượt vào phòng chờ Zoom thì trang Điều hành tự cho vào */
     askSkill: false, /* bật thì học viên chọn kỹ năng khi hỏi; mặc định tắt cho gọn */
     skills: ['Viết', 'Nói', 'Đọc', 'Nghe', 'Ngữ pháp, từ vựng', 'Lộ trình, cách học'],
     intro: 'Gặp Mentor qua Zoom ngay trong app. Ghi câu hỏi, xếp hàng, đến lượt app báo bạn vào phòng.',
