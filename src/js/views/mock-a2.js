@@ -71,7 +71,9 @@
     /* Thẻ câu: số câu + nút Đánh dấu (đang thi) hoặc nút đoạn liên quan (xem lại) */
     const KEY2 = (si) => 'a2:' + T.id + ':' + si + ':' + (D.tab || 0);
     const qa = (si, q, hl) => `${A.rl.q(KEY2(si), q.n, hl)}`;
-    const qh = (si, q, text, done, hl) => `<div class="eq-h"><h4>${q.n}.${text ? ' ' + esc(text) : ''}</h4><div class="rl-acts">${done ? A.rl.chip(hl) : A.rl.flagBtn(D.fl[si + ':' + q.n], `data-flag="${si}:${q.n}"`)}</div></div>`;
+    /* Hỏi Mentor câu này chỉ có ở màn xem lại sau khi nộp (đang thi thì không) */
+    const askOf = (si, q, text) => { const v = sel(si, q); return A.askCtx({ where: `Thi thử · ${T.title} · ${SX[si] ? NAMES[SX[si].k] || '' : ''} câu ${q.n}`.replace(' ·  câu', ' · câu'), part: SX[si] ? SX[si].k : '', q: text || q.q || '', mine: v == null || v === '' ? 'Bỏ trống' : q.opts ? A.optTxt(q.opts, v) : String(v), right: q.opts ? A.optTxt(q.opts, q.a) : '' }, 'sm'); };
+    const qh = (si, q, text, done, hl) => `<div class="eq-h"><h4>${q.n}.${text ? ' ' + esc(text) : ''}</h4><div class="rl-acts">${done ? A.rl.chip(hl) + askOf(si, q, text) : A.rl.flagBtn(D.fl[si + ':' + q.n], `data-flag="${si}:${q.n}"`)}</div></div>`;
     function fillRow(si, q, done) {
       const v = sel(si, q) || '', ok = correct(q, v);
       return `<div class="a2-fill" ${qa(si, q, null)}><label for="f${q.n}"><b>${q.n}.</b> ${esc(q.label)}</label><span class="a2-in">${q.pre ? `<span>${esc(q.pre)}</span>` : ''}<input id="f${q.n}" data-fill="${q.n}" value="${esc(v)}" autocomplete="off" spellcheck="false" ${done ? `disabled class="${ok ? 'ok' : 'no'}"` : ''}>${q.suf ? `<span>${esc(q.suf)}</span>` : ''}</span>${done ? `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? '' : 'Đáp án: <b>' + esc(q.ans[0]) + '</b>. '}${esc(q.ex)}</div>` : ''}</div>`;

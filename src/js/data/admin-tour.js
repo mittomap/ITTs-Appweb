@@ -11,7 +11,7 @@
   const C = (page, sel, title, text, mood) => ({ page, at: 'custom', sel, title, text, mood: mood || 'ok', on: true });
   const F = (key, path) => `.ad-f:has([data-p='${key}:${JSON.stringify(path)}'])`;
   /* Như A.TOUR_NEW của app: trang mới tự chạy hướng dẫn kể cả khi đã bỏ qua tour chính; bước mới được thêm vào bản đã lưu */
-  A.ADMIN_TOUR_NEW = ['mentorq', 'main:m-mentorq'];
+  A.ADMIN_TOUR_NEW = ['mentorq', 'main:m-mentorq', 'mentorq:mq-server', 'mentorq:mq-turns'];
   A.ADMIN_TOUR = [
     /* Tour chính: Bảng điều khiển */
     S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Ở đây bạn soạn và sửa mọi thứ học viên thấy trong app, không cần biết code. Mình dẫn bạn đi một vòng khoảng 2 phút, sau đó mỗi trang lần đầu mở sẽ có hướng dẫn riêng.', 'hi'),
@@ -125,9 +125,11 @@
     /* Yêu cầu tư vấn */
     S('consults', 'cs-filter', 'Học viên cần tư vấn', 'Học viên chọn Được tư vấn trước trong hộp Mua thêm của app và để lại số điện thoại. Mặc định hiện yêu cầu Mới.', 'hi'),
     S('consults', 'cs-table', 'Gọi rồi đổi trạng thái', 'Gọi hoặc nhắn Zalo theo số trên dòng, đọc câu học viên muốn hỏi. Xong thì đổi sang Đã liên hệ, Đã mua hoặc Chưa mua để danh sách gọn lại.', 'think'),
-    S('mentorq', 'mq-now', 'Hàng chờ Mentor', 'Học viên có gói Mentor xếp hàng trong app để gặp Mentor qua Zoom. Dòng này cho biết đang trong hay ngoài giờ trực. Khung giờ, phòng và mentor sửa ở nút Khung giờ, phòng, mentor.', 'hi'),
-    S('mentorq', 'mq-rooms', 'Mỗi phòng một mentor', 'Phòng trống thì bấm Mời người kế tiếp. Học viên có ít giây để vào, không vào thì app tự gọi lại rồi chuyển người sau. Xong thì bấm Xong lượt, mời người kế tiếp.', 'think'),
-    S('mentorq', 'mq-wait', 'Người đang chờ', 'Xếp theo thứ tự ai đến trước. Đọc trước câu hỏi và bài đính kèm để lượt gặp nhanh hơn. Mời thẳng một người vào phòng trống được nếu cần.'),
+    S('mentorq', 'mq-server', 'Mới: nối máy chủ và Zoom', 'Khi trung tâm đã nối máy chủ chạy thử, ô này cho biết đã kết nối chưa và Zoom sẵn sàng chưa. Nhập mật khẩu Mentor một lần trên máy này để mời học viên, trả lời câu hỏi, cộng bù.', 'hi'),
+    S('mentorq', 'mq-now', 'Hàng chờ Mentor', 'Học viên có gói Mentor xếp hàng trong app để gặp Mentor qua Zoom. Dòng này cho biết đang trong hay ngoài giờ trực, gồm cả giờ riêng của Phòng đặc biệt. Khung giờ và phòng sửa ở nút Khung giờ & phòng Mentor.', 'hi'),
+    S('mentorq', 'mq-rooms', 'Mỗi phòng một mentor', 'Tên mentor là tên phòng Zoom. Phòng trống thì bấm Mời người kế tiếp: chỉ mời người chọn phòng này hoặc chọn phòng nào trống trước. Học viên có ít giây để vào, không vào thì app tự gọi lại rồi chuyển người sau. Xong thì bấm Xong lượt, mời người kế tiếp.', 'think'),
+    S('mentorq', 'mq-wait', 'Người đang chờ', 'Xếp theo thứ tự ai đến trước, cột Phòng chọn cho biết học viên muốn gặp phòng nào. Đọc trước câu hỏi và bài đính kèm để lượt gặp nhanh hơn. Mời thẳng một người vào phòng trống được nếu cần.'),
+    S('mentorq', 'mq-turns', 'Mới: lượt đã gặp và cộng bù', 'Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi. Có sai sót (Zoom lỗi, mentor vắng, trừ nhầm) thì bấm Cộng bù, ghi lý do và người cộng; học viên được cộng lại buổi và thấy lý do trong app.', 'ok'),
     S('mentorq', 'mq-asks', 'Trả lời câu hỏi bằng chữ', 'Câu hỏi gửi ngoài giờ, gửi từ nút Hỏi Mentor câu này trong bài học (kèm sẵn buổi, câu và đáp án học viên chọn), hoặc của người chưa tới lượt khi hết ca, nằm ở đây. Gõ trả lời rồi bấm Gửi, học viên thấy ngay ở trang Hỏi Mentor.', 'ok'),
 
     /* Hồ sơ đăng ký thi */
@@ -178,7 +180,7 @@
     G('Bán hàng & thanh toán', 'Gọi lại học viên cần tư vấn', 'Mỗi ngày, khi menu Yêu cầu tư vấn có số đỏ.', [
       'Mở Yêu cầu tư vấn (mặc định lọc Mới).', 'Gọi hoặc nhắn Zalo theo số điện thoại, xem cột Đang xem và Muốn hỏi để biết học viên quan tâm gói nào.', 'Đổi trạng thái thành Đã liên hệ; học viên mua thì Đã mua, không mua thì Chưa mua.', 'Muốn đổi chữ hoặc tạm ẩn lựa chọn này trong app: Gói & giá › Được tư vấn trước.'], '#/yeu-cau-tu-van', 'consults'),
     G('Học viên & kỳ thi', 'Trực Hỏi Mentor qua Zoom', 'Trong mỗi ca trực (mặc định 9:00–12:00 và 15:00–20:00).', [
-      'Mở Mentor trực tuyến › Hàng chờ Mentor, mở sẵn phòng Zoom của mình.', 'Phòng trống thì bấm Mời người kế tiếp, đọc câu hỏi và bài đính kèm trong lúc chờ học viên vào.', 'Hết lượt bấm Xong lượt, mời người kế tiếp. Học viên không vào sau số lần gọi đã cài thì app tự chuyển người sau.', 'Cuối ca trả lời các câu hỏi bằng chữ ở bảng cuối trang.', 'Đổi khung giờ, số phòng, thời lượng mỗi lượt: Khung giờ, phòng & mentor, rồi xuất bản.'], '#/hang-cho-mentor', 'mentorq'),
+      'Mở Mentor trực tuyến › Hàng chờ Mentor, mở sẵn phòng Zoom của mình.', 'Phòng trống thì bấm Mời người kế tiếp, đọc câu hỏi và bài đính kèm trong lúc chờ học viên vào.', 'Hết lượt bấm Xong lượt, mời người kế tiếp. Học viên không vào sau số lần gọi đã cài thì app tự chuyển người sau.', 'Cuối ca trả lời các câu hỏi bằng chữ ở bảng cuối trang.', 'Đổi khung giờ, số phòng, thời lượng mỗi lượt: Khung giờ & phòng Mentor, rồi xuất bản.'], '#/hang-cho-mentor', 'mentorq'),
     G('Học viên & kỳ thi', 'Xử lý hồ sơ đăng ký thi', 'Khi học viên gửi hồ sơ trong app (menu có số đỏ).', [
       'Mở Hồ sơ đăng ký thi, bấm Mở hồ sơ.', 'Kiểm tra thông tin và ảnh giấy tờ; thiếu thì chọn Cần bổ sung và ghi lời nhắn.', 'Nộp cho đơn vị tổ chức, chuyển dần trạng thái: Đang đăng ký, Đã đăng ký thành công (điền số báo danh, phòng thi).', 'Trước ngày thi chọn Nhắc ngày thi; sau thi điền điểm, kết quả.', 'Mỗi lần bấm Lưu cập nhật, học viên thấy ngay trong app.'], '#/ho-so-thi', 'examregs'),
     G('Học viên & kỳ thi', 'Cập nhật lịch thi và đơn vị tổ chức', 'Khi đơn vị tổ chức công bố đợt thi mới hoặc đổi lệ phí.', [
@@ -258,6 +260,8 @@
     'mq-now': { name: 'Hàng chờ Mentor: giờ trực' },
     'mq-rooms': { name: 'Hàng chờ Mentor: các phòng' },
     'mq-wait': { name: 'Hàng chờ Mentor: bảng người đang chờ' },
+    'mq-server': { name: 'Hàng chờ Mentor: máy chủ, Zoom, mật khẩu Mentor' },
+    'mq-turns': { name: 'Hàng chờ Mentor: lượt đã gặp và cộng bù' },
     'mq-asks': { name: 'Hàng chờ Mentor: câu hỏi bằng chữ' },
     'er-filter': { name: 'Hồ sơ thi: lọc theo trạng thái' },
     'er-links': { name: 'Hồ sơ thi: nút Sửa lịch thi, Đơn vị tổ chức' },

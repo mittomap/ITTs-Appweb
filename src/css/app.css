@@ -2727,6 +2727,12 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-z-b.off{background:#3A3F4A;color:#FFB4B4}
 .mq-z-b.end{background:var(--red);color:#fff}
 .mq-z-note{font-size:12.5px;color:#A3A9B6;text-align:center}
+/* Phòng Zoom thật (Zoom Meeting SDK nhúng trong trang) */
+.mq-zslot{min-height:360px;border-radius:12px;overflow:hidden;background:#0E0F12}
+.mq-zhost{width:100%}
+.mq-wantnow{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}.mq-wantnow b{color:var(--ink)}
+.mq-moveopts{gap:8px;margin-top:12px}.mq-moveopts .btn{width:100%;justify-content:flex-start}
+.mq-sk button small{font-weight:500;opacity:.75}
 .mq-hist{list-style:none;display:flex;flex-direction:column;gap:0;padding:0 18px}
 .mq-h{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
 .mq-h:last-child{border-bottom:0}
@@ -2756,7 +2762,8 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .ask-btn{gap:6px;white-space:nowrap}
 .ask-btn .ask-s{display:none}
 .qb-acts .ask-btn{margin-right:6px}
-@media (max-width:480px){.qb-acts .ask-btn .ask-l{display:none}.qb-acts .ask-btn .ask-s{display:inline}}
+@media (max-width:480px){.ask-btn .ask-l{display:none}.ask-btn .ask-s{display:inline}}
+.rl-acts .ask-btn{flex:none}
 /* Ngữ cảnh câu hỏi gửi từ bài học (app và admin dùng chung) */
 .mq-ctx{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-left:3px solid var(--red);background:var(--soft2);border-radius:0 10px 10px 0;font-size:14px;color:var(--ink2);align-self:stretch}
 .mq-ctx>b{font-size:13px;color:var(--mute)}

@@ -107,7 +107,7 @@
     ] },
     { g: 'Mentor trực tuyến', ic: 'chat', items: [
       { id: 'mentorq', name: 'Hàng chờ Mentor', ic: 'chat' },
-      { id: 'MENTOR_ROOM', name: 'Khung giờ, phòng & mentor', ic: 'pace', desc: 'Hỏi Mentor qua Zoom trong app: khung giờ trực mỗi ngày, ngày trực trong tuần (1 = Thứ 2 … 6 = Thứ 7, 0 = Chủ nhật), các phòng Zoom và mentor của từng phòng, danh sách mentor, thời lượng mỗi lượt, số giây chờ học viên vào phòng, số lần gọi trước khi chuyển người kế tiếp, số người tối đa trong hàng, các kỹ năng học viên chọn và chữ trên trang Hỏi Mentor.' }
+      { id: 'MENTOR_ROOM', name: 'Khung giờ & phòng Mentor', ic: 'pace', desc: 'Hỏi Mentor qua Zoom trong app: khung giờ trực mỗi ngày, ngày trực trong tuần (1 = Thứ 2 … 6 = Thứ 7, 0 = Chủ nhật), các phòng (tên phòng và tên mentor lấy theo phòng Zoom khi đã nối máy chủ), địa chỉ máy chủ chạy thử (Apps Script) và phiên bản Zoom, thời lượng mỗi lượt, số giây chờ học viên vào phòng, số lần gọi trước khi chuyển người kế tiếp, số người tối đa trong hàng, các kỹ năng học viên chọn và chữ trên trang Hỏi Mentor.' }
     ] },
     { g: 'Đăng ký thi', ic: 'reg', items: [
       { id: 'examregs', name: 'Hồ sơ đăng ký thi', ic: 'reg' },
@@ -185,7 +185,8 @@
     LESSON_RANKS: { min: 'Từ % đúng', title: 'Danh hiệu', desc: 'Lời nhận xét' },
     COURSE_TITLES: { id: 'Mã', title: 'Tên danh hiệu', desc: 'Lời chúc khi nhận', pic: 'Hình (emoji)', color: 'Màu nền huy hiệu', rule: 'Điều kiện', n: 'Mốc (số buổi, %, số khóa hoặc điểm tùy điều kiện)', course: 'Chỉ tính khóa', exam: 'Chỉ tính kỳ thi', how: 'Cách mở (để trống: app tự viết theo điều kiện)', on: 'Đang dùng' },
     MENTOR_ROOM: { slots: 'Khung giờ trực mỗi ngày', from: 'Từ (giờ:phút, vd. 09:00)', to: 'Đến (giờ:phút, vd. 12:00)', days: 'Ngày trực trong tuần (1 = Thứ 2 … 6 = Thứ 7, 0 = Chủ nhật)',
-      rooms: 'Phòng Zoom', mentor: 'Mentor của phòng', mentors: 'Danh sách mentor', skills: 'Mentor giỏi phần nào (hiện dưới tên)', intro: 'Giới thiệu ngắn', turnMins: 'Thời lượng mỗi lượt (phút)', warnMins: 'Báo sắp hết lượt trước (phút)',
+      rooms: 'Phòng (mã p1, p2, p3 khớp với ROOM_p1, ROOM_p2, ROOM_p3 ở máy chủ; tên hiện khi chưa đọc được tên phòng Zoom; phòng có khung giờ riêng như Phòng đặc biệt mở theo giờ riêng, không có thì theo các ca chung)', skills: 'Kỹ năng học viên chọn khi hỏi', intro: 'Giới thiệu ngắn',
+      api: 'Máy chủ chạy thử: địa chỉ Apps Script (đuôi /exec). Để trống = bản demo trong trình duyệt', zoomVer: 'Phiên bản Zoom Meeting SDK (vd. 6.10.5)', turnMins: 'Thời lượng mỗi lượt (phút)', warnMins: 'Báo sắp hết lượt trước (phút)',
       callSecs: 'Thời gian chờ học viên bấm Vào phòng (giây)', maxCalls: 'Số lần gọi, quá thì chuyển người kế tiếp', maxQueue: 'Số người tối đa trong hàng chờ (0 = không giới hạn)', freeAsks: 'Số câu hỏi bằng chữ dùng thử cho học viên chưa có gói Mentor (0 = không cho)', qBtn: 'Chữ trên nút hỏi trong bài học', qPh: 'Gợi ý trong ô hỏi nhanh từ bài học', qBuy: 'Lời mời mua gói trong ô hỏi nhanh (học viên chưa có gói)', autoNext: 'Tự mời người kế tiếp khi phòng trống (tắt = mentor bấm mời)',
       id: 'Mã (không đổi)', name: 'Tên', on: 'Đang dùng', offText: 'Lời giải thích ngoài giờ trực', askPh: 'Gợi ý trong ô câu hỏi' },
     CONSULT: { on: 'Đang dùng (tắt để ẩn lựa chọn tư vấn trong hộp Mua thêm)', title: 'Tên lựa chọn', sub: 'Dòng phụ dưới tên', intro: 'Lời mời phía trên ô họ tên, số điện thoại', notePh: 'Gợi ý trong ô câu hỏi', ok: 'Chữ trên nút gửi', doneTitle: 'Tiêu đề khi gửi xong', doneText: 'Lời báo khi gửi xong' },
@@ -234,7 +235,7 @@
   const ENUM_TT = { rule: A.TITLE_RULES || {}, course: Object.assign({ '': 'Mọi khóa' }, Object.fromEntries((A.COURSES || []).map((c) => [c.id, A.courseName(c)]))), exam: { '': 'Mọi kỳ thi', VSTEP: 'VSTEP', APTIS: 'APTIS' } };
   const ENUM_UP = {};
   const ENUM_GB = { book: { 'hoc-vien': 'Sổ tay học viên', 'quan-tri': 'Sổ tay quản trị' } };
-  const enumOf = (key, k) => (key === 'MENTOR_ROOM' && k === 'mentor' ? (() => { const o = {}; ((W.MENTOR_ROOM || {}).mentors || []).forEach((m) => { o[m.id] = m.name + ' (' + m.id + ')'; }); return [Object.keys(o), o]; })() : key === 'GUIDEBOOK' && ENUM_GB[k] ? [Object.keys(ENUM_GB[k]), ENUM_GB[k]] : key === 'UPSELL' && ENUM_UP[k] ? [Object.keys(ENUM_UP[k]), ENUM_UP[k]] : (key === 'ADMIN_TOUR' || (key === 'ADMIN_GUIDES' && k === 'tour')) && ENUM_ADM[k] ? [Object.keys(ENUM_ADM[k]), ENUM_ADM[k]] : key === 'COURSE_TITLES' && ENUM_TT[k] ? [Object.keys(ENUM_TT[k]), ENUM_TT[k]] : [ENUM[k], ENUM_NAME[k]]);
+  const enumOf = (key, k) => (key === 'GUIDEBOOK' && ENUM_GB[k] ? [Object.keys(ENUM_GB[k]), ENUM_GB[k]] : key === 'UPSELL' && ENUM_UP[k] ? [Object.keys(ENUM_UP[k]), ENUM_UP[k]] : (key === 'ADMIN_TOUR' || (key === 'ADMIN_GUIDES' && k === 'tour')) && ENUM_ADM[k] ? [Object.keys(ENUM_ADM[k]), ENUM_ADM[k]] : key === 'COURSE_TITLES' && ENUM_TT[k] ? [Object.keys(ENUM_TT[k]), ENUM_TT[k]] : [ENUM[k], ENUM_NAME[k]]);
   const TOURISH = (key) => key === 'UPSELL' || key === 'TOUR' || key === 'ADMIN_TOUR' || key === 'ADMIN_GUIDES' || key === 'COURSE_TITLES';
   ENUM.at = Object.keys(ENUM_NAME.at); ENUM.mood = Object.keys(ENUM_NAME.mood); ENUM.page = Object.keys(ENUM_NAME.page);
   const LONG = ['text', 'sample', 'desc', 'prompt', 'ex', 'note', 'who', 'short', 'full', 'tip', 'audio', 'q', 'what', 'books', 'next', 'instr', 'focus'];
@@ -705,28 +706,62 @@
   let mqAsk = 'new';
   const mqTime = (t) => new Date(t).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
   const mqFiles = (L) => (L && L.length ? '<br>' + L.map((f) => `<span class="tag">${esc(f.name)}</span>`).join(' ') : '');
+  /* Máy chủ chạy thử (Apps Script): mật khẩu Mentor lưu trên máy này; cài đặt hàng chờ gửi lên máy chủ khi đổi */
+  const MQ_CFG_KEYS = ['on', 'slots', 'days', 'rooms', 'turnMins', 'callSecs', 'maxCalls', 'maxQueue', 'autoNext'];
+  const mqCfgSync = () => {
+    if (!A.mq || !A.mq.api() || !localStorage.getItem(A.mq.AKEY)) return;
+    const C = A.mq.cfg(), o = {}; MQ_CFG_KEYS.forEach((k) => { if (C[k] != null) o[k] = C[k]; });
+    const j = JSON.stringify(o), sent = A.mq.api() + j;
+    if (localStorage.getItem('itts-mq-cfgsent') === sent) return;
+    A.mq.send('cfg', { cfg: j }).then((r) => { if (r && r.ok) localStorage.setItem('itts-mq-cfgsent', sent); });
+  };
+  const mqServer = () => {
+    if (!A.mq.api()) return `<section class="ad-card" data-tour-at="mq-server"><p class="ad-mute"><b>Bản demo:</b> chưa nối máy chủ, hàng chờ chỉ nằm trong trình duyệt này. Để chạy thử với học viên thật và phòng Zoom thật, làm theo hướng dẫn "Nối Zoom chạy thử" (docs/07) rồi điền địa chỉ Apps Script ở <a href="${secHref('MENTOR_ROOM')}">Khung giờ & phòng Mentor</a>.</p></section>`;
+    const N = A.mq.net(), key = localStorage.getItem(A.mq.AKEY) || '';
+    const st = N.net === false ? '<span class="tag er-t-red">Không kết nối được máy chủ</span>' : N.err === 'key' ? '<span class="tag er-t-red">Sai mật khẩu Mentor</span>' : N.at ? '<span class="tag er-t-grn">Đã nối máy chủ</span> <span class="ad-mute">cập nhật ' + A.mq.hm(N.at) + '</span>' : '<span class="tag">Đang kết nối…</span>';
+    return `<section class="ad-card" data-tour-at="mq-server"><p>${st}${N.zoom === false ? ' <span class="tag er-t-amb">Máy chủ chưa có khóa Zoom</span>' : N.zoom ? ' <span class="tag er-t-grn">Zoom sẵn sàng</span>' : ''}</p>
+      <div class="ad-ra" style="justify-content:flex-start;flex-wrap:wrap"><label class="vh" for="mq-key">Mật khẩu Mentor</label><input id="mq-key" class="ad-in" type="password" autocomplete="off" style="max-width:260px" placeholder="Mật khẩu Mentor (MENTOR_KEY)" value="${esc(key)}"><button class="ad-btn ghost" data-a="mqkey">${key ? 'Đổi mật khẩu' : 'Lưu mật khẩu'}</button><button class="ad-btn ghost" data-a="mqping">Kiểm tra máy chủ</button></div>
+      <p class="ad-mute">Mật khẩu này đặt ở máy chủ (Script Properties › MENTOR_KEY), chỉ lưu trên máy này để Mentor mời học viên, trả lời câu hỏi, cộng bù. Cài đặt khung giờ, phòng, thời lượng lượt tự gửi lên máy chủ khi mở trang này.</p></section>`;
+  };
+  let mqCredBy = localStorage.getItem('itts-mq-by') || '';
+  /* Lượt đã gặp (hôm nay và gần đây) + cộng bù: ghi nhận sai sót (Zoom lỗi, mentor vắng, trừ nhầm), cộng lại buổi cho học viên, ghi lý do, người cộng, giờ */
+  const MQ_WHY = { time: 'hết giờ lượt', self: 'học viên rời phòng', mentor: 'mentor kết thúc', nocall: 'gọi không vào', closed: 'hết ca' };
+  const mqTurns = (d) => {
+    const T = d.list.concat(d.hist).filter((e) => ['done', 'skip'].includes(e.status)).sort((a, b) => (b.endAt || b.at) - (a.endAt || a.at)).slice(0, 40), C = d.cred || [];
+    const credOf = (id) => C.filter((c) => c.entry === id);
+    return `<h2 class="ad-h2">Lượt đã gặp và cộng bù</h2>
+      <section class="ad-card flush"><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl" data-tour-at="mq-turns"><thead><tr><th>Lúc</th><th>Học viên</th><th>Phòng</th><th>Kết quả</th><th>Cộng bù</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
+      ${T.map((e) => { const cr = credOf(e.id), r = A.mq.rooms().find((x) => x.id === e.room); return `<tr><td class="ad-nowrap">${mqTime(e.inAt || e.endAt || e.at)}</td><td><b>${esc(e.name || '')}</b></td><td>${r ? esc(A.mq.roomName(r)) : ''}</td>
+        <td>${e.status === 'done' ? 'Đã gặp' : 'Lỡ lượt'}${e.endWhy ? ' <span class="ad-mute">(' + esc(MQ_WHY[e.endWhy] || e.endWhy) + ')</span>' : ''}${e.usedSession ? '<br><span class="tag">trừ 1 buổi (lượt đầu trong ngày)</span>' : ''}</td>
+        <td>${cr.map((c) => `<span class="tag er-t-grn">+${+c.n || 1} buổi</span> ${esc(c.why || '')}<br><span class="ad-mute">${esc(c.by || '')}${c.by ? ' · ' : ''}${mqTime(c.at)}</span>`).join('<br>') || '<span class="ad-mute">Chưa</span>'}</td>
+        <td class="act"><div class="ad-ra"><button class="ad-btn ghost sm" data-a="mqcred" data-id="${esc(e.id)}">Cộng bù</button></div></td></tr>`; }).join('') || '<tr><td colspan="6" class="ad-empty">Chưa có lượt nào. Lượt học viên đã vào phòng hoặc bị lỡ hiện ở đây để trung tâm ghi nhận sai sót và cộng bù.</td></tr>'}</tbody></table></div></section>`;
+  };
   function mentorQ() {
     if (!A.mq) return '<p>Thiếu src/js/mentorq.js</p>';
+    if (A.mq.api()) { A.mq.poll(); mqCfgSync(); }
     const d = A.mq.read(false), C = A.mq.cfg(), S = A.mq.nowSlot(), N = A.mq.nextSlot(), T = A.mq.turnMs(), now = Date.now();
     const wait = d.list.filter((e) => e.status === 'wait').sort((a, b) => a.at - b.at), asks = d.asks.slice().reverse(), nNew = asks.filter((a) => a.status === 'new').length;
     const rooms = A.mq.rooms().map((r) => {
-      const m = A.mq.mentorOf(r), x = d.list.find((e) => e.room === r.id && ['in', 'call'].includes(e.status));
-      const body = !x ? `<p class="ad-mute">Phòng trống.${S ? (wait.length ? ' ' + wait.length + ' người đang chờ.' : ' Chưa có ai chờ.') : ' Ngoài giờ trực.'}</p>
-          <div class="ad-ra" style="justify-content:flex-start"><button class="ad-btn" data-a="mqnext" data-room="${esc(r.id)}" ${S && wait.length ? '' : 'disabled'}>Mời người kế tiếp</button></div>`
+      const x = d.list.find((e) => e.room === r.id && ['in', 'call'].includes(e.status)), wr = wait.filter((e) => !e.want || e.want === r.id).length;
+      const ro = A.mq.roomOpen(r), hrs = A.mq.own(r).map((y) => y.from + '–' + y.to).join(', ');
+      const body = !x ? `<p class="ad-mute">${!ro ? (hrs ? 'Phòng giờ riêng, mở ' + esc(hrs) + ' mỗi ngày, đang ngoài giờ của phòng.' : 'Ngoài giờ trực.') : 'Phòng trống.' + (wr ? ' ' + wr + ' người có thể vào phòng này (chọn phòng này hoặc phòng nào trống trước).' : ' Chưa có ai chờ.')}</p>
+          <div class="ad-ra" style="justify-content:flex-start"><button class="ad-btn" data-a="mqnext" data-room="${esc(r.id)}" ${ro && wr ? '' : 'disabled'}>Mời người kế tiếp</button></div>`
         : x.status === 'call' ? `<p><b>${esc(x.name)}</b> <span class="tag er-t-amb">Đang gọi lần ${x.calls}/${+C.maxCalls || 2}</span></p><p class="ad-mute">Chờ học viên bấm Vào phòng, còn <b data-mqcd="${x.callAt}">${Math.max(0, Math.ceil(((+C.callSecs || 60) * 1000 - (now - x.callAt)) / 1000))}</b> giây.</p>
           <p><span class="tag">${esc(x.skill)}</span> ${esc(x.text)}${mqFiles(x.files)}${A.mq.ctxHTML(x.ctx, 'ad')}</p><div class="ad-ra" style="justify-content:flex-start"><button class="ad-btn ghost" data-a="mqskip" data-id="${esc(x.id)}">Bỏ lượt, mời người kế tiếp</button></div>`
         : `<p><b>${esc(x.name)}</b> <span class="tag er-t-${now - x.inAt > T ? 'red' : 'grn'}" data-mqin="${x.inAt}" data-max="${+C.turnMins || 15}">Trong phòng ${Math.floor((now - x.inAt) / 6e4)}/${+C.turnMins || 15} phút</span></p>
           <p><span class="tag">${esc(x.skill)}</span> ${esc(x.text)}${mqFiles(x.files)}${A.mq.ctxHTML(x.ctx, 'ad')}</p>
           <div class="ad-ra" style="justify-content:flex-start"><button class="ad-btn" data-a="mqdone" data-room="${esc(r.id)}" data-next="1">Xong lượt, mời người kế tiếp</button><button class="ad-btn ghost" data-a="mqdone" data-room="${esc(r.id)}">Xong lượt</button></div>`;
-      return `<section class="ad-card mq-adroom"><h3>${esc(r.name)} · ${esc(m.name)}</h3>${body}</section>`;
+      return `<section class="ad-card mq-adroom"><h3>${esc(A.mq.roomLabel(r))}</h3>${body}</section>`;
     }).join('');
-    return `<div class="ad-ph"><div><h1>Hàng chờ Mentor</h1><p class="ad-mute">Học viên có gói Mentor xếp hàng trong app (trang Hỏi Mentor) để gặp Mentor qua Zoom. Phòng trống thì bấm Mời người kế tiếp: học viên có ${+C.callSecs || 60} giây để vào, gọi ${+C.maxCalls || 2} lần không vào thì tự chuyển người kế tiếp. Mỗi lượt tối đa ${+C.turnMins || 15} phút. Câu hỏi bằng chữ (gửi ngoài giờ, hoặc từ nút Hỏi Mentor câu này trong bài học, kèm sẵn câu và đáp án học viên chọn) trả lời ở bảng cuối trang. Bản demo chưa có máy chủ nên chỉ thấy hàng chờ của trình duyệt này${APP_URL ? ' (trang quản trị chạy riêng không thấy học viên trong app, chỉ thấy học viên mẫu)' : ''}; phòng Zoom thật chưa nối.</p></div><div class="ad-ra"><a class="ad-btn ghost" href="${secHref('MENTOR_ROOM')}">${IC.edit} Khung giờ, phòng, mentor</a></div></div>
+    return `<div class="ad-ph"><div><h1>Hàng chờ Mentor</h1><p class="ad-mute">Học viên có gói Mentor xếp hàng trong app (trang Hỏi Mentor) để gặp Mentor qua Zoom. Phòng trống thì bấm Mời người kế tiếp: học viên có ${+C.callSecs || 60} giây để vào, gọi ${+C.maxCalls || 2} lần không vào thì tự chuyển người kế tiếp. Mỗi lượt tối đa ${+C.turnMins || 15} phút. Câu hỏi bằng chữ (gửi ngoài giờ, hoặc từ nút Hỏi Mentor câu này trong bài học, kèm sẵn câu và đáp án học viên chọn) trả lời ở bảng cuối trang. Học viên chọn "Phòng nào trống trước" hoặc đích danh một phòng; phòng trống chỉ mời người chọn phòng đó hoặc chọn phòng nào trống trước. Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi, các lượt sau cùng ngày không trừ; có sai sót thì cộng bù ở bảng Lượt đã gặp và cộng bù.${A.mq.api() ? '' : ' Bản demo chưa có máy chủ nên chỉ thấy hàng chờ của trình duyệt này' + (APP_URL ? ' (trang quản trị chạy riêng không thấy học viên trong app, chỉ thấy học viên mẫu)' : '') + '.'}</p></div><div class="ad-ra"><a class="ad-btn ghost" href="${secHref('MENTOR_ROOM')}">${IC.edit} Khung giờ & phòng Mentor</a></div></div>
+      ${mqServer()}
       <section class="ad-card" data-tour-at="mq-now"><p>${S ? `<span class="tag er-t-grn">Đang trong giờ trực</span> ${esc(S.slot.name || '')} đến ${S.forced ? 'hết ngày (bản demo)' : A.mq.hm(S.end)}` : `<span class="tag er-t-amb">Ngoài giờ trực</span> ${N ? 'Mở lại lúc ' + A.mq.hm(N.start) + (A.dayKey(new Date(N.start)) === A.today() ? ' hôm nay' : ' ngày ' + new Date(N.start).toLocaleDateString('vi-VN')) : 'Chưa cài khung giờ'}`} · Giờ trực: ${esc(A.mq.todaySlots().join(', ') || '(chưa có)')} · Tự mời người kế tiếp: ${C.autoNext ? 'bật' : 'tắt'}${C.on === false ? ' · <b>Đang tạm dừng</b>' : ''}</p></section>
-      <div class="mq-adrooms" data-tour-at="mq-rooms">${rooms || '<section class="ad-card"><p class="ad-mute">Chưa có phòng nào đang dùng. Thêm phòng ở Khung giờ, phòng & mentor.</p></section>'}</div>
+      <div class="mq-adrooms" data-tour-at="mq-rooms">${rooms || '<section class="ad-card"><p class="ad-mute">Chưa có phòng nào đang dùng. Thêm phòng ở Khung giờ & phòng Mentor.</p></section>'}</div>
       <h2 class="ad-h2">Đang chờ (${wait.length})</h2>
-      <section class="ad-card flush"><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl" data-tour-at="mq-wait"><thead><tr><th>Thứ tự</th><th>Học viên</th><th>Câu hỏi</th><th>Đã chờ</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
-      ${wait.map((e, i) => `<tr><td><b>${i + 1}</b></td><td><b>${esc(e.name)}</b>${e.me ? ' <span class="tag">trên máy này</span>' : ''}<br><span class="ad-mute">xếp lúc ${A.mq.hm(e.at)}</span></td><td><span class="tag">${esc(e.skill)}</span> ${esc(e.text)}${mqFiles(e.files)}${A.mq.ctxHTML(e.ctx, 'ad')}</td><td class="ad-nowrap">${Math.floor((now - e.at) / 6e4)} phút</td>
-        <td class="act"><div class="ad-ra">${A.mq.rooms().filter((r) => !d.list.some((x) => x.room === r.id && ['in', 'call'].includes(x.status))).map((r) => `<button class="ad-btn ghost sm" data-a="mqto" data-id="${esc(e.id)}" data-room="${esc(r.id)}">Mời vào ${esc(r.name)}</button>`).join('')}<button class="ad-ib danger" data-a="mqrm" data-id="${esc(e.id)}" aria-label="Bỏ khỏi hàng chờ">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="5" class="ad-empty">${S ? 'Chưa có ai chờ.' : 'Ngoài giờ trực, hàng chờ mở lại vào ca kế tiếp.'}</td></tr>`}</tbody></table></div></section>
+      <section class="ad-card flush"><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl" data-tour-at="mq-wait"><thead><tr><th>Thứ tự</th><th>Học viên</th><th>Câu hỏi</th><th>Phòng chọn</th><th>Đã chờ</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
+      ${wait.map((e, i) => `<tr><td><b>${i + 1}</b></td><td><b>${esc(e.name)}</b>${e.me ? ' <span class="tag">trên máy này</span>' : ''}<br><span class="ad-mute">xếp lúc ${A.mq.hm(e.at)}</span></td><td><span class="tag">${esc(e.skill)}</span> ${esc(e.text)}${mqFiles(e.files)}${A.mq.ctxHTML(e.ctx, 'ad')}</td><td>${e.want ? esc(A.mq.roomName(A.mq.rooms().find((r) => r.id === e.want))) : '<span class="ad-mute">Phòng nào trống trước</span>'}${e.moved ? '<br><span class="ad-mute">đã đổi phòng</span>' : ''}</td><td class="ad-nowrap">${Math.floor((now - e.at) / 6e4)} phút</td>
+        <td class="act"><div class="ad-ra">${A.mq.rooms().filter((r) => A.mq.roomOpen(r) && (!e.want || e.want === r.id) && !d.list.some((x) => x.room === r.id && ['in', 'call'].includes(x.status))).map((r) => `<button class="ad-btn ghost sm" data-a="mqto" data-id="${esc(e.id)}" data-room="${esc(r.id)}">Mời vào ${esc(A.mq.roomName(r))}</button>`).join('')}<button class="ad-ib danger" data-a="mqrm" data-id="${esc(e.id)}" aria-label="Bỏ khỏi hàng chờ">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="6" class="ad-empty">${S ? 'Chưa có ai chờ.' : 'Ngoài giờ trực, hàng chờ mở lại vào ca kế tiếp.'}</td></tr>`}</tbody></table></div></section>
+      ${mqTurns(d)}
       <h2 class="ad-h2">Câu hỏi bằng chữ</h2>
       <div class="ad-chips" role="group" aria-label="Lọc câu hỏi">${[['new', 'Chờ trả lời', nNew], ['ans', 'Đã trả lời', asks.filter((a) => a.status === 'ans').length], ['all', 'Tất cả', asks.length]].map((x) => `<button class="ad-chip" data-a="mqaf" data-f="${x[0]}" aria-pressed="${mqAsk === x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('')}</div>
       <section class="ad-card flush"><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl" data-tour-at="mq-asks"><thead><tr><th>Gửi lúc</th><th>Học viên</th><th>Câu hỏi</th><th>Trả lời</th></tr></thead><tbody>
@@ -848,7 +883,8 @@
   let mqSig = '';
   setInterval(() => {
     if (route !== 'mentorq' || !A.mq) return;
-    const d = A.mq.read(false), sg = JSON.stringify([d.list.map((e) => e.id + e.status + e.calls), d.asks.length, A.mq.nowSlot() ? 1 : 0]);
+    A.mq.poll();
+    const N = A.mq.net(), d = A.mq.read(false), sg = JSON.stringify([d.list.map((e) => e.id + e.status + e.calls + (e.want || '')), d.asks.map((a) => a.status + (a.more || []).length + (a.adds || []).length), (d.cred || []).length, (d.hist || []).length, A.mq.nowSlot() ? 1 : 0, N.net, N.err, N.zoom, JSON.stringify(N.rooms || {})]);
     const typing = document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName);
     if (mqSig && sg !== mqSig && !typing && !document.querySelector('.dlg-back')) { mqSig = sg; rerender(); return; }
     mqSig = sg; const now = Date.now(), cs = +(A.mq.cfg().callSecs) || 60;
@@ -927,6 +963,25 @@
     if (a === 'mqskip') { const id = b.dataset.id, d0 = A.mq.read(false), x = d0.list.find((e) => e.id === id); A.mq.remove(id); if (x) A.mq.callNext(x.room); return rerender(); }
     if (a === 'mqrm') { A.dialog({ title: 'Bỏ học viên khỏi hàng chờ?', html: '<p class="muted">Học viên thấy thông báo lượt đã bị bỏ và có thể xếp hàng lại.</p>', ok: 'Bỏ khỏi hàng', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.mq.remove(b.dataset.id); rerender(); } }); return; }
     if (a === 'mqaf') { mqAsk = b.dataset.f; return rerender(); }
+    if (a === 'mqkey') { const v = (root.querySelector('#mq-key') || {}).value || ''; if (v.length < 8) { A.toast('Mật khẩu Mentor cần ít nhất 8 ký tự, giống MENTOR_KEY ở máy chủ'); return; } localStorage.setItem(A.mq.AKEY, v); localStorage.removeItem('itts-mq-cfgsent'); A.mq.send('admin').then((r) => { A.toast(r && r.ok ? 'Đã lưu, máy chủ nhận mật khẩu' : 'Máy chủ chưa nhận mật khẩu này, kiểm tra lại MENTOR_KEY'); mqCfgSync(); rerender(); }); return; }
+    if (a === 'mqping') { A.mq.send('ping').then((r) => { A.toast(!r ? 'Không kết nối được máy chủ. Kiểm tra địa chỉ /exec và quyền truy cập "Bất kỳ ai"' : 'Máy chủ trả lời. Zoom: ' + (r.zoom ? 'đã có khóa' : 'chưa có khóa') + ' · Mật khẩu Mentor: ' + (r.key ? 'đã đặt' : 'chưa đặt') + (r.rooms ? ' · Phòng Zoom: ' + Object.keys(r.rooms).length : '')); rerender(); }); return; }
+    if (a === 'mqcred') {
+      const id = b.dataset.id, e = A.mq.read(false).list.concat(A.mq.read(false).hist).find((x) => x.id === id) || {}, V = { 'mqc-n': '1', 'mqc-why': '', 'mqc-by': mqCredBy };
+      const onIn = (ev) => { if (ev.target.id in V) V[ev.target.id] = ev.target.value; }; document.addEventListener('input', onIn);
+      A.dialog({ title: 'Cộng bù buổi Mentor cho ' + esc(e.name || 'học viên') + '?', cls: 'dlg-sm', ok: 'Cộng bù', cancel: 'Hủy',
+        html: `<p class="muted">Ghi nhận sai sót của lượt này (Zoom lỗi, mentor vắng, trừ nhầm...). Học viên được cộng lại buổi và thấy lý do trong trang Hỏi Mentor.</p>
+          <div class="stack" style="gap:10px;text-align:left"><label class="ad-f"><span>Số buổi cộng</span><input id="mqc-n" class="ad-in" type="number" min="1" max="10" value="1"></label>
+          <label class="ad-f"><span>Lý do</span><textarea id="mqc-why" class="ad-in" rows="2" placeholder="Ví dụ: Zoom rớt mạng, học viên chưa hỏi xong"></textarea></label>
+          <label class="ad-f"><span>Người cộng</span><input id="mqc-by" class="ad-in" value="${esc(mqCredBy)}" placeholder="Tên của bạn"></label></div>` })
+        .then((ok) => {
+          document.removeEventListener('input', onIn); const g = (k) => V[k] || '';
+          if (!ok) return; const why = g('mqc-why').trim(), by = g('mqc-by').trim();
+          if (!why || !by) { A.toast('Ghi lý do và người cộng để học viên và trung tâm đối chiếu'); return; }
+          mqCredBy = by; localStorage.setItem('itts-mq-by', by);
+          A.mq.credit(id, +g('mqc-n') || 1, why, by); log('Cộng bù buổi Mentor cho ' + (e.name || id)); A.toast('Đã cộng bù, học viên thấy trong trang Hỏi Mentor'); rerender();
+        });
+      return;
+    }
     if (a === 'mqans') { const t = root.querySelector(`[data-mqans="${CSS.escape(b.dataset.id)}"]`), v = t ? t.value.trim() : ''; if (!v) { A.toast('Gõ câu trả lời trước khi gửi'); return; } A.mq.answer(b.dataset.id, v, 'Mentor'); log('Trả lời câu hỏi Mentor'); A.toast('Đã gửi trả lời, học viên thấy ngay trong app'); return rerender(); }
     if (a === 'csf') { csFilter = b.dataset.f; return rerender(); }
     if (a === 'csdel') { A.dialog({ title: 'Xóa yêu cầu này?', html: '<p class="muted">Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.saveConsults(A.consults().filter((x) => x.id !== b.dataset.id)); rerender(); } }); return; }

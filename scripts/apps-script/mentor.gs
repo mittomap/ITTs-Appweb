@@ -1,0 +1,358 @@
+/* =========================================================
+   Hỏi Mentor qua Zoom: máy chủ CHẠY THỬ bằng Google Apps Script (cùng dự án Apps Script với Sheet nhận đăng ký của web).
+   Bản chính thức sẽ chuyển sang Next.js trên Vercel + Supabase (xem docs/07-dac-ta-mentor-zoom.md trong repo app).
+
+   File này là một file .gs riêng (đặt tên mentor.gs) nằm chung dự án với file nhận đăng ký (google-apps-script.gs).
+   Cả dự án chỉ có MỘT hàm doGet và MỘT hàm doPost (ở file nhận đăng ký). Hai hàm đó chuyển mọi yêu cầu có
+   action bắt đầu bằng "mentor_" sang hàm mentorRoute(e) ở file này. File này KHÔNG khai báo doGet / doPost.
+
+   Việc của file này:
+   - Giữ hàng chờ và câu hỏi bằng chữ (2 tab mới trong Sheet: "Mentor hang cho", "Mentor cau hoi"; tự tạo khi chạy lần đầu).
+   - Chạy luật hàng chờ theo giờ Việt Nam: gọi vào phòng, gọi lại, bỏ lượt, hết giờ lượt, hết ca chuyển câu hỏi bằng chữ.
+   - Ký vé Zoom Meeting SDK (JWT) khi học viên được vào phòng. Khóa Zoom KHÔNG nằm trong mã:
+     đặt ở Cài đặt dự án › Thuộc tính tập lệnh (Script Properties):
+       ZOOM_SDK_KEY      Client ID của app Meeting SDK (Zoom Marketplace)
+       ZOOM_SDK_SECRET   Client Secret của app đó
+       MENTOR_KEY        mật khẩu cho Mentor / quản trị (ít nhất 8 ký tự), nhập một lần ở admin › Hàng chờ Mentor
+       ROOM_p1, ROOM_p2, ROOM_p3  phòng Zoom của từng phòng trong app (mã phòng p1, p2, p3 như trong admin › Khung giờ & phòng Mentor),
+                         dạng: số phòng họp|mật mã|link mời (link mời để học viên trên điện thoại mở bằng app Zoom), ví dụ
+                         81234567890|abc123|https://us06web.zoom.us/j/81234567890?pwd=xxxx
+   - Cài đặt (khung giờ, ngày trực, phòng, số giây chờ, số lần gọi, thời lượng lượt...) do trang quản trị app gửi lên (action mentor_cfg)
+     và lưu ở Script Properties MENTOR_CFG. Sửa cài đặt trong admin app, mở trang Hàng chờ Mentor là máy chủ nhận bản mới.
+   - Tên phòng và tên mentor lấy theo Zoom (không nhập tay): nếu đặt thêm 3 khóa của app Server-to-Server OAuth
+       ZOOM_API_ACCOUNT, ZOOM_API_ID, ZOOM_API_SECRET
+     thì máy chủ đọc tên cuộc họp (topic) của từng phòng, lưu đệm 6 giờ; tên mentor hiện trong app chính là tên phòng Zoom
+     (đặt tên cuộc họp kiểu "Cô Lan - Viết, Nói"). Không đặt thì app hiện tên phòng trong admin ("Phòng 1, Phòng 2").
+   - Mentor theo buổi tính theo NGÀY: lượt vào phòng đầu tiên trong ngày trừ 1 buổi (app tự trừ và gửi session=1), các lượt sau cùng ngày
+     không trừ. Mỗi lượt tối đa turnMins phút, hỏi tiếp thì xếp hàng lại. App báo "enter" khi Zoom trong app báo đã vào phòng (máy tính)
+     hoặc khi học viên mở app Zoom (điện thoại), báo "end" khi Zoom báo đã rời phòng. Có sai sót thì admin cộng bù (tab "Mentor cong bu": số buổi, lý do, người cộng, giờ).
+   - Học viên chọn "Phòng nào trống trước" hoặc đích danh một phòng (want), đang chờ đổi phòng được một lần (move), xếp lại cuối hàng.
+   - Phòng có khung giờ riêng (rooms[].slots, vd. Phòng đặc biệt) mở theo giờ riêng; phòng khác theo các ca chung.
+
+   Giới hạn của bản chạy thử (ghi rõ trong docs/07):
+   - Chưa có tài khoản đăng nhập: học viên nhận diện bằng mã ngẫu nhiên lưu trong trình duyệt (uid); quyền dùng gói Mentor
+     và lượt hỏi thử do app kiểm, máy chủ chưa kiểm.
+   - Tệp đính kèm chỉ lưu tên tệp.
+   - Hạn mức Apps Script (tài khoản Google thường): khoảng 30 yêu cầu chạy cùng lúc; app hỏi máy chủ 4 giây/lần khi đang ở
+     trang Hỏi Mentor hoặc đang trong hàng, 30 giây/lần ở trang khác. Đủ cho chạy thử vài chục học viên.
+   ========================================================= */
+var MQ_TZ = 'Asia/Ho_Chi_Minh';
+var MQ_TAB_Q = 'Mentor hang cho';
+var MQ_TAB_A = 'Mentor cau hoi';
+var MQ_TAB_C = 'Mentor cong bu';
+var MQ_HEAD_C = ['Mã', 'Lúc', 'Học viên', 'Lượt liên quan', 'Số buổi cộng', 'Lý do', 'Người cộng', 'Dữ liệu (app đọc, đừng sửa)'];
+var MQ_HEAD_Q = ['Mã', 'Ngày', 'Xếp hàng lúc', 'Học viên', 'Kỹ năng', 'Câu hỏi', 'Ngữ cảnh', 'Trạng thái', 'Phòng', 'Số lần gọi', 'Vào phòng lúc', 'Kết thúc lúc', 'Lý do kết thúc', 'Dữ liệu (app đọc, đừng sửa)'];
+var MQ_HEAD_A = ['Mã', 'Gửi lúc', 'Học viên', 'Kỹ năng', 'Câu hỏi', 'Ngữ cảnh', 'Nguồn', 'Trạng thái', 'Trả lời', 'Người trả lời', 'Trả lời lúc', 'Dữ liệu (app đọc, đừng sửa)'];
+var MQ_STATUS = { wait: 'Đang chờ', call: 'Đang mời vào phòng', 'in': 'Trong phòng', done: 'Xong lượt', skip: 'Bỏ lượt', left: 'Rời hàng' };
+var MQ_ASTATUS = { 'new': 'Chờ trả lời', ans: 'Đã trả lời', off: 'Học viên rút lại' };
+var MQ_MIN = 60000;
+
+/* ---------- Cổng vào: doGet / doPost của file nhận đăng ký gọi hàm này ---------- */
+function mentorRoute(e) {
+  var p = (e && e.parameter) || {};
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return mqOut({ ok: false, error: 'busy' });
+  try {
+    return mqOut(mqHandle(p));
+  } catch (err) {
+    return mqOut({ ok: false, error: String((err && err.message) || err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function mqOut(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function mqProp(k) { return PropertiesService.getScriptProperties().getProperty(k) || ''; }
+
+/* ---------- Cài đặt (admin app gửi lên) ---------- */
+function mqCfg() {
+  var c = {};
+  try { c = JSON.parse(mqProp('MENTOR_CFG') || '{}') || {}; } catch (e) { c = {}; }
+  if (!Array.isArray(c.slots)) c.slots = [{ name: 'Ca sáng', from: '09:00', to: '12:00' }, { name: 'Ca chiều tối', from: '15:00', to: '20:00' }];
+  if (!Array.isArray(c.rooms)) c.rooms = [{ id: 'p1', name: 'Phòng 1' }, { id: 'p2', name: 'Phòng 2' }, { id: 'p3', name: 'Phòng đặc biệt', slots: [{ from: '12:00', to: '15:00' }, { from: '20:00', to: '22:00' }] }];
+  return c;
+}
+function mqRooms(C) { return (C.rooms || []).filter(function (r) { return r && r.on !== false && r.id; }); }
+function mqSlots(C) { return (C.slots || []).filter(function (s) { return s && s.on !== false && s.from && s.to; }); }
+
+/* ---------- Giờ Việt Nam ---------- */
+function mqDay(t) { return Utilities.formatDate(new Date(t), MQ_TZ, 'yyyy-MM-dd'); }
+function mqAt(day, hm) { return Date.parse(day + 'T' + (String(hm).length === 4 ? '0' + hm : hm) + ':00+07:00'); }
+function mqWeekday(t) { var u = +Utilities.formatDate(new Date(t), MQ_TZ, 'u'); return u === 7 ? 0 : u; } // 0 = Chủ nhật
+/* Khung giờ của từng phòng: phòng có slots riêng theo giờ riêng, phòng khác theo các ca chung (giống src/js/mentorq.js) */
+function mqOwn(r) { return Array.isArray(r.slots) ? r.slots.filter(function (s) { return s && s.on !== false && s.from && s.to; }) : []; }
+function mqWins(C, day) {
+  var R = mqRooms(C), plain = R.filter(function (r) { return !mqOwn(r).length; }).map(function (r) { return r.id; }), W = [];
+  mqSlots(C).forEach(function (s) { if (plain.length) W.push({ start: mqAt(day, s.from), end: mqAt(day, s.to), rooms: plain }); });
+  R.forEach(function (r) { mqOwn(r).forEach(function (s) { W.push({ start: mqAt(day, s.from), end: mqAt(day, s.to), rooms: [r.id] }); }); });
+  return W;
+}
+function mqDayOn(C, t) { var D = C.days; return !(Array.isArray(D) && D.length && D.map(Number).indexOf(mqWeekday(t)) < 0); }
+function mqRoomOpen(C, id, t) {
+  if (C.on === false || !mqDayOn(C, t)) return false;
+  return mqWins(C, mqDay(t)).some(function (w) { return w.rooms.indexOf(id) >= 0 && t >= w.start && t < w.end; });
+}
+function mqNowSlot(C, t) {
+  if (C.on === false || !mqDayOn(C, t)) return null;
+  var W = mqWins(C, mqDay(t)).filter(function (w) { return t >= w.start && t < w.end; });
+  return W.length ? { start: W[0].start, end: Math.max.apply(null, W.map(function (w) { return w.end; })) } : null;
+}
+/* Người chọn đích danh một phòng đang đóng thì vào phòng nào trống trước */
+function mqFits(C, e, roomId, t) { return !e.want || e.want === roomId || !mqRoomOpen(C, e.want, t); }
+
+/* ---------- Dữ liệu: bộ nhớ đệm (nhanh) + Sheet (lưu lâu) ---------- */
+function mqLoad() {
+  var c = CacheService.getScriptCache().get('mq_state');
+  if (c) { try { return JSON.parse(c); } catch (e) { /* đọc lại từ Sheet */ } }
+  return mqFromSheet();
+}
+function mqTab(name, head) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(name);
+  if (!sh) { sh = ss.insertSheet(name); sh.appendRow(head); sh.setFrozenRows(1); sh.hideColumns(head.length); }
+  return sh;
+}
+function mqRows(sh, n) {
+  var last = sh.getLastRow(); if (last < 2) return [];
+  return sh.getRange(2, n, last - 1, 1).getValues().map(function (r) { try { return JSON.parse(r[0]); } catch (e) { return null; } }).filter(Boolean);
+}
+function mqFromSheet() {
+  var today = mqDay(Date.now());
+  var Q = mqRows(mqTab(MQ_TAB_Q, MQ_HEAD_Q), MQ_HEAD_Q.length), Aa = mqRows(mqTab(MQ_TAB_A, MQ_HEAD_A), MQ_HEAD_A.length), Cc = mqRows(mqTab(MQ_TAB_C, MQ_HEAD_C), MQ_HEAD_C.length);
+  var seq = 0; Q.concat(Aa, Cc).forEach(function (x) { var n = parseInt(String(x.id).slice(1), 36); if (n > seq) seq = n; });
+  return {
+    day: today, seq: seq,
+    list: Q.filter(function (e) { return e.day === today; }),
+    hist: Q.filter(function (e) { return e.day !== today && (e.status === 'done' || e.status === 'skip'); }).slice(-150),
+    asks: Aa.slice(-150),
+    cred: Cc.slice(-300)
+  };
+}
+/* Ghi: bộ nhớ đệm giữ toàn bộ trạng thái (tối đa ~90 KB), Sheet ghi từng dòng đã đổi (tìm theo mã ở cột A) */
+function mqSave(S, changed) {
+  S.cred = S.cred || [];
+  while (JSON.stringify(S).length > 90000 && (S.hist.length || S.asks.length > 50 || S.cred.length > 100)) { if (S.hist.length) S.hist.shift(); else if (S.asks.length > 50) S.asks.shift(); else S.cred.shift(); }
+  CacheService.getScriptCache().put('mq_state', JSON.stringify(S), 21600);
+  var shQ = null, shA = null, shC = null;
+  Object.keys(changed).forEach(function (id) {
+    var x = changed[id], k = id.charAt(0), isAsk = k === 'a' || k === 'h', isCred = k === 'c';
+    var sh = isCred ? (shC = shC || mqTab(MQ_TAB_C, MQ_HEAD_C)) : isAsk ? (shA = shA || mqTab(MQ_TAB_A, MQ_HEAD_A)) : (shQ = shQ || mqTab(MQ_TAB_Q, MQ_HEAD_Q));
+    var row = isCred ? mqCredRow(x) : isAsk ? mqAskRow(x) : mqEntryRow(x);
+    var f = sh.getRange('A:A').createTextFinder(id).matchEntireCell(true).findNext();
+    if (f) sh.getRange(f.getRow(), 1, 1, row.length).setValues([row]); else sh.appendRow(row);
+  });
+}
+function mqTxt(v) { v = String(v == null ? '' : v).slice(0, 2000); return /^[=+\-@]/.test(v) ? "'" + v : v; }
+function mqTime(t) { return t ? Utilities.formatDate(new Date(t), MQ_TZ, 'dd/MM/yyyy HH:mm') : ''; }
+function mqCtxTxt(c) { return c ? [c.where, c.q ? '"' + c.q + '"' : '', c.mine ? 'Chọn: ' + c.mine : ''].filter(String).join(' · ') : ''; }
+function mqEntryRow(e) {
+  return [e.id, e.day, mqTime(e.at), mqTxt(e.name), mqTxt(e.skill), mqTxt(e.text), mqTxt(mqCtxTxt(e.ctx)), MQ_STATUS[e.status] || e.status, (e.room || '') + (e.want ? ' (chọn ' + e.want + ')' : ''), e.calls || 0, mqTime(e.inAt), mqTime(e.endAt), e.endWhy || '', JSON.stringify(e)];
+}
+function mqCredRow(c) { return [c.id, mqTime(c.at), mqTxt(c.name), c.entry || '', c.n || 1, mqTxt(c.why), mqTxt(c.by), JSON.stringify(c)]; }
+function mqAskRow(a) {
+  var cur = a.more && a.more.length ? a.more[a.more.length - 1] : a;
+  var q = a.text + (a.adds || []).map(function (x) { return '\n[Bổ sung] ' + x.text; }).join('') + (a.more || []).map(function (m) { return '\n[Hỏi thêm] ' + m.text; }).join('');
+  return [a.id, mqTime(a.at), mqTxt(a.name), mqTxt(a.skill), mqTxt(q), mqTxt(mqCtxTxt(a.ctx)), a.from || '', MQ_ASTATUS[a.status] || a.status, mqTxt(cur.answer || ''), mqTxt(cur.ansBy || ''), mqTime(cur.ansAt), JSON.stringify(a)];
+}
+function mqId(S, p) { S.seq = (S.seq || 0) + 1; return p + S.seq.toString(36) + Date.now().toString(36).slice(-3); }
+
+/* ---------- Luật theo thời gian (chạy mỗi lần có yêu cầu) ---------- */
+function mqTick(S, C, ch) {
+  var now = Date.now(), today = mqDay(now), T = Math.max(1, +C.turnMins || 15) * MQ_MIN;
+  var callMs = Math.max(10, +C.callSecs || 60) * 1000, maxCalls = Math.max(1, +C.maxCalls || 2);
+  if (S.day !== today) { /* qua ngày mới: người còn chờ chuyển thành câu hỏi bằng chữ, lượt xong vào lịch sử */
+    S.list.forEach(function (e) {
+      if (e.status === 'wait' || e.status === 'call') { e.status = 'left'; e.endAt = now; e.endWhy = 'closed'; ch[e.id] = e; mqToAsk(S, e, ch); }
+      if (e.status === 'done' || e.status === 'skip') S.hist.push(e);
+    });
+    S.list = []; S.day = today;
+  }
+  S.list.forEach(function (e) {
+    if (e.status === 'call' && now - e.callAt >= callMs) {
+      if (e.calls >= maxCalls) { e.status = 'skip'; e.endAt = now; e.endWhy = 'nocall'; } else { e.calls += 1; e.callAt = now; }
+      ch[e.id] = e;
+    }
+    if (e.status === 'in' && now - e.inAt >= T) { e.status = 'done'; e.endAt = now; e.endWhy = 'time'; ch[e.id] = e; }
+  });
+  if (!mqNowSlot(C, now)) {
+    S.list.forEach(function (e) { if (e.status === 'wait' || e.status === 'call') { e.status = 'left'; e.endAt = now; e.endWhy = 'closed'; ch[e.id] = e; mqToAsk(S, e, ch); } });
+  } else if (C.autoNext) mqRooms(C).forEach(function (r) { mqCallNext(S, C, r.id, ch); });
+}
+function mqToAsk(S, e, ch) {
+  var a = { id: 'h' + e.id, owner: e.owner, name: e.name, skill: e.skill, text: e.text, files: e.files || [], ctx: e.ctx || null, at: Date.now(), from: 'queue', status: 'new' };
+  S.asks.push(a); ch[a.id] = a;
+}
+function mqCallNext(S, C, roomId, ch) {
+  var now = Date.now();
+  if (!mqRooms(C).some(function (r) { return r.id === roomId; }) || !mqRoomOpen(C, roomId, now)) return null;
+  if (S.list.some(function (e) { return e.room === roomId && (e.status === 'in' || e.status === 'call'); })) return null;
+  var w = S.list.filter(function (e) { return e.status === 'wait' && mqFits(C, e, roomId, now); }).sort(function (a, b) { return a.at - b.at; })[0];
+  if (!w) return null;
+  w.status = 'call'; w.room = roomId; w.calls = (w.calls || 0) + 1; w.callAt = Date.now(); ch[w.id] = w;
+  return w;
+}
+
+/* ---------- Vé Zoom Meeting SDK (JWT HS256, ký bằng Client Secret) ---------- */
+function mqB64(s) { return Utilities.base64EncodeWebSafe(s, Utilities.Charset.UTF_8).replace(/=+$/, ''); }
+function mqZoom(roomId, role) {
+  var key = mqProp('ZOOM_SDK_KEY'), sec = mqProp('ZOOM_SDK_SECRET'), R = mqProp('ROOM_' + roomId).split('|');
+  var mn = String(R[0] || '').replace(/\D/g, '');
+  if (!key || !sec || !mn) return null;
+  var iat = Math.floor(Date.now() / 1000) - 30, exp = iat + 2 * 3600;
+  var head = mqB64(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+  var body = mqB64(JSON.stringify({ appKey: key, sdkKey: key, mn: mn, role: role || 0, iat: iat, exp: exp, tokenExp: exp, video_webrtc_mode: 1 }));
+  var sig = Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(head + '.' + body, sec)).replace(/=+$/, '');
+  return { sdkKey: key, signature: head + '.' + body + '.' + sig, meetingNumber: mn, password: R[1] || '', joinUrl: R[2] || '' };
+}
+
+/* ---------- Ai đang gọi ---------- */
+function mqOwner(uid) {
+  uid = String(uid || '');
+  if (uid.length < 16) return '';
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, uid, Utilities.Charset.UTF_8).map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
+}
+function mqIsMentor(p) {
+  var k = mqProp('MENTOR_KEY');
+  if (!k || k.length < 8) return false;
+  if (String(p.key || '') !== k) { Utilities.sleep(1200); return false; }
+  return true;
+}
+/* Học viên chỉ thấy đầy đủ dòng của mình; người khác chỉ còn trạng thái, phòng, giờ (để đếm người chờ, ước tính giờ vào) */
+function mqView(S, owner, all) {
+  var strip = function (x) { var o = JSON.parse(JSON.stringify(x)); var me = !!owner && o.owner === owner; delete o.owner; o.me = me; return o; };
+  var mine = function (x) { return all || (owner && x.owner === owner); };
+  return {
+    day: S.day,
+    list: S.list.map(function (e) { return mine(e) ? strip(e) : { id: e.id, status: e.status, room: e.room, want: e.want || '', at: e.at, callAt: e.callAt, inAt: e.inAt, calls: e.calls, endAt: e.endAt }; }),
+    asks: S.asks.filter(mine).map(strip),
+    hist: S.hist.filter(mine).map(strip),
+    cred: (S.cred || []).filter(mine).map(strip)
+  };
+}
+function mqJson(s, max) { try { var v = JSON.parse(s || 'null'); return JSON.stringify(v).length <= (max || 3000) ? v : null; } catch (e) { return null; } }
+function mqFiles(s) { var v = mqJson(s, 2000); return Array.isArray(v) ? v.slice(0, 3).map(function (f) { return { name: String(f.name || '').slice(0, 120), size: +f.size || 0 }; }) : []; }
+function mqCur(a) { return a.more && a.more.length ? a.more[a.more.length - 1] : a; }
+
+/* ---------- Xử lý từng yêu cầu ---------- */
+function mqHandle(p) {
+  var act = String(p.action || '').replace(/^mentor_/, '');
+  var S = mqLoad(), C = mqCfg(), ch = {}, res = { ok: true };
+  if (act === 'ping') return { ok: true, zoom: mqZoomReady(), key: mqProp('MENTOR_KEY').length >= 8, rooms: mqRoomInfo(C), now: Date.now() };
+  var admin = /^(admin|cfg|next|callto|remove|finish|answer|credit)$/.test(act);
+  if (admin && !mqIsMentor(p)) return { ok: false, error: 'key' };
+  var owner = admin ? '' : mqOwner(p.uid);
+  if (!admin && !owner) return { ok: false, error: 'uid' };
+  if (act === 'cfg') { var c = mqJson(p.cfg, 8500); if (!c) return { ok: false, error: 'cfg' }; PropertiesService.getScriptProperties().setProperty('MENTOR_CFG', JSON.stringify(c)); C = mqCfg(); }
+  mqTick(S, C, ch);
+  var now = Date.now(), find = function (L, id) { return L.filter(function (x) { return x.id === id; })[0]; };
+  var myEntry = function () { return S.list.filter(function (e) { return e.owner === owner && (e.status === 'wait' || e.status === 'call' || e.status === 'in'); })[0]; };
+  var txt = function (k, n) { return String(p[k] || '').slice(0, n || 800).trim(); };
+
+  if (act === 'join') {
+    if (!mqNowSlot(C, now)) res = { ok: false, error: 'Đang ngoài giờ trực, bạn gửi câu hỏi bằng chữ nhé.' };
+    else if (myEntry()) res = { ok: false, error: 'Bạn đang trong hàng chờ rồi.' };
+    else {
+      var max = +C.maxQueue || 0, n = S.list.filter(function (e) { return e.status === 'wait'; }).length;
+      if (max && n >= max) res = { ok: false, error: 'Hàng chờ đã đủ ' + max + ' người. Bạn gửi câu hỏi bằng chữ, hoặc thử lại sau ít phút nhé.' };
+      else if (txt('text').length < 5) res = { ok: false, error: 'Câu hỏi quá ngắn.' };
+      else { var want = mqRooms(C).some(function (r) { return r.id === p.want; }) ? String(p.want) : ''; var e = { id: mqId(S, 'q'), day: S.day, owner: owner, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), want: want, kind: 'live', status: 'wait', at: now, calls: 0 }; S.list.push(e); ch[e.id] = e; res.id = e.id; }
+    }
+  } else if (act === 'ask') {
+    if (txt('text').length < 5) res = { ok: false, error: 'Câu hỏi quá ngắn.' };
+    else { var a = { id: mqId(S, 'a'), owner: owner, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), trial: p.trial === '1', at: now, from: /^(text|lesson)$/.test(p.from) ? p.from : 'text', status: 'new' }; S.asks.push(a); ch[a.id] = a; res.id = a.id; }
+  } else if (act === 'edit' || act === 'leave' || act === 'enter' || act === 'end' || act === 'move' || act === 'ticket') {
+    var x = find(S.list, p.id);
+    if (!x || x.owner !== owner) res = { ok: false, error: 'not_found' };
+    else if (act === 'edit' && (x.status === 'wait' || x.status === 'call')) { x.skill = txt('skill', 60); x.text = txt('text'); x.files = mqFiles(p.files); ch[x.id] = x; }
+    else if (act === 'leave' && (x.status === 'wait' || x.status === 'call')) { x.status = 'left'; x.endAt = now; x.endWhy = 'self'; ch[x.id] = x; }
+    else if (act === 'move') { /* đổi phòng một lần, xếp lại cuối hàng */
+      var nw = mqRooms(C).some(function (r) { return r.id === p.want; }) ? String(p.want) : '';
+      if (x.status !== 'wait' || x.moved) res = { ok: false, error: 'Bạn đã đổi phòng một lần rồi.' };
+      else { x.want = nw; x.moved = true; x.at = now; ch[x.id] = x; }
+    }
+    /* Vé vào phòng: chỉ cho người đang được mời hoặc đang trong phòng (vào lại trong cùng lượt) */
+    else if (act === 'ticket') { res.zoom = x.status === 'call' || x.status === 'in' ? mqZoom(x.room, 0) : null; if (!res.zoom) res.ok = x.status === 'call' || x.status === 'in'; }
+    /* Vào phòng rồi ra = 1 lượt: lần đầu vào mới tính, vào lại trong cùng lượt không tính thêm */
+    else if (act === 'enter') {
+      if (x.status !== 'call' && x.status !== 'in') res = { ok: false, error: 'Chưa tới lượt bạn hoặc lượt đã hết.' };
+      else if (x.status === 'call') { x.status = 'in'; x.inAt = now; x.usedSession = p.session === '1'; ch[x.id] = x; }
+    } else if (act === 'end' && x.status === 'in') { x.status = 'done'; x.endAt = now; x.endWhy = 'self'; ch[x.id] = x; }
+  } else if (/^(askedit|askadd|withdraw|followup)$/.test(act)) {
+    var q = find(S.asks, p.id);
+    if (!q || q.owner !== owner) res = { ok: false, error: 'not_found' };
+    else if (act === 'askedit' && q.status === 'new') { var c1 = mqCur(q); c1.text = txt('text'); c1.editedAt = now; ch[q.id] = q; }
+    else if (act === 'askadd' && q.status === 'new') { var c2 = mqCur(q); (c2.adds = c2.adds || []).push({ text: txt('text'), files: mqFiles(p.files), at: now }); ch[q.id] = q; }
+    else if (act === 'withdraw' && q.status === 'new') { if (q.more && q.more.length && !q.more[q.more.length - 1].answer) { q.more.pop(); q.status = 'ans'; } else { q.status = 'off'; q.offAt = now; } ch[q.id] = q; }
+    else if (act === 'followup' && q.status === 'ans') { (q.more = q.more || []).push({ text: txt('text'), files: mqFiles(p.files), at: now }); q.status = 'new'; q.seen = true; ch[q.id] = q; }
+    else res = { ok: false, error: 'state' };
+  } else if (act === 'seen') {
+    S.asks.forEach(function (a) { if (a.owner === owner && a.status === 'ans' && !a.seen) { a.seen = true; ch[a.id] = a; } });
+  } else if (act === 'next') { res.called = !!mqCallNext(S, C, p.room, ch); }
+  else if (act === 'callto') {
+    var w = find(S.list, p.id);
+    if (w && w.status === 'wait' && !S.list.some(function (e) { return e.room === p.room && (e.status === 'in' || e.status === 'call'); })) { w.status = 'call'; w.room = p.room; w.calls = (w.calls || 0) + 1; w.callAt = now; ch[w.id] = w; }
+  } else if (act === 'remove') {
+    var r0 = find(S.list, p.id); if (r0 && (r0.status === 'wait' || r0.status === 'call')) { r0.status = 'skip'; r0.endAt = now; r0.endWhy = 'mentor'; ch[r0.id] = r0; }
+  } else if (act === 'finish') {
+    var f0 = S.list.filter(function (e) { return e.room === p.room && (e.status === 'in' || e.status === 'call'); })[0];
+    if (f0) { if (f0.status === 'call') { f0.status = 'skip'; f0.endWhy = 'mentor'; } else { f0.status = 'done'; f0.endWhy = 'mentor'; } f0.endAt = now; ch[f0.id] = f0; }
+    if (p.next === '1') mqCallNext(S, C, p.room, ch);
+  } else if (act === 'credit') { /* cộng bù: ghi nhận sai sót của một lượt, cộng lại buổi cho đúng học viên đó */
+    var en = find(S.list, p.id) || find(S.hist, p.id);
+    if (!en || !txt('why', 300) || !txt('by', 80)) res = { ok: false, error: 'Ghi lý do và người cộng.' };
+    else { var cr = { id: mqId(S, 'c'), owner: en.owner, entry: en.id, name: en.name, n: Math.max(1, Math.min(10, parseInt(p.n, 10) || 1)), why: txt('why', 300), by: txt('by', 80), at: now }; S.cred = S.cred || []; S.cred.push(cr); ch[cr.id] = cr; }
+  } else if (act === 'answer') {
+    var aa = find(S.asks, p.id);
+    if (!aa || aa.status === 'off' || !txt('text', 3000)) res = { ok: false, error: 'not_found' };
+    else { var cu = mqCur(aa); cu.answer = txt('text', 3000); cu.ansBy = txt('by', 80) || 'Mentor'; cu.ansAt = now; aa.status = 'ans'; aa.seen = false; ch[aa.id] = aa; }
+  } else if (act !== 'state' && act !== 'admin' && act !== 'cfg') res = { ok: false, error: 'action' };
+
+  mqSave(S, ch);
+  res.state = mqView(S, owner, admin);
+  res.now = now;
+  res.open = !!mqNowSlot(C, now);
+  res.rooms = mqRoomInfo(C);
+  res.zoomReady = mqZoomReady();
+  return res;
+}
+
+/* ---------- Tên phòng (= tên mentor) theo Zoom (tùy chọn: app Server-to-Server OAuth, quyền đọc cuộc họp meeting:read) ---------- */
+function mqZoomReady() { return !!(mqProp('ZOOM_SDK_KEY') && mqProp('ZOOM_SDK_SECRET')); }
+function mqApiToken() {
+  var acc = mqProp('ZOOM_API_ACCOUNT'), id = mqProp('ZOOM_API_ID'), sec = mqProp('ZOOM_API_SECRET');
+  if (!acc || !id || !sec) return '';
+  var c = CacheService.getScriptCache(), t = c.get('mq_ztok'); if (t) return t;
+  var r = UrlFetchApp.fetch('https://zoom.us/oauth/token?grant_type=account_credentials&account_id=' + encodeURIComponent(acc), { method: 'post', headers: { Authorization: 'Basic ' + Utilities.base64Encode(id + ':' + sec) }, muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) return '';
+  var j = JSON.parse(r.getContentText()); c.put('mq_ztok', j.access_token, Math.max(60, (j.expires_in || 3600) - 120));
+  return j.access_token;
+}
+/* { p1: { topic }, ... }: đọc từ Zoom, lưu đệm 6 giờ. Không có khóa API thì trả {} (app hiện tên phòng trong admin) */
+function mqRoomInfo(C) {
+  var c = CacheService.getScriptCache(), v = c.get('mq_rooms'); if (v) { try { return JSON.parse(v); } catch (e) { /* đọc lại */ } }
+  var out = {}, tok = '';
+  try { tok = mqApiToken(); } catch (e) { tok = ''; }
+  if (tok) mqRooms(C).forEach(function (r) {
+    var mn = String(mqProp('ROOM_' + r.id).split('|')[0] || '').replace(/\D/g, ''); if (!mn) return;
+    try {
+      var h = { headers: { Authorization: 'Bearer ' + tok }, muteHttpExceptions: true };
+      var m = UrlFetchApp.fetch('https://api.zoom.us/v2/meetings/' + mn, h); if (m.getResponseCode() !== 200) return;
+      var mj = JSON.parse(m.getContentText());
+      if (mj.topic) out[r.id] = { topic: String(mj.topic).slice(0, 60) };
+    } catch (e) { /* bỏ qua phòng này */ }
+  });
+  c.put('mq_rooms', JSON.stringify(out), tok ? 21600 : 600);
+  return out;
+}
+
+/* Thử nhanh trong trình soạn Apps Script: chọn hàm mqTest › Chạy, xem Nhật ký thực thi.
+   Thấy "zoom: true" là đã đọc được khóa Zoom; "key: true" là đã đặt MENTOR_KEY. */
+function mqTest() {
+  Logger.log(JSON.stringify(mqHandle({ action: 'mentor_ping' })));
+  var z = mqZoom('p1', 0);
+  Logger.log(z ? 'Đã ký được vé Zoom cho phòng p1 (số phòng ' + z.meetingNumber + ')' : 'Chưa ký được vé: kiểm ZOOM_SDK_KEY, ZOOM_SDK_SECRET, ROOM_p1');
+  CacheService.getScriptCache().remove('mq_rooms');
+  Logger.log('Tên phòng đọc từ Zoom: ' + JSON.stringify(mqRoomInfo(mqCfg())) + ' (trống nếu chưa đặt ZOOM_API_ACCOUNT, ZOOM_API_ID, ZOOM_API_SECRET)');
+}

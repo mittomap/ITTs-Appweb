@@ -47,7 +47,7 @@
     'lesson-prog': { name: 'Buổi học: thẻ tiến trình phần' },
     'lesson-nav': { name: 'Buổi học: danh sách buổi và phần', side: 'right' },
     'lesson-notes': { name: 'Buổi học: nút Sổ tay, Câu sai' },
-    'ask-mentor': { name: 'Buổi học, Sổ câu sai: nút Hỏi Mentor câu này' },
+    'ask-mentor': { name: 'Buổi học, Luyện tập, Sổ câu sai, xem lại Thi thử: nút Hỏi Mentor câu này' },
     daily: { name: 'Luyện tập: Luyện nhanh 5 phút' },
     weak: { name: 'Luyện tập: điểm mạnh, yếu theo dạng câu' },
     timer: { name: 'Luyện tập: ô Bộ đếm trên thẻ đề' },
@@ -55,6 +55,7 @@
     'titles-wear': { name: 'Danh hiệu: danh hiệu đang đeo' },
     'titles-grid': { name: 'Danh hiệu: danh sách danh hiệu (chưa đạt, hoặc đã đạt nếu đủ hết)' },
     'mq-status': { name: 'Hỏi Mentor: giờ trực và các phòng' },
+    'mq-rooms': { name: 'Hỏi Mentor: số người chờ, giờ chờ từng phòng' },
     'mq-main': { name: 'Hỏi Mentor: ô ghi câu hỏi, vị trí trong hàng chờ' },
     'mq-asks': { name: 'Hỏi Mentor: câu hỏi bằng chữ và các lượt đã gặp' }
   };
