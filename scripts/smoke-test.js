@@ -29,10 +29,10 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
        Lỗi ở đây nghĩa là giao diện vừa đổi làm mất chỗ tour chỉ vào: gắn lại data-tour-at hoặc sửa bước trong A.TOUR (docs/03 mục 11). */
     const TOUR_AT_PAGE = { home: '#/', courses: '#/khoa-hoc', course: '#/khoa-hoc/vstep-b1', lesson: '#/khoa-hoc/vstep-b1/buoi-4', practice: '#/luyen-tap', mock: '#/thi-thu', titles: '#/ho-so/danh-hieu', mentor: '#/hoi-mentor', mistakes: '#/khoa-hoc/vstep-b1/so-cau-sai' };
     const ONLY_WIDE = ['progress', 'lesson-nav']; /* chỗ chỉ có trên màn hình rộng */
-    /* ask-mentor: nút Hỏi Mentor câu này chỉ có khi đang làm câu hỏi (buổi 4 mẫu mở ở màn tổng kết phần); ask-mentor-self chỉ có ở màn Tự đánh giá cuối buổi; tour chạy bước này khi nút hiện */
+    /* mq-dev: dòng mic/camera chỉ có trong giờ trực (form xếp hàng), ngoài giờ là form gửi chữ. ask-mentor: nút Hỏi Mentor câu này chỉ có khi đang làm câu hỏi (buổi 4 mẫu mở ở màn tổng kết phần); ask-mentor-self chỉ có ở màn Tự đánh giá cuối buổi; tour chạy bước này khi nút hiện */
     for (const [pg, route] of Object.entries(TOUR_AT_PAGE)) {
       await p.goto('about:blank'); await p.goto(BASE + route); await p.waitForTimeout(350);
-      const miss = await p.evaluate(([pg, wide]) => (window.App.TOUR || []).filter((s) => s.on !== false && (s.page || 'home') === pg && !['center', 'pick', 'early', 'ask-mentor', 'ask-mentor-self'].includes(s.at) && !(wide.includes(s.at) && innerWidth < 1024))
+      const miss = await p.evaluate(([pg, wide]) => (window.App.TOUR || []).filter((s) => s.on !== false && (s.page || 'home') === pg && !['center', 'pick', 'early', 'ask-mentor', 'ask-mentor-self', 'mq-dev'].includes(s.at) && !(wide.includes(s.at) && innerWidth < 1024))
         .map((s) => s.sel || s.at).filter((at) => ![...document.querySelectorAll(/^[\w-]+$/.test(at) ? `[data-tour-at="${at}"]` : at)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0)), [pg, ONLY_WIDE]);
       check(!miss.length, `tour ${pg} ${vp.width}px: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
     }

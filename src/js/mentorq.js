@@ -89,7 +89,9 @@
   const roomsOff = () => { const on = rooms().map((r) => r.id); return roomsAll().filter((r) => !on.includes(r.id)); };
   /* Tên mentor = tên phòng Zoom (máy chủ đọc tên cuộc họp: rooms[id].topic, vd. "Cô Lan - Viết, Nói"); chưa nối Zoom thì tên phòng trong admin ("Phòng 1") */
   const zr = (r) => (RS.rooms && r && RS.rooms[r.id]) || {};
-  const roomName = (r) => (r ? zr(r).topic || r.name || 'Phòng' : '');
+  /* Tên phòng (= tên Mentor): tên admin đặt (Khung giờ & phòng Mentor) đứng trước; để tên chung "Phòng 1", "Phòng đặc biệt"… thì lấy tên cuộc họp Zoom / đoạn cuối ROOM_ */
+  const generic = (n) => !n || /^phòng\s*(\d+|đặc biệt|ngoài giờ)?$/i.test(String(n).trim());
+  const roomName = (r) => (r ? (!generic(r.name) ? r.name : zr(r).topic || r.name || 'Phòng') : '');
   const mentorOf = (r) => ({ name: roomName(r) });
   const roomLabel = roomName;
   const dayOn = (t) => { const D = cfg().days; return !Array.isArray(D) || !D.length || D.map(Number).includes(vd(t).getUTCDay()); };
@@ -97,16 +99,32 @@
   const forced = () => { if (!isDemo()) return ''; try { return localStorage.getItem(FORCE) || ''; } catch (e) { return ''; } };
   /* Khung giờ của một phòng: phòng có giờ riêng (rooms[].slots, vd. Phòng đặc biệt mở thêm ngoài 2 ca chung) theo giờ riêng; phòng khác theo các ca chung */
   const own = (r) => (Array.isArray(r.slots) ? r.slots.filter((x) => x && x.on !== false && x.from && x.to) : []);
-  const wins = (day) => slots().map((x) => ({ slot: x, start: at(day, x.from), end: at(day, x.to), rooms: rooms().filter((r) => !own(r).length).map((r) => r.id) }))
-    .concat(...rooms().map((r) => own(r).map((x) => ({ slot: Object.assign({ name: r.name }, x), start: at(day, x.from), end: at(day, x.to), rooms: [r.id], special: true }))))
+  /* Phòng ngoài giờ (rooms[].live): không theo khung giờ, chỉ sáng khi Mentor đang trực (bấm Bắt đầu ca trực ở admin › Điều hành phiên).
+     Có máy chủ: danh sách phòng đang trực do máy chủ trả (res.live). Bản demo: lưu tại chỗ, tự tắt sau 10 phút không có nhịp */
+  const LIVE_MS = 10 * MIN;
+  const isLive = (r) => !!(r && r.live);
+  const liveIds = (t = Date.now()) => { if (api()) return Array.isArray(RS.live) ? RS.live : []; const L = load().live || {}; return Object.keys(L).filter((id) => t - L[id] < LIVE_MS); };
+  const liveOn = (id) => liveIds().includes(id);
+  const liveNow = () => rooms().filter((r) => isLive(r) && liveOn(r.id)).map((r) => r.id);
+  let HB = ''; /* phòng ngoài giờ trang Điều hành phiên đang trực: gửi kèm mỗi lần cập nhật để máy chủ biết Mentor còn trực */
+  const setLive = (room, on) => {
+    HB = on ? room : HB === room ? '' : HB;
+    if (api()) return send('live', { room, on: on ? '1' : '' }).then((res) => !!(res && res.ok));
+    const d = load(); d.live = d.live || {}; if (on) d.live[room] = Date.now(); else delete d.live[room]; save(d); subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); return Promise.resolve(true);
+  };
+  const liveBeat = () => { if (!HB || api()) return; const d = load(); d.live = d.live || {}; d.live[HB] = Date.now(); save(d); };
+  const wins = (day) => slots().map((x) => ({ slot: x, start: at(day, x.from), end: at(day, x.to), rooms: rooms().filter((r) => !own(r).length && !isLive(r)).map((r) => r.id) }))
+    .concat(...rooms().filter((r) => !isLive(r)).map((r) => own(r).map((x) => ({ slot: Object.assign({ name: r.name }, x), start: at(day, x.from), end: at(day, x.to), rooms: [r.id], special: true }))))
     .filter((w) => w.rooms.length && w.end > w.start);
-  const roomOpen = (r, t = Date.now()) => { if (!r || cfg().on === false) return false; const f = forced(); if (f === 'closed') return false; if (f === 'open') return true; const day = vday(t); return dayOn(t) && wins(day).some((w) => w.rooms.includes(r.id) && t >= w.start && t < w.end); };
+  const roomOpen = (r, t = Date.now()) => { if (!r || cfg().on === false) return false; const f = forced(); if (f === 'closed') return false; if (f === 'open') return true; if (isLive(r)) return liveOn(r.id); const day = vday(t); return dayOn(t) && wins(day).some((w) => w.rooms.includes(r.id) && t >= w.start && t < w.end); };
   const nowSlot = (t = Date.now()) => {
     if (cfg().on === false) return null;
     const f = forced(); if (f === 'closed') return null;
     const day = vday(t);
     const W = dayOn(t) ? wins(day).filter((w) => t >= w.start && t < w.end).sort((a, b) => (a.special ? 1 : 0) - (b.special ? 1 : 0)) : [];
-    if (W.length) return { slot: W[0].slot, start: Math.min(...W.map((w) => w.start)), end: Math.max(...W.map((w) => w.end)), rooms: [...new Set([].concat(...W.map((w) => w.rooms)))], special: W.every((w) => w.special) };
+    const LV = liveNow();
+    if (W.length) return { slot: W[0].slot, start: Math.min(...W.map((w) => w.start)), end: Math.max(...W.map((w) => w.end)), rooms: [...new Set([].concat(...W.map((w) => w.rooms), LV))], special: W.every((w) => w.special) };
+    if (LV.length) return { slot: { name: tx('liveSlot') }, start: t, end: t + 60 * MIN, rooms: LV, live: true };
     if (f === 'open') { const s0 = slots()[0] || { name: 'Ca trực', from: '00:00', to: '23:59' }; return { slot: s0, start: t - 30 * MIN, end: Math.max(t + 2 * 60 * MIN, at(day, '23:59')), forced: true, rooms: rooms().map((r) => r.id) }; }
     return null;
   };
@@ -122,7 +140,7 @@
   /* "09:00–12:00, 15:00–20:00" + phòng giờ riêng: "Phòng đặc biệt 12:00–15:00" */
   /* "từ 15:00 hôm nay": ca kế tiếp, dùng trong lời "Mentor trả lời ..." */
   const nextTxt = () => { const N = nextSlot(); return N ? tx('nextAt', { time: hm(N.start), day: dayTxt(N.start) }) : tx('nextNone'); };
-  const todaySlots = () => slots().map((s) => s.from + '–' + s.to).concat(rooms().filter((r) => own(r).length).map((r) => (r.name || 'Phòng') + ' ' + own(r).map((x) => x.from + '–' + x.to).join(', ')));
+  const todaySlots = () => slots().map((s) => s.from + '–' + s.to).concat(rooms().filter((r) => own(r).length && !isLive(r)).map((r) => (r.name || 'Phòng') + ' ' + own(r).map((x) => x.from + '–' + x.to).join(', ')));
 
   /* ---------- Quyền dùng: Mentor không giới hạn còn hạn, hoặc còn buổi Mentor ---------- */
   const right = () => {
@@ -239,13 +257,14 @@
   };
   const send = (act, p) => {
     const u = act === 'ping' ? url() : api(); if (!u) return Promise.resolve(null); /* ping dùng để kiểm tra nên gửi cả khi máy chủ chưa sẵn sàng */
-    const body = new URLSearchParams(Object.assign({ action: 'mentor_' + act }, ADM ? { key: ls(AKEY) } : { uid: uid(), name: meName() }));
+    const body = new URLSearchParams(Object.assign({ action: 'mentor_' + act }, ADM ? Object.assign({ key: ls(AKEY) }, HB ? { live: HB } : {}) : { uid: uid(), name: meName() }));
     Object.keys(p || {}).forEach((k) => { const v = p[k]; if (v != null) body.set(k, typeof v === 'object' ? JSON.stringify(v) : String(v)); });
     RS.busy = (RS.busy || 0) + 1;
     return fetch(u, { method: 'POST', body }).then((r) => r.json()).then((res) => {
       RS.busy--; RS.lastPoll = Date.now();
       if (res && 'zoom' in res && !res.state) RS.zoom = !!res.zoom;
       if (res && Array.isArray(res.ready)) RS.ready = res.ready;
+      if (res && Array.isArray(res.live)) RS.live = res.live;
       if (act === 'ping' && res && res.ok && 'zoom' in res && 'key' in res && PROBE.st !== 'ok') { Object.assign(PROBE, { u, st: 'ok', at: Date.now() }); RS = { zoom: !!res.zoom }; subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); }
       else if (act === 'ping' && PROBE.st !== 'ok') Object.assign(PROBE, { u, st: 'no', at: Date.now() });
       if (res && res.state) apply(res);
@@ -259,7 +278,7 @@
   const bonus = () => ((api() ? read() : load()).cred || []).filter((c) => c.me).reduce((t, c) => t + (+c.n || 0), 0);
 
   A.mq = {
-    KEY, FORCE, cfg, slots, rooms, roomOpen, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, nextTxt, dayTxt, tx, todaySlots, right, estimate, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
+    KEY, FORCE, cfg, slots, rooms, roomOpen, isLive, liveOn, liveNow, setLive, liveBeat, hb: () => HB, hbSet: (r) => { HB = r || ''; }, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, nextTxt, dayTxt, tx, todaySlots, right, estimate, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
     roomsOff, api, url, srv, poll, send, uid, meName, onSync: (f) => subs.push(f), net: () => RS, AKEY,
     setForce: (v) => { try { if (v) localStorage.setItem(FORCE, v); else localStorage.removeItem(FORCE); } catch (e) { /* bỏ qua */ } },
     /* Học viên xếp hàng (kind live) hoặc gửi câu hỏi bằng chữ (kind text) */

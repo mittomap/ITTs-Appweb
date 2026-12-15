@@ -91,6 +91,16 @@ Lưu ý:
 
 Có app này thì app còn tự đọc tên cuộc họp làm tên phòng. Chưa có thì trang Điều hành vẫn mở Zoom được nhưng Mentor vào như người tham gia, chủ phòng phải bắt đầu cuộc họp bằng app Zoom.
 
+## Đổi tên phòng (tên Mentor)
+
+Admin › Khung giờ & phòng Mentor › Phòng › ô **Tên**, gõ tên mới (vd. Cô Lan - Mentor), Lưu rồi Xuất bản. Để tên chung như "Phòng 1" thì app lấy theo tên cuộc họp Zoom hoặc đoạn cuối `ROOM_<mã>`.
+
+## Phòng ngoài giờ (Mentor trực ngoài khung giờ)
+
+1. Admin › Khung giờ & phòng Mentor: ở phòng muốn dùng ngoài giờ, tích **Phòng ngoài giờ**. Phòng đó không theo khung giờ nữa. Có thể dùng phòng `p4` có sẵn: thêm `ROOM_p4` (số phòng|mật mã|link|Tên) vào Script Properties.
+2. Đến ca, Mentor vào admin › **Điều hành phiên Mentor**, chọn phòng ngoài giờ, bấm **Bắt đầu ca trực**. Phòng sáng trong app, học viên xếp hàng được ngay, kể cả ngoài giờ trực.
+3. Giữ trang Điều hành mở trong ca. Xong ca bấm **Kết thúc ca trực**. Đóng trang quá 10 phút thì phòng tự tắt, người còn chờ chuyển thành câu hỏi bằng chữ.
+
 ## Thử một vòng
 
 1. Trên máy tính, mở app (trang GitHub), vào **Hỏi Mentor** trong giờ trực của một phòng, ghi câu hỏi rồi bấm **Xếp hàng**.

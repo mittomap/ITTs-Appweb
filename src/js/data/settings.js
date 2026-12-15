@@ -93,6 +93,11 @@
     ['nextAt', 'Ca kế tiếp: {time}, {day} (dùng trong lời "Mentor trả lời...")', 'từ {time} {day}'],
     ['nextNone', 'Ca kế tiếp: khi chưa có lịch', 'trong ca trực kế tiếp'],
     ['rOff', 'Phòng: nhãn ngoài giờ', 'Ngoài giờ'],
+    ['rLiveOff', 'Phòng ngoài giờ: khi Mentor chưa vào ca', 'Sáng khi Mentor vào ca'],
+    ['rLiveTag', 'Phòng ngoài giờ: nhãn khi chưa có Mentor', 'Chưa có Mentor'],
+    ['liveSlot', 'Giờ trực: tên ca khi chỉ có phòng ngoài giờ đang mở', 'Mentor đang trực ngoài giờ'],
+    ['stLive', 'Giờ trực: dòng khi chỉ có phòng ngoài giờ đang mở · {rooms} = tên phòng', 'Mentor đang trực ở {rooms}, vào hàng chờ được ngay'],
+    ['stLiveRooms', 'Giờ trực: nhắc phòng ngoài giờ · {rooms} = tên phòng', '{rooms} mở bất cứ lúc nào Mentor vào ca'],
     ['rFree', 'Phòng: nhãn đang trống', 'Đang trống'],
     ['rCall', 'Phòng: nhãn đang mời', 'Đang mời người kế tiếp'],
     ['rBusy', 'Phòng: nhãn đang hỗ trợ · {n} phút', 'Đang hỗ trợ · còn {n} phút'],
@@ -337,10 +342,12 @@
     ],
     days: [1, 2, 3, 4, 5, 6, 0],
     rooms: [
-      { id: 'p1', name: 'Phòng 1', on: true },
-      { id: 'p2', name: 'Phòng 2', on: true },
+      { id: 'p1', name: 'Phòng 1', on: true, live: false },
+      { id: 'p2', name: 'Phòng 2', on: true, live: false },
       /* Phòng đặc biệt: có giờ riêng (slots), mở thêm ngoài 2 ca chung. Phòng không có slots thì theo các ca chung ở trên */
-      { id: 'p3', name: 'Phòng đặc biệt', on: true, slots: [{ from: '12:00', to: '15:00', on: true }, { from: '20:00', to: '22:00', on: true }] }
+      { id: 'p3', name: 'Phòng đặc biệt', on: true, live: false, slots: [{ from: '12:00', to: '15:00', on: true }, { from: '20:00', to: '22:00', on: true }] },
+      /* Phòng ngoài giờ (live): không theo khung giờ, chỉ sáng và nhận học viên khi Mentor bấm Bắt đầu ca trực ở admin › Điều hành phiên Mentor */
+      { id: 'p4', name: 'Phòng ngoài giờ', on: true, live: true }
     ],
     api: 'https://script.google.com/macros/s/AKfycbyb1NDmhkjAStIghZ2erJeifrQPQtnjHZua6WvPskKqfblc41vWR8cm_XHBYREFnGvUlg/exec',
     zoomVer: '6.10.5',
@@ -456,7 +463,7 @@
     { page: 'titles', at: 'titles-wear', title: 'Danh hiệu đang đeo', text: 'Danh hiệu bạn chọn hiện cạnh tên ở Hồ sơ và Trang chủ. Bấm một danh hiệu đã đạt để đổi.', mood: 'win', on: true },
     { page: 'titles', at: 'titles-grid', title: 'Mở thêm danh hiệu', text: 'Mỗi thẻ ghi cách mở và còn bao nhiêu nữa. Xong buổi, xong khóa hay đạt điểm thi thử là có quà!', mood: 'combo', on: true },
     { page: 'mentor', at: 'mq-status', title: 'Gói Mentor, giờ trực và phòng Zoom', text: 'Ô đầu trang là gói Mentor của bạn: còn bao nhiêu ngày, hoặc còn mấy buổi. Mỗi ngày Mentor trực theo các khung giờ ở đây, mỗi phòng một Mentor (tên phòng là tên Mentor). Phòng đặc biệt có giờ riêng, mở thêm ngoài các ca chung.', mood: 'hi', on: true },
-    { page: 'mentor', at: 'mq-rooms', title: 'Mới: xem phòng nào chờ ít', text: 'Mỗi thẻ phòng cho biết có bao nhiêu người chọn phòng đó và phải chờ khoảng bao lâu. Chọn Phòng nào trống trước để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp. Đang chờ thì đổi phòng được một lần.', mood: 'think', on: true },
+    { page: 'mentor', at: 'mq-rooms', title: 'Mới: xem phòng nào chờ ít', text: 'Mỗi thẻ phòng cho biết có bao nhiêu người chọn phòng đó và phải chờ khoảng bao lâu. Chọn Phòng nào trống trước để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp. Đang chờ thì đổi phòng được một lần. Phòng ngoài giờ sáng lên khi có Mentor trực, lúc đó ngoài giờ bạn vẫn xếp hàng gặp Zoom được.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Gõ câu hỏi (không bắt buộc, vào phòng hỏi trực tiếp cũng được), đính kèm bài nếu cần rồi bấm Xếp hàng. Bạn cứ học tiếp, đến lượt app hiện hộp báo lớn ở mọi trang, đổ chuông và nháy tab để bạn vào phòng. Ngoài giờ trực thì gửi câu hỏi bằng chữ.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-dev', title: 'Cho phép mic, camera trước', text: 'Bấm Cho phép để app dùng mic, camera và báo khi tới lượt (bấm Xếp hàng app cũng tự hỏi). Đủ quyền thì chỉ còn một dòng tick xanh. Bị chặn thì làm theo hướng dẫn hiện ngay ở dòng đó.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-asks', title: 'Câu hỏi và câu trả lời', text: 'Câu hỏi bằng chữ và câu trả lời của Mentor nằm ở đây, cùng các lượt bạn đã gặp Mentor. Chưa được trả lời thì bạn còn Sửa, Bổ sung hoặc Rút lại; đã trả lời mà còn vướng thì bấm Hỏi thêm.', mood: 'ok', on: true }

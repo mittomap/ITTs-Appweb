@@ -91,21 +91,31 @@ function mqAt(day, hm) { return Date.parse(day + 'T' + (String(hm).length === 4 
 function mqWeekday(t) { var u = +Utilities.formatDate(new Date(t), MQ_TZ, 'u'); return u === 7 ? 0 : u; } // 0 = Chủ nhật
 /* Khung giờ của từng phòng: phòng có slots riêng theo giờ riêng, phòng khác theo các ca chung (giống src/js/mentorq.js) */
 function mqOwn(r) { return Array.isArray(r.slots) ? r.slots.filter(function (s) { return s && s.on !== false && s.from && s.to; }) : []; }
+/* Phòng ngoài giờ (rooms[].live): không theo khung giờ, chỉ mở khi Mentor đang trực (bấm Bắt đầu ca trực ở trang Điều hành phiên).
+   Trang Điều hành gửi nhịp (live=p4) mỗi lần cập nhật; quá MQ_LIVE_MS không có nhịp (đóng trang, mất mạng) thì phòng tự tắt */
+var MQ_LIVE = {}, MQ_LIVE_MS = 10 * 60 * 1000;
+function mqIsLive(r) { return !!(r && r.live); }
+function mqLiveOn(id, t) { return !!MQ_LIVE[id] && (t || Date.now()) - MQ_LIVE[id] < MQ_LIVE_MS; }
+function mqLiveNow(C, t) { return mqRooms(C).filter(function (r) { return mqIsLive(r) && mqLiveOn(r.id, t); }).map(function (r) { return r.id; }); }
 function mqWins(C, day) {
-  var R = mqRooms(C), plain = R.filter(function (r) { return !mqOwn(r).length; }).map(function (r) { return r.id; }), W = [];
+  var R = mqRooms(C).filter(function (r) { return !mqIsLive(r); }), plain = R.filter(function (r) { return !mqOwn(r).length; }).map(function (r) { return r.id; }), W = [];
   mqSlots(C).forEach(function (s) { if (plain.length) W.push({ start: mqAt(day, s.from), end: mqAt(day, s.to), rooms: plain }); });
   R.forEach(function (r) { mqOwn(r).forEach(function (s) { W.push({ start: mqAt(day, s.from), end: mqAt(day, s.to), rooms: [r.id] }); }); });
   return W;
 }
 function mqDayOn(C, t) { var D = C.days; return !(Array.isArray(D) && D.length && D.map(Number).indexOf(mqWeekday(t)) < 0); }
 function mqRoomOpen(C, id, t) {
-  if (C.on === false || !mqDayOn(C, t)) return false;
+  if (C.on === false) return false;
+  var rr = (C.rooms || []).filter(function (r) { return r && r.id === id; })[0];
+  if (mqIsLive(rr)) return mqLiveOn(id, t);
+  if (!mqDayOn(C, t)) return false;
   return mqWins(C, mqDay(t)).some(function (w) { return w.rooms.indexOf(id) >= 0 && t >= w.start && t < w.end; });
 }
 function mqNowSlot(C, t) {
-  if (C.on === false || !mqDayOn(C, t)) return null;
-  var W = mqWins(C, mqDay(t)).filter(function (w) { return t >= w.start && t < w.end; });
-  return W.length ? { start: W[0].start, end: Math.max.apply(null, W.map(function (w) { return w.end; })) } : null;
+  if (C.on === false) return null;
+  var W = mqDayOn(C, t) ? mqWins(C, mqDay(t)).filter(function (w) { return t >= w.start && t < w.end; }) : [];
+  if (W.length) return { start: W[0].start, end: Math.max.apply(null, W.map(function (w) { return w.end; })) };
+  return mqLiveNow(C, t).length ? { start: t, end: t + 60 * MQ_MIN, live: true } : null;
 }
 /* Người chọn đích danh một phòng đang đóng thì vào phòng nào trống trước */
 function mqFits(C, e, roomId, t) { return !e.want || e.want === roomId || !mqRoomOpen(C, e.want, t); }
@@ -246,11 +256,15 @@ function mqCur(a) { return a.more && a.more.length ? a.more[a.more.length - 1] :
 function mqHandle(p) {
   var act = String(p.action || '').replace(/^mentor_/, '');
   var S = mqLoad(), C = mqCfg(), ch = {}, res = { ok: true };
-  if (act === 'ping') return { ok: true, zoom: mqZoomReady(), key: mqProp('MENTOR_KEY').length >= 8, rooms: mqRoomInfo(C), ready: mqRooms(C).map(function (r) { return r.id; }), now: Date.now() };
-  var admin = /^(admin|cfg|next|callto|remove|finish|answer|credit|host)$/.test(act);
+  S.live = S.live || {}; MQ_LIVE = S.live;
+  if (act === 'ping') return { ok: true, zoom: mqZoomReady(), key: mqProp('MENTOR_KEY').length >= 8, rooms: mqRoomInfo(C), ready: mqRooms(C).map(function (r) { return r.id; }), live: mqLiveNow(C, Date.now()), now: Date.now() };
+  var admin = /^(admin|cfg|next|callto|remove|finish|answer|credit|host|live)$/.test(act);
   if (admin && !mqIsMentor(p)) return { ok: false, error: 'key' };
   var owner = admin ? '' : mqOwner(p.uid);
   if (!admin && !owner) return { ok: false, error: 'uid' };
+  /* Nhịp của trang Điều hành phiên: các phòng ngoài giờ Mentor đang trực */
+  if (admin && p.live) String(p.live).split(',').forEach(function (id) { if (/^\w{1,20}$/.test(id)) S.live[id] = Date.now(); });
+  if (act === 'live') { var lid = String(p.room || ''); if (/^\w{1,20}$/.test(lid)) { if (p.on === '1') S.live[lid] = Date.now(); else delete S.live[lid]; } }
   if (act === 'cfg') { var c = mqJson(p.cfg, 8500); if (!c) return { ok: false, error: 'cfg' }; PropertiesService.getScriptProperties().setProperty('MENTOR_CFG', JSON.stringify(c)); C = mqCfg(); }
   mqTick(S, C, ch);
   var now = Date.now(), find = function (L, id) { return L.filter(function (x) { return x.id === id; })[0]; };
@@ -319,12 +333,13 @@ function mqHandle(p) {
     var aa = find(S.asks, p.id);
     if (!aa || aa.status === 'off' || !txt('text', 3000)) res = { ok: false, error: 'not_found' };
     else { var cu = mqCur(aa); cu.answer = txt('text', 3000); cu.ansBy = txt('by', 80) || 'Mentor'; cu.ansAt = now; aa.status = 'ans'; aa.seen = false; ch[aa.id] = aa; }
-  } else if (act !== 'state' && act !== 'admin' && act !== 'cfg') res = { ok: false, error: 'action' };
+  } else if (act !== 'state' && act !== 'admin' && act !== 'cfg' && act !== 'live') res = { ok: false, error: 'action' };
 
   mqSave(S, ch);
   res.state = mqView(S, owner, admin);
   res.now = now;
   res.open = !!mqNowSlot(C, now);
+  res.live = mqLiveNow(C, now);
   res.rooms = mqRoomInfo(C);
   res.ready = mqRooms(C).map(function (r) { return r.id; });
   res.zoomReady = mqZoomReady();
