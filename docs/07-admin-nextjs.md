@@ -9,7 +9,7 @@ Trang quản trị viết lại để chạy trên máy chủ thật. Code nằm
 |---|---|---|
 | 1 | Khung trang (menu, thanh trên, thanh lưu), Bảng điều khiển, **mọi trang sửa nội dung dạng bảng / biểu mẫu** (52 khóa dữ liệu, cùng nhãn chữ với admin cũ), tìm kiếm toàn bộ nội dung, Xuất bản & sao lưu, Lịch sử thay đổi, API nội dung, kho dữ liệu dạng file | **Xong** |
 | 2 | Trình soạn trực quan Khóa học / Luyện tập / Thi thử (port `src/admin/studio.js`: cây nội dung, kéo thả, xem trước như học viên, kiểm lỗi trước khi xuất bản) | Chưa làm. Tạm thời `/soan/...` liệt kê nội dung và mở bảng sửa chung |
-| 3 | Phản ánh, Hồ sơ đăng ký thi, Nội dung cần xem lại, Hướng dẫn sử dụng + tour, Sổ tay bằng ảnh; đăng nhập và phân quyền; kho PostgreSQL/Supabase; kho ảnh | Chưa làm. Các trang này hiện báo rõ “Đang chuyển sang bản mới” và vì sao |
+| 3 | Phản ánh, Yêu cầu tư vấn, Hồ sơ đăng ký thi, Nội dung cần xem lại, Hướng dẫn sử dụng + tour, Sổ tay bằng ảnh; đăng nhập và phân quyền; kho PostgreSQL/Supabase; kho ảnh | Chưa làm. Các trang này hiện báo rõ “Đang chuyển sang bản mới” và vì sao |
 
 ## Chạy trên máy
 

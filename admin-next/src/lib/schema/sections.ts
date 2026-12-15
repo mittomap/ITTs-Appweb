@@ -26,7 +26,7 @@ export interface SectionItem {
 export interface SectionGroup { g: string; ic?: IconName; hidden?: boolean; items: SectionItem[] }
 
 export const SECTIONS: SectionGroup[] = [
-    { g: 'Tổng quan', items: [{ id: 'dash', name: 'Bảng điều khiển', ic: 'dash' }, { id: 'guide', name: 'Hướng dẫn sử dụng', ic: 'help' }, { id: 'sotay', name: 'Sổ tay bằng ảnh', ic: 'guide' }, { id: 'reports', name: 'Phản ánh của học viên', ic: 'flag' }, { id: 'pace', name: 'Nội dung cần xem lại', ic: 'pace' }] },
+    { g: 'Tổng quan', items: [{ id: 'dash', name: 'Bảng điều khiển', ic: 'dash' }, { id: 'guide', name: 'Hướng dẫn sử dụng', ic: 'help' }, { id: 'sotay', name: 'Sổ tay bằng ảnh', ic: 'guide' }, { id: 'reports', name: 'Phản ánh của học viên', ic: 'flag' }, { id: 'consults', name: 'Yêu cầu tư vấn', ic: 'chat' }, { id: 'pace', name: 'Nội dung cần xem lại', ic: 'pace' }] },
     { g: 'Soạn nội dung', ic: 'edit', items: [
       { id: 'soan-kh', name: 'Khóa học & buổi học', ic: 'course', href: '/soan/khoa-hoc' },
       { id: 'soan-lt', name: 'Luyện tập', ic: 'test', href: '/soan/luyen-tap' },
@@ -63,6 +63,7 @@ export const SECTIONS: SectionGroup[] = [
       { id: 'PROMOS', name: 'Mã giới thiệu', desc: 'Mã học viên nhập ở trang thanh toán (không phân biệt hoa thường). Giảm % là phần trăm tổng đơn (100 = đơn 0đ, bỏ qua bước thanh toán); Giảm thêm là số tiền trừ thêm. Hạn dùng dạng năm-tháng-ngày, để trống là không hạn. Tắt “Đang nhận mã” để ngừng.', cols: ['code', 'name', 'pct', 'amount', 'until', 'active'], one: 'mã' },
       { id: 'UPSELL', name: 'Gợi ý & ưu đãi khóa thêm', desc: 'Hai việc mời học viên học tiếp. (1) Gợi ý: mục Khóa học khác đưa các khóa gợi ý lên đầu, có nhãn và lý do ngắn (mặc định là các khóa còn lại trong lộ trình). (2) Ưu đãi: học viên đã có ít nhất 1 khóa thấy ở trang Khóa học, cạnh các khóa đã sở hữu, một thẻ mời mua thêm 1 khóa với giá giảm (viền nét đứt đỏ, giá gạch, khác hẳn thẻ đã mua). Bấm mua đi vào trang thanh toán với giá đã giảm. Giảm áp cho gói App tự học khi mua mới, không áp cho Combo có Mentor và khi gia hạn. Thẻ có đồng hồ đếm ngược: hết giờ thì thẻ ẩn và không còn giảm giá. Khóa mời mua để “Tự chọn” thì app lấy khóa tiếp theo trong lộ trình của kỳ thi học viên đang học. {khoa} = tên khóa, {pct} = mức giảm.' },
       { id: 'EARLY', name: 'Early bird', desc: 'Ưu đãi chung cho mọi người trong một khung giờ: gói App tự học mua mới có giá ưu đãi (0 = miễn phí). Không áp cho Combo có Mentor và khi gia hạn. Chọn giờ bắt đầu và số giờ diễn ra rồi bật Đang chạy, xuất bản. Đúng giờ thì Trang chủ, trang Khóa học và trang thanh toán của app, cùng website giới thiệu, tự hiện dải Early bird có đồng hồ đếm ngược; hết giờ tự ẩn và về giá thường. {gia} = giá ưu đãi, {gio} = số giờ.' },
+      { id: 'CONSULT', name: 'Được tư vấn trước', desc: 'Lựa chọn đầu tiên trong hộp Mua thêm của app (gia hạn, Mentor, Module) cho học viên chưa muốn chọn gói. Chọn nó thì nút Thanh toán thành nút gửi họ tên, số điện thoại (Zalo) và câu hỏi cho trung tâm. Yêu cầu gửi về mục Yêu cầu tư vấn. Tắt “Đang dùng” để ẩn lựa chọn này.' },
       { id: 'pricing', name: 'Giá module & tài khoản mẫu', desc: 'Giá module mặc định, mức giảm khi mua từ 2 module, khóa chính của tài khoản mẫu.', keys: ['MODULE_PRICE', 'MODULE_OFF', 'MAIN_COURSE'] }
     ] },
     { g: 'Đăng ký thi', ic: 'reg', items: [

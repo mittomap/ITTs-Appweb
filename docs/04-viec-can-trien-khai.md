@@ -119,3 +119,9 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 Đã dựng giai đoạn 1 ở `admin-next/` (xem [07-admin-nextjs.md](07-admin-nextjs.md)): khung trang, mọi trang sửa nội dung, xuất bản qua API, lớp dữ liệu tách riêng.
 Việc còn lại: trình soạn trực quan (giai đoạn 2); đăng nhập, phân quyền, kho Supabase, trang dữ liệu học viên, tour quản trị (giai đoạn 3).
 Việc P0 #3 (phân quyền admin) và #7 (xuất bản nội dung qua API) nên làm trên `admin-next/` thay vì `src/admin/`.
+
+## Yêu cầu tư vấn từ hộp Mua thêm (15/12/2026)
+- Gửi yêu cầu lên API thay cho `localStorage['itts-consults']` (`sendConsult` trong `account.js`), admin đọc từ API; gộp chung kho với form đăng ký của website giới thiệu để sales thấy một danh sách.
+- Báo cho sales khi có yêu cầu mới (Zalo OA, email hoặc thông báo trong admin), kèm mã học viên để biết khóa và hạn đang có.
+- Admin Next.js: trang Yêu cầu tư vấn đang báo "Đang chuyển sang bản mới" (giai đoạn 3), chữ và công tắc đã sửa được.
+

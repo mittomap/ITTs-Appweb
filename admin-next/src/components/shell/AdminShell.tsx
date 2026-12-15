@@ -40,7 +40,7 @@ function Nav({ path }: { path: string }) {
       <div className="ad-g" key={g.g}><div className="ad-gh">{g.g}</div>
         {g.items.filter((s) => !s.hidden).map((s) => {
           const ic = (s.ic || g.ic) as IconName | undefined;
-          const special = ['dash', 'guide', 'sotay', 'publish', 'history', 'reports', 'examregs', 'pace'].includes(s.id) || !!s.href;
+          const special = ['dash', 'guide', 'sotay', 'publish', 'history', 'reports', 'consults', 'examregs', 'pace'].includes(s.id) || !!s.href;
           const ch = special ? 0 : (s.keys || [s.id]).filter((k) => (drk as string[]).includes(k) || (dk as string[]).includes(k)).length;
           const on = onId === s.id;
           return (

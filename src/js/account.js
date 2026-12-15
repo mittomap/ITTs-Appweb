@@ -191,11 +191,20 @@
       <div class="acc-own">${own.map((x) => `<div class="acc-item"><span class="acc-ic" aria-hidden="true">${x[3]}</span><div><b>${esc(x[0])}</b><small>${x[1]}</small></div><span class="acc-end">${x[2]}${x[4] ? `<button class="btn btn-sm b-o acc-renew" data-renew="${x[4]}">Gia hạn</button>` : ''}</span></div>`).join('')}</div></section>`;
   };
 
+  /* Yêu cầu tư vấn (lựa chọn "Được tư vấn trước" trong hộp Mua thêm). Bản demo lưu trên trình duyệt (localStorage 'itts-consults'),
+     trang quản trị đọc ở mục Yêu cầu tư vấn. Khi có máy chủ: gửi lên API thay cho localStorage. */
+  const CK = 'itts-consults';
+  A.consults = () => { try { const v = JSON.parse(localStorage.getItem(CK) || '[]'); return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []; } catch (e) { return []; } };
+  A.saveConsults = (L) => { try { localStorage.setItem(CK, JSON.stringify(L.slice(-300))); } catch (e) { /* bộ nhớ đầy */ } };
+  A.consultCfg = () => Object.assign({}, A.CONSULT || {});
+  A.consultOn = () => A.consultCfg().on !== false;
+
   /* Bảng mua: 3 tab tách rời, gói khuyên dùng chọn sẵn, tổng tiền và 1 nút xác nhận */
   const TABS = [['app', 'Gói app'], ['mentor', 'Mentor'], ['module', 'Module']];
   A.showShop = (tab, sel) => {
     const a = A.account();
-    let cur = TABS.some((t) => t[0] === tab) ? tab : 'app', qty = 1, mmode = 'session';
+    let cur = TABS.some((t) => t[0] === tab) ? tab : 'app', qty = 1, mmode = 'session', consult = false, errs = {};
+    const CS = A.consultCfg(), pf = store.get().profile || {}, who = { name: pf.fullName || pf.name || '', phone: pf.phone || '', note: '' };
     const pickOf = { app: 'pkg05', mentor: 'mt5', month: 'mu3' };
     let ccid = (a.items.find((x) => x.cid === tab) || a.soon[0] || a.items.find((x) => x.cid === A.MAIN_COURSE) || a.items[0] || {}).cid;
     if (a.items.some((x) => x.cid === tab)) cur = 'app';
@@ -203,10 +212,19 @@
     const modSel = new Set(cur === 'module' && sel ? [sel] : []);
     if (sel && cur !== 'module') { if (cur === 'mentor' && A.MENTOR_MONTHLY.some((m) => m.id === sel)) { mmode = 'month'; pickOf.month = sel; } else pickOf[cur] = sel; }
     const newEnd = (m) => { const c = course(); return A.fmtDate(addM(c && c.left > 0 ? c.end : d0(Date.now()), m)); };
-    const opt = (o, on, type) => `<label class="sh-opt${on ? ' on' : ''}${o.owned ? ' owned' : ''}${o.hero ? ' hero' : ''}"><input type="${type}" name="sh-${cur}" value="${o.id}" ${on ? 'checked' : ''} ${o.owned ? 'disabled' : ''}>
+    const opt = (o, on, type) => (on = on && !consult, `<label class="sh-opt${on ? ' on' : ''}${o.owned ? ' owned' : ''}${o.hero ? ' hero' : ''}"><input type="${type}" name="sh-${cur}" value="${o.id}" ${on ? 'checked' : ''} ${o.owned ? 'disabled' : ''}>
       <span class="sh-tx"><b>${esc(o.name)}${o.hero ? ' <i class="sh-best hot">' + esc(A.bestLabel()) + '</i>' : o.best ? ' <i class="sh-best">' + esc(A.bestLabel()) + '</i>' : ''}</b><small>${o.sub}</small></span>
       ${o.qty ? `<span class="qty"><button type="button" data-qty="-1" aria-label="Bớt 1 buổi">−</button><b>${qty}</b><button type="button" data-qty="1" aria-label="Thêm 1 buổi">+</button></span>` : ''}
-      <span class="sh-price">${o.owned ? 'Đã có' : A.money(o.qty ? qty * A.MENTOR_PRICE : o.price)}</span></label>`;
+      <span class="sh-price">${o.owned ? 'Đã có' : A.money(o.qty ? qty * A.MENTOR_PRICE : o.price)}</span></label>`);
+    /* Lựa chọn đầu danh sách ở mọi tab: chưa chọn gói, để lại số điện thoại cho trung tâm tư vấn */
+    const cOpt = () => (A.consultOn() ? `<label class="sh-opt sh-consult${consult ? ' on' : ''}"><input type="radio" name="sh-consult" value="1" ${consult ? 'checked' : ''}>
+      <span class="sh-tx"><b>${esc(CS.title || 'Được tư vấn trước')}</b><small>${esc(CS.sub || '')}</small></span><span class="sh-ic" aria-hidden="true">${icon.chat(20)}</span></label>` : '');
+    const topic = () => (cur === 'app' ? 'Gia hạn khóa ' + ((course() || {}).short || '') : cur === 'mentor' ? 'Gói Mentor' : 'Module');
+    const cField = (k, label, attrs) => `<div class="field${errs[k] ? ' er-bad' : ''}"><label for="cs-${k}">${label}</label><input id="cs-${k}" data-cs="${k}" value="${esc(who[k])}" ${attrs}>${errs[k] ? `<small class="er-err">${esc(errs[k])}</small>` : ''}</div>`;
+    const cForm = () => `<div class="sh-cs"><p class="sh-note">${esc(CS.intro || '')}</p><div class="form sh-cs-f">${cField('name', 'Họ và tên', 'autocomplete="name" maxlength="60"')}${cField('phone', 'Số điện thoại (Zalo)', 'type="tel" inputmode="tel" maxlength="11" autocomplete="tel" placeholder="09xx xxx xxx"')}</div>
+      <div class="field"><label for="cs-note">Bạn muốn hỏi gì <span class="muted">(không bắt buộc)</span></label><textarea id="cs-note" data-cs="note" rows="2" maxlength="300" placeholder="${esc(CS.notePh || '')}">${esc(who.note)}</textarea></div>
+      ${A.adminMode && A.adminMode() ? `<button type="button" class="btn btn-sm b-o skip-edit" data-dlg="edit">${icon.pen(14)} Sửa lựa chọn tư vấn</button>` : ''}</div>`;
+    const cCheck = () => { errs = {}; if (who.name.trim().split(/\s+/).filter(Boolean).length < 2) errs.name = 'Điền đủ họ và tên'; if (!/^0\d{9}$/.test(who.phone.replace(/\s/g, ''))) errs.phone = 'Số điện thoại gồm 10 số, bắt đầu bằng 0'; return !Object.keys(errs).length; };
     function cart() {
       if (cur === 'app') { const p = A.APP_PLANS.find((x) => x.id === pickOf.app); return p && course() && { name: p.name + (p.mentorMonths ? ' (App 6T + Mentor 3T)' : '') + ' cho khóa ' + course().short, price: p.price, months: p.months, course: course().short }; }
       if (cur === 'mentor' && mmode === 'month') { const m = A.MENTOR_MONTHLY.find((x) => x.id === pickOf.month); return m && { name: 'Mentor ' + m.name.toLowerCase(), price: m.price, months: 0 }; }
@@ -222,6 +240,8 @@
       else if (cur === 'mentor') list = A.MENTOR.map((m) => opt(m, pickOf.mentor === m.id, 'radio')).join('') + `<p class="sh-note">Bạn đang còn ${A.mentor().left} buổi Mentor.</p>`;
       else list = Object.values(A.MODULES).map((m) => opt({ id: m.id, name: m.name, sub: 'Mua một lần, sở hữu vĩnh viễn', price: m.price, owned: A.modOwned(m.id) }, modSel.has(m.id), 'checkbox')).join('') + `<p class="sh-note">Mua từ 2 module giảm 10% tổng.</p>${A.modRuleBox()}`;
       const c = cart();
+      list = cOpt() + list;
+      if (consult) return `<div class="sh-list">${list}</div>${cForm()}`;
       const seg = cur === 'mentor' ? `<div class="sh-seg" role="radiogroup" aria-label="Cách mua Mentor">${[['session', 'Theo buổi'], ['month', 'Theo tháng']].map((x) => `<button type="button" role="radio" data-mmode="${x[0]}" aria-checked="${mmode === x[0]}">${x[1]}</button>`).join('')}</div>` : '';
       return `${seg}<div class="sh-list">${list}</div><div class="sh-cart">${c ? `<div><span>${esc(c.name)}</span>${c.off ? `<small class="sh-off">Đã giảm ${A.money(c.off)}</small>` : ''}${c.months ? `<small>Hạn mới của khóa ${esc(c.course || '')}: <b>${newEnd(c.months)}</b></small>` : c.modRule ? `<small>Sở hữu vĩnh viễn · mở khi còn ít nhất 1 khóa còn hạn</small>` : ''}</div><b>${A.money(c.price)}</b>` : '<div><span class="muted">Chọn một mục để tiếp tục</span></div>'}</div>`;
     }
@@ -230,14 +250,19 @@
       el.innerHTML = body();
       document.querySelectorAll('[data-shoptab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.shoptab === cur));
       const ok = document.querySelector('.dlg [data-dlg="1"]'), c = cart();
-      if (ok) { ok.disabled = !c; ok.textContent = c ? 'Thanh toán · ' + A.money(c.price) : 'Thanh toán'; }
+      if (ok) { ok.disabled = !consult && !c; ok.textContent = consult ? CS.ok || 'Gửi yêu cầu tư vấn' : c ? 'Thanh toán · ' + A.money(c.price) : 'Thanh toán'; }
     };
     const onChange = (e) => {
       const n = e.target.name; if (!n || n.indexOf('sh-') !== 0) return;
+      if (n === 'sh-consult') { consult = true; errs = {}; return paint(); }
+      consult = false;
       if (cur === 'module') { if (e.target.checked) modSel.add(e.target.value); else modSel.delete(e.target.value); } else pickOf[cur === 'mentor' && mmode === 'month' ? 'month' : cur] = e.target.value;
       paint();
     };
+    const onInput = (e) => { const k = e.target.dataset && e.target.dataset.cs; if (!k) return; who[k] = e.target.value; if (errs[k]) { delete errs[k]; const f = e.target.closest('.field'); f.classList.remove('er-bad'); const m = f.querySelector('.er-err'); if (m) m.remove(); } };
     const onClick = (e) => {
+      const go = consult && e.target.closest && e.target.closest('.dlg [data-dlg="1"]');
+      if (go && !cCheck()) { e.preventDefault(); e.stopPropagation(); paint(); const f = document.querySelector('.sh-cs .er-bad input'); if (f) f.focus(); return; }
       const q = e.target.closest && e.target.closest('[data-qty]');
       if (q) { e.preventDefault(); e.stopPropagation(); qty = Math.max(1, Math.min(20, qty + +q.dataset.qty)); pickOf.mentor = 'mt1'; return paint(); }
       const cc = e.target.closest && e.target.closest('[data-ccid]');
@@ -247,12 +272,20 @@
       const b = e.target.closest && e.target.closest('[data-shoptab]');
       if (b) { e.stopPropagation(); cur = b.dataset.shoptab; paint(); }
     };
-    document.addEventListener('change', onChange); document.addEventListener('click', onClick, true);
+    document.addEventListener('change', onChange); document.addEventListener('click', onClick, true); document.addEventListener('input', onInput);
     const html = `<div class="shop-tabs" role="tablist" aria-label="Loại sản phẩm">${TABS.map((t) => `<button role="tab" data-shoptab="${t[0]}" aria-selected="${t[0] === cur}">${t[1]}</button>`).join('')}</div><div id="shop-body" role="tabpanel">${body()}</div>`;
+    function sendConsult() {
+      const ph = who.phone.replace(/\s/g, ''), nm = who.name.trim();
+      const L = A.consults(); L.push({ id: 'tv' + Date.now().toString(36), at: Date.now(), name: nm, phone: ph, note: who.note.trim(), topic: topic(), tab: cur, status: 'new' }); A.saveConsults(L);
+      const P = store.get().profile; if (!P.fullName) P.fullName = nm; if (!P.phone) P.phone = ph; store.save();
+      return A.dialog({ cls: 'dlg-sm', art: A.cam ? A.cam('win', 72) : '', title: esc(CS.doneTitle || 'Đã gửi yêu cầu tư vấn'), html: `<p class="muted">${esc(CS.doneText || '')}</p>`, ok: 'Đã hiểu' });
+    }
     const p = A.dialog({ cls: 'dlg-shop', title: 'Mua thêm', art: `<div class="cb-badge">${a.active.length}/${a.items.length} khóa còn hạn</div>`, html, ok: 'Thanh toán' });
     setTimeout(paint, 0);
     return p.then((ok) => {
-      document.removeEventListener('change', onChange); document.removeEventListener('click', onClick, true);
+      document.removeEventListener('change', onChange); document.removeEventListener('click', onClick, true); document.removeEventListener('input', onInput);
+      if (ok === 'edit') { if (A.adminEdit) A.adminEdit('#/tu-van-truoc'); return; }
+      if (ok && consult) return sendConsult();
       const c = cart();
       if (ok && c) A.checkout(cur === 'app' ? { cid: ccid, plan: pickOf.app }
         : cur === 'mentor' ? (mmode === 'month' ? { mentor: pickOf.month } : pickOf.mentor === 'combo' ? { grade: true } : { mentor: pickOf.mentor, qty })

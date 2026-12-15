@@ -19,6 +19,7 @@ const PATHS = {
   menu: ["<path d=\"M4 6h16M4 12h16M4 18h16\"/>", 20],
   ext: ["<path d=\"M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5\"/>", 15],
   undo: ["<path d=\"M9 14L4 9l5-5\"/><path d=\"M4 9h10a6 6 0 0 1 0 12h-3\"/>", 15],
+  chat: ["<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>", 18],
   chev: ["<path d=\"M9 6l6 6-6 6\"/>", 15],
   flag: ["<path d=\"M5 21V4M5 4h11l-2 4 2 4H5\"/>", 18],
   pace: ["<circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2.5 2.5M10 2h4\"/>", 18],

@@ -18,7 +18,7 @@
     S('main', 'm-sotay', 'Sổ tay bằng ảnh', 'Hai cuốn sổ tay có ảnh chụp từng màn hình, đánh số chỗ cần bấm: cuốn quản trị cho bạn, cuốn học viên để trả lời học viên. In ra PDF được.'),
     S('main', 'dash-stats', 'Nội dung đang có', 'Số khóa, buổi, câu hỏi, đề luyện, đề thi thử, từ vựng. Bấm vào một ô để mở thẳng mục đó.'),
     S('main', 'm-soan-kh', 'Soạn bài học, luyện tập, thi thử', 'Ba mục này mở trình soạn: chọn khóa, buổi, phần rồi sửa từng câu, xem trước ngay bên cạnh như học viên thấy. Có nút Nhập nhiều câu để dán nhanh từ handout Word hoặc Excel.'),
-    S('main', 'm-reports', 'Việc cần xem hằng ngày', 'Phản ánh của học viên và Hồ sơ đăng ký thi. Số màu đỏ cạnh tên là việc mới chưa xử lý, nên xem mỗi ngày.', 'think'),
+    S('main', 'm-reports', 'Việc cần xem hằng ngày', 'Phản ánh của học viên, Yêu cầu tư vấn và Hồ sơ đăng ký thi. Số màu đỏ cạnh tên là việc mới chưa xử lý, nên xem mỗi ngày.', 'think'),
     S('main', 'm-PAYMENT', 'Cài đặt app', 'Thông tin trung tâm, quy tắc học và điểm XP, thanh toán (số tài khoản nhận tiền), danh hiệu, chữ trên giao diện. Công tắc tài khoản mẫu nằm ở Quy tắc học.'),
     S('main', 'search', 'Tìm nhanh', 'Gõ một từ, một câu hay tên đề để nhảy thẳng tới chỗ cần sửa, kể cả câu nằm sâu trong một buổi học.'),
     S('main', 'preview', 'Xem trước bản nháp', 'Bật ô này rồi bấm Mở app: app trên máy này hiện đúng bản bạn đang sửa. Trong app, công tắc Sửa trực tiếp cho sửa ngay trên trang học viên.'),
@@ -119,6 +119,10 @@
     S('reports', 'rp-filter', 'Lọc theo trạng thái', 'Mặc định hiện phản ánh Mới. Xử lý xong thì đổi sang Đang xử lý, Đã sửa hoặc Bỏ qua để danh sách gọn lại.', 'hi'),
     S('reports', 'rp-table', 'Mở đúng chỗ cần sửa', 'Mỗi dòng ghi chỗ học viên gặp lỗi và lời mô tả. Bấm Sửa nội dung để mở đúng câu đó trong trình soạn, nút mũi tên để xem trong app.', 'think'),
 
+    /* Yêu cầu tư vấn */
+    S('consults', 'cs-filter', 'Học viên cần tư vấn', 'Học viên chọn Được tư vấn trước trong hộp Mua thêm của app và để lại số điện thoại. Mặc định hiện yêu cầu Mới.', 'hi'),
+    S('consults', 'cs-table', 'Gọi rồi đổi trạng thái', 'Gọi hoặc nhắn Zalo theo số trên dòng, đọc câu học viên muốn hỏi. Xong thì đổi sang Đã liên hệ, Đã mua hoặc Chưa mua để danh sách gọn lại.', 'think'),
+
     /* Hồ sơ đăng ký thi */
     S('examregs', 'er-filter', 'Hồ sơ theo trạng thái', 'Đang xử lý gồm mọi hồ sơ chưa xong. Đổi trạng thái ngay trên dòng hoặc bấm Mở hồ sơ để xem đủ thông tin và ảnh giấy tờ.', 'hi'),
     S('examregs', 'er-links', 'Lịch thi và đơn vị tổ chức', 'Học viên chọn đợt thi từ danh sách này. Cập nhật khi đơn vị tổ chức đổi lịch hoặc lệ phí.', 'think'),
@@ -164,6 +168,8 @@
       'Mở Cài đặt app › Thanh toán.', 'Điền ngân hàng, số tài khoản, tên chủ tài khoản: app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'Đặt tiền tố nội dung chuyển khoản và số phút giữ đơn.', 'Tắt các cách thanh toán chưa dùng (MoMo, ZaloPay, VNPay).', 'Lưu, xuất bản, rồi thử một đơn trên app.'], '#/thanh-toan', 'payment'),
     G('Học viên & kỳ thi', 'Xử lý phản ánh của học viên', 'Mỗi ngày, khi menu Phản ánh có số đỏ.', [
       'Mở Phản ánh của học viên (mặc định lọc Mới).', 'Đọc vị trí và mô tả, bấm Sửa nội dung để mở đúng câu.', 'Sửa xong đổi trạng thái thành Đã sửa; phản ánh không đúng thì Bỏ qua.', 'Nhớ xuất bản để học viên thấy bản đã sửa.'], '#/phan-anh', 'reports'),
+    G('Bán hàng & thanh toán', 'Gọi lại học viên cần tư vấn', 'Mỗi ngày, khi menu Yêu cầu tư vấn có số đỏ.', [
+      'Mở Yêu cầu tư vấn (mặc định lọc Mới).', 'Gọi hoặc nhắn Zalo theo số điện thoại, xem cột Đang xem và Muốn hỏi để biết học viên quan tâm gói nào.', 'Đổi trạng thái thành Đã liên hệ; học viên mua thì Đã mua, không mua thì Chưa mua.', 'Muốn đổi chữ hoặc tạm ẩn lựa chọn này trong app: Gói & giá › Được tư vấn trước.'], '#/yeu-cau-tu-van', 'consults'),
     G('Học viên & kỳ thi', 'Xử lý hồ sơ đăng ký thi', 'Khi học viên gửi hồ sơ trong app (menu có số đỏ).', [
       'Mở Hồ sơ đăng ký thi, bấm Mở hồ sơ.', 'Kiểm tra thông tin và ảnh giấy tờ; thiếu thì chọn Cần bổ sung và ghi lời nhắn.', 'Nộp cho đơn vị tổ chức, chuyển dần trạng thái: Đang đăng ký, Đã đăng ký thành công (điền số báo danh, phòng thi).', 'Trước ngày thi chọn Nhắc ngày thi; sau thi điền điểm, kết quả.', 'Mỗi lần bấm Lưu cập nhật, học viên thấy ngay trong app.'], '#/ho-so-thi', 'examregs'),
     G('Học viên & kỳ thi', 'Cập nhật lịch thi và đơn vị tổ chức', 'Khi đơn vị tổ chức công bố đợt thi mới hoặc đổi lệ phí.', [
@@ -208,6 +214,7 @@
     'm-soan-tt': { name: 'Menu: Thi thử', side: 'right' },
     'm-reports': { name: 'Menu: Phản ánh của học viên', side: 'right' },
     'm-examregs': { name: 'Menu: Hồ sơ đăng ký thi', side: 'right' },
+    'm-consults': { name: 'Menu: Yêu cầu tư vấn', side: 'right' },
     'm-RULES': { name: 'Menu: Quy tắc học & điểm XP', side: 'right' },
     'm-PAYMENT': { name: 'Menu: Thanh toán', side: 'right' },
     'm-BUDDIES': { name: 'Menu: Bạn đồng hành', side: 'right' },
@@ -236,6 +243,8 @@
     'st-publish': { name: 'Trình soạn: nút Xuất bản' },
     'rp-filter': { name: 'Phản ánh: lọc theo trạng thái' },
     'rp-table': { name: 'Phản ánh: bảng phản ánh' },
+    'cs-filter': { name: 'Yêu cầu tư vấn: lọc theo trạng thái' },
+    'cs-table': { name: 'Yêu cầu tư vấn: bảng yêu cầu' },
     'er-filter': { name: 'Hồ sơ thi: lọc theo trạng thái' },
     'er-links': { name: 'Hồ sơ thi: nút Sửa lịch thi, Đơn vị tổ chức' },
     'er-update': { name: 'Một hồ sơ thi: Cập nhật cho học viên' },
@@ -263,6 +272,7 @@
     courses: { name: 'Khóa học (thông tin khóa)', re: R('khoa-hoc'), go: () => '#/khoa-hoc' },
     tourcfg: { name: 'Sửa tour, mẹo, hướng dẫn', re: /^#\/(tour-huong-dan|meo-lan-dau|huong-dan-quan-tri|so-tay-cong-viec|noi-dung-so-tay)$/, go: () => '#/huong-dan-quan-tri' },
     reports: { name: 'Phản ánh của học viên', re: R('phan-anh'), go: () => '#/phan-anh' },
+    consults: { name: 'Yêu cầu tư vấn', re: R('yeu-cau-tu-van'), go: () => '#/yeu-cau-tu-van' },
     examregs: { name: 'Hồ sơ đăng ký thi', re: R('ho-so-thi'), go: () => '#/ho-so-thi' },
     examreg: { name: 'Một hồ sơ đăng ký thi', re: /^#\/ho-so-thi\/[^/]+$/, go: () => '#/ho-so-thi' },
     publish: { name: 'Xuất bản & sao lưu', re: R('xuat-ban'), go: () => '#/xuat-ban' },

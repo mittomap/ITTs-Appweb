@@ -418,3 +418,12 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Admin**: Gói & giá › **Early bird** (`#/early-bird`), có hướng dẫn quản trị 3 bước. Sửa trực tiếp trên app: bật Sửa trực tiếp tại giao diện, dải Early bird có nút "Sửa".
 - **Tour**: trang Khóa học thêm bước "Early bird" (chỉ hiện khi đang có ưu đãi, không có thì tour tự bỏ qua).
 - **Website giới thiệu** (repo itts-app-web-info) đọc `A.EARLY` khi đồng bộ, và đọc thêm bản đã xuất bản (`content-data.js` của app) ngay lúc người xem mở trang, nên bật trong admin rồi xuất bản là web hiện dải Early bird, không cần chờ đồng bộ.
+
+## Được tư vấn trước trong hộp Mua thêm (15/12/2026)
+- **Mô tả:** hộp **Mua thêm** (nút + ở thẻ Thời hạn, nút Mua thêm / Gia hạn ở Hồ sơ) có lựa chọn đầu tiên **"Được tư vấn trước · Chưa chọn gói, cần hỏi thêm"** ở cả 3 tab Gói app, Mentor, Module, giống popup đăng ký của website giới thiệu. Chọn nó thì bỏ chọn gói, ô tổng tiền thay bằng ô **Họ và tên**, **Số điện thoại (Zalo)** (lấy sẵn từ Hồ sơ), **Bạn muốn hỏi gì** (không bắt buộc), nút Thanh toán thành **Gửi yêu cầu tư vấn**. Kiểm họ tên đủ 2 chữ, số điện thoại 10 số bắt đầu bằng 0; sai thì báo ngay dưới ô, hộp không đóng. Gửi xong hiện hộp báo đã gửi (bé vui); họ tên, số điện thoại điền vào Hồ sơ nếu Hồ sơ còn trống. Bấm lại một gói là quay về Thanh toán.
+- **Cấu hình:** `A.CONSULT` (data/settings.js): `on`, `title`, `sub`, `intro`, `notePh`, `ok`, `doneTitle`, `doneText`. Admin: **Gói & giá › Được tư vấn trước** (`#/tu-van-truoc`), tắt "Đang dùng" để ẩn lựa chọn. Sửa trực tiếp trên app: bật Sửa trực tiếp tại giao diện, chọn Được tư vấn trước, bấm "Sửa lựa chọn tư vấn".
+- **Danh sách yêu cầu:** admin **Tổng quan › Yêu cầu tư vấn** (`#/yeu-cau-tu-van`), số đỏ trên menu là yêu cầu mới. Cột Gửi lúc, Học viên (tên, số gọi được), Đang xem (tab và khóa lúc gửi, vd. "Gia hạn khóa VSTEP B1"), Muốn hỏi, Trạng thái (Mới, Đã liên hệ, Đã mua, Chưa mua), xóa. Có hướng dẫn quản trị 2 bước và việc "Gọi lại học viên cần tư vấn" trong Sổ tay công việc.
+- **File chính:** `src/js/account.js` (`A.showShop`, `A.consults`, `A.saveConsults`), `src/admin/admin.js` (`consults()`), `src/js/data/admin-tour.js`, CSS `.sh-consult`, `.sh-cs`.
+- **Dữ liệu:** `localStorage['itts-consults']` (giữ 300 yêu cầu gần nhất): `{ id, at, name, phone, note, topic, tab, status }`.
+- **Giới hạn:** bản demo chưa có máy chủ nên admin chỉ thấy yêu cầu gửi từ cùng trình duyệt; chưa báo cho nhân viên sales khi có yêu cầu mới (xem 04).
+

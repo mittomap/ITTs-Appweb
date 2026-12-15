@@ -265,7 +265,7 @@
         'Mở trang quản trị là vào Bảng điều khiển: nội dung đang có, thay đổi chưa xuất bản và lối đi nhanh tới mọi mục.', [
           I('Menu các mục', 'Xếp theo nhóm: Tổng quan, Soạn nội dung, Thông tin khóa và kỳ thi, Từ vựng, Module, Gói và giá, Đăng ký thi, Bạn đồng hành, Hướng dẫn, Cài đặt app. Chấm màu cạnh tên là mục có thay đổi chưa xuất bản.', 'nav'),
           I('Hướng dẫn sử dụng, Sổ tay bằng ảnh', 'Sổ tay công việc có nút Chỉ tôi làm; Sổ tay bằng ảnh là cuốn bạn đang đọc.', 'm-guide'),
-          I('Việc cần xem hằng ngày', 'Phản ánh của học viên và Hồ sơ đăng ký thi; số đỏ là việc mới chưa xử lý.', 'm-reports'),
+          I('Việc cần xem hằng ngày', 'Phản ánh của học viên, Yêu cầu tư vấn và Hồ sơ đăng ký thi; số đỏ là việc mới chưa xử lý.', 'm-reports'),
           I('Tìm nhanh', 'Gõ một từ, một câu hay tên đề để nhảy thẳng tới chỗ cần sửa.', 'search'),
           I('Xem trước bản nháp', 'Bật rồi bấm Mở app: app trên máy này hiện đúng bản đang sửa.', 'preview'),
           I('Mở app', 'Mở app học viên ở thẻ mới.', 'openapp'),

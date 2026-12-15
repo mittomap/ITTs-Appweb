@@ -27,6 +27,7 @@
   "PROMOS",
   "UPSELL",
   "EARLY",
+  "CONSULT",
   "MENTOR",
   "MENTOR_MONTHLY",
   "MENTOR_PRICE",
@@ -150,6 +151,7 @@
   "m-soan-tt": "Menu: Thi thử",
   "m-reports": "Menu: Phản ánh của học viên",
   "m-examregs": "Menu: Hồ sơ đăng ký thi",
+  "m-consults": "Menu: Yêu cầu tư vấn",
   "m-RULES": "Menu: Quy tắc học & điểm XP",
   "m-PAYMENT": "Menu: Thanh toán",
   "m-BUDDIES": "Menu: Bạn đồng hành",
@@ -178,6 +180,8 @@
   "st-publish": "Trình soạn: nút Xuất bản",
   "rp-filter": "Phản ánh: lọc theo trạng thái",
   "rp-table": "Phản ánh: bảng phản ánh",
+  "cs-filter": "Yêu cầu tư vấn: lọc theo trạng thái",
+  "cs-table": "Yêu cầu tư vấn: bảng yêu cầu",
   "er-filter": "Hồ sơ thi: lọc theo trạng thái",
   "er-links": "Hồ sơ thi: nút Sửa lịch thi, Đơn vị tổ chức",
   "er-update": "Một hồ sơ thi: Cập nhật cho học viên",
@@ -249,6 +253,10 @@
   "reports": {
    "name": "Phản ánh của học viên",
    "go": "#/phan-anh"
+  },
+  "consults": {
+   "name": "Yêu cầu tư vấn",
+   "go": "#/yeu-cau-tu-van"
   },
   "examregs": {
    "name": "Hồ sơ đăng ký thi",

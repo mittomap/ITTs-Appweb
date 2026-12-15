@@ -6,6 +6,7 @@ import { editHref } from '@/lib/schema/routes';
 
 const WHY: Record<string, { why: string; links?: [string, string][] }> = {
   reports: { why: 'Phản ánh do học viên gửi từ app. Trang này sẽ có khi app học viên gửi phản ánh về máy chủ (giai đoạn 3).' },
+  consults: { why: 'Yêu cầu tư vấn do học viên gửi từ hộp Mua thêm của app (lựa chọn Được tư vấn trước). Trang này sẽ có khi app gửi yêu cầu về máy chủ (giai đoạn 3). Chữ và công tắc bật tắt vẫn sửa được ngay.', links: [['Được tư vấn trước', editHref('CONSULT')]] },
   examregs: { why: 'Hồ sơ đăng ký thi do học viên nộp từ app, kèm ảnh giấy tờ. Trang này sẽ có khi app gửi hồ sơ về máy chủ và có kho ảnh riêng (giai đoạn 3).', links: [['Đơn vị tổ chức thi', editHref('EXAM_CENTERS')], ['Lịch thi', editHref('EXAM_SESSIONS')]] },
   pace: { why: 'Báo cáo tốc độ làm bài tính từ dữ liệu học thật của học viên. Trang này sẽ có khi app gửi kết quả học về máy chủ (giai đoạn 3).' },
   guide: { why: 'Sổ tay công việc và nút “Chỉ tôi làm” sẽ chuyển sang ở giai đoạn 3, cùng hướng dẫn từng trang. Nội dung các việc vẫn sửa được ngay.', links: [['Sổ tay công việc', editHref('ADMIN_GUIDES')], ['Hướng dẫn trang quản trị', editHref('ADMIN_TOUR')]] },

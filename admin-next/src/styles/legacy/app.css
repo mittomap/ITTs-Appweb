@@ -1215,6 +1215,12 @@ button.ses-h:hover{background:var(--soft2)}
 .sh-price{font-weight:800;color:var(--redI);white-space:nowrap}
 .sh-how{font-size:13px;color:var(--mute)}.sh-how summary{cursor:pointer;font-weight:600}
 .sh-note{margin:0;font-size:13px;color:var(--mute)}
+.sh-ic{display:inline-flex;color:var(--redI);flex:none}
+.sh-consult{border-style:dashed}.sh-consult.on{border-style:solid}
+.sh-cs{display:flex;flex-direction:column;gap:12px;margin-top:4px;padding:14px;border-radius:14px;background:var(--soft2);border:1px solid var(--line)}
+.sh-cs .sh-cs-f{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.sh-cs .field textarea{resize:vertical;min-height:64px}
+.sh-cs .skip-edit{align-self:flex-start}
 .sh-cart{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;padding:12px 14px;border-radius:14px;background:var(--soft2);border:1px solid var(--line)}
 .sh-cart>div{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:14px}
 .sh-cart small{font-size:12px;color:var(--mute)}

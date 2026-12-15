@@ -50,6 +50,18 @@
       '379 Nguyễn Trọng Tuyển, phường Tân Sơn Hòa, TP. HCM (cũ: Q. Tân Bình)'
     ]
   };
+  /* Được tư vấn trước (hộp Mua thêm, src/js/account.js): lựa chọn đầu danh sách cho người chưa muốn chọn gói. Chọn nó thì thay nút Thanh toán
+     bằng gửi họ tên + số điện thoại (Zalo) cho trung tâm; trang quản trị xem ở mục Yêu cầu tư vấn. on: false để ẩn lựa chọn. */
+  A.CONSULT = {
+    on: true,
+    title: 'Được tư vấn trước',
+    sub: 'Chưa chọn gói, cần hỏi thêm',
+    intro: 'Để lại số điện thoại, trung tâm gọi hoặc nhắn Zalo tư vấn gói vừa sức, miễn phí.',
+    notePh: 'Ví dụ: nên gia hạn 6 hay 12 tháng, có cần Mentor không',
+    ok: 'Gửi yêu cầu tư vấn',
+    doneTitle: 'Đã gửi yêu cầu tư vấn',
+    doneText: 'Trung tâm sẽ gọi hoặc nhắn Zalo cho bạn trong giờ làm việc. Bạn cứ học tiếp nhé!'
+  };
   /* Danh hiệu ở màn cuối mỗi phần học, theo % hoạt động đúng (min). Dùng chung cho mọi phần nên lời không gắn với một kỹ năng */
   A.LESSON_RANKS = [
     { min: 90, title: 'Học Bá Chính Hiệu', desc: 'Gần như không trượt câu nào. Giữ phong độ này nhé!' },
