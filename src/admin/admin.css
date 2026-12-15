@@ -246,3 +246,7 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 [aria-label="Waiting Room Controls"]{display:none!important}
 .mqh-held{border-color:var(--amb);background:var(--ambT)}
 .mqh-held h3{margin:0 0 8px}
+.mqh-held.bad{border-color:var(--red, #dc2626);background:var(--redT, #fef2f2);animation:mqh-blink 1s ease-in-out 3}
+.mqh-hl{display:flex;flex-direction:column;gap:6px}
+@keyframes mqh-blink{50%{box-shadow:0 0 0 4px var(--redT, #fee2e2)}}
+@media (prefers-reduced-motion:reduce){.mqh-held.bad{animation:none}}

@@ -397,7 +397,7 @@
       P(Q, 'Học viên và kỳ thi', 'hang-cho-mentor', 'Điều hành Mentor: ca trực, Zoom, hàng chờ',
         'Trong ca trực, khi menu Điều hành Mentor có số đỏ. Một trang cho cả ca: Zoom vai chủ trì ngay trong trang, hàng chờ, câu hỏi bằng chữ.', [
           I('Tình trạng hôm nay', 'Đang trong hay ngoài giờ trực, các ca hôm nay, có tự mời người kế tiếp không.', 'mq-now'),
-          I('Máy chủ và Zoom', 'Đã nối máy chủ chưa, Zoom sẵn sàng chưa. Máy chủ chưa có mã Hỏi Mentor thì app chạy như bản demo, không gửi gì lên. Nhập mật khẩu Mentor một lần trên máy trực.', 'mq-server'),
+          I('Máy chủ và Zoom', 'Đã nối máy chủ chưa, Zoom sẵn sàng chưa. Máy chủ chưa có mã Hỏi Mentor thì app chạy như bản demo, không gửi gì lên. Nhập mật khẩu Mentor một lần trên máy trực. Phòng chưa có phòng Zoom thì bấm Nối phòng Zoom, dán số phòng, mật mã, link mời.', 'mq-server'),
           I('Bắt đầu ca trực', 'Nhập tên hiển thị (vd. Thầy Luân), chọn phòng còn trống, bấm Bắt đầu ca trực: phòng mở với học viên, trong hay ngoài khung giờ. Phòng đã có Mentor khác thì khóa. Xong ca bấm Kết thúc ca trực.', 'mqh-shift'),
           I('Mở phòng Zoom', 'Đang trực thì bấm Mở phòng Zoom: trang kiểm tra mic, camera rồi mở Zoom tại chỗ với vai chủ trì, tên trong Zoom là tên hiển thị của bạn.', 'mqh-zoom'),
           I('Người đang trong lượt', 'Câu hỏi, bài đính kèm, đồng hồ lượt. Xong lượt thì app mời học viên ra khỏi Zoom và mời người kế tiếp.', 'mqh-room'),

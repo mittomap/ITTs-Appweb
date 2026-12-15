@@ -211,7 +211,7 @@ function mqZoom(roomId, role) {
   var key = mqProp('ZOOM_SDK_KEY'), sec = mqProp('ZOOM_SDK_SECRET'), R = mqProp('ROOM_' + roomId).split('|');
   var mn = String(R[0] || '').replace(/\D/g, '');
   if (!key || !sec || !mn) return null;
-  var iat = Math.floor(Date.now() / 1000) - 30, exp = iat + 2 * 3600;
+  var iat = Math.floor(Date.now() / 1000) - 30, exp = iat + (role ? 2 * 3600 : 1800); /* vé học viên hết hạn sau 30 phút */
   var head = mqB64(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
   var body = mqB64(JSON.stringify({ appKey: key, sdkKey: key, mn: mn, role: role || 0, iat: iat, exp: exp, tokenExp: exp, video_webrtc_mode: 1 }));
   var sig = Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(head + '.' + body, sec)).replace(/=+$/, '');
@@ -252,7 +252,7 @@ function mqHandle(p) {
   var S = mqLoad(), C = mqCfg(), ch = {}, res = { ok: true };
   S.live = S.live || {}; MQ_LIVE = S.live;
   if (act === 'ping') return { ok: true, zoom: mqZoomReady(), key: mqProp('MENTOR_KEY').length >= 8, rooms: mqRoomInfo(C), ready: mqRooms(C).map(function (r) { return r.id; }), live: mqLiveNow(C, Date.now()), now: Date.now() };
-  var admin = /^(admin|cfg|next|callto|remove|finish|answer|credit|host|live)$/.test(act);
+  var admin = /^(admin|cfg|next|callto|remove|finish|answer|credit|host|live|roomset)$/.test(act);
   if (admin && !mqIsMentor(p)) return { ok: false, error: 'key' };
   var owner = admin ? '' : mqOwner(p.uid);
   if (!admin && !owner) return { ok: false, error: 'uid' };
@@ -295,7 +295,11 @@ function mqHandle(p) {
       else { x.want = nw; x.moved = true; x.at = now; ch[x.id] = x; }
     }
     /* Vé vào phòng: chỉ cho người đang được mời hoặc đang trong phòng (vào lại trong cùng lượt) */
-    else if (act === 'ticket') { res.zoom = x.status === 'call' || x.status === 'in' ? mqZoom(x.room, 0) : null; if (!res.zoom) res.ok = x.status === 'call' || x.status === 'in'; }
+    else if (act === 'ticket') {
+      res.zoom = x.status === 'call' || x.status === 'in' ? mqZoom(x.room, 0) : null; if (!res.zoom) res.ok = x.status === 'call' || x.status === 'in';
+      /* Mã lượt 4 số gắn vào tên trong Zoom ("Minh Anh (4821)"): trang Điều hành chỉ tự cho vào đúng người có mã của lượt đang tới, người khác đổi tên giống cũng không qua */
+      if (res.zoom) { if (!x.zc) { x.zc = String(1000 + Math.floor(Math.random() * 9000)); ch[x.id] = x; } res.zoom.code = x.zc; }
+    }
     /* Vào phòng rồi ra = 1 lượt: lần đầu vào mới tính, vào lại trong cùng lượt không tính thêm */
     else if (act === 'enter') {
       if (x.status !== 'call' && x.status !== 'in') res = { ok: false, error: 'Chưa tới lượt bạn hoặc lượt đã hết.' };
@@ -311,6 +315,20 @@ function mqHandle(p) {
     else res = { ok: false, error: 'state' };
   } else if (act === 'seen') {
     S.asks.forEach(function (a) { if (a.owner === owner && a.status === 'ans' && !a.seen) { a.seen = true; ch[a.id] = a; } });
+  } else if (act === 'roomset') { /* Nối phòng Zoom từ admin (thay cho dán ROOM_<mã> tay vào Script Properties): số phòng|mật mã|link */
+    var rid = String(p.room || ''), okRoom = (C.rooms || []).some(function (r) { return r && r.id === rid; }), num = String(p.num || '').replace(/\D/g, ''), pw = String(p.pw || '').trim().slice(0, 40), url = String(p.url || '').trim();
+    if (!okRoom || !/^\w{1,20}$/.test(rid)) res = { ok: false, error: 'Không có phòng này trong Khung giờ & phòng Mentor.' };
+    else if (p.clear === '1') { PropertiesService.getScriptProperties().deleteProperty('ROOM_' + rid); CacheService.getScriptCache().remove('mq_rooms'); res.room = { id: rid, set: false }; }
+    else if (num.length < 9 || num.length > 12) res = { ok: false, error: 'Số phòng họp (Meeting ID) phải có 9–12 chữ số.' };
+    else if (url && !/^https:\/\/([\w-]+\.)*zoom\.us\//.test(url)) res = { ok: false, error: 'Link mời phải là link zoom.us.' };
+    else {
+      PropertiesService.getScriptProperties().setProperty('ROOM_' + rid, [num, pw, url].join('|'));
+      CacheService.getScriptCache().remove('mq_rooms');
+      /* Kiểm phòng có thuộc tài khoản Zoom của trung tâm không (cần app Server-to-Server): khác tài khoản thì không vào được vai chủ trì */
+      var acct = '', tk = ''; try { tk = mqApiToken(); } catch (e) { tk = ''; }
+      if (tk) { try { var mr = UrlFetchApp.fetch('https://api.zoom.us/v2/meetings/' + num, { headers: { Authorization: 'Bearer ' + tk }, muteHttpExceptions: true }); acct = mr.getResponseCode() === 200 ? 'ok' : 'other'; if (acct === 'ok') { var mj = JSON.parse(mr.getContentText()); res.topic = String(mj.topic || '').slice(0, 60); } } catch (e) { acct = ''; } }
+      res.room = { id: rid, set: true, acct: acct };
+    }
   } else if (act === 'host') { /* Mentor mở phòng Zoom vai chủ trì ngay trong trang Điều hành Mentor: vé role 1 + ZAK của chủ phòng */
     var h0 = mqRooms(C).some(function (r) { return r.id === p.room; }) ? mqZoom(p.room, 0) : null;
     if (!h0) res = { ok: false, error: 'Phòng này chưa có ROOM_' + String(p.room || '').replace(/\W/g, '') + ' hoặc chưa có khóa Zoom.' };

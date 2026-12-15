@@ -152,6 +152,10 @@
     ['doneTitle', 'Popup khi Mentor kết thúc lượt: tiêu đề', 'Lượt gặp Mentor đã xong'],
     ['skipTitle', 'Popup khi lượt kết thúc không gặp được: tiêu đề', 'Lượt gặp Mentor đã kết thúc'],
     ['doneOk', 'Popup khi Mentor kết thúc lượt: nút', 'Đã hiểu'],
+    ['sayCall', 'Đọc thành tiếng cho học viên khi tới lượt ({name}, {room})', 'Chào bạn, đã tới lượt bạn gặp Mentor. Bạn bấm Vào phòng nhé.'],
+    ['sayNew', 'Báo Mentor (chữ và đọc) khi có học viên mới vào hàng chờ ({name})', 'Có học viên mới vào hàng chờ: {name}'],
+    ['sayIn', 'Báo Mentor (chữ và đọc) khi học viên được tự cho vào phòng ({name})', '{name} đã vào phòng'],
+    ['sayOdd', 'Báo Mentor (chữ và đọc) khi có người không có trong hàng chờ ở phòng chờ Zoom ({name})', 'Chú ý: {name} không có trong hàng chờ, đang ở phòng chờ Zoom'],
     ['nNoCall', 'Lỡ lượt: gọi không vào · {n} lần', 'Mentor đã gọi {n} lần mà bạn chưa vào phòng, nên lượt đã chuyển cho người kế tiếp. Khi sẵn sàng, bạn xếp hàng lại nhé.'],
     ['nSkip', 'Lỡ lượt: Mentor bỏ lượt', 'Mentor đã bỏ lượt này khỏi hàng chờ. Khi sẵn sàng, bạn xếp hàng lại nhé.'],
     ['nClosed', 'Hết ca trước khi tới lượt', 'Hết ca trực trước khi tới lượt bạn. Câu hỏi đã chuyển thành câu hỏi bằng chữ, Mentor trả lời {next} (xem bên dưới).'],
@@ -363,6 +367,7 @@
     freeAsks: 1,
     validMonths: 6, /* buổi Mentor (kể cả buổi quà Trọn bộ) dùng trong bao nhiêu tháng kể từ ngày mua */
     autoNext: false,
+    speak: true, /* đọc thành tiếng các thông báo (giọng tiếng Việt của trình duyệt) */
     autoAdmit: true, /* học viên đang tới lượt vào phòng chờ Zoom thì trang Điều hành tự cho vào */
     askSkill: false, /* bật thì học viên chọn kỹ năng khi hỏi; mặc định tắt cho gọn */
     skills: ['Viết', 'Nói', 'Đọc', 'Nghe', 'Ngữ pháp, từ vựng', 'Lộ trình, cách học'],

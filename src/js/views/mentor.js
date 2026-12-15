@@ -324,11 +324,11 @@
           A.mq.ticket(e.id).then((t) => {
             joining = false;
             if (!t || (!t.signature && !t.joinUrl)) { if (w) w.close(); A.toast(T('tNoZoom')); A.rerenderView(); return; }
-            const link = () => { zmode = 'link'; zlink = t.joinUrl || ''; if (zlink) { if (w) w.location.href = zlink; else window.open(zlink, '_blank', 'noopener'); } else if (w) w.close(); A.mq.enter(e.id); A.rerenderView(); };
+            const link = () => { zmode = 'link'; zlink = t.joinUrl ? t.joinUrl + (t.code ? (t.joinUrl.includes('?') ? '&' : '?') + 'uname=' + encodeURIComponent(A.mq.meName() + ' (' + t.code + ')') : '') : ''; if (zlink) { if (w) w.location.href = zlink; else window.open(zlink, '_blank', 'noopener'); } else if (w) w.close(); A.mq.enter(e.id); A.rerenderView(); };
             if (mob || !t.signature) return link();
             zmode = 'sdk'; zhost = document.createElement('div'); zhost.className = 'mq-zhost'; A.rerenderView(); zattach();
             const onEnd = () => { const x = A.mq.mine(A.mq.read()); if (x && x.status === 'in') A.mq.end(x.id, 'self'); zreset(); A.rerenderView(); };
-            A.mq.zoom.join(zhost, t, A.mq.meName(), onEnd).then(() => { A.mq.enter(e.id); A.rerenderView(); })
+            A.mq.zoom.join(zhost, t, A.mq.meName() + (t.code ? ' (' + t.code + ')' : ''), onEnd).then(() => { A.mq.enter(e.id); A.rerenderView(); })
               .catch((err) => {
                 zreset(); const z = A.mq.zoom.why(err);
                 /* Phòng Zoom chưa bắt đầu: không mở tab Zoom riêng, giữ lượt để bấm Vào phòng lại khi Mentor mở phòng */

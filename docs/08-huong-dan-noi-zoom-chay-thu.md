@@ -38,7 +38,7 @@ Mentor mở phòng ngay trong admin › Điều hành Mentor sau khi bắt đầ
 | `ZOOM_SDK_SECRET` | Client Secret ở bước 1 |
 | `MENTOR_KEY` | Mật khẩu Mentor anh tự đặt, ít nhất 8 ký tự. Mentor nhập 1 lần ở admin › Điều hành Mentor |
 | `ROOM_p1` | `số phòng họp|mật mã|link mời` của Phòng 1, ví dụ `81234567890|abc123|https://us06web.zoom.us/j/81234567890?pwd=xxxx` |
-| `ROOM_p2` | Như trên, cho Phòng 2 |
+| `ROOM_p2` | Như trên, cho Phòng 2. Từ 15/12/2026 không cần dán tay: admin › Điều hành Mentor › **Nối phòng Zoom cho Phòng 2** (dán số phòng, mật mã, link), máy chủ tự lưu thuộc tính này |
 
 3. Bấm **Lưu thuộc tính tập lệnh**.
 
@@ -101,6 +101,13 @@ Có app này thì app còn tự đọc tên cuộc họp làm tên phòng. Chưa
 2. Bấm **Mở phòng Zoom** để vào Zoom ngay trong trang (là chủ phòng nếu đã có app Server-to-Server OAuth).
 3. Giữ trang Điều hành mở trong ca. Xong ca bấm **Kết thúc ca trực**. Đóng trang quá 10 phút thì phòng tự đóng, người còn chờ chuyển thành câu hỏi bằng chữ.
 4. Không ai trực thì học viên thấy form gửi câu hỏi bằng chữ.
+
+## Tạo và nối Phòng 2
+
+- **Phòng 2 phải nằm trong cùng tài khoản Zoom của trung tâm** (tài khoản có app Meeting SDK và app Server-to-Server). Phòng tạo ở tài khoản Zoom khác thì app Meeting SDK chưa duyệt không vào được, và trang Điều hành không lấy được vai chủ trì.
+- **Hai phòng chạy cùng lúc:** một người dùng Zoom chỉ chủ trì được 1 cuộc họp tại một thời điểm (gói Pro). Nên tạo Phòng 2 dưới **một người dùng khác có giấy phép (Licensed) trong cùng tài khoản** (Zoom › Quản lý người dùng › Thêm người dùng), rồi người đó tạo cuộc họp. Máy chủ tự lấy vai chủ trì theo chủ của từng cuộc họp. Gói Business trở lên có thể bật cho 1 người chủ trì 2 cuộc họp cùng lúc thay cho cách này.
+- Cài đặt cuộc họp giống Phòng 1: định kỳ, không cố định giờ; có mật mã; bật Phòng chờ; cho phép vào trước chủ phòng: tắt.
+- Có số phòng, mật mã, link thì vào admin › Điều hành Mentor, bấm **Nối phòng Zoom cho Phòng 2**, dán vào, Lưu. Học viên thấy phòng ngay. Phòng không thuộc tài khoản trung tâm thì trang báo ngay khi lưu.
 
 ## Tự cập nhật mã Apps Script (không phải dán tay)
 

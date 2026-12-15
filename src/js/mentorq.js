@@ -287,10 +287,10 @@
   const bonus = () => ((api() ? read() : load()).cred || []).filter((c) => c.me).reduce((t, c) => t + (+c.n || 0), 0);
 
   A.mq = {
-    KEY, FORCE, cfg, slots, rooms, roomOpen, liveOn, liveNow, liveBy, myName, hoursNow, setLive, liveBeat, hb: () => HB, hbSet: (r) => { HB = r || ''; }, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, nextTxt, dayTxt, tx, todaySlots, right, estimate, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
+    say: (t) => say(t), KEY, FORCE, cfg, slots, rooms, roomOpen, liveOn, liveNow, liveBy, myName, hoursNow, setLive, liveBeat, hb: () => HB, hbSet: (r) => { HB = r || ''; }, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, nextTxt, dayTxt, tx, todaySlots, right, estimate, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
     /* Đang tải: có máy chủ mà chưa biết máy chủ có trả lời không, hoặc chưa nhận bản hàng chờ đầu tiên. Lúc này không hiện phòng mẫu trong cài đặt */
     loading: () => { const s = srv(); if (s === 'wait') return true; if (s !== 'ok') return false; read(); return !RS.at && !Array.isArray(RS.ready); },
-    roomsOff, api, url, srv, poll, send, uid, meName, onSync: (f) => subs.push(f), net: () => RS, AKEY,
+    roomsOff, roomsAll, api, url, srv, poll, send, uid, meName, onSync: (f) => subs.push(f), net: () => RS, AKEY,
     setForce: (v) => { try { if (v) localStorage.setItem(FORCE, v); else localStorage.removeItem(FORCE); } catch (e) { /* bỏ qua */ } },
     /* Học viên xếp hàng (kind live) hoặc gửi câu hỏi bằng chữ (kind text) */
     join: (q) => both((d) => {
@@ -329,6 +329,9 @@
     /* Vé vào phòng Zoom (chỉ cấp cho người đang được mời hoặc đang trong phòng): { sdkKey, signature, meetingNumber, password, joinUrl } */
     /* Mentor (admin): vé vào phòng với vai chủ trì nếu máy chủ có app Server-to-Server OAuth */
     host: (room) => (api() ? send('host', { room }) : Promise.resolve(null)),
+    /* Nối phòng Zoom cho một phòng (máy chủ lưu ROOM_<mã>): f = {num, pw, url} hoặc {clear: '1'} */
+    roomSet: (room, f) => (api() ? send('roomset', Object.assign({ room }, f)) : Promise.resolve(null)),
+    ready: () => (Array.isArray(RS.ready) ? RS.ready.slice() : null),
     ticket: (id) => (api() ? send('ticket', { id }).then((r) => (r && r.zoom) || null) : Promise.resolve(null)),
     /* Trung tâm cộng bù buổi cho học viên khi có sai sót (lỗi Zoom, mentor vắng, trừ nhầm): ghi lý do, người cộng, giờ. entry: mã lượt liên quan */
     credit: (entry, n, why, by) => both((d) => {
@@ -407,6 +410,8 @@
         mute: (id) => (zc ? Promise.resolve().then(() => zc.mute(true, id)) : Promise.resolve()),
         muteAll: () => (zc ? Promise.resolve().then(() => zc.muteAll(true)) : Promise.resolve()),
         /* Người trong Zoom khớp với học viên trong hàng (theo tên học viên dùng khi vào phòng) */
+        /* Khớp chắc chắn theo mã lượt trong tên ('… (4821)'): chỉ dùng kết quả này để tự cho vào */
+        byCode: (code, list) => (code ? (list || []).find((u) => String(u.name || '').includes('(' + code + ')')) || null : null),
         match: (name, list) => { const n = (s) => String(s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim(); const k = n(name); return k ? (list || []).find((u) => n(u.name) === k || n(u.name).startsWith(k + ' ')) || null : null; }
       };
     })()
@@ -476,6 +481,8 @@
   const ac = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { AC = null; } return AC; };
   /* Trình duyệt chỉ cho phát tiếng sau khi người dùng bấm vào trang: mở sẵn bộ âm thanh ở lần bấm đầu tiên */
   addEventListener('pointerdown', ac, { once: true, capture: true });
+  /* Đọc thành tiếng bằng giọng tiếng Việt của trình duyệt (bật tắt ở Khung giờ & phòng Mentor: speak; chữ sửa ở mục Chữ) */
+  const say = (t) => { if (cfg().speak === false || !t || !window.speechSynthesis) return; try { const u = new SpeechSynthesisUtterance(String(t)), v = speechSynthesis.getVoices().find((x) => /^vi/i.test(x.lang)); u.lang = 'vi-VN'; if (v) u.voice = v; u.rate = 1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { /* trình duyệt không hỗ trợ */ } };
   const ring = () => {
     const C = ac();
     if (C) { try { [660, 880, 1175, 880, 1175].forEach((f, k) => { const o = C.createOscillator(), g = C.createGain(), t = C.currentTime + k * 0.2; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18); o.connect(g); g.connect(C.destination); o.start(t); o.stop(t + 0.2); }); } catch (e) { /* không có âm thanh */ } }
@@ -503,7 +510,7 @@
       const key = e.id + ':' + e.calls, r = rooms().find((x) => x.id === e.room) || {};
       const left = Math.max(0, Math.ceil(((+cfg().callSecs || 60) * 1000 - (Date.now() - e.callAt)) / 1000));
       if (key !== lastCall) {
-        lastCall = key; rang = 0;
+        lastCall = key; rang = 0; if (e.calls <= 1) setTimeout(() => say(tx('sayCall', { name: meName(), room: roomLabel(r) })), 1200);
         if (document.hidden && DEV.noti === 'ok') { try { const n = new Notification(tx('cbTitle'), { body: tx('cbSub', { room: roomLabel(r), s: left, n: e.calls, m: +cfg().maxCalls || 2 }), tag: 'itts-mq', requireInteraction: true }); n.onclick = () => { window.focus(); n.close(); location.hash = '#/hoi-mentor'; }; } catch (x) { /* bỏ qua */ } }
       }
       /* Chuông lặp lại mỗi 4 giây cho tới khi học viên bấm Vào phòng hoặc ẩn hộp báo */
