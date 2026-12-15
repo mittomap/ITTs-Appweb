@@ -83,7 +83,10 @@
 
   /* ---------- Khung giờ ---------- */
   const slots = () => (cfg().slots || []).filter((s) => s && s.on !== false && s.from && s.to);
-  const rooms = () => (cfg().rooms || []).filter((r) => r && r.on !== false);
+  const roomsAll = () => (cfg().rooms || []).filter((r) => r && r.on !== false);
+  /* Có máy chủ: chỉ hiện các phòng máy chủ báo đã có phòng Zoom (ROOM_<mã> trong Script Properties), phòng chưa đặt thì ẩn với học viên */
+  const rooms = () => { const A0 = roomsAll(), R = api() && Array.isArray(RS.ready) ? RS.ready : null; if (!R) return A0; const f = A0.filter((r) => R.includes(r.id)); return f.length ? f : A0; };
+  const roomsOff = () => { const on = rooms().map((r) => r.id); return roomsAll().filter((r) => !on.includes(r.id)); };
   /* Tên mentor = tên phòng Zoom (máy chủ đọc tên cuộc họp: rooms[id].topic, vd. "Cô Lan - Viết, Nói"); chưa nối Zoom thì tên phòng trong admin ("Phòng 1") */
   const zr = (r) => (RS.rooms && r && RS.rooms[r.id]) || {};
   const roomName = (r) => (r ? zr(r).topic || r.name || 'Phòng' : '');
@@ -226,12 +229,12 @@
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ''; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* bỏ qua */ } return ''; };
   /* Mã ngẫu nhiên của trình duyệt này (máy chủ chỉ lưu bản băm): học viên chỉ xem, sửa được câu hỏi và lượt của chính mình */
   const uid = () => { let u = ls(UID); if (u.length < 16) { const b = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(b) : b.forEach((x, i) => { b[i] = Math.random() * 256; }); u = [...b].map((x) => x.toString(16).padStart(2, '0')).join(''); ls(UID, u); } return u; };
-  const rload = () => { let v = null; if (!ADM) try { v = JSON.parse(ls(RKEY) || 'null'); } catch (e) { v = null; } const d = blank(); if (v && v.api === api() && Array.isArray(v.list)) { Object.assign(d, v); RS.rooms = v.rooms || {}; } return d; };
+  const rload = () => { let v = null; if (!ADM) try { v = JSON.parse(ls(RKEY) || 'null'); } catch (e) { v = null; } const d = blank(); if (v && v.api === api() && Array.isArray(v.list)) { Object.assign(d, v); RS.rooms = v.rooms || {}; if (Array.isArray(v.ready)) RS.ready = v.ready; } return d; };
   const adapt = (st) => ({ day: st.day || today(), seq: 0, list: st.list || [], asks: st.asks || [], hist: st.hist || [], cred: st.cred || [] });
   const subs = [];
   const apply = (res) => {
-    RS.state = adapt(res.state); if (res.rooms) RS.rooms = res.rooms; if ('zoomReady' in res) RS.zoom = res.zoomReady; RS.open = res.open; RS.at = Date.now(); RS.net = true;
-    if (!ADM) ls(RKEY, JSON.stringify(Object.assign({ api: api(), rooms: RS.rooms }, RS.state)));
+    RS.state = adapt(res.state); if (res.rooms) RS.rooms = res.rooms; if ('zoomReady' in res) RS.zoom = res.zoomReady; if (Array.isArray(res.ready)) RS.ready = res.ready; RS.open = res.open; RS.at = Date.now(); RS.net = true;
+    if (!ADM) ls(RKEY, JSON.stringify(Object.assign({ api: api(), rooms: RS.rooms, ready: RS.ready }, RS.state)));
     subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } });
   };
   const send = (act, p) => {
@@ -242,6 +245,7 @@
     return fetch(u, { method: 'POST', body }).then((r) => r.json()).then((res) => {
       RS.busy--; RS.lastPoll = Date.now();
       if (res && 'zoom' in res && !res.state) RS.zoom = !!res.zoom;
+      if (res && Array.isArray(res.ready)) RS.ready = res.ready;
       if (act === 'ping' && res && res.ok && 'zoom' in res && 'key' in res && PROBE.st !== 'ok') { Object.assign(PROBE, { u, st: 'ok', at: Date.now() }); RS = { zoom: !!res.zoom }; subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); }
       else if (act === 'ping' && PROBE.st !== 'ok') Object.assign(PROBE, { u, st: 'no', at: Date.now() });
       if (res && res.state) apply(res);
@@ -256,7 +260,7 @@
 
   A.mq = {
     KEY, FORCE, cfg, slots, rooms, roomOpen, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, nextTxt, dayTxt, tx, todaySlots, right, estimate, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
-    api, url, srv, poll, send, uid, meName, onSync: (f) => subs.push(f), net: () => RS, AKEY,
+    roomsOff, api, url, srv, poll, send, uid, meName, onSync: (f) => subs.push(f), net: () => RS, AKEY,
     setForce: (v) => { try { if (v) localStorage.setItem(FORCE, v); else localStorage.removeItem(FORCE); } catch (e) { /* bỏ qua */ } },
     /* Học viên xếp hàng (kind live) hoặc gửi câu hỏi bằng chữ (kind text) */
     join: (q) => both((d) => {

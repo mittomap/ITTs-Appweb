@@ -75,7 +75,12 @@ function mqCfg() {
   if (!Array.isArray(c.rooms)) c.rooms = [{ id: 'p1', name: 'Phòng 1' }, { id: 'p2', name: 'Phòng 2' }, { id: 'p3', name: 'Phòng đặc biệt', slots: [{ from: '12:00', to: '15:00' }, { from: '20:00', to: '22:00' }] }];
   return c;
 }
-function mqRooms(C) { return (C.rooms || []).filter(function (r) { return r && r.on !== false && r.id; }); }
+/* Phòng dùng được: bật trong admin và đã có ROOM_<mã> trong Script Properties (chưa đặt phòng Zoom nào thì coi như bản thử, dùng hết) */
+function mqRooms(C) {
+  var all = (C.rooms || []).filter(function (r) { return r && r.on !== false && r.id; });
+  var set = all.filter(function (r) { return !!mqProp('ROOM_' + r.id); });
+  return set.length ? set : all;
+}
 function mqSlots(C) { return (C.slots || []).filter(function (s) { return s && s.on !== false && s.from && s.to; }); }
 
 /* ---------- Giờ Việt Nam ---------- */
@@ -239,7 +244,7 @@ function mqCur(a) { return a.more && a.more.length ? a.more[a.more.length - 1] :
 function mqHandle(p) {
   var act = String(p.action || '').replace(/^mentor_/, '');
   var S = mqLoad(), C = mqCfg(), ch = {}, res = { ok: true };
-  if (act === 'ping') return { ok: true, zoom: mqZoomReady(), key: mqProp('MENTOR_KEY').length >= 8, rooms: mqRoomInfo(C), now: Date.now() };
+  if (act === 'ping') return { ok: true, zoom: mqZoomReady(), key: mqProp('MENTOR_KEY').length >= 8, rooms: mqRoomInfo(C), ready: mqRooms(C).map(function (r) { return r.id; }), now: Date.now() };
   var admin = /^(admin|cfg|next|callto|remove|finish|answer|credit)$/.test(act);
   if (admin && !mqIsMentor(p)) return { ok: false, error: 'key' };
   var owner = admin ? '' : mqOwner(p.uid);
@@ -314,6 +319,7 @@ function mqHandle(p) {
   res.now = now;
   res.open = !!mqNowSlot(C, now);
   res.rooms = mqRoomInfo(C);
+  res.ready = mqRooms(C).map(function (r) { return r.id; });
   res.zoomReady = mqZoomReady();
   return res;
 }
