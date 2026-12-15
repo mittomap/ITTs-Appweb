@@ -17,7 +17,7 @@ Stack đã chốt: **TypeScript, Next.js, Supabase, Vercel**.
 - Học viên: mã ngẫu nhiên `localStorage['itts-mq-uid']` (máy chủ chỉ lưu SHA-256 làm `owner`); chỉ thấy đủ dòng của mình, dòng người khác chỉ còn trạng thái, phòng, giờ (để đếm người chờ). Bản sao gần nhất: `localStorage['itts-mq-remote']`.
 - Action học viên: `state`, `join` (skill, text, files, ctx, want), `move` (đổi phòng 1 lần), `edit`, `leave`, `ticket` (vé Zoom, chỉ khi đang `call`/`in`), `enter` (session=1 nếu đã trừ buổi), `end`, `ask`, `askedit`, `askadd`, `withdraw`, `followup`, `seen`. Action Mentor (cần `key`): `admin`, `cfg` (cài đặt từ admin, lưu `MENTOR_CFG`), `next`, `callto`, `remove`, `finish`, `answer`, `credit`. `ping` không cần gì.
 - Mọi trả lời có `state` (list, asks, hist, cred), `open`, `rooms` (`{ p1: { topic } }` tên cuộc họp Zoom), `zoomReady`.
-- App hỏi lại 4 giây/lần ở trang Hỏi Mentor hoặc khi đang trong hàng, 30 giây/lần ở trang khác; admin 4 giây/lần ở trang Hàng chờ Mentor. Thao tác đổi ngay trên màn hình rồi gửi lên, máy chủ trả bản chuẩn thay vào (`both()` trong `mentorq.js`).
+- App hỏi lại 4 giây/lần ở trang Hỏi Mentor hoặc khi đang trong hàng, 30 giây/lần ở trang khác; admin 4 giây/lần ở trang Điều hành Mentor. Thao tác đổi ngay trên màn hình rồi gửi lên, máy chủ trả bản chuẩn thay vào (`both()` trong `mentorq.js`).
 - Vào phòng: máy tính tải Zoom Meeting SDK Component View từ jsDelivr (`@zoom/meetingsdk@<zoomVer>`: `lib/vendor/react.min.js`, `react-dom.min.js`, `zoom-meeting-embedded-<ver>.min.js`), nhúng vào `.mq-zslot`; Zoom báo đã vào thì `enter`, báo `Closed` thì `end`. Điện thoại, hoặc tải SDK lỗi: mở link mời trong app Zoom và `enter` ngay. Chưa thử được trên mạng thật trong môi trường làm việc (chặn CDN Zoom): cần thử trên trang GitHub.
 - Giới hạn: chưa đăng nhập (gói Mentor, số buổi do app trên máy học viên tính); tệp chỉ lưu tên; Zoom không xác thực được webhook tới Apps Script (Apps Script trả qua chuyển hướng 302 và không đọc được header chữ ký), nên chưa nhận `meeting.participant_joined/left` trực tiếp từ Zoom; hạn mức Apps Script đủ vài chục học viên.
 - Thử máy chủ không cần Google: `scripts/apps-script/` chạy được bằng Node với bộ giả lập dịch vụ Apps Script (xem ghi chú trong `docs/03`).
@@ -31,8 +31,8 @@ Stack đã chốt: **TypeScript, Next.js, Supabase, Vercel**.
 | Hỏi Mentor câu này (trong bài học, Sổ câu sai, Tự đánh giá) | `A.mentorAsk` (`views/mentor.js`), nút `A.askBtn` (`report.js`) | Kèm ngữ cảnh `ctx` (`where`, `q`, `mine`, `right`), gửi chữ hoặc xếp hàng Zoom; chưa có gói: mời mua + `freeAsks` câu hỏi thử |
 | Sửa, bổ sung, rút lại, hỏi thêm | `A.mq.editAsk`, `addTo`, `withdraw`, `followUp`, `threadHTML` | Chỉ khi câu còn Chờ trả lời (Hỏi thêm khi đã trả lời); câu trả lời đi vào phần mới nhất (`A.mq.cur`) |
 | Thanh báo đến lượt | `src/js/mentorq.js` (cuối file) | Hiện trên mọi trang, bíp + rung, nút Vào phòng |
-| Admin › Mentor trực tuyến › Hàng chờ Mentor `#/hang-cho-mentor` | `src/admin/admin.js` (`mentorQ`) | Phòng: người đang trong phòng, Mời người kế tiếp, Xong lượt; bảng người chờ; trả lời câu hỏi bằng chữ |
-| Admin › Khung giờ & phòng Mentor `#/khung-gio-mentor` | `A.MENTOR_ROOM` (`src/js/data/settings.js`) | Khung giờ, ngày trực, phòng (phòng có `slots` riêng như Phòng đặc biệt), thời lượng lượt, số giây chờ vào phòng, số lần gọi, số người tối đa, tự mời người kế tiếp, kỹ năng, chữ, `api` (máy chủ chạy thử), `zoomVer` |
+| Admin › Mentor trực tuyến › Điều hành Mentor `#/hang-cho-mentor` | `src/admin/admin.js` (`mentorQ`) | Phòng: người đang trong phòng, Mời người kế tiếp, Xong lượt; bảng người chờ; trả lời câu hỏi bằng chữ |
+| Admin › Khung giờ & phòng Mentor `#/khung-gio-mentor` | `A.MENTOR_ROOM` (`src/js/data/settings.js`) | Khung giờ, ngày trực, phòng (Phòng 1, Phòng 2), thời lượng lượt, số giây chờ vào phòng, số lần gọi, số người tối đa, tự mời người kế tiếp, kỹ năng, chữ, `api` (máy chủ chạy thử), `zoomVer` |
 | Chọn phòng, đổi phòng, cộng bù | `A.mq.estimate(d, id, want)`, `roomStats`, `moveRoom`, `credit`, `bonus` | Học viên thấy số người chờ, giờ chờ từng phòng; admin cộng bù buổi kèm lý do, người cộng, giờ |
 | Quyền dùng | `A.mq.right()` dựa trên `A.mentor()` (`src/js/account.js`) | Mentor không giới hạn còn hạn, hoặc còn buổi Mentor |
 
@@ -42,9 +42,9 @@ Bản demo có thanh "Bản demo: thử các tình huống" (xem như trong gi�
 
 1. Chỉ trong khung giờ trực, ngày trực (`slots`, `days`) mới xếp hàng được. `on = false` là tạm dừng.
 2. Chỉ học viên có quyền Mentor: Mentor không giới hạn còn hạn, hoặc còn buổi Mentor (gồm buổi được cộng bù). **Mentor theo buổi tính theo NGÀY** (anh chốt 15/12/2026): lượt vào phòng đầu tiên trong ngày trừ 1 buổi, các lượt sau cùng ngày không trừ; mỗi lượt tối đa `turnMins` phút, hỏi tiếp thì xếp hàng lại; hết ngày là hết buổi. Trừ lúc vào phòng (Zoom báo đã vào), không trừ lúc xếp hàng.
-2b. **Cộng bù:** trung tâm ghi nhận sai sót (Zoom lỗi, mentor vắng, trừ nhầm) ở admin › Hàng chờ Mentor › Lượt đã gặp và cộng bù: số buổi, lý do, người cộng, giờ (bảng `mentor_credits`). Học viên thấy trong trang Hỏi Mentor, số buổi còn lại tăng tương ứng.
+2b. **Cộng bù:** trung tâm ghi nhận sai sót (Zoom lỗi, mentor vắng, trừ nhầm) ở admin › Điều hành Mentor › Lượt đã gặp và cộng bù: số buổi, lý do, người cộng, giờ (bảng `mentor_credits`). Học viên thấy trong trang Hỏi Mentor, số buổi còn lại tăng tương ứng.
 2c. **Chọn phòng:** học viên thấy số người chọn từng phòng và giờ chờ dự kiến; mặc định "Phòng nào trống trước" (`want = ''`), hoặc chọn đích danh (`want = mã phòng`). Phòng trống chỉ mời người chọn phòng đó hoặc chọn phòng nào trống trước. Đang chờ được đổi phòng **một lần** (`moved`), đổi xong xếp lại cuối hàng. Phòng chọn đích danh mà đang đóng thì người đó vào phòng nào trống trước.
-2d. **Phòng giờ riêng:** phòng có `slots` riêng (mặc định **Phòng đặc biệt** 12:00–15:00 và 20:00–22:00) mở theo giờ riêng, phòng khác theo các ca chung. Hàng chờ mở khi có ít nhất một phòng đang mở.
+2d. **Ca trực theo người (15/12/2026):** chỉ 2 phòng. Phòng mở khi có Mentor bắt đầu ca (trong hay ngoài khung giờ), mỗi phòng một Mentor; phòng đã có người thì Mentor khác chỉ chọn phòng còn lại. Khung giờ chỉ để ghi Trong giờ / Ngoài giờ. Hàng chờ mở khi có ít nhất một phòng có Mentor trực; không ai trực thì học viên gửi câu hỏi bằng chữ.
 2e. **Tên mentor = tên phòng Zoom** (tên cuộc họp). Không nhập danh sách mentor; chưa đọc được tên từ Zoom thì hiện tên phòng trong admin.
 3. Mỗi học viên chỉ có 1 chỗ trong hàng. Hàng tối đa `maxQueue` người (0 = không giới hạn).
 4. Ai xếp trước vào trước (theo thời điểm xếp, máy chủ cấp, không theo giờ trình duyệt).
@@ -73,7 +73,7 @@ Trạng thái một lượt (`entry.status`): `wait` (đang chờ) › `call` (�
 | Bảng | Cột chính |
 |---|---|
 | `mentor_settings` | một dòng JSON giống `A.MENTOR_ROOM` (admin sửa) |
-| `mentor_rooms` | `id`, `name` (dự phòng khi chưa đọc được tên Zoom), `zoom_meeting_number`, `zoom_password`, `zoom_join_url` (chỉ server đọc), `zoom_topic` (tên cuộc họp = tên mentor hiển thị), `slots` (giờ riêng, vd. Phòng đặc biệt), `on` |
+| `mentor_rooms` | `id`, `name` (dự phòng khi chưa đọc được tên Zoom), `zoom_meeting_number`, `zoom_password`, `zoom_join_url` (chỉ server đọc), `zoom_topic` (tên cuộc họp = tên mentor hiển thị), `on`; ca trực: `mentor_duty` (`room_id`, `mentor_name`, `client_id`, `heartbeat_at`) |
 | `mentor_queue` | `id`, `user_id`, `day`, `skill`, `text`, `files` (đường dẫn Storage), `ctx`, `want` (phòng chọn, rỗng = phòng nào trống trước), `moved`, `status`, `room_id`, `calls`, `call_at`, `in_at`, `end_at`, `end_why`, `used_session`, `created_at` |
 | `mentor_credits` | `id`, `user_id`, `queue_id` (lượt liên quan), `n` (số buổi cộng), `why`, `by` (người cộng), `created_at` |
 | `mentor_days` | `user_id`, `day` (ngày đã trừ 1 buổi; khóa chính 2 cột: mỗi ngày trừ tối đa 1 buổi) |
@@ -106,7 +106,7 @@ Trạng thái một lượt (`entry.status`): `wait` (đang chờ) › `call` (�
 ## 5. Chi phí và việc trung tâm chuẩn bị
 
 - Mỗi phòng một tài khoản Zoom trả phí (gói Pro trở lên) làm host; ứng dụng Meeting SDK miễn phí tạo trong Marketplace.
-- Phòng, khung giờ (cả giờ riêng của Phòng đặc biệt) nhập ở admin › Mentor trực tuyến › Khung giờ & phòng Mentor. Tên mentor là tên cuộc họp Zoom của phòng.
+- Phòng, khung giờ nhập ở admin › Mentor trực tuyến › Khung giờ & phòng Mentor. Tên Mentor do Mentor nhập khi bắt đầu ca.
 - Quy định nội bộ: mentor mở Zoom trước giờ trực 5 phút, ghi chú ngắn sau mỗi lượt (có thể thêm ô ghi chú sau lượt ở bước sau).
 
 ## 6. Việc còn để ngỏ (cần anh quyết)

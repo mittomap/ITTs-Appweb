@@ -1,0 +1,77 @@
+# Tự đưa mã lên Apps Script của Sheet "ITTs - App data" (file nhận form + mentor.gs) và triển khai lại,
+# giữ nguyên link /exec. Chạy khi main của app có commit mới, mỗi sáng 8:15 giờ Việt Nam (để lấy file nhận form
+# mới của repo web), hoặc bấm "Run workflow" trong tab Actions.
+# Cài một lần (xem docs/08, mục "Tự cập nhật mã Apps Script"): bật Apps Script API, thêm 3 secret
+# CLASPRC_JSON, SCRIPT_ID, DEPLOYMENT_ID trong Settings › Secrets and variables › Actions.
+# Chưa có secret thì workflow tự bỏ qua, không báo lỗi.
+name: Cập nhật mã Apps Script
+
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/apps-script/**', '.github/workflows/apps-script.yml']
+  schedule:
+    - cron: '15 1 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: apps-script
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+      SCRIPT_ID: ${{ secrets.SCRIPT_ID }}
+      DEPLOYMENT_ID: ${{ secrets.DEPLOYMENT_ID }}
+    steps:
+      - name: Kiểm tra đã cài secret chưa
+        id: ready
+        run: |
+          if [ -n "$CLASPRC_JSON" ] && [ -n "$SCRIPT_ID" ] && [ -n "$DEPLOYMENT_ID" ]; then echo "ok=1" >> $GITHUB_OUTPUT
+          else echo "Chưa có đủ CLASPRC_JSON, SCRIPT_ID, DEPLOYMENT_ID: bỏ qua."; fi
+
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.ok
+
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.ok
+        with:
+          repository: mittomap/itts-app-web-info
+          ref: main
+          path: _web
+
+      - uses: actions/setup-node@v4
+        if: steps.ready.outputs.ok
+        with:
+          node-version: 20
+
+      - name: Lấy mã đang chạy trên Apps Script
+        if: steps.ready.outputs.ok
+        run: |
+          npm install -g @google/clasp@2.4.2
+          printf '%s' "$CLASPRC_JSON" > ~/.clasprc.json
+          mkdir -p _gas
+          printf '{"scriptId":"%s","rootDir":"_gas","fileExtension":"gs"}' "$SCRIPT_ID" > .clasp.json
+          clasp pull
+          ls _gas
+
+      - name: Gộp mã mới
+        id: sync
+        if: steps.ready.outputs.ok
+        run: echo "state=$(node scripts/apps-script/sync.js _gas scripts/apps-script/mentor.gs _web/scripts/google-apps-script.gs)" >> $GITHUB_OUTPUT
+
+      - name: Đẩy lên và triển khai phiên bản mới (giữ link /exec)
+        if: steps.ready.outputs.ok && steps.sync.outputs.state == 'changed'
+        run: |
+          clasp push -f
+          clasp deploy -i "$DEPLOYMENT_ID" -d "Tự động từ GitHub ${GITHUB_SHA::7}"
+
+      - name: Không có gì mới
+        if: steps.ready.outputs.ok && steps.sync.outputs.state != 'changed'
+        run: echo "Mã trên Apps Script đã là bản mới nhất."
+
+      - name: Xóa thông tin đăng nhập
+        if: always()
+        run: rm -f ~/.clasprc.json

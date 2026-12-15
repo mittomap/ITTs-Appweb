@@ -1,0 +1,35 @@
+/* Gộp mã mới vào dự án Apps Script của Sheet "ITTs - App data" (dùng trong GitHub Action apps-script.yml).
+   node scripts/apps-script/sync.js <thư mục clasp pull> <mentor.gs mới> <file nhận form mới>
+   - mentor.gs: thay bằng bản trong repo app.
+   - File nhận form (file .gs còn lại có doPost và HEADERS): thay bằng bản trong repo web, nhưng giữ giá trị
+     ADMIN_KEY và NOTIFY_EMAIL anh đã điền trong Apps Script (repo để trống hai dòng này). Không in giá trị ra log.
+   In "changed" hoặc "same" để workflow biết có cần đẩy lên và triển khai lại không. */
+const fs = require('fs');
+const path = require('path');
+const [dir, mentorNew, formNew] = process.argv.slice(2);
+if (!dir || !mentorNew || !formNew) { console.error('Thiếu tham số'); process.exit(2); }
+
+const files = fs.readdirSync(dir).filter((f) => f.endsWith('.gs'));
+const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
+let changed = false;
+const put = (f, s) => { const p = path.join(dir, f); const old = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null; if (old !== s) { fs.writeFileSync(p, s); changed = true; console.error('Cập nhật ' + f); } else console.error('Giữ nguyên ' + f); };
+
+/* mentor.gs */
+const mentorFile = files.find((f) => /^mentor\.gs$/i.test(f)) || 'mentor.gs';
+put(mentorFile, fs.readFileSync(mentorNew, 'utf8'));
+
+/* File nhận form */
+const formFile = files.find((f) => f !== mentorFile && /function\s+doPost/.test(read(f)) && /HEADERS/.test(read(f)));
+if (!formFile) { console.error('Không thấy file nhận form trong dự án Apps Script, bỏ qua file này.'); }
+else {
+  const cur = read(formFile);
+  let next = fs.readFileSync(formNew, 'utf8');
+  /* Giữ giá trị đang điền trong Apps Script cho các dòng var X = '...'; */
+  for (const name of ['ADMIN_KEY', 'NOTIFY_EMAIL']) {
+    const re = new RegExp("var\\s+" + name + "\\s*=\\s*'([^'\\n]*)'");
+    const m = cur.match(re);
+    if (m && m[1]) next = next.replace(re, () => "var " + name + " = '" + m[1] + "'");
+  }
+  put(formFile, next);
+}
+console.log(changed ? 'changed' : 'same');

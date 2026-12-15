@@ -20,12 +20,12 @@ Bản chạy thử dùng được ngay khóa Development, vì app chỉ vào cá
 
 ## Bước 2. Tạo các phòng Zoom cho Mentor
 
-1. Trong tài khoản Zoom của trung tâm, tạo **cuộc họp định kỳ, không cố định giờ** (Recurring, No fixed time) cho mỗi phòng: Phòng 1, Phòng 2, Phòng đặc biệt.
-2. **Tên cuộc họp chính là tên Mentor hiện trong app**, ví dụ `Cô Lan - Viết, Nói`. Muốn đổi tên hiện trong app thì đổi tên cuộc họp trên Zoom.
+1. Trong tài khoản Zoom của trung tâm, tạo **cuộc họp định kỳ, không cố định giờ** (Recurring, No fixed time) cho mỗi phòng: Phòng 1, Phòng 2.
+2. Tên cuộc họp đặt tùy ý. Tên Mentor hiện trong app do Mentor tự nhập khi bắt đầu ca trực.
 3. Nên bật **Phòng chờ (Waiting Room)** để Mentor cho từng học viên vào.
 4. Với mỗi phòng, chép 3 thứ: **số phòng họp (Meeting ID)**, **mật mã (Passcode)** và **link mời**.
 
-Mentor mở phòng của mình trên app Zoom như bình thường (là chủ phòng), trong giờ trực của phòng đó.
+Mentor mở phòng ngay trong admin › Điều hành Mentor sau khi bắt đầu ca trực (xem phần Ca trực bên dưới).
 
 ## Bước 3. Dán khóa vào Script Properties
 
@@ -36,14 +36,13 @@ Mentor mở phòng của mình trên app Zoom như bình thường (là chủ ph
 |---|---|
 | `ZOOM_SDK_KEY` | Client ID ở bước 1 |
 | `ZOOM_SDK_SECRET` | Client Secret ở bước 1 |
-| `MENTOR_KEY` | Mật khẩu Mentor anh tự đặt, ít nhất 8 ký tự. Mentor nhập 1 lần ở admin › Hàng chờ Mentor |
+| `MENTOR_KEY` | Mật khẩu Mentor anh tự đặt, ít nhất 8 ký tự. Mentor nhập 1 lần ở admin › Điều hành Mentor |
 | `ROOM_p1` | `số phòng họp|mật mã|link mời` của Phòng 1, ví dụ `81234567890|abc123|https://us06web.zoom.us/j/81234567890?pwd=xxxx` |
 | `ROOM_p2` | Như trên, cho Phòng 2 |
-| `ROOM_p3` | Như trên, cho Phòng đặc biệt |
 
 3. Bấm **Lưu thuộc tính tập lệnh**.
 
-**Tùy chọn: để app tự đọc tên phòng từ Zoom.** Nếu bỏ qua, app hiện tên phòng đặt trong admin (Phòng 1, Phòng 2, Phòng đặc biệt).
+**Tùy chọn: để app tự đọc tên phòng từ Zoom.** Nếu bỏ qua, app hiện tên phòng đặt trong admin (Phòng 1, Phòng 2).
 1. Trên Zoom Marketplace, tạo thêm app **Server-to-Server OAuth** và cấp quyền đọc cuộc họp (`meeting:read`).
 2. Thêm 3 thuộc tính: `ZOOM_API_ACCOUNT` (Account ID), `ZOOM_API_ID` (Client ID), `ZOOM_API_SECRET` (Client Secret) của app đó.
 
@@ -74,12 +73,12 @@ Lưu ý:
 ## Bước 6. Bật trong admin app
 
 1. Mở admin app › Mentor trực tuyến › **Khung giờ & phòng Mentor**.
-2. Ô **Máy chủ chạy thử** đã điền sẵn link `/exec` của Sheet đăng ký (từ 15/12/2026), không cần dán. App chỉ dùng máy chủ khi máy chủ trả lời như máy chủ Hỏi Mentor (đã có mentor.gs và đã triển khai Phiên bản mới); chưa thì app vẫn chạy như bản demo và không gửi gì lên, nên điền sẵn trước không làm hỏng phần đăng ký. Mã phòng trong app là p1 (Phòng 1), p2 (Phòng 2), p3 (Phòng đặc biệt), khớp với `ROOM_p1`, `ROOM_p2`, `ROOM_p3`. Muốn ép chạy bản demo thì gõ `demo` vào ô này. Mới đặt `ROOM_p1` thì học viên chỉ thấy Phòng 1; phòng nào chưa có `ROOM_...` sẽ tự ẩn, thêm vào Script Properties là hiện lại (không cần triển khai lại). Tên phòng hiện trong app: thêm phần thứ 4 vào `ROOM_p1`, ví dụ `81234567890|abc123|https://...|Thầy Luân - Mentor` (khoảng 2 phút sau app đổi tên). Học viên đứng đầu hàng chỉ được mời vào phòng khi Mentor bấm **Mời người kế tiếp** ở admin › Hàng chờ Mentor, hoặc bật **Tự mời người kế tiếp** (`autoNext`) ở Khung giờ & phòng Mentor rồi mở lại trang Hàng chờ Mentor để gửi cài đặt lên máy chủ.
-3. Mở **Hàng chờ Mentor**, nhập **mật khẩu Mentor** (MENTOR_KEY), bấm **Lưu mật khẩu**. Thấy nhãn "Đã nối máy chủ" và "Zoom sẵn sàng" là xong. Cài đặt khung giờ, phòng và thời lượng lượt sẽ tự gửi lên máy chủ.
+2. Ô **Máy chủ chạy thử** đã điền sẵn link `/exec` của Sheet đăng ký (từ 15/12/2026), không cần dán. App chỉ dùng máy chủ khi máy chủ trả lời như máy chủ Hỏi Mentor (đã có mentor.gs và đã triển khai Phiên bản mới); chưa thì app vẫn chạy như bản demo và không gửi gì lên, nên điền sẵn trước không làm hỏng phần đăng ký. Mã phòng trong app là p1 (Phòng 1), p2 (Phòng 2), khớp với `ROOM_p1`, `ROOM_p2`. Muốn ép chạy bản demo thì gõ `demo` vào ô này. Mới đặt `ROOM_p1` thì học viên chỉ thấy Phòng 1; phòng nào chưa có `ROOM_...` sẽ tự ẩn, thêm vào Script Properties là hiện lại (không cần triển khai lại). Tên phòng hiện trong app là tên đặt trong admin (Phòng 1, Phòng 2); tên Mentor do Mentor nhập khi bắt đầu ca. Học viên đứng đầu hàng chỉ được mời vào phòng khi Mentor bấm **Mời người kế tiếp** ở admin › Điều hành Mentor, hoặc bật **Tự mời người kế tiếp** (`autoNext`) ở Khung giờ & phòng Mentor rồi mở lại trang Điều hành Mentor để gửi cài đặt lên máy chủ.
+3. Mở **Điều hành Mentor**, nhập **mật khẩu Mentor** (MENTOR_KEY), bấm **Lưu mật khẩu**. Thấy nhãn "Đã nối máy chủ" và "Zoom sẵn sàng" là xong. Cài đặt khung giờ, phòng và thời lượng lượt sẽ tự gửi lên máy chủ.
 
 ## Bước 7 (tuỳ chọn). Mentor điều hành ngay trong trang, không cần app Zoom
 
-Để Mentor bắt đầu cuộc họp với vai chủ trì ngay trong admin › **Điều hành phiên Mentor**, máy chủ cần lấy "ZAK" của chủ phòng qua một app Zoom loại **Server-to-Server OAuth** (khác app Meeting SDK ở Bước 1):
+Để Mentor bắt đầu cuộc họp với vai chủ trì ngay trong admin › **Điều hành Mentor**, máy chủ cần lấy "ZAK" của chủ phòng qua một app Zoom loại **Server-to-Server OAuth** (khác app Meeting SDK ở Bước 1):
 
 1. Vào marketplace.zoom.us, đăng nhập tài khoản chủ phòng Zoom. Bấm **Phát triển › Xây dựng ứng dụng** (Develop › Build App), chọn **Server-to-Server OAuth**, đặt tên (vd. ITTs Mentor), bấm **Tạo**.
 2. Tab **Thông tin đăng nhập ứng dụng** (App Credentials): chép **Account ID**, **Client ID**, **Client Secret**.
@@ -91,20 +90,38 @@ Lưu ý:
 
 Có app này thì app còn tự đọc tên cuộc họp làm tên phòng. Chưa có thì trang Điều hành vẫn mở Zoom được nhưng Mentor vào như người tham gia, chủ phòng phải bắt đầu cuộc họp bằng app Zoom.
 
-## Đổi tên phòng (tên Mentor)
+## Đổi tên phòng, tên Mentor
 
-Admin › Khung giờ & phòng Mentor › Phòng › ô **Tên**, gõ tên mới (vd. Cô Lan - Mentor), Lưu rồi Xuất bản. Để tên chung như "Phòng 1" thì app lấy theo tên cuộc họp Zoom hoặc đoạn cuối `ROOM_<mã>`.
+- Tên phòng: admin › Khung giờ & phòng Mentor › Phòng › ô **Tên**, Lưu rồi Xuất bản.
+- Tên Mentor: Mentor tự nhập ở ô **Tên hiển thị** khi bắt đầu ca trực. Lần sau máy đó tự điền lại tên cũ, sửa được trước mỗi ca.
 
-## Phòng ngoài giờ (Mentor trực ngoài khung giờ)
+## Ca trực (trong và ngoài khung giờ)
 
-1. Admin › Khung giờ & phòng Mentor: ở phòng muốn dùng ngoài giờ, tích **Phòng ngoài giờ**. Phòng đó không theo khung giờ nữa. Có thể dùng phòng `p4` có sẵn: thêm `ROOM_p4` (số phòng|mật mã|link|Tên) vào Script Properties.
-2. Đến ca, Mentor vào admin › **Điều hành phiên Mentor**, chọn phòng ngoài giờ, bấm **Bắt đầu ca trực**. Phòng sáng trong app, học viên xếp hàng được ngay, kể cả ngoài giờ trực.
-3. Giữ trang Điều hành mở trong ca. Xong ca bấm **Kết thúc ca trực**. Đóng trang quá 10 phút thì phòng tự tắt, người còn chờ chuyển thành câu hỏi bằng chữ.
+1. Mentor vào admin › **Điều hành Mentor**, khối **Ca trực**: chọn Phòng 1 hoặc Phòng 2 (phòng đã có người trực ghi tên người đó và bị khóa), nhập **Tên hiển thị**, bấm **Bắt đầu ca trực**. Phòng sáng trong app, học viên xếp hàng được ngay. Ngoài khung giờ vẫn bắt đầu được, app chỉ ghi "Ngoài giờ trực".
+2. Bấm **Mở phòng Zoom** để vào Zoom ngay trong trang (là chủ phòng nếu đã có app Server-to-Server OAuth).
+3. Giữ trang Điều hành mở trong ca. Xong ca bấm **Kết thúc ca trực**. Đóng trang quá 10 phút thì phòng tự đóng, người còn chờ chuyển thành câu hỏi bằng chữ.
+4. Không ai trực thì học viên thấy form gửi câu hỏi bằng chữ.
+
+## Tự cập nhật mã Apps Script (không phải dán tay)
+
+Từ 15/12/2026 repo app có GitHub Action `.github/workflows/apps-script.yml`. Mỗi khi main của app có mentor.gs mới (và mỗi sáng 8:15 để lấy file nhận form mới của repo web), Action lấy mã đang chạy trong dự án Apps Script của Sheet "ITTs - App data", thay **mentor.gs** bằng bản trong repo app, thay **file nhận form** bằng `scripts/google-apps-script.gs` của repo web (giữ nguyên `ADMIN_KEY`, `NOTIFY_EMAIL` đang điền trong Apps Script), rồi triển khai lại **đúng bản triển khai đang dùng** nên link `/exec` không đổi. Không có gì mới thì không triển khai. Script Properties (khóa Zoom, ROOM_…) không bị đụng tới.
+
+Cài một lần (anh làm, không gửi gì qua chat):
+1. Bật Apps Script API cho tài khoản Google sở hữu Sheet: mở https://script.google.com/home/usersettings, bật **Google Apps Script API**.
+2. Trên máy tính đã cài Node.js (https://nodejs.org, bản LTS), mở Terminal / Command Prompt, chạy `npx @google/clasp@2.4.2 login`, đăng nhập đúng tài khoản Google đó và bấm Cho phép. Lệnh tạo file `.clasprc.json` trong thư mục người dùng (Windows: `C:\Users\<tên>\.clasprc.json`, Mac: `~/.clasprc.json`).
+3. Mở Apps Script của Sheet › **Cài đặt dự án** (bánh răng), chép **Mã tập lệnh (Script ID)**. Mở **Triển khai › Quản lý các bản triển khai**, chọn bản Ứng dụng web đang dùng, chép **Mã triển khai (Deployment ID)**.
+4. Trên GitHub repo app: **Settings › Secrets and variables › Actions › New repository secret**, thêm 3 secret:
+   - `CLASPRC_JSON`: toàn bộ nội dung file `.clasprc.json` ở bước 2.
+   - `SCRIPT_ID`: Script ID ở bước 3.
+   - `DEPLOYMENT_ID`: Deployment ID ở bước 3.
+5. Vào tab **Actions › Cập nhật mã Apps Script › Run workflow** để chạy thử. Chạy xong, mở link `/exec?action=mentor_ping` thấy `"ok":true` là được.
+
+Chưa có đủ 3 secret thì Action tự bỏ qua, không báo lỗi. Đăng nhập clasp hết hạn hoặc bị thu hồi thì Action báo đỏ: chạy lại bước 2 và thay secret `CLASPRC_JSON`. Muốn dừng tự cập nhật: xóa secret `DEPLOYMENT_ID`. Code gộp file: `scripts/apps-script/sync.js`.
 
 ## Thử một vòng
 
-1. Trên máy tính, mở app (trang GitHub), vào **Hỏi Mentor** trong giờ trực của một phòng, ghi câu hỏi rồi bấm **Xếp hàng**.
-2. Ở máy Mentor, mở phòng Zoom của phòng đó, vào admin › Hàng chờ Mentor, bấm **Mời người kế tiếp**.
+1. Trên máy tính, mở app (trang GitHub), vào **Hỏi Mentor** khi đã có Mentor bắt đầu ca trực, ghi câu hỏi rồi bấm **Xếp hàng**.
+2. Ở máy Mentor, admin › Điều hành Mentor: bắt đầu ca, bấm **Mở phòng Zoom**, rồi bấm **Mời người kế tiếp**.
 3. App học viên đổ chuông, bấm **Vào phòng Zoom**: trên máy tính, khung Zoom hiện ngay trong trang; trên điện thoại, app Zoom tự mở.
 4. Xong lượt, bấm **Rời phòng** hoặc **Xong lượt**. Trong admin, bảng **Lượt đã gặp và cộng bù** có dòng của lượt này. Thử bấm **Cộng bù**, rồi xem app học viên có hiện buổi được cộng lại không.
 5. Mở Google Sheet: các tab `Mentor hang cho`, `Mentor cau hoi`, `Mentor cong bu` có dữ liệu.

@@ -186,7 +186,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `itts-exam-reg-draft[-<mã>]` | Nháp hồ sơ đăng ký thi | `examreg.js` |
 | `itts-reports`, `itts-report-draft` | Phản ánh, nháp phản ánh | `report.js`, admin |
 | `itts-consults` | Yêu cầu tư vấn (lựa chọn Được tư vấn trước trong hộp Mua thêm) | `account.js`, admin |
-| `itts-mentor-q` | Hàng chờ Mentor trong ngày, câu hỏi bằng chữ và câu trả lời, lịch sử lượt, cộng bù `cred` (app và admin cùng trình duyệt dùng chung; chỉ dùng khi chưa điền máy chủ) | `mentorq.js`, `views/mentor.js`, admin |
+| `itts-mentor-q` | Điều hành Mentor trong ngày, câu hỏi bằng chữ và câu trả lời, lịch sử lượt, cộng bù `cred` (app và admin cùng trình duyệt dùng chung; chỉ dùng khi chưa điền máy chủ) | `mentorq.js`, `views/mentor.js`, admin |
 | `itts-mq-uid`, `itts-mq-remote` | Có máy chủ chạy thử: mã ngẫu nhiên của học viên trên trình duyệt này, bản hàng chờ gần nhất lấy từ máy chủ | `mentorq.js` |
 | `itts-mq-key`, `itts-mq-cfgsent`, `itts-mq-by` | Admin, có máy chủ: mật khẩu Mentor, cài đặt đã gửi lên máy chủ, tên người cộng bù gần nhất | `admin.js` |
 | `itts-mq-force` | Bản demo: xem như trong giờ / ngoài giờ trực | `mentorq.js` |
@@ -207,9 +207,9 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi thứ trong bộ nhớ, không ghi vào các khóa trên.
 
 ### Vận hành Hỏi Mentor qua Zoom
-- Trong ca trực, mentor mở admin › Mentor trực tuyến › Hàng chờ Mentor: phòng trống bấm Mời người kế tiếp, xong lượt bấm Xong lượt, mời người kế tiếp; cuối ca trả lời câu hỏi bằng chữ ở bảng cuối trang. Câu hỏi gửi từ nút Hỏi Mentor câu này có khối ngữ cảnh (buổi, câu, đáp án học viên chọn); câu học viên đã sửa có dấu Đã sửa, câu Hỏi thêm hiện cả chuỗi, ô trả lời trả lời phần mới nhất. Admin › Sổ tay công việc có mục "Trực Hỏi Mentor qua Zoom".
-- Đổi khung giờ, ngày trực, số phòng, giờ riêng của Phòng đặc biệt, thời lượng mỗi lượt, số giây chờ, số lần gọi: Khung giờ & phòng Mentor, rồi xuất bản. Tên mentor là tên cuộc họp Zoom của phòng, đổi trên Zoom.
-- Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi. Có sai sót (Zoom lỗi, mentor vắng, trừ nhầm): Hàng chờ Mentor › Lượt đã gặp và cộng bù › Cộng bù, ghi lý do và người cộng.
+- Trong ca trực, mentor mở admin › Mentor trực tuyến › Điều hành Mentor: phòng trống bấm Mời người kế tiếp, xong lượt bấm Xong lượt, mời người kế tiếp; cuối ca trả lời câu hỏi bằng chữ ở bảng cuối trang. Câu hỏi gửi từ nút Hỏi Mentor câu này có khối ngữ cảnh (buổi, câu, đáp án học viên chọn); câu học viên đã sửa có dấu Đã sửa, câu Hỏi thêm hiện cả chuỗi, ô trả lời trả lời phần mới nhất. Admin › Sổ tay công việc có mục "Trực Hỏi Mentor qua Zoom".
+- Đổi khung giờ (chỉ dùng để ghi Trong giờ / Ngoài giờ), ngày trực, tên Phòng 1 và Phòng 2, thời lượng mỗi lượt, số giây chờ, số lần gọi: Khung giờ & phòng Mentor, rồi xuất bản. Phòng mở khi có Mentor bắt đầu ca ở admin › Điều hành Mentor; tên Mentor do Mentor tự nhập khi bắt đầu ca.
+- Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi. Có sai sót (Zoom lỗi, mentor vắng, trừ nhầm): Điều hành Mentor › Lượt đã gặp và cộng bù › Cộng bù, ghi lý do và người cộng.
 - Chạy thử Zoom thật: làm theo [08 Hướng dẫn nối Zoom chạy thử](08-huong-dan-noi-zoom-chay-thu.md) (Script Properties, file mentor.gs, triển khai Phiên bản mới giữ link /exec, điền link vào admin, nhập mật khẩu Mentor).
 - Dev thử máy chủ Apps Script không cần Google: chạy `mentor.gs` trong Node với bộ giả lập PropertiesService, CacheService, SpreadsheetApp, Utilities, ContentService (mỗi dịch vụ vài dòng), trỏ `MENTOR_ROOM.api` tới `http://localhost:<cổng>` (app chấp nhận localhost để thử).
 - Đổi chữ trên trang Hỏi Mentor, hộp Hỏi Mentor câu này, hộp báo đến lượt, ô kiểm tra mic/camera: Khung giờ & phòng Mentor › Chữ trên trang Hỏi Mentor (bấm để mở, mỗi dòng có nhãn nói chữ đó hiện ở đâu; giữ nguyên `{n}`, `{time}`, `{room}`... vì app tự điền). Chữ trên nút hỏi trong bài: `qBtn`; gợi ý trong ô hỏi nhanh: `qPh`; lời mời mua gói trong hộp hỏi: `qBuy`; số câu hỏi thử cho người chưa có gói trả phí (tính cả Hỏi thêm): `freeAsks`; hạn dùng buổi Mentor: `validMonths` (tháng). Hoặc bật Sửa trực tiếp tại giao diện rồi bấm "Sửa" trên hộp hỏi.
