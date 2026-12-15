@@ -56,9 +56,7 @@
   A.courseName = (c) => c.title || c.exam + ' ' + c.target;
   A.MAIN_COURSE = 'vstep-b1';
   A.money = (n) => n.toLocaleString('vi-VN') + 'đ';
-  /* Mua khóa = mua Gói App Tự học cho khóa đó (bảng giá sales: 6 tháng / 12 tháng, xem A.APP_PLANS trong account.js).
-     Khóa không có giá riêng; mỗi khóa có hạn riêng tính từ ngày mua. */
-  A.coursePlans = () => (A.APP_PLANS || []).filter((p) => !p.mentorMonths);
+  /* Khóa không có giá riêng: mua Khóa lẻ 6 / 12 tháng hoặc Trọn bộ cả lộ trình kỳ thi (A.APP_PLANS, A.coursePlans trong account.js). */
 
   /* Định dạng đề VSTEP.3-5 (nguồn: vstep.vnu.edu.vn/test-format) */
   A.VSTEP_FORMAT = [

@@ -2626,3 +2626,19 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
   .self-row{grid-template-columns:1fr}
   .self-seg{justify-self:start}
 }
+
+/* Trọn bộ cả lộ trình kỳ thi (15/12/2026): thẻ Trọn bộ ở trang Khóa học cùng khung thẻ khóa, viền màu nhấn như khóa gợi ý; hàng huy hiệu các khóa trong bộ */
+.course-card.bundle{border-color:var(--ac);box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 45%,transparent)}
+.c-tb{display:flex;flex-wrap:wrap;gap:6px}
+.c-tb .lvl{min-width:50px;height:50px;border-radius:12px}.c-tb .lvl b{font-size:18px}
+.pr-tb{font-weight:600;color:var(--acI)}
+/* Nút trong ô thời hạn (Bắt đầu Mentor, Chọn module quà tặng) */
+.lim-act{margin-top:8px;align-self:flex-start}
+/* Nhóm gói ở trang thanh toán: Chỉ khóa này / Cả lộ trình */
+.co-q{margin:6px 0 -4px}
+.co-q:empty{display:none}
+.co-gifts{flex-wrap:wrap;gap:10px;justify-content:space-between}
+/* Hộp Mua thêm: khung nội dung giữ một chiều cao (đo lúc mở), ô tổng tiền dồn đáy, đổi tab / lựa chọn không làm hộp nhảy */
+#shop-body>.sh-cart{margin-top:auto}
+/* Giá gạch trong danh sách gói: nằm trên giá mới, cột giá hẹp lại để chữ gói không bị ép */
+.sh-price{text-align:right}.sh-price s.co-was{display:block;margin:0 0 1px;font-size:12px}

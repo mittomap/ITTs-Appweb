@@ -6,7 +6,7 @@
   const KEYS = ['COURSES', 'COURSE_INFO', 'SYLLABUS', 'VSTEP_SESSIONS', 'COURSE_SESSIONS', 'EXAMS', 'PATHS', 'VSTEP_FORMAT', 'VSTEP_LEVELS', 'LEVEL_COLORS',
     'PRACTICE', 'MOCKS', 'QTYPES', 'VTOPICS', 'VOCAB_TOPICS', 'WORD_PIC', 'TOPIC_ART', 'POS',
     'MODULES', 'PIC_SETS', 'SHADOW', 'PHRASES', 'COPY_EXTRA',
-    'APP_PLANS', 'PROMOS', 'UPSELL', 'EARLY', 'CONSULT', 'MENTOR', 'MENTOR_MONTHLY', 'MENTOR_PRICE', 'MODULE_PRICE', 'MODULE_OFF', 'MAIN_COURSE',
+    'APP_PLANS', 'PROMOS', 'UPSELL', 'EARLY', 'CONSULT', 'MENTOR', 'MENTOR_MONTHLY', 'MENTOR_PRICE', 'MODULE_PRICE', 'MODULE_OFF', 'MODULE_ALL', 'MAIN_COURSE',
     'BUDDIES', 'BUBBLES', 'EXAM_CENTERS', 'EXAM_SESSIONS',
     'APTIS_FORMAT', 'RULES', 'PAYMENT', 'LESSON_RANKS', 'COURSE_TITLES', 'UI_TEXT', 'TOUR', 'ADMIN_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'HINTS', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES', 'CONTACT'];
   const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -37,11 +37,17 @@
   const preview = localStorage.getItem('itts-admin-preview') !== '0' || localStorage.getItem('itts-admin-mode') === '1';
   /* Mục mới thêm vào code sau khi admin đã lưu bản nháp / xuất bản (vd. nhóm câu thoại mới của bé, quy tắc mới) thì lấy từ nội dung gốc,
      để bản đã lưu không làm mất mục mới, và trang quản trị vẫn hiện mục đó để sửa */
-  const FILL0 = { BUDDIES: clone(A.BUDDIES || {}), RULES: clone(A.RULES || {}), UPSELL: clone(A.UPSELL || {}), EARLY: clone(A.EARLY || {}), CONSULT: clone(A.CONSULT || {}) };
+  const FILL0 = { BUDDIES: clone(A.BUDDIES || {}), RULES: clone(A.RULES || {}), UPSELL: clone(A.UPSELL || {}), EARLY: clone(A.EARLY || {}), CONSULT: clone(A.CONSULT || {}), APP_PLANS: clone(A.APP_PLANS || []) };
+  /* Cách bán mới (15/12/2026): bản nháp / bản xuất bản cũ còn Combo Toàn diện, ưu đãi giảm % khóa thêm, chữ Early bird "Gói App Tự học" thì đổi sang bảng mới, giữ giá Khóa lẻ đã sửa */
+  const OLD_TEXT = /\{pct\}|Gói App Tự học \{gia\} cho mọi khóa|^Mua app \{gia\}/;
   A.contentFill = (k, v, def) => {
-    def = def || FILL0[k]; if (!def || !isO(v)) return v; v = clone(v);
+    def = def || FILL0[k];
+    if (k === 'APP_PLANS' && isA(v) && isA(def) && !v.some((p) => p && p.bundle)) { const by = {}; v.forEach((p) => { if (p && p.id) by[p.id] = p; }); return clone(def).map((p) => (by[p.id] && !p.bundle && +by[p.id].price > 0 ? Object.assign(p, { price: +by[p.id].price }) : p)); }
+    if (!def || !isO(v)) return v; v = clone(v);
     if (k === 'BUDDIES') Object.keys(def).forEach((id) => { const L = v[id] && v[id].lines, D = def[id] && def[id].lines; if (isO(L) && isO(D)) Object.keys(D).forEach((t) => { if (!isA(L[t])) L[t] = clone(D[t]); }); });
     if (k === 'RULES') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = clone(def[r]); else if (isO(def[r]) && isO(v[r])) Object.keys(def[r]).forEach((x) => { if (v[r][x] == null) v[r][x] = def[r][x]; }); });
+    if (k === 'UPSELL' && ('pct' in v || OLD_TEXT.test(v.text || ''))) { ['label', 'text', 'btn'].forEach((r) => { v[r] = def[r]; }); delete v.pct; delete v.course; v.off = 0; v.hours = 0; }
+    if (k === 'EARLY') ['title', 'text', 'btn'].forEach((r) => { if (OLD_TEXT.test(v[r] || '') || v[r] === 'Chọn khóa {gia}') v[r] = def[r]; });
     if (k === 'UPSELL' || k === 'EARLY' || k === 'CONSULT') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
     return v;
   };

@@ -167,20 +167,21 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Thời lượng khóa (cập nhật 11/12):** app là tự học nên không ghi kiểu lớp học (2 giờ/buổi, 3 buổi/tuần, tuần 1, 2…). Thẻ và trang khóa ghi "X buổi · khoảng N phút/buổi", N = trung bình `mins` các buổi đã soạn của khóa (`A.lessonMins`, chưa có buổi nào thì 45 phút). Lộ trình buổi trên trang khóa chia **chặng theo mốc kiểm tra thật** trong `A.SYLLABUS`: mỗi chặng kết thúc ở buổi loại `test` (kiểm tra, Mini Test, Mock) cùng các buổi chữa/ôn liền sau; tiêu đề "Chặng n · Buổi a–b" và "Mốc cuối chặng: …". Khóa chỉ có 1 chặng (Luyện đề) thì không chia. Đã bỏ `mins: 120` trong `COURSES` và `hours`, `weeks` trong `COURSE_INFO`.
 
 ### 14. Hồ sơ, thời hạn, cửa hàng
-- **Mô tả:** Thẻ "Thời hạn của bạn" (từng khóa, Mentor không giới hạn, Mentor theo buổi, Module); cửa hàng 3 tab Gói app / Mentor / Module. Mỗi khóa có hạn riêng; gói App mua thêm cộng đúng số tháng vào khóa được chọn. Mentor và Module không cộng tháng.
-- **Bảng giá (theo bảng "Cấu trúc gói sản phẩm" của sales, cập nhật 11/12):**
+- **Mô tả:** Thẻ "Thời hạn của bạn" (từng khóa lẻ, mỗi Trọn bộ một ô, Mentor không giới hạn, Mentor theo buổi, Module); cửa hàng 3 tab Gói app / Mentor / Module. Khóa lẻ có hạn riêng, Trọn bộ một hạn chung; gia hạn cộng đúng số tháng vào khóa lẻ hoặc cả Trọn bộ được chọn. Mentor và Module không cộng tháng.
+- **Bảng giá (anh chốt 15/12/2026, Google Sheet "ITTs App - Bảng sản phẩm, giá và chính sách bán"):** xem mục [Cách bán mới](#cách-bán-mới-khóa-lẻ-trọn-bộ-nâng-cấp-trả-chênh-lệch-15122026) cuối file.
 
   | Sản phẩm | Giá | Ghi chú |
   |---|---|---|
-  | Gói App Tự học 6 tháng (PKG-01) | 490.000đ | Mua khóa = mua gói này cho khóa đó. Thẻ khóa và trang chi tiết khóa hiện giá này, **không giảm 30%** nữa |
-  | Gói App Tự học 12 tháng (PKG-02) | 790.000đ | |
-  | Mentor không giới hạn 1 / 3 tháng (PKG-03/04) | 500.000đ / 1.350.000đ | |
-  | Combo Toàn diện App 6T + Mentor 3T (PKG-05) | 1.690.000đ | Bảng sales ghi 1.990.000đ, anh chốt hạ còn 1.690.000đ ngày 10/12 |
-  | Chấm 10 bài 1-1 / Mock test (PKG-06) | 2.000.000đ | Tab Mentor, không cộng tháng |
-  | Mentor theo buổi | 120.000đ/buổi, combo 5 buổi 540.000đ | Anh chốt 10/12 |
-  | Module | 300.000đ/module, từ 2 module giảm 10% | Sở hữu vĩnh viễn, mở khi còn ≥1 khóa còn hạn |
+  | Khóa lẻ 6 tháng (pkg01) | 490.000đ | 1 khóa, hạn riêng; cũng là giá gia hạn 6 tháng (khóa lẻ hoặc cả Trọn bộ) |
+  | Khóa lẻ 12 tháng (pkg02) | 790.000đ | như trên, 12 tháng |
+  | Trọn bộ VSTEP / APTIS (full) | 1.290.000đ, 12 tháng | cả 4 khóa của kỳ thi, một hạn chung; tặng 1 buổi Mentor định hướng + 1 module tự chọn |
+  | Trọn bộ + Mentor 3 tháng (fullm) | 1.990.000đ | thay Combo Toàn diện 1.690.000đ; Mentor bắt đầu khi học viên bấm |
+  | Mentor không giới hạn 1 / 3 tháng | 500.000đ / 1.350.000đ | hỏi bài, chữa bài ngắn; mua riêng tính từ ngày mua |
+  | Mentor buổi lẻ / 5 buổi | 120.000đ / 540.000đ | dùng trong 6 tháng (chưa kiểm hạn trong app) |
+  | Chấm Mock test 1-1 (10 bài) | 2.000.000đ | chấm full đề Viết, Nói |
+  | Module | 300.000đ/module, từ 2 module giảm 10%, cả 6 module 790.000đ | sở hữu vĩnh viễn, mở khi còn ≥1 khóa còn hạn |
 
-  Khóa học không còn giá riêng (đã bỏ `price` trong `COURSES`, `A.DISCOUNT`, `A.salePrice`). Đã bỏ các mục không có trong bảng sales: gia hạn theo % giá khóa (`A.RENEW`), tháng tặng thêm (`A.EXTRA_MONTHS`), `A.COURSE_PAID`, `A.COMBO` và popup combo cũ ghi "+3 tháng".
+  Đã bỏ: Combo Toàn diện (pkg05), ưu đãi giảm 50% khi mua khóa thêm.
 - **File chính:** `src/js/account.js` (giá: `A.APP_PLANS`, `A.MENTOR`, `A.MENTOR_MONTHLY`), `views/modules.js` (`A.MODULE_PRICE`), `data/courses.js` (`A.coursePlans`), `views/pages.js` (`A.planPrice`). Sửa giá trong admin: Gói & giá.
 - **Dữ liệu:** `S.account`, `S.mentor`, `S.modules`, `S.profile`.
 - **Giới hạn:** **không có thanh toán thật** (xem mục 14b); B1, B2 của tài khoản mẫu là dữ liệu sinh sẵn.
@@ -427,3 +428,21 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Dữ liệu:** `localStorage['itts-consults']` (giữ 300 yêu cầu gần nhất): `{ id, at, name, phone, note, topic, tab, status }`.
 - **Giới hạn:** bản demo chưa có máy chủ nên admin chỉ thấy yêu cầu gửi từ cùng trình duyệt; chưa báo cho nhân viên sales khi có yêu cầu mới (xem 04).
 
+
+## Cách bán mới: Khóa lẻ, Trọn bộ, nâng cấp trả chênh lệch (15/12/2026)
+- **Vì sao:** anh thấy cách bán cũ rối (mỗi khóa một giá, một hạn; Combo Toàn diện gắn 1 khóa; ưu đãi 50% từng khóa). Anh chốt đề xuất, bảng chi tiết ở Google Sheet "ITTs App - Bảng sản phẩm, giá và chính sách bán" (tab Sản phẩm và giá, tab Chính sách).
+- **Người mua trả lời 3 câu:** thi gì (VSTEP / APTIS) → một khóa hay cả lộ trình → có thêm Mentor không. Trang thanh toán của một khóa chia 2 nhóm gói: "Chỉ khóa này" (Khóa lẻ 6 / 12 tháng) và "Cả lộ trình VSTEP · 4 khóa" (Trọn bộ, Trọn bộ + Mentor). Dưới danh sách là chính sách đổi khóa (`UI_TEXT.swapNote`).
+- **Dữ liệu** (`A.APP_PLANS`, account.js): `bundle: true` = Trọn bộ (mở cả `A.PATHS[kỳ thi]`), `mentorMonths` = tháng Mentor kèm theo, `giftMentor` / `giftModule` = quà. Tên và mô tả dùng `{kythi}`, `{n}`. Hàm: `A.coursePlans()` (Khóa lẻ), `A.bundlePlans()`, `A.pathOf(exam)`, `A.planName`, `A.bundleQuote(P, exam)` (mua mới / nâng cấp / đã có), `A.units()` (gộp các khóa của một Trọn bộ thành một đơn vị thời hạn).
+- **Tài khoản:** mỗi khóa trong Trọn bộ là một dòng `S.account.items` có `bundle: 'VSTEP'`, cùng `at`, `months`, `ext`; `paid` = số đã trả (cộng dồn khi gia hạn) để tính phần chênh lệch khi nâng cấp. Gia hạn một khóa thuộc Trọn bộ là gia hạn cả bộ.
+- **Nâng cấp:** đã có khóa lẻ còn hạn cùng kỳ thi thì mua Trọn bộ chỉ trả giá Trọn bộ trừ tổng `paid` của các khóa đó (không âm); hạn mới 12 tháng từ ngày nâng cấp cho cả bộ. Thẻ ở trang Khóa học (`A.upsellCard`, thay thẻ giảm 50%) và lựa chọn "Nâng lên Trọn bộ" trong hộp Mua thêm. `A.UPSELL.off` = giảm thêm có thời hạn (đồng hồ chỉ hiện khi có giảm thêm).
+- **Trang Khóa học:** kỳ thi chưa có khóa nào có thẻ Trọn bộ ở đầu mục Khóa học khác (`A.bundleCard`, `data-tour-at="bundle"`); thẻ khóa ghi thêm dòng "hoặc Trọn bộ 4 khóa ...".
+- **Mentor kèm Trọn bộ** (`S.mentor.pend`): chưa chạy cho tới khi học viên bấm **Bắt đầu Mentor** (ô Mentor ở thẻ Thời hạn, biên nhận). `A.startMentor()`. Mua Mentor riêng vẫn tính từ ngày mua.
+- **Quà:** buổi Mentor định hướng cộng vào Mentor theo buổi; module quà (`S.giftMods`) là module đầu tiên học viên chọn có giá 0đ (hộp Mua thêm tab Module, ô Module có nút Chọn module).
+- **Module:** thêm giá cả bộ `A.MODULE_ALL` (790.000đ, admin › Giá module & tài khoản mẫu), lựa chọn "Cả 6 module" trong hộp Mua thêm khi chưa có module nào.
+- **Early bird:** thêm `EARLY.priceFull` (giá Trọn bộ; để trống = giá thường), `{giatb}` trong chữ. Không áp cho gói có Mentor, gia hạn, nâng cấp.
+- **Hộp Mua thêm giữ bố cục cố định:** lúc mở đo chiều cao lớn nhất của mọi tab / lựa chọn, khung nội dung giữ chiều cao đó, ô tổng tiền dồn đáy, đổi tab hay đổi lựa chọn không làm hộp nhảy (anh góp ý 15/12). Giá gạch nằm trên giá mới để chữ gói không bị ép trên điện thoại.
+- **Bản nháp / xuất bản cũ:** `A.contentFill` tự đổi `APP_PLANS` cũ (không có Trọn bộ) sang bảng mới, giữ giá Khóa lẻ đã sửa; `UPSELL` cũ (có `pct`) lấy lại chữ mới.
+- **Admin:** Gói & giá › Gói học trên app (bật Trọn bộ, tháng Mentor, quà), Gợi ý & nâng lên Trọn bộ, Early bird (thêm Giá Trọn bộ), Giá module (thêm Giá cả bộ module); Chữ trên giao diện › Chính sách đổi khóa. Tour quản trị, Sổ tay bằng ảnh (chụp lại trang Khóa học, Thanh toán, Đổi giá, Gợi ý) đã cập nhật.
+- **Tour app:** trang Khóa học: bước "Nâng lên Trọn bộ" (thẻ nâng cấp) và bước mới "Trọn bộ cả lộ trình".
+- **Dữ liệu mẫu:** khóa VSTEP B2 của tài khoản mẫu đổi thành gói 6 tháng (490.000đ) để giá nâng cấp mẫu hợp lý (1.290.000 − 980.000 = 310.000đ).
+- **Website giới thiệu:** cần làm theo cùng dữ liệu (3 thẻ: Khóa lẻ, Trọn bộ, Trọn bộ + Mentor; nút Chưa chắc, cần tư vấn).

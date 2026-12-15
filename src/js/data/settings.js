@@ -90,7 +90,8 @@
   A.UI_TEXT = {
     heroTitle: 'Hôm nay học gì nào?',
     heroNote: 'Mỗi buổi khoảng 45 phút, gồm nhiều hoạt động ngắn làm lần lượt.',
-    bestLabel: 'Nên chọn'
+    bestLabel: 'Nên chọn',
+    swapNote: 'Chọn nhầm bậc? Được đổi sang khóa khác cùng giá trong 7 ngày đầu, nếu chưa học quá 3 buổi.'
   };
 
   /* Tour hướng dẫn dùng app (src/js/tour.js). page: trang có tour (A.TOUR_PAGES): tour Trang chủ là tour chính, tự chạy lần đầu vào app;
@@ -109,7 +110,8 @@
 
     { page: 'courses', at: 'owned', title: 'Khóa của bạn', text: 'Mỗi thẻ là một khóa bạn đã có, kèm tiến độ. Bấm Vào khóa học để học tiếp.', mood: 'ok', on: true },
     { page: 'courses', at: 'early', title: 'Early bird', text: 'Dải này chỉ hiện trong thời gian ưu đãi chung của trung tâm. Đồng hồ cho biết còn bao lâu, mua mới trong lúc này là được giá ưu đãi.', mood: 'combo', on: true },
-    { page: 'courses', at: 'upsell', title: 'Ưu đãi mua thêm', text: 'Thẻ viền đỏ nét đứt là khóa bạn chưa mua. Đã có khóa nên bạn được giá ưu đãi khi học thêm khóa này.', mood: 'combo', on: true },
+    { page: 'courses', at: 'upsell', title: 'Nâng lên Trọn bộ', text: 'Thẻ viền đỏ nét đứt mời bạn nâng lên Trọn bộ cả lộ trình. Số tiền đã trả cho khóa lẻ được trừ vào giá, mọi khóa dùng chung một hạn.', mood: 'combo', on: true },
+    { page: 'courses', at: 'bundle', title: 'Trọn bộ cả lộ trình', text: 'Học cả lộ trình một kỳ thi thì mua Trọn bộ: mở mọi khóa một lần, một hạn chung, rẻ hơn mua lẻ từng khóa.', mood: 'think', on: true },
     { page: 'courses', at: 'reco', title: 'Khóa gợi ý', text: 'Khóa có nhãn Gợi ý là bước tiếp theo để bạn đi hết lộ trình. Bấm để xem bài học và lộ trình của khóa.', mood: 'think', on: true },
 
     { page: 'course', at: 'sessions', title: 'Các buổi học', text: 'Mỗi buổi gồm vài phần ngắn. Mình gợi ý học lần lượt, đúng từ {pct}% rồi sang buổi sau. Muốn học trước thì bấm Mở trên thẻ buổi đó, khóa đã mua thì buổi nào cũng mở được.', mood: 'ok', on: true },

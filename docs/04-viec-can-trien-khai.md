@@ -36,6 +36,7 @@ Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tươn
 | 14 | Quản lý lịch thi | Công cụ cập nhật lịch thi định kỳ (nhập tay có người duyệt, ghi nguồn); tự ẩn đợt hết hạn nộp | `src/js/data/examreg.js`, admin mục Lịch thi |
 | 15 | Báo cáo cho trung tâm | Bảng điều khiển: học viên hoạt động, tỉ lệ hoàn thành buổi, điểm yếu theo dạng câu, doanh thu, phản ánh tồn | `admin.js` (Bảng điều khiển hiện đọc dữ liệu một máy) |
 | 15b | Early bird phía máy chủ | Hiện app tự tính giá Early bird theo đồng hồ của máy người mua (`A.early`, `A.orderCalc`). Khi nối thanh toán thật, máy chủ phải tự kiểm khung giờ `A.EARLY` (giờ máy chủ), giới hạn mỗi tài khoản một lần mỗi khóa và ghi đơn 0đ để chống chỉnh giờ máy hay mở nhiều tài khoản. | `src/js/account.js` (`A.early`), `src/js/views/checkout.js` |
+| 15c | Trọn bộ, nâng cấp, quà tặng phía máy chủ | App tự tính giá nâng cấp (`A.bundleQuote`: giá Trọn bộ trừ số đã trả cho khóa lẻ còn hạn cùng kỳ thi), mở cả lộ trình, quà (buổi Mentor, module), Mentor chờ bắt đầu (`S.mentor.pend`) ngay trên trình duyệt. Khi có máy chủ: tính lại giá nâng cấp từ đơn đã thanh toán thật, cấp quyền cả lộ trình với một hạn chung, lưu quà và Mentor chờ trong tài khoản; kiểm hạn 6 tháng của buổi Mentor; quy trình đổi khóa trong 7 ngày (chưa học quá 3 buổi) cho nhân viên | `account.js`, `checkout.js` |
 
 ## P2: Chất lượng học và thi
 

@@ -35,14 +35,15 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
         .map((s) => s.sel || s.at).filter((at) => ![...document.querySelectorAll(/^[\w-]+$/.test(at) ? `[data-tour-at="${at}"]` : at)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0)), [pg, ONLY_WIDE]);
       check(!miss.length, `tour ${pg} ${vp.width}px: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
     }
-    /* Ưu đãi khóa thêm (A.UPSELL): thẻ mời ở trang Khóa học, bấm mua ra trang thanh toán với giá đã giảm */
+    /* Nâng lên Trọn bộ (A.UPSELL): thẻ mời ở trang Khóa học, bấm ra trang thanh toán với giá Trọn bộ trừ phần đã trả cho khóa lẻ cùng kỳ thi */
     await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc'); await p.waitForTimeout(350);
-    const up = await p.evaluate(() => { const U = window.App.upsell(), P = window.App.coursePlans()[0]; return U && { id: U.c.id, want: window.App.money(U.price(P.price)), mini: document.querySelectorAll('.course-card.mini.owned').length, card: !!document.querySelector(`.course-card.offer [data-checkout="${U.c.id}"]`) }; });
-    check(up && up.card && up.mini > 0, `${vp.width}px ưu đãi khóa thêm: khóa đã sở hữu thu gọn + thẻ mời mua ${up ? up.id : '(không có)'}`);
+    const up = await p.evaluate(() => { const U = window.App.upsell(); return U && { id: U.c.id, want: window.App.money(U.quote.price), credit: U.quote.credit, mini: document.querySelectorAll('.course-card.mini.owned').length, card: !!document.querySelector(`.course-card.offer [data-checkout="${U.c.id}"]`), bundle: document.querySelectorAll('.course-card.bundle').length }; });
+    check(up && up.card && up.mini > 0 && up.credit > 0, `${vp.width}px nâng lên Trọn bộ: khóa đã sở hữu thu gọn + thẻ nâng cấp từ ${up ? up.id : '(không có)'}, trừ ${up ? up.credit : 0}`);
+    check(up && up.bundle > 0, `${vp.width}px thẻ Trọn bộ của kỳ thi chưa có khóa`);
     if (up && up.card) {
       await p.click('.course-card.offer [data-checkout]'); await p.waitForTimeout(400);
       const tot = await p.locator('.co-sumrow b').first().innerText();
-      check((await p.evaluate(() => location.hash)) === '#/thanh-toan/' + up.id && tot.trim() === up.want, `${vp.width}px ưu đãi khóa thêm: trang thanh toán tính giá giảm (${tot.trim()} = ${up.want})`);
+      check((await p.evaluate(() => location.hash)) === '#/thanh-toan/' + up.id && tot.trim() === up.want, `${vp.width}px nâng lên Trọn bộ: trang thanh toán tính đúng phần chênh lệch (${tot.trim()} = ${up.want})`);
     }
     /* Khung giá (có ưu đãi giá gạch + đếm ngược): nút không được đè lên chữ giá, chữ trong nút không bị cắt */
     if (up && up.id) {

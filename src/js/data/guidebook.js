@@ -58,7 +58,7 @@
       P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: khóa của bạn, ưu đãi, khóa gợi ý',
         'Khóa đã mua nằm trên cùng kèm tiến độ. Bên dưới là các khóa khác của lộ trình, có nhãn gợi ý và giá.', [
           I('Khóa của bạn', 'Mỗi thẻ một khóa đã sở hữu: mục tiêu, thang điểm, số buổi, hạn dùng và phần trăm đã học. Bấm Vào khóa học để học tiếp.', 'owned'),
-          I('Ưu đãi mua thêm', 'Thẻ viền đỏ nét đứt là khóa bạn chưa mua nhưng được giá ưu đãi vì đã có khóa. Đồng hồ đếm ngược là thời gian còn ưu đãi.', 'upsell'),
+          I('Nâng lên Trọn bộ', 'Thẻ viền đỏ nét đứt mời bạn nâng lên Trọn bộ cả lộ trình. Số tiền đã trả cho khóa lẻ được trừ vào giá.', 'upsell'),
           I('Lọc theo kỳ thi', 'Xem tất cả, chỉ VSTEP hoặc chỉ APTIS.', 'css:.filters'),
           I('Khóa gợi ý', 'Khóa có nhãn Gợi ý là bước tiếp theo trong lộ trình của bạn.', 'reco'),
           I('Thêm vào giỏ, Mua ngay', 'Nút giỏ hàng để gom nhiều khóa rồi thanh toán một lần. Mua ngay đi thẳng tới trang thanh toán.', 'text:Mua ngay')
@@ -238,7 +238,7 @@
         ], 'Nhận danh hiệu mới, bạn có thể chia sẻ ảnh danh hiệu với bạn bè.', '#/ho-so/danh-hieu'),
       P(H, 'Hồ sơ và mua khóa', 'thanh-toan', 'Mua khóa và thanh toán',
         'Chọn gói, nhập mã giới thiệu nếu có, chọn cách thanh toán. Đơn chuyển khoản có mã QR điền sẵn số tiền và nội dung.', [
-          I('Chọn gói', 'App Tự học 6 hoặc 12 tháng, hoặc Combo có Mentor. Nhãn Nên chọn là gói lợi nhất.', 'text:App Tự học 12 tháng'),
+          I('Chọn gói', 'Chỉ khóa này (Khóa lẻ 6 hoặc 12 tháng) hay cả lộ trình (Trọn bộ, có thể kèm Mentor). Nhãn Nên chọn là gói lợi nhất.', 'text:Khóa lẻ 12 tháng'),
           I('Người mua', 'Thông tin tài khoản dùng cho đơn. Bấm Sửa nếu cần đổi.', 'text:Người mua'),
           I('Mã giới thiệu', 'Nhập mã rồi bấm Áp dụng, tổng tiền giảm ngay.', 'text:Mã giới thiệu'),
           I('Cách thanh toán', 'Chuyển khoản, ví điện tử.', 'text:Thanh toán bằng'),
@@ -339,14 +339,14 @@
       P(Q, 'Soạn nội dung', 'thong-tin-khoa', 'Sửa thông tin khóa, giới thiệu khóa, từ vựng, module',
         'Khi đổi tên khóa, ảnh bìa, mô tả, danh sách từ, bài module.', [
           I('Chọn mục', 'Thông tin khóa & kỳ thi, Từ vựng, Module luyện kỹ năng trên menu.', 'm-COURSES'),
-          I('Các khóa', 'Bấm một khóa để đổi ảnh bìa, mô tả. Giá khóa lấy theo Gói App tự học.', 'ed-row'),
+          I('Các khóa', 'Bấm một khóa để đổi ảnh bìa, mô tả. Giá khóa lấy theo Gói học trên app.', 'ed-row'),
           I('Giới thiệu khóa', 'Dành cho ai, trọng tâm, học xong làm được gì.', 'm-COURSE_INFO')
         ], 'Lưu xong mở app để xem trước rồi mới xuất bản.', '#/khoa-hoc'),
 
       P(Q, 'Bán hàng và thanh toán', 'doi-gia', 'Đổi giá gói học',
-        'Mua khóa là mua một gói App 6 hoặc 12 tháng cho khóa đó.', [
-          I('Các gói', 'Bấm gói để đổi tên, giá, số tháng, dòng mô tả dưới giá.', 'ed-row'),
-          I('Thêm gói', 'Gói có số tháng Mentor là gói Combo Toàn diện.', 'ed-add'),
+        'Khóa lẻ 6 / 12 tháng cho 1 khóa (cũng là giá gia hạn), Trọn bộ cho cả lộ trình kỳ thi.', [
+          I('Các gói', 'Bấm gói để đổi tên, giá, số tháng, quà tặng, dòng mô tả dưới giá.', 'ed-row'),
+          I('Thêm gói', 'Bật Trọn bộ để gói mở cả lộ trình; điền Tháng Mentor để gói kèm Mentor.', 'ed-add'),
           I('Giá khác', 'Giá Mentor ở mục Mentor; giá module, mức giảm khi mua nhiều ở Giá module & tài khoản mẫu.', 'm-APP_PLANS')
         ], 'Sau khi lưu, mở app xem trang thanh toán rồi xuất bản.', '#/goi-app'),
       P(Q, 'Bán hàng và thanh toán', 'ma-gioi-thieu', 'Tạo mã giới thiệu',
@@ -354,13 +354,12 @@
           I('Các mã', 'Giảm % tính trên tổng đơn (100 là miễn phí), Giảm thêm là số tiền trừ thêm, Hạn dùng dạng năm-tháng-ngày.', 'ed-row'),
           I('Tạo mã mới', 'Bấm Thêm, điền mã, mức giảm, bật Đang nhận mã.', 'ed-add')
         ], 'Muốn ngừng một mã thì tắt chứ không xóa, để còn tra đơn cũ.', '#/ma-gioi-thieu'),
-      P(Q, 'Bán hàng và thanh toán', 'uu-dai', 'Đổi gợi ý và ưu đãi mua thêm khóa',
-        'Mời học viên đã có khóa học thêm khóa tiếp theo với giá ưu đãi, và gợi ý khóa nên học.', [
-          I('Mức giảm', 'Phần trăm giảm trên giá gói App tự học. 50 là trả một nửa.', 'css:.ad-f:has([data-p=\'UPSELL:["pct"]\'])'),
-          I('Khóa mời mua', 'Tự chọn là khóa tiếp theo trong lộ trình của học viên.', 'css:.ad-f:has([data-p=\'UPSELL:["course"]\'])'),
-          I('Đồng hồ đếm ngược', 'Số giờ ưu đãi tính từ lần đầu học viên thấy thẻ; hoặc ngày kết thúc chung.', 'css:.ad-f:has([data-p=\'UPSELL:["hours"]\'])'),
+      P(Q, 'Bán hàng và thanh toán', 'uu-dai', 'Đổi gợi ý và thẻ nâng lên Trọn bộ',
+        'Mời học viên có khóa lẻ nâng lên Trọn bộ (chỉ trả phần chênh lệch), và gợi ý khóa nên học.', [
+          I('Giảm thêm', 'Số tiền giảm thêm khi nâng cấp trong thời hạn. 0 là không giảm thêm, thẻ không có đồng hồ.', 'css:.ad-f:has([data-p=\'UPSELL:["off"]\'])'),
+          I('Đồng hồ đếm ngược', 'Số giờ của phần giảm thêm, tính từ lần đầu học viên thấy thẻ; hoặc ngày kết thúc chung.', 'css:.ad-f:has([data-p=\'UPSELL:["hours"]\'])'),
           I('Khóa gợi ý', 'Để trống là tự theo lộ trình; điền mã khóa để trung tâm tự chọn.', 'css:.ad-f:has([data-p=\'UPSELL:["reco"]\'])')
-        ], 'Tắt Đang mời mua để tạm ngừng ưu đãi.', '#/uu-dai-khoa-them'),
+        ], 'Tắt Đang mời nâng cấp để tạm ẩn thẻ.', '#/uu-dai-khoa-them'),
       P(Q, 'Bán hàng và thanh toán', 'tai-khoan-nhan-tien', 'Cài tài khoản nhận tiền',
         'Trước khi mở bán thật.', [
           I('Tài khoản nhận tiền', 'Ngân hàng, số tài khoản, chủ tài khoản: điền đủ thì app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'css:.ad-f:has([data-p=\'PAYMENT:["bankName"]\'])'),

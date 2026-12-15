@@ -77,8 +77,8 @@
     C('payment', `.ad-tbl-wrap[data-key="PAYMENT"]`, 'Cách thanh toán', 'Các cách hiện ở trang thanh toán. Tắt Đang dùng để ẩn một cách, mũi tên để đổi thứ tự.', 'think'),
 
     /* Gói & giá */
-    S('plans', 'ed-row', 'Gói bán khóa học', 'Mua khóa là mua một gói App 6 hoặc 12 tháng. Bấm gói để đổi tên, giá, số tháng, dòng mô tả dưới giá.', 'hi'),
-    S('plans', 'ed-add', 'Thêm gói', 'Thêm gói mới từ khung gói đầu. Gói có số tháng Mentor là gói Combo Toàn diện.', 'think'),
+    S('plans', 'ed-row', 'Gói học trên app', 'Khóa lẻ 6 / 12 tháng cho 1 khóa (cũng là giá gia hạn), Trọn bộ cho cả lộ trình kỳ thi, Trọn bộ kèm Mentor. Bấm gói để đổi tên, giá, số tháng, quà tặng.', 'hi'),
+    S('plans', 'ed-add', 'Thêm gói', 'Thêm gói mới từ khung gói đầu. Bật Trọn bộ để gói mở cả lộ trình; điền Tháng Mentor để gói kèm Mentor.', 'think'),
 
     /* Mã giới thiệu */
     S('promos', 'ed-row', 'Mã giới thiệu', 'Mã học viên nhập ở trang thanh toán, không phân biệt hoa thường. Giảm % tính trên tổng đơn (100 = miễn phí), Giảm thêm là số tiền trừ thêm, Hạn dùng dạng năm-tháng-ngày.', 'hi'),
@@ -87,14 +87,14 @@
     /* Early bird */
     C('early', F('EARLY', ['start']), 'Giờ bắt đầu', 'Năm-tháng-ngày giờ:phút theo giờ Việt Nam, giống nhau cho mọi người. Tới giờ này dải Early bird tự hiện trong app và trên website.', 'hi'),
     C('early', F('EARLY', ['hours']), 'Diễn ra bao lâu', 'Số giờ ưu đãi. Hết giờ thì dải tự ẩn, trang thanh toán về giá thường.', 'think'),
-    C('early', F('EARLY', ['price']), 'Giá ưu đãi', 'Giá mỗi gói App tự học khi mua mới trong thời gian ưu đãi. 0 là miễn phí, đơn 0đ bỏ qua bước thanh toán.'),
+    C('early', F('EARLY', ['price']), 'Giá Khóa lẻ', 'Giá Khóa lẻ khi mua mới trong thời gian ưu đãi. 0 là miễn phí, đơn 0đ bỏ qua bước thanh toán.'),
+    C('early', F('EARLY', ['priceFull']), 'Giá Trọn bộ', 'Giá Trọn bộ khi mua mới trong thời gian ưu đãi. Để trống thì Trọn bộ giữ giá thường.', 'think'),
 
-    /* Ưu đãi khóa thêm */
-    C('upsell', F('UPSELL', ['pct']), 'Mức giảm', 'Phần trăm giảm trên giá gói App tự học khi học viên đã có khóa mua thêm khóa được mời. 50 là trả một nửa.', 'hi'),
-    C('upsell', F('UPSELL', ['course']), 'Khóa mời mua', 'Để Tự chọn thì app lấy khóa tiếp theo trong lộ trình của học viên (vd. đã có B1, B2 thì mời Luyện đề). Chọn một khóa cụ thể để mời mọi người cùng một khóa.', 'think'),
-    C('upsell', F('UPSELL', ['hours']), 'Đồng hồ đếm ngược', 'Số giờ ưu đãi còn hiệu lực, tính từ lần đầu học viên thấy thẻ. Hết giờ thì thẻ ẩn, không giảm nữa. Muốn mọi người cùng hạn thì điền ngày kết thúc ở ô dưới.', 'think'),
+    /* Nâng lên Trọn bộ */
+    C('upsell', F('UPSELL', ['off']), 'Giảm thêm', 'Học viên có khóa lẻ nâng lên Trọn bộ chỉ trả phần chênh lệch. Điền số tiền ở đây nếu muốn giảm thêm trong một thời hạn; 0 là không giảm thêm, thẻ không có đồng hồ.', 'hi'),
+    C('upsell', F('UPSELL', ['hours']), 'Đồng hồ đếm ngược', 'Phần giảm thêm còn bao nhiêu giờ, tính từ lần đầu học viên thấy thẻ. Hết giờ thì hết phần giảm thêm, vẫn nâng cấp được với giá chênh lệch. Muốn mọi người cùng hạn thì điền ngày kết thúc ở ô dưới.', 'think'),
     C('upsell', F('UPSELL', ['reco']), 'Khóa gợi ý', 'Để trống thì mục Khóa học khác tự đưa các khóa còn lại trong lộ trình lên đầu, kèm lý do. Điền mã khóa để trung tâm tự chọn khóa gợi ý.', 'think'),
-    C('upsell', F('UPSELL', ['text']), 'Lời mời trên thẻ', 'Câu ngắn hiện trên thẻ ưu đãi ở trang Khóa học. {khoa} là tên khóa, {pct} là mức giảm.'),
+    C('upsell', F('UPSELL', ['text']), 'Lời mời trên thẻ', 'Câu ngắn hiện trên thẻ nâng cấp ở trang Khóa học. {khoa} là các khóa đã có, {tronbo} là tên Trọn bộ, {gia} là giá phải trả.'),
 
     /* Bạn đồng hành: một bé */
     C('buddy', `.ad-f:has([data-p$='"color"]'])`, 'Màu chính của bé', 'Màu tên và thẻ của bé trong bài học.', 'hi'),
@@ -107,7 +107,7 @@
     S('examsessions', 'ed-add', 'Thêm đợt thi', 'Thêm đợt mới khi đơn vị tổ chức công bố lịch. Hạn nộp để trống nếu chưa công bố. Lệ phí và địa chỉ sửa ở mục Đơn vị tổ chức thi.', 'think'),
 
     /* Khóa học */
-    S('courses', 'ed-row', 'Các khóa học', 'Tên, kỳ thi, mục tiêu, số buổi của từng khóa ở trang Khóa học. Bấm khóa để đổi ảnh bìa, mô tả. Giá khóa lấy theo Gói App tự học.', 'hi'),
+    S('courses', 'ed-row', 'Các khóa học', 'Tên, kỳ thi, mục tiêu, số buổi của từng khóa ở trang Khóa học. Bấm khóa để đổi ảnh bìa, mô tả. Giá khóa lấy theo Gói học trên app.', 'hi'),
     S('courses', 'm-COURSE_INFO', 'Trang giới thiệu khóa', 'Dành cho ai, trọng tâm, học xong làm được gì: sửa ở mục Giới thiệu khóa. Nội dung từng buổi soạn trong trình soạn.', 'think'),
 
     /* Tour, mẹo, hướng dẫn quản trị */
@@ -159,11 +159,11 @@
     G('Soạn nội dung', 'Sửa thông tin khóa, giới thiệu khóa, từ vựng, module', 'Khi đổi tên khóa, ảnh bìa, mô tả, danh sách từ, bài module.', [
       'Chọn mục trong menu (Thông tin khóa & kỳ thi, Từ vựng, Module luyện kỹ năng).', 'Bấm dòng cần sửa, sửa vào ô.', 'Bấm Lưu thay đổi ở thanh dưới.', 'Mở app để xem trước.'], '#/khoa-hoc', 'courses'),
     G('Bán hàng & thanh toán', 'Đổi giá gói học', 'Khi trung tâm đổi bảng giá.', [
-      'Mở Gói & giá › Gói App tự học.', 'Bấm gói, sửa Giá và dòng mô tả dưới giá (vd. giá mỗi tháng, tiết kiệm bao nhiêu).', 'Giá Mentor ở mục Mentor; giá module và mức giảm khi mua nhiều ở Giá module & tài khoản mẫu.', 'Lưu, mở app xem trang thanh toán, rồi xuất bản.'], '#/goi-app', 'plans'),
+      'Mở Gói & giá › Gói học trên app.', 'Bấm gói, sửa Giá và dòng mô tả dưới giá (vd. giá mỗi tháng, tiết kiệm bao nhiêu).', 'Giá Mentor ở mục Mentor; giá module và mức giảm khi mua nhiều ở Giá module & tài khoản mẫu.', 'Lưu, mở app xem trang thanh toán, rồi xuất bản.'], '#/goi-app', 'plans'),
     G('Bán hàng & thanh toán', 'Tạo mã giới thiệu', 'Khi chạy ưu đãi hoặc cho học viên nội bộ.', [
       'Mở Gói & giá › Mã giới thiệu, bấm Thêm mã.', 'Điền mã, tên, Giảm % hoặc Giảm thêm (số tiền), Hạn dùng.', 'Bật Đang nhận mã. Muốn ngừng thì tắt, không cần xóa.', 'Lưu và xuất bản.'], '#/ma-gioi-thieu', 'promos'),
-    G('Bán hàng & thanh toán', 'Đổi gợi ý và ưu đãi mua thêm khóa', 'Khi đổi khóa gợi ý, mức giảm cho học viên đã có khóa, khóa được mời, hoặc tạm ngừng ưu đãi.', [
-      'Mở Gói & giá › Gợi ý & ưu đãi khóa thêm.', 'Khóa gợi ý: để trống là tự theo lộ trình, hoặc điền mã khóa trung tâm muốn gợi ý.', 'Sửa Mức giảm (%), chọn Khóa mời mua (Tự chọn = khóa tiếp theo trong lộ trình).', 'Đặt thời gian đếm ngược (số giờ từ lần đầu học viên thấy) hoặc ngày kết thúc chung.', 'Sửa nhãn, lời mời, chữ trên nút nếu cần. Tắt Đang mời mua để ẩn thẻ.', 'Lưu, mở app xem trang Khóa học và trang thanh toán, rồi xuất bản.'], '#/uu-dai-khoa-them', 'upsell'),
+    G('Bán hàng & thanh toán', 'Đổi gợi ý và thẻ nâng lên Trọn bộ', 'Khi đổi khóa gợi ý, chạy giảm thêm cho học viên nâng cấp, hoặc tạm ẩn thẻ nâng cấp.', [
+      'Mở Gói & giá › Gợi ý & nâng lên Trọn bộ.', 'Khóa gợi ý: để trống là tự theo lộ trình, hoặc điền mã khóa trung tâm muốn gợi ý.', 'Giá nâng cấp tự tính: giá Trọn bộ trừ số học viên đã trả cho khóa lẻ cùng kỳ thi. Muốn giảm thêm thì điền Giảm thêm (đồng).', 'Có giảm thêm thì đặt số giờ đếm ngược (từ lần đầu học viên thấy) hoặc ngày kết thúc chung.', 'Sửa nhãn, lời mời, chữ trên nút nếu cần. Tắt Đang mời nâng cấp để ẩn thẻ.', 'Lưu, mở app xem trang Khóa học và trang thanh toán, rồi xuất bản.'], '#/uu-dai-khoa-them', 'upsell'),
     G('Bán hàng & thanh toán', 'Cài tài khoản nhận tiền', 'Trước khi mở bán thật.', [
       'Mở Cài đặt app › Thanh toán.', 'Điền ngân hàng, số tài khoản, tên chủ tài khoản: app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'Đặt tiền tố nội dung chuyển khoản và số phút giữ đơn.', 'Tắt các cách thanh toán chưa dùng (MoMo, ZaloPay, VNPay).', 'Lưu, xuất bản, rồi thử một đơn trên app.'], '#/thanh-toan', 'payment'),
     G('Học viên & kỳ thi', 'Xử lý phản ánh của học viên', 'Mỗi ngày, khi menu Phản ánh có số đỏ.', [
@@ -263,10 +263,10 @@
     'soan-tt': { name: 'Trình soạn: Thi thử', re: /^#\/soan\/thi-thu/, go: () => '#/soan/thi-thu/0' },
     rules: { name: 'Quy tắc học & điểm XP', re: R('quy-tac-hoc'), go: () => '#/quy-tac-hoc' },
     payment: { name: 'Thanh toán', re: R('thanh-toan'), go: () => '#/thanh-toan' },
-    plans: { name: 'Gói App tự học', re: R('goi-app'), go: () => '#/goi-app' },
+    plans: { name: 'Gói học trên app', re: R('goi-app'), go: () => '#/goi-app' },
     promos: { name: 'Mã giới thiệu', re: R('ma-gioi-thieu'), go: () => '#/ma-gioi-thieu' },
     early: { name: 'Early bird', re: R('early-bird'), go: () => '#/early-bird' },
-    upsell: { name: 'Gợi ý & ưu đãi khóa thêm', re: R('uu-dai-khoa-them'), go: () => '#/uu-dai-khoa-them' },
+    upsell: { name: 'Gợi ý & nâng lên Trọn bộ', re: R('uu-dai-khoa-them'), go: () => '#/uu-dai-khoa-them' },
     buddy: { name: 'Một bé đồng hành', re: /^#\/ban-dong-hanh\/~[^/]+$/, go: () => '#/ban-dong-hanh/~cam' },
     examsessions: { name: 'Lịch thi', re: R('lich-thi'), go: () => '#/lich-thi' },
     courses: { name: 'Khóa học (thông tin khóa)', re: R('khoa-hoc'), go: () => '#/khoa-hoc' },
