@@ -233,7 +233,7 @@ function mqIsMentor(p) {
 /* Học viên chỉ thấy đầy đủ dòng của mình; người khác chỉ còn trạng thái, phòng, giờ (để đếm người chờ, ước tính giờ vào) */
 function mqView(S, owner, all) {
   /* Admin thấy sid (mã học viên rút gọn, để gộp các lượt của cùng một người); học viên không thấy ghi chú, đánh giá, nhãn riêng của Mentor */
-  var strip = function (x) { var o = JSON.parse(JSON.stringify(x)); var me = !!owner && o.owner === owner; if (all && o.owner) o.sid = String(o.owner).slice(0, 12); delete o.owner; if (!all) { delete o.note; delete o.rate; delete o.tags; delete o.zc; } o.me = me; return o; };
+  var strip = function (x) { var o = JSON.parse(JSON.stringify(x)); var me = !!owner && o.owner === owner; if (all && o.owner) o.sid = String(o.owner).slice(0, 12); delete o.owner; if (!all) { delete o.note; delete o.rate; delete o.tags; delete o.zc; delete o.prof; } o.me = me; return o; };
   var mine = function (x) { return all || (owner && x.owner === owner); };
   return {
     day: S.day,

@@ -546,6 +546,13 @@
         bar.innerHTML = `<span class="mq-cb-ic">${A.icon.bell(20)}</span><span class="mq-cb-tx"><b>${A.esc(tx('cbTitle'))}</b><small>${A.esc(tx('cbSub', { room: roomLabel(r), s: left, n: e.calls, m: +cfg().maxCalls || 2 }))}</small></span><button class="btn btn-sm b-r" data-mqal="go">${A.esc(tx('cbBtn'))}</button>`;
       } else if (bar) { bar.remove(); bar = null; }
     } else { closePop(); unflash(); if (bar) { bar.remove(); bar = null; } }
+    /* Mentor vừa gửi lời dặn hoặc tài liệu: báo một lần (lần đầu chỉ ghi mốc, không báo việc cũ) */
+    try {
+      const got = d.list.concat(d.hist).filter((x) => x.me && x.noteAt && (x.tip || (x.docs || []).length)), top = got.reduce((m, x) => (x.noteAt > m.noteAt ? x : m), { noteAt: 0 });
+      const seen = +localStorage.getItem('itts-mq-tipseen') || 0;
+      if (top.noteAt > seen) { localStorage.setItem('itts-mq-tipseen', top.noteAt); if (seen) A.toast(tx('tipNew', { who: top.noteBy || 'Mentor' })); }
+      else if (!seen) localStorage.setItem('itts-mq-tipseen', 1);
+    } catch (x) { /* bỏ qua */ }
     if (onPage && autoGo) { const b = document.querySelector('[data-mqa="enter"]'); if (b) { autoGo = false; b.click(); } else if (!e || e.status !== 'call') autoGo = false; }
     if (onPage && A.curView && A.curView() && A.curView().tickMq) A.curView().tickMq(d);
   };
