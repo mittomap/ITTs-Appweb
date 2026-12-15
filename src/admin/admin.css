@@ -233,3 +233,10 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
   .ad-tbl[data-tour-at="mq-turns"] td:nth-child(5)::before{content:'Cộng bù'}
   .ad-tbl[data-tour-at^="mq-"] textarea,.ad-tbl[data-tour-at^="mq-"] .ad-in{width:100%;max-width:100%}
 }
+/* Điều hành phiên Mentor: Zoom bên trái, phòng và người kế tiếp bên phải */
+.mqh-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:16px;align-items:start;margin-top:12px}
+.mqh-z,.mqh-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.mqh-zslot{min-height:360px;border-radius:14px;overflow:hidden;background:#111;border:1px solid var(--line, #e5e7eb)}
+.mqh-zhost{width:100%;min-height:360px}
+.mqh-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+@media (max-width:900px){.mqh-grid{grid-template-columns:1fr}}

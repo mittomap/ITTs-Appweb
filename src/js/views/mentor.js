@@ -109,23 +109,20 @@
     const form = (live, d) => {
       const R = A.mq.right(), sk = C().skills || [], est = live ? A.mq.estimate(d, null, F.want || '') : null;
       const use = !live ? (R.text ? '' : H('fTrial', { n: A.mq.freeLeft() })) : R.unl ? H('fUnl', { n: R.M.uLeft }) : H(A.store && (A.store.get().mentor || {}).day === A.mq.today() ? 'fUsed' : 'fFirst', { n: R.left });
+      /* Gọn: chỉ ô câu hỏi (xếp hàng gặp Zoom thì không bắt buộc), nút đính kèm nhỏ; chọn kỹ năng chỉ hiện khi admin bật (askSkill) */
       return `<div class="stack mq-form">
-        <div class="field"><span class="mq-lb" id="mq-sk-l">${H('fSkill')}</span><div class="filters mq-sk" role="group" aria-labelledby="mq-sk-l">${sk.map((s) => `<button type="button" data-mqsk="${esc(s)}" aria-pressed="${F.skill === s}">${esc(s)}</button>`).join('')}</div></div>
+        ${C().askSkill && sk.length ? `<div class="field"><span class="mq-lb" id="mq-sk-l">${H('fSkill')}</span><div class="filters mq-sk" role="group" aria-labelledby="mq-sk-l">${sk.map((s) => `<button type="button" data-mqsk="${esc(s)}" aria-pressed="${F.skill === s}">${esc(s)}</button>`).join('')}</div></div>` : ''}
         ${live && !editing ? roomPick(d) : ''}
-        <div class="field"><label for="mq-text">${H('fText')}</label><textarea id="mq-text" data-mq="text" rows="4" maxlength="800" placeholder="${esc(C().askPh || '')}">${esc(F.text)}</textarea></div>
-        <div class="field"><span class="mq-lb">${H('fFiles')} <small class="muted">${H('fFilesHint')}</small></span>
+        <div class="field"><label for="mq-text">${H(live ? 'fTextLive' : 'fText')}</label><textarea id="mq-text" data-mq="text" rows="3" maxlength="800" placeholder="${esc(C().askPh || '')}">${esc(F.text)}</textarea>
           <div class="mq-att">${F.files.map((f, i) => `<span class="mq-file">${icon.clip(13)} ${esc(f.name)} <small class="muted">${kb(f.size)}</small><button type="button" class="ib mq-fx" data-mqrm="${i}" aria-label="Bỏ tệp ${esc(f.name)}">${icon.x(14)}</button></span>`).join('')}
-          ${F.files.length < 3 ? `<label class="btn btn-sm b-o mq-pick">${icon.clip(16)} ${H('fPick')}<input type="file" class="vh" data-mqfile multiple accept="image/*,.pdf,.doc,.docx"></label>` : ''}</div></div>
+          ${F.files.length < 3 ? `<label class="btn btn-sm b-o mq-pick" title="${esc(T('fFilesHint'))}">${icon.clip(16)} ${H('fPick')}<input type="file" class="vh" data-mqfile multiple accept="image/*,.pdf,.doc,.docx"></label>` : ''}</div></div>
         ${live && !editing ? devCard() : ''}
         ${err ? `<p class="mq-err" role="alert">${esc(err)}</p>` : ''}
         <div class="row mq-go">${use ? `<span class="muted mq-use">${use}</span>` : '<span></span>'}${editing ? `<span class="row" style="gap:8px"><button class="btn b-o" data-mqa="cancelEdit">${H('fCancel')}</button><button class="btn b-r" data-mqa="saveEdit">${H('fSave')}</button></span>`
           : live ? `<button class="btn b-r" data-mqa="join">${icon.users(18)} ${H('fJoin')}<span data-mq-jest>${est ? ` · ${est.mins ? H('rWait', { n: est.mins }) : H('wNow')}` : ''}</span></button>` : `<button class="btn b-r" data-mqa="ask">${icon.chat(18)} ${H(R.text ? 'fAsk' : 'bTrial')}</button>`}</div></div>`;
     };
-    const check = () => {
-      if (!F.skill) return T('eSkill');
-      if (F.text.trim().length < 10) return T('eText');
-      return '';
-    };
+    /* Xếp hàng gặp Zoom: câu hỏi không bắt buộc (hỏi trực tiếp trong phòng). Gửi bằng chữ: cần viết câu hỏi */
+    const check = (live) => (!live && F.text.trim().length < 10 ? T('eText') : '');
 
     /* ---------- Thẻ chính theo trạng thái ---------- */
     const notice = (d) => {
@@ -145,27 +142,24 @@
           <p class="muted">${H('wHow', { s: +C().callSecs || 60, n: +C().maxCalls || 2 })}</p></div></div>
         ${late ? `<div class="mq-warn">${icon.clock(16)} <span>${H('wLate', { time: A.mq.hm(S.end), next: A.mq.nextTxt() })}</span></div>` : ''}
         ${A.mq.rooms().length > 1 ? `<p class="mq-wantnow">${icon.video(16)} <span>${H('wRoom', { room: '\u0000' }).replace('\u0000', '<b>' + esc(wantLabel(e.want)) + '</b>')}${e.moved ? ' · ' + H('wMoved') : ''}</span></p>` : ''}
-        <div class="mq-q"><span class="tag t-blu">${esc(e.skill)}</span>${A.mq.ctxHTML(e.ctx)}<p>${esc(e.text)}</p>${files(e.files)}</div>
+        <div class="mq-q">${e.skill && e.skill !== T('skillAny') ? `<span class="tag t-blu">${esc(e.skill)}</span>` : ''}${A.mq.ctxHTML(e.ctx)}<p>${esc(e.text)}</p>${files(e.files)}</div>
         ${devCard()}
         <div class="row" style="justify-content:flex-start;gap:8px"><button class="btn b-o btn-sm" data-mqa="edit">${icon.pen(16)} ${H('bEditQ')}</button>${A.mq.rooms().length > 1 && !e.moved ? `<button class="btn b-o btn-sm" data-mqa="move" data-tour-at="mq-move">${H('bMove')}</button>` : ''}<button class="btn b-o btn-sm" data-mqa="leave">${H('bLeave')}</button></div></section>`;
     };
-    /* Kiểm tra mic, camera, thông báo trước khi tới lượt: trạng thái từng mục, cách bật lại khi bị chặn (máy tính, iPhone, Android) */
+    /* Mic, camera, thông báo: gọn 1 dòng. Đủ quyền thì chỉ 1 dòng tick; thiếu thì 1 dòng + nút Cho phép; bị chặn thì cách bật lại + link nhỏ Kiểm tra lại */
     const devCard = () => {
-      const D = A.mq.dev(), mob = A.mq.zoom.mobile();
-      const st = (v) => (v === 'ok' ? ['t-grn', icon.check(13), 'dOk'] : v === 'block' ? ['t-red', icon.x(13), 'dBlock'] : v === 'none' ? ['t-amb', '', 'dNone'] : v === 'na' ? ['t-gray', '', 'dNa'] : ['t-gray', '', 'dUnk']);
-      const chip = (lb, ic, v) => { const s = st(v); return `<span class="mq-dev-i">${ic} <b>${H(lb)}</b><span class="tag ${s[0]}">${s[1]} ${H(s[2])}</span></span>`; };
-      const bad = D.mic === 'block' || D.cam === 'block';
-      return `<section class="mq-dev" data-tour-at="mq-dev"><b class="mq-dev-h">${H('dTitle')}</b>
-        <p class="muted">${H('dText')}${mob ? ` ${H('dMobile')} <a href="https://zoom.us/download" target="_blank" rel="noopener">${H('dZoomApp')}</a>` : ''}</p>
-        <div class="mq-dev-l">${chip('dMic', icon.mic(16), D.mic)}${chip('dCam', icon.video(16), D.cam)}${chip('dNoti', icon.bell(16), D.noti)}</div>
-        ${bad ? `<div class="mq-warn" role="alert">${icon.lock(16)} <span>${H(A.mq.devHelp())}</span></div>` : D.mic === 'none' ? `<div class="mq-warn">${icon.micOff(16)} <span>${H('dNoneText')}</span></div>` : ''}
-        <div class="row" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-sm b-o" data-mqa="devCheck">${icon.mic(15)} ${H(D.mic ? 'dAgain' : 'dBtn')}</button>${D.noti === '' ? `<button type="button" class="btn btn-sm b-o" data-mqa="devNoti">${icon.bell(15)} ${H('dNotiBtn')}</button>` : ''}</div>
-        <small class="muted">${H(D.noti === 'ok' ? 'dNotiOk' : 'dSound')}</small></section>`;
+      const D = A.mq.dev(), mob = A.mq.zoom.mobile(), zapp = mob ? ` <a href="https://zoom.us/download" target="_blank" rel="noopener">${H('dZoomApp')}</a>` : '';
+      const okv = (v) => v === 'ok' || v === 'na';
+      const again = `<button type="button" class="mq-dev-a" data-mqa="devCheck">${H('dAgain')}</button>`;
+      if (D.mic === 'block' || D.cam === 'block') return `<div class="mq-dev bad" data-tour-at="mq-dev" role="alert">${icon.lock(16)} <span>${H(A.mq.devHelp())} ${again}</span></div>`;
+      if (D.mic === 'none') return `<div class="mq-dev bad" data-tour-at="mq-dev">${icon.micOff(16)} <span>${H('dNoneText')} ${again}</span></div>`;
+      if (okv(D.mic) && okv(D.cam)) return `<div class="mq-dev ok" data-tour-at="mq-dev">${icon.check(16)} <span>${H(okv(D.noti) ? 'dReady' : 'dReadyMc')}${zapp}</span>${okv(D.noti) || D.noti === 'block' ? '' : `<button type="button" class="mq-dev-a" data-mqa="devNoti">${H('dNotiBtn')}</button>`}</div>`;
+      return `<div class="mq-dev" data-tour-at="mq-dev">${icon.mic(16)} <span>${H('dNeed')}${zapp}</span><button type="button" class="btn btn-sm b-o" data-mqa="devAllow">${H('dAllow')}</button></div>`;
     };
     /* Xếp hàng: chưa kiểm thì hỏi quyền mic, camera ngay lúc bấm; mic bị chặn thì nhắc cách bật lại, vẫn cho xếp hàng */
     const devFirst = () => {
       const D = A.mq.dev();
-      const p = D.mic === 'ok' || D.mic === 'na' ? Promise.resolve(D) : A.mq.devCheck();
+      const p = (D.mic === 'ok' || D.mic === 'na' ? Promise.resolve(D) : A.mq.devCheck()).then((R) => { if (A.mq.dev().noti === '') A.mq.devNoti(); return R; });
       return p.then((R) => (R.mic !== 'block' && R.mic !== 'none' ? true : A.dialog({ cls: 'dlg-sm', art: A.cam('think', 64), title: T(R.mic === 'block' ? 'dBlkTitle' : 'dNone'), html: `<p class="muted">${H(R.mic === 'block' ? 'dBlkText' : 'dNoneText')}</p>${R.mic === 'block' ? `<p class="muted mq-dev-help">${H(A.mq.devHelp())}</p>` : ''}`, ok: T('dBlkOk'), cancel: T('dBlkNo') })));
     };
     const callCard = (e) => {
@@ -174,7 +168,7 @@
         <p class="muted">${H('cText', { s: '\u0000', n: +C().maxCalls || 2 }).replace('\u0000', `<b data-mq-cd>${Math.max(0, Math.ceil(left / 1000))}</b>`)}</p></div></div>
         <div class="row" style="justify-content:flex-start;gap:8px"><button class="btn b-r" data-mqa="enter"${joining ? ' disabled' : ''}>${icon.video(18)} ${H(joining ? 'cOpening' : 'cEnter')}</button><button class="btn b-o" data-mqa="leave">${H('bLeave')}</button></div></section>`;
     };
-    const qCard = (e) => `<section class="card pad mq-q"><div class="eyebrow">${H('qSent')}</div><span class="tag t-blu">${esc(e.skill)}</span>${A.mq.ctxHTML(e.ctx)}<p>${esc(e.text)}</p>${files(e.files)}</section>`;
+    const qCard = (e) => `<section class="card pad mq-q"><div class="eyebrow">${H('qSent')}</div>${e.skill && e.skill !== T('skillAny') ? `<span class="tag t-blu">${esc(e.skill)}</span>` : ''}${A.mq.ctxHTML(e.ctx)}<p>${esc(e.text)}</p>${files(e.files)}</section>`;
     const turnTag = (e) => { if (!e.inAt) return `<span class="mq-z-t">${icon.timer(15)} <span>${H('tEntering')}</span></span>`; const left = e.inAt + A.mq.turnMs() - Date.now(), warn = left <= (+C().warnMins || 1) * 6e4; return `<span class="mq-z-t${warn ? ' warn' : ''}" data-mq-turn>${icon.timer(15)} <span>${H('tLeft', { s: mmss(left) })}</span></span>`; };
     const roomCard = (e) => {
       const r = A.mq.rooms().find((x) => x.id === e.room) || {}, lb = A.mq.roomLabel(r);
@@ -294,11 +288,12 @@
         const a = b.dataset.mqa; if (!a) return;
         const d = A.mq.read(), e = A.mq.mine(d);
         if (a === 'devCheck') { A.mq.devCheck().then(() => A.rerenderView()); return; }
+        if (a === 'devAllow') { A.mq.devCheck().then(() => A.mq.devNoti()).then(() => A.rerenderView()); return; }
         if (a === 'devNoti') { A.mq.devNoti().then(() => A.rerenderView()); return; }
         if (a === 'try') { A.mentorAsk({ title: T('bTry') }).then(() => A.rerenderView()); return; }
         if (a === 'join' || a === 'ask' || a === 'saveEdit') {
-          err = check(); if (err) return true;
-          const q = { skill: F.skill, text: F.text.trim(), files: F.files.slice(), want: F.want || '' };
+          err = check(a !== 'ask'); if (err) return true;
+          const q = { skill: F.skill || T('skillAny'), text: F.text.trim() || T('noText'), files: F.files.slice(), want: F.want || '' };
           const clear = () => { F.skill = ''; F.text = ''; F.files = []; keep(F); };
           if (a === 'saveEdit') { if (e) A.mq.edit(e.id, q); editing = false; A.toast(T('tSaved')); }
           else if (a === 'ask') { const trial = !A.mq.right().text; if (trial && A.mq.freeLeft() <= 0) { err = T('aFreeOut'); return true; } A.mq.ask(Object.assign(q, { trial })); if (trial) A.mq.useFree(); A.toast(T('tAsked', { next: A.mq.nextTxt() })); }

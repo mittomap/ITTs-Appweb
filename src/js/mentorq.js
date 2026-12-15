@@ -297,6 +297,8 @@
       return r;
     },
     /* Vé vào phòng Zoom (chỉ cấp cho người đang được mời hoặc đang trong phòng): { sdkKey, signature, meetingNumber, password, joinUrl } */
+    /* Mentor (admin): vé vào phòng với vai chủ trì nếu máy chủ có app Server-to-Server OAuth */
+    host: (room) => (api() ? send('host', { room }) : Promise.resolve(null)),
     ticket: (id) => (api() ? send('ticket', { id }).then((r) => (r && r.zoom) || null) : Promise.resolve(null)),
     /* Trung tâm cộng bù buổi cho học viên khi có sai sót (lỗi Zoom, mentor vắng, trừ nhầm): ghi lý do, người cộng, giờ. entry: mã lượt liên quan */
     credit: (entry, n, why, by) => both((d) => {
@@ -361,10 +363,20 @@
           const w = Math.max(320, el.clientWidth || 640);
           await zc.init({ zoomAppRoot: el, language: 'vi-VN', patchJsMedia: true, leaveOnPageUnload: true, customize: { video: { isResizable: true, viewSizes: { default: { width: w, height: Math.round(w * 9 / 16) } } } } });
           zc.on('connection-change', (p) => { if (p && p.state === 'Closed' && onEnd) onEnd(); });
-          await zc.join({ signature: t.signature, meetingNumber: t.meetingNumber, password: t.password || '', userName: name });
+          ['user-added', 'user-removed', 'user-updated'].forEach((ev) => { try { zc.on(ev, () => subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } })); } catch (e) { /* bản SDK cũ */ } });
+          await zc.join(Object.assign({ signature: t.signature, meetingNumber: t.meetingNumber, password: t.password || '', userName: name }, t.zak ? { zak: t.zak } : {}));
         }),
         leave: () => { const c = zc; zc = null; return c ? Promise.resolve().then(() => c.leaveMeeting()).catch(() => {}) : Promise.resolve(); },
-        on: () => !!zc
+        on: () => !!zc,
+        /* Chủ trì điều hành từ nút của app (không bấm trong giao diện Zoom): danh sách người trong cuộc họp và phòng chờ, cho vào, mời ra, tắt mic */
+        me: () => { try { return zc ? zc.getCurrentUser() : null; } catch (e) { return null; } },
+        people: () => { try { const me = zc && zc.getCurrentUser(); return zc ? (zc.getAttendeeslist() || []).filter((u) => !me || u.userId !== me.userId).map((u) => ({ id: u.userId, name: u.userName || u.displayName || '', hold: !!(u.isHold || u.bHold), muted: !!u.muted, host: !!u.isHost })) : []; } catch (e) { return []; } },
+        admit: (id) => (zc ? Promise.resolve().then(() => zc.admit(id)) : Promise.resolve()),
+        expel: (id) => (zc ? Promise.resolve().then(() => zc.expel(id)) : Promise.resolve()),
+        mute: (id) => (zc ? Promise.resolve().then(() => zc.mute(true, id)) : Promise.resolve()),
+        muteAll: () => (zc ? Promise.resolve().then(() => zc.muteAll(true)) : Promise.resolve()),
+        /* Người trong Zoom khớp với học viên trong hàng (theo tên học viên dùng khi vào phòng) */
+        match: (name, list) => { const n = (s) => String(s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim(); const k = n(name); return k ? (list || []).find((u) => n(u.name) === k || n(u.name).startsWith(k + ' ')) || null : null; }
       };
     })()
   };
@@ -372,29 +384,6 @@
   /* ---------- Báo đến lượt khi học viên đang ở trang khác ----------
      Thanh báo dính trên cùng màn hình (mọi trang), đếm ngược thời gian còn lại để vào phòng, kèm tiếng bíp và rung nhẹ (nếu máy cho phép).
      Bản thật: thêm thông báo đẩy (Web Push) để báo cả khi đã đóng app. */
-  if (window.ITTS_ADMIN) return;
-  /* Bỏ sổ "Hỏi giáo viên" cũ (ghi chú cuối buổi, L.notes): câu đã ghi có nội dung chuyển thành câu hỏi bằng chữ gửi Mentor, không để mất.
-     Dòng chỉ có chỗ học mà chưa ghi gì (vd. "Phần 2 (Noticing), hoạt động 3: ") thì bỏ; có chữ thì giữ dù ngắn. Kỹ năng đoán theo tên phần và chữ đã ghi.
-     Chạy một lần mỗi khi còn ghi chú cũ. */
-  const migrateNotes = () => {
-    if (!A.store) return;
-    const st = A.store.get(), Ls = st.lessons || {}, moved = []; let changed = false;
-    Object.keys(Ls).forEach((sid) => {
-      const L = Ls[sid]; if (!L || !Array.isArray(L.notes) || !L.notes.length) return;
-      const S = A.findSession && A.findSession(sid);
-      L.notes.forEach((n) => {
-        const t = String(n || '').trim(), m = t.match(/^(Phần \d+[^:]*):\s*(.*)$/), body = (m ? m[2] : t).trim();
-        if (!body) return;
-        const g = ((m ? m[1] : '') + ' ' + body).toLowerCase(), sk = cfg().skills || [];
-        const skill = /read|đọc/.test(g) ? 'Đọc' : /listen|nghe/.test(g) ? 'Nghe' : /writ|viết/.test(g) ? 'Viết' : /speak|nói|pronun|phát âm/.test(g) ? 'Nói' : /vocab|grammar|ngữ pháp|từ vựng|noticing/.test(g) ? 'Ngữ pháp, từ vựng' : '';
-        moved.push({ skill: sk.includes(skill) ? skill : 'Câu hỏi', text: body, ctx: { where: (S ? 'Buổi ' + S.no : '') + (m ? (S ? ' · ' : '') + m[1] : '') }, from: 'note' });
-      });
-      L.notes = []; changed = true;
-    });
-    if (!changed) return;
-    moved.forEach((q) => A.mq.ask(q)); A.store.save();
-  };
-  setTimeout(() => { try { migrateNotes(); } catch (e) { /* bỏ qua */ } }, 0);
   /* ---------- Kiểm tra mic, camera, thông báo trước khi vào phòng ----------
      Hỏi quyền ngay lúc xếp hàng (bấm nút là cử chỉ của người dùng nên trình duyệt hiện hộp hỏi), tắt luồng ngay sau khi có quyền.
      Trạng thái: 'ok' đã cho phép · 'block' bị chặn · 'none' không có thiết bị hoặc đang bị app khác dùng · 'na' trình duyệt không hỗ trợ · '' chưa kiểm */
@@ -426,6 +415,30 @@
   const devNoti = () => (!('Notification' in window) ? Promise.resolve('na') : Promise.resolve(Notification.requestPermission()).catch(() => '').then(() => { DEV.noti = notiSt(); devSave(); return DEV.noti; }));
   const devHelp = () => (/iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'dHelpIos' : /Android/i.test(navigator.userAgent) ? 'dHelpAnd' : 'dHelpPc');
   setTimeout(devPeek, 0);
+  Object.assign(A.mq, { dev: () => DEV, devCheck, devNoti, devHelp, devPeek });
+  if (window.ITTS_ADMIN) return;
+  /* Bỏ sổ "Hỏi giáo viên" cũ (ghi chú cuối buổi, L.notes): câu đã ghi có nội dung chuyển thành câu hỏi bằng chữ gửi Mentor, không để mất.
+     Dòng chỉ có chỗ học mà chưa ghi gì (vd. "Phần 2 (Noticing), hoạt động 3: ") thì bỏ; có chữ thì giữ dù ngắn. Kỹ năng đoán theo tên phần và chữ đã ghi.
+     Chạy một lần mỗi khi còn ghi chú cũ. */
+  const migrateNotes = () => {
+    if (!A.store) return;
+    const st = A.store.get(), Ls = st.lessons || {}, moved = []; let changed = false;
+    Object.keys(Ls).forEach((sid) => {
+      const L = Ls[sid]; if (!L || !Array.isArray(L.notes) || !L.notes.length) return;
+      const S = A.findSession && A.findSession(sid);
+      L.notes.forEach((n) => {
+        const t = String(n || '').trim(), m = t.match(/^(Phần \d+[^:]*):\s*(.*)$/), body = (m ? m[2] : t).trim();
+        if (!body) return;
+        const g = ((m ? m[1] : '') + ' ' + body).toLowerCase(), sk = cfg().skills || [];
+        const skill = /read|đọc/.test(g) ? 'Đọc' : /listen|nghe/.test(g) ? 'Nghe' : /writ|viết/.test(g) ? 'Viết' : /speak|nói|pronun|phát âm/.test(g) ? 'Nói' : /vocab|grammar|ngữ pháp|từ vựng|noticing/.test(g) ? 'Ngữ pháp, từ vựng' : '';
+        moved.push({ skill: sk.includes(skill) ? skill : 'Câu hỏi', text: body, ctx: { where: (S ? 'Buổi ' + S.no : '') + (m ? (S ? ' · ' : '') + m[1] : '') }, from: 'note' });
+      });
+      L.notes = []; changed = true;
+    });
+    if (!changed) return;
+    moved.forEach((q) => A.mq.ask(q)); A.store.save();
+  };
+  setTimeout(() => { try { migrateNotes(); } catch (e) { /* bỏ qua */ } }, 0);
 
   /* ---------- Báo đến lượt: hộp lớn giữa màn hình ở mọi trang, chuông lặp lại, rung, nháy tiêu đề tab, thông báo hệ thống khi đang ở tab khác ---------- */
   let AC = null;
@@ -479,7 +492,7 @@
     if (onPage && autoGo) { const b = document.querySelector('[data-mqa="enter"]'); if (b) { autoGo = false; b.click(); } else if (!e || e.status !== 'call') autoGo = false; }
     if (onPage && A.curView && A.curView() && A.curView().tickMq) A.curView().tickMq(d);
   };
-  Object.assign(A.mq, { dev: () => DEV, devCheck, devNoti, devHelp, devPeek, ring });
+  Object.assign(A.mq, { ring });
   setInterval(loop, 1000);
   addEventListener('storage', (ev) => { if (ev.key === KEY) loop(); });
   subs.push(loop);

@@ -247,7 +247,7 @@ function mqHandle(p) {
   var act = String(p.action || '').replace(/^mentor_/, '');
   var S = mqLoad(), C = mqCfg(), ch = {}, res = { ok: true };
   if (act === 'ping') return { ok: true, zoom: mqZoomReady(), key: mqProp('MENTOR_KEY').length >= 8, rooms: mqRoomInfo(C), ready: mqRooms(C).map(function (r) { return r.id; }), now: Date.now() };
-  var admin = /^(admin|cfg|next|callto|remove|finish|answer|credit)$/.test(act);
+  var admin = /^(admin|cfg|next|callto|remove|finish|answer|credit|host)$/.test(act);
   if (admin && !mqIsMentor(p)) return { ok: false, error: 'key' };
   var owner = admin ? '' : mqOwner(p.uid);
   if (!admin && !owner) return { ok: false, error: 'uid' };
@@ -296,6 +296,11 @@ function mqHandle(p) {
     else res = { ok: false, error: 'state' };
   } else if (act === 'seen') {
     S.asks.forEach(function (a) { if (a.owner === owner && a.status === 'ans' && !a.seen) { a.seen = true; ch[a.id] = a; } });
+  } else if (act === 'host') { /* Mentor mở phòng Zoom vai chủ trì ngay trong trang Điều hành phiên: vé role 1 + ZAK của chủ phòng */
+    var h0 = mqRooms(C).some(function (r) { return r.id === p.room; }) ? mqZoom(p.room, 0) : null;
+    if (!h0) res = { ok: false, error: 'Phòng này chưa có ROOM_' + String(p.room || '').replace(/\W/g, '') + ' hoặc chưa có khóa Zoom.' };
+    else { /* có ZAK: vào với vai chủ trì (bắt đầu được cuộc họp); chưa có: vào như người tham gia, chủ phòng phải mở cuộc họp bằng app Zoom */
+      var zk = mqZak(h0.meetingNumber), hz = zk.zak ? mqZoom(p.room, 1) : h0; hz.zak = zk.zak || ''; res.zoom = hz; if (!hz.zak) res.hostWhy = zk.why; }
   } else if (act === 'next') { res.called = !!mqCallNext(S, C, p.room, ch); }
   else if (act === 'callto') {
     var w = find(S.list, p.id);
@@ -327,6 +332,19 @@ function mqHandle(p) {
 }
 
 /* ---------- Tên phòng (= tên mentor) theo Zoom (tùy chọn: app Server-to-Server OAuth, quyền đọc cuộc họp meeting:read) ---------- */
+/* ZAK của chủ phòng (để Mentor bắt đầu cuộc họp với vai chủ trì từ trang Điều hành phiên). Cần app Server-to-Server OAuth:
+   ZOOM_API_ACCOUNT, ZOOM_API_ID, ZOOM_API_SECRET; quyền meeting:read:meeting:admin và user:read:token:admin (hoặc user:read:zak:admin) */
+function mqZak(mn) {
+  var tok = ''; try { tok = mqApiToken(); } catch (e) { tok = ''; }
+  if (!tok) return { why: 'noapi' };
+  var h = { headers: { Authorization: 'Bearer ' + tok }, muteHttpExceptions: true }, host = 'me';
+  try { var m = UrlFetchApp.fetch('https://api.zoom.us/v2/meetings/' + mn, h); if (m.getResponseCode() === 200) host = JSON.parse(m.getContentText()).host_id || 'me'; } catch (e) { /* dùng me */ }
+  try {
+    var z = UrlFetchApp.fetch('https://api.zoom.us/v2/users/' + encodeURIComponent(host) + '/token?type=zak', h);
+    if (z.getResponseCode() !== 200) return { why: 'zak ' + z.getResponseCode() + ': ' + z.getContentText().slice(0, 160) };
+    return { zak: JSON.parse(z.getContentText()).token || '' };
+  } catch (e) { return { why: String(e).slice(0, 160) }; }
+}
 function mqZoomReady() { return !!(mqProp('ZOOM_SDK_KEY') && mqProp('ZOOM_SDK_SECRET')); }
 function mqApiToken() {
   var acc = mqProp('ZOOM_API_ACCOUNT'), id = mqProp('ZOOM_API_ID'), sec = mqProp('ZOOM_API_SECRET');

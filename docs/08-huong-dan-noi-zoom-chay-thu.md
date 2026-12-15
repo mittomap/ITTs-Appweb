@@ -77,6 +77,20 @@ Lưu ý:
 2. Ô **Máy chủ chạy thử** đã điền sẵn link `/exec` của Sheet đăng ký (từ 15/12/2026), không cần dán. App chỉ dùng máy chủ khi máy chủ trả lời như máy chủ Hỏi Mentor (đã có mentor.gs và đã triển khai Phiên bản mới); chưa thì app vẫn chạy như bản demo và không gửi gì lên, nên điền sẵn trước không làm hỏng phần đăng ký. Mã phòng trong app là p1 (Phòng 1), p2 (Phòng 2), p3 (Phòng đặc biệt), khớp với `ROOM_p1`, `ROOM_p2`, `ROOM_p3`. Muốn ép chạy bản demo thì gõ `demo` vào ô này. Mới đặt `ROOM_p1` thì học viên chỉ thấy Phòng 1; phòng nào chưa có `ROOM_...` sẽ tự ẩn, thêm vào Script Properties là hiện lại (không cần triển khai lại). Tên phòng hiện trong app: thêm phần thứ 4 vào `ROOM_p1`, ví dụ `81234567890|abc123|https://...|Thầy Luân - Mentor` (khoảng 2 phút sau app đổi tên). Học viên đứng đầu hàng chỉ được mời vào phòng khi Mentor bấm **Mời người kế tiếp** ở admin › Hàng chờ Mentor, hoặc bật **Tự mời người kế tiếp** (`autoNext`) ở Khung giờ & phòng Mentor rồi mở lại trang Hàng chờ Mentor để gửi cài đặt lên máy chủ.
 3. Mở **Hàng chờ Mentor**, nhập **mật khẩu Mentor** (MENTOR_KEY), bấm **Lưu mật khẩu**. Thấy nhãn "Đã nối máy chủ" và "Zoom sẵn sàng" là xong. Cài đặt khung giờ, phòng và thời lượng lượt sẽ tự gửi lên máy chủ.
 
+## Bước 7 (tuỳ chọn). Mentor điều hành ngay trong trang, không cần app Zoom
+
+Để Mentor bắt đầu cuộc họp với vai chủ trì ngay trong admin › **Điều hành phiên Mentor**, máy chủ cần lấy "ZAK" của chủ phòng qua một app Zoom loại **Server-to-Server OAuth** (khác app Meeting SDK ở Bước 1):
+
+1. Vào marketplace.zoom.us, đăng nhập tài khoản chủ phòng Zoom. Bấm **Phát triển › Xây dựng ứng dụng** (Develop › Build App), chọn **Server-to-Server OAuth**, đặt tên (vd. ITTs Mentor), bấm **Tạo**.
+2. Tab **Thông tin đăng nhập ứng dụng** (App Credentials): chép **Account ID**, **Client ID**, **Client Secret**.
+3. Tab **Thông tin** (Information): điền tên công ty, tên và email người liên hệ.
+4. Tab **Phạm vi** (Scopes) › **Thêm phạm vi**: tìm và tích `meeting:read:meeting:admin` (xem cuộc họp) và `user:read:token:admin` (lấy token người dùng, có nơi ghi là `user:read:zak:admin`). Bấm **Xong**.
+5. Tab **Kích hoạt** (Activation): bấm **Kích hoạt ứng dụng**.
+6. Apps Script › Cài đặt dự án › Script Properties, thêm 3 dòng: `ZOOM_API_ACCOUNT` (Account ID), `ZOOM_API_ID` (Client ID), `ZOOM_API_SECRET` (Client Secret). Không cần triển khai lại.
+7. Trong cài đặt cuộc họp Zoom của phòng, bật **Phòng chờ** để học viên phải chờ Mentor bấm Cho vào phòng.
+
+Có app này thì app còn tự đọc tên cuộc họp làm tên phòng. Chưa có thì trang Điều hành vẫn mở Zoom được nhưng Mentor vào như người tham gia, chủ phòng phải bắt đầu cuộc họp bằng app Zoom.
+
 ## Thử một vòng
 
 1. Trên máy tính, mở app (trang GitHub), vào **Hỏi Mentor** trong giờ trực của một phòng, ghi câu hỏi rồi bấm **Xếp hàng**.

@@ -11,7 +11,7 @@
   const C = (page, sel, title, text, mood) => ({ page, at: 'custom', sel, title, text, mood: mood || 'ok', on: true });
   const F = (key, path) => `.ad-f:has([data-p='${key}:${JSON.stringify(path)}'])`;
   /* Như A.TOUR_NEW của app: trang mới tự chạy hướng dẫn kể cả khi đã bỏ qua tour chính; bước mới được thêm vào bản đã lưu */
-  A.ADMIN_TOUR_NEW = ['mentorq', 'main:m-mentorq', 'mentorq:mq-server', 'mentorq:mq-turns', 'mentorcfg'];
+  A.ADMIN_TOUR_NEW = ['mentorq', 'main:m-mentorq', 'mentorq:mq-server', 'mentorq:mq-turns', 'mentorcfg', 'mqhost', 'main:m-mqhost'];
   A.ADMIN_TOUR = [
     /* Tour chính: Bảng điều khiển */
     S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Ở đây bạn soạn và sửa mọi thứ học viên thấy trong app, không cần biết code. Mình dẫn bạn đi một vòng khoảng 2 phút, sau đó mỗi trang lần đầu mở sẽ có hướng dẫn riêng.', 'hi'),
@@ -21,6 +21,7 @@
     S('main', 'dash-stats', 'Nội dung đang có', 'Số khóa, buổi, câu hỏi, đề luyện, đề thi thử, từ vựng. Bấm vào một ô để mở thẳng mục đó.'),
     S('main', 'm-soan-kh', 'Soạn bài học, luyện tập, thi thử', 'Ba mục này mở trình soạn: chọn khóa, buổi, phần rồi sửa từng câu, xem trước ngay bên cạnh như học viên thấy. Có nút Nhập nhiều câu để dán nhanh từ handout Word hoặc Excel.'),
     S('main', 'm-reports', 'Việc cần xem hằng ngày', 'Phản ánh của học viên, Yêu cầu tư vấn và Hồ sơ đăng ký thi. Số màu đỏ cạnh tên là việc mới chưa xử lý, nên xem mỗi ngày.', 'think'),
+    S('main', 'm-mqhost', 'Mới: Điều hành phiên Mentor', 'Trang Mentor mở trong ca trực: phòng Zoom vai chủ trì ngay trong trang, nút cho vào, tắt mic, mời ra, xong lượt, mời người kế tiếp.', 'hi'),
     S('main', 'm-mentorq', 'Mới: Hàng chờ Mentor', 'Học viên có gói Mentor xếp hàng trong app để gặp Mentor qua Zoom. Trong ca trực, mentor mở mục này để mời người kế tiếp và trả lời câu hỏi bằng chữ. Khung giờ, số phòng, danh sách mentor sửa ở mục ngay dưới.', 'combo'),
     S('main', 'm-PAYMENT', 'Cài đặt app', 'Thông tin trung tâm, quy tắc học và điểm XP, thanh toán (số tài khoản nhận tiền), danh hiệu, chữ trên giao diện. Công tắc tài khoản mẫu nằm ở Quy tắc học.'),
     S('main', 'search', 'Tìm nhanh', 'Gõ một từ, một câu hay tên đề để nhảy thẳng tới chỗ cần sửa, kể cả câu nằm sâu trong một buổi học.'),
@@ -130,6 +131,9 @@
     S('mentorq', 'mq-rooms', 'Mỗi phòng một mentor', 'Tên mentor là tên phòng Zoom. Phòng trống thì bấm Mời người kế tiếp: chỉ mời người chọn phòng này hoặc chọn phòng nào trống trước. Học viên có ít giây để vào, không vào thì app tự gọi lại rồi chuyển người sau. Xong thì bấm Xong lượt, mời người kế tiếp.', 'think'),
     S('mentorq', 'mq-wait', 'Người đang chờ', 'Xếp theo thứ tự ai đến trước, cột Phòng chọn cho biết học viên muốn gặp phòng nào. Đọc trước câu hỏi và bài đính kèm để lượt gặp nhanh hơn. Mời thẳng một người vào phòng trống được nếu cần.'),
     S('mentorq', 'mq-turns', 'Mới: lượt đã gặp và cộng bù', 'Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi. Có sai sót (Zoom lỗi, mentor vắng, trừ nhầm) thì bấm Cộng bù, ghi lý do và người cộng; học viên được cộng lại buổi và thấy lý do trong app.', 'ok'),
+    S('mqhost', 'mqh-zoom', 'Mới: điều hành phiên Mentor', 'Mentor trực ca ở trang này: nhập mật khẩu Mentor, chọn phòng, bấm Bắt đầu ca trực. Trang kiểm tra mic, camera rồi mở phòng Zoom ngay tại đây với vai chủ trì, không cần app Zoom.', 'hi'),
+    S('mqhost', 'mqh-room', 'Người đang trong lượt', 'Câu hỏi, bài đính kèm, đồng hồ lượt của học viên đang được gọi hoặc đang trong phòng. Xong lượt thì app mời học viên ra khỏi Zoom và mời người kế tiếp.', 'think'),
+    S('mqhost', 'mqh-next', 'Người kế tiếp', 'Những người đang chờ phòng này, đọc trước câu hỏi để lượt gặp nhanh hơn.', 'ok'),
     S('mentorcfg', 'mq-cfg', 'Mới: cài đặt Hỏi Mentor', 'Ô ở đây sửa luật chạy: chữ trên nút Hỏi Mentor câu này trong bài (qBtn), gợi ý trong ô hỏi nhanh (qPh), lời mời mua gói (qBuy), số câu hỏi thử cho người chưa có gói trả phí, tính cả câu Hỏi thêm (freeAsks), hạn dùng buổi Mentor (validMonths), thời lượng mỗi lượt, số giây chờ, số lần gọi.', 'think'),
     S('mentorcfg', 'mq-days', 'Ngày trực trong tuần', 'Tích những ngày có Mentor trực. Bỏ tích hết là trực mọi ngày.', 'ok'),
     S('mentorcfg', 'mq-text', 'Mới: chữ trên trang Hỏi Mentor', 'Bấm để mở toàn bộ chữ trên trang Hỏi Mentor, hộp hỏi nhanh, hộp báo đến lượt và ô kiểm tra mic, camera. Mỗi dòng có nhãn nói chữ đó hiện ở đâu; giữ nguyên {n}, {time}, {room} vì app tự điền số, giờ, tên phòng.', 'hi'),
@@ -260,6 +264,10 @@
     'cs-filter': { name: 'Yêu cầu tư vấn: lọc theo trạng thái' },
     'cs-table': { name: 'Yêu cầu tư vấn: bảng yêu cầu' },
     'm-mentorq': { name: 'Menu: Hàng chờ Mentor', side: 'right' },
+    'm-mqhost': { name: 'Menu: Điều hành phiên Mentor', side: 'right' },
+    'mqh-zoom': { name: 'Điều hành phiên: phòng Zoom' },
+    'mqh-room': { name: 'Điều hành phiên: người đang trong lượt' },
+    'mqh-next': { name: 'Điều hành phiên: người kế tiếp' },
     'mq-now': { name: 'Hàng chờ Mentor: giờ trực' },
     'mq-rooms': { name: 'Hàng chờ Mentor: các phòng' },
     'mq-wait': { name: 'Hàng chờ Mentor: bảng người đang chờ' },
@@ -299,6 +307,7 @@
     consults: { name: 'Yêu cầu tư vấn', re: R('yeu-cau-tu-van'), go: () => '#/yeu-cau-tu-van' },
     mentorq: { name: 'Hàng chờ Mentor', re: R('hang-cho-mentor'), go: () => '#/hang-cho-mentor' },
     mentorcfg: { name: 'Khung giờ & phòng Mentor', re: R('khung-gio-mentor'), go: () => '#/khung-gio-mentor' },
+    mqhost: { name: 'Điều hành phiên Mentor', re: R('dieu-hanh-mentor'), go: () => '#/dieu-hanh-mentor' },
     examregs: { name: 'Hồ sơ đăng ký thi', re: R('ho-so-thi'), go: () => '#/ho-so-thi' },
     examreg: { name: 'Một hồ sơ đăng ký thi', re: /^#\/ho-so-thi\/[^/]+$/, go: () => '#/ho-so-thi' },
     publish: { name: 'Xuất bản & sao lưu', re: R('xuat-ban'), go: () => '#/xuat-ban' },

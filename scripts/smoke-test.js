@@ -40,7 +40,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     {
       await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.evaluate(() => { localStorage.setItem('itts-mq-force', 'open'); localStorage.removeItem('itts-mentor-q'); });
       await p.goto(BASE + '#/hoi-mentor'); await p.waitForTimeout(500);
-      await p.click('[data-mqsk]'); await p.fill('#mq-text', 'Câu hỏi kiểm tra tự động cho Mentor'); await p.click('[data-mqa="join"]'); await p.waitForTimeout(600);
+      await p.fill('#mq-text', 'Câu hỏi kiểm tra tự động cho Mentor'); await p.click('[data-mqa="join"]'); await p.waitForTimeout(600);
       /* Máy kiểm thử không có mic: hộp nhắc mic hiện, bấm Vẫn xếp hàng */
       const devDlg = await p.locator('.dlg-back [data-dlg="1"]').count(); if (devDlg) { await p.click('.dlg-back [data-dlg="1"]'); await p.waitForTimeout(400); }
       const devCard = await p.locator('[data-tour-at="mq-dev"]').count();
