@@ -6,7 +6,7 @@
   const KEYS = ['COURSES', 'COURSE_INFO', 'SYLLABUS', 'VSTEP_SESSIONS', 'COURSE_SESSIONS', 'EXAMS', 'PATHS', 'VSTEP_FORMAT', 'VSTEP_LEVELS', 'LEVEL_COLORS',
     'PRACTICE', 'MOCKS', 'QTYPES', 'VTOPICS', 'VOCAB_TOPICS', 'WORD_PIC', 'TOPIC_ART', 'POS',
     'MODULES', 'PIC_SETS', 'SHADOW', 'PHRASES', 'COPY_EXTRA',
-    'APP_PLANS', 'PROMOS', 'UPSELL', 'EARLY', 'CONSULT', 'MENTOR', 'MENTOR_MONTHLY', 'MENTOR_PRICE', 'MODULE_PRICE', 'MODULE_OFF', 'MODULE_ALL', 'MAIN_COURSE',
+    'APP_PLANS', 'PROMOS', 'UPSELL', 'EARLY', 'CONSULT', 'MENTOR_ROOM', 'MENTOR', 'MENTOR_MONTHLY', 'MENTOR_PRICE', 'MODULE_PRICE', 'MODULE_OFF', 'MODULE_ALL', 'MAIN_COURSE',
     'BUDDIES', 'BUBBLES', 'EXAM_CENTERS', 'EXAM_SESSIONS',
     'APTIS_FORMAT', 'RULES', 'PAYMENT', 'LESSON_RANKS', 'COURSE_TITLES', 'UI_TEXT', 'TOUR', 'ADMIN_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'HINTS', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES', 'CONTACT'];
   const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -37,7 +37,7 @@
   const preview = localStorage.getItem('itts-admin-preview') !== '0' || localStorage.getItem('itts-admin-mode') === '1';
   /* Mục mới thêm vào code sau khi admin đã lưu bản nháp / xuất bản (vd. nhóm câu thoại mới của bé, quy tắc mới) thì lấy từ nội dung gốc,
      để bản đã lưu không làm mất mục mới, và trang quản trị vẫn hiện mục đó để sửa */
-  const FILL0 = { BUDDIES: clone(A.BUDDIES || {}), RULES: clone(A.RULES || {}), UPSELL: clone(A.UPSELL || {}), EARLY: clone(A.EARLY || {}), CONSULT: clone(A.CONSULT || {}), APP_PLANS: clone(A.APP_PLANS || []), CONTACT: clone(A.CONTACT || {}) };
+  const FILL0 = { BUDDIES: clone(A.BUDDIES || {}), RULES: clone(A.RULES || {}), UPSELL: clone(A.UPSELL || {}), EARLY: clone(A.EARLY || {}), CONSULT: clone(A.CONSULT || {}), MENTOR_ROOM: clone(A.MENTOR_ROOM || {}), APP_PLANS: clone(A.APP_PLANS || []), CONTACT: clone(A.CONTACT || {}) };
   /* Cách bán mới (15/12/2026): bản nháp / bản xuất bản cũ còn Combo Toàn diện, ưu đãi giảm % khóa thêm, chữ Early bird "Gói App Tự học" thì đổi sang bảng mới, giữ giá Khóa lẻ đã sửa */
   const OLD_TEXT = /\{pct\}|Gói App Tự học \{gia\} cho mọi khóa|^Mua app \{gia\}/;
   A.contentFill = (k, v, def) => {
@@ -50,7 +50,7 @@
     if (k === 'EARLY') ['title', 'text', 'btn'].forEach((r) => { if (OLD_TEXT.test(v[r] || '') || v[r] === 'Chọn khóa {gia}') v[r] = def[r]; });
     /* Thông tin trung tâm: ô mới (Zalo, fanpage thứ hai) lấy giá trị đang chạy; số cũ viết kiểu khác hoặc ô bỏ trống trong nháp cũ thì lấy giá trị mới */
     if (k === 'CONTACT') Object.keys(def).forEach((r) => { const x = v[r]; if (x == null || x === '' || (r === 'hotline' && /^0907\s?345\s?178$|^090 7345178$/.test(String(x).trim()))) v[r] = clone(def[r]); });
-    if (k === 'UPSELL' || k === 'EARLY' || k === 'CONSULT') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
+    if (k === 'UPSELL' || k === 'EARLY' || k === 'CONSULT' || k === 'MENTOR_ROOM') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
     return v;
   };
   const apply = (src) => Object.keys(src).forEach((k) => { if (KEYS.includes(k) && A.contentOK(k, src[k])) A[k] = A.contentFill(k, src[k]); });

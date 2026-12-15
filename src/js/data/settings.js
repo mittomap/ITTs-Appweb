@@ -62,6 +62,36 @@
     doneTitle: 'Đã gửi yêu cầu tư vấn',
     doneText: 'Trung tâm sẽ gọi hoặc nhắn Zalo cho bạn trong giờ làm việc. Bạn cứ học tiếp nhé!'
   };
+  /* Hỏi Mentor qua Zoom (trang #/hoi-mentor, src/js/mentorq.js, src/js/views/mentor.js): mỗi ngày có các khung giờ trực, mỗi phòng Zoom một mentor.
+     Học viên có gói Mentor ghi câu hỏi rồi xếp hàng; ai xếp trước vào trước. Mentor bấm mời người kế tiếp ở trang quản trị › Hàng chờ Mentor.
+     Đến lượt mà không vào trong callSecs giây thì gọi lại, quá maxCalls lần thì chuyển người kế tiếp. Ngoài giờ trực thì gửi câu hỏi bằng chữ.
+     days: ngày trực trong tuần (1 = Thứ 2 … 6 = Thứ 7, 0 = Chủ nhật). rooms[].mentor: mã mentor trong danh sách mentors. Giờ dạng 09:00, giờ Việt Nam. */
+  A.MENTOR_ROOM = {
+    on: true,
+    slots: [
+      { name: 'Ca sáng', from: '09:00', to: '12:00', on: true },
+      { name: 'Ca chiều tối', from: '15:00', to: '20:00', on: true }
+    ],
+    days: [1, 2, 3, 4, 5, 6, 0],
+    rooms: [
+      { id: 'p1', name: 'Phòng 1', mentor: 'm1', on: true },
+      { id: 'p2', name: 'Phòng 2', mentor: 'm2', on: true }
+    ],
+    mentors: [
+      { id: 'm1', name: 'Cô Lan', skills: 'Viết, Nói', intro: 'Chữa bài Viết, luyện Nói theo đề VSTEP và APTIS', on: true },
+      { id: 'm2', name: 'Thầy Huy', skills: 'Đọc, Nghe, ngữ pháp', intro: 'Giải đáp câu Đọc, Nghe, ngữ pháp và từ vựng', on: true }
+    ],
+    turnMins: 15,
+    warnMins: 2,
+    callSecs: 60,
+    maxCalls: 2,
+    maxQueue: 20,
+    autoNext: false,
+    skills: ['Viết', 'Nói', 'Đọc', 'Nghe', 'Ngữ pháp, từ vựng', 'Lộ trình, cách học'],
+    intro: 'Gặp Mentor qua Zoom ngay trong app. Ghi câu hỏi, xếp hàng, đến lượt app báo bạn vào phòng.',
+    offText: 'Ngoài giờ trực, bạn gửi câu hỏi bằng chữ. Mentor trả lời trong ca trực kế tiếp, câu trả lời hiện ngay ở trang này.',
+    askPh: 'Ví dụ: Bài Viết task 2 của em bị trừ điểm mạch lạc, em nên sửa đoạn mở bài thế nào?'
+  };
   /* Danh hiệu ở màn cuối mỗi phần học, theo % hoạt động đúng (min). Dùng chung cho mọi phần nên lời không gắn với một kỹ năng */
   A.LESSON_RANKS = [
     { min: 90, title: 'Học Bá Chính Hiệu', desc: 'Gần như không trượt câu nào. Giữ phong độ này nhé!' },
@@ -116,7 +146,7 @@
     { page: 'home', at: 'resume', title: 'Mình là {be}, bắt đầu nhé!', text: 'Mỗi ngày chỉ cần bấm Học tiếp là vào đúng buổi bạn đang học.', mood: 'ok', on: true },
     { page: 'home', at: 'today', title: 'Việc hôm nay', text: 'App chia sẵn việc từng ngày tới ngày thi. Làm hết là bạn đang đi đúng lộ trình.', mood: 'think', on: true },
     { page: 'home', at: 'odds', title: 'Nhà tiên tri {be}', text: 'Mình đoán tỷ lệ bạn đậu mục tiêu từ điểm làm đề, tiến độ khóa và độ đều đặn. Bấm “Dựa vào gì?” để xem chi tiết.', mood: 'think', on: true },
-    { page: 'home', at: 'nav', title: 'Các khu của app', text: 'Khóa học, Luyện tập, Thi thử, Module, Đăng ký thi. Lần đầu mở mỗi khu, mình sẽ chỉ thêm vài chỗ cần biết.', mood: 'ok', on: true },
+    { page: 'home', at: 'nav', title: 'Các khu của app', text: 'Khóa học, Luyện tập, Thi thử, Module, Đăng ký thi. Có gói Mentor thì bấm Hỏi Mentor ở ô Mentor để gặp Mentor qua Zoom. Lần đầu mở mỗi khu, mình sẽ chỉ thêm vài chỗ cần biết.', mood: 'ok', on: true },
     { page: 'home', at: 'stats', title: 'Chuỗi ngày và XP', text: 'Học mỗi ngày để giữ chuỗi, làm đúng để nhận XP. Bấm vào để xem chi tiết.', mood: 'combo', on: true },
     { page: 'home', at: 'tutor', title: 'Cần hỏi thì bấm mình', text: 'Vướng chỗ nào, bấm vào mình ở góc này để ghi câu hỏi cho Tutor.', mood: 'hi', on: true },
     { page: 'home', at: 'help', title: 'Xem lại hướng dẫn', text: 'Trang nào cũng có nút này để xem lại hướng dẫn của trang đó. Muốn xem kỹ từng màn hình có ảnh thì mở Sổ tay hướng dẫn ở menu (trên điện thoại: trong Hồ sơ). Chúc bạn học vui!', mood: 'win', on: true },
@@ -142,7 +172,10 @@
     { page: 'mock', at: 'mock-card', title: 'Thi như thật', text: 'Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần, nộp phần nào là khóa phần đó. Đang làm dở có thể quay lại làm tiếp.', mood: 'think', on: true },
     { page: 'mock', at: 'wrongbook', title: 'Chữa câu sai', text: 'Câu sai trong đề thi thử gom ở đây kèm lời giải, để bạn làm lại.', mood: 'ok', on: true },
     { page: 'titles', at: 'titles-wear', title: 'Danh hiệu đang đeo', text: 'Danh hiệu bạn chọn hiện cạnh tên ở Hồ sơ và Trang chủ. Bấm một danh hiệu đã đạt để đổi.', mood: 'win', on: true },
-    { page: 'titles', at: 'titles-grid', title: 'Mở thêm danh hiệu', text: 'Mỗi thẻ ghi cách mở và còn bao nhiêu nữa. Xong buổi, xong khóa hay đạt điểm thi thử là có quà!', mood: 'combo', on: true }
+    { page: 'titles', at: 'titles-grid', title: 'Mở thêm danh hiệu', text: 'Mỗi thẻ ghi cách mở và còn bao nhiêu nữa. Xong buổi, xong khóa hay đạt điểm thi thử là có quà!', mood: 'combo', on: true },
+    { page: 'mentor', at: 'mq-status', title: 'Giờ trực và phòng Zoom', text: 'Mỗi ngày Mentor trực theo các khung giờ ở đây, mỗi phòng một Mentor. Thẻ phòng cho biết Mentor đang bận hay trống và còn bao nhiêu người chờ.', mood: 'hi', on: true },
+    { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Chọn kỹ năng, gõ câu hỏi, đính kèm bài làm. Xếp hàng xong bạn cứ học tiếp, đến lượt {be} báo ngay để bạn vào phòng. Ngoài giờ trực thì gửi câu hỏi bằng chữ.', mood: 'think', on: true },
+    { page: 'mentor', at: 'mq-asks', title: 'Câu trả lời bằng chữ', text: 'Câu hỏi gửi ngoài giờ và câu trả lời của Mentor nằm ở đây, cùng các lượt bạn đã gặp Mentor.', mood: 'ok', on: true }
   ];
 
   /* Mẹo lần đầu (src/js/tour.js, A.hintSay): lần đầu học viên gặp một dạng câu hỏi (kind:<mã dạng>) hoặc một loại phần học

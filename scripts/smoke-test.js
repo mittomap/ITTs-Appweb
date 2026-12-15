@@ -2,7 +2,7 @@
    Chạy: python3 -m http.server 8765 (ở thư mục gốc), rồi node scripts/smoke-test.js  (cần Playwright) */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
-const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/buoi-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/tien-do', '#/ho-so', '#/ho-so/danh-hieu', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/y-chinh', '#/luyen-tap/dang-cau/hoi-thoai', '#/dang-ky-thi', '#/dang-ky-thi/moi', '#/thanh-toan/vstep-a2', '#/thanh-toan', '#/gio-hang', '#/ho-so/dang-ky-thi', '#/exam-reg/new', '#/so-tay', '#/so-tay/trang-chu', '#/so-tay/mot-khoa'];
+const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/buoi-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/tien-do', '#/ho-so', '#/ho-so/danh-hieu', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/y-chinh', '#/luyen-tap/dang-cau/hoi-thoai', '#/dang-ky-thi', '#/dang-ky-thi/moi', '#/thanh-toan/vstep-a2', '#/thanh-toan', '#/gio-hang', '#/ho-so/dang-ky-thi', '#/exam-reg/new', '#/so-tay', '#/so-tay/trang-chu', '#/so-tay/mot-khoa'];
 (async () => {
   const b = await chromium.launch(); let fail = 0;
   const check = (c, msg) => { console.log((c ? 'ok   ' : 'FAIL ') + msg); if (!c) fail++; };
@@ -27,13 +27,27 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
     /* Tour hướng dẫn: mọi bước đang dùng phải tìm thấy chỗ để chỉ (thuộc tính data-tour-at) trên trang của nó.
        Bước 'early' (dải Early bird) chỉ có khi đang có ưu đãi nên không kiểm ở đây.
        Lỗi ở đây nghĩa là giao diện vừa đổi làm mất chỗ tour chỉ vào: gắn lại data-tour-at hoặc sửa bước trong A.TOUR (docs/03 mục 11). */
-    const TOUR_AT_PAGE = { home: '#/', courses: '#/khoa-hoc', course: '#/khoa-hoc/vstep-b1', lesson: '#/khoa-hoc/vstep-b1/buoi-4', practice: '#/luyen-tap', mock: '#/thi-thu', titles: '#/ho-so/danh-hieu' };
+    const TOUR_AT_PAGE = { home: '#/', courses: '#/khoa-hoc', course: '#/khoa-hoc/vstep-b1', lesson: '#/khoa-hoc/vstep-b1/buoi-4', practice: '#/luyen-tap', mock: '#/thi-thu', titles: '#/ho-so/danh-hieu', mentor: '#/hoi-mentor' };
     const ONLY_WIDE = ['progress', 'lesson-nav']; /* chỗ chỉ có trên màn hình rộng */
     for (const [pg, route] of Object.entries(TOUR_AT_PAGE)) {
       await p.goto('about:blank'); await p.goto(BASE + route); await p.waitForTimeout(350);
       const miss = await p.evaluate(([pg, wide]) => (window.App.TOUR || []).filter((s) => s.on !== false && (s.page || 'home') === pg && !['center', 'pick', 'early'].includes(s.at) && !(wide.includes(s.at) && innerWidth < 1024))
         .map((s) => s.sel || s.at).filter((at) => ![...document.querySelectorAll(/^[\w-]+$/.test(at) ? `[data-tour-at="${at}"]` : at)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0)), [pg, ONLY_WIDE]);
       check(!miss.length, `tour ${pg} ${vp.width}px: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
+    }
+    /* Hỏi Mentor qua Zoom (src/js/mentorq.js): xếp hàng, Mentor mời, thanh báo đến lượt ở trang khác, vào phòng, đồng hồ lượt */
+    {
+      await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.evaluate(() => { localStorage.setItem('itts-mq-force', 'open'); localStorage.removeItem('itts-mentor-q'); });
+      await p.goto(BASE + '#/hoi-mentor'); await p.waitForTimeout(500);
+      await p.click('[data-mqsk]'); await p.fill('#mq-text', 'Câu hỏi kiểm tra tự động cho Mentor'); await p.click('[data-mqa="join"]'); await p.waitForTimeout(400);
+      const pos = await p.locator('[data-mq-pos]').count();
+      for (let i = 0; i < 8 && !(await p.locator('[data-mqa="enter"]').count()); i++) { await p.click('[data-mqa="demoNext"]'); await p.waitForTimeout(400); }
+      await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(1300);
+      const bar = await p.locator('.mq-callbar').count();
+      if (bar) { await p.click('.mq-callbar a'); await p.waitForTimeout(500); await p.click('[data-mqa="enter"]'); await p.waitForTimeout(500); }
+      const room = await p.locator('[data-mq-turn]').count();
+      check(pos && bar && room, `${vp.width}px Hỏi Mentor: xếp hàng (${pos}), thanh báo đến lượt ở trang khác (${bar}), vào phòng có đồng hồ lượt (${room})`);
+      await p.evaluate(() => { localStorage.removeItem('itts-mq-force'); localStorage.removeItem('itts-mentor-q'); });
     }
     /* Nâng lên Trọn bộ (A.UPSELL): thẻ mời ở trang Khóa học, bấm ra trang thanh toán với giá Trọn bộ trừ phần đã trả cho khóa lẻ cùng kỳ thi */
     await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc'); await p.waitForTimeout(350);
@@ -136,7 +150,7 @@ const ROUTES = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/
     for (const page of ['admin.html', 'admin-standalone.test.html']) {
       const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); const errs = [];
       p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
-      for (const r of ['', '#/tong-quan', '#/phan-anh', '#/khoa-hoc', '#/dang-ky-thi', '#/s/dash', '#/e/COURSES', '#/toc-do-hoc']) {
+      for (const r of ['', '#/tong-quan', '#/phan-anh', '#/khoa-hoc', '#/dang-ky-thi', '#/s/dash', '#/e/COURSES', '#/toc-do-hoc', '#/hang-cho-mentor', '#/khung-gio-mentor']) {
         await p.goto('about:blank'); await p.goto(ORIGIN + page + r); await p.waitForTimeout(400);
         const len = (await p.locator('#admin').innerText()).length, crash = await p.locator('.ad-crash').count();
         check(!errs.length && !crash && len > 200, `admin ${page}${r}: ${len} ký tự${crash ? ', hiện bảng lỗi' : ''}${errs.length ? ': ' + errs.join(' | ') : ''}`); errs.length = 0;

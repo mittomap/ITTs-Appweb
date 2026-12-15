@@ -105,6 +105,10 @@
       { id: 'CONSULT', name: 'Được tư vấn trước', desc: 'Lựa chọn đầu tiên trong hộp Mua thêm của app (gia hạn, Mentor, Module) cho học viên chưa muốn chọn gói. Chọn nó thì nút Thanh toán thành nút gửi họ tên, số điện thoại (Zalo) và câu hỏi cho trung tâm. Yêu cầu gửi về mục Yêu cầu tư vấn. Tắt “Đang dùng” để ẩn lựa chọn này.' },
       { id: 'pricing', name: 'Giá module & tài khoản mẫu', desc: 'Giá module mặc định, mức giảm khi mua từ 2 module, giá cả bộ module, khóa chính của tài khoản mẫu.', keys: ['MODULE_PRICE', 'MODULE_OFF', 'MODULE_ALL', 'MAIN_COURSE'] }
     ] },
+    { g: 'Mentor trực tuyến', ic: 'chat', items: [
+      { id: 'mentorq', name: 'Hàng chờ Mentor', ic: 'chat' },
+      { id: 'MENTOR_ROOM', name: 'Khung giờ, phòng & mentor', ic: 'pace', desc: 'Hỏi Mentor qua Zoom trong app: khung giờ trực mỗi ngày, ngày trực trong tuần (1 = Thứ 2 … 6 = Thứ 7, 0 = Chủ nhật), các phòng Zoom và mentor của từng phòng, danh sách mentor, thời lượng mỗi lượt, số giây chờ học viên vào phòng, số lần gọi trước khi chuyển người kế tiếp, số người tối đa trong hàng, các kỹ năng học viên chọn và chữ trên trang Hỏi Mentor.' }
+    ] },
     { g: 'Đăng ký thi', ic: 'reg', items: [
       { id: 'examregs', name: 'Hồ sơ đăng ký thi', ic: 'reg' },
       { id: 'EXAM_CENTERS', name: 'Đơn vị tổ chức thi', desc: 'Đơn vị tổ chức thi VSTEP, APTIS: địa chỉ, lệ phí, bài thi, yêu cầu hồ sơ, hạn nộp, nguồn lịch và ngày cập nhật. Lịch đổi thường xuyên: cập nhật ngày ở mục “Ngày cập nhật” mỗi lần đối chiếu nguồn.', cols: ['id', 'exam', 'name', 'city', 'updated'], one: 'đơn vị', disc: 'exam' },
@@ -180,6 +184,10 @@
       on: 'Đang dùng', short: 'Tên ngắn (nút chọn)', name: 'Tên đầy đủ', sub: 'Hướng dẫn dưới nút', ic: 'Biểu tượng (bank, wallet, card)', id: 'Mã hệ thống (không đổi)' },
     LESSON_RANKS: { min: 'Từ % đúng', title: 'Danh hiệu', desc: 'Lời nhận xét' },
     COURSE_TITLES: { id: 'Mã', title: 'Tên danh hiệu', desc: 'Lời chúc khi nhận', pic: 'Hình (emoji)', color: 'Màu nền huy hiệu', rule: 'Điều kiện', n: 'Mốc (số buổi, %, số khóa hoặc điểm tùy điều kiện)', course: 'Chỉ tính khóa', exam: 'Chỉ tính kỳ thi', how: 'Cách mở (để trống: app tự viết theo điều kiện)', on: 'Đang dùng' },
+    MENTOR_ROOM: { slots: 'Khung giờ trực mỗi ngày', from: 'Từ (giờ:phút, vd. 09:00)', to: 'Đến (giờ:phút, vd. 12:00)', days: 'Ngày trực trong tuần (1 = Thứ 2 … 6 = Thứ 7, 0 = Chủ nhật)',
+      rooms: 'Phòng Zoom', mentor: 'Mentor của phòng', mentors: 'Danh sách mentor', skills: 'Mentor giỏi phần nào (hiện dưới tên)', intro: 'Giới thiệu ngắn', turnMins: 'Thời lượng mỗi lượt (phút)', warnMins: 'Báo sắp hết lượt trước (phút)',
+      callSecs: 'Thời gian chờ học viên bấm Vào phòng (giây)', maxCalls: 'Số lần gọi, quá thì chuyển người kế tiếp', maxQueue: 'Số người tối đa trong hàng chờ (0 = không giới hạn)', autoNext: 'Tự mời người kế tiếp khi phòng trống (tắt = mentor bấm mời)',
+      id: 'Mã (không đổi)', name: 'Tên', on: 'Đang dùng', offText: 'Lời giải thích ngoài giờ trực', askPh: 'Gợi ý trong ô câu hỏi' },
     CONSULT: { on: 'Đang dùng (tắt để ẩn lựa chọn tư vấn trong hộp Mua thêm)', title: 'Tên lựa chọn', sub: 'Dòng phụ dưới tên', intro: 'Lời mời phía trên ô họ tên, số điện thoại', notePh: 'Gợi ý trong ô câu hỏi', ok: 'Chữ trên nút gửi', doneTitle: 'Tiêu đề khi gửi xong', doneText: 'Lời báo khi gửi xong' },
     CONTACT: { company: 'Tên công ty', brand: 'Tên thương hiệu', hotline: 'Hotline', zalo: 'Zalo (số điện thoại)', email: 'Email', website: 'Website', facebook: 'Fanpage IELTS The Tutors', facebook2: 'Fanpage The Tutors Education', branches: 'Các cơ sở' },
     UI_TEXT: { heroTitle: 'Tiêu đề lời chào', heroNote: 'Dòng giới thiệu dưới tiêu đề', bestLabel: 'Nhãn gói nên chọn (trang mua, gia hạn)', otherNote: 'Trang Khóa học: dòng dưới tiêu đề Khóa học khác (để trống = ẩn)', bundleBtn: 'Nút trên thẻ Trọn bộ (trang Khóa học)', cartEmptyTitle: 'Giỏ hàng trống: tiêu đề', cartEmptyText: 'Giỏ hàng trống: lời nhắn', swapNote: 'Chính sách đổi khóa (dưới danh sách gói ở trang thanh toán)', inBundle: 'Giỏ hàng: khóa đã nằm trong Trọn bộ cùng đơn', noRefund: 'Câu không hoàn tiền (gia hạn, nâng cấp)', upEarly: 'Nâng cấp trong Early bird: chữ ở dòng đơn hàng, {label} = nhãn', upEarlyCard: 'Nâng cấp trong Early bird: chữ dưới giá ở thẻ nâng cấp, {label} = nhãn', bundleInc: 'Trọn bộ: chữ trước danh sách khóa (trang thanh toán)', bundleTerm: 'Trọn bộ: dòng thời hạn, {thang} = số tháng', whyEarly: 'Lý do giảm: Early bird, {label} = nhãn, {con} = đồng hồ đếm ngược', whyPromo: 'Lý do giảm: mã giới thiệu, {ma} = mã, {tien} = số tiền giảm', whyPromoNone: 'Lý do giảm: mã không giảm thêm (đơn đã 0đ), {ma} = mã' },
@@ -226,7 +234,7 @@
   const ENUM_TT = { rule: A.TITLE_RULES || {}, course: Object.assign({ '': 'Mọi khóa' }, Object.fromEntries((A.COURSES || []).map((c) => [c.id, A.courseName(c)]))), exam: { '': 'Mọi kỳ thi', VSTEP: 'VSTEP', APTIS: 'APTIS' } };
   const ENUM_UP = {};
   const ENUM_GB = { book: { 'hoc-vien': 'Sổ tay học viên', 'quan-tri': 'Sổ tay quản trị' } };
-  const enumOf = (key, k) => (key === 'GUIDEBOOK' && ENUM_GB[k] ? [Object.keys(ENUM_GB[k]), ENUM_GB[k]] : key === 'UPSELL' && ENUM_UP[k] ? [Object.keys(ENUM_UP[k]), ENUM_UP[k]] : (key === 'ADMIN_TOUR' || (key === 'ADMIN_GUIDES' && k === 'tour')) && ENUM_ADM[k] ? [Object.keys(ENUM_ADM[k]), ENUM_ADM[k]] : key === 'COURSE_TITLES' && ENUM_TT[k] ? [Object.keys(ENUM_TT[k]), ENUM_TT[k]] : [ENUM[k], ENUM_NAME[k]]);
+  const enumOf = (key, k) => (key === 'MENTOR_ROOM' && k === 'mentor' ? (() => { const o = {}; ((W.MENTOR_ROOM || {}).mentors || []).forEach((m) => { o[m.id] = m.name + ' (' + m.id + ')'; }); return [Object.keys(o), o]; })() : key === 'GUIDEBOOK' && ENUM_GB[k] ? [Object.keys(ENUM_GB[k]), ENUM_GB[k]] : key === 'UPSELL' && ENUM_UP[k] ? [Object.keys(ENUM_UP[k]), ENUM_UP[k]] : (key === 'ADMIN_TOUR' || (key === 'ADMIN_GUIDES' && k === 'tour')) && ENUM_ADM[k] ? [Object.keys(ENUM_ADM[k]), ENUM_ADM[k]] : key === 'COURSE_TITLES' && ENUM_TT[k] ? [Object.keys(ENUM_TT[k]), ENUM_TT[k]] : [ENUM[k], ENUM_NAME[k]]);
   const TOURISH = (key) => key === 'UPSELL' || key === 'TOUR' || key === 'ADMIN_TOUR' || key === 'ADMIN_GUIDES' || key === 'COURSE_TITLES';
   ENUM.at = Object.keys(ENUM_NAME.at); ENUM.mood = Object.keys(ENUM_NAME.mood); ENUM.page = Object.keys(ENUM_NAME.page);
   const LONG = ['text', 'sample', 'desc', 'prompt', 'ex', 'note', 'who', 'short', 'full', 'tip', 'audio', 'q', 'what', 'books', 'next', 'instr', 'focus'];
@@ -295,7 +303,7 @@
      Link cũ #/s/... và #/e/... tự chuyển sang link mới. Bên trong vẫn dùng dạng 's/<id>' và 'e/<KHÓA>/...' (biến route). */
   const SLUG = { dash: 'tong-quan', reports: 'phan-anh', COURSES: 'khoa-hoc', COURSE_INFO: 'gioi-thieu-khoa', SYLLABUS: 'lo-trinh-buoi', VSTEP_SESSIONS: 'noi-dung-buoi', examinfo: 'thong-tin-ky-thi',
     PRACTICE: 'de-luyen-tap', MOCKS: 'de-thi-thu', QTYPES: 'dang-cau-hoi', VTOPICS: 'bo-tu-vung', VOCAB_TOPICS: 'tu-theo-chu-de', flash: 'hinh-flashcard',
-    MODULES: 'module', PIC_SETS: 'nhin-tranh', SHADOW: 'shadowing', PHRASES: 'cau-mau', COPY_EXTRA: 'bai-chep', APP_PLANS: 'goi-app', PROMOS: 'ma-gioi-thieu', UPSELL: 'uu-dai-khoa-them', EARLY: 'early-bird', CONSULT: 'tu-van-truoc', consults: 'yeu-cau-tu-van', mentor: 'mentor', pricing: 'gia-uu-dai',
+    MODULES: 'module', PIC_SETS: 'nhin-tranh', SHADOW: 'shadowing', PHRASES: 'cau-mau', COPY_EXTRA: 'bai-chep', APP_PLANS: 'goi-app', PROMOS: 'ma-gioi-thieu', UPSELL: 'uu-dai-khoa-them', EARLY: 'early-bird', CONSULT: 'tu-van-truoc', consults: 'yeu-cau-tu-van', mentor: 'mentor', mentorq: 'hang-cho-mentor', MENTOR_ROOM: 'khung-gio-mentor', pricing: 'gia-uu-dai',
     CONTACT: 'thong-tin-trung-tam', RULES: 'quy-tac-hoc', PAYMENT: 'thanh-toan', LESSON_RANKS: 'danh-hieu', COURSE_TITLES: 'danh-hieu-suu-tam', uitext: 'chu-giao-dien',
     examregs: 'ho-so-thi', pace: 'noi-dung-can-xem-lai', EXAM_CENTERS: 'don-vi-thi', EXAM_SESSIONS: 'lich-thi', BUDDIES: 'ban-dong-hanh', BUBBLES: 'loi-nhan', TOUR: 'tour-huong-dan', ADMIN_TOUR: 'huong-dan-quan-tri', ADMIN_GUIDES: 'so-tay-cong-viec', guide: 'huong-dan', sotay: 'so-tay', GUIDEBOOK: 'noi-dung-so-tay', GUIDEBOOK_BOOKS: 'ten-so-tay', HINTS: 'meo-lan-dau', publish: 'xuat-ban', history: 'lich-su' };
   const UNSLUG = { 'toc-do-hoc': 'pace' /* link cũ */ }; Object.keys(SLUG).forEach((k) => { UNSLUG[SLUG[k]] = k; });
@@ -340,8 +348,8 @@
   const root = document.getElementById('admin');
   let route = '', q = '', filt = {};
   const nav = () => { const dk = dirtyKeys(), drk = draftKeys(); return SECTIONS.filter((g) => !g.hidden).map((g) => `<div class="ad-g"><div class="ad-gh">${g.g}</div>${g.items.filter((s) => !s.hidden).map((s) => {
-    const nr = s.id === 'reports' ? A.reports().filter((r) => r.status === 'new').length : s.id === 'consults' ? A.consults().filter((r) => r.status === 'new').length : s.id === 'examregs' ? A.examRegs.all().filter((r) => r.status === 'received').length : 0;
-    const ch = ['dash', 'guide', 'publish', 'history', 'reports', 'consults', 'examregs', 'pace'].includes(s.id) || s.href ? 0 : (s.keys || [s.id]).filter((k) => drk.includes(k) || dk.includes(k)).length;
+    const nr = s.id === 'reports' ? A.reports().filter((r) => r.status === 'new').length : s.id === 'consults' ? A.consults().filter((r) => r.status === 'new').length : s.id === 'examregs' ? A.examRegs.all().filter((r) => r.status === 'received').length : s.id === 'mentorq' && A.mq ? (() => { try { const d = JSON.parse(localStorage.getItem(A.mq.KEY) || '{}'); return (d.list || []).filter((e) => e.status === 'wait').length + (d.asks || []).filter((a) => a.status === 'new').length; } catch (e) { return 0; } })() : 0;
+    const ch = ['dash', 'guide', 'publish', 'history', 'reports', 'consults', 'examregs', 'pace', 'mentorq'].includes(s.id) || s.href ? 0 : (s.keys || [s.id]).filter((k) => drk.includes(k) || dk.includes(k)).length;
     const on = route === s.id || route.split('/')[0] === s.id || (route.startsWith('e/') && secOfKey(route.split('/')[1]) === SEC[s.id]);
     return `<a href="${secHref(s.id)}" data-tour-at="m-${s.id}" class="ad-ni${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${IC[s.ic || g.ic] || ''}<span>${s.name}</span>${ch ? '<i class="ad-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${nr ? `<b class="ad-badge" title="${s.id === 'consults' ? 'Yêu cầu tư vấn mới' : 'Phản ánh mới'}">${nr}</b>` : ''}</a>`;
   }).join('')}</div>`).join(''); };
@@ -691,6 +699,40 @@
         <td><select class="ad-in ad-st" data-cs="${esc(r.id)}" aria-label="Trạng thái">${CST.map((x) => `<option value="${x[0]}" ${r.status === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></td>
         <td class="act"><div class="ad-ra"><button class="ad-ib danger" data-a="csdel" data-id="${esc(r.id)}" aria-label="Xóa yêu cầu">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="6" class="ad-empty">${all.length ? (csFilter === 'new' ? 'Không có yêu cầu mới. Các yêu cầu đã liên hệ nằm ở bộ lọc khác.' : 'Không có yêu cầu nào ở trạng thái này.') : 'Chưa có yêu cầu tư vấn nào. Học viên gửi bằng lựa chọn “' + esc((W.CONSULT || {}).title || 'Được tư vấn trước') + '” trong hộp Mua thêm của app; bản demo chỉ thấy yêu cầu gửi từ trình duyệt này.'}</td></tr>`}</tbody></table></div></section>`;
   }
+  /* ---------------- Hàng chờ Mentor (Hỏi Mentor qua Zoom, src/js/mentorq.js) ----------------
+     Mentor xem ai đang trong phòng, ai đang chờ, mời người kế tiếp, trả lời câu hỏi bằng chữ. Dùng cài đặt đang sửa (W.MENTOR_ROOM). */
+  A.mqCfg = () => W.MENTOR_ROOM;
+  let mqAsk = 'new';
+  const mqTime = (t) => new Date(t).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+  const mqFiles = (L) => (L && L.length ? '<br>' + L.map((f) => `<span class="tag">${esc(f.name)}</span>`).join(' ') : '');
+  function mentorQ() {
+    if (!A.mq) return '<p>Thiếu src/js/mentorq.js</p>';
+    const d = A.mq.read(false), C = A.mq.cfg(), S = A.mq.nowSlot(), N = A.mq.nextSlot(), T = A.mq.turnMs(), now = Date.now();
+    const wait = d.list.filter((e) => e.status === 'wait').sort((a, b) => a.at - b.at), asks = d.asks.slice().reverse(), nNew = asks.filter((a) => a.status === 'new').length;
+    const rooms = A.mq.rooms().map((r) => {
+      const m = A.mq.mentorOf(r), x = d.list.find((e) => e.room === r.id && ['in', 'call'].includes(e.status));
+      const body = !x ? `<p class="ad-mute">Phòng trống.${S ? (wait.length ? ' ' + wait.length + ' người đang chờ.' : ' Chưa có ai chờ.') : ' Ngoài giờ trực.'}</p>
+          <div class="ad-ra" style="justify-content:flex-start"><button class="ad-btn" data-a="mqnext" data-room="${esc(r.id)}" ${S && wait.length ? '' : 'disabled'}>Mời người kế tiếp</button></div>`
+        : x.status === 'call' ? `<p><b>${esc(x.name)}</b> <span class="tag er-t-amb">Đang gọi lần ${x.calls}/${+C.maxCalls || 2}</span></p><p class="ad-mute">Chờ học viên bấm Vào phòng, còn <b data-mqcd="${x.callAt}">${Math.max(0, Math.ceil(((+C.callSecs || 60) * 1000 - (now - x.callAt)) / 1000))}</b> giây.</p>
+          <p><span class="tag">${esc(x.skill)}</span> ${esc(x.text)}${mqFiles(x.files)}</p><div class="ad-ra" style="justify-content:flex-start"><button class="ad-btn ghost" data-a="mqskip" data-id="${esc(x.id)}">Bỏ lượt, mời người kế tiếp</button></div>`
+        : `<p><b>${esc(x.name)}</b> <span class="tag er-t-${now - x.inAt > T ? 'red' : 'grn'}" data-mqin="${x.inAt}" data-max="${+C.turnMins || 15}">Trong phòng ${Math.floor((now - x.inAt) / 6e4)}/${+C.turnMins || 15} phút</span></p>
+          <p><span class="tag">${esc(x.skill)}</span> ${esc(x.text)}${mqFiles(x.files)}</p>
+          <div class="ad-ra" style="justify-content:flex-start"><button class="ad-btn" data-a="mqdone" data-room="${esc(r.id)}" data-next="1">Xong lượt, mời người kế tiếp</button><button class="ad-btn ghost" data-a="mqdone" data-room="${esc(r.id)}">Xong lượt</button></div>`;
+      return `<section class="ad-card mq-adroom"><h3>${esc(r.name)} · ${esc(m.name)}</h3>${body}</section>`;
+    }).join('');
+    return `<div class="ad-ph"><div><h1>Hàng chờ Mentor</h1><p class="ad-mute">Học viên có gói Mentor xếp hàng trong app (trang Hỏi Mentor) để gặp Mentor qua Zoom. Phòng trống thì bấm Mời người kế tiếp: học viên có ${+C.callSecs || 60} giây để vào, gọi ${+C.maxCalls || 2} lần không vào thì tự chuyển người kế tiếp. Mỗi lượt tối đa ${+C.turnMins || 15} phút. Câu hỏi gửi ngoài giờ trả lời ở bảng cuối trang. Bản demo chưa có máy chủ nên chỉ thấy hàng chờ của trình duyệt này${APP_URL ? ' (trang quản trị chạy riêng không thấy học viên trong app, chỉ thấy học viên mẫu)' : ''}; phòng Zoom thật chưa nối.</p></div><div class="ad-ra"><a class="ad-btn ghost" href="${secHref('MENTOR_ROOM')}">${IC.edit} Khung giờ, phòng, mentor</a></div></div>
+      <section class="ad-card" data-tour-at="mq-now"><p>${S ? `<span class="tag er-t-grn">Đang trong giờ trực</span> ${esc(S.slot.name || '')} đến ${S.forced ? 'hết ngày (bản demo)' : A.mq.hm(S.end)}` : `<span class="tag er-t-amb">Ngoài giờ trực</span> ${N ? 'Mở lại lúc ' + A.mq.hm(N.start) + (A.dayKey(new Date(N.start)) === A.today() ? ' hôm nay' : ' ngày ' + new Date(N.start).toLocaleDateString('vi-VN')) : 'Chưa cài khung giờ'}`} · Giờ trực: ${esc(A.mq.todaySlots().join(', ') || '(chưa có)')} · Tự mời người kế tiếp: ${C.autoNext ? 'bật' : 'tắt'}${C.on === false ? ' · <b>Đang tạm dừng</b>' : ''}</p></section>
+      <div class="mq-adrooms" data-tour-at="mq-rooms">${rooms || '<section class="ad-card"><p class="ad-mute">Chưa có phòng nào đang dùng. Thêm phòng ở Khung giờ, phòng & mentor.</p></section>'}</div>
+      <h2 class="ad-h2">Đang chờ (${wait.length})</h2>
+      <section class="ad-card flush"><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl" data-tour-at="mq-wait"><thead><tr><th>Thứ tự</th><th>Học viên</th><th>Câu hỏi</th><th>Đã chờ</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
+      ${wait.map((e, i) => `<tr><td><b>${i + 1}</b></td><td><b>${esc(e.name)}</b>${e.me ? ' <span class="tag">trên máy này</span>' : ''}<br><span class="ad-mute">xếp lúc ${A.mq.hm(e.at)}</span></td><td><span class="tag">${esc(e.skill)}</span> ${esc(e.text)}${mqFiles(e.files)}</td><td class="ad-nowrap">${Math.floor((now - e.at) / 6e4)} phút</td>
+        <td class="act"><div class="ad-ra">${A.mq.rooms().filter((r) => !d.list.some((x) => x.room === r.id && ['in', 'call'].includes(x.status))).map((r) => `<button class="ad-btn ghost sm" data-a="mqto" data-id="${esc(e.id)}" data-room="${esc(r.id)}">Mời vào ${esc(r.name)}</button>`).join('')}<button class="ad-ib danger" data-a="mqrm" data-id="${esc(e.id)}" aria-label="Bỏ khỏi hàng chờ">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="5" class="ad-empty">${S ? 'Chưa có ai chờ.' : 'Ngoài giờ trực, hàng chờ mở lại vào ca kế tiếp.'}</td></tr>`}</tbody></table></div></section>
+      <h2 class="ad-h2">Câu hỏi bằng chữ</h2>
+      <div class="ad-chips" role="group" aria-label="Lọc câu hỏi">${[['new', 'Chờ trả lời', nNew], ['ans', 'Đã trả lời', asks.length - nNew], ['all', 'Tất cả', asks.length]].map((x) => `<button class="ad-chip" data-a="mqaf" data-f="${x[0]}" aria-pressed="${mqAsk === x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('')}</div>
+      <section class="ad-card flush"><div class="ad-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="ad-tbl" data-tour-at="mq-asks"><thead><tr><th>Gửi lúc</th><th>Học viên</th><th>Câu hỏi</th><th>Trả lời</th></tr></thead><tbody>
+      ${asks.filter((a) => mqAsk === 'all' || a.status === mqAsk).map((a) => `<tr><td class="ad-nowrap">${mqTime(a.at)}${a.from === 'queue' ? '<br><span class="ad-mute">từ hàng chờ khi hết ca</span>' : ''}</td><td><b>${esc(a.name)}</b></td><td><span class="tag">${esc(a.skill || '')}</span> ${esc(a.text)}${mqFiles(a.files)}</td>
+        <td style="min-width:260px"><textarea class="ad-in" rows="3" data-mqans="${esc(a.id)}" aria-label="Câu trả lời cho ${esc(a.name)}" placeholder="Gõ câu trả lời, học viên thấy ngay trong app">${esc(a.answer || '')}</textarea><div class="ad-ra" style="justify-content:space-between;margin-top:6px"><span class="ad-mute">${a.ansAt ? 'Đã trả lời ' + mqTime(a.ansAt) + (a.ansBy ? ' · ' + esc(a.ansBy) : '') : ''}</span><button class="ad-btn sm" data-a="mqans" data-id="${esc(a.id)}">${a.answer ? 'Sửa trả lời' : 'Gửi trả lời'}</button></div></td></tr>`).join('') || `<tr><td colspan="4" class="ad-empty">${mqAsk === 'new' ? 'Không có câu hỏi nào chờ trả lời.' : 'Chưa có câu hỏi nào.'}</td></tr>`}</tbody></table></div></section>`;
+  }
   function examRegs(id) {
     const all = A.examRegs.all().slice().reverse();
     const note = `<p class="ad-mute">Học viên chọn kỳ thi, đơn vị, ngày thi và gửi hồ sơ trong app (Hồ sơ › Đăng ký thi). Trung tâm đăng ký hộ, cập nhật trạng thái ở đây; học viên thấy ngay trạng thái, lời nhắn, số báo danh, điểm. Bản demo chỉ thấy hồ sơ gửi từ trình duyệt này${APP_URL ? ' (trang quản trị chạy riêng không thấy hồ sơ của app; mở admin.html trong app để thử)' : ''}.</p>`;
@@ -790,7 +832,7 @@
     else if (h.startsWith('e/') && STUDIO_KEYS.includes(h.slice(2).split('/')[0])) { const parts = h.slice(2).split('/'); location.replace(studioHash(parts[0], dec(parts.slice(1)))); return 0; }
     else if (h.startsWith('s/') && STUDIO_KEYS.includes(h.slice(2))) { location.replace(SEC[h.slice(2)].href); return 0; }
     else if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; route = h; main = KEYS.includes(key) ? editPage(key, dec(parts.slice(1))) : '<p>Không có mục này.</p>'; }
-    else { const id = h.startsWith('s/') ? h.slice(2) : 'dash'; route = id; const s = SEC[id]; main = id === 'publish' ? publish() : id === 'guide' ? guides() : id.split('/')[0] === 'sotay' ? sotay(id.split('/')[1], id.split('/')[2]) : id === 'history' ? history() : id === 'reports' ? reports() : id === 'consults' ? consults() : id === 'pace' ? paceReport() : id.split('/')[0] === 'examregs' ? examRegs(id.split('/')[1]) : s && s.keys ? multiPage(s) : dash(); }
+    else { const id = h.startsWith('s/') ? h.slice(2) : 'dash'; route = id; const s = SEC[id]; main = id === 'publish' ? publish() : id === 'guide' ? guides() : id.split('/')[0] === 'sotay' ? sotay(id.split('/')[1], id.split('/')[2]) : id === 'history' ? history() : id === 'reports' ? reports() : id === 'consults' ? consults() : id === 'mentorq' ? mentorQ() : id === 'pace' ? paceReport() : id.split('/')[0] === 'examregs' ? examRegs(id.split('/')[1]) : s && s.keys ? multiPage(s) : dash(); }
     const y = scrollY, focusId = document.activeElement && document.activeElement.id;
     root.innerHTML = shell(main);
     /* Tiêu đề tab theo trang đang mở */
@@ -802,6 +844,17 @@
     return y;
   }
   const rerender = () => { const y = scrollY; render(); scrollTo(0, y); };
+  /* Hàng chờ Mentor: chạy luật mỗi giây (gọi lại, hết lượt), đếm giây tại chỗ; vẽ lại khi hàng chờ đổi mà người dùng không đang gõ */
+  let mqSig = '';
+  setInterval(() => {
+    if (route !== 'mentorq' || !A.mq) return;
+    const d = A.mq.read(false), sg = JSON.stringify([d.list.map((e) => e.id + e.status + e.calls), d.asks.length, A.mq.nowSlot() ? 1 : 0]);
+    const typing = document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName);
+    if (mqSig && sg !== mqSig && !typing && !document.querySelector('.dlg-back')) { mqSig = sg; rerender(); return; }
+    mqSig = sg; const now = Date.now(), cs = +(A.mq.cfg().callSecs) || 60;
+    root.querySelectorAll('[data-mqcd]').forEach((x) => { x.textContent = Math.max(0, Math.ceil((cs * 1000 - (now - +x.dataset.mqcd)) / 1000)); });
+    root.querySelectorAll('[data-mqin]').forEach((x) => { x.textContent = 'Trong phòng ' + Math.floor((now - +x.dataset.mqin) / 6e4) + '/' + x.dataset.max + ' phút'; });
+  }, 1000);
   window.addEventListener('hashchange', () => { document.body.classList.remove('ad-open'); if (document.activeElement && document.activeElement.id === 'ad-q') document.activeElement.blur(); render(); scrollTo(0, 0); if (hlText) { const t = norm(hlText); const el = [...document.querySelectorAll('.ad-content input, .ad-content textarea')].find((x) => norm(x.value).includes(t)); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('ad-flash'); el.focus({ preventScroll: true }); } hlText = ''; } });
 
   const parseP = (s) => { const i = s.indexOf(':'); return [s.slice(0, i), JSON.parse(s.slice(i + 1))]; };
@@ -868,6 +921,13 @@
     if (a === 'save') return save();
     if (a === 'admtourreset') { localStorage.removeItem('itts-admtour-state'); A.toast('Đã đặt lại. Mỗi trang sẽ hiện hướng dẫn như lần đầu mở.'); rerender(); return; }
     if (a === 'admtour') { const pg = b.dataset.pg, P = (A.ADMIN_TOUR_PAGES || {})[pg]; if (!P || !A.tour) return; location.hash = P.go(); setTimeout(() => A.tour(pg), 400); return; }
+    if (a === 'mqnext') { const e = A.mq.callNext(b.dataset.room); if (e) A.toast('Đã mời ' + e.name); return rerender(); }
+    if (a === 'mqto') { const e = A.mq.callTo(b.dataset.id, b.dataset.room); if (e) A.toast('Đã mời ' + e.name); return rerender(); }
+    if (a === 'mqdone') { const e = A.mq.finishRoom(b.dataset.room, !!b.dataset.next); if (b.dataset.next && e && e.name) A.toast('Đã mời ' + e.name); return rerender(); }
+    if (a === 'mqskip') { const id = b.dataset.id, d0 = A.mq.read(false), x = d0.list.find((e) => e.id === id); A.mq.remove(id); if (x) A.mq.callNext(x.room); return rerender(); }
+    if (a === 'mqrm') { A.dialog({ title: 'Bỏ học viên khỏi hàng chờ?', html: '<p class="muted">Học viên thấy thông báo lượt đã bị bỏ và có thể xếp hàng lại.</p>', ok: 'Bỏ khỏi hàng', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.mq.remove(b.dataset.id); rerender(); } }); return; }
+    if (a === 'mqaf') { mqAsk = b.dataset.f; return rerender(); }
+    if (a === 'mqans') { const t = root.querySelector(`[data-mqans="${CSS.escape(b.dataset.id)}"]`), v = t ? t.value.trim() : ''; if (!v) { A.toast('Gõ câu trả lời trước khi gửi'); return; } A.mq.answer(b.dataset.id, v, 'Mentor'); log('Trả lời câu hỏi Mentor'); A.toast('Đã gửi trả lời, học viên thấy ngay trong app'); return rerender(); }
     if (a === 'csf') { csFilter = b.dataset.f; return rerender(); }
     if (a === 'csdel') { A.dialog({ title: 'Xóa yêu cầu này?', html: '<p class="muted">Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.saveConsults(A.consults().filter((x) => x.id !== b.dataset.id)); rerender(); } }); return; }
     if (a === 'rpf') { rpFilter = b.dataset.f; return rerender(); }

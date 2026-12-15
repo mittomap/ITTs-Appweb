@@ -49,6 +49,7 @@
     profile: () => '#/ho-so',
     buddy: () => '#/ho-so/ban-dong-hanh',
     titles: () => '#/ho-so/danh-hieu',
+    mentor: () => '#/hoi-mentor',
     examRegs: () => '#/dang-ky-thi',
     examRegNew: () => '#/dang-ky-thi/moi',
     examReg: (id) => '#/dang-ky-thi/' + id,
@@ -115,6 +116,7 @@
     if (/^#\/module\/tu-vung\/so-tay/.test(h)) return 'notebook';
     if (/^#\/module/.test(h)) return 'modules';
     if (/^#\/tien-do/.test(h)) return 'progress';
+    if (/^#\/hoi-mentor/.test(h)) return 'mentor';
     if (/^#\/ho-so/.test(h)) return 'profile';
     return null;
   };
