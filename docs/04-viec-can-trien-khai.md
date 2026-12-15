@@ -145,6 +145,6 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 
 ## Sửa trực tiếp mọi chữ, ảnh trên app và web (15/12/2026)
 - **Đăng nhập quản trị:** công tắc Sửa trực tiếp, nút Chọn chỗ để sửa và Quản trị web đang hiện theo cờ trên máy (`A.SHOW_ADMIN_LINK`, `itts-web-admin`). Khi có backend: chỉ tài khoản quản trị thấy, máy chủ kiểm quyền khi lưu.
-- **Lưu và xuất bản thẳng lên máy chủ:** hiện bản nháp nằm trong trình duyệt, xuất bản bằng file (`content-data.js` của app, `src/noi-dung.json` của web). Đề xuất làm trước khi có backend đầy đủ: thêm lệnh `publish` vào Apps Script đang có (đã có `ADMIN_KEY`), script giữ một GitHub token (quyền ghi nội dung 2 repo, để trong Script Properties, không lộ ra trình duyệt) và commit file nội dung; workflow tự dựng lại. Nút Xuất bản trong 2 admin gọi lệnh đó kèm mật khẩu.
+- **Lưu và xuất bản thẳng lên máy chủ:** hiện bản nháp nằm trong trình duyệt, xuất bản bằng file (`content-data.js` của app, `src/noi-dung.json` của web). Đã tính phương án xuất bản qua Apps Script + GitHub token nhưng anh quyết định giữ cách xuất bản bằng file (15/12/2026); để lại cho backend thật.
 - **Chữ & ảnh sửa trên app (`UI_EDITS`):** thay theo chữ nguyên văn của từng đoạn chữ. Khi dev đổi chữ gốc trong code, rà mục này trong admin và xóa dòng không còn tác dụng. Ảnh tải lên lưu dạng data URL trong file nội dung: khi có máy chủ, chuyển sang kho ảnh và lưu link.
 
