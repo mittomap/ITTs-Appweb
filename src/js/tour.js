@@ -31,6 +31,7 @@
     stats: { name: 'Thanh trên: chuỗi ngày và XP', all: true },
     cart: { name: 'Thanh trên: giỏ hàng' },
     profile: { name: 'Thanh trên: Hồ sơ' },
+    admin: { name: 'Thanh trên: Trang quản trị' },
     tutor: { name: 'Góc dưới: bé nhắn Tutor', side: 'left' },
     help: { name: 'Thanh trên: nút xem lại hướng dẫn' },
     owned: { name: 'Khóa học: các khóa đã sở hữu' },

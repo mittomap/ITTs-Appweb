@@ -2642,3 +2642,12 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 #shop-body>.sh-cart{margin-top:auto}
 /* Giá gạch trong danh sách gói: nằm trên giá mới, cột giá hẹp lại để chữ gói không bị ép */
 .sh-price{text-align:right}.sh-price s.co-was{display:block;margin:0 0 1px;font-size:12px}
+
+/* Nút Trang quản trị trên thanh trên cùng, cạnh nút Sửa trực tiếp (trước đây nằm cuối sidebar, điện thoại không thấy) */
+.topbar .chip-adm{text-decoration:none;color:var(--ink);margin-right:8px;flex:none}
+.topbar .adm-tog+.chip-adm{margin-left:-2px}
+.topbar .adm-tog{margin-right:8px}
+@media (max-width:1180px){.chip-adm-l{display:none}.topbar .chip-adm{width:36px;padding:0;justify-content:center}}
+@media (max-width:440px){.topbar .chip-adm{width:34px;margin-right:0}.topbar .adm-tog{margin-right:0}
+  .topbar:has(.chip-adm){gap:4px;padding-left:8px;padding-right:8px}.topbar:has(.chip-adm) .stats{gap:3px}.topbar:has(.chip-adm) .brand{min-width:0;flex:1 1 auto}.topbar:has(.chip-adm) .brand img{max-width:100%;height:auto}.topbar:has(.chip-adm) .chip-btn{padding:0 4px;gap:2px}.topbar:has(.chip-adm) h1:empty{display:none}}
+@media (max-width:359px){.topbar .chip-adm{width:32px}}

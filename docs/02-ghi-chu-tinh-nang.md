@@ -446,3 +446,8 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Tour app:** trang Khóa học: bước "Nâng lên Trọn bộ" (thẻ nâng cấp) và bước mới "Trọn bộ cả lộ trình".
 - **Dữ liệu mẫu:** khóa VSTEP B2 của tài khoản mẫu đổi thành gói 6 tháng (490.000đ) để giá nâng cấp mẫu hợp lý (1.290.000 − 980.000 = 310.000đ).
 - **Website giới thiệu:** cần làm theo cùng dữ liệu (3 thẻ: Khóa lẻ, Trọn bộ, Trọn bộ + Mentor; nút Chưa chắc, cần tư vấn).
+
+## Mở Early bird 48 giờ và nút Trang quản trị trên thanh trên (15/12/2026)
+
+- **Early bird đang mở** từ 11:05 ngày 15/12/2026 (giờ Việt Nam), 48 giờ, tới 11:05 ngày 17/12/2026: Khóa lẻ 0đ, Trọn bộ 0đ (gói có Mentor, gia hạn, nâng cấp giữ giá thường). Đặt trong `content-data.js` (khóa `EARLY`), sửa hoặc tắt ở admin › Gói & giá › Early bird rồi xuất bản lại. Website giới thiệu đọc cùng file này nên đếm ngược trùng giờ.
+- **Nút Trang quản trị** chuyển từ cuối sidebar ra thanh trên cùng, bên phải, cạnh nút Sửa trực tiếp (`.chip-adm`, hiện khi `A.SHOW_ADMIN_LINK`). Máy tính rộng hiện icon bánh răng + chữ "Quản trị", màn hẹp và điện thoại chỉ hiện icon. Trước đây điện thoại không có lối vào admin. Tour có thêm chỗ chỉ "Thanh trên: Trang quản trị" (`data-tour-at="admin"`).
