@@ -22,7 +22,9 @@ dev.html              App học viên nạp từng file nguồn; thứ tự <scr
 admin.html            Trang quản trị (nạp bản đóng gói app + src/admin/*)
 content-data.js       Nội dung đã xuất bản từ admin (window.ITTS_CONTENT). {} = dùng nội dung gốc trong code
 version.json          Số phiên bản hiện tại, app đọc để nhắc tải lại
-dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ các bản trong 2 ngày gần nhất)
+dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ các bản trong 2 ngày gần nhất); app-<V>.js đủ nội dung, dùng cho admin
+dist/hv-<V>.js        Gói của app học viên (index.html): nội dung buổi các khóa phụ chỉ có khung
+dist/bai-<V>.js       Nội dung buổi đầy đủ của các khóa phụ, app tải sau khi trang đầu đã hiện (src/js/sessionsload.js)
 assets/               Logo, favicon
 src/css/app.css       Toàn bộ giao diện app
 src/js/               Lõi: util, routes, store, content, examclock, timing, buddy, bubble, report, account, streak, xp, update, rl (bài Đọc / Nghe dùng chung)...
@@ -55,7 +57,8 @@ Sửa ở `src/` rồi xem bằng `dev.html`. Trước khi đăng phải build �
 
 Script làm:
 1. Lấy số phiên bản `V = date +%s`, thay mọi `?v=` trong `dev.html`, `admin.html`, `src/js/app.js`.
-2. Gộp các file `src/js/*` theo đúng thứ tự trong `dev.html`, nén thành `dist/app-<V>.js`; nén CSS thành `dist/app-<V>.css`.
+2. Gộp các file `src/js/*` theo đúng thứ tự trong `dev.html`, nén thành `dist/app-<V>.js` (bản đủ, cho admin); nén CSS thành `dist/app-<V>.css`.
+   Cho app học viên: `scripts/split-sessions.js` tách nội dung buổi của các khóa phụ (mọi `data/sessions-*.js` không đụng tới khóa chính) thành khung buổi nằm trong `dist/hv-<V>.js` và nội dung đầy đủ `dist/bai-<V>.js`. App vẽ trang đầu bằng khung (tên buổi, số trang, loại trang: đủ cho danh sách buổi, phần trăm, mở khóa, đếm câu sai), tải ngầm `bai` khi rảnh; vào học buổi hay Sổ câu sai của khóa phụ trước khi tải xong thì hiện màn chờ "Đang mở bài học…" (chữ ở `UI_TEXT.lessonLoading`, `lessonLoadFail`, `lessonLoadRetry`). Khóa nào admin đã xuất bản nội dung riêng thì giữ bản của admin. Gói đầu từ 1,47 MB xuống khoảng 0,67 MB (nén gzip). `index.html` có màn mở app (logo) hiện ngay khi trang vừa tải.
 3. Sinh `index.html` từ `dev.html` (chỉ nạp 1 JS + 1 CSS, có `onerror` tự tải lại một lần nếu file đóng gói không tồn tại).
 4. Ghi `version.json`.
 5. Xóa bản đóng gói cũ hơn 2 ngày (luôn giữ ít nhất 4 bản) để trang HTML cũ còn trong bộ nhớ đệm vẫn tìm thấy file.
@@ -105,8 +108,8 @@ git push origin main:claude/project-thread-hwxu91   # GitHub Pages chạy từ n
 ```
 
 - **GitHub Pages**: Settings › Pages › Deploy from branch `claude/project-thread-hwxu91`, thư mục gốc. Pages cho đệm khoảng 10 phút.
-- **Artifact app** (`LSCkJMtjztdv6jK8soFxGh`): đăng các file của bản đã gộp `main`: `index.html`, `admin.html`, `dev.html`, `content-data.js`, `version.json`, `assets/*`, `dist/app-<V>.*` mới, `src/**` (cần cho `dev.html` và admin).
-- **Artifact admin** (`3hkMLTCkHBXALd3whKPkYc`, khi có đổi admin): `index.html` = `admin.html` nhưng thay `src/admin/flag.js` bằng `src/admin/flag-standalone.js`; `app.html` = bản sao `index.html` của app (khung xem trước của trình soạn); kèm `dist/app-<V>.*`, `content-data.js`, `assets/*`, `src/admin/*`.
+- **Artifact app** (`LSCkJMtjztdv6jK8soFxGh`): đăng các file của bản đã gộp `main`: `index.html`, `admin.html`, `dev.html`, `content-data.js`, `version.json`, `assets/*`, `dist/app-<V>.*`, `dist/hv-<V>.js`, `dist/bai-<V>.js` mới, `src/**` (cần cho `dev.html` và admin).
+- **Artifact admin** (`3hkMLTCkHBXALd3whKPkYc`, khi có đổi admin): `index.html` = `admin.html` nhưng thay `src/admin/flag.js` bằng `src/admin/flag-standalone.js`; `app.html` = bản sao `index.html` của app (khung xem trước của trình soạn); kèm `dist/app-<V>.*`, `dist/hv-<V>.js`, `dist/bai-<V>.js` (khung xem trước `app.html` dùng), `content-data.js`, `assets/*`, `src/admin/*`.
 - Không đăng từ nhánh riêng chưa gộp `main`.
 
 Khi có máy chủ thật: thay bằng CI (build + test + deploy) và tên miền riêng; bỏ bước đẩy nhánh Pages.

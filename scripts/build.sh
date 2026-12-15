@@ -19,7 +19,7 @@ rm -f dist/app.js dist/app.css
 KEEP_AFTER=$((V - 172800))
 ls dist/app-*.js 2>/dev/null | sort | head -n -4 | while read f; do
   n=$(basename "$f" .js); n=${n#app-}
-  if [ "$n" -lt "$KEEP_AFTER" ]; then rm -f "$f" "${f%.js}.css"; fi
+  if [ "$n" -lt "$KEEP_AFTER" ]; then rm -f "$f" "${f%.js}.css" "dist/hv-$n.js" "dist/bai-$n.js"; fi
 done
 mkdir -p dist
 : > dist/app.src.js
@@ -28,12 +28,29 @@ for f in $(grep -o 'src="src/js/[^"?]*' dev.html | sed 's/src="//'); do
   cat "$f" >> dist/app.src.js
 done
 $ESB dist/app.src.js --minify --target=es2019 --legal-comments=none --log-level=warning --outfile=dist/app-$V.js
+# Bản cho học viên (index.html): nội dung buổi của các khóa phụ tải sau (src/js/sessionsload.js).
+# Gói chính dist/hv-<V>.js chỉ có khung buổi của các khóa đó; nội dung đầy đủ ở dist/bai-<V>.js. Trang quản trị vẫn dùng dist/app-<V>.js (đủ nội dung).
+LAZY=""
+for f in $(grep -o 'src="src/js/[^"?]*' dev.html | sed 's/src="//'); do
+  case "$f" in src/js/data/sessions-*.js) grep -q VSTEP_SESSIONS "$f" || LAZY="$LAZY $f";; esac
+done
+node scripts/split-sessions.js dist/stub.src.js dist/bai.src.js $LAZY
+: > dist/hv.src.js
+STUB=0
+for f in $(grep -o 'src="src/js/[^"?]*' dev.html | sed 's/src="//'); do
+  case " $LAZY " in *" $f "*) if [ $STUB = 0 ]; then cat dist/stub.src.js >> dist/hv.src.js; STUB=1; fi; continue;; esac
+  printf '\n;/* %s */\n' "$f" >> dist/hv.src.js
+  cat "$f" >> dist/hv.src.js
+done
+$ESB dist/hv.src.js --minify --target=es2019 --legal-comments=none --log-level=warning --outfile=dist/hv-$V.js
+$ESB dist/bai.src.js --minify --target=es2019 --legal-comments=none --log-level=warning --outfile=dist/bai-$V.js
+rm dist/hv.src.js dist/bai.src.js dist/stub.src.js
 $ESB src/css/app.css --minify --log-level=warning --outfile=dist/app-$V.css
 rm dist/app.src.js
 # index.html = dev.html nhưng chỉ nạp 1 file JS và 1 file CSS
 awk -v V="$V" '
-  /<script src="src\/js\// { if (!done) { print "<script src=\"dist/app-" V ".js?v=" V "\" onerror=\"if(!/[?&]r=/.test(location.search))location.replace(location.pathname+\047?r=\047+Date.now()+location.hash)\"></script>"; done = 1 } next }
+  /<script src="src\/js\// { if (!done) { print "<script>window.ITTS_LAZY=\"dist/bai-" V ".js?v=" V "\"</script>"; print "<script src=\"dist/hv-" V ".js?v=" V "\" onerror=\"if(!/[?&]r=/.test(location.search))location.replace(location.pathname+\047?r=\047+Date.now()+location.hash)\"></script>"; done = 1 } next }
   { gsub(/src\/css\/app\.css\?v=[0-9]+/, "dist/app-" V ".css?v=" V); print }
 ' dev.html > index.html
 printf '{"v":"%s"}\n' "$V" > version.json
-echo "build $V: $(wc -c < dist/app-$V.js) B js, $(wc -c < dist/app-$V.css) B css"
+echo "build $V: $(wc -c < dist/hv-$V.js) B js học viên (+ $(wc -c < dist/bai-$V.js) B nội dung tải sau), $(wc -c < dist/app-$V.js) B js admin, $(wc -c < dist/app-$V.css) B css"

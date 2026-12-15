@@ -62,7 +62,7 @@ Theo handout "Buổi 1 - All about you": mỗi buổi có 5 phần **Vocabulary 
 ## Cấu trúc mã
 
 ```
-index.html               Bản đóng gói, nạp dist/app.js + dist/app.css (sinh bởi scripts/build.sh)
+index.html               Bản đóng gói, nạp dist/hv-<V>.js + dist/app-<V>.css, nội dung buổi khóa phụ tải sau từ dist/bai-<V>.js (sinh bởi scripts/build.sh)
 dev.html                 Khung trang nạp từng file nguồn trong src/
 src/css/app.css          Toàn bộ giao diện (màu #E11D2A / #1E9E57, font Lexend)
 src/js/util.js           Tiện ích, icon, linh vật, đọc to

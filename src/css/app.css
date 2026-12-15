@@ -58,6 +58,9 @@ p{margin:0}
 .topbar h1{font-size:20px}
 .topbar .brand{display:none;padding:0}
 .stats{display:flex;align-items:center;gap:8px}
+/* Số chuỗi ngày và XP trên thanh trên: màu đậm đủ tương phản (4.5:1) trên nền thẻ */
+.chip-streak{color:#C2410C}.chip-xp{color:#975A00}
+[data-theme=dark] .chip-streak{color:#FF8A4C}[data-theme=dark] .chip-xp{color:#F5B83D}
 .chip-stat{display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}
 .content{flex:1;padding:8px clamp(16px,calc(3vw * var(--vf, 1)),32px) 48px;width:100%;max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
 .tabbar{display:none}
@@ -586,6 +589,11 @@ button.ses-h:hover{background:var(--soft2)}
 /* logo trên nền trắng, bỏ khối đỏ */
 .brand-logo,.topbar .brand-logo,.side .brand-logo{background:transparent;box-shadow:none;padding:4px 6px}
 .brand-logo .lg-dark{display:none}
+/* Màn mở app (trong index.html, trước khi gói JS tải xong) */
+.boot{min-height:100vh;min-height:100dvh;display:grid;place-items:center;align-content:center}
+.boot img{width:160px;height:auto;animation:bootP 1.2s ease-in-out infinite alternate}
+@keyframes bootP{from{opacity:.45}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.boot img{animation:none}}
 [data-theme=dark] .brand-logo .lg-light{display:none}
 [data-theme=dark] .brand-logo .lg-dark{display:block}
 @media (max-width:759px){.topbar .brand-logo{padding:0}.topbar .brand-logo img{height:40px}}

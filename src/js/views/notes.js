@@ -2,7 +2,7 @@
 (function (A) {
   const { esc, icon, store } = A;
   const known = () => (store.get().vocab = store.get().vocab || {});
-  const words = (S) => { const out = []; S.parts.forEach((p) => p.pages.forEach((q) => { if (q.kind === 'cards') q.items.forEach((it) => out.push(it)); })); return out; };
+  const words = (S) => { const out = []; S.parts.forEach((p) => p.pages.forEach((q) => { if (q.kind === 'cards') (q.items || []).forEach((it) => out.push(it)); })); return out; };
   const grammar = (S) => S.parts.filter((p) => p.key === 'grammar');
   const speaker = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
   const hl = (ex, w) => { const e = esc(ex || ''), k = esc(w); const i = e.toLowerCase().indexOf(k.toLowerCase()); return i < 0 ? e : e.slice(0, i) + '<b>' + e.slice(i, i + k.length) + '</b>' + e.slice(i + k.length); };
@@ -22,11 +22,13 @@
   }
 
   /* Buổi có gì thì hiện sổ đó: có thẻ từ vựng → Sổ từ vựng, có lý thuyết ngữ pháp → Sổ ngữ pháp */
-  A.notesHas = (S) => ({ vocab: words(S).length > 0, grammar: grammar(S).some((g) => g.pages.some((q) => q.kind === 'theory')) });
+  A.notesHas = (S) => ({ vocab: S.parts.some((p) => p.pages.some((q) => q.kind === 'cards' && (!q.items /* khung buổi chưa tải nội dung */ || q.items.length))), grammar: grammar(S).some((g) => g.pages.some((q) => q.kind === 'theory')) });
   A.notesBtns = (S, cls) => { const h = A.notesHas(S), w = A.mistakes ? A.mistakes.count(S) : 0; return (h.vocab ? `<button class="${cls}" data-notes="${S.id}:vocab">${icon.cards(15)} Sổ từ vựng</button>` : '') + (h.grammar ? `<button class="${cls}" data-notes="${S.id}:grammar">${icon.book(15)} Sổ ngữ pháp</button>` : '') + (w ? `<button class="${cls} sn-wrong" data-notes="${S.id}:wrong">${icon.redo(15)} Sổ câu sai <i>${w}</i></button>` : ''); };
   let open = null;
   A.showNotes = (sid, tab) => {
     const S = A.findSession(sid); if (!S) return;
+    /* Khóa phụ chưa tải xong nội dung buổi (src/js/sessionsload.js): chờ rồi mở */
+    if (A.sessionsThen && !A.sessionsFull(A.courseOfSession(sid))) { A.sessionsThen(() => A.showNotes(sid, tab)); return; }
     const H = Object.assign({}, A.notesHas(S), { wrong: !!A.mistakes && A.mistakes.items(S).length > 0 });
     if (tab === 'wrong') H.wrong = true; /* mở thẳng Sổ câu sai: luôn hiện tab, kể cả khi chưa sai câu nào */
     if (!H.vocab && !H.grammar && !H.wrong) return;

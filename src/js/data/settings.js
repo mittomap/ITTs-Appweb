@@ -414,6 +414,9 @@
   A.UI_TEXT = {
     heroTitle: 'Hôm nay học gì? Bấm vào là đi',
     heroNote: 'Mỗi buổi chừng 45 phút, từng phần ngắn đi lần lượt.',
+    lessonLoading: 'Đang mở bài học…',
+    lessonLoadFail: 'Chưa tải được bài học. Kiểm tra mạng rồi thử lại.',
+    lessonLoadRetry: 'Thử lại',
     bestLabel: 'Nên chọn',
     otherNote: 'Học một khóa vừa cần, hay trọn lộ trình cho chắc phần.',
     bundleBtn: 'Học trọn lộ trình',
