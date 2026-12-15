@@ -59,7 +59,7 @@
   A.EARLY = { on: false, start: '', hours: 48, price: 0, priceFull: '', label: 'Early bird', title: 'Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ', text: 'Khóa lẻ còn {gia}, Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.', btn: 'Chọn khóa ngay' };
   A.earlyStart = (s) => { const m = String(s || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?$/); return m ? Date.parse(`${m[1]}-${m[2]}-${m[3]}T${String(m[4] || 0).padStart(2, '0')}:${m[5] || '00'}:00+07:00`) : NaN; };
   A.early = (at) => {
-    const E = A.EARLY || {}, t0 = A.earlyStart(E.start), h = +E.hours, now = at || Date.now();
+    const E = A.EARLY || {}, t0 = A.earlyStart(E.start), h = +E.hours, now = at || A.priceAt || Date.now(); /* A.priceAt: giờ chốt giá của đơn đang thanh toán (checkout.js) */
     if (E.on === false || isNaN(t0) || !(h > 0)) return null;
     const end = t0 + h * 36e5; if (now < t0 || now >= end) return null;
     const price = Math.max(0, Math.round(+E.price || 0)), gia = price ? A.money(price) : '0đ';
@@ -77,7 +77,7 @@
     const v = P.mentorMonths ? Math.max(0, P.price - Math.max(0, B.price - E.priceFull)) : E.priceFull;
     return v < P.price ? v : null;
   };
-  /* Giá Early bird của một gói (null = không áp). Khóa lẻ: owned = đang có khóa này còn hạn (gia hạn giữ giá thường). Trọn bộ: xem A.earlyBundle */
+  /* Giá Early bird của một gói (null = không áp). Khóa lẻ: owned = đang có khóa này còn hạn hoặc khóa thuộc Trọn bộ (gia hạn giữ giá thường); khóa lẻ đã hết hạn truyền false (mua lại như người mới). Trọn bộ: xem A.earlyBundle, owned bỏ qua */
   A.earlyPrice = (P, owned) => { if (P && P.bundle) return A.earlyBundle(P); const E = !owned && P && A.early(); if (!E) return null; const v = E.price; return v != null && v < P.price ? v : null; };
   /* Dải Early bird (Trang chủ, Khóa học): cùng kiểu thông báo .exp-note của app, đồng hồ đếm ngược .up-cd */
   A.earlyBanner = (noBtn) => {

@@ -132,3 +132,9 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
   - Giáo viên hoặc Mentor có hộp thư trong admin để trả lời và chữa bài.
   - Học viên xem câu trả lời ngay trong app, có thông báo khi có trả lời mới.
   - Chỉ mở cho người có gói Mentor (không giới hạn hoặc còn buổi).
+
+## Audit vòng 4: việc phía máy chủ (15/12/2026)
+
+- **Chặn bài theo quyền ở máy chủ:** app đã chặn ở giao diện (`A.sessionOpen`), nhưng nội dung buổi vẫn nằm trong file JS. Bản thật cần API trả nội dung buổi chỉ khi tài khoản có khóa còn hạn hoặc là buổi học thử (`RULES.trialSes`).
+- **Giá chốt và giữ đơn ở máy chủ:** đơn tạo ra ghi giá tại thời điểm tạo và hạn giữ (`holdMins`); cổng thanh toán chỉ nhận đúng số tiền đó trước hạn giữ, quá hạn thì hủy đơn.
+- **Đơn ghi ở máy chủ:** bản demo đã đọc lại giữa các tab, bản thật lưu đơn và quyền ở máy chủ, không dựa vào localStorage.
