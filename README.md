@@ -41,6 +41,7 @@ Mọi màn hình có URL riêng dạng `#/...` (hash route: chạy được cả
 | `#/tien-do` | Tiến độ | `#/progress` |
 | `#/ho-so`, `#/ho-so/ban-dong-hanh` | Hồ sơ, mục Bạn đồng hành | `#/profile`, `#/profile/buddy` |
 | `#/ho-so/danh-hieu` | Bộ sưu tập danh hiệu (đã đạt, chưa đạt, danh hiệu đang đeo) | |
+| `#/hoi-mentor` | Hỏi Mentor: xếp hàng gặp Mentor qua Zoom, câu hỏi bằng chữ ngoài giờ | |
 | `#/ho-so/dang-ky-thi` | Đăng ký thi: danh sách hồ sơ | `#/exam-reg` |
 | `#/ho-so/dang-ky-thi/moi` | Đăng ký kỳ thi mới | `#/exam-reg/new` |
 | `#/ho-so/dang-ky-thi/:mã`, `/:mã/sua` | Xem, sửa một hồ sơ | `#/exam-reg/r/:id`, `#/exam-reg/edit/:id` |

@@ -23,6 +23,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 13. [Module mua thêm](#13-module-mua-thêm)
 14. [Hồ sơ, thời hạn, cửa hàng](#14-hồ-sơ-thời-hạn-cửa-hàng)
 15. [Hỏi giáo viên và popup Mentor](#15-hỏi-giáo-viên-và-popup-mentor)
+15b. [Hỏi Mentor qua Zoom (hàng chờ)](#15b-hỏi-mentor-qua-zoom-hàng-chờ)
 16. [Đăng ký thi](#16-đăng-ký-thi)
 17. [Phản ánh](#17-phản-ánh)
 18. [Lưu nháp](#18-lưu-nháp)
@@ -203,7 +204,15 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Mô tả:** Trong bài có nút Hỏi giáo viên (ghi vị trí phần/hoạt động vào ghi chú); trang Tự đánh giá có ô ghi câu hỏi cho giáo viên; Sổ câu sai cũng có nút này. Sau khi ghi câu hỏi, popup Mentor hiện tối đa 1 lần/ngày: chưa có Mentor không giới hạn thì mời chọn gói, đang có thì xác nhận câu hỏi đã gửi.
 - **File chính:** `src/js/views/lesson.js`, `mistakes.js`, `account.js` (phần gợi ý Mentor).
 - **Dữ liệu:** `S.lessons[id].notes`, `S.mentorAskDay`.
-- **Giới hạn:** câu hỏi **chưa tới giáo viên nào**; cần hàng đợi câu hỏi phía máy chủ.
+- **Giới hạn:** câu hỏi ghi trong bài **chưa tới giáo viên nào**; học viên chép sang trang Hỏi Mentor (mục 15b, có nút chép câu đã ghi) để gửi Mentor.
+
+### 15b. Hỏi Mentor qua Zoom (hàng chờ)
+- **Mô tả:** trang `#/hoi-mentor` (menu Hỏi Mentor trên máy tính; điện thoại mở bằng nút Hỏi Mentor trên ô Mentor ở Trang chủ và Hồ sơ). Mỗi ngày có các khung giờ trực (mặc định 9:00–12:00, 15:00–20:00), mỗi phòng Zoom một Mentor (mặc định 2 phòng). Học viên có gói Mentor chọn kỹ năng, ghi câu hỏi, đính kèm bài (tối đa 3 tệp), có thể chép câu đã ghi khi học, rồi bấm Xếp hàng. Màn chờ hiện vị trí và giờ vào phòng dự kiến; học viên học tiếp ở trang khác, đến lượt thì thanh báo hiện trên mọi trang (bíp, rung), có `callSecs` giây để vào, gọi `maxCalls` lần không vào thì chuyển người kế tiếp. Trong phòng có đồng hồ lượt (`turnMins` phút, báo trước `warnMins` phút), mic, camera, Rời phòng. Ngoài giờ trực (hoặc hết ca khi chưa tới lượt) thì thành câu hỏi bằng chữ, Mentor trả lời trong admin, học viên thấy ở mục Câu hỏi và các lượt của bạn. Chưa có gói Mentor thì trang mời chọn gói. Mentor theo buổi: mỗi lượt vào phòng trừ 1 buổi.
+- **Admin:** Mentor trực tuyến › **Hàng chờ Mentor** (`#/hang-cho-mentor`: phòng, Mời người kế tiếp, Xong lượt, bảng người chờ, mời thẳng vào phòng trống, bỏ khỏi hàng, trả lời câu hỏi bằng chữ; menu có số đỏ = người chờ + câu hỏi chưa trả lời) và **Khung giờ, phòng & mentor** (`#/khung-gio-mentor`, `A.MENTOR_ROOM`: khung giờ, ngày trực, phòng, mentor, thời lượng, số giây chờ, số lần gọi, số người tối đa, tự mời người kế tiếp, kỹ năng, chữ). Bật Sửa trực tiếp trên trang Hỏi Mentor mở thẳng phần cài đặt này.
+- **Bản demo:** thanh "Bản demo: thử các tình huống" (xem như trong giờ / ngoài giờ, Mentor xong lượt mời người kế tiếp, làm lại hàng chờ), 5 học viên mẫu, mentor mẫu tự mời người kế tiếp. Phòng Zoom là khung mô phỏng.
+- **File chính:** `src/js/views/mentor.js`, `src/js/mentorq.js` (`A.mq`), `src/admin/admin.js` (`mentorQ`), cài đặt `src/js/data/settings.js` (`A.MENTOR_ROOM`), tour `page: 'mentor'`.
+- **Dữ liệu:** `localStorage['itts-mentor-q']` (hàng chờ trong ngày, câu hỏi bằng chữ, lịch sử lượt), `localStorage['itts-mq-force']` (nút xem như trong giờ / ngoài giờ của bản demo), `sessionStorage['itts-mq-draft']` (câu hỏi đang gõ), buổi đã dùng cộng vào `S.mentor.used`.
+- **Giới hạn:** chưa có máy chủ nên hàng chờ chỉ chung giữa app và admin trên cùng trình duyệt; chưa nối Zoom thật; tệp đính kèm chỉ lưu tên. Việc nối thật: [Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md).
 
 ### 16. Đăng ký thi
 - **Mô tả:** Học viên chọn kỳ thi (VSTEP, APTIS), đơn vị, đợt thi; điền hồ sơ (thông tin cá nhân, CCCD, ảnh giấy tờ thu nhỏ); xem, sửa, hủy, theo dõi trạng thái. Trung tâm đăng ký hộ và cập nhật trạng thái, số báo danh, điểm trong admin.

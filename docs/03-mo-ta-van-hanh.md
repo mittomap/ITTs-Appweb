@@ -186,6 +186,8 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `itts-exam-reg-draft[-<mã>]` | Nháp hồ sơ đăng ký thi | `examreg.js` |
 | `itts-reports`, `itts-report-draft` | Phản ánh, nháp phản ánh | `report.js`, admin |
 | `itts-consults` | Yêu cầu tư vấn (lựa chọn Được tư vấn trước trong hộp Mua thêm) | `account.js`, admin |
+| `itts-mentor-q` | Hàng chờ Mentor trong ngày, câu hỏi bằng chữ và câu trả lời, lịch sử lượt (app và admin cùng trình duyệt dùng chung) | `mentorq.js`, `views/mentor.js`, admin |
+| `itts-mq-force` | Bản demo: xem như trong giờ / ngoài giờ trực | `mentorq.js` |
 | `itts-tutor-bubble`, `itts-tutor-draft` | Trạng thái nút Tutor, nháp câu hỏi | `tutor.js` |
 | `itts-bub-recent` | Câu bong bóng vừa hiện | `bubble.js` |
 | `itts-tts-speed` | Tốc độ audio | `util.js` |
@@ -201,6 +203,11 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 `sessionStorage` (chỉ trạng thái giao diện, mất khi đóng tab): `itts-vocab`, `itts-write-lv`, `itts-mk`, `itts-wb-p|m`, `itts-ctab-<khóa>`, `itts-prog-c`, `itts-bub-ev`, `itts-bub-once`, `itts-pace-cur` (phần đang đo tốc độ học).
 
 Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi thứ trong bộ nhớ, không ghi vào các khóa trên.
+
+### Vận hành Hỏi Mentor qua Zoom
+- Trong ca trực, mentor mở admin › Mentor trực tuyến › Hàng chờ Mentor: phòng trống bấm Mời người kế tiếp, xong lượt bấm Xong lượt, mời người kế tiếp; cuối ca trả lời câu hỏi bằng chữ ở bảng cuối trang. Admin › Sổ tay công việc có mục "Trực Hỏi Mentor qua Zoom".
+- Đổi khung giờ, ngày trực, số phòng, mentor, thời lượng mỗi lượt, số giây chờ, số lần gọi: Khung giờ, phòng & mentor, rồi xuất bản.
+- Bản demo chưa có máy chủ: hàng chờ chỉ chung giữa app và admin mở trên cùng một trình duyệt. Luật và việc nối máy chủ, Zoom: [07 Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md).
 
 ## 9. Xử lý sự cố: cache, trang trắng
 

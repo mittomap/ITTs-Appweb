@@ -41,6 +41,7 @@ Lưu ý: hai artifact là hai nguồn khác nhau, nên **bản nháp và dữ li
 - Lộ trình đến ngày thi, Tiến độ, streak, XP, bạn đồng hành (3 bé) và bong bóng lời nhắn theo ngữ cảnh.
 - Module mua thêm: Bộ sưu tập từ vựng, Luyện gõ nhanh, Nghe chép, Nhìn tranh gõ từ, Shadowing, Câu mẫu Writing.
 - Hồ sơ: thời hạn tài khoản, cửa hàng (Gói app / Mentor / Module), popup Mentor, Đăng ký thi hộ.
+- Hỏi Mentor qua Zoom (15/12/2026): hàng chờ trong 2 khung giờ mỗi ngày, 1–2 phòng, báo đến lượt, phòng Zoom mô phỏng, câu hỏi bằng chữ ngoài giờ; admin Hàng chờ Mentor và Khung giờ, phòng & mentor. Phần máy chủ và Zoom thật: [07](07-dac-ta-mentor-zoom.md).
 - Phản ánh lỗi nội dung, Hỏi giáo viên, lưu nháp mọi ô nhập dài, tốc độ audio, hệ thống URL tiếng Việt, nhắc tải lại khi có bản mới.
 
 **Phía quản trị** (`admin.html`):
