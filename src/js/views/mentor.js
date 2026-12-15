@@ -321,7 +321,12 @@
             zmode = 'sdk'; zhost = document.createElement('div'); zhost.className = 'mq-zhost'; A.rerenderView(); zattach();
             const onEnd = () => { const x = A.mq.mine(A.mq.read()); if (x && x.status === 'in') A.mq.end(x.id, 'self'); zreset(); A.rerenderView(); };
             A.mq.zoom.join(zhost, t, A.mq.meName(), onEnd).then(() => { A.mq.enter(e.id); A.rerenderView(); })
-              .catch(() => { zreset(); A.toast(T('tZoomLink')); link(); });
+              .catch((err) => {
+                zreset(); const z = A.mq.zoom.why(err);
+                /* Phòng Zoom chưa bắt đầu: không mở tab Zoom riêng, giữ lượt để bấm Vào phòng lại khi Mentor mở phòng */
+                if (z.kind === 'notStarted') { A.toast(T('tZoomWait')); A.rerenderView(); return; }
+                A.toast(T('tZoomLink') + (z.code ? ' (' + T('tZoomCode', { code: z.code }) + ')' : '')); link();
+              });
           });
           return true;
         }

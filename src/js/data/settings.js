@@ -185,6 +185,8 @@
     ['zDemo', 'Khung gọi demo: ghi chú', 'Bản demo: khung gọi Zoom mô phỏng. Khi trung tâm nối máy chủ và Zoom, phòng Zoom thật hiện đúng chỗ này.'],
     ['tNoZoom', 'Báo: chưa mở được phòng Zoom', 'Chưa mở được phòng Zoom: trung tâm chưa nối Zoom cho phòng này. Bạn báo Mentor giúp nhé'],
     ['tZoomLink', 'Báo: chuyển sang mở bằng app Zoom', 'Không mở được Zoom ngay trong trang, app chuyển sang mở bằng Zoom'],
+    ['tZoomCode', 'Báo: mã lỗi Zoom kèm theo · {code}', 'mã lỗi Zoom {code}'],
+    ['tZoomWait', 'Báo: phòng Zoom chưa bắt đầu (Mentor chưa mở phòng)', 'Mentor chưa mở phòng Zoom. Bạn chờ chút rồi bấm Vào phòng lại nhé, lượt của bạn vẫn giữ.'],
     ['endTitle', 'Kết thúc lượt: tiêu đề', 'Rời phòng và kết thúc lượt?'],
     ['endText', 'Kết thúc lượt: giải thích', 'Lượt này sẽ kết thúc, Mentor mời người kế tiếp. Còn thắc mắc thì bạn xếp hàng lại.'],
     ['endOk', 'Kết thúc lượt: nút đồng ý', 'Kết thúc lượt'],

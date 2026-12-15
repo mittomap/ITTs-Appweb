@@ -278,6 +278,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Máy chủ điền sẵn:** `MENTOR_ROOM.api` mặc định là link `/exec` của Sheet đăng ký. App hỏi thử `GET ?action=mentor_ping` (không ghi gì); chỉ khi trả về JSON có `zoom` và `key` (tức mentor.gs đã chạy) mới dùng máy chủ, chưa thì chạy như bản demo, 5 phút hỏi lại một lần. Admin › Hàng chờ Mentor hiện "Máy chủ chưa có mã Hỏi Mentor" kèm nút Kiểm tra lại. Nội dung đã lưu có ô api trống thì lấy link mặc định; gõ `demo` để ép bản demo.
 - **Phòng chưa có Zoom thì ẩn:** máy chủ trả `ready` (các phòng đã có `ROOM_<mã>` trong Script Properties). Có máy chủ thì app và admin chỉ hiện các phòng đó; admin › Hàng chờ Mentor ghi rõ phòng nào đang ẩn và cần thêm `ROOM_...` nào. Chưa đặt phòng Zoom nào thì hiện hết như cũ. Tên phòng: đọc tên cuộc họp qua khóa API Zoom, hoặc lấy phần thứ 4 của `ROOM_<mã>` (vd. `...|Thầy Luân - Mentor`).
 - **Mỗi lượt 5 phút (anh chốt 15/12/2026):** `turnMins` mặc định 5, báo sắp hết lượt trước 1 phút (`warnMins`). Bản đã lưu trong admin còn 15 phút thì app tự đổi thành 5 (muốn lượt dài hơn thì đặt số khác 15).
+- **Nhúng Zoom trong trang:** chỉ điện thoại, máy tính bảng (theo loại máy, không theo độ rộng cửa sổ) mới mở bằng app Zoom. Lỗi nhúng được ghi `localStorage itts-mq-zerr` và Console, thông báo kèm mã lỗi; phòng chưa bắt đầu (mã 3008) thì giữ lượt, báo chờ Mentor mở phòng (`tZoomWait`).
 - **Tour:** bước mới `mentor:mq-dev`; bước `mq-main` nói về hộp báo lớn. Sổ tay trang Hỏi Mentor có mục Kiểm tra mic, camera.
 
 ## Quản trị

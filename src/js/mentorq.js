@@ -343,7 +343,18 @@
       const load = () => { if (window.ZoomMtgEmbedded) return Promise.resolve(); const v = ver(), b = 'https://cdn.jsdelivr.net/npm/@zoom/meetingsdk@' + v + '/dist/'; return js(b + 'lib/vendor/react.min.js').then(() => js(b + 'lib/vendor/react-dom.min.js')).then(() => js(b + 'zoom-meeting-embedded-' + v + '.min.js')); };
       return {
         demo: () => !api(),
-        mobile: () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || matchMedia('(max-width: 820px)').matches,
+        /* Điện thoại, máy tính bảng (kể cả iPad báo là Mac): mở bằng app Zoom. Cửa sổ máy tính hẹp vẫn nhúng trong trang */
+        mobile: () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)),
+        /* Lỗi nhúng Zoom: { code, why } để báo đúng cho học viên và ghi lại cho admin (A.mq.zoom.last) */
+        why: (err) => {
+          const code = err && (err.errorCode != null ? err.errorCode : err.code != null ? err.code : err.message === 'load' ? 'load' : '');
+          const r = String((err && (err.reason || err.message || err.type)) || err || '').slice(0, 160);
+          const k = String(code) === '3008' || /not started|chưa bắt đầu/i.test(r) ? 'notStarted' : String(code) === 'load' ? 'load' : /signature|3712|3705|124/i.test(r + ' ' + code) ? 'sig' : 'other';
+          const o = { code: String(code || ''), reason: r, kind: k, at: Date.now() }; try { localStorage.setItem('itts-mq-zerr', JSON.stringify(o)); } catch (e) { /* bỏ qua */ }
+          try { console.warn('[Hỏi Mentor] Zoom không nhúng được', o, err); } catch (e) { /* bỏ qua */ }
+          return o;
+        },
+        last: () => { try { return JSON.parse(localStorage.getItem('itts-mq-zerr') || 'null'); } catch (e) { return null; } },
         /* el: khung chứa; t: vé; onEnd: Zoom báo đã rời phòng hoặc phòng đóng */
         join: (el, t, name, onEnd) => load().then(async () => {
           zc = window.ZoomMtgEmbedded.createClient();

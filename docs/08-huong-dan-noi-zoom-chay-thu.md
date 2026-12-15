@@ -89,6 +89,8 @@ Nên thử trên trang GitHub của app. Khung Zoom có thể không chạy bên
 
 ## Lỗi hay gặp
 
+- **Zoom mở ở tab riêng thay vì trong trang:** trên máy tính app nhúng Zoom ngay trong trang; chỉ điện thoại, máy tính bảng mới mở bằng app Zoom. Nếu máy tính vẫn mở tab riêng thì nhúng bị lỗi: thông báo hiện "mã lỗi Zoom …" (mở Console của trình duyệt thấy dòng `[Hỏi Mentor] Zoom không nhúng được`). Phòng Zoom chưa bắt đầu (Mentor chưa bấm Bắt đầu, phòng tắt "Cho phép vào trước chủ phòng") thì app không mở tab riêng mà báo học viên chờ Mentor mở phòng rồi bấm Vào phòng lại.
+
 | Hiện tượng | Cách xử lý |
 |---|---|
 | Admin báo "Không kết nối được máy chủ" | Link /exec sai, hoặc bản triển khai chưa để **Bất kỳ ai** truy cập |
