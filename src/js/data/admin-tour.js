@@ -15,7 +15,7 @@
   A.ADMIN_TOUR = [
     /* Tour chính: Bảng điều khiển */
     S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Ở đây bạn soạn và sửa mọi thứ học viên thấy trong app, không cần biết code. Mình dẫn bạn đi một vòng khoảng 2 phút, sau đó mỗi trang lần đầu mở sẽ có hướng dẫn riêng.', 'hi'),
-    S('main', 'nav', 'Menu các mục', 'Các mục xếp theo việc bạn làm: Hôm nay, Việc cần xử lý (tư vấn, phản ánh, hồ sơ thi, nội dung cần xem lại), Khóa học & đề, Module & từ vựng, Bán hàng, Mentor, Lịch thi, Trải nghiệm học viên, Cài đặt, Trợ giúp. Chấm màu cạnh tên là mục có thay đổi chưa xuất bản.'),
+    S('main', 'nav', 'Menu các mục', 'Các mục xếp theo việc bạn làm: Hôm nay, Việc cần xử lý (tư vấn, phản ánh, hồ sơ thi, nội dung cần xem lại), Khóa học & đề, Module & từ vựng, Bán hàng, Mentor, Lịch thi, Trải nghiệm học viên, Hướng dẫn học viên (tour, mẹo, sổ tay), Cài đặt, Trợ giúp. Chấm màu cạnh tên là mục có thay đổi chưa xuất bản.'),
     S('main', 'm-guide', 'Sổ tay công việc', 'Không nhớ làm một việc thế nào? Mở Hướng dẫn sử dụng: mỗi việc thường làm có các bước cụ thể và nút Chỉ tôi làm để mình dẫn tận nơi.', 'think'),
     S('main', 'm-sotay', 'Sổ tay bằng ảnh', 'Hai cuốn sổ tay có ảnh chụp từng màn hình, đánh số chỗ cần bấm: cuốn quản trị cho bạn, cuốn học viên để trả lời học viên. In ra PDF được.'),
     S('main', 'dash-stats', 'Nội dung đang có', 'Số khóa, buổi, câu hỏi, đề luyện, đề thi thử, từ vựng. Bấm vào một ô để mở thẳng mục đó.'),
@@ -208,7 +208,7 @@
     G('Bạn đồng hành & hướng dẫn', 'Sửa bé đồng hành và màu nhấn', 'Khi đổi tính cách, câu thoại hay màu của các bé.', [
       'Mở Trải nghiệm học viên › Bạn đồng hành, bấm một bé.', 'Màu chính: tên và thẻ của bé. Màu nhấn toàn trang: màu nút, mục đang chọn khi học viên chọn bé này; xem ô xem trước.', 'Câu tự giới thiệu hiện ở màn chọn bé lần đầu.', 'Câu thoại theo tình huống: mỗi tình huống nhiều câu, app chọn ngẫu nhiên.', 'Lời nhắn theo ngữ cảnh (bong bóng góc phải) ở mục riêng.'], '#/ban-dong-hanh', 'edit'),
     G('Bạn đồng hành & hướng dẫn', 'Sửa tour và mẹo cho học viên', 'Khi đổi giao diện app hoặc thêm dạng câu hỏi mới.', [
-      'Mở Trải nghiệm học viên › Tour hướng dẫn hoặc Mẹo lần đầu.', 'Sửa lời, tắt bước không cần, đổi thứ tự.', 'Bấm Xem thử để chạy như học viên mới.', 'Muốn thêm bước ở một chỗ mới: trên app bật Sửa trực tiếp, bấm Thêm bước tour và chỉ vào chỗ đó.'], '#/tour-huong-dan', 'tourcfg'),
+      'Mở Hướng dẫn học viên › Tour hướng dẫn hoặc Mẹo lần đầu.', 'Sửa lời, tắt bước không cần, đổi thứ tự.', 'Bấm Xem thử để chạy như học viên mới.', 'Muốn thêm bước ở một chỗ mới: trên app bật Sửa trực tiếp, bấm Thêm bước tour và chỉ vào chỗ đó.'], '#/tour-huong-dan', 'tourcfg'),
     G('Bạn đồng hành & hướng dẫn', 'Sửa hướng dẫn cho người quản trị', 'Khi bàn giao cho người mới hoặc đổi cách làm.', [
       'Mở Trợ giúp › Sửa hướng dẫn trang quản trị (các bước chạy trên từng trang) hoặc Sổ tay công việc (trang này).', 'Sửa lời, thêm bước, tắt bước.', 'Bấm Xem thử để chạy ngay, chưa cần lưu. Lưu và xuất bản để máy khác cũng thấy.'], '#/huong-dan-quan-tri', 'tourcfg'),
     G('Lưu & xuất bản', 'Đưa thay đổi tới học viên', 'Sau mỗi đợt sửa.', [
