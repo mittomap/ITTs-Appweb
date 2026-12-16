@@ -510,9 +510,12 @@
       if (v !== DEV[k]) { DEV[k] = v; devSave(); }
     }).catch(() => { /* Safari, Firefox cũ không hỏi được trước */ }));
   };
+  /* asking: trình duyệt đang hiện ô hỏi quyền (không lưu qua lần tải trang) */
+  let ASK = '';
   const devCheck = () => {
     const md = navigator.mediaDevices;
     if (!md || !md.getUserMedia) { DEV.mic = DEV.cam = 'na'; devSave(); return Promise.resolve(DEV); }
+    ASK = 'mc'; devSave();
     const stop = (s) => s.getTracks().forEach((t) => t.stop());
     const why = (e) => (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? 'block' : 'none');
     return md.getUserMedia({ audio: true, video: true }).then((s) => { stop(s); DEV.mic = 'ok'; DEV.cam = 'ok'; })
@@ -521,12 +524,32 @@
         /* Không có camera (hoặc camera đang bận): thử riêng mic */
         return md.getUserMedia({ audio: true }).then((s) => { stop(s); DEV.mic = 'ok'; DEV.cam = 'none'; }).catch((e2) => { DEV.mic = why(e2); DEV.cam = 'none'; });
       })
-      .then(() => { devSave(); return DEV; });
+      .then(() => { ASK = ''; devSave(); return DEV; });
   };
-  const devNoti = () => (!('Notification' in window) ? Promise.resolve('na') : Promise.resolve(Notification.requestPermission()).catch(() => '').then(() => { DEV.noti = notiSt(); devSave(); return DEV.noti; }));
+  const devNoti = () => (!('Notification' in window) ? Promise.resolve('na') : (ASK = 'noti', devSave(), Promise.resolve(Notification.requestPermission()).catch(() => '').then(() => { ASK = ''; DEV.noti = notiSt(); devSave(); return DEV.noti; })));
+  /* Một thành phần chung cho trang học viên (Hỏi Mentor) và Cổng Mentor / Điều hành buổi: cùng kiểu dáng, cùng trạng thái
+     (chưa cho phép: 1 dòng + nút Cho phép · đang hỏi · bị chặn: cách bật lại + Kiểm tra lại · không có mic · đã sẵn sàng: 1 dòng tick, không khung).
+     act(k) trả thuộc tính nút cho từng trang: k = 'allow' | 'check' | 'noti'. need: khóa chữ dòng "chưa cho phép" (học viên dNeed, Mentor dNeedM) */
+  const devBox = (o) => {
+    o = o || {}; const D = DEV, I = A.icon || {}, H = (k) => A.esc(tx(k)), act = o.act || (() => ''), tour = o.tour ? ` data-tour-at="${o.tour}"` : '';
+    const ic = (n) => (I[n] ? I[n](16) : '');
+    const again = `<button type="button" class="mq-dev-a mq-dev-again" ${act('check')}>${H('dAgain')}</button>`;
+    const bad = (icn, title, text) => `<div class="mq-dev bad"${tour} role="status">${ic(icn)}<span><b>${H(title)}</b><br>${H(text)}<br>${again}</span></div>`;
+    if (ASK) return `<div class="mq-dev asking"${tour} role="status"><i class="co-spin" aria-hidden="true"></i><span>${H(ASK === 'noti' ? 'dAskNoti' : 'dAsking')}</span></div>`;
+    if (D.mic === 'block' || D.cam === 'block') return bad('lock', D.mic === 'block' && D.cam === 'block' ? 'dBlkBoth' : D.mic === 'block' ? 'dBlkMic' : 'dBlkCam', devHelp());
+    if (D.mic === 'na') return bad('micOff', 'dUnsupT', 'dUnsup');
+    if (D.mic === 'none') return bad('micOff', 'dNoneT', 'dNoneText');
+    if (D.mic === 'ok' && (D.cam === 'ok' || D.cam === 'none' || D.cam === 'na')) {
+      const noCam = D.cam !== 'ok', notiOk = D.noti === 'ok';
+      const key = noCam ? 'dReadyNoCam' : notiOk ? 'dReady' : 'dReadyMc';
+      const tail = notiOk || D.noti === 'na' ? '' : D.noti === 'block' ? `<span class="mq-dev-sub">${H('dNotiBlk')}</span>` : `<button type="button" class="mq-dev-a" ${act('noti')}>${H('dNotiBtn')}</button>`;
+      return `<div class="mq-dev ok"${tour} role="status">${ic('check')}<span>${H(key)}</span>${tail}</div>`;
+    }
+    return `<div class="mq-dev"${tour}>${ic('mic')}<span>${H(o.need || 'dNeed')}</span><button type="button" class="btn btn-sm b-o" ${act('allow')}>${H('dAllow')}</button></div>`;
+  };
   const devHelp = () => (/iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'dHelpIos' : /Android/i.test(navigator.userAgent) ? 'dHelpAnd' : 'dHelpPc');
   setTimeout(devPeek, 0);
-  Object.assign(A.mq, { dev: () => DEV, devCheck, devNoti, devHelp, devPeek });
+  Object.assign(A.mq, { dev: () => DEV, devCheck, devNoti, devHelp, devPeek, devBox });
   /* Đọc to (tiếng Việt): trang học viên và trang Điều hành Mentor đều dùng, nên đặt trước chỗ trang quản trị dừng */
   const say = (t) => { if (cfg().speak === false || !t || !window.speechSynthesis) return; try { const u = new SpeechSynthesisUtterance(String(t)), v = speechSynthesis.getVoices().find((x) => /^vi/i.test(x.lang)); u.lang = 'vi-VN'; if (v) u.voice = v; u.rate = 1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { /* trình duyệt không hỗ trợ */ } };
   if (window.ITTS_ADMIN) return;

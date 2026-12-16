@@ -9,6 +9,8 @@
     m: { key: 'mwrong', name: 'Thi thử', url: () => A.url.mockWrong(), back: '#/thi-thu' }
   };
   const W = (b) => { const s = store.get(); return (s[BOOK[b].key] = s[BOOK[b].key] || {}); };
+  /* Kỳ thi của một câu trong sổ: theo đề nguồn (src); câu Luyện nhanh, luyện theo dạng thuộc ngân hàng VSTEP */
+  const exOf = (r) => { const T = (A.PRACTICE || []).find((x) => x.id === r.src) || (A.MOCKS || []).find((x) => x.id === r.src); return T ? A.examOf(T) : 'VSTEP'; };
   const norm = (s) => String(s || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9.:, ]/g, ' ').replace(/\s+/g, ' ').trim();
 
   /* Ghi kết quả một câu: sai thì vào sổ (hoặc tăng số lần sai), đúng thì câu đang mở chuyển sang Đã xong */
@@ -19,7 +21,9 @@
       B[key] = Object.assign(make(), { st: 'open', n: ((e && e.n) || 0) + 1, t: Date.now() });
     },
     save: () => store.save(),
-    count: (b, src) => Object.values(W(b)).filter((x) => x.st === 'open' && (!src || x.src === src)).length,
+    count: (b, src, ex) => Object.values(W(b)).filter((x) => x.st === 'open' && (!src || x.src === src) && (!ex || exOf(x) === ex)).length,
+    /* Trang Luyện tập, Thi thử gọi khi đổi kỳ thi: sổ mở ra lọc sẵn theo kỳ thi đang xem */
+    exam(b, ex) { const SK = 'itts-wb-' + b; const f = JSON.parse(sessionStorage.getItem(SK) || '{}'); if (f.ex !== ex) { f.ex = ex; sessionStorage.setItem(SK, JSON.stringify(f)); } },
     /* Nút dẫn vào sổ, đã lọc sẵn theo một đề (dùng ở màn kết quả) */
     link(b, src, label) {
       const n = A.wbook.count(b, src); if (!n) return '';
@@ -68,14 +72,16 @@
   /* Trang sổ: lọc theo đề, kỹ năng, trạng thái */
   A.views.wbook = (b) => {
     const B = BOOK[b], SK = 'itts-wb-' + b;
-    const f = Object.assign({ src: 'all', sk: 'all', st: 'open' }, JSON.parse(sessionStorage.getItem(SK) || '{}'));
+    const f = Object.assign({ src: 'all', sk: 'all', st: 'open', ex: 'all' }, JSON.parse(sessionStorage.getItem(SK) || '{}'));
     const keep = () => sessionStorage.setItem(SK, JSON.stringify(f));
     fixAll = false; Object.keys(tries).forEach((k) => delete tries[k]);
     return {
       title: 'Sổ câu sai', crumb: [B.back, B.name], edit: () => (b === 'm' ? '#/soan/thi-thu' : '#/soan/luyen-tap'),
       path: () => B.url(),
       html() {
-        const all = Object.keys(W(b)).map((k) => Object.assign({ k }, W(b)[k])).sort((x, y) => (x.src_o || 0) - (y.src_o || 0) || (x.o || 0) - (y.o || 0));
+        const all0 = Object.keys(W(b)).map((k) => Object.assign({ k }, W(b)[k])), exs = [...new Set(all0.map(exOf))].sort();
+        if (f.ex !== 'all' && (exs.length < 2 || !exs.includes(f.ex))) f.ex = 'all';
+        const all = all0.filter((r) => f.ex === 'all' || exOf(r) === f.ex).sort((x, y) => (x.src_o || 0) - (y.src_o || 0) || (x.o || 0) - (y.o || 0));
         const srcs = []; all.forEach((r) => { if (!srcs.some((s) => s[0] === r.src)) srcs.push([r.src, r.src_t]); });
         if (f.src !== 'all' && !srcs.some((s) => s[0] === f.src)) f.src = 'all';
         const inSrc = all.filter((r) => f.src === 'all' || r.src === f.src), open = inSrc.filter((r) => r.st === 'open');
@@ -86,8 +92,9 @@
         const chip = (k, v, label, n) => `<button class="ws-chip" data-wbf="${k}|${esc(v)}" aria-pressed="${f[k] === v}">${label}${n != null ? ` <i>${n}</i>` : ''}</button>`;
         const head = A.pageHead({ mood: 'think', eyebrow: B.name, title: 'Sổ câu sai', sub: `Câu sai khi ${b === 'p' ? 'luyện đề và luyện nhanh' : 'thi thử (Nghe, Đọc)'}, kèm đáp án và giải thích. Làm lại đúng thì câu tự sang Đã xong.`,
           aside: open.length ? `<button class="btn b-r" data-wb="fix|${b}|">${icon.redo(16)} ${fixAll ? 'Thoát chế độ sửa' : 'Sửa câu sai'} <i class="ws-badge">${open.length}</i></button>` : '' });
-        if (!all.length) return `<div class="stack ws-page">${head}<div class="card pad"><div class="ws-empty">${A.cam ? A.cam('happy', 64) : ''}<p>Chưa có câu sai nào. ${b === 'p' ? 'Làm đề Đọc, Nghe hoặc Luyện nhanh' : 'Làm xong một đề thi thử'}, câu sai sẽ tự vào sổ.</p><a class="btn b-o" href="${B.back}">Về ${B.name}</a></div></div></div>`;
+        if (!all0.length) return `<div class="stack ws-page">${head}<div class="card pad"><div class="ws-empty">${A.cam ? A.cam('happy', 64) : ''}<p>Chưa có câu sai nào. ${b === 'p' ? 'Làm đề Đọc, Nghe hoặc Luyện nhanh' : 'Làm xong một đề thi thử'}, câu sai sẽ tự vào sổ.</p><a class="btn b-o" href="${B.back}">Về ${B.name}</a></div></div></div>`;
         return `<div class="stack ws-page">${head}
+          ${exs.length > 1 ? `<div class="ws-f">${chip('ex', 'all', 'Mọi kỳ thi', all0.filter((r) => r.st === 'open').length)}${exs.map((e) => chip('ex', e, e, all0.filter((r) => r.st === 'open' && exOf(r) === e).length)).join('')}</div>` : ''}
           ${srcs.length > 1 ? `<div class="ws-f">${chip('src', 'all', b === 'p' ? 'Mọi bài' : 'Mọi đề')}${srcs.map((s) => chip('src', s[0], esc(s[1]))).join('')}</div>` : ''}
           <div class="card pad"><div class="ws-f">${chip('st', 'open', 'Còn sai', open.length)}${chip('st', 'done', 'Đã xong', inSrc.length - open.length)}</div>
           ${sks.length > 1 ? `<div class="ws-f">${chip('sk', 'all', 'Tất cả', pool.length)}${sks.map((s) => chip('sk', s, esc(s), pool.filter((r) => r.sk === s).length)).join('')}</div>` : ''}
