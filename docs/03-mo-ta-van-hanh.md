@@ -247,9 +247,9 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 
 ## 10. Video giới thiệu app, Sổ tay hướng dẫn bằng ảnh
 
-**Video đang tạm dừng** theo yêu cầu, thay bằng **Sổ tay hướng dẫn bằng ảnh** (menu Sổ tay hướng dẫn trong app, Hướng dẫn › Sổ tay bằng ảnh trong admin, bản in `huong-dan/`). Chi tiết ở [scripts/guidebook/README.md](../scripts/guidebook/README.md).
+**Video đang tạm dừng** theo yêu cầu, thay bằng **Sổ tay hướng dẫn bằng ảnh** (menu Sổ tay hướng dẫn trong app, Hướng dẫn nhân sự › Sổ tay bằng ảnh trong admin, bản in `huong-dan/`). Chi tiết ở [scripts/guidebook/README.md](../scripts/guidebook/README.md).
 
-- Chữ sửa trong admin (Hướng dẫn › Sổ tay bằng ảnh › thẻ Sửa nội dung), xuất bản như nội dung khác.
+- Chữ sửa trong admin (Hướng dẫn nhân sự › Sổ tay bằng ảnh › thẻ Sửa nội dung), xuất bản như nội dung khác.
 - **Ảnh không tự cập nhật.** Sau mỗi đợt đổi giao diện: `node scripts/guidebook/build.js` (cần server ở cổng 8765), kiểm dòng "không thấy", chạy smoke test, đẩy cả `huong-dan/` và `src/js/data/guidebook-shots.js`.
 - Khi đăng artifact app/admin phải kèm `huong-dan/img/*` (ảnh dùng trong trang sổ tay).
 
@@ -296,7 +296,7 @@ Tour chỉ vào phần tử bằng thuộc tính ổn định `data-tour-at="<m�
 - **Xóa một khu:** xóa hoặc tắt bước trong admin. Quên thì bước tự bỏ qua, smoke test báo.
 - **Thêm khu cần giới thiệu:** cách nhanh: Sửa trực tiếp › Thêm bước tour, chỉ vào chỗ đó (lưu bộ chọn CSS, dễ lạc khi đổi giao diện). Cách bền: gắn `data-tour-at="<mã-mới>"`, thêm một dòng vào `A.TOUR_AT` trong `tour.js` (tên hiện ở ô “Chỉ vào” của admin), rồi thêm bước.
 - **Trang mới cần tour riêng:** thêm vào `A.TOUR_PAGES` (tên, `re` đường dẫn, `go` link xem thử) và thêm bước có `page` tương ứng.
-- **Dạng câu hỏi / loại phần mới:** thêm mẹo `kind:<mã>` / `part:<mã>` trong admin › Hướng dẫn › Mẹo lần đầu.
+- **Dạng câu hỏi / loại phần mới:** thêm mẹo `kind:<mã>` / `part:<mã>` trong admin › Hướng dẫn học viên › Mẹo lần đầu.
 - **Dạng phần mới trong đề thi thử** (kiểu `type` mới trong `secs[].parts[]`): thêm vào hàm `howOf` trong `tour.js` (đổi kiểu phần sang mã `de:…`) và thêm mẹo `de:<mã>`. Smoke test gom mã `de:` của mọi đề trong `A.MOCKS` và báo nếu thiếu mẹo; đồng thời kiểm tra màn trước giờ thi của đề 1 (VSTEP), đề 5 (A2) và APTIS B1 có đủ số dạng.
 - **Kiểm tra:** `scripts/smoke-test.js` mở từng trang có tour ở 1280px và 390px, báo bước thiếu chỗ chỉ, kiểm tra nút dấu hỏi, Esc, và đủ mẹo cho mọi dạng câu, loại phần.
 - **Xem thử như học viên mới:** nút Xem thử trong admin, hoặc link `?tour=<trang>` (`home`, `course`, `lesson`, `practice`, `mock`, `1` = trang đang mở) và `?hints=lai` (xóa mẹo đã xem). Bộ test tự động không tự chạy tour trừ khi có `?tour`.
