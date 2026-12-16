@@ -209,7 +209,7 @@
     /* bonus: số buổi trung tâm cộng bù (ghi nhận sai sót ở admin › Điều hành Mentor, src/js/mentorq.js) */
     const M = st.mentor, bonus = A.mq && A.mq.bonus ? A.mq.bonus() : 0, total = M.buys.reduce((t, x) => t + x.n, 0) + bonus, U = M.unl;
     /* Buổi Mentor dùng trong A.MENTOR_VALID tháng kể từ ngày mua (buổi quà Trọn bộ cũng vậy). Buổi đã học trừ vào lần mua cũ nhất trước,
-       buổi cộng bù không hết hạn và được trừ sau cùng. gLeft: số buổi còn lại là buổi quà (chỉ dùng để gặp Zoom, không mở hỏi bằng chữ không giới hạn) */
+       buổi cộng bù không hết hạn và được trừ sau cùng. gLeft: số buổi còn lại là buổi quà (chỉ dùng để gặp Zoom, không mở nhắn hỏi không giới hạn) */
     const now0 = +d0(Date.now()); let u = +M.used || 0, left = 0, gLeft = 0, expired = 0, nextExp = 0;
     M.buys.slice().sort((a, b) => a.at - b.at).forEach((x) => {
       const take = Math.min(x.n, u), rem = x.n - take, end = +addM(x.at, A.MENTOR_VALID); u -= take;

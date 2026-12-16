@@ -21,7 +21,7 @@
     S('main', 'dash-stats', 'Nội dung đang có', 'Số khóa, buổi, câu hỏi, đề luyện, đề thi thử, từ vựng. Bấm vào một ô để mở thẳng mục đó.'),
     S('main', 'm-soan-kh', 'Soạn bài học, luyện tập, thi thử', 'Ba mục này mở trình soạn: chọn khóa, buổi, phần rồi sửa từng câu, xem trước ngay bên cạnh như học viên thấy. Có nút Nhập nhiều câu để dán nhanh từ handout Word hoặc Excel.'),
     S('main', 'm-consults', 'Việc cần xử lý', 'Yêu cầu tư vấn, Phản ánh của học viên, Hồ sơ đăng ký thi, Nội dung cần xem lại. Số màu đỏ cạnh tên là việc mới chưa xử lý, nên xem mỗi ngày.', 'think'),
-    S('main', 'm-mentorq', 'Mới: Điều hành Mentor', 'Một trang cho cả ca trực Mentor: bắt đầu ca, Zoom vai chủ trì ngay trong trang, hàng chờ, câu hỏi bằng chữ. Học viên có gói Mentor xếp hàng trong app để gặp Mentor qua Zoom. Trong ca trực, mentor mở mục này để mời người kế tiếp và trả lời câu hỏi bằng chữ. Khung giờ, số phòng, danh sách mentor sửa ở mục ngay dưới.', 'combo'),
+    S('main', 'm-mentorq', 'Mới: Điều hành Mentor', 'Một trang cho cả ca trực Mentor: bắt đầu ca, Zoom vai chủ trì ngay trong trang, hàng chờ, câu nhắn hỏi. Học viên có gói Mentor xếp hàng trong app để gặp Mentor qua Zoom. Trong ca trực, mentor mở mục này để mời người kế tiếp và trả lời câu nhắn hỏi. Khung giờ, số phòng, danh sách mentor sửa ở mục ngay dưới.', 'combo'),
     S('main', 'm-RULES', 'Cài đặt', 'Thông tin trung tâm, quy tắc học và điểm XP, tài khoản mẫu, cỡ hiển thị, xuất bản và sao lưu. Số tài khoản nhận tiền nằm ở Bán hàng › Thanh toán.'),
     S('main', 'search', 'Tìm nhanh', 'Gõ một từ, một câu hay tên đề để nhảy thẳng tới chỗ cần sửa, kể cả câu nằm sâu trong một buổi học.'),
     S('main', 'preview', 'Xem trước bản nháp', 'Bật ô này rồi bấm Mở app: app trên máy này hiện đúng bản bạn đang sửa. Trong app, công tắc Sửa trực tiếp cho sửa ngay trên trang học viên.'),
@@ -138,7 +138,7 @@
     S('mentorcfg', 'mq-cfg', 'Mới: cài đặt Hỏi Mentor', 'Ô ở đây sửa luật chạy: chữ trên nút Hỏi Mentor câu này trong bài (qBtn), gợi ý trong ô hỏi nhanh (qPh), lời mời mua gói (qBuy), số câu hỏi thử cho người chưa có gói trả phí, tính cả câu Hỏi thêm (freeAsks), hạn dùng buổi Mentor (validMonths), thời lượng mỗi lượt, số giây chờ, số lần gọi.', 'think'),
     S('mentorcfg', 'mq-days', 'Ngày trực trong tuần', 'Tích những ngày có Mentor trực. Bỏ tích hết là trực mọi ngày.', 'ok'),
     S('mentorcfg', 'mq-text', 'Mới: chữ trên trang Hỏi Mentor', 'Bấm để mở toàn bộ chữ trên trang Hỏi Mentor, hộp hỏi nhanh, hộp báo đến lượt và ô kiểm tra mic, camera. Mỗi dòng có nhãn nói chữ đó hiện ở đâu; giữ nguyên {n}, {time}, {room} vì app tự điền số, giờ, tên phòng.', 'hi'),
-    S('mentorq', 'mq-asks', 'Trả lời câu hỏi bằng chữ', 'Câu hỏi gửi ngoài giờ, gửi từ nút Hỏi Mentor câu này trong bài học (kèm sẵn buổi, câu và đáp án học viên chọn), hoặc của người chưa tới lượt khi hết ca, nằm ở đây. Gõ trả lời rồi bấm Gửi, học viên thấy ngay ở trang Hỏi Mentor.', 'ok'),
+    S('mentorq', 'mq-asks', 'Trả lời tin nhắn hỏi Mentor', 'Câu hỏi gửi ngoài giờ, gửi từ nút Hỏi Mentor câu này trong bài học (kèm sẵn buổi, câu và đáp án học viên chọn), hoặc của người chưa tới lượt khi hết ca, nằm ở đây. Gõ trả lời rồi bấm Gửi, học viên thấy ngay ở trang Hỏi Mentor.', 'ok'),
 
     /* Hồ sơ đăng ký thi */
     S('examregs', 'er-filter', 'Hồ sơ theo trạng thái', 'Đang xử lý gồm mọi hồ sơ chưa xong. Đổi trạng thái ngay trên dòng hoặc bấm Mở hồ sơ để xem đủ thông tin và ảnh giấy tờ.', 'hi'),
@@ -188,7 +188,7 @@
     G('Bán hàng', 'Gọi lại học viên cần tư vấn', 'Mỗi ngày, khi menu Yêu cầu tư vấn có số đỏ.', [
       'Mở Yêu cầu tư vấn (mặc định lọc Mới).', 'Gọi hoặc nhắn Zalo theo số điện thoại, xem cột Đang xem và Muốn hỏi để biết học viên quan tâm gói nào.', 'Đổi trạng thái thành Đã liên hệ; học viên mua thì Đã mua, không mua thì Chưa mua.', 'Muốn đổi chữ hoặc tạm ẩn lựa chọn này trong app: Bán hàng › Được tư vấn trước.'], '#/yeu-cau-tu-van', 'consults'),
     G('Học viên & kỳ thi', 'Trực Hỏi Mentor qua Zoom', 'Trong mỗi ca trực (mặc định 9:00–12:00 và 15:00–20:00).', [
-      'Mở Mentor › Điều hành Mentor, mở sẵn phòng Zoom của mình.', 'Phòng trống thì bấm Mời người kế tiếp, đọc câu hỏi và bài đính kèm trong lúc chờ học viên vào.', 'Hết lượt bấm Xong lượt, mời người kế tiếp. Học viên không vào sau số lần gọi đã cài thì app tự chuyển người sau.', 'Cuối ca trả lời các câu hỏi bằng chữ ở bảng cuối trang.', 'Đổi khung giờ, số phòng, thời lượng mỗi lượt: Khung giờ & phòng Mentor, rồi xuất bản.'], '#/hang-cho-mentor', 'mentorq'),
+      'Mở Mentor › Điều hành Mentor, mở sẵn phòng Zoom của mình.', 'Phòng trống thì bấm Mời người kế tiếp, đọc câu hỏi và bài đính kèm trong lúc chờ học viên vào.', 'Hết lượt bấm Xong lượt, mời người kế tiếp. Học viên không vào sau số lần gọi đã cài thì app tự chuyển người sau.', 'Cuối ca trả lời các câu nhắn hỏi ở bảng cuối trang.', 'Đổi khung giờ, số phòng, thời lượng mỗi lượt: Khung giờ & phòng Mentor, rồi xuất bản.'], '#/hang-cho-mentor', 'mentorq'),
     G('Học viên & kỳ thi', 'Xử lý hồ sơ đăng ký thi', 'Khi học viên gửi hồ sơ trong app (menu có số đỏ).', [
       'Mở Hồ sơ đăng ký thi, bấm Mở hồ sơ.', 'Kiểm tra thông tin và ảnh giấy tờ; thiếu thì chọn Cần bổ sung và ghi lời nhắn.', 'Nộp cho đơn vị tổ chức, chuyển dần trạng thái: Đang đăng ký, Đã đăng ký thành công (điền số báo danh, phòng thi).', 'Trước ngày thi chọn Nhắc ngày thi; sau thi điền điểm, kết quả.', 'Mỗi lần bấm Lưu cập nhật, học viên thấy ngay trong app.'], '#/ho-so-thi', 'examregs'),
     G('Học viên & kỳ thi', 'Cập nhật lịch thi và đơn vị tổ chức', 'Khi đơn vị tổ chức công bố đợt thi mới hoặc đổi lệ phí.', [
@@ -278,7 +278,7 @@
     'mq-cfg': { name: 'Khung giờ & phòng Mentor: các ô cài đặt' },
     'mq-days': { name: 'Khung giờ & phòng Mentor: ngày trực' },
     'mq-text': { name: 'Khung giờ & phòng Mentor: chữ trên trang Hỏi Mentor' },
-    'mq-asks': { name: 'Điều hành Mentor: câu hỏi bằng chữ' },
+    'mq-asks': { name: 'Điều hành Mentor: câu nhắn hỏi' },
     'er-filter': { name: 'Hồ sơ thi: lọc theo trạng thái' },
     'er-links': { name: 'Hồ sơ thi: nút Sửa lịch thi, Đơn vị tổ chức' },
     'er-update': { name: 'Một hồ sơ thi: Cập nhật cho học viên' },

@@ -68,10 +68,10 @@
     if (k === 'UPSELL' || k === 'EARLY' || k === 'CONSULT' || k === 'MENTOR_ROOM') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
     /* Chữ trên trang Hỏi Mentor: bản đã lưu thiếu dòng mới thì lấy chữ mặc định */
     if (k === 'MENTOR_ROOM' && !String(v.api || '').trim() && def.api) v.api = def.api;
-    if (k === 'MENTOR_ROOM' && isO(v) && v.offText === 'Ngoài giờ trực, bạn gửi câu hỏi bằng chữ. Mentor trả lời trong ca trực kế tiếp, câu trả lời hiện ngay ở trang này.') v.offText = def.offText;
+    if (k === 'MENTOR_ROOM' && isO(v) && (v.offText === 'Ngoài giờ trực, bạn gửi câu hỏi bằng chữ. Mentor trả lời trong ca trực kế tiếp, câu trả lời hiện ngay ở trang này.' || v.offText === 'Chưa có Mentor trực, bạn gửi câu hỏi bằng chữ. Mentor trả lời khi vào ca, câu trả lời hiện ngay ở trang này.')) v.offText = def.offText;
     /* 15/12/2026 anh hạ mỗi lượt từ 15 xuống 5 phút: bản đã lưu còn số cũ (15 phút, báo trước 2 phút) thì đổi theo */
     if (k === 'MENTOR_ROOM' && isO(v) && +v.turnMins === 15) { v.turnMins = 5; if (+v.warnMins === 2) v.warnMins = 1; } /* nội dung đã lưu trước khi có máy chủ: dùng link mặc định */
-    if (k === 'MENTOR_ROOM' && isO(def.text)) { if (!isO(v.text)) v.text = {}; Object.keys(def.text).forEach((r) => { if (v.text[r] == null) v.text[r] = def.text[r]; }); }
+    if (k === 'MENTOR_ROOM' && isO(def.text)) { if (!isO(v.text)) v.text = {}; Object.keys(def.text).forEach((r) => { if (v.text[r] == null || /bằng chữ/.test(v.text[r])) v.text[r] = def.text[r]; }); } /* chữ cũ "gửi câu hỏi bằng chữ" (16/12/2026 đổi cách nói) */
     return v;
   };
   const apply = (src) => Object.keys(src).forEach((k) => { if (KEYS.includes(k) && A.contentOK(k, src[k])) A[k] = A.contentFill(k, src[k]); });

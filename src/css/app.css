@@ -2837,3 +2837,37 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-pk .lim{background:none;border:0;padding:0;border-radius:0}
 .mq-pk .lim-ic{background:var(--soft2)}
 @media (max-width:640px){.mq-pk .mq-lims{grid-template-columns:1fr;gap:12px}.mq-pk .lim-ic{display:grid}}
+/* Hỏi Mentor: khối Phòng Mentor lúc này kiểu thẻ Mentor (ảnh chữ cái, chấm trực tiếp, số liệu, nút xếp hàng) */
+.mq-live-h{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.mq-live-h h2{margin:0}
+.mq-live-h .mq-now{font-size:13px}
+.mq-pulse::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--grn);margin-right:7px;vertical-align:1px;box-shadow:0 0 0 0 rgba(30,158,87,.5);animation:mqpulse 1.8s infinite}
+@keyframes mqpulse{0%{box-shadow:0 0 0 0 rgba(30,158,87,.45)}70%{box-shadow:0 0 0 7px rgba(30,158,87,0)}100%{box-shadow:0 0 0 0 rgba(30,158,87,0)}}
+@media (prefers-reduced-motion:reduce){.mq-pulse::before{animation:none}}
+.mq-live .mq-rooms{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mq-rc{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);min-width:0;box-shadow:0 1px 2px rgba(18,21,28,.04);transition:border-color .15s,box-shadow .15s}
+.mq-rc.on:hover{border-color:var(--line2);box-shadow:0 4px 14px rgba(18,21,28,.07)}
+.mq-rc:not(.on){background:var(--soft2)}
+.mq-rc-top{display:flex;align-items:center;gap:12px;min-width:0}
+.mq-rc-top .tag{margin-left:auto;flex:none;font-size:12px;padding:3px 10px}
+.mq-rc-av{position:relative;width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;background:var(--soft);color:var(--ink2)}
+.mq-rc-av.live{background:var(--redT);color:var(--redI)}
+.mq-rc-av.live::after{content:"";position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:var(--grn);border:2px solid var(--card)}
+.mq-rc-id{display:flex;flex-direction:column;min-width:0}
+.mq-rc-id b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mq-rc-id small{font-size:13px;color:var(--mute)}
+.mq-rc-m{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.mq-rc-m div{background:var(--soft2);border-radius:10px;padding:8px 10px;min-width:0}
+.mq-rc-m dt{font-size:12px;color:var(--mute);font-weight:600}
+.mq-rc-m dd{margin:2px 0 0;font-size:15px;font-weight:700}
+.mq-rc-go{align-self:stretch;justify-content:center}
+.mq-rc-off{font-size:13px;margin:0}
+.mq-qc{justify-content:center;background:var(--soft2);border-style:dashed}
+.mq-qc-n{display:flex;align-items:baseline;gap:8px}
+.mq-qc-n b{font-size:36px;line-height:1}
+.mq-qc-n span{font-size:15px;font-weight:600;color:var(--ink2)}
+.mq-qc-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.mq-qc-l svg{vertical-align:-2px;margin-right:4px}
+.mq-live-f{font-size:13px;margin:0;display:flex;align-items:center;gap:6px}
+@media (max-width:640px){.mq-live .mq-rooms{grid-template-columns:1fr}.mq-rc{padding:14px}.mq-qc-n b{font-size:30px}}
+.mq-rc-st{align-self:flex-start;font-size:12px;padding:3px 10px;margin-top:-4px}

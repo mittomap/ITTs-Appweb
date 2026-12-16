@@ -9,8 +9,8 @@
    - Mỗi lượt tối đa turnMins phút, có đồng hồ đếm. Hết giờ thì lượt tự kết thúc, phòng trống.
    - Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi, các lượt sau cùng ngày không trừ. Mỗi lượt tối đa turnMins phút,
      hỏi tiếp thì xếp hàng lại; hết ngày là hết buổi. Mentor không giới hạn thì không trừ.
-   - Hết khung giờ mà còn người chờ: câu hỏi của họ chuyển thành câu hỏi bằng chữ, mentor trả lời trong ca kế tiếp.
-   - Ngoài giờ trực: gửi câu hỏi bằng chữ.
+   - Hết khung giờ mà còn người chờ: câu hỏi của họ chuyển thành câu nhắn hỏi, mentor trả lời trong ca kế tiếp.
+   - Ngoài giờ trực: nhắn câu hỏi cho Mentor.
 
    - Học viên thấy số người chờ và giờ chờ dự kiến của từng phòng. Mặc định "Phòng nào trống trước" (want = ''), hoặc chọn đích danh
      một phòng (want = mã phòng). Đang chờ thì đổi phòng được một lần (moved), đổi xong xếp lại cuối hàng.
@@ -105,8 +105,10 @@
      Có máy chủ: phòng đang trực và tên người trực do máy chủ trả (res.live, res.liveBy). Bản demo: lưu tại chỗ. Quá 10 phút không có nhịp thì phòng tự tắt */
   const LIVE_MS = 10 * MIN;
   const lsGet = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
-  const cid = () => { let v = lsGet('itts-mq-cid'); if (!v) { v = 'm' + Math.random().toString(36).slice(2, 10); try { localStorage.setItem('itts-mq-cid', v); } catch (e) { /* bỏ qua */ } } return v; };
-  const myName = () => lsGet('itts-mq-by') || 'Mentor';
+  /* Cổng Mentor (mentor.html) dùng khóa lưu riêng để không lẫn với trang quản trị mở trên cùng máy */
+  const PORTAL = window.ITTS_PORTAL === 'mentor', BYK = PORTAL ? 'itts-mp-by' : 'itts-mq-by', CIDK = PORTAL ? 'itts-mp-cid' : 'itts-mq-cid';
+  const cid = () => { let v = lsGet(CIDK); if (!v) { v = 'm' + Math.random().toString(36).slice(2, 10); try { localStorage.setItem(CIDK, v); } catch (e) { /* bỏ qua */ } } return v; };
+  const myName = () => lsGet(BYK) || 'Mentor';
   const localLive = (t = Date.now()) => { const L = load().live || {}, o = {}; Object.keys(L).forEach((id) => { const v = L[id]; if (v && typeof v === 'object' && t - v.at < LIVE_MS) o[id] = v; }); return o; };
   const liveIds = () => (api() ? (Array.isArray(RS.live) ? RS.live : []) : Object.keys(localLive()));
   const liveOn = (id) => liveIds().includes(id);
@@ -154,8 +156,8 @@
   const right = () => {
     if (!A.mentor) return { ok: false };
     /* ok: được xếp hàng gặp Zoom (Mentor không giới hạn còn hạn, hoặc còn buổi kể cả buổi quà).
-       text: gửi câu hỏi bằng chữ không giới hạn (chỉ khi có gói Mentor trả phí còn hạn; buổi quà Trọn bộ chỉ dùng gặp Zoom).
-       gift: chỉ còn buổi quà. Chưa có gói: gửi bằng chữ theo số câu thử (freeAsks) */
+       text: nhắn hỏi Mentor không giới hạn (chỉ khi có gói Mentor trả phí còn hạn; buổi quà Trọn bộ chỉ dùng gặp Zoom).
+       gift: chỉ còn buổi quà. Chưa có gói: nhắn hỏi theo số câu thử (freeAsks) */
     const M = A.mentor(), unl = !!(M.unl && M.uLeft > 0);
     return { ok: unl || M.left > 0, text: unl || M.paidLeft > 0, gift: !unl && M.paidLeft <= 0 && M.gLeft > 0, unl, left: M.left, pend: M.pend, M };
   };
@@ -209,7 +211,7 @@
       if (e.status === 'call' && e.fake && now - e.callAt > 4000) { e.status = 'in'; e.inAt = now; ch = true; }
       if (e.status === 'in' && now - e.inAt >= T) { finish(d, e, 'time'); ch = true; }
     });
-    if (!nowSlot(now)) { /* hết ca: người còn chờ chuyển sang câu hỏi bằng chữ */
+    if (!nowSlot(now)) { /* hết ca: người còn chờ chuyển sang câu nhắn hỏi */
       d.list.filter((e) => e.status === 'wait' || e.status === 'call').forEach((e) => { e.status = 'left'; e.endAt = now; e.endWhy = 'closed'; toAsk(d, e); ch = true; });
     } else if (auto || C.autoNext) rooms().forEach((r) => { if (callNext(d, r.id)) ch = true; });
     return ch;
@@ -254,7 +256,7 @@
   const mut = (fn) => { const d = read(); const r = fn(d); if (!api()) save(d); return r; };
 
   /* ---------- Máy chủ chạy thử (Apps Script) ---------- */
-  const ADM = !!window.ITTS_ADMIN, UID = 'itts-mq-uid', RKEY = 'itts-mq-remote', AKEY = 'itts-mq-key';
+  const ADM = !!window.ITTS_ADMIN, UID = 'itts-mq-uid', RKEY = 'itts-mq-remote', AKEY = PORTAL ? 'itts-mp-key' : 'itts-mq-key';
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ''; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* bỏ qua */ } return ''; };
   /* Mã ngẫu nhiên của trình duyệt này (máy chủ chỉ lưu bản băm): học viên chỉ xem, sửa được câu hỏi và lượt của chính mình */
   const uid = () => { let u = ls(UID); if (u.length < 16) { const b = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(b) : b.forEach((x, i) => { b[i] = Math.random() * 256; }); u = [...b].map((x) => x.toString(16).padStart(2, '0')).join(''); ls(UID, u); } return u; };
@@ -304,9 +306,9 @@
     say: (t) => say(t), KEY, FORCE, cfg, slots, rooms, roomOpen, liveOn, liveNow, liveBy, myName, hoursNow, setLive, liveBeat, hb: () => HB, hbSet: (r) => { HB = r || ''; }, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, nextTxt, dayTxt, tx, todaySlots, right, estimate, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
     /* Đang tải: có máy chủ mà chưa biết máy chủ có trả lời không, hoặc chưa nhận bản hàng chờ đầu tiên. Lúc này không hiện phòng mẫu trong cài đặt */
     loading: () => { const s = srv(); if (s === 'wait') return true; if (s !== 'ok') return false; read(); return !RS.at && !Array.isArray(RS.ready); },
-    roomsOff, roomsAll, api, url, srv, poll, send, uid, meName, onSync: (f) => subs.push(f), net: () => RS, AKEY,
+    roomsOff, roomsAll, api, url, srv, poll, send, uid, meName, onSync: (f) => subs.push(f), net: () => RS, AKEY, BYK, PORTAL,
     setForce: (v) => { try { if (v) localStorage.setItem(FORCE, v); else localStorage.removeItem(FORCE); } catch (e) { /* bỏ qua */ } },
-    /* Học viên xếp hàng (kind live) hoặc gửi câu hỏi bằng chữ (kind text) */
+    /* Học viên xếp hàng (kind live) hoặc nhắn câu hỏi cho Mentor (kind text) */
     join: (q) => both((d) => {
       if (mine(d)) return { err: tx('eQueued') };
       const max = +cfg().maxQueue || 0, n = d.list.filter((e) => e.status === 'wait').length;
@@ -472,7 +474,7 @@
   setTimeout(devPeek, 0);
   Object.assign(A.mq, { dev: () => DEV, devCheck, devNoti, devHelp, devPeek });
   if (window.ITTS_ADMIN) return;
-  /* Bỏ sổ "Hỏi giáo viên" cũ (ghi chú cuối buổi, L.notes): câu đã ghi có nội dung chuyển thành câu hỏi bằng chữ gửi Mentor, không để mất.
+  /* Bỏ sổ "Hỏi giáo viên" cũ (ghi chú cuối buổi, L.notes): câu đã ghi có nội dung chuyển thành câu nhắn hỏi gửi Mentor, không để mất.
      Dòng chỉ có chỗ học mà chưa ghi gì (vd. "Phần 2 (Noticing), hoạt động 3: ") thì bỏ; có chữ thì giữ dù ngắn. Kỹ năng đoán theo tên phần và chữ đã ghi.
      Chạy một lần mỗi khi còn ghi chú cũ. */
   const migrateNotes = () => {

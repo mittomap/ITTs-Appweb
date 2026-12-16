@@ -61,7 +61,7 @@
     'mq-rooms': { name: 'Hỏi Mentor: phòng Mentor lúc này' },
     'mq-main': { name: 'Hỏi Mentor: ô ghi câu hỏi, vị trí trong hàng chờ' },
     'mq-dev': { name: 'Hỏi Mentor: kiểm tra mic, camera, bật thông báo' },
-    'mq-asks': { name: 'Hỏi Mentor: câu hỏi bằng chữ và các lượt đã gặp' }
+    'mq-asks': { name: 'Hỏi Mentor: câu nhắn hỏi và các lượt đã gặp' }
   };
   /* Trang có tour riêng. re: đường dẫn của trang. Tour Trang chủ là tour chính. */
   A.TOUR_PAGES = {
