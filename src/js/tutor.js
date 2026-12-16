@@ -24,7 +24,7 @@
     if (b.dataset.t === 'hide') { sessionStorage.setItem(KEY, '0'); draw(); return; }
     if (b.dataset.t === 'open') ask();
   });
-  /* Tin nhắn cho Tutor cũ (store.tutorMsgs, nháp itts-tutor-draft): chuyển thành câu nhắn hỏi gửi Mentor, không để mất */
+  /* Tin nhắn cho Tutor cũ (store.tutorMsgs, nháp itts-tutor-draft): chuyển thành tin nhắn gửi Mentor, không để mất */
   setTimeout(() => {
     try {
       const s = store.get(), L = (s.tutorMsgs || []).filter((m) => m && String(m.text || '').trim());

@@ -61,7 +61,7 @@
     'mq-rooms': { name: 'Hỏi Mentor: phòng Mentor lúc này' },
     'mq-main': { name: 'Hỏi Mentor: ô ghi câu hỏi, vị trí trong hàng chờ' },
     'mq-dev': { name: 'Hỏi Mentor: kiểm tra mic, camera, bật thông báo' },
-    'mq-asks': { name: 'Hỏi Mentor: câu nhắn hỏi và các lượt đã gặp' }
+    'mq-asks': { name: 'Hỏi Mentor: tin nhắn hỏi Mentor và các lượt đã gặp' }
   };
   /* Trang có tour riêng. re: đường dẫn của trang. Tour Trang chủ là tour chính. */
   A.TOUR_PAGES = {
@@ -100,9 +100,10 @@
      Ngăn "Sửa trang này" (admin.html?embed=1 trong app) thì không chạy hướng dẫn. */
   const ADM = !!window.ITTS_ADMIN;
   if (ADM && /[?&]embed=1\b/.test(location.search)) return;
-  const AT = () => (ADM ? A.ADMIN_TOUR_AT : A.TOUR_AT) || {};
-  const PAGES = () => (ADM ? A.ADMIN_TOUR_PAGES : A.TOUR_PAGES) || {};
-  const DATA = () => (ADM ? A.ADMIN_TOUR : A.TOUR);
+  const MP = ADM && window.ITTS_PORTAL === 'mentor'; /* Cổng Mentor: tour riêng (A.MENTOR_TOUR) */
+  const AT = () => (MP ? A.MENTOR_TOUR_AT : ADM ? A.ADMIN_TOUR_AT : A.TOUR_AT) || {};
+  const PAGES = () => (MP ? A.MENTOR_TOUR_PAGES : ADM ? A.ADMIN_TOUR_PAGES : A.TOUR_PAGES) || {};
+  const DATA = () => (MP ? A.MENTOR_TOUR : ADM ? A.ADMIN_TOUR : A.TOUR);
   const HOME = ADM ? 'main' : 'home', BAR = ADM ? '.ad-top,.st-top' : '.topbar,.l-top,.exam-bar'; /* thanh dính trên cùng (buổi học, phòng thi có thanh riêng) */
 
   const SEEN = 'itts-tour-seen';
@@ -120,7 +121,7 @@
   /* Trạng thái tour trên máy này (localStorage 'itts-tour-state'):
      pages[pg] = { done: đã xem xong hoặc đã đóng, ids: mã các bước đã gặp, tries: số lần tự chạy mà bị cắt ngang }, quiet: đã bỏ qua tour chính.
      Mã bước = trang + chỗ chỉ (không gồm lời), nên admin sửa lời không làm học viên xem lại; thêm bước ở chỗ mới thì lần sau vào trang chỉ chạy các bước mới. */
-  const STATE = ADM ? 'itts-admtour-state' : 'itts-tour-state';
+  const STATE = MP ? 'itts-mptour-state' : ADM ? 'itts-admtour-state' : 'itts-tour-state';
   const stGet = () => { let o = {}; try { o = JSON.parse(localStorage.getItem(STATE) || '{}') || {}; } catch (e) { o = {}; } o.pages = o.pages || {};
     if (!ADM && localStorage.getItem(SEEN) === '1' && !o.pages.home) o.pages.home = { done: 1, ids: steps('home').map(sid) }; /* bản đầu chỉ lưu cờ đã xem */
     return o; };
@@ -374,13 +375,14 @@
     const o = stGet(), P = o.pages[pg] || {};
     if (P.done) { const fresh = usable(steps(pg)).filter((s) => !(P.ids || []).includes(sid(s))).map(sid); return fresh.length ? fresh : null; }
     /* Trang của tính năng mới (A.TOUR_NEW) vẫn tự chạy tour một lần dù học viên đã bỏ qua tour chính, để ai cũng biết tính năng mới */
-    if ((o.quiet && pg !== HOME && !((ADM ? A.ADMIN_TOUR_NEW : A.TOUR_NEW) || []).includes(pg)) || (P.tries || 0) >= 2) return null;
+    if ((o.quiet && pg !== HOME && !((MP ? [] : ADM ? A.ADMIN_TOUR_NEW : A.TOUR_NEW) || []).includes(pg)) || (P.tries || 0) >= 2) return null;
     return usable(steps(pg)).length ? 'all' : null;
   };
   A.tourPlan = plan;
   const auto = () => {
     const pg = pageNow(), force = forced.v && (forced.v === '1' || forced.v === pg);
     if (root || !pg) return;
+    if (MP && document.querySelector('.mp-login')) return; /* Cổng Mentor: chưa đăng nhập thì chưa chạy tour */
     if (navigator.webdriver && !Q.has('tour')) return;
     setTimeout(() => {
       if (root || pageNow() !== pg || document.querySelector('.dlg-back') || document.body.classList.contains('adm-drawer-on') || document.querySelector('.st-modal') || picking) return;
