@@ -45,8 +45,8 @@ Bản demo có thanh "Bản demo: thử các tình huống" (xem như trong gi�
 2. Chỉ học viên có quyền Mentor: Mentor không giới hạn còn hạn, hoặc còn buổi Mentor (gồm buổi được cộng bù). **Mentor theo buổi tính theo NGÀY** (anh chốt 15/12/2026): lượt vào phòng đầu tiên trong ngày trừ 1 buổi, các lượt sau cùng ngày không trừ; mỗi lượt tối đa `turnMins` phút, hỏi tiếp thì xếp hàng lại; hết ngày là hết buổi. Trừ lúc vào phòng (Zoom báo đã vào), không trừ lúc xếp hàng.
 2b. **Cộng bù:** trung tâm ghi nhận sai sót (Zoom lỗi, mentor vắng, trừ nhầm) ở admin › Điều hành Mentor › Lượt đã gặp và cộng bù: số buổi, lý do, người cộng, giờ (bảng `mentor_credits`). Học viên thấy trong trang Hỏi Mentor, số buổi còn lại tăng tương ứng.
 2c. **Chọn phòng:** học viên thấy số người chọn từng phòng và giờ chờ dự kiến; mặc định "Phòng nào trống trước" (`want = ''`), hoặc chọn đích danh (`want = mã phòng`). Phòng trống chỉ mời người chọn phòng đó hoặc chọn phòng nào trống trước. Đang chờ được đổi phòng **một lần** (`moved`), đổi xong xếp lại cuối hàng. Phòng chọn đích danh mà đang đóng thì người đó vào phòng nào trống trước.
-2d. **Ca trực theo người (15/12/2026):** chỉ 2 phòng. Phòng mở khi có Mentor bắt đầu ca (trong hay ngoài khung giờ), mỗi phòng một Mentor; phòng đã có người thì Mentor khác chỉ chọn phòng còn lại. Khung giờ chỉ để ghi Trong giờ / Ngoài giờ. Hàng chờ mở khi có ít nhất một phòng có Mentor trực; không ai trực thì học viên gửi câu hỏi bằng chữ.
-2e. **Tên mentor = tên phòng Zoom** (tên cuộc họp). Không nhập danh sách mentor; chưa đọc được tên từ Zoom thì hiện tên phòng trong admin.
+2d. **Vào trực (16/12/2026, thay ca trực theo người):** Mentor đăng nhập Cổng Mentor bằng mã riêng, bấm Vào trực là máy chủ xếp vào phòng trống đầu tiên (`room=auto`); đầy thì báo. Không phân ca, không phân phòng. Quản trị kết thúc phòng của người khác bằng `force=1`; học viên trong phòng về hàng chờ, giữ thứ tự và thời gian đã dùng. Đồng hồ lượt chỉ cộng khi cả Mentor và học viên có mặt (Mentor vắng 3 phút: học viên về đầu hàng; học viên vắng 5 phút: hết lượt). *Bản cũ 15/12:* chỉ 2 phòng. Phòng mở khi có Mentor bắt đầu ca (trong hay ngoài khung giờ), mỗi phòng một Mentor; phòng đã có người thì Mentor khác chỉ chọn phòng còn lại. Khung giờ chỉ để ghi Trong giờ / Ngoài giờ. Hàng chờ mở khi có ít nhất một phòng có Mentor trực; không ai trực thì học viên gửi câu hỏi bằng chữ.
+2e. **Tên Mentor = tên tài khoản Mentor đang trực** (16/12/2026). Không ai trực thì hiện tên phòng (tên trong admin, rồi tên cuộc họp Zoom).
 3. Mỗi học viên chỉ có 1 chỗ trong hàng. Hàng tối đa `maxQueue` người (0 = không giới hạn).
 4. Ai xếp trước vào trước (theo thời điểm xếp, máy chủ cấp, không theo giờ trình duyệt).
 5. Phòng trống: mentor bấm **Mời người kế tiếp** (hoặc `autoNext = true` thì máy chủ tự mời). Người được mời có `callSecs` giây để vào. Không vào thì gọi lại; quá `maxCalls` lần thì **bỏ lượt** (`skip`) và mời người sau. Học viên bị bỏ lượt được xếp lại từ cuối.
@@ -90,7 +90,7 @@ Trạng thái một lượt (`entry.status`): `wait` (đang chờ) › `call` (�
 |---|---|
 | `POST /api/mentor/queue` | Xếp hàng (kiểm giờ trực, quyền Mentor, chưa có chỗ, `maxQueue`) |
 | `PATCH /api/mentor/queue/:id` | Sửa câu hỏi; rời hàng |
-| `POST /api/mentor/queue/:id/ticket` | Vé Zoom (JWT + số phòng, mật mã, link mời): chỉ khi `status` là `call` hoặc `in` của đúng người |
+| `POST /api/mentor/queue/:id/ticket` | Vé Zoom (JWT + số phòng, mật mã cho SDK; không gửi link mời): chỉ khi `status` là `call` hoặc `in` của đúng người |
 | `POST /api/mentor/queue/:id/enter` | Vào phòng (Zoom báo đã vào): `call` › `in`; nếu hôm nay chưa trừ thì trừ 1 buổi (thêm dòng `mentor_days`, cùng giao dịch) |
 | `POST /api/mentor/queue/:id/end` | Kết thúc lượt |
 | `PATCH /api/mentor/queue/:id/room` | Đổi phòng một lần (`want`, `moved`, xếp lại cuối hàng) |

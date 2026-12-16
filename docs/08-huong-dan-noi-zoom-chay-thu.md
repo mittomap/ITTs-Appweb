@@ -21,11 +21,11 @@ Bản chạy thử dùng được ngay khóa Development, vì app chỉ vào cá
 ## Bước 2. Tạo các phòng Zoom cho Mentor
 
 1. Trong tài khoản Zoom của trung tâm, tạo **cuộc họp định kỳ, không cố định giờ** (Recurring, No fixed time) cho mỗi phòng: Phòng 1, Phòng 2.
-2. Tên cuộc họp đặt tùy ý. Tên Mentor hiện trong app do Mentor tự nhập khi bắt đầu ca trực.
-3. Nên bật **Phòng chờ (Waiting Room)** để Mentor cho từng học viên vào.
+2. Tên cuộc họp đặt tùy ý. Tên Mentor hiện trong app là tên tài khoản Mentor đang trực (admin › Tài khoản Mentor).
+3. Phòng chờ (Waiting Room): máy chủ tự tắt khi Mentor mở phòng nếu app Server-to-Server có quyền `meeting:write:meeting:admin`. Chưa có quyền này thì bỏ tích Waiting Room của phòng trên zoom.us; người lạ vẫn bị app mời ra sau 20 giây.
 4. Với mỗi phòng, chép 3 thứ: **số phòng họp (Meeting ID)**, **mật mã (Passcode)** và **link mời**.
 
-Mentor mở phòng ngay trong admin › Điều hành Mentor sau khi bắt đầu ca trực (xem phần Ca trực bên dưới).
+Mentor mở phòng ngay trong Cổng Mentor sau khi bấm Vào trực (xem phần Vào trực bên dưới).
 
 ## Bước 3. Dán khóa vào Script Properties
 
@@ -86,20 +86,20 @@ Lưu ý:
 4. Tab **Phạm vi** (Scopes) › **Thêm phạm vi**: tìm và tích `meeting:read:meeting:admin` (xem cuộc họp) và `user:read:token:admin` (lấy token người dùng, có nơi ghi là `user:read:zak:admin`). Bấm **Xong**.
 5. Tab **Kích hoạt** (Activation): bấm **Kích hoạt ứng dụng**.
 6. Apps Script › Cài đặt dự án › Script Properties, thêm 3 dòng: `ZOOM_API_ACCOUNT` (Account ID), `ZOOM_API_ID` (Client ID), `ZOOM_API_SECRET` (Client Secret). Không cần triển khai lại.
-7. Trong cài đặt cuộc họp Zoom của phòng, bật **Phòng chờ** để học viên phải chờ Mentor bấm Cho vào phòng.
+7. Thêm quyền (scope) `meeting:write:meeting:admin` cho app này để máy chủ tự tắt phòng chờ. Token cũ thiếu quyền thì máy chủ tự lấy token mới rồi thử lại.
 
 Có app này thì app còn tự đọc tên cuộc họp làm tên phòng. Chưa có thì trang Điều hành vẫn mở Zoom được nhưng Mentor vào như người tham gia, chủ phòng phải bắt đầu cuộc họp bằng app Zoom.
 
 ## Đổi tên phòng, tên Mentor
 
 - Tên phòng: admin › Khung giờ & phòng Mentor › Phòng › ô **Tên**, Lưu rồi Xuất bản.
-- Tên Mentor: Mentor tự nhập ở ô **Tên hiển thị** khi bắt đầu ca trực. Lần sau máy đó tự điền lại tên cũ, sửa được trước mỗi ca.
+- Tên Mentor: tên tài khoản ở admin › Mentor › **Tài khoản Mentor**. Không ai trực thì app hiện tên phòng.
 
-## Ca trực (trong và ngoài khung giờ)
+## Vào trực (từ 16/12/2026, không còn phân ca)
 
-1. Mentor vào admin › **Điều hành Mentor**, khối **Ca trực**: chọn Phòng 1 hoặc Phòng 2 (phòng đã có người trực ghi tên người đó và bị khóa), nhập **Tên hiển thị**, bấm **Bắt đầu ca trực**. Phòng sáng trong app, học viên xếp hàng được ngay. Ngoài khung giờ vẫn bắt đầu được, app chỉ ghi "Ngoài giờ trực".
-2. Bấm **Mở phòng Zoom** để vào Zoom ngay trong trang (là chủ phòng nếu đã có app Server-to-Server OAuth).
-3. Giữ trang Điều hành mở trong ca. Xong ca bấm **Kết thúc ca trực**. Đóng trang quá 10 phút thì phòng tự đóng, người còn chờ chuyển thành câu hỏi bằng chữ.
+1. Mentor mở Cổng Mentor (`mentor.html`), nhập mã đăng nhập, cho phép mic và camera (nút "Cho phép mic, camera" ngay trên trang), bấm **Vào trực**. Máy chủ tự xếp vào phòng còn trống (Phòng 1 trước). Phòng sáng trong app, học viên xếp hàng được ngay. Ngoài khung giờ vẫn vào được, app chỉ ghi "Ngoài giờ gặp Mentor". Lần bấm này cũng bật âm thanh để app gọi thầy; trình duyệt chặn tiếng thì trang hiện nút Bật âm thanh.
+2. Hàng trống thì không cần vào phòng, cứ để trang mở (trang ghi "Bạn đang trực"). Có người vào hàng, app đổ chuông, đọc to lặp lại mỗi 20 giây và tự mở phòng Mentor ngay trong trang (là chủ phòng nếu đã có app Server-to-Server OAuth). Học viên chỉ được gọi khi phòng của thầy đã mở xong. Hàng trống 3 phút thì app tự rời phòng, vẫn đang trực.
+3. Giữ trang mở trong lúc trực. Đồng hồ lượt chỉ chạy khi cả Mentor và học viên có mặt. Mentor mất kết nối quá 3 phút thì học viên đang gặp về đầu hàng chờ. Xong thì bấm **Kết thúc ca**; học viên còn trong phòng về hàng chờ, giữ thứ tự.
 4. Không ai trực thì học viên thấy form gửi câu hỏi bằng chữ.
 
 ## Tạo và nối Phòng 2
@@ -126,9 +126,9 @@ Chưa có đủ 2 secret thì Action tự bỏ qua, không báo lỗi. Đăng nh
 
 ## Thử một vòng
 
-1. Trên máy tính, mở app (trang GitHub), vào **Hỏi Mentor** khi đã có Mentor bắt đầu ca trực, ghi câu hỏi rồi bấm **Xếp hàng**.
-2. Ở máy Mentor, admin › Điều hành Mentor: bắt đầu ca, bấm **Mở phòng Zoom**, rồi bấm **Mời người kế tiếp**.
-3. App học viên đổ chuông, bấm **Vào phòng Zoom**: trên máy tính, khung Zoom hiện ngay trong trang; trên điện thoại, app Zoom tự mở.
+1. Trên máy tính, mở app (trang GitHub), vào **Hỏi Mentor** khi đã có Mentor vào trực, ghi câu hỏi rồi bấm **Xếp hàng**.
+2. Ở máy Mentor, Cổng Mentor (hoặc admin › Điều hành Mentor): bấm **Vào trực**. Khi học viên vào hàng, app đổ chuông và tự mở phòng Mentor; phòng mở xong thì bấm **Mời người kế tiếp**.
+3. App học viên đổ chuông, bấm **Vào phòng Mentor**: khung video hiện ngay trong trang, cả máy tính lẫn điện thoại. App không bao giờ mở link Zoom hay app Zoom ngoài.
 4. Xong lượt, bấm **Rời phòng** hoặc **Xong lượt**. Trong admin, bảng **Lượt đã gặp và cộng bù** có dòng của lượt này. Thử bấm **Cộng bù**, rồi xem app học viên có hiện buổi được cộng lại không.
 5. Mở Google Sheet: các tab `Mentor hang cho`, `Mentor cau hoi`, `Mentor cong bu` có dữ liệu.
 
@@ -136,7 +136,7 @@ Nên thử trên trang GitHub của app. Khung Zoom có thể không chạy bên
 
 ## Lỗi hay gặp
 
-- **Zoom mở ở tab riêng thay vì trong trang:** trên máy tính app nhúng Zoom ngay trong trang; chỉ điện thoại, máy tính bảng mới mở bằng app Zoom. Nếu máy tính vẫn mở tab riêng thì nhúng bị lỗi: thông báo hiện "mã lỗi Zoom …" (mở Console của trình duyệt thấy dòng `[Hỏi Mentor] Zoom không nhúng được`). Phòng Zoom chưa bắt đầu (Mentor chưa bấm Bắt đầu, phòng tắt "Cho phép vào trước chủ phòng") thì app không mở tab riêng mà báo học viên chờ Mentor mở phòng rồi bấm Vào phòng lại.
+- **Học viên thấy "Chưa mở được phòng Mentor":** khung video trong trang bị lỗi; dòng báo có mã lỗi (mở Console của trình duyệt thấy dòng `[Hỏi Mentor] Zoom không nhúng được`). Từ 16/12/2026 app không mở tab hay app Zoom riêng nữa (để không lộ số phòng, mật mã), học viên bấm Thử lại, lượt vẫn giữ.
 - **Mã lỗi Zoom `load`:** trình duyệt không tải được thư viện Zoom. App tải từ CDN chính của Zoom `source.zoom.us` (bản cũ tải từ jsDelivr bị chặn vì gói Zoom quá 50 MB). Nếu vẫn gặp: tắt tiện ích chặn quảng cáo cho trang app, hoặc mạng công ty đang chặn `source.zoom.us`.
 
 | Hiện tượng | Cách xử lý |
@@ -154,7 +154,7 @@ Nên thử trên trang GitHub của app. Khung Zoom có thể không chạy bên
 - Tệp đính kèm chỉ lưu tên tệp, chưa lưu file.
 - App hỏi máy chủ 4 giây một lần khi học viên ở trang Hỏi Mentor hoặc đang trong hàng, 30 giây một lần ở trang khác. Đủ cho vài chục học viên chạy thử. Nếu đông hơn, Apps Script có thể chậm.
 - Phòng chờ Zoom: khi Mentor mở Zoom vai chủ trì, máy chủ thử tắt phòng chờ của cuộc họp qua Zoom API (cần quyền `meeting:write:meeting:admin` trong app Server-to-Server OAuth). Không tắt được thì trang Mentor nhắc bỏ tích Waiting Room của phòng trên zoom.us. App tự canh người lạ: ai trong Zoom không khớp lượt nào bị mời ra sau 20 giây (tắt ở cài đặt `autoKick`).
-- Đếm lượt dựa vào app: trên máy tính, Zoom trong trang báo đã vào hoặc đã rời phòng. Trên điện thoại, app tính lúc học viên mở app Zoom, còn Mentor bấm Xong lượt khi xong. Zoom không gửi được sự kiện vào/ra về Apps Script (Zoom chưa xác thực được địa chỉ Apps Script), nên bản chính thức trên Vercel sẽ nhận sự kiện này trực tiếp từ Zoom.
+- Đếm lượt dựa vào app: trên máy tính, Zoom trong trang báo đã vào hoặc đã rời phòng. Điện thoại cũng dùng Zoom trong trang. Zoom không gửi được sự kiện vào/ra về Apps Script (Zoom chưa xác thực được địa chỉ Apps Script), nên bản chính thức trên Vercel sẽ nhận sự kiện này trực tiếp từ Zoom.
 
 ## Tạo tài khoản Cổng Mentor cho giáo viên
 

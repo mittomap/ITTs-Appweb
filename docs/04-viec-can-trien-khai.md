@@ -155,3 +155,5 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 - Bản chính thức: nhận sự kiện vào/ra phòng từ Zoom webhook để đồng hồ lượt chính xác hơn (hiện dùng nhịp trang học viên và danh sách người trong phòng của trang thầy).
 - Thử thật trên Chrome và Safari (máy tính, iPhone, Android): khung video trong trang trên điện thoại, chuông gọi thầy khi tab ở nền, nút Bật âm thanh khi trình duyệt chặn tiếng. Môi trường làm việc chặn CDN Zoom nên chỉ thử được bằng khung giả lập.
 - Nếu học viên vẫn báo "Chưa mở được phòng Mentor": xem mã lỗi trong dòng báo (3712 = chữ ký sai, kiểm khóa SDK; load = chặn tải SDK, thường do trình chặn quảng cáo hoặc mạng).
+- Cổng Mentor (`mentor.html`) đang dùng mã đăng nhập riêng, máy chủ chỉ giữ bản băm trong Script Properties (`MENTOR_TEAM`). Bản chính thức: tài khoản Mentor thật trong hệ phân quyền (mục 3), đăng xuất từ xa, nhật ký ai trực lúc nào.
+- Rớt kết nối: bản chạy thử dựa vào nhịp trang (Mentor 40 giây, học viên báo `here`). Bản chính thức nên dùng webhook Zoom (participant_joined/left) làm nguồn chính, nhịp trang làm dự phòng.
