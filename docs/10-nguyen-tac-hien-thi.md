@@ -42,5 +42,52 @@ Trong lưới, thẻ dùng `minmax(0, 1fr)` để chữ dài xuống dòng chứ
 ## 6. Phần nổi
 Theo [09](09-quy-trinh-audit-giao-dien.md): lúc trang vừa mở không thứ gì nổi lên che nội dung; thứ đã có sẵn ở màn đầu thì bản nổi chỉ hiện khi người xem đã cuộn qua; trên điện thoại bạn đồng hành không tự chào (admin › Cỡ hiển thị bật lại được).
 
-## 7. Khi audit
+## 7. Khối đầu trang: gọn, không phí chỗ
+Ghi ngày 16/12/2026 theo yêu cầu của anh (khối đầu trang Luyện tập cao 229px, nhãn "Luyện tập" lặp tên trang, 2 đoạn mô tả, bé cam nằm tít bên phải, nửa thẻ trống).
+- **Một thành phần dùng chung:** `A.pageHead({ title, sub, eyebrow, mood, lead, aside, tour })` trong `src/js/util.js`, CSS `.ph` trong `src/css/app.css`. Trang mới cần khối đầu trang thì dùng nó, không tự làm kiểu riêng.
+- **1 tiêu đề, tối đa 1 dòng mô tả** (trên máy tính). Điện thoại được xuống 2–3 dòng. **Không ép gọn máy móc:** thông tin học viên cần biết trước khi bấm (luật thi như bài nghe chỉ phát 1 lần, cách bật bấm giờ) được giữ, thêm 1 dòng ghi chú `.ph-note` nếu cần. Trang trống thì nói rõ vì sao và làm gì tiếp (ví dụ Đăng ký thi chưa có hồ sơ giải thích các bước).
+- **Không có nhãn nhỏ lặp tên trang** (tên trang đã ở thanh trên cùng và menu). Nhãn nhỏ chỉ dùng khi thêm thông tin mới, ví dụ "Khóa VSTEP B1" ở Sổ câu sai, "Module · Shadowing" ở trang module con.
+- **Hướng dẫn phụ không dồn vào đầu trang:** đặt ở đúng chỗ dùng (nhãn và chú thích của nút, mẹo lần đầu, tour, Sổ tay hướng dẫn). Ví dụ cách bật bấm giờ ở Luyện tập nằm ở ô Bộ đếm trên từng thẻ đề, mẹo lần đầu và bước tour "Có bấm giờ hay không".
+- **Bé nhỏ bên trái** (52px máy tính, ẩn trên điện thoại), không đặt bé to ở góc phải làm trống nửa thẻ. Nút chính của trang (nếu có) nằm bên phải, điện thoại thì xuống hàng riêng.
+- **Chiều cao tối đa:** 110px trên máy tính (1280), 160px trên điện thoại (390, khi có nút chính thì nút xuống hàng riêng). `scripts/smoke-test.js` kiểm mọi trang có `.ph`, và bắt buộc Luyện tập, Thi thử, Module khác, Đăng ký thi dùng `.ph`.
+- **Đang dùng `.ph`:** Luyện tập, Thi thử, Lộ trình (khi chưa đặt ngày thi), Module khác và các trang module con (Nhìn tranh, Shadowing, Câu mẫu, Luyện gõ, Nghe chép, Sổ tay từ vựng), Đăng ký thi, Sổ câu sai (khóa, Luyện tập, Thi thử).
+- **Khối đầu trang riêng vì có chức năng** (giữ kiểu riêng nhưng đã bớt đệm, bớt chữ): Trang chủ (lời chào, nút học tiếp, chọn bạn đồng hành; điện thoại 2 nút nằm một hàng, ô chọn bé gọn một dòng), trang một khóa (bỏ câu "Mỗi buổi gồm 5 phần..." và hàng 4 nhãn kỹ năng vì đã có ở từng buổi), Danh hiệu (điện thoại không còn xếp giữa), Sổ tay hướng dẫn, Hỏi Mentor (đầu trang có ô gói Mentor).
+- **Sửa chữ:** chữ trong khối đầu trang vẫn sửa được bằng Sửa trực tiếp trên app (admin › Chữ & ảnh sửa trên app) như mọi chữ giao diện; chữ lấy từ nội dung admin (lời giới thiệu Hỏi Mentor, Sổ tay hướng dẫn, lời chào trang chủ) sửa ở đúng mục đó.
+
+| Trang | Trước (máy tính / điện thoại) | Sau |
+|---|---|---|
+| Luyện tập | 229 / 336px | 76 / ~110px |
+| Thi thử | 207 / 286px | 76 / ~95px |
+| Module khác | ~150 / ~200px | 76 / ~95px |
+| Đăng ký thi | ~150 / ~300px | 76 / ~150px |
+| Sổ câu sai | 127 / 175px | 94 / ~120px |
+| Trang một khóa | 260 / 452px | 185 / 252px |
+| Trang chủ (điện thoại) | 581px | 425px |
+| Danh hiệu (điện thoại) | 323px | 188px |
+
+## 8. Điểm nhấn: mỗi vùng tối đa một
+Ghi ngày 16/12/2026 theo góp ý của anh: ở màn làm câu Đọc, nút "Xem bài đọc" (việc chính của khối bài đọc) chìm hẳn, còn "Hỏi Mentor câu này" (việc phụ) lại nổi màu nhấn, lặp ở mọi câu.
+- **Một vùng (một thẻ, một khối, một hàng nút) chỉ có tối đa một điểm nhấn mạnh**: nút màu nhấn (`b-r`), nhãn màu đậm hoặc khối nền màu. Thêm điểm nhấn mới thì xem cả vùng, hạ bớt chỗ khác cho đỡ chói, tránh nhiều tương phản gây mỏi mắt.
+- **Điểm nhấn dành cho việc chính của vùng đó.** Việc phụ, nhất là việc lặp ở mọi câu, dùng nút trầm `b-q` (không nền, không viền, chữ màu chữ phụ, rê chuột mới có nền nhạt).
+- **Nhãn loại** (BÀI ĐỌC, đoạn, phần...) để chữ trầm, không tô nền màu khi cạnh nó đã có nút chính.
+- **Không dùng viền màu** (kể cả vạch màu bên trái) để nhấn hay phân biệt trạng thái; dùng nền nhạt, chấm màu, nhãn chữ.
+- Thẻ đề Luyện tập, Thi thử: điểm màu duy nhất là biểu tượng kỹ năng; nhãn kỹ năng, cấp độ, số đề để xám; nút Bắt đầu/Vào thi để viền, chỉ đề đang làm dở dùng nút màu nhấn (một trang có hàng chục thẻ, toàn nút cam gây mỏi mắt).
+- Đã áp: khối bài đọc ở Luyện dạng câu và Luyện nhanh (Xem bài đọc là nút chính, nhãn Bài đọc trầm); nút Hỏi Mentor câu này ở mọi chỗ (buổi học, đề luyện Đọc/Nghe, Luyện nhanh, Sổ câu sai, xem lại Thi thử) chuyển sang `b-q`. Code: `A.askBtn` trong `src/js/report.js`, `.b-q` và `.dr-src` trong `src/css/app.css`.
+
+## 9. Thẻ trong lưới: cân đối, nút thẳng hàng
+Ghi ngày 16/12/2026 theo góp ý của anh: thẻ đề ở Luyện tập lên xuống không đều (mô tả dài ngắn khác nhau, nhãn độ khó gãy 2 dòng, nhãn Cao nhất lúc có lúc không).
+- Các thẻ cùng hàng cao bằng nhau (lưới để `stretch`).
+- Tiêu đề tối đa 2 dòng. Mô tả hiện đủ, không cắt (có số câu, dạng câu là thông tin để chọn đề); thẳng hàng nhờ phần đáy dồn xuống.
+- Nhãn không gãy chữ (`white-space: nowrap`; nhãn độ khó "Trung bình ≈ B2" nằm 1 dòng).
+- Phần đáy thẻ (nhãn, giá, nút) dồn xuống đáy bằng `margin-top: auto`, nên nhãn và nút thẳng hàng giữa các thẻ.
+- Thẻ cùng loại có cùng cấu trúc: dòng nào có ở thẻ này thì có ở mọi thẻ (ví dụ dòng điểm luôn có: "Cao nhất 8.0" hoặc "Chưa làm"/"Chưa thi").
+- `scripts/smoke-test.js` kiểm mọi lưới thẻ trên các trang chính (máy tính): thẻ cùng loại cùng hàng thì nút cuối thẻ lệch tối đa 3px. Đã rà thêm bằng cùng phép đo: Khóa học, Thi thử, Module, Trang chủ, Tiến độ, Hồ sơ, Danh hiệu, giỏ hàng, admin (Tổng quan, Khóa học), web giới thiệu (trang chủ, VSTEP, APTIS): không còn chỗ lệch.
+
+## 10. Khi audit
 Chạy `scripts/float-audit.js`, xem các dòng CHỮ NHỎ, CHỒNG NHAU, CHE NỘI DUNG. Xem tận mắt ảnh ở 1280×720 (màn laptop chật nhất) và 390. Nếu được, kiểm thêm với trình duyệt zoom 80% và 110%.
+
+## 9. Hiệu ứng "đang trực tuyến", "đến lượt" (16/12/2026, anh duyệt)
+- Không dùng viền màu để báo trạng thái thẻ (viền xanh, vạch đỏ bên trái…). Viền thẻ luôn là màu `--line` như mọi thẻ. Trạng thái báo bằng nền nhạt, chấm màu, hình đầy màu hay xám mờ.
+- Hiệu ứng sáng nhẹ, thở chậm chỉ dùng cho chỗ cần báo một người thật đang có mặt hoặc một việc đang đợi mình ngay lúc này. Hiện có: thẻ phòng có Mentor đang trực (`.mq-rc.on`: vầng sáng quanh thẻ `mqGlow`, chấm xanh tỏa sóng `mqpulse`, chu kỳ 2 đến 3,2 giây), hộp "Tới lượt bạn" (`.dlg-mqcall`, `mqPulse`), chấm đang trực `.mq-pulse`.
+- Không dùng cho thẻ bình thường, nút, khuyến mãi, thông báo thường. Mỗi màn tối đa một nhóm đang thở. Phòng, thẻ không hoạt động thì đứng yên.
+- Máy bật giảm chuyển động (prefers-reduced-motion) thì mọi hiệu ứng tắt (quy tắc chung đầu app.css).

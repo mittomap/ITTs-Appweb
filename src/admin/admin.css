@@ -211,7 +211,7 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mq-adroom p{margin:0 0 10px;line-height:1.5}
 .mq-adroom .ad-ra{flex-wrap:wrap}
 /* Ngữ cảnh câu hỏi gửi từ bài học (nút Hỏi Mentor câu này): chỗ học, đề câu, đáp án học viên chọn */
-.mq-ctx{display:flex;flex-direction:column;gap:2px;margin-top:6px;padding:6px 10px;border-left:3px solid var(--red, #E11D2A);background:#F6F7F9;border-radius:0 8px 8px 0;font-size:13px;line-height:1.45}
+.mq-ctx{display:flex;flex-direction:column;gap:2px;margin-top:6px;padding:6px 10px;background:#F6F7F9;border-radius:8px;font-size:13px;line-height:1.45}
 .mq-ctx>b{color:#454C5A}
 /* Chuỗi câu hỏi: đã sửa, bổ sung, trả lời trước, hỏi thêm */
 .mq-ed{display:block;margin-top:4px;color:#B26A00;font-weight:600}
@@ -286,9 +286,9 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .ad-seeapp{margin-top:6px;width:max-content}
 /* Điều hành buổi: ẩn thông báo phòng chờ của Zoom ("… đã vào Phòng chờ · Xem · Thừa nhận"); trang tự cho học viên đang tới lượt vào, người khác hiện ở hộp .mqh-held với nút Cho vào của app */
 [aria-label="Waiting Room Controls"]{display:none!important}
-.mqh-held{border-color:var(--amb);background:var(--ambT)}
+.mqh-held{background:var(--ambT)}
 .mqh-held h3{margin:0 0 8px}
-.mqh-held.bad{border-color:var(--red, #dc2626);background:var(--redT, #fef2f2);animation:mqh-blink 1s ease-in-out 3}
+.mqh-held.bad{background:var(--redT, #fef2f2);animation:mqh-blink 1s ease-in-out 3}
 .mqh-hl{display:flex;flex-direction:column;gap:6px}
 @keyframes mqh-blink{50%{box-shadow:0 0 0 4px var(--redT, #fee2e2)}}
 @media (prefers-reduced-motion:reduce){.mqh-held.bad{animation:none}}
@@ -310,7 +310,7 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mp-state i{width:8px;height:8px;border-radius:50%;background:var(--grn);animation:mppulse 1.8s infinite}
 @keyframes mppulse{0%{box-shadow:0 0 0 0 rgba(30,158,87,.45)}70%{box-shadow:0 0 0 7px rgba(30,158,87,0)}100%{box-shadow:0 0 0 0 rgba(30,158,87,0)}}
 @media (prefers-reduced-motion:reduce){.mp-state i{animation:none}}
-.mp-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,var(--card) 0%,var(--card) 55%,var(--redT) 100%);border-left:4px solid var(--red)}
+.mp-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,var(--card) 0%,var(--card) 55%,var(--redT) 100%)}
 .mp-hero-tx h2{margin:8px 0 4px;font-size:22px}
 .mp-hero-tx p{margin:0}
 .mp-stats{margin:4px 0}
@@ -332,7 +332,7 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mp-todo a{font-weight:600}
 .mp-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
 .mp-day{border:1px solid var(--line);border-radius:12px;padding:10px;min-height:120px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
-.mp-day.today{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.mp-day.today{background:var(--redT)}
 .mp-dh{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
 .mp-dh span{color:var(--faint)}
 .mp-shift{background:var(--redT);color:var(--redI);border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;font-size:13px}

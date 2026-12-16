@@ -213,7 +213,7 @@
       const slow = S.kinds.filter((k) => k.slow).sort((a, b) => b.Rk - a.Rk).slice(0, 2), rushy = S.kinds.filter((k) => k.rushy && !k.slow).slice(0, 1);
       slow.forEach((k) => tips.push(`Dạng <b>${esc(k.name)}</b> đang cần nhiều thời gian hơn các dạng khác. ${pace.advice(k)}`));
       rushy.forEach((k) => tips.push(`Dạng <b>${esc(k.name)}</b>: ${pace.advice(k)}`));
-      if (!slow.length && !rushy.length && S.kinds.some((k) => k.enough)) tips.push('Chưa thấy dạng nào làm bạn chậm hẳn hay hay làm vội. Tốt lắm!');
+      if (!slow.length && !rushy.length && S.kinds.some((k) => k.enough)) tips.push('Chưa thấy dạng nào làm bạn chậm hẳn hay làm vội. Tốt lắm!');
       return `${head}<ul class="tm-tips">${tips.map((t) => `<li>${icon.bulb(15)}<span>${t}</span></li>`).join('')}</ul>${foot}`;
     }
   };

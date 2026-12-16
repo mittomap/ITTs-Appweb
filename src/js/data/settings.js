@@ -11,6 +11,7 @@
     goalOptions: [30, 50, 100, 150], /* lựa chọn mục tiêu XP trong Hồ sơ */
     planMins: [30, 45, 60, 90, 120], /* lựa chọn số phút học mỗi ngày trong Lộ trình */
     streakShields: 1, /* lượt giữ chuỗi tặng sẵn cho học viên mới */
+    ownExamsOnly: true, /* Luyện tập, Thi thử chỉ hiện kỳ thi của khóa học viên đã mua (mua mỗi VSTEP thì không thấy hàng chọn VSTEP/APTIS). Chưa mua khóa nào thì thấy mọi kỳ thi */
     demoAccount: true, /* bản demo: người dùng có sẵn dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày (src/js/demo.js). Tắt khi chạy thật */
     xp: { right: 10, combo: 5, session: 20, practiceQ: 5, practiceSubmit: 20, drillWrong: 1, drillBonus: 10, mockQ: 3, mockDone: 40 },
     /* Nhà tiên tri (thẻ Việc hôm nay ở Trang chủ): trọng số từng yếu tố khi tính tỷ lệ đậu, số bài có chấm điểm tối thiểu, các mốc đổi câu thoại */
@@ -101,18 +102,19 @@
     ['rLiveTag', 'Phòng: nhãn khi chưa có Mentor trực', 'Chưa có Mentor'],
     ['rDuty', 'Phòng: ai đang trực · {name} = tên Mentor đang trực', '{name} đang sẵn sàng'],
     ['loading', 'Màn chờ khi đang tải phòng Mentor từ máy chủ', 'Đang tải phòng Mentor…'],
-    ['liveSlot', 'Giờ trực: tên ca khi Mentor trực ngoài khung giờ', 'Ca ngoài giờ'],
+    ['liveSlot', 'Giờ trực: tên ca khi Mentor trực ngoài khung giờ', 'Giờ gặp thêm'],
     ['stDuty', 'Giờ trực: ai đang trực · {who} = tên Mentor (phòng)', '{who} đang sẵn sàng'],
     ['stNoMentor', 'Giờ trực: nhãn trong giờ mà chưa có Mentor trực', 'Mentor chưa vào phòng'],
     ['stNoMentorText', 'Giờ trực: giải thích khi trong giờ mà chưa có Mentor trực', 'Đang trong giờ gặp Mentor nhưng Mentor chưa vào phòng. Bạn nhắn câu hỏi cho Mentor, hoặc chờ Mentor vào rồi xếp hàng.'],
     ['stLive', 'Giờ trực: dòng khi Mentor trực ngoài khung giờ · {who} = tên Mentor (phòng)', '{who} đang sẵn sàng, bạn xếp hàng gặp Mentor được'],
-    ['rFree', 'Phòng: nhãn đang trống', 'Đang trống'],
+    ['rFree', 'Thẻ phòng: Mentor đang rảnh, chưa gặp ai (góc nhìn học viên, đừng ghi Đang trống: dễ hiểu là phòng không có thầy)', 'Mentor đang rảnh'],
     ['rOnline', 'Thẻ phòng: dòng dưới tên phòng khi phòng đang mở', 'Mentor đang sẵn sàng'],
-    ['rEta', 'Thẻ phòng: nhãn ô giờ chờ', 'Chờ dự kiến'],
+    ['rEta', 'Thẻ phòng: nhãn ô giờ chờ', 'Thời gian chờ'],
     ['rEtaNow', 'Thẻ phòng: giờ chờ khi vào được ngay', 'Vào ngay'],
-    ['rEtaMin', 'Thẻ phòng: giờ chờ · {n} phút', 'khoảng {n} phút'],
-    ['rPickL', 'Thẻ phòng: nhãn ô số người chọn phòng', 'Đang chọn phòng'],
-    ['rPickV', 'Thẻ phòng: số người chọn phòng · {n}', '{n} người'],
+    ['rEtaMin', 'Thẻ phòng: giờ chờ · {n} phút', 'Khoảng {n} phút'],
+    ['rPickL', 'Thẻ phòng: nhãn ô số người đang chờ riêng phòng này', 'Đang chờ phòng này'],
+    ['rPickV', 'Thẻ phòng: số người đang chờ riêng phòng này · {n}', '{n} người'],
+    ['rPickV0', 'Thẻ phòng: khi chưa ai chờ riêng phòng này', 'Chưa có ai'],
     ['rGo', 'Thẻ phòng: nút xếp hàng vào phòng này', 'Xếp hàng phòng này'],
     ['rPause', 'Thẻ phòng: thầy đang ngưng nhận học viên (đi đâu đó một lát)', 'Thầy tạm nghỉ, quay lại ngay'],
     ['rEtaPause', 'Thẻ phòng: chờ dự kiến khi thầy tạm nghỉ', 'Khi thầy quay lại'],
@@ -120,7 +122,7 @@
     ['qLabel', 'Thẻ hàng chờ: chữ dưới số người đang chờ', 'người đang chờ'],
     ['rCall', 'Phòng: nhãn đang mời người khác', 'Đang mời người kế tiếp'],
     ['rCallMe', 'Phòng: nhãn khi phòng đang mời chính bạn', 'Đang mời bạn vào phòng'],
-    ['rBusy', 'Phòng: nhãn đang hỗ trợ · {n} phút', 'Đang hỗ trợ · còn {n} phút'],
+    ['rBusy', 'Phòng: nhãn đang hỗ trợ · {n} phút', 'Đang gặp học viên khác · còn {n} phút'],
     ['rBusyMe', 'Phòng: nhãn khi bạn đang trong phòng này', 'Bạn đang trong phòng'],
     ['rPick', 'Phòng: số người chọn phòng · {n}', '{n} người chọn phòng này'],
     ['rWait', 'Phòng: giờ chờ · {n} phút', 'chờ khoảng {n} phút'],
@@ -128,11 +130,11 @@
     ['rOwnHrs', 'Phòng giờ riêng: giờ mở · {s}', 'Phòng giờ riêng, mở {s} mỗi ngày'],
     ['rHrs', 'Phòng: giờ mở · {s}', 'Mở {s} mỗi ngày'],
     ['qCount', 'Hàng chờ: số người · {n}', '{n} người đang chờ'],
-    ['qHint', 'Thẻ hàng chờ: dòng giải thích hàng chờ chung', 'Hàng chờ chung: tới lượt, app tự đưa bạn vào phòng trống trước (Phòng 1 rồi Phòng 2).'],
+    ['qHint', 'Thẻ hàng chờ: dòng giải thích hàng chờ chung', 'Tới lượt, app tự đưa bạn vào phòng của Mentor rảnh trước (Phòng 1 rồi Phòng 2).'],
     ['qClosed', 'Hàng chờ: chưa có Mentor trực', 'Hàng chờ mở khi Mentor vào phòng'],
-    ['qAny', 'Hàng chờ: chọn phòng nào trống trước · {n}', '{n} người chọn phòng nào trống trước'],
+    ['qAny', 'Hàng chờ: chọn phòng nào trống trước · {n}', '{n} người chọn Mentor nào rảnh trước'],
     ['qTurn', 'Hàng chờ: thời lượng lượt · {n}', 'Mỗi lượt tối đa {n} phút'],
-    ['wAny', 'Chọn phòng: lựa chọn hàng chung', 'Phòng nào trống trước'],
+    ['wAny', 'Chọn phòng: lựa chọn hàng chung', 'Mentor nào rảnh trước'],
     ['wLabel', 'Chọn phòng: nhãn', 'Chọn phòng'],
     ['wHint', 'Chọn phòng: gợi ý cạnh nhãn', '(muốn gặp đúng Mentor nào thì chọn phòng đó)'],
     ['wAbout', 'Chọn phòng: giờ chờ · {n}', 'khoảng {n} phút'],
@@ -217,7 +219,7 @@
     ['tPauseM', 'Đồng hồ lượt: thầy đang mất kết nối ({s} = thời gian còn lại)', 'Thầy đang kết nối lại, thời gian của bạn được giữ nguyên (còn {s})'],
     ['tPauseS', 'Đồng hồ lượt: học viên chưa ở trong phòng ({s} = thời gian còn lại)', 'Đồng hồ tạm dừng khi bạn chưa ở trong phòng (còn {s})'],
     ['backTitle', 'Thầy mất kết nối lâu: tiêu đề hộp báo', 'Bạn được giữ chỗ đầu hàng'],
-    ['backText', 'Thầy mất kết nối lâu hoặc phòng đóng giữa lượt: nội dung hộp báo', 'Thầy vừa mất kết nối nên lượt của bạn tạm dừng. Bạn được giữ chỗ đầu hàng và giữ nguyên thời gian còn lại, app sẽ mời bạn vào phòng trống kế tiếp. Không trừ thêm buổi.'],
+    ['backText', 'Thầy mất kết nối lâu hoặc phòng đóng giữa lượt: nội dung hộp báo', 'Thầy vừa mất kết nối nên lượt của bạn tạm dừng. Bạn được giữ chỗ đầu hàng và giữ nguyên thời gian còn lại, app sẽ mời bạn vào phòng của Mentor rảnh kế tiếp. Không trừ thêm buổi.'],
     ['backOk', 'Thầy mất kết nối lâu: nút đóng hộp báo', 'Đã hiểu'],
     ['tHeld', 'Đồng hồ lượt: học viên đang ở phòng chờ Zoom, Mentor chưa cho vào', 'Đang chờ Mentor cho vào'],
     ['zConn', 'Khung phòng Mentor: lời nhắn khi đang kết nối (chưa tính giờ)', 'Đang kết nối vào phòng Mentor… Thời gian lượt chưa tính cho tới khi bạn thấy hình trong phòng.'],
@@ -382,7 +384,7 @@
     ['howTitle', 'Hướng dẫn cuối trang: tiêu đề', 'Hỏi Mentor hoạt động thế nào?'],
     ['how1', 'Hướng dẫn 1 · {s} = giờ trực', 'Giờ gặp Mentor mỗi ngày: {s}, mỗi phòng một Mentor.'],
     ['how2', 'Hướng dẫn 2', 'Bạn chọn kỹ năng, ghi câu hỏi, đính kèm bài rồi bấm Xếp hàng. Ai xếp trước vào trước.'],
-    ['how2b', 'Hướng dẫn 2 (khi có nhiều phòng)', 'Chọn "Phòng nào trống trước" để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp (xem số người chờ và giờ chờ của từng phòng). Đang chờ thì đổi phòng được một lần, đổi xong xếp lại cuối hàng phòng mới.'],
+    ['how2b', 'Hướng dẫn 2 (khi có nhiều phòng)', 'Chọn "Mentor nào rảnh trước" để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp (xem số người chờ và giờ chờ của từng phòng). Đang chờ thì đổi phòng được một lần, đổi xong xếp lại cuối hàng phòng mới.'],
     ['how3', 'Hướng dẫn 3 · {s} giây, {n} lần', 'Đến lượt, app hiện hộp báo lớn ở mọi trang, đổ chuông, rung và nháy tiêu đề tab. Bấm Vào phòng trong {s} giây; gọi {n} lần không vào thì lượt chuyển cho người kế tiếp.'],
     ['how4', 'Hướng dẫn 4 · {n} phút', 'Mỗi lượt tối đa {n} phút, có đồng hồ đếm. Hết lượt muốn hỏi tiếp thì xếp hàng lại. Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi, các lượt sau cùng ngày không trừ, hết ngày là hết buổi. Có sự cố (mất kết nối, trừ nhầm), trung tâm cộng bù và bạn thấy ở danh sách bên trên.'],
     ['how5', 'Hướng dẫn 5', 'Ngoài giờ gặp Mentor, hoặc hết giờ khi chưa tới lượt: câu hỏi thành tin nhắn hỏi Mentor, Mentor trả lời trong giờ gặp kế tiếp. Có gói Mentor trả phí thì nhắn hỏi không giới hạn; buổi quà tặng của Trọn bộ chỉ dùng gọi video với Mentor.'],
@@ -494,6 +496,14 @@
     hwGo: 'Làm bài',
     hwDone: 'Đã làm: đúng {r}/{n} câu',
     hwRedo: 'Làm lại',
+    heroMine: 'Khóa đang học: {khoa}', /* Trang chủ, học viên có khóa: {khoa} = tên khóa */
+    heroDays: ', còn {n} ngày đến ngày thi', /* nối sau heroMine khi học viên đã đặt ngày thi */
+    heroSoon: 'Khóa đang học: {khoa}. Bài học trên app đang soạn, trong lúc chờ bạn cứ luyện đề và thi thử', heroSoonBtn: 'Xem khóa học', heroSoonSide: 'Bài học trên app đang soạn',
+    heroExp: 'Khóa {khoa} đã hết hạn. Gia hạn để học tiếp các buổi', heroExpBtn: 'Gia hạn khóa',
+    heroNone: 'Bạn chưa có khóa học nào. Học thử miễn phí buổi đầu khóa {khoa}, hoặc chọn khóa theo kỳ thi của bạn', heroNoneBtn: 'Học thử Buổi {n}', heroNoneSide: 'Học thử miễn phí',
+    heroTrialDone: 'Bạn đã học thử xong. Chọn khóa theo kỳ thi và trình độ mục tiêu để học tiếp', heroNoCourse: 'Bạn chưa có khóa học nào. Chọn khóa theo kỳ thi và trình độ mục tiêu để bắt đầu', heroPickBtn: 'Xem các khóa học',
+    sideMine: 'Tiếp tục học', sideMineC: 'Khóa đang học', grpMine: 'Khóa đang học', /* thanh bên; nhãn nhóm đề ở Luyện tập, Thi thử */
+    topVstep: 'Câu hỏi VSTEP', /* nhãn nhỏ trên khối Luyện nhanh khi học viên đang xem kỳ thi khác */
     heroNote: 'Mỗi buổi chừng {phut} phút, từng phần ngắn đi lần lượt.', /* {phut}: số phút một buổi của khóa đang học */
     lessonLoading: 'Đang mở bài học…',
     lessonLoadFail: 'Chưa tải được bài học. Kiểm tra mạng rồi thử lại.',
@@ -571,7 +581,7 @@
     { page: 'titles', at: 'titles-wear', title: 'Danh hiệu đang đeo', text: 'Danh hiệu bạn chọn hiện cạnh tên ở Hồ sơ và Trang chủ. Bấm một danh hiệu đã đạt để đổi.', mood: 'win', on: true },
     { page: 'titles', at: 'titles-grid', title: 'Mở thêm danh hiệu', text: 'Mỗi thẻ ghi cách mở và còn bao nhiêu nữa. Xong buổi, xong khóa hay đạt điểm thi thử là có quà!', mood: 'combo', on: true },
     { page: 'mentor', at: 'mq-status', title: 'Gói Mentor của bạn', text: 'Đầu trang là gói Mentor bạn đang có: còn bao nhiêu ngày, hoặc còn mấy buổi. Cần thêm thì bấm Mua thêm.', mood: 'hi', on: true },
-    { page: 'mentor', at: 'mq-rooms', title: 'Phòng Mentor lúc này', text: 'Khung này cho biết Mentor đang sẵn sàng hay ngoài giờ gặp Mentor. Mỗi thẻ là một phòng, ảnh Mentor ở góc phải (ảnh xám là phòng Mentor chưa vào), kèm giờ chờ dự kiến và nút Xếp hàng phòng này. Thẻ cũng cho biết Mentor nào đang ở phòng, bao nhiêu người chọn phòng đó và phải chờ khoảng bao lâu. Phòng chỉ mở khi có Mentor trực, kể cả ngoài khung giờ. Chọn Phòng nào trống trước để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp. Đang chờ thì đổi phòng được một lần.', mood: 'think', on: true },
+    { page: 'mentor', at: 'mq-rooms', title: 'Phòng Mentor lúc này', text: 'Khung này cho biết Mentor đang sẵn sàng hay ngoài giờ gặp Mentor. Mỗi thẻ là một phòng, ảnh Mentor ở góc phải (ảnh xám là phòng Mentor chưa vào), kèm giờ chờ dự kiến và nút Xếp hàng phòng này. Thẻ cũng cho biết Mentor nào đang ở phòng, bao nhiêu người chọn phòng đó và phải chờ khoảng bao lâu. Phòng chỉ mở khi có Mentor trực, kể cả ngoài khung giờ. Chọn Mentor nào rảnh trước để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp. Đang chờ thì đổi phòng được một lần.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Chọn phòng rồi bấm Xếp hàng. Muốn Mentor chuẩn bị trước thì bấm Ghi trước câu hỏi, đính kèm bài nếu cần (không bắt buộc, vào phòng hỏi trực tiếp cũng được). Bạn cứ học tiếp, đến lượt app hiện hộp báo lớn ở mọi trang, đổ chuông và nháy tab để bạn vào phòng. Chưa có Mentor trực thì bấm Nhắn câu hỏi để mở ô viết và gửi cho Mentor.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-dev', title: 'Cho phép mic, camera trước', text: 'Bấm Cho phép để app dùng mic, camera và báo khi tới lượt (bấm Xếp hàng app cũng tự hỏi). Đủ quyền thì chỉ còn một dòng tick xanh. Bị chặn thì làm theo hướng dẫn hiện ngay ở dòng đó.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-asks', title: 'Câu hỏi và câu trả lời', text: 'Tin nhắn hỏi Mentor và câu trả lời của Mentor nằm ở đây, cùng các lượt bạn đã gặp Mentor. Chưa được trả lời thì bạn còn Sửa, Bổ sung hoặc Rút lại; đã trả lời mà còn vướng thì bấm Hỏi thêm.', mood: 'ok', on: true }

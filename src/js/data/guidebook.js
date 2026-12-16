@@ -14,7 +14,7 @@
   const H = 'hoc-vien', Q = 'quan-tri';
   A.GUIDEBOOK_BOOKS = [
       { id: H, name: 'Sổ tay học viên', who: 'Cho học viên: học ở đâu, bấm vào đâu, app tính điểm thế nào',
-        intro: 'Mỗi trang là ảnh chụp thật một màn hình của app. Số tròn đỏ chỉ vào từng chỗ, lời giải thích cùng số nằm ngay dưới ảnh. Mới dùng app thì đọc lần lượt chương 1 và 2; đang thắc mắc chỗ nào thì gõ vào ô tìm hoặc mở thẳng chương đó.' },
+        intro: 'Ảnh chụp thật từng màn hình, số đỏ chỉ chỗ, lời giải thích ngay dưới ảnh. Mới dùng app thì đọc chương 1 và 2.' },
       { id: Q, name: 'Sổ tay quản trị', who: 'Cho người quản lý, nhân sự soạn nội dung và chăm sóc học viên',
         intro: 'Chương 1 giúp làm quen trang quản trị và hiểu một thay đổi đi tới học viên thế nào (lưu nháp, xem trước, xuất bản). Các chương sau là những việc hay làm, mỗi việc một trang: khi nào cần, bấm vào đâu theo đúng thứ tự số trên ảnh. Trang quản trị cũng có nút Hướng dẫn ở thanh trên cùng để được dẫn từng bước ngay trên trang.' }
   ];
@@ -125,7 +125,7 @@
 
       P(H, 'Luyện tập', 'luyen-tap', 'Trang Luyện tập',
         'Đề rút gọn theo đúng dạng bài thi, luyện riêng từng kỹ năng. Đọc và Nghe chấm ngay, quy đổi thang 10; Viết và Nói có bài mẫu, tiêu chí tự chấm.', [
-          I('Chọn kỳ thi và kỹ năng', 'Đề VSTEP hoặc APTIS; lọc Nghe, Đọc, Viết, Nói. Thanh lọc nằm ngay trên danh sách đề.', 'css:#pr-filter'),
+          I('Chọn kỳ thi và kỹ năng', 'Chỉ hiện kỳ thi của khóa bạn đã mua; mua cả VSTEP và APTIS thì có thêm hàng chọn kỳ thi. Lọc Nghe, Đọc, Viết, Nói ngay trên danh sách đề, bấm lọc trang không nhảy.', 'css:#pr-filter'),
           I('Luyện nhanh 5 phút', '5 câu chọn theo dạng bạn còn yếu. Ngày bận làm cái này để giữ chuỗi. Dòng Nên luyện thêm bên dưới chỉ dạng câu yếu nhất, bấm là luyện ngay; bảng điểm mạnh, yếu đầy đủ ở trang Tiến độ.', 'daily'),
           I('Thẻ đề', 'Thời gian, nội dung, mức độ, điểm cao nhất bạn đạt. Bấm Bắt đầu để làm.', 'box:Reading mini test 1'),
           I('Bộ đếm', 'Mặc định không bấm giờ và xem đáp án ngay. Tích Bộ đếm để làm như đi thi.', 'timer'),
@@ -208,12 +208,13 @@
           I('7 ngày học tới', 'Việc và thời gian từng ngày.', 'text:7 ngày học tới')
         ], 'Thời lượng mỗi buổi đã tính theo nhịp học thật của bạn, nên lộ trình sát với thời gian thật.', '#/lo-trinh'),
       P(H, 'Lộ trình và tiến độ', 'tien-do', 'Trang Tiến độ',
-        'Thói quen học, nhịp làm bài và kết quả từng khóa ở một chỗ.', [
-          I('Thói quen học', 'Chuỗi ngày, XP hôm nay so với mục tiêu, XP 7 ngày qua.', 'text:Thói quen học'),
+        'Xếp theo điều cần biết nhất: tổng quan trước, rồi chỗ cần luyện thêm, thói quen học, cuối cùng là lịch sử làm bài.', [
+          I('Tổng quan', 'Tỷ lệ đậu bé đoán, phần trăm hoàn thành khóa, điểm thi thử gần nhất, điểm luyện tập trung bình, chuỗi ngày học. Có nhiều khóa thì chọn khóa ở góc phải.', 'text:Tổng quan'),
+          I('Điểm mạnh, yếu theo dạng câu', 'Tỷ lệ đúng từng dạng câu Đọc, Nghe trong Luyện tập. Dạng chưa đủ câu thì thanh sọc xám, chưa có %. Bấm một dạng để luyện riêng dạng đó.', 'weak'),
+          I('Kỹ năng trong bài học', 'Tỷ lệ đúng Nghe, Đọc, Viết, Nói trong các buổi của khóa đang chọn.', 'text:Kỹ năng trong bài học'),
+          I('Thói quen học', 'XP 7 ngày qua; bấm dòng XP hôm nay để xem chi tiết.', 'text:Thói quen học'),
           I('Nhịp học', 'App so thời gian làm bài với dự kiến, chỉ ra dạng câu làm bạn chậm hoặc làm vội.', 'text:Nhịp học của bạn'),
-          I('Theo khóa học', 'Chọn khóa để xem số buổi xong, phần trăm hoàn thành, điểm thi thử gần nhất.', 'text:Theo khóa học'),
-          I('Kỹ năng trong bài học', 'Tỷ lệ đúng Nghe, Đọc, Viết, Nói trong các buổi của khóa.', 'text:Kỹ năng trong bài học'),
-          I('Điểm mạnh, yếu theo dạng câu', 'Tỷ lệ đúng từng dạng câu Đọc, Nghe trong Luyện tập. Dạng chưa đủ câu thì thanh sọc xám, chưa có %. Bấm một dạng để luyện riêng dạng đó.', 'weak')
+          I('Lịch sử', '10 bài luyện tập, thi thử gần nhất kèm điểm.', 'text:Lịch sử luyện tập')
         ], 'App chỉ tính lúc bạn đang thao tác, không tính lúc rời tab hay để máy đứng yên.', '#/tien-do'),
       P(H, 'Lộ trình và tiến độ', 'nha-tien-tri', 'Nhà tiên tri: tỷ lệ đậu dựa vào gì',
         'Bé đoán khả năng bạn đậu mục tiêu. Bấm Dựa vào gì? để xem bé tính từ đâu và phần nào cần cố thêm.', [
@@ -263,8 +264,8 @@
       P(H, 'Đăng ký thi và hỗ trợ', 'hoi-mentor', 'Hỏi Mentor và gọi video với Mentor',
         'Có gói Mentor, bạn ghi câu hỏi, xếp hàng và gọi video với Mentor ngay trong app, trong giờ gặp Mentor mỗi ngày.', [
           I('Gói Mentor của bạn', 'Đầu trang: gói Mentor bạn đang có, còn bao nhiêu ngày hoặc mấy buổi, nút Mua thêm.', 'mq-status'),
-          I('Phòng Mentor lúc này', 'Mentor đang sẵn sàng hay ngoài giờ gặp Mentor, Mentor nào đang ở phòng nào. Ảnh Mentor ở góc mỗi phòng, ảnh xám là phòng chưa có Mentor. Mỗi phòng cho biết đang trống hay bận, bao nhiêu người chọn phòng đó và chờ khoảng bao lâu. Phòng chỉ mở khi có Mentor trực, kể cả ngoài khung giờ.', 'mq-rooms'),
-          I('Ghi câu hỏi rồi xếp hàng', 'Bấm Ghi trước câu hỏi nếu muốn (không bắt buộc), đính kèm bài nếu cần, chọn Phòng nào trống trước hoặc đúng phòng muốn gặp rồi bấm Xếp hàng. Đang chờ được đổi phòng một lần.', 'mq-main'),
+          I('Phòng Mentor lúc này', 'Mentor đang sẵn sàng hay ngoài giờ gặp Mentor, Mentor nào đang ở phòng nào. Ảnh Mentor ở góc mỗi phòng, ảnh xám là phòng chưa có Mentor. Mỗi phòng cho biết Mentor đang rảnh hay đang gặp học viên khác, bao nhiêu người chọn phòng đó và chờ khoảng bao lâu. Phòng chỉ mở khi có Mentor trực, kể cả ngoài khung giờ.', 'mq-rooms'),
+          I('Ghi câu hỏi rồi xếp hàng', 'Bấm Ghi trước câu hỏi nếu muốn (không bắt buộc), đính kèm bài nếu cần, chọn Mentor nào rảnh trước hoặc đúng phòng muốn gặp rồi bấm Xếp hàng. Đang chờ được đổi phòng một lần.', 'mq-main'),
           I('Kiểm tra mic, camera', 'Một dòng nhỏ báo mic, camera, thông báo. Thiếu quyền thì bấm Cho phép (bấm Xếp hàng app cũng tự hỏi); đủ thì chỉ còn dòng tick xanh. Bị chặn thì làm theo hướng dẫn hiện ngay ở dòng đó.', 'mq-dev'),
           I('Câu hỏi, lượt đã gặp, cộng bù', 'Câu trả lời của Mentor, các lượt đã gặp và các buổi trung tâm cộng bù khi có sự cố đều ở đây.', 'mq-asks')
         ], 'Trong bài học, đề luyện tập, Luyện nhanh và màn xem lại sau khi nộp bài thi thử, nút Hỏi Mentor câu này mở hộp hỏi nhanh kèm sẵn câu đang làm. Đến lượt gọi video, app hiện hộp báo lớn ở mọi trang, đổ chuông, rung (điện thoại Android) và nháy tiêu đề tab; bấm Vào phòng Mentor trong hộp là vào luôn; không vào sau 2 lần gọi thì lượt chuyển cho người kế tiếp.', '#/hoi-mentor'),
