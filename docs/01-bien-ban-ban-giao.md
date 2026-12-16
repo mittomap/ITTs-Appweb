@@ -20,7 +20,7 @@
 | App học viên (artifact) | https://claude.ai/artifact/LSCkJMtjztdv6jK8soFxGh | Bản demo chính để xem và chia sẻ. Có kèm `admin.html` |
 | Trang quản trị (artifact riêng) | https://claude.ai/artifact/3hkMLTCkHBXALd3whKPkYc | `index.html` của artifact này là `admin.html` dùng `flag-standalone.js`; `app.html` là bản sao app để xem trước |
 | GitHub Pages | https://mittomap.github.io/ITTs-Appweb/ (trang quản trị: `/admin.html`) | Chạy từ nhánh `claude/project-thread-hwxu91`. CI tự đưa commit `main` sang sau khi smoke test qua ([03, mục 5a](03-mo-ta-van-hanh.md)) |
-| Web giới thiệu | https://thetutors.edu.vn/ (Vercel; Quản trị web: `/quan-tri/`) | Repo `itts-app-web-info`. CI tự dựng, kiểm tra, đăng khi đẩy `main` (cần 3 secret Vercel) |
+| Web giới thiệu | https://thetutors.edu.vn/ (Vercel; Quản trị web ở đường dẫn bí mật đặt trong Quản trị web › Tài khoản, xem `docs/bao-mat.md` của repo web) | Repo `itts-app-web-info`. CI tự dựng, kiểm tra, đăng khi đẩy `main` (cần 3 secret Vercel) |
 
 Lưu ý: hai artifact là hai nguồn khác nhau, nên **bản nháp và dữ liệu học viên không dùng chung** giữa artifact app, artifact admin và GitHub Pages (mỗi nơi một `localStorage`).
 
