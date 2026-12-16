@@ -98,7 +98,7 @@ Có app này thì app còn tự đọc tên cuộc họp làm tên phòng. Chưa
 ## Tắt bớt nút trên khung video (16/12/2026)
 
 Khung Zoom nhúng trong app (Component View) không có tùy chọn ẩn từng nút trên thanh công cụ. App đã làm được những việc sau:
-- Khóa kéo thả và kéo dãn khung video.
+- Không cho kéo dãn khung video, khóa kéo thả các bảng của Zoom.
 - Neo các bảng Cài đặt, Người tham gia, Trò chuyện, Thông tin ngay dưới khung video.
 - Khung chính là người kia, hình của mình là ô nhỏ.
 

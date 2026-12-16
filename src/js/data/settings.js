@@ -219,7 +219,7 @@
     ['tPauseM', 'Đồng hồ lượt: thầy đang mất kết nối ({s} = thời gian còn lại)', 'Thầy đang kết nối lại, thời gian của bạn được giữ nguyên (còn {s})'],
     ['tPauseS', 'Đồng hồ lượt: học viên chưa ở trong phòng ({s} = thời gian còn lại)', 'Đồng hồ tạm dừng khi bạn chưa ở trong phòng (còn {s})'],
     ['backTitle', 'Thầy mất kết nối lâu: tiêu đề hộp báo', 'Bạn được giữ chỗ đầu hàng'],
-    ['backText', 'Thầy mất kết nối lâu hoặc phòng đóng giữa lượt: nội dung hộp báo', 'Thầy vừa mất kết nối nên lượt của bạn tạm dừng. Bạn được giữ chỗ đầu hàng và giữ nguyên thời gian còn lại, app sẽ mời bạn vào phòng của Mentor rảnh kế tiếp. Không trừ thêm buổi.'],
+    ['backText', 'Thầy mất kết nối lâu hoặc phòng đóng giữa lượt: nội dung hộp báo', 'Thầy vừa mất kết nối nên lượt của bạn tạm dừng. Bạn được giữ chỗ đầu hàng và giữ nguyên thời gian còn lại, có Mentor rảnh là app gọi bạn trước, bạn chỉ cần sẵn sàng. Không trừ thêm buổi.'],
     ['backOk', 'Thầy mất kết nối lâu: nút đóng hộp báo', 'Đã hiểu'],
     ['tHeld', 'Đồng hồ lượt: học viên đang ở phòng chờ Zoom, Mentor chưa cho vào', 'Đang chờ Mentor cho vào'],
     ['zConn', 'Khung phòng Mentor: lời nhắn khi đang kết nối (chưa tính giờ)', 'Đang kết nối vào phòng Mentor… Thời gian lượt chưa tính cho tới khi bạn thấy hình trong phòng.'],

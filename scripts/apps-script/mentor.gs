@@ -47,7 +47,7 @@ var MQ_HEAD_Q = ['Mã', 'Ngày', 'Xếp hàng lúc', 'Học viên', 'Kỹ năng'
 var MQ_TAB_I = 'Mentor su co';
 var MQ_HEAD_I = ['Mã', 'Lúc', 'Mentor', 'Phòng', 'Loại', 'Nội dung', 'Trạng thái', 'Người xử lý', 'Dữ liệu (app đọc, đừng sửa)'];
 var MQ_HEAD_A = ['Mã', 'Gửi lúc', 'Học viên', 'Kỹ năng', 'Câu hỏi', 'Ngữ cảnh', 'Nguồn', 'Trạng thái', 'Trả lời', 'Người trả lời', 'Trả lời lúc', 'Dữ liệu (app đọc, đừng sửa)'];
-var MQ_STATUS = { wait: 'Đang chờ', call: 'Đang mời vào phòng', 'in': 'Trong phòng', done: 'Xong lượt', skip: 'Bỏ lượt', left: 'Rời hàng' };
+var MQ_STATUS = { wait: 'Đang chờ', call: 'Đang gọi, mời sẵn sàng', 'in': 'Trong phòng', done: 'Xong lượt', skip: 'Bỏ lượt', left: 'Rời hàng' };
 var MQ_ASTATUS = { 'new': 'Chờ trả lời', ans: 'Đã trả lời', off: 'Học viên rút lại' };
 var MQ_MIN = 60000;
 
