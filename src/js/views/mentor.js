@@ -172,15 +172,7 @@
         <div class="row" style="justify-content:flex-start;gap:8px"><button class="btn b-o btn-sm" data-mqa="edit">${icon.pen(16)} ${H('bEditQ')}</button>${A.mq.rooms().length > 1 && !e.moved ? `<button class="btn b-o btn-sm" data-mqa="move" data-tour-at="mq-move">${H('bMove')}</button>` : ''}<button class="btn b-o btn-sm" data-mqa="leave">${H('bLeave')}</button></div></section>`;
     };
     /* Mic, camera, thông báo: gọn 1 dòng. Đủ quyền thì chỉ 1 dòng tick; thiếu thì 1 dòng + nút Cho phép; bị chặn thì cách bật lại + link nhỏ Kiểm tra lại */
-    const devCard = () => {
-      const D = A.mq.dev(), zapp = '';
-      const okv = (v) => v === 'ok' || v === 'na';
-      const again = `<button type="button" class="mq-dev-a" data-mqa="devCheck">${H('dAgain')}</button>`;
-      if (D.mic === 'block' || D.cam === 'block') return `<div class="mq-dev bad" data-tour-at="mq-dev" role="alert">${icon.lock(16)} <span>${H(A.mq.devHelp())} ${again}</span></div>`;
-      if (D.mic === 'none') return `<div class="mq-dev bad" data-tour-at="mq-dev">${icon.micOff(16)} <span>${H('dNoneText')} ${again}</span></div>`;
-      if (okv(D.mic) && okv(D.cam)) return `<div class="mq-dev ok" data-tour-at="mq-dev">${icon.check(16)} <span>${H(okv(D.noti) ? 'dReady' : 'dReadyMc')}${zapp}</span>${okv(D.noti) || D.noti === 'block' ? '' : `<button type="button" class="mq-dev-a" data-mqa="devNoti">${H('dNotiBtn')}</button>`}</div>`;
-      return `<div class="mq-dev" data-tour-at="mq-dev">${icon.mic(16)} <span>${H('dNeed')}${zapp}</span><button type="button" class="btn btn-sm b-o" data-mqa="devAllow">${H('dAllow')}</button></div>`;
-    };
+    const devCard = () => A.mq.devBox({ tour: 'mq-dev', act: (k) => `data-mqa="${{ allow: 'devAllow', check: 'devCheck', noti: 'devNoti' }[k]}"` });
     /* Xếp hàng: chưa kiểm thì hỏi quyền mic, camera ngay lúc bấm; mic bị chặn thì nhắc cách bật lại, vẫn cho xếp hàng */
     const devFirst = () => {
       const D = A.mq.dev();

@@ -3045,6 +3045,24 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-rc.on .mq-rc-av.live::after{animation:mqpulse 2s ease-out infinite}
 .pg-two>:only-child{grid-column:1/-1}
 .daily .daily-t .eyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Ô quyền mic, camera, thông báo (A.mq.devBox, dùng chung trang học viên và Cổng Mentor): đang hỏi có vòng quay nhỏ */
+.mq-dev .co-spin{width:16px;height:16px;flex:none;color:var(--mute)}
+.mq-dev.asking{color:var(--ink2)}
+.mq-dev.ok>span{flex:0 1 auto;min-width:0}
+.mqc-dev .mq-dev{text-align:left;align-self:stretch}
+.mqc-dev .mq-dev.ok{align-self:center}
+.mq-dev.asking{flex-direction:row;align-items:center;flex-wrap:nowrap}
+.mq-dev.asking>span{flex:1 1 auto;min-width:0}
+.mq-dev>.btn{margin-left:auto}
+@media (max-width:560px){.mq-dev>svg{align-self:flex-start;margin-top:2px}}
+.mq-qx-l .btn{white-space:normal;text-align:left;height:auto;min-height:36px;max-width:100%}
+.mq-dev-sub{font-size:13px;color:var(--mute)}
+.mq-dev.bad>span{line-height:1.5}
+.mq-dev-again{display:inline-block;margin-top:4px}
+.mqc-dev .mq-dev.asking{align-self:stretch}
+.mqc-dev .mq-dev .btn{font-size:14px}
+@media (max-width:560px){.mq-dev:not(.bad)>span{min-width:0}.mq-dev:not(.bad){flex-wrap:nowrap}}
+.mq-dev.ok{flex-wrap:nowrap;align-items:flex-start}.mq-dev.ok>svg{margin-top:3px}.mq-dev.ok>.mq-dev-sub,.mq-dev.ok>.mq-dev-a{flex:0 1 auto;min-width:0}
 /* Màn gọi chung Mentor và học viên (16/12/2026, anh chọn phương án 2): ảnh tròn có vòng sóng lan khi đang kết nối */
 .mq-zring{position:relative;display:grid;place-items:center}
 .mq-zring i,.mqh-zc-ring{position:absolute;inset:0;border-radius:50%;background:var(--bac,var(--ac,#F08A3C));opacity:0;animation:mqZr 2.4s ease-out infinite}

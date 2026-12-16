@@ -1025,10 +1025,8 @@
     const live = A.mq.srv() === 'ok', key = localStorage.getItem(A.mq.AKEY) || '', demo = !A.mq.api();
     const myBy = localStorage.getItem(A.mq.BYK) || '', nm = PORTAL ? (ME ? ME.name : myBy) : myBy;
     const wait = d.list.filter((e) => e.status === 'wait').sort((a, b) => a.at - b.at);
-    const devTag = (v) => (v === 'ok' ? '<span class="tag er-t-grn">đã cho phép</span>' : v === 'block' ? '<span class="tag er-t-red">đang bị chặn</span>' : v === 'none' ? '<span class="tag er-t-amb">không dùng được</span>' : '<span class="tag">chưa kiểm tra</span>'), DV = A.mq.dev();
-    /* Mic, camera: chưa xin thì có nút xin ngay tại chỗ; bị chặn thì hướng dẫn mở lại theo trình duyệt + Kiểm tra lại */
-    const devBlk = DV.mic === 'block' || DV.cam === 'block', devOk = DV.mic === 'ok' && (DV.cam === 'ok' || DV.cam === 'none');
-    const devLine = `<div class="mqc-dev" data-tour-at="mqh-dev"><p class="mqc-devt"><span>${A.icon && A.icon.mic ? A.icon.mic(15) : ''} Mic</span>${devTag(DV.mic)}<span>${A.icon && A.icon.video ? A.icon.video(15) : ''} Camera</span>${devTag(DV.cam)}</p>${devBlk ? `<p class="ad-mute mqc-devh">${esc(A.mq.tx(A.mq.devHelp()))}</p><button class="ad-btn ghost sm" data-a="mqdev">Kiểm tra lại</button>` : devOk ? '' : `<button class="ad-btn ghost sm" data-a="mqdev">${A.icon && A.icon.mic ? A.icon.mic(15) : ''} Cho phép mic, camera</button>`}</div>`;
+    /* Mic, camera, thông báo: dùng chung thành phần với trang học viên (A.mq.devBox trong mentorq.js), cùng kiểu dáng và trạng thái */
+    const devLine = `<div class="mqc-dev">${A.mq.devBox({ tour: 'mqh-dev', need: 'dNeedM', act: (k) => (k === 'noti' ? 'data-a="mqnoti"' : 'data-a="mqdev"') })}</div>`;
     const roomRow = (y) => { const Ly = A.mq.liveBy(y.id), xy = d.list.find((e) => e.room === y.id && ['in', 'call'].includes(e.status)); return `<li class="${Ly ? 'on' : ''}"><span class="mqc-dot" aria-hidden="true"></span><span class="mqc-rn"><b>${esc(A.mq.roomLabel(y))}</b><small>${Ly ? esc(Ly.by) + (Ly.mine ? ' (bạn)' : '') + (xy ? ' · ' + esc(xy.name) + (xy.status === 'in' ? ' trong phòng' : ' đang được gọi') : Ly.pause ? ' · đang ngưng nhận học viên' : ' · chưa có học viên') : 'Chưa có Mentor'}</small></span>${!PORTAL && Ly && !Ly.mine ? `<button class="ad-btn ghost sm" data-a="mqforceoff" data-room="${esc(y.id)}" data-by="${esc(Ly.by)}">Kết thúc phòng</button>` : ''}</li>`; };
     const roomsList = `<ul class="mqc-rooms" data-tour-at="mqh-rooms">${R.map(roomRow).join('')}</ul>`;
     if (!mineR) {
@@ -1719,6 +1717,7 @@
     if (a === 'mplogin') { const v = String((root.querySelector('#mp-code') || {}).value || '').trim(); if (v.length < 8) { MEERR = 'Mã đăng nhập có ít nhất 8 ký tự, nhập đúng như quản trị gửi.'; return render(); } localStorage.setItem(A.mq.AKEY, v); MEERR = ''; mpLoad(true); return render(); }
     if (a === 'mqpause') { const on = b.dataset.on === '1'; b.disabled = true; A.mq.setPause(b.dataset.room, on).then((res) => { A.toast(res.ok ? (on ? 'Đã ngưng nhận học viên. Học viên thấy bạn tạm nghỉ, quay lại ngay' : 'Đã mở lại, app tự mời người kế tiếp') : res.error || 'Chưa gửi được, thử lại'); rerender(); }); return; }
     if (a === 'mqdev') { b.disabled = true; A.mq.devCheck().then(() => rerender()); return; }
+    if (a === 'mqnoti') { b.disabled = true; A.mq.devNoti().then(() => rerender()); return; }
     if (a === 'mpmore') { mpStudN = Math.max(0, mpStudN + (+b.dataset.d || 1)); rerender(); const s = document.querySelector('[data-tour-at="mp-stud"]'); if (s) s.scrollIntoView({ block: 'start' }); return; }
     if (a === 'mplogout') { if (A.mq.hb()) { A.toast('Bấm Kết thúc ca trước khi đăng xuất'); return; } localStorage.removeItem(A.mq.AKEY); ME = null; MESTAT = null; MEISS = []; return render(); }
     if (a === 'mpedit') { mpEdit = mpEdit === b.dataset.id ? '' : b.dataset.id; return rerender(); }
