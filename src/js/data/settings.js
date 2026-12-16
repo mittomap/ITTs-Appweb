@@ -237,6 +237,8 @@
     ['tHeld', 'Đồng hồ lượt: học viên đang ở phòng chờ Zoom, Mentor chưa cho vào', 'Đang chờ Mentor cho vào'],
     ['zConn', 'Khung phòng Mentor: lời nhắn khi đang kết nối (chưa tính giờ)', 'Đang kết nối vào phòng Mentor… Thời gian lượt chưa tính cho tới khi bạn thấy hình trong phòng.'],
     ['zNoVid', 'Lỗi: đã vào phòng nhưng khung hình không hiện (mã lỗi hiện kèm)', 'khung hình chưa hiện'],
+    ['zSound', 'Khung Zoom: dải nhắc bật tiếng (iPhone, iPad và máy chưa kết nối âm thanh)', 'Chưa nghe được tiếng trong phòng. Bấm Bật tiếng để nghe và nói.'],
+    ['zSoundBtn', 'Khung Zoom: nút bật tiếng', 'Bật tiếng'],
     ['zHeld', 'Khung Zoom: lời nhắn khi học viên đang ở phòng chờ', 'Mentor sẽ cho bạn vào phòng trong giây lát. Giữ trang này mở nhé, thời gian lượt chỉ bắt đầu tính khi bạn đã vào phòng.'],
     ['tLeft', 'Đồng hồ lượt: còn lại · {s}', 'Còn {s}'],
     ['tWarn', 'Báo: sắp hết lượt · {n} phút', 'Còn {n} phút nữa là hết lượt, bạn hỏi nốt ý chính nhé'],
