@@ -198,6 +198,7 @@
     ['hBreakC', 'Đồng hồ trên thanh khi đang tạm nghỉ', 'Tạm nghỉ, còn'],
     ['hBreak', 'Dòng giải thích khi đang tạm nghỉ ({s} giây)', 'Bạn đang tạm nghỉ {s} giây. Hết giờ app tự mời người kế tiếp; bấm Nhận lại ngay nếu đã sẵn sàng.'],
     ['tBreak', 'Thông báo khi bắt đầu tạm nghỉ', 'Tạm nghỉ {s} giây, hết giờ app tự mời người kế tiếp'],
+    ['tBreakEnd', 'Thông báo khi hết giờ tạm nghỉ (kèm tiếng chuông nhẹ)', 'Hết tạm nghỉ, app đang mời người kế tiếp'],
     ['tResume', 'Thông báo khi bấm Nhận lại ngay', 'Đã nhận lại, app tự mời người kế tiếp'],
     ['sayOdd', 'Báo Mentor (chữ kèm tiếng bíp) khi có người không có trong hàng chờ ở phòng chờ Zoom ({name})', 'Chú ý: {name} không có trong hàng chờ, đang ở phòng chờ'],
     ['nNoCall', 'Lỡ lượt: gọi không vào · {n} lần', 'Mentor đã gọi {n} lần mà bạn chưa vào phòng, nên lượt đã chuyển cho người kế tiếp. Khi sẵn sàng, bạn xếp hàng lại nhé.'],
