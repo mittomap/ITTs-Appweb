@@ -12,7 +12,7 @@
     conv: { name: 'Hội thoại', skill: 'listening', tip: 'Nghe đến hết lượt nói thứ hai. Người nói hay đổi ý (but, actually, how about…).' },
     talk: { name: 'Bài nói dài', skill: 'listening', tip: 'Nghe từ báo hiệu ý chính: the most important, first, finally, my conclusion is…' }
   };
-  /* Chữ sửa được ở admin › Chữ trên giao diện (A.UI_TEXT), {x} là chỗ app tự điền */
+  /* Chữ sửa được ở admin › Trải nghiệm học viên › Chữ trên app (A.UI_TEXT), {x} là chỗ app tự điền */
   A.uiTx = A.uiTx || ((k, v) => String((A.UI_TEXT || {})[k] || '').replace(/\{(\w+)\}/g, (m, x) => (v && x in v ? v[x] : m)));
   const ST = () => { const s = store.get(); s.qstat = s.qstat || {}; s.qlog = s.qlog || {}; s.qseen = s.qseen || {}; s.daily = s.daily || {}; s.pvocab = s.pvocab || {}; return s; };
 

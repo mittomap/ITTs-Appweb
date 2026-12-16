@@ -4,26 +4,26 @@
      lần đầu mở trang đó. Nút dấu hỏi trên thanh trên cùng mở lại hướng dẫn của trang đang xem (không có thì tour chính).
    - at: chỗ chỉ vào (mã trong A.ADMIN_TOUR_AT cuối file này); 'center' = giữa màn hình.
    - Chỗ không có trên màn hình lúc đó (vd. menu bên trái khi đang thu gọn trên điện thoại) thì bước đó tự bỏ qua.
-   Sửa được trong trang quản trị: Trợ giúp › Sửa hướng dẫn trang quản trị. */
+   Sửa được trong trang quản trị: Hướng dẫn › Tour hướng dẫn › thẻ Trang quản trị. */
 (function (A) {
   const S = (page, at, title, text, mood) => ({ page, at, title, text, mood: mood || 'ok', on: true });
   /* Chỗ cụ thể trong một trang sửa (ô nhập của một mục): bước dùng bộ chọn CSS (sel) thay cho mã chỗ chỉ */
   const C = (page, sel, title, text, mood) => ({ page, at: 'custom', sel, title, text, mood: mood || 'ok', on: true });
   const F = (key, path) => `.ad-f:has([data-p='${key}:${JSON.stringify(path)}'])`;
   /* Như A.TOUR_NEW của app: trang mới tự chạy hướng dẫn kể cả khi đã bỏ qua tour chính; bước mới được thêm vào bản đã lưu */
-  A.ADMIN_TOUR_NEW = ['mteam', 'main:m-mteam', 'main:m-consults', 'main:m-RULES', 'mentorq', 'main:m-mentorq', 'mentorq:mq-server', 'mentorq:mq-turns', 'mentorcfg', 'mentorq:mqh-zoom', 'mentorq:mqh-shift', 'mentorq:mqh-rooms', 'mentorq:mqh-room', 'mentorq:mqh-next', 'mentorq:mqh-student', 'mentorq:mqh-note'];
+  A.ADMIN_TOUR_NEW = ['main:m-courses', 'courses', 'course', 'modhub', 'mtiss', 'demo', 'edit:tabs', 'tourcfg:tabs', 'mteam', 'main:m-mteam', 'main:m-consults', 'main:m-RULES', 'mentorq', 'main:m-mentorq', 'mentorq:mq-server', 'mentorq:mq-turns', 'mentorcfg', 'mentorq:mqh-zoom', 'mentorq:mqh-shift', 'mentorq:mqh-rooms', 'mentorq:mqh-room', 'mentorq:mqh-next', 'mentorq:mqh-student', 'mentorq:mqh-note'];
   A.ADMIN_TOUR = [
-    /* Tour chính: Bảng điều khiển */
+    /* Tour chính: Tổng quan */
     S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Ở đây bạn soạn và sửa mọi thứ học viên thấy trong app, không cần biết code. Mình dẫn bạn đi một vòng khoảng 2 phút, sau đó mỗi trang lần đầu mở sẽ có hướng dẫn riêng.', 'hi'),
-    S('main', 'nav', 'Menu các mục', 'Các mục xếp theo việc bạn làm: Hôm nay, Việc cần xử lý (tư vấn, phản ánh, hồ sơ thi, nội dung cần xem lại), Khóa học & đề, Module & từ vựng, Bán hàng, Mentor, Lịch thi, Trải nghiệm học viên, Hướng dẫn học viên (tour, mẹo, sổ tay), Cài đặt, Trợ giúp. Chấm màu cạnh tên là mục có thay đổi chưa xuất bản.'),
+    S('main', 'nav', 'Menu các mục', 'Các mục xếp theo việc bạn làm: Hôm nay, Việc cần xử lý, Nội dung học (khóa học, luyện tập, thi thử, module), Kỳ thi, Bán hàng, Mentor, Trải nghiệm học viên, Hướng dẫn, Cài đặt. Mỗi khóa, mỗi module có một trang riêng chia thẻ, nên menu không dài thêm khi có khóa hay module mới. Chấm màu cạnh tên là mục có thay đổi chưa xuất bản.'),
     S('main', 'm-guide', 'Sổ tay công việc', 'Không nhớ làm một việc thế nào? Mở Hướng dẫn sử dụng: mỗi việc thường làm có các bước cụ thể và nút Chỉ tôi làm để mình dẫn tận nơi.', 'think'),
     S('main', 'm-sotay', 'Sổ tay bằng ảnh', 'Hai cuốn sổ tay có ảnh chụp từng màn hình, đánh số chỗ cần bấm: cuốn quản trị cho bạn, cuốn học viên để trả lời học viên. In ra PDF được.'),
     S('main', 'dash-stats', 'Nội dung đang có', 'Số khóa, buổi, câu hỏi, đề luyện, đề thi thử, từ vựng. Bấm vào một ô để mở thẳng mục đó.'),
-    S('main', 'm-soan-kh', 'Soạn bài học, luyện tập, thi thử', 'Ba mục này mở trình soạn: chọn khóa, buổi, phần rồi sửa từng câu, xem trước ngay bên cạnh như học viên thấy. Có nút Nhập nhiều câu để dán nhanh từ handout Word hoặc Excel.'),
-    S('main', 'm-consults', 'Việc cần xử lý', 'Yêu cầu tư vấn, Phản ánh của học viên, Hồ sơ đăng ký thi, Nội dung cần xem lại. Số màu đỏ cạnh tên là việc mới chưa xử lý, nên xem mỗi ngày.', 'think'),
-    S('main', 'm-mentorq', 'Mới: Điều hành Mentor', 'Trang trực Mentor: bấm Vào trực là được xếp vào phòng còn trống, phòng Mentor (gọi video, bạn là chủ trì) ngay trong trang, hàng chờ, hồ sơ học viên và tin nhắn hỏi Mentor. Học viên có gói Mentor xếp hàng trong app để gọi video với Mentor.', 'combo'),
+    S('main', 'm-courses', 'Khóa học, Luyện tập, Thi thử, Module', 'Khóa học mở danh sách khóa; mỗi khóa có trang riêng với các thẻ Buổi học, Trang giới thiệu, Đề của khóa, Thông tin. Luyện tập và Thi thử mở thẳng trình soạn đề. Module cũng vậy: mỗi module một trang có thẻ nội dung và Thông tin & giá.'),
+    S('main', 'm-consults', 'Việc cần xử lý', 'Yêu cầu tư vấn, Phản ánh của học viên, Hồ sơ đăng ký thi, Sự cố Mentor báo, Câu học viên hay vấp. Số màu đỏ cạnh tên là việc mới chưa xử lý, nên xem mỗi ngày.', 'think'),
+    S('main', 'm-mentorq', 'Điều hành buổi', 'Trang trực Mentor (cùng tên với Cổng Mentor): bấm Vào trực là được xếp vào phòng còn trống, phòng Mentor (gọi video, bạn là chủ trì) ngay trong trang, hàng chờ, hồ sơ học viên và tin nhắn hỏi Mentor. Học viên có gói Mentor xếp hàng trong app để gọi video với Mentor.', 'combo'),
     S('main', 'm-mteam', 'Mới: Tài khoản Mentor', 'Tạo mã đăng nhập riêng cho từng Mentor. Không cần phân ca: Mentor nào có mã, đến giờ bấm Vào trực là vào phòng còn trống.', 'think'),
-    S('main', 'm-RULES', 'Cài đặt', 'Thông tin trung tâm, quy tắc học và điểm XP, tài khoản mẫu, cỡ hiển thị, xuất bản và sao lưu. Số tài khoản nhận tiền nằm ở Bán hàng › Thanh toán.'),
+    S('main', 'm-RULES', 'Cài đặt', 'Thông tin trung tâm, quy tắc học và điểm XP, tài khoản mẫu, cỡ hiển thị, xuất bản và sao lưu. Số tài khoản nhận tiền nằm ở Bán hàng › Thanh toán, giá gói, Mentor, module ở Bán hàng › Bảng giá.'),
     S('main', 'search', 'Tìm nhanh', 'Gõ một từ, một câu hay tên đề để nhảy thẳng tới chỗ cần sửa, kể cả câu nằm sâu trong một buổi học.'),
     S('main', 'preview', 'Xem trước bản nháp', 'Bật ô này rồi bấm Mở app: app trên máy này hiện đúng bản bạn đang sửa. Trong app, công tắc Sửa trực tiếp cho sửa ngay trên trang học viên.'),
     S('main', 'dash-draft', 'Thay đổi chưa xuất bản', 'Mục nào đã lưu nháp mà học viên chưa thấy sẽ hiện ở đây, kèm nút Xuất bản.'),
@@ -61,6 +61,7 @@
     S('soan-tt', 'st-errs', 'Đủ đề mới xuất bản', 'Đề thi thử dài, dễ sót câu. Nút này đếm lỗi của cả đề.', 'win'),
 
     /* Trang sửa nội dung chung (thông tin khóa, từ vựng, module, câu thoại...) */
+    S('edit', 'tabs', 'Các thẻ của trang', 'Trang này thuộc một khóa, một module hoặc một trang gộp (vd. Bảng giá, Danh hiệu). Chuyển phần cần sửa bằng các thẻ; đường dẫn phía trên cho biết bạn đang ở đâu.', 'hi'),
     S('edit', 'ed-add', 'Bảng các mục', 'Lọc nhanh khi bảng dài, nút Thêm để tạo mục mới từ khung của mục đầu tiên.', 'hi'),
     S('edit', 'ed-row', 'Sửa một dòng', 'Bấm tên hoặc nút bút để mở chi tiết. Cuối dòng có mũi tên đổi thứ tự, nhân bản và xóa.'),
     S('edit', 'ed-form', 'Sửa thẳng vào ô', 'Mỗi ô là chữ hoặc con số học viên nhìn thấy. Sửa xong bấm Lưu thay đổi ở thanh hiện ra phía dưới, Hoàn tác để bỏ.'),
@@ -70,7 +71,7 @@
     C('rules', F('RULES', ['unlockPct']), 'Mốc mở khóa', 'Học viên phải đúng ít nhất bao nhiêu % một phần thì mở phần sau, một buổi thì mở buổi sau. Hạ mốc là học dễ qua hơn.', 'hi'),
     C('rules', F('RULES', ['hearts']), 'Số tim', 'Số lần được sai trong một phần trước khi phải làm lại.'),
     C('rules', F('RULES', ['dailyGoal']), 'Mục tiêu XP mỗi ngày', 'Mức mặc định cho học viên mới. Học viên tự đổi trong Hồ sơ, chọn trong danh sách Lựa chọn mục tiêu XP bên dưới.'),
-    C('rules', F('RULES', ['demoAccount']), 'Tài khoản mẫu', 'Bật thì người dùng hiện tại có sẵn dữ liệu demo (tiến độ, câu sai, đơn mua...) tự làm mới mỗi ngày, để giới thiệu app. Tắt khi dùng thật.', 'think'),
+    C('demo', F('RULES', ['demoAccount']), 'Tài khoản mẫu', 'Bật thì người dùng hiện tại có sẵn dữ liệu demo (tiến độ, câu sai, đơn mua...) tự làm mới mỗi ngày, để giới thiệu app. Tắt khi dùng thật.', 'think'),
     C('rules', `.ad-card:has([data-p^='RULES:["xp"'])`, 'Điểm XP từng việc', 'Mỗi câu đúng, combo, hết buổi, nộp đề... được bao nhiêu XP. Đổi ở đây là đổi cho mọi học viên.'),
     S('rules', 'ed-status', 'Nhớ lưu', 'Sửa xong bấm Lưu thay đổi ở thanh dưới, mở app để thử rồi xuất bản.', 'win'),
 
@@ -81,7 +82,7 @@
     C('payment', `.ad-tbl-wrap[data-key="PAYMENT"]`, 'Cách thanh toán', 'Các cách hiện ở trang thanh toán. Tắt Đang dùng để ẩn một cách, mũi tên để đổi thứ tự.', 'think'),
 
     /* Gói & giá */
-    S('plans', 'ed-row', 'Gói học trên app', 'Khóa lẻ 6 / 12 tháng cho 1 khóa (cũng là giá gia hạn), Trọn bộ cho cả lộ trình kỳ thi, Trọn bộ kèm Mentor. Bấm gói để đổi tên, giá, số tháng, quà tặng.', 'hi'),
+    S('plans', 'ed-row', 'Gói khóa học', 'Khóa lẻ 6 / 12 tháng cho 1 khóa (cũng là giá gia hạn), Trọn bộ cho cả lộ trình kỳ thi, Trọn bộ kèm Mentor. Bấm gói để đổi tên, giá, số tháng, quà tặng.', 'hi'),
     S('plans', 'ed-add', 'Thêm gói', 'Thêm gói mới từ khung gói đầu. Bật Trọn bộ để gói mở cả lộ trình; điền Tháng Mentor để gói kèm Mentor.', 'think'),
 
     /* Mã giới thiệu */
@@ -110,13 +111,17 @@
     S('examsessions', 'ed-row', 'Các đợt thi', 'Học viên chọn đợt thi ở đây khi đăng ký. Ngày dạng năm-tháng-ngày (2027-01-16). Đợt đã qua ngày thi tự ẩn với học viên.', 'hi'),
     S('examsessions', 'ed-add', 'Thêm đợt thi', 'Thêm đợt mới khi đơn vị tổ chức công bố lịch. Hạn nộp để trống nếu chưa công bố. Lệ phí và địa chỉ sửa ở mục Đơn vị tổ chức thi.', 'think'),
 
-    /* Khóa học */
-    S('courses', 'ed-row', 'Các khóa học', 'Tên, kỳ thi, mục tiêu, số buổi của từng khóa ở trang Khóa học. Bấm khóa để đổi ảnh bìa, mô tả. Giá khóa lấy theo Gói học trên app.', 'hi'),
-    S('courses', 'm-COURSE_INFO', 'Trang giới thiệu khóa', 'Dành cho ai, trọng tâm, học xong làm được gì: sửa ở mục Giới thiệu khóa. Nội dung từng buổi soạn trong trình soạn.', 'think'),
+    /* Khóa học: danh sách khóa và trang riêng từng khóa */
+    S('courses', 'course-list', 'Các khóa', 'Mỗi khóa một thẻ: số buổi đã có nội dung, số đề luyện, đề thi thử. Bấm thẻ để mở trang riêng của khóa, bấm Soạn buổi học để vào thẳng trình soạn. Thêm hoặc xếp lại khóa bằng nút phía trên.', 'hi'),
+    S('course', 'tabs', 'Mọi thứ của một khóa', 'Buổi học, Trang giới thiệu (dành cho ai, trọng tâm, học xong làm được gì), Đề của khóa, Thông tin (tên, mục tiêu, số buổi). Giá khóa theo gói, sửa ở Bán hàng › Bảng giá.', 'hi'),
+    S('course', 'course-soan', 'Soạn buổi học', 'Mở trình soạn đúng khóa này: chọn buổi, phần rồi sửa từng câu, xem trước như học viên ngay bên cạnh.', 'think'),
+
+    /* Module */
+    S('modhub', 'mod-list', 'Các module', 'Mỗi module một thẻ. Bấm vào để sửa nội dung của module đó, còn tên, mô tả, giá, số bài dùng thử ở thẻ Thông tin & giá. Giảm khi mua từ 2 module sửa ở Bán hàng › Bảng giá › Module.', 'hi'),
 
     /* Tour, mẹo, hướng dẫn quản trị */
     S('tourcfg', 'ed-row', 'Các bước hướng dẫn', 'Mỗi dòng là một bước: trang, chỗ chỉ vào, tiêu đề, lời. Tắt Đang dùng để ẩn bước, mũi tên để đổi thứ tự. Lời nên 1–2 câu.', 'hi'),
-    S('tourcfg', 'm-GUIDEBOOK', 'Sổ tay bằng ảnh', 'Chữ của sổ tay bằng ảnh sửa ở mục này, mỗi dòng một trang. Học viên thấy sau khi xuất bản.', 'think'),
+    S('tourcfg', 'tabs', 'Các thẻ', 'Tour hướng dẫn có ba thẻ: Học viên, Cổng Mentor, Trang quản trị. Sổ tay bằng ảnh có thẻ Sửa nội dung, Hướng dẫn sử dụng có thẻ Sửa sổ tay công việc.', 'think'),
     S('tourcfg', 'ed-status', 'Xem thử ngay', 'Các nút Xem thử ở trên chạy hướng dẫn của trang đó như người mới. Sửa lời không làm người đã xem phải xem lại; thêm bước ở chỗ mới thì họ chỉ thấy bước mới.', 'think'),
 
     /* Phản ánh */
@@ -130,7 +135,7 @@
     S('mteam', 'mt-link', 'Mới: Cổng Mentor', 'Mentor không vào trang quản trị nữa mà vào Cổng Mentor theo link này. Chép link gửi Mentor cùng mã đăng nhập.', 'hi'),
     S('mteam', 'mt-list', 'Danh sách Mentor', 'Mỗi Mentor một thẻ: tên hiển thị (học viên thấy tên này) và mã đăng nhập. Tạm khóa khi Mentor nghỉ, xong bấm Lưu thay đổi.'),
     S('mteam', 'mt-code', 'Mã đăng nhập', 'Bấm Tạo mã đăng nhập, app hiện mã và link để bạn chép gửi Mentor. Máy chủ chỉ giữ bản mã hóa nên không xem lại được; Mentor quên mã thì tạo mã mới, mã cũ hết dùng ngay.', 'think'),
-    S('mteam', 'mt-issues', 'Sự cố Mentor báo', 'Mentor báo phòng gọi video lỗi, mạng, học viên hay hàng chờ ở Cổng Mentor thì hiện ở đây. Xử lý xong bấm Đã xử lý.'),
+    S('mtiss', 'mt-issues', 'Sự cố Mentor báo', 'Mentor báo phòng gọi video lỗi, mạng, học viên hay hàng chờ ở Cổng Mentor thì hiện ở đây, kèm số đỏ trên menu. Xử lý xong bấm Đã xử lý.', 'hi'),
     S('mentorq', 'mq-server', 'Mới: nối máy chủ và Zoom', 'Khi trung tâm đã nối máy chủ chạy thử, ô này cho biết đã kết nối chưa và Zoom sẵn sàng chưa. Nhập mật khẩu Mentor một lần trên máy này để mời học viên, trả lời câu hỏi, cộng bù. Phòng nào chưa có phòng Zoom thì bấm Nối phòng Zoom, dán số phòng, mật mã, link là xong.', 'hi'),
     S('mentorq', 'mqh-rooms', 'Các phòng', 'Phòng nào đang có Mentor trực, phòng nào trống. Khi đang trực, các phòng khác thành một dòng nhỏ ở đầu thẻ Hàng chờ. Quản trị bấm Kết thúc phòng khi cần đóng một phòng, học viên trong phòng được giữ chỗ.', 'think'),
     S('mentorq', 'mqh-zoom', 'Phòng Mentor ngay trong trang', 'Vào trực rồi cứ để trang mở. Có học viên vào hàng, app đổ chuông, phát câu gọi thầy và tự mở phòng Mentor (bạn là chủ trì) ngay tại đây; học viên chỉ được gọi khi phòng đã mở xong. Hàng trống 3 phút thì app tự rời phòng, bạn vẫn đang trực. Đúng học viên tới lượt thì tự vào phòng; người lạ hiện cảnh báo và bị mời ra sau 20 giây nếu bạn không bấm Đúng học viên.', 'hi'),
@@ -165,25 +170,27 @@
   ];
 
   /* Sổ tay công việc (trang Hướng dẫn sử dụng): việc người quản trị hay làm, các bước bằng lời thường.
-     open: link mở trang; tour: mã trang có hướng dẫn để nút Chỉ tôi làm chạy. Sửa được ở admin › Trợ giúp › Sửa sổ tay công việc. */
+     open: link mở trang; tour: mã trang có hướng dẫn để nút Chỉ tôi làm chạy. Sửa được ở admin › Hướng dẫn › Hướng dẫn sử dụng › thẻ Sửa sổ tay công việc. */
   const G = (group, title, when, steps, open, tour) => ({ group, title, when, steps, open: open || '', tour: tour || '', on: true });
   A.ADMIN_GUIDES = [
     G('Soạn nội dung', 'Sửa hoặc thêm câu trong một buổi học', 'Khi phát hiện câu sai đáp án, lời giải thích chưa rõ, hoặc cần thêm hoạt động.', [
-      'Mở Khóa học & đề › Soạn buổi học.', 'Ở cây bên trái chọn khóa, rồi buổi, rồi phần.', 'Bấm số câu trên dải để sửa, hoặc ô + để thêm câu từ mẫu.', 'Điền đề, phương án, bấm chữ cái để chọn đáp án đúng, viết lời giải thích.', 'Nhìn khung xem trước bên phải để chắc học viên thấy đúng.', 'Trình soạn tự lưu nháp. Khi xong cả đợt, sang Xuất bản & sao lưu.'], '#/soan/khoa-hoc', 'soan'),
+      'Mở Nội dung học › Khóa học, bấm khóa cần sửa, bấm Mở trình soạn buổi học.', 'Ở cây bên trái chọn buổi, rồi phần.', 'Bấm số câu trên dải để sửa, hoặc ô + để thêm câu từ mẫu.', 'Điền đề, phương án, bấm chữ cái để chọn đáp án đúng, viết lời giải thích.', 'Nhìn khung xem trước bên phải để chắc học viên thấy đúng.', 'Trình soạn tự lưu nháp. Khi xong cả đợt, sang Xuất bản & sao lưu.'], '#/soan/khoa-hoc', 'soan'),
     G('Soạn nội dung', 'Dán nhanh cả bài từ handout Word, Excel', 'Khi đã có sẵn handout và muốn đưa vào app thay vì gõ từng câu.', [
       'Mở đúng buổi và phần trong trình soạn.', 'Bấm Nhập nhiều câu ở dưới dải câu.', 'Dán chữ từ Word, Excel, hoặc chọn file (Word, Excel, CSV, TXT).', 'App tách thành từng câu: xem lại, sửa câu tách sai, rồi bấm thêm.', 'Danh sách dài (từ vựng, phương án) còn có nút Dán nhiều dòng hoặc Dán từ Excel ngay trong ô.', 'Bấm nút lỗi trên cùng để chắc không còn câu thiếu đáp án.'], '#/soan/khoa-hoc', 'soan'),
     G('Soạn nội dung', 'Tạo buổi học mới', 'Khi buổi trong lộ trình chưa có nội dung.', [
       'Trong trình soạn chọn khóa, rồi buổi còn trống.', 'Bấm Thêm phần, hoặc Tạo khung 5 phần (Vocabulary, Noticing, Grammar, Practice, phần kỳ thi).', 'Đổi tên phần, số phút cho đúng handout.', 'Thêm câu cho từng phần bằng ô + hoặc Nhập nhiều câu.'], '#/soan/khoa-hoc', 'soan'),
     G('Soạn nội dung', 'Soạn đề luyện tập', 'Khi thêm đề luyện Nghe, Đọc, Viết, Nói cho một khóa.', [
-      'Mở Khóa học & đề › Luyện tập.', 'Chọn khóa và kỹ năng ở cây bên trái, mở đề hoặc thêm đề.', 'Điền Thông tin đề: tên, trình độ, thời gian, Thuộc khóa.', 'Thêm câu bằng ô + hoặc Nhập nhiều câu; đề nghe cần lời đọc hoặc link file mp3.', 'Xem trước để thử bấm giờ và chấm điểm.'], '#/soan/luyen-tap', 'soan-lt'),
+      'Mở Nội dung học › Luyện tập.', 'Chọn khóa và kỹ năng ở cây bên trái, mở đề hoặc thêm đề.', 'Điền Thông tin đề: tên, trình độ, thời gian, Thuộc khóa.', 'Thêm câu bằng ô + hoặc Nhập nhiều câu; đề nghe cần lời đọc hoặc link file mp3.', 'Xem trước để thử bấm giờ và chấm điểm.'], '#/soan/luyen-tap', 'soan-lt'),
     G('Soạn nội dung', 'Soạn đề thi thử', 'Khi thêm đề thi thử đủ kỹ năng.', [
-      'Mở Khóa học & đề › Thi thử, bấm Thêm đề và chọn dạng (VSTEP, A2, APTIS), hoặc nhân bản một đề có sẵn.', 'Đi lần lượt từng kỹ năng, phần, bài, câu.', 'Bài đọc, bài nghe soạn một lần, các câu con dùng chung.', 'Không còn lỗi mới xuất bản được.'], '#/soan/thi-thu', 'soan-tt'),
+      'Mở Nội dung học › Thi thử, bấm Thêm đề và chọn dạng (VSTEP, A2, APTIS), hoặc nhân bản một đề có sẵn.', 'Đi lần lượt từng kỹ năng, phần, bài, câu.', 'Bài đọc, bài nghe soạn một lần, các câu con dùng chung.', 'Không còn lỗi mới xuất bản được.'], '#/soan/thi-thu', 'soan-tt'),
     G('Soạn nội dung', 'Sửa ngay trên app học viên', 'Khi đang xem app và thấy chỗ cần sửa, không muốn đi tìm trong trang quản trị.', [
-      'Mở app trên máy này, bấm bánh răng Quản trị ở thanh trên cùng rồi bật Sửa trực tiếp tại giao diện.', 'Mọi trang có nút Chọn chỗ để sửa: bấm vào bất kỳ chữ hay ảnh nào. Chữ lấy từ nội dung soạn thì ngăn soạn mở đúng ô đó; chữ của giao diện (menu, nút, nhãn) thì sửa ngay tại chỗ, lưu vào Trải nghiệm học viên › Chữ & ảnh sửa trên app.', 'Trang có mục soạn riêng còn có nút Sửa trang này: mở ngăn soạn bên phải, đúng mục đang xem.', 'Sửa đến đâu trang học viên đổi đến đó; bấm chữ trên trang để nhảy tới đúng ô, bấm vào ô thì trang tô sáng chỗ đó. Ngược lại, trong trang quản trị bấm vào một ô rồi bấm Xem trên app để mở đúng chỗ đó trên app.', 'Ở trang có tour, nút Thêm bước tour cho chỉ vào một chỗ để thêm bước hướng dẫn học viên.', 'Thay đổi vào bản nháp; vẫn phải xuất bản trong trang quản trị.'], '', ''),
-    G('Soạn nội dung', 'Sửa thông tin khóa, giới thiệu khóa, từ vựng, module', 'Khi đổi tên khóa, ảnh bìa, mô tả, danh sách từ, bài module.', [
-      'Chọn mục trong menu (Khóa học & đề › Danh sách khóa, Trang giới thiệu khóa; Module & từ vựng).', 'Bấm dòng cần sửa, sửa vào ô.', 'Bấm Lưu thay đổi ở thanh dưới.', 'Mở app để xem trước.'], '#/khoa-hoc', 'courses'),
+      'Mở app trên máy này, bấm bánh răng Quản trị ở thanh trên cùng rồi bật Sửa trực tiếp tại giao diện.', 'Mọi trang có nút Chọn chỗ để sửa: bấm vào bất kỳ chữ hay ảnh nào. Chữ lấy từ nội dung soạn thì ngăn soạn mở đúng ô đó; chữ của giao diện (menu, nút, nhãn) thì sửa ngay tại chỗ, lưu vào Trải nghiệm học viên › Chữ trên app › thẻ Đã sửa trực tiếp trên app.', 'Trang có mục soạn riêng còn có nút Sửa trang này: mở ngăn soạn bên phải, đúng mục đang xem.', 'Sửa đến đâu trang học viên đổi đến đó; bấm chữ trên trang để nhảy tới đúng ô, bấm vào ô thì trang tô sáng chỗ đó. Ngược lại, trong trang quản trị bấm vào một ô rồi bấm Xem trên app để mở đúng chỗ đó trên app.', 'Ở trang có tour, nút Thêm bước tour cho chỉ vào một chỗ để thêm bước hướng dẫn học viên.', 'Thay đổi vào bản nháp; vẫn phải xuất bản trong trang quản trị.'], '', ''),
+    G('Soạn nội dung', 'Sửa thông tin khóa, giới thiệu khóa', 'Khi đổi tên khóa, ảnh bìa, mô tả, phần dành cho ai, học xong làm được gì.', [
+      'Mở Nội dung học › Khóa học, bấm khóa cần sửa.', 'Thẻ Trang giới thiệu: dành cho ai, trọng tâm, học xong làm được gì. Thẻ Thông tin: tên, mục tiêu, số buổi, ảnh bìa.', 'Bấm Lưu thay đổi ở thanh dưới.', 'Mở app để xem trước.'], '#/khoa-hoc', 'courses'),
+    G('Soạn nội dung', 'Sửa nội dung và giá một module', 'Khi thêm topic, bài chép, bài nói, câu mẫu, hoặc đổi giá, số bài dùng thử.', [
+      'Mở Nội dung học › Module, bấm module cần sửa.', 'Các thẻ đầu là nội dung của module (vd. Bộ sưu tập từ vựng có Topic, Từ cho Sổ tay, Hình flashcard).', 'Thẻ Thông tin & giá: tên, mô tả, giá, số bài dùng thử.', 'Giảm khi mua từ 2 module, giá cả bộ: Bán hàng › Bảng giá › thẻ Module.', 'Lưu, xem trước, xuất bản.'], '#/module', 'modhub'),
     G('Bán hàng', 'Đổi giá gói học', 'Khi trung tâm đổi bảng giá.', [
-      'Mở Bán hàng › Gói học trên app.', 'Bấm gói, sửa Giá và dòng mô tả dưới giá (vd. giá mỗi tháng, tiết kiệm bao nhiêu).', 'Giá Mentor ở mục Mentor; giá module và mức giảm khi mua nhiều ở Giá module.', 'Lưu, mở app xem trang thanh toán, rồi xuất bản.'], '#/goi-app', 'plans'),
+      'Mở Bán hàng › Bảng giá (thẻ Gói khóa học).', 'Bấm gói, sửa Giá và dòng mô tả dưới giá (vd. giá mỗi tháng, tiết kiệm bao nhiêu).', 'Giá Mentor ở thẻ Mentor; mức giảm khi mua nhiều module ở thẻ Module; giá từng module ở trang của module đó.', 'Lưu, mở app xem trang thanh toán, rồi xuất bản.'], '#/goi-app', 'plans'),
     G('Bán hàng', 'Tạo mã giới thiệu', 'Khi chạy ưu đãi hoặc cho học viên nội bộ.', [
       'Mở Bán hàng › Mã giới thiệu, bấm Thêm mã.', 'Điền mã, tên, Giảm % hoặc Giảm thêm (số tiền), Hạn dùng.', 'Bật Đang nhận mã. Muốn ngừng thì tắt, không cần xóa.', 'Lưu và xuất bản.'], '#/ma-gioi-thieu', 'promos'),
     G('Bán hàng', 'Đổi gợi ý và thẻ nâng lên Trọn bộ', 'Khi đổi khóa gợi ý, chạy giảm thêm cho học viên nâng cấp, hoặc tạm ẩn thẻ nâng cấp.', [
@@ -195,23 +202,23 @@
     G('Bán hàng', 'Gọi lại học viên cần tư vấn', 'Mỗi ngày, khi menu Yêu cầu tư vấn có số đỏ.', [
       'Mở Yêu cầu tư vấn (mặc định lọc Mới).', 'Gọi hoặc nhắn Zalo theo số điện thoại, xem cột Đang xem và Muốn hỏi để biết học viên quan tâm gói nào.', 'Đổi trạng thái thành Đã liên hệ; học viên mua thì Đã mua, không mua thì Chưa mua.', 'Muốn đổi chữ hoặc tạm ẩn lựa chọn này trong app: Bán hàng › Được tư vấn trước.'], '#/yeu-cau-tu-van', 'consults'),
     G('Học viên & kỳ thi', 'Trực Hỏi Mentor', 'Trong mỗi ca trực (mặc định 9:00–12:00 và 15:00–20:00).', [
-      'Mở Mentor › Điều hành Mentor, bấm Vào trực rồi cứ để trang mở. Có học viên vào hàng, app đổ chuông và tự mở phòng Mentor.', 'Phòng đã mở thì bấm Mời người kế tiếp, đọc câu hỏi và bài đính kèm trong lúc chờ học viên vào.', 'Hết lượt bấm Xong lượt, mời người kế tiếp. Học viên không vào sau số lần gọi đã cài thì app tự chuyển người sau.', 'Cuối ca trả lời các tin nhắn hỏi Mentor ở bảng cuối trang.', 'Đổi khung giờ, số phòng, thời lượng mỗi lượt: Khung giờ & phòng Mentor, rồi xuất bản.'], '#/hang-cho-mentor', 'mentorq'),
+      'Mở Mentor › Điều hành buổi, bấm Vào trực rồi cứ để trang mở. Có học viên vào hàng, app đổ chuông và tự mở phòng Mentor.', 'Phòng đã mở thì bấm Mời người kế tiếp, đọc câu hỏi và bài đính kèm trong lúc chờ học viên vào.', 'Hết lượt bấm Xong lượt, mời người kế tiếp. Học viên không vào sau số lần gọi đã cài thì app tự chuyển người sau.', 'Cuối ca trả lời các tin nhắn hỏi Mentor ở bảng cuối trang.', 'Đổi khung giờ, số phòng, thời lượng mỗi lượt: Mentor › Khung giờ & phòng, rồi xuất bản.'], '#/hang-cho-mentor', 'mentorq'),
     G('Học viên & kỳ thi', 'Xử lý hồ sơ đăng ký thi', 'Khi học viên gửi hồ sơ trong app (menu có số đỏ).', [
       'Mở Hồ sơ đăng ký thi, bấm Mở hồ sơ.', 'Kiểm tra thông tin và ảnh giấy tờ; thiếu thì chọn Cần bổ sung và ghi lời nhắn.', 'Nộp cho đơn vị tổ chức, chuyển dần trạng thái: Đang đăng ký, Đã đăng ký thành công (điền số báo danh, phòng thi).', 'Trước ngày thi chọn Nhắc ngày thi; sau thi điền điểm, kết quả.', 'Mỗi lần bấm Lưu cập nhật, học viên thấy ngay trong app.'], '#/ho-so-thi', 'examregs'),
     G('Học viên & kỳ thi', 'Cập nhật lịch thi và đơn vị tổ chức', 'Khi đơn vị tổ chức công bố đợt thi mới hoặc đổi lệ phí.', [
-      'Mở Lịch thi › Lịch thi, bấm Thêm đợt thi.', 'Chọn đơn vị, ngày thi (năm-tháng-ngày), hạn nộp nếu có.', 'Lệ phí, địa chỉ, giấy tờ cần có: sửa ở Đơn vị tổ chức thi, nhớ cập nhật Ngày cập nhật.', 'Đợt đã qua tự ẩn với học viên.'], '#/lich-thi', 'examsessions'),
+      'Mở Kỳ thi › Lịch thi, bấm Thêm đợt thi.', 'Chọn đơn vị, ngày thi (năm-tháng-ngày), hạn nộp nếu có.', 'Lệ phí, địa chỉ, giấy tờ cần có: sửa ở Đơn vị tổ chức thi, nhớ cập nhật Ngày cập nhật.', 'Đợt đã qua tự ẩn với học viên.'], '#/lich-thi', 'examsessions'),
     G('Học viên & kỳ thi', 'Tìm câu nên sửa', 'Hằng tuần, để nâng chất lượng bài.', [
-      'Mở Nội dung cần xem lại.', 'Xem câu học viên làm lâu hoặc hay sai, đọc gợi ý ở cột Nhận xét.', 'Bấm Sửa nội dung để thêm gợi ý, làm rõ đề hoặc giải thích.'], '#/noi-dung-can-xem-lai', 'pace'),
+      'Mở Việc cần xử lý › Câu học viên hay vấp.', 'Xem câu học viên làm lâu hoặc hay sai, đọc gợi ý ở cột Nhận xét.', 'Bấm Sửa nội dung để thêm gợi ý, làm rõ đề hoặc giải thích.'], '#/noi-dung-can-xem-lai', 'pace'),
     G('Cài đặt', 'Đổi quy tắc học, điểm XP, tài khoản mẫu', 'Khi muốn học dễ hoặc khó hơn, hoặc trước khi dùng thật.', [
-      'Mở Cài đặt › Quy tắc học & điểm XP.', 'Mốc mở khóa: % đúng để mở phần, buổi sau. Số tim: số lần được sai.', 'Điểm XP từng việc, các lựa chọn mục tiêu XP và số phút học.', 'Tắt Tài khoản mẫu khi dùng thật để học viên không thấy dữ liệu demo.', 'Lưu, xem trước, xuất bản.'], '#/quy-tac-hoc', 'rules'),
+      'Mở Cài đặt › Quy tắc học & điểm XP.', 'Mốc mở khóa: % đúng để mở phần, buổi sau. Số tim: số lần được sai.', 'Điểm XP từng việc, các lựa chọn mục tiêu XP và số phút học.', 'Tắt tài khoản mẫu ở Cài đặt › Tài khoản mẫu khi dùng thật để học viên không thấy dữ liệu demo.', 'Lưu, xem trước, xuất bản.'], '#/quy-tac-hoc', 'rules'),
     G('Cài đặt', 'Thông tin trung tâm, chữ giao diện, danh hiệu', 'Khi đổi hotline, cơ sở, câu chào trang chủ.', [
-      'Thông tin trung tâm: tên, hotline, Zalo, email, website, các cơ sở.', 'Chữ trên giao diện: câu chào trang chủ, nhãn độ khó, lý do phản ánh.', 'Danh hiệu cuối phần: tên danh hiệu theo % đúng.', 'Lưu và xuất bản.'], '#/thong-tin-trung-tam', 'edit'),
+      'Thông tin trung tâm: tên, hotline, Zalo, email, website, các cơ sở.', 'Trải nghiệm học viên › Chữ trên app: câu chào trang chủ, nhãn độ khó, lý do phản ánh.', 'Trải nghiệm học viên › Danh hiệu › thẻ Cuối phần: tên danh hiệu theo % đúng.', 'Lưu và xuất bản.'], '#/thong-tin-trung-tam', 'edit'),
     G('Bạn đồng hành & hướng dẫn', 'Sửa bé đồng hành và màu nhấn', 'Khi đổi tính cách, câu thoại hay màu của các bé.', [
       'Mở Trải nghiệm học viên › Bạn đồng hành, bấm một bé.', 'Màu chính: tên và thẻ của bé. Màu nhấn toàn trang: màu nút, mục đang chọn khi học viên chọn bé này; xem ô xem trước.', 'Câu tự giới thiệu hiện ở màn chọn bé lần đầu.', 'Câu thoại theo tình huống: mỗi tình huống nhiều câu, app chọn ngẫu nhiên.', 'Lời nhắn theo ngữ cảnh (bong bóng góc phải) ở mục riêng.'], '#/ban-dong-hanh', 'edit'),
     G('Bạn đồng hành & hướng dẫn', 'Sửa tour và mẹo cho học viên', 'Khi đổi giao diện app hoặc thêm dạng câu hỏi mới.', [
-      'Mở Hướng dẫn học viên › Tour hướng dẫn hoặc Mẹo lần đầu.', 'Sửa lời, tắt bước không cần, đổi thứ tự.', 'Bấm Xem thử để chạy như học viên mới.', 'Muốn thêm bước ở một chỗ mới: trên app bật Sửa trực tiếp, bấm Thêm bước tour và chỉ vào chỗ đó.'], '#/tour-huong-dan', 'tourcfg'),
+      'Mở Hướng dẫn › Tour hướng dẫn (thẻ Học viên) hoặc Mẹo lần đầu.', 'Sửa lời, tắt bước không cần, đổi thứ tự.', 'Bấm Xem thử để chạy như học viên mới.', 'Muốn thêm bước ở một chỗ mới: trên app bật Sửa trực tiếp, bấm Thêm bước tour và chỉ vào chỗ đó.'], '#/tour-huong-dan', 'tourcfg'),
     G('Bạn đồng hành & hướng dẫn', 'Sửa hướng dẫn cho người quản trị', 'Khi bàn giao cho người mới hoặc đổi cách làm.', [
-      'Mở Trợ giúp › Sửa hướng dẫn trang quản trị (các bước chạy trên từng trang) hoặc Sổ tay công việc (trang này).', 'Sửa lời, thêm bước, tắt bước.', 'Bấm Xem thử để chạy ngay, chưa cần lưu. Lưu và xuất bản để máy khác cũng thấy.'], '#/huong-dan-quan-tri', 'tourcfg'),
+      'Mở Hướng dẫn › Tour hướng dẫn › thẻ Trang quản trị (các bước chạy trên từng trang), hoặc thẻ Sửa sổ tay công việc ở trang này.', 'Sửa lời, thêm bước, tắt bước.', 'Bấm Xem thử để chạy ngay, chưa cần lưu. Lưu và xuất bản để máy khác cũng thấy.'], '#/huong-dan-quan-tri', 'tourcfg'),
     G('Lưu & xuất bản', 'Đưa thay đổi tới học viên', 'Sau mỗi đợt sửa.', [
       'Bấm Lưu thay đổi (trình soạn tự lưu): thay đổi vào bản nháp, chỉ máy này thấy.', 'Bật Xem trước bản nháp, bấm Mở app để kiểm tra.', 'Mở Xuất bản & sao lưu, tải file content-data.js.', 'Đưa file lên website, thay file cùng tên (thường nhờ người phụ trách kỹ thuật).', 'Bấm Đánh dấu đã xuất bản. Học viên đang mở app sẽ được báo có bản mới.'], '#/xuat-ban', 'publish'),
     G('Lưu & xuất bản', 'Sao lưu, chuyển máy, khôi phục', 'Cuối mỗi buổi làm việc, hoặc khi đổi máy, đổi trình duyệt.', [
@@ -225,8 +232,6 @@
     custom: { name: 'Chỗ cụ thể trên trang (theo ô Bộ chọn, giữ nguyên)' },
     'm-guide': { name: 'Menu: Hướng dẫn sử dụng', side: 'right' },
     'm-sotay': { name: 'Menu: Sổ tay bằng ảnh', side: 'right' },
-    'm-GUIDEBOOK': { name: 'Menu: Nội dung sổ tay bằng ảnh', side: 'right' },
-    'm-COURSE_INFO': { name: 'Menu: Giới thiệu khóa', side: 'right' },
     'gd-start': { name: 'Hướng dẫn sử dụng: nút xem lại tour' },
     'gd-limits': { name: 'Hướng dẫn sử dụng: Giới hạn hiện tại' },
     'gd-tasks': { name: 'Hướng dẫn sử dụng: danh sách việc' },
@@ -235,7 +240,13 @@
     'st-meta': { name: 'Trình soạn: Thông tin đề' },
     'st-skills': { name: 'Trình soạn: các kỹ năng của đề thi thử' },
     nav: { name: 'Menu bên trái (cả menu)', side: 'right' },
-    'm-soan-kh': { name: 'Menu: Soạn buổi học', side: 'right' },
+    'm-courses': { name: 'Menu: Khóa học', side: 'right' },
+    'm-modhub': { name: 'Menu: Module', side: 'right' },
+    'm-mtiss': { name: 'Menu: Sự cố Mentor báo', side: 'right' },
+    tabs: { name: 'Thanh thẻ của trang (khóa, module, trang gộp)' },
+    'course-list': { name: 'Khóa học: danh sách khóa' },
+    'course-soan': { name: 'Một khóa: nút Mở trình soạn buổi học' },
+    'mod-list': { name: 'Module: danh sách module' },
     'm-soan-lt': { name: 'Menu: Luyện tập', side: 'right' },
     'm-soan-tt': { name: 'Menu: Thi thử', side: 'right' },
     'm-reports': { name: 'Menu: Phản ánh của học viên', side: 'right' },
@@ -244,18 +255,16 @@
     'm-RULES': { name: 'Menu: Quy tắc học & điểm XP', side: 'right' },
     'm-PAYMENT': { name: 'Menu: Thanh toán', side: 'right' },
     'm-BUDDIES': { name: 'Menu: Bạn đồng hành', side: 'right' },
-    'm-TOUR': { name: 'Menu: Tour hướng dẫn học viên', side: 'right' },
-    'm-ADMIN_GUIDES': { name: 'Menu: Sổ tay công việc', side: 'right' },
-    'm-ADMIN_TOUR': { name: 'Menu: Sửa hướng dẫn trang quản trị', side: 'right' },
+    'm-TOUR': { name: 'Menu: Tour hướng dẫn', side: 'right' },
     'm-publish': { name: 'Menu: Xuất bản & sao lưu', side: 'right' },
     search: { name: 'Thanh trên: ô tìm kiếm' },
     preview: { name: 'Thanh trên: Xem trước bản nháp' },
     openapp: { name: 'Thanh trên: nút Mở app' },
     help: { name: 'Thanh trên: nút xem lại hướng dẫn' },
     savebar: { name: 'Thanh Lưu thay đổi (chỉ hiện khi có thay đổi)' },
-    'dash-stats': { name: 'Bảng điều khiển: các ô số liệu' },
-    'dash-draft': { name: 'Bảng điều khiển: Thay đổi chưa xuất bản' },
-    'dash-quick': { name: 'Bảng điều khiển: Đi nhanh tới' },
+    'dash-stats': { name: 'Tổng quan: các ô số liệu' },
+    'dash-draft': { name: 'Tổng quan: Thay đổi chưa xuất bản' },
+    'dash-quick': { name: 'Tổng quan: Đi nhanh tới' },
     'ed-form': { name: 'Trang sửa: vùng các ô nhập' },
     'ed-status': { name: 'Trang sửa: nhãn trạng thái (gốc, nháp, đã xuất bản)' },
     'st-tabs': { name: 'Trình soạn: 3 khu Khóa học, Luyện tập, Thi thử' },
@@ -271,27 +280,27 @@
     'rp-table': { name: 'Phản ánh: bảng phản ánh' },
     'cs-filter': { name: 'Yêu cầu tư vấn: lọc theo trạng thái' },
     'cs-table': { name: 'Yêu cầu tư vấn: bảng yêu cầu' },
-    'm-mentorq': { name: 'Menu: Điều hành Mentor', side: 'right' },
+    'm-mentorq': { name: 'Menu: Điều hành buổi', side: 'right' },
     'm-mteam': { name: 'Menu: Tài khoản Mentor', side: 'right' },
     'mt-link': { name: 'Tài khoản Mentor: link Cổng Mentor' },
     'mt-list': { name: 'Tài khoản Mentor: danh sách Mentor' },
     'mt-code': { name: 'Tài khoản Mentor: mã đăng nhập' },
-    'mt-issues': { name: 'Tài khoản Mentor: sự cố Mentor báo' },
-    'mqh-zoom': { name: 'Điều hành Mentor: phòng Mentor', duty: 1 },
-    'mqh-shift': { name: 'Điều hành Mentor: Vào trực' },
-    'mqh-rooms': { name: 'Điều hành Mentor: các phòng' },
-    'mqh-ctl': { name: 'Điều hành Mentor: người trong phòng Mentor', duty: 1 },
-    'mqh-room': { name: 'Điều hành Mentor: thanh điều khiển', duty: 1 },
-    'mqh-student': { name: 'Điều hành Mentor: hồ sơ và ghi chú học viên', duty: 1 },
-    'mqh-next': { name: 'Điều hành Mentor: thẻ Hàng chờ, Hôm nay', duty: 1 },
-    'mqh-note': { name: 'Điều hành Mentor: ghi chú lượt dưới khung video', duty: 1 },
-    'mq-wait': { name: 'Điều hành Mentor: bảng người đang chờ' },
-    'mq-server': { name: 'Điều hành Mentor: máy chủ, Zoom, mật khẩu Mentor' },
-    'mq-turns': { name: 'Điều hành Mentor: lượt đã gặp và cộng bù' },
+    'mt-issues': { name: 'Sự cố Mentor báo: danh sách' },
+    'mqh-zoom': { name: 'Điều hành buổi: phòng Mentor', duty: 1 },
+    'mqh-shift': { name: 'Điều hành buổi: Vào trực' },
+    'mqh-rooms': { name: 'Điều hành buổi: các phòng' },
+    'mqh-ctl': { name: 'Điều hành buổi: người trong phòng Mentor', duty: 1 },
+    'mqh-room': { name: 'Điều hành buổi: thanh điều khiển', duty: 1 },
+    'mqh-student': { name: 'Điều hành buổi: hồ sơ và ghi chú học viên', duty: 1 },
+    'mqh-next': { name: 'Điều hành buổi: thẻ Hàng chờ, Hôm nay', duty: 1 },
+    'mqh-note': { name: 'Điều hành buổi: ghi chú lượt dưới khung video', duty: 1 },
+    'mq-wait': { name: 'Điều hành buổi: bảng người đang chờ' },
+    'mq-server': { name: 'Điều hành buổi: máy chủ, Zoom, mật khẩu Mentor' },
+    'mq-turns': { name: 'Điều hành buổi: lượt đã gặp và cộng bù' },
     'mq-cfg': { name: 'Khung giờ & phòng Mentor: các ô cài đặt' },
     'mq-days': { name: 'Khung giờ & phòng Mentor: ngày trực' },
     'mq-text': { name: 'Khung giờ & phòng Mentor: chữ trên trang Hỏi Mentor' },
-    'mq-asks': { name: 'Điều hành Mentor: tin nhắn hỏi Mentor' },
+    'mq-asks': { name: 'Điều hành buổi: tin nhắn hỏi Mentor' },
     'er-filter': { name: 'Hồ sơ thi: lọc theo trạng thái' },
     'er-links': { name: 'Hồ sơ thi: nút Sửa lịch thi, Đơn vị tổ chức' },
     'er-update': { name: 'Một hồ sơ thi: Cập nhật cho học viên' },
@@ -303,34 +312,38 @@
      Thứ tự có nghĩa: trang đầu tiên khớp đường dẫn được chọn, 'edit' (mọi trang sửa còn lại) để cuối. */
   const R = (s) => new RegExp('^#\\/' + s + '$');
   A.ADMIN_TOUR_PAGES = {
-    main: { name: 'Bảng điều khiển (tour chính)', re: /^#\/?(tong-quan)?$/, go: () => '#/tong-quan' },
+    main: { name: 'Tổng quan (tour chính)', re: /^#\/?(tong-quan)?$/, go: () => '#/tong-quan' },
     guide: { name: 'Hướng dẫn sử dụng (sổ tay công việc)', re: R('huong-dan'), go: () => '#/huong-dan' },
     soan: { name: 'Trình soạn: Khóa học & buổi học', re: /^#\/soan(\/khoa-hoc.*)?$/, go: () => '#/soan/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/0/0' },
     'soan-lt': { name: 'Trình soạn: Luyện tập', re: /^#\/soan\/luyen-tap/, go: () => '#/soan/luyen-tap/reading/0' },
     'soan-tt': { name: 'Trình soạn: Thi thử', re: /^#\/soan\/thi-thu/, go: () => '#/soan/thi-thu/0' },
+    demo: { name: 'Tài khoản mẫu', re: R('tai-khoan-mau'), go: () => '#/tai-khoan-mau' },
     rules: { name: 'Quy tắc học & điểm XP', re: R('quy-tac-hoc'), go: () => '#/quy-tac-hoc' },
     payment: { name: 'Thanh toán', re: R('thanh-toan'), go: () => '#/thanh-toan' },
-    plans: { name: 'Gói học trên app', re: R('goi-app'), go: () => '#/goi-app' },
+    plans: { name: 'Bảng giá: Gói khóa học', re: R('goi-app'), go: () => '#/goi-app' },
     promos: { name: 'Mã giới thiệu', re: R('ma-gioi-thieu'), go: () => '#/ma-gioi-thieu' },
     early: { name: 'Early bird', re: R('early-bird'), go: () => '#/early-bird' },
     upsell: { name: 'Gợi ý & nâng lên Trọn bộ', re: R('uu-dai-khoa-them'), go: () => '#/uu-dai-khoa-them' },
     buddy: { name: 'Một bé đồng hành', re: /^#\/ban-dong-hanh\/~[^/]+$/, go: () => '#/ban-dong-hanh/~cam' },
     examsessions: { name: 'Lịch thi', re: R('lich-thi'), go: () => '#/lich-thi' },
-    courses: { name: 'Khóa học (thông tin khóa)', re: R('khoa-hoc'), go: () => '#/khoa-hoc' },
+    courses: { name: 'Khóa học (danh sách khóa)', re: R('khoa-hoc'), go: () => '#/khoa-hoc' },
+    course: { name: 'Một khóa học', re: /^#\/khoa-hoc\/[^/]+(\/de)?$/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') },
+    modhub: { name: 'Module (danh sách module)', re: R('module'), go: () => '#/module' },
+    mtiss: { name: 'Sự cố Mentor báo', re: R('su-co-mentor'), go: () => '#/su-co-mentor' },
     tourcfg: { name: 'Sửa tour, mẹo, hướng dẫn', re: /^#\/(tour-huong-dan|meo-lan-dau|huong-dan-quan-tri|so-tay-cong-viec|noi-dung-so-tay)$/, go: () => '#/huong-dan-quan-tri' },
     reports: { name: 'Phản ánh của học viên', re: R('phan-anh'), go: () => '#/phan-anh' },
     consults: { name: 'Yêu cầu tư vấn', re: R('yeu-cau-tu-van'), go: () => '#/yeu-cau-tu-van' },
-    mentorq: { name: 'Điều hành Mentor', re: R('(hang-cho-mentor|dieu-hanh-mentor)'), go: () => '#/hang-cho-mentor' },
+    mentorq: { name: 'Điều hành buổi', re: R('(hang-cho-mentor|dieu-hanh-mentor)'), go: () => '#/hang-cho-mentor' },
     mteam: { name: 'Tài khoản Mentor', re: R('mentor-phan-ca'), go: () => '#/mentor-phan-ca' },
     mentorcfg: { name: 'Khung giờ & phòng Mentor', re: R('khung-gio-mentor'), go: () => '#/khung-gio-mentor' },
     examregs: { name: 'Hồ sơ đăng ký thi', re: R('ho-so-thi'), go: () => '#/ho-so-thi' },
     examreg: { name: 'Một hồ sơ đăng ký thi', re: /^#\/ho-so-thi\/[^/]+$/, go: () => '#/ho-so-thi' },
     publish: { name: 'Xuất bản & sao lưu', re: R('xuat-ban'), go: () => '#/xuat-ban' },
-    pace: { name: 'Nội dung cần xem lại', re: R('noi-dung-can-xem-lai'), go: () => '#/noi-dung-can-xem-lai' },
+    pace: { name: 'Câu học viên hay vấp', re: R('noi-dung-can-xem-lai'), go: () => '#/noi-dung-can-xem-lai' },
     history: { name: 'Lịch sử thay đổi', re: R('lich-su'), go: () => '#/lich-su' },
     edit: { name: 'Trang sửa nội dung khác (từ vựng, module, câu thoại...)', re: /^#\/(?!soan)[\w-]/, go: () => '#/bo-tu-vung' }
   };
-  /* Cổng Mentor (mentor.html): tour riêng, sửa được ở admin › Trợ giúp › Sửa hướng dẫn Cổng Mentor */
+  /* Cổng Mentor (mentor.html): tour riêng, sửa được ở admin › Hướng dẫn › Tour hướng dẫn › thẻ Cổng Mentor */
   A.MENTOR_TOUR = [
     S('main', 'center', 'Chào bạn, đây là Cổng Mentor', 'Nơi bạn điều hành buổi gọi video với học viên, xem học viên đã gặp và báo sự cố cho quản trị. Mình dẫn bạn đi một vòng ngắn.', 'hi'),
     S('main', 'mp-now', 'Vào trực', 'Đến giờ thì bấm Vào trực: bạn được xếp vào phòng còn trống. Xong nhớ bấm Kết thúc ca ở trang Điều hành buổi.'),
@@ -348,7 +361,7 @@
     S('mpq', 'mq-wait', 'Người đang chờ', 'Xếp theo ai đến trước. Phòng trống thì bấm Mời vào.'),
     S('mpq', 'mq-asks', 'Tin nhắn hỏi Mentor', 'Câu hỏi học viên nhắn khi chưa có Mentor trực. Trả lời ở đây, học viên thấy ngay trong app.'),
     S('mpstud', 'mp-stud', 'Học viên đã gặp', 'Mỗi học viên một thẻ: số lượt, lần gặp gần nhất, ghi chú và đánh giá. Gõ tên để tìm, bấm Sửa để thêm ghi chú.'),
-    S('mpissue', 'mp-issue', 'Báo sự cố', 'Chọn loại sự cố, phòng, viết ngắn chuyện gì xảy ra rồi gửi. Quản trị thấy ngay ở trang Tài khoản Mentor.')
+    S('mpissue', 'mp-issue', 'Báo sự cố', 'Chọn loại sự cố, phòng, viết ngắn chuyện gì xảy ra rồi gửi. Quản trị thấy ngay và báo lại khi đã xử lý.')
   ];
   A.MENTOR_TOUR_AT = {
     center: { name: 'Giữa màn hình (không chỉ vào đâu)' },

@@ -1,7 +1,7 @@
 /* Dữ liệu mẫu cho bản demo: người dùng hiện tại có sẵn đủ dữ liệu để xem toàn bộ vận hành app
    (tiến độ khóa, câu sai, kết quả luyện tập và thi thử, chuỗi ngày học, XP, nhịp học, đơn mua, module, sổ tay từ,
    hồ sơ đăng ký thi, phản ánh gửi trang quản trị, lộ trình đến ngày thi).
-   - Bật/tắt bằng công tắc "Tài khoản mẫu" (admin › Cài đặt › Quy tắc học & điểm XP, khóa demoAccount).
+   - Bật/tắt bằng công tắc "Tài khoản mẫu" (admin › Cài đặt › Tài khoản mẫu, khóa RULES.demoAccount).
    - Tự làm mới mỗi ngày: lần đầu mở app trong ngày (hoặc quay lại tab khi đã sang ngày mới), toàn bộ tiến độ trên máy
      được dựng lại từ đầu, mọi mốc thời gian tính tương đối so với hôm nay (học 3 buổi, chuỗi 12 ngày, thi sau 45 ngày...).
      Những gì người xem tự làm trong ngày giữ tới hết ngày, hôm sau về lại bộ mẫu.
