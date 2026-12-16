@@ -458,10 +458,14 @@
           try { if (window.ZoomMtgEmbedded.destroyClient) window.ZoomMtgEmbedded.destroyClient(); } catch (e) { /* bỏ qua */ }
           zc = window.ZoomMtgEmbedded.createClient();
           const w = Math.max(320, el.clientWidth || 640);
-          await zc.init({ zoomAppRoot: el, language: 'vi-VN', patchJsMedia: true, leaveOnPageUnload: true, customize: { meetingInfo: [], /* ẩn bảng thông tin cuộc họp (số phòng, mật mã, link mời): không ai thấy để vào phòng ngoài app */ video: { isResizable: true, viewSizes: { default: { width: w, height: Math.round(w * 9 / 16) } } } } });
+          /* Cỡ khung video. Zoom xếp ô theo cỡ khung: mỗi cột cần 240px ngang, mỗi hàng 137px dọc, khung chỉ đủ 1 ô thì Zoom chỉ hiện người kia
+             và đẩy hình của chính mình sang trang 2 (học viên vào bằng điện thoại thấy thầy mà không thấy mình, 16/12/2026).
+             Khung hẹp (điện thoại, cửa sổ nhỏ) thì cho cao gấp đôi để xếp 2 ô chồng nhau: thầy ở trên, mình ở dưới */
+          const vsz = (x) => ({ width: x, height: x < 480 ? Math.max(280, Math.round(x * 9 / 8)) : Math.round(x * 9 / 16) });
+          await zc.init({ zoomAppRoot: el, language: 'vi-VN', patchJsMedia: true, leaveOnPageUnload: true, customize: { meetingInfo: [], /* ẩn bảng thông tin cuộc họp (số phòng, mật mã, link mời): không ai thấy để vào phòng ngoài app */ video: { isResizable: true, viewSizes: { default: vsz(w) } } } });
           zc.on('connection-change', (p) => { if (p && p.state === 'Closed' && onEnd) onEnd(); });
           /* Khung đổi cỡ (kéo dãn sidebar, đổi cỡ cửa sổ): video Zoom co giãn theo */
-          try { if (window.ResizeObserver && zc.updateVideoOptions) { let rzT = 0, lw = w; new ResizeObserver(() => { clearTimeout(rzT); rzT = setTimeout(() => { const w2 = Math.max(320, el.clientWidth || 0); if (Math.abs(w2 - lw) < 24) return; lw = w2; try { zc.updateVideoOptions({ viewSizes: { default: { width: w2, height: Math.round(w2 * 9 / 16) } } }); } catch (e) { /* bản SDK cũ */ } }, 200); }).observe(el); } } catch (e) { /* bỏ qua */ }
+          try { if (window.ResizeObserver && zc.updateVideoOptions) { let rzT = 0, lw = w; new ResizeObserver(() => { clearTimeout(rzT); rzT = setTimeout(() => { const w2 = Math.max(320, el.clientWidth || 0); if (Math.abs(w2 - lw) < 24) return; lw = w2; try { zc.updateVideoOptions({ viewSizes: { default: vsz(w2) } }); } catch (e) { /* bản SDK cũ */ } }, 200); }).observe(el); } } catch (e) { /* bỏ qua */ }
           /* Người ở phòng chờ Zoom có thể không nằm trong getAttendeeslist(): ghi lại từ sự kiện Zoom gửi (user-added/updated/removed) để Mentor thấy tên và cho vào từ app */
           ZU = {};
           ['user-added', 'user-removed', 'user-updated'].forEach((ev) => { try { zc.on(ev, (p) => { try { (Array.isArray(p) ? p : p ? [p] : []).forEach((u) => { if (!u || u.userId == null) return; if (ev === 'user-removed') delete ZU[u.userId]; else ZU[u.userId] = Object.assign(ZU[u.userId] || {}, u); }); } catch (e) { /* bỏ qua */ } subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); }); } catch (e) { /* bản SDK cũ */ } });
