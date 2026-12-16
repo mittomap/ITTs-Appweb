@@ -501,14 +501,11 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 /* Điều hành buổi (16/12/2026): thẻ Hôm nay để chọn lại học viên đã xong, ghi chú lượt gọn */
 .mqs-tabs{gap:6px;margin:0 0 10px}
 .mqs-today{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.mqs-trow{width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border:0;border-radius:12px;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.mqs-trow{width:100%;display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:0;border-radius:12px;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}
 .mqs-trow:hover{background:var(--soft2)}
-.mqs-trow.on{background:var(--redT);box-shadow:inset 3px 0 0 var(--red)}
 .mqs-tx{flex:1;min-width:0;display:flex;flex-direction:column}
-.mqs-tx b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mqs-tx b{font-size:14px;line-height:1.35}
 .mqs-tx small{font-size:12px;color:var(--mute)}
-.mqs-back{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:0 0 12px;border-radius:12px;background:#E8F1FD;color:#1E4E8C;font-size:14px}
-.mqs-back>span{flex:1 1 200px}
 .mqs-nh{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .mqs-notec .mqs-nh h4{margin:0}
 .mqs-nrow{display:flex;align-items:flex-start;gap:12px}
@@ -534,3 +531,30 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mqs-orooms li>span:nth-child(2){flex:1;min-width:0}
 .mqs-orooms .mqc-dot{width:8px;height:8px;border-radius:50%;background:#CBD5E1;flex:none}
 .mqs-orooms li.on .mqc-dot{background:var(--grn)}
+/* Dấu nhận diện lượt đang xem (16/12/2026): --vc màu chữ/viền, --vt màu nền nhạt. Đang trong phòng = xanh lá (như đồng hồ lượt), lượt đã xong = xanh dương nhạt (như dải đang ngưng nhận) */
+.mqs-v-live,.mqs-trow.live{--vc:var(--grnI,#166534);--vb:var(--grn);--vt:var(--grnT)}
+.mqs-v-past,.mqs-trow:not(.live){--vc:#1E4E8C;--vb:#3B82F6;--vt:#E8F1FD}
+.mqs-tq{font-style:normal;font-size:12px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-top:1px}
+.mqs-todo{color:var(--amb);font-weight:600}.mqs-ok{color:var(--grnI,#166534)}
+.mqs-trow .mp-av{margin-top:2px}
+.mqs-trow.on{background:var(--vt);box-shadow:inset 4px 0 0 var(--vb)}
+.mqs-trow.on .mqs-tx b{color:var(--vc)}
+.mqs-idh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mqs-idt{flex:1 1 180px;min-width:0;display:flex;flex-direction:column}
+.mqs-idt b{font-size:16px;line-height:1.3}
+.mqs-idt small{font-size:13px;color:var(--vc);font-weight:600}
+.mqs-idt small b{font-size:13px}
+.mqs-v .mp-av{background:var(--vt);color:var(--vc)}
+.mqs-st .mqs-idh{margin-bottom:10px}
+.mqs-notec .mqs-idh{margin-bottom:12px}
+.mqs-notec .mqs-nh h4{font-size:14px;color:var(--mute);text-transform:none}
+.mqs-saved{opacity:1!important;color:var(--grnI,#166534)!important;border-color:transparent!important;background:none!important;cursor:default}
+.mqs-zlab{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;color:var(--grnI,#166534)}
+.mqs-zlab .mqc-dot{width:9px;height:9px;border-radius:50%;background:var(--grn);display:inline-block}
+/* Phương án A: viền trái màu nhận diện, đầu thẻ nền trắng */
+.mqmk-A .mqs-v{box-shadow:inset 5px 0 0 var(--vb),0 1px 2px rgba(18,21,28,.04)}
+/* Phương án B: đầu thẻ là dải nền màu nhận diện, viền thẻ cùng màu */
+.mqmk-B .mqs-v{border-color:var(--vb);border-width:1.5px}
+.mqmk-B .mqs-v .mqs-idh{margin:-18px -20px 14px;padding:14px 20px;background:var(--vt);border-bottom:1px solid var(--vb);border-radius:15px 15px 0 0}
+.mqmk-B .mqs-v .mqs-idh .mp-av{background:var(--card);}
+@media (max-width:640px){.mqmk-B .mqs-v .mqs-idh{margin:-14px -14px 12px;padding:12px 14px}}
