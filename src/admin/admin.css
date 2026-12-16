@@ -529,3 +529,8 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mqs-sacts .mqs-pick{margin:0;width:auto;flex:0 1 240px}
 @media (max-width:640px){.mqs-nrow{flex-direction:column;gap:6px}.mqs-nl{width:auto;padding:0}}
 .mqs-send>.mqs-nl{width:auto;padding:0}
+.mqs-orooms{list-style:none;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.mqs-orooms li{display:flex;align-items:center;gap:8px}
+.mqs-orooms li>span:nth-child(2){flex:1;min-width:0}
+.mqs-orooms .mqc-dot{width:8px;height:8px;border-radius:50%;background:#CBD5E1;flex:none}
+.mqs-orooms li.on .mqc-dot{background:var(--grn)}
