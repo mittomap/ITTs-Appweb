@@ -2924,3 +2924,12 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .tabbar .nav-n{position:absolute;top:2px;left:calc(50% + 6px);margin:0;min-width:18px;height:18px;font-size:11px;padding:0 5px}
 @media (max-width:1023px){.side .nav-n{position:absolute;top:4px;right:2px;margin:0;min-width:18px;height:18px;padding:0 5px}}
 .mq-qc-h{font-size:13px;line-height:1.4;margin:0}
+/* Thẻ phòng: phòng có Mentor (viền xanh, nền xanh rất nhạt, hình đầy màu) khác hẳn phòng chưa có Mentor (nền xám, chữ mờ, hình xám) (16/12/2026) */
+.mq-rc.on{border:1.5px solid color-mix(in srgb,var(--grn) 45%,transparent);background:linear-gradient(180deg,var(--grnT) 0,var(--card) 75%)}
+.mq-rc.on:hover{border-color:var(--grn);box-shadow:0 4px 14px rgba(30,158,87,.12)}
+.mq-rc.on .mq-rc-pic{background:radial-gradient(circle at 50% 40%,#fff 0,var(--grnT) 78%);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--grn) 35%,transparent)}
+.mq-rc.on .mq-rc-m div{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.mq-rc:not(.on):not(.mq-qc){background:var(--soft2);border-style:dashed;box-shadow:none}
+.mq-rc:not(.on):not(.mq-qc) .mq-rc-id b,.mq-rc:not(.on):not(.mq-qc) .mq-rc-av{color:var(--mute)}
+.mq-rc:not(.on):not(.mq-qc) .mq-rc-off{color:var(--faint,var(--mute))}
+.mq-qc{background:var(--card);border-style:solid}
