@@ -9,7 +9,7 @@
    - Mỗi lượt tối đa turnMins phút, có đồng hồ đếm. Hết giờ thì lượt tự kết thúc, phòng trống.
    - Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi, các lượt sau cùng ngày không trừ. Mỗi lượt tối đa turnMins phút,
      hỏi tiếp thì xếp hàng lại; hết ngày là hết buổi. Mentor không giới hạn thì không trừ.
-   - Hết khung giờ mà còn người chờ: câu hỏi của họ chuyển thành câu nhắn hỏi, mentor trả lời trong ca kế tiếp.
+   - Hết khung giờ mà còn người chờ: câu hỏi của họ chuyển thành tin nhắn hỏi Mentor, mentor trả lời trong ca kế tiếp.
    - Ngoài giờ trực: nhắn câu hỏi cho Mentor.
 
    - Học viên thấy số người chờ và giờ chờ dự kiến của từng phòng. Mặc định "Phòng nào trống trước" (want = ''), hoặc chọn đích danh
@@ -211,7 +211,7 @@
       if (e.status === 'call' && e.fake && now - e.callAt > 4000) { e.status = 'in'; e.inAt = now; ch = true; }
       if (e.status === 'in' && now - e.inAt >= T) { finish(d, e, 'time'); ch = true; }
     });
-    if (!nowSlot(now)) { /* hết ca: người còn chờ chuyển sang câu nhắn hỏi */
+    if (!nowSlot(now)) { /* hết ca: người còn chờ chuyển sang tin nhắn hỏi Mentor */
       d.list.filter((e) => e.status === 'wait' || e.status === 'call').forEach((e) => { e.status = 'left'; e.endAt = now; e.endWhy = 'closed'; toAsk(d, e); ch = true; });
     } else if (auto || C.autoNext) rooms().forEach((r) => { if (callNext(d, r.id)) ch = true; });
     return ch;
@@ -474,7 +474,7 @@
   setTimeout(devPeek, 0);
   Object.assign(A.mq, { dev: () => DEV, devCheck, devNoti, devHelp, devPeek });
   if (window.ITTS_ADMIN) return;
-  /* Bỏ sổ "Hỏi giáo viên" cũ (ghi chú cuối buổi, L.notes): câu đã ghi có nội dung chuyển thành câu nhắn hỏi gửi Mentor, không để mất.
+  /* Bỏ sổ "Hỏi giáo viên" cũ (ghi chú cuối buổi, L.notes): câu đã ghi có nội dung chuyển thành tin nhắn gửi Mentor, không để mất.
      Dòng chỉ có chỗ học mà chưa ghi gì (vd. "Phần 2 (Noticing), hoạt động 3: ") thì bỏ; có chữ thì giữ dù ngắn. Kỹ năng đoán theo tên phần và chữ đã ghi.
      Chạy một lần mỗi khi còn ghi chú cũ. */
   const migrateNotes = () => {

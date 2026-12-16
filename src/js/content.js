@@ -8,7 +8,7 @@
     'MODULES', 'PIC_SETS', 'SHADOW', 'PHRASES', 'COPY_EXTRA',
     'APP_PLANS', 'PROMOS', 'UPSELL', 'EARLY', 'CONSULT', 'MENTOR_ROOM', 'MENTOR', 'MENTOR_MONTHLY', 'MENTOR_PRICE', 'MODULE_PRICE', 'MODULE_OFF', 'MODULE_ALL', 'MAIN_COURSE',
     'BUDDIES', 'BUBBLES', 'EXAM_CENTERS', 'EXAM_SESSIONS',
-    'APTIS_FORMAT', 'RULES', 'DISPLAY', 'PAYMENT', 'LESSON_RANKS', 'COURSE_TITLES', 'UI_TEXT', 'UI_EDITS', 'TOUR', 'ADMIN_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'HINTS', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES', 'CONTACT'];
+    'APTIS_FORMAT', 'RULES', 'DISPLAY', 'PAYMENT', 'LESSON_RANKS', 'COURSE_TITLES', 'UI_TEXT', 'UI_EDITS', 'TOUR', 'ADMIN_TOUR', 'MENTOR_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'HINTS', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES', 'CONTACT'];
   const clone = (v) => JSON.parse(JSON.stringify(v));
   A.CONTENT_KEYS = KEYS;
   /* Kiểm tra hình dạng dữ liệu trước khi áp: bản nháp/bản xuất bản hỏng (sửa tay, bản cũ) thì bỏ khóa đó, dùng nội dung gốc, không làm trắng trang */
@@ -71,6 +71,7 @@
     if (k === 'MENTOR_ROOM' && isO(v) && (v.offText === 'Ngoài giờ trực, bạn gửi câu hỏi bằng chữ. Mentor trả lời trong ca trực kế tiếp, câu trả lời hiện ngay ở trang này.' || v.offText === 'Chưa có Mentor trực, bạn gửi câu hỏi bằng chữ. Mentor trả lời khi vào ca, câu trả lời hiện ngay ở trang này.')) v.offText = def.offText;
     /* 15/12/2026 anh hạ mỗi lượt từ 15 xuống 5 phút: bản đã lưu còn số cũ (15 phút, báo trước 2 phút) thì đổi theo */
     if (k === 'MENTOR_ROOM' && isO(v) && +v.turnMins === 15) { v.turnMins = 5; if (+v.warnMins === 2) v.warnMins = 1; } /* nội dung đã lưu trước khi có máy chủ: dùng link mặc định */
+    if (k === 'MENTOR_ROOM' && isA(v.rooms) && isA(def.rooms)) v.rooms.forEach((r) => { if (isO(r) && r.img == null) { const d0 = def.rooms.find((x) => x.id === r.id); if (d0 && d0.img) r.img = d0.img; } }); /* ảnh góc thẻ phòng (16/12/2026): phòng đã lưu trước đó lấy ảnh mặc định */
     if (k === 'MENTOR_ROOM' && isO(def.text)) { if (!isO(v.text)) v.text = {}; Object.keys(def.text).forEach((r) => { if (v.text[r] == null || /bằng chữ/.test(v.text[r])) v.text[r] = def.text[r]; }); } /* chữ cũ "gửi câu hỏi bằng chữ" (16/12/2026 đổi cách nói) */
     return v;
   };

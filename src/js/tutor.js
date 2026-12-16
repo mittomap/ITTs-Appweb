@@ -24,7 +24,7 @@
     if (b.dataset.t === 'hide') { sessionStorage.setItem(KEY, '0'); draw(); return; }
     if (b.dataset.t === 'open') ask();
   });
-  /* Tin nhắn cho Tutor cũ (store.tutorMsgs, nháp itts-tutor-draft): chuyển thành câu nhắn hỏi gửi Mentor, không để mất */
+  /* Tin nhắn cho Tutor cũ (store.tutorMsgs, nháp itts-tutor-draft): chuyển thành tin nhắn gửi Mentor, không để mất */
   setTimeout(() => {
     try {
       const s = store.get(), L = (s.tutorMsgs || []).filter((m) => m && String(m.text || '').trim());
@@ -51,7 +51,8 @@
     if ((!pending && Date.now() - lastShow < 90000)) return;
     newLine(); draw(); show(6000, bub && bub.ev);
   });
-  window.addEventListener('buddy:event', () => { if (bubbleHidden()) return; newLine(); draw(); show(5000, true); });
+  const t0 = Date.now();
+  window.addEventListener('buddy:event', () => { if (bubbleHidden()) return; if (!greetOk() && Date.now() - t0 < 5000) return; /* điện thoại: nhắc tự phát lúc vừa mở app (hạn khóa...) cũng không tự hiện */ newLine(); draw(); show(5000, true); });
   window.addEventListener('buddy:change', () => { newLine(); draw(); });
   /* Lúc vừa mở app: chờ trang hiện xong (1,5 giây) rồi bé mới nói, nói 6 giây rồi thu lại */
   el.classList.add('quiet'); sync(); newLine(); draw(); if (greetOk()) setTimeout(() => show(6000), 1500);

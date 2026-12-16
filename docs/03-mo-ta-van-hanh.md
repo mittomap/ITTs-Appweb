@@ -150,6 +150,8 @@ App học viên (hash route, tiếng Việt không dấu; tạo link bằng `A.u
 | `#/dang-ky-thi`, `/moi`, `/<mã>`, `/<mã>/sua` | Đăng ký thi |
 | `#/thanh-toan/<mã khóa>`, `#/thanh-toan`, `#/thanh-toan/don-hang/<mã đơn>`, `#/gio-hang` | Thanh toán (mô phỏng), biên nhận đơn, giỏ hàng |
 
+Cổng Mentor `mentor.html` (tạo khi build từ admin.html): `#/trang-chinh`, `#/hang-cho-mentor`, `#/lich-ca`, `#/hoc-vien-da-gap`, `#/bao-su-co`. Admin quản lý Mentor ở `#/mentor-phan-ca`.
+
 Trang quản trị: `#/<mục>` (`#/tong-quan`, `#/phan-anh`, `#/khoa-hoc`, `#/dang-cau-hoi`, `#/ho-so-thi`, `#/lich-thi`, `#/xuat-ban`, `#/lich-su`…), `#/soan/<khoa-hoc|luyen-tap|thi-thu>` cho trình soạn (link cũ `#/noi-dung-buoi`, `#/lo-trinh-buoi`, `#/de-luyen-tap`, `#/de-thi-thu` tự chuyển sang trình soạn), `#/<mục>/<vị trí>` để sửa sâu. Bảng đầy đủ kèm link cũ: [README gốc](../README.md#các-trang-sơ-đồ-url).
 
 ## 8. Cấu trúc dữ liệu (localStorage)

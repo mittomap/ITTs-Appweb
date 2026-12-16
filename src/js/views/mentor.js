@@ -74,7 +74,7 @@
 
   A.views.mentor = () => {
     const F = draft();
-    let editing = false, mic = true, cam = false, warned = '', sig = '', err = '', joining = false;
+    let askOpen = false, editing = false, mic = true, cam = false, warned = '', sig = '', err = '', joining = false;
     const C = () => A.mq.cfg();
     /* Ô thời hạn gói (Còn n buổi...) chỉ hiện khi học viên đã có hoặc từng có gói Mentor */
     const hasPkg = () => { const M = A.mentor ? A.mentor() : null; return !!(M && (M.total || M.unl || M.pend)); };
@@ -103,7 +103,7 @@
       return RS.map(({ r, wait, mins, open: ro }) => {
         const x = d.list.find((e) => e.room === r.id && ['in', 'call'].includes(e.status));
         const L = A.mq.liveBy(r.id), st = !ro ? ['t-gray', T('rLiveTag')] : !x ? ['t-grn', T('rFree')] : x.status === 'call' ? ['t-amb', T('rCall')] : ['t-red', T('rBusy', { n: Math.max(1, Math.ceil((x.inAt + TM - Date.now()) / 6e4)) })];
-        return `<article class="mq-rc${ro ? ' on' : ''}"><div class="mq-rc-top"><span class="mq-rc-av${L ? ' live' : ''}" aria-hidden="true">${L ? ini(L.by) : av(r)}</span><div class="mq-rc-id"><b>${L ? esc(L.by) : esc(A.mq.roomLabel(r))}</b><small>${L ? esc(A.mq.roomLabel(r)) : ro ? H('rOnline') : H('rLiveTag')}</small></div></div><span class="tag ${st[0]} mq-rc-st">${esc(st[1])}</span>
+        return `<article class="mq-rc${ro ? ' on' : ''}${r.img ? ' has-pic' : ''}">${r.img ? `<img class="mq-rc-pic${ro ? '' : ' off'}" src="${esc(r.img)}" alt="" loading="lazy" aria-hidden="true">` : ''}<div class="mq-rc-top"><span class="mq-rc-av${L ? ' live' : ''}" aria-hidden="true">${L ? ini(L.by) : av(r)}</span><div class="mq-rc-id"><b>${L ? esc(L.by) : esc(A.mq.roomLabel(r))}</b>${L ? `<small>${esc(A.mq.roomLabel(r))}</small>` : ro ? `<small>${H('rOnline')}</small>` : ''}</div></div><span class="tag ${st[0]} mq-rc-st">${esc(st[1])}</span>
           ${ro ? `<dl class="mq-rc-m"><div><dt>${H('rEta')}</dt><dd>${mins ? H('rEtaMin', { n: mins }) : H('rEtaNow')}</dd></div><div><dt>${H('rPickL')}</dt><dd>${H('rPickV', { n: wait })}</dd></div></dl>${canGo ? `<button type="button" class="btn btn-sm ${multi ? 'b-o' : 'b-r'} mq-rc-go" data-mqwant="${multi ? esc(r.id) : ''}" data-mqgo="1">${icon.video(15)} ${H('rGo')}</button>` : ''}` : `<p class="muted mq-rc-off">${H('rClosed')}</p>`}</article>`;
       }).join('') + `<article class="mq-rc mq-qc"><div class="mq-qc-n"><b>${open ? waiting.length : '–'}</b><span>${open ? H('qLabel') : H('qClosed')}</span></div><ul class="mq-qc-l">${open && multi ? `<li>${icon.users(15)} ${H('qAny', { n: any })}${anyE ? ' · ' + H('rWait', { n: anyE.mins }) : ''}</li>` : ''}<li>${icon.clock(15)} ${H('qTurn', { n: +C().turnMins || 5 })}</li></ul></article>`;
     };
@@ -113,20 +113,23 @@
     const roomPick = (d) => (A.mq.rooms().filter((r) => A.mq.roomOpen(r)).length > 1 ? `<div class="field"><span class="mq-lb" id="mq-rm-l">${H('wLabel')} <small class="muted">${H('wHint')}</small></span><div class="filters mq-sk" role="group" aria-labelledby="mq-rm-l" data-tour-at="mq-room">${wantOpts(d).map((o) => `<button type="button" data-mqwant="${esc(o.id)}" aria-pressed="${(F.want || '') === o.id}">${esc(o.l)}${o.E ? ` <small>· ${o.E.mins ? H('wAbout', { n: o.E.mins }) : H('wNow')}</small>` : ''}</button>`).join('')}</div></div>` : '');
 
     /* ---------- Ô ghi câu hỏi ---------- */
+    const qIsOpen = () => askOpen || editing || !!F.text.trim() || F.files.length > 0 || !!err;
     const form = (live, d) => {
       const R = A.mq.right(), sk = C().skills || [], est = live ? A.mq.estimate(d, null, F.want || '') : null;
+      /* Gọn trang: ô câu hỏi thu lại, hỏi học viên có muốn nhắn không rồi mới mở (anh yêu cầu 16/12/2026). Đang gõ dở, có tệp, đang sửa hay có lỗi thì giữ mở */
+      const openQ = qIsOpen();
       const use = !live ? (R.text ? '' : H('fTrial', { n: A.mq.freeLeft() })) : R.unl ? H('fUnl', { n: R.M.uLeft }) : H(A.store && (A.store.get().mentor || {}).day === A.mq.today() ? 'fUsed' : 'fFirst', { n: R.left });
       /* Gọn: chỉ ô câu hỏi (xếp hàng gặp Zoom thì không bắt buộc), nút đính kèm nhỏ; chọn kỹ năng chỉ hiện khi admin bật (askSkill) */
       return `<div class="stack mq-form">
         ${C().askSkill && sk.length ? `<div class="field"><span class="mq-lb" id="mq-sk-l">${H('fSkill')}</span><div class="filters mq-sk" role="group" aria-labelledby="mq-sk-l">${sk.map((s) => `<button type="button" data-mqsk="${esc(s)}" aria-pressed="${F.skill === s}">${esc(s)}</button>`).join('')}</div></div>` : ''}
         ${live && !editing ? roomPick(d) : ''}
-        <div class="field"><label for="mq-text">${H(live ? 'fTextLive' : 'fText')}</label><textarea id="mq-text" data-mq="text" rows="3" maxlength="800" placeholder="${esc(C().askPh || '')}">${esc(F.text)}</textarea>
+        ${openQ ? `<div class="field"><label for="mq-text">${H(live ? 'fTextLive' : 'fText')}</label><textarea id="mq-text" data-mq="text" rows="3" maxlength="800" placeholder="${esc(C().askPh || '')}">${esc(F.text)}</textarea>
           <div class="mq-att">${F.files.map((f, i) => `<span class="mq-file">${icon.clip(13)} ${esc(f.name)} <small class="muted">${kb(f.size)}</small><button type="button" class="ib mq-fx" data-mqrm="${i}" aria-label="Bỏ tệp ${esc(f.name)}">${icon.x(14)}</button></span>`).join('')}
-          ${F.files.length < 3 ? `<label class="btn btn-sm b-o mq-pick" title="${esc(T('fFilesHint'))}">${icon.clip(16)} ${H('fPick')}<input type="file" class="vh" data-mqfile multiple accept="image/*,.pdf,.doc,.docx"></label>` : ''}</div></div>
+          ${F.files.length < 3 ? `<label class="btn btn-sm b-o mq-pick" title="${esc(T('fFilesHint'))}">${icon.clip(16)} ${H('fPick')}<input type="file" class="vh" data-mqfile multiple accept="image/*,.pdf,.doc,.docx"></label>` : ''}</div></div>` : live ? `<div class="mq-qx-l"><button type="button" class="btn btn-sm b-o" data-mqa="qOpen">${icon.plus ? icon.plus(15) : icon.chat(15)} ${H('qxLive')}</button></div>` : `<div class="mq-qx" data-tour-at="mq-qx"><span class="mq-qx-i" aria-hidden="true">${icon.chat(20)}</span><div><b>${H('qxAsk')}</b><small class="muted">${H('qxHint')}</small></div><button type="button" class="btn b-r" data-mqa="qOpen">${H('qxBtn')}</button></div>`}
         ${live && !editing ? devCard() : ''}
         ${err ? `<p class="mq-err" role="alert">${esc(err)}</p>` : ''}
-        <div class="row mq-go">${use ? `<span class="muted mq-use">${use}</span>` : '<span></span>'}${editing ? `<span class="row" style="gap:8px"><button class="btn b-o" data-mqa="cancelEdit">${H('fCancel')}</button><button class="btn b-r" data-mqa="saveEdit">${H('fSave')}</button></span>`
-          : live ? `<button class="btn b-r" data-mqa="join">${icon.users(18)} ${H('fJoin')}<span data-mq-jest>${est ? ` · ${est.mins ? H('rWait', { n: est.mins }) : H('wNow')}` : ''}</span></button>` : `<button class="btn b-r" data-mqa="ask">${icon.chat(18)} ${H(R.text ? 'fAsk' : 'bTrial')}</button>`}</div></div>`;
+        ${!live && !openQ ? (use ? `<p class="muted mq-use">${use}</p>` : '') : `<div class="row mq-go">${use ? `<span class="muted mq-use">${use}</span>` : '<span></span>'}${editing ? `<span class="row" style="gap:8px"><button class="btn b-o" data-mqa="cancelEdit">${H('fCancel')}</button><button class="btn b-r" data-mqa="saveEdit">${H('fSave')}</button></span>`
+          : live ? `<button class="btn b-r" data-mqa="join">${icon.users(18)} ${H('fJoin')}<span data-mq-jest>${est ? ` · ${est.mins ? H('rWait', { n: est.mins }) : H('wNow')}` : ''}</span></button>` : `<button class="btn b-r" data-mqa="ask">${icon.chat(18)} ${H(R.text ? 'fAsk' : 'bTrial')}</button>`}</div>`}</div>`;
     };
     /* Xếp hàng gặp Zoom: câu hỏi không bắt buộc (hỏi trực tiếp trong phòng). Nhắn hỏi: cần viết câu hỏi */
     const check = (live) => (!live && F.text.trim().length < 10 ? T('eText') : '');
@@ -211,10 +214,10 @@
       if (e) return waitCard(d, e);
       /* Không còn quyền gặp Zoom, hoặc chỉ còn buổi quà mà đang ngoài giờ (buổi quà không mở nhắn hỏi không giới hạn) */
       if (!R.ok || (!S && !R.text)) return noRight(R);
-      return `${notice(d)}<section class="card pad stack" data-tour-at="mq-main"><div class="sec-h"><h2>${H(S ? 'hJoin' : 'hAsk')}</h2></div>${S ? '' : `<p class="muted">${esc(C().offText || '')}</p>`}${form(!!S, d)}</section>`;
+      return `${notice(d)}<section class="card pad stack" data-tour-at="mq-main"><div class="sec-h"><h2>${H(S ? 'hJoin' : 'hAsk')}</h2></div>${S || !qIsOpen() ? '' : `<p class="muted">${esc(C().offText || '')}</p>`}${form(!!S, d)}</section>`;
     };
 
-    /* ---------- Câu nhắn hỏi và các lượt đã gặp ---------- */
+    /* ---------- Tin nhắn hỏi Mentor và các lượt đã gặp ---------- */
     const history = (d) => {
       const asks = d.asks.filter((a) => a.me).map((a) => ({ t: a.at, h: `<li class="mq-h"><div class="row"><span class="tag t-blu">${esc(a.skill || 'Câu hỏi')}</span>${a.status === 'ans' ? `<span class="tag t-grn">${H('sAns')}</span>` : a.status === 'off' ? `<span class="tag t-gray">${H('sOff')}</span>` : `<span class="tag t-amb">${H('sNew')}</span>`}</div>
         ${A.mq.ctxHTML(a.ctx)}<p>${esc(a.text)}</p>${files(a.files)}<small class="muted">${[H('hSent', { time: when(a.at) }), a.from === 'queue' ? H('hFromQ') : a.from === 'note' ? H('hFromNote') : a.from === 'tutor' ? H('hFromTutor') : a.trial ? H('hTrial') : ''].filter(Boolean).join(' · ')}</small>${A.mq.threadHTML(a)}
@@ -308,11 +311,12 @@
         if (a === 'devCheck') { A.mq.devCheck().then(() => A.rerenderView()); return; }
         if (a === 'devAllow') { A.mq.devCheck().then(() => A.mq.devNoti()).then(() => A.rerenderView()); return; }
         if (a === 'devNoti') { A.mq.devNoti().then(() => A.rerenderView()); return; }
+        if (a === 'qOpen') { askOpen = true; A.rerenderView(); setTimeout(() => { const t = document.getElementById('mq-text'); if (t) t.focus(); }, 60); return; }
         if (a === 'try') { A.mentorAsk({ title: T('bTry') }).then(() => A.rerenderView()); return; }
         if (a === 'join' || a === 'ask' || a === 'saveEdit') {
           err = check(a !== 'ask'); if (err) return true;
           const q = { skill: F.skill || T('skillAny'), text: F.text.trim() || T('noText'), files: F.files.slice(), want: F.want || '' };
-          const clear = () => { F.skill = ''; F.text = ''; F.files = []; keep(F); };
+          const clear = () => { F.skill = ''; F.text = ''; F.files = []; askOpen = false; keep(F); };
           if (a === 'saveEdit') { if (e) A.mq.edit(e.id, q); editing = false; A.toast(T('tSaved')); }
           else if (a === 'ask') { const trial = !A.mq.right().text; if (trial && A.mq.freeLeft() <= 0) { err = T('aFreeOut'); return true; } A.mq.ask(Object.assign(q, { trial })); if (trial) A.mq.useFree(); A.toast(T('tAsked', { next: A.mq.nextTxt() })); }
           else { devFirst().then((ok) => (ok ? pendFirst() : false)).then((go) => { if (!go) { A.rerenderView(); return; } const r = A.mq.join(q); if (r.err) err = r.err; else { A.toast(T('tQueued')); clear(); } A.rerenderView(); }); return; }
