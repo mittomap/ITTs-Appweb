@@ -107,7 +107,7 @@ Trạng thái một lượt (`entry.status`): `wait` (đang chờ) › `call` (�
 ## 5. Chi phí và việc trung tâm chuẩn bị
 
 - Mỗi phòng một tài khoản Zoom trả phí (gói Pro trở lên) làm host; ứng dụng Meeting SDK miễn phí tạo trong Marketplace.
-- Phòng, khung giờ nhập ở admin › Mentor › Khung giờ & phòng Mentor. Tên Mentor do Mentor nhập khi bắt đầu ca.
+- Phòng, khung giờ nhập ở admin › Mentor › Khung giờ & phòng Mentor. Mentor có tài khoản riêng (admin › Mentor & phân ca) và làm việc ở Cổng Mentor `mentor.html`; tên trực theo tài khoản. Bản chính thức nên chuyển đăng nhập Mentor sang hệ tài khoản chung (mục Phân quyền admin ở docs/04).
 - Quy định nội bộ: mentor mở Zoom trước giờ trực 5 phút, ghi chú ngắn sau mỗi lượt (có thể thêm ô ghi chú sau lượt ở bước sau).
 
 ## 6. Việc còn để ngỏ (cần anh quyết)

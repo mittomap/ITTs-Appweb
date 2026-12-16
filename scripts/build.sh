@@ -52,5 +52,7 @@ awk -v V="$V" '
   /<script src="src\/js\// { if (!done) { print "<script>window.ITTS_LAZY=\"dist/bai-" V ".js?v=" V "\"</script>"; print "<script src=\"dist/hv-" V ".js?v=" V "\" onerror=\"if(!/[?&]r=/.test(location.search))location.replace(location.pathname+\047?r=\047+Date.now()+location.hash)\"></script>"; done = 1 } next }
   { gsub(/src\/css\/app\.css\?v=[0-9]+/, "dist/app-" V ".css?v=" V); print }
 ' dev.html > index.html
+# Cổng Mentor = trang quản trị chạy ở chế độ Mentor (src/admin/flag-mentor.js), cùng bản đóng gói
+sed -e 's#src/admin/flag.js#src/admin/flag-mentor.js#' -e 's#<title>[^<]*</title>#<title>Cổng Mentor · The Tutors</title>#' -e 's#<meta name="robots"[^>]*>#&\n<meta name="description" content="Cổng Mentor The Tutors: điều hành buổi Mentor qua Zoom, lịch ca, học viên đã gặp.">#' admin.html > mentor.html
 printf '{"v":"%s"}\n' "$V" > version.json
 echo "build $V: $(wc -c < dist/hv-$V.js) B js học viên (+ $(wc -c < dist/bai-$V.js) B nội dung tải sau), $(wc -c < dist/app-$V.js) B js admin, $(wc -c < dist/app-$V.css) B css"

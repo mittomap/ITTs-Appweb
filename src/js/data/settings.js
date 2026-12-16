@@ -141,6 +141,10 @@
     ['fFiles', 'Ô ghi câu hỏi: nhãn đính kèm', 'Đính kèm bài làm'],
     ['fFilesHint', 'Gợi ý khi rê chuột vào nút đính kèm', 'Ảnh, PDF hoặc Word, tối đa 3 tệp, mỗi tệp dưới 10 MB'],
     ['fPick', 'Nút đính kèm bài làm', 'Đính kèm bài'],
+    ['qxAsk', 'Ô câu hỏi thu gọn: câu hỏi học viên (khi chưa có Mentor trực)', 'Bạn có câu hỏi muốn nhắn Mentor không?'],
+    ['qxHint', 'Ô câu hỏi thu gọn: dòng giải thích nhỏ', 'Viết câu hỏi, đính kèm bài nếu cần. Mentor trả lời ngay ở trang này.'],
+    ['qxBtn', 'Ô câu hỏi thu gọn: nút mở ô câu hỏi', 'Nhắn câu hỏi'],
+    ['qxLive', 'Khi xếp hàng gặp Zoom: nút mở ô ghi trước câu hỏi', 'Ghi trước câu hỏi cho Mentor (không bắt buộc)'],
     ['fUnl', 'Ô ghi câu hỏi: dùng Mentor không giới hạn · {n} ngày', 'Lượt này dùng Mentor không giới hạn của bạn (còn {n} ngày).'],
     ['fUsed', 'Ô ghi câu hỏi: hôm nay đã trừ buổi · {n} buổi còn', 'Hôm nay bạn đã dùng 1 buổi Mentor, các lượt tiếp theo trong ngày không trừ thêm. Bạn còn {n} buổi.'],
     ['fFirst', 'Ô ghi câu hỏi: lượt đầu trong ngày · {n} buổi còn', 'Lượt vào phòng đầu tiên hôm nay trừ 1 buổi Mentor, các lượt sau trong ngày không trừ thêm. Bạn còn {n} buổi.'],
@@ -172,12 +176,12 @@
     ['sayOdd', 'Báo Mentor (chữ và đọc) khi có người không có trong hàng chờ ở phòng chờ Zoom ({name})', 'Chú ý: {name} không có trong hàng chờ, đang ở phòng chờ Zoom'],
     ['nNoCall', 'Lỡ lượt: gọi không vào · {n} lần', 'Mentor đã gọi {n} lần mà bạn chưa vào phòng, nên lượt đã chuyển cho người kế tiếp. Khi sẵn sàng, bạn xếp hàng lại nhé.'],
     ['nSkip', 'Lỡ lượt: Mentor bỏ lượt', 'Mentor đã bỏ lượt này khỏi hàng chờ. Khi sẵn sàng, bạn xếp hàng lại nhé.'],
-    ['nClosed', 'Hết ca trước khi tới lượt', 'Hết ca trực trước khi tới lượt bạn. Câu hỏi đã chuyển thành câu nhắn hỏi, Mentor trả lời {next} (xem bên dưới).'],
+    ['nClosed', 'Hết ca trước khi tới lượt', 'Hết ca trực trước khi tới lượt bạn. Câu hỏi đã chuyển thành tin nhắn hỏi Mentor, Mentor trả lời {next} (xem bên dưới).'],
     ['wPos', 'Đang chờ: chữ trên số thứ tự', 'Bạn đứng thứ'],
     ['wEst', 'Đang chờ: giờ dự kiến · {time}, {n} phút', 'Dự kiến vào phòng khoảng {time}, còn chừng {n} phút'],
     ['wSoon', 'Đang chờ: sắp tới lượt', 'Sắp tới lượt bạn'],
     ['wHow', 'Đang chờ: cách báo đến lượt · {s} giây, {n} lần', 'Bạn cứ học tiếp ở trang khác. Đến lượt, app hiện hộp báo lớn trên mọi trang, đổ chuông và nháy tiêu đề tab. Bạn có {s} giây để bấm Vào phòng, Mentor gọi tối đa {n} lần.'],
-    ['wLate', 'Đang chờ: có thể hết ca · {time}', 'Có thể hết ca ({time}) trước khi tới lượt bạn. Khi đó câu hỏi tự chuyển thành câu nhắn hỏi, Mentor trả lời {next}.'],
+    ['wLate', 'Đang chờ: có thể hết ca · {time}', 'Có thể hết ca ({time}) trước khi tới lượt bạn. Khi đó câu hỏi tự chuyển thành tin nhắn hỏi Mentor, Mentor trả lời {next}.'],
     ['wRoom', 'Đang chờ: phòng đã chọn · {room}', 'Phòng: {room}'],
     ['wMoved', 'Đang chờ: đã đổi phòng', 'đã đổi phòng một lần'],
     ['bEditQ', 'Nút sửa câu hỏi khi đang chờ', 'Sửa câu hỏi'],
@@ -226,7 +230,7 @@
     ['nrTitle', 'Chưa có gói: tiêu đề', 'Hỏi Mentor dành cho học viên có gói Mentor'],
     ['nrNone', 'Chưa có gói: giải thích', 'Bạn chưa có gói Mentor còn hạn, hoặc đã dùng hết buổi Mentor.'],
     ['nrHow', 'Chưa có gói: cách có gói', 'Bấm Chọn gói Mentor để chọn gói theo buổi (mỗi buổi là một ngày gặp Mentor qua Zoom, dùng trong 6 tháng) hoặc gói không giới hạn theo tháng. Thanh toán xong là dùng được ngay. Có gói trả phí thì nhắn hỏi Mentor không giới hạn.'],
-    ['nrFree', 'Chưa có gói: còn câu thử · {n}', 'Bạn được gửi thử miễn phí {n} câu nhắn hỏi (tính cả câu hỏi thêm) để xem Mentor trả lời thế nào.'],
+    ['nrFree', 'Chưa có gói: còn câu thử · {n}', 'Bạn được gửi thử miễn phí {n} tin nhắn hỏi Mentor (tính cả câu hỏi thêm) để xem Mentor trả lời thế nào.'],
     ['nrFreeOut', 'Chưa có gói: hết câu thử', 'Bạn đã dùng hết câu hỏi thử miễn phí.'],
     ['nrPend', 'Có Mentor chưa bắt đầu · {n} tháng', 'Bạn có Mentor không giới hạn {n} tháng chưa bắt đầu. Bấm Bắt đầu Mentor để dùng ngay.'],
     ['grTitle', 'Chỉ có buổi quà, ngoài giờ: tiêu đề', 'Buổi Mentor quà tặng dùng trong giờ trực'],
@@ -242,7 +246,7 @@
     ['aBadge', 'Hộp hỏi nhanh: nhãn trên đầu', 'Hỏi Mentor'],
     ['aPend', 'Hộp hỏi nhanh: có Mentor chưa bắt đầu · {n} tháng', 'Bạn có Mentor không giới hạn {n} tháng chưa bắt đầu. Bấm Bắt đầu Mentor để hỏi không giới hạn.'],
     ['aGift', 'Hộp hỏi nhanh: chỉ còn buổi quà', 'Buổi Mentor quà tặng dùng để gặp Mentor qua Zoom trong giờ trực. Nhắn hỏi Mentor không giới hạn dành cho gói Mentor trả phí.'],
-    ['aFree', 'Hộp hỏi nhanh: còn câu thử · {n}', 'Bạn được gửi thử miễn phí {n} câu nhắn hỏi.'],
+    ['aFree', 'Hộp hỏi nhanh: còn câu thử · {n}', 'Bạn được gửi thử miễn phí {n} tin nhắn hỏi Mentor.'],
     ['aFreeOut', 'Hộp hỏi nhanh: hết câu thử', 'Bạn đã dùng hết câu hỏi thử miễn phí.'],
     ['aUnl', 'Hộp hỏi nhanh: Mentor không giới hạn · {n} ngày', 'Mentor không giới hạn, còn {n} ngày.'],
     ['aSes', 'Hộp hỏi nhanh: còn buổi · {n}', 'Bạn còn {n} buổi Mentor. Nhắn hỏi không trừ buổi; lượt vào phòng Zoom đầu tiên trong ngày trừ 1 buổi, các lượt sau cùng ngày không trừ.'],
@@ -277,7 +281,7 @@
     ['offKeep', 'Rút lại: nút giữ', 'Giữ lại'],
     ['tOff', 'Báo: đã rút lại', 'Đã rút lại câu hỏi'],
     ['hTitle', 'Lịch sử: tiêu đề', 'Câu hỏi và các lượt của bạn'],
-    ['hEmpty', 'Lịch sử: khi trống', 'Chưa có câu hỏi nào. Câu nhắn hỏi, câu trả lời của Mentor và các lượt bạn đã gặp Mentor sẽ hiện ở đây.'],
+    ['hEmpty', 'Lịch sử: khi trống', 'Chưa có câu hỏi nào. Tin nhắn hỏi Mentor, câu trả lời của Mentor và các lượt bạn đã gặp Mentor sẽ hiện ở đây.'],
     ['sAns', 'Lịch sử: nhãn đã trả lời', 'Đã trả lời'],
     ['sOff', 'Lịch sử: nhãn đã rút lại', 'Đã rút lại'],
     ['sNew', 'Lịch sử: nhãn chờ trả lời', 'Chờ trả lời'],
@@ -348,7 +352,7 @@
     ['how2b', 'Hướng dẫn 2 (khi có nhiều phòng)', 'Chọn "Phòng nào trống trước" để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp (xem số người chờ và giờ chờ của từng phòng). Đang chờ thì đổi phòng được một lần, đổi xong xếp lại cuối hàng phòng mới.'],
     ['how3', 'Hướng dẫn 3 · {s} giây, {n} lần', 'Đến lượt, app hiện hộp báo lớn ở mọi trang, đổ chuông, rung và nháy tiêu đề tab. Bấm Vào phòng trong {s} giây; gọi {n} lần không vào thì lượt chuyển cho người kế tiếp.'],
     ['how4', 'Hướng dẫn 4 · {n} phút', 'Mỗi lượt tối đa {n} phút, có đồng hồ đếm. Hết lượt muốn hỏi tiếp thì xếp hàng lại. Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi, các lượt sau cùng ngày không trừ, hết ngày là hết buổi. Có sự cố (Zoom lỗi, trừ nhầm), trung tâm cộng bù và bạn thấy ở danh sách bên trên.'],
-    ['how5', 'Hướng dẫn 5', 'Ngoài giờ trực, hoặc hết ca khi chưa tới lượt: câu hỏi thành câu nhắn hỏi, Mentor trả lời trong ca kế tiếp. Có gói Mentor trả phí thì nhắn hỏi không giới hạn; buổi quà tặng của Trọn bộ chỉ dùng gặp Zoom.'],
+    ['how5', 'Hướng dẫn 5', 'Ngoài giờ trực, hoặc hết ca khi chưa tới lượt: câu hỏi thành tin nhắn hỏi Mentor, Mentor trả lời trong ca kế tiếp. Có gói Mentor trả phí thì nhắn hỏi không giới hạn; buổi quà tặng của Trọn bộ chỉ dùng gặp Zoom.'],
     ['demoTitle', 'Bản demo: tiêu đề thanh thử', 'Bản demo: thử các tình huống'],
     ['demoReal', 'Bản demo: theo giờ thật', 'Theo giờ thật'],
     ['demoOpen', 'Bản demo: trong giờ trực', 'Trong giờ trực'],
@@ -367,8 +371,9 @@
     days: [1, 2, 3, 4, 5, 6, 0],
     rooms: [
       /* Mỗi phòng một Mentor. Phòng mở khi có Mentor bấm Bắt đầu ca trực ở admin › Điều hành Mentor (trong hay ngoài khung giờ đều được) */
-      { id: 'p1', name: 'Phòng 1', on: true },
-      { id: 'p2', name: 'Phòng 2', on: true }
+      /* img: ảnh minh họa góc phải thẻ phòng (Mentor đeo tai nghe), xám khi chưa có Mentor trực; thay bằng ảnh thật của Mentor ở admin */
+      { id: 'p1', name: 'Phòng 1', on: true, img: 'assets/mentor/mentor-1.png' },
+      { id: 'p2', name: 'Phòng 2', on: true, img: 'assets/mentor/mentor-2.png' }
     ],
 
     api: 'https://script.google.com/macros/s/AKfycbyb1NDmhkjAStIghZ2erJeifrQPQtnjHZua6WvPskKqfblc41vWR8cm_XHBYREFnGvUlg/exec',
@@ -388,6 +393,8 @@
     docLib: [{ t: 'Sổ tay hướng dẫn học trên app', u: 'https://mittomap.github.io/ITTs-Appweb/huong-dan/' }],
     issueKinds: ['Zoom lỗi', 'Mạng, thiết bị', 'Học viên', 'Hàng chờ, app', 'Khác'],
     portalUrl: 'https://mittomap.github.io/ITTs-Appweb/mentor.html',
+    /* Danh sách Mentor gợi ý khi máy chủ chưa có ai (anh phân 16/12/2026). admin › Mentor & phân ca điền sẵn, anh tạo mã rồi Lưu */
+    team: [{ name: 'Thầy Danh', rooms: ['p1'] }, { name: 'Thầy Tín', rooms: ['p2'] }],
     speak: true, /* đọc thành tiếng các thông báo (giọng tiếng Việt của trình duyệt) */
     autoAdmit: true, /* học viên đang tới lượt vào phòng chờ Zoom thì trang Điều hành tự cho vào */
     askSkill: false, /* bật thì học viên chọn kỹ năng khi hỏi; mặc định tắt cho gọn */
@@ -504,10 +511,10 @@
     { page: 'titles', at: 'titles-wear', title: 'Danh hiệu đang đeo', text: 'Danh hiệu bạn chọn hiện cạnh tên ở Hồ sơ và Trang chủ. Bấm một danh hiệu đã đạt để đổi.', mood: 'win', on: true },
     { page: 'titles', at: 'titles-grid', title: 'Mở thêm danh hiệu', text: 'Mỗi thẻ ghi cách mở và còn bao nhiêu nữa. Xong buổi, xong khóa hay đạt điểm thi thử là có quà!', mood: 'combo', on: true },
     { page: 'mentor', at: 'mq-status', title: 'Gói Mentor của bạn', text: 'Đầu trang là gói Mentor bạn đang có: còn bao nhiêu ngày, hoặc còn mấy buổi. Cần thêm thì bấm Mua thêm.', mood: 'hi', on: true },
-    { page: 'mentor', at: 'mq-rooms', title: 'Phòng Mentor lúc này', text: 'Khung này cho biết đang trong hay ngoài giờ trực. Mỗi thẻ là một Mentor đang trực (chấm xanh), kèm giờ chờ dự kiến và nút Xếp hàng phòng này. Thẻ cũng cho biết Mentor nào đang trực, bao nhiêu người chọn phòng đó và phải chờ khoảng bao lâu. Phòng chỉ mở khi có Mentor trực, kể cả ngoài khung giờ. Chọn Phòng nào trống trước để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp. Đang chờ thì đổi phòng được một lần.', mood: 'think', on: true },
-    { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Gõ câu hỏi (không bắt buộc, vào phòng hỏi trực tiếp cũng được), đính kèm bài nếu cần rồi bấm Xếp hàng. Bạn cứ học tiếp, đến lượt app hiện hộp báo lớn ở mọi trang, đổ chuông và nháy tab để bạn vào phòng. Ngoài giờ trực thì nhắn câu hỏi cho Mentor.', mood: 'think', on: true },
+    { page: 'mentor', at: 'mq-rooms', title: 'Phòng Mentor lúc này', text: 'Khung này cho biết đang trong hay ngoài giờ trực. Mỗi thẻ là một phòng, ảnh Mentor ở góc phải (ảnh xám là phòng chưa có Mentor trực), kèm giờ chờ dự kiến và nút Xếp hàng phòng này. Thẻ cũng cho biết Mentor nào đang trực, bao nhiêu người chọn phòng đó và phải chờ khoảng bao lâu. Phòng chỉ mở khi có Mentor trực, kể cả ngoài khung giờ. Chọn Phòng nào trống trước để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp. Đang chờ thì đổi phòng được một lần.', mood: 'think', on: true },
+    { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Chọn phòng rồi bấm Xếp hàng. Muốn Mentor chuẩn bị trước thì bấm Ghi trước câu hỏi, đính kèm bài nếu cần (không bắt buộc, vào phòng hỏi trực tiếp cũng được). Bạn cứ học tiếp, đến lượt app hiện hộp báo lớn ở mọi trang, đổ chuông và nháy tab để bạn vào phòng. Chưa có Mentor trực thì bấm Nhắn câu hỏi để mở ô viết và gửi cho Mentor.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-dev', title: 'Cho phép mic, camera trước', text: 'Bấm Cho phép để app dùng mic, camera và báo khi tới lượt (bấm Xếp hàng app cũng tự hỏi). Đủ quyền thì chỉ còn một dòng tick xanh. Bị chặn thì làm theo hướng dẫn hiện ngay ở dòng đó.', mood: 'think', on: true },
-    { page: 'mentor', at: 'mq-asks', title: 'Câu hỏi và câu trả lời', text: 'Câu nhắn hỏi và câu trả lời của Mentor nằm ở đây, cùng các lượt bạn đã gặp Mentor. Chưa được trả lời thì bạn còn Sửa, Bổ sung hoặc Rút lại; đã trả lời mà còn vướng thì bấm Hỏi thêm.', mood: 'ok', on: true }
+    { page: 'mentor', at: 'mq-asks', title: 'Câu hỏi và câu trả lời', text: 'Tin nhắn hỏi Mentor và câu trả lời của Mentor nằm ở đây, cùng các lượt bạn đã gặp Mentor. Chưa được trả lời thì bạn còn Sửa, Bổ sung hoặc Rút lại; đã trả lời mà còn vướng thì bấm Hỏi thêm.', mood: 'ok', on: true }
   ];
 
   /* Mẹo lần đầu (src/js/tour.js, A.hintSay): lần đầu học viên gặp một dạng câu hỏi (kind:<mã dạng>) hoặc một loại phần học

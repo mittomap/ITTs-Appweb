@@ -7,8 +7,8 @@
    action bắt đầu bằng "mentor_" sang hàm mentorRoute(e) ở file này. File này KHÔNG khai báo doGet / doPost.
 
    Việc của file này:
-   - Giữ hàng chờ và câu nhắn hỏi (2 tab mới trong Sheet: "Mentor hang cho", "Mentor cau hoi"; tự tạo khi chạy lần đầu).
-   - Chạy luật hàng chờ theo giờ Việt Nam: gọi vào phòng, gọi lại, bỏ lượt, hết giờ lượt, hết ca chuyển câu nhắn hỏi.
+   - Giữ hàng chờ và tin nhắn hỏi Mentor (2 tab mới trong Sheet: "Mentor hang cho", "Mentor cau hoi"; tự tạo khi chạy lần đầu).
+   - Chạy luật hàng chờ theo giờ Việt Nam: gọi vào phòng, gọi lại, bỏ lượt, hết giờ lượt, hết ca chuyển tin nhắn hỏi Mentor.
    - Ký vé Zoom Meeting SDK (JWT) khi học viên được vào phòng. Khóa Zoom KHÔNG nằm trong mã:
      đặt ở Cài đặt dự án › Thuộc tính tập lệnh (Script Properties):
        ZOOM_SDK_KEY      Client ID của app Meeting SDK (Zoom Marketplace)
@@ -175,7 +175,7 @@ function mqId(S, p) { S.seq = (S.seq || 0) + 1; return p + S.seq.toString(36) + 
 function mqTick(S, C, ch) {
   var now = Date.now(), today = mqDay(now), T = Math.max(1, +C.turnMins || 5) * MQ_MIN;
   var callMs = Math.max(10, +C.callSecs || 60) * 1000, maxCalls = Math.max(1, +C.maxCalls || 2);
-  if (S.day !== today) { /* qua ngày mới: người còn chờ chuyển thành câu nhắn hỏi, lượt xong vào lịch sử */
+  if (S.day !== today) { /* qua ngày mới: người còn chờ chuyển thành tin nhắn hỏi Mentor, lượt xong vào lịch sử */
     S.list.forEach(function (e) {
       if (e.status === 'wait' || e.status === 'call') { e.status = 'left'; e.endAt = now; e.endWhy = 'closed'; ch[e.id] = e; mqToAsk(S, e, ch); }
       if (e.status === 'done' || e.status === 'skip') S.hist.push(e);
