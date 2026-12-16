@@ -534,3 +534,5 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mqs-orooms li>span:nth-child(2){flex:1;min-width:0}
 .mqs-orooms .mqc-dot{width:8px;height:8px;border-radius:50%;background:#CBD5E1;flex:none}
 .mqs-orooms li.on .mqc-dot{background:var(--grn)}
+/* Ô giá Early bird: 0đ (miễn phí) hoặc thấp bất thường thì dòng nhỏ dưới ô thành chữ đỏ */
+.ad-hint.ad-bad{color:var(--red);font-weight:600}
