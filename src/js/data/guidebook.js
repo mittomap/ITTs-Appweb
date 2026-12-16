@@ -1,7 +1,7 @@
 /* Sổ tay hướng dẫn bằng ảnh (menu Sổ tay hướng dẫn của app, mục Sổ tay bằng ảnh của trang quản trị, bản in huong-dan/).
-   Sửa được trong trang quản trị: Trải nghiệm học viên › Nội dung sổ tay.
+   Sửa được trong trang quản trị: Hướng dẫn học viên › Nội dung sổ tay.
    - A.GUIDEBOOK_BOOKS: tên, dành cho ai, lời mở đầu của hai cuốn: hoc-vien (học viên), quan-tri (người quản lý, nhân sự soạn nội dung).
-     Sửa ở Trải nghiệm học viên › Tên các sổ tay.
+     Sửa ở Hướng dẫn học viên › Tên các sổ tay.
    - A.GUIDEBOOK: các trang, mỗi trang một màn hình. Chương lấy theo ô chapter (các trang cùng chương đứng liền nhau).
      items: các số chú thích [tiêu đề, lời giải thích, chỗ chỉ trên ảnh]. Chỗ chỉ: tên chỗ tour (vd. resume), text:Chữ trên màn hình
      (ô nhỏ nhất chứa chữ đó), box:Chữ (cả khung/thẻ chứa chữ đó), css:bộ chọn; thêm "2|" phía trước để chỉ tìm ở ảnh thứ 2.
@@ -272,7 +272,7 @@
       /* ============ SỔ TAY QUẢN TRỊ ============ */
       P(Q, 'Làm quen trang quản trị', 'bang-dieu-khien', 'Bảng điều khiển và menu',
         'Mở trang quản trị là vào Bảng điều khiển: nội dung đang có, thay đổi chưa xuất bản và lối đi nhanh tới mọi mục.', [
-          I('Menu các mục', 'Xếp theo việc bạn làm: Hôm nay, Việc cần xử lý (tư vấn, phản ánh, hồ sơ thi, nội dung cần xem lại), Khóa học & đề, Module & từ vựng, Bán hàng, Mentor, Lịch thi, Trải nghiệm học viên, Cài đặt, Trợ giúp. Chấm màu cạnh tên là mục có thay đổi chưa xuất bản.', 'nav'),
+          I('Menu các mục', 'Xếp theo việc bạn làm: Hôm nay, Việc cần xử lý (tư vấn, phản ánh, hồ sơ thi, nội dung cần xem lại), Khóa học & đề, Module & từ vựng, Bán hàng, Mentor, Lịch thi, Trải nghiệm học viên, Hướng dẫn học viên (tour, mẹo, sổ tay), Cài đặt, Trợ giúp. Chấm màu cạnh tên là mục có thay đổi chưa xuất bản.', 'nav'),
           I('Trợ giúp', 'Nhóm Trợ giúp cuối menu có Hướng dẫn sử dụng (sổ tay công việc, nút Chỉ tôi làm) và Sổ tay bằng ảnh (cuốn bạn đang đọc). Nút dấu hỏi trên thanh trên cùng mở hướng dẫn của trang đang xem.', 'help'),
           I('Việc cần xử lý', 'Yêu cầu tư vấn, Phản ánh của học viên, Hồ sơ đăng ký thi, Nội dung cần xem lại; số đỏ là việc mới chưa xử lý.', 'm-consults'),
           I('Tìm nhanh', 'Gõ một từ, một câu hay tên đề để nhảy thẳng tới chỗ cần sửa.', 'search'),
@@ -451,7 +451,7 @@
         'Khi đổi giao diện app, thêm dạng câu mới, hoặc muốn lời hướng dẫn dễ hiểu hơn.', [
           I('Các bước hướng dẫn', 'Mỗi dòng một bước: trang, chỗ chỉ vào, tiêu đề, lời. Tắt Đang dùng để ẩn bước.', 'ed-row'),
           I('Xem thử', 'Các nút Xem thử chạy hướng dẫn của trang đó như người mới.', 'css:.ad-acts2, .ad-ph .ad-btn'),
-          I('Nội dung sổ tay bằng ảnh', 'Chữ của cuốn sổ tay này sửa ở Trải nghiệm học viên › Nội dung sổ tay.', 'm-GUIDEBOOK')
+          I('Nội dung sổ tay bằng ảnh', 'Chữ của cuốn sổ tay này sửa ở Hướng dẫn học viên › Nội dung sổ tay.', 'm-GUIDEBOOK')
         ], 'Sửa chữ sổ tay thì học viên thấy ngay sau khi xuất bản. Đổi giao diện thì nhờ người phụ trách kỹ thuật chụp lại ảnh.', '#/tour-huong-dan'),
 
       P(Q, 'Lưu và xuất bản', 'sao-luu', 'Sao lưu, chuyển máy, khôi phục',
