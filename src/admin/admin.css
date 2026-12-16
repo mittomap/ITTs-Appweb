@@ -431,8 +431,8 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mqc-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:8px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 6px 24px rgba(18,21,28,.06)}
 .mqc-id{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 220px}
 .mqc-id .mqc-rn small{display:flex;align-items:center;gap:6px}
-.mqc-bar .mqs-clock{flex-direction:row;align-items:baseline;gap:10px;min-width:0;padding:8px 14px}
-.mqc-bar .mqs-clock b{font-size:26px}
+.mqc-bar .mqs-clock{flex-direction:row;align-items:center;gap:10px;min-width:0;padding:8px 14px} /* căn giữa theo chiều dọc (anh: chữ nhỏ lệch xuống so với số lớn) */
+.mqc-bar .mqs-clock b{font-size:26px;line-height:1}.mqc-bar .mqs-clock small{line-height:1.2}
 .mqc-bar .mqs-clock.idle b{font-size:15px;font-weight:600}
 .mqs-clock.pause{background:#E8F1FD;color:#1E4E8C}
 .mqc-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
@@ -621,3 +621,7 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 @keyframes mqWaitDot{0%{box-shadow:0 0 0 2px var(--card),0 0 0 2px rgba(183,121,31,.45)}70%{box-shadow:0 0 0 2px var(--card),0 0 0 8px rgba(183,121,31,0)}100%{box-shadow:0 0 0 2px var(--card),0 0 0 2px rgba(183,121,31,0)}}
 @keyframes mqWaitGlow{0%,100%{box-shadow:0 6px 18px rgba(18,21,28,.06),0 0 0 0 rgba(183,121,31,0)}50%{box-shadow:0 6px 18px rgba(18,21,28,.06),0 0 12px 3px rgba(183,121,31,.25)}}
 @media (prefers-reduced-motion:reduce){.mqs-qs-av .mp-av,.mqs-qs.has,.mqs-qs-av .mp-av.first::after{animation:none}}
+/* Kết thúc ca là nút có viền như các nút khác (anh: chữ không nằm trong nút), chữ đỏ; rê chuột nền đỏ nhạt */
+.mqc-acts .ad-btn.ghost.danger{border-color:var(--line2)}
+@media (max-width:900px){.mqs-qs{top:8px}} /* điện thoại: thanh điều khiển không dính nên dải Hàng chờ dính sát mép trên */
+.mqc-bar .mqs-clock.conn b{font-size:15px;font-weight:600} /* học viên đã nhận lời, đang vào phòng: chữ thay số giây, dùng lại ba chấm của màn gọi */
