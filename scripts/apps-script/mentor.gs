@@ -511,9 +511,11 @@ function mqNoWaitRoom(mn) {
   var c = CacheService.getScriptCache(), k = 'mq_nowr_' + mn, v = c.get(k); if (v) return v;
   var tok = ''; try { tok = mqApiToken(); } catch (e) { tok = ''; }
   if (!tok) return 'noapi';
-  var out = 'fail';
+  var out = 'fail', patch = function (t) { return UrlFetchApp.fetch('https://api.zoom.us/v2/meetings/' + mn, { method: 'patch', contentType: 'application/json', payload: JSON.stringify({ settings: { waiting_room: false } }), headers: { Authorization: 'Bearer ' + t }, muteHttpExceptions: true }); };
   try {
-    var r = UrlFetchApp.fetch('https://api.zoom.us/v2/meetings/' + mn, { method: 'patch', contentType: 'application/json', payload: JSON.stringify({ settings: { waiting_room: false } }), headers: { Authorization: 'Bearer ' + tok }, muteHttpExceptions: true });
+    var r = patch(tok);
+    /* Token lưu đệm có thể lấy trước khi quản trị thêm quyền meeting:write: bỏ token cũ, lấy token mới rồi thử lại một lần */
+    if (r.getResponseCode() === 401 || r.getResponseCode() === 403 || r.getResponseCode() === 400) { c.remove('mq_ztok'); var t2 = mqApiToken(); if (t2) r = patch(t2); }
     out = r.getResponseCode() === 204 || r.getResponseCode() === 200 ? 'off' : 'fail ' + r.getResponseCode();
   } catch (e) { out = 'fail'; }
   c.put(k, out, out === 'off' ? 21600 : 600);
