@@ -795,9 +795,9 @@
      Mentor xem ai đang trong phòng, ai đang chờ, mời người kế tiếp, trả lời tin nhắn hỏi Mentor. Dùng cài đặt đang sửa (W.MENTOR_ROOM). */
   A.mqCfg = () => W.MENTOR_ROOM;
   let mqAsk = 'new';
-  /* Chọn lại học viên đã gặp hôm nay (mockup 16/12/2026): mqSel = id lượt đang xem; mqSide = thẻ sidebar (q hàng chờ, d hôm nay, r các phòng); mqNTab = ô ghi chú đang mở */
+  /* Chọn lại học viên đã gặp hôm nay (anh chọn phương án A, 16/12/2026): mqSel = id lượt đã xong đang xem lại ('' = lượt hiện tại);
+     mqSide = thẻ sidebar (q Hàng chờ, d Hôm nay, r Các phòng); mqNTab = thẻ đang mở của ô soạn (note Ghi chú riêng, tip Lời dặn học viên) */
   let mqSel = '', mqSide = 'q', mqNTab = 'note';
-  const mqMock = () => localStorage.getItem('itts-mq-mock') || 'A';
   const mqTime = (t) => A.mq.when(t); /* "15:09" hôm nay, "15:09 14/12" ngày khác, theo giờ VN (giống trang Hỏi Mentor) */
   const mqFiles = (L) => (L && L.length ? '<br>' + L.map((f) => `<span class="tag">${esc(f.name)}</span>`).join(' ') : '');
   /* Máy chủ chạy thử (Apps Script): mật khẩu Mentor lưu trên máy này; cài đặt hàng chờ gửi lên máy chủ khi đổi */
@@ -977,18 +977,14 @@
     const todayList = (cur || today.length) ? `<ul class="mqs-today">${cur ? todayRow(cur, 1) : ''}${today.map((e) => todayRow(e)).join('')}</ul>` : '<p class="ad-mute">Chưa có lượt nào hôm nay. Học viên bạn gặp sẽ hiện ở đây để mở lại ghi chú, giao bài.</p>';
     const back = pick ? `<div class="mqs-back">${A.icon && A.icon.clock ? A.icon.clock(16) : ''}<span>Đang xem lượt đã xong của <b>${esc(pick.name)}</b> lúc ${mqTime(pick.endAt || pick.at)}.</span><button class="ad-btn ghost sm" data-a="mqsel" data-id="">${cur ? 'Về ' + esc(cur.name) + ' (đang trong phòng)' : 'Đóng'}</button></div>` : '';
     const qList = `${next.length ? `<ol class="mqh-list">${next.slice(0, 8).map((e, i) => `<li><b>${esc(e.name)}</b>${e.back ? ' <span class="tag er-t-amb">giữ chỗ</span>' : ''}${e.skill && e.skill !== 'Chung' ? ` <span class="tag">${esc(e.skill)}</span>` : ''}<br><span class="ad-mute">${esc(String(e.text || '').slice(0, 110))}</span><br><span class="ad-mute">chờ ${Math.floor((now - e.at) / 6e4)} phút${A.mq.turnsOf(e).length ? ' · đã gặp ' + A.mq.turnsOf(e).filter((t) => t.status === 'done').length + ' lần' : ' · lần đầu'}</span>${i === 0 && !cur ? `<div class="ad-ra" style="justify-content:flex-start;margin-top:6px"><button class="ad-btn sm" data-a="mqto" data-id="${esc(e.id)}" data-room="${esc(r.id)}">Mời vào</button></div>` : ''}</li>`).join('')}</ol>` : '<p class="ad-mute">Chưa có ai chờ. Có người xếp hàng, app đổ chuông báo bạn.</p>'}`;
-    const MK = mqMock();
-    const qcol = MK === 'A'
-      ? `<section class="ad-card mqs-q" data-tour-at="mqh-next"><div class="ad-chips mqs-tabs" role="tablist">${[['q', 'Hàng chờ', next.length], ['d', 'Hôm nay', today.length + (cur ? 1 : 0)], ['r', 'Các phòng', R.length]].map((x) => `<button class="ad-chip sm" role="tab" data-a="mqside" data-t="${x[0]}" aria-pressed="${mqSide === x[0]}" aria-selected="${mqSide === x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('')}</div>${mqSide === 'd' ? todayList : mqSide === 'r' ? roomsList : qList}</section>`
-      : `<section class="ad-card mqs-q" data-tour-at="mqh-next"><h3>Hàng chờ <span class="tag">${next.length}</span></h3>${qList}<h4>Các phòng</h4>${roomsList}</section>`;
-    const strip = MK === 'B' && (cur || today.length) ? `<nav class="mqs-strip" aria-label="Học viên hôm nay"><span class="mqs-strip-l">Hôm nay</span><div class="mqs-strip-s">${cur ? `<button class="ad-chip${sx && sx.id === cur.id ? '" aria-pressed="true' : ''}" data-a="mqsel" data-id=""><i class="mqc-dot ok" aria-hidden="true"></i>${esc(cur.name)} <small>${cur.status === 'in' ? 'trong phòng' : 'đang gọi'}</small></button>` : ''}${today.map((e) => `<button class="ad-chip" data-a="mqsel" data-id="${esc(e.id)}" aria-pressed="${!!(sx && sx.id === e.id)}">${esc(e.name)} <small>${mqTime(e.endAt || e.at)}</small>${e.noteAt ? '' : '<i class="mqs-unn" title="Chưa ghi chú"></i>'}</button>`).join('')}</div><a class="ad-btn ghost sm" href="${secHref(PORTAL ? 'mstud' : 'mentorq')}">Tất cả</a></nav>` : '';
+    const qcol = `<section class="ad-card mqs-q" data-tour-at="mqh-next"><div class="ad-chips mqs-tabs" role="tablist">${[['q', 'Hàng chờ', next.length], ['d', 'Hôm nay', today.length + (cur ? 1 : 0)], ['r', 'Các phòng', R.length]].map((x) => `<button class="ad-chip sm" role="tab" data-a="mqside" data-t="${x[0]}"${x[0] === 'r' ? ' data-tour-at="mqh-rooms"' : ''} aria-pressed="${mqSide === x[0]}" aria-selected="${mqSide === x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('')}</div>${mqSide === 'd' ? todayList : mqSide === 'r' ? roomsList : qList}</section>`;
     /* 2 cột: Zoom to bên trái (dính theo khi cuộn), sidebar bên phải kéo dãn được (núm .l-grip dùng chung với mục lục buổi học) */
     const grip = `<div class="l-grip" data-grip="mq" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Bấm để thu gọn hoặc mở cột bên phải, kéo để đổi độ rộng" title="Bấm để thu gọn/mở · kéo để đổi độ rộng"><i></i></div>`;
     /* Đang trực mà chưa ở trong phòng Mentor (hàng trống): luôn nhắc thầy cứ để trang mở */
     const idle = !demo && !cur && !next.length && !zIn ? (pz >= 0
       ? `<div class="mqc-ring idle pz" role="status">${A.icon && A.icon.timer ? A.icon.timer(20) : ''}<span><b>Bạn đang ngưng nhận học viên.</b> Học viên vẫn xếp hàng được nhưng app chưa mời vào phòng của bạn. Có người chờ, app vẫn đổ chuông nhắc. Sẵn sàng thì bấm Bắt đầu tự động nhận.</span></div>`
       : `<div class="mqc-ring idle" role="status">${A.icon && A.icon.check ? A.icon.check(20) : ''}<span><b>Bạn đang trực.</b> Cứ để trang này mở (có thể làm việc khác ở tab khác). Có học viên vào hàng, app đổ chuông và tự mở phòng Mentor. Đóng trang là ngưng trực.</span></div>`) : '';
-    return `${bar}${snd}${ring}${idle}<div class="mqs-grid2"><div class="mqs-main">${strip}<div class="mqh-z" data-tour-at="mqh-zoom">${zoom}${ctl}</div>${sx ? `<section class="ad-card mqs-notec" data-tour-at="mqh-note">${back}${mqStudent(sx, '', 'form')}</section>` : ''}</div><aside class="mqs-side">${grip}${cur ? scol + qcol : qcol + scol}</aside></div>`;
+    return `${bar}${snd}${ring}${idle}<div class="mqs-grid2"><div class="mqs-main"><div class="mqh-z" data-tour-at="mqh-zoom">${zoom}${ctl}</div>${sx ? `<section class="ad-card mqs-notec" data-tour-at="mqh-note">${back}${mqStudent(sx, '', 'form')}</section>` : ''}</div><aside class="mqs-side">${grip}${cur ? scol + qcol : qcol + scol}</aside></div>`;
   }
   /* Đồng hồ lượt mm:ss (âm = quá giờ) */
   const mqClock = (ms) => { const s = Math.round(Math.abs(ms) / 1000); return (ms < 0 ? '+' : '') + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -1051,7 +1047,7 @@
     const prof = P ? `<div class="er-kv mqs-kv">${[['Khóa đang học', P.course ? esc(P.course) + (P.prog != null ? ` · ${+P.prog}%` : '') : ''], ['Buổi gần nhất', esc(P.last || '')], ['Điểm gần đây', (P.tests || []).map((t) => esc(t.n) + ': <b>' + esc(String(t.s)) + '</b>').join('<br>')], ['Tỷ lệ đậu (Nhà tiên tri)', esc(P.odds || '')], ['Chuỗi ngày học', P.streak ? P.streak + ' ngày' : '']].filter((k) => k[1]).map((k) => `<div><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}</div>` : '<p class="ad-mute">Học viên xếp hàng từ bản app cũ nên chưa có thông tin quá trình học.</p>';
     const prevH = prev.length ? `<ul class="mqs-prev">${prev.slice(0, 4).map((t) => `<li><span class="ad-mute">${mqTime(t.endAt || t.at)}</span>${t.rate ? ` <span class="mqs-star" title="${esc(RL[t.rate - 1] || '')}">${mqStars(t.rate)}</span>` : ''}${(t.tags || []).map((g) => ` <span class="tag">${esc(g)}</span>`).join('')}<br>${esc(String(t.text || '').slice(0, 90))}${t.note ? `<br><b>Ghi chú:</b> ${esc(t.note)}` : ''}${t.tip ? `<br><b>Đã dặn:</b> ${esc(t.tip)}` : ''}</li>`).join('')}</ul>` : '<p class="ad-mute">Lần đầu gặp Mentor.</p>';
     const asksH = asks.length ? `<p class="ad-mute">${asks.length} tin nhắn hỏi Mentor, gần nhất: “${esc(String(asks[0].text || '').slice(0, 100))}”${asks[0].status === 'new' ? ' <span class="tag er-t-amb">chờ trả lời</span>' : ''}</p>` : '';
-    /* Ghi chú lượt gọn (mockup 16/12/2026): đánh giá + nhãn thành 2 hàng chip nhỏ; một ô soạn có 2 thẻ Ghi chú riêng / Lời dặn học viên (như ô Reply/Note của Intercom);
+    /* Ghi chú lượt gọn (16/12/2026): đánh giá + nhãn thành 2 hàng chip nhỏ; một ô soạn có 2 thẻ Ghi chú riêng / Lời dặn học viên (như ô Reply/Note của Intercom);
        bài luyện và tài liệu gom vào "Gửi kèm cho học viên"; nút Lưu ở đầu thẻ */
     const nt = mqNTab === 'tip' ? 'tip' : 'note';
     const form = `<div class="mqs-note" data-mqnid="${esc(e.id)}"><div class="mqs-nh"><h4>Ghi chú lượt · ${esc(e.name)}${D.dirty ? ' <span class="tag er-t-amb">chưa lưu</span>' : e.noteAt ? ' <span class="tag er-t-grn">đã lưu</span>' : ''}</h4><button class="ad-btn pri sm" data-a="mqnsave" data-id="${esc(e.id)}">Lưu</button></div>
@@ -1538,7 +1534,10 @@
     if (a === 'mqskip') { const id = b.dataset.id, d0 = A.mq.read(false), x = d0.list.find((e) => e.id === id); A.mq.remove(id); if (x) A.mq.callNext(x.room); return rerender(); }
     if (a === 'mqrm') { A.dialog({ title: 'Bỏ học viên khỏi hàng chờ?', html: '<p class="muted">Học viên thấy thông báo lượt đã bị bỏ và có thể xếp hàng lại.</p>', ok: 'Bỏ khỏi hàng', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.mq.remove(b.dataset.id); rerender(); } }); return; }
     if (a === 'mqaf') { mqAsk = b.dataset.f; return rerender(); }
-    if (a === 'mqsel') { mqSel = b.dataset.id || ''; return rerender(); }
+    if (a === 'mqsel') { /* đổi học viên đang xem: ghi chú đang sửa dở của người trước được lưu luôn, không mất */
+      const nid = (root.querySelector('.mqs-note') || {}).dataset, d0 = A.mq.read(false), e0 = nid && d0.list.concat(d0.hist).find((z) => z.id === nid.mqnid);
+      if (e0 && mqND[e0.id] && mqND[e0.id].dirty && mqNoteSave(e0, false)) A.toast('Đã lưu ghi chú của ' + e0.name);
+      mqSel = b.dataset.id || ''; return rerender(); }
     if (a === 'mqside') { mqSide = b.dataset.t; return rerender(); }
     if (a === 'mqntab') { mqNTab = b.dataset.t; return rerender(); }
     /* Cổng Mentor */
