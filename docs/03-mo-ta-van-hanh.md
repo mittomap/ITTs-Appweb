@@ -83,7 +83,8 @@ node scripts/para-coverage.js      # sau khi thêm câu Đọc: câu nào chưa 
 
 | Script | Kiểm tra |
 |---|---|
-| `smoke-test.js` | Mở các trang chính ở 1280px và 390px không lỗi JS; chơi một lượt Luyện nhanh (màn chờ Bắt đầu/Hủy, chơi lại về 0 XP); `index.html`, `admin.html` trỏ tới file có thật; trang quản trị (cả bản chạy riêng `flag-standalone.js`) không trắng, không hiện bảng lỗi |
+| `adblock-lists.js` | Làm mới `scripts/fixtures/adblock-generic.txt` (quy tắc ẩn chung của các danh sách chặn quảng cáo) cho smoke test. Chạy vài tháng một lần, cần mạng. |
+| `smoke-test.js` | Mở các trang chính ở 1280px và 390px không lỗi JS; không nút/khung nào bị tiện ích chặn quảng cáo ẩn (14.644 quy tắc EasyList, ABPVN, AdGuard, Fanboy, uBlock; docs/10 mục 15); chơi một lượt Luyện nhanh (màn chờ Bắt đầu/Hủy, chơi lại về 0 XP); `index.html`, `admin.html` trỏ tới file có thật; trang quản trị (cả bản chạy riêng `flag-standalone.js`) không trắng, không hiện bảng lỗi |
 | `url-test.js` | Mọi link mới mở đúng trang, link cũ chuyển sang link mới, tiêu đề tab, nút quay lại, URL theo phần học, URL trang quản trị |
 | `cover-test.js` | Bìa thẻ khóa, ảnh bìa từ admin, link ảnh hỏng không vỡ |
 | `cover-levels-test.js` | Cờ + logo nằm trọn trong bìa ở mọi trình độ và độ rộng |
@@ -335,8 +336,8 @@ Cùng bộ máy với tour học viên (mục 11): cùng quy tắc tự chạy l
 | Trạng thái | localStorage `itts-admtour-state`, tách khỏi `itts-tour-state` của học viên (một máy vừa thử app vừa quản trị không lẫn). |
 | Nội dung đang sửa | Trong admin, `A.ADMIN_TOUR` đọc thẳng bản làm việc, nên Xem thử chạy ngay lời vừa gõ chưa lưu. |
 | Không chạy | Ngăn “Sửa trang này” trong app (`admin.html?embed=1`). Không tự chạy khi đang mở hộp thoại của trình soạn. |
-| Nút Hướng dẫn | `A.admTourBtn()` trên thanh `ad-top`, `A.admTourBtn(true)` trên thanh trình soạn `st-top` (nút có chữ, cùng kiểu nút Mở app / Xuất bản). |
-| Bước chỉ vào một ô cụ thể | `at: 'custom'` + `sel` là bộ chọn CSS, vd. `.ad-f:has([data-p='RULES:["demoAccount"]'])` (ô nhập có `data-p` = mã nội dung + đường dẫn). Đổi tên trường dữ liệu thì sửa bộ chọn; smoke test báo. |
+| Nút Hướng dẫn | `A.admTourBtn()` trên thanh `qtr-top`, `A.admTourBtn(true)` trên thanh trình soạn `st-top` (nút có chữ, cùng kiểu nút Mở app / Xuất bản). |
+| Bước chỉ vào một ô cụ thể | `at: 'custom'` + `sel` là bộ chọn CSS, vd. `.qtr-f:has([data-p='RULES:["demoAccount"]'])` (ô nhập có `data-p` = mã nội dung + đường dẫn). Đổi tên trường dữ liệu thì sửa bộ chọn; smoke test báo. Bộ chọn cũ còn `.ad-` (trước 16/12/2026) tự đổi sang `.qtr-` (`A.fixSel`). |
 | Sổ tay công việc | `A.ADMIN_GUIDES` (khóa nội dung `ADMIN_GUIDES`), vẽ ở trang `#/huong-dan`. `tour` = mã trang trong `A.ADMIN_TOUR_PAGES`; smoke test báo việc có Chỉ tôi làm mà trang đó không có bước nào. |
 
 **Mã chỗ chỉ** (`data-tour-at`): menu `nav` (thanh menu bên trái; trên điện thoại là nút mở menu), mỗi mục menu tự có `m-<mã mục>` (vd. `m-soan-kh`, `m-reports`, `m-publish`); thanh trên `search`, `preview`, `openapp`, `help`, thanh lưu `savebar`; Tổng quan `dash-stats`, `dash-draft`, `dash-quick`; Hướng dẫn sử dụng `gd-start`, `gd-limits`, `gd-tasks`; trang sửa `ed-add` (thanh trên bảng), `ed-row` (dòng đầu), `ed-form`, `ed-status`; trình soạn đề `st-meta`, `st-skills`; trình soạn `st-tabs`, `st-tree`, `st-strip`, `st-import`, `st-form`, `st-pv`, `st-status`, `st-errs`, `st-publish`; Phản ánh `rp-filter`, `rp-table`; Hồ sơ thi `er-filter`, `er-links`, `er-update`; Xuất bản `pub-preview`, `pub-file`, `pub-backup`.

@@ -77,7 +77,7 @@ const ADMIN_OLD = { '#/s/dash': '#/tong-quan', '#/e/VSTEP_SESSIONS/0': '#/soan/k
   /* Trang quản trị */
   for (const [r, name] of Object.entries(ADMIN)) {
     await open(BASE + 'admin.html' + r);
-    const t = await p.title(), on = await p.locator('.ad-ni.on').count();
+    const t = await p.title(), on = await p.locator('.qtr-ni.on').count();
     check(!errs.length && (!name || t.indexOf(name) === 0) && on === 1 && await p.evaluate(() => location.hash) === r, `admin ${r} · ${t}${errs.length ? ' · ' + errs.join(' | ') : ''}`); errs.length = 0;
   }
   for (const [o, n] of Object.entries(ADMIN_OLD)) {

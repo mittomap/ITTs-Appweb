@@ -9,7 +9,7 @@
   const S = (page, at, title, text, mood) => ({ page, at, title, text, mood: mood || 'ok', on: true });
   /* Chỗ cụ thể trong một trang sửa (ô nhập của một mục): bước dùng bộ chọn CSS (sel) thay cho mã chỗ chỉ */
   const C = (page, sel, title, text, mood) => ({ page, at: 'custom', sel, title, text, mood: mood || 'ok', on: true });
-  const F = (key, path) => `.ad-f:has([data-p='${key}:${JSON.stringify(path)}'])`;
+  const F = (key, path) => `.qtr-f:has([data-p='${key}:${JSON.stringify(path)}'])`;
   /* Như A.TOUR_NEW của app: trang mới tự chạy hướng dẫn kể cả khi đã bỏ qua tour chính; bước mới được thêm vào bản đã lưu */
   /* 16/12/2026 gộp admin Mentor: các bước này đã bỏ (admin không vào trực nữa), bản tour đã lưu trong admin cũng bỏ theo; bước RESET lấy lại chữ mới */
   A.ADMIN_TOUR_GONE = ['main:m-mteam', 'mentorq:mqh-zoom', 'mentorq:mqh-shift', 'mentorq:mqh-rooms', 'mentorq:mqh-room', 'mentorq:mqh-next', 'mentorq:mqh-today', 'mentorq:mqh-student', 'mentorq:mqh-note', 'mentorq:mqh-ctl', 'mentorq:mqh-dev', 'mentorq:mq-wait', 'mentorq:mq-asks'];
@@ -74,14 +74,14 @@
     C('rules', F('RULES', ['hearts']), 'Số tim', 'Số lần được sai trong một phần trước khi phải làm lại.'),
     C('rules', F('RULES', ['dailyGoal']), 'Mục tiêu XP mỗi ngày', 'Mức mặc định cho học viên mới. Học viên tự đổi trong Hồ sơ, chọn trong danh sách Lựa chọn mục tiêu XP bên dưới.'),
     C('demo', F('RULES', ['demoAccount']), 'Tài khoản mẫu', 'Bật thì người dùng hiện tại có sẵn dữ liệu demo (tiến độ, câu sai, đơn mua...) tự làm mới mỗi ngày, để giới thiệu app. Tắt khi dùng thật.', 'think'),
-    C('rules', `.ad-card:has([data-p^='RULES:["xp"'])`, 'Điểm XP từng việc', 'Mỗi câu đúng, combo, hết buổi, nộp đề... được bao nhiêu XP. Đổi ở đây là đổi cho mọi học viên.'),
+    C('rules', `.qtr-card:has([data-p^='RULES:["xp"'])`, 'Điểm XP từng việc', 'Mỗi câu đúng, combo, hết buổi, nộp đề... được bao nhiêu XP. Đổi ở đây là đổi cho mọi học viên.'),
     S('rules', 'ed-status', 'Nhớ lưu', 'Sửa xong bấm Lưu thay đổi ở thanh dưới, mở app để thử rồi xuất bản.', 'win'),
 
     /* Thanh toán */
     C('payment', F('PAYMENT', ['bankName']), 'Tài khoản nhận tiền', 'Ngân hàng, số tài khoản, tên chủ tài khoản. Điền đủ thì bước chuyển khoản có mã VietQR quét được; để trống thì app hiện thông tin liên hệ trung tâm.', 'hi'),
     C('payment', F('PAYMENT', ['refPrefix']), 'Nội dung chuyển khoản', 'Tiền tố đứng trước mã đơn (vd. TT1234) để kế toán đối soát.'),
     C('payment', F('PAYMENT', ['holdMins']), 'Thời gian giữ đơn', 'Số phút đơn chờ thanh toán trước khi tự hủy.'),
-    C('payment', `.ad-tbl-wrap[data-key="PAYMENT"]`, 'Cách thanh toán', 'Các cách hiện ở trang thanh toán. Tắt Đang dùng để ẩn một cách, mũi tên để đổi thứ tự.', 'think'),
+    C('payment', `.qtr-tbl-wrap[data-key="PAYMENT"]`, 'Cách thanh toán', 'Các cách hiện ở trang thanh toán. Tắt Đang dùng để ẩn một cách, mũi tên để đổi thứ tự.', 'think'),
 
     /* Gói & giá */
     S('plans', 'ed-row', 'Gói khóa học', 'Khóa lẻ 6 / 12 tháng cho 1 khóa (cũng là giá gia hạn), Trọn bộ cho cả lộ trình kỳ thi, Trọn bộ kèm Mentor. Bấm gói để đổi tên, giá, số tháng, quà tặng.', 'hi'),
@@ -104,10 +104,10 @@
     C('upsell', F('UPSELL', ['text']), 'Lời mời trên thẻ', 'Câu ngắn hiện trên thẻ nâng cấp ở trang Khóa học. {khoa} là các khóa đã có, {tronbo} là tên Trọn bộ, {gia} là giá phải trả.'),
 
     /* Bạn đồng hành: một bé */
-    C('buddy', `.ad-f:has([data-p$='"color"]'])`, 'Màu chính của bé', 'Màu tên và thẻ của bé trong bài học.', 'hi'),
-    C('buddy', `.ad-f:has([data-p$='"accent"]'])`, 'Màu nhấn toàn trang', 'Khi học viên chọn bé này, nút chính, mục đang chọn, liên kết đổi sang màu này. App tự chỉnh đậm nhạt cho dễ đọc; ô xem trước cho thấy màu thật sẽ dùng.'),
-    C('buddy', `.ad-f:has([data-p$='"pitch"]'])`, 'Câu tự giới thiệu', 'Câu bé nói ở màn chọn bé lần đầu vào app. Ngắn, đúng tính cách.'),
-    C('buddy', '.ad-groups', 'Câu thoại theo tình huống', 'Khi đúng, khi sai, combo, hết tim... Mỗi tình huống nhiều câu, app chọn ngẫu nhiên. Thêm câu mới bằng Thêm dòng.', 'combo'),
+    C('buddy', `.qtr-f:has([data-p$='"color"]'])`, 'Màu chính của bé', 'Màu tên và thẻ của bé trong bài học.', 'hi'),
+    C('buddy', `.qtr-f:has([data-p$='"accent"]'])`, 'Màu nhấn toàn trang', 'Khi học viên chọn bé này, nút chính, mục đang chọn, liên kết đổi sang màu này. App tự chỉnh đậm nhạt cho dễ đọc; ô xem trước cho thấy màu thật sẽ dùng.'),
+    C('buddy', `.qtr-f:has([data-p$='"pitch"]'])`, 'Câu tự giới thiệu', 'Câu bé nói ở màn chọn bé lần đầu vào app. Ngắn, đúng tính cách.'),
+    C('buddy', '.qtr-groups', 'Câu thoại theo tình huống', 'Khi đúng, khi sai, combo, hết tim... Mỗi tình huống nhiều câu, app chọn ngẫu nhiên. Thêm câu mới bằng Thêm dòng.', 'combo'),
 
     /* Lịch thi */
     S('examsessions', 'ed-row', 'Các đợt thi', 'Học viên chọn đợt thi ở đây khi đăng ký. Ngày dạng năm-tháng-ngày (2027-01-16). Đợt đã qua ngày thi tự ẩn với học viên.', 'hi'),

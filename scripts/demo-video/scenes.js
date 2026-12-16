@@ -182,7 +182,7 @@ module.exports.list = [
     await D.zoomOut(0.2);
     await D.click('a:has-text("Phản ánh của học viên")', 1);
     await D.cap('Phản ánh|Phản ánh học viên vừa gửi hiện ở đây, bấm Sửa nội dung để mở đúng chỗ cần sửa');
-    await D.zoom('table, .ad-tbl', 1.35, 3.2);
+    await D.zoom('table, .qtr-tbl', 1.35, 3.2);
     await D.zoomOut(0.2);
     await D.click('a:has-text("Câu học viên hay vấp")', 1);
     await D.cap('Xem lại|Câu học viên hay vấp: hoạt động học viên làm lâu bất thường hoặc hay sai, để sửa đề, thêm gợi ý');

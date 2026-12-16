@@ -4,6 +4,8 @@
      Số trên ảnh khớp với dòng giải thích theo ô "chỗ chỉ" của dòng đó, nên đổi thứ tự hay sửa lời không làm lệch số.
    - A.gbHtml(opt) dựng trang; opt: { books: mã các cuốn được xem, book, page, href(book, page), open(page) }. */
 (function (A) {
+  /* Chỗ đánh số lưu trước 16/12/2026 còn tiền tố ad- (nay qtr-, docs/10 mục 15) */
+  const mk = (at) => (typeof at === 'string' ? at.replace(/\bad-(?=[a-zA-Z0-9])/g, 'qtr-') : at);
   const esc = A.esc, ic = A.icon;
   const GB = () => ({ books: Array.isArray(A.GUIDEBOOK_BOOKS) ? A.GUIDEBOOK_BOOKS : [], pages: Array.isArray(A.GUIDEBOOK) ? A.GUIDEBOOK : [] });
   const fill = (s) => String(s == null ? '' : s).replace(/\{pct\}/g, (A.RULES || {}).unlockPct || 90).replace(/\{be\}/g, A.bName ? A.bName() : 'Bé Cam');
@@ -21,7 +23,7 @@
   const IMG = () => window.ITTS_GB_IMG || '';
 
   const fig = (f, p, its) => {
-    const marks = its.map((it) => it.at && f.marks && f.marks[it.at] ? { n: it.n, r: f.marks[it.at] } : null).filter(Boolean);
+    const marks = its.map((it) => it.at && f.marks && f.marks[mk(it.at)] ? { n: it.n, r: f.marks[mk(it.at)] } : null).filter(Boolean);
     return `<figure class="gb-fig ${f.vp === 'm' ? 'm' : 'd'}" style="--ar:${(f.w / f.h).toFixed(3)}${f.vp !== 'm' && f.w < 900 ? `;max-width:${f.w}px` : ''}"><div class="gb-shot" title="Bấm để phóng to">
       <img src="${esc(IMG() + f.img)}" alt="Ảnh màn hình: ${esc(fill(p.title))}" loading="lazy" width="${f.w}" height="${f.h}">
       ${marks.map((m) => `<span class="gb-mk${m.r[2] * m.r[3] > 1800 ? ' big' : ''}" data-gbn="${m.n}" style="left:${m.r[0]}%;top:${m.r[1]}%;width:${m.r[2]}%;height:${m.r[3]}%"></span>`).join('')}
@@ -34,9 +36,9 @@
   const body = (p) => {
     const its = items(p), S = shots(p), groups = [];
     S.forEach((f) => { if (f.vp === 'm' && groups.length) groups[groups.length - 1].push(f); else groups.push([f]); });
-    const inG = (g, it) => it.at && g.some((f) => f.marks && f.marks[it.at]);
+    const inG = (g, it) => it.at && g.some((f) => f.marks && f.marks[mk(it.at)]);
     const home = (it) => { const k = groups.findIndex((g) => inG(g, it)); return k < 0 ? groups.length - 1 : k; };
-    const has = (it) => S.some((f) => it.at && f.marks && f.marks[it.at]);
+    const has = (it) => S.some((f) => it.at && f.marks && f.marks[mk(it.at)]);
     if (!groups.length) return `<p class="gb-noshot">${ic.image(18)}<span>Trang này chưa có ảnh chụp.</span></p><ol class="gb-items">${its.map((it) => li(it, false)).join('')}</ol>`;
     return groups.map((g, gi) => { const mine = its.filter((it) => home(it) === gi);
       return `<div class="gb-grp"><div class="gb-figs${g.length > 1 ? ' two' : ''}">${g.map((f) => fig(f, p, its)).join('')}</div>${mine.length ? `<ol class="gb-items">${mine.map((it) => li(it, has(it))).join('')}</ol>` : ''}</div>`; }).join('');

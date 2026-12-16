@@ -162,3 +162,5 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 - Thẻ Hôm nay ở Điều hành buổi (16/12/2026) lấy các lượt đã xong trong ngày của phòng đang trực từ `list` + `hist` mà máy chủ trả về. Bản chính thức: máy chủ trả đủ lượt trong ngày của chính Mentor đó (kể cả khi đổi phòng giữa ca), và cho Mentor sửa ghi chú lượt cũ có kiểm quyền (chỉ người đã gặp hoặc quản trị).
 
 - **Màn gọi video Điều hành buổi (16/12/2026):** khi nối Zoom thật, kiểm tra khung Zoom nhúng (`#mq-zslot`) phủ kín màn chờ `.mqh-zcall` (màn chờ nằm dưới, `z-index` 0) ở cả máy tính và điện thoại; phía học viên kiểm tra `.mq-zheld` (đang kết nối, đang chờ cho vào) hiện ảnh tròn có vòng sóng. Chưa có trạng thái riêng cho "camera học viên tắt" hay "học viên rời phòng" trong khung: hiện do Zoom tự hiện.
+
+- **Tiện ích chặn quảng cáo (16/12/2026):** admin, Cổng Mentor đã đổi tiền tố class sang `qtr-` (docs/10 mục 15). Vài tháng một lần chạy `node scripts/adblock-lists.js` để cập nhật danh sách quy tắc rồi chạy smoke test; class mới không đặt tên bắt đầu bằng ad-, ads, banner, sponsor, popup-ad. Nếu sau này đặt quảng cáo, khuyến mãi thật trong app, tránh cả tên như `promo-banner`.

@@ -105,12 +105,12 @@
   const AT = () => (MP ? A.MENTOR_TOUR_AT : ADM ? A.ADMIN_TOUR_AT : A.TOUR_AT) || {};
   const PAGES = () => (MP ? A.MENTOR_TOUR_PAGES : ADM ? A.ADMIN_TOUR_PAGES : A.TOUR_PAGES) || {};
   const DATA = () => (MP ? A.MENTOR_TOUR : ADM ? A.ADMIN_TOUR : A.TOUR);
-  const HOME = ADM ? 'main' : 'home', BAR = ADM ? '.ad-top,.st-top' : '.topbar,.l-top,.exam-bar'; /* thanh dính trên cùng (buổi học, phòng thi có thanh riêng) */
+  const HOME = ADM ? 'main' : 'home', BAR = ADM ? '.qtr-top,.st-top' : '.topbar,.l-top,.exam-bar'; /* thanh dính trên cùng (buổi học, phòng thi có thanh riêng) */
 
   const SEEN = 'itts-tour-seen';
   const HELP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.3h.01"/></svg>';
   /* Nút dấu hỏi trên thanh trên cùng của trang quản trị: st = thanh của trình soạn */
-  A.admTourBtn = (st) => `<button type="button" class="${st ? 'st-btn ghost' : 'ad-btn ghost'}" data-tour-open data-tour-at="help" title="Xem lại hướng dẫn của trang này" aria-label="Xem lại hướng dẫn" aria-haspopup="dialog">${HELP}${st ? '<span class="st-bl"> Hướng dẫn</span>' : ' Hướng dẫn'}</button>`;
+  A.admTourBtn = (st) => `<button type="button" class="${st ? 'st-btn ghost' : 'qtr-btn ghost'}" data-tour-open data-tour-at="help" title="Xem lại hướng dẫn của trang này" aria-label="Xem lại hướng dẫn" aria-haspopup="dialog">${HELP}${st ? '<span class="st-bl"> Hướng dẫn</span>' : ' Hướng dẫn'}</button>`;
   A.tourBtn = () => `<button type="button" class="chip-stat chip-btn chip-help" data-tour-open data-tour-at="help" title="Hướng dẫn dùng app" aria-label="Xem hướng dẫn dùng app" aria-haspopup="dialog">${A.icon && A.icon.help ? A.icon.help(18) : HELP}</button>`;
 
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -125,9 +125,12 @@
   const STATE = MP ? 'itts-mptour-state' : ADM ? 'itts-admtour-state' : 'itts-tour-state';
   const stGet = () => { let o = {}; try { o = JSON.parse(localStorage.getItem(STATE) || '{}') || {}; } catch (e) { o = {}; } o.pages = o.pages || {};
     if (!ADM && localStorage.getItem(SEEN) === '1' && !o.pages.home) o.pages.home = { done: 1, ids: steps('home').map(sid) }; /* bản đầu chỉ lưu cờ đã xem */
+    Object.values(o.pages).forEach((v) => { if (v && Array.isArray(v.ids)) v.ids = v.ids.map(fixSel); }); /* trạng thái đã xem lưu theo bộ chọn cũ */
     return o; };
   const stSet = (o) => { try { localStorage.setItem(STATE, JSON.stringify(o)); } catch (e) { /* bộ nhớ đầy */ } };
-  const sid = (s) => (s.page || HOME) + ':' + (s.sel || s.at);
+  /* Bộ chọn lưu từ trước 16/12/2026 còn tiền tố cũ ad- (đã đổi sang qtr- vì tiện ích chặn quảng cáo ẩn ad-, docs/10 mục 15): tự đổi khi dùng */
+  const fixSel = A.fixSel = (q) => (typeof q === 'string' ? q.replace(/\bad-(?=[a-zA-Z0-9])/g, 'qtr-') : q);
+  const sid = (s) => (s.page || HOME) + ':' + (fixSel(s.sel) || s.at);
 
   const shown = (el) => {
     if (!el || !el.getClientRects().length) return false;
@@ -135,7 +138,7 @@
     return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && +cs.opacity !== 0;
   };
   /* Bước chọn trên app bằng chế độ "chỉ vào để thêm bước" (at: 'custom') lưu bộ chọn CSS trong sel */
-  const tgt = (s) => { if (s.sel) { let els = []; try { els = [...document.querySelectorAll(s.sel)].filter(shown); } catch (e) { /* bộ chọn hỏng */ } return els.slice(0, 1); } return targets(s.at); };
+  const tgt = (s) => { if (s.sel) { let els = []; try { els = [...document.querySelectorAll(fixSel(s.sel))].filter(shown); } catch (e) { /* bộ chọn hỏng */ } return els.slice(0, 1); } return targets(s.at); };
   const targets = (at) => {
     const T = AT()[at]; if (!T || at === 'center') return [];
     if (ADM && A.admReveal) A.admReveal(at); /* mục menu nằm trong nhóm đang đóng: mở nhóm */

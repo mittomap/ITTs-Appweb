@@ -249,7 +249,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
       for (const r of ['', '#/tong-quan', '#/phan-anh', '#/khoa-hoc', '#/dang-ky-thi', '#/s/dash', '#/e/COURSES', '#/toc-do-hoc', '#/hang-cho-mentor', '#/khung-gio-mentor']) {
         await p.goto('about:blank'); await p.goto(ORIGIN + page + r); await p.waitForTimeout(400);
-        const len = (await p.locator('#admin').innerText()).length, crash = await p.locator('.ad-crash').count();
+        const len = (await p.locator('#admin').innerText()).length, crash = await p.locator('.qtr-crash').count();
         check(!errs.length && !crash && len > 200, `admin ${page}${r}: ${len} ký tự${crash ? ', hiện bảng lỗi' : ''}${errs.length ? ': ' + errs.join(' | ') : ''}`); errs.length = 0;
       }
       await p.close();
@@ -265,7 +265,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       await p.addInitScript((d) => { if (location.protocol !== 'about:' && !localStorage.getItem('itts-smoke-old')) { localStorage.setItem('itts-admin-draft', d); localStorage.setItem('itts-smoke-old', '1'); sessionStorage.setItem('itts-adm-nav', 'Hướng dẫn & trợ giúp'); } }, OLD);
       for (const r of ['', '#/module', '#/khoa-hoc/vstep-b1', '#/goi-app', '#/huong-dan-quan-tri', '#/hang-cho-mentor', '#/khung-gio-mentor', '#/xuat-ban']) {
         await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html' + r); await p.waitForTimeout(500);
-        const len = (await p.locator('#admin').innerText()).length, crash = await p.locator('.ad-crash').count();
+        const len = (await p.locator('#admin').innerText()).length, crash = await p.locator('.qtr-crash').count();
         check(!errs.length && !crash && len > 200, `admin với bản nháp cũ 15/12 ${vp.width}px ${r || '/'}: ${len} ký tự${crash ? ', hiện bảng lỗi' : ''}${errs.length ? ': ' + errs.join(' | ') : ''}`); errs.length = 0;
       }
       await ctx.close();
@@ -290,7 +290,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     /* Mentor › Đang trực (từ 16/12/2026 admin chỉ theo dõi, Mentor điều hành ở Cổng Mentor): có bảng phòng, không còn nút Vào trực; menu chỉ một mục Mentor có 3 thẻ */
     {
       await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html#/hang-cho-mentor'); await p.waitForTimeout(700);
-      const w = await p.evaluate(() => ({ rooms: !!document.querySelector('[data-tour-at="mq-rooms"]'), go: !!document.querySelector('[data-a="mqgo"], #mq-by'), tabs: [...document.querySelectorAll('.ad-tabs a')].map((a) => a.textContent.trim()).join('|'), on: (document.querySelector('.ad-ni.on span') || {}).textContent }));
+      const w = await p.evaluate(() => ({ rooms: !!document.querySelector('[data-tour-at="mq-rooms"]'), go: !!document.querySelector('[data-a="mqgo"], #mq-by'), tabs: [...document.querySelectorAll('.qtr-tabs a')].map((a) => a.textContent.trim()).join('|'), on: (document.querySelector('.qtr-ni.on span') || {}).textContent }));
       check(w.rooms && !w.go, 'Mentor › Đang trực: có bảng phòng, không còn Vào trực ở admin');
       check(w.tabs === 'Đang trực|Tài khoản|Khung giờ & phòng' && w.on === 'Mentor', `Mentor: một mục menu, 3 thẻ (${w.tabs}, menu sáng: ${w.on})`);
       const said = await p.evaluate(() => { try { window.App.mq.say('kiểm tra'); return 'ok'; } catch (e) { return e.message; } });
@@ -300,7 +300,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     const badG = await p.evaluate(() => (window.App.ADMIN_GUIDES || []).filter((g) => g.on !== false && g.tour && !(window.App.ADMIN_TOUR || []).some((s) => s.page === g.tour && s.on !== false)).map((g) => g.title));
     check(!badG.length, 'sổ tay công việc: việc nào có Chỉ tôi làm cũng có hướng dẫn' + (badG.length ? ', thiếu: ' + badG.join(', ') : ''));
     await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html#/xuat-ban'); await p.waitForTimeout(400);
-    await p.click('.ad-top [data-tour-open]'); await p.waitForTimeout(700);
+    await p.click('.qtr-top [data-tour-open]'); await p.waitForTimeout(700);
     check(/Bước 1\/3/.test(await p.locator('.tour-card').innerText()), 'hướng dẫn admin: nút dấu hỏi trên thanh trên mở hướng dẫn của trang đang xem');
     await p.keyboard.press('Escape'); await p.waitForTimeout(400);
     await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html?tour=main#/tong-quan'); await p.waitForTimeout(1500);
@@ -350,6 +350,39 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.waitForTimeout(5600);
     check(await p.locator('#mp-code').count() === 1, `${vp.width}px Cổng Mentor: máy chủ chậm vẫn hiện ô nhập mã sau 6 giây`);
     await p.close();
+  }
+  /* Tiện ích chặn quảng cáo (docs/10 mục 15; lỗi 16/12/2026: AdBlock, uBlock ẩn mọi class/id ad-..., mất nút Đăng nhập, trang trắng).
+     1) Mã nguồn không đặt class/id bằng chữ mà bộ lọc hay bắt (ad-, ad_, ads, advert, banner, sponsor, popup-ad...).
+     2) Nạp quy tắc ẩn chung của EasyList, ABPVN, AdGuard, Fanboy Annoyance, uBlock (scripts/fixtures/adblock-generic.txt, làm mới: node scripts/adblock-lists.js)
+        vào app học, trang quản trị, Cổng Mentor ở máy tính và điện thoại: không phần tử đang hiện nào bị quy tắc nào bắt. */
+  {
+    const BAD = /^(ad|ads|adv|advert\w*|ad[-_]\w+|ads[-_]\w+|banner\w*|[\w-]*[-_]ad[-_][\w-]*|[\w-]*[-_]ads?|sponsor\w*|popup[-_]?ad\w*|adbox|adslot|adunit)$/i;
+    const bad = [];
+    const walk = (q) => { const f = path.basename(q); if (fs.statSync(q).isDirectory()) { fs.readdirSync(q).forEach((x) => walk(path.join(q, x))); return; } if (!/\.(js|css|html)$/.test(f)) return;
+      const t = fs.readFileSync(q, 'utf8');
+      for (const m of t.matchAll(/class(?:Name)?\s*=\s*\\?["'`]([^"'`\\]*)/g)) m[1].split(/\s+/).forEach((c) => { if (BAD.test(c)) bad.push(path.relative(ROOT, q) + ': class ' + c); });
+      for (const m of t.matchAll(/\bid\s*=\s*\\?["'`]([\w-]+)/g)) if (BAD.test(m[1])) bad.push(path.relative(ROOT, q) + ': id ' + m[1]);
+      for (const m of t.matchAll(/(?:^|[\s,{}>+~(])[.#]([a-zA-Z][\w-]*)/g)) if (/\.css$/.test(f) && BAD.test(m[1])) bad.push(path.relative(ROOT, q) + ': css ' + m[1]);
+      /* Tên ghép trong code (`${c ? 'ad-x' : ''}`, cls + ' ad-x'...): mọi chuỗi ad-/ad_ đứng sau dấu nháy, khoảng trắng, . hay # */
+      for (const m of t.matchAll(/(?<=["'`\s.#])(ad[-_][a-zA-Z0-9][\w-]*)/g)) bad.push(path.relative(ROOT, q) + ': chuỗi ' + m[1]);
+      for (const m of t.matchAll(/classList\.(?:add|toggle)\(\s*["'`]([\w-]+)/g)) if (BAD.test(m[1])) bad.push(path.relative(ROOT, q) + ': classList ' + m[1]); };
+    ['src', 'admin.html', 'dev.html', 'mentor.html'].forEach((x) => walk(path.join(ROOT, x)));
+    check(!bad.length, `mã nguồn không đặt class/id dễ bị tiện ích chặn quảng cáo ẩn${bad.length ? ': ' + [...new Set(bad)].slice(0, 12).join(' | ') : ''}`);
+    const SELS = fs.readFileSync(path.join(__dirname, 'fixtures', 'adblock-generic.txt'), 'utf8').split('\n').filter(Boolean);
+    const PAGES = ['index.html#/', 'index.html#/khoa-hoc', 'index.html#/khoa-hoc/vstep-b1/buoi-1', 'index.html#/luyen-tap', 'index.html#/thi-thu', 'index.html#/ho-so', 'index.html#/thanh-toan', 'index.html?tour=main#/',
+      'admin.html', 'admin.html#/khoa-hoc', 'admin.html#/e/COURSES', 'admin.html#/toc-do-hoc', 'admin.html#/hang-cho-mentor', 'admin.html#/khung-gio-mentor', 'admin.html#/goi-app', 'admin.html#/xuat-ban', 'admin.html?tour=main#/tong-quan', 'admin.html#/soan', 'mentor.html', 'mentor.html?tour=main'];
+    for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+      const p = await b.newPage({ viewport: vp }); await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' }));
+      const hit = [];
+      for (const pg of PAGES) { await p.goto('about:blank'); await p.goto(ORIGIN + pg); await p.waitForTimeout(900);
+        (await p.evaluate((sels) => { const out = []; for (const s of sels) { let n; try { n = document.querySelectorAll(s); } catch (e) { continue; }
+          for (const e of n) if (e.getClientRects().length) out.push(s + ' (' + ((e.getAttribute('class') || e.id || e.tagName) + '').slice(0, 30) + ')'); } return out; }, SELS)).forEach((x) => hit.push(pg + ' ' + x)); }
+      /* Màn đăng nhập Cổng Mentor (máy chủ không trả lời) */
+      await p.unroute(/script\.google\.com/); await p.route(/script\.google\.com/, () => {}); await p.goto('about:blank'); await p.goto(ORIGIN + 'mentor.html'); await p.waitForTimeout(1500);
+      (await p.evaluate((sels) => sels.filter((s) => { try { return [...document.querySelectorAll(s)].some((e) => e.getClientRects().length); } catch (e) { return false; } }), SELS)).forEach((x) => hit.push('mentor.html (đăng nhập) ' + x));
+      check(!hit.length, `${vp.width}px không phần tử nào bị tiện ích chặn quảng cáo ẩn (${SELS.length} quy tắc, ${PAGES.length + 1} trang)${hit.length ? ': ' + hit.slice(0, 10).join(' | ') : ''}`);
+      await p.close();
+    }
   }
   await b.close(); console.log(fail ? `${fail} failed` : 'all passed'); process.exit(fail ? 1 : 0);
 })();

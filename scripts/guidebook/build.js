@@ -28,7 +28,7 @@ function findAt(spec) {
   let el = null;
   if (/^text:/.test(spec)) el = byText(spec.slice(5));
   else if (/^box:/.test(spec)) { const t = byText(spec.slice(4)); el = t && t.closest('.sess-row, .card, .dlg, article, li, section, [class*="card"], [class*="-item"], .tour-card, aside'); }
-  else if (/^css:/.test(spec)) { try { el = [...document.querySelectorAll(spec.slice(4))].find(vis) || null; } catch (e) { el = null; } }
+  else if (/^css:/.test(spec)) { try { el = [...document.querySelectorAll(spec.slice(4).replace(/\bad-(?=[a-zA-Z0-9])/g, 'qtr-'))].find(vis) || null; } catch (e) { el = null; } }
   else el = [...document.querySelectorAll(`[data-tour-at="${spec}"]`)].find(vis) || null;
   return el;
 }

@@ -373,8 +373,8 @@
     backFree: () => { if (!A.store) return; const st = A.store.get(); st.mentorFree = Math.max(0, (+st.mentorFree || 0) - 1); A.store.save(); },
     /* Ngữ cảnh câu hỏi gửi từ bài học (chỗ học, câu, đáp án học viên chọn): một dòng dùng chung cho app và admin */
     /* Phía mentor: học viên không ghi câu hỏi thì hiện nhãn trung tính (MQ_TEXT noQ), không hiện câu mặc định như thể học viên tự viết */
-    qHTML: (t, n) => { const v = String(t || '').trim(); if (!v || v === tx('noText') || v === TX0.noText || v === 'Em hỏi trực tiếp khi vào phòng.') return `<span class="ad-mute mq-noq">${A.esc(tx('noQ'))}</span>`; return A.esc(n ? v.slice(0, n) : v); },
-    ctxHTML: (c, cls) => (c && (c.where || c.q) ? `<span class="mq-ctx${cls ? ' ' + cls : ''}"><b>${A.esc(c.where || '')}</b>${c.q ? `<span>“${A.esc(String(c.q).trim().replace(/^["“”'‘’]+|["“”'‘’]+$/g, ''))}”</span>` : ''}${c.mine ? `<span>${cls === 'ad' ? 'Học viên chọn' : A.esc(tx('ctxMine'))}: <b>${A.esc(c.mine)}</b>${c.right ? ` · ${A.esc(tx('ctxRight'))}: <b>${A.esc(c.right)}</b>` : ''}</span>` : ''}</span>` : ''),
+    qHTML: (t, n) => { const v = String(t || '').trim(); if (!v || v === tx('noText') || v === TX0.noText || v === 'Em hỏi trực tiếp khi vào phòng.') return `<span class="qtr-mute mq-noq">${A.esc(tx('noQ'))}</span>`; return A.esc(n ? v.slice(0, n) : v); },
+    ctxHTML: (c, cls) => (c && (c.where || c.q) ? `<span class="mq-ctx${cls ? ' ' + cls : ''}"><b>${A.esc(c.where || '')}</b>${c.q ? `<span>“${A.esc(String(c.q).trim().replace(/^["“”'‘’]+|["“”'‘’]+$/g, ''))}”</span>` : ''}${c.mine ? `<span>${cls === 'qtr' ? 'Học viên chọn' : A.esc(tx('ctxMine'))}: <b>${A.esc(c.mine)}</b>${c.right ? ` · ${A.esc(tx('ctxRight'))}: <b>${A.esc(c.right)}</b>` : ''}</span>` : ''}</span>` : ''),
     edit: (id, q) => both((d) => { const e = d.list.find((x) => x.id === id); if (e) Object.assign(e, { skill: q.skill, text: q.text, files: q.files || e.files }); return e; }, 'edit', { id, skill: q.skill, text: q.text, files: q.files || [] }),
     leave: (id) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && ['wait', 'call'].includes(e.status)) { e.status = 'left'; e.endAt = Date.now(); e.endWhy = 'self'; } return e; }, 'leave', { id }),
     /* Mentor theo buổi tính theo NGÀY: lượt vào phòng đầu tiên trong ngày (Zoom báo đã vào phòng, hoặc học viên mở app Zoom trên điện thoại)
@@ -478,7 +478,7 @@
           if (zc !== c0 || !el.isConnected) { if (bar) bar.remove(); clearInterval(T); return; }
           if (need()) {
             if (!bar) { bar = document.createElement('div'); bar.className = 'mq-snd'; bar.setAttribute('role', 'alert'); bar.setAttribute('data-keep', '');
-              bar.innerHTML = `<span class="mq-snd-ic">${A.icon.volume ? A.icon.volume(20) : ''}</span><span class="mq-snd-tx">${A.esc(tx('zSound'))}</span><button type="button" class="${ADM ? 'ad-btn pri' : 'btn b-r'}">${A.esc(tx('zSoundBtn'))}</button>`;
+              bar.innerHTML = `<span class="mq-snd-ic">${A.icon.volume ? A.icon.volume(20) : ''}</span><span class="mq-snd-tx">${A.esc(tx('zSound'))}</span><button type="button" class="${ADM ? 'qtr-btn pri' : 'btn b-r'}">${A.esc(tx('zSoundBtn'))}</button>`;
               bar.querySelector('button').addEventListener('click', () => { unlock(el); setTimeout(tick, 600); if (!ADM && cfg().autoAV !== false) setTimeout(() => { if (zc === c0) setAV(c0, el, true); }, 1500); }); }
             if (bar.nextSibling !== el && el.parentNode) el.parentNode.insertBefore(bar, el);
           } else if (bar) { bar.remove(); bar = null; }

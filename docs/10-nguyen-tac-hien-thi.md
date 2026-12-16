@@ -115,7 +115,7 @@ Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không 
     - `.sq.cur`
     - `.filters button[aria-pressed=true]`, `.ws-chip[aria-pressed]`, `.pg-ctabs`
     - `.mq-call`, `.mq-callbar`, `.dlg-mqcall`
-  - admin.css: `.ad-chip[aria-pressed]` (chip đang chọn viền đỏ, dùng ở nhiều trang admin).
+  - admin.css: `.qtr-chip[aria-pressed]` (chip đang chọn viền đỏ, dùng ở nhiều trang admin).
   - Đã bỏ (16/12/2026):
     - thẻ hồ sơ và thẻ ghi chú ở Điều hành buổi;
     - dòng Hôm nay đang chọn;
@@ -160,4 +160,7 @@ Anh mở Quản trị web ở tab thường không thấy nút Đăng nhập, tr
 - Giao diện mới **không đặt class/id** bắt đầu bằng các chữ trên. Admin dùng chung bộ khung tiền tố `ad-` thì **bản đăng phải đổi tiền tố** lúc build (web giới thiệu: `scripts/build.js` đổi `ad-` thành `qt-`, gộp thành `trang.css`, `trang.js`; mã nguồn giữ `ad-` để đồng bộ với app).
 - Trang quản trị có "canh gác" (`assets/admin/canh-gac.js` ở web): trang trắng 3 giây hoặc đứng ở màn chờ 10 giây thì hiện khung nói lỗi gì, nút xóa dữ liệu cũ trên máy và tải lại; lỗi mã trong 4 giây đầu thì tự xóa dữ liệu cũ, tải lại một lần.
 - Kiểm tự động có một lượt giả lập tiện ích chặn quảng cáo ở máy tính 1150px và điện thoại 390px (web: `scripts/kiem-tra-web-that.js`, chạy sau mỗi lần đăng).
-- **Còn phải làm:** admin app, Cổng Mentor, tour của app vẫn dùng `ad-` trên bản đăng: cần đổi tiền tố tương tự (đã báo điều phối).
+- **App (16/12/2026, đã làm):** trang quản trị, Cổng Mentor, tour và sổ tay bằng ảnh đổi hẳn tiền tố trong mã nguồn từ `ad-` sang `qtr-` (body `class="qtr"`). Không dùng `qt-` vì app đã dùng `qt-` cho dạng câu hỏi (`src/js/qt.js`). Trước khi đổi, bật bộ lọc thì trang quản trị và Cổng Mentor trắng trơn; app học viên không dính.
+- Dữ liệu đã lưu trước ngày đổi (bước tour chỉ vào chỗ cụ thể `sel: '.ad-f:has(...)'`, chỗ đánh số `css:.ad-...` trong sổ tay ảnh, trạng thái đã xem tour) tự đổi sang `qtr-` khi dùng (`A.fixSel` trong `src/js/tour.js`, `mk()` trong `src/js/guidebook.js`, `scripts/guidebook/build.js`). Không cần sửa hay xóa nháp.
+- Kiểm tự động của app (`scripts/smoke-test.js`, mục cuối): (1) quét mã nguồn, báo mọi class/id hay chuỗi bắt đầu bằng `ad-`, `ad_`, `ads`, `advert`, `banner`, `sponsor`...; (2) nạp 14.644 quy tắc ẩn chung của EasyList, ABPVN, AdGuard Base, Fanboy Annoyance, uBlock (`scripts/fixtures/adblock-generic.txt`) vào 20 trang app học, quản trị, Cổng Mentor (cả màn đăng nhập) ở 1280px và 390px: không phần tử đang hiện nào được trúng quy tắc. Làm mới danh sách: `node scripts/adblock-lists.js` (vài tháng một lần).
+- Web giới thiệu vẫn giữ `ad-` trong mã nguồn và đổi sang `qt-` lúc build; chép CSS/JS admin giữa hai repo thì đổi tiền tố tương ứng (`ad-`/`qt-` bên web, `qtr-` bên app).

@@ -372,23 +372,23 @@
         ], 'Muốn ngừng một mã thì tắt chứ không xóa, để còn tra đơn cũ.', '#/ma-gioi-thieu'),
       P(Q, 'Bán hàng', 'uu-dai', 'Đổi gợi ý và thẻ nâng lên Trọn bộ',
         'Mời học viên có khóa lẻ nâng lên Trọn bộ (chỉ trả phần chênh lệch), và gợi ý khóa nên học.', [
-          I('Giảm thêm', 'Số tiền giảm thêm khi nâng cấp trong thời hạn. 0 là không giảm thêm, thẻ không có đồng hồ.', 'css:.ad-f:has([data-p=\'UPSELL:["off"]\'])'),
-          I('Đồng hồ đếm ngược', 'Số giờ của phần giảm thêm, tính từ lần đầu học viên thấy thẻ; hoặc ngày kết thúc chung.', 'css:.ad-f:has([data-p=\'UPSELL:["hours"]\'])'),
-          I('Khóa gợi ý', 'Để trống là tự theo lộ trình; điền mã khóa để trung tâm tự chọn.', 'css:.ad-f:has([data-p=\'UPSELL:["reco"]\'])')
+          I('Giảm thêm', 'Số tiền giảm thêm khi nâng cấp trong thời hạn. 0 là không giảm thêm, thẻ không có đồng hồ.', 'css:.qtr-f:has([data-p=\'UPSELL:["off"]\'])'),
+          I('Đồng hồ đếm ngược', 'Số giờ của phần giảm thêm, tính từ lần đầu học viên thấy thẻ; hoặc ngày kết thúc chung.', 'css:.qtr-f:has([data-p=\'UPSELL:["hours"]\'])'),
+          I('Khóa gợi ý', 'Để trống là tự theo lộ trình; điền mã khóa để trung tâm tự chọn.', 'css:.qtr-f:has([data-p=\'UPSELL:["reco"]\'])')
         ], 'Tắt Đang mời nâng cấp để tạm ẩn thẻ.', '#/uu-dai-khoa-them'),
       P(Q, 'Bán hàng', 'tai-khoan-nhan-tien', 'Cài tài khoản nhận tiền',
         'Trước khi mở bán thật.', [
-          I('Tài khoản nhận tiền', 'Ngân hàng, số tài khoản, chủ tài khoản: điền đủ thì app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'css:.ad-f:has([data-p=\'PAYMENT:["bankName"]\'])'),
-          I('Nội dung chuyển khoản', 'Tiền tố trước mã đơn để kế toán đối soát.', 'css:.ad-f:has([data-p=\'PAYMENT:["refPrefix"]\'])'),
-          I('Giữ đơn', 'Số phút đơn chờ thanh toán trước khi tự hủy.', 'css:.ad-f:has([data-p=\'PAYMENT:["holdMins"]\'])'),
-          I('Cách thanh toán', 'Tắt Đang dùng để ẩn một cách, mũi tên để đổi thứ tự.', 'css:.ad-tbl-wrap[data-key="PAYMENT"]')
+          I('Tài khoản nhận tiền', 'Ngân hàng, số tài khoản, chủ tài khoản: điền đủ thì app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'css:.qtr-f:has([data-p=\'PAYMENT:["bankName"]\'])'),
+          I('Nội dung chuyển khoản', 'Tiền tố trước mã đơn để kế toán đối soát.', 'css:.qtr-f:has([data-p=\'PAYMENT:["refPrefix"]\'])'),
+          I('Giữ đơn', 'Số phút đơn chờ thanh toán trước khi tự hủy.', 'css:.qtr-f:has([data-p=\'PAYMENT:["holdMins"]\'])'),
+          I('Cách thanh toán', 'Tắt Đang dùng để ẩn một cách, mũi tên để đổi thứ tự.', 'css:.qtr-tbl-wrap[data-key="PAYMENT"]')
         ], 'Lưu, xuất bản, rồi thử một đơn trên app.', '#/thanh-toan'),
 
       P(Q, 'Học viên và kỳ thi', 'phan-anh', 'Xử lý phản ánh của học viên',
         'Mỗi ngày, khi menu Phản ánh có số đỏ.', [
           I('Lọc theo trạng thái', 'Mặc định hiện phản ánh Mới.', 'rp-filter'),
           I('Bảng phản ánh', 'Chỗ học viên gặp lỗi và lời mô tả. Sửa nội dung mở đúng câu trong trình soạn.', 'rp-table'),
-          I('Đổi trạng thái', 'Sửa xong chọn Đã sửa; phản ánh không đúng thì Bỏ qua.', 'css:.ad-tbl select, td select')
+          I('Đổi trạng thái', 'Sửa xong chọn Đã sửa; phản ánh không đúng thì Bỏ qua.', 'css:.qtr-tbl select, td select')
         ], 'Nhớ xuất bản để học viên thấy bản đã sửa.', '#/phan-anh'),
       P(Q, 'Học viên và kỳ thi', 'ho-so-thi', 'Xử lý hồ sơ đăng ký thi',
         'Khi học viên gửi hồ sơ trong app (menu có số đỏ).', [
@@ -440,15 +440,15 @@
         ], 'Sửa xong bấm Lưu rồi Xuất bản như nội dung khác. Đang ở app, bật Sửa trực tiếp tại giao diện rồi bấm Sửa trên hộp hỏi cũng mở đúng mục này.', '#/khung-gio-mentor'),
       P(Q, 'Học viên và kỳ thi', 'cau-nen-sua', 'Tìm câu nên sửa',
         'Hằng tuần, để nâng chất lượng bài: câu học viên làm lâu bất thường hoặc hay sai.', [
-          I('Bảng câu nên xem lại', 'Mỗi dòng kèm Nhận xét gợi ý nên sửa gì; bấm Sửa nội dung để mở đúng câu.', 'css:.ad-card table, table'),
+          I('Bảng câu nên xem lại', 'Mỗi dòng kèm Nhận xét gợi ý nên sửa gì; bấm Sửa nội dung để mở đúng câu.', 'css:.qtr-card table, table'),
           I('Số liệu mẫu', 'Chưa đủ số liệu thật thì bảng dùng số liệu mẫu và có nhãn ghi rõ.', '')
         ], '', '#/noi-dung-can-xem-lai'),
 
       P(Q, 'Cài đặt', 'quy-tac-hoc', 'Đổi quy tắc học, điểm XP, tài khoản mẫu',
         'Khi muốn học dễ hoặc khó hơn, hoặc trước khi dùng thật.', [
-          I('Mốc mở khóa', '% đúng để mở phần sau, buổi sau.', 'css:.ad-f:has([data-p=\'RULES:["unlockPct"]\'])'),
-          I('Số tim', 'Số lần được sai trong một phần.', 'css:.ad-f:has([data-p=\'RULES:["hearts"]\'])'),
-          I('Mục tiêu XP', 'Mức mặc định cho học viên mới.', 'css:.ad-f:has([data-p=\'RULES:["dailyGoal"]\'])'),
+          I('Mốc mở khóa', '% đúng để mở phần sau, buổi sau.', 'css:.qtr-f:has([data-p=\'RULES:["unlockPct"]\'])'),
+          I('Số tim', 'Số lần được sai trong một phần.', 'css:.qtr-f:has([data-p=\'RULES:["hearts"]\'])'),
+          I('Mục tiêu XP', 'Mức mặc định cho học viên mới.', 'css:.qtr-f:has([data-p=\'RULES:["dailyGoal"]\'])'),
           I('Tài khoản mẫu', 'Bật tắt ở Cài đặt › Tài khoản mẫu. Tắt khi dùng thật để học viên không thấy dữ liệu demo.', '')
         ], 'Lưu, xem trước, rồi xuất bản.', '#/quy-tac-hoc'),
       P(Q, 'Cài đặt', 'thong-tin-trung-tam', 'Thông tin trung tâm, chữ giao diện, danh hiệu',
@@ -460,15 +460,15 @@
 
       P(Q, 'Bạn đồng hành và hướng dẫn', 'ban-dong-hanh', 'Sửa bé đồng hành và màu nhấn',
         'Khi đổi tính cách, câu thoại hay màu của các bé.', [
-          I('Màu chính', 'Màu tên và thẻ của bé.', 'css:.ad-f:has([data-p$=\'"color"]\'])'),
-          I('Màu nhấn toàn trang', 'Màu nút, mục đang chọn khi học viên chọn bé này.', 'css:.ad-f:has([data-p$=\'"accent"]\'])'),
-          I('Câu tự giới thiệu', 'Câu bé nói ở màn chọn bé lần đầu.', 'css:.ad-f:has([data-p$=\'"pitch"]\'])'),
-          I('Câu thoại theo tình huống', 'Khi đúng, khi sai, combo... Mỗi tình huống nhiều câu, app chọn ngẫu nhiên.', 'css:.ad-groups')
+          I('Màu chính', 'Màu tên và thẻ của bé.', 'css:.qtr-f:has([data-p$=\'"color"]\'])'),
+          I('Màu nhấn toàn trang', 'Màu nút, mục đang chọn khi học viên chọn bé này.', 'css:.qtr-f:has([data-p$=\'"accent"]\'])'),
+          I('Câu tự giới thiệu', 'Câu bé nói ở màn chọn bé lần đầu.', 'css:.qtr-f:has([data-p$=\'"pitch"]\'])'),
+          I('Câu thoại theo tình huống', 'Khi đúng, khi sai, combo... Mỗi tình huống nhiều câu, app chọn ngẫu nhiên.', 'css:.qtr-groups')
         ], '', '#/ban-dong-hanh/~cam'),
       P(Q, 'Bạn đồng hành và hướng dẫn', 'sua-tour', 'Sửa tour, mẹo và sổ tay bằng ảnh',
         'Khi đổi giao diện app, thêm dạng câu mới, hoặc muốn lời hướng dẫn dễ hiểu hơn.', [
           I('Các bước hướng dẫn', 'Mỗi dòng một bước: trang, chỗ chỉ vào, tiêu đề, lời. Tắt Đang dùng để ẩn bước.', 'ed-row'),
-          I('Xem thử', 'Các nút Xem thử chạy hướng dẫn của trang đó như người mới.', 'css:.ad-acts2, .ad-ph .ad-btn'),
+          I('Xem thử', 'Các nút Xem thử chạy hướng dẫn của trang đó như người mới.', 'css:.qtr-acts2, .qtr-ph .qtr-btn'),
           I('Các thẻ', 'Tour quản trị & Mentor có hai thẻ: Trang quản trị, Cổng Mentor (tour học viên ở nhóm Hướng dẫn học viên). Chữ của cuốn sổ tay này sửa ở Sổ tay bằng ảnh › thẻ Sửa nội dung.', 'tabs')
         ], 'Sửa chữ sổ tay thì học viên thấy ngay sau khi xuất bản. Đổi giao diện thì nhờ người phụ trách kỹ thuật chụp lại ảnh.', '#/huong-dan-quan-tri'),
 
