@@ -641,3 +641,5 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
   .mqs-seg{display:grid;grid-template-columns:repeat(5,1fr);width:100%;gap:4px}.mqs-seg button{padding:0 4px;font-size:12px;line-height:1.15;height:40px}
   .mqs-send>.mqs-hwr,.mqs-send>.mqs-sacts{flex-basis:100%}.mqs-sacts .mqs-pick{flex:1 1 auto}
 }
+
+.mt-voice{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.mt-sel{width:auto;min-width:0;flex:none} /* Tài khoản Mentor: chọn Thầy/Cô, giọng gọi */

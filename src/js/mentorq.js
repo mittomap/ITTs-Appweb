@@ -452,7 +452,56 @@
       const ver = () => String(cfg().zoomVer || '6.10.5').replace(/[^\d.]/g, '') || '6.10.5';
       const js = (src) => new Promise((ok, no) => { if ([...document.scripts].some((x) => x.src === src)) return ok(); const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = () => no(new Error('load')); document.head.appendChild(t); });
       /* Tải SDK từ CDN chính của Zoom (source.zoom.us). Không dùng jsDelivr: gói @zoom/meetingsdk hơn 150 MB, vượt giới hạn 50 MB của jsDelivr nên bị chặn */
-      const load = () => { if (window.ZoomMtgEmbedded) return Promise.resolve(); const v = ver(), b = 'https://source.zoom.us/' + v + '/lib/vendor/'; return ['react', 'react-dom', 'redux', 'redux-thunk', 'lodash', 'react-redux'].reduce((p, n) => p.then(() => js(b + n + '.min.js')), Promise.resolve()).then(() => js('https://source.zoom.us/zoom-meeting-embedded-' + v + '.min.js')); };
+      /* iPhone, iPad (16/12/2026, anh thử): video tự bung toàn màn hình, vuốt nhỏ lại thì dừng; không nghe thấy tiếng.
+         - Thẻ video nào cũng phải có playsinline trước khi phát, không thì Safari iPhone mở toàn màn hình. Một vài thẻ video Zoom tạo không có
+           thuộc tính này, nên vá play(): trước khi phát gắn playsinline; lỡ bung toàn màn hình rồi thu lại (webkitendfullscreen) thì phát tiếp.
+         - Âm thanh: Safari chỉ cho phát tiếng sau một lần chạm. Ghi lại mọi AudioContext Zoom tạo; khi Zoom còn hiện nút Kết nối âm thanh
+           thì app hiện dải "Bật tiếng" trên khung video, chạm một lần là mở lại âm thanh và bấm Kết nối âm thanh của Zoom trong cùng lần chạm */
+      const ACS = [];
+      const patch = () => {
+        if (window.__mqPatched) return; window.__mqPatched = 1;
+        try { const P = HTMLMediaElement.prototype, play0 = P.play; P.play = function () { try { if (this.tagName === 'VIDEO' && !this.hasAttribute('playsinline')) { this.setAttribute('playsinline', ''); this.setAttribute('webkit-playsinline', ''); this.playsInline = true; } if (this.tagName === 'VIDEO' && !this.__mqFs) { this.__mqFs = 1; this.addEventListener('webkitendfullscreen', () => { const v = this; setTimeout(() => { try { if (v.isConnected && v.paused) v.play().catch(() => {}); } catch (e) { /* bỏ qua */ } }, 50); }); } } catch (e) { /* bỏ qua */ } return play0.apply(this, arguments); }; } catch (e) { /* bỏ qua */ }
+        try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) { const W = function (...a) { const c = new AC(...a); ACS.push(c); return c; }; W.prototype = AC.prototype; Object.setPrototypeOf(W, AC); window.AudioContext = W; if (window.webkitAudioContext) window.webkitAudioContext = W; } } catch (e) { /* bỏ qua */ }
+      };
+      const joinBtn = (el) => el && el.querySelector('button[aria-label="Kết nối âm thanh"], button[aria-label="Join Audio"], [title="Kết nối âm thanh"], [title="Join Audio"]');
+      const unlock = (el) => {
+        ACS.forEach((c) => { try { if (c.state !== 'running') c.resume(); } catch (e) { /* bỏ qua */ } });
+        document.querySelectorAll('audio').forEach((a) => { try { if (a.paused) a.play().catch(() => {}); } catch (e) { /* bỏ qua */ } });
+        const b = joinBtn(el); if (b) { try { b.click(); } catch (e) { /* bỏ qua */ } }
+      };
+      /* Dải Bật tiếng đặt ngay trên khung Zoom (ngoài phần Zoom tự vẽ): hiện khi Zoom còn nút Kết nối âm thanh hoặc âm thanh trình duyệt đang bị khóa */
+      const soundBar = (el, c0) => {
+        let bar = null;
+        const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+        const need = () => !!joinBtn(el) || (ios && ACS.some((c) => c.state === 'suspended'));
+        const tick = () => {
+          if (zc !== c0 || !el.isConnected) { if (bar) bar.remove(); clearInterval(T); return; }
+          if (need()) {
+            if (!bar) { bar = document.createElement('div'); bar.className = 'mq-snd'; bar.setAttribute('role', 'alert'); bar.setAttribute('data-keep', '');
+              bar.innerHTML = `<span class="mq-snd-ic">${A.icon.volume ? A.icon.volume(20) : ''}</span><span class="mq-snd-tx">${A.esc(tx('zSound'))}</span><button type="button" class="${ADM ? 'ad-btn pri' : 'btn b-r'}">${A.esc(tx('zSoundBtn'))}</button>`;
+              bar.querySelector('button').addEventListener('click', () => { unlock(el); setTimeout(tick, 600); if (!ADM && cfg().autoAV !== false) setTimeout(() => { if (zc === c0) setAV(c0, el, true); }, 1500); }); }
+            if (bar.nextSibling !== el && el.parentNode) el.parentNode.insertBefore(bar, el);
+          } else if (bar) { bar.remove(); bar = null; }
+        };
+        const T = setInterval(tick, 1000); setTimeout(tick, 1500);
+      };
+      /* Thanh công cụ gọn (16/12/2026, anh báo 2 lần: học viên bấm nhầm chia sẻ, phụ đề, phản ứng... màn hình nhảy, hộp phụ đề đè ra ngoài khung).
+         Component View không có tùy chọn ẩn từng nút; Zoom hướng dẫn dùng CSS ẩn nút không cần. App giữ nút mic, camera (và Kết nối âm thanh),
+         ẩn các nút còn lại trên thanh công cụ và các nút đổi bố cục ở đầu khung video. Rời phòng dùng nút của app. Tắt ở admin: zoomTrim */
+      const KEEP = ['Kết nối âm thanh', 'Tắt tiếng', 'Bật tiếng', 'Bắt đầu video', 'Dừng video', 'Join Audio', 'Mute', 'Unmute', 'Start Video', 'Stop Video'];
+      const keepB = (b) => { const l = (b.getAttribute('aria-label') || b.getAttribute('title') || '').trim(); return KEEP.includes(l) || /micrô|microphone|camera/i.test(l); };
+      const trim = (el) => {
+        if (cfg().zoomTrim === false) return;
+        const B = [...el.querySelectorAll('button')], k = B.find(keepB); if (!k) return;
+        let bar = k.parentElement; while (bar && bar !== el && bar.querySelectorAll('button').length < 4) bar = bar.parentElement;
+        if (bar && bar !== el) [...bar.children].forEach((c) => { const keep = [...c.querySelectorAll('button')].concat(c.tagName === 'BUTTON' ? [c] : []).some(keepB); const want = keep ? '' : 'none'; if (c.style.display !== want) c.style.display = want; });
+        el.querySelectorAll('[aria-label^="thumbnail-"]').forEach((t) => { const p = t.parentElement; if (p && p.style.display !== 'none') p.style.display = 'none'; });
+      };
+      /* Tự bật, tắt mic và camera của chính máy này (autoAV). Mic qua zc.mute(); camera không có hàm riêng nên bấm nút Bắt đầu video / Dừng video
+         của Zoom. Chỉ làm khi trạng thái cần đổi (người dùng tự bật, tắt giữa chừng thì app không giành lại cho tới lần đổi sau) */
+      const camBtn = (el, on) => el.querySelector(on ? 'button[aria-label="Bắt đầu video"], button[aria-label="Start Video"]' : 'button[aria-label="Dừng video"], button[aria-label="Stop Video"]');
+      const setAV = (c, el, on) => { try { Promise.resolve(c.mute(!on)).catch(() => {}); } catch (e) { /* bỏ qua */ } const b = camBtn(el, on); if (b) { try { b.click(); } catch (e) { /* bỏ qua */ } } };
+      const load = () => { patch(); if (window.ZoomMtgEmbedded) return Promise.resolve(); const v = ver(), b = 'https://source.zoom.us/' + v + '/lib/vendor/'; return ['react', 'react-dom', 'redux', 'redux-thunk', 'lodash', 'react-redux'].reduce((p, n) => p.then(() => js(b + n + '.min.js')), Promise.resolve()).then(() => js('https://source.zoom.us/zoom-meeting-embedded-' + v + '.min.js')); };
       return {
         demo: () => !api(),
         /* Điện thoại, máy tính bảng (kể cả iPad báo là Mac): mở bằng app Zoom. Cửa sổ máy tính hẹp vẫn nhúng trong trang */
@@ -508,6 +557,15 @@
           try { await Promise.resolve(zc.setViewType && zc.setViewType('speaker')); } catch (e) { /* iPhone, iPad: chỉ có lưới */ }
           /* Có người vào, ra phòng Zoom: hỏi máy chủ ngay (không chờ tới nhịp kế tiếp) để trạng thái lượt hai bên đổi sớm */
           let pT = 0; const kick = () => { clearTimeout(pT); pT = setTimeout(() => { if (zc === c0) poll(true); }, 300); };
+          soundBar(el, c0);
+          { let tT = 0; try { new MutationObserver(() => { cancelAnimationFrame(tT); tT = requestAnimationFrame(() => trim(el)); }).observe(el, { childList: true, subtree: true }); } catch (e) { /* bỏ qua */ } trim(el); }
+          /* Mic, camera tự động: học viên vào là bật; Mentor bật khi phòng mình có người được gọi hoặc đang trong phòng, tắt khi trống */
+          { let want = null; const avT = setInterval(() => {
+            if (zc !== c0 || !el.isConnected) { clearInterval(avT); return; }
+            if (cfg().autoAV === false) return;
+            const d = read(), on = !ADM ? true : !!HB && d.list.some((x) => x.room === HB && (x.status === 'call' || x.status === 'in'));
+            if (on !== want) { want = on; setTimeout(() => { if (zc === c0) setAV(c0, el, on); }, ADM ? 0 : 1200); }
+          }, 1000); }
           pin(); ['user-added', 'user-removed', 'user-updated'].forEach((ev) => { try { zc.on(ev, () => { clearTimeout(pinT.t); pinT.t = setTimeout(pin, 400); if (ev !== 'user-updated') kick(); }); } catch (e) { /* bỏ qua */ } });
         }),
         leave: () => { const c = zc; zc = null; ZU = {}; const kill = () => { try { if (!zc && window.ZoomMtgEmbedded && window.ZoomMtgEmbedded.destroyClient) window.ZoomMtgEmbedded.destroyClient(); } catch (e) { /* bỏ qua */ } };
@@ -631,7 +689,7 @@
   const clip = (url) => { const C = ac(); if (!C) return; if (!CLIP[url]) CLIP[url] = fetch(url).then((r) => { if (!r.ok) throw new Error('http'); return r.arrayBuffer(); }).then((a) => new Promise((ok, no) => C.decodeAudioData(a, ok, no))).catch((e) => { delete CLIP[url]; throw e; });
     CLIP[url].then((b) => { const s = C.createBufferSource(); s.buffer = b; s.connect(C.destination); s.start(); }).catch(() => { /* không có âm thanh */ }); };
   /* Lần gọi cuối (học viên chưa bấm Vào phòng ở lần trước): câu riêng "Gọi lần cuối…" (lastSound) */
-  const turnUrl = (last) => String(cfg()[last ? 'lastSound' : 'turnSound'] || '').trim() || (last ? 'assets/mentor/goi-cuoi.mp3' : 'assets/mentor/toi-luot.mp3');
+  const turnUrl = (last) => String(cfg()[last ? 'lastSound' : 'turnSound'] || '').trim() || ('assets/mentor/' + (last ? 'goi-cuoi' : 'toi-luot') + (cfg().hvVoice === 'nam' ? '-nam' : '') + '.mp3'); /* hvVoice: giọng gọi học viên (nữ / nam), admin › Cài đặt Mentor */
   const ring = (first, last) => {
     clip(first && cfg().speak !== false ? turnUrl(last) : CHIME);
     try { navigator.vibrate && navigator.vibrate([400, 150, 400, 150, 400]); } catch (e) { /* bỏ qua */ }
