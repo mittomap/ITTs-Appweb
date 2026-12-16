@@ -242,6 +242,22 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(!errs.length, 'hướng dẫn admin: không lỗi JS ' + errs.join(' | '));
     await p.close();
   }
+  /* Luyện tập › Điểm mạnh, yếu theo dạng câu + Bài Mentor giao (lỗi 16/12/2026: chữ, % đè nhau, tràn khỏi thẻ, mất thanh khi có Bài Mentor giao ở màn 1170px):
+     mọi cỡ màn, không phần tử nào tràn khỏi thẻ, 3 cột của một dòng dạng câu không đè nhau, dạng chưa đủ câu không hiện %, Luyện nhanh và Điểm mạnh, yếu cao bằng nhau khi cùng hàng */
+  for (const vp of [{ width: 1440, height: 900 }, { width: 1170, height: 800 }, { width: 1000, height: 800 }, { width: 390, height: 844 }]) {
+    const p = await b.newPage({ viewport: vp }); await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' }));
+    await p.goto(BASE + '#/'); await p.evaluate(() => localStorage.setItem('itts-tour-off', '1')); await p.reload(); await p.waitForTimeout(600);
+    await p.evaluate(() => { const S = window.App.store.get(); S.qlog = { detail: [1, 1, 1, 1, 1, 1, 0], main: [1], infer: [1], purpose: [1], vocab: [1, 1], conv: [1, 1, 0, 1, 0], ann: [1, 1, 1, 1, 1] }; S.mhw = { k1: { t: 'infer', n: 10, due: '2026-12-19', msg: 'Lời dặn kiểm tra khá dài để xem có tràn khỏi thẻ hay không khi màn hẹp', by: 'Mentor', at: Date.now() } }; window.App.store.save(); });
+    await p.goto('about:blank'); await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(700);
+    const r = await p.evaluate(() => { const bad = [];
+      document.querySelectorAll('.pr-top .card').forEach((card) => { const R = card.getBoundingClientRect(); card.querySelectorAll('*').forEach((n) => { const q = n.getBoundingClientRect(); if (q.width && (q.right > R.right + 1 || q.left < R.left - 1)) bad.push('tràn ' + (n.className || n.tagName)); }); });
+      document.querySelectorAll('.wk-row').forEach((row) => { const k = [...row.children].map((x) => x.getBoundingClientRect()); for (let i = 0; i < k.length - 1; i++) if (k[i].right > k[i + 1].left + 1) bad.push('đè ' + row.textContent.slice(0, 20)); if (row.classList.contains('few') && /%/.test(row.querySelector('b').textContent)) bad.push('chưa đủ câu mà có %: ' + row.textContent.slice(0, 20)); });
+      const d = document.querySelector('.pr-top>.daily'), w = document.querySelector('.pr-top>.weak'), hw = document.querySelector('.pr-top>.mhw');
+      if (d && w && Math.abs(d.getBoundingClientRect().top - w.getBoundingClientRect().top) < 2 && Math.abs(d.offsetHeight - w.offsetHeight) > 2) bad.push('Luyện nhanh và Điểm mạnh, yếu lệch chiều cao');
+      return { bad, rows: document.querySelectorAll('.wk-row').length, hw: !!hw }; });
+    check(r.rows && r.hw && !r.bad.length, `${vp.width}px Luyện tập: khối Điểm mạnh, yếu và Bài Mentor giao không đè, không tràn, chưa đủ câu không hiện % (${r.rows} dạng) ${r.bad.slice(0, 4).join(' | ')}`);
+    await p.close();
+  }
   /* Cổng Mentor: màn đăng nhập căn giữa ở mọi cỡ màn (lỗi 16/12/2026: dồn vào cột 260px bên trái), máy chủ treo thì sau 6 giây vẫn hiện ô nhập mã */
   for (const vp of [{ width: 1280, height: 800 }, { width: 1920, height: 1080 }, { width: 390, height: 844 }]) {
     const p = await b.newPage({ viewport: vp }); await p.route(/script\.google\.com/, () => {});

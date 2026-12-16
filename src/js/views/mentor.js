@@ -283,6 +283,7 @@
           <section class="card pad stack mq-live"><div class="mq-live-h"><h2>${H('liveTitle')}</h2><div class="mq-now">${statusLine()}</div></div><div class="mq-rooms" id="mq-rooms" data-tour-at="mq-rooms">${roomsHTML(d)}</div>${A.mq.todaySlots().length ? `<p class="muted mq-live-f">${icon.clock(14)} ${H('stDaily', { s: A.mq.todaySlots().join(', ') })}</p>` : ''}</section>
           ${main(d)}${history(d)}${howto()}${demoBar()}`;
       },
+      soft: true, /* vẽ lại bằng A.morph: chỉ sửa chỗ đổi, khung Zoom (data-keep) không bị gỡ ra gắn lại nên không nháy */
       guard() { const e = A.mq.mine(A.mq.read()); return e && e.status === 'in' ? T('guardIn') : null; },
       /* Mỗi giây (src/js/mentorq.js): trạng thái đổi thì vẽ lại, không thì chỉ cập nhật số đếm */
       tickMq(d) {
@@ -369,7 +370,7 @@
             if (!t || !t.signature) { A.toast(T('tNoZoom')); A.rerenderView(); return; }
             /* Đang kết nối: chưa báo có mặt (đồng hồ lượt chưa chạy), báo máy chủ giữ lượt mời mỗi 8 giây để lượt không bị tính là lỡ
                trong lúc Zoom còn đang nối (trước đây lượt mời hết 20 giây giữa chừng, app rời Zoom, Zoom báo mã lỗi 3 = hủy vào phòng) */
-            zmode = 'sdk'; zconn = true; zhost = document.createElement('div'); zhost.className = 'mq-zhost'; A.rerenderView(); zattach();
+            zmode = 'sdk'; zconn = true; zhost = document.createElement('div'); zhost.className = 'mq-zhost'; zhost.setAttribute('data-keep', ''); A.rerenderView(); zattach();
             clearInterval(zcHold); zcHold = setInterval(() => { if (zconn) A.mq.hold(e.id); else clearInterval(zcHold); }, 8000);
             const fail = (z) => { zreset(); A.mq.zoom.leave(); zerr = z.code ? T('tZoomCode', { code: z.code }) : '-'; A.toast(T('tZoomLink')); A.rerenderView(); };
             const onEnd = () => { const x = A.mq.mine(A.mq.read()); if (x && x.status === 'in') A.mq.end(x.id, 'self'); zreset(); A.rerenderView(); };

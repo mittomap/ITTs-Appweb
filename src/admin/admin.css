@@ -488,3 +488,13 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mqc-devt>.tag+span{margin-left:8px}
 .mqc-ring.idle.pz{background:#F3F7FD;border-color:#CFE0F7}.mqc-ring.idle.pz>svg{color:#1E4E8C}
 @media (max-width:900px){.mqc-sep{display:none}.mqc-acts .ad-btn.ghost.danger{border-color:var(--line2)}.mqh-zoff{grid-template-columns:1fr;justify-items:center;text-align:center;padding:18px}.mqh-zart{width:96px;height:96px}.mqh-zbody h3{justify-content:center}.mqh-zrow{justify-content:center}}
+/* Ghi chú, giao bài nằm dưới khung video (16/12/2026): 2 cột trên máy tính, 1 cột trên điện thoại */
+.mqs-notec{margin-top:14px}
+.mqs-notec .mqs-note{border-top:0;padding-top:0}
+.mqs-notec .mqs-note h4{margin:0 0 4px;font-size:16px}
+.mqs-ncols{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;align-items:start}
+.mqs-ncol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.mqs-hwq{margin:2px 0 0;gap:6px}.mqs-hwq .ad-chip small{opacity:.7;margin-left:2px}
+.mqs-hwdone{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mqs-hwdone>svg{color:var(--grn);flex:none}.mqs-hwdone>span{flex:1 1 0;min-width:140px}.mqs-hwdone .ad-btn{flex:none}
+@media (max-width:1100px){.mqs-ncols{grid-template-columns:1fr}}
+.mqw-row{grid-template-columns:minmax(0,1.2fr) minmax(48px,1fr) 40px}.mqw-row>span:first-child{min-width:0;overflow-wrap:anywhere}

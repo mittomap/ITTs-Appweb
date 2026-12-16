@@ -72,7 +72,7 @@
     const TA = { '#/so-tay': 'guidebook', '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
     const hwN = A.mhwList ? A.mhwList().filter((h) => !h.res).length : 0; /* bài Mentor giao chưa làm: số đỏ trên menu Luyện tập */
     const navLinks = (cls) => NAV.filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so|so-tay|hoi-mentor)$/.test(n[0])).map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span>${n[0] === '#/luyen-tap' && hwN ? `<i class="nav-n" title="${A.uiTx ? A.uiTx('hwBadge', { n: hwN }) : hwN}">${hwN}</i>` : ''}</a>`).join('');
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797398907" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797398907" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797401029" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797401029" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px" data-tour-at="nav">${navLinks('nav-a')}</nav>
         ${sideResume()}</aside>
@@ -147,7 +147,7 @@
     }
     /* Hàng nút cuộn ngang (điện thoại): nhớ đã kéo sang đâu để vẽ lại không bật về đầu hàng */
     const sx = []; if (key) for (let e = anchor.parentElement, d = 1; e && e !== app; e = e.parentElement, d++) if (e.scrollLeft || e.scrollTop) sx.push([d, e.scrollLeft, e.scrollTop]);
-    app.innerHTML = shell(cur, location.hash || '#/');
+    if (cur.soft && A.morph && app.firstChild) A.morph(app, shell(cur, location.hash || '#/')); else app.innerHTML = shell(cur, location.hash || '#/');
     const side2 = app.querySelector('.side'); if (side2) side2.scrollTop = sideY;
     let ty = y;
     const el = key && idx >= 0 ? app.querySelectorAll(key)[idx] : null;

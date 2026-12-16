@@ -2933,3 +2933,15 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-rc:not(.on):not(.mq-qc) .mq-rc-id b,.mq-rc:not(.on):not(.mq-qc) .mq-rc-av{color:var(--mute)}
 .mq-rc:not(.on):not(.mq-qc) .mq-rc-off{color:var(--faint,var(--mute))}
 .mq-qc{background:var(--card);border-style:solid}
+/* Khối đầu Luyện tập (16/12/2026): Bài Mentor giao nằm thành dải ngang trọn hàng ở trên; Luyện nhanh và Điểm mạnh, yếu cùng hàng, cao bằng nhau; dòng dạng câu không bao giờ tràn, chưa đủ câu thì không hiện % */
+.pr-top>.mhw{grid-column:1/-1}
+.mhw .mhw-l{margin-top:10px}
+.mhw-t{min-width:0;flex:1 1 auto}
+.mhw-msg{display:flex;align-items:flex-start;gap:6px;color:var(--ink2)}
+.mhw-msg svg{flex:none;margin-top:2px;color:var(--mute)}
+.wk-row{grid-template-columns:minmax(0,1.7fr) minmax(40px,.8fr) 40px}
+.wk-row>span:first-child{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.wk-row small{white-space:normal}
+.wk-row>.wk-bar{white-space:normal}
+.weak{min-width:0}
+@media (max-width:560px){.wk-row{grid-template-columns:minmax(0,1fr) 72px 40px}}

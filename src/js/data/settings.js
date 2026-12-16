@@ -489,6 +489,7 @@
     hwItem: '{dang} · {n} câu',
     hwBadge: '{n} bài Mentor giao chưa làm',
     hwDue: 'Hạn {ngay}',
+    hwMsg: 'Lời dặn của Mentor: {loi}',
     hwGo: 'Làm bài',
     hwDone: 'Đã làm: đúng {r}/{n} câu',
     hwRedo: 'Làm lại',
@@ -561,7 +562,7 @@
     { page: 'mistakes', at: 'ask-mentor', title: 'Vẫn chưa hiểu thì hỏi Mentor', text: 'Bấm nút này trên câu sai: câu hỏi kèm sẵn buổi, câu và đáp án bạn đã chọn, Mentor trả lời ở trang Hỏi Mentor.', mood: 'hi', on: true },
 
     { page: 'practice', at: 'daily', title: 'Luyện nhanh 5 phút', text: '5 câu chọn theo dạng bạn còn yếu. Ngày bận thì làm cái này để giữ chuỗi.', mood: 'combo', on: true },
-    { page: 'practice', at: 'weak', title: 'Điểm mạnh, yếu', text: 'Tỉ lệ đúng theo từng dạng câu. Bấm một dạng để luyện riêng dạng đó.', mood: 'think', on: true },
+    { page: 'practice', at: 'weak', title: 'Điểm mạnh, yếu', text: 'Tỉ lệ đúng theo từng dạng câu. Dạng chưa đủ câu thì thanh sọc xám, chưa có %. Bấm một dạng để luyện riêng dạng đó.', mood: 'think', on: true },
     { page: 'practice', at: 'timer', title: 'Có bấm giờ hay không', text: 'Mặc định không bấm giờ và xem đáp án ngay. Tích Bộ đếm nếu muốn làm như đi thi.', mood: 'think', on: true },
 
     { page: 'mock', at: 'mock-card', title: 'Thi như thật', text: 'Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần, nộp phần nào là khóa phần đó. Đang làm dở có thể quay lại làm tiếp.', mood: 'think', on: true },

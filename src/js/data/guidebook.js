@@ -127,7 +127,7 @@
         'Đề rút gọn theo đúng dạng bài thi, luyện riêng từng kỹ năng. Đọc và Nghe chấm ngay, quy đổi thang 10; Viết và Nói có bài mẫu, tiêu chí tự chấm.', [
           I('Chọn kỳ thi và kỹ năng', 'Đề VSTEP hoặc APTIS; lọc Nghe, Đọc, Viết, Nói.', 'css:.filters'),
           I('Luyện nhanh 5 phút', '5 câu chọn theo dạng bạn còn yếu. Ngày bận làm cái này để giữ chuỗi.', 'daily'),
-          I('Điểm mạnh, yếu', 'Tỷ lệ đúng theo từng dạng câu. Bấm một dạng để luyện riêng dạng đó.', 'weak'),
+          I('Điểm mạnh, yếu', 'Tỷ lệ đúng theo từng dạng câu. Dạng chưa đủ câu thì thanh sọc xám, chưa có %. Bấm một dạng để luyện riêng dạng đó.', 'weak'),
           I('Thẻ đề', 'Thời gian, nội dung, mức độ, điểm cao nhất bạn đạt. Bấm Bắt đầu để làm.', 'box:Reading mini test 1'),
           I('Bộ đếm', 'Mặc định không bấm giờ và xem đáp án ngay. Tích Bộ đếm để làm như đi thi.', 'timer'),
           I('Sổ câu sai', 'Câu sai trong đề luyện gom ở đây, số bên cạnh là số câu còn sai.', 'text:Sổ câu sai')

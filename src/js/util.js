@@ -48,6 +48,31 @@ window.App = window.App || {};
   if (DESK) { const re = () => A.applyUiZoom(); if (DESK.addEventListener) DESK.addEventListener('change', re); else if (DESK.addListener) DESK.addListener(re); }
 
   const svg = (d, s = 20, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  /* Vẽ lại không nháy (16/12/2026): so HTML mới với trang đang hiện, chỉ sửa chỗ khác. Phần tử có data-keep (khung Zoom đang chạy)
+     được giữ nguyên tại chỗ, không bị gỡ ra gắn lại (gỡ ra gắn lại làm video nháy đen). Ô đang gõ giữ nguyên chữ; <details> giữ trạng thái mở */
+  A.morph = (el, html) => {
+    const tpl = document.createElement('template'); tpl.innerHTML = html;
+    const act = document.activeElement;
+    const attrs = (f, t) => {
+      for (const a of [...f.attributes]) if (!t.hasAttribute(a.name) && !(a.name === 'open' && f.tagName === 'DETAILS')) f.removeAttribute(a.name);
+      for (const a of [...t.attributes]) if (f.getAttribute(a.name) !== a.value) f.setAttribute(a.name, a.value);
+      if (f === act) return;
+      if (f.tagName === 'INPUT') { if (f.type === 'checkbox' || f.type === 'radio') f.checked = t.hasAttribute('checked'); else if (f.type !== 'file' && f.value !== (t.getAttribute('value') || '')) f.value = t.getAttribute('value') || ''; }
+      else if (f.tagName === 'TEXTAREA' && f.value !== t.value) f.value = t.value;
+    };
+    const kids = (f, t) => {
+      const F = [...f.childNodes].filter((n) => !(n.nodeType === 1 && n.hasAttribute('data-keep'))), T = [...t.childNodes];
+      T.forEach((tn, i) => {
+        const fn = F[i];
+        if (!fn) { f.appendChild(tn); return; }
+        if (fn.nodeType !== tn.nodeType || (fn.nodeType === 1 && fn.tagName !== tn.tagName)) { f.replaceChild(tn, fn); return; }
+        if (fn.nodeType === 1) { attrs(fn, tn); kids(fn, tn); if (fn.tagName === 'SELECT' && fn !== act) fn.value = tn.value; }
+        else if (fn.nodeValue !== tn.nodeValue) fn.nodeValue = tn.nodeValue;
+      });
+      for (let i = T.length; i < F.length; i++) F[i].remove();
+    };
+    kids(el, tpl.content);
+  };
   A.icon = {
     home: (s) => svg('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', s),
     book: (s) => svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>', s),
