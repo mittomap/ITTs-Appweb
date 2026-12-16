@@ -132,10 +132,17 @@
   A.courseCardMini = (c) => {
     const p = A.courseProgress(c), has = A.courseHasLessons(c), it = A.account ? (A.account().items || []).find((x) => x.cid === c.id) : null;
     const until = it && it.end ? (it.left > 0 ? A.fmtDate(it.end) : 'Đã hết hạn') : '—';
+    /* Buổi học tiếp của chính khóa này (buổi đang học dở, không thì buổi đầu chưa xong) và số buổi đã học xong:
+       lấp chỗ trống của thẻ bằng việc cần làm tiếp. Chữ sửa ở admin › Chữ giao diện (ownedNext, ownedStart, ownedDone, ownedAllDone). */
+    const T = A.UI_TEXT || {}, S = has ? A.sessionsOf(c.id) : [], doneN = S.filter((s) => A.sessionStats(s).done).length;
+    const lastS = S.find((s) => s.id === store.get().lastLesson), nx = lastS && !A.sessionStats(lastS).done ? lastS : S.find((s) => !A.sessionStats(s).done);
+    const started = S.some((s) => A.sessionStats(s).started);
+    const nextRow = has ? `<div class="c-next"><small>${esc(nx ? (started ? T.ownedNext || 'Học tiếp' : T.ownedStart || 'Bắt đầu từ') : T.ownedAllDone || 'Đã học xong cả khóa')}</small>${nx ? `<b>Buổi ${nx.no} · ${esc(nx.title)}</b>` : ''}</div>` : '';
+    const doneTx = (T.ownedDone || 'Đã học {n}/{tong} buổi').replace('{n}', doneN).replace('{tong}', c.sessions);
     return `<a class="course-card mini owned" href="#/khoa-hoc/${c.id}" data-tour-at="owned">${A.courseCover(c)}
       <div class="c-head"><h3>${esc(A.courseName(c))}</h3><span class="tag t-grn">${icon.check(13)} Đã sở hữu</span></div>
-      <div class="c-info"><div><small>Mục tiêu</small><b>${esc(c.targetName)}</b></div><div><small>Thang điểm</small><b>${A.escNw(c.band)}</b></div><div><small>Số buổi</small><b>${c.sessions} buổi · ${A.lessonMins(c)} phút</b></div><div><small>Hạn dùng</small><b${it && it.left <= 0 ? ' class="c-exp"' : ''}>${esc(until)}</b></div></div>
-      ${has ? `<div class="stack c-prog" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${A.sessionsOf(c.id).length}/${c.sessions} buổi đã mở</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div>` : '<span class="muted c-prog" style="font-size:13px">Bài học đang được soạn, buổi nào xong sẽ mở ngay.</span>'}
+      <div class="c-info"><div><small>Mục tiêu</small><b>${esc(c.targetName)}</b></div><div><small>Thang điểm</small><b>${A.escNw(c.band)}</b></div><div><small>Số buổi</small><b>${c.sessions} buổi · ${A.lessonMins(c)} phút</b></div><div><small>Hạn dùng</small><b${it && it.left <= 0 ? ' class="c-exp"' : ''}>${esc(until)}</b></div>${nextRow}</div>
+      ${has ? `<div class="stack c-prog" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${esc(doneTx)}</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div>` : '<span class="muted c-prog" style="font-size:13px">Bài học đang được soạn, buổi nào xong sẽ mở ngay.</span>'}
       <span class="btn ${has ? 'b-r' : 'b-o'} c-go">${has ? 'Vào khóa học' : 'Xem khóa'} ${icon.next()}</span></a>`;
   };
   /* Thẻ mời nâng lên Trọn bộ (A.upsell, sửa trong admin: Bán hàng › Gợi ý & nâng lên Trọn bộ): nằm cuối hàng khóa đã sở hữu.

@@ -280,6 +280,8 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - Lịch sử luyện tập & thi thử: ngày và điểm thẳng cột.
 - Module đã sở hữu không hiện giá nữa, thay bằng "Sở hữu vĩnh viễn" (hoặc "Tạm khóa" khi chưa có khóa còn hạn).
 - Cột bên trái của buổi học: buổi đang mở không còn hiện ổ khóa và mờ (trước đó mở buổi bằng link thì chính buổi đó hiện "Đang học" kèm ổ khóa).
+- Thẻ **Khóa đã sở hữu** (trang Khóa học, `A.courseCardMini`): thêm dòng **Học tiếp** / **Bắt đầu từ** (buổi đang học dở của khóa, không thì buổi đầu chưa xong, ghi "Buổi N · tên buổi") ngay trong khung thông tin, lấp khoảng trống cũ. Dòng tiến độ đổi từ "30/30 buổi đã mở" (dễ hiểu nhầm là đã học) thành "Đã học 3/30 buổi" (buổi đã xong); phần trăm vẫn là tỷ lệ hoạt động làm đúng. Chữ: `UI_TEXT.ownedNext`, `ownedStart`, `ownedAllDone`, `ownedDone` (`{n}`, `{tong}`). Tour bước `owned` và Sổ tay đã viết lại theo.
+- Bạn đồng hành nổi (`tutor.js`): lúc mở app bé chờ 1,5 giây rồi mới nói, nói 6 giây; người học cuộn hoặc bấm vào trang thì bong bóng thu lại ngay (trước đây hiện 9 giây ngay khi trang vừa tải, che nút "Làm" của Việc hôm nay trên màn 1280px).
 
 ### 22. Mở app nhanh: màn mở app, tải sau nội dung khóa phụ (16/12/2026)
 - **Mô tả:** `index.html` hiện logo ngay khi trang vừa tải (trước đây màn trắng tới khi tải xong toàn bộ JS). Nội dung từng trang của các buổi thuộc khóa phụ (VSTEP A2, B2, Luyện đề, các khóa APTIS) không nằm trong gói đầu mà tải ngầm ngay sau khi trang đầu hiện. Vào học một buổi khóa phụ trước khi tải xong thì thấy màn chờ "Đang mở bài học…" vài giây; mạng lỗi thì có nút Thử lại.
