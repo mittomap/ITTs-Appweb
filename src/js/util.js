@@ -6,7 +6,7 @@ window.App = window.App || {};
   /* Đoạn chữ đổi theo lựa chọn (vd. giới thiệu VSTEP / APTIS): luôn giữ chiều cao của bản dài nhất để hàng nút bên dưới không xê dịch khi đổi.
      texts là chữ có sẵn trong code (đã an toàn), i là bản đang hiện; các bản kia ẩn, chỉ để giữ chỗ */
   A.keepH = (i, texts) => `<p class="keep-h">${texts.map((t, k) => (k === i ? `<span>${t}</span>` : `<span aria-hidden="true">${t}</span>`)).join('')}</p>`;
-  /* Khối đầu trang dùng chung cho mọi trang học viên (docs/10 mục 8): 1 tiêu đề, tối đa 1 dòng mô tả, bé nhỏ bên trái, nút phụ (nếu có) bên phải.
+  /* Khối đầu trang dùng chung cho mọi trang học viên (docs/10 mục 7): 1 tiêu đề, tối đa 1 dòng mô tả (nội dung thật sự cần thì thêm 1 dòng ghi chú .ph-note), bé nhỏ bên trái, nút phụ (nếu có) bên phải.
      Không nhắc lại tên trang ở nhãn nhỏ phía trên; hướng dẫn phụ đặt ở chỗ dùng (nhãn nút, mẹo lần đầu, tour), không dồn vào đây.
      o: { title, sub (html đã an toàn), eyebrow, mood, lead (html thay cho bé, vd. vòng %), aside (html nút), tour, cls } */
   A.pageHead = (o) => `<section class="card ph${o.cls ? ' ' + o.cls : ''}"${o.tour ? ` data-tour-at="${o.tour}"` : ''}>${o.lead != null ? o.lead : A.cam(o.mood || 'happy', 52)}<div class="ph-tx">${o.eyebrow ? `<div class="eyebrow">${o.eyebrow}</div>` : ''}<h2 class="ph-t">${o.title}</h2>${o.sub ? (o.sub.startsWith('<p class="keep-h">') ? o.sub.replace('<p class="keep-h">', '<p class="ph-sub keep-h">') : `<p class="ph-sub">${o.sub}</p>`) : ''}</div>${o.aside ? `<div class="ph-aside">${o.aside}</div>` : ''}</section>`;
