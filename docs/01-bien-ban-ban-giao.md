@@ -19,14 +19,15 @@
 |---|---|---|
 | App học viên (artifact) | https://claude.ai/artifact/LSCkJMtjztdv6jK8soFxGh | Bản demo chính để xem và chia sẻ. Có kèm `admin.html` |
 | Trang quản trị (artifact riêng) | https://claude.ai/artifact/3hkMLTCkHBXALd3whKPkYc | `index.html` của artifact này là `admin.html` dùng `flag-standalone.js`; `app.html` là bản sao app để xem trước |
-| GitHub Pages | https://mittomap.github.io/ITTs-Appweb/ (trang quản trị: `/admin.html`) | Chạy từ nhánh `claude/project-thread-hwxu91` |
+| GitHub Pages | https://mittomap.github.io/ITTs-Appweb/ (trang quản trị: `/admin.html`) | Chạy từ nhánh `claude/project-thread-hwxu91`. CI tự đưa commit `main` sang sau khi smoke test qua ([03, mục 5a](03-mo-ta-van-hanh.md)) |
+| Web giới thiệu | https://thetutors.edu.vn/ (Vercel; Quản trị web: `/quan-tri/`) | Repo `itts-app-web-info`. CI tự dựng, kiểm tra, đăng khi đẩy `main` (cần 3 secret Vercel) |
 
 Lưu ý: hai artifact là hai nguồn khác nhau, nên **bản nháp và dữ liệu học viên không dùng chung** giữa artifact app, artifact admin và GitHub Pages (mỗi nơi một `localStorage`).
 
 ## 2. Nhánh và phiên bản
 
 - `main`: bản chuẩn. Mọi thay đổi gộp vào đây trước.
-- `claude/project-thread-hwxu91`: nhánh GitHub Pages đang chạy. Luôn đẩy **cùng commit** với `main`.
+- `claude/project-thread-hwxu91`: nhánh GitHub Pages đang chạy, luôn **cùng commit** với `main`. Từ 16/12/2026 workflow `ci.yml` tự đưa `main` sang sau khi smoke test qua; không đẩy thẳng commit riêng vào nhánh này.
 - Các nhánh `claude/project-thread-*` khác: nhánh làm việc tạm của từng đợt sửa, đã gộp vào `main`, không cần giữ.
 - Số phiên bản = thời điểm build (giây Unix), ghi ở `version.json` và trong tên file `dist/app-<V>.js|css`. Xem số hiện tại trong `version.json`.
 

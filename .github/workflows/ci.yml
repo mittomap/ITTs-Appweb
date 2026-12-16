@@ -1,0 +1,124 @@
+# CI/CD của app: mỗi lần đẩy main thì
+#   1) kiểm tra bản đóng gói đã đẩy lên (scripts/smoke-test.js: mọi trang, máy tính + điện thoại, file dist/ có trong git),
+#   2) qua kiểm tra thì tự đưa đúng commit đó sang nhánh claude/project-thread-hwxu91 (GitHub Pages chạy từ nhánh này),
+#   3) admin bản Next.js (thư mục admin-next/, khi đã gộp vào main): cài, kiểm kiểu, build, chạy smoke. CHƯA đưa lên mạng
+#      vì chưa có đăng nhập; khi có đăng nhập thì bật bước Vercel ở cuối (xem docs/03, mục "CI/CD").
+# Kiểm tra lỗi thì dừng: trang đang chạy giữ bản trước, GitHub gửi mail báo lượt chạy đỏ.
+# Bấm "Run workflow" trong tab Actions để chạy lại tay.
+name: Kiểm tra và đưa lên
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-main
+  cancel-in-progress: true
+
+jobs:
+  kiem-tra-app:
+    name: Smoke test app
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Cài Playwright
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: Chạy smoke test trên bản đóng gói
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          node scripts/smoke-test.js
+
+  dua-len-pages:
+    name: Cập nhật GitHub Pages (nhánh hwxu91)
+    needs: kiem-tra-app
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Đưa commit đã qua kiểm tra sang nhánh Pages
+        run: |
+          B=claude/project-thread-hwxu91
+          git fetch origin "$B"
+          if git merge-base --is-ancestor HEAD "origin/$B"; then
+            echo "Nhánh $B đã có commit này hoặc mới hơn, không cần đưa."
+          elif git merge-base --is-ancestor "origin/$B" HEAD; then
+            git push origin "HEAD:refs/heads/$B"
+            echo "Đã đưa $(git rev-parse --short HEAD) sang $B"
+          else
+            echo "::error::Nhánh $B có commit không nằm trong main (có người đẩy thẳng vào $B). Gộp các commit đó vào main rồi đẩy lại; workflow không ghi đè."
+            git log --oneline HEAD.."origin/$B" | head -20
+            exit 1
+          fi
+
+  admin-next:
+    name: Admin Next.js (build + smoke)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Có admin-next không
+        id: co
+        run: |
+          if [ -f admin-next/package.json ]; then echo "ok=1" >> $GITHUB_OUTPUT
+          else echo "::notice::main chưa có thư mục admin-next/, bỏ qua."; fi
+
+      - uses: actions/setup-node@v4
+        if: steps.co.outputs.ok
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: admin-next/package-lock.json
+
+      - name: Cài, kiểm kiểu, build
+        if: steps.co.outputs.ok
+        working-directory: admin-next
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
+
+      - name: Smoke test admin
+        if: steps.co.outputs.ok
+        working-directory: admin-next
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          npm install -g playwright@1
+          npx playwright install --with-deps chromium
+          NODE_PATH=$(npm root -g) npm run smoke
+
+      # Đưa lên admin.thetutors.edu.vn: CHỈ bật khi admin-next đã có đăng nhập (chặn cả /api/*).
+      # Cách bật: tạo project Vercel thứ hai, Root Directory = admin-next, thêm secret VERCEL_TOKEN, VERCEL_ORG_ID,
+      # VERCEL_ADMIN_PROJECT_ID, rồi đặt biến ADMIN_DEPLOY = 1 ở Settings › Secrets and variables › Actions › Variables.
+      - name: Đưa lên Vercel (admin.thetutors.edu.vn)
+        if: steps.co.outputs.ok && vars.ADMIN_DEPLOY == '1' && github.ref == 'refs/heads/main'
+        working-directory: admin-next
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_ADMIN_PROJECT_ID }}
+        run: |
+          npm install -g vercel@latest >/dev/null
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          vercel build --prod --token="$VERCEL_TOKEN"
+          vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
