@@ -789,7 +789,7 @@
   function mainHTML() { return R.area === 'khoa-hoc' ? courseMain() : R.area === 'luyen-tap' ? practiceMain() : mockMain(); }
   function topHTML() {
     const n = errors().length, tabs = [['khoa-hoc', 'Khóa học', H.k()], ['luyen-tap', 'Luyện tập', H.l()], ['thi-thu', 'Thi thử', H.t()]];
-    return `<a class="st-brand" href="#/tong-quan" title="Về trang quản trị">${I.back}<img src="assets/logo.png" alt="The Tutors"><span>Soạn nội dung</span></a>
+    return `<a class="st-brand" href="${R.area === 'khoa-hoc' && R.cid ? '#/khoa-hoc/' + encodeURIComponent(R.cid) : R.area === 'khoa-hoc' ? '#/khoa-hoc' : '#/tong-quan'}" title="${R.area === 'khoa-hoc' ? 'Về trang Khóa học' : 'Về trang quản trị'}">${I.back}<img src="assets/logo.png" alt="The Tutors"><span>Soạn nội dung</span></a>
       <nav class="st-tabs" data-tour-at="st-tabs" aria-label="Khu soạn">${tabs.map(([k, t, h]) => `<a href="${h}" class="${R.area === k ? 'on' : ''}"${R.area === k ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
       <nav class="st-crumb" aria-label="Đường dẫn">${crumbs()}</nav>
       <span id="st-status" data-tour-at="st-status" class="st-status ${status}">${status === 'saving' ? 'Đang lưu…' : 'Đã lưu nháp'}</span>
@@ -1203,6 +1203,12 @@
   A.studio = {
     render(el) { wire(); if (el !== root) built = false; render(el); },
     errors,
+    /* Cho trang Khóa học của admin (admin.js › coursePage): số buổi có nội dung, đề gắn với khóa, link mở trình soạn */
+    course(cid) {
+      const ses = sessionsOf(cid) || [], rows = (W.SYLLABUS[cid] || []);
+      const pr = (W.PRACTICE || []).map((t, i) => [t, i]).filter(([t]) => courseOfT(t) === cid), mk = (W.MOCKS || []).map((t, i) => [t, i]).filter(([t]) => courseOfT(t) === cid);
+      return { total: Math.max(rows.length, ses.length), done: ses.filter(Boolean).length, href: H.k(cid), practice: pr.map(([t, i]) => ({ title: t.title || t.id || 'Đề ' + (i + 1), skill: SKN[t.skill] || t.skill || '', href: H.l(t.skill, i) })), mocks: mk.map(([t, i]) => ({ title: t.title || 'Đề ' + (t.no || i + 1), href: H.t(i) })) };
+    },
     blockPublish(btn) {
       const L = errors();
       A.dialog({ title: 'Còn ' + L.length + ' lỗi trong nội dung', html: `<p class="muted">Sửa hết lỗi trước khi xuất bản để học viên không gặp câu thiếu đáp án hay phần trống.</p><ul class="st-errl">${L.slice(0, 8).map((x) => `<li><a href="${x.href}"><b>${esc(x.where)}</b><span>${esc(x.m)}</span></a></li>`).join('')}</ul>${L.length > 8 ? `<p class="muted">… và ${L.length - 8} lỗi khác.</p>` : ''}`, ok: 'Đi sửa lỗi', cancel: 'Đóng', cls: 'dlg-md' }).then((ok) => { if (ok) location.hash = L[0].href; });

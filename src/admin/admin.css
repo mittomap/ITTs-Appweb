@@ -284,7 +284,7 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 @media (max-width:900px){.mqh-grid{grid-template-columns:1fr}}
 /* Nút "Xem trên app" cạnh ô đang sửa (nối hai chiều với app) */
 .ad-seeapp{margin-top:6px;width:max-content}
-/* Điều hành Mentor: ẩn thông báo phòng chờ của Zoom ("… đã vào Phòng chờ · Xem · Thừa nhận"); trang tự cho học viên đang tới lượt vào, người khác hiện ở hộp .mqh-held với nút Cho vào của app */
+/* Điều hành buổi: ẩn thông báo phòng chờ của Zoom ("… đã vào Phòng chờ · Xem · Thừa nhận"); trang tự cho học viên đang tới lượt vào, người khác hiện ở hộp .mqh-held với nút Cho vào của app */
 [aria-label="Waiting Room Controls"]{display:none!important}
 .mqh-held{background:var(--ambT)}
 .mqh-held h3{margin:0 0 8px}
@@ -411,7 +411,7 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .ad-gh>svg:first-child,.ad-g0 .ad-ni>svg:first-child{width:20px;height:20px}
 .ad-gh,.ad-ni{padding-left:10px;padding-right:10px;gap:10px}.ad-gh>span,.ad-ni>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ad-gi .ad-ni{padding:0 10px}
-/* Điều hành Mentor kiểu bảng điều khiển: màn Vào trực (chưa trực) và thanh trên khi đang trực */
+/* Điều hành buổi kiểu bảng điều khiển: màn Vào trực (chưa trực) và thanh trên khi đang trực */
 .mqc-ph{margin-bottom:4px}
 .mqc-lobby{max-width:560px;margin:24px auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:32px 28px}
 .mqc-lobby h2{margin:4px 0 0;font-size:24px}
@@ -449,7 +449,7 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mqc-srv summary::-webkit-details-marker{display:none}.mqc-srv-m{margin-left:auto;font-size:12.5px}
 .mqc-srv[open] summary{margin-bottom:10px}
 .mp-more{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px}
-/* Điều hành Mentor khi đang trực: 2 cột, Zoom to bên trái dính theo khi cuộn, sidebar phải kéo dãn (--mqsw, nhớ trên máy) */
+/* Điều hành buổi khi đang trực: 2 cột, Zoom to bên trái dính theo khi cuộn, sidebar phải kéo dãn (--mqsw, nhớ trên máy) */
 .mqs-grid2{display:flex;gap:22px;align-items:flex-start;margin-top:16px}
 .mqs-main{flex:1 1 auto;min-width:0}
 .mqs-side{position:relative;flex:0 0 var(--mqsw,400px);width:var(--mqsw,400px);min-width:0;display:flex;flex-direction:column;gap:16px}
@@ -584,3 +584,18 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mqs-th{display:flex;align-items:center;gap:6px;margin:0 0 10px;font-size:15px}
 @media (max-width:640px){.mqs-qs-h{gap:8px}.mqs-qs-o{flex-basis:100%;order:5;font-size:12.5px}.mqs-qs-t{flex:1 1 0;font-size:13px}.mqs-qs-t b{max-width:8em}.mqs-qs-av{display:none}}
 .mqh-zcall b{max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mqh-zc-bar{max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+/* Trang có thẻ (Khóa học, Module, Bảng giá, Danh hiệu, Chữ trên app, Tour hướng dẫn, Sổ tay): thanh thẻ dùng đúng kiểu .st-tabs của trình soạn */
+.ad-tabs{align-self:flex-start;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:-4px 0 0}
+.ad-tabs::-webkit-scrollbar{display:none}.ad-tabs a{flex:none}
+/* Danh sách khóa, module: thẻ bấm được (cùng kiểu .ad-link) xếp lưới */
+.ad-mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.ad-mods.in{padding:12px 20px 18px}
+.ad-mod{height:100%}
+.ad-mod p.ad-mute{margin:2px 0 0}
+.ad-mod-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 0;font-size:13px;color:var(--mute)}
+.ad-mod-meta span:empty{display:none}
+.ad-card .ad-res-h{padding:14px 18px 6px;margin:0;border-bottom:1px solid var(--line)}
+.ad-mod-c{display:flex;flex-direction:column;gap:12px}.ad-mod-c:hover{border-color:var(--red)}.ad-mod-c>.ad-link{flex:1}
+.ad-mod-acts{display:flex;gap:8px;flex-wrap:wrap}
+.ad-ul.in{padding:4px 20px 12px}.ad-ul.in li{align-items:center}.ad-ul.in li>span:first-child{flex:1}
+.ad-tabs.more{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}

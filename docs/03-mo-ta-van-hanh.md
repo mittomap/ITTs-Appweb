@@ -89,7 +89,7 @@ node scripts/para-coverage.js      # sau khi thêm câu Đọc: câu nào chưa 
 | `cover-levels-test.js` | Cờ + logo nằm trọn trong bìa ở mọi trình độ và độ rộng |
 | `rl-test.js` | Bài Đọc / Nghe: bấm câu sáng đúng đoạn, nút Đoạn / Cả bài, đánh dấu hiện trên thanh số câu, nhảy câu, có bộ đếm và đang thi thử thì không gợi ý, màn kết quả có bé nhận xét + lọc câu sai, tab Bài đọc / Câu hỏi trên điện thoại |
 | `filter-jump-test.js` | Bấm nút lọc ở Luyện tập, Thi thử, Khóa học, trang khóa (máy tính, máy tính bảng, điện thoại): trang không giật, rồi trượt cụm nút lọc lên sát dưới thanh trên cùng; hàng nút kéo ngang không bật về đầu |
-| `pace-test.js` | Đo tốc độ học: chỉ tính thao tác thật, rời tab không tính, đứng yên bị loại, tải lại cộng tiếp, ghi mẫu khi học thật, nhắc làm vội / chậm ở một dạng, hệ số lộ trình, thẻ Tiến độ, trang admin Nội dung cần xem lại (số liệu thật, link cũ, số liệu mẫu khi chưa có dữ liệu) |
+| `pace-test.js` | Đo tốc độ học: chỉ tính thao tác thật, rời tab không tính, đứng yên bị loại, tải lại cộng tiếp, ghi mẫu khi học thật, nhắc làm vội / chậm ở một dạng, hệ số lộ trình, thẻ Tiến độ, trang admin Câu học viên hay vấp (số liệu thật, link cũ, số liệu mẫu khi chưa có dữ liệu) |
 
 Biến `BASE` đổi địa chỉ thử (vd. `BASE=http://localhost:8765/dev.html node scripts/smoke-test.js`). `smoke-test.js` sinh tạm `admin-standalone.test.html` (đã có trong `.gitignore`).
 
@@ -116,7 +116,7 @@ Khi có máy chủ thật: thay bằng CI (build + test + deploy) và tên miề
 
 ## 6. Cập nhật nội dung qua admin
 
-1. Mở `admin.html`, hoặc trên app bấm bánh răng **Quản trị** ở thanh trên cùng, bật **Sửa trực tiếp tại giao diện** rồi bấm **Chọn chỗ để sửa** và bấm vào chữ / ảnh cần sửa (mọi trang, mọi hộp thoại): chữ nội dung mở ngăn soạn đúng ô, chữ giao diện sửa ngay trong hộp (vào Trải nghiệm học viên › Chữ & ảnh sửa trên app). Nút "Sửa trang này" vẫn mở cả mục của trang. Ngăn bên phải tự lưu nháp.
+1. Mở `admin.html`, hoặc trên app bấm bánh răng **Quản trị** ở thanh trên cùng, bật **Sửa trực tiếp tại giao diện** rồi bấm **Chọn chỗ để sửa** và bấm vào chữ / ảnh cần sửa (mọi trang, mọi hộp thoại): chữ nội dung mở ngăn soạn đúng ô, chữ giao diện sửa ngay trong hộp (vào Trải nghiệm học viên › Chữ trên app › thẻ Đã sửa trực tiếp trên app). Nút "Sửa trang này" vẫn mở cả mục của trang. Ngăn bên phải tự lưu nháp.
    Ngược lại, đang ở trang quản trị: bấm vào một ô rồi bấm **Xem trên app** để thấy chỗ đó trên app (tô sáng).
    Trước khi chạy thật: vào **Bán hàng › Thanh toán** điền ngân hàng, số tài khoản, chủ tài khoản; vào **Quy tắc học & điểm XP** tắt **Tài khoản mẫu** (bản demo có sẵn dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày; tắt thì lần mở app sau xóa sạch, học viên bắt đầu trống).
 2. Sửa nội dung, bấm **Lưu thay đổi** (trình soạn tự lưu). Nội dung vào bản nháp `itts-admin-draft` **trên trình duyệt đó**.
@@ -192,7 +192,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `itts-exam-reg-draft[-<mã>]` | Nháp hồ sơ đăng ký thi | `examreg.js` |
 | `itts-reports`, `itts-report-draft` | Phản ánh, nháp phản ánh | `report.js`, admin |
 | `itts-consults` | Yêu cầu tư vấn (lựa chọn Được tư vấn trước trong hộp Mua thêm) | `account.js`, admin |
-| `itts-mentor-q` | Điều hành Mentor trong ngày, câu hỏi bằng chữ và câu trả lời, lịch sử lượt, cộng bù `cred` (app và admin cùng trình duyệt dùng chung; chỉ dùng khi chưa điền máy chủ) | `mentorq.js`, `views/mentor.js`, admin |
+| `itts-mentor-q` | Điều hành buổi trong ngày, câu hỏi bằng chữ và câu trả lời, lịch sử lượt, cộng bù `cred` (app và admin cùng trình duyệt dùng chung; chỉ dùng khi chưa điền máy chủ) | `mentorq.js`, `views/mentor.js`, admin |
 | `itts-mq-uid`, `itts-mq-remote` | Có máy chủ chạy thử: mã ngẫu nhiên của học viên trên trình duyệt này, bản hàng chờ gần nhất lấy từ máy chủ | `mentorq.js` |
 | `itts-mq-key`, `itts-mq-cfgsent`, `itts-mq-by` | Admin, có máy chủ: mật khẩu Mentor, cài đặt đã gửi lên máy chủ, tên người cộng bù gần nhất | `admin.js` |
 | `itts-mq-force` | Bản demo: xem như trong giờ / ngoài giờ trực | `mentorq.js` |
@@ -214,13 +214,13 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 
 ### Vận hành Hỏi Mentor qua Zoom
 - **Tài khoản Mentor (từ 16/12/2026):** quản trị mở admin › Mentor › Tài khoản Mentor, bấm Tạo mã đăng nhập cho từng thầy rồi gửi riêng mã và link Cổng Mentor (`mentor.html`). Quên mã thì tạo mã mới; thầy nghỉ thì bật Tạm khóa. Sự cố thầy báo hiện số đỏ ở mục này, xử lý xong bấm Đã xử lý.
-- **Trực:** thầy mở Cổng Mentor, bấm Vào trực (tự vào phòng trống, không phân ca). Phòng đầy thì báo. Mỗi mã Mentor chỉ trực một phòng: đang trực ở máy khác thì máy thứ hai báo "Bạn đang trực Phòng X ở máy khác", muốn đổi máy thì bấm Kết thúc ca ở máy cũ (hoặc đóng trang đó, đợi khoảng 1 phút); quản trị có nút Kết thúc phòng ở admin › Điều hành Mentor (khi đang trực, nằm ở dòng phòng khác đầu thẻ Hàng chờ). Rớt mạng: đồng hồ lượt tự dừng, quá 3 phút thì học viên về đầu hàng chờ, không mất thời gian đã dùng. Người lạ trong Zoom bị mời ra sau 20 giây, thầy bấm Đúng học viên để giữ.
-- Khi trực, mentor ở trang Điều hành (Cổng Mentor hoặc admin): Hàng chờ là dải gọn ngay trên khung video (Xem hết để xem đủ; mời bằng nút Mời người kế tiếp ở thanh trên cùng); xong lượt bấm Xong lượt, mời người kế tiếp; cuối ca trả lời câu hỏi bằng chữ ở bảng cuối trang. Muốn xem lại hay sửa ghi chú, giao bài cho học viên đã xong lượt: cột phải › thẻ Hôm nay › bấm tên; xong bấm Về để quay lại người đang trong phòng. Nền đầu thẻ và dòng trạng thái cho biết đang ghi cho ai: xanh lá "Đang trong phòng", xanh dương "Lượt đã xong lúc…" (không dùng viền màu). Khung video chưa có hình là màn gọi (ảnh tròn, tên, trạng thái); mở phòng lỗi thì bấm Thử lại ngay trong khung. Câu hỏi gửi từ nút Hỏi Mentor câu này có khối ngữ cảnh (buổi, câu, đáp án học viên chọn); câu học viên đã sửa có dấu Đã sửa, câu Hỏi thêm hiện cả chuỗi, ô trả lời trả lời phần mới nhất. Admin › Sổ tay công việc có mục "Trực Hỏi Mentor qua Zoom".
-- Đổi khung giờ (chỉ dùng để ghi Trong giờ / Ngoài giờ), ngày trực, tên Phòng 1 và Phòng 2, thời lượng mỗi lượt, số giây chờ, số lần gọi: Khung giờ & phòng Mentor, rồi xuất bản. Phòng mở khi có Mentor bấm Vào trực; tên Mentor là tên tài khoản Mentor.
-- Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi. Có sai sót (Zoom lỗi, mentor vắng, trừ nhầm): Điều hành Mentor › Lượt đã gặp và cộng bù › Cộng bù, ghi lý do và người cộng.
+- **Trực:** thầy mở Cổng Mentor, bấm Vào trực (tự vào phòng trống, không phân ca). Phòng đầy thì báo. Mỗi mã Mentor chỉ trực một phòng: đang trực ở máy khác thì máy thứ hai báo "Bạn đang trực Phòng X ở máy khác", muốn đổi máy thì bấm Kết thúc ca ở máy cũ (hoặc đóng trang đó, đợi khoảng 1 phút); quản trị có nút Kết thúc phòng ở admin › Điều hành buổi (khi đang trực, nằm ở dòng phòng khác đầu thẻ Hàng chờ). Rớt mạng: đồng hồ lượt tự dừng, quá 3 phút thì học viên về đầu hàng chờ, không mất thời gian đã dùng. Người lạ trong Zoom bị mời ra sau 20 giây, thầy bấm Đúng học viên để giữ.
+- Khi trực, mentor ở trang Điều hành (Cổng Mentor hoặc admin): Hàng chờ là dải gọn ngay trên khung video (Xem hết để xem đủ; mời bằng nút Mời người kế tiếp ở thanh trên cùng); xong lượt bấm Xong lượt, mời người kế tiếp; cuối ca trả lời câu hỏi bằng chữ ở bảng cuối trang. Muốn xem lại hay sửa ghi chú, giao bài cho học viên đã xong lượt: cột phải › thẻ Hôm nay › bấm tên; xong bấm Về để quay lại người đang trong phòng. Nền đầu thẻ và dòng trạng thái cho biết đang ghi cho ai: xanh lá "Đang trong phòng", xanh dương "Lượt đã xong lúc…" (không dùng viền màu). Khung video chưa có hình là màn gọi (ảnh tròn, tên, trạng thái); mở phòng lỗi thì bấm Thử lại ngay trong khung. Số đỏ trên menu Điều hành buổi = người chờ phòng mình + câu hỏi bằng chữ chưa trả lời. Câu hỏi gửi từ nút Hỏi Mentor câu này có khối ngữ cảnh (buổi, câu, đáp án học viên chọn); câu học viên đã sửa có dấu Đã sửa, câu Hỏi thêm hiện cả chuỗi, ô trả lời trả lời phần mới nhất. Admin › Sổ tay công việc có mục "Trực Hỏi Mentor qua Zoom".
+- Đổi khung giờ (chỉ dùng để ghi Trong giờ / Ngoài giờ), ngày trực, tên Phòng 1 và Phòng 2, thời lượng mỗi lượt, số giây chờ, số lần gọi: Mentor › Khung giờ & phòng, rồi xuất bản. Phòng mở khi có Mentor bấm Vào trực; tên Mentor là tên tài khoản Mentor.
+- Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi. Có sai sót (Zoom lỗi, mentor vắng, trừ nhầm): Điều hành buổi › Lượt đã gặp và cộng bù › Cộng bù, ghi lý do và người cộng.
 - Chạy thử Zoom thật: làm theo [08 Hướng dẫn nối Zoom chạy thử](08-huong-dan-noi-zoom-chay-thu.md) (Script Properties, file mentor.gs, triển khai Phiên bản mới giữ link /exec, điền link vào admin, nhập mật khẩu Mentor).
 - Dev thử máy chủ Apps Script không cần Google: chạy `mentor.gs` trong Node với bộ giả lập PropertiesService, CacheService, SpreadsheetApp, Utilities, ContentService (mỗi dịch vụ vài dòng), trỏ `MENTOR_ROOM.api` tới `http://localhost:<cổng>` (app chấp nhận localhost để thử).
-- Đổi chữ trên trang Hỏi Mentor, hộp Hỏi Mentor câu này, hộp báo đến lượt, ô kiểm tra mic/camera: Khung giờ & phòng Mentor › Chữ trên trang Hỏi Mentor (bấm để mở, mỗi dòng có nhãn nói chữ đó hiện ở đâu; giữ nguyên `{n}`, `{time}`, `{room}`... vì app tự điền). Chữ trên nút hỏi trong bài: `qBtn`; gợi ý trong ô hỏi nhanh: `qPh`; lời mời mua gói trong hộp hỏi: `qBuy`; số câu hỏi thử cho người chưa có gói trả phí (tính cả Hỏi thêm): `freeAsks`; hạn dùng buổi Mentor: `validMonths` (tháng). Hoặc bật Sửa trực tiếp tại giao diện rồi bấm "Sửa" trên hộp hỏi.
+- Đổi chữ trên trang Hỏi Mentor, hộp Hỏi Mentor câu này, hộp báo đến lượt, ô kiểm tra mic/camera: Mentor › Khung giờ & phòng › Chữ trên trang Hỏi Mentor (bấm để mở, mỗi dòng có nhãn nói chữ đó hiện ở đâu; giữ nguyên `{n}`, `{time}`, `{room}`... vì app tự điền). Chữ trên nút hỏi trong bài: `qBtn`; gợi ý trong ô hỏi nhanh: `qPh`; lời mời mua gói trong hộp hỏi: `qBuy`; số câu hỏi thử cho người chưa có gói trả phí (tính cả Hỏi thêm): `freeAsks`; hạn dùng buổi Mentor: `validMonths` (tháng). Hoặc bật Sửa trực tiếp tại giao diện rồi bấm "Sửa" trên hộp hỏi.
 - Bản demo chưa có máy chủ: hàng chờ chỉ chung giữa app và admin mở trên cùng một trình duyệt. Luật và việc nối máy chủ, Zoom: [07 Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md).
 
 ### Cỡ hiển thị trên máy tính (CSS zoom)
@@ -247,9 +247,9 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 
 ## 10. Video giới thiệu app, Sổ tay hướng dẫn bằng ảnh
 
-**Video đang tạm dừng** theo yêu cầu, thay bằng **Sổ tay hướng dẫn bằng ảnh** (menu Sổ tay hướng dẫn trong app, Trợ giúp › Sổ tay bằng ảnh trong admin, bản in `huong-dan/`). Chi tiết ở [scripts/guidebook/README.md](../scripts/guidebook/README.md).
+**Video đang tạm dừng** theo yêu cầu, thay bằng **Sổ tay hướng dẫn bằng ảnh** (menu Sổ tay hướng dẫn trong app, Hướng dẫn › Sổ tay bằng ảnh trong admin, bản in `huong-dan/`). Chi tiết ở [scripts/guidebook/README.md](../scripts/guidebook/README.md).
 
-- Chữ sửa trong admin (Nội dung sổ tay bằng ảnh), xuất bản như nội dung khác.
+- Chữ sửa trong admin (Hướng dẫn › Sổ tay bằng ảnh › thẻ Sửa nội dung), xuất bản như nội dung khác.
 - **Ảnh không tự cập nhật.** Sau mỗi đợt đổi giao diện: `node scripts/guidebook/build.js` (cần server ở cổng 8765), kiểm dòng "không thấy", chạy smoke test, đẩy cả `huong-dan/` và `src/js/data/guidebook-shots.js`.
 - Khi đăng artifact app/admin phải kèm `huong-dan/img/*` (ảnh dùng trong trang sổ tay).
 
@@ -296,7 +296,7 @@ Tour chỉ vào phần tử bằng thuộc tính ổn định `data-tour-at="<m�
 - **Xóa một khu:** xóa hoặc tắt bước trong admin. Quên thì bước tự bỏ qua, smoke test báo.
 - **Thêm khu cần giới thiệu:** cách nhanh: Sửa trực tiếp › Thêm bước tour, chỉ vào chỗ đó (lưu bộ chọn CSS, dễ lạc khi đổi giao diện). Cách bền: gắn `data-tour-at="<mã-mới>"`, thêm một dòng vào `A.TOUR_AT` trong `tour.js` (tên hiện ở ô “Chỉ vào” của admin), rồi thêm bước.
 - **Trang mới cần tour riêng:** thêm vào `A.TOUR_PAGES` (tên, `re` đường dẫn, `go` link xem thử) và thêm bước có `page` tương ứng.
-- **Dạng câu hỏi / loại phần mới:** thêm mẹo `kind:<mã>` / `part:<mã>` trong admin › Hướng dẫn học viên › Mẹo lần đầu.
+- **Dạng câu hỏi / loại phần mới:** thêm mẹo `kind:<mã>` / `part:<mã>` trong admin › Hướng dẫn › Mẹo lần đầu.
 - **Dạng phần mới trong đề thi thử** (kiểu `type` mới trong `secs[].parts[]`): thêm vào hàm `howOf` trong `tour.js` (đổi kiểu phần sang mã `de:…`) và thêm mẹo `de:<mã>`. Smoke test gom mã `de:` của mọi đề trong `A.MOCKS` và báo nếu thiếu mẹo; đồng thời kiểm tra màn trước giờ thi của đề 1 (VSTEP), đề 5 (A2) và APTIS B1 có đủ số dạng.
 - **Kiểm tra:** `scripts/smoke-test.js` mở từng trang có tour ở 1280px và 390px, báo bước thiếu chỗ chỉ, kiểm tra nút dấu hỏi, Esc, và đủ mẹo cho mọi dạng câu, loại phần.
 - **Xem thử như học viên mới:** nút Xem thử trong admin, hoặc link `?tour=<trang>` (`home`, `course`, `lesson`, `practice`, `mock`, `1` = trang đang mở) và `?hints=lai` (xóa mẹo đã xem). Bộ test tự động không tự chạy tour trừ khi có `?tour`.
@@ -308,7 +308,7 @@ Cùng bộ máy với tour học viên (mục 11): cùng quy tắc tự chạy l
 | Điểm | Trang quản trị |
 |---|---|
 | Dữ liệu | `A.ADMIN_TOUR` (khóa nội dung `ADMIN_TOUR`, xuất bản cùng `content-data.js`), chỗ chỉ `A.ADMIN_TOUR_AT`, trang `A.ADMIN_TOUR_PAGES` trong `src/js/data/admin-tour.js`. |
-| Tour chính | Trang `main` (Bảng điều khiển `#/` hoặc `#/tong-quan`). Đóng tour chính khi chưa qua nửa thì các trang khác không tự chạy nữa. |
+| Tour chính | Trang `main` (Tổng quan `#/` hoặc `#/tong-quan`). Đóng tour chính khi chưa qua nửa thì các trang khác không tự chạy nữa. |
 | Trạng thái | localStorage `itts-admtour-state`, tách khỏi `itts-tour-state` của học viên (một máy vừa thử app vừa quản trị không lẫn). |
 | Nội dung đang sửa | Trong admin, `A.ADMIN_TOUR` đọc thẳng bản làm việc, nên Xem thử chạy ngay lời vừa gõ chưa lưu. |
 | Không chạy | Ngăn “Sửa trang này” trong app (`admin.html?embed=1`). Không tự chạy khi đang mở hộp thoại của trình soạn. |
@@ -316,7 +316,7 @@ Cùng bộ máy với tour học viên (mục 11): cùng quy tắc tự chạy l
 | Bước chỉ vào một ô cụ thể | `at: 'custom'` + `sel` là bộ chọn CSS, vd. `.ad-f:has([data-p='RULES:["demoAccount"]'])` (ô nhập có `data-p` = mã nội dung + đường dẫn). Đổi tên trường dữ liệu thì sửa bộ chọn; smoke test báo. |
 | Sổ tay công việc | `A.ADMIN_GUIDES` (khóa nội dung `ADMIN_GUIDES`), vẽ ở trang `#/huong-dan`. `tour` = mã trang trong `A.ADMIN_TOUR_PAGES`; smoke test báo việc có Chỉ tôi làm mà trang đó không có bước nào. |
 
-**Mã chỗ chỉ** (`data-tour-at`): menu `nav` (thanh menu bên trái; trên điện thoại là nút mở menu), mỗi mục menu tự có `m-<mã mục>` (vd. `m-soan-kh`, `m-reports`, `m-publish`); thanh trên `search`, `preview`, `openapp`, `help`, thanh lưu `savebar`; Bảng điều khiển `dash-stats`, `dash-draft`, `dash-quick`; Hướng dẫn sử dụng `gd-start`, `gd-limits`, `gd-tasks`; trang sửa `ed-add` (thanh trên bảng), `ed-row` (dòng đầu), `ed-form`, `ed-status`; trình soạn đề `st-meta`, `st-skills`; trình soạn `st-tabs`, `st-tree`, `st-strip`, `st-import`, `st-form`, `st-pv`, `st-status`, `st-errs`, `st-publish`; Phản ánh `rp-filter`, `rp-table`; Hồ sơ thi `er-filter`, `er-links`, `er-update`; Xuất bản `pub-preview`, `pub-file`, `pub-backup`.
+**Mã chỗ chỉ** (`data-tour-at`): menu `nav` (thanh menu bên trái; trên điện thoại là nút mở menu), mỗi mục menu tự có `m-<mã mục>` (vd. `m-soan-kh`, `m-reports`, `m-publish`); thanh trên `search`, `preview`, `openapp`, `help`, thanh lưu `savebar`; Tổng quan `dash-stats`, `dash-draft`, `dash-quick`; Hướng dẫn sử dụng `gd-start`, `gd-limits`, `gd-tasks`; trang sửa `ed-add` (thanh trên bảng), `ed-row` (dòng đầu), `ed-form`, `ed-status`; trình soạn đề `st-meta`, `st-skills`; trình soạn `st-tabs`, `st-tree`, `st-strip`, `st-import`, `st-form`, `st-pv`, `st-status`, `st-errs`, `st-publish`; Phản ánh `rp-filter`, `rp-table`; Hồ sơ thi `er-filter`, `er-links`, `er-update`; Xuất bản `pub-preview`, `pub-file`, `pub-backup`.
 
 - **Đổi giao diện admin một chỗ đang được chỉ:** giữ `data-tour-at` trên phần tử mới.
 - **Thêm chỗ mới / mục menu mới cần giới thiệu:** mục menu đã tự có `m-<mã>`; chỗ khác gắn `data-tour-at`. Thêm một dòng vào `A.ADMIN_TOUR_AT` để hiện trong ô “Chỉ vào”, rồi thêm bước trong admin.

@@ -1,6 +1,6 @@
 # 10. Nguyên tắc hiển thị: lúc nào nhìn cũng thoáng
 
-Áp cho app học viên, trang quản trị (kể cả Điều hành Mentor) và web giới thiệu. Ghi ngày 16/12/2026 theo yêu cầu của anh: dù trình duyệt zoom bao nhiêu hay màn hình cỡ nào, trang vẫn phải dễ đọc và thoáng.
+Áp cho app học viên, trang quản trị (kể cả Điều hành buổi) và web giới thiệu. Ghi ngày 16/12/2026 theo yêu cầu của anh: dù trình duyệt zoom bao nhiêu hay màn hình cỡ nào, trang vẫn phải dễ đọc và thoáng.
 
 ## 1. Cỡ thật trên màn mới là thứ cần giữ
 Cỡ thật = cỡ trong CSS × cỡ hiển thị của trang (admin › Cỡ hiển thị, mặc định 90% trên máy tính) × zoom của trình duyệt.
