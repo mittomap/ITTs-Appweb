@@ -63,16 +63,19 @@
   let cur = null;
 
   function sideResume() {
-    const last = store.get().lastLesson && A.findSession(store.get().lastLesson);
-    const s = last || A.VSTEP_SESSIONS[0], st = A.sessionStats(s), pct = Math.round(st.pct * 100);
-    return `<a class="side-course" href="${A.url.lesson(s.id)}"><small>Tiếp tục học</small><b>${A.esc(A.courseName(A.findCourse(A.courseOfSession(s.id) || A.MAIN_COURSE)))} · Buổi ${s.no}</b><span class="sc-t">${A.esc(s.title)}</span>
-      <span class="bar"><i style="width:${pct}%"></i></span><span class="sc-go">${st.started ? 'Học tiếp' : 'Bắt đầu'} ${icon.next(16)}</span></a>`;
+    /* Theo khóa của chính học viên (A.heroCta ở pages.js): học tiếp, khóa đang soạn bài, hay học thử khi chưa mua */
+    const H = A.heroCta ? A.heroCta() : null;
+    if (!H || !H.c) return '';
+    if (!H.s) return `<a class="side-course" href="${H.href}"><small>${A.esc(H.small)}</small><b>${A.esc(A.courseName(H.c))}</b><span class="sc-t">${A.esc(H.side || '')}</span><span class="sc-go">${A.esc(H.btn)} ${icon.next(16)}</span></a>`;
+    const s = H.s;
+    return `<a class="side-course" href="${H.href}"><small>${A.esc(H.small)}</small><b>${A.esc(A.courseName(H.c))} · Buổi ${s.no}</b><span class="sc-t">${A.esc(s.title)}</span>
+      <span class="bar"><i style="width:${H.pct}%"></i></span><span class="sc-go">${H.started ? 'Học tiếp' : 'Bắt đầu'} ${icon.next(16)}</span></a>`;
   }
   function shell(v, hash) {
     const TA = { '#/so-tay': 'guidebook', '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
     const hwN = A.mhwList ? A.mhwList().filter((h) => !h.res).length : 0; /* bài Mentor giao chưa làm: số đỏ trên menu Luyện tập */
     const navLinks = (cls) => NAV.filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so|so-tay|hoi-mentor)$/.test(n[0])).map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span>${n[0] === '#/luyen-tap' && hwN ? `<i class="nav-n" title="${A.uiTx ? A.uiTx('hwBadge', { n: hwN }) : hwN}">${hwN}</i>` : ''}</a>`).join('');
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797405214" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797405214" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797406803" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797406803" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px" data-tour-at="nav">${navLinks('nav-a')}</nav>
         ${sideResume()}</aside>

@@ -94,7 +94,7 @@
       return `${A.pageHead({ cls: 'er-hero', title: 'Đăng ký thi VSTEP, APTIS', sub: 'The Tutors nộp hồ sơ hộ và báo từng bước đến khi bạn nhận bằng.',
         aside: (() => { let d = null; try { d = JSON.parse(localStorage.getItem('itts-exam-reg-draft') || 'null'); } catch (e) { d = null; } return d && d.F && d.F.exam ? `<a class="btn b-r" href="${A.url.examRegNew()}">Điền tiếp hồ sơ ${esc(d.F.exam)} đang dở</a>` : `<a class="btn b-r" href="${A.url.examRegNew()}">Đăng ký kỳ thi mới</a>`; })() })}
         ${A.examRegReminder()}
-        <section class="stack"><div class="sec-h"><h2>Hồ sơ của bạn</h2></div>${act.length ? act.map(regCard).join('') : `<div class="card empty">${A.cam('think', 72)}<p class="muted">Chưa có hồ sơ nào. Bấm “Đăng ký kỳ thi mới” để bắt đầu.</p></div>`}</section>
+        <section class="stack"><div class="sec-h"><h2>Hồ sơ của bạn</h2></div>${act.length ? act.map(regCard).join('') : `<div class="card empty">${A.cam('think', 72)}<p class="muted">Chưa có hồ sơ nào. Bạn chọn kỳ thi, đơn vị, ngày thi và điền hồ sơ một lần; The Tutors nộp hộ rồi báo từng bước: nhận hồ sơ, đăng ký, nhắc ngày thi, điểm thi, nhận bằng. Bấm “Đăng ký kỳ thi mới” để bắt đầu.</p></div>`}</section>
         ${old.length ? `<section class="stack"><div class="sec-h"><h2>Đã xong hoặc đã hủy</h2></div>${old.map(regCard).join('')}</section>` : ''}
         ${infoBox()}
         <p class="er-priv">${A.icon.lock(13)} Bản demo: hồ sơ, số CCCD và ảnh giấy tờ chỉ lưu trên trình duyệt này, không gửi đi đâu. Khi có máy chủ, hồ sơ sẽ gửi tới trung tâm qua kết nối bảo mật.</p>`;
