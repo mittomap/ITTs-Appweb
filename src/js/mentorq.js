@@ -319,7 +319,14 @@
       return res;
     }).catch(() => { RS.busy--; RS.net = false; RS.lastPoll = Date.now(); return null; });
   };
-  const poll = (force) => { if (!api() || RS.busy) return; const e = mine(read()), page = ADM || /^#\/hoi-mentor/.test(location.hash) || e; if (force || Date.now() - (RS.lastPoll || 0) >= (page ? 4000 : 30000)) { RS.lastPoll = Date.now(); send(ADM ? 'admin' : 'state'); } };
+  /* Nhịp hỏi máy chủ (16/12/2026, giảm độ trễ giữa các trạng thái): đang có lượt thì 1,5 giây/lần, ở trang Hỏi Mentor hoặc Điều hành 4 giây,
+     trang khác 30 giây. Đang có lượt: học viên đang được gọi, đang trong phòng hoặc đứng đầu hàng; Mentor đang trực mà phòng có người được gọi,
+     đang trong phòng, hoặc hàng có người chờ. Chỉ vài máy chạy nhịp nhanh cùng lúc nên vẫn trong hạn mức Apps Script */
+  const hot = (d, e) => {
+    if (!ADM) return !!e && (e.status === 'call' || e.status === 'in' || (e.status === 'wait' && !d.list.some((x) => x.status === 'wait' && x.at < e.at)));
+    return !!HB && d.list.some((x) => (x.room === HB && (x.status === 'call' || x.status === 'in')) || x.status === 'wait');
+  };
+  const poll = (force) => { if (!api() || RS.busy) return; const d = read(), e = mine(d), page = ADM || /^#\/hoi-mentor/.test(location.hash) || e; if (force || Date.now() - (RS.lastPoll || 0) >= (hot(d, e) ? 1500 : page ? 4000 : 30000)) { RS.lastPoll = Date.now(); send(ADM ? 'admin' : 'state'); } };
   /* Thay đổi tại chỗ + gửi lên máy chủ (nếu có) */
   /* Hồ sơ học tập rút gọn gửi kèm khi xếp hàng: Mentor thấy ngay khi học viên vào phòng (khóa, tiến độ, buổi gần nhất, điểm gần đây, tỷ lệ đậu, dạng câu yếu) */
   const prof = () => {
@@ -490,7 +497,9 @@
             Promise.resolve(zc.addPin(o.userId)).then(() => { pinT.id = o.userId; }).catch(() => { /* bị từ chối (đang có người được làm nổi bật), lần đổi sau thử lại */ });
           } catch (e) { /* bỏ qua */ } };
           try { await Promise.resolve(zc.setViewType && zc.setViewType('speaker')); } catch (e) { /* iPhone, iPad: chỉ có lưới */ }
-          pin(); ['user-added', 'user-removed', 'user-updated'].forEach((ev) => { try { zc.on(ev, () => { clearTimeout(pinT.t); pinT.t = setTimeout(pin, 400); }); } catch (e) { /* bỏ qua */ } });
+          /* Có người vào, ra phòng Zoom: hỏi máy chủ ngay (không chờ tới nhịp kế tiếp) để trạng thái lượt hai bên đổi sớm */
+          let pT = 0; const kick = () => { clearTimeout(pT); pT = setTimeout(() => { if (zc === c0) poll(true); }, 300); };
+          pin(); ['user-added', 'user-removed', 'user-updated'].forEach((ev) => { try { zc.on(ev, () => { clearTimeout(pinT.t); pinT.t = setTimeout(pin, 400); if (ev !== 'user-updated') kick(); }); } catch (e) { /* bỏ qua */ } });
         }),
         leave: () => { const c = zc; zc = null; ZU = {}; const kill = () => { try { if (!zc && window.ZoomMtgEmbedded && window.ZoomMtgEmbedded.destroyClient) window.ZoomMtgEmbedded.destroyClient(); } catch (e) { /* bỏ qua */ } };
           return c ? Promise.resolve().then(() => c.leaveMeeting()).catch(() => {}).then(kill) : Promise.resolve(kill()); },
