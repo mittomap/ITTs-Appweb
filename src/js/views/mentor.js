@@ -118,7 +118,7 @@
         const x = d.list.find((e) => e.room === r.id && ['in', 'call'].includes(e.status));
         const L = A.mq.liveBy(r.id), st = !ro ? ['t-gray', T('rLiveTag')] : !x && L && L.pause ? ['t-amb', T('rPause')] : !x ? ['t-grn', T('rFree')] : x.status === 'call' ? ['t-amb', T(x.me ? 'rCallMe' : 'rCall')] : x.me ? ['t-red', T('rBusyMe')] : ['t-red', T('rBusy', { n: Math.max(1, Math.ceil((x.inAt + TM - Date.now()) / 6e4)) })];
         return `<article class="mq-rc${ro ? ' on' : ''}${r.img ? ' has-pic' : ''}">${r.img ? `<img class="mq-rc-pic${ro ? '' : ' off'}" src="${esc(r.img)}" alt="" loading="lazy" aria-hidden="true">` : ''}<div class="mq-rc-top"><span class="mq-rc-av${L ? ' live' : ''}" aria-hidden="true">${L ? ini(L.by) : av(r)}</span><div class="mq-rc-id"><b>${L ? esc(L.by) : esc(A.mq.roomLabel(r))}</b>${L ? `<small>${esc(A.mq.roomLabel(r))}</small>` : ro ? `<small>${H('rOnline')}</small>` : ''}</div></div><span class="tag ${st[0]} mq-rc-st">${esc(st[1])}</span>
-          ${ro ? `<dl class="mq-rc-m"><div><dt>${H('rEta')}</dt><dd>${!x && L && L.pause ? H('rEtaPause') : mins ? H('rEtaMin', { n: mins }) : H('rEtaNow')}</dd></div><div><dt>${H('rPickL')}</dt><dd>${H('rPickV', { n: wait })}</dd></div></dl>${canGo ? `<button type="button" class="btn btn-sm ${multi ? 'b-o' : 'b-r'} mq-rc-go" data-mqwant="${multi ? esc(r.id) : ''}" data-mqgo="1">${icon.video(15)} ${H('rGo')}</button>` : ''}` : `<p class="muted mq-rc-off">${H('rClosed')}</p>`}</article>`;
+          ${ro ? `<dl class="mq-rc-m"><div><dt>${H('rEta')}</dt><dd>${!x && L && L.pause ? H('rEtaPause') : mins ? H('rEtaMin', { n: mins }) : H('rEtaNow')}</dd></div><div><dt>${H('rPickL')}</dt><dd>${(wait ? H('rPickV', { n: wait }) : H('rPickV0'))}</dd></div></dl>${canGo ? `<button type="button" class="btn btn-sm ${multi ? 'b-o' : 'b-r'} mq-rc-go" data-mqwant="${multi ? esc(r.id) : ''}" data-mqgo="1">${icon.video(15)} ${H('rGo')}</button>` : ''}` : `<p class="muted mq-rc-off">${H('rClosed')}</p>`}</article>`;
       }).join('') + `<article class="mq-rc mq-qc"><div class="mq-qc-n${open ? '' : ' off'}">${open ? `<b>${waiting.length}</b>` : `<i class="mq-qc-ic" aria-hidden="true">${icon.users(22)}</i>`}<span>${open ? H('qLabel') : H('qClosed')}</span></div><p class="mq-qc-h muted">${H('qHint')}</p><ul class="mq-qc-l">${open && multi ? `<li>${icon.users(15)} ${H('qAny', { n: any })}${anyE ? ' · ' + (anyE.mins ? H('rWait', { n: anyE.mins }) : H('wNow')) : ''}</li>` : ''}<li>${icon.clock(15)} ${H('qTurn', { n: +C().turnMins || 5 })}</li></ul></article>`;
     };
     /* Chọn phòng khi xếp hàng: mặc định "Phòng nào trống trước" (hàng chung), hoặc chọn đích danh một phòng */
@@ -391,7 +391,7 @@
                 const z = A.mq.zoom.why(err); zreset(); A.mq.zoom.leave();
                 /* Phòng Zoom chưa bắt đầu: giữ lượt để bấm Vào phòng lại khi Mentor mở phòng */
                 if (z.kind === 'notStarted') { A.toast(T('tZoomWait')); A.rerenderView(); return; }
-                zerr = z.code ? T('tZoomCode', { code: z.code }) : '-'; A.toast(T('tZoomLink')); A.rerenderView();
+                zerr = z.kind === 'video' ? T('zNoVid') : z.code ? T('tZoomCode', { code: z.code }) : '-'; A.toast(T('tZoomLink')); A.rerenderView();
               });
           }).catch(() => { joining = false; zerr = '-'; A.rerenderView(); });
           return true;
