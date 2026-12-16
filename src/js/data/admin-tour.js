@@ -11,7 +11,7 @@
   const C = (page, sel, title, text, mood) => ({ page, at: 'custom', sel, title, text, mood: mood || 'ok', on: true });
   const F = (key, path) => `.ad-f:has([data-p='${key}:${JSON.stringify(path)}'])`;
   /* Như A.TOUR_NEW của app: trang mới tự chạy hướng dẫn kể cả khi đã bỏ qua tour chính; bước mới được thêm vào bản đã lưu */
-  A.ADMIN_TOUR_NEW = ['mteam', 'main:m-mteam', 'main:m-consults', 'main:m-RULES', 'mentorq', 'main:m-mentorq', 'mentorq:mq-server', 'mentorq:mq-turns', 'mentorcfg', 'mentorq:mqh-zoom', 'mentorq:mqh-shift', 'mentorq:mqh-rooms', 'mentorq:mqh-room', 'mentorq:mqh-next', 'mentorq:mqh-student'];
+  A.ADMIN_TOUR_NEW = ['mteam', 'main:m-mteam', 'main:m-consults', 'main:m-RULES', 'mentorq', 'main:m-mentorq', 'mentorq:mq-server', 'mentorq:mq-turns', 'mentorcfg', 'mentorq:mqh-zoom', 'mentorq:mqh-shift', 'mentorq:mqh-rooms', 'mentorq:mqh-room', 'mentorq:mqh-next', 'mentorq:mqh-student', 'mentorq:mqh-note'];
   A.ADMIN_TOUR = [
     /* Tour chính: Bảng điều khiển */
     S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Ở đây bạn soạn và sửa mọi thứ học viên thấy trong app, không cần biết code. Mình dẫn bạn đi một vòng khoảng 2 phút, sau đó mỗi trang lần đầu mở sẽ có hướng dẫn riêng.', 'hi'),
@@ -136,8 +136,9 @@
     S('mentorq', 'mqh-zoom', 'Phòng Mentor ngay trong trang', 'Vào trực rồi cứ để trang mở. Có học viên vào hàng, app đổ chuông, phát câu gọi thầy và tự mở phòng Mentor (bạn là chủ trì) ngay tại đây; học viên chỉ được gọi khi phòng đã mở xong. Hàng trống 3 phút thì app tự rời phòng, bạn vẫn đang trực. Đúng học viên tới lượt thì tự vào phòng; người lạ hiện cảnh báo và bị mời ra sau 20 giây nếu bạn không bấm Đúng học viên.', 'hi'),
     S('mentorq', 'mqh-shift', 'Vào trực', 'Bấm Vào trực: app tự xếp bạn vào phòng còn trống, Phòng 1 trước rồi Phòng 2. Các phòng đều có Mentor thì chưa vào được. Xong thì bấm Kết thúc ca; đóng trang quá 10 phút thì phòng tự tắt.', 'think'),
     S('mentorq', 'mqh-room', 'Thanh điều khiển', 'Phòng đang trực, kết nối, đồng hồ lượt và các nút Mời vào, Xong lượt, Bỏ qua. Cần đi đâu một lát thì bấm Ngưng nhận học viên, quay lại bấm Bắt đầu tự động nhận. Đồng hồ chỉ chạy khi cả bạn và học viên cùng trong phòng; ai rớt mạng thì đồng hồ dừng, học viên không mất thời gian.', 'think'),
-    S('mentorq', 'mqh-student', 'Mới: hồ sơ, ghi chú, đánh giá', 'Khi học viên vào lượt, cột này hiện câu hỏi, quá trình học (khóa, tiến độ, điểm bài thi gần nhất, dạng còn yếu) và các lượt đã gặp trước. Bên dưới chấm nhanh mức hiểu bài, gắn nhãn, ghi chú riêng cho Mentor, lời dặn và link tài liệu gửi học viên. Bấm Lưu, hoặc Xong lượt cũng tự lưu.', 'hi'),
-    S('mentorq', 'mqh-next', 'Hàng chờ', 'Những người đang chờ, kèm thời gian chờ và đã gặp Mentor mấy lần. Nhãn giữ chỗ là học viên bị rớt khỏi phòng, được ưu tiên vào lại.', 'ok'),
+    S('mentorq', 'mqh-student', 'Mới: hồ sơ học viên', 'Khi học viên vào lượt, cột này hiện câu hỏi, quá trình học (khóa, tiến độ, điểm bài thi gần nhất, dạng còn yếu) và các lượt đã gặp trước.', 'hi'),
+    S('mentorq', 'mqh-next', 'Hàng chờ, Hôm nay, Các phòng', 'Thẻ Hàng chờ: người đang chờ, thời gian chờ, đã gặp Mentor mấy lần (nhãn giữ chỗ là học viên bị rớt khỏi phòng, được ưu tiên vào lại). Thẻ Hôm nay: các lượt bạn đã gặp trong ngày, bấm một tên để mở lại hồ sơ, sửa ghi chú hay giao bài. Thẻ Các phòng: phòng nào đang có Mentor.', 'ok'),
+    S('mentorq', 'mqh-note', 'Mới: ghi chú lượt', 'Dưới khung video: chấm mức hiểu bài, gắn nhãn, một ô soạn có 2 thẻ Ghi chú riêng (chỉ Mentor thấy) và Lời dặn học viên (hiện trong app), rồi Gửi kèm bài luyện, tài liệu. Bấm Lưu; Xong lượt hay chuyển sang học viên khác cũng tự lưu.', 'hi'),
     S('mentorq', 'mqh-ctl', 'Người trong phòng Mentor', 'Ai đang trong phòng. Có người không khớp lượt nào thì hiện cảnh báo vàng.'),
     S('mentorq', 'mq-wait', 'Người đang chờ', 'Xếp theo thứ tự ai đến trước, cột Phòng chọn cho biết học viên muốn gặp phòng nào. Đọc trước câu hỏi và bài đính kèm để lượt gặp nhanh hơn. Mời thẳng một người vào phòng trống được nếu cần.'),
     S('mentorq', 'mq-turns', 'Mới: lượt đã gặp và cộng bù', 'Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi. Có sai sót (phòng gọi video lỗi, mentor vắng, trừ nhầm) thì bấm Cộng bù, ghi lý do và người cộng; học viên được cộng lại buổi và thấy lý do trong app.', 'ok'),
@@ -282,7 +283,8 @@
     'mqh-ctl': { name: 'Điều hành Mentor: người trong phòng Mentor', duty: 1 },
     'mqh-room': { name: 'Điều hành Mentor: thanh điều khiển', duty: 1 },
     'mqh-student': { name: 'Điều hành Mentor: hồ sơ và ghi chú học viên', duty: 1 },
-    'mqh-next': { name: 'Điều hành Mentor: hàng chờ của phòng', duty: 1 },
+    'mqh-next': { name: 'Điều hành Mentor: hàng chờ, hôm nay, các phòng', duty: 1 },
+    'mqh-note': { name: 'Điều hành Mentor: ghi chú lượt dưới khung video', duty: 1 },
     'mq-wait': { name: 'Điều hành Mentor: bảng người đang chờ' },
     'mq-server': { name: 'Điều hành Mentor: máy chủ, Zoom, mật khẩu Mentor' },
     'mq-turns': { name: 'Điều hành Mentor: lượt đã gặp và cộng bù' },
@@ -340,7 +342,9 @@
     S('mpq', 'mq-server', 'Kết nối', 'Cho biết cổng đã nối máy chủ và Zoom sẵn sàng chưa. Zoom chưa sẵn sàng thì báo quản trị ở mục Báo sự cố.'),
     S('mpq', 'mqh-shift', 'Vào trực', 'Bấm Vào trực: app tự chọn phòng còn trống (Phòng 1 trước). Các phòng đều có Mentor thì chờ phòng trống. Học viên thấy bạn theo tên tài khoản.'),
     S('mpq', 'mqh-zoom', 'Phòng Mentor ngay trong trang', 'Vào trực rồi cứ để trang mở, hàng trống thì chưa cần vào phòng. Có học viên vào hàng, app đổ chuông, phát câu gọi thầy và tự mở phòng Mentor ngay ở đây (bạn là chủ trì); học viên chỉ được gọi khi phòng đã mở xong. Người lạ bị mời ra sau 20 giây.'),
-    S('mpq', 'mqh-student', 'Học viên trong lượt', 'Câu hỏi, bài đính kèm, quá trình học. Sau lượt ghi chú, chấm nhanh, chèn mẫu lời dặn và tài liệu từ thư viện để gửi học viên.', 'think'),
+    S('mpq', 'mqh-student', 'Học viên trong lượt', 'Câu hỏi, bài đính kèm, quá trình học và các lượt đã gặp trước của học viên đang xem.', 'think'),
+    S('mpq', 'mqh-next', 'Hàng chờ và Hôm nay', 'Thẻ Hàng chờ là người đang chờ. Thẻ Hôm nay là các lượt bạn đã gặp trong ngày: bấm một tên để mở lại hồ sơ, sửa ghi chú hay giao bài, rồi bấm Về để quay lại người đang trong phòng.', 'think'),
+    S('mpq', 'mqh-note', 'Ghi chú lượt', 'Chấm mức hiểu bài, gắn nhãn, viết Ghi chú riêng (chỉ bạn thấy) hoặc Lời dặn học viên (hiện trong app), giao bài luyện và gửi tài liệu. Bấm Lưu; Xong lượt hay chuyển sang học viên khác cũng tự lưu.', 'ok'),
     S('mpq', 'mq-wait', 'Người đang chờ', 'Xếp theo ai đến trước. Phòng trống thì bấm Mời vào.'),
     S('mpq', 'mq-asks', 'Tin nhắn hỏi Mentor', 'Câu hỏi học viên nhắn khi chưa có Mentor trực. Trả lời ở đây, học viên thấy ngay trong app.'),
     S('mpstud', 'mp-stud', 'Học viên đã gặp', 'Mỗi học viên một thẻ: số lượt, lần gặp gần nhất, ghi chú và đánh giá. Gõ tên để tìm, bấm Sửa để thêm ghi chú.'),
@@ -352,7 +356,7 @@
     nav: { name: 'Menu bên trái', side: 'right' },
     'mp-user': { name: 'Tài khoản Mentor (cuối menu)', side: 'right' },
     'mp-now': { name: 'Tổng quan: vào trực' }, 'mp-stats': { name: 'Tổng quan: số liệu' }, 'mp-recent': { name: 'Tổng quan: học viên gặp gần đây' }, 'mp-todo': { name: 'Tổng quan: việc cần làm' },
-    'mq-server': { name: 'Điều hành buổi: kết nối' }, 'mqh-shift': { name: 'Điều hành buổi: vào trực' }, 'mqh-zoom': { name: 'Điều hành buổi: phòng Mentor' }, 'mqh-student': { name: 'Điều hành buổi: học viên trong lượt' }, 'mq-wait': { name: 'Điều hành buổi: người đang chờ' }, 'mq-asks': { name: 'Điều hành buổi: tin nhắn hỏi Mentor' },
+    'mq-server': { name: 'Điều hành buổi: kết nối' }, 'mqh-shift': { name: 'Điều hành buổi: vào trực' }, 'mqh-zoom': { name: 'Điều hành buổi: phòng Mentor' }, 'mqh-student': { name: 'Điều hành buổi: học viên trong lượt' }, 'mqh-next': { name: 'Điều hành buổi: hàng chờ và hôm nay' }, 'mqh-note': { name: 'Điều hành buổi: ghi chú lượt' }, 'mq-wait': { name: 'Điều hành buổi: người đang chờ' }, 'mq-asks': { name: 'Điều hành buổi: tin nhắn hỏi Mentor' },
     'mp-stud': { name: 'Học viên đã gặp: danh sách' }, 'mp-issue': { name: 'Báo sự cố: mẫu báo' }
   };
   A.MENTOR_TOUR_PAGES = {

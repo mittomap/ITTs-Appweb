@@ -250,7 +250,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.close();
   }
   /* Luyện tập + Tiến độ (16/12/2026): bảng Điểm mạnh, yếu theo dạng câu ở trang Tiến độ (lỗi cũ: chữ, % đè nhau, tràn khỏi thẻ ở Luyện tập);
-     Luyện tập chỉ còn Bài Mentor giao, Luyện nhanh và một dòng gợi ý, thanh lọc kỹ năng nằm ngay trên danh sách đề, bấm lọc thì tự cuộn tới danh sách.
+     Luyện tập chỉ còn Bài Mentor giao, Luyện nhanh và một dòng gợi ý, thanh lọc kỹ năng nằm ngay trên danh sách đề; bấm lọc thì trang đứng yên (anh dặn không tự cuộn).
      Mọi cỡ màn: không phần tử nào tràn khỏi thẻ, 3 cột của một dòng dạng câu không đè nhau, dạng chưa đủ câu không hiện % */
   for (const vp of [{ width: 1440, height: 900 }, { width: 1170, height: 800 }, { width: 1000, height: 800 }, { width: 390, height: 844 }]) {
     const p = await b.newPage({ viewport: vp }); await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' }));
@@ -264,10 +264,10 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     const rows = await p.locator('.weak .wk-row').count(), b1 = await over();
     await p.goto('about:blank'); await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(700);
     const b2 = await over(), lt = await p.evaluate(() => { const f = document.getElementById('pr-filter'); return { noWeak: !document.querySelector('.pr-top .weak, .pr-top + .weak'), hw: !!document.querySelector('.pr-top .mhw'), next: f && f.nextElementSibling && f.nextElementSibling.classList.contains('grp-flow') }; });
-    await p.click('#pr-filter [data-filter="listening"]'); await p.waitForTimeout(1200);
-    const after = await p.evaluate(() => { const f = document.getElementById('pr-filter').getBoundingClientRect(), c = document.querySelector('.grp-flow .test-card'); return { f: Math.round(f.top), c: c ? Math.round(c.getBoundingClientRect().top) : -1 }; });
-    const bad = b1.concat(b2); const ok = rows && lt.noWeak && lt.hw && lt.next && after.f >= 0 && after.f < 200 && after.c > 0 && after.c < vp.height - 100;
-    check(ok && !bad.length, `${vp.width}px Luyện tập, Tiến độ: Điểm mạnh, yếu ở Tiến độ (${rows} dạng) không đè, không tràn, chưa đủ câu không hiện %; Luyện tập thanh lọc sát danh sách (${lt.next}), bấm Nghe tự cuộn tới danh sách (thanh lọc ở ${after.f}px, đề đầu ở ${after.c}px) ${bad.slice(0, 4).join(' | ')}`);
+    const y0 = await p.evaluate(() => scrollY); await p.evaluate(() => document.querySelector('#pr-filter [data-filter="listening"]').click()); await p.waitForTimeout(1200);
+    const after = await p.evaluate((y0) => ({ still: Math.abs(scrollY - y0) < 2, nghe: [...document.querySelectorAll('.grp-flow .test-card')].length > 0 && document.querySelector('#pr-filter [data-filter="listening"]').getAttribute('aria-pressed') === 'true' }), y0);
+    const bad = b1.concat(b2); const ok = rows && lt.noWeak && lt.hw && lt.next && after.still && after.nghe;
+    check(ok && !bad.length, `${vp.width}px Luyện tập, Tiến độ: Điểm mạnh, yếu ở Tiến độ (${rows} dạng) không đè, không tràn, chưa đủ câu không hiện %; Luyện tập thanh lọc sát danh sách (${lt.next}), bấm Nghe thì lọc đúng (${after.nghe}) và trang đứng yên (${after.still}) ${bad.slice(0, 4).join(' | ')}`);
     await p.close();
   }
   /* Cổng Mentor: màn đăng nhập căn giữa ở mọi cỡ màn (lỗi 16/12/2026: dồn vào cột 260px bên trái), máy chủ treo thì sau 6 giây vẫn hiện ô nhập mã */

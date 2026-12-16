@@ -125,7 +125,7 @@
 
       P(H, 'Luyện tập', 'luyen-tap', 'Trang Luyện tập',
         'Đề rút gọn theo đúng dạng bài thi, luyện riêng từng kỹ năng. Đọc và Nghe chấm ngay, quy đổi thang 10; Viết và Nói có bài mẫu, tiêu chí tự chấm.', [
-          I('Chọn kỳ thi và kỹ năng', 'Đề VSTEP hoặc APTIS; lọc Nghe, Đọc, Viết, Nói. Thanh lọc nằm ngay trên danh sách đề, bấm là trang tự cuộn tới kết quả.', 'css:#pr-filter'),
+          I('Chọn kỳ thi và kỹ năng', 'Đề VSTEP hoặc APTIS; lọc Nghe, Đọc, Viết, Nói. Thanh lọc nằm ngay trên danh sách đề.', 'css:#pr-filter'),
           I('Luyện nhanh 5 phút', '5 câu chọn theo dạng bạn còn yếu. Ngày bận làm cái này để giữ chuỗi. Dòng Nên luyện thêm bên dưới chỉ dạng câu yếu nhất, bấm là luyện ngay; bảng điểm mạnh, yếu đầy đủ ở trang Tiến độ.', 'daily'),
           I('Thẻ đề', 'Thời gian, nội dung, mức độ, điểm cao nhất bạn đạt. Bấm Bắt đầu để làm.', 'box:Reading mini test 1'),
           I('Bộ đếm', 'Mặc định không bấm giờ và xem đáp án ngay. Tích Bộ đếm để làm như đi thi.', 'timer'),
@@ -401,8 +401,9 @@
           I('Máy chủ và Zoom', 'Mở ra khi chưa nối máy chủ, sai mật khẩu hay mất mạng. Nhập mật khẩu Mentor một lần trên máy trực; phòng chưa có phòng Zoom thì bấm Nối phòng Zoom.', 'mq-server'),
           I('Thanh điều khiển', 'Phòng đang trực, kết nối, đồng hồ lượt, các nút Mời vào, Xong lượt, Bỏ qua và Kết thúc ca. Cần đi đâu một lát thì bấm Ngưng nhận học viên (lượt đang diễn ra vẫn tiếp tục, học viên thấy thầy tạm nghỉ), quay lại bấm Bắt đầu tự động nhận. Đồng hồ chỉ chạy khi cả Mentor và học viên cùng trong phòng.', '2|mqh-room'),
           I('Phòng Mentor ngay trong trang', 'Có học viên vào hàng, app phát câu gọi thầy một lần rồi đổ chuông mỗi 20 giây và tự mở phòng Mentor tại chỗ, bạn là chủ trì. Học viên chỉ được gọi khi phòng đã mở xong, nên thời gian chờ không tính vào lượt. Hàng trống 3 phút thì app tự rời phòng, bạn vẫn đang trực. Trình duyệt tắt tiếng thì trang hiện nút Bật âm thanh. Đúng học viên tới lượt tự vào phòng; người không khớp lượt nào hiện cảnh báo vàng và bị mời ra sau 20 giây nếu bạn không bấm Đúng học viên.', '2|mqh-zoom'),
-          I('Hàng chờ', 'Người đang chờ, thời gian chờ, đã gặp Mentor mấy lần. Nhãn giữ chỗ là học viên bị rớt khỏi phòng, được ưu tiên vào lại.', '2|mqh-next'),
-          I('Hồ sơ, ghi chú, đánh giá', 'Câu hỏi và quá trình học của người đang trong lượt, các lượt đã gặp trước. Chấm nhanh mức hiểu bài, gắn nhãn, ghi chú riêng, lời dặn và link tài liệu gửi học viên (học viên chỉ thấy lời dặn và tài liệu).', '2|mqh-student'),
+          I('Hàng chờ, Hôm nay, Các phòng', 'Ba thẻ ở cột phải. Hàng chờ: người đang chờ, thời gian chờ, đã gặp Mentor mấy lần (nhãn giữ chỗ là học viên bị rớt khỏi phòng, được ưu tiên vào lại). Hôm nay: các lượt đã gặp trong ngày, bấm một tên để mở lại hồ sơ, sửa ghi chú, giao bài; thanh xanh nhắc bạn đang xem lượt cũ, bấm Về để quay lại người đang trong phòng.', '2|mqh-next'),
+          I('Hồ sơ học viên', 'Câu hỏi và quá trình học của người đang xem (người trong lượt, hoặc người bạn chọn ở thẻ Hôm nay), các lượt đã gặp trước.', '2|mqh-student'),
+          I('Ghi chú lượt', 'Dưới khung video: chấm mức hiểu bài, gắn nhãn, một ô soạn có 2 thẻ Ghi chú riêng (chỉ Mentor thấy) và Lời dặn học viên (hiện trong app), mục Gửi kèm cho học viên để giao bài luyện, gửi tài liệu. Bấm Lưu; Xong lượt hay chuyển học viên cũng tự lưu.', '2|mqh-note'),
           I('Toàn bộ hàng chờ', 'Thứ tự theo giờ xếp hàng, kèm câu hỏi, file và phòng học viên chọn.', 'mq-wait'),
           I('Lượt đã gặp và cộng bù', 'Lượt vào phòng đầu tiên trong ngày trừ 1 buổi. Có sai sót thì bấm Cộng bù, ghi lý do và người cộng.', 'mq-turns'),
           I('Tin nhắn hỏi Mentor', 'Gửi ngoài giờ hoặc từ nút Hỏi Mentor câu này trong bài. Trả lời bằng tin nhắn, học viên thấy ở trang Hỏi Mentor.', 'mq-asks')
