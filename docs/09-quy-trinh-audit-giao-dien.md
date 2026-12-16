@@ -32,4 +32,4 @@ Từ ngữ có dễ hiểu nhầm với người đọc thật không, tính nă
 - Web: thanh Early bird giờ chỉ trượt lên khi đã cuộn qua màn đầu (luồng web sửa). Nút nổi Tư vấn cũng chờ người xem cuộn xuống mới hiện.
 - App: bong bóng bạn đồng hành từng hiện 9 giây ngay lúc trang mở, che nút "Làm" của Việc hôm nay ở màn 1280. Giờ bé chờ 1,5 giây mới nói, nói 6 giây, và thu lại ngay khi người học cuộn hay bấm vào trang.
 - App, vai admin: thanh Sửa trang này / Chọn chỗ để sửa nằm đè lên nội dung, đây là công cụ đang dùng nên giữ, có nút × để ẩn. Cuối trang không còn bị che.
-- Còn lại: trên điện thoại, bong bóng của bé vẫn có thể nằm trên một nút trong 6 giây nếu người học chưa chạm vào trang.
+- Trên điện thoại bé không tự chào khi mở trang nữa (admin › Cỡ hiển thị › greetPhone để bật lại).

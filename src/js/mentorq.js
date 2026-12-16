@@ -335,6 +335,8 @@
     /* Mentor theo buổi tính theo NGÀY: lượt vào phòng đầu tiên trong ngày (Zoom báo đã vào phòng, hoặc học viên mở app Zoom trên điện thoại)
        trừ 1 buổi; các lượt sau cùng ngày không trừ nữa. Mỗi lượt tối đa turnMins phút, hỏi tiếp thì xếp hàng lại. Hết ngày là hết buổi.
        Trung tâm cộng bù ở admin khi có sai sót (credit). st.mentor.day: ngày đã trừ buổi gần nhất. */
+    /* Học viên đang ở phòng chờ Zoom: giữ lượt mời (máy chủ không tính là lỡ lượt) */
+    hold: (id) => (api() ? send('hold', { id }) : Promise.resolve()),
     enter: (id) => {
       let used = false;
       const r = mut((d) => {
@@ -397,7 +399,7 @@
        app không bao giờ thấy khóa. Điện thoại: Component View chỉ hỗ trợ máy tính, nên mở link mời trong app Zoom.
        Zoom báo đã vào phòng thì tính lượt (enter); Zoom báo đã rời phòng thì xong lượt (end). */
     zoom: (() => {
-      let zc = null;
+      let zc = null, ZU = {};
       const ver = () => String(cfg().zoomVer || '6.10.5').replace(/[^\d.]/g, '') || '6.10.5';
       const js = (src) => new Promise((ok, no) => { if ([...document.scripts].some((x) => x.src === src)) return ok(); const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = () => no(new Error('load')); document.head.appendChild(t); });
       /* Tải SDK từ CDN chính của Zoom (source.zoom.us). Không dùng jsDelivr: gói @zoom/meetingsdk hơn 150 MB, vượt giới hạn 50 MB của jsDelivr nên bị chặn */
@@ -422,14 +424,21 @@
           const w = Math.max(320, el.clientWidth || 640);
           await zc.init({ zoomAppRoot: el, language: 'vi-VN', patchJsMedia: true, leaveOnPageUnload: true, customize: { video: { isResizable: true, viewSizes: { default: { width: w, height: Math.round(w * 9 / 16) } } } } });
           zc.on('connection-change', (p) => { if (p && p.state === 'Closed' && onEnd) onEnd(); });
-          ['user-added', 'user-removed', 'user-updated'].forEach((ev) => { try { zc.on(ev, () => subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } })); } catch (e) { /* bản SDK cũ */ } });
+          /* Người ở phòng chờ Zoom có thể không nằm trong getAttendeeslist(): ghi lại từ sự kiện Zoom gửi (user-added/updated/removed) để Mentor thấy tên và cho vào từ app */
+          ZU = {};
+          ['user-added', 'user-removed', 'user-updated'].forEach((ev) => { try { zc.on(ev, (p) => { try { (Array.isArray(p) ? p : p ? [p] : []).forEach((u) => { if (!u || u.userId == null) return; if (ev === 'user-removed') delete ZU[u.userId]; else ZU[u.userId] = Object.assign(ZU[u.userId] || {}, u); }); } catch (e) { /* bỏ qua */ } subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); }); } catch (e) { /* bản SDK cũ */ } });
           await zc.join(Object.assign({ signature: t.signature, meetingNumber: t.meetingNumber, password: t.password || '', userName: name }, t.zak ? { zak: t.zak } : {}));
         }),
-        leave: () => { const c = zc; zc = null; return c ? Promise.resolve().then(() => c.leaveMeeting()).catch(() => {}) : Promise.resolve(); },
+        leave: () => { const c = zc; zc = null; ZU = {}; return c ? Promise.resolve().then(() => c.leaveMeeting()).catch(() => {}) : Promise.resolve(); },
         on: () => !!zc,
         /* Chủ trì điều hành từ nút của app (không bấm trong giao diện Zoom): danh sách người trong cuộc họp và phòng chờ, cho vào, mời ra, tắt mic */
         me: () => { try { return zc ? zc.getCurrentUser() : null; } catch (e) { return null; } },
-        people: () => { try { const me = zc && zc.getCurrentUser(); return zc ? (zc.getAttendeeslist() || []).filter((u) => !me || u.userId !== me.userId).map((u) => ({ id: u.userId, name: u.userName || u.displayName || '', hold: !!(u.isHold || u.bHold), muted: !!u.muted, host: !!u.isHost })) : []; } catch (e) { return []; } },
+        people: () => {
+          if (!zc) return [];
+          let me = null, L = []; try { me = zc.getCurrentUser(); } catch (e) { /* bỏ qua */ } try { L = (zc.getAttendeeslist() || []).slice(); } catch (e) { L = []; }
+          const ids = {}; L.forEach((u) => { ids[u.userId] = 1; }); Object.keys(ZU).forEach((k) => { const u = ZU[k]; if (!ids[u.userId]) L.push(u); else { const x = L.find((y) => y.userId === u.userId); if (x && u.bHold != null && x.bHold == null && x.isHold == null) x.bHold = u.bHold; } });
+          return L.filter((u) => !me || u.userId !== me.userId).map((u) => ({ id: u.userId, name: u.userName || u.displayName || '', hold: !!(u.isHold || u.bHold), muted: !!u.muted, host: !!u.isHost }));
+        },
         admit: (id) => (zc ? Promise.resolve().then(() => zc.admit(id)) : Promise.resolve()),
         expel: (id) => (zc ? Promise.resolve().then(() => zc.expel(id)) : Promise.resolve()),
         mute: (id) => (zc ? Promise.resolve().then(() => zc.mute(true, id)) : Promise.resolve()),

@@ -228,5 +228,15 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(!errs.length, 'hướng dẫn admin: không lỗi JS ' + errs.join(' | '));
     await p.close();
   }
+  /* Cổng Mentor: màn đăng nhập căn giữa ở mọi cỡ màn (lỗi 16/12/2026: dồn vào cột 260px bên trái), máy chủ treo thì sau 6 giây vẫn hiện ô nhập mã */
+  for (const vp of [{ width: 1280, height: 800 }, { width: 1920, height: 1080 }, { width: 390, height: 844 }]) {
+    const p = await b.newPage({ viewport: vp }); await p.route(/script\.google\.com/, () => {});
+    await p.goto(ORIGIN + 'mentor.html'); await p.waitForTimeout(1200);
+    const box = await p.evaluate(() => { const c = document.querySelector('.mp-login-card'); if (!c) return null; const r = c.getBoundingClientRect(); return { l: r.left, r: innerWidth - r.right }; });
+    check(box && Math.abs(box.l - box.r) < 4, `${vp.width}px Cổng Mentor: khung đăng nhập căn giữa (${box ? Math.round(box.l) + '/' + Math.round(box.r) : 'không thấy'})`);
+    await p.waitForTimeout(5600);
+    check(await p.locator('#mp-code').count() === 1, `${vp.width}px Cổng Mentor: máy chủ chậm vẫn hiện ô nhập mã sau 6 giây`);
+    await p.close();
+  }
   await b.close(); console.log(fail ? `${fail} failed` : 'all passed'); process.exit(fail ? 1 : 0);
 })();
