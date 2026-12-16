@@ -126,6 +126,7 @@
     ['rOwnHrs', 'Phòng giờ riêng: giờ mở · {s}', 'Phòng giờ riêng, mở {s} mỗi ngày'],
     ['rHrs', 'Phòng: giờ mở · {s}', 'Mở {s} mỗi ngày'],
     ['qCount', 'Hàng chờ: số người · {n}', '{n} người đang chờ'],
+    ['qHint', 'Thẻ hàng chờ: dòng giải thích hàng chờ chung', 'Hàng chờ chung: tới lượt, app tự đưa bạn vào phòng trống trước (Phòng 1 rồi Phòng 2).'],
     ['qClosed', 'Hàng chờ: chưa có Mentor trực', 'Hàng chờ mở khi Mentor vào phòng'],
     ['qAny', 'Hàng chờ: chọn phòng nào trống trước · {n}', '{n} người chọn phòng nào trống trước'],
     ['qTurn', 'Hàng chờ: thời lượng lượt · {n}', 'Mỗi lượt tối đa {n} phút'],
@@ -416,7 +417,7 @@
     histPer: 5, /* trang Hỏi Mentor: số mục mỗi trang ở Câu hỏi và các lượt của bạn */
     freeAsks: 1,
     validMonths: 6, /* buổi Mentor (kể cả buổi quà Trọn bộ) dùng trong bao nhiêu tháng kể từ ngày mua */
-    autoNext: false,
+    autoNext: true, /* phòng đã mở và trống thì app tự mời người kế tiếp (16/12/2026: hàng chờ chung, tới lượt app tự đưa vào phòng trống) */
     rateLabels: ['Chưa hiểu', 'Hiểu một phần', 'Tạm ổn', 'Hiểu tốt', 'Rất tốt'], /* đánh giá nhanh 1–5 sau mỗi lượt (Mentor bấm ở trang Điều hành) */
     noteTags: ['Tiến bộ', 'Cần luyện thêm', 'Hỏi lại lần sau', 'Cần tư vấn lộ trình', 'Nên học kèm 1-1'], /* nhãn bấm nhanh khi ghi chú lượt */
     /* Cổng Mentor (mentor.html): mẫu lời dặn bấm chèn nhanh, thư viện tài liệu gửi học viên, loại sự cố khi Mentor báo quản trị, link cổng gửi cho Mentor */
