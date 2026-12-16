@@ -104,7 +104,7 @@ git checkout main && git pull origin main      # luôn kéo main ngay trước k
 python3 -m http.server 8765 & node scripts/smoke-test.js
 git add -A && git commit -m "..."
 git push origin main
-git push origin main:claude/project-thread-hwxu91   # GitHub Pages chạy từ nhánh này
+git push origin main:claude/project-thread-hwxu91   # không bắt buộc nữa: CI tự đưa sau khi smoke test qua (mục 5a)
 ```
 
 - **File đóng gói phải đi cùng trang HTML** (16/12/2026: một lần đẩy chỉ commit `admin.html`, `index.html`, `mentor.html` mà quên `dist/`, trang thật trỏ tới file không có, admin hiện "Trang quản trị chưa mở được" cho mọi người). Nay `build.sh` tự `git add` file đóng gói mới cùng các trang HTML; `smoke-test.js` báo FAIL nếu trang trỏ tới file `dist/` chưa có trong git. Nếu gộp main bị xung đột ở `admin.html`, `index.html`, `mentor.html`, `dev.html`, `version.json`: lấy bản nào cũng được rồi chạy lại `build.sh`.
@@ -114,7 +114,24 @@ git push origin main:claude/project-thread-hwxu91   # GitHub Pages chạy từ n
 - **Artifact admin** (`3hkMLTCkHBXALd3whKPkYc`, khi có đổi admin): `index.html` = `admin.html` nhưng thay `src/admin/flag.js` bằng `src/admin/flag-standalone.js`; `app.html` = bản sao `index.html` của app (khung xem trước của trình soạn); kèm `dist/app-<V>.*`, `dist/hv-<V>.js`, `dist/bai-<V>.js` (khung xem trước `app.html` dùng), `content-data.js`, `assets/*`, `src/admin/*`.
 - Không đăng từ nhánh riêng chưa gộp `main`.
 
-Khi có máy chủ thật: thay bằng CI (build + test + deploy) và tên miền riêng; bỏ bước đẩy nhánh Pages.
+## 5a. CI/CD (GitHub Actions, từ 16/12/2026)
+
+Có 3 nơi chạy, mỗi nơi tự cập nhật khi đẩy `main` của repo tương ứng. Theo dõi ở tab **Actions** của từng repo; lượt chạy đỏ thì GitHub gửi mail cho người đẩy, trang trên mạng giữ nguyên bản trước.
+
+| Nơi chạy | Repo, workflow | Mỗi lần đẩy `main` | Cần cài một lần |
+|---|---|---|---|
+| **Web giới thiệu** https://thetutors.edu.vn/ (Vercel) + bản dự phòng GitHub Pages | `itts-app-web-info`, `.github/workflows/dong-bo-app.yml` | Dựng trang → `kiem-tra.js` (mọi trang, khung xem trước Quản trị web) → đăng Vercel → mở thử tên miền thật (phải trả 200) → đăng Pages | 3 secret `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` trong repo web (README web, mục Triển khai tự động). Chưa có thì chỉ Pages cập nhật |
+| **App học viên + admin cũ** https://mittomap.github.io/ITTs-Appweb/ | `ITTs-Appweb`, `.github/workflows/ci.yml`, việc *Smoke test app* và *Cập nhật GitHub Pages* | `smoke-test.js` trên đúng bản đóng gói đã đẩy (máy tính + điện thoại, file `dist/` có trong git) → qua thì đưa commit sang `claude/project-thread-hwxu91` | Không cần gì |
+| **Admin Next.js** (`admin-next/`) | `ITTs-Appweb`, `ci.yml`, việc *Admin Next.js* | Khi `main` có `admin-next/`: `npm ci`, `typecheck`, `build`, `smoke`. **Chưa đưa lên mạng** vì chưa có đăng nhập | Khi có đăng nhập: project Vercel thứ hai (Root Directory `admin-next`, tên miền `admin.thetutors.edu.vn`), secret `VERCEL_ADMIN_PROJECT_ID` (+ `VERCEL_TOKEN`, `VERCEL_ORG_ID`), biến `ADMIN_DEPLOY` = `1` |
+
+Ghi chú:
+- CI **không build lại** app: nó kiểm đúng các file đã commit. Vẫn chạy `./scripts/build.sh` trên máy trước khi đẩy (mục 5).
+- Đưa sang `hwxu91` chỉ đi tiến (fast-forward). Nếu ai đẩy thẳng commit vào `hwxu91` mà `main` không có, việc *Cập nhật GitHub Pages* báo đỏ, kèm danh sách commit lạ: gộp chúng vào `main` rồi đẩy lại. Đẩy tay `main:hwxu91` như trước vẫn được, CI thấy nhánh đã có commit thì bỏ qua.
+- Nhiều lần đẩy liền nhau: lượt cũ đang chạy bị hủy, chỉ lượt mới nhất đưa lên.
+- Không đưa tay web lên Vercel (`vercel --prod` từ máy cá nhân): bản đó không qua kiểm tra và bị lượt sau đè.
+- Quay lại bản trước: web → Vercel › Deployments › bản cũ › **Promote to Production**; app → `git revert` commit lỗi trên `main` rồi đẩy (CI đưa lại sang Pages).
+- **Tên miền** `thetutors.edu.vn` quản lý ở PA Việt Nam. Kiểm 16/12/2026: `@` có thừa bản ghi A `127.0.0.1` (một phần người xem vào lỗi), `www` chỉ trỏ `127.0.0.1` (không vào được). Cần xóa 2 bản ghi này, thêm CNAME `www` → `cname.vercel-dns.com`.
+- Việc còn lại để thôi dùng GitHub Pages cho app: đưa app lên Vercel với tên miền `app.thetutors.edu.vn` (cùng cách như admin Next.js), đổi link "Mở app" trong Quản trị web › Cài đặt.
 
 ## 6. Cập nhật nội dung qua admin
 
