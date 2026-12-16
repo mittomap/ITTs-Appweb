@@ -2,7 +2,7 @@
    - Tour chính (Trang chủ, 7 bước): tự chạy lần đầu vào app. Tour ngắn của từng trang (Khóa học, buổi học, Luyện tập, Thi thử):
      tự chạy lần đầu vào trang đó. Nút dấu hỏi trên thanh trên cùng (A.tourBtn) mở lại tour của trang đang xem (trang không có tour riêng: tour chính).
    - Mẹo lần đầu (A.hintSay, A.hintBtn): lần đầu gặp một dạng câu hỏi hoặc loại phần học, bé nói cách làm ngay trên câu đó.
-   - Nội dung từng bước ở A.TOUR (src/js/data/settings.js), sửa được trong trang quản trị: Bạn đồng hành > Tour hướng dẫn.
+   - Nội dung từng bước ở A.TOUR (src/js/data/settings.js), sửa được trong trang quản trị: Hướng dẫn học viên › Tour học viên.
    - Mỗi bước chỉ vào một chỗ (A.TOUR_AT). Chỗ không hiện trên màn hình đang dùng thì bỏ qua bước đó.
    - Màn hình hẹp: thẻ lời nằm sát mép dưới (hoặc mép trên nếu chỗ được chỉ ở nửa dưới). Màn hình rộng: thẻ đặt cạnh chỗ được chỉ, có mũi nhọn.
    - Trang quản trị (admin.html) dùng chính bộ máy này với dữ liệu riêng: A.ADMIN_TOUR, A.ADMIN_TOUR_AT, A.ADMIN_TOUR_PAGES (src/js/data/admin-tour.js).

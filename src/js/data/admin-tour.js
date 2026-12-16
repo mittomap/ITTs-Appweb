@@ -4,7 +4,7 @@
      lần đầu mở trang đó. Nút dấu hỏi trên thanh trên cùng mở lại hướng dẫn của trang đang xem (không có thì tour chính).
    - at: chỗ chỉ vào (mã trong A.ADMIN_TOUR_AT cuối file này); 'center' = giữa màn hình.
    - Chỗ không có trên màn hình lúc đó (vd. menu bên trái khi đang thu gọn trên điện thoại) thì bước đó tự bỏ qua.
-   Sửa được trong trang quản trị: Hướng dẫn › Tour hướng dẫn › thẻ Trang quản trị. */
+   Sửa được trong trang quản trị: Hướng dẫn nhân sự › Tour quản trị & Mentor › thẻ Trang quản trị. */
 (function (A) {
   const S = (page, at, title, text, mood) => ({ page, at, title, text, mood: mood || 'ok', on: true });
   /* Chỗ cụ thể trong một trang sửa (ô nhập của một mục): bước dùng bộ chọn CSS (sel) thay cho mã chỗ chỉ */
@@ -121,7 +121,7 @@
 
     /* Tour, mẹo, hướng dẫn quản trị */
     S('tourcfg', 'ed-row', 'Các bước hướng dẫn', 'Mỗi dòng là một bước: trang, chỗ chỉ vào, tiêu đề, lời. Tắt Đang dùng để ẩn bước, mũi tên để đổi thứ tự. Lời nên 1–2 câu.', 'hi'),
-    S('tourcfg', 'tabs', 'Các thẻ', 'Tour hướng dẫn có ba thẻ: Học viên, Cổng Mentor, Trang quản trị. Sổ tay bằng ảnh có thẻ Sửa nội dung, Hướng dẫn sử dụng có thẻ Sửa sổ tay công việc.', 'think'),
+    S('tourcfg', 'tabs', 'Các thẻ', 'Tour quản trị & Mentor có hai thẻ: Trang quản trị, Cổng Mentor. Tour học viên nằm ở nhóm Hướng dẫn học viên. Sổ tay bằng ảnh có thẻ Sửa nội dung, Hướng dẫn sử dụng có thẻ Sửa sổ tay công việc.', 'think'),
     S('tourcfg', 'ed-status', 'Xem thử ngay', 'Các nút Xem thử ở trên chạy hướng dẫn của trang đó như người mới. Sửa lời không làm người đã xem phải xem lại; thêm bước ở chỗ mới thì họ chỉ thấy bước mới.', 'think'),
 
     /* Phản ánh */
@@ -171,7 +171,7 @@
   ];
 
   /* Sổ tay công việc (trang Hướng dẫn sử dụng): việc người quản trị hay làm, các bước bằng lời thường.
-     open: link mở trang; tour: mã trang có hướng dẫn để nút Chỉ tôi làm chạy. Sửa được ở admin › Hướng dẫn › Hướng dẫn sử dụng › thẻ Sửa sổ tay công việc. */
+     open: link mở trang; tour: mã trang có hướng dẫn để nút Chỉ tôi làm chạy. Sửa được ở admin › Hướng dẫn nhân sự › Hướng dẫn sử dụng › thẻ Sửa sổ tay công việc. */
   const G = (group, title, when, steps, open, tour) => ({ group, title, when, steps, open: open || '', tour: tour || '', on: true });
   A.ADMIN_GUIDES = [
     G('Soạn nội dung', 'Sửa hoặc thêm câu trong một buổi học', 'Khi phát hiện câu sai đáp án, lời giải thích chưa rõ, hoặc cần thêm hoạt động.', [
@@ -217,9 +217,9 @@
     G('Bạn đồng hành & hướng dẫn', 'Sửa bé đồng hành và màu nhấn', 'Khi đổi tính cách, câu thoại hay màu của các bé.', [
       'Mở Trải nghiệm học viên › Bạn đồng hành, bấm một bé.', 'Màu chính: tên và thẻ của bé. Màu nhấn toàn trang: màu nút, mục đang chọn khi học viên chọn bé này; xem ô xem trước.', 'Câu tự giới thiệu hiện ở màn chọn bé lần đầu.', 'Câu thoại theo tình huống: mỗi tình huống nhiều câu, app chọn ngẫu nhiên.', 'Lời nhắn theo ngữ cảnh (bong bóng góc phải) ở mục riêng.'], '#/ban-dong-hanh', 'edit'),
     G('Bạn đồng hành & hướng dẫn', 'Sửa tour và mẹo cho học viên', 'Khi đổi giao diện app hoặc thêm dạng câu hỏi mới.', [
-      'Mở Hướng dẫn › Tour hướng dẫn (thẻ Học viên) hoặc Mẹo lần đầu.', 'Sửa lời, tắt bước không cần, đổi thứ tự.', 'Bấm Xem thử để chạy như học viên mới.', 'Muốn thêm bước ở một chỗ mới: trên app bật Sửa trực tiếp, bấm Thêm bước tour và chỉ vào chỗ đó.'], '#/tour-huong-dan', 'tourcfg'),
+      'Mở Hướng dẫn học viên › Tour học viên hoặc Mẹo lần đầu.', 'Sửa lời, tắt bước không cần, đổi thứ tự.', 'Bấm Xem thử để chạy như học viên mới.', 'Muốn thêm bước ở một chỗ mới: trên app bật Sửa trực tiếp, bấm Thêm bước tour và chỉ vào chỗ đó.'], '#/tour-huong-dan', 'tourcfg'),
     G('Bạn đồng hành & hướng dẫn', 'Sửa hướng dẫn cho người quản trị', 'Khi bàn giao cho người mới hoặc đổi cách làm.', [
-      'Mở Hướng dẫn › Tour hướng dẫn › thẻ Trang quản trị (các bước chạy trên từng trang), hoặc thẻ Sửa sổ tay công việc ở trang này.', 'Sửa lời, thêm bước, tắt bước.', 'Bấm Xem thử để chạy ngay, chưa cần lưu. Lưu và xuất bản để máy khác cũng thấy.'], '#/huong-dan-quan-tri', 'tourcfg'),
+      'Mở Hướng dẫn nhân sự › Tour quản trị & Mentor › thẻ Trang quản trị (các bước chạy trên từng trang), hoặc thẻ Sửa sổ tay công việc ở trang này.', 'Sửa lời, thêm bước, tắt bước.', 'Bấm Xem thử để chạy ngay, chưa cần lưu. Lưu và xuất bản để máy khác cũng thấy.'], '#/huong-dan-quan-tri', 'tourcfg'),
     G('Lưu & xuất bản', 'Đưa thay đổi tới học viên', 'Sau mỗi đợt sửa.', [
       'Bấm Lưu thay đổi (trình soạn tự lưu): thay đổi vào bản nháp, chỉ máy này thấy.', 'Bật Xem trước bản nháp, bấm Mở app để kiểm tra.', 'Mở Xuất bản & sao lưu, tải file content-data.js.', 'Đưa file lên website, thay file cùng tên (thường nhờ người phụ trách kỹ thuật).', 'Bấm Đánh dấu đã xuất bản. Học viên đang mở app sẽ được báo có bản mới.'], '#/xuat-ban', 'publish'),
     G('Lưu & xuất bản', 'Sao lưu, chuyển máy, khôi phục', 'Cuối mỗi buổi làm việc, hoặc khi đổi máy, đổi trình duyệt.', [
@@ -256,7 +256,8 @@
     'm-RULES': { name: 'Menu: Quy tắc học & điểm XP', side: 'right' },
     'm-PAYMENT': { name: 'Menu: Thanh toán', side: 'right' },
     'm-BUDDIES': { name: 'Menu: Bạn đồng hành', side: 'right' },
-    'm-TOUR': { name: 'Menu: Tour hướng dẫn', side: 'right' },
+    'm-TOUR': { name: 'Menu: Tour học viên', side: 'right' },
+    'm-ADMIN_TOUR': { name: 'Menu: Tour quản trị & Mentor', side: 'right' },
     'm-publish': { name: 'Menu: Xuất bản & sao lưu', side: 'right' },
     search: { name: 'Thanh trên: ô tìm kiếm' },
     preview: { name: 'Thanh trên: Xem trước bản nháp' },
@@ -345,7 +346,7 @@
     history: { name: 'Lịch sử thay đổi', re: R('lich-su'), go: () => '#/lich-su' },
     edit: { name: 'Trang sửa nội dung khác (từ vựng, module, câu thoại...)', re: /^#\/(?!soan)[\w-]/, go: () => '#/bo-tu-vung' }
   };
-  /* Cổng Mentor (mentor.html): tour riêng, sửa được ở admin › Hướng dẫn › Tour hướng dẫn › thẻ Cổng Mentor */
+  /* Cổng Mentor (mentor.html): tour riêng, sửa được ở admin › Hướng dẫn nhân sự › Tour quản trị & Mentor › thẻ Cổng Mentor */
   A.MENTOR_TOUR = [
     S('main', 'center', 'Chào bạn, đây là Cổng Mentor', 'Nơi bạn điều hành buổi gọi video với học viên, xem học viên đã gặp và báo sự cố cho quản trị. Mình dẫn bạn đi một vòng ngắn.', 'hi'),
     S('main', 'mp-now', 'Vào trực', 'Đến giờ thì bấm Vào trực: bạn được xếp vào phòng còn trống. Xong nhớ bấm Kết thúc ca ở trang Điều hành buổi.'),
