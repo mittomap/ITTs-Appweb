@@ -2961,3 +2961,4 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 @media (max-width:900px){.pr-top.has-hw{grid-template-columns:1fr}}
 @media (max-width:560px){.pr-top .daily{flex-wrap:wrap}.pr-top .daily .btn{width:100%;justify-content:center}}
 @media (max-width:560px){.pr-top .mhw-i{flex-direction:row;align-items:center}.pr-top .mhw-i .btn{width:auto}.pr-top .daily{flex-wrap:nowrap;align-items:center}.pr-top .daily p{display:none}.pr-top .daily .btn{width:auto}.pr-top .daily .cam,.pr-top .daily>svg{width:36px;height:36px}}
+.pr-filters{display:flex;flex-direction:column;gap:10px}
