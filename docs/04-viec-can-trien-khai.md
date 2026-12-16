@@ -153,3 +153,5 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 
 - Thêm quyền `meeting:write:meeting:admin` cho app Server-to-Server OAuth để máy chủ tự tắt phòng chờ Zoom. Chưa có thì quản trị bỏ tích Waiting Room từng phòng trên zoom.us.
 - Bản chính thức: nhận sự kiện vào/ra phòng từ Zoom webhook để đồng hồ lượt chính xác cả khi học viên dùng app Zoom trên điện thoại (hiện dùng nhịp trang học viên, cửa sổ 2 phút).
+- Cổng Mentor (`mentor.html`) đang dùng mã đăng nhập riêng, máy chủ chỉ giữ bản băm trong Script Properties (`MENTOR_TEAM`). Bản chính thức: tài khoản Mentor thật trong hệ phân quyền (mục 3), đăng xuất từ xa, nhật ký ai trực lúc nào.
+- Rớt kết nối: bản chạy thử dựa vào nhịp trang (Mentor 40 giây, học viên báo `here`). Bản chính thức nên dùng webhook Zoom (participant_joined/left) làm nguồn chính, nhịp trang làm dự phòng.

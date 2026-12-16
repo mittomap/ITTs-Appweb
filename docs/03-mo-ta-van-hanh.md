@@ -213,8 +213,10 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi thứ trong bộ nhớ, không ghi vào các khóa trên.
 
 ### Vận hành Hỏi Mentor qua Zoom
-- Trong ca trực, mentor mở admin › Mentor › Điều hành Mentor: phòng trống bấm Mời người kế tiếp, xong lượt bấm Xong lượt, mời người kế tiếp; cuối ca trả lời câu hỏi bằng chữ ở bảng cuối trang. Câu hỏi gửi từ nút Hỏi Mentor câu này có khối ngữ cảnh (buổi, câu, đáp án học viên chọn); câu học viên đã sửa có dấu Đã sửa, câu Hỏi thêm hiện cả chuỗi, ô trả lời trả lời phần mới nhất. Admin › Sổ tay công việc có mục "Trực Hỏi Mentor qua Zoom".
-- Đổi khung giờ (chỉ dùng để ghi Trong giờ / Ngoài giờ), ngày trực, tên Phòng 1 và Phòng 2, thời lượng mỗi lượt, số giây chờ, số lần gọi: Khung giờ & phòng Mentor, rồi xuất bản. Phòng mở khi có Mentor bắt đầu ca ở admin › Điều hành Mentor; tên Mentor do Mentor tự nhập khi bắt đầu ca.
+- **Tài khoản Mentor (từ 16/12/2026):** quản trị mở admin › Mentor › Tài khoản Mentor, bấm Tạo mã đăng nhập cho từng thầy rồi gửi riêng mã và link Cổng Mentor (`mentor.html`). Quên mã thì tạo mã mới; thầy nghỉ thì bật Tạm khóa. Sự cố thầy báo hiện số đỏ ở mục này, xử lý xong bấm Đã xử lý.
+- **Trực:** thầy mở Cổng Mentor, bấm Vào trực (tự vào phòng trống, không phân ca). Phòng đầy thì báo; quản trị có nút Kết thúc phòng ở admin › Điều hành Mentor. Rớt mạng: đồng hồ lượt tự dừng, quá 3 phút thì học viên về đầu hàng chờ, không mất thời gian đã dùng. Người lạ trong Zoom bị mời ra sau 20 giây, thầy bấm Đúng học viên để giữ.
+- Khi trực, mentor ở trang Điều hành (Cổng Mentor hoặc admin): phòng trống bấm Mời người kế tiếp, xong lượt bấm Xong lượt, mời người kế tiếp; cuối ca trả lời câu hỏi bằng chữ ở bảng cuối trang. Câu hỏi gửi từ nút Hỏi Mentor câu này có khối ngữ cảnh (buổi, câu, đáp án học viên chọn); câu học viên đã sửa có dấu Đã sửa, câu Hỏi thêm hiện cả chuỗi, ô trả lời trả lời phần mới nhất. Admin › Sổ tay công việc có mục "Trực Hỏi Mentor qua Zoom".
+- Đổi khung giờ (chỉ dùng để ghi Trong giờ / Ngoài giờ), ngày trực, tên Phòng 1 và Phòng 2, thời lượng mỗi lượt, số giây chờ, số lần gọi: Khung giờ & phòng Mentor, rồi xuất bản. Phòng mở khi có Mentor bấm Vào trực; tên Mentor là tên tài khoản Mentor.
 - Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi. Có sai sót (Zoom lỗi, mentor vắng, trừ nhầm): Điều hành Mentor › Lượt đã gặp và cộng bù › Cộng bù, ghi lý do và người cộng.
 - Chạy thử Zoom thật: làm theo [08 Hướng dẫn nối Zoom chạy thử](08-huong-dan-noi-zoom-chay-thu.md) (Script Properties, file mentor.gs, triển khai Phiên bản mới giữ link /exec, điền link vào admin, nhập mật khẩu Mentor).
 - Dev thử máy chủ Apps Script không cần Google: chạy `mentor.gs` trong Node với bộ giả lập PropertiesService, CacheService, SpreadsheetApp, Utilities, ContentService (mỗi dịch vụ vài dòng), trỏ `MENTOR_ROOM.api` tới `http://localhost:<cổng>` (app chấp nhận localhost để thử).
@@ -222,6 +224,8 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 - Bản demo chưa có máy chủ: hàng chờ chỉ chung giữa app và admin mở trên cùng một trình duyệt. Luật và việc nối máy chủ, Zoom: [07 Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md).
 
 ### Cỡ hiển thị trên máy tính (CSS zoom)
+
+- Trình duyệt đã tự thu nhỏ (người dùng bấm Ctrl − hoặc máy để tỉ lệ màn hình nhỏ) thì app bớt phần thu 90% của mình để chữ không quá nhỏ; chữ nhỏ nhất 12px. Nguyên tắc chi tiết: [10 Nguyên tắc hiển thị](10-nguyen-tac-hien-thi.md). Trước mỗi lần đẩy giao diện lớn, audit theo [09 Quy trình audit giao diện](09-quy-trinh-audit-giao-dien.md).
 
 - `A.applyUiZoom()` (src/js/util.js) đặt `zoom` trên thẻ `html` theo `A.DISPLAY.uiZoom` (admin: Cài đặt › Cỡ hiển thị) khi màn rộng từ 1024px; gọi ở mỗi lần vẽ trang (app.js `render`, admin.js `render`) và khi cửa sổ qua lại mốc 1024px.
 - Dưới zoom có 2 hệ đo: `getBoundingClientRect`, `scrollY`, `innerWidth/innerHeight`, `clientX`, `scrollHeight` của trang là px màn hình; giá trị ghi vào `style` (left, top, width, minHeight), `offsetWidth/Height`, `scrollTop` của khung cuộn bên trong là px trang. Đổi: px trang = px màn hình / `A.zf()`.
