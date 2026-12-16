@@ -107,6 +107,8 @@ git push origin main
 git push origin main:claude/project-thread-hwxu91   # GitHub Pages chạy từ nhánh này
 ```
 
+- **File đóng gói phải đi cùng trang HTML** (16/12/2026: một lần đẩy chỉ commit `admin.html`, `index.html`, `mentor.html` mà quên `dist/`, trang thật trỏ tới file không có, admin hiện "Trang quản trị chưa mở được" cho mọi người). Nay `build.sh` tự `git add` file đóng gói mới cùng các trang HTML; `smoke-test.js` báo FAIL nếu trang trỏ tới file `dist/` chưa có trong git. Nếu gộp main bị xung đột ở `admin.html`, `index.html`, `mentor.html`, `dev.html`, `version.json`: lấy bản nào cũng được rồi chạy lại `build.sh`.
+- **Bản nháp cũ phải mở được:** `smoke-test.js` mở admin với bản nháp lưu từ bản 15/12 (`scripts/fixtures/admin-draft-15-12.json`) và nhóm menu tên cũ. Không bao giờ hướng dẫn người dùng xóa nháp để sửa lỗi; thêm cài đặt mới thì code phải tự điền giá trị mặc định khi nháp cũ thiếu.
 - **GitHub Pages**: Settings › Pages › Deploy from branch `claude/project-thread-hwxu91`, thư mục gốc. Pages cho đệm khoảng 10 phút.
 - **Artifact app** (`LSCkJMtjztdv6jK8soFxGh`): đăng các file của bản đã gộp `main`: `index.html`, `admin.html`, `dev.html`, `content-data.js`, `version.json`, `assets/*`, `dist/app-<V>.*`, `dist/hv-<V>.js`, `dist/bai-<V>.js` mới, `src/**` (cần cho `dev.html` và admin).
 - **Artifact admin** (`3hkMLTCkHBXALd3whKPkYc`, khi có đổi admin): `index.html` = `admin.html` nhưng thay `src/admin/flag.js` bằng `src/admin/flag-standalone.js`; `app.html` = bản sao `index.html` của app (khung xem trước của trình soạn); kèm `dist/app-<V>.*`, `dist/hv-<V>.js`, `dist/bai-<V>.js` (khung xem trước `app.html` dùng), `content-data.js`, `assets/*`, `src/admin/*`.

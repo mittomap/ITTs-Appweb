@@ -234,10 +234,13 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   }
   /* Trang quản trị: mở được, không trắng, không lỗi JS (cả bản chạy riêng như artifact quản trị: flag-standalone.js) */
   const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..'), ORIGIN = BASE.replace(/\/[^/]*$/, '/');
-  for (const f of ['index.html', 'admin.html']) { /* mọi file nội bộ trang HTML trỏ tới phải có thật (tránh trang trắng vì file đóng gói đã xóa) */
+  for (const f of ['index.html', 'admin.html', 'mentor.html']) { /* mọi file nội bộ trang HTML trỏ tới phải có thật (tránh trang trắng vì file đóng gói đã xóa) */
     const refs = [...fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/(?:src|href)="(?!https?:|#|data:)([^"?#]+)/g)].map((m) => m[1]);
     const miss = refs.filter((r) => !fs.existsSync(path.join(ROOT, r)));
     check(!miss.length, `${f}: đủ ${refs.length} file được trỏ tới${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
+    /* Và phải nằm trong git (đã add): 16/12 một lần đẩy quên dist/, GitHub Pages trỏ tới file không có, admin báo chưa mở được */
+    let inGit = []; try { inGit = require('child_process').execSync('git ls-files --cached -- dist', { cwd: ROOT }).toString().split('\n'); } catch (e) { inGit = null; }
+    if (inGit) { const nog = refs.filter((r) => /^dist\//.test(r) && !inGit.includes(r)); check(!nog.length, `${f}: file đóng gói đã có trong git${nog.length ? ', chưa git add: ' + nog.join(', ') : ''}`); }
   }
   fs.writeFileSync(path.join(ROOT, 'admin-standalone.test.html'), fs.readFileSync(path.join(ROOT, 'admin.html'), 'utf8').replace('src/admin/flag.js', 'src/admin/flag-standalone.js'));
   try {
@@ -252,6 +255,22 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       await p.close();
     }
   } finally { fs.unlinkSync(path.join(ROOT, 'admin-standalone.test.html')); }
+  /* Bản nháp cũ (16/12/2026): admin phải mở được với bản nháp lưu từ bản 15/12 (trước khi sắp lại menu, thêm cài đặt Mentor...),
+     kể cả nhóm menu đang mở là tên cũ. Không bao giờ bắt người dùng xóa nháp: dữ liệu cũ phải tự khớp bản mới. */
+  {
+    const OLD = fs.readFileSync(path.join(__dirname, 'fixtures', 'admin-draft-15-12.json'), 'utf8');
+    for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+      const ctx = await b.newContext({ viewport: vp }); const p = await ctx.newPage(); const errs = [];
+      p.on('pageerror', (e) => errs.push(e.message));
+      await p.addInitScript((d) => { if (location.protocol !== 'about:' && !localStorage.getItem('itts-smoke-old')) { localStorage.setItem('itts-admin-draft', d); localStorage.setItem('itts-smoke-old', '1'); sessionStorage.setItem('itts-adm-nav', 'Hướng dẫn & trợ giúp'); } }, OLD);
+      for (const r of ['', '#/module', '#/khoa-hoc/vstep-b1', '#/goi-app', '#/huong-dan-quan-tri', '#/hang-cho-mentor', '#/khung-gio-mentor', '#/xuat-ban']) {
+        await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html' + r); await p.waitForTimeout(500);
+        const len = (await p.locator('#admin').innerText()).length, crash = await p.locator('.ad-crash').count();
+        check(!errs.length && !crash && len > 200, `admin với bản nháp cũ 15/12 ${vp.width}px ${r || '/'}: ${len} ký tự${crash ? ', hiện bảng lỗi' : ''}${errs.length ? ': ' + errs.join(' | ') : ''}`); errs.length = 0;
+      }
+      await ctx.close();
+    }
+  }
   /* Hướng dẫn trang quản trị (A.ADMIN_TOUR, src/js/data/admin-tour.js): mọi bước đang dùng phải tìm thấy chỗ chỉ trên trang của nó.
      Lỗi ở đây nghĩa là giao diện admin vừa đổi làm mất chỗ chỉ: gắn lại data-tour-at hoặc sửa bước (docs/03 mục 12). */
   {

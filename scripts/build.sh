@@ -56,3 +56,9 @@ awk -v V="$V" '
 sed -e 's#src/admin/flag.js#src/admin/flag-mentor.js#' -e 's#<title>[^<]*</title>#<title>Cổng Mentor · The Tutors</title>#' -e 's#<meta name="robots"[^>]*>#&\n<meta name="description" content="Cổng Mentor The Tutors: điều hành buổi Mentor qua Zoom, học viên đã gặp, báo sự cố.">#' admin.html > mentor.html
 printf '{"v":"%s"}\n' "$V" > version.json
 echo "build $V: $(wc -c < dist/hv-$V.js) B js học viên (+ $(wc -c < dist/bai-$V.js) B nội dung tải sau), $(wc -c < dist/app-$V.js) B js admin, $(wc -c < dist/app-$V.css) B css"
+# Đưa ngay file đóng gói mới vào git (16/12/2026: một lần đẩy chỉ commit các trang HTML mà quên dist/,
+# trang thật trỏ tới file không có trên GitHub, admin hiện "Trang quản trị chưa mở được").
+# smoke-test.js kiểm lại: mọi file trang HTML trỏ tới phải nằm trong git.
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  git add dist/app-$V.js dist/app-$V.css dist/hv-$V.js dist/bai-$V.js index.html admin.html mentor.html dev.html version.json src/js/app.js 2>/dev/null || true
+fi
