@@ -2756,7 +2756,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-z-note{font-size:12.5px;color:#A3A9B6;text-align:center}
 /* Phòng Zoom thật (Zoom Meeting SDK nhúng trong trang) */
 .mq-zslot{min-height:360px;border-radius:12px;overflow:hidden;background:#23252D}
-.mq-zhost{width:100%}
+.mq-zhost{width:100%;display:flex;flex-direction:column;align-items:center} /* khung Zoom rộng tối đa zoomW, căn giữa */
 .mq-wantnow{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}.mq-wantnow b{color:var(--ink)}
 .mq-moveopts{gap:8px;margin-top:12px}.mq-moveopts .btn{width:100%;justify-content:flex-start}
 .mq-sk button small{font-weight:500;opacity:.75}
