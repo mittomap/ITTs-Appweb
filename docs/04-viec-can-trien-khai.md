@@ -144,8 +144,8 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 - Đã kiểm trên Chrome (máy tính 1280, 1440px; điện thoại 390px). Cần kiểm thêm Safari và Firefox trên máy tính: tour hướng dẫn, menu “+ Thêm” trong trình soạn, kéo đổi độ rộng danh sách buổi. Trình duyệt quá cũ không hỗ trợ CSS zoom thì app hiện 100% như trước, không lỗi.
 
 ## Sửa trực tiếp mọi chữ, ảnh trên app và web (15/12/2026)
-- **Đăng nhập quản trị:** công tắc Sửa trực tiếp, nút Chọn chỗ để sửa và Quản trị web đang hiện theo cờ trên máy (`A.SHOW_ADMIN_LINK`, `itts-web-admin`). Khi có backend: chỉ tài khoản quản trị thấy, máy chủ kiểm quyền khi lưu.
-- **Lưu và xuất bản thẳng lên máy chủ:** hiện bản nháp nằm trong trình duyệt, xuất bản bằng file (`content-data.js` của app, `src/noi-dung.json` của web). Đã tính phương án xuất bản qua Apps Script + GitHub token nhưng anh quyết định giữ cách xuất bản bằng file (15/12/2026); để lại cho backend thật.
+- **Đăng nhập quản trị:** công tắc Sửa trực tiếp, nút Chọn chỗ để sửa của **app** vẫn hiện theo cờ trên máy (`A.SHOW_ADMIN_LINK`). Khi có backend của app: chỉ tài khoản quản trị thấy, máy chủ kiểm quyền khi lưu. **Quản trị web (website giới thiệu) đã xong phần này 16/12/2026:** phải đăng nhập (tài khoản, vai trò Quản trị / Soạn nội dung / Tư vấn) trên máy chủ `thetutors.edu.vn/api`, xem README repo web mục "Máy chủ API".
+- **Lưu và xuất bản thẳng lên máy chủ:** **app** vẫn để bản nháp trong trình duyệt, xuất bản bằng file `content-data.js`; để lại cho backend thật của app. **Website giới thiệu đã chuyển 16/12/2026:** nháp chung lưu trên máy chủ (Vercel Postgres), bấm Xuất bản trong Quản trị web là workflow `xuat-ban.yml` của repo web tự lấy bản mới về `src/noi-dung.json`, dựng và đăng khoảng 10 đến 15 phút sau, có lịch sử bản và quay lại bản cũ. Bỏ cách tải file `noi-dung.json` lên GitHub.
 - **Chữ sửa trực tiếp trên app (`UI_EDITS`, admin › Chữ trên app › thẻ Đã sửa trực tiếp trên app):** thay theo chữ nguyên văn của từng đoạn chữ. Khi dev đổi chữ gốc trong code, rà mục này trong admin và xóa dòng không còn tác dụng. Ảnh tải lên lưu dạng data URL trong file nội dung: khi có máy chủ, chuyển sang kho ảnh và lưu link.
 
 

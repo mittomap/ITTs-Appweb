@@ -364,7 +364,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **File chính:** `src/js/adminmode.js` (công tắc, nút nổi, ngăn), `src/js/liveedit.js` (chọn chỗ, áp `UI_EDITS`, `?hl=`, bản đồ khóa → trang), `src/js/pv.js` (liên kết chữ ↔ ô), `src/admin/admin.js` (nhận focus/click, nút Xem trên app), `src/js/content.js`.
 - **Dữ liệu:** `itts-admin-mode`, `itts-admin-draft` (khóa `UI_EDITS`: `{ text: [{ from, to, at, attr? }], img: [{ from, to, at }] }`).
 - **Giới hạn:** nút bật hiện cho mọi người (`A.SHOW_ADMIN_LINK`); khi có đăng nhập chỉ tài khoản quản trị được thấy. `UI_EDITS` thay theo chữ khớp nguyên văn của một đoạn chữ (text node): chữ ghép từ nhiều phần (vd. "Buổi 3 · Tên buổi") thì từng phần sửa riêng; chữ do code tạo theo số (đếm ngược, số buổi) đổi theo số nên không giữ được chữ sửa. Chữ giao diện đổi bằng `UI_EDITS` mà sau này dev đổi chữ gốc trong code thì dòng sửa hết tác dụng (admin vẫn giữ dòng, xóa đi được).
-- **Website giới thiệu:** máy đã mở Quản trị web thấy nút nổi **Sửa trực tiếp trang này** trên web; xem README của repo `itts-app-web-info`.
+- **Website giới thiệu:** bánh răng trên menu web có lựa chọn **Sửa trực tiếp trên giao diện**; từ 16/12/2026 phải đăng nhập Quản trị web mới sửa được (xem mục "Website giới thiệu: đăng nhập, form tư vấn, xuất bản qua máy chủ" bên dưới và README của repo `itts-app-web-info`).
 
 ### 24b. Cài đặt app: phần trước đây code cứng (12/12)
 - **Mô tả:** nhóm mới **Cài đặt app** trong admin, mọi thứ ở đây cũng sửa được ngay trên app bằng nút **Sửa trang này** (ngăn bên phải mở đúng mục, sửa đến đâu trang đổi đến đó, tự lưu nháp):
@@ -796,3 +796,10 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 ## Bé Cam nổi và thanh trên cùng trên điện thoại (16/12/2026)
 - Màn làm bài (buổi học, đề, Thi thử đang làm, câu hỏi Luyện tập, sổ câu sai) dưới 1024px: Bé Cam ẩn, Hỏi Mentor qua nút trong màn. Trang chừa đáy theo chỗ bé đang chiếm (`--fab-h`, tutor.js). Quy tắc: docs/10 mục 13.
 - Trang con trên điện thoại: nút quay lại thay logo, tên trang hiện ngay sau (cắt "…"), bánh răng Quản trị không còn đè nút quay lại.
+
+## Website giới thiệu: đăng nhập, form tư vấn, xuất bản qua máy chủ (16/12/2026)
+- **Vì sao:** anh yêu cầu web giới thiệu có máy chủ thật trên host dev đã có (Vercel + Postgres): Quản trị web trước đây ai có link cũng vào được, xuất bản phải tải file lên GitHub, form tư vấn chỉ vào Google Sheet và quản lý bằng mật khẩu chung `ADMIN_KEY`.
+- **Mô tả:** (1) Đăng nhập Quản trị web bằng tên hoặc email + mật khẩu; tài khoản đầu tiên `admin` (t8mclub@gmail.com) có mật khẩu tạm, lần đầu phải đổi. Vai trò: Quản trị (mọi việc, thêm/khóa tài khoản), Soạn nội dung (sửa, xuất bản), Tư vấn (Yêu cầu tư vấn). (2) Form Đăng ký tư vấn (popup và cuối trang) lưu vào database; Quản trị web › Yêu cầu tư vấn xem, lọc, đổi Xử lý, sửa, xóa, Xuất Excel; các mức Xử lý sửa ở Liên kết và form. (3) Lưu thay đổi = nháp chung trên máy chủ (hai người lưu cùng lúc thì người sau được báo); Cài đặt › Xuất bản tạo bản mới, workflow tự đăng web sau khoảng 10 đến 15 phút, có lịch sử bản, trạng thái "Đã lên web lúc …" và Quay lại bản này.
+- **File chính (repo web):** `server/app.js` (API), `server/migrations/001_quan-tri-web.sql` (bảng), `api/index.js` (hàm Vercel), `assets/admin/admin.js` (đăng nhập, Yêu cầu tư vấn, Tài khoản, Xuất bản), `assets/js/site.js` (form gửi `/api/leads`), `.github/workflows/xuat-ban.yml`, `scripts/lay-noi-dung.js`, `scripts/api-test.js`.
+- **Giới hạn / việc dev còn có thể làm:** chưa có mail báo đăng ký mới và quên mật khẩu qua email (cần dịch vụ gửi mail); app học (repo này) vẫn chưa có máy chủ, tiến độ học viên vẫn nằm trên máy.
+

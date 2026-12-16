@@ -145,3 +145,12 @@ Lỗi gốc 16/12/2026: Bé Cam nổi đè đáp án, nút Nộp bài, nút Đã
 - **Thanh trên cùng trên điện thoại**: trang con thì nút quay lại thay chỗ logo, sau nó là tên trang (dài thì cắt "…", dưới 360px chỉ còn cho trình đọc màn hình). Không dùng `:has()` cho bố cục chính (máy cũ không hiểu), dùng class `has-crumb` do app.js gắn.
 - Thêm thứ nổi mới (nút, thanh, bong bóng): phải nêu nó đè gì ở 320, 390, 768, 1023, 1280 và chừa chỗ theo cách trên.
 - Smoke (`scripts/smoke-test.js`) tự kiểm: nút quay lại không bị đè hay bị nén; Bé Cam không đè nút nào khi mở màn làm bài và khi cuộn hết trang; buổi học và Thi thử đang làm ở 320, 768, 1023, 1280.
+
+## 14. Lỗi, chờ tải, xung đột và bảng trên điện thoại (16/12/2026, rút ra khi làm đăng nhập Quản trị web)
+Người duyệt độc lập bắt được ở Quản trị web: lỗi form chỉ thoáng qua ở thông báo nhỏ, ô đếm hiện "0" lúc đang tải, hộp OK/Hủy dễ bấm nhầm mất việc, bảng bị cắt trên điện thoại. Áp cho app, admin app, Cổng Mentor và web:
+- **Lỗi của form hiện ngay dưới form** (chữ đỏ, `role=alert`), giữ nguyên chữ đã nhập. Thông báo nhỏ (toast) chỉ dùng để báo đã xong.
+- **Đang tải và lỗi tải thay chỗ nội dung**, không hiện số 0 hay bảng trống trông như "không có gì". Lỗi tải: một khối, nói lý do, có nút Thử lại. Không báo cùng một lỗi ở hai chỗ.
+- **Không dùng hộp OK/Hủy cho lựa chọn mà nút nào cũng mất dữ liệu** (vd. hai người cùng lưu). Dùng thẻ trong trang với nút ghi rõ việc ("Ghi đè bằng bản của tôi", "Lấy bản của X (bỏ thay đổi của tôi)", "Để sau") và cho tải bản của mình về trước.
+- **Hết phiên đăng nhập khi đang sửa dở không được mất thay đổi**: giữ lại, đăng nhập xong trả về; báo hết phiên bằng chữ thường, không đỏ như sai mật khẩu.
+- **Bảng nhiều cột trên điện thoại (≤ 640px) thành từng thẻ**: nhãn cột đứng trước giá trị, ô chọn và nút cao 44px, không bắt người dùng cuộn ngang mới thấy nút việc chính.
+- **Ẩn thứ vô nghĩa với vai trò**: tài khoản chỉ xử lý tư vấn không thấy ô tìm chữ trên web hay nút Xem trước.
