@@ -625,3 +625,5 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mqc-acts .ad-btn.ghost.danger{border-color:var(--line2)}
 @media (max-width:900px){.mqs-qs{top:8px}} /* điện thoại: thanh điều khiển không dính nên dải Hàng chờ dính sát mép trên */
 .mqc-bar .mqs-clock.conn b{font-size:15px;font-weight:600} /* học viên đã nhận lời, đang vào phòng: chữ thay số giây, dùng lại ba chấm của màn gọi */
+/* Khung video người nói (cả hai vai, rộng tối đa zoomW): căn giữa như phía học viên (16/12/2026) */
+.mqh-zhost{display:flex;flex-direction:column;align-items:center}
