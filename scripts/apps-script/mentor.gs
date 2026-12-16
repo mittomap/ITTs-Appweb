@@ -311,7 +311,7 @@ function mqIssueSave(x) {
   var f = sh.getRange('A:A').createTextFinder(x.id).matchEntireCell(true).findNext();
   if (f) sh.getRange(f.getRow(), 1, 1, row.length).setValues([row]); else sh.appendRow(row);
 }
-function mqTeamView(m) { return { id: m.id, name: m.name, rooms: m.rooms || [], shifts: m.shifts || [], on: m.on !== false, hasCode: !!m.h }; }
+function mqTeamView(m) { return { id: m.id, name: m.name, rooms: m.rooms || [], shifts: m.shifts || [], on: m.on !== false, hasCode: !!m.h, xung: m.xung === 'cô' ? 'cô' : 'thầy', voice: m.voice === 'nam' ? 'nam' : 'nu' }; }
 /* Học viên chỉ thấy đầy đủ dòng của mình; người khác chỉ còn trạng thái, phòng, giờ (để đếm người chờ, ước tính giờ vào) */
 function mqView(S, owner, all) {
   /* Admin thấy sid (mã học viên rút gọn, để gộp các lượt của cùng một người); học viên không thấy ghi chú, đánh giá, nhãn riêng của Mentor */
@@ -513,7 +513,7 @@ function mqHandle(p) {
         var hm = /^\d{2}:\d{2}$/;
         T = T.slice(0, 30).map(function (m, i) {
           var id = /^\w{1,24}$/.test(String(m.id || '')) ? String(m.id) : 'm' + Date.now().toString(36) + i;
-          return { id: id, name: String(m.name || '').trim().slice(0, 60) || 'Mentor', on: m.on !== false,
+          return { id: id, name: String(m.name || '').trim().slice(0, 60) || 'Mentor', on: m.on !== false, xung: m.xung === 'cô' ? 'cô' : 'thầy', voice: m.voice === 'nam' ? 'nam' : 'nu',
             rooms: (Array.isArray(m.rooms) ? m.rooms : []).map(String).filter(function (r) { return /^\w{1,20}$/.test(r); }).slice(0, 10),
             shifts: (Array.isArray(m.shifts) ? m.shifts : []).slice(0, 21).map(function (s) { return { d: Math.max(0, Math.min(6, parseInt(s.d, 10) || 0)), from: String(s.from || ''), to: String(s.to || ''), room: /^\w{1,20}$/.test(String(s.room || '')) ? String(s.room) : '' }; }).filter(function (s) { return hm.test(s.from) && hm.test(s.to) && s.from < s.to; }),
             h: oh[id] || '' };
