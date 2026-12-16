@@ -1714,7 +1714,12 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .dr-src-k{flex:none;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:4px 0;color:var(--mute)} /* nhãn trầm: điểm nhấn của khối là nút Xem bài đọc (docs/10 mục 8) */
 .dr-src-t{flex:1;min-width:0;display:flex;flex-direction:column}
 .dr-src-t b{font-size:15px}.dr-src-t small{font-size:12.5px;color:var(--mute)}
-.dr .passage{max-height:300px;width:100%}
+.dr .passage{width:100%}
+/* Bài đọc tự trượt mở (RULES.passageOpen): khung cao dần từ 0 tới cỡ thật, chữ hiện dần. Máy bật giảm chuyển động thì tắt theo luật chung ở đầu file */
+.dr .passage{max-height:min(300px,30vh)} /* bài đọc mở sẵn vẫn để thấy câu hỏi và đáp án đầu ở màn đầu (cả điện thoại nhỏ, xoay ngang) */
+.dr .passage>h4:first-child{display:none} /* tên bài đã ở thanh Bài đọc ngay trên, không lặp */
+.dr .passage.p-in{animation:pIn .42s cubic-bezier(.2,.7,.2,1);overflow:hidden}
+@keyframes pIn{from{max-height:0;opacity:0;padding-top:0;padding-bottom:0}}
 .dr .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dr .opt{position:relative;transition:transform .12s,border-color .15s}
 .dr .opt:not(:disabled):hover{border-color:var(--bfk);transform:translateY(-1px)}

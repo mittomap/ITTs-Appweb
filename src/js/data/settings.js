@@ -11,6 +11,7 @@
     goalOptions: [30, 50, 100, 150], /* lựa chọn mục tiêu XP trong Hồ sơ */
     planMins: [30, 45, 60, 90, 120], /* lựa chọn số phút học mỗi ngày trong Lộ trình */
     streakShields: 1, /* lượt giữ chuỗi tặng sẵn cho học viên mới */
+    passageOpen: true, /* Luyện tập (Luyện nhanh, luyện theo dạng, bài Mentor giao): khối Bài đọc tự trượt mở sẵn ở mỗi câu Đọc. Tắt thì đóng sẵn, học viên bấm Xem bài đọc mới mở */
     ownExamsOnly: true, /* Luyện tập, Thi thử chỉ hiện kỳ thi của khóa học viên đã mua (mua mỗi VSTEP thì không thấy hàng chọn VSTEP/APTIS). Chưa mua khóa nào thì thấy mọi kỳ thi */
     demoAccount: true, /* bản demo: người dùng có sẵn dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày (src/js/demo.js). Tắt khi chạy thật */
     xp: { right: 10, combo: 5, session: 20, practiceQ: 5, practiceSubmit: 20, drillWrong: 1, drillBonus: 10, mockQ: 3, mockDone: 40 },

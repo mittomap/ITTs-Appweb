@@ -176,7 +176,9 @@
     /* Bài Mentor giao: đủ số câu Mentor chọn, câu chưa làm hoặc làm sai trước */
     const make = () => daily ? pickDaily() : H ? (() => { const seen = ST().qseen, all = shuffle(A.allQs().filter((x) => x.t === kind)); return all.filter((x) => seen[x.k] !== 1).concat(all.filter((x) => seen[x.k] === 1)).slice(0, Math.max(1, +H.n || 10)); })() : shuffle(A.allQs().filter((x) => x.t === kind)).slice(0, 8);
     let Q = make();
-    let qi = 0, pick = null, res = [], t0 = performance.now(), tEnd = 0, tick = null, root, showP = false, playing = false;
+    /* Bài đọc tự mở (16/12/2026, anh duyệt): mặc định khối Bài đọc trượt mở sẵn (RULES.passageOpen, tắt ở admin › Quy tắc học & điểm XP).
+       showP = null là theo mặc định; học viên bấm Thu gọn/Xem bài đọc thì giữ lựa chọn đó cho các câu sau của lượt Chọn đáp án xong thì bài đọc luôn mở (không trượt, giữ đáp án vừa bấm đứng yên) để thấy chỗ tô bằng chứng; sau đó bấm Thu gọn chỉ áp cho câu đang xem (qOpen). pShown = bài đọc đang mở ở lần vẽ trước, để chỉ chạy hiệu ứng trượt khi bài đọc vừa mở ra (đổi bài hoặc bấm mở), không chạy lại khi chọn đáp án */
+    let qi = 0, pick = null, res = [], t0 = performance.now(), tEnd = 0, tick = null, root, showP = null, qOpen = null, pShown = null, pTog = false, playing = false;
     let combo = 0, best = 0, xp = 0, fx = false, started = !daily;
     const left = () => Math.max(0, 300 - Math.floor((performance.now() - t0) / 1000));
     const intro = () => A.clk.intro({ title: 'Luyện nhanh 5 phút', cancel: '#/luyen-tap', sub: `${Q.length} câu Đọc và Nghe · 5 phút`,
@@ -201,8 +203,9 @@
       </div>`;
     }
     function one() {
-      const { T, q } = Q[qi], R = T.skill === 'reading', ev = pick != null ? A.qEvidence(T, q) : null, open = showP || pick != null;
-      const ctx = R ? `<div class="dr-src"><span class="dr-src-k">Bài đọc</span><div class="dr-src-t"><b>${esc(T.passage.title)}</b><small>${T.passage.text.length} đoạn · ${esc(T.title)}</small></div><button class="btn btn-sm ${open ? 'b-o' : 'b-r'}" data-act="ptoggle" aria-expanded="${open}">${open ? 'Thu gọn' : 'Xem bài đọc'}</button></div>${open ? `<div class="passage" tabindex="0">${A.passageHTML(T, ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : ''}`
+      const { T, q } = Q[qi], R = T.skill === 'reading', ev = pick != null ? A.qEvidence(T, q) : null, open = pick != null ? qOpen !== false : showP != null ? showP : A.rule('passageOpen') !== false;
+      const slide = R && open && pShown !== T && (pick == null || pTog); pShown = R && open ? T : null; pTog = false;
+      const ctx = R ? `<div class="dr-src"><span class="dr-src-k">Bài đọc</span><div class="dr-src-t"><b>${esc(T.passage.title)}</b><small>${T.passage.text.length} đoạn · ${esc(T.title)}</small></div><button class="btn btn-sm ${open || pick != null ? 'b-o' : 'b-r'}" data-act="ptoggle" aria-expanded="${open}" aria-controls="dr-pass">${open ? 'Thu gọn' : 'Xem bài đọc'}</button></div>${open ? `<div class="passage${slide ? ' p-in' : ''}" id="dr-pass" tabindex="0">${A.passageHTML(T, ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : ''}`
         : `<div class="audio"><button class="play${playing ? ' on' : ''}" data-act="play" aria-label="Nghe đoạn">${playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}<div class="meta"><b>Bấm để nghe</b>${pick == null ? 'Có thể nghe lại khi luyện.' : ''}</div></div>${pick != null ? `<div class="transcript">${A.markIn(q.audio, ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : ''}`;
       return `${hero()}${dots()}<section class="card pad dr">
         ${ctx}
@@ -244,20 +247,23 @@
           pick = +d.pk; A.tts.stop(); playing = false; const ok = pick === cur.q.a; res[qi] = ok;
           A.recordQ(cur.T, cur.i, ok, pick); store.addXP(ok ? A.xpRule('practiceQ') : A.xpRule('drillWrong'));
           if (A.pace) A.pace.after(A.pace.answer('q:' + cur.k + ':' + run + qi, ok)); xp += ok ? 5 : 1;
+          /* Bài đọc đang thu gọn mà nay mở ra để thấy bằng chứng: giữ đáp án vừa bấm đứng yên trên màn (bù phần bài đọc cao thêm) */
+          const y0 = b.getBoundingClientRect().top;
           combo = ok ? combo + 1 : 0; best = Math.max(best, combo); fx = true; draw();
+          const nb = root.querySelector(`[data-pk="${pick}"]`); if (nb) window.scrollBy(0, nb.getBoundingClientRect().top - y0);
           if (qi + 1 >= Q.length) A.weakNudge();
-          const m = root.querySelector('mark.ev'); if (m) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          const m = root.querySelector('mark.ev'), pv = m && m.closest('.passage'); if (pv) pv.scrollTo({ top: Math.max(0, m.offsetTop - pv.offsetTop - 40), behavior: 'smooth' });
           return;
         }
-        if (d.act === 'ptoggle') { showP = !showP; draw(); return; }
+        if (d.act === 'ptoggle') { const now = !root.querySelector('.dr .passage'); if (pick != null) qOpen = now; else showP = now; pTog = now; draw(); const t = root.querySelector('[data-act=ptoggle]'); if (t) t.focus({ preventScroll: true }); return; }
         if (d.act === 'play') { if (playing) { A.tts.stop(); playing = false; } else if (A.tts.play(cur.q.audio, () => { playing = false; draw(); })) playing = true; else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); draw(); return; }
         if (d.act === 'next') {
-          qi++; pick = null; showP = false;
+          qi++; pick = null; qOpen = null;
           if (qi >= Q.length && daily) { const s = ST(), r = res.filter(Boolean).length, p = s.daily[A.today()]; s.daily[A.today()] = { r: Math.max(r, p ? p.r : 0), n: Q.length }; store.addXP(A.xpRule('drillBonus')); xp += A.xpRule('drillBonus'); }
           if (qi >= Q.length) { tEnd = performance.now(); if (H) { H.res = { r: res.filter(Boolean).length, n: Q.length, at: Date.now() }; store.save(); } }
           draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
         }
-        if (d.act === 'again') { run = Date.now().toString(36); Q = make(); qi = 0; pick = null; res = []; t0 = performance.now(); tEnd = 0; combo = 0; best = 0; xp = 0; draw(); window.scrollTo({ top: 0 }); }
+        if (d.act === 'again') { run = Date.now().toString(36); Q = make(); qi = 0; pick = null; qOpen = null; showP = null; pShown = null; res = []; t0 = performance.now(); tEnd = 0; combo = 0; best = 0; xp = 0; draw(); window.scrollTo({ top: 0 }); }
       }
     };
   };
