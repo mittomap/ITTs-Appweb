@@ -95,6 +95,22 @@ Lưu ý:
 
 Có app này thì app còn tự đọc tên cuộc họp làm tên phòng. Chưa có thì trang Điều hành vẫn mở phòng được nhưng Mentor vào như người tham gia; khi đó quản trị cần cuộc họp đã được chủ phòng bắt đầu trên zoom.us (việc kỹ thuật, học viên không thấy).
 
+## Tắt bớt nút trên khung video (16/12/2026)
+
+Khung Zoom nhúng trong app (Component View) không có tùy chọn ẩn từng nút trên thanh công cụ. App đã làm được những việc sau:
+- Khóa kéo thả và kéo dãn khung video.
+- Neo các bảng Cài đặt, Người tham gia, Trò chuyện, Thông tin ngay dưới khung video.
+- Khung chính là người kia, hình của mình là ô nhỏ.
+
+Các nút học viên không cần thì tắt trong cài đặt tài khoản Zoom của trung tâm. Vào zoom.us › Settings › Meeting, áp dụng cho cả 2 tài khoản phòng:
+- **Chat:** tắt Meeting chat. Mentor dặn dò qua app.
+- **Screen sharing:** để Who can share = Host Only.
+- **Captions:** tắt Closed captioning và Automated captions.
+- **Reactions:** tắt Meeting reactions và Non-verbal feedback.
+- **Virtual background:** tắt nếu không cần.
+
+Nút nào bị tắt ở tài khoản thì Zoom tự bỏ khỏi thanh công cụ. Mic, camera, Cài đặt (chọn mic, loa, camera) và nút rời phòng thì luôn còn.
+
 ## Đổi tên phòng, tên Mentor
 
 - Tên phòng: admin › Mentor › Khung giờ & phòng › Phòng › ô **Tên**, Lưu rồi Xuất bản.

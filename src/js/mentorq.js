@@ -464,8 +464,13 @@
              Khung rộng tối đa zoomW (admin, mặc định 640px), căn giữa, để video không chiếm hết màn hình */
           const cap = () => Math.max(320, Math.min(Number(cfg().zoomW) || 640, el.clientWidth || 640));
           const w = cap();
+          /* Khung video và các bảng của Zoom (Cài đặt, Người tham gia, Trò chuyện, Thông tin) mặc định kéo thả được và bật ra ở chỗ tùy ý,
+             học viên bấm vào là màn hình nhảy lung tung (16/12/2026). Khóa kéo thả, không cho kéo dãn khung, và neo mọi bảng ngay dưới khung video.
+             Component View không có tùy chọn ẩn từng nút trên thanh công cụ; nút nào không dùng thì tắt trong cài đặt tài khoản Zoom (docs/08) */
+          const pp = { popper: { disableDraggable: true, anchorElement: el, anchorReference: 'anchorEl', placement: 'bottom' } };
+          const pop = { setting: pp, participants: pp, chat: pp, meeting: pp, invite: pp, callMe: pp, activeApps: pp };
           const vsz = (x) => ({ width: x, height: x < 480 ? Math.max(280, Math.round(x * 9 / 8)) : Math.round(x * 9 / 16) });
-          await zc.init({ zoomAppRoot: el, language: 'vi-VN', patchJsMedia: true, leaveOnPageUnload: true, customize: { meetingInfo: [], /* ẩn bảng thông tin cuộc họp (số phòng, mật mã, link mời): không ai thấy để vào phòng ngoài app */ video: { isResizable: true, viewSizes: { default: vsz(w) }, defaultViewType: 'speaker' } } });
+          await zc.init({ zoomAppRoot: el, language: 'vi-VN', patchJsMedia: true, leaveOnPageUnload: true, customize: { meetingInfo: [], /* ẩn bảng thông tin cuộc họp (số phòng, mật mã, link mời): không ai thấy để vào phòng ngoài app */ video: { isResizable: false, popper: { disableDraggable: true }, viewSizes: { default: vsz(w) }, defaultViewType: 'speaker' }, ...pop } });
           zc.on('connection-change', (p) => { if (p && p.state === 'Closed' && onEnd) onEnd(); });
           /* Khung đổi cỡ (kéo dãn sidebar, đổi cỡ cửa sổ): video Zoom co giãn theo */
           try { if (window.ResizeObserver && zc.updateVideoOptions) { let rzT = 0, lw = w; new ResizeObserver(() => { clearTimeout(rzT); rzT = setTimeout(() => { const w2 = cap(); if (Math.abs(w2 - lw) < 24) return; lw = w2; try { zc.updateVideoOptions({ viewSizes: { default: vsz(w2) } }); } catch (e) { /* bản SDK cũ */ } }, 200); }).observe(el); } } catch (e) { /* bỏ qua */ }
