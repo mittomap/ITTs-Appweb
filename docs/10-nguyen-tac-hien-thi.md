@@ -86,9 +86,9 @@ Ghi ngày 16/12/2026 theo góp ý của anh: thẻ đề ở Luyện tập lên 
 ## 10. Khi audit
 Chạy `scripts/float-audit.js`, xem các dòng CHỮ NHỎ, CHỒNG NHAU, CHE NỘI DUNG. Xem tận mắt ảnh ở 1280×720 (màn laptop chật nhất) và 390. Nếu được, kiểm thêm với trình duyệt zoom 80% và 110%.
 
-## 9. Hiệu ứng "đang trực tuyến", "đến lượt" (16/12/2026, anh duyệt)
+## 9b. Hiệu ứng "đang trực tuyến", "đến lượt" (16/12/2026, anh duyệt)
 - Không dùng viền màu để báo trạng thái thẻ (viền xanh, vạch đỏ bên trái…). Viền thẻ luôn là màu `--line` như mọi thẻ. Trạng thái báo bằng nền nhạt, chấm màu, hình đầy màu hay xám mờ.
-- Hiệu ứng sáng nhẹ, thở chậm chỉ dùng cho chỗ cần báo một người thật đang có mặt hoặc một việc đang đợi mình ngay lúc này. Hiện có: thẻ phòng có Mentor đang trực (`.mq-rc.on`: vầng sáng quanh thẻ `mqGlow`, chấm xanh tỏa sóng `mqpulse`, chu kỳ 2 đến 3,2 giây), hộp "Tới lượt bạn" (`.dlg-mqcall`, `mqPulse`), chấm đang trực `.mq-pulse`.
+- Hiệu ứng sáng nhẹ, thở chậm chỉ dùng cho chỗ cần báo một người thật đang có mặt hoặc một việc đang đợi mình ngay lúc này. Hiện có: thẻ phòng có Mentor đang trực (`.mq-rc.on`: vầng sáng quanh thẻ `mqGlow`, chấm xanh tỏa sóng `mqpulse`, chu kỳ 2 đến 3,2 giây), hộp "Tới lượt bạn" (`.dlg-mqcall`, `mqPulse`), chấm đang trực `.mq-pulse`, dải Hàng chờ ở Điều hành buổi khi có người chờ (`.mqs-qs.has`: dải thở nhẹ vàng `mqWaitGlow`, chấm vàng tỏa sóng ở ảnh người đầu hàng `mqWaitDot`, ảnh người mới vào hàng trượt vào `mqSlideIn`).
 - Không dùng cho thẻ bình thường, nút, khuyến mãi, thông báo thường. Mỗi màn tối đa một nhóm đang thở. Phòng, thẻ không hoạt động thì đứng yên.
 - Máy bật giảm chuyển động (prefers-reduced-motion) thì mọi hiệu ứng tắt (quy tắc chung đầu app.css).
 
