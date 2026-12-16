@@ -181,13 +181,13 @@
     RULES: { unlockPct: 'Mốc mở khóa (% hoạt động đúng)', trialSes: 'Số buổi học thử khi chưa mua hoặc khóa đã hết hạn', lockNoneTitle: 'Chưa mua khóa: tiêu đề trang khóa bài', lockNoneText: 'Chưa mua khóa: lời nhắn · {khoa} = tên khóa, {n} = số buổi học thử', lockExpTitle: 'Khóa hết hạn: tiêu đề trang khóa bài', lockExpText: 'Khóa hết hạn: lời nhắn · {khoa} = tên khóa, {ngay} = ngày hết hạn', hearts: 'Số tim mỗi phần', dailyGoal: 'Mục tiêu XP mặc định mỗi ngày', goalOptions: 'Lựa chọn mục tiêu XP (Hồ sơ)', planMins: 'Lựa chọn số phút học mỗi ngày (Lộ trình)',
       streakShields: 'Lượt giữ chuỗi tặng học viên mới',
       skipBadge: 'Mở trước: nhãn trên thẻ buổi chưa tới lượt · {prev} = buổi nên học trước', skipBtn: 'Mở trước: chữ trên nút cạnh thẻ buổi · {s} = buổi đó', skipTitle: 'Mở trước: tiêu đề hộp hỏi · {s} = buổi/phần định mở',
-      skipAsk: 'Mở trước: lời bé nhắc trong hộp hỏi · {s}, {prev}, {pct} = mốc gợi ý, {be} = tên bé', skipOk: 'Mở trước: nút đồng ý mở · {s}', skipBack: 'Mở trước: nút học theo gợi ý · {prev}', skipAll: 'Mở trước: lựa chọn mở toàn bộ khóa', selfYes: 'Tự đánh giá cuối buổi: chữ nút “đã nắm được”', selfNo: 'Tự đánh giá cuối buổi: chữ nút “chưa nắm được”', selfTip: 'Tự đánh giá cuối buổi: nhãn trước gợi ý ôn lại', titleHint: 'Danh hiệu: khóa đã học từ bao nhiêu % số buổi thì thẻ khóa nhắc “còn n buổi nữa là nhận danh hiệu”', demoAccount: 'Tài khoản mẫu: người dùng có sẵn dữ liệu demo đầy đủ (tiến độ, câu sai, kết quả, đơn mua, hồ sơ thi...), tự làm mới mỗi ngày. Tắt khi chạy thật', xp: 'Điểm XP từng việc',
+      skipAsk: 'Mở trước: lời bé nhắc trong hộp hỏi · {s} = buổi/phần định mở, {prev} = buổi nên học trước, {pct} = mốc gợi ý, {be} = tên bé', skipOk: 'Mở trước: nút đồng ý mở · {s} = buổi/phần định mở', skipBack: 'Mở trước: nút học theo gợi ý · {prev}', skipAll: 'Mở trước: lựa chọn mở toàn bộ khóa', selfYes: 'Tự đánh giá cuối buổi: chữ nút “đã nắm được”', selfNo: 'Tự đánh giá cuối buổi: chữ nút “chưa nắm được”', selfTip: 'Tự đánh giá cuối buổi: nhãn trước gợi ý ôn lại', titleHint: 'Mốc nhắc danh hiệu (%) · học từ bao nhiêu % số buổi của khóa thì thẻ khóa nhắc “còn n buổi nữa là nhận danh hiệu”', demoAccount: 'Bật tài khoản mẫu (dữ liệu demo đầy đủ, tự làm mới mỗi ngày; tắt khi chạy thật)', xp: 'Điểm XP từng việc',
       right: 'Bài học: mỗi hoạt động đúng', combo: 'Bài học: thưởng combo (từ 3 câu đúng liền)', session: 'Xong buổi học', practiceQ: 'Luyện Đọc, Nghe: mỗi câu đúng', practiceSubmit: 'Luyện Viết, Nói: nộp bài',
       drillWrong: 'Luyện theo dạng câu: câu sai vẫn được', drillBonus: 'Luyện nhanh 5 phút: thưởng khi xong', mockQ: 'Thi thử: mỗi câu đúng', mockDone: 'Thi thử: thưởng khi nộp đủ',
       odds: 'Nhà tiên tri: dự đoán tỷ lệ đậu (Trang chủ)', wScore: 'Trọng số: điểm các bài gần đây so với mốc mục tiêu', wProgress: 'Trọng số: tiến độ khóa', wHabit: 'Trọng số: học đều theo lịch (14 ngày gần nhất)', wTime: 'Trọng số: lộ trình kịp trước ngày thi',
-      minTests: 'Số bài có chấm điểm tối thiểu để bé dự đoán', recent: 'Lấy bao nhiêu bài gần nhất để tính điểm', lv1: 'Mốc 1 (%): từ đây đổi sang câu thoại mức trung bình', lv2: 'Mốc 2 (%): câu thoại mức khá', lv3: 'Mốc 3 (%): câu thoại mức cao' },
-    EARLY: { on: 'Đang chạy (tắt để dừng ngay, dù chưa hết giờ)', start: 'Bắt đầu lúc: năm-tháng-ngày giờ:phút, giờ Việt Nam (vd. 2026-12-15 20:00)', hours: 'Diễn ra bao nhiêu giờ (48 = hai ngày)', price: 'Giá Khóa lẻ trong thời gian ưu đãi (đồng, 0 = miễn phí)', priceFull: 'Giá Trọn bộ trong thời gian ưu đãi (đồng; để trống = giữ giá thường)', label: 'Nhãn ngắn (vd. Early bird)', title: 'Tiêu đề · {gia} = giá Khóa lẻ, {giatb} = giá Trọn bộ, {gio} = số giờ', text: 'Câu giải thích dưới tiêu đề', btn: 'Chữ trên nút' },
-    UPSELL: { on: 'Đang mời nâng cấp (tắt để ẩn thẻ)', off: 'Giảm thêm khi nâng cấp trong thời hạn ưu đãi (đồng, 0 = không giảm thêm, không đếm ngược)', hours: 'Đếm ngược: phần giảm thêm còn bao nhiêu giờ, tính từ lần đầu học viên thấy thẻ', until: 'Hoặc ngày kết thúc chung (năm-tháng-ngày, vd. 2027-01-31). Có ngày này thì dùng ngày này thay cho số giờ', label: 'Nhãn trên thẻ', text: 'Lời mời · {khoa} = các khóa đã có, {tronbo} = tên Trọn bộ, {n} = số khóa, {thang} = số tháng, {gia} = giá phải trả', textEarly: 'Lời mời khi đang Early bird (nâng cấp cùng giá người mới) · cùng các mã như trên', btn: 'Chữ trên nút', recoOn: 'Gợi ý khóa ở mục Khóa học khác (xếp lên đầu, có nhãn và lý do)', reco: 'Khóa gợi ý do trung tâm chọn: mã khóa cách nhau dấu phẩy (vd. vstep-b2, vstep-ld). Để trống = tự gợi ý các khóa còn lại trong lộ trình', recoMax: 'Gợi ý tối đa bao nhiêu khóa', recoLabel: 'Nhãn khóa gợi ý', recoWhy: 'Lý do khi tự gợi ý theo lộ trình · {kythi} = VSTEP, APTIS', recoWhyPick: 'Lý do khi trung tâm tự chọn khóa' },
+      minTests: 'Số bài có chấm điểm tối thiểu để bé dự đoán', recent: 'Lấy bao nhiêu bài gần nhất để tính điểm', lv1: 'Mốc 1 (%) · từ đây đổi sang câu thoại mức trung bình', lv2: 'Mốc 2 (%) · câu thoại mức khá', lv3: 'Mốc 3 (%) · câu thoại mức cao' },
+    EARLY: { on: 'Đang chạy (tắt để dừng ngay, dù chưa hết giờ)', start: 'Bắt đầu lúc (giờ Việt Nam)', hours: 'Số giờ diễn ra', price: 'Giá Khóa lẻ (0 = miễn phí)', priceFull: 'Giá Trọn bộ (để trống = giữ giá thường)', label: 'Nhãn ngắn (vd. Early bird)', title: 'Tiêu đề · {gia} = giá Khóa lẻ, {giatb} = giá Trọn bộ, {gio} = số giờ', text: 'Câu giải thích · {gia} = giá Khóa lẻ, {giatb} = giá Trọn bộ, {gio} = số giờ', btn: 'Chữ trên nút' },
+    UPSELL: { on: 'Đang mời nâng cấp (tắt để ẩn thẻ)', off: 'Giảm thêm khi nâng cấp (0 = không giảm thêm, không đếm ngược)', hours: 'Số giờ đếm ngược · tính từ lần đầu học viên thấy thẻ, hết giờ là hết phần giảm thêm', until: 'Hoặc ngày kết thúc chung · có ngày này thì dùng thay cho số giờ', label: 'Nhãn trên thẻ', text: 'Lời mời · {khoa} = các khóa đã có, {tronbo} = tên Trọn bộ, {n} = số khóa, {thang} = số tháng, {gia} = giá phải trả', textEarly: 'Lời mời khi đang Early bird · nâng cấp cùng giá người mới · {khoa} = các khóa đã có, {tronbo} = tên Trọn bộ, {n} = số khóa, {thang} = số tháng, {gia} = giá phải trả', btn: 'Chữ trên nút', recoOn: 'Gợi ý khóa ở mục Khóa học khác (xếp lên đầu, có nhãn và lý do)', reco: 'Khóa gợi ý do trung tâm chọn · bấm để chọn hoặc bỏ; không chọn khóa nào = tự gợi ý các khóa còn lại trong lộ trình', recoMax: 'Gợi ý tối đa bao nhiêu khóa', recoLabel: 'Nhãn khóa gợi ý', recoWhy: 'Lý do khi tự gợi ý theo lộ trình · {kythi} = tên kỳ thi', recoWhyPick: 'Lý do khi trung tâm tự chọn khóa' },
     PAYMENT: { bankName: 'Ngân hàng', accountNo: 'Số tài khoản', accountName: 'Chủ tài khoản', refPrefix: 'Tiền tố nội dung chuyển khoản', holdMins: 'Giữ đơn (phút)', methods: 'Cách thanh toán',
       on: 'Đang dùng', short: 'Tên ngắn (nút chọn)', name: 'Tên đầy đủ', sub: 'Hướng dẫn dưới nút', ic: 'Biểu tượng (bank, wallet, card)', id: 'Mã hệ thống (không đổi)' },
     LESSON_RANKS: { min: 'Từ % đúng', title: 'Danh hiệu', desc: 'Lời nhận xét' },
@@ -197,7 +197,7 @@
       api: 'Máy chủ chạy thử: địa chỉ Apps Script (đuôi /exec), đã điền sẵn link Sheet đăng ký. Để trống thì dùng lại link này; gõ "demo" để chạy bản demo trong trình duyệt. Máy chủ chưa có mã Hỏi Mentor thì app tự chạy như bản demo', zoomVer: 'Phiên bản Zoom Meeting SDK (vd. 6.10.5)', turnMins: 'Thời lượng mỗi lượt (phút)', warnMins: 'Báo sắp hết lượt trước (phút)',
       callSecs: 'Thời gian chờ học viên bấm Vào phòng (giây)', maxCalls: 'Số lần gọi, quá thì chuyển người kế tiếp', maxQueue: 'Số người tối đa trong hàng chờ (0 = không giới hạn)', freeAsks: 'Số câu nhắn hỏi dùng thử cho học viên chưa có gói Mentor trả phí, tính cả câu Hỏi thêm (0 = không cho)', validMonths: 'Buổi Mentor (kể cả buổi quà Trọn bộ) dùng trong bao nhiêu tháng kể từ ngày mua', text: 'Chữ trên trang Hỏi Mentor', qBtn: 'Chữ trên nút hỏi trong bài học', qPh: 'Gợi ý trong ô hỏi nhanh từ bài học', qBuy: 'Lời mời mua gói trong ô hỏi nhanh (học viên chưa có gói)', autoNext: 'Tự mời người kế tiếp khi phòng trống (tắt = mentor bấm mời)', autoAdmit: 'Tự cho học viên đang tới lượt vào phòng (chỉ khi tên trong Zoom có đúng mã lượt; người khác không bao giờ tự vào)', speak: 'Đọc thành tiếng thông báo cho học viên và Mentor (giọng tiếng Việt của trình duyệt)', rateLabels: 'Đánh giá nhanh sau lượt: tên 5 mức (1 đến 5)', noteTags: 'Nhãn bấm nhanh khi Mentor ghi chú lượt', noteTpl: 'Mẫu lời dặn: Mentor bấm để chèn nhanh vào lời dặn gửi học viên', docLib: 'Thư viện tài liệu: Mentor chọn nhanh để gửi học viên sau lượt', issueKinds: 'Loại sự cố Mentor chọn khi báo quản trị', portalUrl: 'Link Cổng Mentor (gửi cho Mentor cùng mã đăng nhập)',
       id: 'Mã (không đổi)', name: 'Tên', on: 'Đang dùng', offText: 'Lời giải thích ngoài giờ trực', askPh: 'Gợi ý trong ô câu hỏi' },
-    DISPLAY: { uiZoom: 'Cỡ chữ và khoảng cách trên máy tính (%): 90 = gọn, thoáng như khi thu nhỏ trình duyệt 90%; 100 = cỡ gốc; từ 70 đến 110' },
+    DISPLAY: { uiZoom: 'Cỡ chữ và khoảng cách trên máy tính (%) · 90 = gọn như khi thu nhỏ trình duyệt 90%, 100 = cỡ gốc, chọn từ 70 đến 110' },
     CONSULT: { on: 'Đang dùng (tắt để ẩn lựa chọn tư vấn trong hộp Mua thêm)', title: 'Tên lựa chọn', sub: 'Dòng phụ dưới tên', intro: 'Lời mời phía trên ô họ tên, số điện thoại', notePh: 'Gợi ý trong ô câu hỏi', ok: 'Chữ trên nút gửi', doneTitle: 'Tiêu đề khi gửi xong', doneText: 'Lời báo khi gửi xong' },
     CONTACT: { company: 'Tên công ty', brand: 'Tên thương hiệu', hotline: 'Hotline', zalo: 'Zalo (số điện thoại)', email: 'Email', website: 'Website', facebook: 'Fanpage IELTS The Tutors', facebook2: 'Fanpage The Tutors Education', branches: 'Các cơ sở' },
     UI_TEXT: { heroTitle: 'Tiêu đề lời chào', heroNote: 'Dòng giới thiệu dưới tiêu đề, {phut} = số phút một buổi của khóa đang học', lessonLoading: 'Màn chờ khi mở bài học của khóa chưa tải xong', lessonLoadFail: 'Báo khi chưa tải được bài học (mất mạng)', lessonLoadRetry: 'Nút thử lại khi chưa tải được bài học', modOwned: 'Trang Module: chữ thay giá khi đã sở hữu module', modPaused: 'Trang Module: module đã mua nhưng chưa có khóa còn hạn', practiceMore: 'Trang Luyện tập: nút mở hết đề của một nhóm, {n} = số đề', practiceLess: 'Trang Luyện tập: nút thu gọn nhóm đề', bestLabel: 'Nhãn gói nên chọn (trang mua, gia hạn)', otherNote: 'Trang Khóa học: dòng dưới tiêu đề Khóa học khác (để trống = ẩn)', bundleBtn: 'Nút trên thẻ Trọn bộ (trang Khóa học)', cartEmptyTitle: 'Giỏ hàng trống: tiêu đề', cartEmptyText: 'Giỏ hàng trống: lời nhắn', swapNote: 'Chính sách đổi khóa (dưới danh sách gói ở trang thanh toán)', inBundle: 'Giỏ hàng: khóa đã nằm trong Trọn bộ cùng đơn', noRefund: 'Câu không hoàn tiền (gia hạn, nâng cấp)', upEarly: 'Nâng cấp trong Early bird: chữ ở dòng đơn hàng, {label} = nhãn', upEarlyCard: 'Nâng cấp trong Early bird: chữ dưới giá ở thẻ nâng cấp, {label} = nhãn', bundleInc: 'Trọn bộ: chữ trước danh sách khóa (trang thanh toán)', bundleTerm: 'Trọn bộ: dòng thời hạn, {thang} = số tháng', whyEarly: 'Lý do giảm: Early bird, {label} = nhãn, {con} = đồng hồ đếm ngược', whyPromo: 'Lý do giảm: mã giới thiệu, {ma} = mã, {tien} = số tiền giảm', whyPromoNone: 'Lý do giảm: mã không giảm thêm (đơn đã 0đ), {ma} = mã', whyLocked: 'Lý do giảm khi Early bird vừa hết mà đơn đã giữ giá, {label} = nhãn', holdExpired: 'Thanh toán: báo đơn hết thời gian giữ', bundleSwap: 'Giỏ hàng: báo khi chọn 2 Trọn bộ cùng kỳ thi, {kythi} = kỳ thi, {goi} = gói giữ lại' },
@@ -423,11 +423,47 @@
     { const [EL, EN] = enumOf(key, k);
       if (EL && (EL.includes(s) || (TOURISH(key) && EN))) return `<select class="ad-in" ${d}>${EL.includes(s) ? '' : '<option value="" selected>Chọn…</option>'}${EL.map((o) => `<option value="${o}" ${o === s ? 'selected' : ''}>${esc(k === 'skill' ? SKILL[o] + ' (' + o + ')' : EN && EN[o] ? EN[o] : o)}</option>`).join('')}</select>`; }
     if (k === 'kind' && KIND[s]) return `<span class="ad-ro">${esc(KIND[s])}</span>`;
+    /* Ngày giờ: bộ chọn của trình duyệt, vẫn lưu dạng năm-tháng-ngày giờ:phút như cũ */
+    if (/^\d{4}-\d{2}-\d{2}[ T]\d{1,2}:\d{2}$/.test(s) || (!s && /giờ Việt Nam|năm-tháng-ngày giờ/.test(label || ''))) return `<input type="datetime-local" class="ad-in ad-dt" ${d} value="${esc(s.replace(' ', 'T').replace(/T(\d):/, 'T0$1:'))}">`;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s) || (!s && (/năm-tháng-ngày/.test(label || '') || DATEK.includes(key + '.' + path.join('.'))))) return `<input type="date" class="ad-in ad-dt" ${d} value="${esc(s)}">`;
     if (s.length > 70 || s.includes('\n') || LONG.includes(k)) return `<textarea class="ad-in ad-ta" rows="${Math.min(12, Math.max(2, Math.ceil(s.length / 90) + (s.split('\n').length - 1)))}" ${d}>${esc(s)}</textarea>`;
     return `<input class="ad-in${k === 'id' ? ' mono' : ''}" ${d} value="${esc(s)}"${k === 'id' ? ' spellcheck="false"' : ''}>`;
   }
   const WIDE = ['p', 'q', 's', 'title', 'name', 'sub', 'band', 'targetName'];
-  const field = (key, path, k, v, label) => `<div class="ad-f${typeof v === 'boolean' ? ' sw' : ''}${typeof v === 'string' && (WIDE.includes(k) && v.length > 36) ? ' wide' : ''}"><label>${typeof v === 'boolean' ? '' : esc(label)}</label>${input(key, path, v, k, label)}${k === 'id' ? `<small class="ad-hint">${/^GUIDEBOOK/.test(key) ? 'Mã dùng cho link và tên ảnh chụp, hạn chế đổi.' : 'Mã dùng để lưu tiến độ học viên, hạn chế đổi.'}</small>` : ''}</div>`;
+  /* Chuẩn ô nhập (16/12/2026): nhãn ngắn ở trên, phần giải thích trong ngoặc hoặc sau “·” thành chữ gợi ý nhỏ dưới ô,
+     các biến {x} = … thành nút bấm chèn vào ô. Chữ nhãn vẫn viết một dòng trong KF/F như cũ. */
+  const splitLabel = (l) => {
+    let s = String(l == null ? '' : l); const vars = [];
+    s = s.replace(/\s*[·,;]?\s*\{(\w+)\}\s*=\s*((?:[^,;·{}()]|\([^)]*\))+?)(?=\s*(?:[,;·]\s*\{|[;·]|$))/g, (m, c, d) => { vars.push([c, d.trim()]); return ''; }).trim().replace(/[\s·,;]+$/, '');
+    let name = s, hint = '';
+    const dot = s.indexOf(' · ');
+    if (dot > 0) { name = s.slice(0, dot); hint = s.slice(dot + 3); }
+    else { const m = s.match(/^(.{3,}?)\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*$/); if (m) { name = m[1]; hint = m[2]; } }
+    if (/^(\{\w+\}[,\s]*)+$/.test(hint)) { hint.replace(/\{(\w+)\}/g, (m, c) => vars.push([c, '{' + c + '}'])); hint = ''; }
+    return { name: name.trim(), hint: /^\p{Ll}+[\s,;.]/u.test(hint) ? hint.charAt(0).toUpperCase() + hint.slice(1) : hint, vars };
+  };
+  const varChips = (vars) => vars.length ? `<div class="ad-chips ad-vars"><span>Chèn:</span>${vars.map(([c, d]) => `<button type="button" class="ad-chip sm ad-var" data-a="insvar" data-v="{${esc(c)}}" title="Chèn {${esc(c)}}: ${esc(d)}">${esc(d)}</button>`).join('')}</div>` : '';
+  /* Nhóm ô trên các trang dài: [tiêu đề nhóm, các ô, lời ngắn dưới tiêu đề] */
+  const FGROUPS = {
+    UPSELL: [['Nâng lên Trọn bộ', ['on', 'off', 'hours', 'until', 'label', 'text', 'textEarly', 'btn'], 'Thẻ mời ở trang Khóa học cho học viên đang có khóa lẻ còn hạn. Giá = giá Trọn bộ trừ số đã trả.'], ['Gợi ý khóa học tiếp', ['recoOn', 'reco', 'recoMax', 'recoLabel', 'recoWhy', 'recoWhyPick'], 'Mục Khóa học khác đưa các khóa gợi ý lên đầu, kèm nhãn và lý do ngắn.']],
+    EARLY: [['Thời gian', ['on', 'start', 'hours'], 'Đúng giờ bắt đầu thì dải ưu đãi tự hiện trong app và trên website, hết giờ tự ẩn.'], ['Giá ưu đãi', ['price', 'priceFull'], 'Chỉ áp khi mua mới. Không áp cho gói có Mentor, gia hạn, nâng cấp.'], ['Chữ trên dải ưu đãi', ['label', 'title', 'text', 'btn']]]
+  };
+  /* Xem trước ngay trên trang sửa: vẽ đúng thành phần của app với nội dung đang sửa */
+  const FPREVIEW = {
+    EARLY: () => { if (!A.earlyBanner || !A.earlyStart) return ''; const E0 = A.EARLY, P0 = A.priceAt, t0 = A.earlyStart((W.EARLY || {}).start);
+      try { A.EARLY = Object.assign({}, W.EARLY, { on: true }); A.priceAt = isNaN(t0) ? Date.now() : t0 + 1000; if (isNaN(t0)) A.EARLY.start = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 16).replace('T', ' '); const h = A.earlyBanner(); return h ? h.replace(/data-admat="[^"]*"/g, '') : '<p class="ad-mute">Điền giờ bắt đầu và số giờ để xem trước.</p>'; }
+      finally { A.EARLY = E0; A.priceAt = P0; } }
+  };
+  const DATEK = ['UPSELL.until'];
+  /* Chọn nhanh số giờ cho các ô thời lượng */
+  const QUICK = { 'DISPLAY.uiZoom': [[90, 'Gọn (90%)'], [100, 'Cỡ gốc (100%)']], 'EARLY.hours': [[24, '1 ngày'], [48, '2 ngày'], [72, '3 ngày']], 'UPSELL.hours': [[24, '1 ngày'], [48, '2 ngày'], [72, '3 ngày']] };
+  /* Ô danh sách mã khóa (cách nhau dấu phẩy): bấm chip tên khóa để chọn/bỏ, ô chữ vẫn sửa tay được */
+  const CODES = { 'UPSELL.reco': () => (A.COURSES || []).map((c) => [c.id, A.courseName(c)]) };
+  const codePick = (key, path, v) => { const f = CODES[key + '.' + path.join('.')]; if (!f) return ''; const on = String(v || '').split(',').map((x) => x.trim()).filter(Boolean);
+    return `<div class="ad-chips ad-vars">${f().map(([c, n]) => `<button type="button" class="ad-chip sm ad-var" data-a="togcode" data-c="${esc(c)}" aria-pressed="${on.includes(c)}">${esc(n)}</button>`).join('')}</div>`; };
+  const quick = (key, path, v) => { const Q = QUICK[key + '.' + path.join('.')]; return Q ? `<div class="ad-chips ad-vars">${Q.map(([n, t]) => `<button type="button" class="ad-chip sm ad-var" data-a="setnum" data-n="${n}" aria-pressed="${+v === n}">${t}</button>`).join('')}</div>` : ''; };
+  const field = (key, path, k, v, label) => { const L = typeof v === 'boolean' ? { name: label, hint: '', vars: [] } : splitLabel(label);
+    return `<div class="ad-f${typeof v === 'boolean' ? ' sw' : ''}${typeof v === 'string' && ((WIDE.includes(k) && v.length > 36) || L.vars.length || CODES[key + '.' + path.join('.')]) ? ' wide' : ''}"><label>${typeof v === 'boolean' ? '' : esc(L.name)}</label>${input(key, path, v, k, label)}${quick(key, path, v)}${codePick(key, path, v)}${L.hint ? `<small class="ad-hint">${esc(L.hint)}</small>` : ''}${varChips(L.vars)}${k === 'id' ? `<small class="ad-hint">${/^GUIDEBOOK/.test(key) ? 'Mã dùng cho link và tên ảnh chụp, hạn chế đổi.' : 'Mã dùng để lưu tiến độ học viên, hạn chế đổi.'}</small>` : ''}</div>`; };
 
   /* Danh sách giá trị đơn (mỗi dòng một mục) */
   function scalarList(key, path, arr, label) {
@@ -486,7 +522,16 @@
     const ansE = optE && entries.find((e) => typeof e[1] === 'number' && (e[0] === 'a' || e[2] === 'Đáp án đúng'));
     const simple = [], complex = [];
     entries.forEach((e) => { if (e === ansE) return; if (e === optE) complex.unshift(['__ans', e]); else if (isScalar(e[1])) simple.push(e); else complex.push(e); });
+    /* Trang có chia nhóm (FGROUPS): mỗi nhóm một thẻ có tiêu đề, ô còn lại vào thẻ cuối */
+    if (!path.length && FGROUPS[key]) {
+      const used = new Set(); let g = '';
+      FGROUPS[key].forEach(([t, ks, note]) => { const L = ks.map((k) => simple.find((e) => e[0] === k)).filter(Boolean); L.forEach((e) => used.add(e[0])); if (L.length) g += `<section class="ad-card ad-fg"><h3>${esc(t)}</h3>${note ? `<p class="ad-help">${esc(note)}</p>` : ''}<div class="ad-grid">${L.map(([k, x, l]) => field(key, path.concat(k), k, x, l)).join('')}</div></section>`; });
+      const rest = simple.filter((e) => !used.has(e[0])); simple.length = 0; simple.push(...rest);
+      if (FPREVIEW[key]) g += `<section class="ad-card ad-fg"><h3>Xem trước</h3><div class="ad-fpv" data-fpv="${key}">${FPREVIEW[key]()}</div></section>`;
+      complex.unshift(['__pre', g]);
+    }
     let h = simple.length ? `<section class="ad-card"${key === 'MENTOR_ROOM' && !path.length ? ' data-tour-at="mq-cfg"' : ''}><div class="ad-grid">${simple.map(([k, x, l]) => field(key, path.concat(k), k, x, l)).join('')}</div></section>` : '';
+    if (complex[0] && complex[0][0] === '__pre') h = complex.shift()[1] + h;
     complex.forEach((e) => {
       if (e[0] === '__ans') { const [k, x] = e[1]; h += `<section class="ad-card">${answers(key, path.concat(k), x, path.concat(ansE[0]), ansE[1])}</section>`; return; }
       const [k, x, l] = e, p2 = path.concat(k);
@@ -1039,14 +1084,17 @@
     if (t.dataset.filt != null) { filt[t.dataset.filt] = t.value; const pos = t.selectionStart, id = t.dataset.filt; rerender(); const el = [...document.querySelectorAll('[data-filt]')].find((x) => x.dataset.filt === id); if (el) { el.focus(); el.setSelectionRange(pos, pos); } return; }
     if (!t.dataset.p) return;
     const [key, path] = parseP(t.dataset.p), old = get(key, path);
-    let v = t.type === 'checkbox' ? t.checked : t.value;
+    let v = t.type === 'checkbox' ? t.checked : t.type === 'datetime-local' ? t.value.replace('T', ' ') : t.value;
     if (typeof old === 'number') { if (t.value === '' || isNaN(+t.value)) return; v = +t.value; const m = t.parentElement.querySelector('[data-money]'), pc = t.parentElement.querySelector('[data-pct]'); if (m) m.textContent = A.money(v); if (pc) pc.textContent = Math.round(v * 100) + '%'; }
     set(key, path, v);
     { const pv = t.closest('.ad-color') && t.closest('.ad-color').nextElementSibling; if (pv && pv.matches('[data-accprev]')) pv.outerHTML = accPrev(v); }
     if (t.dataset.c != null) { const tx = t.parentElement.querySelector('.ad-in'); if (tx) tx.value = v; } else if (t.parentElement.classList.contains('ad-color')) { const c = t.parentElement.querySelector('[data-c]'); if (c && /^#[0-9a-f]{6}$/i.test(v)) c.value = v; }
     if (t.tagName === 'TEXTAREA') { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
     markDirty();
+    { const pv = document.querySelector(`[data-fpv="${key}"]`); if (pv && FPREVIEW[key]) pv.innerHTML = FPREVIEW[key](); }
   });
+  /* Nhớ chỗ con trỏ để nút Chèn biến chèn đúng chỗ đang gõ */
+  root.addEventListener('focusout', (e) => { const t = e.target; if (t.matches && t.matches('.ad-in[data-p]') && t.selectionStart != null) { t.dataset.caret = t.selectionStart; t.dataset.caretEnd = t.selectionEnd; } });
   root.addEventListener('change', (e) => {
     const t = e.target;
     if (t.dataset.mqday != null) { const n = +t.dataset.mqday, D = (Array.isArray(W.MENTOR_ROOM.days) ? W.MENTOR_ROOM.days : []).map(Number).filter((x) => x !== n); if (t.checked) D.push(n); W.MENTOR_ROOM.days = [1, 2, 3, 4, 5, 6, 0].filter((x) => D.includes(x)); markDirty(); return; }
@@ -1186,6 +1234,11 @@
     if (a === 'erimg') { A.dialog({ title: b.dataset.t, html: `<img src="${b.querySelector('img').src}" alt="" style="max-width:100%;border-radius:10px">`, ok: 'Đóng', cls: 'dlg-md' }); return; }
     if (a === 'ersave' || a === 'erstep') { erSave(b); return; }
     if (a === 'erdel') { A.dialog({ title: 'Xóa hồ sơ này?', html: '<p class="muted">Xóa toàn bộ thông tin và ảnh giấy tờ của hồ sơ khỏi trình duyệt. Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.examRegs.saveAll(A.examRegs.all().filter((x) => x.id !== b.dataset.id)); log('Xóa hồ sơ thi ' + b.dataset.id); location.hash = secHref('examregs'); } }); return; }
+    if (a === 'togcode') { const inp = b.closest('.ad-f').querySelector('.ad-in[data-p]'); if (!inp) return; let L = inp.value.split(',').map((x) => x.trim()).filter(Boolean); const c = b.dataset.c; L = L.includes(c) ? L.filter((x) => x !== c) : L.concat(c); inp.value = L.join(', '); b.setAttribute('aria-pressed', L.includes(c)); inp.dispatchEvent(new Event('input', { bubbles: true })); return; }
+    if (a === 'insvar' || a === 'setnum') { const inp = b.closest('.ad-f').querySelector('.ad-in[data-p]'); if (!inp) return;
+      if (a === 'setnum') { inp.value = b.dataset.n; b.parentElement.querySelectorAll('.ad-var').forEach((x) => { const on = x === b; x.setAttribute('aria-pressed', on); }); }
+      else { const v = b.dataset.v, st = inp.dataset.caret != null ? Math.min(+inp.dataset.caret, inp.value.length) : inp.value.length, en = inp.dataset.caretEnd != null ? Math.min(+inp.dataset.caretEnd, inp.value.length) : st; inp.value = inp.value.slice(0, st) + v + inp.value.slice(en); inp.focus(); inp.setSelectionRange(st + v.length, st + v.length); }
+      inp.dispatchEvent(new Event('input', { bubbles: true })); return; }
     if (a === 'cvclear') { const inp = b.closest('.ad-cover').querySelector('[data-p]'), [key, path] = parseP(inp.dataset.p); set(key, path, ''); markDirty(); rerender(); return; }
     if (a === 'rpdel') { A.dialog({ title: 'Xóa phản ánh này?', html: '<p class="muted">Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.saveReports(A.reports().filter((x) => x.id !== b.dataset.id)); rerender(); } }); return; }
     if (a === 'revert') { dirtyKeys().forEach((k) => { W[k] = clone(saved(k)); }); A.toast('Đã hoàn tác các thay đổi chưa lưu'); return goExisting(); }

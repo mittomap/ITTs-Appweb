@@ -50,11 +50,11 @@ body.ad{background:var(--bg)}
 .ad-f>label:empty{display:none}
 .ad-f>label{font-size:13px;font-weight:600;color:var(--mute)}.ad-f>label small{font-weight:500;color:var(--faint)}
 .ad-f:has(textarea),.ad-f.wide{grid-column:1/-1}
-.ad-f.sw{justify-content:flex-end}
+.ad-f.sw{justify-content:flex-start;padding-top:25px}.ad-grid>.ad-f.sw:only-child,.ad-grid.one>.ad-f.sw{padding-top:0}
 .ad-in{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;font-size:14.5px;color:var(--ink);line-height:1.45}
 .ad-in:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px var(--redT)}
 .ad-in.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
-.ad-in.num{max-width:220px}
+.ad-in.num{max-width:none}
 .ad-ta{resize:vertical;min-height:64px}
 select.ad-in{appearance:auto}
 .ad-hint{font-size:12px;color:var(--faint)}
@@ -288,3 +288,13 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mqh-hl{display:flex;flex-direction:column;gap:6px}
 @keyframes mqh-blink{50%{box-shadow:0 0 0 4px var(--redT, #fee2e2)}}
 @media (prefers-reduced-motion:reduce){.mqh-held.bad{animation:none}}
+
+/* Chuẩn ô nhập (16/12/2026): gợi ý nhỏ dưới ô, nút chèn biến, chọn nhanh, nhóm ô, xem trước */
+.ad-f>.ad-hint{margin-top:-1px;line-height:1.4}
+.ad-vars{gap:6px;align-items:center}.ad-vars>span{font-size:12px;color:var(--faint)}
+.ad-chip.sm{height:28px;padding:0 11px;font-size:12.5px}
+.ad-dt{max-width:260px}
+.ad-fg>h3{margin:0 0 4px}.ad-fg>.ad-help{margin:0 0 14px}.ad-fg>h3:only-of-type+.ad-grid{margin-top:12px}
+.ad-fpv{padding:4px 0}.ad-fpv .eb-note{margin:0}
+[data-tour-at="ed-form"]{display:flex;flex-direction:column;gap:16px}
+@media (max-width:640px){.ad-f.sw{padding-top:0}}
