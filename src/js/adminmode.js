@@ -11,7 +11,11 @@
   const AIM = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M9 9h6M12 9v7"/></svg>';
   const PIN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l7 17 2.5-7.5L21 11z"/></svg>';
   const SHIELD = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>';
-  A.adminToggle = () => (A.SHOW_ADMIN_LINK ? `<button type="button" class="adm-tog" data-admtog role="switch" aria-checked="${A.adminMode()}" aria-label="Sửa trực tiếp tại giao diện" title="Sửa trực tiếp tại giao diện: bật để sửa nội dung ngay trên trang học viên">${SHIELD}<span class="adm-tog-l">Sửa trực tiếp tại giao diện</span><span class="adm-tog-s" aria-hidden="true">Sửa trực tiếp</span><i aria-hidden="true"></i></button>` : '');
+  /* Bánh răng Quản trị trên thanh trên cùng: bấm mở menu 2 lựa chọn, Vào trang quản trị hoặc công tắc Sửa trực tiếp tại giao diện
+     (16/12/2026 gộp công tắc riêng vào đây cho gọn). Đang bật Sửa trực tiếp thì bánh răng có chấm đỏ. */
+  A.adminToggle = () => (A.SHOW_ADMIN_LINK ? `<details class="adm-menu" data-tour-at="admin"${A.adminMode() ? ' data-on' : ''}><summary class="chip-stat chip-adm" aria-label="Quản trị" title="Quản trị">${A.icon.gear(18)}<span class="chip-adm-l">Quản trị</span></summary><div class="adm-menu-pop card" role="menu"><a class="adm-mi" role="menuitem" href="admin.html">${A.icon.gear(18)}<span>Vào trang quản trị</span></a><button type="button" class="adm-mi" data-admtog role="menuitemcheckbox" aria-checked="${A.adminMode()}" title="Bật để sửa nội dung ngay trên trang học viên">${PEN}<span>Sửa trực tiếp tại giao diện</span><i aria-hidden="true"></i></button></div></details>` : '');
+  document.addEventListener('click', (e) => { document.querySelectorAll('.adm-menu[open]').forEach((d) => { if (!d.contains(e.target) || e.target.closest('.adm-mi')) d.open = false; }); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.adm-menu[open]').forEach((d) => { d.open = false; d.querySelector('summary').focus(); }); });
   const target = () => { const v = A.curView && A.curView(); try { return v && v.edit ? v.edit() : null; } catch (e) { return null; } };
   let open = null, LK = null;
   /* Liên kết hai chiều trang ↔ ngăn soạn (pv.js: ITTS_LINK): bấm chữ trên trang thì ngăn mở đúng ô, focus ô trong ngăn thì trang tô sáng chỗ đó */
@@ -49,6 +53,7 @@
       const on = b.dataset.admoff != null ? false : !A.adminMode();
       localStorage.setItem(K, on ? '1' : '0'); close();
       document.querySelectorAll('[data-admtog]').forEach((x) => x.setAttribute('aria-checked', on));
+      document.querySelectorAll('.adm-menu').forEach((x) => x.toggleAttribute('data-on', on));
       A.toast(on ? 'Đã bật Sửa trực tiếp tại giao diện: bấm “Sửa trang này” để sửa ngay trên trang' : 'Đã tắt Sửa trực tiếp tại giao diện');
       if (on) { try { A.applyContent(JSON.parse(localStorage.getItem('itts-admin-draft') || '{}')); } catch (err) { /* bỏ qua */ } A.reroute(); }
       paint(); return;

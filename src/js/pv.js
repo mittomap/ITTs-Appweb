@@ -28,7 +28,7 @@ window.ITTS_LINK = function (post) {
   L.reset = function () { lastAt = null; };
   ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { userAt = Date.now(); }, true); });
   document.addEventListener('click', function (e) {
-    var t = e.target; if (!L.on || !t || !t.closest || !t.closest('#app') || t.closest('input, textarea, select, [contenteditable], #adm-fab, #adm-drawer, .adm-tog')) return;
+    var t = e.target; if (!L.on || !t || !t.closest || !t.closest('#app') || t.closest('input, textarea, select, [contenteditable], #adm-fab, #adm-drawer, .adm-menu')) return;
     var texts = [], el = t;
     for (var i = 0; el && el.id !== 'app' && i < 6; i++, el = el.parentElement) { var x = (el.textContent || '').trim(); if (x && x.length <= 400 && texts.indexOf(x) < 0) texts.push(x); }
     if (texts.length) post({ type: 'itts-pv-click', texts: texts });

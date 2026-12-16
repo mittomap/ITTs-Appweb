@@ -2000,14 +2000,6 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .tts-spd-l{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute);font-weight:600}
 
 /* ---------- Quyền admin trên app: sửa trực tiếp (adminmode.js) ---------- */
-.adm-tog{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 9px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;margin:0 8px 0 auto}
-.adm-tog i{position:relative;width:28px;height:16px;border-radius:999px;background:var(--line2,#cfd3da);transition:background .2s}
-.adm-tog i::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .2s}
-.adm-tog[aria-checked="true"]{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
-.adm-tog[aria-checked="true"] i{background:var(--red)}.adm-tog[aria-checked="true"] i::after{transform:translateX(12px)}
-.adm-tog-s{display:none}
-@media (max-width:1180px){.adm-tog-l{display:none}.adm-tog-s{display:inline}}
-@media (max-width:700px){.adm-tog span{display:none!important}.adm-tog{padding:0 8px;margin:0 4px 0 auto}}
 #adm-fab{position:fixed;left:16px;bottom:84px;z-index:90;display:flex;align-items:center;border-radius:999px;background:#1d2230;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 @media (min-width:900px){#adm-fab{bottom:20px;left:auto;right:96px}}
 #adm-fab button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
@@ -2318,8 +2310,7 @@ body.tour-on .tutor-bubble,body.tour-on .tutor-pop,body.tour-on #adm-fab{display
 /* Điện thoại nhỏ: thu gọn các nút trên thanh trên cùng để đủ chỗ cho nút hướng dẫn, không nút nào bị cắt icon */
 @media (max-width:440px){.topbar{gap:8px;padding-left:12px;padding-right:12px}.topbar .stats{gap:5px;flex:none}
   .topbar .chip-stat{height:36px;padding:0 8px;gap:3px;font-size:13px}.topbar .chip-stat svg{width:16px;height:16px}
-  .topbar .chip-help,.topbar .chip-cart,.topbar .stats>a.chip-stat[href="#/ho-so"]{width:34px;padding:0;justify-content:center}
-  .topbar .adm-tog{padding:0 6px;margin:0 0 0 auto;flex:none}.topbar .adm-tog svg{display:none}}
+  .topbar .chip-help,.topbar .chip-cart,.topbar .stats>a.chip-stat[href="#/ho-so"]{width:34px;padding:0;justify-content:center}}
 @media (max-width:359px){.topbar{gap:6px;padding-left:10px;padding-right:10px}.topbar .brand-logo img{height:30px}.topbar .stats{gap:4px}.topbar .chip-stat{padding:0 6px}.topbar .chip-help,.topbar .chip-cart,.topbar .stats>a.chip-stat[href="#/ho-so"]{width:32px}}
 @media (max-width:359px){.tour-dots{display:none}}
 /* Mẹo lần đầu theo dạng câu / loại phần (A.hintSay) và nút dấu hỏi xem lại cách làm (A.hintBtn) */
@@ -2648,12 +2639,22 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 /* Giá gạch trong danh sách gói: nằm trên giá mới, cột giá hẹp lại để chữ gói không bị ép */
 .sh-price{text-align:right}.sh-price s.co-was{display:block;margin:0 0 1px;font-size:12px}
 
-/* Nút Trang quản trị trên thanh trên cùng, cạnh nút Sửa trực tiếp (trước đây nằm cuối sidebar, điện thoại không thấy) */
+/* Bánh răng Quản trị trên thanh trên cùng: bấm mở menu Vào trang quản trị / Sửa trực tiếp tại giao diện (adminmode.js) */
 .topbar .chip-adm{text-decoration:none;color:var(--ink);margin-right:8px;flex:none}
-.topbar .adm-tog+.chip-adm{margin-left:-2px}
-.topbar .adm-tog{margin-right:8px}
+.adm-menu{position:relative;flex:none}
+.adm-menu summary{list-style:none;cursor:pointer;position:relative}.adm-menu summary::-webkit-details-marker{display:none}
+.adm-menu[open] summary{background:var(--soft,#f2f4f7)}
+.adm-menu[data-on] summary::after{content:'';position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid var(--card)}
+.adm-menu-pop{position:absolute;right:8px;top:calc(100% + 8px);z-index:90;width:max-content;min-width:260px;max-width:calc(100vw - 24px);padding:6px;display:flex;flex-direction:column;gap:2px;box-shadow:0 12px 32px rgba(0,0,0,.16)}
+.adm-mi{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:14.5px;text-align:left;text-decoration:none;cursor:pointer}
+.adm-mi:hover,.adm-mi:focus-visible{background:var(--soft,#f2f4f7)}
+.adm-mi svg{flex:none;color:var(--mute)}.adm-mi span{flex:1}
+.adm-mi i{position:relative;flex:none;width:32px;height:18px;border-radius:999px;background:var(--line2,#cfd3da);transition:background .2s}
+.adm-mi i::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s}
+.adm-mi[aria-checked="true"] i{background:var(--red)}.adm-mi[aria-checked="true"] i::after{transform:translateX(14px)}
 @media (max-width:1180px){.chip-adm-l{display:none}.topbar .chip-adm{width:36px;padding:0;justify-content:center}}
-@media (max-width:440px){.topbar .chip-adm{width:34px;margin-right:0}.topbar .adm-tog{margin-right:0}
+@media (max-width:700px){.topbar .adm-menu{margin-left:auto}.adm-menu-pop{position:fixed;left:12px;right:12px;top:66px;width:auto;min-width:0;max-width:none}}
+@media (max-width:440px){.topbar .chip-adm{width:34px;margin-right:0}
   .topbar:has(.chip-adm){gap:4px;padding-left:8px;padding-right:8px}.topbar:has(.chip-adm) .stats{gap:3px}.topbar:has(.chip-adm) .brand{min-width:0;flex:1 1 auto}.topbar:has(.chip-adm) .brand img{max-width:100%;height:auto}.topbar:has(.chip-adm) .chip-btn{padding:0 4px;gap:2px}.topbar:has(.chip-adm) h1:empty{display:none}}
 @media (max-width:359px){.topbar .chip-adm{width:32px}}
 

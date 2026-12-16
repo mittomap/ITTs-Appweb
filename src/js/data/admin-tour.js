@@ -89,8 +89,8 @@
     S('promos', 'ed-add', 'Tạo mã mới', 'Bấm Thêm, điền mã và mức giảm, nhớ bật Đang nhận mã. Muốn ngừng một mã thì tắt chứ không cần xóa, để còn tra đơn cũ.', 'think'),
 
     /* Early bird */
-    C('early', F('EARLY', ['start']), 'Giờ bắt đầu', 'Năm-tháng-ngày giờ:phút theo giờ Việt Nam, giống nhau cho mọi người. Tới giờ này dải Early bird tự hiện trong app và trên website.', 'hi'),
-    C('early', F('EARLY', ['hours']), 'Diễn ra bao lâu', 'Số giờ ưu đãi. Hết giờ thì dải tự ẩn, trang thanh toán về giá thường.', 'think'),
+    C('early', F('EARLY', ['start']), 'Giờ bắt đầu', 'Bấm ô để chọn ngày giờ bắt đầu, theo giờ Việt Nam, giống nhau cho mọi người. Tới giờ này dải Early bird tự hiện trong app và trên website.', 'hi'),
+    C('early', F('EARLY', ['hours']), 'Diễn ra bao lâu', 'Số giờ ưu đãi, bấm 1 ngày, 2 ngày, 3 ngày cho nhanh. Hết giờ thì dải tự ẩn, trang thanh toán về giá thường. Khung Xem trước cuối trang cho thấy dải ưu đãi đúng như học viên thấy.', 'think'),
     C('early', F('EARLY', ['price']), 'Giá Khóa lẻ', 'Giá Khóa lẻ khi mua mới trong thời gian ưu đãi. 0 là miễn phí, đơn 0đ bỏ qua bước thanh toán.'),
     C('early', F('EARLY', ['priceFull']), 'Giá Trọn bộ', 'Giá Trọn bộ khi mua mới trong thời gian ưu đãi. Để trống thì Trọn bộ giữ giá thường.', 'think'),
 
@@ -178,7 +178,7 @@
     G('Soạn nội dung', 'Soạn đề thi thử', 'Khi thêm đề thi thử đủ kỹ năng.', [
       'Mở Khóa học & đề › Thi thử, bấm Thêm đề và chọn dạng (VSTEP, A2, APTIS), hoặc nhân bản một đề có sẵn.', 'Đi lần lượt từng kỹ năng, phần, bài, câu.', 'Bài đọc, bài nghe soạn một lần, các câu con dùng chung.', 'Không còn lỗi mới xuất bản được.'], '#/soan/thi-thu', 'soan-tt'),
     G('Soạn nội dung', 'Sửa ngay trên app học viên', 'Khi đang xem app và thấy chỗ cần sửa, không muốn đi tìm trong trang quản trị.', [
-      'Mở app trên máy này, bật công tắc Sửa trực tiếp tại giao diện ở thanh trên cùng.', 'Mọi trang có nút Chọn chỗ để sửa: bấm vào bất kỳ chữ hay ảnh nào. Chữ lấy từ nội dung soạn thì ngăn soạn mở đúng ô đó; chữ của giao diện (menu, nút, nhãn) thì sửa ngay tại chỗ, lưu vào Trải nghiệm học viên › Chữ & ảnh sửa trên app.', 'Trang có mục soạn riêng còn có nút Sửa trang này: mở ngăn soạn bên phải, đúng mục đang xem.', 'Sửa đến đâu trang học viên đổi đến đó; bấm chữ trên trang để nhảy tới đúng ô, bấm vào ô thì trang tô sáng chỗ đó. Ngược lại, trong trang quản trị bấm vào một ô rồi bấm Xem trên app để mở đúng chỗ đó trên app.', 'Ở trang có tour, nút Thêm bước tour cho chỉ vào một chỗ để thêm bước hướng dẫn học viên.', 'Thay đổi vào bản nháp; vẫn phải xuất bản trong trang quản trị.'], '', ''),
+      'Mở app trên máy này, bấm bánh răng Quản trị ở thanh trên cùng rồi bật Sửa trực tiếp tại giao diện.', 'Mọi trang có nút Chọn chỗ để sửa: bấm vào bất kỳ chữ hay ảnh nào. Chữ lấy từ nội dung soạn thì ngăn soạn mở đúng ô đó; chữ của giao diện (menu, nút, nhãn) thì sửa ngay tại chỗ, lưu vào Trải nghiệm học viên › Chữ & ảnh sửa trên app.', 'Trang có mục soạn riêng còn có nút Sửa trang này: mở ngăn soạn bên phải, đúng mục đang xem.', 'Sửa đến đâu trang học viên đổi đến đó; bấm chữ trên trang để nhảy tới đúng ô, bấm vào ô thì trang tô sáng chỗ đó. Ngược lại, trong trang quản trị bấm vào một ô rồi bấm Xem trên app để mở đúng chỗ đó trên app.', 'Ở trang có tour, nút Thêm bước tour cho chỉ vào một chỗ để thêm bước hướng dẫn học viên.', 'Thay đổi vào bản nháp; vẫn phải xuất bản trong trang quản trị.'], '', ''),
     G('Soạn nội dung', 'Sửa thông tin khóa, giới thiệu khóa, từ vựng, module', 'Khi đổi tên khóa, ảnh bìa, mô tả, danh sách từ, bài module.', [
       'Chọn mục trong menu (Khóa học & đề › Danh sách khóa, Trang giới thiệu khóa; Module & từ vựng).', 'Bấm dòng cần sửa, sửa vào ô.', 'Bấm Lưu thay đổi ở thanh dưới.', 'Mở app để xem trước.'], '#/khoa-hoc', 'courses'),
     G('Bán hàng', 'Đổi giá gói học', 'Khi trung tâm đổi bảng giá.', [
