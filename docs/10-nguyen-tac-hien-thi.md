@@ -91,3 +91,49 @@ Chạy `scripts/float-audit.js`, xem các dòng CHỮ NHỎ, CHỒNG NHAU, CHE N
 - Hiệu ứng sáng nhẹ, thở chậm chỉ dùng cho chỗ cần báo một người thật đang có mặt hoặc một việc đang đợi mình ngay lúc này. Hiện có: thẻ phòng có Mentor đang trực (`.mq-rc.on`: vầng sáng quanh thẻ `mqGlow`, chấm xanh tỏa sóng `mqpulse`, chu kỳ 2 đến 3,2 giây), hộp "Tới lượt bạn" (`.dlg-mqcall`, `mqPulse`), chấm đang trực `.mq-pulse`.
 - Không dùng cho thẻ bình thường, nút, khuyến mãi, thông báo thường. Mỗi màn tối đa một nhóm đang thở. Phòng, thẻ không hoạt động thì đứng yên.
 - Máy bật giảm chuyển động (prefers-reduced-motion) thì mọi hiệu ứng tắt (quy tắc chung đầu app.css).
+
+## 11. Viền màu: không dùng để nhấn (anh chốt 16/12/2026)
+Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không thread nào làm lại:
+- **Không dùng viền màu, vạch màu bên trái, hay bóng viền màu (`box-shadow: inset 4px 0 0 …`) để nhấn, đánh dấu thẻ đang chọn hay phân biệt trạng thái.** Viền thẻ luôn là `--line`, như mọi thẻ.
+- Muốn phân biệt thì dùng các cách sau: nền nhạt ở đầu thẻ hoặc cả dòng, chấm màu trên ảnh đại diện, nhãn chữ ("Đang trong phòng", "Lượt đã xong lúc 14:05"), chữ tên đổi màu.
+  - Ví dụ: Điều hành buổi phân biệt lượt đang trong phòng (xanh lá) với lượt cũ đang xem lại (xanh dương) chỉ bằng nền đầu thẻ, chấm và dòng trạng thái.
+- **Được giữ (vì mang nghĩa, không phải để nhấn):**
+  - viền đáp án đúng/sai khi chấm;
+  - ô nhập báo lỗi;
+  - vòng focus bàn phím.
+- **Còn phải rà (16/12/2026), từng chỗ đổi sang nền nhạt, chấm hoặc nhãn:**
+  - app.css:
+    - `.course-card.on`, `.course-card.reco`, `.bundle`
+    - `.fc.on`
+    - `.sess.passed`, `.sess.doing`
+    - `.l-panel .ses.here`
+    - `.price.big` (viền đứt đỏ)
+    - `.stk-d.today`
+    - `.rl-pass p.rl-hi` (vạch vàng)
+    - `.tt-card.on`, `.cd-step.on`
+    - `.er-opt[aria-pressed]`, `.sh-opt.on`, `.acc-opt:has(:checked)`
+    - `.sq.cur`
+    - `.filters button[aria-pressed=true]`, `.ws-chip[aria-pressed]`, `.pg-ctabs`
+    - `.mq-call`, `.mq-callbar`, `.dlg-mqcall`
+    - `.mq-ans`, `.mq-ctx`, `.mhw` (vạch trái)
+  - admin.css:
+    - `.mq-ctx`, `.mp-hero` (vạch trái)
+    - `.mqh-held` (viền vàng/đỏ)
+    - `.mp-day.today`
+    - `.ad-chip[aria-pressed]` (chip đang chọn viền đỏ, dùng ở nhiều trang admin)
+  - Đã bỏ: thẻ hồ sơ và thẻ ghi chú ở Điều hành buổi, dòng Hôm nay đang chọn, `.ws-nudge` (vạch đỏ bên trái).
+
+## 12. Màn gọi video (Mentor và học viên, anh chọn phương án 2 ngày 16/12/2026)
+- Khung video không để nền đen tuyền. Nền xám than (`#2A2D36` → `#1E2028`) có quầng sáng nhẹ theo màu bé đang chọn (`--bac`).
+- **Chưa có video:**
+  - Ảnh tròn lớn ở giữa, dưới là tên và một dòng trạng thái.
+  - Đáy khung có thanh nhỏ ghi tên phòng.
+  - Ảnh tròn là chữ cái tên học viên, có huy hiệu bé nhỏ ở góc. Phòng trống thì bé làm ảnh tròn. Chưa vào phòng thì dùng ảnh Mentor.
+- **Đang kết nối hoặc đang gọi:**
+  - Có vòng sóng lan quanh ảnh (`mqZr`) và ba chấm.
+  - Lúc trống hoặc đã vào phòng thì đứng yên, không có hiệu ứng chờ, để khỏi trông như bị treo.
+- **Lỗi:** báo ngay trong khung ("Chưa mở được phòng Mentor" kèm lý do), có nút Thử lại.
+- **Video thật** phủ kín khung; màn chờ nằm dưới.
+- Code:
+  - Mentor: `zBe` và `.mqh-zcall` (admin.js, admin.css).
+  - Học viên: `.mq-zoom`, `.mq-z-stage`, `.mq-zheld`, `.mq-zring` (app.css, views/mentor.js).

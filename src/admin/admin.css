@@ -543,8 +543,6 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mqs-notec .mqs-idh{margin-bottom:12px}
 .mqs-notec .mqs-nh h4{font-size:14px;color:var(--mute);text-transform:none}
 .mqs-saved{opacity:1!important;color:var(--grnI,#166534)!important;border-color:transparent!important;background:none!important;cursor:default}
-.mqs-zlab{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;color:var(--grnI,#166534)}
-.mqs-zlab .mqc-dot{width:9px;height:9px;border-radius:50%;background:var(--grn);display:inline-block}
 /* Đầu thẻ hồ sơ và thẻ ghi chú là dải nền màu nhận diện; không viền màu (anh chốt 16/12/2026: không dùng viền màu để nhấn) */
 .mqs-v .mqs-idh{margin:-18px -20px 14px;padding:14px 20px;background:var(--vt);border-radius:15px 15px 0 0}
 .mqs-v .mqs-idh .mp-av{background:var(--card);}
