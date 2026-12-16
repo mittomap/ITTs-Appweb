@@ -34,6 +34,7 @@
     [/^#\/thi-thu\/so-cau-sai$/, () => A.views.wbook('m')],
     [/^#\/luyen-tap\/luyen-nhanh$/, () => A.views.drill('daily')],
     [/^#\/luyen-tap\/dang-cau\/([\w-]+)$/, (m) => A.views.drill(ID.drill(m[1]))],
+    [/^#\/luyen-tap\/bai-mentor\/([^/]+)$/, (m) => A.views.drill('', decodeURIComponent(m[1]))],
     [/^#\/luyen-tap\/(core|doc|nghe|viet|noi)\/([^/]+)(\/khong-bam-gio)?$/, (m) => A.views.exam(ID.exam(m[1], m[2]), m[3] ? 'luyen' : undefined)],
     [/^#\/thi-thu$/, () => A.views.mocks()],
     [/^#\/thi-thu\/([^/]+)$/, (m) => A.views.mock(ID.mock(m[1]))],
@@ -69,8 +70,9 @@
   }
   function shell(v, hash) {
     const TA = { '#/so-tay': 'guidebook', '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-    const navLinks = (cls) => NAV.filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so|so-tay|hoi-mentor)$/.test(n[0])).map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span></a>`).join('');
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797393059" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797393059" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
+    const hwN = A.mhwList ? A.mhwList().filter((h) => !h.res).length : 0; /* bài Mentor giao chưa làm: số đỏ trên menu Luyện tập */
+    const navLinks = (cls) => NAV.filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so|so-tay|hoi-mentor)$/.test(n[0])).map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span>${n[0] === '#/luyen-tap' && hwN ? `<i class="nav-n" title="${A.uiTx ? A.uiTx('hwBadge', { n: hwN }) : hwN}">${hwN}</i>` : ''}</a>`).join('');
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797393232" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797393232" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px" data-tour-at="nav">${navLinks('nav-a')}</nav>
         ${sideResume()}</aside>

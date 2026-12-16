@@ -11,7 +11,7 @@
   const C = (page, sel, title, text, mood) => ({ page, at: 'custom', sel, title, text, mood: mood || 'ok', on: true });
   const F = (key, path) => `.ad-f:has([data-p='${key}:${JSON.stringify(path)}'])`;
   /* Như A.TOUR_NEW của app: trang mới tự chạy hướng dẫn kể cả khi đã bỏ qua tour chính; bước mới được thêm vào bản đã lưu */
-  A.ADMIN_TOUR_NEW = ['mteam', 'main:m-mteam', 'main:m-consults', 'main:m-RULES', 'mentorq', 'main:m-mentorq', 'mentorq:mq-server', 'mentorq:mq-turns', 'mentorcfg', 'mentorq:mqh-zoom', 'mentorq:mqh-shift', 'mentorq:mqh-room', 'mentorq:mqh-next', 'mentorq:mqh-student'];
+  A.ADMIN_TOUR_NEW = ['mteam', 'main:m-mteam', 'main:m-consults', 'main:m-RULES', 'mentorq', 'main:m-mentorq', 'mentorq:mq-server', 'mentorq:mq-turns', 'mentorcfg', 'mentorq:mqh-zoom', 'mentorq:mqh-shift', 'mentorq:mqh-rooms', 'mentorq:mqh-room', 'mentorq:mqh-next', 'mentorq:mqh-student'];
   A.ADMIN_TOUR = [
     /* Tour chính: Bảng điều khiển */
     S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Ở đây bạn soạn và sửa mọi thứ học viên thấy trong app, không cần biết code. Mình dẫn bạn đi một vòng khoảng 2 phút, sau đó mỗi trang lần đầu mở sẽ có hướng dẫn riêng.', 'hi'),
@@ -21,8 +21,8 @@
     S('main', 'dash-stats', 'Nội dung đang có', 'Số khóa, buổi, câu hỏi, đề luyện, đề thi thử, từ vựng. Bấm vào một ô để mở thẳng mục đó.'),
     S('main', 'm-soan-kh', 'Soạn bài học, luyện tập, thi thử', 'Ba mục này mở trình soạn: chọn khóa, buổi, phần rồi sửa từng câu, xem trước ngay bên cạnh như học viên thấy. Có nút Nhập nhiều câu để dán nhanh từ handout Word hoặc Excel.'),
     S('main', 'm-consults', 'Việc cần xử lý', 'Yêu cầu tư vấn, Phản ánh của học viên, Hồ sơ đăng ký thi, Nội dung cần xem lại. Số màu đỏ cạnh tên là việc mới chưa xử lý, nên xem mỗi ngày.', 'think'),
-    S('main', 'm-mentorq', 'Mới: Điều hành Mentor', 'Một trang cho cả ca trực Mentor: bắt đầu ca, Zoom vai chủ trì ngay trong trang, hàng chờ, tin nhắn hỏi Mentor. Học viên có gói Mentor xếp hàng trong app để gặp Mentor qua Zoom. Trong ca trực, mentor mở mục này để mời người kế tiếp và trả lời tin nhắn hỏi Mentor. Khung giờ, số phòng, danh sách mentor sửa ở mục ngay dưới.', 'combo'),
-    S('main', 'm-mteam', 'Mới: Mentor & phân ca', 'Tạo tài khoản cho từng Mentor (mã đăng nhập riêng), chọn phòng và ca trong tuần. Mentor vào Cổng Mentor bằng mã đó, chỉ thấy việc điều hành buổi, không thấy mật khẩu hay cài đặt.', 'think'),
+    S('main', 'm-mentorq', 'Mới: Điều hành Mentor', 'Trang trực Mentor: bấm Vào trực là được xếp vào phòng còn trống, Zoom vai chủ trì ngay trong trang, hàng chờ, hồ sơ học viên và tin nhắn hỏi Mentor. Học viên có gói Mentor xếp hàng trong app để gặp Mentor qua Zoom.', 'combo'),
+    S('main', 'm-mteam', 'Mới: Tài khoản Mentor', 'Tạo mã đăng nhập riêng cho từng Mentor. Không cần phân ca: Mentor nào có mã, đến giờ bấm Vào trực là vào phòng còn trống.', 'think'),
     S('main', 'm-RULES', 'Cài đặt', 'Thông tin trung tâm, quy tắc học và điểm XP, tài khoản mẫu, cỡ hiển thị, xuất bản và sao lưu. Số tài khoản nhận tiền nằm ở Bán hàng › Thanh toán.'),
     S('main', 'search', 'Tìm nhanh', 'Gõ một từ, một câu hay tên đề để nhảy thẳng tới chỗ cần sửa, kể cả câu nằm sâu trong một buổi học.'),
     S('main', 'preview', 'Xem trước bản nháp', 'Bật ô này rồi bấm Mở app: app trên máy này hiện đúng bản bạn đang sửa. Trong app, công tắc Sửa trực tiếp cho sửa ngay trên trang học viên.'),
@@ -126,19 +126,19 @@
     /* Yêu cầu tư vấn */
     S('consults', 'cs-filter', 'Học viên cần tư vấn', 'Học viên chọn Được tư vấn trước trong hộp Mua thêm của app và để lại số điện thoại. Mặc định hiện yêu cầu Mới.', 'hi'),
     S('consults', 'cs-table', 'Gọi rồi đổi trạng thái', 'Gọi hoặc nhắn Zalo theo số trên dòng, đọc câu học viên muốn hỏi. Xong thì đổi sang Đã liên hệ, Đã mua hoặc Chưa mua để danh sách gọn lại.', 'think'),
-    /* Mentor & phân ca: tài khoản Cổng Mentor */
+    /* Tài khoản Mentor: tài khoản Cổng Mentor */
     S('mteam', 'mt-link', 'Mới: Cổng Mentor', 'Mentor không vào trang quản trị nữa mà vào Cổng Mentor theo link này. Chép link gửi Mentor cùng mã đăng nhập.', 'hi'),
-    S('mteam', 'mt-list', 'Danh sách Mentor', 'Mỗi Mentor một thẻ: tên hiển thị (học viên thấy tên này), phòng được điều hành và ca trong tuần. Tạm khóa khi Mentor nghỉ, xong bấm Lưu thay đổi.'),
+    S('mteam', 'mt-list', 'Danh sách Mentor', 'Mỗi Mentor một thẻ: tên hiển thị (học viên thấy tên này) và mã đăng nhập. Tạm khóa khi Mentor nghỉ, xong bấm Lưu thay đổi.'),
     S('mteam', 'mt-code', 'Mã đăng nhập', 'Bấm Tạo mã đăng nhập, app hiện mã và link để bạn chép gửi Mentor. Máy chủ chỉ giữ bản mã hóa nên không xem lại được; Mentor quên mã thì tạo mã mới, mã cũ hết dùng ngay.', 'think'),
     S('mteam', 'mt-issues', 'Sự cố Mentor báo', 'Mentor báo Zoom lỗi, mạng, học viên hay hàng chờ ở Cổng Mentor thì hiện ở đây. Xử lý xong bấm Đã xử lý.'),
     S('mentorq', 'mq-server', 'Mới: nối máy chủ và Zoom', 'Khi trung tâm đã nối máy chủ chạy thử, ô này cho biết đã kết nối chưa và Zoom sẵn sàng chưa. Nhập mật khẩu Mentor một lần trên máy này để mời học viên, trả lời câu hỏi, cộng bù. Phòng nào chưa có phòng Zoom thì bấm Nối phòng Zoom, dán số phòng, mật mã, link là xong.', 'hi'),
-    S('mentorq', 'mq-now', 'Điều hành Mentor', 'Học viên có gói Mentor xếp hàng trong app để gặp Mentor qua Zoom. Dòng này cho biết đang trong hay ngoài giờ trực và Mentor nào đang trực phòng nào. Khung giờ và phòng sửa ở nút Khung giờ & phòng Mentor.', 'hi'),
-    S('mentorq', 'mqh-zoom', 'Mới: ca trực ngay trong trang', 'Mentor trực ca ở khối Ca trực: nhập mật khẩu Mentor ở ô máy chủ, chọn phòng, bấm Bắt đầu ca trực. Trang kiểm tra mic, camera rồi mở phòng Zoom ngay tại đây với vai chủ trì, không cần app Zoom. Học viên đang tới lượt vào phòng chờ Zoom thì trang tự cho vào; người khác hiện ở hộp vàng với nút Cho vào.', 'hi'),
-    S('mentorq', 'mqh-shift', 'Mới: bắt đầu ca trực', 'Mỗi phòng một Mentor. Nhập tên hiển thị (vd. Thầy Danh), chọn phòng còn trống rồi bấm Bắt đầu ca trực: phòng mở với học viên, trong hay ngoài khung giờ đều được (ngoài khung giờ trang học viên ghi Ngoài giờ trực). Phòng đã có Mentor khác trực thì bị khóa, bạn vào phòng còn lại. Xong ca bấm Kết thúc ca trực; đóng trang quá 10 phút thì phòng tự tắt.', 'think'),
-    S('mentorq', 'mqh-room', 'Mới: thanh điều khiển ca', 'Phòng đang trực, đồng hồ lượt (chuyển vàng khi sắp hết giờ, đỏ khi quá giờ) và các nút Mời vào, Xong lượt, Bỏ qua. Bấm Xong lượt thì app học viên tự rời Zoom, báo đã xong lượt, rồi trang mời người kế tiếp.', 'think'),
+    S('mentorq', 'mqh-rooms', 'Các phòng', 'Phòng nào đang có Mentor trực, phòng nào trống. Quản trị bấm Kết thúc phòng khi cần đóng một phòng, học viên trong phòng được giữ chỗ.', 'think'),
+    S('mentorq', 'mqh-zoom', 'Zoom ngay trong trang', 'Sau khi Vào trực, trang mở phòng Zoom vai chủ trì ngay tại đây, không cần app Zoom. Đúng học viên tới lượt thì tự vào phòng; người lạ hiện cảnh báo và bị mời ra sau 20 giây nếu bạn không bấm Đúng học viên.', 'hi'),
+    S('mentorq', 'mqh-shift', 'Vào trực', 'Bấm Vào trực: app tự xếp bạn vào phòng còn trống, Phòng 1 trước rồi Phòng 2. Các phòng đều có Mentor thì chưa vào được. Xong thì bấm Kết thúc ca; đóng trang quá 10 phút thì phòng tự tắt.', 'think'),
+    S('mentorq', 'mqh-room', 'Thanh điều khiển', 'Phòng đang trực, kết nối, đồng hồ lượt và các nút Mời vào, Xong lượt, Bỏ qua. Đồng hồ chỉ chạy khi cả bạn và học viên cùng trong phòng; ai rớt mạng thì đồng hồ dừng, học viên không mất thời gian.', 'think'),
     S('mentorq', 'mqh-student', 'Mới: hồ sơ, ghi chú, đánh giá', 'Khi học viên vào lượt, cột này hiện câu hỏi, quá trình học (khóa, tiến độ, điểm bài thi gần nhất, dạng còn yếu) và các lượt đã gặp trước. Bên dưới chấm nhanh mức hiểu bài, gắn nhãn, ghi chú riêng cho Mentor, lời dặn và link tài liệu gửi học viên. Bấm Lưu, hoặc Xong lượt cũng tự lưu.', 'hi'),
-    S('mentorq', 'mqh-next', 'Hàng chờ của phòng', 'Những người đang chờ phòng này, kèm thời gian chờ và đã gặp Mentor mấy lần. Đọc trước câu hỏi để lượt gặp nhanh hơn.', 'ok'),
-    S('mentorq', 'mq-rooms', 'Mỗi phòng một mentor', 'Phòng do Mentor khác trực. Phòng trống thì bấm Mời người kế tiếp: chỉ mời người chọn phòng này hoặc chọn phòng nào trống trước. Học viên có ít giây để vào, không vào thì app tự gọi lại rồi chuyển người sau. Xong thì bấm Xong lượt, mời người kế tiếp.', 'think'),
+    S('mentorq', 'mqh-next', 'Hàng chờ', 'Những người đang chờ, kèm thời gian chờ và đã gặp Mentor mấy lần. Nhãn giữ chỗ là học viên bị rớt khỏi phòng, được ưu tiên vào lại.', 'ok'),
+    S('mentorq', 'mqh-ctl', 'Người trong phòng Zoom', 'Ai đang trong phòng Zoom. Có người không khớp lượt nào thì hiện cảnh báo vàng.'),
     S('mentorq', 'mq-wait', 'Người đang chờ', 'Xếp theo thứ tự ai đến trước, cột Phòng chọn cho biết học viên muốn gặp phòng nào. Đọc trước câu hỏi và bài đính kèm để lượt gặp nhanh hơn. Mời thẳng một người vào phòng trống được nếu cần.'),
     S('mentorq', 'mq-turns', 'Mới: lượt đã gặp và cộng bù', 'Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi. Có sai sót (Zoom lỗi, mentor vắng, trừ nhầm) thì bấm Cộng bù, ghi lý do và người cộng; học viên được cộng lại buổi và thấy lý do trong app.', 'ok'),
     S('mentorcfg', 'mq-cfg', 'Mới: cài đặt Hỏi Mentor', 'Ô ở đây sửa luật chạy: chữ trên nút Hỏi Mentor câu này trong bài (qBtn), gợi ý trong ô hỏi nhanh (qPh), lời mời mua gói (qBuy), số câu hỏi thử cho người chưa có gói trả phí, tính cả câu Hỏi thêm (freeAsks), hạn dùng buổi Mentor (validMonths), thời lượng mỗi lượt, số giây chờ, số lần gọi.', 'think'),
@@ -271,18 +271,18 @@
     'cs-filter': { name: 'Yêu cầu tư vấn: lọc theo trạng thái' },
     'cs-table': { name: 'Yêu cầu tư vấn: bảng yêu cầu' },
     'm-mentorq': { name: 'Menu: Điều hành Mentor', side: 'right' },
-    'm-mteam': { name: 'Menu: Mentor & phân ca', side: 'right' },
-    'mt-link': { name: 'Mentor & phân ca: link Cổng Mentor' },
-    'mt-list': { name: 'Mentor & phân ca: danh sách Mentor' },
-    'mt-code': { name: 'Mentor & phân ca: mã đăng nhập' },
-    'mt-issues': { name: 'Mentor & phân ca: sự cố Mentor báo' },
-    'mqh-zoom': { name: 'Điều hành Mentor: phòng Zoom' },
-    'mqh-shift': { name: 'Điều hành Mentor: ca trực của phòng' },
-    'mqh-room': { name: 'Điều hành Mentor: thanh điều khiển ca' },
-    'mqh-student': { name: 'Điều hành Mentor: hồ sơ và ghi chú học viên' },
-    'mqh-next': { name: 'Điều hành Mentor: hàng chờ của phòng' },
-    'mq-now': { name: 'Điều hành Mentor: giờ trực' },
-    'mq-rooms': { name: 'Điều hành Mentor: các phòng' },
+    'm-mteam': { name: 'Menu: Tài khoản Mentor', side: 'right' },
+    'mt-link': { name: 'Tài khoản Mentor: link Cổng Mentor' },
+    'mt-list': { name: 'Tài khoản Mentor: danh sách Mentor' },
+    'mt-code': { name: 'Tài khoản Mentor: mã đăng nhập' },
+    'mt-issues': { name: 'Tài khoản Mentor: sự cố Mentor báo' },
+    'mqh-zoom': { name: 'Điều hành Mentor: phòng Zoom', duty: 1 },
+    'mqh-shift': { name: 'Điều hành Mentor: Vào trực' },
+    'mqh-rooms': { name: 'Điều hành Mentor: các phòng' },
+    'mqh-ctl': { name: 'Điều hành Mentor: người trong phòng Zoom', duty: 1 },
+    'mqh-room': { name: 'Điều hành Mentor: thanh điều khiển', duty: 1 },
+    'mqh-student': { name: 'Điều hành Mentor: hồ sơ và ghi chú học viên', duty: 1 },
+    'mqh-next': { name: 'Điều hành Mentor: hàng chờ của phòng', duty: 1 },
     'mq-wait': { name: 'Điều hành Mentor: bảng người đang chờ' },
     'mq-server': { name: 'Điều hành Mentor: máy chủ, Zoom, mật khẩu Mentor' },
     'mq-turns': { name: 'Điều hành Mentor: lượt đã gặp và cộng bù' },
@@ -319,7 +319,7 @@
     reports: { name: 'Phản ánh của học viên', re: R('phan-anh'), go: () => '#/phan-anh' },
     consults: { name: 'Yêu cầu tư vấn', re: R('yeu-cau-tu-van'), go: () => '#/yeu-cau-tu-van' },
     mentorq: { name: 'Điều hành Mentor', re: R('(hang-cho-mentor|dieu-hanh-mentor)'), go: () => '#/hang-cho-mentor' },
-    mteam: { name: 'Mentor & phân ca', re: R('mentor-phan-ca'), go: () => '#/mentor-phan-ca' },
+    mteam: { name: 'Tài khoản Mentor', re: R('mentor-phan-ca'), go: () => '#/mentor-phan-ca' },
     mentorcfg: { name: 'Khung giờ & phòng Mentor', re: R('khung-gio-mentor'), go: () => '#/khung-gio-mentor' },
     examregs: { name: 'Hồ sơ đăng ký thi', re: R('ho-so-thi'), go: () => '#/ho-so-thi' },
     examreg: { name: 'Một hồ sơ đăng ký thi', re: /^#\/ho-so-thi\/[^/]+$/, go: () => '#/ho-so-thi' },
@@ -330,36 +330,34 @@
   };
   /* Cổng Mentor (mentor.html): tour riêng, sửa được ở admin › Trợ giúp › Sửa hướng dẫn Cổng Mentor */
   A.MENTOR_TOUR = [
-    S('main', 'center', 'Chào bạn, đây là Cổng Mentor', 'Nơi bạn điều hành buổi Mentor qua Zoom, xem lịch ca, học viên đã gặp và báo sự cố cho quản trị. Mình dẫn bạn đi một vòng ngắn.', 'hi'),
-    S('main', 'mp-now', 'Ca của bạn', 'Đến giờ ca thì bấm Bắt đầu ca: phòng của bạn mở với học viên. Xong ca nhớ bấm Kết thúc ca ở trang Điều hành buổi.'),
+    S('main', 'center', 'Chào bạn, đây là Cổng Mentor', 'Nơi bạn điều hành buổi Mentor qua Zoom, xem học viên đã gặp và báo sự cố cho quản trị. Mình dẫn bạn đi một vòng ngắn.', 'hi'),
+    S('main', 'mp-now', 'Vào trực', 'Đến giờ thì bấm Vào trực: bạn được xếp vào phòng còn trống. Xong nhớ bấm Kết thúc ca ở trang Điều hành buổi.'),
     S('main', 'mp-stats', 'Số liệu của bạn', 'Số lượt đã gặp hôm nay, 7 và 30 ngày qua, tổng phút và mức hiểu bài trung bình bạn chấm sau mỗi lượt.'),
     S('main', 'mp-recent', 'Học viên gặp gần đây', 'Bấm một học viên để xem lại ghi chú và đánh giá của các lượt trước.'),
     S('main', 'mp-todo', 'Việc cần làm', 'Lượt chưa ghi chú, tin nhắn hỏi Mentor chưa trả lời. Làm hết thì ô này trống.'),
-    S('main', 'nav', 'Menu', 'Điều hành buổi, Lịch ca, Học viên đã gặp và Báo sự cố. Mật khẩu, Zoom và cài đặt do quản trị lo nên không có ở đây.'),
+    S('main', 'nav', 'Menu', 'Điều hành buổi, Học viên đã gặp và Báo sự cố. Mật khẩu, Zoom và cài đặt do quản trị lo nên không có ở đây.'),
     S('main', 'mp-user', 'Tài khoản', 'Tên bạn trực, cũng là tên học viên thấy. Dùng máy chung thì bấm Đăng xuất khi xong ca.', 'win'),
     S('mpq', 'mq-server', 'Kết nối', 'Cho biết cổng đã nối máy chủ và Zoom sẵn sàng chưa. Zoom chưa sẵn sàng thì báo quản trị ở mục Báo sự cố.'),
-    S('mpq', 'mqh-shift', 'Bắt đầu ca', 'Chọn phòng được phân rồi bấm Bắt đầu ca: phòng mở với học viên. Học viên thấy bạn theo tên tài khoản.'),
-    S('mpq', 'mqh-zoom', 'Zoom ngay trong trang', 'Mở Zoom vai chủ trì ngay ở đây, không cần mật mã. Học viên tới lượt vào phòng, app báo và tự cho vào khi đúng mã lượt.'),
+    S('mpq', 'mqh-shift', 'Vào trực', 'Bấm Vào trực: app tự chọn phòng còn trống (Phòng 1 trước). Các phòng đều có Mentor thì chờ phòng trống. Học viên thấy bạn theo tên tài khoản.'),
+    S('mpq', 'mqh-zoom', 'Zoom ngay trong trang', 'Mở Zoom vai chủ trì ngay ở đây, không cần mật mã. Học viên tới lượt tự vào phòng, app báo bằng tiếng và thông báo. Người lạ bị mời ra sau 20 giây.'),
     S('mpq', 'mqh-student', 'Học viên trong lượt', 'Câu hỏi, bài đính kèm, quá trình học. Sau lượt ghi chú, chấm nhanh, chèn mẫu lời dặn và tài liệu từ thư viện để gửi học viên.', 'think'),
     S('mpq', 'mq-wait', 'Người đang chờ', 'Xếp theo ai đến trước. Phòng trống thì bấm Mời vào.'),
     S('mpq', 'mq-asks', 'Tin nhắn hỏi Mentor', 'Câu hỏi học viên nhắn khi chưa có Mentor trực. Trả lời ở đây, học viên thấy ngay trong app.'),
-    S('mpshift', 'mp-week', 'Lịch ca trong tuần', 'Ca quản trị phân cho bạn, lặp lại mỗi tuần, hôm nay được tô đậm. Cần đổi ca thì báo quản trị ở mục Báo sự cố.'),
     S('mpstud', 'mp-stud', 'Học viên đã gặp', 'Mỗi học viên một thẻ: số lượt, lần gặp gần nhất, ghi chú và đánh giá. Gõ tên để tìm, bấm Sửa để thêm ghi chú.'),
-    S('mpissue', 'mp-issue', 'Báo sự cố', 'Chọn loại sự cố, phòng, viết ngắn chuyện gì xảy ra rồi gửi. Quản trị thấy ngay ở trang Mentor & phân ca.')
+    S('mpissue', 'mp-issue', 'Báo sự cố', 'Chọn loại sự cố, phòng, viết ngắn chuyện gì xảy ra rồi gửi. Quản trị thấy ngay ở trang Tài khoản Mentor.')
   ];
   A.MENTOR_TOUR_AT = {
     center: { name: 'Giữa màn hình (không chỉ vào đâu)' },
     custom: { name: 'Chỗ cụ thể trên trang (theo ô Bộ chọn, giữ nguyên)' },
     nav: { name: 'Menu bên trái', side: 'right' },
     'mp-user': { name: 'Tài khoản Mentor (cuối menu)', side: 'right' },
-    'mp-now': { name: 'Tổng quan: ca của bạn' }, 'mp-stats': { name: 'Tổng quan: số liệu' }, 'mp-recent': { name: 'Tổng quan: học viên gặp gần đây' }, 'mp-todo': { name: 'Tổng quan: việc cần làm' },
-    'mq-server': { name: 'Điều hành buổi: kết nối' }, 'mqh-shift': { name: 'Điều hành buổi: bắt đầu ca' }, 'mqh-zoom': { name: 'Điều hành buổi: Zoom' }, 'mqh-student': { name: 'Điều hành buổi: học viên trong lượt' }, 'mq-wait': { name: 'Điều hành buổi: người đang chờ' }, 'mq-asks': { name: 'Điều hành buổi: tin nhắn hỏi Mentor' },
-    'mp-week': { name: 'Lịch ca: tuần này' }, 'mp-stud': { name: 'Học viên đã gặp: danh sách' }, 'mp-issue': { name: 'Báo sự cố: mẫu báo' }
+    'mp-now': { name: 'Tổng quan: vào trực' }, 'mp-stats': { name: 'Tổng quan: số liệu' }, 'mp-recent': { name: 'Tổng quan: học viên gặp gần đây' }, 'mp-todo': { name: 'Tổng quan: việc cần làm' },
+    'mq-server': { name: 'Điều hành buổi: kết nối' }, 'mqh-shift': { name: 'Điều hành buổi: vào trực' }, 'mqh-zoom': { name: 'Điều hành buổi: Zoom' }, 'mqh-student': { name: 'Điều hành buổi: học viên trong lượt' }, 'mq-wait': { name: 'Điều hành buổi: người đang chờ' }, 'mq-asks': { name: 'Điều hành buổi: tin nhắn hỏi Mentor' },
+    'mp-stud': { name: 'Học viên đã gặp: danh sách' }, 'mp-issue': { name: 'Báo sự cố: mẫu báo' }
   };
   A.MENTOR_TOUR_PAGES = {
     main: { name: 'Tổng quan (tour chính)', re: /^#\/?(trang-chinh)?$/, go: () => '#/trang-chinh' },
     mpq: { name: 'Điều hành buổi', re: R('hang-cho-mentor'), go: () => '#/hang-cho-mentor' },
-    mpshift: { name: 'Lịch ca', re: R('lich-ca'), go: () => '#/lich-ca' },
     mpstud: { name: 'Học viên đã gặp', re: R('hoc-vien-da-gap'), go: () => '#/hoc-vien-da-gap' },
     mpissue: { name: 'Báo sự cố', re: R('bao-su-co'), go: () => '#/bao-su-co' }
   };

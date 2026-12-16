@@ -12,7 +12,9 @@
     conv: { name: 'Hội thoại', skill: 'listening', tip: 'Nghe đến hết lượt nói thứ hai. Người nói hay đổi ý (but, actually, how about…).' },
     talk: { name: 'Bài nói dài', skill: 'listening', tip: 'Nghe từ báo hiệu ý chính: the most important, first, finally, my conclusion is…' }
   };
-  const ST = () => { const s = store.get(); s.qstat = s.qstat || {}; s.qseen = s.qseen || {}; s.daily = s.daily || {}; s.pvocab = s.pvocab || {}; return s; };
+  /* Chữ sửa được ở admin › Chữ trên giao diện (A.UI_TEXT), {x} là chỗ app tự điền */
+  A.uiTx = A.uiTx || ((k, v) => String((A.UI_TEXT || {})[k] || '').replace(/\{(\w+)\}/g, (m, x) => (v && x in v ? v[x] : m)));
+  const ST = () => { const s = store.get(); s.qstat = s.qstat || {}; s.qlog = s.qlog || {}; s.qseen = s.qseen || {}; s.daily = s.daily || {}; s.pvocab = s.pvocab || {}; return s; };
 
   /* Dạng câu: lấy t có sẵn, không có thì đoán từ nội dung câu hỏi */
   A.qtype = (T, q) => {
@@ -54,7 +56,7 @@
   A.recordQ = (T, i, ok, pick) => {
     const s = ST(), q = T.qs[i], t = A.qtype(T, q), k = T.id + ':' + i;
     /* Thống kê theo dạng câu chỉ tính đề VSTEP bậc 3-5 (các dạng câu ở Luyện dạng) */
-    if (A.isV35(T)) { const r = s.qstat[t] = s.qstat[t] || { r: 0, n: 0 }; r.n++; if (ok) r.r++; }
+    if (A.isV35(T)) { const r = s.qstat[t] = s.qstat[t] || { r: 0, n: 0 }; r.n++; if (ok) r.r++; const L = s.qlog[t] = s.qlog[t] || []; L.push(ok ? 1 : 0); if (L.length > 40) L.splice(0, L.length - 40); } /* qlog: 40 câu gần nhất mỗi dạng, để tính theo lần làm gần đây */
     s.qseen[k] = ok ? 1 : 0;
     /* Sổ câu sai của Luyện tập */
     if (A.wbook) A.wbook.note('p', k, ok, () => Object.assign(A.qIsT(q) ? { q: q.p + (q.s ? ' · ' + String(q.s).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, '') : ''), opts: [A.qt.answerText(q)], a: 0, u: pick ? A.qt.userText(q, pick) : '' } : { q: q.p, opts: q.opts, a: q.a, u: pick == null ? '' : q.opts[pick] }, { ex: q.ex, ctx: T.passage ? { k: 'pp', id: T.id } : null, au: q.audio || null,
@@ -62,11 +64,19 @@
     store.save();
   };
   A.allQs = () => { const out = []; A.PRACTICE.filter(A.isV35).forEach((T) => (T.qs || []).forEach((q, i) => !A.qIsT(q) && out.push({ T, q, i, t: A.qtype(T, q), k: T.id + ':' + i }))); return out; };
-  const acc = (t) => { const r = ST().qstat[t]; return r && r.n ? r.r / r.n : null; };
-  A.weakTypes = () => Object.keys(A.QTYPES).map((t) => ({ t, a: acc(t), n: (ST().qstat[t] || {}).n || 0 })).sort((x, y) => (x.a == null ? 0.6 : x.a) - (y.a == null ? 0.6 : y.a) || x.n - y.n);
+  /* Điểm theo dạng câu: tính trên tối đa RULES.typeRecent câu gần nhất (qlog); máy chưa có qlog (dữ liệu cũ) thì dùng tổng qstat.
+     Dưới RULES.typeMin câu thì chưa đánh giá (ok = false): không xếp vào mạnh, yếu, không gợi ý luyện dựa trên nó. */
+  A.typeMin = () => Math.max(1, +(A.RULES || {}).typeMin || 5);
+  const typeStat = (t) => {
+    const s = ST(), L = s.qlog[t] || [], Q = s.qstat[t] || { r: 0, n: 0 }, W = Math.max(A.typeMin(), +(A.RULES || {}).typeRecent || 20);
+    const use = L.length ? L.slice(-W) : null, n = use ? use.length : Q.n, r = use ? use.filter(Boolean).length : Q.r;
+    return { t, n, r, tot: Math.max(Q.n, L.length), a: n ? r / n : null, ok: n >= A.typeMin() };
+  };
+  A.typeStat = typeStat;
+  A.weakTypes = () => Object.keys(A.QTYPES).map(typeStat).sort((x, y) => (y.ok - x.ok) || (x.ok ? x.a - y.a : 0) || (x.n - y.n));
 
   /* Báo bé dạng câu yếu nhất (đã làm từ 3 câu, đúng dưới 70%) */
-  A.weakNudge = () => { const w = A.weakTypes().find((x) => x.n >= 3 && x.a != null && x.a < 0.7); if (w && A.buddyEvent) A.buddyEvent('weak', { t: A.QTYPES[w.t].name }); };
+  A.weakNudge = () => { const w = A.weakTypes().find((x) => x.ok && x.a < 0.7); if (w && A.buddyEvent) A.buddyEvent('weak', { t: A.QTYPES[w.t].name }); };
 
   /* Lời giải thích kiểu bé đồng hành + mẹo theo dạng câu */
   A.qExplain = (T, q, pick, evBtn) => {
@@ -104,16 +114,38 @@
     return `<div class="tb">${Object.keys(g).map((t) => `<span class="${g[t][0] === g[t][1] ? 'ok' : g[t][0] ? '' : 'no'}">${esc(A.QTYPES[t].name)} <b>${g[t][0]}/${g[t][1]}</b></span>`).join('')}</div>`;
   };
 
+  /* Bài luyện Mentor giao (store.mhw): lấy từ các lượt của mình trên máy chủ, giữ lại trên máy để còn thấy sau khi hết ngày.
+     Khóa = mã lượt + giờ giao. res = { r, n, at } khi làm xong ở #/luyen-tap/bai-mentor/<khóa>. */
+  const MHW = () => { const s = store.get(); s.mhw = s.mhw || {}; return s.mhw; };
+  A.mhwList = () => Object.entries(MHW()).map(([k, h]) => Object.assign({ k }, h)).filter((h) => A.QTYPES[h.t]).sort((a, b) => (b.at || 0) - (a.at || 0));
+  A.mhwSync = (L, onNew) => {
+    const M = MHW(); let ch = false;
+    L.forEach((x) => { const h = x.hw, k = String(x.id) + '-' + (h.at || 0); const o = M[k];
+      if (!o) { M[k] = { t: h.t, n: +h.n || 10, due: h.due || '', msg: h.msg || '', b: h.b == null ? null : h.b, by: x.noteBy || '', at: h.at || Date.now() }; ch = true; if (onNew && Object.keys(M).length && (Date.now() - (h.at || 0)) < 864e5) onNew(h, x); }
+      else if (o.t !== h.t || o.n !== +h.n || o.due !== (h.due || '') || o.msg !== (h.msg || '')) { Object.assign(o, { t: h.t, n: +h.n || 10, due: h.due || '', msg: h.msg || '' }); ch = true; } });
+    if (ch) store.save();
+  };
+  const ddmm = (s) => (s ? s.slice(8, 10) + '/' + s.slice(5, 7) : '');
+  /* Khối Bài Mentor giao ở đầu Luyện tập: bài chưa làm, và bài vừa làm trong 3 ngày (kèm kết quả) */
+  A.mhwCard = () => {
+    const U = A.uiTx, L = A.mhwList().filter((h) => !h.res || Date.now() - h.res.at < 3 * 864e5).slice(0, 3);
+    if (!L.length) return '';
+    return `<section class="card pad mhw" data-tour-at="mhw"><div class="row"><b>${icon.user ? icon.user(16) : ''} ${esc(U('hwTitle'))}</b></div><ul class="mhw-l">${L.map((h) => { const late = !h.res && h.due && h.due < A.today();
+      return `<li class="mhw-i${h.res ? ' done' : ''}"><div><b>${esc(U('hwItem', { dang: A.QTYPES[h.t].name, n: h.n }))}</b><small class="muted">${h.by ? esc(h.by) : 'Mentor'}${h.due ? ' · ' + (late ? '<span class="t-red">' : '') + esc(U('hwDue', { ngay: ddmm(h.due) })) + (late ? '</span>' : '') : ''}</small>${h.msg ? `<p>${esc(h.msg)}</p>` : ''}${h.res ? `<p class="mhw-res">${icon.check(14)} ${esc(U('hwDone', { r: h.res.r, n: h.res.n }))}</p>` : ''}</div><a class="btn btn-sm ${h.res ? 'b-o' : 'b-r'}" href="#/luyen-tap/bai-mentor/${encodeURIComponent(h.k)}">${esc(U(h.res ? 'hwRedo' : 'hwGo'))}</a></li>`; }).join('')}</ul></section>`;
+  };
+
   /* Khối đầu trang Luyện tập: luyện nhanh hôm nay + điểm yếu theo dạng */
   A.practiceTop = () => {
-    const d = ST().daily[A.today()], W = A.weakTypes(), seen = W.filter((x) => x.n);
-    const bar = (x) => { const p = x.a == null ? 0 : Math.round(x.a * 100), M = A.QTYPES[x.t]; return `<a class="wk-row" href="${A.url.drill(x.t)}"><span>${esc(M.name)}<small>${M.skill === 'reading' ? 'Đọc' : 'Nghe'}</small></span><span class="wk-bar"><i style="width:${p}%" class="${x.a == null ? '' : p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo'}"></i></span><b>${x.a == null ? '–' : p + '%'}</b></a>`; };
+    const d = ST().daily[A.today()], W = A.weakTypes(), seen = W.filter((x) => x.n), U = A.uiTx;
+    /* Mỗi dạng: % đúng kèm số câu; dưới RULES.typeMin câu thì vạch xám, ghi Chưa đủ dữ liệu; chưa làm thì ghi rõ thay cho dấu – */
+    const bar = (x) => { const p = x.a == null ? 0 : Math.round(x.a * 100), M = A.QTYPES[x.t], sub = !x.n ? U('wkNone') : !x.ok ? U('wkFew', { n: x.n }) : U('wkCount', { r: x.r, n: x.n }); return `<a class="wk-row${x.ok ? '' : ' few'}" href="${A.url.drill(x.t)}"><span>${esc(M.name)}<small>${M.skill === 'reading' ? 'Đọc' : 'Nghe'} · ${esc(sub)}</small></span><span class="wk-bar"><i style="width:${p}%" class="${!x.ok ? 'few' : p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo'}"></i></span><b>${!x.n ? '–' : x.ok ? p + '%' : '<span class="muted">' + p + '%</span>'}</b></a>`; };
+    const weakest = W.find((x) => x.ok && x.a < 0.8), tryT = !weakest && seen.length ? W.find((x) => !x.ok) : null;
     return `<div class="pr-top">
       <section class="card pad daily${d ? ' done' : ''}" data-tour-at="daily"><div class="row" style="justify-content:flex-start;gap:12px;flex-wrap:nowrap">${cam(d ? 'win' : 'hi', 56)}<div><div class="eyebrow">Luyện nhanh 5 phút</div><h3>${d ? `Hôm nay xong rồi: đúng ${d.r}/${d.n}` : '5 câu chọn theo dạng bạn còn yếu'}</h3><p class="muted">${d ? 'Chuỗi ngày học đã được giữ. Làm thêm lượt nữa nếu muốn.' : 'Làm xong là giữ chuỗi ngày học hôm nay.'}</p></div></div>
         <a class="btn ${d ? 'b-o' : 'b-r'}" href="#/luyen-tap/luyen-nhanh">${d ? 'Làm thêm 5 câu' : 'Bắt đầu'} ${icon.next(16)}</a></section>
-      <section class="card pad weak" data-tour-at="weak"><div class="row"><b>Điểm mạnh, yếu theo dạng câu</b><small class="muted">${seen.length ? 'Bấm một dạng để luyện riêng' : 'Làm vài bài để xem thống kê'}</small></div>
+      ${A.mhwCard ? A.mhwCard() : ''}<section class="card pad weak" data-tour-at="weak"><div class="row"><b>${esc(U('wkTitle'))}</b></div><p class="muted wk-note">${esc(seen.length ? U('wkHint', { n: Math.max(A.typeMin(), +(A.RULES || {}).typeRecent || 20), min: A.typeMin() }) : U('wkEmpty'))}</p>
         <div class="wk">${W.slice().sort((a, b) => (A.QTYPES[a.t].skill > A.QTYPES[b.t].skill ? -1 : A.QTYPES[a.t].skill < A.QTYPES[b.t].skill ? 1 : 0)).map(bar).join('')}</div>
-        ${seen.length ? `<p class="wk-hint">${icon.bulb(14)} Nên luyện thêm: <a href="${A.url.drill(seen[0].t)}"><b>${esc(A.QTYPES[seen[0].t].name)}</b></a></p>` : ''}</section></div>`;
+        ${weakest || tryT ? `<p class="wk-hint">${icon.bulb(14)} <a href="${A.url.drill((weakest || tryT).t)}">${esc(U(weakest ? 'wkTip' : 'wkTry', { dang: A.QTYPES[(weakest || tryT).t].name }))}</a></p>` : ''}</section></div>`;
   };
 
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -127,10 +159,12 @@
   }
 
   /* Luyện nhanh / luyện theo dạng: từng câu một, chấm ngay */
-  A.views.drill = (kind) => {
+  A.views.drill = (kind, hwKey) => {
+    const H = hwKey ? MHW()[hwKey] : null; if (hwKey && !H) return A.views.notFound(); if (H) kind = H.t;
     const daily = kind === 'daily';
     if (!daily && !A.QTYPES[kind]) return A.views.notFound();
-    const make = () => daily ? pickDaily() : shuffle(A.allQs().filter((x) => x.t === kind)).slice(0, 8);
+    /* Bài Mentor giao: đủ số câu Mentor chọn, câu chưa làm hoặc làm sai trước */
+    const make = () => daily ? pickDaily() : H ? (() => { const seen = ST().qseen, all = shuffle(A.allQs().filter((x) => x.t === kind)); return all.filter((x) => seen[x.k] !== 1).concat(all.filter((x) => seen[x.k] === 1)).slice(0, Math.max(1, +H.n || 10)); })() : shuffle(A.allQs().filter((x) => x.t === kind)).slice(0, 8);
     let Q = make();
     let qi = 0, pick = null, res = [], t0 = performance.now(), tEnd = 0, tick = null, root, showP = false, playing = false;
     let combo = 0, best = 0, xp = 0, fx = false, started = !daily;
@@ -184,7 +218,7 @@
           <div class="chips">${A.wbook && res.some((x) => x === false) ? A.wbook.link('p', '') : ''}<a class="btn b-o" href="#/luyen-tap">Về Luyện tập</a><button class="btn b-r" data-act="again">${daily ? 'Thêm 5 câu' : 'Luyện tiếp dạng này'}</button></div></div></section>`;
     }
     return {
-      title: daily ? 'Luyện nhanh 5 phút' : 'Luyện dạng ' + A.QTYPES[kind].name, edit: () => (daily ? '#/soan/luyen-tap' : '#/dang-cau-hoi'),
+      title: daily ? 'Luyện nhanh 5 phút' : H ? A.uiTx('hwTitle') + ': ' + A.QTYPES[kind].name : 'Luyện dạng ' + A.QTYPES[kind].name, edit: () => (daily ? '#/soan/luyen-tap' : '#/dang-cau-hoi'),
       crumb: ['#/luyen-tap', 'Luyện tập'],
       html: () => `<div id="dr-root" class="stack dr-wrap"></div>`,
       mount() {
@@ -210,7 +244,7 @@
         if (d.act === 'next') {
           qi++; pick = null; showP = false;
           if (qi >= Q.length && daily) { const s = ST(), r = res.filter(Boolean).length, p = s.daily[A.today()]; s.daily[A.today()] = { r: Math.max(r, p ? p.r : 0), n: Q.length }; store.addXP(A.xpRule('drillBonus')); xp += A.xpRule('drillBonus'); }
-          if (qi >= Q.length) tEnd = performance.now();
+          if (qi >= Q.length) { tEnd = performance.now(); if (H) { H.res = { r: res.filter(Boolean).length, n: Q.length, at: Date.now() }; store.save(); } }
           draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
         }
         if (d.act === 'again') { run = Date.now().toString(36); Q = make(); qi = 0; pick = null; res = []; t0 = performance.now(); tEnd = 0; combo = 0; best = 0; xp = 0; draw(); window.scrollTo({ top: 0 }); }

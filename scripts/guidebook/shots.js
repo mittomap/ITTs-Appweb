@@ -38,7 +38,7 @@ module.exports = {
   'uu-dai': [{ app: AD, route: '#/uu-dai-khoa-them', vp: 'd', h: 1100 }],
   'tai-khoan-nhan-tien': [{ app: AD, route: '#/thanh-toan', vp: 'd', h: 1200 }],
   'quy-tac-hoc': [{ app: AD, route: '#/quy-tac-hoc', vp: 'd', h: 1200 }],
-  'hang-cho-mentor': [{ app: AD, route: '#/hang-cho-mentor', vp: 'd', h: 3300, ls: { 'itts-mq-force': 'open' } }],
+  'hang-cho-mentor': [{ app: AD, route: '#/hang-cho-mentor', vp: 'd', h: 2600, ls: { 'itts-mq-force': 'open', 'itts-mq-by': 'Thầy Danh' } }, { app: AD, route: '#/hang-cho-mentor', vp: 'd', h: 1300, ls: { 'itts-mq-force': 'open', 'itts-mq-by': 'Thầy Danh' }, click: '[data-a="mqgo"]' }],
   'mentor-phan-ca': [{ app: AD, route: '#/mentor-phan-ca', vp: 'd', h: 1100 }],
   'cai-dat-mentor': [{ app: AD, route: '#/khung-gio-mentor', vp: 'd', h: 3000 }],
   'ban-dong-hanh': [{ app: AD, route: '#/ban-dong-hanh/~cam', vp: 'd', h: 1300 }]

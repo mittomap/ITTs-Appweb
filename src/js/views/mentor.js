@@ -91,7 +91,7 @@
     const C = () => A.mq.cfg();
     /* Ô thời hạn gói (Còn n buổi...) chỉ hiện khi học viên đã có hoặc từng có gói Mentor */
     const hasPkg = () => { const M = A.mentor ? A.mentor() : null; return !!(M && (M.total || M.unl || M.pend)); };
-    const state = (d) => { const e = A.mq.mine(d), L = A.mq.lastMine(d), R = A.mq.right(); return [e ? e.id + e.status + e.calls + (e.want || '') + (e.moved ? 1 : 0) : '', zmode, joining, (d.cred || []).length, JSON.stringify(A.mq.net().rooms || {}), A.mq.nowSlot() ? 1 : 0, R.ok ? 1 : 0, R.text ? 1 : 0, R.pend, L ? L.id + L.status : '', d.list.concat(d.hist).filter((x) => x.me && (x.tip || (x.docs || []).length)).map((x) => x.id + (x.noteAt || '')).join(), d.asks.filter((a) => a.me && a.status === 'ans').length, editing, JSON.stringify(A.mq.dev()), A.mq.rooms().map((r) => r.id).join(','), A.mq.loading() ? 1 : 0, A.mq.liveNow().join()].join('|'); };
+    const state = (d) => { const e = A.mq.mine(d), L = A.mq.lastMine(d), R = A.mq.right(); return [e ? e.id + e.status + e.calls + (e.want || '') + (e.moved ? 1 : 0) + (e.back ? 'b' : '') + (A.mq.paused(e) ? 'p' + e.pz : '') : '', zmode, joining, (d.cred || []).length, JSON.stringify(A.mq.net().rooms || {}), A.mq.nowSlot() ? 1 : 0, R.ok ? 1 : 0, R.text ? 1 : 0, R.pend, L ? L.id + L.status : '', d.list.concat(d.hist).filter((x) => x.me && (x.tip || (x.docs || []).length)).map((x) => x.id + (x.noteAt || '')).join(), d.asks.filter((a) => a.me && a.status === 'ans').length, editing, JSON.stringify(A.mq.dev()), A.mq.rooms().map((r) => r.id).join(','), A.mq.loading() ? 1 : 0, A.mq.liveNow().join()].join('|'); };
 
     /* ---------- Giờ trực và các phòng ---------- */
     const statusLine = () => {
@@ -163,6 +163,7 @@
       return `<section class="card pad stack mq-wait" data-tour-at="mq-main">
         <div class="mq-pos"><div class="mq-big"><small>${H('wPos')}</small><b data-mq-pos>${E.pos}</b></div><div class="mq-pos-tx"><b data-mq-est>${estTx(E)}</b>
           <p class="muted">${H('wHow', { s: +C().callSecs || 60, n: +C().maxCalls || 2 })}</p></div></div>
+        ${e.back ? `<div class="mq-warn ok">${icon.check ? icon.check(16) : icon.clock(16)} <span>${H('wBack')}</span></div>` : ''}
         ${late ? `<div class="mq-warn">${icon.clock(16)} <span>${H('wLate', { time: A.mq.hm(S.end), next: A.mq.nextTxt() })}</span></div>` : ''}
         ${A.mq.rooms().length > 1 ? `<p class="mq-wantnow">${icon.video(16)} <span>${H('wRoom', { room: '\u0000' }).replace('\u0000', '<b>' + esc(wantLabel(e.want)) + '</b>')}${e.moved ? ' · ' + H('wMoved') : ''}</span></p>` : ''}
         <div class="mq-q">${e.skill && e.skill !== T('skillAny') ? `<span class="tag t-blu">${esc(e.skill)}</span>` : ''}${A.mq.ctxHTML(e.ctx)}<p>${esc(e.text)}</p>${files(e.files)}</div>
@@ -192,7 +193,7 @@
         <div class="row" style="justify-content:flex-start;gap:8px"><button class="btn b-r" data-mqa="enter"${joining ? ' disabled' : ''}>${icon.video(18)} ${H(joining ? 'cOpening' : 'cEnter')}</button><button class="btn b-o" data-mqa="leave">${H('bLeave')}</button></div></section>`;
     };
     const qCard = (e) => `<section class="card pad mq-q"><div class="eyebrow">${H('qSent')}</div>${e.skill && e.skill !== T('skillAny') ? `<span class="tag t-blu">${esc(e.skill)}</span>` : ''}${A.mq.ctxHTML(e.ctx)}<p>${esc(e.text)}</p>${files(e.files)}</section>`;
-    const turnTag = (e) => { if (zheld && !e.inAt) return `<span class="mq-z-t">${icon.timer(15)} <span>${H('tHeld')}</span></span>`; if (!e.inAt) return `<span class="mq-z-t">${icon.timer(15)} <span>${H('tEntering')}</span></span>`; const left = e.inAt + A.mq.turnMs() - Date.now(), warn = left <= (+C().warnMins || 1) * 6e4; return `<span class="mq-z-t${warn ? ' warn' : ''}" data-mq-turn>${icon.timer(15)} <span>${H('tLeft', { s: mmss(left) })}</span></span>`; };
+    const turnTag = (e) => { if (zheld && e.status !== 'in') return `<span class="mq-z-t">${icon.timer(15)} <span>${H('tHeld')}</span></span>`; if (e.status !== 'in') return `<span class="mq-z-t">${icon.timer(15)} <span>${H('tEntering')}</span></span>`; if (A.mq.paused(e)) return `<span class="mq-z-t pause" data-mq-turn>${icon.timer(15)} <span>${H(e.pz === 'm' ? 'tPauseM' : 'tPauseS', { s: mmss(A.mq.turnLeft(e)) })}</span></span>`; const left = A.mq.turnLeft(e), warn = left <= (+C().warnMins || 1) * 6e4; return `<span class="mq-z-t${warn ? ' warn' : ''}" data-mq-turn>${icon.timer(15)} <span>${H('tLeft', { s: mmss(left) })}</span></span>`; };
     const roomCard = (e) => {
       const r = A.mq.rooms().find((x) => x.id === e.room) || {}, lb = A.mq.roomLabel(r);
       /* Có máy chủ: phòng Zoom thật. Máy tính: khung Zoom nhúng (giữ nguyên khi trang vẽ lại). Điện thoại: đang mở trong app Zoom */
@@ -201,7 +202,7 @@
       if (A.mq.api()) return `<section class="card pad stack mq-call" data-tour-at="mq-main"><div class="v-head">${A.cam('combo', 72)}<div><div class="eyebrow">${H('zLinkEyebrow', { room: lb })}</div><h2>${H('zLinkTitle')}</h2>
         <p class="muted">${H('zLinkText')}${zlink ? '' : ' ' + H('zLinkNo')}</p>${turnTag(e)}</div></div>
         <div class="row" style="justify-content:flex-start;gap:8px">${zlink ? `<a class="btn b-o" href="${esc(zlink)}" target="_blank" rel="noopener">${icon.video(18)} ${H('zReopen')}</a>` : `<button class="btn b-o" data-mqa="enter">${icon.video(18)} ${H('zReopen')}</button>`}<button class="btn b-r" data-mqa="end">${H('zDone')}</button></div></section>${qCard(e)}`;
-      const m = { name: A.mq.mentorOf(r).name || 'Mentor' }, left = e.inAt + A.mq.turnMs() - Date.now(), warn = left <= (+C().warnMins || 1) * 6e4;
+      const m = { name: A.mq.mentorOf(r).name || 'Mentor' }, left = A.mq.turnLeft(e), warn = left <= (+C().warnMins || 1) * 6e4;
       return `<section class="mq-zoom" data-tour-at="mq-main" aria-label="Phòng Zoom ${esc(lb)}">
         <div class="mq-z-top"><span><b>${esc(lb)}</b></span><span class="mq-z-t${warn ? ' warn' : ''}" data-mq-turn>${icon.timer(15)} <span>${H('tLeft', { s: mmss(left) })}</span></span></div>
         <div class="mq-z-stage"><div class="mq-z-tile big"><span class="mq-z-av">${av(r)}</span><small>${esc(m.name)}</small></div>
@@ -236,7 +237,7 @@
         ${A.mq.ctxHTML(a.ctx)}<p>${esc(a.text)}</p>${files(a.files)}<small class="muted">${[H('hSent', { time: when(a.at) }), a.from === 'queue' ? H('hFromQ') : a.from === 'note' ? H('hFromNote') : a.from === 'tutor' ? H('hFromTutor') : a.trial ? H('hTrial') : ''].filter(Boolean).join(' · ')}</small>${A.mq.threadHTML(a)}
         ${a.status === 'new' ? `<div class="row mq-hacts"><button class="btn btn-sm b-o" data-mqk="edit|${esc(a.id)}">${icon.pen(15)} ${H('bEdit')}</button><button class="btn btn-sm b-o" data-mqk="add|${esc(a.id)}">${icon.plus ? icon.plus(15) : ''} ${H('bAdd')}</button><button class="btn btn-sm b-o" data-mqk="off|${esc(a.id)}">${icon.x(15)} ${H('bOff')}</button></div>`
           : a.status === 'ans' ? `<div class="row mq-hacts"><button class="btn btn-sm b-o" data-mqk="more|${esc(a.id)}">${icon.chat(15)} ${H('bMore')}</button></div>` : ''}</li>` }));
-      const turns = d.list.concat(d.hist).filter((e) => e.me && ['done', 'skip'].includes(e.status)).map((e) => { const r = A.mq.rooms().find((x) => x.id === e.room) || {}; return { t: e.endAt || e.at, h: `<li class="mq-h"><div class="row"><span class="tag t-blu">${esc(e.skill || '')}</span>${e.status === 'done' ? `<span class="tag t-grn">${icon.video(13)} ${H('hMet')}</span>` : `<span class="tag t-gray">${H('hMissed')}</span>`}${e.usedSession ? `<span class="tag t-gray">${H('hUsed')}</span>` : ''}</div><p>${esc(e.text)}</p>${e.tip || (e.docs || []).length ? `<div class="mq-ans"><b>${esc(T('hTip', { who: e.noteBy || 'Mentor' }))}</b>${e.tip ? `<p>${esc(e.tip)}</p>` : ''}${(e.docs || []).length ? `<ul class="mq-docs">${e.docs.map((z) => `<li><a href="${esc(z.u)}" target="_blank" rel="noopener">${icon.clip ? icon.clip(13) : ''} ${esc(z.t || z.u)}</a></li>`).join('')}</ul>` : ''}</div>` : ''}<small class="muted">${esc(A.mq.roomLabel(r))} · ${when(e.inAt || e.at)}</small></li>` }; });
+      const turns = d.list.concat(d.hist).filter((e) => e.me && ['done', 'skip'].includes(e.status)).map((e) => { const r = A.mq.rooms().find((x) => x.id === e.room) || {}; return { t: e.endAt || e.at, h: `<li class="mq-h"><div class="row"><span class="tag t-blu">${esc(e.skill || '')}</span>${e.status === 'done' ? `<span class="tag t-grn">${icon.video(13)} ${H('hMet')}</span>` : `<span class="tag t-gray">${H('hMissed')}</span>`}${e.usedSession ? `<span class="tag t-gray">${H('hUsed')}</span>` : ''}</div><p>${esc(e.text)}</p>${e.tip || (e.docs || []).length || (e.hw && e.hw.t) ? `<div class="mq-ans"><b>${esc(T('hTip', { who: e.noteBy || 'Mentor' }))}</b>${e.tip ? `<p>${esc(e.tip)}</p>` : ''}${e.hw && e.hw.t && A.QTYPES && A.QTYPES[e.hw.t] ? `<p class="mq-hw">${icon.check ? '' : ''}<b>${H('hwLabel')}:</b> ${esc(A.uiTx('hwItem', { dang: A.QTYPES[e.hw.t].name, n: e.hw.n }))}${e.hw.due ? ' · ' + esc(A.uiTx('hwDue', { ngay: e.hw.due.slice(8, 10) + '/' + e.hw.due.slice(5, 7) })) : ''}${e.hw.msg ? '<br>' + esc(e.hw.msg) : ''} <a class="btn btn-sm b-o" href="#/luyen-tap/bai-mentor/${encodeURIComponent(e.id + '-' + (e.hw.at || 0))}">${esc(A.uiTx('hwGo'))}</a></p>` : ''}${(e.docs || []).length ? `<ul class="mq-docs">${e.docs.map((z) => `<li><a href="${esc(z.u)}" target="_blank" rel="noopener">${icon.clip ? icon.clip(13) : ''} ${esc(z.t || z.u)}</a></li>`).join('')}</ul>` : ''}</div>` : ''}<small class="muted">${esc(A.mq.roomLabel(r))} · ${when(e.inAt || e.at)}</small></li>` }; });
       /* Trung tâm cộng bù buổi (ghi nhận sai sót): số buổi, lý do, người cộng, giờ */
       const creds = (d.cred || []).filter((c) => c.me).map((c) => ({ t: c.at, h: `<li class="mq-h mq-cred"><div class="row"><span class="tag t-grn">${icon.plus ? icon.plus(13) : ''} ${H('hCred', { n: +c.n || 1 })}</span></div>${c.why ? `<p>${esc(c.why)}</p>` : ''}<small class="muted">${c.by ? esc(c.by) + ' · ' : ''}${when(c.at)}</small></li>` }));
       const all = asks.concat(turns, creds).sort((a, b) => b.t - a.t);
@@ -265,7 +266,7 @@
         if (d.asks.some((a) => a.me && a.status === 'ans' && !a.seen)) setTimeout(() => A.mq.seenAll(), 0);
         /* Phần gói (quyền lợi của học viên) nằm trong khối đầu trang, kiểu số liệu không viền; khu phòng và hàng chờ là thẻ riêng có tiêu đề */
         return `<section class="card pad stack mq-head" data-tour-at="mq-status"><div class="v-head">${A.cam('hi', 72)}<div><div class="eyebrow">${H('eyebrow')}</div><h2 style="font-size:24px">${H('title')}</h2><p class="muted">${esc(C().intro || '')}</p></div></div>
-          ${A.mentorLimits && hasPkg() ? `<div class="mq-pk" data-tour-at="mq-pk"><div class="row mq-pk-h"><h3>${H('pkTitle')}</h3><button class="btn btn-sm b-o" data-shop="mentor">${icon.plus ? icon.plus(15) : ''} ${H('pkBuy')}</button></div>${A.mentorLimits()}</div>` : ''}</section>
+          ${A.mentorLimits && hasPkg() ? `<div class="mq-pk" data-tour-at="mq-pk"><span class="mq-pk-l">${H('pkTitle')}</span>${A.mentorLimits()}<button class="mq-pk-buy" data-shop="mentor">${H('pkBuy')}</button></div>` : ''}</section>
           <section class="card pad stack mq-live"><div class="mq-live-h"><h2>${H('liveTitle')}</h2><div class="mq-now">${statusLine()}</div></div><div class="mq-rooms" id="mq-rooms" data-tour-at="mq-rooms">${roomsHTML(d)}</div>${A.mq.todaySlots().length ? `<p class="muted mq-live-f">${icon.clock(14)} ${H('stDaily', { s: A.mq.todaySlots().join(', ') })}</p>` : ''}</section>
           ${main(d)}${history(d)}${howto()}${demoBar()}`;
       },
@@ -273,6 +274,10 @@
       /* Mỗi giây (src/js/mentorq.js): trạng thái đổi thì vẽ lại, không thì chỉ cập nhật số đếm */
       tickMq(d) {
         /* Mentor bấm Xong lượt: app tự rời Zoom thay học viên (không để Zoom hiện thông báo bị mời ra) rồi hiện popup kết thúc lượt của app */
+        /* Có mặt trong phòng: báo máy chủ để đồng hồ lượt chỉ chạy khi cả hai cùng trong phòng */
+        { const e0 = A.mq.mine(d); A.mq.hereSet(e0 && (e0.status === 'in' || e0.status === 'call') ? (zmode === 'sdk' && !zheld ? '1' : zmode === 'link' ? '2' : '') : ''); }
+        /* Thầy mất kết nối lâu hoặc kết thúc ca: lượt về lại đầu hàng chờ, giữ thời gian còn lại; rời Zoom và báo học viên */
+        if (zmode && !joining) { const e1 = A.mq.mine(d); if (e1 && e1.status === 'wait' && e1.back) { const wasZ = zmode === 'sdk'; zreset(); if (wasZ) A.mq.zoom.leave(); A.rerenderView(); A.dialog({ title: T('backTitle'), html: `<p class="muted">${H('backText')}</p>`, ok: T('backOk'), cls: 'dlg-sm' }); return; } }
         if (zmode === 'sdk' && !joining) { const L = A.mq.lastMine(d); if (L && !['wait', 'call', 'in'].includes(L.status)) {
           zreset(); A.mq.zoom.leave(); A.rerenderView();
           const r = A.mq.rooms().find((x) => x.id === L.room) || {};
@@ -286,8 +291,8 @@
         const e = A.mq.mine(d); if (!e) return;
         if (e.status === 'call') { const c = document.querySelector('[data-mq-cd]'); if (c) c.textContent = Math.max(0, Math.ceil(((+C().callSecs || 60) * 1000 - (Date.now() - e.callAt)) / 1000)); }
         if (e.status === 'in') {
-          const left = e.inAt + A.mq.turnMs() - Date.now(), w = left <= (+C().warnMins || 1) * 6e4, t = document.querySelector('[data-mq-turn]');
-          if (t) { t.classList.toggle('warn', w); t.lastElementChild.textContent = T('tLeft', { s: mmss(left) }); }
+          const left = A.mq.turnLeft(e), w = !A.mq.paused(e) && left <= (+C().warnMins || 1) * 6e4, t = document.querySelector('[data-mq-turn]');
+          if (t && !A.mq.paused(e)) { t.classList.toggle('warn', w); t.lastElementChild.textContent = T('tLeft', { s: mmss(left) }); }
           if (w && warned !== e.id) { warned = e.id; A.toast(T('tWarn', { n: +C().warnMins || 1 })); }
         }
         if (e.status === 'wait') { const E = A.mq.estimate(d, e.id), p = document.querySelector('[data-mq-pos]'), t = document.querySelector('[data-mq-est]'); if (E && p) { p.textContent = E.pos; t.textContent = estTx(E); } }

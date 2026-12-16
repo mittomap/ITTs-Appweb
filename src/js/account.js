@@ -272,7 +272,9 @@
   /* Ô gói Mentor (không giới hạn: còn bao nhiêu ngày, hạn; theo buổi: còn mấy buổi) cho đầu trang Hỏi Mentor: cùng kiểu ô thời hạn ở Hồ sơ, bỏ nút Hỏi Mentor vì đang ở đúng trang */
   A.mentorLimits = () => {
     const L = limits().filter((x) => x.tab === 'mentor').map((x) => Object.assign({}, x, { act: /data-mentorstart/.test(x.act || '') ? x.act : '' }));
-    return `<div class="lims mq-lims" style="--cols:${L.length}">${L.map(limitRow).join('')}</div>`;
+    /* Dải chip gọn: "Không giới hạn · còn 17 ngày", "Theo buổi · còn 2/5 buổi"; chi tiết (hạn, buổi cộng bù) nằm ở chú thích khi trỏ chuột */
+    const M = A.mentor(), val = (x) => (x.name === 'Mentor theo buổi' ? (M.total ? 'còn ' + M.left + '/' + M.total + ' buổi' : 'chưa có buổi') : String(x.val).replace(/^Còn/, 'còn'));
+    return `<div class="mq-chips">${L.map((x) => `<span class="mq-chip${x.warn ? ' warn' : ''}" title="${String(x.sub).replace(/"/g, '&quot;')}"><b>${x.name.replace(/^Mentor /, '').replace(/^k/, 'K').replace(/^t/, 'T')}</b> · ${val(x)}${x.act || ''}</span>`).join('')}</div>`;
   };
   /* Lưới ô thời hạn: số cột theo số ô và bề ngang khung (5 ô: 5 cột khi rộng, 3 + 2 khi vừa) để không còn một ô nằm lẻ ở hàng cuối */
   const limsGrid = () => { const L = limits(), n = L.length, w = n <= 5 ? n : n % 4 === 0 || n % 4 === 3 ? 4 : 3, m = n <= 3 ? n : n === 4 ? 2 : n <= 6 ? 3 : 4; return `<div class="lims-w"><div class="lims" style="--cols:${w};--cols-m:${m}">${L.map(limitRow).join('')}</div></div>`; };
