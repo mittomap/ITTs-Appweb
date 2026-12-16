@@ -14,6 +14,13 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       const split = await p.evaluate(() => [...document.querySelectorAll('#app p, #app div, #app li')].filter((e) => /flex|grid/.test(getComputedStyle(e).display) && e.getClientRects().length
         && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1) && [...e.children].some((c) => /^(B|STRONG|A|EM|I|S)$/.test(c.tagName))).map((e) => e.className + ': ' + e.textContent.trim().slice(0, 40)));
       check(!split.length, `${vp.width}px ${r}: không có dòng chữ bị vỡ thành cột${split.length ? ': ' + split.join(' | ') : ''}`);
+      /* Khối đầu trang gọn (docs/10 mục 8): trang dùng A.pageHead (.ph) thì khối này không cao quá 110px trên máy tính, 150px trên điện thoại,
+         và những trang chính dưới đây phải dùng nó (không tự làm khối đầu trang kiểu riêng, to, có nhãn lặp tên trang) */
+      const PH_PAGES = ['#/luyen-tap', '#/thi-thu', '#/module', '#/dang-ky-thi', '#/ho-so/dang-ky-thi'];
+      const ph = await p.evaluate(() => [...document.querySelectorAll('#app .ph')].filter((e) => e.getClientRects().length).map((e) => Math.round(e.getBoundingClientRect().height)));
+      const phMax = vp.width > 1000 ? 110 : 150;
+      if (PH_PAGES.includes(r)) check(ph.length === 1, `${vp.width}px ${r}: có đúng 1 khối đầu trang dùng chung (.ph), có ${ph.length}`);
+      if (ph.length) check(ph.every((h) => h <= phMax), `${vp.width}px ${r}: khối đầu trang cao ${ph.join(', ')}px, tối đa ${phMax}px`);
       /* Thanh trên cùng chỉ có đúng 1 nút bánh răng Quản trị (gộp Vào trang quản trị + Sửa trực tiếp), không lặp khi gộp code */
       const [nAdm, hasBar] = await p.evaluate(() => [document.querySelectorAll('.chip-adm').length, !!document.querySelector('.topbar')]);
       check(nAdm === (hasBar ? 1 : 0), `${vp.width}px ${r}: đúng 1 nút Quản trị trên thanh trên cùng (có ${nAdm})`); }

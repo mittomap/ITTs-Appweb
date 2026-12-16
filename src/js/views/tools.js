@@ -58,9 +58,7 @@
       title: 'Sổ tay từ vựng', edit: () => '#/tu-theo-chu-de',
       html() {
         const all = A.vocabList(), k = all.filter((v) => known()[v.w]).length, pct = all.length ? Math.round(k / all.length * 100) : 0;
-        return `${A.vcrumb([['Module khác', '#/module'], ['Bộ sưu tập từ vựng', '#/module/tu-vung'], ['Sổ tay của tôi']])}<section class="card pad v-head">
-            <div class="ring" style="--p:${pct};width:72px;height:72px"><span style="width:58px;height:58px">${pct}%</span></div>
-            <div><div class="eyebrow">Từ vựng của bạn</div><h2 style="font-size:24px">${k}/${all.length} từ đã thuộc</h2><p class="muted" style="font-size:14px">Gom từ các buổi học và các chủ đề hay gặp trong đề VSTEP. Bấm loa để nghe, đánh dấu từ đã thuộc để ôn phần còn lại.</p></div></section>
+        return `${A.vcrumb([['Module khác', '#/module'], ['Bộ sưu tập từ vựng', '#/module/tu-vung'], ['Sổ tay của tôi']])}${A.pageHead({ lead: `<div class="ring" style="--p:${pct}"><span>${pct}%</span></div>`, eyebrow: 'Từ vựng của bạn', title: `${k}/${all.length} từ đã thuộc`, sub: 'Từ các buổi học và chủ đề hay gặp trong đề. Bấm loa để nghe, đánh dấu từ đã thuộc để ôn phần còn lại.' })}
           ${A.mistakes ? (() => { const w = A.mistakes.total(); return `<a class="card ws-nudge ws-nb" href="${A.url.mistakes()}"><span class="ico">${icon.redo(20)}</span><div><b>Sổ câu sai${w ? ` · còn ${w} câu` : ''}</b><p class="muted">Câu làm sai trong các buổi học, kèm đáp án đúng và giải thích. Lọc theo buổi, kỹ năng.</p></div><span class="btn btn-sm b-o">Mở sổ ${icon.next(14)}</span></a>`; })() : ''}
           <div class="row v-tools">
             <div class="filters" role="group" aria-label="Lọc">${[['all', 'Tất cả', all.length], ['learning', 'Đang học', all.length - k], ['known', 'Đã thuộc', k]].map((f) => `<button data-filter="${f[0]}" aria-pressed="${filter === f[0]}">${f[1]} <small>${f[2]}</small></button>`).join('')}</div>
@@ -172,7 +170,7 @@
       title: MID === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh', edit: () => '#/bai-chep',
       unmount() { stop(); },
       html() {
-        if (!cur) return `<section class="card pad v-head">${cam('happy', 72)}<div><div class="eyebrow">Module · ${MID === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh'}</div><h2 style="font-size:24px">${MID === 'dict' ? 'Nghe và gõ lại thật chuẩn' : 'Chép lại câu mẫu thật nhanh, thật chuẩn'}</h2><p class="muted" style="font-size:14px">Gõ đúng tới đâu, chữ tô <b style="color:var(--grnI)">xanh</b> tới đó. Chép sai sẽ tô <b class="tx-amb">vàng</b>. Đồng hồ chạy khi bạn bắt đầu gõ.</p></div></section>
+        if (!cur) return `${A.pageHead({ eyebrow: `Module · ${MID === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh'}`, title: MID === 'dict' ? 'Nghe và gõ lại thật chuẩn' : 'Chép lại câu mẫu thật nhanh, thật chuẩn', sub: 'Gõ đúng tới đâu, chữ tô <b style="color:var(--grnI)">xanh</b> tới đó, sai tô <b class="tx-amb">vàng</b>. Đồng hồ chạy khi bạn bắt đầu gõ.' })}
           <div class="row" style="gap:12px;align-items:center"><a class="btn btn-sm b-o" href="#/module">${icon.back()} Module khác</a><span class="muted" style="font-size:13px">${how === 'dict' ? 'Đoạn mẫu bị ẩn. Bấm Nghe, gõ lại những gì bạn nghe được.' : 'Nhìn đoạn mẫu và chép lại.'}</span></div>
           ${statsHtml()}
           <div class="filters">${LV.map((l) => `<button data-lv="${l[0]}" aria-pressed="${lv === l[0]}">${l[1]} <small>${A.copyTexts().filter((x) => x.lv === l[0]).length}</small></button>`).join('')}</div>${itemsHtml()}`;

@@ -91,9 +91,8 @@
     title: 'Đăng ký thi', edit: () => '#/don-vi-thi',
     html() {
       const L = all().slice().reverse(), act = L.filter((r) => !['cert', 'cancelled'].includes(r.status)), old = L.filter((r) => ['cert', 'cancelled'].includes(r.status));
-      return `<section class="card pad v-head er-hero">${A.cam('happy', 80)}<div><div class="eyebrow">Trung tâm đăng ký hộ</div><h2 style="font-size:24px">Đăng ký thi VSTEP, APTIS</h2>
-        <p class="muted" style="font-size:14px">Chọn kỳ thi, đơn vị và ngày thi, điền hồ sơ một lần. The Tutors nộp hồ sơ hộ bạn và cập nhật từng bước: nhận hồ sơ, đăng ký, nhắc ngày thi, điểm thi, nhận bằng.</p>
-        <div class="acts" style="margin-top:12px">${(() => { let d = null; try { d = JSON.parse(localStorage.getItem('itts-exam-reg-draft') || 'null'); } catch (e) { d = null; } return d && d.F && d.F.exam ? `<a class="btn b-r" href="${A.url.examRegNew()}">Điền tiếp hồ sơ ${esc(d.F.exam)} đang dở</a>` : `<a class="btn b-r" href="${A.url.examRegNew()}">Đăng ký kỳ thi mới</a>`; })()}</div></div></section>
+      return `${A.pageHead({ cls: 'er-hero', title: 'Đăng ký thi VSTEP, APTIS', sub: 'The Tutors nộp hồ sơ hộ và báo từng bước đến khi bạn nhận bằng.',
+        aside: (() => { let d = null; try { d = JSON.parse(localStorage.getItem('itts-exam-reg-draft') || 'null'); } catch (e) { d = null; } return d && d.F && d.F.exam ? `<a class="btn b-r" href="${A.url.examRegNew()}">Điền tiếp hồ sơ ${esc(d.F.exam)} đang dở</a>` : `<a class="btn b-r" href="${A.url.examRegNew()}">Đăng ký kỳ thi mới</a>`; })() })}
         ${A.examRegReminder()}
         <section class="stack"><div class="sec-h"><h2>Hồ sơ của bạn</h2></div>${act.length ? act.map(regCard).join('') : `<div class="card empty">${A.cam('think', 72)}<p class="muted">Chưa có hồ sơ nào. Bấm “Đăng ký kỳ thi mới” để bắt đầu.</p></div>`}</section>
         ${old.length ? `<section class="stack"><div class="sec-h"><h2>Đã xong hoặc đã hủy</h2></div>${old.map(regCard).join('')}</section>` : ''}

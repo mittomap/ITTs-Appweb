@@ -14,7 +14,7 @@
   const H = 'hoc-vien', Q = 'quan-tri';
   A.GUIDEBOOK_BOOKS = [
       { id: H, name: 'Sổ tay học viên', who: 'Cho học viên: học ở đâu, bấm vào đâu, app tính điểm thế nào',
-        intro: 'Mỗi trang là ảnh chụp thật một màn hình của app. Số tròn đỏ chỉ vào từng chỗ, lời giải thích cùng số nằm ngay dưới ảnh. Mới dùng app thì đọc lần lượt chương 1 và 2; đang thắc mắc chỗ nào thì gõ vào ô tìm hoặc mở thẳng chương đó.' },
+        intro: 'Ảnh chụp thật từng màn hình, số đỏ chỉ chỗ, lời giải thích ngay dưới ảnh. Mới dùng app thì đọc chương 1 và 2.' },
       { id: Q, name: 'Sổ tay quản trị', who: 'Cho người quản lý, nhân sự soạn nội dung và chăm sóc học viên',
         intro: 'Chương 1 giúp làm quen trang quản trị và hiểu một thay đổi đi tới học viên thế nào (lưu nháp, xem trước, xuất bản). Các chương sau là những việc hay làm, mỗi việc một trang: khi nào cần, bấm vào đâu theo đúng thứ tự số trên ảnh. Trang quản trị cũng có nút Hướng dẫn ở thanh trên cùng để được dẫn từng bước ngay trên trang.' }
   ];
