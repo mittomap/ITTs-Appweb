@@ -478,8 +478,11 @@
           const c0 = zc, pinT = { id: null, t: 0 };
           const pin = () => { if (zc !== c0) return; try {
             const me = zc.getCurrentUser(), L = (zc.getAttendeeslist() || []).filter((u) => u && me && u.userId !== me.userId && !u.bHold && !u.isHold);
-            const o = L.find((u) => u.bVideoOn) || L[0]; if (!o || o.userId === pinT.id) return;
-            pinT.id = o.userId; Promise.resolve(zc.addPin && zc.addPin(o.userId)).catch(() => { /* đã ghim, hoặc bản SDK cũ */ });
+            const o = L.find((u) => u.bVideoOn) || L[0]; if (!o || !zc.addPin) return;
+            /* Hỏi Zoom đang ghim ai (người dùng tự bỏ ghim, chủ trì làm nổi bật người khác thì ghim mất): chưa ghim đúng người thì ghim lại */
+            let P = []; try { P = zc.getPinList ? zc.getPinList() || [] : (pinT.id != null ? [pinT.id] : []); } catch (e) { P = []; }
+            if (P[0] === o.userId) return;
+            Promise.resolve(zc.addPin(o.userId)).then(() => { pinT.id = o.userId; }).catch(() => { /* bị từ chối (đang có người được làm nổi bật), lần đổi sau thử lại */ });
           } catch (e) { /* bỏ qua */ } };
           try { await Promise.resolve(zc.setViewType && zc.setViewType('speaker')); } catch (e) { /* iPhone, iPad: chỉ có lưới */ }
           pin(); ['user-added', 'user-removed', 'user-updated'].forEach((ev) => { try { zc.on(ev, () => { clearTimeout(pinT.t); pinT.t = setTimeout(pin, 400); }); } catch (e) { /* bỏ qua */ } });
