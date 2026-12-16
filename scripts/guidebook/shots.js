@@ -32,6 +32,7 @@ module.exports = {
   'tao-buoi': [{ app: AD, route: '#/soan/khoa-hoc/vstep-b1/0/0', vp: 'd' }],
   'sua-tren-app': [{ app: A, route: '#/khoa-hoc/vstep-b1', vp: 'd', ls: { 'itts-admin-mode': '1' }, click: ['.adm-menu summary'] }, { app: A, route: '#/khoa-hoc/vstep-b1', vp: 'd', ls: { 'itts-admin-mode': '1' }, click: ['[data-admedit]'] }],
   'luyen-tap': [{ route: '#/luyen-tap', vp: 'd', h: 1300 }, { route: '#/luyen-tap', vp: 'm' }],
+  'tien-do': [{ route: '#/tien-do', vp: 'd', h: 3000 }, { route: '#/tien-do', vp: 'm' }],
   'thi-thu': [{ route: '#/thi-thu', vp: 'd', h: 1100 }, { route: '#/thi-thu', vp: 'm' }],
   'de-luyen-tap': [{ app: AD, route: '#/soan/luyen-tap/reading/0/0', vp: 'd' }, { app: AD, route: '#/soan/luyen-tap/reading/0/0', vp: 'd', scroll: 'st-strip' }],
   'mot-khoa': [{ route: '#/khoa-hoc/vstep-b1', vp: 'd', h: 1250 }, { route: '#/khoa-hoc/vstep-b1', vp: 'm' }],

@@ -125,9 +125,8 @@
 
       P(H, 'Luyện tập', 'luyen-tap', 'Trang Luyện tập',
         'Đề rút gọn theo đúng dạng bài thi, luyện riêng từng kỹ năng. Đọc và Nghe chấm ngay, quy đổi thang 10; Viết và Nói có bài mẫu, tiêu chí tự chấm.', [
-          I('Chọn kỳ thi và kỹ năng', 'Đề VSTEP hoặc APTIS; lọc Nghe, Đọc, Viết, Nói.', 'css:.filters'),
-          I('Luyện nhanh 5 phút', '5 câu chọn theo dạng bạn còn yếu. Ngày bận làm cái này để giữ chuỗi.', 'daily'),
-          I('Điểm mạnh, yếu', 'Tỷ lệ đúng theo từng dạng câu. Dạng chưa đủ câu thì thanh sọc xám, chưa có %. Bấm một dạng để luyện riêng dạng đó.', 'weak'),
+          I('Chọn kỳ thi và kỹ năng', 'Đề VSTEP hoặc APTIS; lọc Nghe, Đọc, Viết, Nói. Thanh lọc nằm ngay trên danh sách đề, bấm là trang tự cuộn tới kết quả.', 'css:#pr-filter'),
+          I('Luyện nhanh 5 phút', '5 câu chọn theo dạng bạn còn yếu. Ngày bận làm cái này để giữ chuỗi. Dòng Nên luyện thêm bên dưới chỉ dạng câu yếu nhất, bấm là luyện ngay; bảng điểm mạnh, yếu đầy đủ ở trang Tiến độ.', 'daily'),
           I('Thẻ đề', 'Thời gian, nội dung, mức độ, điểm cao nhất bạn đạt. Bấm Bắt đầu để làm.', 'box:Reading mini test 1'),
           I('Bộ đếm', 'Mặc định không bấm giờ và xem đáp án ngay. Tích Bộ đếm để làm như đi thi.', 'timer'),
           I('Sổ câu sai', 'Câu sai trong đề luyện gom ở đây, số bên cạnh là số câu còn sai.', 'text:Sổ câu sai')
@@ -140,7 +139,7 @@
           I('Chọn đáp án', 'Chọn xong xem giải thích rồi sang câu tiếp.', '2|css:.opts, .opt')
         ], 'Không chỉnh giờ máy hay thoát giữa chừng: mọi can thiệp đều được ghi lại trong kết quả.', '#/luyen-tap/luyen-nhanh'),
       P(H, 'Luyện tập', 'dang-cau', 'Luyện riêng một dạng câu',
-        'Bấm một dạng ở ô Điểm mạnh, yếu để luyện riêng dạng đó: ý chính, chi tiết, suy luận, hội thoại...', [
+        'Bấm dòng Nên luyện thêm ở Luyện tập, hoặc một dạng ở bảng Điểm mạnh, yếu (trang Tiến độ) để luyện riêng dạng đó: ý chính, chi tiết, suy luận, hội thoại...', [
           I('Dạng đang luyện', 'Câu thứ mấy, tên dạng câu và kỹ năng.', 'text:Câu 1/8'),
           I('XP và combo', 'Câu đúng cộng XP, đúng liền nhiều câu được combo.', 'css:.dr-pills'),
           I('Câu hỏi', 'Làm từng câu, chấm ngay. Câu sai vẫn được XP vì bạn đang luyện.', 'css:.opts, .opt')
@@ -213,7 +212,8 @@
           I('Thói quen học', 'Chuỗi ngày, XP hôm nay so với mục tiêu, XP 7 ngày qua.', 'text:Thói quen học'),
           I('Nhịp học', 'App so thời gian làm bài với dự kiến, chỉ ra dạng câu làm bạn chậm hoặc làm vội.', 'text:Nhịp học của bạn'),
           I('Theo khóa học', 'Chọn khóa để xem số buổi xong, phần trăm hoàn thành, điểm thi thử gần nhất.', 'text:Theo khóa học'),
-          I('Kỹ năng trong bài học', 'Tỷ lệ đúng Nghe, Đọc, Viết, Nói trong các buổi của khóa.', 'text:Kỹ năng trong bài học')
+          I('Kỹ năng trong bài học', 'Tỷ lệ đúng Nghe, Đọc, Viết, Nói trong các buổi của khóa.', 'text:Kỹ năng trong bài học'),
+          I('Điểm mạnh, yếu theo dạng câu', 'Tỷ lệ đúng từng dạng câu Đọc, Nghe trong Luyện tập. Dạng chưa đủ câu thì thanh sọc xám, chưa có %. Bấm một dạng để luyện riêng dạng đó.', 'weak')
         ], 'App chỉ tính lúc bạn đang thao tác, không tính lúc rời tab hay để máy đứng yên.', '#/tien-do'),
       P(H, 'Lộ trình và tiến độ', 'nha-tien-tri', 'Nhà tiên tri: tỷ lệ đậu dựa vào gì',
         'Bé đoán khả năng bạn đậu mục tiêu. Bấm Dựa vào gì? để xem bé tính từ đâu và phần nào cần cố thêm.', [

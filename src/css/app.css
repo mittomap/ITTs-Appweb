@@ -2945,3 +2945,19 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .wk-row>.wk-bar{white-space:normal}
 .weak{min-width:0}
 @media (max-width:560px){.wk-row{grid-template-columns:minmax(0,1fr) 72px 40px}}
+/* Luyện tập gọn (16/12/2026): Bài Mentor giao và Luyện nhanh cùng một hàng, thẻ ngang thấp; dòng gợi ý dạng nên luyện; thanh lọc nằm sát danh sách đề */
+.pr-top{grid-template-columns:1fr}
+.pr-top.has-hw{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pr-top>.mhw{grid-column:auto}
+.pr-top .daily{flex-direction:row;align-items:center;gap:14px;padding:14px 16px}
+.pr-top .daily .daily-t{flex:1 1 auto;min-width:0}
+.pr-top .daily h3{font-size:15.5px;margin:2px 0}
+.pr-top .daily .btn{align-self:center;flex:none}
+.pr-top .mhw{padding:14px 16px}
+.pr-top .mhw .mhw-l{margin-top:8px}
+.pr-top .mhw-i{padding:8px 10px}
+.pr-tip{margin:2px 0 0}
+#pr-filter{scroll-margin-top:80px}
+@media (max-width:900px){.pr-top.has-hw{grid-template-columns:1fr}}
+@media (max-width:560px){.pr-top .daily{flex-wrap:wrap}.pr-top .daily .btn{width:100%;justify-content:center}}
+@media (max-width:560px){.pr-top .mhw-i{flex-direction:row;align-items:center}.pr-top .mhw-i .btn{width:auto}.pr-top .daily{flex-wrap:nowrap;align-items:center}.pr-top .daily p{display:none}.pr-top .daily .btn{width:auto}.pr-top .daily .cam,.pr-top .daily>svg{width:36px;height:36px}}

@@ -134,19 +134,29 @@
       return `<li class="mhw-i${h.res ? ' done' : ''}"><div class="mhw-t"><b>${esc(U('hwItem', { dang: A.QTYPES[h.t].name, n: h.n }))}</b><small class="muted">${h.by ? esc(h.by) : 'Mentor'}${h.due ? ' · ' + (late ? '<span class="t-red">' : '') + esc(U('hwDue', { ngay: ddmm(h.due) })) + (late ? '</span>' : '') : ''}</small>${h.msg ? `<p class="mhw-msg">${icon.chat ? icon.chat(14) : ''}<span>${esc(U('hwMsg', { loi: h.msg }))}</span></p>` : ''}${h.res ? `<p class="mhw-res">${icon.check(14)} ${esc(U('hwDone', { r: h.res.r, n: h.res.n }))}</p>` : ''}</div><a class="btn btn-sm ${h.res ? 'b-o' : 'b-r'}" href="#/luyen-tap/bai-mentor/${encodeURIComponent(h.k)}">${esc(U(h.res ? 'hwRedo' : 'hwGo'))}</a></li>`; }).join('')}</ul></section>`;
   };
 
-  /* Khối đầu trang Luyện tập: luyện nhanh hôm nay + điểm yếu theo dạng */
-  A.practiceTop = () => {
-    const d = ST().daily[A.today()], W = A.weakTypes(), seen = W.filter((x) => x.n), U = A.uiTx;
-    /* Mỗi dạng: % đúng kèm số câu; dưới RULES.typeMin câu thì vạch sọc xám, không hiện % (chưa đủ để đánh giá); chưa làm thì thanh trống */
+  /* Điểm mạnh, yếu theo dạng câu (trang Tiến độ; 16/12/2026 chuyển từ Luyện tập sang để danh sách đề nằm sát thanh lọc).
+     Mỗi dạng: % đúng kèm số câu; dưới RULES.typeMin câu thì thanh sọc xám, không hiện % (chưa đủ để đánh giá); chưa làm thì thanh trống */
+  const wkSort = (W) => W.slice().sort((a, b) => (A.QTYPES[a.t].skill > A.QTYPES[b.t].skill ? -1 : A.QTYPES[a.t].skill < A.QTYPES[b.t].skill ? 1 : 0));
+  const wkPick = (W) => { const seen = W.filter((x) => x.n), weakest = W.find((x) => x.ok && x.a < 0.8); return { weakest, tryT: !weakest && seen.length ? W.find((x) => !x.ok) : null }; };
+  A.weakCard = () => {
+    const W = A.weakTypes(), seen = W.filter((x) => x.n), U = A.uiTx;
     const bar = (x) => { const p = x.a == null ? 0 : Math.round(x.a * 100), M = A.QTYPES[x.t], sub = !x.n ? U('wkNone') : !x.ok ? U('wkFew', { n: x.n }) : U('wkCount', { r: x.r, n: x.n }); return `<a class="wk-row${x.ok ? '' : ' few'}" href="${A.url.drill(x.t)}"><span>${esc(M.name)}<small>${M.skill === 'reading' ? 'Đọc' : 'Nghe'} · ${esc(sub)}</small></span><span class="wk-bar"><i style="width:${x.ok ? p : x.n ? 100 : 0}%" class="${!x.ok ? 'few' : p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo'}"></i></span><b>${x.ok ? p + '%' : '–'}</b></a>`; };
-    const weakest = W.find((x) => x.ok && x.a < 0.8), tryT = !weakest && seen.length ? W.find((x) => !x.ok) : null;
-    const hwC = A.mhwCard ? A.mhwCard() : '';
-    return `<div class="pr-top">${hwC}
-      <section class="card pad daily${d ? ' done' : ''}" data-tour-at="daily"><div class="row" style="justify-content:flex-start;gap:12px;flex-wrap:nowrap">${cam(d ? 'win' : 'hi', 56)}<div><div class="eyebrow">Luyện nhanh 5 phút</div><h3>${d ? `Hôm nay xong rồi: đúng ${d.r}/${d.n}` : '5 câu chọn theo dạng bạn còn yếu'}</h3><p class="muted">${d ? 'Chuỗi ngày học đã được giữ. Làm thêm lượt nữa nếu muốn.' : 'Làm xong là giữ chuỗi ngày học hôm nay.'}</p></div></div>
-        <a class="btn ${d ? 'b-o' : 'b-r'}" href="#/luyen-tap/luyen-nhanh">${d ? 'Làm thêm 5 câu' : 'Bắt đầu'} ${icon.next(16)}</a></section>
-      <section class="card pad weak" data-tour-at="weak"><div class="row"><b>${esc(U('wkTitle'))}</b></div><p class="muted wk-note">${esc(seen.length ? U('wkHint', { n: Math.max(A.typeMin(), +(A.RULES || {}).typeRecent || 20), min: A.typeMin() }) : U('wkEmpty'))}</p>
-        <div class="wk">${W.slice().sort((a, b) => (A.QTYPES[a.t].skill > A.QTYPES[b.t].skill ? -1 : A.QTYPES[a.t].skill < A.QTYPES[b.t].skill ? 1 : 0)).map(bar).join('')}</div>
-        ${weakest || tryT ? `<p class="wk-hint">${icon.bulb(14)} <a href="${A.url.drill((weakest || tryT).t)}">${esc(U(weakest ? 'wkTip' : 'wkTry', { dang: A.QTYPES[(weakest || tryT).t].name }))}</a></p>` : ''}</section></div>`;
+    const { weakest, tryT } = wkPick(W);
+    return `<section class="card pad weak" data-tour-at="weak"><div class="row"><b>${esc(U('wkTitle'))}</b></div><p class="muted wk-note">${esc(seen.length ? U('wkHint', { n: Math.max(A.typeMin(), +(A.RULES || {}).typeRecent || 20), min: A.typeMin() }) : U('wkEmpty'))}</p>
+        <div class="wk">${wkSort(W).map(bar).join('')}</div>
+        ${weakest || tryT ? `<p class="wk-hint">${icon.bulb(14)} <a href="${A.url.drill((weakest || tryT).t)}">${esc(U(weakest ? 'wkTip' : 'wkTry', { dang: A.QTYPES[(weakest || tryT).t].name }))}</a></p>` : ''}</section>`;
+  };
+
+  /* Khối đầu trang Luyện tập (gọn, 16/12/2026): Bài Mentor giao + Luyện nhanh 5 phút cùng một hàng, dưới là một dòng gợi ý dạng nên luyện
+     (theo kỹ năng đang lọc), bấm là luyện ngay. Bảng điểm mạnh, yếu đầy đủ ở trang Tiến độ. sk: kỹ năng đang lọc ('all', 'listening', 'reading'...) */
+  A.practiceTop = (sk) => {
+    const d = ST().daily[A.today()], U = A.uiTx, hwC = A.mhwCard ? A.mhwCard() : '';
+    const W = A.weakTypes().filter((x) => !sk || sk === 'all' || A.QTYPES[x.t].skill === sk), { weakest, tryT } = wkPick(W), tip = weakest || tryT;
+    const tipOk = !sk || sk === 'all' || sk === 'listening' || sk === 'reading';
+    return `<div class="pr-top${hwC ? ' has-hw' : ''}">${hwC}
+      <section class="card pad daily${d ? ' done' : ''}" data-tour-at="daily">${cam(d ? 'win' : 'hi', 44)}<div class="daily-t"><div class="eyebrow">Luyện nhanh 5 phút</div><h3>${d ? `Hôm nay xong rồi: đúng ${d.r}/${d.n}` : '5 câu chọn theo dạng bạn còn yếu'}</h3><p class="muted">${d ? 'Chuỗi ngày học đã được giữ. Làm thêm lượt nữa nếu muốn.' : 'Làm xong là giữ chuỗi ngày học hôm nay.'}</p></div>
+        <a class="btn btn-sm ${d ? 'b-o' : 'b-r'}" href="#/luyen-tap/luyen-nhanh">${d ? 'Làm thêm 5 câu' : 'Bắt đầu'} ${icon.next(16)}</a></section></div>
+      ${tipOk && tip ? `<p class="wk-hint pr-tip" data-tour-at="pr-tip">${icon.bulb(14)} <a href="${A.url.drill(tip.t)}">${esc(U(weakest ? 'wkTip' : 'wkTry', { dang: A.QTYPES[tip.t].name }))}</a><span class="muted"> · </span><a class="muted" href="#/tien-do">${esc(U('wkMore'))}</a></p>` : ''}`;
   };
 
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
