@@ -584,7 +584,7 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mqs-qs-ask{border:0;background:var(--ambT);color:var(--amb);font:inherit;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;cursor:pointer}.mqs-qs-ask:hover{text-decoration:underline}
 .mqs-qs-b{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;max-height:320px;overflow:auto}
 .mqs-th{display:flex;align-items:center;gap:6px;margin:0 0 10px;font-size:15px}
-@media (max-width:640px){.mqs-qs-h{gap:8px}.mqs-qs-o{flex-basis:100%;order:5;font-size:12.5px}.mqs-qs-t{flex:1 1 0;font-size:13px}.mqs-qs-t b{max-width:8em}.mqs-qs-av{display:none}}
+@media (max-width:640px){.mqs-qs-h{gap:8px}.mqs-qs-o{flex-basis:100%;order:5;font-size:12.5px}.mqs-qs-t{flex:1 1 0;font-size:13px}.mqs-qs-t b{max-width:8em}.mqs-qs-av .mp-av:not(.first){display:none}}
 .mqh-zcall b{max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mqh-zc-bar{max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
 /* Trang có thẻ (Khóa học, Module, Bảng giá, Danh hiệu, Chữ trên app, Tour hướng dẫn, Sổ tay): thanh thẻ dùng đúng kiểu .st-tabs của trình soạn */
 .ad-tabs{align-self:flex-start;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:-4px 0 0}
@@ -611,3 +611,13 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mqs-thint-i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--soft2);animation:mqNudge 1.6s ease-in-out infinite}
 @keyframes mqNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
 @media (prefers-reduced-motion:reduce){.mqs-thint-i{animation:none}}
+/* Có người chờ (16/12/2026, anh góp ý): hiệu ứng "đang chờ" nằm ngay trên dải Hàng chờ, không ở cột phải.
+   Ảnh người mới vào hàng trượt vào từ phải; người đầu hàng có chấm tỏa sóng (dùng lại mqpulse); dải thở nhẹ màu vàng (cùng kiểu mqGlow, docs/10 mục 9). Không viền màu */
+.mqs-qs-av .mp-av{animation:mqSlideIn .45s ease-out both}
+.mqs-qs-av .mp-av.first{position:relative}
+.mqs-qs-av .mp-av.first::after{content:"";position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:var(--amb,#B7791F);box-shadow:0 0 0 2px var(--card);animation:mqWaitDot 2s ease-out infinite}
+.mqs-qs.has{animation:mqWaitGlow 3.2s ease-in-out infinite}
+@keyframes mqSlideIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes mqWaitDot{0%{box-shadow:0 0 0 2px var(--card),0 0 0 2px rgba(183,121,31,.45)}70%{box-shadow:0 0 0 2px var(--card),0 0 0 8px rgba(183,121,31,0)}100%{box-shadow:0 0 0 2px var(--card),0 0 0 2px rgba(183,121,31,0)}}
+@keyframes mqWaitGlow{0%,100%{box-shadow:0 6px 18px rgba(18,21,28,.06),0 0 0 0 rgba(183,121,31,0)}50%{box-shadow:0 6px 18px rgba(18,21,28,.06),0 0 12px 3px rgba(183,121,31,.25)}}
+@media (prefers-reduced-motion:reduce){.mqs-qs-av .mp-av,.mqs-qs.has,.mqs-qs-av .mp-av.first::after{animation:none}}
