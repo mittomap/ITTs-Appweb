@@ -13,7 +13,10 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       /* Chữ vỡ cột: khối flex / grid có chữ trần lẫn chữ in đậm (b, a…) thì mỗi đoạn chữ thành một cột riêng. Bọc phần chữ trong <span>. */
       const split = await p.evaluate(() => [...document.querySelectorAll('#app p, #app div, #app li')].filter((e) => /flex|grid/.test(getComputedStyle(e).display) && e.getClientRects().length
         && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1) && [...e.children].some((c) => /^(B|STRONG|A|EM|I|S)$/.test(c.tagName))).map((e) => e.className + ': ' + e.textContent.trim().slice(0, 40)));
-      check(!split.length, `${vp.width}px ${r}: không có dòng chữ bị vỡ thành cột${split.length ? ': ' + split.join(' | ') : ''}`); }
+      check(!split.length, `${vp.width}px ${r}: không có dòng chữ bị vỡ thành cột${split.length ? ': ' + split.join(' | ') : ''}`);
+      /* Thanh trên cùng chỉ có đúng 1 nút bánh răng Quản trị (gộp Vào trang quản trị + Sửa trực tiếp), không lặp khi gộp code */
+      const [nAdm, hasBar] = await p.evaluate(() => [document.querySelectorAll('.chip-adm').length, !!document.querySelector('.topbar')]);
+      check(nAdm === (hasBar ? 1 : 0), `${vp.width}px ${r}: đúng 1 nút Quản trị trên thanh trên cùng (có ${nAdm})`); }
     /* Sổ tay bằng ảnh: trang nào cũng có ảnh, file ảnh có thật, chỗ chỉ của mỗi dòng giải thích có trên ít nhất một ảnh (thiếu: chạy lại scripts/guidebook/build.js) */
     if (vp.width > 1000) {
       const gb = await p.evaluate(() => { const S = window.App.GUIDEBOOK_SHOTS || {}; const out = []; const imgs = new Set();
