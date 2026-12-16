@@ -88,7 +88,7 @@ Lưu ý:
 6. Apps Script › Cài đặt dự án › Script Properties, thêm 3 dòng: `ZOOM_API_ACCOUNT` (Account ID), `ZOOM_API_ID` (Client ID), `ZOOM_API_SECRET` (Client Secret). Không cần triển khai lại.
 7. Thêm quyền (scope) `meeting:write:meeting:admin` cho app này để máy chủ tự tắt phòng chờ. Token cũ thiếu quyền thì máy chủ tự lấy token mới rồi thử lại.
 
-Có app này thì app còn tự đọc tên cuộc họp làm tên phòng. Chưa có thì trang Điều hành vẫn mở Zoom được nhưng Mentor vào như người tham gia, chủ phòng phải bắt đầu cuộc họp bằng app Zoom.
+Có app này thì app còn tự đọc tên cuộc họp làm tên phòng. Chưa có thì trang Điều hành vẫn mở phòng được nhưng Mentor vào như người tham gia; khi đó quản trị cần cuộc họp đã được chủ phòng bắt đầu trên zoom.us (việc kỹ thuật, học viên không thấy).
 
 ## Đổi tên phòng, tên Mentor
 
