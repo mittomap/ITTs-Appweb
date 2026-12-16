@@ -2391,7 +2391,7 @@ button.tt-card:hover{border-color:var(--line2)}
 .tt-desc{font-size:16px;color:var(--ink2)}
 .tt-dlg-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 @keyframes ttPop{from{transform:scale(.3);opacity:0}}
-@media (max-width:640px){.tt-hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding:22px}.tt-hero .tt-count{margin:6px auto 0}.tt-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.tt-hero{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:14px 16px;align-items:start}.tt-hero .tt-medal{--ts:56px!important}.tt-hero .tt-medal>i{display:none}.tt-hero h2{font-size:20px}.tt-hero p{font-size:14px}.tt-grid{grid-template-columns:1fr}}
 /* Trang Khóa học: khóa đã sở hữu thu gọn + thẻ ưu đãi khóa thêm (A.courseCardMini, A.upsellCard) */
 .grid.g-own{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));align-items:start}
 .course-card.mini{padding:16px;gap:10px;box-shadow:0 3px 0 var(--line)}
@@ -2961,4 +2961,50 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 @media (max-width:900px){.pr-top.has-hw{grid-template-columns:1fr}}
 @media (max-width:560px){.pr-top .daily{flex-wrap:wrap}.pr-top .daily .btn{width:100%;justify-content:center}}
 @media (max-width:560px){.pr-top .mhw-i{flex-direction:row;align-items:center}.pr-top .mhw-i .btn{width:auto}.pr-top .daily{flex-wrap:nowrap;align-items:center}.pr-top .daily p{display:none}.pr-top .daily .btn{width:auto}.pr-top .daily .cam,.pr-top .daily>svg{width:36px;height:36px}}
+/* Khối đầu trang dùng chung (A.pageHead, docs/10 mục 8): gọn, 1 tiêu đề + tối đa 1 dòng mô tả. Smoke test giữ chiều cao: máy tính ≤ 110px, điện thoại ≤ 160px */
+.ph{display:flex;align-items:center;gap:14px;padding:14px 20px;flex-wrap:wrap}
+.ph>.mascot,.ph>.ring{flex:none;width:52px;height:52px}
+.ph>.ring>span{width:42px!important;height:42px!important;font-size:13px}
+.ph-tx{flex:1 1 320px;min-width:0}
+.ph-tx .eyebrow{margin-bottom:2px}
+.ph-t{font-size:clamp(20px,calc(2.2vw * var(--vf, 1)),24px);margin:0;line-height:1.25}
+.ph-sub{color:var(--mute);margin:3px 0 0;font-size:14.5px;line-height:1.45;max-width:110ch}
+.ph-aside{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
+@media (max-width:640px){.ph{padding:12px 14px;gap:10px 12px;align-items:flex-start}.ph>.mascot{display:none}.ph>.ring{width:40px;height:40px}.ph>.ring>span{width:32px!important;height:32px!important;font-size:12px}.ph-tx{flex-basis:0}.ph-sub{font-size:14px}.ph-aside{flex:1 1 100%;margin-left:0}.ph-aside>.btn{flex:1 1 auto;justify-content:center}}
+/* Đợt thu gọn 16/12 (docs/10 mục 8): các khối đầu trang riêng (trang chủ, trang một khóa, danh hiệu, sổ tay, Hỏi Mentor) bớt đệm và bớt chiều cao */
+.course-hero{padding:18px 24px;gap:18px}
+.course-hero h2{margin-top:8px}
+.course-hero .cd-short{max-width:72ch}
+.hero.tt-hero{padding:18px 24px}
+.gb-intro{padding:16px 20px;gap:10px}.gb-intro h2{font-size:22px;margin:0 0 2px}
+.mq-head .v-head{gap:14px}.mq-head .v-head>.mascot{width:52px;height:52px}.mq-head .v-head h2{font-size:clamp(20px,calc(2.2vw * var(--vf, 1)),24px)!important;margin:0}.mq-head .v-head p{margin-top:3px}
+@media (max-width:640px){
+  .course-hero{padding:14px 16px;gap:10px}.course-hero h2{font-size:22px}.course-hero p{font-size:14.5px}
+  .hero.bd-hero{padding:16px;gap:12px}.bd-hero h2{font-size:22px}.bd-hero p{margin-top:4px;font-size:14.5px}
+  .bd-hero .acts{margin-top:12px;flex-wrap:nowrap;gap:8px}.bd-hero .acts>.btn{flex:1 1 0;padding-left:10px;padding-right:10px;white-space:nowrap}
+  .hero.bd-hero .bd-stage-top .mascot{width:52px;height:52px}.bd-stage{gap:6px}.bd-row-stage .bd-chip{flex-direction:row;gap:6px;padding:4px 6px}.bd-row-stage .bd-chip small{display:none}.bd-row-stage .bd-chip .mascot{width:26px;height:26px}
+  .gb-intro{padding:12px 14px}.gb-intro h2{font-size:20px}
+  .mq-head .v-head{gap:12px;align-items:flex-start}.mq-head .v-head>.mascot{width:40px;height:40px}
+}
+/* Trang Tiến độ (sắp lại 16/12/2026): Tổng quan → Cần luyện thêm → Thói quen → Lịch sử; khối đôi cạnh nhau trên máy tính */
+.pg-sec{gap:12px}
+.pg-sec>.sec-h{flex-wrap:wrap;gap:8px 12px}
+.pg-h3{font-size:16px;margin:0}
+.pg-note{font-size:13px;margin:0}
+.pg-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.pg-top.no-odds{grid-template-columns:1fr}
+.pg-odds .pl-odds{border-top:0;padding-top:0;grid-template-columns:96px minmax(0,1fr);gap:16px}
+.pg-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pg-top.no-odds .pg-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pg-kpis .kpi{padding:14px 16px}.pg-kpis .kpi b{font-size:24px}.pg-kpis .kpi .bar{margin:4px 0 0}
+.pg-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+.pg-two>.card{margin:0}
+.pg-sk .skill-rows{gap:12px}.pg-sk .skill-row{grid-template-columns:92px minmax(0,1fr) 44px}
+.pg-xp .week{height:130px}
+.pg-xpbtn{font-size:13px;padding:0;border:0;background:none;cursor:pointer;color:var(--acI);font-weight:600}
+@media (max-width:1100px){.pg-top{grid-template-columns:1fr}.pg-top.no-odds .pg-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.pg-two{grid-template-columns:1fr}}
+@media (max-width:640px){.pg-odds .pl-odds{grid-template-columns:1fr;gap:10px}.pg-kpis{gap:10px}.pg-kpis .kpi{padding:12px 14px}.pg-kpis .kpi b{font-size:22px}.pg-xp .week{height:110px}}
+.pg-odds{display:flex;align-items:center}.pg-odds>.pl-odds{flex:1}
+@media (max-width:640px){.pg-odds{padding:14px}.pg-odds .pl-odds{grid-template-columns:76px minmax(0,1fr);gap:12px}.pg-odds .pl-count{width:76px;height:76px}.pg-odds .pl-pct b{font-size:22px}.pg-odds .pl-count small{font-size:12px;margin-top:2px}.pg-odds .pl-count small br{display:none}}
 .pr-filters{display:flex;flex-direction:column;gap:10px}

@@ -358,8 +358,11 @@ function mqHandle(p) {
     /* Vào ca trực: tự chọn phòng trống theo thứ tự Phòng 1, Phòng 2… (máy này đang trực phòng nào thì giữ phòng đó). Các phòng đều có Mentor thì không cho vào */
     if (lid === 'auto' && p.on === '1') {
       var RL = mqRooms(C).map(function (r) { return r.id; }), myR = RL.filter(function (id) { return mqLiveOn(id, Date.now()) && mine(id); })[0];
-      lid = myR || RL.filter(function (id) { return !mqLiveOn(id, Date.now()); })[0] || '';
-      if (!lid) { res = { ok: false, error: RL.length ? 'Các phòng đều đã có Mentor trực. Bạn thử lại sau nhé.' : 'Chưa nối phòng Zoom nào. Báo quản trị nối phòng ở Cài đặt Mentor.' }; lid = '-'; }
+      /* Một Mentor chỉ trực một phòng: đang trực ở máy khác (cùng mã Mentor) thì không cho vào thêm phòng thứ hai (16/12/2026, kiểm 2 máy cùng mã) */
+      var other = !myR && tid && tid !== 'admin' ? RL.filter(function (id) { return mqLiveOn(id, Date.now()) && !mine(id) && S.live[id].tid === tid; })[0] : '';
+      lid = other ? '' : myR || RL.filter(function (id) { return !mqLiveOn(id, Date.now()); })[0] || '';
+      if (other) { res = { ok: false, error: 'Bạn đang trực ' + ((mqRooms(C).filter(function (r) { return r.id === other; })[0] || {}).name || other) + ' ở máy khác. Bấm Kết thúc ca ở máy đó (hoặc đóng trang đó và đợi khoảng 1 phút) rồi vào trực ở máy này.' }; lid = '-'; }
+      else if (!lid) { res = { ok: false, error: RL.length ? 'Các phòng đều đã có Mentor trực. Bạn thử lại sau nhé.' : 'Chưa nối phòng Zoom nào. Báo quản trị nối phòng ở Cài đặt Mentor.' }; lid = '-'; }
       else res.room = lid;
     }
     if (lid === '-') { /* đã báo các phòng đều có Mentor */ }

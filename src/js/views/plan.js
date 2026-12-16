@@ -145,6 +145,7 @@
       <p class="muted po-note">Bé tính lại mỗi khi bạn làm bài. Đây là ước đoán để tham khảo, không phải kết quả thi.</p></details></div></div>`;
   }
 
+  A.oddsBlock = oddsBlock; /* dùng lại ở đầu trang Tiến độ */
   /* Thẻ ở Trang chủ */
   A.planCard = () => {
     const days = A.examDays();
@@ -190,7 +191,7 @@
     html() {
       const days = A.examDays();
       if (days == null || days <= 0) {
-        return `<section class="course-hero"><div><span class="tag t-red">${icon.clock(14)} Lộ trình</span><h2>Lộ trình đến ngày thi</h2><p>${days === 0 ? 'Hôm nay là ngày thi. Chúc bạn thi thật tốt! Sau kỳ thi, đặt ngày thi mới nếu bạn thi tiếp.' : days != null ? 'Ngày thi đã qua. Chọn ngày thi mới để lập lại lộ trình.' : 'Chọn ngày thi, mục tiêu và thời gian bạn học được mỗi ngày. App chia sẵn việc từng ngày đến hôm thi: học hết các buổi, luyện đề theo kỹ năng còn yếu, thi thử ở giai đoạn cuối. Bỏ lỡ hôm nào thì việc tự dồn sang các hôm sau.'}</p></div>${cam('hi', 96)}</section>${settings(true)}`;
+        return `${A.pageHead({ mood: 'hi', title: 'Lộ trình đến ngày thi', sub: days === 0 ? 'Hôm nay là ngày thi, chúc bạn thi thật tốt! Thi tiếp thì đặt ngày thi mới.' : days != null ? 'Ngày thi đã qua. Chọn ngày thi mới để lập lại lộ trình.' : 'Chọn ngày thi, app chia sẵn việc từng ngày đến hôm thi. Lỡ hôm nào, việc tự dồn sang hôm sau.' })}${settings(true)}`;
       }
       const T = todayTasks(), pl = P(), td = parse(A.today());
       const pj = project(td), fut = project(addD(td, 1), pl.tasks);

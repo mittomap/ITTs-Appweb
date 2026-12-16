@@ -42,5 +42,28 @@ Trong lưới, thẻ dùng `minmax(0, 1fr)` để chữ dài xuống dòng chứ
 ## 6. Phần nổi
 Theo [09](09-quy-trinh-audit-giao-dien.md): lúc trang vừa mở không thứ gì nổi lên che nội dung; thứ đã có sẵn ở màn đầu thì bản nổi chỉ hiện khi người xem đã cuộn qua; trên điện thoại bạn đồng hành không tự chào (admin › Cỡ hiển thị bật lại được).
 
-## 7. Khi audit
+## 7. Khối đầu trang: gọn, không phí chỗ
+Ghi ngày 16/12/2026 theo yêu cầu của anh (khối đầu trang Luyện tập cao 229px, nhãn "Luyện tập" lặp tên trang, 2 đoạn mô tả, bé cam nằm tít bên phải, nửa thẻ trống).
+- **Một thành phần dùng chung:** `A.pageHead({ title, sub, eyebrow, mood, lead, aside, tour })` trong `src/js/util.js`, CSS `.ph` trong `src/css/app.css`. Trang mới cần khối đầu trang thì dùng nó, không tự làm kiểu riêng.
+- **1 tiêu đề, tối đa 1 dòng mô tả** (trên máy tính). Điện thoại được xuống 2–3 dòng.
+- **Không có nhãn nhỏ lặp tên trang** (tên trang đã ở thanh trên cùng và menu). Nhãn nhỏ chỉ dùng khi thêm thông tin mới, ví dụ "Khóa VSTEP B1" ở Sổ câu sai, "Module · Shadowing" ở trang module con.
+- **Hướng dẫn phụ không dồn vào đầu trang:** đặt ở đúng chỗ dùng (nhãn và chú thích của nút, mẹo lần đầu, tour, Sổ tay hướng dẫn). Ví dụ cách bật bấm giờ ở Luyện tập nằm ở ô Bộ đếm trên từng thẻ đề, mẹo lần đầu và bước tour "Có bấm giờ hay không".
+- **Bé nhỏ bên trái** (52px máy tính, ẩn trên điện thoại), không đặt bé to ở góc phải làm trống nửa thẻ. Nút chính của trang (nếu có) nằm bên phải, điện thoại thì xuống hàng riêng.
+- **Chiều cao tối đa:** 110px trên máy tính (1280), 160px trên điện thoại (390, khi có nút chính thì nút xuống hàng riêng). `scripts/smoke-test.js` kiểm mọi trang có `.ph`, và bắt buộc Luyện tập, Thi thử, Module khác, Đăng ký thi dùng `.ph`.
+- **Đang dùng `.ph`:** Luyện tập, Thi thử, Lộ trình (khi chưa đặt ngày thi), Module khác và các trang module con (Nhìn tranh, Shadowing, Câu mẫu, Luyện gõ, Nghe chép, Sổ tay từ vựng), Đăng ký thi, Sổ câu sai (khóa, Luyện tập, Thi thử).
+- **Khối đầu trang riêng vì có chức năng** (giữ kiểu riêng nhưng đã bớt đệm, bớt chữ): Trang chủ (lời chào, nút học tiếp, chọn bạn đồng hành; điện thoại 2 nút nằm một hàng, ô chọn bé gọn một dòng), trang một khóa (bỏ câu "Mỗi buổi gồm 5 phần..." và hàng 4 nhãn kỹ năng vì đã có ở từng buổi), Danh hiệu (điện thoại không còn xếp giữa), Sổ tay hướng dẫn, Hỏi Mentor (đầu trang có ô gói Mentor).
+- **Sửa chữ:** chữ trong khối đầu trang vẫn sửa được bằng Sửa trực tiếp trên app (admin › Chữ & ảnh sửa trên app) như mọi chữ giao diện; chữ lấy từ nội dung admin (lời giới thiệu Hỏi Mentor, Sổ tay hướng dẫn, lời chào trang chủ) sửa ở đúng mục đó.
+
+| Trang | Trước (máy tính / điện thoại) | Sau |
+|---|---|---|
+| Luyện tập | 229 / 336px | 76 / ~110px |
+| Thi thử | 207 / 286px | 76 / ~95px |
+| Module khác | ~150 / ~200px | 76 / ~95px |
+| Đăng ký thi | ~150 / ~300px | 76 / ~150px |
+| Sổ câu sai | 127 / 175px | 94 / ~120px |
+| Trang một khóa | 260 / 452px | 185 / 252px |
+| Trang chủ (điện thoại) | 581px | 425px |
+| Danh hiệu (điện thoại) | 323px | 188px |
+
+## 8. Khi audit
 Chạy `scripts/float-audit.js`, xem các dòng CHỮ NHỎ, CHỒNG NHAU, CHE NỘI DUNG. Xem tận mắt ảnh ở 1280×720 (màn laptop chật nhất) và 390. Nếu được, kiểm thêm với trình duyệt zoom 80% và 110%.
