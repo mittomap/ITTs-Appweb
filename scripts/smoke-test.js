@@ -14,7 +14,17 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       const split = await p.evaluate(() => [...document.querySelectorAll('#app p, #app div, #app li')].filter((e) => /flex|grid/.test(getComputedStyle(e).display) && e.getClientRects().length
         && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1) && [...e.children].some((c) => /^(B|STRONG|A|EM|I|S)$/.test(c.tagName))).map((e) => e.className + ': ' + e.textContent.trim().slice(0, 40)));
       check(!split.length, `${vp.width}px ${r}: không có dòng chữ bị vỡ thành cột${split.length ? ': ' + split.join(' | ') : ''}`);
-      /* Khối đầu trang gọn (docs/10 mục 8): trang dùng A.pageHead (.ph) thì khối này không cao quá 110px trên máy tính, 150px trên điện thoại,
+      /* Thẻ trong lưới cân đối (docs/10 mục 9): các thẻ cùng loại nằm cùng một hàng thì nút cuối thẻ thẳng hàng (lệch tối đa 3px).
+         Lỗi ở đây: thêm margin-top:auto cho khối nhãn/giá/nút ở đáy thẻ, giới hạn số dòng mô tả, đừng để nhãn gãy chữ */
+      const skew = await p.evaluate(() => { const out = [];
+        for (const g of document.querySelectorAll('#app *')) { const d = getComputedStyle(g).display; if (!(d === 'grid' || (d === 'flex' && getComputedStyle(g).flexWrap === 'wrap')) || g.children.length < 2) continue;
+          const kids = [...g.children].filter((c) => c.matches('.card, article, [class*=card]') && c.getClientRects().length && c.getBoundingClientRect().height > 120 && c.querySelector('.btn, button')); if (kids.length < 2) continue;
+          const rows = {}; kids.forEach((c) => { const k = Math.round(c.getBoundingClientRect().top / 4) + '|' + (typeof c.className === 'string' ? c.className.split(' ')[0] : c.tagName); (rows[k] = rows[k] || []).push(c); });
+          for (const row of Object.values(rows)) { if (row.length < 2) continue; const bs = row.map((c) => { const b = [...c.querySelectorAll('.btn, button')].filter((x) => x.getClientRects().length).pop(); return b ? b.getBoundingClientRect().bottom : null; }).filter((x) => x != null);
+            if (bs.length === row.length && Math.max(...bs) - Math.min(...bs) > 3) out.push(row.map((c) => (c.querySelector('h3,b') || c).textContent.trim().slice(0, 16)).join(' | ')); } }
+        return out; });
+      if (vp.width > 1000) check(!skew.length, `${vp.width}px ${r}: nút đáy thẻ cùng hàng thẳng nhau${skew.length ? ': ' + skew.join(' ; ') : ''}`);
+      /* Khối đầu trang gọn (docs/10 mục 7): trang dùng A.pageHead (.ph) thì khối này không cao quá 110px trên máy tính, 160px trên điện thoại,
          và những trang chính dưới đây phải dùng nó (không tự làm khối đầu trang kiểu riêng, to, có nhãn lặp tên trang) */
       const PH_PAGES = ['#/luyen-tap', '#/thi-thu', '#/module', '#/dang-ky-thi', '#/ho-so/dang-ky-thi'];
       const ph = await p.evaluate(() => [...document.querySelectorAll('#app .ph')].filter((e) => e.getClientRects().length).map((e) => Math.round(e.getBoundingClientRect().height)));
