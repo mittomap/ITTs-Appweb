@@ -259,7 +259,7 @@
         'Bấm bé ở góc dưới là mở hộp Hỏi Mentor, kèm sẵn trang bạn đang xem. Trong câu hỏi có nút Hỏi Mentor câu này và Phản ánh.', [
           I('Hộp Hỏi Mentor', 'Ghi chỗ đang vướng. Hộp ghi sẵn trang bạn đang xem để Mentor biết bạn hỏi về đâu.', 'text:Đang xem'),
           I('Gửi câu hỏi', 'Câu hỏi đi thẳng tới Mentor, câu trả lời hiện ở trang Hỏi Mentor. Chưa có gói Mentor thì gửi thử miễn phí.', 'text:Gửi câu hỏi'),
-          I('Bé ở góc dưới', 'Bấm bé bất cứ lúc nào, ở trang nào cũng được.', 'tutor')
+          I('Bé ở góc dưới', 'Bấm bé để hỏi Mentor. Khi đang làm bài trên điện thoại, máy tính bảng, bé ẩn đi cho khỏi che đáp án: dùng nút Hỏi Mentor câu này.', 'tutor')
         ], 'Gặp câu sai đề, sai đáp án thì bấm Phản ánh ngay trên câu đó: trung tâm biết chính xác câu nào để sửa.', '#/'),
       P(H, 'Đăng ký thi và hỗ trợ', 'hoi-mentor', 'Hỏi Mentor và gọi video với Mentor',
         'Có gói Mentor, bạn ghi câu hỏi, xếp hàng và gọi video với Mentor ngay trong app, trong giờ gặp Mentor mỗi ngày.', [

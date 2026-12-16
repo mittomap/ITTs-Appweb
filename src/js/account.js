@@ -53,19 +53,30 @@
   A.UPSELL = { on: true, off: 0, hours: 0, until: '', label: 'Ưu đãi riêng cho bạn', text: 'Bạn đã có {khoa}. Lên {tronbo} là đủ cả {n} khóa, chung một hạn {thang} tháng, tiền đã trả được trừ vào giá.', textEarly: 'Bạn đã có {khoa}. Đang giờ Early bird, lên {tronbo} cùng giá người mới: {gia} cho cả {n} khóa, chung một hạn {thang} tháng.', btn: 'Nâng lên Trọn bộ',
     recoOn: true, reco: '', recoMax: 3, recoLabel: 'Gợi ý cho bạn', recoWhy: 'Bước tiếp theo trong lộ trình {kythi} của bạn', recoWhyPick: 'Trung tâm gợi ý cho bạn' };
   /* Early bird: trong một khung giờ chung cho mọi người (start + hours), mua mới Khóa lẻ có giá price, mua mới Trọn bộ có giá priceFull
-     (đồng; 0 = miễn phí; priceFull để trống = Trọn bộ giữ giá thường). Không áp cho gói có Mentor, gia hạn, nâng cấp.
+     (đồng; 0 = miễn phí; để trống = giữ giá thường. Mặc định để trống: bật Early bird mà quên điền giá thì không thành tặng miễn phí; cả hai ô trống = không có ưu đãi, dải không hiện). Không áp cho gói có Mentor, gia hạn, nâng cấp.
      Trước giờ bắt đầu và sau khi hết giờ thì không hiện, không giảm. Website giới thiệu đọc đúng cấu hình này.
      start: năm-tháng-ngày giờ:phút theo giờ Việt Nam (vd. 2026-12-15 20:00). {gia} = giá Khóa lẻ, {giatb} = giá Trọn bộ, {gio} = số giờ. Sửa trong admin: Bán hàng › Early bird. */
-  A.EARLY = { on: false, start: '', hours: 48, price: 0, priceFull: '', label: 'Early bird', title: 'Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ', text: 'Khóa lẻ còn {gia}, Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.', btn: 'Chọn khóa ngay' };
+  A.EARLY = { on: false, start: '', hours: 48, price: '', priceFull: '', label: 'Early bird', title: 'Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ', text: 'Khóa lẻ còn {gia}, Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.', btn: 'Chọn khóa ngay' };
   A.earlyStart = (s) => { const m = String(s || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?$/); return m ? Date.parse(`${m[1]}-${m[2]}-${m[3]}T${String(m[4] || 0).padStart(2, '0')}:${m[5] || '00'}:00+07:00`) : NaN; };
+  /* Đọc ô giá Early bird: trống (kể cả chỉ có dấu cách) = null = giữ giá thường; chữ có dấu chấm, phẩy, "đ" (1.990.000đ) lấy phần số */
+  A.ebNum = (x) => { if (x == null) return null; if (typeof x === 'number') return isNaN(x) ? null : Math.max(0, Math.round(x)); const d = String(x).replace(/[^\d]/g, ''); return d === '' ? null : +d; };
+  /* Bỏ các vế câu (ngăn bởi , . ;) có chứa tok; vế đứng trước đổi dấu phẩy thành dấu chấm cho câu còn lại tròn nghĩa. Website dùng bản giống hệt (site.js ebDrop) */
+  A.ebDrop = (x, tok) => {
+    if (!tok || x.indexOf(tok) < 0) return x;
+    const P = x.replace(/([,.;])\s+/g, '$1\u0001').split('\u0001'), K = P.filter((p) => p.indexOf(tok) < 0);
+    if (!K.length) return '';
+    const r = K.map((p) => p.replace(/[,;]$/, '.')).join(' ');
+    return r.charAt(0).toUpperCase() + r.slice(1);
+  };
   A.early = (at) => {
     const E = A.EARLY || {}, t0 = A.earlyStart(E.start), h = +E.hours, now = at || A.priceAt || Date.now(); /* A.priceAt: giờ chốt giá của đơn đang thanh toán (checkout.js) */
     if (E.on === false || isNaN(t0) || !(h > 0)) return null;
     const end = t0 + h * 36e5; if (now < t0 || now >= end) return null;
-    const price = Math.max(0, Math.round(+E.price || 0)), gia = price ? A.money(price) : '0đ';
-    const pf = E.priceFull === '' || E.priceFull == null || isNaN(+E.priceFull) ? null : Math.max(0, Math.round(+E.priceFull)), B = A.bundlePlans().find((p) => !p.mentorMonths);
-    const giatb = pf != null ? (pf ? A.money(pf) : '0đ') : B ? A.money(B.price) : '';
-    const fill = (x) => String(x || '').replace(/\{gia\}/g, gia).replace(/\{giatb\}/g, giatb).replace(/\{gio\}/g, h);
+    const price = A.ebNum(E.price), pf = A.ebNum(E.priceFull);
+    if (price == null && pf == null) return null; /* chưa điền giá nào: không có gì để giảm, không hiện dải */
+    const gia = price != null ? (price ? A.money(price) : '0đ') : '', giatb = pf != null ? (pf ? A.money(pf) : '0đ') : '';
+    /* Ô giá nào để trống (giữ giá thường) thì bỏ vế câu nói về giá đó, không ghi "Khóa lẻ còn <giá thường>" như thể đang giảm */
+    const fill = (x) => A.ebDrop(A.ebDrop(String(x || ''), price == null && '{gia}'), pf == null && '{giatb}').replace(/\{gia\}/g, gia).replace(/\{giatb\}/g, giatb).replace(/\{gio\}/g, h);
     return { start: t0, end, price, priceFull: pf, label: fill(E.label) || 'Early bird', title: fill(E.title), text: fill(E.text), btn: fill(E.btn) || 'Chọn khóa' };
   };
   /* Giá Early bird của một gói khi mua mới (null = không áp). owned: đã có khóa này (Khóa lẻ) hoặc đã có khóa cùng kỳ thi (Trọn bộ) */
