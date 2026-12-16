@@ -244,8 +244,10 @@
         /* Đang tải từ máy chủ: chỉ hiện màn chờ, không hiện phòng mẫu (Phòng 1, Phòng 2…) rồi mới đổi sang phòng thật */
         if (A.mq.loading()) return `<section class="card empty mq-load" data-tour-at="mq-status" aria-busy="true">${A.cam('think', 72)}<p class="muted">${H('loading')}</p></section>`;
         if (d.asks.some((a) => a.me && a.status === 'ans' && !a.seen)) setTimeout(() => A.mq.seenAll(), 0);
+        /* Phần gói (quyền lợi của học viên) nằm trong khối đầu trang, kiểu số liệu không viền; khu phòng và hàng chờ là thẻ riêng có tiêu đề */
         return `<section class="card pad stack mq-head" data-tour-at="mq-status"><div class="v-head">${A.cam('hi', 72)}<div><div class="eyebrow">${H('eyebrow')}</div><h2 style="font-size:24px">${H('title')}</h2><p class="muted">${esc(C().intro || '')}</p></div></div>
-          ${A.mentorLimits && hasPkg() ? A.mentorLimits() : ''}<div class="mq-now">${statusLine()}</div><div class="mq-rooms" id="mq-rooms" data-tour-at="mq-rooms">${roomsHTML(d)}</div></section>
+          ${A.mentorLimits && hasPkg() ? `<div class="mq-pk" data-tour-at="mq-pk"><div class="row mq-pk-h"><h3>${H('pkTitle')}</h3><button class="btn btn-sm b-o" data-shop="mentor">${icon.plus ? icon.plus(15) : ''} ${H('pkBuy')}</button></div>${A.mentorLimits()}</div>` : ''}</section>
+          <section class="card pad stack mq-live"><div class="sec-h"><h2>${H('liveTitle')}</h2></div><div class="mq-now">${statusLine()}</div><div class="mq-rooms" id="mq-rooms" data-tour-at="mq-rooms">${roomsHTML(d)}</div></section>
           ${main(d)}${history(d)}${howto()}${demoBar()}`;
       },
       guard() { const e = A.mq.mine(A.mq.read()); return e && e.status === 'in' ? T('guardIn') : null; },

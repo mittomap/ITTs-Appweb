@@ -57,8 +57,8 @@
     'mock-card': { name: 'Thi thử: thẻ đề đầu tiên' },
     'titles-wear': { name: 'Danh hiệu: danh hiệu đang đeo' },
     'titles-grid': { name: 'Danh hiệu: danh sách danh hiệu (chưa đạt, hoặc đã đạt nếu đủ hết)' },
-    'mq-status': { name: 'Hỏi Mentor: giờ trực và các phòng' },
-    'mq-rooms': { name: 'Hỏi Mentor: số người chờ, giờ chờ từng phòng' },
+    'mq-status': { name: 'Hỏi Mentor: gói Mentor của bạn' },
+    'mq-rooms': { name: 'Hỏi Mentor: phòng Mentor lúc này' },
     'mq-main': { name: 'Hỏi Mentor: ô ghi câu hỏi, vị trí trong hàng chờ' },
     'mq-dev': { name: 'Hỏi Mentor: kiểm tra mic, camera, bật thông báo' },
     'mq-asks': { name: 'Hỏi Mentor: câu hỏi bằng chữ và các lượt đã gặp' }

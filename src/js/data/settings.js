@@ -81,6 +81,9 @@
   A.MQ_TEXT = [
     ['eyebrow', 'Trang: dòng nhỏ trên tiêu đề', 'Mentor trực tuyến qua Zoom'],
     ['title', 'Trang: tiêu đề', 'Hỏi Mentor'],
+    ['pkTitle', 'Trang: tiêu đề phần gói Mentor của học viên', 'Gói Mentor của bạn'],
+    ['pkBuy', 'Trang: nút mua thêm gói Mentor', 'Mua thêm'],
+    ['liveTitle', 'Trang: tiêu đề khu phòng và hàng chờ', 'Phòng Mentor lúc này'],
     ['stPaused', 'Giờ trực: nhãn khi tạm dừng', 'Tạm dừng'],
     ['stPausedText', 'Giờ trực: lời báo khi tạm dừng', 'Trung tâm đang tạm dừng Hỏi Mentor qua Zoom.'],
     ['stOn', 'Giờ trực: nhãn đang trong giờ', 'Đang trong giờ trực'],
@@ -482,8 +485,8 @@
     { page: 'mock', at: 'wrongbook', title: 'Chữa câu sai', text: 'Câu sai trong đề thi thử gom ở đây kèm lời giải, để bạn làm lại.', mood: 'ok', on: true },
     { page: 'titles', at: 'titles-wear', title: 'Danh hiệu đang đeo', text: 'Danh hiệu bạn chọn hiện cạnh tên ở Hồ sơ và Trang chủ. Bấm một danh hiệu đã đạt để đổi.', mood: 'win', on: true },
     { page: 'titles', at: 'titles-grid', title: 'Mở thêm danh hiệu', text: 'Mỗi thẻ ghi cách mở và còn bao nhiêu nữa. Xong buổi, xong khóa hay đạt điểm thi thử là có quà!', mood: 'combo', on: true },
-    { page: 'mentor', at: 'mq-status', title: 'Gói Mentor, giờ trực và phòng Zoom', text: 'Ô đầu trang là gói Mentor của bạn: còn bao nhiêu ngày, hoặc còn mấy buổi. Dòng dưới cho biết đang trong hay ngoài giờ trực và Mentor nào đang trực. Mỗi phòng một Mentor; có Mentor trực là bạn xếp hàng được, kể cả ngoài khung giờ.', mood: 'hi', on: true },
-    { page: 'mentor', at: 'mq-rooms', title: 'Mới: xem phòng nào chờ ít', text: 'Mỗi thẻ phòng cho biết Mentor nào đang trực, bao nhiêu người chọn phòng đó và phải chờ khoảng bao lâu. Phòng chỉ mở khi có Mentor trực, kể cả ngoài khung giờ. Chọn Phòng nào trống trước để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp. Đang chờ thì đổi phòng được một lần.', mood: 'think', on: true },
+    { page: 'mentor', at: 'mq-status', title: 'Gói Mentor của bạn', text: 'Đầu trang là gói Mentor bạn đang có: còn bao nhiêu ngày, hoặc còn mấy buổi. Cần thêm thì bấm Mua thêm.', mood: 'hi', on: true },
+    { page: 'mentor', at: 'mq-rooms', title: 'Phòng Mentor lúc này', text: 'Khung này cho biết đang trong hay ngoài giờ trực và Mentor nào đang trực. Mỗi thẻ phòng cho biết Mentor nào đang trực, bao nhiêu người chọn phòng đó và phải chờ khoảng bao lâu. Phòng chỉ mở khi có Mentor trực, kể cả ngoài khung giờ. Chọn Phòng nào trống trước để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp. Đang chờ thì đổi phòng được một lần.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Gõ câu hỏi (không bắt buộc, vào phòng hỏi trực tiếp cũng được), đính kèm bài nếu cần rồi bấm Xếp hàng. Bạn cứ học tiếp, đến lượt app hiện hộp báo lớn ở mọi trang, đổ chuông và nháy tab để bạn vào phòng. Ngoài giờ trực thì gửi câu hỏi bằng chữ.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-dev', title: 'Cho phép mic, camera trước', text: 'Bấm Cho phép để app dùng mic, camera và báo khi tới lượt (bấm Xếp hàng app cũng tự hỏi). Đủ quyền thì chỉ còn một dòng tick xanh. Bị chặn thì làm theo hướng dẫn hiện ngay ở dòng đó.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-asks', title: 'Câu hỏi và câu trả lời', text: 'Câu hỏi bằng chữ và câu trả lời của Mentor nằm ở đây, cùng các lượt bạn đã gặp Mentor. Chưa được trả lời thì bạn còn Sửa, Bổ sung hoặc Rút lại; đã trả lời mà còn vướng thì bấm Hỏi thêm.', mood: 'ok', on: true }

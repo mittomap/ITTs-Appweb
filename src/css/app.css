@@ -2829,3 +2829,11 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .le-img img{max-width:100%;max-height:200px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:var(--soft);align-self:center}
 .le-up{align-self:flex-start;cursor:pointer}
 #adm-fab.adm-fab-1 [data-lepick]{border-left:0!important;padding-left:16px!important}
+/* Hỏi Mentor: gói của học viên là số liệu không viền trong khối đầu trang, khác hẳn thẻ phòng (có viền, nằm trong thẻ Phòng Mentor lúc này) */
+.mq-pk{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.mq-pk-h{justify-content:space-between;align-items:center}
+.mq-pk-h h3{font-size:15px;margin:0}
+.mq-pk .mq-lims{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 28px}
+.mq-pk .lim{background:none;border:0;padding:0;border-radius:0}
+.mq-pk .lim-ic{background:var(--soft2)}
+@media (max-width:640px){.mq-pk .mq-lims{grid-template-columns:1fr;gap:12px}.mq-pk .lim-ic{display:grid}}

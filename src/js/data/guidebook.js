@@ -262,8 +262,8 @@
         ], 'Gặp câu sai đề, sai đáp án thì bấm Phản ánh ngay trên câu đó: trung tâm biết chính xác câu nào để sửa.', '#/'),
       P(H, 'Đăng ký thi và hỗ trợ', 'hoi-mentor', 'Hỏi Mentor qua Zoom',
         'Có gói Mentor, bạn ghi câu hỏi, xếp hàng và gặp Mentor qua Zoom ngay trong app, trong giờ trực mỗi ngày.', [
-          I('Gói Mentor và giờ trực', 'Gói Mentor bạn đang dùng (còn bao nhiêu ngày hoặc mấy buổi) và các ca trực hôm nay, Mentor nào đang trực phòng nào. Phòng chỉ mở khi có Mentor trực, ngoài khung giờ vẫn xếp hàng được nếu có Mentor trực.', 'mq-status'),
-          I('Các phòng và giờ chờ', 'Tên phòng là tên Mentor. Mỗi phòng cho biết đang trống hay bận, bao nhiêu người chọn phòng đó và chờ khoảng bao lâu. Phòng ngoài giờ sáng khi có Mentor trực: lúc đó ngoài giờ vẫn xếp hàng gặp Zoom được.', 'mq-rooms'),
+          I('Gói Mentor của bạn', 'Đầu trang: gói Mentor bạn đang có, còn bao nhiêu ngày hoặc mấy buổi, nút Mua thêm.', 'mq-status'),
+          I('Phòng Mentor lúc này', 'Đang trong hay ngoài giờ trực, Mentor nào đang trực phòng nào. Mỗi phòng cho biết đang trống hay bận, bao nhiêu người chọn phòng đó và chờ khoảng bao lâu. Phòng chỉ mở khi có Mentor trực, kể cả ngoài khung giờ.', 'mq-rooms'),
           I('Ghi câu hỏi rồi xếp hàng', 'Ghi câu hỏi (không bắt buộc), đính kèm bài nếu cần, chọn Phòng nào trống trước hoặc đúng phòng muốn gặp rồi bấm Xếp hàng. Đang chờ được đổi phòng một lần.', 'mq-main'),
           I('Kiểm tra mic, camera', 'Một dòng nhỏ báo mic, camera, thông báo. Thiếu quyền thì bấm Cho phép (bấm Xếp hàng app cũng tự hỏi); đủ thì chỉ còn dòng tick xanh. Bị chặn thì làm theo hướng dẫn hiện ngay ở dòng đó.', 'mq-dev'),
           I('Câu hỏi, lượt đã gặp, cộng bù', 'Câu trả lời của Mentor, các lượt đã gặp và các buổi trung tâm cộng bù khi có sự cố đều ở đây.', 'mq-asks')
