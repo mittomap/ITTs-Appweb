@@ -115,13 +115,13 @@ Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không 
     - `.sq.cur`
     - `.filters button[aria-pressed=true]`, `.ws-chip[aria-pressed]`, `.pg-ctabs`
     - `.mq-call`, `.mq-callbar`, `.dlg-mqcall`
-    - `.mq-ans`, `.mq-ctx`, `.mhw` (vạch trái)
-  - admin.css:
-    - `.mq-ctx`, `.mp-hero` (vạch trái)
-    - `.mqh-held` (viền vàng/đỏ)
-    - `.mp-day.today`
-    - `.ad-chip[aria-pressed]` (chip đang chọn viền đỏ, dùng ở nhiều trang admin)
-  - Đã bỏ: thẻ hồ sơ và thẻ ghi chú ở Điều hành buổi, dòng Hôm nay đang chọn, `.ws-nudge` (vạch đỏ bên trái).
+  - admin.css: `.ad-chip[aria-pressed]` (chip đang chọn viền đỏ, dùng ở nhiều trang admin).
+  - Đã bỏ (16/12/2026):
+    - thẻ hồ sơ và thẻ ghi chú ở Điều hành buổi;
+    - dòng Hôm nay đang chọn;
+    - `.ws-nudge` (vạch đỏ bên trái);
+    - thẻ phòng Mentor, `.mhw`, `.mq-ans`, `.mq-ctx`;
+    - `.mp-hero`, `.mp-day.today`, `.mqh-held` (thread Hàng chờ).
 
 ## 12. Màn gọi video (Mentor và học viên, anh chọn phương án 2 ngày 16/12/2026)
 - Khung video không để nền đen tuyền. Nền xám than (`#2A2D36` → `#1E2028`) có quầng sáng nhẹ theo màu bé đang chọn (`--bac`).
