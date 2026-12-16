@@ -37,13 +37,19 @@
   window.addEventListener('hashchange', sync);
   /* Hiện bong bóng vài giây rồi thu lại để không che nội dung; rê chuột vào bé để xem lại.
      Đổi câu khi có sự kiện, hoặc khi đã hơn 90 giây kể từ câu trước. */
-  const show = (ms, ev) => { el.classList.remove('quiet'); el.classList.toggle('ev', !!ev); clearTimeout(tq); tq = setTimeout(() => (el.classList.add("quiet"), el.classList.remove("ev")), ms); };
+  const quiet = () => { clearTimeout(tq); el.classList.add('quiet'); el.classList.remove('ev'); };
+  let shownAt = 0;
+  const show = (ms, ev) => { shownAt = Date.now(); el.classList.remove('quiet'); el.classList.toggle('ev', !!ev); clearTimeout(tq); tq = setTimeout(quiet, ms); };
+  /* Người học bắt đầu cuộn hay bấm vào trang thì bong bóng thu lại ngay, không che chỗ đang đọc, đang bấm */
+  window.addEventListener('scroll', () => { if (!el.classList.contains('quiet') && Date.now() - shownAt > 1000) quiet(); }, { passive: true }); /* bỏ qua cú cuộn về đầu trang khi đổi trang */
+  document.addEventListener('pointerdown', (e) => { if (!el.contains(e.target) && !el.classList.contains('quiet')) quiet(); }, true);
   window.addEventListener('hashchange', () => {
     const pending = !!sessionStorage.getItem('itts-bub-ev');
     if ((!pending && Date.now() - lastShow < 90000)) return;
-    newLine(); draw(); show(7000, bub && bub.ev);
+    newLine(); draw(); show(6000, bub && bub.ev);
   });
   window.addEventListener('buddy:event', () => { if (bubbleHidden()) return; newLine(); draw(); show(5000, true); });
   window.addEventListener('buddy:change', () => { newLine(); draw(); });
-  sync(); newLine(); draw(); show(9000);
+  /* Lúc vừa mở app: chờ trang hiện xong (1,5 giây) rồi bé mới nói, nói 6 giây rồi thu lại */
+  el.classList.add('quiet'); sync(); newLine(); draw(); setTimeout(() => show(6000), 1500);
 })(window.App);
