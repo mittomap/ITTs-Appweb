@@ -135,7 +135,7 @@
     HB = on ? room : HB === room ? '' : HB; save(d); subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); return Promise.resolve({ ok: true, room });
   };
   const liveBeat = () => { if (!HB || api()) return; const d = load(); d.live = d.live || {}; const v0 = d.live[HB]; d.live[HB] = { at: Date.now(), by: myName(), cid: cid(), pause: v0 && v0.cid === cid() ? +v0.pause || 0 : 0 }; save(d); };
-  /* Ngưng nhận học viên / Bắt đầu tự động nhận (on = true: ngưng). Bật lại thì mời ngay người kế tiếp */
+  /* Giải lao (trước đây gọi là Ngưng nhận học viên) / Bắt đầu tự động nhận (on = true: ngưng). Bật lại thì mời ngay người kế tiếp */
   const setPause = (room, on) => {
     if (api()) return send('pause', { room, on: on ? '1' : '', cid: cid() }).then((res) => ({ ok: !!(res && res.ok), error: (res && res.error) || '' }));
     const d = load(), v = (d.live || {})[room]; if (!v) return Promise.resolve({ ok: false, error: 'Phòng này không do máy bạn trực.' });
@@ -219,10 +219,11 @@
   /* Số người đang chờ và giờ chờ dự kiến của từng phòng (cho học viên chọn phòng) */
   const roomStats = (d) => rooms().map((r) => { const E = estimate(d, null, r.id); return { r, open: roomOpen(r), wait: d.list.filter((e) => e.status === 'wait' && e.want === r.id).length, mins: E ? E.mins : 0 }; });
 
+  const breakMs = () => Math.max(5, Math.min(600, +cfg().breakSecs || 30)) * 1000;
   /* ---------- Hành động ---------- */
   const callNext = (d, roomId) => {
     const r = rooms().find((x) => x.id === roomId); if (!r || !roomOpen(r)) return null;
-    const lv = api() ? null : (d.live || {})[roomId]; if (lv && +lv.pause) return null; /* bản demo: thầy đang Ngưng nhận học viên */
+    const lv = api() ? null : (d.live || {})[roomId]; if (lv && +lv.pause) { if (Date.now() - lv.pause < breakMs()) return null; lv.pause = 0; } /* bản demo: thầy đang tạm nghỉ, hết breakSecs giây thì tự nhận lại */
     if (d.list.some((e) => e.room === roomId && ['in', 'call'].includes(e.status))) return null;
     const e = d.list.filter((x) => x.status === 'wait' && fits(x, r)).sort((a, b) => a.at - b.at)[0]; if (!e) return null;
     e.status = 'call'; e.room = roomId; e.calls = (e.calls || 0) + 1; e.callAt = Date.now();
@@ -406,7 +407,9 @@
     callNext: (roomId) => both((d) => callNext(d, roomId), 'next', { room: roomId }),
     callTo: (id, roomId) => both((d) => { const e = d.list.find((x) => x.id === id); if (!e || e.status !== 'wait' || d.list.some((x) => x.room === roomId && ['in', 'call'].includes(x.status))) return null; e.status = 'call'; e.room = roomId; e.calls = (e.calls || 0) + 1; e.callAt = Date.now(); return e; }, 'callto', { id, room: roomId }),
     remove: (id) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && ['wait', 'call'].includes(e.status)) { e.status = 'skip'; e.endAt = Date.now(); e.endWhy = 'mentor'; } return e; }, 'remove', { id }),
-    finishRoom: (roomId, next) => both((d) => { const e = d.list.find((x) => x.room === roomId && (x.status === 'in' || (x.status === 'call' && x.fake))); if (e) finish(d, e, 'mentor'); return next ? callNext(d, roomId) : e; }, 'finish', { room: roomId, next: next ? '1' : '' }),
+    /* brk: Xong lượt, tạm nghỉ (một bước: máy chủ bật tạm nghỉ cùng lúc đóng lượt) */
+    finishRoom: (roomId, next, brk) => both((d) => { const e = d.list.find((x) => x.room === roomId && (x.status === 'in' || (x.status === 'call' && x.fake))); if (e) finish(d, e, 'mentor'); if (brk && d.live && d.live[roomId]) d.live[roomId].pause = Date.now(); return next ? callNext(d, roomId) : e; }, 'finish', { room: roomId, next: next ? '1' : '', brk: brk ? '1' : '' }),
+    breakMs,
     /* Mentor trả lời: vào phần đang chờ (câu hỏi thêm mới nhất nếu có, không thì câu gốc) */
     answer: (id, text, by) => both((d) => { const a = d.asks.find((x) => x.id === id); if (a) { Object.assign(cur(a), { answer: text, ansBy: by || '', ansAt: Date.now() }); a.status = 'ans'; a.seen = false; } return a; }, 'answer', { id, text, by: by || '' }),
     /* Học viên sửa, bổ sung, rút lại câu hỏi khi còn Chờ trả lời; đã có trả lời thì Hỏi thêm (nối tiếp chung một chuỗi) */

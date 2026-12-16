@@ -612,7 +612,7 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 @keyframes mqNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
 @media (prefers-reduced-motion:reduce){.mqs-thint-i{animation:none}}
 /* Có người chờ (16/12/2026, anh góp ý): hiệu ứng "đang chờ" nằm ngay trên dải Hàng chờ, không ở cột phải.
-   Ảnh người mới vào hàng trượt vào từ phải; người đầu hàng có chấm tỏa sóng (dùng lại mqpulse); dải thở nhẹ màu vàng (cùng kiểu mqGlow, docs/10 mục 9). Không viền màu */
+   Ảnh người mới vào hàng trượt vào từ phải; người đầu hàng có chấm tỏa sóng (nhịp giống mqpulse nhưng màu hổ phách: mqWaitDot); dải thở nhẹ màu vàng (cùng kiểu mqGlow, docs/10 mục 9). Không viền màu */
 .mqs-qs-av .mp-av{animation:mqSlideIn .45s ease-out both}
 .mqs-qs-av .mp-av.first{position:relative}
 .mqs-qs-av .mp-av.first::after{content:"";position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:var(--amb,#B7791F);box-shadow:0 0 0 2px var(--card);animation:mqWaitDot 2s ease-out infinite}
