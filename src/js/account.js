@@ -185,13 +185,13 @@
   /* Mentor theo buổi (anh chốt 10/12: 120.000đ/buổi, combo 5 buổi giảm 10%); chấm 10 bài 1-1 / Mock test = PKG-06 */
   A.MENTOR_PRICE = 120000;
   A.MENTOR = [
-    { id: 'mt1', name: 'Buổi lẻ', qty: true, months: 0, sub: '120.000đ/buổi · mỗi buổi là một ngày gặp Mentor qua Zoom trong app (trong ngày vào phòng mấy lượt cũng được) · dùng trong 6 tháng' },
-    { id: 'mt5', name: 'Combo 5 buổi', price: 540000, months: 0, sub: 'Giảm 10% · gốc 600.000đ · 5 ngày gặp Mentor qua Zoom · dùng trong 6 tháng', best: true },
+    { id: 'mt1', name: 'Buổi lẻ', qty: true, months: 0, sub: '120.000đ/buổi · mỗi buổi là một ngày gọi video với Mentor ngay trong app (trong ngày vào phòng mấy lượt cũng được) · dùng trong 6 tháng' },
+    { id: 'mt5', name: 'Combo 5 buổi', price: 540000, months: 0, sub: 'Giảm 10% · gốc 600.000đ · 5 ngày gọi video với Mentor · dùng trong 6 tháng', best: true },
     { id: 'combo', name: 'Chấm Mock test 1-1 (10 bài)', price: 2000000, months: 0, sub: 'Mentor chấm và chữa full đề Viết, Nói 1-1 với bạn' }
   ];
   /* Mentor không giới hạn theo tháng: hỏi bài và chữa bài ngắn qua hàng chờ Zoom trong app, không giới hạn số lượt (chấm full đề Viết, Nói là gói Chấm Mock test). Mua riêng thì tính từ ngày mua */
   A.MENTOR_MONTHLY = [
-    { id: 'mu1', name: 'Không giới hạn 1 tháng', sub: 'Hỏi bài, chữa bài ngắn với Mentor qua Zoom trong giờ trực, không giới hạn số lượt', price: 500000 },
+    { id: 'mu1', name: 'Không giới hạn 1 tháng', sub: 'Hỏi bài, chữa bài ngắn khi gọi video với Mentor trong giờ Mentor sẵn sàng, không giới hạn số lượt', price: 500000 },
     { id: 'mu3', name: 'Không giới hạn 3 tháng', sub: '450.000đ/tháng · tiết kiệm 150.000đ · không giới hạn số lượt gặp Mentor', price: 1350000, best: true }
   ];
   /* Hạn dùng buổi Mentor (tháng, sửa trong admin › Khung giờ & phòng Mentor: validMonths) */

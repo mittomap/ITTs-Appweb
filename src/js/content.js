@@ -51,6 +51,8 @@
     if ((k === 'TOUR' || k === 'ADMIN_TOUR') && isA(v) && isA(def)) {
       const NEW = (k === 'TOUR' ? A.TOUR_NEW : A.ADMIN_TOUR_NEW) || [], id = (s) => (s && (s.page || '') + ':' + (s.sel || s.at)) || '', has = new Set(v.map(id)), out = clone(v);
       def.forEach((s, i) => { if (!s || has.has(id(s)) || !(NEW.includes(s.page) || NEW.includes(id(s)))) return; const prev = def.slice(0, i).reverse().find((x) => has.has(id(x))), at = prev ? out.findIndex((x) => id(x) === id(prev)) + 1 : out.length; out.splice(at, 0, clone(s)); has.add(id(s)); });
+      /* 16/12/2026: bước tour học viên đã lưu còn chữ Zoom, giờ trực… mà bản gốc đã bỏ thì lấy chữ bản gốc */
+      if (k === 'TOUR') { const OLDW = /Zoom|giờ trực|ca trực|đang trực|Mentor trực/; out.forEach((x) => { const d0 = x && def.find((y) => y && id(y) === id(x)); if (d0) ['title', 'text'].forEach((r) => { if (typeof x[r] === 'string' && OLDW.test(x[r]) && !OLDW.test(d0[r] || '')) x[r] = d0[r]; }); }); }
       return out;
     }
     if (k === 'UI_EDITS' && isO(v)) { v = clone(v); ['text', 'img'].forEach((r) => { if (!isA(v[r])) v[r] = []; }); return v; }
@@ -72,6 +74,9 @@
     /* 15/12/2026 anh hạ mỗi lượt từ 15 xuống 5 phút: bản đã lưu còn số cũ (15 phút, báo trước 2 phút) thì đổi theo */
     if (k === 'MENTOR_ROOM' && isO(v) && +v.turnMins === 15) { v.turnMins = 5; if (+v.warnMins === 2) v.warnMins = 1; } /* nội dung đã lưu trước khi có máy chủ: dùng link mặc định */
     if (k === 'MENTOR_ROOM' && isA(v.rooms) && isA(def.rooms)) v.rooms.forEach((r) => { if (isO(r) && r.img == null) { const d0 = def.rooms.find((x) => x.id === r.id); if (d0 && d0.img) r.img = d0.img; } }); /* ảnh góc thẻ phòng (16/12/2026): phòng đã lưu trước đó lấy ảnh mặc định */
+    /* 16/12/2026 anh chốt: phía học viên không nhắc Zoom, không dùng từ của nhân sự (giờ trực, ca trực). Chữ đã lưu còn các từ này mà chữ mặc định đã bỏ thì lấy chữ mặc định */
+    { const OLDW = /Zoom|giờ trực|ca trực|Ca trực|đang trực|Mentor trực|hết ca|lịch trực/; const fixW = (o, d) => { if (isO(o) && isO(d)) Object.keys(d).forEach((r) => { if (typeof o[r] === 'string' && typeof d[r] === 'string' && OLDW.test(o[r]) && !OLDW.test(d[r])) o[r] = d[r]; }); };
+      if (k === 'MENTOR_ROOM' && isO(def)) { fixW(v, def); fixW(v.text, def.text); } }
     if (k === 'MENTOR_ROOM' && isO(def.text)) { if (!isO(v.text)) v.text = {}; Object.keys(def.text).forEach((r) => { if (v.text[r] == null || /bằng chữ/.test(v.text[r])) v.text[r] = def.text[r]; }); } /* chữ cũ "gửi câu hỏi bằng chữ" (16/12/2026 đổi cách nói) */
     return v;
   };

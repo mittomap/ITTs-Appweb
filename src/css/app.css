@@ -2724,7 +2724,8 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-call [data-mq-cd]{font-size:18px;color:var(--ac)}
 .mq-zoom{background:#16181D;color:#F2F3F6;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .mq-z-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;padding:2px 4px}
-.mq-z-t{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#2A2E37;font-weight:700;font-variant-numeric:tabular-nums}
+.mq-z-t{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#2A2E37;color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.mq-z-t.lite{background:var(--soft,#F1F3F6);color:var(--ink,#12151C)}
 .mq-z-t.warn{background:#7A4A00;color:#FFE2A8}
 .mq-z-t.pause{background:#1E3A5F;color:#CFE3FF;font-weight:600}
 .mq-z-stage{position:relative;display:grid;place-items:center;min-height:300px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#2B303A,#1B1E24)}
@@ -2747,10 +2748,12 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-moveopts{gap:8px;margin-top:12px}.mq-moveopts .btn{width:100%;justify-content:flex-start}
 .mq-sk button small{font-weight:500;opacity:.75}
 .mq-hist{list-style:none;display:flex;flex-direction:column;gap:0;padding:0 18px}
-.mq-h{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
+.mq-h{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mq-h>.row{align-self:stretch}.mq-hm{margin-left:auto;font-size:13px;white-space:nowrap}
+.mq-hpg{font-size:14px;font-variant-numeric:tabular-nums}
 .mq-h:last-child{border-bottom:0}
 .mq-hg{padding:16px 0 2px}.mq-hg:first-child{padding-top:14px}
-.mq-hmore{display:flex;justify-content:center}
+.mq-hmore{display:flex;justify-content:center;align-items:center;gap:12px}
 .mq-h .row{justify-content:flex-start;gap:6px;flex-wrap:wrap}
 .mq-h p{white-space:pre-line;font-size:15px}
 .mq-ans{align-self:stretch;padding:10px 14px;border-left:3px solid var(--grn);background:var(--grnT);border-radius:0 10px 10px 0;display:flex;flex-direction:column;gap:4px}

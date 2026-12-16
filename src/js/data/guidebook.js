@@ -260,14 +260,14 @@
           I('Gửi câu hỏi', 'Câu hỏi đi thẳng tới Mentor, câu trả lời hiện ở trang Hỏi Mentor. Chưa có gói Mentor thì gửi thử miễn phí.', 'text:Gửi câu hỏi'),
           I('Bé ở góc dưới', 'Bấm bé bất cứ lúc nào, ở trang nào cũng được.', 'tutor')
         ], 'Gặp câu sai đề, sai đáp án thì bấm Phản ánh ngay trên câu đó: trung tâm biết chính xác câu nào để sửa.', '#/'),
-      P(H, 'Đăng ký thi và hỗ trợ', 'hoi-mentor', 'Hỏi Mentor qua Zoom',
-        'Có gói Mentor, bạn ghi câu hỏi, xếp hàng và gặp Mentor qua Zoom ngay trong app, trong giờ trực mỗi ngày.', [
+      P(H, 'Đăng ký thi và hỗ trợ', 'hoi-mentor', 'Hỏi Mentor và gọi video với Mentor',
+        'Có gói Mentor, bạn ghi câu hỏi, xếp hàng và gọi video với Mentor ngay trong app, trong giờ gặp Mentor mỗi ngày.', [
           I('Gói Mentor của bạn', 'Đầu trang: gói Mentor bạn đang có, còn bao nhiêu ngày hoặc mấy buổi, nút Mua thêm.', 'mq-status'),
-          I('Phòng Mentor lúc này', 'Đang trong hay ngoài giờ trực, Mentor nào đang trực phòng nào. Ảnh Mentor ở góc mỗi phòng, ảnh xám là phòng chưa có Mentor. Mỗi phòng cho biết đang trống hay bận, bao nhiêu người chọn phòng đó và chờ khoảng bao lâu. Phòng chỉ mở khi có Mentor trực, kể cả ngoài khung giờ.', 'mq-rooms'),
+          I('Phòng Mentor lúc này', 'Mentor đang sẵn sàng hay ngoài giờ gặp Mentor, Mentor nào đang ở phòng nào. Ảnh Mentor ở góc mỗi phòng, ảnh xám là phòng chưa có Mentor. Mỗi phòng cho biết đang trống hay bận, bao nhiêu người chọn phòng đó và chờ khoảng bao lâu. Phòng chỉ mở khi có Mentor trực, kể cả ngoài khung giờ.', 'mq-rooms'),
           I('Ghi câu hỏi rồi xếp hàng', 'Bấm Ghi trước câu hỏi nếu muốn (không bắt buộc), đính kèm bài nếu cần, chọn Phòng nào trống trước hoặc đúng phòng muốn gặp rồi bấm Xếp hàng. Đang chờ được đổi phòng một lần.', 'mq-main'),
           I('Kiểm tra mic, camera', 'Một dòng nhỏ báo mic, camera, thông báo. Thiếu quyền thì bấm Cho phép (bấm Xếp hàng app cũng tự hỏi); đủ thì chỉ còn dòng tick xanh. Bị chặn thì làm theo hướng dẫn hiện ngay ở dòng đó.', 'mq-dev'),
           I('Câu hỏi, lượt đã gặp, cộng bù', 'Câu trả lời của Mentor, các lượt đã gặp và các buổi trung tâm cộng bù khi có sự cố đều ở đây.', 'mq-asks')
-        ], 'Trong bài học, đề luyện tập, Luyện nhanh và màn xem lại sau khi nộp bài thi thử, nút Hỏi Mentor câu này mở hộp hỏi nhanh kèm sẵn câu đang làm. Đến lượt gặp Zoom, app hiện hộp báo lớn ở mọi trang, đổ chuông, rung (điện thoại Android) và nháy tiêu đề tab; bấm Vào phòng trong hộp là vào luôn; không vào sau 2 lần gọi thì lượt chuyển cho người kế tiếp.', '#/hoi-mentor'),
+        ], 'Trong bài học, đề luyện tập, Luyện nhanh và màn xem lại sau khi nộp bài thi thử, nút Hỏi Mentor câu này mở hộp hỏi nhanh kèm sẵn câu đang làm. Đến lượt gọi video, app hiện hộp báo lớn ở mọi trang, đổ chuông, rung (điện thoại Android) và nháy tiêu đề tab; bấm Vào phòng Mentor trong hộp là vào luôn; không vào sau 2 lần gọi thì lượt chuyển cho người kế tiếp.', '#/hoi-mentor'),
 
       /* ============ SỔ TAY QUẢN TRỊ ============ */
       P(Q, 'Làm quen trang quản trị', 'bang-dieu-khien', 'Bảng điều khiển và menu',
@@ -394,13 +394,13 @@
           I('Các đợt thi', 'Ngày dạng năm-tháng-ngày. Đợt đã qua ngày thi tự ẩn với học viên.', 'ed-row'),
           I('Thêm đợt thi', 'Chọn đơn vị, ngày thi, hạn nộp nếu có.', 'ed-add')
         ], 'Lệ phí, địa chỉ, giấy tờ cần có sửa ở Đơn vị tổ chức thi, nhớ cập nhật Ngày cập nhật.', '#/lich-thi'),
-      P(Q, 'Học viên và kỳ thi', 'hang-cho-mentor', 'Điều hành Mentor: vào trực, Zoom, hàng chờ',
-        'Đến giờ trực, hoặc khi menu Điều hành Mentor có số đỏ. Một trang cho cả ca: Zoom vai chủ trì ngay trong trang, hàng chờ, hồ sơ học viên.', [
-          I('Vào trực', 'Bấm Vào trực: app tự xếp bạn vào phòng còn trống, Phòng 1 trước rồi Phòng 2. Các phòng đều có Mentor thì chưa vào được, tránh hai người một phòng. Không cần phân ca trước.', 'mqh-shift'),
+      P(Q, 'Học viên và kỳ thi', 'hang-cho-mentor', 'Điều hành Mentor: vào trực, phòng Mentor, hàng chờ',
+        'Đến giờ trực, hoặc khi menu Điều hành Mentor có số đỏ. Một trang cho cả ca: phòng Mentor (bạn là chủ trì) ngay trong trang, hàng chờ, hồ sơ học viên.', [
+          I('Vào trực', 'Bấm Vào trực: app tự xếp bạn vào phòng còn trống, Phòng 1 trước rồi Phòng 2, và bật âm thanh để gọi bạn. Không cần phân ca trước. Hàng trống thì cứ để trang mở (trang luôn ghi Bạn đang trực); đóng trang là ngưng trực nên trình duyệt sẽ hỏi lại.', 'mqh-shift'),
           I('Các phòng', 'Phòng nào đang có ai trực. Quản trị bấm Kết thúc phòng để đóng một phòng khi cần; học viên trong phòng được giữ chỗ và thời gian còn lại.', 'mqh-rooms'),
           I('Máy chủ và Zoom', 'Mở ra khi chưa nối máy chủ, sai mật khẩu hay mất mạng. Nhập mật khẩu Mentor một lần trên máy trực; phòng chưa có phòng Zoom thì bấm Nối phòng Zoom.', 'mq-server'),
-          I('Thanh điều khiển', 'Phòng đang trực, kết nối, đồng hồ lượt, các nút Mời vào, Xong lượt, Bỏ qua và Kết thúc ca. Đồng hồ chỉ chạy khi cả Mentor và học viên cùng trong phòng.', '2|mqh-room'),
-          I('Zoom ngay trong trang', 'Zoom vai chủ trì mở tại chỗ. Đúng học viên tới lượt tự vào phòng; người không khớp lượt nào hiện cảnh báo vàng và bị mời ra sau 20 giây nếu bạn không bấm Đúng học viên.', '2|mqh-zoom'),
+          I('Thanh điều khiển', 'Phòng đang trực, kết nối, đồng hồ lượt, các nút Mời vào, Xong lượt, Bỏ qua và Kết thúc ca. Cần đi đâu một lát thì bấm Ngưng nhận học viên (lượt đang diễn ra vẫn tiếp tục, học viên thấy thầy tạm nghỉ), quay lại bấm Bắt đầu tự động nhận. Đồng hồ chỉ chạy khi cả Mentor và học viên cùng trong phòng.', '2|mqh-room'),
+          I('Phòng Mentor ngay trong trang', 'Có học viên vào hàng, app đổ chuông, đọc to (lặp lại mỗi 20 giây) và tự mở phòng Mentor tại chỗ, bạn là chủ trì. Học viên chỉ được gọi khi phòng đã mở xong, nên thời gian chờ không tính vào lượt. Hàng trống 3 phút thì app tự rời phòng, bạn vẫn đang trực. Trình duyệt tắt tiếng thì trang hiện nút Bật âm thanh. Đúng học viên tới lượt tự vào phòng; người không khớp lượt nào hiện cảnh báo vàng và bị mời ra sau 20 giây nếu bạn không bấm Đúng học viên.', '2|mqh-zoom'),
           I('Hàng chờ', 'Người đang chờ, thời gian chờ, đã gặp Mentor mấy lần. Nhãn giữ chỗ là học viên bị rớt khỏi phòng, được ưu tiên vào lại.', '2|mqh-next'),
           I('Hồ sơ, ghi chú, đánh giá', 'Câu hỏi và quá trình học của người đang trong lượt, các lượt đã gặp trước. Chấm nhanh mức hiểu bài, gắn nhãn, ghi chú riêng, lời dặn và link tài liệu gửi học viên (học viên chỉ thấy lời dặn và tài liệu).', '2|mqh-student'),
           I('Toàn bộ hàng chờ', 'Thứ tự theo giờ xếp hàng, kèm câu hỏi, file và phòng học viên chọn.', 'mq-wait'),
@@ -412,12 +412,13 @@
           I('Link Cổng Mentor', 'Chép link gửi Mentor. Mentor đăng nhập bằng mã riêng, chỉ thấy Tổng quan, Điều hành buổi, Học viên đã gặp, Báo sự cố; không thấy mật khẩu, Zoom hay cài đặt.', 'mt-link'),
           I('Danh sách Mentor', 'Mỗi thẻ một Mentor: tên hiển thị (học viên thấy tên này). Tạm khóa khi Mentor nghỉ.', 'mt-list'),
           I('Tạo mã đăng nhập', 'Bấm Tạo mã, app lưu và hiện mã kèm link để chép gửi Mentor. Máy chủ chỉ giữ bản mã hóa: quên mã thì tạo mã mới, mã cũ hết dùng ngay.', 'mt-code'),
-          I('Sự cố Mentor báo', 'Mentor báo Zoom lỗi, mạng, học viên, hàng chờ ở Cổng Mentor. Xử lý xong bấm Đã xử lý.', 'mt-issues')
+          I('Sự cố Mentor báo', 'Mentor báo phòng gọi video lỗi, mạng, học viên, hàng chờ ở Cổng Mentor. Xử lý xong bấm Đã xử lý.', 'mt-issues')
         ], 'Không cần phân ca: Mentor có mã, đến giờ bấm Vào trực là được xếp phòng trống. Cần nhập mật khẩu quản trị Mentor ở trang Điều hành Mentor trước thì danh sách mới lưu lên máy chủ.', '#/mentor-phan-ca'),
       P(Q, 'Học viên và kỳ thi', 'cai-dat-mentor', 'Cài đặt Hỏi Mentor và chữ trên trang',
         'Khi đổi giờ trực, ngày trực, số câu hỏi thử, hạn dùng buổi Mentor hoặc bất kỳ chữ nào học viên thấy ở Hỏi Mentor.', [
           I('Các ô cài đặt', 'Chữ trên nút Hỏi Mentor câu này (qBtn), gợi ý trong ô hỏi nhanh (qPh), lời mời mua gói (qBuy), số câu hỏi thử cho người chưa có gói trả phí, tính cả Hỏi thêm (freeAsks), hạn dùng buổi Mentor theo tháng (validMonths), thời lượng lượt, số giây chờ, số lần gọi.', 'mq-cfg'),
           I('Ngày trực', 'Tích các ngày có Mentor trực, bỏ tích hết là trực mọi ngày.', 'mq-days'),
+          I('Nhận lượt cuối', 'Ô lastMins: gần hết khung giờ, app chỉ nhận thêm người còn kịp bắt đầu lượt trước giờ hết ít nhất ngần này phút (mặc định bằng một lượt, 5 phút). Người tới sau thấy lời mời quay lại giờ kế tiếp hoặc nhắn câu hỏi; có người rời hàng thì chỗ mở lại và người bị từ chối trước được báo trước. Ô histPer: số mục mỗi trang ở lịch sử của học viên.', 'mq-text'),
           I('Chữ trên trang Hỏi Mentor', 'Bấm để mở. Mỗi dòng có nhãn nói chữ hiện ở đâu; giữ nguyên {n}, {time}, {room} vì app tự điền.', 'mq-text')
         ], 'Sửa xong bấm Lưu rồi Xuất bản như nội dung khác. Đang ở app, bật Sửa trực tiếp tại giao diện rồi bấm Sửa trên hộp hỏi cũng mở đúng mục này.', '#/khung-gio-mentor'),
       P(Q, 'Học viên và kỳ thi', 'cau-nen-sua', 'Tìm câu nên sửa',

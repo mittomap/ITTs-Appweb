@@ -152,4 +152,6 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 ## Mentor qua Zoom: việc dev còn phải làm (16/12/2026)
 
 - Thêm quyền `meeting:write:meeting:admin` cho app Server-to-Server OAuth để máy chủ tự tắt phòng chờ Zoom. Chưa có thì quản trị bỏ tích Waiting Room từng phòng trên zoom.us.
-- Bản chính thức: nhận sự kiện vào/ra phòng từ Zoom webhook để đồng hồ lượt chính xác cả khi học viên dùng app Zoom trên điện thoại (hiện dùng nhịp trang học viên, cửa sổ 2 phút).
+- Bản chính thức: nhận sự kiện vào/ra phòng từ Zoom webhook để đồng hồ lượt chính xác hơn (hiện dùng nhịp trang học viên và danh sách người trong phòng của trang thầy).
+- Thử thật trên Chrome và Safari (máy tính, iPhone, Android): khung video trong trang trên điện thoại, chuông gọi thầy khi tab ở nền, nút Bật âm thanh khi trình duyệt chặn tiếng. Môi trường làm việc chặn CDN Zoom nên chỉ thử được bằng khung giả lập.
+- Nếu học viên vẫn báo "Chưa mở được phòng Mentor": xem mã lỗi trong dòng báo (3712 = chữ ký sai, kiểm khóa SDK; load = chặn tải SDK, thường do trình chặn quảng cáo hoặc mạng).
