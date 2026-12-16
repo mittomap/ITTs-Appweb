@@ -23,9 +23,22 @@
   };
   /* Phòng Zoom thật: sdk = khung Zoom nhúng trong trang (máy tính), link = mở trong app Zoom (điện thoại, hoặc khi không nhúng được).
      zhost giữ nguyên giữa các lần vẽ lại trang (khung Zoom không bị tắt khi danh sách câu hỏi đổi) */
-  let zmode = '', zlink = '', zhost = null;
+  let zmode = '', zlink = '', zhost = null, zheld = false, zhTimer = 0;
+  /* Vào Zoom xong mà còn ở phòng chờ (Mentor chưa cho vào): chưa tính lượt, chưa đếm giờ; báo máy chủ giữ lượt mời mỗi 30 giây.
+     Zoom báo đã được cho vào (isHold hết) thì mới bắt đầu lượt */
+  const admitted = (id) => {
+    clearInterval(zhTimer); let n = 0;
+    const tick = () => {
+      if (!A.mq.zoom.on()) { clearInterval(zhTimer); return; }
+      const u = A.mq.zoom.me(), held = !u || !!(u.isHold || u.bHold);
+      if (!held || (!u && n > 15)) { clearInterval(zhTimer); const was = zheld; zheld = false; A.mq.enter(id); if (was || n === 0) A.rerenderView(); return; }
+      if (!zheld) { zheld = true; A.rerenderView(); }
+      if (n % 30 === 0) A.mq.hold(id); n++;
+    };
+    tick(); if (zheld) zhTimer = setInterval(tick, 1000);
+  };
   const zattach = () => { const slot = document.getElementById('mq-zslot'); if (slot && zhost && zhost.parentNode !== slot) slot.appendChild(zhost); };
-  const zreset = () => { zmode = ''; zlink = ''; zhost = null; };
+  const zreset = () => { zmode = ''; zlink = ''; zhost = null; zheld = false; clearInterval(zhTimer); };
   /* Kỹ năng gợi ý theo tên phần học (học viên không phải chọn lại) */
   const skillOf = (n) => { const t = String(n || '').toLowerCase(), sk = C0().skills || []; const g = /read|đọc/.test(t) ? 'Đọc' : /listen|nghe/.test(t) ? 'Nghe' : /writ|viết/.test(t) ? 'Viết' : /speak|nói|pronun|phát âm/.test(t) ? 'Nói' : 'Ngữ pháp, từ vựng'; return sk.includes(g) ? g : sk[0] || g; };
 
@@ -179,11 +192,11 @@
         <div class="row" style="justify-content:flex-start;gap:8px"><button class="btn b-r" data-mqa="enter"${joining ? ' disabled' : ''}>${icon.video(18)} ${H(joining ? 'cOpening' : 'cEnter')}</button><button class="btn b-o" data-mqa="leave">${H('bLeave')}</button></div></section>`;
     };
     const qCard = (e) => `<section class="card pad mq-q"><div class="eyebrow">${H('qSent')}</div>${e.skill && e.skill !== T('skillAny') ? `<span class="tag t-blu">${esc(e.skill)}</span>` : ''}${A.mq.ctxHTML(e.ctx)}<p>${esc(e.text)}</p>${files(e.files)}</section>`;
-    const turnTag = (e) => { if (!e.inAt) return `<span class="mq-z-t">${icon.timer(15)} <span>${H('tEntering')}</span></span>`; const left = e.inAt + A.mq.turnMs() - Date.now(), warn = left <= (+C().warnMins || 1) * 6e4; return `<span class="mq-z-t${warn ? ' warn' : ''}" data-mq-turn>${icon.timer(15)} <span>${H('tLeft', { s: mmss(left) })}</span></span>`; };
+    const turnTag = (e) => { if (zheld && !e.inAt) return `<span class="mq-z-t">${icon.timer(15)} <span>${H('tHeld')}</span></span>`; if (!e.inAt) return `<span class="mq-z-t">${icon.timer(15)} <span>${H('tEntering')}</span></span>`; const left = e.inAt + A.mq.turnMs() - Date.now(), warn = left <= (+C().warnMins || 1) * 6e4; return `<span class="mq-z-t${warn ? ' warn' : ''}" data-mq-turn>${icon.timer(15)} <span>${H('tLeft', { s: mmss(left) })}</span></span>`; };
     const roomCard = (e) => {
       const r = A.mq.rooms().find((x) => x.id === e.room) || {}, lb = A.mq.roomLabel(r);
       /* Có máy chủ: phòng Zoom thật. Máy tính: khung Zoom nhúng (giữ nguyên khi trang vẽ lại). Điện thoại: đang mở trong app Zoom */
-      if (zmode === 'sdk') return `<section class="mq-zoom mq-zreal" data-tour-at="mq-main" aria-label="Phòng Zoom ${esc(lb)}"><div class="mq-z-top"><span><b>${esc(lb)}</b></span>${turnTag(e)}</div><div id="mq-zslot" class="mq-zslot"></div>
+      if (zmode === 'sdk') return `<section class="mq-zoom mq-zreal" data-tour-at="mq-main" aria-label="Phòng Zoom ${esc(lb)}"><div class="mq-z-top"><span><b>${esc(lb)}</b></span>${turnTag(e)}</div><div id="mq-zslot" class="mq-zslot">${zheld ? `<div class="mq-zheld" role="status"><span class="mq-zheld-sp" aria-hidden="true"></span><p>${H('zHeld')}</p></div>` : ''}</div>
         <div class="mq-z-bar"><button class="mq-z-b end" data-mqa="end">${icon.phoneOff(20)}<small>${H('zEnd')}</small></button></div></section>${qCard(e)}`;
       if (A.mq.api()) return `<section class="card pad stack mq-call" data-tour-at="mq-main"><div class="v-head">${A.cam('combo', 72)}<div><div class="eyebrow">${H('zLinkEyebrow', { room: lb })}</div><h2>${H('zLinkTitle')}</h2>
         <p class="muted">${H('zLinkText')}${zlink ? '' : ' ' + H('zLinkNo')}</p>${turnTag(e)}</div></div>
@@ -289,7 +302,7 @@
       },
       onClick(b) {
         if (b.dataset.mqsk != null) { F.skill = b.dataset.mqsk; err = ''; keep(F); return true; }
-        if (b.dataset.mqwant != null) { F.want = b.dataset.mqwant; keep(F); if (b.dataset.mqgo) setTimeout(() => { const t = document.getElementById('mq-text'); if (t) { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); t.focus({ preventScroll: true }); } }, 80); return true; }
+        if (b.dataset.mqwant != null && !b.dataset.mqgo) { F.want = b.dataset.mqwant; keep(F); if (b.dataset.mqgo) setTimeout(() => { const t = document.getElementById('mq-text'); if (t) { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); t.focus({ preventScroll: true }); } }, 80); return true; }
         if (b.dataset.mqrm != null) { F.files.splice(+b.dataset.mqrm, 1); keep(F); return true; }
         if (b.dataset.mqk) {
           const [k, id] = b.dataset.mqk.split('|'), q = A.mq.read().asks.find((x) => x.id === id); if (!q) return;
@@ -306,7 +319,9 @@
           return;
         }
         if (b.dataset.mqforce != null) { A.mq.setForce(b.dataset.mqforce); A.mq.read(); return true; }
-        const a = b.dataset.mqa; if (!a) return;
+        /* Nút Xếp hàng phòng này trên thẻ phòng: xếp hàng luôn vào phòng đó (câu hỏi không bắt buộc khi gặp Zoom) */
+        if (b.dataset.mqgo) F.want = b.dataset.mqwant || '';
+        const a = b.dataset.mqgo ? 'join' : b.dataset.mqa; if (!a) return;
         const d = A.mq.read(), e = A.mq.mine(d);
         if (a === 'devCheck') { A.mq.devCheck().then(() => A.rerenderView()); return; }
         if (a === 'devAllow') { A.mq.devCheck().then(() => A.mq.devNoti()).then(() => A.rerenderView()); return; }
@@ -337,7 +352,7 @@
             if (mob || !t.signature) return link();
             zmode = 'sdk'; zhost = document.createElement('div'); zhost.className = 'mq-zhost'; A.rerenderView(); zattach();
             const onEnd = () => { const x = A.mq.mine(A.mq.read()); if (x && x.status === 'in') A.mq.end(x.id, 'self'); zreset(); A.rerenderView(); };
-            A.mq.zoom.join(zhost, t, A.mq.meName() + (t.code ? ' (' + t.code + ')' : ''), onEnd).then(() => { A.mq.enter(e.id); A.rerenderView(); })
+            A.mq.zoom.join(zhost, t, A.mq.meName() + (t.code ? ' (' + t.code + ')' : ''), onEnd).then(() => admitted(e.id))
               .catch((err) => {
                 zreset(); const z = A.mq.zoom.why(err);
                 /* Phòng Zoom chưa bắt đầu: không mở tab Zoom riêng, giữ lượt để bấm Vào phòng lại khi Mentor mở phòng */

@@ -202,6 +202,8 @@
     ['cOpening', 'Nút vào phòng khi đang mở', 'Đang mở phòng Zoom…'],
     ['qSent', 'Thẻ câu hỏi đã gửi: dòng nhỏ', 'Câu hỏi bạn đã gửi'],
     ['tEntering', 'Đồng hồ lượt: đang vào', 'Đang vào phòng…'],
+    ['tHeld', 'Đồng hồ lượt: học viên đang ở phòng chờ Zoom, Mentor chưa cho vào', 'Đang chờ Mentor cho vào'],
+    ['zHeld', 'Khung Zoom: lời nhắn khi học viên đang ở phòng chờ', 'Mentor sẽ cho bạn vào phòng trong giây lát. Giữ trang này mở nhé, thời gian lượt chỉ bắt đầu tính khi bạn đã vào phòng.'],
     ['tLeft', 'Đồng hồ lượt: còn lại · {s}', 'Còn {s}'],
     ['tWarn', 'Báo: sắp hết lượt · {n} phút', 'Còn {n} phút nữa là hết lượt, bạn hỏi nốt ý chính nhé'],
     ['zEnd', 'Phòng Zoom trong trang: nút rời', 'Rời phòng, xong lượt'],

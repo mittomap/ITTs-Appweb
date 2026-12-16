@@ -2888,3 +2888,9 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-live-f{font-size:13px;margin:0;display:flex;align-items:center;gap:6px}
 @media (max-width:640px){.mq-live .mq-rooms{grid-template-columns:1fr}.mq-rc{padding:14px}.mq-qc-n b{font-size:30px}}
 .mq-rc-st{align-self:flex-start;font-size:12px;padding:3px 10px;margin-top:-4px}
+/* Phòng chờ Zoom: lớp phủ của app thay chữ gốc của Zoom, đồng hồ lượt chưa chạy */
+.mq-zslot{position:relative}
+.mq-zheld{position:absolute;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:#0E0F12;color:#fff}
+.mq-zheld p{max-width:420px;margin:0;font-size:15px;line-height:1.55;color:rgba(255,255,255,.86)}
+.mq-zheld-sp{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;animation:mqzsp 1s linear infinite}
+@keyframes mqzsp{to{transform:rotate(360deg)}}

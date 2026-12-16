@@ -294,7 +294,11 @@ function mqHandle(p) {
   if (act === 'live') {
     var lid = String(p.room || '');
     if (!/^\w{1,20}$/.test(lid) || !cid) res = { ok: false, error: 'room' };
-    else if (p.on === '1') { if (mqLiveOn(lid, Date.now()) && !mine(lid)) res = { ok: false, error: 'Phòng này đang có ' + (S.live[lid].by || 'Mentor khác') + ' trực. Bạn chọn phòng còn lại nhé.' }; else S.live[lid] = { at: Date.now(), by: by, cid: cid, tid: tid }; }
+    else if (p.on === '1') { if (mqLiveOn(lid, Date.now()) && !mine(lid)) res = { ok: false, error: 'Phòng này đang có ' + (S.live[lid].by || 'Mentor khác') + ' trực. Bạn chọn phòng còn lại nhé.' }; else {
+      /* Quản trị mở ca mà không ghi tên riêng: lấy tên Mentor được phân phòng này để học viên thấy đúng thầy đang trực */
+      var lby = by; if (who && who.admin && /^mentor$/i.test(lby)) { var tm = mqTeam().filter(function (m) { return m.on !== false && (m.rooms || []).indexOf(lid) >= 0; }); if (tm.length === 1) lby = tm[0].name; }
+      S.live[lid] = { at: Date.now(), by: lby, cid: cid, tid: tid };
+    } }
     else if (mine(lid) || (p.force === '1' && who.admin)) delete S.live[lid];
   }
   if (act === 'cfg') { var c = mqJson(p.cfg, 8500); if (!c) return { ok: false, error: 'cfg' }; PropertiesService.getScriptProperties().setProperty('MENTOR_CFG', JSON.stringify(c)); C = mqCfg(); }
@@ -315,7 +319,7 @@ function mqHandle(p) {
   } else if (act === 'ask') {
     if (txt('text').length < 5) res = { ok: false, error: 'Câu hỏi quá ngắn.' };
     else { var a = { id: mqId(S, 'a'), owner: owner, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), trial: p.trial === '1', at: now, from: /^(text|lesson)$/.test(p.from) ? p.from : 'text', status: 'new' }; S.asks.push(a); ch[a.id] = a; res.id = a.id; }
-  } else if (act === 'edit' || act === 'leave' || act === 'enter' || act === 'end' || act === 'move' || act === 'ticket') {
+  } else if (act === 'edit' || act === 'leave' || act === 'enter' || act === 'end' || act === 'move' || act === 'ticket' || act === 'hold') {
     var x = find(S.list, p.id);
     if (!x || x.owner !== owner) res = { ok: false, error: 'not_found' };
     else if (act === 'edit' && (x.status === 'wait' || x.status === 'call')) { x.skill = txt('skill', 60); x.text = txt('text'); x.files = mqFiles(p.files); ch[x.id] = x; }
@@ -332,6 +336,8 @@ function mqHandle(p) {
       if (res.zoom) { if (!x.zc) { x.zc = String(1000 + Math.floor(Math.random() * 9000)); ch[x.id] = x; } res.zoom.code = x.zc; }
     }
     /* Vào phòng rồi ra = 1 lượt: lần đầu vào mới tính, vào lại trong cùng lượt không tính thêm */
+    /* Đang ở phòng chờ Zoom, Mentor chưa cho vào: giữ lượt mời, không cộng lần gọi */
+    else if (act === 'hold') { if (x.status === 'call') { x.callAt = now; ch[x.id] = x; } }
     else if (act === 'enter') {
       if (x.status !== 'call' && x.status !== 'in') res = { ok: false, error: 'Chưa tới lượt bạn hoặc lượt đã hết.' };
       else if (x.status === 'call') { x.status = 'in'; x.inAt = now; x.usedSession = p.session === '1'; ch[x.id] = x; }
