@@ -72,7 +72,7 @@ Ghi ngày 16/12/2026 theo góp ý của anh: ở màn làm câu Đọc, nút "Xe
 - **Nhãn loại** (BÀI ĐỌC, đoạn, phần...) để chữ trầm, không tô nền màu khi cạnh nó đã có nút chính.
 - **Không dùng viền màu** (kể cả vạch màu bên trái) để nhấn hay phân biệt trạng thái; dùng nền nhạt, chấm màu, nhãn chữ.
 - Thẻ đề Luyện tập, Thi thử: điểm màu duy nhất là biểu tượng kỹ năng; nhãn kỹ năng, cấp độ, số đề để xám; nút Bắt đầu/Vào thi để viền, chỉ đề đang làm dở dùng nút màu nhấn (một trang có hàng chục thẻ, toàn nút cam gây mỏi mắt).
-- Đã áp: khối bài đọc ở Luyện dạng câu và Luyện nhanh (Xem bài đọc là nút chính, nhãn Bài đọc trầm); nút Hỏi Mentor câu này ở mọi chỗ (buổi học, đề luyện Đọc/Nghe, Luyện nhanh, Sổ câu sai, xem lại Thi thử) chuyển sang `b-q`. Code: `A.askBtn` trong `src/js/report.js`, `.b-q` và `.dr-src` trong `src/css/app.css`.
+- Đã áp: khối bài đọc ở Luyện dạng câu và Luyện nhanh (nhãn Bài đọc trầm; từ 16/12/2026 bài đọc tự trượt mở sẵn nên nút đổi thành Thu gọn dạng viền, khi học viên thu gọn và chưa chọn đáp án thì Xem bài đọc là nút màu nhấn duy nhất của khối; đã chọn đáp án thì nút này về dạng viền vì Câu tiếp là điểm nhấn); nút Hỏi Mentor câu này ở mọi chỗ (buổi học, đề luyện Đọc/Nghe, Luyện nhanh, Sổ câu sai, xem lại Thi thử) chuyển sang `b-q`. Code: `A.askBtn` trong `src/js/report.js`, `.b-q` và `.dr-src` trong `src/css/app.css`.
 
 ## 9. Thẻ trong lưới: cân đối, nút thẳng hàng
 Ghi ngày 16/12/2026 theo góp ý của anh: thẻ đề ở Luyện tập lên xuống không đều (mô tả dài ngắn khác nhau, nhãn độ khó gãy 2 dòng, nhãn Cao nhất lúc có lúc không).

@@ -142,7 +142,8 @@
         'Bấm dòng Nên luyện thêm ở Luyện tập, hoặc một dạng ở bảng Điểm mạnh, yếu (trang Tiến độ) để luyện riêng dạng đó: ý chính, chi tiết, suy luận, hội thoại...', [
           I('Dạng đang luyện', 'Câu thứ mấy, tên dạng câu và kỹ năng.', 'text:Câu 1/8'),
           I('XP và combo', 'Câu đúng cộng XP, đúng liền nhiều câu được combo.', 'css:.dr-pills'),
-          I('Câu hỏi', 'Làm từng câu, chấm ngay. Câu sai vẫn được XP vì bạn đang luyện.', 'css:.opts, .opt')
+          I('Câu hỏi', 'Làm từng câu, chấm ngay. Câu sai vẫn được XP vì bạn đang luyện.', 'css:.opts, .opt'),
+          I('Bài đọc', 'Câu Đọc có bài đọc tự trượt mở sẵn ngay trên câu hỏi. Bấm Thu gọn để ẩn, các câu sau trong lượt giữ như bạn chọn.')
         ], '', '#/luyen-tap/dang-cau/hoi-thoai'),
       P(H, 'Luyện tập', 'de-luyen', 'Làm một đề luyện',
         'Đề luyện ngắn theo đúng dạng bài thi. Có bấm giờ thì làm như thi thật; không bấm giờ thì xem đáp án ngay sau mỗi câu.', [

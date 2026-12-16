@@ -32,7 +32,8 @@
   };
 
   /* Ngữ cảnh của câu: đoạn văn đọc, bài nghe (đọc to bằng máy), thông báo, tài liệu */
-  function ctxHTML(r) {
+  /* redo: đang làm lại câu này thì đoạn văn (câu Đọc) mở sẵn như Luyện tập (RULES.passageOpen) */
+  function ctxHTML(r, redo) {
     const c = r.ctx || {}; let out = '';
     if (c.k === 'pp') { const T = (A.PRACTICE || []).find((x) => x.id === c.id); if (T && T.passage) out = `<b>${esc(T.passage.title)}</b>${T.passage.text.map((p, i) => `<p><b>${i + 1}</b> ${esc(p)}</p>`).join('')}`; }
     if (c.k === 'mr') { const T = (A.MOCKS || []).find((x) => x.id === c.id), P = T && T.R && T.R[c.pass]; if (P) out = `<b>${esc(P.title)}</b>${(Array.isArray(P.text) ? P.text : [P.text]).map((p) => `<p>${esc(p)}</p>`).join('')}`; }
@@ -45,7 +46,7 @@
       }
     }
     const au = r.au ? `<button class="btn btn-sm b-o" data-wbplay="${esc(r.k)}">${icon.headphones(15)} Nghe lại</button>` : '';
-    return (out ? `<details class="ws-ctx"><summary>${icon.book ? icon.book(14) : ''} Xem đoạn văn</summary><div class="ws-ctx-b">${out}</div></details>` : '') + au;
+    return (out ? `<details class="ws-ctx"${redo && !r.au && A.rule('passageOpen') !== false ? ' open' : ''}><summary>${icon.book ? icon.book(14) : ''} Xem đoạn văn</summary><div class="ws-ctx-b">${out}</div></details>` : '') + au;
   }
 
   const tries = {}; /* câu đang làm lại trong sổ: { key: { v, res } } */
@@ -66,7 +67,7 @@
     }
     const acts = `<div class="ws-acts">${redo && (!tr || tr.res == null) ? '' : `<button class="btn btn-sm b-o" data-wb="redo|${b}|${esc(id)}">${icon.redo(15)} Làm lại câu này</button>`}${r.st === 'open' ? `<button class="btn btn-sm b-o" data-wb="got|${b}|${esc(id)}">${icon.check(15)} Đã hiểu</button>` : `<button class="btn btn-sm b-o" data-wb="reopen|${b}|${esc(id)}">Đưa lại vào danh sách</button>`}${A.askBtn(`data-wb="ask|${b}|${esc(id)}"`)}</div>`;
     return `<details class="ws-card${r.st === 'open' ? '' : ' done'}"${open || redo ? ' open' : ''}><summary><span class="ws-meta">${meta}</span>${badge}<span class="ws-sq">${esc(r.q)}</span></summary>
-      <div class="ws-q">${esc(r.q)}</div><div class="ws-ctxrow">${ctxHTML(r)}</div>${ans}${acts}</details>`;
+      <div class="ws-q">${esc(r.q)}</div><div class="ws-ctxrow">${ctxHTML(r, redo)}</div>${ans}${acts}</details>`;
   }
 
   /* Trang sổ: lọc theo đề, kỹ năng, trạng thái */

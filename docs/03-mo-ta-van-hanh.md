@@ -138,6 +138,7 @@ Ghi chú:
 1. Mở `admin.html`, hoặc trên app bấm bánh răng **Quản trị** ở thanh trên cùng, bật **Sửa trực tiếp tại giao diện** rồi bấm **Chọn chỗ để sửa** và bấm vào chữ / ảnh cần sửa (mọi trang, mọi hộp thoại): chữ nội dung mở ngăn soạn đúng ô, chữ giao diện sửa ngay trong hộp (vào Trải nghiệm học viên › Chữ trên app › thẻ Đã sửa trực tiếp trên app). Nút "Sửa trang này" vẫn mở cả mục của trang. Ngăn bên phải tự lưu nháp.
    Ngược lại, đang ở trang quản trị: bấm vào một ô rồi bấm **Xem trên app** để thấy chỗ đó trên app (tô sáng).
    Trước khi chạy thật: vào **Bán hàng › Thanh toán** điền ngân hàng, số tài khoản, chủ tài khoản; vào **Quy tắc học & điểm XP** tắt **Tài khoản mẫu** (bản demo có sẵn dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày; tắt thì lần mở app sau xóa sạch, học viên bắt đầu trống).
+   Bài đọc ở Luyện tập (Luyện nhanh, Luyện dạng câu, bài Mentor giao) và khi làm lại câu Đọc ở Sổ câu sai mặc định mở sẵn (Luyện tập có hiệu ứng trượt). Muốn học viên tự bấm Xem bài đọc như trước thì tắt ô **mở sẵn bài đọc ở câu Đọc** ở **Quy tắc học & điểm XP**.
 2. Sửa nội dung, bấm **Lưu thay đổi** (trình soạn tự lưu). Nội dung vào bản nháp `itts-admin-draft` **trên trình duyệt đó**.
 3. Xem trước: bật "Xem trước bản nháp" rồi mở app trên cùng máy, hoặc xem ở cột phải trình soạn.
 4. Sửa hết lỗi trình soạn báo (lỗi chặn xuất bản).

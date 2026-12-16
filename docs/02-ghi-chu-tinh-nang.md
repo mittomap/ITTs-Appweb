@@ -72,6 +72,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 
 ### 4. Luyện nhanh 5 phút và luyện theo dạng câu
 - **Mô tả:** Ngân hàng câu Đọc/Nghe gắn dạng câu (ý chính, chi tiết, suy luận…), thống kê điểm yếu theo dạng, tô sáng chỗ chứa đáp án; Luyện nhanh 5 phút mỗi ngày và luyện riêng từng dạng.
+- **Bài đọc tự trượt mở (16/12/2026, anh góp ý):** ở câu Đọc, khối Bài đọc mở sẵn với hiệu ứng trượt xuống (khung cao dần, chữ hiện dần, 0,42 giây). Chỉ trượt khi bài đọc vừa mở ra (vào câu mới có bài đọc khác, hoặc bấm Xem bài đọc). Học viên bấm Thu gọn thì các câu sau trong lượt giữ thu gọn (và ngược lại); lượt mới (Thêm 5 câu, Luyện tiếp) quay về mặc định. Chọn đáp án xong thì bài đọc luôn mở để thấy chỗ tô bằng chứng: mở ngay không trượt, trang tự bù để đáp án vừa bấm đứng yên, khung bài đọc tự cuộn tới chỗ tô; lúc này nút Xem bài đọc/Thu gọn dạng viền vì điểm nhấn là Câu tiếp. Tên bài chỉ hiện ở thanh Bài đọc (không lặp trong khung). Khung bài đọc cao tối đa 300px và 30% chiều cao màn hình để vẫn thấy câu hỏi (cả điện thoại nhỏ, xoay ngang). Máy bật giảm chuyển động thì mở ngay, không trượt. Sổ câu sai: khi làm lại câu Đọc, ô Xem đoạn văn mở sẵn theo cùng công tắc. Bật/tắt ở admin › **Quy tắc học & điểm XP** (`RULES.passageOpen`, tắt thì đóng sẵn như cũ). Code: `one()` và `ptoggle` trong `views/qbank.js`, `ctxHTML` trong `views/wbook.js`, `.dr .passage` trong `app.css`.
 - **File chính:** `src/js/views/qbank.js` (`A.QTYPES`).
 - **Dữ liệu:** `S.qstat`, `S.qseen`, `S.daily`, `S.pvocab`.
 
