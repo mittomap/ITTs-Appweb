@@ -599,3 +599,13 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .ad-mod-acts{display:flex;gap:8px;flex-wrap:wrap}
 .ad-ul.in{padding:4px 20px 12px}.ad-ul.in li{align-items:center}.ad-ul.in li>span:first-child{flex:1}
 .ad-tabs.more{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+/* Hôm nay (16/12/2026, anh góp ý): thẻ Hôm nay luôn ở đầu cột phải, hồ sơ ngay dưới nên bấm không làm danh sách nhảy; danh sách dài thì cuộn trong thẻ.
+   Dòng bấm được có mũi tên bên phải; lần đầu có dòng gợi ý với mũi tên nhích ngang nhẹ như mũi tên ở mỗi dòng, bấm một lượt là tắt */
+.mqs-today{max-height:min(46vh,380px);overflow:auto;scrollbar-width:thin}
+.mqs-trow{align-items:center}.mqs-trow .mp-av{align-self:flex-start}
+.mqs-tgo{margin-left:auto;flex:none;color:var(--mute);opacity:.55;transition:opacity .15s,transform .15s}
+.mqs-trow:hover .mqs-tgo,.mqs-trow.on .mqs-tgo{opacity:1;color:var(--ink2)}.mqs-trow:hover .mqs-tgo{transform:translateX(2px)}
+.mqs-thint{display:flex;align-items:center;gap:6px;margin:-4px 0 8px;font-size:13px;color:var(--ink2)}
+.mqs-thint-i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--soft2);animation:mqNudge 1.6s ease-in-out infinite}
+@keyframes mqNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.mqs-thint-i{animation:none}}
