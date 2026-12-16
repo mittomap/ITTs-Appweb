@@ -951,6 +951,7 @@
   let ME = null, MESTAT = null, MEISS = [], MEERR = '', mpBusy = false, mpQ = '', mpEdit = '', mpKind = '', mpAt = 0;
   const DEMO_ME = { id: 'demo', name: 'Mentor mẫu', demo: true, rooms: [], shifts: [{ d: 1, from: '09:00', to: '12:00', room: 'p1' }, { d: 3, from: '15:00', to: '20:00', room: 'p1' }, { d: 5, from: '09:00', to: '12:00', room: 'p2' }] };
   /* Demo chỉ khi không có địa chỉ máy chủ hoặc máy chủ chưa có mã Hỏi Mentor; đang dò máy chủ thì chờ, không vội vào tài khoản mẫu */
+  const MP_T0 = Date.now(); let mpSlowT = 0;
   const mpWait = () => !!(A.mq && A.mq.srv() === 'wait');
   const mpDemo = () => !A.mq || !A.mq.url() || A.mq.srv() === 'no';
   const canRoomP = (id) => !PORTAL || !ME || !(ME.rooms || []).length || ME.rooms.includes(id);
@@ -993,10 +994,12 @@
 
   /* Màn đăng nhập của cổng */
   function mpLogin() {
-    const loading = A.mq && A.mq.srv() === 'wait' || (mpBusy && !MEERR);
+    /* Chờ máy chủ tối đa 6 giây (Apps Script khởi động chậm); quá thì vẫn hiện ô nhập mã, bấm Vào cổng là thử lại */
+    const slow = Date.now() - MP_T0 > 6000, loading = !slow && (A.mq && A.mq.srv() === 'wait' || (mpBusy && !MEERR));
+    if (loading && !mpSlowT) mpSlowT = setTimeout(() => { if (document.querySelector('.mp-login')) render(); }, 6200);
     return `<div class="mp-login"><section class="mp-login-card" data-tour-at="mp-login"><img src="assets/logo.png" alt="The Tutors" class="mp-logo"><div class="eyebrow">Dành cho Mentor</div><h1>Cổng Mentor</h1>
-      <p class="ad-mute">Điều hành buổi Mentor qua Zoom, xem lịch ca, học viên đã gặp và báo sự cố cho quản trị.</p>
-      ${loading ? '<p><span class="tag">Đang mở cổng…</span></p>' : `<label class="ad-f"><span>Mã đăng nhập</span>${pwBox('<input id="mp-code" class="ad-in" type="password" autocomplete="current-password" spellcheck="false" placeholder="Mã quản trị gửi cho bạn, vd. MT-AB12-CD34-EF56">')}</label>
+      <p class="ad-mute">Điều hành buổi Mentor qua Zoom, xem học viên đã gặp và báo sự cố cho quản trị.</p>
+      ${loading ? '<p><span class="tag">Đang mở cổng…</span></p>' : `<label class="ad-f"><span>Mã đăng nhập</span>${pwBox('<input id="mp-code" class="ad-in" type="password" autocomplete="current-password" spellcheck="false" placeholder="Vd. MT-AB12-CD34-EF56">')}</label>
       ${MEERR ? `<p class="mq-err" role="alert">${esc(MEERR)}</p>` : ''}<button class="ad-btn pri mp-go" data-a="mplogin">Vào cổng</button>
       <p class="ad-mute mp-small">Chưa có mã? Hỏi quản trị trung tâm. Mã chỉ lưu trên máy này, dùng máy chung thì bấm Đăng xuất khi xong ca.</p>`}</section></div>`;
   }

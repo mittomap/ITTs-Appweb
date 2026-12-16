@@ -1,6 +1,7 @@
 /* Trang quản trị: dùng chung màu và font với app (app.css), bố cục riêng tiền tố ad- */
 body.ad{background:var(--bg)}
 #admin{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh * var(--vf, 1))}
+#admin>.mp-login{grid-column:1/-1}
 .ad-side{position:sticky;top:0;height:calc(100vh * var(--vf, 1));overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:16px 12px 24px;scrollbar-width:thin}
 .ad-brand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);margin-bottom:10px}
 .ad-brand img{height:30px;width:auto}.ad-brand span{font-weight:700;font-size:14px;color:var(--mute);border-left:1px solid var(--line);padding-left:10px}
@@ -379,7 +380,8 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 [data-tour-at="ed-form"]{display:flex;flex-direction:column;gap:16px}
 @media (max-width:640px){.ad-f.sw{padding-top:0}}
 /* Ô mật khẩu có nút con mắt */
-.pw-box{position:relative;display:block;width:100%;flex:1 1 200px}
+.pw-box{position:relative;display:block;width:100%}
+.ad-ra>.pw-box{flex:1 1 200px}
 .pw-box .ad-in{padding-right:42px}
 .pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;border:0;background:none;border-radius:8px;color:var(--mute);cursor:pointer}
 .pw-eye:hover,.pw-eye.on{color:var(--ink);background:var(--redT)}
