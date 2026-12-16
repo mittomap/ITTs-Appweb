@@ -1,5 +1,5 @@
-/* Điều hành Mentor qua Zoom: phần dữ liệu và luật chạy, dùng chung cho app học viên (trang #/hoi-mentor, src/js/views/mentor.js)
-   và trang quản trị (mục Điều hành Mentor, src/admin/admin.js).
+/* Điều hành buổi qua Zoom: phần dữ liệu và luật chạy, dùng chung cho app học viên (trang #/hoi-mentor, src/js/views/mentor.js)
+   và trang quản trị (mục Điều hành buổi, src/admin/admin.js).
    Cài đặt (khung giờ, phòng, mentor, thời lượng mỗi lượt, số lần gọi) ở A.MENTOR_ROOM (src/js/data/settings.js), sửa trong admin.
 
    Luật:
@@ -100,7 +100,7 @@
   const forced = () => { if (!isDemo()) return ''; try { return localStorage.getItem(FORCE) || ''; } catch (e) { return ''; } };
   /* Khung giờ của một phòng (rooms[].slots nếu có, không thì các ca chung); chỉ dùng để ghi Trong giờ / Ngoài giờ */
   const own = (r) => (Array.isArray(r.slots) ? r.slots.filter((x) => x && x.on !== false && x.from && x.to) : []);
-  /* Phòng mở khi có Mentor đang trực ở phòng đó (bấm Bắt đầu ca trực ở admin › Điều hành Mentor), trong hay ngoài khung giờ đều được.
+  /* Phòng mở khi có Mentor đang trực ở phòng đó (bấm Bắt đầu ca trực ở admin › Điều hành buổi), trong hay ngoài khung giờ đều được.
      Khung giờ chỉ để ghi "Trong giờ" / "Ngoài giờ". Mỗi phòng một Mentor: phòng đã có người trực thì Mentor khác chỉ vào phòng còn lại.
      Có máy chủ: phòng đang trực và tên người trực do máy chủ trả (res.live, res.liveBy). Bản demo: lưu tại chỗ. Quá 10 phút không có nhịp thì phòng tự tắt */
   const LIVE_MS = 10 * MIN;
@@ -123,7 +123,7 @@
   /* Thời gian còn lại của lượt: máy chủ tính e.used (chỉ cộng khi cả hai trong phòng), e.run = đang chạy; bản demo tính từ lúc vào phòng */
   const turnLeft = (e) => { if (!e) return 0; const T = turnMs(); if (e.used != null && api()) return T - (+e.used || 0) - (e.run ? Date.now() - (e._rx || Date.now()) : 0); return e.inAt ? e.inAt + T - Date.now() : T; };
   const paused = (e) => !!(e && e.status === 'in' && api() && e.used != null && !e.run);
-  let HB = ''; /* phòng trang Điều hành Mentor đang trực: gửi kèm mỗi lần cập nhật để máy chủ biết Mentor còn trực */
+  let HB = ''; /* phòng trang Điều hành buổi đang trực: gửi kèm mỗi lần cập nhật để máy chủ biết Mentor còn trực */
   /* room = 'auto': Vào trực, máy chủ chọn phòng trống đầu tiên (Phòng 1 rồi Phòng 2…), trả về phòng đã vào */
   const setLive = (room, on) => {
     if (api()) return send('live', { room, on: on ? '1' : '', cid: cid(), by: myName() }).then((res) => { const ok = !!(res && res.ok), r = (res && res.room) || room; if (ok) HB = on ? r : HB === r ? '' : HB; return ok ? { ok, room: r } : { ok, error: (res && res.error) || '' }; });
@@ -315,7 +315,7 @@
       if (act === 'ping' && res && res.ok && 'zoom' in res && 'key' in res && PROBE.st !== 'ok') { Object.assign(PROBE, { u, st: 'ok', at: Date.now() }); RS = { zoom: !!res.zoom }; subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); }
       else if (act === 'ping' && PROBE.st !== 'ok') Object.assign(PROBE, { u, st: 'no', at: Date.now() });
       if (res && res.state) apply(res);
-      if (res && res.ok === false) { RS.err = res.error; if (/\s/.test(res.error || '') && A.toast) A.toast(res.error); else if (res.error === 'late' && A.toast) A.toast(tx('lateNo', { next: nextTxt() })); else if (res.error === 'key' && A.toast && act !== 'state') A.toast('Sai mật khẩu Mentor. Nhập lại ở đầu trang Điều hành Mentor'); } else RS.err = '';
+      if (res && res.ok === false) { RS.err = res.error; if (/\s/.test(res.error || '') && A.toast) A.toast(res.error); else if (res.error === 'late' && A.toast) A.toast(tx('lateNo', { next: nextTxt() })); else if (res.error === 'key' && A.toast && act !== 'state') A.toast('Sai mật khẩu Mentor. Nhập lại ở đầu trang Điều hành buổi'); } else RS.err = '';
       return res;
     }).catch(() => { RS.busy--; RS.net = false; RS.lastPoll = Date.now(); return null; });
   };
@@ -550,7 +550,7 @@
   const devHelp = () => (/iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'dHelpIos' : /Android/i.test(navigator.userAgent) ? 'dHelpAnd' : 'dHelpPc');
   setTimeout(devPeek, 0);
   Object.assign(A.mq, { dev: () => DEV, devCheck, devNoti, devHelp, devPeek, devBox });
-  /* Đọc to (tiếng Việt): trang học viên và trang Điều hành Mentor đều dùng, nên đặt trước chỗ trang quản trị dừng */
+  /* Đọc to (tiếng Việt): trang học viên và trang Điều hành buổi đều dùng, nên đặt trước chỗ trang quản trị dừng */
   const say = (t) => { if (cfg().speak === false || !t || !window.speechSynthesis) return; try { const u = new SpeechSynthesisUtterance(String(t)), v = speechSynthesis.getVoices().find((x) => /^vi/i.test(x.lang)); u.lang = 'vi-VN'; if (v) u.voice = v; u.rate = 1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { /* trình duyệt không hỗ trợ */ } };
   if (window.ITTS_ADMIN) return;
   /* Bỏ sổ "Hỏi giáo viên" cũ (ghi chú cuối buổi, L.notes): câu đã ghi có nội dung chuyển thành tin nhắn gửi Mentor, không để mất.

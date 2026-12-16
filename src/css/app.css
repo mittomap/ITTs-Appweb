@@ -1968,7 +1968,7 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .ws-page .ws-head h2{margin:2px 0 4px;font-size:24px}
 .ws-page .ws-head p{margin:0;font-size:14px;max-width:620px}
 .ws-page .card.pad{display:flex;flex-direction:column;gap:12px}
-.ws-nudge{display:flex;align-items:center;gap:14px;padding:14px 16px;border-left:4px solid var(--red);color:inherit;text-decoration:none}
+.ws-nudge{display:flex;align-items:center;gap:14px;padding:14px 16px;color:inherit;text-decoration:none}
 .ws-nudge .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--redT);color:var(--redI);flex:none}
 .ws-nudge>div{flex:1;min-width:0}
 .ws-nudge p{margin:2px 0 0;font-size:13.5px}
@@ -2722,13 +2722,13 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-call{border:2px solid var(--ac)}
 .mq-call h2{font-size:20px;margin:2px 0 4px}
 .mq-call [data-mq-cd]{font-size:18px;color:var(--ac)}
-.mq-zoom{background:#16181D;color:#F2F3F6;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.mq-zoom{background:linear-gradient(180deg,#2A2D36,#1E2028);color:#F2F3F6;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .mq-z-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;padding:2px 4px}
 .mq-z-t{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#2A2E37;color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
 .mq-z-t.lite{background:var(--soft,#F1F3F6);color:var(--ink,#12151C)}
 .mq-z-t.warn{background:#7A4A00;color:#FFE2A8}
 .mq-z-t.pause{background:#1E3A5F;color:#CFE3FF;font-weight:600}
-.mq-z-stage{position:relative;display:grid;place-items:center;min-height:300px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#2B303A,#1B1E24)}
+.mq-z-stage{position:relative;display:grid;place-items:center;min-height:300px;border-radius:14px;background:radial-gradient(38% 50% at 50% 42%,color-mix(in srgb,var(--bac,var(--ac)) 30%,transparent) 0%,transparent 100%),#23252D}
 .mq-z-tile{display:flex;flex-direction:column;align-items:center;gap:10px}
 .mq-z-tile small{font-size:13px;color:#C9CDD6}
 .mq-z-av{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:36px;font-weight:800;background:var(--ac);color:#fff}
@@ -2742,7 +2742,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-z-b.end{background:var(--red);color:#fff}
 .mq-z-note{font-size:12.5px;color:#A3A9B6;text-align:center}
 /* Phòng Zoom thật (Zoom Meeting SDK nhúng trong trang) */
-.mq-zslot{min-height:360px;border-radius:12px;overflow:hidden;background:#0E0F12}
+.mq-zslot{min-height:360px;border-radius:12px;overflow:hidden;background:#23252D}
 .mq-zhost{width:100%}
 .mq-wantnow{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}.mq-wantnow b{color:var(--ink)}
 .mq-moveopts{gap:8px;margin-top:12px}.mq-moveopts .btn{width:100%;justify-content:flex-start}
@@ -2913,10 +2913,8 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 @media (max-width:560px){.mhw-i{flex-direction:column;align-items:stretch}.mhw-i .btn{justify-content:center}}
 /* Phòng chờ Zoom: lớp phủ của app thay chữ gốc của Zoom, đồng hồ lượt chưa chạy */
 .mq-zslot{position:relative}
-.mq-zheld{position:absolute;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:#0E0F12;color:#fff}
+.mq-zheld{position:absolute;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:radial-gradient(38% 50% at 50% 42%,color-mix(in srgb,var(--bac,var(--ac)) 30%,transparent) 0%,transparent 100%),linear-gradient(180deg,#2A2D36,#1E2028);color:#fff}
 .mq-zheld p{max-width:420px;margin:0;font-size:15px;line-height:1.55;color:rgba(255,255,255,.86)}
-.mq-zheld-sp{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;animation:mqzsp 1s linear infinite}
-@keyframes mqzsp{to{transform:rotate(360deg)}}
 /* Số đỏ trên menu (bài Mentor giao chưa làm), cùng kiểu số đỏ trên menu admin */
 .nav-a,.tabbar a{position:relative}
 .nav-n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:11.5px;font-weight:700;font-style:normal;display:inline-grid;place-items:center;margin-left:auto}
@@ -3052,3 +3050,10 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mqc-dev .mq-dev .btn{font-size:14px}
 @media (max-width:560px){.mq-dev:not(.bad)>span{min-width:0}.mq-dev:not(.bad){flex-wrap:nowrap}}
 .mq-dev.ok{flex-wrap:nowrap;align-items:flex-start}.mq-dev.ok>svg{margin-top:3px}.mq-dev.ok>.mq-dev-sub,.mq-dev.ok>.mq-dev-a{flex:0 1 auto;min-width:0}
+/* Màn gọi chung Mentor và học viên (16/12/2026, anh chọn phương án 2): ảnh tròn có vòng sóng lan khi đang kết nối */
+.mq-zring{position:relative;display:grid;place-items:center}
+.mq-zring i,.mqh-zc-ring{position:absolute;inset:0;border-radius:50%;background:var(--bac,var(--ac,#F08A3C));opacity:0;animation:mqZr 2.4s ease-out infinite}
+.mq-zring i:nth-child(2),.mqh-zc-ring:nth-child(2){animation-delay:.8s}.mq-zring i:nth-child(3),.mqh-zc-ring:nth-child(3){animation-delay:1.6s}
+.mq-zring .mq-z-av{position:relative;z-index:1}
+@keyframes mqZr{0%{transform:scale(1);opacity:.35}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mq-zring i{animation:none}}

@@ -74,7 +74,7 @@
     doneText: 'Trung tâm sẽ gọi hoặc nhắn Zalo cho bạn trong giờ làm việc. Bạn cứ học tiếp nhé!'
   };
   /* Hỏi Mentor qua Zoom (trang #/hoi-mentor, src/js/mentorq.js, src/js/views/mentor.js): mỗi ngày có các khung giờ trực, mỗi phòng Zoom một mentor.
-     Học viên có gói Mentor ghi câu hỏi rồi xếp hàng; ai xếp trước vào trước. Mentor bấm mời người kế tiếp ở trang quản trị › Điều hành Mentor.
+     Học viên có gói Mentor ghi câu hỏi rồi xếp hàng; ai xếp trước vào trước. Mentor bấm mời người kế tiếp ở trang quản trị › Điều hành buổi.
      Đến lượt mà không vào trong callSecs giây thì gọi lại, quá maxCalls lần thì chuyển người kế tiếp. Ngoài giờ trực thì nhắn câu hỏi cho Mentor.
      days: ngày trực trong tuần (1 = Thứ 2 … 6 = Thứ 7, 0 = Chủ nhật). Giờ dạng 09:00, giờ Việt Nam.
      Tên mentor không nhập ở đây: lấy theo phòng Zoom (tên cuộc họp, tên chủ phòng) khi đã nối máy chủ; chưa nối thì chỉ hiện tên phòng.
@@ -416,7 +416,7 @@
     ],
     days: [1, 2, 3, 4, 5, 6, 0],
     rooms: [
-      /* Mỗi phòng một Mentor. Phòng mở khi có Mentor bấm Bắt đầu ca trực ở admin › Điều hành Mentor (trong hay ngoài khung giờ đều được) */
+      /* Mỗi phòng một Mentor. Phòng mở khi có Mentor bấm Bắt đầu ca trực ở admin › Điều hành buổi (trong hay ngoài khung giờ đều được) */
       /* img: ảnh minh họa góc phải thẻ phòng (Mentor đeo tai nghe), xám khi chưa có Mentor trực; thay bằng ảnh thật của Mentor ở admin */
       { id: 'p1', name: 'Phòng 1', on: true, img: 'assets/mentor/mentor-1.png' },
       { id: 'p2', name: 'Phòng 2', on: true, img: 'assets/mentor/mentor-2.png' }

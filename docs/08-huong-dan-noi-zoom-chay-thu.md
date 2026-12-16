@@ -36,9 +36,9 @@ Mentor mở phòng ngay trong Cổng Mentor sau khi bấm Vào trực (xem phầ
 |---|---|
 | `ZOOM_SDK_KEY` | Client ID ở bước 1 |
 | `ZOOM_SDK_SECRET` | Client Secret ở bước 1 |
-| `MENTOR_KEY` | Mật khẩu Mentor anh tự đặt, ít nhất 8 ký tự. Mentor nhập 1 lần ở admin › Điều hành Mentor |
+| `MENTOR_KEY` | Mật khẩu Mentor anh tự đặt, ít nhất 8 ký tự. Mentor nhập 1 lần ở admin › Điều hành buổi |
 | `ROOM_p1` | `số phòng họp|mật mã|link mời` của Phòng 1, ví dụ `81234567890|abc123|https://us06web.zoom.us/j/81234567890?pwd=xxxx` |
-| `ROOM_p2` | Như trên, cho Phòng 2. Từ 15/12/2026 không cần dán tay: admin › Điều hành Mentor › **Nối phòng Zoom cho Phòng 2** (dán số phòng, mật mã, link), máy chủ tự lưu thuộc tính này |
+| `ROOM_p2` | Như trên, cho Phòng 2. Từ 15/12/2026 không cần dán tay: admin › Điều hành buổi › **Nối phòng Zoom cho Phòng 2** (dán số phòng, mật mã, link), máy chủ tự lưu thuộc tính này |
 
 3. Bấm **Lưu thuộc tính tập lệnh**.
 
@@ -72,13 +72,13 @@ Lưu ý:
 
 ## Bước 6. Bật trong admin app
 
-1. Mở admin app › Mentor › **Khung giờ & phòng Mentor**.
-2. Ô **Máy chủ chạy thử** đã điền sẵn link `/exec` của Sheet đăng ký (từ 15/12/2026), không cần dán. App chỉ dùng máy chủ khi máy chủ trả lời như máy chủ Hỏi Mentor (đã có mentor.gs và đã triển khai Phiên bản mới); chưa thì app vẫn chạy như bản demo và không gửi gì lên, nên điền sẵn trước không làm hỏng phần đăng ký. Mã phòng trong app là p1 (Phòng 1), p2 (Phòng 2), khớp với `ROOM_p1`, `ROOM_p2`. Muốn ép chạy bản demo thì gõ `demo` vào ô này. Mới đặt `ROOM_p1` thì học viên chỉ thấy Phòng 1; phòng nào chưa có `ROOM_...` sẽ tự ẩn, thêm vào Script Properties là hiện lại (không cần triển khai lại). Tên phòng hiện trong app là tên đặt trong admin (Phòng 1, Phòng 2); tên Mentor do Mentor nhập khi bắt đầu ca. Học viên đứng đầu hàng chỉ được mời vào phòng khi Mentor bấm **Mời người kế tiếp** ở admin › Điều hành Mentor, hoặc bật **Tự mời người kế tiếp** (`autoNext`) ở Khung giờ & phòng Mentor rồi mở lại trang Điều hành Mentor để gửi cài đặt lên máy chủ.
-3. Mở **Điều hành Mentor**, nhập **mật khẩu Mentor** (MENTOR_KEY), bấm **Lưu mật khẩu**. Thấy nhãn "Đã nối máy chủ" và "Zoom sẵn sàng" là xong. Cài đặt khung giờ, phòng và thời lượng lượt sẽ tự gửi lên máy chủ.
+1. Mở admin app › Mentor › **Khung giờ & phòng**.
+2. Ô **Máy chủ chạy thử** đã điền sẵn link `/exec` của Sheet đăng ký (từ 15/12/2026), không cần dán. App chỉ dùng máy chủ khi máy chủ trả lời như máy chủ Hỏi Mentor (đã có mentor.gs và đã triển khai Phiên bản mới); chưa thì app vẫn chạy như bản demo và không gửi gì lên, nên điền sẵn trước không làm hỏng phần đăng ký. Mã phòng trong app là p1 (Phòng 1), p2 (Phòng 2), khớp với `ROOM_p1`, `ROOM_p2`. Muốn ép chạy bản demo thì gõ `demo` vào ô này. Mới đặt `ROOM_p1` thì học viên chỉ thấy Phòng 1; phòng nào chưa có `ROOM_...` sẽ tự ẩn, thêm vào Script Properties là hiện lại (không cần triển khai lại). Tên phòng hiện trong app là tên đặt trong admin (Phòng 1, Phòng 2); tên Mentor do Mentor nhập khi bắt đầu ca. Học viên đứng đầu hàng chỉ được mời vào phòng khi Mentor bấm **Mời người kế tiếp** ở admin › Điều hành buổi, hoặc bật **Tự mời người kế tiếp** (`autoNext`) ở Mentor › Khung giờ & phòng rồi mở lại trang Điều hành buổi để gửi cài đặt lên máy chủ.
+3. Mở **Điều hành buổi**, nhập **mật khẩu Mentor** (MENTOR_KEY), bấm **Lưu mật khẩu**. Thấy nhãn "Đã nối máy chủ" và "Zoom sẵn sàng" là xong. Cài đặt khung giờ, phòng và thời lượng lượt sẽ tự gửi lên máy chủ.
 
 ## Bước 7 (tuỳ chọn). Mentor điều hành ngay trong trang, không cần app Zoom
 
-Để Mentor bắt đầu cuộc họp với vai chủ trì ngay trong admin › **Điều hành Mentor**, máy chủ cần lấy "ZAK" của chủ phòng qua một app Zoom loại **Server-to-Server OAuth** (khác app Meeting SDK ở Bước 1):
+Để Mentor bắt đầu cuộc họp với vai chủ trì ngay trong admin › **Điều hành buổi**, máy chủ cần lấy "ZAK" của chủ phòng qua một app Zoom loại **Server-to-Server OAuth** (khác app Meeting SDK ở Bước 1):
 
 1. Vào marketplace.zoom.us, đăng nhập tài khoản chủ phòng Zoom. Bấm **Phát triển › Xây dựng ứng dụng** (Develop › Build App), chọn **Server-to-Server OAuth**, đặt tên (vd. ITTs Mentor), bấm **Tạo**.
 2. Tab **Thông tin đăng nhập ứng dụng** (App Credentials): chép **Account ID**, **Client ID**, **Client Secret**.
@@ -97,7 +97,7 @@ Có app này thì app còn tự đọc tên cuộc họp làm tên phòng. Chưa
 
 ## Đổi tên phòng, tên Mentor
 
-- Tên phòng: admin › Khung giờ & phòng Mentor › Phòng › ô **Tên**, Lưu rồi Xuất bản.
+- Tên phòng: admin › Mentor › Khung giờ & phòng › Phòng › ô **Tên**, Lưu rồi Xuất bản.
 - Tên Mentor: tên tài khoản ở admin › Mentor › **Tài khoản Mentor**. Không ai trực thì app hiện tên phòng.
 
 ## Vào trực (từ 16/12/2026, không còn phân ca)
@@ -112,7 +112,7 @@ Có app này thì app còn tự đọc tên cuộc họp làm tên phòng. Chưa
 - **Phòng 2 phải nằm trong cùng tài khoản Zoom của trung tâm** (tài khoản có app Meeting SDK và app Server-to-Server). Phòng tạo ở tài khoản Zoom khác thì app Meeting SDK chưa duyệt không vào được, và trang Điều hành không lấy được vai chủ trì.
 - **Hai phòng chạy cùng lúc:** một người dùng Zoom chỉ chủ trì được 1 cuộc họp tại một thời điểm (gói Pro). Nên tạo Phòng 2 dưới **một người dùng khác có giấy phép (Licensed) trong cùng tài khoản** (Zoom › Quản lý người dùng › Thêm người dùng), rồi người đó tạo cuộc họp. Máy chủ tự lấy vai chủ trì theo chủ của từng cuộc họp. Gói Business trở lên có thể bật cho 1 người chủ trì 2 cuộc họp cùng lúc thay cho cách này.
 - Cài đặt cuộc họp giống Phòng 1: định kỳ, không cố định giờ; có mật mã; bật Phòng chờ; cho phép vào trước chủ phòng: tắt.
-- Có số phòng, mật mã, link thì vào admin › Điều hành Mentor, bấm **Nối phòng Zoom cho Phòng 2**, dán vào, Lưu. Học viên thấy phòng ngay. Phòng không thuộc tài khoản trung tâm thì trang báo ngay khi lưu.
+- Có số phòng, mật mã, link thì vào admin › Điều hành buổi, bấm **Nối phòng Zoom cho Phòng 2**, dán vào, Lưu. Học viên thấy phòng ngay. Phòng không thuộc tài khoản trung tâm thì trang báo ngay khi lưu.
 
 ## Tự cập nhật mã Apps Script (không phải dán tay)
 
@@ -132,7 +132,7 @@ Chưa có đủ 2 secret thì Action tự bỏ qua, không báo lỗi. Đăng nh
 ## Thử một vòng
 
 1. Trên máy tính, mở app (trang GitHub), vào **Hỏi Mentor** khi đã có Mentor vào trực, ghi câu hỏi rồi bấm **Xếp hàng**.
-2. Ở máy Mentor, Cổng Mentor (hoặc admin › Điều hành Mentor): bấm **Vào trực**. Khi học viên vào hàng, app đổ chuông và tự mở phòng Mentor; phòng mở xong thì bấm **Mời người kế tiếp**.
+2. Ở máy Mentor, Cổng Mentor (hoặc admin › Điều hành buổi): bấm **Vào trực**. Khi học viên vào hàng, app đổ chuông và tự mở phòng Mentor; phòng mở xong thì bấm **Mời người kế tiếp**.
 3. App học viên đổ chuông, bấm **Vào phòng Mentor**: khung video hiện ngay trong trang, cả máy tính lẫn điện thoại. App không bao giờ mở link Zoom hay app Zoom ngoài.
 4. Xong lượt, bấm **Rời phòng** hoặc **Xong lượt**. Trong admin, bảng **Lượt đã gặp và cộng bù** có dòng của lượt này. Thử bấm **Cộng bù**, rồi xem app học viên có hiện buổi được cộng lại không.
 5. Mở Google Sheet: các tab `Mentor hang cho`, `Mentor cau hoi`, `Mentor cong bu` có dữ liệu.
@@ -163,8 +163,8 @@ Nên thử trên trang GitHub của app. Khung Zoom có thể không chạy bên
 
 ## Tạo tài khoản Cổng Mentor cho giáo viên
 
-1. Vào admin › Điều hành Mentor, nhập mật khẩu quản trị Mentor (MENTOR_KEY) ở ô máy chủ (một lần trên máy đó).
+1. Vào admin › Điều hành buổi, nhập mật khẩu quản trị Mentor (MENTOR_KEY) ở ô máy chủ (một lần trên máy đó).
 2. Mở admin › Mentor › **Tài khoản Mentor**. Lần đầu đã điền sẵn Thầy Danh và Thầy Tín; sửa tên nếu cần. Không còn phân ca, phân phòng.
 3. Bấm **Tạo mã đăng nhập** ở từng thầy: app lưu lên máy chủ và hiện mã kèm link cổng `https://mittomap.github.io/ITTs-Appweb/mentor.html`. Bấm Chép rồi gửi riêng cho từng thầy (Zalo, email). Máy chủ chỉ giữ bản mã hóa nên không xem lại mã được; quên mã thì tạo mã mới, mã cũ hết dùng ngay.
-4. Thầy mở link, nhập mã, bấm **Vào trực**: app tự xếp vào phòng còn trống (Phòng 1 trước, rồi Phòng 2). Các phòng đều có người thì báo đầy, không cho vào. Quản trị có nút **Kết thúc phòng** ở trang Điều hành Mentor. Mentor không cần mật khẩu quản trị và không thấy mật mã Zoom.
+4. Thầy mở link, nhập mã, bấm **Vào trực**: app tự xếp vào phòng còn trống (Phòng 1 trước, rồi Phòng 2). Các phòng đều có người thì báo đầy, không cho vào. Quản trị có nút **Kết thúc phòng** ở trang Điều hành buổi. Mentor không cần mật khẩu quản trị và không thấy mật mã Zoom.
 5. Thầy nghỉ: bật **Tạm khóa** rồi Lưu thay đổi, mã của thầy hết dùng.
