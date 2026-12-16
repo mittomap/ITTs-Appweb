@@ -153,12 +153,13 @@ Nên thử trên trang GitHub của app. Khung Zoom có thể không chạy bên
 - Chưa có đăng nhập. Học viên được nhận diện bằng mã ngẫu nhiên lưu trong trình duyệt, nên đổi máy hoặc xóa dữ liệu trình duyệt sẽ không thấy câu hỏi cũ. Gói Mentor, số buổi và lượt hỏi thử vẫn do app trên máy học viên tính.
 - Tệp đính kèm chỉ lưu tên tệp, chưa lưu file.
 - App hỏi máy chủ 4 giây một lần khi học viên ở trang Hỏi Mentor hoặc đang trong hàng, 30 giây một lần ở trang khác. Đủ cho vài chục học viên chạy thử. Nếu đông hơn, Apps Script có thể chậm.
+- Phòng chờ Zoom: khi Mentor mở Zoom vai chủ trì, máy chủ thử tắt phòng chờ của cuộc họp qua Zoom API (cần quyền `meeting:write:meeting:admin` trong app Server-to-Server OAuth). Không tắt được thì trang Mentor nhắc bỏ tích Waiting Room của phòng trên zoom.us. App tự canh người lạ: ai trong Zoom không khớp lượt nào bị mời ra sau 20 giây (tắt ở cài đặt `autoKick`).
 - Đếm lượt dựa vào app: trên máy tính, Zoom trong trang báo đã vào hoặc đã rời phòng. Trên điện thoại, app tính lúc học viên mở app Zoom, còn Mentor bấm Xong lượt khi xong. Zoom không gửi được sự kiện vào/ra về Apps Script (Zoom chưa xác thực được địa chỉ Apps Script), nên bản chính thức trên Vercel sẽ nhận sự kiện này trực tiếp từ Zoom.
 
 ## Tạo tài khoản Cổng Mentor cho giáo viên
 
 1. Vào admin › Điều hành Mentor, nhập mật khẩu quản trị Mentor (MENTOR_KEY) ở ô máy chủ (một lần trên máy đó).
-2. Mở admin › Mentor › **Mentor & phân ca**. Lần đầu đã điền sẵn Thầy Danh (Phòng 1) và Thầy Tín (Phòng 2); sửa tên, phòng, thêm ca trong tuần nếu cần.
+2. Mở admin › Mentor › **Tài khoản Mentor**. Lần đầu đã điền sẵn Thầy Danh và Thầy Tín; sửa tên nếu cần. Không còn phân ca, phân phòng.
 3. Bấm **Tạo mã đăng nhập** ở từng thầy: app lưu lên máy chủ và hiện mã kèm link cổng `https://mittomap.github.io/ITTs-Appweb/mentor.html`. Bấm Chép rồi gửi riêng cho từng thầy (Zalo, email). Máy chủ chỉ giữ bản mã hóa nên không xem lại mã được; quên mã thì tạo mã mới, mã cũ hết dùng ngay.
-4. Thầy mở link, nhập mã, vào **Tổng quan** bấm Bắt đầu ca (hoặc ở Điều hành buổi). Mentor không cần mật khẩu quản trị và không thấy mật mã Zoom.
+4. Thầy mở link, nhập mã, bấm **Vào trực**: app tự xếp vào phòng còn trống (Phòng 1 trước, rồi Phòng 2). Các phòng đều có người thì báo đầy, không cho vào. Quản trị có nút **Kết thúc phòng** ở trang Điều hành Mentor. Mentor không cần mật khẩu quản trị và không thấy mật mã Zoom.
 5. Thầy nghỉ: bật **Tạm khóa** rồi Lưu thay đổi, mã của thầy hết dùng.

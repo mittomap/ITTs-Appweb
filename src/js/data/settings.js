@@ -6,6 +6,8 @@
     unlockPct: 90, /* % số hoạt động đúng để mở phần sau và buổi sau */
     hearts: 5, /* số tim mỗi phần học */
     dailyGoal: 50, /* mục tiêu XP mỗi ngày mặc định của học viên mới */
+    typeMin: 5, /* Điểm mạnh, yếu theo dạng câu: cần ít nhất bấy nhiêu câu mới đánh giá (ít hơn ghi Chưa đủ dữ liệu) */
+    typeRecent: 20, /* ... và chỉ tính bấy nhiêu câu gần nhất của mỗi dạng, để thấy tiến bộ */
     goalOptions: [30, 50, 100, 150], /* lựa chọn mục tiêu XP trong Hồ sơ */
     planMins: [30, 45, 60, 90, 120], /* lựa chọn số phút học mỗi ngày trong Lộ trình */
     streakShields: 1, /* lượt giữ chuỗi tặng sẵn cho học viên mới */
@@ -81,7 +83,7 @@
   A.MQ_TEXT = [
     ['eyebrow', 'Trang: dòng nhỏ trên tiêu đề', 'Mentor trực tuyến qua Zoom'],
     ['title', 'Trang: tiêu đề', 'Hỏi Mentor'],
-    ['pkTitle', 'Trang: tiêu đề phần gói Mentor của học viên', 'Gói Mentor của bạn'],
+    ['pkTitle', 'Trang: tiêu đề phần gói Mentor của học viên', 'Gói Mentor:'],
     ['pkBuy', 'Trang: nút mua thêm gói Mentor', 'Mua thêm'],
     ['liveTitle', 'Trang: tiêu đề khu phòng và hàng chờ', 'Phòng Mentor lúc này'],
     ['stPaused', 'Giờ trực: nhãn khi tạm dừng', 'Tạm dừng'],
@@ -170,9 +172,12 @@
     ['doneOk', 'Popup khi Mentor kết thúc lượt: nút', 'Đã hiểu'],
     ['hTip', 'Các lượt của bạn: tiêu đề lời dặn và tài liệu Mentor gửi ({who})', '{who} dặn bạn'],
     ['tipNew', 'Thông báo nhỏ khi Mentor vừa gửi lời dặn hoặc tài liệu ({who})', '{who} vừa gửi lời dặn cho bạn, xem ở trang Hỏi Mentor'],
+    ['hwNew', 'Thông báo nhỏ khi Mentor vừa giao bài luyện ({who}, {dang} = dạng câu)', '{who} vừa giao bài luyện {dang}, làm ở trang Luyện tập'],
+    ['hwLabel', 'Lịch sử lượt: nhãn bài luyện Mentor giao', 'Bài luyện Mentor giao'],
     ['sayCall', 'Đọc thành tiếng cho học viên khi tới lượt ({name}, {room})', 'Chào bạn, đã tới lượt bạn gặp Mentor. Bạn bấm Vào phòng nhé.'],
     ['sayNew', 'Báo Mentor (chữ và đọc) khi có học viên mới vào hàng chờ ({name})', 'Có học viên mới vào hàng chờ: {name}'],
-    ['sayIn', 'Báo Mentor (chữ và đọc) khi học viên được tự cho vào phòng ({name})', '{name} đã vào phòng'],
+    ['sayKick', 'Báo Mentor khi app tự mời người lạ ra khỏi phòng Zoom ({name})', 'Đã mời {name} ra khỏi phòng vì không khớp học viên đang tới lượt'],
+    ['sayIn', 'Báo Mentor (chữ và đọc) khi học viên vào phòng ({name})', '{name} đã vào phòng'],
     ['sayOdd', 'Báo Mentor (chữ và đọc) khi có người không có trong hàng chờ ở phòng chờ Zoom ({name})', 'Chú ý: {name} không có trong hàng chờ, đang ở phòng chờ Zoom'],
     ['nNoCall', 'Lỡ lượt: gọi không vào · {n} lần', 'Mentor đã gọi {n} lần mà bạn chưa vào phòng, nên lượt đã chuyển cho người kế tiếp. Khi sẵn sàng, bạn xếp hàng lại nhé.'],
     ['nSkip', 'Lỡ lượt: Mentor bỏ lượt', 'Mentor đã bỏ lượt này khỏi hàng chờ. Khi sẵn sàng, bạn xếp hàng lại nhé.'],
@@ -180,6 +185,7 @@
     ['wPos', 'Đang chờ: chữ trên số thứ tự', 'Bạn đứng thứ'],
     ['wEst', 'Đang chờ: giờ dự kiến · {time}, {n} phút', 'Dự kiến vào phòng khoảng {time}, còn chừng {n} phút'],
     ['wSoon', 'Đang chờ: sắp tới lượt', 'Sắp tới lượt bạn'],
+    ['wBack', 'Đang chờ lại sau khi thầy mất kết nối giữa lượt', 'Bạn được giữ chỗ đầu hàng và giữ nguyên thời gian còn lại của lượt trước.'],
     ['wHow', 'Đang chờ: cách báo đến lượt · {s} giây, {n} lần', 'Bạn cứ học tiếp ở trang khác. Đến lượt, app hiện hộp báo lớn trên mọi trang, đổ chuông và nháy tiêu đề tab. Bạn có {s} giây để bấm Vào phòng, Mentor gọi tối đa {n} lần.'],
     ['wLate', 'Đang chờ: có thể hết ca · {time}', 'Có thể hết ca ({time}) trước khi tới lượt bạn. Khi đó câu hỏi tự chuyển thành tin nhắn hỏi Mentor, Mentor trả lời {next}.'],
     ['wRoom', 'Đang chờ: phòng đã chọn · {room}', 'Phòng: {room}'],
@@ -202,6 +208,11 @@
     ['cOpening', 'Nút vào phòng khi đang mở', 'Đang mở phòng Zoom…'],
     ['qSent', 'Thẻ câu hỏi đã gửi: dòng nhỏ', 'Câu hỏi bạn đã gửi'],
     ['tEntering', 'Đồng hồ lượt: đang vào', 'Đang vào phòng…'],
+    ['tPauseM', 'Đồng hồ lượt: thầy đang mất kết nối ({s} = thời gian còn lại)', 'Thầy đang kết nối lại, thời gian của bạn được giữ nguyên (còn {s})'],
+    ['tPauseS', 'Đồng hồ lượt: học viên chưa ở trong phòng ({s} = thời gian còn lại)', 'Đồng hồ tạm dừng khi bạn chưa ở trong phòng (còn {s})'],
+    ['backTitle', 'Thầy mất kết nối lâu: tiêu đề hộp báo', 'Bạn được giữ chỗ đầu hàng'],
+    ['backText', 'Thầy mất kết nối lâu hoặc phòng đóng giữa lượt: nội dung hộp báo', 'Thầy vừa mất kết nối nên lượt của bạn tạm dừng. Bạn được giữ chỗ đầu hàng và giữ nguyên thời gian còn lại, app sẽ mời bạn vào phòng trống kế tiếp. Không trừ thêm buổi.'],
+    ['backOk', 'Thầy mất kết nối lâu: nút đóng hộp báo', 'Đã hiểu'],
     ['tHeld', 'Đồng hồ lượt: học viên đang ở phòng chờ Zoom, Mentor chưa cho vào', 'Đang chờ Mentor cho vào'],
     ['zHeld', 'Khung Zoom: lời nhắn khi học viên đang ở phòng chờ', 'Mentor sẽ cho bạn vào phòng trong giây lát. Giữ trang này mở nhé, thời gian lượt chỉ bắt đầu tính khi bạn đã vào phòng.'],
     ['tLeft', 'Đồng hồ lượt: còn lại · {s}', 'Còn {s}'],
@@ -395,9 +406,10 @@
     docLib: [{ t: 'Sổ tay hướng dẫn học trên app', u: 'https://mittomap.github.io/ITTs-Appweb/huong-dan/' }],
     issueKinds: ['Zoom lỗi', 'Mạng, thiết bị', 'Học viên', 'Hàng chờ, app', 'Khác'],
     portalUrl: 'https://mittomap.github.io/ITTs-Appweb/mentor.html',
-    /* Danh sách Mentor gợi ý khi máy chủ chưa có ai (anh phân 16/12/2026). admin › Mentor & phân ca điền sẵn, anh tạo mã rồi Lưu */
+    /* Danh sách Mentor gợi ý khi máy chủ chưa có ai (anh phân 16/12/2026). admin › Tài khoản Mentor điền sẵn, anh tạo mã rồi Lưu */
     team: [{ name: 'Thầy Danh', rooms: ['p1'] }, { name: 'Thầy Tín', rooms: ['p2'] }],
     speak: true, /* đọc thành tiếng các thông báo (giọng tiếng Việt của trình duyệt) */
+    autoKick: true, /* người trong Zoom không khớp học viên đang tới lượt quá 20 giây thì trang Điều hành tự mời ra */
     autoAdmit: true, /* học viên đang tới lượt vào phòng chờ Zoom thì trang Điều hành tự cho vào */
     askSkill: false, /* bật thì học viên chọn kỹ năng khi hỏi; mặc định tắt cho gọn */
     skills: ['Viết', 'Nói', 'Đọc', 'Nghe', 'Ngữ pháp, từ vựng', 'Lộ trình, cách học'],
@@ -440,6 +452,21 @@
   /* Chữ trên giao diện: lời chào Trang chủ, nhãn gói nên chọn (trang mua, gia hạn) */
   A.UI_TEXT = {
     heroTitle: 'Hôm nay học gì? Bấm vào là đi',
+    wkTitle: 'Điểm mạnh, yếu theo dạng câu',
+    wkHint: 'Tính trên tối đa {n} câu gần nhất mỗi dạng, từ {min} câu trở lên mới đánh giá. Bấm một dạng để luyện riêng.',
+    wkEmpty: 'Làm vài bài Luyện tập để xem dạng nào bạn mạnh, dạng nào cần luyện thêm.',
+    wkCount: 'đúng {r}/{n} câu',
+    wkFew: 'Mới {n} câu, chưa đủ để đánh giá',
+    wkNone: 'Chưa làm câu nào',
+    wkTip: 'Nên luyện thêm: {dang}',
+    wkTry: 'Bạn chưa làm đủ câu dạng {dang}, thử luyện vài câu nhé.',
+    hwTitle: 'Bài Mentor giao',
+    hwItem: '{dang} · {n} câu',
+    hwBadge: '{n} bài Mentor giao chưa làm',
+    hwDue: 'Hạn {ngay}',
+    hwGo: 'Làm bài',
+    hwDone: 'Đã làm: đúng {r}/{n} câu',
+    hwRedo: 'Làm lại',
     heroNote: 'Mỗi buổi chừng {phut} phút, từng phần ngắn đi lần lượt.', /* {phut}: số phút một buổi của khóa đang học */
     lessonLoading: 'Đang mở bài học…',
     lessonLoadFail: 'Chưa tải được bài học. Kiểm tra mạng rồi thử lại.',

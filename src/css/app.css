@@ -1357,6 +1357,9 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .wk-bar i{display:block;height:100%;border-radius:999px;background:var(--line2)}
 .wk-bar i.hi{background:#22C55E}.wk-bar i.mid{background:#F59E0B}.wk-bar i.lo{background:#F97316}
 .wk-hint{margin:8px 0 0;font-size:13.5px}
+.wk-note{margin:2px 0 8px;font-size:12.5px}
+.wk-bar i.few{background:repeating-linear-gradient(45deg,var(--line2) 0 4px,var(--soft) 4px 8px)}
+.wk-row.few b{font-weight:600}
 .tag.mode-l{background:#EAF2FF;color:#1D4ED8;border:1px solid #CFE0FB}
 [data-theme=dark] .tag.mode-l{background:color-mix(in srgb,#3B82F6 18%,var(--card));color:#93C5FD;border-color:color-mix(in srgb,#3B82F6 35%,var(--card))}
 .tc-acts{display:flex;gap:8px}
@@ -2706,6 +2709,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-use{font-size:14px;flex:1;min-width:200px}
 .mq-err{color:var(--bad);font-size:14px;font-weight:600}
 .mq-warn{display:flex;gap:8px;align-items:flex-start;padding:10px 14px;border-radius:12px;background:var(--ambT);color:var(--amb);font-size:14px;font-weight:600}
+.mq-warn.ok{background:var(--grnT, #E7F6EC);color:var(--grn, #15803d)}
 .mq-warn svg,.mq-note-ok svg{flex:none;margin-top:2px}
 .mq-note-ok{display:flex;gap:8px;align-items:flex-start;font-size:14px}
 .mq-pos{display:flex;gap:18px;align-items:center}
@@ -2722,6 +2726,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-z-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;padding:2px 4px}
 .mq-z-t{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#2A2E37;font-weight:700;font-variant-numeric:tabular-nums}
 .mq-z-t.warn{background:#7A4A00;color:#FFE2A8}
+.mq-z-t.pause{background:#1E3A5F;color:#CFE3FF;font-weight:600}
 .mq-z-stage{position:relative;display:grid;place-items:center;min-height:300px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#2B303A,#1B1E24)}
 .mq-z-tile{display:flex;flex-direction:column;align-items:center;gap:10px}
 .mq-z-tile small{font-size:13px;color:#C9CDD6}
@@ -2833,13 +2838,15 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .le-up{align-self:flex-start;cursor:pointer}
 #adm-fab.adm-fab-1 [data-lepick]{border-left:0!important;padding-left:16px!important}
 /* Hỏi Mentor: gói của học viên là số liệu không viền trong khối đầu trang, khác hẳn thẻ phòng (có viền, nằm trong thẻ Phòng Mentor lúc này) */
-.mq-pk{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
-.mq-pk-h{justify-content:space-between;align-items:center}
-.mq-pk-h h3{font-size:15px;margin:0}
-.mq-pk .mq-lims{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 28px}
-.mq-pk .lim{background:none;border:0;padding:0;border-radius:0}
-.mq-pk .lim-ic{background:var(--soft2)}
-@media (max-width:640px){.mq-pk .mq-lims{grid-template-columns:1fr;gap:12px}.mq-pk .lim-ic{display:grid}}
+.mq-pk{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px}
+.mq-pk-l{color:var(--faint);font-weight:600}
+.mq-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mq-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--soft2);color:var(--ink);line-height:1.4}
+.mq-chip b{font-weight:600}
+.mq-chip.warn b{color:#8A4B00}[data-theme=dark] .mq-chip.warn b{color:var(--amb)}
+.mq-chip .lim-act{margin:0 0 0 4px;padding:2px 10px;min-height:0;font-size:12px}
+.mq-pk-buy{margin-left:auto;background:none;border:0;padding:2px 0;color:var(--red, #d81f26);font:inherit;font-weight:600;cursor:pointer}
+.mq-pk-buy:hover{text-decoration:underline}
 /* Hỏi Mentor: khối Phòng Mentor lúc này kiểu thẻ Mentor (ảnh chữ cái, chấm trực tiếp, số liệu, nút xếp hàng) */
 .mq-live-h{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
 .mq-live-h h2{margin:0}
@@ -2888,9 +2895,25 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-live-f{font-size:13px;margin:0;display:flex;align-items:center;gap:6px}
 @media (max-width:640px){.mq-live .mq-rooms{grid-template-columns:1fr}.mq-rc{padding:14px}.mq-qc-n b{font-size:30px}}
 .mq-rc-st{align-self:flex-start;font-size:12px;padding:3px 10px;margin-top:-4px}
+/* Bài Mentor giao (Luyện tập, Hỏi Mentor) */
+.mhw{border-left:4px solid var(--red, #E11D2E)}
+.mhw-l{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mhw-i{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:var(--soft2)}
+.mhw-i small{display:block;font-size:12px}
+.mhw-i p{margin:4px 0 0;font-size:13px}
+.mhw-i .btn{flex:none}
+.mhw-i.done{opacity:.85}
+.mhw-res{color:var(--grnI, #15803d)}
+.mq-hw .btn{margin-left:6px;vertical-align:middle}
+@media (max-width:560px){.mhw-i{flex-direction:column;align-items:stretch}.mhw-i .btn{justify-content:center}}
 /* Phòng chờ Zoom: lớp phủ của app thay chữ gốc của Zoom, đồng hồ lượt chưa chạy */
 .mq-zslot{position:relative}
 .mq-zheld{position:absolute;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:#0E0F12;color:#fff}
 .mq-zheld p{max-width:420px;margin:0;font-size:15px;line-height:1.55;color:rgba(255,255,255,.86)}
 .mq-zheld-sp{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;animation:mqzsp 1s linear infinite}
 @keyframes mqzsp{to{transform:rotate(360deg)}}
+/* Số đỏ trên menu (bài Mentor giao chưa làm), cùng kiểu số đỏ trên menu admin */
+.nav-a,.tabbar a{position:relative}
+.nav-n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:11.5px;font-weight:700;font-style:normal;display:inline-grid;place-items:center;margin-left:auto}
+.tabbar .nav-n{position:absolute;top:2px;left:calc(50% + 6px);margin:0;min-width:18px;height:18px;font-size:11px;padding:0 5px}
+@media (max-width:1023px){.side .nav-n{position:absolute;top:4px;right:2px;margin:0;min-width:18px;height:18px;padding:0 5px}}

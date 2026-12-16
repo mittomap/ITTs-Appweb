@@ -148,3 +148,8 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 - **Lưu và xuất bản thẳng lên máy chủ:** hiện bản nháp nằm trong trình duyệt, xuất bản bằng file (`content-data.js` của app, `src/noi-dung.json` của web). Đã tính phương án xuất bản qua Apps Script + GitHub token nhưng anh quyết định giữ cách xuất bản bằng file (15/12/2026); để lại cho backend thật.
 - **Chữ & ảnh sửa trên app (`UI_EDITS`):** thay theo chữ nguyên văn của từng đoạn chữ. Khi dev đổi chữ gốc trong code, rà mục này trong admin và xóa dòng không còn tác dụng. Ảnh tải lên lưu dạng data URL trong file nội dung: khi có máy chủ, chuyển sang kho ảnh và lưu link.
 
+
+## Mentor qua Zoom: việc dev còn phải làm (16/12/2026)
+
+- Thêm quyền `meeting:write:meeting:admin` cho app Server-to-Server OAuth để máy chủ tự tắt phòng chờ Zoom. Chưa có thì quản trị bỏ tích Waiting Room từng phòng trên zoom.us.
+- Bản chính thức: nhận sự kiện vào/ra phòng từ Zoom webhook để đồng hồ lượt chính xác cả khi học viên dùng app Zoom trên điện thoại (hiện dùng nhịp trang học viên, cửa sổ 2 phút).
