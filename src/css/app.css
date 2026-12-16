@@ -2756,7 +2756,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-hmore{display:flex;justify-content:center;align-items:center;gap:12px}
 .mq-h .row{justify-content:flex-start;gap:6px;flex-wrap:wrap}
 .mq-h p{white-space:pre-line;font-size:15px}
-.mq-ans{align-self:stretch;padding:10px 14px;border-left:3px solid var(--grn);background:var(--grnT);border-radius:0 10px 10px 0;display:flex;flex-direction:column;gap:4px}
+.mq-ans{align-self:stretch;padding:10px 14px;background:var(--grnT);border-radius:10px;display:flex;flex-direction:column;gap:4px}
 .mq-ans b{color:var(--grnI);font-size:13px}
 .mq-docs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
 .mq-docs a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--grnI)}
@@ -2785,7 +2785,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 @media (max-width:480px){.ask-btn .ask-l{display:none}.ask-btn .ask-s{display:inline}}
 .rl-acts .ask-btn{flex:none}
 /* Ngữ cảnh câu hỏi gửi từ bài học (app và admin dùng chung) */
-.mq-ctx{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-left:3px solid var(--red);background:var(--soft2);border-radius:0 10px 10px 0;font-size:14px;color:var(--ink2);align-self:stretch}
+.mq-ctx{display:flex;flex-direction:column;gap:2px;padding:8px 12px;background:var(--soft2);border-radius:10px;font-size:14px;color:var(--ink2);align-self:stretch}
 .mq-ctx>b{font-size:13px;color:var(--mute)}
 .mq-ctx span b{color:var(--ink)}
 .dlg-mqa{width:min(540px,100%)}
@@ -2902,7 +2902,6 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 @media (max-width:640px){.mq-live .mq-rooms{grid-template-columns:1fr}.mq-rc{padding:14px}.mq-qc-n b{font-size:30px}}
 .mq-rc-st{align-self:flex-start;font-size:12px;padding:3px 10px;margin-top:-4px}
 /* Bài Mentor giao (Luyện tập, Hỏi Mentor) */
-.mhw{border-left:4px solid var(--red, #E11D2E)}
 .mhw-l{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .mhw-i{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:var(--soft2)}
 .mhw-i small{display:block;font-size:12px}
@@ -2924,12 +2923,12 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .tabbar .nav-n{position:absolute;top:2px;left:calc(50% + 6px);margin:0;min-width:18px;height:18px;font-size:11px;padding:0 5px}
 @media (max-width:1023px){.side .nav-n{position:absolute;top:4px;right:2px;margin:0;min-width:18px;height:18px;padding:0 5px}}
 .mq-qc-h{font-size:13px;line-height:1.4;margin:0}
-/* Thẻ phòng: phòng có Mentor (viền xanh, nền xanh rất nhạt, hình đầy màu) khác hẳn phòng chưa có Mentor (nền xám, chữ mờ, hình xám) (16/12/2026) */
-.mq-rc.on{border:1.5px solid color-mix(in srgb,var(--grn) 45%,transparent);background:linear-gradient(180deg,var(--grnT) 0,var(--card) 75%)}
-.mq-rc.on:hover{border-color:var(--grn);box-shadow:0 4px 14px rgba(30,158,87,.12)}
-.mq-rc.on .mq-rc-pic{background:radial-gradient(circle at 50% 40%,#fff 0,var(--grnT) 78%);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--grn) 35%,transparent)}
+/* Thẻ phòng: phòng có Mentor (nền xanh rất nhạt, chấm xanh, hình đầy màu) khác phòng chưa có Mentor (nền xám, chữ mờ, hình xám). Không dùng viền màu (anh không thích), viền giữ màu --line như mọi thẻ (16/12/2026) */
+.mq-rc.on{background:linear-gradient(180deg,var(--grnT) 0,var(--card) 75%)}
+.mq-rc.on:hover{box-shadow:0 4px 14px rgba(18,21,28,.08)}
+.mq-rc.on .mq-rc-pic{background:radial-gradient(circle at 50% 40%,#fff 0,var(--grnT) 78%)}
 .mq-rc.on .mq-rc-m div{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
-.mq-rc:not(.on):not(.mq-qc){background:var(--soft2);border-style:dashed;box-shadow:none}
+.mq-rc:not(.on):not(.mq-qc){background:var(--soft2);box-shadow:none}
 .mq-rc:not(.on):not(.mq-qc) .mq-rc-id b,.mq-rc:not(.on):not(.mq-qc) .mq-rc-av{color:var(--mute)}
 .mq-rc:not(.on):not(.mq-qc) .mq-rc-off{color:var(--faint,var(--mute))}
 .mq-qc{background:var(--card);border-style:solid}
@@ -3008,3 +3007,9 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .pg-odds{display:flex;align-items:center}.pg-odds>.pl-odds{flex:1}
 @media (max-width:640px){.pg-odds{padding:14px}.pg-odds .pl-odds{grid-template-columns:76px minmax(0,1fr);gap:12px}.pg-odds .pl-count{width:76px;height:76px}.pg-odds .pl-pct b{font-size:22px}.pg-odds .pl-count small{font-size:12px;margin-top:2px}.pg-odds .pl-count small br{display:none}}
 .pr-filters{display:flex;flex-direction:column;gap:10px}
+/* Phòng có Mentor đang trực: hiệu ứng "đang trực tuyến" nhẹ và chậm thay cho viền màu (anh không thích viền màu, 16/12/2026). Vầng sáng xanh quanh thẻ thở chậm và chấm xanh ở ảnh chữ cái tỏa sóng (dùng lại mqpulse); chỉ 2 hiệu ứng, không thêm. Phòng chưa có Mentor không có hiệu ứng. Máy bật giảm chuyển động thì tắt hết (quy tắc chung đầu file) */
+@keyframes mqGlow{0%,100%{box-shadow:0 1px 2px rgba(18,21,28,.04),0 0 0 0 rgba(30,158,87,0)}50%{box-shadow:0 1px 2px rgba(18,21,28,.04),0 0 10px 3px rgba(30,158,87,.28)}}
+.mq-rc.on{animation:mqGlow 3.2s ease-in-out infinite}
+.mq-rc.on .mq-rc-av.live::after{animation:mqpulse 2s ease-out infinite}
+.pg-two>:only-child{grid-column:1/-1}
+.daily .daily-t .eyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

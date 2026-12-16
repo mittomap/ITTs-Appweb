@@ -38,9 +38,12 @@
   const isDone = (t) => t.manual ? !!P().tick[t.key] : t.done();
 
   /* Thứ tự đề luyện: kỹ năng yếu trước (xoay vòng các kỹ năng), trong mỗi kỹ năng ưu tiên độ khó gần mục tiêu */
+  /* Lộ trình theo khóa của chính học viên (buổi của khóa đang học); đề VSTEP chỉ xếp khi học viên có VSTEP (A.myExams) */
+  const MS = () => { const my = A.myCourse(); return my ? A.sessionsOf(my) : A.sessionsOf(A.MAIN_COURSE).slice(0, Math.max(0, A.rule('trialSes'))); }; /* chưa mua khóa: chỉ các buổi học thử */
+  const vOn = () => A.myExams(['VSTEP', 'APTIS']).includes('VSTEP');
   function practiceOrder() {
     const tn = { B1: 1, B2: 2, C1: 3 }[prof().target] || 2, tests = store.get().tests;
-    const pool = A.PRACTICE.filter((T) => (A.isV35(T) || (A.examOf(T) === 'VSTEP' && A.courseOfT(T) !== 'vstep-a2')) && !tested(T.id) && !(tn === 1 && A.diff(T.level).n === 3));
+    const pool = !vOn() ? [] : A.PRACTICE.filter((T) => (A.isV35(T) || (A.examOf(T) === 'VSTEP' && A.courseOfT(T) !== 'vstep-a2')) && !tested(T.id) && !(tn === 1 && A.diff(T.level).n === 3));
     const sc = (k) => { const L = tests.filter((t) => t.skill === k && t.score10 != null); return L.length ? L.reduce((s, t) => s + t.score10, 0) / L.length : 5.5; };
     const skills = Object.keys(A.skillMeta).sort((a, b) => sc(a) - sc(b));
     const by = skills.map((k) => pool.filter((T) => T.skill === k).sort((x, y) => Math.abs(A.diff(x.level).n - tn) - Math.abs(A.diff(y.level).n - tn) || A.diff(x.level).n - A.diff(y.level).n));
@@ -53,15 +56,15 @@
     const pl = P(), exam = parse(prof().examDate), days = [];
     for (let d = new Date(start); d < exam; d = addD(d, 1)) if (pl.wd.includes(d.getDay())) days.push(new Date(d));
     const q = [];
-    const ses = A.VSTEP_SESSIONS.filter((s) => !A.sessionStats(s).done);
+    const ses = MS().filter((s) => !A.sessionStats(s).done);
     ses.forEach((s, i) => q.push({ key: 's:' + s.id, f: ses.length > 1 ? Math.min(i / (ses.length - 1) * 0.55, i * 2 / Math.max(1, days.length)) : 0 }));
     const pr = practiceOrder();
     pr.forEach((T, i) => q.push({ key: 'p:' + T.id, f: 0.1 + (pr.length > 1 ? i / (pr.length - 1) : 0) * 0.72 }));
-    const mk = A.MOCKS.filter((T) => !T.secs && !tested(T.id));
+    const mk = vOn() ? A.MOCKS.filter((T) => !T.secs && !tested(T.id)) : [];
     mk.forEach((T, i) => { const f = mk.length > 1 ? 0.5 + i / (mk.length - 1) * 0.45 : 0.9; q.push({ key: 'm1:' + T.id, f }); q.push({ key: 'm2:' + T.id, f: f + 1e-6 }); });
     const queue = q.filter((x) => !(skip && skip.includes(x.key))).map((x) => Object.assign(x, { t: task(x.key) })).filter((x) => x.t && !x.t.done()).sort((a, b) => a.f - b.f);
     const last = days[days.length - 1], rest = days.length >= 4 && last && A.dayKey(addD(last, 1)) === prof().examDate ? days.pop() : null;
-    const out = days.map((d) => ({ d, keys: ['q'], used: 5 })), N = out.length, cap = Math.max(20, pl.mins);
+    const Q = vOn() ? ['q'] : [], out = days.map((d) => ({ d, keys: Q.slice(), used: Q.length * 5 })), N = out.length, cap = Math.max(20, pl.mins);
     let di = 0; const over = [];
     queue.forEach((x) => {
       di = Math.max(di, Math.min(N - 1, Math.floor(x.f * N)));
@@ -70,17 +73,17 @@
       out[di].keys.push(x.key); out[di].used += x.t.mins;
     });
     /* Ngày còn trống: ôn dạng câu yếu, làm lại đề điểm thấp */
-    const W = A.weakTypes ? A.weakTypes().map((x) => x.t) : [];
-    const low = store.get().tests.filter((t) => t.score10 != null && t.score10 < 6.5 && A.PRACTICE.some((T) => T.id === t.id)).map((t) => t.id).filter((v, i, a) => a.indexOf(v) === i);
+    const W = A.weakTypes && vOn() ? A.weakTypes().map((x) => x.t) : [];
+    const low = store.get().tests.filter((t) => t.score10 != null && t.score10 < 6.5 && A.PRACTICE.some((T) => T.id === t.id && A.myExams(['VSTEP', 'APTIS']).includes(A.examOf(T)))).map((t) => t.id).filter((v, i, a) => a.indexOf(v) === i);
     let fi = 0;
     out.forEach((o) => { if (o.used > cap * 0.5) return; const tryAdd = (k) => { const t = task(k); if (t && o.used + t.mins <= cap) { o.keys.push(k); o.used += t.mins; } };
       if (W.length) tryAdd('d:' + W[fi % Math.min(3, W.length)]); if (low.length) tryAdd('pr:' + low[fi % low.length]); fi++; });
-    if (rest) out.push({ d: rest, keys: ['q', 'r'], used: 35, rest: true });
+    if (rest) out.push({ d: rest, keys: Q.concat('r'), used: 35, rest: true });
     const total = queue.reduce((s, x) => s + x.t.mins, 0) + N * 5;
     return { days: out, over, total, N, need: N ? Math.ceil(total / N / 15) * 15 : 0 };
   }
 
-  const sig = () => [prof().examDate, prof().target, P().mins, P().wd.join('')].join('|');
+  const sig = () => [prof().examDate, prof().target, P().mins, P().wd.join(''), A.myCourse(), A.myExams(['VSTEP', 'APTIS']).join('')].join('|');
   /* Chốt việc hôm nay (một lần mỗi ngày, hoặc khi đổi cài đặt) */
   function todayTasks() {
     const pl = P(), td = A.today();
@@ -89,7 +92,7 @@
       if (pl.day !== td) pl.tick = {};
       const pj = project(parse(td));
       const first = pj.days[0];
-      pl.tasks = first && A.dayKey(first.d) === td ? first.keys.slice() : ['q'];
+      pl.tasks = first && A.dayKey(first.d) === td ? first.keys.slice() : vOn() ? ['q'] : [];
       pl.day = td; pl.sig = sig(); store.save();
     }
     return pl.tasks.map(task).filter(Boolean);
@@ -115,7 +118,7 @@
     const L = store.get().tests.map((t) => ({ t, w: vstepTest(t) })).filter((x) => x.w).sort((a, b) => new Date(b.t.date) - new Date(a.t.date)).slice(0, Math.max(need, R('recent')));
     if (L.length < need) return { tg, min, wait: need - L.length, have: L.length };
     const W = L.reduce((s, x) => s + x.w, 0), avg = L.reduce((s, x) => s + x.t.score10 * x.w, 0) / W;
-    const ses = A.VSTEP_SESSIONS || [], doneS = ses.filter((x) => A.sessionStats(x).done).length;
+    const ses = MS(), doneS = ses.filter((x) => A.sessionStats(x).done).length;
     const pl = P(), act = store.get().activity || {}; let planned = 0, active = 0;
     for (let i = 0; i < 14; i++) { const d = addD(parse(A.today()), -i); if (pl.wd.includes(d.getDay())) planned++; if (act[A.dayKey(d)]) active++; }
     let fit = 1, left = 0, over = 0;
@@ -132,6 +135,7 @@
   };
   const MOOD = ['sad', 'think', 'ok', 'win'];
   function oddsBlock() {
+    if (!vOn()) return ''; /* Nhà tiên tri tính theo đề VSTEP: học viên không có VSTEP thì không hiện */
     let o; try { o = A.passOdds(); } catch (e) { return ''; }
     const head = `<div class="eyebrow">Nhà tiên tri ${A.buddyName()}</div>`;
     if (o.wait) return `<div class="pl-odds" data-tour-at="odds"><div class="pl-count pl-pct wait"><b>?</b><small>chưa đủ <br>dữ liệu</small></div>
@@ -196,13 +200,13 @@
       const T = todayTasks(), pl = P(), td = parse(A.today());
       const pj = project(td), fut = project(addD(td, 1), pl.tasks);
       const n = T.filter(isDone).length, exam = parse(prof().examDate);
-      const sesLeft = A.VSTEP_SESSIONS.filter((s) => !A.sessionStats(s).done).length, mkLeft = A.MOCKS.filter((x) => !x.secs && !tested(x.id)).length;
+      const sesLeft = MS().filter((s) => !A.sessionStats(s).done).length, mkLeft = vOn() ? A.MOCKS.filter((x) => !x.secs && !tested(x.id)).length : 0;
       const status = pj.over.length
         ? `<p class="pl-warn">${icon.bulb(15)}<span>Lộ trình đang quá dày: còn <b>${pj.over.length} việc</b> không xếp kịp trước ngày thi. Tăng lên khoảng <b>${hm(Math.min(240, pj.need))}</b> mỗi ngày hoặc thêm ngày học trong tuần.</span></p>`
         : `<p class="pl-ok">${icon.check(15)}<span>Kịp lộ trình với ${hm(pl.mins)} mỗi ngày, ${pl.wd.length} ngày một tuần.</span></p>`;
       /* Thời lượng buổi học đã chỉnh theo nhịp học thật (xem pace.js) */
       const pf = A.pace ? A.pace.factor() : 1;
-      const paceNote = pf !== 1 ? `<p class="pl-miss">${icon.bulb(14)}<span>Thời lượng mỗi buổi học đã tính theo nhịp học thật của bạn: khoảng ${hm(A.pace.mins(A.lessonMins(A.MAIN_COURSE)))} cho một buổi chuẩn ${A.lessonMins(A.MAIN_COURSE)} phút.</span></p>` : '';
+      const paceNote = pf !== 1 ? `<p class="pl-miss">${icon.bulb(14)}<span>Thời lượng mỗi buổi học đã tính theo nhịp học thật của bạn: khoảng ${hm(A.pace.mins(A.lessonMins(A.myCourse() || A.MAIN_COURSE)))} cho một buổi chuẩn ${A.lessonMins(A.myCourse() || A.MAIN_COURSE)} phút.</span></p>` : '';
       const week = fut.days.slice(0, 7);
       const dayCard = (o) => `<li class="pl-day${o.rest ? ' rest' : ''}"><div class="pl-dh"><b>${short(o.d)}</b><small>${hm(o.keys.map(task).filter(Boolean).reduce((s, t) => s + t.mins, 0))}</small></div><ul>${o.keys.map(task).filter(Boolean).filter((t) => t.kind !== 'quick').map((t) => `<li><span class="pl-dot k-${t.kind}"></span>${esc(t.title)}</li>`).join('') || '<li class="muted">Luyện nhanh 5 phút</li>'}</ul></li>`;
       return `<section class="pl-hero card pad"><div class="pl-count big"><b>${days}</b><small>ngày đến ngày thi</small></div>

@@ -125,7 +125,7 @@
 
       P(H, 'Luyện tập', 'luyen-tap', 'Trang Luyện tập',
         'Đề rút gọn theo đúng dạng bài thi, luyện riêng từng kỹ năng. Đọc và Nghe chấm ngay, quy đổi thang 10; Viết và Nói có bài mẫu, tiêu chí tự chấm.', [
-          I('Chọn kỳ thi và kỹ năng', 'Đề VSTEP hoặc APTIS; lọc Nghe, Đọc, Viết, Nói. Thanh lọc nằm ngay trên danh sách đề.', 'css:#pr-filter'),
+          I('Chọn kỳ thi và kỹ năng', 'Chỉ hiện kỳ thi của khóa bạn đã mua; mua cả VSTEP và APTIS thì có thêm hàng chọn kỳ thi. Lọc Nghe, Đọc, Viết, Nói ngay trên danh sách đề, bấm lọc trang không nhảy.', 'css:#pr-filter'),
           I('Luyện nhanh 5 phút', '5 câu chọn theo dạng bạn còn yếu. Ngày bận làm cái này để giữ chuỗi. Dòng Nên luyện thêm bên dưới chỉ dạng câu yếu nhất, bấm là luyện ngay; bảng điểm mạnh, yếu đầy đủ ở trang Tiến độ.', 'daily'),
           I('Thẻ đề', 'Thời gian, nội dung, mức độ, điểm cao nhất bạn đạt. Bấm Bắt đầu để làm.', 'box:Reading mini test 1'),
           I('Bộ đếm', 'Mặc định không bấm giờ và xem đáp án ngay. Tích Bộ đếm để làm như đi thi.', 'timer'),
