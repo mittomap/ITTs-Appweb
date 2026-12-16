@@ -33,7 +33,44 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       if (ph.length) check(ph.every((h) => h <= phMax), `${vp.width}px ${r}: khối đầu trang cao ${ph.join(', ')}px, tối đa ${phMax}px`);
       /* Thanh trên cùng chỉ có đúng 1 nút bánh răng Quản trị (gộp Vào trang quản trị + Sửa trực tiếp), không lặp khi gộp code */
       const [nAdm, hasBar] = await p.evaluate(() => [document.querySelectorAll('.chip-adm').length, !!document.querySelector('.topbar')]);
-      check(nAdm === (hasBar ? 1 : 0), `${vp.width}px ${r}: đúng 1 nút Quản trị trên thanh trên cùng (có ${nAdm})`); }
+      check(nAdm === (hasBar ? 1 : 0), `${vp.width}px ${r}: đúng 1 nút Quản trị trên thanh trên cùng (có ${nAdm})`);
+      /* Nút nổi không che việc cần làm (docs/10 mục 13): nút quay lại trên thanh trên cùng không bị nút khác đè (lỗi 16/12: bánh răng Quản trị đè nút quay lại trên điện thoại);
+         cuộn hết trang thì Bé Cam nổi (.tutor-cam) không còn nằm đè nút, đáp án nào (lỗi: .content chừa đáy ít hơn chỗ bé đứng) */
+      const cover = await p.evaluate(async (task) => { const out = [];
+        const bk = document.querySelector('.topbar .crumb .ib'); if (bk && bk.getClientRects().length) { const q = bk.getBoundingClientRect(), t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); if (q.width < 30 || !t || !bk.contains(t)) out.push('nút quay lại bị che hoặc bị nén'); }
+        const under = (tag) => { const cam = document.querySelector('.tutor-cam'); if (!cam || !cam.getClientRects().length) return; const c = cam.getBoundingClientRect();
+          for (const e of document.querySelectorAll('#app button, #app a, #app label, #app input, #app [role=button]')) { if (e.closest('.tutor-fab, .tabbar, details:not([open]) > :not(summary)')) continue; const q = e.getBoundingClientRect(); if (!q.width || !e.getClientRects().length) continue;
+            if (Math.min(c.right, q.right) - Math.max(c.left, q.left) > 4 && Math.min(c.bottom, q.bottom) - Math.max(c.top, q.top) > 4) out.push(tag + 'Bé Cam đè: ' + (e.textContent || e.tagName).trim().slice(0, 24)); } };
+        if (task) under('lúc mở màn làm bài, '); /* màn làm bài: lúc vừa mở cũng không được đè đáp án, nút (docs/10 mục 6) */
+        scrollTo(0, document.documentElement.scrollHeight); await new Promise((z) => setTimeout(z, 150)); under('cuộn hết trang, ');
+        scrollTo(0, 0); return out; }, /^#\/(luyen-tap|thi-thu)\/.|^#\/khoa-hoc\/[\w-]+\/(buoi-|so-cau-sai)/.test(r));
+      check(!cover.length, `${vp.width}px ${r}: nút nổi không che nút quay lại, nút, đáp án${cover.length ? ': ' + cover.join(' | ') : ''}`); }
+    /* Early bird: ô giá để trống = giữ giá thường, không phải 0đ (lỗi 16/12: ô số trong admin không xóa trống được, giá mặc định 0 thành tặng miễn phí) */
+    if (vp.width > 1000) {
+      const eb = await p.evaluate(() => { const A = window.App, E0 = A.EARLY, P0 = A.priceAt, st = new Date(Date.now() + 7 * 36e5 - 36e5).toISOString().slice(0, 16).replace('T', ' '), P = A.coursePlans()[0], out = [];
+        try { A.priceAt = Date.now();
+          A.EARLY = Object.assign({}, E0, { on: true, start: st, hours: 48, price: '', priceFull: '' }); if (A.early()) out.push('cả hai ô trống mà vẫn có ưu đãi');
+          A.EARLY = Object.assign({}, E0, { on: true, start: st, hours: 48, price: '', priceFull: 100000 }); if (A.earlyPrice(P, false) != null) out.push('ô Khóa lẻ trống mà Khóa lẻ vẫn giảm');
+          A.EARLY = Object.assign({}, E0, { on: true, start: st, hours: 48, price: 0, priceFull: '' }); if (A.earlyPrice(P, false) !== 0) out.push('điền 0 mà Khóa lẻ không thành 0đ');
+        } finally { A.EARLY = E0; A.priceAt = P0; } return out; });
+      check(!eb.length, `Early bird: ô giá trống giữ giá thường, 0 là miễn phí${eb.length ? ': ' + eb.join(' | ') : ''}`);
+      const eb2 = await p.evaluate(() => { const A = window.App, out = [];
+        [['', null], [' ', null], ['0', 0], [0, 0], ['1.990.000đ', 1990000], [990000, 990000]].forEach(([x, y]) => { if (A.ebNum(x) !== y) out.push(`ebNum(${JSON.stringify(x)}) = ${A.ebNum(x)}, cần ${y}`); });
+        const t = 'Khóa lẻ còn {gia}, Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.';
+        if (A.ebDrop(t, '{gia}') !== 'Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.') out.push('bỏ vế Khóa lẻ sai: ' + A.ebDrop(t, '{gia}'));
+        if (A.ebDrop(t, '{giatb}') !== 'Khóa lẻ còn {gia}. Hết giờ là giá về như cũ.') out.push('bỏ vế Trọn bộ sai: ' + A.ebDrop(t, '{giatb}'));
+        return out; });
+      check(!eb2.length, `Early bird: đọc ô giá (trống, dấu cách, 1.990.000đ) và bỏ vế câu của giá để trống${eb2.length ? ': ' + eb2.join(' | ') : ''}`);
+      /* Bé Cam trên màn làm bài ở nhiều cỡ màn (buổi học, đề Thi thử đang làm): không đè nút lúc mở và lúc cuộn hết (lỗi 16/12: đè nút Nộp bài, Đã hoàn thành buổi học) */
+      for (const w of [320, 768, 1023, 1280]) { const q = await b.newPage({ viewport: { width: w, height: 800 } }); await q.route(/script\.google\.com/, (x) => x.abort());
+        for (const [rt, start] of [['#/khoa-hoc/vstep-b1/buoi-1'], ['#/thi-thu/de-1', 'Bắt đầu']]) { await q.goto(BASE + rt); await q.waitForTimeout(700);
+          if (start) { const l = q.locator(`#app button:has-text("${start}")`).first(); if (await l.count()) { await l.click().catch(() => {}); await q.waitForTimeout(500); } }
+          const hit = await q.evaluate(async () => { const out = []; const chk = () => { const cam = document.querySelector('.tutor-cam'); if (!cam || !cam.getClientRects().length || getComputedStyle(cam.closest('.tutor-fab')).display === 'none') return; const c = cam.getBoundingClientRect();
+              for (const e of document.querySelectorAll('#app button, #app a, #app label, #app input')) { if (e.closest('.tutor-fab, .tabbar, details:not([open]) > :not(summary)')) continue; const r = e.getBoundingClientRect(); if (r.width && Math.min(c.right, r.right) - Math.max(c.left, r.left) > 4 && Math.min(c.bottom, r.bottom) - Math.max(c.top, r.top) > 4) out.push((e.textContent || e.tagName).trim().slice(0, 24)); } };
+            chk(); scrollTo(0, document.documentElement.scrollHeight); await new Promise((z) => setTimeout(z, 150)); chk(); return [...new Set(out)]; });
+          check(!hit.length, `${w}px ${rt}${start ? ' (đang làm)' : ''}: Bé Cam không đè nút${hit.length ? ': ' + hit.join(' | ') : ''}`); }
+        await q.close(); }
+    }
     /* Sổ tay bằng ảnh: trang nào cũng có ảnh, file ảnh có thật, chỗ chỉ của mỗi dòng giải thích có trên ít nhất một ảnh (thiếu: chạy lại scripts/guidebook/build.js) */
     if (vp.width > 1000) {
       const gb = await p.evaluate(() => { const S = window.App.GUIDEBOOK_SHOTS || {}; const out = []; const imgs = new Set();

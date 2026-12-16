@@ -74,12 +74,18 @@ p{margin:0}
   .side{display:none}
   .topbar .brand{display:flex}.topbar h1{display:none}
   .topbar .brand small{display:none}
-  .content{padding-bottom:96px}
+  /* Trang con trên điện thoại: nút quay lại thay chỗ logo (không bị nén rồi nằm dưới nút Quản trị, chuỗi ngày), tên trang vẫn hiện, dài thì cắt "…" (docs/10 mục 13) */
+  .topbar.has-crumb .brand{display:none}
+  .topbar .crumb{flex:1 1 auto;min-width:0;gap:8px}
+  .topbar .crumb .ib{flex:none}
+  .topbar .crumb nav>a,.topbar .crumb nav>span{display:none}
+  .topbar .crumb h1{display:block;font-size:15px;min-width:0}
   .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
   .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:10px;color:var(--mute);text-decoration:none;font-size:11px;font-weight:500;min-height:52px;justify-content:center}
   .tabbar a[aria-current=page]{color:var(--ac);font-weight:700}
   .chip-stat.hide-sm{display:none}
 }
+@media (max-width:359px){.topbar .crumb h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}} /* quá hẹp: tên trang chỉ còn cho trình đọc màn hình */
 
 /* ---------- Thành phần chung ---------- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -616,7 +622,10 @@ button.ses-h:hover{background:var(--soft2)}
 .tutor-fab.in-lesson .tutor-bubble{display:none}
 .tutor-fab.in-lesson .tutor-cam{width:56px;height:56px}
 .tutor-fab.in-lesson .tutor-cam svg{width:48px;height:48px}
-@media (max-width:1023px){.tutor-fab{bottom:84px;right:14px}.tutor-fab.in-lesson{bottom:96px}}
+@media (max-width:759px){.tutor-fab{bottom:84px;right:14px}}
+/* Màn làm bài (buổi học, đề, Thi thử, câu hỏi luyện tập, sổ câu sai) trên điện thoại, máy tính bảng: ẩn bé nổi, vì bé đứng đè đáp án ngay khi mở màn.
+   Hỏi Mentor vẫn có ở nút Hỏi Mentor câu này / về buổi này trong màn (docs/10 mục 13) */
+@media (max-width:1023px){.tutor-fab.in-lesson{display:none}}
 @media (prefers-reduced-motion:reduce){.tutor-cam{animation:none}}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}}
 .l-item[aria-current=page],.parts .l-item[aria-current=page]{box-shadow:none;border-radius:10px}
@@ -656,7 +665,10 @@ button.ses-h:hover{background:var(--soft2)}
 .tutor-bubble{transition:opacity .4s,transform .4s}
 .tutor-fab.quiet .tutor-bubble{opacity:0;transform:translateY(6px);pointer-events:none}
 .tutor-fab.quiet:hover .tutor-bubble{opacity:1;transform:none;pointer-events:auto}
-.content{padding-bottom:96px}
+/* Chừa đáy trang đúng bằng chỗ Bé Cam nổi đang chiếm (--fab-h do tutor.js đo; bé ẩn thì 0): cuộn hết trang thì nút, đáp án cuối không nằm dưới bé (docs/10 mục 13).
+   Điện thoại luôn chừa ít nhất chỗ thanh tab dưới cùng. */
+.content,#full{padding-bottom:max(40px,calc(var(--fab-h,0px) + 12px))}
+@media (max-width:759px){.content,#full{padding-bottom:max(calc(84px + env(safe-area-inset-bottom)),calc(var(--fab-h,0px) + 12px))}}
 /* giá ưu đãi */
 .course-card .price{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);margin-top:auto}
 .price .pr-l{display:flex;flex-direction:column;gap:4px}
@@ -2658,7 +2670,8 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .adm-mi i::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s}
 .adm-mi[aria-checked="true"] i{background:var(--red)}.adm-mi[aria-checked="true"] i::after{transform:translateX(14px)}
 @media (max-width:1180px){.chip-adm-l{display:none}.topbar .chip-adm{width:36px;padding:0;justify-content:center}}
-@media (max-width:700px){.topbar .adm-menu{margin-left:auto}.adm-menu-pop{position:fixed;left:12px;right:12px;top:66px;width:auto;min-width:0;max-width:none}}
+@media (max-width:1023px){.topbar .adm-menu{margin-left:auto}}
+@media (max-width:700px){.adm-menu-pop{position:fixed;left:12px;right:12px;top:66px;width:auto;min-width:0;max-width:none}}
 @media (max-width:440px){.topbar .chip-adm{width:34px;margin-right:0}
   .topbar:has(.chip-adm){gap:4px;padding-left:8px;padding-right:8px}.topbar:has(.chip-adm) .stats{gap:3px}.topbar:has(.chip-adm) .brand{min-width:0;flex:1 1 auto}.topbar:has(.chip-adm) .brand img{max-width:100%;height:auto}.topbar:has(.chip-adm) .chip-btn{padding:0 4px;gap:2px}.topbar:has(.chip-adm) h1:empty{display:none}}
 @media (max-width:359px){.topbar .chip-adm{width:32px}}

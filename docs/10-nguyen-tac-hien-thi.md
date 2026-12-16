@@ -40,7 +40,7 @@ Công cụ dò (`scripts/float-audit.js`) báo **CHỮ NHỎ** khi cỡ thật d
 Trong lưới, thẻ dùng `minmax(0, 1fr)` để chữ dài xuống dòng chứ không đẩy vỡ khung.
 
 ## 6. Phần nổi
-Theo [09](09-quy-trinh-audit-giao-dien.md): lúc trang vừa mở không thứ gì nổi lên che nội dung; thứ đã có sẵn ở màn đầu thì bản nổi chỉ hiện khi người xem đã cuộn qua; trên điện thoại bạn đồng hành không tự chào (admin › Cỡ hiển thị bật lại được).
+Xem thêm mục 13 (nút nổi, thanh trên cùng). Theo [09](09-quy-trinh-audit-giao-dien.md): lúc trang vừa mở không thứ gì nổi lên che nội dung; thứ đã có sẵn ở màn đầu thì bản nổi chỉ hiện khi người xem đã cuộn qua; trên điện thoại bạn đồng hành không tự chào (admin › Cỡ hiển thị bật lại được).
 
 ## 7. Khối đầu trang: gọn, không phí chỗ
 Ghi ngày 16/12/2026 theo yêu cầu của anh (khối đầu trang Luyện tập cao 229px, nhãn "Luyện tập" lặp tên trang, 2 đoạn mô tả, bé cam nằm tít bên phải, nửa thẻ trống).
@@ -137,3 +137,11 @@ Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không 
 - Code:
   - Mentor: `zBe` và `.mqh-zcall` (admin.js, admin.css).
   - Học viên: `.mq-zoom`, `.mq-z-stage`, `.mq-zheld`, `.mq-zring` (app.css, views/mentor.js).
+
+## 13. Nút nổi và thanh trên cùng: không đè việc cần làm
+Lỗi gốc 16/12/2026: Bé Cam nổi đè đáp án, nút Nộp bài, nút Đã hoàn thành buổi học; bánh răng Quản trị đè nút quay lại trên điện thoại. Cùng một gốc: thứ cố định trên màn hình chiếm chỗ mà trang không chừa ra.
+- **Màn làm bài** (buổi học, đề, Thi thử đang làm, mọi màn câu hỏi trong Luyện tập, sổ câu sai): dưới 1024px Bé Cam ẩn hẳn. Hỏi Mentor vẫn có ở nút *Hỏi Mentor câu này* / *về buổi này* trong màn. Từ 1024px bé thu nhỏ, nằm ngoài cột nội dung.
+- **Chừa đáy trang đúng bằng chỗ bé chiếm**: `tutor.js` đo `--fab-h` (0 khi bé ẩn, vd. trang thanh toán), `.content` và `#full` chừa `--fab-h + 12px` (điện thoại tối thiểu chỗ thanh tab). Cuộn hết trang thì không nút nào nằm dưới bé, và không thừa khoảng trắng ở trang không có bé.
+- **Thanh trên cùng trên điện thoại**: trang con thì nút quay lại thay chỗ logo, sau nó là tên trang (dài thì cắt "…", dưới 360px chỉ còn cho trình đọc màn hình). Không dùng `:has()` cho bố cục chính (máy cũ không hiểu), dùng class `has-crumb` do app.js gắn.
+- Thêm thứ nổi mới (nút, thanh, bong bóng): phải nêu nó đè gì ở 320, 390, 768, 1023, 1280 và chừa chỗ theo cách trên.
+- Smoke (`scripts/smoke-test.js`) tự kiểm: nút quay lại không bị đè hay bị nén; Bé Cam không đè nút nào khi mở màn làm bài và khi cuộn hết trang; buổi học và Thi thử đang làm ở 320, 768, 1023, 1280.
