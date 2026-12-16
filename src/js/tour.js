@@ -52,7 +52,7 @@
     'ws-head': { name: 'Sổ câu sai: đầu trang' },
     'ws-redo': { name: 'Sổ câu sai: nút Làm lại câu này' },
     daily: { name: 'Luyện tập: Luyện nhanh 5 phút' },
-    weak: { name: 'Luyện tập: điểm mạnh, yếu theo dạng câu' },
+    weak: { name: 'Tiến độ: điểm mạnh, yếu theo dạng câu (chuyển từ Luyện tập sang 16/12/2026)' },
     timer: { name: 'Luyện tập: ô Bộ đếm trên thẻ đề' },
     'mock-card': { name: 'Thi thử: thẻ đề đầu tiên' },
     'titles-wear': { name: 'Danh hiệu: danh hiệu đang đeo' },
@@ -73,7 +73,8 @@
     practice: { name: 'Luyện tập', re: /^#\/luyen-tap$/, go: () => '#/luyen-tap' },
     mock: { name: 'Thi thử', re: /^#\/thi-thu$/, go: () => '#/thi-thu' },
     titles: { name: 'Danh hiệu (Hồ sơ)', re: /^#\/ho-so\/danh-hieu$/, go: () => '#/ho-so/danh-hieu' },
-    mentor: { name: 'Hỏi Mentor', re: /^#\/hoi-mentor$/, go: () => '#/hoi-mentor' }
+    mentor: { name: 'Hỏi Mentor', re: /^#\/hoi-mentor$/, go: () => '#/hoi-mentor' },
+    progress: { name: 'Tiến độ', re: /^#\/tien-do$/, go: () => '#/tien-do' }
   };
   /* Cách làm từng dạng câu trong đề thi thử (mã de:…, lời ở A.HINTS). A.examHowIds(T): các mã theo thứ tự trong đề;
      A.examHow(T): khối "Cách làm từng dạng câu" trên màn trước giờ thi. Dạng phần mới trong đề thi thử: thêm vào howOf + thêm mẹo. */

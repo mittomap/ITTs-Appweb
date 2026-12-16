@@ -484,6 +484,7 @@
     wkFew: 'Mới {n} câu, chưa đủ để đánh giá',
     wkNone: 'Chưa làm câu nào',
     wkTip: 'Nên luyện thêm: {dang}',
+    wkMore: 'Xem điểm mạnh, yếu ở Tiến độ',
     wkTry: 'Bạn chưa làm đủ câu dạng {dang}, thử luyện vài câu nhé.',
     hwTitle: 'Bài Mentor giao',
     hwItem: '{dang} · {n} câu',
@@ -530,7 +531,7 @@
      at: chỗ chỉ vào (mã trong A.TOUR_AT, gắn bằng data-tour-at trên giao diện). Chỗ không có trên màn hình đang dùng thì bước đó tự bỏ qua.
      Trong lời: {be} = tên bé đang chọn, {pct} = mốc mở khóa. */
   /* Trang của tính năng mới: tour trang tự chạy một lần kể cả khi học viên đã bỏ qua tour chính (src/js/tour.js). Bước mới thêm vào trang đã xem thì tự chạy riêng bước mới. */
-  A.TOUR_NEW = ['mentor', 'home:mentor-go', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'mistakes', 'mentor:mq-dev']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
+  A.TOUR_NEW = ['progress:weak', 'mentor', 'home:mentor-go', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'mistakes', 'mentor:mq-dev']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
   A.TOUR = [
     { page: 'home', at: 'pick', title: 'Chọn một bé học cùng bạn', text: 'Mỗi bé một tính cách và màu riêng. Bấm vào bé để xem thử, đổi lúc nào cũng được.', mood: 'hi', on: true },
     { page: 'home', at: 'resume', title: 'Mình là {be}, bắt đầu nhé!', text: 'Mỗi ngày chỉ cần bấm Học tiếp là vào đúng buổi bạn đang học.', mood: 'ok', on: true },
@@ -562,7 +563,7 @@
     { page: 'mistakes', at: 'ask-mentor', title: 'Vẫn chưa hiểu thì hỏi Mentor', text: 'Bấm nút này trên câu sai: câu hỏi kèm sẵn buổi, câu và đáp án bạn đã chọn, Mentor trả lời ở trang Hỏi Mentor.', mood: 'hi', on: true },
 
     { page: 'practice', at: 'daily', title: 'Luyện nhanh 5 phút', text: '5 câu chọn theo dạng bạn còn yếu. Ngày bận thì làm cái này để giữ chuỗi.', mood: 'combo', on: true },
-    { page: 'practice', at: 'weak', title: 'Điểm mạnh, yếu', text: 'Tỉ lệ đúng theo từng dạng câu. Dạng chưa đủ câu thì thanh sọc xám, chưa có %. Bấm một dạng để luyện riêng dạng đó.', mood: 'think', on: true },
+    { page: 'progress', at: 'weak', title: 'Điểm mạnh, yếu', text: 'Tỉ lệ đúng theo từng dạng câu Đọc, Nghe trong Luyện tập. Dạng chưa đủ câu thì thanh sọc xám, chưa có %. Bấm một dạng để luyện riêng dạng đó.', mood: 'think', on: true },
     { page: 'practice', at: 'timer', title: 'Có bấm giờ hay không', text: 'Mặc định không bấm giờ và xem đáp án ngay. Tích Bộ đếm nếu muốn làm như đi thi.', mood: 'think', on: true },
 
     { page: 'mock', at: 'mock-card', title: 'Thi như thật', text: 'Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần, nộp phần nào là khóa phần đó. Đang làm dở có thể quay lại làm tiếp.', mood: 'think', on: true },

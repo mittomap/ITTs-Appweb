@@ -7,6 +7,10 @@
   const timerMap = () => { try { return JSON.parse(localStorage.getItem('itts-timer-per') || '{}'); } catch (e) { return {}; } };
   /* Kỳ thi mặc định: kỳ thi của khóa đang học */
   const mainExam = () => { const c = A.findCourse(A.MAIN_COURSE); return (c && c.exam) || 'VSTEP'; };
+  /* Bấm lọc kỹ năng: cuộn mượt cho thanh lọc lên sát đầu màn hình để thấy ngay danh sách đề vừa lọc (16/12/2026) */
+  const toList = () => requestAnimationFrame(() => requestAnimationFrame(() => { const el = document.getElementById('pr-filter'); if (!el) return;
+    const hd = document.querySelector('.topbar, header.top, .app-top'), off = (hd ? hd.getBoundingClientRect().height : 64) + 12, y = el.getBoundingClientRect().top;
+    if (y < off - 4 || y > innerHeight * 0.35) scrollTo({ top: scrollY + y - off, behavior: 'smooth' }); }));
   A.views.practice = () => {
     let filter = 'all', ex = mainExam(); const openG = new Set(); /* khóa đang mở hết đề */
     /* Mỗi đề một ô tích riêng; lựa chọn gần nhất chỉ làm mặc định ban đầu cho các đề chưa chạm tới */
@@ -34,12 +38,12 @@
           'Đề rút gọn theo đúng dạng bài thi. Đọc và Nghe được chấm ngay, quy đổi thang 10. Viết và Nói có bài mẫu và tiêu chí tự chấm.'];
         return `<section class="course-hero"><div><span class="tag t-red">${icon.test(14)} Luyện tập</span><h2>Luyện tập ${esc(ex)} theo kỹ năng</h2>${A.keepH(ex === 'APTIS' ? 0 : 1, intros)}<p class="pr-modes">Mặc định không bấm giờ, xem đáp án và giải thích ngay sau mỗi câu. Tích <b>Bộ đếm</b> nếu muốn tính giờ như đi thi.</p></div>${cam('happy', 96)}</section>
         ${exams.length > 1 ? `<div class="filters" role="group" aria-label="Chọn kỳ thi">${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e} <small>${A.PRACTICE.filter((t) => A.examOf(t) === e).length}</small></button>`).join('')}</div>` : ''}
-        <div class="row c-tabs"><div class="filters" role="group" aria-label="Lọc theo kỹ năng">${[['all', 'Tất cả']].concat(sks.map((k) => [k, A.skMeta(k).name])).map((f) => `<button data-filter="${f[0]}" aria-pressed="${filter === f[0]}">${f[0] !== 'all' ? icon[A.skMeta(f[0]).icon](15) : ''}${f[1]} <small>${inEx.filter((t) => f[0] === 'all' || t.skill === f[0]).length}</small></button>`).join('')}</div>${A.wbook ? `<a class="btn btn-sm b-o ws-link" href="${A.url.practiceWrong()}">${icon.redo(15)} Sổ câu sai${A.wbook.count('p') ? ` <i>${A.wbook.count('p')}</i>` : ''}</a>` : ''}</div>
-        ${ex === 'VSTEP' ? A.practiceTop() : ''}
+        ${ex === 'VSTEP' ? A.practiceTop(filter) : ''}
+        <div class="row c-tabs" id="pr-filter"><div class="filters" role="group" aria-label="Lọc theo kỹ năng">${[['all', 'Tất cả']].concat(sks.map((k) => [k, A.skMeta(k).name])).map((f) => `<button data-filter="${f[0]}" aria-pressed="${filter === f[0]}">${f[0] !== 'all' ? icon[A.skMeta(f[0]).icon](15) : ''}${f[1]} <small>${inEx.filter((t) => f[0] === 'all' || t.skill === f[0]).length}</small></button>`).join('')}</div>${A.wbook ? `<a class="btn btn-sm b-o ws-link" href="${A.url.practiceWrong()}">${icon.redo(15)} Sổ câu sai${A.wbook.count('p') ? ` <i>${A.wbook.count('p')}</i>` : ''}</a>` : ''}</div>
         <div class="grp-flow">${cids.map((id) => group(A.courseName(A.findCourse(id)), id === A.MAIN_COURSE ? 'Khóa đang học · ' : '', list.filter((t) => A.courseOfT(t) === id), id)).join('')}${rest.length ? group('Dùng chung', '', rest, '_') : ''}</div>
         ${!list.length ? `<div class="card empty">${cam('think', 72)}<p>Chưa có đề ${esc(ex)} cho kỹ năng này.</p></div>` : ''}`;
       },
-      onClick(b) { if (b.dataset.allg) { const g = b.dataset.allg; if (openG.has(g)) openG.delete(g); else openG.add(g); return true; } if (b.dataset.ex) { ex = b.dataset.ex; return true; } if (b.dataset.filter) { filter = b.dataset.filter; return true; } if (b.dataset.start) { location.hash = A.url.exam(b.dataset.start, !tOn(b.dataset.start)); } },
+      onClick(b) { if (b.dataset.allg) { const g = b.dataset.allg; if (openG.has(g)) openG.delete(g); else openG.add(g); return true; } if (b.dataset.ex) { ex = b.dataset.ex; return true; } if (b.dataset.filter) { filter = b.dataset.filter; toList(); return true; } if (b.dataset.start) { location.hash = A.url.exam(b.dataset.start, !tOn(b.dataset.start)); } },
       onChange(e) { const id = e.target.dataset && e.target.dataset.timer; if (id) { if (e.target.checked) per[id] = 1; else delete per[id]; localStorage.setItem('itts-timer-per', JSON.stringify(per)); } }
     };
   };
