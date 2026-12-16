@@ -209,7 +209,7 @@
     bar.innerHTML = '<span>Bấm vào chữ hoặc ảnh muốn sửa</span><button type="button" class="btn btn-sm b-o" data-lpk="x">Xong</button>';
     document.body.append(box, bar); document.body.classList.add('tpk-on');
     let cur = null;
-    const ok = (el) => el && !el.closest('.tpk-bar,#adm-fab,#adm-drawer,.le-pop,.adm-tog') && el !== document.body && el !== document.documentElement && !/^(app|full)$/.test(el.id);
+    const ok = (el) => el && !el.closest('.tpk-bar,#adm-fab,#adm-drawer,.le-pop,.adm-menu') && el !== document.body && el !== document.documentElement && !/^(app|full)$/.test(el.id);
     const show = (el) => { cur = el; if (!el) { box.style.display = 'none'; return; } const b = el.getBoundingClientRect(), z = A.zf ? A.zf() : 1; Object.assign(box.style, { display: 'block', left: b.left / z - 4 + 'px', top: b.top / z - 4 + 'px', width: b.width / z + 8 + 'px', height: b.height / z + 8 + 'px' }); };
     const target = (e) => { const tn = textAt(e.clientX, e.clientY), el = document.elementFromPoint(e.clientX, e.clientY); return { tn, el: tn && ok(tn.parentElement) && tn.parentElement.contains(el) ? tn.parentElement : el }; };
     const move = (e) => { const t = target(e); show(ok(t.el) ? t.el : null); };

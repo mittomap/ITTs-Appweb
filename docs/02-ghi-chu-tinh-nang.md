@@ -346,7 +346,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Giới hạn:** riêng B1 (`VSTEP_SESSIONS` ánh xạ theo vị trí) vẫn phải soạn buổi theo thứ tự. Bài nghe là lời đọc máy (TTS), chưa tải file âm thanh.
 
 ### 24. Sửa trực tiếp tại giao diện
-- **Mô tả:** Trên app học viên, bật công tắc **Sửa trực tiếp tại giao diện** trên thanh trên cùng (màn vừa hiện "Sửa trực tiếp", điện thoại chỉ còn biểu tượng, nhãn đầy đủ trong chú thích). Nút nổi hiện trên **mọi trang**:
+- **Mô tả:** Trên app học viên, bấm **bánh răng Quản trị** trên thanh trên cùng rồi bật công tắc **Sửa trực tiếp tại giao diện** trong menu (16/12/2026 gộp công tắc riêng vào bánh răng cho gọn: menu có 2 lựa chọn **Vào trang quản trị** và **Sửa trực tiếp tại giao diện**; đang bật thì bánh răng có chấm đỏ; điện thoại menu trải ngang màn). Nút nổi hiện trên **mọi trang**:
   - **Chọn chỗ để sửa** (15/12/2026, `src/js/liveedit.js`): bấm vào bất kỳ chữ hay ảnh nào trên trang, kể cả menu, tên trang, nút, nhãn, hộp thoại.
     - Chữ có trong nội dung admin (khóa, buổi, đề, lời các bé, giá, quy tắc, chữ Hỏi Mentor...): app tìm đúng chỗ trong dữ liệu (`A.CONTENT_KEYS`, khớp cả chữ, khớp mẫu có `{biến}`, rồi chữ dài nằm trong khung) và mở ngăn soạn tại đúng mục, focus và tô sáng đúng ô. Một chữ có ở nhiều chỗ thì hộp sửa liệt kê để chọn. Chữ ngắn trùng với nội dung của trang khác (vd. "Luyện tập" vừa là menu vừa là tên chương Sổ tay) không tính là nguồn.
     - Chữ, ảnh của giao diện (không nằm trong nội dung): sửa ngay trong hộp, lưu vào bản nháp khóa **`UI_EDITS`** (admin › Cài đặt app › **Chữ & ảnh sửa trên app**, link `#/chu-anh-tren-app`). Mọi chỗ hiện đúng chữ gốc đó đổi theo, cho mọi học viên sau khi xuất bản. Chữ gợi ý trong ô nhập (`placeholder`) cũng sửa được. Ảnh: dán link hoặc tải ảnh lên (thu nhỏ còn tối đa 1200px). Nút "Về chữ gốc" xóa dòng sửa.
@@ -542,7 +542,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 ## Mở Early bird 48 giờ và nút Trang quản trị trên thanh trên (15/12/2026)
 
 - **Early bird đang mở** từ 11:05 ngày 15/12/2026 (giờ Việt Nam), 48 giờ, tới 11:05 ngày 17/12/2026: Khóa lẻ 0đ, Trọn bộ 0đ (nâng cấp cùng giá người mới, Trọn bộ + Mentor 700.000đ, gia hạn khóa còn hạn giữ giá thường; xem mục audit vòng 2). Đặt trong `content-data.js` (khóa `EARLY`), sửa hoặc tắt ở admin › Bán hàng › Early bird rồi xuất bản lại. Website giới thiệu đọc cùng file này nên đếm ngược trùng giờ.
-- **Nút Trang quản trị** chuyển từ cuối sidebar ra thanh trên cùng, bên phải, cạnh nút Sửa trực tiếp (`.chip-adm`, hiện khi `A.SHOW_ADMIN_LINK`). Máy tính rộng hiện icon bánh răng + chữ "Quản trị", màn hẹp và điện thoại chỉ hiện icon. Trước đây điện thoại không có lối vào admin. Tour có thêm chỗ chỉ "Thanh trên: Trang quản trị" (`data-tour-at="admin"`).
+- **Nút Trang quản trị** (16/12/2026: nay là bánh răng mở menu Vào trang quản trị / Sửa trực tiếp, `A.adminToggle` trong `adminmode.js`) chuyển từ cuối sidebar ra thanh trên cùng, bên phải (`.chip-adm`, hiện khi `A.SHOW_ADMIN_LINK`). Máy tính rộng hiện icon bánh răng + chữ "Quản trị", màn hẹp và điện thoại chỉ hiện icon. Trước đây điện thoại không có lối vào admin. Tour có thêm chỗ chỉ "Thanh trên: Trang quản trị" (`data-tour-at="admin"`).
 
 ## Thanh toán đồng bộ với popup đăng ký trên website (15/12/2026)
 

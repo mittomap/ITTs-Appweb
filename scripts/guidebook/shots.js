@@ -30,7 +30,7 @@ module.exports = {
   'sua-cau-trong-buoi': [{ app: AD, route: '#/tong-quan', vp: 'd', clip: { x: 0, y: 0, width: 560, height: 440 } }, { app: AD, route: '#/soan/khoa-hoc/vstep-b1/0/1/2', vp: 'd' }],
   'dan-handout': [{ app: AD, route: '#/soan/khoa-hoc/vstep-b1/0/1/2', vp: 'd' }, { app: AD, route: '#/soan/khoa-hoc/vstep-b1/0/1/2', vp: 'd', click: 'button:has-text("Nhập nhiều câu")' }],
   'tao-buoi': [{ app: AD, route: '#/soan/khoa-hoc/vstep-b1/0/0', vp: 'd' }],
-  'sua-tren-app': [{ app: A, route: '#/khoa-hoc/vstep-b1', vp: 'd', ls: { 'itts-admin-mode': '1' } }, { app: A, route: '#/khoa-hoc/vstep-b1', vp: 'd', ls: { 'itts-admin-mode': '1' }, click: ['[data-admedit]'] }],
+  'sua-tren-app': [{ app: A, route: '#/khoa-hoc/vstep-b1', vp: 'd', ls: { 'itts-admin-mode': '1' }, click: ['.adm-menu summary'] }, { app: A, route: '#/khoa-hoc/vstep-b1', vp: 'd', ls: { 'itts-admin-mode': '1' }, click: ['[data-admedit]'] }],
   'luyen-tap': [{ route: '#/luyen-tap', vp: 'd', h: 1300 }, { route: '#/luyen-tap', vp: 'm' }],
   'thi-thu': [{ route: '#/thi-thu', vp: 'd', h: 1100 }, { route: '#/thi-thu', vp: 'm' }],
   'de-luyen-tap': [{ app: AD, route: '#/soan/luyen-tap/reading/0/0', vp: 'd' }, { app: AD, route: '#/soan/luyen-tap/reading/0/0', vp: 'd', scroll: 'st-strip' }],
