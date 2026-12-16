@@ -642,4 +642,4 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
   .mqs-send>.mqs-hwr,.mqs-send>.mqs-sacts{flex-basis:100%}.mqs-sacts .mqs-pick{flex:1 1 auto}
 }
 
-.mt-sel{width:auto;min-width:0;flex:none} /* Tài khoản Mentor: chọn Thầy/Cô, giọng gọi */
+.mt-voice{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.mt-sel{width:auto;min-width:0;flex:none} /* Tài khoản Mentor: chọn Thầy/Cô, giọng gọi */
