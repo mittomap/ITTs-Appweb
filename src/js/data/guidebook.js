@@ -57,7 +57,7 @@
 
       P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: khóa của bạn, ưu đãi, khóa gợi ý',
         'Khóa đã mua nằm trên cùng kèm tiến độ. Bên dưới là các khóa khác của lộ trình, có nhãn gợi ý và giá.', [
-          I('Khóa của bạn', 'Mỗi thẻ một khóa đã sở hữu: mục tiêu, thang điểm, số buổi, hạn dùng và phần trăm đã học. Bấm Vào khóa học để học tiếp.', 'owned'),
+          I('Khóa của bạn', 'Mỗi thẻ một khóa đã sở hữu: mục tiêu, thang điểm, số buổi, hạn dùng, buổi nên học tiếp, số buổi đã học xong và phần trăm hoạt động đã làm đúng. Bấm Vào khóa học để học tiếp.', 'owned'),
           I('Nâng lên Trọn bộ', 'Thẻ viền đỏ nét đứt mời bạn nâng lên Trọn bộ cả lộ trình. Số tiền đã trả cho khóa lẻ được trừ vào giá.', 'upsell'),
           I('Lọc theo kỳ thi', 'Xem tất cả, chỉ VSTEP hoặc chỉ APTIS.', 'css:.filters'),
           I('Khóa gợi ý', 'Khóa có nhãn Gợi ý là bước tiếp theo trong lộ trình của bạn.', 'reco'),

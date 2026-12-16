@@ -2432,6 +2432,8 @@ button.tt-card:hover{border-color:var(--line2)}
 .course-card.mini .c-info{padding:10px 12px;gap:8px 12px}
 .course-card.mini .c-info b{font-size:13px}
 .course-card.mini .c-info .c-exp{color:var(--redI)}
+.course-card .c-info .c-next{grid-column:1/-1;padding-top:8px;border-top:1px dashed var(--line);min-width:0}
+.course-card .c-info .c-next b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--acI)}
 .course-card.offer .price{margin-top:auto}
 .course-card.mini.owned .c-go{align-self:flex-end}
 /* Khung giá lớn (trang khóa, có hay không có ưu đãi): giá + lý do + đếm ngược ở trên, hai nút xuống hàng dưới, chia đều bề ngang */
