@@ -3007,3 +3007,4 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 @media (max-width:640px){.pg-odds .pl-odds{grid-template-columns:1fr;gap:10px}.pg-kpis{gap:10px}.pg-kpis .kpi{padding:12px 14px}.pg-kpis .kpi b{font-size:22px}.pg-xp .week{height:110px}}
 .pg-odds{display:flex;align-items:center}.pg-odds>.pl-odds{flex:1}
 @media (max-width:640px){.pg-odds{padding:14px}.pg-odds .pl-odds{grid-template-columns:76px minmax(0,1fr);gap:12px}.pg-odds .pl-count{width:76px;height:76px}.pg-odds .pl-pct b{font-size:22px}.pg-odds .pl-count small{font-size:12px;margin-top:2px}.pg-odds .pl-count small br{display:none}}
+.pr-filters{display:flex;flex-direction:column;gap:10px}

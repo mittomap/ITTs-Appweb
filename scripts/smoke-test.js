@@ -263,7 +263,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.goto('about:blank'); await p.goto(BASE + '#/tien-do'); await p.waitForTimeout(700);
     const rows = await p.locator('.weak .wk-row').count(), b1 = await over();
     await p.goto('about:blank'); await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(700);
-    const b2 = await over(), lt = await p.evaluate(() => { const f = document.getElementById('pr-filter'); return { noWeak: !document.querySelector('.pr-top .weak, .pr-top + .weak'), hw: !!document.querySelector('.pr-top .mhw'), next: f && f.nextElementSibling && f.nextElementSibling.classList.contains('grp-flow') }; });
+    const b2 = await over(), lt = await p.evaluate(() => { const f = document.getElementById('pr-filter'); return { noWeak: !document.querySelector('.pr-top .weak, .pr-top + .weak'), hw: !!document.querySelector('.pr-top .mhw'), next: !!(f && f.parentElement.classList.contains('pr-filters') && f.parentElement.nextElementSibling && f.parentElement.nextElementSibling.classList.contains('grp-flow') && (!f.previousElementSibling || f.previousElementSibling.matches('.filters'))) }; });
     const y0 = await p.evaluate(() => scrollY); await p.evaluate(() => document.querySelector('#pr-filter [data-filter="listening"]').click()); await p.waitForTimeout(1200);
     const after = await p.evaluate((y0) => ({ still: Math.abs(scrollY - y0) < 2, nghe: [...document.querySelectorAll('.grp-flow .test-card')].length > 0 && document.querySelector('#pr-filter [data-filter="listening"]').getAttribute('aria-pressed') === 'true' }), y0);
     const bad = b1.concat(b2); const ok = rows && lt.noWeak && lt.hw && lt.next && after.still && after.nghe;
