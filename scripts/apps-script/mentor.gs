@@ -187,11 +187,35 @@ function mqTick(S, C, ch) {
       if (e.calls >= maxCalls) { e.status = 'skip'; e.endAt = now; e.endWhy = 'nocall'; } else { e.calls += 1; e.callAt = now; }
       ch[e.id] = e;
     }
-    if (e.status === 'in' && now - e.inAt >= T) { e.status = 'done'; e.endAt = now; e.endWhy = 'time'; ch[e.id] = e; }
+    /* Thầy rời phòng quá MQ_BACK_MS (mất mạng lâu, kết thúc ca, quản trị kết thúc phòng): học viên đang được mời hoặc đang trong phòng
+       về lại hàng chờ, giữ nguyên chỗ cũ (đầu hàng) và thời gian đã dùng, được mời lại vào phòng trống kế tiếp */
+    if ((e.status === 'call' || e.status === 'in') && e.room && now - mqLiveAt(e.room) > (mqLiveOn(e.room, now) ? MQ_BACK_MS : 0)) mqBack(e, ch);
+    if (e.status === 'in') mqClock(e, now, T, ch);
   });
   if (!mqNowSlot(C, now)) {
     S.list.forEach(function (e) { if (e.status === 'wait' || e.status === 'call') { e.status = 'left'; e.endAt = now; e.endWhy = 'closed'; ch[e.id] = e; mqToAsk(S, e, ch); } });
   } else if (C.autoNext) mqRooms(C).forEach(function (r) { mqCallNext(S, C, r.id, ch); });
+}
+/* Đồng hồ lượt chỉ chạy khi cả thầy và học viên cùng trong phòng (e.used = số ms đã dùng). Ai rớt thì dừng, e.pz cho biết ai đang vắng
+   ('m' thầy, 's' học viên). Học viên vắng quá MQ_GONE_MS thì lượt tự kết thúc, phần chưa dùng không bị tính là đã học */
+var MQ_SEEN_MS = 40000, MQ_BACK_MS = 3 * 60000, MQ_GONE_MS = 5 * 60000;
+function mqClock(e, now, T, ch) {
+  var L = MQ_LIVE[e.room] || {}, mOk = now - mqLiveAt(e.room) < MQ_SEEN_MS;
+  var zKnown = L && now - (+L.zk || 0) < MQ_SEEN_MS; /* trang thầy đang mở Zoom nhúng với vai chủ trì: thấy được ai trong phòng */
+  var sOk = zKnown ? now - (+e.zSeen || 0) < MQ_SEEN_MS || now - (+e.sSeen || 0) < 15000 : now - (+e.sSeen || +e.inAt || 0) < (+e.sWin || MQ_SEEN_MS);
+  var run = mOk && sOk, pz = !mOk ? 'm' : !sOk ? 's' : '';
+  /* Chỉ cộng tới lần cuối còn thấy cả hai (cộng thêm một nhịp 15 giây), để thời gian lúc rớt mạng không bị tính oan */
+  var sLast = Math.max(+e.zSeen || 0, +e.sSeen || 0, +e.inAt || 0), mLast = mqLiveAt(e.room), upto = Math.min(now, sLast + 15000, mLast + 15000);
+  if (e.run && e.tick) e.used = (+e.used || 0) + Math.max(0, Math.min(upto - e.tick, MQ_SEEN_MS));
+  if (!!e.run !== run || (e.pz || '') !== pz) ch[e.id] = e;
+  e.run = run; e.pz = pz; e.tick = now;
+  if (sOk) e.sGone = 0; else if (!e.sGone) e.sGone = now;
+  if ((+e.used || 0) >= T) { e.status = 'done'; e.endAt = now; e.endWhy = 'time'; e.run = false; ch[e.id] = e; }
+  else if (e.sGone && now - e.sGone > MQ_GONE_MS) { e.status = 'done'; e.endAt = now; e.endWhy = 'gone'; e.run = false; ch[e.id] = e; }
+}
+function mqBack(e, ch) {
+  if (e.status === 'in') { e.run = false; e.pz = ''; e.backs = (+e.backs || 0) + 1; }
+  e.status = 'wait'; e.room = ''; e.want = ''; e.calls = 0; e.callAt = 0; e.back = 1; ch[e.id] = e;
 }
 function mqToAsk(S, e, ch) {
   var a = { id: 'h' + e.id, owner: e.owner, name: e.name, skill: e.skill, text: e.text, files: e.files || [], ctx: e.ctx || null, at: Date.now(), from: 'queue', status: 'new' };
@@ -258,7 +282,7 @@ function mqView(S, owner, all) {
   var mine = function (x) { return all || (owner && x.owner === owner); };
   return {
     day: S.day,
-    list: S.list.map(function (e) { return mine(e) ? strip(e) : { id: e.id, status: e.status, room: e.room, want: e.want || '', at: e.at, callAt: e.callAt, inAt: e.inAt, calls: e.calls, endAt: e.endAt }; }),
+    list: S.list.map(function (e) { return mine(e) ? strip(e) : { id: e.id, status: e.status, room: e.room, want: e.want || '', at: e.at, callAt: e.callAt, inAt: e.inAt, used: e.used, run: e.run, pz: e.pz, back: e.back, calls: e.calls, endAt: e.endAt }; }),
     asks: S.asks.filter(mine).map(strip),
     hist: S.hist.filter(mine).map(strip),
     cred: (S.cred || []).filter(mine).map(strip)
@@ -282,24 +306,37 @@ function mqHandle(p) {
     if (/^(cfg|roomset|credit|team|teamset|issuedone)$/.test(act)) return { ok: false, error: 'Việc này do quản trị làm.' };
     p.by = who.t.name;
   }
-  var canRoom = function (id) { return !who || who.admin || !(who.t.rooms || []).length || who.t.rooms.indexOf(String(id)) >= 0; };
-  if (who && !who.admin && /^(live|host|next|callto|finish)$/.test(act) && p.room && !canRoom(p.room)) return { ok: false, error: 'Phòng này không thuộc phân công của bạn. Liên hệ quản trị nếu cần đổi.' };
+  /* Không phân ca, không phân phòng: Mentor nào có mã cũng vào trực được phòng còn trống (mỗi phòng một Mentor) */
+  var canRoom = function () { return true; };
   var tid = who ? (who.admin ? 'admin' : who.t.id) : '';
   var owner = admin ? '' : mqOwner(p.uid);
   if (!admin && !owner) return { ok: false, error: 'uid' };
   /* Ca trực: mỗi phòng một Mentor. Nhịp của trang Điều hành chỉ gia hạn phòng do chính máy đó đang trực */
   var cid = String(p.cid || '').slice(0, 40), by = String(p.by || '').slice(0, 60).trim() || 'Mentor';
   var mine = function (id) { var v = S.live[id]; return v && typeof v === 'object' && v.cid === cid; };
-  if (admin && p.live && cid) String(p.live).split(',').forEach(function (id) { if (/^\w{1,20}$/.test(id) && canRoom(id) && (mine(id) || !mqLiveOn(id, Date.now()))) S.live[id] = { at: Date.now(), by: by, cid: cid, tid: tid }; });
+  if (admin && p.live && cid) String(p.live).split(',').forEach(function (id) { if (/^\w{1,20}$/.test(id) && canRoom(id) && (mine(id) || !mqLiveOn(id, Date.now()))) S.live[id] = { at: Date.now(), by: mine(id) ? S.live[id].by : by, cid: cid, tid: tid, zk: mine(id) ? S.live[id].zk || 0 : 0 }; });
+  /* Có mặt trong phòng: trang thầy báo đang mở Zoom nhúng (zk = phòng) và những lượt thấy trong Zoom (zin); trang học viên báo đang ở phòng (here: 1 Zoom trong trang, 2 app Zoom) */
+  if (admin && cid && /^\w{1,20}$/.test(String(p.zk || '')) && mine(String(p.zk))) { S.live[p.zk].zk = Date.now(); String(p.zin || '').split(',').forEach(function (id) { var z = S.list.filter(function (e) { return e.id === id && e.room === p.zk; })[0]; if (z) z.zSeen = Date.now(); }); }
+  if (!admin && owner && p.here) S.list.forEach(function (e) { if (e.owner === owner && (e.status === 'in' || e.status === 'call')) { e.sSeen = Date.now(); e.sWin = p.here === '2' ? 120000 : MQ_SEEN_MS; } });
   if (act === 'live') {
     var lid = String(p.room || '');
-    if (!/^\w{1,20}$/.test(lid) || !cid) res = { ok: false, error: 'room' };
+    /* Vào ca trực: tự chọn phòng trống theo thứ tự Phòng 1, Phòng 2… (máy này đang trực phòng nào thì giữ phòng đó). Các phòng đều có Mentor thì không cho vào */
+    if (lid === 'auto' && p.on === '1') {
+      var RL = mqRooms(C).map(function (r) { return r.id; }), myR = RL.filter(function (id) { return mqLiveOn(id, Date.now()) && mine(id); })[0];
+      lid = myR || RL.filter(function (id) { return !mqLiveOn(id, Date.now()); })[0] || '';
+      if (!lid) { res = { ok: false, error: RL.length ? 'Các phòng đều đã có Mentor trực. Bạn thử lại sau nhé.' : 'Chưa nối phòng Zoom nào. Báo quản trị nối phòng ở Cài đặt Mentor.' }; lid = '-'; }
+      else res.room = lid;
+    }
+    if (lid === '-') { /* đã báo các phòng đều có Mentor */ }
+    else if (!/^\w{1,20}$/.test(lid) || !cid) res = { ok: false, error: 'room' };
     else if (p.on === '1') { if (mqLiveOn(lid, Date.now()) && !mine(lid)) res = { ok: false, error: 'Phòng này đang có ' + (S.live[lid].by || 'Mentor khác') + ' trực. Bạn chọn phòng còn lại nhé.' }; else {
       /* Quản trị mở ca mà không ghi tên riêng: lấy tên Mentor được phân phòng này để học viên thấy đúng thầy đang trực */
       var lby = by; if (who && who.admin && /^mentor$/i.test(lby)) { var tm = mqTeam().filter(function (m) { return m.on !== false && (m.rooms || []).indexOf(lid) >= 0; }); if (tm.length === 1) lby = tm[0].name; }
-      S.live[lid] = { at: Date.now(), by: lby, cid: cid, tid: tid };
+      S.live[lid] = { at: Date.now(), by: lby, cid: cid, tid: tid, zk: mine(lid) ? S.live[lid].zk || 0 : 0 };
     } }
-    else if (mine(lid) || (p.force === '1' && who.admin)) delete S.live[lid];
+    /* Kết thúc ca (thầy) hoặc Kết thúc phòng (quản trị): học viên trong phòng về lại đầu hàng chờ, giữ thời gian đã dùng */
+    else if (mine(lid) || (p.force === '1' && who.admin)) { delete S.live[lid]; S.list.forEach(function (e) { if (e.room === lid && (e.status === 'call' || e.status === 'in')) mqBack(e, ch); }); }
+    else res = { ok: false, error: 'Phòng này không do máy bạn trực.' };
   }
   if (act === 'cfg') { var c = mqJson(p.cfg, 8500); if (!c) return { ok: false, error: 'cfg' }; PropertiesService.getScriptProperties().setProperty('MENTOR_CFG', JSON.stringify(c)); C = mqCfg(); }
   mqTick(S, C, ch);
@@ -340,7 +377,7 @@ function mqHandle(p) {
     else if (act === 'hold') { if (x.status === 'call') { x.callAt = now; ch[x.id] = x; } }
     else if (act === 'enter') {
       if (x.status !== 'call' && x.status !== 'in') res = { ok: false, error: 'Chưa tới lượt bạn hoặc lượt đã hết.' };
-      else if (x.status === 'call') { x.status = 'in'; x.inAt = now; x.usedSession = p.session === '1'; ch[x.id] = x; }
+      else if (x.status === 'call') { x.status = 'in'; x.inAt = x.inAt || now; x.used = +x.used || 0; x.tick = now; x.run = false; x.sSeen = now; x.sGone = 0; x.back = 0; x.usedSession = x.usedSession || p.session === '1'; ch[x.id] = x; }
     } else if (act === 'end' && x.status === 'in') { x.status = 'done'; x.endAt = now; x.endWhy = 'self'; ch[x.id] = x; }
   } else if (/^(askedit|askadd|withdraw|followup)$/.test(act)) {
     var q = find(S.asks, p.id);
@@ -386,7 +423,8 @@ function mqHandle(p) {
     var h0 = mqRooms(C).some(function (r) { return r.id === p.room; }) ? mqZoom(p.room, 0) : null;
     if (!h0) res = { ok: false, error: 'Phòng này chưa có ROOM_' + String(p.room || '').replace(/\W/g, '') + ' hoặc chưa có khóa Zoom.' };
     else { /* có ZAK: vào với vai chủ trì (bắt đầu được cuộc họp); chưa có: vào như người tham gia, chủ phòng phải mở cuộc họp bằng app Zoom */
-      var zk = mqZak(h0.meetingNumber), hz = zk.zak ? mqZoom(p.room, 1) : h0; hz.zak = zk.zak || ''; res.zoom = hz; if (!hz.zak) res.hostWhy = zk.why; }
+      var zk = mqZak(h0.meetingNumber), hz = zk.zak ? mqZoom(p.room, 1) : h0; hz.zak = zk.zak || ''; res.zoom = hz; if (!hz.zak) res.hostWhy = zk.why;
+      res.wr = mqNoWaitRoom(h0.meetingNumber); }
   } else if (act === 'next') { res.called = !!mqCallNext(S, C, p.room, ch); }
   else if (act === 'callto') {
     var w = find(S.list, p.id);
@@ -395,7 +433,7 @@ function mqHandle(p) {
     var r0 = find(S.list, p.id); if (r0 && (r0.status === 'wait' || r0.status === 'call')) { r0.status = 'skip'; r0.endAt = now; r0.endWhy = 'mentor'; ch[r0.id] = r0; }
   } else if (act === 'finish') {
     var f0 = S.list.filter(function (e) { return e.room === p.room && (e.status === 'in' || e.status === 'call'); })[0];
-    if (f0) { if (f0.status === 'call') { f0.status = 'skip'; f0.endWhy = 'mentor'; } else { f0.status = 'done'; f0.endWhy = 'mentor'; f0.mt = tid; f0.mtn = by; mqStatTurn(tid, (now - (f0.inAt || now)) / 60000, S.day); } f0.endAt = now; ch[f0.id] = f0; }
+    if (f0) { if (f0.status === 'call') { f0.status = 'skip'; f0.endWhy = 'mentor'; } else { f0.status = 'done'; f0.endWhy = 'mentor'; f0.mt = tid; f0.mtn = by; mqStatTurn(tid, (f0.used != null ? +f0.used : now - (f0.inAt || now)) / 60000, S.day); } f0.endAt = now; ch[f0.id] = f0; }
     if (p.next === '1') mqCallNext(S, C, p.room, ch);
   } else if (act === 'credit') { /* cộng bù: ghi nhận sai sót của một lượt, cộng lại buổi cho đúng học viên đó */
     var en = find(S.list, p.id) || find(S.hist, p.id);
@@ -466,6 +504,20 @@ function mqZak(mn) {
     if (z.getResponseCode() !== 200) return { why: 'zak ' + z.getResponseCode() + ': ' + z.getContentText().slice(0, 160) };
     return { zak: JSON.parse(z.getContentText()).token || '' };
   } catch (e) { return { why: String(e).slice(0, 160) }; }
+}
+/* Tắt phòng chờ của cuộc họp để đúng học viên vào thẳng (app tự canh người lạ). Cần quyền meeting:write:meeting:admin.
+   Trả 'off' (đã tắt), 'noapi' (chưa có app API) hoặc 'fail <mã>' để trang Mentor nhắc bỏ tích Waiting Room trên zoom.us. Nhớ 6 giờ. */
+function mqNoWaitRoom(mn) {
+  var c = CacheService.getScriptCache(), k = 'mq_nowr_' + mn, v = c.get(k); if (v) return v;
+  var tok = ''; try { tok = mqApiToken(); } catch (e) { tok = ''; }
+  if (!tok) return 'noapi';
+  var out = 'fail';
+  try {
+    var r = UrlFetchApp.fetch('https://api.zoom.us/v2/meetings/' + mn, { method: 'patch', contentType: 'application/json', payload: JSON.stringify({ settings: { waiting_room: false } }), headers: { Authorization: 'Bearer ' + tok }, muteHttpExceptions: true });
+    out = r.getResponseCode() === 204 || r.getResponseCode() === 200 ? 'off' : 'fail ' + r.getResponseCode();
+  } catch (e) { out = 'fail'; }
+  c.put(k, out, out === 'off' ? 21600 : 600);
+  return out;
 }
 function mqZoomReady() { return !!(mqProp('ZOOM_SDK_KEY') && mqProp('ZOOM_SDK_SECRET')); }
 function mqApiToken() {
