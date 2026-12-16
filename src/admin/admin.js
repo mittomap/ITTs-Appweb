@@ -1098,7 +1098,8 @@
     if (nwOdd.length) mqAlert(A.mq.tx('sayOdd', { name: nwOdd.map((u) => u.name).join(', ') }), { tag: 'odd' });
     mqOddSeen = odd.map((u) => u.id).join();
     const pBtns = (u) => u.hold ? `<button class="ad-btn sm" data-a="mqzadmit" data-uid="${u.id}">Cho vào phòng</button>` : `${u.muted ? '' : `<button class="ad-btn ghost sm" data-a="mqzmute" data-uid="${u.id}">Tắt mic</button>`}<button class="ad-btn ghost sm" data-a="mqzexpel" data-uid="${u.id}" data-name="${esc(u.name)}">Mời ra</button>`;
-    const ctl = mqZ.st !== 'on' || !mqZ.host ? '' : `<section class="ad-card mqh-ctl" data-tour-at="mqh-ctl"><div class="mp-h"><h3>Trong Zoom <span class="tag">${ppl.length}</span></h3><button class="ad-btn ghost sm" data-a="mqzmuteall">Tắt mic tất cả</button></div>
+    /* Thẻ Trong Zoom chỉ hiện khi cần thao tác (người lạ, người ở phòng chờ, chưa thấy học viên đúng lượt); 1-1 bình thường thì ẩn (16/12/2026) */
+    const ctl = mqZ.st !== 'on' || !mqZ.host || !(odd.length || ppl.some((u) => u.hold) || (cur && cur.status === 'in' && !cm)) ? '' : `<section class="ad-card mqh-ctl" data-tour-at="mqh-ctl"><div class="mp-h"><h3>Trong Zoom <span class="tag">${ppl.length}</span></h3><button class="ad-btn ghost sm" data-a="mqzmuteall">Tắt mic tất cả</button></div>
         ${odd.length ? `<p class="mqh-odd" role="alert"><b>${odd.map((u) => esc(u.name)).join(', ')}</b> không khớp lượt nào${A.MENTOR_ROOM.autoKick !== false ? ', app sẽ tự mời ra sau 20 giây' : ''}. Nếu là học viên vào bằng tên khác, bấm Đúng học viên.</p>` : ''}
         ${cur && !cm ? `<p class="ad-mute">Chưa thấy <b>${esc(cur.name)}</b> trong Zoom.</p>` : ''}
         ${ppl.length ? `<ul class="mqh-ppl">${ppl.map((u) => `<li><b>${esc(u.name)}</b>${u.hold ? ' <span class="tag er-t-amb">phòng chờ</span>' : cm && cm.id === u.id ? ' <span class="tag er-t-grn">đúng lượt</span>' : ''}${u.muted ? ' <span class="tag">tắt mic</span>' : ''}<span class="ad-ra">${odd.includes(u) && cur ? `<button class="ad-btn ghost sm" data-a="mqzok" data-uid="${u.id}">Đúng học viên</button>` : ''}${pBtns(u)}</span></li>`).join('')}</ul>` : '<p class="ad-mute">Chưa có ai khác trong cuộc họp.</p>'}</section>`;
@@ -1139,7 +1140,8 @@
     const mqStLabel = (e, callTx) => (mqCurId === e.id && mqCurSt === 'left' ? A.mq.tx('hLeftS') : mqCurId === e.id && mqCurSt === 'conn' ? A.mq.tx('hConnB') : e.status === 'in' ? 'Đang trong phòng' : callTx);
     const vSt = (e) => (cur && e.id === cur.id ? mqStLabel(e, 'Đang gọi vào phòng') : (pick ? 'Lượt đã xong lúc ' : 'Lượt vừa xong lúc ') + mqTime(e.endAt || e.at));
     const idh = (e, withBack) => `<div class="mqs-idh"><span class="mp-av sm${vk === 'live' ? ' live' : ''}" aria-hidden="true">${esc(mpInit(e.name))}</span><span class="mqs-idt"><b>${esc(e.name)}</b><small>${vSt(e)}${withBack && pick && cur ? ` · <b>${esc(cur.name)}</b> vẫn đang trong phòng` : ''}</small></span>${withBack && pick ? `<button class="ad-btn ghost sm" data-a="mqsel" data-id="">${cur ? 'Về ' + esc(cur.name) : 'Đóng'}</button>` : ''}</div>`;
-    const scol = `<section class="ad-card mqs-st${vk ? ' mqs-v mqs-v-' + vk : ''}" data-tour-at="mqh-student">${sx ? mqStudent(sx, '', 'info', idh(sx)) : '<h3>Học viên</h3><p class="ad-mute">Chưa có học viên trong phòng.</p>'}</section>`;
+    /* Gọn lại (anh: trùng và rối, 16/12/2026): tên + trạng thái chỉ ở đầu thẻ Ghi chú dưới video; thẻ bên phải là hồ sơ để đọc */
+    const scol = `<section class="ad-card mqs-st" data-tour-at="mqh-student">${sx ? mqStudent(sx, '', 'info', `<h3 class="mqs-sh">Hồ sơ học viên</h3>`) : '<h3>Học viên</h3><p class="ad-mute">Chưa có học viên trong phòng.</p>'}</section>`;
     /* Danh sách Hôm nay: lượt đang diễn ra ở đầu, rồi các lượt đã xong; bấm để xem lại hồ sơ, sửa ghi chú, giao bài */
     const todayRow = (e, live) => `<li><button class="mqs-trow${live ? ' live' : ''}${sx && sx.id === e.id ? ' on' : ''}" data-a="mqsel" data-id="${live ? '' : esc(e.id)}"${sx && sx.id === e.id ? ' aria-current="true"' : ''}><span class="mp-av sm${live ? ' live' : ''}" aria-hidden="true">${esc(mpInit(e.name))}</span><span class="mqs-tx"><b>${esc(e.name)}</b><small>${live ? mqStLabel(e, 'Đang gọi') : mqTime(e.endAt || e.at) + (e.status === 'skip' ? ' · bỏ lượt' : '')}${live ? '' : e.noteAt ? (e.hw ? ' · <span class="mqs-ok">đã ghi chú, giao bài</span>' : ' · <span class="mqs-ok">đã ghi chú</span>') : ' · <span class="mqs-todo">chưa ghi chú</span>'}${e.rate ? ' · <span class="mqs-star">' + mqStars(e.rate) + '</span>' : ''}</small><i class="mqs-tq">${A.mq.qHTML(e.text, 90)}</i></span><span class="mqs-tgo" aria-hidden="true">${A.icon && A.icon.next ? A.icon.next(16) : ''}</span></button></li>`;
     const tHint = today.length && !mqTHint0; /* đọc một lần khi mở trang: bấm xong vẫn giữ dòng gợi ý tới lần mở sau, để danh sách không xê dịch */
@@ -1167,15 +1169,21 @@
   /* Bản nháp ghi chú theo lượt (giữ khi trang vẽ lại) */
   const mqND = {}, mqPzWarn = {};
   const mqDraft = (e) => (mqND[e.id] = mqND[e.id] || { note: e.note || '', tip: e.tip || '', rate: e.rate || 0, tags: (e.tags || []).slice(), docs: (e.docs || []).map((z) => Object.assign({}, z)), hw: e.hw ? Object.assign({}, e.hw) : null, dirty: false });
-  const mqNoteSave = (e, say) => {
+  /* auto: tự lưu, không đụng bài luyện chưa bấm Giao bài / Lưu bài đã sửa; link sai thì báo ở dòng trạng thái, không bật thông báo */
+  const mqNoteSave = (e, say, auto) => {
     const D = mqDraft(e), docs = D.docs.map((z) => ({ t: String(z.t || '').trim(), u: String(z.u || '').trim() })).filter((z) => z.u);
-    const bad = docs.find((z) => !/^https:\/\//.test(z.u)); if (bad) { A.toast('Link tài liệu phải bắt đầu bằng https://'); return false; }
-    const hw = D.hw ? { t: D.hw.t, n: Math.max(1, Math.min(30, +D.hw.n || 10)), due: D.hw.due || '', msg: String(D.hw.msg || '').trim().slice(0, 300), b: D.hw.b == null ? null : D.hw.b, at: D.hw.at || Date.now() } : e.hw ? '' : undefined;
+    const bad = docs.find((z) => !/^https:\/\//.test(z.u)); if (bad) { if (auto) D.bad = 1; else A.toast('Link tài liệu phải bắt đầu bằng https://'); return false; } D.bad = 0;
+    const hw = auto ? undefined : D.hw ? { t: D.hw.t, n: Math.max(1, Math.min(30, +D.hw.n || 10)), due: D.hw.due || '', msg: String(D.hw.msg || '').trim().slice(0, 300), b: D.hw.b == null ? null : D.hw.b, at: D.hw.at || Date.now() } : e.hw ? '' : undefined;
     A.mq.turnNote(e.id, Object.assign({ note: D.note.trim(), tip: D.tip.trim(), rate: D.rate || '', tags: D.tags, docs }, hw !== undefined ? { hw } : {})); D.dirty = false; D.docs = docs;
     log('Ghi chú lượt Mentor của ' + (e.name || e.id)); if (say) A.toast(D.hw ? 'Đã lưu. Học viên thấy bài luyện được giao trong app' : D.tip || docs.length ? 'Đã lưu. Học viên thấy lời dặn và tài liệu trong app' : 'Đã lưu ghi chú'); return true;
   };
   /* Nút Lưu đổi theo trạng thái: chưa lưu = nút chính đỏ "Lưu"; đã lưu, chưa sửa gì = nút viền mờ "Đã lưu" (không còn nhãn đã lưu cạnh nút Lưu đỏ) */
-  const mqSaveBtn = (e, D) => (D.dirty || !e.noteAt ? `<button class="ad-btn ${D.dirty ? 'pri' : 'ghost'} sm" data-a="mqnsave" data-id="${esc(e.id)}">Lưu</button>` : `<button class="ad-btn ghost sm mqs-saved" data-a="mqnsave" data-id="${esc(e.id)}" disabled>${A.icon && A.icon.check ? A.icon.check(15) : ''} Đã lưu</button>`);
+  /* Tự lưu (16/12/2026, anh: bớt nút): bấm mức hiểu, nhãn là lưu ngay; gõ ghi chú, lời dặn thì lưu sau 1,5 giây ngừng gõ. Chỉ còn dòng trạng thái nhỏ */
+  const mqLive = (e) => e.status === 'in' || e.status === 'call';
+  const mqSaveBtn = (e, D) => (!mqLive(e) ? (D.dirty || !e.noteAt ? `<button class="ad-btn ${D.dirty ? 'pri' : 'ghost'} sm" data-a="mqnsave" data-id="${esc(e.id)}">Lưu</button>` : `<span class="mqs-autos ad-mute">${A.icon && A.icon.check ? A.icon.check(14) : ''} Đã lưu</span>`)
+    : `<span class="mqs-autos ad-mute" role="status">${D.bad ? 'Chưa lưu: link tài liệu phải bắt đầu bằng https://' : D.dirty ? 'Đang lưu…' : e.noteAt ? `${A.icon && A.icon.check ? A.icon.check(14) : ''} Đã lưu lúc ${mqTime(e.noteAt)}` : 'Tự lưu khi bạn ghi'}</span>`);
+  let mqAutoT = 0;
+  const mqAutoSave = (e, now) => { if (!mqLive(e)) return; /* lượt đã xong: chỉ lưu khi bấm Lưu */ clearTimeout(mqAutoT); const go = () => { const D = mqDraft(e); const st0 = document.querySelector(`.mqs-note[data-mqnid="${CSS.escape(e.id)}"] .mqs-autos`); if (D.dirty && !mqNoteSave(e, false, true)) { if (st0 && D.bad) st0.textContent = 'Chưa lưu: link tài liệu phải bắt đầu bằng https://'; return; } if (!D.dirty) { const st = document.querySelector(`.mqs-note[data-mqnid="${CSS.escape(e.id)}"] .mqs-autos`); if (st) st.innerHTML = `${A.icon && A.icon.check ? A.icon.check(14) : ''} Đã lưu lúc ${mqTime(Date.now())}`; } }; if (now) go(); else mqAutoT = setTimeout(go, 1500); };
   const mqStars = (n) => (n ? '★'.repeat(n) + '☆'.repeat(5 - n) : '');
   /* Điểm mạnh, yếu theo dạng câu của học viên (gửi kèm lượt, P.wt = [[dạng, đúng, số câu gần đây, đủ dữ liệu]]) và gợi ý cho Mentor */
   // Ô mật khẩu/mã có nút con mắt để xem lại (dùng chung cho admin và Cổng Mentor)
@@ -1189,26 +1197,29 @@
   const MQT = () => A.QTYPES || {};
   const mqTypeAvail = (t) => (A.allQs ? A.allQs().filter((x) => x.t === t).length : 0);
   const mqWeakest = (P) => { const L = (P && P.wt) || []; return L.filter((w) => w[3] && w[2] && w[1] / w[2] < 0.8).sort((a, b) => a[1] / a[2] - b[1] / b[2])[0] || null; };
-  const mqTypesHTML = (P, eid) => {
-    const L = (P && P.wt) || []; if (!L.length) return (P && (P.weak || []).length) ? `<p class="ad-mute">Dạng câu còn yếu: ${(P.weak || []).map(esc).join(', ')}</p>` : '<p class="ad-mute">Học viên chưa làm câu Đọc, Nghe nào trong Luyện tập nên chưa có số liệu.</p>';
-    const row = (w) => { const M = MQT()[w[0]] || { name: w[0] }, p = w[2] ? Math.round(w[1] / w[2] * 100) : 0, cls = !w[3] ? 'few' : p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo';
-      return `<div class="mqw-row${w[3] ? '' : ' few'}"><span>${esc(M.name)}<small>${M.skill === 'listening' ? 'Nghe' : 'Đọc'} · ${!w[2] ? 'chưa làm' : w[3] ? 'đúng ' + w[1] + '/' + w[2] + ' câu' : 'mới ' + w[2] + ' câu, chưa đủ'}</small></span><span class="mqw-bar"><i class="${cls}" style="width:${w[3] ? p : w[2] ? 100 : 0}%"></i></span><b>${w[3] ? p + '%' : '–'}</b></div>`; };
+  /* Gọn (16/12/2026): chỉ hiện các dạng đủ dữ liệu, yếu nhất trước, tối đa 4; các dạng chưa đủ gộp một dòng.
+     Gợi ý chỉ là chữ (nút giao bài nằm một chỗ ở thẻ Ghi chú, mục Gửi kèm) */
+  const mqTypesHTML = (P) => {
+    const L = (P && P.wt) || []; if (!L.length) return (P && (P.weak || []).length) ? `<p class="ad-mute">Dạng câu còn yếu: ${(P.weak || []).map(esc).join(', ')}</p>` : '<p class="ad-mute">Chưa làm câu Đọc, Nghe nào trong Luyện tập nên chưa có số liệu.</p>';
+    const ok = L.filter((w) => w[3] && w[2]).sort((a, b) => a[1] / a[2] - b[1] / b[2]), few = L.length - ok.length, tm = (A.typeMin && A.typeMin()) || 5;
+    const row = (w) => { const M = MQT()[w[0]] || { name: w[0] }, p = Math.round(w[1] / w[2] * 100), cls = p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo';
+      return `<div class="mqw-row"><span>${esc(M.name)}<small>${M.skill === 'listening' ? 'Nghe' : 'Đọc'} · đúng ${w[1]}/${w[2]} câu</small></span><span class="mqw-bar"><i class="${cls}" style="width:${p}%"></i></span><b>${p}%</b></div>`; };
     const W = mqWeakest(P), M = W && MQT()[W[0]], hw = (P.hw || [])[0];
-    const sug = W && M ? `<div class="mqw-sug"><b>Gợi ý:</b> yếu nhất là <b>${esc(M.name)}</b> (${Math.round(W[1] / W[2] * 100)}%, ${W[2]} câu gần nhất). ${M.tip ? 'Mẹo nên nhắc: ' + esc(M.tip) + ' ' : ''}${eid && !(mqND[eid] && mqND[eid].hw) ? `<button class="ad-btn ghost sm" data-a="mqhwgo" data-id="${esc(eid)}" data-t="${esc(W[0])}">Giao ${Math.min(10, mqTypeAvail(W[0]) || 10)} câu ${esc(M.name)}</button>` : ''}</div>` : '';
-    const hwH = hw ? `<p class="mqw-hw"><b>Bài đã giao gần nhất:</b> ${esc((MQT()[hw.t] || {}).name || hw.t)} ${hw.n} câu${hw.by ? ' (' + esc(hw.by) + ')' : ''} · ${hw.res ? `đã làm, đúng ${hw.res.r}/${hw.res.n} câu${hw.b != null ? ` (trước khi giao ${hw.b}%)` : ''}` : hw.due && hw.due < A.dayKey(new Date()) ? '<span class="tag er-t-red">quá hạn, chưa làm</span>' : '<span class="tag er-t-amb">chưa làm</span>'}</p>` : '';
-    return `<div class="mqw">${L.map(row).join('')}</div>${sug}${hwH}<p class="ad-mute mqw-note">Tính trên các câu gần nhất của mỗi dạng ở Luyện tập; dưới ${(A.typeMin && A.typeMin()) || 5} câu là chưa đủ dữ liệu.</p>`;
+    const sug = W && M && M.tip ? `<p class="mqw-sug"><b>Mẹo nên nhắc (${esc(M.name)}):</b> ${esc(M.tip)}</p>` : '';
+    const hwH = hw ? `<p class="mqw-hw"><b>Bài giao gần nhất:</b> ${esc((MQT()[hw.t] || {}).name || hw.t)} ${hw.n} câu · ${hw.res ? `đã làm, đúng ${hw.res.r}/${hw.res.n}${hw.b != null ? ` (trước ${hw.b}%)` : ''}` : hw.due && hw.due < A.dayKey(new Date()) ? '<span class="tag er-t-red">quá hạn</span>' : '<span class="tag er-t-amb">chưa làm</span>'}</p>` : '';
+    return `${ok.length ? `<div class="mqw">${ok.slice(0, 4).map(row).join('')}</div>` : ''}${ok.length > 4 ? `<p class="ad-mute mqw-note">Còn ${ok.length - 4} dạng tốt hơn.</p>` : ''}${few ? `<p class="ad-mute mqw-note">${few} dạng chưa đủ ${tm} câu để đánh giá.</p>` : ''}${sug}${hwH}`;
   };
   /* Giao bài luyện (gọn cho lúc đang gọi, 16/12/2026): chưa giao thì 1 chạm vào dạng yếu là giao luôn (lưu ngay, học viên thấy ngay);
      đã giao thì chỉ một dòng tóm tắt kèm Sửa, Bỏ; bấm Sửa mới hiện các ô chọn dạng, số câu, hạn, lời dặn */
   const mqHwForm = (e, D) => {
     const T = Object.keys(MQT()), h = D.hw, nm = (t) => (MQT()[t] || {}).name || t, dm = (d) => (d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '');
-    const lab = '<span>Bài luyện giao cho học viên <small class="ad-mute">(câu Đọc, Nghe theo dạng, học viên làm trong app)</small></span>';
+    const lab = '<span class="mqs-sl">Bài luyện</span>';
     if (!h) {
-      const W = ((e.prof || {}).wt || []).filter((w) => w[2] && w[3] && w[1] / w[2] < 0.8).sort((a, b) => a[1] / a[2] - b[1] / b[2]).slice(0, 3);
-      return `<div class="ad-f mqs-hw">${lab}<div class="ad-chips mqs-hwq">${W.map((w) => `<button class="ad-chip" data-a="mqhwgo" data-id="${esc(e.id)}" data-t="${esc(w[0])}">${IC.plus} Giao ${Math.min(10, mqTypeAvail(w[0]) || 10)} câu ${esc(nm(w[0]))} <small>${Math.round(w[1] / w[2] * 100)}%</small></button>`).join('')}<button class="ad-btn ghost sm" data-a="mqhw" data-id="${esc(e.id)}" data-t="">${W.length ? 'Chọn dạng khác' : IC.plus + ' Giao bài luyện'}</button></div>${W.length ? '<small class="ad-mute">Bấm một dạng là giao luôn 10 câu, hạn 3 ngày. Muốn đổi số câu, hạn thì bấm Sửa sau khi giao.</small>' : ''}</div>`;
+      const W = ((e.prof || {}).wt || []).filter((w) => w[2] && w[3] && w[1] / w[2] < 0.8).sort((a, b) => a[1] / a[2] - b[1] / b[2]).slice(0, 1);
+      return `<div class="ad-f mqs-hw mqs-hwr">${lab}<div class="ad-chips mqs-hwq">${W.map((w) => `<button class="ad-chip" data-a="mqhwgo" data-id="${esc(e.id)}" data-t="${esc(w[0])}" title="Dạng yếu nhất. Bấm là giao luôn, hạn 3 ngày; muốn đổi số câu, hạn thì bấm Sửa sau khi giao">${IC.plus} Giao ${Math.min(10, mqTypeAvail(w[0]) || 10)} câu ${esc(nm(w[0]))} <small>${Math.round(w[1] / w[2] * 100)}%</small></button>`).join('')}<button class="ad-btn ghost sm" data-a="mqhw" data-id="${esc(e.id)}" data-t="">${W.length ? 'Dạng khác' : IC.plus + ' Giao bài luyện'}</button></div></div>`;
     }
     const sv = e.hw && !D.hwEdit && e.hw.t === h.t && +e.hw.n === +h.n && (e.hw.due || '') === (h.due || '') && (e.hw.msg || '') === (h.msg || '');
-    if (sv) return `<div class="ad-f mqs-hw">${lab}<div class="mqs-hwdone">${A.icon && A.icon.check ? A.icon.check(18) : ''}<span><b>Đã giao ${+h.n} câu ${esc(nm(h.t))}</b>${h.due ? ' · hạn ' + dm(h.due) : ''}${h.msg ? `<br><small class="ad-mute">“${esc(h.msg)}”</small>` : ''}</span><button class="ad-btn ghost sm" data-a="mqhwedit" data-id="${esc(e.id)}">Sửa</button><button class="ad-btn ghost sm danger" data-a="mqhwx" data-id="${esc(e.id)}">Bỏ</button></div></div>`;
+    if (sv) return `<div class="ad-f mqs-hw mqs-hwr">${lab}<div class="mqs-hwdone">${A.icon && A.icon.check ? A.icon.check(18) : ''}<span><b>Đã giao ${+h.n} câu ${esc(nm(h.t))}</b>${h.due ? ' · hạn ' + dm(h.due) : ''}${h.msg ? `<br><small class="ad-mute">“${esc(h.msg)}”</small>` : ''}</span><button class="ad-btn ghost sm" data-a="mqhwedit" data-id="${esc(e.id)}">Sửa</button><button class="ad-btn ghost sm danger" data-a="mqhwx" data-id="${esc(e.id)}">Bỏ</button></div></div>`;
     const av = mqTypeAvail(h.t);
     return `<div class="ad-f mqs-hw">${lab}
       <div class="mqs-hw-g"><label><small>Dạng câu</small><select class="ad-in" data-mqhw="t" data-id="${esc(e.id)}">${T.map((t) => `<option value="${esc(t)}"${t === h.t ? ' selected' : ''}>${esc(MQT()[t].name)} (${MQT()[t].skill === 'listening' ? 'Nghe' : 'Đọc'})</option>`).join('')}</select></label>
@@ -1223,13 +1234,14 @@
     const C = A.mq.cfg(), P = e.prof || null, prev = A.mq.turnsOf(e).filter((t) => ['done', 'skip'].includes(t.status)), asks = A.mq.asksOf(e), D = mqDraft(e);
     const RL = C.rateLabels || [], TG = C.noteTags || [];
     const prof = P ? `<div class="er-kv mqs-kv">${[['Khóa đang học', P.course ? esc(P.course) + (P.prog != null ? ` · ${+P.prog}%` : '') : ''], ['Buổi gần nhất', esc(P.last || '')], ['Điểm gần đây', (P.tests || []).map((t) => esc(t.n) + ': <b>' + esc(String(t.s)) + '</b>').join('<br>')], ['Tỷ lệ đậu (Nhà tiên tri)', esc(P.odds || '')], ['Chuỗi ngày học', P.streak ? P.streak + ' ngày' : '']].filter((k) => k[1]).map((k) => `<div><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}</div>` : '<p class="ad-mute">Học viên xếp hàng từ bản app cũ nên chưa có thông tin quá trình học.</p>';
-    const prevH = prev.length ? `<ul class="mqs-prev">${prev.slice(0, 4).map((t) => `<li><span class="ad-mute">${mqTime(t.endAt || t.at)}</span>${t.rate ? ` <span class="mqs-star" title="${esc(RL[t.rate - 1] || '')}">${mqStars(t.rate)}</span>` : ''}${(t.tags || []).map((g) => ` <span class="tag">${esc(g)}</span>`).join('')}<br>${A.mq.qHTML(t.text, 90)}${t.note ? `<br><b>Ghi chú:</b> ${esc(t.note)}` : ''}${t.tip ? `<br><b>Đã dặn:</b> ${esc(t.tip)}` : ''}</li>`).join('')}</ul>` : '<p class="ad-mute">Lần đầu gặp Mentor.</p>';
+    /* Lượt trước gọn: giờ, mức hiểu, nhãn; câu hỏi chỉ hiện khi học viên có ghi; chưa ghi chú thì nói một lần (16/12/2026) */
+    const prevH = prev.length ? `<ul class="mqs-prev">${prev.slice(0, 3).map((t) => { const q = A.mq.qHTML(t.text, 90), real = q.indexOf('mq-noq') < 0; return `<li><span class="ad-mute">${mqTime(t.endAt || t.at)}</span>${t.rate ? ` <span class="mqs-star" title="${esc(RL[t.rate - 1] || '')}">${mqStars(t.rate)}</span>` : ''}${(t.tags || []).map((g) => ` <span class="tag">${esc(g)}</span>`).join('')}${real ? `<br>${q}` : ''}${t.note ? `<br><b>Ghi chú:</b> ${esc(t.note)}` : ''}${t.tip ? `<br><b>Đã dặn:</b> ${esc(t.tip)}` : ''}${!real && !t.note && !t.tip && !t.rate ? ' <span class="ad-mute">· chưa ghi chú</span>' : ''}</li>`; }).join('')}</ul>${prev.length > 3 ? `<p class="ad-mute mqw-note">Và ${prev.length - 3} lượt trước nữa.</p>` : ''}` : '<p class="ad-mute">Lần đầu gặp Mentor.</p>';
     const asksH = asks.length ? `<p class="ad-mute">${asks.length} tin nhắn hỏi Mentor, gần nhất: “${esc(String(asks[0].text || '').slice(0, 100))}”${asks[0].status === 'new' ? ' <span class="tag er-t-amb">chờ trả lời</span>' : ''}</p>` : '';
     /* Ghi chú lượt gọn (16/12/2026): đánh giá + nhãn thành 2 hàng chip nhỏ; một ô soạn có 2 thẻ Ghi chú riêng / Lời dặn học viên (như ô Reply/Note của Intercom);
        bài luyện và tài liệu gom vào "Gửi kèm cho học viên"; nút Lưu ở đầu thẻ */
     const nt = mqNTab === 'tip' ? 'tip' : 'note';
     const form = `<div class="mqs-note" data-mqnid="${esc(e.id)}"><div class="mqs-nh"><h4>Ghi chú lượt</h4>${mqSaveBtn(e, D)}</div>
-        <div class="mqs-nrow"><span class="mqs-nl">Mức hiểu bài</span><div class="ad-chips" role="group" aria-label="Mức hiểu bài">${[1, 2, 3, 4, 5].map((n) => `<button class="ad-chip sm" data-a="mqnrate" data-id="${esc(e.id)}" data-n="${n}" aria-pressed="${D.rate === n}" title="${esc(RL[n - 1] || '')}">${n} ${esc(RL[n - 1] || '')}</button>`).join('')}</div></div>
+        <div class="mqs-nrow"><span class="mqs-nl">Mức hiểu bài</span><div class="seg mqs-seg" role="group" aria-label="Mức hiểu bài">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-a="mqnrate" data-id="${esc(e.id)}" data-n="${n}" aria-pressed="${D.rate === n}" title="${esc(RL[n - 1] || '')}">${esc(RL[n - 1] || String(n))}</button>`).join('')}</div></div>
         ${TG.length ? `<div class="mqs-nrow"><span class="mqs-nl">Nhãn</span><div class="ad-chips" role="group" aria-label="Nhãn">${TG.map((g) => `<button class="ad-chip sm" data-a="mqntag" data-id="${esc(e.id)}" data-tag="${esc(g)}" aria-pressed="${D.tags.includes(g)}">${esc(g)}</button>`).join('')}</div></div>` : ''}
         <div class="mqs-comp"><div class="mqs-ctabs" role="tablist">${[['note', 'Ghi chú riêng', 'chỉ Mentor thấy'], ['tip', 'Lời dặn học viên', 'hiện trong app']].map((x) => `<button role="tab" data-a="mqntab" data-t="${x[0]}" aria-selected="${nt === x[0]}">${x[1]}${D[x[0]] && nt !== x[0] ? ' <i class="mqs-has" aria-label="đã có nội dung"></i>' : ''}<small>${x[2]}</small></button>`).join('')}</div>
           <textarea class="ad-in" rows="3" data-mqn="${nt}" data-id="${esc(e.id)}" aria-label="${nt === 'note' ? 'Ghi chú riêng' : 'Lời dặn gửi học viên'}" placeholder="${nt === 'note' ? 'Bạn ấy hỏi gì, đã hướng dẫn gì, cần theo dõi gì' : 'Ví dụ: luyện 2 bài Part 3 mỗi ngày, ghi từ khóa'}">${esc(D[nt])}</textarea>
@@ -1237,13 +1249,13 @@
         <div class="mqs-send"><span class="mqs-nl">Gửi kèm cho học viên</span>
           ${mqHwForm(e, D)}
           ${D.docs.map((z, i) => `<div class="ad-ra mqs-doc"><input class="ad-in" data-mqn="doc-t" data-i="${i}" data-id="${esc(e.id)}" value="${esc(z.t)}" placeholder="Tên tài liệu" aria-label="Tên tài liệu"><input class="ad-in" data-mqn="doc-u" data-i="${i}" data-id="${esc(e.id)}" value="${esc(z.u)}" placeholder="https://…" aria-label="Link tài liệu"><button class="ad-ib danger" data-a="mqndocrm" data-id="${esc(e.id)}" data-i="${i}" aria-label="Bỏ tài liệu">${IC.trash}</button></div>`).join('')}
-          <div class="ad-ra mqs-sacts"><button class="ad-btn ghost sm" data-a="mqndoc" data-id="${esc(e.id)}">${IC.plus || '+'} Link tài liệu</button>${(C.docLib || []).length ? `<select class="ad-in mqs-pick" data-mqnlib data-id="${esc(e.id)}" aria-label="Thêm từ thư viện tài liệu"><option value="">Thêm từ thư viện…</option>${C.docLib.map((z, i) => `<option value="${i}">${esc(z.t || z.u)}</option>`).join('')}</select>` : ''}</div></div></div>`;
+          <div class="ad-ra mqs-sacts">${(C.docLib || []).length ? `<select class="ad-in mqs-pick" data-mqnlib data-id="${esc(e.id)}" aria-label="Gửi tài liệu"><option value="">${IC.plus ? '+ ' : ''}Gửi tài liệu…</option>${C.docLib.map((z, i) => `<option value="${i}">${esc(z.t || z.u)}</option>`).join('')}<option value="link">Dán link khác…</option></select>` : `<button class="ad-btn ghost sm" data-a="mqndoc" data-id="${esc(e.id)}">${IC.plus || '+'} Gửi tài liệu (link)</button>`}</div></div></div>`;
     if (mode === 'form') return form;
     return `${head || `<h3>${label ? `<span class="ad-mute">${label}:</span> ` : ''}${esc(e.name)}${e.status === 'in' ? (mqCurId === e.id && mqCurSt === 'left' ? ` <span class="tag">${esc(A.mq.tx('hLeftS'))}</span>` : ` <span class="tag er-t-grn">Trong phòng</span>`) : e.status === 'call' ? (mqCurId === e.id && mqCurSt === 'conn' ? ` <span class="tag er-t-amb">${esc(A.mq.tx('hConnB'))}</span>` : ' <span class="tag er-t-amb">Đang gọi</span>') : ''}</h3>`}
       <div class="mqs-qbox">${e.skill ? `<span class="tag">${esc(e.skill)}</span> ` : ''}${A.mq.qHTML(e.text)}${mqFiles(e.files)}${A.mq.ctxHTML(e.ctx, 'ad')}</div>
       <details class="mqs-sec" open><summary>Quá trình học</summary>${prof}</details>
-      <details class="mqs-sec" open><summary>Điểm mạnh, yếu theo dạng câu</summary>${mqTypesHTML(P || {}, e.id)}</details>
-      <details class="mqs-sec"${prev.length ? ' open' : ''}><summary>Các lượt Mentor trước (${prev.length})</summary>${prevH}${asksH}</details>
+      <details class="mqs-sec" open><summary>Dạng câu, yếu trước</summary>${mqTypesHTML(P || {})}</details>
+      <details class="mqs-sec"${prev.length ? ' open' : ''}><summary>Lượt trước (${prev.length})</summary>${prevH}${asksH}</details>
       ${mode === 'info' ? '' : form}`;
   }
   /* ================= Cổng Mentor (mentor.html, window.ITTS_PORTAL = 'mentor') và Tài khoản Mentor (admin) =================
@@ -1610,7 +1622,7 @@
     if (t.dataset.mpq != null) { mpQ = t.value; mpStudN = 0; render(); return; }
     if (t.dataset.mt === 'name' && TEAM && TEAM[+t.dataset.i]) { TEAM[+t.dataset.i].name = t.value; if (!teamDirty) { teamDirty = true; const sv = root.querySelector('[data-a="mtsave"]'); if (sv) sv.disabled = false; } return; }
     if (t.dataset.mqhw && A.mq) { const e = A.mq.read(false).list.concat(A.mq.read(false).hist).find((z) => z.id === t.dataset.id); if (!e) return; const D = mqDraft(e); if (!D.hw) return; const k = t.dataset.mqhw; D.hw[k] = k === 'n' ? Math.max(1, Math.min(30, +t.value || 1)) : t.value; if (k === 't') { const w = ((e.prof || {}).wt || []).find((x) => x[0] === t.value); D.hw.b = w && w[3] && w[2] ? Math.round(w[1] / w[2] * 100) : null; } D.dirty = true; if (k === 't' || t.type === 'date') rerender(); return; }
-    if (t.dataset.mqn && A.mq) { const e = A.mq.read(false).list.concat(A.mq.read(false).hist).find((z) => z.id === t.dataset.id); if (!e) return; const D = mqDraft(e), k = t.dataset.mqn; if (k === 'note' || k === 'tip') D[k] = t.value; else { const z = D.docs[+t.dataset.i]; if (z) z[k === 'doc-t' ? 't' : 'u'] = t.value; } if (!D.dirty) { D.dirty = true; const h = t.closest('.mqs-note'), sb = h && h.querySelector('[data-a="mqnsave"]'); if (sb) sb.outerHTML = mqSaveBtn(e, D); } return; }
+    if (t.dataset.mqn && A.mq) { const e = A.mq.read(false).list.concat(A.mq.read(false).hist).find((z) => z.id === t.dataset.id); if (!e) return; const D = mqDraft(e), k = t.dataset.mqn; if (k === 'note' || k === 'tip') D[k] = t.value; else { const z = D.docs[+t.dataset.i]; if (z) z[k === 'doc-t' ? 't' : 'u'] = t.value; } if (!D.dirty) { D.dirty = true; const h = t.closest('.mqs-note'), sb = h && h.querySelector('.mqs-autos, [data-a="mqnsave"]'); if (sb) sb.outerHTML = mqSaveBtn(e, D); } if (k === 'note') mqAutoSave(e); return; } /* Lời dặn, link: lưu khi rời ô (change), để học viên không thấy chữ đang gõ dở */
     if (t.dataset.filt != null) { filt[t.dataset.filt] = t.value; const pos = t.selectionStart, id = t.dataset.filt; rerender(); const el = [...document.querySelectorAll('[data-filt]')].find((x) => x.dataset.filt === id); if (el) { el.focus(); el.setSelectionRange(pos, pos); } return; }
     if (!t.dataset.p) return;
     const [key, path] = parseP(t.dataset.p), old = get(key, path);
@@ -1628,9 +1640,10 @@
   /* Nhớ chỗ con trỏ để nút Chèn biến chèn đúng chỗ đang gõ */
   root.addEventListener('focusout', (e) => { const t = e.target; if (t.matches && t.matches('.ad-in[data-p]') && t.selectionStart != null) { t.dataset.caret = t.selectionStart; t.dataset.caretEnd = t.selectionEnd; } });
   root.addEventListener('change', (e) => {
+    { const t = e.target; if (t && t.dataset && t.dataset.mqn && A.mq) { const ev = A.mq.read(false).list.concat(A.mq.read(false).hist).find((z) => z.id === t.dataset.id); if (ev) mqAutoSave(ev, true); } }
     const t = e.target;
     /* Ghi chú lượt: chèn mẫu lời dặn, thêm tài liệu từ thư viện */
-    if ((t.dataset.mqntpl != null || t.dataset.mqnlib != null) && A.mq && t.value !== '') { const ev = A.mq.read(false).list.concat(A.mq.read(false).hist).find((z) => z.id === t.dataset.id); if (!ev) return; const D = mqDraft(ev), C = A.mq.cfg(); if (t.dataset.mqntpl != null) { const s = String((C.noteTpl || [])[+t.value] || ''); D.tip = D.tip ? D.tip.replace(/\s+$/, '') + '\n' + s : s; } else { const z = (C.docLib || [])[+t.value]; if (z && !D.docs.some((x) => x.u === z.u)) D.docs.push({ t: z.t || '', u: z.u || '' }); } D.dirty = true; return rerender(); }
+    if ((t.dataset.mqntpl != null || t.dataset.mqnlib != null) && A.mq && t.value !== '') { const ev = A.mq.read(false).list.concat(A.mq.read(false).hist).find((z) => z.id === t.dataset.id); if (!ev) return; const D = mqDraft(ev), C = A.mq.cfg(); if (t.dataset.mqntpl != null) { const s = String((C.noteTpl || [])[+t.value] || ''); D.tip = D.tip ? D.tip.replace(/\s+$/, '') + '\n' + s : s; } else if (t.value === 'link') D.docs.push({ t: '', u: '' }); else { const z = (C.docLib || [])[+t.value]; if (z && !D.docs.some((x) => x.u === z.u)) D.docs.push({ t: z.t || '', u: z.u || '' }); } D.dirty = true; if (t.value !== 'link') mqAutoSave(ev); return rerender(); }
     /* Tài khoản Mentor */
     if (t.dataset.mt && TEAM) { const m = TEAM[+t.dataset.i]; if (!m) return; const k = t.dataset.mt; if (k === 'on') m.on = t.checked; else if (k === 'name') m.name = t.value; teamDirty = true; return rerender(); }
     if (t.dataset.mqday != null) { const n = +t.dataset.mqday, D = (Array.isArray(W.MENTOR_ROOM.days) ? W.MENTOR_ROOM.days : []).map(Number).filter((x) => x !== n); if (t.checked) D.push(n); W.MENTOR_ROOM.days = [1, 2, 3, 4, 5, 6, 0].filter((x) => D.includes(x)); markDirty(); return; }
@@ -1808,6 +1821,7 @@
       if (a === 'mqndoc') { D.docs.push({ t: '', u: '' }); D.dirty = true; }
       if (a === 'mqndocrm') { D.docs.splice(+b.dataset.i, 1); D.dirty = true; }
       if (a === 'mqnsave') mqNoteSave(e, true);
+      if (a === 'mqnrate' || a === 'mqntag' || a === 'mqndocrm') mqAutoSave(e, true);
       return rerender();
     }
     if (a === 'mqroomset') {
