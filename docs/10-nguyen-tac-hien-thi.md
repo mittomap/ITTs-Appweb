@@ -154,3 +154,10 @@ Người duyệt độc lập bắt được ở Quản trị web: lỗi form ch
 - **Hết phiên đăng nhập khi đang sửa dở không được mất thay đổi**: giữ lại, đăng nhập xong trả về; báo hết phiên bằng chữ thường, không đỏ như sai mật khẩu.
 - **Bảng nhiều cột trên điện thoại (≤ 640px) thành từng thẻ**: nhãn cột đứng trước giá trị, ô chọn và nút cao 44px, không bắt người dùng cuộn ngang mới thấy nút việc chính.
 - **Ẩn thứ vô nghĩa với vai trò**: tài khoản chỉ xử lý tư vấn không thấy ô tìm chữ trên web hay nút Xem trước.
+
+## 15. Tên class/id: tránh chữ mà tiện ích chặn quảng cáo hay ẩn (16/12/2026, lỗi Quản trị web)
+Anh mở Quản trị web ở tab thường không thấy nút Đăng nhập, trang trắng; tab ẩn danh (tiện ích tắt) thì bình thường. Nguyên nhân: AdBlock, uBlock… ẩn mọi phần tử có class hay id bắt đầu bằng `ad-`, `ad_`, `ads`, `advert`, `banner`, `sponsor`, `popup-ad`.
+- Giao diện mới **không đặt class/id** bắt đầu bằng các chữ trên. Admin dùng chung bộ khung tiền tố `ad-` thì **bản đăng phải đổi tiền tố** lúc build (web giới thiệu: `scripts/build.js` đổi `ad-` thành `qt-`, gộp thành `trang.css`, `trang.js`; mã nguồn giữ `ad-` để đồng bộ với app).
+- Trang quản trị có "canh gác" (`assets/admin/canh-gac.js` ở web): trang trắng 3 giây hoặc đứng ở màn chờ 10 giây thì hiện khung nói lỗi gì, nút xóa dữ liệu cũ trên máy và tải lại; lỗi mã trong 4 giây đầu thì tự xóa dữ liệu cũ, tải lại một lần.
+- Kiểm tự động có một lượt giả lập tiện ích chặn quảng cáo ở máy tính 1150px và điện thoại 390px (web: `scripts/kiem-tra-web-that.js`, chạy sau mỗi lần đăng).
+- **Còn phải làm:** admin app, Cổng Mentor, tour của app vẫn dùng `ad-` trên bản đăng: cần đổi tiền tố tương tự (đã báo điều phối).
