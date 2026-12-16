@@ -75,6 +75,9 @@ jobs:
           echo "Triển khai lại bản ${DEP:0:12}…"
           clasp push -f
           clasp deploy -i "$DEP" -d "Tự động từ GitHub ${GITHUB_SHA::7}"
+          # Mở /exec một lần sau khi triển khai: kiểm bản mới đã chạy (v) và chạy việc dọn một lần nếu có (cleaned)
+          sleep 5
+          curl -sL "https://script.google.com/macros/s/$DEP/exec" | jq -c '{ok, v, cleaned}' || echo "Không mở được /exec để kiểm tra"
 
       - name: Không có gì mới
         if: steps.ready.outputs.ok && steps.sync.outputs.state != 'changed' && github.event_name != 'workflow_dispatch'
