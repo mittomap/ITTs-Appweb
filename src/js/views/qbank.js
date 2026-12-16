@@ -12,7 +12,7 @@
     conv: { name: 'Hội thoại', skill: 'listening', tip: 'Nghe đến hết lượt nói thứ hai. Người nói hay đổi ý (but, actually, how about…).' },
     talk: { name: 'Bài nói dài', skill: 'listening', tip: 'Nghe từ báo hiệu ý chính: the most important, first, finally, my conclusion is…' }
   };
-  /* Chữ sửa được ở admin › Chữ trên giao diện (A.UI_TEXT), {x} là chỗ app tự điền */
+  /* Chữ sửa được ở admin › Trải nghiệm học viên › Chữ trên app (A.UI_TEXT), {x} là chỗ app tự điền */
   A.uiTx = A.uiTx || ((k, v) => String((A.UI_TEXT || {})[k] || '').replace(/\{(\w+)\}/g, (m, x) => (v && x in v ? v[x] : m)));
   const ST = () => { const s = store.get(); s.qstat = s.qstat || {}; s.qlog = s.qlog || {}; s.qseen = s.qseen || {}; s.daily = s.daily || {}; s.pvocab = s.pvocab || {}; return s; };
 
@@ -148,13 +148,12 @@
   };
 
   /* Khối đầu trang Luyện tập (gọn, 16/12/2026): Bài Mentor giao + Luyện nhanh 5 phút cùng một hàng, dưới là một dòng gợi ý dạng nên luyện
-     (theo kỹ năng đang lọc), bấm là luyện ngay. Bảng điểm mạnh, yếu đầy đủ ở trang Tiến độ. sk: kỹ năng đang lọc ('all', 'listening', 'reading'...) */
-  A.practiceTop = (sk) => {
+     (không đổi theo kỹ năng hay kỳ thi đang lọc để trang không nhảy), bấm là luyện ngay. Bảng điểm mạnh, yếu đầy đủ ở trang Tiến độ. ex: kỳ thi đang xem, khác VSTEP thì Luyện nhanh ghi rõ là câu VSTEP */
+  A.practiceTop = (ex) => {
     const d = ST().daily[A.today()], U = A.uiTx, hwC = A.mhwCard ? A.mhwCard() : '';
-    const W = A.weakTypes().filter((x) => !sk || sk === 'all' || A.QTYPES[x.t].skill === sk), { weakest, tryT } = wkPick(W), tip = weakest || tryT;
-    const tipOk = !sk || sk === 'all' || sk === 'listening' || sk === 'reading';
+    const { weakest, tryT } = wkPick(A.weakTypes()), tip = weakest || tryT, tipOk = true;
     return `<div class="pr-top${hwC ? ' has-hw' : ''}">${hwC}
-      <section class="card pad daily${d ? ' done' : ''}" data-tour-at="daily">${cam(d ? 'win' : 'hi', 44)}<div class="daily-t"><div class="eyebrow">Luyện nhanh 5 phút</div><h3>${d ? `Hôm nay xong rồi: đúng ${d.r}/${d.n}` : '5 câu chọn theo dạng bạn còn yếu'}</h3><p class="muted">${d ? 'Chuỗi ngày học đã được giữ. Làm thêm lượt nữa nếu muốn.' : 'Làm xong là giữ chuỗi ngày học hôm nay.'}</p></div>
+      <section class="card pad daily${d ? ' done' : ''}" data-tour-at="daily">${cam(d ? 'win' : 'hi', 44)}<div class="daily-t"><div class="eyebrow">Luyện nhanh 5 phút${ex && ex !== 'VSTEP' ? ' · ' + esc(U('topVstep')) : ''}</div><h3>${d ? `Hôm nay xong rồi: đúng ${d.r}/${d.n}` : '5 câu chọn theo dạng bạn còn yếu'}</h3><p class="muted">${d ? 'Chuỗi ngày học đã được giữ. Làm thêm lượt nữa nếu muốn.' : 'Làm xong là giữ chuỗi ngày học hôm nay.'}</p></div>
         <a class="btn btn-sm ${d ? 'b-o' : 'b-r'}" href="#/luyen-tap/luyen-nhanh">${d ? 'Làm thêm 5 câu' : 'Bắt đầu'} ${icon.next(16)}</a></section></div>
       ${tipOk && tip ? `<p class="wk-hint pr-tip" data-tour-at="pr-tip">${icon.bulb(14)} <a href="${A.url.drill(tip.t)}">${esc(U(weakest ? 'wkTip' : 'wkTry', { dang: A.QTYPES[tip.t].name }))}</a><span class="muted"> · </span><a class="muted" href="#/tien-do">${esc(U('wkMore'))}</a></p>` : ''}`;
   };

@@ -27,7 +27,7 @@ module.exports = {
   'hoi-tutor': dm({ route: '#/', click: '[data-tour-at="tutor"]' }),
   'hoi-mentor': [{ route: '#/hoi-mentor', vp: 'd', h: 1800, ls: { 'itts-mq-force': 'open' } }, { route: '#/hoi-mentor', vp: 'm', ls: { 'itts-mq-force': 'open' } }],
   /* cuốn quản trị */
-  'sua-cau-trong-buoi': [{ app: AD, route: '#/tong-quan', vp: 'd', clip: { x: 0, y: 0, width: 560, height: 440 } }, { app: AD, route: '#/soan/khoa-hoc/vstep-b1/0/1/2', vp: 'd' }],
+  'sua-cau-trong-buoi': [{ app: AD, route: '#/khoa-hoc', vp: 'd', clip: { x: 0, y: 0, width: 560, height: 440 } }, { app: AD, route: '#/soan/khoa-hoc/vstep-b1/0/1/2', vp: 'd' }],
   'dan-handout': [{ app: AD, route: '#/soan/khoa-hoc/vstep-b1/0/1/2', vp: 'd' }, { app: AD, route: '#/soan/khoa-hoc/vstep-b1/0/1/2', vp: 'd', click: 'button:has-text("Nhập nhiều câu")' }],
   'tao-buoi': [{ app: AD, route: '#/soan/khoa-hoc/vstep-b1/0/0', vp: 'd' }],
   'sua-tren-app': [{ app: A, route: '#/khoa-hoc/vstep-b1', vp: 'd', ls: { 'itts-admin-mode': '1' }, click: ['.adm-menu summary'] }, { app: A, route: '#/khoa-hoc/vstep-b1', vp: 'd', ls: { 'itts-admin-mode': '1' }, click: ['[data-admedit]'] }],

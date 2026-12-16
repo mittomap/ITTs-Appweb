@@ -6,7 +6,7 @@
   /* Bộ đếm: mặc định không tích, chỉ nhớ riêng từng đề */
   const timerMap = () => { try { return JSON.parse(localStorage.getItem('itts-timer-per') || '{}'); } catch (e) { return {}; } };
   /* Kỳ thi mặc định: kỳ thi của khóa đang học */
-  const mainExam = () => { const c = A.findCourse(A.MAIN_COURSE); return (c && c.exam) || 'VSTEP'; };
+  const mainExam = () => { const c = A.findCourse(A.myCourse() || A.MAIN_COURSE); return (c && c.exam) || 'VSTEP'; };
   A.views.practice = () => {
     let filter = 'all', ex = mainExam(); const openG = new Set(); /* khóa đang mở hết đề */
     /* Mỗi đề một ô tích riêng; lựa chọn gần nhất chỉ làm mặc định ban đầu cho các đề chưa chạm tới */
@@ -15,15 +15,17 @@
     return {
       title: 'Luyện tập', edit: () => '#/soan/luyen-tap',
       html() {
-        const exams = [...new Set(A.PRACTICE.map(A.examOf))].sort((x, y) => (x === 'VSTEP' ? -1 : y === 'VSTEP' ? 1 : x < y ? -1 : 1));
+        const exams = A.myExams([...new Set(A.PRACTICE.map(A.examOf))].sort((x, y) => (x === 'VSTEP' ? -1 : y === 'VSTEP' ? 1 : x < y ? -1 : 1)));
         if (!exams.includes(ex)) ex = exams[0] || 'VSTEP';
+        /* Khối trên (Bài Mentor giao, Luyện nhanh, gợi ý dạng nên luyện) không đổi theo kỳ thi hay kỹ năng đang lọc, để bấm lọc trang không nhảy. Ngân hàng câu theo dạng hiện là VSTEP nên khối này có khi học viên có VSTEP */
+        const topOn = exams.includes('VSTEP');
         const inEx = A.PRACTICE.filter((t) => A.examOf(t) === ex);
         const sks = (ex === 'APTIS' ? ['core'] : []).concat(Object.keys(A.skillMeta)).filter((k) => inEx.some((t) => t.skill === k));
         if (filter !== 'all' && !sks.includes(filter)) filter = 'all';
         const list = inEx.filter((t) => filter === 'all' || t.skill === filter);
         const best = (id) => store.get().tests.filter((x) => x.id === id && x.score10 != null).reduce((m, x) => Math.max(m, x.score10), -1);
         /* Nhóm theo khóa, theo thứ tự khóa trong lộ trình; khóa đang học lên đầu */
-        const cids = A.COURSES.map((c) => c.id).filter((id) => list.some((t) => A.courseOfT(t) === id)).sort((x, y) => (x === A.MAIN_COURSE ? -1 : y === A.MAIN_COURSE ? 1 : 0));
+        const MY = A.myCourse(), cids = A.COURSES.map((c) => c.id).filter((id) => list.some((t) => A.courseOfT(t) === id)).sort((x, y) => (x === (MY || A.MAIN_COURSE) ? -1 : y === (MY || A.MAIN_COURSE) ? 1 : 0) || (A.findCourse(y).owned ? 1 : 0) - (A.findCourse(x).owned ? 1 : 0));
         const rest = list.filter((t) => !cids.includes(A.courseOfT(t)));
         const card = (t) => { const m = A.skMeta(t.skill), b = best(t.id); return `<article class="test-card"><div class="row" style="align-items:flex-start"><span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](20)}</span><span class="tag t-gray">${icon.clock(13)} ${t.mins} phút</span></div><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p><div class="meta"><span class="tag t-gray">${m.name}</span>${A.diffTag(t.level)}</div><div class="tc-best">${b >= 0 ? `<span class="tag t-grn">Cao nhất ${b.toFixed(1)}</span>` : '<span class="tag t-gray">Chưa làm</span>'}</div><div class="tc-acts"><button class="btn btn-sm b-o" data-start="${t.id}">Bắt đầu</button><label class="tc-timer" data-tour-at="timer" title="Tích để tính giờ ${t.mins} phút, nộp bài mới xem đáp án"><input type="checkbox" data-timer="${t.id}" ${tOn(t.id) ? 'checked' : ''}><span>Bộ đếm</span></label></div></article>`; };
         /* Xem Tất cả: mỗi khóa hiện vài đề đầu (điện thoại 3, máy tính 6), bấm Xem đủ để mở hết, giống danh sách buổi ở trang khóa học */
@@ -34,10 +36,10 @@
         const intros = ['Đề rút gọn đúng dạng APTIS. Core, Đọc, Nghe chấm ngay; Viết, Nói có bài mẫu để tự chấm.',
           'Đề rút gọn đúng dạng bài thi. Đọc, Nghe chấm ngay theo thang 10; Viết, Nói có bài mẫu để tự chấm.'];
         return `${A.pageHead({ lead: '', title: `Luyện tập ${esc(ex)} theo kỹ năng`, sub: A.keepH(ex === 'APTIS' ? 0 : 1, intros) + '<p class="ph-sub ph-note">Mặc định xem đáp án ngay sau mỗi câu. Tích <b>Bộ đếm</b> trên thẻ đề nếu muốn tính giờ như đi thi.</p>' })}
-        ${ex === 'VSTEP' ? A.practiceTop(filter) : ''}
+        ${topOn ? A.practiceTop(ex) : A.mhwCard ? A.mhwCard() : ''}
         <div class="pr-filters">${exams.length > 1 ? `<div class="filters" role="group" aria-label="Chọn kỳ thi" data-nosnap>${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e} <small>${A.PRACTICE.filter((t) => A.examOf(t) === e).length}</small></button>`).join('')}</div>` : ''}
         <div class="row c-tabs" id="pr-filter" data-nosnap><div class="filters" role="group" aria-label="Lọc theo kỹ năng">${[['all', 'Tất cả']].concat(sks.map((k) => [k, A.skMeta(k).name])).map((f) => `<button data-filter="${f[0]}" aria-pressed="${filter === f[0]}">${f[0] !== 'all' ? icon[A.skMeta(f[0]).icon](15) : ''}${f[1]} <small>${inEx.filter((t) => f[0] === 'all' || t.skill === f[0]).length}</small></button>`).join('')}</div>${A.wbook ? `<a class="btn btn-sm b-o ws-link" href="${A.url.practiceWrong()}">${icon.redo(15)} Sổ câu sai${A.wbook.count('p') ? ` <i>${A.wbook.count('p')}</i>` : ''}</a>` : ''}</div></div>
-        <div class="grp-flow">${cids.map((id) => group(A.courseName(A.findCourse(id)), id === A.MAIN_COURSE ? 'Khóa đang học · ' : '', list.filter((t) => A.courseOfT(t) === id), id)).join('')}${rest.length ? group('Dùng chung', '', rest, '_') : ''}</div>
+        <div class="grp-flow">${cids.map((id) => group(A.courseName(A.findCourse(id)), id === MY ? A.uiTx('grpMine') + ' · ' : '', list.filter((t) => A.courseOfT(t) === id), id)).join('')}${rest.length ? group('Dùng chung', '', rest, '_') : ''}</div>
         ${!list.length ? `<div class="card empty">${cam('think', 72)}<p>Chưa có đề ${esc(ex)} cho kỹ năng này.</p></div>` : ''}`;
       },
       onClick(b) { if (b.dataset.allg) { const g = b.dataset.allg; if (openG.has(g)) openG.delete(g); else openG.add(g); return true; } if (b.dataset.ex) { ex = b.dataset.ex; return true; } if (b.dataset.filter) { filter = b.dataset.filter; return true; } if (b.dataset.start) { location.hash = A.url.exam(b.dataset.start, !tOn(b.dataset.start)); } },

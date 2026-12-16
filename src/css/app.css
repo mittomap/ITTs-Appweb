@@ -74,7 +74,7 @@ p{margin:0}
   .side{display:none}
   .topbar .brand{display:flex}.topbar h1{display:none}
   .topbar .brand small{display:none}
-  /* Trang con trên điện thoại: nút quay lại thay chỗ logo (không bị nén rồi nằm dưới nút Quản trị, chuỗi ngày), tên trang vẫn hiện, dài thì cắt "…" (docs/10 mục 11) */
+  /* Trang con trên điện thoại: nút quay lại thay chỗ logo (không bị nén rồi nằm dưới nút Quản trị, chuỗi ngày), tên trang vẫn hiện, dài thì cắt "…" (docs/10 mục 13) */
   .topbar.has-crumb .brand{display:none}
   .topbar .crumb{flex:1 1 auto;min-width:0;gap:8px}
   .topbar .crumb .ib{flex:none}
@@ -624,7 +624,7 @@ button.ses-h:hover{background:var(--soft2)}
 .tutor-fab.in-lesson .tutor-cam svg{width:48px;height:48px}
 @media (max-width:759px){.tutor-fab{bottom:84px;right:14px}}
 /* Màn làm bài (buổi học, đề, Thi thử, câu hỏi luyện tập, sổ câu sai) trên điện thoại, máy tính bảng: ẩn bé nổi, vì bé đứng đè đáp án ngay khi mở màn.
-   Hỏi Mentor vẫn có ở nút Hỏi Mentor câu này / về buổi này trong màn (docs/10 mục 11) */
+   Hỏi Mentor vẫn có ở nút Hỏi Mentor câu này / về buổi này trong màn (docs/10 mục 13) */
 @media (max-width:1023px){.tutor-fab.in-lesson{display:none}}
 @media (prefers-reduced-motion:reduce){.tutor-cam{animation:none}}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}}
@@ -665,7 +665,7 @@ button.ses-h:hover{background:var(--soft2)}
 .tutor-bubble{transition:opacity .4s,transform .4s}
 .tutor-fab.quiet .tutor-bubble{opacity:0;transform:translateY(6px);pointer-events:none}
 .tutor-fab.quiet:hover .tutor-bubble{opacity:1;transform:none;pointer-events:auto}
-/* Chừa đáy trang đúng bằng chỗ Bé Cam nổi đang chiếm (--fab-h do tutor.js đo; bé ẩn thì 0): cuộn hết trang thì nút, đáp án cuối không nằm dưới bé (docs/10 mục 11).
+/* Chừa đáy trang đúng bằng chỗ Bé Cam nổi đang chiếm (--fab-h do tutor.js đo; bé ẩn thì 0): cuộn hết trang thì nút, đáp án cuối không nằm dưới bé (docs/10 mục 13).
    Điện thoại luôn chừa ít nhất chỗ thanh tab dưới cùng. */
 .content,#full{padding-bottom:max(40px,calc(var(--fab-h,0px) + 12px))}
 @media (max-width:759px){.content,#full{padding-bottom:max(calc(84px + env(safe-area-inset-bottom)),calc(var(--fab-h,0px) + 12px))}}
@@ -1980,7 +1980,7 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .ws-page .ws-head h2{margin:2px 0 4px;font-size:24px}
 .ws-page .ws-head p{margin:0;font-size:14px;max-width:620px}
 .ws-page .card.pad{display:flex;flex-direction:column;gap:12px}
-.ws-nudge{display:flex;align-items:center;gap:14px;padding:14px 16px;border-left:4px solid var(--red);color:inherit;text-decoration:none}
+.ws-nudge{display:flex;align-items:center;gap:14px;padding:14px 16px;color:inherit;text-decoration:none}
 .ws-nudge .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--redT);color:var(--redI);flex:none}
 .ws-nudge>div{flex:1;min-width:0}
 .ws-nudge p{margin:2px 0 0;font-size:13.5px}
@@ -2735,13 +2735,13 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-call{border:2px solid var(--ac)}
 .mq-call h2{font-size:20px;margin:2px 0 4px}
 .mq-call [data-mq-cd]{font-size:18px;color:var(--ac)}
-.mq-zoom{background:#16181D;color:#F2F3F6;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.mq-zoom{background:linear-gradient(180deg,#2A2D36,#1E2028);color:#F2F3F6;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .mq-z-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;padding:2px 4px}
 .mq-z-t{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#2A2E37;color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
 .mq-z-t.lite{background:var(--soft,#F1F3F6);color:var(--ink,#12151C)}
 .mq-z-t.warn{background:#7A4A00;color:#FFE2A8}
 .mq-z-t.pause{background:#1E3A5F;color:#CFE3FF;font-weight:600}
-.mq-z-stage{position:relative;display:grid;place-items:center;min-height:300px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#2B303A,#1B1E24)}
+.mq-z-stage{position:relative;display:grid;place-items:center;min-height:300px;border-radius:14px;background:radial-gradient(38% 50% at 50% 42%,color-mix(in srgb,var(--bac,var(--ac)) 30%,transparent) 0%,transparent 100%),#23252D}
 .mq-z-tile{display:flex;flex-direction:column;align-items:center;gap:10px}
 .mq-z-tile small{font-size:13px;color:#C9CDD6}
 .mq-z-av{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:36px;font-weight:800;background:var(--ac);color:#fff}
@@ -2755,7 +2755,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-z-b.end{background:var(--red);color:#fff}
 .mq-z-note{font-size:12.5px;color:#A3A9B6;text-align:center}
 /* Phòng Zoom thật (Zoom Meeting SDK nhúng trong trang) */
-.mq-zslot{min-height:360px;border-radius:12px;overflow:hidden;background:#0E0F12}
+.mq-zslot{min-height:360px;border-radius:12px;overflow:hidden;background:#23252D}
 .mq-zhost{width:100%}
 .mq-wantnow{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}.mq-wantnow b{color:var(--ink)}
 .mq-moveopts{gap:8px;margin-top:12px}.mq-moveopts .btn{width:100%;justify-content:flex-start}
@@ -2769,7 +2769,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-hmore{display:flex;justify-content:center;align-items:center;gap:12px}
 .mq-h .row{justify-content:flex-start;gap:6px;flex-wrap:wrap}
 .mq-h p{white-space:pre-line;font-size:15px}
-.mq-ans{align-self:stretch;padding:10px 14px;border-left:3px solid var(--grn);background:var(--grnT);border-radius:0 10px 10px 0;display:flex;flex-direction:column;gap:4px}
+.mq-ans{align-self:stretch;padding:10px 14px;background:var(--grnT);border-radius:10px;display:flex;flex-direction:column;gap:4px}
 .mq-ans b{color:var(--grnI);font-size:13px}
 .mq-docs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
 .mq-docs a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--grnI)}
@@ -2798,7 +2798,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 @media (max-width:480px){.ask-btn .ask-l{display:none}.ask-btn .ask-s{display:inline}}
 .rl-acts .ask-btn{flex:none}
 /* Ngữ cảnh câu hỏi gửi từ bài học (app và admin dùng chung) */
-.mq-ctx{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-left:3px solid var(--red);background:var(--soft2);border-radius:0 10px 10px 0;font-size:14px;color:var(--ink2);align-self:stretch}
+.mq-ctx{display:flex;flex-direction:column;gap:2px;padding:8px 12px;background:var(--soft2);border-radius:10px;font-size:14px;color:var(--ink2);align-self:stretch}
 .mq-ctx>b{font-size:13px;color:var(--mute)}
 .mq-ctx span b{color:var(--ink)}
 .dlg-mqa{width:min(540px,100%)}
@@ -2915,7 +2915,6 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 @media (max-width:640px){.mq-live .mq-rooms{grid-template-columns:1fr}.mq-rc{padding:14px}.mq-qc-n b{font-size:30px}}
 .mq-rc-st{align-self:flex-start;font-size:12px;padding:3px 10px;margin-top:-4px}
 /* Bài Mentor giao (Luyện tập, Hỏi Mentor) */
-.mhw{border-left:4px solid var(--red, #E11D2E)}
 .mhw-l{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .mhw-i{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:var(--soft2)}
 .mhw-i small{display:block;font-size:12px}
@@ -2927,22 +2926,20 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 @media (max-width:560px){.mhw-i{flex-direction:column;align-items:stretch}.mhw-i .btn{justify-content:center}}
 /* Phòng chờ Zoom: lớp phủ của app thay chữ gốc của Zoom, đồng hồ lượt chưa chạy */
 .mq-zslot{position:relative}
-.mq-zheld{position:absolute;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:#0E0F12;color:#fff}
+.mq-zheld{position:absolute;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:radial-gradient(38% 50% at 50% 42%,color-mix(in srgb,var(--bac,var(--ac)) 30%,transparent) 0%,transparent 100%),linear-gradient(180deg,#2A2D36,#1E2028);color:#fff}
 .mq-zheld p{max-width:420px;margin:0;font-size:15px;line-height:1.55;color:rgba(255,255,255,.86)}
-.mq-zheld-sp{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;animation:mqzsp 1s linear infinite}
-@keyframes mqzsp{to{transform:rotate(360deg)}}
 /* Số đỏ trên menu (bài Mentor giao chưa làm), cùng kiểu số đỏ trên menu admin */
 .nav-a,.tabbar a{position:relative}
 .nav-n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:11.5px;font-weight:700;font-style:normal;display:inline-grid;place-items:center;margin-left:auto}
 .tabbar .nav-n{position:absolute;top:2px;left:calc(50% + 6px);margin:0;min-width:18px;height:18px;font-size:11px;padding:0 5px}
 @media (max-width:1023px){.side .nav-n{position:absolute;top:4px;right:2px;margin:0;min-width:18px;height:18px;padding:0 5px}}
 .mq-qc-h{font-size:13px;line-height:1.4;margin:0}
-/* Thẻ phòng: phòng có Mentor (viền xanh, nền xanh rất nhạt, hình đầy màu) khác hẳn phòng chưa có Mentor (nền xám, chữ mờ, hình xám) (16/12/2026) */
-.mq-rc.on{border:1.5px solid color-mix(in srgb,var(--grn) 45%,transparent);background:linear-gradient(180deg,var(--grnT) 0,var(--card) 75%)}
-.mq-rc.on:hover{border-color:var(--grn);box-shadow:0 4px 14px rgba(30,158,87,.12)}
-.mq-rc.on .mq-rc-pic{background:radial-gradient(circle at 50% 40%,#fff 0,var(--grnT) 78%);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--grn) 35%,transparent)}
+/* Thẻ phòng: phòng có Mentor (nền xanh rất nhạt, chấm xanh, hình đầy màu) khác phòng chưa có Mentor (nền xám, chữ mờ, hình xám). Không dùng viền màu (anh không thích), viền giữ màu --line như mọi thẻ (16/12/2026) */
+.mq-rc.on{background:linear-gradient(180deg,var(--grnT) 0,var(--card) 75%)}
+.mq-rc.on:hover{box-shadow:0 4px 14px rgba(18,21,28,.08)}
+.mq-rc.on .mq-rc-pic{background:radial-gradient(circle at 50% 40%,#fff 0,var(--grnT) 78%)}
 .mq-rc.on .mq-rc-m div{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
-.mq-rc:not(.on):not(.mq-qc){background:var(--soft2);border-style:dashed;box-shadow:none}
+.mq-rc:not(.on):not(.mq-qc){background:var(--soft2);box-shadow:none}
 .mq-rc:not(.on):not(.mq-qc) .mq-rc-id b,.mq-rc:not(.on):not(.mq-qc) .mq-rc-av{color:var(--mute)}
 .mq-rc:not(.on):not(.mq-qc) .mq-rc-off{color:var(--faint,var(--mute))}
 .mq-qc{background:var(--card);border-style:solid}
@@ -3042,3 +3039,16 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 /* Thẻ đề (người duyệt 16/12): mỗi thẻ một điểm màu là biểu tượng kỹ năng; nhãn kỹ năng, cấp độ, số đề để xám; nút để viền (chỉ đề đang làm dở dùng nút màu nhấn) */
 .mock-card .mk-no{background:var(--soft2);color:var(--ink2)}
 .test-card .b-o{box-shadow:none}
+/* Phòng có Mentor đang trực: hiệu ứng "đang trực tuyến" nhẹ và chậm thay cho viền màu (anh không thích viền màu, 16/12/2026). Vầng sáng xanh quanh thẻ thở chậm và chấm xanh ở ảnh chữ cái tỏa sóng (dùng lại mqpulse); chỉ 2 hiệu ứng, không thêm. Phòng chưa có Mentor không có hiệu ứng. Máy bật giảm chuyển động thì tắt hết (quy tắc chung đầu file) */
+@keyframes mqGlow{0%,100%{box-shadow:0 1px 2px rgba(18,21,28,.04),0 0 0 0 rgba(30,158,87,0)}50%{box-shadow:0 1px 2px rgba(18,21,28,.04),0 0 10px 3px rgba(30,158,87,.28)}}
+.mq-rc.on{animation:mqGlow 3.2s ease-in-out infinite}
+.mq-rc.on .mq-rc-av.live::after{animation:mqpulse 2s ease-out infinite}
+.pg-two>:only-child{grid-column:1/-1}
+.daily .daily-t .eyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Màn gọi chung Mentor và học viên (16/12/2026, anh chọn phương án 2): ảnh tròn có vòng sóng lan khi đang kết nối */
+.mq-zring{position:relative;display:grid;place-items:center}
+.mq-zring i,.mqh-zc-ring{position:absolute;inset:0;border-radius:50%;background:var(--bac,var(--ac,#F08A3C));opacity:0;animation:mqZr 2.4s ease-out infinite}
+.mq-zring i:nth-child(2),.mqh-zc-ring:nth-child(2){animation-delay:.8s}.mq-zring i:nth-child(3),.mqh-zc-ring:nth-child(3){animation-delay:1.6s}
+.mq-zring .mq-z-av{position:relative;z-index:1}
+@keyframes mqZr{0%{transform:scale(1);opacity:.35}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mq-zring i{animation:none}}

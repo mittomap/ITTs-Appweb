@@ -34,7 +34,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       /* Thanh trên cùng chỉ có đúng 1 nút bánh răng Quản trị (gộp Vào trang quản trị + Sửa trực tiếp), không lặp khi gộp code */
       const [nAdm, hasBar] = await p.evaluate(() => [document.querySelectorAll('.chip-adm').length, !!document.querySelector('.topbar')]);
       check(nAdm === (hasBar ? 1 : 0), `${vp.width}px ${r}: đúng 1 nút Quản trị trên thanh trên cùng (có ${nAdm})`);
-      /* Nút nổi không che việc cần làm (docs/10 mục 11): nút quay lại trên thanh trên cùng không bị nút khác đè (lỗi 16/12: bánh răng Quản trị đè nút quay lại trên điện thoại);
+      /* Nút nổi không che việc cần làm (docs/10 mục 13): nút quay lại trên thanh trên cùng không bị nút khác đè (lỗi 16/12: bánh răng Quản trị đè nút quay lại trên điện thoại);
          cuộn hết trang thì Bé Cam nổi (.tutor-cam) không còn nằm đè nút, đáp án nào (lỗi: .content chừa đáy ít hơn chỗ bé đứng) */
       const cover = await p.evaluate(async (task) => { const out = [];
         const bk = document.querySelector('.topbar .crumb .ib'); if (bk && bk.getClientRects().length) { const q = bk.getBoundingClientRect(), t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); if (q.width < 30 || !t || !bk.contains(t)) out.push('nút quay lại bị che hoặc bị nén'); }
@@ -313,6 +313,13 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     const b2 = await over(), lt = await p.evaluate(() => { const f = document.getElementById('pr-filter'); return { noWeak: !document.querySelector('.pr-top .weak, .pr-top + .weak'), hw: !!document.querySelector('.pr-top .mhw'), next: !!(f && f.parentElement.classList.contains('pr-filters') && f.parentElement.nextElementSibling && f.parentElement.nextElementSibling.classList.contains('grp-flow') && (!f.previousElementSibling || f.previousElementSibling.matches('.filters'))) }; });
     const y0 = await p.evaluate(() => scrollY); await p.evaluate(() => document.querySelector('#pr-filter [data-filter="listening"]').click()); await p.waitForTimeout(1200);
     const after = await p.evaluate((y0) => ({ still: Math.abs(scrollY - y0) < 2, nghe: [...document.querySelectorAll('.grp-flow .test-card')].length > 0 && document.querySelector('#pr-filter [data-filter="listening"]').getAttribute('aria-pressed') === 'true' }), y0);
+    /* Theo khóa đã mua (16/12/2026): mua mỗi VSTEP thì không có hàng chọn kỳ thi; mua cả hai thì bấm APTIS, bấm Viết thanh lọc không dịch chỗ */
+    const own = async (ids) => { await p.evaluate((ids) => { App.COURSES.forEach((c) => { c.owned = ids.includes(c.id); }); location.hash = '#/x'; setTimeout(() => { location.hash = '#/luyen-tap'; }, 30); }, ids); await p.waitForTimeout(900); };
+    await own(['vstep-b1']); const onlyV = await p.locator('[data-ex]').count() === 0;
+    await own(['vstep-b1', 'aptis-b1']); const fy = () => p.evaluate(() => Math.round(document.getElementById('pr-filter').getBoundingClientRect().top + scrollY)), f0 = await fy();
+    await p.evaluate(() => document.querySelector('[data-ex="APTIS"]').click()); await p.waitForTimeout(500); const f1 = await fy();
+    await p.evaluate(() => document.querySelector('[data-ex="VSTEP"]').click()); await p.waitForTimeout(300); await p.evaluate(() => document.querySelector('#pr-filter [data-filter="writing"]').click()); await p.waitForTimeout(500); const f2 = await fy();
+    check(onlyV && f0 === f1 && f0 === f2, `${vp.width}px Luyện tập theo khóa đã mua: chỉ VSTEP không có hàng chọn kỳ thi (${onlyV}); cả hai: bấm APTIS, bấm Viết thanh lọc đứng yên (${f0}/${f1}/${f2})`);
     const bad = b1.concat(b2); const ok = rows && lt.noWeak && lt.hw && lt.next && after.still && after.nghe;
     check(ok && !bad.length, `${vp.width}px Luyện tập, Tiến độ: Điểm mạnh, yếu ở Tiến độ (${rows} dạng) không đè, không tràn, chưa đủ câu không hiện %; Luyện tập thanh lọc sát danh sách (${lt.next}), bấm Nghe thì lọc đúng (${after.nghe}) và trang đứng yên (${after.still}) ${bad.slice(0, 4).join(' | ')}`);
     await p.close();

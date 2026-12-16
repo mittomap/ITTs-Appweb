@@ -1,6 +1,6 @@
 # 10. Nguyên tắc hiển thị: lúc nào nhìn cũng thoáng
 
-Áp cho app học viên, trang quản trị (kể cả Điều hành Mentor) và web giới thiệu. Ghi ngày 16/12/2026 theo yêu cầu của anh: dù trình duyệt zoom bao nhiêu hay màn hình cỡ nào, trang vẫn phải dễ đọc và thoáng.
+Áp cho app học viên, trang quản trị (kể cả Điều hành buổi) và web giới thiệu. Ghi ngày 16/12/2026 theo yêu cầu của anh: dù trình duyệt zoom bao nhiêu hay màn hình cỡ nào, trang vẫn phải dễ đọc và thoáng.
 
 ## 1. Cỡ thật trên màn mới là thứ cần giữ
 Cỡ thật = cỡ trong CSS × cỡ hiển thị của trang (admin › Cỡ hiển thị, mặc định 90% trên máy tính) × zoom của trình duyệt.
@@ -40,7 +40,7 @@ Công cụ dò (`scripts/float-audit.js`) báo **CHỮ NHỎ** khi cỡ thật d
 Trong lưới, thẻ dùng `minmax(0, 1fr)` để chữ dài xuống dòng chứ không đẩy vỡ khung.
 
 ## 6. Phần nổi
-Xem thêm mục 11 (nút nổi, thanh trên cùng). Theo [09](09-quy-trinh-audit-giao-dien.md): lúc trang vừa mở không thứ gì nổi lên che nội dung; thứ đã có sẵn ở màn đầu thì bản nổi chỉ hiện khi người xem đã cuộn qua; trên điện thoại bạn đồng hành không tự chào (admin › Cỡ hiển thị bật lại được).
+Xem thêm mục 13 (nút nổi, thanh trên cùng). Theo [09](09-quy-trinh-audit-giao-dien.md): lúc trang vừa mở không thứ gì nổi lên che nội dung; thứ đã có sẵn ở màn đầu thì bản nổi chỉ hiện khi người xem đã cuộn qua; trên điện thoại bạn đồng hành không tự chào (admin › Cỡ hiển thị bật lại được).
 
 ## 7. Khối đầu trang: gọn, không phí chỗ
 Ghi ngày 16/12/2026 theo yêu cầu của anh (khối đầu trang Luyện tập cao 229px, nhãn "Luyện tập" lặp tên trang, 2 đoạn mô tả, bé cam nằm tít bên phải, nửa thẻ trống).
@@ -86,7 +86,59 @@ Ghi ngày 16/12/2026 theo góp ý của anh: thẻ đề ở Luyện tập lên 
 ## 10. Khi audit
 Chạy `scripts/float-audit.js`, xem các dòng CHỮ NHỎ, CHỒNG NHAU, CHE NỘI DUNG. Xem tận mắt ảnh ở 1280×720 (màn laptop chật nhất) và 390. Nếu được, kiểm thêm với trình duyệt zoom 80% và 110%.
 
-## 11. Nút nổi và thanh trên cùng: không đè việc cần làm
+## 9. Hiệu ứng "đang trực tuyến", "đến lượt" (16/12/2026, anh duyệt)
+- Không dùng viền màu để báo trạng thái thẻ (viền xanh, vạch đỏ bên trái…). Viền thẻ luôn là màu `--line` như mọi thẻ. Trạng thái báo bằng nền nhạt, chấm màu, hình đầy màu hay xám mờ.
+- Hiệu ứng sáng nhẹ, thở chậm chỉ dùng cho chỗ cần báo một người thật đang có mặt hoặc một việc đang đợi mình ngay lúc này. Hiện có: thẻ phòng có Mentor đang trực (`.mq-rc.on`: vầng sáng quanh thẻ `mqGlow`, chấm xanh tỏa sóng `mqpulse`, chu kỳ 2 đến 3,2 giây), hộp "Tới lượt bạn" (`.dlg-mqcall`, `mqPulse`), chấm đang trực `.mq-pulse`.
+- Không dùng cho thẻ bình thường, nút, khuyến mãi, thông báo thường. Mỗi màn tối đa một nhóm đang thở. Phòng, thẻ không hoạt động thì đứng yên.
+- Máy bật giảm chuyển động (prefers-reduced-motion) thì mọi hiệu ứng tắt (quy tắc chung đầu app.css).
+
+## 11. Viền màu: không dùng để nhấn (anh chốt 16/12/2026)
+Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không thread nào làm lại:
+- **Không dùng viền màu, vạch màu bên trái, hay bóng viền màu (`box-shadow: inset 4px 0 0 …`) để nhấn, đánh dấu thẻ đang chọn hay phân biệt trạng thái.** Viền thẻ luôn là `--line`, như mọi thẻ.
+- Muốn phân biệt thì dùng các cách sau: nền nhạt ở đầu thẻ hoặc cả dòng, chấm màu trên ảnh đại diện, nhãn chữ ("Đang trong phòng", "Lượt đã xong lúc 14:05"), chữ tên đổi màu.
+  - Ví dụ: Điều hành buổi phân biệt lượt đang trong phòng (xanh lá) với lượt cũ đang xem lại (xanh dương) chỉ bằng nền đầu thẻ, chấm và dòng trạng thái.
+- **Được giữ (vì mang nghĩa, không phải để nhấn):**
+  - viền đáp án đúng/sai khi chấm;
+  - ô nhập báo lỗi;
+  - vòng focus bàn phím.
+- **Còn phải rà (16/12/2026), từng chỗ đổi sang nền nhạt, chấm hoặc nhãn:**
+  - app.css:
+    - `.course-card.on`, `.course-card.reco`, `.bundle`
+    - `.fc.on`
+    - `.sess.passed`, `.sess.doing`
+    - `.l-panel .ses.here`
+    - `.price.big` (viền đứt đỏ)
+    - `.stk-d.today`
+    - `.rl-pass p.rl-hi` (vạch vàng)
+    - `.tt-card.on`, `.cd-step.on`
+    - `.er-opt[aria-pressed]`, `.sh-opt.on`, `.acc-opt:has(:checked)`
+    - `.sq.cur`
+    - `.filters button[aria-pressed=true]`, `.ws-chip[aria-pressed]`, `.pg-ctabs`
+    - `.mq-call`, `.mq-callbar`, `.dlg-mqcall`
+  - admin.css: `.ad-chip[aria-pressed]` (chip đang chọn viền đỏ, dùng ở nhiều trang admin).
+  - Đã bỏ (16/12/2026):
+    - thẻ hồ sơ và thẻ ghi chú ở Điều hành buổi;
+    - dòng Hôm nay đang chọn;
+    - `.ws-nudge` (vạch đỏ bên trái);
+    - thẻ phòng Mentor, `.mhw`, `.mq-ans`, `.mq-ctx`;
+    - `.mp-hero`, `.mp-day.today`, `.mqh-held` (thread Hàng chờ).
+
+## 12. Màn gọi video (Mentor và học viên, anh chọn phương án 2 ngày 16/12/2026)
+- Khung video không để nền đen tuyền. Nền xám than (`#2A2D36` → `#1E2028`) có quầng sáng nhẹ theo màu bé đang chọn (`--bac`).
+- **Chưa có video:**
+  - Ảnh tròn lớn ở giữa, dưới là tên và một dòng trạng thái.
+  - Đáy khung có thanh nhỏ ghi tên phòng.
+  - Ảnh tròn là chữ cái tên học viên, có huy hiệu bé nhỏ ở góc. Phòng trống thì bé làm ảnh tròn. Chưa vào phòng thì dùng ảnh Mentor.
+- **Đang kết nối hoặc đang gọi:**
+  - Có vòng sóng lan quanh ảnh (`mqZr`) và ba chấm.
+  - Lúc trống hoặc đã vào phòng thì đứng yên, không có hiệu ứng chờ, để khỏi trông như bị treo.
+- **Lỗi:** báo ngay trong khung ("Chưa mở được phòng Mentor" kèm lý do), có nút Thử lại.
+- **Video thật** phủ kín khung; màn chờ nằm dưới.
+- Code:
+  - Mentor: `zBe` và `.mqh-zcall` (admin.js, admin.css).
+  - Học viên: `.mq-zoom`, `.mq-z-stage`, `.mq-zheld`, `.mq-zring` (app.css, views/mentor.js).
+
+## 13. Nút nổi và thanh trên cùng: không đè việc cần làm
 Lỗi gốc 16/12/2026: Bé Cam nổi đè đáp án, nút Nộp bài, nút Đã hoàn thành buổi học; bánh răng Quản trị đè nút quay lại trên điện thoại. Cùng một gốc: thứ cố định trên màn hình chiếm chỗ mà trang không chừa ra.
 - **Màn làm bài** (buổi học, đề, Thi thử đang làm, mọi màn câu hỏi trong Luyện tập, sổ câu sai): dưới 1024px Bé Cam ẩn hẳn. Hỏi Mentor vẫn có ở nút *Hỏi Mentor câu này* / *về buổi này* trong màn. Từ 1024px bé thu nhỏ, nằm ngoài cột nội dung.
 - **Chừa đáy trang đúng bằng chỗ bé chiếm**: `tutor.js` đo `--fab-h` (0 khi bé ẩn, vd. trang thanh toán), `.content` và `#full` chừa `--fab-h + 12px` (điện thoại tối thiểu chỗ thanh tab). Cuộn hết trang thì không nút nào nằm dưới bé, và không thừa khoảng trắng ở trang không có bé.

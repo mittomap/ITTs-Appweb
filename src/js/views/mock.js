@@ -40,14 +40,14 @@
   /* Bài đang làm dở lưu trên máy; dữ liệu cũ hoặc hỏng thì bỏ qua, làm lại từ đầu */
   const load = (id) => { try { const v = JSON.parse(localStorage.getItem(KEY(id)) || 'null'); return v && typeof v === 'object' && !Array.isArray(v) && Number.isInteger(v.sec) && v.sec >= -1 && v.sec <= SECS.length && Array.isArray(v.left) ? v : null; } catch (e) { return null; } };
 
-  A.views.mocks = () => { let ex = (A.findCourse(A.MAIN_COURSE) || {}).exam || 'VSTEP'; return {
+  A.views.mocks = () => { let ex = (A.findCourse(A.myCourse() || A.MAIN_COURSE) || {}).exam || 'VSTEP'; return {
     edit: () => '#/soan/thi-thu',
     title: 'Thi thử',
     onClick(b) { if (b.dataset.ex) { ex = b.dataset.ex; return true; } },
     html() {
       const hist = store.get().tests.filter((t) => t.skill === 'mock');
       const best = (id) => hist.filter((t) => t.id === id && t.score10 != null).reduce((m, t) => Math.max(m, t.score10), -1);
-      const exams = [...new Set(A.MOCKS.map(A.examOf))].sort((x, y) => (x === 'VSTEP' ? -1 : y === 'VSTEP' ? 1 : x < y ? -1 : 1));
+      const exams = A.myExams([...new Set(A.MOCKS.map(A.examOf))].sort((x, y) => (x === 'VSTEP' ? -1 : y === 'VSTEP' ? 1 : x < y ? -1 : 1)));
       if (!exams.includes(ex)) ex = exams[0] || 'VSTEP';
       const list = A.MOCKS.filter((T) => A.examOf(T) === ex), apt = ex === 'APTIS';
       const FMT = apt ? A.APTIS_FORMAT : A.VSTEP_FORMAT;
@@ -57,14 +57,14 @@
         const what = !a2 ? `Chủ đề xuyên suốt: ${esc(T.theme)}. 35 câu Nghe · 40 câu Đọc · 2 bài Viết · 3 phần Nói.` : A.examOf(T) === 'APTIS' ? `Dạng đề APTIS rút gọn đủ 5 phần. Chủ đề: ${esc(T.theme)}.` : `Dạng đề A2. Chủ đề: ${esc(T.theme)}. 30 câu Đọc · 25 câu Nghe · 3 phần Viết.`;
         return `<article class="test-card mock-card" data-tour-at="mock-card"><div class="row" style="align-items:flex-start"><span class="mk-no">${T.no}</span><span class="row" style="gap:6px"><span class="tag t-gray">${esc(lv)}</span><span class="tag t-gray">${icon.clock(13)} ${a2 ? mins + ' phút' : '~3 giờ'}</span></span></div><h3>${esc(T.title)}</h3><p>${what}</p><div class="meta">${(a2 ? T.secs.map((x) => x.k) : SECS.map((x) => x.k)).map((k) => { const m = A.skMeta(k); return `<span class="tag t-gray">${m.name}</span>`; }).join('')}</div><div class="tc-best">${b >= 0 ? `<span class="tag t-grn">Cao nhất ${b.toFixed(1)}</span>` : `<span class="tag t-gray">${going ? 'Đang làm dở' : 'Chưa thi'}</span>`}</div><a class="btn btn-sm ${going ? 'b-r' : 'b-o'}" href="${A.url.mock(T.id)}">${going ? 'Làm tiếp · phần ' + secName : 'Vào thi'}</a></article>`;
       };
-      const cids = A.COURSES.map((c) => c.id).filter((id) => list.some((T) => A.courseOfT(T) === id)).sort((x, y) => (x === A.MAIN_COURSE ? -1 : y === A.MAIN_COURSE ? 1 : 0));
+      const MY = A.myCourse(), cids = A.COURSES.map((c) => c.id).filter((id) => list.some((T) => A.courseOfT(T) === id)).sort((x, y) => (x === (MY || A.MAIN_COURSE) ? -1 : y === (MY || A.MAIN_COURSE) ? 1 : 0) || (A.findCourse(y).owned ? 1 : 0) - (A.findCourse(x).owned ? 1 : 0));
       const rest = list.filter((T) => !cids.includes(A.courseOfT(T)));
       const group = (title, sub, L) => `<section class="stack" style="--n:${Math.max(1, Math.min(L.length, 3))}"><div class="sec-h"><h2>${esc(title)}</h2><span class="muted" style="font-size:14px">${sub}${L.length} đề</span></div><div class="grid g-auto">${L.map(card).join('')}</div></section>`;
       return `${A.pageHead({ title: `Thi thử ${esc(ex)}`, sub: A.keepH(apt ? 1 : 0, ['Đề B1–C1 mô phỏng đủ bài thi thật: mỗi kỹ năng một đồng hồ, bài nghe chỉ phát một lần, nộp phần nào khóa phần đó. Có thêm đề A2.', 'Đề APTIS rút gọn đủ 5 phần theo thứ tự Core, Đọc, Nghe, Viết, Nói: mỗi phần một đồng hồ, bài nghe tối đa 2 lần, nộp phần nào khóa phần đó.']) })}
         ${exams.length > 1 ? `<div class="filters" role="group" aria-label="Chọn kỳ thi">${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e} <small>${A.MOCKS.filter((T) => A.examOf(T) === e).length}</small></button>`).join('')}</div>` : ''}
         <div class="card"><div class="table-wrap"><table class="format"><thead><tr><th>Kỹ năng</th><th>Thời gian</th><th>Số phần / câu</th><th>Nội dung</th></tr></thead><tbody>${FMT.map((f) => { const m = A.skMeta(f.skill); return `<tr><td><span class="row" style="justify-content:flex-start;gap:8px;flex-wrap:nowrap"><span class="ico" style="width:32px;height:32px;border-radius:9px;background:${m.tint};color:${m.color}">${icon[m.icon](16)}</span><b>${m.name}</b></span></td><td data-l="Thời gian">${f.time}</td><td data-l="Số phần / câu">${f.parts}</td><td data-l="Nội dung">${esc(f.what)}</td></tr>`; }).join('')}</tbody></table></div></div>
         <div class="row c-tabs"><h3 class="sec-h">Chọn đề</h3>${A.wbook ? `<a class="btn btn-sm b-o ws-link" data-tour-at="wrongbook" href="${A.url.mockWrong()}">${icon.redo(15)} Sổ câu sai${A.wbook.count('m') ? ` <i>${A.wbook.count('m')}</i>` : ''}</a>` : ''}</div>
-        <div class="grp-flow">${cids.map((id) => group(A.courseName(A.findCourse(id)), id === A.MAIN_COURSE ? 'Khóa đang học · ' : '', list.filter((T) => A.courseOfT(T) === id))).join('')}${rest.length ? group('Dùng chung', '', rest) : ''}</div>
+        <div class="grp-flow">${cids.map((id) => group(A.courseName(A.findCourse(id)), id === MY ? A.uiTx('grpMine') + ' · ' : '', list.filter((T) => A.courseOfT(T) === id))).join('')}${rest.length ? group('Dùng chung', '', rest) : ''}</div>
         <p class="muted mk-note">${apt ? 'Đề thi thử do The Tutors tự soạn theo dạng đề APTIS General của Hội đồng Anh, không phải đề thi chính thức. Kết quả chỉ mang tính tham khảo.' : 'Đề thi thử do The Tutors tự soạn theo định dạng đề VSTEP bậc 3-5 của Bộ GD&ĐT (Quyết định 729/QĐ-BGDĐT) và dạng đề A2, không phải đề thi chính thức. Điểm chỉ mang tính tham khảo.'}</p>`;
     }
   }; };

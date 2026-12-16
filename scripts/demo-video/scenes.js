@@ -177,15 +177,15 @@ module.exports.list = [
 
   { name: 'admin', run: async (D) => {
     await section(D, '10', 'Dành cho đội ngũ: quản trị nội dung', 'Soạn bài, sửa ngay trên giao diện, xem phản ánh của học viên', () => D.go('admin.html#/tong-quan'));
-    await D.cap('Quản trị|Bảng điều khiển: số khóa, buổi, đề, câu hỏi và thay đổi chưa xuất bản');
+    await D.cap('Quản trị|Tổng quan: số khóa, buổi, đề, câu hỏi và thay đổi chưa xuất bản');
     await D.zoom({ x: 280, y: 170, width: 980, height: 200 }, 1.3, 2.4);
     await D.zoomOut(0.2);
     await D.click('a:has-text("Phản ánh của học viên")', 1);
     await D.cap('Phản ánh|Phản ánh học viên vừa gửi hiện ở đây, bấm Sửa nội dung để mở đúng chỗ cần sửa');
     await D.zoom('table, .ad-tbl', 1.35, 3.2);
     await D.zoomOut(0.2);
-    await D.click('a:has-text("Nội dung cần xem lại")', 1);
-    await D.cap('Xem lại|Nội dung cần xem lại: hoạt động học viên làm lâu bất thường hoặc hay sai, để sửa đề, thêm gợi ý');
+    await D.click('a:has-text("Câu học viên hay vấp")', 1);
+    await D.cap('Xem lại|Câu học viên hay vấp: hoạt động học viên làm lâu bất thường hoặc hay sai, để sửa đề, thêm gợi ý');
     await D.zoom({ x: 280, y: 180, width: 980, height: 420 }, 1.3, 3.6);
     await D.zoomOut(0.2);
   } },
