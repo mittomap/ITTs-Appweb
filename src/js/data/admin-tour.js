@@ -88,8 +88,8 @@
     S('promos', 'ed-add', 'Tạo mã mới', 'Bấm Thêm, điền mã và mức giảm, nhớ bật Đang nhận mã. Muốn ngừng một mã thì tắt chứ không cần xóa, để còn tra đơn cũ.', 'think'),
 
     /* Early bird */
-    C('early', F('EARLY', ['start']), 'Giờ bắt đầu', 'Năm-tháng-ngày giờ:phút theo giờ Việt Nam, giống nhau cho mọi người. Tới giờ này dải Early bird tự hiện trong app và trên website.', 'hi'),
-    C('early', F('EARLY', ['hours']), 'Diễn ra bao lâu', 'Số giờ ưu đãi. Hết giờ thì dải tự ẩn, trang thanh toán về giá thường.', 'think'),
+    C('early', F('EARLY', ['start']), 'Giờ bắt đầu', 'Bấm ô để chọn ngày giờ bắt đầu, theo giờ Việt Nam, giống nhau cho mọi người. Tới giờ này dải Early bird tự hiện trong app và trên website.', 'hi'),
+    C('early', F('EARLY', ['hours']), 'Diễn ra bao lâu', 'Số giờ ưu đãi, bấm 1 ngày, 2 ngày, 3 ngày cho nhanh. Hết giờ thì dải tự ẩn, trang thanh toán về giá thường. Khung Xem trước cuối trang cho thấy dải ưu đãi đúng như học viên thấy.', 'think'),
     C('early', F('EARLY', ['price']), 'Giá Khóa lẻ', 'Giá Khóa lẻ khi mua mới trong thời gian ưu đãi. 0 là miễn phí, đơn 0đ bỏ qua bước thanh toán.'),
     C('early', F('EARLY', ['priceFull']), 'Giá Trọn bộ', 'Giá Trọn bộ khi mua mới trong thời gian ưu đãi. Để trống thì Trọn bộ giữ giá thường.', 'think'),
 
