@@ -207,8 +207,8 @@ function mqZkOn(id, t) { var L = MQ_LIVE[id]; return !!(L && typeof L === 'objec
 var MQ_LATE_HOLD = 3 * 60000;
 function mqHoursEnd(C, t) {
   if (!mqDayOn(C, t)) return 0;
-  var end = 0, past = 0; mqWins(C, mqDay(t)).forEach(function (w) { if (t >= w.start && t < w.end && w.end > end) end = w.end; if (w.end <= t && t - w.end < 2 * 3600000 && w.end > past) past = w.end; });
-  return end || past; /* vừa hết khung giờ mà thầy còn trực nốt: không nhận thêm người mới */
+  var end = 0; mqWins(C, mqDay(t)).forEach(function (w) { if (t >= w.start && t < w.end && w.end > end) end = w.end; });
+  return end; /* Ngoài khung giờ mà còn Mentor trực thì không giới hạn lượt cuối: thầy còn trực là còn nhận (16/12/2026) */
 }
 /* Số người còn nhận thêm được trước giờ hết ca (-1 = không giới hạn: ngoài khung giờ hoặc chưa đặt khung giờ) */
 function mqLateRoom(S, C, now) {
@@ -412,7 +412,8 @@ function mqHandle(p) {
     }
     /* Vé vào phòng: chỉ cho người đang được mời hoặc đang trong phòng (vào lại trong cùng lượt) */
     else if (act === 'ticket') {
-      res.zoom = x.status === 'call' || x.status === 'in' ? mqZoom(x.room, 0) : null; if (!res.zoom) res.ok = x.status === 'call' || x.status === 'in';
+      res.zoom = x.status === 'call' || x.status === 'in' ? mqZoom(x.room, 0) : null;
+      if (res.zoom && x.status === 'call') { x.callAt = now; ch[x.id] = x; } /* bấm Vào phòng: giữ lượt mời trong lúc Zoom đang nối */ if (!res.zoom) res.ok = x.status === 'call' || x.status === 'in';
       /* Mã lượt 4 số gắn vào tên trong Zoom ("Minh Anh (4821)"): trang Điều hành chỉ tự cho vào đúng người có mã của lượt đang tới, người khác đổi tên giống cũng không qua */
       if (res.zoom) { if (!x.zc) { x.zc = String(1000 + Math.floor(Math.random() * 9000)); ch[x.id] = x; } res.zoom.code = x.zc; }
     }
@@ -551,7 +552,7 @@ function mqZak(mn) {
     return { zak: JSON.parse(z.getContentText()).token || '' };
   } catch (e) { return { why: String(e).slice(0, 160) }; }
 }
-/* Tắt phòng chờ của cuộc họp để đúng học viên vào thẳng (app tự canh người lạ). Cần quyền meeting:write:meeting:admin.
+/* Tắt phòng chờ của cuộc họp để đúng học viên vào thẳng (app tự canh người lạ). Cần quyền meeting:update:meeting:admin (PATCH /meetings/{id}).
    Trả 'off' (đã tắt), 'noapi' (chưa có app API) hoặc 'fail <mã>' để trang Mentor nhắc bỏ tích Waiting Room trên zoom.us. Nhớ 6 giờ. */
 function mqNoWaitRoom(mn) {
   var c = CacheService.getScriptCache(), k = 'mq_nowr2_' + mn, v = c.get(k); if (v) return v;

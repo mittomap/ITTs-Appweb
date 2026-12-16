@@ -469,3 +469,22 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 @media (prefers-reduced-motion:reduce){.mqc-ring{animation:none}}
 .mqc-ring.idle{animation:none;border-color:var(--line);background:var(--card)}
 .mqc-ring.idle>svg{color:#1E8E5A}
+/* Điều hành buổi (16/12/2026): thứ bậc nút, trạng thái ngưng nhận, thẻ Phòng Mentor khi chưa vào phòng có hình minh họa */
+.ad-btn.ok{background:var(--grn);border-color:var(--grn);color:#fff}.ad-btn.ok:hover{filter:brightness(.94)}
+.ad-btn.ghost.danger{border-color:transparent;background:transparent;color:var(--bad)}@media (hover:hover){.ad-btn.ghost.danger:hover{background:var(--redT)}}
+.mqc-acts{align-items:center}
+.mqc-sep{width:1px;height:28px;background:var(--line);margin:0 2px}
+.mqc-bar .mqs-clock.pause b{font-size:15px;font-weight:600}
+.mqh-zoff{display:grid;grid-template-columns:132px 1fr;gap:22px;align-items:center;padding:22px 24px}
+.mqh-zart{width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#FFF3E8 0,#FDE7E4 60%,#F8DCD8 100%);display:grid;place-items:end center;overflow:hidden;box-shadow:inset 0 0 0 6px #fff,0 0 0 1px var(--line)}
+.mqh-zart img{width:92%;height:92%;object-fit:contain;object-position:bottom}
+.mqh-zoff.pz .mqh-zart{background:radial-gradient(circle at 50% 38%,#F4F6FA 0,#E9EEF5 100%)}.mqh-zoff.pz .mqh-zart img{filter:grayscale(.85);opacity:.75}
+.mqh-zbody h3{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.mqh-zbody>p{margin:0}
+.mqh-zrow{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-top:14px}
+.mqh-zrow .mqc-dev{margin:0;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}
+.mqc-devt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0;justify-content:center}
+.mqc-devt>span:not(.tag){display:inline-flex;align-items:center;gap:4px;color:var(--mute);font-size:13px}
+.mqc-devt>.tag+span{margin-left:8px}
+.mqc-ring.idle.pz{background:#F3F7FD;border-color:#CFE0F7}.mqc-ring.idle.pz>svg{color:#1E4E8C}
+@media (max-width:900px){.mqc-sep{display:none}.mqc-acts .ad-btn.ghost.danger{border-color:var(--line2)}.mqh-zoff{grid-template-columns:1fr;justify-items:center;text-align:center;padding:18px}.mqh-zart{width:96px;height:96px}.mqh-zbody h3{justify-content:center}.mqh-zrow{justify-content:center}}

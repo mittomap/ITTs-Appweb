@@ -23,7 +23,7 @@
   };
   /* Phòng Zoom thật: sdk = khung Zoom nhúng trong trang (máy tính), link = mở trong app Zoom (điện thoại, hoặc khi không nhúng được).
      zhost giữ nguyên giữa các lần vẽ lại trang (khung Zoom không bị tắt khi danh sách câu hỏi đổi) */
-  let zmode = '', zerr = '', zhost = null, zheld = false, zhTimer = 0, histN = 0; /* histN: trang lịch sử đang xem (0 = mới nhất) */
+  let zmode = '', zerr = '', zhost = null, zheld = false, zhTimer = 0, zconn = false, zcTimer = 0, zcHold = 0, histN = 0; /* histN: trang lịch sử đang xem (0 = mới nhất) */
   /* Vào Zoom xong mà còn ở phòng chờ (Mentor chưa cho vào): chưa tính lượt, chưa đếm giờ; báo máy chủ giữ lượt mời mỗi 30 giây.
      Zoom báo đã được cho vào (isHold hết) thì mới bắt đầu lượt */
   const admitted = (id) => {
@@ -38,7 +38,7 @@
     tick(); if (zheld) zhTimer = setInterval(tick, 1000);
   };
   const zattach = () => { const slot = document.getElementById('mq-zslot'); if (slot && zhost && zhost.parentNode !== slot) slot.appendChild(zhost); };
-  const zreset = () => { zmode = ''; zhost = null; zheld = false; clearInterval(zhTimer); };
+  const zreset = () => { zmode = ''; zhost = null; zheld = false; zconn = false; clearInterval(zhTimer); clearInterval(zcTimer); clearInterval(zcHold); };
   /* Kỹ năng gợi ý theo tên phần học (học viên không phải chọn lại) */
   const skillOf = (n) => { const t = String(n || '').toLowerCase(), sk = C0().skills || []; const g = /read|đọc/.test(t) ? 'Đọc' : /listen|nghe/.test(t) ? 'Nghe' : /writ|viết/.test(t) ? 'Viết' : /speak|nói|pronun|phát âm/.test(t) ? 'Nói' : 'Ngữ pháp, từ vựng'; return sk.includes(g) ? g : sk[0] || g; };
 
@@ -115,7 +115,7 @@
       const ini = (n) => esc(String(n || '').trim().split(/\s+/).slice(-2).map((w) => w.charAt(0)).join('').toUpperCase() || 'M');
       return RS.map(({ r, wait, mins, open: ro }) => {
         const x = d.list.find((e) => e.room === r.id && ['in', 'call'].includes(e.status));
-        const L = A.mq.liveBy(r.id), st = !ro ? ['t-gray', T('rLiveTag')] : !x && L && L.pause ? ['t-amb', T('rPause')] : !x ? ['t-grn', T('rFree')] : x.status === 'call' ? ['t-amb', T('rCall')] : ['t-red', T('rBusy', { n: Math.max(1, Math.ceil((x.inAt + TM - Date.now()) / 6e4)) })];
+        const L = A.mq.liveBy(r.id), st = !ro ? ['t-gray', T('rLiveTag')] : !x && L && L.pause ? ['t-amb', T('rPause')] : !x ? ['t-grn', T('rFree')] : x.status === 'call' ? ['t-amb', T(x.me ? 'rCallMe' : 'rCall')] : x.me ? ['t-red', T('rBusyMe')] : ['t-red', T('rBusy', { n: Math.max(1, Math.ceil((x.inAt + TM - Date.now()) / 6e4)) })];
         return `<article class="mq-rc${ro ? ' on' : ''}${r.img ? ' has-pic' : ''}">${r.img ? `<img class="mq-rc-pic${ro ? '' : ' off'}" src="${esc(r.img)}" alt="" loading="lazy" aria-hidden="true">` : ''}<div class="mq-rc-top"><span class="mq-rc-av${L ? ' live' : ''}" aria-hidden="true">${L ? ini(L.by) : av(r)}</span><div class="mq-rc-id"><b>${L ? esc(L.by) : esc(A.mq.roomLabel(r))}</b>${L ? `<small>${esc(A.mq.roomLabel(r))}</small>` : ro ? `<small>${H('rOnline')}</small>` : ''}</div></div><span class="tag ${st[0]} mq-rc-st">${esc(st[1])}</span>
           ${ro ? `<dl class="mq-rc-m"><div><dt>${H('rEta')}</dt><dd>${!x && L && L.pause ? H('rEtaPause') : mins ? H('rEtaMin', { n: mins }) : H('rEtaNow')}</dd></div><div><dt>${H('rPickL')}</dt><dd>${H('rPickV', { n: wait })}</dd></div></dl>${canGo ? `<button type="button" class="btn btn-sm ${multi ? 'b-o' : 'b-r'} mq-rc-go" data-mqwant="${multi ? esc(r.id) : ''}" data-mqgo="1">${icon.video(15)} ${H('rGo')}</button>` : ''}` : `<p class="muted mq-rc-off">${H('rClosed')}</p>`}</article>`;
       }).join('') + `<article class="mq-rc mq-qc"><div class="mq-qc-n${open ? '' : ' off'}">${open ? `<b>${waiting.length}</b>` : `<i class="mq-qc-ic" aria-hidden="true">${icon.users(22)}</i>`}<span>${open ? H('qLabel') : H('qClosed')}</span></div><p class="mq-qc-h muted">${H('qHint')}</p><ul class="mq-qc-l">${open && multi ? `<li>${icon.users(15)} ${H('qAny', { n: any })}${anyE ? ' · ' + H('rWait', { n: anyE.mins }) : ''}</li>` : ''}<li>${icon.clock(15)} ${H('qTurn', { n: +C().turnMins || 5 })}</li></ul></article>`;
@@ -199,7 +199,7 @@
     const roomCard = (e) => {
       const r = A.mq.rooms().find((x) => x.id === e.room) || {}, lb = A.mq.roomLabel(r);
       /* Có máy chủ: phòng Zoom thật. Máy tính: khung Zoom nhúng (giữ nguyên khi trang vẽ lại). Điện thoại: đang mở trong app Zoom */
-      if (zmode === 'sdk') return `<section class="mq-zoom mq-zreal" data-tour-at="mq-main" aria-label="Phòng Zoom ${esc(lb)}"><div class="mq-z-top"><span><b>${esc(lb)}</b></span>${turnTag(e)}</div><div id="mq-zslot" class="mq-zslot">${zheld ? `<div class="mq-zheld" role="status"><span class="mq-zheld-sp" aria-hidden="true"></span><p>${H('zHeld')}</p></div>` : ''}</div>
+      if (zmode === 'sdk') return `<section class="mq-zoom mq-zreal" data-tour-at="mq-main" aria-label="Phòng Zoom ${esc(lb)}"><div class="mq-z-top"><span><b>${esc(lb)}</b></span>${turnTag(e)}</div><div id="mq-zslot" class="mq-zslot">${zconn ? `<div class="mq-zheld" role="status"><span class="mq-zheld-sp" aria-hidden="true"></span><p>${H('zConn')}</p></div>` : zheld ? `<div class="mq-zheld" role="status"><span class="mq-zheld-sp" aria-hidden="true"></span><p>${H('zHeld')}</p></div>` : ''}</div>
         <div class="mq-z-bar"><button class="mq-z-b end" data-mqa="end">${icon.phoneOff(20)}<small>${H('zEnd')}</small></button></div></section>${qCard(e)}`;
       if (A.mq.api()) return `<section class="card pad stack mq-call" data-tour-at="mq-main"><div class="v-head">${A.cam('combo', 72)}<div><div class="eyebrow">${H('zLinkEyebrow', { room: lb })}</div><h2>${H('zLinkTitle')}</h2>
         <p class="muted">${H('zLinkText')}</p><span class="mq-z-t lite" data-mq-turn>${icon.timer(15)} <span>${H('tLeft', { s: mmss(A.mq.turnLeft(e)) })}</span></span></div></div>
@@ -287,7 +287,7 @@
       tickMq(d) {
         /* Mentor bấm Xong lượt: app tự rời Zoom thay học viên (không để Zoom hiện thông báo bị mời ra) rồi hiện popup kết thúc lượt của app */
         /* Có mặt trong phòng: báo máy chủ để đồng hồ lượt chỉ chạy khi cả hai cùng trong phòng */
-        { const e0 = A.mq.mine(d); A.mq.hereSet(e0 && (e0.status === 'in' || e0.status === 'call') ? (zmode === 'sdk' && !zheld ? '1' : '') : ''); }
+        { const e0 = A.mq.mine(d); A.mq.hereSet(e0 && (e0.status === 'in' || e0.status === 'call') ? (zmode === 'sdk' && !zheld && !zconn && A.mq.zoom.shown(zhost) ? '1' : '') : ''); }
         /* Thầy mất kết nối lâu hoặc kết thúc ca: lượt về lại đầu hàng chờ, giữ thời gian còn lại; rời Zoom và báo học viên */
         if (zmode && !joining) { const e1 = A.mq.mine(d); if (e1 && e1.status === 'wait' && e1.back) { const wasZ = zmode === 'sdk'; zreset(); if (wasZ) A.mq.zoom.leave(); A.rerenderView(); A.dialog({ title: T('backTitle'), html: `<p class="muted">${H('backText')}</p>`, ok: T('backOk'), cls: 'dlg-sm' }); return; } }
         if (zmode === 'sdk' && !joining) { const L = A.mq.lastMine(d); if (L && !['wait', 'call', 'in'].includes(L.status)) {
@@ -366,11 +366,27 @@
           A.mq.ticket(e.id).then((t) => {
             joining = false;
             if (!t || !t.signature) { A.toast(T('tNoZoom')); A.rerenderView(); return; }
-            zmode = 'sdk'; zhost = document.createElement('div'); zhost.className = 'mq-zhost'; A.rerenderView(); zattach();
+            /* Đang kết nối: chưa báo có mặt (đồng hồ lượt chưa chạy), báo máy chủ giữ lượt mời mỗi 8 giây để lượt không bị tính là lỡ
+               trong lúc Zoom còn đang nối (trước đây lượt mời hết 20 giây giữa chừng, app rời Zoom, Zoom báo mã lỗi 3 = hủy vào phòng) */
+            zmode = 'sdk'; zconn = true; zhost = document.createElement('div'); zhost.className = 'mq-zhost'; A.rerenderView(); zattach();
+            clearInterval(zcHold); zcHold = setInterval(() => { if (zconn) A.mq.hold(e.id); else clearInterval(zcHold); }, 8000);
+            const fail = (z) => { zreset(); A.mq.zoom.leave(); zerr = z.code ? T('tZoomCode', { code: z.code }) : '-'; A.toast(T('tZoomLink')); A.rerenderView(); };
             const onEnd = () => { const x = A.mq.mine(A.mq.read()); if (x && x.status === 'in') A.mq.end(x.id, 'self'); zreset(); A.rerenderView(); };
-            A.mq.zoom.join(zhost, t, A.mq.meName() + (t.code ? ' (' + t.code + ')' : ''), onEnd).then(() => admitted(e.id))
+            const host0 = zhost;
+            A.mq.zoom.join(zhost, t, A.mq.meName() + (t.code ? ' (' + t.code + ')' : ''), onEnd).then(() => {
+              if (zhost !== host0) return;
+              /* Zoom báo đã vào nhưng phải thấy khung hình thật trong trang (tối đa 10 giây) mới tính là vào phòng, mới chạy đồng hồ */
+              let n = 0; clearInterval(zcTimer);
+              const chk = () => {
+                if (zhost !== host0) { clearInterval(zcTimer); return; }
+                zattach();
+                if (A.mq.zoom.shown(zhost)) { clearInterval(zcTimer); clearInterval(zcHold); zconn = false; A.rerenderView(); zattach(); admitted(e.id); return; }
+                if (++n > 20) { clearInterval(zcTimer); const z = { code: T('zNoVid'), reason: 'no video frame', kind: 'video', at: Date.now() }; try { localStorage.setItem('itts-mq-zerr', JSON.stringify(z)); console.warn('[Hỏi Mentor] Khung Zoom không hiện', z); } catch (x) { /* bỏ qua */ } fail(z); }
+              };
+              chk(); if (zconn) zcTimer = setInterval(chk, 500);
+            })
               .catch((err) => {
-                zreset(); A.mq.zoom.leave(); const z = A.mq.zoom.why(err);
+                const z = A.mq.zoom.why(err); zreset(); A.mq.zoom.leave();
                 /* Phòng Zoom chưa bắt đầu: giữ lượt để bấm Vào phòng lại khi Mentor mở phòng */
                 if (z.kind === 'notStarted') { A.toast(T('tZoomWait')); A.rerenderView(); return; }
                 zerr = z.code ? T('tZoomCode', { code: z.code }) : '-'; A.toast(T('tZoomLink')); A.rerenderView();

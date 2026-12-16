@@ -204,7 +204,7 @@
     return out(pick({ want: want || '' }));
   };
   /* Nhận lượt cuối: giờ hết khung trực hôm nay (đang trong khung, hoặc vừa hết khung mà thầy còn trực nốt) */
-  const hoursEnd = (t = Date.now()) => { const H = hoursNow(t); if (H) return H.end; const day = vday(t); let p = 0; if (dayOn(t)) wins(day).forEach((w) => { if (w.end <= t && t - w.end < 2 * 60 * MIN && w.end > p) p = w.end; }); return p; };
+  const hoursEnd = (t = Date.now()) => { const H = hoursNow(t); return H ? H.end : 0; }; /* ngoài khung giờ mà Mentor còn trực: không giới hạn lượt cuối */
   const cutAt = (t = Date.now()) => { const end = hoursEnd(t); return end ? end - Math.max(0, cfg().lastMins == null ? +cfg().turnMins || 5 : +cfg().lastMins) * MIN : 0; };
   /* Người mới còn vào hàng chờ được không. Có máy chủ thì theo máy chủ (giữ chỗ cho người bị từ chối trước); bản demo thì tự tính.
      Trả về null nếu được, { next } nếu ca sắp hết và hàng đã đủ người kịp gặp */
@@ -311,7 +311,7 @@
       if (res && Array.isArray(res.ready)) RS.ready = res.ready;
       if (res && Array.isArray(res.live)) RS.live = res.live;
       if (res && res.liveBy) RS.liveBy = res.liveBy;
-      if (res && res.lj) { const was = RS.lj; RS.lj = res.lj; if (was && was.ok === false && res.lj.ok && res.lj.was && !ADM) { const t = tx('lateOk'); if (A.toast) A.toast(t); setTimeout(() => say(t), 300); } }
+      if (res && res.lj) { const was = RS.lj; RS.lj = res.lj; if (was && was.ok === false && res.lj.ok && res.lj.was && !ADM) { const t = tx('lateOk'); if (A.toast) A.toast(t); clip(CHIME); } }
       if (act === 'ping' && res && res.ok && 'zoom' in res && 'key' in res && PROBE.st !== 'ok') { Object.assign(PROBE, { u, st: 'ok', at: Date.now() }); RS = { zoom: !!res.zoom }; subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); }
       else if (act === 'ping' && PROBE.st !== 'ok') Object.assign(PROBE, { u, st: 'no', at: Date.now() });
       if (res && res.state) apply(res);
@@ -453,6 +453,9 @@
         last: () => { try { return JSON.parse(localStorage.getItem('itts-mq-zerr') || 'null'); } catch (e) { return null; } },
         /* el: khung chứa; t: vé; onEnd: Zoom báo đã rời phòng hoặc phòng đóng */
         join: (el, t, name, onEnd) => load().then(async () => {
+          /* createClient() của Zoom trả về MỘT client dùng chung cho cả trang: lần vào trước chưa hủy thì lần sau (Thử lại, Vào lại phòng)
+             vẫn vẽ vào khung cũ đã gỡ khỏi trang, nên học viên thấy khung đen trong khi thầy thấy học viên đã vào (16/12/2026). Luôn hủy client cũ trước */
+          try { if (window.ZoomMtgEmbedded.destroyClient) window.ZoomMtgEmbedded.destroyClient(); } catch (e) { /* bỏ qua */ }
           zc = window.ZoomMtgEmbedded.createClient();
           const w = Math.max(320, el.clientWidth || 640);
           await zc.init({ zoomAppRoot: el, language: 'vi-VN', patchJsMedia: true, leaveOnPageUnload: true, customize: { meetingInfo: [], /* ẩn bảng thông tin cuộc họp (số phòng, mật mã, link mời): không ai thấy để vào phòng ngoài app */ video: { isResizable: true, viewSizes: { default: { width: w, height: Math.round(w * 9 / 16) } } } } });
@@ -464,7 +467,10 @@
           ['user-added', 'user-removed', 'user-updated'].forEach((ev) => { try { zc.on(ev, (p) => { try { (Array.isArray(p) ? p : p ? [p] : []).forEach((u) => { if (!u || u.userId == null) return; if (ev === 'user-removed') delete ZU[u.userId]; else ZU[u.userId] = Object.assign(ZU[u.userId] || {}, u); }); } catch (e) { /* bỏ qua */ } subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); }); } catch (e) { /* bản SDK cũ */ } });
           await zc.join(Object.assign({ signature: t.signature, meetingNumber: t.meetingNumber, password: t.password || '', userName: name }, t.zak ? { zak: t.zak } : {}));
         }),
-        leave: () => { const c = zc; zc = null; ZU = {}; return c ? Promise.resolve().then(() => c.leaveMeeting()).catch(() => {}) : Promise.resolve(); },
+        leave: () => { const c = zc; zc = null; ZU = {}; const kill = () => { try { if (!zc && window.ZoomMtgEmbedded && window.ZoomMtgEmbedded.destroyClient) window.ZoomMtgEmbedded.destroyClient(); } catch (e) { /* bỏ qua */ } };
+          return c ? Promise.resolve().then(() => c.leaveMeeting()).catch(() => {}).then(kill) : Promise.resolve(kill()); },
+        /* Khung Zoom đã thật sự vẽ ra trong trang (có hình, có kích thước) */
+        shown: (el) => !!(el && el.isConnected && el.offsetHeight > 60 && el.querySelector('video, canvas, [class*="video"], [class*="Video"]')),
         on: () => !!zc,
         /* Chủ trì điều hành từ nút của app (không bấm trong giao diện Zoom): danh sách người trong cuộc họp và phòng chờ, cho vào, mời ra, tắt mic */
         me: () => { try { return zc ? zc.getCurrentUser() : null; } catch (e) { return null; } },
@@ -553,9 +559,15 @@
   /* Trình duyệt chỉ cho phát tiếng sau khi người dùng bấm vào trang: mở sẵn bộ âm thanh ở lần bấm đầu tiên */
   addEventListener('pointerdown', ac, { once: true, capture: true });
   /* Đọc thành tiếng bằng giọng tiếng Việt của trình duyệt (bật tắt ở Khung giờ & phòng Mentor: speak; chữ sửa ở mục Chữ) */
-  const ring = () => {
-    const C = ac();
-    if (C) { try { [660, 880, 1175, 880, 1175].forEach((f, k) => { const o = C.createOscillator(), g = C.createGain(), t = C.currentTime + k * 0.2; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18); o.connect(g); g.connect(C.destination); o.start(t); o.stop(t + 0.2); }); } catch (e) { /* không có âm thanh */ } }
+  /* File ghi âm (giọng người đọc tự nhiên, 16/12/2026) thay cho giọng máy đọc chữ: tới lượt phát câu báo một lần
+     (mặc định assets/mentor/toi-luot.mp3, admin › Cài đặt Mentor đổi được: turnSound), các lần nhắc sau chỉ phát tiếng chuông */
+  const CHIME = 'assets/mentor/chuong.mp3', CLIP = {};
+  const clip = (url) => { const C = ac(); if (!C) return; if (!CLIP[url]) CLIP[url] = fetch(url).then((r) => { if (!r.ok) throw new Error('http'); return r.arrayBuffer(); }).then((a) => new Promise((ok, no) => C.decodeAudioData(a, ok, no))).catch((e) => { delete CLIP[url]; throw e; });
+    CLIP[url].then((b) => { const s = C.createBufferSource(); s.buffer = b; s.connect(C.destination); s.start(); }).catch(() => { /* không có âm thanh */ }); };
+  /* Lần gọi cuối (học viên chưa bấm Vào phòng ở lần trước): câu riêng "Gọi lần cuối…" (lastSound) */
+  const turnUrl = (last) => String(cfg()[last ? 'lastSound' : 'turnSound'] || '').trim() || (last ? 'assets/mentor/goi-cuoi.mp3' : 'assets/mentor/toi-luot.mp3');
+  const ring = (first, last) => {
+    clip(first && cfg().speak !== false ? turnUrl(last) : CHIME);
     try { navigator.vibrate && navigator.vibrate([400, 150, 400, 150, 400]); } catch (e) { /* bỏ qua */ }
   };
   let bar = null, pop = null, lastCall = '', hid = '', rang = 0, base = '', flip = 0, autoGo = false;
@@ -580,11 +592,11 @@
       const key = e.id + ':' + e.calls, r = rooms().find((x) => x.id === e.room) || {};
       const left = Math.max(0, Math.ceil(((+cfg().callSecs || 60) * 1000 - (Date.now() - e.callAt)) / 1000));
       if (key !== lastCall) {
-        lastCall = key; rang = 0; if (e.calls <= 1) setTimeout(() => say(tx('sayCall', { name: meName(), room: roomLabel(r) })), 1200);
+        lastCall = key; rang = 0;
         if (document.hidden && DEV.noti === 'ok') { try { const n = new Notification(tx('cbTitle'), { body: tx('cbSub', { room: roomLabel(r), s: left, n: e.calls, m: +cfg().maxCalls || 2 }), tag: 'itts-mq', requireInteraction: true }); n.onclick = () => { window.focus(); n.close(); location.hash = '#/hoi-mentor'; }; } catch (x) { /* bỏ qua */ } }
       }
       /* Chuông lặp lại mỗi 4 giây cho tới khi học viên bấm Vào phòng hoặc ẩn hộp báo */
-      if (hid !== key && Date.now() - rang >= 4000) { rang = Date.now(); ring(); }
+      if (hid !== key && Date.now() - rang >= (rang ? 4000 : 0)) { const first = !rang, lastC = e.calls > 1 && e.calls >= (+cfg().maxCalls || 2); rang = Date.now(); ring(first && (e.calls <= 1 || lastC), lastC); if (first) rang += 2500; }
       if (!base || (document.title !== base && !document.title.startsWith('(!)'))) base = document.title;
       flip++; document.title = flip % 2 ? '(!) ' + tx('alTab') : base;
       const inSdk = onPage && document.querySelector('.mq-zhost');

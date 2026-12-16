@@ -22,7 +22,7 @@ Bản chạy thử dùng được ngay khóa Development, vì app chỉ vào cá
 
 1. Trong tài khoản Zoom của trung tâm, tạo **cuộc họp định kỳ, không cố định giờ** (Recurring, No fixed time) cho mỗi phòng: Phòng 1, Phòng 2.
 2. Tên cuộc họp đặt tùy ý. Tên Mentor hiện trong app là tên tài khoản Mentor đang trực (admin › Tài khoản Mentor).
-3. Phòng chờ (Waiting Room): máy chủ tự tắt khi Mentor mở phòng nếu app Server-to-Server có quyền `meeting:write:meeting:admin`. Chưa có quyền này thì bỏ tích Waiting Room của phòng trên zoom.us; người lạ vẫn bị app mời ra sau 20 giây.
+3. Phòng chờ (Waiting Room): máy chủ tự tắt khi Mentor mở phòng nếu app Server-to-Server có quyền `meeting:update:meeting:admin`. Chưa có quyền này thì bỏ tích Waiting Room của phòng trên zoom.us; người lạ vẫn bị app mời ra sau 20 giây.
 4. Với mỗi phòng, chép 3 thứ: **số phòng họp (Meeting ID)**, **mật mã (Passcode)** và **link mời**.
 
 Mentor mở phòng ngay trong Cổng Mentor sau khi bấm Vào trực (xem phần Vào trực bên dưới).
@@ -84,9 +84,14 @@ Lưu ý:
 2. Tab **Thông tin đăng nhập ứng dụng** (App Credentials): chép **Account ID**, **Client ID**, **Client Secret**.
 3. Tab **Thông tin** (Information): điền tên công ty, tên và email người liên hệ.
 4. Tab **Phạm vi** (Scopes) › **Thêm phạm vi**: tìm và tích `meeting:read:meeting:admin` (xem cuộc họp) và `user:read:token:admin` (lấy token người dùng, có nơi ghi là `user:read:zak:admin`). Bấm **Xong**.
+   Danh sách đủ quyền app đang gọi (16/12/2026), thêm một lần là đủ:
+   - `meeting:read:meeting:admin`: đọc cuộc họp (tên phòng, chủ phòng). API: GET /meetings/{id}.
+   - `user:read:zak:admin` (nơi khác ghi `user:read:token:admin`): lấy ZAK để Mentor vào vai chủ trì. API: GET /users/{id}/token?type=zak.
+   - `meeting:update:meeting:admin`: tắt phòng chờ của cuộc họp. API: PATCH /meetings/{id}. Không phải `meeting:write`.
+   Thêm quyền xong không cần làm gì thêm: máy chủ tự bỏ token cũ, lấy token mới khi Mentor vào phòng lần sau (kết quả lỗi chỉ nhớ 1 phút).
 5. Tab **Kích hoạt** (Activation): bấm **Kích hoạt ứng dụng**.
 6. Apps Script › Cài đặt dự án › Script Properties, thêm 3 dòng: `ZOOM_API_ACCOUNT` (Account ID), `ZOOM_API_ID` (Client ID), `ZOOM_API_SECRET` (Client Secret). Không cần triển khai lại.
-7. Thêm quyền (scope) `meeting:write:meeting:admin` cho app này để máy chủ tự tắt phòng chờ. Token cũ thiếu quyền thì máy chủ tự lấy token mới rồi thử lại.
+7. Thêm quyền (scope) `meeting:update:meeting:admin` cho app này để máy chủ tự tắt phòng chờ. Token cũ thiếu quyền thì máy chủ tự lấy token mới rồi thử lại.
 
 Có app này thì app còn tự đọc tên cuộc họp làm tên phòng. Chưa có thì trang Điều hành vẫn mở phòng được nhưng Mentor vào như người tham gia; khi đó quản trị cần cuộc họp đã được chủ phòng bắt đầu trên zoom.us (việc kỹ thuật, học viên không thấy).
 
@@ -153,7 +158,7 @@ Nên thử trên trang GitHub của app. Khung Zoom có thể không chạy bên
 - Chưa có đăng nhập. Học viên được nhận diện bằng mã ngẫu nhiên lưu trong trình duyệt, nên đổi máy hoặc xóa dữ liệu trình duyệt sẽ không thấy câu hỏi cũ. Gói Mentor, số buổi và lượt hỏi thử vẫn do app trên máy học viên tính.
 - Tệp đính kèm chỉ lưu tên tệp, chưa lưu file.
 - App hỏi máy chủ 4 giây một lần khi học viên ở trang Hỏi Mentor hoặc đang trong hàng, 30 giây một lần ở trang khác. Đủ cho vài chục học viên chạy thử. Nếu đông hơn, Apps Script có thể chậm.
-- Phòng chờ Zoom: khi Mentor mở Zoom vai chủ trì, máy chủ thử tắt phòng chờ của cuộc họp qua Zoom API (cần quyền `meeting:write:meeting:admin` trong app Server-to-Server OAuth). Không tắt được thì trang Mentor nhắc bỏ tích Waiting Room của phòng trên zoom.us. App tự canh người lạ: ai trong Zoom không khớp lượt nào bị mời ra sau 20 giây (tắt ở cài đặt `autoKick`).
+- Phòng chờ Zoom: khi Mentor mở Zoom vai chủ trì, máy chủ thử tắt phòng chờ của cuộc họp qua Zoom API (cần quyền `meeting:update:meeting:admin` trong app Server-to-Server OAuth). Không tắt được thì trang Mentor nhắc bỏ tích Waiting Room của phòng trên zoom.us. App tự canh người lạ: ai trong Zoom không khớp lượt nào bị mời ra sau 20 giây (tắt ở cài đặt `autoKick`).
 - Đếm lượt dựa vào app: trên máy tính, Zoom trong trang báo đã vào hoặc đã rời phòng. Điện thoại cũng dùng Zoom trong trang. Zoom không gửi được sự kiện vào/ra về Apps Script (Zoom chưa xác thực được địa chỉ Apps Script), nên bản chính thức trên Vercel sẽ nhận sự kiện này trực tiếp từ Zoom.
 
 ## Tạo tài khoản Cổng Mentor cho giáo viên

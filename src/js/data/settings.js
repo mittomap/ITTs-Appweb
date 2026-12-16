@@ -118,8 +118,10 @@
     ['rEtaPause', 'Thẻ phòng: chờ dự kiến khi thầy tạm nghỉ', 'Khi thầy quay lại'],
     ['rClosed', 'Thẻ phòng: lời khi chưa có Mentor trực', 'Phòng mở khi Mentor vào phòng. Lúc đó bạn xếp hàng là gọi video được với Mentor.'],
     ['qLabel', 'Thẻ hàng chờ: chữ dưới số người đang chờ', 'người đang chờ'],
-    ['rCall', 'Phòng: nhãn đang mời', 'Đang mời người kế tiếp'],
+    ['rCall', 'Phòng: nhãn đang mời người khác', 'Đang mời người kế tiếp'],
+    ['rCallMe', 'Phòng: nhãn khi phòng đang mời chính bạn', 'Đang mời bạn vào phòng'],
     ['rBusy', 'Phòng: nhãn đang hỗ trợ · {n} phút', 'Đang hỗ trợ · còn {n} phút'],
+    ['rBusyMe', 'Phòng: nhãn khi bạn đang trong phòng này', 'Bạn đang trong phòng'],
     ['rPick', 'Phòng: số người chọn phòng · {n}', '{n} người chọn phòng này'],
     ['rWait', 'Phòng: giờ chờ · {n} phút', 'chờ khoảng {n} phút'],
     ['rNow', 'Phòng: vào được ngay', 'vào được ngay'],
@@ -177,13 +179,12 @@
     ['tipNew', 'Thông báo nhỏ khi Mentor vừa gửi lời dặn hoặc tài liệu ({who})', '{who} vừa gửi lời dặn cho bạn, xem ở trang Hỏi Mentor'],
     ['hwNew', 'Thông báo nhỏ khi Mentor vừa giao bài luyện ({who}, {dang} = dạng câu)', '{who} vừa giao bài luyện {dang}, làm ở trang Luyện tập'],
     ['hwLabel', 'Lịch sử lượt: nhãn bài luyện Mentor giao', 'Bài luyện Mentor giao'],
-    ['sayCall', 'Đọc thành tiếng cho học viên khi tới lượt ({name}, {room})', 'Chào bạn, đã tới lượt bạn gặp Mentor. Bạn bấm Vào phòng nhé.'],
-    ['sayNew', 'Báo Mentor (chữ và đọc) khi có học viên mới vào hàng chờ ({name})', 'Có học viên mới vào hàng chờ: {name}'],
+    ['sayNew', 'Báo Mentor (chữ kèm tiếng bíp) khi có học viên mới vào hàng chờ ({name})', 'Có học viên mới vào hàng chờ: {name}'],
     ['sayKick', 'Báo Mentor khi app tự mời người lạ ra khỏi phòng Zoom ({name})', 'Đã mời {name} ra khỏi phòng vì không khớp học viên đang tới lượt'],
-    ['sayOpenRoom', 'Chuông gọi Mentor (chữ và đọc, lặp lại mỗi 20 giây) khi có học viên chờ mà Mentor chưa vào phòng Mentor · {n} = số người chờ', 'Có {n} học viên đang chờ. App đang mở phòng Mentor cho bạn.'],
-    ['sayResume', 'Chuông gọi Mentor (chữ và đọc, lặp lại mỗi 20 giây) khi có học viên chờ mà Mentor đang ngưng nhận · {n} = số người chờ', 'Có {n} học viên đang chờ. Bạn bấm Bắt đầu tự động nhận nhé.'],
-    ['sayIn', 'Báo Mentor (chữ và đọc) khi học viên vào phòng ({name})', '{name} đã vào phòng'],
-    ['sayOdd', 'Báo Mentor (chữ và đọc) khi có người không có trong hàng chờ ở phòng chờ Zoom ({name})', 'Chú ý: {name} không có trong hàng chờ, đang ở phòng chờ'],
+    ['sayOpenRoom', 'Chuông gọi Mentor (chữ trên dải chuông; lần đầu phát câu gọi ghi âm, sau đó chuông mỗi 20 giây) khi có học viên chờ mà Mentor chưa vào phòng Mentor · {n} = số người chờ', 'Có {n} học viên đang chờ. App đang mở phòng Mentor cho bạn.'],
+    ['sayResume', 'Chuông gọi Mentor (chữ trên dải chuông; lần đầu phát câu gọi ghi âm, sau đó chuông mỗi 20 giây) khi có học viên chờ mà Mentor đang ngưng nhận · {n} = số người chờ', 'Có {n} học viên đang chờ. Bạn bấm Bắt đầu tự động nhận nhé.'],
+    ['sayIn', 'Báo Mentor (chữ kèm tiếng bíp) khi học viên vào phòng ({name})', '{name} đã vào phòng'],
+    ['sayOdd', 'Báo Mentor (chữ kèm tiếng bíp) khi có người không có trong hàng chờ ở phòng chờ Zoom ({name})', 'Chú ý: {name} không có trong hàng chờ, đang ở phòng chờ'],
     ['nNoCall', 'Lỡ lượt: gọi không vào · {n} lần', 'Mentor đã gọi {n} lần mà bạn chưa vào phòng, nên lượt đã chuyển cho người kế tiếp. Khi sẵn sàng, bạn xếp hàng lại nhé.'],
     ['nSkip', 'Lỡ lượt: Mentor bỏ lượt', 'Mentor đã bỏ lượt này khỏi hàng chờ. Khi sẵn sàng, bạn xếp hàng lại nhé.'],
     ['nClosed', 'Hết ca trước khi tới lượt', 'Hết giờ gặp Mentor trước khi tới lượt bạn. Câu hỏi đã chuyển thành tin nhắn hỏi Mentor, Mentor trả lời {next} (xem bên dưới).'],
@@ -219,6 +220,8 @@
     ['backText', 'Thầy mất kết nối lâu hoặc phòng đóng giữa lượt: nội dung hộp báo', 'Thầy vừa mất kết nối nên lượt của bạn tạm dừng. Bạn được giữ chỗ đầu hàng và giữ nguyên thời gian còn lại, app sẽ mời bạn vào phòng trống kế tiếp. Không trừ thêm buổi.'],
     ['backOk', 'Thầy mất kết nối lâu: nút đóng hộp báo', 'Đã hiểu'],
     ['tHeld', 'Đồng hồ lượt: học viên đang ở phòng chờ Zoom, Mentor chưa cho vào', 'Đang chờ Mentor cho vào'],
+    ['zConn', 'Khung phòng Mentor: lời nhắn khi đang kết nối (chưa tính giờ)', 'Đang kết nối vào phòng Mentor… Thời gian lượt chưa tính cho tới khi bạn thấy hình trong phòng.'],
+    ['zNoVid', 'Lỗi: đã vào phòng nhưng khung hình không hiện (mã lỗi hiện kèm)', 'khung hình chưa hiện'],
     ['zHeld', 'Khung Zoom: lời nhắn khi học viên đang ở phòng chờ', 'Mentor sẽ cho bạn vào phòng trong giây lát. Giữ trang này mở nhé, thời gian lượt chỉ bắt đầu tính khi bạn đã vào phòng.'],
     ['tLeft', 'Đồng hồ lượt: còn lại · {s}', 'Còn {s}'],
     ['tWarn', 'Báo: sắp hết lượt · {n} phút', 'Còn {n} phút nữa là hết lượt, bạn hỏi nốt ý chính nhé'],
@@ -414,6 +417,9 @@
     callSecs: 60,
     maxCalls: 2,
     maxQueue: 20,
+    turnSound: '', /* câu báo học viên khi tới lượt (file ghi âm). Trống: assets/mentor/toi-luot.mp3 */
+    lastSound: '', /* câu báo học viên ở lần gọi cuối (file ghi âm). Trống: assets/mentor/goi-cuoi.mp3 */
+    callSound: '', /* câu gọi thầy (file ghi âm). Trống: assets/mentor/goi-thay.mp3. Lần nhắc sau chỉ phát assets/mentor/chuong.mp3 */
     histPer: 5, /* trang Hỏi Mentor: số mục mỗi trang ở Câu hỏi và các lượt của bạn */
     freeAsks: 1,
     validMonths: 6, /* buổi Mentor (kể cả buổi quà Trọn bộ) dùng trong bao nhiêu tháng kể từ ngày mua */
@@ -427,7 +433,7 @@
     portalUrl: 'https://mittomap.github.io/ITTs-Appweb/mentor.html',
     /* Danh sách Mentor gợi ý khi máy chủ chưa có ai (anh phân 16/12/2026). admin › Tài khoản Mentor điền sẵn, anh tạo mã rồi Lưu */
     team: [{ name: 'Thầy Danh', rooms: ['p1'] }, { name: 'Thầy Tín', rooms: ['p2'] }],
-    speak: true, /* đọc thành tiếng các thông báo (giọng tiếng Việt của trình duyệt) */
+    speak: true, /* phát câu báo ghi âm (học viên: tới lượt; Mentor: có người chờ). Tắt thì chỉ phát tiếng chuông */
     autoKick: true, /* người trong Zoom không khớp học viên đang tới lượt quá 20 giây thì trang Điều hành tự mời ra */
     autoAdmit: true, /* học viên đang tới lượt vào phòng chờ Zoom thì trang Điều hành tự cho vào */
     askSkill: false, /* bật thì học viên chọn kỹ năng khi hỏi; mặc định tắt cho gọn */
