@@ -316,6 +316,7 @@
       if (act === 'ping' && res && res.ok && 'zoom' in res && 'key' in res && PROBE.st !== 'ok') { Object.assign(PROBE, { u, st: 'ok', at: Date.now() }); RS = { zoom: !!res.zoom }; subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); }
       else if (act === 'ping' && PROBE.st !== 'ok') Object.assign(PROBE, { u, st: 'no', at: Date.now() });
       if (res && res.state) apply(res);
+      if (res && res.ok === false && res.error === 'key' && PORTAL && A.mq.onLocked) { HB = ''; try { A.mq.onLocked(); } catch (er) { /* bỏ qua */ } return res; } /* Cổng Mentor: tài khoản bị khóa hoặc đổi mã giữa ca, admin.js rời Zoom và đưa về màn đăng nhập */
       if (res && res.ok === false) { RS.err = res.error; if (/\s/.test(res.error || '') && A.toast) A.toast(res.error); else if (res.error === 'late' && A.toast) A.toast(tx('lateNo', { next: nextTxt() })); else if (res.error === 'key' && A.toast && act !== 'state') A.toast('Sai mật khẩu Mentor. Nhập lại ở đầu trang Điều hành buổi'); } else RS.err = '';
       return res;
     }).catch(() => { RS.busy--; RS.net = false; RS.lastPoll = Date.now(); return null; });
@@ -416,6 +417,8 @@
     callTo: (id, roomId) => both((d) => { const e = d.list.find((x) => x.id === id); if (!e || e.status !== 'wait' || d.list.some((x) => x.room === roomId && ['in', 'call'].includes(x.status))) return null; e.status = 'call'; e.room = roomId; e.calls = (e.calls || 0) + 1; e.callAt = Date.now(); return e; }, 'callto', { id, room: roomId }),
     remove: (id) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && ['wait', 'call'].includes(e.status)) { e.status = 'skip'; e.endAt = Date.now(); e.endWhy = 'mentor'; } return e; }, 'remove', { id }),
     /* brk: Xong lượt, tạm nghỉ (một bước: máy chủ bật tạm nghỉ cùng lúc đóng lượt) */
+    /* Quản trị: mời Mentor đang trực phòng này ra và khóa tài khoản (bản demo chỉ đóng phòng) */
+    kick: (room) => { if (api()) return send('kick', { room }); const d = load(); if (d.live) delete d.live[room]; d.list.forEach((e) => { if (e.room === room && (e.status === 'call' || e.status === 'in')) { if (e.status === 'in') { e.run = false; e.backs = (+e.backs || 0) + 1; } Object.assign(e, { status: 'wait', room: '', want: '', calls: 0, callAt: 0, back: 1 }); } }); save(d); subs.forEach((f) => { try { f(); } catch (er) { /* bỏ qua */ } }); return Promise.resolve({ ok: true, demo: true }); },
     finishRoom: (roomId, next, brk) => both((d) => { const e = d.list.find((x) => x.room === roomId && (x.status === 'in' || (x.status === 'call' && x.fake))); if (e) finish(d, e, 'mentor'); if (brk && d.live && d.live[roomId]) d.live[roomId].pause = Date.now(); return next ? callNext(d, roomId) : e; }, 'finish', { room: roomId, next: next ? '1' : '', brk: brk ? '1' : '' }),
     breakMs,
     /* Mentor trả lời: vào phần đang chờ (câu hỏi thêm mới nhất nếu có, không thì câu gốc) */

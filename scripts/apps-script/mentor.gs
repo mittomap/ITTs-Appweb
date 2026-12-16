@@ -311,7 +311,7 @@ function mqIssueSave(x) {
   var f = sh.getRange('A:A').createTextFinder(x.id).matchEntireCell(true).findNext();
   if (f) sh.getRange(f.getRow(), 1, 1, row.length).setValues([row]); else sh.appendRow(row);
 }
-function mqTeamView(m) { return { id: m.id, name: m.name, rooms: m.rooms || [], shifts: m.shifts || [], on: m.on !== false, hasCode: !!m.h }; }
+function mqTeamView(m) { return { id: m.id, name: m.name, rooms: m.rooms || [], shifts: m.shifts || [], on: m.on !== false, hasCode: !!m.h, k: +m.k || 0 }; }
 /* Học viên chỉ thấy đầy đủ dòng của mình; người khác chỉ còn trạng thái, phòng, giờ (để đếm người chờ, ước tính giờ vào) */
 function mqView(S, owner, all) {
   /* Admin thấy sid (mã học viên rút gọn, để gộp các lượt của cùng một người); học viên không thấy ghi chú, đánh giá, nhãn riêng của Mentor */
@@ -335,12 +335,12 @@ function mqHandle(p) {
   var S = mqLoad(), C = mqCfg(), ch = {}, res = { ok: true };
   S.live = S.live || {}; MQ_LIVE = S.live;
   if (act === 'ping') return { ok: true, zoom: mqZoomReady(), key: mqProp('MENTOR_KEY').length >= 8, rooms: mqRoomInfo(C), ready: mqRooms(C).map(function (r) { return r.id; }), live: mqLiveNow(C, Date.now()), now: Date.now() };
-  var admin = /^(admin|cfg|pause|next|callto|remove|finish|answer|credit|host|live|roomset|turnnote|me|issue|team|teamset|issuedone)$/.test(act);
+  var admin = /^(admin|cfg|pause|next|callto|remove|finish|answer|credit|host|live|roomset|turnnote|me|issue|team|teamset|issuedone|kick)$/.test(act);
   var who = admin ? mqWho(p) : null;
   if (admin && !who) return { ok: false, error: 'key' };
   /* Mentor (mã riêng): tên luôn là tên trong tài khoản, chỉ điều hành phòng được phân, không làm việc của quản trị */
   if (who && !who.admin) {
-    if (/^(cfg|roomset|credit|team|teamset|issuedone)$/.test(act)) return { ok: false, error: 'Việc này do quản trị làm.' };
+    if (/^(cfg|roomset|credit|team|teamset|issuedone|kick)$/.test(act)) return { ok: false, error: 'Việc này do quản trị làm.' };
     p.by = who.t.name;
   }
   /* Không phân ca, không phân phòng: Mentor nào có mã cũng vào trực được phòng còn trống (mỗi phòng một Mentor) */
@@ -379,6 +379,19 @@ function mqHandle(p) {
     else res = { ok: false, error: 'Phòng này không do máy bạn trực.' };
   }
   /* Tạm nghỉ (trước đây Ngưng nhận học viên): phòng không mời người mới trong breakSecs giây, lượt đang diễn ra vẫn tiếp tục. Hết giờ hoặc bấm Nhận lại ngay thì tự mời người kế tiếp */
+  /* Quản trị mời Mentor ra và khóa (16/12/2026, anh: admin chỉ cần quyền đá Mentor phá ra, không cho vào lại):
+     đóng phòng (học viên trong phòng về đầu hàng chờ) và tắt tài khoản Mentor đó (on = false: mã không vào được Cổng Mentor nữa).
+     Mở lại ở admin › Mentor › Tài khoản (bật Đang dùng) hoặc tạo mã mới */
+  if (act === 'kick') {
+    var kid = String(p.room || ''), kv = S.live[kid];
+    if (!kv || typeof kv !== 'object') res = { ok: false, error: 'Phòng này không có Mentor trực.' };
+    else {
+      var T2 = mqTeam(), km = T2.filter(function (m) { return m.id === kv.tid; })[0];
+      if (km) { km.on = false; km.k = Date.now(); PropertiesService.getScriptProperties().setProperty('MENTOR_TEAM', JSON.stringify(T2)); }
+      delete S.live[kid]; S.list.forEach(function (e) { if (e.room === kid && (e.status === 'call' || e.status === 'in')) mqBack(e, ch); });
+      res.kicked = km ? km.name : String(kv.by || ''); res.locked = !!km; res.byKey = kv.tid === 'admin';
+    }
+  }
   if (act === 'pause') {
     var pid = String(p.room || ''), pv = S.live[pid];
     if (!pv || typeof pv !== 'object' || !(mine(pid) || (who && who.admin))) res = { ok: false, error: 'Phòng này không do máy bạn trực.' };
@@ -506,8 +519,8 @@ function mqHandle(p) {
     if (!iss) res = { ok: false, error: 'not_found' }; else { iss.st = p.undo === '1' ? 'new' : 'done'; iss.doneBy = by; iss.doneAt = now; mqIssueSave(iss); }
   } else if (act === 'team' || act === 'teamset') { /* admin › Mentor & phân ca: danh sách Mentor, phòng, ca; tạo mã đăng nhập (chỉ lưu bản băm) */
     if (act === 'teamset') {
-      var old = mqTeam(), oh = {}, T = mqJson(p.team, 8000), codes = mqJson(p.codes, 3000) || {}, okT = true;
-      old.forEach(function (m) { oh[m.id] = m.h; });
+      var old = mqTeam(), oh = {}, ok0 = {}, T = mqJson(p.team, 8000), codes = mqJson(p.codes, 3000) || {}, okT = true;
+      old.forEach(function (m) { oh[m.id] = m.h; ok0[m.id] = +m.k || 0; });
       if (!Array.isArray(T)) okT = false;
       else {
         var hm = /^\d{2}:\d{2}$/;
@@ -516,8 +529,10 @@ function mqHandle(p) {
           return { id: id, name: String(m.name || '').trim().slice(0, 60) || 'Mentor', on: m.on !== false,
             rooms: (Array.isArray(m.rooms) ? m.rooms : []).map(String).filter(function (r) { return /^\w{1,20}$/.test(r); }).slice(0, 10),
             shifts: (Array.isArray(m.shifts) ? m.shifts : []).slice(0, 21).map(function (s) { return { d: Math.max(0, Math.min(6, parseInt(s.d, 10) || 0)), from: String(s.from || ''), to: String(s.to || ''), room: /^\w{1,20}$/.test(String(s.room || '')) ? String(s.room) : '' }; }).filter(function (s) { return hm.test(s.from) && hm.test(s.to) && s.from < s.to; }),
-            h: oh[id] || '' };
+            h: oh[id] || '', k: ok0[id] || 0, sk: +m.k || 0 };
         });
+        /* Bị Mời ra và khóa sau lúc máy này tải danh sách (k khác): giữ khóa, không để bản cũ mở lại */
+        T.forEach(function (m) { if (m.k && m.sk !== m.k) m.on = false; delete m.sk; });
         Object.keys(codes).forEach(function (id) { var c = String(codes[id] || ''), m = T.filter(function (x) { return x.id === id; })[0]; if (m && c.length >= 8 && c !== mqProp('MENTOR_KEY')) m.h = mqHash(c); else if (m && c === '-') m.h = ''; });
         var hs = T.map(function (m) { return m.h; }).filter(String);
         if (hs.length !== hs.filter(function (h, i) { return hs.indexOf(h) === i; }).length) okT = false;
@@ -528,7 +543,7 @@ function mqHandle(p) {
     res.team = mqTeam().map(function (m) { var v = mqTeamView(m); v.stats = mqStatGet(m.id); return v; });
     res.adminStats = mqStatGet('admin');
     res.issues = mqIssues();
-  } else if (act !== 'state' && act !== 'admin' && act !== 'cfg' && act !== 'live') res = { ok: false, error: 'action' };
+  } else if (act !== 'state' && act !== 'admin' && act !== 'cfg' && act !== 'live' && act !== 'pause' && act !== 'kick') res = { ok: false, error: 'action' };
 
   /* Nhận lượt cuối: lj.ok = người này còn vào hàng chờ được; lj.was = đã bị từ chối trước đó (để báo khi có chỗ) */
   if (!admin && owner) { var lN = mqLateRoom(S, C, now); mqLateTidy(S, now, lN); res.lj = { ok: mqLateCan(S, owner, lN), was: (S.late || []).some(function (x) { return x.owner === owner; }), end: mqHoursEnd(C, now) }; }

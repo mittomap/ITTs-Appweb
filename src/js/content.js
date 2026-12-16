@@ -52,6 +52,8 @@
       const NEW = (k === 'TOUR' ? A.TOUR_NEW : A.ADMIN_TOUR_NEW) || [], id = (s) => (s && (s.page || '') + ':' + (s.sel || s.at)) || '', has = new Set(v.map(id)), out = clone(v);
       def.forEach((s, i) => { if (!s || has.has(id(s)) || !(NEW.includes(s.page) || NEW.includes(id(s)))) return; const prev = def.slice(0, i).reverse().find((x) => has.has(id(x))), at = prev ? out.findIndex((x) => id(x) === id(prev)) + 1 : out.length; out.splice(at, 0, clone(s)); has.add(id(s)); });
       /* 16/12/2026: bước tour học viên đã lưu còn chữ Zoom, giờ trực… mà bản gốc đã bỏ thì lấy chữ bản gốc */
+      /* 16/12/2026: admin không điều hành lượt nữa (gộp mục Mentor): bỏ bước cũ trỏ vào chỗ không còn, lấy lại chữ bản gốc cho bước đã đổi nghĩa */
+      if (k === 'ADMIN_TOUR') { const GONE = A.ADMIN_TOUR_GONE || [], RESET = A.ADMIN_TOUR_RESET || []; for (let i = out.length - 1; i >= 0; i--) if (GONE.includes(id(out[i]))) out.splice(i, 1); out.forEach((x) => { const d0 = x && RESET.includes(id(x)) && def.find((y) => y && id(y) === id(x)); if (d0) ['title', 'text'].forEach((r) => { x[r] = d0[r]; }); }); }
       if (k === 'TOUR') { const OLDW = /Zoom|giờ trực|ca trực|đang trực|Mentor trực/; out.forEach((x) => { const d0 = x && def.find((y) => y && id(y) === id(x)); if (d0) ['title', 'text'].forEach((r) => { if (typeof x[r] === 'string' && OLDW.test(x[r]) && !OLDW.test(d0[r] || '')) x[r] = d0[r]; }); }); }
       return out;
     }

@@ -287,16 +287,14 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       check(!miss.length, `hướng dẫn admin ${pg}: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
       check(await p.evaluate((pg) => window.App.tourPageNow() === pg, pg), `hướng dẫn admin ${pg}: nhận đúng trang ${route}`);
     }
-    /* Điều hành Mentor: các bước chỉ vào bảng điều khiển (duty) hiện sau khi bấm Vào trực (bản demo); mqh-ctl cần Zoom vai chủ trì nên bỏ qua */
+    /* Mentor › Đang trực (từ 16/12/2026 admin chỉ theo dõi, Mentor điều hành ở Cổng Mentor): có bảng phòng, không còn nút Vào trực; menu chỉ một mục Mentor có 3 thẻ */
     {
-      await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html#/hang-cho-mentor'); await p.waitForTimeout(500);
-      await p.fill('#mq-by', 'Thầy Kiểm Thử'); await p.click('[data-a="mqgo"]'); await p.waitForTimeout(700);
-      const miss = await p.evaluate(() => (window.App.ADMIN_TOUR || []).filter((s) => s.on !== false && s.page === 'mentorq' && ((window.App.ADMIN_TOUR_AT || {})[s.at] || {}).duty && s.at !== 'mqh-ctl')
-        .map((s) => s.at).filter((at) => ![...document.querySelectorAll(`[data-tour-at="${at}"]`)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0)));
-      check(!miss.length, `hướng dẫn admin mentorq sau Vào trực: đủ chỗ chỉ${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
+      await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html#/hang-cho-mentor'); await p.waitForTimeout(700);
+      const w = await p.evaluate(() => ({ rooms: !!document.querySelector('[data-tour-at="mq-rooms"]'), go: !!document.querySelector('[data-a="mqgo"], #mq-by'), tabs: [...document.querySelectorAll('.ad-tabs a')].map((a) => a.textContent.trim()).join('|'), on: (document.querySelector('.ad-ni.on span') || {}).textContent }));
+      check(w.rooms && !w.go, 'Mentor › Đang trực: có bảng phòng, không còn Vào trực ở admin');
+      check(w.tabs === 'Đang trực|Tài khoản|Khung giờ & phòng' && w.on === 'Mentor', `Mentor: một mục menu, 3 thẻ (${w.tabs}, menu sáng: ${w.on})`);
       const said = await p.evaluate(() => { try { window.App.mq.say('kiểm tra'); return 'ok'; } catch (e) { return e.message; } });
       check(said === 'ok', `Điều hành Mentor: đọc thông báo bằng giọng nói chạy được trên admin${said === 'ok' ? '' : ' (' + said + ')'}`);
-      await p.click('[data-a="mqlive"][data-on=""]').catch(() => {}); await p.waitForTimeout(300);
     }
     /* Sổ tay công việc: mỗi việc có nút Chỉ tôi làm thì trang đó phải có hướng dẫn */
     const badG = await p.evaluate(() => (window.App.ADMIN_GUIDES || []).filter((g) => g.on !== false && g.tour && !(window.App.ADMIN_TOUR || []).some((s) => s.page === g.tour && s.on !== false)).map((g) => g.title));
