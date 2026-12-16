@@ -1357,6 +1357,9 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .wk-bar i{display:block;height:100%;border-radius:999px;background:var(--line2)}
 .wk-bar i.hi{background:#22C55E}.wk-bar i.mid{background:#F59E0B}.wk-bar i.lo{background:#F97316}
 .wk-hint{margin:8px 0 0;font-size:13.5px}
+.wk-note{margin:2px 0 8px;font-size:12.5px}
+.wk-bar i.few{background:repeating-linear-gradient(45deg,var(--line2) 0 4px,var(--soft) 4px 8px)}
+.wk-row.few b{font-weight:600}
 .tag.mode-l{background:#EAF2FF;color:#1D4ED8;border:1px solid #CFE0FB}
 [data-theme=dark] .tag.mode-l{background:color-mix(in srgb,#3B82F6 18%,var(--card));color:#93C5FD;border-color:color-mix(in srgb,#3B82F6 35%,var(--card))}
 .tc-acts{display:flex;gap:8px}
@@ -2888,3 +2891,14 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-live-f{font-size:13px;margin:0;display:flex;align-items:center;gap:6px}
 @media (max-width:640px){.mq-live .mq-rooms{grid-template-columns:1fr}.mq-rc{padding:14px}.mq-qc-n b{font-size:30px}}
 .mq-rc-st{align-self:flex-start;font-size:12px;padding:3px 10px;margin-top:-4px}
+/* Bài Mentor giao (Luyện tập, Hỏi Mentor) */
+.mhw{border-left:4px solid var(--red, #E11D2E)}
+.mhw-l{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mhw-i{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:var(--soft2)}
+.mhw-i small{display:block;font-size:12px}
+.mhw-i p{margin:4px 0 0;font-size:13px}
+.mhw-i .btn{flex:none}
+.mhw-i.done{opacity:.85}
+.mhw-res{color:var(--grnI, #15803d)}
+.mq-hw .btn{margin-left:6px;vertical-align:middle}
+@media (max-width:560px){.mhw-i{flex-direction:column;align-items:stretch}.mhw-i .btn{justify-content:center}}

@@ -223,7 +223,7 @@
         ${A.mq.ctxHTML(a.ctx)}<p>${esc(a.text)}</p>${files(a.files)}<small class="muted">${[H('hSent', { time: when(a.at) }), a.from === 'queue' ? H('hFromQ') : a.from === 'note' ? H('hFromNote') : a.from === 'tutor' ? H('hFromTutor') : a.trial ? H('hTrial') : ''].filter(Boolean).join(' · ')}</small>${A.mq.threadHTML(a)}
         ${a.status === 'new' ? `<div class="row mq-hacts"><button class="btn btn-sm b-o" data-mqk="edit|${esc(a.id)}">${icon.pen(15)} ${H('bEdit')}</button><button class="btn btn-sm b-o" data-mqk="add|${esc(a.id)}">${icon.plus ? icon.plus(15) : ''} ${H('bAdd')}</button><button class="btn btn-sm b-o" data-mqk="off|${esc(a.id)}">${icon.x(15)} ${H('bOff')}</button></div>`
           : a.status === 'ans' ? `<div class="row mq-hacts"><button class="btn btn-sm b-o" data-mqk="more|${esc(a.id)}">${icon.chat(15)} ${H('bMore')}</button></div>` : ''}</li>` }));
-      const turns = d.list.concat(d.hist).filter((e) => e.me && ['done', 'skip'].includes(e.status)).map((e) => { const r = A.mq.rooms().find((x) => x.id === e.room) || {}; return { t: e.endAt || e.at, h: `<li class="mq-h"><div class="row"><span class="tag t-blu">${esc(e.skill || '')}</span>${e.status === 'done' ? `<span class="tag t-grn">${icon.video(13)} ${H('hMet')}</span>` : `<span class="tag t-gray">${H('hMissed')}</span>`}${e.usedSession ? `<span class="tag t-gray">${H('hUsed')}</span>` : ''}</div><p>${esc(e.text)}</p>${e.tip || (e.docs || []).length ? `<div class="mq-ans"><b>${esc(T('hTip', { who: e.noteBy || 'Mentor' }))}</b>${e.tip ? `<p>${esc(e.tip)}</p>` : ''}${(e.docs || []).length ? `<ul class="mq-docs">${e.docs.map((z) => `<li><a href="${esc(z.u)}" target="_blank" rel="noopener">${icon.clip ? icon.clip(13) : ''} ${esc(z.t || z.u)}</a></li>`).join('')}</ul>` : ''}</div>` : ''}<small class="muted">${esc(A.mq.roomLabel(r))} · ${when(e.inAt || e.at)}</small></li>` }; });
+      const turns = d.list.concat(d.hist).filter((e) => e.me && ['done', 'skip'].includes(e.status)).map((e) => { const r = A.mq.rooms().find((x) => x.id === e.room) || {}; return { t: e.endAt || e.at, h: `<li class="mq-h"><div class="row"><span class="tag t-blu">${esc(e.skill || '')}</span>${e.status === 'done' ? `<span class="tag t-grn">${icon.video(13)} ${H('hMet')}</span>` : `<span class="tag t-gray">${H('hMissed')}</span>`}${e.usedSession ? `<span class="tag t-gray">${H('hUsed')}</span>` : ''}</div><p>${esc(e.text)}</p>${e.tip || (e.docs || []).length || (e.hw && e.hw.t) ? `<div class="mq-ans"><b>${esc(T('hTip', { who: e.noteBy || 'Mentor' }))}</b>${e.tip ? `<p>${esc(e.tip)}</p>` : ''}${e.hw && e.hw.t && A.QTYPES && A.QTYPES[e.hw.t] ? `<p class="mq-hw">${icon.check ? '' : ''}<b>${H('hwLabel')}:</b> ${esc(A.uiTx('hwItem', { dang: A.QTYPES[e.hw.t].name, n: e.hw.n }))}${e.hw.due ? ' · ' + esc(A.uiTx('hwDue', { ngay: e.hw.due.slice(8, 10) + '/' + e.hw.due.slice(5, 7) })) : ''}${e.hw.msg ? '<br>' + esc(e.hw.msg) : ''} <a class="btn btn-sm b-o" href="#/luyen-tap/bai-mentor/${encodeURIComponent(e.id + '-' + (e.hw.at || 0))}">${esc(A.uiTx('hwGo'))}</a></p>` : ''}${(e.docs || []).length ? `<ul class="mq-docs">${e.docs.map((z) => `<li><a href="${esc(z.u)}" target="_blank" rel="noopener">${icon.clip ? icon.clip(13) : ''} ${esc(z.t || z.u)}</a></li>`).join('')}</ul>` : ''}</div>` : ''}<small class="muted">${esc(A.mq.roomLabel(r))} · ${when(e.inAt || e.at)}</small></li>` }; });
       /* Trung tâm cộng bù buổi (ghi nhận sai sót): số buổi, lý do, người cộng, giờ */
       const creds = (d.cred || []).filter((c) => c.me).map((c) => ({ t: c.at, h: `<li class="mq-h mq-cred"><div class="row"><span class="tag t-grn">${icon.plus ? icon.plus(13) : ''} ${H('hCred', { n: +c.n || 1 })}</span></div>${c.why ? `<p>${esc(c.why)}</p>` : ''}<small class="muted">${c.by ? esc(c.by) + ' · ' : ''}${when(c.at)}</small></li>` }));
       const all = asks.concat(turns, creds).sort((a, b) => b.t - a.t);
@@ -289,7 +289,7 @@
       },
       onClick(b) {
         if (b.dataset.mqsk != null) { F.skill = b.dataset.mqsk; err = ''; keep(F); return true; }
-        if (b.dataset.mqwant != null) { F.want = b.dataset.mqwant; keep(F); if (b.dataset.mqgo) setTimeout(() => { const t = document.getElementById('mq-text'); if (t) { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); t.focus({ preventScroll: true }); } }, 80); return true; }
+        if (b.dataset.mqwant != null && !b.dataset.mqgo) { F.want = b.dataset.mqwant; keep(F); if (b.dataset.mqgo) setTimeout(() => { const t = document.getElementById('mq-text'); if (t) { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); t.focus({ preventScroll: true }); } }, 80); return true; }
         if (b.dataset.mqrm != null) { F.files.splice(+b.dataset.mqrm, 1); keep(F); return true; }
         if (b.dataset.mqk) {
           const [k, id] = b.dataset.mqk.split('|'), q = A.mq.read().asks.find((x) => x.id === id); if (!q) return;
@@ -306,7 +306,9 @@
           return;
         }
         if (b.dataset.mqforce != null) { A.mq.setForce(b.dataset.mqforce); A.mq.read(); return true; }
-        const a = b.dataset.mqa; if (!a) return;
+        /* Nút Xếp hàng phòng này trên thẻ phòng: xếp hàng luôn vào phòng đó (câu hỏi không bắt buộc khi gặp Zoom) */
+        if (b.dataset.mqgo) F.want = b.dataset.mqwant || '';
+        const a = b.dataset.mqgo ? 'join' : b.dataset.mqa; if (!a) return;
         const d = A.mq.read(), e = A.mq.mine(d);
         if (a === 'devCheck') { A.mq.devCheck().then(() => A.rerenderView()); return; }
         if (a === 'devAllow') { A.mq.devCheck().then(() => A.mq.devNoti()).then(() => A.rerenderView()); return; }

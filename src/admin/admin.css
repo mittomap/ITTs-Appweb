@@ -378,3 +378,28 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .ad-fpv{padding:4px 0}.ad-fpv .eb-note{margin:0}
 [data-tour-at="ed-form"]{display:flex;flex-direction:column;gap:16px}
 @media (max-width:640px){.ad-f.sw{padding-top:0}}
+/* Điểm mạnh, yếu theo dạng câu của học viên (Điều hành buổi, Học viên đã gặp) và bài luyện giao */
+.mqw{display:flex;flex-direction:column;gap:2px}
+.mqw-row{display:grid;grid-template-columns:minmax(130px,1.2fr) 1fr 40px;gap:8px;align-items:center;font-size:13px;padding:3px 0}
+.mqw-row small{display:block;font-size:11px;color:var(--mute)}
+.mqw-row b{text-align:right;font-size:12.5px}
+.mqw-row.few b{color:var(--mute);font-weight:600}
+.mqw-bar{height:7px;border-radius:999px;background:var(--soft2);overflow:hidden}
+.mqw-bar i{display:block;height:100%;border-radius:999px}
+.mqw-bar i.hi{background:#22C55E}.mqw-bar i.mid{background:#F59E0B}.mqw-bar i.lo{background:#F97316}
+.mqw-bar i.few{background:repeating-linear-gradient(45deg,var(--line2) 0 4px,var(--soft2) 4px 8px)}
+.mqw-sug{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft2);font-size:13px;line-height:1.5}
+.mqw-sug .ad-btn{margin-top:8px;display:inline-flex}
+.mqw-hw{margin:8px 0 0;font-size:13px}
+.mqw-note{margin:8px 0 0;font-size:12px}
+.mqs-hw{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft2);gap:8px}
+.mqs-hw-g{display:grid;grid-template-columns:1.4fr .6fr 1fr;gap:8px}
+.mqs-hw-g label{display:flex;flex-direction:column;gap:3px}
+.mqs-hw-g small{font-size:11.5px;color:var(--mute)}
+@media (max-width:640px){.mqs-hw-g{grid-template-columns:1fr 1fr}.mqs-hw-g label:first-child{grid-column:1/-1}}
+/* Ô mật khẩu có nút con mắt */
+.pw-box{position:relative;display:block;width:100%;flex:1 1 200px}
+.pw-box .ad-in{padding-right:42px}
+.pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;border:0;background:none;border-radius:8px;color:var(--mute);cursor:pointer}
+.pw-eye:hover,.pw-eye.on{color:var(--ink);background:var(--redT)}
+.pw-eye:focus-visible{outline:2px solid var(--red);outline-offset:1px}

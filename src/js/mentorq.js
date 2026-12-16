@@ -114,7 +114,9 @@
   const liveOn = (id) => liveIds().includes(id);
   const liveNow = () => rooms().filter((r) => liveOn(r.id)).map((r) => r.id);
   /* Ai đang trực phòng: { by, mine } */
-  const liveBy = (id) => { if (!liveOn(id)) return null; const v = api() ? (RS.liveBy || {})[id] || {} : localLive()[id] || {}; return { by: v.by || 'Mentor', mine: !!v.cid && v.cid === cid() }; };
+  const liveBy = (id) => { if (!liveOn(id)) return null; const v = api() ? (RS.liveBy || {})[id] || {} : localLive()[id] || {}; return { by: teamName(id, v.by), mine: !!v.cid && v.cid === cid() }; };
+  /* Tên chung chung "Mentor" (quản trị mở ca không ghi tên): hiện tên thầy được phân phòng này (MENTOR_ROOM.team) */
+  function teamName(id, by) { by = String(by || '').trim(); if (by && !/^mentor$/i.test(by)) return by; const T = ((A.MENTOR_ROOM || {}).team || []).filter((m) => m && m.name && (m.rooms || []).map(String).includes(String(id))); return T.length === 1 ? T[0].name : by || 'Mentor'; }
   let HB = ''; /* phòng trang Điều hành Mentor đang trực: gửi kèm mỗi lần cập nhật để máy chủ biết Mentor còn trực */
   const setLive = (room, on) => {
     if (api()) return send('live', { room, on: on ? '1' : '', cid: cid(), by: myName() }).then((res) => { const ok = !!(res && res.ok); if (ok) HB = on ? room : HB === room ? '' : HB; return ok ? { ok } : { ok, error: (res && res.error) || '' }; });
@@ -295,8 +297,10 @@
       const c = A.findCourse ? A.findCourse((last && A.courseOfSession(last.id)) || A.MAIN_COURSE) : null;
       const tests = (st.tests || []).filter((t) => t.score10 != null).sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3).map((t) => ({ n: String(t.title || '').slice(0, 60), s: Math.round(t.score10 * 10) / 10, d: String(t.date || '').slice(0, 10) }));
       const od = A.passOdds ? A.passOdds() : null;
-      const weak = A.weakTypes && A.QTYPES ? A.weakTypes().filter((w) => w.n >= 3 && w.a != null && w.a < 0.7).slice(0, 3).map((w) => (A.QTYPES[w.t] || {}).name + ' ' + Math.round(w.a * 100) + '%') : [];
-      return { course: c && A.courseName ? A.courseName(c) : '', prog: c && A.courseProgress ? A.courseProgress(c) : 0, last: last ? 'Buổi ' + last.no + ': ' + last.title : '', tests, odds: od && od.pct ? od.tg + ' ' + od.pct + '%' : '', weak, streak: A.store && A.store.streak ? +A.store.streak() || 0 : 0 };
+      const WT = A.weakTypes && A.QTYPES ? A.weakTypes() : [], weak = WT.filter((w) => w.ok && w.a < 0.7).slice(0, 3).map((w) => (A.QTYPES[w.t] || {}).name + ' ' + Math.round(w.a * 100) + '%');
+      /* wt: [dạng, đúng, số câu gần đây, đủ dữ liệu] để Mentor xem điểm mạnh, yếu; hw: bài Mentor giao gần đây và kết quả */
+      const wt = WT.map((w) => [w.t, w.r, w.n, w.ok ? 1 : 0]), hw = A.mhwList ? A.mhwList().slice(0, 3).map((h) => ({ t: h.t, n: h.n, due: h.due || '', b: h.b == null ? null : h.b, by: h.by || '', res: h.res || null })) : [];
+      return { course: c && A.courseName ? A.courseName(c) : '', prog: c && A.courseProgress ? A.courseProgress(c) : 0, last: last ? 'Buổi ' + last.no + ': ' + last.title : '', tests, odds: od && od.pct ? od.tg + ' ' + od.pct + '%' : '', weak, wt, hw, streak: A.store && A.store.streak ? +A.store.streak() || 0 : 0 };
     } catch (e) { return null; }
   };
   const both = (fn, act, p) => { const r = mut(fn); if (api()) send(act, typeof p === 'function' ? p(r) : p); return r; };
@@ -550,6 +554,7 @@
     } else { closePop(); unflash(); if (bar) { bar.remove(); bar = null; } }
     /* Mentor vừa gửi lời dặn hoặc tài liệu: báo một lần (lần đầu chỉ ghi mốc, không báo việc cũ) */
     try {
+      if (A.mhwSync) A.mhwSync(d.list.concat(d.hist).filter((x) => x.me && x.hw && x.hw.t), (h, x) => A.toast(tx('hwNew', { who: x.noteBy || 'Mentor', dang: ((A.QTYPES || {})[h.t] || {}).name || '' })));
       const got = d.list.concat(d.hist).filter((x) => x.me && x.noteAt && (x.tip || (x.docs || []).length)), top = got.reduce((m, x) => (x.noteAt > m.noteAt ? x : m), { noteAt: 0 });
       const seen = +localStorage.getItem('itts-mq-tipseen') || 0;
       if (top.noteAt > seen) { localStorage.setItem('itts-mq-tipseen', top.noteAt); if (seen) A.toast(tx('tipNew', { who: top.noteBy || 'Mentor' })); }

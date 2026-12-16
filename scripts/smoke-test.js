@@ -36,6 +36,15 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
         .map((s) => s.sel || s.at).filter((at) => ![...document.querySelectorAll(/^[\w-]+$/.test(at) ? `[data-tour-at="${at}"]` : at)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0)), [pg, ONLY_WIDE]);
       check(!miss.length, `tour ${pg} ${vp.width}px: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
     }
+    /* Nút Xếp hàng phòng này trên thẻ phòng: bấm là vào hàng chờ luôn (lỗi 16/12/2026: nút không làm gì khi ô câu hỏi thu gọn) */
+    {
+      await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.evaluate(() => { localStorage.setItem('itts-mq-force', 'open'); localStorage.removeItem('itts-mentor-q'); });
+      await p.goto(BASE + '#/hoi-mentor'); await p.waitForTimeout(500);
+      const go = await p.locator('.mq-rc-go').count();
+      if (go) { await p.locator('.mq-rc-go').first().click(); await p.waitForTimeout(600); if (await p.locator('.dlg-back [data-dlg="1"]').count()) { await p.click('.dlg-back [data-dlg="1"]'); await p.waitForTimeout(400); } }
+      const inQ = await p.locator('[data-mq-pos]').count();
+      check(go && inQ, `${vp.width}px Hỏi Mentor: nút Xếp hàng phòng này (${go}) đưa vào hàng chờ (${inQ})`);
+    }
     /* Hỏi Mentor qua Zoom (src/js/mentorq.js): xếp hàng, Mentor mời, thanh báo đến lượt ở trang khác, vào phòng, đồng hồ lượt */
     {
       await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.evaluate(() => { localStorage.setItem('itts-mq-force', 'open'); localStorage.removeItem('itts-mentor-q'); });

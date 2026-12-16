@@ -294,7 +294,11 @@ function mqHandle(p) {
   if (act === 'live') {
     var lid = String(p.room || '');
     if (!/^\w{1,20}$/.test(lid) || !cid) res = { ok: false, error: 'room' };
-    else if (p.on === '1') { if (mqLiveOn(lid, Date.now()) && !mine(lid)) res = { ok: false, error: 'Phòng này đang có ' + (S.live[lid].by || 'Mentor khác') + ' trực. Bạn chọn phòng còn lại nhé.' }; else S.live[lid] = { at: Date.now(), by: by, cid: cid, tid: tid }; }
+    else if (p.on === '1') { if (mqLiveOn(lid, Date.now()) && !mine(lid)) res = { ok: false, error: 'Phòng này đang có ' + (S.live[lid].by || 'Mentor khác') + ' trực. Bạn chọn phòng còn lại nhé.' }; else {
+      /* Quản trị mở ca mà không ghi tên riêng: lấy tên Mentor được phân phòng này để học viên thấy đúng thầy đang trực */
+      var lby = by; if (who && who.admin && /^mentor$/i.test(lby)) { var tm = mqTeam().filter(function (m) { return m.on !== false && (m.rooms || []).indexOf(lid) >= 0; }); if (tm.length === 1) lby = tm[0].name; }
+      S.live[lid] = { at: Date.now(), by: lby, cid: cid, tid: tid };
+    } }
     else if (mine(lid) || (p.force === '1' && who.admin)) delete S.live[lid];
   }
   if (act === 'cfg') { var c = mqJson(p.cfg, 8500); if (!c) return { ok: false, error: 'cfg' }; PropertiesService.getScriptProperties().setProperty('MENTOR_CFG', JSON.stringify(c)); C = mqCfg(); }
@@ -355,6 +359,11 @@ function mqHandle(p) {
       if ('rate' in p) { var r0 = tx0.rate || 0; tx0.rate = /^[1-5]$/.test(String(p.rate)) ? +p.rate : 0; mqStatRate(tx0.mt || tid, r0, tx0.rate); }
       if ('tags' in p) tx0.tags = String(p.tags || '').split(',').map(function (s) { return s.trim().slice(0, 40); }).filter(String).slice(0, 8);
       if ('docs' in p) { var dv = mqJson(p.docs, 3000); tx0.docs = Array.isArray(dv) ? dv.filter(function (d) { return d && /^https:\/\//.test(String(d.u || '')); }).slice(0, 8).map(function (d) { return { t: String(d.t || d.u).slice(0, 120), u: String(d.u).slice(0, 500) }; }) : []; }
+      if ('hw' in p) { /* Bài luyện Mentor giao: dạng câu, số câu, hạn, lời dặn; học viên thấy và làm trong app */
+        var hv = mqJson(p.hw, 1500);
+        tx0.hw = hv && /^[a-z]{2,12}$/.test(String(hv.t || '')) ? { t: String(hv.t), n: Math.max(1, Math.min(30, +hv.n || 10)), due: /^\d{4}-\d{2}-\d{2}$/.test(String(hv.due || '')) ? String(hv.due) : '', msg: String(hv.msg || '').slice(0, 300), b: hv.b == null || hv.b === '' ? null : Math.max(0, Math.min(100, +hv.b || 0)), at: tx0.hw && tx0.hw.t === String(hv.t) ? tx0.hw.at : now } : null;
+        if (!tx0.hw) delete tx0.hw;
+      }
       tx0.noteBy = txt('by', 60) || tx0.noteBy || ''; tx0.noteAt = now; ch[tx0.id] = tx0;
     }
   } else if (act === 'roomset') { /* Nối phòng Zoom từ admin (thay cho dán ROOM_<mã> tay vào Script Properties): số phòng|mật mã|link */
