@@ -72,7 +72,7 @@
     const TA = { '#/so-tay': 'guidebook', '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
     const hwN = A.mhwList ? A.mhwList().filter((h) => !h.res).length : 0; /* bài Mentor giao chưa làm: số đỏ trên menu Luyện tập */
     const navLinks = (cls) => NAV.filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so|so-tay|hoi-mentor)$/.test(n[0])).map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span>${n[0] === '#/luyen-tap' && hwN ? `<i class="nav-n" title="${A.uiTx ? A.uiTx('hwBadge', { n: hwN }) : hwN}">${hwN}</i>` : ''}</a>`).join('');
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797401880" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797401880" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797402939" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797402939" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px" data-tour-at="nav">${navLinks('nav-a')}</nav>
         ${sideResume()}</aside>
@@ -159,7 +159,7 @@
     const room = (y2) => { const lack = y2 + innerHeight - document.documentElement.scrollHeight; if (view && lack > 0) view.style.minHeight = view.offsetHeight + lack / zf + 'px'; };
     room(ty); scrollTo(0, ty);
     /* Bấm nút lọc: sau đó trượt nhẹ để cả cụm nút lọc nằm sát dưới thanh trên cùng, người học thấy ngay danh sách bên dưới đã đổi */
-    const grp = el && filterTop(el);
+    const grp = el && !el.closest('[data-nosnap]') && filterTop(el); /* data-nosnap: trang muốn đứng yên khi bấm lọc (Luyện tập, anh dặn 16/12/2026) */
     if (grp) {
       const bar = app.querySelector('.topbar'), off = (bar ? bar.getBoundingClientRect().bottom : 0) + 12;
       const y2 = Math.max(0, Math.round(scrollY + grp.getBoundingClientRect().top - off));
