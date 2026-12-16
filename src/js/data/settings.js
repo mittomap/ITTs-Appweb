@@ -239,6 +239,8 @@
     ['tHeld', 'Đồng hồ lượt: học viên đang ở phòng chờ Zoom, Mentor chưa cho vào', 'Đang chờ Mentor cho vào'],
     ['zConn', 'Khung phòng Mentor: lời nhắn khi đang kết nối (chưa tính giờ)', 'Đang kết nối vào phòng Mentor… Thời gian lượt chưa tính cho tới khi bạn thấy hình trong phòng.'],
     ['zNoVid', 'Lỗi: đã vào phòng nhưng khung hình không hiện (mã lỗi hiện kèm)', 'khung hình chưa hiện'],
+    ['zSound', 'Khung Zoom: dải nhắc bật tiếng (iPhone, iPad và máy chưa kết nối âm thanh)', 'Chưa nghe được tiếng trong phòng. Bấm Bật âm thanh để nghe và nói.'],
+    ['zSoundBtn', 'Khung Zoom: nút bật âm thanh', 'Bật âm thanh'],
     ['zHeld', 'Khung Zoom: lời nhắn khi học viên đang ở phòng chờ', 'Mentor sẽ cho bạn vào phòng trong giây lát. Giữ trang này mở nhé, thời gian lượt chỉ bắt đầu tính khi bạn đã vào phòng.'],
     ['tLeft', 'Đồng hồ lượt: còn lại · {s}', 'Còn {s}'],
     ['tWarn', 'Báo: sắp hết lượt · {n} phút', 'Còn {n} phút nữa là hết lượt, bạn hỏi nốt ý chính nhé'],
@@ -439,7 +441,10 @@
 
     api: 'https://script.google.com/macros/s/AKfycbyb1NDmhkjAStIghZ2erJeifrQPQtnjHZua6WvPskKqfblc41vWR8cm_XHBYREFnGvUlg/exec',
     zoomVer: '6.10.5',
-    zoomW: 640, /* khung video Zoom rộng tối đa (px), căn giữa; khung chính là người kia, hình mình là ô nhỏ */
+    zoomW: 640,
+    zoomTrim: true, /* thanh công cụ Zoom chỉ giữ mic và camera; ẩn chia sẻ, chat, phụ đề, phản ứng, ghi hình, AI, nút đổi bố cục... (rời phòng dùng nút của app) */
+    hvVoice: 'nu', /* giọng câu gọi học viên: 'nu' (nữ) hoặc 'nam'. Câu gọi Mentor chọn Thầy/Cô và giọng trên thẻ từng Mentor (Tài khoản Mentor) */
+    autoAV: true, /* Mentor: phòng không có học viên thì tự tắt mic, camera; có học viên được gọi hoặc vào phòng thì tự bật. Học viên: vào phòng tự bật mic, camera */ /* khung video Zoom rộng tối đa (px), căn giữa; khung chính là người kia, hình mình là ô nhỏ */
     turnMins: 5,
     lastMins: 5, /* nhận lượt cuối: người mới chỉ vào hàng chờ khi còn kịp bắt đầu lượt trước giờ hết khung trực ít nhất ngần này phút */
     warnMins: 1,
