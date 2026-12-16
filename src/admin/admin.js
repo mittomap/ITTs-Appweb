@@ -441,7 +441,7 @@
   const OPTNUM = { 'EARLY.price': 'Trống: giữ giá thường', 'EARLY.priceFull': 'Trống: giữ giá thường' };
   /* Dòng nhỏ dưới ô giá Early bird: trống = giữ giá thường; 0 = MIỄN PHÍ (chữ đỏ); thấp hơn 10% giá thường (thường do gõ nhầm, vd. 1.99) cũng nhắc đỏ */
   const ebHint = (key, k, n) => { const base = k === 'priceFull' ? (A.bundlePlans().find((p) => !p.mentorMonths) || {}).price : (A.coursePlans()[0] || {}).price;
-    const bad = n != null && (n === 0 || (base && n < base * 0.1)), t = n == null ? OPTNUM[key + '.' + k] : n === 0 ? '0đ = MIỄN PHÍ cho học viên mua trong giờ này' : A.money(n) + (bad ? ', thấp hơn 10% giá thường ' + A.money(base) + ', kiểm tra lại' : base ? ' (giá thường ' + A.money(base) + ')' : '');
+    const bad = n != null && (n === 0 || (base && n < base * 0.1)), t = n == null ? '' : n === 0 ? '0đ = MIỄN PHÍ cho học viên mua trong giờ này' : A.money(n) + (bad ? ', thấp hơn 10% giá thường ' + A.money(base) + ', kiểm tra lại' : base ? ' (giá thường ' + A.money(base) + ')' : '');
     return `<small class="ad-hint${bad ? ' ad-bad' : ''}" data-money>${esc(t)}</small>`; };
   function input(key, path, v, k, label) {
     const id = 'f' + Math.random().toString(36).slice(2, 9), al = esc(String(label || k || 'Giá trị')), d = `data-p='${esc(fid(key, path))}' aria-label="${al}"`;

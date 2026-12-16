@@ -668,7 +668,7 @@ button.ses-h:hover{background:var(--soft2)}
 /* Chừa đáy trang đúng bằng chỗ Bé Cam nổi đang chiếm (--fab-h do tutor.js đo; bé ẩn thì 0): cuộn hết trang thì nút, đáp án cuối không nằm dưới bé (docs/10 mục 13).
    Điện thoại luôn chừa ít nhất chỗ thanh tab dưới cùng. */
 .content,#full{padding-bottom:max(40px,calc(var(--fab-h,0px) + 12px))}
-@media (max-width:759px){.content,#full{padding-bottom:max(calc(84px + env(safe-area-inset-bottom)),calc(var(--fab-h,0px) + 12px))}}
+@media (max-width:759px){.content{padding-bottom:max(calc(84px + env(safe-area-inset-bottom)),calc(var(--fab-h,0px) + 12px))}} /* #full (buổi học, Thi thử) không có thanh tab: chỉ chừa chỗ bé */
 /* giá ưu đãi */
 .course-card .price{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);margin-top:auto}
 .price .pr-l{display:flex;flex-direction:column;gap:4px}
