@@ -406,7 +406,7 @@
     if (PORTAL) return portalShell(main);
     if (EMBED) return `<div class="ad-main"><main class="ad-content" id="ad-content"><div class="ad-embh"><span id="ad-emb-st" class="ad-tag grn">Đã lưu nháp</span></div>${main}</main></div>`;
     const dk = dirtyKeys();
-    return `<aside class="ad-side" id="ad-side" data-tour-at="nav"><a class="ad-brand" href="${secHref('dash')}"><img src="assets/logo.png" alt="The Tutors"><span>Quản trị nội dung</span></a><nav aria-label="Mục quản trị">${nav()}</nav></aside>
+    return `<aside class="ad-side" id="ad-side" data-tour-at="nav"><a class="ad-brand" href="${secHref('dash')}"><img src="assets/logo.png" alt="The Tutors, về Bảng điều khiển"></a><nav aria-label="Mục quản trị">${nav()}</nav></aside>
       <div class="ad-scrim" data-a="menu"></div>
       <div class="ad-main"><header class="ad-top"><button class="ad-ib ad-menu" data-a="menu" data-tour-at="nav" aria-label="Mở menu">${IC.menu}</button>
         <label class="ad-search" data-tour-at="search">${IC.search}<input id="ad-q" type="search" placeholder="Tìm trong toàn bộ nội dung…" value="${esc(q)}" autocomplete="off" aria-label="Tìm trong toàn bộ nội dung"></label>
