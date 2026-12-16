@@ -142,16 +142,19 @@
       { id: 'uitext', name: 'Chữ trên app', desc: 'Chữ ở trang chủ, trang mua hàng, màn chờ mở bài học, nhãn độ khó, lý do phản ánh, mục đích thi trong đơn đăng ký thi.', keys: ['UI_TEXT', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES'], tabs: [['Theo trang', 'uitext'], ['Đã sửa trực tiếp trên app', 'UI_EDITS']] },
       { id: 'UI_EDITS', hidden: true, name: 'Chữ & ảnh sửa trên app', desc: 'Chữ và ảnh nằm trong giao diện app (menu, tên trang, nút, nhãn, lời trong hộp thoại) đã đổi bằng nút Chọn chỗ để sửa trên app. Mỗi dòng: Chữ gốc là chữ app đang hiện, Chữ mới là chữ thay vào ở mọi chỗ hiện đúng chữ gốc đó; Trang là nơi đã sửa. Xóa dòng là trả về chữ gốc. Bấm vào ô rồi bấm Xem trên app để thấy chỗ đó.' }
     ] },
-    { g: 'Hướng dẫn', ic: 'guide', items: [
-      { id: 'TOUR', name: 'Tour hướng dẫn', desc: 'Các bước bé dẫn học viên làm quen app. Tour Trang chủ là tour chính (nên giữ khoảng 7–8 bước), tự chạy lần đầu vào app; Danh sách khóa học, Trang một khóa học, Trong buổi học, Luyện tập, Thi thử có tour ngắn 2–3 bước, tự chạy lần đầu vào trang đó. Nút dấu hỏi trên thanh trên cùng mở lại tour của trang đang xem. Mỗi bước chọn trang, chỗ chỉ vào, tiêu đề, lời ngắn (1–2 câu) và biểu cảm của bé; tắt “Đang dùng” để ẩn bước. {be} = tên bé đang chọn, {pct} = mốc mở khóa buổi sau. Chỗ không có trên màn hình của học viên (vd. menu Tiến độ trên điện thoại) thì bước đó tự bỏ qua. Bấm “Xem thử” để mở app và chạy ngay tour của trang đó (dùng bản nháp trên máy này).', cols: ['title', 'page', 'at', 'on'], one: 'bước', tabs: [['Học viên', 'TOUR'], ['Cổng Mentor', 'MENTOR_TOUR'], ['Trang quản trị', 'ADMIN_TOUR']] },
-      { id: 'MENTOR_TOUR', hidden: true, name: 'Tour Cổng Mentor', desc: 'Tour cho Mentor trong Cổng Mentor (mentor.html): tour chính ở Tổng quan tự chạy lần đầu Mentor đăng nhập, mỗi trang Điều hành buổi, Học viên đã gặp, Báo sự cố có hướng dẫn ngắn tự chạy lần đầu mở. Sửa lời, tắt bước không cần, bấm Xem thử để mở Cổng Mentor.' },
-      { id: 'ADMIN_TOUR', hidden: true, name: 'Tour trang quản trị', desc: 'Hướng dẫn cho người quản trị mới (chính trang này). Tổng quan có tour chính, tự chạy lần đầu mở trang quản trị; trình soạn, trang sửa nội dung, Phản ánh, Hồ sơ đăng ký thi, Xuất bản, Nội dung cần xem lại có hướng dẫn ngắn, tự chạy lần đầu mở trang đó. Nút dấu hỏi trên thanh trên cùng mở lại hướng dẫn của trang đang xem. Mỗi bước: Trang, Chỉ vào, Tiêu đề, Lời 1–2 câu, Biểu cảm; tắt “Đang dùng” để ẩn. Chỗ không hiện trên màn hình lúc đó thì bước tự bỏ qua. Bấm “Xem thử” để chạy ngay hướng dẫn của trang đó với nội dung đang sửa (chưa cần lưu).', cols: ['page', 'title', 'at', 'on'], one: 'bước' },
+    /* Tách theo người đọc (anh chọn 16/12): phần học viên thấy trong app / phần cho nhân sự (quản trị, Mentor) */
+    { g: 'Hướng dẫn học viên', ic: 'guide', items: [
+      { id: 'TOUR', name: 'Tour học viên', desc: 'Các bước bé dẫn học viên làm quen app. Tour Trang chủ là tour chính (nên giữ khoảng 7–8 bước), tự chạy lần đầu vào app; Danh sách khóa học, Trang một khóa học, Trong buổi học, Luyện tập, Thi thử có tour ngắn 2–3 bước, tự chạy lần đầu vào trang đó. Nút dấu hỏi trên thanh trên cùng mở lại tour của trang đang xem. Mỗi bước chọn trang, chỗ chỉ vào, tiêu đề, lời ngắn (1–2 câu) và biểu cảm của bé; tắt “Đang dùng” để ẩn bước. {be} = tên bé đang chọn, {pct} = mốc mở khóa buổi sau. Chỗ không có trên màn hình của học viên (vd. menu Tiến độ trên điện thoại) thì bước đó tự bỏ qua. Bấm “Xem thử” để mở app và chạy ngay tour của trang đó (dùng bản nháp trên máy này).', cols: ['title', 'page', 'at', 'on'], one: 'bước', tabs: [['Học viên', 'TOUR'], ['Cổng Mentor', 'MENTOR_TOUR'], ['Trang quản trị', 'ADMIN_TOUR']] },
       { id: 'HINTS', name: 'Mẹo lần đầu', desc: 'Lần đầu học viên gặp một dạng câu hỏi (mã kind:…) hoặc một loại phần học (mã part:…), bé nói cách làm ngay trên câu đó; nút dấu hỏi cạnh nhãn dạng câu mở lại mẹo. Mã de:… là cách làm từng dạng câu trong đề thi thử: hiện ở màn trước giờ thi và ở nút dấu hỏi trên thanh đề. Lời 1–2 câu, nói cách thao tác. Thêm dạng câu hoặc loại phần mới thì thêm mẹo ở đây với mã tương ứng (bài kiểm tra trước khi đăng bản mới sẽ báo nếu thiếu). Bấm “Xem thử mẹo” để mở một buổi học như học viên mới.', cols: ['name', 'id', 'on'], one: 'mẹo' },
+    ] },
+    { g: 'Hướng dẫn nhân sự', ic: 'help', items: [
+      { id: 'guide', name: 'Hướng dẫn sử dụng', ic: 'help', tabs: [['Các việc', 'guide'], ['Sửa sổ tay công việc', 'ADMIN_GUIDES']] },
+      { id: 'ADMIN_GUIDES', hidden: true, name: 'Sổ tay công việc', desc: 'Các việc hiện ở trang Hướng dẫn sử dụng: nhóm, tên việc, khi nào cần, các bước (mỗi dòng một bước, lời thường), link Mở trang và trang có hướng dẫn để nút “Chỉ tôi làm” chạy. Tắt “Đang dùng” để ẩn một việc.', cols: ['group', 'title', 'tour', 'on'], one: 'việc' },
+      { id: 'ADMIN_TOUR', name: 'Tour quản trị & Mentor', tabs: [['Trang quản trị', 'ADMIN_TOUR'], ['Cổng Mentor', 'MENTOR_TOUR']], desc: 'Hướng dẫn cho người quản trị mới (chính trang này). Tổng quan có tour chính, tự chạy lần đầu mở trang quản trị; trình soạn, trang sửa nội dung, Phản ánh, Hồ sơ đăng ký thi, Xuất bản, Nội dung cần xem lại có hướng dẫn ngắn, tự chạy lần đầu mở trang đó. Nút dấu hỏi trên thanh trên cùng mở lại hướng dẫn của trang đang xem. Mỗi bước: Trang, Chỉ vào, Tiêu đề, Lời 1–2 câu, Biểu cảm; tắt “Đang dùng” để ẩn. Chỗ không hiện trên màn hình lúc đó thì bước tự bỏ qua. Bấm “Xem thử” để chạy ngay hướng dẫn của trang đó với nội dung đang sửa (chưa cần lưu).', cols: ['page', 'title', 'at', 'on'], one: 'bước' },
+      { id: 'MENTOR_TOUR', hidden: true, name: 'Tour Cổng Mentor', desc: 'Tour cho Mentor trong Cổng Mentor (mentor.html): tour chính ở Tổng quan tự chạy lần đầu Mentor đăng nhập, mỗi trang Điều hành buổi, Học viên đã gặp, Báo sự cố có hướng dẫn ngắn tự chạy lần đầu mở. Sửa lời, tắt bước không cần, bấm Xem thử để mở Cổng Mentor.' },
       { id: 'sotay', name: 'Sổ tay bằng ảnh', ic: 'guide', tabs: [['Xem sổ tay', 'sotay'], ['Sửa nội dung', 'GUIDEBOOK'], ['Tên các sổ tay', 'GUIDEBOOK_BOOKS']] },
       { id: 'GUIDEBOOK', hidden: true, name: 'Nội dung sổ tay', desc: 'Chữ của Sổ tay hướng dẫn bằng ảnh (menu Sổ tay hướng dẫn của app, mục Sổ tay bằng ảnh ở trang này): mỗi dòng một trang sổ tay. Các số chú thích là [tiêu đề, lời giải thích, chỗ chỉ trên ảnh]; chỗ chỉ là mã kỹ thuật, không cần sửa. Sửa lời ở đây thì học viên thấy sau khi xuất bản. Thêm trang mới hoặc đổi giao diện thì nhờ người phụ trách kỹ thuật chụp lại ảnh.', cols: ['book', 'chapter', 'title'], one: 'trang' },
       { id: 'GUIDEBOOK_BOOKS', hidden: true, name: 'Tên các sổ tay', desc: 'Tên, dành cho ai và lời mở đầu của hai cuốn: Sổ tay học viên (hoc-vien) và Sổ tay quản trị (quan-tri).', cols: ['id', 'name', 'who'], one: 'cuốn' },
-      { id: 'guide', name: 'Hướng dẫn sử dụng', ic: 'help', tabs: [['Các việc', 'guide'], ['Sửa sổ tay công việc', 'ADMIN_GUIDES']] },
-      { id: 'ADMIN_GUIDES', hidden: true, name: 'Sổ tay công việc', desc: 'Các việc hiện ở trang Hướng dẫn sử dụng: nhóm, tên việc, khi nào cần, các bước (mỗi dòng một bước, lời thường), link Mở trang và trang có hướng dẫn để nút “Chỉ tôi làm” chạy. Tắt “Đang dùng” để ẩn một việc.', cols: ['group', 'title', 'tour', 'on'], one: 'việc' }
     ] },
     { g: 'Cài đặt', ic: 'sys', items: [
       { id: 'CONTACT', name: 'Thông tin trung tâm', desc: 'Tên công ty, hotline, Zalo, email, website, 2 fanpage, các cơ sở. Hiện ở Hồ sơ (mục Liên hệ trung tâm) và ở bước chuyển khoản khi chưa có số tài khoản.' },
@@ -175,7 +178,7 @@
     MODULE_PRICE: 'Giá mặc định mỗi module', MODULE_OFF: 'Giảm khi mua từ 2 module', MODULE_ALL: 'Giá cả bộ module',
     MAIN_COURSE: 'Khóa chính của tài khoản mẫu', APTIS_FORMAT: 'Cấu trúc đề APTIS',
     /* Mục menu gộp mang tên chung (Bảng giá, Danh hiệu, Tour hướng dẫn): khóa dữ liệu giữ tên riêng */
-    APP_PLANS: 'Gói học trên app', COURSE_TITLES: 'Danh hiệu sưu tầm', TOUR: 'Tour hướng dẫn học viên', COURSES: 'Danh sách khóa',
+    APP_PLANS: 'Gói học trên app', COURSE_TITLES: 'Danh hiệu sưu tầm', TOUR: 'Tour học viên', ADMIN_TOUR: 'Tour trang quản trị', COURSES: 'Danh sách khóa',
     UI_TEXT: 'Trang chủ, mua hàng, mở bài học', DIFFS: 'Nhãn độ khó', REPORT_REASONS: 'Lý do phản ánh', REG_PURPOSES: 'Mục đích thi (đơn đăng ký thi)'
   };
   KEYS.forEach((k) => { if (!KEY_NAME[k] && SEC[k]) KEY_NAME[k] = SEC[k].name; });
@@ -632,7 +635,7 @@
 
   /* ---------------- Trang có thẻ: Khóa học, Module và các trang gộp ----------------
      Menu chỉ hiện một mục cho mỗi việc. Khóa học và Module: danh sách, rồi trang riêng từng khóa / module chia thẻ.
-     Các trang gộp khác (Bảng giá, Danh hiệu, Chữ trên app, Tour hướng dẫn, Sổ tay bằng ảnh, Hướng dẫn sử dụng): mục menu có tabs,
+     Các trang gộp khác (Bảng giá, Danh hiệu, Chữ trên app, Tour quản trị & Mentor, Sổ tay bằng ảnh, Hướng dẫn sử dụng): mục menu có tabs,
      mỗi thẻ là một trang sẵn có (mục ẩn trong cùng nhóm). Link cũ của từng trang con vẫn mở đúng chỗ, kèm thanh thẻ. */
   const MOD_TABS = {
     vocab: [['Topic', 'VTOPICS'], ['Từ cho Sổ tay', 'VOCAB_TOPICS'], ['Hình flashcard', 'flash']],
@@ -751,7 +754,7 @@
   }
 
   /* ---------------- Hướng dẫn sử dụng (sổ tay công việc cho người quản trị) ----------------
-     Việc lấy từ W.ADMIN_GUIDES (src/js/data/admin-tour.js), sửa ở Hướng dẫn › Hướng dẫn sử dụng › thẻ Sửa sổ tay công việc.
+     Việc lấy từ W.ADMIN_GUIDES (src/js/data/admin-tour.js), sửa ở Hướng dẫn nhân sự › Hướng dẫn sử dụng › thẻ Sửa sổ tay công việc.
      “Chỉ tôi làm” mở trang và chạy hướng dẫn của trang đó (A.ADMIN_TOUR, bộ máy tour.js). */
   function guides() {
     const L = (Array.isArray(W.ADMIN_GUIDES) ? W.ADMIN_GUIDES : []).filter((t) => t && t.on !== false && t.title);
@@ -1460,7 +1463,7 @@
 
   /* ---------------- Tìm kiếm toàn bộ ---------------- */
   /* Tên trang cũ (trước khi sắp lại menu theo việc, 16/12/2026) → trang mới, để người quen tên cũ vẫn tìm ra */
-  const OLD_NAMES = { 'Bảng điều khiển': 'dash', 'Nội dung cần xem lại': 'pace', 'Điều hành Mentor': 'mentorq', 'Giá Mentor': 'mentor', 'Giá module': 'pricing', 'Danh sách khóa': 'courses', 'Soạn khóa học': 'courses', 'Khóa học & đề': 'courses', 'Danh sách module': 'modhub', 'Thông tin module': 'MODULES', 'Gói học trên app': 'APP_PLANS', 'Chữ trên giao diện': 'uitext', 'Chữ & ảnh sửa trên app': 'UI_EDITS', 'Cài đặt Mentor': 'MENTOR_ROOM', 'Trợ giúp': 'guide', 'Tour Cổng Mentor': 'MENTOR_TOUR', 'Tên và lời mở đầu sổ tay': 'GUIDEBOOK_BOOKS', 'Danh hiệu cuối phần': 'LESSON_RANKS', 'Báo sự cố của Mentor': 'mtiss' };
+  const OLD_NAMES = { 'Bảng điều khiển': 'dash', 'Tour hướng dẫn': 'TOUR', 'Tour trang quản trị': 'ADMIN_TOUR', 'Hướng dẫn': 'guide', 'Nội dung cần xem lại': 'pace', 'Điều hành Mentor': 'mentorq', 'Giá Mentor': 'mentor', 'Giá module': 'pricing', 'Danh sách khóa': 'courses', 'Soạn khóa học': 'courses', 'Khóa học & đề': 'courses', 'Danh sách module': 'modhub', 'Thông tin module': 'MODULES', 'Gói học trên app': 'APP_PLANS', 'Chữ trên giao diện': 'uitext', 'Chữ & ảnh sửa trên app': 'UI_EDITS', 'Cài đặt Mentor': 'MENTOR_ROOM', 'Trợ giúp': 'guide', 'Tour Cổng Mentor': 'MENTOR_TOUR', 'Tên và lời mở đầu sổ tay': 'GUIDEBOOK_BOOKS', 'Danh hiệu cuối phần': 'LESSON_RANKS', 'Báo sự cố của Mentor': 'mtiss' };
   const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
   function search() {
     const nq = norm(q.trim()), out = [];
