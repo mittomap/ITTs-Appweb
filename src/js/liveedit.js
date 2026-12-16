@@ -32,7 +32,7 @@
     MODULES: 'Thông tin & giá module', PIC_SETS: 'Nhìn tranh gõ từ', SHADOW: 'Shadowing', PHRASES: 'Câu mẫu Writing', COPY_EXTRA: 'Bài chép mẫu', APP_PLANS: 'Bảng giá: gói khóa học', PROMOS: 'Mã giới thiệu', UPSELL: 'Gợi ý & nâng lên Trọn bộ',
     EARLY: 'Early bird', CONSULT: 'Được tư vấn trước', MENTOR_ROOM: 'Khung giờ & phòng Mentor', MENTOR: 'Mentor theo buổi', MENTOR_MONTHLY: 'Mentor theo tháng', BUDDIES: 'Bạn đồng hành', BUBBLES: 'Lời nhắn theo ngữ cảnh',
     EXAM_CENTERS: 'Đơn vị tổ chức thi', EXAM_SESSIONS: 'Lịch thi', RULES: 'Quy tắc học', DISPLAY: 'Cỡ hiển thị', PAYMENT: 'Thanh toán', LESSON_RANKS: 'Danh hiệu cuối phần', COURSE_TITLES: 'Danh hiệu sưu tầm', UI_TEXT: 'Trang chủ',
-    TOUR: 'Tour hướng dẫn', HINTS: 'Mẹo lần đầu', GUIDEBOOK: 'Sổ tay bằng ảnh', GUIDEBOOK_BOOKS: 'Sổ tay bằng ảnh', DIFFS: 'Nhãn độ khó', REPORT_REASONS: 'Lý do phản ánh', REG_PURPOSES: 'Mục đích thi', CONTACT: 'Thông tin trung tâm', UI_EDITS: 'Chữ & ảnh sửa trên app' };
+    TOUR: 'Tour học viên', HINTS: 'Mẹo lần đầu', GUIDEBOOK: 'Sổ tay bằng ảnh', GUIDEBOOK_BOOKS: 'Sổ tay bằng ảnh', DIFFS: 'Nhãn độ khó', REPORT_REASONS: 'Lý do phản ánh', REG_PURPOSES: 'Mục đích thi', CONTACT: 'Thông tin trung tâm', UI_EDITS: 'Chữ & ảnh sửa trên app' };
 
   if (window.ITTS_ADMIN) return;
   const norm = (t) => String(t == null ? '' : t).toLowerCase().replace(/[*_`]+/g, ' ').replace(/\s+/g, ' ').trim();
