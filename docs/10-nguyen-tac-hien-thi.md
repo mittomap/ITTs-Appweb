@@ -161,3 +161,9 @@ Anh mở Quản trị web ở tab thường không thấy nút Đăng nhập, tr
 - Trang quản trị có "canh gác" (`assets/admin/canh-gac.js` ở web): trang trắng 3 giây hoặc đứng ở màn chờ 10 giây thì hiện khung nói lỗi gì, nút xóa dữ liệu cũ trên máy và tải lại; lỗi mã trong 4 giây đầu thì tự xóa dữ liệu cũ, tải lại một lần.
 - Kiểm tự động có một lượt giả lập tiện ích chặn quảng cáo ở máy tính 1150px và điện thoại 390px (web: `scripts/kiem-tra-web-that.js`, chạy sau mỗi lần đăng).
 - **Còn phải làm:** admin app, Cổng Mentor, tour của app vẫn dùng `ad-` trên bản đăng: cần đổi tiền tố tương tự (đã báo điều phối).
+
+## 16. Nhãn cạnh ảnh nổi: chừa chỗ bằng độ rộng, không bằng đệm (16/12/2026)
+
+- Lỗi gặp: thẻ phòng ở Hỏi Mentor có ảnh Mentor nổi góc phải; nhãn "Đang gặp học viên khác · còn 4 phút" bị đặt thêm đệm phải 104px ngay trong viên nhãn, chữ không xuống dòng nên bị cắt thành "còn 4 phú" (cả máy tính lẫn điện thoại).
+- Quy tắc: muốn nhãn (`.tag`) tránh ảnh hay nút nổi thì giới hạn `max-width` của nhãn, cho chữ xuống dòng (`white-space:normal`). Không cộng đệm chừa chỗ vào chính viên nhãn: đệm chỉ dùng cho khối chứa (dòng tên, đoạn chữ).
+- Đã rà: các nhãn trong thẻ phòng (đang trống, đang gọi, đang gặp, tạm nghỉ, đến lượt bạn), trang Hỏi Mentor (1280px và 390px) và Cổng Mentor (Tổng quan, Điều hành buổi, Học viên đã gặp, Báo sự cố, 1280px) bằng lượt kiểm tự động "chữ tràn khỏi khung": không còn chỗ nào tràn. Admin và Cổng Mentor không có nhãn nào đặt cạnh ảnh nổi. Các chữ cố ý cắt bằng dấu "…" (tên học viên dài ở Điều hành buổi) giữ nguyên.
