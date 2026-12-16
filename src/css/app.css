@@ -2961,7 +2961,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 @media (max-width:900px){.pr-top.has-hw{grid-template-columns:1fr}}
 @media (max-width:560px){.pr-top .daily{flex-wrap:wrap}.pr-top .daily .btn{width:100%;justify-content:center}}
 @media (max-width:560px){.pr-top .mhw-i{flex-direction:row;align-items:center}.pr-top .mhw-i .btn{width:auto}.pr-top .daily{flex-wrap:nowrap;align-items:center}.pr-top .daily p{display:none}.pr-top .daily .btn{width:auto}.pr-top .daily .cam,.pr-top .daily>svg{width:36px;height:36px}}
-/* Khối đầu trang dùng chung (A.pageHead, docs/10 mục 8): gọn, 1 tiêu đề + tối đa 1 dòng mô tả. Smoke test giữ chiều cao: máy tính ≤ 110px, điện thoại ≤ 150px */
+/* Khối đầu trang dùng chung (A.pageHead, docs/10 mục 8): gọn, 1 tiêu đề + tối đa 1 dòng mô tả. Smoke test giữ chiều cao: máy tính ≤ 110px, điện thoại ≤ 160px */
 .ph{display:flex;align-items:center;gap:14px;padding:14px 20px;flex-wrap:wrap}
 .ph>.mascot,.ph>.ring{flex:none;width:52px;height:52px}
 .ph>.ring>span{width:42px!important;height:42px!important;font-size:13px}
@@ -2986,3 +2986,24 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
   .gb-intro{padding:12px 14px}.gb-intro h2{font-size:20px}
   .mq-head .v-head{gap:12px;align-items:flex-start}.mq-head .v-head>.mascot{width:40px;height:40px}
 }
+/* Trang Tiến độ (sắp lại 16/12/2026): Tổng quan → Cần luyện thêm → Thói quen → Lịch sử; khối đôi cạnh nhau trên máy tính */
+.pg-sec{gap:12px}
+.pg-sec>.sec-h{flex-wrap:wrap;gap:8px 12px}
+.pg-h3{font-size:16px;margin:0}
+.pg-note{font-size:13px;margin:0}
+.pg-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.pg-top.no-odds{grid-template-columns:1fr}
+.pg-odds .pl-odds{border-top:0;padding-top:0;grid-template-columns:96px minmax(0,1fr);gap:16px}
+.pg-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pg-top.no-odds .pg-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pg-kpis .kpi{padding:14px 16px}.pg-kpis .kpi b{font-size:24px}.pg-kpis .kpi .bar{margin:4px 0 0}
+.pg-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+.pg-two>.card{margin:0}
+.pg-sk .skill-rows{gap:12px}.pg-sk .skill-row{grid-template-columns:92px minmax(0,1fr) 44px}
+.pg-xp .week{height:130px}
+.pg-xpbtn{font-size:13px;padding:0;border:0;background:none;cursor:pointer;color:var(--acI);font-weight:600}
+@media (max-width:1100px){.pg-top{grid-template-columns:1fr}.pg-top.no-odds .pg-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.pg-two{grid-template-columns:1fr}}
+@media (max-width:640px){.pg-odds .pl-odds{grid-template-columns:1fr;gap:10px}.pg-kpis{gap:10px}.pg-kpis .kpi{padding:12px 14px}.pg-kpis .kpi b{font-size:22px}.pg-xp .week{height:110px}}
+.pg-odds{display:flex;align-items:center}.pg-odds>.pl-odds{flex:1}
+@media (max-width:640px){.pg-odds{padding:14px}.pg-odds .pl-odds{grid-template-columns:76px minmax(0,1fr);gap:12px}.pg-odds .pl-count{width:76px;height:76px}.pg-odds .pl-pct b{font-size:22px}.pg-odds .pl-count small{font-size:12px;margin-top:2px}.pg-odds .pl-count small br{display:none}}

@@ -145,6 +145,7 @@
       <p class="muted po-note">Bé tính lại mỗi khi bạn làm bài. Đây là ước đoán để tham khảo, không phải kết quả thi.</p></details></div></div>`;
   }
 
+  A.oddsBlock = oddsBlock; /* dùng lại ở đầu trang Tiến độ */
   /* Thẻ ở Trang chủ */
   A.planCard = () => {
     const days = A.examDays();

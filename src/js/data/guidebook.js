@@ -208,12 +208,13 @@
           I('7 ngày học tới', 'Việc và thời gian từng ngày.', 'text:7 ngày học tới')
         ], 'Thời lượng mỗi buổi đã tính theo nhịp học thật của bạn, nên lộ trình sát với thời gian thật.', '#/lo-trinh'),
       P(H, 'Lộ trình và tiến độ', 'tien-do', 'Trang Tiến độ',
-        'Thói quen học, nhịp làm bài và kết quả từng khóa ở một chỗ.', [
-          I('Thói quen học', 'Chuỗi ngày, XP hôm nay so với mục tiêu, XP 7 ngày qua.', 'text:Thói quen học'),
+        'Xếp theo điều cần biết nhất: tổng quan trước, rồi chỗ cần luyện thêm, thói quen học, cuối cùng là lịch sử làm bài.', [
+          I('Tổng quan', 'Tỷ lệ đậu bé đoán, phần trăm hoàn thành khóa, điểm thi thử gần nhất, điểm luyện tập trung bình, chuỗi ngày học. Có nhiều khóa thì chọn khóa ở góc phải.', 'text:Tổng quan'),
+          I('Điểm mạnh, yếu theo dạng câu', 'Tỷ lệ đúng từng dạng câu Đọc, Nghe trong Luyện tập. Dạng chưa đủ câu thì thanh sọc xám, chưa có %. Bấm một dạng để luyện riêng dạng đó.', 'weak'),
+          I('Kỹ năng trong bài học', 'Tỷ lệ đúng Nghe, Đọc, Viết, Nói trong các buổi của khóa đang chọn.', 'text:Kỹ năng trong bài học'),
+          I('Thói quen học', 'XP 7 ngày qua; bấm dòng XP hôm nay để xem chi tiết.', 'text:Thói quen học'),
           I('Nhịp học', 'App so thời gian làm bài với dự kiến, chỉ ra dạng câu làm bạn chậm hoặc làm vội.', 'text:Nhịp học của bạn'),
-          I('Theo khóa học', 'Chọn khóa để xem số buổi xong, phần trăm hoàn thành, điểm thi thử gần nhất.', 'text:Theo khóa học'),
-          I('Kỹ năng trong bài học', 'Tỷ lệ đúng Nghe, Đọc, Viết, Nói trong các buổi của khóa.', 'text:Kỹ năng trong bài học'),
-          I('Điểm mạnh, yếu theo dạng câu', 'Tỷ lệ đúng từng dạng câu Đọc, Nghe trong Luyện tập. Dạng chưa đủ câu thì thanh sọc xám, chưa có %. Bấm một dạng để luyện riêng dạng đó.', 'weak')
+          I('Lịch sử', '10 bài luyện tập, thi thử gần nhất kèm điểm.', 'text:Lịch sử luyện tập')
         ], 'App chỉ tính lúc bạn đang thao tác, không tính lúc rời tab hay để máy đứng yên.', '#/tien-do'),
       P(H, 'Lộ trình và tiến độ', 'nha-tien-tri', 'Nhà tiên tri: tỷ lệ đậu dựa vào gì',
         'Bé đoán khả năng bạn đậu mục tiêu. Bấm Dựa vào gì? để xem bé tính từ đâu và phần nào cần cố thêm.', [
