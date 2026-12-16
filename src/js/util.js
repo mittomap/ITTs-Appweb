@@ -25,9 +25,16 @@ window.App = window.App || {};
   const DESK = typeof matchMedia === 'function' ? matchMedia('(min-width: 1024px)') : null;
   let zf = 1;
   A.zf = () => zf;
+  /* Trình duyệt đã tự thu nhỏ (Ctrl/Cmd -) thì app bớt phần thu của mình để chữ không bị nhỏ chồng hai lần.
+     Trình duyệt không báo thẳng mức zoom: khi thu nhỏ, bề ngang trang (innerWidth, px CSS) lớn hơn bề ngang cửa sổ (outerWidth),
+     nên outerWidth / innerWidth ≈ mức zoom (0,9 khi thu 90%). Ở 100% hoặc phóng to thì tỉ số ≥ 1, không đổi gì.
+     Firefox báo cả hai theo px CSS nên tỉ số luôn ≈ 1: ở đó app giữ cỡ như cài đặt. */
+  A.browserZoom = () => { const o = window.outerWidth, i = window.innerWidth; if (!o || !i) return 1; const r = o / i; return r < 0.97 && r > 0.2 ? r : 1; };
   A.applyUiZoom = () => {
     const de = document.documentElement; if (!de) return;
-    const want = DESK && DESK.matches ? Math.max(70, Math.min(110, Number((A.DISPLAY || {}).uiZoom) || 100)) / 100 : 1;
+    const ui = Math.max(70, Math.min(110, Number((A.DISPLAY || {}).uiZoom) || 100)) / 100, bz = A.browserZoom();
+    /* Mục tiêu: cỡ thật trên màn = cỡ đặt trong admin (90%). Trình duyệt đã thu sẵn bao nhiêu thì app thu bớt bấy nhiêu, không bao giờ phóng to hơn 100% */
+    const want = DESK && DESK.matches ? (ui < 1 ? Math.round(Math.min(1, ui / bz) * 100) / 100 : ui) : 1;
     if (String(want) !== (de.style.zoom || '1')) de.style.zoom = want === 1 ? '' : String(want);
     /* Đo lại: hộp 1000px trang hiện ra bao nhiêu px màn hình; 100vh hiện ra bao nhiêu so với cao màn hình */
     const p = document.createElement('div'); p.style.cssText = 'position:fixed;left:0;top:0;width:1000px;height:100vh;visibility:hidden;pointer-events:none';
@@ -36,6 +43,8 @@ window.App = window.App || {};
     const vf = r.height && innerHeight ? innerHeight / r.height : 1;
     de.style.setProperty('--vf', Math.abs(vf - 1) < 0.002 ? '1' : vf.toFixed(4));
   };
+  /* Đổi mức zoom trình duyệt thì cửa sổ báo resize: tính lại */
+  let rzT = 0; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { const before = document.documentElement.style.zoom; A.applyUiZoom(); if (document.documentElement.style.zoom !== before && A.reroute && !window.ITTS_ADMIN) A.reroute(); }, 150); });
   if (DESK) { const re = () => A.applyUiZoom(); if (DESK.addEventListener) DESK.addEventListener('change', re); else if (DESK.addListener) DESK.addListener(re); }
 
   const svg = (d, s = 20, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
