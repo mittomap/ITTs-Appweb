@@ -865,7 +865,9 @@
     const myBy = localStorage.getItem(A.mq.BYK) || '', nm = PORTAL ? (ME ? ME.name : myBy) : myBy;
     const wait = d.list.filter((e) => e.status === 'wait').sort((a, b) => a.at - b.at);
     const devTag = (v) => (v === 'ok' ? '<span class="tag er-t-grn">đã cho phép</span>' : v === 'block' ? '<span class="tag er-t-red">đang bị chặn</span>' : v === 'none' ? '<span class="tag er-t-amb">không dùng được</span>' : '<span class="tag">chưa kiểm tra</span>'), DV = A.mq.dev();
-    const devLine = `<p class="mqc-dev" data-tour-at="mqh-dev">Mic ${devTag(DV.mic)} · Camera ${devTag(DV.cam)}${DV.mic === 'block' || DV.cam === 'block' ? `<br><span class="ad-mute">${esc(A.mq.tx(A.mq.devHelp()))}</span>` : ''}</p>`;
+    /* Mic, camera: chưa xin thì có nút xin ngay tại chỗ; bị chặn thì hướng dẫn mở lại theo trình duyệt + Kiểm tra lại */
+    const devBlk = DV.mic === 'block' || DV.cam === 'block', devOk = DV.mic === 'ok' && (DV.cam === 'ok' || DV.cam === 'none');
+    const devLine = `<div class="mqc-dev" data-tour-at="mqh-dev"><p>Mic ${devTag(DV.mic)} · Camera ${devTag(DV.cam)}</p>${devBlk ? `<p class="ad-mute mqc-devh">${esc(A.mq.tx(A.mq.devHelp()))}</p><button class="ad-btn ghost sm" data-a="mqdev">Kiểm tra lại</button>` : devOk ? '' : `<button class="ad-btn ghost sm" data-a="mqdev">${A.icon && A.icon.mic ? A.icon.mic(15) : ''} Cho phép mic, camera</button>`}</div>`;
     const roomRow = (y) => { const Ly = A.mq.liveBy(y.id), xy = d.list.find((e) => e.room === y.id && ['in', 'call'].includes(e.status)); return `<li class="${Ly ? 'on' : ''}"><span class="mqc-dot" aria-hidden="true"></span><span class="mqc-rn"><b>${esc(A.mq.roomLabel(y))}</b><small>${Ly ? esc(Ly.by) + (Ly.mine ? ' (bạn)' : '') + (xy ? ' · ' + esc(xy.name) + (xy.status === 'in' ? ' trong phòng' : ' đang được gọi') : ' · chưa có học viên') : 'Chưa có Mentor'}</small></span>${!PORTAL && Ly && !Ly.mine ? `<button class="ad-btn ghost sm" data-a="mqforceoff" data-room="${esc(y.id)}" data-by="${esc(Ly.by)}">Kết thúc phòng</button>` : ''}</li>`; };
     const roomsList = `<ul class="mqc-rooms" data-tour-at="mqh-rooms">${R.map(roomRow).join('')}</ul>`;
     if (!mineR) {
@@ -1001,7 +1003,7 @@
      Tổng quan, Điều hành buổi, Học viên đã gặp, Báo sự cố. Không có mật khẩu quản trị, nối Zoom, cài đặt, cộng bù. */
   const WD = ['CN', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'], WEEK = [1, 2, 3, 4, 5, 6, 0];
   const vnDay = (t) => new Date((t || Date.now()) + 7 * 3600e3).toISOString().slice(0, 10);
-  let ME = null, MESTAT = null, MEISS = [], MEERR = '', mpBusy = false, mpQ = '', mpEdit = '', mpKind = '', mpAt = 0;
+  let ME = null, MESTAT = null, MEISS = [], MEERR = '', mpBusy = false, mpStudN = 20, mpQ = '', mpEdit = '', mpKind = '', mpAt = 0;
   const DEMO_ME = { id: 'demo', name: 'Mentor mẫu', demo: true, rooms: [], shifts: [] };
   /* Demo chỉ khi không có địa chỉ máy chủ hoặc máy chủ chưa có mã Hỏi Mentor; đang dò máy chủ thì chờ, không vội vào tài khoản mẫu */
   const MP_T0 = Date.now(); let mpSlowT = 0;
@@ -1091,7 +1093,8 @@
     return `<div class="ad-ph"><div><h1>Học viên đã gặp</h1><p class="ad-mute">Mỗi học viên một thẻ: các lượt bạn đã gặp, mức hiểu bài, nhãn, ghi chú riêng và lời dặn đã gửi. Bấm Ghi chú lượt này để bổ sung sau buổi.</p></div></div>
       ${mpDemoNote()}
       <div class="ad-tbar"><label class="ad-tsearch">${IC.search}<input data-mpq placeholder="Tìm tên, câu hỏi, nhãn, ghi chú…" value="${esc(mpQ)}" aria-label="Tìm học viên"></label><span class="ad-cnt">${list.length} học viên · ${T.length} lượt</span></div>
-      <div class="mp-studs" data-tour-at="mp-stud">${list.map(card).join('') || `<section class="ad-card"><p class="ad-mute">${q ? 'Không có học viên nào khớp.' : 'Chưa có lượt nào. Sau mỗi lượt Zoom, học viên hiện ở đây cùng ghi chú và đánh giá của bạn.'}</p></section>`}</div>`;
+      <div class="mp-studs" data-tour-at="mp-stud">${list.slice(0, mpStudN).map(card).join('') || `<section class="ad-card"><p class="ad-mute">${q ? 'Không có học viên nào khớp.' : 'Chưa có lượt nào. Sau mỗi lượt Zoom, học viên hiện ở đây cùng ghi chú và đánh giá của bạn.'}</p></section>`}</div>
+      ${list.length > mpStudN ? `<div class="mp-more"><button class="ad-btn ghost" data-a="mpmore">Xem thêm ${Math.min(20, list.length - mpStudN)} học viên</button></div>` : ''}`;
   }
   /* Báo sự cố cho quản trị */
   function mpIssue() {
@@ -1452,6 +1455,8 @@
     if (a === 'mqaf') { mqAsk = b.dataset.f; return rerender(); }
     /* Cổng Mentor */
     if (a === 'mplogin') { const v = String((root.querySelector('#mp-code') || {}).value || '').trim(); if (v.length < 8) { MEERR = 'Mã đăng nhập có ít nhất 8 ký tự, nhập đúng như quản trị gửi.'; return render(); } localStorage.setItem(A.mq.AKEY, v); MEERR = ''; mpLoad(true); return render(); }
+    if (a === 'mqdev') { b.disabled = true; A.mq.devCheck().then(() => rerender()); return; }
+    if (a === 'mpmore') { mpStudN += 20; return rerender(); }
     if (a === 'mplogout') { if (A.mq.hb()) { A.toast('Bấm Kết thúc ca trước khi đăng xuất'); return; } localStorage.removeItem(A.mq.AKEY); ME = null; MESTAT = null; MEISS = []; return render(); }
     if (a === 'mpedit') { mpEdit = mpEdit === b.dataset.id ? '' : b.dataset.id; return rerender(); }
     if (a === 'mpkind') { mpKind = b.dataset.k; return rerender(); }

@@ -656,3 +656,6 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Báo Mentor:** sửa lỗi `A.mq.say` không chạy trên admin (khai báo sau dòng `if (window.ITTS_ADMIN) return`). Có học viên vào hàng, vào phòng: tiếng bíp, đọc tên, thông báo trình duyệt và nháy tiêu đề tab khi tab đang ẩn.
 - **Phòng chờ Zoom và người lạ:** `mentor_host` thử PATCH `waiting_room:false` (kết quả `res.wr`); người trong Zoom không khớp lượt nào hiện cảnh báo và bị mời ra sau 20 giây (`MENTOR_ROOM.autoKick`), Mentor bấm Đúng học viên để giữ.
 - **Gói Mentor trên trang Hỏi Mentor:** thành dải chip nhỏ ("Không giới hạn · còn 17 ngày", "Theo buổi · còn 2/5 buổi"), Mua thêm là link nhỏ.
+- **Lịch sử Hỏi Mentor gọn khi dài (16/12/2026):** nhóm theo Hôm nay, Hôm qua, 7 ngày qua, 30 ngày qua, Cũ hơn (chữ `gToday`… sửa ở Cài đặt Mentor); hiện 10 mục mới nhất, nút Xem thêm mỗi lần 10 mục, Thu gọn. Cổng Mentor › Học viên đã gặp hiện 20 học viên, Xem thêm 20.
+- **Mic, camera trên trang Mentor:** chưa xin thì có nút "Cho phép mic, camera" ngay dưới; bị chặn thì hiện hướng dẫn mở lại theo máy (máy tính, iPhone, Android) và nút Kiểm tra lại. Trang học viên đã có sẵn 3 trạng thái này.
+- **Thẻ hàng chờ khi chưa có Mentor:** thay dấu "–" bằng icon người.

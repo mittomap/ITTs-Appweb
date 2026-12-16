@@ -2749,6 +2749,8 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-hist{list-style:none;display:flex;flex-direction:column;gap:0;padding:0 18px}
 .mq-h{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
 .mq-h:last-child{border-bottom:0}
+.mq-hg{padding:16px 0 2px}.mq-hg:first-child{padding-top:14px}
+.mq-hmore{display:flex;justify-content:center}
 .mq-h .row{justify-content:flex-start;gap:6px;flex-wrap:wrap}
 .mq-h p{white-space:pre-line;font-size:15px}
 .mq-ans{align-self:stretch;padding:10px 14px;border-left:3px solid var(--grn);background:var(--grnT);border-radius:0 10px 10px 0;display:flex;flex-direction:column;gap:4px}
@@ -2890,6 +2892,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-qc-n{display:flex;align-items:baseline;gap:8px}
 .mq-qc-n b{font-size:36px;line-height:1}
 .mq-qc-n span{font-size:15px;font-weight:600;color:var(--ink2)}
+.mq-qc-n.off{align-items:center;gap:10px}.mq-qc-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--soft2);color:var(--mute);font-style:normal;flex:none}
 .mq-qc-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
 .mq-qc-l svg{vertical-align:-2px;margin-right:4px}
 .mq-live-f{font-size:13px;margin:0;display:flex;align-items:center;gap:6px}

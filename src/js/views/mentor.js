@@ -23,7 +23,7 @@
   };
   /* Phòng Zoom thật: sdk = khung Zoom nhúng trong trang (máy tính), link = mở trong app Zoom (điện thoại, hoặc khi không nhúng được).
      zhost giữ nguyên giữa các lần vẽ lại trang (khung Zoom không bị tắt khi danh sách câu hỏi đổi) */
-  let zmode = '', zlink = '', zhost = null, zheld = false, zhTimer = 0;
+  let zmode = '', zlink = '', zhost = null, zheld = false, zhTimer = 0, histN = 10; /* histN: số mục lịch sử đang hiện (Xem thêm +10) */
   /* Vào Zoom xong mà còn ở phòng chờ (Mentor chưa cho vào): chưa tính lượt, chưa đếm giờ; báo máy chủ giữ lượt mời mỗi 30 giây.
      Zoom báo đã được cho vào (isHold hết) thì mới bắt đầu lượt */
   const admitted = (id) => {
@@ -118,7 +118,7 @@
         const L = A.mq.liveBy(r.id), st = !ro ? ['t-gray', T('rLiveTag')] : !x ? ['t-grn', T('rFree')] : x.status === 'call' ? ['t-amb', T('rCall')] : ['t-red', T('rBusy', { n: Math.max(1, Math.ceil((x.inAt + TM - Date.now()) / 6e4)) })];
         return `<article class="mq-rc${ro ? ' on' : ''}${r.img ? ' has-pic' : ''}">${r.img ? `<img class="mq-rc-pic${ro ? '' : ' off'}" src="${esc(r.img)}" alt="" loading="lazy" aria-hidden="true">` : ''}<div class="mq-rc-top"><span class="mq-rc-av${L ? ' live' : ''}" aria-hidden="true">${L ? ini(L.by) : av(r)}</span><div class="mq-rc-id"><b>${L ? esc(L.by) : esc(A.mq.roomLabel(r))}</b>${L ? `<small>${esc(A.mq.roomLabel(r))}</small>` : ro ? `<small>${H('rOnline')}</small>` : ''}</div></div><span class="tag ${st[0]} mq-rc-st">${esc(st[1])}</span>
           ${ro ? `<dl class="mq-rc-m"><div><dt>${H('rEta')}</dt><dd>${mins ? H('rEtaMin', { n: mins }) : H('rEtaNow')}</dd></div><div><dt>${H('rPickL')}</dt><dd>${H('rPickV', { n: wait })}</dd></div></dl>${canGo ? `<button type="button" class="btn btn-sm ${multi ? 'b-o' : 'b-r'} mq-rc-go" data-mqwant="${multi ? esc(r.id) : ''}" data-mqgo="1">${icon.video(15)} ${H('rGo')}</button>` : ''}` : `<p class="muted mq-rc-off">${H('rClosed')}</p>`}</article>`;
-      }).join('') + `<article class="mq-rc mq-qc"><div class="mq-qc-n"><b>${open ? waiting.length : '–'}</b><span>${open ? H('qLabel') : H('qClosed')}</span></div><ul class="mq-qc-l">${open && multi ? `<li>${icon.users(15)} ${H('qAny', { n: any })}${anyE ? ' · ' + H('rWait', { n: anyE.mins }) : ''}</li>` : ''}<li>${icon.clock(15)} ${H('qTurn', { n: +C().turnMins || 5 })}</li></ul></article>`;
+      }).join('') + `<article class="mq-rc mq-qc"><div class="mq-qc-n${open ? '' : ' off'}">${open ? `<b>${waiting.length}</b>` : `<i class="mq-qc-ic" aria-hidden="true">${icon.users(22)}</i>`}<span>${open ? H('qLabel') : H('qClosed')}</span></div><ul class="mq-qc-l">${open && multi ? `<li>${icon.users(15)} ${H('qAny', { n: any })}${anyE ? ' · ' + H('rWait', { n: anyE.mins }) : ''}</li>` : ''}<li>${icon.clock(15)} ${H('qTurn', { n: +C().turnMins || 5 })}</li></ul></article>`;
     };
     /* Chọn phòng khi xếp hàng: mặc định "Phòng nào trống trước" (hàng chung), hoặc chọn đích danh một phòng */
     const wantOpts = (d) => [{ id: '', l: T('wAny'), E: A.mq.estimate(d, null, '') }].concat(A.mq.rooms().filter((r) => A.mq.roomOpen(r)).map((r) => ({ id: r.id, l: A.mq.roomLabel(r), E: A.mq.estimate(d, null, r.id) })));
@@ -241,7 +241,13 @@
       /* Trung tâm cộng bù buổi (ghi nhận sai sót): số buổi, lý do, người cộng, giờ */
       const creds = (d.cred || []).filter((c) => c.me).map((c) => ({ t: c.at, h: `<li class="mq-h mq-cred"><div class="row"><span class="tag t-grn">${icon.plus ? icon.plus(13) : ''} ${H('hCred', { n: +c.n || 1 })}</span></div>${c.why ? `<p>${esc(c.why)}</p>` : ''}<small class="muted">${c.by ? esc(c.by) + ' · ' : ''}${when(c.at)}</small></li>` }));
       const all = asks.concat(turns, creds).sort((a, b) => b.t - a.t);
-      return `<section class="stack" data-tour-at="mq-asks"><div class="sec-h"><h2>${H('hTitle')}</h2></div>${all.length ? `<ul class="card pad mq-hist">${all.map((x) => x.h).join('')}</ul>` : `<div class="card empty"><p class="muted">${H('hEmpty')}</p></div>`}</section>`;
+      /* Nhóm theo ngày (Hôm nay, Hôm qua, 7 ngày qua, 30 ngày qua, Cũ hơn), hiện 10 mục mới nhất, Xem thêm mỗi lần 10 mục */
+      const dayN = (t) => Math.round((Date.parse(A.mq.vday()) - Date.parse(A.mq.vday(t))) / 864e5);
+      const grp = (t) => { const n = dayN(t); return n <= 0 ? 'gToday' : n === 1 ? 'gYest' : n < 7 ? 'gWeek' : n < 30 ? 'gMonth' : 'gOld'; };
+      const shown = all.slice(0, histN); let last = '';
+      const body = shown.map((x) => { const g = grp(x.t), h = g !== last ? `<li class="mq-hg eyebrow">${H(g)}</li>` : ''; last = g; return h + x.h; }).join('');
+      const more = all.length > histN ? `<button class="btn b-o btn-sm" data-mqhist="more">${H('hMore', { n: Math.min(10, all.length - histN) })}</button>` : histN > 10 && all.length > 10 ? `<button class="btn b-o btn-sm" data-mqhist="less">${H('hLess')}</button>` : '';
+      return `<section class="stack" data-tour-at="mq-asks"><div class="sec-h"><h2>${H('hTitle')}</h2>${all.length > 10 ? `<span class="muted" style="font-size:14px">${H('hCount', { n: all.length })}</span>` : ''}</div>${all.length ? `<ul class="card pad mq-hist">${body}</ul>${more ? `<div class="mq-hmore">${more}</div>` : ''}` : `<div class="card empty"><p class="muted">${H('hEmpty')}</p></div>`}</section>`;
     };
     const howto = () => `<details class="card pad mq-how"><summary><b>${H('howTitle')}</b></summary><ol>
       <li>${H('how1', { s: A.mq.todaySlots().join(', ') })}</li>
@@ -308,6 +314,7 @@
       onClick(b) {
         if (b.dataset.mqsk != null) { F.skill = b.dataset.mqsk; err = ''; keep(F); return true; }
         if (b.dataset.mqwant != null && !b.dataset.mqgo) { F.want = b.dataset.mqwant; keep(F); if (b.dataset.mqgo) setTimeout(() => { const t = document.getElementById('mq-text'); if (t) { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); t.focus({ preventScroll: true }); } }, 80); return true; }
+        if (b.dataset.mqhist) { histN = b.dataset.mqhist === 'more' ? histN + 10 : 10; if (b.dataset.mqhist === 'less') setTimeout(() => { const s = document.querySelector('[data-tour-at="mq-asks"]'); if (s) s.scrollIntoView({ block: 'start' }); }, 30); return true; }
         if (b.dataset.mqrm != null) { F.files.splice(+b.dataset.mqrm, 1); keep(F); return true; }
         if (b.dataset.mqk) {
           const [k, id] = b.dataset.mqk.split('|'), q = A.mq.read().asks.find((x) => x.id === id); if (!q) return;
