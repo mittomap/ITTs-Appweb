@@ -1,0 +1,46 @@
+# 10. Nguyên tắc hiển thị: lúc nào nhìn cũng thoáng
+
+Áp cho app học viên, trang quản trị (kể cả Điều hành Mentor) và web giới thiệu. Ghi ngày 16/12/2026 theo yêu cầu của anh: dù trình duyệt zoom bao nhiêu hay màn hình cỡ nào, trang vẫn phải dễ đọc và thoáng.
+
+## 1. Cỡ thật trên màn mới là thứ cần giữ
+Cỡ thật = cỡ trong CSS × cỡ hiển thị của trang (admin › Cỡ hiển thị, mặc định 90% trên máy tính) × zoom của trình duyệt.
+
+| Loại chữ | Cỡ trong CSS | Cỡ thật trên máy tính (90%) |
+|---|---|---|
+| Chữ đọc chính (đoạn văn, câu hỏi, đáp án) | từ 14px, thường 15–16px | từ 12,6px |
+| Chữ phụ (nhãn, chú thích, số đếm trong nút) | **từ 12px**, không dùng 10–11,5px | từ 10,8px |
+| Nhãn thanh tab dưới (chỉ điện thoại, trang không thu) | 11px | 11px |
+
+Công cụ dò (`scripts/float-audit.js`) báo **CHỮ NHỎ** khi cỡ thật dưới 11px. Đợt 16/12 đã nâng 34 chỗ ở app, 8 chỗ ở web và 2 chỗ ở admin lên 12px.
+
+## 2. Tự điều chỉnh theo zoom trình duyệt
+- Trang chỉ thu 90% trên màn rộng từ 1024px. Điện thoại và máy tính bảng dọc giữ 100%.
+- **Người dùng đã tự thu nhỏ trình duyệt (Ctrl/Cmd −) thì trang bớt phần thu của mình**, để cỡ thật không nhỏ hơn mức đặt trong admin. Ví dụ trình duyệt 90% thì trang về 100%; trình duyệt 80% hoặc nhỏ hơn thì trang cũng chỉ về 100%, không phóng to thêm để chống lại lựa chọn của người dùng. Trình duyệt 100% hoặc phóng to thì giữ 90% như cũ.
+- Đổi zoom giữa chừng thì trang tự tính lại (nghe sự kiện resize).
+- Cách dò: tỉ số `outerWidth / innerWidth` (khi thu nhỏ, bề ngang trang tính theo px CSS lớn hơn cửa sổ). Cách này không dựa vào `devicePixelRatio`, nên không bị lẫn giữa màn retina và màn thường. Chrome, Edge, Cốc Cốc và Safari đều báo 2 số này theo cách đó. Đợt 16/12 mới thử bằng mô phỏng các mức 67/80/90/100/110% trên Chromium, chưa thử trên máy Mac và Windows thật.
+- Giới hạn: Firefox báo cả 2 số theo cùng một đơn vị nên không dò được; ở đó trang giữ cỡ như cài đặt. Khi mở DevTools dính cạnh cửa sổ, cách dò có thể lệch một chút.
+- Code: `A.browserZoom`, `A.applyUiZoom` trong `src/js/util.js` (app và admin), `window.ITTS_ZOOM` trong `scripts/render.js` (web).
+
+## 3. Khoảng cách
+- Khoảng cách giữa các khối trên trang từ 20px (điện thoại 14–16px). Trong thẻ có padding từ 12px, khoảng giữa các dòng thông tin từ 8px.
+- Nút bấm cao từ 40px trên máy tính, 44px trên điện thoại. Hai nút cạnh nhau cách nhau từ 8px.
+- Lề 2 bên nội dung: `clamp(16px, 3vw, 32px)`.
+
+## 4. Bề rộng nội dung
+- Khung nội dung app và web rộng tối đa 1200px, màn lớn thì nội dung nằm giữa chứ không giãn hết.
+- Đoạn văn để đọc dài (giải thích, bài đọc) không rộng quá khoảng 75 ký tự một dòng (khoảng 680–720px).
+- Không có trang nào cuộn ngang ở bất kỳ cỡ màn nào (audit tự kiểm).
+
+## 5. Số cột theo cỡ màn
+| Cỡ màn | Thẻ khóa, thẻ đề | Thẻ số liệu nhỏ |
+|---|---|---|
+| Điện thoại (dưới 600px) | 1 cột | 2 cột |
+| Máy tính bảng (600–1023px) | 2 cột | 3–4 cột |
+| Máy tính (từ 1024px) | 3 cột (khung 1200px) | 4 cột |
+Trong lưới, thẻ dùng `minmax(0, 1fr)` để chữ dài xuống dòng chứ không đẩy vỡ khung.
+
+## 6. Phần nổi
+Theo [09](09-quy-trinh-audit-giao-dien.md): lúc trang vừa mở không thứ gì nổi lên che nội dung; thứ đã có sẵn ở màn đầu thì bản nổi chỉ hiện khi người xem đã cuộn qua; trên điện thoại bạn đồng hành không tự chào (admin › Cỡ hiển thị bật lại được).
+
+## 7. Khi audit
+Chạy `scripts/float-audit.js`, xem các dòng CHỮ NHỎ, CHỒNG NHAU, CHE NỘI DUNG. Xem tận mắt ảnh ở 1280×720 (màn laptop chật nhất) và 390. Nếu được, kiểm thêm với trình duyệt zoom 80% và 110%.

@@ -25,6 +25,9 @@ node scripts/float-audit.js app admin "http://localhost:8000/index.html#/"
 node scripts/float-audit.js web guest http://localhost:8001/ http://localhost:8001/vstep/
 ```
 
+## 3b. Cỡ chữ và zoom
+Theo [10. Nguyên tắc hiển thị](10-nguyen-tac-hien-thi.md): công cụ báo CHỮ NHỎ khi cỡ thật dưới 11px. Kiểm thêm với trình duyệt zoom 80% và 110%: trang tự bớt phần thu 90% khi trình duyệt đã thu nhỏ.
+
 ## 4. Ngữ cảnh (giữ như cũ)
 Từ ngữ có dễ hiểu nhầm với người đọc thật không, tính năng có đặt đúng chỗ không, chữ có quá kỹ thuật không, trang trống có nói rõ vì sao trống không. Ví dụ "30/30 buổi đã mở" dễ bị đọc thành đã học 30 buổi, nên đã đổi thành "Đã học 3/30 buổi".
 

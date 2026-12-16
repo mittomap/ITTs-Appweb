@@ -30,6 +30,11 @@ const probe = () => {
   for (const t of targets) { const r = t.getBoundingClientRect(); const pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 4, r.top + r.height / 2], [r.right - 4, r.top + r.height / 2]];
     for (const [x, y] of pts) { if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue; const top = document.elementFromPoint(x, y); const f = top && floats.find((f) => f.contains(top) && !f.contains(t)); if (f) { const k = label(f); hit.set(k, (hit.get(k) || []).concat(label(t))); break; } } }
   for (const [k, v] of hit) out.push('CHE NỘI DUNG: ' + k + ' che ' + v.length + ' chỗ, vd ' + v.slice(0, 3).join(' | '));
+  // chữ quá nhỏ: cỡ thật trên màn = cỡ CSS × zoom của trang (cỡ hiển thị). Dưới 11px thật là khó đọc (docs/10)
+  const zp = parseFloat(document.documentElement.style.zoom) || 1, tiny = new Map();
+  for (const e of all) { if (!vis(e) || ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1)) continue;
+    const px = parseFloat(getComputedStyle(e).fontSize) * zp; if (px < 11) { const k = Math.round(px * 10) / 10 + 'px'; tiny.set(k, (tiny.get(k) || []).concat(label(e))); } }
+  for (const [k, v] of tiny) out.push('CHỮ NHỎ ' + k + ': ' + v.length + ' chỗ, vd ' + v.slice(0, 3).join(' | '));
   return out;
 };
 (async () => {

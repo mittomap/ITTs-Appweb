@@ -229,7 +229,7 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
   .ad-tbl[data-tour-at^="mq-"],.ad-tbl[data-tour-at^="mq-"] tbody,.ad-tbl[data-tour-at^="mq-"] tr,.ad-tbl[data-tour-at^="mq-"] td{display:block;width:100%;min-width:0}
   .ad-tbl[data-tour-at^="mq-"] tr{padding:10px 14px;border-bottom:1px solid var(--line)}
   .ad-tbl[data-tour-at^="mq-"] td{border:0;padding:4px 0;white-space:normal}
-  .ad-tbl[data-tour-at^="mq-"] td::before{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute,#666)}
+  .ad-tbl[data-tour-at^="mq-"] td::before{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute,#666)}
   .ad-tbl[data-tour-at="mq-asks"] td:nth-child(1)::before{content:'Gửi lúc'}
   .ad-tbl[data-tour-at="mq-asks"] td:nth-child(2)::before{content:'Học viên'}
   .ad-tbl[data-tour-at="mq-asks"] td:nth-child(3)::before{content:'Câu hỏi'}

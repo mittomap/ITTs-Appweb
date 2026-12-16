@@ -37,7 +37,7 @@ body.st-on #admin{display:block;min-height:0}
 .st-tn.dim span{color:var(--faint)}
 .st-tw{width:16px;flex:none;display:grid;place-items:center;color:var(--faint)}.st-tw svg{width:14px}
 .st-tadd{color:var(--red);font-weight:600}.st-tadd .st-tw{color:var(--red)}
-.st-e{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--amb);color:#fff;font-size:11px;font-weight:700;font-style:normal}
+.st-e{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--amb);color:#fff;font-size:12px;font-weight:700;font-style:normal}
 .st-treeopen{display:none;position:absolute;left:8px;top:64px;z-index:3;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer;place-items:center}
 .st.no-tree .st-treeopen{display:grid}
 /* Vùng soạn */
