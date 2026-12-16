@@ -285,6 +285,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Mô tả:** `index.html` hiện logo ngay khi trang vừa tải (trước đây màn trắng tới khi tải xong toàn bộ JS). Nội dung từng trang của các buổi thuộc khóa phụ (VSTEP A2, B2, Luyện đề, các khóa APTIS) không nằm trong gói đầu mà tải ngầm ngay sau khi trang đầu hiện. Vào học một buổi khóa phụ trước khi tải xong thì thấy màn chờ "Đang mở bài học…" vài giây; mạng lỗi thì có nút Thử lại.
 - **Đo:** Lighthouse điện thoại trang chủ 43 → 69, máy tính 85 → 97 (gói đầu 1,47 MB → 0,67 MB nén).
 - **Chữ sửa trong admin:** `UI_TEXT.lessonLoading`, `lessonLoadFail`, `lessonLoadRetry` (cũng sửa trực tiếp được trên app).
+- **Chữ mới của đợt rà soát 16/12 (sửa trong admin › Chữ giao diện hoặc trực tiếp trên app):** `UI_TEXT.modOwned`, `modPaused` (trang Module, module đã mua), `practiceMore` (`{n}` = số đề), `practiceLess` (trang Luyện tập).
 - **File chính:** `src/js/sessionsload.js`, `scripts/split-sessions.js`, `scripts/build.sh`.
 
 ---
