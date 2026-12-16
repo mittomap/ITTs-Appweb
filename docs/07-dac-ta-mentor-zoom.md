@@ -60,6 +60,7 @@ Trạng thái một lượt (`entry.status`): `wait` (đang chờ) › `call` (�
 ## 3. Zoom
 
 - Dùng **Zoom Meeting SDK for Web, Component View** (`@zoom/meetingsdk`, `ZoomMtgEmbedded`) để nhúng phòng họp vào đúng khung `.mq-zoom` của trang Hỏi Mentor. Không mở app Zoom riêng.
+- Bố cục 2 người (16/12/2026): mỗi bên thấy người kia là khung chính, hình mình là ô nhỏ. Máy xem được nhiều video: `defaultViewType: 'speaker'`, `setViewType('speaker')` rồi `addPin(người kia)`, chọn lại khi có `user-added/removed/updated`. iPhone, iPad: SDK chỉ cho `gallery`/`minimized` (tối đa 2 ô bằng nhau), khung hẹp cho cao rộng × 9/8 để 2 ô xếp chồng. Khung rộng tối đa `zoomW` (mặc định 640px), căn giữa.
 - Mỗi phòng là một cuộc họp định kỳ (recurring, không giờ cố định) do **một tài khoản Zoom có trả phí của trung tâm** làm chủ (host). 2 phòng chạy song song cần 2 tài khoản host (một tài khoản không chủ trì 2 cuộc họp cùng lúc). Mentor đăng nhập Zoom bằng tài khoản host của phòng mình.
 - Tạo một ứng dụng Meeting SDK (Zoom Marketplace, loại General app) **trong cùng tài khoản Zoom của trung tâm**. Theo quy định Zoom áp từ 2/3/2026, SDK vào cuộc họp **của chính tài khoản chủ ứng dụng** chỉ cần chữ ký JWT; vào cuộc họp của tài khoản khác mới cần thêm OBF/ZAK. Vì vậy các phòng phải thuộc tài khoản của trung tâm (xem [FAQ Zoom](https://developers.zoom.us/docs/meeting-sdk/obf-faq/)).
 - Bật phòng chờ (Waiting Room) của Zoom để chặn người lạ có link. Học viên không bao giờ thấy số phòng, mật khẩu: máy chủ chỉ trả về cho người đang ở trạng thái `call` của đúng phòng.

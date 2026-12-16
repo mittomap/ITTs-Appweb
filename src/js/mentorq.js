@@ -462,15 +462,35 @@
              vẫn vẽ vào khung cũ đã gỡ khỏi trang, nên học viên thấy khung đen trong khi thầy thấy học viên đã vào (16/12/2026). Luôn hủy client cũ trước */
           try { if (window.ZoomMtgEmbedded.destroyClient) window.ZoomMtgEmbedded.destroyClient(); } catch (e) { /* bỏ qua */ }
           zc = window.ZoomMtgEmbedded.createClient();
-          const w = Math.max(320, el.clientWidth || 640);
-          await zc.init({ zoomAppRoot: el, language: 'vi-VN', patchJsMedia: true, leaveOnPageUnload: true, customize: { meetingInfo: [], /* ẩn bảng thông tin cuộc họp (số phòng, mật mã, link mời): không ai thấy để vào phòng ngoài app */ video: { isResizable: true, viewSizes: { default: { width: w, height: Math.round(w * 9 / 16) } } } } });
+          /* Bố cục 2 người (16/12/2026, anh chốt): mỗi bên thấy người kia là khung chính, hình của mình là ô nhỏ.
+             Máy xem được nhiều video (máy tính, phần lớn Android): chế độ người nói (speaker) và ghim người kia làm khung chính, mình nằm ở dải ô nhỏ.
+             Máy chỉ xem được 1 luồng video (iPhone, iPad): Zoom chỉ cho chế độ lưới, tối đa 2 ô bằng nhau; khung hẹp thì cho cao gấp đôi
+             để 2 ô xếp chồng (người kia trên, mình dưới), không để Zoom đẩy hình mình sang trang 2.
+             Khung rộng tối đa zoomW (admin, mặc định 640px), căn giữa, để video không chiếm hết màn hình */
+          const cap = () => Math.max(320, Math.min(Number(cfg().zoomW) || 640, el.clientWidth || 640));
+          const w = cap();
+          const vsz = (x) => ({ width: x, height: x < 480 ? Math.max(280, Math.round(x * 9 / 8)) : Math.round(x * 9 / 16) });
+          await zc.init({ zoomAppRoot: el, language: 'vi-VN', patchJsMedia: true, leaveOnPageUnload: true, customize: { meetingInfo: [], /* ẩn bảng thông tin cuộc họp (số phòng, mật mã, link mời): không ai thấy để vào phòng ngoài app */ video: { isResizable: true, viewSizes: { default: vsz(w) }, defaultViewType: 'speaker' } } });
           zc.on('connection-change', (p) => { if (p && p.state === 'Closed' && onEnd) onEnd(); });
           /* Khung đổi cỡ (kéo dãn sidebar, đổi cỡ cửa sổ): video Zoom co giãn theo */
-          try { if (window.ResizeObserver && zc.updateVideoOptions) { let rzT = 0, lw = w; new ResizeObserver(() => { clearTimeout(rzT); rzT = setTimeout(() => { const w2 = Math.max(320, el.clientWidth || 0); if (Math.abs(w2 - lw) < 24) return; lw = w2; try { zc.updateVideoOptions({ viewSizes: { default: { width: w2, height: Math.round(w2 * 9 / 16) } } }); } catch (e) { /* bản SDK cũ */ } }, 200); }).observe(el); } } catch (e) { /* bỏ qua */ }
+          try { if (window.ResizeObserver && zc.updateVideoOptions) { let rzT = 0, lw = w; new ResizeObserver(() => { clearTimeout(rzT); rzT = setTimeout(() => { const w2 = cap(); if (Math.abs(w2 - lw) < 24) return; lw = w2; try { zc.updateVideoOptions({ viewSizes: { default: vsz(w2) } }); } catch (e) { /* bản SDK cũ */ } }, 200); }).observe(el); } } catch (e) { /* bỏ qua */ }
           /* Người ở phòng chờ Zoom có thể không nằm trong getAttendeeslist(): ghi lại từ sự kiện Zoom gửi (user-added/updated/removed) để Mentor thấy tên và cho vào từ app */
           ZU = {};
           ['user-added', 'user-removed', 'user-updated'].forEach((ev) => { try { zc.on(ev, (p) => { try { (Array.isArray(p) ? p : p ? [p] : []).forEach((u) => { if (!u || u.userId == null) return; if (ev === 'user-removed') delete ZU[u.userId]; else ZU[u.userId] = Object.assign(ZU[u.userId] || {}, u); }); } catch (e) { /* bỏ qua */ } subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); }); } catch (e) { /* bản SDK cũ */ } });
           await zc.join(Object.assign({ signature: t.signature, meetingNumber: t.meetingNumber, password: t.password || '', userName: name }, t.zak ? { zak: t.zak } : {}));
+          /* Sau khi vào phòng: bật chế độ người nói (máy không hỗ trợ thì Zoom từ chối, giữ lưới) và ghim người kia.
+             Người kia: người khác mình, không ở phòng chờ Zoom; ưu tiên người đang bật camera. Người vào, ra, bật camera thì chọn lại */
+          const c0 = zc, pinT = { id: null, t: 0 };
+          const pin = () => { if (zc !== c0) return; try {
+            const me = zc.getCurrentUser(), L = (zc.getAttendeeslist() || []).filter((u) => u && me && u.userId !== me.userId && !u.bHold && !u.isHold);
+            const o = L.find((u) => u.bVideoOn) || L[0]; if (!o || !zc.addPin) return;
+            /* Hỏi Zoom đang ghim ai (người dùng tự bỏ ghim, chủ trì làm nổi bật người khác thì ghim mất): chưa ghim đúng người thì ghim lại */
+            let P = []; try { P = zc.getPinList ? zc.getPinList() || [] : (pinT.id != null ? [pinT.id] : []); } catch (e) { P = []; }
+            if (P[0] === o.userId) return;
+            Promise.resolve(zc.addPin(o.userId)).then(() => { pinT.id = o.userId; }).catch(() => { /* bị từ chối (đang có người được làm nổi bật), lần đổi sau thử lại */ });
+          } catch (e) { /* bỏ qua */ } };
+          try { await Promise.resolve(zc.setViewType && zc.setViewType('speaker')); } catch (e) { /* iPhone, iPad: chỉ có lưới */ }
+          pin(); ['user-added', 'user-removed', 'user-updated'].forEach((ev) => { try { zc.on(ev, () => { clearTimeout(pinT.t); pinT.t = setTimeout(pin, 400); }); } catch (e) { /* bỏ qua */ } });
         }),
         leave: () => { const c = zc; zc = null; ZU = {}; const kill = () => { try { if (!zc && window.ZoomMtgEmbedded && window.ZoomMtgEmbedded.destroyClient) window.ZoomMtgEmbedded.destroyClient(); } catch (e) { /* bỏ qua */ } };
           return c ? Promise.resolve().then(() => c.leaveMeeting()).catch(() => {}).then(kill) : Promise.resolve(kill()); },
