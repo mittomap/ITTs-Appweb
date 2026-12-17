@@ -38,7 +38,9 @@
     tick(); if (zheld) zhTimer = setInterval(tick, 1000);
   };
   const zattach = () => { const slot = document.getElementById('mq-zslot'); if (slot && zhost && zhost.parentNode !== slot) slot.appendChild(zhost); };
-  const zreset = () => { if (A.mq.engage) A.mq.engage(''); zmode = ''; zhost = null; zheld = false; zconn = false; clearInterval(zhTimer); clearInterval(zcTimer); clearInterval(zcHold); };
+  /* Tự vào lại sau F5: chỉ trong 30 giây đầu sau khi trang tải, mỗi lượt một lần (người duyệt 17/12/2026: không tự vào khi được gọi lại lúc học viên vắng) */
+  const MQ_BOOT = Date.now(); let autoTried = '';
+  const zreset = () => { try { sessionStorage.removeItem('itts-mq-auto'); } catch (x) { /* bỏ qua */ } if (A.mq.engage) A.mq.engage(''); zmode = ''; zhost = null; zheld = false; zconn = false; clearInterval(zhTimer); clearInterval(zcTimer); clearInterval(zcHold); };
   /* Kỹ năng gợi ý theo tên phần học (học viên không phải chọn lại) */
   const skillOf = (n) => { const t = String(n || '').toLowerCase(), sk = C0().skills || []; const g = /read|đọc/.test(t) ? 'Đọc' : /listen|nghe/.test(t) ? 'Nghe' : /writ|viết/.test(t) ? 'Viết' : /speak|nói|pronun|phát âm/.test(t) ? 'Nói' : 'Ngữ pháp, từ vựng'; return sk.includes(g) ? g : sk[0] || g; };
 
@@ -183,7 +185,7 @@
         ${e.back ? `<div class="mq-warn ok">${icon.check ? icon.check(16) : icon.clock(16)} <span>${H('wBack')}</span></div>` : ''}
         ${late ? `<div class="mq-warn">${icon.clock(16)} <span>${H('wLate', { time: A.mq.hm(S.end), next: A.mq.nextTxt() })}</span></div>` : ''}
         ${A.mq.rooms().length > 1 ? `<p class="mq-wantnow">${icon.video(16)} <span>${H('wRoom', { room: '\u0000' }).replace('\u0000', '<b>' + esc(wantLabel(e.want)) + '</b>')}${e.moved ? ' · ' + H('wMoved') : ''}</span></p>` : ''}
-        <div class="mq-q">${e.skill && e.skill !== T('skillAny') ? `<span class="tag t-blu">${esc(e.skill)}</span>` : ''}${A.mq.ctxHTML(e.ctx)}<p>${esc(e.text)}</p>${files(e.files)}</div>
+        <div class="mq-q">${e.skill && e.skill !== T('skillAny') ? `<span class="tag t-blu">${esc(e.skill)}</span>` : ''}${A.mq.ctxHTML(e.ctx)}${qText(e)}${files(e.files)}</div>
         ${devCard()}
         <div class="row" style="justify-content:flex-start;gap:8px"><button class="btn b-o btn-sm" data-mqa="edit">${icon.pen(16)} ${H('bEditQ')}</button>${A.mq.rooms().length > 1 && !e.moved ? `<button class="btn b-o btn-sm" data-mqa="move" data-tour-at="mq-move">${H('bMove')}</button>` : ''}<button class="btn b-o btn-sm" data-mqa="leave">${H('bLeave')}</button></div></section>`;
     };
@@ -203,7 +205,10 @@
         <p class="muted">${H('cText', { s: '\u0000', n: +C().maxCalls || 2 }).replace('\u0000', `<b data-mq-cd>${Math.max(0, Math.ceil(left / 1000))}</b>`)}</p></div></div>
         ${zerrBox()}<div class="row" style="justify-content:flex-start;gap:8px"><button class="btn b-r" data-mqa="enter"${joining ? ' disabled' : ''}>${icon.video(18)} ${H(joining ? 'cOpening' : zerr ? 'zRetry' : 'cEnter')}</button><button class="btn b-o" data-mqa="leave">${H('bLeave')}</button></div></section>`;
     };
-    const qCard = (e) => `<section class="card pad mq-q"><div class="eyebrow">${H('qSent')}</div>${e.skill && e.skill !== T('skillAny') ? `<span class="tag t-blu">${esc(e.skill)}</span>` : ''}${A.mq.ctxHTML(e.ctx)}<p>${esc(e.text)}</p>${files(e.files)}</section>`;
+    /* Học viên xếp hàng không ghi câu hỏi: máy lưu câu mặc định (noText). Không hiện câu đó như thể học viên đã viết (anh báo 17/12/2026), hiện lời giải thích nhẹ */
+    const noQ = (t) => A.mq.noQ(t);
+    const qText = (e, k) => (noQ(e.text) ? `<p class="muted mq-noq">${H(k || 'qNone')}</p>` : `<p>${esc(e.text)}</p>`);
+    const qCard = (e) => (noQ(e.text) && !(e.files || []).length && !(e.ctx && (e.ctx.where || e.ctx.q)) && (!e.skill || e.skill === T('skillAny'))) ? '' : `<section class="card pad mq-q"><div class="eyebrow">${H('qSent')}</div>${e.skill && e.skill !== T('skillAny') ? `<span class="tag t-blu">${esc(e.skill)}</span>` : ''}${A.mq.ctxHTML(e.ctx)}${qText(e, 'qNoneH')}${files(e.files)}</section>`;
     const turnTag = (e) => { if (zheld && e.status !== 'in') return `<span class="mq-z-t">${icon.timer(15)} <span>${H('tHeld')}</span></span>`; if (e.status !== 'in') return `<span class="mq-z-t">${icon.timer(15)} <span>${H('tEntering')}</span></span>`; if (A.mq.paused(e)) return `<span class="mq-z-t pause" data-mq-turn>${icon.timer(15)} <span>${H(e.pz === 'm' ? 'tPauseM' : 'tPauseS', { s: mmss(A.mq.turnLeft(e)) })}</span></span>`; const left = A.mq.turnLeft(e), warn = left <= (+C().warnMins || 1) * 6e4; return `<span class="mq-z-t${warn ? ' warn' : ''}" data-mq-turn>${icon.timer(15)} <span>${H('tLeft', { s: mmss(left) })}</span></span>`; };
     const roomCard = (e) => {
       const r = A.mq.rooms().find((x) => x.id === e.room) || {}, lb = A.mq.roomLabel(r);
@@ -251,7 +256,7 @@
         ${A.mq.ctxHTML(a.ctx)}<p>${esc(a.text)}</p>${files(a.files)}${A.mq.threadHTML(a)}
         ${a.status === 'new' ? `<div class="row mq-hacts"><button class="btn btn-sm b-o" data-mqk="edit|${esc(a.id)}">${icon.pen(15)} ${H('bEdit')}</button><button class="btn btn-sm b-o" data-mqk="add|${esc(a.id)}">${icon.plus ? icon.plus(15) : ''} ${H('bAdd')}</button><button class="btn btn-sm b-o" data-mqk="off|${esc(a.id)}">${icon.x(15)} ${H('bOff')}</button></div>`
           : a.status === 'ans' ? `<div class="row mq-hacts"><button class="btn btn-sm b-o" data-mqk="more|${esc(a.id)}">${icon.chat(15)} ${H('bMore')}</button></div>` : ''}</li>` }));
-      const turns = d.list.concat(d.hist).filter((e) => e.me && ['done', 'skip'].includes(e.status)).map((e) => { const r = A.mq.rooms().find((x) => x.id === e.room) || {}; return { t: e.endAt || e.at, h: `<li class="mq-h"><div class="row"><span class="tag t-blu">${esc(e.skill || '')}</span>${e.status === 'done' ? `<span class="tag t-grn">${icon.video(13)} ${H('hMet')}</span>` : `<span class="tag t-gray">${H('hMissed')}</span>`}${e.usedSession ? `<span class="tag t-gray">${H('hUsed')}</span>` : ''}<small class="muted mq-hm">${esc(A.mq.roomLabel(r))} · ${when(e.inAt || e.at)}</small></div><p>${esc(e.text)}</p>${e.tip || (e.docs || []).length || (e.hw && e.hw.t) ? `<div class="mq-ans"><b>${esc(T('hTip', { who: e.noteBy || 'Mentor' }))}</b>${e.tip ? `<p>${esc(e.tip)}</p>` : ''}${e.hw && e.hw.t && A.QTYPES && A.QTYPES[e.hw.t] ? `<p class="mq-hw">${icon.check ? '' : ''}<b>${H('hwLabel')}:</b> ${esc(A.uiTx('hwItem', { dang: A.QTYPES[e.hw.t].name, n: e.hw.n }))}${e.hw.due ? ' · ' + esc(A.uiTx('hwDue', { ngay: e.hw.due.slice(8, 10) + '/' + e.hw.due.slice(5, 7) })) : ''}${e.hw.msg ? '<br>' + esc(e.hw.msg) : ''} <a class="btn btn-sm b-o" href="#/luyen-tap/bai-mentor/${encodeURIComponent(e.id + '-' + (e.hw.at || 0))}">${esc(A.uiTx('hwGo'))}</a></p>` : ''}${(e.docs || []).length ? `<ul class="mq-docs">${e.docs.map((z) => `<li><a href="${esc(z.u)}" target="_blank" rel="noopener">${icon.clip ? icon.clip(13) : ''} ${esc(z.t || z.u)}</a></li>`).join('')}</ul>` : ''}</div>` : ''}</li>` }; });
+      const turns = d.list.concat(d.hist).filter((e) => e.me && ['done', 'skip'].includes(e.status)).map((e) => { const r = A.mq.rooms().find((x) => x.id === e.room) || {}; return { t: e.endAt || e.at, h: `<li class="mq-h"><div class="row"><span class="tag t-blu">${esc(e.skill || '')}</span>${e.status === 'done' ? `<span class="tag t-grn">${icon.video(13)} ${H('hMet')}</span>` : `<span class="tag t-gray">${H('hMissed')}</span>`}${e.usedSession ? `<span class="tag t-gray">${H('hUsed')}</span>` : ''}<small class="muted mq-hm">${esc(A.mq.roomLabel(r))} · ${when(e.inAt || e.at)}</small></div>${qText(e, 'qNoneH')}${e.tip || (e.docs || []).length || (e.hw && e.hw.t) ? `<div class="mq-ans"><b>${esc(T('hTip', { who: e.noteBy || 'Mentor' }))}</b>${e.tip ? `<p>${esc(e.tip)}</p>` : ''}${e.hw && e.hw.t && A.QTYPES && A.QTYPES[e.hw.t] ? `<p class="mq-hw">${icon.check ? '' : ''}<b>${H('hwLabel')}:</b> ${esc(A.uiTx('hwItem', { dang: A.QTYPES[e.hw.t].name, n: e.hw.n }))}${e.hw.due ? ' · ' + esc(A.uiTx('hwDue', { ngay: e.hw.due.slice(8, 10) + '/' + e.hw.due.slice(5, 7) })) : ''}${e.hw.msg ? '<br>' + esc(e.hw.msg) : ''} <a class="btn btn-sm b-o" href="#/luyen-tap/bai-mentor/${encodeURIComponent(e.id + '-' + (e.hw.at || 0))}">${esc(A.uiTx('hwGo'))}</a></p>` : ''}${(e.docs || []).length ? `<ul class="mq-docs">${e.docs.map((z) => `<li><a href="${esc(z.u)}" target="_blank" rel="noopener">${icon.clip ? icon.clip(13) : ''} ${esc(z.t || z.u)}</a></li>`).join('')}</ul>` : ''}</div>` : ''}</li>` }; });
       /* Trung tâm cộng bù buổi (ghi nhận sai sót): số buổi, lý do, người cộng, giờ */
       const creds = (d.cred || []).filter((c) => c.me).map((c) => ({ t: c.at, h: `<li class="mq-h mq-cred"><div class="row"><span class="tag t-grn">${icon.plus ? icon.plus(13) : ''} ${H('hCred', { n: +c.n || 1 })}</span><small class="muted mq-hm">${c.by ? esc(c.by) + ' · ' : ''}${when(c.at)}</small></div>${c.why ? `<p>${esc(c.why)}</p>` : ''}</li>` }));
       const all = asks.concat(turns, creds).sort((a, b) => b.t - a.t);
@@ -305,6 +310,13 @@
           return;
         } }
         const s = state(d); if (s !== sig) { A.rerenderView(); return; }
+        /* Tải lại trang (F5) khi đang trong phòng, hoặc khi đã bấm Vào phòng: tự vào lại Zoom, không bắt bấm lại (anh yêu cầu 17/12/2026).
+           Lượt không bị tính là rời phòng: đồng hồ chỉ tạm dừng vài giây lúc trang tải lại. Trình duyệt chưa cho phát tiếng thì thanh Bật âm thanh sẵn có trong khung phòng nhắc học viên */
+        { const e2 = A.mq.mine(d); let was = ''; try { was = sessionStorage.getItem('itts-mq-auto') || ''; } catch (x) { /* bỏ qua */ }
+          if (A.mq.api() && e2 && !zmode && !joining && !zerr && autoTried !== e2.id && Date.now() - MQ_BOOT < 30000 && (e2.status === 'in' || (e2.status === 'call' && was === e2.id))) {
+            const b = document.querySelector('[data-mqa="enter"]:not([disabled])');
+            if (b) { autoTried = e2.id; b.click(); return; }
+          } }
         const box = document.getElementById('mq-rooms'); if (box) box.innerHTML = roomsHTML(d);
         /* Nút Xếp hàng ghi phòng sẽ vào (anh 17/12/2026: "Xếp hàng · phòng ngẫu nhiên"), giờ chờ dự kiến đã có ở ô chọn phòng và thẻ phòng */
         document.querySelectorAll('[data-mqwant]').forEach((x) => { const E = A.mq.estimate(d, null, x.dataset.mqwant), s = x.querySelector('small'); if (E && s) s.textContent = '· ' + (E.mins ? T('wAbout', { n: E.mins }) : T('wNow')); });
@@ -363,14 +375,14 @@
           else { devFirst().then((ok) => (ok ? pendFirst() : false)).then((go) => { if (!go) { A.rerenderView(); return; } const r = A.mq.join(q); if (r.err) err = r.err; else { A.toast(T('tQueued'), 'ok'); clear(); } A.rerenderView(); }); return; }
           clear(); return true;
         }
-        if (a === 'edit' && e) { F.skill = e.skill; F.text = e.text; F.files = (e.files || []).slice(); editing = true; return true; }
+        if (a === 'edit' && e) { F.skill = e.skill; F.text = noQ(e.text) ? '' : e.text; F.files = (e.files || []).slice(); editing = true; return true; }
         if (a === 'cancelEdit') { editing = false; F.skill = ''; F.text = ''; F.files = []; keep(F); err = ''; return true; }
         if (a === 'leave' && e) { A.dialog({ title: T('lvTitle'), html: `<p class="muted">${H('lvText')}</p>`, ok: T('lvOk'), cancel: T('stay'), cls: 'dlg-sm' }).then((ok) => { if (ok) { A.mq.leave(e.id); A.rerenderView(); } }); return; }
         if (a === 'enter' && e) {
           if (!A.mq.api()) { A.mq.enter(e.id); mic = true; cam = false; return true; } /* bản demo: khung gọi mô phỏng */
           /* Mọi máy (cả điện thoại) đều vào Zoom nhúng trong trang. Lỗi thì báo trong trang + Thử lại, lượt vẫn giữ.
              Không bao giờ mở link Zoom hay app Zoom ngoài: học viên không thấy ID, mật mã, link phòng */
-          joining = true; zerr = ''; if (A.mq.engage) A.mq.engage(e.id); A.rerenderView();
+          joining = true; zerr = ''; if (A.mq.engage) A.mq.engage(e.id); try { sessionStorage.setItem('itts-mq-auto', e.id); } catch (x) { /* bỏ qua */ } A.rerenderView();
           A.mq.ticket(e.id).then((t) => {
             joining = false;
             if (!t || !t.signature) { A.mq.engage(''); A.toast(T('tNoZoom'), { type: 'err', long: true, key: 'mq-zoom' }); A.rerenderView(); return; }

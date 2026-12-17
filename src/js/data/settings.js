@@ -151,6 +151,8 @@
     ['hConnB', 'Chữ lớn bên cạnh khi học viên đang vào phòng', 'Đang vào phòng'],
     ['hLeft', 'Thanh trên trang Điều hành buổi: học viên đã rời Zoom, đồng hồ dừng ({name})', '{name} đã rời phòng · ghi chú xong thì đóng lượt'],
     ['hLeftS', 'Nhãn ngắn (Hôm nay, hồ sơ) khi học viên đã rời Zoom', 'Đã rời phòng'],
+    ['qNone', 'Học viên: thay câu hỏi khi học viên xếp hàng không ghi câu hỏi (thẻ đang chờ, thẻ câu hỏi trong phòng)', 'Bạn không ghi câu hỏi trước, cứ hỏi trực tiếp với Mentor trong phòng.'],
+    ['qNoneH', 'Học viên: thay câu hỏi trong lịch sử các lượt khi không ghi câu hỏi', 'Không ghi câu hỏi trước'],
     ['noQ', 'Nhãn phía mentor khi học viên không ghi câu hỏi (chữ phụ)', 'Không ghi câu hỏi trước'],
     ['pNoCourse', 'Hồ sơ học viên (Cổng Mentor): chưa mua khóa nào', 'Chưa có khóa học nào'],
     ['pLast', 'Hồ sơ học viên (Cổng Mentor): buổi học gần nhất · {s} = tên buổi', 'Gần nhất: {s}'],
