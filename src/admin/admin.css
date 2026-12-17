@@ -699,3 +699,12 @@ body.qtr-embed .qtr-content{padding:12px 14px 80px;max-width:none}
 /* Thẻ Hàng chờ ở cột phải (17/12/2026): dòng chỉ để đọc, không bấm */
 .mqs-wrow{cursor:default}.mqs-wrow:hover{background:none}
 .mqs-wq .mqs-today{max-height:min(40vh,340px)}
+
+/* Học viên vắng quá 30 giây, lượt còn giữ (anh 17/12/2026): khối vàng nhạt ngay tại thanh lượt, hàng riêng dưới nút, một chỗ báo duy nhất. Chờ thêm: thu gọn, nền xám */
+.mqs-gone{order:10;flex:1 1 100%;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--ambT);color:var(--ink)}
+.mqs-gone-ic{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--amb)}
+.mqs-gone-tx{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:1px}
+.mqs-gone-tx b{font-size:15px}.mqs-gone-tx small{font-size:13px;color:var(--mute)}
+.mqs-gone-acts{display:flex;gap:8px;flex-wrap:wrap}
+.mqs-gone.wait{background:var(--soft2)}.mqs-gone.wait .mqs-gone-ic{color:var(--mute)}
+@media (max-width:600px){.mqs-gone-acts{width:100%}.mqs-gone-acts .qtr-btn{flex:1 1 auto;justify-content:center}}
