@@ -327,7 +327,7 @@ function mqTeamView(m) { return { id: m.id, name: m.name, rooms: m.rooms || [], 
 /* Học viên chỉ thấy đầy đủ dòng của mình; người khác chỉ còn trạng thái, phòng, giờ (để đếm người chờ, ước tính giờ vào) */
 function mqView(S, owner, all) {
   /* Admin thấy sid (mã học viên rút gọn, để gộp các lượt của cùng một người); học viên không thấy ghi chú, đánh giá, nhãn riêng của Mentor */
-  var strip = function (x) { var o = JSON.parse(JSON.stringify(x)); var me = !!owner && o.owner === owner; if (all && o.owner) o.sid = String(o.owner).slice(0, 12); delete o.owner; if (!all) { delete o.note; delete o.rate; delete o.tags; delete o.zc; delete o.prof; } o.me = me; return o; };
+  var strip = function (x) { var o = JSON.parse(JSON.stringify(x)); var me = !!owner && o.owner === owner; if (all && o.owner) o.sid = String(o.owner).slice(0, 12); delete o.owner; if (!all) { delete o.note; delete o.rate; delete o.tags; delete o.zc; delete o.prof; } else { delete o.myNote; } /* ghi chú riêng của học viên: chỉ học viên thấy */ o.me = me; return o; };
   var mine = function (x) { return all || (owner && x.owner === owner); };
   return {
     day: S.day,
@@ -440,6 +440,13 @@ function mqHandle(p) {
       else if (txt('text').length < 5) res = { ok: false, error: 'Câu hỏi quá ngắn.' };
       else { var want = mqRooms(C).some(function (r) { return r.id === p.want; }) ? String(p.want) : ''; var e = { id: mqId(S, 'q'), day: S.day, owner: owner, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), prof: mqJson(p.prof, 2500), want: want, kind: 'live', status: 'wait', at: now, calls: 0 }; S.list.push(e); ch[e.id] = e; res.id = e.id; }
     }
+  } else if (act === 'mynote') { /* Ghi chú riêng của học viên trong lượt (anh 17/12/2026): lưu cùng lượt trên máy chủ, đổi máy hay xóa dữ liệu trình duyệt vẫn còn */
+    var xn = find(S.list, p.id) || find(S.hist, p.id);
+    if (!xn || !owner || xn.owner !== owner) res = { ok: false, error: 'not_found' };
+    else { xn.myNote = txt('t', 1500); xn.myNoteAt = now; ch[xn.id] = xn; }
+  } else if (act === 'myhist') { /* Lịch sử gặp Mentor: đọc mọi lượt đã xong của học viên này trong Sheet (bộ nhớ đệm chỉ giữ 150 lượt gần nhất của cả trung tâm) */
+    var rows = owner ? mqRows(mqTab(MQ_TAB_Q, MQ_HEAD_Q), MQ_HEAD_Q.length).filter(function (e) { return e.owner === owner && (e.status === 'done' || e.status === 'skip'); }).slice(-100) : [];
+    res.myhist = mqView({ day: S.day, list: [], asks: [], hist: rows, cred: [] }, owner, false).hist;
   } else if (act === 'ask') {
     if (txt('text').length < 5) res = { ok: false, error: 'Câu hỏi quá ngắn.' };
     else { var a = { id: mqId(S, 'a'), owner: owner, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), trial: p.trial === '1', at: now, from: /^(text|lesson)$/.test(p.from) ? p.from : 'text', status: 'new' }; S.asks.push(a); ch[a.id] = a; res.id = a.id; }

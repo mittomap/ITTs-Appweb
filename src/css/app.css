@@ -2792,6 +2792,9 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-moveopts{gap:8px;margin-top:12px}.mq-moveopts .btn{width:100%;justify-content:flex-start}
 .mq-sk button small{font-weight:500;opacity:.75}
 .mq-hist{list-style:none;display:flex;flex-direction:column;gap:0;padding:0 18px}
+.mq-h-seg{flex:0 1 auto}.mq-h-seg button{white-space:nowrap}
+.mq-hist>.mq-h-sum{padding:12px 0 2px;font-size:14px}
+@media (max-width:600px){.mq-h-seg{display:flex;flex:1 1 100%;min-width:0}.mq-h-seg button{flex:1 1 auto;padding:6px 8px}}
 .mq-h{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 0;border-bottom:1px solid var(--line)}
 .mq-h>.row{align-self:stretch}.mq-hm{margin-left:auto;font-size:13px;white-space:nowrap}
 .mq-h:last-child{border-bottom:0}
@@ -2800,6 +2803,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-h p{white-space:pre-line;font-size:15px}
 .mq-ans{align-self:stretch;padding:10px 14px;background:var(--grnT);border-radius:10px;display:flex;flex-direction:column;gap:4px}
 .mq-ans b{color:var(--grnI);font-size:13px}
+.mq-ans.mq-mynote{background:var(--soft)}.mq-ans.mq-mynote b{color:var(--ink2,var(--muted))} /* ghi chú của chính học viên: nền xám, khác lời dặn của Mentor (xanh) */
 .mq-docs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
 .mq-docs a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--grnI)}
 .mq-how ol{margin:10px 0 0 20px;display:flex;flex-direction:column;gap:6px;font-size:14px}

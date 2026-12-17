@@ -331,7 +331,7 @@
     Object.keys(p || {}).forEach((k) => { const v = p[k]; if (v != null) body.set(k, typeof v === 'object' ? JSON.stringify(v) : String(v)); });
     /* Thứ tự trả lời (anh báo 17/12/2026: bấm Xong lượt, tạm nghỉ mà app lại báo học viên vào phòng): lượt hỏi trạng thái gửi TRƯỚC một thao tác
        (xong lượt, mời, bỏ…) có thể về SAU, mang trạng thái cũ đè lên. Ghi số thứ tự từng lần gửi; trạng thái của lần gửi cũ hơn thao tác cuối thì bỏ qua */
-    const seq = ++SEQ.n, rd = /^(state|admin|ping|ticket|host|me|team|hold)$/.test(act);
+    const seq = ++SEQ.n, rd = /^(state|admin|ping|ticket|host|me|team|hold|myhist|mynote)$/.test(act);
     if (!rd) SEQ.mut = seq;
     RS.busy = (RS.busy || 0) + 1;
     /* Mạng treo: bỏ sau 20 giây (trả null như mất mạng) để nút đang xoay mở khóa và chỗ gọi báo chưa gửi được */

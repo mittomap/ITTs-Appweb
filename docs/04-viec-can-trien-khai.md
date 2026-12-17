@@ -189,6 +189,9 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 
 ## Đợt 5 hàng chờ Mentor: việc trước khi chạy thật (17/12/2026)
 
+- Lịch sử gặp Mentor, ghi chú riêng: gắn theo mã học viên của máy (`itts-mq-uid`, như mọi dữ liệu Hỏi Mentor). Khi app có đăng nhập tài khoản thật, nối mã này vào tài khoản để đổi máy vẫn thấy lịch sử. `myhist` đọc cả trang Sheet hàng chờ mỗi lần (2 phút/lần mỗi học viên): Sheet quá vài nghìn dòng thì nên lập chỉ mục theo `owner` hoặc tách trang lưu trữ.
+- Lịch sử gặp Mentor, việc nên làm tiếp (chuyên gia góp ý 17/12/2026): ô "Đã làm" cho từng việc Mentor giao; mục gộp "Việc Mentor giao" qua mọi lượt; sửa ghi chú ngay trong lịch sử (hiện chỉ sửa trong phòng); đồng bộ ghi chú khi mở 2 thẻ (sự kiện `storage`); `CacheService` cho `myhist` theo học viên; lượt đã bị đẩy khỏi bộ nhớ đệm thì `mynote` tìm và ghi vào dòng Sheet (hiện trả `not_found`, ghi chú giữ trên máy).
+
 - Chưa làm, góp ý của chuyên gia vận hành (để sau): hỏi xác nhận khi học viên bấm "Rời phòng, xong lượt"; cho người bị gián đoạn lượt lên đầu hàng khi xếp lại; ghi chú riêng chỉ lưu trên máy (đổi máy là không thấy), cân nhắc lưu lên máy chủ; `S.off` đang tính theo máy Mentor, một máy trực nhiều phòng mà kết thúc một phòng thì các phòng kia tạm không được gia hạn 2 phút (an toàn vì hạn trực 10 phút); mất CacheService thì `S.off` mất theo.
 - Phát hiện vắng nhanh hơn khi Mentor đang thấy Zoom, dải "Mất kết nối, lượt vẫn giữ… Đang vào lại" cho học viên, hai tab cùng mở phòng: phối hợp với thread Thông báo phần Mentor.
 

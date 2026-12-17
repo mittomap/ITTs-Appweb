@@ -214,8 +214,11 @@
     ['tlNote', 'Phòng Mentor, cột công cụ: thẻ ghi chú riêng của học viên', 'Ghi chú'],
     ['tlNew', 'Phòng Mentor, cột công cụ: chú thích chấm đỏ khi Mentor vừa gửi', 'Mentor vừa gửi'],
     ['tlMEmpty', 'Phòng Mentor, thẻ Từ Mentor khi chưa có gì', 'Tài liệu hay bài luyện Mentor gửi trong lượt sẽ hiện ở đây. Lời dặn của Mentor hiện sau khi xong lượt.'],
-    ['tlNotePh', 'Phòng Mentor, ô ghi chú riêng: chữ mờ gợi ý', 'Ghi nhanh điều Mentor gợi ý. Ghi chú này chỉ lưu trên máy bạn.'],
-    ['tlSaved', 'Phòng Mentor, ô ghi chú riêng: đã tự lưu', 'Đã lưu trên máy này'],
+    ['tlNotePh', 'Phòng Mentor, ô ghi chú riêng: chữ mờ gợi ý', 'Ghi nhanh điều Mentor gợi ý. Mentor không xem được ghi chú này, xem lại ở Lượt gặp Mentor bên dưới.'],
+    ['tlSaved', 'Phòng Mentor, ô ghi chú riêng: đã lưu lên máy chủ', 'Đã lưu'],
+    ['tlSaving', 'Phòng Mentor, ô ghi chú riêng: đang gửi lên máy chủ', 'Đang lưu…'],
+    ['tlFail', 'Phòng Mentor, ô ghi chú riêng: chưa gửi được (mất mạng), app tự thử lại', 'Chưa lưu được lên máy chủ, đã giữ trên máy này và sẽ thử lại.'],
+    ['tlSavedLocal', 'Phòng Mentor, ô ghi chú riêng: bản demo chưa nối máy chủ', 'Đã lưu trên máy này'],
     ['tlNoteH', 'Lịch sử lượt: tiêu đề ghi chú riêng học viên tự ghi trong lượt', 'Ghi chú của bạn'],
     ['lostTitle', 'Popup khi lượt bị đóng lúc học viên đang mất kết nối (tắt tab, rớt mạng): tiêu đề', 'Lượt của bạn đã gặp sự cố'],
     ['lostTurn', 'Popup lượt gặp sự cố: lời giải thích', 'Kết nối bị gián đoạn nên lượt gặp Mentor đã kết thúc. Bạn xếp hàng lại nhé, câu hỏi cũ đã được điền sẵn.'],
@@ -438,6 +441,15 @@
     ['bOff', 'Lịch sử: nút rút lại', 'Rút lại'],
     ['bMore', 'Lịch sử: nút hỏi thêm', 'Hỏi thêm'],
     ['hMet', 'Lịch sử: nhãn đã gặp', 'Đã gặp Mentor'],
+    ['hWith', 'Lịch sử lượt gặp: tên Mentor đã gặp ({who})', 'Gặp {who}'],
+    ['hDur', 'Lịch sử lượt gặp: thời lượng đã gặp ({t} dạng phút:giây)', 'thời lượng {t}'],
+    ['hUnder1', 'Lịch sử, dòng tổng: khi tổng thời gian dưới 1 phút (thay cho số phút)', 'dưới 1'],
+    ['hTabAll', 'Lịch sử: nút lọc tất cả', 'Tất cả'],
+    ['hTabTurn', 'Lịch sử: nút lọc lượt gặp Mentor qua video', 'Gặp Mentor'],
+    ['hTabAsk', 'Lịch sử: nút lọc câu hỏi bằng chữ', 'Hỏi bằng chữ'],
+    ['hSum', 'Lịch sử, lọc Lượt gặp Mentor: dòng tổng ({n} số lượt, {m} tổng phút)', '{n} lượt gặp Mentor · tổng {m} phút'],
+    ['hTurnEmpty', 'Lịch sử, lọc Lượt gặp Mentor: khi chưa có lượt nào', 'Chưa có lượt gặp Mentor nào. Mỗi lượt bạn gặp sẽ ghi lại ngày, Mentor, số phút, bài được giao và ghi chú của bạn ở đây.'],
+    ['hAskEmpty', 'Lịch sử, lọc Câu hỏi bằng chữ: khi chưa có câu nào', 'Chưa có câu hỏi bằng chữ nào. Câu bạn nhắn cho Mentor và câu trả lời sẽ hiện ở đây.'],
     ['hMissed', 'Lịch sử: nhãn lỡ lượt', 'Lỡ lượt'],
     ['skipNoCall', 'Lượt bị bỏ vì gọi đủ số lần mà học viên chưa vào ({n} = số lần gọi), hiện ở Hôm nay, lịch sử', 'Bỏ lượt sau {n} lần gọi'],
     ['skipMentor', 'Lượt bị Mentor bỏ (bấm Bỏ lượt), hiện ở Hôm nay, lịch sử', 'Mentor bỏ lượt'],
@@ -713,7 +725,7 @@
     { page: 'mentor', at: 'mq-rooms', title: 'Phòng Mentor lúc này', text: 'Khung này cho biết Mentor đang sẵn sàng hay ngoài giờ gặp Mentor. Mỗi thẻ là một phòng, ảnh Mentor ở góc phải (ảnh xám là phòng Mentor chưa vào), kèm giờ chờ dự kiến và nút Xếp hàng phòng này. Thẻ cũng cho biết Mentor nào đang ở phòng, bao nhiêu người chọn phòng đó và phải chờ khoảng bao lâu. Phòng chỉ mở khi có Mentor trực, kể cả ngoài khung giờ. Chọn Mentor nào rảnh trước để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp. Đang chờ thì đổi phòng được một lần. Xếp hàng xong, khung này đổi thành số lượt còn trước bạn và thời gian dự kiến: cứ để trang mở, làm việc khác ở tab khác, đến lượt app sẽ gọi.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Chọn phòng rồi bấm Xếp hàng. Muốn Mentor chuẩn bị trước thì bấm Ghi trước câu hỏi, đính kèm bài nếu cần (không bắt buộc, vào phòng hỏi trực tiếp cũng được). Bạn cứ học tiếp, đến lượt app hiện hộp báo lớn ở mọi trang, đổ chuông và nháy tab để bạn vào phòng. Trong phòng, cột cạnh video có câu hỏi của bạn, tài liệu Mentor gửi và ô ghi chú riêng. Chưa có Mentor trực thì bấm Nhắn câu hỏi để mở ô viết và gửi cho Mentor.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-dev', title: 'Cho phép mic, camera trước', text: 'Bấm Cho phép để app dùng mic, camera và báo khi tới lượt (bấm Xếp hàng app cũng tự hỏi). Đủ quyền thì chỉ còn một dòng tick xanh. Bị chặn thì làm theo hướng dẫn hiện ngay ở dòng đó.', mood: 'think', on: true },
-    { page: 'mentor', at: 'mq-asks', title: 'Câu hỏi và câu trả lời', text: 'Tin nhắn hỏi Mentor và câu trả lời của Mentor nằm ở đây, cùng các lượt bạn đã gặp Mentor. Chưa được trả lời thì bạn còn Sửa, Bổ sung hoặc Rút lại; đã trả lời mà còn vướng thì bấm Hỏi thêm.', mood: 'ok', on: true }
+    { page: 'mentor', at: 'mq-asks', title: 'Câu hỏi và câu trả lời', text: 'Tin nhắn hỏi Mentor và câu trả lời của Mentor nằm ở đây, cùng các lượt bạn đã gặp Mentor (lời dặn, tài liệu, thời lượng và ghi chú riêng của bạn; bấm Gặp Mentor để chỉ xem các lượt này). Chưa được trả lời thì bạn còn Sửa, Bổ sung hoặc Rút lại; đã trả lời mà còn vướng thì bấm Hỏi thêm.', mood: 'ok', on: true }
   ];
 
   /* Mẹo lần đầu (src/js/tour.js, A.hintSay): lần đầu học viên gặp một dạng câu hỏi (kind:<mã dạng>) hoặc một loại phần học
