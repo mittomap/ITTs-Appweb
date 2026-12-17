@@ -56,7 +56,7 @@
      (đồng; 0 = miễn phí; để trống = giữ giá thường. Mặc định để trống: bật Early bird mà quên điền giá thì không thành tặng miễn phí; cả hai ô trống = không có ưu đãi, dải không hiện). Không áp cho gói có Mentor, gia hạn, nâng cấp.
      Trước giờ bắt đầu và sau khi hết giờ thì không hiện, không giảm. Website giới thiệu đọc đúng cấu hình này.
      start: năm-tháng-ngày giờ:phút theo giờ Việt Nam (vd. 2026-12-15 20:00). {gia} = giá Khóa lẻ, {giatb} = giá Trọn bộ, {gio} = số giờ. Sửa trong admin: Bán hàng › Early bird. */
-  A.EARLY = { on: false, start: '', hours: 48, price: '', priceFull: '', label: 'Early bird', title: 'Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ', text: 'Khóa lẻ còn {gia}, Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.', btn: 'Chọn khóa ngay' };
+  A.EARLY = { on: false, start: '', hours: 48, price: '', priceFull: '', label: 'Early bird', title: 'Giá ưu đãi trong {gio} giờ', text: 'Khóa lẻ còn {gia}, Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.', btn: 'Chọn khóa ngay' };
   A.earlyStart = (s) => { const m = String(s || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?$/); return m ? Date.parse(`${m[1]}-${m[2]}-${m[3]}T${String(m[4] || 0).padStart(2, '0')}:${m[5] || '00'}:00+07:00`) : NaN; };
   /* Đọc ô giá Early bird: trống (kể cả chỉ có dấu cách) = null = giữ giá thường; chữ có dấu chấm, phẩy, "đ" (1.990.000đ) lấy phần số */
   A.ebNum = (x) => { if (x == null) return null; if (typeof x === 'number') return isNaN(x) ? null : Math.max(0, Math.round(x)); const d = String(x).replace(/[^\d]/g, ''); return d === '' ? null : +d; };

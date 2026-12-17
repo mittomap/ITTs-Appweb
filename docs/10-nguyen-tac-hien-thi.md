@@ -192,3 +192,16 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 - **Đúng với từng loại học viên:** số chỉ tính cho VSTEP (tỷ lệ đậu) thì học viên không có VSTEP không thấy ô đó; khóa lấy theo khóa đã mua thật (`A.myCourse`), không mặc định VSTEP B1.
 - **Tiêu đề mục là chữ phụ nhỏ** (`.mqp-h`), một đường kẻ giữa các mục; không dùng tam giác `details` mặc định cho mọi mục, chỉ mục dài (Lượt trước) mới thu gọn được.
 - **Thanh tiến độ khóa một màu trung tính.** Màu xanh / vàng / cam theo mức chỉ dùng cho tỷ lệ đúng (dạng câu), không dùng cho tiến độ (46% tiến độ không phải điểm kém).
+
+## 19. Giọng văn The Tutors (17/12/2026, anh gửi skill giọng văn thương hiệu)
+
+Áp cho mọi chữ người đọc thấy: app học, admin app, Cổng Mentor, tour, Sổ tay, web giới thiệu. Bản đầy đủ có bảng ví dụ trước/sau: `docs/giong-van.md` của **repo web** (hai bản giữ cùng ý). Skill gốc viết cho blog IELTS: `/mnt/project-files/skills/ielts-the-tutors-voice/SKILL.md`; app, web chỉ lấy tinh thần, không đưa nội dung IELTS vào.
+
+- **Tên thương hiệu của app, web là "The Tutors"**, không dùng "IELTS The Tutors" làm tên thương hiệu. Ngoại lệ cố ý, giữ nguyên: câu nói về nguồn gốc nội dung, trung tâm đứng sau app ("đội ngũ giáo viên IELTS The Tutors biên soạn", khối Uy tín trung tâm), tên fanpage, đường link có chữ `ielts`. Không chắc thì để nguyên và hỏi anh.
+- **Trả lời trước, điều kiện đặt ngay cạnh.** Câu đầu của thông báo, trang trống, hỏi đáp nói thẳng chuyện gì đang xảy ra và người đọc làm gì tiếp.
+- **Tiếng Việt tự nhiên:** "chọn khóa", "làm lại", "nghe lại"; không "thực hiện việc", "tiến hành".
+- **Có chừng mực:** không hứa chắc kết quả ("chắc chắn đậu", "về đích", "lần sau chắc chắn đúng"); ước tính luôn ghi là để tham khảo. Không lên lớp ("phần còn lại là sự chăm chỉ của bạn"), không gắn nhãn người học.
+- **Không thúc ép khi bán:** bỏ "nhanh tay kẻo lỡ", "đừng bỏ lỡ", "thần tốc", "bứt phá", "hoàn toàn miễn phí". Ưu đãi nói rõ giá, hạn, điều kiện là đủ.
+- **Xưng hô:** nói với học viên luôn là "bạn". Các bé xưng "mình" hoặc tên bé, giọng vui (nha, nè) vì là lời nhân vật, nhưng vẫn không hứa chắc. Chữ học viên thấy ở Hỏi Mentor gọi người trực là **"Mentor"** (có thể là thầy hoặc cô); "Thầy/Cô" chỉ ở chỗ có cài đặt cách gọi từng Mentor (câu gọi ghi âm, tên hiển thị). Câu mẫu học viên tự viết gửi Mentor giữ giọng học viên ("em").
+- **Đợt 17/12 đã đổi (app):** Early bird `EARLY.title` "Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ" → "Giá ưu đãi trong {gio} giờ" (cả `content-data.js`); 7 dòng chữ phòng Mentor trong `MENTOR_ROOM` (`rPause`, `rEtaPause`, `tPauseM`, `backText` và mô tả ô) từ "Thầy" sang "Mentor"; câu bé Đào "Lần sau chắc chắn đúng" → "Làm lại lần nữa là nhớ". Phần lớn chữ app (tour, Sổ tay, trang học, thanh toán) đã đúng giọng, giữ nguyên.
+- **Khi audit:** tìm các cụm trên và "IELTS The Tutors" trong app, admin, Cổng Mentor, tour, Sổ tay, web; đọc riêng tiêu đề và câu đầu từng trang.
