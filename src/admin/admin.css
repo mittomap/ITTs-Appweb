@@ -479,7 +479,6 @@ body.qtr-embed .qtr-content{padding:12px 14px 80px;max-width:none}
 .mqc-srv{padding:10px 16px}.mqc-srv summary{cursor:pointer;display:flex;align-items:center;gap:6px;flex-wrap:wrap;list-style:none}
 .mqc-srv summary::-webkit-details-marker{display:none}.mqc-srv-m{margin-left:auto;font-size:12.5px}
 .mqc-srv[open] summary{margin-bottom:10px}
-.mp-more{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px}
 /* Điều hành buổi khi đang trực: 2 cột, Zoom to bên trái dính theo khi cuộn, sidebar phải kéo dãn (--mqsw, nhớ trên máy) */
 .mqs-grid2{display:flex;gap:22px;align-items:flex-start;margin-top:16px}
 .mqs-main{flex:1 1 auto;min-width:0}

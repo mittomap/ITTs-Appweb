@@ -447,9 +447,12 @@
     }));
     a.items.forEach((x) => { if (!O.some((o) => o.lines.some((l) => l.cid === x.cid || (l.cids || []).includes(x.cid)))) rows.push({ at: x.at, what: x.name, pkg: 'Khóa lẻ ' + x.months + ' tháng', paid: x.price, code: '', end: x.end, st: state(x.end), id: '', sample: true }); });
     rows.sort((p, q) => q.at - p.at);
+    /* Chia trang theo đơn (đơn nhiều mục là một nhóm dòng gộp ô ngày mua), không cắt đôi một đơn */
+    const G = []; rows.forEach((r) => { if (r.span || !r.id || !G.length) G.push([r]); else G[G.length - 1].push(r); });
+    const PO = A.pager('orders', G, { rangeT: (A.UI_TEXT || {}).pgRangeOrders || 'Đơn {a}–{b} trong {n}' }), shownRows = PO.rows.flat();
     return `<section class="card pad stack" id="lich-su-mua"><div class="row"><h2 style="font-size:18px">Lịch sử mua</h2><a class="btn btn-sm b-o" href="${A.url.courses()}">Mua khóa học</a></div>
-      ${rows.length ? `<div class="table-wrap"><table class="format co-hist"><thead><tr><th>Ngày mua</th><th>Sản phẩm</th><th>Gói</th><th>Đã trả</th><th>Mã giới thiệu</th><th>Hạn dùng</th><th>Trạng thái</th></tr></thead><tbody>${rows.map((r) => `<tr>
+      ${rows.length ? `<div class="table-wrap" data-pgl="orders"><table class="format co-hist"><thead><tr><th>Ngày mua</th><th>Sản phẩm</th><th>Gói</th><th>Đã trả</th><th>Mã giới thiệu</th><th>Hạn dùng</th><th>Trạng thái</th></tr></thead><tbody>${shownRows.map((r) => `<tr>
         ${r.span || !r.id ? `<td${r.span > 1 ? ` rowspan="${r.span}" class="co-ord"` : ''}>${A.fmtDate(r.at)}${r.id ? `<br><a href="${A.url.order(r.id)}" class="co-oid">Đơn ${esc(r.id)}</a>${r.n > 1 ? `<br><small class="muted">${r.n} mục · ${A.money(r.total)}</small>` : ''}` : ''}</td>` : ''}<td><b>${esc(r.what)}</b></td><td data-l="Gói">${esc(r.pkg)}</td><td data-l="Đã trả">${A.money(r.paid)}</td>${r.span || !r.id ? `<td data-l="Mã giới thiệu"${r.span > 1 ? ` rowspan="${r.span}"` : ''} class="${r.span > 1 ? 'co-ord' : ''}${r.code ? '' : ' co-none'}">${r.code ? esc(r.code) : '–'}</td>` : ''}<td data-l="Hạn dùng">${r.end ? A.fmtDate(r.end) : 'Không giới hạn'}</td>
-        <td data-l="Trạng thái"><span class="tag ${r.st[0]}">${r.st[1]}</span>${r.sample ? '<br><small class="muted">Tài khoản mẫu</small>' : ''}</td></tr>`).join('')}</tbody></table></div>` : `<p class="muted">Bạn chưa mua gói nào.</p>`}</section>`;
+        <td data-l="Trạng thái"><span class="tag ${r.st[0]}">${r.st[1]}</span>${r.sample ? '<br><small class="muted">Tài khoản mẫu</small>' : ''}</td></tr>`).join('')}</tbody></table></div>${PO.html}` : `<p class="muted">Bạn chưa mua gói nào.</p>`}</section>`;
   };
 })(window.App);

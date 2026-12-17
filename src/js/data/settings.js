@@ -38,7 +38,7 @@
     odds: { wScore: 55, wProgress: 20, wHabit: 10, wTime: 15, minTests: 2, recent: 6, lv1: 40, lv2: 70, lv3: 90 }
   };
   /* Cỡ hiển thị: uiZoom = cỡ trên máy tính (%), 90 = như trình duyệt thu nhỏ 90%, app thoáng hơn. Điện thoại, máy tính bảng dọc (dưới 1024px) luôn 100% để chữ không quá nhỏ. Áp ở A.applyUiZoom (util.js) */
-  A.DISPLAY = { uiZoom: 90, greetPhone: false }; /* greetPhone: trên điện thoại (dưới 600px) bé có tự hiện lời chào khi mở trang không; tắt thì chỉ hiện lời nhắn khi người học vừa làm gì đó (đúng, combo...) */
+  A.DISPLAY = { uiZoom: 90, greetPhone: false, perPage: 10, perPageAdmin: 15 }; /* perPage, perPageAdmin: số mục mỗi trang của danh sách dài ở app học viên / trang quản trị và Cổng Mentor (A.pager) */ /* greetPhone: trên điện thoại (dưới 600px) bé có tự hiện lời chào khi mở trang không; tắt thì chỉ hiện lời nhắn khi người học vừa làm gì đó (đúng, combo...) */
   /* Thanh toán: tài khoản nhận tiền và các cách thanh toán. id của cách thanh toán là mã hệ thống (bank, momo, zalopay, vnpay), không đổi */
   /* Ngân hàng, số tài khoản, chủ tài khoản: trung tâm chưa công bố công khai, để trống cho admin điền (app báo "đang cập nhật" và chỉ hotline) */
   A.PAYMENT = {
@@ -351,8 +351,8 @@
     ['gWeek', 'Lịch sử: nhóm 2 đến 6 ngày trước', '7 ngày qua'],
     ['gMonth', 'Lịch sử: nhóm 1 đến 4 tuần trước', '30 ngày qua'],
     ['gOld', 'Lịch sử: nhóm cũ hơn 30 ngày', 'Cũ hơn'],
-    ['hPrev', 'Lịch sử: nút trang mới hơn', 'Mới hơn'],
-    ['hNext', 'Lịch sử: nút trang cũ hơn', 'Cũ hơn'],
+    ['hPrev', 'Lịch sử (và Cổng Mentor › Học viên đã gặp): nút trang mới hơn', 'Mới hơn'],
+    ['hNext', 'Lịch sử (và Cổng Mentor › Học viên đã gặp): nút trang cũ hơn', 'Cũ hơn'],
     ['hPage', 'Lịch sử: số trang, {p} = trang đang xem, {n} = số trang', 'Trang {p}/{n}'],
     ['hEmpty', 'Lịch sử: khi trống', 'Chưa có câu hỏi nào. Tin nhắn hỏi Mentor, câu trả lời của Mentor và các lượt bạn đã gặp Mentor sẽ hiện ở đây.'],
     ['sAns', 'Lịch sử: nhãn đã trả lời', 'Đã trả lời'],
@@ -588,7 +588,8 @@
     whyPromoNone: 'Mã {ma} · mã không giảm thêm',
     whyLocked: '{label} · giá đã giữ cho đơn này',
     holdExpired: 'Đơn đã hết thời gian giữ. Giá vừa được tính lại theo giờ hiện tại, kiểm tra rồi bấm Thanh toán để tạo đơn mới.',
-    bundleSwap: 'Mỗi kỳ thi chỉ chọn một Trọn bộ: đã đổi các khóa {kythi} trong giỏ sang {goi}.'
+    bundleSwap: 'Mỗi kỳ thi chỉ chọn một Trọn bộ: đã đổi các khóa {kythi} trong giỏ sang {goi}.',
+    pgPrev: 'Trước', pgNext: 'Sau', pgPage: 'Trang {p}/{n}', pgRange: '{a}–{b} trong {n}', pgRangeOrders: 'Đơn {a}–{b} trong {n}', pgPrevAria: 'Trang trước', pgNextAria: 'Trang sau', pgAria: 'Chia trang' /* thanh chia trang dưới danh sách dài (app, trang quản trị, Cổng Mentor) */
   };
 
   /* Tour hướng dẫn dùng app (src/js/tour.js). page: trang có tour (A.TOUR_PAGES): tour Trang chủ là tour chính, tự chạy lần đầu vào app;

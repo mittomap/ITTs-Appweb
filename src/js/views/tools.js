@@ -52,7 +52,8 @@
             <button class="btn ${known()[v.w] ? 'b-g' : 'b-o'}" data-known="${esc(v.w)}">${known()[v.w] ? icon.check(15) + ' Đã thuộc' : 'Đã thuộc'}</button>
             <button class="btn b-r" data-nav="1" ${idx < L.length - 1 ? '' : 'disabled'}>Tiếp ${icon.next(16)}</button></div></div>`;
       }
-      return `<div class="card v-list">${L.map(row).join('')}</div>`;
+      const P = A.pager('vocab', L, { per: A.pagerPer() * 2, key: [filter, src, q].join('|') }); /* dòng từ thấp nên mỗi trang gấp đôi số mục */
+      return `<div class="card v-list" data-pgl="vocab">${P.rows.map(row).join('')}</div>${P.html}`;
     }
     return {
       title: 'Sổ tay từ vựng', edit: () => '#/tu-theo-chu-de',

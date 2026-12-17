@@ -10,6 +10,39 @@ window.App = window.App || {};
      Không nhắc lại tên trang ở nhãn nhỏ phía trên; hướng dẫn phụ đặt ở chỗ dùng (nhãn nút, mẹo lần đầu, tour), không dồn vào đây.
      o: { title, sub (html đã an toàn), eyebrow, mood, lead (html thay cho bé, vd. vòng %), aside (html nút), tour, cls } */
   A.pageHead = (o) => `<section class="card ph${o.cls ? ' ' + o.cls : ''}"${o.tour ? ` data-tour-at="${o.tour}"` : ''}>${o.lead != null ? o.lead : A.cam(o.mood || 'happy', 52)}<div class="ph-tx">${o.eyebrow ? `<div class="eyebrow">${o.eyebrow}</div>` : ''}<h2 class="ph-t">${o.title}</h2>${o.sub ? (o.sub.startsWith('<p class="keep-h">') ? o.sub.replace('<p class="keep-h">', '<p class="ph-sub keep-h">') : `<p class="ph-sub">${o.sub}</p>`) : ''}</div>${o.aside ? `<div class="ph-aside">${o.aside}</div>` : ''}</section>`;
+  /* Chia trang dùng chung (docs/10 mục 20) cho mọi danh sách, bảng có thể dài: app học viên, trang quản trị, Cổng Mentor.
+     A.pager(id, list, { per, key, admin }) → { rows, html, page, pages }. id: tên danh sách, duy nhất trên trang; key: bộ lọc / ô tìm đang dùng,
+     đổi bộ lọc thì về trang 1; admin: nút kiểu trang quản trị; per: số mục mỗi trang (mặc định DISPLAY.perPage / perPageAdmin, sửa ở admin › Cỡ hiển thị).
+     Ít hơn hoặc bằng 1 trang thì không hiện thanh chia trang. Nút mang data-pgr="id|trang" (không dùng data-pg: tên đó là của nút chạy tour): nơi gọi bắt bằng A.pagerGo(nút), vẽ lại, rồi A.pagerTop(id).
+     Vỏ danh sách đặt data-pgl="id" để bấm trang thì cuộn về đầu danh sách nếu đầu danh sách đã trôi khỏi màn hình. Chữ: UI_TEXT.pgPrev, pgNext, pgPage, pgRange. */
+  const PG = {}, PGK = {}; /* PGK: trang đặt trước khi danh sách vẽ lần đầu, giữ nguyên bộ lọc */
+  A.pagerPer = (admin) => { const D = A.DISPLAY || {}, n = Math.round(+(admin ? D.perPageAdmin : D.perPage)); return n >= 3 && n <= 200 ? n : admin ? 15 : 10; };
+  A.pager = (id, list, o = {}) => {
+    list = list || []; const per = Math.max(1, +o.per || A.pagerPer(o.admin)), n = list.length, pages = Math.max(1, Math.ceil(n / per));
+    const s = PG[id] || (PG[id] = { p: 0, k: o.key }); if (s.k === PGK) s.k = o.key; else if (s.k !== o.key) { s.p = 0; s.k = o.key; }
+    s.p = Math.min(Math.max(0, s.p | 0), pages - 1);
+    const a = s.p * per, rows = list.slice(a, a + per);
+    if (pages < 2) return { rows, html: '', page: s.p, pages, used: !!s.t };
+    const T = A.UI_TEXT || {}, f = (t, v) => A.esc(t).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m)), I = A.icon;
+    const bc = o.admin ? 'qtr-btn ghost sm' : 'btn b-o btn-sm';
+    const btn = (to, dis, inner, lab) => /* lab: nhãn đọc cho trình đọc màn hình */ `<button type="button" class="${bc} pgr-btn" data-pgr="${A.esc(id)}|${to}" data-pgd="${to > s.p ? 1 : -1}" aria-label="${A.esc(lab)}"${dis ? ' disabled' : ''}>${inner}</button>`;
+    const prev = o.prev || T.pgPrev || 'Trước', next = o.next || T.pgNext || 'Sau';
+    const html = `<nav class="pgr${o.admin ? ' pgr-qtr' : ''}${o.out ? ' pgr-out' : ''}" aria-label="${A.esc(T.pgAria || 'Chia trang')}"><span class="pgr-r">${f(o.rangeT || T.pgRange || '{a}–{b} trong {n}', { a: a + 1, b: a + rows.length, n })}</span><span class="pgr-b">${btn(s.p - 1, !s.p, I.prev(15) + `<span>${A.esc(prev)}</span>`, T.pgPrevAria || 'Trang trước')}<span class="pgr-p">${f(o.pageT || T.pgPage || 'Trang {p}/{n}', { p: s.p + 1, n: pages })}</span>${btn(s.p + 1, s.p >= pages - 1, `<span>${A.esc(next)}</span>` + I.next(15), T.pgNextAria || 'Trang sau')}</span></nav>`;
+    return { rows, html, page: s.p, pages, used: !!s.t }; /* used: người dùng đã bấm chuyển trang (vd. giữ khối <details> đang mở) */
+  };
+  A.pagerGo = (b) => { const v = String((b && b.dataset.pgr) || ''), i = v.lastIndexOf('|'), id = v.slice(0, i); if (PG[id]) { PG[id].p = +v.slice(i + 1) || 0; PG[id].t = 1; } return id; };
+  A.pagerReset = () => { Object.keys(PG).forEach((k) => delete PG[k]); }; /* app học viên: sang trang khác thì mọi danh sách về trang 1 */
+  A.pagerSet = (id, p) => { (PG[id] = PG[id] || { p: 0, k: PGK }).p = p; };
+  /* Sau khi vẽ trang mới: đầu danh sách đã trôi lên khỏi màn hình (thanh chia trang ở cuối) thì cuộn về đầu danh sách, nằm ngay dưới thanh trên cùng */
+  A.pagerTop = (id, dir) => {
+    /* Giữ tiêu điểm bàn phím trên nút cùng chiều (hết trang thì nút còn lại) và báo trang mới cho trình đọc màn hình */
+    const B = [...document.querySelectorAll('[data-pgr]')].filter((x) => x.dataset.pgr.slice(0, x.dataset.pgr.lastIndexOf('|')) === id), fb = B.find((x) => x.dataset.pgd === String(dir) && !x.disabled) || B.find((x) => !x.disabled);
+    if (fb) { fb.focus({ preventScroll: true }); const pp = fb.parentElement.querySelector('.pgr-p'); if (pp) { let lr = document.getElementById('pgr-live'); if (!lr) { lr = document.createElement('div'); lr.id = 'pgr-live'; lr.className = 'vh'; lr.setAttribute('aria-live', 'polite'); document.body.appendChild(lr); } lr.textContent = pp.textContent; } }
+    let el = [...document.querySelectorAll('[data-pgl]')].find((x) => x.dataset.pgl === id); if (!el) return;
+    const pv = el.previousElementSibling; if (pv && pv.matches('h2, .qtr-h2, .sec-h, .qtr-chips, .filters, .ws-f')) el = pv; /* kèm tiêu đề / hàng lọc ngay trên danh sách */
+    const bar = document.querySelector('.topbar, .qtr-top'), off = (bar && getComputedStyle(bar).position !== 'static' ? bar.getBoundingClientRect().bottom : 0) + 12;
+    const t = el.getBoundingClientRect().top; if (t < off) scrollTo({ top: Math.max(0, scrollY + t - off), behavior: 'auto' });
+  };
   A.esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   /* Giữ nguyên một khối các dải số như “4.0–5.5”, “A1–A2” để không bị ngắt dòng giữa chừng */
   A.escNw = (t) => A.esc(t).replace(/(\S+[–-]\S+)/g, '<span class="nw">$1</span>');
@@ -86,6 +119,7 @@ window.App = window.App || {};
     mark: (s = 16) => svg('<path d="M6 3h12v18l-6-4.5L6 21z"/>', s),
     back: (s = 16) => svg('<path d="M19 12H5M12 19l-7-7 7-7"/>', s),
     next: (s = 18) => svg('<path d="M9 18l6-6-6-6"/>', s),
+    prev: (s = 18) => svg('<path d="M15 18l-6-6 6-6"/>', s),
     grid: (s = 20) => svg('<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/>', s),
     cart: (s = 18) => svg('<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 8H6.2"/>', s),
     timer: (s = 18) => svg('<circle cx="12" cy="14" r="8"/><path d="M12 10v4l2.5 2M9 2h6M12 2v4M19 7l1.5-1.5"/>', s),

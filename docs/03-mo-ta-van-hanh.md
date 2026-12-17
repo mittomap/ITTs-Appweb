@@ -249,6 +249,12 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 - Đổi chữ trên trang Hỏi Mentor, hộp Hỏi Mentor câu này, hộp báo đến lượt, ô kiểm tra mic/camera: Mentor › Khung giờ & phòng › Chữ trên trang Hỏi Mentor (bấm để mở, mỗi dòng có nhãn nói chữ đó hiện ở đâu; giữ nguyên `{n}`, `{time}`, `{room}`... vì app tự điền). Chữ trên nút hỏi trong bài: `qBtn`; gợi ý trong ô hỏi nhanh: `qPh`; lời mời mua gói trong hộp hỏi: `qBuy`; số câu hỏi thử cho người chưa có gói trả phí (tính cả Hỏi thêm): `freeAsks`; hạn dùng buổi Mentor: `validMonths` (tháng). Hoặc bật Sửa trực tiếp tại giao diện rồi bấm "Sửa" trên hộp hỏi.
 - Bản demo chưa có máy chủ: hàng chờ chỉ chung giữa app và admin mở trên cùng một trình duyệt. Luật và việc nối máy chủ, Zoom: [07 Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md).
 
+### Chia trang danh sách dài (A.pager, 17/12/2026)
+
+- Trạng thái trang nằm trong bộ nhớ trang (không lưu `localStorage`): tải lại là về trang 1; app học viên đổi route thì `A.pagerReset()`; admin giữ trang khi mở một mục rồi quay lại bảng.
+- Nút mang `data-pgr="id|trang"` (không dùng `data-pg`, tên đó của nút chạy tour admin). Bắt ở `src/js/app.js` (click chung) và listener click đầu tiên của `src/admin/admin.js`. Danh sách mới: gọi `A.pager`, đặt `data-pgl="id"` lên vỏ, chèn `.html` dưới danh sách; id duy nhất trên trang.
+- Khi có máy chủ: danh sách dữ liệu thật (lượt gặp, tin nhắn, phản ánh, đơn) nên lấy theo trang từ máy chủ; xem docs/04.
+
 ### Cỡ hiển thị trên máy tính (CSS zoom)
 
 - Trình duyệt đã tự thu nhỏ (người dùng bấm Ctrl − hoặc máy để tỉ lệ màn hình nhỏ) thì app bớt phần thu 90% của mình để chữ không quá nhỏ; chữ nhỏ nhất 12px. Nguyên tắc chi tiết: [10 Nguyên tắc hiển thị](10-nguyen-tac-hien-thi.md). Trước mỗi lần đẩy giao diện lớn, audit theo [09 Quy trình audit giao diện](09-quy-trinh-audit-giao-dien.md).

@@ -2766,10 +2766,8 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-hist{list-style:none;display:flex;flex-direction:column;gap:0;padding:0 18px}
 .mq-h{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 0;border-bottom:1px solid var(--line)}
 .mq-h>.row{align-self:stretch}.mq-hm{margin-left:auto;font-size:13px;white-space:nowrap}
-.mq-hpg{font-size:14px;font-variant-numeric:tabular-nums}
 .mq-h:last-child{border-bottom:0}
 .mq-hg{padding:16px 0 2px}.mq-hg:first-child{padding-top:14px}
-.mq-hmore{display:flex;justify-content:center;align-items:center;gap:12px}
 .mq-h .row{justify-content:flex-start;gap:6px;flex-wrap:wrap}
 .mq-h p{white-space:pre-line;font-size:15px}
 .mq-ans{align-self:stretch;padding:10px 14px;background:var(--grnT);border-radius:10px;display:flex;flex-direction:column;gap:4px}
@@ -3073,3 +3071,12 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-zring .mq-z-av{position:relative;z-index:1}
 @keyframes mqZr{0%{transform:scale(1);opacity:.35}100%{transform:scale(1.9);opacity:0}}
 @media (prefers-reduced-motion:reduce){.mq-zring i{animation:none}}
+/* Chia trang dùng chung (A.pager trong util.js, docs/10 mục 20): app học viên, trang quản trị, Cổng Mentor */
+.pgr{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:12px 2px 0}
+.pgr-r{font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.pgr-b{display:flex;align-items:center;gap:8px;margin-left:auto}
+.pgr-p{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;min-width:86px;text-align:center;white-space:nowrap}
+.pgr-btn{gap:4px}.pgr-btn[disabled]{opacity:.4;cursor:default;pointer-events:none}
+.pgr-qtr{padding:10px 16px;border-top:1px solid var(--line)}
+.pgr-qtr.pgr-out{border-top:0;padding:4px 2px 0}
+@media (max-width:560px){.pgr{justify-content:center}.pgr-r{width:100%;text-align:center}.pgr-b{margin:0}}

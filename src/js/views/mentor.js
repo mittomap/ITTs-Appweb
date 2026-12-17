@@ -23,7 +23,7 @@
   };
   /* Phòng Zoom thật: sdk = khung Zoom nhúng trong trang (máy tính), link = mở trong app Zoom (điện thoại, hoặc khi không nhúng được).
      zhost giữ nguyên giữa các lần vẽ lại trang (khung Zoom không bị tắt khi danh sách câu hỏi đổi) */
-  let zmode = '', zerr = '', zhost = null, zheld = false, zhTimer = 0, zconn = false, zcTimer = 0, zcHold = 0, histN = 0; /* histN: trang lịch sử đang xem (0 = mới nhất) */
+  let zmode = '', zerr = '', zhost = null, zheld = false, zhTimer = 0, zconn = false, zcTimer = 0, zcHold = 0;
   /* Vào Zoom xong mà còn ở phòng chờ (Mentor chưa cho vào): chưa tính lượt, chưa đếm giờ; báo máy chủ giữ lượt mời mỗi 30 giây.
      Zoom báo đã được cho vào (isHold hết) thì mới bắt đầu lượt */
   const admitted = (id) => {
@@ -242,11 +242,9 @@
       /* Nhóm theo ngày (Hôm nay, Hôm qua, 7 ngày qua, 30 ngày qua, Cũ hơn), chia trang: mỗi trang histPer mục (mặc định 5, sửa ở admin) */
       const dayN = (t) => Math.round((Date.parse(A.mq.vday()) - Date.parse(A.mq.vday(t))) / 864e5);
       const grp = (t) => { const n = dayN(t); return n <= 0 ? 'gToday' : n === 1 ? 'gYest' : n < 7 ? 'gWeek' : n < 30 ? 'gMonth' : 'gOld'; };
-      const per = Math.max(3, +C().histPer || 5), pages = Math.max(1, Math.ceil(all.length / per)); histN = Math.min(Math.max(0, histN), pages - 1);
-      const shown = all.slice(histN * per, histN * per + per); let last = '';
+      const per = Math.max(3, +C().histPer || 5), P = A.pager('mq-hist', all, { per, prev: T('hPrev'), next: T('hNext'), pageT: A.mq.tx('hPage') }), shown = P.rows; let last = '';
       const body = shown.map((x) => { const g = grp(x.t), h = g !== last ? `<li class="mq-hg eyebrow">${H(g)}</li>` : ''; last = g; return h + x.h; }).join('');
-      const more = pages > 1 ? `<button class="btn b-o btn-sm" data-mqhist="prev"${histN ? '' : ' disabled'}>${icon.back(15)} ${H('hPrev')}</button><span class="muted mq-hpg">${H('hPage', { p: histN + 1, n: pages })}</span><button class="btn b-o btn-sm" data-mqhist="next"${histN < pages - 1 ? '' : ' disabled'}>${H('hNext')} ${icon.next(15)}</button>` : '';
-      return `<section class="stack" data-tour-at="mq-asks"><div class="sec-h"><h2>${H('hTitle')}</h2>${all.length > per ? `<span class="muted" style="font-size:14px">${H('hCount', { n: all.length })}</span>` : ''}</div>${all.length ? `<ul class="card pad mq-hist">${body}</ul>${more ? `<div class="mq-hmore">${more}</div>` : ''}` : `<div class="card empty"><p class="muted">${H('hEmpty')}</p></div>`}</section>`;
+      return `<section class="stack" data-tour-at="mq-asks"><div class="sec-h"><h2>${H('hTitle')}</h2></div>${all.length ? `<ul class="card pad mq-hist" data-pgl="mq-hist">${body}</ul>${P.html}` : `<div class="card empty"><p class="muted">${H('hEmpty')}</p></div>`}</section>`;
     };
     const howto = () => `<details class="card pad mq-how"><summary><b>${H('howTitle')}</b></summary><ol>
       <li>${H('how1', { s: A.mq.todaySlots().join(', ') })}</li>
@@ -314,7 +312,6 @@
       onClick(b) {
         if (b.dataset.mqsk != null) { F.skill = b.dataset.mqsk; err = ''; keep(F); return true; }
         if (b.dataset.mqwant != null && !b.dataset.mqgo) { F.want = b.dataset.mqwant; keep(F); if (b.dataset.mqgo) setTimeout(() => { const t = document.getElementById('mq-text'); if (t) { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); t.focus({ preventScroll: true }); } }, 80); return true; }
-        if (b.dataset.mqhist) { histN += b.dataset.mqhist === 'next' ? 1 : -1; if (histN < 0) histN = 0; setTimeout(() => { const s = document.querySelector('[data-tour-at="mq-asks"]'); if (s) s.scrollIntoView({ block: 'start' }); }, 30); return true; }
         if (b.dataset.mqrm != null) { F.files.splice(+b.dataset.mqrm, 1); keep(F); return true; }
         if (b.dataset.mqk) {
           const [k, id] = b.dataset.mqk.split('|'), q = A.mq.read().asks.find((x) => x.id === id); if (!q) return;

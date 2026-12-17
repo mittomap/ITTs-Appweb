@@ -89,7 +89,7 @@
         const pool = f.st === 'done' ? inSrc.filter((r) => r.st !== 'open') : open;
         const sks = []; pool.forEach((r) => { if (r.sk && !sks.includes(r.sk)) sks.push(r.sk); });
         if (f.sk !== 'all' && !sks.includes(f.sk)) f.sk = 'all';
-        const shown = pool.filter((r) => f.sk === 'all' || r.sk === f.sk);
+        const shown = pool.filter((r) => f.sk === 'all' || r.sk === f.sk), PW = A.pager('wb-' + b, shown, { key: [f.ex, f.src, f.st, f.sk].join('|') });
         const chip = (k, v, label, n) => `<button class="ws-chip" data-wbf="${k}|${esc(v)}" aria-pressed="${f[k] === v}">${label}${n != null ? ` <i>${n}</i>` : ''}</button>`;
         const head = A.pageHead({ mood: 'think', eyebrow: B.name, title: 'Sổ câu sai', sub: `Câu sai khi ${b === 'p' ? 'luyện đề và luyện nhanh' : 'thi thử (Nghe, Đọc)'}, kèm đáp án và giải thích. Làm lại đúng thì câu tự sang Đã xong.`,
           aside: open.length ? `<button class="btn b-r" data-wb="fix|${b}|">${icon.redo(16)} ${fixAll ? 'Thoát chế độ sửa' : 'Sửa câu sai'} <i class="ws-badge">${open.length}</i></button>` : '' });
@@ -99,7 +99,7 @@
           ${srcs.length > 1 ? `<div class="ws-f">${chip('src', 'all', b === 'p' ? 'Mọi bài' : 'Mọi đề')}${srcs.map((s) => chip('src', s[0], esc(s[1]))).join('')}</div>` : ''}
           <div class="card pad"><div class="ws-f">${chip('st', 'open', 'Còn sai', open.length)}${chip('st', 'done', 'Đã xong', inSrc.length - open.length)}</div>
           ${sks.length > 1 ? `<div class="ws-f">${chip('sk', 'all', 'Tất cả', pool.length)}${sks.map((s) => chip('sk', s, esc(s), pool.filter((r) => r.sk === s).length)).join('')}</div>` : ''}
-          ${shown.length ? `<div class="ws-list">${shown.map((r, i) => card(b, r, i === 0)).join('')}</div>` : `<p class="ws-none">${f.st === 'open' ? 'Không còn câu sai nào ở mục này. Giỏi lắm!' : 'Chưa có câu nào ở mục này.'}</p>`}
+          ${shown.length ? `<div class="ws-list" data-pgl="wb-${b}">${PW.rows.map((r, i) => card(b, r, i === 0)).join('')}</div>${PW.html}` : `<p class="ws-none">${f.st === 'open' ? 'Không còn câu sai nào ở mục này. Giỏi lắm!' : 'Chưa có câu nào ở mục này.'}</p>`}
           ${f.st === 'open' && shown.length ? '<p class="ws-foot">Bấm “Đã hiểu” hoặc làm lại đúng thì câu chuyển sang mục Đã xong.</p>' : ''}</div></div>`;
       },
       onClick(btn) {
