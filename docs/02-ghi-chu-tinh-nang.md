@@ -834,6 +834,15 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Người duyệt độc lập bắt được:** nút chạy tour admin dùng sẵn `data-pg` (đã đổi thuộc tính thanh chia trang sang `data-pgr`), mất câu trả lời gõ dở khi chuyển trang, thêm mục khi đang lọc không thấy mục mới, hàng chờ trôi dòng khi tự làm mới, trang giữ suốt phiên, số mỗi trang code cứng ở Cổng Mentor, hai số tổng trùng, nhãn trình đọc màn hình.
 
 
+## Dãy số hoạt động trong buổi học gọn một dòng (17/12/2026)
+
+- **Vì sao:** anh gửi ảnh phần có 29 hoạt động, ô số 1–29 xuống hai dòng. Muốn: nhiều số thì ẩn bớt, gần tới thì hiện tuần tự, ẩn số đã qua, gọn một dòng. Nguyên tắc: docs/10 mục 26.
+- **Mô tả:** thẻ tiến trình phần (`squares()` trong `views/lesson.js`) in đủ ô số, `A.sqFit` đo bề ngang rồi chỉ hiện số vừa một dòng (máy tính 1440: khoảng 16 số; điện thoại 390: 8 số; 320: 6 số), trượt theo hoạt động đang làm; nút "…" hai đầu để lật xem nhóm số trước/sau; dải màu mảnh bên dưới hiện đúng/sai của cả phần. Đổi cỡ cửa sổ, thu/mở mục lục thì tự đo lại (ResizeObserver). Thay cách cũ (luôn hiện số đầu, số cuối và 2 số quanh số đang làm, giữa là "…" tĩnh).
+- **Sửa trong admin:** Chữ trên app: `sqPrevAria`, `sqNextAria` (nhãn nút …), `sqShown`, `sqTally` (câu đọc cho trình đọc màn hình); tour bước "Tiến trình phần học" (TOUR) và Sổ tay đã ghi cách dùng nút ….
+- **Đã rà:** bảng số câu Thi thử, Luyện tập, đề APTIS (`A.rl.nav`) giữ hiện đủ vì là bảng soát bài trước khi nộp (docs/10 mục 26); Sổ câu sai dùng chia trang (mục trên); admin, trình soạn, Cổng Mentor không có dãy số kiểu này.
+- **Người duyệt độc lập bắt được:** mất ô chọn bàn phím sau khi bấm "…", "…" có lúc chỉ che một số, màn cuối phần dãy nhảy về đầu, nút "…" khó nhận ra, theo dõi khung cũ không gỡ, trình đọc màn hình không biết đúng/sai của số bị ẩn. Đã sửa hết; còn để sau: dải màu khi phần trên 60 hoạt động sẽ rất mảnh.
+- **File:** `src/js/util.js` (`A.sqFit`), `src/js/views/lesson.js`, `src/css/app.css` (`.sq-more`, `.squares [hidden]`), `src/js/data/settings.js`, `src/js/data/guidebook.js`, `src/admin/admin.js`.
+
 ## Thông báo nổi mới, thông báo Mentor phân loại (17/12/2026)
 
 - **Vì sao:** anh góp ý thông báo Mentor ("Nguyễn Minh Anh đã vào phòng", "sắp hết lượt"...) chỉ là dải đen dưới đáy, không phân biệt quan trọng hay không. Làm lại `A.toast` thành thẻ nền nhạt + line icon + nút đóng, góc trên phải (điện thoại: trên cùng), xếp chồng. Nguyên tắc đầy đủ, 3 phương án đã cân nhắc: docs/10 mục 22. Ảnh: `/mnt/project-files/thong-bao-mentor/`.
@@ -857,7 +866,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 
 ### Góp ý 17/12/2026 (đợt 4): F5 không hỏi, tự lưu nháp, màn chờ Cổng Mentor
 - Trình duyệt hỏi "Rời khỏi trang?" khi F5 là do chặn `beforeunload` lúc đang trực (Cổng Mentor). Đã bỏ: F5 giờ tự vào lại phòng (đợt 3) nên không cần hỏi.
-- Tự lưu nháp (cách làm: docs/10 mục 25): ghi chú buổi, bài tập về nhà, câu trả lời phản hồi ở Cổng Mentor lưu ngay trên máy theo từng lượt, từng ô (`itts-mqd:n:<id>`, `itts-mqd:a:<id>`, giữ 3 ngày); lượt đang diễn ra thì ghi chú còn tự gửi lên máy chủ như cũ. Mở lại trang thì nháp tự hiện lại nếu bản trên máy chủ chưa đổi từ lúc viết (không đè bản đã lưu ở máy khác). Gửi, lưu xong thì xóa nháp. Có dòng nhỏ "Nháp đã lưu trên máy này".
+- Tự lưu nháp (cách làm: docs/10 mục 26): ghi chú buổi, bài tập về nhà, câu trả lời phản hồi ở Cổng Mentor lưu ngay trên máy theo từng lượt, từng ô (`itts-mqd:n:<id>`, `itts-mqd:a:<id>`, giữ 3 ngày); lượt đang diễn ra thì ghi chú còn tự gửi lên máy chủ như cũ. Mở lại trang thì nháp tự hiện lại nếu bản trên máy chủ chưa đổi từ lúc viết (không đè bản đã lưu ở máy khác). Gửi, lưu xong thì xóa nháp. Có dòng nhỏ "Nháp đã lưu trên máy này".
 - Trang quản trị (soạn chữ, cài đặt): F5 hay đóng tab khi chưa bấm Lưu thì phần đang sửa được cất trên máy; mở lại tự khôi phục (chỉ khi bản đã lưu chưa đổi) và báo "Đã khôi phục phần đang sửa chưa lưu", bấm Lưu thay đổi để giữ hoặc Hoàn tác. Chỉ hỏi "Rời khỏi trang?" khi không cất được (máy hết chỗ).
 - Hết giờ bấm Vào phòng (anh báo 17/12/2026: đồng hồ về 0 rồi đứng im, chuông kêu thêm, lượt bị bỏ trễ): máy chủ chỉ chuyển lần gọi khi có lượt hỏi kế tiếp, Apps Script trả lời mất vài giây, và giờ máy chủ có thể lệch giờ máy học viên. Nay trang (học viên và Cổng Mentor) tự chuyển ngay khi đồng hồ về 0 theo đúng luật máy chủ (`optTick` trong `mentorq.js`), giờ gọi quy về đồng hồ máy này theo `res.now` (`RS.skew`). Đặt 30 giây, 2 lần gọi thì tổng chờ đúng 1 phút. Hết lần gọi: tắt chuông đang phát, đóng hộp báo, ở trang khác thì có thông báo "lượt đã chuyển cho người kế tiếp". Bản sửa giữ lượt mỗi 8 giây không liên quan (chỉ chạy khi học viên đang ở phòng chờ Zoom).
 - Lý do bỏ lượt ghi rõ, cùng một chữ ở Hôm nay, lịch sử học viên, Học viên đã gặp: "Bỏ lượt sau {n} lần gọi" (số lần gọi theo cài đặt) hoặc "Mentor bỏ lượt" (`A.mq.skipTx`, chữ `skipNoCall`, `skipMentor` ở admin › Cài đặt Mentor › Chữ). Lượt bị bỏ không còn ghi "chưa ghi chú".
