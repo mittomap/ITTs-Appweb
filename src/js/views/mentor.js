@@ -394,7 +394,7 @@
             const fail = (z) => { zreset(); A.mq.zoom.leave(); zerr = z.code ? T('tZoomCode', { code: z.code }) : '-'; A.toast(T('tZoomLink'), { type: 'err', long: true, key: 'mq-zoom' }); A.rerenderView(); };
             const onEnd = () => { const x = A.mq.mine(A.mq.read()); if (x && x.status === 'in') A.mq.end(x.id, 'self'); zreset(); A.rerenderView(); };
             const host0 = zhost;
-            A.mq.zoom.join(zhost, t, A.mq.meName() + (t.code ? ' (' + t.code + ')' : ''), onEnd).then(() => {
+            A.mq.zoom.join(zhost, t, A.mq.meName() + (t.code ? ' (' + t.code + ')' : ''), onEnd, (() => { const r = A.mq.rooms().find((x) => x.id === e.room) || {}, L = A.mq.liveBy(e.room); return { img: r.img || '', mentor: (L && L.by) || '' }; })()).then(() => {
               if (zhost !== host0) return;
               /* Zoom báo đã vào nhưng phải thấy khung hình thật trong trang (tối đa 10 giây) mới tính là vào phòng, mới chạy đồng hồ */
               let n = 0; clearInterval(zcTimer);
