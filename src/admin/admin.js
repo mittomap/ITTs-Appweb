@@ -1071,7 +1071,7 @@
        vòng sóng lan khi đang kết nối, tên + dòng trạng thái, thanh thông tin nổi ở đáy. Lúc trống: bé làm ảnh tròn, đứng yên */
     const zIni = (n) => String(n || '').trim().split(/\s+/).slice(-2).map((w) => w[0]).join('').toUpperCase();
     const zBe = (e, t, sub, wait) => `<div class="mqh-zcall${wait ? ' wait' : ''}"${wait ? ' role="status"' : ''}><div class="mqh-zc-av">${wait ? '<i class="mqh-zc-ring"></i><i class="mqh-zc-ring"></i><i class="mqh-zc-ring"></i>' : ''}<span class="mqh-zc-pic${e ? '' : ' be'}">${e ? esc(zIni(e.name)) : A.buddyArt ? A.buddyArt('hi', 76) : ''}</span>${e && A.buddyArt ? `<span class="mqh-zc-bd" aria-hidden="true">${A.buddyArt('think', 30)}</span>` : ''}</div><b>${t}</b><small>${sub}${wait ? '<span class="mqh-zc-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>' : ''}</small><div class="mqh-zc-bar">${A.icon && A.icon.video ? A.icon.video(15) : ''} ${esc(A.mq.roomLabel ? A.mq.roomLabel(r) : r.name || 'Phòng Mentor')}${demo ? ' · bản demo' : ''}</div></div>`;
-    const zoom = demo ? `<div class="mqh-zslot mqh-zdemo">${cur ? (cur.status === 'in' ? zBe(cur, esc(cur.name), 'Đang trong phòng') : zBe(cur, esc(cur.name), 'Đang gọi vào phòng', 1)) : zBe(null, 'Chưa có học viên trong phòng', pz >= 0 ? esc(A.mq.tx('hBreak', { s: bS })) : 'Có học viên vào hàng, app đổ chuông và mở video ở đây')}</div>`
+    const zoom = demo && mqZ.st !== 'on' ? `<div class="mqh-zslot mqh-zdemo">${cur ? (cur.status === 'in' ? zBe(cur, esc(cur.name), 'Đang trong phòng') : zBe(cur, esc(cur.name), 'Đang gọi vào phòng', 1)) : zBe(null, 'Chưa có học viên trong phòng', pz >= 0 ? esc(A.mq.tx('hBreak', { s: bS })) : 'Có học viên vào hàng, app đổ chuông và mở video ở đây')}</div>`
       : mqZ.st === 'on' ? `<div id="mq-zslot" class="mqh-zslot${mqZ.ok ? ' ok' : ''}">${mqZ.ok ? '' : zBe(cur || null, cur ? esc(cur.name) : 'Phòng Mentor', 'Đang mở video', 1)}</div><div class="mqc-zrow">${mqZ.host ? '<span class="tag er-t-grn">Bạn là chủ trì</span>' : `<span class="tag er-t-amb">Bạn đang vào như người tham gia</span> <span class="qtr-mute">${PORTAL ? 'Báo quản trị kiểm tra kết nối phòng Mentor.' : mqZ.why === 'noapi' ? 'Máy chủ chưa vào được vai chủ trì, kiểm tra khóa Zoom API.' : esc(mqZ.why || '')}</span>`}<button class="qtr-btn ghost sm" data-a="mqzleave">Rời phòng Mentor</button></div>${mqZ.wr && mqZ.wr !== 'off' ? (PORTAL
         /* Mentor chỉ cần biết việc phải làm; lỗi kỹ thuật (mã Zoom, quyền thiếu) chỉ hiện ở trang quản trị */
         ? `<p class="qtr-mute mqh-hold-tip">Học viên có thể phải chờ bạn cho vào: khi thấy tên học viên ở phòng chờ, bấm Người tham gia › Thừa nhận.</p>`
@@ -1080,7 +1080,7 @@
       : `<section class="mqh-zslot mqh-zoff${pz >= 0 ? ' pz' : ''}${mqZ.err ? ' err' : ''}"><div class="mqh-zcall${mqZ.st === 'joining' ? ' wait' : ''}"${mqZ.st === 'joining' ? ' role="status"' : ''}><div class="mqh-zc-av">${mqZ.st === 'joining' ? '<i class="mqh-zc-ring"></i><i class="mqh-zc-ring"></i><i class="mqh-zc-ring"></i>' : ''}<span class="mqh-zc-pic mqh-zart"><img src="${esc(r.img || 'assets/mentor/mentor-1.png')}" alt=""></span></div><b>${mqZ.err ? 'Chưa mở được phòng Mentor' : mqZ.st === 'joining' ? 'Đang mở phòng Mentor' : 'Phòng Mentor'}</b><small>${mqZ.err ? esc(mqZ.err) : mqZ.st === 'joining' ? 'Chờ một chút nhé' : pz >= 0 ? esc(A.mq.tx('hBreak', { s: bS })) : next.length ? 'Có học viên đang chờ: app đang mở phòng cho bạn.' : 'Có học viên vào hàng, app đổ chuông và tự mở phòng.'}</small>${mqZ.st !== 'joining' ? `<div class="mqh-zrow">${mqZ.err ? `<button class="qtr-btn pri" data-a="mqzopen">${A.icon && A.icon.video ? A.icon.video(18) : ''} Thử lại</button>` : ''}</div>` : ''}<div class="mqh-zc-bar">${A.icon && A.icon.video ? A.icon.video(15) : ''} ${esc(A.mq.roomLabel ? A.mq.roomLabel(r) : r.name || 'Phòng Mentor')}</div></div></section><div class="mqh-zdev">${devLine}</div>`;
     if (mqZ.st === 'on') mqZAttach();
     /* Dải Hàng chờ dính ngay dưới thanh điều khiển: đo chiều cao thanh (máy tính một dòng, điện thoại nhiều dòng) */
-    setTimeout(() => { const bb = document.querySelector('.mqc-bar'); if (bb) document.documentElement.style.setProperty('--mqbh', bb.offsetHeight + 'px'); }, 0);
+    setTimeout(() => { const bb = document.querySelector('.mqc-bar'); if (bb) document.documentElement.style.setProperty('--mqbh', bb.offsetHeight + 'px'); mqDock(); }, 0);
     /* Người trong Zoom (Mentor là chủ trì): khớp học viên đúng lượt theo mã lượt trong tên, hoặc theo tên.
        Báo máy chủ ai đang trong phòng để đồng hồ chỉ chạy khi cả hai cùng có mặt. Người lạ (không khớp lượt nào) quá 20 giây thì tự mời ra và báo Mentor */
     const ppl = mqZ.st === 'on' && mqZ.host ? A.mq.zoom.people() : [];
@@ -1686,6 +1686,37 @@
   let mqSoft = false;
   const rerender = () => { const y = scrollY; mqSoft = route === 'mentorq'; try { render(); } finally { mqSoft = false; } if (Math.abs(scrollY - y) > 1) scrollTo(0, y); };
   /* Vào trực: máy chủ chọn phòng trống đầu tiên theo thứ tự; dùng cho nút Vào trực và cho lần bấm tên ở màn đăng nhập (vào không cần mã) */
+  /* Video treo theo khi cuộn (anh nhắc 17/12/2026, mất từ lần thiết kế màn gọi video 16/12): đang trong phòng mà cuộn khiến khung video
+     ra khỏi màn (xuống ghi chú lượt, hồ sơ, hàng chờ), video thu nhỏ nổi ở góc phải dưới; bấm vào thì cuộn về khung. Chỗ cũ giữ nguyên chiều cao để trang không nhảy.
+     Không đổi chỗ phần tử Zoom (chỉ đổi kiểu hiển thị), nên cuộc gọi không gián đoạn */
+  /* Bản thử (Cổng Mentor demo): gắn một khung video giả để kiểm tra tự động việc khung nổi khi cuộn; tài khoản thật không gọi được. */
+  if (PORTAL) A.mqDemoHost = () => { if (!ME || !ME.demo || mqZ.st) return false; const el = document.createElement('div'); el.className = 'mqh-zhost'; el.setAttribute('data-keep', ''); el.innerHTML = '<div style="width:100%;aspect-ratio:16/9;background:#2A2D36"></div>'; mqZ = { st: 'on', el }; rerender(); mqZAttach(); return true; };
+  let mqDockRaf = 0, mqDockH = 0;
+  /* Lần làm mới trang (A.morph) xóa style của khung gốc, nên chiều cao giữ chỗ lưu ở mqDockH và đặt lại mỗi lần gọi */
+  function mqDock(force) {
+    const el = mqZ.el, s = document.getElementById('mq-zslot'); if (!el || !el.isConnected) { if (mqDockH) { document.body.style.paddingBottom = ''; mqDockH = 0; } return; }
+    const was = el.classList.contains('mq-dock');
+    let on = false;
+    if (mqZ.st === 'on' && s && el.parentNode === s && route === 'mentorq') { const r = s.getBoundingClientRect(), bb = document.querySelector('.mqc-bar'), top = bb ? Math.max(0, bb.getBoundingClientRect().bottom) : 0; on = r.bottom < top + (was ? 140 : 100); }
+    if (on && (!was || force)) {
+      const w = was ? parseFloat(el.style.width) || el.offsetWidth : el.offsetWidth, h = was ? mqDockH : s.offsetHeight, ph = innerWidth > 900;
+      const k = Math.min(1, (ph ? 340 : innerWidth * 0.46) / (w || 640), (innerHeight * (ph ? 0.34 : 0.3)) / (el.offsetHeight || 1));
+      if (!was) { mqDockH = h; el.style.width = w + 'px'; }
+      el.style.setProperty('--dk', k.toFixed(3));
+    }
+    if (on) { if (s.style.minHeight !== mqDockH + 'px') s.style.minHeight = mqDockH + 'px'; document.body.style.paddingBottom = Math.round(el.offsetHeight * (parseFloat(el.style.getPropertyValue('--dk')) || 0.5) + 24) + 'px'; }
+    if (on === was) return;
+    if (!on) { if (s) s.style.minHeight = ''; el.style.width = ''; document.body.style.paddingBottom = ''; mqDockH = 0; }
+    el.classList.toggle('mq-dock', on);
+    if (on) { el.title = A.mq.tx('mqDockBack'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', A.mq.tx('mqDockBack')); }
+    else { el.removeAttribute('title'); el.removeAttribute('role'); el.removeAttribute('tabindex'); el.removeAttribute('aria-label'); }
+  }
+  addEventListener('scroll', () => { if (!mqDockRaf) mqDockRaf = requestAnimationFrame(() => { mqDockRaf = 0; mqDock(); }); }, { passive: true });
+  addEventListener('resize', () => mqDock(true));
+  setInterval(() => { if (mqZ.el || mqDockH) mqDock(); }, 1000);
+  const mqDockGo = (e) => { const d = e.target.closest && e.target.closest('.mq-dock'); if (!d) return; const ui = e.target.closest('button,a,input,select,textarea,[role=button],[role=menuitem],[role=menu],[role=dialog],li'); if (ui && ui !== d) return; const s = document.getElementById('mq-zslot'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  document.addEventListener('click', mqDockGo, true);
+  document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('mq-dock')) { e.preventDefault(); mqDockGo(e); } });
   function mqGoLive(b) {
     const nm = PORTAL ? (ME && ME.name) : (document.getElementById('mq-by') || {}).value, v = String(nm || '').trim();
     if (!v) { A.toast('Nhập tên học viên thấy trước, vd. Thầy Danh'); const f = document.getElementById('mq-by'); if (f) f.focus(); return; }
