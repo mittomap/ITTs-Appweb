@@ -834,6 +834,14 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Người duyệt độc lập bắt được:** nút chạy tour admin dùng sẵn `data-pg` (đã đổi thuộc tính thanh chia trang sang `data-pgr`), mất câu trả lời gõ dở khi chuyển trang, thêm mục khi đang lọc không thấy mục mới, hàng chờ trôi dòng khi tự làm mới, trang giữ suốt phiên, số mỗi trang code cứng ở Cổng Mentor, hai số tổng trùng, nhãn trình đọc màn hình.
 
 
+## Làm lại cả phần không mất kết quả (17/12/2026)
+
+- **Vì sao:** anh hỏi làm lại cả phần có mất lịch sử không. Trước đây có: bấm "Làm lại cả phần" (hoặc nút X góc thẻ câu hỏi, vốn cũng là làm lại) xóa sạch đúng/sai, điểm phần tụt về 0, phần sau có thể bị khóa lại, % tiến độ buổi, khóa và trang Tiến độ tụt, không hỏi trước. Nguyên tắc: docs/10 mục 27.
+- **Nay:** (1) có kết quả mà bấm Làm lại cả phần thì hỏi trước (hộp thoại chung), hết tim bấm "Học lại từ đầu" thì không hỏi; (2) lần tốt nhất cất ở `ps.top`, `A.bestRes` dùng cho mở khóa phần sau, mục lục, vòng tiến độ, `A.sessionStats` (trang chủ, Tiến độ, danh hiệu, hồ sơ gửi Mentor); màn cuối phần ghi "Điểm cao nhất của phần", mục lục ghi "Cao nhất x/n · đang làm lại"; lần tốt nhất đạt mốc thì không hiện lời nhắc chưa đạt; XP các lần trước cộng vào "+XP trong buổi" (`xpOld`), phần đã từng xong vẫn xanh ở Tự đánh giá (`topDone`); câu sai dữ liệu cũ chưa có trong Sổ câu sai được ghi vào sổ trước khi xóa; (3) nút X trên thẻ câu hỏi thành "Thoát" về trang khóa học (máy tính có chữ, điện thoại ẩn vì đã có nút ← đầu trang). Làm lại giữa chừng giờ chỉ ở màn cuối phần và màn hết tim.
+- **Sửa trong admin:** Chữ trên app: `lsExit`, `lsExitShort`, `rsTitle`, `rsBody`, `rsBodySame`, `rsOk`, `rsCancel`, `rsBest`, `rsBestOpen`, `rsSide`. Sổ tay thêm mục "Làm lại cả phần".
+- **Người duyệt độc lập bắt được:** mục lục và dãy số mâu thuẫn khi đang làm lại, số đã làm tụt giữa chừng, lời nhắc chưa đạt trong khi phần sau đã mở, X chỉ có icon, "XP vẫn giữ" chưa đúng với chip XP trong buổi, câu sai dữ liệu cũ mất khỏi sổ. Đã sửa hết. Còn để sau: nội dung phần bị bớt/đổi thứ tự trang thì `top` vẫn theo số trang cũ (lỗi này có sẵn với `res`).
+- **File:** `src/js/util.js` (`A.bestRes`), `src/js/views/lesson.js`, `src/js/views/pages.js`, `src/css/app.css` (`.q-exit`), `src/js/data/settings.js`, `src/js/data/guidebook.js`, `src/admin/admin.js`.
+
 ## Dãy số hoạt động trong buổi học gọn một dòng (17/12/2026)
 
 - **Vì sao:** anh gửi ảnh phần có 29 hoạt động, ô số 1–29 xuống hai dòng. Muốn: nhiều số thì ẩn bớt, gần tới thì hiện tuần tự, ẩn số đã qua, gọn một dòng. Nguyên tắc: docs/10 mục 26.

@@ -417,7 +417,7 @@ button.ses-h:hover{background:var(--soft2)}
 .stat{display:flex;align-items:center;gap:3px;font-weight:700;font-size:15px;flex:none}
 .nav{width:44px;height:44px;flex:none;border-radius:12px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0;color:var(--ink)}
 .nav:disabled{opacity:.35}
-@media (max-width:520px){.qtop{padding:14px 14px 0;gap:6px}.qtop .nav{width:36px;height:36px}.qtop .nav[data-act=restart]{display:none}}
+@media (max-width:520px){.qtop{padding:14px 14px 0;gap:6px}.qtop .nav{width:36px;height:36px}.qtop .q-exit{display:none}}
 .qb{padding:20px 28px 4px;display:flex;flex-direction:column;gap:14px}
 .qb h3{font-size:26px;font-weight:700;line-height:1.3}
 .q-sub{color:var(--mute);font-size:15px;margin-top:-6px}
@@ -3140,3 +3140,6 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .sq.sq-more{background:none;border-color:transparent;color:var(--mute);letter-spacing:1px}
 .sq.sq-more:hover{background:var(--soft);color:var(--ink)}
 .sq.sq-more{display:inline-grid;place-items:center;line-height:1;padding-bottom:8px;font-size:15px}
+/* Nút Thoát trên thẻ câu hỏi buổi học (thay nút X làm lại cũ; điện thoại dùng nút ← đầu trang) */
+.qtop .q-exit{width:auto;display:inline-flex;align-items:center;gap:6px;padding:0 12px 0 8px;border:0;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none}
+.qtop .q-exit:hover{background:var(--soft);color:var(--ink)}

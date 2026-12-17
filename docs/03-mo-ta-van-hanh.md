@@ -263,6 +263,10 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 - Nút mang `data-pgr="id|trang"` (không dùng `data-pg`, tên đó của nút chạy tour admin). Bắt ở `src/js/app.js` (click chung) và listener click đầu tiên của `src/admin/admin.js`. Danh sách mới: gọi `A.pager`, đặt `data-pgl="id"` lên vỏ, chèn `.html` dưới danh sách; id duy nhất trên trang.
 - Khi có máy chủ: danh sách dữ liệu thật (lượt gặp, tin nhắn, phản ánh, đơn) nên lấy theo trang từ máy chủ; xem docs/04.
 
+### Kết quả phần buổi học: lần tốt nhất (A.bestRes, 17/12/2026)
+
+- Lưu trong `store.lessons[sid].parts[pi]`: `res` (lần đang làm), `top` (lần tốt nhất trước khi làm lại cả phần), `topDone`, `xpOld`. Code mới đọc kết quả phần thì gọi `A.bestRes(ps)`, không đọc thẳng `ps.res` (trừ dãy số, màn cuối của lần đang làm, Làm lại câu sai). Dữ liệu cũ không có `top` vẫn chạy như trước.
+
 ### Dãy số gọn một dòng (A.sqFit, 17/12/2026)
 
 - Gọi `A.sqFit(root)` sau mỗi lần vẽ (lesson.js `draw()`), `A.sqFit(root, ±1)` khi bấm nút `data-sqmv`. Vị trí cửa sổ nhớ theo khóa `data-sqfit` (buổi:phần) trong bộ nhớ trang. Chỉ một ResizeObserver, theo dõi khung đang hiện. Đo bằng `offsetWidth`/`clientWidth` (cùng hệ px trang nên không cần chia `A.zf()`).
