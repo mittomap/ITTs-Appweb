@@ -104,7 +104,7 @@
           I('XP và combo', 'XP cộng thêm của phần và combo dài nhất bạn đạt.', 'text:Combo cao nhất'),
           I('Số hoạt động đúng', 'Thanh xanh là tỷ lệ đúng. Đủ {pct}% là phần sau tự mở.', 'text:Bạn làm đúng'),
           I('Làm lại câu sai', 'Chỉ làm lại những trang chưa đúng, nhanh hơn làm cả phần.', 'text:Làm lại 1 câu sai'),
-          I('Làm lại cả phần', 'Bắt đầu lại từ hoạt động 1 để luyện thêm. App hỏi trước khi làm lại; điểm cao nhất của phần, Sổ câu sai và tổng XP vẫn giữ, phần sau đã mở không bị khóa lại.', 'text:Làm lại cả phần'),
+          I('Làm lại cả phần', 'Làm thêm một lượt từ hoạt động 1. Kết quả cũ vẫn được giữ trong lúc làm lại; làm xong, bạn chọn dùng kết quả mới hay giữ kết quả cũ (có điểm hai lần để so). Muốn thôi giữa chừng thì chọn Bỏ lượt làm lại. Câu sai vẫn ở Sổ câu sai, XP đã nhận vẫn giữ.', 'text:Làm lại cả phần'),
           I('Mở phần tiếp', 'Chưa đủ mốc vẫn đi tiếp được, bé hỏi lại một lần.', 'text:Mở phần tiếp'),
           I('Lời gợi ý của bé', 'Bé giải thích mốc cần đạt của phần này và nên làm gì tiếp.', 'css:.hint-tip, .res-note, [class*=note]')
         ], '', '#/khoa-hoc/vstep-b1/buoi-4'),

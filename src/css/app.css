@@ -417,7 +417,7 @@ button.ses-h:hover{background:var(--soft2)}
 .stat{display:flex;align-items:center;gap:3px;font-weight:700;font-size:15px;flex:none}
 .nav{width:44px;height:44px;flex:none;border-radius:12px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0;color:var(--ink)}
 .nav:disabled{opacity:.35}
-@media (max-width:520px){.qtop{padding:14px 14px 0;gap:6px}.qtop .nav{width:36px;height:36px}.qtop .q-exit{display:none}}
+@media (max-width:520px){.qtop{padding:14px 14px 0;gap:6px}.qtop .nav{width:36px;height:36px}}
 .qb{padding:20px 28px 4px;display:flex;flex-direction:column;gap:14px}
 .qb h3{font-size:26px;font-weight:700;line-height:1.3}
 .q-sub{color:var(--mute);font-size:15px;margin-top:-6px}
@@ -3161,3 +3161,12 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 /* Nút Thoát trên thẻ câu hỏi buổi học (thay nút X làm lại cũ; điện thoại dùng nút ← đầu trang) */
 .qtop .q-exit{width:auto;display:inline-flex;align-items:center;gap:6px;padding:0 12px 0 8px;border:0;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none}
 .qtop .q-exit:hover{background:var(--soft);color:var(--ink)}
+/* Màn cuối lượt làm lại cả phần: chọn kết quả ghi nhận (docs/10 mục 27) */
+.rs-pick{display:grid;gap:10px;justify-items:center;width:min(100%,560px);margin-top:6px;padding:16px;border-radius:14px;background:var(--soft);text-align:center}
+.rs-pick>b{font-size:16px}
+.rs-cmp{display:flex;gap:10px;justify-content:center}
+.rs-cmp span{display:grid;gap:2px;min-width:110px;padding:8px 16px;border-radius:10px;background:var(--card)}
+.rs-cmp small{font-size:12px;color:var(--mute)}.rs-cmp b{font-size:20px;font-variant-numeric:tabular-nums}
+.rs-pick p{margin:0;font-size:13px}
+.rs-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.rs-btns .btn{justify-content:center;white-space:normal}
+@media (max-width:420px){.rs-btns{grid-template-columns:1fr}}
