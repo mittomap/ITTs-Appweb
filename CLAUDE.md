@@ -18,6 +18,9 @@ Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.htm
 
 ## Đẩy code (bắt buộc, theo quy trình của anh)
 
+**Trước khi báo xong: chạy hết [docs/checklist-dong-bo.md](docs/checklist-dong-bo.md)** (Danh sách việc kèm theo: đổi X thì làm kèm Y, kiểm bằng Z; có mẫu báo cáo). Gợi ý nhanh: `node scripts/viec-kem-theo.js`. Web, landing, SEO, đo lường, fanpage: `docs/checklist-dong-bo.md` của repo web.
+
+
 1. `git fetch origin main && git merge origin/main` ngay trước khi đẩy (nhiều thread song song). Xung đột ở `index.html`, `admin.html`, `mentor.html`, `dev.html`, `version.json`, `dist/`: lấy bản nào cũng được rồi chạy lại `build.sh`.
 2. `build.sh` → `smoke-test.js` → commit → `git push origin HEAD:main` và `git push origin HEAD:claude/project-thread-hwxu91` (GitHub Pages chạy từ nhánh này; CI `ci.yml` cũng tự đưa sau khi smoke qua). Không mở PR.
 3. Đăng artifact app `LSCkJMtjztdv6jK8soFxGh` (và artifact admin `3hkMLTCkHBXALd3whKPkYc` nếu đổi admin) từ bản đã gộp main. Danh sách file: docs/03 mục 5.
