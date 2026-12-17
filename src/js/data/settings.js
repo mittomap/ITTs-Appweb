@@ -414,6 +414,8 @@
     ['bMore', 'Lịch sử: nút hỏi thêm', 'Hỏi thêm'],
     ['hMet', 'Lịch sử: nhãn đã gặp', 'Đã gặp Mentor'],
     ['hMissed', 'Lịch sử: nhãn lỡ lượt', 'Lỡ lượt'],
+    ['skipNoCall', 'Lượt bị bỏ vì gọi đủ số lần mà học viên chưa vào ({n} = số lần gọi), hiện ở Hôm nay, lịch sử', 'Bỏ lượt sau {n} lần gọi'],
+    ['skipMentor', 'Lượt bị Mentor bỏ (bấm Bỏ lượt), hiện ở Hôm nay, lịch sử', 'Mentor bỏ lượt'],
     ['hUsed', 'Lịch sử: nhãn trừ buổi', 'Trừ 1 buổi'],
     ['hCred', 'Lịch sử: cộng bù · {n}', 'Cộng bù {n} buổi Mentor'],
     ['thEdited', 'Chuỗi câu hỏi: đã sửa · {time}', 'Đã sửa lúc {time}'],
@@ -634,7 +636,7 @@
     whyLocked: '{label} · giá đã giữ cho đơn này',
     holdExpired: 'Đơn đã hết thời gian giữ. Giá vừa được tính lại theo giờ hiện tại, kiểm tra rồi bấm Thanh toán để tạo đơn mới.',
     bundleSwap: 'Mỗi kỳ thi chỉ chọn một Trọn bộ: đã đổi các khóa {kythi} trong giỏ sang {goi}.',
-    pgPrev: 'Trước', pgNext: 'Sau', pgPage: 'Trang {p}/{n}', pgRange: '{a}–{b} trong {n}', pgRangeOrders: 'Đơn {a}–{b} trong {n}', pgPrevAria: 'Trang trước', pgNextAria: 'Trang sau', pgAria: 'Chia trang' /* thanh chia trang dưới danh sách dài (app, trang quản trị, Cổng Mentor) */
+    pgPrev: 'Trước', pgNext: 'Sau', pgPage: 'Trang {p}/{n}', pgRange: '{a}–{b} trong {n}', pgRangeOrders: 'Đơn {a}–{b} trong {n}', pgPrevAria: 'Trang trước', pgNextAria: 'Trang sau', pgAria: 'Chia trang', sqPrevAria: 'Hiện các hoạt động trước', sqNextAria: 'Hiện các hoạt động sau', sqShown: 'Đang hiện hoạt động {a}–{b} trong {n}', sqTally: 'Đúng {ok}, sai {no}, chưa làm {todo}' /* thanh chia trang dưới danh sách dài (app, trang quản trị, Cổng Mentor) */
   };
 
   /* Tour hướng dẫn dùng app (src/js/tour.js). page: trang có tour (A.TOUR_PAGES): tour Trang chủ là tour chính, tự chạy lần đầu vào app;
@@ -664,7 +666,7 @@
     { page: 'course', at: 'course-tabs', title: 'Thông tin khóa', text: 'Mục tiêu, cấu trúc đề và thang điểm của khóa xem ở các tab này.', mood: 'think', on: true },
     { page: 'course', at: 'wrongbook', title: 'Sổ câu sai', text: 'Câu làm sai trong các buổi tự vào đây. Làm lại tới khi đúng để nhớ lâu.', mood: 'think', on: true },
 
-    { page: 'lesson', at: 'lesson-prog', title: 'Tiến trình phần học', text: 'Mỗi ô là một hoạt động: xanh là đúng, hồng là sai. Mỗi phần có 5 tim, sai mất 1 tim.', mood: 'think', on: true },
+    { page: 'lesson', at: 'lesson-prog', title: 'Tiến trình phần học', text: 'Mỗi ô là một hoạt động: xanh là đúng, hồng là sai. Phần dài thì chỉ hiện các số quanh hoạt động đang làm, bấm … để xem số trước hoặc sau. Mỗi phần có 5 tim, sai mất 1 tim.', mood: 'think', on: true },
     { page: 'lesson', at: 'lesson-nav', title: 'Danh sách buổi và phần', text: 'Bấm để chuyển phần. Mình gợi ý làm lần lượt, đúng từ {pct}% rồi sang phần sau. Muốn làm trước thì cứ bấm vào phần đó, mình hỏi một câu rồi mở cho bạn.', mood: 'ok', on: true },
     { page: 'lesson', at: 'lesson-notes', title: 'Sổ tay của buổi', text: 'Từ mới, ngữ pháp và câu sai của buổi này gom ở đây để ôn lại.', mood: 'ok', on: true },
     { page: 'lesson', at: 'ask-mentor', title: 'Mới: Hỏi Mentor câu này', text: 'Đọc giải thích rồi vẫn chưa hiểu? Bấm nút này ngay trên câu: câu hỏi tự kèm buổi, câu và đáp án bạn chọn. Nhắn câu hỏi, hoặc xếp hàng gọi video với Mentor trong giờ Mentor sẵn sàng. Nút này cũng có ở đề Luyện tập, Luyện nhanh và màn xem lại sau khi nộp bài thi thử.', mood: 'combo', on: true },

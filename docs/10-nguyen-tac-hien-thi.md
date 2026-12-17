@@ -303,3 +303,14 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - **Nói rõ:** khôi phục thì báo một dòng; ô có nháp ghi nhỏ "Nháp đã lưu trên máy này". Không hỏi "Rời khỏi trang?" trừ khi không cất được nháp.
 - Đang dùng: Cổng Mentor (ghi chú, bài về nhà, trả lời phản hồi: `mqNdKeep`, `mqAnsGet` trong `src/admin/admin.js`), trang quản trị (`admStash`), trình soạn (nháp riêng sẵn có).
 
+
+
+
+## 26. Dãy số hoạt động dài: gọn một dòng, trượt theo số đang làm (17/12/2026, anh: "số trang nhiều thì ẩn bớt, bấm gần tới thì hiện tuần tự, ẩn cái đã qua, gọn trên 1 dòng")
+
+- **Khi nào:** dãy ô số đi tuần tự (ô hoạt động trong buổi học, phần dài 20–40 hoạt động) không được xuống hai dòng. Thành phần chung: `A.sqFit` (`src/js/util.js`); khung `[data-sqfit]`, ô số `[data-sqi]` (ô đang làm `aria-current="step"`), hai nút "…" `[data-sqmv]`.
+- **Cách hiện:** đo bề ngang thật (máy tính, điện thoại, sidebar thu/mở, kéo rộng) rồi chỉ hiện số số vừa MỘT dòng. Số đang làm luôn thấy; còn cách mép 2 số (dãy hẹp: 1 số) thì trượt từng số: hiện số kế, ẩn số đã qua. Ở đầu hoặc cuối dãy chỉ còn một nút "…"; "…" không bao giờ chỉ che đúng một số (hiện thẳng số đó).
+- **Nút "…":** lật sang nhóm số trước / sau để xem, có `title` ghi số mục bị che. Vẽ lại trang mà số đang làm không đổi thì giữ chỗ đang xem; số đang làm đổi (hoặc nằm ngoài chỗ đang xem) thì kéo về quanh số đó. Bấm bằng bàn phím không mất ô chọn.
+- **Vẫn thấy cả phần:** khi có số bị ẩn, dải màu mảnh `.sq-strip` bên dưới hiện đủ mọi hoạt động (xanh đúng, hồng sai, đỏ đang làm); trình đọc màn hình nghe "Đang hiện hoạt động a–b trong n. Đúng x, sai y, chưa làm z" (chữ `sqShown`, `sqTally` trong Chữ trên app).
+- **Không áp dụng:** bảng số câu trong đề thi thử / luyện tập (`A.rl.nav`): đó là bảng soát bài trước khi nộp, học viên cần thấy cùng lúc mọi câu chưa làm / đã đánh dấu, nên giữ hiện đủ (số nhỏ 30px, đề dài nhất xuống 2 dòng). Danh sách hoạt động trong trình soạn là danh sách dọc, không phải dãy số.
+

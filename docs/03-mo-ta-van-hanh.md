@@ -263,6 +263,10 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 - Nút mang `data-pgr="id|trang"` (không dùng `data-pg`, tên đó của nút chạy tour admin). Bắt ở `src/js/app.js` (click chung) và listener click đầu tiên của `src/admin/admin.js`. Danh sách mới: gọi `A.pager`, đặt `data-pgl="id"` lên vỏ, chèn `.html` dưới danh sách; id duy nhất trên trang.
 - Khi có máy chủ: danh sách dữ liệu thật (lượt gặp, tin nhắn, phản ánh, đơn) nên lấy theo trang từ máy chủ; xem docs/04.
 
+### Dãy số gọn một dòng (A.sqFit, 17/12/2026)
+
+- Gọi `A.sqFit(root)` sau mỗi lần vẽ (lesson.js `draw()`), `A.sqFit(root, ±1)` khi bấm nút `data-sqmv`. Vị trí cửa sổ nhớ theo khóa `data-sqfit` (buổi:phần) trong bộ nhớ trang. Chỉ một ResizeObserver, theo dõi khung đang hiện. Đo bằng `offsetWidth`/`clientWidth` (cùng hệ px trang nên không cần chia `A.zf()`).
+
 ### Cỡ hiển thị trên máy tính (CSS zoom)
 
 - Trình duyệt đã tự thu nhỏ (người dùng bấm Ctrl − hoặc máy để tỉ lệ màn hình nhỏ) thì app bớt phần thu 90% của mình để chữ không quá nhỏ; chữ nhỏ nhất 12px. Nguyên tắc chi tiết: [10 Nguyên tắc hiển thị](10-nguyen-tac-hien-thi.md). Trước mỗi lần đẩy giao diện lớn, audit theo [09 Quy trình audit giao diện](09-quy-trinh-audit-giao-dien.md).
