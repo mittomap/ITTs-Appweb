@@ -99,7 +99,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       await p.goto(BASE + '#/hoi-mentor'); await p.waitForTimeout(500);
       const go = await p.locator('.mq-rc-go').count();
       if (go) { await p.locator('.mq-rc-go').first().click(); await p.waitForTimeout(600); if (await p.locator('.dlg-back [data-dlg="1"]').count()) { await p.click('.dlg-back [data-dlg="1"]'); await p.waitForTimeout(400); } }
-      const inQ = await p.locator('[data-mq-pos]').count();
+      const inQ = await p.locator('.mq-mywait [data-mq-ahead]').count();
       check(go && inQ, `${vp.width}px Hỏi Mentor: nút Xếp hàng phòng này (${go}) đưa vào hàng chờ (${inQ})`);
     }
     /* Hỏi Mentor qua Zoom (src/js/mentorq.js): xếp hàng, Mentor mời, thanh báo đến lượt ở trang khác, vào phòng, đồng hồ lượt */
@@ -110,7 +110,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       /* Máy kiểm thử không có mic: hộp nhắc mic hiện, bấm Vẫn xếp hàng */
       const devDlg = await p.locator('.dlg-back [data-dlg="1"]').count(); if (devDlg) { await p.click('.dlg-back [data-dlg="1"]'); await p.waitForTimeout(400); }
       const devCard = await p.locator('[data-tour-at="mq-dev"]').count();
-      const pos = await p.locator('[data-mq-pos]').count();
+      const pos = await p.locator('.mq-mywait [data-mq-ahead]').count();
       for (let i = 0; i < 8 && !(await p.locator('[data-mqa="enter"]').count()); i++) { await p.click('[data-mqa="demoNext"]'); await p.waitForTimeout(400); }
       await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(1300);
       /* Ở trang khác: hộp báo lớn, tiêu đề tab nháy; ẩn hộp thì còn thanh báo nhỏ; bấm Vào phòng thì về trang Hỏi Mentor và vào phòng luôn */
@@ -366,12 +366,23 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.evaluate(() => scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(1400);
     const pos = () => p.evaluate(() => { const d = document.querySelector('.mq-dock'), m = document.querySelector('.mqs-main'); if (!d) return null; const x = d.getBoundingClientRect(); return { pos: getComputedStyle(d).position, l: Math.round(x.left), t: Math.round(x.top), r: Math.round(x.right), b: Math.round(x.bottom), w: innerWidth, h: innerHeight, y: Math.round(scrollY), mt: Math.round(m.getBoundingClientRect().top) }; });
     const r = await pos(); await p.waitForTimeout(3200); const r2 = await pos();
-    const sized = r && r.pos === 'fixed' && r.l >= 0 && r.t >= 0 && r.r <= r.w && r.b <= r.h && r.r - r.l > 60 && r.r - r.l <= (r.w > 900 ? 360 : r.w * 0.5) && r.b - r.t <= r.h * 0.36;
+    const side = await p.evaluate(() => { const x = document.querySelector('.mqs-side'); return x && innerWidth > 900 ? Math.round(x.getBoundingClientRect().left) : 0; });
+    /* Mặc định (anh 17/12/2026): máy tính rộng tới mép trái cột phải, điện thoại khoảng 62% bề ngang; khung nằm trọn trong màn */
+    const sized = r && r.pos === 'fixed' && r.l >= 0 && r.t >= 0 && r.r <= r.w && r.b <= r.h && (r.w > 900 ? (!side || Math.abs(r.l - side) <= 24 || r.b - r.t >= r.h * 0.79) : r.r - r.l >= r.w * 0.5 && r.r - r.l <= r.w * 0.66);
+    /* Kéo nút đổi cỡ sang trái thì to ra, kéo nút di chuyển thì khung đi theo; tải lại trang vẫn nhớ */
+    let drag = null;
+    if (r) { const sz = await p.locator('.mq-dock-bar [data-dk="size"]').boundingBox(), mv = await p.locator('.mq-dock-bar [data-dk="move"]').boundingBox();
+      if (sz && mv) { await p.mouse.move(sz.x + sz.width / 2, sz.y + sz.height / 2); await p.mouse.down(); await p.mouse.move(sz.x - 60, sz.y - 10, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(200);
+        const r3 = await pos(); const mv2 = await p.locator('.mq-dock-bar [data-dk="move"]').boundingBox(); await p.mouse.move(mv2.x + mv2.width / 2, mv2.y + mv2.height / 2); await p.mouse.down(); await p.mouse.move(mv2.x - 40, mv2.y - 30, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(200);
+        const r4 = await pos(), saved = await p.evaluate(() => JSON.parse(localStorage.getItem('itts-mq-dock') || '{}'));
+        drag = { bigger: r3 && (r3.r - r3.l > r.r - r.l + 20 || r3.t <= 60), moved: r4 && r4.r < r3.r - 20 && r4.b < r3.b - 10, saved: !!(saved.w && saved.r != null) };
+        await p.evaluate(() => localStorage.removeItem('itts-mq-dock')); } }
+    const dragOk = drag && drag.bigger && drag.moved && drag.saved;
     const still = r2 && r2.y === r.y && Math.abs(r2.mt - r.mt) <= 1;
     let back = false, up = false;
     if (r) { await p.click('.mq-dock'); await p.waitForTimeout(3000); back = await p.evaluate(() => !document.querySelector('.mq-dock') && !!document.querySelector('#mq-zslot>.mqh-zhost')); }
     if (back) { await p.evaluate(() => scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(800); const d1 = await p.evaluate(() => !!document.querySelector('.mq-dock')); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(800); up = d1 && await p.evaluate(() => !document.querySelector('.mq-dock') && !document.body.style.paddingBottom); }
-    check(hosted && !top0 && sized && still && back && up, `${vp.width}px Cổng Mentor › Điều hành buổi: cuộn xa thì video nổi góc dưới phải (cỡ vừa, trang không nhảy khi làm mới), bấm hoặc cuộn lên thì về khung (${JSON.stringify({ hosted, top0, r, r2, back, up })})`);
+    check(hosted && !top0 && sized && still && dragOk && back && up, `${vp.width}px Cổng Mentor › Điều hành buổi: cuộn xa thì video nổi góc dưới phải (mặc định rộng tới cột phải, trang không nhảy khi làm mới), kéo đổi cỡ và di chuyển được, bấm hoặc cuộn lên thì về khung (${JSON.stringify({ hosted, top0, side, r, r2, drag, back, up })})`);
     await p.close();
   }
   /* Tiện ích chặn quảng cáo (docs/10 mục 15; lỗi 16/12/2026: AdBlock, uBlock ẩn mọi class/id ad-..., mất nút Đăng nhập, trang trắng).

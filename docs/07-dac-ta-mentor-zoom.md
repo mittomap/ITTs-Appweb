@@ -51,7 +51,7 @@ Bản demo có thanh "Bản demo: thử các tình huống" (xem như trong gi�
 2e. **Tên Mentor = tên tài khoản Mentor đang trực** (16/12/2026). Không ai trực thì hiện tên phòng (tên trong admin, rồi tên cuộc họp Zoom).
 3. Mỗi học viên chỉ có 1 chỗ trong hàng. Hàng tối đa `maxQueue` người (0 = không giới hạn).
 4. Ai xếp trước vào trước (theo thời điểm xếp, máy chủ cấp, không theo giờ trình duyệt).
-5. Phòng trống: mentor bấm **Mời người kế tiếp** (hoặc `autoNext = true` thì máy chủ tự mời). Người được mời có `callSecs` giây để vào. Không vào thì gọi lại; quá `maxCalls` lần thì **bỏ lượt** (`skip`) và mời người sau. Học viên bị bỏ lượt được xếp lại từ cuối.
+5. Phòng trống: mentor bấm **Mời người kế tiếp** (hoặc `autoNext = true` thì máy chủ tự mời). Người được mời có `callSecs` giây để vào (mặc định 30 giây, anh đổi 17/12/2026). Không vào thì gọi lại; quá `maxCalls` lần thì **bỏ lượt** (`skip`) và mời người sau. Học viên bị bỏ lượt được xếp lại từ cuối.
 6. Mỗi lượt tối đa `turnMins` phút; còn `warnMins` phút thì báo học viên. Hết giờ thì lượt tự kết thúc (mentor có thể kết thúc sớm).
 7. Hết ca mà còn người chờ: câu hỏi của họ chuyển thành **câu hỏi bằng chữ**, mentor trả lời trong ca kế tiếp.
 8. Ngoài giờ: gửi câu hỏi bằng chữ. Mentor trả lời trong admin, học viên thấy trong app (có thông báo).

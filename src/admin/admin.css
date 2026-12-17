@@ -483,9 +483,14 @@ body.qtr-embed .qtr-content{padding:12px 14px 80px;max-width:none}
 .mqs-grid2{display:flex;gap:22px;align-items:flex-start;margin-top:16px}
 .mqs-main{flex:1 1 auto;min-width:0}
 /* Video treo theo khi cuộn (mqDock trong admin.js): thu nhỏ nổi góc phải dưới, bấm để về khung */
-#mq-zslot>.mqh-zhost.mq-dock{position:fixed;right:20px;bottom:20px;z-index:45;transform:scale(var(--dk,.5));transform-origin:100% 100%;border-radius:16px;overflow:hidden;background:#1E2028;box-shadow:0 18px 50px rgba(18,21,28,.35);cursor:pointer}
+#mq-zslot>.mqh-zhost.mq-dock{position:fixed;right:20px;bottom:20px;transition:none;z-index:45;transform:scale(var(--dk,.5));transform-origin:100% 100%;border-radius:16px;overflow:hidden;background:#1E2028;box-shadow:0 18px 50px rgba(18,21,28,.35);cursor:pointer}
 #mq-zslot:has(>.mq-dock){background:var(--bg,#F3F4F7)}
 @media (max-width:900px){#mq-zslot>.mqh-zhost.mq-dock{right:12px;bottom:12px}}
+.mq-dock-bar{position:fixed;z-index:46;display:flex;gap:4px;padding:4px;border-radius:12px;background:#1E2028;box-shadow:0 8px 24px rgba(18,21,28,.3)}
+.mq-dk-b{display:inline-flex;align-items:center;gap:6px;min-width:36px;height:36px;padding:0 10px;justify-content:center;border:0;border-radius:9px;background:transparent;color:#E9EAF0;font:inherit;font-size:13px;font-weight:600;cursor:pointer;touch-action:none}
+.mq-dk-b:hover,.mq-dk-b:focus-visible{background:rgba(255,255,255,.12);outline:none}
+.mq-dk-b.mv{cursor:grab}.mq-dk-b.sz{cursor:nwse-resize}
+@media (max-width:900px){.mq-dk-b{min-width:44px;height:44px}}
 .mqs-side{position:relative;flex:0 0 var(--mqsw,400px);width:var(--mqsw,400px);min-width:0;display:flex;flex-direction:column;gap:16px}
 .mqs-side .l-grip{left:-15px;right:auto}
 .mqs-min .mqs-side{flex-basis:14px;width:14px}

@@ -2917,6 +2917,15 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-rc-id{display:flex;flex-direction:column;min-width:0}
 .mq-rc-id b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mq-rc-id small{font-size:13px;color:var(--mute)}
+.mq-mywait{grid-column:1/-1}
+.mq-myin{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;padding:12px 16px}
+.mq-mi-t{flex:1;min-width:0;display:flex;flex-direction:column}.mq-mi-t small{color:var(--mute)}
+.mq-mi-left{text-align:right}.mq-mi-left small{display:block;font-size:12px;color:var(--mute);font-weight:600}.mq-mi-left b{font-size:20px;font-variant-numeric:tabular-nums}
+.mq-mw-h{display:flex;align-items:center;gap:12px}.mq-mw-h b{font-size:18px}
+.mq-mywait .mq-rc-m dd{font-size:20px;font-weight:700;margin:2px 0 0}
+@media (max-width:640px){.mq-mywait .mq-rc-m dd{font-size:16px}.mq-mw-h b{font-size:16px}}
+.mq-mw-tip{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:10px;background:var(--soft2);font-weight:500}
+.mq-mw-tip svg{flex:none;margin-top:2px}
 .mq-rc-m{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
 .mq-rc-m div{background:var(--soft2);border-radius:10px;padding:8px 10px;min-width:0}
 .mq-rc-m dt{font-size:12px;color:var(--mute);font-weight:600}

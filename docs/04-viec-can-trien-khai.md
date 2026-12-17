@@ -162,6 +162,9 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 - Rớt kết nối: bản chạy thử dựa vào nhịp trang (Mentor 40 giây, học viên báo `here`). Bản chính thức nên dùng webhook Zoom (participant_joined/left) làm nguồn chính, nhịp trang làm dự phòng.
 - Thẻ Hôm nay ở Điều hành buổi (16/12/2026) lấy các lượt đã xong trong ngày của phòng đang trực từ `list` + `hist` mà máy chủ trả về. Bản chính thức: máy chủ trả đủ lượt trong ngày của chính Mentor đó (kể cả khi đổi phòng giữa ca), và cho Mentor sửa ghi chú lượt cũ có kiểm quyền (chỉ người đã gặp hoặc quản trị).
 
+- **Ẩn ô gợi ý ứng dụng của Zoom (17/12/2026):** nhận theo câu chữ (tiếng Việt, tiếng Anh). Zoom đổi câu ở bản SDK mới thì sửa `TIP_RX` trong `src/js/mentorq.js`.
+- **Cài đặt Mentor đã lưu:** `callSecs` đổi mặc định 30 giây; nếu admin › Cài đặt Mentor đã lưu số khác thì số đã lưu vẫn được dùng.
+
 - **Video nổi góc màn khi cuộn (17/12/2026):** mới kiểm bằng Zoom giả lập. Khi có Zoom thật, thử trong lúc khung đang nổi: bảng Người tham gia › Thừa nhận, Trò chuyện, Cài đặt của Zoom có bị thu nhỏ hay bị cắt không (khung nổi dùng `transform:scale` + `overflow:hidden`); nếu bị, tự cho khung về chỗ cũ khi mở bảng. Nút trên thanh công cụ Zoom trong khung nổi nhỏ, trên điện thoại nên bấm khung để về rồi mới thao tác.
 
 - **Màn gọi video Điều hành buổi (16/12/2026):** khi nối Zoom thật, kiểm tra khung Zoom nhúng (`#mq-zslot`) phủ kín màn chờ `.mqh-zcall` (màn chờ nằm dưới, `z-index` 0) ở cả máy tính và điện thoại; phía học viên kiểm tra `.mq-zheld` (đang kết nối, đang chờ cho vào) hiện ảnh tròn có vòng sóng. Chưa có trạng thái riêng cho "camera học viên tắt" hay "học viên rời phòng" trong khung: hiện do Zoom tự hiện.

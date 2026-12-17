@@ -38,7 +38,7 @@
     odds: { wScore: 55, wProgress: 20, wHabit: 10, wTime: 15, minTests: 2, recent: 6, lv1: 40, lv2: 70, lv3: 90 }
   };
   /* Cỡ hiển thị: uiZoom = cỡ trên máy tính (%), 90 = như trình duyệt thu nhỏ 90%, app thoáng hơn. Điện thoại, máy tính bảng dọc (dưới 1024px) luôn 100% để chữ không quá nhỏ. Áp ở A.applyUiZoom (util.js) */
-  A.DISPLAY = { uiZoom: 90, greetPhone: false, perPage: 10, perPageAdmin: 15, toastSecs: 4, toastLongSecs: 10 }; /* toastSecs, toastLongSecs: số giây hiện thông báo nổi thường / quan trọng (A.toast, docs/10 mục 21) */ /* perPage, perPageAdmin: số mục mỗi trang của danh sách dài ở app học viên / trang quản trị và Cổng Mentor (A.pager) */ /* greetPhone: trên điện thoại (dưới 600px) bé có tự hiện lời chào khi mở trang không; tắt thì chỉ hiện lời nhắn khi người học vừa làm gì đó (đúng, combo...) */
+  A.DISPLAY = { uiZoom: 90, greetPhone: false, perPage: 10, perPageAdmin: 15, toastSecs: 4, toastLongSecs: 10 }; /* toastSecs, toastLongSecs: số giây hiện thông báo nổi thường / quan trọng (A.toast, docs/10 mục 22) */ /* perPage, perPageAdmin: số mục mỗi trang của danh sách dài ở app học viên / trang quản trị và Cổng Mentor (A.pager) */ /* greetPhone: trên điện thoại (dưới 600px) bé có tự hiện lời chào khi mở trang không; tắt thì chỉ hiện lời nhắn khi người học vừa làm gì đó (đúng, combo...) */
   /* Thanh toán: tài khoản nhận tiền và các cách thanh toán. id của cách thanh toán là mã hệ thống (bank, momo, zalopay, vnpay), không đổi */
   /* Ngân hàng, số tài khoản, chủ tài khoản: trung tâm chưa công bố công khai, để trống cho admin điền (app báo "đang cập nhật" và chỉ hotline) */
   A.PAYMENT = {
@@ -182,6 +182,7 @@
     ['fSave', 'Nút lưu khi sửa', 'Lưu câu hỏi'],
     ['fCancel', 'Nút hủy', 'Hủy'],
     ['fJoin', 'Nút xếp hàng', 'Xếp hàng'],
+    ['fJoinAny', 'Nút xếp hàng: phần sau dấu chấm khi chưa chọn phòng riêng', 'phòng ngẫu nhiên'],
     ['fAsk', 'Nút nhắn câu hỏi cho Mentor', 'Gửi câu hỏi'],
     ['eSkill', 'Lỗi: chưa chọn kỹ năng', 'Chọn bạn cần hỏi về kỹ năng nào.'],
     ['eText', 'Lỗi: câu hỏi quá ngắn', 'Viết câu hỏi rõ hơn một chút (ít nhất 10 ký tự) để Mentor chuẩn bị trước.'],
@@ -189,7 +190,7 @@
     ['tSaved', 'Báo: đã lưu câu hỏi trong hàng', 'Đã lưu câu hỏi, vị trí trong hàng giữ nguyên'],
     ['tAsked', 'Báo: đã nhắn hỏi · {next}', 'Đã gửi câu hỏi. Mentor trả lời {next}'],
     ['tSent', 'Báo: đã gửi từ hộp hỏi nhanh', 'Đã gửi câu hỏi cho Mentor. Câu trả lời hiện ở trang Hỏi Mentor'],
-    ['tQueued', 'Báo: đã xếp hàng', 'Đã xếp hàng. Bạn cứ học tiếp, đến lượt app sẽ báo'],
+    ['tQueued', 'Báo: đã xếp hàng', 'Đã xếp hàng. Đến lượt, app sẽ gọi bạn'],
     ['tBig', 'Báo: tệp quá lớn · {s}', 'Tệp trên 10 MB chưa đính kèm được: {s}'],
     ['nDone', 'Sau lượt: xong lượt · {room}, {time}', 'Xong lượt ở {room} lúc {time}.'],
     ['nDoneSes', 'Sau lượt: đã trừ buổi hôm nay', 'Đã dùng buổi Mentor của hôm nay, các lượt sau trong ngày không trừ thêm.'],
@@ -221,11 +222,25 @@
     ['nNoCall', 'Lỡ lượt: gọi không vào · {n} lần', 'Mentor đã gọi {n} lần mà bạn chưa vào phòng, nên lượt đã chuyển cho người kế tiếp. Khi sẵn sàng, bạn xếp hàng lại nhé.'],
     ['nSkip', 'Lỡ lượt: Mentor bỏ lượt', 'Mentor đã bỏ lượt này khỏi hàng chờ. Khi sẵn sàng, bạn xếp hàng lại nhé.'],
     ['nClosed', 'Hết ca trước khi tới lượt', 'Hết giờ gặp Mentor trước khi tới lượt bạn. Câu hỏi đã chuyển thành tin nhắn hỏi Mentor, Mentor trả lời {next} (xem bên dưới).'],
+    ['wlTitle', 'Đã xếp hàng: tiêu đề thẻ Phòng Mentor lúc này', 'Bạn đã xếp hàng'],
+    ['wlAhead', 'Đã xếp hàng: nhãn ô số lượt trước mình', 'Còn trước bạn'],
+    ['wlAheadV', 'Đã xếp hàng: số lượt trước mình · {n}', '{n} lượt'],
+    ['wlAhead0', 'Đã xếp hàng: khi mình là người kế tiếp', 'Không còn ai'],
+    ['wlEta', 'Đã xếp hàng: nhãn ô thời gian dự kiến', 'Dự kiến'],
+    ['wlEtaV', 'Đã xếp hàng: thời gian dự kiến · {n} phút', 'Khoảng {n} phút'],
+    ['wlEta0', 'Đã xếp hàng: sắp tới lượt', 'Sắp tới lượt'],
+    ['wlTip', 'Đã xếp hàng: lời dặn chờ', 'Bạn cứ để nguyên trang này, mở tab khác làm việc khác. Đến lượt, hệ thống sẽ gọi bạn. Nhớ bật loa nhé.'],
+    ['wlTipM', 'Đã xếp hàng: lời dặn chờ trên điện thoại', 'Bạn giữ màn hình sáng và để app mở. Đến lượt, hệ thống sẽ gọi bạn. Nhớ bật loa nhé.'],
+    ['wiTitle', 'Đang trong phòng: dòng trạng thái thay thẻ phòng', 'Bạn đang trong phòng'],
+    ['wiWith', 'Đang trong phòng / đang được gọi: gặp ai, phòng nào · {who}, {room}', 'Gặp {who} · {room}'],
+    ['wiLeft', 'Đang trong phòng: nhãn thời gian còn lại', 'Còn lại'],
+    ['wcTitle', 'Đang được gọi: dòng trạng thái thay thẻ phòng', 'Đến lượt bạn'],
+    ['wcTag', 'Đang được gọi: nhãn nhắc bấm vào phòng', 'Bấm Vào phòng'],
     ['wPos', 'Đang chờ: chữ trên số thứ tự', 'Bạn đứng thứ'],
     ['wEst', 'Đang chờ: giờ dự kiến · {time}, {n} phút', 'Dự kiến vào phòng khoảng {time}, còn chừng {n} phút'],
     ['wSoon', 'Đang chờ: sắp tới lượt', 'Sắp tới lượt bạn'],
     ['wBack', 'Đang chờ lại sau khi Mentor mất kết nối giữa lượt', 'Bạn được giữ chỗ đầu hàng và giữ nguyên thời gian còn lại của lượt trước.'],
-    ['wHow', 'Đang chờ: cách báo đến lượt · {s} giây, {n} lần', 'Bạn cứ học tiếp ở trang khác. Đến lượt, app hiện hộp báo lớn trên mọi trang, đổ chuông và nháy tiêu đề tab. Bạn có {s} giây để bấm Vào phòng, Mentor gọi tối đa {n} lần.'],
+    ['wHow', 'Đang chờ: cách báo đến lượt · {s} giây, {n} lần', 'Đến lượt, app hiện hộp báo lớn, đổ chuông và nháy tiêu đề tab. Bạn có {s} giây để bấm Vào phòng, Mentor gọi tối đa {n} lần.'],
     ['wLate', 'Đang chờ: có thể hết ca · {time}', 'Có thể hết giờ gặp Mentor ({time}) trước khi tới lượt bạn. Khi đó câu hỏi tự chuyển thành tin nhắn hỏi Mentor, Mentor trả lời {next}.'],
     ['wRoom', 'Đang chờ: phòng đã chọn · {room}', 'Phòng: {room}'],
     ['wMoved', 'Đang chờ: đã đổi phòng', 'đã đổi phòng một lần'],
@@ -262,6 +277,11 @@
     ['mpGoing', 'Cổng Mentor, màn đăng nhập: chữ trên nút tên vừa bấm', 'Đang vào phòng…'],
     ['mpOnDuty', 'Cổng Mentor, màn đăng nhập: nhãn tên đang trực ở máy khác', 'đang trực'],
     ['mpFull', 'Cổng Mentor, màn đăng nhập: báo khi mọi phòng đã có Mentor trực', 'Tất cả các phòng đã đủ người trực. Nút sẽ tự sáng lại khi có phòng trống.'],
+    ['mqDockMoveS', 'Cổng Mentor, Điều hành buổi: chữ ngắn trên nút kéo để di chuyển khung video nổi', 'Di chuyển'],
+    ['mqDockSizeS', 'Cổng Mentor, Điều hành buổi: chữ ngắn trên nút kéo để đổi cỡ khung video nổi', 'Đổi cỡ'],
+    ['mqDockBackS', 'Cổng Mentor, Điều hành buổi: nút trên thanh của khung video nổi, về khung video', 'Về khung'],
+    ['mqDockMove', 'Cổng Mentor, Điều hành buổi: gợi ý nút kéo để di chuyển khung video nổi', 'Kéo để di chuyển khung video'],
+    ['mqDockSize', 'Cổng Mentor, Điều hành buổi: gợi ý nút kéo để đổi cỡ khung video nổi', 'Kéo để phóng to, thu nhỏ khung video'],
     ['mqDockBack', 'Cổng Mentor, Điều hành buổi: gợi ý trên khung video nhỏ ở góc khi cuộn xa', 'Bấm để về khung video'],
     ['mpFullShort', 'Cổng Mentor, Điều hành buổi: báo ngắn khi mọi phòng đã có Mentor trực', 'Tất cả các phòng đã đủ người trực. Bạn thử lại sau nhé.'],
     ['mpCodeOr', 'Cổng Mentor, màn đăng nhập: dòng ngăn trước ô mã (khi có Mentor vào không cần mã)', 'Hoặc đăng nhập bằng mã'],
@@ -472,7 +492,7 @@
     turnMins: 5,
     lastMins: 5, /* nhận lượt cuối: người mới chỉ vào hàng chờ khi còn kịp bắt đầu lượt trước giờ hết khung trực ít nhất ngần này phút */
     warnMins: 1,
-    callSecs: 60,
+    callSecs: 30, /* anh đổi 17/12/2026: mỗi lần gọi chờ 30 giây */
     breakSecs: 30, /* Tạm nghỉ giữa các lượt (giây). Hết giờ app tự mời người kế tiếp (anh chốt 16/12/2026) */
     maxCalls: 2,
     maxQueue: 20,
@@ -640,7 +660,7 @@
     { page: 'titles', at: 'titles-wear', title: 'Danh hiệu đang đeo', text: 'Danh hiệu bạn chọn hiện cạnh tên ở Hồ sơ và Trang chủ. Bấm một danh hiệu đã đạt để đổi.', mood: 'win', on: true },
     { page: 'titles', at: 'titles-grid', title: 'Mở thêm danh hiệu', text: 'Mỗi thẻ ghi cách mở và còn bao nhiêu nữa. Xong buổi, xong khóa hay đạt điểm thi thử là có quà!', mood: 'combo', on: true },
     { page: 'mentor', at: 'mq-status', title: 'Gói Mentor của bạn', text: 'Đầu trang là gói Mentor bạn đang có: còn bao nhiêu ngày, hoặc còn mấy buổi. Cần thêm thì bấm Mua thêm.', mood: 'hi', on: true },
-    { page: 'mentor', at: 'mq-rooms', title: 'Phòng Mentor lúc này', text: 'Khung này cho biết Mentor đang sẵn sàng hay ngoài giờ gặp Mentor. Mỗi thẻ là một phòng, ảnh Mentor ở góc phải (ảnh xám là phòng Mentor chưa vào), kèm giờ chờ dự kiến và nút Xếp hàng phòng này. Thẻ cũng cho biết Mentor nào đang ở phòng, bao nhiêu người chọn phòng đó và phải chờ khoảng bao lâu. Phòng chỉ mở khi có Mentor trực, kể cả ngoài khung giờ. Chọn Mentor nào rảnh trước để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp. Đang chờ thì đổi phòng được một lần.', mood: 'think', on: true },
+    { page: 'mentor', at: 'mq-rooms', title: 'Phòng Mentor lúc này', text: 'Khung này cho biết Mentor đang sẵn sàng hay ngoài giờ gặp Mentor. Mỗi thẻ là một phòng, ảnh Mentor ở góc phải (ảnh xám là phòng Mentor chưa vào), kèm giờ chờ dự kiến và nút Xếp hàng phòng này. Thẻ cũng cho biết Mentor nào đang ở phòng, bao nhiêu người chọn phòng đó và phải chờ khoảng bao lâu. Phòng chỉ mở khi có Mentor trực, kể cả ngoài khung giờ. Chọn Mentor nào rảnh trước để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp. Đang chờ thì đổi phòng được một lần. Xếp hàng xong, khung này đổi thành số lượt còn trước bạn và thời gian dự kiến: cứ để trang mở, làm việc khác ở tab khác, đến lượt app sẽ gọi.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Chọn phòng rồi bấm Xếp hàng. Muốn Mentor chuẩn bị trước thì bấm Ghi trước câu hỏi, đính kèm bài nếu cần (không bắt buộc, vào phòng hỏi trực tiếp cũng được). Bạn cứ học tiếp, đến lượt app hiện hộp báo lớn ở mọi trang, đổ chuông và nháy tab để bạn vào phòng. Chưa có Mentor trực thì bấm Nhắn câu hỏi để mở ô viết và gửi cho Mentor.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-dev', title: 'Cho phép mic, camera trước', text: 'Bấm Cho phép để app dùng mic, camera và báo khi tới lượt (bấm Xếp hàng app cũng tự hỏi). Đủ quyền thì chỉ còn một dòng tick xanh. Bị chặn thì làm theo hướng dẫn hiện ngay ở dòng đó.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-asks', title: 'Câu hỏi và câu trả lời', text: 'Tin nhắn hỏi Mentor và câu trả lời của Mentor nằm ở đây, cùng các lượt bạn đã gặp Mentor. Chưa được trả lời thì bạn còn Sửa, Bổ sung hoặc Rút lại; đã trả lời mà còn vướng thì bấm Hỏi thêm.', mood: 'ok', on: true }

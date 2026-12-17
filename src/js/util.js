@@ -122,6 +122,8 @@ window.App = window.App || {};
     prev: (s = 18) => svg('<path d="M15 18l-6-6 6-6"/>', s),
     grid: (s = 20) => svg('<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/>', s),
     cart: (s = 18) => svg('<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 8H6.2"/>', s),
+    move: (s = 18) => svg('<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>', s),
+    resize: (s = 18) => svg('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>', s),
     timer: (s = 18) => svg('<circle cx="12" cy="14" r="8"/><path d="M12 10v4l2.5 2M9 2h6M12 2v4M19 7l1.5-1.5"/>', s),
     clock: (s = 18) => svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', s),
     ear: (s) => svg('<path d="M6 8.5a6 6 0 1 1 12 0c0 3.5-3 4.5-3 7.5a3 3 0 0 1-6 0"/><path d="M9 9a3 3 0 0 1 6 0"/>', s),
@@ -272,7 +274,7 @@ window.App = window.App || {};
     const type = TST_IC[o.type] ? o.type : o.long ? 'warn' : /^(Đã|Xong|Hoàn thành|Cảm ơn)/.test(msg) ? 'ok' : 'info';
     /* Mức giữ chỗ khi phải bỏ bớt: lỗi > cảnh báo > tin quan trọng > thường */
     const rank = TST_RANK[type] + (o.sticky || o.long ? 0.5 : 0) + (type === 'err' || type === 'warn' ? 1 : 0);
-    const ms = o.sticky ? 0 : +o.ms || (o.long ? Math.max(3, +D.toastLongSecs || 10) * 1000 : Math.min(12000, Math.max(Math.max(2, +D.toastSecs || 4) * 1000, msg.length * 60)) * (type === 'err' ? 1.5 : 1));
+    const ms = o.sticky ? 0 : +o.ms || (o.long ? Math.min(60, Math.max(2, +D.toastLongSecs || 10)) * 1000 : Math.max(Math.min(30, Math.max(2, +D.toastSecs || 4)) * 1000, Math.min(12000, msg.length * 60)) * (type === 'err' ? 1.5 : 1));
     const h = tstHost(), key = o.key || msg;
     tstPlace(h);
     [...h.children].forEach((x) => { if (x._key === key) x._close(true); });

@@ -216,7 +216,7 @@
       api: 'Máy chủ chạy thử: địa chỉ Apps Script (đuôi /exec), đã điền sẵn link Sheet đăng ký. Để trống thì dùng lại link này; gõ "demo" để chạy bản demo trong trình duyệt. Máy chủ chưa có mã Hỏi Mentor thì app tự chạy như bản demo', zoomVer: 'Phiên bản Zoom Meeting SDK (vd. 6.10.5)', zoomW: 'Khung video Zoom rộng tối đa (px, vd. 640). Khung chính là người kia, hình của mình là ô nhỏ', zoomTrim: 'Thanh công cụ Zoom gọn: chỉ giữ nút mic và camera, ẩn chia sẻ màn hình, chat, phụ đề, phản ứng, ghi hình, AI và các nút đổi bố cục', hvVoice: 'Giọng câu gọi học viên ("Đến lượt bạn rồi. Mời bạn sẵn sàng."). Câu gọi Mentor chọn Thầy/Cô và giọng trên thẻ từng Mentor ở Tài khoản Mentor', autoAV: 'Tự bật, tắt mic và camera: Mentor tự tắt khi phòng không có học viên, tự bật khi có học viên được gọi hoặc vào phòng; học viên vào phòng là tự bật', turnMins: 'Thời lượng mỗi lượt (phút)', lastMins: 'Nhận lượt cuối: chỉ nhận thêm người vào hàng chờ khi còn kịp bắt đầu lượt trước giờ hết khung trực ít nhất ngần này phút (mặc định bằng thời lượng một lượt)', warnMins: 'Báo sắp hết lượt trước (phút)',
       callSecs: 'Thời gian chờ học viên bấm Vào phòng (giây)', breakSecs: 'Tạm nghỉ giữa các lượt (giây), hết giờ app tự mời người kế tiếp', maxCalls: 'Số lần gọi, quá thì chuyển người kế tiếp', maxQueue: 'Số người tối đa trong hàng chờ (0 = không giới hạn)', callSound: 'Câu ghi âm gọi thầy khi có học viên chờ', turnSound: 'Câu ghi âm báo học viên khi tới lượt', lastSound: 'Câu ghi âm báo học viên ở lần gọi cuối', histPer: 'Trang Hỏi Mentor: số mục mỗi trang ở Câu hỏi và các lượt của bạn', freeAsks: 'Số tin nhắn hỏi Mentor dùng thử cho học viên chưa có gói Mentor trả phí, tính cả câu Hỏi thêm (0 = không cho)', validMonths: 'Buổi Mentor (kể cả buổi quà Trọn bộ) dùng trong bao nhiêu tháng kể từ ngày mua', text: 'Chữ trên trang Hỏi Mentor', qBtn: 'Chữ trên nút hỏi trong bài học', qPh: 'Gợi ý trong ô hỏi nhanh từ bài học', qBuy: 'Lời mời mua gói trong ô hỏi nhanh (học viên chưa có gói)', autoNext: 'Tự mời người kế tiếp khi phòng trống (tắt = mentor bấm mời)', autoAdmit: 'Tự cho học viên đang tới lượt vào phòng (chỉ khi tên trong Zoom có đúng mã lượt; người khác không bao giờ tự vào)', autoKick: 'Tự mời người lạ ra khỏi phòng Zoom (người không khớp học viên đang tới lượt, sau 20 giây; Mentor bấm Đúng học viên để giữ lại)', speak: 'Phát câu báo ghi âm (học viên khi tới lượt, Mentor khi có người chờ). Tắt thì chỉ có tiếng chuông', rateLabels: 'Đánh giá nhanh sau lượt: tên 5 mức (1 đến 5)', noteTags: 'Nhãn bấm nhanh khi Mentor ghi chú lượt', noteTpl: 'Mẫu lời dặn: Mentor bấm để chèn nhanh vào lời dặn gửi học viên', docLib: 'Thư viện tài liệu: Mentor chọn nhanh để gửi học viên sau lượt', issueKinds: 'Loại sự cố Mentor chọn khi báo quản trị', portalUrl: 'Link Cổng Mentor (gửi cho Mentor cùng mã đăng nhập)',
       id: 'Mã (không đổi)', name: 'Tên', img: 'Ảnh ở góc thẻ phòng (trang Hỏi Mentor)', on: 'Đang dùng', offText: 'Lời giải thích ngoài giờ trực', askPh: 'Gợi ý trong ô câu hỏi' },
-    DISPLAY: { uiZoom: 'Cỡ chữ và khoảng cách trên máy tính (%) · 90 = gọn như khi thu nhỏ trình duyệt 90%, 100 = cỡ gốc, chọn từ 70 đến 110', greetPhone: 'Điện thoại: bạn đồng hành tự hiện lời chào khi mở trang · tắt thì lời chào không che nội dung, bé chỉ nói khi người học vừa làm bài' , perPage: 'Số mục mỗi trang ở danh sách dài của app học viên (lịch sử mua, sổ câu sai, sổ tay từ vựng…) · từ 3 đến 200', perPageAdmin: 'Số dòng mỗi trang ở bảng dài của trang quản trị và Cổng Mentor · từ 3 đến 200' , toastSecs: 'Thông báo nổi thường: số giây hiện tối thiểu (câu dài tự hiện lâu hơn, tối đa 12 giây)', toastLongSecs: 'Thông báo nổi quan trọng (vd. sắp hết lượt gặp Mentor, hàng chờ đã đủ người, Mentor gửi lời dặn): số giây hiện. Rê chuột hoặc chạm vào thì dừng đếm'},
+    DISPLAY: { uiZoom: 'Cỡ chữ và khoảng cách trên máy tính (%) · 90 = gọn như khi thu nhỏ trình duyệt 90%, 100 = cỡ gốc, chọn từ 70 đến 110', greetPhone: 'Điện thoại: bạn đồng hành tự hiện lời chào khi mở trang · tắt thì lời chào không che nội dung, bé chỉ nói khi người học vừa làm bài' , perPage: 'Số mục mỗi trang ở danh sách dài của app học viên (lịch sử mua, sổ câu sai, sổ tay từ vựng…) · từ 3 đến 200', perPageAdmin: 'Số dòng mỗi trang ở bảng dài của trang quản trị và Cổng Mentor · từ 3 đến 200', toastSecs: 'Thông báo nổi thường: hiện ít nhất bao nhiêu giây (câu dài tự hiện lâu hơn), từ 2 đến 30', toastLongSecs: 'Thông báo nổi quan trọng (sắp hết lượt Mentor, các phòng đã đủ Mentor, lỗi máy chủ, Mentor gửi lời dặn): hiện bao nhiêu giây. Rê chuột hoặc chạm vào thì dừng đếm, từ 2 đến 60' },
     CONSULT: { on: 'Đang dùng (tắt để ẩn lựa chọn tư vấn trong hộp Mua thêm)', title: 'Tên lựa chọn', sub: 'Dòng phụ dưới tên', intro: 'Lời mời phía trên ô họ tên, số điện thoại', notePh: 'Gợi ý trong ô câu hỏi', ok: 'Chữ trên nút gửi', doneTitle: 'Tiêu đề khi gửi xong', doneText: 'Lời báo khi gửi xong' },
     CONTACT: { company: 'Tên công ty', brand: 'Tên thương hiệu', hotline: 'Hotline', zalo: 'Zalo (số điện thoại)', email: 'Email', website: 'Website', facebook: 'Fanpage IELTS The Tutors', facebook2: 'Fanpage The Tutors Education', branches: 'Các cơ sở' },
     UI_TEXT: { wkTitle: 'Tiến độ › Điểm mạnh, yếu theo dạng câu: tiêu đề', wkHint: 'Tiến độ › Điểm mạnh, yếu: dòng giải thích, {n} = số câu gần nhất được tính, {min} = số câu tối thiểu', wkEmpty: 'Tiến độ › Điểm mạnh, yếu: khi chưa làm câu nào', wkCount: 'Tiến độ › Điểm mạnh, yếu: số câu dưới mỗi dạng, {r} đúng / {n} câu', wkFew: 'Tiến độ › Điểm mạnh, yếu: dạng chưa đủ câu, {n} = số câu đã làm', wkNone: 'Tiến độ › Điểm mạnh, yếu: dạng chưa làm câu nào', wkTip: 'Gợi ý dạng nên luyện (Luyện tập, Tiến độ), {dang} = tên dạng', wkMore: 'Luyện tập: chữ mở bảng điểm mạnh, yếu ở trang Tiến độ (cạnh dòng gợi ý)', wkTry: 'Gợi ý (Luyện tập, Tiến độ): khi chưa dạng nào đủ câu, {dang} = dạng nên thử', hwTitle: 'Bài Mentor giao: tiêu đề khối (Luyện tập, trang chủ)', hwItem: 'Bài Mentor giao: một bài, {dang} = dạng câu, {n} = số câu', hwDue: 'Bài Mentor giao: hạn, {ngay} = ngày', hwMsg: 'Bài Mentor giao: lời dặn kèm bài, {loi} = lời Mentor viết', hwGo: 'Bài Mentor giao: nút làm bài', hwDone: 'Bài Mentor giao: đã làm, {r}/{n} câu đúng', hwRedo: 'Bài Mentor giao: nút làm lại', hwBadge: 'Bài Mentor giao: chú thích số đỏ trên menu Luyện tập, {n} = số bài chưa làm', heroTitle: 'Tiêu đề lời chào', heroMine: 'Trang chủ: dòng khóa đang học, {khoa} = tên khóa', heroDays: 'Trang chủ: đoạn nối số ngày đến ngày thi, {n} = số ngày', heroSoon: 'Trang chủ: khi khóa đã mua chưa có bài trên app, {khoa} = tên khóa', heroSoonBtn: 'Trang chủ: nút khi khóa chưa có bài (mở trang khóa)', heroSoonSide: 'Thanh bên: dòng phụ khi khóa chưa có bài', heroExp: 'Trang chủ: khi khóa đã hết hạn, {khoa} = tên khóa', heroExpBtn: 'Trang chủ: nút gia hạn khi khóa hết hạn', heroNone: 'Trang chủ: khi học viên chưa mua khóa nào, {khoa} = khóa chính cho học thử', heroNoneBtn: 'Trang chủ: nút học thử, {n} = số buổi', heroNoneSide: 'Thanh bên: nhãn khi chưa mua khóa (học thử)', heroTrialDone: 'Trang chủ: chưa mua khóa và đã học thử xong', heroNoCourse: 'Trang chủ: chưa mua khóa, khóa chính chưa có bài học thử', heroPickBtn: 'Trang chủ: nút mở danh sách khóa', sideMine: 'Thanh bên: nhãn thẻ buổi học tiếp', sideMineC: 'Thanh bên: nhãn khi khóa chưa có bài hoặc hết hạn', grpMine: 'Luyện tập, Thi thử: nhãn nhóm đề của khóa đang học', topVstep: 'Luyện tập: nhãn nhỏ trên Luyện nhanh khi đang xem kỳ thi khác VSTEP', heroNote: 'Dòng giới thiệu dưới tiêu đề, {phut} = số phút một buổi của khóa đang học', lessonLoading: 'Màn chờ khi mở bài học của khóa chưa tải xong', lessonLoadFail: 'Báo khi chưa tải được bài học (mất mạng)', toastClose: 'Nút đóng (X) trên thông báo nổi: chữ chú thích khi rê chuột, trình đọc màn hình đọc', lessonLoadRetry: 'Nút thử lại khi chưa tải được bài học', modOwned: 'Trang Module: chữ thay giá khi đã sở hữu module', ownedNext: 'Thẻ khóa đã sở hữu: nhãn buổi học tiếp (đang học dở)', ownedStart: 'Thẻ khóa đã sở hữu: nhãn buổi đầu khi chưa học buổi nào', ownedAllDone: 'Thẻ khóa đã sở hữu: khi đã học xong mọi buổi', ownedDone: 'Thẻ khóa đã sở hữu: dòng tiến độ, {n} = buổi đã học xong, {tong} = tổng số buổi', modPaused: 'Trang Module: module đã mua nhưng chưa có khóa còn hạn', practiceMore: 'Trang Luyện tập: nút mở hết đề của một nhóm, {n} = số đề', practiceLess: 'Trang Luyện tập: nút thu gọn nhóm đề', bestLabel: 'Nhãn gói nên chọn (trang mua, gia hạn)', otherNote: 'Trang Khóa học: dòng dưới tiêu đề Khóa học khác (để trống = ẩn)', bundleBtn: 'Nút trên thẻ Trọn bộ (trang Khóa học)', cartEmptyTitle: 'Giỏ hàng trống: tiêu đề', cartEmptyText: 'Giỏ hàng trống: lời nhắn', swapNote: 'Chính sách đổi khóa (dưới danh sách gói ở trang thanh toán)', inBundle: 'Giỏ hàng: khóa đã nằm trong Trọn bộ cùng đơn', noRefund: 'Câu không hoàn tiền (gia hạn, nâng cấp)', upEarly: 'Nâng cấp trong Early bird: chữ ở dòng đơn hàng, {label} = nhãn', upEarlyCard: 'Nâng cấp trong Early bird: chữ dưới giá ở thẻ nâng cấp, {label} = nhãn', bundleInc: 'Trọn bộ: chữ trước danh sách khóa (trang thanh toán)', bundleTerm: 'Trọn bộ: dòng thời hạn, {thang} = số tháng', whyEarly: 'Lý do giảm: Early bird, {label} = nhãn, {con} = đồng hồ đếm ngược', whyPromo: 'Lý do giảm: mã giới thiệu, {ma} = mã, {tien} = số tiền giảm', whyPromoNone: 'Lý do giảm: mã không giảm thêm (đơn đã 0đ), {ma} = mã', whyLocked: 'Lý do giảm khi Early bird vừa hết mà đơn đã giữ giá, {label} = nhãn', holdExpired: 'Thanh toán: báo đơn hết thời gian giữ', bundleSwap: 'Giỏ hàng: báo khi chọn 2 Trọn bộ cùng kỳ thi, {kythi} = kỳ thi, {goi} = gói giữ lại' , pgPrev: 'Thanh chia trang (dưới danh sách dài, mọi trang): nút trang trước', pgNext: 'Thanh chia trang: nút trang sau', pgPage: 'Thanh chia trang: số trang, {p} = trang đang xem, {n} = số trang', pgRange: 'Thanh chia trang: đang xem mục nào, {a}–{b} = từ mục đến mục, {n} = tổng số mục', pgRangeOrders: 'Thanh chia trang ở Lịch sử mua (Hồ sơ): đếm theo đơn', pgPrevAria: 'Thanh chia trang: tên nút trang trước cho trình đọc màn hình', pgNextAria: 'Thanh chia trang: tên nút trang sau cho trình đọc màn hình', pgAria: 'Thanh chia trang: tên vùng cho trình đọc màn hình' },
@@ -1116,7 +1116,7 @@
     const timer = !cur ? `<div class="mqs-clock idle"><small>Lượt hiện tại</small><b>Chưa có ai</b></div>`
       : mqCurSt === 'conn' ? `<div class="mqs-clock call conn" role="status"><small>${esc(A.mq.tx('hConn', { name: cur.name }))}</small><b>${esc(A.mq.tx('hConnB'))}<span class="mqh-zc-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></b></div>`
       : mqCurSt === 'left' ? `<div class="mqs-clock pause" role="status"><small>${esc(A.mq.tx('hLeft', { name: cur.name }))}</small><b>${mqClock(left)}</b></div>`
-      : cur.status === 'call' ? `<div class="mqs-clock call"><small>Đang gọi ${esc(cur.name)} (lần ${cur.calls}/${+C.maxCalls || 2})</small><b><span data-mqcd="${cur.callAt}">${Math.max(0, Math.ceil(((+C.callSecs || 60) * 1000 - (now - cur.callAt)) / 1000))}</span> giây</b></div>`
+      : cur.status === 'call' ? `<div class="mqs-clock call"><small>Đang gọi ${esc(cur.name)} (lần ${cur.calls}/${+C.maxCalls || 2})</small><b><span data-mqcd="${cur.callAt}">${Math.max(0, Math.ceil(((+C.callSecs || 30) * 1000 - (now - cur.callAt)) / 1000))}</span> giây</b></div>`
       : ps ? `<div class="mqs-clock pause"><small>${esc(cur.name)} · ${cur.pz === 's' ? 'chưa ở trong phòng, đồng hồ dừng' : 'đang chờ bạn kết nối lại'}</small><b>${mqClock(left)}</b></div>`
       : `<div class="mqs-clock${left < 0 ? ' over' : left < (+C.warnMins || 1) * 6e4 ? ' warn' : ''}"><small>${esc(cur.name)} trong phòng</small><b data-mqleft="${esc(cur.id)}">${mqClock(left)}</b></div>`;
     /* Thầy chưa vào phòng Mentor (Zoom trong trang chưa mở xong) thì app không gọi học viên. Có người chờ mà chưa vào phòng hoặc đang giải lao: chuông lặp lại + đọc to */
@@ -1344,8 +1344,12 @@
   /* Màn đăng nhập của cổng */
   function mpLogin() {
     /* Chờ máy chủ tối đa 6 giây (Apps Script khởi động chậm); quá thì vẫn hiện ô nhập mã, bấm Vào cổng là thử lại */
-    const slow = Date.now() - MP_T0 > 6000, loading = !slow && (A.mq && A.mq.srv() === 'wait' || (mpBusy && !MEERR));
-    if (loading && !mpSlowT) mpSlowT = setTimeout(() => { if (document.querySelector('.mp-login')) render(); }, 6200);
+    /* Máy chủ đã trả lời nhưng chưa biết danh sách vào không cần mã (ping) thì vẫn là đang mở: không hiện ô mã rồi mới chen nút tên vào (anh báo 17/12/2026) */
+    const srvSt = A.mq ? A.mq.srv() : '', openKnown = srvSt !== 'ok' || Array.isArray((A.mq.net() || {}).openT);
+    if (srvSt === 'ok' && !mpSrvOkAt) mpSrvOkAt = Date.now();
+    /* Quá 6 giây từ lúc mở trang mà máy chủ chưa trả lời thì hiện ô mã; máy chủ đã trả lời thì chờ thêm tối đa 4 giây cho danh sách vào không cần mã */
+    const slow = Date.now() - MP_T0 > 6000 && (srvSt !== 'ok' || Date.now() - mpSrvOkAt > 4000), loading = !slow && (srvSt === 'wait' || !openKnown || (mpBusy && !MEERR));
+    if (loading && !mpSlowT) mpSlowT = setTimeout(() => { mpSlowT = 0; if (document.querySelector('.mp-login')) render(); }, 1000);
     return `<div class="mp-login"><section class="mp-login-card" data-tour-at="mp-login"><img src="assets/logo.png" alt="The Tutors" class="mp-logo"><div class="eyebrow">Dành cho Mentor</div><h1>Cổng Mentor</h1>
       <p class="qtr-mute">Điều hành buổi Mentor qua Zoom, xem học viên đã gặp và báo sự cố cho quản trị.</p>
       ${loading ? '<p><span class="tag">Đang mở cổng…</span></p>' : `<div class="mp-open" aria-live="polite">${mpOpenHTML()}</div><label class="qtr-f"><span>Mã đăng nhập</span>${pwBox('<input id="mp-code" class="qtr-in" type="password" autocomplete="current-password" spellcheck="false" placeholder="Vd. MT-AB12-CD34-EF56">')}</label>
@@ -1479,13 +1483,17 @@
       <div class="qtr-main"><header class="qtr-top mp-top"><button class="qtr-ib qtr-menu" data-a="menu" aria-label="Mở menu">${IC.menu}</button><span class="mp-crumb">${esc((SEC[route] || {}).name || '')}</span><span class="mp-state ${lv ? 'on' : ''}">${lv ? '<i></i>' : ''}${esc(st)}</span>${A.admTourBtn ? A.admTourBtn() : ''}</header>
         <main class="qtr-content" id="qtr-content">${main}</main></div>`;
   }
-  let mpSrvSeen = '';
+  let mpSrvSeen = '', mpSrvOkAt = 0;
+  /* Hỏi máy chủ danh sách vào không cần mã; lần đầu (màn đăng nhập đang chờ) xong thì vẽ lại cả màn, máy chủ cũ không trả openT thì coi như không có ai */
+  const mpPing = () => { const NN = A.mq.net(), first = !Array.isArray(NN.openT); NN.pinging = true; NN.pingAt = Date.now();
+    A.mq.send('ping').then(() => { const N2 = A.mq.net(); N2.pinging = false; if (!Array.isArray(N2.openT)) N2.openT = []; if (first && !ME && document.querySelector('.mp-login') && !(document.activeElement && document.activeElement.id === 'mp-code')) render(); }); };
   setInterval(() => { if (!PORTAL && A.mq && route === 'mteam' && teamSrc === 'demo' && teamLive()) rerender(); }, 1500); /* admin › Tài khoản Mentor: máy chủ trả lời sau lần vẽ đầu */
   setInterval(() => { if (!PORTAL || !A.mq) return; const s = A.mq.srv() + (ME ? 1 : 0); if (s !== mpSrvSeen) { mpSrvSeen = s; if (!(document.activeElement && document.activeElement.id === 'mp-code')) { mpLoad(); render(); } } if (ME && route === 'mhome' && !document.querySelector('.dlg-back')) { A.mq.poll(); }
     /* Màn đăng nhập: hỏi máy chủ 4 giây/lần, chỉ vẽ lại phần nút vào không cần mã (không xóa mã đang gõ) */
-    const box = !ME && document.querySelector('.mp-open');
+    const box = !ME && document.querySelector('.mp-open'), lg = !ME && document.querySelector('.mp-login');
     const NN = A.mq.net(), gap = ((NN.openT || []).length ? 4000 : 30000);
-    if (box && A.mq.api() && !document.hidden && Date.now() - (NN.pingAt || 0) > gap && !NN.pinging) { NN.pinging = true; NN.pingAt = Date.now(); A.mq.send('ping').then(() => { A.mq.net().pinging = false; }); }
+    if (NN.pinging && Date.now() - (NN.pingAt || 0) > 15000) NN.pinging = false; /* lần hỏi treo (mạng) thì cho hỏi lại */
+    if (lg && A.mq.api() && (!document.hidden || !Array.isArray(NN.openT)) && Date.now() - (NN.pingAt || 0) > gap && !NN.pinging) mpPing();
     if (box) { const h = mpOpenHTML(); if (h !== mpOpenSig) { mpOpenSig = h; box.innerHTML = h; } } }, 1500);
   /* Admin › Mentor › Đang trực (16/12/2026, anh: "đã có trang mentor rồi, trang này chỉ cần 1 quyền là kick giảng viên ra không cho vào lại"):
      chỉ theo dõi các phòng; Mentor điều hành lượt, ghi chú, trả lời câu hỏi bằng chữ ở Cổng Mentor. Một thao tác: Mời ra và khóa
@@ -1692,29 +1700,64 @@
      Không đổi chỗ phần tử Zoom (chỉ đổi kiểu hiển thị), nên cuộc gọi không gián đoạn */
   /* Bản thử (Cổng Mentor demo): gắn một khung video giả để kiểm tra tự động việc khung nổi khi cuộn; tài khoản thật không gọi được. */
   if (PORTAL) A.mqDemoHost = () => { if (!ME || !ME.demo || mqZ.st) return false; const el = document.createElement('div'); el.className = 'mqh-zhost'; el.setAttribute('data-keep', ''); el.innerHTML = '<div style="width:100%;aspect-ratio:16/9;background:#2A2D36"></div>'; mqZ = { st: 'on', el }; rerender(); mqZAttach(); return true; };
-  let mqDockRaf = 0, mqDockH = 0;
+  let mqDockRaf = 0, mqDockH = 0, mqDockBar = null;
+  /* Cỡ và chỗ của khung nổi do Mentor kéo (anh 17/12/2026: "cho phép kéo để zoom", mặc định to tới mép trái cột hồ sơ), nhớ trên máy này */
+  const MQDK = 'itts-mq-dock', mqDK = () => readJSON(MQDK, {});
+  /* Đặt cỡ, chỗ cho khung nổi: W bề ngang hiển thị (mặc định: máy tính rộng tới mép trái cột phải, điện thoại 62% màn), r/b cách mép phải/dưới */
+  function mqDockFit(el, o) {
+    const w0 = parseFloat(el.style.width) || el.offsetWidth || 640, h0 = el.offsetHeight || 360, D = Object.assign(mqDK(), o || {}), wide = innerWidth > 900;
+    /* Trang quản trị thu cỡ cả giao diện (Cỡ hiển thị, vd. 90%): đổi số đo trên màn sang đơn vị CSS của trang */
+    const sb = document.body.getBoundingClientRect(), z = document.body.offsetWidth && sb.width ? sb.width / document.body.offsetWidth : 1, vw = innerWidth / z, vh = innerHeight / z;
+    const side = wide && document.querySelector('.mqs-side'), sl = side ? side.getBoundingClientRect().left / z : 0;
+    const def = wide ? (sl > 200 ? vw - sl - 20 : 480) : vw * 0.5, barH = wide ? 50 : 58;
+    const k = Math.max(0.2, Math.min(1.5, Math.max(200, Math.min(vw - 24, D.w || def)) / w0, (vh * (wide ? 0.8 : 0.45)) / h0, (vh - barH - 16) / h0));
+    const W = w0 * k, H = h0 * k, r = Math.max(8, Math.min(vw - W - 8, D.r != null ? D.r : wide ? 20 : 12)), b = Math.max(8, Math.min(vh - H - barH - 8, D.b != null ? D.b : wide ? 20 : 12));
+    el.style.setProperty('--dk', k.toFixed(3)); el.style.right = r + 'px'; el.style.bottom = b + 'px';
+    if (mqDockBar) { mqDockBar.style.right = r + 'px'; mqDockBar.style.bottom = Math.round(b + H + 6) + 'px'; }
+    document.body.style.paddingBottom = Math.round(H + b + 44) + 'px';
+    return { W, H, r, b, w0 };
+  }
+  /* Thanh nhỏ trên khung nổi: kéo để di chuyển, kéo để đổi cỡ, về khung video. Nằm ngoài phần tử Zoom để không đụng giao diện của Zoom */
+  function mqDockUi(on) {
+    if (!on) { if (mqDockBar) { mqDockBar.remove(); mqDockBar = null; } return; }
+    if (mqDockBar) return;
+    const I = A.icon || {}, T = (k) => esc(A.mq.tx(k));
+    mqDockBar = document.createElement('div'); mqDockBar.className = 'mq-dock-bar';
+    mqDockBar.innerHTML = `<button type="button" class="mq-dk-b mv" data-dk="move" title="${T('mqDockMove')}" aria-label="${T('mqDockMove')}">${I.move ? I.move(16) : ''}<span>${T('mqDockMoveS')}</span></button><button type="button" class="mq-dk-b sz" data-dk="size" title="${T('mqDockSize')}" aria-label="${T('mqDockSize')}">${I.resize ? I.resize(16) : ''}<span>${T('mqDockSizeS')}</span></button><button type="button" class="mq-dk-b" data-dk="back" title="${T('mqDockBack')}">${I.video ? I.video(16) : ''}<span>${T('mqDockBackS')}</span></button>`;
+    document.body.appendChild(mqDockBar);
+    mqDockBar.addEventListener('click', (e) => { const x = e.target.closest('[data-dk="back"]'); if (!x) return; const s = document.getElementById('mq-zslot'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    mqDockBar.addEventListener('pointerdown', (e) => {
+      const h = e.target.closest('[data-dk="move"],[data-dk="size"]'), el = mqZ.el; if (!h || !el) return;
+      e.preventDefault(); h.setPointerCapture && h.setPointerCapture(e.pointerId);
+      const mode = h.dataset.dk, st = mqDockFit(el), x0 = e.clientX, y0 = e.clientY; let last = null;
+      const mv = (ev) => { const dx = ev.clientX - x0, dy = ev.clientY - y0;
+        last = mode === 'move' ? { r: st.r - dx, b: st.b - dy } : { w: Math.max(200, st.W - Math.max(dx, (dy * st.W) / st.H)) };
+        const f = mqDockFit(el, last); if (mode === 'move') last = { r: f.r, b: f.b }; else last = { w: Math.round(f.W) }; };
+      const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (last) try { localStorage.setItem(MQDK, JSON.stringify(Object.assign(mqDK(), last))); } catch (er) { /* bỏ qua */ } };
+      addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    });
+    /* Bàn phím: mũi tên di chuyển, +/- đổi cỡ */
+    mqDockBar.addEventListener('keydown', (e) => { const h = e.target.closest('[data-dk="move"],[data-dk="size"]'), el = mqZ.el; if (!h || !el) return; const st = mqDockFit(el), d = e.shiftKey ? 40 : 12;
+      const o = h.dataset.dk === 'move' ? ({ ArrowLeft: { r: st.r + d }, ArrowRight: { r: st.r - d }, ArrowUp: { b: st.b + d }, ArrowDown: { b: st.b - d } })[e.key] : ({ ArrowLeft: { w: st.W + d }, ArrowUp: { w: st.W + d }, ArrowRight: { w: st.W - d }, ArrowDown: { w: st.W - d } })[e.key];
+      if (!o) return; e.preventDefault(); const f = mqDockFit(el, o); try { localStorage.setItem(MQDK, JSON.stringify(Object.assign(mqDK(), h.dataset.dk === 'move' ? { r: f.r, b: f.b } : { w: Math.round(f.W) }))); } catch (er) { /* bỏ qua */ } });
+  }
   /* Lần làm mới trang (A.morph) xóa style của khung gốc, nên chiều cao giữ chỗ lưu ở mqDockH và đặt lại mỗi lần gọi */
   function mqDock(force) {
-    const el = mqZ.el, s = document.getElementById('mq-zslot'); if (!el || !el.isConnected) { if (mqDockH) { document.body.style.paddingBottom = ''; mqDockH = 0; } return; }
+    const el = mqZ.el, s = document.getElementById('mq-zslot'); if (!el || !el.isConnected) { if (mqDockH) { document.body.style.paddingBottom = ''; mqDockH = 0; } mqDockUi(false); return; }
     const was = el.classList.contains('mq-dock');
     let on = false;
     if (mqZ.st === 'on' && s && el.parentNode === s && route === 'mentorq') { const r = s.getBoundingClientRect(), bb = document.querySelector('.mqc-bar'), top = bb ? Math.max(0, bb.getBoundingClientRect().bottom) : 0; on = r.bottom < top + (was ? 140 : 100); }
-    if (on && (!was || force)) {
-      const w = was ? parseFloat(el.style.width) || el.offsetWidth : el.offsetWidth, h = was ? mqDockH : s.offsetHeight, ph = innerWidth > 900;
-      const k = Math.min(1, (ph ? 340 : innerWidth * 0.46) / (w || 640), (innerHeight * (ph ? 0.34 : 0.3)) / (el.offsetHeight || 1));
-      if (!was) { mqDockH = h; el.style.width = w + 'px'; }
-      el.style.setProperty('--dk', k.toFixed(3));
-    }
-    if (on) { if (s.style.minHeight !== mqDockH + 'px') s.style.minHeight = mqDockH + 'px'; document.body.style.paddingBottom = Math.round(el.offsetHeight * (parseFloat(el.style.getPropertyValue('--dk')) || 0.5) + 24) + 'px'; }
-    if (on === was) return;
-    if (!on) { if (s) s.style.minHeight = ''; el.style.width = ''; document.body.style.paddingBottom = ''; mqDockH = 0; }
-    el.classList.toggle('mq-dock', on);
+    if (on && !was) { mqDockH = s.offsetHeight; el.style.width = el.offsetWidth + 'px'; }
+    if (on && s.style.minHeight !== mqDockH + 'px') s.style.minHeight = mqDockH + 'px';
+    if (on === was) { if (on && force) mqDockFit(el); return; }
+    if (!on) { if (s) s.style.minHeight = ''; ['width', 'right', 'bottom'].forEach((k) => el.style.removeProperty(k)); document.body.style.paddingBottom = ''; mqDockH = 0; }
+    el.classList.toggle('mq-dock', on); mqDockUi(on); if (on) mqDockFit(el);
     if (on) { el.title = A.mq.tx('mqDockBack'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', A.mq.tx('mqDockBack')); }
     else { el.removeAttribute('title'); el.removeAttribute('role'); el.removeAttribute('tabindex'); el.removeAttribute('aria-label'); }
   }
   addEventListener('scroll', () => { if (!mqDockRaf) mqDockRaf = requestAnimationFrame(() => { mqDockRaf = 0; mqDock(); }); }, { passive: true });
   addEventListener('resize', () => mqDock(true));
-  setInterval(() => { if (mqZ.el || mqDockH) mqDock(); }, 1000);
+  setInterval(() => { if (mqZ.el || mqDockH || mqDockBar) mqDock(); }, 1000);
   const mqDockGo = (e) => { const d = e.target.closest && e.target.closest('.mq-dock'); if (!d) return; const ui = e.target.closest('button,a,input,select,textarea,[role=button],[role=menuitem],[role=menu],[role=dialog],li'); if (ui && ui !== d) return; const s = document.getElementById('mq-zslot'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
   document.addEventListener('click', mqDockGo, true);
   document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('mq-dock')) { e.preventDefault(); mqDockGo(e); } });
@@ -1742,7 +1785,7 @@
     const sg = mqSigNow();
     const typing = document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName);
     if (mqSig && sg !== mqSig && !typing && !document.querySelector('.dlg-back')) { mqSig = sg; rerender(); return; }
-    mqSig = sg; const now = Date.now(), cs = +(A.mq.cfg().callSecs) || 60;
+    mqSig = sg; const now = Date.now(), cs = +(A.mq.cfg().callSecs) || 30;
     root.querySelectorAll('[data-mqbrk]').forEach((x) => { const l = A.mq.breakMs() - (now - +x.dataset.mqbrk); if (l <= 0) { x.removeAttribute('data-mqbrk'); setTimeout(rerender, 0); } else x.textContent = Math.ceil(l / 1000); });
     root.querySelectorAll('[data-mqcd]').forEach((x) => { x.textContent = Math.max(0, Math.ceil((cs * 1000 - (now - +x.dataset.mqcd)) / 1000)); });
     root.querySelectorAll('[data-mqleft]').forEach((x) => { const e0 = A.mq.read(false).list.find((z) => z.id === x.dataset.mqleft); if (!e0) return; const lf = A.mq.turnLeft(e0); x.textContent = mqClock(lf); const w = x.closest('.mqs-clock'); if (w) { w.classList.toggle('over', lf < 0); w.classList.toggle('warn', lf >= 0 && lf < (+A.mq.cfg().warnMins || 1) * 6e4); } });

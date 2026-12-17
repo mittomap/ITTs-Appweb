@@ -221,8 +221,14 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 - **Ô nhập trong dòng:** dòng có ô gõ (trả lời tin nhắn) phải giữ chữ gõ dở khi chuyển trang.
 - **Hai số tổng:** đã có "1–15 trong 37" thì không thêm "37 mục" cạnh tiêu đề.
 
+## 21. Thời gian hiện thông báo (17/12/2026, anh: thông báo "xuất hiện và mất hơi nhanh")
 
-## 21. Thông báo nổi (toast): phân loại, vị trí, thời gian (17/12/2026, anh góp ý "thông báo Mentor không nên chỉ là dải đen bên dưới")
+- Thông báo nổi dùng `A.toast(msg)` (kiểu, vị trí, loại: mục 22); đủ lâu để đọc: tối thiểu `DISPLAY.toastSecs` giây, câu dài tự lâu hơn.
+- Thông báo người dùng phải hành động hoặc dễ lỡ (sắp hết lượt, hết phòng, lỗi máy chủ, hết giờ nhận lượt) dùng `A.toast(msg, { long: true })`: ở lâu hơn (mọi thông báo đều có nút đóng).
+- Lúc đang tải dữ liệu quyết định giao diện (vd. danh sách vào không cần mã), chỉ hiện màn chờ; không hiện bản tạm rồi mới đổi (giao diện nhảy, người dùng tưởng sai cài đặt).
+
+
+## 22. Thông báo nổi (toast): phân loại, vị trí, thời gian (17/12/2026, anh góp ý "thông báo Mentor không nên chỉ là dải đen bên dưới")
 
 Lỗi gốc: mọi thông báo là một dải đen giữa đáy màn, cùng một kiểu cho "đã lưu" lẫn "sắp hết lượt", tự tắt sau 2,6 giây, nằm đè vùng thanh tab, nút Nộp bài, Bé Cam và video nổi góc dưới. Anh xem 3 phương án (ảnh: `/mnt/project-files/thong-bao-mentor/`): A thẻ nền nhạt góc trên (chọn), B thẻ nền nhạt ở đáy như cũ (vẫn đè thanh tab, nút chính, bé, video), C dải ngang sát đầu trang (chỉ hiện được một cái, dễ lẫn với thanh đầu trang).
 - **Một thành phần duy nhất:** `A.toast(chữ, loại | { type, ms, sticky, long, key, action })` trong `src/js/util.js`, CSS `.toasts` / `.toast` trong `app.css`. App học viên, admin, Cổng Mentor dùng chung; không tự viết thông báo nổi riêng. `A.toastClose(key)` đóng theo key.
