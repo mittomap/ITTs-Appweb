@@ -385,7 +385,9 @@
     backFree: () => { if (!A.store) return; const st = A.store.get(); st.mentorFree = Math.max(0, (+st.mentorFree || 0) - 1); A.store.save(); },
     /* Ngữ cảnh câu hỏi gửi từ bài học (chỗ học, câu, đáp án học viên chọn): một dòng dùng chung cho app và admin */
     /* Phía mentor: học viên không ghi câu hỏi thì hiện nhãn trung tính (MQ_TEXT noQ), không hiện câu mặc định như thể học viên tự viết */
-    qHTML: (t, n) => { const v = String(t || '').trim(); if (!v || v === tx('noText') || v === TX0.noText || v === 'Em hỏi trực tiếp khi vào phòng.') return `<span class="qtr-mute mq-noq">${A.esc(tx('noQ'))}</span>`; return A.esc(n ? v.slice(0, n) : v); },
+    /* Học viên không ghi câu hỏi: máy lưu câu mặc định noText (câu cũ trước khi admin đổi chữ vẫn nhận ra) */
+    noQ: (t) => { const v = String(t || '').trim(); return !v || v === tx('noText') || v === TX0.noText || v === 'Em hỏi trực tiếp khi vào phòng.'; },
+    qHTML: (t, n) => { const v = String(t || '').trim(); if (A.mq.noQ(v)) return `<span class="qtr-mute mq-noq">${A.esc(tx('noQ'))}</span>`; return A.esc(n ? v.slice(0, n) : v); },
     ctxHTML: (c, cls) => (c && (c.where || c.q) ? `<span class="mq-ctx${cls ? ' ' + cls : ''}"><b>${A.esc(c.where || '')}</b>${c.q ? `<span>“${A.esc(String(c.q).trim().replace(/^["“”'‘’]+|["“”'‘’]+$/g, ''))}”</span>` : ''}${c.mine ? `<span>${cls === 'qtr' ? 'Học viên chọn' : A.esc(tx('ctxMine'))}: <b>${A.esc(c.mine)}</b>${c.right ? ` · ${A.esc(tx('ctxRight'))}: <b>${A.esc(c.right)}</b>` : ''}</span>` : ''}</span>` : ''),
     edit: (id, q) => both((d) => { const e = d.list.find((x) => x.id === id); if (e) Object.assign(e, { skill: q.skill, text: q.text, files: q.files || e.files }); return e; }, 'edit', { id, skill: q.skill, text: q.text, files: q.files || [] }),
     leave: (id) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && ['wait', 'call'].includes(e.status)) { e.status = 'left'; e.endAt = Date.now(); e.endWhy = 'self'; } return e; }, 'leave', { id }),
