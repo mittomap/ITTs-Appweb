@@ -259,7 +259,7 @@ window.App = window.App || {};
     h.style.top = Math.round((y + 8) / tstZ()) + 'px';
   };
   /* Cỡ hiển thị (A.applyUiZoom đặt zoom trên html): tọa độ con trỏ, khung nút là px màn hình, còn left/top của phần tử nổi tính theo px trước zoom */
-  const tstZ = () => parseFloat(document.documentElement.style.zoom) || 1;
+  const tstZ = () => (A.zf ? A.zf() : 1);
   const tstHost = () => {
     let h = document.querySelector('.toasts');
     if (!h) {
@@ -325,27 +325,36 @@ window.App = window.App || {};
     let topY = 0, botY = vh;
     document.querySelectorAll('.topbar,.qtr-top,.exam-bar').forEach((e) => { const r = e.getBoundingClientRect(); if (r.height && r.top <= 1 && r.bottom < vh / 3) topY = Math.max(topY, r.bottom); });
     const tb = document.querySelector('.tabbar'); if (tb) { const r = tb.getBoundingClientRect(); if (r.height && r.top > vh / 2) botY = r.top; }
-    if (tstPop) { tstPop._close(); tstPop = null; }
+    if (tstPop) { tstPop._close(true); tstPop = null; } /* bấm liên tiếp: bỏ ngay cái cũ, không để 2 bong bóng chồng nhau */
     const p = document.createElement('div');
     p.className = 'tpop t-' + type; p.setAttribute('aria-hidden', 'true');
     p.innerHTML = '<span class="tpop-ic">' + A.icon[TST_IC[type]](14) + '</span><span class="tpop-tx"></span>';
     p.querySelector('.tpop-tx').textContent = msg;
     document.body.appendChild(p);
-    const Z = tstZ(), w = p.offsetWidth * Z, h = p.offsetHeight * Z, M = 8;
+    const Z = tstZ(), bb = p.getBoundingClientRect(), w = bb.width, h = bb.height, M = 8; /* đo theo px màn hình, cùng hệ với clientX, innerWidth */
     let x, y, below = false;
     /* Chuột: bong bóng bám theo con trỏ tới khi tắt (anh 17/12/2026), lệch xuống phải để không che con trỏ, gần mép thì lật sang trái / lên trên */
-    const atPtr = (px, py) => { let a = px + 14, b2 = py + 18, dn = true; if (a + w > vw - M) a = px - w - 10; if (b2 + h > vh - M) { b2 = py - h - 12; dn = false; } return [Math.max(M, Math.min(vw - w - M, a)), Math.max(topY + M, Math.min(botY - h - M, b2)), dn]; };
+    /* Lật có độ trễ (32px) để rê quanh ngưỡng không giật qua lại; ưu tiên không che con trỏ hơn không che thanh (bong bóng không chặn bấm) */
+    let fl = false, fu = false;
+    const atPtr = (px, py) => {
+      if (!fl && px + 14 + w > vw - M) fl = true; else if (fl && px + 14 + w < vw - M - 32) fl = false;
+      if (!fu && py + 18 + h > botY - M) fu = true; else if (fu && py + 18 + h < botY - M - 32) fu = false;
+      let a = fl ? px - w - 10 : px + 14, b2 = fu ? py - h - 12 : py + 18;
+      if (fu && b2 < topY + M) { fu = false; b2 = py + 18; }
+      return [Math.max(M, Math.min(vw - w - M, a)), Math.max(fu ? topY + M : 0, Math.min(fu ? botY - h - M : vh - h - M, b2)), !fu];
+    };
     const follow = L.mouse && L.x != null;
     if (follow) { const P = tstPtr || L; [x, y, below] = atPtr(P.x, P.y); }
     else if (L.r) { x = L.r.l + L.r.w / 2 - w / 2; y = L.r.t - h - 10; if (y < topY + M) { y = L.r.b + 10; below = true; } }
     else { x = (vw - w) / 2; y = vh / 3; }
-    x = Math.max(M, Math.min(vw - w - M, x)); y = Math.max(topY + M, Math.min(botY - h - M, y));
+    if (!follow) { x = Math.max(M, Math.min(vw - w - M, x)); y = Math.max(topY + M, Math.min(botY - h - M, y)); }
     p.style.left = Math.round(x / Z) + 'px'; p.style.top = Math.round(y / Z) + 'px'; p.classList.add(below ? 'dn' : 'up', 'in');
     let done = false, tm = 0;
     let raf = 0;
-    const mv = (e) => { if (e.pointerType && e.pointerType !== 'mouse') return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const [a, b2] = atPtr(e.clientX, e.clientY); p.style.left = Math.round(a / Z) + 'px'; p.style.top = Math.round(b2 / Z) + 'px'; }); };
+    const mv = (e) => { if (e.pointerType && e.pointerType !== 'mouse') return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const [a, b2, dn] = atPtr(e.clientX, e.clientY); p.style.left = Math.round(a / Z) + 'px'; p.style.top = Math.round(b2 / Z) + 'px'; p.classList.toggle('dn', dn); p.classList.toggle('up', !dn); }); };
     if (follow) addEventListener('pointermove', mv, { passive: true });
-    p._close = (now) => { if (done) return; done = true; clearTimeout(tm); removeEventListener('pointermove', mv); cancelAnimationFrame(raf); if (now) p.remove(); else { p.classList.add('out'); setTimeout(() => p.remove(), 220); } };
+    const off = () => { removeEventListener('pointermove', mv); cancelAnimationFrame(raf); p.remove(); };
+    p._close = (now) => { if (done) return; done = true; clearTimeout(tm); if (now) off(); else { p.classList.add('out'); setTimeout(off, 220); } }; /* vẫn bám con trỏ trong lúc mờ dần */
     tm = setTimeout(() => p._close(), ms);
     tstPop = p;
     const live = document.getElementById('toast-live-' + (type === 'err' || type === 'warn' ? 'assertive' : 'polite'));
