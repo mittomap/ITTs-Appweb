@@ -240,7 +240,9 @@ function mqClock(e, now, T, ch) {
   /* Chỉ cộng tới lần cuối còn thấy cả hai (cộng thêm một nhịp 15 giây), để thời gian lúc rớt mạng không bị tính oan */
   /* Trang Mentor đang báo ai trong Zoom (zKnown) thì biết gần đúng lúc học viên rời, chỉ cộng thêm một nhịp hỏi (4 giây): hai bên đồng hồ khớp nhau (anh 17/12/2026: Mentor dừng 4:06, học viên 4:21) */
   var sLast = Math.max(+e.zSeen || 0, +e.sSeen || 0, +e.inAt || 0), mLast = mqLiveAt(e.room), upto = Math.min(now, sLast + (zKnown ? 4000 : 15000), mLast + 15000);
-  if (e.run && e.tick) e.used = (+e.used || 0) + Math.max(0, Math.min(upto - e.tick, MQ_SEEN_MS));
+  /* Vẫn đang chạy thì cộng đủ tới lúc này (máy học viên và Mentor cũng đếm liên tục từ mốc máy chủ); chỉ khi vừa dừng mới cắt về lần cuối còn thấy.
+     Trước đây luôn cắt về lần cuối thấy + 4 giây nên khi nhịp hỏi của học viên thưa hơn 4 giây, máy chủ cộng thiếu và đồng hồ hai bên nhảy lùi (anh 17/12/2026: "đếm hơi sớm, sau đó lại reset lại") */
+  if (e.run && e.tick) e.used = (+e.used || 0) + Math.max(0, Math.min((run ? now : upto) - e.tick, MQ_SEEN_MS));
   if (!!e.run !== run || (e.pz || '') !== pz) ch[e.id] = e;
   e.run = run; e.pz = pz; e.tick = now;
   if (sOk) e.sGone = 0; else if (!e.sGone) e.sGone = now;
@@ -329,7 +331,7 @@ function mqView(S, owner, all) {
   var mine = function (x) { return all || (owner && x.owner === owner); };
   return {
     day: S.day,
-    list: S.list.map(function (e) { return mine(e) ? strip(e) : { id: e.id, status: e.status, room: e.room, want: e.want || '', at: e.at, callAt: e.callAt, inAt: e.inAt, used: e.used, run: e.run, pz: e.pz, back: e.back, calls: e.calls, endAt: e.endAt }; }),
+    list: S.list.map(function (e) { return mine(e) ? strip(e) : { id: e.id, status: e.status, room: e.room, want: e.want || '', at: e.at, callAt: e.callAt, inAt: e.inAt, used: e.used, run: e.run, tick: e.tick, pz: e.pz, back: e.back, calls: e.calls, endAt: e.endAt }; }),
     asks: S.asks.filter(mine).map(strip),
     hist: S.hist.filter(mine).map(strip),
     cred: (S.cred || []).filter(mine).map(strip)

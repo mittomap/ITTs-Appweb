@@ -1242,7 +1242,7 @@
       try { if (t0 == null) x.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' }); else if (Math.abs(t0 - t1) > 2) x.animate([{ transform: `translateY(${t0 - t1}px)` }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.7,.2,1)' }); } catch (e) { /* bỏ qua */ } });
   };
   /* Đồng hồ lượt mm:ss (âm = quá giờ) */
-  const mqClock = (ms) => { const s = Math.round(Math.abs(ms) / 1000); return (ms < 0 ? '+' : '') + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const mqClock = (ms) => { const s = ms >= 0 ? Math.ceil(ms / 1000) : Math.floor(-ms / 1000); /* làm tròn lên như đồng hồ học viên (mmss): hai bên cùng một số */ return (ms < 0 ? '+' : '') + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   /* Bản nháp ghi chú theo lượt (giữ khi trang vẽ lại) */
   const mqND = {}, mqPzWarn = {};
   /* Nháp gõ dở của Mentor (ghi chú, lời dặn, tài liệu của lượt; câu trả lời tin nhắn): ghi ngay vào máy này mỗi lần gõ, mỗi mục một khóa riêng
@@ -1421,7 +1421,7 @@
       else if (r && r.error === 'key') { const wasOpen = /^ot:/.test(localStorage.getItem(A.mq.AKEY) || ''); localStorage.removeItem(A.mq.AKEY); mqDkClear(); ME = null; mpAutoGo = false; mpOpening = ''; MEERR = wasOpen ? 'Phiên vào không cần mã đã hết. Bấm lại tên của bạn để vào phòng.' : 'Mã đăng nhập không đúng, hoặc quản trị đã đổi mã. Hỏi quản trị mã mới nhé.'; }
       else if (!ME) MEERR = 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.';
       if (!ME) { mpOpening = ''; mpAutoGo = false; }
-      const was = document.querySelector('.mp-login'); render(); if (was && ME && A.tourCheck) setTimeout(A.tourCheck, 200); /* vừa đăng nhập: chạy tour lần đầu */
+      const was = document.querySelector('.mp-login, .mp-boot'); render(); if (was && ME && A.tourCheck) setTimeout(A.tourCheck, 200); /* vừa đăng nhập: chạy tour lần đầu */
     });
   };
   /* Lượt của Mentor này (cổng) hoặc mọi lượt (bản demo) */
@@ -1446,7 +1446,9 @@
     if (srvSt === 'ok' && !mpSrvOkAt) mpSrvOkAt = Date.now();
     /* Quá 6 giây từ lúc mở trang mà máy chủ chưa trả lời thì hiện ô mã; máy chủ đã trả lời thì chờ thêm tối đa 4 giây cho danh sách vào không cần mã */
     const slow = Date.now() - MP_T0 > 6000 && (srvSt !== 'ok' || Date.now() - mpSrvOkAt > 4000), loading = !slow && (srvSt === 'wait' || !openKnown || (mpBusy && !MEERR));
-    if (loading && !mpSlowT) mpSlowT = setTimeout(() => { mpSlowT = 0; if (document.querySelector('.mp-login')) render(); }, 1000);
+    if (loading && !mpSlowT) mpSlowT = setTimeout(() => { mpSlowT = 0; if (document.querySelector('.mp-login, .mp-boot')) render(); }, 1000);
+    /* Đã đăng nhập trên máy này: lúc chờ máy chủ vẽ luôn khung cổng (menu trái, thanh trên) với vòng quay ở giữa, không chớp thẻ đăng nhập rồi mới vào cổng (anh báo 17/12/2026: "lúc load vào phòng mentor vẫn hiện 1 cái bảng") */
+    if (loading && localStorage.getItem(A.mq.AKEY)) return portalShell(`<div class="mp-boot">${qtrBusy(A.mq.tx('mpLoading'))}</div>`, true);
     return `<div class="mp-login"><section class="mp-login-card" data-tour-at="mp-login"><img src="assets/logo.png" alt="The Tutors" class="mp-logo" width="320" height="164"><div class="eyebrow">Dành cho Mentor</div><h1>Cổng Mentor</h1>
       <p class="qtr-mute">Điều hành buổi Mentor qua Zoom, xem học viên đã gặp và báo sự cố cho quản trị.</p>
       ${loading ? `<div class="mp-wait" aria-busy="true">${qtrBusy(A.mq.tx('mpLoading'))}${localStorage.getItem(A.mq.AKEY) ? '' : '<span class="mp-sk ln"></span><span class="mp-sk"></span><span class="mp-sk"></span>'}</div>` /* đã đăng nhập trên máy này: trang kế tiếp là Điều hành buổi, không vẽ khung xương danh sách tên (anh thấy "thấp thoáng một cái hộp") */ : `<div class="mp-open" aria-live="polite">${mpOpenHTML()}</div><label class="qtr-f"><span>Mã đăng nhập</span>${pwBox('<input id="mp-code" class="qtr-in" type="password" autocomplete="current-password" spellcheck="false" placeholder="Vd. MT-AB12-CD34-EF56">')}</label>
@@ -1572,22 +1574,22 @@
   }
 
   /* Khung trang của Cổng Mentor: menu 5 trang, thẻ người dùng (tên, trạng thái, đăng xuất), thanh trên gọn */
-  function portalShell(main) {
-    const lv = A.mq && mpMyLive(), st = lv ? 'Đang trực ' + A.mq.roomLabel(lv) : 'Chưa vào trực';
+  function portalShell(main, boot) {
+    const lv = !boot && A.mq && mpMyLive(), st = lv ? 'Đang trực ' + A.mq.roomLabel(lv) : boot ? '' : 'Chưa vào trực';
     return `<aside class="qtr-side mp-side" id="qtr-side" data-tour-at="nav"><a class="qtr-brand" href="${secHref('mhome')}"><img src="assets/logo.png" alt="The Tutors" width="320" height="164"><span>Cổng Mentor</span></a><nav aria-label="Cổng Mentor">${nav()}</nav>
       ${ME ? `<div class="mp-user" data-tour-at="mp-user"><span class="mp-av${lv ? ' live' : ''}">${esc(mpInit(ME.name))}</span><div><b title="${esc(ME.name)}">${esc(ME.name)}</b><small title="${esc(st)}">${esc(st)}</small></div>${ME.demo ? '' : `<button class="qtr-ib" data-a="mplogout" aria-label="Đăng xuất" title="Đăng xuất">${IC.logout}</button>`}</div>` : ''}</aside>
       <div class="qtr-scrim" data-a="menu"></div>
-      <div class="qtr-main"><header class="qtr-top mp-top"><button class="qtr-ib qtr-menu" data-a="menu" aria-label="Mở menu">${IC.menu}</button><span class="mp-crumb">${esc((SEC[route] || {}).name || '')}</span><span class="mp-state ${lv ? 'on' : ''}">${lv ? '<i></i>' : ''}${esc(st)}</span>${A.admTourBtn ? A.admTourBtn() : ''}</header>
+      <div class="qtr-main"><header class="qtr-top mp-top"><button class="qtr-ib qtr-menu" data-a="menu" aria-label="Mở menu">${IC.menu}</button><span class="mp-crumb">${esc((SEC[route] || {}).name || '')}</span>${st ? `<span class="mp-state ${lv ? 'on' : ''}">${lv ? '<i></i>' : ''}${esc(st)}</span>` : ''}${A.admTourBtn ? A.admTourBtn() : ''}</header>
         <main class="qtr-content" id="qtr-content">${main}</main></div>`;
   }
   let mpSrvSeen = '', mpSrvOkAt = 0;
   /* Hỏi máy chủ danh sách vào không cần mã; lần đầu (màn đăng nhập đang chờ) xong thì vẽ lại cả màn, máy chủ cũ không trả openT thì coi như không có ai */
   const mpPing = () => { const NN = A.mq.net(), first = !Array.isArray(NN.openT); NN.pinging = true; NN.pingAt = Date.now();
-    A.mq.send('ping').then(() => { const N2 = A.mq.net(); N2.pinging = false; if (!Array.isArray(N2.openT)) N2.openT = []; if (first && !ME && document.querySelector('.mp-login') && !(document.activeElement && document.activeElement.id === 'mp-code')) render(); }); };
+    A.mq.send('ping').then(() => { const N2 = A.mq.net(); N2.pinging = false; if (!Array.isArray(N2.openT)) N2.openT = []; if (first && !ME && document.querySelector('.mp-login, .mp-boot') && !(document.activeElement && document.activeElement.id === 'mp-code')) render(); }); };
   setInterval(() => { if (!PORTAL && A.mq && route === 'mteam' && teamSrc === 'demo' && teamLive()) rerender(); }, 1500); /* admin › Tài khoản Mentor: máy chủ trả lời sau lần vẽ đầu */
   setInterval(() => { if (!PORTAL || !A.mq) return; const s = A.mq.srv() + (ME ? 1 : 0); if (s !== mpSrvSeen) { mpSrvSeen = s; if (!(document.activeElement && document.activeElement.id === 'mp-code')) { mpLoad(); render(); } } if (ME && route === 'mhome' && !document.querySelector('.dlg-back')) { A.mq.poll(); }
     /* Màn đăng nhập: hỏi máy chủ 4 giây/lần, chỉ vẽ lại phần nút vào không cần mã (không xóa mã đang gõ) */
-    const box = !ME && document.querySelector('.mp-open'), lg = !ME && document.querySelector('.mp-login');
+    const box = !ME && document.querySelector('.mp-open'), lg = !ME && document.querySelector('.mp-login, .mp-boot');
     const NN = A.mq.net(), gap = ((NN.openT || []).length ? 4000 : 30000);
     if (NN.pinging && Date.now() - (NN.pingAt || 0) > 15000) NN.pinging = false; /* lần hỏi treo (mạng) thì cho hỏi lại */
     if (lg && A.mq.api() && (!document.hidden || !Array.isArray(NN.openT)) && Date.now() - (NN.pingAt || 0) > gap && !NN.pinging) mpPing();

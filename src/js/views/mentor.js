@@ -142,8 +142,8 @@
     /* Đang được gọi hoặc đang trong phòng (anh 17/12/2026): thẻ phòng thu gọn thành một dòng: gặp ai, phòng nào, còn bao lâu */
     const myInHTML = (d, e) => {
       const r = A.mq.rooms().find((x) => x.id === e.room) || {}, L = A.mq.liveBy(e.room), who = L ? L.by : 'Mentor', ini = esc(String(who).trim().split(/\s+/).slice(-2).map((w) => w.charAt(0)).join('').toUpperCase() || 'M');
-      const left = e.status === 'in' ? Math.max(0, A.mq.turnLeft(e)) : 0, mm = Math.floor(left / 6e4), ss = Math.floor((left % 6e4) / 1000);
-      return `<article class="mq-rc on mq-myin"><span class="mq-rc-av live" aria-hidden="true">${ini}</span><div class="mq-mi-t"><b>${H(e.status === 'in' ? 'wiTitle' : 'wcTitle')}</b><small>${H('wiWith', { who: esc(who), room: esc(A.mq.roomLabel(r)) })}</small></div>${e.status === 'in' ? `<div class="mq-mi-left"><small>${H('wiLeft')}</small><b>${mm}:${String(ss).padStart(2, '0')}</b></div>` : `<span class="tag t-amb">${H('wcTag')}</span>`}</article>`;
+      const left = e.status === 'in' ? Math.max(0, A.mq.turnLeft(e)) : 0; /* cùng cách làm tròn (mmss) và cùng nhịp cập nhật với đồng hồ trong phòng: hai đồng hồ trên trang không lệch nhau 1 giây */
+      return `<article class="mq-rc on mq-myin"><span class="mq-rc-av live" aria-hidden="true">${ini}</span><div class="mq-mi-t"><b>${H(e.status === 'in' ? 'wiTitle' : 'wcTitle')}</b><small>${H('wiWith', { who: esc(who), room: esc(A.mq.roomLabel(r)) })}</small></div>${e.status === 'in' ? `<div class="mq-mi-left"><small>${H('wiLeft')}</small><b data-mq-myleft>${mmss(left)}</b></div>` : `<span class="tag t-amb">${H('wcTag')}</span>`}</article>`;
     };
     const roomsHTML = (d) => {
       { const me = A.mq.mine(d); if (me && me.status === 'wait' && !editing) return myWaitHTML(d, me); if (me && (me.status === 'in' || me.status === 'call') && me.room) return myInHTML(d, me); }
@@ -375,6 +375,7 @@
         if (e.status === 'in') {
           const left = A.mq.turnLeft(e), w = !A.mq.paused(e) && left <= (+C().warnMins || 1) * 6e4, t = document.querySelector('[data-mq-turn]');
           if (t && !A.mq.paused(e)) { t.classList.toggle('warn', w); t.lastElementChild.textContent = T('tLeft', { s: mmss(left) }); }
+          document.querySelectorAll('[data-mq-myleft]').forEach((x) => { x.textContent = mmss(Math.max(0, left)); });
           if (w && warned !== e.id) { warned = e.id; A.toast(T('tWarn', { n: +C().warnMins || 1 }), { type: 'warn', sticky: true, key: 'mq-warn' }); }
         }
         if (e.status === 'wait') { const E = A.mq.estimate(d, e.id), p = document.querySelector('[data-mq-pos]'), t = document.querySelector('[data-mq-est]'); if (E && p) { p.textContent = E.pos; t.textContent = estTx(E); } }
