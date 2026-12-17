@@ -117,7 +117,9 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
   const q2 = await L.$('[data-mqgo], .dlg [data-dlg="1"]'); if (q2 && !(await L.$('.mq-mywait'))) { await q2.click().catch(() => {}); await sleep(2000); }
   const call = await until(async () => { const s = await S(L); return s.alert ? s : null; }, 20000);
   check(!!call, 'Học viên xếp hàng và được gọi (lần 1/2)', call ? call.card.slice(0, 80) : JSON.stringify(await S(L)));
-  const mc2 = await M(P); check(/Đang gọi|đang vào phòng/.test(mc2.bar), 'Mentor: thanh lượt báo đang gọi', mc2.bar.replace(/\n/g, ' '));
+  /* Mentor biết qua lượt hỏi riêng của mình (1,5 giây): chờ tới 8 giây, ghi độ lệch giữa hai bên */
+  const t2m = Date.now(), mc2 = await until(async () => { const x = await M(P); return /Đang gọi|đang vào phòng/.test(x.bar) ? x : null; }, 8000, 300) || await M(P);
+  check(/Đang gọi|đang vào phòng/.test(mc2.bar), 'Mentor: thanh lượt báo đang gọi', `sau ${((Date.now() - t2m) / 1000).toFixed(1)}s · ${mc2.bar.replace(/\n/g, ' ')}`);
   { const a = await M(P); check(a.z, 'Có người chờ: phòng Mentor (Zoom) tự mở', ''); }
   await shot(L, '02-hoc-vien-duoc-goi'); await shot(P, '02-mentor-dang-goi');
 
