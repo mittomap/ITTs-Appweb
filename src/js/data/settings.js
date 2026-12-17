@@ -207,6 +207,15 @@
     ['hwNew', 'Thông báo nhỏ khi Mentor vừa giao bài luyện ({who}, {dang} = dạng câu)', '{who} vừa giao bài luyện {dang}, làm ở trang Luyện tập'],
     ['hwLabel', 'Lịch sử lượt: nhãn bài luyện Mentor giao', 'Bài luyện Mentor giao'],
     ['sayNew', 'Báo Mentor (chữ kèm tiếng bíp) khi có học viên mới vào hàng chờ ({name})', 'Có học viên mới vào hàng chờ: {name}'],
+    ['hSeeBelow', 'Cổng Mentor: bong bóng cạnh dòng vừa chọn ở Hôm nay ({name})', 'Hồ sơ đã đổi sang {name}'],
+    ['hSavedSee', 'Cổng Mentor: chọn lượt khác khi ghi chú đang sửa dở ({name}: người trước, {to}: người vừa chọn)', 'Đã lưu ghi chú của {name}, hồ sơ đã đổi sang {to}'],
+    ['zAdmitted', 'Cổng Mentor: xác nhận sau khi bấm Cho vào phòng ({name})', 'Đã cho {name} vào phòng'],
+    ['zMuted', 'Cổng Mentor: xác nhận sau khi bấm Tắt mic ({name})', 'Đã tắt mic của {name}'],
+    ['zMutedAll', 'Cổng Mentor: xác nhận sau khi bấm Tắt mic tất cả', 'Đã tắt mic mọi người'],
+    ['zExpelled', 'Cổng Mentor: xác nhận sau khi bấm Mời ra ({name})', 'Đã mời {name} ra khỏi phòng'],
+    ['tDone', 'Cổng Mentor: xác nhận cạnh nút sau khi bấm Xong lượt ({name})', 'Đã xong lượt của {name}'],
+    ['tDoneNext', 'Cổng Mentor: xác nhận sau khi bấm Xong lượt và mời người kế tiếp ({name}, {next})', 'Đã xong lượt của {name}, đang mời {next}'],
+    ['tInvited', 'Cổng Mentor: xác nhận sau khi bấm Mời ({next})', 'Đã mời {next}'],
     ['sayKick', 'Báo Mentor khi app tự mời người lạ ra khỏi phòng Zoom ({name})', 'Đã mời {name} ra khỏi phòng vì không khớp học viên đang tới lượt'],
     ['sayOpenRoom', 'Chuông gọi Mentor (chữ trên dải chuông; lần đầu phát câu gọi ghi âm, sau đó chuông mỗi 20 giây) khi có học viên chờ mà Mentor chưa vào phòng Mentor · {n} = số người chờ', 'Có {n} học viên đang chờ. Mời thầy chuẩn bị, app đang mở phòng Mentor.'],
     ['sayResume', 'Chuông gọi Mentor (chữ trên dải chuông; lần đầu phát câu gọi ghi âm, sau đó chuông mỗi 20 giây) khi có học viên chờ mà Mentor đang giải lao · {n} = số người chờ', 'Có {n} học viên đang chờ. Mời thầy chuẩn bị.'],
@@ -220,7 +229,9 @@
     ['tBreak', 'Thông báo khi bắt đầu tạm nghỉ', 'Tạm nghỉ {s} giây, hết giờ app tự mời người kế tiếp'],
     ['tBreakEnd', 'Thông báo khi hết giờ tạm nghỉ (kèm tiếng chuông nhẹ)', 'Hết tạm nghỉ, app đang mời người kế tiếp'],
     ['tResume', 'Thông báo khi bấm Nhận lại ngay', 'Đã nhận lại, app tự mời người kế tiếp'],
-    ['sayOdd', 'Báo Mentor (chữ kèm tiếng bíp) khi có người không có trong hàng chờ ở phòng chờ Zoom ({name})', 'Chú ý: {name} không có trong hàng chờ, đang ở phòng chờ'],
+    ['sayOdd', 'Báo Mentor (chữ kèm tiếng bíp) khi có người không có trong hàng chờ ở phòng chờ Zoom ({name})', 'Chú ý: {name} không có trong hàng chờ, đang {where}'],
+    ['whereHold', 'Chỗ của người lạ trong câu trên ({where}) khi ở phòng chờ Zoom', 'ở phòng chờ Zoom'],
+    ['whereIn', 'Chỗ của người lạ ({where}) khi đã ở trong phòng', 'ở trong phòng'],
     ['nNoCall', 'Lỡ lượt: gọi không vào · {n} lần', 'Mentor đã gọi {n} lần mà bạn chưa vào phòng, nên lượt đã chuyển cho người kế tiếp. Khi sẵn sàng, bạn xếp hàng lại nhé.'],
     ['nSkip', 'Lỡ lượt: Mentor bỏ lượt', 'Mentor đã bỏ lượt này khỏi hàng chờ. Khi sẵn sàng, bạn xếp hàng lại nhé.'],
     ['nClosed', 'Hết ca trước khi tới lượt', 'Hết giờ gặp Mentor trước khi tới lượt bạn. Câu hỏi đã chuyển thành tin nhắn hỏi Mentor, Mentor trả lời {next} (xem bên dưới).'],
@@ -276,6 +287,9 @@
     ['zSoundBtn', 'Khung Zoom: nút bật âm thanh', 'Bật âm thanh'],
     ['mpOpenOr', 'Cổng Mentor, màn đăng nhập: tiêu đề phần vào phòng không cần mã', 'Vào phòng không cần mã'],
     ['mpOpenHint', 'Cổng Mentor, màn đăng nhập: hướng dẫn vào không cần mã', 'Bấm tên của bạn, app tự vào phòng còn trống theo thứ tự.'],
+    ['mpLoading', 'Cổng Mentor, màn đăng nhập: chữ khi đang tải danh sách', 'Đang mở cổng…'],
+    ['mpSrvWait', 'Cổng Mentor: chữ khi đang kiểm tra máy chủ hàng chờ', 'Đang kiểm tra máy chủ…'],
+    ['mpDraft', 'Cổng Mentor: dòng nhỏ cạnh ô ghi chú, câu trả lời có nháp chưa gửi', 'Nháp đã lưu trên máy này'],
     ['mpGoing', 'Cổng Mentor, màn đăng nhập: chữ trên nút tên vừa bấm', 'Đang vào phòng…'],
     ['mpOnDuty', 'Cổng Mentor, màn đăng nhập: nhãn tên đang trực ở máy khác', 'đang trực'],
     ['mpFull', 'Cổng Mentor, màn đăng nhập: báo khi mọi phòng đã có Mentor trực', 'Tất cả các phòng đã đủ người trực. Nút sẽ tự sáng lại khi có phòng trống.'],
@@ -615,7 +629,7 @@
     whyLocked: '{label} · giá đã giữ cho đơn này',
     holdExpired: 'Đơn đã hết thời gian giữ. Giá vừa được tính lại theo giờ hiện tại, kiểm tra rồi bấm Thanh toán để tạo đơn mới.',
     bundleSwap: 'Mỗi kỳ thi chỉ chọn một Trọn bộ: đã đổi các khóa {kythi} trong giỏ sang {goi}.',
-    pgPrev: 'Trước', pgNext: 'Sau', pgPage: 'Trang {p}/{n}', pgRange: '{a}–{b} trong {n}', pgRangeOrders: 'Đơn {a}–{b} trong {n}', pgPrevAria: 'Trang trước', pgNextAria: 'Trang sau', pgAria: 'Chia trang' /* thanh chia trang dưới danh sách dài (app, trang quản trị, Cổng Mentor) */
+    pgPrev: 'Trước', pgNext: 'Sau', pgPage: 'Trang {p}/{n}', pgRange: '{a}–{b} trong {n}', pgRangeOrders: 'Đơn {a}–{b} trong {n}', pgPrevAria: 'Trang trước', pgNextAria: 'Trang sau', pgAria: 'Chia trang', sqPrevAria: 'Hiện các hoạt động trước', sqNextAria: 'Hiện các hoạt động sau', sqShown: 'Đang hiện hoạt động {a}–{b} trong {n}', sqTally: 'Đúng {ok}, sai {no}, chưa làm {todo}' /* thanh chia trang dưới danh sách dài (app, trang quản trị, Cổng Mentor) */
   };
 
   /* Tour hướng dẫn dùng app (src/js/tour.js). page: trang có tour (A.TOUR_PAGES): tour Trang chủ là tour chính, tự chạy lần đầu vào app;
@@ -645,7 +659,7 @@
     { page: 'course', at: 'course-tabs', title: 'Thông tin khóa', text: 'Mục tiêu, cấu trúc đề và thang điểm của khóa xem ở các tab này.', mood: 'think', on: true },
     { page: 'course', at: 'wrongbook', title: 'Sổ câu sai', text: 'Câu làm sai trong các buổi tự vào đây. Làm lại tới khi đúng để nhớ lâu.', mood: 'think', on: true },
 
-    { page: 'lesson', at: 'lesson-prog', title: 'Tiến trình phần học', text: 'Mỗi ô là một hoạt động: xanh là đúng, hồng là sai. Mỗi phần có 5 tim, sai mất 1 tim.', mood: 'think', on: true },
+    { page: 'lesson', at: 'lesson-prog', title: 'Tiến trình phần học', text: 'Mỗi ô là một hoạt động: xanh là đúng, hồng là sai. Phần dài thì chỉ hiện các số quanh hoạt động đang làm, bấm … để xem số trước hoặc sau. Mỗi phần có 5 tim, sai mất 1 tim.', mood: 'think', on: true },
     { page: 'lesson', at: 'lesson-nav', title: 'Danh sách buổi và phần', text: 'Bấm để chuyển phần. Mình gợi ý làm lần lượt, đúng từ {pct}% rồi sang phần sau. Muốn làm trước thì cứ bấm vào phần đó, mình hỏi một câu rồi mở cho bạn.', mood: 'ok', on: true },
     { page: 'lesson', at: 'lesson-notes', title: 'Sổ tay của buổi', text: 'Từ mới, ngữ pháp và câu sai của buổi này gom ở đây để ôn lại.', mood: 'ok', on: true },
     { page: 'lesson', at: 'ask-mentor', title: 'Mới: Hỏi Mentor câu này', text: 'Đọc giải thích rồi vẫn chưa hiểu? Bấm nút này ngay trên câu: câu hỏi tự kèm buổi, câu và đáp án bạn chọn. Nhắn câu hỏi, hoặc xếp hàng gọi video với Mentor trong giờ Mentor sẵn sàng. Nút này cũng có ở đề Luyện tập, Luyện nhanh và màn xem lại sau khi nộp bài thi thử.', mood: 'combo', on: true },

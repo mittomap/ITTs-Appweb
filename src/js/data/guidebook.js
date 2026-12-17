@@ -83,7 +83,7 @@
       P(H, 'Khóa học và buổi học', 'hoc-mot-buoi', 'Học một buổi: từng phần, từng hoạt động',
         'Mỗi buổi có 5 phần: Vocabulary, Noticing, Grammar, Practice và phần kỳ thi. Mỗi trang đúng một hoạt động, làm xong bấm Tiếp tục.', [
           I('Danh sách buổi và phần', 'Buổi và phần của khóa, chấm màu cho biết đang làm, đúng, sai, chưa làm. Bấm để chuyển phần.', 'lesson-nav'),
-          I('Tiến trình phần', 'Mỗi ô là một hoạt động của phần: xanh là đúng, hồng là sai, ô đang làm có màu nhấn.', 'lesson-prog'),
+          I('Tiến trình phần', 'Mỗi ô là một hoạt động của phần: xanh là đúng, hồng là sai, ô đang làm có màu nhấn. Phần dài thì dãy số chỉ gọn một dòng, tự trượt theo hoạt động đang làm; bấm … để xem số trước hoặc sau, dải màu mảnh bên dưới cho thấy cả phần.', 'lesson-prog'),
           I('Bạn đồng hành', 'Đổi bé ngay trong bài, lời nhắc đổi theo tính cách bé.', 'text:Bạn đồng hành'),
           I('Tim và combo', 'Mỗi phần có 5 tim, sai mất một tim. Đúng liền từ 3 câu được combo, cộng thêm XP.', 'css:.qtop'),
           I('Hỏi Mentor câu này, Phản ánh', 'Hỏi Mentor khi đọc giải thích vẫn chưa hiểu: câu hỏi tự kèm buổi, câu và đáp án bạn chọn. Phản ánh khi thấy câu sai đề, sai đáp án.', 'ask-mentor'),
