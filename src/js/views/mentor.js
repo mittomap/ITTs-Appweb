@@ -33,7 +33,8 @@
       const u = A.mq.zoom.me(), held = !u || !!(u.isHold || u.bHold);
       if (!held || (!u && n > 15)) { clearInterval(zhTimer); const was = zheld; zheld = false; A.mq.enter(id); if (was || n === 0) A.rerenderView(); return; }
       if (!zheld) { zheld = true; A.rerenderView(); }
-      if (n % 30 === 0) A.mq.hold(id); n++;
+      /* Giữ lượt mời mỗi 8 giây (như lúc đang nối): thời gian chờ bấm Vào phòng giờ là 30 giây, giữ thưa hơn thì máy chủ tính gọi lại rồi lỡ lượt, app rời Zoom (17/12/2026) */
+      if (n % 8 === 0) A.mq.hold(id); n++;
     };
     tick(); if (zheld) zhTimer = setInterval(tick, 1000);
   };
@@ -232,7 +233,7 @@
     const noRight = (R) => {
       const free = A.mq.freeLeft(), gift = R.gift && R.ok;
       return `<section class="card empty mq-buy" data-tour-at="mq-main">${A.cam('think', 80)}<h2>${H(gift ? 'grTitle' : 'nrTitle')}</h2>
-      <p class="muted">${R.pend ? H('nrPend', { n: R.pend }) : gift ? H('grText', { n: R.left }) : H('nrNone') + ' ' + H('nrHow')}</p>
+      <p class="muted">${R.pend ? H('nrPend', { n: R.pend }) : gift ? H('grText', { n: R.left }) : H('nrNone') + ' ' + H('nrHow', { han: A.MENTOR_VALID })}</p>
       ${R.pend ? '' : `<p class="muted">${free > 0 ? H('nrFree', { n: free }) : H('nrFreeOut')}</p>`}
       <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap">${!R.pend && free > 0 ? `<button class="btn b-o" data-mqa="try">${icon.chat(16)} ${H('bTry')}</button>` : ''}${R.pend ? `<button class="btn b-r" data-mentorstart>${H('bStart')}</button>` : `<button class="btn b-r" data-shop="mentor">${H('bShop')}</button>`}</div></section>`;
     };
@@ -400,6 +401,8 @@
               const chk = () => {
                 if (zhost !== host0) { clearInterval(zcTimer); return; }
                 zattach();
+                /* Đang ở phòng chờ Zoom (Mentor chưa cho vào): chưa có khung hình là đúng, không tính là lỗi; chờ được cho vào rồi mới tính vào phòng */
+                { const u = A.mq.zoom.me(); if (u && (u.isHold || u.bHold)) { clearInterval(zcTimer); clearInterval(zcHold); zconn = false; A.rerenderView(); zattach(); admitted(e.id); return; } }
                 if (A.mq.zoom.shown(zhost)) { clearInterval(zcTimer); clearInterval(zcHold); zconn = false; A.rerenderView(); zattach(); admitted(e.id); return; }
                 if (++n > 20) { clearInterval(zcTimer); const z = { code: T('zNoVid'), reason: 'no video frame', kind: 'video', at: Date.now() }; try { localStorage.setItem('itts-mq-zerr', JSON.stringify(z)); console.warn('[Hỏi Mentor] Khung Zoom không hiện', z); } catch (x) { /* bỏ qua */ } fail(z); }
               };

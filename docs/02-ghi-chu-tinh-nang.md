@@ -853,9 +853,17 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Học viên xếp hàng không ghi câu hỏi: không còn hiện câu mặc định "Em hỏi trực tiếp khi vào phòng." như thể học viên tự viết. Thẻ đang chờ hiện lời giải thích mờ (`qNone`), thẻ câu hỏi trong phòng ẩn hẳn nếu không có gì (có file/kỹ năng thì ghi `qNoneH`), lịch sử ghi `qNoneH`, Sửa câu hỏi để trống ô. Nhận diện chung `A.mq.noQ` (nhận cả câu mặc định cũ khi admin đã đổi `noText`). Chữ sửa ở admin › Cài đặt Mentor › Chữ.
 - Tải lại trang (F5) khi đang trong phòng (hoặc đã bấm Vào phòng ở lượt đang được gọi): học viên tự vào lại Zoom, Cổng Mentor tự mở lại phòng Mentor khi đang có học viên được gọi/trong phòng. Chỉ trong 30 giây đầu sau khi trang tải (Mentor tự rời phòng hay học viên được gọi lại lúc vắng thì không tự vào). Chưa nghe tiếng thì thanh Bật âm thanh sẵn có trong khung phòng nhắc. Đồng hồ lượt chỉ tạm dừng vài giây lúc tải lại.
 - Tắt camera trong phòng: không hiện ảnh đại diện của tài khoản Zoom nữa, thay bằng avatar của app (vòng tròn 2 chữ viết tắt của tên, bỏ mã lượt, màu theo giao diện), cả phía học viên và Cổng Mentor. Tên lấy từ tên app đặt khi vào Zoom (tên học viên, tên Mentor sửa trong admin).
+- Sửa lỗi Zoom tải rồi rớt ra, quay lại chờ gọi (17/12/2026): khi học viên ở phòng chờ Zoom, app giữ lượt mời mỗi 8 giây (trước 30 giây, bằng đúng thời gian chờ bấm Vào phòng mới đổi 60 → 30 nên máy chủ tính gọi lại rồi lỡ lượt). Ở phòng chờ Zoom chưa có khung hình thì không còn tính là lỗi sau 10 giây.
 
 ## Ghi rõ giá khóa lẻ trả một lần (17/12/2026, anh duyệt)
 - Thẻ khóa chưa mua: "490.000đ / khóa · học trong 6 tháng", dòng dưới "hoặc 790.000đ nếu học trong 12 tháng" (trước là "/ 6 tháng", dễ hiểu là trả theo kỳ). Thẻ Trọn bộ: "/ cả lộ trình · học trong 12 tháng". Thẻ nâng cấp: giá đã trừ kèm "trả thêm".
 - Trang thanh toán: dòng phụ gói khóa lẻ, Mentor 3 tháng đổi "81.700đ/tháng" thành "trả một lần, tương đương 81.700đ mỗi tháng học" (mặc định trong `account.js`; nếu admin › Bảng giá đã lưu chữ cũ thì sửa ở đó).
 - Sửa chữ: admin app › Chữ giao diện (`UI_TEXT.priceLe`, `priceLeOr`, `priceGoi`, `priceUp`, `{thang}`). Code: `src/js/views/pages.js` (`A.perLe`, `A.perGoi`). Web giới thiệu sửa cùng lúc (Quản trị web › Học phí, `leUnit`, `fullUnit`). Nguyên tắc: docs/10 mục 19.
 - Chuyên gia trình bày giá và người duyệt độc lập góp ý: bỏ "/ gói" (đổi "/ cả lộ trình"), đổi "/tháng" quy đổi thành "tương đương … mỗi tháng học", thẻ nâng cấp ghi "trả thêm", sửa dòng phụ ở trang thanh toán.
+
+## Giá tự đồng bộ từ một chỗ (17/12/2026, anh duyệt)
+- Anh chốt: sale gửi chính sách giá mới thì chỉ sửa ở admin app › Bán hàng › Bảng giá; app, admin, web giới thiệu (cả tiêu đề, SEO, chia sẻ, landing) tự theo. Cách làm và biến: docs/03 mục 6. Nguyên tắc: docs/10 mục 19.
+- App: dòng phụ gói khóa lẻ, Mentor theo buổi, Mentor theo tháng, Trọn bộ đổi sang mẫu tự tính (`A.priceSub`); dòng phụ đã lưu còn số cũ tự chuyển sang mẫu. Chữ phòng Mentor "dùng trong 6 tháng" đổi thành `{han}` (hạn dùng buổi Mentor). Sổ tay, tour admin bỏ "6 / 12 tháng".
+- Web: tiêu đề Học phí, SEO, chia sẻ đổi "từ 65.800đ/tháng" thành "từ {leFrom} một khóa"; các dòng "12 tháng", "3 tháng Mentor", "Tặng 1 buổi / 1 module" dùng biến.
+- Đã thử: đổi giá Khóa lẻ 490k thành 590k, đổi hạn Trọn bộ, bỏ quà module, đổi giá Mentor: mọi thẻ, dòng phụ, tiết kiệm, % giảm, tiêu đề tự đổi đúng.
+

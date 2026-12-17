@@ -79,7 +79,10 @@ node scripts/pace-test.js          # khi sửa đo tốc độ học (pace.js)
 node scripts/rl-test.js            # khi sửa bài Đọc / Nghe (rl.js, practice, mock)
 node scripts/filter-jump-test.js   # khi sửa hàng nút lọc / cách vẽ lại trang (app.js rerender)
 node scripts/para-coverage.js      # sau khi thêm câu Đọc: câu nào chưa nhận được đoạn liên quan (không cần máy chủ)
+node scripts/viec-kem-theo.js      # trước khi báo xong: in việc kèm theo theo file vừa đổi (docs/checklist-dong-bo.md)
 ```
+
+Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (Danh sách việc kèm theo). Smoke test có bước bấm chuột thật nút Vào phòng Mentor từ trang Hỏi Mentor (sau khi ẩn hộp báo đến lượt), từ hộp báo lớn ở trang khác và từ thanh báo nhỏ: thông báo, nút nổi mới mà che nút là FAIL.
 
 | Script | Kiểm tra |
 |---|---|
@@ -147,6 +150,11 @@ Ghi chú:
 5. **Xuất bản & sao lưu** › tải `content-data.js`.
 6. Thay file `content-data.js` ở gốc repo, commit, đẩy theo mục 5 (và đăng lại artifact). Mọi học viên nhận nội dung mới.
 7. Bấm **Đánh dấu đã xuất bản** để bản nháp khớp bản đã đăng.
+
+**Đổi giá theo chính sách mới của sale (17/12/2026): sửa MỘT chỗ.** Vào admin app › **Bán hàng › Bảng giá** (thẻ Gói khóa học, Mentor, Module), sửa giá, số tháng, quà tặng, rồi xuất bản như trên. Mọi chỗ khác tự theo, không phải sửa tay:
+- App: thẻ khóa, thẻ Trọn bộ, thẻ nâng cấp, trang thanh toán, hộp Mua thêm. Dòng phụ dưới tên gói dùng số tự tính (`A.priceSub` trong `src/js/account.js`: `{gia}` `{moiThang}` `{tietKiem}` `{goc}` `{giam}` `{thang}` `{tangMentor}` `{tangModule}` `{thangMentor}` `{hanMentor}`). Dòng phụ đã lưu còn số viết tay của bản gốc cũ thì tự đổi sang mẫu (`content.js`).
+- Web giới thiệu: đọc bảng giá của app đã build (bot `itts-dong-bo` mỗi ngày, Early bird đọc ngay). Mọi chữ có giá, số tháng, quà tặng dùng biến (`{leFrom}` giá từ một khóa, `{le6}` `{le12}` `{full}` `{fullm}`, `{thangLe}` `{thangLeDai}` `{thangFull}` `{thangMentor}`, `{quaMentor}` `{quaModule}`, `{perMonth}`), gồm cả tiêu đề, mô tả SEO, ảnh/tiêu đề chia sẻ, landing. Quà về 0 thì dòng "Tặng 0 ..." tự ẩn, câu "và 0 module" tự bỏ.
+- Còn phải tự kiểm tra sau khi đổi: tên gói (vd "Khóa lẻ 6 tháng", "+ Mentor 3 tháng") sửa cùng hàng trong Bảng giá; ảnh chia sẻ đã dựng (`assets/img/og-*.jpg` ở repo web) dựng lại ở lần build web kế tiếp. Lệ phí thi (Đăng ký thi) là giá của nơi thi, không thuộc bảng giá.
 
 **Website giới thiệu (thetutors.edu.vn, repo `itts-app-web-info`) khác app từ 16/12/2026:** Quản trị web (đường dẫn bí mật `thetutors.edu.vn/<địa-chỉ-riêng>/`, đổi ở Quản trị web › Tài khoản › Địa chỉ trang quản trị; chi tiết bảo mật ở `docs/bao-mat.md` của repo web) phải đăng nhập (tài khoản do vai trò Quản trị thêm ở Cài đặt › Tài khoản; lần đầu phải đổi mật khẩu tạm). Lưu thay đổi là lưu nháp chung trên máy chủ; **Cài đặt › Xuất bản** bấm Xuất bản là xong, khoảng 10 đến 15 phút sau web đổi (workflow `xuat-ban.yml` tự lấy bản mới, dựng, kiểm tra, đăng). Không còn tải file `noi-dung.json` lên GitHub. Form Đăng ký tư vấn trên web lưu vào database của web, xem ở Quản trị web › Yêu cầu tư vấn (có Xuất Excel); Google Sheet chỉ còn là bản chép phụ không bắt buộc. Database: Vercel Postgres, secret `URL_DATABASE` ở repo web. Chi tiết: README repo web, mục "Máy chủ API".
 

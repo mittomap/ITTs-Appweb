@@ -15,10 +15,10 @@
      Đã có khóa lẻ còn hạn mà mua Trọn bộ cùng kỳ thi = nâng cấp: trả giá Trọn bộ trừ số đã trả cho các khóa đó (A.bundleQuote).
      Tên, mô tả có thể dùng {kythi} (VSTEP / APTIS) và {n} (số khóa trong lộ trình). Sửa trong admin: Bán hàng › Bảng giá › thẻ Gói khóa học. */
   A.APP_PLANS = [
-    { id: 'pkg01', name: 'Khóa lẻ 6 tháng', sub: '1 khóa · trả một lần, tương đương 81.700đ mỗi tháng học', price: 490000, months: 6 },
-    { id: 'pkg02', name: 'Khóa lẻ 12 tháng', sub: '1 khóa · trả một lần, tương đương 65.800đ mỗi tháng học · tiết kiệm 190.000đ', price: 790000, months: 12 },
-    { id: 'full', name: 'Trọn bộ {kythi}', sub: 'Cả {n} khóa {kythi}, một hạn chung · tặng 1 buổi Mentor định hướng và 1 module tự chọn', price: 1290000, months: 12, bundle: true, giftMentor: 1, giftModule: 1, best: true },
-    { id: 'fullm', name: 'Trọn bộ {kythi} + Mentor 3 tháng', sub: 'Trọn bộ {n} khóa kèm Mentor không giới hạn 3 tháng (hỏi bài, chữa bài ngắn khi gọi video), bắt đầu khi bạn cần', price: 1990000, months: 12, bundle: true, mentorMonths: 3, giftMentor: 1, giftModule: 1 }
+    { id: 'pkg01', name: 'Khóa lẻ 6 tháng', sub: '1 khóa · trả một lần, tương đương {moiThang} mỗi tháng học', price: 490000, months: 6 },
+    { id: 'pkg02', name: 'Khóa lẻ 12 tháng', sub: '1 khóa · trả một lần, tương đương {moiThang} mỗi tháng học · tiết kiệm {tietKiem}', price: 790000, months: 12 },
+    { id: 'full', name: 'Trọn bộ {kythi}', sub: 'Cả {n} khóa {kythi}, một hạn chung · tặng {tangMentor} buổi Mentor định hướng và {tangModule} module tự chọn', price: 1290000, months: 12, bundle: true, giftMentor: 1, giftModule: 1, best: true },
+    { id: 'fullm', name: 'Trọn bộ {kythi} + Mentor 3 tháng', sub: 'Trọn bộ {n} khóa kèm Mentor không giới hạn {thangMentor} tháng (hỏi bài, chữa bài ngắn khi gọi video), bắt đầu khi bạn cần', price: 1990000, months: 12, bundle: true, mentorMonths: 3, giftMentor: 1, giftModule: 1 }
   ];
   /* Gói của bản cũ (trước 15/12): Combo Toàn diện pkg05, tên "App Tự học". Bản nháp / bản xuất bản cũ thì giữ giá Khóa lẻ, thay phần còn lại bằng bảng mới */
   A.APP_PLANS_DEF = JSON.parse(JSON.stringify(A.APP_PLANS));
@@ -34,6 +34,20 @@
     return `<div class="co-inc"><span class="co-inc-l">${A.esc(T.bundleInc || 'Gồm các khóa:')}</span>${ids.map((id) => `<span class="co-inc-c">${A.esc(nm(id))}</span>`).join('')}${term ? `<small>${A.esc(term)}</small>` : ''}</div>`;
   };
   A.planText = (t, exam) => String(t || '').replace(/\{kythi\}/g, exam || '').replace(/\{n\}/g, A.pathOf(exam).length);
+  /* Dòng phụ của gói (Bảng giá, Mentor): số quy đổi TỰ TÍNH từ giá, không viết tay (17/12/2026, anh: đổi giá ở MỘT chỗ là mọi nơi theo).
+     {gia} giá gói, {thang} số tháng, {moiThang} giá quy ra mỗi tháng, {tietKiem} tiết kiệm so với mua lẻ gói nhỏ nhất cùng loại,
+     {goc} giá gốc (combo buổi Mentor = số buổi × giá một buổi), {giam} % giảm so với giá gốc, {soBuoi} số buổi, {hanMentor} hạn dùng buổi Mentor (tháng),
+     {tangMentor} {tangModule} quà tặng, {thangMentor} số tháng Mentor kèm Trọn bộ; cùng {kythi} {n} như planText */
+  A.priceSub = (p, exam) => { if (!p) return ''; const t = exam === false ? String(p.sub || '') : A.planText(p.sub, exam); /* exam false: giữ {kythi} {n} cho web tự điền */ if (t.indexOf('{') < 0) return t;
+    const num = +(String(p.id || '').replace(/\D/g, '')) || 1, CP = A.coursePlans(), MM = A.MENTOR_MONTHLY || [], one = A.MENTOR_PRICE || 0;
+    const fam = CP.includes(p) ? 'course' : MM.includes(p) ? 'month' : (A.MENTOR || []).includes(p) ? 'session' : p.bundle ? 'bundle' : '';
+    const thang = p.months || (fam === 'month' ? num : 0), r100 = (x) => Math.round(x / 100) * 100, price = +p.price || (p.qty ? one : 0);
+    let goc = 0;
+    if (fam === 'course') { const b = CP.slice().sort((a, c) => a.price / a.months - c.price / c.months).pop(); goc = b && b !== p ? r100(b.price / b.months * thang) : 0; }
+    else if (fam === 'month') { const b = MM.slice().sort((a, c) => (+(a.id || '').replace(/\D/g, '') || 1) - (+(c.id || '').replace(/\D/g, '') || 1))[0]; const bn = b ? +(String(b.id).replace(/\D/g, '')) || 1 : 1; goc = b && b !== p ? r100(b.price / bn * thang) : 0; }
+    else if (fam === 'session') goc = one * (p.qty ? 1 : num);
+    const V = { gia: A.money(price), thang, moiThang: thang ? A.money(r100(price / thang)) : '', tietKiem: goc > price ? A.money(goc - price) : '', goc: goc ? A.money(goc) : '', giam: goc > price ? Math.round((1 - price / goc) * 100) + '%' : '', soBuoi: p.qty ? 1 : num, hanMentor: A.MENTOR_VALID, tangMentor: p.giftMentor || 0, tangModule: p.giftModule || 0, thangMentor: p.mentorMonths || 0 };
+    return t.replace(/\{(\w+)\}/g, (m, k) => (k in V ? V[k] : m)).replace(/\s*·\s*tiết kiệm\s*(?=·|$)/g, '').replace(/(^|·)\s*Giảm\s*(?=·|$)/g, '$1').replace(/(^|·)\s*gốc\s*(?=·|$)/g, '$1').replace(/·\s*·/g, '·').replace(/,?\s*(?:và|,)\s*0 (?:module tự chọn|buổi Mentor định hướng)/g, '').replace(/([Tt]ặng) 0 (?:buổi Mentor định hướng|module tự chọn) và /g, '$1 ').replace(/\s*·\s*tặng 0 (?:buổi Mentor định hướng|module tự chọn)\s*(?=·|$)/g, '').replace(/^\s*·\s*|\s*·\s*$/g, ''); };
   A.planName = (P, exam) => A.planText(P && P.name, exam);
   /* Mua thêm module: cả bộ module một giá */
   A.MODULE_ALL = 790000;
@@ -196,14 +210,14 @@
   /* Mentor theo buổi (anh chốt 10/12: 120.000đ/buổi, combo 5 buổi giảm 10%); chấm 10 bài 1-1 / Mock test = PKG-06 */
   A.MENTOR_PRICE = 120000;
   A.MENTOR = [
-    { id: 'mt1', name: 'Buổi lẻ', qty: true, months: 0, sub: '120.000đ/buổi · mỗi buổi là một ngày gọi video với Mentor ngay trong app (trong ngày vào phòng mấy lượt cũng được) · dùng trong 6 tháng' },
-    { id: 'mt5', name: 'Combo 5 buổi', price: 540000, months: 0, sub: 'Giảm 10% · gốc 600.000đ · 5 ngày gọi video với Mentor · dùng trong 6 tháng', best: true },
+    { id: 'mt1', name: 'Buổi lẻ', qty: true, months: 0, sub: '{gia}/buổi · mỗi buổi là một ngày gọi video với Mentor ngay trong app (trong ngày vào phòng mấy lượt cũng được) · dùng trong {hanMentor} tháng' },
+    { id: 'mt5', name: 'Combo 5 buổi', price: 540000, months: 0, sub: 'Giảm {giam} · gốc {goc} · {soBuoi} ngày gọi video với Mentor · dùng trong {hanMentor} tháng', best: true },
     { id: 'combo', name: 'Chấm Mock test 1-1 (10 bài)', price: 2000000, months: 0, sub: 'Mentor chấm và chữa full đề Viết, Nói 1-1 với bạn' }
   ];
   /* Mentor không giới hạn theo tháng: hỏi bài và chữa bài ngắn qua hàng chờ Zoom trong app, không giới hạn số lượt (chấm full đề Viết, Nói là gói Chấm Mock test). Mua riêng thì tính từ ngày mua */
   A.MENTOR_MONTHLY = [
     { id: 'mu1', name: 'Không giới hạn 1 tháng', sub: 'Hỏi bài, chữa bài ngắn khi gọi video với Mentor trong giờ Mentor sẵn sàng, không giới hạn số lượt', price: 500000 },
-    { id: 'mu3', name: 'Không giới hạn 3 tháng', sub: 'Trả một lần, tương đương 450.000đ mỗi tháng · tiết kiệm 150.000đ · hỏi bài, chữa bài ngắn khi gọi video, không giới hạn số lượt', price: 1350000, best: true }
+    { id: 'mu3', name: 'Không giới hạn 3 tháng', sub: 'Trả một lần, tương đương {moiThang} mỗi tháng · tiết kiệm {tietKiem} · hỏi bài, chữa bài ngắn khi gọi video, không giới hạn số lượt', price: 1350000, best: true }
   ];
   /* Hạn dùng buổi Mentor (tháng, sửa trong admin › Khung giờ & phòng Mentor: validMonths) */
   Object.defineProperty(A, 'MENTOR_VALID', { get: () => Math.max(1, +(A.MENTOR_ROOM || {}).validMonths || 6), configurable: true });
@@ -333,7 +347,7 @@
     const modSel = new Set(cur === 'module' && sel ? [sel] : []);
     if (sel && cur !== 'module') { if (cur === 'mentor' && A.MENTOR_MONTHLY.some((m) => m.id === sel)) { mmode = 'month'; pickOf.month = sel; } else pickOf[cur] = sel; }
     const opt = (o, on, type) => (on = on && !consult, `<label class="sh-opt${on ? ' on' : ''}${o.owned ? ' owned' : ''}${o.hero ? ' hero' : ''}"><input type="${type}" name="sh-${cur}" value="${o.id}" ${on ? 'checked' : ''} ${o.owned ? 'disabled' : ''}>
-      <span class="sh-tx"><b>${esc(o.name)}${o.hero || o.best ? A.bestMark() : ''}</b><small>${o.sub}</small></span>
+      <span class="sh-tx"><b>${esc(o.name)}${o.hero || o.best ? A.bestMark() : ''}</b><small>${A.priceSub(o)}</small></span>
       ${o.qty ? `<span class="qty"><button type="button" data-qty="-1" aria-label="Bớt 1 buổi">−</button><b>${qty}</b><button type="button" data-qty="1" aria-label="Thêm 1 buổi">+</button></span>` : ''}
       <span class="sh-price">${o.owned ? 'Đã có' : (o.was ? `<s class="co-was">${A.money(o.was)}</s>` : '') + A.money(o.qty ? qty * A.MENTOR_PRICE : o.price)}</span></label>`);
     /* Lựa chọn đầu danh sách ở mọi tab: chưa chọn gói, để lại số điện thoại cho trung tâm tư vấn */

@@ -195,7 +195,7 @@
     return `<a class="course-card bundle other" href="#/khoa-hoc/${path[0]}" data-tour-at="bundle">${A.courseCover(L[L.length - 1])}
       <div class="c-head"><h3>${esc(A.planName(B, exam))}</h3>${save > 0 ? `<span class="tag t-red">Tiết kiệm ${A.money(save)}</span>` : ''}</div>
       <div class="c-tb">${L.map((k) => lvl(k)).join('')}</div>
-      <p>${esc(A.planText(B.sub, exam))}</p>
+      <p>${esc(A.priceSub(B, exam))}</p>
       <div class="price"><div class="pr-l"><b>${E ? `<s>${A.money(B.price)}</s>${A.money(EP)}` : A.money(B.price)}<span class="pr-per"> ${esc(A.perGoi(B.months))}</span></b>${M ? `<div class="pr-old">hoặc ${A.money(A.earlyPrice(M) != null ? A.earlyPrice(M) : M.price)} kèm Mentor ${M.mentorMonths} tháng</div>` : ''}${E ? A.upCountdown(E.end) : ''}</div><span class="pr-acts"><span class="btn b-r btn-sm" role="button" data-checkout="${path[0]}" data-plan="${esc(B.id)}">${esc((A.UI_TEXT || {}).bundleBtn || 'Mua Trọn bộ')}</span></span></div></a>`;
   };
 
