@@ -22,7 +22,7 @@
     setTimeout(() => window.addEventListener('hashchange', hc), 0);
     if (last) last.remove();
     last = el; document.body.appendChild(el);
-    const f = el.querySelector('[data-dlg="1"]') || el.querySelector('button'); if (f) f.focus();
+    const f = el.querySelector('[data-dlg="1"]') || el.querySelector('button'); if (f) f.focus({ preventScroll: true }); /* không cuộn popup dài xuống nút cuối: học viên phải thấy tiêu đề, nút đóng trước */
   });
 
   /* Link thoát có data-guard: hỏi trước khi rời bài đang làm */

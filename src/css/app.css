@@ -247,7 +247,7 @@ button.ses-h:hover{background:var(--soft2)}
 .segs i.cur{background:var(--ac);box-shadow:none}
 .pring{--p:0;width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink2);background:conic-gradient(var(--c,var(--grn)) calc(var(--p)*1%),var(--soft) 0)}
 .pring>span{width:32px;height:32px;border-radius:50%;background:var(--card);display:grid;place-items:center}
-.pring.doing{--c:var(--org);color:var(--orgI)}
+.pring.doing,.pring.done{--c:var(--org);color:var(--orgI)}
 .pring.passed{background:var(--grn)}.pring.passed>span{background:var(--grn);color:#fff}
 .pring.locked{background:var(--soft)}.pring.locked>span{background:var(--soft);color:var(--faint)}
 .l-rule{margin:14px 18px 18px;font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center}
@@ -473,8 +473,7 @@ button.ses-h:hover{background:var(--soft2)}
 .path{display:flex;flex-direction:column;gap:12px}
 .sess{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:16px;background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);text-decoration:none;color:var(--ink);text-align:left;width:100%}
 .sess:hover{border-color:var(--line2)}
-.sess.doing{border-color:var(--org);box-shadow:0 3px 0 var(--org)}
-.sess.passed{border-color:var(--grn);box-shadow:0 3px 0 var(--grn)}
+/* docs/10: không dùng viền màu để báo trạng thái; vòng tiến độ + nhãn chữ đã nói đủ */
 .sess.locked{cursor:pointer;box-shadow:none;border-style:dashed}
 .sess.locked>*{opacity:.6}
 .sess.locked:hover>*{opacity:.85}
@@ -485,7 +484,7 @@ button.ses-h:hover{background:var(--soft2)}
 .sess small{font-size:13px;color:var(--ink2);line-height:1.6}
 .sess .fx{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;background:var(--soft);font-size:12px;font-weight:700;text-align:center;margin-right:4px}
 .sess .badge{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
-.sess .badge.b-passed{background:var(--grnT);color:var(--grnI)}.sess .badge.b-doing{background:var(--ambT);color:var(--amb)}
+.sess .badge.b-passed{background:var(--grnT);color:var(--grnI)}.sess .badge.b-doing{background:var(--ambT);color:var(--amb)}.sess .badge.b-done{background:var(--ambT);color:var(--amb)}
 @media (max-width:600px){.sess{flex-wrap:wrap;padding:16px}.sess .btn{width:100%}}
 @media (max-width:640px){.course-hero .ring.lg,.course-hero .mascot{display:none}}
 

@@ -22,7 +22,7 @@ dev.html              App học viên nạp từng file nguồn; thứ tự <scr
 admin.html            Trang quản trị (nạp bản đóng gói app + src/admin/*)
 content-data.js       Nội dung đã xuất bản từ admin (window.ITTS_CONTENT). {} = dùng nội dung gốc trong code
 version.json          Số phiên bản hiện tại, app đọc để nhắc tải lại
-dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ các bản trong 2 ngày gần nhất); app-<V>.js đủ nội dung, dùng cho admin
+dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ các bản trong 6 giờ gần nhất, ít nhất 12 bản); app-<V>.js đủ nội dung, dùng cho admin
 dist/hv-<V>.js        Gói của app học viên (index.html): nội dung buổi các khóa phụ chỉ có khung
 dist/bai-<V>.js       Nội dung buổi đầy đủ của các khóa phụ, app tải sau khi trang đầu đã hiện (src/js/sessionsload.js)
 assets/               Logo, favicon
@@ -61,7 +61,7 @@ Script làm:
    Cho app học viên: `scripts/split-sessions.js` tách nội dung buổi của các khóa phụ (mọi `data/sessions-*.js` không đụng tới khóa chính) thành khung buổi nằm trong `dist/hv-<V>.js` và nội dung đầy đủ `dist/bai-<V>.js`. App vẽ trang đầu bằng khung (tên buổi, số trang, loại trang: đủ cho danh sách buổi, phần trăm, mở khóa, đếm câu sai), tải ngầm `bai` khi rảnh; vào học buổi hay Sổ câu sai của khóa phụ trước khi tải xong thì hiện màn chờ "Đang mở bài học…" (chữ ở `UI_TEXT.lessonLoading`, `lessonLoadFail`, `lessonLoadRetry`). Khóa nào admin đã xuất bản nội dung riêng thì giữ bản của admin. Gói đầu từ 1,47 MB xuống khoảng 0,67 MB (nén gzip). `index.html` có màn mở app (logo) hiện ngay khi trang vừa tải.
 3. Sinh `index.html` từ `dev.html` (chỉ nạp 1 JS + 1 CSS, có `onerror` tự tải lại một lần nếu file đóng gói không tồn tại).
 4. Ghi `version.json`.
-5. Xóa bản đóng gói cũ hơn 2 ngày (luôn giữ ít nhất 4 bản) để trang HTML cũ còn trong bộ nhớ đệm vẫn tìm thấy file.
+5. Xóa bản đóng gói (app, hv, bai, css, kể cả file mồ côi) cũ hơn 6 giờ (luôn giữ ít nhất 12 bản) để trang HTML cũ còn trong bộ nhớ đệm (Pages đệm 10 phút) vẫn tìm thấy file; `git add -A dist/` đưa cả việc xóa vào git. Trước 17/12/2026 giữ 2 ngày làm `dist/` lên 1841 file, 5,3 GB (giới hạn GitHub Pages 1 GB).
 
 Tên file mang số phiên bản để không trình duyệt / CDN nào dùng lại bản cũ (chỉ thêm `?v=` là chưa đủ). Commit cả thư mục `dist/` sau khi build.
 
@@ -286,7 +286,7 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 
 | Hiện tượng | Nguyên nhân thường gặp | Cách xử lý |
 |---|---|---|
-| App trắng ngay sau khi đăng | Trang HTML cũ trong bộ nhớ đệm trỏ tới file `dist/app-<V>` đã xóa | `onerror` trên thẻ script tự tải lại một lần với `?r=`; build giữ bản 2 ngày nên ít gặp. Người dùng: Ctrl+Shift+R |
+| App trắng ngay sau khi đăng | Trang HTML cũ trong bộ nhớ đệm trỏ tới file `dist/app-<V>` đã xóa | `onerror` trên thẻ script tự tải lại một lần với `?r=`; build giữ bản 6 giờ (ít nhất 12 bản) nên ít gặp. Người dùng: Ctrl+Shift+R |
 | Vẫn thấy bản cũ | Pages đệm ~10 phút | Đợi, hoặc tải lại cứng. App tự nhắc khi `version.json` mới hơn |
 | Admin trắng / hiện "Trang quản trị chưa mở được" | Bản cũ trong đệm, hoặc bản nháp admin không khớp cấu trúc mới | `guard.js` hiện lỗi cụ thể; tải lại cứng, nếu vẫn lỗi bấm "Xóa bản nháp quản trị và tải lại" (chỉ xóa `itts-admin-draft|log|pub` trên máy đó) |
 | Dữ liệu cũ/hỏng trong trình duyệt (bản nháp sai cấu trúc, bài thi làm dở từ bản cũ, hồ sơ thiếu trạng thái) | Sửa tay `localStorage`, bản cũ | Đã chặn: `A.contentOK` (`content.js`) kiểm hình dạng từng nhóm nội dung trước khi áp, nhóm nào sai thì dùng nội dung gốc; bài thi thử làm dở sai cấu trúc thì làm lại từ đầu; hồ sơ thiếu trạng thái hiện trạng thái đầu. Đã thử ghi rác vào mọi khóa `itts-*`: app và admin không trắng trang |

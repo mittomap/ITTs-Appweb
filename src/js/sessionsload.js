@@ -24,7 +24,7 @@
     state = 'loading';
     const s = document.createElement('script');
     s.src = window.ITTS_LAZY; s.async = true;
-    s.onerror = () => { state = 'idle'; s.remove(); const w = waits; waits = []; A._ssFail = true; w.filter((f) => f.reroute).forEach((f) => f()); if (w.some((f) => !f.reroute) && A.toast) A.toast((A.UI_TEXT || {}).lessonLoadFail || 'Chưa tải được bài học. Kiểm tra mạng rồi thử lại.'); };
+    s.onerror = () => { state = 'idle'; s.remove(); const w = waits; waits = []; A._ssFail = w.length > 0; /* lượt tải ngầm lỗi khi không ai chờ thì không đặt cờ, kẻo nút Thử lại phải bấm hai lần */ w.filter((f) => f.reroute).forEach((f) => f()); if (w.some((f) => !f.reroute) && A.toast) A.toast((A.UI_TEXT || {}).lessonLoadFail || 'Chưa tải được bài học. Kiểm tra mạng rồi thử lại.'); };
     document.head.appendChild(s);
   };
   /* Chạy f khi đã có đủ nội dung (tải ngay nếu chưa tải) */

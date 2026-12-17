@@ -951,3 +951,12 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - `A.PATHS.VSTEP` = Pre-VSTEP → B1 → B2; khóa không nằm trong lộ trình (B1 Cấp tốc) thì trang khóa ẩn khối "Vị trí trong lộ trình". `COURSE_INFO.booksHead` (tùy chọn) đổi tiêu đề ô Học liệu.
 - Nháp admin cũ còn giá trị chính sách cũ (Nền tảng A2, B1 30 buổi, Đạt B2, lộ trình cũ) được `A.contentFill` thay bằng bản mới khi mở; khóa `vstep-ld` bị bỏ khỏi nháp (`GONE`).
 - Nguồn và bảng đối chiếu: [chinh-sach-khoa-hoc.md](chinh-sach-khoa-hoc.md).
+
+### Sửa sau vòng audit toàn diện 17/12/2026
+- Nút Học tiếp (Trang chủ, thẻ Tiếp tục học): khi không còn buổi nào vừa mở vừa chưa xong (vd xong Buổi 1 nhưng chưa đạt để mở Buổi 2) thì về buổi đã mở xa nhất, không nhảy tới buổi cuối khóa (`nextSession`, `views/pages.js`).
+- Thẻ buổi ở trang khóa có thêm trạng thái "Đã học xong · x% đúng" (đã bấm Hoàn thành nhưng chưa đạt mức mở buổi sau), nút "Ôn lại"; bỏ viền màu `.sess.doing/.passed` theo docs/10.
+- Bấm buổi đang khóa ở khóa chưa mua / hết hạn (ngoài buổi học thử): đi thẳng trang mở khóa của buổi, không hiện câu "Bạn đã mua khóa nên vẫn mở được" (`A.sessionOpen`).
+- Hồ sơ: "Mục tiêu <kỳ thi của khóa đang học> <bậc>" thay cho "Mục tiêu VSTEP" viết cứng.
+- Hộp thoại chung (`dialog.js`) đặt focus không cuộn: popup Mua thêm trên điện thoại mở ra thấy tiêu đề, nút đóng, tab.
+- Tải bài lỗi: nút Thử lại một lần là tải lại (`sessionsload.js` chỉ đặt cờ lỗi khi có người đang chờ).
+- Thi thử: "nhờ Mentor chấm" thay "gửi cho Tutor chấm".
