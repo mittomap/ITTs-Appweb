@@ -1,0 +1,35 @@
+# CLAUDE.md: repo APP (mittomap/itts-appweb)
+
+> **Repo này = [app]**: app học viên (`index.html`), trang quản trị app (`admin.html`), Cổng Mentor (`mentor.html`).
+> **KHÔNG phải** web giới thiệu thetutors.edu.vn: web nằm ở repo **mittomap/itts-app-web-info** ([web], có `CLAUDE.md` riêng).
+> "Web" anh nói mặc định là web giới thiệu. "Quản trị web" là admin của web giới thiệu, không phải `admin.html` ở đây.
+
+Đọc tiếp: **[docs/00-so-do-tri-thuc.md](docs/00-so-do-tri-thuc.md)** (việc gì sửa file nào, đọc docs nào). Đừng đọc cả docs/ hay cả file lớn; dùng `grep -n` rồi đọc đoạn cần.
+
+## Lệnh
+
+```bash
+./scripts/build.sh                                       # sau mọi sửa trong src/, dev.html, admin.html (cần Node; tự git add dist/ + trang HTML)
+python3 -m http.server 8765 & node scripts/smoke-test.js # BẮT BUỘC trước khi đẩy (Playwright, cổng 8765)
+node scripts/url-test.js                                 # khi đụng URL / điều hướng (các test khác: docs/03 mục 4)
+```
+
+Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.html`, `mentor.html`, `version.json`, `dist/`, `huong-dan/`, `src/js/data/guidebook-shots.js` là file SINH RA, không sửa tay.
+
+## Đẩy code (bắt buộc, theo quy trình của anh)
+
+1. `git fetch origin main && git merge origin/main` ngay trước khi đẩy (nhiều thread song song). Xung đột ở `index.html`, `admin.html`, `mentor.html`, `dev.html`, `version.json`, `dist/`: lấy bản nào cũng được rồi chạy lại `build.sh`.
+2. `build.sh` → `smoke-test.js` → commit → `git push origin HEAD:main` và `git push origin HEAD:claude/project-thread-hwxu91` (GitHub Pages chạy từ nhánh này; CI `ci.yml` cũng tự đưa sau khi smoke qua). Không mở PR.
+3. Đăng artifact app `LSCkJMtjztdv6jK8soFxGh` (và artifact admin `3hkMLTCkHBXALd3whKPkYc` nếu đổi admin) từ bản đã gộp main. Danh sách file: docs/03 mục 5.
+4. Cùng lần đẩy: cập nhật docs/ (02 tính năng, 03 vận hành, 04 việc dev còn làm), tour (`src/js/tour.js`, `TOUR` trong settings), Sổ tay nếu đổi giao diện; **đổi cấu trúc (thêm/bỏ/đổi tên file, thư mục, trang, mục admin) thì sửa luôn docs/00-so-do-tri-thuc.md và file này**.
+5. Đổi tính năng / giao diện học viên → kiểm web giới thiệu có phải sửa theo không (repo web đọc `index.html` đã build của app, ảnh chụp; docs/00 mục 8). Báo cáo có mục "Web giới thiệu" và danh sách file docs/ đã sửa.
+
+## Nguyên tắc tóm tắt (đầy đủ: docs/10)
+
+- Dùng lại thành phần sẵn có (nút, popup, thẻ, `A.pageHead`, `.sh-seg`, line icon `A.icon`); không tạo kiểu mới khi đã có mẫu.
+- Không viền màu / vạch màu để nhấn; dùng nền nhạt, chấm màu, nhãn chữ. Mỗi vùng một điểm nhấn.
+- Không class/id bắt đầu bằng `ad-`, `ads`, `banner`... (tiện ích chặn quảng cáo ẩn mất). Trang quản trị, Cổng Mentor dùng `qtr-`, trình soạn `st-`; `qt-` là của dạng câu hỏi (docs/00 mục 6).
+- Mọi chữ / nội dung mới phải sửa được trong admin (thêm vào `src/js/data/settings.js` hoặc dữ liệu tương ứng + ô trong `src/admin/admin.js`), không code cứng. Nháp cũ phải mở được: thiếu khóa mới thì tự điền mặc định.
+- Giao diện hợp từng loại học viên (chỉ VSTEP, chỉ APTIS, cả hai, chưa mua gì).
+- Thay đổi giao diện / luồng: người duyệt độc lập (subagent mới) soát trước khi báo; tự chụp ảnh máy tính + điện thoại.
+- Không dùng công cụ remote-browser; kiểm bằng Playwright headless. Video giới thiệu (`scripts/demo-video/`) đang TẠM DỪNG.

@@ -327,7 +327,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 ## Quản trị
 
 ### 22. Trang quản trị
-- **Mô tả:** `admin.html`. Nhóm mục (sắp lại theo việc 16/12/2026, xem mục Menu quản trị theo việc ở cuối file): Hôm nay, Việc cần xử lý, Nội dung học, Kỳ thi, Bán hàng, Mentor, Trải nghiệm học viên, Hướng dẫn, Cài đặt.
+- **Mô tả:** `admin.html`. Nhóm mục (sắp lại theo việc 16/12/2026, xem mục Menu quản trị theo việc ở cuối file): Hôm nay, Việc cần xử lý, Nội dung học, Kỳ thi, Bán hàng, Mentor, Trải nghiệm học viên, Hướng dẫn học viên, Hướng dẫn nhân sự, Cài đặt.
 - **File chính:** `src/admin/admin.js`, `admin.css`, `guard.js` (bảng lỗi thay cho trang trắng), `flag.js` / `flag-standalone.js`.
 - **Dữ liệu:** `itts-admin-draft` (bản nháp nội dung), `itts-admin-log` (lịch sử), `itts-admin-pub` (bản đã đánh dấu xuất bản), `itts-admin-preview` (bật xem trước bản nháp trên app cùng máy).
 - **Mỗi loại nội dung chỉ một chỗ sửa:** lộ trình buổi (`SYLLABUS`), nội dung buổi (`VSTEP_SESSIONS` cho B1, `COURSE_SESSIONS` cho khóa khác), đề luyện tập (`PRACTICE`), đề thi thử (`MOCKS`) chỉ soạn ở trình soạn. Các mục bảng cũ của 4 khóa này đã ẩn khỏi menu (`hidden: true` trong `SECTIONS`); link cũ và kết quả tìm kiếm (`#/noi-dung-buoi/0/~parts/2/~pages/1`, `#/de-luyen-tap/4/~qs/1`, `#/de-thi-thu/2`, `#/lo-trinh-buoi`) tự chuyển sang đúng chỗ trong trình soạn (`studioHash` trong `admin.js`).

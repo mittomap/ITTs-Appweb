@@ -1,5 +1,7 @@
 # ITTs - Appweb
 
+> **Bắt đầu ở đây:** [CLAUDE.md](CLAUDE.md) (lệnh, quy trình đẩy) và [docs/00-so-do-tri-thuc.md](docs/00-so-do-tri-thuc.md) (bản đồ file, tính năng). Web giới thiệu thetutors.edu.vn là repo khác: `mittomap/itts-app-web-info`.
+>
 > **Tài liệu bàn giao cho dev:** [docs/](docs/README.md) gồm Biên bản bàn giao, Ghi chú tính năng, Mô tả vận hành và Việc còn phải triển khai.
 
 Mã nguồn demo cho **app học tiếng Anh The Tutors** (slogan: *You deserve better*): web app responsive, gồm 2 loại khóa học **VSTEP** và **APTIS**. Bản này làm trước khóa **VSTEP**; các khóa APTIS đang soạn bài.
@@ -42,9 +44,11 @@ Mọi màn hình có URL riêng dạng `#/...` (hash route: chạy được cả
 | `#/ho-so`, `#/ho-so/ban-dong-hanh` | Hồ sơ, mục Bạn đồng hành | `#/profile`, `#/profile/buddy` |
 | `#/ho-so/danh-hieu` | Bộ sưu tập danh hiệu (đã đạt, chưa đạt, danh hiệu đang đeo) | |
 | `#/hoi-mentor` | Hỏi Mentor: xếp hàng gặp Mentor qua Zoom, câu hỏi bằng chữ ngoài giờ | |
-| `#/ho-so/dang-ky-thi` | Đăng ký thi: danh sách hồ sơ | `#/exam-reg` |
-| `#/ho-so/dang-ky-thi/moi` | Đăng ký kỳ thi mới | `#/exam-reg/new` |
-| `#/ho-so/dang-ky-thi/:mã`, `/:mã/sua` | Xem, sửa một hồ sơ | `#/exam-reg/r/:id`, `#/exam-reg/edit/:id` |
+| `#/dang-ky-thi` | Đăng ký thi: danh sách hồ sơ | `#/exam-reg`, `#/ho-so/dang-ky-thi` |
+| `#/dang-ky-thi/moi` | Đăng ký kỳ thi mới | `#/exam-reg/new` |
+| `#/dang-ky-thi/:mã`, `/:mã/sua` | Xem, sửa một hồ sơ | `#/exam-reg/r/:id`, `#/exam-reg/edit/:id` |
+| `#/so-tay[/:trang]` | Sổ tay hướng dẫn bằng ảnh | |
+| `#/gio-hang`, `#/thanh-toan[/:mã khóa]`, `#/thanh-toan/don-hang/:mã` | Giỏ hàng, thanh toán, đơn hàng | |
 
 Trang quản trị (`admin.html`): `#/<mục>` cho từng mục (`#/tong-quan`, `#/phan-anh`, `#/khoa-hoc`, `#/noi-dung-buoi`, `#/de-luyen-tap`, `#/de-thi-thu`, `#/bo-tu-vung`, `#/ho-so-thi`, `#/lich-thi`, `#/xuat-ban`, `#/lich-su`...), `#/<mục>/<vị trí>/~<khóa>...` để sửa sâu (vd. `#/noi-dung-buoi/0`), `#/<nhóm>/<khóa>` cho mục nhiều khóa (vd. `#/thong-tin-ky-thi/vstep-format`), `#/ho-so-thi/:mã` cho một hồ sơ thi. Link cũ `#/s/...`, `#/e/...` tự chuyển.
 
