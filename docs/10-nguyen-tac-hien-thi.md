@@ -216,7 +216,8 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 - **Số mục mỗi trang:** admin › Cài đặt › Cỡ hiển thị (`DISPLAY.perPage` = 10 cho app học viên, `perPageAdmin` = 15 cho trang quản trị và Cổng Mentor). Danh sách dòng thấp (Sổ tay từ vựng) được gấp đôi; lịch sử Hỏi Mentor giữ số riêng `histPer`. Chữ trên thanh sửa ở Chữ trên app (`pgPrev`, `pgNext`, `pgPage`, `pgRange`...).
 - **Giữ bộ lọc, về trang 1 khi đổi lọc:** truyền bộ lọc / chữ tìm đang dùng vào `key`; đổi lọc là về trang 1, chuyển trang không đụng bộ lọc. Danh sách ngắn lại (xóa, đổi trạng thái) thì tự lùi về trang cuối còn lại.
 - **Không nhảy bố cục:** bấm chuyển trang thì đầu danh sách (kèm tiêu đề hoặc hàng lọc ngay trên, đánh dấu vỏ bằng `data-pgl="id"`) về sát dưới thanh trên cùng; tiêu điểm bàn phím ở lại nút cùng chiều. Chia theo nhóm hiển thị, không cắt đôi một nhóm (Lịch sử mua chia theo đơn).
-- **Không chia trang:** danh sách đang diễn ra cần thấy hết và tự làm mới liên tục (Toàn bộ hàng chờ Mentor), danh sách trong trình soạn có kéo thả (đã tách theo khóa, kỹ năng).
+- **Danh sách tự làm mới** (Toàn bộ hàng chờ Mentor, anh chốt 17/12: học viên vào tuần tự nên cũng chia trang): lần vẽ lại tự động giữ trang đang xem; số thứ tự tính theo cả hàng, không theo trang.
+- **Không chia trang:** danh sách trong trình soạn có kéo thả (đã tách theo khóa, kỹ năng).
 - **Ô nhập trong dòng:** dòng có ô gõ (trả lời tin nhắn) phải giữ chữ gõ dở khi chuyển trang.
 - **Hai số tổng:** đã có "1–15 trong 37" thì không thêm "37 mục" cạnh tiêu đề.
 
