@@ -514,6 +514,18 @@
         if (bar && bar !== el) [...bar.children].forEach((c) => { const keep = [...c.querySelectorAll('button')].concat(c.tagName === 'BUTTON' ? [c] : []).some(keepB); const want = keep ? '' : 'none'; if (c.style.display !== want) c.style.display = want; });
         el.querySelectorAll('[aria-label^="thumbnail-"]').forEach((t) => { const p = t.parentElement; if (p && p.style.display !== 'none') p.style.display = 'none'; });
       };
+      /* Tắt camera: Zoom hiện ảnh đại diện của tài khoản Zoom (anh 17/12/2026: "ko dùng avatar zoom"). Thay bằng avatar của app:
+         vòng tròn chữ viết tắt (2 chữ cuối của tên, bỏ mã lượt "(4821)"), cùng kiểu thẻ hàng chờ, màu theo giao diện. Tên lấy từ tên trong Zoom (app đặt, sửa được trong admin) */
+      const avIni = (n) => String(n || '').replace(/\s*\(\d{3,6}\)\s*$/, '').trim().split(/\s+/).slice(-2).map((w) => w.charAt(0)).join('').toUpperCase() || '?';
+      const avSrc = (n) => {
+        const cs = getComputedStyle(document.documentElement), bg = cs.getPropertyValue('--redT').trim() || '#FDE8EA', fg = cs.getPropertyValue('--redI').trim() || '#B3121D';
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="${bg}"/><text x="60" y="60" dy=".35em" text-anchor="middle" font-family="Lexend,system-ui,sans-serif" font-size="44" font-weight="700" fill="${fg}">${A.esc(avIni(n))}</text></svg>`) + '#mqav';
+      };
+      const appAv = (el) => el.querySelectorAll('img[alt="avatar of user"]').forEach((im) => {
+        if ((im.getAttribute('src') || '').endsWith('#mqav')) return;
+        const box = im.closest('[aria-label$="\'s Avatar"]'), n = box ? box.getAttribute('aria-label').replace(/'s Avatar$/, '') : '';
+        im.setAttribute('src', avSrc(n)); im.style.borderRadius = '50%'; im.style.objectFit = 'contain';
+      });
       /* Tự bật, tắt mic và camera của chính máy này (autoAV). Mic qua zc.mute(); camera không có hàm riêng nên bấm nút Bắt đầu video / Dừng video
          của Zoom. Chỉ làm khi trạng thái cần đổi (người dùng tự bật, tắt giữa chừng thì app không giành lại cho tới lần đổi sau) */
       const camBtn = (el, on) => el.querySelector(on ? 'button[aria-label="Bắt đầu video"], button[aria-label="Start Video"]' : 'button[aria-label="Dừng video"], button[aria-label="Stop Video"]');
@@ -588,7 +600,7 @@
           /* Có người vào, ra phòng Zoom: hỏi máy chủ ngay (không chờ tới nhịp kế tiếp) để trạng thái lượt hai bên đổi sớm */
           let pT = 0; const kick = () => { clearTimeout(pT); pT = setTimeout(() => { if (zc === c0) poll(true); }, 300); };
           soundBar(el, c0);
-          { let tT = 0; try { new MutationObserver(() => { cancelAnimationFrame(tT); tT = requestAnimationFrame(() => trim(el)); }).observe(el, { childList: true, subtree: true }); } catch (e) { /* bỏ qua */ } trim(el); }
+          { let tT = 0; try { new MutationObserver(() => { cancelAnimationFrame(tT); tT = requestAnimationFrame(() => { trim(el); appAv(el); }); }).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] }); } catch (e) { /* bỏ qua */ } trim(el); appAv(el); }
           /* Mic, camera tự động: học viên vào là bật; Mentor bật khi phòng mình có người được gọi hoặc đang trong phòng, tắt khi trống */
           { let want = null; const avT = setInterval(() => {
             if (zc !== c0 || !el.isConnected) { clearInterval(avT); return; }
