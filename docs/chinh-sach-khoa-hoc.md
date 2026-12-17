@@ -70,7 +70,7 @@ Trạng thái: **Khớp** (cũ đã đúng Sheet), **Đã sửa 17/12** (cũ →
 ## 4. Treo hỏi sau (Sheet không nói tới hoặc tự mâu thuẫn, 17/12/2026)
 
 1. B2 có bắt buộc học xong B1 không (tab B2 ghi "học xong khóa VSTEP B1", tab Chi tiết chỉ ghi điểm B1).
-2. Course Map (sale sửa lúc 16:58) đã ghi B1 27 buổi nhưng vẫn ghi 60 giờ · 10 tuần; dòng mô tả trên Course Map và ô F3 tab B1 còn ghi 30 buổi (60 giờ, 10 tuần). Tính đúng 2 giờ/buổi, 3 buổi/tuần thì 27 buổi = 54 giờ, 9 tuần (app ghi 54 giờ · 9 tuần). Hỏi sale sửa cho khớp. Bài "Chọn hướng đi sau khóa B1" (buổi Tổng kết cũ) đã bỏ cùng buổi.
+2. (Đã chốt 17/12, anh: 27 buổi = 54 giờ, 9 tuần. Không còn phải hỏi.) Chỉ ghi chú để sale sửa Course Map: Sheet còn ghi B1 60 giờ · 10 tuần và dòng mô tả, ô F3 tab B1 còn ghi 30 buổi.
 3. Tab B1, B2 ghi "chưa đạt: học Luyện đề cấp tốc" nhưng khóa này Sheet đã bỏ (app ghi ôn bổ trợ, thi lại sau 2 tuần).
 4. Tên buổi B1: 26 "Full Mock 2", 27 "Full Mock 3" nhưng nội dung là chữa đề, clinic (sau khi bỏ 28–30, B1 chỉ còn 1 Full Mock trên máy ở buổi 25).
 5. Giá, học phí, Trọn bộ có gồm B1 Cấp tốc không; gói "Chấm Mock test 1-1" còn bán riêng không khi khóa đã có chữa 1-1.
