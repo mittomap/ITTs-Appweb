@@ -12,6 +12,7 @@
 ./scripts/build.sh                                       # sau mọi sửa trong src/, dev.html, admin.html (cần Node; tự git add dist/ + trang HTML)
 python3 -m http.server 8765 & node scripts/smoke-test.js # BẮT BUỘC trước khi đẩy (Playwright, cổng 8765)
 node scripts/url-test.js                                 # khi đụng URL / điều hướng (các test khác: docs/03 mục 4)
+node scripts/mentor-e2e.js                               # khi đụng Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor, CI chạy riêng)
 ```
 
 Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.html`, `mentor.html`, `version.json`, `dist/`, `huong-dan/`, `src/js/data/guidebook-shots.js` là file SINH RA, không sửa tay.

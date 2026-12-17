@@ -26,7 +26,7 @@
 | `src/js/views/*.js` | Từng trang học viên (bảng mục 4) |
 | `src/js/data/*.js` | Nội dung và cài đặt (bảng mục 5) |
 | `src/admin/` | `admin.js` (menu `SECTIONS`, mọi trang quản trị, Cổng Mentor), `studio.js` + `studio.css` (trình soạn `#/soan/...`), `import-parse.js` (tách Word/Excel/văn bản), `admin.css`, `guard.js` (chống trang trắng), `flag*.js` |
-| `scripts/` | `build.sh`, `split-sessions.js` (build gọi), test Playwright (`smoke-test.js`, `url-test.js`, `rl-test.js`, `pace-test.js`, `filter-jump-test.js`, `cover*-test.js`, `float-audit.js`), `check-sessions.js`, `para-coverage.js`, `import-content.js`, `adblock-lists.js` + `fixtures/`, `viec-kem-theo.js` (in việc kèm theo theo file vừa đổi) |
+| `scripts/` | `build.sh`, `split-sessions.js` (build gọi), test Playwright (`smoke-test.js`, `url-test.js`, `mentor-e2e.js` (buổi Mentor hai phía, máy chủ giả + Zoom giả, docs/11 mục 5), `rl-test.js`, `pace-test.js`, `filter-jump-test.js`, `cover*-test.js`, `float-audit.js`), `check-sessions.js`, `para-coverage.js`, `import-content.js`, `adblock-lists.js` + `fixtures/`, `viec-kem-theo.js` (in việc kèm theo theo file vừa đổi) |
 | `scripts/guidebook/` | Dựng Sổ tay bằng ảnh → `huong-dan/` và `src/js/data/guidebook-shots.js` (README riêng trong thư mục) |
 | `scripts/apps-script/` | `mentor.gs` (máy chủ chạy thử Hỏi Mentor trên Google Apps Script), `sync.js` (workflow `apps-script.yml` dùng) |
 | `scripts/demo-video/` | Quay video giới thiệu: **TẠM DỪNG**, không đụng |

@@ -326,10 +326,12 @@ window.App = window.App || {};
   };
   /* Phản hồi của chính thao tác vừa bấm (anh chọn 17/12/2026): bong bóng nhỏ ngay cạnh con trỏ (máy tính) hoặc ngay trên nút vừa chạm
      (điện thoại, bàn phím), tự mờ đi; không chặn bấm (pointer-events: none). Chỉ khi A.toast được gọi trong TST_NEAR ms sau lần bấm.
-     Sự kiện tự đến (học viên vào phòng, còn 1 phút, lỗi máy chủ trả về muộn) và thông báo long / sticky vẫn dùng thẻ cố định góc trên. */
+     Từ 17/12/2026 tin tự đến (học viên vào phòng, còn 1 phút, lỗi máy chủ trả về muộn) cũng là bong bóng (A.toast bên dưới); thẻ cố định góc trên chỉ còn cho tin có nút bấm (action) hoặc sticky. */
   const TST_NEAR = 3000;
   let tstLast = null, tstPop = null, tstPtr = null;
-  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') tstPtr = { x: e.clientX, y: e.clientY }; }, { passive: true, capture: true }); /* chỗ con trỏ hiện tại: kết quả về muộn vẫn hiện đúng cạnh con trỏ */
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') tstPtr = { x: e.clientX, y: e.clientY }; }, { passive: true, capture: true });
+  /* Chuột rời cửa sổ (sang app Zoom, màn hình khác): bỏ vị trí cũ, tin tự đến hiện giữa, dưới thanh trên cùng thay vì ở chỗ con trỏ cũ (người duyệt 17/12/2026) */
+  addEventListener('mouseout', (e) => { if (!e.relatedTarget) tstPtr = null; }, { passive: true, capture: true }); addEventListener('blur', () => { tstPtr = null; }); /* chỗ con trỏ hiện tại: kết quả về muộn vẫn hiện đúng cạnh con trỏ */
   const tstMark = (e, kb) => {
     const el = kb ? document.activeElement : e.target, hit = el && el.closest ? el.closest('button,a,[role="button"],label,select,summary,input[type=checkbox],input[type=radio],input[type=submit],input[type=button]') : null;
     if (!hit) return; /* chạm để cuộn, bôi chữ, bấm chỗ trống, gõ trong ô chữ: không phải bấm */
@@ -405,17 +407,18 @@ window.App = window.App || {};
     let done = false, tm = 0;
     let raf = 0;
     const mv = (e) => { if (e.pointerType && e.pointerType !== 'mouse') return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const [a, b2, dn] = atPtr(e.clientX, e.clientY); p.style.left = Math.round(a / Z) + 'px'; p.style.top = Math.round(b2 / Z) + 'px'; p.classList.toggle('dn', dn); p.classList.toggle('up', !dn); p.classList.toggle('fr', fl); }); /* fr: lật sang trái con trỏ, lúc tắt nền thu về phía con trỏ */ };
-    if (follow) addEventListener('pointermove', mv, { passive: true });
+    if (follow && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) addEventListener('pointermove', mv, { passive: true }); /* giảm chuyển động: hiện cạnh con trỏ rồi đứng yên */
     const off = () => { removeEventListener('pointermove', mv); cancelAnimationFrame(raf); p.remove(); };
     p._close = (now) => { if (done) return; done = true; clearTimeout(tm); if (now) off(); else { p.classList.add('out'); setTimeout(off, 270); } }; /* vẫn bám con trỏ trong lúc mờ dần */
     tm = setTimeout(() => p._close(), ms);
-    tstPop = p; p._t = Date.now();
+    tstPop = p; p._t = Date.now(); p._w = type === 'warn' || type === 'err'; /* cảnh báo, lỗi: giữ ít nhất 3 giây trước khi tin khác (kể cả bấm) thay */
     const live = document.getElementById('toast-live-' + (type === 'err' || type === 'warn' ? 'assertive' : 'polite'));
     if (live) { live.textContent = ''; setTimeout(() => { live.textContent = msg; }, 60); }
     return { el: p, close: () => p._close() };
   };
   let tstQAt = 0, tstHid = [], tstHidOn = false;
-  const tstEnq = (go) => { const now = Date.now(), at = Math.max(now, tstPop && tstPop._t ? tstPop._t + 1500 : 0, tstQAt); tstQAt = at + 1500; if (at <= now) return go(); setTimeout(go, at - now); return null; };
+  const tstHold = () => (tstPop && tstPop._t ? tstPop._t + (tstPop._w ? 3000 : 1500) : 0); /* lúc bong bóng đang hiện được phép bị thay */
+  const tstEnq = (go, w) => { const now = Date.now(), at = Math.max(now, tstHold(), tstQAt); tstQAt = at + (w ? 3000 : 1500); if (at <= now) return go(); setTimeout(go, at - now); return null; };
   A.toast = (msg, o) => {
     if (typeof o === 'string') o = { type: o };
     o = o || {}; msg = String(msg == null ? '' : msg); if (!msg || !document.body) return null;
@@ -433,11 +436,12 @@ window.App = window.App || {};
       const nearMs = Math.round(Math.max(o.long ? Math.min(60, Math.max(2, +D.toastLongSecs || 10)) * 1000 : Math.max(Math.min(30, Math.max(2, +D.toastNearSecs || 5)) * 1000, Math.min(12000, msg.length * 80)), +o.ms || 0) * (type === 'err' ? 1.5 : 1));
       const click = tstLast && Date.now() - tstLast.t < TST_NEAR;
       const go = () => { tstHost(); const L0 = click ? null : tstPtr ? { mouse: true, x: tstPtr.x, y: tstPtr.y, t: Date.now() } : { t: Date.now() }; return tstNear(msg, type, nearMs, L0); };
-      if (click) return go();
+      if (click) { const hw = tstPop && tstPop._w ? tstHold() - Date.now() : 0; if (hw > 0) { setTimeout(go, hw); return null; } return go(); } /* bấm ngay lúc đang có cảnh báo tự đến: không xóa cảnh báo trước 3 giây */
       /* Tin tự đến xếp hàng (QA 17/12/2026): mỗi bong bóng hiện ít nhất 1,5 giây rồi cái sau mới thay, không nuốt mất cái nào. Tab đang ẩn: gom lại,
          quay lại tab thì hiện lần lượt (tối đa 3 tin mới nhất, cùng chữ chỉ một lần) */
-      if (document.hidden) { tstHid = tstHid.filter((x) => x.msg !== msg).concat({ msg, go }).slice(-3); if (!tstHidOn) { tstHidOn = true; const v = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', v); tstHidOn = false; const L = tstHid; tstHid = []; L.forEach((x) => tstEnq(x.go)); }; document.addEventListener('visibilitychange', v); } return null; }
-      return tstEnq(go);
+      const w = type === 'warn' || type === 'err';
+      if (document.hidden) { tstHid = tstHid.filter((x) => x.msg !== msg && Date.now() - x.at < 60000).concat({ msg, go, w, at: Date.now() }).slice(-3); if (!tstHidOn) { tstHidOn = true; const v = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', v); tstHidOn = false; const L = tstHid.filter((x) => Date.now() - x.at < 60000); tstHid = []; L.forEach((x) => tstEnq(x.go, x.w)); }; /* tin quá 60 giây khi quay lại thì bỏ (đã cũ) */ document.addEventListener('visibilitychange', v); } return null; }
+      return tstEnq(go, w);
     }
     const h = tstHost(), key = o.key || msg;
     tstPlace(h);

@@ -63,7 +63,7 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
   const b = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
   const errs = [];
   const mkCtx = async (vp, tag) => {
-    const c = await b.newContext({ viewport: vp, permissions: ['microphone', 'camera'] });
+    const c = await b.newContext(Object.assign({ viewport: vp, permissions: ['microphone', 'camera'] }, vp.width < 800 ? { hasTouch: true, isMobile: true } : {}));
     await c.route(/script\.google\.com|googleusercontent/, serve);
     await c.route(/source\.zoom\.us/, (r) => r.fulfill({ status: 200, contentType: 'text/javascript', headers: { 'Access-Control-Allow-Origin': '*' }, body: /zoom-meeting-embedded/.test(r.request().url()) ? STUB : '' }));
     await c.exposeBinding('__zJoin', async ({ page }, mn, name, host) => { const id = ++uidN; (MEET[mn] = MEET[mn] || new Map()).set(id, { userId: id, userName: name, isHost: host, bHold: false, page }); await zPush(mn, 'user-added', { userId: id, userName: name }); return { id, list: zList(mn) }; }); /* như Zoom thật: vừa vào là thấy đủ người đang trong phòng (cả khi Mentor F5) */
@@ -100,9 +100,10 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
   const zoomHas = (re) => Object.values(MEET).some((m) => [...m.values()].some((u) => re.test(u.userName)));
 
   /* 1. Mentor vào trực + mở phòng Mentor */
-  const mc = await mkCtx({ width: 1440, height: 900 }, 'Mentor'); const P = await mc.newPage();
-  await P.goto(ORIGIN + 'mentor.html'); await P.waitForSelector('.mp-ob:not([disabled])', { timeout: 20000 }); await P.click('.mp-ob:not([disabled]) >> nth=0');
+  const MV = (process.env.MVP || '1440x900').split('x').map(Number); const mc = await mkCtx({ width: MV[0], height: MV[1] }, 'Mentor'); const P = await mc.newPage();
+  await P.goto(ORIGIN + 'mentor.html'); await P.waitForSelector('.mp-ob:not([disabled])', { timeout: 20000 }); if (MV[0] < 800) await P.tap('.mp-ob:not([disabled]) >> nth=0'); else await P.click('.mp-ob:not([disabled]) >> nth=0');
   await until(async () => (await P.$('[data-a="mqgo"]')) || (await P.$('.mqc-bar')), 15000);
+  if (MV[0] > 800) await P.mouse.move(980, 330); /* con trỏ Mentor để giữa trang: bong bóng tự đến neo theo con trỏ */
   if (await P.$('[data-a="mqgo"]')) await P.click('[data-a="mqgo"]');
   const m1 = await until(async () => { const z = await P.$('[data-a="mqzopen"]:not([disabled])'); if (z) await z.click().catch(() => {}); const s = await M(P); return s.live ? s : null; }, 25000, 1000);
   check(!!m1, 'Mentor vào trực: thanh lượt "Chưa có ai"', m1 ? m1.bar.replace(/\n/g, ' ') : JSON.stringify(await M(P)));
@@ -123,7 +124,7 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
   /* 3. Học viên bấm Vào phòng → hai bên cùng "trong phòng", đồng hồ khớp */
   const go = await until(() => L.$('[data-mqal="go"]'), 8000); if (go) await go.click().catch(() => {});
   if (process.env.DBG) { await sleep(1500); console.log('DBG3', JSON.stringify(await S(L)), await L.evaluate(() => [...document.querySelectorAll('.dlg button, .mq-alert button')].map((b) => b.outerHTML.slice(0, 200)).join('\n'))); }
-  const in3 = await until(async () => { const a = await M(P), s = await S(L); return /trong phòng/.test(a.bar) && !/pause/.test(a.cls) && /live/.test(a.dot) && s.inZoom ? [a, s] : null; }, 25000, 700);
+  let shot3 = false; const in3 = await until(async () => { if (!shot3 && await P.$('.tpop, .toast')) { shot3 = true; await sleep(700); await shot(P, '03a-mentor-thong-bao-vao-phong'); } const a = await M(P), s = await S(L); return /trong phòng/.test(a.bar) && !/pause/.test(a.cls) && /live/.test(a.dot) && s.inZoom ? [a, s] : null; }, 25000, 700);
   check(!!in3, 'Vào phòng: Mentor "trong phòng" + chấm xanh, học viên ở trong Zoom', in3 ? in3[0].bar.replace(/\n/g, ' ') + ' | ' + in3[1].turn : JSON.stringify([await M(P), await S(L)]));
   await sleep(6000); { const a = await M(P), s = await S(L), d = Math.abs((mm(a.clock) ?? 999) - (mm(s.turn) ?? -999)); check(d <= 3, 'Đồng hồ hai bên lệch ≤ 3 giây khi cùng trong phòng', `Mentor ${a.clock} · học viên ${s.turn}`); }
   check((await M(P)).cam === 1, 'Có học viên trong phòng: camera Mentor bật', '');
