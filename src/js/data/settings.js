@@ -68,11 +68,11 @@
     on: true,
     title: 'Được tư vấn trước',
     sub: 'Chưa chọn gói, cần hỏi thêm',
-    intro: 'Để lại số điện thoại, trung tâm gọi lại tư vấn, chọn gói vừa sức, không tốn phí.',
+    intro: 'Để lại số điện thoại, trung tâm nhắn Zalo tư vấn, chọn gói vừa sức, không tốn phí.',
     notePh: 'Ví dụ: nên gia hạn 6 hay 12 tháng, có cần Mentor không',
     ok: 'Gửi yêu cầu tư vấn',
     doneTitle: 'Đã gửi yêu cầu tư vấn',
-    doneText: 'Trung tâm sẽ gọi hoặc nhắn Zalo cho bạn trong giờ làm việc. Bạn cứ học tiếp nhé!'
+    doneText: 'Trung tâm sẽ nhắn Zalo cho bạn trong giờ làm việc (chưa thấy bạn trên Zalo thì gọi điện). Bạn cứ học tiếp nhé!'
   };
   /* Hỏi Mentor qua Zoom (trang #/hoi-mentor, src/js/mentorq.js, src/js/views/mentor.js): mỗi ngày có các khung giờ trực, mỗi phòng Zoom một mentor.
      Học viên có gói Mentor ghi câu hỏi rồi xếp hàng; ai xếp trước vào trước. Mentor bấm mời người kế tiếp ở trang quản trị › Điều hành buổi.
