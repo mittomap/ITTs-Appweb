@@ -315,6 +315,8 @@
       if (res && res.lj) { const was = RS.lj; RS.lj = res.lj; if (was && was.ok === false && res.lj.ok && res.lj.was && !ADM) { const t = tx('lateOk'); if (A.toast) A.toast(t); clip(CHIME); } }
       if (act === 'ping' && res && res.ok && 'zoom' in res && 'key' in res && PROBE.st !== 'ok') { Object.assign(PROBE, { u, st: 'ok', at: Date.now() }); RS = { zoom: !!res.zoom }; subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); }
       else if (act === 'ping' && PROBE.st !== 'ok') Object.assign(PROBE, { u, st: 'no', at: Date.now() });
+      if (act === 'ping' && res && Array.isArray(res.openT)) RS.openT = res.openT; /* Cổng Mentor: Mentor được vào phòng không cần mã */
+      if (act === 'openin' && res && Array.isArray(res.live)) RS.live = res.live;
       if (res && res.state) apply(res);
       if (res && res.ok === false && res.error === 'key' && PORTAL && A.mq.onLocked) { HB = ''; try { A.mq.onLocked(); } catch (er) { /* bỏ qua */ } return res; } /* Cổng Mentor: tài khoản bị khóa hoặc đổi mã giữa ca, admin.js rời Zoom và đưa về màn đăng nhập */
       if (res && res.ok === false) { RS.err = res.error; if (/\s/.test(res.error || '') && A.toast) A.toast(res.error); else if (res.error === 'late' && A.toast) A.toast(tx('lateNo', { next: nextTxt() })); else if (res.error === 'key' && A.toast && act !== 'state') A.toast('Sai mật khẩu Mentor. Nhập lại ở đầu trang Điều hành buổi'); } else RS.err = '';

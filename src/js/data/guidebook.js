@@ -425,7 +425,8 @@
         'Khi có Mentor mới hoặc Mentor quên mã. Mentor làm việc ở Cổng Mentor (mentor.html), không vào trang quản trị.', [
           I('Link Cổng Mentor', 'Chép link gửi Mentor. Mentor đăng nhập bằng mã riêng, chỉ thấy Tổng quan, Điều hành buổi, Học viên đã gặp, Báo sự cố; không thấy mật khẩu, Zoom hay cài đặt.', 'mt-link'),
           I('Danh sách Mentor', 'Mỗi thẻ một Mentor: tên hiển thị (học viên thấy tên này). Tạm khóa khi Mentor nghỉ; Mentor bị Mời ra và khóa ở thẻ Đang trực cũng hiện Tạm khóa, bật Đang dùng để mở lại.', 'mt-list'),
-          I('Tạo mã đăng nhập', 'Bấm Tạo mã, app lưu và hiện mã kèm link để chép gửi Mentor. Máy chủ chỉ giữ bản mã hóa: quên mã thì tạo mã mới, mã cũ hết dùng ngay.', 'mt-code')
+          I('Tạo mã đăng nhập', 'Bấm Tạo mã, app lưu và hiện mã kèm link để chép gửi Mentor. Máy chủ chỉ giữ bản mã hóa: quên mã thì tạo mã mới, mã cũ hết dùng ngay.', 'mt-code'),
+          I('Vào phòng không cần mã', 'Bật Không cần mã ở thẻ Mentor rồi Lưu: màn đăng nhập Cổng Mentor hiện nút tên Mentor đó, bấm là vào phòng còn trống theo thứ tự. Hết phòng thì nút mờ kèm lời báo, có phòng trống tự sáng lại. Ai có link cổng cũng bấm được, nên chỉ bật khi cần.', 'mt-open')
         ], 'Không cần phân ca: Mentor có mã, đến giờ bấm Vào trực là được xếp phòng trống. Cần nhập mật khẩu quản trị Mentor ở thẻ Đang trực trước thì danh sách mới lưu lên máy chủ.', '#/mentor-phan-ca'),
       P(Q, 'Học viên và kỳ thi', 'su-co-mentor', 'Xử lý sự cố Mentor báo',
         'Khi menu Sự cố Mentor báo (nhóm Việc cần xử lý) có số đỏ.', [

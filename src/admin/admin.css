@@ -356,6 +356,10 @@ body.qtr-embed .qtr-content{padding:12px 14px 80px;max-width:none}
 .mp-login-card h1{margin:0;font-size:26px}
 .mp-logo{width:150px;height:auto;margin-bottom:6px}
 .mp-go{justify-content:center;width:100%}
+.mp-open:empty{display:none}.mp-open{display:flex;flex-direction:column;gap:10px}.mp-open p{margin:0}.mp-oh{font-size:14px;font-weight:700;color:var(--ink)}
+.mp-or{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-size:13px;font-weight:600;color:var(--ink2)}.mp-or::before,.mp-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.mp-open-l{display:flex;flex-direction:column;gap:8px}.mp-ob{justify-content:flex-start;width:100%;height:48px;gap:10px}.mp-ob small{margin-left:auto;font-weight:500}.mp-ob:disabled{opacity:.45;cursor:not-allowed}.mp-ob.go{opacity:1;cursor:progress;border-color:var(--ink2)}.mp-ob.go small{color:var(--ink2)}.mp-ob:disabled .mp-av{filter:grayscale(1)}
+.mp-full{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:12px;background:var(--ambT);color:var(--amb);font-size:13px;font-weight:600;line-height:1.4}.mp-full svg{flex:none;margin-top:1px}
 .mqs-pick{margin-top:6px;max-width:100%}
 .mt-card{display:flex;flex-direction:column;gap:12px}
 .mt-card.off{opacity:.7}
