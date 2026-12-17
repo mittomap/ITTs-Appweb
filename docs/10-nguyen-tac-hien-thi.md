@@ -121,9 +121,10 @@ Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không 
     - `.mp-hero`, `.mp-day.today`, `.mqh-held` (thread Hàng chờ).
 
 ### Đánh dấu lựa chọn gợi ý (anh chốt 17/12/2026)
-- Lựa chọn được gợi ý (gói Nên chọn, Cả lộ trình, khóa Gợi ý cho bạn) đánh dấu bằng **nhãn chữ nằm trong** nút / dòng / thẻ: chữ nhỏ màu nhấn, hoặc nhãn viên nhỏ. Chữ sửa được trong admin.
-- **Không** dùng huy hiệu tròn, ngôi sao, chấm đè lên mép hay góc nút (trông lạc lõng, dễ bị cắt, không ai hiểu ngôi sao nghĩa là gì). Không viền màu cho lựa chọn gợi ý.
-- Code: app `A.bestMark` (`src/js/account.js`, kiểu `.sh-best`), khối `.c-reco` trên thẻ khóa; web `small.reco` trong popup đăng ký (`scripts/render.js`, chữ `leadPop.kindFullTag`).
+- **Chọn gói, giá (liên quan đến tiền):** gói thanh toán, gia hạn, Mua thêm, Mentor; khóa gợi ý mua tiếp (khối `.c-reco`, dùng icon `sparkle`); Học phí, thẻ khóa "Nên chọn" (`mainTag`) và popup đăng ký trên web. Lựa chọn được gợi ý có **ngôi sao nhỏ nằm trong nhãn**, đi cùng chữ: nhãn viên "★ Nên chọn" cạnh tên gói, hoặc dòng chữ nhỏ "★ Gợi ý" trong nút. Chữ sửa được trong admin.
+- **Chọn nội dung (tab, bộ lọc, chip, chủ đề, dạng bài, bé):** không dùng ngôi sao. Nếu cần gợi ý thì dùng nhãn chữ, hoặc không đánh dấu.
+- **Không** đặt huy hiệu tròn, ngôi sao, chấm đè lên mép hay góc nút/thẻ: thẻ có hiệu ứng rê chuột (nhấc lên, đổ bóng) làm huy hiệu trông lơ lửng, lại dễ bị cắt. Không viền màu cho lựa chọn gợi ý.
+- Code: app `A.bestMark` (`src/js/account.js`, kiểu `.sh-best`), khối `.c-reco` trên thẻ khóa; web `small.reco` trong popup đăng ký (`scripts/render.js`, chữ `leadPop.kindFullTag`), nhãn `.tag.ac` có sao ở thẻ Học phí.
 
 ## 12. Màn gọi video (Mentor và học viên, anh chọn phương án 2 ngày 16/12/2026)
 - Khung video không để nền đen tuyền. Nền xám than (`#2A2D36` → `#1E2028`) có quầng sáng nhẹ theo màu bé đang chọn (`--bac`).
