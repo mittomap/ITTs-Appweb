@@ -597,7 +597,7 @@
     bestLabel: 'Nên chọn',
     otherNote: 'Học một khóa vừa cần, hay trọn lộ trình cho chắc phần.',
     bundleBtn: 'Học trọn lộ trình',
-    priceLe: '/ khóa · học trong {thang} tháng', priceLeOr: 'hoặc {gia} nếu học trong {thang} tháng', priceGoi: '/ cả lộ trình · học trong {thang} tháng', priceUp: 'trả thêm để lên cả lộ trình', /* chữ nhỏ sau giá: trả một lần, {thang} = thời hạn học */
+    priceLe: '/ khóa · học trong {thang} tháng', priceLeOr: 'hoặc {gia} nếu học trong {thang} tháng', priceGoi: '/ cả lộ trình · học trong {thang} tháng', priceUp: 'trả thêm', /* chữ nhỏ sau giá: trả một lần, {thang} = thời hạn học */
     cartEmptyTitle: 'Giỏ còn trống, chọn khóa đi bạn',
     cartEmptyText: 'Thấy khóa nào hợp thì bấm Thêm vào giỏ. Chọn xong vài khóa, thanh toán một lần là gọn.',
     swapNote: 'Chọn nhầm bậc? Được đổi sang khóa khác cùng giá trong 7 ngày đầu, nếu chưa học quá 3 buổi. Học phí không hoàn lại.',
