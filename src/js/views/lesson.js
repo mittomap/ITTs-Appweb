@@ -127,7 +127,7 @@
         const r = ps.res[gi], st = r === true ? 'đã làm đúng' : r === false ? 'sai' : 'chưa làm';
         return `<button class="sq ${stOf(gi)}" data-sqi="${gi}" data-jump="${L.part}:${gi}" aria-label="Hoạt động ${gi + 1}, ${st}" aria-current="${gi === ps.qi ? 'step' : 'false'}">${gi + 1}</button>`;
       };
-      /* Nhiều trang: chỉ hiện các số vừa MỘT dòng, trượt theo hoạt động đang làm (A.sqFit, docs/10 mục 23) */
+      /* Nhiều trang: chỉ hiện các số vừa MỘT dòng, trượt theo hoạt động đang làm (A.sqFit, docs/10 mục 25) */
       const U = A.UI_TEXT || {};
       const out = `<button type="button" class="sq sq-more" data-sqmv="-1" aria-label="${esc(U.sqPrevAria || 'Hiện các hoạt động trước')}" hidden>…</button>` + p.pages.map((_, gi) => sq(gi)).join('') + `<button type="button" class="sq sq-more" data-sqmv="1" aria-label="${esc(U.sqNextAria || 'Hiện các hoạt động sau')}" hidden>…</button>`;
       const nOk = Object.values(ps.res).filter((x) => x === true).length, nNo = Object.values(ps.res).filter((x) => x === false).length;
