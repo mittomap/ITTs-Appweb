@@ -250,8 +250,8 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
   await shot(L2, '12-hoc-vien-2-dien-thoai-duoc-goi');
 
   /* 13. Rời hàng: học viên 1 đang chờ bấm Rời hàng; học viên 2 rời ngay lúc đang được gọi */
-  await joinQ(L); await sleep(1500);
-  const lv = await L.$('[data-mqa="leave"]'); if (lv) { await lv.click(); await sleep(800); const ok = await L.$('.dlg [data-dlg="1"]'); if (ok) await ok.click(); } await sleep(3000);
+  await joinQ(L);
+  const lv = await until(async () => L.$('[data-mqa="leave"]'), 10000, 300); /* chờ nút Rời hàng hiện (CI chậm: trước đây chờ cứng 1,5 giây nên có lần không thấy) */ if (lv) { await lv.click(); await sleep(800); const ok = await L.$('.dlg [data-dlg="1"]'); if (ok) await ok.click(); } await sleep(3000);
   { const st = post({ action: 'mentor_admin', key: KEY }); const mine = (st.state.list || []).filter((x) => x.status === 'wait'); const s = await S(L); check(!!lv && !mine.length && !s.wait, 'Học viên rời hàng chờ: máy chủ bỏ khỏi hàng, trang học viên về chưa xếp hàng', lv ? `${mine.length} người chờ` : 'không thấy nút Rời hàng'); }
   { const h = await L2.$('[data-mqal="hide"]'); if (h) { await h.click({ timeout: 5000 }).catch(() => {}); await sleep(800); } }
   const lv2 = await L2.$('[data-mqa="leave"]');
