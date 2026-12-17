@@ -1008,7 +1008,7 @@
   /* Báo Mentor chắc chắn (trang có thể đang ở tab khác): chữ, bíp, nháy tiêu đề tab, thông báo trình duyệt */
   let mqFlashT = 0, mqTitle0 = '';
   const mqAlert = (t, opt) => {
-    A.toast(t, { type: (opt && opt.type) || 'info', long: !!(opt && opt.long), key: opt && opt.tag ? 'mq-' + opt.tag + '-' + t : undefined }); mqBeep(); /* không đọc tên bằng giọng máy: chỉ tiếng bíp và chữ */
+    A.toast(t, { type: (opt && opt.type) || 'info', long: !!(opt && opt.long), fixed: true, key: opt && opt.tag ? 'mq-' + opt.tag + '-' + t : undefined }); mqBeep(); /* không đọc tên bằng giọng máy: chỉ tiếng bíp và chữ */
     if (document.hidden) {
       try { if (window.Notification && Notification.permission === 'granted') new Notification('Điều hành buổi', { body: t, tag: (opt && opt.tag) || 'mq', renotify: true }); } catch (e) { /* bỏ qua */ }
       if (!mqFlashT) { mqTitle0 = document.title; let k = 0; mqFlashT = setInterval(() => { document.title = k++ % 2 ? mqTitle0 : '(!) ' + t; if (!document.hidden) { clearInterval(mqFlashT); mqFlashT = 0; document.title = mqTitle0; } }, 1000); }
@@ -1059,7 +1059,7 @@
     /* Tạm nghỉ (anh chốt 16/12/2026): chỉ breakSecs giây (mặc định 30), hết giờ máy chủ tự nhận lại. pz = số giây còn lại; -1 = đang nhận */
     const pzLeft = L.pause ? A.mq.breakMs() - (now - L.pause) : 0, pz = pzLeft > 0 ? Math.ceil(pzLeft / 1000) : -1, bS = Math.round(A.mq.breakMs() / 1000);
     /* Hết tạm nghỉ (tự hết giờ, không phải bấm Nhận lại ngay): chuông nhẹ + thông báo để thầy biết app đã nhận lại (anh góp ý 16/12/2026) */
-    if (mqPzLast >= 0 && pz < 0 && !mqPzManual) { setTimeout(() => { mqPlay(MQ_CHIME); A.toast(A.mq.tx('tBreakEnd'), 'info'); }, 0); }
+    if (mqPzLast >= 0 && pz < 0 && !mqPzManual) { setTimeout(() => { mqPlay(MQ_CHIME); A.toast(A.mq.tx('tBreakEnd'), { type: 'info', fixed: true }); }, 0); }
     if (pz < 0) mqPzManual = false; mqPzLast = pz;
     const cur = d.list.find((e) => e.room === r.id && ['in', 'call'].includes(e.status));
     const last = d.list.concat(d.hist).filter((e) => e.room === r.id && ['done', 'skip'].includes(e.status)).sort((a, b) => (b.endAt || b.at) - (a.endAt || a.at))[0];
