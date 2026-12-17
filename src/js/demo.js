@@ -12,7 +12,7 @@
    nên sửa nội dung trong admin thì dữ liệu mẫu hôm sau đi theo. */
 (function (A) {
   const { store } = A;
-  const VER = 1; /* đổi số này khi đổi cách dựng để mọi máy dựng lại ngay, không chờ sang ngày */
+  const VER = 2; /* 17/12/2026: dựng lại để trả Phần 1 Buổi 1 anh lỡ xóa bằng bản cũ. Đổi số này khi đổi cách dựng để mọi máy dựng lại ngay, không chờ sang ngày */
   const DAY = 864e5, SOFT = ['cards', 'speak', 'write', 'ar'];
   /* localStorage 'itts-demo-off' = '1': tắt dữ liệu mẫu riêng trên trình duyệt này (dùng cho script kiểm thử cần trạng thái trống) */
   const off = () => { try { return localStorage.getItem('itts-demo-off') === '1'; } catch (e) { return false; } };
