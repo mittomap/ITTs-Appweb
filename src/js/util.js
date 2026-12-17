@@ -256,8 +256,10 @@ window.App = window.App || {};
   const tstPlace = (h) => {
     let y = 0;
     document.querySelectorAll('.topbar,.qtr-top,.exam-bar').forEach((e) => { const r = e.getBoundingClientRect(); if (r.height && r.top <= 1 && r.bottom > y && r.bottom < innerHeight / 3) y = r.bottom; });
-    h.style.top = Math.round(y + 8) + 'px';
+    h.style.top = Math.round((y + 8) / tstZ()) + 'px';
   };
+  /* Cỡ hiển thị (A.applyUiZoom đặt zoom trên html): tọa độ con trỏ, khung nút là px màn hình, còn left/top của phần tử nổi tính theo px trước zoom */
+  const tstZ = () => parseFloat(document.documentElement.style.zoom) || 1;
   const tstHost = () => {
     let h = document.querySelector('.toasts');
     if (!h) {
@@ -273,7 +275,8 @@ window.App = window.App || {};
      (điện thoại, bàn phím), tự mờ đi; không chặn bấm (pointer-events: none). Chỉ khi A.toast được gọi trong TST_NEAR ms sau lần bấm.
      Sự kiện tự đến (học viên vào phòng, còn 1 phút, lỗi máy chủ trả về muộn) và thông báo long / sticky vẫn dùng thẻ cố định góc trên. */
   const TST_NEAR = 3000;
-  let tstLast = null, tstPop = null;
+  let tstLast = null, tstPop = null, tstPtr = null;
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') tstPtr = { x: e.clientX, y: e.clientY }; }, { passive: true, capture: true }); /* chỗ con trỏ hiện tại: kết quả về muộn vẫn hiện đúng cạnh con trỏ */
   const tstMark = (e, kb) => {
     const el = kb ? document.activeElement : e.target, hit = el && el.closest ? el.closest('button,a,[role="button"],label,select,summary,input[type=checkbox],input[type=radio],input[type=submit],input[type=button]') : null;
     if (!hit) return; /* chạm để cuộn, bôi chữ, bấm chỗ trống, gõ trong ô chữ: không phải bấm */
@@ -316,7 +319,7 @@ window.App = window.App || {};
     pr.then(end, end);
     return pr;
   };
-  const tstNear = (msg, type, ms, atBtn) => { /* atBtn: đặt theo nút/dòng vừa bấm, không theo con trỏ (vd. dòng danh sách: bong bóng theo con trỏ đè lên chính tên vừa chọn) */
+  const tstNear = (msg, type, ms) => { /* chuột: bám theo con trỏ; chạm, bàn phím: neo trên nút vừa bấm */
     const L = tstLast, vw = innerWidth, vh = innerHeight;
     /* Chừa thanh trên cùng đang dính và thanh tab dưới (điện thoại): bong bóng không đè nút ở đó */
     let topY = 0, botY = vh;
@@ -328,15 +331,21 @@ window.App = window.App || {};
     p.innerHTML = '<span class="tpop-ic">' + A.icon[TST_IC[type]](14) + '</span><span class="tpop-tx"></span>';
     p.querySelector('.tpop-tx').textContent = msg;
     document.body.appendChild(p);
-    const w = p.offsetWidth, h = p.offsetHeight, M = 8;
+    const Z = tstZ(), w = p.offsetWidth * Z, h = p.offsetHeight * Z, M = 8;
     let x, y, below = false;
-    if (L.mouse && L.x != null && !(atBtn && L.r)) { x = L.x + 14; y = L.y + 18; below = true; if (x + w > vw - M) x = L.x - w - 10; if (y + h > vh - M) { y = L.y - h - 12; below = false; } }
+    /* Chuột: bong bóng bám theo con trỏ tới khi tắt (anh 17/12/2026), lệch xuống phải để không che con trỏ, gần mép thì lật sang trái / lên trên */
+    const atPtr = (px, py) => { let a = px + 14, b2 = py + 18, dn = true; if (a + w > vw - M) a = px - w - 10; if (b2 + h > vh - M) { b2 = py - h - 12; dn = false; } return [Math.max(M, Math.min(vw - w - M, a)), Math.max(topY + M, Math.min(botY - h - M, b2)), dn]; };
+    const follow = L.mouse && L.x != null;
+    if (follow) { const P = tstPtr || L; [x, y, below] = atPtr(P.x, P.y); }
     else if (L.r) { x = L.r.l + L.r.w / 2 - w / 2; y = L.r.t - h - 10; if (y < topY + M) { y = L.r.b + 10; below = true; } }
     else { x = (vw - w) / 2; y = vh / 3; }
     x = Math.max(M, Math.min(vw - w - M, x)); y = Math.max(topY + M, Math.min(botY - h - M, y));
-    p.style.left = Math.round(x) + 'px'; p.style.top = Math.round(y) + 'px'; p.classList.add(below ? 'dn' : 'up', 'in');
+    p.style.left = Math.round(x / Z) + 'px'; p.style.top = Math.round(y / Z) + 'px'; p.classList.add(below ? 'dn' : 'up', 'in');
     let done = false, tm = 0;
-    p._close = (now) => { if (done) return; done = true; clearTimeout(tm); if (now) p.remove(); else { p.classList.add('out'); setTimeout(() => p.remove(), 220); } };
+    let raf = 0;
+    const mv = (e) => { if (e.pointerType && e.pointerType !== 'mouse') return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const [a, b2] = atPtr(e.clientX, e.clientY); p.style.left = Math.round(a / Z) + 'px'; p.style.top = Math.round(b2 / Z) + 'px'; }); };
+    if (follow) addEventListener('pointermove', mv, { passive: true });
+    p._close = (now) => { if (done) return; done = true; clearTimeout(tm); removeEventListener('pointermove', mv); cancelAnimationFrame(raf); if (now) p.remove(); else { p.classList.add('out'); setTimeout(() => p.remove(), 220); } };
     tm = setTimeout(() => p._close(), ms);
     tstPop = p;
     const live = document.getElementById('toast-live-' + (type === 'err' || type === 'warn' ? 'assertive' : 'polite'));
@@ -354,7 +363,7 @@ window.App = window.App || {};
     /* Vừa bấm xong, thông báo thường: bong bóng cạnh con trỏ / nút. Ngắn hơn thẻ (đọc ngay tại chỗ mắt đang nhìn), câu dài vẫn đủ thời gian đọc */
     /* Lỗi luôn ra thẻ cố định (có nút đóng, ở lâu hơn): mắt người dùng có thể đã rời chỗ bấm */
     if (type !== 'err' && !o.sticky && !o.long && !o.fixed && !o.action && tstLast && Date.now() - tstLast.t < TST_NEAR && !document.body.classList.contains('tour-on')) {
-      tstHost(); return tstNear(msg, type, Math.max(Math.min(30, Math.max(2, +(A.DISPLAY || {}).toastSecs || 4)) * 900, Math.min(10000, msg.length * 65)), o.near === 'btn');
+      tstHost(); return tstNear(msg, type, Math.max(Math.min(30, Math.max(2, +(A.DISPLAY || {}).toastSecs || 4)) * 900, Math.min(10000, msg.length * 65)));
     }
     const h = tstHost(), key = o.key || msg;
     tstPlace(h);
