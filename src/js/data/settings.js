@@ -38,7 +38,7 @@
     odds: { wScore: 55, wProgress: 20, wHabit: 10, wTime: 15, minTests: 2, recent: 6, lv1: 40, lv2: 70, lv3: 90 }
   };
   /* Cỡ hiển thị: uiZoom = cỡ trên máy tính (%), 90 = như trình duyệt thu nhỏ 90%, app thoáng hơn. Điện thoại, máy tính bảng dọc (dưới 1024px) luôn 100% để chữ không quá nhỏ. Áp ở A.applyUiZoom (util.js) */
-  A.DISPLAY = { uiZoom: 90, greetPhone: false, perPage: 10, perPageAdmin: 15, toastSecs: 4, toastLongSecs: 10 }; /* toastSecs, toastLongSecs: số giây hiện thông báo nổi thường / quan trọng (A.toast, docs/10 mục 22) */ /* perPage, perPageAdmin: số mục mỗi trang của danh sách dài ở app học viên / trang quản trị và Cổng Mentor (A.pager) */ /* greetPhone: trên điện thoại (dưới 600px) bé có tự hiện lời chào khi mở trang không; tắt thì chỉ hiện lời nhắn khi người học vừa làm gì đó (đúng, combo...) */
+  A.DISPLAY = { uiZoom: 90, greetPhone: false, perPage: 10, perPageAdmin: 15, toastSecs: 4, toastLongSecs: 10, toastNearSecs: 5 }; /* toastSecs, toastLongSecs, toastNearSecs: số giây hiện thông báo nổi thường / quan trọng / bong bóng cạnh con trỏ (A.toast, docs/10 mục 22) */ /* perPage, perPageAdmin: số mục mỗi trang của danh sách dài ở app học viên / trang quản trị và Cổng Mentor (A.pager) */ /* greetPhone: trên điện thoại (dưới 600px) bé có tự hiện lời chào khi mở trang không; tắt thì chỉ hiện lời nhắn khi người học vừa làm gì đó (đúng, combo...) */
   /* Thanh toán: tài khoản nhận tiền và các cách thanh toán. id của cách thanh toán là mã hệ thống (bank, momo, zalopay, vnpay), không đổi */
   /* Ngân hàng, số tài khoản, chủ tài khoản: trung tâm chưa công bố công khai, để trống cho admin điền (app báo "đang cập nhật" và chỉ hotline) */
   A.PAYMENT = {
