@@ -91,7 +91,7 @@
     /* 16/12/2026 anh chốt: phía học viên không nhắc Zoom, không dùng từ của nhân sự (giờ trực, ca trực). Chữ đã lưu còn các từ này mà chữ mặc định đã bỏ thì lấy chữ mặc định */
     { const OLDW = /Zoom|giờ trực|ca trực|Ca trực|đang trực|Mentor trực|hết ca|lịch trực/; const fixW = (o, d) => { if (isO(o) && isO(d)) Object.keys(d).forEach((r) => { if (typeof o[r] === 'string' && typeof d[r] === 'string' && OLDW.test(o[r]) && !OLDW.test(d[r])) o[r] = d[r]; }); };
       if (k === 'MENTOR_ROOM' && isO(def)) { fixW(v, def); fixW(v.text, def.text); } }
-    if (k === 'MENTOR_ROOM' && isO(def.text)) { if (!isO(v.text)) v.text = {}; Object.keys(def.text).forEach((r) => { if (v.text[r] == null || /bằng chữ/.test(v.text[r])) v.text[r] = def.text[r]; }); } /* chữ cũ "gửi câu hỏi bằng chữ" (16/12/2026 đổi cách nói) */
+    if (k === 'MENTOR_ROOM' && isO(def.text)) { if (!isO(v.text)) v.text = {}; Object.keys(def.text).forEach((r) => { if (v.text[r] == null || /bằng chữ|Tutor cũ/.test(v.text[r])) v.text[r] = def.text[r]; }); } /* chữ cũ "gửi câu hỏi bằng chữ" (16/12/2026 đổi cách nói), "Tutor cũ" (audit 17/12) */
     return v;
   };
   const apply = (src) => Object.keys(src).forEach((k) => { if (KEYS.includes(k) && A.contentOK(k, src[k])) A[k] = A.contentFill(k, src[k]); });
