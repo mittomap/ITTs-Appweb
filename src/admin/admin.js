@@ -36,6 +36,13 @@
   if (Array.isArray(W.COURSES)) W.COURSES = W.COURSES.filter((c) => !(c && (/^ielts-/.test(c.id || '') || c.exam === 'IELTS')));
   ['SYLLABUS', 'COURSE_INFO', 'COURSE_SESSIONS'].forEach((k) => { const o = W[k]; if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).forEach((id) => { if (/^ielts-/.test(id)) delete o[id]; }); });
   const dirtyKeys = () => KEYS.filter((k) => !same(W[k], saved(k)));
+  /* Phần sửa nội dung chưa bấm Lưu thay đổi: rời trang thì giữ trên máy (kèm dấu của bản đã lưu lúc đó), mở lại thì khôi phục, không hỏi "Tải lại trang?" (anh 17/12/2026).
+     Chỉ khôi phục mục mà bản đã lưu chưa đổi từ lúc đó (không đè phần vừa lưu ở tab khác). Cổng Mentor, khung Sửa trang này không dùng */
+  const ADM_RK = 'itts-admin-unsaved', ADM_ON = !PORTAL && !/[?&]embed=1\b/.test(location.search);
+  const sig = (v) => { const t = JSON.stringify(v == null ? null : v); let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return t.length + ':' + h; };
+  if (ADM_ON) try { const r = JSON.parse(localStorage.getItem(ADM_RK) || 'null'); if (r && r.v && Date.now() - (+r.at || 0) < 7 * 864e5) { const ks = Object.keys(r.v).filter((k) => KEYS.includes(k) && (r.b || {})[k] === sig(saved(k)) && !same(r.v[k], saved(k))); ks.forEach((k) => { W[k] = r.v[k]; }); if (ks.length) setTimeout(() => { try { markDirty(); A.toast('Đã khôi phục phần đang sửa chưa lưu. Bấm Lưu thay đổi để giữ, hoặc Hoàn tác', { long: true }); } catch (x) { /* bỏ qua */ } }, 600); } } catch (e) { /* bỏ qua */ }
+  /* Ghi gộp: giữ phần tab khác đã cất (nếu bản đã lưu chưa đổi), thay phần tab này đang sửa; drop = các khóa vừa Hoàn tác thì bỏ khỏi chỗ cất */
+  const admStash = (drop) => { if (!ADM_ON) return true; try { let r = null; try { r = JSON.parse(localStorage.getItem(ADM_RK) || 'null'); } catch (x) { r = null; } const v = {}, b = {}; if (r && r.v) Object.keys(r.v).forEach((k) => { if (KEYS.includes(k) && (r.b || {})[k] === sig(saved(k)) && !(drop || []).includes(k)) { v[k] = r.v[k]; b[k] = r.b[k]; } }); if (!drop) dirtyKeys().forEach((k) => { v[k] = W[k]; b[k] = sig(saved(k)); }); if (!Object.keys(v).length) localStorage.removeItem(ADM_RK); else localStorage.setItem(ADM_RK, JSON.stringify({ v, b, at: Date.now() })); return true; } catch (x) { return false; } };
   const draftKeys = () => KEYS.filter((k) => k in DRAFT && !same(DRAFT[k], base(k)));
 
   /* ---------------- Cấu trúc menu ---------------- */
@@ -956,7 +963,7 @@
   };
   const mqServer = () => {
     const SV = A.mq.srv();
-    if (SV === 'wait') return `<section class="qtr-card" data-tour-at="mq-server"><p><span class="tag">Đang kiểm tra máy chủ…</span></p></section>`;
+    if (SV === 'wait') return `<section class="qtr-card" data-tour-at="mq-server">${qtrBusy(A.mq.tx('mpSrvWait'))}</section>`;
     if (SV === 'no') return `<section class="qtr-card" data-tour-at="mq-server"><p><span class="tag er-t-amb">Máy chủ chưa có mã Hỏi Mentor</span></p><p class="qtr-mute">Đã điền địa chỉ máy chủ ở thẻ <a href="${secHref('MENTOR_ROOM')}">Khung giờ & phòng</a> nhưng máy chủ chưa trả lời như máy chủ Hỏi Mentor: dự án Apps Script chưa thêm file mentor.gs, chưa thay file nhận đăng ký bản mới, hoặc chưa triển khai Phiên bản mới. Trong lúc đó app vẫn chạy như bản demo và không gửi gì lên máy chủ. Làm xong các bước trong hướng dẫn "Nối Zoom chạy thử" (docs/08) rồi bấm Kiểm tra lại.</p><div class="qtr-ra" style="justify-content:flex-start"><button class="qtr-btn ghost" data-a="mqping">Kiểm tra lại</button></div></section>`;
     if (!SV) return `<section class="qtr-card" data-tour-at="mq-server"><p class="qtr-mute"><b>Bản demo:</b> chưa nối máy chủ, hàng chờ chỉ nằm trong trình duyệt này. Để chạy thử với học viên thật và phòng Zoom thật, làm theo hướng dẫn "Nối Zoom chạy thử" (docs/08) rồi điền địa chỉ Apps Script ở thẻ <a href="${secHref('MENTOR_ROOM')}">Khung giờ & phòng</a>.</p></section>`;
     const N = A.mq.net(), key = localStorage.getItem(A.mq.AKEY) || '';
@@ -1002,8 +1009,7 @@
   /* Chuông lặp lại gọi thầy: có học viên chờ mà thầy chưa vào phòng Mentor hoặc đang giải lao. Kêu ngay rồi mỗi 20 giây tới khi thầy thao tác */
   const MQ_BOOT = Date.now();
   let mqRing = null, mqRingAt = 0, mqRingN = 0, mqAutoZ = 0, mqIdleAt = 0;
-  /* Đang trực mà đóng hoặc tải lại trang: trình duyệt hỏi lại (đóng là ngưng trực, học viên không gọi được bạn) */
-  window.addEventListener('beforeunload', (ev) => { if (mqHostRoom && A.mq.api()) { ev.preventDefault(); ev.returnValue = ''; } });
+  /* Không còn hỏi "Tải lại trang?" khi đang trực (anh 17/12/2026): tải lại thì app tự vào lại phòng Mentor, ghi chú và câu trả lời gõ dở tự lưu nháp trên máy */
   /* Mentor đã bấm Vào phòng (Zoom đang mở) thì thôi đổ chuông nhắc, mở lỗi thì chuông nhắc lại (anh yêu cầu 17/12/2026) */
   setInterval(() => { if (!mqRing || !document.querySelector('.mqc-ring')) { mqRing = null; return; } if (mqZ.st) { mqRingAt = Date.now() - 15000; return; } if (Date.now() - mqRingAt >= 20000) { mqRingAt = Date.now(); mqPlay(mqRingN++ || A.mq.cfg().speak === false ? MQ_CHIME : mqCallUrl()); if (document.hidden) { try { if (window.Notification && Notification.permission === 'granted') new Notification('Điều hành buổi', { body: mqRing, tag: 'ring', renotify: true }); } catch (e) { /* bỏ qua */ } } } }, 1000);
   const mqZAttach = () => setTimeout(() => { const s = document.getElementById('mq-zslot'); if (s && mqZ.el && mqZ.el.parentNode !== s) s.appendChild(mqZ.el); }, 0);
@@ -1178,19 +1184,42 @@
   const mqClock = (ms) => { const s = Math.round(Math.abs(ms) / 1000); return (ms < 0 ? '+' : '') + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   /* Bản nháp ghi chú theo lượt (giữ khi trang vẽ lại) */
   const mqND = {}, mqPzWarn = {};
-  const mqDraft = (e) => (mqND[e.id] = mqND[e.id] || { note: e.note || '', tip: e.tip || '', rate: e.rate || 0, tags: (e.tags || []).slice(), docs: (e.docs || []).map((z) => Object.assign({}, z)), hw: e.hw ? Object.assign({}, e.hw) : null, dirty: false });
+  /* Nháp gõ dở của Mentor (ghi chú, lời dặn, tài liệu của lượt; câu trả lời tin nhắn): ghi ngay vào máy này mỗi lần gõ, mỗi mục một khóa riêng
+     (nhiều tab không xóa nháp của nhau). Tải lại trang thì hiện lại, nhưng chỉ khi bản trên máy chủ chưa đổi kể từ lúc bắt đầu gõ (base), để nháp cũ
+     không đè ghi chú đã lưu ở máy khác. Lượt đang diễn ra: ghi chú còn tự gửi lên máy chủ như cũ (mqAutoSave). Gửi, lưu xong thì xóa nháp. docs/10 mục "Tự lưu nháp" */
+  const MQ_DK = 'itts-mqd:', mqDkOk = {};
+  /* Mốc của nháp: nội dung ghi chú, lời dặn, mức hiểu đang có trên máy chủ (không dùng giờ lưu, vì mỗi lần tự lưu giờ đổi) */
+  const mqNb = (x) => String(x.note || '').trim() + '\u0001' + String(x.tip || '').trim() + '\u0001' + (+x.rate || 0);
+  /* Đăng xuất / mã bị thu hồi: xóa mọi nháp trên máy, Mentor sau dùng chung máy không thấy nháp của người trước */
+  const mqDkClear = () => { try { Object.keys(localStorage).forEach((k) => { if (k.startsWith(MQ_DK)) localStorage.removeItem(k); }); } catch (x) { /* bỏ qua */ } [mqND, mqAnsD, mqDkOk].forEach((o) => Object.keys(o).forEach((k) => delete o[k])); };
+  const dkGet = (k) => { try { return JSON.parse(localStorage.getItem(MQ_DK + k) || 'null'); } catch (e) { return null; } };
+  const dkSet = (k, o) => { try { if (o) localStorage.setItem(MQ_DK + k, JSON.stringify(Object.assign(o, { at: Date.now() }))); else localStorage.removeItem(MQ_DK + k); mqDkOk[k] = !!o; return true; } catch (e) { mqDkOk[k] = false; return false; } };
+  try { Object.keys(localStorage).forEach((k) => { if (!k.startsWith(MQ_DK)) return; let o = null; try { o = JSON.parse(localStorage.getItem(k)); } catch (e) { o = null; } if (!o || Date.now() - (+o.at || 0) > 3 * 864e5) localStorage.removeItem(k); }); } catch (e) { /* bỏ qua */ }
+  const mqNdKeep = () => Object.keys(mqND).forEach((id) => { const D = mqND[id]; if (!D || typeof D !== 'object' || !('note' in D)) return; const k = 'n:' + id; if (D.dirty) dkSet(k, { d: { note: D.note, tip: D.tip, rate: D.rate, tags: D.tags, docs: D.docs, hw: D.hw }, base: D.base }); else if (mqDkOk[k]) { dkSet(k, null); delete mqDkOk[k]; } });
+  const mqAnsBase = (a) => String((A.mq.cur(a) || {}).answer || '') + '|' + (a.status || '');
+  const mqAnsGet = (a) => { if (mqAnsD[a.id] == null) { const o = dkGet('a:' + a.id); if (o && o.base === mqAnsBase(a) && a.status !== 'off') { mqAnsD[a.id] = o.v; mqDkOk['a:' + a.id] = true; } else if (o) dkSet('a:' + a.id, null); } return mqAnsD[a.id] != null ? mqAnsD[a.id] : (A.mq.cur(a) || {}).answer || ''; };
+  addEventListener('pagehide', () => mqNdKeep());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) mqNdKeep(); });
+  const mqDraft = (e) => {
+    if (mqND[e.id]) return mqND[e.id];
+    const D = mqND[e.id] = { note: e.note || '', tip: e.tip || '', rate: e.rate || 0, tags: (e.tags || []).slice(), docs: (e.docs || []).map((z) => Object.assign({}, z)), hw: e.hw ? Object.assign({}, e.hw) : null, dirty: false, base: mqNb(e) };
+    /* Nháp còn trên máy (tải lại trang giữa chừng) và máy chủ chưa có bản mới hơn: hiện lại; lượt đang diễn ra thì gửi lên như khi đang gõ */
+    const o = dkGet('n:' + e.id);
+    if (o && o.d && o.base === D.base && !same(o.d, { note: D.note, tip: D.tip, rate: D.rate, tags: D.tags, docs: D.docs, hw: D.hw })) { Object.assign(D, o.d, { dirty: true }); mqDkOk['n:' + e.id] = true; if (mqLive(e)) setTimeout(() => mqAutoSave(e), 0); } else if (o) dkSet('n:' + e.id, null);
+    return D;
+  };
   /* auto: tự lưu, không đụng bài luyện chưa bấm Giao bài / Lưu bài đã sửa; link sai thì báo ở dòng trạng thái, không bật thông báo */
   const mqNoteSave = (e, say, auto) => {
     const D = mqDraft(e), docs = D.docs.map((z) => ({ t: String(z.t || '').trim(), u: String(z.u || '').trim() })).filter((z) => z.u);
     const bad = docs.find((z) => !/^https:\/\//.test(z.u)); if (bad) { if (auto) D.bad = 1; else A.toast('Link tài liệu phải bắt đầu bằng https://'); return false; } D.bad = 0;
     const hw = auto ? undefined : D.hw ? { t: D.hw.t, n: Math.max(1, Math.min(30, +D.hw.n || 10)), due: D.hw.due || '', msg: String(D.hw.msg || '').trim().slice(0, 300), b: D.hw.b == null ? null : D.hw.b, at: D.hw.at || Date.now() } : e.hw ? '' : undefined;
-    A.mq.turnNote(e.id, Object.assign({ note: D.note.trim(), tip: D.tip.trim(), rate: D.rate || '', tags: D.tags, docs }, hw !== undefined ? { hw } : {})); D.dirty = false; D.docs = docs;
+    A.mq.turnNote(e.id, Object.assign({ note: D.note.trim(), tip: D.tip.trim(), rate: D.rate || '', tags: D.tags, docs }, hw !== undefined ? { hw } : {})); D.dirty = false; D.docs = docs; mqNdKeep(); D.base = mqNb(D); /* mốc mới = bản vừa gửi, nháp gõ tiếp sau đó vẫn hiện lại khi tải trang */
     log('Ghi chú lượt Mentor của ' + (e.name || e.id)); if (say) A.toast(D.hw ? 'Đã lưu. Học viên thấy bài luyện được giao trong app' : D.tip || docs.length ? 'Đã lưu. Học viên thấy lời dặn và tài liệu trong app' : 'Đã lưu ghi chú'); return true;
   };
   /* Nút Lưu đổi theo trạng thái: chưa lưu = nút chính đỏ "Lưu"; đã lưu, chưa sửa gì = nút viền mờ "Đã lưu" (không còn nhãn đã lưu cạnh nút Lưu đỏ) */
   /* Tự lưu (16/12/2026, anh: bớt nút): bấm mức hiểu, nhãn là lưu ngay; gõ ghi chú, lời dặn thì lưu sau 1,5 giây ngừng gõ. Chỉ còn dòng trạng thái nhỏ */
   const mqLive = (e) => e.status === 'in' || e.status === 'call';
-  const mqSaveBtn = (e, D) => (!mqLive(e) ? (D.dirty || !e.noteAt ? `<button class="qtr-btn ${D.dirty ? 'pri' : 'ghost'} sm" data-a="mqnsave" data-id="${esc(e.id)}">Lưu</button>` : `<span class="mqs-autos qtr-mute">${A.icon && A.icon.check ? A.icon.check(14) : ''} Đã lưu</span>`)
+  const mqSaveBtn = (e, D) => (!mqLive(e) ? (D.dirty || !e.noteAt ? `${D.dirty && mqDkOk['n:' + e.id] ? `<span class="mqs-autos qtr-mute">${esc(A.mq.tx('mpDraft'))}</span>` : ''}<button class="qtr-btn ${D.dirty ? 'pri' : 'ghost'} sm" data-a="mqnsave" data-id="${esc(e.id)}">Lưu</button>` : `<span class="mqs-autos qtr-mute">${A.icon && A.icon.check ? A.icon.check(14) : ''} Đã lưu</span>`)
     : `<span class="mqs-autos qtr-mute" role="status">${D.bad ? 'Chưa lưu: link tài liệu phải bắt đầu bằng https://' : D.dirty ? 'Đang lưu…' : e.noteAt ? `${A.icon && A.icon.check ? A.icon.check(14) : ''} Đã lưu lúc ${mqTime(e.noteAt)}` : 'Tự lưu khi bạn ghi'}</span>`);
   let mqAutoT = 0;
   const mqAutoSave = (e, now) => { if (!mqLive(e)) return; /* lượt đã xong: chỉ lưu khi bấm Lưu */ clearTimeout(mqAutoT); const go = () => { const D = mqDraft(e); const st0 = document.querySelector(`.mqs-note[data-mqnid="${CSS.escape(e.id)}"] .mqs-autos`); if (D.dirty && !mqNoteSave(e, false, true)) { if (st0 && D.bad) st0.textContent = 'Chưa lưu: link tài liệu phải bắt đầu bằng https://'; return; } if (!D.dirty) { const st = document.querySelector(`.mqs-note[data-mqnid="${CSS.escape(e.id)}"] .mqs-autos`); if (st) st.innerHTML = `${A.icon && A.icon.check ? A.icon.check(14) : ''} Đã lưu lúc ${mqTime(Date.now())}`; } }; if (now) go(); else mqAutoT = setTimeout(go, 1500); };
@@ -1326,7 +1355,7 @@
     A.mq.send('me').then((r) => {
       mpBusy = false; mpAt = Date.now();
       if (r && r.ok && r.me) { ME = r.me; MESTAT = r.stats || null; MEISS = r.issues || []; MEERR = ''; localStorage.setItem(A.mq.BYK, ME.name); if (mpAutoGo) { mpAutoGo = false; mpOpening = ''; location.hash = secHref('mentorq'); setTimeout(() => mqGoLive(null), 400); } }
-      else if (r && r.error === 'key') { const wasOpen = /^ot:/.test(localStorage.getItem(A.mq.AKEY) || ''); localStorage.removeItem(A.mq.AKEY); ME = null; mpAutoGo = false; mpOpening = ''; MEERR = wasOpen ? 'Phiên vào không cần mã đã hết. Bấm lại tên của bạn để vào phòng.' : 'Mã đăng nhập không đúng, hoặc quản trị đã đổi mã. Hỏi quản trị mã mới nhé.'; }
+      else if (r && r.error === 'key') { const wasOpen = /^ot:/.test(localStorage.getItem(A.mq.AKEY) || ''); localStorage.removeItem(A.mq.AKEY); mqDkClear(); ME = null; mpAutoGo = false; mpOpening = ''; MEERR = wasOpen ? 'Phiên vào không cần mã đã hết. Bấm lại tên của bạn để vào phòng.' : 'Mã đăng nhập không đúng, hoặc quản trị đã đổi mã. Hỏi quản trị mã mới nhé.'; }
       else if (!ME) MEERR = 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.';
       if (!ME) { mpOpening = ''; mpAutoGo = false; }
       const was = document.querySelector('.mp-login'); render(); if (was && ME && A.tourCheck) setTimeout(A.tourCheck, 200); /* vừa đăng nhập: chạy tour lần đầu */
@@ -1344,6 +1373,8 @@
   const mpMyLive = () => A.mq.rooms().find((r) => { const L = A.mq.liveBy(r.id); return L && L.mine; });
   const mpDemoNote = () => (ME && ME.demo ? `<section class="qtr-card mp-demo"><p class="qtr-mute"><b>Bản demo:</b> chưa nối máy chủ nên cổng dùng tài khoản mẫu và hàng chờ của trình duyệt này. Khi trung tâm nối máy chủ, mỗi Mentor đăng nhập bằng mã riêng do quản trị tạo ở admin › Tài khoản Mentor.</p></section>` : '');
 
+  /* Chỉ báo đang tải dùng chung (cùng kiểu vòng quay co-spin của app: thanh toán, kiểm tra mic) thay cho nhãn chữ trơ (anh 17/12/2026: "thiết kế chưa đẹp") */
+  function qtrBusy(t) { return `<div class="co-busy qtr-busy" role="status"><span class="co-spin" aria-hidden="true"></span><span>${esc(t)}</span></div>`; }
   /* Màn đăng nhập của cổng */
   function mpLogin() {
     /* Chờ máy chủ tối đa 6 giây (Apps Script khởi động chậm); quá thì vẫn hiện ô nhập mã, bấm Vào cổng là thử lại */
@@ -1355,7 +1386,7 @@
     if (loading && !mpSlowT) mpSlowT = setTimeout(() => { mpSlowT = 0; if (document.querySelector('.mp-login')) render(); }, 1000);
     return `<div class="mp-login"><section class="mp-login-card" data-tour-at="mp-login"><img src="assets/logo.png" alt="The Tutors" class="mp-logo"><div class="eyebrow">Dành cho Mentor</div><h1>Cổng Mentor</h1>
       <p class="qtr-mute">Điều hành buổi Mentor qua Zoom, xem học viên đã gặp và báo sự cố cho quản trị.</p>
-      ${loading ? '<p><span class="tag">Đang mở cổng…</span></p>' : `<div class="mp-open" aria-live="polite">${mpOpenHTML()}</div><label class="qtr-f"><span>Mã đăng nhập</span>${pwBox('<input id="mp-code" class="qtr-in" type="password" autocomplete="current-password" spellcheck="false" placeholder="Vd. MT-AB12-CD34-EF56">')}</label>
+      ${loading ? `<div class="mp-wait" aria-busy="true">${qtrBusy(A.mq.tx('mpLoading'))}<span class="mp-sk ln"></span><span class="mp-sk"></span><span class="mp-sk"></span></div>` : `<div class="mp-open" aria-live="polite">${mpOpenHTML()}</div><label class="qtr-f"><span>Mã đăng nhập</span>${pwBox('<input id="mp-code" class="qtr-in" type="password" autocomplete="current-password" spellcheck="false" placeholder="Vd. MT-AB12-CD34-EF56">')}</label>
       ${MEERR ? `<p class="mq-err" role="alert">${esc(MEERR)}</p>` : ''}<button class="qtr-btn pri mp-go" data-a="mplogin">Vào cổng</button>
       <p class="qtr-mute mp-small">Chưa có mã? Hỏi quản trị trung tâm. Mã chỉ lưu trên máy này, dùng máy chung thì bấm Đăng xuất khi xong ca.</p>`}</section></div>`;
   }
@@ -1552,7 +1583,7 @@
       <div class="qtr-chips" role="group" aria-label="Lọc câu hỏi">${[['new', 'Chờ trả lời', nNew], ['ans', 'Đã trả lời', asks.filter((a) => a.status === 'ans').length], ['all', 'Tất cả', asks.length]].map((x) => `<button class="qtr-chip" data-a="mqaf" data-f="${x[0]}" aria-pressed="${mqAsk === x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('')}</div>
       <section class="qtr-card flush" data-pgl="mq-asks"><div class="qtr-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="qtr-tbl" data-tour-at="mq-asks"><thead><tr><th>Gửi lúc</th><th>Học viên</th><th>Câu hỏi</th><th>Trả lời</th></tr></thead><tbody>
       ${PA.rows.map((a) => `<tr><td class="qtr-nowrap">${mqTime(a.at)}${a.from === 'queue' ? '<br><span class="qtr-mute">từ hàng chờ khi hết ca</span>' : a.from === 'lesson' ? '<br><span class="qtr-mute">từ nút Hỏi Mentor trong bài</span>' : a.from === 'note' ? '<br><span class="qtr-mute">từ sổ hỏi giáo viên cũ</span>' : ''}${a.trial ? '<br><span class="tag">hỏi thử miễn phí</span>' : ''}</td><td><b>${esc(a.name)}</b></td><td><span class="tag">${esc(a.skill || '')}</span> ${A.mq.qHTML(a.text)}${mqFiles(a.files)}${A.mq.ctxHTML(a.ctx, 'qtr')}${A.mq.threadHTML(a, true)}${a.status === 'off' ? '<br><span class="tag">Học viên đã rút lại</span>' : ''}</td>
-        <td style="min-width:260px"><textarea class="qtr-in" rows="3" data-mqans="${esc(a.id)}" aria-label="Câu trả lời cho ${esc(a.name)}" placeholder="Gõ câu trả lời, học viên thấy ngay trong app"${a.status === 'off' ? ' disabled' : ''}>${esc(mqAnsD[a.id] != null ? mqAnsD[a.id] : A.mq.cur(a).answer || '')}</textarea><div class="qtr-ra" style="justify-content:space-between;margin-top:6px"><span class="qtr-mute">${A.mq.cur(a).ansAt ? 'Đã trả lời ' + mqTime(A.mq.cur(a).ansAt) + (A.mq.cur(a).ansBy ? ' · ' + esc(A.mq.cur(a).ansBy) : '') : a.more && a.more.length ? 'Trả lời câu hỏi thêm' : ''}</span>${a.status === 'off' ? '' : `<button class="qtr-btn sm" data-a="mqans" data-id="${esc(a.id)}">${A.mq.cur(a).answer ? 'Sửa trả lời' : 'Gửi trả lời'}</button>`}</div></td></tr>`).join('') || `<tr><td colspan="4" class="qtr-empty">${mqAsk === 'new' ? 'Không có câu hỏi nào chờ trả lời.' : 'Chưa có câu hỏi nào.'}</td></tr>`}</tbody></table></div>${PA.html}</section>`;
+        <td style="min-width:260px"><textarea class="qtr-in" rows="3" data-mqans="${esc(a.id)}" aria-label="Câu trả lời cho ${esc(a.name)}" placeholder="Gõ câu trả lời, học viên thấy ngay trong app"${a.status === 'off' ? ' disabled' : ''}>${esc(mqAnsGet(a))}</textarea>${mqDkOk['a:' + a.id] ? `<small class="qtr-hint">${esc(A.mq.tx('mpDraft'))}</small>` : ''}<div class="qtr-ra" style="justify-content:space-between;margin-top:6px"><span class="qtr-mute">${A.mq.cur(a).ansAt ? 'Đã trả lời ' + mqTime(A.mq.cur(a).ansAt) + (A.mq.cur(a).ansBy ? ' · ' + esc(A.mq.cur(a).ansBy) : '') : a.more && a.more.length ? 'Trả lời câu hỏi thêm' : ''}</span>${a.status === 'off' ? '' : `<button class="qtr-btn sm" data-a="mqans" data-id="${esc(a.id)}">${A.mq.cur(a).answer ? 'Sửa trả lời' : 'Gửi trả lời'}</button>`}</div></td></tr>`).join('') || `<tr><td colspan="4" class="qtr-empty">${mqAsk === 'new' ? 'Không có câu hỏi nào chờ trả lời.' : 'Chưa có câu hỏi nào.'}</td></tr>`}</tbody></table></div>${PA.html}</section>`;
   }
   function examRegs(id) {
     const all = A.examRegs.all().slice().reverse();
@@ -1801,6 +1832,8 @@
 
   root.addEventListener('input', (e) => {
     if (e.target.dataset && e.target.dataset.mqans != null) mqAnsD[e.target.dataset.mqans] = e.target.value; /* câu trả lời gõ dở: giữ khi chuyển trang, vẽ lại */
+    if (e.target.dataset && e.target.dataset.mqans != null) { const id = e.target.dataset.mqans, a = (A.mq.read(false).asks || []).find((x) => x.id === id); if (a) dkSet('a:' + id, String(e.target.value).trim() && String(e.target.value).trim() !== String((A.mq.cur(a) || {}).answer || '').trim() ? { v: e.target.value, base: mqAnsBase(a) } : null); }
+    if (e.target.dataset && (e.target.dataset.mqn || e.target.dataset.mqhw)) setTimeout(mqNdKeep, 0);
     const t = e.target;
     if (t.id === 'qtr-q') { q = t.value; render(); return; }
     if (t.dataset.mpq != null) { mpQ = t.value; render(); return; } /* đổi chữ tìm thì A.pager tự về trang 1 */
@@ -1966,7 +1999,7 @@
     if (a === 'mqdev') { b.disabled = true; A.mq.devCheck().then(() => rerender()); return; }
     if (a === 'mtvoice') { const m = TEAM && TEAM[+b.dataset.i]; if (m) { try { new Audio(mqVoiceFile(m)).play().catch(() => {}); } catch (e) { /* bỏ qua */ } } return; }
     if (a === 'mqnoti') { b.disabled = true; A.mq.devNoti().then(() => rerender()); return; }
-    if (a === 'mplogout') { if (A.mq.hb()) { A.toast('Bấm Kết thúc ca trước khi đăng xuất', 'warn'); return; } localStorage.removeItem(A.mq.AKEY); ME = null; MESTAT = null; MEISS = []; return render(); }
+    if (a === 'mplogout') { if (A.mq.hb()) { A.toast('Bấm Kết thúc ca trước khi đăng xuất', 'warn'); return; } localStorage.removeItem(A.mq.AKEY); mqDkClear(); ME = null; MESTAT = null; MEISS = []; return render(); }
     if (a === 'mpedit') { mpEdit = mpEdit === b.dataset.id ? '' : b.dataset.id; return rerender(); }
     if (a === 'mpkind') { mpKind = b.dataset.k; return rerender(); }
     if (a === 'mpissue') {
@@ -2013,6 +2046,7 @@
       if (!D.hw) return;
       D.hwEdit = false; if (mqNoteSave(e, false)) A.toast('Đã giao ' + (+D.hw.n) + ' câu ' + ((MQT()[D.hw.t] || {}).name || D.hw.t) + '. Học viên thấy ngay trong app'); rerender(); return;
     }
+    if (/^mqn(rate|tag|doc|docrm|save)$/.test(a)) setTimeout(mqNdKeep, 0);
     if (/^mqn(rate|tag|doc|docrm|save)$/.test(a)) {
       const id = b.dataset.id, e = A.mq.read(false).list.concat(A.mq.read(false).hist).find((z) => z.id === id); if (!e) return;
       const D = mqDraft(e);
@@ -2060,7 +2094,7 @@
         });
       return;
     }
-    if (a === 'mqans') { const t = root.querySelector(`[data-mqans="${CSS.escape(b.dataset.id)}"]`), v = t ? t.value.trim() : ''; if (!v) { A.toast('Gõ câu trả lời trước khi gửi', 'warn'); return; } delete mqAnsD[b.dataset.id]; A.mq.answer(b.dataset.id, v, 'Mentor'); log('Trả lời câu hỏi Mentor'); A.toast('Đã gửi trả lời, học viên thấy ngay trong app'); return rerender(); }
+    if (a === 'mqans') { const t = root.querySelector(`[data-mqans="${CSS.escape(b.dataset.id)}"]`), v = t ? t.value.trim() : ''; if (!v) { A.toast('Gõ câu trả lời trước khi gửi', 'warn'); return; } delete mqAnsD[b.dataset.id]; dkSet('a:' + b.dataset.id, null); A.mq.answer(b.dataset.id, v, 'Mentor'); log('Trả lời câu hỏi Mentor'); A.toast('Đã gửi trả lời, học viên thấy ngay trong app'); return rerender(); }
     if (a === 'csf') { csFilter = b.dataset.f; return rerender(); }
     if (a === 'csdel') { A.dialog({ title: 'Xóa yêu cầu này?', html: '<p class="muted">Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.saveConsults(A.consults().filter((x) => x.id !== b.dataset.id)); rerender(); } }); return; }
     if (a === 'rpf') { rpFilter = b.dataset.f; return rerender(); }
@@ -2078,7 +2112,7 @@
     if (a === 'sndclear') { const inp = b.closest('.qtr-cover').querySelector('[data-p]'), [key, path] = parseP(inp.dataset.p); set(key, path, ''); markDirty(); rerender(); return; }
     if (a === 'cvclear') { const inp = b.closest('.qtr-cover').querySelector('[data-p]'), [key, path] = parseP(inp.dataset.p); set(key, path, ''); markDirty(); rerender(); return; }
     if (a === 'rpdel') { A.dialog({ title: 'Xóa phản ánh này?', html: '<p class="muted">Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.saveReports(A.reports().filter((x) => x.id !== b.dataset.id)); rerender(); } }); return; }
-    if (a === 'revert') { dirtyKeys().forEach((k) => { W[k] = clone(saved(k)); }); A.toast('Đã hoàn tác các thay đổi chưa lưu'); return goExisting(); }
+    if (a === 'revert') { const dk0 = dirtyKeys(); dk0.forEach((k) => { W[k] = clone(saved(k)); }); admStash(dk0); A.toast('Đã hoàn tác các thay đổi chưa lưu'); return goExisting(); }
     if (a === 'reset') { A.dialog({ title: 'Đưa về nội dung gốc?', html: `<p class="muted">${esc(KEY_NAME[b.dataset.k])} sẽ quay về nội dung gốc trong code. Bạn vẫn cần bấm Lưu thay đổi.</p>`, ok: 'Đưa về gốc', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { W[b.dataset.k] = clone(DEF[b.dataset.k]); rerender(); } }); return; }
     if (a === 'dlpub' && A.studio && A.studio.errors().length && !b.dataset.force) { A.studio.blockPublish(b); return; }
     if (a === 'dlpub') { const m = merged(); dl('content-data.js', '/* Nội dung đã xuất bản từ trang quản trị The Tutors · ' + new Date().toLocaleString('vi-VN') + ' */\nwindow.ITTS_CONTENT = ' + JSON.stringify(m) + ';\n', 'text/javascript'); log('Tải file xuất bản (' + Object.keys(m).length + ' mục)'); return; }
@@ -2114,7 +2148,9 @@
     }
   });
   root.addEventListener('click', (e) => { const a = e.target.closest('a[data-hl]'); if (a) { hlText = a.dataset.hl; q = ''; if (/^#\/(noi-dung-buoi|lo-trinh-buoi|de-luyen-tap|de-thi-thu|soan)/.test(a.getAttribute('href') || '')) try { sessionStorage.setItem('st-find', a.dataset.hl); } catch (er) { /* bỏ qua */ } } }, true);
-  window.addEventListener('beforeunload', (e) => { if (dirtyKeys().length) { e.preventDefault(); e.returnValue = ''; } });
+  /* Phần sửa chưa bấm Lưu: không hỏi "Tải lại trang?" nữa (anh 17/12/2026), tự giữ trên máy rồi khôi phục khi mở lại; chỉ hỏi khi máy hết chỗ lưu */
+  window.addEventListener('beforeunload', (e) => { if (!admStash() || (!ADM_ON && dirtyKeys().length && !EMBED)) { e.preventDefault(); e.returnValue = ''; } });
+  addEventListener('pagehide', admStash); /* iPhone, iPad không có beforeunload */
   document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(); } if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName)) { e.preventDefault(); const i = document.getElementById('qtr-q'); if (i) i.focus(); } });
   /* ---------------- Nối hai chiều với app (Sửa trực tiếp tại giao diện, liveedit.js) ----------------
      - App bấm "Chọn chỗ để sửa" → ngăn soạn mở mục, nhận itts-adm-focus { p: 'KHÓA:[đường dẫn]', text } → tới đúng ô, tô sáng.

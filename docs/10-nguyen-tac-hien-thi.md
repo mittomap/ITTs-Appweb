@@ -240,3 +240,12 @@ Lỗi gốc: mọi thông báo là một dải đen giữa đáy màn, cùng m�
 - **Nút hành động** (`action: { label, fn }`) chỉ khi có việc làm ngay ở chỗ khác (vd. "Xem" khi Mentor giao bài luyện), chữ nút sửa được trong admin.
 - **Không dùng toast thay cho:** lỗi của form (hiện dưới form, mục 14), "đến lượt vào phòng" (hộp báo lớn + chuông, `mentorq.js`), trạng thái kéo dài (đồng hồ lượt, dải chuông gọi Mentor). Toast chỉ là lời nhắc thêm cho các chỗ đó.
 - **Trình đọc màn hình:** chữ thông báo được ghi vào hai vùng đọc cố định (`#toast-live-assertive` cho `warn` / `err`, `#toast-live-polite` cho `ok` / `info`), có sẵn từ lần đầu, vì vùng live chèn mới cùng lúc với chữ thường không được đọc.
+
+## 23. Tự lưu nháp (17/12/2026, anh: "ghi chú dở sao ko tự lưu luôn", "chọn đường tối ưu")
+
+- **Mọi ô người dùng gõ dài đều tự lưu, không bắt bấm Lưu để khỏi mất.** Hai lớp: (1) nháp trên máy (localStorage) ghi ngay mỗi lần gõ, theo từng mục (khóa có id lượt / id phản hồi), tự xóa sau khi gửi xong hoặc quá 3 ngày; (2) với dữ liệu người khác cần thấy ngay (ghi chú của lượt đang diễn ra) thì tự gửi lên máy chủ sau vài giây ngừng gõ.
+- **Vì sao không gửi hết lên máy chủ:** Apps Script chậm, giới hạn lượt gọi; gửi mỗi lần gõ làm chậm cả hàng chờ. Nháp trên máy đủ cho F5, đóng nhầm tab, mất mạng; máy chủ chỉ nhận bản đáng giữ.
+- **Không đè bản mới hơn:** nháp ghi kèm "mốc" của bản đã lưu lúc bắt đầu sửa (giờ lưu ghi chú, nội dung + trạng thái phản hồi, mã băm nội dung admin). Mở lại mà mốc khác (đã sửa ở máy khác) thì bỏ nháp.
+- **Nói rõ:** khôi phục thì báo một dòng; ô có nháp ghi nhỏ "Nháp đã lưu trên máy này". Không hỏi "Rời khỏi trang?" trừ khi không cất được nháp.
+- Đang dùng: Cổng Mentor (ghi chú, bài về nhà, trả lời phản hồi: `mqNdKeep`, `mqAnsGet` trong `src/admin/admin.js`), trang quản trị (`admStash`), trình soạn (nháp riêng sẵn có).
+
