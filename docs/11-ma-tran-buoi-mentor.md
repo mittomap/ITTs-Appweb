@@ -18,11 +18,11 @@
 | Đoạn | Hiện tại (tính theo code) | Mục tiêu chấp nhận được |
 |---|---|---|
 | Học viên rời / vào Zoom → trang Mentor biết | Ngay khi Zoom báo (sự kiện `user-removed` / `user-added`), vẽ lại trong ≤ 1 giây (vòng 1 giây, **kể cả khi Mentor đang gõ ghi chú**, từ 17/12/2026). Chữ "vừa rời phòng" hiện sau **5 giây** (cố ý, tránh nháy khi Zoom chập chờn) | ≤ 1 giây (vào lại), 5 giây (rời) |
-| Trang Mentor → máy chủ (đồng hồ dừng / chạy) | Gửi ngay khi danh sách người trong Zoom đổi + thời gian Apps Script trả lời (thường 1–3 giây). **Nhưng máy chủ vẫn coi học viên có mặt tới 40 giây sau lần thấy cuối** (`MQ_SEEN_MS` cho `zSeen`), nên chiều *rời* hiện chậm khoảng 40 giây ở phía học viên (QA 17/12/2026; thread hàng chờ đang hạ xuống khoảng 8 giây khi Zoom của Mentor đang mở). Trang Mentor tự đứng đồng hồ ngay lúc vắng nên không bị nhảy ngược | ≤ 3 giây (vào lại), ≤ 10 giây (rời) |
+| Trang Mentor → máy chủ (đồng hồ dừng / chạy) | Gửi ngay khi danh sách người trong Zoom đổi + thời gian Apps Script trả lời (thường 1–3 giây). Chiều *rời*: máy chủ coi học viên vắng khi **các lần báo của trang Mentor không còn tên học viên quá 6 giây** (`MQ_ZOUT_MS`: so `L.zk` với `zSeen`, không phụ thuộc nhịp hỏi; trước 17/12/2026 phải chờ 40 giây, bộ kiểm hai phía bắt được: Mentor F5 lúc học viên vắng thì thanh lại báo "trong phòng"). Tên Zoom không khớp mã lượt (chưa từng thấy) thì vẫn dựa vào nhịp trang học viên (15 giây). Trang Mentor tự đứng đồng hồ ngay lúc vắng nên không bị nhảy ngược | ≤ 3 giây (vào lại), ≤ 10 giây (rời) |
 | Máy chủ → app học viên (đồng hồ, trạng thái lượt) | Nhịp hỏi 1,5 giây + 1–3 giây Apps Script | ≤ 5 giây |
 | **Tổng: một bên đổi → bên kia thấy** | **khoảng 3–6 giây** | **≤ 6 giây; quá 10 giây là lỗi** |
 
-Đo thật: cần một buổi có Zoom thật (máy chủ thật). Cách đo: mở hai máy cạnh nhau, quay màn hình cả hai, cho học viên đóng tab rồi mở lại; ghi lúc đổi chữ ở mỗi bên. Trang Mentor có sẵn số đo thời gian hỏi máy chủ (`A.mq.net().rtt`). Việc còn làm: docs/04.
+Đo tự động (máy chủ giả, Zoom giả): `scripts/mentor-e2e.js`, mục 5. Đo thật: cần một buổi có Zoom thật (máy chủ thật). Cách đo: mở hai máy cạnh nhau, quay màn hình cả hai, cho học viên đóng tab rồi mở lại; ghi lúc đổi chữ ở mỗi bên. Trang Mentor có sẵn số đo thời gian hỏi máy chủ (`A.mq.net().rtt`). Việc còn làm: docs/04.
 
 ## 3. Ma trận: tình huống × thành phần × hai phía
 
@@ -63,3 +63,39 @@ Phía học viên: **Thẻ** = "Phòng Mentor lúc này" · **Đồng hồ** · 
 - Màu: xanh lá = đang trong phòng; vàng = cần Mentor quyết; xanh dương nhạt / xám = đang chờ, không cần làm gì; đỏ = quá giờ. Chấm ảnh đại diện: xanh = trong phòng, xám = vắng.
 - Chỉ đóng lượt bằng một hành động rõ ràng của Mentor, hoặc máy chủ (hết giờ, vắng quá 5 phút). Đóng lúc học viên vắng thì gắn cờ `lost` để học viên được mời xếp hàng lại, không bị coi là đã gặp xong.
 - Chữ của mọi ô trong bảng nằm trong `MQ_TEXT` (admin › Hỏi Mentor › Chữ).
+
+## 5. Bộ kiểm tự động hai phía (`scripts/mentor-e2e.js`, anh yêu cầu 17/12/2026)
+
+Chạy cùng lúc **hai trình duyệt**: học viên (`index.html#/hoi-mentor`, máy tính, thêm một học viên điện thoại 390px) và Mentor (`mentor.html` › Điều hành buổi). Máy chủ là **`scripts/apps-script/mentor.gs` thật** chạy trong Node (`vm`, giả PropertiesService / CacheService / Sheet / Zoom API); mọi yêu cầu `script.google.com` bị chặn và trả từ máy chủ giả này, **không bao giờ gọi máy chủ thật**. Zoom giả dùng chung một phòng cho hai trang: vào, rời, F5, đóng tab, mất mạng đều bắn `user-added` / `user-removed` sang trang kia như Zoom thật; có nút camera (Stop/Start Video) để kiểm camera Mentor tự bật, tắt.
+
+```bash
+python3 -m http.server 8765 &
+node scripts/mentor-e2e.js                 # ~8 phút; SHOT=/tmp/anh lưu ảnh từng bước; QUICK=1 bỏ phần vắng / F5 (gỡ nhanh phần hàng chờ); DBG=1 in thêm trạng thái
+```
+
+`smoke-test.js` tự gọi khi có đổi phần Mentor so với `main` (`MENTOR_E2E=1` ép chạy, `=0` bỏ qua); CI (`ci.yml`) chạy ở job riêng **Kiểm hai phía buổi Mentor** mỗi lần đẩy `main`, đỏ thì không đưa lên GitHub Pages.
+
+Mỗi bước so **chữ thanh lượt, đồng hồ (lệch ≤ 3 giây), chấm ảnh đại diện, dòng Hôm nay, khối vàng, nút** ở Mentor và **thẻ, đồng hồ, hộp gọi, Zoom** ở học viên:
+
+| # | Tình huống | Kiểm |
+|---|---|---|
+| 1 | Mentor vào trực | thanh "Chưa có ai" |
+| 2 | Học viên xếp hàng | được gọi 1/2 ở cả hai bên; phòng Mentor (Zoom) tự mở |
+| 3 | Vào phòng | Mentor "trong phòng", chấm xanh, học viên trong Zoom, đồng hồ khớp, camera Mentor bật |
+| 3b | Học viên F5 trong phòng | tự vào lại, Mentor không bật khối vàng, đồng hồ khớp |
+| 3c | Mentor F5 lúc cả hai trong phòng | về "trong phòng", không báo vắng, đồng hồ khớp |
+| 3d | Học viên mất mạng 12 giây | Mentor "vừa rời phòng", đồng hồ dừng; có mạng lại về "trong phòng", đồng hồ khớp |
+| 4 | Học viên đóng tab | 1,5 giây chưa báo; ~5 giây "vừa rời phòng", Hôm nay "Đã rời phòng", chấm xám, đồng hồ đứng; 30 giây khối vàng Chờ thêm / Xong lượt, không thẻ nổi |
+| 5 | Mentor F5 lúc học viên vắng | khối vàng dựng lại |
+| 6 | Chờ thêm | khối thu gọn "Đang chờ … vào lại" |
+| 7 | Học viên mở lại tab | Mentor về "trong phòng" trong ≤ 3 giây, đồng hồ khớp và chạy tiếp |
+| 8 | Đóng tab lần 2, Mentor bấm Xong lượt | lượt đóng, máy chủ ghi `lost`; học viên mở lại không tự vào Zoom, thấy "Lượt của bạn đã gặp sự cố" + Xếp hàng lại |
+| 10 | Xếp hàng lại, không bấm Vào phòng | gọi lại, 2/2 ở cả hai bên, hết lượt gọi thì bỏ lượt (`nocall`), hộp gọi tắt |
+| 11 | Mentor bấm Bỏ lượt lúc đang gọi | học viên hết hộp gọi, Mentor hết "Đang gọi" |
+| 12 | Xong lượt, giải lao | Mentor đếm giải lao, học viên ra khỏi Zoom, camera Mentor tự tắt; người mới xếp hàng lúc giải lao chỉ được gọi khi hết 30 giây |
+| 13 | Rời hàng chờ; rời đúng lúc đang được gọi | máy chủ bỏ khỏi hàng, Mentor hết "Đang gọi"; hàng trống thì phòng Mentor tự đóng |
+| 9 | Kết thúc ca, F5 | về màn chưa trực, F5 không tự vào trực lại |
+| – | Thông báo | mọi thông báo trang Mentor là bong bóng neo trỏ chuột (không thẻ góc); học viên: chỉ tin có nút bấm mới là thẻ |
+| – | Lỗi JavaScript | không có ở hai trang |
+
+Chưa mô phỏng được (kiểm tay với Zoom thật, docs/04): học viên dùng app Zoom trên điện thoại (tên không khớp mã lượt), tên nút camera của bản Zoom SDK đang dùng, mạng chậm thật của Apps Script (máy chủ giả trả lời sau 120 ms).

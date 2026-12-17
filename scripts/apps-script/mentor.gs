@@ -198,7 +198,7 @@ function mqTick(S, C, ch) {
 }
 /* Đồng hồ lượt chỉ chạy khi cả thầy và học viên cùng trong phòng (e.used = số ms đã dùng). Ai rớt thì dừng, e.pz cho biết ai đang vắng
    ('m' thầy, 's' học viên). Học viên vắng quá MQ_GONE_MS thì lượt tự kết thúc, phần chưa dùng không bị tính là đã học */
-var MQ_SEEN_MS = 40000, MQ_ZOUT_MS = 6000, MQ_BACK_MS = 3 * 60000, MQ_GONE_MS = 5 * 60000;
+var MQ_SEEN_MS = 40000, MQ_ZOUT_MS = 6000, MQ_SBEAT_MS = 8000, MQ_BACK_MS = 3 * 60000, MQ_GONE_MS = 5 * 60000;
 /* Trang thầy báo đã vào phòng Mentor (Zoom trong trang đã mở xong) trong 40 giây gần nhất */
 function mqZkOn(id, t) { var L = MQ_LIVE[id]; return !!(L && typeof L === 'object' && (t || Date.now()) - (+L.zk || 0) < MQ_SEEN_MS); }
 /* Nhận lượt cuối: ca trực có giờ kết thúc (khung giờ trực của hôm nay). Chỉ nhận thêm người còn kịp bắt đầu lượt trước giờ hết ca trừ lastMins phút.
@@ -234,10 +234,15 @@ function mqLateCan(S, owner, room) {
 
 function mqClock(e, now, T, ch) {
   var L = MQ_LIVE[e.room] || {}, mOk = now - mqLiveAt(e.room) < MQ_SEEN_MS;
-  var zKnown = L && now - (+L.zk || 0) < MQ_SEEN_MS; /* trang thầy đang mở Zoom nhúng với vai chủ trì: thấy được ai trong phòng */
+  var zKnown = L && now - (+L.zk || 0) < MQ_SEEN_MS; /* trang thầy đang mở Zoom nhúng: thấy được ai trong phòng */
+  var zTrust = L && now - (+L.zr || 0) < MQ_SEEN_MS; /* ... và danh sách người tin được (chủ trì, Zoom đang nối) */
   /* Đã từng thấy học viên trong Zoom (zSeen) và trang thầy vẫn đang báo: học viên vắng ngay khi các lần báo gần nhất của thầy không còn tên học viên quá MQ_ZOUT_MS
      (không chờ hết 40 giây, không phụ thuộc nhịp hỏi của trang thầy). Chưa từng thấy (tên Zoom không khớp mã lượt): dựa vào nhịp của trang học viên như cũ. Bộ kiểm: scripts/mentor-e2e.js */
-  var sOk = zKnown ? (+e.zSeen ? (+L.zk || 0) - (+e.zSeen || 0) < MQ_ZOUT_MS : now - (+e.sSeen || 0) < 15000) : now - (+e.sSeen || +e.inAt || 0) < (+e.sWin || MQ_SEEN_MS);
+  /* Vắng nhanh (6 giây) chỉ khi: đã từng thấy trong Zoom, danh sách tin được, ít nhất 2 lần báo liên tiếp không có tên (Zoom chập chờn một nhịp không tính), và
+     trang học viên cũng không còn báo đang ở phòng (sSeen: Zoom trong trang 8 giây, app Zoom sWin) — học viên dùng app Zoom điện thoại hay tên không khớp vẫn được tính có mặt */
+  var zOut = zTrust && +e.zSeen > 0 && (+e.zMiss || 0) >= 2 && (+L.zr || 0) - (+e.zSeen || 0) >= MQ_ZOUT_MS;
+  var sBeat = now - (+e.sSeen || 0) < (+e.sWin > MQ_SEEN_MS ? +e.sWin : MQ_SBEAT_MS);
+  var sOk = zKnown && +e.zSeen ? !zOut || sBeat : zKnown ? now - (+e.sSeen || 0) < 15000 : now - (+e.sSeen || +e.inAt || 0) < (+e.sWin || MQ_SEEN_MS);
   var run = mOk && sOk, pz = !mOk ? 'm' : !sOk ? 's' : '';
   /* Chỉ cộng tới lần cuối còn thấy cả hai (cộng thêm một nhịp 15 giây), để thời gian lúc rớt mạng không bị tính oan */
   /* Trang Mentor đang báo ai trong Zoom (zKnown) thì biết gần đúng lúc học viên rời, chỉ cộng thêm một nhịp hỏi (4 giây): hai bên đồng hồ khớp nhau (anh 17/12/2026: Mentor dừng 4:06, học viên 4:21) */
@@ -251,6 +256,7 @@ function mqClock(e, now, T, ch) {
 }
 function mqBack(e, ch) {
   if (e.status === 'in') { e.run = false; e.pz = ''; e.backs = (+e.backs || 0) + 1; }
+  e.zSeen = 0; e.zMiss = 0; e.sGone = 0; /* vào lại phòng khác: chưa từng thấy trong Zoom phòng mới (QA 17/12/2026) */
   e.status = 'wait'; e.room = ''; e.want = ''; e.calls = 0; e.callAt = 0; e.back = 1; ch[e.id] = e;
 }
 function mqToAsk(S, e, ch) {
@@ -376,9 +382,12 @@ function mqHandle(p) {
   var mine = function (id) { var v = S.live[id]; return v && typeof v === 'object' && v.cid === cid; };
   /* Máy vừa Kết thúc ca (S.off[cid]): nhịp "live" của lần hỏi gửi trước lệnh tắt tới sau không được bật lại phòng trong 2 phút (anh 17/12/2026: kết thúc ca rồi F5 lại vào trực); chỉ lệnh Vào trực (live on=1) mới bật lại */
   S.off = S.off || {}; Object.keys(S.off).forEach(function (k) { if (Date.now() - S.off[k] > 120000) delete S.off[k]; });
-  if (admin && p.live && cid && !S.off[cid]) String(p.live).split(',').forEach(function (id) { if (/^\w{1,20}$/.test(id) && canRoom(id) && (mine(id) || !mqLiveOn(id, Date.now()))) S.live[id] = { at: Date.now(), by: mine(id) ? S.live[id].by : by, cid: cid, tid: tid, op: who && who.open ? 1 : 0, zk: mine(id) ? S.live[id].zk || 0 : 0, pause: mine(id) ? +S.live[id].pause || 0 : 0 }; });
+  if (admin && p.live && cid && !S.off[cid]) String(p.live).split(',').forEach(function (id) { if (/^\w{1,20}$/.test(id) && canRoom(id) && (mine(id) || !mqLiveOn(id, Date.now()))) S.live[id] = { at: Date.now(), by: mine(id) ? S.live[id].by : by, cid: cid, tid: tid, op: who && who.open ? 1 : 0, zk: mine(id) ? S.live[id].zk || 0 : 0, zr: mine(id) ? S.live[id].zr || 0 : 0, pause: mine(id) ? +S.live[id].pause || 0 : 0 }; });
   /* Có mặt trong phòng: trang thầy báo đang mở Zoom nhúng (zk = phòng) và những lượt thấy trong Zoom (zin); trang học viên báo đang ở phòng (here: 1 Zoom trong trang, 2 app Zoom) */
-  if (admin && cid && /^\w{1,20}$/.test(String(p.zk || '')) && mine(String(p.zk))) { S.live[p.zk].zk = Date.now(); String(p.zin || '').split(',').forEach(function (id) { var z = S.list.filter(function (e) { return e.id === id && e.room === p.zk; })[0]; if (z) z.zSeen = Date.now(); }); }
+  /* zr: trang thầy là chủ trì và Zoom đang nối (danh sách người tin được). Chỉ khi đó lượt vắng trong zin mới bị đếm là lỡ một lần báo (zMiss);
+     Zoom của thầy đang nối lại / vào không có quyền chủ trì thì không báo zr, máy chủ dựa vào nhịp của trang học viên (QA 17/12/2026) */
+  if (admin && cid && /^\w{1,20}$/.test(String(p.zk || '')) && mine(String(p.zk))) { var zNow = Date.now(), zIds = String(p.zin || '').split(','); S.live[p.zk].zk = zNow; if (p.zr === '1') S.live[p.zk].zr = zNow;
+    S.list.forEach(function (z) { if (z.room !== p.zk || (z.status !== 'in' && z.status !== 'call')) return; if (zIds.indexOf(z.id) >= 0) { z.zSeen = zNow; z.zMiss = 0; } else if (p.zr === '1' && z.status === 'in') z.zMiss = (+z.zMiss || 0) + 1; }); }
   if (!admin && owner && p.here) S.list.forEach(function (e) { if (e.owner === owner && (e.status === 'in' || e.status === 'call')) { e.sSeen = Date.now(); e.sWin = p.here === '2' ? 120000 : MQ_SEEN_MS; } });
   if (act === 'live') {
     var lid = String(p.room || '');
@@ -397,7 +406,7 @@ function mqHandle(p) {
     else if (p.on === '1') { if (cid) delete S.off[cid]; if (mqLiveOn(lid, Date.now()) && !mine(lid)) res = { ok: false, error: 'Phòng này đang có ' + (S.live[lid].by || 'Mentor khác') + ' trực. Bạn chọn phòng còn lại nhé.' }; else {
       /* Quản trị mở ca mà không ghi tên riêng: lấy tên Mentor được phân phòng này để học viên thấy đúng thầy đang trực */
       var lby = by; if (who && who.admin && /^mentor$/i.test(lby)) { var tm = mqTeam().filter(function (m) { return m.on !== false && (m.rooms || []).indexOf(lid) >= 0; }); if (tm.length === 1) lby = tm[0].name; }
-      S.live[lid] = { at: Date.now(), by: lby, cid: cid, tid: tid, op: who && who.open ? 1 : 0, zk: mine(lid) ? S.live[lid].zk || 0 : 0, pause: mine(lid) ? +S.live[lid].pause || 0 : 0 };
+      S.live[lid] = { at: Date.now(), by: lby, cid: cid, tid: tid, op: who && who.open ? 1 : 0, zk: mine(lid) ? S.live[lid].zk || 0 : 0, zr: mine(lid) ? S.live[lid].zr || 0 : 0, pause: mine(lid) ? +S.live[lid].pause || 0 : 0 };
     } }
     /* Kết thúc ca (thầy) hoặc Kết thúc phòng (quản trị): học viên trong phòng về lại đầu hàng chờ, giữ thời gian đã dùng */
     else if (mine(lid) || (p.force === '1' && who.admin)) { if (mine(lid) && cid) S.off[cid] = Date.now(); delete S.live[lid]; S.list.forEach(function (e) { if (e.room === lid && (e.status === 'call' || e.status === 'in')) mqBack(e, ch); }); }
@@ -465,7 +474,7 @@ function mqHandle(p) {
     else if (act === 'hold') { if (x.status === 'call') { x.callAt = now; ch[x.id] = x; } }
     else if (act === 'enter') {
       if (x.status !== 'call' && x.status !== 'in') res = { ok: false, error: 'Chưa tới lượt bạn hoặc lượt đã hết.' };
-      else if (x.status === 'call') { x.status = 'in'; x.inAt = x.inAt || now; x.used = +x.used || 0; x.tick = now; x.run = false; x.sSeen = now; x.sGone = 0; x.back = 0; x.usedSession = x.usedSession || p.session === '1'; ch[x.id] = x; }
+      else if (x.status === 'call') { x.status = 'in'; x.inAt = x.inAt || now; x.used = +x.used || 0; x.tick = now; x.run = false; x.sSeen = now; x.sGone = 0; x.zMiss = 0; x.back = 0; x.usedSession = x.usedSession || p.session === '1'; ch[x.id] = x; }
     } else if (act === 'end' && x.status === 'in') { x.status = 'done'; x.endAt = now; x.endWhy = 'self'; ch[x.id] = x; }
   } else if (/^(askedit|askadd|withdraw|followup)$/.test(act)) {
     var q = find(S.asks, p.id);

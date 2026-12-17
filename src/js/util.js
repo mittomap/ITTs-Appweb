@@ -414,6 +414,8 @@ window.App = window.App || {};
     if (live) { live.textContent = ''; setTimeout(() => { live.textContent = msg; }, 60); }
     return { el: p, close: () => p._close() };
   };
+  let tstQAt = 0, tstHid = [], tstHidOn = false;
+  const tstEnq = (go) => { const now = Date.now(), at = Math.max(now, tstPop && tstPop._t ? tstPop._t + 1500 : 0, tstQAt); tstQAt = at + 1500; if (at <= now) return go(); setTimeout(go, at - now); return null; };
   A.toast = (msg, o) => {
     if (typeof o === 'string') o = { type: o };
     o = o || {}; msg = String(msg == null ? '' : msg); if (!msg || !document.body) return null;
@@ -431,11 +433,11 @@ window.App = window.App || {};
       const nearMs = Math.round(Math.max(o.long ? Math.min(60, Math.max(2, +D.toastLongSecs || 10)) * 1000 : Math.max(Math.min(30, Math.max(2, +D.toastNearSecs || 5)) * 1000, Math.min(12000, msg.length * 80)), +o.ms || 0) * (type === 'err' ? 1.5 : 1));
       const click = tstLast && Date.now() - tstLast.t < TST_NEAR;
       const go = () => { tstHost(); const L0 = click ? null : tstPtr ? { mouse: true, x: tstPtr.x, y: tstPtr.y, t: Date.now() } : { t: Date.now() }; return tstNear(msg, type, nearMs, L0); };
-      if (document.hidden && !click) { const v = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', v); go(); }; document.addEventListener('visibilitychange', v); return null; }
-      /* tin tự đến ngay sau một bong bóng khác: chờ bong bóng trước hiện đủ 1,5 giây rồi mới thay, không nuốt mất */
-      const wait = !click && tstPop && tstPop._t ? 1500 - (Date.now() - tstPop._t) : 0;
-      if (wait > 0) { setTimeout(go, wait); return null; }
-      return go();
+      if (click) return go();
+      /* Tin tự đến xếp hàng (QA 17/12/2026): mỗi bong bóng hiện ít nhất 1,5 giây rồi cái sau mới thay, không nuốt mất cái nào. Tab đang ẩn: gom lại,
+         quay lại tab thì hiện lần lượt (tối đa 3 tin mới nhất, cùng chữ chỉ một lần) */
+      if (document.hidden) { tstHid = tstHid.filter((x) => x.msg !== msg).concat({ msg, go }).slice(-3); if (!tstHidOn) { tstHidOn = true; const v = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', v); tstHidOn = false; const L = tstHid; tstHid = []; L.forEach((x) => tstEnq(x.go)); }; document.addEventListener('visibilitychange', v); } return null; }
+      return tstEnq(go);
     }
     const h = tstHost(), key = o.key || msg;
     tstPlace(h);

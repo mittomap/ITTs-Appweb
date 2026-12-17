@@ -375,7 +375,7 @@
         if (e.status === 'in') {
           const left = A.mq.turnLeft(e), w = !A.mq.paused(e) && left <= (+C().warnMins || 1) * 6e4, t = document.querySelector('[data-mq-turn]');
           if (t && !A.mq.paused(e)) { t.classList.toggle('warn', w); t.lastElementChild.textContent = T('tLeft', { s: mmss(left) }); }
-          if (w && warned !== e.id) { warned = e.id; A.toast(T('tWarn', { n: +C().warnMins || 1 }), { type: 'warn', sticky: true, key: 'mq-warn' }); }
+          if (w && warned !== e.id) { warned = e.id; A.toast(T('tWarn', { n: +C().warnMins || 1 }), { type: 'warn', long: true, key: 'mq-warn' }); }
         }
         if (e.status === 'wait') { const E = A.mq.estimate(d, e.id), p = document.querySelector('[data-mq-pos]'), t = document.querySelector('[data-mq-est]'); if (E && p) { p.textContent = E.pos; t.textContent = estTx(E); } }
       },

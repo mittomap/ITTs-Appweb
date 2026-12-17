@@ -40,11 +40,34 @@ jobs:
         run: |
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
-          node scripts/smoke-test.js
+          MENTOR_E2E=0 node scripts/smoke-test.js
+
+  # Bộ kiểm hai phía buổi Mentor: học viên + Mentor cùng lúc, máy chủ giả chạy mentor.gs thật, Zoom giả (docs/11). Không gọi máy chủ thật
+  kiem-tra-mentor:
+    name: Kiểm hai phía buổi Mentor
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Cài Playwright
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: Chạy scripts/mentor-e2e.js
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          node scripts/mentor-e2e.js
 
   dua-len-pages:
     name: Cập nhật GitHub Pages (nhánh hwxu91)
-    needs: kiem-tra-app
+    needs: [kiem-tra-app, kiem-tra-mentor]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:

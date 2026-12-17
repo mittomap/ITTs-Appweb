@@ -121,7 +121,7 @@
   function teamName(id, by) { by = String(by || '').trim(); if (by && !/^mentor$/i.test(by)) return by; const T = ((A.MENTOR_ROOM || {}).team || []).filter((m) => m && m.name && (m.rooms || []).map(String).includes(String(id))); return T.length === 1 ? T[0].name : by || 'Mentor'; }
   /* Có mặt trong phòng (để đồng hồ lượt chỉ chạy khi cả hai cùng trong phòng): học viên báo here (1 Zoom trong trang, 2 app Zoom);
      trang thầy báo đang mở Zoom vai chủ trì (ZK.room) và những lượt thấy trong Zoom (ZK.ids) */
-  let HERE = '', ZK = { room: '', ids: [] };
+  let HERE = '', ZK = { room: '', ids: [], tr: 0 }, ZCONN = '';
   /* Thời gian còn lại của lượt: máy chủ tính e.used (chỉ cộng khi cả hai trong phòng), e.run = đang chạy; bản demo tính từ lúc vào phòng */
   const turnLeft = (e) => { if (!e) return 0; const T = turnMs(); if (e.used != null && api()) return T - (+e.used || 0) - (e.run ? Date.now() - (e._rx || Date.now()) : 0); return e.inAt ? e.inAt + T - Date.now() : T; };
   const paused = (e) => !!(e && e.status === 'in' && api() && e.used != null && !e.run);
@@ -327,7 +327,7 @@
   };
   const send = (act, p) => {
     const u = act === 'ping' ? url() : api(); if (!u) return Promise.resolve(null); /* ping dùng để kiểm tra nên gửi cả khi máy chủ chưa sẵn sàng */
-    const body = new URLSearchParams(Object.assign({ action: 'mentor_' + act }, ADM ? Object.assign({ key: ls(AKEY) }, HB ? { live: HB, cid: cid(), by: myName() } : {}, HB && ZK.room === HB ? { zk: ZK.room, zin: ZK.ids.join(',') } : {}) : Object.assign({ uid: uid(), name: meName() }, HERE ? { here: HERE } : {})));
+    const body = new URLSearchParams(Object.assign({ action: 'mentor_' + act }, ADM ? Object.assign({ key: ls(AKEY) }, HB ? { live: HB, cid: cid(), by: myName() } : {}, HB && ZK.room === HB ? Object.assign({ zk: ZK.room, zin: ZK.ids.join(',') }, ZK.tr ? { zr: '1' } : {}) : {}) : Object.assign({ uid: uid(), name: meName() }, HERE ? { here: HERE } : {})));
     Object.keys(p || {}).forEach((k) => { const v = p[k]; if (v != null) body.set(k, typeof v === 'object' ? JSON.stringify(v) : String(v)); });
     /* Thứ tự trả lời (anh báo 17/12/2026: bấm Xong lượt, tạm nghỉ mà app lại báo học viên vào phòng): lượt hỏi trạng thái gửi TRƯỚC một thao tác
        (xong lượt, mời, bỏ…) có thể về SAU, mang trạng thái cũ đè lên. Ghi số thứ tự từng lần gửi; trạng thái của lần gửi cũ hơn thao tác cuối thì bỏ qua */
@@ -387,7 +387,7 @@
   const bonus = () => ((api() ? read() : load()).cred || []).filter((c) => c.me).reduce((t, c) => t + (+c.n || 0), 0);
 
   A.mq = {
-    turnLeft, paused, hereSet: (v) => { HERE = v || ''; }, zkSet: (room, ids) => { const k0 = ZK.room + '|' + ZK.ids.join(','), n = { room: room || '', ids: ids || [] }; ZK = n; if (ADM && api() && k0 !== n.room + '|' + n.ids.join(',')) setTimeout(() => poll(true), 0); }, /* học viên vào / ra Zoom: báo máy chủ ngay, không chờ nhịp 1,5 giây (đồng hồ hai bên dừng / chạy cùng lúc hơn) */
+    turnLeft, paused, hereSet: (v) => { HERE = v || ''; }, zkSet: (room, ids, trust) => { const k0 = ZK.room + '|' + ZK.ids.join(',') + '|' + ZK.tr, n = { room: room || '', ids: ids || [], tr: trust ? 1 : 0 }; ZK = n; if (ADM && api() && k0 !== n.room + '|' + n.ids.join(',') + '|' + n.tr) setTimeout(() => poll(true), 0); }, /* học viên vào / ra Zoom: báo máy chủ ngay, không chờ nhịp 1,5 giây (đồng hồ hai bên dừng / chạy cùng lúc hơn) */
     say: (t) => say(t), KEY, FORCE, cfg, slots, rooms, roomOpen, liveOn, liveNow, liveBy, myName, hoursNow, setLive, setPause, liveBeat, hb: () => HB, hbSet: (r) => { HB = r || ''; }, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, nextTxt, dayTxt, tx, todaySlots, right, estimate, late, lateMine, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
     /* Đang tải: có máy chủ mà chưa biết máy chủ có trả lời không, hoặc chưa nhận bản hàng chờ đầu tiên. Lúc này không hiện phòng mẫu trong cài đặt */
     loading: () => { const s = srv(); if (s === 'wait') return true; if (s !== 'ok') return false; read(); return !RS.at && !Array.isArray(RS.ready); },
@@ -588,8 +588,11 @@
       };
       /* Tự bật, tắt mic và camera của chính máy này (autoAV). Mic qua zc.mute(); camera không có hàm riêng nên bấm nút Bắt đầu video / Dừng video
          của Zoom. Chỉ làm khi trạng thái cần đổi (người dùng tự bật, tắt giữa chừng thì app không giành lại cho tới lần đổi sau) */
-      const camBtn = (el, on) => el.querySelector(on ? 'button[aria-label="Bắt đầu video"], button[aria-label="Start Video"]' : 'button[aria-label="Dừng video"], button[aria-label="Stop Video"]');
-      const setAV = (c, el, on) => { try { Promise.resolve(c.mute(!on)).catch(() => {}); } catch (e) { /* bỏ qua */ } const b = camBtn(el, on); if (b) { try { b.click(); } catch (e) { /* bỏ qua */ } } };
+      /* Tên nút camera khác nhau theo bản SDK và ngôn ngữ: so cả nhóm tên. setAV trả về true khi camera đã đúng trạng thái (vừa bấm, hoặc vốn đã đúng);
+         chưa thấy nút (thanh công cụ Zoom chưa dựng xong) thì vòng kiểm sau thử lại, không bỏ cuộc (anh 17/12/2026: mời học viên ra rồi mà camera Mentor vẫn bật) */
+      const CAM_RX = { on: /^(start( my)? video|bắt đầu video|bật video|bật camera)$/i, off: /^(stop( my)? video|dừng video|tắt video|tắt camera)$/i };
+      const camBtn = (el, on) => [...el.querySelectorAll('button[aria-label]')].find((b) => CAM_RX[on ? 'on' : 'off'].test(String(b.getAttribute('aria-label') || '').trim()));
+      const setAV = (c, el, on, mic) => { if (mic !== false) { try { Promise.resolve(c.mute(!on)).catch(() => {}); } catch (e) { /* bỏ qua */ } } /* mic chỉ đổi một lần mỗi lần đổi trạng thái, không gọi lại khi đang thử lại camera */ const b = camBtn(el, on); if (b) { try { b.click(); } catch (e) { /* bỏ qua */ } } return !!b || !!camBtn(el, !on); };
       /* Zoom tự bật ô gợi ý "Xem các ứng dụng đang truy cập nội dung cuộc họp của bạn" 10 giây khi vào phòng, đè lên trang (anh nhắc 17/12/2026).
          SDK không có tùy chọn tắt: theo dõi ô gợi ý (role=tooltip) Zoom chèn vào trang, đúng câu đó thì ẩn. Các gợi ý khi rê chuột lên nút vẫn giữ */
       let tipObs = null;
@@ -664,12 +667,13 @@
           soundBar(el, c0);
           { let tT = 0; const go = () => { cancelAnimationFrame(tT); tT = requestAnimationFrame(() => { trim(el); appAv(el); }); }; try { new MutationObserver(go).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] }); } catch (e) { /* bỏ qua */ } try { if (window.ResizeObserver) new ResizeObserver(go).observe(el); } catch (e) { /* bỏ qua */ } trim(el); appAv(el); /* ResizeObserver: thu cột, xoay máy thì avatar đổi cỡ theo ô */ }
           /* Mic, camera tự động: học viên vào là bật; Mentor bật khi phòng mình có người được gọi hoặc đang trong phòng, tắt khi trống */
-          { let want = null; const avT = setInterval(() => {
+          { let want = null, busy = 0, tries = 0; const avT = setInterval(() => {
             if (zc !== c0 || !el.isConnected) { clearInterval(avT); return; }
-            if (cfg().autoAV === false) return;
+            if (cfg().autoAV === false || busy) return;
             const d = read(), on = !ADM ? true : !!HB && d.list.some((x) => x.room === HB && (x.status === 'call' || x.status === 'in'));
-            if (on !== want) { want = on; setTimeout(() => { if (zc === c0) setAV(c0, el, on); }, ADM ? 0 : 1200); }
+            if (on !== want) { busy = 1; setTimeout(() => { busy = 0; if (zc !== c0) return; if (setAV(c0, el, on, tries === 0) || ++tries > 20) { want = on; tries = 0; } }, ADM ? 0 : 1200); } /* chưa đổi được thì thử lại mỗi giây, tối đa 20 lần */
           }, 1000); }
+          ZCONN = 'Connected'; try { zc.on('connection-change', (p) => { if (zc !== c0) return; ZCONN = String((p && p.state) || ''); kick(); }); } catch (e) { /* bỏ qua */ } /* Zoom đang nối lại: danh sách người không tin được (không báo máy chủ ai vắng) */
           pin(); ['user-added', 'user-removed', 'user-updated'].forEach((ev) => { try { zc.on(ev, () => { clearTimeout(pinT.t); pinT.t = setTimeout(pin, 400); if (ev !== 'user-updated') kick(); }); } catch (e) { /* bỏ qua */ } });
         }),
         leave: () => { const c = zc; zc = null; ZU = {}; const kill = () => { try { if (!zc && window.ZoomMtgEmbedded && window.ZoomMtgEmbedded.destroyClient) window.ZoomMtgEmbedded.destroyClient(); } catch (e) { /* bỏ qua */ } };
@@ -679,6 +683,7 @@
         on: () => !!zc,
         /* Chủ trì điều hành từ nút của app (không bấm trong giao diện Zoom): danh sách người trong cuộc họp và phòng chờ, cho vào, mời ra, tắt mic */
         me: () => { try { return zc ? zc.getCurrentUser() : null; } catch (e) { return null; } },
+        conn: () => (zc ? ZCONN || 'Connected' : ''), /* trạng thái nối của Zoom trên máy này: Connected / Reconnecting / Closed */
         people: () => {
           if (!zc) return [];
           let me = null, L = []; try { me = zc.getCurrentUser(); } catch (e) { /* bỏ qua */ } try { L = (zc.getAttendeeslist() || []).slice(); } catch (e) { L = []; }

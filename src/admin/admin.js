@@ -1018,6 +1018,16 @@
   const mqZAttach = () => setTimeout(() => { const s = document.getElementById('mq-zslot'); if (s && mqZ.el && mqZ.el.parentNode !== s) s.appendChild(mqZ.el); }, 0);
   /* Báo Mentor chắc chắn (trang có thể đang ở tab khác): chữ, bíp, nháy tiêu đề tab, thông báo trình duyệt */
   let mqFlashT = 0, mqTitle0 = '';
+  /* Báo máy chủ: thầy đã vào phòng Mentor (zk: chỉ khi đó máy chủ mới gọi học viên), lượt nào đang thấy trong Zoom (zin), và danh sách có tin được không
+     (zr: chủ trì + Zoom đang nối; nối lại / không chủ trì thì máy chủ không tính vắng theo Zoom). Gọi ở mỗi lần vẽ VÀ vòng 1 giây, nên hộp thoại đang mở
+     (không vẽ lại) vẫn báo đúng ai còn trong phòng (QA 17/12/2026) */
+  const mqZkSync = (roomId, cur) => {
+    const ppl = mqZ.st === 'on' && mqZ.host ? A.mq.zoom.people() : [];
+    const cm = cur ? (cur.zc && A.mq.zoom.byCode(cur.zc, ppl)) || A.mq.zoom.match(cur.name, ppl) || ppl.find((u) => mqOkU[u.id] === cur.id) || null : null;
+    const cn = A.mq.zoom.conn ? A.mq.zoom.conn() : 'Connected', trust = mqZ.st === 'on' && mqZ.ok && mqZ.host && (!cn || cn === 'Connected');
+    A.mq.zkSet(mqZ.st === 'on' && mqZ.ok ? roomId : '', mqZ.host && cm && !cm.hold && cur ? [cur.id] : [], trust);
+    return { ppl, cm };
+  };
   const mqAlert = (t, opt) => {
     if (!(opt && opt.noCard)) A.toast(t, { type: (opt && opt.type) || 'info', long: !!(opt && opt.long), sticky: !!(opt && opt.sticky), action: (opt && opt.action) || undefined, fixed: true, key: opt && opt.key ? opt.key : opt && opt.tag ? 'mq-' + opt.tag + '-' + t : undefined }); mqBeep(); /* không đọc tên bằng giọng máy: chỉ tiếng bíp và chữ */
     if (document.hidden) {
@@ -1025,7 +1035,7 @@
       if (!mqFlashT) { mqTitle0 = document.title; let k = 0; mqFlashT = setInterval(() => { document.title = k++ % 2 ? mqTitle0 : '(!) ' + t; if (!document.hidden) { clearInterval(mqFlashT); mqFlashT = 0; document.title = mqTitle0; } }, 1000); }
     }
   };
-  let mqNewT = '', mqNewIds = [], mqInSeen = null, mqOddT = {}, mqOkU = {}, mqLastIn = null, mqPrevSt = '', mqGoneTm = 0;
+  let mqNewT = '', mqNewIds = [], mqInSeen = null, mqOddT = {}, mqOkU = (() => { try { return JSON.parse(sessionStorage.getItem('itts-mq-oku') || '{}') || {}; } catch (e) { return {}; } })(), /* Đúng học viên (tên Zoom không khớp): giữ qua F5 */ mqLastIn = null, mqPrevSt = '', mqGoneTm = 0;
   /* Đã bíp vắng 30 giây / đã bấm Chờ thêm cho lượt nào: giữ qua F5 (sessionStorage), không bíp lại, khối không bung lại (QA 17/12/2026) */
   const mqSS = (k, v) => { try { if (v === undefined) return sessionStorage.getItem('itts-mq-' + k) || ''; if (v) sessionStorage.setItem('itts-mq-' + k, v); else sessionStorage.removeItem('itts-mq-' + k); } catch (e) { /* bỏ qua */ } return v || ''; };
   let mqGoneWarned = mqSS('gwarn'), mqGoneWait = mqSS('gwait');
@@ -1033,7 +1043,7 @@
   const mqNm = (s) => String(s || '').replace(/\s*\(\d{3,8}\)\s*$/, ''); /* tên hiển thị trong Zoom kèm mã lượt "(8641)": chữ báo Mentor bỏ mã */
   /* Trạng thái lượt hiện tại cho mentor (16/12/2026, anh hỏi): call = đang gọi, conn = học viên đã bấm Vào phòng / đang ở phòng chờ Zoom,
      in = trong phòng, left = học viên đã rời Zoom (bấm Kết thúc hoặc thoát) mà máy chủ chưa báo xong lượt. mqWasIn: lượt nào đã từng thấy trong Zoom; mqCall0: callAt lúc mới gọi */
-  let mqPzLast = -1, mqPzManual = false, mqCurSt = '', mqCurId = '', mqWasIn = {}, mqCall0 = {}, mqLeftPoll = '', mqGoneAt = 0;
+  let mqPzLast = -1, mqPzManual = false, mqCurSt = '', mqCurId = '', mqWasIn = {}, mqCall0 = {}, mqLeftPoll = '', mqGoneAt = 0, mqFrz = null;
   /* Trang Điều hành buổi. Chưa vào ca: một màn gọn với nút Vào trực (app tự vào phòng trống theo thứ tự). Đang trực: thanh trên (phòng, đồng hồ lượt, kết nối, nút lượt), hàng chờ bên trái, Zoom ở giữa, hồ sơ học viên bên phải */
   /* Mở phòng Zoom vai chủ trì ngay trong trang (bấm Mở phòng Zoom, hoặc tự mở sau khi Vào trực) */
   function mqZOpen(auto) {
@@ -1100,17 +1110,16 @@
     setTimeout(() => { const bb = document.querySelector('.mqc-bar'); if (bb) document.documentElement.style.setProperty('--mqbh', bb.offsetHeight + 'px'); mqDock(); }, 0);
     /* Người trong Zoom (Mentor là chủ trì): khớp học viên đúng lượt theo mã lượt trong tên, hoặc theo tên.
        Báo máy chủ ai đang trong phòng để đồng hồ chỉ chạy khi cả hai cùng có mặt. Người lạ (không khớp lượt nào) quá 20 giây thì tự mời ra và báo Mentor */
-    const ppl = mqZ.st === 'on' && mqZ.host ? A.mq.zoom.people() : [];
-    const cm = cur ? (cur.zc && A.mq.zoom.byCode(cur.zc, ppl)) || A.mq.zoom.match(cur.name, ppl) || ppl.find((u) => mqOkU[u.id] === cur.id) || null : null;
-    A.mq.zkSet(mqZ.st === 'on' && mqZ.ok ? r.id : '', mqZ.host && cm && !cm.hold && cur ? [cur.id] : []); /* báo máy chủ thầy đã vào phòng Mentor: chỉ khi đó máy chủ mới gọi học viên */
+    const { ppl, cm } = mqZkSync(r.id, cur);
     if ((cur ? cur.id : '') !== mqCurId) { mqWasIn = {}; mqCall0 = {}; mqGoneAt = 0; mqLeftPoll = ''; } /* đổi lượt: bỏ dấu của lượt cũ */
     if (cur && cm && !cm.hold && cur.status === 'in') mqWasIn[cur.id] = 1;
     if (cur && cur.status === 'call') { const ck = cur.id + ':' + cur.calls; if (!mqCall0[ck]) mqCall0[ck] = +cur.callAt || 1; }
     mqCurId = cur ? cur.id : '';
     /* Rời phòng: vắng trong Zoom từ 5 giây (Zoom của thầy nối lại hay danh sách trống thoáng qua thì không báo nhầm). conn: máy chủ dời callAt khi học viên bấm Vào phòng (ticket) và mỗi 8 giây lúc đang nối / ở phòng chờ Zoom (hold) */
-    const gone = !!(cur && cur.status === 'in' && mqZ.host && mqWasIn[cur.id] && !cm);
+    const zCn = !A.mq.zoom.conn || ['', 'Connected'].includes(A.mq.zoom.conn()); /* Zoom của Mentor đang nối lại: danh sách trống không có nghĩa học viên rời */
+    const gone = !!(cur && cur.status === 'in' && mqZ.host && zCn && mqWasIn[cur.id] && !cm);
     /* Zoom của chính Mentor chưa nối / đang nối lại: không biết học viên có trong phòng không, giữ nguyên trạng thái vắng như lần trước (người duyệt 17/12/2026) */
-    const zOk = mqZ.st === 'on' && mqZ.host, keepLeft = !zOk && cur && cur.status === 'in' && mqPrevSt === 'left' && mqLastIn && mqLastIn.id === cur.id;
+    const zOk = mqZ.st === 'on' && mqZ.host && zCn, keepLeft = !zOk && cur && cur.status === 'in' && mqPrevSt === 'left' && mqLastIn && mqLastIn.id === cur.id;
     /* MỘT nguồn trạng thái vắng (anh 17/12/2026: F5 trang Mentor thì khối vàng mất, thanh trên và Hôm nay báo trái nhau). Học viên vắng = Zoom của Mentor không thấy
        (nhanh, sau 5 giây) HOẶC máy chủ báo vắng (cur.pz 's', mốc cur.sGone: còn nguyên sau F5); Zoom của Mentor đang thấy học viên trong phòng thì luôn là trong phòng.
        Mốc vắng lấy cái sớm hơn, nên F5 không làm đếm lại 30 giây. Thanh trên, khối vàng, Hôm nay, hồ sơ, chấm ảnh đại diện đều đọc mqCurSt / mqGoneAt này */
@@ -1160,7 +1169,9 @@
     /* Thanh trên: phòng, người trực, kết nối, đồng hồ lượt, nút lượt */
     const N = A.mq.net(), ok = demo || N.net !== false;
     /* Học viên vắng: đồng hồ đứng yên ở mốc vắng (máy chủ có thể chưa kịp dừng; trước đây số trừ dần rồi nhảy ngược khi máy chủ dừng, QA 17/12/2026) */
-    const ps = cur && A.mq.paused(cur), left = cur && cur.status === 'in' ? A.mq.turnLeft(cur) + (mqCurSt === 'left' && mqGoneAt ? (!A.mq.api() ? now - mqGoneAt : cur.run ? Math.max(0, now - Math.max(mqGoneAt, +cur._rx || now)) : 0) : 0) : 0;
+    const ps = cur && A.mq.paused(cur); let left = cur && cur.status === 'in' ? A.mq.turnLeft(cur) + (mqGoneAt ? (!A.mq.api() ? now - mqGoneAt : cur.run ? Math.max(0, now - Math.max(mqGoneAt, +cur._rx || now)) : 0) : 0) : 0;
+    /* Đang vắng: giữ nguyên con số lúc bắt đầu vắng tới khi học viên vào lại (máy chủ còn cộng thêm vài giây sau lần thấy cuối, không để số nhảy; bộ kiểm 17/12/2026) */
+    if (cur && cur.status === 'in' && mqGoneAt) { if (!mqFrz || mqFrz.id !== cur.id || mqFrz.at !== mqGoneAt) mqFrz = { id: cur.id, at: mqGoneAt, v: left }; left = mqFrz.v; } else mqFrz = null;
     /* Học viên vắng quá 30 giây, lượt còn giữ: khối vàng ngay tại thanh lượt, một chỗ báo duy nhất (anh 17/12/2026). Chờ thêm: thu gọn, không hỏi lại; Xong lượt: chỉ đóng lượt này, không mời ai */
     const goneLong = !!(cur && mqCurSt === 'left' && mqGoneAt && now - mqGoneAt >= mqGoneWarn), gW = goneLong && mqGoneWait === cur.id;
     const goneBox = goneLong ? `<div class="mqs-gone${gW ? ' wait' : ''}" role="${gW ? 'status' : 'alert'}"><span class="mqs-gone-ic" aria-hidden="true">${A.icon && A.icon[gW ? 'timer' : 'alert'] ? A.icon[gW ? 'timer' : 'alert'](18) : '!'}</span><span class="mqs-gone-tx"><b>${esc(A.mq.tx(gW ? 'goneWaitT' : 'goneT', { name: mqNm(cur.name) }))}</b><small>${esc(A.mq.tx('goneS'))} · ${esc(A.mq.tx('goneAway'))} <span data-mqaway="${mqGoneAt}">${mqClock(now - mqGoneAt)}</span></small></span><span class="mqs-gone-acts">${gW ? '' : `<button class="qtr-btn ghost sm" data-a="mqgwait" data-id="${esc(cur.id)}">${esc(A.mq.tx('goneWaitBtn'))}</button>`}<button class="qtr-btn sm" data-a="mqgend" data-room="${esc(r.id)}" data-id="${esc(cur.id)}">${esc(A.mq.tx('sayGoneBtn'))}</button></span></div>` : '';
@@ -1916,6 +1927,7 @@
   function mqSigNow() { const N = A.mq.net(), d = A.mq.read(false); return JSON.stringify([A.mq.liveNow().map((id) => { const L = A.mq.liveBy(id) || {}; return id + (L.by || '') + (L.pause || ''); }).join(), d.list.map((e) => e.id + e.status + e.calls + (e.want || '') + (e.zc || '') + (e.noteAt || '') + (e.status === 'call' ? ':' + e.callAt : '') + (e.status === 'in' ? ':' + (e.run ? 1 : 0) + (e.pz || '') + (+e.sGone ? 'g' : '') : '')), (d.hist || []).map((e) => e.noteAt || 0).join(), d.asks.map((a) => a.status + (a.more || []).length + (a.adds || []).length), (d.cred || []).length, (d.hist || []).length, A.mq.nowSlot() ? 1 : 0, A.mq.srv(), mqZ.st === 'on' ? JSON.stringify(A.mq.zoom.people()) : mqZ.st, N.net, N.err, N.zoom, JSON.stringify(N.rooms || {})]); }
   setInterval(() => {
     if (route !== 'mentorq' || !A.mq) return;
+    if (mqHostRoom && mqZ.st === 'on') mqZkSync(mqHostRoom, A.mq.read(false).list.find((e) => e.room === mqHostRoom && ['in', 'call'].includes(e.status)));
     A.mq.poll(); A.mq.liveBeat();
     const sg = mqSigNow();
     const typing = document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName);
@@ -1927,7 +1939,7 @@
     root.querySelectorAll('[data-mqbrk]').forEach((x) => { const l = A.mq.breakMs() - (now - +x.dataset.mqbrk); if (l <= 0) { x.removeAttribute('data-mqbrk'); setTimeout(rerender, 0); } else x.textContent = Math.ceil(l / 1000); });
     root.querySelectorAll('[data-mqaway]').forEach((x) => { x.textContent = mqClock(now - +x.dataset.mqaway); });
     root.querySelectorAll('[data-mqcd]').forEach((x) => { x.textContent = Math.max(0, Math.ceil((cs * 1000 - (now - +x.dataset.mqcd)) / 1000)); });
-    root.querySelectorAll('[data-mqleft]').forEach((x) => { const e0 = A.mq.read(false).list.find((z) => z.id === x.dataset.mqleft); if (!e0) return; const lf = A.mq.turnLeft(e0); x.textContent = mqClock(lf); const w = x.closest('.mqs-clock'); if (w) { w.classList.toggle('over', lf < 0); w.classList.toggle('warn', lf >= 0 && lf < (+A.mq.cfg().warnMins || 1) * 6e4); } });
+    root.querySelectorAll('[data-mqleft]').forEach((x) => { const e0 = A.mq.read(false).list.find((z) => z.id === x.dataset.mqleft); if (!e0 || (mqGoneAt && e0.id === mqCurId)) return; /* đang vắng: đồng hồ đứng, chỉ lần vẽ lại mới đổi */ const lf = A.mq.turnLeft(e0); x.textContent = mqClock(lf); const w = x.closest('.mqs-clock'); if (w) { w.classList.toggle('over', lf < 0); w.classList.toggle('warn', lf >= 0 && lf < (+A.mq.cfg().warnMins || 1) * 6e4); } });
   }, 1000);
   window.addEventListener('hashchange', () => { document.body.classList.remove('qtr-open'); if (document.activeElement && document.activeElement.id === 'qtr-q') document.activeElement.blur(); render(); scrollTo(0, 0); if (hlText) { const t = norm(hlText); const el = [...document.querySelectorAll('.qtr-content input, .qtr-content textarea')].find((x) => norm(x.value).includes(t)); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('qtr-flash'); el.focus({ preventScroll: true }); } hlText = ''; } });
 
@@ -2077,7 +2089,7 @@
       });
       return;
     }
-    if (a === 'mqzok') { const u = b.dataset.uid, c0 = A.mq.read(false).list.find((e) => e.room === mqHostRoom && ['in', 'call'].includes(e.status)); if (c0) mqOkU[u] = c0.id; mqOddT[u + 'x'] = 1; A.toast('Đã đánh dấu là học viên, app không mời ra'); return rerender(); }
+    if (a === 'mqzok') { const u = b.dataset.uid, c0 = A.mq.read(false).list.find((e) => e.room === mqHostRoom && ['in', 'call'].includes(e.status)); if (c0) { mqOkU[u] = c0.id; try { sessionStorage.setItem('itts-mq-oku', JSON.stringify(mqOkU)); } catch (e) { /* bỏ qua */ } } mqOddT[u + 'x'] = 1; A.toast('Đã đánh dấu là học viên, app không mời ra'); return rerender(); }
     if (a === 'mqnext') { const e = A.mq.callNext(b.dataset.room); if (e) A.toast(A.mq.tx('tInvited', { next: mqNm(e.name) }), 'ok'); return rerender(); }
     if (a === 'mqto') { const e = A.mq.callTo(b.dataset.id, b.dataset.room); if (e) A.toast(A.mq.tx('tInvited', { next: mqNm(e.name) }), 'ok'); return rerender(); }
     if (a === 'mqdone') { const xs = A.mq.read(false).list.find((e) => e.room === b.dataset.room && e.status === 'in'); if (xs && mqND[xs.id] && mqND[xs.id].dirty) mqNoteSave(xs, false); }

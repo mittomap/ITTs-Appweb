@@ -438,5 +438,14 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       await p.close();
     }
   }
-  await b.close(); console.log(fail ? `${fail} failed` : 'all passed'); process.exit(fail ? 1 : 0);
+  await b.close();
+  /* Bộ kiểm hai phía buổi Mentor (scripts/mentor-e2e.js, ~8 phút, máy chủ giả + Zoom giả, không gọi máy chủ thật). Chạy khi có đổi phần Mentor so với main
+     (hoặc MENTOR_E2E=1); CI (ci.yml) luôn chạy ở job riêng. MENTOR_E2E=0 để bỏ qua */
+  if (process.env.MENTOR_E2E !== '0') {
+    const cp = require('child_process'), RX = /^(src\/admin\/|src\/js\/(mentorq|util|update)\.js|src\/js\/views\/mentor\.js|src\/css\/|scripts\/apps-script\/mentor\.gs|scripts\/mentor-e2e\.js|src\/js\/data\/settings\.js)/;
+    let ch = []; try { ch = cp.execSync('git diff --name-only origin/main -- . ; git diff --name-only HEAD', { cwd: require('path').join(__dirname, '..') }).toString().split('\n').filter((f) => RX.test(f)); } catch (e) { ch = ['?']; }
+    if (process.env.MENTOR_E2E === '1' || ch.length) { console.log(`\nBộ kiểm hai phía buổi Mentor (đổi: ${ch.slice(0, 4).join(', ') || 'MENTOR_E2E=1'})…`); const r = cp.spawnSync(process.execPath, [require('path').join(__dirname, 'mentor-e2e.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { ORIGIN: BASE.replace(/\/[^/]*$/, '/') }) }); check(r.status === 0, 'bộ kiểm hai phía buổi Mentor (mentor-e2e.js) qua hết'); }
+    else console.log('Bộ kiểm hai phía buổi Mentor: bỏ qua (không đổi phần Mentor so với main; CI vẫn chạy)');
+  }
+  console.log(fail ? `${fail} failed` : 'all passed'); process.exit(fail ? 1 : 0);
 })();

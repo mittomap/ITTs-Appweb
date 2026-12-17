@@ -914,3 +914,11 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Web: tiêu đề Học phí, SEO, chia sẻ đổi "từ 65.800đ/tháng" thành "từ {leFrom} một khóa"; các dòng "12 tháng", "3 tháng Mentor", "Tặng 1 buổi / 1 module" dùng biến.
 - Đã thử: đổi giá Khóa lẻ 490k thành 590k, đổi hạn Trọn bộ, bỏ quà module, đổi giá Mentor: mọi thẻ, dòng phụ, tiết kiệm, % giảm, tiêu đề tự đổi đúng.
 
+
+## Buổi Mentor: bộ kiểm hai phía, máy chủ biết vắng sau 6 giây, camera tự tắt, mọi thông báo là bong bóng (17/12/2026, anh: "kiểm thật chặt chẽ")
+
+- **Bộ kiểm tự động hai phía** `scripts/mentor-e2e.js` (docs/11 mục 5): học viên + Mentor cùng lúc, máy chủ `mentor.gs` thật chạy trong Node, Zoom giả; đi hết xếp hàng, gọi 2/2, bỏ lượt, vào phòng, F5 mỗi bên, đóng tab, mất mạng, Chờ thêm, Xong lượt, giải lao, rời hàng, Kết thúc ca rồi F5. Chạy trong smoke-test (khi có đổi phần Mentor) và CI.
+- **Lỗi bộ kiểm bắt được, đã sửa:** (1) máy chủ phải chờ 40 giây mới biết học viên rời, nên Mentor F5 lúc học viên vắng thì thanh lại báo "trong phòng": nay 6 giây (`MQ_ZOUT_MS`); (2) Mentor F5 sau khi đã bíp vắng 30 giây thì khối vàng không bao giờ hiện lại: thêm hẹn giờ vẽ lại; (3) học viên vào lại mà thanh Mentor kẹt "chưa ở trong phòng, đồng hồ dừng": dấu vẽ lại (`mqSigNow`) thiếu `run` / `pz`.
+- **Camera Mentor tự tắt khi hết lượt** (anh: "kick học viên ra rồi thì tự tắt cam luôn"): app tự bấm Dừng video khi phòng không còn ai được gọi / đang trong phòng, bật lại khi gọi người kế. Nhận cả nhiều tên nút (Stop Video, Stop my video, Dừng video, Tắt video...), chưa thấy nút thì thử lại mỗi giây (trước đây thử một lần, thanh công cụ Zoom chưa dựng xong là bỏ). Tắt cả cài đặt `autoAV` thì không tự làm.
+- **Mọi thông báo là bong bóng neo trỏ chuột** (anh: "tưởng tất cả thông báo bắt đầu neo theo trỏ chuột rồi"): kể cả tin tự đến ở Cổng Mentor (học viên vào phòng, rời phòng, có người mới, người lạ) và "còn 1 phút" ở học viên (trước là thẻ ở tới khi đóng). Thẻ góc chỉ còn cho tin có nút bấm. docs/10 mục 22, 24.
+- **Admin, Cổng Mentor tự lấy bản mới** (`update.js`): trước đây chỉ app học viên tự tải lại khi có bản mới, nên anh mở Cổng Mentor vẫn thấy thẻ cũ.
