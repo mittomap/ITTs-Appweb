@@ -848,3 +848,8 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Sửa chữ: admin app › Chữ giao diện (`UI_TEXT.priceLe`, `priceLeOr`, `priceGoi`, `priceUp`, `{thang}`). Code: `src/js/views/pages.js` (`A.perLe`, `A.perGoi`). Web giới thiệu sửa cùng lúc (Quản trị web › Học phí, `leUnit`, `fullUnit`). Nguyên tắc: docs/10 mục 19.
 - Chuyên gia trình bày giá và người duyệt độc lập góp ý: bỏ "/ gói" (đổi "/ cả lộ trình"), đổi "/tháng" quy đổi thành "tương đương … mỗi tháng học", thẻ nâng cấp ghi "trả thêm", sửa dòng phụ ở trang thanh toán.
 
+
+### Góp ý 17/12/2026 (đợt 3): không nhắc thừa khi đã bấm Vào phòng
+- Học viên đã bấm Vào phòng (Zoom đang mở) thì app thôi hộp báo đến lượt, chuông, nháy tiêu đề tab, thanh báo nhỏ và thông báo máy, kể cả khi Mentor gọi lại lần sau trong lúc Zoom còn đang nối (`A.mq.engage`). Mở Zoom lỗi thì nhắc lại như cũ.
+- Cổng Mentor: đã bấm Vào phòng Mentor (Zoom đang mở) thì thôi đổ chuông "có học viên chờ"; mở lỗi thì chuông nhắc lại sau 5 giây.
+- Bộ lọc phản hồi cũ chỉ còn so thứ tự gửi (bỏ so giờ máy chủ, vì Apps Script chạy trên nhiều máy).

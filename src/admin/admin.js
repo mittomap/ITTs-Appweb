@@ -1003,7 +1003,8 @@
   let mqRing = null, mqRingAt = 0, mqRingN = 0, mqAutoZ = 0, mqIdleAt = 0;
   /* Đang trực mà đóng hoặc tải lại trang: trình duyệt hỏi lại (đóng là ngưng trực, học viên không gọi được bạn) */
   window.addEventListener('beforeunload', (ev) => { if (mqHostRoom && A.mq.api()) { ev.preventDefault(); ev.returnValue = ''; } });
-  setInterval(() => { if (!mqRing || !document.querySelector('.mqc-ring')) { mqRing = null; return; } if (Date.now() - mqRingAt >= 20000) { mqRingAt = Date.now(); mqPlay(mqRingN++ || A.mq.cfg().speak === false ? MQ_CHIME : mqCallUrl()); if (document.hidden) { try { if (window.Notification && Notification.permission === 'granted') new Notification('Điều hành buổi', { body: mqRing, tag: 'ring', renotify: true }); } catch (e) { /* bỏ qua */ } } } }, 1000);
+  /* Mentor đã bấm Vào phòng (Zoom đang mở) thì thôi đổ chuông nhắc, mở lỗi thì chuông nhắc lại (anh yêu cầu 17/12/2026) */
+  setInterval(() => { if (!mqRing || !document.querySelector('.mqc-ring')) { mqRing = null; return; } if (mqZ.st) { mqRingAt = Date.now() - 15000; return; } if (Date.now() - mqRingAt >= 20000) { mqRingAt = Date.now(); mqPlay(mqRingN++ || A.mq.cfg().speak === false ? MQ_CHIME : mqCallUrl()); if (document.hidden) { try { if (window.Notification && Notification.permission === 'granted') new Notification('Điều hành buổi', { body: mqRing, tag: 'ring', renotify: true }); } catch (e) { /* bỏ qua */ } } } }, 1000);
   const mqZAttach = () => setTimeout(() => { const s = document.getElementById('mq-zslot'); if (s && mqZ.el && mqZ.el.parentNode !== s) s.appendChild(mqZ.el); }, 0);
   /* Báo Mentor chắc chắn (trang có thể đang ở tab khác): chữ, bíp, nháy tiêu đề tab, thông báo trình duyệt */
   let mqFlashT = 0, mqTitle0 = '';

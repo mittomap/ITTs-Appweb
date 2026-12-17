@@ -48,7 +48,7 @@
   /* Máy chủ chạy thử (Apps Script /exec) đã điền trong admin: hàng chờ nằm ở máy chủ, không dùng học viên mẫu */
   const url = () => { const u = String(cfg().api || '').trim(); return /^https:\/\/[^\s]+$/.test(u) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u + '/') ? u : ''; };
   let RS = {}; /* bản hàng chờ mới nhất lấy từ máy chủ */
-  const SEQ = { n: 0, mut: 0, now: 0 }; /* thứ tự gửi và giờ máy chủ của lần áp dụng gần nhất (ngoài RS vì RS có lúc được làm mới) */
+  const SEQ = { n: 0, mut: 0 }; /* thứ tự gửi (ngoài RS vì RS có lúc được làm mới). Không so giờ máy chủ: Apps Script chạy trên nhiều máy, giờ lệch nhau có thể bỏ nhầm trạng thái mới */
   /* Chỉ chạy hàng chờ ở máy chủ khi máy chủ đã có mã Hỏi Mentor (mentor.gs): hỏi thử bằng GET action=mentor_ping (không ghi gì),
      trả về JSON có zoom và key (mentor.gs trả lời ping) mới dùng. Máy chủ chưa cập nhật (Sheet đăng ký bản cũ) thì app vẫn chạy như bản demo và không gửi gì lên,
      nên điền sẵn link /exec trước khi thêm mentor.gs vẫn an toàn. Chưa sẵn sàng thì 5 phút hỏi lại một lần (admin có nút Kiểm tra lại). */
@@ -313,9 +313,8 @@
     if (!rd) SEQ.mut = seq;
     RS.busy = (RS.busy || 0) + 1;
     return fetch(u, { method: 'POST', body }).then((r) => r.json()).then((res) => {
-      /* Phản hồi cũ (gửi trước thao tác cuối, hoặc máy chủ đọc trước lần đã áp dụng): bỏ cả gói, không ghi trạng thái, phòng, tạm nghỉ; hỏi lại ngay */
-      if (res && res.state && (seq < SEQ.mut || (+res.now && +res.now < SEQ.now))) { RS.busy = Math.max(0, (RS.busy || 0) - 1); RS.lastPoll = Date.now(); RS.want = true; return res; }
-      if (res && res.state && +res.now) SEQ.now = +res.now;
+      /* Phản hồi cũ (gửi trước thao tác cuối): bỏ cả gói, không ghi trạng thái, phòng, tạm nghỉ; hỏi lại ngay */
+      if (res && res.state && seq < SEQ.mut) { RS.busy = Math.max(0, (RS.busy || 0) - 1); RS.lastPoll = Date.now(); RS.want = true; return res; }
       RS.busy--; RS.lastPoll = Date.now();
       if (res && 'zoom' in res && !res.state) RS.zoom = !!res.zoom;
       if (res && Array.isArray(res.ready)) RS.ready = res.ready;
@@ -720,7 +719,11 @@
     clip(first && cfg().speak !== false ? turnUrl(last) : CHIME);
     try { navigator.vibrate && navigator.vibrate([400, 150, 400, 150, 400]); } catch (e) { /* bỏ qua */ }
   };
-  let bar = null, pop = null, lastCall = '', hid = '', rang = 0, base = '', flip = 0, autoGo = false;
+  let bar = null, pop = null, lastCall = '', hid = '', rang = 0, base = '', flip = 0, autoGo = false, noti = null, eng = '';
+  /* Học viên đã bấm Vào phòng (đang mở Zoom) thì thôi mọi lời nhắc đến lượt: hộp báo, chuông, nháy tab, thanh báo, thông báo máy,
+     kể cả khi Mentor gọi lại lần sau trong lúc Zoom còn đang nối (anh yêu cầu 17/12/2026). Lỗi vào phòng thì trang Hỏi Mentor gọi engage('') để nhắc lại */
+  const engage = (id) => { eng = id || ''; if (eng) { closePop(); unflash(); if (bar) { bar.remove(); bar = null; } closeNoti(); } };
+  const closeNoti = () => { if (noti) { try { noti.close(); } catch (x) { /* bỏ qua */ } noti = null; } };
   const unflash = () => { if (base) { document.title = base; base = ''; } };
   const closePop = () => { if (pop) { pop.remove(); pop = null; } };
   const go = () => { hid = lastCall; closePop(); if (/^#\/hoi-mentor/.test(location.hash)) { const b = document.querySelector('[data-mqa="enter"]'); if (b) b.click(); } else { autoGo = true; location.hash = '#/hoi-mentor'; } };
@@ -743,8 +746,10 @@
       const left = Math.max(0, Math.ceil(((+cfg().callSecs || 30) * 1000 - (Date.now() - e.callAt)) / 1000));
       if (key !== lastCall) {
         lastCall = key; rang = 0;
-        if (document.hidden && DEV.noti === 'ok') { try { const n = new Notification(tx('cbTitle'), { body: tx('cbSub', { room: roomLabel(r), s: left, n: e.calls, m: +cfg().maxCalls || 2 }), tag: 'itts-mq', requireInteraction: true }); n.onclick = () => { window.focus(); n.close(); location.hash = '#/hoi-mentor'; }; } catch (x) { /* bỏ qua */ } }
+        if (document.hidden && DEV.noti === 'ok' && eng !== e.id) { try { closeNoti(); const n = noti = new Notification(tx('cbTitle'), { body: tx('cbSub', { room: roomLabel(r), s: left, n: e.calls, m: +cfg().maxCalls || 2 }), tag: 'itts-mq', requireInteraction: true }); n.onclick = () => { window.focus(); n.close(); location.hash = '#/hoi-mentor'; }; } catch (x) { /* bỏ qua */ } }
       }
+      if (eng === e.id) { closePop(); unflash(); closeNoti(); if (bar) { bar.remove(); bar = null; } }
+      else {
       /* Chuông lặp lại mỗi 4 giây cho tới khi học viên bấm Vào phòng hoặc ẩn hộp báo */
       if (hid !== key && Date.now() - rang >= (rang ? 4000 : 0)) { const first = !rang, lastC = e.calls > 1 && e.calls >= (+cfg().maxCalls || 2); rang = Date.now(); ring(first && (e.calls <= 1 || lastC), lastC); if (first) rang += 2500; }
       if (!base || (document.title !== base && !document.title.startsWith('(!)'))) base = document.title;
@@ -758,7 +763,8 @@
         if (!bar) { bar = document.createElement('div'); bar.className = 'mq-callbar'; bar.setAttribute('role', 'alert'); document.body.appendChild(bar); }
         bar.innerHTML = `<span class="mq-cb-ic">${A.icon.bell(20)}</span><span class="mq-cb-tx"><b>${A.esc(tx('cbTitle'))}</b><small>${A.esc(tx('cbSub', { room: roomLabel(r), s: left, n: e.calls, m: +cfg().maxCalls || 2 }))}</small></span><button class="btn btn-sm b-r" data-mqal="go">${A.esc(tx('cbBtn'))}</button>`;
       } else if (bar) { bar.remove(); bar = null; }
-    } else { closePop(); unflash(); if (bar) { bar.remove(); bar = null; } }
+      }
+    } else { closePop(); unflash(); closeNoti(); if (bar) { bar.remove(); bar = null; } if (!e || e.status !== 'in') eng = ''; }
     /* Mentor vừa gửi lời dặn hoặc tài liệu: báo một lần (lần đầu chỉ ghi mốc, không báo việc cũ) */
     try {
       if (A.mhwSync) A.mhwSync(d.list.concat(d.hist).filter((x) => x.me && x.hw && x.hw.t), (h, x) => A.toast(tx('hwNew', { who: x.noteBy || 'Mentor', dang: ((A.QTYPES || {})[h.t] || {}).name || '' }), { type: 'info', long: true, action: { label: tx('tSee'), fn: () => { location.hash = A.url.practice(); } } }));
@@ -770,7 +776,7 @@
     if (onPage && autoGo) { const b = document.querySelector('[data-mqa="enter"]'); if (b) { autoGo = false; b.click(); } else if (!e || e.status !== 'call') autoGo = false; }
     if (onPage && A.curView && A.curView() && A.curView().tickMq) A.curView().tickMq(d);
   };
-  Object.assign(A.mq, { ring });
+  Object.assign(A.mq, { ring, engage });
   setInterval(loop, 1000);
   addEventListener('storage', (ev) => { if (ev.key === KEY) loop(); });
   subs.push(loop);
