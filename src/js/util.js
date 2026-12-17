@@ -43,7 +43,7 @@ window.App = window.App || {};
     const bar = document.querySelector('.topbar, .qtr-top'), off = (bar && getComputedStyle(bar).position !== 'static' ? bar.getBoundingClientRect().bottom : 0) + 12;
     const t = el.getBoundingClientRect().top; if (t < off) scrollTo({ top: Math.max(0, scrollY + t - off), behavior: 'auto' });
   };
-  /* Dãy số hoạt động gọn MỘT dòng (docs/10 mục 25). Khung [data-sqfit="khóa"] chứa các nút [data-sqi] (nút đang làm có aria-current="step")
+  /* Dãy số hoạt động gọn MỘT dòng (docs/10 mục 26). Khung [data-sqfit="khóa"] chứa các nút [data-sqi] (nút đang làm có aria-current="step")
      và hai nút "…" [data-sqmv="-1"|"1"]. Đo bề ngang khung cha, chỉ hiện số vừa một dòng; gần tới mép thì trượt từng số (hiện số kế, ẩn số đã qua).
      Bấm "…" lật sang nhóm số trước/sau. Dải màu .sq-strip bên dưới (nếu có) hiện khi có số bị ẩn để vẫn thấy đúng/sai cả phần. */
   const SQW = {};

@@ -3133,3 +3133,9 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .is-spin::after{content:'';position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border:2px solid var(--spin);border-right-color:transparent;border-radius:50%;animation:btnSpin .7s linear infinite}
 @keyframes btnSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.is-spin::after{animation-duration:2s}}
+/* Dãy số hoạt động gọn một dòng (A.sqFit, docs/10 mục 26) */
+.squares [hidden]{display:none!important}
+.sq-strip[hidden]{display:none}
+.sq.sq-more{background:none;border-color:transparent;color:var(--mute);letter-spacing:1px}
+.sq.sq-more:hover{background:var(--soft);color:var(--ink)}
+.sq.sq-more{display:inline-grid;place-items:center;line-height:1;padding-bottom:8px;font-size:15px}
