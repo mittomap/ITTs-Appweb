@@ -288,7 +288,7 @@ window.App = window.App || {};
      A.toast(chữ, loại | { type, ms, sticky, long, fixed, key, action: { label, fn } })
      Gọi ngay sau khi người dùng bấm (trong 3 giây) và không long / sticky / fixed / action: hiện bong bóng cạnh con trỏ (tstNear). Còn lại: thẻ cố định góc trên.
      type: 'ok' thành công · 'info' thông tin · 'warn' cần chú ý · 'err' lỗi. Không ghi type: chữ bắt đầu "Đã/Xong/Hoàn thành/Cảm ơn" là ok, còn lại info.
-     Thời gian: A.DISPLAY.toastSecs (tối thiểu, câu dài tự lâu hơn ~60ms/ký tự, tối đa 12 giây); long: true (quan trọng) dùng A.DISPLAY.toastLongSecs;
+     Thời gian: A.DISPLAY.toastSecs (tối thiểu, câu dài tự lâu hơn ~60ms/ký tự, tối đa 12 giây); long: true (quan trọng) dùng A.DISPLAY.toastLongSecs; bong bóng cạnh con trỏ: A.DISPLAY.toastNearSecs (tối thiểu, ~80ms/ký tự, tối đa 12 giây);
      sticky: true ở tới khi bấm đóng. Rê chuột / chạm / chọn vào thông báo thì dừng đếm; Esc đóng cái mới nhất. key: thông báo cùng key thay chỗ nhau (không chồng 2 cái giống nhau).
      Vị trí: góc trên phải (máy tính), trên cùng (điện thoại), luôn ngay dưới thanh trên cùng đang dính: không che thanh tab, nút chính cuối trang, bé nổi, video nổi góc dưới. Tối đa 3 cái (điện thoại 2), cái mới ở trên. */
   const TST_IC = { ok: 'check', info: 'info', warn: 'alert', err: 'xCircle' };
@@ -389,13 +389,13 @@ window.App = window.App || {};
     else if (L.r) { x = L.r.l + L.r.w / 2 - w / 2; y = L.r.t - h - 10; if (y < topY + M) { y = L.r.b + 10; below = true; } }
     else { x = (vw - w) / 2; y = vh / 3; }
     if (!follow) { x = Math.max(M, Math.min(vw - w - M, x)); y = Math.max(topY + M, Math.min(botY - h - M, y)); }
-    p.style.left = Math.round(x / Z) + 'px'; p.style.top = Math.round(y / Z) + 'px'; p.classList.add(below ? 'dn' : 'up', 'in');
+    p.style.left = Math.round(x / Z) + 'px'; p.style.top = Math.round(y / Z) + 'px'; p.classList.add(below ? 'dn' : 'up', 'in'); if (follow && fl) p.classList.add('fr'); /* lật sang trái con trỏ: nền mở từ phải sang (phía con trỏ) */
     let done = false, tm = 0;
     let raf = 0;
-    const mv = (e) => { if (e.pointerType && e.pointerType !== 'mouse') return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const [a, b2, dn] = atPtr(e.clientX, e.clientY); p.style.left = Math.round(a / Z) + 'px'; p.style.top = Math.round(b2 / Z) + 'px'; p.classList.toggle('dn', dn); p.classList.toggle('up', !dn); }); };
+    const mv = (e) => { if (e.pointerType && e.pointerType !== 'mouse') return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const [a, b2, dn] = atPtr(e.clientX, e.clientY); p.style.left = Math.round(a / Z) + 'px'; p.style.top = Math.round(b2 / Z) + 'px'; p.classList.toggle('dn', dn); p.classList.toggle('up', !dn); p.classList.toggle('fr', fl); }); /* fr: lật sang trái con trỏ, lúc tắt nền thu về phía con trỏ */ };
     if (follow) addEventListener('pointermove', mv, { passive: true });
     const off = () => { removeEventListener('pointermove', mv); cancelAnimationFrame(raf); p.remove(); };
-    p._close = (now) => { if (done) return; done = true; clearTimeout(tm); if (now) off(); else { p.classList.add('out'); setTimeout(off, 220); } }; /* vẫn bám con trỏ trong lúc mờ dần */
+    p._close = (now) => { if (done) return; done = true; clearTimeout(tm); if (now) off(); else { p.classList.add('out'); setTimeout(off, 270); } }; /* vẫn bám con trỏ trong lúc mờ dần */
     tm = setTimeout(() => p._close(), ms);
     tstPop = p;
     const live = document.getElementById('toast-live-' + (type === 'err' || type === 'warn' ? 'assertive' : 'polite'));
@@ -413,7 +413,7 @@ window.App = window.App || {};
     /* Vừa bấm xong, thông báo thường: bong bóng cạnh con trỏ / nút. Ngắn hơn thẻ (đọc ngay tại chỗ mắt đang nhìn), câu dài vẫn đủ thời gian đọc */
     /* Lỗi luôn ra thẻ cố định (có nút đóng, ở lâu hơn): mắt người dùng có thể đã rời chỗ bấm */
     if (type !== 'err' && !o.sticky && !o.long && !o.fixed && !o.action && tstLast && Date.now() - tstLast.t < TST_NEAR && !document.body.classList.contains('tour-on')) {
-      tstHost(); return tstNear(msg, type, Math.max(Math.min(30, Math.max(2, +(A.DISPLAY || {}).toastSecs || 4)) * 900, Math.min(10000, msg.length * 65)));
+      tstHost(); return tstNear(msg, type, Math.max(Math.min(30, Math.max(2, +(A.DISPLAY || {}).toastNearSecs || 5)) * 1000, Math.min(12000, msg.length * 80)));
     }
     const h = tstHost(), key = o.key || msg;
     tstPlace(h);
