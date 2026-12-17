@@ -123,7 +123,7 @@
      trang thầy báo đang mở Zoom vai chủ trì (ZK.room) và những lượt thấy trong Zoom (ZK.ids) */
   let HERE = '', ZK = { room: '', ids: [], tr: 0 }, ZCONN = '';
   /* Thời gian còn lại của lượt: máy chủ tính e.used (chỉ cộng khi cả hai trong phòng), e.run = đang chạy; bản demo tính từ lúc vào phòng */
-  const turnLeft = (e) => { if (!e) return 0; const T = turnMs(); if (e.used != null && api()) return T - (+e.used || 0) - (e.run ? Date.now() - (e._rx || Date.now()) : 0); return e.inAt ? e.inAt + T - Date.now() : T; };
+  const turnLeft = (e) => { if (!e) return 0; const T = turnMs(); if (e.used != null && api()) return T - (+e.used || 0) - (e.run ? Math.max(0, Date.now() - (e._tk || e._rx || Date.now())) : 0); return e.inAt ? e.inAt + T - Date.now() : T; };
   const paused = (e) => !!(e && e.status === 'in' && api() && e.used != null && !e.run);
   let HB = ''; /* phòng trang Điều hành buổi đang trực: gửi kèm mỗi lần cập nhật để máy chủ biết Mentor còn trực */
   /* room = 'auto': Vào trực, máy chủ chọn phòng trống đầu tiên (Phòng 1 rồi Phòng 2…), trả về phòng đã vào */
@@ -266,7 +266,7 @@
       const e = { id: nid(d, 'q'), fake: true, name: f[0], skill: f[1], text: f[2], files: i === 0 ? [{ name: 'task1-bai-viet.jpg', size: 182000 }] : [], kind: 'live', status: 'wait', want: i === 3 && R[0] ? R[0].id : '', at: now - (40 - i * 6) * MIN, calls: 0 };
       if (i < R.length) { e.status = 'in'; e.room = R[i].id; e.calls = 1; e.callAt = now - Math.max(1, Math.round((+cfg().turnMins || 5) * (0.3 + 0.25 * i))) * MIN; /* đang giữa lượt, theo độ dài lượt trong admin */ e.inAt = e.callAt + 20000; }
       /* Hồ sơ học tập mẫu, và một lượt trước có ghi chú để thử bảng hồ sơ học viên ở trang Điều hành */
-      e.prof = { course: ['VSTEP B1', 'VSTEP B2', 'VSTEP B1', 'VSTEP A2', 'VSTEP B2'][i], prog: [46, 72, 18, 55, 63][i], last: ['Buổi 9: Letters of complaint', 'Buổi 14: Listening Part 3', 'Buổi 4: Speaking Part 2', 'Buổi 11: Conditionals', 'Buổi 16: Reading speed'][i], tests: i === 3 ? [] : [['Reading mini test 2 (có bộ đếm)', 'reading', 1], ['Listening mini test 2 (có bộ đếm)', 'listening', 2], ['Thi thử · Đề thi thử số 1 (Nghe + Đọc)', 'mock', 4]].slice(0, i === 2 ? 1 : 3).map((x, j) => ({ n: x[0], k: x[1], s: [[7.5, 6.5, 6], [8.5, 8, 7], [5, 5.5, 4.5], [], [7, 6.5, 6]][i][j], d: new Date(now - x[2] * 1440 * MIN).toISOString().slice(0, 10) })), odds: ['B1 68%', 'B2 54%', 'B1 41%', 'A2 80%', 'B2 61%'][i], weak: [['Viết thư 58%'], ['Suy luận ý người nói 52%'], ['Nói Part 2 60%'], [], ['Tìm ý chính 64%']][i], streak: [12, 5, 2, 30, 8][i] };
+      e.prof = { course: ['VSTEP B1', 'VSTEP B2', 'VSTEP B1', 'Pre-VSTEP', 'VSTEP B2'][i], prog: [46, 72, 18, 55, 63][i], last: ['Buổi 9: Letters of complaint', 'Buổi 14: Listening Part 3', 'Buổi 4: Speaking Part 2', 'Buổi 11: Conditionals', 'Buổi 16: Reading speed'][i], tests: i === 3 ? [] : [['Reading mini test 2 (có bộ đếm)', 'reading', 1], ['Listening mini test 2 (có bộ đếm)', 'listening', 2], ['Thi thử · Đề thi thử số 1 (Nghe + Đọc)', 'mock', 4]].slice(0, i === 2 ? 1 : 3).map((x, j) => ({ n: x[0], k: x[1], s: [[7.5, 6.5, 6], [8.5, 8, 7], [5, 5.5, 4.5], [], [7, 6.5, 6]][i][j], d: new Date(now - x[2] * 1440 * MIN).toISOString().slice(0, 10) })), odds: ['B1 68%', 'B2 54%', 'B1 41%', 'A2 80%', 'B2 61%'][i], weak: [['Viết thư 58%'], ['Suy luận ý người nói 52%'], ['Nói Part 2 60%'], [], ['Tìm ý chính 64%']][i], streak: [12, 5, 2, 30, 8][i] };
       d.list.push(e);
       if (i < 2) d.hist.push({ id: nid(d, 'q'), fake: true, name: f[0], skill: f[1], text: i ? 'Part 3 em nghe không kịp, nên ghi chú thế nào ạ?' : 'Thư phàn nàn nên mở bài thế nào?', files: [], kind: 'live', status: 'done', room: R[0] ? R[0].id : 'p1', at: now - 3 * 1440 * MIN, inAt: now - 3 * 1440 * MIN, endAt: now - 3 * 1440 * MIN + 5 * MIN, rate: i ? 3 : 4, tags: i ? ['Cần luyện thêm'] : ['Tiến bộ'], note: i ? 'Ghi chú chưa có hệ thống, đã gợi ý ghi từ khóa theo cột.' : 'Đã nắm cấu trúc thư, còn sai giọng trang trọng ở câu kết.', tip: i ? 'Luyện 2 bài Part 3 mỗi ngày, ghi từ khóa.' : 'Ôn mẫu câu kết thư trang trọng.', docs: [], noteBy: 'Mentor mẫu' });
     });
@@ -320,7 +320,7 @@
     { const rx = Date.now(), rtt = res._t0 ? rx - res._t0 : 1e9;
       if (res.now && res._t0 && (RS.rtt == null || rtt <= RS.rtt * 1.2 + 80 || rx - (RS.rttAt || 0) > 6e5)) { RS.rtt = RS.rtt == null ? rtt : Math.min(rtt, RS.rtt * 1.2 + 80); RS.rttAt = rx; RS.skew = res.now - (res._t0 + rx) / 2; }
       const sk = RS.skew || 0;
-      ((res.state || {}).list || []).forEach((e) => { e._rx = rx; if (e.sGone) e.sGone -= sk; /* lúc máy chủ thấy học viên vắng: quy về đồng hồ máy này (Cổng Mentor tính 30 giây vắng, kể cả sau F5) */ if (e.callAt) { e.callAt -= sk; if (e.status === 'call') { const k = e.id + ':' + (e.calls || 1), p = PINC[k]; if (p != null && (Math.abs(e.callAt - p) < 5000 || (!ADM && e.callAt > p && eng !== e.id))) e.callAt = p; else PINC[k] = e.callAt; /* học viên: trong một lần gọi đồng hồ chỉ đếm xuống, trừ khi chính máy này đang vào phòng (máy chủ gia hạn) */ } } }); }
+      ((res.state || {}).list || []).forEach((e) => { e._rx = rx; if (e.tick) e._tk = e.tick - sk; /* mốc máy chủ cộng e.used lần cuối, quy về đồng hồ máy này: học viên và Mentor đếm từ cùng một mốc */ if (e.sGone) e.sGone -= sk; /* lúc máy chủ thấy học viên vắng: quy về đồng hồ máy này (Cổng Mentor tính 30 giây vắng, kể cả sau F5) */ if (e.callAt) { e.callAt -= sk; if (e.status === 'call') { const k = e.id + ':' + (e.calls || 1), p = PINC[k]; if (p != null && (Math.abs(e.callAt - p) < 5000 || (!ADM && e.callAt > p && eng !== e.id))) e.callAt = p; else PINC[k] = e.callAt; /* học viên: trong một lần gọi đồng hồ chỉ đếm xuống, trừ khi chính máy này đang vào phòng (máy chủ gia hạn) */ } } }); }
     RS.state = adapt(res.state); if (res.rooms) RS.rooms = res.rooms; if ('zoomReady' in res) RS.zoom = res.zoomReady; if (Array.isArray(res.ready)) RS.ready = res.ready; RS.open = res.open; RS.at = Date.now(); RS.net = true;
     if (!ADM) ls(RKEY, JSON.stringify(Object.assign({ api: api(), rooms: RS.rooms, ready: RS.ready }, RS.state)));
     subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } });
@@ -331,7 +331,7 @@
     Object.keys(p || {}).forEach((k) => { const v = p[k]; if (v != null) body.set(k, typeof v === 'object' ? JSON.stringify(v) : String(v)); });
     /* Thứ tự trả lời (anh báo 17/12/2026: bấm Xong lượt, tạm nghỉ mà app lại báo học viên vào phòng): lượt hỏi trạng thái gửi TRƯỚC một thao tác
        (xong lượt, mời, bỏ…) có thể về SAU, mang trạng thái cũ đè lên. Ghi số thứ tự từng lần gửi; trạng thái của lần gửi cũ hơn thao tác cuối thì bỏ qua */
-    const seq = ++SEQ.n, rd = /^(state|admin|ping|ticket|host|me|team|hold)$/.test(act);
+    const seq = ++SEQ.n, rd = /^(state|admin|ping|ticket|host|me|team|hold|myhist|mynote)$/.test(act);
     if (!rd) SEQ.mut = seq;
     RS.busy = (RS.busy || 0) + 1;
     /* Mạng treo: bỏ sau 20 giây (trả null như mất mạng) để nút đang xoay mở khóa và chỗ gọi báo chưa gửi được */
@@ -532,14 +532,20 @@
          Component View không có tùy chọn ẩn từng nút; Zoom hướng dẫn dùng CSS ẩn nút không cần. App giữ nút mic, camera (và Kết nối âm thanh),
          ẩn các nút còn lại trên thanh công cụ và các nút đổi bố cục ở đầu khung video. Rời phòng dùng nút của app. Tắt ở admin: zoomTrim */
       const KEEP = ['Kết nối âm thanh', 'Tắt tiếng', 'Bật tiếng', 'Bắt đầu video', 'Dừng video', 'Join Audio', 'Mute', 'Unmute', 'Start Video', 'Stop Video'];
-      const keepB = (b) => { const l = (b.getAttribute('aria-label') || b.getAttribute('title') || '').trim(); return KEEP.includes(l) || /micrô|microphone|camera/i.test(l); };
+      const keepB = (b) => { const l = (b.getAttribute('aria-label') || b.getAttribute('title') || '').trim(); return KEEP.includes(l) || /micrô|microphone|camera/i.test(l) || /(bắt đầu|bật|start|dừng|tắt|stop)\b[^,]*(video|âm thanh|audio)/i.test(l); };
       const trim = (el) => {
         if (cfg().zoomTrim === false) return;
         const B = [...el.querySelectorAll('button')], k = B.find(keepB); if (!k) return;
         let bar = k.parentElement; while (bar && bar !== el && bar.querySelectorAll('button').length < 4) bar = bar.parentElement;
         if (bar && bar !== el) [...bar.children].forEach((c) => { const keep = [...c.querySelectorAll('button')].concat(c.tagName === 'BUTTON' ? [c] : []).some(keepB); const want = keep ? '' : 'none'; if (c.style.display !== want) c.style.display = want; });
         el.querySelectorAll('[aria-label^="thumbnail-"]').forEach((t) => { const p = t.parentElement; if (p && p.style.display !== 'none') p.style.display = 'none'; });
+        /* Nút ở đầu khung video (khiên Thông tin cuộc họp / bảo mật, ô vuông đổi chế độ xem): popup của Zoom bật ra bị thanh Hàng chờ che, và bảng thông tin cuộc họp có thể lộ mã phòng.
+           Ẩn mọi nút nằm ở dải trên cùng của khung (cao 64px) không phải nút mic, camera; kèm nhận theo nhãn phòng khi Zoom đổi vị trí (anh 17/12/2026: "ẩn luôn cái nút đó đi") */
+        const top = el.getBoundingClientRect().top;
+        el.querySelectorAll('button, [role="button"]').forEach((b) => { if (keepB(b) || b.style.display === 'none') return; const r = b.getBoundingClientRect(), l = camLbl(b);
+          if ((r.height && r.top - top < 64) || HEAD_RX.test(l)) b.style.display = 'none'; });
       };
+      const HEAD_RX = /thông tin cuộc họp|meeting info|bảo mật|security|chế độ xem|^view$|bố cục|layout|gallery|speaker view|người nói|xem dạng lưới/i;
       /* Khung hình trong Zoom khi tắt camera (anh 17/12/2026: "ko dùng avatar zoom", rồi "dùng avatar khác đẹp hơn"):
          - Mentor: ảnh minh họa của phòng (admin › Hỏi Mentor › Phòng, cùng ảnh ở thẻ phòng học viên thấy), không có thì vòng chữ viết tắt.
          - Học viên, người khác: vòng chữ viết tắt cùng kiểu avatar trong app (.mp-av: nền đỏ nhạt, chữ đỏ), cỡ vừa phải (22% ô, 44–104px), không to như ảnh Zoom.
@@ -588,11 +594,12 @@
       };
       /* Tự bật, tắt mic và camera của chính máy này (autoAV). Mic qua zc.mute(); camera không có hàm riêng nên bấm nút Bắt đầu video / Dừng video
          của Zoom. Chỉ làm khi trạng thái cần đổi (người dùng tự bật, tắt giữa chừng thì app không giành lại cho tới lần đổi sau) */
-      /* Tên nút camera khác nhau theo bản SDK và ngôn ngữ: so cả nhóm tên. setAV trả về true khi camera đã đúng trạng thái (vừa bấm, hoặc vốn đã đúng);
-         chưa thấy nút (thanh công cụ Zoom chưa dựng xong) thì vòng kiểm sau thử lại, không bỏ cuộc (anh 17/12/2026: mời học viên ra rồi mà camera Mentor vẫn bật) */
-      const CAM_RX = { on: /^(start( my)? video|bắt đầu video|bật video|bật camera)$/i, off: /^(stop( my)? video|dừng video|tắt video|tắt camera)$/i };
-      const camBtn = (el, on) => [...el.querySelectorAll('button[aria-label]')].find((b) => CAM_RX[on ? 'on' : 'off'].test(String(b.getAttribute('aria-label') || '').trim()));
-      const setAV = (c, el, on, mic) => { if (mic !== false) { try { Promise.resolve(c.mute(!on)).catch(() => {}); } catch (e) { /* bỏ qua */ } } /* mic chỉ đổi một lần mỗi lần đổi trạng thái, không gọi lại khi đang thử lại camera */ const b = camBtn(el, on); if (b) { try { b.click(); } catch (e) { /* bỏ qua */ } } return !!b || !!camBtn(el, !on); };
+      /* Nhãn nút camera đổi theo bản Zoom, ngôn ngữ ("Start Video", "start my video", "Bắt đầu video", "Bật video"...): nhận theo mẫu chữ, không so đúng từng chữ (anh 17/12/2026: Mentor cho học viên ra rồi camera vẫn bật) */
+      const CAM_ON = /(bắt đầu|bật|start)\b[^,]*video/i, CAM_OFF = /(dừng|tắt|stop)\b[^,]*video/i;
+      const camLbl = (b) => (b.getAttribute('aria-label') || b.getAttribute('title') || '').trim();
+      const camBtn = (el, on) => [...el.querySelectorAll('button')].find((b) => (on ? CAM_ON : CAM_OFF).test(camLbl(b)));
+      /* setAV trả về true khi camera đã đúng trạng thái (vừa bấm, hoặc vốn đã đúng); chưa thấy nút thì vòng kiểm sau thử lại. mic chỉ đổi một lần mỗi lần đổi trạng thái */
+      const setAV = (c, el, on, mic) => { if (mic !== false) { try { Promise.resolve(c.mute(!on)).catch(() => {}); } catch (e) { /* bỏ qua */ } } const b = camBtn(el, on); if (b) { try { b.click(); } catch (e) { /* bỏ qua */ } } return !!b || !!camBtn(el, !on); };
       /* Zoom tự bật ô gợi ý "Xem các ứng dụng đang truy cập nội dung cuộc họp của bạn" 10 giây khi vào phòng, đè lên trang (anh nhắc 17/12/2026).
          SDK không có tùy chọn tắt: theo dõi ô gợi ý (role=tooltip) Zoom chèn vào trang, đúng câu đó thì ẩn. Các gợi ý khi rê chuột lên nút vẫn giữ */
       let tipObs = null;
@@ -667,11 +674,13 @@
           soundBar(el, c0);
           { let tT = 0; const go = () => { cancelAnimationFrame(tT); tT = requestAnimationFrame(() => { trim(el); appAv(el); }); }; try { new MutationObserver(go).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] }); } catch (e) { /* bỏ qua */ } try { if (window.ResizeObserver) new ResizeObserver(go).observe(el); } catch (e) { /* bỏ qua */ } trim(el); appAv(el); /* ResizeObserver: thu cột, xoay máy thì avatar đổi cỡ theo ô */ }
           /* Mic, camera tự động: học viên vào là bật; Mentor bật khi phòng mình có người được gọi hoặc đang trong phòng, tắt khi trống */
-          { let want = null, busy = 0, tries = 0; const avT = setInterval(() => {
+          { let want = null, busy = 0, tries = 0, avFix = 0; const avT = setInterval(() => {
             if (zc !== c0 || !el.isConnected) { clearInterval(avT); return; }
             if (cfg().autoAV === false || busy) return;
             const d = read(), on = !ADM ? true : !!HB && d.list.some((x) => x.room === HB && (x.status === 'call' || x.status === 'in'));
-            if (on !== want) { busy = 1; setTimeout(() => { busy = 0; if (zc !== c0) return; if (setAV(c0, el, on, tries === 0) || ++tries > 20) { want = on; tries = 0; } }, ADM ? 0 : 1200); } /* chưa đổi được thì thử lại mỗi giây, tối đa 20 lần */
+            if (on !== want) { busy = 1; setTimeout(() => { busy = 0; if (zc !== c0) return; if (setAV(c0, el, on, tries === 0) || ++tries > 20) { want = on; tries = 0; avFix = 4; } }, ADM ? 0 : 1200); } /* chưa đổi được thì thử lại mỗi giây, tối đa 20 lần */
+            /* Bấm xong mà 4 giây sau nút vẫn ở trạng thái cũ (bấm trượt) thì bấm lại một lần */
+            else if (avFix > 0) { avFix--; if (avFix === 0 && camBtn(el, want)) { const b = camBtn(el, want); try { b.click(); } catch (e) { /* bỏ qua */ } } }
           }, 1000); }
           ZCONN = 'Connected'; try { zc.on('connection-change', (p) => { if (zc !== c0) return; ZCONN = String((p && p.state) || ''); kick(); }); } catch (e) { /* bỏ qua */ } /* Zoom đang nối lại: danh sách người không tin được (không báo máy chủ ai vắng) */
           pin(); ['user-added', 'user-removed', 'user-updated'].forEach((ev) => { try { zc.on(ev, () => { clearTimeout(pinT.t); pinT.t = setTimeout(pin, 400); if (ev !== 'user-updated') kick(); }); } catch (e) { /* bỏ qua */ } });

@@ -97,7 +97,7 @@
   A.views.mentor = () => {
     const F = draft();
     let askOpen = false, editing = false, mic = true, cam = false, warned = '', sig = '', err = '', joining = false;
-    let tlTab = 'q'; const tlSeen = {}, tlAuto = {}, tlInit = {}; /* cột công cụ trong phòng: thẻ đang mở, số tài liệu đã xem, đã tự chuyển thẻ chưa (theo lượt) */
+    let hTab = 'all'; let tlTab = 'q'; const tlSeen = {}, tlAuto = {}, tlInit = {}; /* cột công cụ trong phòng: thẻ đang mở, số tài liệu đã xem, đã tự chuyển thẻ chưa (theo lượt) */
     const LOSTK = 'itts-mq-lost';
     const lostSeen = (id) => { try { return localStorage.getItem(LOSTK) === id; } catch (x) { return false; } };
     /* Xếp hàng lại sau lượt gặp sự cố: điền sẵn câu hỏi cũ; đang trong giờ thì bấm Xếp hàng luôn, chưa xếp được thì báo và đưa tới ô câu hỏi */
@@ -142,8 +142,8 @@
     /* Đang được gọi hoặc đang trong phòng (anh 17/12/2026): thẻ phòng thu gọn thành một dòng: gặp ai, phòng nào, còn bao lâu */
     const myInHTML = (d, e) => {
       const r = A.mq.rooms().find((x) => x.id === e.room) || {}, L = A.mq.liveBy(e.room), who = L ? L.by : 'Mentor', ini = esc(String(who).trim().split(/\s+/).slice(-2).map((w) => w.charAt(0)).join('').toUpperCase() || 'M');
-      const left = e.status === 'in' ? Math.max(0, A.mq.turnLeft(e)) : 0, mm = Math.floor(left / 6e4), ss = Math.floor((left % 6e4) / 1000);
-      return `<article class="mq-rc on mq-myin"><span class="mq-rc-av live" aria-hidden="true">${ini}</span><div class="mq-mi-t"><b>${H(e.status === 'in' ? 'wiTitle' : 'wcTitle')}</b><small>${H('wiWith', { who: esc(who), room: esc(A.mq.roomLabel(r)) })}</small></div>${e.status === 'in' ? `<div class="mq-mi-left"><small>${H('wiLeft')}</small><b>${mm}:${String(ss).padStart(2, '0')}</b></div>` : `<span class="tag t-amb">${H('wcTag')}</span>`}</article>`;
+      const left = e.status === 'in' ? Math.max(0, A.mq.turnLeft(e)) : 0; /* cùng cách làm tròn (mmss) và cùng nhịp cập nhật với đồng hồ trong phòng: hai đồng hồ trên trang không lệch nhau 1 giây */
+      return `<article class="mq-rc on mq-myin"><span class="mq-rc-av live" aria-hidden="true">${ini}</span><div class="mq-mi-t"><b>${H(e.status === 'in' ? 'wiTitle' : 'wcTitle')}</b><small>${H('wiWith', { who: esc(who), room: esc(A.mq.roomLabel(r)) })}</small></div>${e.status === 'in' ? `<div class="mq-mi-left"><small>${H('wiLeft')}</small><b data-mq-myleft>${mmss(left)}</b></div>` : `<span class="tag t-amb">${H('wcTag')}</span>`}</article>`;
     };
     const roomsHTML = (d) => {
       { const me = A.mq.mine(d); if (me && me.status === 'wait' && !editing) return myWaitHTML(d, me); if (me && (me.status === 'in' || me.status === 'call') && me.room) return myInHTML(d, me); }
@@ -233,11 +233,22 @@
     const turnTag = (e) => { if (zheld && e.status !== 'in') return `<span class="mq-z-t">${icon.timer(15)} <span>${H('tHeld')}</span></span>`; if (e.status !== 'in') return `<span class="mq-z-t">${icon.timer(15)} <span>${H('tEntering')}</span></span>`; if (A.mq.paused(e)) return `<span class="mq-z-t pause" data-mq-turn>${icon.timer(15)} <span>${H(e.pz === 'm' ? 'tPauseM' : 'tPauseS', { s: mmss(A.mq.turnLeft(e)) })}</span></span>`; const left = A.mq.turnLeft(e), warn = left <= (+C().warnMins || 1) * 6e4; return `<span class="mq-z-t${warn ? ' warn' : ''}" data-mq-turn>${icon.timer(15)} <span>${H('tLeft', { s: mmss(left) })}</span></span>`; };
     /* Tài liệu, bài luyện Mentor gửi trong lượt (dùng chung cho cột công cụ trong phòng và lịch sử). Chỉ đọc tip/docs/hw, không bao giờ ghi chú riêng của Mentor */
     const fromMentor = (e) => `${e.hw && e.hw.t && A.QTYPES && A.QTYPES[e.hw.t] ? `<p class="mq-hw"><b>${H('hwLabel')}:</b> ${esc(A.uiTx('hwItem', { dang: A.QTYPES[e.hw.t].name, n: e.hw.n }))}${e.hw.due ? ' · ' + esc(A.uiTx('hwDue', { ngay: e.hw.due.slice(8, 10) + '/' + e.hw.due.slice(5, 7) })) : ''}${e.hw.msg ? '<br>' + esc(e.hw.msg) : ''} <a class="btn btn-sm b-o" href="#/luyen-tap/bai-mentor/${encodeURIComponent(e.id + '-' + (e.hw.at || 0))}"${e.status === 'in' ? ' target="_blank" rel="noopener"' : ''}>${esc(A.uiTx('hwGo'))}</a></p>` : ''}${(e.docs || []).length ? `<ul class="mq-docs">${e.docs.map((z) => `<li><a href="${esc(z.u)}" target="_blank" rel="noopener">${icon.clip ? icon.clip(13) : ''} ${esc(z.t || z.u)}</a></li>`).join('')}</ul>` : ''}`;
-    /* Ghi chú riêng của học viên trong lượt (anh duyệt phác thảo 17/12/2026): chỉ lưu trên máy này (localStorage itts-mq-mynote), tự lưu khi gõ, giữ 3 ngày (docs/10 mục 25) */
+    /* Ghi chú riêng của học viên trong lượt (anh duyệt phác thảo 17/12/2026; cùng ngày anh duyệt lưu vào tài khoản: "phải làm vậy chứ em, kiểu lịch sử gặp mentor").
+       Có máy chủ: tự lưu lên máy chủ cùng lượt (act mynote, chỉ học viên thấy, Mentor không thấy), đổi máy, xóa dữ liệu trình duyệt vẫn còn trong Lịch sử gặp Mentor.
+       Máy này giữ bản tạm (localStorage itts-mq-mynote) trong lúc gõ và khi chưa gửi được (mất mạng, bản demo); bản đã gửi giữ 3 ngày rồi xóa, chưa gửi thì giữ tới khi gửi được */
     const MYN = 'itts-mq-mynote';
-    const myNotes = () => { try { const o = JSON.parse(localStorage.getItem(MYN) || '{}'); const now = Date.now(); Object.keys(o).forEach((k) => { if (!o[k] || now - (+o[k].at || 0) > 3 * 864e5) delete o[k]; }); return o; } catch (x) { return {}; } };
-    const myNoteGet = (id) => (myNotes()[id] || {}).t || '';
-    const myNoteSet = (id, t) => { const o = myNotes(); if (t.trim()) o[id] = { t, at: Date.now() }; else delete o[id]; try { localStorage.setItem(MYN, JSON.stringify(o)); } catch (x) { /* bỏ qua */ } };
+    const myNotes = () => { try { const o = JSON.parse(localStorage.getItem(MYN) || '{}'); const now = Date.now(); Object.keys(o).forEach((k) => { if (!o[k] || (o[k].sent && now - (+o[k].at || 0) > 3 * 864e5) || now - (+o[k].at || 0) > 30 * 864e5) delete o[k]; }); return o; } catch (x) { return {}; } };
+    const myNotesPut = (o) => { try { localStorage.setItem(MYN, JSON.stringify(o)); } catch (x) { /* bỏ qua */ } };
+    let myH = null, myHAt = 0, myHBusy = false; /* lịch sử gặp Mentor đọc từ máy chủ (mọi lượt đã xong, không chỉ các lượt gần đây trong bộ nhớ đệm) */
+    const turnOf = (id) => { const d = A.mq.read(false); return d.list.concat(d.hist, myH || []).find((x) => x.id === id && x.me) || null; };
+    const myNoteGet = (id) => { const L = myNotes()[id]; if (L) return L.t; /* bản trên máy này (đang gõ, chưa gửi, hoặc gửi trong 3 ngày) là mới nhất */ const e = turnOf(id); return (e && e.myNote) || ''; };
+    const myNoteT = {};
+    const noteSt = (k) => { const sv = document.querySelector('.mq-tl-saved'); if (sv) sv.textContent = T(k); };
+    const myNoteSend = (id) => { const L = myNotes()[id]; if (!L || L.sent || !A.mq.api()) return; A.mq.send('mynote', { id, t: L.t }).then((r) => { const gone = r && r.ok === false && r.error === 'not_found'; /* lượt không còn trên máy chủ: thôi gửi lại */ if (!r || (r.ok === false && !gone)) { noteSt('tlFail'); return; } const o = myNotes(); if (o[id] && o[id].at === L.at) { o[id].sent = 1; myNotesPut(o); noteSt('tlSaved'); } const e = turnOf(id); if (e) { e.myNote = L.t; e.myNoteAt = Date.now(); } }); };
+    const myNoteSet = (id, t) => { const o = myNotes(); o[id] = { t, at: Date.now() }; myNotesPut(o); clearTimeout(myNoteT[id]); myNoteT[id] = setTimeout(() => myNoteSend(id), 1200); };
+    /* Ghi chú chưa gửi được lần trước (mất mạng, đóng tab giữa chừng): gửi lại khi mở trang */
+    const myNoteRetry = () => { const o = myNotes(); Object.keys(o).forEach((id) => { if (!o[id].sent) myNoteSend(id); }); };
+    const myHLoad = () => { if (!A.mq.api() || myHBusy || Date.now() - myHAt < 120000) return; myHBusy = true; myHAt = Date.now(); A.mq.send('myhist', {}).then((r) => { myHBusy = false; if (r && Array.isArray(r.myhist)) { myH = r.myhist; if (document.querySelector('[data-tour-at="mq-asks"]')) A.rerenderView(); } }); };
     /* Cột công cụ cạnh video: Câu hỏi của bạn, Từ Mentor, Ghi chú. Máy tính: cột phải; điện thoại: dưới video. Thẻ mặc định Câu hỏi;
        Mentor gửi gì trong lượt thì chấm đỏ trên thẻ Từ Mentor, máy tính tự chuyển sang thẻ đó lần đầu */
     const mHas = (e) => (e.docs || []).length + (e.hw && e.hw.t ? 1 : 0);
@@ -253,7 +264,7 @@
       const tab = (k, lb) => `<button type="button" role="tab" data-mqtab="${k}" aria-selected="${tlTab === k}">${H(lb)}${k === 'm' && dot ? `<span class="mq-tl-dot" aria-hidden="true"></span><span class="vh">${H('tlNew')}</span>` : ''}</button>`;
       const qBody = `${e.skill && e.skill !== T('skillAny') ? `<span class="tag t-blu">${esc(e.skill)}</span>` : ''}${A.mq.ctxHTML(e.ctx)}${qText(e, 'qNone')}${files(e.files)}`;
       const mBody = n ? fromMentor(e) : `<p class="muted">${H('tlMEmpty')}</p>`;
-      const nBody = `<label class="vh" for="mq-mynote">${H('tlNote')}</label><textarea id="mq-mynote" class="mq-tl-note" data-mqmynote="${esc(e.id)}" rows="6" placeholder="${H('tlNotePh')}">${esc(myNoteGet(e.id))}</textarea><small class="muted mq-tl-saved">${myNoteGet(e.id) ? H('tlSaved') : ''}</small>`;
+      const nBody = `<label class="vh" for="mq-mynote">${H('tlNote')}</label><textarea id="mq-mynote" class="mq-tl-note" data-mqmynote="${esc(e.id)}" rows="6" placeholder="${H('tlNotePh')}">${esc(myNoteGet(e.id))}</textarea><small class="muted mq-tl-saved">${myNoteGet(e.id) ? H((myNotes()[e.id] || { sent: 1 }).sent || !A.mq.api() ? (A.mq.api() ? 'tlSaved' : 'tlSavedLocal') : 'tlSaving') : ''}</small>`;
       return `<aside class="mq-tools" aria-label="${H('tlAria')}"><div class="sh-seg mq-tl-seg" role="tablist">${tab('q', 'tlQ')}${tab('m', 'tlM')}${tab('n', 'tlNote')}</div><div class="mq-tl-body" role="tabpanel">${tlTab === 'q' ? qBody : tlTab === 'm' ? mBody : nBody}</div></aside>`;
     };
     const roomCard = (e) => {
@@ -302,16 +313,21 @@
         ${A.mq.ctxHTML(a.ctx)}<p>${esc(a.text)}</p>${files(a.files)}${A.mq.threadHTML(a)}
         ${a.status === 'new' ? `<div class="row mq-hacts"><button class="btn btn-sm b-o" data-mqk="edit|${esc(a.id)}">${icon.pen(15)} ${H('bEdit')}</button><button class="btn btn-sm b-o" data-mqk="add|${esc(a.id)}">${icon.plus ? icon.plus(15) : ''} ${H('bAdd')}</button><button class="btn btn-sm b-o" data-mqk="off|${esc(a.id)}">${icon.x(15)} ${H('bOff')}</button></div>`
           : a.status === 'ans' ? `<div class="row mq-hacts"><button class="btn btn-sm b-o" data-mqk="more|${esc(a.id)}">${icon.chat(15)} ${H('bMore')}</button></div>` : ''}</li>` }));
-      const turns = d.list.concat(d.hist).filter((e) => e.me && ['done', 'skip'].includes(e.status)).map((e) => { const r = A.mq.rooms().find((x) => x.id === e.room) || {}; return { t: e.endAt || e.at, h: `<li class="mq-h"><div class="row"><span class="tag t-blu">${esc(e.skill || '')}</span>${e.status === 'done' && e.lost ? `<span class="tag t-amb">${H('hLost')}</span>` : e.status === 'done' ? `<span class="tag t-grn">${icon.video(13)} ${H('hMet')}</span>` : `<span class="tag t-gray">${esc(A.mq.skipTx(e))}</span>`}${e.usedSession ? `<span class="tag t-gray">${H('hUsed')}</span>` : ''}<small class="muted mq-hm">${esc(A.mq.roomLabel(r))} · ${when(e.inAt || e.at)}</small></div>${qText(e, 'qNoneH')}${e.tip || (e.docs || []).length || (e.hw && e.hw.t) ? `<div class="mq-ans"><b>${esc(T('hTip', { who: e.noteBy || 'Mentor' }))}</b>${e.tip ? `<p>${esc(e.tip)}</p>` : ''}${fromMentor(e)}</div>` : ''}${myNoteGet(e.id) ? `<div class="mq-ans mq-mynote"><b>${H('tlNoteH')}</b><p>${esc(myNoteGet(e.id))}</p></div>` : ''}</li>` }; });
+      myHLoad(); const seenT = {}; const tsrc = d.list.concat(d.hist, myH || []).filter((e) => { if (!e.me || !['done', 'skip'].includes(e.status) || seenT[e.id]) return false; seenT[e.id] = 1; return true; });
+      const turns = tsrc.map((e) => { const r = A.mq.rooms().find((x) => x.id === e.room) || {}; return { t: e.endAt || e.at, h: `<li class="mq-h"><div class="row">${e.skill && e.skill !== T('skillAny') ? `<span class="tag t-blu">${esc(e.skill)}</span>` : ''}${e.status === 'done' && e.lost ? `<span class="tag t-amb">${H('hLost')}</span>` : e.status === 'done' ? `<span class="tag t-grn">${icon.video(13)} ${H('hMet')}</span>` : `<span class="tag t-gray">${esc(A.mq.skipTx(e))}</span>`}${e.usedSession ? `<span class="tag t-gray">${H('hUsed')}</span>` : ''}<small class="muted mq-hm">${[e.mtn ? H('hWith', { who: esc(e.mtn) }) : esc(A.mq.roomLabel(r)), when(e.inAt || e.at), e.status === 'done' && +e.used > 0 ? H('hDur', { t: mmss(+e.used) }) : ''].filter(Boolean).join(' · ')}</small></div>${noQ(e.text) ? '' : qText(e)}${e.tip || (e.docs || []).length || (e.hw && e.hw.t) ? `<div class="mq-ans"><b>${esc(T('hTip', { who: e.noteBy || 'Mentor' }))}</b>${e.tip ? `<p>${esc(e.tip)}</p>` : ''}${fromMentor(e)}</div>` : ''}${myNoteGet(e.id) ? `<div class="mq-ans mq-mynote"><b>${H('tlNoteH')}</b><p>${esc(myNoteGet(e.id))}</p></div>` : ''}</li>` }; });
       /* Trung tâm cộng bù buổi (ghi nhận sai sót): số buổi, lý do, người cộng, giờ */
       const creds = (d.cred || []).filter((c) => c.me).map((c) => ({ t: c.at, h: `<li class="mq-h mq-cred"><div class="row"><span class="tag t-grn">${icon.plus ? icon.plus(13) : ''} ${H('hCred', { n: +c.n || 1 })}</span><small class="muted mq-hm">${c.by ? esc(c.by) + ' · ' : ''}${when(c.at)}</small></div>${c.why ? `<p>${esc(c.why)}</p>` : ''}</li>` }));
-      const all = asks.concat(turns, creds).sort((a, b) => b.t - a.t);
+      /* Lọc: Tất cả / Lượt gặp Mentor (lịch sử gặp: ngày, Mentor, số phút, bài giao, ghi chú) / Câu hỏi bằng chữ (anh 17/12/2026) */
+      const all = (hTab === 'turn' ? turns.concat(creds) : hTab === 'ask' ? asks : asks.concat(turns, creds)).sort((a, b) => b.t - a.t);
+      const usedT = tsrc.filter((e) => e.status === 'done').reduce((t, e) => t + (+e.used || 0), 0), mins = usedT < 6e4 ? T('hUnder1') : Math.round(usedT / 6e4), nMet = tsrc.filter((e) => e.status === 'done').length;
+      const seg = asks.length || turns.length ? `<div class="sh-seg mq-h-seg" role="tablist" aria-label="${H('hTitle')}">${[['all', 'hTabAll'], ['turn', 'hTabTurn'], ['ask', 'hTabAsk']].map(([k, lb]) => `<button type="button" role="tab" data-mqhtab="${k}" aria-selected="${hTab === k}">${H(lb)}</button>`).join('')}</div>` : '';
+      const sum = hTab === 'turn' && nMet ? `<li class="mq-h-sum muted">${H('hSum', { n: nMet, m: mins })}</li>` : ''; /* dòng tổng nằm trong khung danh sách: đổi lọc không đẩy khung xuống */
       /* Nhóm theo ngày (Hôm nay, Hôm qua, 7 ngày qua, 30 ngày qua, Cũ hơn), chia trang: mỗi trang histPer mục (mặc định 5, sửa ở admin) */
       const dayN = (t) => Math.round((Date.parse(A.mq.vday()) - Date.parse(A.mq.vday(t))) / 864e5);
       const grp = (t) => { const n = dayN(t); return n <= 0 ? 'gToday' : n === 1 ? 'gYest' : n < 7 ? 'gWeek' : n < 30 ? 'gMonth' : 'gOld'; };
-      const per = Math.max(3, +C().histPer || 5), P = A.pager('mq-hist', all, { per, prev: T('hPrev'), next: T('hNext'), pageT: A.mq.tx('hPage') }), shown = P.rows; let last = '';
+      const per = Math.max(3, +C().histPer || 5), P = A.pager('mq-hist', all, { per, key: hTab, prev: T('hPrev'), next: T('hNext'), pageT: A.mq.tx('hPage') }), shown = P.rows; let last = '';
       const body = shown.map((x) => { const g = grp(x.t), h = g !== last ? `<li class="mq-hg eyebrow">${H(g)}</li>` : ''; last = g; return h + x.h; }).join('');
-      return `<section class="stack" data-tour-at="mq-asks"><div class="sec-h"><h2>${H('hTitle')}</h2></div>${all.length ? `<ul class="card pad mq-hist" data-pgl="mq-hist">${body}</ul>${P.html}` : `<div class="card empty"><p class="muted">${H('hEmpty')}</p></div>`}</section>`;
+      return `<section class="stack" data-tour-at="mq-asks"><div class="sec-h"><h2>${H('hTitle')}</h2>${seg}</div>${all.length ? `<ul class="card pad mq-hist" data-pgl="mq-hist">${sum}${body}</ul>${P.html}` : `<div class="card empty"><p class="muted">${H(hTab === 'turn' ? 'hTurnEmpty' : hTab === 'ask' ? 'hAskEmpty' : 'hEmpty')}</p></div>`}</section>`;
     };
     const howto = () => `<details class="card pad mq-how"><summary><b>${H('howTitle')}</b></summary><ol>
       <li>${H('how1', { s: A.mq.todaySlots().join(', ') })}</li>
@@ -331,6 +347,7 @@
       title: T('title'), edit: () => '#/khung-gio-mentor',
       html() {
         const d = A.mq.read(); sig = state(d); if (zhost) setTimeout(zattach, 0);
+        if (!myNoteRetry.done) { myNoteRetry.done = 1; setTimeout(myNoteRetry, 1500); }
         /* Đang tải từ máy chủ: chỉ hiện màn chờ, không hiện phòng mẫu (Phòng 1, Phòng 2…) rồi mới đổi sang phòng thật */
         if (A.mq.loading()) return `<section class="card empty mq-load" data-tour-at="mq-status" aria-busy="true">${A.cam('think', 72)}<p class="muted">${H('loading')}</p></section>`;
         if (d.asks.some((a) => a.me && a.status === 'ans' && !a.seen)) setTimeout(() => A.mq.seenAll(), 0);
@@ -375,11 +392,12 @@
         if (e.status === 'in') {
           const left = A.mq.turnLeft(e), w = !A.mq.paused(e) && left <= (+C().warnMins || 1) * 6e4, t = document.querySelector('[data-mq-turn]');
           if (t && !A.mq.paused(e)) { t.classList.toggle('warn', w); t.lastElementChild.textContent = T('tLeft', { s: mmss(left) }); }
+          document.querySelectorAll('[data-mq-myleft]').forEach((x) => { x.textContent = mmss(Math.max(0, left)); });
           if (w && warned !== e.id) { warned = e.id; A.toast(T('tWarn', { n: +C().warnMins || 1 }), { type: 'warn', long: true, key: 'mq-warn' }); }
         }
         if (e.status === 'wait') { const E = A.mq.estimate(d, e.id), p = document.querySelector('[data-mq-pos]'), t = document.querySelector('[data-mq-est]'); if (E && p) { p.textContent = E.pos; t.textContent = estTx(E); } }
       },
-      onInput(ev) { if (ev.target.dataset.mq === 'text') { F.text = ev.target.value; keep(F); } if (ev.target.dataset.mqmynote) { myNoteSet(ev.target.dataset.mqmynote, ev.target.value); const sv = document.querySelector('.mq-tl-saved'); if (sv) sv.textContent = ev.target.value.trim() ? T('tlSaved') : ''; } },
+      onInput(ev) { if (ev.target.dataset.mq === 'text') { F.text = ev.target.value; keep(F); } if (ev.target.dataset.mqmynote) { myNoteSet(ev.target.dataset.mqmynote, ev.target.value); noteSt(A.mq.api() ? 'tlSaving' : 'tlSavedLocal'); } },
       onChange(ev) {
         const t = ev.target; if (!t.matches('[data-mqfile]')) return;
         const add = [...(t.files || [])], big = add.filter((f) => f.size > 10 * 1048576);
@@ -406,6 +424,7 @@
           return;
         }
         if (b.dataset.mqtab) { tlTab = b.dataset.mqtab; return true; }
+        if (b.dataset.mqhtab) { hTab = b.dataset.mqhtab; return true; }
         if (b.dataset.mqforce != null) { A.mq.setForce(b.dataset.mqforce); A.mq.read(); return true; }
         /* Nút Xếp hàng phòng này trên thẻ phòng: xếp hàng luôn vào phòng đó (câu hỏi không bắt buộc khi gặp Zoom) */
         if (b.dataset.mqgo) F.want = b.dataset.mqwant || '';

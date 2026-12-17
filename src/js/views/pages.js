@@ -102,7 +102,7 @@
       return `
       <section class="hero bd-hero">
         <div><div class="eyebrow">${greet()}, ${esc(name)}</div>${A.titles ? A.titles.chip() : ''}<h2>${esc((A.UI_TEXT || {}).heroTitle || 'Hôm nay học gì? Bấm vào là đi')}</h2>
-          <p>${H.mine ? esc(((A.UI_TEXT || {}).heroNote || '').replace('{phut}', A.lessonMins ? A.lessonMins(mc) : 45)) + ' ' : ''}${esc(H.note)}${days != null && days >= 0 && H.mine ? esc(A.uiTx('heroDays', { n: days })) : ''}.</p>
+          <p>${H.mine ? esc(((A.UI_TEXT || {}).heroNote || '').replace('{thoiluong}', A.sesLen ? A.sesLen(mc) : 'khoảng 45 phút').replace('{phut}', A.sesMins ? A.sesMins(mc) : 45)) + ' ' : ''}${esc(H.note)}${days != null && days >= 0 && H.mine ? esc(A.uiTx('heroDays', { n: days })) : ''}.</p>
           <div class="acts"><a class="btn b-r" data-tour-at="resume" href="${H.href}">${esc(H.btn)} →</a><a class="btn b-o" href="#/luyen-tap">Luyện tập</a></div></div>
         <div class="bd-stage" data-tour-at="buddy"><div class="bd-stage-top">${cam('hi', 112)}<p class="bd-bub">${A.buddyName()}: ${A.line('hi', new Date().getDate())}</p></div>${A.buddyChips('stage')}<a class="b-link bd-more" href="#/ho-so/ban-dong-hanh">Xem phong cách từng bé ›</a></div>
       </section>
@@ -143,12 +143,16 @@
     const [a, ...r] = P; return `<b>${A.money(a.price)}<span class="pr-per"> ${esc(A.perLe(a.months))}</span></b>${r.length ? `<div class="pr-old">${r.map((p) => esc(String((A.UI_TEXT || {}).priceLeOr || 'hoặc {gia} nếu học trong {thang} tháng').replace(/\{gia\}/g, A.money(p.price)).replace(/\{thang\}/g, p.months))).join(' · ')}</div>` : ''}${tb}`; };
   /* Thời lượng một buổi tự học: trung bình thời lượng các buổi đã soạn của khóa, chưa có thì 45 phút (mức chuẩn của một buổi handout) */
   A.lessonMins = (c) => { const id = c && typeof c === 'object' ? c.id : c; /* nhận cả mã khóa (website đồng bộ gọi bằng mã) */ const L = (A.sessionsOf ? A.sessionsOf(id) : []).filter((s) => s.mins); return L.length ? Math.round(L.reduce((t, s) => t + s.mins, 0) / L.length / 5) * 5 : 45; };
+  /* Thời lượng một buổi để hiện cho học viên: khóa có c.mins (theo chính sách khóa của sale, vd 120 = 2 giờ/buổi, sửa ở admin › Thông tin khóa) thì dùng số đó;
+     chưa có thì ước tính từ bài đã soạn (A.lessonMins). Lộ trình (pace.js) vẫn tính theo A.lessonMins: thời gian làm bài thật trên app. */
+  A.sesMins = (c) => { const x = c && typeof c === 'object' ? c : A.findCourse(c); return (x && +x.mins) || A.lessonMins(x || c); };
+  A.sesLen = (c, cap) => { const x = c && typeof c === 'object' ? c : A.findCourse(c), m = A.sesMins(x || c), t = m >= 60 && m % 60 === 0 ? m / 60 + ' giờ' : m + ' phút', s = x && +x.mins ? t : 'khoảng ' + t; return cap ? s[0].toUpperCase() + s.slice(1) : s; };
   A.courseCard = (c, detail, reco) => {
     const p = A.courseProgress(c);
     const status = !c.owned ? `<span class="tag t-gray">Chưa mua</span>` : A.courseHasLessons(c) ? `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>` : `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>`;
-    const info = detail ? `<div class="c-info"><div><small>Số buổi</small><b>${c.sessions} buổi</b></div><div><small>Mỗi buổi</small><b>Khoảng ${A.lessonMins(c)} phút</b></div><div><small>Mục tiêu</small><b>${esc(c.targetName)}</b></div><div><small>Thang điểm</small><b>${A.escNw(c.band)}</b></div></div>` : `<p class="c-band">${c.targetName.includes(c.target) ? '' : esc(c.targetName) + ' · '}${esc(c.band)}</p>`;
+    const info = detail ? `<div class="c-info"><div><small>Số buổi</small><b>${c.sessions} buổi</b></div><div><small>Mỗi buổi</small><b>${A.sesLen(c, 1)}</b></div><div><small>Mục tiêu</small><b>${esc(c.targetName)}</b></div><div><small>Thang điểm</small><b>${A.escNw(c.band)}</b></div></div>` : `<p class="c-band">${c.targetName.includes(c.target) ? '' : esc(c.targetName) + ' · '}${esc(c.band)}</p>`;
     const foot = !c.owned
-      ? `<div class="price"><div class="pr-l">${A.planPrice(c)}<small class="muted">${c.sessions} buổi · khoảng ${A.lessonMins(c)} phút/buổi</small></div><span class="pr-acts">${A.cart && A.cart.has(c.id) ? `<span class="btn btn-sm b-o co-incart" role="button" data-gocart>${icon.check(14)} Trong giỏ</span>` : `<span class="btn btn-sm b-o pr-cart" role="button" data-addcart="${c.id}" aria-label="Thêm ${esc(A.courseName(c))} vào giỏ" title="Thêm vào giỏ">${icon.cart(16)}<span class="vh">Thêm vào giỏ</span></span>`}<span class="btn b-r btn-sm" role="button" data-checkout="${c.id}">Mua ngay</span></span></div>`
+      ? `<div class="price"><div class="pr-l">${A.planPrice(c)}<small class="muted">${c.sessions} buổi · ${A.sesLen(c)}/buổi</small></div><span class="pr-acts">${A.cart && A.cart.has(c.id) ? `<span class="btn btn-sm b-o co-incart" role="button" data-gocart>${icon.check(14)} Trong giỏ</span>` : `<span class="btn btn-sm b-o pr-cart" role="button" data-addcart="${c.id}" aria-label="Thêm ${esc(A.courseName(c))} vào giỏ" title="Thêm vào giỏ">${icon.cart(16)}<span class="vh">Thêm vào giỏ</span></span>`}<span class="btn b-r btn-sm" role="button" data-checkout="${c.id}">Mua ngay</span></span></div>`
       : A.courseHasLessons(c)
         ? `<div class="stack" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${A.sessionsOf(c.id).length} buổi đã mở${A.upcomingOf(c.id).length ? ` · ${A.upcomingOf(c.id).length} buổi sắp mở` : ''}</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div>${c.owned && A.titles ? A.titles.hint(c.id) : ''}<span class="btn b-r c-go">Vào khóa học ${icon.next()}</span>`
         : `<div class="stack" style="gap:10px;margin-top:auto"><span class="muted" style="font-size:13px">Bài học trên app đang được soạn, buổi nào xong sẽ mở ngay.</span><span class="btn b-o c-go">Xem khóa ${icon.next()}</span></div>`;
@@ -171,7 +175,7 @@
     const doneTx = (T.ownedDone || 'Đã học {n}/{tong} buổi').replace('{n}', doneN).replace('{tong}', c.sessions);
     return `<a class="course-card mini owned" href="#/khoa-hoc/${c.id}" data-tour-at="owned">${A.courseCover(c)}
       <div class="c-head"><h3>${esc(A.courseName(c))}</h3><span class="tag t-grn">${icon.check(13)} Đã sở hữu</span></div>
-      <div class="c-info"><div><small>Mục tiêu</small><b>${esc(c.targetName)}</b></div><div><small>Thang điểm</small><b>${A.escNw(c.band)}</b></div><div><small>Số buổi</small><b>${c.sessions} buổi · ${A.lessonMins(c)} phút</b></div><div><small>Hạn dùng</small><b${it && it.left <= 0 ? ' class="c-exp"' : ''}>${esc(until)}</b></div>${nextRow}</div>
+      <div class="c-info"><div><small>Mục tiêu</small><b>${esc(c.targetName)}</b></div><div><small>Thang điểm</small><b>${A.escNw(c.band)}</b></div><div><small>Số buổi</small><b>${c.sessions} buổi · ${A.sesLen(c)}</b></div><div><small>Hạn dùng</small><b${it && it.left <= 0 ? ' class="c-exp"' : ''}>${esc(until)}</b></div>${nextRow}</div>
       ${has ? `<div class="stack c-prog" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${esc(doneTx)}</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div>` : '<span class="muted c-prog" style="font-size:13px">Bài học đang được soạn, buổi nào xong sẽ mở ngay.</span>'}
       <span class="btn ${has ? 'b-r' : 'b-o'} c-go">${has ? 'Vào khóa học' : 'Xem khóa'} ${icon.next()}</span></a>`;
   };
@@ -207,7 +211,7 @@
     const S = A.SYLLABUS[c.id] || [], path = A.PATHS[c.exam] || [];
     const list = showAll ? S : S.slice(0, 9);
     /* Chia chặng theo mốc kiểm tra thật trong lộ trình: mỗi chặng gồm các buổi học, kết thúc ở bài kiểm tra / Mock (kèm buổi chữa, ôn ngay sau đó).
-       Khóa chỉ có 1 chặng (vd Luyện đề toàn full test) thì không chia. */
+       Khóa chỉ có 1 chặng (vd khóa chỉ toàn đề thi thử) thì không chia. */
     const stages = []; let cur = null, closing = false;
     S.forEach((x) => {
       if (!cur || (closing && x[3] === 'learn')) { cur = { items: [], test: null }; stages.push(cur); closing = false; }
@@ -216,10 +220,10 @@
     const shown = new Set(list.map((x) => x[0]));
     const weeks = (stages.length > 1 ? stages : [{ items: S }]).map((g, i) => ({ g, i, W: g.items.filter((x) => shown.has(x[0])) })).filter((o) => o.W.length);
     return `<section class="cd-facts">
-        <div><small>Thời lượng</small><b>${c.sessions} buổi tự học · khoảng ${Math.round(c.sessions * A.lessonMins(c) / 60)} giờ</b><span>Mỗi buổi khoảng ${A.lessonMins(c)} phút, học lúc nào cũng được. <a href="#/lo-trinh">Lộ trình</a> chia việc mỗi ngày theo ngày thi của bạn.</span></div>
+        <div><small>Thời lượng</small>${c.perWeek ? `<b>${esc(A.uiTx('durHead', { buoi: c.sessions, gio: Math.round(c.sessions * A.sesMins(c) / 60), tuan: Math.ceil(c.sessions / c.perWeek) }))}</b><span>${esc(A.uiTx('durSub', { moiBuoi: A.sesLen(c), soBuoi: c.perWeek }))} <a href="#/lo-trinh">Lộ trình</a> chia việc mỗi ngày theo ngày thi của bạn.</span>` : `<b>${c.sessions} buổi tự học · khoảng ${Math.round(c.sessions * A.lessonMins(c) / 60)} giờ</b><span>Mỗi buổi khoảng ${A.lessonMins(c)} phút, học lúc nào cũng được. <a href="#/lo-trinh">Lộ trình</a> chia việc mỗi ngày theo ngày thi của bạn.</span>`}</div>
         <div><small>Đầu vào → đầu ra</small><b>${esc(I.from)} → ${esc(I.to)}</b><span>${esc(c.targetName)} · ${esc(c.band)}</span></div>
-        <div><small>Học liệu</small><b>Sách gốc + tài liệu trung tâm</b><span>${esc(I.books)}</span></div></section>
-      ${path.length ? `<section class="card pad"><h3 class="cd-h">Vị trí trong lộ trình ${c.exam}</h3><div class="cd-path">${path.map((id, i) => { const x = A.findCourse(id); return `${i ? '<span class="cd-arr" aria-hidden="true">→</span>' : ''}<a class="cd-step${id === c.id ? ' on' : ''}" href="#/khoa-hoc/${id}"><b>${esc(A.courseName(x))}</b><small>${x.sessions} buổi</small></a>`; }).join('')}</div></section>` : ''}
+        <div><small>Học liệu</small><b>${esc(I.booksHead || 'Sách gốc + tài liệu trung tâm')}</b><span>${esc(I.books)}</span></div></section>
+      ${path.length && path.includes(c.id) ? `<section class="card pad"><h3 class="cd-h">Vị trí trong lộ trình ${c.exam}</h3><div class="cd-path">${path.map((id, i) => { const x = A.findCourse(id); return `${i ? '<span class="cd-arr" aria-hidden="true">→</span>' : ''}<a class="cd-step${id === c.id ? ' on' : ''}" href="#/khoa-hoc/${id}"><b>${esc(A.courseName(x))}</b><small>${x.sessions} buổi</small></a>`; }).join('')}</div></section>` : ''}
       <div class="grid g-2">
         <section class="card pad"><h3 class="cd-h">Khóa này dành cho ai</h3><p>${esc(I.who)}</p><h3 class="cd-h" style="margin-top:16px">Trọng tâm đào tạo</h3><ul class="cd-ul">${I.focus.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></section>
         <section class="card pad"><h3 class="cd-h">Sau khóa học, bạn có thể</h3><ul class="cd-ul ok">${I.can.map((f) => `<li>${icon.check(16)}<span>${esc(f)}</span></li>`).join('')}</ul></section>
@@ -277,7 +281,7 @@
         }
         return `
         <section class="course-hero">
-          <div><div class="row" style="justify-content:flex-start;gap:10px">${A.courseAccess(c.id) === 'exp' ? `<span class="tag t-red">${icon.clock(13)} Đã hết hạn · học thử ${Math.max(0, A.rule('trialSes'))} buổi đầu</span>` : c.owned ? `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>` : `<span class="tag t-gray">Chưa mua · học thử ${Math.max(0, A.rule('trialSes'))} buổi đầu</span>`}<span class="tag t-gray">${c.sessions} buổi · khoảng ${A.lessonMins(c)} phút/buổi</span></div><div class="row" style="justify-content:flex-start;gap:14px;flex-wrap:nowrap;margin-top:10px">${A.levelBadge(c, true)}<h2 style="margin:0">${esc(A.courseName(c))}<small class="h-sub">${esc(c.targetName)} · ${esc(c.band)}</small></h2></div><p class="cd-short">${esc(c.short)}${c.owned ? '' : (c.id === A.MAIN_COURSE ? ' Mỗi buổi gồm 5 phần: Vocabulary, Noticing, Grammar, Practice và VSTEP, kèm đáp án giải thích và tự đánh giá.' : ' Mỗi buổi gồm nhiều phần ngắn, kèm đáp án giải thích và tự đánh giá.')}</p>${c.owned && A.titles ? A.titles.hint(c.id) : ''}${c.owned ? '' : `<div class="acts co-buy">${A.cartBtn ? A.cartBtn(c) : ''}<button class="btn b-r" data-checkout="${c.id}">${icon.cart(18)} Mua khóa · ${(() => { const P = A.coursePlans()[0] || {}, ep = A.earlyPrice(P, false); return A.money(ep != null ? ep : P.price || 0); })()}</button><span class="muted">Đang xem trước, mua để học đủ ${c.sessions} buổi</span></div>`}</div>
+          <div><div class="row" style="justify-content:flex-start;gap:10px">${A.courseAccess(c.id) === 'exp' ? `<span class="tag t-red">${icon.clock(13)} Đã hết hạn · học thử ${Math.max(0, A.rule('trialSes'))} buổi đầu</span>` : c.owned ? `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>` : `<span class="tag t-gray">Chưa mua · học thử ${Math.max(0, A.rule('trialSes'))} buổi đầu</span>`}<span class="tag t-gray">${c.sessions} buổi · ${A.sesLen(c)}/buổi</span></div><div class="row" style="justify-content:flex-start;gap:14px;flex-wrap:nowrap;margin-top:10px">${A.levelBadge(c, true)}<h2 style="margin:0">${esc(A.courseName(c))}<small class="h-sub">${esc(c.targetName)} · ${esc(c.band)}</small></h2></div><p class="cd-short">${esc(c.short)}${c.owned ? '' : (c.id === A.MAIN_COURSE ? ' Mỗi buổi gồm 5 phần: Vocabulary, Noticing, Grammar, Practice và VSTEP, kèm đáp án giải thích và tự đánh giá.' : ' Mỗi buổi gồm nhiều phần ngắn, kèm đáp án giải thích và tự đánh giá.')}</p>${c.owned && A.titles ? A.titles.hint(c.id) : ''}${c.owned ? '' : `<div class="acts co-buy">${A.cartBtn ? A.cartBtn(c) : ''}<button class="btn b-r" data-checkout="${c.id}">${icon.cart(18)} Mua khóa · ${(() => { const P = A.coursePlans()[0] || {}, ep = A.earlyPrice(P, false); return A.money(ep != null ? ep : P.price || 0); })()}</button><span class="muted">Đang xem trước, mua để học đủ ${c.sessions} buổi</span></div>`}</div>
           <div class="ring lg" style="--p:${p}"><span>${p}%<small>hoàn thành</small></span></div>
         </section>
         <div class="row c-tabs"><div class="filters" role="group" aria-label="Mục" data-tour-at="course-tabs">${tabs.map((t) => `<button data-filter="${t[0]}" aria-pressed="${filter === t[0]}">${t[1]}</button>`).join('')}</div>${A.mistakes ? (() => { const w = A.mistakes.total(c.id); return `<a class="btn btn-sm b-o ws-link" data-tour-at="wrongbook" href="${A.url.mistakes(c.id)}">${icon.redo(15)} Sổ câu sai${w ? ` <i>${w}</i>` : ''}</a>`; })() : ''}</div>
@@ -294,6 +298,8 @@
       }
     };
   };
+  /* Khóa có ghi cố định thời lượng buổi (vd 2 giờ theo chính sách khóa) thì thẻ buổi không ghi số phút của phần bài trên app, tránh hai con số khác nhau trên cùng trang */
+  const fixedMins = (s) => { const c = A.courseOfSession && A.findCourse ? A.findCourse(A.courseOfSession(s.id)) : null; return !!(c && +c.mins); };
   function sessionRow(s, i, SS) {
     const st = A.sessionStats(s), open = A.sessionUnlocked(i, SS), pct = Math.round(st.pct * 100);
     const state = !open ? 'locked' : pct >= 90 ? 'passed' : st.started ? 'doing' : 'new';
@@ -301,7 +307,7 @@
     const badge = { locked: `${icon.bulb(13)} ${esc(A.skipText('skipBadge', { prev: 'Buổi ' + i }))}`, passed: `${icon.check(13)} Đã đạt ${pct}%`, doing: `Đang học · ${pct}% đúng`, new: 'Sẵn sàng' }[state];
     const parts = s.parts.map((p) => p.name).join(' · ');
     const inside = `<span class="pring ${state}" style="--p:${open ? pct : 0}"><span>${inner}</span></span>
-      <div class="tx"><span class="k">Buổi ${s.no} · ${s.mins} phút · ${st.total} hoạt động</span><b>${esc(s.title)}</b><small>${s.focus.map((f) => `<span class="fx">${f[0]}</span> ${esc(f[1])}`).join('<br>')}</small><small class="muted">${parts}</small><span class="badge b-${state}">${badge}</span></div>
+      <div class="tx"><span class="k">Buổi ${s.no}${fixedMins(s) ? '' : ` · ${s.mins} phút`} · ${st.total} hoạt động</span><b>${esc(s.title)}</b><small>${s.focus.map((f) => `<span class="fx">${f[0]}</span> ${esc(f[1])}`).join('<br>')}</small><small class="muted">${parts}</small><span class="badge b-${state}">${badge}</span></div>
       `;
     const side = `<div class="sess-side">${open ? `<a class="btn btn-sm ${state === 'new' ? 'b-r' : 'b-o'}" href="${A.url.lesson(s.id)}" tabindex="-1">${state === 'new' ? 'Bắt đầu' : state === 'passed' ? 'Ôn lại' : 'Học tiếp'}</a>` : `<button class="btn btn-sm b-o" data-locked="${i}" tabindex="-1">${esc(A.skipText('skipBtn', { s: 'Buổi ' + s.no }))}</button>`}${A.notesBtns ? `<div class="sess-nb">${A.notesBtns(s, 'sn-btn')}</div>` : ''}</div>`;
     return `<div class="sess-row" data-tour-at="sessions">${open ? `<a class="sess ${state}" href="${A.url.lesson(s.id)}">${inside}</a>` : `<button class="sess locked" data-locked="${i}" aria-label="Buổi ${s.no}: ${esc(s.title)}. ${esc(A.skipText('skipBadge', { prev: 'Buổi ' + i }))}. Bấm để mở">${inside}</button>`}${side}</div>`;

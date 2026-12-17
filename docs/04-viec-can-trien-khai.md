@@ -56,7 +56,7 @@ Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tươn
 
 | # | Việc | Mô tả |
 |---|---|---|
-| 23 | Nội dung các khóa ngoài VSTEP B1 | Soạn bài cho VSTEP A2, B2, C1 (đã có lộ trình buổi trong `roadmap.js`), APTIS; thêm đề luyện và thi thử theo bậc. Dùng trình soạn admin, không cần sửa code |
+| 23 | Nội dung các khóa ngoài VSTEP B1 | Soạn bài cho Pre-VSTEP, B2, B1 Cấp tốc (12 buổi, mới theo Sheet sale 17/12/2026, chưa có bài) (đã có lộ trình buổi trong `roadmap.js`), APTIS; thêm đề luyện và thi thử theo bậc. Dùng trình soạn admin, không cần sửa code |
 | 24 | Ứng dụng di động | PWA (cài lên màn hình chính, học ngoại tuyến) rồi cân nhắc app gốc |
 | 25 | Lớp học và giáo viên | Giáo viên xem tiến độ lớp, giao bài, nhận xét |
 | 26 | Đa ngôn ngữ giao diện | Tách chuỗi tiếng Việt ra file ngôn ngữ nếu cần |
@@ -188,6 +188,9 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 - Ghi nhật ký khi app tự mời một người ra khỏi Zoom (người lạ, sau Xong lượt) kèm lý do, để tra khi Mentor hỏi "sao học viên bị đẩy ra".
 
 ## Đợt 5 hàng chờ Mentor: việc trước khi chạy thật (17/12/2026)
+
+- Lịch sử gặp Mentor, ghi chú riêng: gắn theo mã học viên của máy (`itts-mq-uid`, như mọi dữ liệu Hỏi Mentor). Khi app có đăng nhập tài khoản thật, nối mã này vào tài khoản để đổi máy vẫn thấy lịch sử. `myhist` đọc cả trang Sheet hàng chờ mỗi lần (2 phút/lần mỗi học viên): Sheet quá vài nghìn dòng thì nên lập chỉ mục theo `owner` hoặc tách trang lưu trữ.
+- Lịch sử gặp Mentor, việc nên làm tiếp (chuyên gia góp ý 17/12/2026): ô "Đã làm" cho từng việc Mentor giao; mục gộp "Việc Mentor giao" qua mọi lượt; sửa ghi chú ngay trong lịch sử (hiện chỉ sửa trong phòng); đồng bộ ghi chú khi mở 2 thẻ (sự kiện `storage`); `CacheService` cho `myhist` theo học viên; lượt đã bị đẩy khỏi bộ nhớ đệm thì `mynote` tìm và ghi vào dòng Sheet (hiện trả `not_found`, ghi chú giữ trên máy).
 
 - Chưa làm, góp ý của chuyên gia vận hành (để sau): hỏi xác nhận khi học viên bấm "Rời phòng, xong lượt"; cho người bị gián đoạn lượt lên đầu hàng khi xếp lại; ghi chú riêng chỉ lưu trên máy (đổi máy là không thấy), cân nhắc lưu lên máy chủ; `S.off` đang tính theo máy Mentor, một máy trực nhiều phòng mà kết thúc một phòng thì các phòng kia tạm không được gia hạn 2 phút (an toàn vì hạn trực 10 phút); mất CacheService thì `S.off` mất theo.
 - Phát hiện vắng nhanh hơn khi Mentor đang thấy Zoom, dải "Mất kết nối, lượt vẫn giữ… Đang vào lại" cho học viên, hai tab cùng mở phòng: phối hợp với thread Thông báo phần Mentor.

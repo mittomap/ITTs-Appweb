@@ -346,3 +346,5 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - Thông báo đã hiện ngay trong vùng đang nhìn (cột công cụ trong phòng) thì không bật thêm thông báo nổi dẫn ra khỏi trang; vùng đó không hiện (F5, lỗi) thì phải báo bằng thông báo nổi.
 - Cột bên phải ưu tiên việc đang diễn ra: đang có lượt hoặc người chờ thì là Hàng chờ (người đang gặp đứng đầu), hết người mới là Hôm nay. Không hiện số "0" cạnh một danh sách đang có dòng.
 - Tự đóng một thứ người dùng không mở (phòng tự mở) thì báo một dòng vì sao, và nói khi nào nó tự mở lại.
+- Màn chờ tải phải giống màn sắp tới (đã đăng nhập thì là khung cổng có vòng quay), không chớp một thẻ khác rồi mới đổi. Mọi đồng hồ cùng một lượt lấy chung một mốc máy chủ và cùng cách làm tròn; không đếm trước rồi sửa lùi.
+- Nút của phần nhúng bên thứ ba (Zoom) mở popup mà khung app che mất, hoặc có thể lộ thông tin phòng: ẩn đi, không để người dùng bấm vào chỗ hỏng.

@@ -206,7 +206,7 @@
         : `<p class="pl-ok">${icon.check(15)}<span>Kịp lộ trình với ${hm(pl.mins)} mỗi ngày, ${pl.wd.length} ngày một tuần.</span></p>`;
       /* Thời lượng buổi học đã chỉnh theo nhịp học thật (xem pace.js) */
       const pf = A.pace ? A.pace.factor() : 1;
-      const paceNote = pf !== 1 ? `<p class="pl-miss">${icon.bulb(14)}<span>Thời lượng mỗi buổi học đã tính theo nhịp học thật của bạn: khoảng ${hm(A.pace.mins(A.lessonMins(A.myCourse() || A.MAIN_COURSE)))} cho một buổi chuẩn ${A.lessonMins(A.myCourse() || A.MAIN_COURSE)} phút.</span></p>` : '';
+      const paceNote = pf !== 1 ? `<p class="pl-miss">${icon.bulb(14)}<span>Thời lượng mỗi buổi học trên app đã tính theo nhịp học thật của bạn: khoảng ${hm(A.pace.mins(A.lessonMins(A.myCourse() || A.MAIN_COURSE)))} cho một buổi chuẩn ${A.lessonMins(A.myCourse() || A.MAIN_COURSE)} phút.</span></p>` : '';
       const week = fut.days.slice(0, 7);
       const dayCard = (o) => `<li class="pl-day${o.rest ? ' rest' : ''}"><div class="pl-dh"><b>${short(o.d)}</b><small>${hm(o.keys.map(task).filter(Boolean).reduce((s, t) => s + t.mins, 0))}</small></div><ul>${o.keys.map(task).filter(Boolean).filter((t) => t.kind !== 'quick').map((t) => `<li><span class="pl-dot k-${t.kind}"></span>${esc(t.title)}</li>`).join('') || '<li class="muted">Luyện nhanh 5 phút</li>'}</ul></li>`;
       return `<section class="pl-hero card pad"><div class="pl-count big"><b>${days}</b><small>ngày đến ngày thi</small></div>

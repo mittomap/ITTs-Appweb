@@ -38,14 +38,14 @@
       sample: 'Hi Nam,\n\nThanks for your email. Sorry I didn’t write sooner, but I’ve been really busy since I moved to Da Nang.\n\nMy new job is great. I work for a travel company, so I spend most of the day answering customers’ emails and planning tours. My colleagues are friendly and always ready to help me. However, I sometimes have to work late in the peak season.\n\nIn my free time, I usually go swimming at My Khe beach, which is only ten minutes from my flat. At the weekend, I often explore the city with my new friends and try local food like mì Quảng.\n\nWhy don’t you come and visit me next month? I’d love to show you around.\n\nBest wishes,\nLan'
     },
     {
-      id: 'writing-2', course: 'vstep-ld', skill: 'writing', title: 'Writing Task 2 – Essay', mins: 40, level: 'B2–C1', min: 250,
+      id: 'writing-2', course: 'vstep-b2', skill: 'writing', title: 'Writing Task 2 – Essay', mins: 40, level: 'B2–C1', min: 250,
       desc: 'Viết bài luận khoảng 250 từ, nêu quan điểm và lập luận có ví dụ.',
       prompt: 'Some people think that students should study online at home, while others believe that studying in a classroom is better. Discuss both views and give your own opinion. You should write at least 250 words.',
       checks: ['Mở bài nêu rõ quan điểm', 'Mỗi đoạn thân bài có 1 ý chính + ví dụ', 'Có kết luận', 'Từ nối mạch lạc', 'Từ vựng học thuật, ít lỗi'],
       sample: 'Mở bài: Diễn đạt lại đề + nêu quan điểm (ví dụ: học kết hợp là tốt nhất).\nThân bài 1: Lợi ích của học trực tuyến – linh hoạt thời gian, tiết kiệm chi phí đi lại, học lại bài giảng; ví dụ cụ thể.\nThân bài 2: Lợi ích của học trên lớp – tương tác trực tiếp, kỷ luật, kỹ năng xã hội; ví dụ cụ thể.\nKết luận: Tóm tắt hai phía và nhắc lại quan điểm của bạn.'
     },
     {
-      id: 'speaking-1', course: 'vstep-ld', skill: 'speaking', title: 'Speaking – 3 phần', mins: 12, level: 'B1–C1',
+      id: 'speaking-1', course: 'vstep-b2', skill: 'speaking', title: 'Speaking – 3 phần', mins: 12, level: 'B1–C1',
       desc: 'Tương tác xã hội, thảo luận giải pháp, phát triển chủ đề. Có đồng hồ chuẩn bị và nói.',
       stages: [
         { part: 'Part 1 – Social interaction', q: 'Let’s talk about your free time. What do you usually do at the weekend?', prep: 0, lim: 30 },
