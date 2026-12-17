@@ -841,3 +841,8 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Thời gian:** dùng `DISPLAY.toastSecs`, `DISPLAY.toastLongSecs` (admin › Cài đặt › Cỡ hiển thị, mặc định 4 và 10 giây). Chữ nút đóng: `UI_TEXT.toastClose`.
 - **Còn để sau (người duyệt nêu, có từ trước):** vài lỗi thiếu thông tin ở Cổng Mentor (thiếu tên, "Gõ câu trả lời trước khi gửi", thiếu lý do cộng bù) và `tShort` vẫn báo bằng thông báo nổi thay vì dưới ô nhập (docs/10 mục 14); một số chữ thông báo ở Cổng Mentor vẫn viết trong `admin.js`, chưa sửa được trong admin.
 - **Phần còn lại của app** dùng chung thẻ mới; thông báo chưa ghi loại tự lấy ok (chữ bắt đầu "Đã", "Xong", "Hoàn thành", "Cảm ơn") hoặc thông tin.
+
+### Góp ý 17/12/2026 (đợt 3): không nhắc thừa khi đã bấm Vào phòng
+- Học viên đã bấm Vào phòng (Zoom đang mở) thì app thôi hộp báo đến lượt, chuông, nháy tiêu đề tab, thanh báo nhỏ và thông báo máy, kể cả khi Mentor gọi lại lần sau trong lúc Zoom còn đang nối (`A.mq.engage`). Mở Zoom lỗi thì nhắc lại như cũ.
+- Cổng Mentor: đã bấm Vào phòng Mentor (Zoom đang mở) thì thôi đổ chuông "có học viên chờ"; mở lỗi thì chuông nhắc lại sau 5 giây.
+- Bộ lọc phản hồi cũ chỉ còn so thứ tự gửi (bỏ so giờ máy chủ, vì Apps Script chạy trên nhiều máy).
