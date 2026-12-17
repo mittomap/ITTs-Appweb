@@ -79,7 +79,10 @@ node scripts/pace-test.js          # khi sửa đo tốc độ học (pace.js)
 node scripts/rl-test.js            # khi sửa bài Đọc / Nghe (rl.js, practice, mock)
 node scripts/filter-jump-test.js   # khi sửa hàng nút lọc / cách vẽ lại trang (app.js rerender)
 node scripts/para-coverage.js      # sau khi thêm câu Đọc: câu nào chưa nhận được đoạn liên quan (không cần máy chủ)
+node scripts/viec-kem-theo.js      # trước khi báo xong: in việc kèm theo theo file vừa đổi (docs/checklist-dong-bo.md)
 ```
+
+Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (Danh sách việc kèm theo). Smoke test có bước bấm chuột thật nút Vào phòng Mentor từ trang Hỏi Mentor (sau khi ẩn hộp báo đến lượt), từ hộp báo lớn ở trang khác và từ thanh báo nhỏ: thông báo, nút nổi mới mà che nút là FAIL.
 
 | Script | Kiểm tra |
 |---|---|

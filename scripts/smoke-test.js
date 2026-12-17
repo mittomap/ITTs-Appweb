@@ -122,6 +122,25 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       check(pos && devCard && pop && flash && bar && room, `${vp.width}px Hỏi Mentor: xếp hàng (${pos}), ô kiểm tra mic/camera (${devCard}), hộp báo lớn ở trang khác (${pop}), nháy tab (${flash}), ẩn thì còn thanh báo (${bar}), bấm Vào phòng là vào luôn (${room})`);
       await p.evaluate(() => { localStorage.removeItem('itts-mq-force'); localStorage.removeItem('itts-mentor-q'); });
     }
+    /* Vào phòng Mentor bằng mọi đường (17/12/2026, docs/checklist-dong-bo.md: đổi thông báo, nút nổi thì luồng chính không được vỡ;
+       lỗi cùng ngày: bản thông báo nổi mới làm học viên không vào được phòng). Bấm thật bằng chuột (Playwright báo lỗi khi nút bị thứ khác che):
+       a) trên trang Hỏi Mentor: ẩn hộp báo đến lượt (hộp này che cả trang là đúng thiết kế) rồi bấm nút Vào phòng của trang; b) ở trang khác, nút Vào phòng trên hộp báo lớn. Cả hai phải tới màn đang trong lượt. */
+    for (const way of ['trang Hỏi Mentor (đã ẩn hộp báo)', 'hộp báo lớn ở trang khác']) {
+      await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.evaluate(() => { localStorage.setItem('itts-mq-force', 'open'); localStorage.removeItem('itts-mentor-q'); });
+      await p.goto(BASE + '#/hoi-mentor'); await p.waitForTimeout(500);
+      if (await p.$('[data-mqa="qOpen"]')) { await p.click('[data-mqa="qOpen"]'); await p.waitForTimeout(200); } await p.fill('#mq-text', 'Kiểm tra vào phòng'); await p.click('[data-mqa="join"]'); await p.waitForTimeout(600);
+      if (await p.locator('.dlg-back [data-dlg="1"]').count()) { await p.click('.dlg-back [data-dlg="1"]'); await p.waitForTimeout(400); }
+      for (let i = 0; i < 8 && !(await p.locator('[data-mqa="enter"]').count()); i++) { await p.click('[data-mqa="demoNext"]'); await p.waitForTimeout(400); }
+      let err = '';
+      try {
+        if (way.startsWith('trang Hỏi Mentor')) { if (await p.locator('.mq-alert [data-mqal="hide"]').count()) { await p.click('.mq-alert [data-mqal="hide"]', { timeout: 4000 }); await p.waitForTimeout(500); } await p.click('[data-mqa="enter"]', { timeout: 4000 }); }
+        else { await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(1300); await p.click('.mq-alert [data-mqal="go"]', { timeout: 4000 }); }
+      } catch (e) { err = String(e.message).split('\n')[0].slice(0, 140); }
+      await p.waitForTimeout(1600);
+      const room = await p.locator('[data-mq-turn]').count();
+      check(!err && room, `${vp.width}px Hỏi Mentor: bấm Vào phòng từ ${way} là vào được phòng (${room})${err ? ': ' + err : ''}`);
+      await p.evaluate(() => { localStorage.removeItem('itts-mq-force'); localStorage.removeItem('itts-mentor-q'); });
+    }
     /* Quyền Hỏi Mentor (audit vòng 4): chưa có gói trả phí thì gửi bằng chữ theo số câu thử, Hỏi thêm cũng tính, rút lại thì trả lượt;
        buổi quá hạn (validMonths) không còn dùng; buổi quà chỉ mở gặp Zoom; giờ trực theo giờ VN; bấm bé mở hộp Hỏi Mentor; chữ trên trang lấy từ MENTOR_ROOM.text */
     if (vp.width > 1000) {

@@ -2,7 +2,7 @@
 
 > Phạm vi: **[app]** = app học viên + trang quản trị app (`admin.html`) + Cổng Mentor (`mentor.html`). Repo `mittomap/itts-appweb`.
 > Web giới thiệu thetutors.edu.vn và **Quản trị web** của nó nằm ở repo khác: `mittomap/itts-app-web-info` (xem `docs/00-so-do-tri-thuc.md` bên đó).
-> File này là mục lục trỏ tới file thật, không thay docs. Đổi cấu trúc thì sửa file này cùng lần đẩy. Kiểm lần cuối: 17/12/2026.
+> File này là mục lục trỏ tới file thật, không thay docs. Đổi cấu trúc thì sửa file này cùng lần đẩy. Kiểm lần cuối: 17/12/2026 (thêm `docs/checklist-dong-bo.md`, `scripts/viec-kem-theo.js`).
 
 ## 1. Kiến trúc trong 6 dòng
 
@@ -26,7 +26,7 @@
 | `src/js/views/*.js` | Từng trang học viên (bảng mục 4) |
 | `src/js/data/*.js` | Nội dung và cài đặt (bảng mục 5) |
 | `src/admin/` | `admin.js` (menu `SECTIONS`, mọi trang quản trị, Cổng Mentor), `studio.js` + `studio.css` (trình soạn `#/soan/...`), `import-parse.js` (tách Word/Excel/văn bản), `admin.css`, `guard.js` (chống trang trắng), `flag*.js` |
-| `scripts/` | `build.sh`, `split-sessions.js` (build gọi), test Playwright (`smoke-test.js`, `url-test.js`, `rl-test.js`, `pace-test.js`, `filter-jump-test.js`, `cover*-test.js`, `float-audit.js`), `check-sessions.js`, `para-coverage.js`, `import-content.js`, `adblock-lists.js` + `fixtures/` |
+| `scripts/` | `build.sh`, `split-sessions.js` (build gọi), test Playwright (`smoke-test.js`, `url-test.js`, `rl-test.js`, `pace-test.js`, `filter-jump-test.js`, `cover*-test.js`, `float-audit.js`), `check-sessions.js`, `para-coverage.js`, `import-content.js`, `adblock-lists.js` + `fixtures/`, `viec-kem-theo.js` (in việc kèm theo theo file vừa đổi) |
 | `scripts/guidebook/` | Dựng Sổ tay bằng ảnh → `huong-dan/` và `src/js/data/guidebook-shots.js` (README riêng trong thư mục) |
 | `scripts/apps-script/` | `mentor.gs` (máy chủ chạy thử Hỏi Mentor trên Google Apps Script), `sync.js` (workflow `apps-script.yml` dùng) |
 | `scripts/demo-video/` | Quay video giới thiệu: **TẠM DỪNG**, không đụng |
@@ -108,6 +108,7 @@
 
 | Loại việc | Đọc |
 |---|---|
+| **Trước khi báo xong mọi việc** | **docs/checklist-dong-bo.md** (Danh sách việc kèm theo: đổi X → làm kèm Y → kiểm bằng Z, mẫu báo cáo; web, fanpage ở file cùng tên của repo web) |
 | Mọi việc giao diện (app, admin, Cổng Mentor) | docs/10 (nguyên tắc), docs/09 (cách audit, `float-audit.js`) |
 | Viết, sửa chữ (app, admin, tour, Sổ tay) | docs/10 mục 19 (giọng văn The Tutors) + `docs/giong-van.md` của repo web |
 | Tìm một tính năng đã làm, lý do, file | docs/02 (`grep -n` theo tên tính năng) |
@@ -133,4 +134,4 @@
 
 - Nơi chạy: GitHub Pages `https://mittomap.github.io/ITTs-Appweb/` (nhánh `claude/project-thread-hwxu91`), artifact app `LSCkJMtjztdv6jK8soFxGh`, artifact admin `3hkMLTCkHBXALd3whKPkYc`.
 - Thư mục dự án dùng chung `/mnt/project-files/`: ảnh chụp, báo cáo audit, đề xuất (mỗi việc một thư mục con). Bảng theo dõi App, Web, Fanpage: `/mnt/project-files/bang-theo-doi/` (cách cập nhật: `CACH-CAP-NHAT.md`).
-- Fanpage ([page]) không có repo: làm qua Graph API (page `1480702765125621`, `2099160833665158`), tư liệu ở `/mnt/project-files/fanpage-tuan-thu/`.
+- Fanpage ([page]) không có repo: làm qua Graph API (page `1480702765125621`, `2099160833665158`), tư liệu ở `/mnt/project-files/fanpage-tuan-thu/`; việc kèm theo của fanpage: `docs/checklist-dong-bo.md` mục C của repo web.
