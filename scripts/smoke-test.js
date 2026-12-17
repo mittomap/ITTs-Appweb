@@ -351,6 +351,29 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(await p.locator('#mp-code').count() === 1, `${vp.width}px Cổng Mentor: máy chủ chậm vẫn hiện ô nhập mã sau 6 giây`);
     await p.close();
   }
+  /* Cổng Mentor › Điều hành buổi: khung video theo người dùng khi cuộn (anh nhắc 17/12/2026, lần đổi 16/12 làm mất).
+     Cuộn khỏi khung video thì video nổi ở góc dưới phải, vẫn trong màn hình; bấm vào thì cuộn về khung và hết nổi. */
+  for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    const p = await b.newPage({ viewport: vp }); await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' }));
+    await p.goto(ORIGIN + 'mentor.html'); await p.evaluate(() => { ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); });
+    await p.goto(ORIGIN + 'mentor.html#/hang-cho-mentor'); await p.waitForTimeout(1500);
+    for (let i = 0; i < 3 && await p.locator('.tour, .tour-pop, .dlg-back').count(); i++) { await p.keyboard.press('Escape'); await p.waitForTimeout(200); }
+    const go = p.locator('[data-a="mqgo"]'); if (await go.count()) { await go.first().click(); await p.waitForTimeout(1500); }
+    check(await go.count() > 0 || await p.locator('#mq-zslot, .mqh-zslot').count() > 0, `${vp.width}px Cổng Mentor › Điều hành buổi: có nút Vào trực hoặc khung video`);
+    const hosted = await p.evaluate(() => window.App.mqDemoHost && window.App.mqDemoHost()); await p.waitForTimeout(600);
+    await p.addStyleTag({ content: '.mqs-main::after{content:"";display:block;height:1800px}' });
+    const top0 = await p.evaluate(() => !!document.querySelector('.mq-dock'));
+    await p.evaluate(() => scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(1400);
+    const pos = () => p.evaluate(() => { const d = document.querySelector('.mq-dock'), m = document.querySelector('.mqs-main'); if (!d) return null; const x = d.getBoundingClientRect(); return { pos: getComputedStyle(d).position, l: Math.round(x.left), t: Math.round(x.top), r: Math.round(x.right), b: Math.round(x.bottom), w: innerWidth, h: innerHeight, y: Math.round(scrollY), mt: Math.round(m.getBoundingClientRect().top) }; });
+    const r = await pos(); await p.waitForTimeout(3200); const r2 = await pos();
+    const sized = r && r.pos === 'fixed' && r.l >= 0 && r.t >= 0 && r.r <= r.w && r.b <= r.h && r.r - r.l > 60 && r.r - r.l <= (r.w > 900 ? 360 : r.w * 0.5) && r.b - r.t <= r.h * 0.36;
+    const still = r2 && r2.y === r.y && Math.abs(r2.mt - r.mt) <= 1;
+    let back = false, up = false;
+    if (r) { await p.click('.mq-dock'); await p.waitForTimeout(3000); back = await p.evaluate(() => !document.querySelector('.mq-dock') && !!document.querySelector('#mq-zslot>.mqh-zhost')); }
+    if (back) { await p.evaluate(() => scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(800); const d1 = await p.evaluate(() => !!document.querySelector('.mq-dock')); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(800); up = d1 && await p.evaluate(() => !document.querySelector('.mq-dock') && !document.body.style.paddingBottom); }
+    check(hosted && !top0 && sized && still && back && up, `${vp.width}px Cổng Mentor › Điều hành buổi: cuộn xa thì video nổi góc dưới phải (cỡ vừa, trang không nhảy khi làm mới), bấm hoặc cuộn lên thì về khung (${JSON.stringify({ hosted, top0, r, r2, back, up })})`);
+    await p.close();
+  }
   /* Tiện ích chặn quảng cáo (docs/10 mục 15; lỗi 16/12/2026: AdBlock, uBlock ẩn mọi class/id ad-..., mất nút Đăng nhập, trang trắng).
      1) Mã nguồn không đặt class/id bằng chữ mà bộ lọc hay bắt (ad-, ad_, ads, advert, banner, sponsor, popup-ad...).
      2) Nạp quy tắc ẩn chung của EasyList, ABPVN, AdGuard, Fanboy Annoyance, uBlock (scripts/fixtures/adblock-generic.txt, làm mới: node scripts/adblock-lists.js)
