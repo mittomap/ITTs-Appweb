@@ -164,6 +164,8 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     }
     /* Nâng lên Trọn bộ (A.UPSELL): thẻ mời ở trang Khóa học, bấm ra trang thanh toán với giá Trọn bộ trừ phần đã trả cho khóa lẻ cùng kỳ thi */
     await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc'); await p.waitForTimeout(350);
+    /* trang Khóa học nhớ tab đang xem (tour vừa chuyển tab): về tab Đã sở hữu */
+    await p.evaluate(() => { const b = document.querySelector('[data-ctab="own"]'); if (b) b.click(); }); await p.waitForTimeout(300);
     const up = await p.evaluate(() => { const U = window.App.upsell(); return U && { id: U.c.id, want: window.App.money(U.quote.price), credit: U.quote.credit, early: U.quote.early, mini: document.querySelectorAll('.course-card.mini.owned').length, card: !!document.querySelector(`.course-card.offer [data-checkout="${U.c.id}"]`)}; });
     check(up && up.card && up.mini > 0 && (up.credit > 0 || up.early), `${vp.width}px nâng lên Trọn bộ: khóa đã sở hữu thu gọn + thẻ nâng cấp từ ${up ? up.id : '(không có)'}, ${up && up.early ? 'Early bird giá người mới' : 'trừ ' + (up ? up.credit : 0)}`);
     /* Trang Khóa học chia tab (17/12/2026): tab kỳ thi là sơ đồ lộ trình, chân sơ đồ là Trọn bộ; khóa đi nhanh treo dưới khóa nó thay */
