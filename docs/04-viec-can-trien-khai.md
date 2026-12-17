@@ -175,3 +175,8 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 
 - App, admin, Cổng Mentor đã chia trang trên trình duyệt (`A.pager`, docs/10 mục 20) nhưng vẫn tải toàn bộ danh sách. Khi có máy chủ và dữ liệu thật lớn (lượt gặp Mentor, tin nhắn, phản ánh, yêu cầu tư vấn, đơn hàng, hồ sơ thi): API trả theo trang (`limit`, `offset` hoặc con trỏ) kèm tổng số, lọc trạng thái ở máy chủ; thanh chia trang giữ nguyên, chỉ đổi nguồn dữ liệu. Mức P2.
 
+
+## Chờ chính sách từ sale (17/12/2026, anh chốt)
+
+- Đã sửa theo anh chốt: gói Trọn bộ + Mentor và Mentor không giới hạn 3 tháng ghi rõ "hỏi bài, chữa bài ngắn khi gọi video" (`src/js/account.js`); popup tư vấn trong app nói "trung tâm nhắn Zalo" thay vì "gọi lại" (`CONSULT.intro`, `CONSULT.doneText` trong `src/js/data/settings.js`, sửa được ở admin app). Liên hệ ưu tiên Zalo, đồng bộ với web giới thiệu.
+- **Việc tồn:** khi sale gửi chính sách mới (học phí, quyền lợi Mentor, đổi khóa, hoàn phí), rà lại toàn bộ câu chính sách và bảng giá: `PLANS`/`BUNDLES`/`MENTOR_*` trong `account.js`, câu đổi khóa 7 ngày ở trang Thanh toán, cùng web giới thiệu (Học phí, Hỏi đáp, landing v3). Web đã bỏ câu "Hơn 300 học viên đạt mục tiêu IELTS" vì chưa có số đối chiếu; có số thật thì thêm lại qua Quản trị web.
