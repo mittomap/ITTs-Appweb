@@ -56,7 +56,7 @@
      (đồng; 0 = miễn phí; để trống = giữ giá thường. Mặc định để trống: bật Early bird mà quên điền giá thì không thành tặng miễn phí; cả hai ô trống = không có ưu đãi, dải không hiện). Không áp cho gói có Mentor, gia hạn, nâng cấp.
      Trước giờ bắt đầu và sau khi hết giờ thì không hiện, không giảm. Website giới thiệu đọc đúng cấu hình này.
      start: năm-tháng-ngày giờ:phút theo giờ Việt Nam (vd. 2026-12-15 20:00). {gia} = giá Khóa lẻ, {giatb} = giá Trọn bộ, {gio} = số giờ. Sửa trong admin: Bán hàng › Early bird. */
-  A.EARLY = { on: false, start: '', hours: 48, price: '', priceFull: '', label: 'Early bird', title: 'Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ', text: 'Khóa lẻ còn {gia}, Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.', btn: 'Chọn khóa ngay' };
+  A.EARLY = { on: false, start: '', hours: 48, price: '', priceFull: '', label: 'Early bird', title: 'Giá ưu đãi trong {gio} giờ', text: 'Khóa lẻ còn {gia}, Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.', btn: 'Chọn khóa ngay' };
   A.earlyStart = (s) => { const m = String(s || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?$/); return m ? Date.parse(`${m[1]}-${m[2]}-${m[3]}T${String(m[4] || 0).padStart(2, '0')}:${m[5] || '00'}:00+07:00`) : NaN; };
   /* Đọc ô giá Early bird: trống (kể cả chỉ có dấu cách) = null = giữ giá thường; chữ có dấu chấm, phẩy, "đ" (1.990.000đ) lấy phần số */
   A.ebNum = (x) => { if (x == null) return null; if (typeof x === 'number') return isNaN(x) ? null : Math.max(0, Math.round(x)); const d = String(x).replace(/[^\d]/g, ''); return d === '' ? null : +d; };
@@ -99,8 +99,8 @@
   /* Khóa gợi ý ở mục Khóa học khác (trang Khóa học): xếp lên đầu, có nhãn và lý do ngắn. reco = mã khóa cách nhau dấu phẩy (trung tâm tự chọn),
      để trống = các khóa chưa mua nằm sau khóa cao nhất đã có trong lộ trình mỗi kỳ thi (đi cho hết lộ trình). recoMax = tối đa bao nhiêu khóa. */
   A.bestLabel = () => (A.UI_TEXT || {}).bestLabel || 'Nên chọn';
-  /* Dấu gợi ý trên dòng chọn gói: huy hiệu tròn ngôi sao ở góc trên bên phải (giống popup đăng ký trên website); chữ bestLabel thành title và chữ cho trình đọc màn hình */
-  A.bestMark = () => { const l = A.esc(A.bestLabel()); return `<i class="sh-best" title="${l}"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><span class="vh">, ${l}</span></i>`; };
+  /* Dấu gợi ý trên dòng chọn gói (chọn liên quan đến tiền): nhãn viên nhỏ có ngôi sao NẰM TRONG nhãn, cạnh tên gói, đi cùng dòng. Không huy hiệu tròn đè góc dòng (bỏ 17/12/2026, lơ lửng khi rê chuột). Chọn nội dung (tab, bộ lọc) không dùng ngôi sao. docs/10 mục 11 */
+  A.bestMark = () => `<i class="sh-best"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>${A.esc(A.bestLabel())}</i>`;
   A.recoCourses = () => {
     const U = A.UPSELL || {}, C = A.COURSES || [], P = A.PATHS || {}, max = Math.max(0, +U.recoMax || 0);
     if (U.recoOn === false || !max) return [];

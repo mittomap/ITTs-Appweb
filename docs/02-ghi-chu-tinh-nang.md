@@ -555,7 +555,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 
 - **Lý do giảm giá** dưới "Tổng thanh toán" (`whyOff` trong checkout.js, `.co-why`): "Early bird · còn hh:mm:ss" đếm theo giây (dùng `[data-upcd]` có sẵn), "Mã X · giảm Y", hoặc "Mã X · mã không giảm thêm" khi đơn đã 0đ. Điện thoại hiện ở thanh tổng tiền dính dưới (`.co-why-bar`). Dòng "Mã ... −0đ" không hiện nữa. Chữ sửa ở admin › Trải nghiệm học viên › Chữ trên app (`UI_TEXT.whyEarly`, `whyPromo`, `whyPromoNone`).
 - **Danh sách khóa trong Trọn bộ** (`A.bundleInc`, `.co-inc`): nhóm "Cả lộ trình" ở trang thanh toán hiện "Gồm các khóa: A2 · B1 · B2 · Luyện đề" (theo `PATHS`) và "12 tháng, một hạn chung" (`UI_TEXT.bundleInc`, `bundleTerm`).
-- **Dấu gợi ý** (`A.bestMark`): dòng chọn gói ở thanh toán, hộp Mua thêm, gia hạn, Mentor không còn chữ "Nên chọn"; thay bằng huy hiệu tròn 20px ngôi sao trắng trên nền màu nhấn ở góc trên bên phải, chữ `bestLabel` thành title và chữ cho trình đọc màn hình. Nhãn trên thẻ khóa (trang Khóa học) vẫn giữ chữ.
+- **Dấu gợi ý** (`A.bestMark`): dòng chọn gói ở thanh toán, hộp Mua thêm, gia hạn, Mentor có nhãn viên nhỏ "★ `bestLabel`" (mặc định "Nên chọn", admin › Chữ giao diện) cạnh tên gói, ngôi sao nằm trong nhãn. Từ 17/12/2026 bỏ huy hiệu tròn ngôi sao đè góc dòng (lơ lửng khi rê chuột). Dòng đang chọn chỉ đổi nền nhạt, không viền màu.
 - Mã giới thiệu (`A.PROMOS`) giữ nguyên cấu trúc; website băm mã (FNV-1a mã viết hoa) và tính như `A.orderCalc`.
 
 ## Sửa theo audit vòng 2 (15/12/2026)
@@ -578,7 +578,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 
 - `A.CONTACT.facebook2` (facebook.com/thetutorseducation) bên cạnh `facebook` (ieltsthetutors); Hồ sơ › Liên hệ trung tâm hiện 2 dòng Fanpage. Admin › Thông tin trung tâm có 2 ô fanpage.
 - `CONTACT` vào `FILL0` của content.js: bản nháp / bản xuất bản cũ thiếu ô (Zalo, fanpage 2) hoặc để trống thì lấy giá trị đang chạy; hotline ghi kiểu cũ (0907345178, 090 7345178) tự đổi thành 0907 345 178. Admin đọc qua cùng hàm nên ô không còn trống.
-- Chữ tiêu đề và câu kêu gọi chính viết lại theo lối có vần tự nhiên như website, đều sửa trong admin: lời chào Trang chủ (`UI_TEXT.heroTitle` "Hôm nay học gì? Bấm vào là đi", `heroNote`), dòng dưới Khóa học khác (`otherNote` "Học một khóa vừa cần, hay trọn lộ trình cho chắc phần."), nút thẻ Trọn bộ (`bundleBtn` "Học trọn lộ trình"), giỏ trống (`cartEmptyTitle`, `cartEmptyText`), Early bird (`EARLY.title` "Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ", `text`, `btn` "Chọn khóa ngay", cả trong `content-data.js` nên web đọc theo), thẻ nâng cấp (`UPSELL.text`, `textEarly`), lời mời tư vấn (`CONSULT.intro`).
+- Chữ tiêu đề và câu kêu gọi chính viết lại theo lối có vần tự nhiên như website, đều sửa trong admin: lời chào Trang chủ (`UI_TEXT.heroTitle` "Hôm nay học gì? Bấm vào là đi", `heroNote`), dòng dưới Khóa học khác (`otherNote` "Học một khóa vừa cần, hay trọn lộ trình cho chắc phần."), nút thẻ Trọn bộ (`bundleBtn` "Học trọn lộ trình"), giỏ trống (`cartEmptyTitle`, `cartEmptyText`), Early bird (`EARLY.title` "Giá ưu đãi trong {gio} giờ", đổi 17/12/2026 theo giọng văn docs/10 mục 19, `text`, `btn` "Chọn khóa ngay", cả trong `content-data.js` nên web đọc theo), thẻ nâng cấp (`UPSELL.text`, `textEarly`), lời mời tư vấn (`CONSULT.intro`).
 - Xóa thư mục `admin-next/` (bản admin Next.js đã hủy) và tài liệu 07.
 
 ## Sửa theo audit vòng 3 (15/12/2026)

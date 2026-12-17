@@ -109,6 +109,7 @@
 | Loại việc | Đọc |
 |---|---|
 | Mọi việc giao diện (app, admin, Cổng Mentor) | docs/10 (nguyên tắc), docs/09 (cách audit, `float-audit.js`) |
+| Viết, sửa chữ (app, admin, tour, Sổ tay) | docs/10 mục 19 (giọng văn The Tutors) + `docs/giong-van.md` của repo web |
 | Tìm một tính năng đã làm, lý do, file | docs/02 (`grep -n` theo tên tính năng) |
 | Build, test, đẩy, artifact, CI, sự cố trang trắng, `localStorage` | docs/03 (mục 3, 4, 5, 5a, 8, 9) |
 | Tour, mẹo lần đầu; hướng dẫn quản trị; danh hiệu | docs/03 mục 11, 12, 13 |

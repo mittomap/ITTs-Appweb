@@ -100,28 +100,31 @@ Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không 
 - **Được giữ (vì mang nghĩa, không phải để nhấn):**
   - viền đáp án đúng/sai khi chấm;
   - ô nhập báo lỗi;
+  - ô đáp án học viên đang chọn trong bài làm, trò chơi (`.opt.sel`, `.tile.sel`, dạng câu `qt-*`): là thao tác làm bài, giống viền đáp án khi chấm;
   - vòng focus bàn phím.
 - **Còn phải rà (16/12/2026), từng chỗ đổi sang nền nhạt, chấm hoặc nhãn:**
   - app.css:
-    - `.course-card.on`, `.course-card.reco`, `.bundle`
-    - `.fc.on`
     - `.sess.passed`, `.sess.doing`
     - `.l-panel .ses.here`
     - `.price.big` (viền đứt đỏ)
     - `.stk-d.today`
     - `.rl-pass p.rl-hi` (vạch vàng)
-    - `.tt-card.on`, `.cd-step.on`
-    - `.er-opt[aria-pressed]`, `.sh-opt.on`, `.acc-opt:has(:checked)`
     - `.sq.cur`
-    - `.filters button[aria-pressed=true]`, `.ws-chip[aria-pressed]`, `.pg-ctabs`
+    - `.pg-ctabs`
     - `.mq-call`, `.mq-callbar`, `.dlg-mqcall`
-  - admin.css: `.qtr-chip[aria-pressed]` (chip đang chọn viền đỏ, dùng ở nhiều trang admin).
+  - Đã bỏ (17/12/2026, thread Ngôi sao gợi ý): mọi trạng thái "đang chọn" của nút, dòng, chip chỉ còn nền nhạt và màu chữ: `.course-card.on`, `.course-card.reco` (đã có khối chữ `.c-reco`), `.course-card.bundle` (đã có nhãn Tiết kiệm), `.course-card.offer` (viền đứt đỏ; đã có nhãn Ưu đãi riêng và nền nhạt), `.fc.on` (giữ chữ nghĩa nền xanh), `.tt-card.on` (nền xanh nhạt + nhãn Đang đeo), `.cd-step.on`, `.er-opt[aria-pressed]`, `.sh-opt.on`, `.sh-opt.hero`, `.acc-opt:has(:checked)`, `.filters button[aria-pressed=true]`, `.filters a.gb-tab`, `.sections button[aria-pressed]`, `.er-s[aria-pressed]`, `.vt-plus.on`, `.ws-chip[aria-pressed]`; admin.css `.qtr-chip[aria-pressed]`, đáp án đúng đang chọn trong trình soạn `.qtr-opts … :checked>.qtr-in`; web: `.sh-seg` đang chọn, `.sh-opt.on`, `.lp-tiles .tile[aria-checked]`, `.demo-tabs` đang chọn.
   - Đã bỏ (16/12/2026):
     - thẻ hồ sơ và thẻ ghi chú ở Điều hành buổi;
     - dòng Hôm nay đang chọn;
     - `.ws-nudge` (vạch đỏ bên trái);
     - thẻ phòng Mentor, `.mhw`, `.mq-ans`, `.mq-ctx`;
     - `.mp-hero`, `.mp-day.today`, `.mqh-held` (thread Hàng chờ).
+
+### Đánh dấu lựa chọn gợi ý (anh chốt 17/12/2026)
+- **Chọn gói, giá (liên quan đến tiền):** gói thanh toán, gia hạn, Mua thêm, Mentor; khóa gợi ý mua tiếp (khối `.c-reco`, dùng icon `sparkle`); Học phí, thẻ khóa "Nên chọn" (`mainTag`) và popup đăng ký trên web. Lựa chọn được gợi ý có **ngôi sao nhỏ nằm trong nhãn**, đi cùng chữ: nhãn viên "★ Nên chọn" cạnh tên gói, hoặc dòng chữ nhỏ "★ Gợi ý" trong nút. Chữ sửa được trong admin.
+- **Chọn nội dung (tab, bộ lọc, chip, chủ đề, dạng bài, bé):** không dùng ngôi sao. Nếu cần gợi ý thì dùng nhãn chữ, hoặc không đánh dấu.
+- **Không** đặt huy hiệu tròn, ngôi sao, chấm đè lên mép hay góc nút/thẻ: thẻ có hiệu ứng rê chuột (nhấc lên, đổ bóng) làm huy hiệu trông lơ lửng, lại dễ bị cắt. Không viền màu cho lựa chọn gợi ý.
+- Code: app `A.bestMark` (`src/js/account.js`, kiểu `.sh-best`), khối `.c-reco` trên thẻ khóa; web `small.reco` trong popup đăng ký (`scripts/render.js`, chữ `leadPop.kindFullTag`), nhãn `.tag.ac` có sao ở thẻ Học phí.
 
 ## 12. Màn gọi video (Mentor và học viên, anh chọn phương án 2 ngày 16/12/2026)
 - Khung video không để nền đen tuyền. Nền xám than (`#2A2D36` → `#1E2028`) có quầng sáng nhẹ theo màu bé đang chọn (`--bac`).
@@ -192,3 +195,16 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 - **Đúng với từng loại học viên:** số chỉ tính cho VSTEP (tỷ lệ đậu) thì học viên không có VSTEP không thấy ô đó; khóa lấy theo khóa đã mua thật (`A.myCourse`), không mặc định VSTEP B1.
 - **Tiêu đề mục là chữ phụ nhỏ** (`.mqp-h`), một đường kẻ giữa các mục; không dùng tam giác `details` mặc định cho mọi mục, chỉ mục dài (Lượt trước) mới thu gọn được.
 - **Thanh tiến độ khóa một màu trung tính.** Màu xanh / vàng / cam theo mức chỉ dùng cho tỷ lệ đúng (dạng câu), không dùng cho tiến độ (46% tiến độ không phải điểm kém).
+
+## 19. Giọng văn The Tutors (17/12/2026, anh gửi skill giọng văn thương hiệu)
+
+Áp cho mọi chữ người đọc thấy: app học, admin app, Cổng Mentor, tour, Sổ tay, web giới thiệu. Bản đầy đủ có bảng ví dụ trước/sau: `docs/giong-van.md` của **repo web** (hai bản giữ cùng ý). Skill gốc viết cho blog IELTS: `/mnt/project-files/skills/ielts-the-tutors-voice/SKILL.md`; app, web chỉ lấy tinh thần, không đưa nội dung IELTS vào.
+
+- **Tên thương hiệu của app, web là "The Tutors"**, không dùng "IELTS The Tutors" làm tên thương hiệu. Ngoại lệ cố ý, giữ nguyên: câu nói về nguồn gốc nội dung, trung tâm đứng sau app ("đội ngũ giáo viên IELTS The Tutors biên soạn", khối Uy tín trung tâm), tên fanpage, đường link có chữ `ielts`. Không chắc thì để nguyên và hỏi anh.
+- **Trả lời trước, điều kiện đặt ngay cạnh.** Câu đầu của thông báo, trang trống, hỏi đáp nói thẳng chuyện gì đang xảy ra và người đọc làm gì tiếp.
+- **Tiếng Việt tự nhiên:** "chọn khóa", "làm lại", "nghe lại"; không "thực hiện việc", "tiến hành".
+- **Có chừng mực:** không hứa chắc kết quả ("chắc chắn đậu", "về đích", "lần sau chắc chắn đúng"); ước tính luôn ghi là để tham khảo. Không lên lớp ("phần còn lại là sự chăm chỉ của bạn"), không gắn nhãn người học.
+- **Không thúc ép khi bán:** bỏ "nhanh tay kẻo lỡ", "đừng bỏ lỡ", "thần tốc", "bứt phá", "hoàn toàn miễn phí". Ưu đãi nói rõ giá, hạn, điều kiện là đủ.
+- **Xưng hô:** nói với học viên luôn là "bạn". Các bé xưng "mình" hoặc tên bé, giọng vui (nha, nè) vì là lời nhân vật, nhưng vẫn không hứa chắc. Chữ học viên thấy ở Hỏi Mentor gọi người trực là **"Mentor"** (có thể là thầy hoặc cô); "Thầy/Cô" chỉ ở chỗ có cài đặt cách gọi từng Mentor (câu gọi ghi âm, tên hiển thị). Câu mẫu học viên tự viết gửi Mentor giữ giọng học viên ("em").
+- **Đợt 17/12 đã đổi (app):** Early bird `EARLY.title` "Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ" → "Giá ưu đãi trong {gio} giờ" (cả `content-data.js`); 7 dòng chữ phòng Mentor trong `MENTOR_ROOM` (`rPause`, `rEtaPause`, `tPauseM`, `backText` và mô tả ô) từ "Thầy" sang "Mentor"; câu bé Đào "Lần sau chắc chắn đúng" → "Làm lại lần nữa là nhớ". Phần lớn chữ app (tour, Sổ tay, trang học, thanh toán) đã đúng giọng, giữ nguyên.
+- **Khi audit:** tìm các cụm trên và "IELTS The Tutors" trong app, admin, Cổng Mentor, tour, Sổ tay, web; đọc riêng tiêu đề và câu đầu từng trang.

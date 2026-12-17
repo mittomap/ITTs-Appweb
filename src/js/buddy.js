@@ -98,7 +98,7 @@
         think: ['Bình tĩnh nha, Đào tin bạn làm được mà.', 'Từ từ đọc kỹ nhé, không cần vội đâu.', 'Câu này bạn học rồi đó, nhớ lại xíu nha.', 'Cố lên, Đào ở đây cổ vũ bạn nè.', 'Làm sai cũng không sao, cứ thử nhé.'],
         ok: ['Đúng rồi, cho bạn một bông hoa!', 'Giỏi quá đi, Đào thương ghê!', 'Bạn làm Đào vui cả ngày luôn.', 'Chuẩn rồi nè, tuyệt vời!', 'Đúng rồi, bạn tiến bộ quá trời!'],
         combo: ['Combo x{n}! Đào muốn xỉu vì bạn giỏi quá', 'Combo x{n}! Bạn là ngôi sao sáng nhất lớp luôn!'],
-        no: ['Không sao đâu, mình cùng xem lại nha', 'Sai một chút thôi, đừng buồn nhé', 'Tiếc ghê, suýt nữa là đúng rồi', 'Không sao, sai mới nhớ lâu nè', 'Lần sau chắc chắn đúng, Đào tin bạn'],
+        no: ['Không sao đâu, mình cùng xem lại nha', 'Sai một chút thôi, đừng buồn nhé', 'Tiếc ghê, suýt nữa là đúng rồi', 'Không sao, sai mới nhớ lâu nè', 'Làm lại lần nữa là nhớ, Đào tin bạn'],
         tease: ['Sai là để học, bạn đang làm rất tốt rồi.', 'Đọc lại giải thích nha, lần sau là nhớ liền.', 'Mỗi lỗi sai là một bước tiến đó bạn.', 'Hít thở sâu, mình làm câu tiếp nhé.', 'Đào vẫn tin bạn nhiều lắm.'],
         cry: ['Hết tim rồi, nghỉ một xíu uống nước nha. Hồi tim rồi mình làm tiếp, Đào vẫn ở đây với bạn.'],
         win: ['Bạn giỏi quá, Đào tặng bạn cả vườn hoa luôn!', 'Hoàn thành rồi nè, Đào tự hào về bạn lắm!'],
