@@ -359,3 +359,5 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - Hành động chung cho cả lộ trình (Trọn bộ) đặt ở chân khối, nền nhạt màu nhấn, là điểm nhấn duy nhất của khối.
 - Trước khi gửi phác thảo giao diện mới: đưa 2–3 phương án chụp thật, có người duyệt độc lập chấm, rồi mới gửi anh chọn.
 
+
+- **Bổ sung (17/12/2026 chiều):** khi bày nhiều con đường tới cùng một đầu ra, mỗi đường phải nói *khác nhau ở đâu* bằng cùng một kiểu dòng (Cách học: có học nền không, tự học, thi thử, chấm bài; số tuần; giá), đặt cùng chỗ trong mọi thẻ; không mời đường đi qua khóa thấp hơn chỗ học viên đã tới, không mời Trọn bộ khi phần còn lại chỉ một khóa.

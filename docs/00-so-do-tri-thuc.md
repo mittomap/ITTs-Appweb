@@ -87,7 +87,7 @@
 | `A.COURSES`, `A.MAIN_COURSE` (= `vstep-b1`), `VSTEP_FORMAT`, `APTIS_FORMAT` | `courses.js` |
 | Nội dung buổi khóa chính `A.VSTEP_SESSIONS` (vstep-b1) | `vstep.js` + `sessions-vstep-b1.js` |
 | Nội dung buổi khóa phụ `A.COURSE_SESSIONS[<mã>]` (tải sau ở bản đóng gói) | `sessions-vstep-{a2,b2,ld}.js`, `sessions-aptis-{a2,b1,b1ft,b2}.js` |
-| Lộ trình buổi `A.SYLLABUS`, lộ trình khóa `A.PATHS`, sơ đồ lộ trình trang Khóa học `A.COURSE_MAP` (thứ tự tab, khóa sắp có; khóa đi nhanh = trường `altOf` của khóa) | `roadmap.js`, `syllabus-aptis.js`; vẽ ở `A.courseMap` trong `views/pages.js` |
+| Lộ trình buổi `A.SYLLABUS`, lộ trình khóa `A.PATHS`, sơ đồ lộ trình trang Khóa học `A.COURSE_MAP` (kiểu tab kỳ thi A/D/E/F + thanh xem thử `review`, thứ tự tab, khóa sắp có; khóa đi nhanh = trường `altOf`, cách học `way`, ảnh nhỏ `thumb` / `A.courseThumb` ở courses.js; vẽ ở pages.js `mapA/mapD/mapE/mapF`) | `roadmap.js`, `syllabus-aptis.js`; vẽ ở `A.courseMap` trong `views/pages.js` |
 | Đề luyện `A.PRACTICE` | `practice.js`, `practice2.js`, `extra.js`, `practice-aptis.js` |
 | Đề thi thử `A.MOCKS` | `mock1.js` … `mock5.js`, `mock-aptis.js` |
 | Từ vựng | `vtopics.js` (Topic), `extra.js` (`VOCAB_TOPICS`), `wordpics.js` (hình flashcard) |

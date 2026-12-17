@@ -60,6 +60,7 @@ function findAt(spec) {
       if (sh.ls) { await p.goto(BASE + sh.app); await p.evaluate((o) => Object.entries(o).forEach(([a, b]) => localStorage.setItem(a, b)), sh.ls); }
       await p.goto(BASE + sh.app + (sh.query || '') + (sh.route || '')); await p.waitForTimeout(1300);
       await p.evaluate(() => document.querySelectorAll('[data-t="hide"]').forEach((x) => x.offsetParent && x.click())); await p.waitForTimeout(250);
+      await p.addStyleTag({ content: ".cm-pick{display:none!important}" }); /* thanh "Xem thử kiểu" trang Khóa học là công cụ duyệt tạm của anh, học viên không thấy theo ý đồ: không đưa vào Sổ tay */
       for (const c of [].concat(sh.click || [])) { try { await p.locator(c).first().click({ timeout: 4000 }); } catch (e) { console.log(`  [${pg.id}] không bấm được ${c}`); } await p.waitForTimeout(800); }
       if (sh.scroll) { await p.evaluate(([f, s]) => { const el = new Function('return ' + f)()(s) || document.querySelector(/^[\w-]+$/.test(s) ? `[data-tour-at="${s}"]` : s.replace(/^css:/, '')); if (el) { el.scrollIntoView({ block: 'start' }); scrollBy(0, -90); } }, [findAt.toString(), sh.scroll]); await p.waitForTimeout(300); }
       /* Mục menu admin nằm trong nhóm đang đóng thì mở nhóm (A.admReveal); nằm dưới khung nhìn thì cuộn menu tới mục đó */
