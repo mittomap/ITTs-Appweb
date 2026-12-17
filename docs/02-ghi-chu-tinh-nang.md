@@ -833,3 +833,9 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **File:** `src/js/util.js` (`A.pager`, `pagerGo`, `pagerTop`, `pagerSet`, `pagerReset`, icon `prev`), `src/css/app.css` (`.pgr*`), `src/js/app.js` (bắt nút `data-pgr`, về trang 1 khi đổi trang), `src/admin/admin.js`, `src/js/views/{pages,checkout,wbook,tools,mentor}.js`, `src/js/data/settings.js`, `src/js/content.js` (bản nháp cũ thiếu khóa `DISPLAY`, `UI_TEXT` mới thì tự điền mặc định).
 - **Người duyệt độc lập bắt được:** nút chạy tour admin dùng sẵn `data-pg` (đã đổi thuộc tính thanh chia trang sang `data-pgr`), mất câu trả lời gõ dở khi chuyển trang, thêm mục khi đang lọc không thấy mục mới, hàng chờ trôi dòng khi tự làm mới, trang giữ suốt phiên, số mỗi trang code cứng ở Cổng Mentor, hai số tổng trùng, nhãn trình đọc màn hình.
 
+## Ghi rõ giá khóa lẻ trả một lần (17/12/2026, anh duyệt)
+- Thẻ khóa chưa mua: "490.000đ / khóa · học trong 6 tháng", dòng dưới "hoặc 790.000đ nếu học trong 12 tháng" (trước là "/ 6 tháng", dễ hiểu là trả theo kỳ). Thẻ Trọn bộ: "/ cả lộ trình · học trong 12 tháng". Thẻ nâng cấp: giá đã trừ kèm "trả thêm để lên cả lộ trình".
+- Trang thanh toán: dòng phụ gói khóa lẻ, Mentor 3 tháng đổi "81.700đ/tháng" thành "trả một lần, tương đương 81.700đ mỗi tháng học" (mặc định trong `account.js`; nếu admin › Bảng giá đã lưu chữ cũ thì sửa ở đó).
+- Sửa chữ: admin app › Chữ giao diện (`UI_TEXT.priceLe`, `priceLeOr`, `priceGoi`, `priceUp`, `{thang}`). Code: `src/js/views/pages.js` (`A.perLe`, `A.perGoi`). Web giới thiệu sửa cùng lúc (Quản trị web › Học phí, `leUnit`, `fullUnit`). Nguyên tắc: docs/10 mục 19.
+- Chuyên gia trình bày giá và người duyệt độc lập góp ý: bỏ "/ gói" (đổi "/ cả lộ trình"), đổi "/tháng" quy đổi thành "tương đương … mỗi tháng học", thẻ nâng cấp ghi "trả thêm", sửa dòng phụ ở trang thanh toán.
+

@@ -131,12 +131,16 @@
   A.levelBadge = lvl;
   /* Thẻ khóa: bìa (tranh, không chữ) + tên khóa (kỳ thi và trình độ chỉ ghi một lần ở đây) + trạng thái, khóa đã sở hữu có tiến độ */
   /* Giá khóa chưa mua: gói ngắn nhất làm giá chính, gói dài ghi bên dưới */
+  /* Chữ nhỏ sau giá (16/12 anh duyệt): ghi rõ giá trả một lần cho một khóa / một gói, {thang} là thời hạn học, tránh hiểu nhầm "/ 6 tháng" là trả theo kỳ. Sửa ở admin › Chữ giao diện */
+  const perTx = (k, d, m) => String((A.UI_TEXT || {})[k] || d).replace(/\{thang\}/g, m);
+  A.perLe = (m) => perTx('priceLe', '/ khóa · học trong {thang} tháng', m);
+  A.perGoi = (m) => perTx('priceGoi', '/ cả lộ trình · học trong {thang} tháng', m);
   A.planPrice = (c) => { const P = A.coursePlans(); if (!P.length) return '';
     /* Dòng nhắc Trọn bộ: khóa này còn có trong Trọn bộ cả lộ trình kỳ thi (giá đã trừ phần học viên đã trả nếu là nâng cấp) */
     const B = c && A.bundlePlans().find((p) => !p.mentorMonths), Q = B && A.pathOf(c.exam).length > 1 && A.bundleQuote(B, c.exam);
     const tb = Q && !Q.has ? `<div class="pr-old pr-tb">${Q.from.length ? 'Nâng lên' : 'hoặc'} Trọn bộ ${Q.path.length} khóa ${esc(c.exam)}: ${A.money(Q.price)}</div>` : '';
-    const it0 = c && A.account && A.account().items.find((x) => x.cid === c.id), EP = A.earlyPrice(P[0], !!(it0 && (it0.left > 0 || it0.bundle))); /* cùng quy tắc với A.orderCalc: khóa lẻ hết hạn được giá Early bird, gia hạn khóa còn hạn / Trọn bộ giữ giá thường */ if (EP != null) { const E = A.early(); return `<b><s>${A.money(P[0].price)}</s>${A.money(EP)}<span class="pr-per"> / ${P[0].months} tháng</span></b><div class="pr-old pr-offer">${icon.sparkle(13)} ${esc(E.label)}: Khóa lẻ ${A.money(EP)}</div>${tb}${A.upCountdown(E.end)}`; }
-    const [a, ...r] = P; return `<b>${A.money(a.price)}<span class="pr-per"> / ${a.months} tháng</span></b>${r.length ? `<div class="pr-old">${r.map((p) => 'hoặc ' + A.money(p.price) + ' / ' + p.months + ' tháng').join(' · ')}</div>` : ''}${tb}`; };
+    const it0 = c && A.account && A.account().items.find((x) => x.cid === c.id), EP = A.earlyPrice(P[0], !!(it0 && (it0.left > 0 || it0.bundle))); /* cùng quy tắc với A.orderCalc: khóa lẻ hết hạn được giá Early bird, gia hạn khóa còn hạn / Trọn bộ giữ giá thường */ if (EP != null) { const E = A.early(); return `<b><s>${A.money(P[0].price)}</s>${A.money(EP)}<span class="pr-per"> ${esc(A.perLe(P[0].months))}</span></b><div class="pr-old pr-offer">${icon.sparkle(13)} ${esc(E.label)}: Khóa lẻ ${A.money(EP)}</div>${tb}${A.upCountdown(E.end)}`; }
+    const [a, ...r] = P; return `<b>${A.money(a.price)}<span class="pr-per"> ${esc(A.perLe(a.months))}</span></b>${r.length ? `<div class="pr-old">${r.map((p) => esc(String((A.UI_TEXT || {}).priceLeOr || 'hoặc {gia} nếu học trong {thang} tháng').replace(/\{gia\}/g, A.money(p.price)).replace(/\{thang\}/g, p.months))).join(' · ')}</div>` : ''}${tb}`; };
   /* Thời lượng một buổi tự học: trung bình thời lượng các buổi đã soạn của khóa, chưa có thì 45 phút (mức chuẩn của một buổi handout) */
   A.lessonMins = (c) => { const id = c && typeof c === 'object' ? c.id : c; /* nhận cả mã khóa (website đồng bộ gọi bằng mã) */ const L = (A.sessionsOf ? A.sessionsOf(id) : []).filter((s) => s.mins); return L.length ? Math.round(L.reduce((t, s) => t + s.mins, 0) / L.length / 5) * 5 : 45; };
   A.courseCard = (c, detail, reco) => {
@@ -181,7 +185,7 @@
       <div class="c-head"><h3>${esc(U.name)}</h3><span class="tag t-red">${Q.path.length} khóa</span></div>
       ${R ? `<p class="c-offer-why" data-tour-at="reco"><b>${esc((A.UPSELL || {}).recoLabel || 'Gợi ý cho bạn')}:</b> ${esc(R.why || '')}</p>` : ''}
       <p>${esc(U.text)}</p>${A.upCountdown(Q.early ? A.early().end : U.end)}
-      <div class="price"><div class="pr-l"><b>${Q.price < Q.full ? `<s>${A.money(Q.full)}</s>` : ''}${A.money(Q.price)}<span class="pr-per"> / ${U.plan.months} tháng</span></b><small class="muted">${Q.early ? esc(String((A.UI_TEXT || {}).upEarlyCard || '{label}: nâng cấp cùng giá người mới, không cần trừ tiền đã trả').replace('{label}', A.early().label)) : (Q.credit ? 'Đã trừ ' + A.money(Q.credit) + ' bạn trả cho ' + esc(Q.from.map((x) => x.short).join(', ')) : '') + (U.off ? ' · ưu đãi thêm ' + A.money(U.off) : '')}</small></div><span class="btn b-r btn-sm" role="button" data-checkout="${c.id}" data-plan="${esc(U.plan.id)}">${esc(U.btn)}</span></div></a>`;
+      <div class="price"><div class="pr-l"><b>${Q.price < Q.full ? `<s>${A.money(Q.full)}</s>` : ''}${A.money(Q.price)}<span class="pr-per"> ${esc(perTx('priceUp', 'trả thêm để lên cả lộ trình', U.plan.months))}</span></b><small class="muted">${Q.early ? esc(String((A.UI_TEXT || {}).upEarlyCard || '{label}: nâng cấp cùng giá người mới, không cần trừ tiền đã trả').replace('{label}', A.early().label)) : (Q.credit ? 'Đã trừ ' + A.money(Q.credit) + ' bạn trả cho ' + esc(Q.from.map((x) => x.short).join(', ')) : '') + (U.off ? ' · ưu đãi thêm ' + A.money(U.off) : '')}</small></div><span class="btn b-r btn-sm" role="button" data-checkout="${c.id}" data-plan="${esc(U.plan.id)}">${esc(U.btn)}</span></div></a>`;
   };
   /* Thẻ Trọn bộ của một kỳ thi (trang Khóa học, đầu mục Khóa học khác) cho kỳ thi học viên chưa có khóa nào: cả lộ trình một giá, một hạn chung */
   A.bundleCard = (exam) => {
@@ -192,7 +196,7 @@
       <div class="c-head"><h3>${esc(A.planName(B, exam))}</h3>${save > 0 ? `<span class="tag t-red">Tiết kiệm ${A.money(save)}</span>` : ''}</div>
       <div class="c-tb">${L.map((k) => lvl(k)).join('')}</div>
       <p>${esc(A.planText(B.sub, exam))}</p>
-      <div class="price"><div class="pr-l"><b>${E ? `<s>${A.money(B.price)}</s>${A.money(EP)}` : A.money(B.price)}<span class="pr-per"> / ${B.months} tháng</span></b>${M ? `<div class="pr-old">hoặc ${A.money(A.earlyPrice(M) != null ? A.earlyPrice(M) : M.price)} kèm Mentor ${M.mentorMonths} tháng</div>` : ''}${E ? A.upCountdown(E.end) : ''}</div><span class="pr-acts"><span class="btn b-r btn-sm" role="button" data-checkout="${path[0]}" data-plan="${esc(B.id)}">${esc((A.UI_TEXT || {}).bundleBtn || 'Mua Trọn bộ')}</span></span></div></a>`;
+      <div class="price"><div class="pr-l"><b>${E ? `<s>${A.money(B.price)}</s>${A.money(EP)}` : A.money(B.price)}<span class="pr-per"> ${esc(A.perGoi(B.months))}</span></b>${M ? `<div class="pr-old">hoặc ${A.money(A.earlyPrice(M) != null ? A.earlyPrice(M) : M.price)} kèm Mentor ${M.mentorMonths} tháng</div>` : ''}${E ? A.upCountdown(E.end) : ''}</div><span class="pr-acts"><span class="btn b-r btn-sm" role="button" data-checkout="${path[0]}" data-plan="${esc(B.id)}">${esc((A.UI_TEXT || {}).bundleBtn || 'Mua Trọn bộ')}</span></span></div></a>`;
   };
 
 

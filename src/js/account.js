@@ -15,8 +15,8 @@
      Đã có khóa lẻ còn hạn mà mua Trọn bộ cùng kỳ thi = nâng cấp: trả giá Trọn bộ trừ số đã trả cho các khóa đó (A.bundleQuote).
      Tên, mô tả có thể dùng {kythi} (VSTEP / APTIS) và {n} (số khóa trong lộ trình). Sửa trong admin: Bán hàng › Bảng giá › thẻ Gói khóa học. */
   A.APP_PLANS = [
-    { id: 'pkg01', name: 'Khóa lẻ 6 tháng', sub: '1 khóa · 81.700đ/tháng', price: 490000, months: 6 },
-    { id: 'pkg02', name: 'Khóa lẻ 12 tháng', sub: '1 khóa · 65.800đ/tháng · tiết kiệm 190.000đ', price: 790000, months: 12 },
+    { id: 'pkg01', name: 'Khóa lẻ 6 tháng', sub: '1 khóa · trả một lần, tương đương 81.700đ mỗi tháng học', price: 490000, months: 6 },
+    { id: 'pkg02', name: 'Khóa lẻ 12 tháng', sub: '1 khóa · trả một lần, tương đương 65.800đ mỗi tháng học · tiết kiệm 190.000đ', price: 790000, months: 12 },
     { id: 'full', name: 'Trọn bộ {kythi}', sub: 'Cả {n} khóa {kythi}, một hạn chung · tặng 1 buổi Mentor định hướng và 1 module tự chọn', price: 1290000, months: 12, bundle: true, giftMentor: 1, giftModule: 1, best: true },
     { id: 'fullm', name: 'Trọn bộ {kythi} + Mentor 3 tháng', sub: 'Trọn bộ {n} khóa kèm Mentor không giới hạn 3 tháng, bắt đầu khi bạn cần', price: 1990000, months: 12, bundle: true, mentorMonths: 3, giftMentor: 1, giftModule: 1 }
   ];
@@ -203,7 +203,7 @@
   /* Mentor không giới hạn theo tháng: hỏi bài và chữa bài ngắn qua hàng chờ Zoom trong app, không giới hạn số lượt (chấm full đề Viết, Nói là gói Chấm Mock test). Mua riêng thì tính từ ngày mua */
   A.MENTOR_MONTHLY = [
     { id: 'mu1', name: 'Không giới hạn 1 tháng', sub: 'Hỏi bài, chữa bài ngắn khi gọi video với Mentor trong giờ Mentor sẵn sàng, không giới hạn số lượt', price: 500000 },
-    { id: 'mu3', name: 'Không giới hạn 3 tháng', sub: '450.000đ/tháng · tiết kiệm 150.000đ · không giới hạn số lượt gặp Mentor', price: 1350000, best: true }
+    { id: 'mu3', name: 'Không giới hạn 3 tháng', sub: 'Trả một lần, tương đương 450.000đ mỗi tháng · tiết kiệm 150.000đ · không giới hạn số lượt gặp Mentor', price: 1350000, best: true }
   ];
   /* Hạn dùng buổi Mentor (tháng, sửa trong admin › Khung giờ & phòng Mentor: validMonths) */
   Object.defineProperty(A, 'MENTOR_VALID', { get: () => Math.max(1, +(A.MENTOR_ROOM || {}).validMonths || 6), configurable: true });
