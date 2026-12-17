@@ -3174,3 +3174,43 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .rs-pick p{margin:0;font-size:13px}
 .rs-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.rs-btns .btn{justify-content:center;white-space:normal}
 @media (max-width:420px){.rs-btns{grid-template-columns:1fr}}
+/* Trang Khóa học chia tab (17/12/2026): Đã sở hữu / VSTEP / APTIS; tab kỳ thi là sơ đồ lộ trình một khối (A.courseMap, phương án A anh chọn).
+   Máy tính: các khóa là cột trên một đường ray ngang, khóa cấp tốc treo dưới khóa nó thay, Trọn bộ ở chân khối. Điện thoại: chạy dọc.
+   Không viền màu: chấm màu, nền nhạt, nhãn chữ (docs/10). */
+.cm-tabs{margin-bottom:4px}
+.cm{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding:20px 8px 8px}
+.cm::before{content:"";position:absolute;top:35px;left:40px;right:calc((100% - 16px) / var(--n) - 24px);height:2px;background:var(--line2)}
+.cm-col{grid-row:1;grid-column:var(--c);display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0 16px 14px;text-decoration:none;color:inherit;border-radius:12px;min-width:0}
+.cm-dot{flex:none;position:relative;z-index:1;width:32px;height:32px;margin-bottom:10px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:0 0 0 2px var(--line2);font-weight:700;font-size:14px;color:var(--ink)}
+.cm-dot.own{background:var(--grnT);box-shadow:none;color:var(--grnI)}
+.cm-k{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.03em;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.cm-fk{color:var(--redI)}
+.cm-reco{display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border-radius:999px;background:var(--acT);color:var(--acI);letter-spacing:0}
+.cm-n{font-size:17px;color:var(--ink);line-height:1.25}
+.cm-m{font-size:13px;color:var(--mute)}
+.cm-o{font-size:14px;font-weight:700;color:var(--ink2)}
+.cm-s{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:auto;padding-top:12px;font-size:14px;color:var(--mute)}
+.cm-s .pr-acts{display:flex;gap:6px}
+.cm-price{font-weight:700;color:var(--ink)}
+.cm-own{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--grnI)}
+.cm-own i{width:8px;height:8px;border-radius:50%;background:var(--grn)}
+.cm-own.exp{color:var(--bad)}.cm-own.exp i{background:var(--bad)}
+.cm-fast{grid-row:2;grid-column:var(--c);margin:4px 4px 8px;padding:12px;border-radius:12px;background:var(--soft2);text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:4px;min-width:0}
+.cm-fast.soon{background:transparent;border:1.5px dashed var(--line2)}
+.cm-tip{grid-row:2;grid-column:1;margin:4px 4px 8px;padding:12px;display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--mute)}
+.cm-tip svg{flex:none;margin-top:2px}
+.cm-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:8px 4px 4px;padding:14px 16px;border-radius:12px;background:var(--acT)}
+.cm-foot>div:first-child{display:flex;flex-direction:column;gap:2px}.cm-foot .cm-k{color:var(--acI)}
+.cm-fp{display:flex;align-items:center;gap:14px}.cm-fp b{font-size:18px;white-space:nowrap}.cm-fp s{font-size:14px;font-weight:500;color:var(--mute)}
+@media (hover:hover){.cm-col:hover{background:var(--soft2)}.cm-fast:not(.soon):hover{background:var(--soft)}}
+@media (max-width:860px){
+  .cm{grid-template-columns:1fr;padding:8px}
+  .cm::before{display:none}
+  .cm-tip{grid-row:auto;grid-column:auto;order:-1;margin:4px 4px 4px}
+  .cm-col,.cm-fast{grid-row:auto;grid-column:auto}
+  .cm-col{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;padding:12px}
+  .cm-col>*:not(.cm-dot){grid-column:2}.cm-col .cm-dot{grid-row:1/span 5;margin:0}
+  .cm-col::after{content:"";position:absolute;left:27px;top:46px;bottom:-14px;width:2px;background:var(--line2)}
+  .cm-fast{margin:0 0 8px 44px}
+  .cm-foot{margin:8px 0 0}.cm-fp{width:100%;justify-content:space-between;flex-wrap:wrap;gap:10px}.cm-fp .btn{margin-left:auto}
+}

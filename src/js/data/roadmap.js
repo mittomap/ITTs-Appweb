@@ -80,4 +80,12 @@
   /* Buổi 3 trở đi của khóa B1 lấy theo lộ trình thật, đang cập nhật bài tự học */
   A.VSTEP_UPCOMING = A.SYLLABUS['vstep-b1'].slice(A.VSTEP_SESSIONS.length).map((x) => ({ no: x[0], title: x[1], focus: x[2] }));
   A.PATHS = { VSTEP: ['vstep-a2', 'vstep-b1', 'vstep-b2'] /* lộ trình theo Sheet sale 17/12/2026; B1 Cấp tốc là đường nhanh thay cho B1, bán khóa lẻ, không nằm trong lộ trình (Trọn bộ có gồm khóa này không: chờ anh) */, APTIS: ['aptis-a2', 'aptis-b1', 'aptis-b1ft', 'aptis-b2'] };
+  /* Sơ đồ lộ trình ở trang Khóa học (tab VSTEP, APTIS; anh 17/12/2026). Khóa đi nhanh khai ở trường altOf của khóa (A.COURSES).
+     examOrder: thứ tự tab kỳ thi (kỳ thi học viên đã có khóa luôn lên trước); startTip: lời khuyên chọn đường dưới Khóa 1 (để trống = ẩn);
+     soon: khóa chưa có trên app, hiện "Sắp có" ở làn đi nhanh dưới khóa altOf (on: false = ẩn). Sửa ở admin › Thông tin kỳ thi › Sơ đồ lộ trình */
+  A.COURSE_MAP = {
+    examOrder: 'VSTEP, APTIS', /* VSTEP trước: phổ biến hơn ở đại học trong nước (Tuổi Trẻ 25/5/2024, VOH), chưa có số thí sinh chính thức */
+    startTip: 'Chưa vững A2 hoặc mất gốc: bắt đầu từ Khóa 1. Đã có nền và cần chứng chỉ sớm: chọn khóa ở mục Hoặc đi nhanh.',
+    soon: [{ on: true, exam: 'VSTEP', altOf: 'vstep-b2', title: 'VSTEP B2 Cấp tốc', level: 'B1 → B2', note: 'Đang xây dựng', text: 'Khóa rút gọn lên B2 cho người đã có B1. Trung tâm đang soạn, mở đăng ký khi xong.' }]
+  };
 })(window.App);

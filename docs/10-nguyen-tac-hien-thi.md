@@ -349,3 +349,13 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - Tự đóng một thứ người dùng không mở (phòng tự mở) thì báo một dòng vì sao, và nói khi nào nó tự mở lại.
 - Màn chờ tải phải giống màn sắp tới (đã đăng nhập thì là khung cổng có vòng quay), không chớp một thẻ khác rồi mới đổi. Mọi đồng hồ cùng một lượt lấy chung một mốc máy chủ và cùng cách làm tròn; không đếm trước rồi sửa lùi.
 - Nút của phần nhúng bên thứ ba (Zoom) mở popup mà khung app che mất, hoặc có thể lộ thông tin phòng: ẩn đi, không để người dùng bấm vào chỗ hỏng.
+
+## 31. Lộ trình nhiều bước vẽ thành một khối liền, không xếp thẻ to rời nhau (17/12/2026, anh: phác thảo đầu "xấu quá, rời rạc, lủng củng")
+
+- Nội dung có thứ tự (lộ trình khóa, các bước) đặt trong **một khối**: các mục nối bằng một đường (ray ngang trên máy tính, dọc trên điện thoại), mỗi mục gọn vài dòng chữ cùng nhịp (nhãn nhỏ · tên · số liệu · đầu ra · hành động). Không ghép thẻ khóa đầy đủ (bìa, mô tả dài) vào sơ đồ: thẻ to làm đứt mạch đọc.
+- Nhánh phụ (đường nhanh, phương án thay thế) treo **ngay dưới** mục nó thay, có nhãn chữ nói rõ quan hệ ("Hoặc đi nhanh"); không đặt thành hàng riêng xa mục chính.
+- Trạng thái trên đường: chấm số khi chưa có, chấm nền xanh nhạt khi đã có, dấu tích chỉ khi đã xong 100% (dấu tích cho khóa mới học 12% dễ hiểu nhầm là đã xong). Hết hạn: chấm và chữ đỏ, nút Gia hạn.
+- Không mời mua thứ người dùng không cần nữa (đã có khóa mà khóa cấp tốc thay thế), lời khuyên "bắt đầu từ đâu" chỉ cho người chưa có gì trong lộ trình đó; nhãn Gợi ý chỉ một chỗ trong khối.
+- Hành động chung cho cả lộ trình (Trọn bộ) đặt ở chân khối, nền nhạt màu nhấn, là điểm nhấn duy nhất của khối.
+- Trước khi gửi phác thảo giao diện mới: đưa 2–3 phương án chụp thật, có người duyệt độc lập chấm, rồi mới gửi anh chọn.
+

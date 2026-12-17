@@ -36,11 +36,14 @@
     admin: { name: 'Thanh trên: bánh răng Quản trị (Vào trang quản trị / Sửa trực tiếp)' },
     tutor: { name: 'Góc dưới: bé, bấm để hỏi Mentor', side: 'left' },
     help: { name: 'Thanh trên: nút xem lại hướng dẫn' },
+    ctabs: { name: 'Khóa học: thanh tab Đã sở hữu / VSTEP / APTIS' },
+    map: { name: 'Khóa học: sơ đồ lộ trình của kỳ thi' },
+    fast: { name: 'Khóa học: khóa cấp tốc (làn Hoặc đi nhanh)' },
     owned: { name: 'Khóa học: các khóa đã sở hữu' },
     early: { name: 'Trang chủ, Khóa học: dải Early bird (chỉ khi đang có ưu đãi)' },
     upsell: { name: 'Khóa học: thẻ nâng lên Trọn bộ' },
-    bundle: { name: 'Khóa học: thẻ Trọn bộ cả lộ trình' },
-    reco: { name: 'Khóa học: khóa gợi ý ở mục Khóa học khác' },
+    bundle: { name: 'Khóa học: ô Trọn bộ ở chân lộ trình' },
+    reco: { name: 'Khóa học: nhãn khóa gợi ý trên lộ trình' },
     sessions: { name: 'Trang khóa: danh sách buổi' },
     'course-tabs': { name: 'Trang khóa: các tab thông tin' },
     wrongbook: { name: 'Nút Sổ câu sai (trang khóa, Luyện tập, Thi thử)' },
@@ -142,6 +145,7 @@
   const targets = (at) => {
     const T = AT()[at]; if (!T || at === 'center') return [];
     if (ADM && A.admReveal) A.admReveal(at); /* mục menu nằm trong nhóm đang đóng: mở nhóm */
+    if (!ADM && A.tourReveal) A.tourReveal(at); /* chỗ chỉ nằm ở tab khác (trang Khóa học): chuyển tab */
     const els = [...document.querySelectorAll(`[data-tour-at="${at}"]`)].filter(shown);
     return T.all ? els : els.slice(0, 1);
   };

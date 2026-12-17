@@ -165,7 +165,7 @@
   /* Thẻ khóa thu gọn (trang Khóa học, mục Khóa đã sở hữu): bìa thấp, tên, tiến độ, nút vào học */
   A.courseCardMini = (c) => {
     const p = A.courseProgress(c), has = A.courseHasLessons(c), it = A.account ? (A.account().items || []).find((x) => x.cid === c.id) : null;
-    const until = it && it.end ? (it.left > 0 ? A.fmtDate(it.end) : 'Đã hết hạn') : '—';
+    const until = it && it.end ? (it.left > 0 ? A.fmtDate(it.end) : 'Đã hết hạn') : '—', exp = !!(it && it.left <= 0); /* khóa hết hạn: nhãn đỏ + nút Gia hạn, khớp sơ đồ lộ trình */
     /* Buổi học tiếp của chính khóa này (buổi đang học dở, không thì buổi đầu chưa xong) và số buổi đã học xong:
        lấp chỗ trống của thẻ bằng việc cần làm tiếp. Chữ sửa ở admin › Chữ giao diện (ownedNext, ownedStart, ownedDone, ownedAllDone). */
     const T = A.UI_TEXT || {}, S = has ? A.sessionsOf(c.id) : [], doneN = S.filter((s) => A.sessionStats(s).done).length;
@@ -174,10 +174,10 @@
     const nextRow = has ? `<div class="c-next"><small>${esc(nx ? (started ? T.ownedNext || 'Học tiếp' : T.ownedStart || 'Bắt đầu từ') : T.ownedAllDone || 'Đã học xong cả khóa')}</small>${nx ? `<b>Buổi ${nx.no} · ${esc(nx.title)}</b>` : ''}</div>` : '';
     const doneTx = (T.ownedDone || 'Đã học {n}/{tong} buổi').replace('{n}', doneN).replace('{tong}', c.sessions);
     return `<a class="course-card mini owned" href="#/khoa-hoc/${c.id}" data-tour-at="owned">${A.courseCover(c)}
-      <div class="c-head"><h3>${esc(A.courseName(c))}</h3><span class="tag t-grn">${icon.check(13)} Đã sở hữu</span></div>
+      <div class="c-head"><h3>${esc(A.courseName(c))}</h3>${exp ? `<span class="tag t-red">${esc(T.mapExp || 'Đã hết hạn')}</span>` : `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>`}</div>
       <div class="c-info"><div><small>Mục tiêu</small><b>${esc(c.targetName)}</b></div><div><small>Thang điểm</small><b>${A.escNw(c.band)}</b></div><div><small>Số buổi</small><b>${c.sessions} buổi · ${A.sesLen(c)}</b></div><div><small>Hạn dùng</small><b${it && it.left <= 0 ? ' class="c-exp"' : ''}>${esc(until)}</b></div>${nextRow}</div>
       ${has ? `<div class="stack c-prog" style="gap:6px"><div class="row" style="font-size:13px"><span class="muted">${esc(doneTx)}</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div>` : '<span class="muted c-prog" style="font-size:13px">Bài học đang được soạn, buổi nào xong sẽ mở ngay.</span>'}
-      <span class="btn ${has ? 'b-r' : 'b-o'} c-go">${has ? 'Vào khóa học' : 'Xem khóa'} ${icon.next()}</span></a>`;
+      ${exp ? `<span class="btn b-r c-go" role="button" data-renew="${c.id}">${esc(T.mapRenew || 'Gia hạn')} ${icon.next()}</span>` : `<span class="btn ${has ? 'b-r' : 'b-o'} c-go">${has ? 'Vào khóa học' : 'Xem khóa'} ${icon.next()}</span>`}</a>`;
   };
   /* Thẻ mời nâng lên Trọn bộ (A.upsell, sửa trong admin: Bán hàng › Gợi ý & nâng lên Trọn bộ): nằm cuối hàng khóa đã sở hữu.
      Khác hẳn thẻ đã sở hữu: viền nét đứt màu ưu đãi, giá Trọn bộ gạch và số phải trả sau khi trừ phần đã trả, không có tiến độ */
@@ -191,18 +191,6 @@
       <p>${esc(U.text)}</p>${A.upCountdown(Q.early ? A.early().end : U.end)}
       <div class="price"><div class="pr-l"><b>${Q.price < Q.full ? `<s>${A.money(Q.full)}</s>` : ''}${A.money(Q.price)}<span class="pr-per"> ${esc(perTx('priceUp', 'trả thêm', U.plan.months))}</span></b><small class="muted">${Q.early ? esc(String((A.UI_TEXT || {}).upEarlyCard || '{label}: nâng cấp cùng giá người mới, không cần trừ tiền đã trả').replace('{label}', A.early().label)) : (Q.credit ? 'Đã trừ ' + A.money(Q.credit) + ' bạn trả cho ' + esc(Q.from.map((x) => x.short).join(', ')) : '') + (U.off ? ' · ưu đãi thêm ' + A.money(U.off) : '')}</small></div><span class="btn b-r btn-sm" role="button" data-checkout="${c.id}" data-plan="${esc(U.plan.id)}">${esc(U.btn)}</span></div></a>`;
   };
-  /* Thẻ Trọn bộ của một kỳ thi (trang Khóa học, đầu mục Khóa học khác) cho kỳ thi học viên chưa có khóa nào: cả lộ trình một giá, một hạn chung */
-  A.bundleCard = (exam) => {
-    const B = A.bundlePlans().find((p) => !p.mentorMonths), M = A.bundlePlans().find((p) => p.mentorMonths), path = A.pathOf(exam); if (!B || path.length < 2) return '';
-    const Q = A.bundleQuote(B, exam); if (Q.has || Q.from.length) return ''; /* khóa lẻ còn hạn: đã có thẻ nâng cấp; khóa đã hết hạn vẫn thấy thẻ Trọn bộ */
-    const L = path.map(A.findCourse), one = (A.coursePlans()[0] || {}).price || 0, save = one * path.length - B.price, EP = A.earlyPrice(B, false), E = EP != null && A.early();
-    return `<a class="course-card bundle other" href="#/khoa-hoc/${path[0]}" data-tour-at="bundle">${A.courseCover(L[L.length - 1])}
-      <div class="c-head"><h3>${esc(A.planName(B, exam))}</h3>${save > 0 ? `<span class="tag t-red">Tiết kiệm ${A.money(save)}</span>` : ''}</div>
-      <div class="c-tb">${L.map((k) => lvl(k)).join('')}</div>
-      <p>${esc(A.priceSub(B, exam))}</p>
-      <div class="price"><div class="pr-l"><b>${E ? `<s>${A.money(B.price)}</s>${A.money(EP)}` : A.money(B.price)}<span class="pr-per"> ${esc(A.perGoi(B.months))}</span></b>${M ? `<div class="pr-old">hoặc ${A.money(A.earlyPrice(M) != null ? A.earlyPrice(M) : M.price)} kèm Mentor ${M.mentorMonths} tháng</div>` : ''}${E ? A.upCountdown(E.end) : ''}</div><span class="pr-acts"><span class="btn b-r btn-sm" role="button" data-checkout="${path[0]}" data-plan="${esc(B.id)}">${esc((A.UI_TEXT || {}).bundleBtn || 'Mua Trọn bộ')}</span></span></div></a>`;
-  };
-
 
   /* ---------- Thông tin chi tiết khóa ---------- */
   const KIND_TAG = { test: ['t-red', 'Kiểm tra'], review: ['t-gray', 'Ôn & chữa'], learn: ['', ''] };
@@ -235,19 +223,72 @@
   };
 
   /* ---------- Danh sách khóa học ---------- */
-  A.views.courses = () => { let ex = 'all'; return { edit: () => '#/soan/khoa-hoc',
+  /* Anh 17/12/2026: trang Khóa học chia tab Đã sở hữu / VSTEP / APTIS; tab kỳ thi là sơ đồ lộ trình một khối (A.courseMap) theo Course Map của Sheet sale.
+     Lộ trình chính = A.PATHS[kỳ thi] bỏ khóa đi nhanh; khóa đi nhanh (trường altOf = mã khóa nó thay) treo ngay dưới khóa đó;
+     khóa chưa có trên app (A.COURSE_MAP.soon) hiện "Sắp có". Chân sơ đồ là Trọn bộ của kỳ thi (giá nâng cấp nếu đã có khóa lẻ).
+     Chữ sửa ở admin › Chữ trên app (tabOwned, map*); thứ tự kỳ thi, lời khuyên, khóa sắp có ở Thông tin kỳ thi › Sơ đồ lộ trình (COURSE_MAP); trường khóa altOf, out sửa ở Nội dung học › Khóa học. */
+  const T_ = (k, d) => (A.UI_TEXT || {})[k] || d;
+  const mapNode = (c) => {
+    const I = (A.COURSE_INFO || {})[c.id] || {}, P = A.coursePlans()[0] || {}, EP = P.price && A.earlyPrice ? A.earlyPrice(P) : null;
+    return { c, id: c.id, name: A.courseName(c), lv: I.from && I.to ? `${I.from} → ${I.to}` : c.target,
+      dur: c.perWeek ? A.uiTx('durHead', { buoi: c.sessions, gio: Math.round(c.sessions * A.sesMins(c) / 60), tuan: Math.ceil(c.sessions / c.perWeek) }) : A.uiTx('mapSelf', { buoi: c.sessions }),
+      out: c.out || `${c.target} · ${c.band}`, owned: !!c.owned, exp: !!c.owned && A.courseAccess(c.id) === 'exp', pct: c.owned ? A.courseProgress(c) : 0, price: P.price ? A.money(EP != null ? EP : P.price) : '' };
+  };
+  const mapData = (exam) => {
+    const path = A.pathOf(exam), ids = path.concat(A.COURSES.filter((c) => c.exam === exam && c.altOf && !path.includes(c.id)).map((c) => c.id));
+    const all = ids.map(A.findCourse).filter(Boolean), main = all.filter((c) => !c.altOf || !ids.includes(c.altOf)).map(mapNode);
+    const fast = all.filter((c) => c.altOf && ids.includes(c.altOf)).map((c) => Object.assign(mapNode(c), { altOf: c.altOf }))
+      .concat(((A.COURSE_MAP || {}).soon || []).filter((x) => x && x.on !== false && x.exam === exam && x.title).map((x) => ({ soon: true, name: x.title, lv: x.level || '', dur: x.note || '', out: x.text || '', altOf: x.altOf })));
+    /* Đã có khóa mà khóa đi nhanh thay thế thì không mời mua khóa đi nhanh nữa (chỉ ghi đã có), khóa sắp có thì ẩn */
+    fast.forEach((f) => { f.col = main.findIndex((m) => m.id === f.altOf); const m = main[f.col]; f.covered = !!(m && m.owned && !f.owned) && m.name; });
+    return { exam, main, fast: fast.filter((f) => f.col >= 0 && !(f.soon && f.covered)) };
+  };
+  const mapDot = (n, i) => `<span class="cm-dot${n.owned && !n.exp ? ' own' : ''}" aria-hidden="true">${n.owned && n.pct >= 100 ? icon.check(15) : i + 1}</span>`;
+  const mapAct = (n) => n.covered ? `<span class="cm-m">${esc(A.uiTx('mapCovered', { khoa: n.covered }))}</span>` : n.soon ? `<span class="tag t-gray">${esc(T_('mapSoonTag', 'Sắp có'))}</span>`
+    : n.exp ? `<span class="cm-own exp"><i></i>${esc(T_('mapExp', 'Đã hết hạn'))}</span><span class="btn b-r btn-sm" role="button" data-renew="${n.id}">${esc(T_('mapRenew', 'Gia hạn'))}</span>`
+    : n.owned ? `<span class="cm-own"><i></i>${esc(A.uiTx('mapDone', { pt: n.pct }))}</span><span class="btn b-r btn-sm">${esc(T_('mapGo', 'Vào học'))}</span>`
+    : `<span class="cm-price">${n.price}</span><span class="pr-acts">${A.cart && A.cart.has(n.id) ? `<span class="btn btn-sm b-o co-incart" role="button" data-gocart>${icon.check(14)} Trong giỏ</span>` : `<span class="btn btn-sm b-o pr-cart" role="button" data-addcart="${n.id}" aria-label="Thêm ${esc(n.name)} vào giỏ" title="Thêm vào giỏ">${icon.cart(16)}<span class="vh">Thêm vào giỏ</span></span>`}<span class="btn b-r btn-sm" role="button" data-checkout="${n.id}">Mua ngay</span></span>`;
+  const mapFoot = (D) => {
+    const B = A.bundlePlans().find((p) => !p.mentorMonths); if (!B) return '';
+    const Q = A.bundleQuote(B, D.exam); if (Q.path.length < 2) return '';
+    if (Q.has) return `<div class="cm-foot"><div><small class="cm-k">${icon.check(13)} ${esc(T_('mapBundleHead', 'Học trọn lộ trình'))}</small><b class="cm-n">${esc(A.uiTx('mapBundleHas', { goi: A.planName(B, D.exam) }))}</b></div></div>`;
+    const sub = Q.from.length ? A.uiTx('mapBundleFrom', { tien: A.money(Q.credit || Q.paid), khoa: Q.from.map((x) => A.courseName(A.findCourse(x.cid))).join(', ') }) : A.uiTx('mapBundleSub', { n: Q.path.length, thang: B.months });
+    return `<div class="cm-foot" data-tour-at="bundle"><div><small class="cm-k">${icon.sparkle(13)} ${esc(T_('mapBundleHead', 'Học trọn lộ trình'))}</small><b class="cm-n">${esc(A.planName(B, D.exam))}</b><span class="cm-m">${esc(sub)}</span></div>
+      <div class="cm-fp"><b>${Q.price < Q.full ? `<s>${A.money(Q.full)}</s> ` : ''}${A.money(Q.price)}</b><span class="btn b-r btn-sm" role="button" data-checkout="${Q.path[0]}" data-plan="${esc(B.id)}">${esc(Q.from.length ? T_('mapBundleUp', 'Nâng lên Trọn bộ') : T_('bundleBtn', 'Học trọn lộ trình'))}</span></div></div>`;
+  };
+  A.courseMap = (exam) => {
+    const D = mapData(exam); if (!D.main.length) return '';
+    /* Nhãn Gợi ý chỉ ở khóa gợi ý đầu tiên của kỳ thi này: mỗi vùng một điểm nhấn */
+    const RC = (A.recoCourses ? A.recoCourses() : []).filter((x) => x.c.exam === exam).slice(0, 1), reco = (n) => RC.find((x) => x.c.id === n.id);
+    const reTag = (n) => reco(n) ? ` <span class="cm-reco" data-tour-at="reco">${icon.sparkle(12)} ${esc((A.UPSELL || {}).recoLabel || 'Gợi ý cho bạn')}</span>` : '';
+    const fastCard = (f) => `<a class="cm-fast${f.soon ? ' soon' : ''}"${f.soon ? '' : ` href="#/khoa-hoc/${f.id}"`} style="--c:${f.col + 1}" data-tour-at="fast"><small class="cm-k cm-fk">${icon.bolt(13)} ${esc(T_('mapOr', 'Hoặc đi nhanh'))}${f.lv ? ' · ' + esc(f.lv) : ''}${reTag(f)}</small><b class="cm-n">${esc(f.name)}</b>${f.dur ? `<span class="cm-m">${esc(f.dur)}</span>` : ''}${f.out ? `<span class="${f.soon ? 'cm-m' : 'cm-o'}">${A.escNw(f.out)}</span>` : ''}<span class="cm-s">${mapAct(f)}</span></a>`;
+    return `<div class="card cm" style="--n:${D.main.length}" data-tour-at="map">
+      ${D.main.map((n, i) => `<a class="cm-col" href="#/khoa-hoc/${n.id}" style="--c:${i + 1}"${n.owned ? ' data-tour-at="owned"' : ''}>${mapDot(n, i)}
+        <small class="cm-k">${esc(A.uiTx('mapStep', { n: i + 1 }))} · ${esc(n.lv)}${reTag(n)}</small><b class="cm-n">${esc(n.name)}</b><span class="cm-m">${esc(n.dur)}</span><span class="cm-o">${A.escNw(n.out)}</span><span class="cm-s">${mapAct(n)}</span></a>
+      ${D.fast.filter((f) => f.col === i).map(fastCard).join('')}`).join('')}
+      ${D.fast.length && !D.fast.some((f) => f.col === 0) && !D.main.concat(D.fast).some((n) => n.owned) && (A.COURSE_MAP || {}).startTip ? `<p class="cm-tip">${icon.bulb(15)}<span>${esc(A.COURSE_MAP.startTip)}</span></p>` : ''}
+      ${mapFoot(D)}</div>`;
+  };
+  /* Tour, Sổ tay: chỗ chỉ nằm ở tab khác của trang Khóa học (sơ đồ ở tab kỳ thi, khóa đã có ở tab Đã sở hữu) thì bấm lần lượt các tab tới khi thấy */
+  A.tourReveal = (at) => {
+    const vis = () => [...document.querySelectorAll(`[data-tour-at="${at}"]`)].some((e) => e.getClientRects().length);
+    if (vis()) return; /* mỗi lần bấm là vẽ lại trang: tìm lại nút theo mã tab, nút cũ đã bị thay */
+    for (const t of [...document.querySelectorAll('[data-ctab]')].map((b) => b.dataset.ctab)) { const b = document.querySelector(`[data-ctab="${t}"]`); if (b) b.click(); if (vis()) return; }
+  };
+  A.views.courses = () => { let tab = sessionStorage.getItem('itts-courses-tab') || ''; return { edit: () => '#/soan/khoa-hoc',
     title: 'Khóa học',
-    onClick(b) { if (b.dataset.ex) { ex = b.dataset.ex; return true; } },
+    onClick(b) { if (b.dataset.ctab) { tab = b.dataset.ctab; sessionStorage.setItem('itts-courses-tab', tab); return true; } },
     html() {
-      /* Khóa gợi ý (A.recoCourses, chỉnh trong admin cùng mục Gợi ý & nâng lên Trọn bộ) xếp lên đầu mục Khóa học khác */
-      const RC = A.recoCourses ? A.recoCourses() : [], rank = (c) => { const i = RC.findIndex((x) => x.c.id === c.id); return i < 0 ? 99 : i; };
-      /* Khóa đang có thẻ ưu đãi ở mục Khóa đã sở hữu thì không lặp lại ở mục Khóa học khác */
-      const mine = A.COURSES.filter((c) => c.owned), others = A.COURSES.filter((c) => !c.owned), other = others.filter((c) => ex === 'all' || c.exam === ex).map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map((x) => x[0]);
-      const exams = ['all', ...new Set(others.map((c) => c.exam))];
-      return `${A.earlyBanner()}<section class="stack"><div class="sec-h"><h2>Khóa đã sở hữu</h2><span class="muted" style="font-size:14px">${mine.length} khóa</span></div>
-        <div class="grid g-own">${mine.map((c) => A.courseCardMini(c)).join('')}${A.upsellCard()}</div></section>
-        <section class="stack"><div class="sec-h"><div><h2>Khóa học khác</h2>${(A.UI_TEXT || {}).otherNote ? `<p class="muted sec-note">${esc(A.UI_TEXT.otherNote)}</p>` : ''}</div><div class="filters" role="group" aria-label="Lọc theo kỳ thi">${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e === 'all' ? 'Tất cả' : e} <small>${e === 'all' ? others.length : others.filter((c) => c.exam === e).length}</small></button>`).join('')}</div></div>
-        <div class="grid g-other">${Object.keys(A.PATHS || {}).filter((e) => ex === 'all' || e === ex).map(A.bundleCard).join('')}${other.map((c) => A.courseCard(c, false, RC.find((x) => x.c.id === c.id))).join('')}</div></section>`;
+      const mine = A.COURSES.filter((c) => c.owned), has = (e) => mine.some((c) => c.exam === e);
+      /* Thứ tự tab kỳ thi: kỳ thi đã có khóa lên trước, còn lại theo admin (examOrder); chưa có khóa nào thì không có tab Đã sở hữu */
+      const ord = String((A.COURSE_MAP || {}).examOrder || '').split(/[,\s]+/).filter((e) => (A.PATHS || {})[e]);
+      Object.keys(A.PATHS || {}).forEach((e) => { if (!ord.includes(e)) ord.push(e); });
+      const exams = ord.filter((e) => A.COURSES.some((c) => c.exam === e)).map((e, i) => [e, i]).sort((a, b) => has(b[0]) - has(a[0]) || a[1] - b[1]).map((x) => x[0]);
+      const tabs = (mine.length ? [['own', T_('tabOwned', 'Đã sở hữu'), mine.length]] : []).concat(exams.map((e) => [e, e, A.COURSES.filter((c) => c.exam === e).length]));
+      if (!tabs.some((t) => t[0] === tab)) tab = tabs.length ? tabs[0][0] : '';
+      const bar = `<div class="filters cm-tabs" role="group" aria-label="${esc(T_('tabsAria', 'Nhóm khóa học'))}" data-tour-at="ctabs">${tabs.map((t) => `<button data-ctab="${t[0]}" aria-pressed="${tab === t[0]}">${esc(t[1])} <small>${t[2]}</small></button>`).join('')}</div>`;
+      const body = tab === 'own' ? `<div class="grid g-own">${mine.map((c) => A.courseCardMini(c)).join('')}${A.upsellCard()}</div>` : A.courseMap(tab);
+      return `${A.earlyBanner()}${bar}<section class="stack">${body}</section>`;
     }
   }; };
 

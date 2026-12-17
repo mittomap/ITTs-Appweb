@@ -90,7 +90,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     for (const [pg, route] of Object.entries(TOUR_AT_PAGE)) {
       await p.goto('about:blank'); await p.goto(BASE + route); await p.waitForTimeout(350);
       const miss = await p.evaluate(([pg, wide]) => (window.App.TOUR || []).filter((s) => s.on !== false && (s.page || 'home') === pg && !['center', 'pick', 'early', 'ask-mentor', 'ask-mentor-self', 'mq-dev'].includes(s.at) && !(s.at === 'reco' && !(window.App.recoCourses && window.App.recoCourses().length)) /* khóa gợi ý chỉ có khi còn khóa sau khóa cao nhất đã mua trong lộ trình; tour tự bỏ bước không có chỗ chỉ */ && !(wide.includes(s.at) && innerWidth < 1024))
-        .map((s) => s.sel || s.at).filter((at) => ![...document.querySelectorAll(/^[\w-]+$/.test(at) ? `[data-tour-at="${at}"]` : at)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0)), [pg, ONLY_WIDE]);
+        /* chỗ chỉ ở tab khác (trang Khóa học): tour tự chuyển tab, kiểm từng bước ngay sau khi chuyển */.map((s) => s.sel || s.at).filter((at) => (window.App.tourReveal && /^[\w-]+$/.test(at) && window.App.tourReveal(at), ![...document.querySelectorAll(/^[\w-]+$/.test(at) ? `[data-tour-at="${at}"]` : at)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0))), [pg, ONLY_WIDE]);
       check(!miss.length, `tour ${pg} ${vp.width}px: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
     }
     /* Nút Xếp hàng phòng này trên thẻ phòng: bấm là vào hàng chờ luôn (lỗi 16/12/2026: nút không làm gì khi ô câu hỏi thu gọn) */
@@ -164,9 +164,13 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     }
     /* Nâng lên Trọn bộ (A.UPSELL): thẻ mời ở trang Khóa học, bấm ra trang thanh toán với giá Trọn bộ trừ phần đã trả cho khóa lẻ cùng kỳ thi */
     await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc'); await p.waitForTimeout(350);
-    const up = await p.evaluate(() => { const U = window.App.upsell(); return U && { id: U.c.id, want: window.App.money(U.quote.price), credit: U.quote.credit, early: U.quote.early, mini: document.querySelectorAll('.course-card.mini.owned').length, card: !!document.querySelector(`.course-card.offer [data-checkout="${U.c.id}"]`), bundle: document.querySelectorAll('.course-card.bundle').length }; });
+    const up = await p.evaluate(() => { const U = window.App.upsell(); return U && { id: U.c.id, want: window.App.money(U.quote.price), credit: U.quote.credit, early: U.quote.early, mini: document.querySelectorAll('.course-card.mini.owned').length, card: !!document.querySelector(`.course-card.offer [data-checkout="${U.c.id}"]`)}; });
     check(up && up.card && up.mini > 0 && (up.credit > 0 || up.early), `${vp.width}px nâng lên Trọn bộ: khóa đã sở hữu thu gọn + thẻ nâng cấp từ ${up ? up.id : '(không có)'}, ${up && up.early ? 'Early bird giá người mới' : 'trừ ' + (up ? up.credit : 0)}`);
-    check(up && up.bundle > 0, `${vp.width}px thẻ Trọn bộ của kỳ thi chưa có khóa`);
+    /* Trang Khóa học chia tab (17/12/2026): tab kỳ thi là sơ đồ lộ trình, chân sơ đồ là Trọn bộ; khóa đi nhanh treo dưới khóa nó thay */
+    const mp = await p.evaluate(async () => { const other = window.App.upsell().c.exam === 'VSTEP' ? 'APTIS' : 'VSTEP'; document.querySelector(`[data-ctab="${other}"]`).click(); await new Promise((r) => setTimeout(r, 400));
+      const o = { cols: document.querySelectorAll('.cm-col').length, fast: document.querySelectorAll('.cm-fast').length, foot: !!document.querySelector('.cm-foot [data-checkout]') };
+      document.querySelector('[data-ctab="own"]').click(); await new Promise((r) => setTimeout(r, 400)); o.back = !!document.querySelector('.course-card.offer'); return o; });
+    check(mp.cols >= 3 && mp.fast >= 1 && mp.foot && mp.back, `${vp.width}px trang Khóa học: tab kỳ thi vẽ lộ trình + đường nhanh + Trọn bộ ở chân, quay lại tab Đã sở hữu (${JSON.stringify(mp)})`);
     if (up && up.card) {
       await p.click('.course-card.offer [data-checkout]'); await p.waitForTimeout(400);
       const tot = await p.locator('.co-sumrow b').first().innerText();

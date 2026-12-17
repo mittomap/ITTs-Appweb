@@ -55,13 +55,15 @@
           I('Hồ sơ', 'Hồ sơ, danh hiệu, thời hạn khóa, Tiến độ và Sổ tay hướng dẫn nằm trong này.', 'profile')
         ], 'Nên dùng tai nghe khi làm bài nghe và cho phép micro khi luyện nói.', '#/'),
 
-      P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: khóa của bạn, ưu đãi, khóa gợi ý',
-        'Khóa đã mua nằm trên cùng kèm tiến độ. Bên dưới là các khóa khác của lộ trình, có nhãn gợi ý và giá.', [
+      P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: khóa của bạn và lộ trình từng kỳ thi',
+        'Trang chia ba tab: Đã sở hữu (khóa bạn đang có, kèm tiến độ), VSTEP và APTIS (cả lộ trình của kỳ thi, khóa nào trước khóa nào sau, có giá).', [
+          I('Ba tab', 'Đã sở hữu chỉ hiện khi bạn đã có khóa. Tab kỳ thi bạn đang học đứng trước.', 'ctabs'),
           I('Khóa của bạn', 'Mỗi thẻ một khóa đã sở hữu: mục tiêu, thang điểm, số buổi, hạn dùng, buổi nên học tiếp, số buổi đã học xong và phần trăm hoạt động đã làm đúng. Bấm Vào khóa học để học tiếp.', 'owned'),
           I('Nâng lên Trọn bộ', 'Thẻ viền đỏ nét đứt mời bạn nâng lên Trọn bộ cả lộ trình. Số tiền đã trả cho khóa lẻ được trừ vào giá.', 'upsell'),
-          I('Lọc theo kỳ thi', 'Xem tất cả, chỉ VSTEP hoặc chỉ APTIS.', 'css:.filters'),
-          I('Khóa gợi ý', 'Khóa có nhãn Gợi ý là bước tiếp theo trong lộ trình của bạn.', 'reco'),
-          I('Thêm vào giỏ, Mua ngay', 'Nút giỏ hàng để gom nhiều khóa rồi thanh toán một lần. Mua ngay đi thẳng tới trang thanh toán.', 'text:Mua ngay')
+          I('Lộ trình khóa học', 'Tab VSTEP, APTIS: các khóa nối nhau trên một đường, mỗi khóa ghi trình độ vào → ra, số buổi, giờ, tuần và đầu ra.', '2|map'),
+          I('Hoặc đi nhanh', 'Khóa cấp tốc nằm ngay dưới khóa nó thay, ít buổi hơn, dành cho người đã có nền. Khóa đang soạn có nhãn Sắp có.', '2|fast'),
+          I('Học trọn lộ trình', 'Ô cuối lộ trình là Trọn bộ của kỳ thi. Đã có khóa lẻ thì giá đã trừ số tiền bạn trả. Khóa có nhãn Gợi ý là bước tiếp theo trong lộ trình của bạn.', '2|bundle'),
+          I('Thêm vào giỏ, Mua ngay', 'Nút giỏ hàng để gom nhiều khóa rồi thanh toán một lần. Mua ngay đi thẳng tới trang thanh toán.', '2|text:Mua ngay')
         ], 'Bấm vào tên một khóa chưa mua để xem trước các buổi học và cách học của khóa đó.', '#/khoa-hoc'),
       P(H, 'Khóa học và buổi học', 'mot-khoa', 'Trang một khóa: các buổi học',
         'Trang khóa cho thấy toàn bộ buổi, buổi nào đã đạt, buổi nào đang học, buổi nào chưa tới lượt.', [

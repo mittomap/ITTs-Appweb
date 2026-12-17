@@ -657,7 +657,9 @@
     practiceMore: 'Xem đủ {n} đề',
     practiceLess: 'Thu gọn',
     bestLabel: 'Nên chọn',
-    otherNote: 'Học một khóa vừa cần, hay trọn lộ trình cho chắc phần.',
+    tabOwned: 'Đã sở hữu', tabsAria: 'Nhóm khóa học', /* trang Khóa học: tab đầu (chỉ hiện khi đã có khóa) và tên thanh tab cho trình đọc màn hình */
+    mapStep: 'Khóa {n}', mapOr: 'Hoặc đi nhanh', mapGo: 'Vào học', mapDone: 'Đã học {pt}%', mapSelf: '{buoi} buổi tự học', mapSoonTag: 'Sắp có', mapExp: 'Đã hết hạn', mapRenew: 'Gia hạn', mapCovered: 'Bạn đã có {khoa}', mapBundleHas: 'Bạn đã có {goi}', /* sơ đồ lộ trình (tab kỳ thi) */
+    mapBundleHead: 'Học trọn lộ trình', mapBundleUp: 'Nâng lên Trọn bộ', mapBundleSub: 'Cả {n} khóa, một hạn chung {thang} tháng', mapBundleFrom: 'Trừ {tien} bạn đã trả cho {khoa}',
     bundleBtn: 'Học trọn lộ trình',
     priceLe: '/ khóa · học trong {thang} tháng', priceLeOr: 'hoặc {gia} nếu học trong {thang} tháng', priceGoi: '/ cả lộ trình · học trong {thang} tháng', priceUp: 'trả thêm', /* chữ nhỏ sau giá: trả một lần, {thang} = thời hạn học */
     cartEmptyTitle: 'Giỏ còn trống, chọn khóa đi bạn',
@@ -683,7 +685,7 @@
      at: chỗ chỉ vào (mã trong A.TOUR_AT, gắn bằng data-tour-at trên giao diện). Chỗ không có trên màn hình đang dùng thì bước đó tự bỏ qua.
      Trong lời: {be} = tên bé đang chọn, {pct} = mốc mở khóa. */
   /* Trang của tính năng mới: tour trang tự chạy một lần kể cả khi học viên đã bỏ qua tour chính (src/js/tour.js). Bước mới thêm vào trang đã xem thì tự chạy riêng bước mới. */
-  A.TOUR_NEW = ['progress:weak', 'mentor', 'home:mentor-go', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'mistakes', 'mentor:mq-dev']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
+  A.TOUR_NEW = ['progress:weak', 'mentor', 'home:mentor-go', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'mistakes', 'mentor:mq-dev', 'courses:ctabs', 'courses:map', 'courses:fast']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
   A.TOUR = [
     { page: 'home', at: 'pick', title: 'Chọn một bé học cùng bạn', text: 'Mỗi bé một tính cách và màu riêng. Bấm vào bé để xem thử, đổi lúc nào cũng được.', mood: 'hi', on: true },
     { page: 'home', at: 'resume', title: 'Mình là {be}, bắt đầu nhé!', text: 'Mỗi ngày chỉ cần bấm Học tiếp là vào đúng buổi bạn đang học.', mood: 'ok', on: true },
@@ -695,11 +697,14 @@
     { page: 'home', at: 'mentor-go', title: 'Mới: gọi video với Mentor', text: 'Có gói Mentor thì bấm đây: ghi câu hỏi, xếp hàng gọi video với Mentor ngay trong app trong giờ gặp Mentor. Ngoài giờ thì nhắn câu hỏi cho Mentor.', mood: 'combo', on: true },
     { page: 'home', at: 'help', title: 'Xem lại hướng dẫn', text: 'Trang nào cũng có nút này để xem lại hướng dẫn của trang đó. Muốn xem kỹ từng màn hình có ảnh thì mở Sổ tay hướng dẫn ở menu (trên điện thoại: trong Hồ sơ). Chúc bạn học vui!', mood: 'win', on: true },
 
+    { page: 'courses', at: 'ctabs', title: 'Ba nhóm khóa', text: 'Đã sở hữu là các khóa bạn đang có. Tab VSTEP, APTIS vẽ cả lộ trình của kỳ thi đó: học khóa nào trước, khóa nào sau.', mood: 'think', on: true },
+    { page: 'courses', at: 'map', title: 'Lộ trình khóa học', text: 'Đi từ trái sang phải: mỗi khóa ghi trình độ vào → ra, số buổi và đầu ra. Bấm vào khóa để xem các buổi học.', mood: 'ok', on: true },
+    { page: 'courses', at: 'fast', title: 'Đường nhanh', text: 'Khóa cấp tốc nằm ngay dưới khóa nó thay: ít buổi hơn, dành cho bạn đã có nền và cần chứng chỉ sớm.', mood: 'combo', on: true },
     { page: 'courses', at: 'owned', title: 'Khóa của bạn', text: 'Mỗi thẻ là một khóa bạn đã có: buổi nên học tiếp và số buổi đã học xong. Bấm Vào khóa học để học tiếp.', mood: 'ok', on: true },
     { page: 'courses', at: 'early', title: 'Early bird', text: 'Dải này chỉ hiện trong thời gian ưu đãi chung của trung tâm. Đồng hồ cho biết còn bao lâu, mua mới trong lúc này là được giá ưu đãi.', mood: 'combo', on: true },
     { page: 'courses', at: 'upsell', title: 'Nâng lên Trọn bộ', text: 'Thẻ viền đỏ nét đứt mời bạn nâng lên Trọn bộ cả lộ trình. Số tiền đã trả cho khóa lẻ được trừ vào giá, mọi khóa dùng chung một hạn.', mood: 'combo', on: true },
-    { page: 'courses', at: 'bundle', title: 'Trọn bộ cả lộ trình', text: 'Học cả lộ trình một kỳ thi thì mua Trọn bộ: mở mọi khóa một lần, một hạn chung, rẻ hơn mua lẻ từng khóa.', mood: 'think', on: true },
-    { page: 'courses', at: 'reco', title: 'Khóa gợi ý', text: 'Khóa có nhãn Gợi ý là bước tiếp theo để bạn đi hết lộ trình. Bấm để xem bài học và lộ trình của khóa.', mood: 'think', on: true },
+    { page: 'courses', at: 'bundle', title: 'Trọn bộ cả lộ trình', text: 'Ô cuối lộ trình: học cả lộ trình một kỳ thi thì mua Trọn bộ, mở mọi khóa một lần, một hạn chung, rẻ hơn mua lẻ từng khóa.', mood: 'think', on: true },
+    { page: 'courses', at: 'reco', title: 'Khóa gợi ý', text: 'Khóa có nhãn Gợi ý trên lộ trình là bước tiếp theo để bạn đi hết lộ trình. Bấm để xem bài học của khóa.', mood: 'think', on: true },
 
     { page: 'course', at: 'sessions', title: 'Các buổi học', text: 'Mỗi buổi gồm vài phần ngắn. Mình gợi ý học lần lượt, đúng từ {pct}% rồi sang buổi sau. Muốn học trước thì bấm Mở trên thẻ buổi đó, khóa đã mua thì buổi nào cũng mở được.', mood: 'ok', on: true },
     { page: 'course', at: 'course-tabs', title: 'Thông tin khóa', text: 'Mục tiêu, cấu trúc đề và thang điểm của khóa xem ở các tab này.', mood: 'think', on: true },
