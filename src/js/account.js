@@ -26,7 +26,7 @@
   A.coursePlans = () => (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths);
   A.bundlePlans = () => (A.APP_PLANS || []).filter((p) => p.bundle);
   A.pathOf = (exam) => ((A.PATHS || {})[exam] || []).filter((id) => A.findCourse(id));
-  /* Các khóa trong Trọn bộ một kỳ thi (theo PATHS), dạng chip ngắn: A2 · B1 · B2 · Luyện đề, kèm dòng thời hạn. Chữ sửa ở UI_TEXT.bundleInc / bundleTerm */
+  /* Các khóa trong Trọn bộ một kỳ thi (theo PATHS), dạng chip ngắn: Pre-VSTEP · B1 · B2 · B1 Cấp tốc, kèm dòng thời hạn. Chữ sửa ở UI_TEXT.bundleInc / bundleTerm */
   A.bundleInc = (exam, P) => {
     const T = A.UI_TEXT || {}, ids = A.pathOf(exam); if (!ids.length) return '';
     const nm = (id) => A.courseName(A.findCourse(id)).replace(new RegExp('^' + exam + '\\s+', 'i'), '');

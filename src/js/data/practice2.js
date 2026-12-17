@@ -76,7 +76,7 @@
       ]
     },
     {
-      id: 'reading-8', course: 'vstep-ld', skill: 'reading', title: 'Reading mini test 8', mins: 15, level: 'B2–C1',
+      id: 'reading-8', course: 'vstep-b2', skill: 'reading', title: 'Reading mini test 8', mins: 15, level: 'B2–C1',
       desc: '1 bài đọc học thuật về tuần làm việc 4 ngày, 6 câu hỏi suy luận và quan điểm.',
       passage: { title: 'Is a four-day week the future?', text: [
         'The idea of working four days instead of five has moved from the edges of business thinking into the mainstream. Several large trials, involving thousands of employees, have tested whether staff can keep the same output while working fewer hours for the same pay.',
@@ -140,7 +140,7 @@
       ]
     },
     {
-      id: 'listening-8', course: 'vstep-ld', skill: 'listening', title: 'Listening mini test 8', mins: 12, level: 'B2–C1',
+      id: 'listening-8', course: 'vstep-b2', skill: 'listening', title: 'Listening mini test 8', mins: 12, level: 'B2–C1',
       desc: '5 câu Part 3: bài giảng ngắn về thành phố thân thiện với xe đạp.',
       qs: [
         { t: 'talk', audio: 'In many European cities, more than a third of all trips are now made by bicycle. This did not happen by chance; it was the result of careful planning over several decades.', p: 'According to the speaker, why do so many people cycle in these cities?', opts: ['By chance', 'Because cars are banned', 'Because of careful planning', 'Because the weather is good'], a: 2, ex: '“it was the result of careful planning over several decades”.' },
@@ -167,14 +167,14 @@
       sample: 'Dàn ý gợi ý:\nChào: Hi Linh,\nCảm ơn: I just wanted to say a huge thank you for helping me with the sales report last week.\nKhác biệt: Without your help, I would have missed the deadline, and our manager was really pleased with the final version.\nĐề xuất: Let me buy you lunch on Friday at the new Thai restaurant near the office – my treat!\nKết: Thanks again, I really owe you one. Best wishes, …'
     },
     {
-      id: 'writing-7', course: 'vstep-ld', skill: 'writing', title: 'Writing Task 2 – Essay thành phố lớn', mins: 40, level: 'B2–C1', min: 250,
+      id: 'writing-7', course: 'vstep-b2', skill: 'writing', title: 'Writing Task 2 – Essay thành phố lớn', mins: 40, level: 'B2–C1', min: 250,
       desc: 'Bài luận ưu nhược điểm khoảng 250 từ.',
       prompt: 'More and more young people are moving from the countryside to big cities. What are the advantages and disadvantages of this trend? You should write at least 250 words.',
       checks: ['Mở bài diễn đạt lại đề và nêu hướng bài', 'Một đoạn ưu điểm, một đoạn nhược điểm, mỗi đoạn có ví dụ', 'Câu chủ đề rõ ở đầu mỗi đoạn', 'Kết luận tóm tắt và có nhận xét riêng', 'Từ vựng chủ đề đô thị hóa (urbanisation, job opportunities…)'],
       sample: 'Dàn ý gợi ý:\nMở bài: Ngày càng nhiều người trẻ rời nông thôn lên thành phố; bài viết bàn về lợi và hại.\nThân bài 1 (ưu): cơ hội việc làm và thu nhập cao hơn; giáo dục, y tế tốt hơn; ví dụ người trẻ lên Hà Nội làm công nghệ.\nThân bài 2 (nhược): chi phí sống cao, nhà ở chật; áp lực, ô nhiễm; nông thôn thiếu lao động trẻ.\nKết luận: Xu hướng có lợi cho cá nhân nhưng cần chính sách phát triển nông thôn để cân bằng.'
     },
     {
-      id: 'writing-8', course: 'vstep-ld', skill: 'writing', title: 'Writing Task 2 – Essay giải pháp giao thông', mins: 40, level: 'B2–C1', min: 250,
+      id: 'writing-8', course: 'vstep-b2', skill: 'writing', title: 'Writing Task 2 – Essay giải pháp giao thông', mins: 40, level: 'B2–C1', min: 250,
       desc: 'Bài luận nguyên nhân và giải pháp khoảng 250 từ.',
       prompt: 'Traffic congestion is becoming a serious problem in many cities. What are the main causes of this problem, and what solutions can you suggest? You should write at least 250 words.',
       checks: ['Nêu 2–3 nguyên nhân rõ ràng', 'Mỗi giải pháp gắn với một nguyên nhân', 'Ví dụ cụ thể (Hà Nội, TP.HCM, thành phố nước ngoài)', 'Từ nối nguyên nhân – kết quả (due to, as a result…)', 'Kết luận nhấn mạnh giải pháp quan trọng nhất'],
@@ -203,7 +203,7 @@
       ]
     },
     {
-      id: 'speaking-5', course: 'vstep-ld', skill: 'speaking', title: 'Speaking – chủ đề công nghệ', mins: 12, level: 'B2–C1',
+      id: 'speaking-5', course: 'vstep-b2', skill: 'speaking', title: 'Speaking – chủ đề công nghệ', mins: 12, level: 'B2–C1',
       desc: 'Đủ 3 phần về điện thoại, mạng xã hội và học trực tuyến.',
       stages: [
         { part: 'Part 1 – Social interaction', q: 'How many hours a day do you spend on your phone? What do you use it for?', prep: 0, lim: 30 },

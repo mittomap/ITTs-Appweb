@@ -89,7 +89,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     /* mq-dev: dòng mic/camera chỉ có trong giờ trực (form xếp hàng), ngoài giờ là form gửi chữ. ask-mentor: nút Hỏi Mentor câu này chỉ có khi đang làm câu hỏi (buổi 4 mẫu mở ở màn tổng kết phần); ask-mentor-self chỉ có ở màn Tự đánh giá cuối buổi; tour chạy bước này khi nút hiện */
     for (const [pg, route] of Object.entries(TOUR_AT_PAGE)) {
       await p.goto('about:blank'); await p.goto(BASE + route); await p.waitForTimeout(350);
-      const miss = await p.evaluate(([pg, wide]) => (window.App.TOUR || []).filter((s) => s.on !== false && (s.page || 'home') === pg && !['center', 'pick', 'early', 'ask-mentor', 'ask-mentor-self', 'mq-dev'].includes(s.at) && !(wide.includes(s.at) && innerWidth < 1024))
+      const miss = await p.evaluate(([pg, wide]) => (window.App.TOUR || []).filter((s) => s.on !== false && (s.page || 'home') === pg && !['center', 'pick', 'early', 'ask-mentor', 'ask-mentor-self', 'mq-dev'].includes(s.at) && !(s.at === 'reco' && !(window.App.recoCourses && window.App.recoCourses().length)) /* khóa gợi ý chỉ có khi còn khóa sau khóa cao nhất đã mua trong lộ trình; tour tự bỏ bước không có chỗ chỉ */ && !(wide.includes(s.at) && innerWidth < 1024))
         .map((s) => s.sel || s.at).filter((at) => ![...document.querySelectorAll(/^[\w-]+$/.test(at) ? `[data-tour-at="${at}"]` : at)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0)), [pg, ONLY_WIDE]);
       check(!miss.length, `tour ${pg} ${vp.width}px: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
     }

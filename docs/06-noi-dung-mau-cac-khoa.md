@@ -13,10 +13,10 @@ Nội dung buổi học do trung tâm tự soạn (Claude soạn theo yêu cầu
 
 | Khóa | File | Số buổi | Ghi chú |
 |---|---|---|---|
-| VSTEP A2 (Pre-VSTEP) | `src/js/data/sessions-vstep-a2.js` | 24/24 | Buổi 11, 21 ôn tập; 12 kiểm tra giữa khóa; 22–23 Mini Test; 24 tổng kết |
-| VSTEP B1 | `data/vstep.js` (buổi 1–2) + `src/js/data/sessions-vstep-b1.js` (buổi 3–30) | 30/30 | 15 Mini Mock, 16 điều kiện loại 2 + chữa Mini Mock; 25, 28 Full Mock; 26, 29 chữa Mock; 27 clinic; 30 tổng kết. **Buổi 1–2 là bài cũ làm từ bài mẫu (All about you, Comparing places), chưa khớp tên lộ trình buổi 1–2 (Kỳ nghỉ; Tả ảnh, viết đoạn)**: anh quyết giữ hay soạn lại theo lộ trình |
+| Pre-VSTEP (`vstep-a2`) | `src/js/data/sessions-vstep-a2.js` | 24/24 | Buổi 11, 21 ôn tập; 12 kiểm tra giữa khóa; 22–23 Mini Test; 24 tổng kết |
+| VSTEP B1 | `data/vstep.js` (buổi 1–2) + `src/js/data/sessions-vstep-b1.js` (buổi 3–29) | 29/29 | 15 Mini Mock, 16 điều kiện loại 2 + chữa Mini Mock; 25, 28 Full Mock; 26 chữa Mock; 27 clinic; 29 tổng kết (id `v30`). Buổi "Mock 2 feedback" (số 29 cũ) đã bỏ theo Sheet sale 17/12/2026. Sheet đặt tên buổi 26 "Full Mock 2", 27 "Full Mock 3" nhưng nội dung là chữa đề, clinic: app giữ bài, lộ trình ghi tên theo Sheet (đã ghi treo hỏi ở chinh-sach-khoa-hoc.md). **Buổi 1–2 là bài cũ làm từ bài mẫu (All about you, Comparing places), chưa khớp tên lộ trình buổi 1–2 (Kỳ nghỉ; Tả ảnh, viết đoạn)**: anh quyết giữ hay soạn lại theo lộ trình |
 | VSTEP B2 | `src/js/data/sessions-vstep-b2.js` | 36/36 | 12 Mini Test; 18, 30, 35 Mock; 19, 31, 36 chữa Mock; 25, 32, 33 clinic. Ngữ pháp theo unit Destination B2 ghi trong course map; unit từ vựng thì chọn điểm ngữ pháp B2 phù hợp (ghi ở mục G của buổi) |
-| VSTEP Luyện đề | `src/js/data/sessions-vstep-ld.js` | 12/12 | Buổi A (lẻ): Chiến lược + Nghe 3 phần + Đọc 2 bài rút gọn; buổi B (chẵn): Viết 2 task + Nói 3 phần + Chữa lỗi; buổi 12 có thêm kế hoạch đến ngày thi. Đề đầy đủ vẫn dùng bộ đề sách và mục Thi thử |
+| VSTEP B1 Cấp tốc (`vstep-b1ct`) | chưa có file bài | 0/12 | Đã có lộ trình 12 buổi (roadmap.js) và trang giới thiệu theo Sheet sale 17/12/2026; bài chưa soạn. Khóa Luyện đề cũ (`sessions-vstep-ld.js`) đã bỏ |
 | APTIS A2 (GĐ1 Foundation) | `src/js/data/sessions-aptis-a2.js` | 24/24 | 11, 21 ôn tập; 12 kiểm tra giữa giai đoạn; 22 Mini Test 1 (Core, Đọc, Nghe); 23 Mini Test 2 (Nói, Viết); 24 tổng kết, xét chuyển GĐ2 |
 | APTIS B1 (GĐ2 B1 Target) | `src/js/data/sessions-aptis-b1.js` | 24/24 | buổi 1 theo Handout B1 Booster Buổi 1; Mock giữa khóa và cuối khóa theo lộ trình; buổi 24 xét thi B1 |
 | APTIS B1 Fast Track | `src/js/data/sessions-aptis-b1ft.js` | 16/16 | rút gọn, mỗi buổi gộp 2 kỹ năng; 8 và 16 là bài kiểm tra/đánh giá sẵn sàng |
