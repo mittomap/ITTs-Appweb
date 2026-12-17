@@ -46,6 +46,14 @@ window.App = window.App || {};
   /* Dãy số hoạt động gọn MỘT dòng (docs/10 mục 26). Khung [data-sqfit="khóa"] chứa các nút [data-sqi] (nút đang làm có aria-current="step")
      và hai nút "…" [data-sqmv="-1"|"1"]. Đo bề ngang khung cha, chỉ hiện số vừa một dòng; gần tới mép thì trượt từng số (hiện số kế, ẩn số đã qua).
      Bấm "…" lật sang nhóm số trước/sau. Dải màu .sq-strip bên dưới (nếu có) hiện khi có số bị ẩn để vẫn thấy đúng/sai cả phần. */
+  /* Kết quả tốt nhất của một phần buổi học: lần làm hiện tại hoặc lần cũ trước khi bấm "Làm lại cả phần" (ps.top).
+     Dùng cho mở khóa phần sau, tiến độ buổi/khóa, trang Tiến độ: làm lại chỉ là luyện thêm, không làm tụt điểm (docs/10 mục 27). */
+  A.bestRes = (ps) => {
+    if (!ps) return {};
+    /* Lần đang làm dở chưa thay lần cũ (để số đã làm, số đúng không tụt giữa chừng); làm hết phần mà tốt hơn hoặc bằng thì lấy lần mới */
+    const r = ps.res || {}, t = ps.top, c = (x) => Object.values(x || {}).filter((v) => v === true).length;
+    return !t || (ps.done && c(r) >= c(t)) ? r : t;
+  };
   const SQW = {};
   let sqRO = null, sqObs = null;
   A.sqFit = (root, mv) => {

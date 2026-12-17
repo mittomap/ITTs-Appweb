@@ -315,3 +315,11 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - **Vẫn thấy cả phần:** khi có số bị ẩn, dải màu mảnh `.sq-strip` bên dưới hiện đủ mọi hoạt động (xanh đúng, hồng sai, đỏ đang làm); trình đọc màn hình nghe "Đang hiện hoạt động a–b trong n. Đúng x, sai y, chưa làm z" (chữ `sqShown`, `sqTally` trong Chữ trên app).
 - **Không áp dụng:** bảng số câu trong đề thi thử / luyện tập (`A.rl.nav`): đó là bảng soát bài trước khi nộp, học viên cần thấy cùng lúc mọi câu chưa làm / đã đánh dấu, nên giữ hiện đủ (số nhỏ 30px, đề dài nhất xuống 2 dòng). Danh sách hoạt động trong trình soạn là danh sách dọc, không phải dãy số.
 
+## 27. Làm lại không được làm mất kết quả đã có (17/12/2026, anh hỏi "làm lại cả phần thì có mất lịch sử đã làm ko")
+
+- **Làm lại là luyện thêm:** bấm làm lại (cả phần, cả đề, cả bài) không được làm tụt điểm, tiến độ, mở khóa hay danh hiệu đã đạt. Buổi học giữ lần tốt nhất của phần ở `ps.top`; mọi chỗ đọc kết quả phần dùng `A.bestRes(ps)` (util.js), không đọc thẳng `ps.res`. Lần đang làm dở không thay lần cũ; làm hết phần mà bằng hoặc hơn thì lấy lần mới.
+- **Còn mất gì thì hỏi trước:** thao tác xóa kết quả đang có phải hỏi bằng hộp thoại chung `A.dialog`, nói rõ cái gì bắt đầu lại và cái gì vẫn giữ (điểm cao nhất, Sổ câu sai, tổng XP). Không hỏi khi chưa có kết quả hoặc khi học viên đang ở màn hết tim (đã chủ động chọn).
+- **Nút X là thoát, không bao giờ là xóa:** dấu X trên thẻ, khung làm bài nghĩa là đóng/thoát và giữ kết quả. Hành động làm lại dùng chữ rõ ("Làm lại cả phần") ở màn kết quả, không đặt sau một icon.
+- **Nói thật:** chỗ hiện kết quả của lần đang làm lại phải ghi rõ đó là điểm cao nhất được giữ ("Cao nhất 6/7 · đang làm lại", "Điểm cao nhất của phần: 6/7"), không để hai con số mâu thuẫn mà không giải thích.
+- **Đã rà:** Luyện tập, Thi thử (kết quả đã lưu vào lịch sử trước khi làm lại), Module khác, Chép chính tả (làm lại chỉ là lượt mới trong trang, kết quả cũ đã lưu riêng).
+
