@@ -52,7 +52,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **File chính:** `src/js/views/lesson.js`, `src/js/views/pages.js` (trang chủ, danh sách khóa, chi tiết khóa), dữ liệu `src/js/data/courses.js`, `vstep.js`, `roadmap.js`.
 - **Dữ liệu:** `S.lessons[<mã buổi>]` (đáp án, phần, tim, combo, `done`; `notes` cũ đã chuyển sang câu hỏi Mentor), `S.lastLesson`.
 - **Bài học mọi khóa:** khóa nào có buổi đã soạn (`COURSE_SESSIONS`) thì trang khóa hiện danh sách buổi, vào học từng phần như B1, có Sổ câu sai riêng (`#/khoa-hoc/<khóa>/so-cau-sai`). Khóa chưa mua chỉ hiện bài học khi xem trước trong trình soạn hoặc bật Sửa trực tiếp.
-- **Nội dung mẫu:** VSTEP A2 đủ 24 buổi (`data/sessions-vstep-a2.js`), VSTEP B1 đủ 30 buổi (`data/sessions-vstep-b1.js` nối tiếp buổi 1–2 trong `vstep.js`), VSTEP B2 36 buổi, Luyện đề 12 buổi (`data/sessions-vstep-b2.js`, `sessions-vstep-ld.js`); APTIS A2 24 buổi, APTIS B1 24 buổi, B1 Fast Track 16 buổi, APTIS B2 24 buổi (`sessions-aptis-a2.js`, `sessions-aptis-b1.js`, `sessions-aptis-b1ft.js`, `sessions-aptis-b2.js`, lộ trình APTIS ở `syllabus-aptis.js`); nguồn, khuôn và danh sách cần giáo viên soát ở [06-noi-dung-mau-cac-khoa.md](06-noi-dung-mau-cac-khoa.md). Kiểm tra: `node scripts/check-sessions.js`.
+- **Nội dung mẫu:** Pre-VSTEP (id `vstep-a2`) đủ 24 buổi (`data/sessions-vstep-a2.js`), VSTEP B1 đủ 27 buổi (Sheet sale 17/12/2026 tô đỏ và ghi "BỎ" buổi 28 Full Mock 2 trên máy, 29 Chữa Mock 2, 30 Tổng kết; anh xác nhận B1 còn 27 buổi) (`data/sessions-vstep-b1.js` nối tiếp buổi 1–2 trong `vstep.js`), VSTEP B2 36 buổi (`data/sessions-vstep-b2.js`); VSTEP B1 Cấp tốc (`vstep-b1ct`, 12 buổi) mới có lộ trình buổi và trang giới thiệu, chưa có bài trong app (khóa Luyện đề `vstep-ld` cũ đã bỏ cùng `sessions-vstep-ld.js`); APTIS A2 24 buổi, APTIS B1 24 buổi, B1 Fast Track 16 buổi, APTIS B2 24 buổi (`sessions-aptis-a2.js`, `sessions-aptis-b1.js`, `sessions-aptis-b1ft.js`, `sessions-aptis-b2.js`, lộ trình APTIS ở `syllabus-aptis.js`); nguồn, khuôn và danh sách cần giáo viên soát ở [06-noi-dung-mau-cac-khoa.md](06-noi-dung-mau-cac-khoa.md). Kiểm tra: `node scripts/check-sessions.js`.
 - **Giới hạn:** quyền sở hữu khóa (`owned`) là dữ liệu mẫu; Viết/Nói tự chấm.
 
 ### 2. Flashcard và Sổ tay
@@ -78,7 +78,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 
 ### 5. Thi thử
 - **Mô tả:** VSTEP bậc 3–5 đủ 4 kỹ năng, đồng hồ từng phần, Nghe một lần, nộp bài, quy đổi điểm, giữ bài khi F5. Đề dạng nhiều phần (`secs`): A2 (Đọc, Nghe nghe 2 lần, Viết 3 phần) và APTIS A2, B1, B2 (Core → Đọc → Nghe → Viết → Nói). Phần Nói của đề APTIS: dạng phần `speak`, học viên tự nói theo đồng hồ chuẩn bị / nói, câu mẫu hiện sau khi nộp, không chấm. Phần có `fixed: true` giữ nguyên thứ tự phương án (Man / Woman / Both, tên người).
-- **Chia theo kỳ thi và khóa:** như Luyện tập. Đề 1 thuộc VSTEP B1, đề 2 VSTEP B2, đề 3–4 Luyện đề, đề 5 VSTEP A2, đề 6–8 APTIS A2, B1, B2. Bảng cấu trúc đề đổi theo kỳ thi (`A.VSTEP_FORMAT`, `A.APTIS_FORMAT`).
+- **Chia theo kỳ thi và khóa:** như Luyện tập. Đề 1 thuộc VSTEP B1, đề 2 VSTEP B2, đề 3–4 VSTEP B1 Cấp tốc (trước 17/12/2026 thuộc Luyện đề), đề 5 Pre-VSTEP, đề 6–8 APTIS A2, B1, B2. Bảng cấu trúc đề đổi theo kỳ thi (`A.VSTEP_FORMAT`, `A.APTIS_FORMAT`).
 - **File chính:** `src/js/views/mock.js`, `mock-a2.js`, dữ liệu `src/js/data/mock1–5.js`, `mock-aptis.js`.
 - **Dữ liệu:** `localStorage['itts-mock-<mã đề>']` (bài làm + đồng hồ), kết quả `S.tests`.
 - **Giới hạn:** điểm Viết/Nói tự đánh giá; giờ thi tính trên máy học viên.
@@ -346,7 +346,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **File chính:** `src/admin/studio.js`, `studio.css`, `src/js/pv.js`.
 - **Dữ liệu:** `itts-admin-draft`, giao diện `itts-studio-ui`.
 - **Xóa hàng loạt:** ở trang phần có nút *Xóa toàn bộ hoạt động*; trang buổi có *Xóa toàn bộ phần*; trang khóa có *Xóa toàn bộ buổi* (xóa lộ trình và nội dung buổi) và *Xóa khóa* (xóa khóa, lộ trình, nội dung buổi; đề luyện/thi thử gắn khóa đó chuyển về nhóm theo trình độ). Hộp xác nhận ghi rõ số mục sẽ xóa, xóa xong bấm Hoàn tác được. Khóa chính (`MAIN_COURSE`) không xóa được. Bên app, buổi hoặc phần chưa có hoạt động hiện trang chờ "đang được soạn".
-- **Luyện tập và Thi thử xếp theo khóa:** cây trình soạn nhóm đề theo khóa (VSTEP A2, B1, B2, Luyện đề, APTIS…, thêm nhóm "Dùng chung" nếu có đề không thuộc khóa nào); bấm tên khóa để mở nhóm, đề thêm mới thuộc khóa đang chọn. Mỗi đề có trường `course` (mục **Thuộc khóa**); để trống thì tự suy theo kỳ thi (`exam`, mặc định VSTEP) + trình độ (`level`), không có trình độ thì về khóa chính (hàm `courseOfT` trong `studio.js`). Đường dẫn trình soạn không đổi.
+- **Luyện tập và Thi thử xếp theo khóa:** cây trình soạn nhóm đề theo khóa (Pre-VSTEP, B1, B2, B1 Cấp tốc, APTIS…, thêm nhóm "Dùng chung" nếu có đề không thuộc khóa nào); bấm tên khóa để mở nhóm, đề thêm mới thuộc khóa đang chọn. Mỗi đề có trường `course` (mục **Thuộc khóa**); để trống thì tự suy theo kỳ thi (`exam`, mặc định VSTEP) + trình độ (`level`), không có trình độ thì về khóa chính (hàm `courseOfT` trong `studio.js`). Đường dẫn trình soạn không đổi.
 - **Soạn buổi cho mọi khóa:** buổi chưa có nội dung hiện nút **Thêm phần** (bắt đầu với một phần) hoặc **Tạo khung 5 phần**; sau đó sửa phần và hoạt động y như B1 (thêm, nhân bản, kéo đổi thứ tự, chuyển hoạt động sang phần khác, xem trước, tìm nhanh, báo lỗi). Khóa khác soạn buổi bất kỳ, không cần theo thứ tự; xóa dòng lộ trình thì nội dung buổi đó cũng xóa (có Hoàn tác).
 - **Giới hạn:** riêng B1 (`VSTEP_SESSIONS` ánh xạ theo vị trí) vẫn phải soạn buổi theo thứ tự. Bài nghe là lời đọc máy (TTS), chưa tải file âm thanh.
 
@@ -918,3 +918,13 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Web: tiêu đề Học phí, SEO, chia sẻ đổi "từ 65.800đ/tháng" thành "từ {leFrom} một khóa"; các dòng "12 tháng", "3 tháng Mentor", "Tặng 1 buổi / 1 module" dùng biến.
 - Đã thử: đổi giá Khóa lẻ 490k thành 590k, đổi hạn Trọn bộ, bỏ quà module, đổi giá Mentor: mọi thẻ, dòng phụ, tiết kiệm, % giảm, tiêu đề tự đổi đúng.
 
+
+## Thời lượng buổi và số buổi mỗi tuần theo chính sách khóa (17/12/2026)
+
+- Khóa VSTEP (Pre-VSTEP, B1, B2, B1 Cấp tốc) có trường `mins: 120` và `perWeek: 3` trong `A.COURSES` (admin app › Khóa học: ô **Số phút mỗi buổi**, **Số buổi mỗi tuần**), theo Sheet sale: 2 giờ/buổi, 3 buổi/tuần.
+- `A.sesMins(c)` lấy `c.mins` nếu có, không thì ước từ bài (`A.lessonMins`); `A.sesLen(c)` ghi "2 giờ" (số cố định) hoặc "khoảng N phút" (ước). Thẻ khóa, trang khóa, đầu trang khóa và khối **Thời lượng** dùng hai hàm này; khối Thời lượng có chữ sửa được ở admin (`UI_TEXT.durHead`, `durSub`).
+- `lessonMins` vẫn dùng cho Nhịp học (pace.js), Lộ trình (plan.js): chữ ghi "mỗi buổi học trên app" để không lẫn với 2 giờ của buổi lớp. Trang chủ (`UI_TEXT.heroNote`) dùng `{thoiluong}`.
+- Thẻ buổi học của khóa có `mins` cố định không ghi số phút từng buổi (tránh hai con số trên cùng trang).
+- `A.PATHS.VSTEP` = Pre-VSTEP → B1 → B2; khóa không nằm trong lộ trình (B1 Cấp tốc) thì trang khóa ẩn khối "Vị trí trong lộ trình". `COURSE_INFO.booksHead` (tùy chọn) đổi tiêu đề ô Học liệu.
+- Nháp admin cũ còn giá trị chính sách cũ (Nền tảng A2, B1 30 buổi, Đạt B2, lộ trình cũ) được `A.contentFill` thay bằng bản mới khi mở; khóa `vstep-ld` bị bỏ khỏi nháp (`GONE`).
+- Nguồn và bảng đối chiếu: [chinh-sach-khoa-hoc.md](chinh-sach-khoa-hoc.md).

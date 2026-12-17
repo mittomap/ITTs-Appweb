@@ -629,7 +629,8 @@
     heroTrialDone: 'Bạn đã học thử xong. Chọn khóa theo kỳ thi và trình độ mục tiêu để học tiếp', heroNoCourse: 'Bạn chưa có khóa học nào. Chọn khóa theo kỳ thi và trình độ mục tiêu để bắt đầu', heroPickBtn: 'Xem các khóa học',
     sideMine: 'Tiếp tục học', sideMineC: 'Khóa đang học', grpMine: 'Khóa đang học', /* thanh bên; nhãn nhóm đề ở Luyện tập, Thi thử */
     topVstep: 'Câu hỏi VSTEP', /* nhãn nhỏ trên khối Luyện nhanh khi học viên đang xem kỳ thi khác */
-    heroNote: 'Mỗi buổi chừng {phut} phút, từng phần ngắn đi lần lượt.', /* {phut}: số phút một buổi của khóa đang học */
+    durHead: '{buoi} buổi · {gio} giờ · {tuan} tuần', durSub: 'Mỗi buổi {moiBuoi}, {soBuoi} buổi/tuần.', /* trang khóa › Thời lượng (khóa có số phút và số buổi/tuần theo chính sách sale): {buoi} số buổi, {gio} tổng giờ, {tuan} số tuần, {moiBuoi} thời lượng một buổi, {soBuoi} số buổi mỗi tuần */
+    heroNote: 'Mỗi buổi {thoiluong}, từng phần ngắn đi lần lượt.', /* {thoiluong}: thời lượng một buổi của khóa đang học ("2 giờ" nếu khóa ghi cố định, không thì "khoảng N phút"); {phut}: số phút */
     lessonLoading: 'Đang mở bài học…',
     lessonLoadFail: 'Chưa tải được bài học. Kiểm tra mạng rồi thử lại.',
     lessonLoadRetry: 'Thử lại',

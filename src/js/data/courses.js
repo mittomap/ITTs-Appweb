@@ -8,14 +8,14 @@
   };
   A.LEVEL_COLORS = { A2: '#0E7490', B1: '#15803D', B2: '#1D4ED8', C1: '#6D28D9', '6': '#B45309' };
   A.COURSES = [
-    { id: 'vstep-a2', exam: 'VSTEP', target: 'A2', targetName: 'Nền tảng A2', band: 'Pre-VSTEP · cầu nối sang B1', owned: false, content: false, sessions: 24,
+    { id: 'vstep-a2', title: 'Pre-VSTEP', exam: 'VSTEP', target: 'A2', targetName: 'A2 vững', band: 'Pre-VSTEP · cầu nối sang B1', owned: false, content: false, sessions: 24, mins: 120, perWeek: 3,
       cover: '', short: 'Xây nền ngữ pháp, từ vựng A1–A2 và làm quen dạng đề VSTEP trước khi vào khóa B1.' },
-    { id: 'vstep-b1', exam: 'VSTEP', target: 'B1', targetName: 'Đạt B1', band: 'Điểm VSTEP 4.0–5.5', owned: true, content: true, sessions: 30,
-      cover: '', short: 'Đạt B1 với đủ 4 kỹ năng theo đúng dạng đề VSTEP bậc 3–5, có 2 Full Mock trên máy kèm đáp án và tiêu chí tự chấm.' },
-    { id: 'vstep-b2', exam: 'VSTEP', target: 'B2', targetName: 'Đạt B2', band: 'Điểm VSTEP 6.0–8.0', owned: true, content: false, sessions: 36,
+    { id: 'vstep-b1', exam: 'VSTEP', target: 'B1', targetName: 'Đạt B1', band: 'Điểm VSTEP 4.0–5.5', owned: true, content: true, sessions: 27, mins: 120, perWeek: 3,
+      cover: '', short: 'Đạt B1 với đủ 4 kỹ năng theo đúng dạng đề VSTEP bậc 3–5, có Full Mock trên máy và chữa 1-1.' },
+    { id: 'vstep-b2', exam: 'VSTEP', target: 'B2', targetName: 'Bứt tốc B2', band: 'Điểm VSTEP 6.0–8.0', owned: true, content: false, sessions: 36, mins: 120, perWeek: 3,
       cover: '', short: 'Bứt tốc lên B2: đọc bài học thuật, nghe bài giảng, luận 4 dạng, nói lập luận chủ đề xã hội.' },
-    { id: 'vstep-ld', title: 'VSTEP Luyện đề', exam: 'VSTEP', target: '6', lvlLabel: 'Full test', targetName: 'Giữ vững B1 / B2', band: 'Học ngay trước kỳ thi', owned: false, content: false, sessions: 12,
-      cover: '', short: 'Luyện đề cấp tốc: 6 full test đúng giờ thi thật, có bài mẫu và tiêu chí tự chấm Nói, Viết.' },
+    { id: 'vstep-b1ct', title: 'VSTEP B1 Cấp tốc', exam: 'VSTEP', target: 'B1', lvlLabel: 'Cấp tốc', targetName: 'Đạt B1 (bậc 3)', band: 'Trung bình 4 kỹ năng từ 4.0', owned: false, content: false, sessions: 12, mins: 120, perWeek: 3,
+      cover: '', short: 'Đường nhanh cho học viên A1+ đến A2 cần chứng chỉ B1 sớm: 12 buổi theo khung Dựng khung → Đủ 4 kỹ năng → Chiến thuật và thi thử → Nước rút; giáo viên chấm 6 bài Viết, 2 lượt Nói.' },
     { id: 'aptis-a2', exam: 'APTIS', target: 'A2', targetName: 'Nền tảng A2', band: 'Aptis ESOL General', owned: false, content: false, sessions: 24,
       cover: '', short: 'Xây nền A2 và làm quen 5 phần thi Aptis: Core, Đọc, Nghe, Nói, Viết.' },
     { id: 'aptis-b1', exam: 'APTIS', target: 'B1', targetName: 'B1 cả 4 kỹ năng', band: 'Core từ 35/50', owned: false, content: false, sessions: 24,

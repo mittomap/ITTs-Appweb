@@ -69,7 +69,7 @@
       sample: 'Dear Sir or Madam,\n\nI am writing to complain about a pair of wireless headphones that I bought from your website on 2nd March (order number 4581).\n\nAt first, the headphones worked well. However, after only one week, the left side stopped producing any sound, even when fully charged. I have tried connecting them to two different phones, but the problem is still there. I have also reset them as the user guide explains, but nothing has changed.\n\nAs the headphones are still under warranty, I would like you to replace them with a new pair. If this is not possible, I would prefer a full refund.\n\nI have attached a copy of my receipt. I look forward to hearing from you soon.\n\nYours faithfully,\nMinh Tran'
     },
     {
-      id: 'writing-4', course: 'vstep-ld', skill: 'writing', title: 'Writing Task 2 – Essay công nghệ', mins: 40, level: 'B2–C1', min: 250,
+      id: 'writing-4', course: 'vstep-b2', skill: 'writing', title: 'Writing Task 2 – Essay công nghệ', mins: 40, level: 'B2–C1', min: 250,
       desc: 'Bài luận quan điểm khoảng 250 từ về điện thoại thông minh và trẻ em.',
       prompt: 'Many children now have their own smartphones at a young age. Do the advantages of this outweigh the disadvantages? Give reasons and examples. You should write at least 250 words.',
       checks: ['Trả lời thẳng câu hỏi ở mở bài', 'Cân nhắc cả lợi và hại', 'Ví dụ cụ thể', 'Kết luận nhất quán với mở bài', 'Từ nối và từ vựng chủ đề công nghệ'],
