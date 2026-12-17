@@ -1022,7 +1022,10 @@
       if (!mqFlashT) { mqTitle0 = document.title; let k = 0; mqFlashT = setInterval(() => { document.title = k++ % 2 ? mqTitle0 : '(!) ' + t; if (!document.hidden) { clearInterval(mqFlashT); mqFlashT = 0; document.title = mqTitle0; } }, 1000); }
     }
   };
-  let mqInSeen = null, mqOddT = {}, mqOkU = {}, mqLastIn = null, mqPrevSt = '', mqGoneWarned = '', mqGoneTm = 0, mqGoneWait = '';
+  let mqInSeen = null, mqOddT = {}, mqOkU = {}, mqLastIn = null, mqPrevSt = '', mqGoneTm = 0;
+  /* Đã bíp vắng 30 giây / đã bấm Chờ thêm cho lượt nào: giữ qua F5 (sessionStorage), không bíp lại, khối không bung lại (QA 17/12/2026) */
+  const mqSS = (k, v) => { try { if (v === undefined) return sessionStorage.getItem('itts-mq-' + k) || ''; if (v) sessionStorage.setItem('itts-mq-' + k, v); else sessionStorage.removeItem('itts-mq-' + k); } catch (e) { /* bỏ qua */ } return v || ''; };
+  let mqGoneWarned = mqSS('gwarn'), mqGoneWait = mqSS('gwait');
   const mqGoneWarn = 30000; /* vắng bao lâu (tính từ lúc đã rời phòng) thì bật thẻ cảnh báo: bằng khoảng app học viên tự vào lại sau F5 */
   const mqNm = (s) => String(s || '').replace(/\s*\(\d{3,8}\)\s*$/, ''); /* tên hiển thị trong Zoom kèm mã lượt "(8641)": chữ báo Mentor bỏ mã */
   /* Trạng thái lượt hiện tại cho mentor (16/12/2026, anh hỏi): call = đang gọi, conn = học viên đã bấm Vào phòng / đang ở phòng chờ Zoom,
@@ -1055,7 +1058,7 @@
     const roomsList = `<ul class="mqc-rooms" data-tour-at="mqh-rooms">${R.map(roomRow).join('')}</ul>`;
     if (!mineR) {
       A.mq.zkSet('', []);
-      mqGoneWarned = ''; mqGoneWait = ''; mqLastIn = null; mqPrevSt = ''; clearTimeout(mqGoneTm); /* Kết thúc ca: không để thẻ vắng kẹt lại, không báo muộn cho lượt cũ */
+      mqGoneWarned = mqSS('gwarn', ''); mqGoneWait = mqSS('gwait', ''); mqLastIn = null; mqPrevSt = ''; clearTimeout(mqGoneTm); /* Kết thúc ca: không để thẻ vắng kẹt lại, không báo muộn cho lượt cũ */
       const free = R.filter((y) => !A.mq.liveBy(y.id)), can = !!free.length && (demo || (live && key));
       return `<section class="qtr-card mqc-lobby" data-tour-at="mqh-shift">
         <span class="mp-av mqc-av" aria-hidden="true">${esc(mpInit(nm || 'M'))}</span>
@@ -1115,17 +1118,17 @@
     /* Học viên rời phòng (anh duyệt 17/12/2026, docs/10 mục 24): thẻ cố định + bíp, thông báo máy khi ở tab khác.
        (1) tự bấm Rời phòng, xong lượt; (2) rời Zoom mà lượt còn (mất mạng, đóng app): cảnh báo ở tới khi xử lý, có nút Xong lượt; (3) vào lại: báo, đóng cảnh báo */
     if (mqLastIn && (!cur || cur.id !== mqLastIn.id)) {
-      const x = d.list.concat(d.hist).find((z) => z.id === mqLastIn.id); if (mqGoneWait === mqLastIn.id) mqGoneWait = '';
+      const x = d.list.concat(d.hist).find((z) => z.id === mqLastIn.id); if (mqGoneWait === mqLastIn.id) mqGoneWait = mqSS('gwait', '');
       if (x && (x.endWhy === 'self' || x.endWhy === 'gone')) { const nm = mqNm(x.name), k = x.endWhy === 'gone' ? 'sayGoneEnd' : 'sayEnd'; setTimeout(() => mqAlert(A.mq.tx(k, { name: nm }), { tag: 'end' }), 0); } /* gone: máy chủ tự đóng lượt vì học viên vắng quá lâu */
-      if (mqGoneWarned === mqLastIn.id) mqGoneWarned = '';
+      if (mqGoneWarned === mqLastIn.id) mqGoneWarned = mqSS('gwarn', '');
       mqLastIn = null;
     }
     if (cur && cur.status === 'in') mqLastIn = { id: cur.id, name: cur.name };
     /* F5 / mạng chập chờn: app học viên tự vào lại trong khoảng 30 giây đầu, nên vắng ngắn chỉ hiện chữ trên thanh ("đã rời phòng", đồng hồ dừng), không bíp.
        Vắng quá mqGoneWarn giây mới bật thẻ cảnh báo */
-    if (cur && mqCurSt === 'left' && mqGoneAt && now - mqGoneAt >= mqGoneWarn && mqGoneWarned !== cur.id) { mqGoneWarned = cur.id; const nm = mqNm(cur.name); setTimeout(() => mqAlert(A.mq.tx('sayGone', { name: nm }), { noCard: true, tag: 'gone' }), 0); } /* vắng quá 30 giây: khối vàng ngay tại thanh lượt (goneBox, anh 17/12/2026), ở đây chỉ bíp + thông báo máy khi ở tab khác */
+    if (cur && mqCurSt === 'left' && mqGoneAt && now - mqGoneAt >= mqGoneWarn && mqGoneWarned !== cur.id) { mqGoneWarned = mqSS('gwarn', cur.id); const nm = mqNm(cur.name); setTimeout(() => mqAlert(A.mq.tx('sayGone', { name: nm }), { noCard: true, tag: 'gone' }), 0); } /* vắng quá 30 giây: khối vàng ngay tại thanh lượt (goneBox, anh 17/12/2026), ở đây chỉ bíp + thông báo máy khi ở tab khác */
     clearTimeout(mqGoneTm); if (cur && mqCurSt === 'left' && mqGoneAt && mqGoneWarned !== cur.id) mqGoneTm = setTimeout(rerender, Math.max(500, mqGoneWarn - (now - mqGoneAt) + 200)); /* vẽ lại đúng lúc hết hạn để bật thẻ (một hẹn giờ) */
-    if (cur && mqPrevSt === 'left' && mqCurSt === 'in' && cm && !cm.hold) { /* thấy thật trong phòng, không phải còn ở phòng chờ Zoom */ if (mqGoneWait === cur.id) mqGoneWait = ''; if (mqGoneWarned === cur.id) { mqGoneWarned = ''; const nm = mqNm(cur.name); setTimeout(() => mqAlert(A.mq.tx('sayBack', { name: nm }), { tag: 'back' }), 0); } } /* vào lại sau khi đã cảnh báo mới báo; F5 nhanh thì im */
+    if (cur && mqPrevSt === 'left' && mqCurSt === 'in' && cm && !cm.hold) { /* thấy thật trong phòng, không phải còn ở phòng chờ Zoom */ if (mqGoneWait === cur.id) mqGoneWait = mqSS('gwait', ''); if (mqGoneWarned === cur.id) { mqGoneWarned = mqSS('gwarn', ''); const nm = mqNm(cur.name); setTimeout(() => mqAlert(A.mq.tx('sayBack', { name: nm }), { tag: 'back' }), 0); } } /* vào lại sau khi đã cảnh báo mới báo; F5 nhanh thì im */
     mqPrevSt = cur ? mqCurSt : '';
     if (mqCurSt === 'left' && mqLeftPoll !== cur.id) { mqLeftPoll = cur.id; A.mq.poll(true); } else if (mqCurSt === 'in') mqLeftPoll = ''; /* học viên rời Zoom: hỏi máy chủ ngay, nếu học viên bấm Kết thúc thì lượt đóng luôn */
     const sure = cur && cur.zc ? A.mq.zoom.byCode(cur.zc, ppl) : null;
@@ -1153,10 +1156,11 @@
         ${ppl.length ? `<ul class="mqh-ppl">${ppl.map((u) => `<li><b>${esc(u.name)}</b>${u.hold ? ' <span class="tag er-t-amb">phòng chờ</span>' : cm && cm.id === u.id ? ' <span class="tag er-t-grn">đúng lượt</span>' : ''}${u.muted ? ' <span class="tag">tắt mic</span>' : ''}<span class="qtr-ra">${odd.includes(u) && cur ? `<button class="qtr-btn ghost sm" data-a="mqzok" data-uid="${u.id}">Đúng học viên</button>` : ''}${pBtns(u)}</span></li>`).join('')}</ul>` : '<p class="qtr-mute">Chưa có ai khác trong cuộc họp.</p>'}</section>`;
     /* Thanh trên: phòng, người trực, kết nối, đồng hồ lượt, nút lượt */
     const N = A.mq.net(), ok = demo || N.net !== false;
-    const ps = cur && A.mq.paused(cur), left = cur && cur.status === 'in' ? A.mq.turnLeft(cur) : 0;
+    /* Học viên vắng: đồng hồ đứng yên ở mốc vắng (máy chủ có thể chưa kịp dừng; trước đây số trừ dần rồi nhảy ngược khi máy chủ dừng, QA 17/12/2026) */
+    const ps = cur && A.mq.paused(cur), left = cur && cur.status === 'in' ? A.mq.turnLeft(cur) + (mqCurSt === 'left' && mqGoneAt ? (!A.mq.api() ? now - mqGoneAt : cur.run ? Math.max(0, now - Math.max(mqGoneAt, +cur._rx || now)) : 0) : 0) : 0;
     /* Học viên vắng quá 30 giây, lượt còn giữ: khối vàng ngay tại thanh lượt, một chỗ báo duy nhất (anh 17/12/2026). Chờ thêm: thu gọn, không hỏi lại; Xong lượt: chỉ đóng lượt này, không mời ai */
     const goneLong = !!(cur && mqCurSt === 'left' && mqGoneAt && now - mqGoneAt >= mqGoneWarn), gW = goneLong && mqGoneWait === cur.id;
-    const goneBox = goneLong ? `<div class="mqs-gone${gW ? ' wait' : ''}" role="${gW ? 'status' : 'alert'}"><span class="mqs-gone-ic" aria-hidden="true">${A.icon && A.icon.alert ? A.icon.alert(18) : '!'}</span><span class="mqs-gone-tx"><b>${esc(A.mq.tx(gW ? 'goneWaitT' : 'goneT', { name: mqNm(cur.name) }))}</b><small>${esc(A.mq.tx('goneS'))}</small></span><span class="mqs-gone-acts">${gW ? '' : `<button class="qtr-btn ghost sm" data-a="mqgwait" data-id="${esc(cur.id)}">${esc(A.mq.tx('goneWaitBtn'))}</button>`}<button class="qtr-btn sm" data-a="mqgend" data-room="${esc(r.id)}" data-id="${esc(cur.id)}">${esc(A.mq.tx('sayGoneBtn'))}</button></span></div>` : '';
+    const goneBox = goneLong ? `<div class="mqs-gone${gW ? ' wait' : ''}" role="${gW ? 'status' : 'alert'}"><span class="mqs-gone-ic" aria-hidden="true">${A.icon && A.icon[gW ? 'timer' : 'alert'] ? A.icon[gW ? 'timer' : 'alert'](18) : '!'}</span><span class="mqs-gone-tx"><b>${esc(A.mq.tx(gW ? 'goneWaitT' : 'goneT', { name: mqNm(cur.name) }))}</b><small>${esc(A.mq.tx('goneS'))} · ${esc(A.mq.tx('goneAway'))} <span data-mqaway="${mqGoneAt}">${mqClock(now - mqGoneAt)}</span></small></span><span class="mqs-gone-acts">${gW ? '' : `<button class="qtr-btn ghost sm" data-a="mqgwait" data-id="${esc(cur.id)}">${esc(A.mq.tx('goneWaitBtn'))}</button>`}<button class="qtr-btn sm" data-a="mqgend" data-room="${esc(r.id)}" data-id="${esc(cur.id)}">${esc(A.mq.tx('sayGoneBtn'))}</button></span></div>` : '';
     const timer = !cur ? `<div class="mqs-clock idle"><small>Lượt hiện tại</small><b>Chưa có ai</b></div>`
       : mqCurSt === 'conn' ? `<div class="mqs-clock call conn" role="status"><small>${esc(A.mq.tx('hConn', { name: cur.name }))}</small><b>${esc(A.mq.tx('hConnB'))}<span class="mqh-zc-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></b></div>`
       : mqCurSt === 'left' ? `<div class="mqs-clock pause" role="status"><small>${esc(A.mq.tx(goneLong ? 'hLeftLong' : 'hLeft', { name: mqNm(cur.name) }))}</small><b>${mqClock(left)}</b></div>`
@@ -1877,6 +1881,7 @@
     mqPres = pres;
     mqSig = sg; const now = Date.now(), cs = +(A.mq.cfg().callSecs) || 30;
     root.querySelectorAll('[data-mqbrk]').forEach((x) => { const l = A.mq.breakMs() - (now - +x.dataset.mqbrk); if (l <= 0) { x.removeAttribute('data-mqbrk'); setTimeout(rerender, 0); } else x.textContent = Math.ceil(l / 1000); });
+    root.querySelectorAll('[data-mqaway]').forEach((x) => { x.textContent = mqClock(now - +x.dataset.mqaway); });
     root.querySelectorAll('[data-mqcd]').forEach((x) => { x.textContent = Math.max(0, Math.ceil((cs * 1000 - (now - +x.dataset.mqcd)) / 1000)); });
     root.querySelectorAll('[data-mqleft]').forEach((x) => { const e0 = A.mq.read(false).list.find((z) => z.id === x.dataset.mqleft); if (!e0) return; const lf = A.mq.turnLeft(e0); x.textContent = mqClock(lf); const w = x.closest('.mqs-clock'); if (w) { w.classList.toggle('over', lf < 0); w.classList.toggle('warn', lf >= 0 && lf < (+A.mq.cfg().warnMins || 1) * 6e4); } });
   }, 1000);
@@ -2033,8 +2038,8 @@
     if (a === 'mqto') { const e = A.mq.callTo(b.dataset.id, b.dataset.room); if (e) A.toast(A.mq.tx('tInvited', { next: mqNm(e.name) }), 'ok'); return rerender(); }
     if (a === 'mqdone') { const xs = A.mq.read(false).list.find((e) => e.room === b.dataset.room && e.status === 'in'); if (xs && mqND[xs.id] && mqND[xs.id].dirty) mqNoteSave(xs, false); }
     if (a === 'mqdone') { if (mqZ.st === 'on' && mqZ.host) { const x0 = A.mq.read(false).list.find((e) => e.room === b.dataset.room && e.status === 'in'), fx = (L) => (x0.zc && A.mq.zoom.byCode(x0.zc, L)) || A.mq.zoom.match(x0.name, L), u0 = x0 ? fx(A.mq.zoom.people()) : null; /* Không mời ra ngay (Zoom sẽ báo học viên bị đuổi): app của học viên tự rời phòng và hiện popup kết thúc lượt. Sau 30 giây vẫn còn trong Zoom (vd. vào bằng app Zoom trên điện thoại) thì mới mời ra */ if (u0) { const uid0 = u0.id; setTimeout(() => { /* chỉ đúng người cũ theo id Zoom ghi lúc bấm (không tìm lại theo tên: dễ trúng người kế tiếp trùng tên), kể cả khi bị Zoom đẩy về phòng chờ; không bao giờ mời ra người đang khớp lượt hiện tại */ const u1 = A.mq.zoom.people().find((u) => u.id === uid0), c1 = A.mq.read(false).list.find((x) => x.room === b.dataset.room && ['in', 'call'].includes(x.status)); if (u1 && !(c1 && ((c1.zc && A.mq.zoom.byCode(c1.zc, [u1])) || mqOkU[u1.id] === c1.id))) A.mq.zoom.expel(u1.id).catch(() => {}); }, 30000); } } const xd = A.mq.read(false).list.find((x) => x.room === b.dataset.room && x.status === 'in'); const e = A.mq.finishRoom(b.dataset.room, !!b.dataset.next, !!b.dataset.brk, !!(xd && mqCurId === xd.id && mqCurSt === 'left')); /* lost: đóng lượt lúc học viên đang vắng, app học viên mở lại sẽ báo lượt gặp sự cố, mời xếp hàng lại */ /* xác nhận cạnh nút vừa bấm: xong lượt của ai, mời ai tiếp */ if (!b.dataset.brk && (xd || (b.dataset.next && e && e.name))) A.toast(A.mq.tx(b.dataset.next && e && e.name ? (xd ? 'tDoneNext' : 'tInvited') : 'tDone', { name: xd ? mqNm(xd.name) : '', next: e && e.name ? mqNm(e.name) : '' }), 'ok'); if (b.dataset.brk) A.toast(A.mq.tx('tBreak', { s: Math.round(A.mq.breakMs() / 1000) }), 'info'); return rerender(); }
-    if (a === 'mqgwait') { mqGoneWait = b.dataset.id || ''; return rerender(); }
-    if (a === 'mqgend') { /* khối vắng: chỉ đóng đúng lượt này (lượt có thể đã đổi), không mời người kế tiếp; lưu ghi chú đang sửa dở */ const x1 = A.mq.read(false).list.find((z) => z.id === b.dataset.id && z.status === 'in'); if (x1) { if (mqND[x1.id] && mqND[x1.id].dirty) mqNoteSave(x1, false); A.mq.finishRoom(b.dataset.room, false, false, true); A.toast(A.mq.tx('tDone', { name: mqNm(x1.name) }), 'ok'); } mqGoneWait = ''; return rerender(); }
+    if (a === 'mqgwait') { mqGoneWait = mqSS('gwait', b.dataset.id || ''); return rerender(); }
+    if (a === 'mqgend') { /* khối vắng: chỉ đóng đúng lượt này (lượt có thể đã đổi), không mời người kế tiếp; lưu ghi chú đang sửa dở */ const x1 = A.mq.read(false).list.find((z) => z.id === b.dataset.id && z.status === 'in'); if (x1) { if (mqND[x1.id] && mqND[x1.id].dirty) mqNoteSave(x1, false); A.mq.finishRoom(b.dataset.room, false, false, true); A.toast(A.mq.tx('tDone', { name: mqNm(x1.name) }), 'ok'); } mqGoneWait = mqSS('gwait', ''); return rerender(); }
     if (a === 'mqskip') { const id = b.dataset.id, d0 = A.mq.read(false), x = d0.list.find((e) => e.id === id); A.mq.remove(id); if (x) A.mq.callNext(x.room); return rerender(); }
     if (a === 'mqrm') { A.dialog({ title: 'Bỏ học viên khỏi hàng chờ?', html: '<p class="muted">Học viên thấy thông báo lượt đã bị bỏ và có thể xếp hàng lại.</p>', ok: 'Bỏ khỏi hàng', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.mq.remove(b.dataset.id); rerender(); } }); return; }
     if (a === 'mqaf') { mqAsk = b.dataset.f; return rerender(); }

@@ -387,7 +387,7 @@
   const bonus = () => ((api() ? read() : load()).cred || []).filter((c) => c.me).reduce((t, c) => t + (+c.n || 0), 0);
 
   A.mq = {
-    turnLeft, paused, hereSet: (v) => { HERE = v || ''; }, zkSet: (room, ids) => { ZK = { room: room || '', ids: ids || [] }; },
+    turnLeft, paused, hereSet: (v) => { HERE = v || ''; }, zkSet: (room, ids) => { const k0 = ZK.room + '|' + ZK.ids.join(','), n = { room: room || '', ids: ids || [] }; ZK = n; if (ADM && api() && k0 !== n.room + '|' + n.ids.join(',')) setTimeout(() => poll(true), 0); }, /* học viên vào / ra Zoom: báo máy chủ ngay, không chờ nhịp 1,5 giây (đồng hồ hai bên dừng / chạy cùng lúc hơn) */
     say: (t) => say(t), KEY, FORCE, cfg, slots, rooms, roomOpen, liveOn, liveNow, liveBy, myName, hoursNow, setLive, setPause, liveBeat, hb: () => HB, hbSet: (r) => { HB = r || ''; }, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, nextTxt, dayTxt, tx, todaySlots, right, estimate, late, lateMine, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
     /* Đang tải: có máy chủ mà chưa biết máy chủ có trả lời không, hoặc chưa nhận bản hàng chờ đầu tiên. Lúc này không hiện phòng mẫu trong cài đặt */
     loading: () => { const s = srv(); if (s === 'wait') return true; if (s !== 'ok') return false; read(); return !RS.at && !Array.isArray(RS.ready); },

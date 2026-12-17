@@ -153,6 +153,7 @@
     ['hLeftLong', 'Thanh trên trang Điều hành buổi: học viên vắng quá 30 giây, đồng hồ dừng ({name})', '{name} vắng · đồng hồ dừng'],
     ['goneT', 'Khối vàng ở thanh lượt khi học viên vắng quá 30 giây: tiêu đề ({name})', '{name} vắng hơn 30 giây'],
     ['goneS', 'Khối vàng khi học viên vắng: dòng phụ', 'Lượt vẫn giữ, đồng hồ đã dừng'],
+    ['goneAway', 'Khối vàng khi học viên vắng: chữ trước số phút đã vắng (máy chủ tự đóng lượt sau 5 phút vắng)', 'đã vắng'],
     ['goneWaitBtn', 'Khối vàng khi học viên vắng: nút chờ thêm (thu gọn khối, không đóng lượt)', 'Chờ thêm'],
     ['goneWaitT', 'Khối vàng sau khi Mentor bấm Chờ thêm: tiêu đề ({name})', 'Đang chờ {name} vào lại'],
     ['hLeftS', 'Nhãn ngắn (Hôm nay, hồ sơ) khi học viên đã rời Zoom', 'Đã rời phòng'],

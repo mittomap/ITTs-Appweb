@@ -110,6 +110,7 @@
 |---|---|
 | **Trước khi báo xong mọi việc** | **docs/checklist-dong-bo.md** (Danh sách việc kèm theo: đổi X → làm kèm Y → kiểm bằng Z, mẫu báo cáo; web, fanpage ở file cùng tên của repo web) |
 | Mọi việc giao diện (app, admin, Cổng Mentor) | docs/10 (nguyên tắc), docs/09 (cách audit, `float-audit.js`) |
+| Buổi Mentor qua Zoom: trạng thái, chữ, nút, đồng hồ, thông báo hai phía (Cổng Mentor + Hỏi Mentor) | **docs/11-ma-tran-buoi-mentor.md** (ma trận tình huống × thành phần × hai phía, nguồn trạng thái, độ trễ), docs/10 mục 24 (thông báo), docs/07 (đặc tả) |
 | Viết, sửa chữ (app, admin, tour, Sổ tay) | docs/10 mục 19 (giọng văn The Tutors) + `docs/giong-van.md` của repo web |
 | Tìm một tính năng đã làm, lý do, file | docs/02 (`grep -n` theo tên tính năng) |
 | Build, test, đẩy, artifact, CI, sự cố trang trắng, `localStorage` | docs/03 (mục 3, 4, 5, 5a, 8, 9) |
