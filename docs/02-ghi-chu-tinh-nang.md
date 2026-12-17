@@ -172,6 +172,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 
 ### 14. Hồ sơ, thời hạn, cửa hàng
 - **Mô tả:** Thẻ "Thời hạn của bạn" (từng khóa lẻ, mỗi Trọn bộ một ô, Mentor không giới hạn, Mentor theo buổi, Module); cửa hàng 3 tab Gói app / Mentor / Module. Khóa lẻ có hạn riêng, Trọn bộ một hạn chung; gia hạn cộng đúng số tháng vào khóa lẻ hoặc cả Trọn bộ được chọn. Mentor và Module không cộng tháng.
+  - **Ô Mentor theo buổi (audit 17/12/2026):** chưa mua buổi nào thì ghi "Chưa mua" chữ nhạt như ô Module (trước hiện "Còn 0 buổi · Đã học 0/0 buổi" màu cam); đang có Mentor không giới hạn còn hạn hoặc tháng chưa bắt đầu thì ẩn ô này, và ô theo buổi không báo cam khi gói tháng còn hạn. Dòng phụ "Đã dùng {n}/{tong} buổi" (buổi Mentor không phải buổi học; tổng gồm buổi cộng bù). Chữ ở admin › Chữ giao diện (`UI_TEXT.limMtName`, `limMtUsed`, `limMtNone`, `limMtNoneSub`). Ô nhận biết bằng `kind: 'mtb'`, không so tên. Cùng đợt: ghi chú kết quả thi thử thành `UI_TEXT.mkScoreNote` (bỏ chữ "Tutor"), nhãn `hFromTutor` thành "tin nhắn cũ, đã chuyển cho Mentor" (bản đã lưu có "Tutor cũ" tự lấy chữ mới, content.js). Câu gọi Mentor "Mời thầy chuẩn bị" giữ nguyên vì phải khớp file ghi âm thầy/cô.
 - **Bảng giá (anh chốt 15/12/2026, Google Sheet "ITTs App - Bảng sản phẩm, giá và chính sách bán"):** xem mục [Cách bán mới](#cách-bán-mới-khóa-lẻ-trọn-bộ-nâng-cấp-trả-chênh-lệch-15122026) cuối file.
 
   | Sản phẩm | Giá | Ghi chú |
