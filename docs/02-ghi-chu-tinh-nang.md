@@ -834,6 +834,15 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - **Người duyệt độc lập bắt được:** nút chạy tour admin dùng sẵn `data-pg` (đã đổi thuộc tính thanh chia trang sang `data-pgr`), mất câu trả lời gõ dở khi chuyển trang, thêm mục khi đang lọc không thấy mục mới, hàng chờ trôi dòng khi tự làm mới, trang giữ suốt phiên, số mỗi trang code cứng ở Cổng Mentor, hai số tổng trùng, nhãn trình đọc màn hình.
 
 
+## Dãy số hoạt động trong buổi học gọn một dòng (17/12/2026)
+
+- **Vì sao:** anh gửi ảnh phần có 29 hoạt động, ô số 1–29 xuống hai dòng. Muốn: nhiều số thì ẩn bớt, gần tới thì hiện tuần tự, ẩn số đã qua, gọn một dòng. Nguyên tắc: docs/10 mục 23.
+- **Mô tả:** thẻ tiến trình phần (`squares()` trong `views/lesson.js`) in đủ ô số, `A.sqFit` đo bề ngang rồi chỉ hiện số vừa một dòng (máy tính 1440: khoảng 16 số; điện thoại 390: 8 số; 320: 6 số), trượt theo hoạt động đang làm; nút "…" hai đầu để lật xem nhóm số trước/sau; dải màu mảnh bên dưới hiện đúng/sai của cả phần. Đổi cỡ cửa sổ, thu/mở mục lục thì tự đo lại (ResizeObserver). Thay cách cũ (luôn hiện số đầu, số cuối và 2 số quanh số đang làm, giữa là "…" tĩnh).
+- **Sửa trong admin:** Chữ trên app: `sqPrevAria`, `sqNextAria` (nhãn nút …), `sqShown`, `sqTally` (câu đọc cho trình đọc màn hình); tour bước "Tiến trình phần học" (TOUR) và Sổ tay đã ghi cách dùng nút ….
+- **Đã rà:** bảng số câu Thi thử, Luyện tập, đề APTIS (`A.rl.nav`) giữ hiện đủ vì là bảng soát bài trước khi nộp (docs/10 mục 23); Sổ câu sai dùng chia trang (mục trên); admin, trình soạn, Cổng Mentor không có dãy số kiểu này.
+- **Người duyệt độc lập bắt được:** mất ô chọn bàn phím sau khi bấm "…", "…" có lúc chỉ che một số, màn cuối phần dãy nhảy về đầu, nút "…" khó nhận ra, theo dõi khung cũ không gỡ, trình đọc màn hình không biết đúng/sai của số bị ẩn. Đã sửa hết; còn để sau: dải màu khi phần trên 60 hoạt động sẽ rất mảnh.
+- **File:** `src/js/util.js` (`A.sqFit`), `src/js/views/lesson.js`, `src/css/app.css` (`.sq-more`, `.squares [hidden]`), `src/js/data/settings.js`, `src/js/data/guidebook.js`, `src/admin/admin.js`.
+
 ## Thông báo nổi mới, thông báo Mentor phân loại (17/12/2026)
 
 - **Vì sao:** anh góp ý thông báo Mentor ("Nguyễn Minh Anh đã vào phòng", "sắp hết lượt"...) chỉ là dải đen dưới đáy, không phân biệt quan trọng hay không. Làm lại `A.toast` thành thẻ nền nhạt + line icon + nút đóng, góc trên phải (điện thoại: trên cùng), xếp chồng. Nguyên tắc đầy đủ, 3 phương án đã cân nhắc: docs/10 mục 22. Ảnh: `/mnt/project-files/thong-bao-mentor/`.

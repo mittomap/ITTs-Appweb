@@ -125,19 +125,16 @@
       const stOf = (gi) => gi === ps.qi ? 'cur' : ps.res[gi] === true ? 'ok' : ps.res[gi] === false ? 'no' : '';
       const sq = (gi) => {
         const r = ps.res[gi], st = r === true ? 'đã làm đúng' : r === false ? 'sai' : 'chưa làm';
-        return `<button class="sq ${stOf(gi)}" data-jump="${L.part}:${gi}" aria-label="Hoạt động ${gi + 1}, ${st}" aria-current="${gi === ps.qi ? 'step' : 'false'}">${gi + 1}</button>`;
+        return `<button class="sq ${stOf(gi)}" data-sqi="${gi}" data-jump="${L.part}:${gi}" aria-label="Hoạt động ${gi + 1}, ${st}" aria-current="${gi === ps.qi ? 'step' : 'false'}">${gi + 1}</button>`;
       };
-      /* Nhiều trang: hiện trang đầu, cuối và quanh trang đang làm, phần giữa rút gọn bằng "…" */
-      const W = T <= 10 ? null : new Set([0, T - 1, ps.qi - 2, ps.qi - 1, ps.qi, ps.qi + 1, ps.qi + 2].filter((x) => x >= 0 && x < T));
-      let out = '', gap = false;
-      for (let gi = 0; gi < T; gi++) {
-        if (W && !W.has(gi)) { if (!gap) { out += '<span class="sq-gap" aria-hidden="true">…</span>'; gap = true; } continue; }
-        gap = false; out += sq(gi);
-      }
-      const strip = W ? `<div class="sq-strip" aria-hidden="true">${p.pages.map((_, gi) => `<i class="${stOf(gi)}"></i>`).join('')}</div>` : '';
+      /* Nhiều trang: chỉ hiện các số vừa MỘT dòng, trượt theo hoạt động đang làm (A.sqFit, docs/10 mục 23) */
+      const U = A.UI_TEXT || {};
+      const out = `<button type="button" class="sq sq-more" data-sqmv="-1" aria-label="${esc(U.sqPrevAria || 'Hiện các hoạt động trước')}" hidden>…</button>` + p.pages.map((_, gi) => sq(gi)).join('') + `<button type="button" class="sq sq-more" data-sqmv="1" aria-label="${esc(U.sqNextAria || 'Hiện các hoạt động sau')}" hidden>…</button>`;
+      const nOk = Object.values(ps.res).filter((x) => x === true).length, nNo = Object.values(ps.res).filter((x) => x === false).length;
+      const strip = T > 6 ? `<div class="sq-strip" aria-hidden="true" hidden>${p.pages.map((_, gi) => `<i class="${stOf(gi)}"></i>`).join('')}</div><span class="vh" aria-live="polite"><span class="sq-sum"></span>. ${esc((U.sqTally || 'Đúng {ok}, sai {no}, chưa làm {todo}').replace('{ok}', nOk).replace('{no}', nNo).replace('{todo}', T - nOk - nNo))}</span>` : '';
       return `<section class="card prog-card" data-tour-at="lesson-prog" aria-label="Tiến trình phần đang học">
         <div class="prog-h"><span class="prog-k"><span class="tag up">Buổi ${S.no} · Phần ${L.part + 1}</span><em class="ptype pt-${p.key}">${esc(p.name)}</em><span class="muted">${T} hoạt động · 5 tim</span></span><b>${esc(p.title)}</b></div>
-        <div class="sq-wrap"><div class="squares">${out}</div>${strip}</div>
+        <div class="sq-wrap"><div class="squares" data-sqfit="${esc(sid)}:${L.part}">${out}</div>${strip}</div>
       </section>`;
     }
 
@@ -421,6 +418,7 @@
       if (!root) return;
       const y = window.scrollY;
       root.innerHTML = view();
+      A.sqFit(root);
       window.scrollTo(0, y);
       track();
       /* Nút Hỏi Mentor câu này vừa hiện (vd. từ màn tổng kết phần sang câu hỏi): cho tour chạy bước mới chưa xem */
@@ -444,6 +442,7 @@
       unmount() { stopAll(); if (A.pace) A.pace.pause(); },
       onClick(b) {
         const d = b.dataset;
+        if (d.sqmv) return A.sqFit(root, +d.sqmv);
         if (d.act === 'navtoggle') { navOpen = !navOpen; return draw(); }
         if (d.act === 'unlockall') { const st = store.get(); st.unlockAll = !st.unlockAll; store.save(); A.toast(st.unlockAll ? 'Đã mở khóa toàn bộ buổi và phần' : 'Đã bật lại học lần lượt (gợi ý đúng từ ' + A.passPct() + '%)'); if (!st.unlockAll) { while (L.part > 0 && !unlocked(L.part)) L.part--; G = fresh(); } return draw(); }
         if (d.ses) { const si = SS.findIndex((x) => x.id === d.ses); if (!A.sessionUnlocked(si, SS)) return skip(SS[si].id, 'Buổi ' + SS[si].no, 'Buổi ' + si, () => { openSes.add(SS[si].id); draw(); }); if (openSes.has(d.ses)) openSes.delete(d.ses); else openSes.add(d.ses); return draw(); }

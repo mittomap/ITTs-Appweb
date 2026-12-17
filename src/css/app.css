@@ -3093,3 +3093,9 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .pgr-qtr{padding:10px 16px;border-top:1px solid var(--line)}
 .pgr-qtr.pgr-out{border-top:0;padding:4px 2px 0}
 @media (max-width:560px){.pgr{justify-content:center}.pgr-r{width:100%;text-align:center}.pgr-b{margin:0}}
+/* Dãy số hoạt động gọn một dòng (A.sqFit, docs/10 mục 23) */
+.squares [hidden]{display:none!important}
+.sq-strip[hidden]{display:none}
+.sq.sq-more{background:none;border-color:transparent;color:var(--mute);letter-spacing:1px}
+.sq.sq-more:hover{background:var(--soft);color:var(--ink)}
+.sq.sq-more{display:inline-grid;place-items:center;line-height:1;padding-bottom:8px;font-size:15px}

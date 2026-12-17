@@ -43,6 +43,47 @@ window.App = window.App || {};
     const bar = document.querySelector('.topbar, .qtr-top'), off = (bar && getComputedStyle(bar).position !== 'static' ? bar.getBoundingClientRect().bottom : 0) + 12;
     const t = el.getBoundingClientRect().top; if (t < off) scrollTo({ top: Math.max(0, scrollY + t - off), behavior: 'auto' });
   };
+  /* Dãy số hoạt động gọn MỘT dòng (docs/10 mục 23). Khung [data-sqfit="khóa"] chứa các nút [data-sqi] (nút đang làm có aria-current="step")
+     và hai nút "…" [data-sqmv="-1"|"1"]. Đo bề ngang khung cha, chỉ hiện số vừa một dòng; gần tới mép thì trượt từng số (hiện số kế, ẩn số đã qua).
+     Bấm "…" lật sang nhóm số trước/sau. Dải màu .sq-strip bên dưới (nếu có) hiện khi có số bị ẩn để vẫn thấy đúng/sai cả phần. */
+  const SQW = {};
+  let sqRO = null, sqObs = null;
+  A.sqFit = (root, mv) => {
+    if (!sqRO && window.ResizeObserver) sqRO = new ResizeObserver((es) => es.forEach((e) => { if (e.target.isConnected) A.sqFit(e.target); }));
+    (root || document).querySelectorAll('[data-sqfit]').forEach((box) => {
+      const wrap = box.parentNode;
+      if (sqRO && sqObs !== wrap) { if (sqObs) sqRO.unobserve(sqObs); sqObs = wrap; sqRO.observe(wrap); } /* chỉ theo dõi khung đang hiện, khung cũ bị vẽ đè thì thôi */
+      const had = document.activeElement, key = box.dataset.sqfit, its = [...box.querySelectorAll('[data-sqi]')], T = its.length;
+      const lm = box.querySelector('[data-sqmv="-1"]'), rm = box.querySelector('[data-sqmv="1"]'), strip = wrap.querySelector('.sq-strip');
+      if (!T || !lm || !rm) return;
+      /* Đo bằng ô số đầu (tạm hiện nếu đang ẩn); hai nút … chỉ gán hidden một lần ở cuối để không mất ô chọn bàn phím */
+      const f0 = its[0].hidden; its[0].hidden = false;
+      const gap = parseFloat(getComputedStyle(box).columnGap) || 0, bw = its[0].offsetWidth || 32;
+      its[0].hidden = f0;
+      const K = Math.max(3, Math.floor((wrap.clientWidth + gap) / (bw + gap)));
+      const ci = its.findIndex((b) => b.getAttribute('aria-current') === 'step'), cur = ci < 0 ? T - 1 : ci; /* màn cuối phần: coi như đang ở số cuối */
+      let a = 0, z = T;
+      const st = SQW[key] || (SQW[key] = { s: 0, cur: -1 });
+      if (T > K) {
+        const n = Math.max(1, K - 2), m = n >= 7 ? 2 : 1;
+        let s = st.s;
+        if (mv) s += mv * Math.max(1, n - 1);
+        else if (cur !== st.cur || cur < s || cur >= s + n) { if (cur > s + n - 1 - m) s = cur - (n - 1 - m); if (cur < s + m) s = cur - m; } /* chỉ kéo về số đang làm khi số đó đổi: tự lật bằng … thì giữ nguyên */
+        s = Math.max(0, Math.min(T - n, s));
+        a = s; z = s + n;
+        if (a <= 1) { a = 0; z = K - 1; } else if (z >= T - 1) { z = T; a = T - (K - 1); } /* nút … chỉ che đúng một số thì hiện thẳng số đó */
+        st.s = s;
+      }
+      st.cur = cur;
+      its.forEach((b, i) => { const h = i < a || i >= z; if (b.hidden !== h) b.hidden = h; });
+      const U = A.UI_TEXT || {}, more = (el, h, cnt) => { el.hidden = h; if (!h) el.title = (cnt > 0 ? (U.sqPrevAria || 'Hiện các hoạt động trước') : (U.sqNextAria || 'Hiện các hoạt động sau')) + ' (' + Math.abs(cnt) + ')'; };
+      more(lm, a === 0, a); more(rm, z >= T, -(T - z));
+      if (strip) strip.hidden = a === 0 && z >= T;
+      const sum = wrap.querySelector('.sq-sum');
+      if (sum) sum.textContent = a === 0 && z >= T ? '' : (U.sqShown || 'Đang hiện hoạt động {a}–{b} trong {n}').replace('{a}', a + 1).replace('{b}', z).replace('{n}', T);
+      if (mv && had && box.contains(had) && had.hidden) (mv > 0 ? its[a] : its[z - 1]).focus(); /* nút … vừa bấm đã ẩn (tới đầu/cuối dãy): đưa ô chọn sang số gần nhất */
+    });
+  };
   A.esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   /* Giữ nguyên một khối các dải số như “4.0–5.5”, “A1–A2” để không bị ngắt dòng giữa chừng */
   A.escNw = (t) => A.esc(t).replace(/(\S+[–-]\S+)/g, '<span class="nw">$1</span>');
