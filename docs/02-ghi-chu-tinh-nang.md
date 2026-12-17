@@ -856,6 +856,12 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Tắt camera trong phòng: không hiện ảnh đại diện của tài khoản Zoom nữa, thay bằng avatar của app (vòng tròn 2 chữ viết tắt của tên, bỏ mã lượt, màu theo giao diện), cả phía học viên và Cổng Mentor. Tên lấy từ tên app đặt khi vào Zoom (tên học viên, tên Mentor sửa trong admin).
 - Sửa lỗi Zoom tải rồi rớt ra, quay lại chờ gọi (17/12/2026): khi học viên ở phòng chờ Zoom, app giữ lượt mời mỗi 8 giây (trước 30 giây, bằng đúng thời gian chờ bấm Vào phòng mới đổi 60 → 30 nên máy chủ tính gọi lại rồi lỡ lượt). Ở phòng chờ Zoom chưa có khung hình thì không còn tính là lỗi sau 10 giây.
 
+### Góp ý 17/12/2026 (đợt 4): F5 không hỏi, tự lưu nháp, màn chờ Cổng Mentor
+- Trình duyệt hỏi "Rời khỏi trang?" khi F5 là do chặn `beforeunload` lúc đang trực (Cổng Mentor). Đã bỏ: F5 giờ tự vào lại phòng (đợt 3) nên không cần hỏi.
+- Tự lưu nháp (cách làm: docs/10 mục 25): ghi chú buổi, bài tập về nhà, câu trả lời phản hồi ở Cổng Mentor lưu ngay trên máy theo từng lượt, từng ô (`itts-mqd:n:<id>`, `itts-mqd:a:<id>`, giữ 3 ngày); lượt đang diễn ra thì ghi chú còn tự gửi lên máy chủ như cũ. Mở lại trang thì nháp tự hiện lại nếu bản trên máy chủ chưa đổi từ lúc viết (không đè bản đã lưu ở máy khác). Gửi, lưu xong thì xóa nháp. Có dòng nhỏ "Nháp đã lưu trên máy này".
+- Trang quản trị (soạn chữ, cài đặt): F5 hay đóng tab khi chưa bấm Lưu thì phần đang sửa được cất trên máy; mở lại tự khôi phục (chỉ khi bản đã lưu chưa đổi) và báo "Đã khôi phục phần đang sửa chưa lưu", bấm Lưu thay đổi để giữ hoặc Hoàn tác. Chỉ hỏi "Rời khỏi trang?" khi không cất được (máy hết chỗ).
+- Màn chờ Cổng Mentor: thay chữ "Đang mở cổng…" giữa trang bằng vòng xoay chung (`.co-busy`, hàm `qtrBusy`) kèm khung xương đúng chỗ danh sách Mentor; thẻ đặt sát trên, không nhảy khi danh sách hiện ra. "Đang kiểm tra máy chủ…" dùng cùng kiểu.
+
 ## Ghi rõ giá khóa lẻ trả một lần (17/12/2026, anh duyệt)
 - Thẻ khóa chưa mua: "490.000đ / khóa · học trong 6 tháng", dòng dưới "hoặc 790.000đ nếu học trong 12 tháng" (trước là "/ 6 tháng", dễ hiểu là trả theo kỳ). Thẻ Trọn bộ: "/ cả lộ trình · học trong 12 tháng". Thẻ nâng cấp: giá đã trừ kèm "trả thêm".
 - Trang thanh toán: dòng phụ gói khóa lẻ, Mentor 3 tháng đổi "81.700đ/tháng" thành "trả một lần, tương đương 81.700đ mỗi tháng học" (mặc định trong `account.js`; nếu admin › Bảng giá đã lưu chữ cũ thì sửa ở đó).

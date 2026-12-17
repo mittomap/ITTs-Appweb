@@ -294,3 +294,12 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 | Bỏ lỡ lượt | Vào muộn được nhận / không nhận | `lateOk` / `lateNo` | Thẻ |
 | Bất kỳ | Mentor giao bài, để lại lời dặn | `hwNew`, `tipNew` kèm nút Xem | Thẻ thông tin |
 | Bất kỳ | Máy chủ trả lỗi có chữ | chữ lỗi của máy chủ | Thẻ lỗi |
+
+## 25. Tự lưu nháp (17/12/2026, anh: "ghi chú dở sao ko tự lưu luôn", "chọn đường tối ưu")
+
+- **Mọi ô người dùng gõ dài đều tự lưu, không bắt bấm Lưu để khỏi mất.** Hai lớp: (1) nháp trên máy (localStorage) ghi ngay mỗi lần gõ, theo từng mục (khóa có id lượt / id phản hồi), tự xóa sau khi gửi xong hoặc quá 3 ngày; (2) với dữ liệu người khác cần thấy ngay (ghi chú của lượt đang diễn ra) thì tự gửi lên máy chủ sau vài giây ngừng gõ.
+- **Vì sao không gửi hết lên máy chủ:** Apps Script chậm, giới hạn lượt gọi; gửi mỗi lần gõ làm chậm cả hàng chờ. Nháp trên máy đủ cho F5, đóng nhầm tab, mất mạng; máy chủ chỉ nhận bản đáng giữ.
+- **Không đè bản mới hơn:** nháp ghi kèm "mốc" của bản đã lưu lúc bắt đầu sửa (giờ lưu ghi chú, nội dung + trạng thái phản hồi, mã băm nội dung admin). Mở lại mà mốc khác (đã sửa ở máy khác) thì bỏ nháp.
+- **Nói rõ:** khôi phục thì báo một dòng; ô có nháp ghi nhỏ "Nháp đã lưu trên máy này". Không hỏi "Rời khỏi trang?" trừ khi không cất được nháp.
+- Đang dùng: Cổng Mentor (ghi chú, bài về nhà, trả lời phản hồi: `mqNdKeep`, `mqAnsGet` trong `src/admin/admin.js`), trang quản trị (`admStash`), trình soạn (nháp riêng sẵn có).
+
