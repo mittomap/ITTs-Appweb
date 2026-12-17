@@ -207,7 +207,7 @@
     RULES: { passageOpen: 'Luyện nhanh, Luyện dạng câu, bài Mentor giao, làm lại câu ở Sổ câu sai: mở sẵn bài đọc ở câu Đọc (tắt thì học viên tự bấm Xem bài đọc)', typeMin: 'Điểm mạnh, yếu theo dạng câu: số câu tối thiểu để đánh giá một dạng (ít hơn thì ghi Chưa đủ dữ liệu)', typeRecent: 'Điểm mạnh, yếu theo dạng câu: chỉ tính bấy nhiêu câu gần nhất mỗi dạng', unlockPct: 'Mốc mở khóa (% hoạt động đúng)', trialSes: 'Số buổi học thử khi chưa mua hoặc khóa đã hết hạn', lockNoneTitle: 'Chưa mua khóa: tiêu đề trang khóa bài', lockNoneText: 'Chưa mua khóa: lời nhắn · {khoa} = tên khóa, {n} = số buổi học thử', lockExpTitle: 'Khóa hết hạn: tiêu đề trang khóa bài', lockExpText: 'Khóa hết hạn: lời nhắn · {khoa} = tên khóa, {ngay} = ngày hết hạn', hearts: 'Số tim mỗi phần', dailyGoal: 'Mục tiêu XP mặc định mỗi ngày', goalOptions: 'Lựa chọn mục tiêu XP (Hồ sơ)', planMins: 'Lựa chọn số phút học mỗi ngày (Lộ trình)',
       streakShields: 'Lượt giữ chuỗi tặng học viên mới',
       skipBadge: 'Mở trước: nhãn trên thẻ buổi chưa tới lượt · {prev} = buổi nên học trước', skipBtn: 'Mở trước: chữ trên nút cạnh thẻ buổi · {s} = buổi đó', skipTitle: 'Mở trước: tiêu đề hộp hỏi · {s} = buổi/phần định mở',
-      skipAsk: 'Mở trước: lời bé nhắc trong hộp hỏi · {s} = buổi/phần định mở, {prev} = buổi nên học trước, {pct} = mốc gợi ý, {be} = tên bé', skipOk: 'Mở trước: nút đồng ý mở · {s} = buổi/phần định mở', skipBack: 'Mở trước: nút học theo gợi ý · {prev}', skipAll: 'Mở trước: lựa chọn mở toàn bộ khóa', selfYes: 'Tự đánh giá cuối buổi: chữ nút “đã nắm được”', selfNo: 'Tự đánh giá cuối buổi: chữ nút “chưa nắm được”', selfTip: 'Tự đánh giá cuối buổi: nhãn trước gợi ý ôn lại', titleHint: 'Mốc nhắc danh hiệu (%) · học từ bao nhiêu % số buổi của khóa thì thẻ khóa nhắc “còn n buổi nữa là nhận danh hiệu”', ownExamsOnly: 'Luyện tập, Thi thử chỉ hiện kỳ thi của khóa đã mua (chưa mua khóa nào thì hiện mọi kỳ thi)', demoAccount: 'Bật tài khoản mẫu (dữ liệu demo đầy đủ, tự làm mới mỗi ngày; tắt khi chạy thật)', xp: 'Điểm XP từng việc',
+      skipAsk: 'Mở trước: lời bé nhắc trong hộp hỏi · {s} = buổi/phần định mở, {prev} = buổi nên học trước, {pct} = mốc gợi ý, {be} = tên bé', skipOk: 'Mở trước: nút đồng ý mở · {s} = buổi/phần định mở', skipBack: 'Mở trước: nút học theo gợi ý · {prev}', skipAll: 'Mở trước: lựa chọn mở toàn bộ khóa', selfYes: 'Tự đánh giá cuối buổi: chữ nút “đã nắm được”', selfNo: 'Tự đánh giá cuối buổi: chữ nút “chưa nắm được”', selfTip: 'Tự đánh giá cuối buổi: nhãn trước gợi ý ôn lại', titleHint: 'Mốc nhắc danh hiệu (%) · học từ bao nhiêu % số buổi của khóa thì thẻ khóa nhắc “còn n buổi nữa là nhận danh hiệu”', ownExamsOnly: 'Luyện tập, Thi thử chỉ hiện kỳ thi của khóa đã mua (chưa mua khóa nào thì hiện mọi kỳ thi)', demoAccount: 'Bật tài khoản mẫu (dữ liệu demo đầy đủ, tự làm mới mỗi ngày; tắt khi chạy thật)', demoNames: 'Tên học viên mẫu: mỗi máy bốc ngẫu nhiên một tên và giữ cố định trên máy đó (cách nhau bằng dấu phẩy)', xp: 'Điểm XP từng việc',
       right: 'Bài học: mỗi hoạt động đúng', combo: 'Bài học: thưởng combo (từ 3 câu đúng liền)', session: 'Xong buổi học', practiceQ: 'Luyện Đọc, Nghe: mỗi câu đúng', practiceSubmit: 'Luyện Viết, Nói: nộp bài',
       drillWrong: 'Luyện theo dạng câu: câu sai vẫn được', drillBonus: 'Luyện nhanh 5 phút: thưởng khi xong', mockQ: 'Thi thử: mỗi câu đúng', mockDone: 'Thi thử: thưởng khi nộp đủ',
       odds: 'Nhà tiên tri: dự đoán tỷ lệ đậu (Trang chủ)', wScore: 'Trọng số: điểm các bài gần đây so với mốc mục tiêu', wProgress: 'Trọng số: tiến độ khóa', wHabit: 'Trọng số: học đều theo lịch (14 ngày gần nhất)', wTime: 'Trọng số: lộ trình kịp trước ngày thi',
@@ -403,16 +403,19 @@
   const navGroup = (g) => g.items.some(navOn);
   const navOpenG = (g) => (navGroup(g) && navShut !== g.g) || navOpen === g.g;
   const nav = () => { const dk = dirtyKeys(), drk = draftKeys(); return SECTIONS.filter((g) => !g.hidden).map((g, gi) => { let nrSum = 0, chSum = 0; const items = g.items.filter((s) => !s.hidden).map((s) => {
-    const nr = s.id === 'reports' ? A.reports().filter((r) => r.status === 'new').length : s.id === 'consults' ? A.consults().filter((r) => r.status === 'new').length : s.id === 'examregs' ? A.examRegs.all().filter((r) => r.status === 'received').length : s.id === 'mtiss' ? (typeof TEAMISS !== 'undefined' ? TEAMISS.filter((x) => x.st !== 'done').length : 0) : s.id === 'mentorq' && PORTAL && A.mq ? (() => { try { const d = JSON.parse(localStorage.getItem(A.mq.KEY) || '{}'); const mr = A.mq.rooms().find((x) => { const L = A.mq.liveBy(x.id); return L && L.mine; }); return (d.list || []).filter((e) => e.status === 'wait' && (!mr || !e.want || e.want === mr.id)).length + (d.asks || []).filter((a) => a.status === 'new').length; } catch (e) { return 0; } })() : 0;
+    const nr = s.id === 'reports' ? A.reports().filter((r) => r.status === 'new').length : s.id === 'consults' ? A.consults().filter((r) => r.status === 'new').length : s.id === 'examregs' ? A.examRegs.all().filter((r) => r.status === 'received').length : s.id === 'mtiss' ? (typeof TEAMISS !== 'undefined' ? TEAMISS.filter((x) => x.st !== 'done').length : 0) : s.id === 'mentorq' && PORTAL && A.mq ? mpNavN().n : 0;
     const ch = ['dash', 'publish', 'history', 'reports', 'consults', 'examregs', 'pace', 'mentorq', 'mteam', 'mtiss', 'mhome', 'mstud', 'missue'].includes(s.id) ? 0 : navKeys(s).filter((k) => drk.includes(k) || dk.includes(k)).length;
     const on = navOn(s);
     nrSum += nr; chSum += ch;
-    return `<a href="${secHref(s.id)}" data-tour-at="m-${s.id}" class="qtr-ni${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${IC[s.ic || g.ic] || ''}<span>${s.name}</span>${ch ? '<i class="qtr-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${nr ? `<b class="qtr-badge" title="${({ consults: 'Yêu cầu tư vấn mới', examregs: 'Đăng ký thi mới', mtiss: 'Sự cố Mentor báo chưa xử lý', mentorq: 'Học viên đang chờ phòng bạn và câu hỏi bằng chữ chưa trả lời' })[s.id] || 'Phản ánh mới'}">${nr}</b>` : ''}</a>`;
+    return `<a href="${secHref(s.id)}" data-tour-at="m-${s.id}" class="qtr-ni${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${IC[s.ic || g.ic] || ''}<span>${s.name}</span>${ch ? '<i class="qtr-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${nr ? `<b class="qtr-badge" title="${esc(s.id === 'mentorq' && PORTAL ? mpNavN().t : ({ consults: 'Yêu cầu tư vấn mới', examregs: 'Đăng ký thi mới', mtiss: 'Sự cố Mentor báo chưa xử lý', mentorq: 'Học viên đang chờ và tin nhắn chưa trả lời' })[s.id] || 'Phản ánh mới')}">${nr}</b>` : ''}</a>`;
   }).join('');
     if (!gi || g.items.filter((s) => !s.hidden).length === 1) return `<div class="qtr-g qtr-g0">${items}</div>`; /* nhóm chỉ còn một mục: hiện thẳng mục đó, không cần tiêu đề nhóm */
     const open = navOpenG(g);
     return `<div class="qtr-g${open ? ' open' : ''}"><button type="button" class="qtr-gh" data-a="navg" data-g="${esc(g.g)}" aria-expanded="${open}" data-tour-at="g-${gi}">${IC[g.ic] || ''}<span>${esc(g.g)}</span>${!open && nrSum ? `<b class="qtr-badge">${nrSum}</b>` : ''}${!open && chSum ? '<i class="qtr-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${IC.chev}</button><div class="qtr-gi">${items}</div></div>`; }).join(''); };
-  const navRedraw = () => { const el = document.querySelector('#qtr-side nav'); if (el) el.innerHTML = nav(); };
+  /* Số đỏ trên mục Điều hành buổi của Cổng Mentor (anh hỏi 17/12/2026 "kiểm lại con số 2 này"): trước đây đọc kho thử trên máy (localStorage), nên khi chạy máy chủ thật
+     số lấy từ dữ liệu cũ, không khớp hàng chờ. Nay đọc cùng nguồn với trang (A.mq.read): học viên đang chờ phòng bạn (hoặc chưa chọn phòng) + tin nhắn chưa trả lời; rê chuột thấy tách từng loại */
+  function mpNavN() { try { const d = A.mq.read(false), mr = A.mq.rooms().find((x) => { const L = A.mq.liveBy(x.id); return L && L.mine; }); const w = (d.list || []).filter((e) => e.status === 'wait' && (!mr || !e.want || e.want === mr.id)).length, a = (d.asks || []).filter((x) => x.status === 'new').length; return { n: w + a, t: A.mq.tx('mpNavBadge', { w, a }) }; } catch (e) { return { n: 0, t: '' }; } }
+  const navRedraw = () => { const el = document.querySelector('#qtr-side nav'); if (el) { if (A.morph) A.morph(el, nav()); else el.innerHTML = nav(); } }; /* morph: chỉ sửa chỗ đổi (số đỏ), không mất ô đang chọn bằng bàn phím */
   /* Hướng dẫn chỉ vào một mục trong nhóm đang đóng: mở nhóm đó trước (src/js/tour.js gọi) */
   A.admReveal = (at) => { if (!/^m-/.test(at || '')) return; const g = SECTIONS.find((x) => x.items.some((s) => 'm-' + s.id === at)); if (g && !navOpenG(g)) { navOpen = g.g; navShut = ''; navRedraw(); } };
   /* Mở trong ngăn "Sửa trang này" của app (admin.html?embed=1#/...): bỏ menu và thanh trên, sửa đến đâu tự lưu nháp
@@ -495,7 +498,7 @@
   const varChips = (vars) => vars.length ? `<div class="qtr-chips qtr-vars"><span>Chèn:</span>${vars.map(([c, d]) => `<button type="button" class="qtr-chip sm qtr-var" data-a="insvar" data-v="{${esc(c)}}" title="Chèn {${esc(c)}}: ${esc(d)}">${esc(d)}</button>`).join('')}</div>` : '';
   /* Nhóm ô trên các trang dài: [tiêu đề nhóm, các ô, lời ngắn dưới tiêu đề] */
   /* Ô của một khóa dữ liệu nhưng sửa ở trang khác (cho đúng chỗ người dùng tìm): ẩn ở trang gốc */
-  const MOVED = { RULES: ['demoAccount'] };
+  const MOVED = { RULES: ['demoAccount', 'demoNames'] };
   const FGROUPS = {
     UPSELL: [['Nâng lên Trọn bộ', ['on', 'off', 'hours', 'until', 'label', 'text', 'textEarly', 'btn'], 'Thẻ mời ở trang Khóa học cho học viên đang có khóa lẻ còn hạn. Giá = giá Trọn bộ trừ số đã trả.'], ['Gợi ý khóa học tiếp', ['recoOn', 'reco', 'recoMax', 'recoLabel', 'recoWhy', 'recoWhyPick'], 'Mục Khóa học khác đưa các khóa gợi ý lên đầu, kèm nhãn và lý do ngắn.']],
     EARLY: [['Thời gian', ['on', 'start', 'hours'], 'Đúng giờ bắt đầu thì dải ưu đãi tự hiện trong app và trên website, hết giờ tự ẩn.'], ['Giá ưu đãi', ['price', 'priceFull'], 'Chỉ áp khi mua mới. Không áp cho gói có Mentor, gia hạn, nâng cấp.'], ['Chữ trên dải ưu đãi', ['label', 'title', 'text', 'btn']]]
@@ -650,7 +653,7 @@
     return `${crumbs(key, path)}${stuBar}<div class="qtr-ph"><div><h1>${esc(title)} ${!path.length ? `<span data-tour-at="ed-status">${st}</span>` : ''}</h1>${tourPv}${!path.length && sec && !sec.keys && sec.desc ? descHtml(sec.desc) : ''}${!path.length && KEY_HELP[key] ? `<p class="qtr-mute">${esc(KEY_HELP[key])}</p>` : ''}</div>${sib}${acts}</div><div data-tour-at="ed-form">${node(key, path)}</div>`;
   }
   function multiPage(sec) {
-    const extra = sec.id === 'demo' ? `<section class="qtr-card"><div class="qtr-ch"><h2>Bật tài khoản mẫu</h2></div><div class="qtr-grid one">${field('RULES', ['demoAccount'], 'demoAccount', (W.RULES || {}).demoAccount, fieldLabel('RULES', [], 'demoAccount'))}</div></section>`
+    const extra = sec.id === 'demo' ? `<section class="qtr-card"><div class="qtr-ch"><h2>Bật tài khoản mẫu</h2></div><div class="qtr-grid one">${field('RULES', ['demoAccount'], 'demoAccount', (W.RULES || {}).demoAccount, fieldLabel('RULES', [], 'demoAccount'))}${field('RULES', ['demoNames'], 'demoNames', (W.RULES || {}).demoNames, fieldLabel('RULES', [], 'demoNames'))}</div></section>`
       : sec.id === 'pricing' ? `<section class="qtr-card flush"><div class="qtr-ch"><h2>Giá bán từng module</h2></div><p class="qtr-help">Giá thật của từng module (để trống thì dùng giá mặc định bên dưới). Bấm Sửa để đổi giá, số bài dùng thử ở trang của module.</p><ul class="qtr-ul in">${modIds().map((mid) => { const m = (W.MODULES || {})[mid] || {}; return `<li><span>${esc(modName(mid))}</span><span class="qtr-mute">${m.price ? esc(A.money(m.price)) : 'Giá mặc định'}</span><a class="qtr-btn ghost sm" href="${enc('MODULES', [mid])}">${IC.edit} Sửa</a></li>`; }).join('')}</ul></section>` : '';
     return `<nav class="qtr-crumb"><span>${esc(sec.g)}</span>${IC.chev}<span aria-current="page">${esc(sec.name)}</span></nav><div class="qtr-ph"><div><h1>${esc(sec.name)}</h1>${descHtml(sec.desc)}</div></div>${extra}
       ${sec.keys.map((k) => { const v = W[k], sc = isScalar(v), flat = !sc && !Array.isArray(v) && !isMap(k, []) && Object.values(v).every(isScalar); return `<section class="qtr-card${sc || flat ? '' : ' flush'}"><div class="qtr-ch"><h2>${esc(KEY_NAME[k] || k)}</h2>${draftKeys().includes(k) ? '<span class="qtr-tag amb">Bản nháp</span>' : ''}${sc || flat ? '' : `<a class="qtr-btn ghost sm" href="${enc(k, [])}">Mở riêng ${IC.chev}</a>`}</div>${KEY_HELP[k] ? `<p class="qtr-help">${esc(KEY_HELP[k])}</p>` : ''}${sc ? `<div class="qtr-grid one">${field(k, [], k, v, '')}</div>` : Array.isArray(v) && v.every(isScalar) ? scalarList(k, [], v, '') : Array.isArray(v) ? table(k, [], v) : isMap(k, []) ? mapView(k, [], v) : `<div class="qtr-grid">${Object.keys(v).map((kk) => isScalar(v[kk]) ? field(k, [kk], kk, v[kk], fieldLabel(k, [], kk)) : '').join('')}</div>`}</section>`; }).join('')}`;
@@ -1387,6 +1390,8 @@
   const mpStars = (n) => (n ? `<span class="mqs-star" aria-label="${n}/5">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</span>` : '');
   /* Tải tài khoản, thống kê, sự cố của Mentor đang đăng nhập (cổng) */
   /* Bị quản trị Mời ra và khóa (hoặc đổi mã) giữa ca: máy chủ trả lỗi key, rời Zoom ngay và về màn đăng nhập kèm lời báo rõ */
+  /* Số đỏ trên menu tự cập nhật ở mọi trang của Cổng Mentor (dữ liệu vẫn được hỏi máy chủ mỗi giây), không chỉ khi đang mở Điều hành buổi */
+  if (PORTAL && A.mq) { let mpNavLast = ''; const f = () => { if (!ME) return; const x = mpNavN(), k = x.n + '|' + x.t; if (k !== mpNavLast) { mpNavLast = k; navRedraw(); } }; A.mq.onSync(f); setInterval(f, 2000); }
   if (PORTAL && A.mq) A.mq.onLocked = () => { if (!ME || ME.demo) return; try { A.mq.zoom.leave(); } catch (e) { /* bỏ qua */ } if (mqZ.el) mqZ.el.remove(); mqZ = { st: '' }; mqHostRoom = ''; const wasOpen = /^ot:/.test(localStorage.getItem(A.mq.AKEY) || ''); localStorage.removeItem(A.mq.AKEY); ME = null; MEERR = wasOpen ? 'Phiên vào không cần mã đã hết (quản trị tắt Không cần mã hoặc tạm khóa tên này). Liên hệ quản trị nếu cần vào lại.' : 'Tài khoản của bạn đã bị quản trị tạm khóa hoặc đổi mã nên ca trực đã dừng. Liên hệ quản trị nếu cần vào lại.'; render(); };
   const mpLoad = (force) => {
     if (ME && ME.demo && !mpDemo() && !mpWait()) { ME = null; mpAt = 0; } /* máy chủ vừa trả lời: bỏ tài khoản mẫu */
@@ -1555,7 +1560,7 @@
   function portalShell(main) {
     const lv = A.mq && mpMyLive(), st = lv ? 'Đang trực ' + A.mq.roomLabel(lv) : 'Chưa vào trực';
     return `<aside class="qtr-side mp-side" id="qtr-side" data-tour-at="nav"><a class="qtr-brand" href="${secHref('mhome')}"><img src="assets/logo.png" alt="The Tutors" width="320" height="164"><span>Cổng Mentor</span></a><nav aria-label="Cổng Mentor">${nav()}</nav>
-      ${ME ? `<div class="mp-user" data-tour-at="mp-user"><span class="mp-av${lv ? ' live' : ''}">${esc(mpInit(ME.name))}</span><div><b>${esc(ME.name)}</b><small>${esc(st)}</small></div>${ME.demo ? '' : `<button class="qtr-ib" data-a="mplogout" aria-label="Đăng xuất" title="Đăng xuất">${IC.logout}</button>`}</div>` : ''}</aside>
+      ${ME ? `<div class="mp-user" data-tour-at="mp-user"><span class="mp-av${lv ? ' live' : ''}">${esc(mpInit(ME.name))}</span><div><b title="${esc(ME.name)}">${esc(ME.name)}</b><small title="${esc(st)}">${esc(st)}</small></div>${ME.demo ? '' : `<button class="qtr-ib" data-a="mplogout" aria-label="Đăng xuất" title="Đăng xuất">${IC.logout}</button>`}</div>` : ''}</aside>
       <div class="qtr-scrim" data-a="menu"></div>
       <div class="qtr-main"><header class="qtr-top mp-top"><button class="qtr-ib qtr-menu" data-a="menu" aria-label="Mở menu">${IC.menu}</button><span class="mp-crumb">${esc((SEC[route] || {}).name || '')}</span><span class="mp-state ${lv ? 'on' : ''}">${lv ? '<i></i>' : ''}${esc(st)}</span>${A.admTourBtn ? A.admTourBtn() : ''}</header>
         <main class="qtr-content" id="qtr-content">${main}</main></div>`;
@@ -1780,61 +1785,90 @@
   let mqDockRaf = 0, mqDockH = 0, mqDockBar = null;
   /* Cỡ và chỗ của khung nổi do Mentor kéo (anh 17/12/2026: "cho phép kéo để zoom", mặc định to tới mép trái cột hồ sơ), nhớ trên máy này */
   const MQDK = 'itts-mq-dock', mqDK = () => readJSON(MQDK, {});
-  /* Đặt cỡ, chỗ cho khung nổi: W bề ngang hiển thị (mặc định: máy tính rộng tới mép trái cột phải, điện thoại 62% màn), r/b cách mép phải/dưới */
+  /* Đặt cỡ, chỗ cho khung nổi: W bề ngang hiển thị (mặc định: máy tính rộng tới mép trái cột phải, điện thoại 62% màn), r/b cách mép phải/dưới.
+     Thanh kéo (mqDockBar) dính ngay trên khung, cùng bề ngang; các tay nắm góc, cạnh phủ đúng chỗ khung */
+  const mqDkBarH = () => (innerWidth > 900 ? 36 : 44);
   function mqDockFit(el, o) {
     const w0 = parseFloat(el.style.width) || el.offsetWidth || 640, h0 = el.offsetHeight || 360, D = Object.assign(mqDK(), o || {}), wide = innerWidth > 900;
     /* Trang quản trị thu cỡ cả giao diện (Cỡ hiển thị, vd. 90%): đổi số đo trên màn sang đơn vị CSS của trang */
     const sb = document.body.getBoundingClientRect(), z = document.body.offsetWidth && sb.width ? sb.width / document.body.offsetWidth : 1, vw = innerWidth / z, vh = innerHeight / z;
     const side = wide && document.querySelector('.mqs-side'), sl = side ? side.getBoundingClientRect().left / z : 0;
-    const def = wide ? (sl > 200 ? vw - sl - 20 : 480) : vw * 0.5, barH = wide ? 50 : 58;
-    const k = Math.max(0.2, Math.min(1.5, Math.max(200, Math.min(vw - 24, D.w || def)) / w0, (vh * (wide ? 0.8 : 0.45)) / h0, (vh - barH - 16) / h0));
+    const def = wide ? (sl > 200 ? vw - sl - 20 : 480) : vw * 0.62, barH = mqDkBarH();
+    const k = Math.max(0.2, Math.min(1.5, Math.max(200, Math.min(vw - 16, D.w || def)) / w0, (vh * (wide ? 0.8 : 0.6)) / h0, (vh - barH - 16) / h0));
     const W = w0 * k, H = h0 * k, r = Math.max(8, Math.min(vw - W - 8, D.r != null ? D.r : wide ? 20 : 12)), b = Math.max(8, Math.min(vh - H - barH - 8, D.b != null ? D.b : wide ? 20 : 12));
     el.style.setProperty('--dk', k.toFixed(3)); el.style.right = r + 'px'; el.style.bottom = b + 'px';
-    if (mqDockBar) { mqDockBar.style.right = r + 'px'; mqDockBar.style.bottom = Math.round(b + H + 6) + 'px'; }
-    document.body.style.paddingBottom = Math.round(H + b + 44) + 'px';
-    return { W, H, r, b, w0 };
+    if (mqDockBar) Object.assign(mqDockBar.style, { right: r + 'px', bottom: b + 'px', width: Math.round(W) + 'px', height: Math.round(H + barH) + 'px' });
+    /* Chừa chỗ dưới nội dung (không đệm vào body: thanh menu trái dính theo khung trang, đệm body làm menu hụt giữa chừng khi cuộn tới cuối) */
+    const de = document.documentElement; de.classList.add('mq-docked'); de.style.setProperty('--mqdkpad', Math.round(H + b + barH + 24) + 'px');
+    return { W, H, r, b, w0, vw, vh, barH };
   }
-  /* Thanh nhỏ trên khung nổi: kéo để di chuyển, kéo để đổi cỡ, về khung video. Nằm ngoài phần tử Zoom để không đụng giao diện của Zoom */
+  /* Khung nổi (anh 17/12/2026: "thường người ta chỉ cần để ở góc hoặc cạnh của video"): kéo thanh trên để di chuyển, kéo góc hoặc cạnh để đổi cỡ (giữ tỉ lệ),
+     điện thoại chụm hai ngón để đổi cỡ; nút Về khung trên thanh. Thanh và tay nắm nằm ngoài phần tử Zoom, đè lên trên nên Zoom không nuốt mất thao tác kéo */
+  const MQDH = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'];
+  const mqDkSave = (o) => { if (o) try { localStorage.setItem(MQDK, JSON.stringify(Object.assign(mqDK(), o))); } catch (er) { /* bỏ qua */ } };
+  /* Đổi cỡ từ tay nắm h (n, s, e, w hoặc góc) với độ dời dx, dy tính từ lúc bấm (st): giữ nguyên cạnh đối diện */
+  function mqDkSize(st, h, dx, dy) {
+    const ar = st.H / st.W, c = [];
+    if (h.includes('e')) c.push(st.W + dx); if (h.includes('w')) c.push(st.W - dx);
+    if (h.includes('s')) c.push((st.H + dy) / ar); if (h.includes('n')) c.push((st.H - dy) / ar);
+    const w = Math.max(200, c.reduce((m, x) => (Math.abs(x - st.W) > Math.abs(m - st.W) ? x : m), st.W)), H2 = w * ar, o = { w };
+    o.r = h.includes('e') ? st.r - (w - st.W) : st.r;
+    o.b = h.includes('s') ? st.b - (H2 - st.H) : st.b;
+    return o;
+  }
   function mqDockUi(on) {
     if (!on) { if (mqDockBar) { mqDockBar.remove(); mqDockBar = null; } return; }
     if (mqDockBar) return;
-    const I = A.icon || {}, T = (k) => esc(A.mq.tx(k));
-    mqDockBar = document.createElement('div'); mqDockBar.className = 'mq-dock-bar';
-    mqDockBar.innerHTML = `<button type="button" class="mq-dk-b mv" data-dk="move" title="${T('mqDockMove')}" aria-label="${T('mqDockMove')}">${I.move ? I.move(16) : ''}<span>${T('mqDockMoveS')}</span></button><button type="button" class="mq-dk-b sz" data-dk="size" title="${T('mqDockSize')}" aria-label="${T('mqDockSize')}">${I.resize ? I.resize(16) : ''}<span>${T('mqDockSizeS')}</span></button><button type="button" class="mq-dk-b" data-dk="back" title="${T('mqDockBack')}">${I.video ? I.video(16) : ''}<span>${T('mqDockBackS')}</span></button>`;
+    const I = A.icon || {}, T = (k) => esc(A.mq.tx(k)), rr = A.mq.rooms().find((x) => x.id === mqHostRoom);
+    mqDockBar = document.createElement('div'); mqDockBar.className = 'mq-dock-ui';
+    mqDockBar.innerHTML = `<div class="mq-dk-top" data-dk="move" tabindex="0" role="group" title="${T('mqDockMove')}" aria-label="${T('mqDockMove')}">${I.move ? I.move(15) : ''}<span class="mq-dk-t">${esc(rr ? A.mq.roomName(rr) : '')}</span><button type="button" class="mq-dk-b" data-dk="back" title="${T('mqDockBack')}">${I.video ? I.video(16) : ''}<span>${T('mqDockBackS')}</span></button></div>`
+      + MQDH.map((h) => `<span class="mq-dk-h ${h}" data-h="${h}" title="${T('mqDockSize')}" aria-hidden="true"></span>`).join('');
     document.body.appendChild(mqDockBar);
-    mqDockBar.addEventListener('click', (e) => { const x = e.target.closest('[data-dk="back"]'); if (!x) return; const s = document.getElementById('mq-zslot'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    mqDockBar.addEventListener('click', (e) => { if (!e.target.closest('[data-dk="back"]')) return; const s = document.getElementById('mq-zslot'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     mqDockBar.addEventListener('pointerdown', (e) => {
-      const h = e.target.closest('[data-dk="move"],[data-dk="size"]'), el = mqZ.el; if (!h || !el) return;
-      e.preventDefault(); h.setPointerCapture && h.setPointerCapture(e.pointerId);
-      const mode = h.dataset.dk, st = mqDockFit(el), x0 = e.clientX, y0 = e.clientY; let last = null;
-      const mv = (ev) => { const dx = ev.clientX - x0, dy = ev.clientY - y0;
-        last = mode === 'move' ? { r: st.r - dx, b: st.b - dy } : { w: Math.max(200, st.W - Math.max(dx, (dy * st.W) / st.H)) };
-        const f = mqDockFit(el, last); if (mode === 'move') last = { r: f.r, b: f.b }; else last = { w: Math.round(f.W) }; };
-      const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (last) try { localStorage.setItem(MQDK, JSON.stringify(Object.assign(mqDK(), last))); } catch (er) { /* bỏ qua */ } };
-      addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+      if (e.button || e.target.closest('[data-dk="back"]')) return;
+      const hd = e.target.closest('[data-h]'), mv = !hd && e.target.closest('[data-dk="move"]'), el = mqZ.el; if ((!hd && !mv) || !el) return;
+      e.preventDefault(); const tg = hd || mv; tg.setPointerCapture && tg.setPointerCapture(e.pointerId);
+      const st = mqDockFit(el), x0 = e.clientX, y0 = e.clientY, z = st.vw ? innerWidth / st.vw : 1; let last = null;
+      document.documentElement.classList.add('mq-dk-drag'); document.documentElement.style.setProperty('--mqdkcur', getComputedStyle(tg).cursor);
+      const move = (ev) => { const dx = (ev.clientX - x0) / z, dy = (ev.clientY - y0) / z;
+        const f = mqDockFit(el, hd ? mqDkSize(st, hd.dataset.h, dx, dy) : { r: st.r - dx, b: st.b - dy });
+        last = hd ? { w: Math.round(f.W), r: f.r, b: f.b } : { r: f.r, b: f.b }; };
+      const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); document.documentElement.classList.remove('mq-dk-drag'); mqDkSave(last); };
+      addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
     });
-    /* Bàn phím: mũi tên di chuyển, +/- đổi cỡ */
-    mqDockBar.addEventListener('keydown', (e) => { const h = e.target.closest('[data-dk="move"],[data-dk="size"]'), el = mqZ.el; if (!h || !el) return; const st = mqDockFit(el), d = e.shiftKey ? 40 : 12;
-      const o = h.dataset.dk === 'move' ? ({ ArrowLeft: { r: st.r + d }, ArrowRight: { r: st.r - d }, ArrowUp: { b: st.b + d }, ArrowDown: { b: st.b - d } })[e.key] : ({ ArrowLeft: { w: st.W + d }, ArrowUp: { w: st.W + d }, ArrowRight: { w: st.W - d }, ArrowDown: { w: st.W - d } })[e.key];
-      if (!o) return; e.preventDefault(); const f = mqDockFit(el, o); try { localStorage.setItem(MQDK, JSON.stringify(Object.assign(mqDK(), h.dataset.dk === 'move' ? { r: f.r, b: f.b } : { w: Math.round(f.W) }))); } catch (er) { /* bỏ qua */ } });
+    /* Bàn phím trên thanh: mũi tên di chuyển, + / - đổi cỡ (Shift: bước lớn) */
+    mqDockBar.addEventListener('keydown', (e) => { const el = mqZ.el; if (!el || !e.target.closest('[data-dk="move"]') || e.target.closest('button')) return; const st = mqDockFit(el), d = e.shiftKey ? 40 : 12;
+      const o = ({ ArrowLeft: { r: st.r + d }, ArrowRight: { r: st.r - d }, ArrowUp: { b: st.b + d }, ArrowDown: { b: st.b - d }, '+': { w: st.W + d }, '=': { w: st.W + d }, '-': { w: st.W - d } })[e.key];
+      if (!o) return; e.preventDefault(); const f = mqDockFit(el, o); mqDkSave('w' in o ? { w: Math.round(f.W) } : { r: f.r, b: f.b }); });
   }
+  /* Điện thoại, bàn di: chụm hoặc mở hai ngón trên khung nổi để đổi cỡ (giữ góc phải dưới) */
+  let mqPinch = null;
+  const mqInDock = (t) => t && t.closest && t.closest('.mq-dock,.mq-dock-ui');
+  const mqTDist = (ts) => Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY);
+  /* Một ngón trên video vẫn cuộn trang, vuốt trong Zoom như thường; chỉ khi hai ngón thật sự chụm/mở (lệch hơn 8px) mới chặn và đổi cỡ khung */
+  document.addEventListener('touchstart', (e) => { if (e.touches.length !== 2 || !mqZ.el || !mqZ.el.classList.contains('mq-dock') || ![...e.touches].every((t) => mqInDock(t.target))) return; const st = mqDockFit(mqZ.el); mqPinch = { d0: mqTDist(e.touches), st, last: null, on: false }; }, { capture: true, passive: true });
+  document.addEventListener('touchmove', (e) => { if (!mqPinch || e.touches.length !== 2 || !mqZ.el) return; if (!mqPinch.on && Math.abs(mqTDist(e.touches) - mqPinch.d0) < 8) return; mqPinch.on = true; e.preventDefault(); e.stopPropagation(); const f = mqDockFit(mqZ.el, { w: Math.max(200, mqPinch.st.W * (mqTDist(e.touches) / mqPinch.d0)) }); mqPinch.last = { w: Math.round(f.W) }; }, { capture: true, passive: false });
+  const mqPinchEnd = (e) => { if (!mqPinch || e.touches.length >= 2) return; if (mqPinch.on) mqDkSave(mqPinch.last); mqPinch = null; };
+  document.addEventListener('touchend', mqPinchEnd, true); document.addEventListener('touchcancel', mqPinchEnd, true);
   /* Lần làm mới trang (A.morph) xóa style của khung gốc, nên chiều cao giữ chỗ lưu ở mqDockH và đặt lại mỗi lần gọi */
+  const mqDkUnpad = () => { const de = document.documentElement; de.classList.remove('mq-docked'); de.style.removeProperty('--mqdkpad'); };
   function mqDock(force) {
-    const el = mqZ.el, s = document.getElementById('mq-zslot'); if (!el || !el.isConnected) { if (mqDockH) { document.body.style.paddingBottom = ''; mqDockH = 0; } mqDockUi(false); return; }
+    const el = mqZ.el, s = document.getElementById('mq-zslot'); if (!el || !el.isConnected) { if (mqDockH || document.documentElement.classList.contains('mq-docked')) { mqDkUnpad(); mqDockH = 0; } mqDockUi(false); return; }
     const was = el.classList.contains('mq-dock');
     let on = false;
     if (mqZ.st === 'on' && s && el.parentNode === s && route === 'mentorq') { const r = s.getBoundingClientRect(), bb = document.querySelector('.mqc-bar'), top = bb ? Math.max(0, bb.getBoundingClientRect().bottom) : 0; on = r.bottom < top + (was ? 140 : 100); }
     if (on && !was) { mqDockH = s.offsetHeight; el.style.width = el.offsetWidth + 'px'; }
     if (on && s.style.minHeight !== mqDockH + 'px') s.style.minHeight = mqDockH + 'px';
     if (on === was) { if (on && force) mqDockFit(el); return; }
-    if (!on) { if (s) s.style.minHeight = ''; ['width', 'right', 'bottom'].forEach((k) => el.style.removeProperty(k)); document.body.style.paddingBottom = ''; mqDockH = 0; }
+    if (!on) { if (s) s.style.minHeight = ''; ['width', 'right', 'bottom'].forEach((k) => el.style.removeProperty(k)); mqDkUnpad(); mqDockH = 0; }
     el.classList.toggle('mq-dock', on); mqDockUi(on); if (on) mqDockFit(el);
     if (on) { el.title = A.mq.tx('mqDockBack'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', A.mq.tx('mqDockBack')); }
     else { el.removeAttribute('title'); el.removeAttribute('role'); el.removeAttribute('tabindex'); el.removeAttribute('aria-label'); }
   }
   addEventListener('scroll', () => { if (!mqDockRaf) mqDockRaf = requestAnimationFrame(() => { mqDockRaf = 0; mqDock(); }); }, { passive: true });
   addEventListener('resize', () => mqDock(true));
-  setInterval(() => { if (mqZ.el || mqDockH || mqDockBar) mqDock(); }, 1000);
+  setInterval(() => { if (mqZ.el || mqDockH || mqDockBar || document.documentElement.classList.contains('mq-docked')) mqDock(); }, 1000);
   const mqDockGo = (e) => { const d = e.target.closest && e.target.closest('.mq-dock'); if (!d) return; const ui = e.target.closest('button,a,input,select,textarea,[role=button],[role=menuitem],[role=menu],[role=dialog],li'); if (ui && ui !== d) return; const s = document.getElementById('mq-zslot'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
   document.addEventListener('click', mqDockGo, true);
   document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('mq-dock')) { e.preventDefault(); mqDockGo(e); } });

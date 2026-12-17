@@ -269,7 +269,7 @@
           I('Ghi câu hỏi rồi xếp hàng', 'Bấm Ghi trước câu hỏi nếu muốn (không bắt buộc), đính kèm bài nếu cần, chọn Mentor nào rảnh trước hoặc đúng phòng muốn gặp rồi bấm Xếp hàng. Đang chờ được đổi phòng một lần.', 'mq-main'),
           I('Kiểm tra mic, camera', 'Một dòng nhỏ báo mic, camera, thông báo. Thiếu quyền thì bấm Cho phép (bấm Xếp hàng app cũng tự hỏi); đủ thì chỉ còn dòng tick xanh. Bị chặn thì làm theo hướng dẫn hiện ngay ở dòng đó.', 'mq-dev'),
           I('Câu hỏi, lượt đã gặp, cộng bù', 'Câu trả lời của Mentor, các lượt đã gặp và các buổi trung tâm cộng bù khi có sự cố đều ở đây.', 'mq-asks')
-        ], 'Trong bài học, đề luyện tập, Luyện nhanh và màn xem lại sau khi nộp bài thi thử, nút Hỏi Mentor câu này mở hộp hỏi nhanh kèm sẵn câu đang làm. Đến lượt gọi video, app hiện hộp báo lớn ở mọi trang, đổ chuông, rung (điện thoại Android) và nháy tiêu đề tab; bấm Vào phòng Mentor trong hộp là vào luôn; không vào sau 2 lần gọi thì lượt chuyển cho người kế tiếp.', '#/hoi-mentor'),
+        ], 'Trong bài học, đề luyện tập, Luyện nhanh và màn xem lại sau khi nộp bài thi thử, nút Hỏi Mentor câu này mở hộp hỏi nhanh kèm sẵn câu đang làm. Đến lượt gọi video, app hiện hộp báo lớn ở mọi trang, đổ chuông, rung (điện thoại Android) và nháy tiêu đề tab; bấm Vào phòng Mentor trong hộp là vào luôn; không vào sau 2 lần gọi thì lượt chuyển cho người kế tiếp. Đang trong phòng mà lỡ tắt tab hay mất mạng: mở lại trang là tự vào lại nếu Mentor còn chờ; Mentor đã đóng lượt thì app báo lượt gặp sự cố, bấm Xếp hàng lại (câu hỏi cũ điền sẵn).', '#/hoi-mentor'),
 
       /* ============ SỔ TAY QUẢN TRỊ ============ */
       P(Q, 'Làm quen trang quản trị', 'bang-dieu-khien', 'Tổng quan và menu',

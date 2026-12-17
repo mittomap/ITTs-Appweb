@@ -17,7 +17,7 @@ Việc kèm theo (docs/checklist-dong-bo.md): đã làm B: <dòng...>; không á
 Web giới thiệu: <đã cập nhật chữ / ảnh nào> hoặc <không ảnh hưởng, đã tìm từ khóa ... trong repo web>
 Fanpage: <đã kiểm / không ảnh hưởng vì ...>
 docs/ đã sửa: <danh sách file>
-Kiểm: smoke-test <all passed>, <script khác>; ảnh máy tính + điện thoại: <đường dẫn>; người duyệt độc lập / chuyên gia: <bắt được gì>
+Kiểm: smoke-test <all passed>, <script khác>; ảnh TRƯỚC/SAU máy tính + điện thoại: <đường dẫn>; người duyệt độc lập / chuyên gia: <bắt được gì>
 ```
 
 ## A. Mọi lần đẩy (không có ngoại lệ)
@@ -30,6 +30,7 @@ Kiểm: smoke-test <all passed>, <script khác>; ảnh máy tính + điện tho�
 | Đẩy `main` và `claude/project-thread-hwxu91` (GitHub Pages) | `git ls-remote origin main claude/project-thread-hwxu91` cùng mã commit |
 | Đăng artifact app `LSCkJMtjztdv6jK8soFxGh` (và admin `3hkMLTCkHBXALd3whKPkYc` nếu đổi admin) **từ bản đã gộp main** | danh sách file: docs/03 mục 5 |
 | docs/: 02 (tính năng), 03 (vận hành), 04 (việc dev còn làm) cho việc vừa làm; đổi cấu trúc thì `docs/00-so-do-tri-thuc.md` + `CLAUDE.md` | báo cáo liệt kê **file docs/ đã sửa** |
+| Báo cáo kết quả luôn kèm ảnh **TRƯỚC và SAU** chụp thật, đặt cạnh nhau (anh dặn 17/12/2026), máy tính + điện thoại; thay đổi có chuyển động (nháy, kéo, trượt) thì gửi ảnh động. Ảnh TRƯỚC: chụp bản cũ bằng `git worktree add /tmp/before <commit cũ>` rồi chạy `python3 -m http.server 8766` trong đó | tin báo có đường dẫn ảnh `*-truoc-sau.*` |
 | Báo cáo có mục **"Web giới thiệu"**: đã cập nhật nội dung, ảnh nào trên web, hoặc vì sao không ảnh hưởng (đã tìm từ khóa nào trong repo web) | dòng "Web giới thiệu" ở phần B |
 
 Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì xong việc tự đóng mọi tab, nhóm tab Claude đã mở; cuối ngày làm việc rà docs/ và bảng theo dõi (`/mnt/project-files/bang-theo-doi/`) cho khớp app thật.

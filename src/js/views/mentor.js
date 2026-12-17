@@ -4,6 +4,9 @@
 (function (A) {
   const { esc, icon } = A;
   const DK = 'itts-mq-draft';
+  /* Lời dặn chờ lượt (để nguyên trang, bật loa) nháy viền đỏ vài lần cho học viên để ý (anh 17/12/2026, ngoại lệ có chủ ý của nguyên tắc không viền màu, docs/10 mục 27).
+     Quay lại tab thì nháy lại một lượt; bật giảm chuyển động thì không nháy (CSS) */
+  document.addEventListener('visibilitychange', () => { if (document.hidden) return; document.querySelectorAll('.mq-mw-tip').forEach((x) => { x.style.animation = 'none'; void x.offsetWidth; x.style.animation = ''; }); });
   const draft = () => { try { const v = JSON.parse(sessionStorage.getItem(DK) || 'null'); if (v && typeof v === 'object') return { skill: v.skill || '', text: v.text || '', files: Array.isArray(v.files) ? v.files : [], want: v.want || '' }; } catch (e) { /* bỏ qua */ } return { skill: '', text: '', files: [], want: '' }; };
   const keep = (F) => { try { sessionStorage.setItem(DK, JSON.stringify(F)); } catch (e) { /* bỏ qua */ } };
   const kb = (n) => (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB');
@@ -41,6 +44,9 @@
   const zattach = () => { const slot = document.getElementById('mq-zslot'); if (slot && zhost && zhost.parentNode !== slot) slot.appendChild(zhost); };
   /* Tự vào lại sau F5: chỉ trong 30 giây đầu sau khi trang tải, mỗi lượt một lần (người duyệt 17/12/2026: không tự vào khi được gọi lại lúc học viên vắng) */
   const MQ_BOOT = Date.now(); let autoTried = '';
+  /* Lượt bị đóng lúc học viên đang mất kết nối (anh 17/12/2026: tắt tab, Mentor bấm Xong lượt hoặc tạm nghỉ thì học viên vào lại thấy "lượt của bạn đã gặp sự cố, vui lòng xếp hàng lại").
+     Máy chủ ghi cờ lost (mentor.gs: finish khi học viên đang vắng, hoặc vắng quá lâu). Báo một lần mỗi lượt (localStorage itts-mq-lost), không tự vào lại Zoom;
+     nút Xếp hàng lại điền sẵn câu hỏi cũ và xếp hàng ngay nếu đang trong giờ (dùng lại nút Xếp hàng của trang) */
   const zreset = () => { try { sessionStorage.removeItem('itts-mq-auto'); } catch (x) { /* bỏ qua */ } if (A.mq.engage) A.mq.engage(''); zmode = ''; zhost = null; zheld = false; zconn = false; clearInterval(zhTimer); clearInterval(zcTimer); clearInterval(zcHold); };
   /* Kỹ năng gợi ý theo tên phần học (học viên không phải chọn lại) */
   const skillOf = (n) => { const t = String(n || '').toLowerCase(), sk = C0().skills || []; const g = /read|đọc/.test(t) ? 'Đọc' : /listen|nghe/.test(t) ? 'Nghe' : /writ|viết/.test(t) ? 'Viết' : /speak|nói|pronun|phát âm/.test(t) ? 'Nói' : 'Ngữ pháp, từ vựng'; return sk.includes(g) ? g : sk[0] || g; };
@@ -91,6 +97,17 @@
   A.views.mentor = () => {
     const F = draft();
     let askOpen = false, editing = false, mic = true, cam = false, warned = '', sig = '', err = '', joining = false;
+    const LOSTK = 'itts-mq-lost';
+    const lostSeen = (id) => { try { return localStorage.getItem(LOSTK) === id; } catch (x) { return false; } };
+    /* Xếp hàng lại sau lượt gặp sự cố: điền sẵn câu hỏi cũ; đang trong giờ thì bấm Xếp hàng luôn, chưa xếp được thì báo và đưa tới ô câu hỏi */
+    const requeue = (L) => {
+      F.skill = L.skill || ''; F.text = A.mq.noQ(L.text) ? '' : L.text || ''; F.files = (L.files || []).slice(); F.want = ''; keep(F); A.rerenderView();
+      setTimeout(() => { const b = document.querySelector('[data-mqa="join"]:not([disabled])'); if (b) b.click(); else { A.toast(T('lostNoJoin'), { type: 'warn', long: true }); const t = document.getElementById('mq-text'); if (t) { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); t.focus({ preventScroll: true }); } } }, 80);
+    };
+    const lostDlg = (L) => {
+      try { localStorage.setItem(LOSTK, L.id); } catch (x) { /* bỏ qua */ }
+      return A.dialog({ title: T('lostTitle'), html: `<p class="muted">${[H('lostTurn'), L.usedSession ? H('nDoneSes') : ''].filter(Boolean).join(' ')}</p>`, art: A.cam ? A.cam('think', 72) : '', ok: T('lostBtn'), cancel: T('lostLater'), cls: 'dlg-sm' }).then((ok) => { if (ok) requeue(L); });
+    };
     const C = () => A.mq.cfg();
     /* Ô thời hạn gói (Còn n buổi...) chỉ hiện khi học viên đã có hoặc từng có gói Mentor */
     const hasPkg = () => { const M = A.mentor ? A.mentor() : null; return !!(M && (M.total || M.unl || M.pend)); };
@@ -172,6 +189,8 @@
     const notice = (d) => {
       const L = A.mq.lastMine(d); if (!L || ['wait', 'call', 'in'].includes(L.status) || Date.now() - (L.endAt || 0) > 2 * 36e5) return '';
       const r = A.mq.rooms().find((x) => x.id === L.room) || {};
+      /* Lượt bị đóng vì mất kết nối: không hiện như lượt xong bình thường, giữ nút Xếp hàng lại */
+      if (L.status === 'done' && L.lost) return `<div class="mq-warn" role="status">${icon.bell(16)} <span>${[H('lostTitle') + '.', L.usedSession ? H('nDoneSes') : ''].filter(Boolean).join(' ')}</span><button type="button" class="btn b-sm" data-mqa="requeue">${H('lostBtn')}</button></div>`;
       if (L.status === 'done') return `<div class="mup-ok mq-note-ok">${icon.check(16)} <span>${[H('nDone', { room: A.mq.roomLabel(r), time: A.mq.hm(L.endAt) }), L.usedSession ? H('nDoneSes') : '', L.endWhy === 'time' ? H('nTime') : '', H('nAgain')].filter(Boolean).join(' ')}</span></div>`;
       if (L.status === 'skip') return `<div class="mq-warn" role="status">${icon.bell(16)} <span>${L.endWhy === 'nocall' ? H('nNoCall', { n: +C().maxCalls || 2 }) : H('nSkip')}</span></div>`;
       if (L.status === 'left' && L.endWhy === 'closed') return `<div class="mq-warn" role="status">${icon.clock(16)} <span>${H('nClosed', { next: A.mq.nextTxt() })}</span></div>`;
@@ -257,7 +276,7 @@
         ${A.mq.ctxHTML(a.ctx)}<p>${esc(a.text)}</p>${files(a.files)}${A.mq.threadHTML(a)}
         ${a.status === 'new' ? `<div class="row mq-hacts"><button class="btn btn-sm b-o" data-mqk="edit|${esc(a.id)}">${icon.pen(15)} ${H('bEdit')}</button><button class="btn btn-sm b-o" data-mqk="add|${esc(a.id)}">${icon.plus ? icon.plus(15) : ''} ${H('bAdd')}</button><button class="btn btn-sm b-o" data-mqk="off|${esc(a.id)}">${icon.x(15)} ${H('bOff')}</button></div>`
           : a.status === 'ans' ? `<div class="row mq-hacts"><button class="btn btn-sm b-o" data-mqk="more|${esc(a.id)}">${icon.chat(15)} ${H('bMore')}</button></div>` : ''}</li>` }));
-      const turns = d.list.concat(d.hist).filter((e) => e.me && ['done', 'skip'].includes(e.status)).map((e) => { const r = A.mq.rooms().find((x) => x.id === e.room) || {}; return { t: e.endAt || e.at, h: `<li class="mq-h"><div class="row"><span class="tag t-blu">${esc(e.skill || '')}</span>${e.status === 'done' ? `<span class="tag t-grn">${icon.video(13)} ${H('hMet')}</span>` : `<span class="tag t-gray">${esc(A.mq.skipTx(e))}</span>`}${e.usedSession ? `<span class="tag t-gray">${H('hUsed')}</span>` : ''}<small class="muted mq-hm">${esc(A.mq.roomLabel(r))} · ${when(e.inAt || e.at)}</small></div>${qText(e, 'qNoneH')}${e.tip || (e.docs || []).length || (e.hw && e.hw.t) ? `<div class="mq-ans"><b>${esc(T('hTip', { who: e.noteBy || 'Mentor' }))}</b>${e.tip ? `<p>${esc(e.tip)}</p>` : ''}${e.hw && e.hw.t && A.QTYPES && A.QTYPES[e.hw.t] ? `<p class="mq-hw">${icon.check ? '' : ''}<b>${H('hwLabel')}:</b> ${esc(A.uiTx('hwItem', { dang: A.QTYPES[e.hw.t].name, n: e.hw.n }))}${e.hw.due ? ' · ' + esc(A.uiTx('hwDue', { ngay: e.hw.due.slice(8, 10) + '/' + e.hw.due.slice(5, 7) })) : ''}${e.hw.msg ? '<br>' + esc(e.hw.msg) : ''} <a class="btn btn-sm b-o" href="#/luyen-tap/bai-mentor/${encodeURIComponent(e.id + '-' + (e.hw.at || 0))}">${esc(A.uiTx('hwGo'))}</a></p>` : ''}${(e.docs || []).length ? `<ul class="mq-docs">${e.docs.map((z) => `<li><a href="${esc(z.u)}" target="_blank" rel="noopener">${icon.clip ? icon.clip(13) : ''} ${esc(z.t || z.u)}</a></li>`).join('')}</ul>` : ''}</div>` : ''}</li>` }; });
+      const turns = d.list.concat(d.hist).filter((e) => e.me && ['done', 'skip'].includes(e.status)).map((e) => { const r = A.mq.rooms().find((x) => x.id === e.room) || {}; return { t: e.endAt || e.at, h: `<li class="mq-h"><div class="row"><span class="tag t-blu">${esc(e.skill || '')}</span>${e.status === 'done' && e.lost ? `<span class="tag t-amb">${H('hLost')}</span>` : e.status === 'done' ? `<span class="tag t-grn">${icon.video(13)} ${H('hMet')}</span>` : `<span class="tag t-gray">${esc(A.mq.skipTx(e))}</span>`}${e.usedSession ? `<span class="tag t-gray">${H('hUsed')}</span>` : ''}<small class="muted mq-hm">${esc(A.mq.roomLabel(r))} · ${when(e.inAt || e.at)}</small></div>${qText(e, 'qNoneH')}${e.tip || (e.docs || []).length || (e.hw && e.hw.t) ? `<div class="mq-ans"><b>${esc(T('hTip', { who: e.noteBy || 'Mentor' }))}</b>${e.tip ? `<p>${esc(e.tip)}</p>` : ''}${e.hw && e.hw.t && A.QTYPES && A.QTYPES[e.hw.t] ? `<p class="mq-hw">${icon.check ? '' : ''}<b>${H('hwLabel')}:</b> ${esc(A.uiTx('hwItem', { dang: A.QTYPES[e.hw.t].name, n: e.hw.n }))}${e.hw.due ? ' · ' + esc(A.uiTx('hwDue', { ngay: e.hw.due.slice(8, 10) + '/' + e.hw.due.slice(5, 7) })) : ''}${e.hw.msg ? '<br>' + esc(e.hw.msg) : ''} <a class="btn btn-sm b-o" href="#/luyen-tap/bai-mentor/${encodeURIComponent(e.id + '-' + (e.hw.at || 0))}">${esc(A.uiTx('hwGo'))}</a></p>` : ''}${(e.docs || []).length ? `<ul class="mq-docs">${e.docs.map((z) => `<li><a href="${esc(z.u)}" target="_blank" rel="noopener">${icon.clip ? icon.clip(13) : ''} ${esc(z.t || z.u)}</a></li>`).join('')}</ul>` : ''}</div>` : ''}</li>` }; });
       /* Trung tâm cộng bù buổi (ghi nhận sai sót): số buổi, lý do, người cộng, giờ */
       const creds = (d.cred || []).filter((c) => c.me).map((c) => ({ t: c.at, h: `<li class="mq-h mq-cred"><div class="row"><span class="tag t-grn">${icon.plus ? icon.plus(13) : ''} ${H('hCred', { n: +c.n || 1 })}</span><small class="muted mq-hm">${c.by ? esc(c.by) + ' · ' : ''}${when(c.at)}</small></div>${c.why ? `<p>${esc(c.why)}</p>` : ''}</li>` }));
       const all = asks.concat(turns, creds).sort((a, b) => b.t - a.t);
@@ -306,10 +325,13 @@
         if (zmode && !joining) { const e1 = A.mq.mine(d); if (e1 && e1.status === 'wait' && e1.back) { const wasZ = zmode === 'sdk'; zreset(); if (wasZ) A.mq.zoom.leave(); A.rerenderView(); A.dialog({ title: T('backTitle'), html: `<p class="muted">${H('backText')}</p>`, ok: T('backOk'), cls: 'dlg-sm' }); return; } }
         if (zmode === 'sdk' && !joining) { const L = A.mq.lastMine(d); if (L && !['wait', 'call', 'in'].includes(L.status)) {
           zreset(); A.mq.zoom.leave(); A.rerenderView();
+          if (L.lost) { lostDlg(L); return; }
           const r = A.mq.rooms().find((x) => x.id === L.room) || {};
           A.dialog({ title: T(L.status === 'done' ? 'doneTitle' : 'skipTitle'), html: `<p class="muted">${[L.status === 'done' ? H('nDone', { room: A.mq.roomLabel(r), time: A.mq.hm(L.endAt || Date.now()) }) : '', L.usedSession ? H('nDoneSes') : '', H('nAgain')].filter(Boolean).join(' ')}</p>`, art: A.cam ? A.cam('happy', 72) : '', ok: T('doneOk'), cls: 'dlg-sm' });
           return;
         } }
+        /* Mở lại trang (khôi phục tab, F5) sau khi lượt đã bị đóng vì mất kết nối: báo một lần, không tự vào lại */
+        if (!zmode && !joining && A.mq.api() && !A.mq.mine(d)) { const L = A.mq.lastMine(d); if (L && L.lost && L.status === 'done' && !lostSeen(L.id) && Date.now() - (L.endAt || 0) < 3 * 3600e3 && !document.querySelector('.dlg-back')) { lostDlg(L); return; } }
         const s = state(d); if (s !== sig) { A.rerenderView(); return; }
         /* Tải lại trang (F5) khi đang trong phòng, hoặc khi đã bấm Vào phòng: tự vào lại Zoom, không bắt bấm lại (anh yêu cầu 17/12/2026).
            Lượt không bị tính là rời phòng: đồng hồ chỉ tạm dừng vài giây lúc trang tải lại. Trình duyệt chưa cho phát tiếng thì thanh Bật âm thanh sẵn có trong khung phòng nhắc học viên */
@@ -318,7 +340,7 @@
             const b = document.querySelector('[data-mqa="enter"]:not([disabled])');
             if (b) { autoTried = e2.id; b.click(); return; }
           } }
-        const box = document.getElementById('mq-rooms'); if (box) box.innerHTML = roomsHTML(d);
+        const box = document.getElementById('mq-rooms'); if (box) { const h = roomsHTML(d); if (box._h !== h) { box._h = h; if (A.morph) A.morph(box, h); else box.innerHTML = h; } } /* chỉ sửa chỗ đổi: trước đây thay cả khối mỗi giây nên nút mất trạng thái rê chuột, viền nháy lời dặn chạy lại liên tục */
         /* Nút Xếp hàng ghi phòng sẽ vào (anh 17/12/2026: "Xếp hàng · phòng ngẫu nhiên"), giờ chờ dự kiến đã có ở ô chọn phòng và thẻ phòng */
         document.querySelectorAll('[data-mqwant]').forEach((x) => { const E = A.mq.estimate(d, null, x.dataset.mqwant), s = x.querySelector('small'); if (E && s) s.textContent = '· ' + (E.mins ? T('wAbout', { n: E.mins }) : T('wNow')); });
         const e = A.mq.mine(d); if (!e || e.status !== 'in') A.toastClose('mq-warn'); /* hết lượt: đóng cảnh báo sắp hết lượt */
@@ -362,6 +384,7 @@
         if (b.dataset.mqgo) F.want = b.dataset.mqwant || '';
         const a = b.dataset.mqgo ? 'join' : b.dataset.mqa; if (!a) return;
         const d = A.mq.read(), e = A.mq.mine(d);
+        if (a === 'requeue') { const L = A.mq.lastMine(d); if (L) requeue(L); return; }
         if (a === 'devCheck') { A.mq.devCheck().then(() => A.rerenderView()); return; }
         if (a === 'devAllow') { A.mq.devCheck().then(() => A.mq.devNoti()).then(() => A.rerenderView()); return; }
         if (a === 'devNoti') { A.mq.devNoti().then(() => A.rerenderView()); return; }

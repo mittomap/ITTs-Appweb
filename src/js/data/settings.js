@@ -13,6 +13,8 @@
     streakShields: 1, /* lượt giữ chuỗi tặng sẵn cho học viên mới */
     passageOpen: true, /* Luyện tập (Luyện nhanh, luyện theo dạng, bài Mentor giao): khối Bài đọc tự trượt mở sẵn ở mỗi câu Đọc. Tắt thì đóng sẵn, học viên bấm Xem bài đọc mới mở */
     ownExamsOnly: true, /* Luyện tập, Thi thử chỉ hiện kỳ thi của khóa học viên đã mua (mua mỗi VSTEP thì không thấy hàng chọn VSTEP/APTIS). Chưa mua khóa nào thì thấy mọi kỳ thi */
+    /* Tên học viên mẫu (anh 17/12/2026: "random theo mỗi máy"): mỗi trình duyệt bốc ngẫu nhiên một tên trong danh sách và giữ cố định trên máy đó (src/js/demo.js A.demoWho), để thử hàng chờ Mentor từ nhiều máy thấy nhiều học viên khác nhau. Bỏ khi chạy thật: docs/04 */
+    demoNames: 'Nguyễn Minh Anh, Trần Gia Huy, Lê Thảo Vy, Phạm Quốc Bảo, Võ Ngọc Hân, Đặng Khánh Linh, Hoàng Đức Minh, Bùi Thu Trang, Ngô Tuấn Kiệt, Đỗ Bảo Ngọc, Huỳnh Anh Thư, Phan Nhật Nam',
     demoAccount: true, /* bản demo: người dùng có sẵn dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày (src/js/demo.js). Tắt khi chạy thật */
     xp: { right: 10, combo: 5, session: 20, practiceQ: 5, practiceSubmit: 20, drillWrong: 1, drillBonus: 10, mockQ: 3, mockDone: 40 },
     /* Nhà tiên tri (thẻ Việc hôm nay ở Trang chủ): trọng số từng yếu tố khi tính tỷ lệ đậu, số bài có chấm điểm tối thiểu, các mốc đổi câu thoại */
@@ -201,6 +203,12 @@
     ['doneTitle', 'Popup khi Mentor kết thúc lượt: tiêu đề', 'Lượt gặp Mentor đã xong'],
     ['skipTitle', 'Popup khi lượt kết thúc không gặp được: tiêu đề', 'Lượt gặp Mentor đã kết thúc'],
     ['doneOk', 'Popup khi Mentor kết thúc lượt: nút', 'Đã hiểu'],
+    ['lostTitle', 'Popup khi lượt bị đóng lúc học viên đang mất kết nối (tắt tab, rớt mạng): tiêu đề', 'Lượt của bạn đã gặp sự cố'],
+    ['lostTurn', 'Popup lượt gặp sự cố: lời giải thích', 'Kết nối bị gián đoạn nên lượt gặp Mentor đã kết thúc. Bạn xếp hàng lại nhé, câu hỏi cũ đã được điền sẵn.'],
+    ['lostBtn', 'Popup lượt gặp sự cố: nút xếp hàng lại', 'Xếp hàng lại'],
+    ['lostLater', 'Popup lượt gặp sự cố: nút để sau', 'Để sau'],
+    ['lostNoJoin', 'Lượt gặp sự cố: báo khi bấm Xếp hàng lại mà lúc này chưa xếp hàng được (ngoài giờ, chưa có Mentor)', 'Lúc này chưa xếp hàng được. Câu hỏi cũ đã điền sẵn, bạn xếp hàng khi có Mentor trực nhé.'],
+    ['hLost', 'Lịch sử lượt: nhãn lượt bị đóng vì mất kết nối', 'Gặp sự cố'],
     ['hTip', 'Các lượt của bạn: tiêu đề lời dặn và tài liệu Mentor gửi ({who})', '{who} dặn bạn'],
     ['tSee', 'Nút trên thông báo nhỏ khi Mentor gửi lời dặn hoặc giao bài luyện: mở trang liên quan', 'Xem'],
     ['tipNew', 'Thông báo nhỏ khi Mentor vừa gửi lời dặn hoặc tài liệu ({who})', '{who} vừa gửi lời dặn cho bạn, xem ở trang Hỏi Mentor'],
@@ -298,11 +306,10 @@
     ['mpGoing', 'Cổng Mentor, màn đăng nhập: chữ trên nút tên vừa bấm', 'Đang vào phòng…'],
     ['mpOnDuty', 'Cổng Mentor, màn đăng nhập: nhãn tên đang trực ở máy khác', 'đang trực'],
     ['mpFull', 'Cổng Mentor, màn đăng nhập: báo khi mọi phòng đã có Mentor trực', 'Tất cả các phòng đã đủ người trực. Nút sẽ tự sáng lại khi có phòng trống.'],
-    ['mqDockMoveS', 'Cổng Mentor, Điều hành buổi: chữ ngắn trên nút kéo để di chuyển khung video nổi', 'Di chuyển'],
-    ['mqDockSizeS', 'Cổng Mentor, Điều hành buổi: chữ ngắn trên nút kéo để đổi cỡ khung video nổi', 'Đổi cỡ'],
-    ['mqDockBackS', 'Cổng Mentor, Điều hành buổi: nút trên thanh của khung video nổi, về khung video', 'Về khung'],
-    ['mqDockMove', 'Cổng Mentor, Điều hành buổi: gợi ý nút kéo để di chuyển khung video nổi', 'Kéo để di chuyển khung video'],
-    ['mqDockSize', 'Cổng Mentor, Điều hành buổi: gợi ý nút kéo để đổi cỡ khung video nổi', 'Kéo để phóng to, thu nhỏ khung video'],
+    ['mpNavBadge', 'Cổng Mentor: chú thích khi rê chuột vào số đỏ trên mục Điều hành buổi ({w}: học viên đang chờ, {a}: tin nhắn chưa trả lời)', '{w} học viên đang chờ phòng bạn, {a} tin nhắn chưa trả lời'],
+    ['mqDockBackS', 'Cổng Mentor, Điều hành buổi: nút trên thanh kéo của khung video nổi, về khung video', 'Về khung'],
+    ['mqDockMove', 'Cổng Mentor, Điều hành buổi: gợi ý khi rê chuột vào thanh trên của khung video nổi', 'Kéo thanh này để di chuyển khung video (bàn phím: mũi tên để dời, + và - để đổi cỡ)'],
+    ['mqDockSize', 'Cổng Mentor, Điều hành buổi: gợi ý khi rê chuột vào góc, cạnh của khung video nổi', 'Kéo góc hoặc cạnh để phóng to, thu nhỏ khung video'],
     ['mqDockBack', 'Cổng Mentor, Điều hành buổi: gợi ý trên khung video nhỏ ở góc khi cuộn xa', 'Bấm để về khung video'],
     ['mpFullShort', 'Cổng Mentor, Điều hành buổi: báo ngắn khi mọi phòng đã có Mentor trực', 'Tất cả các phòng đã đủ người trực. Bạn thử lại sau nhé.'],
     ['mpCodeOr', 'Cổng Mentor, màn đăng nhập: dòng ngăn trước ô mã (khi có Mentor vào không cần mã)', 'Hoặc đăng nhập bằng mã'],

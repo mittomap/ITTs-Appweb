@@ -93,6 +93,8 @@ Chạy `scripts/float-audit.js`, xem các dòng CHỮ NHỎ, CHỒNG NHAU, CHE N
 - Máy bật giảm chuyển động (prefers-reduced-motion) thì mọi hiệu ứng tắt (quy tắc chung đầu app.css).
 
 ## 11. Viền màu: không dùng để nhấn (anh chốt 16/12/2026)
+
+> Ngoại lệ duy nhất: viền đỏ NHÁY vài lần cho lời nhắc học viên phải làm theo ngay (mục 27).
 Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không thread nào làm lại:
 - **Không dùng viền màu, vạch màu bên trái, hay bóng viền màu (`box-shadow: inset 4px 0 0 …`) để nhấn, đánh dấu thẻ đang chọn hay phân biệt trạng thái.** Viền thẻ luôn là `--line`, như mọi thẻ.
 - Muốn phân biệt thì dùng các cách sau: nền nhạt ở đầu thẻ hoặc cả dòng, chấm màu trên ảnh đại diện, nhãn chữ ("Đang trong phòng", "Lượt đã xong lúc 14:05"), chữ tên đổi màu.
@@ -313,4 +315,16 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - **Nút "…":** lật sang nhóm số trước / sau để xem, có `title` ghi số mục bị che. Vẽ lại trang mà số đang làm không đổi thì giữ chỗ đang xem; số đang làm đổi (hoặc nằm ngoài chỗ đang xem) thì kéo về quanh số đó. Bấm bằng bàn phím không mất ô chọn.
 - **Vẫn thấy cả phần:** khi có số bị ẩn, dải màu mảnh `.sq-strip` bên dưới hiện đủ mọi hoạt động (xanh đúng, hồng sai, đỏ đang làm); trình đọc màn hình nghe "Đang hiện hoạt động a–b trong n. Đúng x, sai y, chưa làm z" (chữ `sqShown`, `sqTally` trong Chữ trên app).
 - **Không áp dụng:** bảng số câu trong đề thi thử / luyện tập (`A.rl.nav`): đó là bảng soát bài trước khi nộp, học viên cần thấy cùng lúc mọi câu chưa làm / đã đánh dấu, nên giữ hiện đủ (số nhỏ 30px, đề dài nhất xuống 2 dòng). Danh sách hoạt động trong trình soạn là danh sách dọc, không phải dãy số.
+
+## 27. Viền đỏ nháy cho lời nhắc cần làm theo (17/12/2026, anh: "chỗ này nên nháy viền đỏ cho học viên biết")
+
+- **Ngoại lệ có chủ ý của mục 11 (không viền màu):** viền đỏ nháy CHỈ dùng cho lời nhắc học viên phải làm theo ngay mà dễ lướt qua (vd. lời dặn "để nguyên trang, bật loa" khi đã xếp hàng gặp Mentor, `.mq-mw-tip`). Không dùng để phân biệt trạng thái, không dùng viền đỏ đứng yên.
+- **Cách nháy:** viền trong 2px (`box-shadow inset`, không đổi kích thước khối), chậm 1,5 giây mỗi nhịp, 4 nhịp rồi thôi; quay lại tab thì nháy lại một lượt. Bật giảm chuyển động (`prefers-reduced-motion`) thì không nháy.
+- **Khối phải đứng yên giữa các lần vẽ lại:** vẽ lại bằng `A.morph` (chỉ sửa chỗ đổi). Thay cả khối bằng `innerHTML` mỗi giây sẽ làm hiệu ứng chạy lại liên tục (lỗi gặp ở thẻ phòng Hỏi Mentor).
+
+## 28. Khung nổi: đổi cỡ ở góc, cạnh; số đỏ trên menu (17/12/2026, anh: "thường người ta chỉ cần để ở góc hoặc cạnh của video", "kiểm lại con số 2 này")
+
+- **Khung nổi (video, cửa sổ nhỏ) làm như cửa sổ quen thuộc:** kéo thanh trên để dời, kéo góc hoặc cạnh để đổi cỡ (con trỏ đổi hình), điện thoại chụm hai ngón. Không làm nút "Di chuyển", "Đổi cỡ" bắt bấm rồi kéo. Tay nắm phải đè lên trên nội dung nhúng (Zoom) để không bị nuốt thao tác.
+- **Khung nổi không được che nội dung cuối trang:** chừa chỗ dưới vùng nội dung bằng đúng chiều cao khung; không đệm vào `body` (menu dính theo khung trang sẽ hụt).
+- **Số đỏ trên menu:** đếm từ CÙNG nguồn dữ liệu với trang nó dẫn tới (không đọc bản lưu thử trên máy), tự cập nhật ở mọi trang, rê chuột thấy số đó gồm những gì. Một số gộp hai loại thì chú thích phải tách từng loại.
 
