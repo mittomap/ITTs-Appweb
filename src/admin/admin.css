@@ -382,7 +382,7 @@ body.qtr-embed .qtr-content{padding:12px 14px 80px;max-width:none}
 .mp-login{min-height:100vh;display:grid;place-items:start center;padding:max(24px,8vh) 24px 24px;background:radial-gradient(circle at 20% 10%,var(--redT),transparent 45%),var(--bg)}
 .mp-login-card{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 28px;box-shadow:0 12px 40px rgba(18,21,28,.08);display:flex;flex-direction:column;gap:12px}
 .mp-login-card h1{margin:0;font-size:26px}
-.mp-logo{width:150px;height:auto;margin-bottom:6px}
+.mp-logo{width:150px;height:auto;aspect-ratio:320/164;margin-bottom:6px}
 .mp-go{justify-content:center;width:100%}
 .mp-open:empty{display:none}.mp-open{display:flex;flex-direction:column;gap:10px}.mp-open p{margin:0}.mp-oh{font-size:14px;font-weight:700;color:var(--ink)}
 .mp-or{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-size:13px;font-weight:600;color:var(--ink2)}.mp-or::before,.mp-or::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -696,3 +696,6 @@ body.qtr-embed .qtr-content{padding:12px 14px 80px;max-width:none}
 .mp-sk.ln{height:14px;width:72%;border:0;border-radius:6px;background:var(--soft)}
 @keyframes mpSk{from{opacity:.5}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.mp-sk,.qtr-busy .co-spin{animation:none}}
+/* Thẻ Hàng chờ ở cột phải (17/12/2026): dòng chỉ để đọc, không bấm */
+.mqs-wrow{cursor:default}.mqs-wrow:hover{background:none}
+.mqs-wq .mqs-today{max-height:min(40vh,340px)}
