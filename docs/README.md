@@ -11,7 +11,7 @@ Bộ tài liệu cho đội phát triển tiếp nhận bản demo app luyện t
 | 3 | [Mô tả vận hành](03-mo-ta-van-hanh.md) | Build, test, đăng bản mới, cập nhật nội dung, xử lý sự cố, URL, dữ liệu |
 | 4 | [Việc dev còn phải triển khai](04-viec-can-trien-khai.md) | Danh sách việc theo mức ưu tiên để đưa lên bản thật |
 | 5 | [Quy trình nhập tài liệu](05-quy-trinh-nhap-tai-lieu.md) | Định dạng nội dung khi import, công cụ `scripts/import-content.js`, các bước Claude làm khi nhận file Word / Excel / PDF |
-| 7 | [Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md) | Hàng chờ gặp Mentor qua Zoom và câu hỏi bằng chữ: luật, bảng, API, nối Zoom Meeting SDK |
+| 7 | [Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md) | Hàng chờ gặp Mentor qua Zoom và tin nhắn hỏi Mentor: luật, bảng, API, nối Zoom Meeting SDK |
 | 8 | [Hướng dẫn nối Zoom chạy thử](08-huong-dan-noi-zoom-chay-thu.md) | Từng bước cho trung tâm: app Meeting SDK trên Zoom, Script Properties, file mentor.gs, triển khai, bật trong admin |
 | 9 | [Quy trình audit giao diện](09-quy-trinh-audit-giao-dien.md) | Chụp lúc 0,3s/1s/3s ở 5 cỡ màn, vai khách và admin; kiểm phần nổi chồng nhau, che nội dung; công cụ scripts/float-audit.js |
 | 10 | [Nguyên tắc hiển thị](10-nguyen-tac-hien-thi.md) | Cỡ chữ thật tối thiểu, tự điều chỉnh theo zoom trình duyệt, khoảng cách, bề rộng nội dung, số cột theo cỡ màn, khối đầu trang gọn (A.pageHead), mỗi vùng một điểm nhấn, thẻ trong lưới cân đối, nút nổi không đè việc cần làm; áp cho app, admin, cổng Mentor, web |
