@@ -170,3 +170,13 @@ Anh mở Quản trị web ở tab thường không thấy nút Đăng nhập, tr
 - Lỗi gặp: thẻ phòng ở Hỏi Mentor có ảnh Mentor nổi góc phải; nhãn "Đang gặp học viên khác · còn 4 phút" bị đặt thêm đệm phải 104px ngay trong viên nhãn, chữ không xuống dòng nên bị cắt thành "còn 4 phú" (cả máy tính lẫn điện thoại).
 - Quy tắc: muốn nhãn (`.tag`) tránh ảnh hay nút nổi thì giới hạn `max-width` của nhãn, cho chữ xuống dòng (`white-space:normal`). Không cộng đệm chừa chỗ vào chính viên nhãn: đệm chỉ dùng cho khối chứa (dòng tên, đoạn chữ).
 - Đã rà: các nhãn trong thẻ phòng (đang trống, đang gọi, đang gặp, tạm nghỉ, đến lượt bạn), trang Hỏi Mentor (1280px và 390px) và Cổng Mentor (Tổng quan, Điều hành buổi, Học viên đã gặp, Báo sự cố, 1280px) bằng lượt kiểm tự động "chữ tràn khỏi khung": không còn chỗ nào tràn. Admin và Cổng Mentor không có nhãn nào đặt cạnh ảnh nổi. Các chữ cố ý cắt bằng dấu "…" (tên học viên dài ở Điều hành buổi) giữ nguyên.
+
+## 17. Từ ngữ hợp ngữ cảnh luyện thi chứng chỉ (17/12/2026, anh góp ý nút "Chơi thử 30 giây")
+
+Người đọc là người đi làm, sinh viên cần chứng chỉ B1, B2, nên chữ trên nút, tiêu đề, thông báo phải nói về **học, làm bài, luyện đề**, không nói về **chơi**.
+
+- Phần thử ngắn trên web giới thiệu gọi là **Học thử** (nút "Học thử 30 giây", nhãn khối "Học thử", "Bạn đã học thử xong!", "Làm bộ khác", "hết lượt học thử"). Không dùng "Chơi thử", "chơi lại", "lượt chơi", "người chơi".
+- Được giữ lối so sánh mô tả cách học có XP, combo, tim: "học như chơi game", nhãn "Học như chơi". Đó là nói cách bài học được làm cho đỡ khô, không phải gọi tên hành động của người học.
+- Câu chữ trong bài học (play the guitar = chơi đàn...) là nội dung tiếng Anh, không thuộc nguyên tắc này.
+- Đợt 17/12 đã đổi: web (nút, nhãn khối, màn xong, hết lượt, hỏi đáp, quản trị web, nhãn sự kiện đo lường) và nút "Chơi lại từ đầu" khi hết tim trong buổi học của app thành "Học lại từ đầu".
+- Khi audit: tìm "chơi" trên web (mọi trang, landing, quản trị web), app, admin, tour; chỗ nào gọi tên việc người học làm thì đổi sang học, làm, luyện.
