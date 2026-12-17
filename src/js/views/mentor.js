@@ -4,7 +4,7 @@
 (function (A) {
   const { esc, icon } = A;
   const DK = 'itts-mq-draft';
-  /* Lời dặn chờ lượt (để nguyên trang, bật loa) nháy viền đỏ vài lần cho học viên để ý (anh 17/12/2026, ngoại lệ có chủ ý của nguyên tắc không viền màu, docs/10 mục 27).
+  /* Lời dặn chờ lượt (để nguyên trang, bật loa) nháy viền đỏ vài lần cho học viên để ý (anh 17/12/2026, ngoại lệ có chủ ý của nguyên tắc không viền màu, docs/10 mục 28).
      Quay lại tab thì nháy lại một lượt; bật giảm chuyển động thì không nháy (CSS) */
   document.addEventListener('visibilitychange', () => { if (document.hidden) return; document.querySelectorAll('.mq-mw-tip').forEach((x) => { x.style.animation = 'none'; void x.offsetWidth; x.style.animation = ''; }); });
   const draft = () => { try { const v = JSON.parse(sessionStorage.getItem(DK) || 'null'); if (v && typeof v === 'object') return { skill: v.skill || '', text: v.text || '', files: Array.isArray(v.files) ? v.files : [], want: v.want || '' }; } catch (e) { /* bỏ qua */ } return { skill: '', text: '', files: [], want: '' }; };

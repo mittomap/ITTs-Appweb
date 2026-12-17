@@ -8,7 +8,7 @@
    Ảnh điện thoại thuộc cùng nhóm với ảnh máy tính ngay trước nó; tiền tố "2|" ở chỗ chỉ nghĩa là nhóm ảnh thứ 2. */
 const A = 'index.html', AD = 'admin.html';
 const dm = (o) => [Object.assign({ vp: 'd' }, o), Object.assign({ vp: 'm' }, o)];
-const RE = 'button:has-text("Làm lại cả phần")';
+const RE = ['button:has-text("Làm lại cả phần")', '.dlg [data-dlg="1"]']; /* Làm lại cả phần giờ hỏi trước (docs/10 mục 27): bấm đồng ý */
 module.exports = {
   'chon-be': [...dm({ query: '?tour=1', route: '#/' }), { route: '#/', vp: 'd' }],
   'chuoi-ngay': dm({ route: '#/', click: '[data-streak]' }),

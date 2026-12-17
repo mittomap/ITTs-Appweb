@@ -40,7 +40,7 @@
     odds: { wScore: 55, wProgress: 20, wHabit: 10, wTime: 15, minTests: 2, recent: 6, lv1: 40, lv2: 70, lv3: 90 }
   };
   /* Cỡ hiển thị: uiZoom = cỡ trên máy tính (%), 90 = như trình duyệt thu nhỏ 90%, app thoáng hơn. Điện thoại, máy tính bảng dọc (dưới 1024px) luôn 100% để chữ không quá nhỏ. Áp ở A.applyUiZoom (util.js) */
-  A.DISPLAY = { uiZoom: 90, greetPhone: false, perPage: 10, perPageAdmin: 15, toastSecs: 4, toastLongSecs: 10 }; /* toastSecs, toastLongSecs: số giây hiện thông báo nổi thường / quan trọng (A.toast, docs/10 mục 22) */ /* perPage, perPageAdmin: số mục mỗi trang của danh sách dài ở app học viên / trang quản trị và Cổng Mentor (A.pager) */ /* greetPhone: trên điện thoại (dưới 600px) bé có tự hiện lời chào khi mở trang không; tắt thì chỉ hiện lời nhắn khi người học vừa làm gì đó (đúng, combo...) */
+  A.DISPLAY = { uiZoom: 90, greetPhone: false, perPage: 10, perPageAdmin: 15, toastSecs: 4, toastLongSecs: 10, toastNearSecs: 5 }; /* toastSecs, toastLongSecs, toastNearSecs: số giây hiện thông báo nổi thường / quan trọng / bong bóng cạnh con trỏ (A.toast, docs/10 mục 22) */ /* perPage, perPageAdmin: số mục mỗi trang của danh sách dài ở app học viên / trang quản trị và Cổng Mentor (A.pager) */ /* greetPhone: trên điện thoại (dưới 600px) bé có tự hiện lời chào khi mở trang không; tắt thì chỉ hiện lời nhắn khi người học vừa làm gì đó (đúng, combo...) */
   /* Thanh toán: tài khoản nhận tiền và các cách thanh toán. id của cách thanh toán là mã hệ thống (bank, momo, zalopay, vnpay), không đổi */
   /* Ngân hàng, số tài khoản, chủ tài khoản: trung tâm chưa công bố công khai, để trống cho admin điền (app báo "đang cập nhật" và chỉ hotline) */
   A.PAYMENT = {
@@ -151,7 +151,12 @@
     ['noText', 'Câu hỏi mặc định khi học viên xếp hàng không ghi gì', 'Em hỏi trực tiếp khi vào phòng.'],
     ['hConn', 'Thanh trên trang Điều hành buổi: học viên đã nhận lời, đang vào phòng ({name})', '{name} đã nhận lời'],
     ['hConnB', 'Chữ lớn bên cạnh khi học viên đang vào phòng', 'Đang vào phòng'],
-    ['hLeft', 'Thanh trên trang Điều hành buổi: học viên đã rời Zoom, đồng hồ dừng ({name})', '{name} đã rời phòng · ghi chú xong thì đóng lượt'],
+    ['hLeft', 'Thanh trên trang Điều hành buổi: học viên vừa rời Zoom (dưới 30 giây, vd. tải lại trang), đồng hồ dừng ({name})', '{name} vừa rời phòng · đang chờ vào lại'],
+    ['hLeftLong', 'Thanh trên trang Điều hành buổi: học viên vắng quá 30 giây, đồng hồ dừng ({name})', '{name} vắng · đồng hồ dừng'],
+    ['goneT', 'Khối vàng ở thanh lượt khi học viên vắng quá 30 giây: tiêu đề ({name})', '{name} vắng hơn 30 giây'],
+    ['goneS', 'Khối vàng khi học viên vắng: dòng phụ', 'Lượt vẫn giữ, đồng hồ đã dừng'],
+    ['goneWaitBtn', 'Khối vàng khi học viên vắng: nút chờ thêm (thu gọn khối, không đóng lượt)', 'Chờ thêm'],
+    ['goneWaitT', 'Khối vàng sau khi Mentor bấm Chờ thêm: tiêu đề ({name})', 'Đang chờ {name} vào lại'],
     ['hLeftS', 'Nhãn ngắn (Hôm nay, hồ sơ) khi học viên đã rời Zoom', 'Đã rời phòng'],
     ['qNone', 'Học viên: thay câu hỏi khi học viên xếp hàng không ghi câu hỏi (thẻ đang chờ, thẻ câu hỏi trong phòng)', 'Bạn không ghi câu hỏi trước, cứ hỏi trực tiếp với Mentor trong phòng.'],
     ['qNoneH', 'Học viên: thay câu hỏi trong lịch sử các lượt khi không ghi câu hỏi', 'Không ghi câu hỏi trước'],
@@ -229,8 +234,8 @@
     ['sayResume', 'Chuông gọi Mentor (chữ trên dải chuông; lần đầu phát câu gọi ghi âm, sau đó chuông mỗi 20 giây) khi có học viên chờ mà Mentor đang giải lao · {n} = số người chờ', 'Có {n} học viên đang chờ. Mời thầy chuẩn bị.'],
     ['sayEnd', 'Báo Mentor (thẻ + bíp) khi học viên tự bấm Rời phòng, xong lượt ({name})', '{name} đã tự rời phòng, lượt đã kết thúc'],
     ['sayGoneEnd', 'Báo Mentor khi máy chủ tự kết thúc lượt vì học viên vắng quá lâu ({name})', 'Lượt của {name} đã tự kết thúc vì học viên vắng quá lâu'],
-    ['sayGone', 'Báo Mentor (thẻ cảnh báo, ở tới khi xử lý) khi học viên vắng quá 30 giây mà lượt còn ({name})', '{name} đã rời phòng hơn 30 giây (có thể mất mạng hoặc đóng app). Lượt vẫn giữ, đồng hồ đã dừng. Bạn chờ thêm hoặc bấm Xong lượt'],
-    ['sayGoneBtn', 'Nút trên thẻ báo học viên rời Zoom', 'Xong lượt'],
+    ['sayGone', 'Thông báo máy (bíp, thông báo trình duyệt khi ở tab khác) khi học viên vắng quá 30 giây ({name})', '{name} vắng hơn 30 giây. Lượt vẫn giữ, đồng hồ đã dừng'],
+    ['sayGoneBtn', 'Khối vàng khi học viên vắng: nút đóng lượt này (không mời người kế tiếp)', 'Xong lượt'],
     ['sayBack', 'Báo Mentor (thẻ + bíp) khi học viên vào lại phòng ({name})', '{name} đã vào lại phòng'],
     ['sayIn', 'Báo Mentor (chữ kèm tiếng bíp) khi học viên vào phòng ({name})', '{name} đã vào phòng'],
     ['bDoneNext', 'Nút ở trang Điều hành buổi: xong lượt và mời ngay người kế tiếp', 'Xong lượt, mời tiếp'],
@@ -643,7 +648,7 @@
     whyLocked: '{label} · giá đã giữ cho đơn này',
     holdExpired: 'Đơn đã hết thời gian giữ. Giá vừa được tính lại theo giờ hiện tại, kiểm tra rồi bấm Thanh toán để tạo đơn mới.',
     bundleSwap: 'Mỗi kỳ thi chỉ chọn một Trọn bộ: đã đổi các khóa {kythi} trong giỏ sang {goi}.',
-    pgPrev: 'Trước', pgNext: 'Sau', pgPage: 'Trang {p}/{n}', pgRange: '{a}–{b} trong {n}', pgRangeOrders: 'Đơn {a}–{b} trong {n}', pgPrevAria: 'Trang trước', pgNextAria: 'Trang sau', pgAria: 'Chia trang', sqPrevAria: 'Hiện các hoạt động trước', sqNextAria: 'Hiện các hoạt động sau', sqShown: 'Đang hiện hoạt động {a}–{b} trong {n}', sqTally: 'Đúng {ok}, sai {no}, chưa làm {todo}' /* thanh chia trang dưới danh sách dài (app, trang quản trị, Cổng Mentor) */
+    pgPrev: 'Trước', pgNext: 'Sau', pgPage: 'Trang {p}/{n}', pgRange: '{a}–{b} trong {n}', pgRangeOrders: 'Đơn {a}–{b} trong {n}', pgPrevAria: 'Trang trước', pgNextAria: 'Trang sau', pgAria: 'Chia trang', sqPrevAria: 'Hiện các hoạt động trước', sqNextAria: 'Hiện các hoạt động sau', sqShown: 'Đang hiện hoạt động {a}–{b} trong {n}', sqTally: 'Đúng {ok}, sai {no}, chưa làm {todo}', lsExit: 'Thoát về trang khóa học, kết quả được giữ', lsExitShort: 'Thoát', rsTitle: 'Làm lại phần này từ đầu?', rsBody: 'Lần này bạn đúng {ok}/{n}. Làm lại sẽ bắt đầu từ hoạt động 1. Điểm cao nhất của phần ({best}/{n}), Sổ câu sai và tổng XP vẫn giữ nguyên.', rsBodySame: 'Bạn đang đúng {ok}/{n}, điểm này được giữ để tính tiến độ. Làm lại sẽ bắt đầu từ hoạt động 1; Sổ câu sai và tổng XP vẫn giữ nguyên.', rsOk: 'Làm lại từ đầu', rsCancel: 'Thôi, giữ nguyên', rsBest: 'Điểm cao nhất của phần: {best}/{n}, vẫn dùng để tính tiến độ.', rsSide: 'Cao nhất {ok}/{n} · đang làm lại', rsBestOpen: 'Điểm cao nhất của phần: {best}/{n}, vẫn dùng để tính tiến độ, phần sau vẫn mở.' /* thanh chia trang dưới danh sách dài (app, trang quản trị, Cổng Mentor) */
   };
 
   /* Tour hướng dẫn dùng app (src/js/tour.js). page: trang có tour (A.TOUR_PAGES): tour Trang chủ là tour chính, tự chạy lần đầu vào app;

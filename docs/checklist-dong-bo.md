@@ -20,6 +20,8 @@ docs/ đã sửa: <danh sách file>
 Kiểm: smoke-test <all passed>, <script khác>; ảnh TRƯỚC/SAU máy tính + điện thoại: <đường dẫn>; người duyệt độc lập / chuyên gia: <bắt được gì>
 ```
 
+**Ảnh TRƯỚC và SAU (anh yêu cầu 17/12/2026, mọi lần báo kết quả có đổi giao diện):** chụp thật cả bản đang chạy (trước khi sửa: `git worktree add /tmp/truoc HEAD` rồi mở bằng một cổng khác, vd. 8766) và bản mới, cùng trang, cùng cỡ màn, ghép cạnh nhau có nhãn TRƯỚC / SAU (máy tính + điện thoại), đính kèm trong tin báo. Hoạt cảnh thì ghép vài khung hình theo thời gian. Khi chạy thử Cổng Mentor / Hỏi Mentor bằng Playwright luôn chặn `script.google.com` (`page.route(..., r => r.abort())` hoặc trả lời giả): không chặn là đụng máy chủ thật, vd. bấm tên Mentor sẽ vào trực thật.
+
 ## A. Mọi lần đẩy (không có ngoại lệ)
 
 | Bước | Kiểm bằng |
@@ -30,7 +32,7 @@ Kiểm: smoke-test <all passed>, <script khác>; ảnh TRƯỚC/SAU máy tính +
 | Đẩy `main` và `claude/project-thread-hwxu91` (GitHub Pages) | `git ls-remote origin main claude/project-thread-hwxu91` cùng mã commit |
 | Đăng artifact app `LSCkJMtjztdv6jK8soFxGh` (và admin `3hkMLTCkHBXALd3whKPkYc` nếu đổi admin) **từ bản đã gộp main** | danh sách file: docs/03 mục 5 |
 | docs/: 02 (tính năng), 03 (vận hành), 04 (việc dev còn làm) cho việc vừa làm; đổi cấu trúc thì `docs/00-so-do-tri-thuc.md` + `CLAUDE.md` | báo cáo liệt kê **file docs/ đã sửa** |
-| Báo cáo kết quả luôn kèm ảnh **TRƯỚC và SAU** chụp thật, đặt cạnh nhau (anh dặn 17/12/2026), máy tính + điện thoại; thay đổi có chuyển động (nháy, kéo, trượt) thì gửi ảnh động. Ảnh TRƯỚC: chụp bản cũ bằng `git worktree add /tmp/before <commit cũ>` rồi chạy `python3 -m http.server 8766` trong đó | tin báo có đường dẫn ảnh `*-truoc-sau.*` |
+| Báo kết quả việc giao diện, luồng dùng: kèm **ảnh TRƯỚC và SAU chụp thật, đặt cạnh nhau** (máy tính + điện thoại; anh yêu cầu 17/12/2026). Ảnh "trước": chạy bản `origin/main` cũ trong `git worktree` ở cổng khác (vd 8766), chụp cùng trạng thái, ghép hai ảnh có nhãn TRƯỚC / SAU | ảnh ghép trong `/mnt/project-files/<việc>/truoc-sau/` đính kèm báo cáo |
 | Báo cáo có mục **"Web giới thiệu"**: đã cập nhật nội dung, ảnh nào trên web, hoặc vì sao không ảnh hưởng (đã tìm từ khóa nào trong repo web) | dòng "Web giới thiệu" ở phần B |
 
 Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì xong việc tự đóng mọi tab, nhóm tab Claude đã mở; cuối ngày làm việc rà docs/ và bảng theo dõi (`/mnt/project-files/bang-theo-doi/`) cho khớp app thật.

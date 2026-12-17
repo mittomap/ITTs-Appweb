@@ -51,7 +51,7 @@
 
     /* ---------- tiến độ chung ---------- */
     const flat = A.flatPages(S);
-    const answered = () => flat.filter((f) => PS(f.pi).res[f.gi] != null).length;
+    const answered = () => flat.filter((f) => A.bestRes(PS(f.pi))[f.gi] != null).length;
     const pctAll = () => Math.round(answered() / flat.length * 100);
 
     function topbar() {
@@ -63,13 +63,13 @@
     }
     /* Mở khóa: phần sau chỉ mở khi phần trước đạt ≥ mốc mở khóa (admin › Quy tắc học) số trang đúng */
     const PASS = A.pass();
-    const scoreOf = (pi) => { const ps = PS(pi), T = S.parts[pi].pages.length; return Object.values(ps.res).filter(Boolean).length / T; };
+    const scoreOf = (pi) => { const ps = PS(pi), T = S.parts[pi].pages.length; return Object.values(A.bestRes(ps)).filter(Boolean).length / T; };
     const unlocked = (pi) => A.sesFree(sid) || pi === 0 || scoreOf(pi - 1) >= PASS;
     /* Sidebar dạng cây: các buổi › từng phần › thanh tiến trình chia theo trang */
     const openSes = new Set([sid]);
     let navOpen = false;
     const lessonOf = (s) => (s.id === sid ? L : store.get().lessons[s.id] || {});
-    const resOf = (s, pi) => (((lessonOf(s).parts || {})[pi]) || { res: {} }).res;
+    const resOf = (s, pi) => A.bestRes((lessonOf(s).parts || {})[pi]); /* lần tốt nhất của phần (giữ khi làm lại cả phần) */
     const scoreS = (s, pi) => Object.values(resOf(s, pi)).filter(Boolean).length / s.parts[pi].pages.length;
     const partOpen = (s, si, pi) => A.sessionUnlocked(si, SS) && (A.sesFree(s.id) || pi === 0 || scoreS(s, pi - 1) >= PASS);
     function segs(s, pi, open) {
@@ -78,12 +78,12 @@
     }
     function partRow(s, si, pi) {
       const p = s.parts[pi], open = partOpen(s, si, pi), res = resOf(s, pi), n = p.pages.length;
-      const d = Object.keys(res).length, pct = Math.round(scoreS(s, pi) * 100), passed = pct >= 90;
+      const d = Object.keys(res).length, pct = Math.round(scoreS(s, pi) * 100), passed = pct >= 90; /* res = lần tốt nhất (A.bestRes), kể cả trước khi làm lại cả phần */
       const cur = s.id === sid && pi === L.part;
       const state = !open ? 'locked' : passed ? 'passed' : d ? 'doing' : 'new';
       const dot = !open ? icon.lock(14) : passed ? icon.check(16) : pi + 1;
       const ok = Object.values(res).filter(Boolean).length;
-      const meta = !open ? `${icon.bulb(12)} ${esc(A.skipText('skipBadge', { prev: 'phần ' + pi }))}` : passed ? `Đã đạt ${pct}%` : d ? `Đã làm ${d}/${n} · đúng ${ok}/${n}` : `${n} hoạt động · ${p.mins} phút`;
+      const meta = !open ? `${icon.bulb(12)} ${esc(A.skipText('skipBadge', { prev: 'phần ' + pi }))}` : passed ? `Đã đạt ${pct}%` : d ? (((lessonOf(s).parts || {})[pi] || {}).top === res ? esc(((A.UI_TEXT || {}).rsSide || 'Cao nhất {ok}/{n} · đang làm lại').replace(/\{ok\}/g, ok).replace(/\{n\}/g, n)) : `Đã làm ${d}/${n} · đúng ${ok}/${n}`) : `${n} hoạt động · ${p.mins} phút`;
       const attr = s.id === sid ? `data-part="${pi}"` : `data-goto="${s.id}:${pi}"`;
       return `<button class="l-item st-${state}" ${attr} aria-current="${cur ? 'page' : 'false'}" ${open ? '' : 'aria-disabled="true"'} aria-label="Buổi ${s.no}, phần ${pi + 1}: ${esc(p.name)}. ${open ? (d + ' trên ' + n + ' hoạt động đã làm') : 'Chưa tới lượt, bấm để mở trước'}">
         <span class="dot">${dot}</span>
@@ -270,12 +270,12 @@
       if (ps.qi >= T) {
         const score = Object.values(ps.res).filter(Boolean).length, r = score / T;
         const rk0 = A.lessonRank(r), rk = [0, esc(rk0.title), esc(rk0.desc || '')];
-        const last = L.part === NP - 1, pass = r >= PASS, need = Math.ceil(PASS * T), wrongs = wrongOf(ps, T);
+        const last = L.part === NP - 1, pass = r >= PASS, passB = scoreOf(L.part) >= PASS, need = Math.ceil(PASS * T), wrongs = wrongOf(ps, T); /* passB: lần tốt nhất đã đạt mốc (làm lại cả phần không khóa lại phần sau) */
         return head + `<div class="card quiz"><div class="end">${cam(pass ? 'win' : 'sad', 96)}<div class="eyebrow" style="color:var(--orgI)">${TROPHY.replace('width="40" height="40"', 'width="16" height="16"')} Danh hiệu mới</div><h3>${rk[1]}</h3><p class="muted">${rk[2]}</p><div class="bd-say end-say"><p>${A.buddyName()}: ${A.line(pass ? 'win' : 'meh', score)}</p></div>
           <div class="chips"><span style="color:#9A5B00;background:#FFF4E0">+${ps.xp} XP</span><span style="color:#B03A0A;background:#FFE8DC">Combo cao nhất: ${ps.best}</span></div>
-          <p>Bạn làm đúng <b>${score}/${T}</b> hoạt động.</p><div class="bar" style="width:min(100%,480px);height:16px"><i style="width:${Math.round(r * 100)}%"></i></div>
+          <p>Bạn làm đúng <b>${score}/${T}</b> hoạt động.${(() => { const tb = Object.values(ps.top || {}).filter((v) => v === true).length; return tb > score ? ` <span class="muted">${esc((passB ? ((A.UI_TEXT || {}).rsBestOpen || 'Điểm cao nhất của phần: {best}/{n}, vẫn dùng để tính tiến độ, phần sau vẫn mở.') : ((A.UI_TEXT || {}).rsBest || 'Điểm cao nhất của phần: {best}/{n}, vẫn dùng để tính tiến độ.')).replace(/\{best\}/g, tb).replace(/\{n\}/g, T))}</span>` : ''; })()}</p><div class="bar" style="width:min(100%,480px);height:16px"><i style="width:${Math.round(r * 100)}%"></i></div>
           <div class="chips done-acts" style="margin-top:8px"><button class="btn b-o" data-act="prev">‹ Xem lại câu cuối</button>${wrongs.length ? `<button class="btn b-r" data-act="redo">${icon.redo(16)} Làm lại ${wrongs.length} câu sai</button>` : ''}<button class="btn b-o" data-act="restart">Làm lại cả phần</button>${pass || unlocked(L.part + 1) ? `<button class="btn ${pass ? 'b-r' : 'b-o'}" data-act="nextpart">${last ? 'Tự đánh giá →' : 'Học bước tiếp →'}</button>` : `<button class="btn b-o" data-act="nextpart">${esc(A.skipText('skipBtn', { s: last ? 'Tự đánh giá' : 'phần tiếp' }))}</button>`}</div>
-          ${pass ? '' : `<p class="lock-msg">${icon.bulb(14)}<span>${A.buddyName()} gợi ý đúng ít nhất <b>${need}/${T}</b> hoạt động rồi hãy sang ${last ? 'Tự đánh giá' : 'phần tiếp theo'}${need === T ? ' (mốc gợi ý là đúng từ ' + A.passPct() + '%, phần này có ' + T + ' hoạt động nên cần đúng hết)' : ' (mốc gợi ý là đúng từ ' + A.passPct() + '%)'}. Bấm <b>Làm lại câu sai</b> để chỉ làm lại những trang chưa đúng${unlocked(L.part + 1) ? '' : ', hoặc vẫn mở phần sau nếu bạn muốn'}.</span></p>`}</div></div>`;
+          ${pass || passB ? '' : `<p class="lock-msg">${icon.bulb(14)}<span>${A.buddyName()} gợi ý đúng ít nhất <b>${need}/${T}</b> hoạt động rồi hãy sang ${last ? 'Tự đánh giá' : 'phần tiếp theo'}${need === T ? ' (mốc gợi ý là đúng từ ' + A.passPct() + '%, phần này có ' + T + ' hoạt động nên cần đúng hết)' : ' (mốc gợi ý là đúng từ ' + A.passPct() + '%)'}. Bấm <b>Làm lại câu sai</b> để chỉ làm lại những trang chưa đúng${unlocked(L.part + 1) ? '' : ', hoặc vẫn mở phần sau nếu bạn muốn'}.</span></p>`}</div></div>`;
       }
       const q = page(), pct = Math.round(Object.keys(ps.res).length / T * 100);
       const label = q.type || (KIND[q.kind] || [q.kind])[0];
@@ -283,7 +283,7 @@
       const sub = (['mc', 'type', 'order', 'match'].includes(q.kind) || QT(q.kind)) && q.instr && q.instr !== prompt ? `<p class="q-sub">${esc(q.instr)}</p>` : '';
       const showS = q.s && !(A.qt && A.qt.ownsS(q.kind));
       return head + `<div class="card quiz">
-        <div class="qtop"><button class="nav" data-act="restart" aria-label="Làm lại phần này từ đầu" style="border:0">${X}</button>
+        <div class="qtop"><a class="nav q-exit" href="#/khoa-hoc/${CID}" aria-label="${esc((A.UI_TEXT || {}).lsExit || 'Thoát về trang khóa học, kết quả được giữ')}" title="${esc((A.UI_TEXT || {}).lsExit || 'Thoát về trang khóa học, kết quả được giữ')}">${X}<span aria-hidden="true">${esc((A.UI_TEXT || {}).lsExitShort || 'Thoát')}</span></a>
           <div class="bar big" role="progressbar" aria-label="Tiến trình phần" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
           <span class="stat">${ps.qi + 1}/${T}</span>
           <span class="stat ${G.pop ? 'pop' : ''}" style="color:var(--org)">${icon.flame()}<span class="vh">Chuỗi đúng</span>${ps.streak}</span>
@@ -319,13 +319,13 @@
       </section>`;
     }
     function selfPage() {
-      const tot = flat.length, right = flat.filter((f) => PS(f.pi).res[f.gi] === true).length;
-      const xp = S.parts.reduce((s, _, i) => s + PS(i).xp, 0);
+      const tot = flat.length, right = flat.filter((f) => A.bestRes(PS(f.pi))[f.gi] === true).length;
+      const xp = S.parts.reduce((s, _, i) => s + PS(i).xp + (PS(i).xpOld || 0), 0); /* xpOld: XP các lần trước khi làm lại cả phần */
       const wn = A.mistakes ? A.mistakes.count(S) : 0;
       return `<div class="exh"><span class="tag up" style="background:var(--pur);color:#fff">Cuối buổi</span><b>Tự đánh giá</b></div>
         ${wn ? `<div class="card ws-nudge"><span class="ico">${icon.redo(20)}</span><div><b>Bạn còn ${wn} câu sai trong buổi này</b><p class="muted">Xem lại đáp án, giải thích rồi làm lại cho chắc trước khi sang buổi mới.</p></div><button class="btn b-r" data-notes="${S.id}:wrong" aria-haspopup="dialog">Sửa câu sai</button></div>` : ''}
         <div class="card pad stack">
-          <div class="chips" style="justify-content:flex-start"><span>Đúng ${right}/${tot} hoạt động</span><span style="color:#9A5B00;background:#FFF4E0">+${xp} XP trong buổi</span>${S.parts.map((p, i) => `<span class="${PS(i).done ? 't-grn' : ''}" style="${PS(i).done ? 'background:var(--grnT);color:var(--grnI)' : ''}">${i + 1}. ${esc(p.name)}</span>`).join('')}</div>
+          <div class="chips" style="justify-content:flex-start"><span>Đúng ${right}/${tot} hoạt động</span><span style="color:#9A5B00;background:#FFF4E0">+${xp} XP trong buổi</span>${S.parts.map((p, i) => `<span class="${PS(i).done || PS(i).topDone ? 't-grn' : ''}" style="${PS(i).done || PS(i).topDone ? 'background:var(--grnT);color:var(--grnI)' : ''}">${i + 1}. ${esc(p.name)}</span>`).join('')}</div>
           <div class="self-list" role="list">${S.self.map((r, i) => `<div class="self-row${L.self[i] === 0 ? ' unsure' : ''}" role="listitem"><p class="self-q">${esc(r[0])}</p><div class="sh-seg self-seg" role="radiogroup" aria-label="Tự đánh giá: ${esc(r[0])}">${[[1, A.rule('selfYes')], [0, A.rule('selfNo')]].map((o) => `<button type="button" role="radio" data-self="${i}:${o[0]}" aria-checked="${L.self[i] === o[0]}">${L.self[i] === o[0] ? icon.check(14) : ''}${esc(o[1])}</button>`).join('')}</div>${r[1] ? `<p class="self-tip">${icon.bulb(14)}<span><b>${esc(A.rule('selfTip'))}</b> ${esc(r[1])}</span></p>` : ''}</div>`).join('')}</div>
         </div>
         <div class="card pad stack ask-teacher"><b>${esc(A.mq.tx('selfTitle'))}</b><p class="muted" style="font-size:14px">${esc(A.mq.tx('selfText', { btn: A.mq.cfg().qBtn || '' }))}</p>
@@ -448,7 +448,7 @@
         if (d.ses) { const si = SS.findIndex((x) => x.id === d.ses); if (!A.sessionUnlocked(si, SS)) return skip(SS[si].id, 'Buổi ' + SS[si].no, 'Buổi ' + si, () => { openSes.add(SS[si].id); draw(); }); if (openSes.has(d.ses)) openSes.delete(d.ses); else openSes.add(d.ses); return draw(); }
         if (d.goto) { const [gs, gp] = d.goto.split(':'); const os = A.findSession(gs), si = SS.indexOf(os); if (!partOpen(os, si, +gp)) return skip(gs, 'Buổi ' + os.no, A.sessionUnlocked(si, SS) ? 'phần ' + gp : 'Buổi ' + si, () => { store.lesson(gs).part = +gp; store.save(); location.hash = A.url.lesson(gs, +gp); }); store.lesson(gs).part = +gp; store.save(); location.hash = A.url.lesson(gs, +gp); return; }
         const lockedMsg = (pi) => skip(sid, pi === NP ? 'Tự đánh giá' : 'phần ' + (pi + 1), 'phần ' + pi, () => { if (d.jump) { const [p, g] = d.jump.split(':').map(Number); goPart(p); go(g); } else { goPart(pi); navOpen = false; } draw(); });
-        if ((d.part != null || d.jump || d.act === 'restart' || d.act === 'redo' || d.act === 'prev') && L.redoN) endRedo();
+        if ((d.part != null || d.jump || d.act === 'redo' || d.act === 'prev') && L.redoN) endRedo();
         if (d.part != null) { if (!unlocked(+d.part)) return lockedMsg(+d.part); goPart(+d.part); navOpen = false; return draw(); }
         if (d.jump) { const [pi, gi] = d.jump.split(':').map(Number); if (!unlocked(pi)) return lockedMsg(pi); goPart(pi); go(gi); return draw(); }
         if (d.self) { const [i, v] = d.self.split(':').map(Number); L.self[i] = L.self[i] === v ? null : v; store.save(); return draw(); }
@@ -489,7 +489,25 @@
         else if (d.act === 'next') { if (ps.redo && ps.redo.length) { const n = ps.redo.find((x) => x > ps.qi); if (n == null) { ps.redo = null; go(part().pages.length); } else go(n); } else go(ps.qi + 1); }
         else if (d.act === 'redo') { const w = wrongOf(ps, part().pages.length); if (!w.length) return; ps.redo = w; Object.assign(ps, { hearts: A.rule('hearts'), streak: 0 }); go(w[0]); A.toast('Làm lại ' + w.length + ' câu chưa đúng'); }
         else if (d.act === 'prev') go(ps.qi - 1);
-        else if (d.act === 'restart') { stopAll(); if (A.pace) A.pace.leave(); Object.assign(ps, { qi: 0, res: {}, hearts: A.rule('hearts'), streak: 0, best: 0, xp: 0, done: false, redo: null, again: 1 }); G = fresh(); store.save(); }
+        else if (d.act === 'restart') {
+          /* Làm lại cả phần: lần cũ tốt hơn thì cất vào ps.top (A.bestRes) để điểm phần, mở khóa, tiến độ không tụt; còn kết quả đang có thì hỏi trước (docs/10 mục 27) */
+          const cnt = (r) => Object.values(r || {}).filter((v) => v === true).length, n = Object.keys(ps.res).length;
+          const run = () => {
+            if (L.redoN) endRedo(); stopAll(); if (A.pace) A.pace.leave();
+            /* Câu sai chưa có trong Sổ câu sai (dữ liệu cũ) thì ghi vào sổ trước khi xóa lần này */
+            const W = (L.wrong = L.wrong || {}); Object.keys(ps.res).forEach((gi) => { const k = L.part + ':' + gi, q = part().pages[gi]; if (ps.res[gi] === false && !W[k] && q && !['cards', 'speak', 'write'].includes(q.kind)) W[k] = { u: '', st: 'open', t: Date.now(), n: 1 }; });
+            if (n && (cnt(ps.res) > cnt(ps.top) || (cnt(ps.res) === cnt(ps.top) && n >= Object.keys(ps.top || {}).length))) { ps.top = Object.assign({}, ps.res); ps.topDone = !!(ps.done || ps.topDone); }
+            ps.xpOld = (ps.xpOld || 0) + (ps.xp || 0);
+            Object.assign(ps, { qi: 0, res: {}, hearts: A.rule('hearts'), streak: 0, best: 0, xp: 0, done: false, redo: null, again: 1 }); G = fresh(); store.save();
+          };
+          if (n && ps.hearts > 0) {
+            const U = A.UI_TEXT || {}, T = part().pages.length, b = Math.max(cnt(ps.res), cnt(ps.top)), f = (t) => esc(t).replace(/\{ok\}/g, cnt(ps.res)).replace(/\{n\}/g, T).replace(/\{best\}/g, b), body = b > cnt(ps.res) ? (U.rsBody || 'Lần này bạn đúng {ok}/{n}. Làm lại sẽ bắt đầu từ hoạt động 1. Điểm cao nhất của phần ({best}/{n}), Sổ câu sai và tổng XP vẫn giữ nguyên.') : (U.rsBodySame || 'Bạn đang đúng {ok}/{n}, điểm này được giữ để tính tiến độ. Làm lại sẽ bắt đầu từ hoạt động 1; Sổ câu sai và tổng XP vẫn giữ nguyên.');
+            A.dialog({ title: esc(U.rsTitle || 'Làm lại phần này từ đầu?'), html: `<p class="muted">${f(body)}</p>`, art: A.cam ? A.cam('think', 72) : '', ok: esc(U.rsOk || 'Làm lại từ đầu'), cancel: esc(U.rsCancel || 'Thôi, giữ nguyên') })
+              .then((ok) => { if (ok) { run(); draw(); } });
+            return;
+          }
+          run();
+        }
         else if (d.act === 'refill') { Object.assign(ps, { hearts: A.rule('hearts'), streak: 0 }); G = fresh(); store.save(); }
         else if (d.act === 'nextpart') { if (!unlocked(L.part + 1)) return lockedMsg(L.part + 1); goPart(L.part + 1); }
         else if (d.act === 'toggleans') { const k = L.part + ':' + PS(L.part).qi; ansKey = ansKey === k ? null : k; }

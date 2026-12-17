@@ -331,6 +331,7 @@ body.qtr-embed .qtr-content{padding:12px 14px 80px;max-width:none}
 .mp-av{position:relative;width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--redT);color:var(--redI)}
 .mp-av.sm{width:34px;height:34px;font-size:12px}
 .mp-av.live::after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:var(--grn);border:2px solid var(--card)}
+.mp-av.off::after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:var(--faint);border:2px solid var(--card)} /* học viên đã rời phòng Zoom, lượt còn giữ: chấm xám */
 .mp-top{gap:12px}
 .mp-crumb{font-weight:700;font-size:16px;flex:1}
 .mp-state{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--mute)}
@@ -585,6 +586,7 @@ html.mq-dk-drag .mq-dk-top{cursor:grabbing!important}
 /* Dấu nhận diện lượt đang xem (16/12/2026): --vc màu chữ/viền, --vt màu nền nhạt. Đang trong phòng = xanh lá (như đồng hồ lượt), lượt đã xong = xanh dương nhạt (như dải đang ngưng nhận) */
 .mqs-v-live,.mqs-trow.live{--vc:var(--grnI,#166534);--vt:var(--grnT)}
 .mqs-v-past,.mqs-trow:not(.live){--vc:#1E4E8C;--vt:#E8F1FD}
+.mqs-v-live.left,.mqs-trow.live.left{--vc:var(--ink);--vt:var(--soft)} /* đã rời phòng, lượt còn giữ: xám trung tính (không thêm điểm vàng cạnh thẻ cảnh báo; người duyệt 17/12/2026) */
 .mqs-tq{font-style:normal;font-size:12px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-top:1px}
 .mqs-todo{color:var(--amb);font-weight:600}.mqs-ok{color:var(--grnI,#166534)}
 .mqs-trow .mp-av{margin-top:2px}
@@ -713,3 +715,12 @@ html.mq-dk-drag .mq-dk-top{cursor:grabbing!important}
 /* Thẻ Hàng chờ ở cột phải (17/12/2026): dòng chỉ để đọc, không bấm */
 .mqs-wrow{cursor:default}.mqs-wrow:hover{background:none}
 .mqs-wq .mqs-today{max-height:min(40vh,340px)}
+
+/* Học viên vắng quá 30 giây, lượt còn giữ (anh 17/12/2026): khối vàng nhạt ngay tại thanh lượt, hàng riêng dưới nút, một chỗ báo duy nhất. Chờ thêm: thu gọn, nền xám */
+.mqs-gone{order:10;flex:1 1 100%;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--ambT);color:var(--ink)}
+.mqs-gone-ic{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--amb)}
+.mqs-gone-tx{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:1px}
+.mqs-gone-tx b{font-size:15px}.mqs-gone-tx small{font-size:13px;color:var(--mute)}
+.mqs-gone-acts{display:flex;gap:8px;flex-wrap:wrap}
+.mqs-gone.wait{background:var(--soft2)}.mqs-gone.wait .mqs-gone-ic{color:var(--mute)}
+@media (max-width:600px){.mqs-gone-acts{width:100%}.mqs-gone-acts .qtr-btn{flex:1 1 auto;justify-content:center}}
