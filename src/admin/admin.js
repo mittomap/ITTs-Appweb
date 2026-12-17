@@ -1000,6 +1000,7 @@
   const mqPlay = (url) => { const c = mqAudio(); if (!c || c.state !== 'running') { if (mqSnd !== 'block') { mqSnd = 'block'; setTimeout(rerender, 0); } return false; } mqLoad(url).then((b) => { const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(); }).catch(() => mqBeep(true)); return true; };
   const mqUnlock = () => { const c = mqAudio(); mqLoad(mqCallUrl()).catch(() => {}); mqLoad(MQ_CHIME).catch(() => {}); if (c) { try { mqTone(c, 880, c.currentTime + 0.02, 0.2, 0.08); } catch (e) { /* bỏ qua */ } } setTimeout(() => { const v = mqAC && mqAC.state === 'running' ? 'ok' : 'block'; if (v !== mqSnd) { mqSnd = v; rerender(); } }, 400); };
   /* Chuông lặp lại gọi thầy: có học viên chờ mà thầy chưa vào phòng Mentor hoặc đang giải lao. Kêu ngay rồi mỗi 20 giây tới khi thầy thao tác */
+  const MQ_BOOT = Date.now();
   let mqRing = null, mqRingAt = 0, mqRingN = 0, mqAutoZ = 0, mqIdleAt = 0;
   /* Đang trực mà đóng hoặc tải lại trang: trình duyệt hỏi lại (đóng là ngưng trực, học viên không gọi được bạn) */
   window.addEventListener('beforeunload', (ev) => { if (mqHostRoom && A.mq.api()) { ev.preventDefault(); ev.returnValue = ''; } });
@@ -1125,7 +1126,8 @@
     if (need && need !== mqRing) { if (!mqRing) mqRingN = 0; mqRing = need; mqRingAt = 0; } else if (!need) mqRing = null;
     /* Hàng chờ có người mà chưa vào phòng Mentor: app tự vào phòng cho thầy (thử lại mỗi phút nếu lỗi). Học viên chỉ được gọi khi phòng đã mở xong,
        nên thời gian chờ thầy vào phòng không tính vào lượt. Hàng trống quá 3 phút sau lượt cuối thì tự rời phòng Mentor, vẫn giữ trạng thái trực */
-    if (!demo && !cur && next.length && pz < 0 && !mqZ.st && now - mqAutoZ > 60000 && A.mq.dev().mic !== 'block') { mqAutoZ = now; setTimeout(mqZOpen, 0); }
+    /* Tải lại trang (F5) khi đang có học viên trong phòng hoặc đang gọi: tự vào lại phòng Mentor luôn (anh yêu cầu 17/12/2026), chỉ trong 30 giây đầu sau khi tải trang để Mentor tự rời phòng thì không bị mở lại */
+    if (!demo && ((cur && now - MQ_BOOT < 30000) || (!cur && next.length && pz < 0)) && !mqZ.st && now - mqAutoZ > 60000 && A.mq.dev().mic !== 'block') { mqAutoZ = now; setTimeout(mqZOpen, 0); }
     if (!demo && zIn && !cur && !next.length) { if (!mqIdleAt) mqIdleAt = now; else if (now - mqIdleAt > 3 * 6e4) { mqIdleAt = 0; setTimeout(() => { A.mq.zoom.leave(); if (mqZ.el) mqZ.el.remove(); mqZ = { st: '', idle: 1 }; rerender(); }, 0); } } else mqIdleAt = 0;
     const ring = need ? `<div class="mqc-ring" role="alert">${A.icon && A.icon.bell ? A.icon.bell(20) : ''}<span><b>${next.length} học viên đang chờ.</b> App đang mở phòng Mentor cho bạn.</span><button class="qtr-btn pri" data-a="mqzopen" ${mqZ.st ? 'disabled' : ''}>${mqZ.st ? 'Đang mở…' : 'Vào phòng Mentor'}</button></div>` : '';
     const snd = !demo && mqSnd === 'block' ? `<div class="mqc-ring snd" role="alert">${A.icon && A.icon.bell ? A.icon.bell(20) : ''}<span><b>Trình duyệt đang tắt tiếng của trang.</b> App chưa gọi bạn bằng âm thanh được khi có học viên.</span><button class="qtr-btn pri" data-a="mqsnd">Bật âm thanh</button></div>` : '';
