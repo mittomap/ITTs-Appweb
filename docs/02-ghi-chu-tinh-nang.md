@@ -852,3 +852,10 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Trang thanh toán: dòng phụ gói khóa lẻ, Mentor 3 tháng đổi "81.700đ/tháng" thành "trả một lần, tương đương 81.700đ mỗi tháng học" (mặc định trong `account.js`; nếu admin › Bảng giá đã lưu chữ cũ thì sửa ở đó).
 - Sửa chữ: admin app › Chữ giao diện (`UI_TEXT.priceLe`, `priceLeOr`, `priceGoi`, `priceUp`, `{thang}`). Code: `src/js/views/pages.js` (`A.perLe`, `A.perGoi`). Web giới thiệu sửa cùng lúc (Quản trị web › Học phí, `leUnit`, `fullUnit`). Nguyên tắc: docs/10 mục 19.
 - Chuyên gia trình bày giá và người duyệt độc lập góp ý: bỏ "/ gói" (đổi "/ cả lộ trình"), đổi "/tháng" quy đổi thành "tương đương … mỗi tháng học", thẻ nâng cấp ghi "trả thêm", sửa dòng phụ ở trang thanh toán.
+
+## Giá tự đồng bộ từ một chỗ (17/12/2026, anh duyệt)
+- Anh chốt: sale gửi chính sách giá mới thì chỉ sửa ở admin app › Bán hàng › Bảng giá; app, admin, web giới thiệu (cả tiêu đề, SEO, chia sẻ, landing) tự theo. Cách làm và biến: docs/03 mục 6. Nguyên tắc: docs/10 mục 19.
+- App: dòng phụ gói khóa lẻ, Mentor theo buổi, Mentor theo tháng, Trọn bộ đổi sang mẫu tự tính (`A.priceSub`); dòng phụ đã lưu còn số cũ tự chuyển sang mẫu. Chữ phòng Mentor "dùng trong 6 tháng" đổi thành `{han}` (hạn dùng buổi Mentor). Sổ tay, tour admin bỏ "6 / 12 tháng".
+- Web: tiêu đề Học phí, SEO, chia sẻ đổi "từ 65.800đ/tháng" thành "từ {leFrom} một khóa"; các dòng "12 tháng", "3 tháng Mentor", "Tặng 1 buổi / 1 module" dùng biến.
+- Đã thử: đổi giá Khóa lẻ 490k thành 590k, đổi hạn Trọn bộ, bỏ quà module, đổi giá Mentor: mọi thẻ, dòng phụ, tiết kiệm, % giảm, tiêu đề tự đổi đúng.
+

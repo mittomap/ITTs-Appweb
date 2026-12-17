@@ -315,7 +315,7 @@
     ['guardIn', 'Rời trang khi đang trong phòng', 'Bạn đang trong phòng với Mentor. Rời trang này thì khung gọi đóng lại, lượt vẫn tiếp tục tính giờ.'],
     ['nrTitle', 'Chưa có gói: tiêu đề', 'Hỏi Mentor dành cho học viên có gói Mentor'],
     ['nrNone', 'Chưa có gói: giải thích', 'Bạn chưa có gói Mentor còn hạn, hoặc đã dùng hết buổi Mentor.'],
-    ['nrHow', 'Chưa có gói: cách có gói', 'Bấm Chọn gói Mentor để chọn gói theo buổi (mỗi buổi là một ngày gọi video với Mentor, dùng trong 6 tháng) hoặc gói không giới hạn theo tháng. Thanh toán xong là dùng được ngay. Có gói trả phí thì nhắn hỏi Mentor không giới hạn.'],
+    ['nrHow', 'Chưa có gói: cách có gói ({han} = hạn dùng buổi Mentor, tự lấy theo cài đặt)', 'Bấm Chọn gói Mentor để chọn gói theo buổi (mỗi buổi là một ngày gọi video với Mentor, dùng trong {han} tháng) hoặc gói không giới hạn theo tháng. Thanh toán xong là dùng được ngay. Có gói trả phí thì nhắn hỏi Mentor không giới hạn.'],
     ['nrFree', 'Chưa có gói: còn câu thử · {n}', 'Bạn được gửi thử miễn phí {n} tin nhắn hỏi Mentor (tính cả câu hỏi thêm) để xem Mentor trả lời thế nào.'],
     ['nrFreeOut', 'Chưa có gói: hết câu thử', 'Bạn đã dùng hết câu hỏi thử miễn phí.'],
     ['nrPend', 'Có Mentor chưa bắt đầu · {n} tháng', 'Bạn có Mentor không giới hạn {n} tháng chưa bắt đầu. Bấm Bắt đầu Mentor để dùng ngay.'],

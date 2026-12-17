@@ -227,7 +227,7 @@
     const noRight = (R) => {
       const free = A.mq.freeLeft(), gift = R.gift && R.ok;
       return `<section class="card empty mq-buy" data-tour-at="mq-main">${A.cam('think', 80)}<h2>${H(gift ? 'grTitle' : 'nrTitle')}</h2>
-      <p class="muted">${R.pend ? H('nrPend', { n: R.pend }) : gift ? H('grText', { n: R.left }) : H('nrNone') + ' ' + H('nrHow')}</p>
+      <p class="muted">${R.pend ? H('nrPend', { n: R.pend }) : gift ? H('grText', { n: R.left }) : H('nrNone') + ' ' + H('nrHow', { han: A.MENTOR_VALID })}</p>
       ${R.pend ? '' : `<p class="muted">${free > 0 ? H('nrFree', { n: free }) : H('nrFreeOut')}</p>`}
       <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap">${!R.pend && free > 0 ? `<button class="btn b-o" data-mqa="try">${icon.chat(16)} ${H('bTry')}</button>` : ''}${R.pend ? `<button class="btn b-r" data-mentorstart>${H('bStart')}</button>` : `<button class="btn b-r" data-shop="mentor">${H('bShop')}</button>`}</div></section>`;
     };
