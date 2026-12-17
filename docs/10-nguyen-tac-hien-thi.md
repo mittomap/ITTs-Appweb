@@ -235,13 +235,62 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 Lỗi gốc: mọi thông báo là một dải đen giữa đáy màn, cùng một kiểu cho "đã lưu" lẫn "sắp hết lượt", tự tắt sau 2,6 giây, nằm đè vùng thanh tab, nút Nộp bài, Bé Cam và video nổi góc dưới. Anh xem 3 phương án (ảnh: `/mnt/project-files/thong-bao-mentor/`): A thẻ nền nhạt góc trên (chọn), B thẻ nền nhạt ở đáy như cũ (vẫn đè thanh tab, nút chính, bé, video), C dải ngang sát đầu trang (chỉ hiện được một cái, dễ lẫn với thanh đầu trang).
 - **Một thành phần duy nhất:** `A.toast(chữ, loại | { type, ms, sticky, long, key, action })` trong `src/js/util.js`, CSS `.toasts` / `.toast` trong `app.css`. App học viên, admin, Cổng Mentor dùng chung; không tự viết thông báo nổi riêng. `A.toastClose(key)` đóng theo key.
 - **4 loại, nền nhạt + line icon, không viền màu:** `ok` (nền xanh lá nhạt, dấu tích) đã xong; `info` (xanh dương nhạt, chữ i) tin mới không cần làm gì ngay (học viên vào phòng, Mentor gửi lời dặn); `warn` (vàng nhạt, tam giác) cần chú ý (sắp hết lượt, hàng chờ đã đủ người, người lạ trong phòng chờ, thiếu thông tin); `err` (đỏ nhạt, dấu x tròn) việc không thành (không mở được phòng, không gửi được lên máy chủ). Không ghi loại: chữ bắt đầu "Đã / Xong / Hoàn thành / Cảm ơn" là `ok`, còn lại `info`. Thông báo do quản trị tự soạn chữ (vd. chữ Mentor trong `MENTOR_ROOM.text`) phải ghi loại ở chỗ gọi, không dựa vào chữ.
+- **Phản hồi của chính thao tác vừa bấm hiện ngay chỗ mắt đang nhìn** (anh chốt 17/12/2026, không thích thẻ góc trên cho việc này): `A.toast` được gọi trong 3 giây sau lần bấm (hoặc ngay khi nút đang xử lý xong) và không `long` / `sticky` / `fixed` / `action` thì hiện **bong bóng nhỏ** (`.tpop`): máy tính ngay cạnh con trỏ (dưới phải, sát mép thì lật), điện thoại / bàn phím ngay trên nút vừa chạm; tự mờ sau ~2–9 giây theo độ dài, không có nút đóng, không chặn bấm. Thẻ cố định góc trên chỉ dành cho **sự kiện tự đến** không do bấm (học viên vào phòng, có người lạ ở phòng chờ, còn 1 phút, hết tạm nghỉ, Mentor gửi lời dặn, lỗi máy chủ quan trọng): chỗ gọi ghi `fixed: true` hoặc `long` / `sticky`.
 - **Thời gian theo mức quan trọng:** thường hiện ít nhất `DISPLAY.toastSecs` (admin › Cài đặt › Cỡ hiển thị), câu dài tự lâu hơn (~60ms/ký tự, tối đa 12 giây), lỗi lâu hơn 1,5 lần; `long: true` (quan trọng) hiện `DISPLAY.toastLongSecs`; `sticky: true` ở tới khi bấm đóng hoặc tình huống hết (vd. "Còn 1 phút nữa là hết lượt" đóng khi lượt kết thúc). Rê chuột, chạm, chọn bằng bàn phím vào thông báo thì dừng đếm. Mọi thông báo có nút đóng (X, chữ chú thích `UI_TEXT.toastClose`), Esc đóng cái mới nhất (khi không có hộp thoại mở). Lúc tour hay chế độ chỉ vào đang chạy (thông báo bị ẩn) thì chưa đếm giờ.
 - **Vị trí:** máy tính góc trên phải, điện thoại trên cùng; luôn ngay dưới thanh trên cùng đang dính (thanh đầu trang app / admin, thanh làm bài `.exam-bar`; `tstPlace` trong util.js đo lại khi cuộn). Không che nút quay lại, giỏ, đồng hồ làm bài, thanh tab, nút chính cuối trang, Bé Cam, video nổi góc dưới (mục 13). Xếp chồng, cái mới ở trên, tối đa 3 (điện thoại 2); khi phải bỏ bớt thì bỏ cái hạng thấp nhất trước (lỗi > cảnh báo > tin quan trọng > thường), nên thông báo thường không đẩy mất lỗi hay cảnh báo. Cùng `key` (hoặc cùng chữ) thì thay chỗ nhau, không chồng hai cái giống nhau.
 - **Nút hành động** (`action: { label, fn }`) chỉ khi có việc làm ngay ở chỗ khác (vd. "Xem" khi Mentor giao bài luyện), chữ nút sửa được trong admin.
 - **Không dùng toast thay cho:** lỗi của form (hiện dưới form, mục 14), "đến lượt vào phòng" (hộp báo lớn + chuông, `mentorq.js`), trạng thái kéo dài (đồng hồ lượt, dải chuông gọi Mentor). Toast chỉ là lời nhắc thêm cho các chỗ đó.
 - **Trình đọc màn hình:** chữ thông báo được ghi vào hai vùng đọc cố định (`#toast-live-assertive` cho `warn` / `err`, `#toast-live-polite` cho `ok` / `info`), có sẵn từ lần đầu, vì vùng live chèn mới cùng lúc với chữ thường không được đọc.
 
-## 23. Tự lưu nháp (17/12/2026, anh: "ghi chú dở sao ko tự lưu luôn", "chọn đường tối ưu")
+## 23. Nút bấm phải cho biết đã ăn (17/12/2026, anh: "người ta không biết bấm đã ăn hay chưa")
+
+- **Nhấn là thấy ngay:** mọi nút chung (`.btn`, `.qtr-btn`, `.seg button`) lún xuống / thu nhỏ nhẹ và đổi nền ngay lúc nhấn (CSS `:active` trong `app.css`). Nút mới phải dùng các lớp này, không tự viết nút không có trạng thái nhấn.
+- **Đang xử lý:** việc phải chờ máy chủ thì nút vừa bấm hiện vòng xoay nhỏ trong nút và bị khóa tới khi xong (`A.busyBtn(promise, nút?)` trong `util.js`, lớp `.is-busy`, `aria-busy`), tránh bấm hai lần. Mọi thao tác gửi máy chủ của Hỏi Mentor / Cổng Mentor (`send()` trong `mentorq.js`, trừ các lượt đọc trạng thái) tự gọi; việc chờ máy chủ ở chỗ khác thì gọi `A.busyBtn` ở chỗ đó.
+- **Xong:** kết quả hiện bằng bong bóng cạnh chỗ bấm (mục 22), cả khi máy chủ trả lời chậm.
+
+## 24. Bảng thông báo phần Mentor theo trạng thái (17/12/2026, anh: "kiểm logic nội dung hoặc hoạt cảnh của các thông báo đối với status phòng hoặc trạng thái chọn người dùng")
+Kiểu: **Bóng** = bong bóng cạnh chỗ vừa bấm (mục 22, tự tắt); **Thẻ** = thẻ cố định góc trên (tự đến, có chuông/bíp với Cổng Mentor); **Trong trang** = chữ ngay trong khối liên quan. Mọi chữ sửa ở admin › Hỏi Mentor › Chữ (khóa trong ngoặc). Tên người trong Zoom luôn bỏ mã lượt "(8641)" khi đưa vào chữ báo.
+
+**Cổng Mentor (Điều hành buổi)**
+
+| Trạng thái phòng / người đang chọn | Sự kiện | Báo gì | Kiểu |
+|---|---|---|---|
+| Đang trực, phòng trống hoặc có lượt | Học viên mới vào hàng chờ | Có học viên mới vào hàng chờ: tên (`sayNew`) | Thẻ, bíp |
+| Đang gọi học viên | Học viên vào phòng (máy chủ báo `in`) | Học viên đã vào phòng (`sayIn`) | Thẻ, bíp |
+| Học viên đang trong phòng | Mentor bấm Xong lượt | Đã xong lượt của tên (`tDone`) | Bóng |
+| Học viên đang trong phòng | Xong lượt, mời tiếp | Đã xong lượt của A, đang mời B (`tDoneNext`) | Bóng |
+| Phòng trống / bỏ lượt | Mời người kế tiếp, mời một người | Đã mời tên (`tInvited`) | Bóng |
+| Vừa xong lượt (2 phút, chỉ lượt đã vào phòng; khớp theo mã lượt, lượt không có mã mới khớp theo tên) | Học viên đó còn trong Zoom hoặc bị Zoom đẩy về phòng chờ | **Không báo** người lạ; app học viên tự rời, sau 30 giây còn thì app mời ra **đúng người đó theo id Zoom** (không tìm lại theo tên, không bao giờ mời người đang khớp lượt hiện tại), không báo | (không) |
+| Bất kỳ | Người không khớp lượt nào (không phải học viên vừa xong; mọi bản trong Zoom khớp lượt hiện tại đều không tính là lạ, vd. học viên F5) vào Zoom | Chú ý: tên không có trong hàng chờ, đang ở phòng chờ Zoom / ở trong phòng (`sayOdd`, `whereHold`, `whereIn`) + khối đỏ trong thẻ Trong Zoom | Thẻ cảnh báo, bíp |
+| Bất kỳ | Người lạ quá 20 giây liên tục (thôi là người lạ thì đếm lại từ đầu), app tự mời ra | Đã mời tên ra khỏi phòng vì không khớp (`sayKick`) | Thẻ cảnh báo |
+| Bất kỳ | Mentor bấm Cho vào / Tắt mic / Tắt mic tất cả / Mời ra (Zoom làm xong) | `zAdmitted` / `zMuted` / `zMutedAll` / `zExpelled` | Bóng |
+| Bất kỳ | Zoom từ chối các lệnh trên | Chưa cho vào được / Chưa tắt được mic / Chưa mời ra được | Thẻ lỗi |
+| Học viên đang trong phòng | Xong lượt, tạm nghỉ | Tạm nghỉ … giây, hết giờ app tự mời người kế tiếp (`tBreak`) | Bóng |
+| Tạm nghỉ (tự hết giờ) | Hết giờ nghỉ | Hết tạm nghỉ, app đang mời người kế tiếp (`tBreakEnd`) | Thẻ, chuông nhẹ |
+| Bất kỳ | Bấm một lượt **khác** ở danh sách Hôm nay | Hồ sơ đã đổi sang tên (`hSeeBelow`); có ghi chú sửa dở của người trước thì "Đã lưu ghi chú của A, hồ sơ đã đổi sang B" (`hSavedSee`). Thẻ Hồ sơ nháy nền nhạt một lần; một cột (điện thoại) thì cuộn tới thẻ Hồ sơ trước. Bấm lại đúng dòng đang chọn: không báo | Bóng (đặt theo dòng, không theo con trỏ) + nháy nền |
+| Mọi nút gửi máy chủ | Đang chờ trả lời | Vòng xoay trong nút, khóa nút (mục 23) | Trong nút |
+
+Bong bóng của Xong lượt và của dòng Hôm nay đặt theo nút/dòng vừa bấm (`near: 'btn'`), không theo con trỏ, để không đè tên vừa chọn, đồng hồ gọi.
+
+Còn lại, ngoài bảng (đã có từ trước, giữ nguyên): Kết thúc ca / Mentor mất kết nối lâu thì học viên được đưa về hàng chờ (hộp `backTitle`); lỡ lượt hoặc Mentor bỏ lượt (hộp `skipTitle`); học viên F5 lúc trong phòng tự vào lại (30 giây đầu); Mentor F5 thì không báo lại người đã có trong hàng/đã vào phòng (cố ý); mất mạng: Mentor thấy đèn kết nối, học viên chưa có báo riêng (việc còn làm, docs/04); Mentor bị khóa giữa ca: về màn đăng nhập. Danh sách Trong Zoom vẫn hiện tên kèm mã lượt (cố ý, để Mentor đối chiếu); chữ báo thì bỏ mã.
+
+Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diện (xanh lá đang trong phòng, xanh dương lượt đã xong), không viền, không vòng focus màu thương hiệu sau khi bấm chuột; đang đi bằng phím Tab thì có vòng focus màu trung tính (`html.kbd`).
+
+**Học viên (Hỏi Mentor)**
+
+| Trạng thái | Sự kiện | Báo gì | Kiểu |
+|---|---|---|---|
+| Chưa xếp hàng | Gửi câu hỏi / Xếp hàng | Đã gửi (`tSent`) / Đã xếp hàng (`tQueued`) | Bóng |
+| Đang chờ | Sửa, thêm ý, rút câu hỏi, đổi phòng | `tEdited`, `tAdded`, `tOff`, `tMoved` | Bóng |
+| Đang chờ | Đến lượt | Hộp lớn giữa màn hình + chuông (không phải thông báo nổi). Đã bấm Vào phòng thì thôi mọi nhắc | Hộp |
+| Đang vào phòng | Không lấy được vé / Zoom lỗi | `tNoZoom`, `tZoomLink` + Thử lại trong trang | Thẻ lỗi |
+| Đang vào phòng | Phòng Zoom chưa mở | `tZoomWait` | Thẻ cảnh báo |
+| Trong phòng | Còn 1 phút | `tWarn`, ở tới khi đóng hoặc hết lượt (tự đóng) | Thẻ cảnh báo |
+| Bỏ lỡ lượt | Vào muộn được nhận / không nhận | `lateOk` / `lateNo` | Thẻ |
+| Bất kỳ | Mentor giao bài, để lại lời dặn | `hwNew`, `tipNew` kèm nút Xem | Thẻ thông tin |
+| Bất kỳ | Máy chủ trả lỗi có chữ | chữ lỗi của máy chủ | Thẻ lỗi |
+
+## 25. Tự lưu nháp (17/12/2026, anh: "ghi chú dở sao ko tự lưu luôn", "chọn đường tối ưu")
 
 - **Mọi ô người dùng gõ dài đều tự lưu, không bắt bấm Lưu để khỏi mất.** Hai lớp: (1) nháp trên máy (localStorage) ghi ngay mỗi lần gõ, theo từng mục (khóa có id lượt / id phản hồi), tự xóa sau khi gửi xong hoặc quá 3 ngày; (2) với dữ liệu người khác cần thấy ngay (ghi chú của lượt đang diễn ra) thì tự gửi lên máy chủ sau vài giây ngừng gõ.
 - **Vì sao không gửi hết lên máy chủ:** Apps Script chậm, giới hạn lượt gọi; gửi mỗi lần gõ làm chậm cả hàng chờ. Nháp trên máy đủ cho F5, đóng nhầm tab, mất mạng; máy chủ chỉ nhận bản đáng giữ.

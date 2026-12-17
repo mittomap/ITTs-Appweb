@@ -312,7 +312,9 @@
     const seq = ++SEQ.n, rd = /^(state|admin|ping|ticket|host|me|team|hold)$/.test(act);
     if (!rd) SEQ.mut = seq;
     RS.busy = (RS.busy || 0) + 1;
-    return fetch(u, { method: 'POST', body }).then((r) => r.json()).then((res) => {
+    /* Mạng treo: bỏ sau 20 giây (trả null như mất mạng) để nút đang xoay mở khóa và chỗ gọi báo chưa gửi được */
+    const ac = window.AbortController ? new AbortController() : null, acT = ac ? setTimeout(() => ac.abort(), 20000) : 0;
+    const pr = fetch(u, { method: 'POST', body, signal: ac ? ac.signal : undefined }).then((r) => r.json()).then((res) => {
       /* Phản hồi cũ (gửi trước thao tác cuối): bỏ cả gói, không ghi trạng thái, phòng, tạm nghỉ; hỏi lại ngay */
       if (res && res.state && seq < SEQ.mut) { RS.busy = Math.max(0, (RS.busy || 0) - 1); RS.lastPoll = Date.now(); RS.want = true; return res; }
       RS.busy--; RS.lastPoll = Date.now();
@@ -329,7 +331,8 @@
       if (res && res.ok === false && res.error === 'key' && PORTAL && A.mq.onLocked) { HB = ''; try { A.mq.onLocked(); } catch (er) { /* bỏ qua */ } return res; } /* Cổng Mentor: tài khoản bị khóa hoặc đổi mã giữa ca, admin.js rời Zoom và đưa về màn đăng nhập */
       if (res && res.ok === false) { RS.err = res.error; if (/\s/.test(res.error || '') && A.toast) A.toast(res.error, { type: 'err', long: true }); else if (res.error === 'late' && A.toast) A.toast(tx('lateNo', { next: nextTxt() }), { type: 'warn', long: true, key: 'mq-late' }); else if (res.error === 'key' && A.toast && act !== 'state') A.toast('Sai mật khẩu Mentor. Nhập lại ở đầu trang Điều hành buổi', { type: 'err', long: true }); } else RS.err = '';
       return res;
-    }).catch(() => { RS.busy--; RS.net = false; RS.lastPoll = Date.now(); return null; });
+    }).catch(() => { RS.busy--; RS.net = false; RS.lastPoll = Date.now(); return null; }).finally(() => clearTimeout(acT));
+    return rd || /^(enter|seen|turnnote)$/.test(act) ? pr : A.busyBtn ? A.busyBtn(pr) : pr; /* enter, seen, turnnote: app tự gửi, không phải nút bấm */ /* thao tác của người dùng: nút vừa bấm hiện vòng xoay tới khi máy chủ trả lời */
   };
   /* Nhịp hỏi máy chủ (16/12/2026, giảm độ trễ giữa các trạng thái): đang có lượt thì 1,5 giây/lần, ở trang Hỏi Mentor hoặc Điều hành 4 giây,
      trang khác 30 giây. Đang có lượt: học viên đang được gọi, đang trong phòng hoặc đứng đầu hàng; Mentor đang trực mà phòng có người được gọi,

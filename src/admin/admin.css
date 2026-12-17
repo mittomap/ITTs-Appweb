@@ -573,6 +573,8 @@ body.qtr-embed .qtr-content{padding:12px 14px 80px;max-width:none}
 .mqs-todo{color:var(--amb);font-weight:600}.mqs-ok{color:var(--grnI,#166534)}
 .mqs-trow .mp-av{margin-top:2px}
 .mqs-trow.on{background:var(--vt)}
+/* Dòng đang chọn chỉ nền nhạt, không viền (docs/10): bỏ vòng focus màu thương hiệu hiện sau khi bấm chuột (trang vẽ lại) */
+.mqs-trow:focus,.mqs-trow:focus-visible{outline:none}html.kbd .mqs-trow:focus-visible{outline:2px solid var(--ink2);outline-offset:-2px} /* chỉ báo bàn phím màu trung tính (không phải viền nhấn), chỉ khi đang dùng phím Tab (html.kbd, util.js); bấm chuột không hiện */
 .mqs-trow.on .mqs-tx b{color:var(--vc)}
 .mqs-idh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .mqs-idt{flex:1 1 180px;min-width:0;display:flex;flex-direction:column}
