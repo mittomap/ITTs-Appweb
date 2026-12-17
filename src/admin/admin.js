@@ -1206,7 +1206,7 @@
   /* Gọn (16/12/2026): chỉ hiện các dạng đủ dữ liệu, yếu nhất trước, tối đa 4; các dạng chưa đủ gộp một dòng.
      Gợi ý chỉ là chữ (nút giao bài nằm một chỗ ở thẻ Ghi chú, mục Gửi kèm) */
   const mqTypesHTML = (P) => {
-    const L = (P && P.wt) || []; if (!L.length) return (P && (P.weak || []).length) ? `<p class="qtr-mute">Dạng câu còn yếu: ${(P.weak || []).map(esc).join(', ')}</p>` : '<p class="qtr-mute">Chưa làm câu Đọc, Nghe nào trong Luyện tập nên chưa có số liệu.</p>';
+    const L = (P && P.wt) || []; if (!L.length) return (P && (P.weak || []).length) ? `<div class="mqp-weak">${(P.weak || []).map((w) => `<span class="tag">${esc(w)}</span>`).join('')}</div>` : '<p class="qtr-mute">Chưa làm câu Đọc, Nghe nào trong Luyện tập nên chưa có số liệu.</p>';
     const ok = L.filter((w) => w[3] && w[2]).sort((a, b) => a[1] / a[2] - b[1] / b[2]), few = L.length - ok.length, tm = (A.typeMin && A.typeMin()) || 5;
     const row = (w) => { const M = MQT()[w[0]] || { name: w[0] }, p = Math.round(w[1] / w[2] * 100), cls = p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo';
       return `<div class="mqw-row"><span>${esc(M.name)}<small>${M.skill === 'listening' ? 'Nghe' : 'Đọc'} · đúng ${w[1]}/${w[2]} câu</small></span><span class="mqw-bar"><i class="${cls}" style="width:${p}%"></i></span><b>${p}%</b></div>`; };
@@ -1235,13 +1235,43 @@
       ${av && +h.n > av ? `<p class="qtr-mute">Kho câu dạng này có ${av} câu, học viên sẽ làm đủ ${av} câu (câu chưa làm trước).</p>` : ''}
       <div class="qtr-ra" style="justify-content:flex-start"><button class="qtr-btn pri sm" data-a="mqhwgo" data-id="${esc(e.id)}">${e.hw ? 'Lưu bài đã sửa' : 'Giao bài'}</button><button class="qtr-btn ghost sm" data-a="mqhwx" data-id="${esc(e.id)}">${e.hw ? 'Bỏ bài luyện' : 'Thôi'}</button></div></div>`;
   };
+  /* Hồ sơ học viên: tên bài làm gọn cho Mentor đọc lướt. "Reading mini test 2 (có bộ đếm)" → Đọc · Mini test 2; "Thi thử · Đề 1 (Nghe + Đọc)" → Thi thử · Đề 1 (Nghe + Đọc) */
+  const MQ_SK = { reading: 'Đọc', listening: 'Nghe', writing: 'Viết', speaking: 'Nói', mock: 'Thi thử' };
+  const mqTestLabel = (t) => {
+    let n = String(t.n || '').replace(/\s*\(có bộ đếm\)/i, '').trim(), k = MQ_SK[t.k] || '';
+    const m = n.match(/^(thi thử[^·]*)·\s*/i); if (m) { k = m[1].trim().replace(/^thi thử/i, 'Thi thử'); n = n.slice(m[0].length); } /* giữ bậc: "Thi thử A2" */
+    const w = n.match(/^(reading|listening|writing|speaking)\s+/i); if (w) { k = k || MQ_SK[w[1].toLowerCase()]; n = n.slice(w[0].length); }
+    n = n.replace(/^thi thử\s*/i, '') || n; if (!k && /thi thử/i.test(String(t.n))) k = 'Thi thử';
+    return { k: k || 'Bài làm', n: n ? n[0].toUpperCase() + n.slice(1) : '' };
+  };
+  /* Câu hỏi học viên: có câu hỏi, tệp hay ngữ cảnh thì đóng khung; không ghi gì thì một dòng chữ phụ, không để ô trống chiếm chỗ.
+     Kỹ năng mặc định ("Câu hỏi") không nói thêm gì nên không hiện nhãn */
+  const mqQBox = (e) => {
+    const q = A.mq.qHTML(e.text), real = q.indexOf('mq-noq') < 0, ctx = A.mq.ctxHTML(e.ctx, 'qtr'), fl = mqFiles(e.files);
+    const sk = e.skill && e.skill !== A.mq.tx('skillAny') && e.skill !== 'Câu hỏi' ? `<span class="tag">${esc(e.skill)}</span> ` : '';
+    if (!real && !ctx && !fl) return `<p class="mqs-noq">${sk}${q}</p>`;
+    return `<div class="mqs-qbox">${sk}${q}${fl}${ctx}</div>`;
+  };
   /* mode 'info': hồ sơ học viên (cột phải); mode 'form': ghi chú, giao bài, lời dặn, tài liệu (dưới khung video, anh chọn 16/12/2026) */
   function mqStudent(e, label, mode, head) {
     const C = A.mq.cfg(), P = e.prof || null, prev = A.mq.turnsOf(e).filter((t) => ['done', 'skip'].includes(t.status)), asks = A.mq.asksOf(e), D = mqDraft(e);
     const RL = C.rateLabels || [], TG = C.noteTags || [];
-    const prof = P ? `<div class="er-kv mqs-kv">${[['Khóa đang học', P.course ? esc(P.course) + (P.prog != null ? ` · ${+P.prog}%` : '') : ''], ['Buổi gần nhất', esc(P.last || '')], ['Điểm gần đây', (P.tests || []).map((t) => esc(t.n) + ': <b>' + esc(String(t.s)) + '</b>').join('<br>')], ['Tỷ lệ đậu (Nhà tiên tri)', esc(P.odds || '')], ['Chuỗi ngày học', P.streak ? P.streak + ' ngày' : '']].filter((k) => k[1]).map((k) => `<div><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}</div>` : '<p class="qtr-mute">Học viên xếp hàng từ bản app cũ nên chưa có thông tin quá trình học.</p>';
+    /* Hồ sơ đọc lướt (anh: rối, 17/12/2026): khóa + thanh tiến độ, buổi gần nhất chữ phụ; tỷ lệ đậu và chuỗi ngày thành 2 ô nhỏ;
+       điểm gần đây mỗi bài một hàng: kỹ năng, tên đề rút gọn (chữ phụ), điểm canh phải. Thiếu gì thì nói rõ, không ẩn cả mục */
+    const X = A.mq.tx;
+    const prof = P ? (() => {
+      const pg = Math.max(0, Math.min(100, +P.prog || 0));
+      const crs = P.course ? `<div class="mqp-crs"><div class="mqp-crs-h"><b>${esc(P.course)}</b>${pg ? `<span>${pg}%</span>` : ''}</div>${pg ? `<span class="mqw-bar" aria-hidden="true"><i style="width:${pg}%"></i></span>` : ''}<small>${P.last ? esc(X('pLast', { s: P.last })) : esc(X('pNoLesson'))}</small></div>` : `<p class="qtr-mute mqp-e">${esc(X('pNoCourse'))}</p>`;
+      /* Tỷ lệ đậu chỉ tính cho VSTEP: học viên không có khóa VSTEP (vs = 0) thì bỏ ô, chuỗi ngày chiếm cả hàng. Hồ sơ cũ chưa có vs thì vẫn hiện */
+      const oddsOn = P.odds || P.vs !== 0;
+      const tile = (l, v) => `<div><small>${esc(l)}</small><b>${v}</b></div>`;
+      const tiles = `<div class="mqp-tiles${oddsOn ? '' : ' one'}">${oddsOn ? tile(X('pOdds'), P.odds ? esc(P.odds) : `<span class="qtr-mute">${esc(P.ow ? X('pOddsWait', { n: P.ow }) : X('pOddsNone'))}</span>`) : ''}${tile(X('pStreak'), P.streak ? esc(X('pStreakN', { n: +P.streak })) : `<span class="qtr-mute">${esc(X('pStreak0'))}</span>`)}</div>`;
+      const T = P.tests || [], f1 = (v) => (Number.isFinite(+v) ? (+v).toFixed(1) : String(v));
+      const tests = T.length ? `<ul class="mqp-tests">${T.map((t) => { const x = mqTestLabel(t), dd = t.d ? String(t.d).slice(8, 10) + '/' + String(t.d).slice(5, 7) : ''; return `<li><span class="mqp-tk">${esc(x.k)}</span><span class="mqp-tn" title="${esc(t.n || '')}">${esc(x.n)}${dd ? ` · ${dd}` : ''}</span><span class="mqp-sc"><b>${esc(f1(t.s))}</b><small>/10</small></span></li>`; }).join('')}</ul>` : `<p class="qtr-mute mqp-e">${esc(X('pNoTests'))}</p>`;
+      return `${crs}${tiles}<h4 class="mqp-h">${esc(X('pTests'))}</h4>${tests}`;
+    })() : `<p class="qtr-mute mqp-e">${esc(X('pOld'))}</p>`;
     /* Lượt trước gọn: giờ, mức hiểu, nhãn; câu hỏi chỉ hiện khi học viên có ghi; chưa ghi chú thì nói một lần (16/12/2026) */
-    const prevH = prev.length ? `<ul class="mqs-prev">${prev.slice(0, 3).map((t) => { const q = A.mq.qHTML(t.text, 90), real = q.indexOf('mq-noq') < 0; return `<li><span class="qtr-mute">${mqTime(t.endAt || t.at)}</span>${t.rate ? ` <span class="mqs-star" title="${esc(RL[t.rate - 1] || '')}">${mqStars(t.rate)}</span>` : ''}${(t.tags || []).map((g) => ` <span class="tag">${esc(g)}</span>`).join('')}${real ? `<br>${q}` : ''}${t.note ? `<br><b>Ghi chú:</b> ${esc(t.note)}` : ''}${t.tip ? `<br><b>Đã dặn:</b> ${esc(t.tip)}` : ''}${!real && !t.note && !t.tip && !t.rate ? ' <span class="qtr-mute">· chưa ghi chú</span>' : ''}</li>`; }).join('')}</ul>${prev.length > 3 ? `<p class="qtr-mute mqw-note">Và ${prev.length - 3} lượt trước nữa.</p>` : ''}` : '<p class="qtr-mute">Lần đầu gặp Mentor.</p>';
+    const prevH = prev.length ? `<ul class="mqs-prev">${prev.slice(0, 3).map((t) => { const q = A.mq.qHTML(t.text, 90), real = q.indexOf('mq-noq') < 0; return `<li><span class="qtr-mute">${mqTime(t.endAt || t.at)}</span>${t.rate ? ` <span class="mqs-star" title="${esc(RL[t.rate - 1] || '')}">${mqStars(t.rate)}</span>` : ''}${(t.tags || []).map((g) => ` <span class="tag">${esc(g)}</span>`).join('')}${real ? `<br>${q}` : ''}${t.note ? `<br><b>Ghi chú:</b> ${esc(t.note)}` : ''}${t.tip ? `<br><b>Đã dặn:</b> ${esc(t.tip)}` : ''}${!real && !t.note && !t.tip && !t.rate ? ' <span class="qtr-mute">· chưa ghi chú</span>' : ''}</li>`; }).join('')}</ul>${prev.length > 3 ? `<p class="qtr-mute mqw-note">Và ${prev.length - 3} lượt trước nữa.</p>` : ''}` : `<p class="qtr-mute">${esc(A.mq.tx('pFirst'))}</p>`;
     const asksH = asks.length ? `<p class="qtr-mute">${asks.length} tin nhắn hỏi Mentor, gần nhất: “${esc(String(asks[0].text || '').slice(0, 100))}”${asks[0].status === 'new' ? ' <span class="tag er-t-amb">chờ trả lời</span>' : ''}</p>` : '';
     /* Ghi chú lượt gọn (16/12/2026): đánh giá + nhãn thành 2 hàng chip nhỏ; một ô soạn có 2 thẻ Ghi chú riêng / Lời dặn học viên (như ô Reply/Note của Intercom);
        bài luyện và tài liệu gom vào "Gửi kèm cho học viên"; nút Lưu ở đầu thẻ */
@@ -1258,10 +1288,10 @@
           <div class="qtr-ra mqs-sacts">${(C.docLib || []).length ? `<select class="qtr-in mqs-pick" data-mqnlib data-id="${esc(e.id)}" aria-label="Gửi tài liệu"><option value="">${IC.plus ? '+ ' : ''}Gửi tài liệu…</option>${C.docLib.map((z, i) => `<option value="${i}">${esc(z.t || z.u)}</option>`).join('')}<option value="link">Dán link khác…</option></select>` : `<button class="qtr-btn ghost sm" data-a="mqndoc" data-id="${esc(e.id)}">${IC.plus || '+'} Gửi tài liệu (link)</button>`}</div></div></div>`;
     if (mode === 'form') return form;
     return `${head || `<h3>${label ? `<span class="qtr-mute">${label}:</span> ` : ''}${esc(e.name)}${e.status === 'in' ? (mqCurId === e.id && mqCurSt === 'left' ? ` <span class="tag">${esc(A.mq.tx('hLeftS'))}</span>` : ` <span class="tag er-t-grn">Trong phòng</span>`) : e.status === 'call' ? (mqCurId === e.id && mqCurSt === 'conn' ? ` <span class="tag er-t-amb">${esc(A.mq.tx('hConnB'))}</span>` : ' <span class="tag er-t-amb">Đang gọi</span>') : ''}</h3>`}
-      <div class="mqs-qbox">${e.skill ? `<span class="tag">${esc(e.skill)}</span> ` : ''}${A.mq.qHTML(e.text)}${mqFiles(e.files)}${A.mq.ctxHTML(e.ctx, 'qtr')}</div>
-      <details class="mqs-sec" open><summary>Quá trình học</summary>${prof}</details>
-      <details class="mqs-sec" open><summary>Dạng câu, yếu trước</summary>${mqTypesHTML(P || {})}</details>
-      <details class="mqs-sec"${prev.length ? ' open' : ''}><summary>Lượt trước (${prev.length})</summary>${prevH}${asksH}</details>
+      ${mqQBox(e)}
+      <section class="mqp-sec">${prof}</section>
+      <section class="mqp-sec"><h4 class="mqp-h">${esc(A.mq.tx('pTypes'))}</h4>${mqTypesHTML(P || {})}</section>
+      ${prev.length ? `<details class="mqp-sec mqp-more" open><summary class="mqp-h">${esc(A.mq.tx('pPrev'))} <small>${prev.length}</small>${IC.chev}</summary>${prevH}${asksH}</details>` : `<section class="mqp-sec"><h4 class="mqp-h">${esc(A.mq.tx('pPrev'))}</h4>${prevH}${asksH}</section>`}
       ${mode === 'info' ? '' : form}`;
   }
   /* ================= Cổng Mentor (mentor.html, window.ITTS_PORTAL = 'mentor') và Tài khoản Mentor (admin) =================

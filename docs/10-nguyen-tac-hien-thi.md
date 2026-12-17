@@ -180,3 +180,15 @@ Người đọc là người đi làm, sinh viên cần chứng chỉ B1, B2, n�
 - Câu chữ trong bài học (play the guitar = chơi đàn...) là nội dung tiếng Anh, không thuộc nguyên tắc này.
 - Đợt 17/12 đã đổi: web (nút, nhãn khối, màn xong, hết lượt, hỏi đáp, quản trị web, nhãn sự kiện đo lường) và nút "Chơi lại từ đầu" khi hết tim trong buổi học của app thành "Học lại từ đầu".
 - Khi audit: tìm "chơi" trên web (mọi trang, landing, quản trị web), app, admin, tour; chỗ nào gọi tên việc người học làm thì đổi sang học, làm, luyện.
+
+## 18. Khối thông tin đọc lướt trong cột hẹp (17/12/2026, anh góp ý "Hồ sơ học viên" ở Cổng Mentor "nhìn hơi rối")
+
+Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Mentor đang gọi, thẻ tóm tắt bên cạnh trang chính) không xếp theo kiểu biểu mẫu "nhãn trên, giá trị đậm dưới" chia 2 cột.
+
+- **Không ép lưới 2 cột trong cột hẹp** (dưới khoảng 400px). Giá trị dài (tên buổi, tên đề) xuống dòng lủng củng và đường kẻ dưới mỗi ô lệch nhau. `.er-kv` tự xuống 1 cột khi hẹp; đừng ghi đè `grid-template-columns` của nó.
+- **Quan trọng trước, theo câu hỏi người đọc:** câu hỏi của học viên → học khóa nào, tới đâu → điểm gần đây → dạng yếu → lượt trước.
+- **Số nằm cạnh tên, canh phải:** mỗi bài một hàng "kỹ năng · tên đề rút gọn (chữ phụ, cắt bằng …, rê chuột xem đủ) · điểm". Điểm là chỗ đậm duy nhất của hàng, cùng một cách viết (`7.5/10`, `6.0/10`). Bỏ chữ thừa trong tên ("(có bộ đếm)", "Reading" khi đã có nhãn Đọc), nhưng giữ thông tin phân biệt (bậc "Thi thử A2").
+- **Ô trống không chiếm chỗ:** không có dữ liệu thì một dòng chữ phụ nói rõ vì sao ("Không ghi câu hỏi trước", "Chưa có khóa học nào", "Bài Viết, Nói không chấm điểm số"), không để khung rỗng, không ẩn cả mục làm người đọc tưởng lỗi. Nhãn mặc định không mang thông tin (kỹ năng "Câu hỏi") thì không hiện.
+- **Đúng với từng loại học viên:** số chỉ tính cho VSTEP (tỷ lệ đậu) thì học viên không có VSTEP không thấy ô đó; khóa lấy theo khóa đã mua thật (`A.myCourse`), không mặc định VSTEP B1.
+- **Tiêu đề mục là chữ phụ nhỏ** (`.mqp-h`), một đường kẻ giữa các mục; không dùng tam giác `details` mặc định cho mọi mục, chỉ mục dài (Lượt trước) mới thu gọn được.
+- **Thanh tiến độ khóa một màu trung tính.** Màu xanh / vàng / cam theo mức chỉ dùng cho tỷ lệ đúng (dạng câu), không dùng cho tiến độ (46% tiến độ không phải điểm kém).

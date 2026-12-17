@@ -264,7 +264,7 @@
       const e = { id: nid(d, 'q'), fake: true, name: f[0], skill: f[1], text: f[2], files: i === 0 ? [{ name: 'task1-bai-viet.jpg', size: 182000 }] : [], kind: 'live', status: 'wait', want: i === 3 && R[0] ? R[0].id : '', at: now - (40 - i * 6) * MIN, calls: 0 };
       if (i < R.length) { e.status = 'in'; e.room = R[i].id; e.calls = 1; e.callAt = now - Math.max(1, Math.round((+cfg().turnMins || 5) * (0.3 + 0.25 * i))) * MIN; /* đang giữa lượt, theo độ dài lượt trong admin */ e.inAt = e.callAt + 20000; }
       /* Hồ sơ học tập mẫu, và một lượt trước có ghi chú để thử bảng hồ sơ học viên ở trang Điều hành */
-      e.prof = { course: ['VSTEP B1', 'VSTEP B2', 'VSTEP B1', 'VSTEP A2', 'VSTEP B2'][i], prog: [46, 72, 18, 55, 63][i], last: ['Buổi 9: Letters of complaint', 'Buổi 14: Listening Part 3', 'Buổi 4: Speaking Part 2', 'Buổi 11: Conditionals', 'Buổi 16: Reading speed'][i], tests: [{ n: 'Thi thử VSTEP 2', s: [5.5, 6.5, 4.5, 5, 6][i], d: '' }], odds: ['B1 68%', 'B2 54%', 'B1 41%', 'A2 80%', 'B2 61%'][i], weak: [['Viết thư 58%'], ['Suy luận ý người nói 52%'], ['Nói Part 2 60%'], [], ['Tìm ý chính 64%']][i], streak: [12, 5, 2, 30, 8][i] };
+      e.prof = { course: ['VSTEP B1', 'VSTEP B2', 'VSTEP B1', 'VSTEP A2', 'VSTEP B2'][i], prog: [46, 72, 18, 55, 63][i], last: ['Buổi 9: Letters of complaint', 'Buổi 14: Listening Part 3', 'Buổi 4: Speaking Part 2', 'Buổi 11: Conditionals', 'Buổi 16: Reading speed'][i], tests: i === 3 ? [] : [['Reading mini test 2 (có bộ đếm)', 'reading', 1], ['Listening mini test 2 (có bộ đếm)', 'listening', 2], ['Thi thử · Đề thi thử số 1 (Nghe + Đọc)', 'mock', 4]].slice(0, i === 2 ? 1 : 3).map((x, j) => ({ n: x[0], k: x[1], s: [[7.5, 6.5, 6], [8.5, 8, 7], [5, 5.5, 4.5], [], [7, 6.5, 6]][i][j], d: new Date(now - x[2] * 1440 * MIN).toISOString().slice(0, 10) })), odds: ['B1 68%', 'B2 54%', 'B1 41%', 'A2 80%', 'B2 61%'][i], weak: [['Viết thư 58%'], ['Suy luận ý người nói 52%'], ['Nói Part 2 60%'], [], ['Tìm ý chính 64%']][i], streak: [12, 5, 2, 30, 8][i] };
       d.list.push(e);
       if (i < 2) d.hist.push({ id: nid(d, 'q'), fake: true, name: f[0], skill: f[1], text: i ? 'Part 3 em nghe không kịp, nên ghi chú thế nào ạ?' : 'Thư phàn nàn nên mở bài thế nào?', files: [], kind: 'live', status: 'done', room: R[0] ? R[0].id : 'p1', at: now - 3 * 1440 * MIN, inAt: now - 3 * 1440 * MIN, endAt: now - 3 * 1440 * MIN + 5 * MIN, rate: i ? 3 : 4, tags: i ? ['Cần luyện thêm'] : ['Tiến bộ'], note: i ? 'Ghi chú chưa có hệ thống, đã gợi ý ghi từ khóa theo cột.' : 'Đã nắm cấu trúc thư, còn sai giọng trang trọng ở câu kết.', tip: i ? 'Luyện 2 bài Part 3 mỗi ngày, ghi từ khóa.' : 'Ôn mẫu câu kết thư trang trọng.', docs: [], noteBy: 'Mentor mẫu' });
     });
@@ -337,13 +337,15 @@
   const prof = () => {
     try {
       const st = A.store ? A.store.get() : {}, last = st.lastLesson && A.findSession ? A.findSession(st.lastLesson) : null;
-      const c = A.findCourse ? A.findCourse((last && A.courseOfSession(last.id)) || A.MAIN_COURSE) : null;
-      const tests = (st.tests || []).filter((t) => t.score10 != null).sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3).map((t) => ({ n: String(t.title || '').slice(0, 60), s: Math.round(t.score10 * 10) / 10, d: String(t.date || '').slice(0, 10) }));
+      /* Khóa: khóa học viên đang học thật (A.myCourse: khóa đã mua, ưu tiên khóa của buổi gần nhất); chưa mua khóa nào thì để trống, không đoán VSTEP B1 */
+      const cid = A.myCourse ? A.myCourse() : (last && A.courseOfSession(last.id)) || A.MAIN_COURSE, c = cid && A.findCourse ? A.findCourse(cid) : null;
+      const ownEx = [...new Set((A.COURSES || []).filter((x) => x && x.owned).map((x) => x.exam))];
+      const tests = (st.tests || []).filter((t) => t.score10 != null).sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3).map((t) => ({ n: String(t.title || '').slice(0, 60), s: Math.round(t.score10 * 10) / 10, d: String(t.date || '').slice(0, 10), k: String(t.skill || '') }));
       const od = A.passOdds ? A.passOdds() : null;
       const WT = A.weakTypes && A.QTYPES ? A.weakTypes() : [], weak = WT.filter((w) => w.ok && w.a < 0.7).slice(0, 3).map((w) => (A.QTYPES[w.t] || {}).name + ' ' + Math.round(w.a * 100) + '%');
       /* wt: [dạng, đúng, số câu gần đây, đủ dữ liệu] để Mentor xem điểm mạnh, yếu; hw: bài Mentor giao gần đây và kết quả */
       const wt = WT.map((w) => [w.t, w.r, w.n, w.ok ? 1 : 0]), hw = A.mhwList ? A.mhwList().slice(0, 3).map((h) => ({ t: h.t, n: h.n, due: h.due || '', b: h.b == null ? null : h.b, by: h.by || '', res: h.res || null })) : [];
-      return { course: c && A.courseName ? A.courseName(c) : '', prog: c && A.courseProgress ? A.courseProgress(c) : 0, last: last ? 'Buổi ' + last.no + ': ' + last.title : '', tests, odds: od && od.pct ? od.tg + ' ' + od.pct + '%' : '', weak, wt, hw, streak: A.store && A.store.streak ? +A.store.streak() || 0 : 0 };
+      return { course: c && A.courseName ? A.courseName(c) : '', prog: c && A.courseProgress ? A.courseProgress(c) : 0, last: last ? 'Buổi ' + last.no + ': ' + last.title : '', tests, odds: od && od.pct ? od.tg + ' ' + od.pct + '%' : '', ow: od && od.wait ? +od.wait : 0, vs: ownEx.includes('VSTEP') ? 1 : 0, weak, wt, hw, streak: A.store && A.store.streak ? +A.store.streak() || 0 : 0 };
     } catch (e) { return null; }
   };
   const both = (fn, act, p) => { const r = mut(fn); if (api()) send(act, typeof p === 'function' ? p(r) : p); return r; };
