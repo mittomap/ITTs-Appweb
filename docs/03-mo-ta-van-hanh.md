@@ -132,7 +132,7 @@ Ghi chú:
 - Nhiều lần đẩy liền nhau: lượt cũ đang chạy bị hủy, chỉ lượt mới nhất đưa lên.
 - Không đưa tay web lên Vercel (`vercel --prod` từ máy cá nhân): bản đó không qua kiểm tra và bị lượt sau đè.
 - Quay lại bản trước: web → Vercel › Deployments › bản cũ › **Promote to Production**; app → `git revert` commit lỗi trên `main` rồi đẩy (CI đưa lại sang Pages).
-- **Tên miền** `thetutors.edu.vn` quản lý ở PA Việt Nam. Kiểm 16/12/2026: `@` có thừa bản ghi A `127.0.0.1` (một phần người xem vào lỗi), `www` chỉ trỏ `127.0.0.1` (không vào được). Cần xóa 2 bản ghi này, thêm CNAME `www` → `cname.vercel-dns.com`. `www` chuyển hướng 308 về `thetutors.edu.vn` (anh chốt 16/12/2026; workflow web tự gắn `www` vào Vercel, `vercel.json` có luật chuyển hướng).
+- **Tên miền** `thetutors.edu.vn` quản lý ở PA Việt Nam: `@` A `216.150.1.1`, `www` CNAME `cname.vercel-dns.com` (xong 17/12/2026). `www` chuyển hướng 308 **cả trang** về tên chính (luật trong `vercel.json` repo web); chỉ chuyển file CSS, JS mà để trang hiện ở www thì CSP chặn, trang vỡ (lỗi 17/12/2026). Workflow *Kiểm tra tên miền* của repo web soát DNS, trang chủ, CSS, JS mỗi 3 giờ.
 - Việc còn lại để thôi dùng GitHub Pages cho app: đưa app lên Vercel với tên miền `app.thetutors.edu.vn` (cùng cách như admin Next.js), đổi link "Mở app" trong Quản trị web › Cài đặt.
 
 ## 6. Cập nhật nội dung qua admin
