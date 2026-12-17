@@ -48,6 +48,7 @@
   /* Máy chủ chạy thử (Apps Script /exec) đã điền trong admin: hàng chờ nằm ở máy chủ, không dùng học viên mẫu */
   const url = () => { const u = String(cfg().api || '').trim(); return /^https:\/\/[^\s]+$/.test(u) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u + '/') ? u : ''; };
   let RS = {}; /* bản hàng chờ mới nhất lấy từ máy chủ */
+  const SEQ = { n: 0, mut: 0, now: 0 }; /* thứ tự gửi và giờ máy chủ của lần áp dụng gần nhất (ngoài RS vì RS có lúc được làm mới) */
   /* Chỉ chạy hàng chờ ở máy chủ khi máy chủ đã có mã Hỏi Mentor (mentor.gs): hỏi thử bằng GET action=mentor_ping (không ghi gì),
      trả về JSON có zoom và key (mentor.gs trả lời ping) mới dùng. Máy chủ chưa cập nhật (Sheet đăng ký bản cũ) thì app vẫn chạy như bản demo và không gửi gì lên,
      nên điền sẵn link /exec trước khi thêm mentor.gs vẫn an toàn. Chưa sẵn sàng thì 5 phút hỏi lại một lần (admin có nút Kiểm tra lại). */
@@ -57,8 +58,9 @@
     if (PROBE.u === u && (PROBE.st === 'ok' || PROBE.st === 'wait' || Date.now() - PROBE.at < 300000)) return;
     Object.assign(PROBE, { u, st: 'wait', at: Date.now() });
     /* Máy chủ không trả lời sau 12 giây (mạng chặn, Google chậm) thì coi như chưa nối, trang chạy như bản demo thay vì đứng ở màn chờ */
-    Promise.race([fetch(u + (u.includes('?') ? '&' : '?') + 'action=mentor_ping').then((r) => r.json()).then((j) => !!(j && j.ok && 'zoom' in j && 'key' in j)), new Promise((ok) => setTimeout(() => ok(false), 12000))]).catch(() => false)
-      .then((ok) => { if (PROBE.u !== u) return; PROBE.st = ok ? 'ok' : 'no'; PROBE.at = Date.now(); if (ok) { RS = {}; setTimeout(() => poll(true), 0); } subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); });
+    let oT = null;
+    Promise.race([fetch(u + (u.includes('?') ? '&' : '?') + 'action=mentor_ping').then((r) => r.json()).then((j) => { if (j && Array.isArray(j.openT)) oT = j.openT; return !!(j && j.ok && 'zoom' in j && 'key' in j); }), new Promise((ok) => setTimeout(() => ok(false), 12000))]).catch(() => false)
+      .then((ok) => { if (PROBE.u !== u) return; PROBE.st = ok ? 'ok' : 'no'; PROBE.at = Date.now(); if (ok) { RS = oT ? { openT: oT } : {}; setTimeout(() => poll(true), 0); } subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); });
   };
   const api = () => { const u = url(); if (!u) return ''; if (PROBE.u !== u || PROBE.st !== 'ok') { probe(); return ''; } return u; };
   /* Trạng thái máy chủ cho admin: '' chưa điền, 'wait' đang hỏi, 'no' máy chủ chưa có mã Hỏi Mentor, 'ok' đã nối */
@@ -232,7 +234,7 @@
   const finish = (d, e, why) => { e.status = 'done'; e.endAt = Date.now(); e.endWhy = why || ''; };
   /* Chạy luật theo thời gian: hết giờ gọi, hết giờ lượt, hết ca. auto: tự mời người kế tiếp khi phòng trống (mentor mẫu ở bản demo, hoặc cài đặt autoNext). */
   const tick = (d, auto) => {
-    const now = Date.now(), C = cfg(), T = turnMs(), callMs = Math.max(10, +C.callSecs || 60) * 1000, maxCalls = Math.max(1, +C.maxCalls || 2);
+    const now = Date.now(), C = cfg(), T = turnMs(), callMs = Math.max(10, +C.callSecs || 30) * 1000, maxCalls = Math.max(1, +C.maxCalls || 2);
     let ch = false;
     d.list.forEach((e) => {
       if (e.status === 'call' && now - e.callAt >= callMs) {
@@ -305,8 +307,15 @@
     const u = act === 'ping' ? url() : api(); if (!u) return Promise.resolve(null); /* ping dùng để kiểm tra nên gửi cả khi máy chủ chưa sẵn sàng */
     const body = new URLSearchParams(Object.assign({ action: 'mentor_' + act }, ADM ? Object.assign({ key: ls(AKEY) }, HB ? { live: HB, cid: cid(), by: myName() } : {}, HB && ZK.room === HB ? { zk: ZK.room, zin: ZK.ids.join(',') } : {}) : Object.assign({ uid: uid(), name: meName() }, HERE ? { here: HERE } : {})));
     Object.keys(p || {}).forEach((k) => { const v = p[k]; if (v != null) body.set(k, typeof v === 'object' ? JSON.stringify(v) : String(v)); });
+    /* Thứ tự trả lời (anh báo 17/12/2026: bấm Xong lượt, tạm nghỉ mà app lại báo học viên vào phòng): lượt hỏi trạng thái gửi TRƯỚC một thao tác
+       (xong lượt, mời, bỏ…) có thể về SAU, mang trạng thái cũ đè lên. Ghi số thứ tự từng lần gửi; trạng thái của lần gửi cũ hơn thao tác cuối thì bỏ qua */
+    const seq = ++SEQ.n, rd = /^(state|admin|ping|ticket|host|me|team|hold)$/.test(act);
+    if (!rd) SEQ.mut = seq;
     RS.busy = (RS.busy || 0) + 1;
     return fetch(u, { method: 'POST', body }).then((r) => r.json()).then((res) => {
+      /* Phản hồi cũ (gửi trước thao tác cuối, hoặc máy chủ đọc trước lần đã áp dụng): bỏ cả gói, không ghi trạng thái, phòng, tạm nghỉ; hỏi lại ngay */
+      if (res && res.state && (seq < SEQ.mut || (+res.now && +res.now < SEQ.now))) { RS.busy = Math.max(0, (RS.busy || 0) - 1); RS.lastPoll = Date.now(); RS.want = true; return res; }
+      if (res && res.state && +res.now) SEQ.now = +res.now;
       RS.busy--; RS.lastPoll = Date.now();
       if (res && 'zoom' in res && !res.state) RS.zoom = !!res.zoom;
       if (res && Array.isArray(res.ready)) RS.ready = res.ready;
@@ -319,7 +328,7 @@
       if (act === 'openin' && res && Array.isArray(res.live)) RS.live = res.live;
       if (res && res.state) apply(res);
       if (res && res.ok === false && res.error === 'key' && PORTAL && A.mq.onLocked) { HB = ''; try { A.mq.onLocked(); } catch (er) { /* bỏ qua */ } return res; } /* Cổng Mentor: tài khoản bị khóa hoặc đổi mã giữa ca, admin.js rời Zoom và đưa về màn đăng nhập */
-      if (res && res.ok === false) { RS.err = res.error; if (/\s/.test(res.error || '') && A.toast) A.toast(res.error); else if (res.error === 'late' && A.toast) A.toast(tx('lateNo', { next: nextTxt() })); else if (res.error === 'key' && A.toast && act !== 'state') A.toast('Sai mật khẩu Mentor. Nhập lại ở đầu trang Điều hành buổi'); } else RS.err = '';
+      if (res && res.ok === false) { RS.err = res.error; if (/\s/.test(res.error || '') && A.toast) A.toast(res.error, { long: true }); else if (res.error === 'late' && A.toast) A.toast(tx('lateNo', { next: nextTxt() }), { long: true }); else if (res.error === 'key' && A.toast && act !== 'state') A.toast('Sai mật khẩu Mentor. Nhập lại ở đầu trang Điều hành buổi'); } else RS.err = '';
       return res;
     }).catch(() => { RS.busy--; RS.net = false; RS.lastPoll = Date.now(); return null; });
   };
@@ -505,6 +514,18 @@
          của Zoom. Chỉ làm khi trạng thái cần đổi (người dùng tự bật, tắt giữa chừng thì app không giành lại cho tới lần đổi sau) */
       const camBtn = (el, on) => el.querySelector(on ? 'button[aria-label="Bắt đầu video"], button[aria-label="Start Video"]' : 'button[aria-label="Dừng video"], button[aria-label="Stop Video"]');
       const setAV = (c, el, on) => { try { Promise.resolve(c.mute(!on)).catch(() => {}); } catch (e) { /* bỏ qua */ } const b = camBtn(el, on); if (b) { try { b.click(); } catch (e) { /* bỏ qua */ } } };
+      /* Zoom tự bật ô gợi ý "Xem các ứng dụng đang truy cập nội dung cuộc họp của bạn" 10 giây khi vào phòng, đè lên trang (anh nhắc 17/12/2026).
+         SDK không có tùy chọn tắt: theo dõi ô gợi ý (role=tooltip) Zoom chèn vào trang, đúng câu đó thì ẩn. Các gợi ý khi rê chuột lên nút vẫn giữ */
+      let tipObs = null;
+      const TIP_RX = /ứng dụng đang truy cập nội dung|apps that are accessing your meeting content/i;
+      const tipCheck = (n) => { if (!n || n.nodeType !== 1) return; const L = n.getAttribute('role') === 'tooltip' ? [n] : n.querySelectorAll ? n.querySelectorAll('[role="tooltip"]') : []; L.forEach((t) => { if (TIP_RX.test(t.textContent || '')) t.style.setProperty('display', 'none', 'important'); }); };
+      /* Chỉ theo dõi 40 giây sau mỗi lần vào phòng (ô gợi ý tự bật lúc đó), quét thêm mỗi nửa giây phòng khi chữ được gắn sau */
+      let tipEnd = 0, tipT = 0;
+      const tipHide = () => {
+        tipEnd = Date.now() + 40000;
+        if (!tipObs && window.MutationObserver) { tipObs = new MutationObserver((M) => M.forEach((m) => m.addedNodes.forEach(tipCheck))); tipObs.observe(document.body, { childList: true, subtree: true }); }
+        if (!tipT) tipT = setInterval(() => { tipCheck(document.body); if (Date.now() > tipEnd) { clearInterval(tipT); tipT = 0; if (tipObs) { tipObs.disconnect(); tipObs = null; } } }, 500);
+      };
       const load = () => { patch(); if (window.ZoomMtgEmbedded) return Promise.resolve(); const v = ver(), b = 'https://source.zoom.us/' + v + '/lib/vendor/'; return ['react', 'react-dom', 'redux', 'redux-thunk', 'lodash', 'react-redux'].reduce((p, n) => p.then(() => js(b + n + '.min.js')), Promise.resolve()).then(() => js('https://source.zoom.us/zoom-meeting-embedded-' + v + '.min.js')); };
       return {
         demo: () => !api(),
@@ -539,6 +560,7 @@
           const pp = { popper: { disableDraggable: true, anchorElement: el, anchorReference: 'anchorEl', placement: 'bottom' } };
           const pop = { setting: pp, participants: pp, chat: pp, meeting: pp, invite: pp, callMe: pp, activeApps: pp };
           const vsz = (x) => ({ width: x, height: x < 480 ? Math.max(280, Math.round(x * 9 / 8)) : Math.round(x * 9 / 16) });
+          tipHide();
           await zc.init({ zoomAppRoot: el, language: 'vi-VN', patchJsMedia: true, leaveOnPageUnload: true, customize: { meetingInfo: [], /* ẩn bảng thông tin cuộc họp (số phòng, mật mã, link mời): không ai thấy để vào phòng ngoài app */ video: { isResizable: false, viewSizes: { default: vsz(w) }, defaultViewType: 'speaker' }, ...pop } });
           zc.on('connection-change', (p) => { if (p && p.state === 'Closed' && onEnd) onEnd(); });
           /* Khung đổi cỡ (kéo dãn sidebar, đổi cỡ cửa sổ): video Zoom co giãn theo */
@@ -718,7 +740,7 @@
     const e = mine(d), onPage = /^#\/hoi-mentor/.test(location.hash);
     if (e && e.status === 'call') {
       const key = e.id + ':' + e.calls, r = rooms().find((x) => x.id === e.room) || {};
-      const left = Math.max(0, Math.ceil(((+cfg().callSecs || 60) * 1000 - (Date.now() - e.callAt)) / 1000));
+      const left = Math.max(0, Math.ceil(((+cfg().callSecs || 30) * 1000 - (Date.now() - e.callAt)) / 1000));
       if (key !== lastCall) {
         lastCall = key; rang = 0;
         if (document.hidden && DEV.noti === 'ok') { try { const n = new Notification(tx('cbTitle'), { body: tx('cbSub', { room: roomLabel(r), s: left, n: e.calls, m: +cfg().maxCalls || 2 }), tag: 'itts-mq', requireInteraction: true }); n.onclick = () => { window.focus(); n.close(); location.hash = '#/hoi-mentor'; }; } catch (x) { /* bỏ qua */ } }

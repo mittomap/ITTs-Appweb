@@ -88,6 +88,8 @@ window.App = window.App || {};
     next: (s = 18) => svg('<path d="M9 18l6-6-6-6"/>', s),
     grid: (s = 20) => svg('<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/>', s),
     cart: (s = 18) => svg('<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 8H6.2"/>', s),
+    move: (s = 18) => svg('<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>', s),
+    resize: (s = 18) => svg('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>', s),
     timer: (s = 18) => svg('<circle cx="12" cy="14" r="8"/><path d="M12 10v4l2.5 2M9 2h6M12 2v4M19 7l1.5-1.5"/>', s),
     clock: (s = 18) => svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', s),
     ear: (s) => svg('<path d="M6 8.5a6 6 0 1 1 12 0c0 3.5-3 4.5-3 7.5a3 3 0 0 1-6 0"/><path d="M9 9a3 3 0 0 1 6 0"/>', s),
@@ -203,11 +205,21 @@ window.App = window.App || {};
     else A.toast('Tốc độ đọc: ' + T.label(v));
   }, true);
 
-  A.toast = (msg) => {
+  /* Thông báo nhỏ đáy màn (anh 17/12/2026: "xuất hiện và mất hơi nhanh"). Thời gian theo độ dài câu, tối thiểu DISPLAY.toastSecs giây (mặc định 4).
+     Thông báo quan trọng (o.long: sắp hết lượt, các phòng đã đủ Mentor, lỗi từ máy chủ…) ở lại DISPLAY.toastLongSecs giây (mặc định 10) và có nút đóng.
+     Rê chuột hoặc chạm vào thì dừng đếm, rời ra mới đếm lại */
+  A.toast = (msg, o) => {
+    o = o || {};
     document.querySelectorAll('.toast').forEach((t) => t.remove());
+    const D = A.DISPLAY || {}, base = Math.max(2, Math.min(30, Number(D.toastSecs) || 4)), lng = Math.max(base, Math.min(60, Number(D.toastLongSecs) || 10));
+    const ms = (o.long ? lng : Math.min(12, Math.max(base, String(msg || '').length * 0.06))) * 1000;
     const t = document.createElement('div');
-    t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+    t.className = 'toast' + (o.long ? ' long' : ''); t.setAttribute('role', o.long ? 'alert' : 'status');
+    const sp = document.createElement('span'); sp.textContent = msg; t.appendChild(sp);
+    if (o.long) { const x = document.createElement('button'); x.type = 'button'; x.className = 'toast-x'; x.setAttribute('aria-label', 'Đóng thông báo'); x.innerHTML = A.icon && A.icon.x ? A.icon.x(16) : '×'; x.onclick = () => t.remove(); t.appendChild(x); }
     document.body.appendChild(t);
-    setTimeout(() => t.remove(), 2600);
+    let tm = setTimeout(() => t.remove(), ms);
+    const stop = () => clearTimeout(tm), go = () => { clearTimeout(tm); tm = setTimeout(() => t.remove(), 2500); };
+    t.addEventListener('mouseenter', stop); t.addEventListener('mouseleave', go); t.addEventListener('touchstart', stop, { passive: true }); t.addEventListener('touchend', go);
   };
 })(window.App);

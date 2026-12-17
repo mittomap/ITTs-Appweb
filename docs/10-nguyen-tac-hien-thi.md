@@ -208,3 +208,10 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 - **Xưng hô:** nói với học viên luôn là "bạn". Các bé xưng "mình" hoặc tên bé, giọng vui (nha, nè) vì là lời nhân vật, nhưng vẫn không hứa chắc. Chữ học viên thấy ở Hỏi Mentor gọi người trực là **"Mentor"** (có thể là thầy hoặc cô); "Thầy/Cô" chỉ ở chỗ có cài đặt cách gọi từng Mentor (câu gọi ghi âm, tên hiển thị). Câu mẫu học viên tự viết gửi Mentor giữ giọng học viên ("em").
 - **Đợt 17/12 đã đổi (app):** Early bird `EARLY.title` "Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ" → "Giá ưu đãi trong {gio} giờ" (cả `content-data.js`); 7 dòng chữ phòng Mentor trong `MENTOR_ROOM` (`rPause`, `rEtaPause`, `tPauseM`, `backText` và mô tả ô) từ "Thầy" sang "Mentor"; câu bé Đào "Lần sau chắc chắn đúng" → "Làm lại lần nữa là nhớ". Phần lớn chữ app (tour, Sổ tay, trang học, thanh toán) đã đúng giọng, giữ nguyên.
 - **Khi audit:** tìm các cụm trên và "IELTS The Tutors" trong app, admin, Cổng Mentor, tour, Sổ tay, web; đọc riêng tiêu đề và câu đầu từng trang.
+
+## 20. Thời gian hiện thông báo (17/12/2026, anh: thông báo "xuất hiện và mất hơi nhanh")
+
+- Thông báo nhỏ đáy màn dùng `A.toast(msg)`; đủ lâu để đọc: tối thiểu `DISPLAY.toastSecs` giây, câu dài tự lâu hơn.
+- Thông báo người dùng phải hành động hoặc dễ lỡ (sắp hết lượt, hết phòng, lỗi máy chủ, hết giờ nhận lượt) dùng `A.toast(msg, { long: true })`: ở lâu hơn và có nút đóng.
+- Lúc đang tải dữ liệu quyết định giao diện (vd. danh sách vào không cần mã), chỉ hiện màn chờ; không hiện bản tạm rồi mới đổi (giao diện nhảy, người dùng tưởng sai cài đặt).
+
