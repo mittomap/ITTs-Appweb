@@ -242,69 +242,23 @@ window.App = window.App || {};
     else A.toast('Tốc độ đọc: ' + T.label(v));
   }, true);
 
-  /* Thông báo nổi dùng chung (app, admin, Cổng Mentor; docs/10 mục "Thông báo nổi").
-     A.toast(chữ, loại | { type, ms, sticky, long, key, action: { label, fn } })
-     type: 'ok' thành công · 'info' thông tin · 'warn' cần chú ý · 'err' lỗi. Không ghi type: chữ bắt đầu "Đã/Xong/Hoàn thành/Cảm ơn" là ok, còn lại info.
-     Thời gian: A.DISPLAY.toastSecs (tối thiểu, câu dài tự lâu hơn ~60ms/ký tự, tối đa 12 giây); long: true (quan trọng) dùng A.DISPLAY.toastLongSecs;
-     sticky: true ở tới khi bấm đóng. Rê chuột / chạm / chọn vào thông báo thì dừng đếm; Esc đóng cái mới nhất. key: thông báo cùng key thay chỗ nhau (không chồng 2 cái giống nhau).
-     Vị trí: góc trên phải (máy tính), trên cùng (điện thoại), luôn ngay dưới thanh trên cùng đang dính: không che thanh tab, nút chính cuối trang, bé nổi, video nổi góc dưới. Tối đa 3 cái (điện thoại 2), cái mới ở trên. */
-  const TST_IC = { ok: 'check', info: 'info', warn: 'alert', err: 'xCircle' };
-  const TST_RANK = { err: 3, warn: 2, info: 1, ok: 0 };
-  /* Đặt chồng thông báo ngay dưới thanh trên cùng đang dính (thanh đầu trang app / admin, thanh làm bài): không che nút quay lại, giỏ, đồng hồ làm bài */
-  const tstPlace = (h) => {
-    let y = 0;
-    document.querySelectorAll('.topbar,.qtr-top,.exam-bar').forEach((e) => { const r = e.getBoundingClientRect(); if (r.height && r.top <= 1 && r.bottom > y && r.bottom < innerHeight / 3) y = r.bottom; });
-    h.style.top = Math.round(y + 8) + 'px';
-  };
-  const tstHost = () => {
-    let h = document.querySelector('.toasts');
-    if (!h) {
-      h = document.createElement('div'); h.className = 'toasts'; document.body.appendChild(h);
-      /* Vùng đọc cố định cho trình đọc màn hình (vùng live phải có sẵn trước khi chữ đổi mới được đọc) */
-      ['polite', 'assertive'].forEach((k) => { const l = document.createElement('div'); l.id = 'toast-live-' + k; l.className = 'vh'; l.setAttribute('aria-live', k); l.setAttribute('role', k === 'polite' ? 'status' : 'alert'); document.body.appendChild(l); });
-      document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || document.querySelector('.dlg-back')) return; const t = h.firstElementChild; if (t && t._close) t._close(); });
-      addEventListener('scroll', () => tstPlace(h), { passive: true }); addEventListener('resize', () => tstPlace(h));
-    }
-    return h;
-  };
+  /* Thông báo nhỏ đáy màn (anh 17/12/2026: "xuất hiện và mất hơi nhanh"). Thời gian theo độ dài câu, tối thiểu DISPLAY.toastSecs giây (mặc định 4).
+     Thông báo quan trọng (o.long: sắp hết lượt, các phòng đã đủ Mentor, lỗi từ máy chủ…) ở lại DISPLAY.toastLongSecs giây (mặc định 10) và có nút đóng.
+     Rê chuột hoặc chạm vào thì dừng đếm, rời ra mới đếm lại */
   A.toast = (msg, o) => {
-    if (typeof o === 'string') o = { type: o };
-    o = o || {}; msg = String(msg == null ? '' : msg); if (!msg || !document.body) return null;
-    const D = A.DISPLAY || {}, UT = A.UI_TEXT || {};
-    const type = TST_IC[o.type] ? o.type : o.long ? 'warn' : /^(Đã|Xong|Hoàn thành|Cảm ơn)/.test(msg) ? 'ok' : 'info';
-    /* Mức giữ chỗ khi phải bỏ bớt: lỗi > cảnh báo > tin quan trọng > thường */
-    const rank = TST_RANK[type] + (o.sticky || o.long ? 0.5 : 0) + (type === 'err' || type === 'warn' ? 1 : 0);
-    const ms = o.sticky ? 0 : +o.ms || (o.long ? Math.min(60, Math.max(2, +D.toastLongSecs || 10)) * 1000 : Math.max(Math.min(30, Math.max(2, +D.toastSecs || 4)) * 1000, Math.min(12000, msg.length * 60)) * (type === 'err' ? 1.5 : 1));
-    const h = tstHost(), key = o.key || msg;
-    tstPlace(h);
-    [...h.children].forEach((x) => { if (x._key === key) x._close(true); });
+    o = o || {};
+    document.querySelectorAll('.toast').forEach((t) => t.remove());
+    const D = A.DISPLAY || {}, base = Math.max(2, Math.min(30, Number(D.toastSecs) || 4)), lng = Math.max(base, Math.min(60, Number(D.toastLongSecs) || 10));
+    const ms = (o.long ? lng : Math.min(12, Math.max(base, String(msg || '').length * 0.06))) * 1000;
     const t = document.createElement('div');
-    t.className = 'toast t-' + type;
-    const xl = UT.toastClose || 'Đóng thông báo';
-    t.innerHTML = '<span class="toast-ic" aria-hidden="true">' + A.icon[TST_IC[type]](16) + '</span><div class="toast-tx"></div>' + (o.action ? '<button type="button" class="toast-act"></button>' : '') + '<button type="button" class="toast-x" aria-label="' + A.esc(xl) + '" title="' + A.esc(xl) + '">' + A.icon.x(16) + '</button>';
-    t.querySelector('.toast-tx').textContent = msg;
-    if (o.action) { const b = t.querySelector('.toast-act'); b.textContent = o.action.label; b.onclick = () => { close(); try { o.action.fn(); } catch (e) { /* bỏ qua */ } }; }
-    let tm = 0, left = ms, at = 0, done = false;
-    const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const close = (now) => { if (done) return; done = true; clearTimeout(tm); if (now || calm) t.remove(); else { t.classList.add('out'); setTimeout(() => t.remove(), 180); } };
-    /* Đang chạy tour / chế độ chỉ vào (thông báo bị ẩn): chưa đếm, để người học thấy sau */
-    const run = () => { if (!ms || done) return; clearTimeout(tm); if (document.body.classList.contains('tour-on') || document.body.classList.contains('tpk-on')) { at = 0; tm = setTimeout(run, 1000); return; } at = Date.now(); tm = setTimeout(close, left); };
-    const hold = () => { if (!ms || !at) return; clearTimeout(tm); left = Math.max(1500, left - (Date.now() - at)); at = 0; };
-    t._key = key; t._rank = rank; t._close = close;
-    t.addEventListener('mouseenter', hold); t.addEventListener('mouseleave', run);
-    t.addEventListener('focusin', hold); t.addEventListener('focusout', run);
-    t.addEventListener('touchstart', hold, { passive: true }); t.addEventListener('touchend', () => setTimeout(run, 1200), { passive: true });
-    t.querySelector('.toast-x').onclick = () => close();
-    h.insertBefore(t, h.firstChild);
-    /* Tối đa 3 cái (điện thoại 2): bỏ cái hạng thấp nhất, cùng hạng thì cái cũ nhất */
-    const cap = window.matchMedia && matchMedia('(max-width:759px)').matches ? 2 : 3;
-    const all = [...h.children].filter((x) => !x.classList.contains('out'));
-    while (all.length > cap) { let k = all.length - 1; all.forEach((x, i) => { if (x._rank < all[k]._rank) k = i; }); all.splice(k, 1)[0]._close(true); }
-    const live = document.getElementById('toast-live-' + (type === 'err' || type === 'warn' ? 'assertive' : 'polite'));
-    if (live) { live.textContent = ''; setTimeout(() => { live.textContent = msg; }, 60); }
-    run();
-    return { el: t, close };
+    t.className = 'toast' + (o.long ? ' long' : ''); t.setAttribute('role', o.long ? 'alert' : 'status');
+    const sp = document.createElement('span'); sp.textContent = msg; t.appendChild(sp);
+    if (o.long) { const x = document.createElement('button'); x.type = 'button'; x.className = 'toast-x'; x.setAttribute('aria-label', 'Đóng thông báo'); x.innerHTML = A.icon && A.icon.x ? A.icon.x(16) : '×'; x.onclick = () => t.remove(); t.appendChild(x); }
+    document.body.appendChild(t);
+    let tm = setTimeout(() => t.remove(), ms);
+    const stop = () => clearTimeout(tm), go = () => { clearTimeout(tm); tm = setTimeout(() => t.remove(), 2500); };
+    t.addEventListener('mouseenter', stop); t.addEventListener('mouseleave', go); t.addEventListener('touchstart', stop, { passive: true }); t.addEventListener('touchend', go);
   };
-  /* Đóng thông báo theo key (vd. hết lượt thì đóng cảnh báo "sắp hết lượt") */
-  A.toastClose = (key) => { const h = document.querySelector('.toasts'); if (h) [...h.children].forEach((x) => { if (x._key === key && x._close) x._close(); }); };
+  /* Tạm trả về thông báo cũ (17/12/2026, anh báo không vào phòng được sau bản thông báo mới); giữ A.toastClose để chỗ gọi mới không lỗi */
+  A.toastClose = () => {};
 })(window.App);
