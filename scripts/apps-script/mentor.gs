@@ -372,7 +372,9 @@ function mqHandle(p) {
   /* Ca trực: mỗi phòng một Mentor. Nhịp của trang Điều hành chỉ gia hạn phòng do chính máy đó đang trực */
   var cid = String(p.cid || '').slice(0, 40), by = String(p.by || '').slice(0, 60).trim() || 'Mentor';
   var mine = function (id) { var v = S.live[id]; return v && typeof v === 'object' && v.cid === cid; };
-  if (admin && p.live && cid) String(p.live).split(',').forEach(function (id) { if (/^\w{1,20}$/.test(id) && canRoom(id) && (mine(id) || !mqLiveOn(id, Date.now()))) S.live[id] = { at: Date.now(), by: mine(id) ? S.live[id].by : by, cid: cid, tid: tid, op: who && who.open ? 1 : 0, zk: mine(id) ? S.live[id].zk || 0 : 0, pause: mine(id) ? +S.live[id].pause || 0 : 0 }; });
+  /* Máy vừa Kết thúc ca (S.off[cid]): nhịp "live" của lần hỏi gửi trước lệnh tắt tới sau không được bật lại phòng trong 2 phút (anh 17/12/2026: kết thúc ca rồi F5 lại vào trực); chỉ lệnh Vào trực (live on=1) mới bật lại */
+  S.off = S.off || {}; Object.keys(S.off).forEach(function (k) { if (Date.now() - S.off[k] > 120000) delete S.off[k]; });
+  if (admin && p.live && cid && !S.off[cid]) String(p.live).split(',').forEach(function (id) { if (/^\w{1,20}$/.test(id) && canRoom(id) && (mine(id) || !mqLiveOn(id, Date.now()))) S.live[id] = { at: Date.now(), by: mine(id) ? S.live[id].by : by, cid: cid, tid: tid, op: who && who.open ? 1 : 0, zk: mine(id) ? S.live[id].zk || 0 : 0, pause: mine(id) ? +S.live[id].pause || 0 : 0 }; });
   /* Có mặt trong phòng: trang thầy báo đang mở Zoom nhúng (zk = phòng) và những lượt thấy trong Zoom (zin); trang học viên báo đang ở phòng (here: 1 Zoom trong trang, 2 app Zoom) */
   if (admin && cid && /^\w{1,20}$/.test(String(p.zk || '')) && mine(String(p.zk))) { S.live[p.zk].zk = Date.now(); String(p.zin || '').split(',').forEach(function (id) { var z = S.list.filter(function (e) { return e.id === id && e.room === p.zk; })[0]; if (z) z.zSeen = Date.now(); }); }
   if (!admin && owner && p.here) S.list.forEach(function (e) { if (e.owner === owner && (e.status === 'in' || e.status === 'call')) { e.sSeen = Date.now(); e.sWin = p.here === '2' ? 120000 : MQ_SEEN_MS; } });
@@ -390,13 +392,13 @@ function mqHandle(p) {
     }
     if (lid === '-') { /* đã báo các phòng đều có Mentor */ }
     else if (!/^\w{1,20}$/.test(lid) || !cid) res = { ok: false, error: 'room' };
-    else if (p.on === '1') { if (mqLiveOn(lid, Date.now()) && !mine(lid)) res = { ok: false, error: 'Phòng này đang có ' + (S.live[lid].by || 'Mentor khác') + ' trực. Bạn chọn phòng còn lại nhé.' }; else {
+    else if (p.on === '1') { if (cid) delete S.off[cid]; if (mqLiveOn(lid, Date.now()) && !mine(lid)) res = { ok: false, error: 'Phòng này đang có ' + (S.live[lid].by || 'Mentor khác') + ' trực. Bạn chọn phòng còn lại nhé.' }; else {
       /* Quản trị mở ca mà không ghi tên riêng: lấy tên Mentor được phân phòng này để học viên thấy đúng thầy đang trực */
       var lby = by; if (who && who.admin && /^mentor$/i.test(lby)) { var tm = mqTeam().filter(function (m) { return m.on !== false && (m.rooms || []).indexOf(lid) >= 0; }); if (tm.length === 1) lby = tm[0].name; }
       S.live[lid] = { at: Date.now(), by: lby, cid: cid, tid: tid, op: who && who.open ? 1 : 0, zk: mine(lid) ? S.live[lid].zk || 0 : 0, pause: mine(lid) ? +S.live[lid].pause || 0 : 0 };
     } }
     /* Kết thúc ca (thầy) hoặc Kết thúc phòng (quản trị): học viên trong phòng về lại đầu hàng chờ, giữ thời gian đã dùng */
-    else if (mine(lid) || (p.force === '1' && who.admin)) { delete S.live[lid]; S.list.forEach(function (e) { if (e.room === lid && (e.status === 'call' || e.status === 'in')) mqBack(e, ch); }); }
+    else if (mine(lid) || (p.force === '1' && who.admin)) { if (mine(lid) && cid) S.off[cid] = Date.now(); delete S.live[lid]; S.list.forEach(function (e) { if (e.room === lid && (e.status === 'call' || e.status === 'in')) mqBack(e, ch); }); }
     else res = { ok: false, error: 'Phòng này không do máy bạn trực.' };
   }
   /* Tạm nghỉ (trước đây Ngưng nhận học viên): phòng không mời người mới trong breakSecs giây, lượt đang diễn ra vẫn tiếp tục. Hết giờ hoặc bấm Nhận lại ngay thì tự mời người kế tiếp */

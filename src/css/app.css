@@ -1268,7 +1268,7 @@ button.ses-h:hover{background:var(--soft2)}
 .sh-best svg{fill:currentColor;flex:none}
 .sh-seg{display:inline-flex;align-self:flex-start;gap:4px;padding:3px;border-radius:999px;border:1px solid var(--line2);background:var(--card)}
 .sh-seg button{padding:6px 14px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer}
-.sh-seg button[aria-checked=true]{background:var(--redT);color:var(--redI)}
+.sh-seg button[aria-checked=true],.sh-seg button[role=tab][aria-selected=true]{background:var(--redT);color:var(--redI)}
 .sh-opt.hero{padding:16px 14px;background:linear-gradient(135deg,var(--redT),var(--card))}
 .sh-opt.hero .sh-tx b{font-size:17px}
 .sh-opt.hero .sh-price{font-size:18px}
@@ -2772,6 +2772,16 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-z-note{font-size:12.5px;color:#A3A9B6;text-align:center}
 /* Phòng Zoom thật (Zoom Meeting SDK nhúng trong trang) */
 .mq-zslot{min-height:360px;border-radius:12px;overflow:hidden;background:#23252D}
+.mq-zgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;align-items:stretch} /* phòng Mentor: video trái, cột công cụ phải (anh duyệt phác thảo 17/12/2026) */
+.mq-zmain{min-width:0;display:flex;flex-direction:column;gap:10px}
+.mq-tools{background:var(--card,#fff);color:var(--ink);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:12px;min-width:0;max-height:640px;overflow:auto}
+.mq-tl-seg{align-self:stretch}.mq-tl-seg button{flex:1;white-space:nowrap;padding:6px 8px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.mq-tl-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+.mq-tl-body{display:flex;flex-direction:column;gap:10px;font-size:15px;min-width:0;overflow-wrap:anywhere}.mq-tl-body p{margin:0}
+.mq-tl-body .tag{align-self:flex-start}
+.mq-tl-note{width:100%;box-sizing:border-box;min-height:140px;resize:vertical;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;background:var(--card);color:var(--ink)}
+.mq-tl-saved{min-height:1em}
+@media (max-width:1080px){.mq-zgrid{grid-template-columns:1fr}.mq-tools{max-height:none}}
 .mq-snd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%;padding:10px 12px;margin:0 0 10px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:14px;line-height:1.45} /* dải Bật tiếng trên khung Zoom (iPhone, máy chưa kết nối âm thanh) */
 .mq-snd-ic{display:inline-flex;flex:none}
 .mq-snd-tx{flex:1;min-width:180px}

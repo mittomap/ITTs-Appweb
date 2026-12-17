@@ -337,3 +337,10 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - **Khung nổi không được che nội dung cuối trang:** chừa chỗ dưới vùng nội dung bằng đúng chiều cao khung; không đệm vào `body` (menu dính theo khung trang sẽ hụt).
 - **Số đỏ trên menu:** đếm từ CÙNG nguồn dữ liệu với trang nó dẫn tới (không đọc bản lưu thử trên máy), tự cập nhật ở mọi trang, rê chuột thấy số đó gồm những gì. Một số gộp hai loại thì chú thích phải tách từng loại.
 
+
+## 30. Nội dung mới không giành chỗ của người dùng; thứ tự cột theo việc đang diễn ra (17/12/2026, anh: "chỗ hôm nay phải là phòng chờ…", duyệt cột công cụ trong phòng)
+
+- Khi có nội dung mới (tài liệu Mentor gửi, tin nhắn…) mà người dùng đang gõ hoặc đang xem thẻ khác: chỉ chấm báo, không tự chuyển thẻ, không gỡ ô đang gõ. Chỉ tự chuyển khi người dùng không thao tác gì.
+- Thông báo đã hiện ngay trong vùng đang nhìn (cột công cụ trong phòng) thì không bật thêm thông báo nổi dẫn ra khỏi trang; vùng đó không hiện (F5, lỗi) thì phải báo bằng thông báo nổi.
+- Cột bên phải ưu tiên việc đang diễn ra: đang có lượt hoặc người chờ thì là Hàng chờ (người đang gặp đứng đầu), hết người mới là Hôm nay. Không hiện số "0" cạnh một danh sách đang có dòng.
+- Tự đóng một thứ người dùng không mở (phòng tự mở) thì báo một dòng vì sao, và nói khi nào nó tự mở lại.

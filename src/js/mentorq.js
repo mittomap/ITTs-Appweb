@@ -855,10 +855,12 @@
     }
     /* Mentor vừa gửi lời dặn hoặc tài liệu: báo một lần (lần đầu chỉ ghi mốc, không báo việc cũ) */
     try {
-      if (A.mhwSync) A.mhwSync(d.list.concat(d.hist).filter((x) => x.me && x.hw && x.hw.t), (h, x) => A.toast(tx('hwNew', { who: x.noteBy || 'Mentor', dang: ((A.QTYPES || {})[h.t] || {}).name || '' }), { type: 'info', long: true, action: { label: tx('tSee'), fn: () => { location.hash = A.url.practice(); } } }));
+      /* Đang trong phòng: tài liệu, bài luyện hiện ngay ở cột công cụ cạnh video, không bật thông báo có nút dẫn ra khỏi trang phòng */
+      const inRm = (() => { const m0 = mine(d); return !!(m0 && m0.status === 'in' && document.querySelector('.mq-tools')); })(); /* chỉ khi cột công cụ đang hiện; F5, Zoom lỗi thì vẫn báo */
+      if (A.mhwSync) A.mhwSync(d.list.concat(d.hist).filter((x) => x.me && x.hw && x.hw.t), (h, x) => inRm ? null : A.toast(tx('hwNew', { who: x.noteBy || 'Mentor', dang: ((A.QTYPES || {})[h.t] || {}).name || '' }), { type: 'info', long: true, action: { label: tx('tSee'), fn: () => { location.hash = A.url.practice(); } } }));
       const got = d.list.concat(d.hist).filter((x) => x.me && x.noteAt && (x.tip || (x.docs || []).length)), top = got.reduce((m, x) => (x.noteAt > m.noteAt ? x : m), { noteAt: 0 });
       const seen = +localStorage.getItem('itts-mq-tipseen') || 0;
-      if (top.noteAt > seen) { localStorage.setItem('itts-mq-tipseen', top.noteAt); if (seen) A.toast(tx('tipNew', { who: top.noteBy || 'Mentor' }), { type: 'info', long: true, action: { label: tx('tSee'), fn: () => { location.hash = A.url.mentor(); } } }); }
+      if (top.noteAt > seen) { localStorage.setItem('itts-mq-tipseen', top.noteAt); if (seen && !inRm) A.toast(tx('tipNew', { who: top.noteBy || 'Mentor' }), { type: 'info', long: true, action: { label: tx('tSee'), fn: () => { location.hash = A.url.mentor(); } } }); }
       else if (!seen) localStorage.setItem('itts-mq-tipseen', 1);
     } catch (x) { /* bỏ qua */ }
     if (onPage && autoGo) { const b = document.querySelector('[data-mqa="enter"]'); if (b) { autoGo = false; b.click(); } else if (!e || e.status !== 'call') autoGo = false; }

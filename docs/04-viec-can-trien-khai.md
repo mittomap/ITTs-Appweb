@@ -189,6 +189,9 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 
 ## Đợt 5 hàng chờ Mentor: việc trước khi chạy thật (17/12/2026)
 
+- Chưa làm, góp ý của chuyên gia vận hành (để sau): hỏi xác nhận khi học viên bấm "Rời phòng, xong lượt"; cho người bị gián đoạn lượt lên đầu hàng khi xếp lại; ghi chú riêng chỉ lưu trên máy (đổi máy là không thấy), cân nhắc lưu lên máy chủ; `S.off` đang tính theo máy Mentor, một máy trực nhiều phòng mà kết thúc một phòng thì các phòng kia tạm không được gia hạn 2 phút (an toàn vì hạn trực 10 phút); mất CacheService thì `S.off` mất theo.
+- Phát hiện vắng nhanh hơn khi Mentor đang thấy Zoom, dải "Mất kết nối, lượt vẫn giữ… Đang vào lại" cho học viên, hai tab cùng mở phòng: phối hợp với thread Thông báo phần Mentor.
+
 - Tài khoản demo theo máy (`A.demoWho`, `RULES.demoNames`, `itts-demo-who`) chỉ dành cho bản demo: khi tắt Tài khoản mẫu thì không dùng tới, nhưng trước khi chạy thật nên xóa danh sách tên mẫu và nhánh `A.demoWho` trong `src/js/demo.js`, `src/js/views/checkout.js`.
 - Khung video nổi kéo góc, cạnh và chụm hai ngón: đã kiểm bằng Zoom giả (Playwright). Cần thử lại trên Zoom thật (máy tính và điện thoại thật), nhất là chụm hai ngón trên iPhone khi Zoom đang có người bật camera.
 - Cập nhật `scripts/apps-script/mentor.gs` lên Apps Script thật (cờ `lost` khi đóng lượt lúc học viên vắng, nhịp cộng 4 giây khi Mentor thấy Zoom). Chưa cập nhật thì app vẫn chạy, chỉ không có popup "Lượt của bạn đã gặp sự cố". Bản demo chạy không máy chủ cũng không có cờ `lost` (nếu cần thử trên demo thì thêm vào `tick` của `mentorq.js`).

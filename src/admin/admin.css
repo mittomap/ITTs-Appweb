@@ -715,6 +715,7 @@ html.mq-dk-drag .mq-dk-top{cursor:grabbing!important}
 /* Thẻ Hàng chờ ở cột phải (17/12/2026): dòng chỉ để đọc, không bấm */
 .mqs-wrow{cursor:default}.mqs-wrow:hover{background:none}
 .mqs-wq .mqs-today{max-height:min(40vh,340px)}
+p.qtr-mute.mqs-wq-0{font-size:13px;margin:8px 4px 0}
 
 /* Học viên vắng quá 30 giây, lượt còn giữ (anh 17/12/2026): khối vàng nhạt ngay tại thanh lượt, hàng riêng dưới nút, một chỗ báo duy nhất. Chờ thêm: thu gọn, nền xám */
 .mqs-gone{order:10;flex:1 1 100%;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--ambT);color:var(--ink)}
