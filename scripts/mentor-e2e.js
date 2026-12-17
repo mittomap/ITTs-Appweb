@@ -139,9 +139,10 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
   await sleep(4000); { const c = await clockPair(L); check(c.d <= 3, 'Sau F5 học viên: đồng hồ hai bên lệch ≤ 3 giây', `Mentor ${c.a.clock} · học viên ${c.s.turn}`); }
 
   /* 3c. Mentor F5 khi cả hai trong phòng: về lại "trong phòng", không báo vắng */
-  await P.reload(); let saw3c = false;
+  const t3c = Date.now(); await P.reload(); let saw3c = false;
   const r3c = await until(async () => { await zOpen(); const a = await M(P); if (a.gone) saw3c = true; return inRoom(a) ? a : null; }, 30000, 1000);
-  { const e = srvCur(); check(e && !e.zMiss && Date.now() - e.zSeen < 4000, 'Mentor F5: Zoom của Mentor thấy lại học viên, báo máy chủ (zSeen mới)', JSON.stringify(e && { zMiss: e.zMiss, zSeenAge: Date.now() - e.zSeen })); }
+  /* zSeen phải được Mentor (sau F5) báo mới, tức mốc sau lúc tải lại; chờ tới 15 giây cho máy CI chậm (máy chủ coi vắng sau 40 giây) */
+  { const e = await until(async () => { const x = srvCur(); return x && !x.zMiss && +x.zSeen > t3c ? x : null; }, 15000, 500) || srvCur(); check(e && !e.zMiss && +e.zSeen > t3c, 'Mentor F5: Zoom của Mentor thấy lại học viên, báo máy chủ (zSeen mới)', JSON.stringify(e && { zMiss: e.zMiss, zSeenSauF5: e.zSeen - t3c })); }
   check(!!r3c && !saw3c, 'Mentor F5 khi cả hai trong phòng: về "trong phòng", không báo vắng', r3c ? r3c.bar.replace(/\n/g, ' ') : JSON.stringify(await M(P)));
   await sleep(4000); { const c = await clockPair(L); check(c.d <= 3, 'Sau F5 Mentor: đồng hồ hai bên lệch ≤ 3 giây', `Mentor ${c.a.clock} · học viên ${c.s.turn}`); }
 
