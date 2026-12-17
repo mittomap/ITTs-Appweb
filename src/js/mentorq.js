@@ -283,8 +283,19 @@
 
   /* Đọc hàng chờ đã chạy luật (mỗi lần vẽ, mỗi giây) */
   const read = (auto) => {
-    if (api()) return RS.state || (RS.state = rload());
+    if (api()) { const d = RS.state || (RS.state = rload()); optTick(d); return d; }
     const d = load(); const a = seed(d), b = tick(d, auto == null ? isDemo() : auto); if (a || b || d.fresh) { delete d.fresh; save(d); } return d;
+  };
+  /* Hết giờ bấm Vào phòng (anh báo 17/12/2026: đồng hồ về 0 rồi đứng im, chuông còn kêu thêm một lúc): máy chủ chỉ chuyển lần gọi khi có lượt hỏi kế tiếp,
+     Apps Script trả lời mất vài giây. Trang tự chuyển ngay theo đúng luật của máy chủ (lần gọi kế tiếp, hoặc hết lần gọi thì lượt chuyển cho người sau)
+     và hỏi máy chủ ngay; bản máy chủ trả về thay vào như thường. Giờ gọi đã quy về đồng hồ máy này (apply, RS.skew) nên hai bên khớp nhau */
+  const optTick = (d) => {
+    const now = Date.now(), C = cfg(), callMs = Math.max(10, +C.callSecs || 30) * 1000, maxCalls = Math.max(1, +C.maxCalls || 2);
+    (d.list || []).forEach((e) => {
+      if (e.status !== 'call' || !e.callAt || now - e.callAt < callMs) return;
+      if ((e.calls || 1) >= maxCalls) { e.status = 'skip'; e.endAt = now; e.endWhy = 'nocall'; } else { e.calls = (e.calls || 1) + 1; e.callAt = now; }
+      e._opt = 1; RS.want = true; setTimeout(() => poll(true), 0);
+    });
   };
   /* Có máy chủ: đổi ngay trên bản đang có (để màn hình phản hồi tức thì), rồi gửi lên máy chủ; máy chủ trả bản chuẩn thay vào */
   const mut = (fn) => { const d = read(); const r = fn(d); if (!api()) save(d); return r; };
@@ -298,7 +309,8 @@
   const adapt = (st) => ({ day: st.day || today(), seq: 0, list: st.list || [], asks: st.asks || [], hist: st.hist || [], cred: st.cred || [] });
   const subs = [];
   const apply = (res) => {
-    { const rx = Date.now(); ((res.state || {}).list || []).forEach((e) => { e._rx = rx; }); }
+    /* Giờ máy chủ (res.now) khác giờ máy này: quy giờ gọi về đồng hồ máy này để đồng hồ đếm ngược khớp hạn của máy chủ */
+    { const rx = Date.now(); if (res.now && res._t0) RS.skew = res.now - (res._t0 + rx) / 2; const sk = RS.skew || 0; ((res.state || {}).list || []).forEach((e) => { e._rx = rx; if (e.callAt && sk) e.callAt -= sk; }); }
     RS.state = adapt(res.state); if (res.rooms) RS.rooms = res.rooms; if ('zoomReady' in res) RS.zoom = res.zoomReady; if (Array.isArray(res.ready)) RS.ready = res.ready; RS.open = res.open; RS.at = Date.now(); RS.net = true;
     if (!ADM) ls(RKEY, JSON.stringify(Object.assign({ api: api(), rooms: RS.rooms, ready: RS.ready }, RS.state)));
     subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } });
@@ -314,7 +326,9 @@
     RS.busy = (RS.busy || 0) + 1;
     /* Mạng treo: bỏ sau 20 giây (trả null như mất mạng) để nút đang xoay mở khóa và chỗ gọi báo chưa gửi được */
     const ac = window.AbortController ? new AbortController() : null, acT = ac ? setTimeout(() => ac.abort(), 20000) : 0;
+    const t0 = Date.now();
     const pr = fetch(u, { method: 'POST', body, signal: ac ? ac.signal : undefined }).then((r) => r.json()).then((res) => {
+      if (res && typeof res === 'object') Object.defineProperty(res, '_t0', { value: t0, enumerable: false });
       /* Phản hồi cũ (gửi trước thao tác cuối): bỏ cả gói, không ghi trạng thái, phòng, tạm nghỉ; hỏi lại ngay */
       if (res && res.state && seq < SEQ.mut) { RS.busy = Math.max(0, (RS.busy || 0) - 1); RS.lastPoll = Date.now(); RS.want = true; return res; }
       RS.busy--; RS.lastPoll = Date.now();
@@ -398,6 +412,8 @@
        trừ 1 buổi; các lượt sau cùng ngày không trừ nữa. Mỗi lượt tối đa turnMins phút, hỏi tiếp thì xếp hàng lại. Hết ngày là hết buổi.
        Trung tâm cộng bù ở admin khi có sai sót (credit). st.mentor.day: ngày đã trừ buổi gần nhất. */
     /* Học viên đang ở phòng chờ Zoom: giữ lượt mời (máy chủ không tính là lỡ lượt) */
+    /* Lý do bỏ lượt, cùng một chữ ở Hôm nay, lịch sử học viên, Học viên đã gặp (anh 17/12/2026: "bỏ lượt sau 2 lần gọi") */
+    skipTx: (e) => (e && e.endWhy === 'nocall' ? tx('skipNoCall', { n: e.calls || +cfg().maxCalls || 2 }) : tx('skipMentor')),
     hold: (id) => (api() ? send('hold', { id }) : Promise.resolve()),
     enter: (id) => {
       let used = false;
@@ -728,10 +744,13 @@
   /* File ghi âm (giọng người đọc tự nhiên, 16/12/2026) thay cho giọng máy đọc chữ: tới lượt phát câu báo một lần
      (mặc định assets/mentor/toi-luot.mp3, admin › Cài đặt Mentor đổi được: turnSound), các lần nhắc sau chỉ phát tiếng chuông */
   const CHIME = 'assets/mentor/chuong.mp3', CLIP = {};
+  const PLAYING = [];
   const clip = (url) => { const C = ac(); if (!C) return; if (!CLIP[url]) CLIP[url] = fetch(url).then((r) => { if (!r.ok) throw new Error('http'); return r.arrayBuffer(); }).then((a) => new Promise((ok, no) => C.decodeAudioData(a, ok, no))).catch((e) => { delete CLIP[url]; throw e; });
-    CLIP[url].then((b) => { const s = C.createBufferSource(); s.buffer = b; s.connect(C.destination); s.start(); }).catch(() => { /* không có âm thanh */ }); };
+    CLIP[url].then((b) => { const s = C.createBufferSource(); s.buffer = b; s.connect(C.destination); s.start(); PLAYING.push(s); s.onended = () => { const i = PLAYING.indexOf(s); if (i >= 0) PLAYING.splice(i, 1); }; }).catch(() => { /* không có âm thanh */ }); };
   /* Lần gọi cuối (học viên chưa bấm Vào phòng ở lần trước): câu riêng "Gọi lần cuối…" (lastSound) */
   const turnUrl = (last) => String(cfg()[last ? 'lastSound' : 'turnSound'] || '').trim() || ('assets/mentor/' + (last ? 'goi-cuoi' : 'toi-luot') + (cfg().hvVoice === 'nam' ? '-nam' : '') + '.mp3'); /* hvVoice: giọng gọi học viên (nữ / nam), admin › Cài đặt Mentor */
+  /* Tắt ngay tiếng đang phát (lượt vừa chuyển cho người sau, học viên đã bấm Vào phòng) */
+  const stopRing = () => { PLAYING.splice(0).forEach((x) => { try { x.stop(); } catch (e) { /* bỏ qua */ } }); };
   const ring = (first, last) => {
     clip(first && cfg().speak !== false ? turnUrl(last) : CHIME);
     try { navigator.vibrate && navigator.vibrate([400, 150, 400, 150, 400]); } catch (e) { /* bỏ qua */ }
@@ -739,7 +758,7 @@
   let bar = null, pop = null, lastCall = '', hid = '', rang = 0, base = '', flip = 0, autoGo = false, noti = null, eng = '';
   /* Học viên đã bấm Vào phòng (đang mở Zoom) thì thôi mọi lời nhắc đến lượt: hộp báo, chuông, nháy tab, thanh báo, thông báo máy,
      kể cả khi Mentor gọi lại lần sau trong lúc Zoom còn đang nối (anh yêu cầu 17/12/2026). Lỗi vào phòng thì trang Hỏi Mentor gọi engage('') để nhắc lại */
-  const engage = (id) => { eng = id || ''; if (eng) { closePop(); unflash(); if (bar) { bar.remove(); bar = null; } closeNoti(); } };
+  const engage = (id) => { eng = id || ''; if (eng) { stopRing(); closePop(); unflash(); if (bar) { bar.remove(); bar = null; } closeNoti(); } };
   const closeNoti = () => { if (noti) { try { noti.close(); } catch (x) { /* bỏ qua */ } noti = null; } };
   const unflash = () => { if (base) { document.title = base; base = ''; } };
   const closePop = () => { if (pop) { pop.remove(); pop = null; } };
@@ -781,7 +800,13 @@
         bar.innerHTML = `<span class="mq-cb-ic">${A.icon.bell(20)}</span><span class="mq-cb-tx"><b>${A.esc(tx('cbTitle'))}</b><small>${A.esc(tx('cbSub', { room: roomLabel(r), s: left, n: e.calls, m: +cfg().maxCalls || 2 }))}</small></span><button class="btn btn-sm b-r" data-mqal="go">${A.esc(tx('cbBtn'))}</button>`;
       } else if (bar) { bar.remove(); bar = null; }
       }
-    } else { closePop(); unflash(); closeNoti(); if (bar) { bar.remove(); bar = null; } if (!e || e.status !== 'in') eng = ''; }
+    } else {
+      closePop(); unflash(); closeNoti(); if (bar) { bar.remove(); bar = null; } if (!e || e.status !== 'in') eng = '';
+      /* Hết lần gọi mà chưa vào: tắt chuông, đóng hộp báo ngay và báo rõ lượt đã chuyển cho người kế tiếp (một lần cho mỗi lượt) */
+      const lm = lastMine(d), lk = lastCall.split(':')[0];
+      if (lk && lm && lm.id === lk && lm.status === 'skip' && lm.endWhy === 'nocall') { stopRing(); if (!onPage && A.toast) A.toast(tx('nNoCall', { n: +cfg().maxCalls || 2 }), { type: 'warn', long: true, key: 'mq-nocall' }); /* ở trang Hỏi Mentor đã có dòng báo ngay trong trang */ }
+      if (lk && (!lm || lm.id !== lk || lm.status !== 'call')) lastCall = '';
+    }
     /* Mentor vừa gửi lời dặn hoặc tài liệu: báo một lần (lần đầu chỉ ghi mốc, không báo việc cũ) */
     try {
       if (A.mhwSync) A.mhwSync(d.list.concat(d.hist).filter((x) => x.me && x.hw && x.hw.t), (h, x) => A.toast(tx('hwNew', { who: x.noteBy || 'Mentor', dang: ((A.QTYPES || {})[h.t] || {}).name || '' }), { type: 'info', long: true, action: { label: tx('tSee'), fn: () => { location.hash = A.url.practice(); } } }));
@@ -793,7 +818,7 @@
     if (onPage && autoGo) { const b = document.querySelector('[data-mqa="enter"]'); if (b) { autoGo = false; b.click(); } else if (!e || e.status !== 'call') autoGo = false; }
     if (onPage && A.curView && A.curView() && A.curView().tickMq) A.curView().tickMq(d);
   };
-  Object.assign(A.mq, { ring, engage });
+  Object.assign(A.mq, { ring, engage, stopRing });
   setInterval(loop, 1000);
   addEventListener('storage', (ev) => { if (ev.key === KEY) loop(); });
   subs.push(loop);

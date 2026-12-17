@@ -409,6 +409,8 @@
     ['bMore', 'Lịch sử: nút hỏi thêm', 'Hỏi thêm'],
     ['hMet', 'Lịch sử: nhãn đã gặp', 'Đã gặp Mentor'],
     ['hMissed', 'Lịch sử: nhãn lỡ lượt', 'Lỡ lượt'],
+    ['skipNoCall', 'Lượt bị bỏ vì gọi đủ số lần mà học viên chưa vào ({n} = số lần gọi), hiện ở Hôm nay, lịch sử', 'Bỏ lượt sau {n} lần gọi'],
+    ['skipMentor', 'Lượt bị Mentor bỏ (bấm Bỏ lượt), hiện ở Hôm nay, lịch sử', 'Mentor bỏ lượt'],
     ['hUsed', 'Lịch sử: nhãn trừ buổi', 'Trừ 1 buổi'],
     ['hCred', 'Lịch sử: cộng bù · {n}', 'Cộng bù {n} buổi Mentor'],
     ['thEdited', 'Chuỗi câu hỏi: đã sửa · {time}', 'Đã sửa lúc {time}'],
