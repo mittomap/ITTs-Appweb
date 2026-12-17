@@ -209,7 +209,19 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 - **Đợt 17/12 đã đổi (app):** Early bird `EARLY.title` "Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ" → "Giá ưu đãi trong {gio} giờ" (cả `content-data.js`); 7 dòng chữ phòng Mentor trong `MENTOR_ROOM` (`rPause`, `rEtaPause`, `tPauseM`, `backText` và mô tả ô) từ "Thầy" sang "Mentor"; câu bé Đào "Lần sau chắc chắn đúng" → "Làm lại lần nữa là nhớ". Phần lớn chữ app (tour, Sổ tay, trang học, thanh toán) đã đúng giọng, giữ nguyên.
 - **Khi audit:** tìm các cụm trên và "IELTS The Tutors" trong app, admin, Cổng Mentor, tour, Sổ tay, web; đọc riêng tiêu đề và câu đầu từng trang.
 
-## 20. Thời gian hiện thông báo (17/12/2026, anh: thông báo "xuất hiện và mất hơi nhanh")
+## 20. Danh sách, bảng dài: chia trang bằng một thành phần chung (17/12/2026, anh góp ý bảng "Lượt đã gặp gần đây" ở Cổng Mentor)
+
+- **Khi nào:** mọi danh sách, bảng mà số mục tăng theo dữ liệu thật (lượt gặp, tin nhắn, phản ánh, yêu cầu tư vấn, hồ sơ thi, lịch sử, đơn hàng, câu sai, từ vựng, bảng nội dung trong admin) phải chia trang; không cắt cứng "40 mục gần nhất" rồi bỏ phần còn lại. Danh sách cố định ngắn (gói, phòng, khóa) không cần.
+- **Một thành phần duy nhất:** `A.pager(id, list, { admin, key, per })` trong `src/js/util.js`, CSS `.pgr` trong `app.css`. Không tự viết nút Trước/Sau riêng. Thanh nằm ngay dưới danh sách: trái "1–15 trong 37", phải Trước · Trang 1/3 · Sau; điện thoại căn giữa, hai dòng. Chỉ có 1 trang thì không hiện thanh.
+- **Số mục mỗi trang:** admin › Cài đặt › Cỡ hiển thị (`DISPLAY.perPage` = 10 cho app học viên, `perPageAdmin` = 15 cho trang quản trị và Cổng Mentor). Danh sách dòng thấp (Sổ tay từ vựng) được gấp đôi; lịch sử Hỏi Mentor giữ số riêng `histPer`. Chữ trên thanh sửa ở Chữ trên app (`pgPrev`, `pgNext`, `pgPage`, `pgRange`...).
+- **Giữ bộ lọc, về trang 1 khi đổi lọc:** truyền bộ lọc / chữ tìm đang dùng vào `key`; đổi lọc là về trang 1, chuyển trang không đụng bộ lọc. Danh sách ngắn lại (xóa, đổi trạng thái) thì tự lùi về trang cuối còn lại.
+- **Không nhảy bố cục:** bấm chuyển trang thì đầu danh sách (kèm tiêu đề hoặc hàng lọc ngay trên, đánh dấu vỏ bằng `data-pgl="id"`) về sát dưới thanh trên cùng; tiêu điểm bàn phím ở lại nút cùng chiều. Chia theo nhóm hiển thị, không cắt đôi một nhóm (Lịch sử mua chia theo đơn).
+- **Danh sách tự làm mới** (Toàn bộ hàng chờ Mentor, anh chốt 17/12: học viên vào tuần tự nên cũng chia trang): lần vẽ lại tự động giữ trang đang xem; số thứ tự tính theo cả hàng, không theo trang.
+- **Không chia trang:** danh sách trong trình soạn có kéo thả (đã tách theo khóa, kỹ năng).
+- **Ô nhập trong dòng:** dòng có ô gõ (trả lời tin nhắn) phải giữ chữ gõ dở khi chuyển trang.
+- **Hai số tổng:** đã có "1–15 trong 37" thì không thêm "37 mục" cạnh tiêu đề.
+
+## 21. Thời gian hiện thông báo (17/12/2026, anh: thông báo "xuất hiện và mất hơi nhanh")
 
 - Thông báo nhỏ đáy màn dùng `A.toast(msg)`; đủ lâu để đọc: tối thiểu `DISPLAY.toastSecs` giây, câu dài tự lâu hơn.
 - Thông báo người dùng phải hành động hoặc dễ lỡ (sắp hết lượt, hết phòng, lỗi máy chủ, hết giờ nhận lượt) dùng `A.toast(msg, { long: true })`: ở lâu hơn và có nút đóng.

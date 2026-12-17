@@ -37,7 +37,7 @@
   const preview = localStorage.getItem('itts-admin-preview') !== '0' || localStorage.getItem('itts-admin-mode') === '1';
   /* Mục mới thêm vào code sau khi admin đã lưu bản nháp / xuất bản (vd. nhóm câu thoại mới của bé, quy tắc mới) thì lấy từ nội dung gốc,
      để bản đã lưu không làm mất mục mới, và trang quản trị vẫn hiện mục đó để sửa */
-  const FILL0 = { BUDDIES: clone(A.BUDDIES || {}), RULES: clone(A.RULES || {}), DISPLAY: clone(A.DISPLAY || {}), UPSELL: clone(A.UPSELL || {}), EARLY: clone(A.EARLY || {}), CONSULT: clone(A.CONSULT || {}), MENTOR_ROOM: clone(A.MENTOR_ROOM || {}), TOUR: clone(A.TOUR || []), ADMIN_TOUR: clone(A.ADMIN_TOUR || []), APP_PLANS: clone(A.APP_PLANS || []), CONTACT: clone(A.CONTACT || {}) };
+  const FILL0 = { BUDDIES: clone(A.BUDDIES || {}), RULES: clone(A.RULES || {}), DISPLAY: clone(A.DISPLAY || {}), UPSELL: clone(A.UPSELL || {}), EARLY: clone(A.EARLY || {}), CONSULT: clone(A.CONSULT || {}), MENTOR_ROOM: clone(A.MENTOR_ROOM || {}), TOUR: clone(A.TOUR || []), ADMIN_TOUR: clone(A.ADMIN_TOUR || []), APP_PLANS: clone(A.APP_PLANS || []), CONTACT: clone(A.CONTACT || {}), UI_TEXT: clone(A.UI_TEXT || {}) };
   /* Cách bán mới (15/12/2026): bản nháp / bản xuất bản cũ còn Combo Toàn diện, ưu đãi giảm % khóa thêm, chữ Early bird "Gói App Tự học" thì đổi sang bảng mới, giữ giá Khóa lẻ đã sửa */
   const OLD_TEXT = /\{pct\}|Gói App Tự học \{gia\} cho mọi khóa|^Mua app \{gia\}/;
   A.contentFill = (k, v, def) => {
@@ -69,7 +69,7 @@
     if (k === 'MENTOR_ROOM') { delete v.mentors; if (isA(v.rooms)) { v.rooms.forEach((r) => { if (isO(r)) { delete r.mentor; delete r.live; } }); v.rooms = v.rooms.filter((r) => !(r && ((r.id === 'p3' && r.name === 'Phòng đặc biệt') || (r.id === 'p4' && r.name === 'Phòng ngoài giờ')))); /* chỉ còn Phòng 1, Phòng 2: phòng mở khi có Mentor trực */ } }
     /* 16/12/2026: lời chào ghi cứng 45 phút, nay theo số phút của khóa đang học ({phut}) */
     if (k === 'UI_TEXT' && isO(v) && v.heroNote === 'Mỗi buổi chừng 45 phút, từng phần ngắn đi lần lượt.') { v = clone(v); v.heroNote = 'Mỗi buổi chừng {phut} phút, từng phần ngắn đi lần lượt.'; }
-    if (k === 'UPSELL' || k === 'EARLY' || k === 'CONSULT' || k === 'MENTOR_ROOM') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
+    if (k === 'UPSELL' || k === 'EARLY' || k === 'CONSULT' || k === 'MENTOR_ROOM' || k === 'DISPLAY' || k === 'UI_TEXT') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
     /* Chữ trên trang Hỏi Mentor: bản đã lưu thiếu dòng mới thì lấy chữ mặc định */
     if (k === 'MENTOR_ROOM' && !String(v.api || '').trim() && def.api) v.api = def.api;
     if (k === 'MENTOR_ROOM' && isO(v) && (v.offText === 'Ngoài giờ trực, bạn gửi câu hỏi bằng chữ. Mentor trả lời trong ca trực kế tiếp, câu trả lời hiện ngay ở trang này.' || v.offText === 'Chưa có Mentor trực, bạn gửi câu hỏi bằng chữ. Mentor trả lời khi vào ca, câu trả lời hiện ngay ở trang này.')) v.offText = def.offText;
