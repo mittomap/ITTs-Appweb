@@ -225,16 +225,19 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
   await shot(L, '11a-truoc-xep-hang'); const j11 = await joinQ(L); await shot(L, '11b-sau-xep-hang'); if (process.env.DBG) console.log('DBG11j', !!j11, await L.evaluate(() => [...document.querySelectorAll('[data-mqwant],[data-mqa],.dlg-back button')].map((b) => (b.dataset.mqa || b.dataset.dlg || 'want') + ':' + b.innerText.trim().slice(0, 20)).join(' | ')));
   const c11 = await until(async () => { await zOpen(); return (await S(L)).alert ? 1 : null; }, 40000, 1000);
   if (process.env.DBG) console.log('DBG11', !!c11, JSON.stringify(await M(P)), JSON.stringify(await S(L)));
-  const sk = await until(() => P.$('[data-a="mqskip"]'), 8000); if (sk) await sk.click(); await sleep(3000);
-  { const s = await S(L), a = await M(P); check(!!c11 && !!sk && !s.alert && !/Đang gọi/.test(a.bar), 'Mentor bấm Bỏ lượt lúc đang gọi: học viên hết hộp gọi, Mentor hết "Đang gọi"', `${a.bar.replace(/\n/g, ' ')} | ${(s.card || s.dlg).slice(0, 80)}`); }
+  const sk = await until(() => P.$('[data-a="mqskip"]'), 8000); if (sk) await sk.click(); const t11 = Date.now();
+  /* học viên biết qua lượt hỏi kế tiếp (1,5 giây khi đang gọi) + độ trễ máy chủ: chờ tới 8 giây, ghi thời gian thật */
+  await until(async () => { const s = await S(L), a = await M(P); return !s.alert && !/Đang gọi/.test(a.bar) ? 1 : null; }, 8000, 300);
+  { const s = await S(L), a = await M(P); check(!!c11 && !!sk && !s.alert && !/Đang gọi/.test(a.bar), 'Mentor bấm Bỏ lượt lúc đang gọi: học viên hết hộp gọi, Mentor hết "Đang gọi"', `sau ${((Date.now() - t11) / 1000).toFixed(1)}s · ${a.bar.replace(/\n/g, ' ')} | ${(s.card || s.dlg).slice(0, 80)}`); }
 
   /* 12. Lượt bình thường → Xong lượt, giải lao 30 giây; học viên thứ hai xếp hàng lúc giải lao chỉ được gọi khi hết giờ */
   await joinQ(L); await until(async () => { await zOpen(); return (await S(L)).alert ? 1 : null; }, 40000, 1000);
   { const g = await until(() => L.$('[data-mqal="go"]'), 8000); if (g) await g.click().catch(() => {}); }
   const in12 = await until(async () => { const a = await M(P), s = await S(L); return inRoom(a) && s.inZoom ? a : null; }, 25000, 700);
   check(!!in12, 'Lượt mới: hai bên vào phòng', in12 ? in12.bar.replace(/\n/g, ' ') : '');
-  const bk = await P.$('[data-a="mqdone"][data-brk]'); if (bk) await bk.click(); const t12 = Date.now(); await sleep(2500);
-  { const a = await M(P), s = await S(L); check(!!bk && /pause/.test(a.cls) && !s.inZoom, 'Xong lượt, giải lao: Mentor đếm giải lao, học viên ra khỏi Zoom', `${a.bar.replace(/\n/g, ' ')} | ${s.card.slice(0, 80)}`); await shot(P, '12-mentor-giai-lao'); await shot(L, '12-hoc-vien-xong-luot'); }
+  const bk = await P.$('[data-a="mqdone"][data-brk]'); if (bk) await bk.click(); const t12 = Date.now();
+  await until(async () => { const a = await M(P), s = await S(L); return /pause/.test(a.cls) && !s.inZoom ? 1 : null; }, 8000, 300); /* chờ máy chủ trả lời (CI chậm) */
+  { const a = await M(P), s = await S(L); check(!!bk && /pause/.test(a.cls) && !s.inZoom, 'Xong lượt, giải lao: Mentor đếm giải lao, học viên ra khỏi Zoom', `sau ${((Date.now() - t12) / 1000).toFixed(1)}s · ${a.bar.replace(/\n/g, ' ')} | ${s.card.slice(0, 80)}`); await shot(P, '12-mentor-giai-lao'); await shot(L, '12-hoc-vien-xong-luot'); }
   { const cm = await until(async () => ((await M(P)).cam === 0 ? 1 : null), 6000); check(!!cm, 'Xong lượt (học viên đã ra): camera Mentor tự tắt', ''); }
   const lc2 = await mkCtx({ width: 390, height: 844 }, 'Hoc vien 2'); const L2 = await lc2.newPage(); await L2.goto(ORIGIN + 'index.html#/hoi-mentor'); await sleep(2500); await joinQ(L2);
   await sleep(Math.max(0, 15000 - (Date.now() - t12))); { const s = await S(L2); check(!s.alert && s.wait, 'Đang giải lao: người mới xếp hàng chưa bị gọi', ''); }
