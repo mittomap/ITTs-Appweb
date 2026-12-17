@@ -135,7 +135,7 @@ p{margin:0}
 .goal{display:flex;align-items:center;gap:16px}
 .course-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:18px;background:var(--card);border:2px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:0 4px 0 var(--line);transition:transform .12s}
 .course-card:hover{transform:translateY(-2px)}
-.course-card.on{border-color:var(--ac);box-shadow:0 4px 0 var(--ac)}
+.course-card.on{background:var(--acT)}
 .course-card .logo{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;letter-spacing:.3px}
 .course-card h3{font-size:22px}
 .course-card p{font-size:14px;color:var(--mute)}
@@ -155,7 +155,7 @@ p{margin:0}
 @media (max-width:640px){.course-hero{grid-template-columns:1fr;padding:22px}}
 .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .filters button{height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--mute);white-space:nowrap;display:flex;align-items:center;gap:8px}
-.filters button[aria-pressed=true]{background:var(--acT);border-color:var(--ac);color:var(--acI)}
+.filters button[aria-pressed=true]{background:var(--acT);border-color:transparent;color:var(--acI)}
 .skill-block{display:flex;flex-direction:column;gap:12px}
 .skill-head{display:flex;align-items:center;gap:12px}
 .skill-head h3{font-size:19px}.skill-head p{font-size:13px;color:var(--mute)}
@@ -258,7 +258,7 @@ button.ses-h:hover{background:var(--soft2)}
 .sq.cur{background:var(--ac);color:#fff;border-color:var(--ac);box-shadow:0 3px 0 var(--acD)}
 .sections{display:flex;gap:8px;flex-wrap:wrap}
 .sections button{height:36px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:var(--bg);color:var(--mute);border:1.5px solid var(--line)}
-.sections button[aria-pressed=true]{background:var(--acT);color:var(--acI);border-color:var(--ac)}
+.sections button[aria-pressed=true]{background:var(--acT);color:var(--acI);border-color:transparent}
 .q-card{padding:24px 28px;display:flex;flex-direction:column;gap:16px}
 @media (max-width:600px){.q-card{padding:18px}.pad{padding:18px}}
 .q-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -447,7 +447,6 @@ button.ses-h:hover{background:var(--soft2)}
 .fc b{font-size:19px;color:var(--acI)}
 .fc i{font-size:14px;color:var(--ink2);flex:1}
 .fc span{font-size:14px;font-weight:600;color:var(--faint);padding:4px 10px;border-radius:8px;background:var(--soft)}
-.fc.on{border-color:var(--grn);box-shadow:0 3px 0 var(--grn)}
 .fc.on span{background:var(--grnT);color:var(--grnI);font-size:15px}
 .prompt-box{border-left:0;padding:16px 18px;border-radius:12px;background:var(--ambT);color:var(--ink);font-size:16px;line-height:1.6}
 .ck.sm{width:40px;padding:0;height:36px}
@@ -762,7 +761,7 @@ button.ses-h:hover{background:var(--soft2)}
 .cd-path{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
 .cd-step{flex:1;min-width:130px;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1.5px solid var(--line2);border-radius:12px;text-decoration:none;color:var(--ink)}
 .cd-step small{color:var(--mute);font-size:12px}
-.cd-step.on{border-color:var(--ac);background:var(--acT)}.cd-step.on b{color:var(--acI)}
+.cd-step.on{border-color:transparent;background:var(--acT)}.cd-step.on b{color:var(--acI)}
 .cd-arr{align-self:center;color:var(--mute);font-weight:700}
 .cd-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
 .cd-checks>div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:var(--soft2);border:1px solid var(--line)}
@@ -1102,7 +1101,7 @@ button.ses-h:hover{background:var(--soft2)}
 .vt-table .c-ex{min-width:220px}
 .vt-plus{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line2);background:var(--card);color:var(--mute);display:grid;place-items:center;cursor:pointer}
 .vt-plus:hover{border-color:var(--redI);color:var(--redI)}
-.vt-plus.on{background:var(--grnT);border-color:var(--grn);color:var(--grnI)}
+.vt-plus.on{background:var(--grnT);border-color:transparent;color:var(--grnI)}
 .vt-plus.head{margin:0 auto}
 .vt-w{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .vt-w b{display:block;font-size:18px;color:var(--ink)}
@@ -1174,7 +1173,7 @@ button.ses-h:hover{background:var(--soft2)}
 .acc-bonus{margin:0;font-size:14px;font-weight:600;color:var(--grnI)}
 .acc-opts{display:flex;flex-direction:column;gap:8px}
 .acc-opt{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
-.acc-opt:has(input:checked){border-color:var(--red);background:var(--redT)}
+.acc-opt:has(input:checked){border-color:transparent;background:var(--redT)}
 .acc-opt input{accent-color:var(--red);width:18px;height:18px;flex:none}
 .acc-opt span{flex:1;display:flex;flex-direction:column}
 .acc-opt small{color:var(--mute);font-size:13px}
@@ -1218,7 +1217,7 @@ button.ses-h:hover{background:var(--soft2)}
 .dlg-shop{width:min(460px,100%);text-align:left;align-items:stretch;background:linear-gradient(180deg,var(--redT),var(--card) 30%)}
 .sh-list{display:flex;flex-direction:column;gap:8px}
 .sh-opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
-.sh-opt.on{border-color:var(--red);background:var(--redT)}
+.sh-opt.on{border-color:transparent;background:var(--redT)}
 .sh-opt.owned{opacity:.55;cursor:default}
 .sh-opt input{accent-color:var(--red);width:18px;height:18px;flex:none}
 .sh-tx{flex:1;display:flex;flex-direction:column;min-width:0}
@@ -1252,11 +1251,9 @@ button.ses-h:hover{background:var(--soft2)}
 .sh-seg{display:inline-flex;align-self:flex-start;gap:4px;padding:3px;border-radius:999px;border:1px solid var(--line2);background:var(--card)}
 .sh-seg button{padding:6px 14px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer}
 .sh-seg button[aria-checked=true]{background:var(--redT);color:var(--redI)}
-.sh-opt.hero{padding:16px 14px;border-width:2px;border-color:color-mix(in srgb,var(--red) 45%,transparent);background:linear-gradient(135deg,var(--redT),var(--card))}
+.sh-opt.hero{padding:16px 14px;background:linear-gradient(135deg,var(--redT),var(--card))}
 .sh-opt.hero .sh-tx b{font-size:17px}
 .sh-opt.hero .sh-price{font-size:18px}
-.sh-best.hot{background:var(--red);color:#fff}
-.sh-best.hot{background:var(--card);color:var(--redI);border:1px solid color-mix(in srgb,var(--red) 40%,transparent)}
 /* Nút tròn phẳng, không bóng đáy (tránh cảm giác 2 hình chồng nhau) */
 .acc-plus,.audio .play{box-shadow:none!important}
 .acc-plus{width:44px;height:44px;border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
@@ -1892,14 +1889,14 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .er-pick2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .er-opt{display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
 .er-opt b{font-size:22px}.er-opt small{font-weight:600;color:var(--ink2)}
-.er-opt[aria-pressed=true],.er-center.on{border-color:var(--red);box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 25%,transparent)}
+.er-opt[aria-pressed=true],.er-center.on{border-color:transparent;background:var(--redT)}
 .er-center{display:flex;flex-direction:column;gap:12px}.er-center h3{font-size:17px;margin:0}.er-center p{margin:2px 0 0;font-size:13px}
 .er-sess{display:flex;flex-wrap:wrap;gap:8px}
 .er-s{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);font:inherit;color:var(--ink);cursor:pointer;min-width:118px}
 .er-s b{font-size:14px}.er-s small{font-size:12px;color:var(--mute)}
 .er-s-open small{color:var(--grnI)}.er-s-unknown small{color:#8A4B00}
 .er-s:disabled{opacity:.5;cursor:not-allowed;text-decoration:line-through}
-.er-s[aria-pressed=true]{border-color:var(--red);background:var(--redT)}
+.er-s[aria-pressed=true]{border-color:transparent;background:var(--redT)}
 .er-s-next{border-style:dashed}
 .er-more{font-size:14px}.er-more summary{cursor:pointer;color:var(--mute);font-weight:600}.er-more ul{margin:8px 0;padding-left:20px}.er-more p{margin:6px 0 0}
 .field.er-bad input,.field.er-bad select{border-color:var(--red)}
@@ -2389,7 +2386,7 @@ body.tpk-on .tutor-bubble,body.tpk-on .toast{display:none}
 .tt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .tt-card{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:inherit;box-shadow:var(--shadow)}
 button.tt-card:hover{border-color:var(--line2)}
-.tt-card.on{border-color:var(--grn);box-shadow:0 0 0 1px var(--grn)}
+.tt-card.on{background:var(--grnT)}
 .tt-card.off{background:var(--soft2);box-shadow:none}
 .tt-tx{display:flex;flex-direction:column;gap:4px;flex:1}
 .tt-tx b{font-size:16px;line-height:1.3}
@@ -2417,9 +2414,9 @@ button.tt-card:hover{border-color:var(--line2)}
 .course-card.mini .c-prog{margin-top:4px}
 .course-card.mini .c-go{margin-top:2px}
 .course-card.mini p{font-size:13px;line-height:1.45;margin:0}
-.course-card.offer{border:2px dashed color-mix(in srgb,var(--red) 55%,transparent);background:linear-gradient(180deg,var(--redT),var(--card) 70%);box-shadow:none}
+.course-card.offer{background:linear-gradient(180deg,var(--redT),var(--card) 70%);box-shadow:none}
 .course-card.offer .c-cover{filter:saturate(.75);opacity:.85}
-.course-card.offer .price{padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--red) 35%,transparent)}
+.course-card.offer .price{padding-top:10px;border-top:1px dashed var(--line)}
 .course-card.offer .price b{font-size:18px}
 .course-card.offer .price s{font-weight:600}
 .c-offer-l{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--redI);text-transform:uppercase;letter-spacing:.3px}
@@ -2435,7 +2432,7 @@ button.tt-card:hover{border-color:var(--line2)}
 .price .up-cd b{color:#fff;font-size:inherit}
 .price.big .up-cd{margin-top:6px}
 /* Khóa gợi ý ở mục Khóa học khác: viền màu nhấn, dải nhãn + lý do ngay dưới bìa */
-.course-card.reco{border-color:var(--ac);box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 45%,transparent)}
+
 .c-reco{display:flex;flex-direction:column;gap:2px;margin:-4px 0 0;padding:8px 12px;border-radius:10px;background:var(--acT);color:var(--acI);font-size:13px}
 .c-reco b{display:inline-flex;align-items:center;gap:5px;font-size:12px;text-transform:uppercase;letter-spacing:.3px;color:inherit}
 .c-reco span{font-weight:600}
@@ -2519,7 +2516,7 @@ button.tt-card:hover{border-color:var(--line2)}
 .ws-card>summary::after{position:absolute;right:14px;top:16px;margin:0}
 .ws-card[open]>summary::after{top:19px}
 /* Nút lọc trong Sổ câu sai cùng kiểu với hàng lọc ở Khóa học, Luyện tập, Thi thử (chọn: nền màu nhấn, không phải nền đen) */
-.ws-chip[aria-pressed="true"]{background:var(--acT);border-color:var(--ac);color:var(--acI)}
+.ws-chip[aria-pressed="true"]{background:var(--acT);border-color:transparent;color:var(--acI)}
 .ws-chip[aria-pressed="true"] i{color:inherit;opacity:1}
 /* Màn xong phần trên điện thoại: các nút cùng bề ngang, xếp thành cột gọn (trước đây mỗi nút rộng một kiểu, lệch nhau) */
 @media (max-width:640px){.done-acts{flex-direction:column;align-items:stretch;width:100%;max-width:360px;margin-left:auto;margin-right:auto}.done-acts>.btn{justify-content:center}}
@@ -2527,7 +2524,7 @@ button.tt-card:hover{border-color:var(--line2)}
 /* Sổ tay hướng dẫn bằng ảnh (src/js/guidebook.js): app #/so-tay và trang quản trị #/so-tay. Dùng lại thẻ .card, nút .btn, ô tìm .v-search, nút lọc .filters, lời bé .bd-say */
 .gb{display:flex;flex-direction:column;gap:16px;position:relative;--gbpad:clamp(16px,calc(3vw * var(--vf, 1)),32px)}
 .filters a.gb-tab{height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--mute);white-space:nowrap;display:flex;align-items:center;gap:8px;text-decoration:none}
-.filters a.gb-tab[aria-pressed=true]{background:var(--acT);border-color:var(--ac);color:var(--acI)}
+.filters a.gb-tab[aria-pressed=true]{background:var(--acT);border-color:transparent;color:var(--acI)}
 .gb-intro{padding:20px;display:flex;flex-direction:column;gap:14px}
 .gb-intro h2{font-size:24px;margin:0 0 4px}.gb-intro p{margin:0;max-width:72ch}
 .gb-find{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.gb-find .v-search{flex:1 1 260px;min-width:0;height:44px;font-size:16px}
@@ -2646,7 +2643,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 }
 
 /* Trọn bộ cả lộ trình kỳ thi (15/12/2026): thẻ Trọn bộ ở trang Khóa học cùng khung thẻ khóa, viền màu nhấn như khóa gợi ý; hàng huy hiệu các khóa trong bộ */
-.course-card.bundle{border-color:var(--ac);box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 45%,transparent)}
+
 .c-tb{display:flex;flex-wrap:wrap;gap:6px}
 .c-tb .lvl{min-width:50px;height:50px;border-radius:12px}.c-tb .lvl b{font-size:18px}
 .pr-tb{font-weight:600;color:var(--acI)}
@@ -2694,10 +2691,6 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .co-bar-t{min-width:0;flex:1 1 auto}
 .co-bar .btn{flex:none}
 
-/* Dấu gợi ý (A.bestMark): huy hiệu tròn 20px góc trên bên phải dòng chọn gói, nền màu nhấn, viền trắng, ngôi sao trắng. Thay chữ "Nên chọn" trên dòng chọn */
-.sh-opt{position:relative}
-.sh-opt .sh-best{position:absolute;top:-8px;right:-8px;margin:0!important;padding:0;width:20px;height:20px;border-radius:50%;background:var(--red);border:2px solid #fff;color:#fff;display:inline-flex!important;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.18);vertical-align:0}
-.sh-opt .sh-best svg{fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .co-it-pr .co-intb{font-size:12.5px;font-weight:700;color:var(--grnI);white-space:normal;text-align:right;display:block;max-width:120px}
 .sec-h .sec-note{font-size:14px;margin-top:2px}
 

@@ -99,8 +99,8 @@
   /* Khóa gợi ý ở mục Khóa học khác (trang Khóa học): xếp lên đầu, có nhãn và lý do ngắn. reco = mã khóa cách nhau dấu phẩy (trung tâm tự chọn),
      để trống = các khóa chưa mua nằm sau khóa cao nhất đã có trong lộ trình mỗi kỳ thi (đi cho hết lộ trình). recoMax = tối đa bao nhiêu khóa. */
   A.bestLabel = () => (A.UI_TEXT || {}).bestLabel || 'Nên chọn';
-  /* Dấu gợi ý trên dòng chọn gói: huy hiệu tròn ngôi sao ở góc trên bên phải (giống popup đăng ký trên website); chữ bestLabel thành title và chữ cho trình đọc màn hình */
-  A.bestMark = () => { const l = A.esc(A.bestLabel()); return `<i class="sh-best" title="${l}"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><span class="vh">, ${l}</span></i>`; };
+  /* Dấu gợi ý trên dòng chọn gói: nhãn chữ nhỏ (bestLabel, mặc định "Nên chọn") cạnh tên gói. Trước 17/12/2026 là huy hiệu tròn ngôi sao đè góc dòng, anh chê lạc lõng nên trả về nhãn chữ (docs/10 mục 11) */
+  A.bestMark = () => `<i class="sh-best">${A.esc(A.bestLabel())}</i>`;
   A.recoCourses = () => {
     const U = A.UPSELL || {}, C = A.COURSES || [], P = A.PATHS || {}, max = Math.max(0, +U.recoMax || 0);
     if (U.recoOn === false || !max) return [];

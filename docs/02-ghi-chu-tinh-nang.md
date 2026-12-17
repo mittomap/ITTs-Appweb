@@ -555,7 +555,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 
 - **Lý do giảm giá** dưới "Tổng thanh toán" (`whyOff` trong checkout.js, `.co-why`): "Early bird · còn hh:mm:ss" đếm theo giây (dùng `[data-upcd]` có sẵn), "Mã X · giảm Y", hoặc "Mã X · mã không giảm thêm" khi đơn đã 0đ. Điện thoại hiện ở thanh tổng tiền dính dưới (`.co-why-bar`). Dòng "Mã ... −0đ" không hiện nữa. Chữ sửa ở admin › Trải nghiệm học viên › Chữ trên app (`UI_TEXT.whyEarly`, `whyPromo`, `whyPromoNone`).
 - **Danh sách khóa trong Trọn bộ** (`A.bundleInc`, `.co-inc`): nhóm "Cả lộ trình" ở trang thanh toán hiện "Gồm các khóa: A2 · B1 · B2 · Luyện đề" (theo `PATHS`) và "12 tháng, một hạn chung" (`UI_TEXT.bundleInc`, `bundleTerm`).
-- **Dấu gợi ý** (`A.bestMark`): dòng chọn gói ở thanh toán, hộp Mua thêm, gia hạn, Mentor không còn chữ "Nên chọn"; thay bằng huy hiệu tròn 20px ngôi sao trắng trên nền màu nhấn ở góc trên bên phải, chữ `bestLabel` thành title và chữ cho trình đọc màn hình. Nhãn trên thẻ khóa (trang Khóa học) vẫn giữ chữ.
+- **Dấu gợi ý** (`A.bestMark`): dòng chọn gói ở thanh toán, hộp Mua thêm, gia hạn, Mentor có nhãn chữ nhỏ `bestLabel` (mặc định "Nên chọn", admin › Chữ giao diện) cạnh tên gói. Từ 17/12/2026 bỏ huy hiệu tròn ngôi sao đè góc dòng (anh thấy lạc lõng), trả về nhãn chữ. Dòng đang chọn chỉ đổi nền nhạt, không viền màu.
 - Mã giới thiệu (`A.PROMOS`) giữ nguyên cấu trúc; website băm mã (FNV-1a mã viết hoa) và tính như `A.orderCalc`.
 
 ## Sửa theo audit vòng 2 (15/12/2026)

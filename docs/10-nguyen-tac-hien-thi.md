@@ -100,28 +100,30 @@ Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không 
 - **Được giữ (vì mang nghĩa, không phải để nhấn):**
   - viền đáp án đúng/sai khi chấm;
   - ô nhập báo lỗi;
+  - ô đáp án học viên đang chọn trong bài làm, trò chơi (`.opt.sel`, `.tile.sel`, dạng câu `qt-*`): là thao tác làm bài, giống viền đáp án khi chấm;
   - vòng focus bàn phím.
 - **Còn phải rà (16/12/2026), từng chỗ đổi sang nền nhạt, chấm hoặc nhãn:**
   - app.css:
-    - `.course-card.on`, `.course-card.reco`, `.bundle`
-    - `.fc.on`
     - `.sess.passed`, `.sess.doing`
     - `.l-panel .ses.here`
     - `.price.big` (viền đứt đỏ)
     - `.stk-d.today`
     - `.rl-pass p.rl-hi` (vạch vàng)
-    - `.tt-card.on`, `.cd-step.on`
-    - `.er-opt[aria-pressed]`, `.sh-opt.on`, `.acc-opt:has(:checked)`
     - `.sq.cur`
-    - `.filters button[aria-pressed=true]`, `.ws-chip[aria-pressed]`, `.pg-ctabs`
+    - `.pg-ctabs`
     - `.mq-call`, `.mq-callbar`, `.dlg-mqcall`
-  - admin.css: `.qtr-chip[aria-pressed]` (chip đang chọn viền đỏ, dùng ở nhiều trang admin).
+  - Đã bỏ (17/12/2026, thread Ngôi sao gợi ý): mọi trạng thái "đang chọn" của nút, dòng, chip chỉ còn nền nhạt và màu chữ: `.course-card.on`, `.course-card.reco` (đã có khối chữ `.c-reco`), `.course-card.bundle` (đã có nhãn Tiết kiệm), `.course-card.offer` (viền đứt đỏ; đã có nhãn Ưu đãi riêng và nền nhạt), `.fc.on` (giữ chữ nghĩa nền xanh), `.tt-card.on` (nền xanh nhạt + nhãn Đang đeo), `.cd-step.on`, `.er-opt[aria-pressed]`, `.sh-opt.on`, `.sh-opt.hero`, `.acc-opt:has(:checked)`, `.filters button[aria-pressed=true]`, `.filters a.gb-tab`, `.sections button[aria-pressed]`, `.er-s[aria-pressed]`, `.vt-plus.on`, `.ws-chip[aria-pressed]`; admin.css `.qtr-chip[aria-pressed]`, đáp án đúng đang chọn trong trình soạn `.qtr-opts … :checked>.qtr-in`; web: `.sh-seg` đang chọn, `.sh-opt.on`, `.lp-tiles .tile[aria-checked]`, `.demo-tabs` đang chọn.
   - Đã bỏ (16/12/2026):
     - thẻ hồ sơ và thẻ ghi chú ở Điều hành buổi;
     - dòng Hôm nay đang chọn;
     - `.ws-nudge` (vạch đỏ bên trái);
     - thẻ phòng Mentor, `.mhw`, `.mq-ans`, `.mq-ctx`;
     - `.mp-hero`, `.mp-day.today`, `.mqh-held` (thread Hàng chờ).
+
+### Đánh dấu lựa chọn gợi ý (anh chốt 17/12/2026)
+- Lựa chọn được gợi ý (gói Nên chọn, Cả lộ trình, khóa Gợi ý cho bạn) đánh dấu bằng **nhãn chữ nằm trong** nút / dòng / thẻ: chữ nhỏ màu nhấn, hoặc nhãn viên nhỏ. Chữ sửa được trong admin.
+- **Không** dùng huy hiệu tròn, ngôi sao, chấm đè lên mép hay góc nút (trông lạc lõng, dễ bị cắt, không ai hiểu ngôi sao nghĩa là gì). Không viền màu cho lựa chọn gợi ý.
+- Code: app `A.bestMark` (`src/js/account.js`, kiểu `.sh-best`), khối `.c-reco` trên thẻ khóa; web `small.reco` trong popup đăng ký (`scripts/render.js`, chữ `leadPop.kindFullTag`).
 
 ## 12. Màn gọi video (Mentor và học viên, anh chọn phương án 2 ngày 16/12/2026)
 - Khung video không để nền đen tuyền. Nền xám than (`#2A2D36` → `#1E2028`) có quầng sáng nhẹ theo màu bé đang chọn (`--bac`).
