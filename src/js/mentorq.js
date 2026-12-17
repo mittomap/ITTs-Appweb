@@ -312,14 +312,14 @@
       if (res && Array.isArray(res.ready)) RS.ready = res.ready;
       if (res && Array.isArray(res.live)) RS.live = res.live;
       if (res && res.liveBy) RS.liveBy = res.liveBy;
-      if (res && res.lj) { const was = RS.lj; RS.lj = res.lj; if (was && was.ok === false && res.lj.ok && res.lj.was && !ADM) { const t = tx('lateOk'); if (A.toast) A.toast(t); clip(CHIME); } }
+      if (res && res.lj) { const was = RS.lj; RS.lj = res.lj; if (was && was.ok === false && res.lj.ok && res.lj.was && !ADM) { const t = tx('lateOk'); if (A.toast) A.toast(t, { type: 'ok', long: true, key: 'mq-late' }); clip(CHIME); } }
       if (act === 'ping' && res && res.ok && 'zoom' in res && 'key' in res && PROBE.st !== 'ok') { Object.assign(PROBE, { u, st: 'ok', at: Date.now() }); RS = { zoom: !!res.zoom }; subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); }
       else if (act === 'ping' && PROBE.st !== 'ok') Object.assign(PROBE, { u, st: 'no', at: Date.now() });
       if (act === 'ping' && res && Array.isArray(res.openT)) RS.openT = res.openT; /* Cổng Mentor: Mentor được vào phòng không cần mã */
       if (act === 'openin' && res && Array.isArray(res.live)) RS.live = res.live;
       if (res && res.state) apply(res);
       if (res && res.ok === false && res.error === 'key' && PORTAL && A.mq.onLocked) { HB = ''; try { A.mq.onLocked(); } catch (er) { /* bỏ qua */ } return res; } /* Cổng Mentor: tài khoản bị khóa hoặc đổi mã giữa ca, admin.js rời Zoom và đưa về màn đăng nhập */
-      if (res && res.ok === false) { RS.err = res.error; if (/\s/.test(res.error || '') && A.toast) A.toast(res.error); else if (res.error === 'late' && A.toast) A.toast(tx('lateNo', { next: nextTxt() })); else if (res.error === 'key' && A.toast && act !== 'state') A.toast('Sai mật khẩu Mentor. Nhập lại ở đầu trang Điều hành buổi'); } else RS.err = '';
+      if (res && res.ok === false) { RS.err = res.error; if (/\s/.test(res.error || '') && A.toast) A.toast(res.error, { type: 'err', long: true }); else if (res.error === 'late' && A.toast) A.toast(tx('lateNo', { next: nextTxt() }), { type: 'warn', long: true, key: 'mq-late' }); else if (res.error === 'key' && A.toast && act !== 'state') A.toast('Sai mật khẩu Mentor. Nhập lại ở đầu trang Điều hành buổi', { type: 'err', long: true }); } else RS.err = '';
       return res;
     }).catch(() => { RS.busy--; RS.net = false; RS.lastPoll = Date.now(); return null; });
   };
@@ -739,10 +739,10 @@
     } else { closePop(); unflash(); if (bar) { bar.remove(); bar = null; } }
     /* Mentor vừa gửi lời dặn hoặc tài liệu: báo một lần (lần đầu chỉ ghi mốc, không báo việc cũ) */
     try {
-      if (A.mhwSync) A.mhwSync(d.list.concat(d.hist).filter((x) => x.me && x.hw && x.hw.t), (h, x) => A.toast(tx('hwNew', { who: x.noteBy || 'Mentor', dang: ((A.QTYPES || {})[h.t] || {}).name || '' })));
+      if (A.mhwSync) A.mhwSync(d.list.concat(d.hist).filter((x) => x.me && x.hw && x.hw.t), (h, x) => A.toast(tx('hwNew', { who: x.noteBy || 'Mentor', dang: ((A.QTYPES || {})[h.t] || {}).name || '' }), { type: 'info', long: true, action: { label: tx('tSee'), fn: () => { location.hash = A.url.practice(); } } }));
       const got = d.list.concat(d.hist).filter((x) => x.me && x.noteAt && (x.tip || (x.docs || []).length)), top = got.reduce((m, x) => (x.noteAt > m.noteAt ? x : m), { noteAt: 0 });
       const seen = +localStorage.getItem('itts-mq-tipseen') || 0;
-      if (top.noteAt > seen) { localStorage.setItem('itts-mq-tipseen', top.noteAt); if (seen) A.toast(tx('tipNew', { who: top.noteBy || 'Mentor' })); }
+      if (top.noteAt > seen) { localStorage.setItem('itts-mq-tipseen', top.noteAt); if (seen) A.toast(tx('tipNew', { who: top.noteBy || 'Mentor' }), { type: 'info', long: true, action: { label: tx('tSee'), fn: () => { location.hash = A.url.mentor(); } } }); }
       else if (!seen) localStorage.setItem('itts-mq-tipseen', 1);
     } catch (x) { /* bỏ qua */ }
     if (onPage && autoGo) { const b = document.querySelector('[data-mqa="enter"]'); if (b) { autoGo = false; b.click(); } else if (!e || e.status !== 'call') autoGo = false; }
