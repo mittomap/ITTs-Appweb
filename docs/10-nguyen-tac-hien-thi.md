@@ -93,6 +93,8 @@ Chạy `scripts/float-audit.js`, xem các dòng CHỮ NHỎ, CHỒNG NHAU, CHE N
 - Máy bật giảm chuyển động (prefers-reduced-motion) thì mọi hiệu ứng tắt (quy tắc chung đầu app.css).
 
 ## 11. Viền màu: không dùng để nhấn (anh chốt 16/12/2026)
+
+> Ngoại lệ duy nhất: viền đỏ NHÁY vài lần cho lời nhắc học viên phải làm theo ngay (mục 28).
 Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không thread nào làm lại:
 - **Không dùng viền màu, vạch màu bên trái, hay bóng viền màu (`box-shadow: inset 4px 0 0 …`) để nhấn, đánh dấu thẻ đang chọn hay phân biệt trạng thái.** Viền thẻ luôn là `--line`, như mọi thẻ.
 - Muốn phân biệt thì dùng các cách sau: nền nhạt ở đầu thẻ hoặc cả dòng, chấm màu trên ảnh đại diện, nhãn chữ ("Đang trong phòng", "Lượt đã xong lúc 14:05"), chữ tên đổi màu.
@@ -315,11 +317,32 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - **Vẫn thấy cả phần:** khi có số bị ẩn, dải màu mảnh `.sq-strip` bên dưới hiện đủ mọi hoạt động (xanh đúng, hồng sai, đỏ đang làm); trình đọc màn hình nghe "Đang hiện hoạt động a–b trong n. Đúng x, sai y, chưa làm z" (chữ `sqShown`, `sqTally` trong Chữ trên app).
 - **Không áp dụng:** bảng số câu trong đề thi thử / luyện tập (`A.rl.nav`): đó là bảng soát bài trước khi nộp, học viên cần thấy cùng lúc mọi câu chưa làm / đã đánh dấu, nên giữ hiện đủ (số nhỏ 30px, đề dài nhất xuống 2 dòng). Danh sách hoạt động trong trình soạn là danh sách dọc, không phải dãy số.
 
-## 27. Làm lại không được làm mất kết quả đã có (17/12/2026, anh hỏi "làm lại cả phần thì có mất lịch sử đã làm ko")
+## 27. Làm lại là luyện thêm; học viên chọn giữ hay thay kết quả (17/12/2026, anh: "làm lại cho vui thôi, làm xong hỏi học viên có muốn thay kết quả lần trước không")
 
-- **Làm lại là luyện thêm:** bấm làm lại (cả phần, cả đề, cả bài) không được làm tụt điểm, tiến độ, mở khóa hay danh hiệu đã đạt. Buổi học giữ lần tốt nhất của phần ở `ps.top`; mọi chỗ đọc kết quả phần dùng `A.bestRes(ps)` (util.js), không đọc thẳng `ps.res`. Lần đang làm dở không thay lần cũ; làm hết phần mà bằng hoặc hơn thì lấy lần mới.
-- **Còn mất gì thì hỏi trước:** thao tác xóa kết quả đang có phải hỏi bằng hộp thoại chung `A.dialog`, nói rõ cái gì bắt đầu lại và cái gì vẫn giữ (điểm cao nhất, Sổ câu sai, tổng XP). Không hỏi khi chưa có kết quả hoặc khi học viên đang ở màn hết tim (đã chủ động chọn).
+- **Làm lại không đụng kết quả cũ:** bấm làm lại (cả phần, cả đề, cả bài) thì kết quả đang có vẫn là kết quả ghi nhận cho tiến độ, mở khóa, danh hiệu trong suốt lượt làm lại. Buổi học cất kết quả cũ ở `ps.top`; mọi chỗ đọc kết quả phần dùng `A.bestRes(ps)` (util.js, trả `ps.top` khi đang làm lại), không đọc thẳng `ps.res`.
+- **Làm xong thì hỏi, không tự quyết:** hết lượt mới, màn kết quả đặt hai điểm cạnh nhau ("Lần trước 7/7", "Lần này 5/7") và hai nút "Giữ kết quả cũ" / "Dùng kết quả mới", áp cho cả khi lần mới tốt hơn lẫn kém hơn. Nút chính là kết quả tốt hơn (bằng nhau thì giữ cũ). Chưa chọn thì vẫn hiện câu hỏi mỗi lần quay lại màn đó; các nút khác (làm lại câu sai, sang phần sau) chỉ hiện sau khi chọn. Chỉ hỏi khi lượt mới đã làm HẾT mọi hoạt động (bấm Tiếp bỏ qua hay Ôn câu sai từ sổ có thể tới màn cuối khi còn sót): còn sót thì mời "Làm tiếp" hoặc "Bỏ lượt làm lại, giữ kết quả cũ", không cho một lượt dở thay kết quả đầy đủ. Lần trước đạt mốc mà lần này chưa thì nói rõ dùng kết quả mới sẽ làm phần sau hiện là chưa đạt mốc. Trong lúc chưa chọn, màn cuối không khen chê, không trao danh hiệu (chưa biết ghi nhận lần nào); giữ kết quả cũ thì trả lại cả XP, combo của lần cũ.
+- **Nói rõ khi bấm làm lại:** hộp thoại chung `A.dialog` nói kết quả hiện tại vẫn được giữ và làm xong sẽ được chọn; không thêm thông báo nhắc lại ngay sau hộp (lặp ý, che màn). Luôn có lối bỏ lượt làm lại (màn hết tim, màn còn sót). Làm lại khi đang làm lại dở: lượt dở bị bỏ, kết quả ghi nhận không đổi. Màn hết tim ("Học lại từ đầu") không hỏi vì học viên đã chủ động chọn, nhưng kết quả cũ vẫn giữ và có thông báo ngắn thay cho hộp.
 - **Nút X là thoát, không bao giờ là xóa:** dấu X trên thẻ, khung làm bài nghĩa là đóng/thoát và giữ kết quả. Hành động làm lại dùng chữ rõ ("Làm lại cả phần") ở màn kết quả, không đặt sau một icon.
-- **Nói thật:** chỗ hiện kết quả của lần đang làm lại phải ghi rõ đó là điểm cao nhất được giữ ("Cao nhất 6/7 · đang làm lại", "Điểm cao nhất của phần: 6/7"), không để hai con số mâu thuẫn mà không giải thích.
-- **Đã rà:** Luyện tập, Thi thử (kết quả đã lưu vào lịch sử trước khi làm lại), Module khác, Chép chính tả (làm lại chỉ là lượt mới trong trang, kết quả cũ đã lưu riêng).
+- **Nói thật ở mọi chỗ hiện kết quả:** đang làm lại thì mục lục ghi "Đang làm lại · kết quả cũ 7/7", không để hai con số mâu thuẫn mà không giải thích.
+- **Đổi cách lưu thì chuyển dữ liệu cũ:** dữ liệu theo cách trước (tự giữ điểm cao nhất, `ps.top` không có cờ `rsV`) được `A.rsMig` chuyển: đã làm xong thì giữ lần tốt hơn, đang dở thì thành lượt làm lại theo cách mới. Không để học viên cũ tụt điểm hay bị khóa lại vì đổi cách tính.
+- **Đã rà:** Luyện tập, Thi thử (mỗi lần nộp là một dòng lịch sử riêng, làm lại không xóa lần trước), Module khác, Chép chính tả (làm lại chỉ là lượt mới trong trang, kết quả cũ đã lưu riêng).
 
+## 28. Viền đỏ nháy cho lời nhắc cần làm theo (17/12/2026, anh: "chỗ này nên nháy viền đỏ cho học viên biết")
+
+- **Ngoại lệ có chủ ý của mục 11 (không viền màu):** viền đỏ nháy CHỈ dùng cho lời nhắc học viên phải làm theo ngay mà dễ lướt qua (vd. lời dặn "để nguyên trang, bật loa" khi đã xếp hàng gặp Mentor, `.mq-mw-tip`). Không dùng để phân biệt trạng thái, không dùng viền đỏ đứng yên.
+- **Cách nháy:** viền trong 2px (`box-shadow inset`, không đổi kích thước khối), chậm 1,5 giây mỗi nhịp, 4 nhịp rồi thôi; quay lại tab thì nháy lại một lượt. Bật giảm chuyển động (`prefers-reduced-motion`) thì không nháy.
+- **Khối phải đứng yên giữa các lần vẽ lại:** vẽ lại bằng `A.morph` (chỉ sửa chỗ đổi). Thay cả khối bằng `innerHTML` mỗi giây sẽ làm hiệu ứng chạy lại liên tục (lỗi gặp ở thẻ phòng Hỏi Mentor).
+
+## 29. Khung nổi: đổi cỡ ở góc, cạnh; số đỏ trên menu (17/12/2026, anh: "thường người ta chỉ cần để ở góc hoặc cạnh của video", "kiểm lại con số 2 này")
+
+- **Khung nổi (video, cửa sổ nhỏ) làm như cửa sổ quen thuộc:** kéo thanh trên để dời, kéo góc hoặc cạnh để đổi cỡ (con trỏ đổi hình), điện thoại chụm hai ngón. Không làm nút "Di chuyển", "Đổi cỡ" bắt bấm rồi kéo. Tay nắm phải đè lên trên nội dung nhúng (Zoom) để không bị nuốt thao tác.
+- **Khung nổi không được che nội dung cuối trang:** chừa chỗ dưới vùng nội dung bằng đúng chiều cao khung; không đệm vào `body` (menu dính theo khung trang sẽ hụt).
+- **Số đỏ trên menu:** đếm từ CÙNG nguồn dữ liệu với trang nó dẫn tới (không đọc bản lưu thử trên máy), tự cập nhật ở mọi trang, rê chuột thấy số đó gồm những gì. Một số gộp hai loại thì chú thích phải tách từng loại.
+
+
+## 30. Nội dung mới không giành chỗ của người dùng; thứ tự cột theo việc đang diễn ra (17/12/2026, anh: "chỗ hôm nay phải là phòng chờ…", duyệt cột công cụ trong phòng)
+
+- Khi có nội dung mới (tài liệu Mentor gửi, tin nhắn…) mà người dùng đang gõ hoặc đang xem thẻ khác: chỉ chấm báo, không tự chuyển thẻ, không gỡ ô đang gõ. Chỉ tự chuyển khi người dùng không thao tác gì.
+- Thông báo đã hiện ngay trong vùng đang nhìn (cột công cụ trong phòng) thì không bật thêm thông báo nổi dẫn ra khỏi trang; vùng đó không hiện (F5, lỗi) thì phải báo bằng thông báo nổi.
+- Cột bên phải ưu tiên việc đang diễn ra: đang có lượt hoặc người chờ thì là Hàng chờ (người đang gặp đứng đầu), hết người mới là Hôm nay. Không hiện số "0" cạnh một danh sách đang có dòng.
+- Tự đóng một thứ người dùng không mở (phòng tự mở) thì báo một dòng vì sao, và nói khi nào nó tự mở lại.

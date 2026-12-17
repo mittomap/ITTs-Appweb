@@ -17,7 +17,7 @@ Việc kèm theo (docs/checklist-dong-bo.md): đã làm B: <dòng...>; không á
 Web giới thiệu: <đã cập nhật chữ / ảnh nào> hoặc <không ảnh hưởng, đã tìm từ khóa ... trong repo web>
 Fanpage: <đã kiểm / không ảnh hưởng vì ...>
 docs/ đã sửa: <danh sách file>
-Kiểm: smoke-test <all passed>, <script khác>; ảnh máy tính + điện thoại: <đường dẫn>; người duyệt độc lập / chuyên gia: <bắt được gì>
+Kiểm: smoke-test <all passed>, <script khác>; ảnh TRƯỚC/SAU máy tính + điện thoại: <đường dẫn>; người duyệt độc lập / chuyên gia: <bắt được gì>
 ```
 
 **Ảnh TRƯỚC và SAU (anh yêu cầu 17/12/2026, mọi lần báo kết quả có đổi giao diện):** chụp thật cả bản đang chạy (trước khi sửa: `git worktree add /tmp/truoc HEAD` rồi mở bằng một cổng khác, vd. 8766) và bản mới, cùng trang, cùng cỡ màn, ghép cạnh nhau có nhãn TRƯỚC / SAU (máy tính + điện thoại), đính kèm trong tin báo. Hoạt cảnh thì ghép vài khung hình theo thời gian. Khi chạy thử Cổng Mentor / Hỏi Mentor bằng Playwright luôn chặn `script.google.com` (`page.route(..., r => r.abort())` hoặc trả lời giả): không chặn là đụng máy chủ thật, vd. bấm tên Mentor sẽ vào trực thật.

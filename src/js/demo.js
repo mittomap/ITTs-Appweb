@@ -12,7 +12,7 @@
    nên sửa nội dung trong admin thì dữ liệu mẫu hôm sau đi theo. */
 (function (A) {
   const { store } = A;
-  const VER = 2; /* 17/12/2026: dựng lại để trả Phần 1 Buổi 1 anh lỡ xóa bằng bản cũ. Đổi số này khi đổi cách dựng để mọi máy dựng lại ngay, không chờ sang ngày */
+  const VER = 3; /* 17/12/2026 (3): tên học viên mẫu theo máy (A.demoWho). (2): dựng lại để trả Phần 1 Buổi 1 anh lỡ xóa bằng bản cũ. Đổi số này khi đổi cách dựng để mọi máy dựng lại ngay, không chờ sang ngày */
   const DAY = 864e5, SOFT = ['cards', 'speak', 'write', 'ar'];
   /* localStorage 'itts-demo-off' = '1': tắt dữ liệu mẫu riêng trên trình duyệt này (dùng cho script kiểm thử cần trạng thái trống) */
   const off = () => { try { return localStorage.getItem('itts-demo-off') === '1'; } catch (e) { return false; } };
@@ -25,6 +25,22 @@
   const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
     h ^= h >>> 16; h = Math.imul(h, 2246822507); h ^= h >>> 13; h = Math.imul(h, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
 
+  /* Học viên mẫu theo máy (anh 17/12/2026: "tài khoản demo thay đổi", "random theo mỗi máy"): mỗi trình duyệt bốc ngẫu nhiên một tên trong RULES.demoNames
+     (admin › Cài đặt › Tài khoản mẫu) và giữ cố định trên máy đó (localStorage itts-demo-who), F5 hay làm mới dữ liệu mẫu hằng ngày vẫn giữ tên.
+     Quản trị bỏ tên đang dùng khỏi danh sách thì máy đó bốc lại. Email, số điện thoại giả suy từ tên. Bỏ khi chạy thật (docs/04) */
+  const WHO = 'itts-demo-who';
+  const fold = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+  A.demoWho = () => {
+    const L = String(A.rule('demoNames') || 'Nguyễn Minh Anh').split(/[,\n]/).map((x) => x.trim().replace(/\s+/g, ' ')).filter(Boolean);
+    if (!L.length) L.push('Nguyễn Minh Anh');
+    let v = null; try { v = JSON.parse(localStorage.getItem(WHO) || 'null'); } catch (e) { v = null; }
+    if (!v || !v.fullName || !L.includes(v.fullName)) {
+      const full = L[Math.floor(Math.random() * L.length)] || 'Nguyễn Minh Anh', w = full.split(' ');
+      v = { fullName: full, name: w.length >= 3 ? w.slice(-2).join(' ') : w[w.length - 1], phone: '0900000' + String(Math.floor(Math.random() * 1e3)).padStart(3, '0') /* dãy số rõ là giả, không trùng số thật */, email: fold(w.slice(-2).join('')).toLowerCase().replace(/[^a-z0-9]/g, '') + '.demo@example.com' };
+      try { localStorage.setItem(WHO, JSON.stringify(v)); } catch (e) { /* bỏ qua */ }
+    }
+    return v;
+  };
   const KEEP = ['buddy', 'buddyNames'];
   const LS = { reports: 'itts-reports', regs: 'itts-exam-regs' };
   const readL = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
@@ -192,7 +208,8 @@
   /* ---------- Dựng toàn bộ ---------- */
   function seed() {
     const S0 = wipe();
-    Object.assign(S0.profile, { name: 'Minh Anh', fullName: 'Nguyễn Minh Anh', phone: '0901234567', email: 'minhanh.demo@example.com', contactSeed: 1, target: 'B1', dailyGoal: 0 });
+    const who = A.demoWho();
+    Object.assign(S0.profile, { name: who.name, fullName: who.fullName, phone: who.phone, email: who.email, contactSeed: 1, target: 'B1', dailyGoal: 0 });
     S0.pace = { s: [], nudge: {} };
     /* Ngày có học: 12 ngày liền tới hôm nay (chuỗi đang giữ), trước đó học rải rác 3 tuần */
     const streakDays = Array.from({ length: 12 }, (x, i) => -11 + i), older = [-14, -15, -17, -19, -20, -22, -24, -27, -29, -32];

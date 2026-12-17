@@ -10,8 +10,8 @@
   A.COURSES = [
     { id: 'vstep-a2', title: 'Pre-VSTEP', exam: 'VSTEP', target: 'A2', targetName: 'A2 vững', band: 'Pre-VSTEP · cầu nối sang B1', owned: false, content: false, sessions: 24, mins: 120, perWeek: 3,
       cover: '', short: 'Xây nền ngữ pháp, từ vựng A1–A2 và làm quen dạng đề VSTEP trước khi vào khóa B1.' },
-    { id: 'vstep-b1', exam: 'VSTEP', target: 'B1', targetName: 'Đạt B1', band: 'Điểm VSTEP 4.0–5.5', owned: true, content: true, sessions: 29, mins: 120, perWeek: 3,
-      cover: '', short: 'Đạt B1 với đủ 4 kỹ năng theo đúng dạng đề VSTEP bậc 3–5, có 2 Full Mock trên máy và chữa 1-1.' },
+    { id: 'vstep-b1', exam: 'VSTEP', target: 'B1', targetName: 'Đạt B1', band: 'Điểm VSTEP 4.0–5.5', owned: true, content: true, sessions: 27, mins: 120, perWeek: 3,
+      cover: '', short: 'Đạt B1 với đủ 4 kỹ năng theo đúng dạng đề VSTEP bậc 3–5, có Full Mock trên máy và chữa 1-1.' },
     { id: 'vstep-b2', exam: 'VSTEP', target: 'B2', targetName: 'Bứt tốc B2', band: 'Điểm VSTEP 6.0–8.0', owned: true, content: false, sessions: 36, mins: 120, perWeek: 3,
       cover: '', short: 'Bứt tốc lên B2: đọc bài học thuật, nghe bài giảng, luận 4 dạng, nói lập luận chủ đề xã hội.' },
     { id: 'vstep-b1ct', title: 'VSTEP B1 Cấp tốc', exam: 'VSTEP', target: 'B1', lvlLabel: 'Cấp tốc', targetName: 'Đạt B1 (bậc 3)', band: 'Trung bình 4 kỹ năng từ 4.0', owned: false, content: false, sessions: 12, mins: 120, perWeek: 3,

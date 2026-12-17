@@ -238,13 +238,14 @@ function mqClock(e, now, T, ch) {
   var sOk = zKnown ? now - (+e.zSeen || 0) < MQ_SEEN_MS || now - (+e.sSeen || 0) < 15000 : now - (+e.sSeen || +e.inAt || 0) < (+e.sWin || MQ_SEEN_MS);
   var run = mOk && sOk, pz = !mOk ? 'm' : !sOk ? 's' : '';
   /* Chỉ cộng tới lần cuối còn thấy cả hai (cộng thêm một nhịp 15 giây), để thời gian lúc rớt mạng không bị tính oan */
-  var sLast = Math.max(+e.zSeen || 0, +e.sSeen || 0, +e.inAt || 0), mLast = mqLiveAt(e.room), upto = Math.min(now, sLast + 15000, mLast + 15000);
+  /* Trang Mentor đang báo ai trong Zoom (zKnown) thì biết gần đúng lúc học viên rời, chỉ cộng thêm một nhịp hỏi (4 giây): hai bên đồng hồ khớp nhau (anh 17/12/2026: Mentor dừng 4:06, học viên 4:21) */
+  var sLast = Math.max(+e.zSeen || 0, +e.sSeen || 0, +e.inAt || 0), mLast = mqLiveAt(e.room), upto = Math.min(now, sLast + (zKnown ? 4000 : 15000), mLast + 15000);
   if (e.run && e.tick) e.used = (+e.used || 0) + Math.max(0, Math.min(upto - e.tick, MQ_SEEN_MS));
   if (!!e.run !== run || (e.pz || '') !== pz) ch[e.id] = e;
   e.run = run; e.pz = pz; e.tick = now;
   if (sOk) e.sGone = 0; else if (!e.sGone) e.sGone = now;
   if ((+e.used || 0) >= T) { e.status = 'done'; e.endAt = now; e.endWhy = 'time'; e.run = false; ch[e.id] = e; }
-  else if (e.sGone && now - e.sGone > MQ_GONE_MS) { e.status = 'done'; e.endAt = now; e.endWhy = 'gone'; e.run = false; ch[e.id] = e; }
+  else if (e.sGone && now - e.sGone > MQ_GONE_MS) { e.status = 'done'; e.endAt = now; e.endWhy = 'gone'; e.lost = 1; e.run = false; ch[e.id] = e; }
 }
 function mqBack(e, ch) {
   if (e.status === 'in') { e.run = false; e.pz = ''; e.backs = (+e.backs || 0) + 1; }
@@ -371,7 +372,9 @@ function mqHandle(p) {
   /* Ca trực: mỗi phòng một Mentor. Nhịp của trang Điều hành chỉ gia hạn phòng do chính máy đó đang trực */
   var cid = String(p.cid || '').slice(0, 40), by = String(p.by || '').slice(0, 60).trim() || 'Mentor';
   var mine = function (id) { var v = S.live[id]; return v && typeof v === 'object' && v.cid === cid; };
-  if (admin && p.live && cid) String(p.live).split(',').forEach(function (id) { if (/^\w{1,20}$/.test(id) && canRoom(id) && (mine(id) || !mqLiveOn(id, Date.now()))) S.live[id] = { at: Date.now(), by: mine(id) ? S.live[id].by : by, cid: cid, tid: tid, op: who && who.open ? 1 : 0, zk: mine(id) ? S.live[id].zk || 0 : 0, pause: mine(id) ? +S.live[id].pause || 0 : 0 }; });
+  /* Máy vừa Kết thúc ca (S.off[cid]): nhịp "live" của lần hỏi gửi trước lệnh tắt tới sau không được bật lại phòng trong 2 phút (anh 17/12/2026: kết thúc ca rồi F5 lại vào trực); chỉ lệnh Vào trực (live on=1) mới bật lại */
+  S.off = S.off || {}; Object.keys(S.off).forEach(function (k) { if (Date.now() - S.off[k] > 120000) delete S.off[k]; });
+  if (admin && p.live && cid && !S.off[cid]) String(p.live).split(',').forEach(function (id) { if (/^\w{1,20}$/.test(id) && canRoom(id) && (mine(id) || !mqLiveOn(id, Date.now()))) S.live[id] = { at: Date.now(), by: mine(id) ? S.live[id].by : by, cid: cid, tid: tid, op: who && who.open ? 1 : 0, zk: mine(id) ? S.live[id].zk || 0 : 0, pause: mine(id) ? +S.live[id].pause || 0 : 0 }; });
   /* Có mặt trong phòng: trang thầy báo đang mở Zoom nhúng (zk = phòng) và những lượt thấy trong Zoom (zin); trang học viên báo đang ở phòng (here: 1 Zoom trong trang, 2 app Zoom) */
   if (admin && cid && /^\w{1,20}$/.test(String(p.zk || '')) && mine(String(p.zk))) { S.live[p.zk].zk = Date.now(); String(p.zin || '').split(',').forEach(function (id) { var z = S.list.filter(function (e) { return e.id === id && e.room === p.zk; })[0]; if (z) z.zSeen = Date.now(); }); }
   if (!admin && owner && p.here) S.list.forEach(function (e) { if (e.owner === owner && (e.status === 'in' || e.status === 'call')) { e.sSeen = Date.now(); e.sWin = p.here === '2' ? 120000 : MQ_SEEN_MS; } });
@@ -389,13 +392,13 @@ function mqHandle(p) {
     }
     if (lid === '-') { /* đã báo các phòng đều có Mentor */ }
     else if (!/^\w{1,20}$/.test(lid) || !cid) res = { ok: false, error: 'room' };
-    else if (p.on === '1') { if (mqLiveOn(lid, Date.now()) && !mine(lid)) res = { ok: false, error: 'Phòng này đang có ' + (S.live[lid].by || 'Mentor khác') + ' trực. Bạn chọn phòng còn lại nhé.' }; else {
+    else if (p.on === '1') { if (cid) delete S.off[cid]; if (mqLiveOn(lid, Date.now()) && !mine(lid)) res = { ok: false, error: 'Phòng này đang có ' + (S.live[lid].by || 'Mentor khác') + ' trực. Bạn chọn phòng còn lại nhé.' }; else {
       /* Quản trị mở ca mà không ghi tên riêng: lấy tên Mentor được phân phòng này để học viên thấy đúng thầy đang trực */
       var lby = by; if (who && who.admin && /^mentor$/i.test(lby)) { var tm = mqTeam().filter(function (m) { return m.on !== false && (m.rooms || []).indexOf(lid) >= 0; }); if (tm.length === 1) lby = tm[0].name; }
       S.live[lid] = { at: Date.now(), by: lby, cid: cid, tid: tid, op: who && who.open ? 1 : 0, zk: mine(lid) ? S.live[lid].zk || 0 : 0, pause: mine(lid) ? +S.live[lid].pause || 0 : 0 };
     } }
     /* Kết thúc ca (thầy) hoặc Kết thúc phòng (quản trị): học viên trong phòng về lại đầu hàng chờ, giữ thời gian đã dùng */
-    else if (mine(lid) || (p.force === '1' && who.admin)) { delete S.live[lid]; S.list.forEach(function (e) { if (e.room === lid && (e.status === 'call' || e.status === 'in')) mqBack(e, ch); }); }
+    else if (mine(lid) || (p.force === '1' && who.admin)) { if (mine(lid) && cid) S.off[cid] = Date.now(); delete S.live[lid]; S.list.forEach(function (e) { if (e.room === lid && (e.status === 'call' || e.status === 'in')) mqBack(e, ch); }); }
     else res = { ok: false, error: 'Phòng này không do máy bạn trực.' };
   }
   /* Tạm nghỉ (trước đây Ngưng nhận học viên): phòng không mời người mới trong breakSecs giây, lượt đang diễn ra vẫn tiếp tục. Hết giờ hoặc bấm Nhận lại ngay thì tự mời người kế tiếp */
@@ -517,7 +520,7 @@ function mqHandle(p) {
     var r0 = find(S.list, p.id); if (r0 && (r0.status === 'wait' || r0.status === 'call')) { r0.status = 'skip'; r0.endAt = now; r0.endWhy = 'mentor'; ch[r0.id] = r0; }
   } else if (act === 'finish') {
     var f0 = S.list.filter(function (e) { return e.room === p.room && (e.status === 'in' || e.status === 'call'); })[0];
-    if (f0) { if (f0.status === 'call') { f0.status = 'skip'; f0.endWhy = 'mentor'; } else { f0.status = 'done'; f0.endWhy = 'mentor'; f0.mt = tid; f0.mtn = by; mqStatTurn(tid, (f0.used != null ? +f0.used : now - (f0.inAt || now)) / 60000, S.day); } f0.endAt = now; ch[f0.id] = f0; }
+    if (f0) { if (f0.status === 'call') { f0.status = 'skip'; f0.endWhy = 'mentor'; } else { f0.status = 'done'; f0.endWhy = 'mentor'; if (p.lost === '1' || f0.sGone) f0.lost = 1; /* Mentor đóng lượt lúc học viên đang vắng: học viên mở lại trang thấy báo lượt gặp sự cố, không tự vào lại */ f0.mt = tid; f0.mtn = by; mqStatTurn(tid, (f0.used != null ? +f0.used : now - (f0.inAt || now)) / 60000, S.day); } f0.endAt = now; ch[f0.id] = f0; }
     if (p.brk === '1' && S.live[p.room] && typeof S.live[p.room] === 'object') S.live[p.room].pause = now; /* Xong lượt, tạm nghỉ: một bước, không ai bị mời chen giữa */
     if (p.next === '1') mqCallNext(S, C, p.room, ch);
   } else if (act === 'credit') { /* cộng bù: ghi nhận sai sót của một lượt, cộng lại buổi cho đúng học viên đó */

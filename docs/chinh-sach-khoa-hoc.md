@@ -37,7 +37,7 @@ Trạng thái: **Khớp** (cũ đã đúng Sheet), **Đã sửa 17/12** (cũ →
 | # | Mục | Sheet 17/12 ghi | App / web trước 17/12 | Trạng thái |
 |---|---|---|---|---|
 | 1 | Các khóa, thứ tự | 5 khóa: Pre-VSTEP → VSTEP B1 → VSTEP B2; Khóa 4 **VSTEP B1 Cấp tốc** 12 buổi (A1+/A2 → B1, "thay cho VSTEP B1 30 buổi", học trực tuyến có giáo viên + tự học trên app OLMS); Khóa 5 VSTEP B2 Cấp tốc đang xây dựng. Không còn khóa Luyện đề cấp tốc 6 full test | `PATHS.VSTEP` = A2, B1, B2, **Luyện đề** (`vstep-ld`, 12 buổi, 6 full test, có trong Trọn bộ) | Đã sửa 17/12 lượt 2: bỏ `vstep-ld` (bài, đề luyện chuyển sang B2 / B1 Cấp tốc), thêm `vstep-b1ct` 12 buổi (lộ trình, trang khóa theo Sheet, chưa có bài). `PATHS.VSTEP` = Pre-VSTEP → B1 → B2 đúng lộ trình Sheet; B1 Cấp tốc là đường nhanh thay B1, bán khóa lẻ, không nằm trong lộ trình nên Trọn bộ VSTEP còn 3 khóa (**treo hỏi sau**: Trọn bộ có gồm B1 Cấp tốc không, học phí B1 Cấp tốc Sheet ghi chưa chốt, app đang dùng giá Khóa lẻ 15/12) |
-| 2 | Số buổi Pre-VSTEP, B1, B2 | 24 / 30 / 36 | 24 / 30 / 36 | Đã sửa 17/12 lượt 2: B1 còn **29** buổi (Sheet ghi "BỎ" buổi 29). Treo: Course Map vẫn ghi 30 buổi / 60 giờ |
+| 2 | Số buổi Pre-VSTEP, B1, B2 | 24 / 30 / 36 | 24 / 30 / 36 | Đã sửa 17/12 lượt 2: B1 còn **27** buổi, 54 giờ, 9 tuần. Tab VSTEP B1 tô đỏ buổi 28, 29, 30 và ghi "BỎ" (ô E34); anh xác nhận 27 buổi. Treo: Course Map và ô F3 vẫn ghi 30 buổi / 60 giờ |
 | 3 | Thời lượng | Lớp 2 giờ/buổi, 3 buổi/tuần; 48 / 60 / 72 giờ; 8 / 10 / 12 tuần | App tự học: mỗi buổi khoảng 50 / 55 / 55 phút (số phút app tự tính), tuần theo nhịp học viên chọn; web "mỗi ngày một buổi", "{mins} phút/buổi"; bài fanpage "50–60 phút" | Đã sửa 17/12 lượt 2 (anh: "Sheet trên hết"): khóa VSTEP `mins: 120`, `perWeek: 3`; app ghi "2 giờ", khối Thời lượng "N buổi · N giờ · N tuần"; web thẻ khóa "120 phút/buổi", bỏ "mỗi ngày một buổi" ở landing VSTEP; fanpage sửa |
 | 4 | Tên khóa ngắn (thẻ, giỏ, giá, SEO web) | "Pre-VSTEP", "VSTEP B1", "VSTEP B2" | "VSTEP A2" (mục tiêu "Nền tảng A2"; Sheet "A2 vững"), "VSTEP B1", "VSTEP B2" (mục tiêu "Đạt B2"); web SEO "khóa A2, B1, B2 và Luyện đề", "từ A2 đến B2" | Đã sửa 17/12 lượt 2: "Pre-VSTEP" (mục tiêu "A2 vững"), B2 "Bứt tốc B2"; web SEO, H2, FAQ |
 | 5 | Tên đầy đủ trang khóa | Pre-VSTEP – Xây nền vững A2; VSTEP B1 – Đạt B1 (bậc 3); VSTEP B2 – Bứt tốc B2 (bậc 4) | Như Sheet nhưng thiếu "(bậc 3)", "(bậc 4)" | Đã sửa 17/12 → thêm "(bậc 3)", "(bậc 4)" |
@@ -58,7 +58,7 @@ Trạng thái: **Khớp** (cũ đã đúng Sheet), **Đã sửa 17/12** (cũ →
 | 20 | Trọng tâm, "học xong" B1, B2 | Cột Trọng tâm, Đầu ra | Như Sheet, trừ chỗ "chữa 1-1" (#14, #15) và chi tiết lớp (Teacher's Guide) | Khớp |
 | 21 | Tên, mục tiêu 90 buổi Pre-VSTEP, B1, B2 | 3 tab từng khóa | Trùng từng chữ (chuyên gia so bằng script), trừ #22–24 | Khớp |
 | 22 | Pre-VSTEP buổi 1 | "Làm quen **lớp** + Thông tin bản thân" | "Làm quen **bài thi** + …" | Đã sửa 17/12 lượt 2: "Làm quen lớp + Thông tin bản thân" |
-| 23 | B1 buổi 25–30 | Buổi 26 tên "Full Mock 2" (nội dung chữa đề), 27 "Full Mock 3" (nhóm kỹ năng yếu), 28 lại "Full Mock 2"; buổi 29 "Chữa Mock 2 + chữa 1-1" có ghi chú "BỎ"; tab Chi tiết chỉ có Full Mock buổi 25, 28 | 26 "Chữa Mock 1 + bài chữa Viết, Nói", 27 "Clinic kỹ năng yếu + chủ đề Nói còn lại", 29 "Chữa Mock 2 + bài chữa" | Đã sửa 17/12 lượt 2: lộ trình buổi 26 "Full Mock 2", 27 "Full Mock 3" theo tên Sheet; bỏ buổi 29; buổi 30 thành 29. Bài trong app buổi 26, 27 vẫn là chữa đề, clinic (đúng nội dung Sheet). **Treo hỏi sau**: tên buổi 26, 28 trùng "Full Mock 2" |
+| 23 | B1 buổi 25–30 | Buổi 26 tên "Full Mock 2" (nội dung chữa đề), 27 "Full Mock 3" (nhóm kỹ năng yếu), 28 lại "Full Mock 2"; buổi 29 "Chữa Mock 2 + chữa 1-1" có ghi chú "BỎ"; tab Chi tiết chỉ có Full Mock buổi 25, 28 | 26 "Chữa Mock 1 + bài chữa Viết, Nói", 27 "Clinic kỹ năng yếu + chủ đề Nói còn lại", 29 "Chữa Mock 2 + bài chữa" | Đã sửa 17/12 lượt 2: bỏ buổi 28, 29, 30 (tô đỏ + "BỎ", anh xác nhận). Lộ trình buổi 26 "Full Mock 2", 27 "Full Mock 3" theo tên Sheet; bài trong app buổi 26, 27 là chữa đề, clinic (đúng nội dung Sheet). B1 không còn buổi Tổng kết riêng; điều kiện thi / lên B2 ghi ở trang khóa |
 | 24 | B2 buổi 19, 31 | "chữa 1-1"; buổi 31 "2 tuần cuối" | "bài chữa"; "các buổi cuối" | Đã sửa 17/12 lượt 2: "chữa 1-1", "2 tuần cuối" |
 | 25 | Khóa Luyện đề (`vstep-ld`) trên app: trang khóa, 12 buổi, ngưỡng sẵn sàng thi trong buổi 12 | Sheet lần 1 có (Khóa 4); Sheet lần 2 đã bỏ | Có trên app, web (thẻ khóa, Trọn bộ "4 khóa", FAQ, SEO) | Đã sửa 17/12 lượt 2: bỏ khỏi app, web (Trọn bộ còn 4 khóa VSTEP gồm B1 Cấp tốc). **Treo hỏi sau**: giá Trọn bộ có gồm B1 Cấp tốc không |
 | 26 | Định dạng đề, thang điểm VSTEP | Nghe 3 phần 35 câu ~40'; Đọc 4 bài 40 câu 60'; Viết 60' (Task 1 **từ** 120 từ, Task 2 **từ** 250 từ, nặng gấp đôi); Nói 3 phần ~12'; TB 4 kỹ năng làm tròn 0,5; 4.0–5.5 B1, 6.0–8.0 B2, 8.5–10 C1 | App `VSTEP_FORMAT` (web Cấu trúc đề đọc theo) ghi "khoảng 120 từ", "khoảng 250 từ"; bài fanpage hẹn giờ "~120 từ", "~250 từ"; phần còn lại khớp | Đã sửa 17/12 trên app, web; lượt 2 sửa bài fanpage hẹn giờ |
@@ -70,9 +70,9 @@ Trạng thái: **Khớp** (cũ đã đúng Sheet), **Đã sửa 17/12** (cũ →
 ## 4. Treo hỏi sau (Sheet không nói tới hoặc tự mâu thuẫn, 17/12/2026)
 
 1. B2 có bắt buộc học xong B1 không (tab B2 ghi "học xong khóa VSTEP B1", tab Chi tiết chỉ ghi điểm B1).
-2. Course Map vẫn ghi B1 30 buổi / 60 giờ trong khi tab B1 ghi "BỎ" buổi 29 (app làm 29 buổi, 58 giờ).
+2. Course Map, ô F3 tab B1 vẫn ghi B1 30 buổi / 60 giờ / 10 tuần; anh xác nhận 27 buổi (app: 27 buổi, 54 giờ, 9 tuần). Sale cần sửa Sheet cho khớp. Bài "Chọn hướng đi sau khóa B1" (buổi Tổng kết cũ) đã bỏ cùng buổi.
 3. Tab B1, B2 ghi "chưa đạt: học Luyện đề cấp tốc" nhưng khóa này Sheet đã bỏ (app ghi ôn bổ trợ, thi lại sau 2 tuần).
-4. Tên buổi B1: 26 và 28 cùng "Full Mock 2", 27 "Full Mock 3" nhưng nội dung là chữa đề, clinic.
+4. Tên buổi B1: 26 "Full Mock 2", 27 "Full Mock 3" nhưng nội dung là chữa đề, clinic (sau khi bỏ 28–30, B1 chỉ còn 1 Full Mock trên máy ở buổi 25).
 5. Giá, học phí, Trọn bộ có gồm B1 Cấp tốc không; gói "Chấm Mock test 1-1" còn bán riêng không khi khóa đã có chữa 1-1.
 6. B1 Cấp tốc: Trọn bộ có gồm không (app hiện: không, Trọn bộ VSTEP 3 khóa); học phí riêng (Sheet: đang đề xuất; app dùng giá Khóa lẻ). Bài trong app chưa soạn (chỉ có lộ trình 12 buổi, trang khóa); "OLMS" ghi đúng chữ Sheet.
 7. VSTEP B2 Cấp tốc: Sheet ghi đang xây dựng, chờ anh gửi.
@@ -80,7 +80,7 @@ Trạng thái: **Khớp** (cũ đã đúng Sheet), **Đã sửa 17/12** (cũ →
 
 ### Sửa thêm sau khi chuyên gia soát (17/12 lượt 2)
 
-- Bài B1 buổi 29 (bảng "Chọn hướng đi sau khóa B1") và B2 buổi 36 (bảng "Từ điểm Mock 3 đến quyết định", 4 câu trắc nghiệm, mục tự đánh giá): bỏ "học Luyện đề cấp tốc"; ngưỡng thi B1 sửa theo Sheet (Mock cuối khóa từ 4,5, không kỹ năng nào dưới 3,5; vào B2 từ 5,0).
+- Bài B1 buổi Tổng kết cũ (bảng "Chọn hướng đi sau khóa B1") đã bỏ cùng buổi 28–30. B2 buổi 36 (bảng "Từ điểm Mock 3 đến quyết định", 4 câu trắc nghiệm, mục tự đánh giá): bỏ "học Luyện đề cấp tốc"; ngưỡng thi B1 sửa theo Sheet (Mock cuối khóa từ 4,5, không kỹ năng nào dưới 3,5; vào B2 từ 5,0).
 - Lộ trình B2 buổi 36: "quyết định thi ngay hay luyện bổ trợ kỹ năng yếu, thi Mock lại sau 2 tuần" (Sheet còn ghi Luyện đề cấp tốc, khóa đã bỏ).
 - Đầu vào B1: "Đạt Pre-VSTEP (Mini Test VSTEP.2 từ 6.5/10)" theo Sheet.
 - B1 Cấp tốc ô Học liệu: tiêu đề "Tài liệu trung tâm + OLMS" (trường mới `booksHead`), bỏ ghi chú nội bộ "đã chốt 17/12/2026", ghi rõ "ngoài giờ học" cho 45 phút tự học/ngày.
