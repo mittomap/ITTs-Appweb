@@ -84,7 +84,7 @@
     C('payment', `.qtr-tbl-wrap[data-key="PAYMENT"]`, 'Cách thanh toán', 'Các cách hiện ở trang thanh toán. Tắt Đang dùng để ẩn một cách, mũi tên để đổi thứ tự.', 'think'),
 
     /* Gói & giá */
-    S('plans', 'ed-row', 'Gói khóa học', 'Khóa lẻ 6 / 12 tháng cho 1 khóa (cũng là giá gia hạn), Trọn bộ cho cả lộ trình kỳ thi, Trọn bộ kèm Mentor. Bấm gói để đổi tên, giá, số tháng, quà tặng.', 'hi'),
+    S('plans', 'ed-row', 'Gói khóa học', 'Khóa lẻ (gói ngắn hoặc dài) cho 1 khóa (cũng là giá gia hạn), Trọn bộ cho cả lộ trình kỳ thi, Trọn bộ kèm Mentor. Bấm gói để đổi tên, giá, số tháng, quà tặng.', 'hi'),
     S('plans', 'ed-add', 'Thêm gói', 'Thêm gói mới từ khung gói đầu. Bật Trọn bộ để gói mở cả lộ trình; điền Tháng Mentor để gói kèm Mentor.', 'think'),
 
     /* Mã giới thiệu */

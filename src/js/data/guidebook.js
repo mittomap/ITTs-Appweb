@@ -241,7 +241,7 @@
         ], 'Nhận danh hiệu mới, bạn có thể chia sẻ ảnh danh hiệu với bạn bè.', '#/ho-so/danh-hieu'),
       P(H, 'Hồ sơ và mua khóa', 'thanh-toan', 'Mua khóa và thanh toán',
         'Chọn gói, nhập mã giới thiệu nếu có, chọn cách thanh toán. Đơn chuyển khoản có mã QR điền sẵn số tiền và nội dung.', [
-          I('Chọn gói', 'Chỉ khóa này (Khóa lẻ 6 hoặc 12 tháng) hay cả lộ trình (Trọn bộ, có thể kèm Mentor). Nhãn Nên chọn là gói lợi nhất.', 'text:Khóa lẻ 12 tháng'),
+          I('Chọn gói', 'Chỉ khóa này (Khóa lẻ, gói ngắn hoặc dài) hay cả lộ trình (Trọn bộ, có thể kèm Mentor). Nhãn Nên chọn là gói lợi nhất.', 'text:Khóa lẻ 12 tháng'),
           I('Người mua', 'Thông tin tài khoản dùng cho đơn. Bấm Sửa nếu cần đổi.', 'text:Người mua'),
           I('Mã giới thiệu', 'Nhập mã rồi bấm Áp dụng, tổng tiền giảm ngay.', 'text:Mã giới thiệu'),
           I('Cách thanh toán', 'Chuyển khoản, ví điện tử.', 'text:Thanh toán bằng'),
@@ -360,7 +360,7 @@
         ], 'Giảm khi mua từ 2 module và giá cả bộ sửa ở Bán hàng › Bảng giá › thẻ Module.', '#/module'),
 
       P(Q, 'Bán hàng', 'doi-gia', 'Đổi giá gói học',
-        'Khóa lẻ 6 / 12 tháng cho 1 khóa (cũng là giá gia hạn), Trọn bộ cho cả lộ trình kỳ thi.', [
+        'Khóa lẻ (gói ngắn hoặc dài) cho 1 khóa (cũng là giá gia hạn), Trọn bộ cho cả lộ trình kỳ thi.', [
           I('Các gói', 'Bấm gói để đổi tên, giá, số tháng, quà tặng, dòng mô tả dưới giá.', 'ed-row'),
           I('Thêm gói', 'Bật Trọn bộ để gói mở cả lộ trình; điền Tháng Mentor để gói kèm Mentor.', 'ed-add'),
           I('Các thẻ của Bảng giá', 'Thẻ Mentor: giá Mentor. Thẻ Module: giảm khi mua từ 2 module, giá cả bộ. Giá từng module sửa ở trang của module đó.', 'tabs')
