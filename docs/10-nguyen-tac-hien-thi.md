@@ -246,3 +246,45 @@ Lỗi gốc: mọi thông báo là một dải đen giữa đáy màn, cùng m�
 - **Nhấn là thấy ngay:** mọi nút chung (`.btn`, `.qtr-btn`, `.seg button`) lún xuống / thu nhỏ nhẹ và đổi nền ngay lúc nhấn (CSS `:active` trong `app.css`). Nút mới phải dùng các lớp này, không tự viết nút không có trạng thái nhấn.
 - **Đang xử lý:** việc phải chờ máy chủ thì nút vừa bấm hiện vòng xoay nhỏ trong nút và bị khóa tới khi xong (`A.busyBtn(promise, nút?)` trong `util.js`, lớp `.is-busy`, `aria-busy`), tránh bấm hai lần. Mọi thao tác gửi máy chủ của Hỏi Mentor / Cổng Mentor (`send()` trong `mentorq.js`, trừ các lượt đọc trạng thái) tự gọi; việc chờ máy chủ ở chỗ khác thì gọi `A.busyBtn` ở chỗ đó.
 - **Xong:** kết quả hiện bằng bong bóng cạnh chỗ bấm (mục 22), cả khi máy chủ trả lời chậm.
+
+## 24. Bảng thông báo phần Mentor theo trạng thái (17/12/2026, anh: "kiểm logic nội dung hoặc hoạt cảnh của các thông báo đối với status phòng hoặc trạng thái chọn người dùng")
+Kiểu: **Bóng** = bong bóng cạnh chỗ vừa bấm (mục 22, tự tắt); **Thẻ** = thẻ cố định góc trên (tự đến, có chuông/bíp với Cổng Mentor); **Trong trang** = chữ ngay trong khối liên quan. Mọi chữ sửa ở admin › Hỏi Mentor › Chữ (khóa trong ngoặc). Tên người trong Zoom luôn bỏ mã lượt "(8641)" khi đưa vào chữ báo.
+
+**Cổng Mentor (Điều hành buổi)**
+
+| Trạng thái phòng / người đang chọn | Sự kiện | Báo gì | Kiểu |
+|---|---|---|---|
+| Đang trực, phòng trống hoặc có lượt | Học viên mới vào hàng chờ | Có học viên mới vào hàng chờ: tên (`sayNew`) | Thẻ, bíp |
+| Đang gọi học viên | Học viên vào phòng (máy chủ báo `in`) | Học viên đã vào phòng (`sayIn`) | Thẻ, bíp |
+| Học viên đang trong phòng | Mentor bấm Xong lượt | Đã xong lượt của tên (`tDone`) | Bóng |
+| Học viên đang trong phòng | Xong lượt, mời tiếp | Đã xong lượt của A, đang mời B (`tDoneNext`) | Bóng |
+| Phòng trống / bỏ lượt | Mời người kế tiếp, mời một người | Đã mời tên (`tInvited`) | Bóng |
+| Vừa xong lượt (2 phút, chỉ lượt đã vào phòng; khớp theo mã lượt, lượt không có mã mới khớp theo tên) | Học viên đó còn trong Zoom hoặc bị Zoom đẩy về phòng chờ | **Không báo** người lạ; app học viên tự rời, sau 30 giây còn thì app mời ra **đúng người đó theo id Zoom** (không tìm lại theo tên, không bao giờ mời người đang khớp lượt hiện tại), không báo | (không) |
+| Bất kỳ | Người không khớp lượt nào (không phải học viên vừa xong; mọi bản trong Zoom khớp lượt hiện tại đều không tính là lạ, vd. học viên F5) vào Zoom | Chú ý: tên không có trong hàng chờ, đang ở phòng chờ Zoom / ở trong phòng (`sayOdd`, `whereHold`, `whereIn`) + khối đỏ trong thẻ Trong Zoom | Thẻ cảnh báo, bíp |
+| Bất kỳ | Người lạ quá 20 giây liên tục (thôi là người lạ thì đếm lại từ đầu), app tự mời ra | Đã mời tên ra khỏi phòng vì không khớp (`sayKick`) | Thẻ cảnh báo |
+| Bất kỳ | Mentor bấm Cho vào / Tắt mic / Tắt mic tất cả / Mời ra (Zoom làm xong) | `zAdmitted` / `zMuted` / `zMutedAll` / `zExpelled` | Bóng |
+| Bất kỳ | Zoom từ chối các lệnh trên | Chưa cho vào được / Chưa tắt được mic / Chưa mời ra được | Thẻ lỗi |
+| Học viên đang trong phòng | Xong lượt, tạm nghỉ | Tạm nghỉ … giây, hết giờ app tự mời người kế tiếp (`tBreak`) | Bóng |
+| Tạm nghỉ (tự hết giờ) | Hết giờ nghỉ | Hết tạm nghỉ, app đang mời người kế tiếp (`tBreakEnd`) | Thẻ, chuông nhẹ |
+| Bất kỳ | Bấm một lượt **khác** ở danh sách Hôm nay | Hồ sơ đã đổi sang tên (`hSeeBelow`); có ghi chú sửa dở của người trước thì "Đã lưu ghi chú của A, hồ sơ đã đổi sang B" (`hSavedSee`). Thẻ Hồ sơ nháy nền nhạt một lần; một cột (điện thoại) thì cuộn tới thẻ Hồ sơ trước. Bấm lại đúng dòng đang chọn: không báo | Bóng (đặt theo dòng, không theo con trỏ) + nháy nền |
+| Mọi nút gửi máy chủ | Đang chờ trả lời | Vòng xoay trong nút, khóa nút (mục 23) | Trong nút |
+
+Bong bóng của Xong lượt và của dòng Hôm nay đặt theo nút/dòng vừa bấm (`near: 'btn'`), không theo con trỏ, để không đè tên vừa chọn, đồng hồ gọi.
+
+Còn lại, ngoài bảng (đã có từ trước, giữ nguyên): Kết thúc ca / Mentor mất kết nối lâu thì học viên được đưa về hàng chờ (hộp `backTitle`); lỡ lượt hoặc Mentor bỏ lượt (hộp `skipTitle`); học viên F5 lúc trong phòng tự vào lại (30 giây đầu); Mentor F5 thì không báo lại người đã có trong hàng/đã vào phòng (cố ý); mất mạng: Mentor thấy đèn kết nối, học viên chưa có báo riêng (việc còn làm, docs/04); Mentor bị khóa giữa ca: về màn đăng nhập. Danh sách Trong Zoom vẫn hiện tên kèm mã lượt (cố ý, để Mentor đối chiếu); chữ báo thì bỏ mã.
+
+Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diện (xanh lá đang trong phòng, xanh dương lượt đã xong), không viền, không vòng focus màu thương hiệu sau khi bấm chuột; đang đi bằng phím Tab thì có vòng focus màu trung tính (`html.kbd`).
+
+**Học viên (Hỏi Mentor)**
+
+| Trạng thái | Sự kiện | Báo gì | Kiểu |
+|---|---|---|---|
+| Chưa xếp hàng | Gửi câu hỏi / Xếp hàng | Đã gửi (`tSent`) / Đã xếp hàng (`tQueued`) | Bóng |
+| Đang chờ | Sửa, thêm ý, rút câu hỏi, đổi phòng | `tEdited`, `tAdded`, `tOff`, `tMoved` | Bóng |
+| Đang chờ | Đến lượt | Hộp lớn giữa màn hình + chuông (không phải thông báo nổi). Đã bấm Vào phòng thì thôi mọi nhắc | Hộp |
+| Đang vào phòng | Không lấy được vé / Zoom lỗi | `tNoZoom`, `tZoomLink` + Thử lại trong trang | Thẻ lỗi |
+| Đang vào phòng | Phòng Zoom chưa mở | `tZoomWait` | Thẻ cảnh báo |
+| Trong phòng | Còn 1 phút | `tWarn`, ở tới khi đóng hoặc hết lượt (tự đóng) | Thẻ cảnh báo |
+| Bỏ lỡ lượt | Vào muộn được nhận / không nhận | `lateOk` / `lateNo` | Thẻ |
+| Bất kỳ | Mentor giao bài, để lại lời dặn | `hwNew`, `tipNew` kèm nút Xem | Thẻ thông tin |
+| Bất kỳ | Máy chủ trả lỗi có chữ | chữ lỗi của máy chủ | Thẻ lỗi |

@@ -180,3 +180,8 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 
 - Đã sửa theo anh chốt: gói Trọn bộ + Mentor và Mentor không giới hạn 3 tháng ghi rõ "hỏi bài, chữa bài ngắn khi gọi video" (`src/js/account.js`); popup tư vấn trong app nói "trung tâm nhắn Zalo" thay vì "gọi lại" (`CONSULT.intro`, `CONSULT.doneText` trong `src/js/data/settings.js`, sửa được ở admin app). Liên hệ ưu tiên Zalo, đồng bộ với web giới thiệu.
 - **Việc tồn:** khi sale gửi chính sách mới (học phí, quyền lợi Mentor, đổi khóa, hoàn phí), rà lại toàn bộ câu chính sách và bảng giá: `PLANS`/`BUNDLES`/`MENTOR_*` trong `account.js`, câu đổi khóa 7 ngày ở trang Thanh toán, cùng web giới thiệu (Học phí, Hỏi đáp, landing v3). Web đã bỏ câu "Hơn 300 học viên đạt mục tiêu IELTS" vì chưa có số đối chiếu; có số thật thì thêm lại qua Quản trị web.
+
+## Thông báo phần Mentor: việc còn để sau (17/12/2026)
+
+- Học viên mất mạng giữa lúc chờ / trong phòng: hiện chưa có báo riêng (lần gửi máy chủ lỗi mạng chỉ trả rỗng). Nên có dòng báo trong trang "Mất kết nối, app đang thử lại" (bảng ở docs/10 mục 24).
+- Ghi nhật ký khi app tự mời một người ra khỏi Zoom (người lạ, sau Xong lượt) kèm lý do, để tra khi Mentor hỏi "sao học viên bị đẩy ra".

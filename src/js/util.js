@@ -291,11 +291,16 @@ window.App = window.App || {};
     if (on) { el.setAttribute('aria-busy', 'true'); el.setAttribute('aria-disabled', 'true'); el.classList.add('is-busy'); if (el._busySpin) el.classList.add('is-spin'); }
     else { el.removeAttribute('aria-busy'); el.removeAttribute('aria-disabled'); el.classList.remove('is-busy', 'is-spin'); el._busy = null; }
   };
-  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[aria-busy="true"]'); if (b) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.is-busy'); if (b && b._busy) { /* chỉ nút app đang khóa (A.busyBtn), không đụng aria-busy của vùng tải hay của Zoom */ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   document.addEventListener('touchstart', () => {}, { passive: true }); /* iOS Safari chỉ bật :active khi trang có trình nghe touchstart */
+  /* html.kbd: đang đi bằng phím Tab / mũi tên (bấm chuột, chạm thì bỏ). Dòng chọn trong danh sách chỉ hiện vòng focus khi đang dùng phím */
+  document.addEventListener('keydown', (e) => { if (/^(Tab|Arrow)/.test(e.key)) document.documentElement.classList.add('kbd'); }, true);
+  document.addEventListener('pointerdown', () => document.documentElement.classList.remove('kbd'), true);
   A.busyBtn = (pr, el) => {
     const L = tstLast;
-    el = el || (L && L.btn && Date.now() - L.t < 800 ? L.btn : null);
+    /* Chỉ nút của app (có data-a, data-mqa…, hoặc kiểu nút chung), không bao giờ là nút trong khung Zoom hay vùng giữ nguyên (data-keep):
+       lần gửi máy chủ tự động trùng lúc người dùng chạm nút mic, camera của Zoom không được khóa nhầm nút đó (chuyên gia QA 17/12/2026) */
+    if (!el && L && L.btn && Date.now() - L.t < 800 && L.btn.matches('[data-a],[data-mqa],[data-mqal],[data-v],.btn,.qtr-btn') && !L.btn.closest('[data-keep],.mq-zhost')) el = L.btn;
     if (!el || !pr || !pr.then || el._busy || !el.isConnected) return pr;
     const t0 = Date.now();
     el._busy = A.btnSig(el); el._busySpin = false; A.busyMark(el, true);
@@ -311,7 +316,7 @@ window.App = window.App || {};
     pr.then(end, end);
     return pr;
   };
-  const tstNear = (msg, type, ms) => {
+  const tstNear = (msg, type, ms, atBtn) => { /* atBtn: đặt theo nút/dòng vừa bấm, không theo con trỏ (vd. dòng danh sách: bong bóng theo con trỏ đè lên chính tên vừa chọn) */
     const L = tstLast, vw = innerWidth, vh = innerHeight;
     /* Chừa thanh trên cùng đang dính và thanh tab dưới (điện thoại): bong bóng không đè nút ở đó */
     let topY = 0, botY = vh;
@@ -325,7 +330,7 @@ window.App = window.App || {};
     document.body.appendChild(p);
     const w = p.offsetWidth, h = p.offsetHeight, M = 8;
     let x, y, below = false;
-    if (L.mouse && L.x != null) { x = L.x + 14; y = L.y + 18; below = true; if (x + w > vw - M) x = L.x - w - 10; if (y + h > vh - M) { y = L.y - h - 12; below = false; } }
+    if (L.mouse && L.x != null && !(atBtn && L.r)) { x = L.x + 14; y = L.y + 18; below = true; if (x + w > vw - M) x = L.x - w - 10; if (y + h > vh - M) { y = L.y - h - 12; below = false; } }
     else if (L.r) { x = L.r.l + L.r.w / 2 - w / 2; y = L.r.t - h - 10; if (y < topY + M) { y = L.r.b + 10; below = true; } }
     else { x = (vw - w) / 2; y = vh / 3; }
     x = Math.max(M, Math.min(vw - w - M, x)); y = Math.max(topY + M, Math.min(botY - h - M, y));
@@ -349,7 +354,7 @@ window.App = window.App || {};
     /* Vừa bấm xong, thông báo thường: bong bóng cạnh con trỏ / nút. Ngắn hơn thẻ (đọc ngay tại chỗ mắt đang nhìn), câu dài vẫn đủ thời gian đọc */
     /* Lỗi luôn ra thẻ cố định (có nút đóng, ở lâu hơn): mắt người dùng có thể đã rời chỗ bấm */
     if (type !== 'err' && !o.sticky && !o.long && !o.fixed && !o.action && tstLast && Date.now() - tstLast.t < TST_NEAR && !document.body.classList.contains('tour-on')) {
-      tstHost(); return tstNear(msg, type, Math.max(Math.min(30, Math.max(2, +(A.DISPLAY || {}).toastSecs || 4)) * 900, Math.min(10000, msg.length * 65)));
+      tstHost(); return tstNear(msg, type, Math.max(Math.min(30, Math.max(2, +(A.DISPLAY || {}).toastSecs || 4)) * 900, Math.min(10000, msg.length * 65)), o.near === 'btn');
     }
     const h = tstHost(), key = o.key || msg;
     tstPlace(h);
