@@ -38,7 +38,7 @@
     tick(); if (zheld) zhTimer = setInterval(tick, 1000);
   };
   const zattach = () => { const slot = document.getElementById('mq-zslot'); if (slot && zhost && zhost.parentNode !== slot) slot.appendChild(zhost); };
-  const zreset = () => { zmode = ''; zhost = null; zheld = false; zconn = false; clearInterval(zhTimer); clearInterval(zcTimer); clearInterval(zcHold); };
+  const zreset = () => { if (A.mq.engage) A.mq.engage(''); zmode = ''; zhost = null; zheld = false; zconn = false; clearInterval(zhTimer); clearInterval(zcTimer); clearInterval(zcHold); };
   /* Kỹ năng gợi ý theo tên phần học (học viên không phải chọn lại) */
   const skillOf = (n) => { const t = String(n || '').toLowerCase(), sk = C0().skills || []; const g = /read|đọc/.test(t) ? 'Đọc' : /listen|nghe/.test(t) ? 'Nghe' : /writ|viết/.test(t) ? 'Viết' : /speak|nói|pronun|phát âm/.test(t) ? 'Nói' : 'Ngữ pháp, từ vựng'; return sk.includes(g) ? g : sk[0] || g; };
 
@@ -370,10 +370,10 @@
           if (!A.mq.api()) { A.mq.enter(e.id); mic = true; cam = false; return true; } /* bản demo: khung gọi mô phỏng */
           /* Mọi máy (cả điện thoại) đều vào Zoom nhúng trong trang. Lỗi thì báo trong trang + Thử lại, lượt vẫn giữ.
              Không bao giờ mở link Zoom hay app Zoom ngoài: học viên không thấy ID, mật mã, link phòng */
-          joining = true; zerr = ''; A.rerenderView();
+          joining = true; zerr = ''; if (A.mq.engage) A.mq.engage(e.id); A.rerenderView();
           A.mq.ticket(e.id).then((t) => {
             joining = false;
-            if (!t || !t.signature) { A.toast(T('tNoZoom'), { type: 'err', long: true, key: 'mq-zoom' }); A.rerenderView(); return; }
+            if (!t || !t.signature) { A.mq.engage(''); A.toast(T('tNoZoom'), { type: 'err', long: true, key: 'mq-zoom' }); A.rerenderView(); return; }
             /* Đang kết nối: chưa báo có mặt (đồng hồ lượt chưa chạy), báo máy chủ giữ lượt mời mỗi 8 giây để lượt không bị tính là lỡ
                trong lúc Zoom còn đang nối (trước đây lượt mời hết 20 giây giữa chừng, app rời Zoom, Zoom báo mã lỗi 3 = hủy vào phòng) */
             zmode = 'sdk'; zconn = true; zhost = document.createElement('div'); zhost.className = 'mq-zhost'; zhost.setAttribute('data-keep', ''); A.rerenderView(); zattach();
@@ -399,7 +399,7 @@
                 if (z.kind === 'notStarted') { A.toast(T('tZoomWait'), { type: 'warn', long: true, key: 'mq-zoom' }); A.rerenderView(); return; }
                 zerr = z.kind === 'video' ? T('zNoVid') : z.code ? T('tZoomCode', { code: z.code }) : '-'; A.toast(T('tZoomLink'), { type: 'err', long: true, key: 'mq-zoom' }); A.rerenderView();
               });
-          }).catch(() => { joining = false; zerr = '-'; A.rerenderView(); });
+          }).catch(() => { joining = false; zerr = '-'; A.mq.engage(''); A.rerenderView(); });
           return true;
         }
         if (a === 'move' && e && !e.moved) {
