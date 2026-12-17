@@ -11,7 +11,7 @@
     { id: 'vstep-a2', exam: 'VSTEP', target: 'A2', targetName: 'Nền tảng A2', band: 'Pre-VSTEP · cầu nối sang B1', owned: false, content: false, sessions: 24,
       cover: '', short: 'Xây nền ngữ pháp, từ vựng A1–A2 và làm quen dạng đề VSTEP trước khi vào khóa B1.' },
     { id: 'vstep-b1', exam: 'VSTEP', target: 'B1', targetName: 'Đạt B1', band: 'Điểm VSTEP 4.0–5.5', owned: true, content: true, sessions: 30,
-      cover: '', short: 'Đạt B1 với đủ 4 kỹ năng theo đúng dạng đề VSTEP B1–C1, có 2 Full Mock trên máy kèm đáp án và tiêu chí tự chấm.' },
+      cover: '', short: 'Đạt B1 với đủ 4 kỹ năng theo đúng dạng đề VSTEP bậc 3–5, có 2 Full Mock trên máy kèm đáp án và tiêu chí tự chấm.' },
     { id: 'vstep-b2', exam: 'VSTEP', target: 'B2', targetName: 'Đạt B2', band: 'Điểm VSTEP 6.0–8.0', owned: true, content: false, sessions: 36,
       cover: '', short: 'Bứt tốc lên B2: đọc bài học thuật, nghe bài giảng, luận 4 dạng, nói lập luận chủ đề xã hội.' },
     { id: 'vstep-ld', title: 'VSTEP Luyện đề', exam: 'VSTEP', target: '6', lvlLabel: 'Full test', targetName: 'Giữ vững B1 / B2', band: 'Học ngay trước kỳ thi', owned: false, content: false, sessions: 12,
@@ -62,7 +62,7 @@
   A.VSTEP_FORMAT = [
     { skill: 'listening', time: '~40 phút', parts: '3 phần, 35 câu trắc nghiệm', what: 'Thông báo ngắn, hội thoại, bài nói chuyện/bài giảng' },
     { skill: 'reading', time: '60 phút', parts: '4 bài đọc, 40 câu trắc nghiệm', what: 'Tổng độ dài khoảng 1.900–2.050 từ, độ khó tăng dần' },
-    { skill: 'writing', time: '60 phút', parts: '2 bài', what: 'Bài 1: thư/email khoảng 120 từ (1/3 điểm). Bài 2: bài luận khoảng 250 từ (2/3 điểm)' },
+    { skill: 'writing', time: '60 phút', parts: '2 bài', what: 'Bài 1: thư/email từ 120 từ (1/3 điểm). Bài 2: bài luận từ 250 từ (2/3 điểm)' },
     { skill: 'speaking', time: '12 phút', parts: '3 phần', what: 'Tương tác xã hội, thảo luận giải pháp, phát triển chủ đề' }
   ];
   A.APTIS_FORMAT = [
