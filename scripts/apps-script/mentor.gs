@@ -198,7 +198,7 @@ function mqTick(S, C, ch) {
 }
 /* Đồng hồ lượt chỉ chạy khi cả thầy và học viên cùng trong phòng (e.used = số ms đã dùng). Ai rớt thì dừng, e.pz cho biết ai đang vắng
    ('m' thầy, 's' học viên). Học viên vắng quá MQ_GONE_MS thì lượt tự kết thúc, phần chưa dùng không bị tính là đã học */
-var MQ_SEEN_MS = 40000, MQ_BACK_MS = 3 * 60000, MQ_GONE_MS = 5 * 60000;
+var MQ_SEEN_MS = 40000, MQ_ZOUT_MS = 6000, MQ_BACK_MS = 3 * 60000, MQ_GONE_MS = 5 * 60000;
 /* Trang thầy báo đã vào phòng Mentor (Zoom trong trang đã mở xong) trong 40 giây gần nhất */
 function mqZkOn(id, t) { var L = MQ_LIVE[id]; return !!(L && typeof L === 'object' && (t || Date.now()) - (+L.zk || 0) < MQ_SEEN_MS); }
 /* Nhận lượt cuối: ca trực có giờ kết thúc (khung giờ trực của hôm nay). Chỉ nhận thêm người còn kịp bắt đầu lượt trước giờ hết ca trừ lastMins phút.
@@ -235,7 +235,9 @@ function mqLateCan(S, owner, room) {
 function mqClock(e, now, T, ch) {
   var L = MQ_LIVE[e.room] || {}, mOk = now - mqLiveAt(e.room) < MQ_SEEN_MS;
   var zKnown = L && now - (+L.zk || 0) < MQ_SEEN_MS; /* trang thầy đang mở Zoom nhúng với vai chủ trì: thấy được ai trong phòng */
-  var sOk = zKnown ? now - (+e.zSeen || 0) < MQ_SEEN_MS || now - (+e.sSeen || 0) < 15000 : now - (+e.sSeen || +e.inAt || 0) < (+e.sWin || MQ_SEEN_MS);
+  /* Đã từng thấy học viên trong Zoom (zSeen) và trang thầy vẫn đang báo: học viên vắng ngay khi các lần báo gần nhất của thầy không còn tên học viên quá MQ_ZOUT_MS
+     (không chờ hết 40 giây, không phụ thuộc nhịp hỏi của trang thầy). Chưa từng thấy (tên Zoom không khớp mã lượt): dựa vào nhịp của trang học viên như cũ. Bộ kiểm: scripts/mentor-e2e.js */
+  var sOk = zKnown ? (+e.zSeen ? (+L.zk || 0) - (+e.zSeen || 0) < MQ_ZOUT_MS : now - (+e.sSeen || 0) < 15000) : now - (+e.sSeen || +e.inAt || 0) < (+e.sWin || MQ_SEEN_MS);
   var run = mOk && sOk, pz = !mOk ? 'm' : !sOk ? 's' : '';
   /* Chỉ cộng tới lần cuối còn thấy cả hai (cộng thêm một nhịp 15 giây), để thời gian lúc rớt mạng không bị tính oan */
   var sLast = Math.max(+e.zSeen || 0, +e.sSeen || 0, +e.inAt || 0), mLast = mqLiveAt(e.room), upto = Math.min(now, sLast + 15000, mLast + 15000);

@@ -368,8 +368,8 @@ window.App = window.App || {};
     pr.then(end, end);
     return pr;
   };
-  const tstNear = (msg, type, ms) => { /* chuột: bám theo con trỏ; chạm, bàn phím: neo trên nút vừa bấm */
-    const L = tstLast, vw = innerWidth, vh = innerHeight;
+  const tstNear = (msg, type, ms, L0) => { /* chuột: bám theo con trỏ; chạm, bàn phím: neo trên nút vừa bấm; L0: chỗ neo cho thông báo tự đến */
+    const L = L0 || tstLast, vw = innerWidth, vh = innerHeight;
     /* Chừa thanh trên cùng đang dính và thanh tab dưới (điện thoại): bong bóng không đè nút ở đó */
     let topY = 0, botY = vh;
     document.querySelectorAll('.topbar,.qtr-top,.exam-bar').forEach((e) => { const r = e.getBoundingClientRect(); if (r.height && r.top <= 1 && r.bottom < vh / 3) topY = Math.max(topY, r.bottom); });
@@ -395,7 +395,7 @@ window.App = window.App || {};
     const follow = L.mouse && L.x != null;
     if (follow) { const P = tstPtr || L; [x, y, below] = atPtr(P.x, P.y); }
     else if (L.r) { x = L.r.l + L.r.w / 2 - w / 2; y = L.r.t - h - 10; if (y < topY + M) { y = L.r.b + 10; below = true; } }
-    else { x = (vw - w) / 2; y = vh / 3; }
+    else { x = (vw - w) / 2; y = topY + 12; } /* tự đến, không biết con trỏ (điện thoại): giữa, ngay dưới thanh trên cùng */
     if (!follow) { x = Math.max(M, Math.min(vw - w - M, x)); y = Math.max(topY + M, Math.min(botY - h - M, y)); }
     p.style.left = Math.round(x / Z) + 'px'; p.style.top = Math.round(y / Z) + 'px'; p.classList.add(below ? 'dn' : 'up', 'in'); if (follow && fl) p.classList.add('fr'); /* lật sang trái con trỏ: nền mở từ phải sang (phía con trỏ) */
     let done = false, tm = 0;
@@ -405,7 +405,7 @@ window.App = window.App || {};
     const off = () => { removeEventListener('pointermove', mv); cancelAnimationFrame(raf); p.remove(); };
     p._close = (now) => { if (done) return; done = true; clearTimeout(tm); if (now) off(); else { p.classList.add('out'); setTimeout(off, 270); } }; /* vẫn bám con trỏ trong lúc mờ dần */
     tm = setTimeout(() => p._close(), ms);
-    tstPop = p;
+    tstPop = p; p._t = Date.now();
     const live = document.getElementById('toast-live-' + (type === 'err' || type === 'warn' ? 'assertive' : 'polite'));
     if (live) { live.textContent = ''; setTimeout(() => { live.textContent = msg; }, 60); }
     return { el: p, close: () => p._close() };
@@ -420,8 +420,18 @@ window.App = window.App || {};
     const ms = o.sticky ? 0 : +o.ms || (o.long ? Math.min(60, Math.max(2, +D.toastLongSecs || 10)) * 1000 : Math.max(Math.min(30, Math.max(2, +D.toastSecs || 4)) * 1000, Math.min(12000, msg.length * 60)) * (type === 'err' ? 1.5 : 1));
     /* Vừa bấm xong, thông báo thường: bong bóng cạnh con trỏ / nút. Ngắn hơn thẻ (đọc ngay tại chỗ mắt đang nhìn), câu dài vẫn đủ thời gian đọc */
     /* Lỗi luôn ra thẻ cố định (có nút đóng, ở lâu hơn): mắt người dùng có thể đã rời chỗ bấm */
-    if (type !== 'err' && !o.sticky && !o.long && !o.fixed && !o.action && tstLast && Date.now() - tstLast.t < TST_NEAR && !document.body.classList.contains('tour-on')) {
-      tstHost(); return tstNear(msg, type, Math.max(Math.min(30, Math.max(2, +(A.DISPLAY || {}).toastNearSecs || 5)) * 1000, Math.min(12000, msg.length * 80)));
+    /* Mọi thông báo là bong bóng đen (anh 17/12/2026), kể cả lỗi và tin tự đến (học viên vào phòng, có người mới...): chuột thì bám con trỏ, chạm thì neo trên nút vừa chạm,
+       tự đến mà không biết con trỏ thì giữa, dưới thanh trên cùng. Chỉ thẻ cố định khi cần bấm (action) hoặc phải ở tới khi xử lý (sticky).
+       Tab đang ẩn: chờ quay lại mới hiện (Cổng Mentor còn có thông báo của máy). Thời gian: toastNearSecs (tối thiểu), long dùng toastLongSecs, lỗi gấp 1,5 */
+    if (!o.sticky && !o.action && !document.body.classList.contains('tour-on')) {
+      const nearMs = Math.round(Math.max(o.long ? Math.min(60, Math.max(2, +D.toastLongSecs || 10)) * 1000 : Math.max(Math.min(30, Math.max(2, +D.toastNearSecs || 5)) * 1000, Math.min(12000, msg.length * 80)), +o.ms || 0) * (type === 'err' ? 1.5 : 1));
+      const click = tstLast && Date.now() - tstLast.t < TST_NEAR;
+      const go = () => { tstHost(); const L0 = click ? null : tstPtr ? { mouse: true, x: tstPtr.x, y: tstPtr.y, t: Date.now() } : { t: Date.now() }; return tstNear(msg, type, nearMs, L0); };
+      if (document.hidden && !click) { const v = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', v); go(); }; document.addEventListener('visibilitychange', v); return null; }
+      /* tin tự đến ngay sau một bong bóng khác: chờ bong bóng trước hiện đủ 1,5 giây rồi mới thay, không nuốt mất */
+      const wait = !click && tstPop && tstPop._t ? 1500 - (Date.now() - tstPop._t) : 0;
+      if (wait > 0) { setTimeout(go, wait); return null; }
+      return go();
     }
     const h = tstHost(), key = o.key || msg;
     tstPlace(h);

@@ -128,7 +128,7 @@
   let HB = ''; /* phòng trang Điều hành buổi đang trực: gửi kèm mỗi lần cập nhật để máy chủ biết Mentor còn trực */
   /* room = 'auto': Vào trực, máy chủ chọn phòng trống đầu tiên (Phòng 1 rồi Phòng 2…), trả về phòng đã vào */
   const setLive = (room, on) => {
-    if (api()) return send('live', { room, on: on ? '1' : '', cid: cid(), by: myName() }).then((res) => { const ok = !!(res && res.ok), r = (res && res.room) || room; if (ok) HB = on ? r : HB === r ? '' : HB; return ok ? { ok, room: r } : { ok, error: (res && res.error) || '' }; });
+    if (api()) { if (!on && HB === room) HB = ''; /* Kết thúc ca: thôi gửi nhịp ngay, không chờ máy chủ trả lời (nhịp gửi sau lúc bấm làm máy chủ bật lại phòng, F5 thì tự vào trực lại; anh báo 17/12/2026) */ } if (api()) return send('live', { room, on: on ? '1' : '', cid: cid(), by: myName() }).then((res) => { const ok = !!(res && res.ok), r = (res && res.room) || room; if (ok) HB = on ? r : HB === r ? '' : HB; return ok ? { ok, room: r } : { ok, error: (res && res.error) || '' }; });
     const d = load(); d.live = d.live || {};
     if (room === 'auto') { const L0 = d.live, fr = rooms().map((r) => r.id).find((id) => { const v0 = L0[id]; return !(v0 && typeof v0 === 'object' && Date.now() - v0.at < LIVE_MS && v0.cid !== cid()); }); if (!fr) return Promise.resolve({ ok: false, error: 'Các phòng đều đã có Mentor trực. Bạn thử lại sau nhé.' }); room = fr; }
     const v = d.live[room];

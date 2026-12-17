@@ -1,7 +1,8 @@
 /* Nhắc tải lại khi đã có bản mới: so số phiên bản đang chạy với version.json trên máy chủ.
    Kiểm tra mỗi 5 phút và khi quay lại tab. Không tự tải lại, đang làm bài dở thì hỏi trước. */
 (function (A) {
-  if (window.ITTS_ADMIN) return; /* trang quản trị chỉ dùng dữ liệu, không chạy giao diện học viên */
+  /* Trang quản trị, Cổng Mentor (17/12/2026): cũng kiểm bản mới (anh thử Cổng Mentor mà trình duyệt còn giữ trang cũ 10 phút của GitHub Pages).
+     Mở trang: tự tải lại một lần bằng địa chỉ có số phiên bản; đang mở: chỉ hiện dải Đã có bản mới, không tự tải lại (đang trực, đang gõ) */
   const meta = document.querySelector('meta[name="app-version"]');
   const RUN = meta ? meta.content.replace(/^\?v=/, '') : '';
   if (!RUN || !window.fetch) return;
