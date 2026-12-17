@@ -118,10 +118,11 @@
   A.recoCourses = () => {
     const U = A.UPSELL || {}, C = A.COURSES || [], P = A.PATHS || {}, max = Math.max(0, +U.recoMax || 0);
     if (U.recoOn === false || !max) return [];
-    const free = (c) => c && !c.owned, out = [];
+    /* khóa đi nhanh (altOf) thay một khóa đã có thì không gợi ý (vd đã có APTIS B1 thì không mời B1 Fast Track) */
+    const free = (c) => c && !c.owned && !(c.altOf && (A.findCourse(c.altOf) || {}).owned), out = [];
     const add = (c, why) => { if (free(c) && !out.some((x) => x.c.id === c.id)) out.push({ c, why }); };
     String(U.reco || '').split(/[\s,;]+/).filter(Boolean).forEach((id) => add(A.findCourse(id), U.recoWhyPick || ''));
-    if (!out.length) Object.keys(P).forEach((ex) => { const path = P[ex] || [], top = Math.max(-1, ...path.map((id, i) => ((A.findCourse(id) || {}).owned ? i : -1))); if (top >= 0) path.slice(top + 1).forEach((id) => add(A.findCourse(id), String(U.recoWhy || '').replace(/\{kythi\}/g, ex))); });
+    if (!out.length) Object.keys(P).forEach((ex) => { const path = P[ex] || [], top = Math.max(-1, ...path.map((id, i) => ((A.findCourse(id) || {}).owned || C.some((c) => c.owned && c.altOf === id) ? i : -1))); if (top >= 0) path.slice(top + 1).forEach((id) => add(A.findCourse(id), String(U.recoWhy || '').replace(/\{kythi\}/g, ex))); });
     return out.slice(0, max);
   };
   /* Báo giá Trọn bộ P của kỳ thi exam cho tài khoản hiện tại: mua mới, nâng cấp (trừ số đã trả cho khóa lẻ cùng kỳ thi còn hạn), hay đã có Trọn bộ */

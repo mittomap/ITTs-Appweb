@@ -8,21 +8,25 @@
   };
   A.LEVEL_COLORS = { A2: '#0E7490', B1: '#15803D', B2: '#1D4ED8', C1: '#6D28D9', '6': '#B45309' };
   A.COURSES = [
-    { id: 'vstep-a2', altOf: '', out: 'A2 vững', title: 'Pre-VSTEP', exam: 'VSTEP', target: 'A2', targetName: 'A2 vững', band: 'Pre-VSTEP · cầu nối sang B1', owned: false, content: false, sessions: 24, mins: 120, perWeek: 3,
+    { id: 'vstep-a2', way: 'Học nền English File, mỗi buổi làm quen một dạng câu VSTEP', altOf: '', out: 'A2 vững', title: 'Pre-VSTEP', exam: 'VSTEP', target: 'A2', targetName: 'A2 vững', band: 'Pre-VSTEP · cầu nối sang B1', owned: false, content: false, sessions: 24, mins: 120, perWeek: 3,
       cover: '', short: 'Xây nền ngữ pháp, từ vựng A1–A2 và làm quen dạng đề VSTEP trước khi vào khóa B1.' },
-    { id: 'vstep-b1', altOf: '', out: 'B1 · VSTEP 4.0–5.5', exam: 'VSTEP', target: 'B1', targetName: 'Đạt B1', band: 'Điểm VSTEP 4.0–5.5', owned: true, content: true, sessions: 27, mins: 120, perWeek: 3,
+    { id: 'vstep-b1', way: 'Học nền English File rồi luyện ngay dạng đề VSTEP; cuối khóa 2 đề thi thử chữa 1-1', altOf: '', out: 'B1 · VSTEP 4.0–5.5', exam: 'VSTEP', target: 'B1', targetName: 'Đạt B1', band: 'Điểm VSTEP 4.0–5.5', owned: true, content: true, sessions: 27, mins: 120, perWeek: 3,
       cover: '', short: 'Đạt B1 với đủ 4 kỹ năng theo đúng dạng đề VSTEP bậc 3–5, có Full Mock trên máy và chữa 1-1.' },
-    { id: 'vstep-b2', altOf: '', out: 'B2 · VSTEP 6.0–8.0', exam: 'VSTEP', target: 'B2', targetName: 'Bứt tốc B2', band: 'Điểm VSTEP 6.0–8.0', owned: true, content: false, sessions: 36, mins: 120, perWeek: 3,
+    { id: 'vstep-b2', way: 'Luyện dạng bài khó, luận 4 dạng; 3 đề thi thử chữa 1-1', altOf: '', out: 'B2 · VSTEP 6.0–8.0', exam: 'VSTEP', target: 'B2', targetName: 'Bứt tốc B2', band: 'Điểm VSTEP 6.0–8.0', owned: true, content: false, sessions: 36, mins: 120, perWeek: 3,
       cover: '', short: 'Bứt tốc lên B2: đọc bài học thuật, nghe bài giảng, luận 4 dạng, nói lập luận chủ đề xã hội.' },
-    { id: 'vstep-b1ct', out: 'B1 · trung bình 4 kỹ năng từ 4.0', title: 'VSTEP B1 Cấp tốc', exam: 'VSTEP', altOf: 'vstep-b1', target: 'B1', lvlLabel: 'Cấp tốc', targetName: 'Đạt B1 (bậc 3)', band: 'Trung bình 4 kỹ năng từ 4.0', owned: false, content: false, sessions: 12, mins: 120, perWeek: 3,
+    { id: 'vstep-b1ct', way: 'Bỏ phần học nền, đi 4 bước vào thẳng dạng đề; ngoài giờ học tự học 45 phút mỗi ngày, 6 đề thi thử, giáo viên chấm 6 bài Viết', out: 'B1 · trung bình 4 kỹ năng từ 4.0', title: 'VSTEP B1 Cấp tốc', exam: 'VSTEP', altOf: 'vstep-b1', target: 'B1', lvlLabel: 'Cấp tốc', targetName: 'Đạt B1 (bậc 3)', band: 'Trung bình 4 kỹ năng từ 4.0', owned: false, content: false, sessions: 12, mins: 120, perWeek: 3,
       cover: '', short: 'Đường nhanh cho học viên A1+ đến A2 cần chứng chỉ B1 sớm: 12 buổi theo khung Dựng khung → Đủ 4 kỹ năng → Chiến thuật và thi thử → Nước rút; giáo viên chấm 6 bài Viết, 2 lượt Nói.' },
-    { id: 'aptis-a2', altOf: '', out: '', exam: 'APTIS', target: 'A2', targetName: 'Nền tảng A2', band: 'Aptis ESOL General', owned: false, content: false, sessions: 24,
+    /* Anh 17/12/2026: B2 Cấp tốc dựng như khóa cấp tốc thật, cùng cấu trúc Sheet sale như B1 Cấp tốc (đầu vào → đầu ra, buổi·giờ·tuần, khung 4 bước, học liệu, danh sách buổi ở A.SYLLABUS).
+       Số liệu TẠM (tham khảo khóa 24–48 giờ bên ngoài), chờ Sheet sale chốt. Sửa ở admin › Nội dung học › Khóa học */
+    { id: 'vstep-b2ct', way: 'Bỏ phần học nền, đi 4 bước vào thẳng dạng đề B2; ngoài giờ học tự học 45 phút mỗi ngày, 6 đề thi thử, giáo viên chấm 8 bài Viết', out: 'B2 · trung bình 4 kỹ năng từ 6.0', title: 'VSTEP B2 Cấp tốc', exam: 'VSTEP', altOf: 'vstep-b2', target: 'B2', lvlLabel: 'Cấp tốc', targetName: 'Đạt B2 (bậc 4)', band: 'Trung bình 4 kỹ năng từ 6.0', owned: false, content: false, sessions: 18, mins: 120, perWeek: 3,
+      cover: '', short: 'Đường nhanh cho học viên đã có B1 cần chứng chỉ B2 sớm: 18 buổi theo khung Dựng khung B2 → Đủ 4 kỹ năng → Chiến thuật và thi thử → Nước rút; giáo viên chấm 8 bài Viết, 3 lượt Nói.' },
+    { id: 'aptis-a2', way: 'Học nền ngữ pháp, từ vựng, làm quen 5 phần thi Aptis', altOf: '', out: '', exam: 'APTIS', target: 'A2', targetName: 'Nền tảng A2', band: 'Aptis ESOL General', owned: false, content: false, sessions: 24,
       cover: '', short: 'Xây nền A2 và làm quen 5 phần thi Aptis: Core, Đọc, Nghe, Nói, Viết.' },
-    { id: 'aptis-b1', altOf: '', out: '', exam: 'APTIS', target: 'B1', targetName: 'B1 cả 4 kỹ năng', band: 'Core từ 35/50', owned: false, content: false, sessions: 24,
+    { id: 'aptis-b1', way: 'Học nền English File, luyện đủ 5 phần thi Aptis; thi thử giữa và cuối khóa', altOf: '', out: '', exam: 'APTIS', target: 'B1', targetName: 'B1 cả 4 kỹ năng', band: 'Core từ 35/50', owned: false, content: false, sessions: 24,
       cover: '', short: 'Đạt B1 ở cả 4 kỹ năng Aptis, luyện theo đúng dạng đề Aptis của Hội đồng Anh.' },
-    { id: 'aptis-b1ft', out: 'B1 · cả 4 kỹ năng', title: 'APTIS B1 Fast Track', exam: 'APTIS', altOf: 'aptis-b1', target: 'B1', lvlLabel: 'Cấp tốc', targetName: 'B1 cả 4 kỹ năng', band: '16 buổi cho người đã có nền', owned: false, content: false, sessions: 16,
+    { id: 'aptis-b1ft', way: 'Bỏ phần học nền, đi thẳng vào dạng đề, tập trung kỹ năng còn dưới B1; 2 lần thi thử', out: 'B1 · cả 4 kỹ năng', title: 'APTIS B1 Fast Track', exam: 'APTIS', altOf: 'aptis-b1', target: 'B1', lvlLabel: 'Cấp tốc', targetName: 'B1 cả 4 kỹ năng', band: '16 buổi cho người đã có nền', owned: false, content: false, sessions: 16,
       cover: '', short: 'Lộ trình rút gọn lên B1 cho học viên đã có nền khá, đi thẳng vào dạng đề.' },
-    { id: 'aptis-b2', altOf: '', out: '', exam: 'APTIS', target: 'B2', targetName: 'B2 cả 4 kỹ năng', band: 'Core từ 40/50', owned: false, content: false, sessions: 24,
+    { id: 'aptis-b2', way: 'Luyện dạng đề B2 đủ 5 phần thi Aptis, có thi thử', altOf: '', out: '', exam: 'APTIS', target: 'B2', targetName: 'B2 cả 4 kỹ năng', band: 'Core từ 40/50', owned: false, content: false, sessions: 24,
       cover: '', short: 'Lên B2 với ngữ pháp nâng cao, đọc nghe bài dài và email trang trọng.' }
   ];
   A.findCourse = (id) => A.COURSES.find((c) => c.id === id) || (id === 'vstep' ? A.COURSES[0] : null);
@@ -52,6 +56,21 @@
       <svg class="cv-climb" viewBox="250 0 350 200" preserveAspectRatio="xMaxYMax meet">
       <path class="cv-trail" d="M250 196 C 280 186, 300 180, 318 168 S ${fx - 60} ${fy + 4}, ${fx - 30} ${fy - 4}"/>${steps}
       <g class="cv-flag" transform="translate(${fx} ${fy})"><path d="M0 0v-54" class="cv-pole"/><path d="M1 -54h56l-10 20 10 20H1z" class="cv-fl"/><image href="assets/favicon.png" x="6" y="-51" width="34" height="34"/></g></svg></div>`;
+  };
+  /* Ảnh nhỏ vuông của khóa (trang Khóa học, các kiểu D, E, F; anh 17/12/2026): c.thumb là link ảnh vuông (admin › Khóa học › Ảnh nhỏ), để trống thì vẽ:
+     bậc thang trình độ, bậc vào nhạt, bậc ra tô màu trình độ có cờ; khóa đi nhanh (altOf) thêm đường nhảy tắt nét đứt và tia chớp ở góc. Không chữ. */
+  const LVN = { A1: 1, 'A1+': 1.4, A2: 2, 'A2+': 2.4, B1: 3, B2: 4, C1: 5 };
+  A.courseThumb = (c, size) => {
+    const ex = (A.EXAMS[c.exam] || {}).color || '#E11D2A', lv = A.LEVEL_COLORS[c.target] || '#334155', sz = size || 44;
+    if (c.thumb) return `<span class="c-thumb has-img" style="--cx:${ex};--tz:${sz}px" aria-hidden="true"><img src="${A.esc(c.thumb)}" alt="" loading="lazy" onerror="this.parentNode.classList.remove('has-img');this.remove()"></span>`;
+    const I = (A.COURSE_INFO || {})[c.id] || {}, fr = LVN[String(I.from || '').split('/').pop().trim()] || Math.max(1, (STEP[c.target] || 3) - 1), to = STEP[c.target] || 3, fast = !!c.altOf;
+    const st = [1, 2, 3, 4].map((i) => { const h = 4 + i * 6, y = 44 - h, on = i <= to, top = i === Math.round(to > 4 ? 4 : to), from = i === Math.floor(fr);
+      return `<rect class="th-st${on ? ' on' : ''}${top ? ' top' : ''}${from && !top ? ' from' : ''}" x="${4 + (i - 1) * 10}" y="${y}" width="10" height="${h + 4}" rx="1.5"/>`; }).join('');
+    const tx = 4 + (Math.min(to, 4) - 1) * 10 + 5, ty = 44 - (4 + Math.min(to, 4) * 6), fx = 4 + (Math.floor(fr) - 1) * 10 + 5, fy = 44 - (4 + Math.floor(fr) * 6);
+    return `<span class="c-thumb${fast ? ' fast' : ''}" style="--cx:${ex};--cl:${lv};--tz:${sz}px" aria-hidden="true"><svg viewBox="0 0 48 48">${st}
+      ${fast ? `<path class="th-jump" d="M${fx} ${fy - 2} Q ${(fx + tx) / 2} ${Math.min(fy, ty) - 10} ${tx} ${ty - 2}"/>` : ''}
+      <path class="th-pole" d="M${tx} ${ty} v-11"/><path class="th-fl" d="M${tx + .5} ${ty - 11} h8 l-2 3 2 3 h-8z"/>
+      ${fast ? '<g class="th-bolt" transform="translate(30 4)"><circle cx="7" cy="7" r="7"/><path d="M8 2.5 4.5 8h3l-1 4.5L10 7H7z"/></g>' : ''}</svg></span>`;
   };
   A.courseName = (c) => c.title || c.exam + ' ' + c.target;
   A.MAIN_COURSE = 'vstep-b1';

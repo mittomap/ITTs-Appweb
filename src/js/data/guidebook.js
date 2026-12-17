@@ -55,16 +55,17 @@
           I('Hồ sơ', 'Hồ sơ, danh hiệu, thời hạn khóa, Tiến độ và Sổ tay hướng dẫn nằm trong này.', 'profile')
         ], 'Nên dùng tai nghe khi làm bài nghe và cho phép micro khi luyện nói.', '#/'),
 
-      P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: khóa của bạn và lộ trình từng kỳ thi',
-        'Trang chia ba tab: Đã sở hữu (khóa bạn đang có, kèm tiến độ), VSTEP và APTIS (cả lộ trình của kỳ thi, khóa nào trước khóa nào sau, có giá).', [
+      P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: khóa của bạn và chọn khóa theo mục tiêu',
+        'Trang chia ba tab: Đã sở hữu (khóa bạn đang có, kèm tiến độ), VSTEP và APTIS (chọn chứng chỉ cần đạt, rồi chọn con đường hợp trình độ của bạn).', [
           I('Ba tab', 'Đã sở hữu chỉ hiện khi bạn đã có khóa. Tab kỳ thi bạn đang học đứng trước.', 'ctabs'),
           I('Khóa của bạn', 'Mỗi thẻ một khóa đã sở hữu: mục tiêu, thang điểm, số buổi, hạn dùng, buổi nên học tiếp, số buổi đã học xong và phần trăm hoạt động đã làm đúng. Bấm Vào khóa học để học tiếp.', 'owned'),
           I('Nâng lên Trọn bộ', 'Thẻ viền đỏ nét đứt mời bạn nâng lên Trọn bộ cả lộ trình. Số tiền đã trả cho khóa lẻ được trừ vào giá.', 'upsell'),
-          I('Lộ trình khóa học', 'Tab VSTEP, APTIS: các khóa nối nhau trên một đường, mỗi khóa ghi trình độ vào → ra, số buổi, giờ, tuần và đầu ra.', '2|map'),
-          I('Hoặc đi nhanh', 'Khóa cấp tốc nằm ngay dưới khóa nó thay, ít buổi hơn, dành cho người đã có nền. Khóa đang soạn có nhãn Sắp có.', '2|fast'),
-          I('Học trọn lộ trình', 'Ô cuối lộ trình là Trọn bộ của kỳ thi. Đã có khóa lẻ thì giá đã trừ số tiền bạn trả. Khóa có nhãn Gợi ý là bước tiếp theo trong lộ trình của bạn.', '2|bundle'),
-          I('Thêm vào giỏ, Mua ngay', 'Nút giỏ hàng để gom nhiều khóa rồi thanh toán một lần. Mua ngay đi thẳng tới trang thanh toán.', '2|text:Mua ngay')
-        ], 'Bấm vào tên một khóa chưa mua để xem trước các buổi học và cách học của khóa đó.', '#/khoa-hoc'),
+          I('Mục tiêu của bạn', 'Chọn chứng chỉ bạn cần (B1, B2). Mỗi mục tiêu có tối đa ba đường: học từ đầu, đã có nền thì học tiếp một khóa, hoặc khóa cấp tốc khi cần chứng chỉ sớm.', '2|goal'),
+          I('Con đường và cách học', 'Mỗi đường ghi các khóa phải học, số tuần, cách học của từng khóa và tổng giá. Bấm tên khóa để xem các buổi học.', '2|map'),
+          I('Cần chứng chỉ sớm', 'Khóa cấp tốc bỏ phần học nền, đi thẳng vào dạng đề, tự học và thi thử nhiều hơn; nhãn cho biết nhanh hơn bao nhiêu tuần.', '2|fast'),
+          I('Học trọn lộ trình', 'Học từ đầu tới mục tiêu cao nhất thì đường đó là Trọn bộ: mở mọi khóa một lần, rẻ hơn mua lẻ. Đã có khóa lẻ thì giá đã trừ số tiền bạn trả.', '3|bundle'),
+          I('Thêm vào giỏ, Mua ngay', 'Nút giỏ hàng để gom nhiều khóa rồi thanh toán một lần. Mua ngay đi thẳng tới trang thanh toán. Đường nhiều khóa có nút Mua n khóa: bỏ cả vào giỏ.', '2|text:Mua ngay')
+        ], 'Chưa rõ trình độ? Làm một đề Thi thử trước rồi quay lại chọn đường.', '#/khoa-hoc'),
       P(H, 'Khóa học và buổi học', 'mot-khoa', 'Trang một khóa: các buổi học',
         'Trang khóa cho thấy toàn bộ buổi, buổi nào đã đạt, buổi nào đang học, buổi nào chưa tới lượt.', [
           I('Đầu ra và tiến độ', 'Trình độ đạt được khi học xong khóa và phần trăm khóa đã hoàn thành.', 'text:hoàn thành'),
