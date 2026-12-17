@@ -122,12 +122,26 @@ p{margin:0}
 .g-auto{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .g-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .empty{padding:40px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--card);padding:12px 18px;border-radius:12px;font-size:14px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:pop .25s}
+/* Thông báo nổi dùng chung A.toast (util.js; docs/10 mục "Thông báo nổi"): nền nhạt theo loại + line icon + nút đóng, không viền màu.
+   Máy tính: góc trên phải; điện thoại: trên cùng. Luôn ngay dưới thanh trên cùng đang dính (util.js tstPlace đặt top): không che thanh đầu trang, thanh làm bài, thanh tab, nút chính cuối trang, bé nổi, video nổi. */
+.toasts{position:fixed;z-index:280;top:72px;right:20px;transition:top .15s;width:min(380px,calc(100vw - 24px));display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toasts:empty{display:none}
+.toast{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;padding:10px 6px 10px 12px;border-radius:14px;font-size:14px;line-height:1.45;font-weight:500;color:var(--ink);background:var(--card);box-shadow:0 8px 24px rgba(18,21,28,.14),0 1px 3px rgba(18,21,28,.08);animation:toastIn .22s ease-out}
+.toast.out{opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .18s}
+.toast-ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--card)}
+.toast-tx{flex:1;min-width:0;padding-top:3px;overflow-wrap:anywhere}
+.toast-act{flex:none;align-self:center;border:0;background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer}
+.toast-x{flex:none;width:32px;height:32px;margin-top:-2px;border:0;background:transparent;color:var(--mute);border-radius:8px;display:grid;place-items:center;cursor:pointer}
+.toast-x:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.toast.t-ok{background:var(--grnT)}.toast.t-ok .toast-ic{color:var(--grnI)}
+.toast.t-info{background:var(--bluT)}.toast.t-info .toast-ic{color:var(--blu)}
+.toast.t-warn{background:var(--ambT)}.toast.t-warn .toast-ic{color:var(--amb)}
+.toast.t-err{background:var(--badT)}.toast.t-err .toast-ic{color:var(--redI)}
+[data-theme=dark] .toast{box-shadow:0 8px 24px rgba(0,0,0,.45)}[data-theme=dark] .toast-ic,[data-theme=dark] .toast-act{background:color-mix(in srgb,var(--card) 70%,transparent)}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.toast{animation:none}.toast.out{transition:none}}
 @keyframes up{from{opacity:0;transform:translate(-50%,8px)}}
-@media (max-width:759px){.toast{bottom:88px}}
-.toast.long{display:flex;align-items:center;gap:10px;padding-right:8px;max-width:min(560px,calc(100vw - 32px))}
-.toast-x{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:inherit;cursor:pointer}
-.toast-x:hover,.toast-x:focus-visible{background:rgba(255,255,255,.16);outline:none}
+@media (max-width:759px){.toasts{left:12px;right:12px;width:auto}.toast{font-size:13.5px}}
 
 /* ---------- Trang chủ ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:28px;border-radius:20px;background:var(--card);border:1px solid var(--line);overflow:hidden;position:relative}
@@ -2353,7 +2367,7 @@ body.tour-on .tutor-bubble,body.tour-on .tutor-pop,body.tour-on #adm-fab{display
 .tp-bd.on .mascot{animation:tourBob 2.4s ease-in-out infinite}
 .tp-n{display:flex;align-items:baseline;gap:8px}.tp-n b{color:var(--bc);font-size:16px}.tp-n small{color:var(--mute);font-size:13px}
 .tp-say{font-size:14px;line-height:1.45;color:var(--ink2)}
-body.tour-on .toast{display:none}
+body.tour-on .toasts{display:none}
 @media (max-width:420px){.tp-bd{padding:8px 10px;column-gap:10px}.tp-bd .mascot{width:44px;height:44px}.tp-say{font-size:13.5px}}
 /* Chỉ vào để thêm bước tour (Sửa trực tiếp › Thêm bước tour) */
 .tpk-box{position:fixed;z-index:310;pointer-events:none;border:2px dashed var(--ac);border-radius:10px;background:color-mix(in srgb,var(--ac) 10%,transparent);display:none;transition:left .08s,top .08s,width .08s,height .08s}
@@ -2369,7 +2383,7 @@ body.tpk-on #adm-fab{display:none}
 .adm-fab-t{border-left:1px solid rgba(255,255,255,.18)!important;padding-left:14px!important}
 #adm-fab [hidden]{display:none}
 @media (max-width:560px){.adm-fab-b span{display:none}.adm-fab-b{padding:0 12px}}
-body.tpk-on .tutor-bubble,body.tpk-on .toast{display:none}
+body.tpk-on .tutor-bubble,body.tpk-on .toasts{display:none}
 .mk-how{display:flex;flex-direction:column;gap:8px;width:100%}
 
 /* ---------- Danh hiệu sưu tầm (src/js/titles.js) ---------- */

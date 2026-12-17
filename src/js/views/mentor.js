@@ -66,8 +66,8 @@
       html: `${box}${inp}${buy}${use}<div class="dlg-acts mqa-acts">${btns}</div>` }).then((v) => {
       document.removeEventListener('input', onIn); document.removeEventListener('click', guard, true);
       const q = { skill, text: text.trim(), files: [], ctx, from: 'lesson' };
-      if (v === 'send') { A.mq.ask(Object.assign(q, { trial })); if (trial) A.mq.useFree(); A.toast(T('tSent')); }
-      else if (v === 'zoom') pendFirst().then((go) => { if (!go) return; const r = A.mq.join(q); if (r.err) A.toast(r.err); else { A.toast(T('tQueued')); location.hash = '#/hoi-mentor'; } });
+      if (v === 'send') { A.mq.ask(Object.assign(q, { trial })); if (trial) A.mq.useFree(); A.toast(T('tSent'), 'ok'); }
+      else if (v === 'zoom') pendFirst().then((go) => { if (!go) return; const r = A.mq.join(q); if (r.err) A.toast(r.err, 'err'); else { A.toast(T('tQueued'), 'ok'); location.hash = '#/hoi-mentor'; } });
       else if (v === 'start') A.startMentor();
       else if (v === 'shop') { try { sessionStorage.setItem(DK, JSON.stringify({ skill, text: (ctx.where ? ctx.where + (ctx.q ? ': ' + ctx.q : '') + '\n' : '') + text.trim(), files: [] })); } catch (e) { /* bỏ qua */ } A.showShop('mentor'); }
       return v;
@@ -308,12 +308,13 @@
         const box = document.getElementById('mq-rooms'); if (box) box.innerHTML = roomsHTML(d);
         /* Nút Xếp hàng ghi phòng sẽ vào (anh 17/12/2026: "Xếp hàng · phòng ngẫu nhiên"), giờ chờ dự kiến đã có ở ô chọn phòng và thẻ phòng */
         document.querySelectorAll('[data-mqwant]').forEach((x) => { const E = A.mq.estimate(d, null, x.dataset.mqwant), s = x.querySelector('small'); if (E && s) s.textContent = '· ' + (E.mins ? T('wAbout', { n: E.mins }) : T('wNow')); });
-        const e = A.mq.mine(d); if (!e) return;
+        const e = A.mq.mine(d); if (!e || e.status !== 'in') A.toastClose('mq-warn'); /* hết lượt: đóng cảnh báo sắp hết lượt */
+        if (!e) return;
         if (e.status === 'call') { const c = document.querySelector('[data-mq-cd]'); if (c) c.textContent = Math.max(0, Math.ceil(((+C().callSecs || 30) * 1000 - (Date.now() - e.callAt)) / 1000)); }
         if (e.status === 'in') {
           const left = A.mq.turnLeft(e), w = !A.mq.paused(e) && left <= (+C().warnMins || 1) * 6e4, t = document.querySelector('[data-mq-turn]');
           if (t && !A.mq.paused(e)) { t.classList.toggle('warn', w); t.lastElementChild.textContent = T('tLeft', { s: mmss(left) }); }
-          if (w && warned !== e.id) { warned = e.id; A.toast(T('tWarn', { n: +C().warnMins || 1 }), { long: true }); }
+          if (w && warned !== e.id) { warned = e.id; A.toast(T('tWarn', { n: +C().warnMins || 1 }), { type: 'warn', sticky: true, key: 'mq-warn' }); }
         }
         if (e.status === 'wait') { const E = A.mq.estimate(d, e.id), p = document.querySelector('[data-mq-pos]'), t = document.querySelector('[data-mq-est]'); if (E && p) { p.textContent = E.pos; t.textContent = estTx(E); } }
       },
@@ -322,7 +323,7 @@
         const t = ev.target; if (!t.matches('[data-mqfile]')) return;
         const add = [...(t.files || [])], big = add.filter((f) => f.size > 10 * 1048576);
         add.filter((f) => f.size <= 10 * 1048576).slice(0, 3 - F.files.length).forEach((f) => F.files.push({ name: f.name, size: f.size, type: f.type }));
-        if (big.length) A.toast(T('tBig', { s: big.map((f) => f.name).join(', ') }));
+        if (big.length) A.toast(T('tBig', { s: big.map((f) => f.name).join(', ') }), 'warn');
         keep(F); return true;
       },
       onClick(b) {
@@ -332,15 +333,15 @@
         if (b.dataset.mqk) {
           const [k, id] = b.dataset.mqk.split('|'), q = A.mq.read().asks.find((x) => x.id === id); if (!q) return;
           const c = A.mq.cur(q), done = () => A.rerenderView();
-          if (k === 'edit') textDlg(T('kEdit'), c.text, false, T('kEditOk')).then((r) => { if (r && r.text.length >= 5) { A.mq.editAsk(id, r.text); A.toast(T('tEdited')); done(); } else if (r) A.toast(T('tShort')); });
-          if (k === 'add') textDlg(T('kAdd'), '', true, T('kAddOk')).then((r) => { if (r && (r.text || r.files.length)) { A.mq.addTo(id, r.text, r.files); A.toast(T('tAdded')); done(); } });
+          if (k === 'edit') textDlg(T('kEdit'), c.text, false, T('kEditOk')).then((r) => { if (r && r.text.length >= 5) { A.mq.editAsk(id, r.text); A.toast(T('tEdited'), 'ok'); done(); } else if (r) A.toast(T('tShort'), 'warn'); });
+          if (k === 'add') textDlg(T('kAdd'), '', true, T('kAddOk')).then((r) => { if (r && (r.text || r.files.length)) { A.mq.addTo(id, r.text, r.files); A.toast(T('tAdded'), 'ok'); done(); } });
           if (k === 'more') {
             /* Chưa có gói Mentor trả phí: Hỏi thêm tính vào số câu hỏi thử */
             const trial = !A.mq.right().text, free = A.mq.freeLeft();
             if (trial && free <= 0) { A.dialog({ title: T('kMore'), cls: 'dlg-sm', html: `<p class="muted">${H('kMoreOut')}</p>`, ok: T('bShop'), cancel: T('fCancel') }).then((ok) => { if (ok) A.showShop('mentor'); }); return; }
-            textDlg(T('kMore'), '', true, T('kMoreOk'), trial ? T('kMoreTrial', { n: free }) : '').then((r) => { if (r && r.text.length >= 5) { A.mq.followUp(id, r.text, r.files, trial); if (trial) A.mq.useFree(); A.toast(T('tMore')); done(); } else if (r) A.toast(T('tShort')); });
+            textDlg(T('kMore'), '', true, T('kMoreOk'), trial ? T('kMoreTrial', { n: free }) : '').then((r) => { if (r && r.text.length >= 5) { A.mq.followUp(id, r.text, r.files, trial); if (trial) A.mq.useFree(); A.toast(T('tMore'), 'ok'); done(); } else if (r) A.toast(T('tShort'), 'warn'); });
           }
-          if (k === 'off') { const m = q.more && q.more.length ? q.more[q.more.length - 1] : null, tr = m && !m.answer ? m.trial : q.trial; A.dialog({ title: T('offTitle'), html: `<p class="muted">${H(m && !m.answer ? 'offMore' : 'offText')}${tr ? ' ' + H('offTrial') : ''}</p>`, ok: T('offOk'), cancel: T('offKeep'), cls: 'dlg-sm' }).then((ok) => { if (ok) { A.mq.withdraw(id); A.toast(T('tOff')); done(); } }); }
+          if (k === 'off') { const m = q.more && q.more.length ? q.more[q.more.length - 1] : null, tr = m && !m.answer ? m.trial : q.trial; A.dialog({ title: T('offTitle'), html: `<p class="muted">${H(m && !m.answer ? 'offMore' : 'offText')}${tr ? ' ' + H('offTrial') : ''}</p>`, ok: T('offOk'), cancel: T('offKeep'), cls: 'dlg-sm' }).then((ok) => { if (ok) { A.mq.withdraw(id); A.toast(T('tOff'), 'ok'); done(); } }); }
           return;
         }
         if (b.dataset.mqforce != null) { A.mq.setForce(b.dataset.mqforce); A.mq.read(); return true; }
@@ -357,9 +358,9 @@
           err = check(a !== 'ask'); if (err) return true;
           const q = { skill: F.skill || T('skillAny'), text: F.text.trim() || T('noText'), files: F.files.slice(), want: F.want || '' };
           const clear = () => { F.skill = ''; F.text = ''; F.files = []; askOpen = false; keep(F); };
-          if (a === 'saveEdit') { if (e) A.mq.edit(e.id, q); editing = false; A.toast(T('tSaved')); }
-          else if (a === 'ask') { const trial = !A.mq.right().text; if (trial && A.mq.freeLeft() <= 0) { err = T('aFreeOut'); return true; } A.mq.ask(Object.assign(q, { trial })); if (trial) A.mq.useFree(); A.toast(T('tAsked', { next: A.mq.nextTxt() })); }
-          else { devFirst().then((ok) => (ok ? pendFirst() : false)).then((go) => { if (!go) { A.rerenderView(); return; } const r = A.mq.join(q); if (r.err) err = r.err; else { A.toast(T('tQueued')); clear(); } A.rerenderView(); }); return; }
+          if (a === 'saveEdit') { if (e) A.mq.edit(e.id, q); editing = false; A.toast(T('tSaved'), 'ok'); }
+          else if (a === 'ask') { const trial = !A.mq.right().text; if (trial && A.mq.freeLeft() <= 0) { err = T('aFreeOut'); return true; } A.mq.ask(Object.assign(q, { trial })); if (trial) A.mq.useFree(); A.toast(T('tAsked', { next: A.mq.nextTxt() }), 'ok'); }
+          else { devFirst().then((ok) => (ok ? pendFirst() : false)).then((go) => { if (!go) { A.rerenderView(); return; } const r = A.mq.join(q); if (r.err) err = r.err; else { A.toast(T('tQueued'), 'ok'); clear(); } A.rerenderView(); }); return; }
           clear(); return true;
         }
         if (a === 'edit' && e) { F.skill = e.skill; F.text = e.text; F.files = (e.files || []).slice(); editing = true; return true; }
@@ -372,12 +373,12 @@
           joining = true; zerr = ''; A.rerenderView();
           A.mq.ticket(e.id).then((t) => {
             joining = false;
-            if (!t || !t.signature) { A.toast(T('tNoZoom')); A.rerenderView(); return; }
+            if (!t || !t.signature) { A.toast(T('tNoZoom'), { type: 'err', long: true, key: 'mq-zoom' }); A.rerenderView(); return; }
             /* Đang kết nối: chưa báo có mặt (đồng hồ lượt chưa chạy), báo máy chủ giữ lượt mời mỗi 8 giây để lượt không bị tính là lỡ
                trong lúc Zoom còn đang nối (trước đây lượt mời hết 20 giây giữa chừng, app rời Zoom, Zoom báo mã lỗi 3 = hủy vào phòng) */
             zmode = 'sdk'; zconn = true; zhost = document.createElement('div'); zhost.className = 'mq-zhost'; zhost.setAttribute('data-keep', ''); A.rerenderView(); zattach();
             clearInterval(zcHold); zcHold = setInterval(() => { if (zconn) A.mq.hold(e.id); else clearInterval(zcHold); }, 8000);
-            const fail = (z) => { zreset(); A.mq.zoom.leave(); zerr = z.code ? T('tZoomCode', { code: z.code }) : '-'; A.toast(T('tZoomLink')); A.rerenderView(); };
+            const fail = (z) => { zreset(); A.mq.zoom.leave(); zerr = z.code ? T('tZoomCode', { code: z.code }) : '-'; A.toast(T('tZoomLink'), { type: 'err', long: true, key: 'mq-zoom' }); A.rerenderView(); };
             const onEnd = () => { const x = A.mq.mine(A.mq.read()); if (x && x.status === 'in') A.mq.end(x.id, 'self'); zreset(); A.rerenderView(); };
             const host0 = zhost;
             A.mq.zoom.join(zhost, t, A.mq.meName() + (t.code ? ' (' + t.code + ')' : ''), onEnd).then(() => {
@@ -395,8 +396,8 @@
               .catch((err) => {
                 const z = A.mq.zoom.why(err); zreset(); A.mq.zoom.leave();
                 /* Phòng Zoom chưa bắt đầu: giữ lượt để bấm Vào phòng lại khi Mentor mở phòng */
-                if (z.kind === 'notStarted') { A.toast(T('tZoomWait')); A.rerenderView(); return; }
-                zerr = z.kind === 'video' ? T('zNoVid') : z.code ? T('tZoomCode', { code: z.code }) : '-'; A.toast(T('tZoomLink')); A.rerenderView();
+                if (z.kind === 'notStarted') { A.toast(T('tZoomWait'), { type: 'warn', long: true, key: 'mq-zoom' }); A.rerenderView(); return; }
+                zerr = z.kind === 'video' ? T('zNoVid') : z.code ? T('tZoomCode', { code: z.code }) : '-'; A.toast(T('tZoomLink'), { type: 'err', long: true, key: 'mq-zoom' }); A.rerenderView();
               });
           }).catch(() => { joining = false; zerr = '-'; A.rerenderView(); });
           return true;
@@ -404,7 +405,7 @@
         if (a === 'move' && e && !e.moved) {
           const opts = wantOpts(d).filter((o) => o.id !== (e.want || ''));
           A.dialog({ title: T('mvTitle'), cls: 'dlg-sm', cancel: T('mvKeep'), html: `<p class="muted">${H('mvText')}</p><div class="stack mq-moveopts">${opts.map((o) => `<button class="btn b-o" data-dlg="w:${esc(o.id)}">${esc(o.l)}${o.E ? ' · ' + (o.E.mins ? H('rWait', { n: o.E.mins }) : H('wNow')) : ''}</button>`).join('')}</div>` })
-            .then((v) => { if (typeof v === 'string' && v.indexOf('w:') === 0) { A.mq.moveRoom(e.id, v.slice(2)); A.toast(T('tMoved', { room: wantLabel(v.slice(2)) })); A.rerenderView(); } });
+            .then((v) => { if (typeof v === 'string' && v.indexOf('w:') === 0) { A.mq.moveRoom(e.id, v.slice(2)); A.toast(T('tMoved', { room: wantLabel(v.slice(2)) }), 'ok'); A.rerenderView(); } });
           return;
         }
 
@@ -413,7 +414,7 @@
         if (a === 'end' && e) { A.dialog({ title: T('endTitle'), html: `<p class="muted">${H('endText')}</p>`, ok: T('endOk'), cancel: T('stay'), cls: 'dlg-sm' }).then((ok) => { if (ok) { A.mq.end(e.id, 'self'); A.mq.zoom.leave(); zreset(); A.rerenderView(); } }); return; }
         if (a === 'demoNext') {
           const busy = d.list.filter((x) => ['in', 'call'].includes(x.status) && !x.me).sort((x, y) => (x.inAt || x.callAt) - (y.inAt || y.callAt))[0], free = A.mq.rooms().find((r) => !d.list.some((x) => x.room === r.id && ['in', 'call'].includes(x.status)));
-          const r = free ? free.id : busy ? busy.room : null; if (r) A.mq.finishRoom(r, true); else A.toast(T('demoBusy'));
+          const r = free ? free.id : busy ? busy.room : null; if (r) A.mq.finishRoom(r, true); else A.toast(T('demoBusy'), 'info');
           return true;
         }
         if (a === 'demoReset') { try { localStorage.removeItem(A.mq.KEY); } catch (x) { /* bỏ qua */ } A.mq.read(); return true; }

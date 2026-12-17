@@ -38,7 +38,7 @@
     odds: { wScore: 55, wProgress: 20, wHabit: 10, wTime: 15, minTests: 2, recent: 6, lv1: 40, lv2: 70, lv3: 90 }
   };
   /* Cỡ hiển thị: uiZoom = cỡ trên máy tính (%), 90 = như trình duyệt thu nhỏ 90%, app thoáng hơn. Điện thoại, máy tính bảng dọc (dưới 1024px) luôn 100% để chữ không quá nhỏ. Áp ở A.applyUiZoom (util.js) */
-  A.DISPLAY = { uiZoom: 90, greetPhone: false, perPage: 10, perPageAdmin: 15, toastSecs: 4, toastLongSecs: 10 }; /* perPage, perPageAdmin: số mục mỗi trang của danh sách dài ở app học viên / trang quản trị và Cổng Mentor (A.pager) */ /* greetPhone: trên điện thoại (dưới 600px) bé có tự hiện lời chào khi mở trang không; tắt thì chỉ hiện lời nhắn khi người học vừa làm gì đó (đúng, combo...) */
+  A.DISPLAY = { uiZoom: 90, greetPhone: false, perPage: 10, perPageAdmin: 15, toastSecs: 4, toastLongSecs: 10 }; /* toastSecs, toastLongSecs: số giây hiện thông báo nổi thường / quan trọng (A.toast, docs/10 mục 22) */ /* perPage, perPageAdmin: số mục mỗi trang của danh sách dài ở app học viên / trang quản trị và Cổng Mentor (A.pager) */ /* greetPhone: trên điện thoại (dưới 600px) bé có tự hiện lời chào khi mở trang không; tắt thì chỉ hiện lời nhắn khi người học vừa làm gì đó (đúng, combo...) */
   /* Thanh toán: tài khoản nhận tiền và các cách thanh toán. id của cách thanh toán là mã hệ thống (bank, momo, zalopay, vnpay), không đổi */
   /* Ngân hàng, số tài khoản, chủ tài khoản: trung tâm chưa công bố công khai, để trống cho admin điền (app báo "đang cập nhật" và chỉ hotline) */
   A.PAYMENT = {
@@ -200,6 +200,7 @@
     ['skipTitle', 'Popup khi lượt kết thúc không gặp được: tiêu đề', 'Lượt gặp Mentor đã kết thúc'],
     ['doneOk', 'Popup khi Mentor kết thúc lượt: nút', 'Đã hiểu'],
     ['hTip', 'Các lượt của bạn: tiêu đề lời dặn và tài liệu Mentor gửi ({who})', '{who} dặn bạn'],
+    ['tSee', 'Nút trên thông báo nhỏ khi Mentor gửi lời dặn hoặc giao bài luyện: mở trang liên quan', 'Xem'],
     ['tipNew', 'Thông báo nhỏ khi Mentor vừa gửi lời dặn hoặc tài liệu ({who})', '{who} vừa gửi lời dặn cho bạn, xem ở trang Hỏi Mentor'],
     ['hwNew', 'Thông báo nhỏ khi Mentor vừa giao bài luyện ({who}, {dang} = dạng câu)', '{who} vừa giao bài luyện {dang}, làm ở trang Luyện tập'],
     ['hwLabel', 'Lịch sử lượt: nhãn bài luyện Mentor giao', 'Bài luyện Mentor giao'],
@@ -584,6 +585,7 @@
     lessonLoading: 'Đang mở bài học…',
     lessonLoadFail: 'Chưa tải được bài học. Kiểm tra mạng rồi thử lại.',
     lessonLoadRetry: 'Thử lại',
+    toastClose: 'Đóng thông báo', /* chữ đọc cho trình đọc màn hình và chú thích khi rê chuột vào nút X của thông báo nổi */
     modOwned: 'Sở hữu vĩnh viễn',
     ownedNext: 'Học tiếp',
     ownedStart: 'Bắt đầu từ',
