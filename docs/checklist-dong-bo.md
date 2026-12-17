@@ -3,6 +3,7 @@
 > Lập 17/12/2026 theo yêu cầu của anh: "đừng chờ anh nhắc mấy cái hiển nhiên cần làm để mọi thứ đồng bộ". Rút từ các lần anh phải nhắc (lịch sử commit, docs/10, docs/03, project chat).
 > **Trước khi báo xong**, thread chạy hết phần A, rồi mọi dòng ở phần B khớp với việc vừa làm. Báo cáo ghi ngắn đã làm dòng nào, dòng nào không áp dụng vì sao.
 > Web giới thiệu, Quản trị web, landing, SEO, đo lường, **fanpage**: danh sách riêng ở `docs/checklist-dong-bo.md` của repo `itts-app-web-info`. Việc ở app thường kéo theo việc ở đó (dòng "Web giới thiệu" dưới đây).
+> **Việc kèm theo là tự làm, không hỏi anh** (anh dặn 17/12), **nhưng phải báo**: tin báo xong luôn có mục ngắn **"Đã đồng bộ kèm theo"** liệt kê việc kèm đã tự làm (clip, ảnh, SEO, đo lường, giá, tour, Sổ tay...). Riêng việc công khai ra ngoài (đăng, sửa bài fanpage, gửi tin) vẫn chờ anh duyệt.
 > **Thấy việc kèm theo mới** (anh phải nhắc thêm một lần, hoặc tự phát hiện) thì thêm một dòng vào bảng trong cùng lần đẩy. Kiểm được bằng máy thì thêm vào `scripts/smoke-test.js` thay vì chỉ ghi chữ.
 
 **Gợi ý nhanh từ những file vừa đổi:** `node scripts/viec-kem-theo.js` (đọc `git diff` so với `origin/main`, in các dòng phần B liên quan). Chỉ là lời nhắc, vẫn đọc bảng.
@@ -11,6 +12,7 @@
 
 **Mẫu báo cáo** (chép vào tin báo xong):
 ```
+Đã đồng bộ kèm theo: <việc kèm đã tự làm: clip ..., ảnh ..., SEO/og ..., đo lường ..., giá ..., tour/Sổ tay ...>
 Việc kèm theo (docs/checklist-dong-bo.md): đã làm B: <dòng...>; không áp dụng: <dòng> vì <...>
 Web giới thiệu: <đã cập nhật chữ / ảnh nào> hoặc <không ảnh hưởng, đã tìm từ khóa ... trong repo web>
 Fanpage: <đã kiểm / không ảnh hưởng vì ...>
@@ -49,6 +51,7 @@ Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì
 | **Đổi hướng một tính năng** | Tìm và sửa **mọi chỗ còn nhắc cách cũ**: code, docs/ (02, 03, 10), tour, Sổ tay, chữ admin, web giới thiệu (README "Web luôn đi theo app", `noi-dung.json`), fanpage bài hẹn giờ | `grep -rn` theo tên cũ ở cả hai repo; ghi trong báo cáo đã tìm từ khóa nào |
 | **Anh báo lỗi / góp ý ở một chỗ** | Coi là một loại lỗi: tìm nguyên nhân gốc, rà app, admin, Cổng Mentor, web cùng loại; chuyện thiết kế thì đúc thành nguyên tắc ở docs/10; thêm kiểm tự động nếu được | báo cáo ghi rõ đã rà những đâu, sửa thêm chỗ nào |
 | **Tính năng, giao diện có trên web giới thiệu** (khóa, giá, bé, Hỏi Mentor, thi thử, sổ câu sai, học buổi...) | **Web giới thiệu**: chữ không hứa điều app không có; ảnh chụp lại từ app thật (repo web `node scripts/sync-from-app.js ../itts-appweb` bỏ `--chi-du-lieu`, hoặc chờ đồng bộ 8:00); clip `record-clips.js` nếu cảnh quay đổi; ảnh chia sẻ có `ogShot` | tìm từ khóa tính năng trong `src/noi-dung.json`, `scripts/render.js` repo web; xem ảnh `assets/img/app/` mới |
+| **Giao diện, luồng có trong clip minh họa trên web, landing** (học buổi, sổ câu sai, luyện tập, thi thử, Hỏi Mentor...) | Quay lại clip từ app thật bằng script của repo web (`scripts/record-clips.js`, hoặc script quay clip mới khi có; clip ngắn, tự lặp, không tiếng, nhẹ), kiểm clip trên máy tính + điện thoại; route, class script bấm đổi thì sửa script cùng lúc | xem clip mới trong `assets/video/` của repo web; `kiem-tra.js` |
 | **Biến dữ liệu, route, class mà web đọc** (`A.COURSES`, `APP_PLANS`, `EARLY`, `CONTACT`, `CONSULT`, `BUDDIES`, `*_FORMAT`, `#/luyen-tap/doc/<đề>/khong-bam-gio`, `.adm-menu`, `.chip-adm`, `.tutor-fab`, `src/admin/admin.css`) | Sửa `scripts/sync-from-app.js` / `record-clips.js` / `og-image.js` bên repo web cùng lúc (docs/00 mục 8) | repo web: `node scripts/sync-from-app.js ../itts-appweb --chi-du-lieu` rồi `node scripts/build.js && node scripts/kiem-tra.js` |
 | **Thêm, bỏ, đổi tên file, thư mục, trang, mục admin, workflow** | `docs/00-so-do-tri-thuc.md`, `CLAUDE.md`, `dev.html` (thứ tự `<script>`), danh sách file artifact (docs/03 mục 5) | smoke "mọi file nội bộ trang HTML trỏ tới phải có thật" |
 | **Dạng câu hỏi, loại phần đề mới** | Mẹo `kind:` / `part:` / `de:` trong admin, `howOf` trong `tour.js`, `A.QTYPES` | smoke (đủ mẹo cho mọi dạng) |

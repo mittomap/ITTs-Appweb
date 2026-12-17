@@ -6,7 +6,7 @@ const base = process.argv[2] || (() => { try { return execSync('git merge-base H
 const files = execSync(`git diff --name-only ${base}`, { encoding: 'utf8' }).split('\n').concat(execSync('git ls-files -o --exclude-standard', { encoding: 'utf8' }).split('\n')).filter(Boolean)
   .filter((f) => !/^(dist\/|index\.html$|mentor\.html$|version\.json$|huong-dan\/|src\/js\/data\/guidebook-shots\.js$)/.test(f));
 const RULES = [
-  [/^src\/js\/views\/|^src\/css\/app\.css$|^src\/js\/(app|util|tour|bubble|buddy|tutor)\.js$/, 'Giao diện học viên: tour (data-tour-at, A.TOUR), mẹo lần đầu, Sổ tay ảnh chụp lại, ảnh máy tính + điện thoại, người duyệt độc lập, mọi loại học viên; mục "Web giới thiệu" (ảnh, chữ trên web)'],
+  [/^src\/js\/views\/|^src\/css\/app\.css$|^src\/js\/(app|util|tour|bubble|buddy|tutor)\.js$/, 'Giao diện học viên: tour (data-tour-at, A.TOUR), mẹo lần đầu, Sổ tay ảnh chụp lại, ảnh máy tính + điện thoại, người duyệt độc lập, mọi loại học viên; mục "Web giới thiệu" (ảnh, chữ, clip minh họa quay lại bằng record-clips.js bên repo web)'],
   [/^src\/admin\//, 'Admin / Cổng Mentor: tour quản trị, Hướng dẫn sử dụng, Sổ tay ảnh admin, nháp cũ mở được, đăng artifact admin'],
   [/^src\/js\/(dialog|update|mentorq)\.js$|toast/, 'Thông báo / hộp báo / Hỏi Mentor: luồng chính còn bấm được (vào phòng Mentor, nộp bài, thanh toán); smoke "bấm Vào phòng"'],
   [/^src\/js\/data\/settings\.js$|^src\/js\/content\.js$/, 'Chữ / cài đặt mới: ô sửa trong src/admin/admin.js, KEYS của content.js, nháp cũ tự điền mặc định; giọng văn docs/10 mục 19'],
@@ -23,4 +23,4 @@ for (const f of files) for (const [re, msg] of RULES) if (re.test(f)) { if (!hit
 console.log(`${files.length} file đổi so với ${base.slice(0, 8)}.\nLuôn làm: kéo main, build.sh, smoke-test.js, đẩy main + hwxu91, artifact, docs/ (liệt kê file docs đã sửa), mục "Web giới thiệu" trong báo cáo.`);
 if (!files.some((f) => /^docs\//.test(f))) console.log('! Chưa sửa file docs/ nào: thêm tính năng thì cập nhật docs/02, 03, 04.');
 for (const [msg, fs] of hit) console.log('- ' + msg + '\n    (' + fs.slice(0, 4).join(', ') + (fs.length > 4 ? ', …' : '') + ')');
-console.log('Bảng đầy đủ: docs/checklist-dong-bo.md');
+console.log('Tin báo xong có mục có mục "Đã đồng bộ kèm theo" (việc kèm đã tự làm). Bảng đầy đủ: docs/checklist-dong-bo.md');

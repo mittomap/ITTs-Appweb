@@ -133,7 +133,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       for (let i = 0; i < 8 && !(await p.locator('[data-mqa="enter"]').count()); i++) { await p.click('[data-mqa="demoNext"]'); await p.waitForTimeout(400); }
       let err = '';
       try {
-        if (way.startsWith('trang Hỏi Mentor')) { if (await p.locator('.mq-alert [data-mqal="hide"]').count()) { await p.click('.mq-alert [data-mqal="hide"]', { timeout: 4000 }); await p.waitForTimeout(500); } await p.click('[data-mqa="enter"]', { timeout: 4000 }); }
+        if (way.startsWith('trang Hỏi Mentor')) { await p.waitForTimeout(1500); /* hộp báo đến lượt hiện sau nút Vào phòng một nhịp */ if (await p.locator('.mq-alert [data-mqal="hide"]').count()) { await p.click('.mq-alert [data-mqal="hide"]', { timeout: 4000 }); await p.waitForTimeout(500); } await p.click('[data-mqa="enter"]', { timeout: 4000 }); }
         else { await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(1300); await p.click('.mq-alert [data-mqal="go"]', { timeout: 4000 }); }
       } catch (e) { err = String(e.message).split('\n')[0].slice(0, 140); }
       await p.waitForTimeout(1600);
