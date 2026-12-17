@@ -95,6 +95,7 @@
 | Đơn vị, lịch thi `A.EXAM_CENTERS`, `EXAM_SESSIONS` | `examreg.js` |
 | Tour quản trị, Sổ tay | `admin-tour.js`, `guidebook.js`, `guidebook-shots.js` (SINH RA) |
 | Gói, giá, Early bird, mã giới thiệu, Mentor | KHÔNG ở `data/`: `src/js/account.js`; module: `src/js/views/modules.js` |
+| **Chính sách khóa học** (tên khóa, buổi, thời lượng, học liệu, đầu vào, đầu ra, kiểm tra, điều kiện lên khóa, giá, thời hạn, Mentor): nguồn chuẩn, mọi nơi hiện, bản cũ / bản mới, bảng đối chiếu với Sheet sale | `docs/chinh-sach-khoa-hoc.md` |
 
 ## 6. Admin (`admin.html`, `src/admin/admin.js`)
 
@@ -120,6 +121,7 @@
 | Soạn / sửa nội dung buổi các khóa | docs/06, `node scripts/check-sessions.js` |
 | Hỏi Mentor qua Zoom | docs/07 (đặc tả), docs/08 (nối Zoom, Apps Script) |
 | Trạng thái bàn giao, nơi đang chạy | docs/01 |
+| Sale gửi chính sách khóa học mới; đổi thông tin khóa | `docs/chinh-sach-khoa-hoc.md` + `docs/checklist-dong-bo.md` dòng "Sale gửi chính sách khóa học mới" |
 
 ## 8. Liên kết app ↔ web giới thiệu (repo `itts-app-web-info`)
 

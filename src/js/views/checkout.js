@@ -15,7 +15,7 @@
   const applyOwned = () => { const mine = store.get().ownedCourses || []; if (A.rule('demoAccount') === false) (A.COURSES || []).forEach((c) => { if (c) c.owned = mine.includes(c.id); }); mine.forEach((id) => { const c = A.findCourse(id); if (c) c.owned = true; }); };
   applyOwned();
   /* Tài khoản mẫu (bản demo chưa có đăng nhập): có sẵn họ tên, điện thoại, email để trang thanh toán hiện "Mua bằng tài khoản" */
-  (() => { const P = store.get().profile; if (!P.contactSeed && A.rule('demoAccount') !== false) { P.contactSeed = 1; if (!P.fullName) P.fullName = 'Nguyễn Minh Anh'; if (!P.phone) P.phone = '0901234567'; if (!P.email) P.email = 'minhanh.demo@example.com'; store.save(); } })();
+  (() => { const P = store.get().profile; if (!P.contactSeed && A.rule('demoAccount') !== false) { P.contactSeed = 1; const W = A.demoWho ? A.demoWho() : { fullName: 'Nguyễn Minh Anh', phone: '0901234567', email: 'minhanh.demo@example.com' }; if (!P.fullName) P.fullName = W.fullName; if (!P.phone) P.phone = W.phone; if (!P.email) P.email = W.email; store.save(); } })();
   const ac = A.applyContent; if (ac) A.applyContent = (src) => { ac(src); applyOwned(); };
 
   A.url.checkout = (cid) => '#/thanh-toan' + (cid ? '/' + cid : '');

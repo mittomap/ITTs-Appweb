@@ -263,9 +263,9 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 - Nút mang `data-pgr="id|trang"` (không dùng `data-pg`, tên đó của nút chạy tour admin). Bắt ở `src/js/app.js` (click chung) và listener click đầu tiên của `src/admin/admin.js`. Danh sách mới: gọi `A.pager`, đặt `data-pgl="id"` lên vỏ, chèn `.html` dưới danh sách; id duy nhất trên trang.
 - Khi có máy chủ: danh sách dữ liệu thật (lượt gặp, tin nhắn, phản ánh, đơn) nên lấy theo trang từ máy chủ; xem docs/04.
 
-### Kết quả phần buổi học: lần tốt nhất (A.bestRes, 17/12/2026)
+### Kết quả phần buổi học khi làm lại (A.bestRes, 17/12/2026)
 
-- Lưu trong `store.lessons[sid].parts[pi]`: `res` (lần đang làm), `top` (lần tốt nhất trước khi làm lại cả phần), `topDone`, `xpOld`. Code mới đọc kết quả phần thì gọi `A.bestRes(ps)`, không đọc thẳng `ps.res` (trừ dãy số, màn cuối của lần đang làm, Làm lại câu sai). Dữ liệu cũ không có `top` vẫn chạy như trước.
+- Lưu trong `store.lessons[sid].parts[pi]`: `res` (lượt đang làm), `top` (kết quả ghi nhận cất lại khi bấm Làm lại cả phần), `topDone`, `topQi`, `topXp`, `topBest`, `rsV` (=2: `top` theo cách mới), `xpOld`. Có `top` nghĩa là đang làm lại hoặc chờ học viên chọn ở màn cuối (`data-act="rsold"` khôi phục `top` vào `res`; `rsnew` bỏ `top`). Code mới đọc kết quả phần thì gọi `A.bestRes(ps)` (trả `top` nếu có), không đọc thẳng `ps.res` (trừ dãy số, màn cuối của lượt đang làm, Làm lại câu sai). Dữ liệu cũ không có `top` vẫn chạy như trước; có `top` mà không có `rsV` (bản tự giữ điểm cao nhất) thì `A.rsMig` (gọi trong `A.bestRes`) chuyển: đã xong thì giữ lần tốt hơn và bỏ `top`, đang dở thì đặt `rsV=2`. Màn cuối khi còn `top`: làm hết mọi hoạt động mới hỏi chọn (`rsold`/`rsnew`), còn sót thì `rsgo` (tới hoạt động chưa làm đầu tiên) hoặc `rsold`.
 
 ### Dãy số gọn một dòng (A.sqFit, 17/12/2026)
 

@@ -13,6 +13,8 @@
     streakShields: 1, /* lượt giữ chuỗi tặng sẵn cho học viên mới */
     passageOpen: true, /* Luyện tập (Luyện nhanh, luyện theo dạng, bài Mentor giao): khối Bài đọc tự trượt mở sẵn ở mỗi câu Đọc. Tắt thì đóng sẵn, học viên bấm Xem bài đọc mới mở */
     ownExamsOnly: true, /* Luyện tập, Thi thử chỉ hiện kỳ thi của khóa học viên đã mua (mua mỗi VSTEP thì không thấy hàng chọn VSTEP/APTIS). Chưa mua khóa nào thì thấy mọi kỳ thi */
+    /* Tên học viên mẫu (anh 17/12/2026: "random theo mỗi máy"): mỗi trình duyệt bốc ngẫu nhiên một tên trong danh sách và giữ cố định trên máy đó (src/js/demo.js A.demoWho), để thử hàng chờ Mentor từ nhiều máy thấy nhiều học viên khác nhau. Bỏ khi chạy thật: docs/04 */
+    demoNames: 'Nguyễn Minh Anh, Trần Gia Huy, Lê Thảo Vy, Phạm Quốc Bảo, Võ Ngọc Hân, Đặng Khánh Linh, Hoàng Đức Minh, Bùi Thu Trang, Ngô Tuấn Kiệt, Đỗ Bảo Ngọc, Huỳnh Anh Thư, Phan Nhật Nam',
     demoAccount: true, /* bản demo: người dùng có sẵn dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày (src/js/demo.js). Tắt khi chạy thật */
     xp: { right: 10, combo: 5, session: 20, practiceQ: 5, practiceSubmit: 20, drillWrong: 1, drillBonus: 10, mockQ: 3, mockDone: 40 },
     /* Nhà tiên tri (thẻ Việc hôm nay ở Trang chủ): trọng số từng yếu tố khi tính tỷ lệ đậu, số bài có chấm điểm tối thiểu, các mốc đổi câu thoại */
@@ -207,11 +209,30 @@
     ['doneTitle', 'Popup khi Mentor kết thúc lượt: tiêu đề', 'Lượt gặp Mentor đã xong'],
     ['skipTitle', 'Popup khi lượt kết thúc không gặp được: tiêu đề', 'Lượt gặp Mentor đã kết thúc'],
     ['doneOk', 'Popup khi Mentor kết thúc lượt: nút', 'Đã hiểu'],
+    ['tlAria', 'Phòng Mentor: tên vùng công cụ cạnh video (cho trình đọc màn hình)', 'Công cụ trong lượt'],
+    ['tlQ', 'Phòng Mentor, cột công cụ: thẻ câu hỏi học viên đã ghi', 'Câu hỏi'],
+    ['tlM', 'Phòng Mentor, cột công cụ: thẻ tài liệu, bài luyện Mentor gửi trong lượt', 'Từ Mentor'],
+    ['tlNote', 'Phòng Mentor, cột công cụ: thẻ ghi chú riêng của học viên', 'Ghi chú'],
+    ['tlNew', 'Phòng Mentor, cột công cụ: chú thích chấm đỏ khi Mentor vừa gửi', 'Mentor vừa gửi'],
+    ['tlMEmpty', 'Phòng Mentor, thẻ Từ Mentor khi chưa có gì', 'Tài liệu hay bài luyện Mentor gửi trong lượt sẽ hiện ở đây. Lời dặn của Mentor hiện sau khi xong lượt.'],
+    ['tlNotePh', 'Phòng Mentor, ô ghi chú riêng: chữ mờ gợi ý', 'Ghi nhanh điều Mentor gợi ý. Ghi chú này chỉ lưu trên máy bạn.'],
+    ['tlSaved', 'Phòng Mentor, ô ghi chú riêng: đã tự lưu', 'Đã lưu trên máy này'],
+    ['tlNoteH', 'Lịch sử lượt: tiêu đề ghi chú riêng học viên tự ghi trong lượt', 'Ghi chú của bạn'],
+    ['lostTitle', 'Popup khi lượt bị đóng lúc học viên đang mất kết nối (tắt tab, rớt mạng): tiêu đề', 'Lượt của bạn đã gặp sự cố'],
+    ['lostTurn', 'Popup lượt gặp sự cố: lời giải thích', 'Kết nối bị gián đoạn nên lượt gặp Mentor đã kết thúc. Bạn xếp hàng lại nhé, câu hỏi cũ đã được điền sẵn.'],
+    ['lostBtn', 'Popup lượt gặp sự cố: nút xếp hàng lại', 'Xếp hàng lại'],
+    ['lostLater', 'Popup lượt gặp sự cố: nút để sau', 'Để sau'],
+    ['lostNoJoin', 'Lượt gặp sự cố: báo khi bấm Xếp hàng lại mà lúc này chưa xếp hàng được (ngoài giờ, chưa có Mentor)', 'Lúc này chưa xếp hàng được. Câu hỏi cũ đã điền sẵn, bạn xếp hàng khi có Mentor trực nhé.'],
+    ['hLost', 'Lịch sử lượt: nhãn lượt bị đóng vì mất kết nối', 'Gặp sự cố'],
     ['hTip', 'Các lượt của bạn: tiêu đề lời dặn và tài liệu Mentor gửi ({who})', '{who} dặn bạn'],
     ['tSee', 'Nút trên thông báo nhỏ khi Mentor gửi lời dặn hoặc giao bài luyện: mở trang liên quan', 'Xem'],
     ['tipNew', 'Thông báo nhỏ khi Mentor vừa gửi lời dặn hoặc tài liệu ({who})', '{who} vừa gửi lời dặn cho bạn, xem ở trang Hỏi Mentor'],
     ['hwNew', 'Thông báo nhỏ khi Mentor vừa giao bài luyện ({who}, {dang} = dạng câu)', '{who} vừa giao bài luyện {dang}, làm ở trang Luyện tập'],
     ['hwLabel', 'Lịch sử lượt: nhãn bài luyện Mentor giao', 'Bài luyện Mentor giao'],
+    ['wqEmpty', 'Cột Hàng chờ (Điều hành buổi): khi đang có người trong phòng nhưng chưa ai chờ sau', 'Chưa có ai chờ sau lượt này.'],
+    ['wqMore', 'Cột Hàng chờ: dòng cuối khi danh sách dài hơn 20 người ({n})', 'và {n} người nữa'],
+    ['sayAutoLeave', 'Báo Mentor khi phòng video tự mở lúc có người chờ, rồi tự rời vì người đó đã rời hàng', 'Đã rời phòng Mentor vì không còn ai chờ. Có người mới xếp hàng, phòng sẽ tự mở lại.'],
+    ['sayLeftQ', 'Báo Mentor khi học viên tự rời hàng chờ trước khi được gọi ({name})', '{name} đã rời hàng chờ'],
     ['sayNew', 'Báo Mentor (chữ kèm tiếng bíp) khi có học viên mới vào hàng chờ ({name})', 'Có học viên mới vào hàng chờ: {name}'],
     ['hSeeBelow', 'Cổng Mentor: bong bóng cạnh dòng vừa chọn ở Hôm nay ({name})', 'Hồ sơ đã đổi sang {name}'],
     ['hSavedSee', 'Cổng Mentor: chọn lượt khác khi ghi chú đang sửa dở ({name}: người trước, {to}: người vừa chọn)', 'Đã lưu ghi chú của {name}, hồ sơ đã đổi sang {to}'],
@@ -304,11 +325,10 @@
     ['mpGoing', 'Cổng Mentor, màn đăng nhập: chữ trên nút tên vừa bấm', 'Đang vào phòng…'],
     ['mpOnDuty', 'Cổng Mentor, màn đăng nhập: nhãn tên đang trực ở máy khác', 'đang trực'],
     ['mpFull', 'Cổng Mentor, màn đăng nhập: báo khi mọi phòng đã có Mentor trực', 'Tất cả các phòng đã đủ người trực. Nút sẽ tự sáng lại khi có phòng trống.'],
-    ['mqDockMoveS', 'Cổng Mentor, Điều hành buổi: chữ ngắn trên nút kéo để di chuyển khung video nổi', 'Di chuyển'],
-    ['mqDockSizeS', 'Cổng Mentor, Điều hành buổi: chữ ngắn trên nút kéo để đổi cỡ khung video nổi', 'Đổi cỡ'],
-    ['mqDockBackS', 'Cổng Mentor, Điều hành buổi: nút trên thanh của khung video nổi, về khung video', 'Về khung'],
-    ['mqDockMove', 'Cổng Mentor, Điều hành buổi: gợi ý nút kéo để di chuyển khung video nổi', 'Kéo để di chuyển khung video'],
-    ['mqDockSize', 'Cổng Mentor, Điều hành buổi: gợi ý nút kéo để đổi cỡ khung video nổi', 'Kéo để phóng to, thu nhỏ khung video'],
+    ['mpNavBadge', 'Cổng Mentor: chú thích khi rê chuột vào số đỏ trên mục Điều hành buổi ({w}: học viên đang chờ, {a}: tin nhắn chưa trả lời)', '{w} học viên đang chờ phòng bạn, {a} tin nhắn chưa trả lời'],
+    ['mqDockBackS', 'Cổng Mentor, Điều hành buổi: nút trên thanh kéo của khung video nổi, về khung video', 'Về khung'],
+    ['mqDockMove', 'Cổng Mentor, Điều hành buổi: gợi ý khi rê chuột vào thanh trên của khung video nổi', 'Kéo thanh này để di chuyển khung video (bàn phím: mũi tên để dời, + và - để đổi cỡ)'],
+    ['mqDockSize', 'Cổng Mentor, Điều hành buổi: gợi ý khi rê chuột vào góc, cạnh của khung video nổi', 'Kéo góc hoặc cạnh để phóng to, thu nhỏ khung video'],
     ['mqDockBack', 'Cổng Mentor, Điều hành buổi: gợi ý trên khung video nhỏ ở góc khi cuộn xa', 'Bấm để về khung video'],
     ['mpFullShort', 'Cổng Mentor, Điều hành buổi: báo ngắn khi mọi phòng đã có Mentor trực', 'Tất cả các phòng đã đủ người trực. Bạn thử lại sau nhé.'],
     ['mpCodeOr', 'Cổng Mentor, màn đăng nhập: dòng ngăn trước ô mã (khi có Mentor vào không cần mã)', 'Hoặc đăng nhập bằng mã'],
@@ -642,7 +662,7 @@
     whyLocked: '{label} · giá đã giữ cho đơn này',
     holdExpired: 'Đơn đã hết thời gian giữ. Giá vừa được tính lại theo giờ hiện tại, kiểm tra rồi bấm Thanh toán để tạo đơn mới.',
     bundleSwap: 'Mỗi kỳ thi chỉ chọn một Trọn bộ: đã đổi các khóa {kythi} trong giỏ sang {goi}.',
-    pgPrev: 'Trước', pgNext: 'Sau', pgPage: 'Trang {p}/{n}', pgRange: '{a}–{b} trong {n}', pgRangeOrders: 'Đơn {a}–{b} trong {n}', pgPrevAria: 'Trang trước', pgNextAria: 'Trang sau', pgAria: 'Chia trang', sqPrevAria: 'Hiện các hoạt động trước', sqNextAria: 'Hiện các hoạt động sau', sqShown: 'Đang hiện hoạt động {a}–{b} trong {n}', sqTally: 'Đúng {ok}, sai {no}, chưa làm {todo}', lsExit: 'Thoát về trang khóa học, kết quả được giữ', lsExitShort: 'Thoát', rsTitle: 'Làm lại phần này từ đầu?', rsBody: 'Lần này bạn đúng {ok}/{n}. Làm lại sẽ bắt đầu từ hoạt động 1. Điểm cao nhất của phần ({best}/{n}), Sổ câu sai và tổng XP vẫn giữ nguyên.', rsBodySame: 'Bạn đang đúng {ok}/{n}, điểm này được giữ để tính tiến độ. Làm lại sẽ bắt đầu từ hoạt động 1; Sổ câu sai và tổng XP vẫn giữ nguyên.', rsOk: 'Làm lại từ đầu', rsCancel: 'Thôi, giữ nguyên', rsBest: 'Điểm cao nhất của phần: {best}/{n}, vẫn dùng để tính tiến độ.', rsSide: 'Cao nhất {ok}/{n} · đang làm lại', rsBestOpen: 'Điểm cao nhất của phần: {best}/{n}, vẫn dùng để tính tiến độ, phần sau vẫn mở.' /* thanh chia trang dưới danh sách dài (app, trang quản trị, Cổng Mentor) */
+    pgPrev: 'Trước', pgNext: 'Sau', pgPage: 'Trang {p}/{n}', pgRange: '{a}–{b} trong {n}', pgRangeOrders: 'Đơn {a}–{b} trong {n}', pgPrevAria: 'Trang trước', pgNextAria: 'Trang sau', pgAria: 'Chia trang', sqPrevAria: 'Hiện các hoạt động trước', sqNextAria: 'Hiện các hoạt động sau', sqShown: 'Đang hiện hoạt động {a}–{b} trong {n}', sqTally: 'Đúng {ok}, sai {no}, chưa làm {todo}', lsExit: 'Thoát về trang khóa học, kết quả được giữ', lsExitShort: 'Thoát', rsTitle: 'Làm lại phần này từ đầu?', rsBody: 'Kết quả hiện tại ({ok}/{n}) vẫn được giữ trong lúc bạn làm lại. Làm xong, bạn chọn dùng kết quả mới hay giữ kết quả cũ. Câu sai vẫn nằm trong Sổ câu sai, XP đã nhận vẫn giữ.', rsBodyAgain: 'Lượt làm lại đang dở sẽ bắt đầu lại từ hoạt động 1. Kết quả đang ghi nhận ({ok}/{n}) vẫn giữ; làm xong bạn chọn dùng kết quả mới hay giữ kết quả cũ.', rsOk: 'Làm lại từ đầu', rsCancel: 'Thôi, giữ nguyên', rsToast: 'Kết quả cũ vẫn được giữ. Làm xong, bạn chọn dùng kết quả mới hay giữ kết quả cũ.', rsSide: 'Đang làm lại · kết quả cũ {ok}/{n}', rsPick: 'Bạn muốn ghi nhận lần nào?', rsPrev: 'Lần trước', rsNow: 'Lần này', rsPickHint: 'Kết quả được ghi nhận dùng để tính tiến độ và mở phần sau. Câu sai của cả hai lần vẫn nằm trong Sổ câu sai.', rsKeepOld: 'Giữ kết quả cũ ({old}/{n})', rsUseNew: 'Dùng kết quả mới ({new}/{n})', rsKeptOld: 'Đã giữ kết quả cũ', rsKeptNew: 'Đã ghi nhận kết quả mới', rsDoneTitle: 'Xong lượt làm lại', rsPickLock: 'Lần này chưa đạt mốc gợi ý {need}/{n}: dùng kết quả mới thì phần sau sẽ hiện là chưa đạt mốc.', rsLeftHead: 'Bạn đang làm lại phần này', rsLeftTitle: 'Lượt làm lại chưa xong', rsLeft: 'Còn {left} hoạt động chưa làm. Làm hết để so với kết quả cũ; trong lúc đó kết quả cũ ({old}/{n}) vẫn được ghi nhận.', rsGo: 'Làm tiếp', rsQuit: 'Bỏ lượt làm lại, giữ kết quả cũ' /* thanh chia trang dưới danh sách dài (app, trang quản trị, Cổng Mentor) */
   };
 
   /* Tour hướng dẫn dùng app (src/js/tour.js). page: trang có tour (A.TOUR_PAGES): tour Trang chủ là tour chính, tự chạy lần đầu vào app;
@@ -691,7 +711,7 @@
     { page: 'titles', at: 'titles-grid', title: 'Mở thêm danh hiệu', text: 'Mỗi thẻ ghi cách mở và còn bao nhiêu nữa. Xong buổi, xong khóa hay đạt điểm thi thử là có quà!', mood: 'combo', on: true },
     { page: 'mentor', at: 'mq-status', title: 'Gói Mentor của bạn', text: 'Đầu trang là gói Mentor bạn đang có: còn bao nhiêu ngày, hoặc còn mấy buổi. Cần thêm thì bấm Mua thêm.', mood: 'hi', on: true },
     { page: 'mentor', at: 'mq-rooms', title: 'Phòng Mentor lúc này', text: 'Khung này cho biết Mentor đang sẵn sàng hay ngoài giờ gặp Mentor. Mỗi thẻ là một phòng, ảnh Mentor ở góc phải (ảnh xám là phòng Mentor chưa vào), kèm giờ chờ dự kiến và nút Xếp hàng phòng này. Thẻ cũng cho biết Mentor nào đang ở phòng, bao nhiêu người chọn phòng đó và phải chờ khoảng bao lâu. Phòng chỉ mở khi có Mentor trực, kể cả ngoài khung giờ. Chọn Mentor nào rảnh trước để vào sớm nhất, hoặc chọn đúng phòng của Mentor bạn muốn gặp. Đang chờ thì đổi phòng được một lần. Xếp hàng xong, khung này đổi thành số lượt còn trước bạn và thời gian dự kiến: cứ để trang mở, làm việc khác ở tab khác, đến lượt app sẽ gọi.', mood: 'think', on: true },
-    { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Chọn phòng rồi bấm Xếp hàng. Muốn Mentor chuẩn bị trước thì bấm Ghi trước câu hỏi, đính kèm bài nếu cần (không bắt buộc, vào phòng hỏi trực tiếp cũng được). Bạn cứ học tiếp, đến lượt app hiện hộp báo lớn ở mọi trang, đổ chuông và nháy tab để bạn vào phòng. Chưa có Mentor trực thì bấm Nhắn câu hỏi để mở ô viết và gửi cho Mentor.', mood: 'think', on: true },
+    { page: 'mentor', at: 'mq-main', title: 'Ghi câu hỏi rồi xếp hàng', text: 'Chọn phòng rồi bấm Xếp hàng. Muốn Mentor chuẩn bị trước thì bấm Ghi trước câu hỏi, đính kèm bài nếu cần (không bắt buộc, vào phòng hỏi trực tiếp cũng được). Bạn cứ học tiếp, đến lượt app hiện hộp báo lớn ở mọi trang, đổ chuông và nháy tab để bạn vào phòng. Trong phòng, cột cạnh video có câu hỏi của bạn, tài liệu Mentor gửi và ô ghi chú riêng. Chưa có Mentor trực thì bấm Nhắn câu hỏi để mở ô viết và gửi cho Mentor.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-dev', title: 'Cho phép mic, camera trước', text: 'Bấm Cho phép để app dùng mic, camera và báo khi tới lượt (bấm Xếp hàng app cũng tự hỏi). Đủ quyền thì chỉ còn một dòng tick xanh. Bị chặn thì làm theo hướng dẫn hiện ngay ở dòng đó.', mood: 'think', on: true },
     { page: 'mentor', at: 'mq-asks', title: 'Câu hỏi và câu trả lời', text: 'Tin nhắn hỏi Mentor và câu trả lời của Mentor nằm ở đây, cùng các lượt bạn đã gặp Mentor. Chưa được trả lời thì bạn còn Sửa, Bổ sung hoặc Rút lại; đã trả lời mà còn vướng thì bấm Hỏi thêm.', mood: 'ok', on: true }
   ];
