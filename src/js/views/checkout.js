@@ -209,6 +209,8 @@
     if (!PAY().some((p) => p.id === S.pay)) S.pay = PAY()[0].id; /* cách thanh toán vừa bị tắt trong admin */
     S.items = (S.items || []).filter((x) => A.findCourse(x.cid)).map((x) => ({ cid: x.cid, plan: (A.APP_PLANS || []).some((p) => p.id === x.plan) ? x.plan : P0() }));
     if (S.step > 2) S.step = 0;
+    /* Module chỉ dùng khi có khóa còn hạn: chưa có thì đơn có module luôn kèm một khóa (gia hạn khóa vừa hết hạn, hoặc khóa của kỳ thi đang chọn) */
+    if ((S.mods || []).length && !S.items.length && !A.appActive() && A.modHostCourse()) S.items = [{ cid: A.modHostCourse(), plan: P0() }];
     /* Người mua: lấy từ Hồ sơ (họ tên, điện thoại, email); thiếu thì lấy lần mua trước */
     /* Thông tin người mua luôn là thông tin tài khoản: đọc từ Hồ sơ, sửa ở đây ghi thẳng vào Hồ sơ */
     S.buyer = { name: pf.fullName || buyer0.name || '', phone: pf.phone || buyer0.phone || '', email: pf.email || buyer0.email || '' };
@@ -256,7 +258,7 @@
       h += `<details class="co-more"${more ? ' open' : ''}><summary>${S.items.length ? 'Thêm Mentor hoặc chấm bài' : 'Mentor và chấm bài'} <small>${S.items.length ? 'không bắt buộc' : ''}</small></summary><div class="stack" style="margin-top:10px"><p class="muted" style="font-size:14px">Mentor hỏi bài, chữa bài Viết và Nói, theo sát lộ trình.</p>
         <div class="sh-list">${ments.map((m) => opt('co-mentor', m, mSel === m.id, 'radio', m.id === 'mt1' ? qtyBox : '')).join('')}</div>
         ${G ? `<div class="sh-list">${opt('co-grade', { id: 'combo', name: G.name, sub: G.sub, price: G.price }, !!S.grade, 'checkbox')}</div>` : ''}</div></details>`;
-      if (showMods) h += `<section class="stack"><div><h2 style="font-size:18px">Module</h2><p class="muted" style="font-size:14px">${A.giftMods() ? `Bạn có ${A.giftMods()} module quà tặng: module đầu tiên giá 0đ. ` : ''}Mua từ 2 module giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% tổng.</p></div><div class="sh-list">${Object.values(A.MODULES).map((m) => opt('co-mod', { id: m.id, name: m.name, sub: A.modOwned(m.id) ? 'Bạn đã sở hữu' : 'Mua một lần, sở hữu vĩnh viễn', price: A.modOwned(m.id) ? 'Đã có' : m.price, dis: A.modOwned(m.id) }, S.mods.includes(m.id), 'checkbox')).join('')}</div>${A.modRuleBox()}</section>`;
+      if (showMods) h += `<section class="stack"><div><h2 style="font-size:18px">Module</h2><p class="muted" style="font-size:14px">${A.giftMods() ? `Bạn có ${A.giftMods()} module quà tặng: module đầu tiên giá 0đ. ` : ''}Mua từ 2 module giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% tổng.${A.appActive() ? '' : ' ' + esc((A.UI_TEXT || {}).coModWith || 'Module dùng kèm khóa học còn hạn, nên được mua cùng khóa ở trên.')}</p></div><div class="sh-list">${Object.values(A.MODULES).map((m) => opt('co-mod', { id: m.id, name: m.name, sub: A.modOwned(m.id) ? 'Bạn đã sở hữu' : 'Mua một lần, sở hữu vĩnh viễn', price: A.modOwned(m.id) ? 'Đã có' : m.price, dis: A.modOwned(m.id) }, S.mods.includes(m.id), 'checkbox')).join('')}</div>${A.modRuleBox()}</section>`;
       return h + (errs.cart ? `<p class="er-err">${esc(errs.cart)}</p>` : '');
     };
 

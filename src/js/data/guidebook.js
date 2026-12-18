@@ -21,10 +21,10 @@
   A.GUIDEBOOK = [
       /* ============ SỔ TAY HỌC VIÊN ============ */
       P(H, 'Bắt đầu', 'hoc-thu-dang-nhap', 'Học thử, đăng nhập và tạo tài khoản',
-        'Chưa đăng nhập, bạn vẫn học thử được Buổi 1 của các khóa đã có bài, vài đề luyện, thi thử và các bài đầu của mọi module. Muốn làm mọi đề, lưu tiến độ, hỏi Mentor hay mua khóa thì tạo tài khoản miễn phí hoặc đăng nhập.', [
-          I('Bạn thi gì?', 'Chọn VSTEP hoặc APTIS để app gợi ý khóa học thử và các gói phù hợp. Chưa rõ trình độ thì chọn Chưa rõ để làm một đề thi thử trước.', 'css:.g-seg'),
+        'Chưa đăng nhập, bạn vẫn học thử được Buổi 1 của các khóa đã có bài, vài đề luyện, thi thử và các bài đầu của mọi module. Tạo tài khoản miễn phí hoặc đăng nhập để lưu tiến độ, hỏi Mentor hay mua khóa. Các đề luyện, thi thử còn lại và toàn bộ bài của module mở khi bạn có khóa còn hạn.', [
+          I('Bạn thi gì?', 'Chọn VSTEP hoặc APTIS để xem buổi học thử và các khóa phù hợp. Chưa rõ trình độ thì chọn Chưa rõ để làm một đề thi thử trước.', 'css:.g-seg'),
           I('Học thử Buổi 1', 'Học ngay, chưa cần tài khoản. Phần đã học được giữ lại khi bạn tạo tài khoản trên máy này.', 'resume'),
-          I('Thử ngay module', 'Mỗi thẻ module có khung thử ngay trên Trang chủ: lật thẻ từ, gõ lại câu, nghe rồi chép, nhìn tranh gõ từ, nói theo, ghép câu. Thử rồi thẻ ghi Bạn đã thử. Bấm Vào module để làm tiếp các bài đầu miễn phí.', 'css:#g-mods'),
+          I('Thử ngay module', 'Mỗi thẻ module có khung thử ngay trên Trang chủ: lật thẻ từ, gõ lại câu, nghe rồi chép, nhìn tranh gõ từ, nói theo, ghép câu. Thử rồi thẻ ghi Bạn đã thử. Bấm Vào module để làm tiếp các bài đầu miễn phí. Module mua kèm khóa học còn hạn.', 'css:.gta-side .gm-card'),
           I('Chọn khóa', 'Mỗi thẻ khóa ghi đầu ra, thời lượng, dành cho ai, học xong làm được gì và giá. Bấm Chọn gói để xem đơn. Đến bước thanh toán, app mời bạn đăng nhập hoặc tạo tài khoản; đơn đang chọn vẫn giữ nguyên.', 'text:Các khóa'),
           I('Đăng nhập', 'Nút trên cùng bên phải. Đã có tài khoản thì đăng nhập bằng số điện thoại và mật khẩu.', 'css:.chip-login'),
           I('Đăng nhập hoặc tạo tài khoản', 'Chuyển giữa hai thẻ để đăng nhập hoặc tạo tài khoản mới bằng họ tên, số điện thoại và mật khẩu.', '2|css:.lg-seg')
@@ -57,7 +57,7 @@
         ], 'Một ngày được tính là có học khi bạn làm xong ít nhất một hoạt động có chấm điểm, Luyện nhanh 5 phút là cách nhanh nhất.', '#/'),
       P(H, 'Bắt đầu', 'tren-dien-thoai', 'Dùng app trên điện thoại',
         'Trên điện thoại, menu chuyển xuống thanh dưới cùng, các nút nhỏ gom lên thanh trên. Mọi tính năng vẫn đủ như trên máy tính.', [
-          I('Thanh dưới cùng', 'Trang chủ, Khóa học, Luyện tập, Thi thử, Module, Đăng ký: chạm để chuyển khu.', 'nav'),
+          I('Thanh dưới cùng', 'Trang chủ, Khóa học, Luyện tập, Thi thử, Module, Đăng ký: chạm để chuyển khu. Có gói Mentor thì tab Mentor thay chỗ Đăng ký (Đăng ký thi mở ở Hồ sơ).', 'nav'),
           I('Chuỗi ngày và XP', 'Chạm để xem lịch chuỗi và XP.', 'stats'),
           I('Giỏ hàng', 'Khóa đã chọn mua nằm ở đây, thanh toán một lần cho nhiều khóa.', 'cart'),
           I('Hướng dẫn', 'Chạm để bé dẫn lại trang đang xem.', 'help'),
@@ -137,7 +137,7 @@
         ], 'Luyện tập và Thi thử cũng có Sổ câu sai riêng, mở bằng nút Sổ câu sai ở đầu mỗi trang.', '#/khoa-hoc/vstep-b1/so-cau-sai'),
 
       P(H, 'Luyện tập', 'luyen-tap', 'Trang Luyện tập',
-        'Đề rút gọn theo đúng dạng bài thi, luyện riêng từng kỹ năng. Đọc và Nghe chấm ngay, quy đổi thang 10; Viết và Nói có bài mẫu, tiêu chí tự chấm.', [
+        'Đề rút gọn theo đúng dạng bài thi, luyện riêng từng kỹ năng. Đọc và Nghe chấm ngay, quy đổi thang 10; Viết và Nói có bài mẫu, tiêu chí tự chấm. Đề của kỳ thi nào mở hết khi bạn có khóa còn hạn của kỳ thi đó; chưa có thì làm được vài đề thử, đề đã làm vẫn mở lại được.', [
           I('Chọn kỳ thi và kỹ năng', 'Chỉ hiện kỳ thi của khóa bạn đã mua; mua cả VSTEP và APTIS thì có thêm hàng chọn kỳ thi. Lọc Nghe, Đọc, Viết, Nói ngay trên danh sách đề, bấm lọc trang không nhảy.', 'css:#pr-filter'),
           I('Luyện nhanh 5 phút', '5 câu chọn theo dạng bạn còn yếu. Ngày bận làm cái này để giữ chuỗi. Dòng Nên luyện thêm bên dưới chỉ dạng câu yếu nhất, bấm là luyện ngay; bảng điểm mạnh, yếu đầy đủ ở trang Tiến độ.', 'daily'),
           I('Thẻ đề', 'Thời gian, nội dung, mức độ, điểm cao nhất bạn đạt. Bấm Bắt đầu để làm.', 'box:Reading mini test 1'),
@@ -169,7 +169,7 @@
         ], '', '#/luyen-tap/doc/de-4'),
 
       P(H, 'Thi thử', 'thi-thu', 'Trang Thi thử',
-        'Đề mô phỏng đầy đủ bài thi thật, đủ 4 kỹ năng. Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần, nộp phần nào khóa phần đó.', [
+        'Đề mô phỏng đầy đủ bài thi thật, đủ 4 kỹ năng. Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần, nộp phần nào khóa phần đó. Mọi đề thi thử của kỳ thi mở khi bạn có khóa còn hạn của kỳ thi đó.', [
           I('Cấu trúc đề', 'Thời gian, số phần, số câu và nội dung từng kỹ năng của kỳ thi.', 'css:table'),
           I('Thẻ đề', 'Trình độ, thời lượng, chủ đề, các kỹ năng của đề và điểm cao nhất bạn đạt.', 'mock-card'),
           I('Vào thi', 'Mở trang chuẩn bị của đề.', 'text:Vào thi'),
@@ -184,7 +184,7 @@
         ], 'Đeo tai nghe, chuẩn bị giấy nháp và cho phép micro trước khi bắt đầu. Trong lúc thi không có nút Hỏi Mentor; nộp bài xong, ở màn xem lại mỗi câu có nút Hỏi Mentor câu này.', '#/thi-thu/de-2'),
 
       P(H, 'Module khác', 'module', 'Trang Module khác',
-        'Module là phần học thêm ngoài khóa chính. Mỗi module dùng thử miễn phí vài bài, mua một lần để mở toàn bộ.', [
+        'Module là phần học thêm ngoài khóa chính. Mỗi module dùng thử miễn phí vài bài. Mua một lần để mở toàn bộ, dùng kèm khóa học còn hạn: chưa có khóa còn hạn thì module được mua cùng khóa trong một đơn.', [
           I('Thời hạn', 'Module dùng được khi bạn còn ít nhất một khóa còn hạn. Gia hạn bất kỳ khóa nào là mở lại.', 'text:Quy tắc hạn dùng module'),
           I('Module đã sở hữu', 'Nhãn Đã sở hữu và nút Vào học.', 'box:Bộ sưu tập từ vựng'),
           I('Module dùng thử', 'Nhãn Dùng thử cho biết số bài miễn phí. Bấm để học thử.', 'box:Luyện gõ nhanh'),

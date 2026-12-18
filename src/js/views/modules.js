@@ -12,18 +12,7 @@
   A.modOwned = owned;
   A.modLocked = (id, idx) => idx >= A.MODULES[id].trial && (!owned(id) || (A.appActive && !A.appActive()));
   A.lockTag = () => `<span class="tag t-gray mod-lock">${icon.lock(12)} Mua để mở</span>`;
-  A.showModule = (id) => {
-    const M = A.MODULES[id];
-    return A.dialog({
-      cls: 'dlg-combo', title: 'Module ' + M.name,
-      art: `<div class="cb-badge">${icon.cart(16)} Module mua thêm</div>`,
-      html: `<p class="cb-sub">${esc(M.desc)}</p>
-        <div class="cb-price"><b>${A.money(M.price)}</b><span>/ module</span></div><p class="acc-bonus">Mua một lần, sở hữu vĩnh viễn · dùng khi còn ít nhất 1 khóa còn hạn</p>
-        <ul class="cb-list"><li>Mở khóa toàn bộ bài trong module</li><li>Lưu kỷ lục và lịch sử luyện tập</li><li>Bài mới cập nhật thường xuyên <em>(chi tiết sẽ cập nhật)</em></li></ul>
-        <p class="cb-note">Bạn đang dùng thử ${id === 'vocab' ? M.trial + ' topic đầu' : id !== 'pic' ? M.trial + ' bài đầu mỗi mức' : M.trial + ' bài đầu'} miễn phí. Bấm bên dưới để sang trang thanh toán.</p>`,
-      ok: 'Mua module · ' + A.money(M.price), cancel: 'Để sau'
-    }).then((ok) => { if (ok) A.checkout({ mods: [id] }); });
-  };
+  /* A.showModule (mua module): account.js, theo quy tắc chỉ bán khi có khóa còn hạn hoặc mua kèm khóa */
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-buymod]'); if (b) { e.preventDefault(); e.stopPropagation(); A.showModule(b.dataset.buymod); } }, true);
 
   /* ---------- Dữ liệu Nhìn tranh gõ từ ---------- */
@@ -106,10 +95,10 @@
         const own = owned(M.id), u = M.unit || 'bài', act = A.appActive(), lk = G && M !== A.MODULES.vocab;
         return `<article class="card mod-card${lk ? ' g-locked' : ''}" style="--mc:${M.color};--mt:${M.tint}"${lk ? A.guestLockAttr('module') : ''}><div class="mod-art">${art}</div><div class="mod-body"><div class="row" style="justify-content:flex-start;gap:8px"><h3>${M.name}</h3>${own ? (act ? '<span class="tag t-grn">Đã sở hữu</span>' : `<span class="tag t-amb">${icon.lock(12)} Tạm khóa</span>`) : lk ? '' : `<span class="tag mod-try">Dùng thử ${free} ${u}</span>`}</div><p class="muted">${esc(M.desc)}</p>
           <p class="mod-n">${n} ${u}${lk && !own ? '' : ' · '}${own ? (act ? 'đã mở toàn bộ' : 'các khóa đã hết hạn, gia hạn 1 khóa để mở lại') : lk ? '' : `${free} ${u} miễn phí, ${n - free} ${u} khóa ${icon.lock(13)}`}</p>
-          ${lk ? A.guestLockLine(1) : `<div class="mod-foot">${own ? `<div class="mod-price"><small>${esc(act ? (A.UI_TEXT || {}).modOwned || 'Sở hữu vĩnh viễn' : (A.UI_TEXT || {}).modPaused || 'Tạm khóa: chưa có khóa học còn hạn')}</small></div>` : `<div class="mod-price"><b>${A.money(M.price)}</b><small>/ module</small></div>`}<div class="row" style="gap:8px"><a class="btn b-o" href="${M.href}">${own ? 'Vào học' : 'Dùng thử'}</a>${own ? (act ? '' : '<button class="btn b-r" data-renew>Gia hạn khóa học</button>') : G ? '' : `<button class="btn b-r" data-buymod="${M.id}">${icon.cart(16)} Mua</button>`}</div></div>`}</div></article>`;
+          ${lk ? A.guestLockLine(1) : `<div class="mod-foot">${own ? `<div class="mod-price"><small>${esc(act ? (A.UI_TEXT || {}).modOwned || 'Sở hữu vĩnh viễn' : (A.UI_TEXT || {}).modPaused || 'Tạm khóa: chưa có khóa học còn hạn')}</small></div>` : `<div class="mod-price"><b>${A.money(M.price)}</b><small>${A.modCanBuy() ? '/ module' : esc((A.UI_TEXT || {}).modPriceWith || '/ module, mua kèm khóa')}</small></div>`}<div class="row" style="gap:8px"><a class="btn b-o" href="${M.href}">${own ? 'Vào học' : 'Dùng thử'}</a>${own ? (act ? '' : '<button class="btn b-r" data-renew>Gia hạn khóa học</button>') : G ? '' : `<button class="btn b-r" data-buymod="${M.id}">${icon.cart(16)} Mua</button>`}</div></div>`}</div></article>`;
       };
       const CT = A.copyTexts ? A.copyTexts() : [], tN = CT.length, tF = ['short', 'para', 'essay'].reduce((a, l) => a + Math.min(A.MODULES.type.trial, CT.filter((x) => x.lv === l).length), 0);
-      return `${A.pageHead({ title: 'Module khác', sub: `Học thêm ngoài khóa chính: dùng thử vài bài đầu, mua ${A.money(A.MODULE_PRICE)} một module để mở toàn bộ bài. <b>Từ 2 module giảm 10%.</b>` })}
+      return `${A.pageHead({ title: 'Module khác', sub: esc(String((A.UI_TEXT || {}).modPageSub || 'Học thêm ngoài khóa chính: dùng thử vài bài đầu miễn phí. Mua module ({gia} một module) để mở toàn bộ bài, dùng kèm khóa học còn hạn.').replace('{gia}', A.money(A.MODULE_PRICE))) + ` <b>Từ 2 module giảm ${Math.round((A.MODULE_OFF || 0.1) * 100)}%.</b>` })}
         ${G ? '' : A.expiryNote() + A.modRuleBox()}
         <div class="mod-grid">${card(A.MODULES.vocab, A.VTOPICS.length, `<span>${icon.cards(48)}</span><small>${A.VTOPICS.length} topic · sổ tay riêng</small>`, A.MODULES.vocab.trial)}${card(A.MODULES.type, tN, `<span>${icon.keyboard(48)}</span><small>60 từ/phút</small>`, tF)}${card(A.MODULES.dict, tN, `<span>${icon.headphones(48)}</span><small>Nghe · gõ · so đáp án</small>`, tF)}${card(A.MODULES.pic, A.PIC_SETS.length, `<span>${icon.image(48)}</span><small>apple · dog · bicycle</small>`, A.MODULES.pic.trial)}${A.MODULES.shadow ? card(A.MODULES.shadow, A.SHADOW.length, `<span>${icon.mic(48)}</span><small>Nghe · nói theo · nghe lại</small>`, A.MODULES.shadow.trial) : ''}${A.MODULES.phrase ? card(A.MODULES.phrase, A.PHRASES.length, `<span>${icon.quote(48)}</span><small>I look forward to…</small>`, A.MODULES.phrase.trial) : ''}</div>`;
     }

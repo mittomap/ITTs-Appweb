@@ -61,37 +61,66 @@
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-login]'); if (b) { e.preventDefault(); e.stopPropagation(); A.loginDlg(b.dataset.login, b.dataset.loginTab); } }, true);
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-logout]'); if (b) { e.preventDefault(); e.stopPropagation(); A.dialog({ title: T('logoutTitle', 'Đăng xuất?'), html: `<p class="muted">${esc(T('logoutText', 'Tiến độ vẫn nằm trong tài khoản trên máy này. Đăng nhập lại là thấy đủ.'))}</p>`, ok: T('logoutBtn', 'Đăng xuất'), cancel: 'Ở lại', cls: 'dlg-sm' }).then((ok) => { if (ok) A.auth.logout(); }); } }, true);
 
-  /* Khách làm thử: guestPractice đề luyện mỗi kỹ năng của mỗi kỳ thi, guestMocks đề thi thử mỗi kỳ thi (admin › Cài đặt › Quy tắc học).
-     kind 'p' = đề Luyện tập (A.PRACTICE), 'm' = đề Thi thử (A.MOCKS). Đã đăng nhập: luôn được. */
+  /* Đề Luyện tập, Thi thử là một phần của khóa (anh 18/12/2026: "Khoá hết hạn thì đề cũng tịt theo"): đề của kỳ thi nào chỉ mở hết khi có ít nhất
+     1 khóa CÒN HẠN của kỳ thi đó (khóa lẻ hoặc Trọn bộ). Khách, tài khoản chưa mua, tài khoản hết hạn: cùng bộ đề thử guestPractice đề luyện
+     (mỗi đề một kỹ năng) và guestMocks đề thi thử mỗi kỳ thi (admin › Cài đặt › Quy tắc học). Bài đã nộp và kết quả vẫn giữ, xem lại được.
+     kind 'p' = đề Luyện tập (A.PRACTICE), 'm' = đề Thi thử (A.MOCKS). Tên guestCan giữ vì nhiều chỗ gọi; testCan là tên mới. */
+  A.examOn = (ex) => {
+    if (A.PV || (A.adminMode && A.adminMode())) return true;
+    if (!A.auth || A.auth.guest || !A.courseAccess) return false;
+    return (A.COURSES || []).some((c) => c && c.exam === ex && A.courseAccess(c.id) === 'on');
+  };
+  /* Kỳ thi này từng có khóa nhưng đã hết hạn hết (để nói "gia hạn" thay vì "mua"); trả về mã khóa hết hạn gần nhất */
+  A.examExp = (ex) => {
+    if (!A.auth || A.auth.guest || !A.account || A.examOn(ex)) return '';
+    const it = A.account().expired.filter((x) => { const c = A.findCourse(x.cid); return c && c.exam === ex; }).sort((a, b) => b.end - a.end)[0];
+    return it ? it.cid : '';
+  };
+  const exOf = (t) => { if (A.examOf) return A.examOf(t); const c = A.courseOfT && A.findCourse(A.courseOfT(t)); return t.exam || (c && c.exam) || 'VSTEP'; }; /* cùng thứ tự với A.examOf (tab kỳ thi) */
+  A.testExam = (kind, id) => { const T0 = ((kind === 'm' ? A.MOCKS : A.PRACTICE) || []).find((t) => t && t.id === id); return T0 ? exOf(T0) : ''; };
   A.guestCan = (kind, id) => {
-    if (!A.auth || !A.auth.guest) return true;
     const L = (kind === 'm' ? A.MOCKS : A.PRACTICE) || [], n = Math.max(0, A.rule(kind === 'm' ? 'guestMocks' : 'guestPractice'));
-    const exOf = (t) => { const c = A.courseOfT && A.findCourse(A.courseOfT(t)); return (c && c.exam) || t.exam || ''; };
     const T0 = L.find((t) => t && t.id === id); if (!T0) return true;
+    if (A.examOn(exOf(T0))) return true;
     /* Thi thử: n đề đầu của kỳ thi. Luyện tập: n đề đầu của kỳ thi, mỗi đề một kỹ năng khác nhau (thấy được nhiều dạng mà chỉ mở 1-2 chỗ) */
     const same = L.filter((t) => t && exOf(t) === exOf(T0)), pick = [];
     for (const t of same) { if (pick.length >= n) break; if (kind === 'm' || !pick.some((x) => x.skill === t.skill)) pick.push(t); }
     return pick.some((t) => t.id === id);
   };
-  /* Ổ khóa chung cho mọi thẻ, dòng khách chưa mở được (anh 18/12/2026: "chỉ mở 1-2 chỗ, còn lại phải có hình ổ khóa").
-     Thẻ giữ nguyên khung (không nhảy bố cục), bỏ mọi nút của thẻ, thay bằng một dòng xám có ổ khóa; bấm cả thẻ mở hộp Tạo tài khoản.
-     guestLocked(html, why): bọc thêm thuộc tính bấm cho thẻ. guestTrim(list, can): mục mở + tối đa 2 mục khóa, phần còn lại gộp thành một dòng "+N". */
-  A.guestLockLine = (paid) => `<p class="g-lock-l">${A.icon.lock(15)}<span>${esc(paid ? T('guestLockPaid', 'Mở khi mua khóa') : T('guestLockLine', 'Mở khi có tài khoản'))}</span></p>`;
-  A.guestLockAttr = (why) => ` data-login="${esc(why || 'more')}" data-login-tab="signup" role="button" tabindex="0"`; /* không đặt aria-label: tên thẻ và dòng ổ khóa nằm sẵn trong thẻ */
+  A.testCan = A.guestCan;
+  /* Đề đã nộp: luôn mở lại được để xem kết quả, đáp án (khóa hết hạn vẫn giữ phần đã học) */
+  A.testDone = (kind, id) => !!(A.auth && !A.auth.guest && A.store && (A.store.get().tests || []).some((x) => x && x.id === id));
+  /* Ổ khóa chung cho mọi thẻ, dòng chưa mở được (anh 18/12/2026: "chỉ mở 1-2 chỗ, còn lại phải có hình ổ khóa").
+     Thẻ giữ nguyên khung (không nhảy bố cục), bỏ mọi nút của thẻ, thay bằng một dòng xám có ổ khóa. Bấm cả thẻ: khách mở hộp Tạo tài khoản;
+     đã đăng nhập mở đường mua khóa của kỳ thi đó (hết hạn thì Gia hạn). guestTrim(list, can): mục mở + tối đa 2 mục khóa, phần còn lại gộp thành một dòng "+N". */
+  const isG = () => !!(A.auth && A.auth.guest);
+  A.guestLockLine = (paid, ex) => `<p class="g-lock-l">${A.icon.lock(15)}<span>${esc(!isG() && ex && A.examExp(ex) ? T('lockLineExp', 'Mở khi gia hạn khóa') : paid ? T('guestLockPaid', 'Mở khi mua khóa') : T('guestLockLine', 'Mở khi có khóa còn hạn'))}</span></p>`;
+  A.guestLockAttr = (why, ex) => (!ex ? ` data-login="${esc(why || 'more')}" data-login-tab="signup" role="button" tabindex="0"` : ` data-testbuy="${esc(ex)}" role="button" tabindex="0"`); /* không đặt aria-label: tên thẻ và dòng ổ khóa nằm sẵn trong thẻ */
   A.guestTrim = (L, can, keep) => {
-    if (!A.auth || !A.auth.guest) return { show: L, more: 0 };
+    if (L.every(can)) return { show: L, more: 0 };
     const open = L.filter(can), shut = L.filter((x) => !can(x)), k = keep == null ? 2 : keep;
     const show = open.length ? L.filter((x) => can(x) || shut.indexOf(x) < k) : []; /* nhóm không có mục mở: chỉ một dòng +N */
     if (!open.length) return { show, more: shut.length };
     return { show, more: shut.length - Math.min(k, shut.length) };
   };
-  A.guestMore = (n, unit, attr) => n > 0 ? `<button type="button" class="g-more"${attr || ' data-login="more" data-login-tab="signup"'}>${A.icon.lock(15)}<span>${esc(T(attr ? 'guestMorePaid' : 'guestMore', attr ? '+{n} {dv} nữa · mở khi mua khóa' : '+{n} {dv} nữa · mở khi có tài khoản').replace('{n}', n).replace('{dv}', unit || 'đề'))}</span></button>` : '';
+  A.guestMore = (n, unit, attr, ex) => n > 0 ? `<button type="button" class="g-more"${attr || (ex ? ` data-testbuy="${esc(ex)}"` : ' data-login="more" data-login-tab="signup"')}>${A.icon.lock(15)}<span>${esc((attr ? T('guestMorePaid', '+{n} {dv} nữa · mở khi mua khóa') : ex && A.examExp(ex) ? T('guestMoreExp', '+{n} {dv} nữa · mở khi gia hạn khóa') : T('guestMore', '+{n} {dv} nữa · mở khi có khóa còn hạn')).replace('{n}', n).replace('{dv}', unit || 'đề'))}</span></button>` : '';
+  /* Bấm thẻ đề đang khóa (đã đăng nhập): kỳ thi từng có khóa thì mở Gia hạn đúng khóa đó, chưa có thì sang Khóa học của kỳ thi đó */
+  A.testBuy = (ex) => { const cid = A.examExp(ex); if (cid) return A.showShop(cid); try { sessionStorage.setItem('itts-courses-tab', ex); sessionStorage.removeItem('itts-courses-goal'); } catch (e) { /* bỏ qua */ } location.hash = '#/khoa-hoc'; };
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-testbuy]'); if (b) { e.preventDefault(); e.stopPropagation(); A.testBuy(b.dataset.testbuy); } }, true);
+  /* Mở thẳng một đề đang khóa (link, Kế hoạch...): khách thấy hộp Tạo tài khoản, người đã đăng nhập thấy lý do và nút mua / gia hạn đúng kỳ thi */
+  A.testWall = (title, kind, id, q) => { /* q: mở từ Luyện theo dạng câu (dạng này chỉ có trong đề đang khóa) */
+    const ex = A.testExam(kind, id), exp = A.examExp(ex), back = kind === 'm' ? '#/thi-thu' : '#/luyen-tap';
+    const R = (k, d) => T(k, d).replace(/\{ky\}/g, ex);
+    return { title, crumb: [back, title], html: () => `<div class="card empty les-lock">${A.cam ? A.cam('think', 88) : ''}<h2>${esc(exp ? R('testLockExpT', 'Khóa {ky} của bạn đã hết hạn') : q ? R('testLockQ', 'Dạng câu này nằm trong các đề của khóa {ky}') : R('testLockT', 'Đề này mở khi bạn có khóa {ky} còn hạn'))}</h2><p class="muted">${esc(exp ? R('testLockExpX', 'Bài bạn đã làm và kết quả vẫn được giữ. Gia hạn khóa để làm tiếp các đề {ky}.') : R('testLockX', 'Bạn đang dùng thử vài đề {ky}. Các đề còn lại là một phần của khóa học.'))}</p><div class="row" style="justify-content:center;gap:10px"><button class="btn b-r" data-testbuy="${esc(ex)}">${A.icon.cart(18)} ${esc(exp ? T('testLockExpB', 'Gia hạn khóa') : R('testLockB', 'Xem khóa {ky}'))}</button><a class="btn b-o" href="${back}">${esc(T('testLockBack', 'Về danh sách đề'))}</a></div></div>` };
+  };
   /* Thẻ khóa bấm được bằng bàn phím (Enter, Space) như nút */
-  document.addEventListener('keydown', (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('role') === 'button' && (t.hasAttribute('data-login') || t.hasAttribute('data-checkout')) && t.tagName !== 'BUTTON') { e.preventDefault(); t.click(); } });
+  document.addEventListener('keydown', (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('role') === 'button' && (t.hasAttribute('data-login') || t.hasAttribute('data-checkout') || t.hasAttribute('data-testbuy')) && t.tagName !== 'BUTTON') { e.preventDefault(); t.click(); } });
   A.guestLockBtn = () => A.guestLockLine(); /* tên cũ: giờ là dòng ổ khóa chung, không còn nút riêng mỗi thẻ */
   A.guestLockTag = () => ''; /* một điểm nhấn mỗi thẻ: chỉ nút Tạo tài khoản để làm (người duyệt 18/12/2026) */
   /* Dòng đầu danh sách Luyện tập, Thi thử của khách: nói rõ đang dùng thử bao nhiêu đề */
-  A.guestTryNote = () => (A.auth && A.auth.guest ? `<p class="muted g-try">${A.icon.info ? A.icon.info(15) : ''}<span>${esc(T('guestTryNote', 'Bạn đang dùng thử {luyen} đề luyện, {thithu} đề thi thử mỗi kỳ thi. Tạo tài khoản miễn phí để làm thêm.').replace('{luyen}', Math.max(0, A.rule('guestPractice'))).replace('{thithu}', Math.max(0, A.rule('guestMocks'))))}</span></p>` : '');
+  A.testNote = (ex) => { if (!ex || A.examOn(ex)) return ''; const exp = A.examExp(ex);
+    return `<p class="muted g-try">${A.icon.info ? A.icon.info(15) : ''}<span>${esc((exp ? T('testTryExp', 'Khóa {ky} của bạn đã hết hạn. Bạn vẫn làm được {luyen} đề luyện, {thithu} đề thi thử dùng thử và mở lại các đề đã làm; gia hạn để mở tất cả.') : T('guestTryNote', 'Bạn đang dùng thử {luyen} đề luyện, {thithu} đề thi thử mỗi kỳ thi. Các đề còn lại mở khi bạn có khóa còn hạn của kỳ thi đó.')).replace(/\{ky\}/g, ex).replace('{luyen}', Math.max(0, A.rule('guestPractice'))).replace('{thithu}', Math.max(0, A.rule('guestMocks'))))}</span></p>`; };
+  A.guestTryNote = () => (A.auth && A.auth.guest ? A.testNote('VSTEP') : ''); /* tên cũ */
 
   /* Trang cần đăng nhập (khách mở link Tiến độ, Hồ sơ, Đăng ký thi, Lộ trình, Module...): một thẻ giải thích + nút Đăng nhập, Tạo tài khoản */
   A.loginWall = (title, why, text) => ({

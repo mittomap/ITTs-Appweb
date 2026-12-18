@@ -67,7 +67,7 @@
     return `<article class="card gm-card" style="--mc:${M.color};--mt:${M.tint}" data-gmc="${M.id}"><div class="gm-h"><span class="gm-ic">${icon[ART[M.id] || 'cards'](20)}</span><div><h3>${esc(M.name)}</h3><small class="gm-tr" data-gtl="${esc(tr)}">${done ? `${icon.check(13)} ${esc(T('gtDone', 'Bạn đã thử'))}` : esc(tr)}</small></div></div>
       ${o.noDesc ? '' : `<p class="gm-d muted">${esc(String(M.desc || '').split(/(?<=\.)\s/)[0])}</p>`}
       ${A.gTryMini(M.id, o)}
-      <div class="gm-f"><a class="btn btn-sm b-o" href="${M.href}">${esc(T('gtOpen', 'Vào module'))} ${icon.next(14)}</a><button type="button" class="b-link gm-buy" data-buymod="${M.id}">${esc(T('gtBuy', 'Mua {gia}', { gia: A.money(M.price) }))}</button></div></article>`;
+      <div class="gm-f"><a class="btn btn-sm b-o" href="${M.href}">${esc(T('gtOpen', 'Vào module'))} ${icon.next(14)}</a><button type="button" class="b-link gm-buy" data-buymod="${M.id}">${esc(A.modCanBuy && A.modCanBuy() ? T('gtBuy', 'Mua {gia}', { gia: A.money(M.price) }) : T('gtBuyWith', 'Mua kèm khóa · {gia}', { gia: A.money(M.price) }))}</button></div></article>`;
   };
 
   /* 4 lối thử: mỗi ô là một việc làm được ngay, có số lượng, dẫn thẳng tới chỗ thử */
@@ -87,17 +87,17 @@
   A.gTiers = (exam) => {
     const nP = Math.max(0, A.rule('guestPractice')), nM = Math.max(0, A.rule('guestMocks'));
     const col = (h, sub, L, cta, on) => `<div class="gt-tier${on ? ' on' : ''}"><b>${esc(h)}</b><small class="muted">${esc(sub)}</small><ul>${L.map((x) => `<li>${icon.check(14)}<span>${esc(x)}</span></li>`).join('')}</ul>${cta}</div>`;
-    return `<section class="card pad gt-tiers" aria-labelledby="gt-tiers-h"><h2 id="gt-tiers-h">${esc(T('gtTiersT', 'Thử, tạo tài khoản, rồi mới mua'))}</h2><div class="gt-tier-g">
+    return `<section class="card pad gt-tiers" aria-labelledby="gt-tiers-h"><h2 id="gt-tiers-h">${esc(T('gtTiersT', 'Khách, tài khoản, khóa đã mua: dùng được gì'))}</h2><div class="gt-tier-g">
       ${col(T('gtT1', 'Bây giờ'), T('gtT1s', 'Không cần tài khoản'), [T('gtT1a', 'Buổi 1 của các khóa đã có bài'), T('gtT1b', '{p} đề luyện, {m} đề thi thử mỗi kỳ thi', { p: nP, m: nM }), T('gtT1c', 'Các bài đầu của {n} module', { n: Object.keys(A.MODULES || {}).length })], '', true)}
-      ${col(T('gtT2', 'Tài khoản miễn phí'), T('gtT2s', 'Tạo trong 1 phút, giữ phần đã thử'), [T('gtT2a', 'Làm mọi đề luyện tập và thi thử'), T('gtT2b', 'Lưu tiến độ, Sổ câu sai, Lộ trình'), T('gtT2c', 'Hỏi Mentor 1 câu miễn phí')], `<button type="button" class="btn btn-sm b-o" data-login="" data-login-tab="signup">${esc(T('gtT2btn', 'Tạo tài khoản miễn phí'))}</button>`)}
-      ${col(T('gtT3', 'Khi mua khóa'), T('gtT3s', 'Từ {gia}', { gia: A.money(Math.min(...A.coursePlans().map((p) => +p.price))) }), [T('gtT3a', 'Mọi buổi học của khóa đã mua'), T('gtT3b', 'Module mua thêm mở toàn bộ bài'), T('gtT3c', 'Gói có Mentor: hỏi bài, chữa bài')], `<button type="button" class="btn btn-sm b-o" ${exam === '' ? 'data-gexam="VSTEP"' : 'data-gtscroll="g-cmp"'}>${esc(T('gtT3btn', 'Xem các khóa'))}</button>`)}
+      ${col(T('gtT2', 'Tài khoản miễn phí'), T('gtT2s', 'Tạo trong 1 phút, giữ phần đã thử'), [T('gtT2a', 'Kết quả các đề thử lưu trên tài khoản'), T('gtT2b', 'Lưu tiến độ, Sổ câu sai, Lộ trình'), T('gtT2c', 'Hỏi Mentor 1 câu miễn phí')], `<button type="button" class="btn btn-sm b-o" data-login="" data-login-tab="signup">${esc(T('gtT2btn', 'Tạo tài khoản miễn phí'))}</button>`)}
+      ${col(T('gtT3', 'Khi mua khóa'), T('gtT3s', 'Từ {gia}', { gia: A.money(Math.min(...A.coursePlans().map((p) => +p.price))) }), [T('gtT3a', 'Mọi buổi học, đề luyện và thi thử của kỳ thi đã mua'), T('gtT3b', 'Mua thêm module, dùng khi khóa còn hạn'), T('gtT3c', 'Gói có Mentor: hỏi bài, chữa bài')], `<button type="button" class="btn btn-sm b-o" ${exam === '' ? 'data-gexam="VSTEP"' : 'data-gtscroll="g-cmp"'}>${esc(T('gtT3btn', 'Xem các khóa'))}</button>`)}
     </div></section>`;
   };
 
   /* Khối "Thử ngay 6 module": tiêu đề, lời mời tạo tài khoản khi khách đã thử từ 2 module (lấy ý phương án C, anh chọn 18/12/2026), lưới thẻ.
      L: danh sách module (mặc định mọi module); khách thì có lời mời, đã đăng nhập thì không. */
   A.gTryN = () => Object.keys(A.gTried()).filter((k) => A.MODULES && A.MODULES[k]).length;
-  const nudge = () => { const n = A.gTryN(); return A.auth && A.auth.guest && n >= 2 ? `<p class="gt-nudge">${icon.check(15)}<span>${esc(T('gtNudge', 'Bạn đã thử {n} module. Tạo tài khoản miễn phí để giữ phần đã làm và mở mọi đề luyện, thi thử.', { n }))}</span><button type="button" class="btn btn-sm b-o" data-login="" data-login-tab="signup">${esc(T('gtT2btn', 'Tạo tài khoản miễn phí'))}</button></p>` : ''; };
+  const nudge = () => { const n = A.gTryN(); return A.auth && A.auth.guest && n >= 2 ? `<p class="gt-nudge">${icon.check(15)}<span>${esc(T('gtNudge', 'Bạn đã thử {n} module. Tạo tài khoản miễn phí để giữ phần đã làm khi đổi máy.', { n }))}</span><button type="button" class="btn btn-sm b-o" data-login="" data-login-tab="signup">${esc(T('gtT2btn', 'Tạo tài khoản miễn phí'))}</button></p>` : ''; };
   A.gModsSection = (L, title, sub) => {
     L = L || Object.values(A.MODULES || {}); if (!L.length) return '';
     return `<section class="stack" id="g-mods" aria-labelledby="g-mods-h"><div class="sec-h"><h2 id="g-mods-h">${esc(title)}</h2><span class="muted" style="font-size:14px">${esc(sub)}</span></div><div class="gm-grid">${L.map((M) => A.gModCard(M)).join('')}</div><div data-gt-nudge>${nudge()}</div></section>`;
@@ -123,14 +123,14 @@
       const f = bx.querySelector('.gt-flip'), L = D.vocab();
       if (k === 'flip') { const v = f.querySelector('.gt-vi'); v.hidden = !v.hidden; b.textContent = v.hidden ? T('gtFlip', 'Xem nghĩa') : T('gtHide', 'Ẩn nghĩa'); mark('vocab'); return; }
       const i = (+f.dataset.i + 1) % L.length, w = L[i]; f.dataset.i = i; mark('vocab');
-      if (!i) { const r = bx.querySelector('.gt-res'); if (r) r.textContent = T('gtVocEnd', 'Bạn đã xem hết {n} từ thử. Vào module để học trọn 3 topic đầu miễn phí.', { n: L.length }); }
+      if (!i) { const r = bx.querySelector('.gt-res'); if (r) r.textContent = T('gtVocEnd', 'Bạn đã xem hết {n} từ thử. Vào module để học tiếp các topic dùng thử.', { n: L.length }); }
       f.querySelector('.gt-fw').innerHTML = `<span class="gt-em" aria-hidden="true">${w.em}</span><div><b class="gt-w">${esc(w.w)}</b> <small class="muted">${esc(w.ty)} · ${esc(w.ph)}</small><p class="gt-vi" hidden>${esc(w.vi)} · <i>${esc(w.ex)}</i></p></div>${play(w.w)}`;
       f.querySelector('[data-gt="flip"]').textContent = T('gtFlip', 'Xem nghĩa'); f.querySelector('.gt-cnt').textContent = (i + 1) + '/' + L.length; return;
     }
     if (k === 'dcheck') {
       const inp = bx.querySelector('.gt-in'), a = norm(inp.dataset.ans).split(' '), u = norm(inp.value).split(' ').filter(Boolean);
       const ok = a.filter((w, i) => u[i] === w).length;
-      res(b, ok === a.length ? `${icon.check(14)} ${esc(T('gtAllOk', 'Đúng hết, tai bạn tốt đấy!'))}` : esc(T('gtDictR', 'Đúng {a}/{b} từ. Đáp án: {s}', { a: ok, b: a.length, s: inp.dataset.ans })), ok === a.length); mark('dict'); return;
+      res(b, ok === a.length ? `${icon.check(14)} ${esc(T('gtAllOk', 'Đúng hết cả câu!'))}` : esc(T('gtDictR', 'Đúng {a}/{b} từ. Đáp án: {s}', { a: ok, b: a.length, s: inp.dataset.ans })), ok === a.length); mark('dict'); return;
     }
     if (k === 'hint') {
       const p = bx.querySelector('.gt-pic'), W = JSON.parse(p.dataset.words), w = W[+p.dataset.i][1], inp = bx.querySelector('.gt-in');

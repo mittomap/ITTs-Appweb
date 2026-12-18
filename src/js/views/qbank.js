@@ -63,6 +63,8 @@
       src: T.id, src_t: T.title, src_o: A.PRACTICE.indexOf(T), o: i, sk: A.skMeta(T.skill).name, qn: i + 1, ty: (A.QTYPES[t] || {}).name }));
     store.save();
   };
+  /* Câu của đề đang mở với người này (Luyện nhanh, luyện theo dạng): đề thuộc khóa còn hạn, hoặc bộ đề thử. Bài Mentor giao vẫn lấy từ mọi đề */
+  A.openQs = () => A.allQs().filter((x) => A.guestCan('p', x.T.id));
   A.allQs = () => { const out = []; A.PRACTICE.filter(A.isV35).forEach((T) => (T.qs || []).forEach((q, i) => !A.qIsT(q) && out.push({ T, q, i, t: A.qtype(T, q), k: T.id + ':' + i }))); return out; };
   /* Điểm theo dạng câu: tính trên tối đa RULES.typeRecent câu gần nhất (qlog); máy chưa có qlog (dữ liệu cũ) thì dùng tổng qstat.
      Dưới RULES.typeMin câu thì chưa đánh giá (ok = false): không xếp vào mạnh, yếu, không gợi ý luyện dựa trên nó. */
@@ -160,7 +162,7 @@
 
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function pickDaily() {
-    const all = A.allQs(), seen = ST().qseen, W = A.weakTypes().map((x) => x.t);
+    const all = A.openQs(), seen = ST().qseen, W = A.weakTypes().map((x) => x.t);
     const fresh = (x) => seen[x.k] !== 1;
     const out = [];
     [W[0], W[1], W[0], W[2], W[1]].forEach((t) => { const c = shuffle(all.filter((x) => x.t === t && fresh(x) && !out.includes(x))); if (c[0]) out.push(c[0]); });
@@ -174,8 +176,9 @@
     const daily = kind === 'daily';
     if (!daily && !A.QTYPES[kind]) return A.views.notFound();
     /* Bài Mentor giao: đủ số câu Mentor chọn, câu chưa làm hoặc làm sai trước */
-    const make = () => daily ? pickDaily() : H ? (() => { const seen = ST().qseen, all = shuffle(A.allQs().filter((x) => x.t === kind)); return all.filter((x) => seen[x.k] !== 1).concat(all.filter((x) => seen[x.k] === 1)).slice(0, Math.max(1, +H.n || 10)); })() : shuffle(A.allQs().filter((x) => x.t === kind)).slice(0, 8);
+    const make = () => daily ? pickDaily() : H ? (() => { const seen = ST().qseen, all = shuffle(A.allQs().filter((x) => x.t === kind)); return all.filter((x) => seen[x.k] !== 1).concat(all.filter((x) => seen[x.k] === 1)).slice(0, Math.max(1, +H.n || 10)); })() : shuffle(A.openQs().filter((x) => x.t === kind)).slice(0, 8);
     let Q = make();
+    if (!Q.length && !H) { const x = A.allQs().find((y) => daily || y.t === kind); if (x) return A.testWall('Luyện tập', 'p', x.T.id, !daily); } /* dạng này chỉ có trong đề đang khóa */
     /* Bài đọc tự mở (16/12/2026, anh duyệt): mặc định khối Bài đọc trượt mở sẵn (RULES.passageOpen, tắt ở admin › Quy tắc học & điểm XP).
        showP = null là theo mặc định; học viên bấm Thu gọn/Xem bài đọc thì giữ lựa chọn đó cho các câu sau của lượt Chọn đáp án xong thì bài đọc luôn mở (không trượt, giữ đáp án vừa bấm đứng yên) để thấy chỗ tô bằng chứng; sau đó bấm Thu gọn chỉ áp cho câu đang xem (qOpen). pShown = bài đọc đang mở ở lần vẽ trước, để chỉ chạy hiệu ứng trượt khi bài đọc vừa mở ra (đổi bài hoặc bấm mở), không chạy lại khi chọn đáp án */
     let qi = 0, pick = null, res = [], t0 = performance.now(), tEnd = 0, tick = null, root, showP = null, qOpen = null, pShown = null, pTog = false, playing = false;

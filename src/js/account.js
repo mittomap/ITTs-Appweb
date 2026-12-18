@@ -267,7 +267,7 @@
   A.giftMods = () => Math.max(0, +store.get().giftMods || 0);
 
   /* Quy tắc hạn dùng module, hiện ở cửa hàng và trong module */
-  A.modRuleBox = () => `<div class="mod-rule"><b>Quy tắc hạn dùng module</b><ul><li>Mua một lần, module là của bạn vĩnh viễn.</li><li>Dùng được khi bạn còn <b>ít nhất 1 khóa học còn hạn</b> (hiện mở đến <b>${A.fmtDate(A.account().end)}</b>).</li><li>Tất cả khóa hết hạn thì module tạm khóa. Gia hạn bất kỳ khóa nào là mở lại, không cần mua lại.</li></ul></div>`;
+  A.modRuleBox = () => `<div class="mod-rule"><b>Quy tắc hạn dùng module</b><ul><li>Mua một lần, module là của bạn vĩnh viễn.</li><li>Dùng được khi bạn còn <b>ít nhất 1 khóa học còn hạn</b>${A.appActive() ? ` (hiện mở đến <b>${A.fmtDate(A.account().end)}</b>)` : ', nên bạn mua module cùng lúc với khóa học'}.</li><li>Tất cả khóa hết hạn thì module tạm khóa. Gia hạn bất kỳ khóa nào là mở lại, không cần mua lại.</li></ul></div>`;
   /* Nhắc sắp hết hạn / đã hết hạn */
   A.expiryNote = () => {
     const a = A.account(), mods = Object.keys(store.get().modules || {}).filter((k) => store.get().modules[k]).length;
@@ -277,7 +277,7 @@
   };
   /* Khung trong trang module: dùng thử (chưa mua) hoặc tạm khóa (đã mua nhưng App hết hạn) */
   A.modBanner = (id, trialHTML) => {
-    if (!A.modOwned(id)) return trialHTML;
+    if (!A.modOwned(id)) return A.modCanBuy() ? trialHTML : trialHTML.replace(/<\/span><button/, ' ' + UT('modTrialWith', 'Module dùng kèm khóa học còn hạn, bạn mua cùng khóa trong một đơn.') + '</span><button').replace(/Mua module<\/button>/, UT('modBuyWith', 'Mua kèm khóa') + '</button>');
     if (A.appActive()) return '';
     return `<div class="mod-trial exp">${icon.lock(16)}<span>Bạn đã sở hữu module này nhưng tất cả khóa học đã hết hạn (khóa cuối hết hạn ngày <b>${A.fmtDate(A.account().end)}</b>), nên phần ngoài bài thử đang tạm khóa. Gia hạn bất kỳ khóa nào để mở lại, không cần mua lại.</span><button class="btn btn-sm b-r" data-renew>Gia hạn khóa học</button></div>`;
   };
@@ -295,7 +295,7 @@
       /* Chưa từng mua buổi Mentor: ghi Chưa mua, chữ nhạt như ô Module (audit 17/12: trước hiện "Còn 0 buổi · 0/0" màu cam); đang có Mentor không giới hạn thì ẩn ô này */
       !M.total && !M.left ? ((M.unl && M.uLeft > 0) || M.pend ? null : { ic: icon.mentor(20), kind: 'mtb', name: UT('limMtName', 'Mentor theo buổi'), val: UT('limMtNone', 'Chưa mua'), sub: UT('limMtNoneSub', 'Gọi video với Mentor, mua theo buổi'), tab: 'mentor', muted: true }) :
       { ic: icon.mentor(20), kind: 'mtb', name: UT('limMtName', 'Mentor theo buổi'), val: 'Còn ' + M.left + ' buổi', sub: UT('limMtUsed', 'Đã dùng {n}/{tong} buổi').replace('{n}', M.used).replace('{tong}', M.total) + (M.bonus ? ' · có ' + M.bonus + ' buổi cộng bù' : '') + (M.left && M.nextExp ? ' · dùng trước ' + A.fmtDate(M.nextExp) : '') + (M.expired ? ' · ' + M.expired + ' buổi đã quá hạn' : ''), pct: Math.round(M.left / Math.max(M.total, 1) * 100), tab: 'mentor', warn: M.left <= 1 && !(M.unl && M.uLeft > 0), act: M.left > 0 && !(M.unl && M.uLeft > 0) ? mqAct() : '' },
-      { ic: icon.grid(20), name: 'Module', val: mods.length ? 'Đã sở hữu ' + mods.length : A.giftMods() ? 'Có ' + A.giftMods() + ' module quà tặng' : 'Chưa mua', sub: A.giftMods() ? 'Chọn module bạn thích, giá 0đ' : mods.length ? (a.left > 0 ? 'Mở khi còn ít nhất 1 khóa còn hạn' : 'Tạm khóa · gia hạn 1 khóa để mở') : 'Dùng thử miễn phí vài bài', tab: 'module', muted: !mods.length && !A.giftMods(), warn: mods.length && a.left <= 0, act: A.giftMods() ? `<button class="btn btn-sm b-r lim-act" data-shop="module">Chọn module</button>` : '' }
+      { ic: icon.grid(20), name: 'Module', val: mods.length ? 'Đã sở hữu ' + mods.length : A.giftMods() ? 'Có ' + A.giftMods() + ' module quà tặng' : 'Chưa mua', sub: A.giftMods() ? 'Chọn module bạn thích, giá 0đ' : mods.length ? (a.left > 0 ? 'Mở khi còn ít nhất 1 khóa còn hạn' : 'Tạm khóa · gia hạn 1 khóa để mở') : 'Dùng thử miễn phí vài bài', tab: 'module', muted: !mods.length && !A.giftMods(), warn: mods.length && a.left <= 0, act: A.giftMods() && a.left > 0 ? `<button class="btn btn-sm b-r lim-act" data-shop="module">Chọn module</button>` : '' }
     ].filter(Boolean);
   };
   const limitRow = (x) => `<div class="lim${x.warn ? ' warn' : ''}${x.muted ? ' mute' : ''}"><span class="lim-ic" aria-hidden="true">${x.ic}</span><div class="lim-tx"><small>${x.name}</small><b>${x.val}</b><span>${x.sub}</span>${x.pct != null ? `<i class="lim-bar"><i style="width:${x.pct}%"></i></i>` : ''}${x.act || ''}</div></div>`;
@@ -381,7 +381,7 @@
       else if (cur === 'mentor' && mmode === 'month') list = A.MENTOR_MONTHLY.map((m) => opt(m, pickOf.month === m.id, 'radio')).join('') + `<p class="sh-note">Mua riêng thì Mentor tính từ hôm nay. Mua <b>Trọn bộ + Mentor</b> ở tab Gói app thì rẻ hơn và bắt đầu khi bạn cần.</p>`;
       else if (cur === 'mentor') list = A.MENTOR.map((m) => opt(m, pickOf.mentor === m.id, 'radio')).join('') + `<p class="sh-note">Bạn đang còn ${A.mentor().left} buổi Mentor.</p>`;
       else { const ML = Object.values(A.MODULES), none = !ML.some((m) => A.modOwned(m.id)), all = ML.every((m) => modSel.has(m.id)), gm = A.giftMods();
-        list = (none && +A.MODULE_ALL > 0 ? opt({ id: '__all', name: 'Cả ' + ML.length + ' module', sub: 'Trọn bộ module, sở hữu vĩnh viễn', price: +A.MODULE_ALL, was: ML.reduce((t, m) => t + m.price, 0) }, all, 'checkbox') : '')
+        list = (A.appActive() ? '' : `<p class="sh-note">${UT('modShopNoCourse', 'Module dùng kèm khóa học còn hạn. Bấm Thanh toán, trang sau có sẵn khóa học để bạn mua cùng.')}</p>`) + (none && +A.MODULE_ALL > 0 ? opt({ id: '__all', name: 'Cả ' + ML.length + ' module', sub: 'Trọn bộ module, sở hữu vĩnh viễn', price: +A.MODULE_ALL, was: ML.reduce((t, m) => t + m.price, 0) }, all, 'checkbox') : '')
           + ML.map((m) => opt({ id: m.id, name: m.name, sub: 'Mua một lần, sở hữu vĩnh viễn', price: m.price, owned: A.modOwned(m.id) }, modSel.has(m.id), 'checkbox')).join('')
           + `<p class="sh-note">${gm ? `Bạn có <b>${gm} module quà tặng</b> của Trọn bộ: module đầu tiên bạn chọn có giá 0đ. ` : ''}Mua từ 2 module giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% tổng${none && +A.MODULE_ALL > 0 ? `, cả ${ML.length} module ${A.money(+A.MODULE_ALL)}` : ''}.</p>${A.modRuleBox()}`; }
       const c = cart();
@@ -445,12 +445,17 @@
       const c = cart();
       if (ok && c) A.checkout(cur === 'app' ? { cid: course().cid, plan: pickOf.app }
         : cur === 'mentor' ? (mmode === 'month' ? { mentor: pickOf.month } : pickOf.mentor === 'combo' ? { grade: true } : { mentor: pickOf.mentor, qty })
-          : { mods: [...modSel].filter((id) => !A.modOwned(id)) });
+          : Object.assign(A.appActive() ? {} : { cid: A.modHostCourse() }, { mods: [...modSel].filter((id) => !A.modOwned(id)) })); /* chưa có khóa còn hạn: module đi cùng khóa trong một đơn */
     });
   };
   A.showRenew = () => A.showShop('app');
   A.appActive = () => A.account().left > 0;
-  A.showModule = (id) => (A.modOwned(id) && !A.appActive() ? A.showShop('app') : A.showShop('module', id));
+  /* Module chỉ dùng được khi có ít nhất 1 khóa còn hạn (anh 18/12/2026: "cho người ta mua xong rồi người ta ko dùng được????"), nên chỉ bán lẻ
+     cho người đang có khóa còn hạn. Khách, tài khoản chưa mua, tài khoản hết hạn: module đi kèm khóa trong CÙNG một đơn (trang thanh toán có sẵn
+     khóa của kỳ thi đang chọn, hoặc gia hạn khóa vừa hết hạn, và module đã tích). Đã sở hữu mà hết hạn: mở Gia hạn. */
+  A.modCanBuy = () => !(A.auth && A.auth.guest) && A.appActive();
+  A.modHostCourse = () => { const a = A.account(), last = a.items.slice().sort((x, y) => y.end - x.end)[0]; if (last && !(A.auth && A.auth.guest)) return last.cid; const ex = A.startExam ? A.startExam() : 'VSTEP'; return ((A.trialCourse && A.trialCourse(ex)) || A.findCourse(A.MAIN_COURSE) || {}).id; };
+  A.showModule = (id) => (A.modOwned(id) && !A.appActive() ? A.showShop('app') : A.modCanBuy() ? A.showShop('module', id) : A.checkout({ cid: A.modHostCourse(), mods: [id] }));
   A.showCombo = () => A.showShop('mentor', 'combo');
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-renew],[data-shop]'); if (b) { e.preventDefault(); e.stopPropagation(); A.showShop(b.dataset.shop || b.dataset.renew || 'app'); } }, true);
 })(window.App);

@@ -43,7 +43,7 @@
   const vOn = () => A.myExams(['VSTEP', 'APTIS']).includes('VSTEP');
   function practiceOrder() {
     const tn = { B1: 1, B2: 2, C1: 3 }[prof().target] || 2, tests = store.get().tests;
-    const pool = !vOn() ? [] : A.PRACTICE.filter((T) => (A.isV35(T) || (A.examOf(T) === 'VSTEP' && A.courseOfT(T) !== 'vstep-a2')) && !tested(T.id) && !(tn === 1 && A.diff(T.level).n === 3));
+    const pool = !vOn() ? [] : A.PRACTICE.filter((T) => (A.isV35(T) || (A.examOf(T) === 'VSTEP' && A.courseOfT(T) !== 'vstep-a2')) && !tested(T.id) && A.guestCan('p', T.id) && !(tn === 1 && A.diff(T.level).n === 3)); /* chỉ gợi ý đề đang mở (đề thuộc khóa còn hạn, hoặc đề thử) */
     const sc = (k) => { const L = tests.filter((t) => t.skill === k && t.score10 != null); return L.length ? L.reduce((s, t) => s + t.score10, 0) / L.length : 5.5; };
     const skills = Object.keys(A.skillMeta).sort((a, b) => sc(a) - sc(b));
     const by = skills.map((k) => pool.filter((T) => T.skill === k).sort((x, y) => Math.abs(A.diff(x.level).n - tn) - Math.abs(A.diff(y.level).n - tn) || A.diff(x.level).n - A.diff(y.level).n));
@@ -60,7 +60,7 @@
     ses.forEach((s, i) => q.push({ key: 's:' + s.id, f: ses.length > 1 ? Math.min(i / (ses.length - 1) * 0.55, i * 2 / Math.max(1, days.length)) : 0 }));
     const pr = practiceOrder();
     pr.forEach((T, i) => q.push({ key: 'p:' + T.id, f: 0.1 + (pr.length > 1 ? i / (pr.length - 1) : 0) * 0.72 }));
-    const mk = vOn() ? A.MOCKS.filter((T) => !T.secs && !tested(T.id)) : [];
+    const mk = vOn() ? A.MOCKS.filter((T) => !T.secs && !tested(T.id) && A.guestCan('m', T.id)) : [];
     mk.forEach((T, i) => { const f = mk.length > 1 ? 0.5 + i / (mk.length - 1) * 0.45 : 0.9; q.push({ key: 'm1:' + T.id, f }); q.push({ key: 'm2:' + T.id, f: f + 1e-6 }); });
     const queue = q.filter((x) => !(skip && skip.includes(x.key))).map((x) => Object.assign(x, { t: task(x.key) })).filter((x) => x.t && !x.t.done()).sort((a, b) => a.f - b.f);
     const last = days[days.length - 1], rest = days.length >= 4 && last && A.dayKey(addD(last, 1)) === prof().examDate ? days.pop() : null;
