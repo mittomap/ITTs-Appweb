@@ -384,3 +384,10 @@ Trang danh mục (khóa học, gói, module...) luôn hiện đủ mục cho ng�
 - Nút cuối thanh toán dài (vd "Đăng nhập để thanh toán") được xuống dòng, không che số tiền.
 
 - **Thẻ bán khóa không được hời hợt** (anh 18/12/2026): thẻ nào có nút mua phải trả lời đủ năm câu người mua hỏi, đọc lướt từ trên xuống: học xong được gì (đầu ra), bao lâu (số buổi, giờ, tuần), ai nên chọn, học thế nào / học gì, giá và hạn. Lấy từ dữ liệu khóa, không viết riêng. So giá phải so cùng điều kiện (không so Trọn bộ 12 tháng chung với khóa lẻ 12 tháng mỗi khóa để thổi số tiết kiệm). Khóa không thuộc gói nào thì không nhắc gói đó trên thẻ (`A.planPrice` chỉ ghi "hoặc Trọn bộ" cho khóa trong lộ trình).
+
+## 35. Họa tiết nền không nằm sau chữ, nút (18/12/2026, anh: "ái nền hình như làm rối mắt nhỉ" về khung chào Trang chủ)
+- Họa tiết LẶP (lát cam, tim, hạt dâu, chấm, sọc..., kể cả đặt bằng `::before`/`::after`) chỉ được nằm ở vùng thuần trang trí hoặc thanh dữ liệu không có chữ, nút, ô bấm, ảnh bé: ảnh bìa khóa học `.c-cover`, sọc báo trạng thái `.wk-bar i.few`, `.mqw-bar i.few`, `.ve-seg.fast .ve-bar`, tay nắm kéo. Khung có chữ, lời thoại, nút, thanh chọn thì dùng nền trơn hoặc chuyển màu nhạt. Quầng sáng, chuyển màu trơn (vd `.mp-login`, `.mqh-zcall`) không phải họa tiết, được phép.
+- Làm mờ dần (mask) không đủ: khung chào hẹp, trên điện thoại nội dung phủ kín khung nên họa tiết vẫn lọt sau chữ. Không "giảm độ đậm" để giữ lại; bỏ hẳn ở vùng có nội dung.
+- Bản sắc của bé đã có màu nhấn, nền nhạt theo bé và chính hình bé: không cần thêm họa tiết.
+- `--bdm` (họa tiết từng bé) vẫn khai báo trong `src/css/app.css` chỉ để web giới thiệu đọc qua `sync-from-app.js`; app không dùng. Kiểm: `grep -rn "var(--bdm" src/` phải ra rỗng.
+- Áp dụng cả app, admin, Cổng Mentor và web giới thiệu (web: `.hero-band::before`, `.buddy::before`, `.stage::before` trong `assets/css/site.css` do thread web rà). Khi audit, chụp cả điện thoại (360px) và chế độ tối: chỗ máy tính còn trống, điện thoại thường bị nội dung đè lên họa tiết.
