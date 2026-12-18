@@ -1,0 +1,171 @@
+/* Thử ngay trên Trang chủ khách (anh 18/12/2026: "Trang chủ khách quan trọng, khối Module chưa đẹp, cơ chế trải nghiệm chưa đủ tốt").
+   Mỗi module có một khung thử nhỏ chạy bằng dữ liệu thật của app (bài dùng thử đầu tiên): khách thao tác ngay trong thẻ, không cần tài khoản.
+   A.gTryMini(id): khung thử của một module. A.gTryStrip(exam): 4 lối thử (Khóa, Luyện tập, Thi thử, Module). A.gTiers(): ba mức Khách / Tài khoản miễn phí / Đã mua.
+   Thao tác bắt bằng một bộ nghe chung (data-gt), không vẽ lại trang. Chữ: admin › Chữ trên app (gt*). */
+(function (A) {
+  const { esc, icon } = A;
+  const T = (k, d, v) => String((A.UI_TEXT || {})[k] || d).replace(/\{(\w+)\}/g, (m, x) => (v && v[x] != null ? v[x] : m));
+  const norm = (s) => String(s || '').toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const shuffle = (L) => { const o = [1, 3, 0, 2, 4, 5, 6, 7].filter((i) => i < L.length); return o.length === L.length ? o.map((i) => L[i]) : L.slice().reverse(); }; /* thứ tự xáo cố định, không trùng thứ tự đúng */
+  /* Đánh dấu đã thử (dùng cho danh sách việc thử của khách, lưu trên máy, chuyển sang tài khoản khi đăng ký cùng dữ liệu khách) */
+  const KEY = 'itts-gtry';
+  A.gTried = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
+  const mark = (id) => { const o = A.gTried(); if (o[id]) return; o[id] = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* bỏ qua */ } document.dispatchEvent(new CustomEvent('gtry', { detail: id })); };
+
+  /* Dữ liệu bài thử đầu của từng module */
+  const D = {
+    vocab: () => { const t = (A.VTOPICS || [])[0]; return t ? t.words.slice(0, 5).map((w) => ({ w: w[0], ty: w[1], ph: w[2], em: w[3], vi: w[5], ex: w[9] })) : []; },
+    type: () => { const L = (A.copyTexts ? A.copyTexts() : []).filter((x) => x.lv === 'short'); return (L.find((x) => x.text.length < 70) || L[0] || { text: 'Keep your cover letter to one page.' }).text; },
+    dict: () => { const t = (A.VTOPICS || [])[0]; return (t && t.words[2] && t.words[2][9]) || 'I prepared answers to common questions before my interview.'; },
+    pic: () => ((A.PIC_SETS || [])[0] || { words: [['🍎', 'apple', 'quả táo']] }).words.slice(0, 4),
+    shadow: () => ((A.SHADOW || [])[0] || { s: ['My name is Lan.'] }).s[0],
+    phrase: () => { const p = ((A.PHRASES || [])[0] || { p: [['I am writing to enquire about the course.', '']] }).p[0]; return { en: p[0], vi: p[1] }; }
+  };
+
+  const ART = { vocab: 'cards', type: 'keyboard', dict: 'headphones', pic: 'image', shadow: 'mic', phrase: 'quote' };
+  const box = (id, inner) => `<div class="gt-box" data-gtm="${id}">${inner}</div>`;
+  const play = (txt) => `<button type="button" class="gt-play" data-gt="say" data-say="${esc(txt)}" aria-label="${esc(T('gtListen', 'Nghe'))}">${icon.volume(18)}</button>`;
+
+  A.gTryMini = (id) => {
+    if (id === 'vocab') {
+      const L = D.vocab(); if (!L.length) return '';
+      const w = L[0];
+      return box(id, `<div class="gt-flip" data-i="0" data-n="${L.length}"><div class="gt-fw"><span class="gt-em" aria-hidden="true">${w.em}</span><div><b class="gt-w">${esc(w.w)}</b> <small class="muted">${esc(w.ty)} · ${esc(w.ph)}</small><p class="gt-vi" hidden>${esc(w.vi)} · <i>${esc(w.ex)}</i></p></div>${play(w.w)}</div>
+        <div class="gt-row"><button type="button" class="btn btn-sm b-o" data-gt="flip">${esc(T('gtFlip', 'Xem nghĩa'))}</button><button type="button" class="btn btn-sm b-o" data-gt="vnext">${esc(T('gtNextW', 'Từ tiếp'))} ${icon.next(14)}</button><small class="muted gt-cnt">1/${L.length}</small></div></div>`);
+    }
+    if (id === 'type') {
+      const s = D.type();
+      return box(id, `<p class="gt-src" data-src="${esc(s)}">${esc(s)}</p><input class="gt-in" data-gt-in="type" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(T('gtTypeL', 'Gõ lại câu trên'))}" placeholder="${esc(T('gtTypeP', 'Gõ lại câu trên, app đo tốc độ'))}"><p class="gt-res muted" aria-live="polite"></p>`);
+    }
+    if (id === 'dict') {
+      const s = D.dict();
+      return box(id, `<div class="gt-row">${play(s)}<span class="muted">${esc(T('gtDictH', 'Bấm nghe, rồi gõ lại câu bạn nghe được'))}</span></div><input class="gt-in" data-gt-in="dict" data-ans="${esc(s)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(T('gtDictL', 'Gõ câu vừa nghe'))}"><div class="gt-row"><button type="button" class="btn btn-sm b-o" data-gt="dcheck">${esc(T('gtCheck', 'Kiểm tra'))}</button><p class="gt-res muted" aria-live="polite"></p></div>`);
+    }
+    if (id === 'pic') {
+      const L = D.pic(), w = L[0];
+      return box(id, `<div class="gt-pic" data-i="0" data-words="${esc(JSON.stringify(L))}"><span class="gt-em gt-em-l" aria-hidden="true">${w[0]}</span><div class="gt-pw"><p class="gt-mask" aria-hidden="true">${w[1].replace(/\S/g, '_').split('').join(' ')}</p><input class="gt-in" data-gt-in="pic" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(T('gtPicL', 'Gõ từ tiếng Anh của hình'))}" placeholder="${esc(T('gtPicP', 'Từ tiếng Anh là…'))}"><div class="gt-row"><button type="button" class="btn btn-sm b-o" data-gt="hint">${esc(T('gtHint', 'Gợi ý 1 chữ'))}</button><p class="gt-res muted" aria-live="polite"></p></div></div></div>`);
+    }
+    if (id === 'shadow') {
+      const s = D.shadow();
+      return box(id, `<p class="gt-src">“${esc(s)}”</p><div class="gt-row">${play(s)}<button type="button" class="btn btn-sm b-o" data-gt="rec">${icon.mic(15)} <span>${esc(T('gtRec', 'Nói theo (5 giây)'))}</span></button><button type="button" class="btn btn-sm b-o" data-gt="mine" hidden>${icon.play(15)} ${esc(T('gtMine', 'Nghe lại giọng bạn'))}</button></div><p class="gt-res muted" aria-live="polite">${esc(T('gtShH', 'Nghe câu mẫu, bấm Nói theo rồi đọc to. Giọng bạn chỉ ghi trên máy này.'))}</p>`);
+    }
+    if (id === 'phrase') {
+      const p = D.phrase(), toks = p.en.split(/\s+/), parts = [];
+      for (let i = 0; i < toks.length; i += Math.ceil(toks.length / 4)) parts.push(toks.slice(i, i + Math.ceil(toks.length / 4)).join(' '));
+      return box(id, `<p class="muted gt-vi2">${esc(p.vi)}</p><p class="gt-built" data-ans="${esc(parts.join(' '))}" aria-live="polite"></p><div class="gt-chips">${shuffle(parts).map((x) => `<button type="button" class="gt-chip" data-gt="chip">${esc(x)}</button>`).join('')}</div><div class="gt-row"><button type="button" class="btn btn-sm b-o" data-gt="pclear">${esc(T('gtRedo', 'Ghép lại'))}</button><p class="gt-res muted"></p></div>`);
+    }
+    return '';
+  };
+
+  /* Thẻ module có khung thử: tên, một câu nói module làm gì, nhãn số bài thử, khung thử, chân thẻ (mở bài đầy đủ, giá) */
+  A.gModCard = (M, opt) => {
+    const o = opt || {}, tr = T('gModTrial', 'Dùng thử {n} {don} miễn phí', { n: M.trial, don: (M.unit || 'bài') + ' đầu' + (/^(type|dict)$/.test(M.id) ? ' mỗi mức' : '') });
+    const done = A.gTried()[M.id];
+    return `<article class="card gm-card" style="--mc:${M.color};--mt:${M.tint}" data-gmc="${M.id}"><div class="gm-h"><span class="gm-ic">${icon[ART[M.id] || 'cards'](20)}</span><div><h3>${esc(M.name)}</h3><small class="gm-tr">${done ? `${icon.check(13)} ${esc(T('gtDone', 'Bạn đã thử'))}` : esc(tr)}</small></div></div>
+      ${o.noDesc ? '' : `<p class="gm-d muted">${esc(String(M.desc || '').split(/(?<=\.)\s/)[0])}</p>`}
+      ${A.gTryMini(M.id)}
+      <div class="gm-f"><a class="btn btn-sm b-o" href="${M.href}">${esc(T('gtOpen', 'Vào module'))} ${icon.next(14)}</a><button type="button" class="b-link gm-buy" data-buymod="${M.id}">${esc(T('gtBuy', 'Mua {gia}', { gia: A.money(M.price) }))}</button></div></article>`;
+  };
+
+  /* 4 lối thử: mỗi ô là một việc làm được ngay, có số lượng, dẫn thẳng tới chỗ thử */
+  A.gTryStrip = (exam, c, t1) => {
+    const nP = Math.max(0, A.rule('guestPractice')), nM = Math.max(0, A.rule('guestMocks'));
+    const it = [
+      ['book', T('gtS1', 'Khóa học'), T('gtS1v', 'Buổi 1 mỗi khóa'), t1 ? A.url.lesson(t1.id) : '#/', 'ses'],
+      ['test', T('gtS2', 'Luyện tập'), T('gtS2v', '{n} đề mỗi kỳ thi', { n: nP }), '#/luyen-tap', 'prac'],
+      ['timer', T('gtS3', 'Thi thử'), T('gtS3v', '{n} đề đủ 4 kỹ năng', { n: nM }), '#/thi-thu', 'mock'],
+      ['grid', T('gtS4', 'Module'), T('gtS4v', 'Bài đầu của 6 module'), '#g-mods', 'mod']
+    ];
+    return `<section class="gt-strip" aria-label="${esc(T('gtStripL', 'Bạn được thử miễn phí'))}"><div class="gt-strip-h"><b>${esc(T('gtStripT', 'Bạn được thử miễn phí'))}</b><span class="tag t-grn">${icon.check(12)} ${esc(T('gtNoAcc', 'Không cần tài khoản'))}</span></div>
+      <div class="gt-strip-g">${it.map((x) => `<a class="gt-s" href="${x[3]}"${x[3][0] === '#' && x[3][1] === 'g' ? ` data-gtscroll="${x[3].slice(1)}"` : ''}><span class="gt-s-ic">${icon[x[0]](20)}</span><span><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span>${icon.next(16)}</a>`).join('')}</div></section>`;
+  };
+
+  /* Ba mức: khách thử gì, tài khoản miễn phí thêm gì, mua thì mở gì (khách hiểu vì sao nên tạo tài khoản, vì sao nên mua) */
+  A.gTiers = () => {
+    const nP = Math.max(0, A.rule('guestPractice')), nM = Math.max(0, A.rule('guestMocks'));
+    const col = (h, sub, L, cta, on) => `<div class="gt-tier${on ? ' on' : ''}"><b>${esc(h)}</b><small class="muted">${esc(sub)}</small><ul>${L.map((x) => `<li>${icon.check(14)}<span>${esc(x)}</span></li>`).join('')}</ul>${cta}</div>`;
+    return `<section class="card pad gt-tiers" aria-labelledby="gt-tiers-h"><h2 id="gt-tiers-h">${esc(T('gtTiersT', 'Thử, tạo tài khoản, rồi mới mua'))}</h2><div class="gt-tier-g">
+      ${col(T('gtT1', 'Bây giờ'), T('gtT1s', 'Không cần tài khoản'), [T('gtT1a', 'Buổi 1 của mỗi khóa'), T('gtT1b', '{p} đề luyện, {m} đề thi thử mỗi kỳ thi', { p: nP, m: nM }), T('gtT1c', 'Các bài đầu của 6 module')], '', true)}
+      ${col(T('gtT2', 'Tài khoản miễn phí'), T('gtT2s', 'Tạo trong 1 phút, giữ phần đã thử'), [T('gtT2a', 'Làm mọi đề luyện tập và thi thử'), T('gtT2b', 'Lưu tiến độ, Sổ câu sai, Lộ trình'), T('gtT2c', 'Hỏi Mentor 1 câu miễn phí')], `<button type="button" class="btn btn-sm b-o" data-login="" data-login-tab="signup">${esc(T('gtT2btn', 'Tạo tài khoản miễn phí'))}</button>`)}
+      ${col(T('gtT3', 'Khi mua khóa'), T('gtT3s', 'Từ {gia}', { gia: A.money(Math.min(...A.coursePlans().map((p) => +p.price))) }), [T('gtT3a', 'Mọi buổi học của khóa đã mua'), T('gtT3b', 'Module mua thêm mở toàn bộ bài'), T('gtT3c', 'Gói có Mentor: hỏi bài, chữa bài')], `<button type="button" class="btn btn-sm b-o" data-gtscroll="g-cmp">${esc(T('gtT3btn', 'Xem các khóa'))}</button>`)}
+    </div></section>`;
+  };
+
+  /* Danh sách việc thử của khách (phương án C) */
+  A.gTasks = (exam, t1) => {
+    const st = A.store.get(), tests = st.tests || [], tr = A.gTried();
+    const L = [
+      ['ses', T('gtK1', 'Học Buổi 1'), t1 ? A.url.lesson(t1.id) : '#/', !!(t1 && A.sessionStats(t1).done)],
+      ['prac', T('gtK2', 'Làm 1 đề luyện'), '#/luyen-tap', tests.some((t) => t.skill !== 'mock')],
+      ['mock', T('gtK3', 'Làm đề thi thử'), '#/thi-thu', tests.some((t) => t.skill === 'mock')],
+      ['vocab', T('gtK4', 'Học 1 từ mới'), '#g-mods', !!tr.vocab],
+      ['type', T('gtK5', 'Gõ lại 1 câu'), '#g-mods', !!tr.type],
+      ['shadow', T('gtK6', 'Nói theo 1 câu'), '#g-mods', !!tr.shadow]
+    ];
+    return { L, n: L.filter((x) => x[3]).length };
+  };
+
+  /* ---------- Bộ nghe chung ---------- */
+  let rec = null, mine = null;
+  const res = (b, html, ok) => { const r = b.closest('.gt-box').querySelector('.gt-res'); if (r) { r.innerHTML = html; r.classList.toggle('ok', !!ok); } };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-gt],[data-gtscroll]'); if (!b) return;
+    if (b.dataset.gtscroll) { const el = document.getElementById(b.dataset.gtscroll); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
+    const k = b.dataset.gt, bx = b.closest('.gt-box'), id = bx && bx.dataset.gtm;
+    if (k === 'say') { if (A.tts) A.tts.play(b.dataset.say); if (id === 'dict' || id === 'shadow') mark(id + '-l'); return; }
+    if (k === 'flip' || k === 'vnext') {
+      const f = bx.querySelector('.gt-flip'), L = D.vocab();
+      if (k === 'flip') { const v = f.querySelector('.gt-vi'); v.hidden = !v.hidden; b.textContent = v.hidden ? T('gtFlip', 'Xem nghĩa') : T('gtHide', 'Ẩn nghĩa'); mark('vocab'); return; }
+      const i = (+f.dataset.i + 1) % L.length, w = L[i]; f.dataset.i = i; mark('vocab');
+      f.querySelector('.gt-fw').innerHTML = `<span class="gt-em" aria-hidden="true">${w.em}</span><div><b class="gt-w">${esc(w.w)}</b> <small class="muted">${esc(w.ty)} · ${esc(w.ph)}</small><p class="gt-vi" hidden>${esc(w.vi)} · <i>${esc(w.ex)}</i></p></div>${play(w.w)}`;
+      f.querySelector('[data-gt="flip"]').textContent = T('gtFlip', 'Xem nghĩa'); f.querySelector('.gt-cnt').textContent = (i + 1) + '/' + L.length; return;
+    }
+    if (k === 'dcheck') {
+      const inp = bx.querySelector('.gt-in'), a = norm(inp.dataset.ans).split(' '), u = norm(inp.value).split(' ').filter(Boolean);
+      const ok = a.filter((w, i) => u[i] === w).length;
+      res(b, ok === a.length ? `${icon.check(14)} ${esc(T('gtAllOk', 'Đúng hết, tai bạn tốt đấy!'))}` : esc(T('gtDictR', 'Đúng {a}/{b} từ. Đáp án: {s}', { a: ok, b: a.length, s: inp.dataset.ans })), ok === a.length); mark('dict'); return;
+    }
+    if (k === 'hint') {
+      const p = bx.querySelector('.gt-pic'), W = JSON.parse(p.dataset.words), w = W[+p.dataset.i][1], inp = bx.querySelector('.gt-in');
+      let n = 0; while (n < w.length && inp.value[n] && inp.value[n].toLowerCase() === w[n]) n++;
+      inp.value = w.slice(0, n + 1); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.focus(); return;
+    }
+    if (k === 'chip') {
+      const out = bx.querySelector('.gt-built'); out.textContent = (out.textContent + ' ' + b.textContent).trim(); b.hidden = true;
+      if (![...bx.querySelectorAll('.gt-chip')].some((x) => !x.hidden)) { const ok = norm(out.textContent) === norm(out.dataset.ans); res(b, ok ? `${icon.check(14)} ${esc(T('gtPhOk', 'Ghép đúng câu mở thư trang trọng!'))}` : esc(T('gtPhNo', 'Chưa đúng thứ tự, bấm Ghép lại để thử lần nữa.')), ok); mark('phrase'); }
+      return;
+    }
+    if (k === 'pclear') { bx.querySelector('.gt-built').textContent = ''; bx.querySelectorAll('.gt-chip').forEach((x) => { x.hidden = false; }); res(b, ''); return; }
+    if (k === 'rec') {
+      if (rec) return;
+      if (!navigator.mediaDevices || !window.MediaRecorder) { res(b, esc(T('gtNoMic', 'Trình duyệt này chưa ghi âm được. Mở module Shadowing trên Chrome để luyện nói.'))); return; }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then((s) => {
+        const ch = []; rec = new MediaRecorder(s); rec.ondataavailable = (ev) => ch.push(ev.data);
+        rec.onstop = () => { s.getTracks().forEach((t) => t.stop()); if (mine) URL.revokeObjectURL(mine); mine = URL.createObjectURL(new Blob(ch)); rec = null; const m = bx.querySelector('[data-gt="mine"]'); if (m) m.hidden = false; b.querySelector('span').textContent = T('gtRec', 'Nói theo (5 giây)'); res(b, esc(T('gtShDone', 'Xong. Nghe lại giọng bạn rồi so với câu mẫu.')), true); mark('shadow'); };
+        rec.start(); b.querySelector('span').textContent = T('gtRecing', 'Đang ghi…'); setTimeout(() => rec && rec.state === 'recording' && rec.stop(), 5000);
+      }).catch(() => res(b, esc(T('gtMicNo', 'Bạn chưa cho dùng micro. Cho phép micro trên trình duyệt rồi bấm lại.'))));
+      return;
+    }
+    if (k === 'mine' && mine) { new Audio(mine).play().catch(() => {}); }
+  });
+  document.addEventListener('keydown', (e) => { const inp = e.key === 'Enter' && e.target.closest && e.target.closest('[data-gt-in="dict"]'); if (inp) { const b = inp.closest('.gt-box').querySelector('[data-gt="dcheck"]'); if (b) b.click(); } });
+  document.addEventListener('input', (e) => {
+    const inp = e.target.closest && e.target.closest('[data-gt-in]'); if (!inp) return;
+    const bx = inp.closest('.gt-box'), k = inp.dataset.gtIn;
+    if (k === 'type') {
+      const src = bx.querySelector('.gt-src'), s = src.dataset.src, v = inp.value.replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+      if (!inp._t0) inp._t0 = Date.now();
+      let i = 0; while (i < v.length && v[i] === s[i]) i++;
+      src.innerHTML = `<span class="gt-ok">${esc(s.slice(0, i))}</span>${i < v.length ? `<span class="gt-bad">${esc(s.slice(i, Math.min(s.length, v.length)))}</span>` : ''}${esc(s.slice(Math.max(i, v.length)))}`;
+      if (v === s) { const ms = Date.now() - inp._t0, wpm = Math.round(s.split(/\s+/).length / (ms / 60000)); res(inp, `${icon.check(14)} ${esc(ms > 1500 && wpm < 200 ? T('gtWpm', '{n} từ/phút. Module có kỷ lục riêng để bạn vượt.', { n: wpm }) : T('gtTypeOk', 'Chép đúng cả câu. Module đo tốc độ và lưu kỷ lục của bạn.'))}`, true); mark('type'); inp._t0 = 0; }
+    }
+    if (k === 'pic') {
+      const p = bx.querySelector('.gt-pic'), W = JSON.parse(p.dataset.words), i = +p.dataset.i, w = W[i][1], v = inp.value.toLowerCase().trim();
+      bx.querySelector('.gt-mask').textContent = w.split('').map((c, j) => (v[j] === c ? c : '_')).join(' ');
+      if (v === w) {
+        res(inp, `${icon.check(14)} ${esc(w)} = ${esc(W[i][2])}`, true); mark('pic');
+        setTimeout(() => { res(inp, ''); const j = (i + 1) % W.length; p.dataset.i = j; p.querySelector('.gt-em').textContent = W[j][0]; bx.querySelector('.gt-mask').textContent = W[j][1].replace(/\S/g, '_').split('').join(' '); inp.value = ''; }, 900);
+      }
+    }
+  });
+})(window.App);
