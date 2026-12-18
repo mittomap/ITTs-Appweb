@@ -73,7 +73,7 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 
 
 ## Màu nhấn theo bé (13/12/2026)
-- Màu nhấn đã đưa vào admin (`BUDDIES.*.accent`), app tự tính bộ màu đạt AA. Còn lại: họa tiết khung chào theo bé vẫn nằm trong CSS; nếu cần bé mới có họa tiết thì thêm ô tải ảnh họa tiết vào admin.
+- Màu nhấn đã đưa vào admin (`BUDDIES.*.accent`), app tự tính bộ màu đạt AA. Họa tiết theo bé (`--bdm` trong CSS) đã bỏ khỏi khung chào app (18/12/2026, docs/10 mục 35); không cần ô họa tiết trong admin nữa trừ khi sau này dùng ở vùng trang trí không có chữ.
 
 ## Tour hướng dẫn và mẹo lần đầu (13/12/2026)
 - Khi có đăng nhập: lưu `itts-tour-state`, `itts-hints-seen` theo tài khoản trên máy chủ (hiện lưu trong trình duyệt, đổi máy sẽ xem lại một lần).
