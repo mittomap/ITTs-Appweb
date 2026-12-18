@@ -61,7 +61,7 @@
           I('Khóa của bạn', 'Mỗi thẻ một khóa đã sở hữu: mục tiêu, thang điểm, số buổi, hạn dùng, buổi nên học tiếp, số buổi đã học xong và phần trăm hoạt động đã làm đúng. Bấm Vào khóa học để học tiếp.', 'owned'),
           I('Nâng lên Trọn bộ', 'Thẻ viền đỏ nét đứt mời bạn nâng lên Trọn bộ cả lộ trình. Số tiền đã trả cho khóa lẻ được trừ vào giá.', 'upsell'),
           I('Mục tiêu của bạn', 'Chọn chứng chỉ bạn cần (B1, B2). Mỗi mục tiêu có tối đa ba đường: học từ đầu, đã có nền thì học tiếp một khóa, hoặc khóa cấp tốc khi cần chứng chỉ sớm.', '2|goal'),
-          I('Con đường và cách học', 'Mỗi đường ghi các khóa phải học, số tuần, cách học của từng khóa và tổng giá. Bấm tên khóa để xem các buổi học.', '2|map'),
+          I('Con đường và cách học', 'Mỗi đường ghi các khóa phải học, số tuần, cách học của từng khóa và tổng giá. Khóa bạn đã mua vẫn hiện, ghi Đã sở hữu và phần trăm đã học; đường bạn đang đi có nhãn Bạn đang học. Bấm tên khóa để xem các buổi học.', '2|map'),
           I('Cần chứng chỉ sớm', 'Khóa cấp tốc bỏ phần học nền, đi thẳng vào dạng đề, tự học và thi thử nhiều hơn; nhãn cho biết nhanh hơn bao nhiêu tuần.', '2|fast'),
           I('Học trọn lộ trình', 'Học từ đầu tới mục tiêu cao nhất thì đường đó là Trọn bộ: mở mọi khóa một lần, rẻ hơn mua lẻ. Đã có khóa lẻ thì giá đã trừ số tiền bạn trả.', '3|bundle'),
           I('Thêm vào giỏ, Mua ngay', 'Nút giỏ hàng để gom nhiều khóa rồi thanh toán một lần. Mua ngay đi thẳng tới trang thanh toán. Đường nhiều khóa có nút Mua n khóa: bỏ cả vào giỏ.', '2|text:Mua ngay')

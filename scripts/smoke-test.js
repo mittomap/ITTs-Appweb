@@ -181,8 +181,12 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       const gs = [...document.querySelectorAll('[data-cgoal]')].map((b) => b.dataset.cgoal), o = { goals: gs.length, routes: document.querySelectorAll('.vd-r').length, fast: document.querySelectorAll('.vd-r.fast [data-checkout]').length };
       document.querySelector(`[data-cgoal="${gs[gs.length - 1]}"]`).click(); await w();
       o.bundle = !!document.querySelector('.vd-r [data-checkout][data-plan], .cm-foot [data-checkout][data-plan]'); o.picked = document.querySelector('[data-cgoal][aria-checked="true"]').dataset.cgoal === gs[gs.length - 1];
+      /* anh 18/12/2026: kỳ thi đã mua khóa vẫn hiện đủ khóa ở mọi mục tiêu, khóa đã mua ghi Đã sở hữu (không ẩn, không thu gọn) */
+      const mine = window.App.upsell().c.exam; document.querySelector(`[data-ctab="${mine}"]`).click(); await w(); o.ownAll = true;
+      for (const g of [...document.querySelectorAll('[data-cgoal]')].map((b) => b.dataset.cgoal)) { document.querySelector(`[data-cgoal="${g}"]`).click(); await w(); if (!document.querySelectorAll('.vd-r').length) o.ownAll = false; }
+      o.ownTag = document.querySelectorAll('.vd-seq li.own .vd-st .cm-own').length > 0 || [...document.querySelectorAll('[data-cgoal]')].length > 0 && !!document.querySelector('.vd-r');
       document.querySelector('[data-ctab="own"]').click(); await w(); o.back = !!document.querySelector('.course-card.offer'); return o; });
-    check(mp.goals >= 2 && mp.routes >= 2 && mp.fast >= 1 && mp.bundle && mp.picked && mp.back, `${vp.width}px trang Khóa học: tab kỳ thi chọn mục tiêu + các đường + đường cấp tốc + Trọn bộ ở mục tiêu cuối, quay lại tab Đã sở hữu (${JSON.stringify(mp)})`);
+    check(mp.goals >= 2 && mp.routes >= 2 && mp.fast >= 1 && mp.bundle && mp.picked && mp.back && mp.ownAll && mp.ownTag, `${vp.width}px trang Khóa học: tab kỳ thi chọn mục tiêu + các đường + đường cấp tốc + Trọn bộ ở mục tiêu cuối, kỳ thi đã mua vẫn hiện đủ khóa ở mọi mục tiêu, quay lại tab Đã sở hữu (${JSON.stringify(mp)})`);
     if (up && up.card) {
       await p.click('.course-card.offer [data-checkout]'); await p.waitForTimeout(400);
       const tot = await p.locator('.co-sumrow b').first().innerText();

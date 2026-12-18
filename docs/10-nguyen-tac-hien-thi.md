@@ -367,3 +367,8 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - Khóa tính cố định thời lượng buổi (trường `mins` của khóa, vd 2 giờ): chỗ nào ghi số phút của bài trên app thì kèm nhãn `UI_TEXT.appPart` ("trên app"): danh sách buổi trong bài học, việc "Học Buổi N" ở Lộ trình. Trang chủ dùng `UI_TEXT.heroNoteFixed` ("Mỗi buổi 2 giờ theo khóa; phần học trên app khoảng 55 phút..."). Thẻ buổi ở trang khóa không ghi số phút (mục 19, `fixedMins`).
 - Khóa tự học (không có `mins`, vd APTIS): số phút là thời lượng cả buổi, không cần nhãn.
 - Web giới thiệu không dùng khẩu hiệu "mỗi ngày một buổi" (VSTEP học 3 buổi/tuần theo chính sách); nói "học đều theo lộ trình".
+
+
+## 33. Đã mua thì đổi trạng thái, không ẩn (anh 18/12/2026)
+
+Trang danh mục (khóa học, gói, module...) luôn hiện đủ mục cho người đã mua; mục đã mua đổi trạng thái (Đã sở hữu, tiến độ, Vào học / Gia hạn), không ẩn hay thu gọn thành một dòng. Bớt lặp bằng cách bỏ nút trùng (một chỗ có nút, chỗ khác ghi "Giống…"), không bằng cách giấu mục.
