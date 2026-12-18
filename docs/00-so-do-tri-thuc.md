@@ -2,7 +2,7 @@
 
 > Phạm vi: **[app]** = app học viên + trang quản trị app (`admin.html`) + Cổng Mentor (`mentor.html`). Repo `mittomap/itts-appweb`.
 > Web giới thiệu thetutors.edu.vn và **Quản trị web** của nó nằm ở repo khác: `mittomap/itts-app-web-info` (xem `docs/00-so-do-tri-thuc.md` bên đó).
-> File này là mục lục trỏ tới file thật, không thay docs. Đổi cấu trúc thì sửa file này cùng lần đẩy. Kiểm lần cuối: 17/12/2026 (thêm `docs/checklist-dong-bo.md`, `scripts/viec-kem-theo.js`).
+> File này là mục lục trỏ tới file thật, không thay docs. Đổi cấu trúc thì sửa file này cùng lần đẩy. Kiểm lần cuối: 18/12/2026 (đối chiếu mọi commit 17-18/12: đăng nhập demo, Trang chủ khách, khóa Cấp tốc, Cổng Mentor trong menu).
 
 ## 1. Kiến trúc trong 6 dòng
 
@@ -89,7 +89,7 @@
 |---|---|
 | `A.COURSES`, `A.MAIN_COURSE` (= `vstep-b1`), `VSTEP_FORMAT`, `APTIS_FORMAT` | `courses.js` |
 | Nội dung buổi khóa chính `A.VSTEP_SESSIONS` (vstep-b1) | `vstep.js` + `sessions-vstep-b1.js` |
-| Nội dung buổi khóa phụ `A.COURSE_SESSIONS[<mã>]` (tải sau ở bản đóng gói) | `sessions-vstep-{a2,b2,ld}.js`, `sessions-aptis-{a2,b1,b1ft,b2}.js` |
+| Nội dung buổi khóa phụ `A.COURSE_SESSIONS[<mã>]` (tải sau ở bản đóng gói) | `sessions-vstep-{a2,b2}.js`, `sessions-aptis-{a2,b1,b1ft,b2}.js`. Khóa `vstep-b1ct`, `vstep-b2ct` (Cấp tốc) chưa có file nội dung buổi, chỉ có lộ trình trong `roadmap.js`. `vstep-ld` (Luyện đề) đã bỏ 17/12, `content.js` (`GONE`) tự lọc khỏi nháp cũ |
 | Lộ trình buổi `A.SYLLABUS`, lộ trình khóa `A.PATHS`, sơ đồ lộ trình trang Khóa học `A.COURSE_MAP` (kiểu tab kỳ thi A/D/E (F bỏ 18/12) + thanh xem thử `review`, thứ tự tab, khóa sắp có; khóa đi nhanh = trường `altOf`, cách học `way`, ảnh nhỏ `thumb` / `A.courseThumb` ở courses.js; vẽ ở pages.js `mapA/mapD/mapE/mapF`) | `roadmap.js`, `syllabus-aptis.js`; vẽ ở `A.courseMap` trong `views/pages.js` |
 | Đề luyện `A.PRACTICE` | `practice.js`, `practice2.js`, `extra.js`, `practice-aptis.js` |
 | Đề thi thử `A.MOCKS` | `mock1.js` … `mock5.js`, `mock-aptis.js` |
@@ -102,7 +102,7 @@
 
 ## 6. Admin (`admin.html`, `src/admin/admin.js`)
 
-- Menu: hằng `SECTIONS` trong `admin.js` (10 nhóm). Danh sách nhóm và trang: docs/02 mục "Menu quản trị theo việc". Tên cũ → mới: `OLD_NAMES`.
+- Menu: hằng `SECTIONS` trong `admin.js` (11 nhóm, nhóm cuối là Cổng Mentor; đếm lại bằng `grep -o "{ g: '" src/admin/admin.js`). Danh sách nhóm và trang: docs/02 mục "Menu quản trị theo việc". Tên cũ → mới: `OLD_NAMES`.
 - Thêm cài đặt mới sửa được: thêm giá trị mặc định ở file dữ liệu (thường `settings.js`), thêm khóa vào `KEYS` của `content.js` nếu là biến mới, thêm ô ở mục tương ứng trong `admin.js`. Nháp cũ thiếu khóa phải tự điền mặc định (smoke test mở nháp `scripts/fixtures/admin-draft-15-12.json`).
 - Trình soạn buổi / đề / câu: `studio.js` (`#/soan/khoa-hoc/<mã>`...). Dán nhanh từ Word/Excel: `import-parse.js`; nhập file lớn: `scripts/import-content.js` + docs/05 (skill `itts-import-noi-dung`).
 - Cổng Mentor: cùng `admin.js`, chế độ Mentor bật bằng `flag-mentor.js`. Máy chủ chạy thử: `scripts/apps-script/mentor.gs`.
@@ -119,7 +119,7 @@
 | Tìm một tính năng đã làm, lý do, file | docs/02 (`grep -n` theo tên tính năng) |
 | Build, test, đẩy, artifact, CI, sự cố trang trắng, `localStorage` | docs/03 (mục 3, 4, 5, 5a, 8, 9) |
 | Tour, mẹo lần đầu; hướng dẫn quản trị; danh hiệu | docs/03 mục 11, 12, 13 |
-| Việc dev còn phải triển khai (máy chủ, thanh toán, đăng nhập... theo mức P0 đến P3) | docs/04 |
+| Việc dev còn phải triển khai (máy chủ, thanh toán, đăng nhập... theo mức P0 đến P3) | `docs/04-viec-can-trien-khai.md`; việc dở ghi nhanh 17-18/12 (chờ anh chốt kiểu trang Khóa học, đăng nhập demo...) ở `docs/04-viec-dev-con-lam.md` |
 | Nhập nội dung từ Word / Excel / PDF | docs/05 + skill `itts-import-noi-dung` |
 | Soạn / sửa nội dung buổi các khóa | docs/06, `node scripts/check-sessions.js` |
 | Hỏi Mentor qua Zoom | docs/07 (đặc tả), docs/08 (nối Zoom, Apps Script) |

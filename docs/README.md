@@ -9,7 +9,7 @@ Bộ tài liệu cho đội phát triển tiếp nhận bản demo app luyện t
 | 1 | [Biên bản bàn giao](01-bien-ban-ban-giao.md) | Biết đã làm gì, đang chạy ở đâu, trạng thái hiện tại |
 | 2 | [Ghi chú tính năng](02-ghi-chu-tinh-nang.md) | Tra từng tính năng: mô tả, file chính, dữ liệu, giới hạn |
 | 3 | [Mô tả vận hành](03-mo-ta-van-hanh.md) | Build, test, đăng bản mới, cập nhật nội dung, xử lý sự cố, URL, dữ liệu |
-| 4 | [Việc dev còn phải triển khai](04-viec-can-trien-khai.md) | Danh sách việc theo mức ưu tiên để đưa lên bản thật |
+| 4 | [Việc dev còn phải triển khai](04-viec-can-trien-khai.md) | Danh sách việc theo mức ưu tiên để đưa lên bản thật; việc dở ghi nhanh: [04-viec-dev-con-lam.md](04-viec-dev-con-lam.md) |
 | 5 | [Quy trình nhập tài liệu](05-quy-trinh-nhap-tai-lieu.md) | Định dạng nội dung khi import, công cụ `scripts/import-content.js`, các bước Claude làm khi nhận file Word / Excel / PDF |
 | 7 | [Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md) | Hàng chờ gặp Mentor qua Zoom và tin nhắn hỏi Mentor: luật, bảng, API, nối Zoom Meeting SDK |
 | 8 | [Hướng dẫn nối Zoom chạy thử](08-huong-dan-noi-zoom-chay-thu.md) | Từng bước cho trung tâm: app Meeting SDK trên Zoom, Script Properties, file mentor.gs, triển khai, bật trong admin |

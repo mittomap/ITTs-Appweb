@@ -4,7 +4,9 @@
 > **KHÔNG phải** web giới thiệu thetutors.edu.vn: web nằm ở repo **mittomap/itts-app-web-info** ([web], có `CLAUDE.md` riêng).
 > "Web" anh nói mặc định là web giới thiệu. "Quản trị web" là admin của web giới thiệu, không phải `admin.html` ở đây.
 
-Đọc tiếp: **[docs/00-so-do-tri-thuc.md](docs/00-so-do-tri-thuc.md)** (việc gì sửa file nào, đọc docs nào). Đừng đọc cả docs/ hay cả file lớn; dùng `grep -n` rồi đọc đoạn cần.
+Đọc tiếp: **[docs/00-so-do-tri-thuc.md](docs/00-so-do-tri-thuc.md)** (việc gì sửa file nào, đọc docs nào).
+
+**Tiết kiệm token (anh dặn, bắt buộc):** đi từ sơ đồ tới đúng file, không dò cả repo. Không đọc trọn file dài (docs/02 hơn 1.000 dòng, `admin.js`, `app.css`...): `grep -n` tên trong sơ đồ rồi đọc đoạn quanh đó. Lệnh in nhiều thì cắt bằng `| head`, `| tail`, `| cut -c1-200`; không in `git diff` của `dist/`, `dev.html`, `index.html`. Test lỗi thì chạy lại phần lỗi. Sơ đồ sai hay thiếu chỗ mình vừa phải tự dò thì sửa sơ đồ luôn trong lần đẩy đó.
 
 ## Lệnh
 
