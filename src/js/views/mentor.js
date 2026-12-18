@@ -15,6 +15,12 @@
   const files = (L) => (L && L.length ? `<span class="mq-files">${L.map((f) => `<span class="mq-file">${icon.clip(13)} ${esc(f.name)}</span>`).join('')}</span>` : '');
 
   const C0 = () => A.mq.cfg();
+  /* Ô đồng ý gửi dữ liệu cho Mentor (luật BVDLCN 2025, anh đồng ý 18/12/2026, "gọn gàng thôi"): chỉ hiện khi chưa tích, ngay trên nút gửi / xếp hàng.
+     Tích là lưu luôn (A.mq.consentSet, kèm thời điểm), lần sau không hỏi lại. Dùng lại ô tích .er-chk của trang Đăng ký thi */
+  const consentLine = (bad) => (A.mq.consent() ? '' : `<label class="er-chk mq-consent${bad ? ' er-bad' : ''}"><input type="checkbox" data-mqconsent${bad ? ' aria-invalid="true" aria-describedby="mq-cneed"' : ''}><span>${H('cAgree')} <a href="${esc(T('cPolicyUrl'))}" target="_blank" rel="noopener">${H('cPolicy')}</a></span></label>${bad ? `<p class="mq-err mq-cneed" id="mq-cneed" role="alert">${H('cNeed')}</p>` : ''}`);
+  /* Chưa tích mà bấm gửi: tô chữ ô đồng ý, đưa ô vào tầm nhìn */
+  const consentNudge = () => { const l = document.querySelector('.dlg .mq-consent') || document.querySelector('.mq-consent'); if (!l) { A.toast(T('cNeed'), { type: 'warn', long: true }); return; } l.classList.add('er-bad'); l.scrollIntoView({ block: 'center', behavior: 'smooth' }); const i = l.querySelector('input'); if (i) i.focus({ preventScroll: true }); };
+  if (!A._mqConsentL) { A._mqConsentL = 1; document.addEventListener('change', (e) => { if (!e.target.matches || !e.target.matches('[data-mqconsent]')) return; A.mq.consentSet(e.target.checked); const l = e.target.closest('.mq-consent'); if (l && e.target.checked) { l.classList.remove('er-bad'); e.target.removeAttribute('aria-invalid'); const m = l.parentNode.querySelector('.mq-cneed'); if (m) m.remove(); const d = document.getElementById('mqa-err'); if (d && d.textContent === T('cNeed')) d.hidden = true; } }); }
   /* Chữ trên trang lấy từ admin (A.MENTOR_ROOM.text, xem A.MQ_TEXT): T = chữ thường, H = chữ đã thoát HTML */
   const T = (k, v) => A.mq.tx(k, v), H = (k, v) => esc(A.mq.tx(k, v));
   /* Trọn bộ + Mentor chưa bấm Bắt đầu mà còn buổi quà: mời bắt đầu Mentor trước khi xếp hàng Zoom để không trừ buổi quà.
@@ -68,11 +74,11 @@
     const btns = `${canSend ? `<button class="btn ${zoom || !R.text ? 'b-o' : 'b-r'}" data-dlg="send">${icon.chat(16)} ${H(trial ? 'bTrial' : 'bSend')}</button>` : ''}${zoom ? `<button class="btn b-r" data-dlg="zoom">${icon.video(16)} ${H('bZoom')}</button>` : ''}`
       + (R.pend && !R.unl ? `<button class="btn b-r" data-dlg="start">${H('bStart')}</button>` : !R.text ? `<button class="btn ${zoom ? 'b-o' : 'b-r'}" data-dlg="shop">${H('bShop')}</button>` : '');
     const onIn = (e) => { if (e.target.id === 'mqa-text') text = e.target.value; };
-    const guard = (e) => { const b = e.target.closest && e.target.closest('.dlg-mqa [data-dlg="send"],.dlg-mqa [data-dlg="zoom"]'); if (!b || text.trim().length >= 5) return; e.stopPropagation(); e.preventDefault(); const m = document.getElementById('mqa-err'); if (m) { m.hidden = false; m.textContent = T('eShort'); } const t = document.getElementById('mqa-text'); if (t) t.focus(); };
+    const guard = (e) => { const b = e.target.closest && e.target.closest('.dlg-mqa [data-dlg="send"],.dlg-mqa [data-dlg="zoom"]'); if (!b) return; const noC = !A.mq.consent(); if (!noC && text.trim().length >= 5) return; e.stopPropagation(); e.preventDefault(); const m = document.getElementById('mqa-err'); if (m) { m.hidden = false; m.textContent = T(text.trim().length < 5 ? 'eShort' : 'cNeed'); } if (noC && text.trim().length >= 5) { consentNudge(); return; } const t = document.getElementById('mqa-text'); if (t) t.focus(); };
     document.addEventListener('input', onIn); document.addEventListener('click', guard, true);
     setTimeout(() => { const t = document.getElementById('mqa-text'); if (t) t.focus(); }, 60);
     return A.dialog({ cls: 'dlg-mqa', art: `<div class="mup-head">${A.cam ? A.cam(R.ok || R.text ? 'hi' : 'think', 56) : ''}<div class="cb-badge">${icon.chat(14)} ${H('aBadge')}</div>${A.adminMode && A.adminMode() ? `<span class="c-offer-ed" role="button" tabindex="0" data-dlg="adm" data-admat="#/khung-gio-mentor" title="Sửa chữ của hộp hỏi trong trình soạn">${icon.pen(13)} Sửa</span>` : ''}</div>`, title: x.title || C.qBtn || T('aBadge'),
-      html: `${box}${inp}${buy}${use}<div class="dlg-acts mqa-acts">${btns}</div>` }).then((v) => {
+      html: `${box}${inp}${buy}${use}${canSend || zoom ? consentLine() : ''}<div class="dlg-acts mqa-acts">${btns}</div>` }).then((v) => {
       document.removeEventListener('input', onIn); document.removeEventListener('click', guard, true);
       const q = { skill, text: text.trim(), files: [], ctx, from: 'lesson' };
       if (v === 'send') { A.mq.ask(Object.assign(q, { trial })); if (trial) A.mq.useFree(); A.toast(T('tSent'), 'ok'); }
@@ -96,7 +102,7 @@
 
   A.views.mentor = () => {
     const F = draft();
-    let askOpen = false, editing = false, mic = true, cam = false, warned = '', sig = '', err = '', joining = false;
+    let askOpen = false, editing = false, mic = true, cam = false, warned = '', sig = '', err = '', joining = false, cErr = false;
     let hTab = 'all'; let tlTab = 'q'; const tlSeen = {}, tlAuto = {}, tlInit = {}; /* cột công cụ trong phòng: thẻ đang mở, số tài liệu đã xem, đã tự chuyển thẻ chưa (theo lượt) */
     const LOSTK = 'itts-mq-lost';
     const lostSeen = (id) => { try { return localStorage.getItem(LOSTK) === id; } catch (x) { return false; } };
@@ -180,7 +186,7 @@
           ${F.files.length < 3 ? `<label class="btn btn-sm b-o mq-pick" title="${esc(T('fFilesHint'))}">${icon.clip(16)} ${H('fPick')}<input type="file" class="vh" data-mqfile multiple accept="image/*,.pdf,.doc,.docx"></label>` : ''}</div></div>` : live ? `<div class="mq-qx-l"><button type="button" class="btn btn-sm b-o" data-mqa="qOpen">${icon.plus ? icon.plus(15) : icon.chat(15)} ${H('qxLive')}</button></div>` : `<div class="mq-qx" data-tour-at="mq-qx"><span class="mq-qx-i" aria-hidden="true">${icon.chat(20)}</span><div><b>${H('qxAsk')}</b><small class="muted">${H('qxHint')}</small></div><button type="button" class="btn b-r" data-mqa="qOpen">${H('qxBtn')}</button></div>`}
         ${live && !editing ? devCard() : ''}
         ${err ? `<p class="mq-err" role="alert">${esc(err)}</p>` : ''}
-        ${!live && !openQ ? (use ? `<p class="muted mq-use">${use}</p>` : '') : `<div class="row mq-go">${use ? `<span class="muted mq-use">${use}</span>` : '<span></span>'}${editing ? `<span class="row" style="gap:8px"><button class="btn b-o" data-mqa="cancelEdit">${H('fCancel')}</button><button class="btn b-r" data-mqa="saveEdit">${H('fSave')}</button></span>`
+        ${!live && !openQ ? (use ? `<p class="muted mq-use">${use}</p>` : '') : `${editing ? '' : consentLine(cErr)}<div class="row mq-go">${use ? `<span class="muted mq-use">${use}</span>` : '<span></span>'}${editing ? `<span class="row" style="gap:8px"><button class="btn b-o" data-mqa="cancelEdit">${H('fCancel')}</button><button class="btn b-r" data-mqa="saveEdit">${H('fSave')}</button></span>`
           : live ? `<button class="btn b-r" data-mqa="join">${icon.users(18)} ${H('fJoin')}<span data-mq-jest>${F.want ? ' · ' + esc(wantLabel(F.want)) : A.mq.rooms().filter((r) => A.mq.roomOpen(r)).length > 1 ? ' · ' + H('fJoinAny') : ''}</span></button>` : `<button class="btn b-r" data-mqa="ask">${icon.chat(18)} ${H(R.text ? 'fAsk' : 'bTrial')}</button>`}</div>`}</div>`;
     };
     /* Xếp hàng gặp Zoom: câu hỏi không bắt buộc (hỏi trực tiếp trong phòng). Nhắn hỏi: cần viết câu hỏi */
@@ -334,7 +340,7 @@
       <li>${H('how2')}${A.mq.rooms().length > 1 ? ' ' + H('how2b') : ''}</li>
       <li>${H('how3', { s: +C().callSecs || 30, n: +C().maxCalls || 2 })}</li>
       <li>${H('how4', { n: +C().turnMins || 5 })}</li>
-      <li>${H('how5')}</li></ol></details>`;
+      <li>${H('how5')}</li></ol>${A.mq.consent() ? `<p class="muted mq-cwhen">${H('cWhen', { d: A.fmtDate(A.mq.consentGet().at) })} <button type="button" class="btn btn-sm b-o" data-mqa="cOff">${H('cOff')}</button></p>` : ''}</details>`;
     const demoBar = () => {
       if (!A.mq.isDemo() || A.mq.api()) return '';
       const f = A.mq.forced();
@@ -435,9 +441,12 @@
         if (a === 'devAllow') { A.mq.devCheck().then(() => A.mq.devNoti()).then(() => A.rerenderView()); return; }
         if (a === 'devNoti') { A.mq.devNoti().then(() => A.rerenderView()); return; }
         if (a === 'qOpen') { askOpen = true; A.rerenderView(); setTimeout(() => { const t = document.getElementById('mq-text'); if (t) t.focus(); }, 60); return; }
+        if (a === 'cOff') { A.mq.consentSet(false); A.toast(T('cOffDone'), 'ok'); return true; }
         if (a === 'try') { A.mentorAsk({ title: T('bTry') }).then(() => A.rerenderView()); return; }
         if (a === 'join' || a === 'ask' || a === 'saveEdit') {
           err = check(a !== 'ask'); if (err) return true;
+          if (a !== 'saveEdit' && !A.mq.consent()) { cErr = true; A.rerenderView(); setTimeout(consentNudge, 60); return; }
+          cErr = false;
           const q = { skill: F.skill || T('skillAny'), text: F.text.trim() || T('noText'), files: F.files.slice(), want: F.want || '' };
           const clear = () => { F.skill = ''; F.text = ''; F.files = []; askOpen = false; keep(F); };
           if (a === 'saveEdit') { if (e) A.mq.edit(e.id, q); editing = false; A.toast(T('tSaved'), 'ok'); }

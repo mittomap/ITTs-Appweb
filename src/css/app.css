@@ -3343,3 +3343,7 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 }
 /* Thẻ vào trang Tiến độ ở Hồ sơ: chỉ trên điện thoại (máy tính đã có mục Tiến độ ở thanh bên; anh chốt 18/12/2026) */
 @media (min-width:760px){.gb-pcard.pf-prog{display:none}}
+/* Ô đồng ý gửi dữ liệu cho Mentor (dùng lại .er-chk): chữ nhỏ, nhạt, ngay trên nút gửi / xếp hàng */
+.mq-consent{font-size:13px;color:var(--ink2);margin-top:2px}.mq-consent input{width:18px;height:18px;margin-top:1px}.mq-consent a{color:inherit;text-decoration:underline}
+.dlg-mqa .mq-consent{margin:10px 0 0;text-align:left}
+.mq-cneed{margin:2px 0 0;font-size:13px}.mq-cwhen{margin:12px 0 0;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}

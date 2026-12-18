@@ -95,7 +95,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     }
     /* Nút Xếp hàng phòng này trên thẻ phòng: bấm là vào hàng chờ luôn (lỗi 16/12/2026: nút không làm gì khi ô câu hỏi thu gọn) */
     {
-      await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.evaluate(() => { localStorage.setItem('itts-mq-force', 'open'); localStorage.removeItem('itts-mentor-q'); });
+      await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.evaluate(() => { localStorage.setItem('itts-mq-force', 'open'); localStorage.removeItem('itts-mentor-q'); localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now(), v: 1 })); });
       await p.goto(BASE + '#/hoi-mentor'); await p.waitForTimeout(500);
       const go = await p.locator('.mq-rc-go').count();
       if (go) { await p.locator('.mq-rc-go').first().click(); await p.waitForTimeout(600); if (await p.locator('.dlg-back [data-dlg="1"]').count()) { await p.click('.dlg-back [data-dlg="1"]'); await p.waitForTimeout(400); } }
@@ -106,7 +106,14 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     {
       await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.evaluate(() => { localStorage.setItem('itts-mq-force', 'open'); localStorage.removeItem('itts-mentor-q'); });
       await p.goto(BASE + '#/hoi-mentor'); await p.waitForTimeout(500);
-      if (await p.$('[data-mqa="qOpen"]')) { await p.click('[data-mqa="qOpen"]'); await p.waitForTimeout(200); } await p.fill('#mq-text', 'Câu hỏi kiểm tra tự động cho Mentor'); await p.click('[data-mqa="join"]'); await p.waitForTimeout(600);
+      await p.evaluate(() => localStorage.removeItem('itts-mq-consent')); await p.goto(BASE + '#/'); await p.goto(BASE + '#/hoi-mentor'); await p.waitForTimeout(500);
+      if (await p.$('[data-mqa="qOpen"]')) { await p.click('[data-mqa="qOpen"]'); await p.waitForTimeout(200); } await p.fill('#mq-text', 'Câu hỏi kiểm tra tự động cho Mentor');
+      /* Ô đồng ý gửi cho Mentor (luật BVDLCN): chưa tích thì bấm Xếp hàng không gửi, chữ ô đồng ý đỏ; tích rồi mới xếp hàng, lần sau không hỏi lại */
+      { const has = await p.locator('.mq-consent [data-mqconsent]').count(); await p.click('[data-mqa="join"]'); await p.waitForTimeout(500);
+        const blocked = await p.evaluate(() => ({ bad: !!document.querySelector('.mq-consent.er-bad'), q: (JSON.parse(localStorage.getItem('itts-mentor-q') || '{}').list || []).some((e) => e.me && e.status === 'wait') }));
+        check(has === 1 && blocked.bad && !blocked.q, 'Hỏi Mentor: chưa tích ô đồng ý thì không xếp hàng, ô đồng ý báo đỏ', JSON.stringify(blocked));
+        await p.check('.mq-consent [data-mqconsent]'); check(await p.evaluate(() => !!localStorage.getItem('itts-mq-consent')), 'Hỏi Mentor: tích ô đồng ý thì lưu lại', ''); }
+      await p.click('[data-mqa="join"]'); await p.waitForTimeout(600);
       /* Máy kiểm thử không có mic: hộp nhắc mic hiện, bấm Vẫn xếp hàng */
       const devDlg = await p.locator('.dlg-back [data-dlg="1"]').count(); if (devDlg) { await p.click('.dlg-back [data-dlg="1"]'); await p.waitForTimeout(400); }
       const devCard = await p.locator('[data-tour-at="mq-dev"]').count();
