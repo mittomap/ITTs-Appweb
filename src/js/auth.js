@@ -88,6 +88,13 @@
       ls(k, JSON.stringify(st));
       go(id); return '';
     },
+    /* Xóa tài khoản đang đăng nhập khỏi máy này (chỉ tài khoản tự tạo, không xóa demo, admin): bỏ khỏi itts-accounts và xóa mọi dữ liệu ~u<id>, rồi về khách */
+    removeAccount() {
+      if (!who || BUILTIN[who] || !L) return;
+      ls(AK, JSON.stringify(accounts().filter((a) => a.id !== who)));
+      const end = '~u' + who, ks = []; for (let i = 0; i < L.length; i++) { const k = L.key(i); if (k && k.slice(-end.length) === end) ks.push(k); }
+      ks.forEach(lr); go('');
+    },
     logout() { go(''); }
   };
 })(window.App = window.App || {});

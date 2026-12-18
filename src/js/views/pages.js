@@ -96,12 +96,14 @@
      Khách chỉ thấy: Bạn thi gì? (VSTEP / APTIS / Chưa rõ), học thử Buổi 1 của khóa hợp kỳ thi (Chưa rõ: làm một đề thi thử để biết bậc),
      các gói của kỳ thi đó (bấm là sang trang thanh toán, thanh toán thì phải đăng nhập), lối Đăng nhập cho người đã có tài khoản.
      Chữ sửa ở admin › Chữ trên app (khóa g*, login*). Số bài thử: admin › Cài đặt › Quy tắc học (guestPractice, guestMocks). */
-  const GX = ['VSTEP', 'APTIS'];
+  const GX = ['VSTEP', 'APTIS']; let kyDone = false;
   /* Kỳ thi của khách: đã chọn thì giữ; chưa chọn thì lấy theo link (?ky=aptis, web giới thiệu trang APTIS), không có thì VSTEP (khóa chính)
      để người lướt thấy ngay nút học thử và giá, không gặp trang trống (người duyệt, chuyên gia 18/12/2026) */
   A.guestExam = () => {
+    /* Link có ?ky (web giới thiệu mở app từ trang kỳ thi, landing) thì theo link, một lần mỗi lần mở trang; sau đó khách tự bấm đổi thì giữ lựa chọn của khách (thread web 18/12/2026) */
     const st = store.get(); let e = st.gExam;
-    if (!(GX.includes(e) || e === '?')) { const q = String(new URLSearchParams(location.search).get('ky') || '').toUpperCase(); e = GX.includes(q) ? q : 'VSTEP'; st.gExam = e; store.save(); }
+    if (!kyDone) { kyDone = true; const q = String(new URLSearchParams(location.search).get('ky') || '').toUpperCase(); if (GX.includes(q) && q !== e) { e = q; st.gExam = e; store.save(); } }
+    if (!(GX.includes(e) || e === '?')) { e = 'VSTEP'; st.gExam = e; store.save(); }
     return e;
   };
   /* Khóa học thử của kỳ thi: khóa chính (B1) nếu có bài, không thì khóa đầu tiên có bài trong lộ trình */
@@ -674,12 +676,14 @@
         <div class="stack" style="gap:6px"><b style="font-size:14px">Chế độ màu</b><div class="seg" role="group" aria-label="Chế độ màu">${[['light', 'Sáng'], ['dark', 'Tối'], ['system', 'Theo máy']].map((t) => `<button data-theme="${t[0]}" aria-pressed="${p.theme === t[0]}">${t[1]}</button>`).join('')}</div></div>
         <div class="stack" style="gap:6px"><b style="font-size:14px">Màu nhấn</b><div class="seg" role="group" aria-label="Màu nhấn">${[['buddy', 'Theo bé đồng hành'], ['brand', 'Đỏ The Tutors']].map((t) => `<button data-bdtheme="${t[0]}" aria-pressed="${(p.bdTheme || 'buddy') === t[0]}">${t[1]}</button>`).join('')}</div><p class="muted" style="font-size:13px">Theo bé: nút chính, mục đang chọn và khung chào đổi sang màu của ${A.buddyName()}. Màu báo đúng/sai không đổi.</p></div></section>
       ${A.demo && A.demo.on() ? `<section class="card pad row"><div><b>Dữ liệu mẫu</b><p class="muted" style="font-size:14px">Bản demo có sẵn tiến độ, câu sai, kết quả, đơn mua để xem đủ cách app vận hành. Dữ liệu tự làm mới mỗi ngày; những gì bạn tự làm hôm nay sẽ được thay bằng bộ mẫu vào ngày mai.</p></div><button class="btn b-o" data-act="reset">Làm mới ngay</button></section>`
-        : `<section class="card pad row"><div><b>Xóa tiến độ trên máy này</b><p class="muted" style="font-size:14px">Tiến độ được lưu trong trình duyệt này. Xóa sẽ không khôi phục được.</p></div><button class="btn b-o" data-act="reset">Xóa tiến độ</button></section>`}${A.auth && A.auth.user() ? (() => { const u = A.auth.user(), T = A.UI_TEXT || {}; return `<section class="card pad row pf-acct"><div><b>${esc(T.acctTitle || 'Tài khoản đang đăng nhập')}</b><p class="muted" style="font-size:14px">${esc(u.phone ? u.name + ' · ' + u.phone : u.id + (u.id === 'admin' ? ' · quản trị' : ' · học viên mẫu'))}</p></div><button class="btn b-o" data-logout>${esc(T.logoutBtn || 'Đăng xuất')}</button></section>`; })() : ''}${A.SHOW_ADMIN_LINK ? `<a class="pf-adm" href="admin.html">${A.icon.gear(18)} Trang quản trị</a>` : ''}`;
+        : `<section class="card pad row"><div><b>Xóa tiến độ trên máy này</b><p class="muted" style="font-size:14px">Tiến độ được lưu trong trình duyệt này. Xóa sẽ không khôi phục được.</p></div><button class="btn b-o" data-act="reset">Xóa tiến độ</button></section>`}${A.auth && A.auth.user() ? (() => { const u = A.auth.user(), T = A.UI_TEXT || {}; return `<section class="card pad row pf-acct"><div><b>${esc(T.acctTitle || 'Tài khoản đang đăng nhập')}</b><p class="muted" style="font-size:14px">${esc(u.phone ? u.name + ' · ' + u.phone : u.id + (u.id === 'admin' ? ' · quản trị' : ' · học viên mẫu'))}</p></div><button class="btn b-o" data-logout>${esc(T.logoutBtn || 'Đăng xuất')}</button></section>${u.phone ? `<section class="card pad row"><div><b>${esc(T.acctDel || 'Xóa tài khoản trên máy này')}</b><p class="muted" style="font-size:14px">${esc(T.acctDelNote || 'Xóa họ tên, số điện thoại, mật khẩu và mọi tiến độ của tài khoản này khỏi trình duyệt. Không khôi phục được.')}</p></div><button class="btn b-o" data-act="delacct">${esc(T.acctDelBtn || 'Xóa tài khoản')}</button></section>` : ''}`; })() : ''}${A.SHOW_ADMIN_LINK ? `<a class="pf-adm" href="admin.html">${A.icon.gear(18)} Trang quản trị</a>` : ''}`;
     },
     onClick(b) {
       const p = store.get().profile;
       if (b.dataset.theme) { p.theme = b.dataset.theme; store.save(); A.applyTheme(); return true; }
       if (b.dataset.bdtheme) { p.bdTheme = b.dataset.bdtheme; store.save(); A.applyBuddyTheme(); document.querySelectorAll('[data-bdtheme]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.bdtheme === p.bdTheme)); return true; }
+      /* Xóa tài khoản tạo trên máy (auth.js): bấm hai lần như Xóa tiến độ. Bản thật phải xóa ở máy chủ (docs/04) */
+      if (b.dataset.act === 'delacct') { if (b.dataset.confirm) { A.auth.removeAccount(); return true; } b.dataset.confirm = '1'; b.textContent = (A.UI_TEXT || {}).acctDelSure || 'Bấm lần nữa để xóa'; b.className = 'btn b-r'; return; }
       if (b.dataset.act === 'reset') {
         const demo = A.demo && A.demo.on();
         if (b.dataset.confirm) { if (demo) A.demo.seed(); else store.reset(); A.applyTheme(); A.toast(demo ? 'Đã làm mới dữ liệu mẫu' : 'Đã xóa tiến độ'); return true; }

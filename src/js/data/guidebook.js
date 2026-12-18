@@ -24,7 +24,7 @@
         'Chưa đăng nhập, bạn vẫn học thử được Buổi 1 của mỗi khóa và vài đề luyện, thi thử. Muốn mua khóa, lưu tiến độ hay hỏi Mentor thì tạo tài khoản miễn phí hoặc đăng nhập.', [
           I('Bạn thi gì?', 'Chọn VSTEP hoặc APTIS để app gợi ý khóa học thử và các gói phù hợp. Chưa rõ trình độ thì chọn Chưa rõ để làm một đề thi thử trước.', 'css:.g-seg'),
           I('Học thử Buổi 1', 'Học ngay, chưa cần tài khoản. Phần đã học được giữ lại khi bạn tạo tài khoản trên máy này.', 'resume'),
-          I('Chọn gói', 'Xem giá và chọn gói. Đến bước thanh toán, app mời bạn đăng nhập hoặc tạo tài khoản; đơn đang chọn vẫn giữ nguyên.', 'text:Các gói'),
+          I('Chọn khóa', 'Mỗi thẻ khóa ghi đầu ra, thời lượng, dành cho ai, học xong làm được gì và giá. Bấm Chọn gói để xem đơn. Đến bước thanh toán, app mời bạn đăng nhập hoặc tạo tài khoản; đơn đang chọn vẫn giữ nguyên.', 'text:Các khóa'),
           I('Đăng nhập', 'Nút trên cùng bên phải. Đã có tài khoản thì đăng nhập bằng số điện thoại và mật khẩu.', 'css:.chip-login'),
           I('Đăng nhập hoặc tạo tài khoản', 'Chuyển giữa hai thẻ để đăng nhập hoặc tạo tài khoản mới bằng họ tên, số điện thoại và mật khẩu.', '2|css:.lg-seg')
         ], 'Đăng xuất ở trang Hồ sơ, thẻ Tài khoản đang đăng nhập.', '#/'),
