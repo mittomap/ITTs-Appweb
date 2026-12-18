@@ -61,7 +61,7 @@
   ];
   /* Trang cần tài khoản: khách chỉ thấy thẻ mời đăng nhập (anh 18/12/2026: khách chỉ thấy các gói và học thử) */
   const G0 = A.auth && A.auth.guest;
-  const GUEST_WALL = [[/^#\/tien-do/, 'Tiến độ', 'page'], [/^#\/ho-so/, 'Hồ sơ', 'page'], [/^#\/dang-ky-thi/, 'Đăng ký thi', 'page'], [/^#\/lo-trinh$/, 'Lộ trình', 'page'], [/^#\/module\/(?!tu-vung(\/|$))./, 'Module', 'module'], [/^#\/(luyen-tap|thi-thu|khoa-hoc\/[\w-]+)\/so-cau-sai$/, 'Sổ câu sai', 'page']];
+  const GUEST_WALL = [[/^#\/tien-do/, 'Tiến độ', 'page'], [/^#\/ho-so/, 'Hồ sơ', 'page'], [/^#\/dang-ky-thi/, 'Đăng ký thi', 'page'], [/^#\/lo-trinh$/, 'Lộ trình', 'page'], [/^#\/(luyen-tap|thi-thu|khoa-hoc\/[\w-]+)\/so-cau-sai$/, 'Sổ câu sai', 'page']];
   const app = document.getElementById('app');
   let cur = null;
 

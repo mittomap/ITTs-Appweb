@@ -101,7 +101,7 @@
   A.views.more = () => ({
     title: 'Module khác', edit: () => '#/module',
     html() {
-      const G = A.auth && A.auth.guest; /* khách: chỉ module đầu (Bộ sưu tập từ vựng) dùng thử được, còn lại ổ khóa chung (login.js) */
+      const G = false; /* khách dùng thử mọi module như tài khoản chưa mua (anh 18/12/2026, cùng một quy tắc: các bài đầu mỗi module, số bài ở A.MODULES[].trial) */
       const card = (M, n, art, free) => {
         const own = owned(M.id), u = M.unit || 'bài', act = A.appActive(), lk = G && M !== A.MODULES.vocab;
         return `<article class="card mod-card${lk ? ' g-locked' : ''}" style="--mc:${M.color};--mt:${M.tint}"${lk ? A.guestLockAttr('module') : ''}><div class="mod-art">${art}</div><div class="mod-body"><div class="row" style="justify-content:flex-start;gap:8px"><h3>${M.name}</h3>${own ? (act ? '<span class="tag t-grn">Đã sở hữu</span>' : `<span class="tag t-amb">${icon.lock(12)} Tạm khóa</span>`) : lk ? '' : `<span class="tag mod-try">Dùng thử ${free} ${u}</span>`}</div><p class="muted">${esc(M.desc)}</p>
