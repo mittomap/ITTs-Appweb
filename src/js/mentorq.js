@@ -58,9 +58,9 @@
     if (PROBE.u === u && (PROBE.st === 'ok' || PROBE.st === 'wait' || Date.now() - PROBE.at < 300000)) return;
     Object.assign(PROBE, { u, st: 'wait', at: Date.now() });
     /* Máy chủ không trả lời sau 12 giây (mạng chặn, Google chậm) thì coi như chưa nối, trang chạy như bản demo thay vì đứng ở màn chờ */
-    let oT = null;
-    Promise.race([fetch(u + (u.includes('?') ? '&' : '?') + 'action=mentor_ping').then((r) => r.json()).then((j) => { if (j && Array.isArray(j.openT)) oT = j.openT; return !!(j && j.ok && 'zoom' in j && 'key' in j); }), new Promise((ok) => setTimeout(() => ok(false), 12000))]).catch(() => false)
-      .then((ok) => { if (PROBE.u !== u) return; PROBE.st = ok ? 'ok' : 'no'; PROBE.at = Date.now(); if (ok) { RS = oT ? { openT: oT } : {}; setTimeout(() => poll(true), 0); } subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); });
+    let tk = null; /* Cổng Mentor: token dùng thử máy chủ trả kèm ping (dòng gợi ý dưới khung đăng nhập) */
+    Promise.race([fetch(u + (u.includes('?') ? '&' : '?') + 'action=mentor_ping').then((r) => r.json()).then((j) => { if (j && typeof j.tok === 'string') tk = j.tok; return !!(j && j.ok && 'zoom' in j && 'key' in j); }), new Promise((ok) => setTimeout(() => ok(false), 12000))]).catch(() => false)
+      .then((ok) => { if (PROBE.u !== u) return; PROBE.st = ok ? 'ok' : 'no'; PROBE.at = Date.now(); if (ok) { RS = tk != null ? { tok: tk } : {}; setTimeout(() => poll(true), 0); } subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); });
   };
   const api = () => { const u = url(); if (!u) return ''; if (PROBE.u !== u || PROBE.st !== 'ok') { probe(); return ''; } return u; };
   /* Trạng thái máy chủ cho admin: '' chưa điền, 'wait' đang hỏi, 'no' máy chủ chưa có mã Hỏi Mentor, 'ok' đã nối */
@@ -355,8 +355,7 @@
       if (res && res.lj) { const was = RS.lj; RS.lj = res.lj; if (was && was.ok === false && res.lj.ok && res.lj.was && !ADM) { const t = tx('lateOk'); if (A.toast) A.toast(t, { type: 'ok', long: true, key: 'mq-late' }); clip(CHIME); } }
       if (act === 'ping' && res && res.ok && 'zoom' in res && 'key' in res && PROBE.st !== 'ok') { Object.assign(PROBE, { u, st: 'ok', at: Date.now() }); RS = { zoom: !!res.zoom }; subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } }); }
       else if (act === 'ping' && PROBE.st !== 'ok') Object.assign(PROBE, { u, st: 'no', at: Date.now() });
-      if (act === 'ping' && res && Array.isArray(res.openT)) RS.openT = res.openT; /* Cổng Mentor: Mentor được vào phòng không cần mã */
-      if (act === 'openin' && res && Array.isArray(res.live)) RS.live = res.live;
+      if (act === 'ping' && res && res.ok) RS.tok = typeof res.tok === 'string' ? res.tok : ''; /* Cổng Mentor: token dùng thử (máy chủ cũ không trả thì coi như không có) */
       if (res && res.state) apply(res);
       if (res && res.ok === false && res.error === 'key' && PORTAL && A.mq.onLocked) { HB = ''; try { A.mq.onLocked(); } catch (er) { /* bỏ qua */ } return res; } /* Cổng Mentor: tài khoản bị khóa hoặc đổi mã giữa ca, admin.js rời Zoom và đưa về màn đăng nhập */
       if (res && res.ok === false) { RS.err = res.error; if (/\s/.test(res.error || '') && A.toast) A.toast(res.error, { type: 'err', long: true }); else if (res.error === 'late' && A.toast) A.toast(tx('lateNo', { next: nextTxt() }), { type: 'warn', long: true, key: 'mq-late' }); else if (res.error === 'key' && A.toast && act !== 'state') A.toast('Sai mật khẩu Mentor. Nhập lại ở đầu trang Điều hành buổi', { type: 'err', long: true }); } else RS.err = '';
