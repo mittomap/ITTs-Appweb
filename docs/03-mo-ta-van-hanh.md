@@ -282,6 +282,14 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 - Code mới đặt vị trí theo số đo (popup bám nút, kéo đổi độ rộng, tour) phải chia `A.zf()` trước khi ghi vào style; xem mẫu trong tour.js (`unionRect`), studio.js (`placeMenu`), navgrip.js.
 - vh, vw trong CSS cũng bị nhân zoom nên viết `calc(100vh * var(--vf, 1))`; `--vf` do `applyUiZoom` đo thật và đặt (1 khi không thu). Không dùng vh trần trong CSS mới.
 
+### 8b. Đăng nhập bản demo và tách dữ liệu theo tài khoản (src/js/auth.js, 18/12/2026)
+
+- Phiên: `sessionStorage 'itts-login'` (từng tab: `''` = khách, `demo`, `admin`, hoặc mã tài khoản tự tạo); tab mới lấy `localStorage 'itts-login-last'`. Tài khoản tự tạo: `localStorage 'itts-accounts'` (mật khẩu băm, chỉ để demo, không an toàn).
+- Dữ liệu học viên (`itts-app-v1`, `itts-mock-*`, `itts-exam-*`, sổ câu sai, câu hỏi Mentor, tour đã xem...: biểu thức `USER` trong auth.js) được tách bằng hậu tố: khách `<khóa>~khach`, tài khoản tự tạo `<khóa>~u<mã>`; `demo`, `admin` dùng khóa gốc (dữ liệu mẫu như trước). Cách làm: auth.js vá `localStorage.getItem/setItem/removeItem` cho các khóa đó, nên code cũ không phải sửa. **Thêm khóa localStorage mới cho dữ liệu riêng học viên thì thêm vào `USER`.** Bản thật bỏ lớp vá này (docs/04).
+- `A.rule('demoAccount')` chỉ đúng với `demo`, `admin`: tài khoản tự tạo, khách không nhận dữ liệu mẫu (khóa đã mua, đơn, câu hỏi mẫu).
+- Trang quản trị (`window.ITTS_ADMIN`) không tách dữ liệu; cổng Mentor giữ đăng nhập mã riêng.
+- **Kiểm thử tự động**: trình duyệt tự động (`navigator.webdriver`) chưa chọn tài khoản thì mặc định `admin`, để các bộ kiểm cũ, script chụp ảnh Sổ tay và script chụp ảnh, quay clip của web giới thiệu giữ nguyên dữ liệu mẫu. Muốn thử vai khách: `addInitScript(() => sessionStorage.setItem('itts-login', ''))` (smoke-test có sẵn bộ kiểm khách, đăng nhập, admin.html).
+
 ## 9. Xử lý sự cố: cache, trang trắng
 
 | Hiện tượng | Nguyên nhân thường gặp | Cách xử lý |
@@ -343,7 +351,7 @@ Sửa chữ chú thích, thứ tự cảnh trong `scripts/demo-video/scenes.js`.
 Tour chỉ vào phần tử bằng thuộc tính ổn định `data-tour-at="<mã>"`, không dựa vào class hay vị trí. Mỗi lần thêm, sửa, xóa giao diện có liên quan:
 
 - **Đổi giao diện một chỗ tour đang chỉ:** giữ `data-tour-at` trên phần tử mới. Mã: Trang chủ `resume`, `buddy`, `today`, `nav` (cả menu trái và thanh dưới), `courses` `practice` `mock` `modules` `examreg` `progress` (từng mục menu, `app.js`), `stats`, `cart`, `profile`, `help`, `tutor`; trang khóa `sessions`, `course-tabs`, `wrongbook`; buổi học `lesson-prog`, `lesson-nav`, `lesson-notes`; Luyện tập `daily`, `timer`, Tiến độ `weak` (bảng điểm mạnh, yếu); Thi thử `mock-card`, `wrongbook`. Trang Khóa học (17/12/2026): `ctabs`, `goal` (thanh chọn đầu ra ở kiểu D), `map`, `fast`, `owned`, `upsell`, `bundle`, `reco`; chỗ chỉ nằm ở tab khác thì tour tự bấm tab (`A.tourReveal` trong pages.js).
-- **Trang Khóa học, 4 kiểu xem thử (17/12/2026, chiều):** admin > Nội dung > Bảng lộ trình khóa: ô `style` (A, D, E, F; mặc định D) là kiểu học viên thấy; ô `review` bật thanh "Xem thử kiểu" (chỉ hiện khi bật SHOW_ADMIN_LINK) để anh bấm đổi kiểu ngay trên app, lựa chọn lưu trong máy (localStorage `itts-courses-style`). Chốt kiểu xong: đặt `style`, tắt `review`, rồi theo docs/04 dọn code các kiểu không dùng và sửa web giới thiệu.
+- **Trang Khóa học, 3 kiểu xem thử (17/12/2026; anh bỏ F Thanh thời gian 18/12):** admin > Nội dung > Bảng lộ trình khóa: ô `style` (A, D, E; mặc định D; máy còn lưu F thì về mặc định) là kiểu học viên thấy; ô `review` bật thanh "Xem thử kiểu" (hiện với mọi người kể cả khách, kể từ khi có đăng nhập bản demo 18/12) để anh bấm đổi kiểu ngay trên app, lựa chọn lưu trong máy (localStorage `itts-courses-style`). Chốt kiểu xong: đặt `style`, tắt `review`, rồi theo docs/04 dọn code các kiểu không dùng và sửa web giới thiệu.
 - **Xóa một khu:** xóa hoặc tắt bước trong admin. Quên thì bước tự bỏ qua, smoke test báo.
 - **Thêm khu cần giới thiệu:** cách nhanh: Sửa trực tiếp › Thêm bước tour, chỉ vào chỗ đó (lưu bộ chọn CSS, dễ lạc khi đổi giao diện). Cách bền: gắn `data-tour-at="<mã-mới>"`, thêm một dòng vào `A.TOUR_AT` trong `tour.js` (tên hiện ở ô “Chỉ vào” của admin), rồi thêm bước.
 - **Trang mới cần tour riêng:** thêm vào `A.TOUR_PAGES` (tên, `re` đường dẫn, `go` link xem thử) và thêm bước có `page` tương ứng.

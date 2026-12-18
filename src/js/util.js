@@ -1,8 +1,9 @@
 /* Tiện ích dùng chung: escape, icon, linh vật, đọc to (Text-to-Speech) */
 window.App = window.App || {};
 (function (A) {
-  /* Lối vào trang quản trị trên giao diện học viên, chỉ để test. Khi phát hành: đặt false (hoặc thêm window.ITTS_HIDE_ADMIN=true trong content-data.js). */
-  A.SHOW_ADMIN_LINK = !window.ITTS_HIDE_ADMIN && true;
+  /* Lối vào trang quản trị trên giao diện học viên (bánh răng Quản trị, Sửa trực tiếp): chỉ khi tab này đăng nhập admin (src/js/auth.js, 18/12/2026).
+     window.ITTS_HIDE_ADMIN=true (content-data.js) thì tắt hẳn. */
+  A.SHOW_ADMIN_LINK = !window.ITTS_HIDE_ADMIN && !!(A.auth && A.auth.isAdmin);
   /* Đoạn chữ đổi theo lựa chọn (vd. giới thiệu VSTEP / APTIS): luôn giữ chiều cao của bản dài nhất để hàng nút bên dưới không xê dịch khi đổi.
      texts là chữ có sẵn trong code (đã an toàn), i là bản đang hiện; các bản kia ẩn, chỉ để giữ chỗ */
   A.keepH = (i, texts) => `<p class="keep-h">${texts.map((t, k) => (k === i ? `<span>${t}</span>` : `<span aria-hidden="true">${t}</span>`)).join('')}</p>`;

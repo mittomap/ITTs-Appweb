@@ -44,7 +44,7 @@
   /* "hôm nay" hoặc "Thứ 3, 16/12" theo giờ VN */
   const dayTxt = (t) => { if (vday(t) === today()) return tx('today'); const d = vd(t); return WD[d.getUTCDay()] + ', ' + pad(d.getUTCDate()) + '/' + pad(d.getUTCMonth() + 1); };
   const when = (t) => { if (!t) return ''; const d = vd(t); return hm(t) + (vday(t) === today() ? '' : ' ' + pad(d.getUTCDate()) + '/' + pad(d.getUTCMonth() + 1)); };
-  const isDemo = () => !A.RULES || A.RULES.demoAccount !== false;
+  const isDemo = () => (A.rule ? A.rule('demoAccount') !== false : !A.RULES || A.RULES.demoAccount !== false);
   /* Máy chủ chạy thử (Apps Script /exec) đã điền trong admin: hàng chờ nằm ở máy chủ, không dùng học viên mẫu */
   const url = () => { const u = String(cfg().api || '').trim(); return /^https:\/\/[^\s]+$/.test(u) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u + '/') ? u : ''; };
   let RS = {}; /* bản hàng chờ mới nhất lấy từ máy chủ */

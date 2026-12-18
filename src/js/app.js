@@ -59,6 +59,9 @@
     [/^#\/dang-ky-thi\/([\w-]+)\/sua$/, (m) => A.views.examRegNew(m[1])],
     [/^#\/dang-ky-thi\/([\w-]+)$/, (m) => A.views.examRegDetail(m[1])]
   ];
+  /* Trang cần tài khoản: khách chỉ thấy thẻ mời đăng nhập (anh 18/12/2026: khách chỉ thấy các gói và học thử) */
+  const G0 = A.auth && A.auth.guest;
+  const GUEST_WALL = [[/^#\/tien-do/, 'Tiến độ', 'page'], [/^#\/ho-so/, 'Hồ sơ', 'page'], [/^#\/dang-ky-thi/, 'Đăng ký thi', 'page'], [/^#\/lo-trinh$/, 'Lộ trình', 'page'], [/^#\/module\/./, 'Module', 'module'], [/^#\/(luyen-tap|thi-thu|khoa-hoc\/[\w-]+)\/so-cau-sai$/, 'Sổ câu sai', 'page']];
   const app = document.getElementById('app');
   let cur = null;
 
@@ -66,6 +69,7 @@
     /* Theo khóa của chính học viên (A.heroCta ở pages.js): học tiếp, khóa đang soạn bài, hay học thử khi chưa mua */
     const H = A.heroCta ? A.heroCta() : null;
     if (!H || !H.c) return '';
+    if (A.auth && A.auth.guest && A.guestExam && !['VSTEP', 'APTIS'].includes(A.guestExam())) return ''; /* khách chưa chọn kỳ thi (hoặc Chưa rõ): chưa gợi ý khóa học thử */
     if (!H.s) return `<a class="side-course" href="${H.href}"><small>${A.esc(H.small)}</small><b>${A.esc(A.courseName(H.c))}</b><span class="sc-t">${A.esc(H.side || '')}</span><span class="sc-go">${A.esc(H.btn)} ${icon.next(16)}</span></a>`;
     const s = H.s;
     return `<a class="side-course" href="${H.href}"><small>${A.esc(H.small)}</small><b>${A.esc(A.courseName(H.c))} · Buổi ${s.no}</b><span class="sc-t">${A.esc(s.title)}</span>
@@ -74,13 +78,14 @@
   function shell(v, hash) {
     const TA = { '#/so-tay': 'guidebook', '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
     const hwN = A.mhwList ? A.mhwList().filter((h) => !h.res).length : 0; /* bài Mentor giao chưa làm: số đỏ trên menu Luyện tập */
-    const navLinks = (cls) => NAV.filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so|so-tay|hoi-mentor)$/.test(n[0])).map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span>${n[0] === '#/luyen-tap' && hwN ? `<i class="nav-n" title="${A.uiTx ? A.uiTx('hwBadge', { n: hwN }) : hwN}">${hwN}</i>` : ''}</a>`).join('');
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797563276" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797563276" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
+    const G = A.auth && A.auth.guest; /* khách (chưa đăng nhập, auth.js): bỏ các mục cần tài khoản */
+    const navLinks = (cls) => NAV.filter((n) => !(G && /^#\/(dang-ky-thi|tien-do|ho-so)$/.test(n[0]))).filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so|so-tay|hoi-mentor)$/.test(n[0])).map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span>${n[0] === '#/luyen-tap' && hwN ? `<i class="nav-n" title="${A.uiTx ? A.uiTx('hwBadge', { n: hwN }) : hwN}">${hwN}</i>` : ''}</a>`).join('');
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797564178" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797564178" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px" data-tour-at="nav">${navLinks('nav-a')}</nav>
         ${sideResume()}</aside>
       <div class="page"><header class="topbar${v.crumb ? ' has-crumb' : ''}">${brand}${v.crumb ? `<div class="crumb"><a class="ib" href="${v.crumb[0]}" aria-label="Quay lại ${v.crumb[1]}">${icon.back()}</a><nav aria-label="Đường dẫn"><a href="${v.crumb[0]}">${v.crumb[1]}</a><span aria-hidden="true">›</span><h1>${v.title}</h1></nav></div>` : `<h1>${v.title}</h1>`}
-        ${A.adminToggle ? A.adminToggle() : A.SHOW_ADMIN_LINK ? `<a class="chip-stat chip-adm" href="admin.html" data-tour-at="admin" aria-label="Trang quản trị" title="Trang quản trị">${icon.gear(18)}<span class="chip-adm-l">Quản trị</span></a>` : ''}<div class="stats"><button type="button" class="chip-stat chip-btn chip-streak" data-streak data-tour-at="stats" title="Xem lịch chuỗi ngày học" aria-haspopup="dialog">${icon.flame()}<span class="vh">Chuỗi ngày học, xem lịch</span>${store.streak()}</button><button type="button" class="chip-stat chip-btn chip-xp" data-xp data-tour-at="stats" title="Xem điểm kinh nghiệm" aria-haspopup="dialog">${icon.bolt()}<span class="vh">Tổng XP, xem chi tiết</span>${store.get().xp}</button>${A.cartChip ? A.cartChip() : ''}${A.tourBtn ? A.tourBtn() : ''}<a class="chip-stat" href="#/ho-so" data-tour-at="profile" style="text-decoration:none;color:var(--ink)">${icon.user(18)}<span class="vh">Hồ sơ</span></a></div></header>
+        ${A.adminToggle ? A.adminToggle() : A.SHOW_ADMIN_LINK ? `<a class="chip-stat chip-adm" href="admin.html" data-tour-at="admin" aria-label="Trang quản trị" title="Trang quản trị">${icon.gear(18)}<span class="chip-adm-l">Quản trị</span></a>` : ''}<div class="stats">${G ? `${A.cartChip ? A.cartChip() : ''}${A.tourBtn ? A.tourBtn() : ''}<button type="button" class="chip-stat chip-btn chip-login" data-login="" data-tour-at="profile">${icon.user(18)}<span>${A.esc((A.UI_TEXT || {}).loginTitle || 'Đăng nhập')}</span></button>` : `<button type="button" class="chip-stat chip-btn chip-streak" data-streak data-tour-at="stats" title="Xem lịch chuỗi ngày học" aria-haspopup="dialog">${icon.flame()}<span class="vh">Chuỗi ngày học, xem lịch</span>${store.streak()}</button><button type="button" class="chip-stat chip-btn chip-xp" data-xp data-tour-at="stats" title="Xem điểm kinh nghiệm" aria-haspopup="dialog">${icon.bolt()}<span class="vh">Tổng XP, xem chi tiết</span>${store.get().xp}</button>${A.cartChip ? A.cartChip() : ''}${A.tourBtn ? A.tourBtn() : ''}<a class="chip-stat" href="#/ho-so" data-tour-at="profile" style="text-decoration:none;color:var(--ink)">${icon.user(18)}<span class="vh">Hồ sơ</span></a>`}</div></header>
         <main class="content" id="view">${v.html()}</main></div>
       <nav class="tabbar" data-tour-at="nav" aria-label="Điều hướng chính">${navLinks('tab')}</nav></div>`;
   }
@@ -121,6 +126,8 @@
     if (A.tts) A.tts.stop(); /* rời màn hình nào thì tắt tiếng đang đọc */
     let v = null;
     for (const [re, fn] of routes) { const m = hash.match(re); if (m) { v = fn(m); break; } }
+    /* Khách mở trang cần tài khoản (link cũ, gõ tay): thẻ mời đăng nhập thay cho trang */
+    if (G0 && A.loginWall) { const w = GUEST_WALL.find((x) => x[0].test(hash)); if (w) v = A.loginWall(w[1], w[2]); }
     v = v || A.views.notFound();
     cur = v;
     document.title = v.title + ' · The Tutors';

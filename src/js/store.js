@@ -19,7 +19,7 @@
   /* Mở app ở hai tab (audit 4): tab kia vừa ghi thì tab này đọc lại ngay và vẽ lại màn hình, để lần ghi sau không đè mất đơn hay tiến độ của tab kia.
      Bản thật ghi đơn ở máy chủ (docs/04). */
   window.addEventListener('storage', (e) => {
-    if (e.key !== KEY || e.newValue == null) return;
+    if (e.key !== (A.auth ? A.auth.key(KEY) : KEY) || e.newValue == null) return; /* khóa thật có đuôi theo người đăng nhập (auth.js) */
     const n = load(); if (!n) return; S = n;
     if (A.reroute && document.getElementById('app')) A.reroute();
   });

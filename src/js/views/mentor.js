@@ -61,6 +61,7 @@
      Có gói: Gửi câu hỏi (nhắn) hoặc Xếp hàng gặp Zoom khi đang trong giờ trực.
      Chưa có gói: lời mời mua gói ngay trong hộp, kèm số câu hỏi thử miễn phí (A.MENTOR_ROOM.freeAsks, sửa trong admin). */
   A.mentorAsk = (x) => {
+    if (A.auth && A.auth.guest) { A.loginDlg('mentor'); return Promise.resolve(false); } /* khách: hỏi Mentor (kể cả câu thử) phải đăng nhập, lượt thử tính theo tài khoản */
     x = x || {};
     const C = C0(), ctx = { where: x.where || '', q: String(x.q || '').replace(/\s+/g, ' ').trim().slice(0, 300), mine: x.mine || '', right: x.right || '' };
     const skill = x.skill || skillOf(x.part), R = A.mq.right(), free = A.mq.freeLeft(), d = A.mq.read(), queued = !!A.mq.mine(d);
@@ -440,6 +441,7 @@
         if (a === 'devCheck') { A.mq.devCheck().then(() => A.rerenderView()); return; }
         if (a === 'devAllow') { A.mq.devCheck().then(() => A.mq.devNoti()).then(() => A.rerenderView()); return; }
         if (a === 'devNoti') { A.mq.devNoti().then(() => A.rerenderView()); return; }
+        if (A.auth && A.auth.guest && /^(qOpen|try|join|ask)$/.test(a)) { A.loginDlg('mentor'); return; }
         if (a === 'qOpen') { askOpen = true; A.rerenderView(); setTimeout(() => { const t = document.getElementById('mq-text'); if (t) t.focus(); }, 60); return; }
         if (a === 'cOff') { A.mq.consentSet(false); A.toast(T('cOffDone'), 'ok'); return true; }
         if (a === 'try') { A.mentorAsk({ title: T('bTry') }).then(() => A.rerenderView()); return; }

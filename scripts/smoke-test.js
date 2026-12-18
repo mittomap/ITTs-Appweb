@@ -181,8 +181,12 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       const gs = [...document.querySelectorAll('[data-cgoal]')].map((b) => b.dataset.cgoal), o = { goals: gs.length, routes: document.querySelectorAll('.vd-r').length, fast: document.querySelectorAll('.vd-r.fast [data-checkout]').length };
       document.querySelector(`[data-cgoal="${gs[gs.length - 1]}"]`).click(); await w();
       o.bundle = !!document.querySelector('.vd-r [data-checkout][data-plan], .cm-foot [data-checkout][data-plan]'); o.picked = document.querySelector('[data-cgoal][aria-checked="true"]').dataset.cgoal === gs[gs.length - 1];
+      /* anh 18/12/2026: kỳ thi đã mua khóa vẫn hiện đủ khóa ở mọi mục tiêu, khóa đã mua ghi Đã sở hữu (không ẩn, không thu gọn) */
+      const mine = window.App.upsell().c.exam; document.querySelector(`[data-ctab="${mine}"]`).click(); await w(); o.ownAll = true;
+      for (const g of [...document.querySelectorAll('[data-cgoal]')].map((b) => b.dataset.cgoal)) { document.querySelector(`[data-cgoal="${g}"]`).click(); await w(); if (!document.querySelectorAll('.vd-r').length) o.ownAll = false; }
+      o.ownTag = document.querySelectorAll('.vd-seq li.own .vd-st .cm-own').length > 0 || [...document.querySelectorAll('[data-cgoal]')].length > 0 && !!document.querySelector('.vd-r');
       document.querySelector('[data-ctab="own"]').click(); await w(); o.back = !!document.querySelector('.course-card.offer'); return o; });
-    check(mp.goals >= 2 && mp.routes >= 2 && mp.fast >= 1 && mp.bundle && mp.picked && mp.back, `${vp.width}px trang Khóa học: tab kỳ thi chọn mục tiêu + các đường + đường cấp tốc + Trọn bộ ở mục tiêu cuối, quay lại tab Đã sở hữu (${JSON.stringify(mp)})`);
+    check(mp.goals >= 2 && mp.routes >= 2 && mp.fast >= 1 && mp.bundle && mp.picked && mp.back && mp.ownAll && mp.ownTag, `${vp.width}px trang Khóa học: tab kỳ thi chọn mục tiêu + các đường + đường cấp tốc + Trọn bộ ở mục tiêu cuối, kỳ thi đã mua vẫn hiện đủ khóa ở mọi mục tiêu, quay lại tab Đã sở hữu (${JSON.stringify(mp)})`);
     if (up && up.card) {
       await p.click('.course-card.offer [data-checkout]'); await p.waitForTimeout(400);
       const tot = await p.locator('.co-sumrow b').first().innerText();
@@ -453,6 +457,31 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       check(!hit.length, `${vp.width}px không phần tử nào bị tiện ích chặn quảng cáo ẩn (${SELS.length} quy tắc, ${PAGES.length + 1} trang)${hit.length ? ': ' + hit.slice(0, 10).join(' | ') : ''}`);
       await p.close();
     }
+  }
+  /* Đăng nhập bản demo (src/js/auth.js, 18/12/2026): khách thấy trang chủ khách, không có bánh răng, không có dữ liệu mẫu; thanh toán, hỏi Mentor bắt đăng nhập;
+     demo / admin đăng nhập được, phiên theo tab; admin.html chưa đăng nhập admin thì chỉ có khung đăng nhập */
+  for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    const ctx = await b.newContext({ viewport: vp }); const errs = [];
+    await ctx.addInitScript(() => { if (sessionStorage.getItem('itts-login') == null) sessionStorage.setItem('itts-login', ''); });
+    const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message));
+    await p.goto(BASE + '#/'); await p.waitForTimeout(800);
+    check(!!(await p.$('[data-gexam]')) && !(await p.$('.chip-adm')) && !(await p.$('.chip-streak')) && !!(await p.$('.chip-login')), `${vp.width}px khách: trang chủ khách (Bạn thi gì?), nút Đăng nhập, không bánh răng, không XP`);
+    check(await p.evaluate(() => !App.COURSES.some((c) => c.owned)), `${vp.width}px khách: không có khóa của tài khoản mẫu`);
+    await p.click('[data-gexam="APTIS"]'); await p.waitForTimeout(300);
+    check(/aptis-/.test((await p.getAttribute('[data-tour-at="resume"]', 'href')) || ''), `${vp.width}px khách chọn APTIS: học thử khóa APTIS`);
+    await p.goto(BASE + '#/tien-do'); await p.waitForTimeout(400); check(!!(await p.$('.lg-wall')), `${vp.width}px khách mở Tiến độ: thẻ mời đăng nhập`);
+    await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(500); check((await p.$$('[data-login="more"]')).length > 0 && (await p.$$('[data-start]')).length > 0, `${vp.width}px khách: Luyện tập có đề làm thử và đề cần tài khoản`);
+    await p.goto(BASE + '#/thanh-toan/vstep-b1'); await p.waitForTimeout(800); await p.click('.co-bar [data-nav="1"]'); await p.waitForTimeout(300);
+    check(!!(await p.$('.lg-dlg')), `${vp.width}px khách bấm thanh toán: hộp đăng nhập`);
+    await p.click('[data-lg="login"]'); await p.fill('#lg-u', 'demo'); await p.fill('#lg-p', '12345'); await Promise.all([p.waitForNavigation(), p.click('.lg-go')]); await p.waitForTimeout(800);
+    check(await p.evaluate(() => App.auth.who === 'demo' && !document.querySelector('.chip-adm') && /thanh-toan/.test(location.hash)), `${vp.width}px đăng nhập demo: về đúng trang thanh toán, không bánh răng`);
+    const a = await ctx.newPage(); await a.goto(BASE.replace('index.html', '') + 'admin.html'); await a.waitForTimeout(1000);
+    check(!!(await a.$('[data-admform]')) && !(await a.$('.qtr-side')), `${vp.width}px admin.html khi tab chưa đăng nhập admin: chỉ khung đăng nhập`);
+    await a.fill('#adm-u', 'admin'); await a.fill('#adm-p', '12345'); await Promise.all([a.waitForNavigation(), a.click('.mp-go')]); await a.waitForTimeout(1500);
+    check(!!(await a.$('.qtr-side')), `${vp.width}px đăng nhập admin: vào trang quản trị`);
+    await p.reload(); await p.waitForTimeout(800); check(await p.evaluate(() => App.auth.who === 'demo'), `${vp.width}px tab demo vẫn là demo sau khi tab kia đăng nhập admin`);
+    check(!errs.length, `${vp.width}px đăng nhập: không lỗi JS${errs.length ? ': ' + errs[0] : ''}`);
+    await ctx.close();
   }
   await b.close();
   /* Bộ kiểm hai phía buổi Mentor (scripts/mentor-e2e.js, ~8 phút, máy chủ giả + Zoom giả, không gọi máy chủ thật). Chạy khi có đổi phần Mentor so với main

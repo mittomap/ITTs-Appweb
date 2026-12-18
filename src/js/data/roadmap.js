@@ -95,8 +95,8 @@
      soon: khóa chưa có trên app, hiện "Sắp có" ở làn đi nhanh dưới khóa altOf (on: false = ẩn). Sửa ở admin › Thông tin kỳ thi › Sơ đồ lộ trình */
   A.COURSE_MAP = {
     style: 'D', /* kiểu tab kỳ thi: A bảng lộ trình, D chọn theo mục tiêu (anh chọn 17/12/2026), E bản đồ tuyến, F thanh thời gian */
-    review: true, /* đang duyệt: hiện thanh Xem thử kiểu trang (bản có nút Quản trị) để bấm đổi A/D/E/F. Chốt xong thì tắt, gỡ kiểu không dùng (docs/04) */
-    styleNames: { A: 'Bảng lộ trình', D: 'Theo mục tiêu', E: 'Bản đồ tuyến', F: 'Thanh thời gian' },
+    review: true, /* đang duyệt: hiện thanh Xem thử kiểu trang (mọi người, kể cả khách) để bấm đổi A/D/E. Chốt xong thì tắt, gỡ kiểu không dùng (docs/04) */
+    styleNames: { A: 'Bảng lộ trình', D: 'Theo mục tiêu', E: 'Bản đồ tuyến' },
     examOrder: 'VSTEP, APTIS', /* VSTEP trước: phổ biến hơn ở đại học trong nước (Tuổi Trẻ 25/5/2024, VOH), chưa có số thí sinh chính thức */
     startTip: 'Chưa vững A2 hoặc mất gốc: bắt đầu từ Khóa 1. Đã có nền và cần chứng chỉ sớm: chọn khóa ở mục Hoặc đi nhanh.', /* chỉ phương án A */
     lvTip: 'Chưa rõ trình độ của mình? [Làm một đề Thi thử] để biết nên bắt đầu từ khóa nào.', /* dòng đầu tab kỳ thi khi chưa có khóa nào; [..] = liên kết sang Thi thử */

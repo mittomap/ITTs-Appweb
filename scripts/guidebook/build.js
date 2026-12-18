@@ -57,6 +57,7 @@ function findAt(spec) {
       /* Ảnh Sổ tay chụp bản demo: máy chủ Apps Script trả lời như Sheet đăng ký chưa có mentor.gs */
       await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' }));
       p.on('pageerror', (e) => console.log(`  [${pg.id}] lỗi trang:`, e.message));
+      if (sh.ss) await p.addInitScript((o) => Object.entries(o).forEach(([a, b]) => sessionStorage.setItem(a, b)), sh.ss); /* vd { 'itts-login': '' } = chụp vai khách */
       if (sh.ls) { await p.goto(BASE + sh.app); await p.evaluate((o) => Object.entries(o).forEach(([a, b]) => localStorage.setItem(a, b)), sh.ls); }
       await p.goto(BASE + sh.app + (sh.query || '') + (sh.route || '')); await p.waitForTimeout(1300);
       await p.evaluate(() => document.querySelectorAll('[data-t="hide"]').forEach((x) => x.offsetParent && x.click())); await p.waitForTimeout(250);

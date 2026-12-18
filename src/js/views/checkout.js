@@ -367,7 +367,7 @@
         }
         if (S.step === 1) S.step = 0;
         const body = S.step === 0 ? stepPick(O) + stepBuyer(O) : `<button class="btn b-link co-back" data-nav="-1"${busy ? ' disabled' : ''}>${icon.back(16)} Đổi phương thức hoặc sửa đơn</button>` + stepPay(O);
-        const next = S.step === 0 ? (O.total > 0 ? `Thanh toán ${A.money(O.total)}` : O.lines.length ? 'Xác nhận đơn 0đ' : 'Thanh toán') : 'Tôi đã thanh toán<span class="co-bar-amt"> (mô phỏng)</span>';
+        const next = S.step === 0 && A.auth && A.auth.guest ? esc((A.UI_TEXT || {}).coLoginBtn || 'Đăng nhập để thanh toán') : S.step === 0 ? (O.total > 0 ? `Thanh toán ${A.money(O.total)}` : O.lines.length ? 'Xác nhận đơn 0đ' : 'Thanh toán') : 'Tôi đã thanh toán<span class="co-bar-amt"> (mô phỏng)</span>';
         return `${demoNote()}${errs.hold ? `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(errs.hold)}</p></div>` : ''}${A.earlyBanner ? A.earlyBanner(true) : ''}<div class="co-grid"><section class="card pad stack co-main">${body}
           <div class="co-bar"><div class="co-bar-t"><small>${S.step === 0 ? 'Tổng' : 'Số tiền'}</small><b>${A.money(O.total)}</b>${whyOff(O).replace('co-why', 'co-why co-why-bar')}</div><button class="btn b-r" data-nav="1"${busy ? ' disabled' : ''}>${next.replace(/ [\d.]+đ$/, '<span class="co-bar-amt">$&</span>')}</button></div></section>${summary(O)}</div>`;
       },
@@ -375,6 +375,8 @@
         if (b.dataset.nav) {
           const d = +b.dataset.nav, O = A.orderCalc(S);
           if (d < 0) { S.step = 0; delete S.lockAt; errs = {}; clearInterval(tick); keep(); scrollTo(0, 0); return true; }
+          /* Khách (chưa đăng nhập): thanh toán phải đăng nhập hoặc tạo tài khoản; xong trang tải lại đúng đơn này (anh 18/12/2026) */
+          if (A.auth && A.auth.guest) { A.loginDlg('buy'); return; }
           if (!validate(O)) { A.toast(errs.cart || 'Kiểm tra lại thông tin người mua'); if (!errs.cart) setTimeout(() => { const f = document.querySelector('.co-main .er-bad input'); if (f) f.focus(); }, 0); return true; }
           if (S.step === 0) {
             if (O.total <= 0) { finish(); return; }

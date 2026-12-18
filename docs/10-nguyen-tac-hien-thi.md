@@ -369,3 +369,14 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - Khóa tính cố định thời lượng buổi (trường `mins` của khóa, vd 2 giờ): chỗ nào ghi số phút của bài trên app thì kèm nhãn `UI_TEXT.appPart` ("trên app"): danh sách buổi trong bài học, việc "Học Buổi N" ở Lộ trình. Trang chủ dùng `UI_TEXT.heroNoteFixed` ("Mỗi buổi 2 giờ theo khóa; phần học trên app khoảng 55 phút..."). Thẻ buổi ở trang khóa không ghi số phút (mục 19, `fixedMins`).
 - Khóa tự học (không có `mins`, vd APTIS): số phút là thời lượng cả buổi, không cần nhãn.
 - Web giới thiệu không dùng khẩu hiệu "mỗi ngày một buổi" (VSTEP học 3 buổi/tuần theo chính sách); nói "học đều theo lộ trình".
+
+
+## 33. Đã mua thì đổi trạng thái, không ẩn (anh 18/12/2026)
+
+Trang danh mục (khóa học, gói, module...) luôn hiện đủ mục cho người đã mua; mục đã mua đổi trạng thái (Đã sở hữu, tiến độ, Vào học / Gia hạn), không ẩn hay thu gọn thành một dòng. Bớt lặp bằng cách bỏ nút trùng (một chỗ có nút, chỗ khác ghi "Giống…"), không bằng cách giấu mục.
+
+## 34. Khách (chưa đăng nhập) là một loại học viên; trang chủ khách không bao giờ trống (18/12/2026, anh: "chưa đăng nhập thì chỉ thấy trang mua gói, học thử, muốn mua phải tạo tài khoản")
+- Khi soát "giao diện hợp từng loại học viên", thêm vai **khách**: không hiện chỉ số cá nhân (streak, XP, Tiến độ), không hiện nút vô nghĩa (Sổ câu sai, Mở khóa toàn bộ), lời bé không nhắc "buổi đang dở".
+- Trang đầu của khách phải có ngay nút học thử và giá, kể cả khi khách chưa chọn gì (chọn sẵn theo link hoặc khóa chính), không để người lướt gặp một câu hỏi và khoảng trống.
+- Đồ khóa cho khách: mỗi thẻ một nút "Tạo tài khoản để làm", không thêm nhãn khóa thứ hai; đầu danh sách một dòng nói rõ đang dùng thử bao nhiêu. Trang cần tài khoản: một thẻ giải thích vì sao cần (không nói kỹ thuật) + Tạo tài khoản (chính) / Đăng nhập (phụ).
+- Nút cuối thanh toán dài (vd "Đăng nhập để thanh toán") được xuống dòng, không che số tiền.

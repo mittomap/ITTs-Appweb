@@ -4,7 +4,7 @@
      app: 'index.html' | 'admin.html'   route: '#/...'   query: '?tour=1'   vp: 'd' (máy tính) | 'm' (điện thoại)
      click: bộ chọn Playwright hoặc danh sách, bấm lần lượt trước khi chụp   h: chiều cao khung (px, mặc định 800 / 844)
      clip: { x, y, width, height } chỉ chụp một vùng   scroll: chỗ chỉ (như ô chỗ chỉ của dòng giải thích) cuộn lên đầu màn hình
-     ls: { khóa: giá trị } ghi vào localStorage trước khi mở
+     ls: { khóa: giá trị } ghi vào localStorage trước khi mở   ss: { khóa: giá trị } ghi vào sessionStorage (vd { 'itts-login': '' } = vai khách chưa đăng nhập)
    Ảnh điện thoại thuộc cùng nhóm với ảnh máy tính ngay trước nó; tiền tố "2|" ở chỗ chỉ nghĩa là nhóm ảnh thứ 2. */
 const A = 'index.html', AD = 'admin.html';
 const dm = (o) => [Object.assign({ vp: 'd' }, o), Object.assign({ vp: 'm' }, o)];
@@ -12,6 +12,7 @@ const RE = ['button:has-text("Làm lại cả phần")', '.dlg [data-dlg="1"]'];
 module.exports = {
   /* nhóm 1 tab Đã sở hữu; nhóm 2 tab APTIS (bản mẫu chưa có khóa APTIS), mục tiêu B1: các đường + khóa cấp tốc; nhóm 3 mục tiêu B2: đường có Trọn bộ. Kiểu D (Chọn theo mục tiêu) */
   'khoa-hoc': [...dm({ route: '#/khoa-hoc', click: '[data-ctab="own"]', ls: { 'itts-courses-style': 'D' } }), ...dm({ route: '#/khoa-hoc', click: ['[data-ctab="APTIS"]', '[data-cgoal="B1"]'], ls: { 'itts-courses-style': 'D' } }), ...dm({ route: '#/khoa-hoc', click: ['[data-ctab="APTIS"]', '[data-cgoal="B2"]'], ls: { 'itts-courses-style': 'D' } })],
+  'hoc-thu-dang-nhap': [...dm({ route: '#/', ss: { 'itts-login': '' } }), ...dm({ route: '#/', ss: { 'itts-login': '' }, click: '.chip-login' })],
   'chon-be': [...dm({ query: '?tour=1', route: '#/' }), { route: '#/', vp: 'd' }],
   'chuoi-ngay': dm({ route: '#/', click: '[data-streak]' }),
   'tren-dien-thoai': [{ route: '#/', vp: 'm' }],
