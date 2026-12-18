@@ -63,7 +63,7 @@ Trạng thái: **Khớp** (cũ đã đúng Sheet), **Đã sửa 17/12** (cũ →
 | 25 | Khóa Luyện đề (`vstep-ld`) trên app: trang khóa, 12 buổi, ngưỡng sẵn sàng thi trong buổi 12 | Sheet lần 1 có (Khóa 4); Sheet lần 2 đã bỏ | Có trên app, web (thẻ khóa, Trọn bộ "4 khóa", FAQ, SEO) | Đã sửa 17/12 lượt 2: bỏ khỏi app, web (Trọn bộ còn 4 khóa VSTEP gồm B1 Cấp tốc). **Treo hỏi sau**: giá Trọn bộ có gồm B1 Cấp tốc không |
 | 26 | Định dạng đề, thang điểm VSTEP | Nghe 3 phần 35 câu ~40'; Đọc 4 bài 40 câu 60'; Viết 60' (Task 1 **từ** 120 từ, Task 2 **từ** 250 từ, nặng gấp đôi); Nói 3 phần ~12'; TB 4 kỹ năng làm tròn 0,5; 4.0–5.5 B1, 6.0–8.0 B2, 8.5–10 C1 | App `VSTEP_FORMAT` (web Cấu trúc đề đọc theo) ghi "khoảng 120 từ", "khoảng 250 từ"; bài fanpage hẹn giờ "~120 từ", "~250 từ"; phần còn lại khớp | Đã sửa 17/12 trên app, web; lượt 2 sửa bài fanpage hẹn giờ |
 | 27 | Giá, thời hạn dùng app, gói, Mentor, quà, đổi khóa | Sheet không có (tab B1 Cấp tốc: "học phí đang đề xuất, chưa chốt") | Bảng 15/12 | Chưa có chính sách mới, đang dùng bản cũ |
-| 28 | VSTEP B2 Cấp tốc | "đang xây dựng" | Không có | Chờ anh gửi |
+| 28 | VSTEP B2 Cấp tốc | Tab "B2 cấp tốc" (18/12): 15 buổi · 120 phút · 3 buổi/tuần · 5 tuần; đầu vào Mock Test 49 từ 5.0, không kỹ năng nào dưới 4.0 (hoặc điểm thi từ 5.0); thi thử buổi 10, 15; thi Nói 1-1 buổi 14; chấm 8 bài Viết, 3 lượt Nói; tự học 60 phút/ngày OLMS; sẵn sàng thi: thi thử lần 2 từ 6.0, không kỹ năng nào dưới 5.0. Sheet ghi "đề xuất ngày 17/12/2026, chưa chốt" | Bản tạm 18 buổi · 6 tuần (thread chia trang Khóa học) | Đã sửa 18/12 theo tab B2 cấp tốc. Treo: Course Map, Chi tiết 4 khóa còn ghi "đang xây dựng"; học phí, cam kết học lại chưa chốt |
 | 29 | APTIS | Sheet không có | Bản cũ | Chưa có chính sách mới, đang dùng bản cũ |
 | 30 | Fanpage (8 bài hẹn giờ The Tutors Education, 0 bài trang IELTS) | | Bài định dạng đề VSTEP khớp trừ #26; bài "Mỗi buổi khoảng 50–60 phút" phụ thuộc #3; không bài nào nhắc Luyện đề, giá | Lượt 2: sửa 2 bài hẹn giờ (định dạng đề "từ 120 / 250 từ"; "Mỗi buổi 2 giờ") |
 
@@ -75,8 +75,14 @@ Trạng thái: **Khớp** (cũ đã đúng Sheet), **Đã sửa 17/12** (cũ →
 4. Tên buổi B1: 26 "Full Mock 2", 27 "Full Mock 3" nhưng nội dung là chữa đề, clinic (sau khi bỏ 28–30, B1 chỉ còn 1 Full Mock trên máy ở buổi 25).
 5. Giá, học phí, Trọn bộ có gồm B1 Cấp tốc không; gói "Chấm Mock test 1-1" còn bán riêng không khi khóa đã có chữa 1-1.
 6. B1 Cấp tốc: Trọn bộ có gồm không (app hiện: không, Trọn bộ VSTEP 3 khóa); học phí riêng (Sheet: đang đề xuất; app dùng giá Khóa lẻ). Bài trong app chưa soạn (chỉ có lộ trình 12 buổi, trang khóa); "OLMS" ghi đúng chữ Sheet.
-7. VSTEP B2 Cấp tốc: Sheet ghi đang xây dựng, chờ anh gửi.
+7. VSTEP B2 Cấp tốc (18/12): tab riêng đã có, ghi "đề xuất, chưa chốt"; Course Map, Chi tiết 4 khóa vẫn ghi "đang xây dựng"; học phí đề xuất nội bộ, cam kết học lại chưa chốt. Course Map còn dòng đầu ghi B1 30 buổi, ghi chú ghi B1 Full Mock buổi 25 và 28, "buổi 25–30", tab "Luyện đề cấp tốc": sale cần dọn.
 
+8. B2 Cấp tốc: Mock đầu vào trung bình từ 5.0 nhưng có kỹ năng dưới 4.0 thì nên học khóa nào (Sheet không nói). Sĩ số tối đa của lớp (buổi 14 thi Nói thử 1-1 cho từng người, mỗi lượt khoảng 12 phút).
+
+### Sửa thêm sau khi chuyên gia soát B2 Cấp tốc (18/12)
+
+- Chuyên gia VSTEP đối chiếu tab "B2 cấp tốc" với app: số buổi, ngưỡng, buổi thi thử, 8 bài Viết, 3 lượt Nói, 15 buổi đều khớp từng chữ.
+- Sửa theo góp ý: bỏ dòng "Điểm trung bình 4 kỹ năng từ 6.0" khỏi "Học xong bạn có thể" (nghe như cam kết điểm; mục tiêu, ngưỡng sẵn sàng thi đã nói); "Đã đạt B1" thành "Đã có nền B1 khá … đạt trung bình từ 5.0" (chứng chỉ B1 bắt đầu từ 4.0, tránh người B1 4.0–4.5 tưởng đủ điều kiện), thẻ khóa và web ghi "(đầu vào từ 5.0)"; "Mock Test 49 đầu vào" thành "bài kiểm tra đầu vào Mock Test 49"; thêm "học trực tuyến có giáo viên", "không lấy từ bộ 50 đề", "thi thử trên OLMS" theo Sheet; "Bỏ phần học nền" thành "không học lại nền". Web: câu chia sẻ (`shareDesc`) thêm B2 Cấp tốc.
 
 ### Sửa thêm sau khi chuyên gia soát (17/12 lượt 2)
 
