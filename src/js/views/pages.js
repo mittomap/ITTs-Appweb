@@ -432,7 +432,7 @@
   /* Kiểu trang Khóa học: admin › Thông tin kỳ thi › Sơ đồ lộ trình (COURSE_MAP.style). Trong lúc anh còn duyệt (COURSE_MAP.review), thanh "Xem thử kiểu trang" trên trang
      cho bấm đổi A / D / E, lưu trên máy này (itts-courses-style). Chốt xong: tắt review trong admin, gỡ phương án không dùng (docs/04). */
   const STYLES = { A: mapA, D: mapD, E: mapE }; /* anh bỏ F Thanh thời gian 18/12/2026; máy còn lưu F thì về kiểu mặc định */
-  A.courseReview = () => !!A.SHOW_ADMIN_LINK && (A.COURSE_MAP || {}).review !== false;
+  A.courseReview = () => !window.ITTS_HIDE_ADMIN && (A.COURSE_MAP || {}).review !== false; /* công cụ duyệt tạm: hiện cả với khách / chưa đăng nhập (anh 18/12/2026), tắt bằng ô Đang duyệt trong admin */
   A.courseStyle = () => { const L = A.courseReview() && localStorage.getItem('itts-courses-style'); return STYLES[L] ? L : STYLES[(A.COURSE_MAP || {}).style] ? A.COURSE_MAP.style : 'D'; };
   A.courseMap = (exam, goal) => STYLES[A.courseStyle()](exam, goal);
   /* Mua nhiều khóa một lần (đường Chưa vững khi chưa tới Trọn bộ): bỏ cả vào giỏ rồi mở giỏ */
