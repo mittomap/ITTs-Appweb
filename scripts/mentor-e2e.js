@@ -59,7 +59,7 @@ const until = async (fn, ms = 15000, step = 500) => { const t0 = Date.now(); let
 const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m ? (+m[1]) * 60 + (m[1].startsWith('-') ? -1 : 1) * +m[2] : null; };
 
 (async () => {
-  post({ action: 'mentor_teamset', key: KEY, team: JSON.stringify([{ id: 'm1', name: 'Thầy Danh', on: true, open: true, rooms: [], shifts: [] }]), codes: JSON.stringify({ m1: 'MT-DANH-TEST-0001' }) });
+  post({ action: 'mentor_teamset', key: KEY, team: JSON.stringify([{ id: 'm1', name: 'Thầy Danh', on: true, rooms: [], shifts: [] }]), codes: JSON.stringify({ m1: 'MT-DANH-TEST-0001' }) });
   const b = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
   const errs = [];
   const mkCtx = async (vp, tag) => {
@@ -102,7 +102,13 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
 
   /* 1. Mentor vào trực + mở phòng Mentor */
   const MV = (process.env.MVP || '1440x900').split('x').map(Number); const mc = await mkCtx({ width: MV[0], height: MV[1] }, 'Mentor'); const P = await mc.newPage();
-  await P.goto(ORIGIN + 'mentor.html'); await P.waitForSelector('.mp-ob:not([disabled])', { timeout: 20000 }); if (MV[0] < 800) await P.tap('.mp-ob:not([disabled]) >> nth=0'); else await P.click('.mp-ob:not([disabled]) >> nth=0');
+  /* Cổng chỉ đăng nhập bằng token (anh 18/12/2026): dòng gợi ý ghi token dùng thử (mặc định mentor-12345 = Mentor đầu tiên), token riêng vẫn dùng được */
+  { const me = post({ action: 'mentor_me', key: 'MT-DANH-TEST-0001' }), dm = post({ action: 'mentor_me', key: 'mentor-12345' }), bad = post({ action: 'mentor_me', key: 'sai-token-123' }), pg = post({ action: 'mentor_ping' });
+    check(me.ok && dm.ok && dm.me.name === 'Thầy Danh' && bad.error === 'key' && pg.tok === 'mentor-12345' && !('openT' in pg), 'Máy chủ: token riêng và token dùng thử vào được, token sai bị chặn, ping trả token dùng thử', JSON.stringify({ me: me.ok, dm: dm.me && dm.me.name, bad: bad.error, tok: pg.tok })); }
+  await P.goto(ORIGIN + 'mentor.html'); await P.waitForSelector('#mp-code', { timeout: 20000 });
+  { const lg = await P.evaluate(() => ({ hint: (document.querySelector('.mp-login-card') || {}).innerText || '', names: document.querySelectorAll('.mp-ob').length })); check(/mentor-12345/.test(lg.hint) && !lg.names, 'Cổng Mentor: chỉ có ô token, dòng gợi ý ghi token dùng thử', lg.hint.replace(/\n/g, ' / ').slice(-120)); }
+  await P.fill('#mp-code', 'mentor-12345'); await P.press('#mp-code', 'Enter');
+  await P.waitForSelector('.qtr-side', { timeout: 15000 }); await P.goto(ORIGIN + 'mentor.html#/hang-cho-mentor'); /* vào cổng là ở Tổng quan; sang Điều hành buổi để Vào trực */
   await until(async () => (await P.$('[data-a="mqgo"]')) || (await P.$('.mqc-bar')), 15000);
   if (MV[0] > 800) await P.mouse.move(980, 330); /* con trỏ Mentor để giữa trang: bong bóng tự đến neo theo con trỏ */
   if (await P.$('[data-a="mqgo"]')) await P.click('[data-a="mqgo"]');
@@ -265,7 +271,7 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
 
   /* 9. Kết thúc ca → F5: không tự vào trực lại */
   const end = await P.$('[data-a="mqlive"][data-on=""]'); if (end) await end.click(); await sleep(3000);
-  { const a = await M(P); check(!a.live, 'Kết thúc ca: về màn chưa trực', ''); }
+  { const a = await M(P), lg = await P.evaluate(() => !!document.querySelector('.mp-login #mp-code') && !document.querySelector('.qtr-side') && !localStorage.getItem('itts-mp-key')); check(!a.live && lg, 'Kết thúc ca: tự đăng xuất, về thẻ nhập token riêng (không còn menu cổng)', ''); await shot(P, '09a-mentor-ket-thuc-ca-dang-xuat'); }
   await P.reload(); await sleep(6000);
   { const a = await M(P); check(!a.live, 'Kết thúc ca rồi F5: KHÔNG tự vào trực lại', a.live ? a.bar : ''); await shot(P, '09-mentor-ket-thuc-ca-f5'); }
 

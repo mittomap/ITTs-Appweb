@@ -229,7 +229,8 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 
 - Thông báo nổi dùng `A.toast(msg)` (kiểu, vị trí, loại: mục 22); đủ lâu để đọc: tối thiểu `DISPLAY.toastSecs` giây, câu dài tự lâu hơn.
 - Thông báo người dùng phải hành động hoặc dễ lỡ (sắp hết lượt, hết phòng, lỗi máy chủ, hết giờ nhận lượt) dùng `A.toast(msg, { long: true })`: ở lâu hơn (mọi thông báo đều có nút đóng).
-- Lúc đang tải dữ liệu quyết định giao diện (vd. danh sách vào không cần mã), chỉ hiện màn chờ; không hiện bản tạm rồi mới đổi (giao diện nhảy, người dùng tưởng sai cài đặt).
+- Lúc đang tải dữ liệu quyết định giao diện (vd. dòng gợi ý token dùng thử ở thẻ đăng nhập Cổng Mentor), chỉ hiện màn chờ; không hiện bản tạm rồi mới đổi (giao diện nhảy, người dùng tưởng sai cài đặt).
+- **Màn đăng nhập là một cổng riêng (anh 18/12/2026, Cổng Mentor):** trang quản trị và Cổng Mentor dùng chung một khuôn thẻ giữa trang (`.mp-login-card`: logo, nhãn "Dành cho …", tiêu đề, ô nhập, nút chính, dòng nhỏ, dòng gợi ý tài khoản/token dùng thử ở cuối), không menu, không khối nào của trang bên trong. Thoát (Đăng xuất, kết thúc ca ở Cổng Mentor) là về thẻ này ngay, không để người dùng ở lại trang cũ. Dòng gợi ý dùng thử đặt dưới nút, chữ nhỏ, sửa được trong admin, để trống là ẩn; giá trị cần gõ (token) bấm vào là điền.
 
 
 ## 22. Thông báo nổi (toast): phân loại, vị trí, thời gian (17/12/2026, anh góp ý "thông báo Mentor không nên chỉ là dải đen bên dưới")

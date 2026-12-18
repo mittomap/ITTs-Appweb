@@ -380,21 +380,21 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(ok && !bad.length, `${vp.width}px Luyện tập, Tiến độ: Điểm mạnh, yếu ở Tiến độ (${rows} dạng) không đè, không tràn, chưa đủ câu không hiện %; Luyện tập thanh lọc sát danh sách (${lt.next}), bấm Nghe thì lọc đúng (${after.nghe}) và trang đứng yên (${after.still}) ${bad.slice(0, 4).join(' | ')}`);
     await p.close();
   }
-  /* Cổng Mentor: màn đăng nhập căn giữa ở mọi cỡ màn (lỗi 16/12/2026: dồn vào cột 260px bên trái), máy chủ treo thì sau 6 giây vẫn hiện ô nhập mã */
+  /* Cổng Mentor: màn đăng nhập căn giữa ở mọi cỡ màn (lỗi 16/12/2026: dồn vào cột 260px bên trái), máy chủ treo thì sau 6 giây vẫn hiện ô nhập token */
   for (const vp of [{ width: 1280, height: 800 }, { width: 1920, height: 1080 }, { width: 390, height: 844 }]) {
     const p = await b.newPage({ viewport: vp }); await p.route(/script\.google\.com/, () => {});
     await p.goto(ORIGIN + 'mentor.html'); await p.waitForTimeout(1200);
     const box = await p.evaluate(() => { const c = document.querySelector('.mp-login-card'); if (!c) return null; const r = c.getBoundingClientRect(); return { l: r.left, r: innerWidth - r.right }; });
     check(box && Math.abs(box.l - box.r) < 4, `${vp.width}px Cổng Mentor: khung đăng nhập căn giữa (${box ? Math.round(box.l) + '/' + Math.round(box.r) : 'không thấy'})`);
     await p.waitForTimeout(5600);
-    check(await p.locator('#mp-code').count() === 1, `${vp.width}px Cổng Mentor: máy chủ chậm vẫn hiện ô nhập mã sau 6 giây`);
+    check(await p.locator('#mp-code').count() === 1, `${vp.width}px Cổng Mentor: máy chủ chậm vẫn hiện ô nhập token sau 6 giây`);
     await p.close();
   }
   /* Cổng Mentor › Điều hành buổi: khung video theo người dùng khi cuộn (anh nhắc 17/12/2026, lần đổi 16/12 làm mất).
      Cuộn khỏi khung video thì video nổi ở góc dưới phải, vẫn trong màn hình; bấm vào thì cuộn về khung và hết nổi. */
   for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     const p = await b.newPage({ viewport: vp }); await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' }));
-    await p.goto(ORIGIN + 'mentor.html'); await p.evaluate(() => { ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); });
+    await p.goto(ORIGIN + 'mentor.html'); await p.evaluate(() => { localStorage.setItem('itts-mp-key', 'mentor-12345'); /* bản demo cũng qua thẻ token: dùng token dùng thử mặc định */ ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); });
     await p.goto(ORIGIN + 'mentor.html#/hang-cho-mentor'); await p.waitForTimeout(1500);
     for (let i = 0; i < 3 && await p.locator('.tour, .tour-pop, .dlg-back').count(); i++) { await p.keyboard.press('Escape'); await p.waitForTimeout(200); }
     const go = p.locator('[data-a="mqgo"]'); if (await go.count()) { await go.first().click(); await p.waitForTimeout(1500); }

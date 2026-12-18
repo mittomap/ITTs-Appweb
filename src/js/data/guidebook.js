@@ -434,13 +434,13 @@
           I('Lượt đã gặp gần đây', 'Các lượt vừa gặp và lượt lỡ. Cộng bù do quản trị làm ở Mentor › Đang trực.', 'mq-turns'),
           I('Tin nhắn hỏi Mentor', 'Gửi ngoài giờ hoặc từ nút Hỏi Mentor câu này trong bài. Trả lời bằng tin nhắn, học viên thấy ở trang Hỏi Mentor.', 'mq-asks')
         ], 'Rớt mạng, F5, đổi máy: học viên giữ chỗ và thời gian còn lại; Mentor rớt quá 3 phút thì học viên về đầu hàng chờ. Có học viên vào hàng hay vào phòng, trang báo bằng tiếng, thông báo trình duyệt và nháy tiêu đề tab. Giờ trực, phòng, thời gian mỗi lượt do quản trị sửa ở Mentor › Khung giờ & phòng.', ''),
-      P(Q, 'Học viên và kỳ thi', 'mentor-phan-ca', 'Tài khoản Mentor: mã vào Cổng Mentor',
-        'Khi có Mentor mới hoặc Mentor quên mã. Mentor làm việc ở Cổng Mentor (mentor.html), không vào trang quản trị.', [
-          I('Link Cổng Mentor', 'Chép link gửi Mentor. Mentor đăng nhập bằng mã riêng, chỉ thấy Tổng quan, Điều hành buổi, Học viên đã gặp, Báo sự cố; không thấy mật khẩu, Zoom hay cài đặt.', 'mt-link'),
+      P(Q, 'Học viên và kỳ thi', 'mentor-phan-ca', 'Tài khoản Mentor: token vào Cổng Mentor',
+        'Khi có Mentor mới hoặc Mentor quên token. Mentor làm việc ở Cổng Mentor (mentor.html), không vào trang quản trị.', [
+          I('Link Cổng Mentor', 'Chép link gửi Mentor. Mentor đăng nhập bằng token riêng, chỉ thấy Tổng quan, Điều hành buổi, Học viên đã gặp, Báo sự cố; không thấy mật khẩu, Zoom hay cài đặt.', 'mt-link'),
           I('Danh sách Mentor', 'Mỗi thẻ một Mentor: tên hiển thị (học viên thấy tên này). Tạm khóa khi Mentor nghỉ; Mentor bị Mời ra và khóa ở thẻ Đang trực cũng hiện Tạm khóa, bật Đang dùng để mở lại.', 'mt-list'),
-          I('Tạo mã đăng nhập', 'Bấm Tạo mã, app lưu và hiện mã kèm link để chép gửi Mentor. Máy chủ chỉ giữ bản mã hóa: quên mã thì tạo mã mới, mã cũ hết dùng ngay.', 'mt-code'),
-          I('Vào phòng không cần mã', 'Bật Không cần mã ở thẻ Mentor rồi Lưu: màn đăng nhập Cổng Mentor hiện nút tên Mentor đó, bấm là vào phòng còn trống theo thứ tự. Hết phòng thì nút mờ kèm lời báo, có phòng trống tự sáng lại. Ai có link cổng cũng bấm được, nên chỉ bật khi cần.', 'mt-open')
-        ], 'Không cần phân ca: Mentor có mã, đến giờ bấm Vào trực là được xếp phòng trống. Cần nhập mật khẩu quản trị Mentor ở thẻ Đang trực trước thì danh sách mới lưu lên máy chủ.', '#/mentor-phan-ca'),
+          I('Tạo token đăng nhập', 'Bấm Tạo token, app lưu và hiện token kèm link để chép gửi Mentor. Máy chủ chỉ giữ bản mã hóa: quên token thì tạo token mới, token cũ hết dùng ngay. Kết thúc ca là cổng tự đăng xuất, ca sau nhập lại token.', 'mt-code'),
+          I('Token dùng thử', 'Ô Token dùng thử (mặc định mentor-12345) hiện ở dòng gợi ý dưới khung đăng nhập Cổng Mentor, vào cổng với tên Mentor chọn bên cạnh. Ai có link cổng cũng vào được, nên xóa token rồi Lưu khi chạy thật.', 'mt-demo')
+        ], 'Không cần phân ca: Mentor có token, đến giờ bấm Vào trực là được xếp phòng trống. Cần nhập mật khẩu quản trị Mentor ở thẻ Đang trực trước thì danh sách mới lưu lên máy chủ.', '#/mentor-phan-ca'),
       P(Q, 'Học viên và kỳ thi', 'su-co-mentor', 'Xử lý sự cố Mentor báo',
         'Khi menu Sự cố Mentor báo (nhóm Việc cần xử lý) có số đỏ.', [
           I('Sự cố chưa xử lý', 'Mentor báo phòng gọi video lỗi, mạng, học viên, hàng chờ ở Cổng Mentor. Xử lý xong bấm Đã xử lý; sự cố đã xử lý gập ở cuối trang.', 'mt-issues')
