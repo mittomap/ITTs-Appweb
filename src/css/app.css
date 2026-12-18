@@ -3341,3 +3341,5 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
   .ve-seg{order:var(--o,2)}.ve .cm-foot{order:99}
   .vf-track{display:block;height:10px}.vf-bar{height:10px;font-size:0;padding:0;border-radius:5px}.vf-save{display:none}.vf-axr{display:none}.vf-row.fast .vf-bar{background:var(--red)}
 }
+/* Thẻ vào trang Tiến độ ở Hồ sơ: chỉ trên điện thoại (máy tính đã có mục Tiến độ ở thanh bên; anh chốt 18/12/2026) */
+@media (min-width:760px){.gb-pcard.pf-prog{display:none}}

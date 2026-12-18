@@ -643,6 +643,9 @@
     sideMine: 'Tiếp tục học', sideMineC: 'Khóa đang học', grpMine: 'Khóa đang học', /* thanh bên; nhãn nhóm đề ở Luyện tập, Thi thử */
     topVstep: 'Câu hỏi VSTEP', /* nhãn nhỏ trên khối Luyện nhanh khi học viên đang xem kỳ thi khác */
     durHead: '{buoi} buổi · {gio} giờ · {tuan} tuần', durSub: 'Mỗi buổi {moiBuoi}, {soBuoi} buổi/tuần.', /* trang khóa › Thời lượng (khóa có số phút và số buổi/tuần theo chính sách sale): {buoi} số buổi, {gio} tổng giờ, {tuan} số tuần, {moiBuoi} thời lượng một buổi, {soBuoi} số buổi mỗi tuần */
+    heroNoteFixed: 'Mỗi buổi {thoiluong} theo khóa; phần học trên app khoảng {tuhoc}, từng phần ngắn đi lần lượt.', /* khóa tính cố định thời lượng buổi (vd 2 giờ theo chính sách sale): tách rõ buổi của khóa với phần học trên app (anh chốt 18/12/2026: "Buổi" = buổi của khóa; số phút trên app luôn ghi kèm "học trên app") */
+    profProgT: 'Tiến độ', profProgS: 'Kết quả, thời gian học, kỹ năng còn yếu', /* thẻ vào trang Tiến độ ở Hồ sơ (chỉ hiện trên điện thoại: thanh dưới không có mục Tiến độ; anh chốt 18/12/2026) */
+    appPart: 'trên app', /* nhãn đi kèm số phút phần học trên app của một buổi, ở khóa tính cố định thời lượng buổi (Lộ trình, danh sách buổi trong bài học) */
     heroNote: 'Mỗi buổi {thoiluong}, từng phần ngắn đi lần lượt.', /* {thoiluong}: thời lượng một buổi của khóa đang học ("2 giờ" nếu khóa ghi cố định, không thì "khoảng N phút"); {phut}: số phút */
     lessonLoading: 'Đang mở bài học…',
     lessonLoadFail: 'Chưa tải được bài học. Kiểm tra mạng rồi thử lại.',

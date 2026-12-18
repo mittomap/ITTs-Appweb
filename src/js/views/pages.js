@@ -103,7 +103,7 @@
       return `
       <section class="hero bd-hero">
         <div><div class="eyebrow">${greet()}, ${esc(name)}</div>${A.titles ? A.titles.chip() : ''}<h2>${esc((A.UI_TEXT || {}).heroTitle || 'Hôm nay học gì? Bấm vào là đi')}</h2>
-          <p>${H.mine ? esc(((A.UI_TEXT || {}).heroNote || '').replace('{thoiluong}', A.sesLen ? A.sesLen(mc) : 'khoảng 45 phút').replace('{phut}', A.sesMins ? A.sesMins(mc) : 45)) + ' ' : ''}${esc(H.note)}${days != null && days >= 0 && H.mine ? esc(A.uiTx('heroDays', { n: days })) : ''}.</p>
+          <p>${H.mine ? esc((((mc && +(A.findCourse(mc) || {}).mins && (A.UI_TEXT || {}).heroNoteFixed) || (A.UI_TEXT || {}).heroNote || '').replace('{tuhoc}', (A.lessonMins ? A.lessonMins(mc) : 45) + ' phút')).replace('{thoiluong}', A.sesLen ? A.sesLen(mc) : 'khoảng 45 phút').replace('{phut}', A.sesMins ? A.sesMins(mc) : 45)) + ' ' : ''}${esc(H.note)}${days != null && days >= 0 && H.mine ? esc(A.uiTx('heroDays', { n: days })) : ''}.</p>
           <div class="acts"><a class="btn b-r" data-tour-at="resume" href="${H.href}">${esc(H.btn)} →</a><a class="btn b-o" href="#/luyen-tap">Luyện tập</a></div></div>
         <div class="bd-stage" data-tour-at="buddy"><div class="bd-stage-top">${cam('hi', 112)}<p class="bd-bub">${A.buddyName()}: ${A.line('hi', new Date().getDate())}</p></div>${A.buddyChips('stage')}<a class="b-link bd-more" href="#/ho-so/ban-dong-hanh">Xem phong cách từng bé ›</a></div>
       </section>
@@ -577,6 +577,7 @@
     html() {
       const p = store.get().profile;
       return `<section class="card pad row" style="justify-content:flex-start;gap:18px"><span class="avatar">${esc((p.name || 'B').trim().charAt(0).toUpperCase())}</span><div><h2 style="font-size:22px">${esc(p.name || 'Học viên The Tutors')}</h2><p class="muted">Mục tiêu ${esc(((A.findCourse(A.myCourse()) || {}).exam || '') + ' ')}${esc(p.target)} · ${store.get().xp} XP</p>${A.titles ? A.titles.chip() : ''}</div></section>
+      <a class="card pad row gb-pcard pf-prog" href="#/tien-do">${A.icon.chart ? A.icon.chart(22) : ''}<span><b>${esc(A.uiTx('profProgT', {}) || 'Tiến độ')}</b><small class="muted">${esc(A.uiTx('profProgS', {}) || 'Kết quả, thời gian học, kỹ năng còn yếu')}</small></span>${A.icon.next(18)}</a>
       ${A.titles ? A.titles.profileCard() : ''}
       <a class="card pad row gb-pcard" href="#/so-tay">${A.icon.guide(22)}<span><b>Sổ tay hướng dẫn</b><small class="muted">Ảnh chụp từng màn hình của app, đánh số chỗ cần biết</small></span>${A.icon.next(18)}</a>
       ${A.accountTable()}${A.orderHistory ? A.orderHistory() : ''}

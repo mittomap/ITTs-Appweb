@@ -980,3 +980,4 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Hộp thoại chung (`dialog.js`) đặt focus không cuộn: popup Mua thêm trên điện thoại mở ra thấy tiêu đề, nút đóng, tab.
 - Tải bài lỗi: nút Thử lại một lần là tải lại (`sessionsload.js` chỉ đặt cờ lỗi khi có người đang chờ).
 - Thi thử: "nhờ Mentor chấm" thay "gửi cho Tutor chấm".
+- 18/12/2026 (anh trả lời audit): Hồ sơ trên điện thoại có thẻ vào trang Tiến độ ngay dưới khối tên (`UI_TEXT.profProgT/profProgS`, ẩn ở màn ≥ 760px vì thanh bên đã có). Khóa tính 2 giờ/buổi: số phút bài trên app ghi kèm "trên app" (`UI_TEXT.appPart`), Trang chủ dùng `UI_TEXT.heroNoteFixed` (docs/10 mục 32).

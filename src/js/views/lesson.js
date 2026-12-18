@@ -31,7 +31,7 @@
     if (L.part == null) L.part = 0;
     L.self = L.self || {};
     const NP = S.parts.length;
-    const CID = A.courseOfSession(sid) || A.MAIN_COURSE, SS = A.sessionsOf(CID), UP = A.upcomingOf(CID), CNAME = A.courseName(A.findCourse(CID)) || 'khóa học';
+    const CID = A.courseOfSession(sid) || A.MAIN_COURSE, fixedC = !!+((A.findCourse(CID) || {}).mins), SS = A.sessionsOf(CID), UP = A.upcomingOf(CID), CNAME = A.courseName(A.findCourse(CID)) || 'khóa học';
     if (part0 != null && part0 >= 0) L.part = Math.min(NP, part0); /* mở thẳng một phần từ URL; phần đang khóa sẽ lùi về phần mở gần nhất khi vẽ */
     /* Buổi chưa có phần, hoặc phần chưa có hoạt động (đang soạn): hiện trang chờ thay vì lỗi */
     if (!NP || (L.part < NP && !((S.parts[L.part] || {}).pages || []).length)) {
@@ -100,7 +100,7 @@
         return `<div class="ses${exp ? ' open' : ''}${s.id === sid ? ' here' : ''}">
           <button class="ses-h st-${state}" data-ses="${s.id}" aria-expanded="${exp}" ${open ? '' : 'aria-disabled="true"'}>
             <span class="pring ${state}" style="--p:${open ? pct : 0}"><span>${!open ? icon.lock(14) : state === 'passed' ? icon.check(16) : pct + '%'}</span></span>
-            <span class="l-tx"><span class="k">Buổi ${s.no}${s.id === sid ? ' <em class="now-pill">Đang học</em>' : ''}</span><span class="t">${esc(s.title)}</span><span class="m">${s.parts.length} phần · ${total} hoạt động · ${s.mins} phút</span></span>
+            <span class="l-tx"><span class="k">Buổi ${s.no}${s.id === sid ? ' <em class="now-pill">Đang học</em>' : ''}</span><span class="t">${esc(s.title)}</span><span class="m">${s.parts.length} phần · ${total} hoạt động · ${s.mins} phút${fixedC ? ' ' + esc((A.UI_TEXT || {}).appPart || 'trên app') : ''}</span></span>
             <span class="chev">${open ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' : ''}</span></button>
           ${exp ? `<div class="parts">${s.parts.map((_, pi) => partRow(s, si, pi)).join('')}
             ${s.id === sid ? `<button class="l-item st-${L.done ? 'passed' : selfOpen ? 'new' : 'locked'}" data-part="${NP}" aria-current="${L.part === NP ? 'page' : 'false'}" ${selfOpen ? '' : 'aria-disabled="true"'}><span class="dot">${!selfOpen ? icon.lock(14) : L.done ? icon.check(16) : icon.pen(14)}</span><span class="l-tx"><span class="t"><b>Tự đánh giá</b> · cuối buổi</span><span class="m">${!selfOpen ? icon.bulb(12) + ' ' + esc(A.skipText('skipBadge', { prev: 'phần ' + NP })) : L.done ? 'Đã hoàn thành' : 'Sẵn sàng'}</span></span></button>` : ''}</div>` : ''}

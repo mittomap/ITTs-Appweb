@@ -361,3 +361,9 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 
 
 - **Bổ sung (17/12/2026 chiều):** khi bày nhiều con đường tới cùng một đầu ra, mỗi đường phải nói *khác nhau ở đâu* bằng cùng một kiểu dòng (Cách học: có học nền không, tự học, thi thử, chấm bài; số tuần; giá), đặt cùng chỗ trong mọi thẻ; không mời đường đi qua khóa thấp hơn chỗ học viên đã tới, không mời Trọn bộ khi phần còn lại chỉ một khóa.
+
+## 32. "Buổi" là buổi của khóa; số phút trên app luôn ghi "trên app" (18/12/2026, anh hỏi phương án tốt nhất khi "Mỗi buổi 2 giờ" nằm cạnh "55 phút")
+- "Buổi N" giữ nguyên là buổi thứ N của khóa (khớp số buổi trong chính sách sale, vd B1 27 buổi), không đổi tên, không đổi URL.
+- Khóa tính cố định thời lượng buổi (trường `mins` của khóa, vd 2 giờ): chỗ nào ghi số phút của bài trên app thì kèm nhãn `UI_TEXT.appPart` ("trên app"): danh sách buổi trong bài học, việc "Học Buổi N" ở Lộ trình. Trang chủ dùng `UI_TEXT.heroNoteFixed` ("Mỗi buổi 2 giờ theo khóa; phần học trên app khoảng 55 phút..."). Thẻ buổi ở trang khóa không ghi số phút (mục 19, `fixedMins`).
+- Khóa tự học (không có `mins`, vd APTIS): số phút là thời lượng cả buổi, không cần nhãn.
+- Web giới thiệu không dùng khẩu hiệu "mỗi ngày một buổi" (VSTEP học 3 buổi/tuần theo chính sách); nói "học đều theo lộ trình".
