@@ -1080,7 +1080,7 @@
     const wait = d.list.filter((e) => e.status === 'wait').sort((a, b) => a.at - b.at);
     /* Mic, camera, thông báo: dùng chung thành phần với trang học viên (A.mq.devBox trong mentorq.js), cùng kiểu dáng và trạng thái */
     const devLine = `<div class="mqc-dev">${A.mq.devBox({ tour: 'mqh-dev', need: 'dNeedM', act: (k) => (k === 'noti' ? 'data-a="mqnoti"' : 'data-a="mqdev"') })}</div>`;
-    const roomRow = (y) => { const Ly = A.mq.liveBy(y.id), xy = d.list.find((e) => e.room === y.id && ['in', 'call'].includes(e.status)); return `<li class="${Ly ? 'on' : ''}"><span class="mqc-dot" aria-hidden="true"></span><span class="mqc-rn"><b>${esc(A.mq.roomLabel(y))}</b><small>${Ly ? esc(Ly.by) + (Ly.mine ? ' (bạn)' : '') + (xy ? ' · ' + esc(xy.name) + (xy.status === 'in' ? ' trong phòng' : ' đang được gọi') : Ly.pause ? ' · đang giải lao' : ' · chưa có học viên') : 'Chưa có Mentor'}</small></span>${!PORTAL && Ly && !Ly.mine ? `<button class="qtr-btn ghost sm" data-a="mqforceoff" data-room="${esc(y.id)}" data-by="${esc(Ly.by)}">Kết thúc phòng</button>` : ''}</li>`; };
+    const roomRow = (y) => { const Ly = A.mq.liveBy(y.id), xy = d.list.find((e) => e.room === y.id && ['in', 'call'].includes(e.status)); return `<li class="${Ly ? 'on' : ''}"><span class="mqc-dot" aria-hidden="true"></span><span class="mqc-rn"><b>${esc(A.mq.roomLabel(y))}</b><small>${Ly ? esc(Ly.by) + (Ly.mine ? ' (bạn)' : '') + (xy ? ' · ' + esc(xy.name) + (xy.status === 'in' ? ' trong phòng' : ' đang được gọi') : Ly.pause ? ' · đang giải lao' : ' · chưa có học viên') : 'Chưa có Mentor'}</small></span>${!PORTAL && Ly && !Ly.mine ? `<button class="qtr-btn ghost sm danger" data-a="mqkick" data-room="${esc(y.id)}" data-by="${esc(Ly.by)}">Mời ra và khóa</button>` : ''}</li>`; };
     const roomsList = `<ul class="mqc-rooms" data-tour-at="mqh-rooms">${R.map(roomRow).join('')}</ul>`;
     if (!mineR) {
       A.mq.zkSet('', []);
@@ -1234,8 +1234,8 @@
     const todayRow = (e, live) => { const lf = live && mqCurId === e.id && mqCurSt === 'left'; return `<li><button class="mqs-trow${live ? ' live' : ''}${lf ? ' left' : ''}${sx && sx.id === e.id ? ' on' : ''}" data-a="mqsel" data-id="${live ? '' : esc(e.id)}"${sx && sx.id === e.id ? ' aria-current="true"' : ''}><span class="mp-av sm${lf ? ' off' : live ? ' live' : ''}" aria-hidden="true">${esc(mpInit(e.name))}</span><span class="mqs-tx"><b>${esc(e.name)}</b><small>${live ? mqStLabel(e, 'Đang gọi') : mqTime(e.endAt || e.at) + (e.status === 'skip' ? ' · ' + esc(A.mq.skipTx(e).toLowerCase()) : (() => { const u = e.used != null ? +e.used : e.inAt && e.endAt ? e.endAt - e.inAt : 0; return u > 0 ? ' · gặp ' + mqClock(u) : ''; })()) /* lượt đã gặp: ghi thời lượng gặp để phân biệt với lượt bỏ (anh hỏi 17/12/2026) */}${live || e.status === 'skip' ? '' : e.noteAt ? (e.hw ? ' · <span class="mqs-ok">đã ghi chú, giao bài</span>' : ' · <span class="mqs-ok">đã ghi chú</span>') : ' · <span class="mqs-todo">chưa ghi chú</span>'}${e.rate ? ' · <span class="mqs-star">' + mqStars(e.rate) + '</span>' : ''}</small><i class="mqs-tq">${A.mq.qHTML(e.text, 90)}</i></span><span class="mqs-tgo" aria-hidden="true">${A.icon && A.icon.next ? A.icon.next(16) : ''}</span></button></li>`; };
     const tHint = today.length && !mqTHint0; /* đọc một lần khi mở trang: bấm xong vẫn giữ dòng gợi ý tới lần mở sau, để danh sách không xê dịch */
     const todayList = today.length ? `${tHint ? `<p class="mqs-thint"><span class="mqs-thint-i" aria-hidden="true">${A.icon && A.icon.next ? A.icon.next(16) : ''}</span>Bấm một lượt để xem lại hồ sơ và ghi chú</p>` : ''}<ul class="mqs-today">${today.map((e) => todayRow(e)).join('')}</ul>` : '<p class="qtr-mute">Chưa có lượt nào hôm nay. Học viên bạn gặp sẽ hiện ở đây để mở lại ghi chú, giao bài.</p>';
-    /* Phòng khác: dòng nhỏ trong dải Hàng chờ (anh bỏ thẻ Các phòng 16/12/2026); admin vẫn có nút Kết thúc phòng ngay trên dòng */
-    const oRoom = (y) => { const Ly = A.mq.liveBy(y.id), xy = d.list.find((e) => e.room === y.id && ['in', 'call'].includes(e.status)); return `<li class="${Ly ? 'on' : ''}"><span class="mqc-dot" aria-hidden="true"></span><span><b>${esc(A.mq.roomLabel(y))}:</b> ${Ly ? esc(Ly.by) + ' đang trực' + (xy ? ' · ' + esc(xy.name) + (xy.status === 'in' ? ' trong phòng' : ' đang được gọi') : Ly.pause ? ' · giải lao' : '') : 'chưa có Mentor'}</span>${!PORTAL && Ly && !Ly.mine ? `<button class="qtr-btn ghost sm" data-a="mqforceoff" data-room="${esc(y.id)}" data-by="${esc(Ly.by)}">Kết thúc phòng</button>` : ''}</li>`; };
+    /* Phòng khác: dòng nhỏ trong dải Hàng chờ (anh bỏ thẻ Các phòng 16/12/2026); admin có nút Mời ra và khóa ngay trên dòng (anh 18/12/2026: quản trị kết thúc ca của Mentor nghĩa là chặn luôn, gộp nút Kết thúc phòng vào Mời ra và khóa) */
+    const oRoom = (y) => { const Ly = A.mq.liveBy(y.id), xy = d.list.find((e) => e.room === y.id && ['in', 'call'].includes(e.status)); return `<li class="${Ly ? 'on' : ''}"><span class="mqc-dot" aria-hidden="true"></span><span><b>${esc(A.mq.roomLabel(y))}:</b> ${Ly ? esc(Ly.by) + ' đang trực' + (xy ? ' · ' + esc(xy.name) + (xy.status === 'in' ? ' trong phòng' : ' đang được gọi') : Ly.pause ? ' · giải lao' : '') : 'chưa có Mentor'}</span>${!PORTAL && Ly && !Ly.mine ? `<button class="qtr-btn ghost sm danger" data-a="mqkick" data-room="${esc(y.id)}" data-by="${esc(Ly.by)}">Mời ra và khóa</button>` : ''}</li>`; };
     const others = R.filter((y) => y.id !== r.id), oRooms = others.length ? `<ul class="mqs-orooms" data-tour-at="mqh-rooms">${others.map(oRoom).join('')}</ul>` : '';
     /* Hàng chờ thành dải gọn neo ngay trên video (anh chốt 16/12/2026): số người chờ, vài ảnh tròn đầu hàng, người kế tiếp, dòng nhỏ phòng khác;
        bấm Xem hết để mở đủ danh sách ngay trong dải. Sidebar và vùng dưới video chỉ dành cho học viên đang chăm sóc */
@@ -2178,7 +2178,7 @@
 
     if (a === 'mqkick') {
       const room = b.dataset.room, by = b.dataset.by || 'Mentor', rr = A.mq.rooms().find((x) => x.id === room);
-      A.dialog({ title: 'Mời ' + esc(by) + ' ra và khóa tài khoản?', html: `<p class="qtr-mute">${esc(by)} rời ${esc(rr ? A.mq.roomLabel(rr) : room)} ngay và không vào trực lại được. Học viên đang gặp về lại đầu hàng chờ, giữ nguyên thời gian còn lại.</p><p class="qtr-mute">Mở lại sau: thẻ Tài khoản, bật Đang dùng cho ${esc(by)}. Nghi lộ mã thì tạo mã mới.</p>`, ok: 'Mời ra và khóa', cancel: 'Thôi', cls: 'dlg-sm' }).then((ok) => {
+      A.dialog({ title: 'Mời ' + esc(by) + ' ra và khóa tài khoản?', html: `<p class="qtr-mute">${esc(by)} rời ${esc(rr ? A.mq.roomLabel(rr) : room)} ngay và không vào trực lại được. Học viên đang gặp về lại đầu hàng chờ, giữ nguyên thời gian còn lại.</p><p class="qtr-mute">Token của ${esc(by)} hết vào được ngay, Cổng Mentor của người này tự đăng xuất. Nếu người này đang vào bằng token dùng thử thì token dùng thử cũng bị tắt. Mở lại sau: thẻ Tài khoản, bật Đang dùng cho ${esc(by)}; nghi lộ token thì tạo token mới.</p>`, ok: 'Mời ra và khóa', cancel: 'Thôi', cls: 'dlg-sm' }).then((ok) => {
         if (!ok) return;
         A.mq.kick(room).then((res) => {
           if (!res || res.ok === false) { A.toast((res && res.error) || 'Chưa gửi được lên máy chủ, thử lại', 'err'); return; }
@@ -2189,13 +2189,6 @@
           if (!res.demo && !res.locked) mqKicked = null;
           A.toast(res.demo || res.locked ? 'Đã mời ' + by + ' ra và khóa tài khoản' : res.byKey ? 'Đã đóng phòng. Người này vào bằng mật khẩu quản trị (MENTOR_KEY) nên không khóa được; muốn chặn thì đổi MENTOR_KEY ở máy chủ' : 'Đã đóng phòng. ' + by + ' không có trong danh sách Tài khoản nên chưa khóa được'); rerender();
         });
-      });
-      return;
-    }
-    if (a === 'mqforceoff') {
-      const room = b.dataset.room, rr = A.mq.rooms().find((x) => x.id === room);
-      A.dialog({ title: 'Kết thúc phòng?', html: `<p class="qtr-mute">${esc(b.dataset.by || 'Mentor')} đang trực ${esc(rr ? A.mq.roomLabel(rr) : room)}. Kết thúc phòng thì ca của Mentor này dừng, học viên đang trong phòng về lại đầu hàng chờ và giữ nguyên thời gian còn lại.</p>`, ok: 'Kết thúc phòng', cancel: 'Thôi', cls: 'dlg-sm' }).then((ok) => {
-        if (!ok) return; A.mq.send('live', { room, on: '', force: '1' }).then((res) => { A.toast(res && res.ok ? 'Đã kết thúc ' + (rr ? A.mq.roomLabel(rr) : room) : (res && res.error) || 'Chưa gửi được lên máy chủ', res && res.ok ? 'ok' : 'err'); rerender(); });
       });
       return;
     }

@@ -423,6 +423,8 @@ function mqHandle(p) {
     if (!kv || typeof kv !== 'object') res = { ok: false, error: 'Phòng này không có Mentor trực.' };
     else {
       var T2 = mqTeam(), km = T2.filter(function (m) { return m.id === kv.tid; })[0];
+      /* Anh 18/12/2026: quản trị kết thúc ca của Mentor = chặn luôn. Người bị chặn là tên của token dùng thử thì tắt cả token dùng thử, không để token đó lùi sang tên khác */
+      var dwk = mqDemoWho(); if (km && dwk && dwk.id === km.id) PropertiesService.getScriptProperties().setProperty('MENTOR_DEMO', JSON.stringify({ tok: '', id: mqDemo().id }));
       if (km) { km.on = false; km.k = Date.now(); PropertiesService.getScriptProperties().setProperty('MENTOR_TEAM', JSON.stringify(T2)); }
       delete S.live[kid]; S.list.forEach(function (e) { if (e.room === kid && (e.status === 'call' || e.status === 'in')) mqBack(e, ch); });
       res.kicked = km ? km.name : String(kv.by || ''); res.locked = !!km; res.byKey = kv.tid === 'admin';
