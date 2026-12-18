@@ -3398,3 +3398,17 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .course-card.g-cc .g-cc-h h3{font-size:19px;margin:0}
 @media (max-width:640px){.g-cc-how{display:none}.g-cc .cd-ul li:nth-child(3){display:none}}
 @media (max-width:700px){.g-mods td small{display:block}}
+/* Thẻ khóa khách bản gọn (anh 18/12/2026 "hơi dài"): đầu ra, thời lượng, hợp với ai, link, giá một dòng */
+.course-card.g-cc p.g-cc-links{margin:0;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;color:var(--mute)}
+.g-cc-links a{font-weight:600}
+.g-cc-nb{flex-basis:100%;font-size:13px}
+.g-cc-f{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
+.g-cc-pr{font-size:14px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline}
+.g-cc-pr b{font-size:17px;color:var(--redI)}.g-cc-pr s{color:var(--mute);font-size:13px}
+.g-cc-or{color:var(--mute)}
+@media (max-width:640px){.g-cc-f .btn{flex:1;justify-content:center}}
+.g-cc-f{flex-direction:column;align-items:stretch}.g-cc-pr{justify-content:flex-start}.g-cc-pr b{font-size:16px}.g-cc-f .btn{justify-content:center}
+.g-cc-n{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}.g-cc-n h3{margin:0}
+.g-cc-lv{font-size:13px;font-weight:700}
+.g-cc-pr b{color:var(--ink)}
+.g-cc-links a{color:var(--ink2);text-decoration:none}@media (hover:hover){.g-cc-links a:hover{text-decoration:underline}}
