@@ -452,6 +452,7 @@
     ['mEndSoonX', 'Cổng Mentor: báo trước khi hết giờ trực, khi đã qua giờ nhận lượt cuối · {n}, {time}, {wait} như dòng trên', 'Còn {n} phút hết giờ trực ({time}), đã ngừng nhận lượt mới{wait}.'],
     ['mEndInTurn', 'Cổng Mentor: báo khi đã hết giờ trực mà đang trong lượt với học viên · {time} = giờ hết ca', 'Đã hết giờ trực ({time}). Bạn xong lượt đang dở rồi hẵng kết thúc ca nhé.'],
     ['mEndEmpty0', 'Cổng Mentor: báo khi đã hết giờ trực, không còn ai chờ và đã tắt tự kết thúc (số phút rảnh = 0) · {time} = giờ hết ca', 'Đã hết giờ trực ({time}), không còn ai chờ. Bấm Kết thúc ca để nghỉ.'],
+    ['mKeepDone', 'Cổng Mentor: báo sau khi bấm Vẫn trực', 'Đã giữ ca. 30 phút nữa app mới hỏi lại.'],
     ['mAutoYou', 'Cổng Mentor: chữ thay cho {who} khi đúng Mentor đang xem', 'bạn'],
     ['mEndWait', 'Cổng Mentor: phần "{wait}" trong các báo hết ca · {n} = số học viên đang chờ', ', đang có {n} học viên chờ'],
     ['mEndNow', 'Cổng Mentor: báo khi đã hết giờ trực mà còn người chờ · {time} = giờ hết ca, {n} = số người chờ', 'Đã hết giờ trực ({time}). Còn {n} học viên đang chờ: bạn tiếp nốt, hoặc bấm Kết thúc ca (người còn chờ chuyển sang Mentor khác hoặc sang hỏi qua tin nhắn).'],
