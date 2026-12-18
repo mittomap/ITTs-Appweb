@@ -129,20 +129,21 @@
       const gCard = (x) => {
         const I = (A.COURSE_INFO || {})[x.id] || {}, i = CS.indexOf(x), alt = isFast(x) && A.findCourse(x.altOf), has = A.courseHasLessons(x);
         const lv = I.from && I.to ? `${I.from} → ${I.to}` : x.target || '';
-        const step = alt ? T('gCcFast', 'Đi nhanh thay {khoa}', { khoa: A.courseName(alt) }) : i >= 0 ? T('gCcStep', 'Bước {n} trong lộ trình', { n: i + 1 }) : '';
-        const dur = x.perWeek ? A.uiTx('durHead', { buoi: x.sessions, gio: Math.round(x.sessions * A.sesMins(x) / 60), tuan: Math.ceil(x.sessions / x.perWeek) }) : A.uiTx('mapSelf', { buoi: x.sessions });
-        const can = (I.can || []).slice(0, 3), t1x = has ? A.sessionsOf(x.id)[0] : null;
-        return `<article class="course-card other g-cc"><div class="g-cc-h"><span class="g-cc-th">${A.courseThumb(x, 48)}</span><div><small class="g-cc-k">${esc(step)}${step && lv ? ' · ' : ''}${esc(lv)}</small><h3>${esc(A.courseName(x))}</h3></div></div>
+        const step = alt ? T('gCcFast', 'Bản cấp tốc của {khoa}', { khoa: A.courseName(alt) }) : i >= 0 ? T('gCcStep', 'Bước {n} trong lộ trình', { n: i + 1 }) : '';
+        const dur = x.perWeek ? T('gCcDur', '{buoi} buổi · {tuan} tuần', { buoi: x.sessions, tuan: Math.ceil(x.sessions / x.perWeek) }) : A.uiTx('mapSelf', { buoi: x.sessions }); /* thẻ gọn: bỏ số giờ (ở trang chi tiết) */
+        const t1x = has ? A.sessionsOf(x.id)[0] : null, CP = A.coursePlans(), EP = CP[0] && A.earlyPrice ? A.earlyPrice(CP[0], false) : null;
+        const fit = x.fit || String(I.who || '').split(/(?<=[.;])\s+(?=[A-ZĐÂÊÔƠƯÁÀẢÃẠ])/)[0];
+        /* Giá gọn một dòng: giá các gói Khóa lẻ theo số tháng (Early bird thì gói đầu gạch giá cũ); Trọn bộ ở khối ngay dưới nên không nhắc lại */
+        const price = CP.map((p, j) => `${j ? '<span class="g-cc-or">·</span>' : ''}<span class="nw">${!j && EP != null && EP < +p.price ? `<s>${A.money(+p.price)}</s> ` : ''}<b>${A.money(!j && EP != null ? EP : +p.price)}</b> / ${p.months} ${esc(T('gCcMonth', 'tháng'))}</span>`).join(' ');
+        return `<article class="course-card other g-cc"><div class="g-cc-h"><span class="g-cc-th">${A.courseThumb(x, 44)}</span><div><small class="g-cc-k">${esc(step)}</small><div class="g-cc-n"><h3>${esc(A.courseName(x))}</h3>${lv ? `<span class="tag g-cc-lv">${esc(lv)}</span>` : ''}${has ? '' : `<span class="tag t-gray">${esc(T('gCcSoonTx', 'Bài đang soạn'))}</span>`}</div></div></div>
           <div class="c-info"><div><small>${esc(T('gCmpOut', 'Đầu ra'))}</small><b>${A.escNw(x.out || x.targetName + ' · ' + x.band)}</b></div><div><small>${esc(T('gCmpLen', 'Thời lượng'))}</small><b>${dur.split(' · ').map((d) => `<span class="nw">${esc(d)}</span>`).join(' · ')}</b></div></div>
-          ${I.who ? `<p class="g-cc-who"><b>${esc(T('gCcWho', 'Dành cho'))}:</b> ${esc(String(I.who).split(/(?<=[.;])\s+(?=[A-ZĐÂÊÔƠƯÁÀẢÃẠ])/)[0])}</p>` : ''}
-          ${x.way ? `<p class="g-cc-who g-cc-how"><b>${esc(T('gCcHow', 'Cách học'))}:</b> ${esc(x.way)}</p>` : ''}
-          ${can.length ? `<div><small class="g-cc-k">${esc(T('gCcCan', 'Học xong bạn có thể'))}</small><ul class="cd-ul ok">${can.map((f) => `<li>${icon.check(16)}<span>${esc(f)}</span></li>`).join('')}</ul></div>` : ''}
-          <p class="muted g-cc-note">${has ? `<a href="${A.url.lesson(t1x.id)}">${esc(T('gCcTrial', 'Học thử Buổi 1 miễn phí'))} →</a>` : esc(T('gCcSoonTx', 'Bài học trên app đang được soạn, buổi nào xong sẽ mở ngay.'))}${alt && !path.includes(x.id) ? ' ' + esc(T('gCcNoBundle', 'Khóa này bán riêng, không thuộc Trọn bộ.')) : ''}</p>
-          <div class="price"><div class="pr-l">${A.planPrice(x)}</div><span class="pr-acts"><a class="g-cc-more" href="#/khoa-hoc/${esc(x.id)}">${esc(T('gCcMore', 'Xem chi tiết khóa'))}</a><button class="btn b-r btn-sm" data-checkout="${esc(x.id)}">${icon.cart(15)} ${esc(T('gPlanBtn', 'Chọn gói'))}</button></span></div></article>`;
+          ${fit ? `<p class="g-cc-who"><b>${esc(T('gCcWho', 'Hợp với'))}:</b> ${esc(fit)}</p>` : ''}
+          <p class="g-cc-links">${has ? `<a href="${A.url.lesson(t1x.id)}">${esc(T('gCcTrial', 'Học thử Buổi 1'))}</a><span aria-hidden="true">·</span>` : ''}<a href="#/khoa-hoc/${esc(x.id)}">${esc(T('gCcMore', 'Xem chi tiết khóa'))}</a></p>
+          <div class="g-cc-f"><span class="g-cc-pr">${price}</span><button class="btn b-r btn-sm" data-checkout="${esc(x.id)}">${icon.cart(15)} ${esc(T('gPlanBtn', 'Chọn gói'))}</button></div></article>`;
       };
       const cmp = CS.length ? `<section class="stack" id="g-cmp" aria-labelledby="g-cmp-h"><div class="sec-h"><h2 id="g-cmp-h">${esc(T('gCcTitle', 'Các khóa {kythi}', { kythi: exam }))}</h2><span class="muted" style="font-size:14px">${esc(T('gCcSub', 'Chưa rõ nên học khóa nào?'))} <a href="#/thi-thu">${esc(T('gCcUnsure', 'Làm đề thi thử để biết trình độ'))}</a></span></div>
         <div class="grid g-ccs">${CS.map(gCard).join('')}</div></section>` : '';
-      const fast = FS.length ? `<section class="stack" id="g-fast" aria-labelledby="g-fast-h"><div class="sec-h"><h2 id="g-fast-h">${esc(T('gFastTitle', 'Cần chứng chỉ sớm: khóa cấp tốc'))}</h2><span class="muted" style="font-size:14px">${esc(T('gFastSub', 'Ít buổi hơn, bỏ phần học nền, cần đầu vào cao hơn'))}</span></div>
+      const fast = FS.length ? `<section class="stack" id="g-fast" aria-labelledby="g-fast-h"><div class="sec-h"><h2 id="g-fast-h">${esc(T('gFastTitle', 'Cần chứng chỉ sớm: khóa cấp tốc'))}</h2><span class="muted" style="font-size:14px">${esc(T('gFastSub', 'Ít buổi hơn, bỏ phần học nền, cần đầu vào cao hơn'))}${FS.some((x) => !path.includes(x.id)) ? '. ' + esc(T('gCcNoBundle', 'Bán riêng, không thuộc Trọn bộ')) : ''}</span></div>
         <div class="grid g-ccs">${FS.map(gCard).join('')}</div></section>` : '';
       /* Học trọn lộ trình: các gói Trọn bộ, ghi rõ gồm khóa nào, tổng số buổi, hạn, quà; Trọn bộ so với mua lẻ gói rẻ nhất (so trung thực: mỗi khóa lẻ có hạn riêng),
          Trọn bộ + Mentor so với Trọn bộ. Số tự tính từ giá, không viết tay */
