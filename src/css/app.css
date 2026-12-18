@@ -3412,3 +3412,4 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .g-cc-lv{font-size:13px;font-weight:700}
 .g-cc-pr b{color:var(--ink)}
 .g-cc-links a{color:var(--ink2);text-decoration:none}@media (hover:hover){.g-cc-links a:hover{text-decoration:underline}}
+.g-mod-tr{color:var(--grnI)!important;font-weight:600}
