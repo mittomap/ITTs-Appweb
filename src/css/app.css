@@ -2284,7 +2284,8 @@ html[data-theme=dark][data-bdt=on]{--acT:color-mix(in srgb,var(--ac) 22%,#1E2128
 /* Khách: cột bé có thẻ học thử lớn bên dưới; họa tiết chỉ quanh bé + lời thoại + thanh chọn, mờ hẳn trước thẻ (không thành dải viền quanh thẻ) */
 .bd-hero .gta-side::before{-webkit-mask-image:linear-gradient(90deg,transparent,#000 70px),linear-gradient(180deg,#000 190px,transparent 270px);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 70px),linear-gradient(180deg,#000 190px,transparent 270px);mask-composite:intersect}
 .bd-hero .bd-more{background:var(--card);padding:3px 12px;border-radius:999px}
-@media (max-width:860px){.bd-hero .bd-stage::before,.bd-hero .gta-side::before{inset:-6px -16px -16px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 56px);mask-image:linear-gradient(180deg,transparent,#000 56px)}.bd-hero .gta-side::before{-webkit-mask-image:linear-gradient(180deg,transparent,#000 56px 150px,transparent 220px);mask-image:linear-gradient(180deg,transparent,#000 56px 150px,transparent 220px)}}
+/* Điện thoại: cột bé xếp dọc, kín bóng thoại và thanh chọn; họa tiết chỉ là một cụm quanh hình bé (không thành dải viền quanh bóng thoại, thanh chọn, link) */
+@media (max-width:860px){.bd-hero .bd-stage::before,.bd-hero .gta-side::before{inset:-16px auto auto -16px;width:170px;height:150px;background-size:48px 48px;background-position:4px 10px;-webkit-mask-image:radial-gradient(110px 62px at 66px 74px,#000 45%,transparent 100%);mask-image:radial-gradient(110px 62px at 66px 74px,#000 45%,transparent 100%)}}
 @media (max-width:380px){.bd-row-stage .bd-chip{gap:4px!important;padding:4px!important}.bd-row-stage .bd-chip b{white-space:nowrap;font-size:13px}.bd-row-stage .bd-chip .mascot{width:22px!important;height:22px!important}.bd-hero .acts>.btn{font-size:14.5px}}
 .bd-stage{display:flex;flex-direction:column;align-items:center;gap:10px;width:340px}
 .bd-stage-top{display:flex;align-items:center;gap:10px;width:100%}
