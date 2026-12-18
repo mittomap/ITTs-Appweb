@@ -77,6 +77,12 @@ Trạng thái: **Khớp** (cũ đã đúng Sheet), **Đã sửa 17/12** (cũ →
 6. B1 Cấp tốc: Trọn bộ có gồm không (app hiện: không, Trọn bộ VSTEP 3 khóa); học phí riêng (Sheet: đang đề xuất; app dùng giá Khóa lẻ). Bài trong app chưa soạn (chỉ có lộ trình 12 buổi, trang khóa); "OLMS" ghi đúng chữ Sheet.
 7. VSTEP B2 Cấp tốc (18/12): tab riêng đã có, ghi "đề xuất, chưa chốt"; Course Map, Chi tiết 4 khóa vẫn ghi "đang xây dựng"; học phí đề xuất nội bộ, cam kết học lại chưa chốt. Course Map còn dòng đầu ghi B1 30 buổi, ghi chú ghi B1 Full Mock buổi 25 và 28, "buổi 25–30", tab "Luyện đề cấp tốc": sale cần dọn.
 
+8. B2 Cấp tốc: Mock đầu vào trung bình từ 5.0 nhưng có kỹ năng dưới 4.0 thì nên học khóa nào (Sheet không nói). Sĩ số tối đa của lớp (buổi 14 thi Nói thử 1-1 cho từng người, mỗi lượt khoảng 12 phút).
+
+### Sửa thêm sau khi chuyên gia soát B2 Cấp tốc (18/12)
+
+- Chuyên gia VSTEP đối chiếu tab "B2 cấp tốc" với app: số buổi, ngưỡng, buổi thi thử, 8 bài Viết, 3 lượt Nói, 15 buổi đều khớp từng chữ.
+- Sửa theo góp ý: bỏ dòng "Điểm trung bình 4 kỹ năng từ 6.0" khỏi "Học xong bạn có thể" (nghe như cam kết điểm; mục tiêu, ngưỡng sẵn sàng thi đã nói); "Đã đạt B1" thành "Đã có nền B1 khá … đạt trung bình từ 5.0" (chứng chỉ B1 bắt đầu từ 4.0, tránh người B1 4.0–4.5 tưởng đủ điều kiện), thẻ khóa và web ghi "(đầu vào từ 5.0)"; "Mock Test 49 đầu vào" thành "bài kiểm tra đầu vào Mock Test 49"; thêm "học trực tuyến có giáo viên", "không lấy từ bộ 50 đề", "thi thử trên OLMS" theo Sheet; "Bỏ phần học nền" thành "không học lại nền". Web: câu chia sẻ (`shareDesc`) thêm B2 Cấp tốc.
 
 ### Sửa thêm sau khi chuyên gia soát (17/12 lượt 2)
 
