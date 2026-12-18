@@ -137,13 +137,14 @@
       opts.push('general');
       ctx = opts[Math.floor(Math.random() * opts.length)];
     }
+    if (A.auth && A.auth.guest && !ev) ctx = 'general'; /* khách: chưa có buổi đang dở, chuỗi ngày hay giờ học riêng, chỉ dùng câu chung */
     sessionStorage.setItem('itts-bub-once', JSON.stringify(seen));
     const rec = recent();
     const fill = (t) => t.replace(/\{(\w)\}/g, (m, k) => (vars[k] != null ? vars[k] : ''));
     const fresh = (c) => (bank[c] || []).filter((t) => !rec.includes(fill(t)));
     /* Hết câu mới trong ngữ cảnh này: chuyển sang trang đang mở, giờ trong ngày, câu chung; cùng lắm lấy câu cũ nhất */
     let cands = fresh(ctx);
-    if (!cands.length && !ev) for (const c of [pg, tod(), 'general']) { if (c && fresh(c).length) { ctx = c; cands = fresh(c); break; } }
+    if (!cands.length && !ev) for (const c of A.auth && A.auth.guest ? ['general'] : [pg, tod(), 'general']) { if (c && fresh(c).length) { ctx = c; cands = fresh(c); break; } }
     if (!cands.length) { const pool = bank[ctx] || bank.general; cands = [pool.slice().sort((x, y) => rec.indexOf(fill(x)) - rec.indexOf(fill(y)))[0]]; }
     let text = fill(cands[Math.floor(Math.random() * cands.length)]);
     if (me !== def) text = text.split(def).join(me);

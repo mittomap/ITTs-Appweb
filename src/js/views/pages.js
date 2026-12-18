@@ -80,7 +80,7 @@
   /* Đầu Trang chủ theo từng học viên: khóa đang học có bài trên app (học tiếp), khóa đã mua nhưng bài đang soạn, hay chưa mua khóa nào (học thử buổi đầu khóa chính) */
   A.heroCta = () => {
     const U = (k, v) => String((A.UI_TEXT || {})[k] || '').replace(/\{(\w+)\}/g, (m, x) => (v && v[x] != null ? v[x] : m)).replace(/[.\s]+$/, '');
-    const my = A.myCourse(), c = A.findCourse(my || A.MAIN_COURSE), has = c && A.courseHasLessons(c), ns = has ? nextSession(c.id) : null, kh = c ? A.courseName(c) : '';
+    const gx = store.get().gExam, my = A.myCourse(), c = A.findCourse(my || (A.trialCourse && /^(VSTEP|APTIS)$/.test(gx || '') ? A.trialCourse(gx).id : A.MAIN_COURSE)), /* chưa mua: khóa học thử theo kỳ thi đã chọn lúc là khách */ has = c && A.courseHasLessons(c), ns = has ? nextSession(c.id) : null, kh = c ? A.courseName(c) : '';
     const sesCard = (s, small) => { const st = A.sessionStats(s); return { s, small, pct: Math.round(st.pct * 100), started: st.started }; };
     if (my && A.courseAccess(my) === 'exp') return { note: U('heroExp', { khoa: kh }), href: A.url.course(c.id), btn: U('heroExpBtn'), c, small: U('sideMineC'), soon: 1, side: U('heroExpBtn') };
     if (my && ns) return Object.assign(sesCard(ns, U('sideMine')), { note: U('heroMine', { khoa: kh }), href: A.url.lesson(ns.id), btn: `${A.sessionStats(ns).started ? 'Học tiếp' : 'Bắt đầu'} Buổi ${ns.no}`, c, mine: 1 });
@@ -92,8 +92,53 @@
     return { note: U(trial.length ? 'heroTrialDone' : 'heroNoCourse'), href: '#/khoa-hoc', btn: U('heroPickBtn'), none: 1 };
   };
 
+  /* ---------- Trang chủ của khách (chưa đăng nhập, src/js/auth.js; anh 18/12/2026) ----------
+     Khách chỉ thấy: Bạn thi gì? (VSTEP / APTIS / Chưa rõ), học thử Buổi 1 của khóa hợp kỳ thi (Chưa rõ: làm một đề thi thử để biết bậc),
+     các gói của kỳ thi đó (bấm là sang trang thanh toán, thanh toán thì phải đăng nhập), lối Đăng nhập cho người đã có tài khoản.
+     Chữ sửa ở admin › Chữ trên app (khóa g*, login*). Số bài thử: admin › Cài đặt › Quy tắc học (guestPractice, guestMocks). */
+  const GX = ['VSTEP', 'APTIS'];
+  /* Kỳ thi của khách: đã chọn thì giữ; chưa chọn thì lấy theo link (?ky=aptis, web giới thiệu trang APTIS), không có thì VSTEP (khóa chính)
+     để người lướt thấy ngay nút học thử và giá, không gặp trang trống (người duyệt, chuyên gia 18/12/2026) */
+  A.guestExam = () => {
+    const st = store.get(); let e = st.gExam;
+    if (!(GX.includes(e) || e === '?')) { const q = String(new URLSearchParams(location.search).get('ky') || '').toUpperCase(); e = GX.includes(q) ? q : 'VSTEP'; st.gExam = e; store.save(); }
+    return e;
+  };
+  /* Khóa học thử của kỳ thi: khóa chính (B1) nếu có bài, không thì khóa đầu tiên có bài trong lộ trình */
+  A.trialCourse = (exam) => { const P = (A.pathOf ? A.pathOf(exam) : []).map(A.findCourse).filter((c) => c && A.courseHasLessons(c)); return (exam === 'VSTEP' && A.findCourse(A.MAIN_COURSE)) || P.find((c) => /b1$/.test(c.id)) || P[0] || A.findCourse(A.MAIN_COURSE); };
+  A.views.guestHome = () => ({
+    title: 'Trang chủ', edit: () => '#/chu-giao-dien',
+    html() {
+      const T = (k, d, v) => String((A.UI_TEXT || {})[k] || d).replace(/\{(\w+)\}/g, (m, x) => (v && v[x] != null ? v[x] : m));
+      const ex = A.guestExam(), exam = GX.includes(ex) ? ex : '', c = exam ? A.trialCourse(exam) : null;
+      const t1 = c ? A.sessionsOf(c.id)[0] : null, done = t1 && A.sessionStats(t1).done;
+      const seg = `<div class="sh-seg g-seg" role="radiogroup" aria-label="${esc(T('gExamQ', 'Bạn thi gì?'))}">${GX.concat('?').map((e) => `<button type="button" role="radio" data-gexam="${e}" aria-checked="${ex === e}">${esc(e === '?' ? T('gUnsure', 'Chưa rõ') : e)}</button>`).join('')}</div>`;
+      const hero = !ex ? `<p>${esc(T('gPick', 'Chọn kỳ thi để app gợi ý khóa học thử và các gói phù hợp.'))}</p>`
+        : ex === '?' ? `<p>${esc(T('gUnsureText', 'Chưa rõ trình độ? Làm một đề thi thử để biết bậc của bạn, rồi chọn khóa vừa sức.'))}</p><div class="acts"><a class="btn b-r" href="#/thi-thu">${esc(T('gUnsureBtn', 'Làm đề thi thử'))} →</a><a class="btn b-o" href="#/khoa-hoc">${esc(T('gCoursesBtn', 'Xem các khóa'))}</a></div>`
+        : `<p>${esc(T(done ? 'gHeroDone' : 'gHeroText', done ? 'Bạn đã học thử xong Buổi 1 khóa {khoa}. Chọn gói để học tiếp, tiến độ được giữ lại khi bạn tạo tài khoản.' : 'Học thử miễn phí Buổi 1 khóa {khoa}, không cần tài khoản. Thấy hợp rồi hãy chọn gói.', { khoa: A.courseName(c) }))}</p>
+          <div class="acts">${t1 && !done ? `<a class="btn b-r" data-tour-at="resume" href="${A.url.lesson(t1.id)}">${esc(T('gTrialBtn', 'Học thử Buổi 1'))} →</a>` : ''}<a class="btn ${t1 && !done ? 'b-o' : 'b-r'}" href="#/khoa-hoc">${esc(T('gCoursesBtn', 'Xem các khóa'))}</a></div>`;
+      const P = (A.APP_PLANS || []).filter((p) => p && +p.price >= 0);
+      const plans = exam ? `<section class="stack" aria-labelledby="g-plans-h"><div class="sec-h"><h2 id="g-plans-h">${esc(T('gPlansTitle', 'Các gói {kythi}', { kythi: exam }))}</h2></div>
+        <div class="grid g-2 g-plans">${P.map((p) => { const ep = A.earlyPrice(p, false), pr = ep != null ? ep : +p.price;
+          return `<article class="card pad g-plan"><div class="g-plan-h"><b>${esc(A.planName(p, exam))}${A.coursePlans && A.coursePlans().includes(p) ? ' · ' + esc(A.courseName(c)) : ''}</b>${p.best ? A.bestMark() : ''}</div><p class="muted">${esc(A.priceSub(p, exam))}</p>${p.bundle && A.bundleInc ? A.bundleInc(exam, p) : ''}
+            <div class="g-plan-f"><span class="g-price">${ep != null && ep < +p.price ? `<s>${A.money(+p.price)}</s>` : ''}<b>${A.money(pr)}</b></span><button class="btn ${p.best ? 'b-r' : 'b-o'}" data-checkout="${esc(c.id)}" data-plan="${esc(p.id)}">${icon.cart(16)} ${esc(T('gPlanBtn', 'Chọn gói'))}</button></div></article>`; }).join('')}</div>
+        <p class="muted g-note">${esc(T('gPlansNote', 'Bấm Chọn gói để xem đơn. Đến bước thanh toán, bạn đăng nhập hoặc tạo tài khoản; hạn dùng tính từ ngày mua.'))}</p></section>` : '';
+      const incl = T('gTrialIncl', 'Học thử gồm: Buổi 1 của mỗi khóa, {thithu} đề thi thử, {luyen} bài luyện tập mỗi kỹ năng.', { thithu: Math.max(0, A.rule('guestMocks')), luyen: Math.max(0, A.rule('guestPractice')) });
+      const C = A.CONTACT || {}, zalo = String(C.zalo || '').replace(/\D/g, '');
+      return `${A.earlyBanner()}
+      <section class="hero bd-hero g-hero">
+        <div><div class="eyebrow">${esc(T('gEyebrow', 'Chào bạn'))}</div><h2>${esc(T('gHeroTitle', 'Học thử miễn phí, thấy hợp rồi hãy mua'))}</h2>
+          <div class="g-q"><b>${esc(T('gExamQ', 'Bạn thi gì?'))}</b>${seg}</div>${hero}</div>
+        <div class="bd-stage"><div class="bd-stage-top">${cam('hi', 112)}<p class="bd-bub">${A.buddyName()}: ${esc(T('gBuddy', 'Học thử một buổi với mình nhé, không cần tài khoản đâu!'))}</p></div></div>
+      </section>
+      ${plans}
+      <section class="card pad g-foot"><p>${esc(incl)}</p>${zalo ? `<p><a href="https://zalo.me/${esc(zalo)}" target="_blank" rel="noopener">${esc(T('gAsk', 'Cần hỏi trước? Nhắn tư vấn viên qua Zalo'))}</a></p>` : ''}<p class="muted">${esc(T('gHaveAcc', 'Đã có tài khoản?'))} <button type="button" class="b-link" data-login="">${esc(T('loginBtn', 'Đăng nhập'))}</button>. ${esc(T('gNoAcc', 'Chưa có?'))} <button type="button" class="b-link" data-login="" data-login-tab="signup">${esc(T('gSignupFree', 'Tạo tài khoản miễn phí'))}</button></p></section>`;
+    },
+    onClick(b) { if (b.dataset.gexam) { store.get().gExam = b.dataset.gexam; store.save(); return true; } }
+  });
+
   /* ---------- Trang chủ ---------- */
-  A.views.home = () => ({
+  A.views.home = () => (A.auth && A.auth.guest ? A.views.guestHome() : {
     title: 'Trang chủ', edit: () => '#/chu-giao-dien',
     html() {
       const st = store.get(), name = st.profile.name || 'bạn', goal = A.dailyGoal(st.profile), today = store.todayXP();
@@ -600,7 +645,7 @@
         <div class="stack" style="gap:6px"><b style="font-size:14px">Chế độ màu</b><div class="seg" role="group" aria-label="Chế độ màu">${[['light', 'Sáng'], ['dark', 'Tối'], ['system', 'Theo máy']].map((t) => `<button data-theme="${t[0]}" aria-pressed="${p.theme === t[0]}">${t[1]}</button>`).join('')}</div></div>
         <div class="stack" style="gap:6px"><b style="font-size:14px">Màu nhấn</b><div class="seg" role="group" aria-label="Màu nhấn">${[['buddy', 'Theo bé đồng hành'], ['brand', 'Đỏ The Tutors']].map((t) => `<button data-bdtheme="${t[0]}" aria-pressed="${(p.bdTheme || 'buddy') === t[0]}">${t[1]}</button>`).join('')}</div><p class="muted" style="font-size:13px">Theo bé: nút chính, mục đang chọn và khung chào đổi sang màu của ${A.buddyName()}. Màu báo đúng/sai không đổi.</p></div></section>
       ${A.demo && A.demo.on() ? `<section class="card pad row"><div><b>Dữ liệu mẫu</b><p class="muted" style="font-size:14px">Bản demo có sẵn tiến độ, câu sai, kết quả, đơn mua để xem đủ cách app vận hành. Dữ liệu tự làm mới mỗi ngày; những gì bạn tự làm hôm nay sẽ được thay bằng bộ mẫu vào ngày mai.</p></div><button class="btn b-o" data-act="reset">Làm mới ngay</button></section>`
-        : `<section class="card pad row"><div><b>Xóa tiến độ trên máy này</b><p class="muted" style="font-size:14px">Tiến độ được lưu trong trình duyệt này. Xóa sẽ không khôi phục được.</p></div><button class="btn b-o" data-act="reset">Xóa tiến độ</button></section>`}${A.SHOW_ADMIN_LINK ? `<a class="pf-adm" href="admin.html">${A.icon.gear(18)} Trang quản trị</a>` : ''}`;
+        : `<section class="card pad row"><div><b>Xóa tiến độ trên máy này</b><p class="muted" style="font-size:14px">Tiến độ được lưu trong trình duyệt này. Xóa sẽ không khôi phục được.</p></div><button class="btn b-o" data-act="reset">Xóa tiến độ</button></section>`}${A.auth && A.auth.user() ? (() => { const u = A.auth.user(), T = A.UI_TEXT || {}; return `<section class="card pad row pf-acct"><div><b>${esc(T.acctTitle || 'Tài khoản đang đăng nhập')}</b><p class="muted" style="font-size:14px">${esc(u.phone ? u.name + ' · ' + u.phone : u.id + (u.id === 'admin' ? ' · quản trị' : ' · học viên mẫu'))}</p></div><button class="btn b-o" data-logout>${esc(T.logoutBtn || 'Đăng xuất')}</button></section>`; })() : ''}${A.SHOW_ADMIN_LINK ? `<a class="pf-adm" href="admin.html">${A.icon.gear(18)} Trang quản trị</a>` : ''}`;
     },
     onClick(b) {
       const p = store.get().profile;

@@ -15,7 +15,7 @@
     ownExamsOnly: true, /* Luyện tập, Thi thử chỉ hiện kỳ thi của khóa học viên đã mua (mua mỗi VSTEP thì không thấy hàng chọn VSTEP/APTIS). Chưa mua khóa nào thì thấy mọi kỳ thi */
     /* Tên học viên mẫu (anh 17/12/2026: "random theo mỗi máy"): mỗi trình duyệt bốc ngẫu nhiên một tên trong danh sách và giữ cố định trên máy đó (src/js/demo.js A.demoWho), để thử hàng chờ Mentor từ nhiều máy thấy nhiều học viên khác nhau. Bỏ khi chạy thật: docs/04 */
     demoNames: 'Nguyễn Minh Anh, Trần Gia Huy, Lê Thảo Vy, Phạm Quốc Bảo, Võ Ngọc Hân, Đặng Khánh Linh, Hoàng Đức Minh, Bùi Thu Trang, Ngô Tuấn Kiệt, Đỗ Bảo Ngọc, Huỳnh Anh Thư, Phan Nhật Nam',
-    demoAccount: true, /* bản demo: người dùng có sẵn dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày (src/js/demo.js). Tắt khi chạy thật */
+    demoAccount: true, /* dữ liệu mẫu đầy đủ, tự làm mới mỗi ngày (src/js/demo.js), CHỈ cho tài khoản demo / admin (từ 18/12/2026, auth.js); khách và tài khoản mới không bao giờ thấy. Tắt khi chạy thật */
     xp: { right: 10, combo: 5, session: 20, practiceQ: 5, practiceSubmit: 20, drillWrong: 1, drillBonus: 10, mockQ: 3, mockDone: 40 },
     /* Nhà tiên tri (thẻ Việc hôm nay ở Trang chủ): trọng số từng yếu tố khi tính tỷ lệ đậu, số bài có chấm điểm tối thiểu, các mốc đổi câu thoại */
     /* Mốc mở khóa chỉ là gợi ý: học viên mở trước được bất kỳ buổi/phần nào. Lời nhắc khi mở trước: {s} = buổi/phần định mở, {prev} = buổi/phần nên học trước, {pct} = mốc, {be} = tên bé */
@@ -32,6 +32,9 @@
     selfTip: 'Nếu chưa chắc:',
     /* Quyền vào bài: chưa mua hoặc khóa đã hết hạn thì chỉ học thử trialSes buổi đầu; buổi sau hiện trang mời mua / gia hạn. {khoa} = tên khóa, {ngay} = ngày hết hạn, {n} = số buổi học thử */
     trialSes: 1,
+    /* Khách (chưa đăng nhập, src/js/auth.js): số đề Luyện tập mỗi kỹ năng và số đề Thi thử mỗi kỳ thi được làm thử; quá thì mời tạo tài khoản */
+    guestPractice: 1,
+    guestMocks: 1,
     lockNoneTitle: 'Buổi này dành cho học viên của khóa',
     lockNoneText: 'Bạn đang học thử {n} buổi đầu của {khoa}. Mua khóa để học tiếp toàn bộ, tiến độ đã làm vẫn giữ nguyên.',
     lockExpTitle: 'Khóa đã hết hạn',
@@ -640,6 +643,21 @@
     heroExp: 'Khóa {khoa} đã hết hạn. Gia hạn để học tiếp các buổi', heroExpBtn: 'Gia hạn khóa',
     heroNone: 'Bạn chưa có khóa học nào. Học thử miễn phí buổi đầu khóa {khoa}, hoặc chọn khóa theo kỳ thi của bạn', heroNoneBtn: 'Học thử Buổi {n}', heroNoneSide: 'Học thử miễn phí',
     heroTrialDone: 'Bạn đã học thử xong. Chọn khóa theo kỳ thi và trình độ mục tiêu để học tiếp', heroNoCourse: 'Bạn chưa có khóa học nào. Chọn khóa theo kỳ thi và trình độ mục tiêu để bắt đầu', heroPickBtn: 'Xem các khóa học',
+    /* Đăng nhập (bản demo, src/js/auth.js, login.js; anh 18/12/2026). loginHint: dòng gợi ý dưới khung đăng nhập (để trống = ẩn). loginWhy_*: dòng giải thích theo lý do mở hộp */
+    loginTitle: 'Đăng nhập', loginTab: 'Đăng nhập', signupTab: 'Tạo tài khoản', signupTitle: 'Tạo tài khoản', loginBtn: 'Đăng nhập', signupBtn: 'Tạo tài khoản',
+    loginLead: 'Đăng nhập để mua khóa, giữ tiến độ trên tài khoản và hỏi Mentor.', loginUser: 'Tài khoản hoặc số điện thoại', loginPass: 'Mật khẩu',
+    loginWhy_buy: 'Đăng nhập hoặc tạo tài khoản để thanh toán. Đơn đang chọn và tiến độ học thử vẫn giữ nguyên.', loginWhy_mentor: 'Đăng nhập để gửi câu hỏi cho Mentor. Lượt hỏi thử tính theo tài khoản.',
+    loginWhy_more: 'Tạo tài khoản miễn phí để làm thêm bài. Tiến độ học thử được giữ lại.', loginWhy_page: 'Phần này cần tài khoản để lưu tiến độ của bạn. Tạo tài khoản miễn phí, phần đã học thử được giữ lại.',
+    loginWhy_module: 'Module dùng được khi bạn có tài khoản và một khóa học còn hạn. Đăng nhập để xem module của bạn.',
+    signupName: 'Họ và tên', signupPhone: 'Số điện thoại', signupPass: 'Mật khẩu (ít nhất 5 ký tự)', signupNote: 'Tiến độ bạn đã học thử trên máy này được chuyển sang tài khoản mới.',
+    loginHint: 'Bản demo: học viên mẫu demo / 12345 · quản trị admin / 12345', admLoginHint: 'Bản demo: admin / 12345', logoutTitle: 'Đăng xuất?', logoutText: 'Tiến độ vẫn nằm trong tài khoản trên máy này. Đăng nhập lại là thấy đủ.', logoutBtn: 'Đăng xuất', acctTitle: 'Tài khoản đang đăng nhập',
+    guestWallTitle: 'Đăng nhập để dùng phần này', guestLockBtn: 'Tạo tài khoản để làm', guestLockTag: 'Cần tài khoản', coLoginBtn: 'Đăng nhập để thanh toán', guestTryNote: 'Bạn đang dùng thử: {luyen} đề mỗi kỹ năng, {thithu} đề thi thử mỗi kỳ thi. Tạo tài khoản miễn phí để làm thêm.',
+    /* Trang chủ của khách: {khoa} = khóa học thử, {kythi} = kỳ thi, {thithu} {luyen} = số đề khách làm thử (Quy tắc học) */
+    gEyebrow: 'Chào bạn', gHeroTitle: 'Học thử miễn phí, thấy hợp rồi hãy mua', gExamQ: 'Bạn thi gì?', gUnsure: 'Chưa rõ', gPick: 'Chọn kỳ thi để app gợi ý khóa học thử và các gói phù hợp.',
+    gHeroText: 'Học thử miễn phí Buổi 1 khóa {khoa}, không cần tài khoản. Thấy hợp rồi hãy chọn gói.', gHeroDone: 'Bạn đã học thử xong Buổi 1 khóa {khoa}. Chọn gói để học tiếp, tiến độ được giữ lại khi bạn tạo tài khoản.',
+    gTrialBtn: 'Học thử Buổi 1', gCoursesBtn: 'Xem các khóa', gUnsureText: 'Chưa rõ trình độ? Làm một đề thi thử để biết bậc của bạn, rồi chọn khóa vừa sức.', gUnsureBtn: 'Làm đề thi thử',
+    gPlansTitle: 'Các gói {kythi}', gPlanBtn: 'Chọn gói', gPlansNote: 'Bấm Chọn gói để xem đơn. Đến bước thanh toán, bạn đăng nhập hoặc tạo tài khoản; hạn dùng tính từ ngày mua.',
+    gTrialIncl: 'Học thử gồm: Buổi 1 của mỗi khóa, {thithu} đề thi thử, {luyen} đề luyện tập mỗi kỹ năng.', gAsk: 'Cần hỏi trước? Nhắn tư vấn viên qua Zalo', gHaveAcc: 'Đã có tài khoản?', gNoAcc: 'Chưa có?', gSignupFree: 'Tạo tài khoản miễn phí', gBuddy: 'Học thử một buổi với mình nhé, chưa cần tài khoản đâu!',
     sideMine: 'Tiếp tục học', sideMineC: 'Khóa đang học', grpMine: 'Khóa đang học', /* thanh bên; nhãn nhóm đề ở Luyện tập, Thi thử */
     topVstep: 'Câu hỏi VSTEP', /* nhãn nhỏ trên khối Luyện nhanh khi học viên đang xem kỳ thi khác */
     durHead: '{buoi} buổi · {gio} giờ · {tuan} tuần', durSub: 'Mỗi buổi {moiBuoi}, {soBuoi} buổi/tuần.', /* trang khóa › Thời lượng (khóa có số phút và số buổi/tuần theo chính sách sale): {buoi} số buổi, {gio} tổng giờ, {tuan} số tuần, {moiBuoi} thời lượng một buổi, {soBuoi} số buổi mỗi tuần */
@@ -794,7 +812,7 @@
   /* ---------- Đọc cài đặt (có giá trị dự phòng nếu bản nháp thiếu hoặc sai) ---------- */
   const DEF = JSON.parse(JSON.stringify({ RULES: A.RULES, PAYMENT: A.PAYMENT }));
   const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
-  A.rule = (k) => { const R = A.RULES || {}; return k in DEF.RULES && typeof DEF.RULES[k] === 'number' ? num(R[k], DEF.RULES[k]) : R[k] != null ? R[k] : DEF.RULES[k]; };
+  A.rule = (k) => { if (k === 'demoAccount' && A.auth && !A.auth.sample) return false; /* tài khoản mẫu chỉ khi đăng nhập demo / admin (auth.js) */ const R = A.RULES || {}; return k in DEF.RULES && typeof DEF.RULES[k] === 'number' ? num(R[k], DEF.RULES[k]) : R[k] != null ? R[k] : DEF.RULES[k]; };
   A.xpRule = (k) => num(((A.RULES || {}).xp || {})[k], DEF.RULES.xp[k]);
   A.oddsRule = (k) => num(((A.RULES || {}).odds || {})[k], DEF.RULES.odds[k]);
   A.passPct = () => Math.max(0, Math.min(100, A.rule('unlockPct')));

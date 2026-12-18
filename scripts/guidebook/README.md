@@ -2,7 +2,7 @@
 
 Hai cuốn sổ tay có ảnh chụp thật từng màn hình, số tròn đỏ chỉ vào từng chỗ, lời giải thích đánh số bên dưới:
 
-- **Sổ tay học viên** (8 chương, 30 trang): đọc trong app ở menu **Sổ tay hướng dẫn** (`#/so-tay`; trên điện thoại: thẻ Sổ tay hướng dẫn trong trang Hồ sơ).
+- **Sổ tay học viên** (8 chương, 31 trang): đọc trong app ở menu **Sổ tay hướng dẫn** (`#/so-tay`; trên điện thoại: thẻ Sổ tay hướng dẫn trong trang Hồ sơ).
 - **Sổ tay quản trị** (7 chương, 24 trang): đọc trong trang quản trị ở **Hướng dẫn › Sổ tay bằng ảnh** (`admin.html#/so-tay`). Trang này cũng xem được cuốn học viên.
 - **Bản in, PDF**: `huong-dan/index.html` (cả hai cuốn, mỗi trang sổ tay một trang giấy). Nút "Bản in, PDF" trong app mở bản này.
 

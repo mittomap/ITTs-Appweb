@@ -282,6 +282,14 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 - Code mới đặt vị trí theo số đo (popup bám nút, kéo đổi độ rộng, tour) phải chia `A.zf()` trước khi ghi vào style; xem mẫu trong tour.js (`unionRect`), studio.js (`placeMenu`), navgrip.js.
 - vh, vw trong CSS cũng bị nhân zoom nên viết `calc(100vh * var(--vf, 1))`; `--vf` do `applyUiZoom` đo thật và đặt (1 khi không thu). Không dùng vh trần trong CSS mới.
 
+### 8b. Đăng nhập bản demo và tách dữ liệu theo tài khoản (src/js/auth.js, 18/12/2026)
+
+- Phiên: `sessionStorage 'itts-login'` (từng tab: `''` = khách, `demo`, `admin`, hoặc mã tài khoản tự tạo); tab mới lấy `localStorage 'itts-login-last'`. Tài khoản tự tạo: `localStorage 'itts-accounts'` (mật khẩu băm, chỉ để demo, không an toàn).
+- Dữ liệu học viên (`itts-app-v1`, `itts-mock-*`, `itts-exam-*`, sổ câu sai, câu hỏi Mentor, tour đã xem...: biểu thức `USER` trong auth.js) được tách bằng hậu tố: khách `<khóa>~khach`, tài khoản tự tạo `<khóa>~u<mã>`; `demo`, `admin` dùng khóa gốc (dữ liệu mẫu như trước). Cách làm: auth.js vá `localStorage.getItem/setItem/removeItem` cho các khóa đó, nên code cũ không phải sửa. **Thêm khóa localStorage mới cho dữ liệu riêng học viên thì thêm vào `USER`.** Bản thật bỏ lớp vá này (docs/04).
+- `A.rule('demoAccount')` chỉ đúng với `demo`, `admin`: tài khoản tự tạo, khách không nhận dữ liệu mẫu (khóa đã mua, đơn, câu hỏi mẫu).
+- Trang quản trị (`window.ITTS_ADMIN`) không tách dữ liệu; cổng Mentor giữ đăng nhập mã riêng.
+- **Kiểm thử tự động**: trình duyệt tự động (`navigator.webdriver`) chưa chọn tài khoản thì mặc định `admin`, để các bộ kiểm cũ, script chụp ảnh Sổ tay và script chụp ảnh, quay clip của web giới thiệu giữ nguyên dữ liệu mẫu. Muốn thử vai khách: `addInitScript(() => sessionStorage.setItem('itts-login', ''))` (smoke-test có sẵn bộ kiểm khách, đăng nhập, admin.html).
+
 ## 9. Xử lý sự cố: cache, trang trắng
 
 | Hiện tượng | Nguyên nhân thường gặp | Cách xử lý |

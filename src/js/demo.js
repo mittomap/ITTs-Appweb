@@ -46,7 +46,7 @@
   const readL = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
   const writeL = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* bộ nhớ đầy */ } };
   /* Bài thi thử đang làm dở cũng là tiến độ: làm mới thì bỏ */
-  const dropMocks = () => { try { Object.keys(localStorage).filter((k) => /^itts-mock-/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* bỏ qua */ } };
+  const dropMocks = () => { try { Object.keys(localStorage).filter((k) => /^itts-mock-[^~]*$/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* bỏ qua */ } };
 
   /* Xóa tiến độ, giữ sở thích của người xem */
   function wipe() {

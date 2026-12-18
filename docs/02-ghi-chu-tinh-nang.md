@@ -22,6 +22,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 12. [Bạn đồng hành và bong bóng lời nhắn](#12-bạn-đồng-hành-và-bong-bóng-lời-nhắn)
 13. [Module mua thêm](#13-module-mua-thêm)
 14. [Hồ sơ, thời hạn, cửa hàng](#14-hồ-sơ-thời-hạn-cửa-hàng)
+14c. [Khách, đăng nhập, tài khoản demo](#14c-khách-đăng-nhập-tài-khoản-demo-18122026)
 15. [Hỏi Mentor câu này (thay Hỏi giáo viên)](#15-hỏi-mentor-câu-này-thay-hỏi-giáo-viên)
 15b. [Hỏi Mentor qua Zoom (hàng chờ)](#15b-hỏi-mentor-qua-zoom-hàng-chờ)
 16. [Đăng ký thi](#16-đăng-ký-thi)
@@ -203,6 +204,21 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **File chính:** `src/js/views/checkout.js` (`A.checkout`, `A.cart`, `A.orderCalc`, `A.findPromo`, `A.orderHistory`, nút `data-checkout`, `data-addcart`), `account.js` (`A.PROMOS`), `pages.js`, `app.js` (biểu tượng giỏ), `views/modules.js`.
 - **Dữ liệu:** `S.orders`, `S.cart`, `S.ownedCourses`, `S.buyer`, `S.gradePacks`, `S.profile.fullName/phone/email`; thêm vào `S.account.items`, `S.mentor`, `S.modules`.
 - **Giới hạn:** không có cổng thanh toán, không có máy chủ xác nhận tiền; mã giới thiệu kiểm ở trình duyệt nên ai biết mã cũng dùng được. Việc cần làm khi nối cổng thật: [04 mục 9](04-viec-can-trien-khai.md#p1-vận-hành-thương-mại).
+
+### 14c. Khách, đăng nhập, tài khoản demo (18/12/2026)
+
+Anh chốt: coi như app đã ra mắt; vào app mà chưa đăng nhập là **khách**: thấy trang chọn gói, học thử, muốn mua thì phải tạo tài khoản hoặc đăng nhập. Bản này là demo, chưa có máy chủ (việc dev: docs/04).
+
+- **Tài khoản demo** (anh đặt): `demo` / `12345` = học viên mẫu (dữ liệu mẫu như trước), `admin` / `12345` = quản trị (học viên mẫu + nút bánh răng Quản trị + vào được `admin.html`). Dòng gợi ý ghi thẳng tài khoản, mật khẩu dưới khung đăng nhập (`UI_TEXT.loginHint`, trang quản trị `admLoginHint`; để trống là ẩn).
+- **Phiên theo từng tab** (đang làm demo): mỗi tab giữ tài khoản riêng (`sessionStorage`), nên một tab demo, một tab admin được. Tab mới lấy tài khoản đăng nhập gần nhất. Đăng xuất ở Hồ sơ (thẻ Tài khoản) hoặc nút Đăng xuất trên đầu trang quản trị.
+- **Nút bánh răng Quản trị** chỉ hiện khi tab đang đăng nhập `admin`. `admin.html` chưa đăng nhập admin thì chỉ hiện khung đăng nhập (tài khoản demo bị từ chối). Cổng Mentor giữ đăng nhập bằng mã riêng.
+- **Trang chủ của khách**: Bạn thi gì? (VSTEP / APTIS / Chưa rõ; chưa chọn thì lấy theo link `?ky=aptis` hoặc VSTEP), nút Học thử Buổi 1 của khóa hợp kỳ thi (Chưa rõ: làm đề thi thử để biết bậc), các gói của kỳ thi (Chọn gói → trang thanh toán), học thử gồm gì, nhắn Zalo, Đăng nhập / Tạo tài khoản miễn phí. Thanh trên cùng: giỏ hàng, hướng dẫn, nút Đăng nhập.
+- **Khách làm thử**: Buổi 1 mỗi khóa (như học thử cũ), `guestPractice` đề luyện mỗi kỹ năng và `guestMocks` đề thi thử mỗi kỳ thi (admin › Cài đặt › Quy tắc học, mặc định 1). Đề còn lại có nút "Tạo tài khoản để làm"; đầu danh sách có dòng nói rõ đang dùng thử bao nhiêu đề.
+- **Trang cần tài khoản** (Tiến độ, Hồ sơ, Đăng ký thi, Lộ trình, Module, Sổ câu sai): khách mở link thấy thẻ "Đăng nhập để dùng phần này". Menu ẩn Tiến độ, Đăng ký thi, Hồ sơ; nút Sổ câu sai ẩn. Hỏi Mentor: khách bấm gửi câu hỏi, đặt lượt là mở hộp đăng nhập.
+- **Thanh toán**: khách chọn gói và xem đơn được; nút cuối là "Đăng nhập để thanh toán" (hộp mở sẵn thẻ Tạo tài khoản, điền sẵn họ tên, số điện thoại vừa nhập ở đơn). Đăng nhập xong quay lại đúng đơn.
+- **Tạo tài khoản** (demo, lưu trên máy): họ tên, số điện thoại (10 số, chưa dùng), mật khẩu ≥ 5 ký tự. Tiến độ học thử của khách chuyển sang tài khoản mới; kỳ thi khách đã chọn thành khóa học thử gợi ý của tài khoản. Đăng nhập lại bằng số điện thoại.
+- Khách không có tour tự chạy, bé không nói câu "học tiếp buổi đang dở" hay nhắc thức khuya (chỉ câu chung).
+- Chữ sửa ở admin › Chữ trên app (khóa `login*`, `signup*`, `g*`, `guest*`, `coLoginBtn`, `logout*`, `acctTitle`).
 
 ### 15. Hỏi Mentor câu này (thay Hỏi giáo viên)
 - **Mô tả (15/12/2026):** bỏ hẳn luồng "Hỏi giáo viên" cũ (nút ghi vị trí vào ghi chú, ô ghi chú ở Tự đánh giá, popup Mentor sau khi ghi). Thay bằng một luồng duy nhất đi vào Hỏi Mentor:

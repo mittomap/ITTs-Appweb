@@ -38,6 +38,8 @@
 
 | File | Việc |
 |---|---|
+| `auth.js` | Đăng nhập bản demo (nạp ĐẦU TIÊN): tài khoản `demo`/`admin` (mật khẩu 12345), tài khoản tự tạo, phiên riêng từng tab, tách dữ liệu học viên theo tài khoản; `A.auth` (docs/02 mục 14c, docs/03 mục 8b) |
+| `login.js` | Hộp Đăng nhập / Tạo tài khoản (`A.loginDlg`), trang cần đăng nhập (`A.loginWall`), khách làm thử (`A.guestCan`) |
 | `app.js` | Định tuyến hash (bảng route ở đầu file = nguồn đúng nhất cho URL), khung app, vẽ lại trang |
 | `routes.js` | Tạo link `A.url.*`, đọc link, đổi link cũ → mới |
 | `util.js` | `A.icon` (bộ line icon), `A.pageHead` (khối đầu trang), linh vật, đọc to |

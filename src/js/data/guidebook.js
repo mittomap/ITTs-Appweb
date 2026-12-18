@@ -20,6 +20,14 @@
   ];
   A.GUIDEBOOK = [
       /* ============ SỔ TAY HỌC VIÊN ============ */
+      P(H, 'Bắt đầu', 'hoc-thu-dang-nhap', 'Học thử, đăng nhập và tạo tài khoản',
+        'Chưa đăng nhập, bạn vẫn học thử được Buổi 1 của mỗi khóa và vài đề luyện, thi thử. Muốn mua khóa, lưu tiến độ hay hỏi Mentor thì tạo tài khoản miễn phí hoặc đăng nhập.', [
+          I('Bạn thi gì?', 'Chọn VSTEP hoặc APTIS để app gợi ý khóa học thử và các gói phù hợp. Chưa rõ trình độ thì chọn Chưa rõ để làm một đề thi thử trước.', 'css:.g-seg'),
+          I('Học thử Buổi 1', 'Học ngay, chưa cần tài khoản. Phần đã học được giữ lại khi bạn tạo tài khoản trên máy này.', 'resume'),
+          I('Chọn gói', 'Xem giá và chọn gói. Đến bước thanh toán, app mời bạn đăng nhập hoặc tạo tài khoản; đơn đang chọn vẫn giữ nguyên.', 'text:Các gói'),
+          I('Đăng nhập', 'Nút trên cùng bên phải. Đã có tài khoản thì đăng nhập bằng số điện thoại và mật khẩu.', 'css:.chip-login'),
+          I('Đăng nhập hoặc tạo tài khoản', 'Chuyển giữa hai thẻ để đăng nhập hoặc tạo tài khoản mới bằng họ tên, số điện thoại và mật khẩu.', '2|css:.lg-seg')
+        ], 'Đăng xuất ở trang Hồ sơ, thẻ Tài khoản đang đăng nhập.', '#/'),
       P(H, 'Bắt đầu', 'chon-be', 'Chọn bé học cùng bạn',
         'Lần đầu mở app, bạn chọn một bé đồng hành. Bé nhắc bài, chúc mừng khi làm đúng, động viên khi sai, và đổi màu nhấn của cả app theo màu của bé.', [
           I('Ba bé, ba tính cách', 'Bé Cam nhây, hay đùa cho đỡ căng thẳng. Bé Đào ngọt ngào, khen từng tiến bộ nhỏ. Bé Dâu đanh đá, nói thẳng và nhắc liền khi bạn lười.', 'box:Bé Đào'),

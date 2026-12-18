@@ -1,0 +1,93 @@
+/* Đăng nhập (bản demo, anh chốt 18/12/2026). Chưa có máy chủ: tài khoản, phiên, dữ liệu học viên đều nằm trên máy này.
+   - Khách (chưa đăng nhập): app hiện như người lạ (trang chủ khách: Bạn thi gì?, học thử, các gói), không có tài khoản mẫu, không có nút Quản trị.
+   - demo / 12345: tài khoản học viên mẫu (dữ liệu mẫu tự làm mới mỗi ngày, src/js/demo.js), đúng như app trước ngày có đăng nhập.
+   - admin / 12345: như học viên mẫu, thêm bánh răng Quản trị (trang quản trị, Sửa trực tiếp). admin.html bắt đăng nhập admin.
+   - Tạo tài khoản: họ tên, số điện thoại, mật khẩu; lưu trên máy (localStorage 'itts-accounts'). Tạo xong thì tiến độ học thử của khách chuyển sang tài khoản.
+   Phiên theo TỪNG TAB (sessionStorage 'itts-login'), nên mở admin ở tab này, demo ở tab kia được. Tab mới mở lấy phiên đăng nhập gần nhất ('itts-login-last').
+   Dữ liệu học viên tách theo người: khóa của học viên (USER bên dưới) được thêm đuôi ~khach / ~u<mã> khi không phải demo/admin,
+   nên khách và tài khoản mới không thấy dữ liệu mẫu. demo, admin dùng khóa gốc (dữ liệu cũ trên máy giữ nguyên).
+   Khi có máy chủ (docs/04 mục 2, 5): thay cả file này bằng đăng nhập thật (số điện thoại + OTP), dữ liệu lưu theo tài khoản trên máy chủ. */
+(function (A) {
+  const SK = 'itts-login', LK = 'itts-login-last', AK = 'itts-accounts';
+  const P = Storage.prototype, g0 = P.getItem, s0 = P.setItem, r0 = P.removeItem;
+  let L = null, SS = null; try { L = window.localStorage; SS = window.sessionStorage; } catch (e) { /* trình duyệt chặn bộ nhớ */ }
+  const lg = (k) => { try { return g0.call(L, k); } catch (e) { return null; } };
+  const ls = (k, v) => { try { s0.call(L, k, v); } catch (e) { /* đầy */ } };
+  const lr = (k) => { try { r0.call(L, k); } catch (e) { /* bỏ qua */ } };
+  const sg = (k) => { try { return g0.call(SS, k); } catch (e) { return null; } };
+  const sset = (k, v) => { try { s0.call(SS, k, v); } catch (e) { /* bỏ qua */ } };
+  const PASS = '12345';
+  const BUILTIN = { demo: { id: 'demo', name: 'Học viên mẫu', role: 'student' }, admin: { id: 'admin', name: 'Quản trị', role: 'admin' } };
+  const accounts = () => { try { const v = JSON.parse(lg(AK) || '[]'); return Array.isArray(v) ? v.filter((x) => x && x.id) : []; } catch (e) { return []; } };
+  const digits = (s) => String(s || '').replace(/\D/g, '');
+  /* Không lưu mật khẩu trần (vẫn chỉ là bản demo, không phải bảo mật thật) */
+  const hash = (s) => { let h = 5381; for (const ch of String(s)) h = ((h << 5) + h + ch.charCodeAt(0)) | 0; return (h >>> 0).toString(36); };
+  const find = (id) => BUILTIN[id] || accounts().find((a) => a.id === id) || null;
+
+  /* Trình duyệt tự động (Playwright: smoke test, chụp Sổ tay, web giới thiệu chụp ảnh app) chưa chọn phiên thì vào sẵn admin (học viên mẫu + nút Quản trị; web giới thiệu ẩn nút này khi chụp),
+     để các kịch bản cũ vẫn thấy học viên mẫu. Muốn thử như khách: đặt sessionStorage 'itts-login' = '' trước khi mở trang. */
+  let who = sg(SK); if (who == null) who = lg(LK); if (who == null && navigator.webdriver) who = 'admin'; who = who || '';
+  if (who && !find(who)) who = '';
+  sset(SK, who);
+  /* Trang quản trị, Cổng Mentor: không tách dữ liệu theo học viên */
+  const sample = who === 'demo' || who === 'admin';
+  const NS = window.ITTS_ADMIN || sample ? '' : who ? '~u' + who : '~khach';
+  /* Dữ liệu riêng của từng học viên (tiến độ, đơn, bài thi dở, đăng ký thi, Hỏi Mentor, tour đã xem...) */
+  const USER = /^itts-(app-v1|mock-|exam-|wb-|mq-(uid|key|remote|mynote|lost|draft|cid|by|dock)|mqd|mentor-q|tutor-draft|reports|report-draft|tour-state|tour-seen|hints-seen|consults|vocab|write-lv|mk|courses-goal|pace-cur|demo-who)/;
+  const key = (k) => (NS && typeof k === 'string' && USER.test(k) && k.indexOf('~') < 0 ? k + NS : k);
+  if (NS && L) {
+    P.getItem = function (k) { return g0.call(this, this === L ? key(k) : k); };
+    P.setItem = function (k, v) { return s0.call(this, this === L ? key(k) : k, v); };
+    P.removeItem = function (k) { return r0.call(this, this === L ? key(k) : k); };
+  }
+
+  /* Chuyển tiến độ học thử của khách sang tài khoản vừa tạo / vừa đăng nhập (không chuyển sang demo, admin) */
+  const moveGuest = (id) => {
+    if (!L) return;
+    const to = '~u' + id, keys = []; for (let i = 0; i < L.length; i++) { const k = L.key(i); if (k && /~khach$/.test(k)) keys.push(k); }
+    keys.forEach((k) => {
+      const base = k.slice(0, -6), dst = base + to, v = lg(k); if (v == null) return;
+      if (base === 'itts-app-v1' && lg(dst)) {
+        try { const a = JSON.parse(v), b = JSON.parse(lg(dst)); b.lessons = Object.assign({}, a.lessons || {}, b.lessons || {}); b.tests = (b.tests || []).concat(a.tests || []).slice(0, 50); b.xp = (+b.xp || 0) + (+a.xp || 0); b.activity = b.activity || {}; Object.keys(a.activity || {}).forEach((d) => { b.activity[d] = (b.activity[d] || 0) + a.activity[d]; }); ls(dst, JSON.stringify(b)); } catch (e) { /* bỏ qua */ }
+      } else if (lg(dst) == null) ls(dst, v);
+      lr(k);
+    });
+  };
+  const go = (id) => { sset(SK, id); if (id) ls(LK, id); else lr(LK); location.reload(); };
+
+  A.auth = {
+    who, key,
+    guest: !who && !window.ITTS_ADMIN,
+    sample, /* demo, admin: dữ liệu học viên mẫu */
+    isAdmin: who === 'admin',
+    user: () => find(who),
+    /* Đăng nhập: tên đăng nhập (demo, admin) hoặc số điện thoại của tài khoản đã tạo trên máy này */
+    login(u, p, opt) {
+      const id = String(u || '').trim().toLowerCase(), pw = String(p || '');
+      if (!id || !pw) return 'Nhập tài khoản và mật khẩu.';
+      if (BUILTIN[id]) { if (pw !== PASS) return 'Mật khẩu chưa đúng.'; if (opt && opt.adminOnly && id !== 'admin') return 'Trang quản trị cần tài khoản quản trị.'; go(id); return ''; }
+      if (opt && opt.adminOnly) return 'Trang quản trị cần tài khoản quản trị.';
+      const a = accounts().find((x) => x.phone && x.phone === digits(id));
+      if (!a) return 'Chưa có tài khoản này trên máy. Bấm Tạo tài khoản.';
+      if (a.pw !== hash(pw)) return 'Mật khẩu chưa đúng.';
+      if (!who) moveGuest(a.id);
+      go(a.id); return '';
+    },
+    signup(f) {
+      const name = String(f.name || '').trim(), phone = digits(f.phone), pw = String(f.pass || '');
+      if (name.length < 2) return 'Nhập họ tên của bạn.';
+      if (!/^0\d{9}$/.test(phone)) return 'Số điện thoại cần 10 số, bắt đầu bằng 0.';
+      if (pw.length < 5) return 'Mật khẩu có ít nhất 5 ký tự.';
+      const L2 = accounts(); if (L2.some((x) => x.phone === phone)) return 'Số này đã có tài khoản. Bấm Đăng nhập.';
+      const id = Date.now().toString(36);
+      L2.push({ id, name, phone, pw: hash(pw), at: Date.now() }); ls(AK, JSON.stringify(L2));
+      if (!who) moveGuest(id);
+      /* Hồ sơ của tài khoản mới: tên, số điện thoại (trang thanh toán điền sẵn người mua) */
+      const k = 'itts-app-v1~u' + id; let st = {}; try { st = JSON.parse(lg(k) || '{}') || {}; } catch (e) { st = {}; }
+      st.profile = Object.assign({}, st.profile || {}, { name: name.split(/\s+/).pop(), fullName: name, phone });
+      ls(k, JSON.stringify(st));
+      go(id); return '';
+    },
+    logout() { go(''); }
+  };
+})(window.App = window.App || {});

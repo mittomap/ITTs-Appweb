@@ -447,6 +447,31 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       await p.close();
     }
   }
+  /* Đăng nhập bản demo (src/js/auth.js, 18/12/2026): khách thấy trang chủ khách, không có bánh răng, không có dữ liệu mẫu; thanh toán, hỏi Mentor bắt đăng nhập;
+     demo / admin đăng nhập được, phiên theo tab; admin.html chưa đăng nhập admin thì chỉ có khung đăng nhập */
+  for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    const ctx = await b.newContext({ viewport: vp }); const errs = [];
+    await ctx.addInitScript(() => { if (sessionStorage.getItem('itts-login') == null) sessionStorage.setItem('itts-login', ''); });
+    const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message));
+    await p.goto(BASE + '#/'); await p.waitForTimeout(800);
+    check(!!(await p.$('[data-gexam]')) && !(await p.$('.chip-adm')) && !(await p.$('.chip-streak')) && !!(await p.$('.chip-login')), `${vp.width}px khách: trang chủ khách (Bạn thi gì?), nút Đăng nhập, không bánh răng, không XP`);
+    check(await p.evaluate(() => !App.COURSES.some((c) => c.owned)), `${vp.width}px khách: không có khóa của tài khoản mẫu`);
+    await p.click('[data-gexam="APTIS"]'); await p.waitForTimeout(300);
+    check(/aptis-/.test((await p.getAttribute('[data-tour-at="resume"]', 'href')) || ''), `${vp.width}px khách chọn APTIS: học thử khóa APTIS`);
+    await p.goto(BASE + '#/tien-do'); await p.waitForTimeout(400); check(!!(await p.$('.lg-wall')), `${vp.width}px khách mở Tiến độ: thẻ mời đăng nhập`);
+    await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(500); check((await p.$$('[data-login="more"]')).length > 0 && (await p.$$('[data-start]')).length > 0, `${vp.width}px khách: Luyện tập có đề làm thử và đề cần tài khoản`);
+    await p.goto(BASE + '#/thanh-toan/vstep-b1'); await p.waitForTimeout(800); await p.click('.co-bar [data-nav="1"]'); await p.waitForTimeout(300);
+    check(!!(await p.$('.lg-dlg')), `${vp.width}px khách bấm thanh toán: hộp đăng nhập`);
+    await p.click('[data-lg="login"]'); await p.fill('#lg-u', 'demo'); await p.fill('#lg-p', '12345'); await Promise.all([p.waitForNavigation(), p.click('.lg-go')]); await p.waitForTimeout(800);
+    check(await p.evaluate(() => App.auth.who === 'demo' && !document.querySelector('.chip-adm') && /thanh-toan/.test(location.hash)), `${vp.width}px đăng nhập demo: về đúng trang thanh toán, không bánh răng`);
+    const a = await ctx.newPage(); await a.goto(BASE.replace('index.html', '') + 'admin.html'); await a.waitForTimeout(1000);
+    check(!!(await a.$('[data-admform]')) && !(await a.$('.qtr-side')), `${vp.width}px admin.html khi tab chưa đăng nhập admin: chỉ khung đăng nhập`);
+    await a.fill('#adm-u', 'admin'); await a.fill('#adm-p', '12345'); await Promise.all([a.waitForNavigation(), a.click('.mp-go')]); await a.waitForTimeout(1500);
+    check(!!(await a.$('.qtr-side')), `${vp.width}px đăng nhập admin: vào trang quản trị`);
+    await p.reload(); await p.waitForTimeout(800); check(await p.evaluate(() => App.auth.who === 'demo'), `${vp.width}px tab demo vẫn là demo sau khi tab kia đăng nhập admin`);
+    check(!errs.length, `${vp.width}px đăng nhập: không lỗi JS${errs.length ? ': ' + errs[0] : ''}`);
+    await ctx.close();
+  }
   await b.close();
   /* Bộ kiểm hai phía buổi Mentor (scripts/mentor-e2e.js, ~8 phút, máy chủ giả + Zoom giả, không gọi máy chủ thật). Chạy khi có đổi phần Mentor so với main
      (hoặc MENTOR_E2E=1); CI (ci.yml) luôn chạy ở job riêng. MENTOR_E2E=0 để bỏ qua */
