@@ -43,6 +43,11 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 
 ## Học viên
 
+### Chuyển trang mượt (18/12/2026, anh: "hiệu ứng chuyển trang hơi kém")
+- Trước: mỗi lần chuyển trang, app dựng lại cả khung (menu trái, thanh trên, thanh tab dưới) và cắt cứng sang trang mới; menu trái bị cuộn về đầu.
+- Nay: khung đứng yên (chỉ đổi mục đang chọn, tiêu đề), vùng nội dung hiện dần và nhích lên 8px trong 0,24 giây; quay lại trang trước chỉ hiện dần. Trang quản trị, Cổng Mentor: nội dung hiện dần như app, menu trái giữ chỗ cuộn, đổi thẻ trong cùng khóa / module thì không hiệu ứng. Tắt khi máy bật giảm chuyển động. Quy tắc: docs/10 mục 35. Code: `swapShell`, `render` trong `src/js/app.js`; `A.pageIn` trong `src/js/util.js`; bộ bắt `hashchange` trong `src/admin/admin.js`.
+- Không có ô admin: đây là hành vi giao diện, không phải nội dung chữ.
+
 ### 1. Khóa học, buổi, phần
 - **Mô tả:** Khóa chia theo kỳ thi (VSTEP, APTIS; khóa IELTS đã bỏ) và mục tiêu đầu ra. Mỗi buổi có 5 phần *Vocabulary · Noticing · Grammar · Practice · VSTEP*, cuối buổi có Đáp án có giải thích và Tự đánh giá. Mỗi trang đúng một tương tác (thẻ từ, lý thuyết + câu kiểm tra, lời thoại, trắc nghiệm, đúng/sai, gõ đáp án, ghép câu, nối cặp, Speaking có ghi âm, Writing đếm từ). Thẻ bài kiểu trò chơi: thanh tiến độ, combo, 5 tim, màn hết tim, màn danh hiệu.
 - **Mở khóa (chỉ là gợi ý tiến độ):** mặc định phần sau mở khi phần trước đúng ≥ 90% số trang, buổi sau mở khi buổi trước đạt 90%. Học viên đã mua khóa có quyền mở bất kỳ buổi/phần nào:

@@ -80,7 +80,7 @@
     const hwN = A.mhwList ? A.mhwList().filter((h) => !h.res).length : 0; /* bài Mentor giao chưa làm: số đỏ trên menu Luyện tập */
     const G = A.auth && A.auth.guest; /* khách (chưa đăng nhập, auth.js): bỏ các mục cần tài khoản */
     const navLinks = (cls) => NAV.filter((n) => !G || /^#\/(luyen-tap|thi-thu)?$/.test(n[0])) /* khách: chỉ Trang chủ, Luyện tập, Thi thử (anh chọn 18/12/2026) */.filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so|so-tay|hoi-mentor)$/.test(n[0])).map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span>${n[0] === '#/luyen-tap' && hwN ? `<i class="nav-n" title="${A.uiTx ? A.uiTx('hwBadge', { n: hwN }) : hwN}">${hwN}</i>` : ''}</a>`).join('');
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797568468" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797568468" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797570638" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797570638" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px" data-tour-at="nav">${navLinks('nav-a')}</nav>
         ${sideResume()}</aside>
@@ -103,6 +103,18 @@
   const trail = [shown], scrollMem = {};
   const guardMsg = () => { if (!cur) return null; if (cur.guard) return cur.guard(); const a = document.querySelector('a[data-guard]'); return a && a.dataset.guard ? a.dataset.guard : null; };
   A.guardMsg = guardMsg;
+  /* Sang trang khác mà vẫn trong khung (menu trái, thanh trên, thanh tab): chỉ thay vùng nội dung, khung giữ nguyên tại chỗ (sửa chỗ đổi bằng A.morph)
+     để menu không nháy, logo không tải lại, menu trái giữ chỗ đang cuộn. Vùng nội dung luôn dựng mới (mount() của màn gắn sự kiện vào phần tử mới).
+     Vì khung được giữ lại: màn không được gắn sự kiện thẳng vào phần tử của khung (dùng bắt sự kiện chung trên document) và không chèn thêm phần tử vào khung (morph sẽ gỡ) */
+  function swapShell(v, hash) {
+    const html = shell(v, hash), old = app.firstElementChild;
+    if (!A.morph || !old || !old.classList.contains('shell') || app.children.length !== 1) { app.innerHTML = html; return; }
+    const tpl = document.createElement('template'); tpl.innerHTML = html;
+    const nw = tpl.content.firstElementChild, parts = ['.side', '.topbar', '.tabbar', '#view'].map((s) => [old.querySelector(s), nw.querySelector(s)]);
+    if (parts.some(([o, n]) => !o || !n)) { app.innerHTML = html; return; }
+    parts.forEach(([o, n], i) => { if (i === 3) { o.replaceWith(n); return; } for (const a of [...o.attributes]) if (!n.hasAttribute(a.name)) o.removeAttribute(a.name); for (const a of [...n.attributes]) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value); A.morph(o, n.innerHTML); });
+  }
+  let lastRi = null;
   function render() {
     if (A.applyBuddyTheme) A.applyBuddyTheme(); /* màu nhấn theo bé, sau khi nội dung từ admin đã nạp */
     if (A.applyUiZoom) A.applyUiZoom(); /* cỡ hiển thị trên máy tính (admin: Cài đặt › Cỡ hiển thị) */
@@ -124,8 +136,8 @@
     shown = hash;
     if (cur && cur.unmount) cur.unmount();
     if (A.tts) A.tts.stop(); /* rời màn hình nào thì tắt tiếng đang đọc */
-    let v = null;
-    for (const [re, fn] of routes) { const m = hash.match(re); if (m) { v = fn(m); break; } }
+    let v = null, ri = -1;
+    for (let i = 0; i < routes.length; i++) { const m = hash.match(routes[i][0]); if (m) { v = routes[i][1](m); ri = i; break; } }
     /* Khách mở trang cần tài khoản (link cũ, gõ tay): thẻ mời đăng nhập thay cho trang */
     if (G0 && A.loginWall) { const w = GUEST_WALL.find((x) => x[0].test(hash)); if (w) v = A.loginWall(w[1], w[2]); }
     /* Khách mở trang không có trong menu khách (Khóa học, Module, Hỏi Mentor): về Trang chủ, cuộn tới bảng so sánh khóa / Module */
@@ -134,10 +146,15 @@
     v = v || A.views.notFound();
     cur = v;
     document.title = v.title + ' · The Tutors';
+    /* Hiệu ứng chuyển trang (18/12/2026, anh: "chuyển trang hơi kém"): chỉ khi sang màn khác (khác mẫu đường dẫn), không khi lần đầu mở app,
+       vẽ lại sau khi sửa nội dung (A.reroute) hay bấm chương / mục con trong cùng một màn (Sổ tay, Từ vựng...) */
+    const anim = !A._noPageIn && lastRi !== null && ri !== lastRi;
+    A._noPageIn = false; lastRi = ri;
     if (v.full) { app.innerHTML = '<div id="full"></div>'; v.mount(document.getElementById('full')); }
-    else { app.innerHTML = shell(v, hash); if (v.mount) v.mount(); }
+    else { swapShell(v, hash); if (v.mount) v.mount(); }
     syncPath();
     window.scrollTo(0, isBack && scrollMem[hash] ? scrollMem[hash] : 0);
+    if (anim && A.pageIn) A.pageIn(document.getElementById(v.full ? 'full' : 'view'), isBack);
     if (/\/ban-dong-hanh$/.test(hash)) { const el = document.getElementById('buddy'); if (el) el.scrollIntoView(); }
     if (gGo) { const el = document.getElementById(gGo); if (el) el.scrollIntoView({ block: 'start' }); }
     if (A.onRendered) A.onRendered();
@@ -145,7 +162,7 @@
   }
   A.rerenderView = () => rerender();
   /* Vẽ lại màn hình hiện tại từ đầu (sau khi nội dung vừa được sửa): không hỏi "thoát bài", giữ nguyên URL */
-  A.reroute = () => { const y = scrollY; A._skipGuard = true; shown = canon(); render(); scrollTo(0, y); };
+  A.reroute = () => { const y = scrollY; A._skipGuard = true; A._noPageIn = true; shown = canon(); render(); scrollTo(0, y); };
   A.curView = () => cur;
   /* Vẽ lại màn hình hiện tại (bấm lọc, đổi tab, chọn kỳ thi...) mà không làm trang nhảy:
      neo vào chính nút vừa bấm, vẽ xong thì cuộn sao cho nút đó đứng đúng chỗ cũ trên màn hình (phần phía trên có cao thấp đi cũng không xê dịch).

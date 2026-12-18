@@ -383,3 +383,9 @@ Trang danh mục (khóa học, gói, module...) luôn hiện đủ mục cho ng�
 - Nút cuối thanh toán dài (vd "Đăng nhập để thanh toán") được xuống dòng, không che số tiền.
 
 - **Thẻ bán khóa không được hời hợt** (anh 18/12/2026): thẻ nào có nút mua phải trả lời đủ năm câu người mua hỏi, đọc lướt từ trên xuống: học xong được gì (đầu ra), bao lâu (số buổi, giờ, tuần), ai nên chọn, học thế nào / học gì, giá và hạn. Lấy từ dữ liệu khóa, không viết riêng. So giá phải so cùng điều kiện (không so Trọn bộ 12 tháng chung với khóa lẻ 12 tháng mỗi khóa để thổi số tiết kiệm). Khóa không thuộc gói nào thì không nhắc gói đó trên thẻ (`A.planPrice` chỉ ghi "hoặc Trọn bộ" cho khóa trong lộ trình).
+
+## 35. Chuyển trang: khung đứng yên, chỉ nội dung đổi (18/12/2026, anh: "hiệu ứng chuyển trang hơi kém")
+- Sang trang khác thì menu trái, thanh trên, thanh tab dưới **không được dựng lại**: app chỉ thay vùng nội dung (`swapShell` trong `src/js/app.js`, sửa chỗ đổi của khung bằng `A.morph`), menu trái giữ chỗ đang cuộn. Trang quản trị, Cổng Mentor giữ chỗ cuộn menu trái khi chuyển mục.
+- Vùng nội dung vào bằng một hiệu ứng chung `A.pageIn` (`src/js/util.js`): hiện dần và nhích lên 8px trong 0,24 giây. Chỉ hiện dần (0,18 giây), không nhích: khi quay lại trang trước, màn toàn màn hình (buổi học, phòng thi), trang có thanh `position:fixed` bên trong (thanh cuộc gọi Hỏi Mentor, nút kéo Sổ tay), admin nhảy tới ô vừa tìm.
+- Không hiệu ứng khi: mở app lần đầu, vẽ lại sau khi sửa nội dung (`A.reroute`), bấm lọc / đổi tab trong trang (`rerender`), đổi chương / mục con trong cùng một màn (cùng mẫu đường dẫn, vd Sổ tay), đổi thẻ trong cùng khóa / module ở admin (thanh `.qtr-tabs`). Máy bật giảm chuyển động: không hiệu ứng.
+- Không tự thêm hiệu ứng vào trang riêng lẻ (trượt ngang, thu phóng...): mọi trang dùng chung `A.pageIn` để cảm giác giống nhau. Màn mới không gắn sự kiện thẳng vào phần tử của khung, không chèn phần tử vào khung (khung được giữ lại giữa các trang).

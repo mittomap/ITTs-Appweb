@@ -141,6 +141,14 @@ window.App = window.App || {};
   const svg = (d, s = 20, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   /* Vẽ lại không nháy (16/12/2026): so HTML mới với trang đang hiện, chỉ sửa chỗ khác. Phần tử có data-keep (khung Zoom đang chạy)
      được giữ nguyên tại chỗ, không bị gỡ ra gắn lại (gỡ ra gắn lại làm video nháy đen). Ô đang gõ giữ nguyên chữ; <details> giữ trạng thái mở */
+  /* Hiệu ứng vào trang (18/12/2026, anh: "chuyển trang hơi kém"): vùng nội dung hiện dần và nhích lên 8px (0,24 giây). Chỉ hiện dần, không nhích (flat):
+     quay lại trang trước, màn toàn màn hình (#full), hay trang có thanh position:fixed bên trong (transform làm lệch thanh đó).
+     Dùng Web Animations (không dùng class) để A.morph vẽ lại giữa chừng không cắt hiệu ứng. Dùng chung cho app (app.js), trang quản trị và Cổng Mentor (admin.js) */
+  A.pageIn = (el, flat) => {
+    if (!el || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (flat || el.id === 'full' || el.querySelector('.mq-callbar, .gb-grip, .gb-fig.zoom')) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+    else el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  };
   A.morph = (el, html) => {
     const tpl = document.createElement('template'); tpl.innerHTML = html;
     const act = document.activeElement;
