@@ -444,6 +444,20 @@
     ['hMet', 'Lịch sử: nhãn đã gặp', 'Đã gặp Mentor'],
     ['hWith', 'Lịch sử lượt gặp: tên Mentor đã gặp ({who})', 'Gặp {who}'],
     ['hDur', 'Lịch sử lượt gặp: thời lượng đã gặp ({t} dạng phút:giây)', 'thời lượng {t}'],
+    ['mOnDuty', 'Cổng Mentor: dòng "Bạn đang trực." khi phòng đang chờ học viên', 'Cứ để trang này mở (có thể làm việc khác ở tab khác). Có học viên vào hàng, app đổ chuông và tự mở phòng Mentor. Đóng trang quá 3 phút thì ca tự kết thúc; mất mạng quá 3 phút thì phòng tạm đóng với học viên tới khi có mạng lại.'],
+    ['mEndSoon', 'Cổng Mentor: báo trước khi hết giờ trực · {n} = số phút còn lại, {time} = giờ hết ca, {cut} = giờ nhận lượt cuối, {wait} = câu số người chờ (để trống nếu không ai chờ)', 'Còn {n} phút hết giờ trực ({time}). Học viên được nhận lượt cuối đến {cut}{wait}.'],
+    ['mEndSoonX', 'Cổng Mentor: báo trước khi hết giờ trực, khi đã qua giờ nhận lượt cuối · {n}, {time}, {wait} như dòng trên', 'Còn {n} phút hết giờ trực ({time}), đã ngừng nhận lượt mới{wait}.'],
+    ['mEndInTurn', 'Cổng Mentor: báo khi đã hết giờ trực mà đang trong lượt với học viên · {time} = giờ hết ca', 'Đã hết giờ trực ({time}). Bạn xong lượt đang dở rồi hẵng kết thúc ca nhé.'],
+    ['mEndEmpty0', 'Cổng Mentor: báo khi đã hết giờ trực, không còn ai chờ và đã tắt tự kết thúc (số phút rảnh = 0) · {time} = giờ hết ca', 'Đã hết giờ trực ({time}), không còn ai chờ. Bấm Kết thúc ca để nghỉ.'],
+    ['mAutoYou', 'Cổng Mentor: chữ thay cho {who} khi đúng Mentor đang xem', 'bạn'],
+    ['mEndWait', 'Cổng Mentor: phần "{wait}" trong các báo hết ca · {n} = số học viên đang chờ', ', đang có {n} học viên chờ'],
+    ['mEndNow', 'Cổng Mentor: báo khi đã hết giờ trực mà còn người chờ · {time} = giờ hết ca, {n} = số người chờ', 'Đã hết giờ trực ({time}). Còn {n} học viên đang chờ: bạn tiếp nốt, hoặc bấm Kết thúc ca (người còn chờ chuyển sang Mentor khác hoặc sang hỏi qua tin nhắn).'],
+    ['mEndEmpty', 'Cổng Mentor: báo khi đã hết giờ trực và không còn ai chờ · {time} = giờ hết ca, {m} = số phút rảnh thì tự kết thúc', 'Đã hết giờ trực ({time}), không còn ai chờ. Bấm Kết thúc ca để nghỉ; phòng rảnh {m} phút thì app tự kết thúc ca.'],
+    ['mEndBtn', 'Cổng Mentor: nút trên các báo hết ca', 'Kết thúc ca'],
+    ['mIdleEnd', 'Cổng Mentor: đếm ngược trước khi tự kết thúc ca (hết giờ, phòng rảnh) · {s} = số giây', 'Ca sẽ tự kết thúc sau {s} giây vì đã hết giờ trực và không còn ai chờ.'],
+    ['mIdleKeep', 'Cổng Mentor: nút giữ ca trên báo đếm ngược', 'Vẫn trực'],
+    ['mAutoConn', 'Cổng Mentor, màn đăng nhập, Tổng quan, Vào trực: ca tự kết thúc vì đóng trang hoặc mất kết nối · {time} = giờ, {who} = "bạn" hoặc tên Mentor (màn đăng nhập)', 'Ca trực của {who} đã tự kết thúc lúc {time} vì trang Điều hành bị đóng hoặc mất kết nối quá 3 phút. Học viên đang chờ lúc đó (nếu có) đã được chuyển sang Mentor khác hoặc sang hỏi qua tin nhắn.'],
+    ['mAutoIdle', 'Cổng Mentor, thông báo lúc tự kết thúc và màn đăng nhập, Tổng quan, Vào trực: ca tự kết thúc vì hết giờ và không ai chờ · {time} = giờ, {who} = "bạn" hoặc tên Mentor', 'Ca trực của {who} đã tự kết thúc lúc {time} vì hết giờ trực và không còn ai chờ.'],
     ['cAgree', 'Ô đồng ý (luật bảo vệ dữ liệu cá nhân): hiện lần đầu gửi câu hỏi hoặc xếp hàng gặp Mentor, ngay trên nút', 'Mình đồng ý chia sẻ tên, câu hỏi, tệp kèm và kết quả học với Mentor The Tutors để được hỗ trợ.'],
     ['cPolicy', 'Ô đồng ý: chữ của liên kết chính sách', 'Xem chính sách'],
     ['cPolicyUrl', 'Ô đồng ý: địa chỉ trang chính sách bảo mật', 'https://thetutors.edu.vn/chinh-sach-bao-mat/'],
@@ -561,6 +575,8 @@
     lastMins: 5, /* nhận lượt cuối: người mới chỉ vào hàng chờ khi còn kịp bắt đầu lượt trước giờ hết khung trực ít nhất ngần này phút */
     warnMins: 1,
     callSecs: 30, /* anh đổi 17/12/2026: mỗi lần gọi chờ 30 giây */
+    endWarnMins: 10, /* Cổng Mentor: báo trước khi hết giờ trực (phút) (anh hỏi 18/12/2026) */
+    idleEndMins: 5, /* Hết giờ trực mà phòng rảnh, không ai chờ: sau ngần này phút app tự kết thúc ca (có đếm ngược 60 giây) */
     breakSecs: 30, /* Tạm nghỉ giữa các lượt (giây). Hết giờ app tự mời người kế tiếp (anh chốt 16/12/2026) */
     maxCalls: 2,
     maxQueue: 20,

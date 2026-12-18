@@ -96,7 +96,7 @@ function mqOwn(r) { return Array.isArray(r.slots) ? r.slots.filter(function (s) 
 /* Phòng mở khi có Mentor đang trực ở phòng đó (bấm Bắt đầu ca trực ở admin › Điều hành Mentor), trong hay ngoài khung giờ đều được.
    Khung giờ chỉ để ghi "Trong giờ" / "Ngoài giờ". Mỗi phòng một Mentor: S.live[phòng] = { at: nhịp cuối, by: tên, cid: mã máy }.
    Trang Điều hành gửi nhịp (live=p1, cid=…) mỗi lần cập nhật; quá MQ_LIVE_MS không có nhịp (đóng trang, mất mạng) thì phòng tự tắt */
-var MQ_LIVE = {}, MQ_LIVE_MS = 10 * 60 * 1000;
+var MQ_LIVE = {}, MQ_LIVE_MS = 3 * 60 * 1000; /* 18/12/2026 (anh hỏi Mentor tắt tab): 10 phút còn 3 phút; không tắt ngay vì F5, rớt mạng ngắn, tab nền bị trình duyệt làm chậm (~1 nhịp/phút) */
 function mqLiveAt(id) { var v = MQ_LIVE[id]; return v && typeof v === 'object' ? +v.at || 0 : +v || 0; }
 function mqLiveOn(id, t) { return (t || Date.now()) - mqLiveAt(id) < MQ_LIVE_MS; }
 function mqLiveNow(C, t) { return mqRooms(C).filter(function (r) { return mqLiveOn(r.id, t); }).map(function (r) { return r.id; }); }

@@ -120,7 +120,7 @@ Nút nào bị tắt ở tài khoản thì Zoom tự bỏ khỏi thanh công c�
 
 1. Mentor mở Cổng Mentor (`mentor.html`), nhập mã đăng nhập, cho phép mic và camera (nút "Cho phép mic, camera" ngay trên trang), bấm **Vào trực**. Máy chủ tự xếp vào phòng còn trống (Phòng 1 trước). Phòng sáng trong app, học viên xếp hàng được ngay. Ngoài khung giờ vẫn vào được, app chỉ ghi "Ngoài giờ gặp Mentor". Lần bấm này cũng bật âm thanh để app gọi thầy; trình duyệt chặn tiếng thì trang hiện nút Bật âm thanh.
 2. Hàng trống thì không cần vào phòng, cứ để trang mở (trang ghi "Bạn đang trực"). Có người vào hàng, app đổ chuông, đọc to lặp lại mỗi 20 giây và tự mở phòng Mentor ngay trong trang (là chủ phòng nếu đã có app Server-to-Server OAuth). Học viên chỉ được gọi khi phòng của thầy đã mở xong. Hàng trống 3 phút thì app tự rời phòng, vẫn đang trực.
-3. Giữ trang mở trong lúc trực. Đồng hồ lượt chỉ chạy khi cả Mentor và học viên có mặt. Mentor mất kết nối quá 3 phút thì học viên đang gặp về đầu hàng chờ. Xong thì bấm **Kết thúc ca**; học viên còn trong phòng về hàng chờ, giữ thứ tự.
+3. Giữ trang mở trong lúc trực. Đồng hồ lượt chỉ chạy khi cả Mentor và học viên có mặt. Mentor mất kết nối quá 3 phút thì học viên đang gặp về đầu hàng chờ. Xong thì bấm **Kết thúc ca**; học viên còn trong phòng về hàng chờ, giữ thứ tự. Quên bấm: hết giờ trực mà phòng rảnh 5 phút thì app tự kết thúc ca; đóng trang hoặc mất mạng quá 3 phút thì máy chủ tự tắt phòng.
 4. Không ai trực thì học viên thấy form gửi tin nhắn hỏi Mentor.
 
 ## Tạo và nối Phòng 2
