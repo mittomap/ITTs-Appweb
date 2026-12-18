@@ -229,7 +229,8 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 
 - Thông báo nổi dùng `A.toast(msg)` (kiểu, vị trí, loại: mục 22); đủ lâu để đọc: tối thiểu `DISPLAY.toastSecs` giây, câu dài tự lâu hơn.
 - Thông báo người dùng phải hành động hoặc dễ lỡ (sắp hết lượt, hết phòng, lỗi máy chủ, hết giờ nhận lượt) dùng `A.toast(msg, { long: true })`: ở lâu hơn (mọi thông báo đều có nút đóng).
-- Lúc đang tải dữ liệu quyết định giao diện (vd. danh sách vào không cần mã), chỉ hiện màn chờ; không hiện bản tạm rồi mới đổi (giao diện nhảy, người dùng tưởng sai cài đặt).
+- Lúc đang tải dữ liệu quyết định giao diện (vd. dòng gợi ý token dùng thử ở thẻ đăng nhập Cổng Mentor), chỉ hiện màn chờ; không hiện bản tạm rồi mới đổi (giao diện nhảy, người dùng tưởng sai cài đặt).
+- **Màn đăng nhập là một cổng riêng (anh 18/12/2026, Cổng Mentor):** trang quản trị và Cổng Mentor dùng chung một khuôn thẻ giữa trang (`.mp-login-card`: logo, nhãn "Dành cho …", tiêu đề, ô nhập, nút chính, dòng nhỏ, dòng gợi ý tài khoản/token dùng thử ở cuối), không menu, không khối nào của trang bên trong. Thoát (Đăng xuất, kết thúc ca ở Cổng Mentor) là về thẻ này ngay, không để người dùng ở lại trang cũ. Dòng gợi ý dùng thử đặt dưới nút, chữ nhỏ, sửa được trong admin, để trống là ẩn; giá trị cần gõ (token) bấm vào là điền.
 
 
 ## 22. Thông báo nổi (toast): phân loại, vị trí, thời gian (17/12/2026, anh góp ý "thông báo Mentor không nên chỉ là dải đen bên dưới")
@@ -383,3 +384,16 @@ Trang danh mục (khóa học, gói, module...) luôn hiện đủ mục cho ng�
 - Nút cuối thanh toán dài (vd "Đăng nhập để thanh toán") được xuống dòng, không che số tiền.
 
 - **Thẻ bán khóa không được hời hợt** (anh 18/12/2026): thẻ nào có nút mua phải trả lời đủ năm câu người mua hỏi, đọc lướt từ trên xuống: học xong được gì (đầu ra), bao lâu (số buổi, giờ, tuần), ai nên chọn, học thế nào / học gì, giá và hạn. Lấy từ dữ liệu khóa, không viết riêng. So giá phải so cùng điều kiện (không so Trọn bộ 12 tháng chung với khóa lẻ 12 tháng mỗi khóa để thổi số tiết kiệm). Khóa không thuộc gói nào thì không nhắc gói đó trên thẻ (`A.planPrice` chỉ ghi "hoặc Trọn bộ" cho khóa trong lộ trình).
+
+## 35. Họa tiết nền không nằm sau chữ, nút (18/12/2026, anh: "ái nền hình như làm rối mắt nhỉ" về khung chào Trang chủ)
+- Họa tiết LẶP (lát cam, tim, hạt dâu, chấm, sọc..., kể cả đặt bằng `::before`/`::after`) chỉ được nằm ở vùng thuần trang trí hoặc thanh dữ liệu không có chữ, nút, ô bấm, ảnh bé: ảnh bìa khóa học `.c-cover`, sọc báo trạng thái `.wk-bar i.few`, `.mqw-bar i.few`, `.ve-seg.fast .ve-bar`, tay nắm kéo. Khung có chữ, lời thoại, nút, thanh chọn thì dùng nền trơn hoặc chuyển màu nhạt. Quầng sáng, chuyển màu trơn (vd `.mp-login`, `.mqh-zcall`) không phải họa tiết, được phép.
+- Làm mờ dần (mask) không đủ: khung chào hẹp, trên điện thoại nội dung phủ kín khung nên họa tiết vẫn lọt sau chữ. Không "giảm độ đậm" để giữ lại; bỏ hẳn ở vùng có nội dung.
+- Bản sắc của bé đã có màu nhấn, nền nhạt theo bé và chính hình bé: không cần thêm họa tiết.
+- `--bdm` (họa tiết từng bé) vẫn khai báo trong `src/css/app.css` chỉ để web giới thiệu đọc qua `sync-from-app.js`; app không dùng. Kiểm: `grep -rn "var(--bdm" src/` phải ra rỗng.
+- Áp dụng cả app, admin, Cổng Mentor và web giới thiệu (web: `.hero-band::before`, `.buddy::before`, `.stage::before` trong `assets/css/site.css` do thread web rà). Khi audit, chụp cả điện thoại (360px) và chế độ tối: chỗ máy tính còn trống, điện thoại thường bị nội dung đè lên họa tiết.
+
+## 36. Chuyển trang: khung đứng yên, chỉ nội dung đổi (18/12/2026, anh: "hiệu ứng chuyển trang hơi kém")
+- Sang trang khác thì menu trái, thanh trên, thanh tab dưới **không được dựng lại**: app chỉ thay vùng nội dung (`swapShell` trong `src/js/app.js`, sửa chỗ đổi của khung bằng `A.morph`), menu trái giữ chỗ đang cuộn. Trang quản trị, Cổng Mentor giữ chỗ cuộn menu trái khi chuyển mục.
+- Vùng nội dung vào bằng một hiệu ứng chung `A.pageIn` (`src/js/util.js`): hiện dần và nhích lên 8px trong 0,24 giây. Chỉ hiện dần (0,18 giây), không nhích: khi quay lại trang trước, màn toàn màn hình (buổi học, phòng thi), trang có thanh `position:fixed` bên trong (thanh cuộc gọi Hỏi Mentor, nút kéo Sổ tay), admin nhảy tới ô vừa tìm.
+- Không hiệu ứng khi: mở app lần đầu, vẽ lại sau khi sửa nội dung (`A.reroute`), bấm lọc / đổi tab trong trang (`rerender`), đổi chương / mục con trong cùng một màn (cùng mẫu đường dẫn, vd Sổ tay), đổi thẻ trong cùng khóa / module ở admin (thanh `.qtr-tabs`). Máy bật giảm chuyển động: không hiệu ứng.
+- Không tự thêm hiệu ứng vào trang riêng lẻ (trượt ngang, thu phóng...): mọi trang dùng chung `A.pageIn` để cảm giác giống nhau. Màn mới không gắn sự kiện thẳng vào phần tử của khung, không chèn phần tử vào khung (khung được giữ lại giữa các trang).

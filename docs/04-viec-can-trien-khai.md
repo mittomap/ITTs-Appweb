@@ -73,7 +73,7 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 
 
 ## Màu nhấn theo bé (13/12/2026)
-- Màu nhấn đã đưa vào admin (`BUDDIES.*.accent`), app tự tính bộ màu đạt AA. Còn lại: họa tiết khung chào theo bé vẫn nằm trong CSS; nếu cần bé mới có họa tiết thì thêm ô tải ảnh họa tiết vào admin.
+- Màu nhấn đã đưa vào admin (`BUDDIES.*.accent`), app tự tính bộ màu đạt AA. Họa tiết theo bé (`--bdm` trong CSS) đã bỏ khỏi khung chào app (18/12/2026, docs/10 mục 35); không cần ô họa tiết trong admin nữa trừ khi sau này dùng ở vùng trang trí không có chữ.
 
 ## Tour hướng dẫn và mẹo lần đầu (13/12/2026)
 - Khi có đăng nhập: lưu `itts-tour-state`, `itts-hints-seen` theo tài khoản trên máy chủ (hiện lưu trong trình duyệt, đổi máy sẽ xem lại một lần).
@@ -157,9 +157,9 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 - Bản chính thức: nhận sự kiện vào/ra phòng từ Zoom webhook để đồng hồ lượt chính xác hơn (hiện dùng nhịp trang học viên và danh sách người trong phòng của trang thầy).
 - Thử thật trên Chrome và Safari (máy tính, iPhone, Android): khung video trong trang trên điện thoại, chuông gọi thầy khi tab ở nền, nút Bật âm thanh khi trình duyệt chặn tiếng. Môi trường làm việc chặn CDN Zoom nên chỉ thử được bằng khung giả lập.
 - Nếu học viên vẫn báo "Chưa mở được phòng Mentor": xem mã lỗi trong dòng báo (3712 = chữ ký sai, kiểm khóa SDK; load = chặn tải SDK, thường do trình chặn quảng cáo hoặc mạng).
-- Cổng Mentor (`mentor.html`) đang dùng mã đăng nhập riêng, máy chủ chỉ giữ bản băm trong Script Properties (`MENTOR_TEAM`). Bản chính thức: tài khoản Mentor thật trong hệ phân quyền (mục 3), đăng xuất từ xa, nhật ký ai trực lúc nào.
-- **BẮT BUỘC trước khi app chạy thật (rà bảo mật 17/12/2026):** tắt Không cần mã cho mọi Mentor (bật lại mã đăng nhập), hoặc làm xong đăng nhập thật bên dưới. Lý do: repo và máy chủ Apps Script công khai; ai gọi `mentor_ping` cũng biết tên Mentor đang bật Không cần mã, rồi `mentor_openin` cho vào thay tên đó. Anh đồng ý để tắt mã trong lúc còn là bản demo.
-- Vào phòng không cần mã (17/12/2026) là cách chạy thử: định danh chỉ bằng tên Mentor được bật, không có bảo mật. Bản chính thức: thay bằng đăng nhập thật (link một lần qua email/Zalo hoặc đăng nhập Google) nhưng vẫn giữ trải nghiệm một lần bấm.
+- Cổng Mentor (`mentor.html`) đang dùng token đăng nhập riêng (và token dùng thử công khai, từ 18/12/2026), máy chủ chỉ giữ bản băm trong Script Properties (`MENTOR_TEAM`). Bản chính thức: tài khoản Mentor thật trong hệ phân quyền (mục 3), đăng xuất từ xa, nhật ký ai trực lúc nào.
+- **BẮT BUỘC trước khi app chạy thật (rà bảo mật 17/12, cập nhật 18/12/2026):** tắt Token dùng thử ở admin › Mentor › Tài khoản (token đang công khai ở dòng gợi ý dưới khung đăng nhập cổng và trong ping máy chủ; ai có link cổng cũng vào trực với tên Mentor được chọn, thấy tên, ghi chú học viên), hoặc làm xong đăng nhập thật bên dưới. Máy chủ mới chưa đặt `MENTOR_DEMO` thì token dùng thử BẬT sẵn (`mentor-12345`, anh yêu cầu ấn định).
+- Token dùng thử (18/12/2026, thay vào phòng không cần mã) là cách chạy thử, không có bảo mật. Bản chính thức: thay bằng đăng nhập thật (link một lần qua email hoặc tài khoản trong hệ phân quyền). Dọn dẹp từ 20/12/2026: xóa nhánh phiên `ot:` trong `mqWho` (mentor.gs), `openin`, trường `open` trong `MENTOR_TEAM`.
 - Rớt kết nối: bản chạy thử dựa vào nhịp trang (Mentor 40 giây, học viên báo `here`). Bản chính thức nên dùng webhook Zoom (participant_joined/left) làm nguồn chính, nhịp trang làm dự phòng.
 - Thẻ Hôm nay ở Điều hành buổi (16/12/2026) lấy các lượt đã xong trong ngày của phòng đang trực từ `list` + `hist` mà máy chủ trả về. Bản chính thức: máy chủ trả đủ lượt trong ngày của chính Mentor đó (kể cả khi đổi phòng giữa ca), và cho Mentor sửa ghi chú lượt cũ có kiểm quyền (chỉ người đã gặp hoặc quản trị).
 

@@ -118,7 +118,7 @@ Nút nào bị tắt ở tài khoản thì Zoom tự bỏ khỏi thanh công c�
 
 ## Vào trực (từ 16/12/2026, không còn phân ca)
 
-1. Mentor mở Cổng Mentor (`mentor.html`), nhập mã đăng nhập, cho phép mic và camera (nút "Cho phép mic, camera" ngay trên trang), bấm **Vào trực**. Máy chủ tự xếp vào phòng còn trống (Phòng 1 trước). Phòng sáng trong app, học viên xếp hàng được ngay. Ngoài khung giờ vẫn vào được, app chỉ ghi "Ngoài giờ gặp Mentor". Lần bấm này cũng bật âm thanh để app gọi thầy; trình duyệt chặn tiếng thì trang hiện nút Bật âm thanh.
+1. Mentor mở Cổng Mentor (`mentor.html`), nhập token đăng nhập (hoặc token dùng thử ở dòng gợi ý), cho phép mic và camera (nút "Cho phép mic, camera" ngay trên trang), bấm **Vào trực**. Máy chủ tự xếp vào phòng còn trống (Phòng 1 trước). Phòng sáng trong app, học viên xếp hàng được ngay. Ngoài khung giờ vẫn vào được, app chỉ ghi "Ngoài giờ gặp Mentor". Lần bấm này cũng bật âm thanh để app gọi thầy; trình duyệt chặn tiếng thì trang hiện nút Bật âm thanh.
 2. Hàng trống thì không cần vào phòng, cứ để trang mở (trang ghi "Bạn đang trực"). Có người vào hàng, app đổ chuông, đọc to lặp lại mỗi 20 giây và tự mở phòng Mentor ngay trong trang (là chủ phòng nếu đã có app Server-to-Server OAuth). Học viên chỉ được gọi khi phòng của thầy đã mở xong. Hàng trống 3 phút thì app tự rời phòng, vẫn đang trực.
 3. Giữ trang mở trong lúc trực. Đồng hồ lượt chỉ chạy khi cả Mentor và học viên có mặt. Mentor mất kết nối quá 3 phút thì học viên đang gặp về đầu hàng chờ. Xong thì bấm **Kết thúc ca**; học viên còn trong phòng về hàng chờ, giữ thứ tự. Quên bấm: hết giờ trực mà phòng rảnh 5 phút thì app tự kết thúc ca; đóng trang hoặc mất mạng quá 3 phút thì máy chủ tự tắt phòng.
 4. Không ai trực thì học viên thấy form gửi tin nhắn hỏi Mentor.
@@ -181,6 +181,6 @@ Nên thử trên trang GitHub của app. Khung Zoom có thể không chạy bên
 
 1. Vào admin › Mentor › Đang trực, nhập mật khẩu quản trị Mentor (MENTOR_KEY) ở ô máy chủ (một lần trên máy đó).
 2. Mở admin › Mentor › **Tài khoản Mentor**. Lần đầu đã điền sẵn Thầy Danh và Thầy Tín; sửa tên nếu cần. Không còn phân ca, phân phòng.
-3. Bấm **Tạo mã đăng nhập** ở từng thầy: app lưu lên máy chủ và hiện mã kèm link cổng `https://mittomap.github.io/ITTs-Appweb/mentor.html`. Bấm Chép rồi gửi riêng cho từng thầy (Zalo, email). Máy chủ chỉ giữ bản mã hóa nên không xem lại mã được; quên mã thì tạo mã mới, mã cũ hết dùng ngay.
+3. Bấm **Tạo token đăng nhập** ở từng thầy: app lưu lên máy chủ và hiện token kèm link cổng `https://mittomap.github.io/ITTs-Appweb/mentor.html`. Bấm Chép rồi gửi riêng cho từng thầy (Zalo, email). Máy chủ chỉ giữ bản mã hóa nên không xem lại mã được; quên mã thì tạo mã mới, mã cũ hết dùng ngay.
 4. Thầy mở link, nhập mã, bấm **Vào trực**: app tự xếp vào phòng còn trống (Phòng 1 trước, rồi Phòng 2). Các phòng đều có người thì báo đầy, không cho vào. Quản trị có nút **Kết thúc phòng** ở trang Điều hành buổi. Mentor không cần mật khẩu quản trị và không thấy mật mã Zoom.
 5. Thầy nghỉ: bật **Tạm khóa** rồi Lưu thay đổi, mã của thầy hết dùng.
