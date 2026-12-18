@@ -104,8 +104,8 @@
   const own = (r) => (Array.isArray(r.slots) ? r.slots.filter((x) => x && x.on !== false && x.from && x.to) : []);
   /* Phòng mở khi có Mentor đang trực ở phòng đó (bấm Bắt đầu ca trực ở admin › Điều hành buổi), trong hay ngoài khung giờ đều được.
      Khung giờ chỉ để ghi "Trong giờ" / "Ngoài giờ". Mỗi phòng một Mentor: phòng đã có người trực thì Mentor khác chỉ vào phòng còn lại.
-     Có máy chủ: phòng đang trực và tên người trực do máy chủ trả (res.live, res.liveBy). Bản demo: lưu tại chỗ. Quá 10 phút không có nhịp thì phòng tự tắt */
-  const LIVE_MS = 10 * MIN;
+     Có máy chủ: phòng đang trực và tên người trực do máy chủ trả (res.live, res.liveBy). Bản demo: lưu tại chỗ. Quá 3 phút không có nhịp (khớp MQ_LIVE_MS trong mentor.gs) thì phòng tự tắt */
+  const LIVE_MS = 3 * MIN;
   const lsGet = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
   /* Cổng Mentor (mentor.html) dùng khóa lưu riêng để không lẫn với trang quản trị mở trên cùng máy */
   const PORTAL = window.ITTS_PORTAL === 'mentor', BYK = PORTAL ? 'itts-mp-by' : 'itts-mq-by', CIDK = PORTAL ? 'itts-mp-cid' : 'itts-mq-cid';
@@ -394,7 +394,7 @@
 
   A.mq = {
     turnLeft, paused, hereSet: (v) => { HERE = v || ''; }, zkSet: (room, ids, trust) => { const k0 = ZK.room + '|' + ZK.ids.join(',') + '|' + ZK.tr, n = { room: room || '', ids: ids || [], tr: trust ? 1 : 0 }; ZK = n; if (ADM && api() && k0 !== n.room + '|' + n.ids.join(',') + '|' + n.tr) setTimeout(() => poll(true), 0); }, /* học viên vào / ra Zoom: báo máy chủ ngay, không chờ nhịp 1,5 giây (đồng hồ hai bên dừng / chạy cùng lúc hơn) */
-    say: (t) => say(t), KEY, FORCE, cfg, slots, rooms, roomOpen, liveOn, liveNow, liveBy, myName, hoursNow, setLive, setPause, liveBeat, hb: () => HB, hbSet: (r) => { HB = r || ''; }, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, nextTxt, dayTxt, tx, todaySlots, right, estimate, late, lateMine, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
+    say: (t) => say(t), KEY, FORCE, cfg, slots, rooms, roomOpen, liveOn, liveNow, liveBy, myName, hoursNow, setLive, setPause, liveBeat, liveMs: () => LIVE_MS, hb: () => HB, hbSet: (r) => { HB = r || ''; }, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, nextTxt, dayTxt, tx, todaySlots, right, estimate, late, lateMine, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
     /* Đang tải: có máy chủ mà chưa biết máy chủ có trả lời không, hoặc chưa nhận bản hàng chờ đầu tiên. Lúc này không hiện phòng mẫu trong cài đặt */
     loading: () => { const s = srv(); if (s === 'wait') return true; if (s !== 'ok') return false; read(); return !RS.at && !Array.isArray(RS.ready); },
     roomsOff, roomsAll, api, url, srv, poll, send, uid, meName, consent, consentGet, consentSet, onSync: (f) => subs.push(f), net: () => RS, AKEY, BYK, PORTAL,
