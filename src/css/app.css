@@ -2263,19 +2263,29 @@ html.itts-pv #adm-fab{display:none!important}
 :root{--ac:var(--red);--acD:var(--redD);--acT:var(--redT);--acI:var(--redI)}
 /* Bộ màu của bé do buddy.js tính từ BUDDIES.*.accent (admin sửa được) rồi gắn vào html dạng --bac* */
 html[data-bdt=on]{--ac:var(--bac,var(--red));--acD:var(--bacD,var(--redD));--acT:var(--bacT,var(--redT));--acI:var(--bacI,var(--redI))}
-/* --bdm: họa tiết riêng của bé. App KHÔNG trải sau chữ, nút (docs/10 mục 35); web giới thiệu đọc các dòng này (sync-from-app.js) */
+/* --bdm: họa tiết riêng của bé, chỉ trải quanh vùng bé, không sau chữ, nút (docs/10 mục 35); web giới thiệu đọc các dòng này (sync-from-app.js) */
 html[data-bdt=off]{--bdm:none}
 html[data-bd=cam]{--bdm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E")}
 html[data-bd=dao]{--bdm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E")}
 html[data-bd=dau]{--bdm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23D0182F' opacity='.38'%3E%3Cellipse cx='14' cy='14' rx='2' ry='3.2'/%3E%3Cellipse cx='46' cy='40' rx='2' ry='3.2'/%3E%3C/g%3E%3Cpath d='M40 12l4 3 4-3' fill='none' stroke='%232F9E44' stroke-width='2' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}
 html[data-theme=dark][data-bdt=on]{--acT:color-mix(in srgb,var(--ac) 22%,#1E2128);--acI:var(--bacDI,var(--redI))}
 .nav-a[aria-current=page] svg,.tabbar a[aria-current=page] svg{color:var(--acI)}
-/* Khung chào Trang chủ: nền nhạt theo bé (không họa tiết: khung kín chữ, nút; docs/10 mục 35), bé lớn kèm lời thoại và thanh chọn bé */
+/* Khung chào Trang chủ: nền nhạt theo bé + họa tiết quanh vùng bé (docs/10 mục 35), bé lớn kèm lời thoại và thanh chọn bé */
 .bd-hero{background:linear-gradient(115deg,var(--card) 38%,color-mix(in srgb,var(--acT) 90%,var(--card)));border-color:color-mix(in srgb,var(--ac) 18%,var(--line));transition:background .3s,border-color .3s}
 .bd-hero>*{position:relative}
 .bd-hero .eyebrow{color:var(--acI)}
 .bd-hero h2{text-wrap:balance}
-@media (max-width:380px){.bd-row-stage .bd-chip{gap:4px!important;padding:4px!important}.bd-row-stage .bd-chip b{white-space:nowrap;font-size:13px}.bd-row-stage .bd-chip .mascot{width:22px!important;height:22px!important}.bd-hero .acts>.btn{white-space:normal!important;text-wrap:balance}}
+/* Họa tiết riêng của bé (--bdm) chỉ trải quanh vùng bé (lời thoại, thanh chọn bé), không sau chữ và nút bên trái hoặc phía trên (docs/10 mục 35).
+   Mọi thứ đặt trên họa tiết phải có nền đặc: bóng thoại, thanh chọn bé, quầng sau hình bé, nền viên cho link. */
+.bd-hero .bd-stage,.bd-hero .gta-side{isolation:isolate}
+.bd-hero .bd-stage::before,.bd-hero .gta-side::before{content:"";position:absolute;inset:-28px -28px -28px -24px;z-index:-1;background-image:var(--bdm,none);background-size:64px 64px;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70px);mask-image:linear-gradient(90deg,transparent,#000 70px)}
+.bd-hero .bd-seg,.bd-hero .bd-row-stage .bd-seg{background:var(--card)}
+.bd-hero .bd-stage-top>.mascot{background:radial-gradient(circle,var(--card) 62%,transparent 76%);border-radius:50%}
+/* Khách: cột bé có thẻ học thử lớn bên dưới; họa tiết chỉ quanh bé + lời thoại + thanh chọn, mờ hẳn trước thẻ (không thành dải viền quanh thẻ) */
+.bd-hero .gta-side::before{-webkit-mask-image:linear-gradient(90deg,transparent,#000 70px),linear-gradient(180deg,#000 190px,transparent 270px);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 70px),linear-gradient(180deg,#000 190px,transparent 270px);mask-composite:intersect}
+.bd-hero .bd-more{background:var(--card);padding:3px 12px;border-radius:999px}
+@media (max-width:860px){.bd-hero .bd-stage::before,.bd-hero .gta-side::before{inset:-6px -16px -16px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 56px);mask-image:linear-gradient(180deg,transparent,#000 56px)}.bd-hero .gta-side::before{-webkit-mask-image:linear-gradient(180deg,transparent,#000 56px 150px,transparent 220px);mask-image:linear-gradient(180deg,transparent,#000 56px 150px,transparent 220px)}}
+@media (max-width:380px){.bd-row-stage .bd-chip{gap:4px!important;padding:4px!important}.bd-row-stage .bd-chip b{white-space:nowrap;font-size:13px}.bd-row-stage .bd-chip .mascot{width:22px!important;height:22px!important}.bd-hero .acts>.btn{font-size:14.5px}}
 .bd-stage{display:flex;flex-direction:column;align-items:center;gap:10px;width:340px}
 .bd-stage-top{display:flex;align-items:center;gap:10px;width:100%}
 .bd-bub{position:relative;flex:1;margin:0;padding:10px 14px;border-radius:16px;border-bottom-left-radius:4px;background:var(--card);border:1px solid color-mix(in srgb,var(--ac) 22%,var(--line));font-size:14.5px;line-height:1.45;box-shadow:var(--shadow)}
