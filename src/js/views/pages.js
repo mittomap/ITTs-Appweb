@@ -108,6 +108,18 @@
   };
   /* Kỳ thi mở sẵn ở Luyện tập, Thi thử: khóa đang học; chưa mua khóa nào (khách hay tài khoản mới) thì theo kỳ thi đã chọn ở Trang chủ khách
      (rà 18/12/2026: khách chọn APTIS mà Luyện tập vẫn mở VSTEP) */
+  /* Dòng Mentor ở Trang chủ (anh chọn 18/12/2026, chuyên gia điện thoại: tab Mentor + dòng ở Trang chủ): mọi tài khoản đã đăng nhập.
+     Có gói: Mentor đang trực hay mở lại lúc nào; Mentor tháng chưa bắt đầu: nhắc bắt đầu; chưa có gói: số câu hỏi thử (tài khoản chưa mua đã có ô này
+     trong khối Tài khoản của bạn đang có, nên không lặp). Chữ: admin › Chữ trên app (hmM*). Tắt phòng Mentor (MENTOR_ROOM.on = false) thì ẩn. */
+  A.homeMentor = (owns) => {
+    if ((A.auth && A.auth.guest) || !A.mentor || !A.mq || (A.MENTOR_ROOM && A.MENTOR_ROOM.on === false)) return '';
+    const U = (k, d) => String((A.UI_TEXT || {})[k] || d), M = A.mentor(), has = (M.unl && M.uLeft > 0) || M.left > 0, on = has && !!A.mq.hoursNow();
+    let t, sub;
+    if (has) { t = on ? U('hmMOnT', 'Mentor đang trực') : U('hmMT', 'Hỏi Mentor'); sub = on ? U('hmMOn', 'Vào hàng chờ gặp Mentor qua Zoom, hoặc nhắn câu hỏi') : U('hmMOff', 'Mở lại {luc}. Ngoài giờ bạn vẫn nhắn câu hỏi được.').replace('{luc}', A.mq.nextTxt()); }
+    else if (M.pend) { t = U('hmMPendT', 'Mentor {n} tháng chưa bắt đầu').replace('{n}', M.pend); sub = U('hmMPend', 'Bấm Bắt đầu Mentor ở trang Hỏi Mentor khi bạn cần'); }
+    else { if (!owns) return ''; const f = A.mq.freeLeft ? A.mq.freeLeft() : 0; t = U('hmMT', 'Hỏi Mentor'); sub = f ? U('hmMFree', 'Bạn được hỏi thử {n} câu miễn phí').replace('{n}', f) : U('hmMNone', 'Mentor hỏi bài, chữa bài Viết và Nói. Xem các gói Mentor'); }
+    return `<a class="card gt-s hm-m" href="#/hoi-mentor" data-tour-at="home-mentor"><span class="gt-s-ic">${A.icon.mentor(20)}</span><span><b>${A.esc(t)}</b><small>${A.esc(sub)}</small></span>${on ? `<i class="hm-dot" aria-hidden="true"></i>` : ''}${A.icon.next(16)}</a>`;
+  };
   A.startExam = () => { const my = A.myCourse(), c = A.findCourse(my || A.MAIN_COURSE), g = A.auth && A.auth.guest ? A.guestExam() : store.get().gExam; return !my && GX.includes(g) ? g : (c && c.exam) || 'VSTEP'; };
   /* Khóa học thử của kỳ thi: khóa chính (B1) nếu có bài, không thì khóa đầu tiên có bài trong lộ trình */
   A.trialCourse = (exam) => { const P = (A.pathOf ? A.pathOf(exam) : []).map(A.findCourse).filter((c) => c && A.courseHasLessons(c)); return (exam === 'VSTEP' && A.findCourse(A.MAIN_COURSE)) || P.find((c) => /b1$/.test(c.id)) || P[0] || A.findCourse(A.MAIN_COURSE); };
@@ -195,6 +207,7 @@
           <div class="acts"><a class="btn b-r" data-tour-at="resume" href="${H.href}">${esc(H.btn)} →</a><a class="btn b-o" href="#/luyen-tap">Luyện tập</a></div></div>
         <div class="bd-stage" data-tour-at="buddy"><div class="bd-stage-top">${cam('hi', 112)}<p class="bd-bub">${A.buddyName()}: ${A.line('hi', new Date().getDate())}</p></div>${A.buddyChips('stage')}<a class="b-link bd-more" href="#/ho-so/ban-dong-hanh">Xem phong cách từng bé ›</a></div>
       </section>
+      ${A.homeMentor ? A.homeMentor(owns) : ''}
       ${owns ? '' : `<section class="card pad f-open"><h2>${esc(U2('fHomeT', 'Tài khoản của bạn đang có'))}</h2><div class="f-open-g">${[['test', 'fHomeA', 'Đề luyện tập dùng thử', '#/luyen-tap'], ['timer', 'fHomeB', 'Đề thi thử dùng thử', '#/thi-thu'], ['chart', 'fHomeC', 'Sổ câu sai, Lộ trình, Tiến độ', '#/tien-do'], ['mentor', 'fHomeD', 'Hỏi Mentor 1 câu miễn phí', '#/hoi-mentor']].map((x) => `<a class="gt-s" href="${x[3]}"><span class="gt-s-ic">${icon[x[0]](20)}</span><span><b>${esc(U2(x[1], x[2]))}</b></span>${icon.next(16)}</a>`).join('')}</div></section>`}
       ${A.earlyBanner()}
       ${A.planCard ? A.planCard() : ''}

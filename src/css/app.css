@@ -3476,3 +3476,7 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .f-open h2{font-size:18px;margin:0 0 10px}.f-open-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 @media (max-width:860px){.f-open-g{grid-template-columns:1fr 1fr}}
 .gt-nudge{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--grn) 9%,var(--card));font-size:14px}.gt-nudge>svg{color:var(--grn);flex:none}.gt-nudge span{flex:1;min-width:200px}
+
+/* Dòng Mentor ở Trang chủ (pages.js A.homeMentor): một hàng ngang ở mọi cỡ màn, chấm xanh khi Mentor đang trực */
+.hm-m.gt-s{padding:12px 14px}.hm-dot{width:9px;height:9px;border-radius:50%;background:var(--grn,#16a34a);flex:none}
+@media (max-width:700px){.hm-m.gt-s{flex-direction:row;align-items:center;gap:10px;padding:12px}.hm-m.gt-s>svg:last-child{display:block}}

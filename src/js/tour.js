@@ -27,6 +27,7 @@
     modules: { name: 'Menu: Module khác', side: 'right' },
     examreg: { name: 'Menu: Đăng ký thi (điện thoại: chỉ khi chưa có gói Mentor dùng được; có gói thì tab Mentor thay chỗ, Đăng ký thi mở ở Hồ sơ)', side: 'right' },
     mentor: { name: 'Menu: Hỏi Mentor (máy tính luôn có; điện thoại: tab Mentor khi có gói Mentor dùng được, thay chỗ tab Đăng ký)', side: 'right' },
+    'home-mentor': { name: 'Trang chủ: dòng Mentor (đang trực, giờ mở lại, câu hỏi thử; tài khoản đã đăng nhập)' },
     'mentor-go': { name: 'Trang chủ, Hồ sơ: nút Hỏi Mentor trên ô Mentor (chỉ khi có gói Mentor dùng được)' },
     progress: { name: 'Menu: Tiến độ (chỉ có trên máy tính, máy tính bảng)', side: 'right' },
     guidebook: { name: 'Menu: Sổ tay hướng dẫn (chỉ có trên máy tính, máy tính bảng)', side: 'right' },
