@@ -32,8 +32,8 @@
     selfTip: 'Nếu chưa chắc:',
     /* Quyền vào bài: chưa mua hoặc khóa đã hết hạn thì chỉ học thử trialSes buổi đầu; buổi sau hiện trang mời mua / gia hạn. {khoa} = tên khóa, {ngay} = ngày hết hạn, {n} = số buổi học thử */
     trialSes: 1,
-    /* Khách (chưa đăng nhập, src/js/auth.js): số đề Luyện tập mỗi kỹ năng và số đề Thi thử mỗi kỳ thi được làm thử; quá thì mời tạo tài khoản */
-    guestPractice: 1,
+    /* Khách (chưa đăng nhập, src/js/auth.js): số đề Luyện tập (mỗi kỳ thi, mỗi đề một kỹ năng khác nhau) và số đề Thi thử mỗi kỳ thi được làm thử; còn lại hiện ổ khóa (anh 18/12/2026: chỉ mở 1-2 chỗ) */
+    guestPractice: 2,
     guestMocks: 1,
     lockNoneTitle: 'Buổi này dành cho học viên của khóa',
     lockNoneText: 'Bạn đang học thử {n} buổi đầu của {khoa}. Mua khóa để học tiếp toàn bộ, tiến độ đã làm vẫn giữ nguyên.',
@@ -658,13 +658,13 @@
     loginWhy_module: 'Module dùng được khi bạn có tài khoản và một khóa học còn hạn. Đăng nhập để xem module của bạn.',
     signupName: 'Họ và tên', signupPhone: 'Số điện thoại', signupPass: 'Mật khẩu (ít nhất 5 ký tự)', signupNote: 'Tiến độ bạn đã học thử trên máy này được chuyển sang tài khoản mới.',
     loginHint: 'Bản demo: học viên mẫu demo / 12345 · quản trị admin / 12345', admLoginHint: 'Bản demo: admin / 12345', logoutTitle: 'Đăng xuất?', logoutText: 'Tiến độ vẫn nằm trong tài khoản trên máy này. Đăng nhập lại là thấy đủ.', logoutBtn: 'Đăng xuất', acctTitle: 'Tài khoản đang đăng nhập',
-    guestWallTitle: 'Đăng nhập để dùng phần này', guestLockBtn: 'Tạo tài khoản để làm', guestLockTag: 'Cần tài khoản', coLoginBtn: 'Đăng nhập để thanh toán', guestTryNote: 'Bạn đang dùng thử: {luyen} đề mỗi kỹ năng, {thithu} đề thi thử mỗi kỳ thi. Tạo tài khoản miễn phí để làm thêm.',
+    guestWallTitle: 'Đăng nhập để dùng phần này', guestLockBtn: 'Tạo tài khoản để làm', guestLockTag: 'Cần tài khoản', coLoginBtn: 'Đăng nhập để thanh toán', guestTryNote: 'Bạn đang dùng thử {luyen} đề luyện, {thithu} đề thi thử mỗi kỳ thi. Tạo tài khoản miễn phí để làm thêm.', guestLockLine: 'Mở khi có tài khoản', guestLockPaid: 'Mở khi mua khóa', guestMore: '+{n} {dv} nữa · mở khi có tài khoản', guestMorePaid: '+{n} {dv} nữa · mở khi mua khóa', guestLessonSub: 'Học thử Buổi 1, chưa cần tài khoản', guestFmt: 'Cấu trúc đề',
     /* Trang chủ của khách: {khoa} = khóa học thử, {kythi} = kỳ thi, {thithu} {luyen} = số đề khách làm thử (Quy tắc học) */
     gEyebrow: 'Chào bạn', gHeroTitle: 'Học thử miễn phí, thấy hợp rồi hãy mua', gExamQ: 'Bạn thi gì?', gUnsure: 'Chưa rõ', gPick: 'Chọn kỳ thi để app gợi ý khóa học thử và các gói phù hợp.',
     gHeroText: 'Học thử miễn phí Buổi 1 khóa {khoa}, không cần tài khoản. Thấy hợp rồi hãy chọn gói.', gHeroDone: 'Bạn đã học thử xong Buổi 1 khóa {khoa}. Chọn gói để học tiếp, tiến độ được giữ lại khi bạn tạo tài khoản.',
     gTrialBtn: 'Học thử Buổi 1', gCoursesBtn: 'Xem các khóa', gUnsureText: 'Chưa rõ trình độ? Làm một đề thi thử để biết bậc của bạn, rồi chọn khóa vừa sức.', gUnsureBtn: 'Làm đề thi thử',
     gPlansTitle: 'Các gói {kythi}', gPlanBtn: 'Chọn gói', gPlansNote: 'Bấm Chọn gói để xem đơn. Đến bước thanh toán, bạn đăng nhập hoặc tạo tài khoản; hạn dùng tính từ ngày mua.',
-    gTrialIncl: 'Học thử gồm: Buổi 1 của mỗi khóa, {thithu} đề thi thử, {luyen} đề luyện tập mỗi kỹ năng.', gAsk: 'Cần hỏi trước? Nhắn tư vấn viên qua Zalo', gHaveAcc: 'Đã có tài khoản?', gNoAcc: 'Chưa có?', gSignupFree: 'Tạo tài khoản miễn phí', gBuddy: 'Học thử một buổi với mình nhé, chưa cần tài khoản đâu!',
+    gTrialIncl: 'Học thử gồm: Buổi 1 của mỗi khóa, {luyen} đề luyện và {thithu} đề thi thử mỗi kỳ thi.', gAsk: 'Cần hỏi trước? Nhắn tư vấn viên qua Zalo', gHaveAcc: 'Đã có tài khoản?', gNoAcc: 'Chưa có?', gSignupFree: 'Tạo tài khoản miễn phí', gBuddy: 'Học thử một buổi với mình nhé, chưa cần tài khoản đâu!',
     sideMine: 'Tiếp tục học', sideMineC: 'Khóa đang học', grpMine: 'Khóa đang học', /* thanh bên; nhãn nhóm đề ở Luyện tập, Thi thử */
     topVstep: 'Câu hỏi VSTEP', /* nhãn nhỏ trên khối Luyện nhanh khi học viên đang xem kỳ thi khác */
     durHead: '{buoi} buổi · {gio} giờ · {tuan} tuần', durSub: 'Mỗi buổi {moiBuoi}, {soBuoi} buổi/tuần.', /* trang khóa › Thời lượng (khóa có số phút và số buổi/tuần theo chính sách sale): {buoi} số buổi, {gio} tổng giờ, {tuan} số tuần, {moiBuoi} thời lượng một buổi, {soBuoi} số buổi mỗi tuần */

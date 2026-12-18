@@ -8,7 +8,7 @@
   document.body.appendChild(el);
   let bub = null, lastShow = 0, tq = null;
   const newLine = () => { bub = A.bubbleLine ? A.bubbleLine() : { text: A.lineText('tutor', 0) }; lastShow = Date.now(); };
-  const bubbleHidden = () => sessionStorage.getItem(KEY) === '0';
+  const bubbleHidden = () => sessionStorage.getItem(KEY) === '0' || !!(A.auth && A.auth.guest); /* khách: không bật lời bé tự động (che thẻ), vẫn có nút bé */
   /* Bấm bé: mở hộp Hỏi Mentor (A.mentorAsk) kèm sẵn trang đang xem. Kênh "Nhắn cho Tutor" cũ chỉ lưu trên máy nên đã gộp vào Hỏi Mentor. */
   const ask = () => {
     if (!A.mentorAsk) return;

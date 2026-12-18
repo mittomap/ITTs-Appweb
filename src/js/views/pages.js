@@ -123,7 +123,7 @@
           return `<article class="card pad g-plan"><div class="g-plan-h"><b>${esc(A.planName(p, exam))}${A.coursePlans && A.coursePlans().includes(p) ? ' · ' + esc(A.courseName(c)) : ''}</b>${p.best ? A.bestMark() : ''}</div><p class="muted">${esc(A.priceSub(p, exam))}</p>${p.bundle && A.bundleInc ? A.bundleInc(exam, p) : ''}
             <div class="g-plan-f"><span class="g-price">${ep != null && ep < +p.price ? `<s>${A.money(+p.price)}</s>` : ''}<b>${A.money(pr)}</b></span><button class="btn ${p.best ? 'b-r' : 'b-o'}" data-checkout="${esc(c.id)}" data-plan="${esc(p.id)}">${icon.cart(16)} ${esc(T('gPlanBtn', 'Chọn gói'))}</button></div></article>`; }).join('')}</div>
         <p class="muted g-note">${esc(T('gPlansNote', 'Bấm Chọn gói để xem đơn. Đến bước thanh toán, bạn đăng nhập hoặc tạo tài khoản; hạn dùng tính từ ngày mua.'))}</p></section>` : '';
-      const incl = T('gTrialIncl', 'Học thử gồm: Buổi 1 của mỗi khóa, {thithu} đề thi thử, {luyen} bài luyện tập mỗi kỹ năng.', { thithu: Math.max(0, A.rule('guestMocks')), luyen: Math.max(0, A.rule('guestPractice')) });
+      const incl = T('gTrialIncl', 'Học thử gồm: Buổi 1 của mỗi khóa, {luyen} đề luyện và {thithu} đề thi thử mỗi kỳ thi.', { thithu: Math.max(0, A.rule('guestMocks')), luyen: Math.max(0, A.rule('guestPractice')) });
       const C = A.CONTACT || {}, zalo = String(C.zalo || '').replace(/\D/g, '');
       return `${A.earlyBanner()}
       <section class="hero bd-hero g-hero">
@@ -485,7 +485,8 @@
         if (!tabs.some((t) => t[0] === filter)) filter = 'all';
         let main = '';
         if (filter === 'all') {
-          main = `<div class="path">${S.map((s, i) => sessionRow(s, i, S)).join('')}${UP.map((u) => `
+          const G = A.auth && A.auth.guest, gt = A.guestTrim(S, (s) => A.sessionOpen(c.id, s.id)); /* khách: buổi học thử + 2 buổi khóa + dòng +N (login.js) */
+          main = `<div class="path">${(G ? gt.show : S).map((s) => sessionRow(s, S.indexOf(s), S)).join('')}${G ? A.guestMore(gt.more + UP.length, 'buổi', ` data-checkout="${esc(c.id)}"`) : ''}${(G ? [] : UP).map((u) => `
             <div class="sess locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(16)}</span></span><div class="tx"><span class="k">Buổi ${u.no} · Sắp mở</span><b>${esc(u.title)}</b><small>${esc(u.focus)}</small></div></div>`).join('')}</div>`;
         } else if (filter === 'info') {
           main = A.courseDetail(c, allSes);
@@ -498,9 +499,9 @@
         return `
         <section class="course-hero">
           <div><div class="row" style="justify-content:flex-start;gap:10px">${A.courseAccess(c.id) === 'exp' ? `<span class="tag t-red">${icon.clock(13)} Đã hết hạn · học thử ${Math.max(0, A.rule('trialSes'))} buổi đầu</span>` : c.owned ? `<span class="tag t-grn">${icon.check(13)} Đã sở hữu</span>` : `<span class="tag t-gray">Chưa mua · học thử ${Math.max(0, A.rule('trialSes'))} buổi đầu</span>`}<span class="tag t-gray">${c.sessions} buổi · ${A.sesLen(c)}/buổi</span></div><div class="row" style="justify-content:flex-start;gap:14px;flex-wrap:nowrap;margin-top:10px">${A.levelBadge(c, true)}<h2 style="margin:0">${esc(A.courseName(c))}<small class="h-sub">${esc(c.targetName)} · ${esc(c.band)}</small></h2></div><p class="cd-short">${esc(c.short)}${c.owned ? '' : (c.id === A.MAIN_COURSE ? ' Mỗi buổi gồm 5 phần: Vocabulary, Noticing, Grammar, Practice và VSTEP, kèm đáp án giải thích và tự đánh giá.' : ' Mỗi buổi gồm nhiều phần ngắn, kèm đáp án giải thích và tự đánh giá.')}</p>${c.owned && A.titles ? A.titles.hint(c.id) : ''}${c.owned ? '' : `<div class="acts co-buy">${A.cartBtn ? A.cartBtn(c) : ''}<button class="btn b-r" data-checkout="${c.id}">${icon.cart(18)} Mua khóa · ${(() => { const P = A.coursePlans()[0] || {}, ep = A.earlyPrice(P, false); return A.money(ep != null ? ep : P.price || 0); })()}</button><span class="muted">Đang xem trước, mua để học đủ ${c.sessions} buổi</span></div>`}</div>
-          <div class="ring lg" style="--p:${p}"><span>${p}%<small>hoàn thành</small></span></div>
+          ${A.auth && A.auth.guest ? '' : `<div class="ring lg" style="--p:${p}"><span>${p}%<small>hoàn thành</small></span></div>`}
         </section>
-        <div class="row c-tabs"><div class="filters" role="group" aria-label="Mục" data-tour-at="course-tabs">${tabs.map((t) => `<button data-filter="${t[0]}" aria-pressed="${filter === t[0]}">${t[1]}</button>`).join('')}</div>${A.mistakes ? (() => { const w = A.mistakes.total(c.id); return `<a class="btn btn-sm b-o ws-link" data-tour-at="wrongbook" href="${A.url.mistakes(c.id)}">${icon.redo(15)} Sổ câu sai${w ? ` <i>${w}</i>` : ''}</a>`; })() : ''}</div>
+        <div class="row c-tabs"><div class="filters" role="group" aria-label="Mục" data-tour-at="course-tabs">${tabs.map((t) => `<button data-filter="${t[0]}" aria-pressed="${filter === t[0]}">${t[1]}</button>`).join('')}</div>${A.mistakes && !(A.auth && A.auth.guest) ? (() => { const w = A.mistakes.total(c.id); return `<a class="btn btn-sm b-o ws-link" data-tour-at="wrongbook" href="${A.url.mistakes(c.id)}">${icon.redo(15)} Sổ câu sai${w ? ` <i>${w}</i>` : ''}</a>`; })() : ''}</div>
         ${main}`;
       },
       onClick(b) {
@@ -519,6 +520,8 @@
   /* Khóa có ghi cố định thời lượng buổi (vd 2 giờ theo chính sách khóa) thì thẻ buổi không ghi số phút của phần bài trên app, tránh hai con số khác nhau trên cùng trang */
   const fixedMins = (s) => { const c = A.courseOfSession && A.findCourse ? A.findCourse(A.courseOfSession(s.id)) : null; return !!(c && +c.mins); };
   function sessionRow(s, i, SS) {
+    /* Khách: buổi chưa mở theo gói hiện ổ khóa chung (login.js), không nút Mở buổi, không sổ; bấm là sang đơn mua khóa */
+    if (A.auth && A.auth.guest && !A.sessionOpen(A.courseOfSession(s.id), s.id)) return `<div class="sess-row"><div class="sess locked g-locked" data-checkout="${esc(A.courseOfSession(s.id))}" role="button" tabindex="0"><span class="pring locked"><span>${icon.lock(16)}</span></span><div class="tx"><span class="k">Buổi ${s.no}</span><b>${esc(s.title)}</b>${A.guestLockLine(1)}</div></div></div>`;
     const st = A.sessionStats(s), open = A.sessionUnlocked(i, SS), pct = Math.round(st.pct * 100);
     const state = !open ? 'locked' : pct >= 90 ? 'passed' : st.done ? 'done' : st.started ? 'doing' : 'new';
     const inner = !open ? icon.lock(16) : state === 'passed' ? icon.check(18) : pct + '%';

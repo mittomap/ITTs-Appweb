@@ -68,18 +68,35 @@
     const L = (kind === 'm' ? A.MOCKS : A.PRACTICE) || [], n = Math.max(0, A.rule(kind === 'm' ? 'guestMocks' : 'guestPractice'));
     const exOf = (t) => { const c = A.courseOfT && A.findCourse(A.courseOfT(t)); return (c && c.exam) || t.exam || ''; };
     const T0 = L.find((t) => t && t.id === id); if (!T0) return true;
-    const grp = (t) => exOf(t) + '|' + (kind === 'm' ? '' : t.skill);
-    return L.filter((t) => t && grp(t) === grp(T0)).slice(0, n).some((t) => t.id === id);
+    /* Thi thử: n đề đầu của kỳ thi. Luyện tập: n đề đầu của kỳ thi, mỗi đề một kỹ năng khác nhau (thấy được nhiều dạng mà chỉ mở 1-2 chỗ) */
+    const same = L.filter((t) => t && exOf(t) === exOf(T0)), pick = [];
+    for (const t of same) { if (pick.length >= n) break; if (kind === 'm' || !pick.some((x) => x.skill === t.skill)) pick.push(t); }
+    return pick.some((t) => t.id === id);
   };
-  A.guestLockBtn = () => `<button type="button" class="btn btn-sm b-o" data-login="more" data-login-tab="signup">${A.icon.lock(14)} ${esc(T('guestLockBtn', 'Tạo tài khoản để làm'))}</button>`;
+  /* Ổ khóa chung cho mọi thẻ, dòng khách chưa mở được (anh 18/12/2026: "chỉ mở 1-2 chỗ, còn lại phải có hình ổ khóa").
+     Thẻ giữ nguyên khung (không nhảy bố cục), bỏ mọi nút của thẻ, thay bằng một dòng xám có ổ khóa; bấm cả thẻ mở hộp Tạo tài khoản.
+     guestLocked(html, why): bọc thêm thuộc tính bấm cho thẻ. guestTrim(list, can): mục mở + tối đa 2 mục khóa, phần còn lại gộp thành một dòng "+N". */
+  A.guestLockLine = (paid) => `<p class="g-lock-l">${A.icon.lock(15)}<span>${esc(paid ? T('guestLockPaid', 'Mở khi mua khóa') : T('guestLockLine', 'Mở khi có tài khoản'))}</span></p>`;
+  A.guestLockAttr = (why) => ` data-login="${esc(why || 'more')}" data-login-tab="signup" role="button" tabindex="0"`; /* không đặt aria-label: tên thẻ và dòng ổ khóa nằm sẵn trong thẻ */
+  A.guestTrim = (L, can, keep) => {
+    if (!A.auth || !A.auth.guest) return { show: L, more: 0 };
+    const open = L.filter(can), shut = L.filter((x) => !can(x)), k = keep == null ? 2 : keep;
+    const show = open.length ? L.filter((x) => can(x) || shut.indexOf(x) < k) : []; /* nhóm không có mục mở: chỉ một dòng +N */
+    if (!open.length) return { show, more: shut.length };
+    return { show, more: shut.length - Math.min(k, shut.length) };
+  };
+  A.guestMore = (n, unit, attr) => n > 0 ? `<button type="button" class="g-more"${attr || ' data-login="more" data-login-tab="signup"'}>${A.icon.lock(15)}<span>${esc(T(attr ? 'guestMorePaid' : 'guestMore', attr ? '+{n} {dv} nữa · mở khi mua khóa' : '+{n} {dv} nữa · mở khi có tài khoản').replace('{n}', n).replace('{dv}', unit || 'đề'))}</span></button>` : '';
+  /* Thẻ khóa bấm được bằng bàn phím (Enter, Space) như nút */
+  document.addEventListener('keydown', (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('role') === 'button' && (t.hasAttribute('data-login') || t.hasAttribute('data-checkout')) && t.tagName !== 'BUTTON') { e.preventDefault(); t.click(); } });
+  A.guestLockBtn = () => A.guestLockLine(); /* tên cũ: giờ là dòng ổ khóa chung, không còn nút riêng mỗi thẻ */
   A.guestLockTag = () => ''; /* một điểm nhấn mỗi thẻ: chỉ nút Tạo tài khoản để làm (người duyệt 18/12/2026) */
   /* Dòng đầu danh sách Luyện tập, Thi thử của khách: nói rõ đang dùng thử bao nhiêu đề */
-  A.guestTryNote = () => (A.auth && A.auth.guest ? `<p class="muted g-try">${A.icon.info ? A.icon.info(15) : ''}<span>${esc(T('guestTryNote', 'Bạn đang dùng thử: {luyen} đề mỗi kỹ năng, {thithu} đề thi thử mỗi kỳ thi. Tạo tài khoản miễn phí để làm thêm.').replace('{luyen}', Math.max(0, A.rule('guestPractice'))).replace('{thithu}', Math.max(0, A.rule('guestMocks'))))}</span></p>` : '');
+  A.guestTryNote = () => (A.auth && A.auth.guest ? `<p class="muted g-try">${A.icon.info ? A.icon.info(15) : ''}<span>${esc(T('guestTryNote', 'Bạn đang dùng thử {luyen} đề luyện, {thithu} đề thi thử mỗi kỳ thi. Tạo tài khoản miễn phí để làm thêm.').replace('{luyen}', Math.max(0, A.rule('guestPractice'))).replace('{thithu}', Math.max(0, A.rule('guestMocks'))))}</span></p>` : '');
 
   /* Trang cần đăng nhập (khách mở link Tiến độ, Hồ sơ, Đăng ký thi, Lộ trình, Module...): một thẻ giải thích + nút Đăng nhập, Tạo tài khoản */
   A.loginWall = (title, why, text) => ({
     title,
-    html: () => `<section class="card pad empty lg-wall">${A.cam ? A.cam('hi', 96) : ''}<h2>${esc(T('guestWallTitle', 'Đăng nhập để dùng phần này'))}</h2><p class="muted">${esc(text || T('loginWhy_' + why, '') || T('guestWallText', 'Phần này cần tài khoản để lưu tiến độ của bạn. Tạo tài khoản miễn phí, phần đã học thử được giữ lại.'))}</p>
+    html: () => `<section class="card pad empty lg-wall">${A.cam ? A.cam('hi', 96) : ''}<h2>${A.icon.lock(20)} ${esc(T('guestWallTitle', 'Đăng nhập để dùng phần này'))}</h2><p class="muted">${esc(text || T('loginWhy_' + why, '') || T('guestWallText', 'Phần này cần tài khoản để lưu tiến độ của bạn. Tạo tài khoản miễn phí, phần đã học thử được giữ lại.'))}</p>
       <div class="acts"><button class="btn b-r" data-login="${esc(why)}" data-login-tab="signup">${esc(T('signupBtn', 'Tạo tài khoản'))}</button><button class="btn b-o" data-login="${esc(why)}">${esc(T('loginBtn', 'Đăng nhập'))}</button></div></section>`
   });
 })(window.App);

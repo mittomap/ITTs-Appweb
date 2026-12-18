@@ -112,7 +112,7 @@
         <div class="l-grip" role="separator" aria-orientation="vertical" aria-valuenow="320" aria-valuemin="0" aria-valuemax="560" tabindex="0" aria-label="Bấm để thu gọn hoặc mở mục lục, kéo để đổi độ rộng" title="Bấm để thu gọn/mở · kéo để đổi độ rộng"><i></i></div>
         <button class="l-toggle" data-act="navtoggle" aria-expanded="${navOpen}"><span><span class="k">Buổi ${S.no} › ${esc(curName)}</span><b>Nội dung khóa học</b></span><span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
         <div class="l-panel">
-          <div class="h"><div class="l-hd"><b>Khóa ${esc(CNAME)}</b>${A.auth && A.auth.guest ? '' : `<button class="switch" role="switch" data-act="unlockall" aria-checked="${!!store.get().unlockAll}" title="Mở khóa toàn bộ các buổi và phần"><span class="sw-l">Mở khóa toàn bộ</span><span class="sw" aria-hidden="true"><i></i></span></button>`}</div><small>${SS.length + UP.length} buổi · ${SS.length} buổi đang mở</small>
+          <div class="h"><div class="l-hd"><b>Khóa ${esc(CNAME)}</b>${A.auth && A.auth.guest ? '' : `<button class="switch" role="switch" data-act="unlockall" aria-checked="${!!store.get().unlockAll}" title="Mở khóa toàn bộ các buổi và phần"><span class="sw-l">Mở khóa toàn bộ</span><span class="sw" aria-hidden="true"><i></i></span></button>`}</div><small>${A.auth && A.auth.guest ? esc(A.uiTx ? A.uiTx('guestLessonSub') || 'Học thử Buổi 1, chưa cần tài khoản' : '') : `${SS.length + UP.length} buổi · ${SS.length} buổi đang mở`}</small>
             <div class="legend" style="margin-top:10px"><span><i style="background:var(--red)"></i>Đang làm</span><span><i style="background:var(--grn)"></i>Đúng</span><span><i style="background:#F4A6AC"></i>Sai</span><span><i style="background:var(--soft);border:1px solid var(--line2)"></i>Chưa làm</span></div></div>
           ${sesHtml}${up}
           <p class="l-rule">${icon.lock(13)} ${store.get().unlockAll ? 'Đang mở khóa toàn bộ. Tắt nút gạt để học theo thứ tự (cần đạt ' + A.passPct() + '%).' : 'Gợi ý: học lần lượt, đúng từ ' + A.passPct() + '% rồi sang phần/buổi sau. Muốn học trước thì bấm vào phần hay buổi đó để mở.'}</p>
@@ -440,7 +440,7 @@
     }
     function view() {
       const main = L.part === NP ? selfPage() : quiz() + (part() ? helpers() : '');
-      return `<div class="lesson">${topbar()}<div class="l-body">${nav()}<main class="l-main" id="main"><div class="in">${squares()}${A.buddyChips()}${main}</div></main></div></div>`;
+      return `<div class="lesson">${topbar()}<div class="l-body">${nav()}<main class="l-main" id="main"><div class="in">${squares()}${A.auth && A.auth.guest ? '' : A.buddyChips()}${main}</div></main></div></div>`;
     }
 
     return {

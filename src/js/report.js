@@ -10,11 +10,12 @@
   A.saveReports = save;
 
   /* where: nhãn cho người đọc; key + path: vị trí nội dung để trang quản trị mở đúng chỗ; ask: cho nhập số câu */
-  A.reportBtn = (o, cls) => `<button type="button" class="rp-btn${cls ? ' ' + cls : ''}" data-report='${A.esc(JSON.stringify(o))}' aria-label="Phản ánh lỗi: ${A.esc(o.where)}" title="Phản ánh lỗi nội dung">${FLAG()}<span>Phản ánh</span></button>`;
+  /* Khách (chưa đăng nhập): không hiện Phản ánh, Hỏi Mentor câu này trên bài (anh 18/12/2026: thứ không cần thì ẩn) */
+  A.reportBtn = (o, cls) => A.auth && A.auth.guest ? '' : `<button type="button" class="rp-btn${cls ? ' ' + cls : ''}" data-report='${A.esc(JSON.stringify(o))}' aria-label="Phản ánh lỗi: ${A.esc(o.where)}" title="Phản ánh lỗi nội dung">${FLAG()}<span>Phản ánh</span></button>`;
 
   /* Nút "Hỏi Mentor câu này" (thay nút Hỏi giáo viên cũ): nút phụ kiểu chữ trầm (b-q, không nền, không viền), line icon bong bóng chat. Từ 16/12/2026 không dùng màu nhấn vì nút lặp ở mọi câu và tranh chỗ với việc chính (docs/10 mục 8); đứng cạnh Phản ánh trên câu hỏi.
      Chữ trên nút sửa trong admin (Khung giờ & phòng Mentor › Chữ trên nút hỏi trong bài học). attrs: thuộc tính data-* để màn hình tự xử lý bấm */
-  A.askBtn = (attrs, cls) => { const t = ((A.mq && A.mq.cfg()) || A.MENTOR_ROOM || {}).qBtn || 'Hỏi Mentor câu này'; return `<button type="button" class="btn btn-sm b-q ask-btn${cls ? ' ' + cls : ''}" ${attrs} data-tour-at="ask-mentor" aria-label="${A.esc(t)}">${A.icon.chat(15)}<span class="ask-l">${A.esc(t)}</span><span class="ask-s" aria-hidden="true">${A.esc(A.mq ? A.mq.tx('qBtnS') : 'Hỏi Mentor')}</span></button>`; };
+  A.askBtn = (attrs, cls) => { if (A.auth && A.auth.guest) return ''; const t = ((A.mq && A.mq.cfg()) || A.MENTOR_ROOM || {}).qBtn || 'Hỏi Mentor câu này'; return `<button type="button" class="btn btn-sm b-q ask-btn${cls ? ' ' + cls : ''}" ${attrs} data-tour-at="ask-mentor" aria-label="${A.esc(t)}">${A.icon.chat(15)}<span class="ask-l">${A.esc(t)}</span><span class="ask-s" aria-hidden="true">${A.esc(A.mq ? A.mq.tx('qBtnS') : 'Hỏi Mentor')}</span></button>`; };
 
   /* Nút Hỏi Mentor câu này mang sẵn ngữ cảnh (JSON trong data-mqask): Luyện tập, Luyện nhanh, màn xem lại Thi thử.
      Bấm thì mở hộp A.mentorAsk (src/js/views/mentor.js). L: chữ cái đáp án theo số thứ tự. */
