@@ -6,7 +6,7 @@
   /* Bộ đếm: mặc định không tích, chỉ nhớ riêng từng đề */
   const timerMap = () => { try { return JSON.parse(localStorage.getItem('itts-timer-per') || '{}'); } catch (e) { return {}; } };
   /* Kỳ thi mặc định: kỳ thi của khóa đang học */
-  const mainExam = () => { const c = A.findCourse(A.myCourse() || A.MAIN_COURSE); return (c && c.exam) || 'VSTEP'; };
+  const mainExam = () => A.startExam();
   A.views.practice = () => {
     let filter = 'all', ex = mainExam(); const openG = new Set(); /* khóa đang mở hết đề */
     /* Mỗi đề một ô tích riêng; lựa chọn gần nhất chỉ làm mặc định ban đầu cho các đề chưa chạm tới */

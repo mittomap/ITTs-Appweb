@@ -40,7 +40,7 @@
   /* Bài đang làm dở lưu trên máy; dữ liệu cũ hoặc hỏng thì bỏ qua, làm lại từ đầu */
   const load = (id) => { try { const v = JSON.parse(localStorage.getItem(KEY(id)) || 'null'); return v && typeof v === 'object' && !Array.isArray(v) && Number.isInteger(v.sec) && v.sec >= -1 && v.sec <= SECS.length && Array.isArray(v.left) ? v : null; } catch (e) { return null; } };
 
-  A.views.mocks = () => { let ex = (A.findCourse(A.myCourse() || A.MAIN_COURSE) || {}).exam || 'VSTEP'; return {
+  A.views.mocks = () => { let ex = A.startExam(); return {
     edit: () => '#/soan/thi-thu',
     title: 'Thi thử',
     onClick(b) { if (b.dataset.ex) { ex = b.dataset.ex; return true; } },

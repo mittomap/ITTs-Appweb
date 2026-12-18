@@ -64,6 +64,7 @@
 | URL | Hàm | File |
 |---|---|---|
 | `#/` Trang chủ, `#/khoa-hoc`, `#/khoa-hoc/<mã>`, `#/tien-do`, `#/ho-so[/ban-dong-hanh]` | `home`, `courses`, `course`, `progress`, `profile` | `views/pages.js` |
+| Khung thử module ngay trên Trang chủ (khách, tài khoản chưa mua), dải 4 lối thử, khối 3 mức | `A.gTryMini`, `A.gModCard`, `A.gModsSection`, `A.gTryStrip`, `A.gTiers` | `views/gtry.js` |
 | `#/khoa-hoc/<mã>/buoi-N[/phan-M\|/tu-danh-gia]` | `lesson` | `views/lesson.js` (+ `notes.js` ngăn sổ tay) |
 | `#/khoa-hoc/<mã>/so-cau-sai` | `mistakes` | `views/mistakes.js` |
 | `#/lo-trinh` | `plan` | `views/plan.js` |

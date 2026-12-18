@@ -107,6 +107,8 @@
   /* Dải Early bird (Trang chủ, Khóa học): cùng kiểu thông báo .exp-note của app, đồng hồ đếm ngược .up-cd */
   A.earlyBanner = (noBtn) => {
     const E = A.early(); if (!E) return '';
+    /* Đã có Trọn bộ còn hạn của mọi kỳ thi thì không còn gì để mua giá Early bird: ẩn dải (rà 18/12/2026) */
+    if (!(A.auth && A.auth.guest) && ['VSTEP', 'APTIS'].every((e) => A.units().some((x) => x.bundle === e && x.left > 0))) return '';
     return `<div class="exp-note bad eb-note" data-tour-at="early"><span class="exp-ic" aria-hidden="true">${icon.sparkle(20)}</span><p><b class="eb-l">${esc(E.label)}</b> <b>${esc(E.title)}</b><br><span class="muted">${esc(E.text)}</span></p>${A.upCountdown(E.end)}${noBtn ? '' : `<a class="btn btn-sm b-r" href="#/khoa-hoc">${esc(E.btn)}</a>`}${A.adminMode && A.adminMode() ? `<span class="c-offer-ed" role="button" tabindex="0" data-admat="#/early-bird" title="Sửa Early bird trong trình soạn">${icon.pen(13)} Sửa</span>` : ''}</div>`;
   };
 

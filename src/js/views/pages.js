@@ -106,9 +106,11 @@
     if (!(GX.includes(e) || e === '?')) { e = 'VSTEP'; st.gExam = e; store.save(); }
     return e;
   };
+  /* Kỳ thi mở sẵn ở Luyện tập, Thi thử: khóa đang học; chưa mua khóa nào (khách hay tài khoản mới) thì theo kỳ thi đã chọn ở Trang chủ khách
+     (rà 18/12/2026: khách chọn APTIS mà Luyện tập vẫn mở VSTEP) */
+  A.startExam = () => { const my = A.myCourse(), c = A.findCourse(my || A.MAIN_COURSE), g = A.auth && A.auth.guest ? A.guestExam() : store.get().gExam; return !my && GX.includes(g) ? g : (c && c.exam) || 'VSTEP'; };
   /* Khóa học thử của kỳ thi: khóa chính (B1) nếu có bài, không thì khóa đầu tiên có bài trong lộ trình */
   A.trialCourse = (exam) => { const P = (A.pathOf ? A.pathOf(exam) : []).map(A.findCourse).filter((c) => c && A.courseHasLessons(c)); return (exam === 'VSTEP' && A.findCourse(A.MAIN_COURSE)) || P.find((c) => /b1$/.test(c.id)) || P[0] || A.findCourse(A.MAIN_COURSE); };
-  let gTab = 'mod', gMod = 'vocab';
   A.views.guestHome = () => ({
     title: 'Trang chủ', edit: () => '#/chu-giao-dien',
     html() {
@@ -136,7 +138,7 @@
         const fit = x.fit || String(I.who || '').split(/(?<=[.;])\s+(?=[A-ZĐÂÊÔƠƯÁÀẢÃẠ])/)[0];
         /* Giá gọn một dòng: giá các gói Khóa lẻ theo số tháng (Early bird thì gói đầu gạch giá cũ); Trọn bộ ở khối ngay dưới nên không nhắc lại */
         const price = CP.map((p, j) => `${j ? '<span class="g-cc-or">·</span>' : ''}<span class="nw">${!j && EP != null && EP < +p.price ? `<s>${A.money(+p.price)}</s> ` : ''}<b>${A.money(!j && EP != null ? EP : +p.price)}</b> / ${p.months} ${esc(T('gCcMonth', 'tháng'))}</span>`).join(' ');
-        return `<article class="course-card other g-cc"><div class="g-cc-h"><span class="g-cc-th">${A.courseThumb(x, 44)}</span><div><small class="g-cc-k">${esc(step)}</small><div class="g-cc-n"><h3>${esc(A.courseName(x))}</h3>${lv ? `<span class="tag g-cc-lv">${esc(lv)}</span>` : ''}${has ? '' : `<span class="tag t-gray">${esc(T('gCcSoonTx', 'Bài đang soạn'))}</span>`}</div></div></div>
+        return `<article class="course-card other g-cc"><div class="g-cc-h"><span class="g-cc-th">${A.courseThumb(x, 44)}</span><div><small class="g-cc-k">${esc(step)}${has ? '' : ` · ${esc(T('gCcSoonTx', 'Bài đang soạn'))}`}</small><div class="g-cc-n"><h3>${esc(A.courseName(x))}</h3>${lv ? `<span class="tag g-cc-lv">${esc(lv)}</span>` : ''}</div></div></div>
           <div class="c-info"><div><small>${esc(T('gCmpOut', 'Đầu ra'))}</small><b>${A.escNw(x.out || x.targetName + ' · ' + x.band)}</b></div><div><small>${esc(T('gCmpLen', 'Thời lượng'))}</small><b>${dur.split(' · ').map((d) => `<span class="nw">${esc(d)}</span>`).join(' · ')}</b></div></div>
           ${fit ? `<p class="g-cc-who"><b>${esc(T('gCcWho', 'Hợp với'))}:</b> ${esc(fit)}</p>` : ''}
           <p class="g-cc-links">${has ? `<a href="${A.url.lesson(t1x.id)}">${esc(T('gCcTrial', 'Học thử Buổi 1'))}</a><span aria-hidden="true">·</span>` : ''}<a href="#/khoa-hoc/${esc(x.id)}">${esc(T('gCcMore', 'Xem chi tiết khóa'))}</a></p>
@@ -162,46 +164,19 @@
             <div class="g-plan-f"><span class="g-price">${pr < +p.price ? `<s>${A.money(+p.price)}</s>` : ''}<b>${A.money(pr)}</b></span><button class="btn ${p.best ? 'b-r' : 'b-o'}" data-checkout="${esc(path[0])}" data-plan="${esc(p.id)}">${icon.cart(16)} ${esc(T('gPlanBtn', 'Chọn gói'))}</button></div></article>`; }).join('')}</div>
         <p class="muted g-note">${esc(T('gPlansNote', 'Bấm Chọn gói để xem đơn. Đến bước thanh toán, bạn đăng nhập hoặc tạo tài khoản; hạn dùng tính từ ngày mua.'))}</p></section>` : '';
       const MD = A.MODULES ? Object.values(A.MODULES) : [];
-      const mods = MD.length ? `<section class="stack" id="g-mods" aria-labelledby="g-mods-h"><div class="sec-h"><h2 id="g-mods-h">${esc(T('gModsTitle', 'Module học thêm'))}</h2><span class="muted" style="font-size:14px">${esc(T('gModsSub', '{gia} một module, mua kèm khóa hoặc mua riêng', { gia: A.money(A.MODULE_PRICE || 0) }))}</span></div>
-        <div class="card"><div class="table-wrap"><table class="format g-cmp g-mods"><tbody>${MD.map((M) => `<tr><td><b>${esc(M.name)}</b><small class="muted">${esc(M.desc || '')}</small><small class="g-mod-tr">${esc(T('gModTrial', 'Dùng thử {n} {don} miễn phí', { n: M.trial, don: (M.unit || 'bài') + ' đầu' + (/^(type|dict)$/.test(M.id) ? ' mỗi mức' : '') }))}</small></td><td><a class="btn btn-sm b-o" href="${M.href}">${esc(T('gModTry', 'Dùng thử'))}</a> <button class="btn btn-sm b-o" data-buymod="${esc(M.id)}">${icon.cart(15)} ${esc(T('gModBtn', 'Mua module'))}</button></td></tr>`).join('')}</tbody></table></div></div></section>` : '';
-      const incl = T('gTrialIncl', 'Học thử gồm: Buổi 1 của mỗi khóa, {luyen} đề luyện và {thithu} đề thi thử mỗi kỳ thi, các bài đầu của mọi module. Tạo tài khoản miễn phí để làm mọi đề luyện, thi thử và lưu tiến độ.', { thithu: Math.max(0, A.rule('guestMocks')), luyen: Math.max(0, A.rule('guestPractice')) });
+      const incl = T('gTrialIncl', 'Học thử gồm: Buổi 1 của các khóa đã có bài, {luyen} đề luyện và {thithu} đề thi thử mỗi kỳ thi, các bài đầu của mọi module. Tạo tài khoản miễn phí để làm mọi đề luyện, thi thử và lưu tiến độ.', { thithu: Math.max(0, A.rule('guestMocks')), luyen: Math.max(0, A.rule('guestPractice')) });
       const C = A.CONTACT || {}, zalo = String(C.zalo || '').replace(/\D/g, '');
-      /* PHƯƠNG ÁN THỬ (chưa chốt, anh chọn): ?gh=a|b|c */
-      const V = (new URLSearchParams(location.search).get('gh') || 'a').toLowerCase();
+      /* Phương án A kèm dấu đã thử (anh chọn 18/12/2026): hero giữ nút chính Học thử Buổi 1, bên cạnh là khung thử Nhìn tranh làm được ngay;
+         dưới hero là dải 4 lối thử (Khóa, Luyện tập, Thi thử, Module), rồi 6 module thử ngay trong thẻ, rồi các khóa, Trọn bộ, cấp tốc, ba mức Khách / Tài khoản / Mua.
+         Chưa rõ kỳ thi: vẫn có dải thử và module, lối Khóa học dẫn vào Buổi 1 của khóa chính. */
       const foot = `<section class="card pad g-foot"><p>${esc(incl)}</p>${zalo ? `<p><a href="https://zalo.me/${esc(zalo)}" target="_blank" rel="noopener">${esc(T('gAsk', 'Cần hỏi trước? Nhắn tư vấn viên qua Zalo'))}</a></p>` : ''}<p class="muted">${esc(T('gHaveAcc', 'Đã có tài khoản?'))} <button type="button" class="b-link" data-login="">${esc(T('loginBtn', 'Đăng nhập'))}</button>. ${esc(T('gNoAcc', 'Chưa có?'))} <button type="button" class="b-link" data-login="" data-login-tab="signup">${esc(T('gSignupFree', 'Tạo tài khoản miễn phí'))}</button></p></section>`;
-      const bub = esc(ex === '?' ? T('gBuddyUnsure', 'Làm một đề thi thử với mình nhé, xong là biết nên học khóa nào!') : T('gBuddy', 'Học thử một buổi với mình nhé, không cần tài khoản đâu!'));
-      const stage = `<div class="bd-stage" data-tour-at="buddy"><div class="bd-stage-top">${cam('hi', 112)}<p class="bd-bub">${A.buddyName()}: ${bub}</p></div>${A.buddyChips('stage')}</div>`;
-      const heroL = `<div><div class="eyebrow">${esc(T('gEyebrow', 'Chào bạn'))}</div><h2>${esc(T('gHeroTitle', 'Học thử miễn phí, thấy hợp rồi hãy mua'))}</h2><div class="g-q"><b>${esc(T('gExamQ', 'Bạn thi gì?'))}</b>${seg}</div>${hero}</div>`;
-      const strip = A.gTryStrip ? A.gTryStrip(exam, c, t1) : '';
-      const modsH = (t, sub) => `<div class="sec-h"><h2 id="g-mods-h">${esc(t)}</h2><span class="muted" style="font-size:14px">${esc(sub)}</span></div>`;
-      const modsSub = T('gModsSub2', 'Thử ngay trong thẻ, không cần tài khoản · {gia} một module', { gia: A.money(A.MODULE_PRICE || 0) });
-      const modsGrid = (o) => MD.length ? `<section class="stack" id="g-mods" aria-labelledby="g-mods-h">${modsH(T('gModsTry', 'Thử ngay 6 module luyện thêm'), modsSub)}<div class="gm-grid">${MD.map((M) => A.gModCard(M, o)).join('')}</div></section>` : '';
-      if (V === 'b') {
-        const tab = gTab, M = A.MODULES[gMod] || MD[0], exOf = (t) => A.examOf(t), ex1 = exam || 'VSTEP';
-        const PL = (A.PRACTICE || []).filter((t) => exOf(t) === ex1 && A.guestCan('p', t.id)), ML = (A.MOCKS || []).filter((t) => exOf(t) === ex1 && A.guestCan('m', t.id));
-        const tabs = [['mod', T('gtS4', 'Module')], ['ses', T('gtS1', 'Khóa học')], ['prac', T('gtS2', 'Luyện tập')], ['mock', T('gtS3', 'Thi thử')]];
-        let body = '';
-        if (tab === 'mod') body = `<div class="gtb-mod"><div class="gtb-list" role="tablist">${MD.map((x) => `<button type="button" role="tab" class="gtb-li" data-gmod="${x.id}" aria-selected="${x === M}" style="--mc:${x.color};--mt:${x.tint}"><span class="gm-ic">${icon[{ vocab: 'cards', type: 'keyboard', dict: 'headphones', pic: 'image', shadow: 'mic', phrase: 'quote' }[x.id]](18)}</span><span><b>${esc(x.name)}</b><small class="muted">${esc(T('gModTrial', 'Dùng thử {n} {don} miễn phí', { n: x.trial, don: (x.unit || 'bài') + ' đầu' }))}</small></span></button>`).join('')}</div>${A.gModCard(M)}</div>`;
-        if (tab === 'ses') body = t1 ? `<div class="gtb-ses"><div><h3>${esc(A.courseName(c))} · Buổi 1: ${esc(t1.title)}</h3><p class="muted">${esc(T('gtSesSub', '{n} phần, khoảng {p} phút. Học xong bạn sẽ thấy khóa có hợp với mình không.', { n: t1.parts.length, p: t1.parts.reduce((a, x) => a + (+x.mins || 0), 0) }))}</p><ol class="gtb-parts">${t1.parts.map((x) => `<li><b>${esc(x.title || x.name)}</b><small class="muted">${esc(x.name || '')}${x.mins ? ' · ' + x.mins + ' phút' : ''}</small></li>`).join('')}</ol></div><a class="btn b-r" href="${A.url.lesson(t1.id)}">${esc(T('gTrialBtn', 'Học thử Buổi 1'))} ${icon.next(16)}</a></div>` : '';
-        if (tab === 'prac') body = `<div class="gtb-tests">${PL.map((t) => `<a class="card pad gtb-t" href="${A.url.exam(t.id)}"><span class="tag t-gray">${esc(A.skMeta ? A.skMeta(t.skill).name : t.skill)}</span><b>${esc(t.title || t.name || t.id)}</b><span class="btn btn-sm b-o">${esc(T('gtDo', 'Làm thử'))} ${icon.next(14)}</span></a>`).join('')}</div><p class="muted">${esc(T('gtPracMore', 'Tạo tài khoản miễn phí để làm mọi đề luyện còn lại.'))}</p>`;
-        if (tab === 'mock') body = `<div class="gtb-tests">${ML.map((t) => `<a class="card pad gtb-t" href="${A.url.mock(t.id)}"><span class="tag t-gray">${esc(T('gtFull', 'Đủ 4 kỹ năng, bấm giờ như thi thật'))}</span><b>${esc((t.no ? 'Đề ' + t.no + ' · ' : '') + (t.theme || t.title || ''))}</b><span class="btn btn-sm b-o">${esc(T('gtDo', 'Làm thử'))} ${icon.next(14)}</span></a>`).join('')}</div><p class="muted">${esc(T('gtMockMore', 'Làm xong biết điểm từng kỹ năng, app gợi ý khóa vừa sức.'))}</p>`;
-        const panel = `<section class="card pad gtb" id="g-try" aria-labelledby="gtb-h"><div class="gtb-h"><h2 id="gtb-h">${esc(T('gtbT', 'Thử ngay, không cần tài khoản'))}</h2><div class="sh-seg" role="tablist">${tabs.map((x) => `<button type="button" role="tab" data-gtab="${x[0]}" aria-selected="${tab === x[0]}" aria-checked="${tab === x[0]}">${esc(x[1])}</button>`).join('')}</div></div><div class="gtb-body">${body}</div></section>`;
-        return `${A.earlyBanner()}<section class="hero bd-hero g-hero">${heroL}${stage}</section>${panel}${cmp}${plans}${fast}${A.gTiers()}${foot}`;
-      }
-      if (V === 'c') {
-        const K = A.gTasks(exam, t1), pct = Math.round(K.n / K.L.length * 100);
-        const list = `<ol class="gtc-list">${K.L.map((x) => `<li class="${x[3] ? 'ok' : ''}"><a href="${x[2]}"${x[2][1] === 'g' ? ` data-gtscroll="${x[2].slice(1)}"` : ''}><span class="gtc-dot">${x[3] ? icon.check(13) : ''}</span><span>${esc(x[1])}</span>${icon.next(15)}</a></li>`).join('')}</ol>`;
-        const ring = `<div class="gtc-ring" style="--p:${pct}"><b>${K.n}/${K.L.length}</b><small>${esc(T('gtcTried', 'đã thử'))}</small></div>`;
-        const nudge = K.n >= 2 ? `<p class="gtc-nudge">${esc(T('gtcNudge', 'Bạn đã thử {n} việc. Tạo tài khoản miễn phí để giữ lại phần đã làm.', { n: K.n }))} <button type="button" class="b-link" data-login="" data-login-tab="signup">${esc(T('gtT2btn', 'Tạo tài khoản miễn phí'))}</button></p>` : `<p class="muted">${esc(T('gtcHint', 'Mỗi việc chỉ vài phút, làm việc nào trước cũng được.'))}</p>`;
-        const heroC = `<section class="hero bd-hero g-hero gtc-hero"><div><div class="eyebrow">${esc(T('gEyebrow', 'Chào bạn'))}</div><h2>${esc(T('gtcTitle', 'Thử 6 việc nhỏ, rồi hãy quyết định'))}</h2><div class="g-q"><b>${esc(T('gExamQ', 'Bạn thi gì?'))}</b>${seg}</div>${list}</div>
-          <div class="gtc-side">${ring}<div class="bd-stage-top">${cam('hi', 88)}<p class="bd-bub">${A.buddyName()}: ${bub}</p></div>${nudge}</div></section>`;
-        return `${A.earlyBanner()}${heroC}${exam ? modsGrid({ noDesc: true }) : ''}${A.gTiers()}${cmp}${plans}${fast}${foot}`;
-      }
-      /* a: Thử ngay trong trang */
-      const heroA = `<section class="hero bd-hero g-hero gta-hero">${heroL}<div class="gta-side"><div class="bd-stage-top">${cam('hi', 72)}<p class="bd-bub">${A.buddyName()}: ${esc(T('gtaBub', 'Nhìn hình, gõ từ tiếng Anh với mình nhé!'))}</p></div>${A.gModCard(A.MODULES.pic, { noDesc: true })}</div></section>`;
-      return `${A.earlyBanner()}${heroA}${strip}${exam ? modsGrid() : ''}${cmp}${plans}${fast}${A.gTiers()}${foot}`;
+      const tc = c || A.trialCourse('VSTEP'), tt1 = t1 || (tc && A.courseHasLessons(tc) ? A.sessionsOf(tc.id)[0] : null);
+      const heroA = `<section class="hero bd-hero g-hero gta-hero"><div><div class="eyebrow">${esc(T('gEyebrow', 'Chào bạn'))}</div><h2>${esc(T('gHeroTitle', 'Học thử miễn phí, thấy hợp rồi hãy mua'))}</h2><div class="g-q"><b>${esc(T('gExamQ', 'Bạn thi gì?'))}</b>${seg}</div>${hero}</div>
+        <div class="gta-side" data-tour-at="buddy"><div class="bd-stage-top">${cam('hi', 64)}<p class="bd-bub">${A.buddyName()}: ${esc(ex === '?' ? T('gBuddyUnsure', 'Làm một đề thi thử với mình nhé, xong là biết nên học khóa nào!') : T('gtaBub', 'Nhìn hình, gõ từ tiếng Anh với mình nhé!'))}</p></div>${A.buddyChips('stage')}${A.MODULES.pic ? A.gModCard(A.MODULES.pic, { noDesc: true, set: 1 }) : ''}</div></section>`;
+      const modsA = A.gModsSection(MD.filter((M) => M.id !== 'pic' || !A.MODULES.pic), T('gModsTry', 'Thử ngay module luyện thêm'), T('gModsSub2', 'Thử ngay trong thẻ, không cần tài khoản · {gia} một module, dùng kèm khóa còn hạn', { gia: A.money(A.MODULE_PRICE || 0) }));
+      return `${A.earlyBanner()}${heroA}${A.gTryStrip(exam, tc, tt1, done)}${cmp}${modsA}${plans}${fast}${A.gTiers(exam)}${foot}`;
     },
-    onClick(b) { if (b.dataset.gtab) { gTab = b.dataset.gtab; return true; } if (b.dataset.gmod) { gMod = b.dataset.gmod; return true; } if (b.dataset.gexam) { store.get().gExam = b.dataset.gexam; store.save(); return true; } if (b.dataset.gscroll) { const el = document.getElementById(b.dataset.gscroll); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+    onClick(b) { if (b.dataset.gexam) { store.get().gExam = b.dataset.gexam; store.save(); return true; } if (b.dataset.gscroll) { const el = document.getElementById(b.dataset.gscroll); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
   });
 
   /* ---------- Trang chủ ---------- */
@@ -211,6 +186,7 @@
       const st = store.get(), name = st.profile.name || 'bạn', goal = A.dailyGoal(st.profile), today = store.todayXP();
       const gp = Math.min(100, Math.round(today / goal * 100));
       const H = A.heroCta(), mc = H.c ? H.c.id : A.MAIN_COURSE;
+      const U2 = (k, d) => (A.UI_TEXT || {})[k] || d, owns = A.COURSES.some((c) => c.owned), mineMods = Object.values(A.MODULES || {}).filter((M) => !A.modOwned(M.id));
       const days = st.profile.examDate ? Math.ceil((new Date(st.profile.examDate) - new Date(A.today())) / 864e5) : null;
       return `
       <section class="hero bd-hero">
@@ -219,6 +195,7 @@
           <div class="acts"><a class="btn b-r" data-tour-at="resume" href="${H.href}">${esc(H.btn)} →</a><a class="btn b-o" href="#/luyen-tap">Luyện tập</a></div></div>
         <div class="bd-stage" data-tour-at="buddy"><div class="bd-stage-top">${cam('hi', 112)}<p class="bd-bub">${A.buddyName()}: ${A.line('hi', new Date().getDate())}</p></div>${A.buddyChips('stage')}<a class="b-link bd-more" href="#/ho-so/ban-dong-hanh">Xem phong cách từng bé ›</a></div>
       </section>
+      ${owns ? '' : `<section class="card pad f-open"><h2>${esc(U2('fHomeT', 'Tài khoản của bạn đã mở'))}</h2><div class="f-open-g">${[['test', 'fHomeA', 'Mọi đề luyện tập', '#/luyen-tap'], ['timer', 'fHomeB', 'Mọi đề thi thử', '#/thi-thu'], ['chart', 'fHomeC', 'Sổ câu sai, Lộ trình, Tiến độ', '#/tien-do'], ['mentor', 'fHomeD', 'Hỏi Mentor 1 câu miễn phí', '#/hoi-mentor']].map((x) => `<a class="gt-s" href="${x[3]}"><span class="gt-s-ic">${icon[x[0]](20)}</span><span><b>${esc(U2(x[1], x[2]))}</b></span>${icon.next(16)}</a>`).join('')}</div></section>`}
       ${A.earlyBanner()}
       ${A.planCard ? A.planCard() : ''}
       ${A.examRegReminder ? A.examRegReminder() : ''}
@@ -228,10 +205,11 @@
         <div class="card pad goal"><span class="ico" style="background:#FFE8DC;color:var(--org);width:64px;height:64px;border-radius:50%">${icon.flame(30)}</span><div><div class="eyebrow">Chuỗi ngày học</div><b style="font-size:20px">${store.streak()} ngày</b><p class="muted" style="font-size:13px">Học mỗi ngày để giữ lửa.</p></div></div>
         <div class="card pad goal"><span class="ico" style="background:#FFF4E0;color:#975A00;width:64px;height:64px;border-radius:50%">${icon.bolt(30)}</span><div><div class="eyebrow">Tổng điểm kinh nghiệm</div><b style="font-size:20px">${st.xp} XP</b><p class="muted" style="font-size:13px">Đúng liên tiếp 3 câu được thưởng combo.</p></div></div>
       </div>
-      <section class="stack">
+      ${owns ? `<section class="stack">
         <div class="sec-h"><h2>Khóa học của bạn</h2><a class="muted" style="font-size:14px" href="#/khoa-hoc">Xem tất cả</a></div>
-        ${A.COURSES.some((c) => c.owned) ? `<div class="grid g-2">${A.COURSES.filter((c) => c.owned).map((c) => A.courseCard(c)).join('')}</div>` : `<div class="card empty">${cam('hi', 72)}<p class="muted">Bạn chưa có khóa học nào. Chọn khóa theo kỳ thi và trình độ mục tiêu để bắt đầu.</p><a class="btn b-r" href="#/khoa-hoc">Xem các khóa học</a></div>`}
-      </section>`;
+        ${A.COURSES.some((c) => c.owned) ? `<div class="grid g-2">${A.COURSES.filter((c) => c.owned).map((c) => A.courseCard(c)).join('')}</div>` : `<div class="card empty">${cam('hi', 72)}<p class="muted">${esc(U2('fHomeEmpty', 'Bạn chưa có khóa học nào. Chọn khóa theo kỳ thi và trình độ mục tiêu để học tiếp sau buổi học thử.'))}</p><a class="btn b-r" href="#/khoa-hoc">Xem các khóa học</a></div>`}
+      </section>` : ''}
+      ${mineMods.length && A.gModsSection ? A.gModsSection(mineMods, U2('mineMods', 'Module luyện thêm'), U2('mineModsSub', 'Thử ngay trong thẻ · {gia} một module, dùng kèm khóa còn hạn').replace('{gia}', A.money(A.MODULE_PRICE || 0))) : ''}`;
     },
     onClick(b) { if (A.planClick && A.planClick(b)) return true; }
   });
@@ -589,8 +567,8 @@
   /* Khóa có ghi cố định thời lượng buổi (vd 2 giờ theo chính sách khóa) thì thẻ buổi không ghi số phút của phần bài trên app, tránh hai con số khác nhau trên cùng trang */
   const fixedMins = (s) => { const c = A.courseOfSession && A.findCourse ? A.findCourse(A.courseOfSession(s.id)) : null; return !!(c && +c.mins); };
   function sessionRow(s, i, SS) {
-    /* Khách: buổi chưa mở theo gói hiện ổ khóa chung (login.js), không nút Mở buổi, không sổ; bấm là sang đơn mua khóa */
-    if (A.auth && A.auth.guest && !A.sessionOpen(A.courseOfSession(s.id), s.id)) return `<div class="sess-row"><div class="sess locked g-locked" data-checkout="${esc(A.courseOfSession(s.id))}" role="button" tabindex="0"><span class="pring locked"><span>${icon.lock(16)}</span></span><div class="tx"><span class="k">Buổi ${s.no}</span><b>${esc(s.title)}</b>${A.guestLockLine(1)}</div></div></div>`;
+    /* Buổi chưa mở theo gói (khách, tài khoản chưa mua, khóa hết hạn; rà 18/12/2026: tài khoản chưa mua trước đây thấy buổi 2 "Sẵn sàng") hiện ổ khóa chung (login.js), không nút Mở buổi, không sổ; bấm là sang đơn mua khóa */
+    if (!A.sessionOpen(A.courseOfSession(s.id), s.id)) return `<div class="sess-row"><div class="sess locked g-locked" data-checkout="${esc(A.courseOfSession(s.id))}" role="button" tabindex="0"><span class="pring locked"><span>${icon.lock(16)}</span></span><div class="tx"><span class="k">Buổi ${s.no}</span><b>${esc(s.title)}</b>${A.guestLockLine(1)}</div></div></div>`;
     const st = A.sessionStats(s), open = A.sessionUnlocked(i, SS), pct = Math.round(st.pct * 100);
     const state = !open ? 'locked' : pct >= 90 ? 'passed' : st.done ? 'done' : st.started ? 'doing' : 'new';
     const inner = !open ? icon.lock(16) : state === 'passed' ? icon.check(18) : pct + '%';
@@ -609,7 +587,7 @@
         <div class="row" style="justify-content:flex-start;gap:14px;flex-wrap:nowrap;margin-top:10px">${A.levelBadge(c, true)}<h2 style="margin:0">${esc(A.courseName(c))}<small class="h-sub">${esc(A.COURSE_INFO[c.id] ? A.COURSE_INFO[c.id].name : c.targetName + ' · ' + c.band)}</small></h2></div>
         <p>${esc(c.short)}</p>
         <p class="muted" style="font-size:13px;margin:6px 0 0">${icon.clock ? icon.clock(13) + ' ' : ''}${A.courseHasLessons(c) ? `Khóa có ${A.sessionsOf(c.id).length} buổi học trên app. Mua gói để mở toàn bộ bài học.` : `Bài học trên app của khóa này đang được soạn, buổi nào xong sẽ mở ngay.${c.owned ? ' Trong lúc chờ, bạn vẫn học tiếp khóa đang học, Luyện tập và Thi thử như bình thường.' : ''}`}</p></div>
-        ${c.owned ? `<div class="stack" style="gap:8px"><a class="btn b-o" href="#/khoa-hoc/${A.MAIN_COURSE}">Học tiếp ${esc(A.courseName(A.findCourse(A.MAIN_COURSE)))}</a><a class="btn b-link" href="#/luyen-tap">Luyện tập</a></div>` : `<div class="price big"><div class="pr-l"><span class="pr-k">Khóa lẻ cho khóa này</span>${A.planPrice(c)}</div><div class="pr-acts">${A.cartBtn ? A.cartBtn(c) : ''}<button class="btn b-r" data-buy="${c.id}">Mua ngay</button></div></div>`}</section>`;
+        ${c.owned ? `<div class="stack" style="gap:8px"><a class="btn b-o" href="#/khoa-hoc/${A.myCourse() || A.MAIN_COURSE}">Học tiếp ${esc(A.courseName(A.findCourse(A.myCourse() || A.MAIN_COURSE)))}</a><a class="btn b-link" href="#/luyen-tap">Luyện tập</a></div>` : `<div class="price big"><div class="pr-l"><span class="pr-k">Khóa lẻ cho khóa này</span>${A.planPrice(c)}</div><div class="pr-acts">${A.cartBtn ? A.cartBtn(c) : ''}<button class="btn b-r" data-buy="${c.id}">Mua ngay</button></div></div>`}</section>`;
     return {
       title: A.courseName(c), crumb: ['#/khoa-hoc', 'Khóa học'], edit: () => '#/soan/khoa-hoc/' + c.id,
       onClick(b) {
