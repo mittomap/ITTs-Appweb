@@ -1019,9 +1019,9 @@
   function mqShiftBox() {
     const st = mqShSt; if (!st) return '';
     const left = st.cd ? Math.max(0, Math.ceil((st.cd - Date.now()) / 1000)) : 0;
-    const tx = st.k === 'idle' ? esc(A.mq.tx('mIdleEnd', { s: '\u0001' })).replace('\u0001', `<span data-mqshcd="${st.cd}">${left}</span>`) : esc(st.txt);
+    const tx = st.k === 'idle' ? esc(A.mq.tx('mIdleEnd', { s: '\u0001' })).split('\u0001').join(`<span data-mqshcd="${st.cd}">${left}</span>`) : esc(st.txt);
     const ic = A.icon && A.icon.clock ? A.icon.clock(18) : '';
-    return `<div class="mqs-gone mqs-shift${st.tone === 'wait' ? ' wait' : ''}" role="${st.tone === 'wait' ? 'status' : 'alert'}"><span class="mqs-gone-ic" aria-hidden="true">${ic}</span><span class="mqs-gone-tx"><b>${tx}</b></span><span class="mqs-gone-acts">${st.keep ? `<button class="qtr-btn ghost sm" data-a="mqshkeep">${esc(A.mq.tx('mIdleKeep'))}</button>` : ''}${st.end ? `<button class="qtr-btn sm" data-a="mqshend">${esc(A.mq.tx('mEndBtn'))}</button>` : ''}</span></div>`;
+    return `<div class="mqs-gone mqs-shift${st.tone === 'wait' ? ' wait' : ''}" role="${st.k === 'idle' ? 'alert' : 'status'}"><span class="mqs-gone-ic" aria-hidden="true">${ic}</span><span class="mqs-gone-tx"><b>${tx}</b></span><span class="mqs-gone-acts">${st.keep ? `<button class="qtr-btn ghost sm" data-a="mqshkeep">${esc(A.mq.tx('mIdleKeep'))}</button>` : ''}${st.end ? `<button class="qtr-btn sm" data-a="mqshend">${esc(A.mq.tx('mEndBtn'))}</button>` : ''}</span></div>`;
   }
   /* Không còn hỏi "Tải lại trang?" khi đang trực (anh 17/12/2026): tải lại thì app tự vào lại phòng Mentor, ghi chú và câu trả lời gõ dở tự lưu nháp trên máy */
   /* Mentor đã bấm Vào phòng (Zoom đang mở) thì thôi đổ chuông nhắc, mở lỗi thì chuông nhắc lại (anh yêu cầu 17/12/2026) */
@@ -1973,7 +1973,12 @@
      Đang ở trang Điều hành: chỉ bíp (và thông báo của máy khi tab ẩn), không thẻ góc. Đang ở trang khác của cổng: thẻ góc có nút, để không lỡ */
   let mqHbBoot = false, mqEndK = '', mqShSig = '', mqShT = null;
   const mqShSay = (t, act) => { mqShT = mqShut(mqShT); if (route === 'mentorq') mqAlert(t, { noCard: true }); else mqShT = mqAlert(t, { sticky: true, key: 'mq-shift', action: act }); };
-  const mqShSet = (st) => { const sg = JSON.stringify(st); if (sg === mqShSig) return; mqShSig = sg; mqShSt = st; if (route === 'mentorq' && !document.querySelector('.dlg-back')) rerender(); };
+  const mqShSet = (st) => {
+    const sg = JSON.stringify(st); mqShSt = st; if (sg === mqShSig || route !== 'mentorq') { if (route !== 'mentorq') mqShSig = ''; return; }
+    /* đang mở hộp thoại hoặc đang gõ: chưa vẽ lại (giữ con trỏ), lần sau thử tiếp */
+    if (document.querySelector('.dlg-back') || (document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName))) return;
+    mqShSig = sg; rerender();
+  };
   setInterval(() => {
     if (!A.mq) return;
     /* F5 hoặc mở cổng ở trang khác khi đang trực: nhận lại phòng của máy này một lần lúc máy chủ trả lời đầu tiên, để vẫn gửi nhịp (không thì phòng tự tắt sau 3 phút) */
@@ -1999,12 +2004,12 @@
     /* Hết giờ: khối đổi theo tình hình (đang trong lượt: không có nút; còn người chờ; rảnh) */
     const kind = inTurn ? 'mEndInTurn' : waitN ? 'mEndNow' : im ? 'mEndEmpty' : 'mEndEmpty0', txt = A.mq.tx(kind, { time: A.mq.hm(hend), n: waitN, m: im });
     if (mqEndK !== kind) { mqEndK = kind; mqShSay(txt, inTurn ? undefined : endAct); }
-    if (busy || !im || now < (+mqSS('keep') || 0)) { mqShIdle = 0; mqIdleCd = 0; return mqShSet({ k: kind, txt, end: !inTurn, tone: 'amb' }); }
+    if (busy || !im || now < (+mqSS('keep') || 0)) { mqShIdle = 0; mqIdleCd = 0; return mqShSet({ k: kind, txt, tone: 'amb' }); } /* nút Kết thúc ca đã có ngay trên thanh: khối không lặp nút */
     if (!mqShIdle) mqShIdle = now;
     if (!mqIdleCd && now - mqShIdle >= im * 60000) { mqIdleCd = now + CD * 1000; mqShSay(A.mq.tx('mIdleEnd', { s: CD }), { label: A.mq.tx('mIdleKeep'), fn: mqShKeep }); }
     if (mqIdleCd && now >= mqIdleCd) { mqIdleCd = 0; mqShIdle = 0; mqShT = mqShut(mqShT); mqShSet(null); return mqEndShift('idle'); }
-    mqShSet(mqIdleCd ? { k: 'idle', cd: mqIdleCd, keep: true, end: true, tone: 'amb' } : { k: kind, txt, end: true, tone: 'amb' });
-  }, 5000);
+    mqShSet(mqIdleCd ? { k: 'idle', cd: mqIdleCd, keep: true, end: true, tone: 'amb' } : { k: kind, txt, tone: 'amb' });
+  }, 1000); /* mỗi giây: đếm ngược tới 0 là kết thúc ngay */
   function mqGoLive(b) {
     if (!A.mq.hoursNow()) mqSS('hend', ''); /* chủ động trực ngoài giờ: không tự kết thúc vì rảnh */
     const nm = PORTAL ? (ME && ME.name) : (document.getElementById('mq-by') || {}).value, v = String(nm || '').trim();
