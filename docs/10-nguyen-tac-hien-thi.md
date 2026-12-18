@@ -283,7 +283,7 @@ Bong bóng luôn bám theo con trỏ chuột tới khi tắt (mục 22), nên kh
 
 Còn lại, ngoài bảng (đã có từ trước, giữ nguyên): Kết thúc ca / Mentor mất kết nối lâu thì học viên được đưa về hàng chờ (hộp `backTitle`); lỡ lượt hoặc Mentor bỏ lượt (hộp `skipTitle`); học viên F5 lúc trong phòng tự vào lại (30 giây đầu); Mentor F5 thì không báo lại người đã có trong hàng/đã vào phòng (cố ý); mất mạng: Mentor thấy đèn kết nối, học viên chưa có báo riêng (việc còn làm, docs/04); Mentor bị khóa giữa ca: về màn đăng nhập. Danh sách Trong Zoom vẫn hiện tên kèm mã lượt (cố ý, để Mentor đối chiếu); chữ báo thì bỏ mã.
 
-Hệ thống tự làm thay người dùng (tự kết thúc ca, tự tắt phòng; 18/12/2026): luôn báo trước có nút giữ lại (Vẫn trực), không cắt ngang việc đang làm (đang trong lượt thì chỉ nhắc), và lần quay lại phải nói rõ đã xảy ra gì, lúc nào, vì sao (dòng nền vàng nhạt, không viền). Máy dùng chung: chỉ báo cho đúng người.
+Hệ thống tự làm thay người dùng (tự kết thúc ca, tự tắt phòng; 18/12/2026): luôn báo trước có nút giữ lại (Vẫn trực), không cắt ngang việc đang làm (đang trong lượt thì chỉ nhắc), và lần quay lại phải nói rõ đã xảy ra gì, lúc nào, vì sao (dòng nền vàng nhạt, không viền). Máy dùng chung: chỉ báo cho đúng người. Thông báo cần người dùng xử lý (có nút) đặt NGAY trong vùng họ đang nhìn (vd khối trong thanh ca trực, như khối học viên vắng), không đặt thẻ ở góc màn hình; thẻ góc chỉ là đường dự phòng khi họ đang ở trang khác (anh 18/12/2026).
 
 Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diện (xanh lá đang trong phòng, xanh dương lượt đã xong), không viền, không vòng focus màu thương hiệu sau khi bấm chuột; đang đi bằng phím Tab thì có vòng focus màu trung tính (`html.kbd`).
 
