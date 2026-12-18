@@ -28,6 +28,7 @@
   setTimeout(() => {
     try {
       const s = store.get(), L = (s.tutorMsgs || []).filter((m) => m && String(m.text || '').trim());
+      if (L.length && A.mq && A.mq.consent && !A.mq.consent()) return; /* chưa tích đồng ý gửi cho Mentor: giữ tin trên máy, lần mở app sau khi đồng ý mới chuyển */
       if (L.length && A.mq) { L.forEach((m) => A.mq.ask({ skill: 'Câu hỏi', text: String(m.text).trim(), ctx: { where: m.when ? 'Nhắn lúc ' + m.when : '' }, from: 'tutor' })); }
       if (s.tutorMsgs) { delete s.tutorMsgs; store.save(); }
       localStorage.removeItem(DRAFT);

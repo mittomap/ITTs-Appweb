@@ -65,6 +65,7 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
   const mkCtx = async (vp, tag) => {
     const c = await b.newContext(Object.assign({ viewport: vp, permissions: ['microphone', 'camera'] }, vp.width < 800 ? { hasTouch: true, isMobile: true } : {}));
     await c.route(/script\.google\.com|googleusercontent/, serve);
+    await c.addInitScript(() => { try { if (!localStorage.getItem('itts-mq-consent')) localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now(), v: 1 })); } catch (e) { /* bỏ qua */ } }); /* học viên đã tích ô đồng ý gửi cho Mentor (smoke-test kiểm phần giao diện của ô này) */
     await c.route(/source\.zoom\.us/, (r) => r.fulfill({ status: 200, contentType: 'text/javascript', headers: { 'Access-Control-Allow-Origin': '*' }, body: /zoom-meeting-embedded/.test(r.request().url()) ? STUB : '' }));
     await c.exposeBinding('__zJoin', async ({ page }, mn, name, host) => { const id = ++uidN; (MEET[mn] = MEET[mn] || new Map()).set(id, { userId: id, userName: name, isHost: host, bHold: false, page }); await zPush(mn, 'user-added', { userId: id, userName: name }); return { id, list: zList(mn) }; }); /* như Zoom thật: vừa vào là thấy đủ người đang trong phòng (cả khi Mentor F5) */
     await c.exposeBinding('__zLeave', async ({ page }) => { await zDrop(page); });
@@ -87,7 +88,7 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
     return { card: ((q('.mq-myin') || q('.mq-mywait') || q('.mq-alert') || {}).innerText || '').replace(/\n/g, ' / '), turn: t ? t.innerText.replace(/\n/g, ' ') : '', inZoom: !!q('.mq-zhost .zstub, .zstub'),
       wait: !!q('.mq-mywait'), alert: !!q('.mq-alert'), dlg: ((q('.dlg') || {}).innerText || '').replace(/\n/g, ' / ') }; });
   /* Học viên bấm Xếp hàng (kèm hộp xác nhận nếu có) */
-  const joinQ = async (pg) => { const jb = await until(async () => (await pg.$('.dlg-back .dlg [data-dlg="1"]')) || pg.$('[data-mqwant], [data-mqa="join"], [data-mqa="requeue"]'), 12000); if (jb) await jb.click().catch(() => {}); await sleep(2000);
+  const joinQ = async (pg) => { await pg.evaluate(() => localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now() }))).catch(() => {}); /* ô đồng ý gửi cho Mentor: smoke-test kiểm phần giao diện */ const jb = await until(async () => (await pg.$('.dlg-back .dlg [data-dlg="1"]')) || pg.$('[data-mqwant], [data-mqa="join"], [data-mqa="requeue"]'), 12000); if (jb) await jb.click().catch(() => {}); await sleep(2000);
     const q = await pg.$('[data-mqgo], .dlg [data-dlg="1"]'); if (q && !(await pg.$('.mq-mywait'))) { await q.click().catch(() => {}); await sleep(1500); } return until(async () => (await S(pg)).wait || (await S(pg)).alert, 10000); };
   /* Mentor: bấm Mở phòng Mentor nếu app đang mời bấm (như người thật) */
   const zOpen = async () => { const z = await P.$('[data-a="mqzopen"]:not([disabled])'); if (z) await z.click().catch(() => {}); };

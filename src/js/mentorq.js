@@ -180,6 +180,12 @@
     const M = A.mentor(), unl = !!(M.unl && M.uLeft > 0);
     return { ok: unl || M.left > 0, text: unl || M.paidLeft > 0, gift: !unl && M.paidLeft <= 0 && M.gLeft > 0, unl, left: M.left, pend: M.pend, M };
   };
+  /* Đồng ý gửi dữ liệu cho Mentor (luật BVDLCN, anh đồng ý 18/12/2026): tích một lần, lưu kèm thời điểm. Chưa đồng ý thì không gửi tên lên máy chủ */
+  const CONSENT = 'itts-mq-consent';
+  const CONSENT_V = 1; /* đổi câu chữ đồng ý về nội dung thì tăng số này để hỏi lại */
+  const consentGet = () => { try { const v = JSON.parse(localStorage.getItem(CONSENT) || 'null'); return v && (v.v || 1) >= CONSENT_V ? v : null; } catch (e) { return null; } };
+  const consent = () => !!consentGet();
+  const consentSet = (v) => { try { if (v) localStorage.setItem(CONSENT, JSON.stringify({ at: Date.now(), v: CONSENT_V })); else localStorage.removeItem(CONSENT); } catch (e) { /* bỏ qua */ } };
   const meName = () => { const p = (A.store && A.store.get().profile) || {}; return p.fullName || p.name || 'Bạn'; };
 
   /* ---------- Ước tính giờ vào phòng ----------
@@ -327,7 +333,7 @@
   };
   const send = (act, p) => {
     const u = act === 'ping' ? url() : api(); if (!u) return Promise.resolve(null); /* ping dùng để kiểm tra nên gửi cả khi máy chủ chưa sẵn sàng */
-    const body = new URLSearchParams(Object.assign({ action: 'mentor_' + act }, ADM ? Object.assign({ key: ls(AKEY) }, HB ? { live: HB, cid: cid(), by: myName() } : {}, HB && ZK.room === HB ? Object.assign({ zk: ZK.room, zin: ZK.ids.join(',') }, ZK.tr ? { zr: '1' } : {}) : {}) : Object.assign({ uid: uid(), name: meName() }, HERE ? { here: HERE } : {})));
+    const body = new URLSearchParams(Object.assign({ action: 'mentor_' + act }, ADM ? Object.assign({ key: ls(AKEY) }, HB ? { live: HB, cid: cid(), by: myName() } : {}, HB && ZK.room === HB ? Object.assign({ zk: ZK.room, zin: ZK.ids.join(',') }, ZK.tr ? { zr: '1' } : {}) : {}) : Object.assign({ uid: uid(), name: consent() ? meName() : '' }, consent() && (act === 'join' || act === 'ask') ? { cAt: consentGet().at, cv: consentGet().v || 1 } : {}, HERE ? { here: HERE } : {})));
     Object.keys(p || {}).forEach((k) => { const v = p[k]; if (v != null) body.set(k, typeof v === 'object' ? JSON.stringify(v) : String(v)); });
     /* Thứ tự trả lời (anh báo 17/12/2026: bấm Xong lượt, tạm nghỉ mà app lại báo học viên vào phòng): lượt hỏi trạng thái gửi TRƯỚC một thao tác
        (xong lượt, mời, bỏ…) có thể về SAU, mang trạng thái cũ đè lên. Ghi số thứ tự từng lần gửi; trạng thái của lần gửi cũ hơn thao tác cuối thì bỏ qua */
@@ -391,7 +397,7 @@
     say: (t) => say(t), KEY, FORCE, cfg, slots, rooms, roomOpen, liveOn, liveNow, liveBy, myName, hoursNow, setLive, setPause, liveBeat, hb: () => HB, hbSet: (r) => { HB = r || ''; }, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, nextTxt, dayTxt, tx, todaySlots, right, estimate, late, lateMine, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
     /* Đang tải: có máy chủ mà chưa biết máy chủ có trả lời không, hoặc chưa nhận bản hàng chờ đầu tiên. Lúc này không hiện phòng mẫu trong cài đặt */
     loading: () => { const s = srv(); if (s === 'wait') return true; if (s !== 'ok') return false; read(); return !RS.at && !Array.isArray(RS.ready); },
-    roomsOff, roomsAll, api, url, srv, poll, send, uid, meName, onSync: (f) => subs.push(f), net: () => RS, AKEY, BYK, PORTAL,
+    roomsOff, roomsAll, api, url, srv, poll, send, uid, meName, consent, consentGet, consentSet, onSync: (f) => subs.push(f), net: () => RS, AKEY, BYK, PORTAL,
     setForce: (v) => { try { if (v) localStorage.setItem(FORCE, v); else localStorage.removeItem(FORCE); } catch (e) { /* bỏ qua */ } },
     /* Học viên xếp hàng (kind live) hoặc nhắn câu hỏi cho Mentor (kind text) */
     join: (q) => both((d) => {
@@ -776,7 +782,7 @@
      Dòng chỉ có chỗ học mà chưa ghi gì (vd. "Phần 2 (Noticing), hoạt động 3: ") thì bỏ; có chữ thì giữ dù ngắn. Kỹ năng đoán theo tên phần và chữ đã ghi.
      Chạy một lần mỗi khi còn ghi chú cũ. */
   const migrateNotes = () => {
-    if (!A.store) return;
+    if (!A.store || !consent()) return; /* chưa đồng ý gửi cho Mentor: ghi chú vẫn ở trên máy, chuyển sau khi đồng ý */
     const st = A.store.get(), Ls = st.lessons || {}, moved = []; let changed = false;
     Object.keys(Ls).forEach((sid) => {
       const L = Ls[sid]; if (!L || !Array.isArray(L.notes) || !L.notes.length) return;

@@ -447,6 +447,13 @@
     ['hMet', 'Lịch sử: nhãn đã gặp', 'Đã gặp Mentor'],
     ['hWith', 'Lịch sử lượt gặp: tên Mentor đã gặp ({who})', 'Gặp {who}'],
     ['hDur', 'Lịch sử lượt gặp: thời lượng đã gặp ({t} dạng phút:giây)', 'thời lượng {t}'],
+    ['cAgree', 'Ô đồng ý (luật bảo vệ dữ liệu cá nhân): hiện lần đầu gửi câu hỏi hoặc xếp hàng gặp Mentor, ngay trên nút', 'Mình đồng ý chia sẻ tên, câu hỏi, tệp kèm và kết quả học với Mentor The Tutors để được hỗ trợ.'],
+    ['cPolicy', 'Ô đồng ý: chữ của liên kết chính sách', 'Xem chính sách'],
+    ['cPolicyUrl', 'Ô đồng ý: địa chỉ trang chính sách bảo mật', 'https://thetutors.edu.vn/chinh-sach-bao-mat/'],
+    ['cWhen', 'Hỏi Mentor hoạt động thế nào: dòng cho biết đã đồng ý chia sẻ · {d} = ngày đồng ý', 'Bạn đã đồng ý chia sẻ thông tin với Mentor từ {d}.'],
+    ['cOff', 'Nút rút đồng ý chia sẻ với Mentor', 'Rút đồng ý'],
+    ['cOffDone', 'Báo sau khi rút đồng ý', 'Đã rút đồng ý. Lần gửi câu hỏi sau, app sẽ hỏi lại bạn.'],
+    ['cNeed', 'Ô đồng ý: nhắc khi bấm gửi mà chưa tích', 'Bạn tích ô đồng ý để gửi cho Mentor nhé.'],
     ['hUnder1', 'Lịch sử, dòng tổng: khi tổng thời gian dưới 1 phút (thay cho số phút)', 'dưới 1'],
     ['hTabAll', 'Lịch sử: nút lọc tất cả', 'Tất cả'],
     ['hTabTurn', 'Lịch sử: nút lọc lượt gặp Mentor qua video', 'Gặp Mentor'],
@@ -681,10 +688,9 @@
     tabOwned: 'Đã sở hữu', tabsAria: 'Nhóm khóa học', /* trang Khóa học: tab đầu (chỉ hiện khi đã có khóa) và tên thanh tab cho trình đọc màn hình */
     mapGoal: 'Mục tiêu của bạn', mapGoalBtn: 'Chứng chỉ {td}', /* trang Khóa học, tab kỳ thi (phương án Chọn theo mục tiêu, 17/12/2026) */
     mapRouteBase: 'Chưa vững {td}', mapRouteBaseWhy: 'Học lần lượt từ {td}', mapRouteHas: 'Đã có nền {td}', mapRouteHasWhy: 'Học tiếp một khóa', mapRouteHasN: 'Học tiếp {n} khóa', mapRouteStart: 'Bắt đầu từ {td}', mapRouteFast: 'Cần chứng chỉ sớm', mapRouteFastWhy: 'Đã có nền {td}, học rút gọn',
-    mapFaster: 'Nhanh hơn {n} tuần', mapWeeks: 'khoảng {n} tuần', mapWeeksN: '{n} tuần', mapLeft: 'còn lại', mapBuyN: 'Mua {n} khóa', mapUpsell: 'Thêm {tien} là có cả {khoa} ({goi})', mapGoalDone: 'Bạn đã có {khoa}', mapGoalPast: 'Bạn đã có {khoa}, cao hơn mục tiêu này.',
+    mapFaster: 'Nhanh hơn {n} tuần', mapWeeks: 'khoảng {n} tuần', mapWeeksN: '{n} tuần', mapLeft: 'còn lại', mapBuyN: 'Mua {n} khóa', mapUpsell: 'Thêm {tien} là có cả {khoa} ({goi})', mapOwned: 'Đã sở hữu', mapRouteMine: 'Bạn đang học', mapSame: 'Giống đường bạn đang học', mapGoalPast: 'Bạn đã có {khoa}, cao hơn mục tiêu này', mapGoalSee: 'Xem mục tiêu {td}', mapNoNeed: 'Không cần mua thêm', mapRenewWhy: 'Gia hạn để học tiếp', /* anh 18/12/2026: đã mua vẫn hiện đủ khóa, đổi trạng thái */
     mapStep: 'Khóa {n}', mapOr: 'Hoặc đi nhanh', mapCovered: 'Bạn đã có {khoa}', /* phương án A (bảng lộ trình) */
-    mapBelow: 'Bạn đã có khóa cao hơn', mapLineMain: 'Lộ trình chuẩn', mapLineFast: 'Đi nhanh', /* phương án E (bản đồ tuyến), F */
-    mapWeekHead: 'Lộ trình {kythi} theo tuần', mapWeekSub: 'Học 3 buổi mỗi tuần · đi hết lộ trình chuẩn khoảng {n} tuần', mapWeekSelf: 'Khóa tự học: thanh dài theo số buổi, tính 3 buổi mỗi tuần', mapWeekStart: 'Bắt đầu', /* phương án F */
+    mapBelow: 'Bạn đã có khóa cao hơn', mapLineMain: 'Lộ trình chuẩn', mapLineFast: 'Đi nhanh', /* phương án E (bản đồ tuyến), D */
     mapPick: 'Xem thử kiểu trang (đang duyệt, chưa chốt):', /* thanh xem thử khi COURSE_MAP.review bật */
     mapGo: 'Vào học', mapDone: 'Đã học {pt}%', mapSelf: '{buoi} buổi tự học', mapSoonTag: 'Sắp có', mapExp: 'Đã hết hạn', mapRenew: 'Gia hạn', mapBundleHas: 'Bạn đã có {goi}', /* sơ đồ lộ trình (tab kỳ thi) */
     mapBundleHead: 'Học trọn lộ trình', mapBundleUp: 'Nâng lên Trọn bộ', mapBundleSub: 'Cả {n} khóa, một hạn chung {thang} tháng', mapBundleFrom: 'Trừ {tien} bạn đã trả cho {khoa}',
