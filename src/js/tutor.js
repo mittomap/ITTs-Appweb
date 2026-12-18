@@ -38,7 +38,7 @@
   const task = (h) => ['lesson', 'exam', 'mockTest', 'mistakes'].includes(A.routeArea(h)) || /^#\/(luyen-tap|thi-thu)\/./.test(h);
   /* Đo chỗ bé đang chiếm ở đáy màn (0 khi bé ẩn, vd. trang thanh toán) để trang chừa đúng chừng đó, không thừa không thiếu */
   const pad = () => { const c = el.querySelector('.tutor-cam'), r = c && c.getClientRects().length ? Math.max(0, innerHeight - c.getBoundingClientRect().top) : 0; document.documentElement.style.setProperty('--fab-h', Math.round(r) + 'px'); };
-  const sync = () => { el.classList.toggle('in-lesson', task(A.legacyHash(location.hash) || location.hash || '#/')); requestAnimationFrame(() => requestAnimationFrame(pad)); };
+  const sync = () => { el.classList.toggle('g-off', !!(A.auth && A.auth.guest)); /* khách không có Hỏi Mentor (docs/10 mục 34): ẩn nút bé, Trang chủ khách đã có Bé Cam ở đầu trang */ el.classList.toggle('in-lesson', task(A.legacyHash(location.hash) || location.hash || '#/')); requestAnimationFrame(() => requestAnimationFrame(pad)); };
   window.addEventListener('hashchange', sync); window.addEventListener('resize', () => requestAnimationFrame(pad));
   /* Hiện bong bóng vài giây rồi thu lại để không che nội dung; rê chuột vào bé để xem lại.
      Đổi câu khi có sự kiện, hoặc khi đã hơn 90 giây kể từ câu trước. */

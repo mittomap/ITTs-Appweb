@@ -27,11 +27,11 @@
   A.bundlePlans = () => (A.APP_PLANS || []).filter((p) => p.bundle);
   A.pathOf = (exam) => ((A.PATHS || {})[exam] || []).filter((id) => A.findCourse(id));
   /* Các khóa trong Trọn bộ một kỳ thi (theo PATHS), dạng chip ngắn: Pre-VSTEP · B1 · B2 · B1 Cấp tốc, kèm dòng thời hạn. Chữ sửa ở UI_TEXT.bundleInc / bundleTerm */
-  A.bundleInc = (exam, P) => {
+  A.bundleInc = (exam, P, noTerm) => { /* noTerm: không in dòng hạn (Trang chủ khách đã có ô Hạn dùng riêng) */
     const T = A.UI_TEXT || {}, ids = A.pathOf(exam); if (!ids.length) return '';
     const nm = (id) => A.courseName(A.findCourse(id)).replace(new RegExp('^' + exam + '\\s+', 'i'), '');
     const term = String(T.bundleTerm == null ? '{thang} tháng, một hạn chung' : T.bundleTerm).replace('{thang}', (P && P.months) || 12);
-    return `<div class="co-inc"><span class="co-inc-l">${A.esc(T.bundleInc || 'Gồm các khóa:')}</span>${ids.map((id) => `<span class="co-inc-c">${A.esc(nm(id))}</span>`).join('')}${term ? `<small>${A.esc(term)}</small>` : ''}</div>`;
+    return `<div class="co-inc"><span class="co-inc-l">${A.esc(T.bundleInc || 'Gồm các khóa:')}</span>${ids.map((id) => `<span class="co-inc-c">${A.esc(nm(id))}</span>`).join('')}${term && !noTerm ? `<small>${A.esc(term)}</small>` : ''}</div>`;
   };
   A.planText = (t, exam) => String(t || '').replace(/\{kythi\}/g, exam || '').replace(/\{n\}/g, A.pathOf(exam).length);
   /* Dòng phụ của gói (Bảng giá, Mentor): số quy đổi TỰ TÍNH từ giá, không viết tay (17/12/2026, anh: đổi giá ở MỘT chỗ là mọi nơi theo).
