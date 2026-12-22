@@ -9,7 +9,7 @@ Hàng chờ và phòng gặp Mentor qua Zoom, hai phía: học viên (`#/hoi-men
 | `mentorq.js` | Luật hàng chờ Hỏi Mentor qua Zoom (dùng chung app + admin + Cổng Mentor) |
 | `views/mentor.js` | Trang `#/hoi-mentor` (`A.views.mentor`) |
 | `views/pages.js` `A.homeMentorState`, `A.homeMentor` | Dòng Mentor ở Trang chủ (đang trực / giờ mở lại / gói hết / câu hỏi thử), chữ `hmM*` |
-| `tutor.js`, `bubble.js` | Bé nổi mở Hỏi Mentor, bong bóng lời |
+| `tutor.js`, `bubble.js` | Bé nổi mở trợ lý bé (`tro-ly-be.md`; từ đó có nút sang Hỏi Mentor), bong bóng lời |
 | `src/admin/admin.js` | Cổng Mentor và mục Mentor trong admin; tìm hàm: `grep -noE "(const\|function\|let) mq[A-Za-z]+" src/admin/admin.js` (trong bảng `\|` là dấu gạch đứng). Chính: `mqHostBlock` (điều hành buổi), `mqStudent` (hồ sơ học viên), `mqWatch` (admin theo dõi), `mqDock` (khung gọi nổi), `mqGoLive`, `mqEndShift`, `mqShiftBox` (ca trực), `mqNoteSave` (ghi chú) |
 | `src/admin/flag-mentor.js` | Bật chế độ Mentor (nguồn, sửa tay); `mentor.html` SINH RA từ `admin.html` khi build |
 | `scripts/apps-script/mentor.gs` | Máy chủ chạy thử trên Google Apps Script; workflow `apps-script.yml` tự đẩy lên |

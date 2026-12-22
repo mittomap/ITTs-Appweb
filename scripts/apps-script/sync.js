@@ -24,6 +24,9 @@ if (fs.existsSync(afiNew)) put(files.find((f) => /^afi\.gs$/i.test(f)) || 'afi.g
 /* bai.gs (tài liệu, bài giao cuối buổi) */
 const baiNew = path.join(path.dirname(mentorNew), 'bai.gs');
 if (fs.existsSync(baiNew)) put(files.find((f) => /^bai\.gs$/i.test(f)) || 'bai.gs', fs.readFileSync(baiNew, 'utf8'));
+/* hoi.gs (câu trợ lý bé chưa trả lời được) */
+const hoiNew = path.join(path.dirname(mentorNew), 'hoi.gs');
+if (fs.existsSync(hoiNew)) put(files.find((f) => /^hoi\.gs$/i.test(f)) || 'hoi.gs', fs.readFileSync(hoiNew, 'utf8'));
 /* order.gs (đơn chuyển khoản QR, luồng bán): cùng chỗ */
 const ordNew = path.join(path.dirname(mentorNew), 'order.gs');
 if (fs.existsSync(ordNew)) put(files.find((f) => /^order\.gs$/i.test(f)) || 'order.gs', fs.readFileSync(ordNew, 'utf8'));

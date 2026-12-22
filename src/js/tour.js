@@ -34,7 +34,7 @@
     cart: { name: 'Thanh trên: giỏ hàng' },
     profile: { name: 'Thanh trên: Hồ sơ' },
     admin: { name: 'Thanh trên: bánh răng Quản trị (Vào trang quản trị / Sửa trực tiếp)' },
-    tutor: { name: 'Góc dưới: bé, bấm để hỏi Mentor', side: 'left' },
+    tutor: { name: 'Góc dưới: bé, bấm để hỏi trợ lý', side: 'left' },
     help: { name: 'Thanh trên: nút xem lại hướng dẫn' },
     ctabs: { name: 'Khóa học: thanh tab Mục tiêu của tôi / Tư vấn đạt mục tiêu' },
     goalplan: { name: 'Khóa học: tab Tư vấn đạt mục tiêu (chọn lộ trình từ đầu ra, ngày thi)' },

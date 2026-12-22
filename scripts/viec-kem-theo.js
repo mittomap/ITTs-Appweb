@@ -8,6 +8,7 @@ const files = execSync(`git diff --name-only ${base}`, { encoding: 'utf8' }).spl
 const RULES = [
   [/^src\/js\/views\/|^src\/css\/app\.css$|^src\/js\/(app|util|tour|bubble|buddy|tutor)\.js$/, 'Giao diện học viên: tour (data-tour-at, A.TOUR), mẹo lần đầu, Sổ tay ảnh chụp lại, ảnh máy tính + điện thoại, người duyệt độc lập, mọi loại học viên; mục "Web giới thiệu" (ảnh, chữ, clip minh họa quay lại bằng record-clips.js bên repo web)'],
   [/^src\/admin\//, 'Admin / Cổng Mentor: tour quản trị, Hướng dẫn sử dụng, Sổ tay ảnh admin, nháp cũ mở được, đăng artifact admin'],
+  [/assist|hoi\.gs$|^src\/js\/data\/(settings|goal|courses|guidebook)\.js$/, 'Trợ lý bé đọc dữ liệu này: node scripts/assist-test.js (trả lời sai = 0); docs/luong/tro-ly-be.md'],
   [/^src\/js\/(dialog|update|mentorq)\.js$|toast/, 'Thông báo / hộp báo / Hỏi Mentor: luồng chính còn bấm được (vào phòng Mentor, nộp bài, thanh toán); smoke "bấm Vào phòng"'],
   [/^src\/js\/data\/settings\.js$|^src\/js\/content\.js$/, 'Chữ / cài đặt mới: ô sửa trong src/admin/admin.js, KEYS của content.js, nháp cũ tự điền mặc định; giọng văn docs/10 mục 19'],
   [/^src\/js\/account\.js$|^src\/js\/views\/(checkout|modules)\.js$/, 'Giá / gói / Early bird: chỉ sửa ở admin › Bán hàng › Bảng giá, chữ dùng biến; sau khi đẩy: đồng bộ web (dong-bo-app.yml) rồi kiem-tra-seo.js, kiem-tra-fanpage.js bên repo web; ảnh og dựng lại'],
