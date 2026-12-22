@@ -239,7 +239,7 @@
         /* tô đậm từ đang học ngay trong câu ví dụ (cùng cách với Sổ tay từ vựng) */
         const hl = (ex, w) => { const i = ex.toLowerCase().indexOf(w.toLowerCase()); if (i < 0) return esc(ex); const n = i + w.length + ex.slice(i + w.length).match(/^[a-z]*/i)[0].length; return `${esc(ex.slice(0, i))}<b>${esc(ex.slice(i, n))}</b>${esc(ex.slice(n))}`; };
         return `<div class="q-body">${q.note ? `<div class="note"><b>${esc(UT('lsNote', 'Lưu ý'))}</b><p class="pl">${esc(q.note)}</p></div>` : ''}<div class="flash">${q.items.map((w, i) => {
-          const on = G.flipped.includes(i), pic = w[3], art = A.wordArt(w[0], 'Buổi ' + S.no);
+          const on = G.flipped.includes(i) && !(G.up || []).includes(i), pic = w[3], art = A.wordArt(w[0], 'Buổi ' + S.no);
           return `<button class="fc fc-art${pic ? ' fc-img' : art.own ? '' : ' fc-topic'}${on ? ' on' : ''}" ${A.cardBg(art)} data-flip="${i}" aria-pressed="${on}"><em class="fc-pic" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="" loading="lazy">` : art.pic}</em><b>${esc(w[0])}</b>${w[4] ? `<small class="fc-ipa">${esc(w[4])}</small>` : ''}${w[2] ? `<i>${hl(w[2], w[0])}</i>` : ''}<span>${on ? esc(w[1]) : 'Bấm để xem nghĩa'}</span></button>`;
         }).join('')}</div></div>`;
       }
@@ -547,7 +547,7 @@
         else if (d.pick != null && !G.checked) G.picked = +d.pick;
         else if (d.add != null && !G.checked && !G.sel.includes(+d.add)) G.sel.push(+d.add);
         else if (d.rm != null && !G.checked) G.sel.splice(+d.rm, 1);
-        else if (d.flip != null) { const i = +d.flip; if (!G.flipped.includes(i)) G.flipped.push(i); }
+        else if (d.flip != null) { const i = +d.flip, up = G.up = G.up || []; if (!G.flipped.includes(i)) G.flipped.push(i); else if (up.includes(i)) up.splice(up.indexOf(i), 1); else up.push(i); /* bấm lại thì úp xuống để tự nhớ lại; vẫn tính là đã lật */ }
         else if (d.ck != null) { G.checks[+d.ck] = !G.checks[+d.ck]; }
         else if (d.m && !G.checked) {
           const side = d.m[0], i = +d.m.slice(1); G.flash = null;

@@ -24,6 +24,9 @@ const VI = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếề�
 const viet = (t) => { const w = String(t).split(/\s+/).length, n = (String(t).match(VI) || []).length; return n / Math.max(1, w) > 0.45; };
 /* Dọn ở bước cuối, cho mọi chữ kể cả lựa chọn trả lời và mẹo */
 const CUOI = [
+  [/🖍️? Tô 3 màu trước, trả lời sau:/gu, 'Đọc một lượt, để ý từ chỉ thái độ trước rồi mới trả lời:'], [/ Bài luyện này được nghe 2 lần\./g, ' Bạn thử nghe tối đa 2 lần như lúc luyện thi.'],
+  [/lần 2 làm các câu ở trang sau\. Chấm xong mới mở transcript\./g, 'lần 2 kiểm lại rồi mới chấm.'],
+  [/Bấm nghe ◀ Đoạn ghi âm ở trên/g, 'Bấm nghe đoạn ghi âm ở trên'],
   /* App không có đồng hồ ở các trang này và không có "Bước N" của OLMS: ghi thành thời gian cần đạt */
   [/(?:[🎬🕘✍️⏱◷]\uFE0F?\s*)?Bấm giờ:?\s*((?:Core|Part \d|Writing)[^.\n]*? = \d+ phút[^.\n]*)\./gu, (m, x) => 'Thời gian: ' + x.replace(/ = /g, ' ') + '.'],
   [/(?:[🎬🕘✍️⏱◷]\uFE0F?\s*)?(?:Tự b|B)ấm giờ (?=\d+ phút)/gu, 'Làm trong '], [/(?<=[,.] )bấm giờ (?=\d+ phút)/g, 'trong '], [/không nhìn lại Bước \d+/g, 'không xem lại bài trước'],
@@ -224,6 +227,8 @@ module.exports = (R, log) => {
   /* câu 8–9 dùng chung danh sách câu trả lời a–i với trang trước */
   each((p) => p.pages.forEach((g, i) => { if (/cùng các câu trả lời a–i ở trên/.test(g.p || '') && p.pages[i - 1]) { const m = (p.pages[i - 1].p || '').match(/Câu trả lời:\s*(a [\s\S]*?\bi [^\n]*)/); if (m) g.p = 'Tiếp tục câu 8–9. Câu trả lời: ' + m[1].trim(); } }));
   /* 6. đề nhắc tranh mà OLMS chưa có tranh */
+  /* Bài điền sơ đồ: dòng có chỗ trống (1) phải đứng trước bảng chứa các chỗ trống sau */
+  each((p) => p.pages.forEach((g) => { if (!g.plain || !g.text) return; const b = g.text.findIndex((x) => /^\|/.test(x) && /\([2-9]\) ?_{2,}/.test(x) && !/\(1\) ?_{2,}/.test(x)), d = g.text.findIndex((x, i) => i > b && !/^\|/.test(x) && /\(1\) ?_{2,}/.test(x)); if (b >= 0 && d > b) g.text.splice(b, 0, g.text.splice(d, 1)[0]); }));
   /* Bóng nói có file nghe riêng thì nghe là điền được, không cần tranh: bỏ chữ "Nhìn tranh và" rồi giữ lại */
   each((p) => p.pages.forEach((g) => { if (/^Nhìn tranh và nghe\. Điền vào bóng nói/.test(g.p || '') && !g.img && (g.audio || (g.qs || []).some((q) => q.audio))) g.p = g.p.replace('Nhìn tranh và nghe', 'Nghe'); }));
   each((p, key) => { const n = p.pages.length; if (TR[key] && cuBai(p, key)) { p.pages = p.pages.filter((g) => !TR[key].test(g.p || '')); log('bỏ trang thiếu tranh hoặc file nghe', key + ' (theo chữ đề) ' + (n - p.pages.length)); } });

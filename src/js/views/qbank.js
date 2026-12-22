@@ -47,7 +47,7 @@
       while (i >= 0 && m.at == null && html.lastIndexOf('<', i) > html.lastIndexOf('>', i)) i = low.indexOf(e.toLowerCase(), i + 1);
       if (i < 0) return;
       if (m.ask) { html = html.slice(0, i) + `<u class="rl-ask">${html.slice(i, i + e.length)}</u>` + html.slice(i + e.length); return; }
-      html = html.slice(0, i) + `<mark class="ev${m.on ? ' on' : ''}" data-evn="${m.k != null ? m.k : m.n}">${html.slice(i, i + e.length)}</mark>${m.n != null ? `<sup class="ev-n">${m.n + 1}</sup>` : ''}` + html.slice(i + e.length);
+      html = html.slice(0, i) + `<mark class="ev${m.on ? ' on' : ''}" data-evn="${m.k != null ? m.k : m.n}">${html.slice(i, i + e.length)}</mark>${m.n != null ? `<sup class="ev-n">${typeof m.n === 'string' ? m.n : m.n + 1}</sup>` : ''}` + html.slice(i + e.length);
     });
     return html;
   };

@@ -11,7 +11,8 @@
     const R = L.map(cells), n = Math.max(...R.map((r) => r.length));
     const lap = lapCot(R);
     if (lap) return `<div class="rich-lap">${Array.from({ length: n / lap }, (_, k) => `<table class="rich-t"><thead><tr>${R[0].slice(0, lap).map((x) => `<th>${inl(x)}</th>`).join('')}</tr></thead><tbody>${R.slice(1).map((r) => r.slice(k * lap, k * lap + lap)).filter((r) => r.some(Boolean)).map((r) => `<tr>${r.map((x, i) => (i ? `<td>${inl(x)}</td>` : `<td><b>${inl(x)}</b></td>`)).join('')}</tr>`).join('')}</tbody></table>`).join('')}</div>`;
-    return `<div class="table-wrap"><table class="rich-t${n > 3 ? ' wide' : ''}"><thead><tr>${R[0].map((x) => `<th>${inl(x)}</th>`).join('')}</tr></thead><tbody>${R.slice(1).map((r) => `<tr>${r.map((x, i) => (i ? `<td>${inl(x)}</td>` : `<td><b>${inl(x)}</b></td>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+    const rong = n > 3 || (n === 3 && R.slice(1).some((r) => r.filter((x) => x.length > 45).length > 1));
+    return `${rong ? `<small class="rich-keo">${A.esc((A.UI_TEXT || {}).lsKeo || 'Kéo ngang để xem hết bảng')}</small>` : ''}<div class="table-wrap"><table class="rich-t${rong ? ' wide' : ''}"><thead><tr>${R[0].map((x) => `<th>${inl(x)}</th>`).join('')}</tr></thead><tbody>${R.slice(1).map((r) => `<tr>${r.map((x, i) => (i ? `<td>${inl(x)}</td>` : `<td><b>${inl(x)}</b></td>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
   };
   A.rich = (paras) => (paras || []).map((p) => {
     const L = String(p || '').split('\n').filter((l) => l.trim()); let h = '', i = 0;

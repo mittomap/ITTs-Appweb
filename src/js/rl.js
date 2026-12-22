@@ -76,6 +76,19 @@
     return out;
   };
   /* Câu chứa đáp án có sẵn từ được hỏi bên trong thì chỉ tô cả câu. Đoạn văn i đã gạch chân từ được hỏi và tô câu chứa đáp án (marks: [{ para, text, n, on }]). Từ được hỏi đặt trước, từ cuối đoạn lên đầu đoạn để vị trí không xê dịch */
+  /* Chỗ chứa đáp án của từng câu hỏi: trường ev, câu trích trong giải thích, không có thì chính chữ của đáp án đúng nếu nó nằm đúng một chỗ trong bài.
+     texts: các đoạn (hoặc [lời thoại]); so(i): số câu hiện trên màn. Một chỗ dùng cho nhiều câu thì mang đủ các số */
+  rl.marks = (texts, qs, so, key) => {
+    const M = [];
+    (qs || []).forEach((x, i) => {
+      let k = -1, t = null; texts.some((y, j) => { t = rl.evText(y, x.ex, x.ev); if (t) k = j; return t; });
+      if (!t && x.kind === 'mc' && x.opts && !/^(true|false|not given|both|neither|man|woman)\b/i.test(x.opts[x.a] || '')) { const o = norm(x.opts[x.a]).replace(/[.!?]+$/, ''); if (o.length >= 4) { const co = []; texts.forEach((y, j) => { const s = ' ' + norm(y).replace(/[^\p{L}\p{N}'-]+/gu, ' ') + ' ', w = ' ' + o.replace(/[^\p{L}\p{N}'-]+/gu, ' ') + ' '; const n = s.split(w).length - 1; for (let z = 0; z < n; z++) co.push(j); }); if (co.length === 1) { const y = String(texts[co[0]]), z = y.toLowerCase().replace(/[’‘`]/g, "'").indexOf(o); if (z >= 0) { k = co[0]; t = y.slice(z, z + o.length); } } } }
+      if (!t) return;
+      const cu = M.find((m) => m.para === k && (m.text.toLowerCase().includes(t.toLowerCase()) || t.toLowerCase().includes(m.text.toLowerCase())));
+      if (cu) { if (t.length > cu.text.length) cu.text = t; cu.k += ' ' + i; cu.n = cu.n + ', ' + so(i); cu.on = cu.on || rl.on(key, i); } else M.push({ para: k, text: t, k: String(i), n: String(so(i)), on: rl.on(key, i) });
+    });
+    return M;
+  };
   rl.html = (asked, marks) => (t, i) => A.markIn(t, (asked || []).filter((m) => m.para === i && !(marks || []).some((x) => x.para === i && x.text.includes(m.text))).sort((a, b) => b.at - a.at).concat((marks || []).filter((m) => m.para === i)));
 
   /* Bài đọc: o = { key, title, paras, num (mặc định có số đoạn), html(text, i) để tô câu trích } */
@@ -126,7 +139,7 @@
     const s = st(wrap.dataset.rlwrap);
     wrap.querySelectorAll('[data-rlpass] [data-para]').forEach((p) => p.classList.toggle('rl-hi', s.p.includes(+p.dataset.para)));
     wrap.querySelectorAll('[data-rlq]').forEach((el) => el.classList.toggle('rl-cur', String(s.q) === el.dataset.rlq));
-    wrap.querySelectorAll('mark[data-evn]').forEach((m) => m.classList.toggle('on', String(s.q) === m.dataset.evn));
+    wrap.querySelectorAll('mark[data-evn]').forEach((m) => m.classList.toggle('on', m.dataset.evn.split(' ').includes(String(s.q))));
   }
   function scrollPass(wrap, smooth) {
     const s = st(wrap.dataset.rlwrap), p = s.p.length && wrap.querySelector(`[data-rlpass] [data-para="${s.p[0]}"]`); if (!p) return;
