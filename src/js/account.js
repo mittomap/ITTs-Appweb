@@ -462,8 +462,10 @@
       return { name: ids.length === Object.keys(A.MODULES).length ? 'Cả ' + ids.length + ' module' : ids.map((id) => 'Module ' + A.MODULES[id].name).join(' + '), price: O.total, off: O.modOff + O.lines.reduce((t, x) => t + (x.full || 0) - (x.full ? x.price : 0), 0), months: 0, modRule: true };
     }
     /* Bán theo tháng: chọn số tháng bằng thanh trượt 1..mMax dùng chung với trang chọn lộ trình (A.glSlider, anh 22/12/2026: "bán theo tháng thì cứ thanh trượt từ 1-12, hiện thông tin bên dưới") */
-    const moPick = (PL) => { const n = +String(pickOf.app).replace('mo:', '') || 1, ex = (A.findCourse(course().cid) || {}).exam, P = A.monthPlan(n, ex), MX = PL.length;
-      A.glFmt.shm = (m) => m + ' tháng · ' + A.money(A.monthPlan(m, ex).price);
+    const moPick = (PL) => { const n = +String(pickOf.app).replace('mo:', '') || 1, cid = course().cid, ex = (A.findCourse(cid) || {}).exam, MX = PL.length;
+      /* Giá lấy từ A.orderCalc như trang thanh toán (đã gồm Early bird), để thanh trượt và nút thanh toán cùng một số */
+      const pr = (m) => (((A.orderCalc && A.orderCalc({ items: [{ cid, plan: 'mo:' + m }] }).lines) || [])[0] || A.monthPlan(m, ex)).price, P = { price: pr(n) };
+      A.glFmt.shm = (m) => m + ' tháng · ' + A.money(pr(m));
       const marks = PL.map((p, i) => i + 1).filter((m) => m === 1 || m === MX || String((A.GOAL || {}).mMarks || '1, 3, 6, 12').split(',').map((x) => +x).includes(m)).map((m) => [m, m === MX ? m + ' tháng' : String(m)]);
       return `<div class="sh-mo">${A.glSlider('shm', PL.map((p, i) => i + 1), n, A.glFmt.shm, 'Số tháng', marks, null)}<p class="sh-mo-i"><span>${UT('shopMoPer', '{gia} mỗi tháng').replace('{gia}', A.money(Math.round(P.price / n / 1000) * 1000))}</span></p>${(() => { const N = A.moNeed(ex), t = A.moFit(n, N); return `<p class="sh-mo-fit">${esc(t || A.moTier())}</p>`; })()}</div>`; };
     function body() {

@@ -202,6 +202,11 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       for (const h of ['#/khoa-hoc', '#/chon-lo-trinh/vstep', '#/chon-lo-trinh/toeic', '#/']) { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(700); (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push(h + ': ' + l.slice(0, 80))); }
       for (const t of ['app', 'mentor', 'module']) { await p.evaluate((x) => { window.App.showShop(x); }, t); await p.waitForTimeout(500); (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push('Mua thêm ' + t + ': ' + l.slice(0, 80)));
         if (t === 'app' && !(await p.$('.dlg .gl-range'))) bad.push('Mua thêm: chọn tháng không có thanh trượt'); await p.keyboard.press('Escape'); await p.waitForTimeout(250); }
+      /* Giờ Early bird: giá trên thanh trượt Mua thêm phải bằng giá trên nút thanh toán (cùng A.orderCalc) */
+      { const E0 = await p.evaluate(() => { const E0 = window.App.EARLY; window.App.EARLY = Object.assign({}, E0, { on: true, start: '2026-01-01 00:00', hours: 24 * 365 * 5, moPct: 10 }); window.App.showShop('app'); return E0; }); await p.waitForTimeout(500);
+        const eb = await p.evaluate(() => { const d = document.querySelector('.dlg'), pr = (s) => ((s.match(/([\d.]+)đ/) || [])[1] || ''); return { sl: pr(((d && d.querySelector('.sh-mo')) || {}).innerText || ''), btn: pr([...(d ? d.querySelectorAll('button') : [])].map((x) => x.innerText).find((x) => /Thanh toán/.test(x)) || '') }; });
+        if (!eb.sl || eb.sl !== eb.btn) bad.push(`Mua thêm giờ Early bird: thanh trượt ${eb.sl}đ, nút thanh toán ${eb.btn}đ`);
+        await p.keyboard.press('Escape'); await p.waitForTimeout(250); await p.evaluate((E0) => { window.App.EARLY = E0; }, E0); }
       await p.evaluate(() => { const c = window.App.COURSES.find((x) => x.exam === 'VSTEP'); window.App.checkout({ cid: c.id, plan: 'mo:3' }); }); await p.waitForTimeout(800);
       (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push('Thanh toán: ' + l.slice(0, 80)));
       if (!(await p.$('.gl-range[data-gr="cos"]')) || (await p.$$('input[name="co-plan"][value^="mo:"]')).length) bad.push('Thanh toán: chọn tháng không dùng thanh trượt');
