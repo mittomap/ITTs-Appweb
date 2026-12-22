@@ -35,6 +35,9 @@ check(api('off', { key: KEY, id: 'ABC123' }).error === 'paid', 'đơn đã nhậ
 check(api('back', { key: KEY, id: 'ABC123' }).o.st === 'wait', 'bỏ xác nhận (nhầm): về Chờ tiền');
 check(api('drop', { id: 'ABC123', tok: tok() }).error === 'id' && api('drop', { id: 'ABC123', tok: T }).o.st === 'off' && api('back', { key: KEY, id: 'ABC123' }).o.st === 'wait', 'học viên đổi đơn: chỉ người có tok bỏ được đơn, nhân viên mở lại được');
 { api('paid', { key: KEY, id: 'ABC123' }); check(api('drop', { id: 'ABC123', tok: T }).o.st === 'paid', 'đơn đã nhận tiền thì đổi đơn không làm mất'); api('back', { key: KEY, id: 'ABC123' }); }
+{ const K = { key: KEY, id: 'ABC123' }, g = (x) => api('lack', Object.assign({ got: x }, K)); /* khách chuyển thiếu: số đã nhận nằm ở máy chủ, đơn hủy vẫn giữ để nhớ hoàn tiền */
+  check(api('lack', { id: 'ABC123', got: 1 }).error === 'key' && g(-5).error === 'bad' && g('abc').error === 'bad' && g(200000).o.got === 200000 && api('off', K).o.got === 200000 && g(0).o.got === 0 && api('back', K).o.st === 'wait', 'chuyển thiếu: ghi số đã nhận, hủy vẫn giữ, hoàn xong thì xóa');
+  g(5000); check(api('paid', K).o.got === 0 && g(1).error === 'bad' && !('got' in api('get', { id: 'ABC123', tok: T }).o), 'nhận đủ thì xóa ghi chú thiếu; học viên không thấy số này'); api('back', K); }
 check(sheets['Don hang'].rows[1][8] === 'Mở QR, chưa báo đã chuyển', 'đơn chỉ mới mở QR: Sheet ghi rõ chưa báo đã chuyển');
 check(api('said', { id: 'ABC123', tok: tok() }).error === 'id' && api('said', { id: 'ABC123', tok: T }).ok && api('list', { key: KEY }).list[0].said > 0, 'học viên báo đã chuyển: cần đúng tok, quản trị thấy giờ báo');
 const row = sheets['Don hang'].rows[1]; check(row[8] === 'Chờ tiền' && !JSON.stringify(row).includes(T), 'Sheet ghi trạng thái chữ, không lưu tok gốc');

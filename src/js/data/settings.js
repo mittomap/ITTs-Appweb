@@ -79,6 +79,7 @@
   };
   /* Thông tin trung tâm (lấy từ ieltsthetutors.edu.vn, trang Giới thiệu, 12/12/2026; Zalo và hotline anh cập nhật 15/12/2026) */
   A.CONTACT = {
+    techWho: '', /* người phụ trách kỹ thuật: giữ mật khẩu máy chủ, nhận file xuất bản. Trống: trang quản trị ghi "người quản lý trung tâm" */
     company: 'Công ty TNHH Dịch vụ Giáo dục The Tutors', brand: 'The Tutors', hotline: '0907 345 178', zalo: '0359 253 864', email: 'meandyourstutor@gmail.com',
     website: 'https://ieltsthetutors.edu.vn', facebook: 'https://www.facebook.com/ieltsthetutors', facebook2: 'https://www.facebook.com/thetutorseducation',
     branches: [
@@ -366,15 +367,15 @@
     ['zSound', 'Khung Zoom: dải nhắc bật tiếng (iPhone, iPad và máy chưa kết nối âm thanh)', 'Bạn chưa nghe được tiếng trong phòng. Bấm Bật âm thanh để nghe và nói nhé.'],
     ['zSoundBtn', 'Khung Zoom: nút bật âm thanh', 'Bật âm thanh'],
     ['mpLoading', 'Cổng Mentor, màn đăng nhập: chữ khi đang mở cổng', 'Đang mở cổng…'],
-    ['mpTokLabel', 'Cổng Mentor, màn đăng nhập: nhãn ô token', 'Token đăng nhập'],
-    ['mpTokPh', 'Cổng Mentor, màn đăng nhập: chữ mờ trong ô token', 'Dán token quản trị gửi bạn'],
+    ['mpTokLabel', 'Cổng Mentor, màn đăng nhập: nhãn ô mã', 'Mã đăng nhập'],
+    ['mpTokPh', 'Cổng Mentor, màn đăng nhập: chữ mờ trong ô mã', 'Dán mã quản trị gửi bạn'],
     ['mpTokBtn', 'Cổng Mentor, màn đăng nhập: nút vào cổng', 'Vào cổng'],
-    ['mpTokNote', 'Cổng Mentor, màn đăng nhập: dòng nhỏ dưới nút', 'Nếu chưa có token, bạn hỏi quản trị trung tâm nhé. Khi kết thúc ca, bạn sẽ tự đăng xuất.'],
-    ['mpTokHint', 'Cổng Mentor, màn đăng nhập: dòng gợi ý token dùng thử, {token} = token đặt ở Tài khoản Mentor, bấm vào token là tự điền ô (tắt token ở đó hoặc để trống dòng này = ẩn)', 'Token dùng thử: {token}'],
-    ['mpTokShort', 'Cổng Mentor, màn đăng nhập: báo khi token quá ngắn', 'Token có ít nhất 8 ký tự. Bạn nhập đúng như quản trị đã gửi nhé.'],
-    ['mpTokBad', 'Cổng Mentor, màn đăng nhập: báo khi token sai hoặc đã đổi', 'Token không đúng, hoặc quản trị đã đổi token. Bạn hỏi quản trị để lấy token mới nhé.'],
-    ['mpTokLocked', 'Cổng Mentor: báo khi bị quản trị tạm khóa hoặc đổi token giữa ca', 'Quản trị đã tạm khóa tài khoản hoặc đổi token của bạn nên ca trực đã dừng. Nếu cần vào lại, bạn liên hệ quản trị nhé.'],
-    ['mpShiftOut', 'Cổng Mentor: thông báo sau khi kết thúc ca (tự đăng xuất)', 'Bạn đã kết thúc ca và được đăng xuất. Ca sau, bạn nhập lại token nhé.'],
+    ['mpTokNote', 'Cổng Mentor, màn đăng nhập: dòng nhỏ dưới nút', 'Nếu chưa có mã, bạn hỏi quản trị trung tâm nhé. Khi kết thúc ca, bạn sẽ tự đăng xuất.'],
+    ['mpTokHint', 'Cổng Mentor, màn đăng nhập: dòng gợi ý mã dùng thử, {token} = mã đặt ở Tài khoản Mentor, bấm vào mã là tự điền ô (tắt mã ở đó hoặc để trống dòng này = ẩn)', 'Mã dùng thử: {token}'],
+    ['mpTokShort', 'Cổng Mentor, màn đăng nhập: báo khi mã quá ngắn', 'Mã có ít nhất 8 ký tự. Bạn nhập đúng như quản trị đã gửi nhé.'],
+    ['mpTokBad', 'Cổng Mentor, màn đăng nhập: báo khi mã sai hoặc đã đổi', 'Mã không đúng, hoặc quản trị đã đổi mã. Bạn hỏi quản trị để lấy mã mới nhé.'],
+    ['mpTokLocked', 'Cổng Mentor: báo khi bị quản trị tạm khóa hoặc đổi mã giữa ca', 'Quản trị đã tạm khóa tài khoản hoặc đổi mã của bạn nên ca trực đã dừng. Nếu cần vào lại, bạn liên hệ quản trị nhé.'],
+    ['mpShiftOut', 'Cổng Mentor: thông báo sau khi kết thúc ca (tự đăng xuất)', 'Bạn đã kết thúc ca và được đăng xuất. Ca sau, bạn nhập lại mã nhé.'],
     ['mpSrvWait', 'Cổng Mentor: chữ khi đang kiểm tra máy chủ hàng chờ', 'Đang kiểm tra máy chủ…'],
     ['mpDraft', 'Cổng Mentor: dòng nhỏ cạnh ô ghi chú, câu trả lời có nháp chưa gửi', 'Nháp đã lưu trên máy này'],
     ['mpNavBadge', 'Cổng Mentor: chú thích khi rê chuột vào số đỏ trên mục Điều hành buổi ({w}: học viên đang chờ, {a}: tin nhắn chưa trả lời)', '{w} học viên đang chờ phòng bạn, {a} tin nhắn chưa trả lời'],

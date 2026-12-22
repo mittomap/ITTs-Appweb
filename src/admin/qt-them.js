@@ -32,7 +32,7 @@
     }
     function form(p, pg, k, sub) {
       const has = (f) => gv(p.concat(f)) !== undefined;
-      const ask = text(p.concat('p'), sub ? 'Câu hỏi' : 'Đề bài (prompt)', { wide: true });
+      const ask = text(p.concat('p'), sub ? 'Câu hỏi' : 'Đề bài ', { wide: true });
       const media = sub ? '' : (has('audio') ? audioF(p, 'Đoạn nghe kèm đề (lời đọc)') : `<div class="st-addons wide">${addon(p, 'audio', 'Đoạn nghe', '')}</div>`);
       const secs = num(p.concat('prep'), 'Chuẩn bị', { suf: 'giây', hint: '0 = nói ngay' }) + num(p.concat('lim'), k === 'rd' ? 'Thời gian đọc' : 'Thời gian nói', { suf: 'giây' });
       if (k === 'tn') return ask + (has('ctx') ? text(p.concat('ctx'), 'Đoạn ngắn cho sẵn', { wide: true, area: true, rows: 3, drop: true }) : sub ? '' : `<div class="st-addons wide">${addon(p, 'ctx', 'Đoạn ngắn cho sẵn', '')}</div>`) + text(p.concat('s'), 'Mệnh đề cần xét', { wide: true, area: true, rows: 2 })

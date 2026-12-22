@@ -2023,6 +2023,9 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .tts-spd-l{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute);font-weight:600}
 
 /* ---------- Quyền admin trên app: sửa trực tiếp (adminmode.js) ---------- */
+/* Dải báo máy này đang xem bản nháp (adminmode.js draftBar) */
+#adm-draft{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;padding:8px 16px;background:#1d2230;color:#fff;font-size:14px;line-height:1.45}
+#adm-draft button{border:0;background:none;color:#fff;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:32px;cursor:pointer}
 #adm-fab{position:fixed;left:16px;bottom:84px;z-index:90;display:flex;align-items:center;border-radius:999px;background:#1d2230;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 @media (min-width:900px){#adm-fab{bottom:20px;left:auto;right:96px}}
 #adm-fab button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
@@ -3091,7 +3094,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 /* Ô quyền mic, camera, thông báo (A.mq.devBox, dùng chung trang học viên và Cổng Mentor): đang hỏi có vòng quay nhỏ */
 .mq-dev .co-spin{width:16px;height:16px;flex:none;color:var(--mute)}
 .mq-dev.asking{color:var(--ink2)}
-.mq-dev.ok>span{flex:0 1 auto;min-width:0}
+.mq-dev.ok>span{flex:0 1 auto;min-width:0}.mq-dev.ok>.mq-dev-sub{flex:1 1 220px}.mq-dev.ok>svg+span{flex-shrink:0;max-width:calc(100% - 26px)}
 .mqc-dev .mq-dev{text-align:left;align-self:stretch}
 .mqc-dev .mq-dev.ok{align-self:center}
 .mq-dev.asking{flex-direction:row;align-items:center;flex-wrap:nowrap}

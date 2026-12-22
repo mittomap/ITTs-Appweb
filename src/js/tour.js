@@ -116,7 +116,8 @@
   const SEEN = 'itts-tour-seen';
   const HELP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.3h.01"/></svg>';
   /* Nút dấu hỏi trên thanh trên cùng của trang quản trị: st = thanh của trình soạn */
-  A.admTourBtn = (st) => `<button type="button" class="${st ? 'st-btn ghost' : 'qtr-btn ghost'}" data-tour-open data-tour-at="help" title="Xem lại hướng dẫn của trang này" aria-label="Xem lại hướng dẫn" aria-haspopup="dialog">${HELP}${st ? '<span class="st-bl"> Hướng dẫn</span>' : ' Hướng dẫn'}</button>`;
+  const unseen = () => { try { const pg = pageNow(), P = pg && stGet().pages[pg]; return !!pg && steps(pg).length > 0 && !(P && P.done); } catch (e) { return false; } };
+  A.admTourBtn = (st) => `<button type="button" class="${st ? 'st-btn ghost' : 'qtr-btn ghost'}" data-tour-open data-tour-at="help" title="Xem lại hướng dẫn của trang này" aria-label="Xem lại hướng dẫn" aria-haspopup="dialog">${HELP}${st ? '<span class="st-bl"> Hướng dẫn</span>' : ' Hướng dẫn'}${unseen() ? '<i class="qtr-dot" title="Trang này có hướng dẫn bạn chưa xem"></i>' : ''}</button>`;
   A.tourBtn = () => `<button type="button" class="chip-stat chip-btn chip-help" data-hub="help" data-tour-at="help" title="${A.esc(A.uiTx('hbHelpT'))}" aria-label="${A.esc(A.uiTx('hbHelpT'))}" aria-haspopup="dialog">${A.icon && A.icon.help ? A.icon.help(18) : HELP}</button>`;
 
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -387,21 +388,25 @@
   const plan = (pg) => {
     const o = stGet(), P = o.pages[pg] || {};
     /* App học viên (22/12/2026: "quá nhiều tour"): chỉ tour Trang chủ tự chạy, một lần cho mỗi tài khoản (itts-tour-state đồng bộ, dong-bo.js); đóng hay xem xong thì thôi. Trang khác mở bằng nút dấu hỏi */
+    /* Trang quản trị, Cổng Mentor (23/12/2026: một buổi làm việc bật 9 tour, chặn đúng nút đang bấm): cũng chỉ Tổng quan tự chạy; trang khác có chấm ở nút Hướng dẫn (admTourBtn) */
+    if (ADM && pg !== HOME) return null;
     if (!ADM) return pg !== HOME || P.done || (P.tries || 0) >= 2 || !usable(steps(pg)).length ? null : 'all';
     if (P.done) { const fresh = usable(steps(pg)).filter((s) => !(P.ids || []).includes(sid(s))).map(sid); return fresh.length ? fresh : null; }
-    /* Trang của tính năng mới (A.TOUR_NEW) vẫn tự chạy tour một lần dù học viên đã bỏ qua tour chính, để ai cũng biết tính năng mới */
-    if ((o.quiet && pg !== HOME && !((MP ? [] : ADM ? A.ADMIN_TOUR_NEW : A.TOUR_NEW) || []).includes(pg)) || (P.tries || 0) >= 2) return null;
+    if ((P.tries || 0) >= 2) return null;
     return usable(steps(pg)).length ? 'all' : null;
   };
   A.tourPlan = plan;
   const CHUA = '.mp-login, .mp-boot';
+  let tapAt = 0; if (ADM) ['pointerdown', 'keydown'].forEach((k) => addEventListener(k, () => { tapAt = Date.now(); }, true));
   const auto = () => {
     const pg = pageNow(), force = forced.v && (forced.v === '1' || forced.v === pg);
     if (root || !pg) return;
     if ((MP || ADM) && document.querySelector(CHUA)) return; /* Cổng Mentor, trang quản trị: chưa đăng nhập thì chưa chạy tour */
     if (!ADM && !MP && !force && A.auth && A.auth.guest) return; /* khách (chưa đăng nhập): màn khách gọn, không tự chạy tour; đăng nhập rồi mới chạy */
     if (navigator.webdriver && !Q.has('tour')) return;
+    const t0 = Date.now();
     setTimeout(() => {
+      if (ADM && !force && tapAt > t0) return; /* người dùng đã bắt tay làm: không chen ngang, lần mở sau mới chạy */
       if (root || pageNow() !== pg || ((MP || ADM) && document.querySelector(CHUA)) || document.querySelector('.dlg-back') || document.body.classList.contains('adm-drawer-on') || document.querySelector('.st-modal') || picking) return;
       const how = force ? 'all' : plan(pg); if (!how) return;
       if (force) forced.v = null;
