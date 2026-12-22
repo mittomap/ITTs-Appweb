@@ -490,7 +490,8 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Không dùng câu đố, câu hỏi làm thử làm màn đầu: khách chưa thấy được lợi ích gì cho mình.
 - Bé đồng hành là nhân vật chính, nói lộ trình bằng giọng của mình. Đổi bé thì cả màn đổi màu và giọng.
 - Một nút chính (Học thử Buổi 1 chặng đầu). Nút xóa, làm lại ("Làm lại từ đầu") không đặt ở màn đầu. Khách quay lại có nút Xem tiếp lộ trình.
-- Lối phụ ở chân: Xem app của một bạn đang học, Trải nghiệm, Học phí.
+- Lối phụ ở chân: chỉ Xem app của một bạn đang học (Trải nghiệm, Học phí đã có ở thanh điều hướng, không lặp).
+- Kết quả đặt trên lựa chọn: điện thoại phải thấy số tuần, học phí, nút chính trong màn đầu, không cuộn. Các số trên thẻ (chặng, số tuần, số tháng học phí) phải khớp nhau và khớp lời bé; số tháng lớn hơn số tuần thì nói lý do.
 - Bài kiểm 5 giây: người chưa biết app xem màn đầu 5 giây phải nói được "app luyện thi, cho mình biết cần học mấy tuần, bao nhiêu tiền, có bé đi cùng".
 
 
