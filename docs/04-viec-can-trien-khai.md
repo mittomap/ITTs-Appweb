@@ -74,6 +74,7 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 25 | Lớp học và giáo viên | Giáo viên xem tiến độ lớp, giao bài, nhận xét |
 | 26 | Đa ngôn ngữ giao diện | Tách chuỗi tiếng Việt ra file ngôn ngữ nếu cần |
 | 27 | Đề APTIS đầy đủ hơn | Trang soạn: thêm, xóa câu trong phần Nói (`speak`) của đề nhiều phần và bật/tắt `fixed` (giữ thứ tự phương án) chưa có nút, đang sửa được nội dung từng câu; ảnh thật cho Speaking Part 2–3 (đề 9 dùng tranh vẽ, đề 6–8 còn mô tả bằng chữ); đề 6–8 chuyển sang loại phần `qt` như đề 9 (sắp xếp đoạn, ghép, tả tranh có ghi âm); giáo viên soát nội dung đề 9; giọng đọc 2 người cho hội thoại | `src/admin/studio.js`, `src/js/views/mock-a2.js` |
+| 28 | Trợ lý bé: câu chưa trả lời được | Đang lưu ở Google Sheet qua `hoi.gs` (chạy thử, tối đa 500 dòng). Bản chính thức: bảng riêng trên máy chủ, giới hạn gửi theo người dùng, xóa theo thời hạn lưu |
 
 ## Gợi ý thứ tự làm
 

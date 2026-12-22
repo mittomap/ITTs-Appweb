@@ -17,7 +17,7 @@ hong() { bao "**Không đẩy gì lên app.** $1"; exit 1; }
 export OLMS_COOKIE_CFG="$TMP/ck"
 scripts/olms/dang-nhap.sh "$TMP/ck" || hong "Không đăng nhập được OLMS: kiểm lại hai ô bí mật OLMS_USER, OLMS_PASS, hoặc máy chủ OLMS đang bận."
 unset OLMS_USER OLMS_PASS # đăng nhập xong thì các bước sau (build, trình duyệt) không cần thấy tài khoản
-OLMS_IDX=$(scripts/olms/kiem-moi.sh) || hong "Không đọc được danh sách bài trên OLMS."
+OLMS_IDX=$(scripts/olms/kiem-moi.sh) || hong "Không đọc được danh sách bài trên OLMS: tài khoản chưa được mở khóa nào, hoặc máy chủ bận."
 export OLMS_IDX
 if [ -z "${LAI:-}" ] && [ "$OLMS_IDX" = "$(node -p 'require("./scripts/olms/moc.json").idx||""')" ]; then bao "OLMS không có gì mới so với lần trước, app giữ nguyên."; exit 0; fi
 
@@ -29,7 +29,7 @@ git config user.name >/dev/null || { git config user.name itts-olms; git config 
 # Gộp trên main mới nhất → build → kiểm; lúc đẩy mà main vừa có bản khác thì làm lại từ bản đó
 for lan in 1 2 3; do
   git fetch -q origin main && git checkout -q -B olms-tu-dong origin/main
-  node scripts/olms/cap-nhat.js "$TMP/gen.json" --ghi --bao "$TMP/bao.md" | tee "$TMP/cn.log" || hong "Gộp nội dung bị lỗi."
+  node scripts/olms/cap-nhat.js "$TMP/gen.json" --ghi --bao "$TMP/bao.md" | tee "$TMP/cn.log" || hong "$(sed -n "s/^DUNG=//p" "$TMP/cn.log" | grep . || echo "Gộp nội dung bị lỗi.")"
   GM=$(sed -n 's/^GIU_MOI=//p' "$TMP/cn.log"); DOI=$(sed -n 's/^SO_DOI=//p' "$TMP/cn.log")
   # nhật ký chỉ ghi lượt có thay đổi, hoặc danh sách đang giữ khác lần trước
   if [ "$DOI$GM" != 00 ]; then

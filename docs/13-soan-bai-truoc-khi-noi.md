@@ -1,4 +1,4 @@
-# 12. Soạn bài trước khi nói: đặc tả giao diện cho dev
+# 13. Soạn bài trước khi nói: đặc tả giao diện cho dev
 
 > Lập 22/12/2026. Bản chạy được: `https://mittomap.github.io/ITTs-Appweb/#/cau-mau` (VSTEP Nói Phần 3, không cần đăng nhập). Mã mẫu: `src/js/soan-noi.js` và khối `.sn` cuối `src/css/app.css`.
 
