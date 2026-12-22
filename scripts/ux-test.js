@@ -43,7 +43,7 @@ let fail = 0; const check = (ok, t) => { console.log((ok ? 'OK  ' : 'LỖI ') + 
     await p.evaluate(() => { for (let k = 0; k < 40; k++) { const q = [...document.querySelectorAll('.eq')].find((x) => !x.dataset.dd && x.querySelector('.opt')); if (!q) break; q.dataset.dd = 1; q.querySelectorAll('.opt')[1].click(); } [...document.querySelectorAll('button')].find((x) => /^(Nộp|Xem kết quả)/.test(x.textContent.trim())).click(); });
     await p.waitForTimeout(300); const d = await p.$('.dlg [data-dlg="1"]'); if (d) await d.click(); await p.waitForTimeout(200);
     await p.to('#/tien-do'); const h = await p.locator('.hist a').first().getAttribute('href').catch(() => ''); await p.to(h || '#/'); check(/ket-qua$/.test(h || '') && /Kết quả/i.test(await p.innerText('#app')), `${w}px Tiến độ: bấm lịch sử mở lại bài đã nộp`);
-    /* 9) Màn hai cột (docs/10 mục 41): máy tính cột bài đọc dính khi cuộn; điện thoại xem Bài đọc rồi về đúng chỗ cũ */
+    /* 9) Màn hai cột (docs/10 mục 42): máy tính cột bài đọc dính khi cuộn; điện thoại xem Bài đọc rồi về đúng chỗ cũ */
     for (const u2 of ['#/khoa-hoc/vstep-b1/buoi-1/phan-12', await p.evaluate(() => App.url.exam(App.PRACTICE.find((x) => x.skill === 'reading' && x.passage).id, true))]) {
       await p.to(u2); const re = p.locator('button:has-text("Làm lại cả phần")'); if (await re.count()) { await re.first().click(); await p.click('.dlg [data-dlg="1"]'); await p.waitForTimeout(250); }
       await p.evaluate(() => scrollTo(0, 900)); await p.waitForTimeout(200);

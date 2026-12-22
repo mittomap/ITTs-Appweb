@@ -1,7 +1,8 @@
 /* Sổ câu sai riêng của Luyện tập và của Thi thử (sai ở đâu có sổ ở đó, không gom chung với sổ của buổi học).
    Cùng giao diện và cùng nút với Sổ câu sai buổi học: Sửa câu sai, Làm lại câu này, Đã hiểu, Hỏi Mentor câu này.
    Mỗi câu sai lưu một bản chụp gọn (đề bài, phương án, đáp án, giải thích, chỗ lấy ngữ cảnh) để sổ không phụ thuộc màn làm bài.
-   Làm lại ngay trong sổ: chọn lại đáp án (hoặc gõ lại với câu điền), đúng thì câu sang mục Đã xong. */
+   Làm lại ngay trong sổ: chọn lại đáp án (hoặc gõ lại với câu điền), đúng thì câu sang mục Đã xong.
+   Dạng câu khác Trắc nghiệm giữ nguyên câu hỏi ở r.qx (A.wbSnap) để làm lại đúng dạng; r.pr = [số ý đúng, tổng ý] khi đúng một phần. */
 (function (A) {
   const { esc, icon, store } = A;
   const BOOK = {
@@ -49,25 +50,31 @@
     return (out ? `<details class="ws-ctx"${redo && !r.au && A.rule('passageOpen') !== false ? ' open' : ''}><summary>${icon.book ? icon.book(14) : ''} Xem đoạn văn</summary><div class="ws-ctx-b">${out}</div></details>` : '') + au;
   }
 
-  const seen = {}; /* câu đã bấm Xem đáp án: đáp án ẩn cho tới khi học viên muốn xem */
-  const tries = {}; /* câu đang làm lại trong sổ: { key: { v, res } } */
+  /* Câu hỏi gốc của dạng khác Trắc nghiệm: bản chụp r.qx, câu ghi từ trước khi có bản chụp thì tìm theo khóa "<đề>:<số>" */
+  const qxOf = (r) => { if (r.qx) return r.qx; const m = /^(.*):(\d+)$/.exec(r.k || ''), T = m && A.practiceOf(m[1]), q = T && T.qs && T.qs[+m[2]]; return A.qIsT(q) ? q : null; };
+  const seen = {}; /* câu đã bấm Xem đáp án */
+  const tries = {}; /* câu đang làm lại trong sổ: { key: { v, res, s: trạng thái làm bài của qt.js, pt } } */
   let fixAll = false;
   function card(b, r, open) {
-    const id = r.k, tr = tries[id], redo = fixAll && r.st === 'open' || !!tr, L = 'ABCDEFGHIJ';
+    const qx = qxOf(r), id = r.k, tr = tries[id], redo = fixAll && r.st === 'open' || !!tr, L = 'ABCDEFGHIJ';
     const meta = `${esc(r.src_t || '')}${r.pt ? ' · ' + esc(r.pt) : ''}${r.sk ? ' · ' + esc(r.sk) : ''}${r.qn ? ' · Câu ' + r.qn : ''}${r.ty ? ' · ' + esc(r.ty) : ''}`;
-    const badge = r.st === 'open' ? (r.n > 1 ? `<span class="ws-n">Sai ${r.n} lần</span>` : '') : `<span class="ws-done">${icon.check(13)} ${r.st === 'got' ? 'Đã hiểu' : 'Đã làm lại đúng'}</span>`;
+    const badge = r.st === 'open' ? (r.pr ? `<span class="ws-pt">${esc(A.uiTx('ptBook', { dung: r.pr[0], tong: r.pr[1] }))}</span>` : '') + (r.n > 1 ? `<span class="ws-n">Sai ${r.n} lần</span>` : '') : `<span class="ws-done">${icon.check(13)} ${r.st === 'got' ? 'Đã hiểu' : 'Đã làm lại đúng'}</span>`;
     const right = r.opts ? (r.opts.length > 4 || r.letters ? r.opts[r.a] : L[r.a] + '. ' + r.opts[r.a]) : (r.ans || [])[0];
     let ans;
     if (redo && (!tr || tr.res == null)) {
-      ans = r.opts
+      const s = qx && ((tr && tr.s) || A.qt.fresh(qx)), can = qx && A.qt.done(qx, s);
+      ans = qx
+        ? `<div class="ws-qx" data-wbq="${b}|${esc(id)}">${A.qt.body(qx, s, { checked: false, qi: '' })}<button class="btn btn-sm ${can ? 'b-g' : 'b-x'}" data-wbtry="${b}|${esc(id)}|" ${can ? '' : 'disabled'}>Kiểm tra</button></div>`
+        : r.opts
         ? `<div class="ws-opts">${r.opts.map((o, i) => `<button class="opt${tr && tr.v === i ? ' sel' : ''}" data-wbtry="${b}|${esc(id)}|${i}">${r.letters ? '' : `<span class="key">${L[i]}</span>`}<span>${esc(o)}</span></button>`).join('')}</div>`
         : `<div class="ws-fill"><input class="inp" data-wbin="${esc(id)}" placeholder="Gõ lại đáp án…" autocomplete="off" spellcheck="false"><button class="btn btn-sm b-g" data-wbtry="${b}|${esc(id)}|">Kiểm tra</button></div>`;
     } else if (r.st === 'open' && !tr && !seen[id]) {
       ans = r.u ? `<div class="ws-ans"><span class="ws-u">${icon.x(14)} Bạn chọn: <s>${esc(r.u)}</s></span></div>` : '';
       return shell(`<div class="ws-acts"><button class="btn btn-sm b-o" data-wb="redo|${b}|${esc(id)}">${icon.redo(15)} Làm lại</button><button class="btn btn-sm b-q" data-wb="see|${b}|${esc(id)}">${esc(A.uiTx('wbSee'))}</button></div>`);
     } else {
-      const fb = tr && tr.res != null ? `<p class="ws-fb ${tr.res ? 'ok' : 'no'}">${tr.res ? icon.check(15) + ' Đúng rồi! Câu đã chuyển sang mục Đã xong.' : icon.x(15) + ' Chưa đúng, xem lại giải thích bên dưới nhé.'}</p>` : '';
-      ans = `${fb}<div class="ws-ans">${r.u != null ? `<span class="ws-u">${icon.x(14)} ${r.u === '' ? 'Bạn bỏ trống' : `Bạn chọn: <s>${esc(r.u)}</s>`}</span>` : ''}<span class="ws-a">${icon.check(14)} Đáp án: <b>${esc(right)}</b></span></div>${r.ex ? `<p class="ws-ex">${esc(r.ex)}</p>` : ''}`;
+      const fb = tr && tr.res != null ? `<p class="ws-fb ${tr.res ? 'ok' : tr.pt ? 'some' : 'no'}">${tr.res ? icon.check(15) + ' Đúng rồi! Câu đã chuyển sang mục Đã xong.' : (tr.pt ? icon.info(15) : icon.x(15)) + ' ' + (tr.pt ? esc(A.uiTx('ptNo', { dung: tr.pt[0], tong: tr.pt[1] })) + ' Xem lại chỗ chưa đúng nhé.' : 'Chưa đúng, xem lại giải thích bên dưới nhé.')}</p>` : '';
+      if (qx && tr && tr.s) ans = `${fb}<div class="ws-qx">${A.qt.body(qx, tr.s, { checked: true, qi: '' })}</div>${r.ex ? `<p class="ws-ex">${esc(r.ex)}</p>` : ''}`;
+      else ans = `${fb}<div class="ws-ans">${r.u != null ? `<span class="ws-u">${icon.x(14)} ${r.u === '' ? 'Bạn bỏ trống' : `Bạn chọn: <s>${esc(r.u)}</s>`}</span>` : ''}<span class="ws-a">${icon.check(14)} Đáp án: <b>${esc(right)}</b></span></div>${r.ex ? `<p class="ws-ex">${esc(r.ex)}</p>` : ''}`;
     }
     const acts = `<div class="ws-acts">${redo && (!tr || tr.res == null) ? '' : `<button class="btn btn-sm b-o" data-wb="redo|${b}|${esc(id)}">${icon.redo(15)} Làm lại câu này</button>`}${r.st === 'open' ? `<button class="btn btn-sm b-o" data-wb="got|${b}|${esc(id)}">${icon.check(15)} Đã hiểu</button>` : `<button class="btn btn-sm b-o" data-wb="reopen|${b}|${esc(id)}">Đưa lại vào danh sách</button>`}${A.askBtn(`data-wb="ask|${b}|${esc(id)}"`)}</div>`;
     return shell(acts);
@@ -109,11 +116,27 @@
       },
       onClick(btn) {
         const d = btn.dataset;
+        if (d.qa != null && d.qi != null) {
+          /* Làm lại dạng khác Trắc nghiệm: chỉ vẽ lại ô của câu đó, các thẻ khác giữ nguyên đang mở hay đóng */
+          const box = btn.closest('[data-wbq]'); if (!box) return;
+          const r = W(b)[box.dataset.wbq.split('|')[1]], id = box.dataset.wbq.split('|')[1], qx = r && qxOf(Object.assign({ k: id }, r)); if (!qx) return;
+          const t = tries[id] = tries[id] || { v: null, res: null }, dd = Object.assign({}, d); t.s = t.s || A.qt.fresh(qx);
+          const paint = () => { const x = document.querySelector(`[data-wbq="${CSS.escape(box.dataset.wbq)}"]`); if (!x || t.res != null) return; const can = A.qt.done(qx, t.s); x.innerHTML = `${A.qt.body(qx, t.s, { checked: false, qi: '' })}<button class="btn btn-sm ${can ? 'b-g' : 'b-x'}" data-wbtry="${b}|${esc(id)}|" ${can ? '' : 'disabled'}>Kiểm tra</button>`; };
+          A.qt.click(qx, t.s, d, paint); paint(); A.qt.refocus(document.querySelector(`[data-wbq="${CSS.escape(box.dataset.wbq)}"]`), dd); return;
+        }
         if (d.wbf) { const [k, v] = d.wbf.split('|'); f[k] = v; if (k !== 'sk') f.sk = 'all'; keep(); return true; }
         if (d.wbplay) { const r = W(b)[d.wbplay]; if (r && r.au) { if (!A.tts.play(r.au)) A.toast('Trình duyệt chưa hỗ trợ đọc to.'); } return; }
         if (d.wbtry) {
           const [, id, v] = d.wbtry.split('|'), r = W(b)[id]; if (!r) return;
           let ok;
+          const qx = qxOf(Object.assign({ k: id }, r));
+          if (qx) {
+            const t = tries[id] || {}, s = t.s; if (!s || !A.qt.done(qx, s)) return;
+            const p = A.qPts(qx, s); ok = A.qt.grade(qx, s); A.qt.stop();
+            tries[id] = { s, res: ok, pt: !ok && p.r > 0 && p.n > 1 ? [p.r, p.n] : null };
+            if (ok) { r.st = 'fixed'; r.t = Date.now(); delete r.pr; } else { r.n = (r.n || 1) + 1; r.u = A.qt.userText(qx, s); if (tries[id].pt) r.pr = tries[id].pt; else delete r.pr; }
+            store.save(); return true;
+          }
           if (r.opts) ok = +v === r.a;
           else { const inp = document.querySelector(`[data-wbin="${CSS.escape(id)}"]`), val = inp ? inp.value : ''; if (!val.trim()) return A.toast('Gõ đáp án trước nhé.'); ok = (r.ans || []).some((x) => norm(x) === norm(val)); }
           tries[id] = { v: r.opts ? +v : null, res: ok };
@@ -131,6 +154,13 @@
           if (act === 'ask') { const ans = r.opts ? r.opts[r.a] : (r.ans || [])[0]; A.mentorAsk({ where: `${r.src_t || 'Sổ câu sai'}${r.qn ? ' · Câu ' + r.qn : ''}`, part: r.src_t, q: r.q, mine: r.u || '', right: ans || '' }); return; }
         }
       },
+      onInput(e) {
+        const t = e.target, box = t.dataset && t.dataset.qin != null && t.closest('[data-wbq]'); if (!box) return;
+        const id = box.dataset.wbq.split('|')[1], r = W(b)[id], qx = r && qxOf(Object.assign({ k: id }, r)); if (!qx) return;
+        const y = tries[id] = tries[id] || { v: null, res: null }; y.s = y.s || A.qt.fresh(qx); A.qt.input(qx, y.s, t);
+        const k = box.querySelector('[data-wbtry]'), can = A.qt.done(qx, y.s); if (k) { k.disabled = !can; k.className = 'btn btn-sm ' + (can ? 'b-g' : 'b-x'); }
+      },
+      unmount() { if (A.qt) A.qt.stop(); },
       onKey(e) { const t = e.target; if (t.dataset && t.dataset.wbin != null && e.key === 'Enter') { const bt = t.parentElement.querySelector('[data-wbtry]'); if (bt) bt.click(); } }
     };
   };

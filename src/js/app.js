@@ -39,6 +39,7 @@
       const sid = ID.session(m[2], m[1]); if (!sid) return null;
       return A.views.lesson(sid, m[4] ? A.findSession(sid).parts.length : m[3] ? +m[3] - 1 : null);
     }],
+    [/^#\/cau-mau$/, () => { const D = A.demoQ(); return D ? waitV(A.courseOfSession(D.sid) || 'vstep-b2') || A.views.demoQ() : null; }],
     [/^#\/luyen-tap$/, () => A.views.practice()],
     [/^#\/luyen-tap\/so-cau-sai$/, () => A.views.wbook('p')],
     [/^#\/thi-thu\/so-cau-sai$/, () => A.views.wbook('m')],

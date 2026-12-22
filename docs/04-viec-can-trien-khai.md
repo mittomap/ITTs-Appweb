@@ -35,6 +35,7 @@ Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tươn
 | 13 | Thông báo nhắc học | Web push / email / Zalo OA: nhắc giữ streak, việc hôm nay trong Lộ trình, sắp hết hạn gói, đổi trạng thái hồ sơ thi, sắp tới ngày thi | `plan.js`, `streak.js`, `bubble.js` (đang có logic tình huống) |
 | 14 | Quản lý lịch thi | Công cụ cập nhật lịch thi định kỳ (nhập tay có người duyệt, ghi nguồn); tự ẩn đợt hết hạn nộp | `src/js/data/examreg.js`, admin mục Lịch thi |
 | 15 | Báo cáo cho trung tâm | Tổng quan: học viên hoạt động, tỉ lệ hoàn thành buổi, điểm yếu theo dạng câu, doanh thu, phản ánh tồn | `admin.js` (Tổng quan hiện đọc dữ liệu một máy) |
+| 15a | **Trước khi mở bán thật: tắt mã ITTs giảm 100%** (anh đồng ý 22/12/2026) | Mã ITTs đang bật để anh dùng thử; ai xem mã nguồn app cũng thấy được. Trước khi bán thật phải tắt mã này. Khi có máy chủ: mã giảm giá phải kiểm ở máy chủ (máy chủ giữ danh sách mã, trừ tiền và ghi đơn), không để danh sách mã trong mã nguồn app | `src/js/account.js` (mã giảm giá), `checkout.js`, admin mục mã giảm giá |
 | 15b | Early bird phía máy chủ | Hiện app tự tính giá Early bird theo đồng hồ của máy người mua (`A.early`, `A.orderCalc`). Khi nối thanh toán thật, máy chủ phải tự kiểm khung giờ `A.EARLY` (giờ máy chủ), giới hạn mỗi tài khoản một lần mỗi khóa và ghi đơn 0đ để chống chỉnh giờ máy hay mở nhiều tài khoản. | `src/js/account.js` (`A.early`), `src/js/views/checkout.js` |
 | 15c | Trọn bộ, nâng cấp, quà tặng phía máy chủ | App tự tính giá nâng cấp (`A.bundleQuote`: giá Trọn bộ trừ số đã trả cho khóa lẻ còn hạn cùng kỳ thi), mở cả lộ trình, quà (buổi Mentor, module), Mentor chờ bắt đầu (`S.mentor.pend`) ngay trên trình duyệt. Khi có máy chủ: tính lại giá nâng cấp từ đơn đã thanh toán thật, cấp quyền cả lộ trình với một hạn chung, lưu quà và Mentor chờ trong tài khoản; kiểm hạn 6 tháng của buổi Mentor; quy trình đổi khóa trong 7 ngày (chưa học quá 3 buổi) cho nhân viên | `account.js`, `checkout.js` |
 
@@ -60,7 +61,7 @@ Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tươn
 | 24 | Ứng dụng di động | PWA (cài lên màn hình chính, học ngoại tuyến) rồi cân nhắc app gốc |
 | 25 | Lớp học và giáo viên | Giáo viên xem tiến độ lớp, giao bài, nhận xét |
 | 26 | Đa ngôn ngữ giao diện | Tách chuỗi tiếng Việt ra file ngôn ngữ nếu cần |
-| 27 | Đề APTIS đầy đủ hơn | Trang soạn: thêm, xóa câu trong phần Nói (`speak`) của đề nhiều phần và bật/tắt `fixed` (giữ thứ tự phương án) chưa có nút, đang sửa được nội dung từng câu; Reading Part 2 dạng kéo thả 6 câu; ảnh thật cho Speaking Part 2–3 (hiện mô tả bằng chữ); ghi âm phần Nói trong đề thi thử; giọng đọc 2 người cho hội thoại | `src/admin/studio.js`, `src/js/views/mock-a2.js` |
+| 27 | Đề APTIS đầy đủ hơn | Trang soạn: thêm, xóa câu trong phần Nói (`speak`) của đề nhiều phần và bật/tắt `fixed` (giữ thứ tự phương án) chưa có nút, đang sửa được nội dung từng câu; ảnh thật cho Speaking Part 2–3 (đề 9 dùng tranh vẽ, đề 6–8 còn mô tả bằng chữ); đề 6–8 chuyển sang loại phần `qt` như đề 9 (sắp xếp đoạn, ghép, tả tranh có ghi âm); giáo viên soát nội dung đề 9; giọng đọc 2 người cho hội thoại | `src/admin/studio.js`, `src/js/views/mock-a2.js` |
 
 ## Gợi ý thứ tự làm
 
@@ -205,6 +206,7 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 ## Tài trợ thành viên: việc trước khi chạy thật (22/12/2026)
 
 - **Tài khoản trên máy chủ:** khóa được tài trợ đang mở trong trình duyệt, nên người rành kỹ thuật tự mở được, đổi trình duyệt phải kích hoạt lại. Có đăng nhập thật (P0) thì suất gắn vào tài khoản, bỏ đếm máy.
+- **Tắt mã demo** ở admin › Tài trợ thành viên › Đường dẫn & chữ rồi Xuất bản: đang bật thì ai cũng mở thử được cả lộ trình trong 24 giờ.
 - **OTP số điện thoại:** mã gắn với số người dùng tự khai lúc tạo tài khoản. Có OTP thì xác nhận đúng chủ số, hết cảnh gõ nhầm. Không dùng để cấm bán suất (anh cho phép, docs/luong/afi.md mục Luật).
 - **Xác nhận thanh toán từ cổng:** mức dưới 100% đang tin app báo "đã trả" (thanh toán mô phỏng). Có cổng thật thì chỉ webhook được đặt `paidAt`.
 - **Hoa hồng trưởng nhóm:** đang tắt, chờ anh chốt %. Nối bước xác nhận chuyển khoản QR của đơn mua với `mentor_afi_recv` để khỏi xác nhận hai lần.

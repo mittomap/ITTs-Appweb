@@ -41,7 +41,7 @@ jobs:
           OLMS_USER: ${{ secrets.OLMS_USER }}
           OLMS_PASS: ${{ secrets.OLMS_PASS }}
         run: |
-          M=$(curl -sS -m 30 -o /dev/null -w '%{http_code}' https://olms.ieltsthetutors.edu.vn/api/online_lessons?limit=1 || true)
+          M=$(scripts/olms/goi.sh thu || true)
           echo "Máy chủ GitHub gọi tới OLMS: mã $M (403 = gọi được, chưa đăng nhập)"
           if [ -n "$OLMS_USER" ] && [ -n "$OLMS_PASS" ]; then echo "co=1" >> "$GITHUB_OUTPUT"
           else echo "::warning::Chưa điền OLMS_USER, OLMS_PASS nên chưa cập nhật được."; echo "Chưa điền hai ô bí mật **OLMS_USER**, **OLMS_PASS** nên chưa cập nhật được. Máy chủ GitHub gọi tới OLMS: mã $M." >> "$GITHUB_STEP_SUMMARY"; fi

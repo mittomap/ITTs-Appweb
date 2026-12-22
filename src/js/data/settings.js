@@ -34,6 +34,10 @@
     trialSes: 1,
     termOpenEx: 'TOEIC', /* kỳ thi có khóa đang mở dần: thời hạn tính từ ngày mở đủ bài (COURSES[].openDate); cách nhau dấu phẩy, để trống = mọi khóa tính từ ngày mua */
     /* Video tương tác (TOEIC, src/js/views/tvideo.js) */
+    demoQ: 'vb2-8:11:2', /* link #/cau-mau (gửi người khác xem, không cần đăng nhập) mở câu nào: mã buổi:phần:câu */
+    spkDraft: true, spkWpm: 110, /* chỗ soạn bài trước khi nói (soan-noi.js): bật / tắt; tốc độ nói để ước lượng thời gian (từ mỗi phút) */
+    partial: true, /* Chấm từng phần: câu nhiều ý (ghép, điền bảng, sắp xếp đoạn, chọn nhiều...) mỗi ý đúng được tính điểm riêng, ở buổi học, Luyện tập, đề Tổng hợp và Thi thử. Tắt = sai một ý là cả câu sai (docs/02) */
+    partialKeep: 60, /* buổi học: đúng từ bấy nhiêu % số ý thì không mất tim và có XP theo phần (60: câu 3 ý đúng 2 là giữ tim) */
     tvPass: 60, setPass: 70, /* % câu trên mạch chính trả lời đúng ngay lần đầu để tính video là đạt (câu trong đoạn giảng lại không tính) */
     tvOkSecs: 6, /* trả lời đúng: sau bao nhiêu giây video tự chạy tiếp (0 = chờ học viên bấm) */
     tvBrSecs: 3, /* câu trả lời có đoạn giảng riêng: sau mấy giây bài giảng tự chuyển sang đoạn đó (0 = chờ bấm) */
@@ -689,7 +693,7 @@
     gtT3m: 'Từ {gia} mỗi tháng',
     gtT3mo: 'Khi mua gói tháng',
     tabMine: 'Mục tiêu của tôi',
-    ownGoal: 'Mục tiêu {kythi} {daura}',
+    ownGoal: 'Mục tiêu {kythi} {daura}', ownGoalChg: 'Đổi', ownCur: 'Chặng đang học',
     ownOn: 'Đang học',
     ownTerm: 'Hạn dùng',
     ownAll: 'Cả lộ trình',
@@ -736,10 +740,10 @@
     loginLead: 'Đăng nhập để mua khóa, giữ tiến độ trên tài khoản và hỏi Mentor.', loginUser: 'Tài khoản hoặc số điện thoại', loginPass: 'Mật khẩu',
     loginWhy_buy: 'Đăng nhập hoặc tạo tài khoản để thanh toán. Đơn đang chọn và tiến độ học thử vẫn giữ nguyên.', loginWhy_mentor: 'Đăng nhập để gửi câu hỏi cho Mentor. Lượt hỏi thử tính theo tài khoản.',
     loginWhy_more: 'Các đề còn lại mở khi bạn có khóa còn hạn của kỳ thi này. Đăng nhập hoặc tạo tài khoản để chọn khóa, phần đã học thử vẫn được giữ.', loginWhy_page: 'Phần này cần tài khoản để lưu tiến độ của bạn. Tạo tài khoản miễn phí, phần đã học thử được giữ lại.',
-    loginWhy_afi: 'Mã đã điền sẵn, tạo tài khoản xong là dùng được ngay.',
+    loginWhy_afi: 'Tạo tài khoản xong là mã được dùng ngay.',
     loginWhy_module: 'Module dùng được khi bạn có tài khoản và một khóa học còn hạn. Đăng nhập để xem module của bạn.',
     signupName: 'Họ và tên', signupPhone: 'Số điện thoại', signupPass: 'Mật khẩu (ít nhất 5 ký tự)', signupNote: 'Tiến độ bạn đã học thử trên máy này được chuyển sang tài khoản mới.',
-    testTryExpP: 'Khóa {ky} của bạn đã hết hạn. Bạn vẫn làm được {luyen} đề luyện dùng thử và mở lại các đề đã làm; gia hạn để mở tất cả.', guestTryNoteP: 'Bạn đang dùng thử {luyen} đề luyện {ky}. Các đề còn lại mở khi bạn có khóa {ky} còn hạn.', loginHint: 'Dùng thử ngay, bấm: demo / 12345', admLoginHint: 'Bản demo: admin / 12345', logoutTitle: 'Đăng xuất?', logoutText: 'Tiến độ vẫn nằm trong tài khoản trên máy này. Đăng nhập lại là thấy đủ.', logoutBtn: 'Đăng xuất', acctTitle: 'Tài khoản', profEditBtn: 'Cập nhật thông tin', profEditDone: 'Xong', profEditNote: 'Sửa xong ô nào, app lưu ngay ô đó.', logoutDraft: 'Bạn còn bài luyện tập làm dở chưa nộp. Bài dở chỉ được giữ trên tab này, đóng tab là mất. Nên nộp bài trước khi đăng xuất.',
+    testTryExpP: 'Khóa {ky} của bạn đã hết hạn. Bạn vẫn làm được {luyen} đề luyện dùng thử và mở lại các đề đã làm; gia hạn để mở tất cả.', guestTryNoteP: 'Bạn đang dùng thử {luyen} đề luyện {ky}. Các đề còn lại mở khi bạn có khóa {ky} còn hạn.', loginHint: 'Bản demo: tài khoản demo / 12345', signupDemo: 'Bản demo, bấm để điền:', signupDemoInfo: 'Thông tin thử', signupDemoCode: 'Mã kích hoạt thử', admLoginHint: 'Bản demo: admin / 12345', logoutTitle: 'Đăng xuất?', logoutText: 'Tiến độ vẫn nằm trong tài khoản trên máy này. Đăng nhập lại là thấy đủ.', logoutBtn: 'Đăng xuất', acctTitle: 'Tài khoản', profEditBtn: 'Cập nhật thông tin', profEditDone: 'Xong', profEditNote: 'Sửa xong ô nào, app lưu ngay ô đó.', logoutDraft: 'Bạn còn bài luyện tập làm dở chưa nộp. Bài dở chỉ được giữ trên tab này, đóng tab là mất. Nên nộp bài trước khi đăng xuất.',
     guestWallTitle: 'Đăng nhập để dùng phần này', guestLockBtn: 'Mở khi có khóa còn hạn', guestLockTag: 'Cần tài khoản', coLoginBtn: 'Đăng nhập để thanh toán', guestTryNote: 'Bạn đang dùng thử {luyen} đề luyện, {thithu} đề thi thử {ky}. Các đề còn lại mở khi bạn có khóa {ky} còn hạn.', guestLockLine: 'Mở khi có khóa còn hạn', guestLockPaid: 'Mở khi mua lộ trình', guestMore: '+{n} {dv} nữa · mở khi có khóa còn hạn', guestMorePaid: '+{n} {dv} nữa · mở khi mua lộ trình', guestLessonSub: 'Học thử Buổi 1, chưa cần tài khoản', guestFmt: 'Cấu trúc đề',
     /* Trang chủ của khách: {khoa} = khóa học thử, {kythi} = kỳ thi, {thithu} {luyen} = số đề khách làm thử (Quy tắc học) */
     gEyebrow: 'Chào bạn', gHeroTitle: 'Học thử Buổi 1 miễn phí trước khi mua', gExamQ: 'Bạn thi gì?', gUnsure: 'Chưa rõ', gPick: 'Chọn kỳ thi để xem buổi học thử và các khóa phù hợp.',
@@ -765,9 +769,15 @@
     appPart: 'trên app', /* nhãn đi kèm số phút phần học trên app của một buổi, ở khóa tính cố định thời lượng buổi (Lộ trình, danh sách buổi trong bài học) */
     /* Buổi học: bài giảng dạng chữ, bộ câu hỏi, bài nói, bài viết (src/js/views/lesson.js) */
     lsLeft: 'Còn {n} câu chưa làm', lsSome: 'Đạt mốc rồi! Còn vài câu sai ở {n} hoạt động, bấm số hoạt động để xem lại nhé.', audioFail: 'Chưa mở được file nghe. Kiểm tra mạng rồi bấm nghe lại.', lsTheory: 'Bài giảng', lsRich: 'Bài đọc', lsListen: 'Bài nghe', lsSet: 'Bài tập', lsSetAsk: 'Làm các câu sau.', lsReadAsk: 'Đọc bài rồi trả lời các câu hỏi.', lsRead: 'Đã đọc xong', lsReadDone: 'Đọc xong bài giảng rồi!', lsPart: 'Đạt mốc rồi, xem lại câu sai ở trên nhé.', lsHints: 'Gợi ý triển khai', lsNoSample: 'Nghe lại phần ghi âm rồi so với tiêu chí tự chấm nhé.', lsWritePh: 'Viết bài của bạn ở đây…',
+    /* Soạn bài trước khi nói (src/js/soan-noi.js) */
+    snOpen: 'Soạn bài trước khi nói', snOpenX: 'Không bắt buộc, không tính giờ. Viết xong vừa nhìn vừa nói.', snTitle: 'Bài soạn của bạn', snMine: 'Bài soạn của bạn', snPh: 'Viết ý chính hoặc cả câu trả lời. Lúc ghi âm, bài soạn vẫn hiện ở đây để bạn nhìn theo.', snHints: 'Chèn gợi ý', snShut: 'Thu gọn',
+    snFree: 'Không tính giờ, app tự lưu.', snCount: '{n} từ, nói khoảng {phut} / {gioihan}', snLong: '{n} từ, nói khoảng {phut}, hơi dài so với {gioihan}', snMore: 'Viết thêm {n} từ hoặc bấm nói để xong câu này', snHide: 'Ẩn để tự nói', snShow: 'Hiện bài soạn',
+    snDone: 'Viết xong, xem bài mẫu', snDone0: 'Viết xong', snWrote: 'Viết xong rồi!', snWroteX: 'Bạn chưa ghi âm câu này. Khi tiện, bấm nút nói ở trên và đọc theo bài soạn nhé.',
     /* Dạng câu hỏi thêm (src/js/qt-them.js) */
     qxReuse: 'Một mục có thể dùng nhiều lần.', qxFirst: 'câu cho sẵn', qxNext: 'Bấm câu tiếp theo ở dưới', qxSample: 'Bài mẫu', qxPicN: 'Tranh {n}',
     qxWc: '{n} từ, đề yêu cầu {a} đến {b}', qxWcMin: '{n} từ, đề yêu cầu từ {a}', qxMwDone: 'Bài mẫu hiện dưới từng ô để bạn so.', qxRdDone: 'Nghe giọng mẫu rồi nghe lại bài của bạn để so.', qxFix: 'Đáp án đúng ghi ngay cạnh chỗ sai.',
+    ptTitle: 'Đúng {dung}/{tong} ý', ptKeep: 'Xem lại {con} ý còn lại nhé.', ptLost: 'Dưới {moc}% số ý nên mất 1 tim. Xem lại {con} ý còn lại nhé.', ptEach: 'Xem lời giải từng câu ở trên.', ptNo: 'Bạn đúng {dung}/{tong} ý.', ptBook: 'Đúng {dung}/{tong} ý',
+    ptEnd: 'Thêm {n} hoạt động đúng một phần, tính ra {pct}%.',
     qxStart: 'Bắt đầu', qxAsk: 'Đang mở micro…', qxSkip: 'Nói luôn', qxStop: 'Dừng', qxAgain: 'Làm lại', qxIdle: 'Bạn có {b} để nói.', qxIdleP: 'Có {a} chuẩn bị, rồi {b} để nói.', qxAskX: 'Trình duyệt hỏi quyền dùng micro thì bấm Cho phép.',
     qxPrepX: 'Đang chuẩn bị, hết giờ app tự chuyển sang phần nói.', qxGoX: 'Đang ghi âm, bạn nói to nhé.', qxEndX: 'Nghe lại bài của bạn, tự chấm theo các ý dưới đây.', qxGoN: 'Bạn nói to nhé, đồng hồ đang chạy.', qxShort: 'Bạn mới nói rất ngắn. Bấm Làm lại để nói tiếp nhé.', qxEndN: 'Hết giờ. Bạn tự chấm theo các ý dưới đây.', qxNoMic: 'Chưa ghi âm được trên máy này. Bạn cứ nói to theo đồng hồ rồi tự chấm.',
     /* Video tương tác (src/js/views/tvideo.js) */
@@ -807,7 +817,7 @@
     mixDoing: 'Đang làm', mixOkOf: 'Đúng {dung}/{tong}', mixSelf: 'Đã làm', mixSkip: 'Bỏ qua', mixSkipped: 'Còn {n} phần Viết, Nói bạn bỏ qua.', mixLast: 'Kết quả lần trước: {diem}/10', spkSkip: 'Bạn chưa nói câu nào', mixWeak: 'Nên xem lại {phan}.', mixRedoPartAsk: 'Làm lại phần này?', mixRedoPartText: 'Câu trả lời của phần này sẽ được xóa. Làm xong, app ghi thêm một kết quả mới; kết quả cũ và Sổ câu sai vẫn giữ.', spkDone: 'So câu trả lời của bạn với câu mẫu theo 3 tiêu chí: trôi chảy, từ vựng, ngữ pháp.',
     mixPartDone: 'Xong phần này', mixNext: 'Sang {phan}', mixEnd: 'Xem kết quả cả đề', mixBack: 'Về các phần của đề', mixRedoPart: 'Làm lại phần này', mixRedoAll: 'Làm lại cả đề', mixOther: 'Đề khác',
     mixSample: 'Bài mẫu hiện sau khi bạn bấm Xong phần này.', mixShort: 'Mới viết {n}/{min} từ. Bấm lần nữa để xong phần này',
-    mixResult: 'Điểm tính trên {tong} câu app chấm được. Phần Viết, Nói bạn so với bài mẫu.', mixAll: 'Bạn đã làm xong cả đề', mixPlan: 'Làm từng phần, không bấm giờ',
+    mixResult: 'Điểm tính trên phần app chấm được. Phần Viết, Nói bạn so với bài mẫu.', mixAll: 'Bạn đã làm xong cả đề', mixPlan: 'Làm từng phần, không bấm giờ',
     mixRedoAsk: 'Làm lại cả đề từ đầu?', mixRedoText: 'Các câu trả lời của lần này sẽ được xóa. Điểm đã lưu và Sổ câu sai vẫn giữ.',
     bestLabel: 'Nên chọn',
     tabOwned: 'Đã sở hữu', tabsAria: 'Nhóm khóa học', /* trang Khóa học: tab đầu (chỉ hiện khi đã có khóa) và tên thanh tab cho trình đọc màn hình */
@@ -833,6 +843,7 @@
     whyPromo: 'Mã {ma} · giảm {tien}',
     whyPromoNone: 'Mã {ma} · mã không giảm thêm',
     whyLocked: '{label} · giá đã giữ cho đơn này',
+    ordWaitTitle: 'Đơn đang chờ xác nhận', ordWaitSub: 'Mã đơn {ma}{tien}. Trung tâm xác nhận xong là app tự mở quyền lợi.', ordWaitBtn: 'Xem mã chuyển khoản',
     holdExpired: 'Đơn đã hết thời gian giữ. Giá vừa được tính lại theo giờ hiện tại, kiểm tra rồi bấm Thanh toán để tạo đơn mới.',
     bundleSwap: 'Mỗi kỳ thi chỉ chọn một Trọn bộ: đã đổi các khóa {kythi} trong giỏ sang {goi}.',
     pgPrev: 'Trước', pgNext: 'Sau', pgPage: 'Trang {p}/{n}', pgRange: '{a}–{b} trong {n}', pgRangeOrders: 'Đơn {a}–{b} trong {n}', pgPrevAria: 'Trang trước', pgNextAria: 'Trang sau', pgAria: 'Chia trang', sqPrevAria: 'Hiện các hoạt động trước', sqNextAria: 'Hiện các hoạt động sau', sqShown: 'Đang hiện hoạt động {a}–{b} trong {n}', sqTally: 'Đúng {ok}, sai {no}, chưa làm {todo}', lsExit: 'Thoát về trang khóa học, kết quả được giữ', lsExitShort: 'Thoát', rsTitle: 'Làm lại phần này từ đầu?', rsBody: 'Kết quả hiện tại ({ok}/{n}) vẫn được giữ trong lúc bạn làm lại. Làm xong, bạn chọn dùng kết quả mới hay giữ kết quả cũ. Câu sai vẫn nằm trong Sổ câu sai, XP đã nhận vẫn giữ.', rsBodyAgain: 'Lượt làm lại đang dở sẽ bắt đầu lại từ hoạt động 1. Kết quả đang ghi nhận ({ok}/{n}) vẫn giữ; làm xong bạn chọn dùng kết quả mới hay giữ kết quả cũ.', rsOk: 'Làm lại từ đầu', rsCancel: 'Thôi, giữ nguyên', rsToast: 'Kết quả cũ vẫn được giữ. Làm xong, bạn chọn dùng kết quả mới hay giữ kết quả cũ.', rsSide: 'Đang làm lại · kết quả cũ {ok}/{n}', rsPick: 'Bạn muốn ghi nhận lần nào?', rsPrev: 'Lần trước', rsNow: 'Lần này', rsPickHint: 'Kết quả được ghi nhận dùng để tính tiến độ và mở phần sau. Câu sai của cả hai lần vẫn nằm trong Sổ câu sai.', rsKeepOld: 'Giữ kết quả cũ ({old}/{n})', rsUseNew: 'Dùng kết quả mới ({new}/{n})', rsKeptOld: 'Đã giữ kết quả cũ', rsKeptNew: 'Đã ghi nhận kết quả mới', rsDoneTitle: 'Xong lượt làm lại', rsPickLock: 'Lần này chưa đạt mốc gợi ý {need}/{n}: dùng kết quả mới thì phần sau sẽ hiện là chưa đạt mốc.', rsLeftHead: 'Bạn đang làm lại phần này', rsLeftTitle: 'Lượt làm lại chưa xong', rsLeft: 'Còn {left} hoạt động chưa làm. Làm hết để so với kết quả cũ; trong lúc đó kết quả cũ ({old}/{n}) vẫn được ghi nhận.', rsGo: 'Làm tiếp', rsQuit: 'Bỏ lượt làm lại, giữ kết quả cũ' /* thanh chia trang dưới danh sách dài (app, trang quản trị, Cổng Mentor) */,
@@ -872,7 +883,7 @@
     { page: 'course', at: 'course-tabs', title: 'Thông tin khóa', text: 'Mục tiêu, cấu trúc đề và thang điểm của khóa xem ở các tab này.', mood: 'think', on: true },
     { page: 'course', at: 'wrongbook', title: 'Sổ câu sai', text: 'Câu làm sai trong các buổi tự vào đây. Làm lại tới khi đúng để nhớ lâu.', mood: 'think', on: true },
 
-    { page: 'lesson', at: 'lesson-prog', title: 'Tiến trình phần học', text: 'Mỗi ô là một hoạt động: xanh là đúng, hồng là sai. Phần dài thì chỉ hiện các số quanh hoạt động đang làm, bấm … để xem số trước hoặc sau. Mỗi phần có 5 tim, sai mất 1 tim.', mood: 'think', on: true },
+    { page: 'lesson', at: 'lesson-prog', title: 'Tiến trình phần học', text: 'Mỗi ô là một hoạt động: xanh là đúng, vàng là đúng một phần, hồng là sai. Phần dài thì chỉ hiện các số quanh hoạt động đang làm, bấm … để xem số trước hoặc sau. Mỗi phần có 5 tim, sai mất 1 tim.', mood: 'think', on: true },
     { page: 'lesson', at: 'lesson-nav', title: 'Danh sách buổi và phần', text: 'Bấm để chuyển phần. Mình gợi ý làm lần lượt, đúng từ {pct}% rồi sang phần sau. Muốn làm trước thì cứ bấm vào phần đó, mình hỏi một câu rồi mở cho bạn.', mood: 'ok', on: true },
     { page: 'lesson', at: 'lesson-notes', title: 'Sổ tay của buổi', text: 'Từ mới, ngữ pháp và câu sai của buổi này gom ở đây để ôn lại.', mood: 'ok', on: true },
     { page: 'lesson', at: 'ask-mentor', title: 'Mới: Hỏi Mentor câu này', text: 'Đọc giải thích rồi vẫn chưa hiểu? Bấm nút này ngay trên câu: câu hỏi tự kèm buổi, câu và đáp án bạn chọn. Nhắn câu hỏi, hoặc xếp hàng gọi video với Mentor trong giờ Mentor sẵn sàng. Nút này cũng có ở đề Luyện tập, Luyện nhanh và màn xem lại sau khi nộp bài thi thử.', mood: 'combo', on: true },
@@ -927,7 +938,7 @@
     { id: 'kind:cards', name: 'Flashcard', text: 'Bấm từng thẻ để lật xem nghĩa và nghe đọc. Lật hết thẻ là qua bước tiếp.', on: true },
     { id: 'kind:theory', name: 'Lý thuyết', text: 'Đọc bảng tóm tắt bên cạnh, rồi chọn đáp án để kiểm tra mình đã hiểu chưa.', on: true },
     { id: 'kind:dialogue', name: 'Lời thoại', text: 'Nghe hoặc đọc đoạn hội thoại, rồi chọn đáp án đúng.', on: true },
-    { id: 'kind:speak', name: 'Luyện nói', text: 'Bấm để bắt đầu tính giờ và nói to câu trả lời. Xong thì so với bài mẫu và tự chấm.', on: true },
+    { id: 'kind:speak', name: 'Luyện nói', text: 'Bấm để bắt đầu tính giờ và nói to câu trả lời. Muốn chuẩn bị trước thì soạn bài rồi vừa nhìn vừa nói. Xong thì so với bài mẫu và tự chấm.', on: true },
     { id: 'kind:write', name: 'Luyện viết', text: 'Viết bài vào ô, đủ số từ tối thiểu thì nộp được. Nộp xong có bài mẫu và tiêu chí để tự chấm.', on: true },
     { id: 'part:vocab', name: 'Phần Vocabulary', text: 'Học từ mới của buổi: lật thẻ, nghe đọc, rồi làm bài để nhớ từ.', on: true },
     { id: 'part:notice', name: 'Phần Noticing', text: 'Đọc ví dụ và tự tìm ra quy tắc trước khi học lý thuyết. Sai cũng không sao, đó là cách nhớ lâu.', on: true },

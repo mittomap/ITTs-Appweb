@@ -11,17 +11,20 @@ Anh chốt: nội dung khóa học trên app lấy từ OLMS, nơi học thuật
 | Pre-VSTEP (`vstep-a2`) | 24/24 buổi | |
 | VSTEP B1 | 27/27 buổi (buổi 26 Full Mock 2, buổi 27 Full Mock 3) | |
 | APTIS A2 | 24/24 buổi | |
-| VSTEP B2 | buổi 1–10 | buổi 11–36 (OLMS chưa nhập tới; nhập tới đâu công cụ tự đưa lên tới đó) |
+| VSTEP B2 | buổi 1–12 | buổi 13–36 (OLMS chưa nhập tới; nhập tới đâu công cụ tự đưa lên tới đó) |
 | APTIS B1, B1 Fast Track, B2 | chưa có trên OLMS | toàn bộ |
 
 Ngoài buổi học: đề Đọc, Nghe của OLMS thành **bài về nhà** (phần `homework` cuối buổi: 23 buổi B1, 32 buổi B2; buổi kiểm tra không có) và **32 đề luyện** `src/js/data/practice-olms.js`. Tên buổi, trọng tâm, bảng Tự đánh giá của B1 ở `scripts/olms/ten-buoi.json`; các khóa khác giữ của app.
 
 **Tự cập nhật (công cụ, không cần Claude):** GitHub Actions › [Cập nhật nội dung từ OLMS](https://github.com/mittomap/itts-appweb/actions/workflows/olms.yml) (`.github/workflows/olms.yml` → `scripts/olms/chay.sh`) chạy 4:17 mỗi sáng; muốn chạy ngay thì mở trang đó, bấm **Run workflow**. Ba cách chạy: Cập nhật; Chỉ xem, không đưa lên; Tải lại từ đầu rồi cập nhật.
-- **Cần điền một lần** ở [Settings › Secrets › Actions](https://github.com/mittomap/itts-appweb/settings/secrets/actions): `OLMS_USER`, `OLMS_PASS` (nên là tài khoản riêng chỉ có quyền đọc). Đổi mật khẩu OLMS thì đổi ở đây.
+- **Cần điền một lần** ở [Settings › Secrets › Actions](https://github.com/mittomap/itts-appweb/settings/secrets/actions): `OLMS_USER`, `OLMS_PASS` (nên là tài khoản học viên thường, đã mở đủ các khóa cần lấy và kho đề VSTEP; không dùng tài khoản quản trị). Đổi mật khẩu OLMS thì đổi ở đây.
+- **Chỉ đọc, chặn cứng trong mã:** mọi lệnh gọi OLMS đi qua `scripts/olms/goi.sh`, file này chỉ biết đăng nhập, hỏi máy chủ có trả lời không, và GET bốn mục `online_lectures`, `online_lessons`, `vstep_tests`, `media`. Gọi mục khác, tham số lạ, file mã đăng nhập có nội dung lạ hay lệnh ghi, sửa, xóa đều bị từ chối trước khi ra mạng. `cap-nhat-test.js` kiểm điều này và chặn đẩy nếu có script khác tự gọi mạng.
+- **Tài khoản không thấy đủ khóa hay kho đề** (thấy dưới nửa số bài đang có): không coi là OLMS xóa bài, giữ nguyên cả khóa, nhật ký ghi rõ thiếu khóa nào, thấy mấy bài. Chỉ thiếu vài bài của một buổi thì giữ nguyên buổi đó và ghi rõ buổi. Quá 40% số bài đổi trong một lượt (có thể tài khoản không đọc được đáp án) thì dừng, không đưa lên; đúng là sửa thật thì chạy tay với `DOI_NHIEU=1`.
 - **Một lượt:** đăng nhập → so mã mọi bài với lần trước (không đổi thì dừng, khoảng 5 giây) → tải, thiếu trang nào thì dừng → chuyển (`chuyen.js`, `sua.js`) → gộp vào main mới nhất (`cap-nhat.js`) → `check-sessions.js`, build, `smoke-test.js` → đạt hết mới đẩy `main` và nhánh GitHub Pages. Hỏng bước nào thì app giữ nguyên, lượt chạy báo đỏ (GitHub gửi email cho chủ repo).
-- **Luật gộp** (mỗi bài OLMS = một phần của buổi, mốc so ở `scripts/olms/moc.json`): bài đổi thì lấy bản mới; bài thêm thì thêm; buổi mới chỉ lên khi đã nhập gần đủ (tối đa 20% bài trống, ít nhất 3 phần, 8 hoạt động). **Giữ bản trong app và ghi vào nhật ký** khi: phần đã bị sửa tay trong repo, bản mới ngắn hẳn (dưới 80% số câu), phần có chỉnh riêng từng trang trong `sua.js`, bài nhập kiểu lạ. OLMS xóa bài thì app **không** xóa theo. Hoạt động thiếu tranh, thiếu file nghe, sai cấu trúc không lên.
+- **Luật gộp** (mỗi bài OLMS = một phần của buổi, mốc so ở `scripts/olms/moc.json`): bài đổi thì lấy bản mới; bài thêm thì thêm; buổi mới chỉ lên khi đã nhập gần đủ (tối đa 20% bài trống, ít nhất 3 phần, 8 hoạt động). **Giữ bản trong app và ghi vào nhật ký** khi: phần đã bị sửa tay trong repo, bản mới ngắn hẳn (dưới 80% số câu), phần có chỉnh riêng từng trang trong `sua.js` (gắn theo mã bài gốc ở `sua-ma.json`; bài nhập lại với mã mới thì luật riêng tự hết hiệu lực), bài nhập kiểu lạ. OLMS xóa bài thì app **không** xóa theo. Học thuật nhập lại cả buổi (bài cũ mất, bài mới mã khác) thì thay cả buổi khi bản mới đủ câu (từ 80%); chưa đủ hoặc buổi cũ có phần sửa tay thì giữ buổi cũ. Buổi thay mới lấy tên từ OLMS. Trọng tâm và bảng Tự đánh giá tự đặt theo tên bài ("Xem lại Phần 3 rồi làm lại các câu sai"), cả với buổi mới và buổi còn nhắc bài đã bỏ ("làm lại Practice 1"). Bản mới có ít hơn nửa số bài thì chưa thay. Nhập lại một bài lẻ thì thay tại chỗ, không để hai bản. Hoạt động thiếu tranh, thiếu file nghe, sai cấu trúc không lên.
 - **Kết quả:** trang của từng lượt chạy, và [nhật ký](olms-nhat-ky.md) (30 lượt có thay đổi gần nhất). Phần nào đổi cấu trúc thì app chỉ xóa tiến độ của phần đó, phần đổi chỗ thì tiến độ đi theo (dấu `r` của buổi, `src/js/demo.js`). Bài đang giữ được nhắc lại mỗi lượt tới khi OLMS sửa.
 - **Không tự làm được:** bản artifact trên claude.ai (thread đăng trong lần đẩy sau); tên khóa mới trên OLMS chưa có trong bảng `KHOA` của `chuyen.js`; nội dung đã xuất bản từ trang quản trị (`content-data.js`) đè lên file dữ liệu nên buổi đã sửa và xuất bản trong admin sẽ không đổi theo OLMS.
+- **Vừa sửa luật trong `sua.js`:** bài OLMS không đổi thì công cụ không dọn lại; chạy một lượt với `LUAT_MOI=1` để áp luật mới cho mọi bài (bài đã sửa tay vẫn giữ).
 - **Kiểm luật gộp:** `node scripts/olms/cap-nhat-test.js` (smoke tự gọi). **Chạy tay trên máy:** `OLMS_USER=... OLMS_PASS=... XEM=1 scripts/olms/chay.sh` (bỏ `XEM=1` là đẩy thật).
 
 Không ghi tài khoản, cookie, dữ liệu thô của OLMS vào repo, nhật ký Actions (repo công khai).
@@ -184,7 +187,7 @@ Mỗi đề có trường `course`; trang soạn nhóm theo khóa, app nhóm the
 | VSTEP B2 | 6 đề có sẵn | đề 2 |
 | VSTEP Luyện đề | 8 đề có sẵn (B2–C1) | đề 3, 4 |
 | APTIS A2 | 10 đề mới | đề 6 |
-| APTIS B1 (và B1 Fast Track) | 11 đề mới | đề 7 |
+| APTIS B1 (và B1 Fast Track) | 11 đề mới | đề 7, đề 9 (`mock-aptis-2.js`, đủ dạng câu như đề thật) |
 | APTIS B2 | 11 đề mới | đề 8 |
 
 **Đề luyện Tổng hợp (22/12/2026, `practice-mix.js`):** VSTEP A2 1 đề, B1 2, B2 2; APTIS A2, B1, B2 mỗi khóa 1; TOEIC 450, 550, 650, 750 mỗi mức 1 (At the office, Orders and deliveries, Hiring and training, Contracts and suppliers) (cộng thêm vào bảng trên). Chủ đề: Daily life, Travel, Work and study, Technology, Environment, Free time, Clubs and communities, Changes at work. Tự soạn, không lấy câu từ đề thi thử. Đã qua một lượt duyệt đáp án độc lập (AI đóng vai giáo viên); giáo viên trung tâm nên đọc lại trước khi giới thiệu rộng. Chỗ cố ý khác đề thật đều ghi trong lời dặn của phần: nghe điền từ ở VSTEP, hội thoại ngắn hơn, email viết ngắn hơn.
