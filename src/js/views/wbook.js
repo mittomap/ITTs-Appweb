@@ -72,7 +72,7 @@
       ans = r.u ? `<div class="ws-ans"><span class="ws-u">${icon.x(14)} Bạn chọn: <s>${esc(r.u)}</s></span></div>` : '';
       return shell(`<div class="ws-acts"><button class="btn btn-sm b-o" data-wb="redo|${b}|${esc(id)}">${icon.redo(15)} Làm lại</button><button class="btn btn-sm b-q" data-wb="see|${b}|${esc(id)}">${esc(A.uiTx('wbSee'))}</button></div>`);
     } else {
-      const fb = tr && tr.res != null ? `<p class="ws-fb ${tr.res ? 'ok' : tr.pt ? 'some' : 'no'}">${tr.res ? icon.check(15) + ' Đúng rồi! Câu đã chuyển sang mục Đã xong.' : (tr.pt ? icon.info(15) : icon.x(15)) + ' ' + (tr.pt ? esc(A.uiTx('ptNo', { dung: tr.pt[0], tong: tr.pt[1] })) + ' Xem lại chỗ chưa đúng nhé.' : 'Chưa đúng, xem lại giải thích bên dưới nhé.')}</p>` : '';
+      const fb = tr && tr.res != null ? `<p class="ws-fb ${tr.res ? 'ok' : tr.pt ? 'some' : 'no'}">${tr.res ? icon.check(15) + ' Đúng rồi! Câu đã chuyển sang mục Đã xong.' : (tr.pt ? icon.info(15) : icon.x(15)) + ' ' + (tr.pt ? esc(A.uiTx('ptNo', { dung: tr.pt[0], tong: tr.pt[1] })) + ' Bạn xem lại chỗ chưa đúng nhé.' : 'Chưa đúng, bạn xem giải thích bên dưới nhé.')}</p>` : '';
       if (qx && tr && tr.s) ans = `${fb}<div class="ws-qx">${A.qt.body(qx, tr.s, { checked: true, qi: '' })}</div>${r.ex ? `<p class="ws-ex">${esc(r.ex)}</p>` : ''}`;
       else ans = `${fb}<div class="ws-ans">${r.u != null ? `<span class="ws-u">${icon.x(14)} ${r.u === '' ? 'Bạn bỏ trống' : `Bạn chọn: <s>${esc(r.u)}</s>`}</span>` : ''}<span class="ws-a">${icon.check(14)} Đáp án: <b>${esc(right)}</b></span></div>${r.ex ? `<p class="ws-ex">${esc(r.ex)}</p>` : ''}`;
     }
@@ -103,16 +103,16 @@
         if (f.sk !== 'all' && !sks.includes(f.sk)) f.sk = 'all';
         const shown = pool.filter((r) => f.sk === 'all' || r.sk === f.sk), PW = A.pager('wb-' + b, shown, { key: [f.ex, f.src, f.st, f.sk].join('|') });
         const chip = (k, v, label, n) => `<button class="ws-chip" data-wbf="${k}|${esc(v)}" aria-pressed="${f[k] === v}">${label}${n != null ? ` <i>${n}</i>` : ''}</button>`;
-        const head = A.pageHead({ mood: 'think', eyebrow: B.name, title: 'Sổ câu sai', sub: `Câu sai khi ${b === 'p' ? 'luyện đề và luyện nhanh' : 'thi thử (Nghe, Đọc)'}, kèm đáp án và giải thích. Làm lại đúng thì câu tự sang Đã xong.`,
+        const head = A.pageHead({ mood: 'think', eyebrow: B.name, title: 'Sổ câu sai', sub: `Câu sai khi ${b === 'p' ? 'luyện đề và luyện nhanh' : 'thi thử (Nghe, Đọc)'}, kèm đáp án và giải thích. Làm lại đúng thì câu đó chuyển sang Đã xong.`,
           aside: open.length ? `<button class="btn b-r" data-wb="fix|${b}|">${icon.redo(16)} ${fixAll ? 'Thoát chế độ sửa' : 'Sửa câu sai'} <i class="ws-badge">${open.length}</i></button>` : '' });
-        if (!all0.length) return `<div class="stack ws-page">${head}${A.wrongTabs(b)}<div class="card pad"><div class="ws-empty">${A.cam ? A.cam('happy', 64) : ''}<p>Chưa có câu sai nào. ${b === 'p' ? 'Làm đề Đọc, Nghe hoặc Luyện nhanh' : 'Làm xong một đề thi thử'}, câu sai sẽ tự vào sổ.</p><a class="btn b-o" href="${B.back}">Về ${B.name}</a></div></div></div>`;
+        if (!all0.length) return `<div class="stack ws-page">${head}${A.wrongTabs(b)}<div class="card pad"><div class="ws-empty">${A.cam ? A.cam('happy', 64) : ''}<p>Chưa có câu sai nào. ${b === 'p' ? 'Làm đề Đọc, Nghe hoặc Luyện nhanh' : 'Làm xong một đề thi thử'}, câu sai sẽ tự được lưu vào đây.</p><a class="btn b-o" href="${B.back}">Về ${B.name}</a></div></div></div>`;
         return `<div class="stack ws-page">${head}${A.wrongTabs(b)}
           ${exs.length > 1 ? `<div class="ws-f">${chip('ex', 'all', 'Mọi kỳ thi', all0.filter((r) => r.st === 'open').length)}${exs.map((e) => chip('ex', e, e, all0.filter((r) => r.st === 'open' && exOf(r) === e).length)).join('')}</div>` : ''}
           ${srcs.length > 1 ? `<div class="ws-f">${chip('src', 'all', b === 'p' ? 'Mọi bài' : 'Mọi đề')}${srcs.map((s) => chip('src', s[0], esc(s[1]))).join('')}</div>` : ''}
           <div class="card pad"><div class="ws-f">${chip('st', 'open', 'Còn sai', open.length)}${chip('st', 'done', 'Đã xong', inSrc.length - open.length)}</div>
           ${sks.length > 1 ? `<div class="ws-f">${chip('sk', 'all', 'Tất cả', pool.length)}${sks.map((s) => chip('sk', s, esc(s), pool.filter((r) => r.sk === s).length)).join('')}</div>` : ''}
           ${shown.length ? `<div class="ws-list" data-pgl="wb-${b}">${PW.rows.map((r, i) => card(b, r, i === 0)).join('')}</div>${PW.html}` : `<p class="ws-none">${f.st === 'open' ? 'Không còn câu sai nào ở mục này. Giỏi lắm!' : 'Chưa có câu nào ở mục này.'}</p>`}
-          ${f.st === 'open' && shown.length ? '<p class="ws-foot">Bấm “Đã hiểu” hoặc làm lại đúng thì câu chuyển sang mục Đã xong.</p>' : ''}</div></div>`;
+          ${f.st === 'open' && shown.length ? '<p class="ws-foot">Khi bạn bấm “Đã hiểu” hoặc làm lại đúng, câu đó sẽ chuyển sang mục Đã xong.</p>' : ''}</div></div>`;
       },
       onClick(btn) {
         const d = btn.dataset;
@@ -125,7 +125,7 @@
           A.qt.click(qx, t.s, d, paint); paint(); A.qt.refocus(document.querySelector(`[data-wbq="${CSS.escape(box.dataset.wbq)}"]`), dd); return;
         }
         if (d.wbf) { const [k, v] = d.wbf.split('|'); f[k] = v; if (k !== 'sk') f.sk = 'all'; keep(); return true; }
-        if (d.wbplay) { const r = W(b)[d.wbplay]; if (r && r.au) { if (!A.tts.play(r.au)) A.toast('Trình duyệt chưa hỗ trợ đọc to.'); } return; }
+        if (d.wbplay) { const r = W(b)[d.wbplay]; if (r && r.au) { if (!A.tts.play(r.au)) A.toast('Trình duyệt này chưa hỗ trợ đọc to.'); } return; }
         if (d.wbtry) {
           const [, id, v] = d.wbtry.split('|'), r = W(b)[id]; if (!r) return;
           let ok;

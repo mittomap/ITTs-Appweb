@@ -32,7 +32,7 @@ node scripts/logic-test.js                               # khi đụng điều h
 node scripts/url-test.js                                 # khi đụng URL / điều hướng (các test khác: docs/03 mục 4)
 node scripts/afi-test.js                                 # khi đụng tài trợ thành viên (afi.*), checkout.js, mentor.gs (~1 phút, máy chủ giả)
 node scripts/homework-test.js                            # khi đụng tài liệu, bài thầy giao (homework.js, bai.gs, mentor.gs) (~1 phút, máy chủ giả)
-node scripts/assist-test.js && node scripts/assist-ui-test.js   # khi đụng trợ lý bé (assist*.js, hoi.gs) hoặc giá, chặng, Sổ tay mà bé đọc (~40 giây); smoke-test tự gọi
+node scripts/assist-test.js && node scripts/assist-ui-test.js && node scripts/assist-nut-test.js   # khi đụng trợ lý bé (assist*.js, hoi.gs) hoặc giá, chặng, Sổ tay mà bé đọc (~2 phút); smoke-test tự gọi
 node scripts/order-test.js                               # khi đụng chuyển khoản QR (checkout.js, order.gs, admin Đơn chuyển khoản): máy chủ giả + trình duyệt
 node scripts/mentor-e2e.js                               # khi đụng Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor, CI chạy riêng)
 node scripts/olms/cap-nhat-test.js                        # khi đụng scripts/olms/ (tự lấy nội dung OLMS mỗi sáng, docs/06); smoke-test tự gọi
@@ -68,7 +68,7 @@ Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.htm
 - **Số một: logic đúng trước, đẹp sau.** Mỗi màn hỏi: vào từ đâu, ra bằng cách nào, nút có tới đúng chỗ nút nói, các con số có khớp nhau và khớp màn trước.
 - Dùng lại thành phần sẵn có (nút, popup, thẻ, `A.pageHead`, `.sh-seg`, line icon `A.icon`); không tạo kiểu mới khi đã có mẫu.
 - Không viền màu / vạch màu để nhấn; dùng nền nhạt, chấm màu, nhãn chữ. Mỗi vùng một điểm nhấn.
-- Chữ viết theo giọng văn The Tutors (docs/10 mục 19): tên thương hiệu là **The Tutors** (câu nguồn gốc "đội ngũ giáo viên IELTS The Tutors" là cố ý, giữ); xưng "bạn"; không hứa chắc, không thúc ép; phòng Mentor gọi "Mentor", không "Thầy".
+- Chữ viết đọc to phải nghe như người nói (docs/12, `node scripts/cau-chu-test.js`), theo giọng văn The Tutors (docs/10 mục 19): tên thương hiệu là **The Tutors** (câu nguồn gốc "đội ngũ giáo viên IELTS The Tutors" là cố ý, giữ); xưng "bạn"; không hứa chắc, không thúc ép; phòng Mentor gọi "Mentor", không "Thầy".
 - Không class/id bắt đầu bằng `ad-`, `ads`, `banner`... (tiện ích chặn quảng cáo ẩn mất). Trang quản trị, Cổng Mentor dùng `qtr-`, trình soạn `st-`; `qt-` là của dạng câu hỏi (docs/00 mục 7).
 - Mọi chữ / nội dung mới phải sửa được trong admin (thêm vào `src/js/data/settings.js` hoặc dữ liệu tương ứng + ô trong `src/admin/admin.js`), không code cứng. Nháp cũ phải mở được: thiếu khóa mới thì tự điền mặc định.
 - Giao diện hợp từng loại học viên (chỉ một kỳ thi VSTEP / APTIS / TOEIC, nhiều kỳ thi, chưa mua gì).

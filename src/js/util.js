@@ -314,7 +314,7 @@ window.App = window.App || {};
         const key = String(text).trim(), from = exam ? 0 : this._pos[key] || 0;
         el._key = key; if (from) el.currentTime = from;
         if (!exam) el.ontimeupdate = () => { if (el._dead) return; this._pos[key] = el.currentTime; if (el.duration > 0) this._dur[key] = el.duration; auBar(el); };
-        const bad = () => { if (el._dead) return; el._dead = true; this.speaking = false; this._a = null; A.toast && A.toast((A.UI_TEXT || {}).audioFail || 'Chưa mở được file nghe. Kiểm tra mạng rồi bấm nghe lại.', 'err'); onEnd && onEnd(); };
+        const bad = () => { if (el._dead) return; el._dead = true; this.speaking = false; this._a = null; A.toast && A.toast((A.UI_TEXT || {}).audioFail || 'Chưa mở được file nghe. Bạn kiểm tra mạng rồi bấm nghe lại nhé.', 'err'); onEnd && onEnd(); };
         el.onerror = bad;
         el.onended = () => { if (el._dead) return; delete this._pos[key]; this.speaking = false; this._a = null; onEnd && onEnd(); };
         this._a = el; this._cur = { text, onEnd, rate, exam }; this.speaking = true;

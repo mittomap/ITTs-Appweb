@@ -211,6 +211,8 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 
 ## 19. Giọng văn The Tutors (17/12/2026, anh gửi skill giọng văn thương hiệu)
 
+**Viết câu nghe tự nhiên (22/12/2026, anh: "đọc nhiều chỗ ghê thật sự"): đọc `docs/12-cach-viet-cau-chu.md`** (10 quy tắc, bảng câu cũ / câu mới, `scripts/cau-chu-test.js` chặn câu cũ).
+
 Áp cho mọi chữ người đọc thấy: app học, admin app, Cổng Mentor, tour, Sổ tay, web giới thiệu. Bản đầy đủ có bảng ví dụ trước/sau: `docs/giong-van.md` của **repo web** (hai bản giữ cùng ý). Skill gốc viết cho blog IELTS: `/mnt/project-files/skills/ielts-the-tutors-voice/SKILL.md`; app, web chỉ lấy tinh thần, không đưa nội dung IELTS vào.
 
 - **Tên thương hiệu của app, web là "The Tutors"**, không dùng "IELTS The Tutors" làm tên thương hiệu. Ngoại lệ cố ý, giữ nguyên: câu nói về nguồn gốc nội dung, trung tâm đứng sau app ("đội ngũ giáo viên IELTS The Tutors biên soạn", khối Uy tín trung tâm), tên fanpage, đường link có chữ `ielts`. Không chắc thì để nguyên và hỏi anh.
@@ -243,7 +245,6 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 - Thông báo người dùng phải hành động hoặc dễ lỡ (sắp hết lượt, hết phòng, lỗi máy chủ, hết giờ nhận lượt) dùng `A.toast(msg, { long: true })`: ở lâu hơn (mọi thông báo đều có nút đóng).
 - Lúc đang tải dữ liệu quyết định giao diện (vd. dòng gợi ý token dùng thử ở thẻ đăng nhập Cổng Mentor), chỉ hiện màn chờ; không hiện bản tạm rồi mới đổi (giao diện nhảy, người dùng tưởng sai cài đặt).
 - **Màn đăng nhập là một cổng riêng (anh 18/12/2026, Cổng Mentor):** trang quản trị và Cổng Mentor dùng chung một khuôn thẻ giữa trang (`.mp-login-card`: logo, nhãn "Dành cho …", tiêu đề, ô nhập, nút chính, dòng nhỏ, dòng gợi ý tài khoản/token dùng thử ở cuối), không menu, không khối nào của trang bên trong. Thoát (Đăng xuất, kết thúc ca ở Cổng Mentor) là về thẻ này ngay, không để người dùng ở lại trang cũ. Dòng gợi ý dùng thử đặt dưới nút, chữ nhỏ, sửa được trong admin, để trống là ẩn; giá trị cần gõ (token) bấm vào là điền.
-
 
 ## 22. Thông báo nổi (toast): phân loại, vị trí, thời gian (17/12/2026, anh góp ý "thông báo Mentor không nên chỉ là dải đen bên dưới")
 
@@ -322,9 +323,6 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - **Nói rõ:** khôi phục thì báo một dòng; ô có nháp ghi nhỏ "Nháp đã lưu trên máy này". Không hỏi "Rời khỏi trang?" trừ khi không cất được nháp.
 - Đang dùng: Cổng Mentor (ghi chú, bài về nhà, trả lời phản hồi: `mqNdKeep`, `mqAnsGet` trong `src/admin/admin.js`), trang quản trị (`admStash`), trình soạn (nháp riêng sẵn có).
 
-
-
-
 ## 26. Dãy số hoạt động dài: gọn một dòng, trượt theo số đang làm (17/12/2026, anh: "số trang nhiều thì ẩn bớt, bấm gần tới thì hiện tuần tự, ẩn cái đã qua, gọn trên 1 dòng")
 
 - **Khi nào:** dãy ô số đi tuần tự (ô hoạt động trong buổi học, phần dài 20–40 hoạt động) không được xuống hai dòng. Thành phần chung: `A.sqFit` (`src/js/util.js`); khung `[data-sqfit]`, ô số `[data-sqi]` (ô đang làm `aria-current="step"`), hai nút "…" `[data-sqmv]`.
@@ -355,7 +353,6 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - **Khung nổi không được che nội dung cuối trang:** chừa chỗ dưới vùng nội dung bằng đúng chiều cao khung; không đệm vào `body` (menu dính theo khung trang sẽ hụt).
 - **Số đỏ trên menu:** đếm từ CÙNG nguồn dữ liệu với trang nó dẫn tới (không đọc bản lưu thử trên máy), tự cập nhật ở mọi trang, rê chuột thấy số đó gồm những gì. Một số gộp hai loại thì chú thích phải tách từng loại.
 
-
 ## 30. Nội dung mới không giành chỗ của người dùng; thứ tự cột theo việc đang diễn ra (17/12/2026, anh: "chỗ hôm nay phải là phòng chờ…", duyệt cột công cụ trong phòng)
 
 - Khi có nội dung mới (tài liệu Mentor gửi, tin nhắn…) mà người dùng đang gõ hoặc đang xem thẻ khác: chỉ chấm báo, không tự chuyển thẻ, không gỡ ô đang gõ. Chỉ tự chuyển khi người dùng không thao tác gì.
@@ -374,7 +371,6 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - Hành động chung cho cả lộ trình (Trọn bộ) đặt ở chân khối, nền nhạt màu nhấn, là điểm nhấn duy nhất của khối.
 - Trước khi gửi phác thảo giao diện mới: đưa 2–3 phương án chụp thật, có người duyệt độc lập chấm, rồi mới gửi anh chọn.
 
-
 - **Bổ sung (17/12/2026 chiều):** khi bày nhiều con đường tới cùng một đầu ra, mỗi đường phải nói *khác nhau ở đâu* bằng cùng một kiểu dòng (Cách học: có học nền không, tự học, thi thử, chấm bài; số tuần; giá), đặt cùng chỗ trong mọi thẻ; không mời đường đi qua khóa thấp hơn chỗ học viên đã tới, không mời Trọn bộ khi phần còn lại chỉ một khóa.
 
 ## 32. "Buổi" là buổi của khóa; số phút trên app luôn ghi "trên app" (18/12/2026, anh hỏi phương án tốt nhất khi "Mỗi buổi 2 giờ" nằm cạnh "55 phút")
@@ -382,7 +378,6 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 - Khóa tính cố định thời lượng buổi (trường `mins` của khóa, vd 2 giờ): chỗ nào ghi số phút của bài trên app thì kèm nhãn `UI_TEXT.appPart` ("trên app"): danh sách buổi trong bài học, việc "Học Buổi N" ở Lộ trình. Trang chủ dùng `UI_TEXT.heroNoteFixed` ("Mỗi buổi 2 giờ theo khóa; phần học trên app khoảng 55 phút..."). Thẻ buổi ở trang khóa không ghi số phút (mục 19, `fixedMins`).
 - Khóa tự học (không có `mins`, vd APTIS): số phút là thời lượng cả buổi, không cần nhãn.
 - Web giới thiệu không dùng khẩu hiệu "mỗi ngày một buổi" (VSTEP học 3 buổi/tuần theo chính sách); nói "học đều theo lộ trình".
-
 
 ## 33. Đã mua thì đổi trạng thái, không ẩn (anh 18/12/2026)
 
@@ -468,7 +463,15 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Biểu mẫu báo lỗi thì đưa con trỏ tới ô sai đầu tiên. Đã biết tên, số điện thoại, kỳ thi thì điền sẵn.
 - Tài khoản thử ghi trong khung đăng nhập là nút bấm là vào.
 
-## 44. Số tháng là kết quả tư vấn, không thúc mua dài (anh 22/12/2026: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá nhân hoá")
+## 44. Nút mang theo điều đang nói, mở xong thì báo (22/12/2026, anh: "bấm xem học phí toeic mà nhảy vstep à")
+
+- Nút dẫn sang trang khác phải mang theo kỳ thi, đầu ra, chặng đang nói tới, và nhãn nút ghi rõ ("Xem học phí TOEIC"). Trang đích đang mở sẵn ở kỳ thi khác thì phải đổi theo.
+- Chưa biết kỳ thi thì hỏi lại. Kỳ thi app đặt sẵn không phải là lựa chọn của người dùng.
+- Trợ lý làm giúp việc gì thì nói một câu đã làm gì, chỉ nói khi việc đã xong thật; chưa được thì nói thật và chỉ cách làm tiếp.
+- Con số dự kiến (số buổi) không nói như số đang có: "dự kiến 20 buổi, đang mở dần (hiện có 3 buổi)".
+
+
+## 45. Số tháng là kết quả tư vấn, không thúc mua dài (anh 22/12/2026: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá nhân hoá")
 - Chỗ chọn số tháng (Tư vấn đạt mục tiêu, Học phí khách, Trang chủ khách, Mua thêm, Thanh toán, web giới thiệu) không có nhãn "tiết kiệm %", ngôi sao "Nên chọn", giá gạch do mua dài, câu "mua càng nhiều càng rẻ". Giá gạch chỉ dùng cho Early bird (có nhãn Early bird).
 - Thanh trượt đặt sẵn ở số tháng gợi ý theo lộ trình của học viên (`A.moNeed`). Dưới thanh trượt luôn có tổng tiền, giá mỗi tháng, và một câu so với lộ trình (`A.moFit`): vừa, thiếu (nói được gia hạn sau, không dọa), dư (nói nhẹ là dư). Chưa tư vấn thì thay bằng một câu minh bạch về bậc giá (`A.moTier`), không %.
 - Công thức giá giữ nguyên; chỉ đổi cách nói.
