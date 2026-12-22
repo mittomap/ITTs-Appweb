@@ -13,6 +13,7 @@
 | Trang bán, giá, thanh toán, trang khách | `docs/luong/ban-khoa.md` |
 | Hỏi Mentor, Cổng Mentor | `docs/luong/hoi-mentor.md` |
 | Tài trợ thành viên câu lạc bộ (affiliate, `/thanh-vien-dac-biet`) | `docs/luong/afi.md` |
+| Tài liệu thầy gửi, bài thầy giao, nộp bài, chấm điểm | `docs/luong/bai-nop.md` |
 | Trang quản trị app | `docs/luong/quan-tri.md` |
 | Khung app, tài khoản, bé, tour, build, CI | `docs/luong/nen-chung.md` |
 | Web phải theo app chỗ nào | `docs/luong/lien-ket-web.md` |
@@ -28,6 +29,7 @@
 python3 -m http.server 8765 & node scripts/smoke-test.js # BẮT BUỘC trước khi đẩy (Playwright, cổng 8765)
 node scripts/url-test.js                                 # khi đụng URL / điều hướng (các test khác: docs/03 mục 4)
 node scripts/afi-test.js                                 # khi đụng tài trợ thành viên (afi.*), checkout.js, mentor.gs (~1 phút, máy chủ giả)
+node scripts/homework-test.js                            # khi đụng tài liệu, bài thầy giao (homework.js, bai.gs, mentor.gs) (~1 phút, máy chủ giả)
 node scripts/mentor-e2e.js                               # khi đụng Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor, CI chạy riêng)
 ```
 

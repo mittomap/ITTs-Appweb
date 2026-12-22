@@ -50,6 +50,7 @@
     'lesson-nav': { name: 'Buổi học: danh sách buổi và phần', side: 'right' },
     'lesson-notes': { name: 'Buổi học: nút Sổ tay, Câu sai' },
     'ask-mentor': { name: 'Buổi học, Luyện tập, Sổ câu sai, xem lại Thi thử: nút Hỏi Mentor câu này' },
+    homework: { name: 'Cuối buổi học: thẻ Tài liệu và bài thầy giao' },
     'ask-mentor-self': { name: 'Cuối buổi học (Tự đánh giá): nút Hỏi Mentor về buổi này' },
     'ws-head': { name: 'Sổ câu sai: đầu trang' },
     'ws-redo': { name: 'Sổ câu sai: nút Làm lại câu này' },

@@ -65,6 +65,7 @@ Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì
 | **Thêm, bỏ, đổi tên file, thư mục, trang, mục admin, workflow** | File luồng trong `docs/luong/`, `docs/00-so-do-tri-thuc.md`, `CLAUDE.md`, `dev.html` (thứ tự `<script>`), danh sách file artifact (docs/03 mục 5) | smoke "mọi file nội bộ trang HTML trỏ tới phải có thật" |
 | **Dạng câu hỏi, loại phần đề mới** | Mẹo `kind:` / `part:` / `de:` trong admin, `howOf` trong `tour.js`, `A.QTYPES` | smoke (đủ mẹo cho mọi dạng) |
 | **Nội dung buổi học, đề** | `node scripts/check-sessions.js`; số buổi, số đề trên web tự theo sau đồng bộ (đừng ghi số tay trong chữ web) | `check-sessions.js`, smoke |
+| **Tài liệu, bài thầy giao** (`homework.js`, `bai.gs`) | Luật ở docs/luong/bai-nop.md; hướng dẫn admin, Sổ tay trang `bai-thay-giao`; đổi dữ liệu gửi đi thì sửa Chính sách bảo mật của web | `node scripts/homework-test.js` |
 | **Video tương tác TOEIC** (`tvideo.js`, `src/admin/toeic.js`, `segs`) | Luật chạy trong docs/luong/hoc-toeic.md; hướng dẫn admin "Soạn bài video tương tác"; Sổ tay trang `video-toeic`; đổi hình video mẫu thì chạy `scripts/toeic-mau/dung-video.js` | `node scripts/tvideo-test.js`, `check-sessions.js` |
 | **Hỏi Mentor, Cổng Mentor, máy chủ `mentor.gs`** | Đẩy `scripts/apps-script/**` là workflow `apps-script.yml` tự lên Apps Script; chữ trên trang ở `MENTOR_ROOM.text` (admin); docs/07, 08 | smoke Hỏi Mentor (xếp hàng, đến lượt, vào phòng mọi đường, quyền) |
 | **Lỗi trang trắng, cache** | docs/03 mục 9 | smoke + mở GitHub Pages thật sau 10 phút |

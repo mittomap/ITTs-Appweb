@@ -96,6 +96,7 @@
         'Gần tới câu hỏi, dưới video có dòng báo trước. Bài giảng dừng, câu hỏi trượt lên. Bạn chọn đáp án nào, bài giảng giải thích đúng đáp án đó, bằng một đoạn video riêng hoặc bằng lời, rồi đi tiếp.', [
           I('Bắt đầu xem', 'Bấm vào video để phát. Nút tạm dừng, lùi 10 giây và tốc độ nằm dưới thanh hành trình.', 'css:.tv-vid'),
           I('Thanh hành trình', 'Mỗi chấm là một câu hỏi. Câu đã trả lời thì bấm vào chấm để xem lại đoạn đó, xem xong app đưa bạn về chỗ đang học.', 'css:.tv-line'),
+          I('Cho phép bấm nhanh', 'Có ở bài demo. Bật thì kéo thanh để tua, bấm số để tới thẳng câu hỏi chưa làm. Bài học thật không có ô này.', 'css:.tv-fast'),
           I('Đang xem đoạn nào', 'Tên đoạn và ghi chú ngắn. Có nhãn Giải thích cho câu trả lời của bạn là đang ở đoạn giảng riêng cho đáp án bạn vừa chọn. Không mở được YouTube thì đọc ghi chú rồi trả lời câu hỏi vẫn được.', 'css:.tv-dock'),
           I('Bỏ qua', 'Làm hoạt động khác trước, quay lại sau app nhớ chỗ đang xem dở.', 'css:.foot .btn')
         ], 'Kết quả tính theo lần trả lời đầu. Câu trong đoạn giảng lại chỉ để luyện thêm. Xem lại video để ôn thì kết quả cũ vẫn giữ.', '#/khoa-hoc/toeic-450/buoi-1/phan-2'),
@@ -117,6 +118,13 @@
           I('Thẻ từ, lý thuyết, gõ, nối, sắp xếp', 'Thẻ từ bấm để lật xem nghĩa. Lý thuyết đọc xong có câu kiểm tra. Gõ đáp án, nối cặp, sắp xếp câu đều chấm ngay.', ''),
           I('Speaking, Writing', 'Speaking có đồng hồ, ghi âm nếu trình duyệt cho phép, tự chấm theo tiêu chí. Writing đếm số từ, có bài mẫu và tiêu chí tự chấm.', '')
         ], 'Bấm Hỏi Mentor câu này ở góc câu hỏi nếu đọc giải thích vẫn chưa hiểu.', '#/khoa-hoc/vstep-b1/buoi-4'),
+      P(H, 'Khóa học và buổi học', 'bai-thay-giao', 'Tài liệu thầy gửi, bài thầy giao',
+        'Buổi nào có tài liệu hoặc bài làm thêm thì nằm ở trang cuối buổi, dưới phần tự đánh giá.', [
+          I('Tài liệu thầy gửi', 'Bấm Mở tài liệu để xem. Mở rồi thì nhãn đổi thành Đã nhận.', 'css:#hw-box .hw-g'),
+          I('Trạng thái bài', 'Chưa nộp, Đã nộp chờ chấm, Đã chấm điểm hoặc Cần nộp lại.', 'css:#hw-box .hw-h .tag'),
+          I('Bài làm', 'Viết thẳng vào ô, dán link, hoặc chọn tối đa 3 ảnh chụp bài viết tay.', 'css:#hw-box textarea'),
+          I('Nộp bài', 'Chưa chấm thì bạn vẫn sửa bài đã nộp được. Mất mạng lúc nộp thì bài vẫn còn trong ô, bấm nộp lại.', 'css:#hw-box [data-hw=send]')
+        ], 'Thầy chấm xong, app báo khi bạn mở lại. Điểm và nhận xét nằm ngay ở bài đó.', '#/khoa-hoc/toeic-450/buoi-1/tu-danh-gia'),
       P(H, 'Khóa học và buổi học', 'het-phan', 'Hết một phần: kết quả và mở phần sau',
         'Làm hết một phần, app cho biết đúng bao nhiêu, XP nhận được và gợi ý làm lại hay đi tiếp.', [
           I('Danh hiệu cuối phần', 'Lời nhận xét theo tỷ lệ đúng của phần vừa làm.', 'css:h3'),

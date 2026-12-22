@@ -56,11 +56,14 @@ function mentorRoute(e) {
   var p = (e && e.parameter) || {};
   /* Luồng [afi]: mã sai, mật khẩu sai và các yêu cầu chỉ đọc trả lời luôn, không giữ khóa ghi (khóa này Hỏi Mentor cũng dùng) */
   if (/^mentor_afi_/.test(String(p.action || '')) && typeof afiQuick === 'function') { try { var quick = afiQuick(p); if (quick) return mqOut(quick); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
+  /* Tài liệu, bài giao cuối buổi: bai.gs */
+  if (/^mentor_bai_/.test(String(p.action || ''))) { if (typeof bnQuick !== 'function') return mqOut({ ok: false, error: 'action' }); try { var bq = bnQuick(p); if (bq) return mqOut(bq); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return mqOut({ ok: false, error: 'busy' });
   try {
     /* Luồng [afi] tài trợ thành viên: action mentor_afi_... xử lý ở afi.gs (cùng khóa ghi) */
     if (/^mentor_afi_/.test(String(p.action || ''))) return mqOut(typeof afiHandle === 'function' ? afiHandle(p) : { ok: false, error: 'action' });
+    if (/^mentor_bai_/.test(String(p.action || ''))) return mqOut(bnHandle(p));
     return mqOut(mqHandle(p));
   } catch (err) {
     return mqOut({ ok: false, error: String((err && err.message) || err) });

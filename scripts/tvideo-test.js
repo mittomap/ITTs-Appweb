@@ -107,6 +107,33 @@ const LK = 'https://youtu.be/dQw4w9WgXcQ', FIX = '\n;' + require('fs').readFileS
     ok(!errs.length, N + 'không lỗi JS', errs[0]); await c.close();
   };
 
+  /* Ô Cho phép bấm nhanh (q.fast): kéo thanh, bấm chấm chưa trả lời, bàn phím; bỏ tích hoặc bài không bật thì không tua được. Màn che theo bé, tên phần ở góc */
+  const fastT = async (w, h) => {
+    const [p, errs, c] = await open(w, h, true), N = 'bấm nhanh ' + w + 'px ', at = () => p.evaluate(() => { const s = App.store.lesson('t45s1').tv['0:0']; return { sid: s.sid, t: s.t, ph: document.querySelector('.tv-stage').dataset.ph }; });
+    await p.addInitScript(() => { try { sessionStorage.setItem('itts-login', ''); sessionStorage.setItem('itts-tour-off', '1'); } catch (e) { /* bỏ qua */ } });
+    const enter = async (fast) => { await p.evaluate(([u, f]) => { const g = App.COURSE_SESSIONS['toeic-450'][0].parts[0].pages[0]; g.src = u; g.fast = f; location.hash = '#/khoa-hoc/toeic-450'; }, [LK, fast]); await p.waitForTimeout(300); await p.evaluate(() => { location.hash = '#/khoa-hoc/toeic-450/buoi-1/phan-1'; }); await p.waitForSelector('.tv-cover'); await p.evaluate(() => document.querySelectorAll('[class^=tour]').forEach((x) => x.remove())); await p.waitForTimeout(150); };
+    const drag = async (a, z) => { await p.locator('.tv-line').scrollIntoViewIfNeeded(); const r = await (await p.$('.tv-marks')).boundingBox(), y = r.y + r.height / 2; await p.mouse.move(r.x + r.width * a, y); await p.mouse.down(); await p.mouse.move(r.x + r.width * z, y, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(700); };
+    try {
+      await p.goto(BASE + 'index.html#/khoa-hoc/toeic-450'); await p.waitForTimeout(500); await enter(true);
+      ok(!!(await p.$('.tv-cover .mascot')) && /Buổi 1 · Phần 1/.test(await p.textContent('.tv-tt')), N + 'màn che có bé đang chọn, góc có tên buổi và tên phần');
+      const m0 = await p.getAttribute('.tv-cover .mascot', 'data-mood'), h0 = await p.innerHTML('.tv-cover .mascot'); await p.evaluate(() => App.setBuddy(Object.keys(App.BUDDIES).find((k) => k !== App.buddy()))); await p.waitForTimeout(200); ok(h0 !== await p.innerHTML('.tv-cover .mascot') && m0 === await p.getAttribute('.tv-cover .mascot', 'data-mood'), N + 'đổi bé: màn che đổi theo');
+      ok(await p.isChecked('[data-tv-fast]') && !(await p.$('.tv-mark:disabled')), N + 'bài demo: ô tích bật sẵn, mọi chấm bấm được');
+      await drag(0.02, 0.5); const a = await at(); ok(a.ph === 'play' && a.sid !== 'm1' && a.t > 30, N + 'kéo thanh tới giữa bài: phát ngay ở đó dù chưa trả lời câu nào', a);
+      await p.click('.tv-mark >> nth=4'); await p.waitForTimeout(600); ok((await at()).sid === 'm5', N + 'bấm số 5: tới thẳng đoạn có câu 5', await at());
+      await p.waitForSelector('.tv-stage[data-ph=ask]:not(.mv) .tv-ask:not([hidden]) .tv-qh', { timeout: 12000 }); ok(/Câu 5/.test(await p.textContent('.tv-k')), N + 'vài giây sau hiện đúng câu 5');
+      await p.click('.tv-mark >> nth=0'); await p.waitForTimeout(900); ok((await at()).sid === 'm1' && (await at()).ph === 'play', N + 'đang hỏi mà bấm số khác: sang câu đó', await at());
+      /* Thả tay ngay trên một chấm: tới đúng câu đó, không lọt sang đoạn sau (điện thoại chấm bị đẩy ra khỏi vị trí thật) */
+      for (const n of [1, 4, 6]) { const r = await (await p.$('.tv-marks')).boundingBox(), m = await (await p.$(`.tv-mark >> nth=${n}`)).boundingBox(); await drag(0.01, (m.x + m.width / 2 - r.x) / r.width); const id = await p.evaluate((n) => document.querySelectorAll('.tv-mark')[n].dataset.id, n); ok((await at()).sid === id, N + 'kéo thả ngay số ' + (n + 1) + ': tới đúng câu ' + (n + 1), await at()); }
+      { const r = await (await p.$('.tv-marks')).boundingBox(), y = r.y + r.height / 2; await p.mouse.move(r.x + 60, y); await p.mouse.down(); await p.mouse.move(r.x + 62, y + 160); await p.mouse.up(); const w0 = (await at()).sid; await p.mouse.move(r.x + 60, y); await p.mouse.move(r.x + r.width * 0.9, y, { steps: 5 }); await p.waitForTimeout(200); ok(!(await p.$('.tv-line.drag')) && (await at()).sid === w0, N + 'thả chuột ngoài thanh: thanh không dính theo chuột'); }
+      await p.click('.tv-mark >> nth=0'); await p.waitForTimeout(500); await p.click('[data-tv-a=nextq]'); await p.waitForTimeout(600); ok(['m1', 'm2'].includes((await at()).sid), N + 'nút Tới câu kế tiếp chạy', await at());
+      await p.focus('.tv-knob'); await p.keyboard.press('End'); await p.waitForTimeout(400); await p.evaluate(() => window.__yt.seekTo(9999)); await p.waitForSelector('[data-tv-a=first]', { timeout: 9000 }); ok(/chưa làm câu nào/.test(await p.textContent('.tv-ask')) && !(await p.$('.fb-bar')), N + 'tua tới cuối, chưa làm câu nào: không báo đạt'); await p.click('[data-tv-a=first]'); await p.waitForTimeout(700); ok((await at()).sid === 'm1', N + 'bấm Tới câu 1: về câu 1');
+      const t1 = +(await p.getAttribute('.tv-knob', 'aria-valuenow')); await p.focus('.tv-knob'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(500); ok(+(await p.getAttribute('.tv-knob', 'aria-valuenow')) > t1, N + 'bàn phím: mũi tên tua được');
+      await p.click('[data-tv-fast]'); await p.waitForTimeout(150); const b4 = await at(); await drag(0.1, 0.9); ok((await p.$$('.tv-mark:not(:disabled)')).length === 0 && Math.abs((await at()).t - b4.t) < 6, N + 'bỏ tích: không tua, không nhảy được', [b4, await at()]);
+      await p.click('[data-tv-fast]'); await enter(false); ok(!(await p.$('[data-tv-fast]')) && await p.isHidden('.tv-knob') && (await p.$$('.tv-mark:disabled')).length === 7, N + 'bài thật (không bật): không có ô tích, không tua được');
+    } catch (x) { ok(false, N + 'dừng giữa chừng: ' + (x.message + ' ' + x.stack).replace(/\s+/g, ' ').slice(0, 700)); }
+    ok(!errs.length, N + 'không lỗi JS', errs[0]); await c.close();
+  };
+
   const admin = async () => {
     const [p, errs, c] = await open(1500, 950, true), N = 'admin ';
     const Q = async (si) => { await p.waitForTimeout(600); return p.evaluate(() => { const d = JSON.parse(localStorage.getItem('itts-admin-draft')); return (d.data || d).COURSE_SESSIONS['toeic-450'][0].parts[0].pages[0]; }); };
@@ -130,6 +157,6 @@ const LK = 'https://youtu.be/dQw4w9WgXcQ', FIX = '\n;' + require('fs').readFileS
     } catch (x) { ok(false, N + 'dừng giữa chừng: ' + (x.message + ' ' + x.stack).replace(/\s+/g, ' ').slice(0, 900)); }
     ok(!errs.length, N + 'không lỗi JS', errs[0]); await c.close();
   };
-  await Promise.all([student(1280, 800), student(390, 844), demo(1280, 800), demo(390, 844), admin()]); await b.close();
+  await Promise.all([student(1280, 800), student(390, 844), demo(1280, 800), demo(390, 844), fastT(1280, 860), fastT(390, 844), admin()]); await b.close();
   console.log(fail ? fail + ' failed' : 'all passed'); process.exit(fail ? 1 : 0);
 })();
