@@ -285,4 +285,6 @@ body.st-rzing{cursor:col-resize;user-select:none}body.st-rzing iframe{pointer-ev
 .st-tvm{font-size:13px;color:var(--bad,#c33);margin:8px 0 0}
 .st-tvp footer{display:flex;gap:6px;margin-top:8px;justify-content:center;flex-wrap:wrap}
 @media (max-width:560px){.st-tvp{right:12px;bottom:12px}.st-tvgo{grid-template-columns:1fr;gap:4px}.st-tvp footer .st-btn{padding:0 9px}}
+/* Điền nhãn trên hình: bấm vào hình để đánh số (qt-them.js) */
+.st-qxmap{max-width:520px;cursor:crosshair}
 .st-hw,.st-fields>.st-row-add.wide,.st-fields>.st-hint.wide{flex:0 0 100%}.st-hw{box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;border-radius:12px;background:var(--soft2)}.st-hw .wide{grid-column:1/-1}.st-hw>.st-btn{justify-self:start}@media (max-width:640px){.st-hw{grid-template-columns:1fr}}
