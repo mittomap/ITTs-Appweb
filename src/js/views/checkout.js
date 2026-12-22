@@ -266,7 +266,7 @@
     };
 
     const field = (k, label, attrs, hint) => `<div class="field${errs[k] ? ' er-bad' : ''}"><label for="co-${k}">${label}</label><input id="co-${k}" data-buyer="${k}" value="${esc(S.buyer[k] || '')}" ${attrs || ''}>${errs[k] ? `<small class="er-err">${esc(errs[k])}</small>` : hint ? `<small class="muted">${hint}</small>` : ''}</div>`;
-    const codeBox = (O) => `<section class="co-code"><label for="co-promo">Mã giới thiệu</label><div class="row" style="gap:8px;flex-wrap:nowrap"><input id="co-promo" data-co="promoIn" value="${esc(promoIn)}" placeholder="Nhập mã nếu có" autocomplete="off" autocapitalize="characters" maxlength="30"><button class="btn btn-sm b-o" data-promo>${O.promo ? 'Đổi mã' : 'Áp dụng'}</button></div>${promoMsg ? `<small class="${O.promo ? 'co-ok' : 'er-err'}">${esc(promoMsg)}</small>` : ''}${O.promo ? '<button class="btn b-link" data-promo-x>Bỏ mã</button>' : ''}</section>`;
+    const codeBox = (O) => `<section class="co-code"><label for="co-promo">${esc((A.UI_TEXT || {}).coCode || 'Mã giới thiệu hoặc mã kích hoạt')}</label><div class="row" style="gap:8px;flex-wrap:nowrap"><input id="co-promo" data-co="promoIn" value="${esc(promoIn)}" placeholder="Nhập mã nếu có" autocomplete="off" autocapitalize="characters" maxlength="30"><button class="btn btn-sm b-o" data-promo>${O.promo ? 'Đổi mã' : 'Áp dụng'}</button></div>${promoMsg ? `<small class="${O.promo ? 'co-ok' : 'er-err'}">${esc(promoMsg)}</small>` : ''}${O.promo ? '<button class="btn b-link" data-promo-x>Bỏ mã</button>' : ''}</section>`;
     const stepBuyer = (O) => `<section class="stack co-sec"><div><h2 style="font-size:18px">Người mua</h2>${S.editBuyer ? '<p class="muted" style="font-size:14px">Dùng để gửi biên nhận và liên hệ khi cần hỗ trợ.</p>' : ''}</div>
         ${S.editBuyer ? `<div class="form">${field('name', 'Họ và tên', 'autocomplete="name" maxlength="60"')}${field('phone', 'Số điện thoại', 'type="tel" inputmode="tel" maxlength="11" autocomplete="tel"')}${field('email', 'Email nhận biên nhận', 'type="email" autocomplete="email" maxlength="80"')}</div>
           <p class="er-priv">${icon.user(13)} Sửa ở đây là sửa luôn thông tin tài khoản (Hồ sơ).</p>`
@@ -392,6 +392,7 @@
         }
         if (b.dataset.qty) { S.qty = Math.max(1, Math.min(20, (S.qty || 1) + +b.dataset.qty)); S.mentor = 'mt1'; keep(); return true; }
         if (b.hasAttribute('data-promo')) {
+          if (A.afi && A.afi.isCode(promoIn)) { A.afi.putGo(promoIn); location.hash = A.url.afi(promoIn); return; } /* mã kích hoạt: sang trang mở khóa */
           const p = A.findPromo(promoIn);
           if (!p) { promoMsg = 'Nhập mã giới thiệu'; return true; }
           if (p.err) { promoMsg = p.err; S.promo = ''; } else { S.promo = p.code; promoIn = p.code; const O = A.orderCalc(S); promoMsg = O.total === 0 ? 'Đã áp dụng: đơn còn 0đ, không cần thanh toán, bấm Xác nhận là xong' : 'Đã áp dụng mã, giảm ' + A.money(O.promoOff); }
@@ -458,7 +459,7 @@
     /* Chia trang theo đơn (đơn nhiều mục là một nhóm dòng gộp ô ngày mua), không cắt đôi một đơn */
     const G = []; rows.forEach((r) => { if (r.span || !r.id || !G.length) G.push([r]); else G[G.length - 1].push(r); });
     const PO = A.pager('orders', G, { rangeT: (A.UI_TEXT || {}).pgRangeOrders || 'Đơn {a}–{b} trong {n}' }), shownRows = PO.rows.flat();
-    return `<section class="card pad stack" id="lich-su-mua"><div class="row"><h2 style="font-size:18px">Lịch sử mua</h2><a class="btn btn-sm b-o" href="${A.url.courses()}">Mua khóa học</a></div>
+    return `<section class="card pad stack" id="lich-su-mua"><div class="row"><h2 style="font-size:18px">Lịch sử mua</h2><span class="row" style="gap:8px">${A.afi && A.afi.cfg().on !== false ? `<a class="btn btn-sm b-o" href="${A.url.afi()}">${esc(A.afi.tx('profLink'))}</a>` : ''}<a class="btn btn-sm b-o" href="${A.url.courses()}">Mua khóa học</a></span></div>
       ${rows.length ? `<div class="table-wrap" data-pgl="orders"><table class="format co-hist"><thead><tr><th>Ngày mua</th><th>Sản phẩm</th><th>Gói</th><th>Đã trả</th><th>Mã giới thiệu</th><th>Hạn dùng</th><th>Trạng thái</th></tr></thead><tbody>${shownRows.map((r) => `<tr>
         ${r.span || !r.id ? `<td${r.span > 1 ? ` rowspan="${r.span}" class="co-ord"` : ''}>${A.fmtDate(r.at)}${r.id ? `<br><a href="${A.url.order(r.id)}" class="co-oid">Đơn ${esc(r.id)}</a>${r.n > 1 ? `<br><small class="muted">${r.n} mục · ${A.money(r.total)}</small>` : ''}` : ''}</td>` : ''}<td><b>${esc(r.what)}</b></td><td data-l="Gói">${esc(r.pkg)}</td><td data-l="Đã trả">${A.money(r.paid)}</td>${r.span || !r.id ? `<td data-l="Mã giới thiệu"${r.span > 1 ? ` rowspan="${r.span}"` : ''} class="${r.span > 1 ? 'co-ord' : ''}${r.code ? '' : ' co-none'}">${r.code ? esc(r.code) : '–'}</td>` : ''}<td data-l="Hạn dùng">${r.end ? A.fmtDate(r.end) : 'Không giới hạn'}</td>
         <td data-l="Trạng thái"><span class="tag ${r.st[0]}">${r.st[1]}</span>${r.sample ? '<br><small class="muted">Tài khoản mẫu</small>' : ''}</td></tr>`).join('')}</tbody></table></div>${PO.html}` : `<p class="muted">Bạn chưa mua gói nào.</p>`}</section>`;

@@ -73,12 +73,17 @@
       if (!who) moveGuest(a.id);
       go(a.id); return '';
     },
-    signup(f) {
+    /* Soát ô nhập khi tạo tài khoản, '' là đúng (hộp đăng nhập gọi trước khi hỏi máy chủ mã kích hoạt) */
+    signupErr(f) {
       const name = String(f.name || '').trim(), phone = digits(f.phone), pw = String(f.pass || '');
       if (name.length < 2) return 'Nhập họ tên của bạn.';
       if (!/^0\d{9}$/.test(phone)) return 'Số điện thoại cần 10 số, bắt đầu bằng 0.';
       if (pw.length < 5) return 'Mật khẩu có ít nhất 5 ký tự.';
-      const L2 = accounts(); if (L2.some((x) => x.phone === phone)) return 'Số này đã có tài khoản. Bấm Đăng nhập.';
+      return accounts().some((x) => x.phone === phone) ? 'Số này đã có tài khoản. Bấm Đăng nhập.' : '';
+    },
+    signup(f) {
+      const bad = this.signupErr(f); if (bad) return bad;
+      const name = String(f.name || '').trim(), phone = digits(f.phone), pw = String(f.pass || ''), L2 = accounts();
       const id = Date.now().toString(36);
       L2.push({ id, name, phone, pw: hash(pw), at: Date.now() }); ls(AK, JSON.stringify(L2));
       if (!who) moveGuest(id);

@@ -3524,6 +3524,9 @@ button.afi-prog{cursor:pointer}
 .afi-new li>span{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
 .afi-new small{font-size:13px;color:var(--mute)}
 .afi-new .btn{flex:none}
+.afi-fr{margin-bottom:10px}
+.afi-code{letter-spacing:.04em;white-space:nowrap}
+.afi-new .afi-code{font-size:17px;user-select:all}
 /* ---------- Video tương tác (TOEIC, src/js/views/tvideo.js), tiền tố tv- ----------
    Khung cao cố định để trang không nhảy. Câu hỏi trượt lên ở vùng dưới, video thu nhỏ lại; không phủ gì lên trình phát YouTube đang mở. */
 .quiz:has(.tv){overflow:clip} /* để hàng nút của câu hỏi dính được ở đáy màn hình */

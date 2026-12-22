@@ -1031,9 +1031,10 @@ Anh: "vẫn phải hiện đủ khoá, mà đổi trạng thái thành đã sở
 Anh giao: trưởng câu lạc bộ được cấp khóa học cho thành viên trong số suất tối đa; quản trị toàn quyền mức giảm, khóa, thời hạn; đặt trên app, link `/thanh-vien-dac-biet` đổi được. Luật, file, cách đổi đường dẫn: `docs/luong/afi.md`.
 
 - Số suất giữ ở máy chủ (`afi.gs`), không ở trình duyệt, để trưởng nhóm không tự nới trần. Dùng chung máy chủ, mật khẩu với Hỏi Mentor.
+- **Đổi cách cấp (22/12/2026, anh: "cấp suất nên gọn, đưa mã, rồi người ta tự tạo tài khoản với mã là tự vào"):** trưởng nhóm chỉ chọn số lượng rồi lấy mã; hộp Tạo tài khoản có ô mã, tạo xong khóa tự mở; ô mã ở trang thanh toán và Hồ sơ cũng nhận mã này. Bỏ nhập tên, số điện thoại, bỏ luật một số một suất. Góp ý đã sửa: rớt mạng bấm lại bị trừ suất hai lần, tài khoản mẫu nuốt mã, gõ nhầm số bị kẹt, thêm đánh dấu mã chưa gửi (chuyên gia phân phối mã); lỗi mã nằm xa ô, hứa "khóa tự mở" với mã giảm một phần (người duyệt giao diện).
 - Điều khoản chốt lúc cấp; thu hồi, quá hạn thì trả suất; đã kích hoạt thì chỉ quản trị thu hồi được.
 - Trang thanh toán: vào từ suất tài trợ thì chỉ hiện mức tài trợ, gói khác nằm trong "Xem gói khác".
-- Góp ý đã sửa trước khi đưa lên. Người duyệt giao diện: danh sách trưởng nhóm vỡ cột trên điện thoại, bảng admin phải cuộn ngang, "Dùng trước" dễ hiểu nhầm là hạn học, chép cả khối lời nhắn dễ lộ mã người khác. Chuyên gia vận hành đối tác: suất tự chọn khóa bị ghi như được tặng hết, thiếu nút thu hồi cả loạt, CSV thiếu cột đối soát, link mở trong Zalo. Kỹ sư bảo mật: chờ Sheet ghi xong rồi mới nhả khóa, mật khẩu sai không giữ khóa chung với Mentor, Sheet hết dòng, máy cũ thoát thu hồi, báo thanh toán mất mạng thì gửi lại.
+- Góp ý đã sửa trước khi đưa lên. Người duyệt giao diện: danh sách trưởng nhóm vỡ cột trên điện thoại, bảng admin phải cuộn ngang, "Dùng trước" dễ hiểu nhầm là hạn học, chép cả khối lời nhắn dễ lộ mã người khác (cách cấp cũ). Chuyên gia vận hành đối tác: suất tự chọn khóa bị ghi như được tặng hết, thiếu nút thu hồi cả loạt, CSV thiếu cột đối soát, link mở trong Zalo. Kỹ sư bảo mật: chờ Sheet ghi xong rồi mới nhả khóa, mật khẩu sai không giữ khóa chung với Mentor, Sheet hết dòng, máy cũ thoát thu hồi, báo thanh toán mất mạng thì gửi lại.
 
 ## TOEIC: học bằng video tương tác, 4 đầu ra (22/12/2026)
 
