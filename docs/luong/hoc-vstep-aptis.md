@@ -29,6 +29,7 @@ Buổi học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTE
 | `qt.js` | Dạng bài tập (question templates), dùng tiền tố class `qt-` |
 | `rich.js` | Bài giảng dạng chữ (`A.rich`: tiêu đề, gạch đầu dòng, bảng) cho trang `passage` có `plain` |
 | `qt-them.js` | 8 dạng thêm theo OLMS (`tn, lm, tb, lb, seq, mw, pic, rd`), cắm vào `qt.js` qua `A.qt.ext`, class `qx-`; soạn ở `src/admin/qt-them.js`; kiểm `scripts/qt-them-test.js`. Thêm dạng mới thì thêm vào file này |
+| `data/mock-aptis-2.js`, loại phần `qt` trong `views/mock-a2.js` | Đề APTIS B1 số 2 và dạng câu khác trong Thi thử. Chấm từng phần: docs/02 mục 5d, hàm `A.qt.points`, `A.resPts`, `A.setPts`; kiểm `scripts/cham-diem-test.js` |
 | `rl.js` | Bài Đọc / Nghe dùng chung (đoạn liên quan, thanh số câu, đánh dấu) |
 | `pace.js`, `timing.js`, `examclock.js` | Đo nhịp học, nhận xét thời gian, đồng hồ thi chống gian lận |
 | `sessionsload.js` | Tải sau `dist/bai-<V>.js` |
@@ -50,5 +51,5 @@ Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`)
 ## Docs và test
 
 - docs/02 mục 1 đến 13 (`grep -n '^### '`), "Làm lại cả phần" và "Dãy số hoạt động"; docs/06 (nội dung mẫu các khóa); docs/05 + skill `itts-import-noi-dung` (nhập Word, Excel, PDF); docs/10 mục 26, 27, 32.
-- `node scripts/check-sessions.js` (sửa nội dung buổi), `rl-test.js` (Đọc, Nghe), `pace-test.js` (nhịp học), `filter-jump-test.js` (hàng lọc), `para-coverage.js` (thêm câu Đọc).
+- `node scripts/check-sessions.js` (sửa nội dung buổi), `rl-test.js` (Đọc, Nghe), `pace-test.js` (nhịp học), `muc-tieu-test.js` (mục tiêu, nhóm đề theo đầu ra `A.testGroups`, chặng đang học `A.stageOf`), `filter-jump-test.js` (hàng lọc), `para-coverage.js` (thêm câu Đọc).
 - Soạn nội dung trong admin: `luong/quan-tri.md`.

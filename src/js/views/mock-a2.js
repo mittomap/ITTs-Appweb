@@ -57,9 +57,9 @@
     const stop = () => { if (run) run(); run = null; if (tick) clearInterval(tick); tick = null; A.tts.stop(); playing = null; if (spk && spk.t) clearInterval(spk.t); spk = null; A.qt.stop(); };
     const plays = (SX.find((s) => s.k === 'listening') || {}).plays || 2;
     const correct = (q, v) => q.kind === 'qt' ? !!v && A.qt.grade(q.Q, v) : v == null || v === '' ? false : q.kind === 'fl' ? okFill(v, q.ans) : v === q.a;
-    /* Một câu chiếm w số thứ tự (dạng nhiều ý); got = số ý đúng, did = số ý đã trả lời */
+    /* Một câu chiếm w số thứ tự (dạng nhiều ý); got = số ý đúng (thi thử luôn chấm theo ý như đề thật, không theo công tắc Chấm từng phần), did = số ý đã trả lời */
     const w = (q) => q.w || 1, sum = (Q, f) => Q.reduce((t, q) => t + f(q), 0), tot = (si) => sum(SX[si].qs, w);
-    const got = (q, v) => (q.kind === 'qt' && A.qt.partOn() ? A.qt.raw(q.Q, v || null).r : correct(q, v) ? w(q) : 0);
+    const got = (q, v) => (q.kind === 'qt' ? A.qt.raw(q.Q, v || null).r : correct(q, v) ? w(q) : 0);
     const did = (q, v) => (q.kind === 'qt' ? A.qt.filled(q.Q, v) : v != null && v !== '' ? 1 : 0);
     const no = (q) => (q.m > q.n ? q.n + '–' + q.m : q.n);
     const score = (si) => sum(SX[si].qs, (q) => got(q, D.ans[si][q.n]));
@@ -142,7 +142,7 @@
     function section(si, done) {
       const S = SX[si], t = Math.min(D.tab || 0, S.parts.length - 1);
       const tabs = `<div class="mk-tabs">${S.parts.map((P, i) => { const r = P.items.length ? ` (${P.items[0].n}–${P.items[P.items.length - 1].m || P.items[P.items.length - 1].n})` : ''; return `<button data-tab="${i}" aria-pressed="${t === i}">${esc(P.title)}${r}</button>`; }).join('')}</div>`;
-      const nav = S.qs.length ? A.rl.nav(S.qs.map((q) => { const v = D.ans[si][q.n], has = did(q, v) >= w(q), g = done ? got(q, v) : 0; return { n: no(q), w: w(q), attr: `data-go="${q.part}" data-gon="${q.n}" id="nq${q.n}"`, ans: has, fl: !done && D.fl[si + ':' + q.n], cur: q.part === t, res: done ? (g === w(q) ? 'good' : g ? 'some' : did(q, v) ? 'bad' : 'skip') : null }; }), { hint: done ? 'Bấm số câu để xem lại lời giải.' : 'Bấm số câu để nhảy tới câu đó.' }) : '';
+      const nav = S.qs.length ? A.rl.nav(S.qs.map((q) => { const v = D.ans[si][q.n], has = did(q, v) >= w(q), g = done ? got(q, v) : 0; return { n: no(q), w: w(q), did: did(q, v), got: g, attr: `data-go="${q.part}" data-gon="${q.n}" id="nq${q.n}"`, ans: has, fl: !done && D.fl[si + ':' + q.n], cur: q.part === t, res: done ? (g === w(q) ? 'good' : g ? 'some' : did(q, v) ? 'bad' : 'skip') : null }; }), { hint: done ? 'Bấm số câu để xem lại lời giải.' : 'Bấm số câu để nhảy tới câu đó.' }) : '';
       const n = sum(S.qs, (q) => did(q, D.ans[si][q.n]));
       const foot = done ? '' : `<div class="mk-foot"><span class="muted">${S.qs.length ? `Đã làm ${n}/${tot(si)} câu` : S.k === 'speaking' ? 'Phần Nói tự luyện theo đồng hồ, câu mẫu hiện sau khi nộp' : 'Phần Viết tự chấm theo tiêu chí và bài mẫu'}</span>${t < S.parts.length - 1 ? `<button class="btn b-o" data-act="nexttab">${esc(S.parts[t + 1].title)} ›</button>` : ''}<button class="btn b-r" data-act="submitsec">${sure ? 'Bấm lần nữa để nộp phần ' + NAMES[S.k] : 'Nộp bài ' + NAMES[S.k]}</button></div>`;
       return `<div class="stack a2-sec" ${A.rl.wrap(KEY2(si))}>${tabs}${nav}${part(si, S.parts[t], done)}${foot}</div>`;

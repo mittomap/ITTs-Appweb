@@ -26,11 +26,10 @@
         const going = (t) => (t.skill === 'mixed' && A.mixState(t).on ? 0 : 1); /* đề Tổng hợp đang làm dở lên đầu nhóm */
         const list = inEx.filter((t) => filter === 'all' || t.skill === filter).sort((a, b) => going(a) - going(b));
         const best = (id) => store.get().tests.filter((x) => x.id === id && x.score10 != null).reduce((m, x) => Math.max(m, x.score10), -1);
-        /* Nhóm theo khóa, theo thứ tự khóa trong lộ trình; khóa đang học lên đầu */
-        const MY = A.myCourse(), cids = A.COURSES.map((c) => c.id).filter((id) => list.some((t) => A.courseOfT(t) === id)).sort((x, y) => (x === (MY || A.MAIN_COURSE) ? -1 : y === (MY || A.MAIN_COURSE) ? 1 : 0) || (A.findCourse(y).owned ? 1 : 0) - (A.findCourse(x).owned ? 1 : 0));
-        const rest = list.filter((t) => !cids.includes(A.courseOfT(t)));
+        /* Nhóm theo đầu ra, mục tiêu của học viên lên đầu (A.testGroups, pages.js) */
+        const GRP = A.testGroups(list, ex);
         const card = (t) => { const m = A.skMeta(t.skill), b = best(t.id), lk = !A.guestCan('p', t.id) && !A.testDone('p', t.id), mx = t.skill === 'mixed' ? A.mixState(t) : null; return `<article class="test-card${lk ? ' g-locked' : ''}"${lk ? A.guestLockAttr('more', ex) : ''}><div class="row" style="align-items:flex-start"><span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](20)}</span><span class="tag t-gray">${icon.clock(13)} ${mx ? esc(A.uiTx('mixAbout', { phut: t.mins })) : t.mins + ' phút'}</span></div><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p><div class="meta"><span class="tag t-gray">${m.name}</span>${A.diffTag(t.level)}</div>${lk ? A.guestLockLine(0, ex) : `<div class="tc-best">${mx && mx.on ? `<span class="tag t-amb">${esc(A.uiTx('mixGoing', { n: mx.n, tong: mx.tot }))}</span>` : b >= 0 ? `<span class="tag t-grn">Cao nhất ${b.toFixed(1)}</span>` : '<span class="tag t-gray">Chưa làm</span>'}</div><div class="tc-acts">${`<button class="btn btn-sm ${mx && mx.on ? 'b-r' : 'b-o'}" data-start="${t.id}">${mx && mx.on ? esc(A.uiTx('mixGo')) : 'Bắt đầu'}</button>${mx ? `<span class="muted mx-n">${esc(A.uiTx('mixParts', { n: mx.tot }))}</span>` : A.auth && A.auth.guest ? '' : `<label class="tc-timer" data-tour-at="timer" title="Tích để tính giờ ${t.mins} phút, nộp bài mới xem đáp án"><input type="checkbox" data-timer="${t.id}" ${tOn(t.id) ? 'checked' : ''}><span>Bộ đếm</span></label>`}`}</div>`}</article>`; };
-        /* Xem Tất cả: mỗi khóa hiện vài đề đầu (điện thoại 3, máy tính 6), bấm Xem đủ để mở hết, giống danh sách buổi ở trang khóa học */
+        /* Xem Tất cả: mỗi đầu ra hiện vài đề đầu (điện thoại 3, máy tính 6), bấm Xem đủ để mở hết, giống danh sách buổi ở trang khóa học */
         const cap = matchMedia('(max-width: 700px)').matches ? 3 : 6;
         const group = (title, sub, L, gid) => { const gt = A.guestTrim(L, (t) => A.guestCan('p', t.id) || A.testDone('p', t.id)), G = gt.show !== L, all = G || filter !== 'all' || openG.has(gid) || L.length <= cap + 1, S = G ? gt.show : all ? L : L.slice(0, cap); /* chưa có khóa còn hạn của kỳ thi (khách, chưa mua, hết hạn): mục mở + 2 mục khóa + dòng +N (login.js) */
           return `<section class="stack" style="--n:${Math.max(1, Math.min(L.length, 3))}"><div class="sec-h"><h2>${esc(title)}</h2><span class="muted" style="font-size:14px">${sub}${L.length} đề</span></div>${S.length ? `<div class="grid g-auto">${S.map(card).join('')}</div>` : ''}${G ? A.guestMore(gt.more, '', '', ex, !S.length) : ''}${!G && filter === 'all' && L.length > cap + 1 ? `<button class="btn b-o btn-sm" data-allg="${esc(gid)}" style="align-self:center">${esc(all ? (A.UI_TEXT || {}).practiceLess || 'Thu gọn' : ((A.UI_TEXT || {}).practiceMore || 'Xem đủ {n} đề').replace('{n}', L.length))}</button>` : ''}</section>`; };
@@ -45,7 +44,7 @@
         ${topOn ? A.practiceTop(ex) : A.mhwCard ? A.mhwCard() : ''}
         <div class="pr-filters">${exams.length > 1 ? `<div class="filters" role="group" aria-label="Chọn kỳ thi" data-nosnap>${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e} <small>${A.PRACTICE.filter((t) => A.examOf(t) === e).length}</small></button>`).join('')}</div>` : ''}
         <div class="row c-tabs" id="pr-filter" data-nosnap><div class="filters pr-sk" role="group" aria-label="Lọc theo kỹ năng">${[['all', 'Tất cả']].concat(sks.map((k) => [k, A.skMeta(k).name])).map((f) => `<button data-filter="${f[0]}"${f[0] === 'mixed' ? ' data-tour-at="mix"' : ''} aria-pressed="${filter === f[0]}">${f[0] !== 'all' ? icon[A.skMeta(f[0]).icon](15) : ''}${f[1]} <small>${inEx.filter((t) => f[0] === 'all' || t.skill === f[0]).length}</small></button>`).join('')}</div>${A.wbook && !(A.auth && A.auth.guest) ? (A.wbook.exam('p', ex), `<a class="btn btn-sm b-o ws-link" href="${A.url.practiceWrong()}">${icon.redo(15)} Sổ câu sai${A.wbook.count('p', '', ex) ? ` <i>${A.wbook.count('p', '', ex)}</i>` : ''}</a>`) : ''}</div></div>${A.guestTryNote ? A.guestTryNote() : ''}
-        <div class="grp-flow">${cids.map((id) => group(A.courseName(A.findCourse(id)), id === MY ? A.uiTx('grpMine') + ' · ' : '', list.filter((t) => A.courseOfT(t) === id), id)).join('')}${rest.length ? group('Dùng chung', '', rest, '_') : ''}</div>
+        <div class="grp-flow">${GRP.map((g) => group(g.title, g.sub, g.list, g.id)).join('')}</div>
         ${!list.length ? `<div class="card empty">${cam('think', 72)}<p>Chưa có đề ${esc(ex)} cho kỹ năng này.</p></div>` : ''}`;
       },
       onClick(b) { if (b.dataset.allg) { const g = b.dataset.allg; if (openG.has(g)) openG.delete(g); else openG.add(g); return true; } if (b.dataset.ex) { ex = b.dataset.ex; return true; } if (b.dataset.filter) { filter = b.dataset.filter; return true; } if (b.dataset.start) { const T0 = A.PRACTICE.find((x) => x.id === b.dataset.start); if (T0 && T0.skill === 'mixed') keep = { filter, ex }; location.hash = A.url.exam(b.dataset.start, !tOn(b.dataset.start)); } },
@@ -112,10 +111,10 @@
     }
     function result() {
       if (!done || !T.qs) return '';
-      const { r: right, n: total, u } = pts(), s10 = Math.round(right / (total || 1) * 20) / 2;
+      const { r: right, n: total, u } = pts(), skip = T.qs.reduce((t, q, i) => t + (u === 'ý' && isT(q) ? A.qt.raw(q, null).n - A.qt.filled(q, picks[i]) : ans(q, i) ? 0 : 1), 0), s10 = Math.round(right / (total || 1) * 20) / 2;
       const g = {}; T.qs.forEach((q, i) => { if (!ok(q, i)) { const t = A.qtype(T, q); g[t] = (g[t] || 0) + 1; } }); const wk = Object.keys(g).sort((x, y) => g[y] - g[x])[0];
-      if (host) return host.result({ right, total, u, say: A.rl.say({ right, total, u, skip: T.qs.filter((q, i) => !ans(q, i)).length }) });
-      const say = A.rl.say({ right, total, u, skip: T.qs.filter((q, i) => !ans(q, i)).length, weak: v35 && wk && g[wk] > 1 && A.QTYPES[wk] ? A.QTYPES[wk].name : '' });
+      if (host) return host.result({ right, total, u, say: A.rl.say({ right, total, u, skip }) });
+      const say = A.rl.say({ right, total, u, skip, weak: v35 && wk && g[wk] > 1 && A.QTYPES[wk] ? A.QTYPES[wk].name : '' });
       return A.clk.note(A.clk.sum([clk])) + `<section class="card pad score rl-score"><div><div class="eyebrow">Kết quả</div><div class="big">${s10.toFixed(1)}<small style="font-size:20px;color:var(--mute)">/10</small></div><p class="muted">Đúng ${right}/${total} ${u}${v35 ? ` · ${/^Chưa/.test(A.vstepLevel(s10)) ? A.vstepLevel(s10).toLowerCase() : 'ước tính ' + A.vstepLevel(s10)} (đề rút gọn chỉ mang tính tham khảo)` : ' (đề rút gọn, điểm quy về thang 10 chỉ để theo dõi tiến bộ)'}</p>${v35 ? A.typeBreak(T, picks) : ''}${say}</div><div class="chips" style="margin-left:auto">${A.wbook ? A.wbook.link('p', T.id) : ''}<button class="btn b-o" data-act="again">Làm lại</button><a class="btn b-r" href="#/luyen-tap">Đề khác</a></div></section>` + (pm ? '' : A.tm.practice(T, tmr, picks, left));
     }
     function body() {
@@ -137,16 +136,16 @@
       }
       // speaking
       if (stage >= T.stages.length) {
-        return `<div class="exam" style="grid-template-columns:minmax(0,720px);justify-content:center"><div class="card end">${cam('happy', 72)}<h3>Hoàn thành phần Nói!</h3>${T.stages.some((s) => s.sample) ? `<p class="muted">${esc(A.uiTx('spkDone'))}</p><div class="spk-rv">${T.stages.map((s, i) => `<details class="mk-tr"><summary>${i + 1}. ${esc(s.q)}</summary><div class="transcript">${esc(s.sample || '')}</div></details>`).join('')}</div>` : ''}${host ? host.foot() + '</div></div>' : `<div class="chips"><button class="btn b-o" data-act="again">Làm lại</button><a class="btn b-r" href="#/luyen-tap">Đề khác</a></div></div></div>`}`;
+        return `<div class="exam" style="grid-template-columns:minmax(0,720px);justify-content:center"><div class="card end">${cam(host && !said ? 'think' : 'happy', 72)}<h3>${esc(host && !said ? A.uiTx('spkSkip') : 'Hoàn thành phần Nói!')}</h3>${T.stages.some((s) => s.sample) ? `<p class="muted">${esc(A.uiTx('spkDone'))}</p><div class="spk-rv">${T.stages.map((s, i) => `<details class="mk-tr"><summary>${i + 1}. ${esc(s.q)}</summary><div class="transcript">${esc(s.sample || '')}</div></details>`).join('')}</div>` : ''}${host ? host.foot() + '</div></div>' : `<div class="chips"><button class="btn b-o" data-act="again">Làm lại</button><a class="btn b-r" href="#/luyen-tap">Đề khác</a></div></div></div>`}`;
       }
       const s = T.stages[stage], ph = sp ? sp.phase : (s.prep ? 'prep' : 'ready'), tm = sp ? sp.time : (s.prep || s.lim);
       return `<div class="exam" style="grid-template-columns:minmax(0,820px);justify-content:center"><div class="card q-card">
-        <div class="q-head"><span class="tag t-red">${esc(s.part)}</span><span class="muted" style="font-size:14px">Chuẩn bị ${s.prep ? A.fmt(s.prep) : 'không có'} · Nói ${A.fmt(s.lim)}</span></div>
+        <div class="q-head"><span class="tag t-red">${esc(s.part)}</span><span class="muted" style="font-size:14px">${s.prep ? 'Chuẩn bị ' + A.fmt(s.prep) : 'Trả lời ngay'} · Nói ${A.fmt(s.lim)}</span></div>
         <div class="q-stage"><div class="ask"><span class="bub">${icon.chat()}</span><span class="who">${s.mind ? 'Chủ đề' : s.options ? 'Tình huống' : 'Giám khảo hỏi'}</span><div class="say">“${esc(s.q)}”</div>
           ${s.options ? `<div class="options3">${s.options.map((o, i) => `<div><b>${i + 1}.</b> ${esc(o)}</div>`).join('')}</div><p class="muted" style="font-size:14px">Chọn một giải pháp tốt nhất, giải thích vì sao và vì sao không chọn hai cái còn lại.</p>` : ''}
           ${s.mind ? `<div class="mind"><div class="mind-h">Gợi ý triển khai</div>${s.mind.map((x, i) => `<div class="n"><span>${i + 1}</span>${esc(x)}</div>`).join('')}</div>` : ''}</div></div>
         <div class="rec"><button class="btn btn-sm ${ph === 'speak' ? 'b-dark' : 'b-r'}" data-act="spk">${icon.mic()} ${ph === 'prep' && !sp ? 'Bắt đầu chuẩn bị' : ph === 'prep' ? 'Bỏ qua chuẩn bị' : ph === 'speak' ? 'Dừng' : ph === 'end' ? 'Nói lại' : 'Bắt đầu nói'}</button>
-          <span class="hint">${ph === 'prep' && sp ? 'Đang chuẩn bị, ghi nhanh ý chính…' : ph === 'speak' ? 'Đang tính giờ nói…' : ph === 'end' ? 'Hết giờ! Bấm Tiếp để sang câu sau.' : 'Bấm để bắt đầu.'}</span>
+          <span class="hint">${ph === 'prep' && sp ? 'Đang chuẩn bị, ghi nhanh ý chính…' : ph === 'speak' ? 'Đang tính giờ nói…' : ph === 'end' ? (sp.cut ? 'Đã dừng. Bấm Tiếp để sang câu sau.' : 'Hết giờ! Bấm Tiếp để sang câu sau.') : 'Bấm để bắt đầu.'}</span>
           <span class="clock ${tm <= 5 && sp ? 'low' : ''}" id="sclock">${A.fmt(tm)}</span></div>
         ${s.sample ? `<details class="mk-tr"><summary>Xem câu trả lời mẫu</summary><div class="transcript">${esc(s.sample)}</div></details>` : ''}
         <div class="q-foot"><button class="btn b-o" data-act="sprev" ${stage === 0 ? 'disabled' : ''}>‹ Câu trước</button><span class="mid">${stage + 1}/${T.stages.length}</span><button class="btn b-r" data-act="snext">${stage === T.stages.length - 1 ? 'Hoàn thành' : 'Tiếp →'}</button></div></div></div>`;
@@ -170,7 +169,7 @@
     }
     function submit(auto) {
       stop(); done = true; if (host) saveDraft(); else sessionStorage.removeItem(DK);
-      if (T.qs) { const { r: right, n: total, f } = pts(), s10 = Math.round(right / (total || 1) * 20) / 2; if (!pm) T.qs.forEach((q, i) => A.recordQ(T, i, ok(q, i), picks[i])); if (!host) A.weakNudge(); if (host) host.done(); else store.addTest({ id: T.id, title: T.title + (pm ? '' : ' (có bộ đếm)'), skill: T.skill, score10: s10, flags: A.clk.sum([clk]) }); store.addXP(Math.floor(f * A.xpRule('practiceQ') + 1e-6)); }
+      if (T.qs) { const { r: right, n: total, f } = pts(), s10 = Math.round(right / (total || 1) * 20) / 2; T.qs.forEach((q, i) => { if (!pm || (isT(q) && !chk[i] && ans(q, i))) A.recordQ(T, i, ok(q, i), picks[i]); }); /* không bấm giờ: câu trắc nghiệm đã ghi lúc chọn; câu điền gõ rồi mà quên bấm Kiểm tra thì ghi lúc nộp */ if (!host) A.weakNudge(); if (host) host.done(); else store.addTest({ id: T.id, title: T.title + (pm ? '' : ' (có bộ đếm)'), skill: T.skill, score10: s10, flags: A.clk.sum([clk]) }); store.addXP(Math.floor(f * A.xpRule('practiceQ') + 1e-6)); }
       else { if (host) host.done(); else store.addTest({ id: T.id, title: T.title, skill: T.skill, words: A.words(text), flags: A.clk.sum([clk]) }); store.addXP(A.xpRule('practiceSubmit')); }
       if (auto) A.toast('Hết giờ, bài đã được nộp.');
       draw(); window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -190,7 +189,7 @@
       };
       if (!sp) return run(s.prep ? 'prep' : 'speak', s.prep || s.lim);
       if (sp.phase === 'prep') return run('speak', s.lim);
-      if (sp.phase === 'speak') { clearInterval(sp.t); sp = { phase: 'end', time: 0 }; return draw(); }
+      if (sp.phase === 'speak') { clearInterval(sp.t); sp = { phase: 'end', time: sp.time, cut: 1 }; return draw(); }
       run('speak', s.lim);
     }
     return {

@@ -123,7 +123,7 @@
         <button class="l-toggle" data-act="navtoggle" aria-expanded="${navOpen}"><span><span class="k">Buổi ${S.no} › ${esc(curName)}</span><b>Nội dung khóa học</b></span><span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
         <div class="l-panel">
           <div class="h"><div class="l-hd"><b>Khóa ${esc(CNAME)}</b>${A.auth && A.auth.guest ? '' : `<button class="switch" role="switch" data-act="unlockall" aria-checked="${!!store.get().unlockAll}" title="Mở khóa toàn bộ các buổi và phần"><span class="sw-l">Mở khóa toàn bộ</span><span class="sw" aria-hidden="true"><i></i></span></button>`}</div><small>${A.auth && A.auth.guest ? esc(A.uiTx ? A.uiTx('guestLessonSub') || 'Học thử Buổi 1, chưa cần tài khoản' : '') : `${SS.length + UP.length} buổi · ${SS.length} buổi đang mở`}</small>
-            <div class="legend" style="margin-top:10px"><span><i style="background:var(--red)"></i>Đang làm</span><span><i style="background:var(--grn)"></i>Đúng</span><span><i style="background:#F4A6AC"></i>Sai</span><span><i style="background:var(--soft);border:1px solid var(--line2)"></i>Chưa làm</span></div></div>
+            <div class="legend" style="margin-top:10px"><span><i style="background:var(--red)"></i>Đang làm</span><span><i style="background:var(--grn)"></i>Đúng</span>${A.rule('partial') !== false ? '<span><i style="background:#F5C26B"></i>Đúng một phần</span>' : ''}<span><i style="background:#F4A6AC"></i>Sai</span><span><i style="background:var(--soft);border:1px solid var(--line2)"></i>Chưa làm</span></div></div>
           ${sesHtml}${up}
           <p class="l-rule">${icon.lock(13)} ${store.get().unlockAll ? 'Đang mở khóa toàn bộ. Tắt nút gạt để học theo thứ tự (cần đạt ' + A.passPct() + '%).' : 'Gợi ý: học lần lượt, đúng từ ' + A.passPct() + '% rồi sang phần/buổi sau. Muốn học trước thì bấm vào phần hay buổi đó để mở.'}</p>
         </div>
@@ -279,7 +279,7 @@
       }
       if (G.pt) {
         /* Đúng một phần: nền vàng nhạt, không gọi là sai. Mất tim thì nói rõ vì sao */
-        const [r, n] = G.pt, W = (k, d) => esc(UT(k, d).replace(/\{dung\}/g, r).replace(/\{tong\}/g, n).replace(/\{con\}/g, n - r).replace(/\{moc\}/g, A.rule('partialKeep') || 75));
+        const [r, n] = G.pt, W = (k, d) => esc(UT(k, d).replace(/\{dung\}/g, r).replace(/\{tong\}/g, n).replace(/\{con\}/g, n - r).replace(/\{moc\}/g, A.rule('partialKeep')));
         const fix = pp ? (XT(q).k ? UT('qxFix', 'Đáp án đúng ghi ngay cạnh chỗ sai.') : UT('ptEach', 'Xem lời giải từng câu ở trên.')) : '';
         return `<div class="fb-bar some"><div class="m">${cam('think')}<div><strong>${W('ptTitle', 'Đúng {dung}/{tong} ý')}${G.gain ? `<span class="xp-pill" style="background:var(--grn)">+${G.gain} XP</span>` : ''}${G.lost ? '<span class="xp-pill" style="background:#E03131">−1 tim</span>' : ''}</strong><p>${W(G.lost ? 'ptLost' : 'ptKeep', G.lost ? 'Dưới {moc}% số ý nên mất 1 tim. Xem lại {con} ý còn lại nhé.' : 'Xem lại {con} ý còn lại nhé.')} ${pp ? esc(fix) : q.kind === 'match' ? '' : `Đáp án đúng: <b>${esc(answerText(q))}</b>.`}${q.ex ? ' ' + esc(q.ex) : ''}</p></div></div><button class="btn b-r" data-act="next">Tiếp tục</button></div>`;
       }
@@ -381,14 +381,13 @@
       const soft = ['cards', 'speak', 'write'].includes(q.kind) || (QT(q.kind) && A.qt.soft(q, QX())) || readOnly(q);
       const pt = !right && !soft && pts && pts.n > 1 && pts.r > 0 && A.rule('partial') !== false ? [pts.r, pts.n] : null;
       ps.pt = ps.pt || {};
-      if (right) delete ps.pt[ps.qi];
-      else if (pt) { const o = ps.pt[ps.qi]; if (!o || o[0] / o[1] < pt[0] / pt[1]) ps.pt[ps.qi] = pt; } /* làm lại kém hơn thì giữ lần được nhiều ý hơn */
+      if (pt) ps.pt[ps.qi] = pt; else delete ps.pt[ps.qi]; /* theo lần làm mới nhất, cùng cách với ps.res */
       ps.res[ps.qi] = right; G.checked = true; G.res = right; G.pt = pt;
       if (A.mistakes && !soft) A.mistakes.record(sid, L.part, ps.qi, q, right, G, some, pt);
       if (!soft) { ps.streak = right ? ps.streak + 1 : 0; ps.best = Math.max(ps.best, ps.streak); }
-      G.gain = right ? (gain != null ? gain : A.xpRule('right') + (ps.streak >= 3 ? A.xpRule('combo') : 0)) : pt && first ? (gain != null ? Math.max(0, gain - 5) : Math.floor(A.xpRule('right') * pt[0] / pt[1])) : 0; /* điểm lẻ chỉ tính lần làm đầu, khỏi cày điểm */
+      G.lost = !right && !(pt && pt[0] / pt[1] * 100 >= A.rule('partialKeep') - 1e-6);
+      G.gain = right ? (gain != null ? gain : A.xpRule('right') + (ps.streak >= 3 ? A.xpRule('combo') : 0)) : pt && first && !G.lost ? Math.floor((gain != null ? gain : A.xpRule('right')) * pt[0] / pt[1]) : 0; /* đúng một phần: XP theo phần, chỉ lần làm đầu và khi đạt mốc giữ tim (không vừa thưởng vừa trừ tim) */
       ps.xp += G.gain; store.addXP(G.gain);
-      G.lost = !right && !(pt && pt[0] / pt[1] * 100 >= (A.rule('partialKeep') || 75) - 1e-6);
       if (G.lost) ps.hearts = Math.max(0, ps.hearts - 1);
       G.pop = right && !soft; store.save();
       /* Cho bé ở góc phải phản ứng với tình huống đặc biệt */

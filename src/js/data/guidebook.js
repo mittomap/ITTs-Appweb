@@ -102,10 +102,10 @@
         ], 'Kết quả tính theo lần trả lời đầu. Câu trong đoạn giảng lại chỉ để luyện thêm. Xem lại video để ôn thì kết quả cũ vẫn giữ.', '#/khoa-hoc/toeic-450/buoi-1/phan-2'),
       P(H, 'Khóa học và buổi học', 'hoc-mot-buoi', 'Học một buổi: từng phần, từng hoạt động',
         'Buổi VSTEP, APTIS chia thành nhiều phần ngắn: ôn buổi trước, từ vựng, ngữ pháp, đọc, nghe, nói, viết, luyện dạng đề, bài về nhà; buổi TOEIC gồm video tương tác và bài luyện. Mỗi trang đúng một hoạt động, làm xong bấm Tiếp tục.', [
-          I('Danh sách buổi và phần', 'Buổi và phần của khóa, chấm màu cho biết đang làm, đúng, sai, chưa làm. Bấm để chuyển phần.', 'lesson-nav'),
-          I('Tiến trình phần', 'Mỗi ô là một hoạt động của phần: xanh là đúng, hồng là sai, ô đang làm có màu nhấn. Phần dài thì dãy số chỉ gọn một dòng, tự trượt theo hoạt động đang làm; bấm … để xem số trước hoặc sau, dải màu mảnh bên dưới cho thấy cả phần.', 'lesson-prog'),
+          I('Danh sách buổi và phần', 'Buổi và phần của khóa, chấm màu cho biết đang làm, đúng, đúng một phần, sai, chưa làm. Bấm để chuyển phần.', 'lesson-nav'),
+          I('Tiến trình phần', 'Mỗi ô là một hoạt động của phần: xanh là đúng, vàng là đúng một phần, hồng là sai, ô đang làm có màu nhấn. Phần dài thì dãy số chỉ gọn một dòng, tự trượt theo hoạt động đang làm; bấm … để xem số trước hoặc sau, dải màu mảnh bên dưới cho thấy cả phần.', 'lesson-prog'),
           I('Bạn đồng hành', 'Đổi bé ngay trong bài, lời nhắc đổi theo tính cách bé.', 'text:Bạn đồng hành'),
-          I('Tim và combo', 'Mỗi phần có 5 tim, sai mất một tim. Đúng liền từ 3 câu được combo, cộng thêm XP.', 'css:.qtop'),
+          I('Tim và combo', 'Mỗi phần có 5 tim, sai mất một tim. Câu nhiều ý (ghép, điền bảng, sắp xếp...) đúng phần lớn thì giữ tim và vẫn có điểm cho từng ý. Đúng liền từ 3 câu được combo, cộng thêm XP.', 'css:.qtop'),
           I('Hỏi Mentor câu này, Phản ánh', 'Hỏi Mentor khi đọc giải thích vẫn chưa hiểu: câu hỏi tự kèm buổi, câu và đáp án bạn chọn. Phản ánh khi thấy câu sai đề, sai đáp án.', 'ask-mentor'),
           I('Sổ tay, Câu sai', 'Từ mới, ngữ pháp và câu sai của buổi gom ở đây để ôn.', 'lesson-notes'),
           I('Tiến độ buổi', 'Số hoạt động đã làm trên tổng số của buổi.', 'text:hoạt động đã làm')
@@ -238,7 +238,7 @@
       P(H, 'Lộ trình và tiến độ', 'lo-trinh', 'Lộ trình đến ngày thi',
         'Đặt ngày thi và số phút học mỗi ngày, app xếp các buổi còn lại, đề luyện và đề thi thử vào từng ngày.', [
           I('Ngày thi và mục tiêu', 'Ngày thi, trình độ mục tiêu, số buổi và đề còn lại.', 'text:THI NGÀY'),
-          I('Cảnh báo lộ trình', 'Lộ trình quá dày thì app nói rõ thiếu bao nhiêu và nên tăng thời gian thế nào.', 'text:Lộ trình đang quá dày'),
+          I('Kịp hay quá dày', 'App nói rõ lộ trình có kịp ngày thi không; quá dày thì ghi còn thiếu bao nhiêu việc và nên tăng thời gian thế nào.', 'css:.pl-ok, .pl-warn'),
           I('Các giai đoạn', 'Học nền tảng, rồi thi thử và nước rút.', 'text:Học nền tảng'),
           I('Việc hôm nay', 'Bấm Làm ở từng việc.', 'text:Việc hôm nay'),
           I('7 ngày học tới', 'Việc và thời gian từng ngày.', 'text:7 ngày học tới')
@@ -395,7 +395,7 @@
         ], 'Giảm khi mua từ 2 module và giá cả bộ sửa ở Bán hàng › Bảng giá › thẻ Module.', '#/module'),
 
       P(Q, 'Bán hàng', 'doi-gia', 'Đổi giá gói học',
-        'Khóa lẻ (gói ngắn hoặc dài) cho 1 khóa (cũng là giá gia hạn), Trọn bộ cho cả lộ trình kỳ thi.', [
+        'App đang bán theo tháng: giá 1 tháng và mức giảm đặt ở Bán hàng › Trang chọn lộ trình. Bảng giá này giữ giá Mentor, module và các gói cũ (Khóa lẻ, Trọn bộ).', [
           I('Các gói', 'Bấm gói để đổi tên, giá, số tháng, quà tặng, dòng mô tả dưới giá.', 'ed-row'),
           I('Thêm gói', 'Bật Trọn bộ để gói mở cả lộ trình; điền Tháng Mentor để gói kèm Mentor.', 'ed-add'),
           I('Các thẻ của Bảng giá', 'Thẻ Mentor: giá Mentor. Thẻ Module: giảm khi mua từ 2 module, giá cả bộ. Giá từng module sửa ở trang của module đó.', 'tabs')
@@ -405,8 +405,8 @@
           I('Các mã', 'Giảm % tính trên tổng đơn (100 là miễn phí), Giảm thêm là số tiền trừ thêm, Hạn dùng dạng năm-tháng-ngày.', 'ed-row'),
           I('Tạo mã mới', 'Bấm Thêm, điền mã, mức giảm, bật Đang nhận mã.', 'ed-add')
         ], 'Muốn ngừng một mã thì tắt chứ không xóa, để còn tra đơn cũ.', '#/ma-gioi-thieu'),
-      P(Q, 'Bán hàng', 'uu-dai', 'Đổi gợi ý và thẻ nâng lên Trọn bộ',
-        'Mời học viên có khóa lẻ nâng lên Trọn bộ (chỉ trả phần chênh lệch), và gợi ý khóa nên học.', [
+      P(Q, 'Bán hàng', 'uu-dai', 'Gợi ý và thẻ nâng lên Trọn bộ (cách bán cũ)',
+        'Chỉ dùng khi tắt Bán theo tháng. Mời học viên có khóa lẻ nâng lên Trọn bộ (chỉ trả phần chênh lệch), và gợi ý khóa nên học.', [
           I('Giảm thêm', 'Số tiền giảm thêm khi nâng cấp trong thời hạn. 0 là không giảm thêm, thẻ không có đồng hồ.', 'css:.qtr-f:has([data-p=\'UPSELL:["off"]\'])'),
           I('Đồng hồ đếm ngược', 'Số giờ của phần giảm thêm, tính từ lần đầu học viên thấy thẻ; hoặc ngày kết thúc chung.', 'css:.qtr-f:has([data-p=\'UPSELL:["hours"]\'])'),
           I('Khóa gợi ý', 'Để trống là tự theo lộ trình; điền mã khóa để trung tâm tự chọn.', 'css:.qtr-f:has([data-p=\'UPSELL:["reco"]\'])')

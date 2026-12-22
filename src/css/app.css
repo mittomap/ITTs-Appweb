@@ -272,7 +272,7 @@ button.ses-h:hover{background:var(--soft2)}
 .squares{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
 .sq{height:44px;border-radius:8px;font-size:15px;font-weight:700;padding:0;background:var(--card);color:var(--ink2);border:2px solid var(--line2)}
 .sq.ok{background:var(--grn);color:#fff;border-color:var(--grn)}
-.sq.some{background:var(--ambT);color:var(--amb);border-color:#F5C26B}
+.sq.some{background:var(--ambT);color:var(--amb);border-color:transparent}
 .sq.no{background:var(--badT);color:var(--redI);border-color:var(--bad)}
 .sq.cur{background:var(--ac);color:#fff;border-color:var(--ac);box-shadow:0 3px 0 var(--acD)}
 .sections{display:flex;gap:8px;flex-wrap:wrap}
@@ -3080,7 +3080,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .pg-top.no-odds{grid-template-columns:1fr}
 .pg-odds .pl-odds{border-top:0;padding-top:0;grid-template-columns:96px minmax(0,1fr);gap:16px}
 .pg-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.pg-top.no-odds .pg-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pg-top.no-odds .pg-kpis{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .pg-kpis .kpi{padding:14px 16px}.pg-kpis .kpi b{font-size:24px}.pg-kpis .kpi .bar{margin:4px 0 0}
 .pg-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
 .pg-two>.card{margin:0}
@@ -3826,7 +3826,7 @@ button.afi-prog{cursor:pointer}
 .qx-read{padding:16px 18px;border-radius:14px;background:var(--soft2,var(--soft));font-size:19px;line-height:1.7;white-space:pre-line}
 .qx-mau{justify-content:flex-start}.qx-audio{width:100%;max-width:420px;height:40px}.qx-err{font-size:14px;margin:0}
 .rl-col-q .qx-lm{grid-template-columns:1fr}
-@media (max-width:760px){.qx-list.sh{grid-template-columns:1fr 1fr}.qx-seq li.on{flex-wrap:wrap}.qx-seq li.on .qx-t{flex:1 1 calc(100% - 44px)}.qx-seq li.on .qx-mv{margin-left:auto}.qx-lm,.qx-lb{grid-template-columns:1fr}.opts.qx-tn{grid-template-columns:1fr}.qx-lm .qx-row .qt-ddw{flex:1 1 100%;padding-left:36px}.qx-lm .qx-row .qt-dd{width:100%;flex:1}.qx-pics.n2{gap:8px}.qx-read{font-size:17px}.qx-seq li{gap:8px;padding:10px}.qx-mv button{width:36px}}
+@media (max-width:760px){.qx-list.sh{grid-template-columns:1fr 1fr}.qx-tb td .qt-gap{display:block;width:100%;margin:2px 0;padding:0 8px;font-size:15px}.qx-seq li.on{flex-wrap:wrap}.qx-seq li.on .qx-t{flex:1 1 calc(100% - 44px)}.qx-seq li.on .qx-mv{margin-left:auto}.qx-lm,.qx-lb{grid-template-columns:1fr}.opts.qx-tn{grid-template-columns:1fr}.qx-lm .qx-row .qt-ddw{flex:1 1 100%;padding-left:36px}.qx-lm .qx-row .qt-dd{width:100%;flex:1}.qx-pics.n2{gap:8px}.qx-read{font-size:17px}.qx-seq li{gap:8px;padding:10px}.qx-mv button{width:36px}}
 /* Tài liệu, bài thầy giao cuối buổi (src/js/homework.js; admin: src/admin/homework.js) */
 .hw>div>b{font-size:17px}.hw p{margin:4px 0 0}
 .hw-g h3{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 8px}

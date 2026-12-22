@@ -8,6 +8,8 @@ const Q = require('../src/js/qt.js');
 {
   const pt = (q, m) => { const s = Q.fresh(q); m(s); const r = Q.raw(q, s); return r.r + '/' + r.n; }, ms = { kind: 'ms', opts: ['a', 'b', 'c', 'd'], a: [0, 1] };
   ok(pt(ms, (s) => { s.picks = [0]; }) === '1/2' && pt(ms, (s) => { s.picks = [0, 1, 2]; }) === '1/2' && pt(ms, (s) => { s.picks = [0, 1, 2, 3]; }) === '0/2', 'chọn nhiều: bấm hết mọi ô không được điểm');
+  { const m3 = { kind: 'ms', q: 'x', opts: ['a', 'b', 'c', 'd'], a: [0, 1, 2] };
+    ok(pt(m3, (s) => { s.picks = [0, 1, 2, 3]; }) === '0/3' && pt(m3, (s) => { s.picks = [0, 1]; }) === '2/3', 'chọn nhiều đáp án: bấm hết mọi ô được 0 điểm kể cả khi đáp án đúng quá nửa'); }
   ok(pt({ kind: 'fill', s: '{{1}} {{2}} {{3}}', blanks: [['a', [], []], ['b', [], []], ['c', [], []]] }, (s) => { s.vals = ['a', 'x', 'c']; }) === '2/3', 'điền từ: mỗi ô một ý');
   ok(pt({ kind: 'mc', opts: ['a', 'b'], a: 1 }, (s) => { s.pick = 1; }) === '1/1' && pt({ kind: 'mc', opts: ['a', 'b'], a: 1 }, (s) => { s.pick = 0; }) === '0/1', 'trắc nghiệm: 1 ý');
   ok(pt({ kind: 'passage', qs: [{ kind: 'mc', opts: ['a', 'b'], a: 1 }, ms] }, (s) => { s.sub[0].pick = 1; s.sub[1].picks = [0]; }) === '2/3', 'bài đọc: cộng ý của các câu con');
@@ -43,10 +45,10 @@ const Q = require('../src/js/qt.js');
       };
       let r = await go(n - 1, true);
       ok(r.res === false && r.pt && r.pt[0] === n - 1 && r.pt[1] === n && /some/.test(r.cls) && !/Sai rồi|Đáp án đúng:/.test(r.t) && r.t.includes((n - 1) + '/' + n), N + 'đúng gần hết: ghi điểm lẻ, thanh vàng, không gọi là sai', r);
-      ok((n - 1) / n < 0.75 ? r.h === 4 : r.h === 5, N + 'giữ tim khi đạt mốc', r); ok(r.xp > 0 && r.streak === 0 && r.wr && r.wr.pt, N + 'có XP theo phần, đứt chuỗi, vào sổ câu sai', r);
+      ok((n - 1) / n < 0.6 ? r.h === 4 : r.h === 5, N + 'giữ tim khi đạt mốc', r); ok(r.xp > 0 && r.streak === 0 && r.wr && r.wr.pt, N + 'có XP theo phần, đứt chuỗi, vào sổ câu sai', r);
       ok(Math.abs(r.pts - (n - 1) / n) < 1e-6, N + 'phần học được tính ' + (n - 1) + '/' + n + ' hoạt động', r.pts); ok(await over(p) <= 0, N + 'không tràn ngang');
       await shot(p, 'buoi-hoc-dung-mot-phan-' + w); const xp1 = r.xp;
-      r = await go(1, false); ok(r.pt[0] === n - 1 && r.h === 4 && r.xp === xp1 && /tim/.test(r.t), N + 'làm lại kém hơn: giữ lần nhiều ý hơn, mất tim có nói lý do, không cộng thêm XP', r);
+      r = await go(1, false); ok(r.pt[0] === 1 && r.h === 4 && r.xp === xp1 && /tim/.test(r.t) && !/XP/.test(r.t), N + 'làm lại kém hơn: theo lần mới nhất, mất tim có nói lý do, không cộng thêm XP', r);
       r = await go(n, false); ok(r.res === true && !r.pt && r.h === 5 && /ok/.test(r.cls), N + 'làm lại đúng hết: xóa điểm lẻ', r);
       r = await go(0, true); ok(r.res === false && !r.pt && r.h === 4 && /no/.test(r.cls), N + 'sai hết: như cũ', r);
       if (w > 700) {
@@ -116,7 +118,7 @@ const Q = require('../src/js/qt.js');
       await next(); await p.waitForSelector('.mk-res'); const res = await p.innerText('.rl-score'); ok(/9\s*\/104/.test(res.replace(/\n/g, '')), N + 'kết quả: 4 ý từ vựng + 5 ý sắp xếp trên 104', res.slice(0, 160)); await shot(p, 'thi-thu-ket-qua-' + w);
       await p.click('[data-tab="1"]'); ok(await p.locator('.fb.some').count() === 1 && /4\/5 ý/.test(await p.innerText('.fb.some')) && await p.locator('.mk-nav .mk-q.some').count() === 1, N + 'xem lại: câu đúng một phần màu vàng, 4/5 ý'); await p.locator('.fb.some').scrollIntoViewIfNeeded(); await shot(p, 'thi-thu-xem-lai-' + w); ok(await over(p) <= 0, N + 'xem lại không tràn ngang');
       const W = await p.evaluate((m) => Object.values(App.store.get().mwrong).filter((x) => x.src === m), MID); ok(W.some((x) => x.pr && x.pr[0] === 4 && x.qx) && !W.some((x) => /Sắp xếp|A new community/.test(x.q)), N + 'sổ câu sai có câu 4/5 ý kèm câu gốc, không có câu đúng hết', W.length);
-      if (w > 700) { await p.evaluate(() => { App.RULES.partial = false; location.hash = '#/thi-thu'; }); await p.waitForTimeout(120); await openM(); const r2 = await p.innerText('.rl-score'); ok(/5\s*\/104/.test(r2.replace(/\n/g, '')), N + 'tắt chấm từng phần: 4/5 ý không được điểm, tổng số câu không đổi', r2.slice(0, 120)); }
+      if (w > 700) { await p.evaluate(() => { App.RULES.partial = false; location.hash = '#/thi-thu'; }); await p.waitForTimeout(120); await openM(); const r2 = await p.innerText('.rl-score'); ok(/9\s*\/104/.test(r2.replace(/\n/g, '')), N + 'tắt chấm từng phần: Thi thử vẫn tính từng ý như đề thật', r2.slice(0, 120)); }
       ok(!errs.length, N + 'không lỗi JS', errs.slice(0, 3));
     } catch (e) { ok(false, N + e.message.slice(0, 300)); if (SHOT) await p.screenshot({ path: SHOT + '/loi-' + w + '.png' }); }
     await c.close();

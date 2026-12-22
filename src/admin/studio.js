@@ -577,7 +577,7 @@
     const T = r.ti != null ? W.PRACTICE[r.ti] : null;
     if (!T || T.skill !== r.sk) {
       return head('Luyện tập · ' + cshort(cg) + ' · ' + SKN[r.sk], 'Bấm một đề để soạn. Thêm đề mới bằng nút +, đề mới thuộc khóa đang chọn.')
-        + card('Các đề ' + SKN[r.sk], `<div class="st-sess">${list0.map(([t, i]) => { const e = errAt(H.l(r.sk, i)); return `<a class="st-ses has" href="${H.l(r.sk, i)}"><b>${esc(t.level || '')}</b><span>${esc(t.title || t.id)}<small>${t.blocks ? t.blocks.length + ' phần' : t.qs ? t.qs.length + ' câu' : t.stages ? t.stages.length + ' phần' : 'Bài viết'} · ${t.mins || 0} phút</small></span>${e ? `<i class="st-e">${e}</i>` : ''}</a>`; }).join('')}<button type="button" class="st-ses st-new" data-sa="addtest" data-sk="${r.sk}" data-cid="${esc(cg)}">${I.plus}<span>Thêm đề ${SKN[r.sk].toLowerCase()}</span></button></div>`);
+        + card('Các đề ' + SKN[r.sk], `<div class="st-sess">${list0.map(([t, i]) => { const e = errAt(H.l(r.sk, i)); return `<a class="st-ses has" href="${H.l(r.sk, i)}"><b>${esc(t.level || '')}</b><span>${esc(t.title || t.id)}<small>${t.blocks ? t.blocks.length + ' phần' : t.qs ? t.qs.length + ' câu' : t.stages ? t.stages.length + ' phần' : 'Bài viết'} · ${t.blocks ? 'khoảng ' : ''}${t.mins || 0} phút</small></span>${e ? `<i class="st-e">${e}</i>` : ''}</a>`; }).join('')}<button type="button" class="st-ses st-new" data-sa="addtest" data-sk="${r.sk}" data-cid="${esc(cg)}">${I.plus}<span>Thêm đề ${SKN[r.sk].toLowerCase()}</span></button></div>`);
     }
     const tp = ['PRACTICE', r.ti];
     const meta = card('Thông tin đề', text(tp.concat('title'), 'Tên đề', { wide: true }) + text(tp.concat('level'), 'Trình độ', { cls: 'sm' }) + sel(tp.concat('course'), 'Thuộc khóa', courseOpts()) + num(tp.concat('mins'), 'Thời gian', { suf: 'phút' }) + text(tp.concat('id'), 'Mã đề', { mono: true, hint: 'Dùng để lưu kết quả học viên, hạn chế đổi.' }) + text(tp.concat('desc'), 'Mô tả ngắn', { wide: true, area: true, rows: 2 }), { at: 'st-meta', acts: `<div class="st-cacts"><button type="button" class="st-btn ghost sm" data-sa="duptest" data-i="${r.ti}">${I.copy} Nhân bản đề</button><button type="button" class="st-btn ghost sm danger" data-sa="deltest" data-i="${r.ti}">${I.trash} Xóa đề</button></div>` });
@@ -601,9 +601,13 @@
     ['write', 'Viết đoạn / email', () => ({ type: 'write', title: 'Part', min: 35, prompt: '', checks: [''], sample: '' })],
     ['speak', 'Nói theo câu hỏi (tự luyện)', () => ({ type: 'speak', title: 'Part', note: '', items: [{ q: '', prep: 0, lim: 30, sample: '' }] })],
     ['qt', 'Dạng câu khác (ghép, sắp xếp, điền bảng, tả tranh...)', () => ({ type: 'qt', title: 'Part', note: '', qs: [TPL.lm()] })]];
-  /* Dạng câu nào có trong đề thật của từng kỳ thi (đối chiếu: docs/05). Chỉ để nhắc người soạn, không chặn */
-  const FIT = { APTIS: ['lm', 'seq', 'mw', 'pic'], VSTEP: ['tb', 'fill'], TOEIC: ['rd', 'pic', 'mw'] };
-  const fitNote = (T, k) => { const ex = String(T.exam || 'VSTEP').toUpperCase(), L = FIT[ex]; return !L || L.includes(k) ? '' : `Đề ${ex} thật không có dạng “${KN[k] || k}”. Nên dùng dạng này ở Luyện tập hoặc buổi học, trừ khi bạn muốn đề khác đề thật.`; };
+  /* Dạng câu KHÔNG có trong đề thật của từng kỳ thi và lý do (đối chiếu: docs/05). Chỉ để nhắc người soạn, không chặn */
+  const FIT = {
+    APTIS: { tn: 'Đọc APTIS không hỏi Đúng / Sai / Không có thông tin, đó là dạng của IELTS', tb: 'APTIS không có phần điền bảng', lb: 'APTIS không có phần điền sơ đồ, đó là dạng của IELTS', rd: 'Nói APTIS không có phần đọc to, đó là dạng của TOEIC Speaking' },
+    VSTEP: { tn: 'Đọc VSTEP chỉ hỏi trắc nghiệm 4 đáp án', lm: 'Đọc, Nghe VSTEP bậc 3–5 chỉ hỏi trắc nghiệm 4 đáp án', seq: 'VSTEP không có phần sắp xếp đoạn', tb: 'VSTEP bậc 3–5 chỉ hỏi trắc nghiệm 4 đáp án; đề A2 có điền thông tin, dùng loại phần “Điền thông tin vào form”', lb: 'VSTEP không có phần điền sơ đồ', mw: 'Viết VSTEP là viết thư và viết luận, dùng loại phần “Viết đoạn / email”', rd: 'Nói VSTEP không có phần đọc to', pic: 'Nói VSTEP không có phần tả tranh' },
+    TOEIC: { tn: 'Đọc TOEIC chỉ hỏi trắc nghiệm', lm: 'Nghe, Đọc TOEIC chỉ hỏi trắc nghiệm', seq: 'TOEIC không có phần sắp xếp đoạn', tb: 'TOEIC không có phần điền bảng', lb: 'TOEIC không có phần điền sơ đồ', mw: 'Bài thi TOEIC không có phần trả lời nhiều ô ngắn' }
+  };
+  const fitNote = (T, k) => { const ex = String(T.exam || 'VSTEP').toUpperCase(), L = FIT[ex]; return !L || !L[k] ? '' : `${L[k]}. Nên để “${KN[k] || k}” ở Luyện tập hoặc buổi học; thêm vào đây thì đề sẽ khác đề thật.`; };
   const qTuple = (p, o, label) => {
     const q = gv(p);
     return (o.q != null ? text(p.concat(o.q), label || 'Câu hỏi', { wide: true }) : '') + choice(p.concat(o.opts), p.concat(o.a)) + text(p.concat(o.ex), 'Giải thích', { wide: true, area: true, rows: 2 }) + (q ? '' : '');

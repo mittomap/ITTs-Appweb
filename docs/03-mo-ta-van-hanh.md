@@ -79,9 +79,11 @@ node scripts/homework-test.js      # khi sửa tài liệu, bài thầy giao, me
 node scripts/order-test.js         # khi sửa chuyển khoản QR: luật máy chủ order.gs + app tạo đơn, admin xác nhận, app tự mở
 node scripts/exam-off-test.js      # khi sửa danh sách kỳ thi, khóa: công tắc ẩn kỳ thi (EXAMS.on), ~40 giây
 node scripts/tvideo-test.js        # khi sửa video tương tác TOEIC (tvideo.js, src/admin/toeic.js): YouTube giả, ~30 giây; smoke-test tự gọi
+node scripts/cham-diem-test.js     # khi đụng cách chấm (qt.js points, lesson.js finish), sổ câu sai, loại phần qt trong Thi thử, đề APTIS B1 số 2: ~60 giây; smoke-test tự gọi
 node scripts/qt-them-test.js       # khi sửa 8 dạng câu thêm (src/js/qt-them.js, src/admin/qt-them.js): học viên + trình soạn, ~40 giây; smoke-test tự gọi
 node scripts/cover-test.js         # khi sửa thẻ khóa / ảnh bìa
 node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ảnh ở /tmp/shots)
+node scripts/muc-tieu-test.js      # khi sửa mục tiêu, trang chọn lộ trình, Lộ trình, nhóm đề (~10 giây)
 node scripts/pace-test.js          # khi sửa đo tốc độ học (pace.js)
 node scripts/rl-test.js            # khi sửa bài Đọc / Nghe (rl.js, practice, mock)
 node scripts/filter-jump-test.js   # khi sửa hàng nút lọc / cách vẽ lại trang (app.js rerender)
@@ -206,7 +208,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 
 | Trường | Ý nghĩa |
 |---|---|
-| `profile` | `name`, `target`, `examDate`, `dailyGoal`, `theme` |
+| `profile` | `name`, `goals` (mục tiêu theo kỳ thi `{ VSTEP: { v, by } }`, đọc qua `A.targetField`), `target` (ô cũ), `examDate`, `dailyGoal`, `theme` |
 | `course`, `lastLesson` | Khóa đang học, buổi học gần nhất |
 | `xp`, `activity` | Tổng XP, XP theo ngày `{ 'YYYY-MM-DD': n }` (dùng tính streak) |
 | `streakShield` | Số khiên giữ chuỗi |

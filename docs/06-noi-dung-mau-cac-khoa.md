@@ -169,9 +169,9 @@ Chung cho mọi khóa:
 - Buổi 23: Listening P2 bốn người nói đọc cùng một giọng máy; câu "It ____ rain any minute" đáp án "is going to".
 - Buổi 24: câu "điểm Core có thể quyết định khi kỹ năng sát ngưỡng" chưa chắc là quy định chính thức, xác nhận hoặc bỏ.
 
-## Luyện tập và Thi thử theo khóa
+## Luyện tập và Thi thử
 
-Mỗi đề có trường `course`; app và trang soạn nhóm theo khóa. Đề mới (Core, Đọc, Nghe, Viết, Nói) ở `src/js/data/practice-aptis.js` và `mock-aptis.js`, cùng nguồn tự soạn và quy tắc như bài học.
+Mỗi đề có trường `course`; trang soạn nhóm theo khóa, app nhóm theo đầu ra của khóa (`A.testGroups`). Câu trong đề thi thử không được trùng đề luyện. Đề mới (Core, Đọc, Nghe, Viết, Nói) ở `src/js/data/practice-aptis.js` và `mock-aptis.js`, cùng nguồn tự soạn và quy tắc như bài học.
 
 | Khóa | Luyện tập | Thi thử |
 |---|---|---|
@@ -181,7 +181,7 @@ Mỗi đề có trường `course`; app và trang soạn nhóm theo khóa. Đề
 | VSTEP B2 | 6 đề có sẵn | đề 2 |
 | VSTEP Luyện đề | 8 đề có sẵn (B2–C1) | đề 3, 4 |
 | APTIS A2 | 10 đề mới | đề 6 |
-| APTIS B1 (và B1 Fast Track) | 11 đề mới | đề 7 |
+| APTIS B1 (và B1 Fast Track) | 11 đề mới | đề 7, đề 9 (`mock-aptis-2.js`, đủ dạng câu như đề thật) |
 | APTIS B2 | 11 đề mới | đề 8 |
 
 **Đề luyện Tổng hợp (22/12/2026, `practice-mix.js`):** VSTEP A2 1 đề, B1 2, B2 2; APTIS A2, B1, B2 mỗi khóa 1 (cộng thêm vào bảng trên). Chủ đề: Daily life, Travel, Work and study, Technology, Environment, Free time, Clubs and communities, Changes at work. Tự soạn, không lấy câu từ đề thi thử. Đã qua một lượt duyệt đáp án độc lập (AI đóng vai giáo viên); giáo viên trung tâm nên đọc lại trước khi giới thiệu rộng. Chỗ cố ý khác đề thật đều ghi trong lời dặn của phần: nghe điền từ ở VSTEP, hội thoại ngắn hơn, email viết ngắn hơn.

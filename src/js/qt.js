@@ -328,19 +328,19 @@
   /* Bài đọc/nghe: số câu con đúng */
   const partial = (q, s) => (X(q) ? (X(q).partial ? X(q).partial(q, s) : null) : q.kind === 'tvideo' ? TV().partial(q, s) : q.kind === 'passage' ? { right: (q.qs || []).filter((c, i) => grade(c, s.sub[i])).length, total: (q.qs || []).length } : null);
   /* Chấm từng phần (docs/02 mục Chấm từng phần). raw: mỗi ý đúng một điểm, không phụ thuộc công tắc: { r: số ý đúng, n: tổng ý }.
-     Chọn nhiều, tô từ: ý đúng trừ ý chọn thừa (không dưới 0), để bấm hết mọi ô không được điểm. Dạng một đáp án: 1 ý. Câu tự chấm: n = 0.
+     Chọn nhiều, tô từ: ý đúng trừ ý chọn thừa (không dưới 0); bấm hết mọi ô thì 0 điểm, kể cả khi đáp án đúng chiếm quá nửa. Dạng một đáp án: 1 ý. Câu tự chấm: n = 0.
      points: theo công tắc admin › Quy tắc học › Chấm từng phần (RULES.partial). Tắt thì cả câu là 1 điểm, đúng hết mới được. */
   function raw(q, s) {
     if (!q || soft(q, s)) return { r: 0, n: 0 };
     s = s || fresh(q);
     if (q.kind === 'passage') return (q.qs || []).reduce((t, c, i) => { const p = raw(c, (s.sub || [])[i]); return { r: t.r + p.r, n: t.n + p.n }; }, { r: 0, n: 0 });
-    const L = (a, f) => ({ r: a.filter(f).length, n: a.length }), pick = (want, got) => { const r = got.filter((i) => want.includes(i)).length; return { r: Math.max(0, r - (got.length - r)), n: want.length }; };
+    const L = (a, f) => ({ r: a.filter(f).length, n: a.length }), pick = (want, got, all) => { const r = got.filter((i) => want.includes(i)).length; return { r: got.length >= all && want.length < all ? 0 : Math.max(0, r - (got.length - r)), n: want.length }; };
     switch (q.kind) {
       case 'fill': return L(q.blanks || [], (b, i) => okText(s.vals[i], b[0], b[1]));
       case 'dd': return L(q.blanks || [], (b, i) => norm(s.vals[i]) === norm(b[0]));
       case 'cat': return L(catItems(q), (x, i) => s.place[i] === x.g);
-      case 'ms': return pick(arr(q.a), s.picks);
-      case 'hot': return pick(tokens(q.s).map((x, i) => (x.ans ? i : -1)).filter((i) => i >= 0), s.sel);
+      case 'ms': return pick(arr(q.a), s.picks, (q.opts || []).length);
+      case 'hot': return pick(tokens(q.s).map((x, i) => (x.ans ? i : -1)).filter((i) => i >= 0), s.sel, tokens(q.s).length);
       default: { const p = partial(q, s); return p && p.total ? { r: p.right, n: p.total } : { r: grade(q, s) ? 1 : 0, n: 1 }; }
     }
   }
