@@ -70,49 +70,129 @@ function afiSt(g, now) {
   if (g.snap.until && now > g.snap.until) return 'exp';
   return g.actAt ? 'claim' : 'new';
 }
-function afiLive(g, now) { var s = afiSt(g, now); return s === 'new' || s === 'claim' || s === 'act'; }
+/* Suất còn tính vào trần: chưa quá hạn, hoặc đã có người nhận mức giảm. Người nhận trả tiền trễ vẫn được mở khóa (paid), nên quá hạn cũng chưa trả suất về cho tới khi thu hồi */
+function afiLive(g, now) { return !g.offAt && (!!g.actAt || afiSt(g, now) === 'new'); }
 function afiUsed(D, pid, lid, now) { return D.G.filter(function (g) { return g.p === pid && (!lid || g.l === lid) && afiLive(g, now); }).length; }
 /* Chương trình có đang cho cấp suất mới không ('' = được) */
 function afiShut(p, now) {
   if (!p.on) return 'Chương trình đang tạm dừng cấp suất mới.';
   if (p.from && now < Date.parse(p.from + 'T00:00:00+07:00')) return 'Chương trình chưa tới ngày bắt đầu.';
   if (p.to && now > afiEnd(p.to)) return 'Chương trình đã kết thúc.';
+  if (!afiOn(p.cids).length) return afiNoEx(p.cids);
   return '';
 }
-function afiProgPub(p) { return { id: p.id, name: p.name, pct: p.pct, cids: p.cids, pick: p.pick, months: p.months, codeDays: p.codeDays, from: p.from, to: p.to, note: p.note }; }
-function afiGrantOut(g, now) { return { id: g.id, c: g.c, l: g.l, p: g.p, n: g.n || '', ph: g.ph || '', nt: g.nt || '', sent: g.sent ? 1 : 0, at: g.at, st: afiSt(g, now), until: g.snap.until, actAt: g.actAt || 0, paidAt: g.paidAt || 0, offAt: g.offAt || 0, pct: g.snap.pct, months: g.snap.months, cids: g.pick || g.snap.cids, one: g.snap.pick === 'one' && !g.pick, offBy: g.offAt ? (g.offBy === 'admin' ? 'admin' : 'lead') : '', ord: g.ord || '', devs: (g.devs || []).length, maxDevs: g.snap.devs }; }
+/* Kỳ thi được tặng đợt này (anh chốt 22/12/2026: chỉ VSTEP, APTIS). Quản trị đổi ở Cài đặt › Đợt này, có hiệu lực ngay, không cần sửa code.
+   Mã đã kích hoạt luôn giữ nguyên. Mã chưa kích hoạt: quản trị chọn đổi theo đợt mới hay giữ như lúc phát (afiMove) */
+var AFI_EXAMS = ['VSTEP', 'APTIS'];
+function afiExams() { var e = mqJson(mqProp('AFI_EXAMS') || 'null', 500); return Array.isArray(e) && e.length ? e : AFI_EXAMS; }
+function afiExOf(cid) { return String(cid).replace(/^lt-/, '').split('-')[0].toUpperCase(); }
+function afiOn(cids, E) { E = E || afiExams(); return (cids || []).filter(function (c) { return E.indexOf(afiExOf(c)) >= 0; }); }
+function afiCids(g) { return g.pick || g.snap.cids; }
+function afiNoEx(cids) { return 'Đợt này không tặng ' + cids.map(afiExOf).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ') + '.'; }
+function afiProgPub(p) { return { id: p.id, name: p.name, pct: p.pct, cids: afiOn(p.cids).length ? afiOn(p.cids) : p.cids, pick: p.pick, months: p.months, codeDays: p.codeDays, from: p.from, to: p.to, note: p.note }; }
+function afiGrantOut(g, now) { return { id: g.id, c: g.c, l: g.l, p: g.p, n: g.n || '', ph: g.ph || '', nt: g.nt || '', sent: g.sent ? 1 : 0, at: g.at, st: afiSt(g, now), until: g.snap.until, actAt: g.actAt || 0, paidAt: g.paidAt || 0, offAt: g.offAt || 0, pct: g.snap.pct, months: g.snap.months, cids: afiCids(g), one: g.snap.pick === 'one' && !g.pick && afiCids(g).length > 1, held: g.held && !g.actAt ? 1 : 0, offBy: g.offAt ? (g.offBy === 'admin' ? 'admin' : 'lead') : '', ord: g.ord || '', devs: (g.devs || []).length, maxDevs: g.snap.devs }; }
 /* Điều người mở mã thấy: không trả họ tên, số điện thoại; mã đã dùng thì chỉ có 3 số cuối để biết là tài khoản nào */
 function afiMember(D, g, dev, now) {
-  var l = afiGet(D.L, g.l) || {}, p = afiGet(D.P, g.p) || {};
-  return { code: g.c, st: afiSt(g, now), club: l.club || '', prog: p.name || '', note: p.note || '', pct: g.snap.pct, cids: g.snap.cids, pick: g.snap.pick, got: g.pick || null, months: g.snap.months, until: g.snap.until || 0,
+  var l = afiGet(D.L, g.l) || {}, p = afiGet(D.P, g.p) || {}, on = afiCids(g);
+  return { code: g.c, st: afiSt(g, now), any: g.p === AFI_VH, club: l.club || '', prog: p.name || '', note: p.note || '', pct: g.snap.pct, cids: on, pick: g.snap.pick, got: g.pick || null, months: g.snap.months, until: g.snap.until || 0, held: g.held && !g.actAt ? 1 : 0,
     tail: (g.ph || '').slice(-3), mine: !!dev && (g.devs || []).indexOf(dev) >= 0, devs: (g.devs || []).length, maxDevs: g.snap.devs, start: g.snap.pct >= 100 ? g.actAt || 0 : g.paidAt || 0 };
 }
 
 /* ---------- Xử lý từng yêu cầu ---------- */
-var AFI_ADM = /^(admin|prog|progdel|lead|leadtok|leaddel|leadoff|revoke|resetdev|com|recv|compay|vidset)$/;
+var AFI_ADM = /^(admin|prog|progdel|lead|leadtok|leaddel|leadoff|revoke|resetdev|com|recv|compay|vidset|exams|vhdel|vhnew)$/;
 function afiAdminOk(k) { var K = mqProp('MENTOR_KEY'); return K.length >= 8 && String(k || '') === K; }
 /* Chạy TRƯỚC khi lấy khóa ghi (mentorRoute gọi): trả kết quả nếu xong được ngay, null nếu cần khóa.
    Mật khẩu sai thì chờ 1,2 giây ở đây chứ không chờ trong lúc giữ khóa; mã sai khuôn hoặc vừa hỏi thấy không có thì khỏi đọc Sheet */
 function afiQuick(p) {
   var act = String(p.action || '').replace(/^mentor_afi_/, ''), c;
-  if (act === 'ping') return afiHandle(p);
+  if (act === 'ping' && mqProp('AFI_MIG')) return afiHandle(p);
   if (AFI_ADM.test(act) && !afiAdminOk(p.key)) { Utilities.sleep(1200); return afiErr('key'); }
   if (/^(look|act|paid)$/.test(act)) {
     c = afiCode(p.code); if (!new RegExp('^[' + AFI_ABC + ']{8}$').test(c)) return afiErr('code');
     if (CacheService.getScriptCache().get('afi_no_' + c)) return afiErr('code');
   }
   if (/^(me|give|drop|sent|vid|viddel)$/.test(act) && !/^TN(-[A-Z0-9]{4}){3}$/.test(String(p.tok || '').trim().toUpperCase())) return afiErr('tok');
+  if (afiNeedSeed(act, p) || !mqProp('AFI_MIG')) return null; /* tạo chương trình phải nằm trong khóa ghi */
   if (/^(admin|me|look|check)$/.test(act) && SpreadsheetApp.getActiveSpreadsheet().getSheetByName(AFI_TAB_G) && SpreadsheetApp.getActiveSpreadsheet().getSheetByName(AFI_TAB_L)) return afiRun(p);
   return null;
 }
 function afiHandle(p) { var r = afiRun(p); SpreadsheetApp.flush(); return r; } /* ghi xong hẳn rồi mới nhả khóa, để lệnh sau đọc đúng số suất */
 function afiRun(p) {
   var act = String(p.action || '').replace(/^mentor_afi_/, ''), now = Date.now();
-  if (act === 'ping') return { ok: true, afi: 1, key: mqProp('MENTOR_KEY').length >= 8 };
-  if (AFI_ADM.test(act)) return afiAdminOk(p.key) ? afiAdmin(act, p, now) : afiErr('key');
+  if (!mqProp('AFI_MIG') && (!AFI_ADM.test(act) || afiAdminOk(p.key))) { try { afiMig(now); } catch (e) { /* lần sau làm lại; mã cũ vẫn dùng được như lúc phát */ } }
+  if (act === 'ping') return { ok: true, mv: mqJson(mqProp('AFI_MIG') || 'null', 500), afi: 1, vh: mqProp('AFI_SEED') !== '0', key: mqProp('MENTOR_KEY').length >= 8 };
+  if (AFI_ADM.test(act) && !afiAdminOk(p.key)) return afiErr('key');
+  if (afiNeedSeed(act, p)) afiSeed(now);
+  if (AFI_ADM.test(act)) return afiAdmin(act, p, now);
   if (/^(me|give|drop|sent|vid|viddel)$/.test(act)) return afiLeader(act, p, now);
   if (/^(look|act|paid|check)$/.test(act)) return afiUse(act, p, now);
   return afiErr('action');
+}
+
+/* ---------- Đổi mã đã phát theo đợt tặng ---------- */
+/* Anh yêu cầu 22/12/2026: mã cũ chưa kích hoạt cũng theo đúng khóa của đợt. Chương trình theo đợt, mã theo chương trình của nó.
+   Chỉ đổi khóa; mã, link, mức giảm, số tháng, hạn giữ nguyên. Đã nhận (held), đã kích hoạt, chờ thanh toán, hết hạn, thu hồi: không đụng */
+function afiKey(o) { return o.cids.slice().sort().join() + (o.cids.length > 1 ? '|' + o.pick : ''); }
+/* Khóa mới của một chương trình: đang tặng đủ các kỳ thi của đợt cũ (hoặc chuyển lần đầu, wide) thì theo đủ đợt mới; cố ý tặng ít hơn thì giữ phần còn được tặng */
+function afiNext(x, old, E, wide) {
+  var lt = x.cids.every(function (c) { return /^lt-/.test(c); }), on = afiOn(x.cids, E), all = E.map(function (e) { return 'lt-' + e; });
+  var n = !lt ? (on.length ? on : x.cids) : wide || !on.length || x.cids.map(afiExOf).sort().join() === old.slice().sort().join() ? all : on;
+  return { cids: n, pick: n.length < 2 ? 'all' : x.cids.length > 1 ? x.pick : 'one' };
+}
+/* o: { old, E: đợt cũ, đợt mới; codes: đổi cả mã đã phát; wide; dry: chỉ đếm; bk: hàm sao lưu } */
+function afiMove(D, now, o) {
+  var next = {}, P = D.P.filter(function (x) { next[x.id] = afiNext(x, o.old, o.E, o.wide); return afiKey(next[x.id]) !== afiKey(x); });
+  var pick = function (L) { return L.filter(function (g) { var n = next[g.p]; return n && !g.held && afiSt(g, now) === 'new' && afiKey(n) !== afiKey(g.snap); }); }, sum = function (L) { var c = {}; L.forEach(function (g) { var k = afiSt(g, now); c[k] = (c[k] || 0) + 1; }); return JSON.stringify(['new', 'claim', 'act', 'exp', 'off'].map(function (k) { return c[k] || 0; })); };
+  var G = pick(D.G), st = sum(D.G), r = { n: G.length, p: P.length, before: D.G.length, after: D.G.length, ok: 1, at: now }; if (!o.codes) { r.n = 0; G = []; } if (o.dry || (!G.length && !P.length)) return r;
+  if (o.bk) o.bk(); /* không sao lưu được thì dừng ở đây, chưa ghi gì */
+  P.forEach(function (x) { x.cids = next[x.id].cids; x.pick = next[x.id].pick; afiSave(D, 'P', x); });
+  if (G.length) { var hit = {}, sh = mqTab(AFI_TAB_G, AFI_HEAD_G), ids = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues(), i = 0, j; G.forEach(function (g) { g.snap.cids = next[g.p].cids; g.snap.pick = next[g.p].pick; hit[g.id] = g; });
+    while (i < ids.length) { if (!hit[ids[i][0]]) { i++; continue; } j = i; var rows = []; while (j < ids.length && hit[ids[j][0]]) rows.push(afiRow(D, 'G', hit[ids[j++][0]])); sh.getRange(i + 2, 1, rows.length, rows[0].length).setValues(rows); i = j; } }
+  SpreadsheetApp.flush(); var N = afiLoad(); r.after = N.G.length; r.ok = r.after === r.before && N.bad <= D.bad && sum(N.G) === st && (!o.codes || !pick(N.G).length) ? 1 : 0; return r; /* đối chiếu: đủ số mã, số mã theo từng trạng thái như cũ, không còn mã nào lệch */
+}
+function afiBackup() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), t = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd-MM-yyyy HHmmss');
+  [[AFI_TAB_P, 'chuong trinh'], [AFI_TAB_G, 'suat']].forEach(function (v) { var sh = ss.getSheetByName(v[0]), c = sh && sh.copyTo(ss); if (!c) return; try { c.setName('Sao luu ' + v[1] + ' ' + t); } catch (e) { ss.deleteSheet(c); throw e; } c.hideSheet(); });
+}
+/* Chuyển một lần cho mọi mã phát trước khi có kỳ thi theo đợt. Kết quả (số mã) lưu ở AFI_MIG, xem bằng mentor_afi_ping. Lỗi thì lần gọi sau làm tiếp, tối đa 3 lần, chỉ sao lưu một lần */
+function afiMig(now) {
+  var S = PropertiesService.getScriptProperties(), k = +mqProp('AFI_MIG_TRY') || 0; if (k >= 3) { S.setProperty('AFI_MIG', JSON.stringify({ ok: 0, at: now })); return; } S.setProperty('AFI_MIG_TRY', String(k + 1));
+  var E = afiExams(), r = afiMove(afiLoad(), now, { old: E, E: E, codes: true, wide: true, bk: function () { if (!mqProp('AFI_MIG_BK')) { afiBackup(); S.setProperty('AFI_MIG_BK', '1'); } } }); S.setProperty('AFI_MIG', JSON.stringify(r)); S.deleteProperty('AFI_MIG_TRY');
+}
+
+/* ---------- Chương trình Đại học Văn Hiến ---------- */
+/* Anh yêu cầu 22/12/2026: một chương trình có sẵn, chạy đúng như chương trình thật (cùng Sheet, cùng luật) để xem trọn luồng; tên người, số điện thoại đều là giả.
+   Tự tạo một lần khi quản trị mở trang hoặc có người dùng mã trưởng nhóm Sao Mai (AFI_SEED: trống = chưa tạo, 1 = đã tạo, 0 = đã xóa).
+   Mã trưởng nhóm này cố ý để lộ (nút bấm là điền dưới ô nhập), nên PHẢI xóa chương trình trước khi mở bán: Cài đặt › Đợt này, docs/04 */
+var AFI_VH = 'van-hien', AFI_VH_TOK = 'TN-SMVH-2026-SAOM';
+var AFI_VH_L = [['vh-saomai', 'Câu lạc bộ tiếng Anh Sao Mai - ĐH Văn Hiến', 'Nguyễn Hoàng Nam', 30], ['vh-dulich', 'Khoa Du lịch - ĐH Văn Hiến', 'Trần Bảo Ngọc', 15], ['vh-hoisv', 'Hội Sinh viên - ĐH Văn Hiến', 'Lê Quốc Huy', 10]];
+/* [nhóm, tên, phát cách đây mấy ngày, trạng thái, ghi chú] */
+var AFI_VH_G = [[0, 'Phạm Gia Hân', 24, 'V', 'đợt 1'], [0, 'Võ Minh Khôi', 24, 'V', 'đợt 1'], [0, 'Đặng Thảo Vy', 24, 'A', 'đợt 1'], [0, 'Bùi Anh Tuấn', 24, 'V', 'đợt 1'], [0, 'Hồ Ngọc Mai', 24, 'A', 'đợt 1'], [0, '', 29, 'new', 'đợt 1'], [0, '', 28, 'new', 'đợt 1'], [0, '', 40, 'new', 'đợt 1'], [0, '', 20, 'off', 'gửi nhầm'],
+  [0, 'Đỗ Quang Vinh', 6, 'V', 'đợt 2'], [0, 'Lý Kim Ngân', 6, 'A', 'đợt 2'], [0, 'Trịnh Đức Phúc', 6, 'V', 'đợt 2'], [0, '', 6, 'new', 'đợt 2'], [1, 'Mai Phương Anh', 12, 'V', 'năm nhất'], [1, 'Cao Thành Đạt', 12, 'A', 'năm nhất'], [1, 'Huỳnh Yến Nhi', 12, 'V', 'năm nhất'], [1, 'Tạ Bích Trâm', 3, 'V', ''], [1, '', 3, 'new', ''], [1, '', 3, 'new', '']];
+function afiNeedSeed(act, p) { return !mqProp('AFI_SEED') && (AFI_ADM.test(act) || String(p.tok || '').trim().toUpperCase() === AFI_VH_TOK); }
+function afiSeed(now) {
+  var D = afiLoad(), S = PropertiesService.getScriptProperties(), P = { id: AFI_VH, at: now, name: 'Đại học Văn Hiến', on: true, pct: 100, cids: ['lt-VSTEP', 'lt-APTIS'], pick: 'one', months: 6, codeDays: 30, devs: 3, cap: 0, from: '', to: '', note: '' };
+  if (!afiGet(D.P, AFI_VH)) { D.P.push(P); /* ghi chương trình sau cùng: đứt giữa chừng thì lần sau làm tiếp phần còn thiếu */
+    AFI_VH_L.forEach(function (v, i) { var l = afiGet(D.L, v[0]), t = i ? afiTok() : AFI_VH_TOK; if (!l) { l = { id: v[0], at: now, club: v[1], name: v[2], phone: '', on: true, until: '', com: '', vn: 0, vdue: '', caps: {}, h: '' }; D.L.push(l); }
+      l.caps = l.caps || {}; l.caps[AFI_VH] = v[3]; if (!l.h) { l.tok = t; l.h = mqHash('afi|' + t); l.tokAt = now; } afiSave(D, 'L', l); }); /* nhóm còn giữ suất ở chương trình khác: chỉ cộng suất, không đè */
+    var add = AFI_VH_G.map(function (v, i) { var c = afiRand(8), at = now - v[2] * 864e5 + i * 6e4, on = /^[VA]$/.test(v[3]); if (/^TV/.test(c)) c = 'S' + c.slice(1);
+      var g = { id: 'g' + c.toLowerCase(), c: c, l: AFI_VH_L[v[0]][0], p: AFI_VH, n: v[1], ph: v[1] ? '09000001' + (10 + i) : '', nt: v[4], rid: '', at: at, sent: at, snap: { pct: 100, cids: P.cids, pick: 'one', months: 6, devs: 3, until: at + 30 * 864e5 } };
+      if (on) { g.actAt = at + 6e7; g.pick = [v[3] === 'V' ? 'lt-VSTEP' : 'lt-APTIS']; g.devs = ['vh' + i]; } if (v[3] === 'off') { g.offAt = at + 864e5; g.offBy = g.l; } return g; });
+    if (!D.G.some(function (g) { return g.p === AFI_VH; })) afiAppend(D, add); afiSave(D, 'P', P); }
+  S.setProperty('AFI_SEED', '1');
+}
+/* Xóa toàn bộ: chương trình, trưởng nhóm chỉ thuộc chương trình này, mọi mã. Mã đã kích hoạt ghi vào AFI_GONE để app trên máy đã dùng thử đóng khóa */
+function afiSeedDel() {
+  var D = afiLoad(), S = PropertiesService.getScriptProperties(), hit = {}, gone = D.G.filter(function (g) { return g.p === AFI_VH && g.actAt && (g.devs || []).length; }).map(function (g) { return g.c; });
+  D.G.forEach(function (g) { if (g.p === AFI_VH) hit[g.id] = 1; }); afiDelMany(AFI_TAB_G, AFI_HEAD_G, hit); D.G = D.G.filter(function (g) { return !hit[g.id]; });
+  D.L.slice().forEach(function (l) { var vh = AFI_VH_L.some(function (v) { return v[0] === l.id; }), had = (l.caps || {})[AFI_VH] > 0; if (!vh && !had) return; delete l.caps[AFI_VH];
+    if (Object.keys(l.caps).length || D.G.some(function (g) { return g.l === l.id; })) { if (l.tok) { delete l.tok; l.h = ''; } afiSave(D, 'L', l); } else if (vh || !(l.vids || []).length) { afiDel(AFI_TAB_L, AFI_HEAD_L, l.id); D.L = D.L.filter(function (x) { return x !== l; }); } else afiSave(D, 'L', l); });
+  afiDel(AFI_TAB_P, AFI_HEAD_P, AFI_VH);
+  S.setProperty('AFI_GONE', (mqProp('AFI_GONE').split(',').concat(gone)).filter(Boolean).slice(-800).join(',')); S.setProperty('AFI_SEED', '0');
+}
+function afiDelMany(tab, head, hit) {
+  var sh = mqTab(tab, head), n = sh.getLastRow() - 1; if (n < 1) return; var ids = sh.getRange(2, 1, n, 1).getValues(), i = n - 1;
+  while (i >= 0) { if (!hit[ids[i][0]]) { i--; continue; } var e = i; while (i >= 0 && hit[ids[i][0]]) i--; sh.deleteRows(i + 3, e - i); }
 }
 
 /* ---------- Hoa hồng ---------- */
@@ -123,7 +203,7 @@ function afiCom() { var c = mqJson(mqProp('AFI_COM') || '{}', 500) || {}; return
 function afiComOf(g) { return g.recAt && g.cp > 0 ? Math.round(g.rec * g.cp / 100) : 0; }
 function afiComSum(D, lid) { var o = { rec: 0, got: 0, paid: 0, left: 0 }; D.G.forEach(function (g) { if (g.l !== lid) return; if (g.recAt && g.cp > 0) o.rec += g.rec; o.got += afiComOf(g); o.paid += g.cpAmt || 0; }); o.left = o.got - o.paid; return o; }
 function afiAdminView(D, now) {
-  return { ok: true, now: now, bad: D.bad, com: afiCom(),
+  return { ok: true, now: now, bad: D.bad, com: afiCom(), exams: afiExams(), vh: afiGet(D.P, AFI_VH) ? 1 : 0,
     progs: D.P.map(function (x) { var o = JSON.parse(JSON.stringify(x)); o.used = afiUsed(D, x.id, '', now); o.all = D.G.filter(function (g) { return g.p === x.id; }).length; o.shut = afiShut(x, now); return o; }),
     leads: D.L.map(function (x) { var o = JSON.parse(JSON.stringify(x)); delete o.h; o.hasTok = !!x.h; o.used = {}; D.P.forEach(function (q) { o.used[q.id] = afiUsed(D, q.id, x.id, now); }); o.all = D.G.filter(function (g) { return g.l === x.id; }).length; o.cs = afiComSum(D, x.id); return o; }),
     grants: D.G.slice(-5000).reverse().map(function (g) { var o = afiGrantOut(g, now); o.amt = g.amt || 0; o.rec = g.rec || 0; o.recAt = g.recAt || 0; o.cp = g.cp || 0; o.cv = afiComOf(g); o.cpAt = g.cpAmt ? g.cpAt : 0; o.cpAmt = g.cpAmt || 0; return o; }), total: D.G.length };
@@ -133,18 +213,28 @@ function afiAdmin(act, p, now) {
   if (act === 'prog') {
     v = mqJson(p.v, 6000); if (!v) return afiErr('Dữ liệu chương trình không đọc được.');
     x = v.id ? afiGet(D.P, String(v.id)) : null; if (v.id && !x) return afiErr('Không tìm thấy chương trình này.');
-    var name = afiStr(v.name, 80), cids = (Array.isArray(v.cids) ? v.cids : []).map(String).filter(function (c, i, a) { return /^[\w-]{1,40}$/.test(c) && a.indexOf(c) === i; }).slice(0, 30);
+    var name = afiStr(v.name, 80), cids = (Array.isArray(v.cids) ? v.cids : []).map(String).filter(function (c, i, a) { return /^[\w-]{1,40}$/.test(c) && a.indexOf(c) === i; }).slice(0, 30), ask = cids, had = x ? x.cids : []; cids = cids.filter(function (c) { return afiOn([c]).length || had.indexOf(c) >= 0; }); /* sửa chương trình cũ: giữ kỳ thi đang tạm không tặng, để đợt sau bật lại là có */
     if (name.length < 2) return afiErr('Đặt tên cho chương trình.');
-    if (!cids.length) return afiErr('Chọn ít nhất một khóa được tài trợ.');
+    if (!cids.length) return afiErr(ask.length ? afiNoEx(ask) + ' Muốn tặng thì chọn thêm ở Cài đặt › Đợt này.' : 'Chọn ít nhất một khóa được tài trợ.');
     var from = afiDay(v.from), to = afiDay(v.to); if (from && to && to < from) return afiErr('Ngày kết thúc phải sau ngày bắt đầu.');
     var isNew = !x; if (isNew) { x = { id: 'p' + afiRand(6).toLowerCase(), at: now }; D.P.push(x); }
     x.name = name; x.on = v.on !== false; x.pct = afiInt(v.pct, 1, 100, 100); x.cids = cids; x.pick = v.pick === 'one' && cids.length > 1 ? 'one' : 'all'; x.months = afiInt(v.months, 1, 36, 6);
     x.codeDays = afiInt(v.codeDays, 0, 365, 30); x.devs = afiInt(v.devs, 1, 5, 3); x.cap = afiInt(v.cap, 0, 100000, 0); x.from = from; x.to = to; x.note = afiStr(v.note, 400);
     afiSave(D, 'P', x);
+  } else if (act === 'exams') { /* đổi các kỳ thi được tặng của đợt này */
+    v = mqJson(p.v, 500); v = (Array.isArray(v) ? v : []).map(function (e) { return String(e).toUpperCase(); }).filter(function (e, i, a) { return /^[A-Z0-9]{2,20}$/.test(e) && a.indexOf(e) === i; }).slice(0, 12); if (!v.length) return afiErr('Chọn ít nhất một kỳ thi được tặng.');
+    /* dry: chỉ đếm số mã chưa kích hoạt sẽ đổi; all: đổi cả các mã đó. Đợt mới chỉ ghi sau khi đổi xong; đứt giữa chừng thì lưu lại là làm tiếp phần còn thiếu */
+    var bk = 0, o = { old: afiExams(), E: v, codes: p.all === '1' || p.dry === '1', dry: p.dry === '1', bk: function () { afiBackup(); bk = 1; } }, mv;
+    try { mv = afiMove(D, now, o); } catch (e) { return afiErr(bk ? 'Máy chủ dừng giữa chừng, một số mã chưa đổi xong. Bạn bấm Lưu lần nữa để làm tiếp.' : 'Chưa sao lưu được dữ liệu nên chưa đổi gì. Bạn thử lại sau ít phút.'); }
+    if (o.dry) return { ok: true, n: mv.n, p: mv.p };
+    PropertiesService.getScriptProperties().setProperty('AFI_EXAMS', JSON.stringify(v));
+    var rv = afiAdminView(afiLoad(), now); rv.mv = mv; return rv;
+  } else if (act === 'vhdel') { afiSeedDel(); D = afiLoad();
+  } else if (act === 'vhnew') { afiSeed(now); D = afiLoad();
   } else if (act === 'progdel') {
     x = afiGet(D.P, p.id); if (!x) return afiErr('Không tìm thấy chương trình này.');
     if (D.G.some(function (g) { return g.p === x.id; })) return afiErr('Chương trình đã có suất được cấp nên không xóa được. Bạn tắt Đang cấp suất để dừng.');
-    afiDel(AFI_TAB_P, AFI_HEAD_P, x.id); D.P = D.P.filter(function (y) { return y !== x; });
+    afiDel(AFI_TAB_P, AFI_HEAD_P, x.id); if (x.id === AFI_VH) PropertiesService.getScriptProperties().setProperty('AFI_SEED', '0'); D.P = D.P.filter(function (y) { return y !== x; });
   } else if (act === 'lead') {
     v = mqJson(p.v, 4000); if (!v) return afiErr('Dữ liệu trưởng nhóm không đọc được.');
     x = v.id ? afiGet(D.L, String(v.id)) : null; if (v.id && !x) return afiErr('Không tìm thấy trưởng nhóm này.');
@@ -152,6 +242,7 @@ function afiAdmin(act, p, now) {
     if (club.length < 2) return afiErr('Nhập tên câu lạc bộ hoặc nhóm.');
     if (who.length < 2) return afiErr('Nhập tên trưởng nhóm.');
     if (String(v.phone || '').trim() && !ph) return afiErr('Số điện thoại cần đủ 10 số và bắt đầu bằng 0.');
+    if (x && x.tok === AFI_VH_TOK && D.P.some(function (q) { return q.id !== AFI_VH && +(v.caps || {})[q.id] > 0; })) return afiErr('Nhóm này dùng mã ai cũng thấy nên chỉ phát suất của chương trình Đại học Văn Hiến. Bạn thêm trưởng nhóm khác nhé.');
     var fresh = !x; if (fresh) { x = { id: 'l' + afiRand(6).toLowerCase(), at: now, h: '' }; D.L.push(x); }
     x.club = club; x.name = who; x.phone = ph; x.on = v.on !== false; x.until = afiDay(v.until); x.com = v.com === '' || v.com == null ? '' : afiInt(v.com, 0, 100, ''); x.vn = afiInt(v.vn, 0, 10, 0); x.vdue = afiDay(v.vdue); x.caps = {};
     D.P.forEach(function (q) { var n = afiInt((v.caps || {})[q.id], 0, 100000, 0); if (n > 0) x.caps[q.id] = n; });
@@ -159,7 +250,8 @@ function afiAdmin(act, p, now) {
     afiSave(D, 'L', x); v = afiAdminView(D, now); v.id = x.id; if (tok) v.tok = tok; return v;
   } else if (act === 'leadtok') {
     x = afiGet(D.L, p.id); if (!x) return afiErr('Không tìm thấy trưởng nhóm này.');
-    var t2 = afiTok(); x.h = mqHash('afi|' + t2); x.tokAt = now; afiSave(D, 'L', x); v = afiAdminView(D, now); v.id = x.id; v.tok = t2; return v;
+    if (x.tok === AFI_VH_TOK) return afiErr('Mã của nhóm này là mã cố định, không đổi được.');
+    var t2 = afiTok(); x.h = mqHash('afi|' + t2); x.tokAt = now; if (x.tok) x.tok = t2; afiSave(D, 'L', x); v = afiAdminView(D, now); v.id = x.id; v.tok = t2; return v;
   } else if (act === 'leaddel') {
     x = afiGet(D.L, p.id); if (!x) return afiErr('Không tìm thấy trưởng nhóm này.');
     if (D.G.some(function (g) { return g.l === x.id; })) return afiErr('Trưởng nhóm đã cấp suất nên không xóa được. Bạn chọn Tạm khóa để ngừng quyền cấp.');
@@ -195,7 +287,7 @@ function afiAdmin(act, p, now) {
     if (!x.offAt) { x.offAt = now; x.offBy = 'admin'; afiSave(D, 'G', x); }
   } else if (act === 'resetdev') { /* thành viên đổi máy, xóa dữ liệu trình duyệt nên hết lượt máy: mở lại, hạn dùng khóa giữ nguyên */
     x = afiGet(D.G, p.id); if (!x) return afiErr('Không tìm thấy suất này.');
-    x.old = (x.old || []).concat(x.devs || []).slice(-20); x.devs = []; if (p.ph === '1') { x.ph = ''; x.n = ''; } /* gõ nhầm số lúc tạo tài khoản: gỡ ra để gắn số khác */ afiSave(D, 'G', x); /* máy cũ: check trả 'moved' để app đóng khóa ở đó */
+    x.old = (x.old || []).concat(x.devs || []).slice(-20); x.devs = []; if (p.ph === '1') { x.ph = ''; x.n = ''; x.held = 0; } /* gõ nhầm số lúc tạo tài khoản: gỡ ra để gắn số khác */ afiSave(D, 'G', x); /* máy cũ: check trả 'moved' để app đóng khóa ở đó */
   }
   return afiAdminView(D, now);
 }
@@ -232,7 +324,7 @@ function afiLeader(act, p, now) {
     var codes = {}; D.G.forEach(function (g) { codes[g.c] = 1; });
     var until = q.codeDays ? now + q.codeDays * 864e5 : 0; if (q.to && (!until || afiEnd(q.to) < until)) until = afiEnd(q.to);
     var nt = afiStr(p.note, 60), add = []; for (var i = 0; i < n; i++) add.push((function () { var c = afiRand(8); while (codes[c] || /^TV/.test(c)) c = afiRand(8); /* mã bắt đầu bằng TV sẽ lẫn với tiền tố TV- */ codes[c] = 1;
-      return { id: 'g' + c.toLowerCase(), c: c, l: l.id, p: q.id, n: '', ph: '', nt: nt, rid: rid, at: now, snap: { pct: q.pct, cids: q.cids, pick: q.pick, months: q.months, devs: q.devs, until: until } }; })());
+      return { id: 'g' + c.toLowerCase(), c: c, l: l.id, p: q.id, n: '', ph: '', nt: nt, rid: rid, at: now, snap: { pct: q.pct, cids: afiOn(q.cids), pick: q.pick, months: q.months, devs: q.devs, until: until } }; })());
     afiAppend(D, add); D.G = D.G.concat(add);
     var r = afiLeaderView(D, l, now); r.added = add.map(function (g) { return g.id; }); return r;
   }
@@ -252,7 +344,7 @@ function afiLeader(act, p, now) {
   }
   if (act === 'drop') {
     var g = afiGet(D.G, p.id); if (!g || g.l !== l.id) return afiErr('Không tìm thấy suất này.');
-    var s = afiSt(g, now); if (s !== 'new' && s !== 'exp') return afiErr('Suất đã kích hoạt thì chỉ quản trị thu hồi được.');
+    var s = afiSt(g, now); if (g.held && s === 'new') return afiErr('Mã này đã có người nhận nên chỉ quản trị thu hồi được.'); if (s !== 'new' && s !== 'exp') return afiErr('Suất đã kích hoạt thì chỉ quản trị thu hồi được.');
     g.offAt = now; g.offBy = l.id; afiSave(D, 'G', g);
   }
   return afiLeaderView(D, l, now);
@@ -262,7 +354,7 @@ function afiUse(act, p, now) {
   var dev = mqOwner(p.dev), D, g;
   if (act === 'check') { /* app hỏi các mã đã kích hoạt trên máy này còn hiệu lực không (quản trị thu hồi thì app đóng khóa) */
     if (!dev) return afiErr('dev'); D = afiLoad(); var out = {};
-    String(p.codes || '').split(',').slice(0, 20).map(afiCode).forEach(function (c) { var x = D.G.filter(function (y) { return y.c === c; })[0]; if (x && (x.devs || []).indexOf(dev) >= 0) out[c] = afiSt(x, now); else if (x && (x.old || []).indexOf(dev) >= 0) out[c] = x.offAt ? 'off' : 'moved'; });
+    String(p.codes || '').split(',').slice(0, 20).map(afiCode).forEach(function (c) { var x = D.G.filter(function (y) { return y.c === c; })[0]; if (x && (x.devs || []).indexOf(dev) >= 0) out[c] = afiSt(x, now); else if (x && (x.old || []).indexOf(dev) >= 0) out[c] = x.offAt ? 'off' : 'moved'; else if (!x && (',' + mqProp('AFI_GONE') + ',').indexOf(',' + c + ',') >= 0) out[c] = 'off'; });
     return { ok: true, st: out };
   }
   var code = afiCode(p.code); if (code.length !== 8) return afiErr('code');
@@ -277,7 +369,11 @@ function afiUse(act, p, now) {
     if (g.ph && ph !== g.ph) return afiErr('phone', { g: afiMember(D, g, dev, now) });
     if (g.devs.indexOf(dev) < 0) {
       if (g.devs.length >= g.snap.devs) return afiErr('devs', { g: afiMember(D, g, dev, now) });
-      if (g.snap.pick === 'one' && !g.pick) { if (g.snap.cids.indexOf(p.cid) < 0) return afiErr('cid', { g: afiMember(D, g, dev, now) }); g.pick = [p.cid]; }
+      if (!g.actAt) { var can = afiCids(g); if (p.cid && can.indexOf(p.cid) < 0) return afiErr('cid', { g: afiMember(D, g, dev, now) }); 
+        /* Tạo tài khoản xong, chưa chọn khóa: giữ mã cho số này, chưa mở khóa nào, chưa tính là một máy */
+        if (!p.cid && g.snap.pick === 'one' && !g.pick && can.length > 1) { if (!g.held) { g.held = now; g.ph = ph; g.n = afiStr(p.name, 60); afiSave(D, 'G', g); } return { ok: true, g: afiMember(D, g, dev, now) }; }
+        if (g.snap.pick === 'one' && !g.pick && can.length === 1) g.pick = can.slice(); }
+      if (g.snap.pick === 'one' && !g.pick) { if (afiCids(g).indexOf(p.cid) < 0) return afiErr('cid', { g: afiMember(D, g, dev, now) }); g.pick = [p.cid]; }
       if (!g.ph) g.ph = ph; if (!g.n) g.n = afiStr(p.name, 60);
       g.devs.push(dev); g.old = (g.old || []).filter(function (o) { return o !== dev; }); if (!g.actAt) g.actAt = now; afiSave(D, 'G', g);
     }

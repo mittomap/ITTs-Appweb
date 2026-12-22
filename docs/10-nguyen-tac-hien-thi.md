@@ -484,9 +484,17 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Vùng tối có chủ ý (khung video, khung gọi Zoom, lớp phủ sau hộp thoại, chân trang web) thì giữ.
 - Kiểm: `scripts/sang-test.js` (smoke gọi sẵn), máy giả lập chế độ tối.
 
+## 46. Màn mở đầu của khách phải tạo ấn tượng: vào là học luôn, có bạn đồng hành bên cạnh (22/12/2026, anh: "app lúc chưa đăng nhập cần phải tạo được ấn tượng"; "là vừa vào app chưa đăng nhập thấy cái này đó hả????")
+
+- Màn đầu tiên khách thấy không phải biểu mẫu. Bé đồng hành là nhân vật chính (hình lớn, chào bằng giọng của bé), khách làm ngay một câu thật của kỳ thi, bé phản hồi, rồi mới mời Học thử Buổi 1 hoặc Tìm lộ trình.
+- Đổi bé thì cả màn đổi màu và giọng nói. Hiệu ứng nhỏ (bé nhảy khi đúng, nghiêng đầu khi sai) tắt khi bật giảm chuyển động.
+- Luôn có lối đi thẳng cho người vội ngay trong màn đầu (Tìm lộ trình, Xem học phí, Trải nghiệm). Khách quay lại vẫn vào màn mở đầu, có nút Xem tiếp lộ trình.
+- Biểu mẫu nhiều câu chỉ hiện sau khi khách bấm bắt đầu, mỗi câu có một lời dẫn ngắn của bé. Không dải ảnh chụp tĩnh, không nền tối, không khung "?" chờ dữ liệu ở màn đầu.
+- Bài kiểm 5 giây: người chưa biết app xem màn đầu 5 giây phải nói được "app luyện thi, vào là làm thử được, có bé nói chuyện với mình". Trả lời kiểu "trang khảo sát", "trang tư vấn" là chưa đạt.
 
 
-## 46. Số tháng là kết quả tư vấn, không thúc mua dài (anh 22/12/2026: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá nhân hoá")
+
+## 47. Số tháng là kết quả tư vấn, không thúc mua dài (anh 22/12/2026: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá nhân hoá")
 - Chỗ chọn số tháng (Tư vấn đạt mục tiêu, Học phí khách, Trang chủ khách, Mua thêm, Thanh toán, web giới thiệu) không có nhãn "tiết kiệm %", ngôi sao "Nên chọn", giá gạch do mua dài, câu "mua càng nhiều càng rẻ". Giá gạch chỉ dùng cho Early bird (có nhãn Early bird).
 - Thanh trượt đặt sẵn ở số tháng gợi ý theo lộ trình của học viên (`A.moNeed`). Dưới thanh trượt luôn có tổng tiền, giá mỗi tháng, và một câu so với lộ trình (`A.moFit`): vừa, thiếu (nói được gia hạn sau, không dọa), dư (nói nhẹ là dư). Chưa tư vấn thì thay bằng một câu minh bạch về bậc giá (`A.moTier`), không %.
 - Công thức giá giữ nguyên; chỉ đổi cách nói.

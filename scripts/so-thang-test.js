@@ -25,7 +25,7 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
   const show = async (c, stale) => {
     await p.evaluate(([c, stale]) => { localStorage.setItem('itts-goal', JSON.stringify({ exam: c.ex, goal: c.g, nowMode: 'self', now: c.now, whenMode: c.wm, when: c.w, hpd: c.h, pace: 'mid', focus: 'app', tk: {}, gf: { goal: 1, when: 1, now: 1, hpd: 1 } }));
       sessionStorage.clear(); if (stale) sessionStorage.setItem('itts-g-mo-' + c.ex, JSON.stringify({ m: 11, gm: 0 })); location.hash = '#/hoc-thu'; }, [c, stale]);
-    await p.waitForTimeout(120); await p.evaluate(() => { location.hash = '#/'; }); await p.waitForTimeout(350); return read(); };
+    await p.waitForTimeout(120); await p.evaluate(() => { location.hash = '#/tu-van'; }); await p.waitForTimeout(350); return read(); };
   for (const [i, c] of combos.entries()) {
     const k = `${c.ex} ${c.now}→${c.g} ${c.wm === 'none' ? 'không ngày thi' : c.w + ' tuần'} ${c.h} giờ`;
     const s = await show(c, i % 2 === 0); if (!s.big || s.m == null) { check(false, k + ': chưa ra màn kết quả ' + JSON.stringify(s).slice(0, 200)); continue; }
