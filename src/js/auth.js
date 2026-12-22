@@ -97,6 +97,15 @@
       ls(k, JSON.stringify(st));
       go(id); return '';
     },
+    /* Đổi mật khẩu: chỉ tài khoản tự tạo (tài khoản mẫu dùng chung thì không đổi). '' là xong. Bản thật đổi ở máy chủ (docs/04) */
+    canPass: !!who && !BUILTIN[who],
+    changePass(old, nw) {
+      const L2 = accounts(), a = L2.find((x) => x.id === who); if (!a) return { f: 'old', m: 'Chưa đăng nhập.' };
+      if (a.pw !== hash(String(old || ''))) return { f: 'old', m: 'Mật khẩu hiện tại chưa đúng.' };
+      if (String(nw || '').length < 5) return { f: 'new', m: 'Mật khẩu mới có ít nhất 5 ký tự.' };
+      if (String(nw) === String(old)) return { f: 'new', m: 'Mật khẩu mới đang trùng mật khẩu cũ.' };
+      a.pw = hash(String(nw)); ls(AK, JSON.stringify(L2)); return null;
+    },
     /* Xóa tài khoản đang đăng nhập khỏi máy này (chỉ tài khoản tự tạo, không xóa demo, admin): bỏ khỏi itts-accounts và xóa mọi dữ liệu ~u<id>, rồi về khách */
     removeAccount() {
       if (!who || BUILTIN[who] || !L) return;

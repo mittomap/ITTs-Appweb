@@ -12,12 +12,13 @@ ESB=${ESBUILD:-"npx --yes esbuild@0.28.2"}
 sed -i -E "s/\?v=[0-9]+/?v=$V/g" dev.html admin.html src/js/app.js
 sed -i -E "s#dist/app(-[0-9]+)?\.(js|css)#dist/app-$V.\2#g" admin.html
 grep -q 'dist/app-[0-9]*\.js[^"]*" onerror' admin.html || sed -i -E 's#(<script src="dist/app-[0-9]+\.js\?v=[0-9]+")>#\1 onerror="if(!/[?\&]r=/.test(location.search))location.replace(location.pathname+\x27?r=\x27+Date.now()+location.hash)">#' admin.html
-# Giữ lại các bản đóng gói trong 6 giờ gần nhất (ít nhất 12 bản): trang HTML cũ còn trong bộ nhớ đệm của trình duyệt
+# Giữ lại các bản đóng gói trong 1 giờ gần nhất (ít nhất 12 bản): trang HTML cũ còn trong bộ nhớ đệm của trình duyệt
 # (GitHub Pages cho đệm 10 phút; hv-<V>.js lỗi thì trang tự tải lại; update.js nhắc tải bản mới) vẫn tìm thấy đúng file
 # nó trỏ tới, không bị trang trắng. Bản cũ hơn thì xóa, kể cả hv/bai/css mồ côi không còn app-<V>.js đi kèm.
 # (17/12/2026: giữ 2 ngày làm dist/ phình 1841 file, 5,3 GB, gấp 5 lần giới hạn 1 GB của GitHub Pages.)
+# (22/12/2026: nhiều thread đẩy liên tục, 6 giờ đã là 1.085 file, 3,6 GB, nên hạ còn 1 giờ.)
 rm -f dist/app.js dist/app.css
-KEEP_AFTER=$((V - 21600))
+KEEP_AFTER=$((V - 3600))
 KEEP_LAST=$(ls dist/app-*.js 2>/dev/null | sed -E 's#.*app-([0-9]+)\.js#\1#' | sort -n | tail -n 12 | tr '\n' ' ')
 for f in dist/app-*.js dist/app-*.css dist/hv-*.js dist/bai-*.js; do
   [ -e "$f" ] || continue

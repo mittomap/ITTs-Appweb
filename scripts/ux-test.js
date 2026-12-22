@@ -1,0 +1,51 @@
+/* Việc hằng ngày của học viên (docs/10 mục "Kiểm theo việc"): việc cần làm phải thấy ngay hoặc cách 1-2 lần bấm, không mất bài đang làm, xem lại được bài đã nộp.
+   Chạy: python3 -m http.server 8765 & node scripts/ux-test.js  (smoke-test.js tự gọi). Không gọi máy chủ thật. */
+const { chromium } = require('playwright');
+const B = process.env.BASE || 'http://localhost:8765/index.html', DAY = 864e5;
+const buy = (cid, ago, months) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: months || 6, price: 1, paid: 1 });
+const WHO = { demo: null, moi: [buy('vstep-b1', 0)], hai: [buy('vstep-b1', 20), buy('aptis-b1', 20)], het: [buy('vstep-b1', 240)], toeic: [buy('toeic-450', 5)], chua: [] };
+let fail = 0; const check = (ok, t) => { console.log((ok ? 'OK  ' : 'LỖI ') + t); if (!ok) fail++; };
+(async () => {
+  const b = await chromium.launch();
+  const open = async (who, w) => {
+    const c = await b.newContext({ viewport: { width: w, height: w < 700 ? 844 : 768 }, isMobile: w < 700, hasTouch: w < 700 }), p = await c.newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(e.message));
+    await p.route(/script\.google\.com|youtube|ytimg/, (r) => r.abort()); await p.goto(B);
+    await p.evaluate(([id, items]) => { localStorage.clear(); sessionStorage.setItem('itts-login', id); localStorage.setItem('itts-tour-off', '1');
+      if (items) { localStorage.setItem('itts-accounts', JSON.stringify([{ id, name: 'Lan', phone: '0900000001', pw: 'x' }])); localStorage.setItem('itts-app-v1~u' + id, JSON.stringify({ ownedCourses: items.map((i) => i.cid), course: (items[0] || {}).cid || 'vstep-b1', profile: { name: 'Lan' }, account: { v2: 1, v3: 1, items } })); } }, [who, WHO[who]]);
+    p.to = async (h) => { await p.goto('about:blank'); await p.goto(B + h); await p.waitForTimeout(350); }; await p.to('#/'); return p;
+  };
+  await Promise.all([390, 1366].map(async (w) => {
+    /* 1) Trang chủ: nút học tiếp / gia hạn ngay màn đầu cho mọi loại học viên; không tràn ngang */
+    for (const who of Object.keys(WHO)) {
+      const p = await open(who, w), r = await p.evaluate(() => { const a = document.querySelector('.bd-hero .acts .b-r'), R = a && a.getBoundingClientRect(); return { y: R ? R.bottom : 9999, h: innerHeight, over: document.documentElement.scrollWidth > innerWidth + 1, two: [...document.querySelectorAll('.bd-hero .acts a')].map((x) => x.textContent.trim()) }; });
+      check(r.y < r.h - 70 && !r.over, `${w}px ${who}: việc chính ở màn đầu Trang chủ (${r.two.join(' | ')})`);
+      if (who === 'hai') check(/^(APTIS|VSTEP): Buổi/.test(r.two[1] || ''), `${w}px hai kỳ thi: Trang chủ có lối vào cả hai`);
+      if (who === 'het') check(await p.locator('.exp-note [data-renew]').first().evaluate((e) => e.getBoundingClientRect().bottom < innerHeight), `${w}px hết hạn: nút Gia hạn ở màn đầu`);
+      /* 2) Trợ giúp: một lần bấm thấy Zalo, hotline, hướng dẫn */
+      await p.click('[data-hub=help]'); check(await p.locator('.dlg-hub [data-dlg=zalo], .dlg-hub a[href^="tel:"], .dlg-hub [data-dlg=tour]').count() >= 3, `${w}px ${who}: nút ? có hướng dẫn, Zalo, hotline`); await p.keyboard.press('Escape');
+      /* 3) Điện thoại: mọi trang chính cách tối đa 2 lần bấm */
+      if (w < 700) { await p.click('.tabbar [data-hub=more]'); const L = await p.$$eval('.dlg-hub a, .tabbar a', (a) => a.map((x) => x.getAttribute('href'))); const need = ['#/', '#/khoa-hoc', '#/luyen-tap', '#/thi-thu', '#/hoi-mentor', '#/tien-do', '#/module', '#/dang-ky-thi', '#/ho-so']; const miss = need.filter((x) => !L.includes(x)); check(!miss.length && L.some((x) => /so-cau-sai$/.test(x)), `${w}px ${who}: thanh dưới + Thêm đủ mọi trang${miss.length ? ', thiếu ' + miss : ''}`);
+        await p.click('.dlg-hub a[href="#/tien-do"]'); await p.waitForTimeout(250); check(await p.evaluate(() => location.hash === '#/tien-do' && !document.querySelector('.dlg-hub')), `${w}px ${who}: bấm mục trong Thêm thì mở trang, đóng hộp`); }
+      check(!p.errs.length, `${w}px ${who}: không lỗi JS ${p.errs[0] || ''}`); await p.context().close();
+    }
+    const p = await open('demo', w);
+    /* 4) Ba Sổ câu sai đi qua lại được */
+    await p.to('#/luyen-tap/so-cau-sai'); check(await p.locator('.ws-books a').count() === 3, `${w}px Sổ câu sai: có đủ ba sổ`);
+    await p.click('.ws-books a:first-child'); await p.waitForTimeout(300); check(/khoa-hoc\/.*so-cau-sai/.test(await p.evaluate(() => location.hash)) && await p.locator('.ws-books [aria-current=page]').count() === 1, `${w}px Sổ câu sai: sang sổ Buổi học`);
+    /* 7) Trang khóa: có nút tới buổi kế tiếp ngay đầu trang; danh sách dài thì gập */
+    await p.to('#/khoa-hoc/vstep-b1'); check(await p.locator('[data-tour-at=course-go]').evaluate((e) => e.getBoundingClientRect().bottom < innerHeight).catch(() => false) && await p.locator('.sess-now').count() === 1, `${w}px trang khóa: nút và nhãn buổi tiếp theo`);
+    const n0 = await p.locator('.sess-row').count(); await p.click('[data-allses]'); await p.waitForTimeout(150); check(await p.locator('.sess-row').count() > n0, `${w}px trang khóa: Xem đủ mở hết danh sách`);
+    /* 5) Thoát giữa bài nhiều câu, quay lại không mất câu đã chọn */
+    const u = await p.evaluate(() => { const A = App; for (const c of A.COURSES.filter((x) => x.owned)) for (const S of A.sessionsOf(c.id)) for (let i = 0; i < S.parts.length; i++) for (let g = 0; g < S.parts[i].pages.length; g++) { const q = S.parts[i].pages[g]; if (q.kind !== 'passage' || (q.qs || []).length < 3 || !(q.qs[0].opts || []).length) continue; const L = A.store.lesson(S.id); L.parts = {}; L.parts[i] = { qi: g, res: {}, hearts: 5, streak: 0, best: 0, xp: 0, done: false }; L.part = i; A.openSession(S.id, true); A.store.save(); return A.url.lesson(S.id, i); } return ''; });
+    if (u) { await p.to(u); const sel = () => p.evaluate(() => document.querySelectorAll('.opt.sel,.opt[aria-pressed=true],.opt[aria-checked=true]').length); await p.locator('.opt').nth(1).click(); await p.waitForTimeout(150); const a = await sel(); await p.to('#/'); await p.to(u); check(a > 0 && await sel() === a, `${w}px thoát giữa bài nhiều câu rồi vào lại: còn câu đã chọn (${a})`); } else check(false, 'không tìm thấy bài nhiều câu để thử');
+    /* 6) Nộp đề luyện rồi mở lại xem được kết quả, từ thẻ đề và từ Tiến độ */
+    const id = await p.evaluate(() => App.PRACTICE.find((x) => x.skill === 'reading').id); await p.to(await p.evaluate((i) => App.url.exam(i, true), id));
+    await p.evaluate(() => { for (let k = 0; k < 40; k++) { const q = [...document.querySelectorAll('.eq')].find((x) => !x.dataset.dd && x.querySelector('.opt')); if (!q) break; q.dataset.dd = 1; q.querySelectorAll('.opt')[1].click(); } [...document.querySelectorAll('button')].find((x) => /^(Nộp|Xem kết quả)/.test(x.textContent.trim())).click(); });
+    await p.waitForTimeout(300); const d = await p.$('.dlg [data-dlg="1"]'); if (d) await d.click(); await p.waitForTimeout(200);
+    await p.to('#/tien-do'); const h = await p.locator('.hist a').first().getAttribute('href').catch(() => ''); await p.to(h || '#/'); check(/ket-qua$/.test(h || '') && /Kết quả/i.test(await p.innerText('#app')), `${w}px Tiến độ: bấm lịch sử mở lại bài đã nộp`);
+    /* 8) Bài thầy giao: khi chưa có bài thì nói rõ và có việc để làm tiếp */
+    await p.to('#/bai-giao'); check(await p.locator('#view .btn, #view .hb-row').count() > 0, `${w}px Bài thầy giao: không phải trang cụt`);
+    check(!p.errs.length, `${w}px không lỗi JS ${p.errs[0] || ''}`); await p.context().close();
+  }));
+  await b.close(); console.log(fail ? fail + ' lỗi' : 'ux-test: đạt hết'); process.exit(fail ? 1 : 0);
+})();

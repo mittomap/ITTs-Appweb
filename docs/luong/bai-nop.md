@@ -36,3 +36,5 @@ Anh giao 22/12/2026: "sau mỗi bài đều sẽ có: tài liệu thầy gửi, 
 ## Kiểm
 
 `node scripts/homework-test.js` (~1 phút, máy chủ giả): luật máy chủ và luồng học viên, quản trị, Cổng Mentor.
+
+**Trang gom bài** `#/bai-giao` (`views/hub.js`, `A.views.homework`, dữ liệu `A.hw.rec`/`pull`): mọi bài thầy giao đã tới lượt, kèm trạng thái, điểm. Sửa trạng thái bài thì kiểm cả trang này.

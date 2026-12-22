@@ -71,7 +71,7 @@
   const HOLD = () => Math.max(1, +A.payInfo().holdMins || 15) * 60;
   const REF = (oid) => (String(A.payInfo().refPrefix || '').trim() || 'TT') + ' ' + oid;
   /* Chuyển khoản thật qua VietQR (anh chốt 22/12/2026): đủ Mã ngân hàng + Số tài khoản + máy chủ (A.afi.api, chung máy chủ Hỏi Mentor) và không tắt "Nhận tiền thật"
-     thì QR quét được, đơn gửi về máy chủ (scripts/apps-script/order.gs), nhân viên bấm Đã nhận tiền ở admin › Bán hàng › Đơn chuyển khoản, app tự mở quyền lợi.
+     thì QR quét được, đơn gửi về máy chủ (scripts/apps-script/order.gs), nhân viên bấm Đã nhận tiền ở admin › Việc cần xử lý › Đơn chuyển khoản, app tự mở quyền lợi.
      Thiếu một trong các thứ đó: thanh toán mô phỏng như cũ */
   const ACCT = () => String(A.payInfo().accountNo || '').replace(/\s+/g, '');
   const ordApi = () => (A.afi && A.afi.api ? A.afi.api() : '');
