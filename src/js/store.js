@@ -2,7 +2,7 @@
 (function (A) {
   const KEY = 'itts-app-v1';
   const blank = () => ({
-    profile: { name: '', target: 'B2', examDate: '', dailyGoal: 0, /* 0 = theo mục tiêu mặc định trong admin (A.dailyGoal) */ theme: 'light' },
+    profile: { name: '', target: 'B2', examDate: '', dailyGoal: 0 /* 0 = theo mục tiêu mặc định trong admin (A.dailyGoal) */ },
     course: 'vstep-b1',
     xp: 0,
     activity: {},
@@ -52,11 +52,5 @@
       return n;
     },
     addTest(r) { S.tests.unshift(Object.assign({ date: new Date().toISOString() }, r)); S.tests = S.tests.slice(0, 50); save(); if (r.skill === 'mock' && A.titles) A.titles.check(900); /* điểm thi thử có thể mở danh hiệu */ }
-  };
-
-  A.applyTheme = () => {
-    const t = S.profile.theme;
-    const dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   };
 })(window.App);

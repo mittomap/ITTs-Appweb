@@ -5,7 +5,7 @@
    - Tự làm mới mỗi ngày: lần đầu mở app trong ngày (hoặc quay lại tab khi đã sang ngày mới), toàn bộ tiến độ trên máy
      được dựng lại từ đầu, mọi mốc thời gian tính tương đối so với hôm nay (học 3 buổi, chuỗi 12 ngày, thi sau 45 ngày...).
      Những gì người xem tự làm trong ngày giữ tới hết ngày, hôm sau về lại bộ mẫu.
-   - Giữ lại sở thích của người xem: giao diện sáng/tối, bạn đồng hành và tên tự đặt.
+   - Giữ lại sở thích của người xem: bạn đồng hành và tên tự đặt.
    - Phản ánh và hồ sơ thi mẫu mang cờ demo: làm mới chỉ thay phần mẫu, phản ánh và hồ sơ người xem tự gửi được giữ.
    - Tắt công tắc: lần mở app sau xóa sạch dữ liệu mẫu, người dùng bắt đầu trống như khi chạy thật.
    Dữ liệu dựng bằng chính nội dung khóa, đề luyện, đề thi thử đang có (kể cả nội dung admin đã xuất bản),
@@ -51,12 +51,11 @@
 
   /* Xóa tiến độ, giữ sở thích của người xem */
   function wipe() {
-    const old = store.get(), theme = old.profile && old.profile.theme, keep = {};
+    const old = store.get(), keep = {};
     KEEP.forEach((k) => { if (old[k] != null) keep[k] = old[k]; });
     store.reset();
     const S = store.get();
     Object.assign(S, keep, { mig2: 1, contentRev: REV, unlockAll: false }, old.sesR ? { sesR: old.sesR } : {});
-    if (theme) S.profile.theme = theme;
     dropMocks();
     writeL(LS.reports, readL(LS.reports).filter((r) => !r.demo));
     writeL(LS.regs, readL(LS.regs).filter((r) => !r.demo));

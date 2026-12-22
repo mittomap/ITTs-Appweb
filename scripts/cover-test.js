@@ -30,7 +30,6 @@ const { chromium } = require('playwright');
     const bad = await setCover('nope/missing.png');
     ok(!bad.cls.includes('has-img') && !bad.img, `${file}: link ảnh hỏng thì rơi về nền màu, không vỡ`);
     await p.evaluate(() => localStorage.removeItem('itts-admin-draft')); await p.reload(); await p.waitForSelector('.course-card');
-    await p.evaluate(() => { document.documentElement.dataset.theme = 'dark'; }); await p.waitForTimeout(200); 
   }
   ok(errs.length === 0, 'không có lỗi JS' + (errs.length ? ': ' + errs.join('; ') : ''));
   await b.close(); process.exit(fail ? 1 : 0);
