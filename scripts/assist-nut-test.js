@@ -10,7 +10,7 @@ const CH = { VSTEP: ['chặng b1 b2 vstep', 'B2'], APTIS: ['chặng b1 b2 aptis'
 const mk = async (b, opt, who) => {
   const c = await b.newContext(opt), p = await c.newPage(); p.setDefaultTimeout(8000); await p.route(/script\.google/, (r) => r.fulfill({ json: { ok: true, list: [] }, headers: { 'access-control-allow-origin': '*' } }));
   if (who === 'khách') await c.addInitScript(() => sessionStorage.setItem('itts-login', '')); p.on('pageerror', (e) => check(false, who + ' lỗi trang ' + e.message));
-  await p.goto(BASE + 'dev.html#/', { timeout: 40000 }); await p.waitForSelector('.tutor-cam'); if (who === 'chưa mua') await p.evaluate(() => { App.COURSES.forEach((c) => { c.owned = false; }); });
+  await p.goto(BASE + 'dev.html#/', { timeout: 40000 }); await p.waitForSelector('.tutor-cam:visible, .gx-stbe:visible'); if (who === 'chưa mua') await p.evaluate(() => { App.COURSES.forEach((c) => { c.owned = false; }); });
   const U = { p, c, ph: !!opt.isMobile, T: `${who}${opt.isMobile ? ' (iPhone)' : ''}: ` };
   U.open = async () => { if (!await p.locator('.as-box').count()) await p.evaluate(() => App.assistOpen()); await p.waitForSelector('.as-box'); };
   /* Về trạng thái mới tinh: không nhớ kỳ thi nào, đứng ở from */

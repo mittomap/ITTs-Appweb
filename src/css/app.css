@@ -4368,3 +4368,36 @@ a.ws-chip{text-decoration:none}
 @media (max-width:900px){.gx-showt .gx-dev.ph{height:128px}}
 .gx-olegs li{min-width:128px}.gx-olegs span{white-space:nowrap}
 @media (max-width:759px){body:has(.gx-ostage,.gx-fside) .tutor-cam{width:52px;height:52px}body:has(.gx-ostage,.gx-fside) .tutor-cam svg{width:44px;height:44px}body:has(.gx-ostage,.gx-fside) .tutor-fab{right:8px}} /* trang khách đã có bé sân khấu: bé nổi nhỏ lại, ít che thẻ */
+/* Sân khấu vòng 2 (.gx-stg, guest.js stageOf): khung điện thoại chiếu cảnh cận quay từ app thật, bé đứng cạnh khung nói theo từng lúc của cảnh. Bé không đè lên khung. */
+.gx-stg{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:14px}
+.gx-stg .gx-dev.ph{width:clamp(230px,21vw,286px);max-width:none;margin:0;padding:8px;border-radius:36px;box-shadow:0 34px 60px -24px rgba(40,20,0,.45),0 0 0 1px rgba(0,0,0,.04)}
+.gx-stg .gx-dev.ph video,.gx-stg .gx-dev.ph img{border-radius:28px;aspect-ratio:9/16;width:100%;height:auto}
+.gx-stbe{display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding-bottom:28px;min-width:0}
+.gx-stbe .gx-obub{border-radius:20px 20px 6px 20px;font-size:15.5px;max-width:260px;flex:none}
+.gx-stbe .gx-oart{margin-right:18px;line-height:0}
+.gx-stbe .gx-obub.gx-pop{animation:gxPop2 .35s ease-out}
+@keyframes gxPop2{from{transform:translateY(6px) scale(.97);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.gx-stbe .gx-obub.gx-pop{animation:none}}
+.gx-ostage{gap:10px}.gx-ostage .gx-ocap{text-align:right}
+.gx-pclip .gx-stg .gx-dev.ph{width:210px}.gx-pclip .gx-stbe .gx-obub{font-size:14px}
+.gx-showt .gx-dev.ph{height:300px;padding:0;display:block;border-radius:0;background:#EDEAE5}.gx-showt .gx-dev.ph video,.gx-showt .gx-dev.ph img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 30%;border-radius:0}
+@media (max-width:900px){.gx-showt{flex-direction:column}.gx-showt .gx-dev.ph,.gx-showt .gx-dev{width:100%;height:240px}.gx-showt .gx-dev.ph video,.gx-showt .gx-dev.ph img{height:100%}}
+@media (max-width:759px){.gx-stg{grid-template-columns:minmax(0,1fr) 188px;gap:8px}.gx-stg .gx-dev.ph{width:188px;padding:6px;border-radius:28px}.gx-stg .gx-dev.ph video,.gx-stg .gx-dev.ph img{border-radius:22px}.gx-stbe{padding-bottom:12px}.gx-stbe .gx-obub{font-size:14px;padding:10px 12px}.gx-stbe .gx-oart{margin-right:6px}.gx-stbe .gx-oart svg{width:68px;height:68px}.gx-ostage .gx-ocap{text-align:left}}
+html.gx-stg-in:not(:has(.as-box)) .tutor-fab.quiet{opacity:0;visibility:hidden;transform:scale(.8);transition:opacity .2s,visibility .2s,transform .2s}
+.tutor-fab{transition:opacity .2s,visibility .2s,transform .2s}
+/* Đăng nhập theo hình ảnh khách (docs/10 mục 49): đầu hộp có bé và nền ấm màu bé, bo như thẻ khách */
+.lg-dlg{border-radius:22px;border:0}
+.lg-head{display:flex;align-items:center;gap:14px;margin:-24px -24px 4px;padding:22px 52px 18px 24px;background:radial-gradient(420px 180px at 90% 0%,color-mix(in srgb,var(--bac,#C2410C) 20%,transparent) 0%,transparent 70%),var(--gxP,#F7F4F1);border-radius:22px 22px 0 0}
+.lg-head .lg-be{flex:none;line-height:0}.lg-head h2{font-size:24px;letter-spacing:-.01em}
+.lg-dlg .lg-go{width:100%;justify-content:center;padding-block:13px;font-size:16px;border-radius:14px}
+/* Thanh toán của khách khớp hình ảnh khách (docs/10 mục 49): nền giấy ấm, thẻ trắng bo 22, không viền, chữ tiêu đề cùng bậc; rõ ràng trước, không trang trí thêm */
+html:has(.g-top) .co-grid .card{border:0;border-radius:22px;box-shadow:0 18px 40px -26px rgba(60,30,12,.4),0 1px 4px rgba(60,30,12,.06)}
+html:has(.g-top) .co-grid h2{letter-spacing:-.01em}
+html:has(.g-top) .co-grid .co-tot b,html:has(.g-top) .co-grid .co-sumrow b{letter-spacing:-.02em}
+html:has(.g-top) .shell:has(.co-grid){background:var(--gxP)}
+
+/* Bé trên sân khấu cũng là bé trợ lý: bấm để hỏi (bé nổi ẩn khi sân khấu trong tầm mắt) */
+.gx-stbe{cursor:pointer}
+/* Thanh toán của khách: nút đi tiếp đặc như nút chính các trang khách, thanh dính nền đặc */
+html:has(.g-top) .co-bar .btn.b-r{background:var(--ac);color:#fff;border:0;box-shadow:0 4px 0 var(--acD);white-space:nowrap}
+@media (max-width:600px){html:has(.g-top) .co-bar .btn{min-width:0}}

@@ -33,8 +33,8 @@ const chat = async (b, name, opt, guest) => {
   if (guest) await c.addInitScript(() => sessionStorage.setItem('itts-login', ''));
   const shot = async (n) => { if (SHOT) { fs.mkdirSync(SHOT, { recursive: true }); await p.waitForTimeout(350); await p.screenshot({ path: `${SHOT}/${opt.isMobile ? 'dt' : 'mt'}-${guest ? 'khach' : 'hv'}-${n}.png` }); } };
   const ask = async (q) => { await p.fill('.as-form textarea', q); await p.press('.as-form textarea', 'Enter'); await p.waitForFunction((q) => { const m = [...document.querySelectorAll('.as-log > .as-m')], i = m.map((x) => x.classList.contains('as-me') && x.textContent.trim() === q).lastIndexOf(true); return i >= 0 && m[i + 1] && !m[i + 1].classList.contains('as-wait'); }, q); await p.waitForTimeout(150); return p.evaluate(() => [...document.querySelectorAll('.as-log .as-m:not(.as-me)')].pop().innerText); };
-  await p.goto(BASE + 'dev.html#/'); await p.waitForSelector('.tutor-cam'); await p.waitForTimeout(500);
-  await p.click('.tutor-cam'); await p.waitForSelector('.as-box'); check(await p.locator('.as-chip').count() >= 3, T + 'bấm bé mở khung chat, có câu gợi ý'); await shot('1-mo');
+  await p.goto(BASE + 'dev.html#/'); await p.waitForSelector('.tutor-cam:visible, .gx-stbe:visible'); await p.waitForTimeout(500);
+  await p.locator('.tutor-cam:visible, .gx-stbe:visible').first().click(); await p.waitForSelector('.as-box'); check(await p.locator('.as-chip').count() >= 3, T + 'bấm bé mở khung chat, có câu gợi ý'); await shot('1-mo');
   const box = await p.evaluate(async () => { await Promise.all(document.querySelector('.as-box').getAnimations().map((a) => a.finished)); /* đo khi hiệu ứng mở đã xong */ const r = document.querySelector('.as-box').getBoundingClientRect(), f = document.querySelector('.as-foot').getBoundingClientRect(); return { l: r.left >= 0, r: r.right <= innerWidth + .5, b: f.bottom <= innerHeight + .5, w: document.documentElement.scrollWidth <= innerWidth }; });
   check(Object.values(box).every(Boolean), T + 'khung chat nằm gọn trong màn hình', box);
   await p.click('.as-chip >> nth=0'); await p.waitForTimeout(700); check(await p.locator('.as-me').count() === 1 && await p.locator('.as-log > .as-m').count() >= 3, T + 'bấm câu gợi ý có câu trả lời');
@@ -43,7 +43,7 @@ const chat = async (b, name, opt, guest) => {
   if (!guest) { a = await ask('goi cua minh con han toi khi nao'); check(/\d{1,2}\/\d{1,2}|chưa/.test(a), T + 'hỏi hạn gói trả lời theo tài khoản', a.slice(0, 160)); await shot('4-han-goi'); }
   a = await ask('số mình 0912345678 gọi lại tư vấn cho mình với'); check(!JSON.stringify([await p.evaluate(() => localStorage.getItem('itts-as-miss')), sent]).includes('0912345678'), T + 'không lưu, không gửi số điện thoại');
   await p.click('.as-foot [data-as=zalo]'); await p.waitForTimeout(400); const z = await p.evaluate(() => { const d = [...document.querySelectorAll('.dlg')].pop(); return d ? d.innerText + [...d.querySelectorAll('textarea')].map((t) => t.value).join(' ') : ''; }); check(/Zalo/.test(z) && /gọi lại/.test(z), T + 'nút Nhắn tư vấn viên mở khung Zalo kèm câu vừa hỏi', z.slice(0, 200)); await shot('5-zalo');
-  await p.keyboard.press('Escape'); await p.waitForTimeout(200); if (!await p.locator('.as-box').count()) await p.click('.tutor-cam'); check(await p.locator('.as-me').count() >= 3, T + 'mở lại vẫn còn đoạn chat'); await p.click('.as-ic[data-as=x]'); check(!await p.locator('.as-box').count(), T + 'đóng được');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(200); if (!await p.locator('.as-box').count()) await p.locator('.tutor-cam:visible, .gx-stbe:visible').first().click(); check(await p.locator('.as-me').count() >= 3, T + 'mở lại vẫn còn đoạn chat'); await p.click('.as-ic[data-as=x]'); check(!await p.locator('.as-box').count(), T + 'đóng được');
   await c.close();
 };
 
