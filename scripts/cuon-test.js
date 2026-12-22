@@ -76,6 +76,7 @@ const soat = async () => {
         }
       }
       const doc = p.locator('.passage[data-con]').first();
+      await doc.waitFor({ timeout: 800 }).catch(() => {}); /* dấu báo gắn trễ một nhịp trên máy chậm */
       if (await doc.count()) { await doc.evaluate((e) => { e.scrollTop = 0; }); await doc.focus(); await p.keyboard.press('End'); await p.waitForTimeout(500);
         check(await p.locator('.passage').first().evaluate((e) => e.scrollHeight - e.clientHeight - e.scrollTop < 4 && e.getBoundingClientRect().bottom <= innerHeight + 2), o + 'phím End tới cuối bài đọc, dòng cuối nằm trong màn');
         /* chọn đáp án: trang vẽ lại, bài đọc giữ đúng chỗ đang đọc */
