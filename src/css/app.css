@@ -4658,3 +4658,11 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
   .card.quiz>.fb-bar.mini .m{display:none}.card.quiz>.fb-bar.mini>.btn{flex:none;min-height:44px;padding:4px 12px;font-size:14px}
   .card.quiz>.fb-bar.mini .fb-1{display:block;flex:1;min-width:0;min-height:44px;padding:0 4px;border:0;background:none;color:inherit;font:inherit;font-size:15px;font-weight:700;text-align:left;cursor:pointer}
 }
+/* Đường buổi học: dòng tên buổi + trạng thái; cờ đích không tràn mép; hỏi kết quả thi (22/12/2026) */
+.rd-i{grid-column:1/-1;margin-left:16px;margin-right:16px;margin-bottom:16px;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 14px;border-radius:14px;background:var(--card)}
+.rd-i>span{min-width:0;display:grid;gap:2px}.rd-i small{font-size:13px;color:var(--ink2,var(--mute))}.rd-i b{font-size:15px;line-height:1.35}
+.rd-i .btn{flex:none}
+.rd-n.sel:not(.cur)>a{outline:3px solid var(--ink);outline-offset:2px}
+ .pl-askb{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:759px){.tabbar a,.tabbar button.tab{min-width:0;line-height:1.2;text-align:center}.tabbar a>span,.tabbar button.tab>span{max-width:100%;overflow-wrap:anywhere}}
+.card.pf-head{border:0;box-shadow:none;border-radius:28px;background:radial-gradient(620px 320px at 92% 10%,color-mix(in srgb,var(--ac) 30%,transparent) 0%,transparent 72%),color-mix(in srgb,var(--ac) 7%,var(--gxP))}
