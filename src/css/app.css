@@ -3656,3 +3656,11 @@ button.afi-prog{cursor:pointer}
 /* Dòng Mentor ở Trang chủ (pages.js A.homeMentor): một hàng ngang ở mọi cỡ màn, chấm xanh cạnh tiêu đề khi Mentor đang trực */
 .hm-m.gt-s{padding:12px 14px}.hm-m b{display:inline-flex;align-items:center;gap:8px}.hm-dot{width:9px;height:9px;border-radius:50%;background:var(--grn,#16a34a);flex:none}
 @media (max-width:700px){.hm-m.gt-s{flex-direction:row;align-items:center;gap:10px;padding:12px}.hm-m.gt-s>svg:last-child{display:block}}
+
+/* Trang chủ khách: gợi ý rút gọn theo đầu ra (pages.js guestHome, gAdv*): nền trắng trên hero, không viền màu */
+.g-adv{display:flex;flex-direction:column;gap:4px;background:#fff;border-radius:14px;padding:12px 14px;margin:12px 0 4px;max-width:560px}
+.g-adv>small:first-child{color:var(--mut,#64748b);font-size:13px}.g-adv b{font-size:17px;line-height:1.35}.g-adv>span{font-size:14px}
+.g-adv .muted{font-size:13px}.g-adv a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+#g-cmp .sec-h .b-link{font-size:14px}
+#g-cmp .sec-h button.b-link{background:none;border:0;padding:4px 0;cursor:pointer;font:inherit;font-size:14px}
+@media (max-width:640px){.g-hero .g-adv~.acts{flex-direction:column;align-items:stretch}.g-hero .g-adv~.acts .btn{width:100%;justify-content:center;white-space:normal}}
