@@ -402,7 +402,7 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Mọi thứ nằm trên vùng họa tiết phải có **nền đặc**: bóng thoại, thanh chọn (`.bd-seg` nền `--card`, không trong suốt), link có nền viên, hình bé có quầng nền thẻ phía sau. Thanh chọn nền bán trong suốt sẽ lộ họa tiết, coi là lỗi. Nếu trong vùng họa tiết có khối đặc lớn (thẻ học thử của khách), cho họa tiết mờ hẳn trước khối đó; đừng để họa tiết chỉ còn dải mép chạy quanh khối (thành viền hoa văn). Trên điện thoại cột bé xếp dọc gần kín bóng thoại, thanh chọn: họa tiết chỉ là một cụm nhỏ quanh hình bé (mask hình bầu dục), không trải theo cả cột (lỗi 18/12/2026: dải họa tiết mỏng chạy quanh thanh chọn bé và link "Xem phong cách từng bé").
 - Không trông vào "làm mờ dần (mask) cả khung": khung hẹp, trên điện thoại nội dung phủ kín nên họa tiết vẫn lọt sau chữ. Mask chỉ dùng để mép vùng họa tiết mềm (khoảng 40-70px).
 - Không bỏ hẳn họa tiết chỉ vì rối: nền trơn làm app chán (anh 18/12/2026). Sửa bằng cách dời họa tiết sang vùng không có chữ.
-- `--bdm` (họa tiết từng bé) khai báo trong `src/css/app.css`; web giới thiệu đọc qua `sync-from-app.js`. Áp dụng cả app, admin, Cổng Mentor và web giới thiệu. Khi audit, chụp cả điện thoại (360px) và chế độ tối, cả khách lẫn học viên.
+- `--bdm` (họa tiết từng bé) khai báo trong `src/css/app.css`; web giới thiệu đọc qua `sync-from-app.js`. Áp dụng cả app, admin, Cổng Mentor và web giới thiệu. Khi audit, chụp cả điện thoại (360px), cả khách lẫn học viên.
 
 ## 36. Gợi ý, mẹo phải đọc được khi xem lướt (22/12/2026, họp 21/12: "gợi ý quá mờ nhạt")
 - Chữ gợi ý, mẹo dành cho học viên: từ 15px, màu `--ink` hoặc `--ink2`, không dùng `--mute`, không viết hoa cả dòng. Bóng đèn `icon.bulb` màu `--amb`.
@@ -469,3 +469,9 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Chưa biết kỳ thi thì hỏi lại. Kỳ thi app đặt sẵn không phải là lựa chọn của người dùng.
 - Trợ lý làm giúp việc gì thì nói một câu đã làm gì, chỉ nói khi việc đã xong thật; chưa được thì nói thật và chỉ cách làm tiếp.
 - Con số dự kiến (số buổi) không nói như số đang có: "dự kiến 20 buổi, đang mở dần (hiện có 3 buổi)".
+
+## 45. Luôn nền sáng (anh 22/12/2026: "mặc định nền sáng toàn bộ, ko có dùng nền tối")
+- App, admin, Cổng Mentor, web giới thiệu, landing không theo chế độ tối của máy, không có nút chọn nền tối. Không viết lại `[data-theme=dark]` hay `prefers-color-scheme`.
+- Trang HTML mới phải có `<meta name="color-scheme" content="only light">`, `<meta name="darkreader-lock">`, `theme-color` màu sáng; CSS gốc có `color-scheme:only light` (ô nhập, thanh cuộn cũng sáng, trình duyệt không tự làm tối).
+- Vùng tối có chủ ý (khung video, khung gọi Zoom, lớp phủ sau hộp thoại, chân trang web) thì giữ.
+- Kiểm: `scripts/sang-test.js` (smoke gọi sẵn), máy giả lập chế độ tối.
