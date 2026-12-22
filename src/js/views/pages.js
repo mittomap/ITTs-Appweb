@@ -657,18 +657,17 @@
   };
 
   /* ---------- Hồ sơ ---------- */
-  A.views.profile = () => ({
+  /* Thẻ đầu trang giữ hai việc hay cần nhất: Cập nhật thông tin (mở form ngay dưới thẻ) và Đăng xuất (anh 22/12/2026: không để tận cuối trang) */
+  A.views.profile = () => { let editing = /thong-tin$/.test(location.hash); /* #/ho-so/thong-tin: mở sẵn form */
+    const av = (p) => esc((p.name || 'B').trim().charAt(0).toUpperCase()), nm = (p) => esc(p.name || 'Học viên The Tutors'), goalL = () => `Mục tiêu ${esc(A.targetField().exam + ' ' + A.targetField().val)} · ${store.get().xp} XP`;
+    return {
     title: 'Hồ sơ', edit: () => (/ban-dong-hanh/.test(location.hash) ? '#/ban-dong-hanh' : '#/thong-tin-trung-tam'),
     html() {
       const p = store.get().profile;
-      return `<section class="card pad row" style="justify-content:flex-start;gap:18px"><span class="avatar">${esc((p.name || 'B').trim().charAt(0).toUpperCase())}</span><div><h2 style="font-size:22px">${esc(p.name || 'Học viên The Tutors')}</h2><p class="muted">Mục tiêu ${esc(A.targetField().exam + ' ' + A.targetField().val)} · ${store.get().xp} XP</p>${A.titles ? A.titles.chip() : ''}</div></section>
-      <a class="card pad row gb-pcard pf-prog" href="#/tien-do">${A.icon.chart ? A.icon.chart(22) : ''}<span><b>${esc(A.uiTx('profProgT', {}) || 'Tiến độ')}</b><small class="muted">${esc(A.uiTx('profProgS', {}) || 'Kết quả, thời gian học, kỹ năng còn yếu')}</small></span>${A.icon.next(18)}</a>
-      ${A.titles ? A.titles.profileCard() : ''}
-      <a class="card pad row gb-pcard" href="#/so-tay">${A.icon.guide(22)}<span><b>Sổ tay hướng dẫn</b><small class="muted">Ảnh chụp từng màn hình của app, đánh số chỗ cần biết</small></span>${A.icon.next(18)}</a>
-      ${A.accountTable()}${A.orderHistory ? A.orderHistory() : ''}
-      ${A.examRegCard ? A.examRegCard() : ''}
-      <section class="card pad stack" id="buddy"><div><h2 style="font-size:18px">Chọn bạn đồng hành</h2><p class="muted" style="font-size:14px">Bạn đồng hành khen, chọc và động viên bạn trong bài học, tập viết và thi thử. Mỗi bé một giọng, đổi lúc nào cũng được. Bạn có thể đặt tên riêng cho bé, tên mới hiện ở mọi lời thoại (lưu trên máy này).</p></div>${A.buddyCards()}</section>
-      <section class="card pad stack"><h2 style="font-size:18px">Thông tin học tập</h2>
+      const u = A.auth && A.auth.user(), T = A.UI_TEXT || {};
+      return `<section class="card pad pf-head"><span class="avatar">${av(p)}</span><div><h2 style="font-size:22px">${nm(p)}</h2><p class="muted pf-goal">${goalL()}</p>${u ? `<p class="muted pf-acct">${esc(T.acctTitle || 'Tài khoản')}: ${esc(u.phone || u.id + (u.id === 'admin' ? ' · quản trị' : ' · học viên mẫu'))}</p>` : ''}${A.titles ? A.titles.chip() : ''}</div>
+        <div class="pf-acts"><button class="btn b-o btn-sm" data-act="pfedit" aria-expanded="${editing}">${editing ? icon.check(16) : icon.pen(16)} ${esc(editing ? A.uiTx('profEditDone', {}) || 'Xong' : A.uiTx('profEditBtn', {}) || 'Cập nhật thông tin')}</button>${u ? `<button class="btn b-link btn-sm" data-logout>${esc(T.logoutBtn || 'Đăng xuất')}</button>` : ''}</div></section>
+      ${editing ? `<section class="card pad stack" id="pf-info"><div><h2 style="font-size:18px">Thông tin học tập</h2><p class="muted" style="font-size:14px">${esc(A.uiTx('profEditNote', {}))}</p></div>
         <div class="form">
           <div class="field"><label for="f-name">Tên hiển thị</label><input id="f-name" data-f="name" value="${esc(p.name)}" placeholder="Ví dụ: Lan" autocomplete="nickname"></div>
           <div class="field"><label for="f-full">Họ và tên đầy đủ</label><input id="f-full" data-f="fullName" value="${esc(p.fullName || '')}" placeholder="Ví dụ: Nguyễn Thị Lan" autocomplete="name" maxlength="60"></div>
@@ -677,7 +676,13 @@
           ${A.targetInputs('f-target', 'data-f', 'Trình độ mục tiêu')}
           <div class="field"><label for="f-date">Ngày thi dự kiến</label><input id="f-date" type="date" data-f="examDate" value="${esc(p.examDate)}"><a class="pf-plan" href="#/lo-trinh">Xem lộ trình đến ngày thi ›</a></div>
           <div class="field"><label for="f-goal">Mục tiêu XP mỗi ngày</label><select id="f-goal" data-f="dailyGoal">${[...new Set([].concat(A.rule('goalOptions') || [], A.dailyGoal(p)).map(Number).filter((x) => x > 0))].sort((a, b) => a - b).map((x) => `<option value="${x}" ${x === A.dailyGoal(p) ? 'selected' : ''}>${x} XP</option>`).join('')}</select></div>
-        </div></section>
+        </div></section>` : ''}
+      <a class="card pad row gb-pcard pf-prog" href="#/tien-do">${A.icon.chart ? A.icon.chart(22) : ''}<span><b>${esc(A.uiTx('profProgT', {}) || 'Tiến độ')}</b><small class="muted">${esc(A.uiTx('profProgS', {}) || 'Kết quả, thời gian học, kỹ năng còn yếu')}</small></span>${A.icon.next(18)}</a>
+      ${A.titles ? A.titles.profileCard() : ''}
+      <a class="card pad row gb-pcard" href="#/so-tay">${A.icon.guide(22)}<span><b>Sổ tay hướng dẫn</b><small class="muted">Ảnh chụp từng màn hình của app, đánh số chỗ cần biết</small></span>${A.icon.next(18)}</a>
+      ${A.accountTable()}${A.orderHistory ? A.orderHistory() : ''}
+      ${A.examRegCard ? A.examRegCard() : ''}
+      <section class="card pad stack" id="buddy"><div><h2 style="font-size:18px">Chọn bạn đồng hành</h2><p class="muted" style="font-size:14px">Bạn đồng hành khen, chọc và động viên bạn trong bài học, tập viết và thi thử. Mỗi bé một giọng, đổi lúc nào cũng được. Bạn có thể đặt tên riêng cho bé, tên mới hiện ở mọi lời thoại (lưu trên máy này).</p></div>${A.buddyCards()}</section>
       ${(() => { const C = A.contact(), tel = String(C.hotline || '').replace(/[^\d+]/g, ''), row = (k, v) => (v ? `<div class="co-kv-r"><span>${k}</span><b>${v}</b></div>` : '');
         return C.hotline || C.zalo || C.email || (C.branches || []).length ? `<section class="card pad stack" id="lien-he"><div><h2 style="font-size:18px">Liên hệ trung tâm</h2><p class="muted" style="font-size:14px">Cần hỗ trợ về khóa học, thanh toán hay đăng ký thi, bạn gọi hoặc nhắn cho ${esc(C.brand || 'trung tâm')}.</p></div>
           <div class="co-kv">${row('Hotline', tel ? `<a href="tel:${esc(tel)}">${esc(C.hotline)}</a>` : '')}${row('Zalo', C.zalo ? `<a href="https://zalo.me/${esc(String(C.zalo).replace(/[^\d]/g, ''))}" target="_blank" rel="noopener">${esc(C.zalo)}</a>` : '')}${row('Email', C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : '')}${row('Website', /^https?:\/\//.test(C.website || '') ? `<a href="${esc(C.website)}" target="_blank" rel="noopener">${esc(String(C.website).replace(/^https?:\/\//, ''))}</a>` : '')}${[C.facebook, C.facebook2].filter((u) => /^https?:\/\//.test(u || '')).map((u, i, L) => row(L.length > 1 ? 'Fanpage ' + (i + 1) : 'Fanpage', `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(String(u).replace(/^https?:\/\/(www\.)?/, ''))}</a>`)).join('')}${(C.branches || []).filter(Boolean).map((b, i) => row('Cơ sở ' + (i + 1), esc(b))).join('')}</div>${C.company ? `<small class="muted">${esc(C.company)}</small>` : ''}</section>` : ''; })()}
@@ -685,10 +690,11 @@
         <div class="stack" style="gap:6px"><b style="font-size:14px">Chế độ màu</b><div class="seg" role="group" aria-label="Chế độ màu">${[['light', 'Sáng'], ['dark', 'Tối'], ['system', 'Theo máy']].map((t) => `<button data-theme="${t[0]}" aria-pressed="${p.theme === t[0]}">${t[1]}</button>`).join('')}</div></div>
         <div class="stack" style="gap:6px"><b style="font-size:14px">Màu nhấn</b><div class="seg" role="group" aria-label="Màu nhấn">${[['buddy', 'Theo bé đồng hành'], ['brand', 'Đỏ The Tutors']].map((t) => `<button data-bdtheme="${t[0]}" aria-pressed="${(p.bdTheme || 'buddy') === t[0]}">${t[1]}</button>`).join('')}</div><p class="muted" style="font-size:13px">Theo bé: nút chính, mục đang chọn và khung chào đổi sang màu của ${A.buddyName()}. Màu báo đúng/sai không đổi.</p></div></section>
       ${A.demo && A.demo.on() ? `<section class="card pad row"><div><b>Dữ liệu mẫu</b><p class="muted" style="font-size:14px">Bản demo có sẵn tiến độ, câu sai, kết quả, đơn mua để xem đủ cách app vận hành. Dữ liệu tự làm mới mỗi ngày; những gì bạn tự làm hôm nay sẽ được thay bằng bộ mẫu vào ngày mai.</p></div><button class="btn b-o" data-act="reset">Làm mới ngay</button></section>`
-        : `<section class="card pad row"><div><b>Xóa tiến độ trên máy này</b><p class="muted" style="font-size:14px">Tiến độ được lưu trong trình duyệt này. Xóa sẽ không khôi phục được.</p></div><button class="btn b-o" data-act="reset">Xóa tiến độ</button></section>`}${A.auth && A.auth.user() ? (() => { const u = A.auth.user(), T = A.UI_TEXT || {}; return `<section class="card pad row pf-acct"><div><b>${esc(T.acctTitle || 'Tài khoản đang đăng nhập')}</b><p class="muted" style="font-size:14px">${esc(u.phone ? u.name + ' · ' + u.phone : u.id + (u.id === 'admin' ? ' · quản trị' : ' · học viên mẫu'))}</p></div><button class="btn b-o" data-logout>${esc(T.logoutBtn || 'Đăng xuất')}</button></section>${u.phone ? `<section class="card pad row"><div><b>${esc(T.acctDel || 'Xóa tài khoản trên máy này')}</b><p class="muted" style="font-size:14px">${esc(T.acctDelNote || 'Xóa họ tên, số điện thoại, mật khẩu và mọi tiến độ của tài khoản này khỏi trình duyệt. Không khôi phục được.')}</p></div><button class="btn b-o" data-act="delacct">${esc(T.acctDelBtn || 'Xóa tài khoản')}</button></section>` : ''}`; })() : ''}${A.SHOW_ADMIN_LINK ? `<a class="pf-adm" href="admin.html">${A.icon.gear(18)} Trang quản trị</a>` : ''}`;
+        : `<section class="card pad row"><div><b>Xóa tiến độ trên máy này</b><p class="muted" style="font-size:14px">Tiến độ được lưu trong trình duyệt này. Xóa sẽ không khôi phục được.</p></div><button class="btn b-o" data-act="reset">Xóa tiến độ</button></section>`}${u && u.phone ? `<section class="card pad row"><div><b>${esc(T.acctDel || 'Xóa tài khoản trên máy này')}</b><p class="muted" style="font-size:14px">${esc(T.acctDelNote || 'Xóa họ tên, số điện thoại, mật khẩu và mọi tiến độ của tài khoản này khỏi trình duyệt. Không khôi phục được.')}</p></div><button class="btn b-o" data-act="delacct">${esc(T.acctDelBtn || 'Xóa tài khoản')}</button></section>` : ''}${A.SHOW_ADMIN_LINK ? `<a class="pf-adm" href="admin.html">${A.icon.gear(18)} Trang quản trị</a>` : ''}`;
     },
     onClick(b) {
       const p = store.get().profile;
+      if (b.dataset.act === 'pfedit') { editing = !editing; return true; }
       if (b.dataset.theme) { p.theme = b.dataset.theme; store.save(); A.applyTheme(); return true; }
       if (b.dataset.bdtheme) { p.bdTheme = b.dataset.bdtheme; store.save(); A.applyBuddyTheme(); document.querySelectorAll('[data-bdtheme]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.bdtheme === p.bdTheme)); return true; }
       /* Xóa tài khoản tạo trên máy (auth.js): bấm hai lần như Xóa tiến độ. Bản thật phải xóa ở máy chủ (docs/04) */
@@ -701,9 +707,12 @@
     },
     onChange(e) {
       const f = e.target.dataset.f; if (!f) return;
-      A.setProfile(f, f === 'dailyGoal' ? +e.target.value : e.target.value); A.toast('Đã lưu'); return true;
+      A.setProfile(f, f === 'dailyGoal' ? +e.target.value : e.target.value); A.toast('Đã lưu');
+      /* Chỉ thay chữ ở thẻ đầu, không vẽ lại trang: vẽ lại thì Tab sang ô sau mất con trỏ, gõ xong bấm thẳng nút thì mất cú bấm */
+      const H = document.querySelector('.pf-head'), p = store.get().profile; if (!H) return true;
+      H.querySelector('.avatar').innerHTML = av(p); H.querySelector('h2').innerHTML = nm(p); H.querySelector('.pf-goal').innerHTML = goalL();
     }
-  });
+  }; };
 
   A.views.notFound = () => ({ title: 'Không tìm thấy', html: () => `<div class="card empty">${cam('sad', 96)}<h2>Không tìm thấy trang</h2><a class="btn b-r" href="#/">Về trang chủ</a></div>` });
 })(window.App);

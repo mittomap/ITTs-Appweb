@@ -50,8 +50,8 @@
   PAGES.forEach((t) => { BY_K[t.k] = t; });
   /* Dạng làm được bên trong Bài đọc / nghe và trong đề Luyện tập */
   const SUB = ['mc', 'ms', 'tf', 'fill', 'dd', 'open', 'hot'];
-  /* Câu hỏi khi video dừng (Video tương tác): chỉ các dạng trả lời nhanh */
-  const ASK = SUB.slice();
+  /* Câu hỏi khi video dừng (Video tương tác): các dạng trả lời gọn ngay dưới video. Dạng viết dài, ghi âm, bài đọc nhiều câu, và match, order (do lesson.js vẽ) làm ở trang riêng */
+  const ASK = SUB.concat('cat', 'tn', 'lm', 'tb', 'lb', 'seq');
   /* Dạng khai ở file khác (qt-them.js): EXT[kind] = { done, grade, answer, user, est, body, click, input, err, migrate, toSpec, fromSpec, partial, soft, sub } */
   const EXT = {};
   function ext(list) { list.forEach((t) => { EXT[t.k] = t; LIST.push(t); BY_K[t.k] = t; BY_CODE[t.code] = t; if (t.sub) SUB.push(t.k); }); }

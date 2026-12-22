@@ -263,7 +263,8 @@
 
       P(H, 'Hồ sơ và mua khóa', 'ho-so', 'Hồ sơ của bạn',
         'Tên, mục tiêu, danh hiệu, thời hạn các khóa và lịch sử mua.', [
-          I('Tên và mục tiêu', 'Mục tiêu và tổng XP.', 'css:.prof-head, .profile-head, h2'),
+          I('Tên và mục tiêu', 'Mục tiêu, tổng XP và tài khoản đang dùng.', 'css:.pf-head h2'),
+          I('Cập nhật thông tin, Đăng xuất', 'Cập nhật thông tin mở form tên, số điện thoại, email, mục tiêu, ngày thi ngay bên dưới. Đăng xuất nằm bên cạnh.', 'css:.pf-acts'),
           I('Danh hiệu', 'Danh hiệu đang đeo và số danh hiệu đã sưu tầm. Xem bộ sưu tập để đổi.', 'text:Xem bộ sưu tập'),
           I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày, bao nhiêu buổi.', 'text:Tài khoản của tôi'),
           I('Gia hạn', 'Gia hạn sớm để học liền mạch, hạn mới cộng nối tiếp hạn cũ.', 'text:Gia hạn')
