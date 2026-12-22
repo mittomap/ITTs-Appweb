@@ -60,7 +60,7 @@ Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tươn
 | 24 | Ứng dụng di động | PWA (cài lên màn hình chính, học ngoại tuyến) rồi cân nhắc app gốc |
 | 25 | Lớp học và giáo viên | Giáo viên xem tiến độ lớp, giao bài, nhận xét |
 | 26 | Đa ngôn ngữ giao diện | Tách chuỗi tiếng Việt ra file ngôn ngữ nếu cần |
-| 27 | Đề APTIS đầy đủ hơn | Trang soạn: thêm, xóa câu trong phần Nói (`speak`) của đề nhiều phần và bật/tắt `fixed` (giữ thứ tự phương án) chưa có nút, đang sửa được nội dung từng câu; Reading Part 2 dạng kéo thả 6 câu; ảnh thật cho Speaking Part 2–3 (hiện mô tả bằng chữ); ghi âm phần Nói trong đề thi thử; giọng đọc 2 người cho hội thoại | `src/admin/studio.js`, `src/js/views/mock-a2.js` |
+| 27 | Đề APTIS đầy đủ hơn | Trang soạn: thêm, xóa câu trong phần Nói (`speak`) của đề nhiều phần và bật/tắt `fixed` (giữ thứ tự phương án) chưa có nút, đang sửa được nội dung từng câu; ảnh thật cho Speaking Part 2–3 (đề 9 dùng tranh vẽ, đề 6–8 còn mô tả bằng chữ); đề 6–8 chuyển sang loại phần `qt` như đề 9 (sắp xếp đoạn, ghép, tả tranh có ghi âm); giáo viên soát nội dung đề 9; giọng đọc 2 người cho hội thoại | `src/admin/studio.js`, `src/js/views/mock-a2.js` |
 
 ## Gợi ý thứ tự làm
 
@@ -205,6 +205,7 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 ## Tài trợ thành viên: việc trước khi chạy thật (22/12/2026)
 
 - **Tài khoản trên máy chủ:** khóa được tài trợ đang mở trong trình duyệt, nên người rành kỹ thuật tự mở được, đổi trình duyệt phải kích hoạt lại. Có đăng nhập thật (P0) thì suất gắn vào tài khoản, bỏ đếm máy.
+- **Tắt mã demo** ở admin › Tài trợ thành viên › Đường dẫn & chữ rồi Xuất bản: đang bật thì ai cũng mở thử được cả lộ trình trong 24 giờ.
 - **OTP số điện thoại:** mã gắn với số người dùng tự khai lúc tạo tài khoản. Có OTP thì xác nhận đúng chủ số, hết cảnh gõ nhầm. Không dùng để cấm bán suất (anh cho phép, docs/luong/afi.md mục Luật).
 - **Xác nhận thanh toán từ cổng:** mức dưới 100% đang tin app báo "đã trả" (thanh toán mô phỏng). Có cổng thật thì chỉ webhook được đặt `paidAt`.
 - **Hoa hồng trưởng nhóm:** đang tắt, chờ anh chốt %. Nối bước xác nhận chuyển khoản QR của đơn mua với `mentor_afi_recv` để khỏi xác nhận hai lần.
