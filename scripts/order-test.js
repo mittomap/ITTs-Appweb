@@ -35,6 +35,8 @@ check(api('off', { key: KEY, id: 'ABC123' }).error === 'paid', 'đơn đã nhậ
 check(api('back', { key: KEY, id: 'ABC123' }).o.st === 'wait', 'bỏ xác nhận (nhầm): về Chờ tiền');
 check(api('drop', { id: 'ABC123', tok: tok() }).error === 'id' && api('drop', { id: 'ABC123', tok: T }).o.st === 'off' && api('back', { key: KEY, id: 'ABC123' }).o.st === 'wait', 'học viên đổi đơn: chỉ người có tok bỏ được đơn, nhân viên mở lại được');
 { api('paid', { key: KEY, id: 'ABC123' }); check(api('drop', { id: 'ABC123', tok: T }).o.st === 'paid', 'đơn đã nhận tiền thì đổi đơn không làm mất'); api('back', { key: KEY, id: 'ABC123' }); }
+check(sheets['Don hang'].rows[1][8] === 'Mở QR, chưa báo đã chuyển', 'đơn chỉ mới mở QR: Sheet ghi rõ chưa báo đã chuyển');
+check(api('said', { id: 'ABC123', tok: tok() }).error === 'id' && api('said', { id: 'ABC123', tok: T }).ok && api('list', { key: KEY }).list[0].said > 0, 'học viên báo đã chuyển: cần đúng tok, quản trị thấy giờ báo');
 const row = sheets['Don hang'].rows[1]; check(row[8] === 'Chờ tiền' && !JSON.stringify(row).includes(T), 'Sheet ghi trạng thái chữ, không lưu tok gốc');
 for (let i = 0; i < 20; i++) api('new', Object.assign({}, base, { id: 'D' + i + 'AA', tok: tok() }));
 check(api('new', Object.assign({}, base, { id: 'ZZZ999', tok: tok() })).error === 'many', 'một số điện thoại quá 20 đơn chờ: chặn');
@@ -57,6 +59,16 @@ check(api('new', Object.assign({}, base, { id: 'ZZZ999', tok: tok() })).error ==
   const st = await p.evaluate(() => ({ qr: !!document.querySelector('.co-qr img'), wait: !!document.querySelector('.co-wait'), demo: /giả lập/.test(document.body.innerText) }));
   check(st.qr && st.wait && !st.demo, 'bước chuyển khoản: QR thật, báo đang chờ trung tâm xác nhận, không còn nút giả lập', st);
   const L2 = api('list', { key: KEY }); check(L2.list.length === 1 && L2.list[0].st === 'wait' && L2.list[0].total > 0, 'đơn đã vào máy chủ (admin thấy) với số tiền ' + t0, L2);
+  /* Vòng chấm 1: mới mở QR chưa phải đơn chờ; bấm "Tôi đã chuyển khoản" mới thành thẻ đơn ở Trang chủ (thay thẻ "chưa mua khóa nào") */
+  const rt = await p.evaluate(() => App.loc.hash); await p.evaluate(() => { App.loc.hash = '#/'; }); await p.waitForTimeout(800);
+  const h0 = await p.evaluate(() => ({ the: !!document.querySelector('.ord-wait'), chua: /chưa mua khóa nào/i.test(document.body.innerText) }));
+  check(!h0.the, 'mới mở QR rồi quay lại: chưa có thẻ đơn chờ', h0);
+  await p.evaluate((r) => { const w = App.ordWaits()[0]; App.ordWaitOpen(w.oid); }, rt); await p.waitForTimeout(800);
+  const said = await p.evaluate(() => (document.querySelector('.co-bar .btn.b-r') || {}).innerText); await p.click('.co-bar .btn.b-r'); await p.waitForTimeout(800);
+  await p.evaluate(() => { App.loc.hash = '#/'; }); await p.waitForTimeout(800);
+  const h1 = await p.evaluate(() => ({ the: !!document.querySelector('.ord-wait'), chua: /chưa mua khóa nào/i.test(document.body.innerText), ma: (document.querySelector('.ord-wait') || {}).innerText }));
+  check(/đã chuyển/i.test(said || '') && h1.the && !h1.chua && /xác nhận/.test(h1.ma || ''), 'bấm Tôi đã chuyển khoản: Trang chủ có thẻ đơn (mã, ai xác nhận), không còn "chưa mua khóa nào"', { said, h1 });
+  check(api('list', { key: KEY }).list[0].said > 0, 'quản trị thấy học viên đã báo chuyển');
   api('paid', { key: KEY, id: L2.list[0].id });
   await p.waitForTimeout(9500);
   const done = await p.evaluate(() => ({ hash: App.loc.hash, own: window.App.COURSES.filter((c) => c.exam === 'VSTEP' && c.owned).length }));
@@ -70,6 +82,11 @@ check(api('new', Object.assign({}, base, { id: 'ZZZ999', tok: tok() })).error ==
     api('back', { key: KEY, id: o2.id }); await p.evaluate(() => { location.hash = '#/'; }); await p.reload(); await p.waitForTimeout(1500); await p.evaluate((x) => { window.App.MENTOR_ROOM.api = x; }, API);
     const k1 = await p.evaluate(() => ({ minh: !!document.querySelector('.ord-wait') || !!(window.App.ordWaits && window.App.ordWaits().length) || Object.keys(localStorage).filter((k) => /^itts-ord-wait/.test(k)).map((k) => localStorage[k]).join('').length > 5 })); check(k1.minh, 'tải lại trang: đơn đang chờ vẫn còn', k1);
     api('paid', { key: KEY, id: o2.id }); await p.waitForTimeout(12000); const own = await p.evaluate(() => window.App.COURSES.filter((c) => c.exam === 'APTIS' && c.owned).length); check(own >= 1, 'mở lại đơn rồi nhận tiền: khóa tự mở dù học viên đã rời trang thanh toán', own); }
+  /* Đơn treo (vòng chấm 1): mở QR mà chưa báo đã chuyển quá 1 ngày, hoặc gói trong đơn đã mở bằng đường khác (mã 0đ): app tự hủy */
+  const T4 = tok(), T5 = tok(); api('new', { id: 'OLDQR1', tok: T4, total: 99000, phone: '0912345678', name: 'A B' }); api('new', { id: 'OWNED1', tok: T5, total: 99000, phone: '0912345678', name: 'A B' });
+  await p.evaluate(([a, b]) => { const L = JSON.parse(localStorage.getItem('itts-ord-wait') || '[]'); const own = (App.COURSES.find((c) => c.owned) || {}).id; L.push({ oid: 'OLDQR1', tok: a, at: Date.now() - 2 * 864e5, tot: 99000 }, { oid: 'OWNED1', tok: b, at: Date.now(), tot: 99000, cids: [own] }); localStorage.setItem('itts-ord-wait', JSON.stringify(L)); App.ordPoll(); }, [T4, T5]);
+  await p.waitForTimeout(2000);
+  check(api('get', { id: 'OLDQR1', tok: T4 }).o.st === 'off' && api('get', { id: 'OWNED1', tok: T5 }).o.st === 'off' && !(await p.evaluate(() => App.ordWaits().some((w) => /OLDQR1|OWNED1/.test(w.oid)))), 'đơn treo (mở QR quá 1 ngày, hoặc gói đã mở bằng đường khác): tự hủy');
   check(!errs.length, 'không lỗi JS', errs);
   await br.close(); srv.close();
   console.log(fails ? fails + ' lỗi' : 'all passed'); process.exit(fails ? 1 : 0);

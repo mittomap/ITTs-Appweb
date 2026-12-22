@@ -13,13 +13,13 @@ function ordId(v) { v = String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 function ordTok(v) { v = String(v || ''); return /^[A-Za-z0-9]{24,64}$/.test(v) ? v : ''; }
 function ordRows() { return mqRows(mqTab(ORD_TAB, ORD_HEAD), ORD_HEAD.length); }
 function ordGet(id) { return ordRows().filter(function (o) { return o.id === id; })[0]; }
-function ordRow(o) { return [o.id, mqTime(o.at), mqTxt(o.name), o.phone ? "'" + o.phone : '', mqTxt(o.email), mqTxt(o.what), o.total, mqTxt(o.ref), ORD_ST[o.st] || o.st, mqTime(o.doneAt), mqTxt(o.by), JSON.stringify(o)]; }
+function ordRow(o) { return [o.id, mqTime(o.at), mqTxt(o.name), o.phone ? "'" + o.phone : '', mqTxt(o.email), mqTxt(o.what), o.total, mqTxt(o.ref), (o.st === 'wait' && !o.said ? 'Mở QR, chưa báo đã chuyển' : ORD_ST[o.st] || o.st), mqTime(o.doneAt), mqTxt(o.by), JSON.stringify(o)]; }
 function ordSave(o) {
   var sh = mqTab(ORD_TAB, ORD_HEAD), row = ordRow(o), f = sh.getRange('A:A').createTextFinder(o.id).matchEntireCell(true).findNext();
   if (f) sh.getRange(f.getRow(), 1, 1, row.length).setValues([row]); else sh.appendRow(row);
 }
 function ordPub(o) { return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, doneAt: o.doneAt || 0 }; }
-function ordAdm(o) { return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, name: o.name, phone: o.phone, email: o.email, what: o.what, doneAt: o.doneAt || 0, by: o.by || '' }; }
+function ordAdm(o) { return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, name: o.name, phone: o.phone, email: o.email, what: o.what, doneAt: o.doneAt || 0, by: o.by || '', said: o.said || 0 }; }
 
 /* Gọi từ mentorRoute, đã giữ khóa ghi */
 function ordRoute(p) {
@@ -48,6 +48,8 @@ function ordRoute(p) {
   }
   /* Học viên đổi sang đơn khác: đơn cũ thôi chờ tiền, nhân viên vẫn mở lại được */
   if (act === 'drop') { if (!o || o.h !== mqHash('ord|' + tok)) return ordErr('id'); if (o.st === 'wait') { o.st = 'off'; o.doneAt = now; o.by = 'Học viên đổi đơn'; ordSave(o); SpreadsheetApp.flush(); } return { ok: true, o: ordPub(o) }; }
+  /* Học viên bấm "Tôi đã chuyển khoản" (vòng chấm 1): nhân viên phân biệt đơn đã báo chuyển với đơn chỉ mở QR */
+  if (act === 'said') { if (!o || o.h !== mqHash('ord|' + tok)) return ordErr('id'); if (o.st === 'wait' && !o.said) { o.said = now; ordSave(o); SpreadsheetApp.flush(); } return { ok: true, o: ordPub(o) }; }
   if (act === 'get') return o && o.h === mqHash('ord|' + tok) ? { ok: true, o: ordPub(o) } : ordErr('id');
   return ordErr('action');
 }
