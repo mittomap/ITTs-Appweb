@@ -279,6 +279,8 @@ module.exports = (R, log) => {
   }))));
   if (SOMAU.duoc) log('chữ tô màu đã gắn ' + SOMAU.duoc + ' chỗ, chỗ không khớp', SOMAU.rot + ' chỗ (đoạn đã sửa hoặc lặp), không ảnh hưởng bài học');
   require('./loi-giai.js').gan(R, log); /* lời giải, bài mẫu, mẹo soạn thêm: sau mọi luật sửa chữ, vì khóa tính theo chữ cuối cùng */
+  /* Tên gọi theo app: nút trong bài ghi "lời thoại"; app không có đồng hồ đếm nên không dặn "đặt đồng hồ". Chạy sau cùng để khóa lời giải ở trên không đổi */
+  Object.keys(R).forEach((c) => walk(R[c], (x) => x.replace(/(mở|đọc|từ|với|xem) transcript/gi, '$1 lời thoại').replace(/🎧 Transcript/g, '🎧 Lời thoại').replace(/(Đặt đồng hồ|Bấm giờ) (?=\d+ phút)/g, 'Làm trong ').replace(/(đặt đồng hồ|bấm giờ) (?=\d+ phút)/g, 'làm trong ').replace(/🕘 Bấm giờ: Reading = /g, '🕘 Thời gian: Reading = ')));
   return R;
 };
 module.exports.clean = clean;

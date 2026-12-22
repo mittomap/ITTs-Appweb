@@ -3811,7 +3811,7 @@ body:has(.g-top) .afi-vt::before,body:has(.g-top) .afi-vt::after{background:var(
 .pt-listening,.pt-speaking,.pt-writing,.pt-minitest{--pc:#0F766E;--pb:#DBF4EF}
 .pt-homework{--pc:#A14A06;--pb:#FFF0D6}
 
-@media (max-width:600px){.rich-t.wide{min-width:560px}.rich-t th,.rich-t td{padding:7px 9px}}
+@media (max-width:600px){.rich-t th,.rich-t td{padding:7px 9px}}
 .audio{position:relative}
 .audio .au-seek{position:absolute;left:14px;right:14px;bottom:-9px;width:calc(100% - 28px);height:28px;margin:0;padding:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
 .au-seek::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ac) var(--v,0%),var(--line2) var(--v,0%))}
@@ -3829,7 +3829,6 @@ body:has(.g-top) .afi-vt::before,body:has(.g-top) .afi-vt::after{background:var(
 .qt-pass .eq.no-p .eq-h{flex-wrap:nowrap;justify-content:space-between;align-items:center}
 .pic-img img{max-width:min(100%,680px)}
 @media (max-width:900px){/* .card.quiz đang overflow:hidden làm mất sticky; 129px = thanh đầu trang bài học trên điện thoại */ .card.quiz:has(.au-top){overflow:clip}.qt-pass .au-top{position:sticky;top:calc(var(--rl-top,129px) + 8px);z-index:5}.qt-pass .au-top .meta{display:none}}
-@media (max-width:600px){.rich .table-wrap:has(.rich-t.wide){-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}}
 /* Đề luyện Tổng hợp (views/mix.js): danh sách phần, thanh phần dùng lại .mk-step của Thi thử */
 .mx-h{max-width:1280px;margin:0 auto;width:100%;padding:18px clamp(16px,calc(3vw * var(--vf, 1)),32px) 0}
 .mx-h h2{font-size:20px}
@@ -4421,7 +4420,7 @@ th .r-sai,th .r-dung{color:inherit;font-weight:inherit}
 .q-body.qt-dan{padding-bottom:0}
 .wc.du{color:var(--redI)}
 /* Bảng lặp cặp cột (Số, Chữ, Số, Chữ…): tách thành các bảng nhỏ xếp cạnh nhau, màn hẹp tự xuống hàng */
-.rich-lap{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;align-items:start}
+.rich-lap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
 /* Bảng rộng trên màn hẹp: cột đầu (tên dòng) đứng yên khi kéo ngang */
 @media (max-width:900px){.rich-t.wide{overflow:clip}.rich-t.wide th:first-child,.rich-t.wide td:first-child{position:sticky;left:0;z-index:1;max-width:36vw}.rich-t.wide td:first-child{background:var(--card);box-shadow:1px 0 0 var(--line)}}
 /* Thẻ từ có tranh riêng: hiện trọn tranh (không cắt), không chồng hình mờ lên; từ đang học đậm trong câu ví dụ */
@@ -4598,20 +4597,46 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .gx-pills button[aria-checked="true"]{background:var(--ac);color:#fff;box-shadow:0 3px 0 var(--acD)}
 @media (hover:hover){.gx-pills button[aria-checked="false"]:hover{background:var(--soft2)}}
 @media (max-width:600px){.gx-orow2{gap:6px 8px;flex-wrap:nowrap}.gx-oq2{min-width:58px;font-size:13px}.gx-pills button{padding:7px 13px;font-size:14px}}
-.rich-keo{display:none}@media (max-width:600px){.rich-keo{display:block;font-size:12.5px;color:var(--mute);margin-bottom:4px}}
 .qt-pass .eq.no-p .rl-acts{flex:none}
-@media (min-width:1100px){.card.quiz:has(.qt-dan) .pic-img img{max-height:220px;width:auto}}
+@media (min-width:641px){.card.quiz:has(.qt-dan) .pic-img img{max-height:130px;width:auto}}
 
 /* Bài học, vòng chấm 3: đề dài tách dòng, bảng gộp trên điện thoại, nối câu dài, lời thoại canh trái */
 .q-ghi{display:grid;gap:6px;font-size:15px;line-height:1.55;color:var(--ink2)}.q-ghi p{margin:0;white-space:pre-line}.q-ghi .tag{font-size:13.5px;text-transform:none}
 .eq-gy{margin:8px 0 0}
 .rich-gop{display:none}
 @media (max-width:640px){.rich-gop{display:table}.rich-gop+.rich-lap{display:none}
-  .q-body.match.dai{grid-template-columns:minmax(0,1fr)}.q-body.match.dai>div{display:contents}.q-body.match.dai .tile.sel{position:sticky;top:calc(var(--rl-top,129px) + 8px);bottom:84px;z-index:4}.q-body.match.dai>div+div .mt-n{margin-top:14px}
+  .q-body.match.dai{grid-template-columns:minmax(0,1fr)}.q-body.match.dai>div{display:contents}.q-body.match.dai .tile.sel{position:sticky;top:calc(var(--rl-top,129px) + 8px);z-index:4}.q-body.match.dai>div+div .mt-n{margin-top:14px}
   .card.quiz:has(.match.dai){overflow:clip}
-  .card.quiz:has(.qt-dan) .pic-img img{width:100%;height:160px;object-fit:cover}}
+  .card.quiz:has(.qt-dan) .pic-img img{width:100%;height:120px;object-fit:cover}}
 @media (max-width:900px){.rich-t.wide th:first-child,.rich-t.wide td:first-child{max-width:30vw}.rich-t.wide td:first-child{box-shadow:1px 0 0 var(--line2),12px 0 12px -6px rgba(15,23,42,.35)}.rich-t.wide th:first-child{background:#2B2F3A;box-shadow:10px 0 10px -8px rgba(15,23,42,.5)}}
 .q-body .dlg{width:auto;max-height:none;text-align:left;box-shadow:none;padding:14px 18px;border-radius:14px;background:var(--soft2);animation:none;display:grid;gap:10px;font-size:16px}.q-body .dlg>*{margin:0;text-align:left}
 .mt-n{font-size:13.5px;font-weight:600;color:var(--mute)}@media (min-width:641px){.mt-n{display:none}}
 /* ô số câu trong bài là hình tròn, khác ô vuông của hàng hoạt động ở trên */
 .card.quiz .rl-navw .mk-q{border-radius:999px}
+
+/* Bài học, vòng chấm 5 */
+.qtop .qn-m{display:none}
+.qt-dang{display:flex;align-items:center;gap:6px}@media (min-width:901px){.qt-dang{margin-bottom:10px}}
+.mt-so{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-right:10px;border-radius:50%;background:var(--grn);color:#fff;font-size:13px}
+.match .tile.good{opacity:1}
+/* lời giải là chữ để đọc: màu mực; đỏ, xanh chỉ ở dòng kết quả */
+.fb.qx .qx-say p,.fb-bar p:not(.bd-tease){color:var(--ink)}
+@media (max-width:700px){
+  .l-top .l-no{display:none}
+  .prog-card:not(.mo){display:none}
+  .qb>.row:first-child{flex-wrap:nowrap;gap:4px;align-items:center!important}.qb>.row:first-child .tag{font-size:12px;letter-spacing:0;padding-inline:9px;white-space:nowrap;text-transform:none}.qb>.row:first-child .qb-acts{gap:0;flex:none}
+  .qtop .q-exit span{display:none}.qtop .q-exit{padding:0;width:36px;justify-content:center;margin-left:-8px}
+  .qtop .bar.big{display:none}.qtop .q-exit{margin-right:auto}.qt-dang{display:none}
+  .qtop .qn{display:none}.qtop .qn-m{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--soft);color:var(--ink);border-radius:10px;min-height:36px;padding:0 10px;font:inherit;font-weight:700;cursor:pointer}
+  .qtop span.qn-m{background:none;padding:0}
+  .qtop .qn-m[aria-expanded=true] svg{transform:rotate(180deg)}
+  .qb h3{font-size:19px;line-height:1.35}
+}
+@media (max-width:600px){
+  .rich-t.wide,.rich-t.wide tbody,.rich-t.wide tr,.rich-t.wide td{display:block;width:auto;max-width:none}
+  .rich-t.wide thead{display:none}
+  .rich-t.wide tr{padding:10px 12px;border-top:1px solid var(--line)}.rich-t.wide tr:first-child{border-top:0}
+  .rich-t.wide td,.rich-t.wide td:first-child{position:static;max-width:none;padding:2px 0;border:0;box-shadow:none;background:none}
+  .rich-t.wide td:empty{display:none}
+  .rich-t.wide td[data-c]::before{content:attr(data-c) ": ";color:var(--mute);font-weight:600}
+}

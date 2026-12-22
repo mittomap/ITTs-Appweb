@@ -11,10 +11,15 @@
     const R = L.map(cells), n = Math.max(...R.map((r) => r.length));
     const lap = lapCot(R);
     const hang = (r) => `<tr>${r.map((x, i) => (i ? `<td>${inl(x)}</td>` : `<td><b>${inl(x)}</b></td>`)).join('')}</tr>`;
-    /* máy tính giữ nhiều bảng nhỏ cạnh nhau; điện thoại gộp thành một bảng, đọc theo đúng thứ tự từng hàng của bảng gốc */
-    if (lap) return `<table class="rich-t rich-gop"><thead><tr>${R[0].slice(0, lap).map((x) => `<th>${inl(x)}</th>`).join('')}</tr></thead><tbody>${R.slice(1).flatMap((r) => Array.from({ length: n / lap }, (_, k) => r.slice(k * lap, k * lap + lap))).filter((r) => r.some(Boolean)).map(hang).join('')}</tbody></table><div class="rich-lap">${Array.from({ length: n / lap }, (_, k) => `<table class="rich-t"><thead><tr>${R[0].slice(0, lap).map((x) => `<th>${inl(x)}</th>`).join('')}</tr></thead><tbody>${R.slice(1).map((r) => r.slice(k * lap, k * lap + lap)).filter((r) => r.some(Boolean)).map((r) => `<tr>${r.map((x, i) => (i ? `<td>${inl(x)}</td>` : `<td><b>${inl(x)}</b></td>`)).join('')}</tr>`).join('')}</tbody></table>`).join('')}</div>`;
-    const rong = n > 3 || (n === 3 && R.slice(1).some((r) => r.filter((x) => x.length > 45).length > 1));
-    return `${rong ? `<small class="rich-keo">${A.esc((A.UI_TEXT || {}).lsKeo || 'Kéo ngang để xem hết bảng')}</small>` : ''}<div class="table-wrap"><table class="rich-t${rong ? ' wide' : ''}"><thead><tr>${R[0].map((x) => `<th>${inl(x)}</th>`).join('')}</tr></thead><tbody>${R.slice(1).map((r) => `<tr>${r.map((x, i) => (i ? `<td>${inl(x)}</td>` : `<td><b>${inl(x)}</b></td>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+    /* Dòng gộp theo đúng thứ tự đọc của bảng gốc. Điện thoại một bảng; máy tính chia hai bảng cạnh nhau, đọc hết cột trái rồi sang cột phải */
+    if (lap) {
+      const D = R.slice(1).flatMap((r) => Array.from({ length: n / lap }, (_, k) => r.slice(k * lap, k * lap + lap))).filter((r) => r.some(Boolean)), nua = D.length > 5 ? Math.ceil(D.length / 2) : D.length;
+      const bang = (X, c) => `<table class="rich-t${c}"><thead><tr>${R[0].slice(0, lap).map((x) => `<th>${inl(x)}</th>`).join('')}</tr></thead><tbody>${X.map(hang).join('')}</tbody></table>`;
+      return bang(D, ' rich-gop') + `<div class="rich-lap">${bang(D.slice(0, nua), '')}${nua < D.length ? bang(D.slice(nua), '') : ''}</div>`;
+    }
+    /* Bảng rộng: điện thoại xếp mỗi hàng thành một khối, ô nào mang tên cột đó (data-c), không phải kéo ngang */
+    const rong = n > 3 || (n === 3 && R.slice(1).some((r) => r.filter((x) => x.length > 24).length > 1));
+    return `<div class="table-wrap"><table class="rich-t${rong ? ' wide' : ''}"><thead><tr>${R[0].map((x) => `<th>${inl(x)}</th>`).join('')}</tr></thead><tbody>${R.slice(1).map((r) => `<tr>${r.map((x, i) => (i ? `<td${rong && R[0][i] ? ` data-c="${A.esc(R[0][i].replace(/\*\*|\{[-+]|[-+]\}/g, ''))}"` : ''}>${inl(x)}</td>` : `<td><b>${inl(x)}</b></td>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
   };
   A.rich = (paras) => (paras || []).map((p) => {
     const L = String(p || '').split('\n').filter((l) => l.trim()); let h = '', i = 0;
