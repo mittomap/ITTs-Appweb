@@ -510,3 +510,15 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Chưa biết điều gì về học viên thì hỏi một câu trước, đừng tự đoán rồi cảnh báo trên con số đoán.
 - Làm xong một bước phải chờ người khác thì màn phải đổi: nói đang chờ ai, đóng được chưa, quay lại xem ở đâu.
 - Lỗi lưu dữ liệu không được im lặng: hiện thẻ ở Trang chủ tới khi hết lỗi, không chỉ một thông báo thoáng qua.
+
+## 49. Hình ảnh phần khách: "sân khấu sản phẩm" (22/12/2026, anh: "yêu cầu về ấn tượng anh nghĩ là ko đạt được điểm nào")
+Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, bảng ô), người duyệt độc lập (Fable) chỉ xem ảnh chấm: sân khấu sản phẩm 45/60, bản cũ 36/60, hai hướng kia 32/60. Áp cho mọi trang khách (mở đầu, Trải nghiệm, Học phí, Tư vấn); trang học viên và web giới thiệu theo cùng quy tắc khi làm lại.
+- **Bố cục đầu trang:** hai cột trên máy tính. Trái: nhãn nhỏ (kỳ thi) → tiêu đề lớn 2 dòng → một câu nói rõ được gì → việc cần bấm. Phải: khung máy chiếu clip app thật. Điện thoại một cột: chữ và việc cần bấm trước, khung máy sau.
+- **Cỡ chữ:** tiêu đề đầu trang `clamp(32px, 4.1vw, 52px)` (điện thoại 30px), tiêu đề mục `.gx-h2`, câu hỏi 18–20px đậm, chữ thường 15–18px. Con số kết quả (số tuần) là chữ lớn nhất trong thẻ: 44–60px, không xuống dòng.
+- **Câu hỏi là thẻ to** (`.gx-big`): chữ lớn là lựa chọn, dòng nhỏ là nghĩa; 3 thẻ một hàng (điện thoại 4 mức thành 2 cột). Câu đã trả lời thu thành chip có bút (`.gx-ans`), bấm là hỏi lại. Chọn ở trên, kết quả ở dưới (mục 46).
+- **Một điểm nhấn mỗi vùng:** nút chính nền đặc `.btn.b-r.gx-solid`, rộng hết thẻ kết quả; việc phụ là link (`b-link`) dòng riêng bên dưới. Nút Mua ở Học phí cũng đặc.
+- **Nền:** giấy ấm `--gxP` + quầng màu của bé ở góc phải trên (`radial-gradient` với `--bac`); thẻ trắng bo 22px, bóng mềm. Không viền màu, không dải nền tối (khung máy tối là khung video, được phép theo mục 45).
+- **Cảnh app thật** (`A.gxClip(tên)`, `guest.js`): clip lấy từ bộ dựng video của web (`assets/video/<tên>-may-tinh.mp4`, `-dien-thoai.mp4`; địa chỉ ở chữ `gxClipGoc`), ảnh chờ nằm trong app `assets/gioi-thieu/vd/`. Clip chỉ chạy khi trong tầm mắt, tắt tiếng, lặp; giảm chuyển động hoặc không tải được thì chỉ ảnh chờ. Clip đổi theo kỳ thi đang chọn (`CLIP` trong `guest.js`). Không dùng hình vẽ minh họa thay cảnh app.
+- **Bé:** đứng DƯỚI khung máy, không đè lên clip; nói một câu theo bước khách đang ở (chưa chọn: mời chọn; xong: nói lộ trình). Đổi bé thì màu nhấn cả trang đổi. Chọn bé là một hàng chip nhỏ, không to hơn câu hỏi chính.
+- **Chuyển động:** thẻ kết quả trồi lên 0,45 giây, bé nhún nhẹ, thẻ nổi lên khi rê chuột; tất cả tắt khi `prefers-reduced-motion`.
+- **Phần dưới đầu trang:** "Mở app ra là thấy gì" 3 ô clip (bấm sang Trải nghiệm) + dải nền nhạt "Xem app của một bạn đang học". Không thẻ làm thử một câu.
