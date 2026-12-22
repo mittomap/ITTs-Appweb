@@ -4,7 +4,7 @@
    scripts/apps-script/sync.js tự đưa file này lên cùng mentor.gs.
 
    - Học viên (uid = mã máy của tài khoản, như Hỏi Mentor): my (xem bài của mình), recv (đã nhận tài liệu), send (nộp, nộp lại khi chưa chấm hoặc thầy cho nộp lại).
-   - Người chấm (key = mật khẩu Mentor của quản trị, hoặc token riêng của từng Mentor): list, grade. Token dùng thử hiện công khai nên KHÔNG xem được bài của học viên.
+   - Người chấm (key = mật khẩu Mentor của quản trị, hoặc token riêng của từng Mentor): list, grade; del (chỉ quản trị, xóa theo yêu cầu học viên). Token dùng thử hiện công khai nên KHÔNG xem được bài của học viên.
    - img: ảnh bài làm, chỉ người nộp hoặc người chấm lấy được.
    Dữ liệu: tab "Bai nop" (mỗi bài của mỗi người một dòng, nộp lại ghi đè), tab "Bai nop anh" (ảnh cắt khúc vì một ô chỉ chứa 50.000 ký tự).
    ========================================================= */
@@ -31,9 +31,15 @@ function bnOut(x, all) { var o = JSON.parse(JSON.stringify(x)); if (all) o.who =
 /* Người chấm: quản trị hoặc Mentor có token riêng */
 function bnWho(p) { var w = mqWho(p, null); return w && !w.demo && !w.open ? w : null; }
 /* Một tài khoản ghi tối đa 60 lần trong 6 giờ */
-function bnFlood(owner) { var C = CacheService.getScriptCache(), k = 'bn_' + owner.slice(0, 24), n = +C.get(k) || 0; if (n >= 60) return true; C.put(k, String(n + 1), 21600); return false; }
+/* Mỗi máy 60 lượt trong 6 giờ, cả hệ thống 400 lượt mỗi giờ: người lạ đổi mã máy liên tục cũng không đổ đầy được danh sách chấm */
+function bnFlood(owner) { var C = CacheService.getScriptCache(), g = 'bnall_' + Math.floor(Date.now() / 3600000), m = +C.get(g) || 0; if (m >= 400) return true; C.put(g, String(m + 1), 3700); var k = 'bn_' + owner.slice(0, 24), n = +C.get(k) || 0; if (n >= 60) return true; C.put(k, String(n + 1), 21600); return false; }
 
 function bnImgDel(id) { var sh = mqTab(BN_TAB_I, BN_HEAD_I); for (var i = 0; i < BN_IMGS; i++) { var f = sh.getRange('A:A').createTextFinder(id + '-' + i).matchEntireCell(true).findNext(); if (f) sh.deleteRow(f.getRow()); } }
+/* Xóa hẳn một bài hoặc lượt nhận tài liệu, kể cả ảnh */
+function bnDel(x) { if (x.k === 't') bnImgDel(x.id); var sh = bnTab(), f = sh.getRange('A:A').createTextFinder(x.id).matchEntireCell(true).findNext(); if (f) sh.deleteRow(f.getRow()); }
+/* Chính sách bảo mật trên web: giữ tối đa 12 tháng kể từ lần nộp cuối. Dọn lúc có người ghi, mỗi lượt tối đa 10 mục, hết việc thì 6 giờ sau mới xem lại */
+var BN_KEEP = 365 * 86400000;
+function bnClean(now) { var C = CacheService.getScriptCache(); if (C.get('bn_clean')) return; try { var L = bnAll().filter(function (x) { return x.at && now - x.at > BN_KEEP; }); L.slice(0, 10).forEach(bnDel); if (L.length <= 10) C.put('bn_clean', '1', 21600); } catch (e) { /* lượt sau dọn tiếp, không chặn việc nộp bài */ } }
 function bnImgPut(id, list) {
   var sh = mqTab(BN_TAB_I, BN_HEAD_I);
   list.forEach(function (b, i) { var row = [id + '-' + i]; for (var j = 0; j < BN_CELLS; j++) { var c = b.substr(j * BN_CELL, BN_CELL); row.push(c ? '~' + c : ''); } sh.appendRow(row); }); /* ~ ở đầu: để Sheet không hiểu nhầm là công thức */
@@ -48,7 +54,7 @@ function bnQuick(p) {
   var act = String(p.action || '').replace(/^mentor_bai_/, '');
   if (act === 'ping') return { ok: true, bai: 1 };
   var has = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(BN_TAB), owner = mqOwner(p.uid);
-  if (/^(list|grade)$/.test(act)) { p.who = bnWho(p); if (!p.who) return bnErr('key'); if (act === 'list') return { ok: true, now: Date.now(), list: has ? bnList().map(function (x) { return bnOut(x, true); }) : [] }; return null; }
+  if (/^(list|grade|del)$/.test(act)) { p.who = bnWho(p); if (!p.who) return bnErr('key'); if (act === 'list') return { ok: true, now: Date.now(), list: has ? bnList().map(function (x) { return bnOut(x, true); }) : [] }; return null; }
   if (act === 'img') {
     var id = String(p.id || ''), n = Math.max(0, Math.min(BN_IMGS - 1, +p.n || 0)), x = has && /^t[0-9a-f]{18}$/.test(id) ? bnFind(id) : null;
     if (!x || !(owner && x.owner === owner) && !bnWho(p)) return bnErr('key');
@@ -62,6 +68,13 @@ function bnQuick(p) {
 function bnHandle(p) { var r = bnRun(p); SpreadsheetApp.flush(); return r; }
 function bnRun(p) {
   var act = String(p.action || '').replace(/^mentor_bai_/, ''), now = Date.now(), x, owner = mqOwner(p.uid);
+  if (act === 'del') { /* học viên yêu cầu xóa: chỉ quản trị; all = mọi bài và lượt nhận của học viên đó */
+    if (!p.who || !p.who.admin) return bnErr('key');
+    var did = String(p.id || ''); if (!/^[td][0-9a-f]{18}$/.test(did)) return bnErr('Không tìm thấy bài này.');
+    x = bnFind(did); if (!x) return { ok: true, ids: [did] };
+    var L = p.all === '1' && x.owner ? bnAll().filter(function (y) { return y.owner === x.owner; }) : [x]; L.forEach(bnDel);
+    return { ok: true, ids: L.map(function (y) { return y.id; }) };
+  }
   if (act === 'grade') {
     if (!p.who) return bnErr('key');
     x = bnFind(String(p.id || '')); if (!x || x.k !== 't') return bnErr('Không tìm thấy bài này.');
@@ -70,6 +83,7 @@ function bnRun(p) {
     var again = p.again === '1', max = Math.max(1, Math.min(1000, +p.max || 10)), sc = String(p.sc == null ? '' : p.sc).trim() === '' ? null : Math.round(+String(p.sc).replace(',', '.') * 100) / 100;
     if (sc != null && !(sc >= 0 && sc <= max)) return bnErr('Điểm phải từ 0 đến ' + max + '.');
     if (sc == null && !again) return bnErr('Nhập điểm trước khi lưu.');
+    if (again && !bnStr(p.note, 3000)) return bnErr('Viết nhận xét để học viên biết cần sửa gì.');
     if (x.gat) x.old = (x.old || []).concat([{ sc: x.sc, max: x.max, note: x.note, by: x.by, gat: x.gat }]).slice(-3);
     x.sc = sc; x.max = max; x.note = bnStr(p.note, 3000); x.by = p.who.admin ? bnStr(p.by, 60) || 'The Tutors' : p.who.t.name; x.gat = now; x.again = again ? 1 : 0;
     bnSave(x); return { ok: true, x: bnOut(x, true) };
@@ -77,6 +91,7 @@ function bnRun(p) {
   if (!owner) return bnErr('uid');
   var sid = bnKey(p.sid), cid = bnKey(p.cid), tid = bnKey(p.tid); if (!sid || !tid) return bnErr('Thiếu mã buổi hoặc mã bài.');
   if (bnFlood(owner)) return bnErr('Bạn thao tác hơi nhiều lần. Thử lại sau vài giờ nhé.');
+  bnClean(now);
   var base = { owner: owner, name: bnStr(p.name, 60) || 'Học viên', cid: cid, sid: sid, bt: bnStr(p.bt, 120), tid: tid, tt: bnStr(p.tt, 160), at: now }; if (p.demo === '1') base.demo = 1; /* tài khoản mẫu */
   if (act === 'recv') {
     x = bnFind(bnId('d', owner, sid, tid)); if (x) return { ok: true, x: bnOut(x) };
