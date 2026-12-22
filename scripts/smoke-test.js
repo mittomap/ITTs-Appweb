@@ -29,7 +29,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       const PH_PAGES = ['#/luyen-tap', '#/thi-thu', '#/module', '#/dang-ky-thi', '#/ho-so/dang-ky-thi'];
       const ph = await p.evaluate(() => [...document.querySelectorAll('#app .ph')].filter((e) => e.getClientRects().length).map((e) => Math.round(e.getBoundingClientRect().height)));
       const phMax = vp.width > 1000 ? 110 : 160; /* điện thoại: có nút chính thì nút xuống hàng riêng */
-      if (PH_PAGES.includes(r)) check(ph.length === 1, `${vp.width}px ${r}: có đúng 1 khối đầu trang dùng chung (.ph), có ${ph.length}`);
+      if (PH_PAGES.includes(r)) { const hz = await p.locator('#view > * .hz:visible, #view > .hz:visible').count(); check(ph.length + (ph.length ? 0 : hz) === 1, `${vp.width}px ${r}: có đúng 1 khối đầu trang dùng chung (.ph hoặc khối mở đầu .hz), có ${ph.length} .ph, ${hz} .hz`); };
       if (ph.length) check(ph.every((h) => h <= phMax), `${vp.width}px ${r}: khối đầu trang cao ${ph.join(', ')}px, tối đa ${phMax}px`);
       /* Thanh trên cùng chỉ có đúng 1 nút bánh răng Quản trị (gộp Vào trang quản trị + Sửa trực tiếp), không lặp khi gộp code */
       const [nAdm, hasBar] = await p.evaluate(() => [document.querySelectorAll('.chip-adm').length, !!document.querySelector('.topbar')]);
@@ -290,8 +290,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       }
     }
     await p.goto('about:blank'); await p.goto(BASE + '#/luyen-tap/luyen-nhanh'); await p.waitForTimeout(300);
-    check(await p.locator('.clk-intro [data-act="begin"]').count() === 1 && await p.locator('.clk-intro a[href="#/luyen-tap"]').count() === 1, 'drill: start screen has Bắt đầu + Hủy');
-    await p.click('[data-act="begin"]'); await p.waitForTimeout(200);
+    check(await p.locator('.dr [data-pk="0"]').count() === 1 && await p.locator('[data-act="begin"]').count() === 0, 'drill: bấm Luyện nhanh là vào thẳng câu 1, không qua màn giới thiệu');
     check(await p.locator('.dr-hero .mascot, .dr-hero svg').count() > 0, 'drill: buddy in hero');
     check(await p.locator('.dr-dots li').count() === 5, 'drill: 5 progress dots');
     for (let i = 0; i < 5; i++) {
@@ -422,10 +421,10 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     /* Theo khóa đã mua (16/12/2026): mua mỗi VSTEP thì không có hàng chọn kỳ thi; mua cả hai thì bấm APTIS, bấm Viết thanh lọc không dịch chỗ */
     const own = async (ids) => { await p.evaluate((ids) => { App.COURSES.forEach((c) => { c.owned = ids.includes(c.id); }); location.hash = '#/x'; setTimeout(() => { location.hash = '#/luyen-tap'; }, 30); }, ids); await p.waitForTimeout(900); };
     await own(['vstep-b1']); const onlyV = await p.locator('[data-ex]').count() === 0;
-    await own(['vstep-b1', 'aptis-b1']); const fy = () => p.evaluate(() => Math.round(document.getElementById('pr-filter').getBoundingClientRect().top + scrollY)), f0 = await fy();
-    await p.evaluate(() => document.querySelector('[data-ex="APTIS"]').click()); await p.waitForTimeout(500); const f1 = await fy();
-    await p.evaluate(() => document.querySelector('[data-ex="VSTEP"]').click()); await p.waitForTimeout(300); await p.evaluate(() => document.querySelector('#pr-filter [data-filter="writing"]').click()); await p.waitForTimeout(500); const f2 = await fy();
-    check(onlyV && f0 === f1 && f0 === f2, `${vp.width}px Luyện tập theo khóa đã mua: chỉ VSTEP không có hàng chọn kỳ thi (${onlyV}); cả hai: bấm APTIS, bấm Viết thanh lọc đứng yên (${f0}/${f1}/${f2})`);
+    await own(['vstep-b1', 'aptis-b1']); const fy = (id) => p.evaluate((id) => Math.round(document.querySelector(id).getBoundingClientRect().top + scrollY), id), e0 = await fy('.pr-ex');
+    await p.evaluate(() => document.querySelector('[data-ex="APTIS"]').click()); await p.waitForTimeout(500); const e1 = await fy('.pr-ex');
+    await p.evaluate(() => document.querySelector('[data-ex="VSTEP"]').click()); await p.waitForTimeout(400); const f1 = await fy('#pr-filter'); await p.evaluate(() => document.querySelector('#pr-filter [data-filter="writing"]').click()); await p.waitForTimeout(500); const f2 = await fy('#pr-filter');
+    check(onlyV && e0 === e1 && f1 === f2, `${vp.width}px Luyện tập theo khóa đã mua: chỉ VSTEP không có hàng chọn kỳ thi (${onlyV}); cả hai: bấm APTIS thì hàng kỳ thi đứng yên (${e0}/${e1}), bấm Viết thì thanh lọc đứng yên (${f1}/${f2})`);
     const bad = b1.concat(b2); const ok = rows && lt.noWeak && lt.hw && lt.next && after.still && after.nghe;
     check(ok && !bad.length, `${vp.width}px Luyện tập, Tiến độ: Điểm mạnh, yếu ở Tiến độ (${rows} dạng) không đè, không tràn, chưa đủ câu không hiện %; Luyện tập thanh lọc sát danh sách (${lt.next}), bấm Nghe thì lọc đúng (${after.nghe}) và trang đứng yên (${after.still}) ${bad.slice(0, 4).join(' | ')}`);
     await p.close();

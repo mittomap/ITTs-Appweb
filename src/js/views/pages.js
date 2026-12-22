@@ -463,7 +463,7 @@
     return `<section class="g-own1 stack" data-tour-at="owned">${A.hz({ mood: exp ? 'think' : 'happy',
         k: `<span>${esc(goalT)}</span>`,
         t: exp ? esc(A.uiTx('hzExpired')) : nx && !need ? `${esc(A.uiTx('hzLesson', { n: nx.no }))}<br>${esc(nx.title)}` : esc(cur.S.length && !need ? A.uiTx('hzAllDone') : goalT),
-        s: exp ? esc(A.uiTx('hzExpiredS')) : need ? '' : esc(`${fill(T.ownStage || 'Chặng {chang}', { chang: stg(cur.c) })} · ${A.courseDoneTx(cur.c)}`),
+        s: exp ? esc(`${A.courseDoneTx(cur.c)}. ${A.uiTx('hzExpiredS')}`) : need ? '' : esc(`${fill(T.ownStage || 'Chặng {chang}', { chang: stg(cur.c) })} · ${A.courseDoneTx(cur.c)}`),
         cls: need ? '' : 'hz-r', wide: need ? '' : A.hzRoad(cur.S, A.courseTotalN(cur.c), nx, { goal: stg(cur.c).split(' ').pop(), sub: store.get().profile.examDate && cur.c.id === (GL.L[GL.L.length - 1] || {}).id ? A.uiTx('hzExam', { ngay: A.fmtDate(new Date(store.get().profile.examDate)) }) : '', label: A.courseDoneTx(cur.c), link: (x) => (exp ? '#/khoa-hoc/' + cur.c.id : A.url.lesson(x.id)) }),
         cta: exp ? `<button type="button" class="btn b-r" data-renew="${top.id}">${esc(T.mapRenew || 'Gia hạn')}</button>` : nx && !need ? `<a class="btn b-r" href="${A.url.lesson(nx.id)}">${esc(A.uiTx(A.sessionStats(nx).started ? 'hzGoOn' : 'hzStart'))} ${icon.next(18)}</a>` : '',
         more: `<a class="btn b-o" href="#/khoa-hoc/${cur.c.id}">${esc(A.uiTx('hzAllSes'))}</a>` })}
