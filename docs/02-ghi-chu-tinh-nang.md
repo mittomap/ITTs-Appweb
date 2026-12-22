@@ -525,7 +525,7 @@ Nguyên tắc: mỗi đoạn chữ phải hợp với người đọc thật (h�
 Người quản trị app là nhân sự khác người dựng app, nên trang quản trị có hướng dẫn riêng, chạy bằng **cùng bộ máy tour và cùng kiểu thẻ** với app học viên (bé đồng hành, vùng sáng viền màu nhấn, thẻ cạnh chỗ chỉ trên màn rộng, sát mép trên điện thoại). Ba lớp:
 
 1. **Tour chính (Tổng quan, 12 bước), tự chạy lần đầu mở trang quản trị:** menu các mục (trên điện thoại chỉ vào nút menu), Hướng dẫn sử dụng, các ô số liệu, trình soạn (dán nhanh từ handout), việc hằng ngày (Phản ánh, Hồ sơ thi), Cài đặt app (thanh toán, quy tắc học, tài khoản mẫu), tìm kiếm, Xem trước bản nháp và Sửa trực tiếp trên app, Thay đổi chưa xuất bản, Lưu/xuất bản/sao lưu (nói rõ bản nháp nằm trong trình duyệt), nút Hướng dẫn.
-2. **Hướng dẫn riêng từng trang, tự chạy lần đầu mở trang đó (20 trang):** trình soạn Khóa học (9 bước), Luyện tập, Thi thử; Quy tắc học & XP (chỉ thẳng vào từng ô: mốc mở khóa, số tim, mục tiêu XP, công tắc tài khoản mẫu, điểm XP); Thanh toán (tài khoản nhận tiền, nội dung chuyển khoản, giữ đơn, cách thanh toán); Gói App; Mã giới thiệu; một bé đồng hành (màu chính, màu nhấn, câu tự giới thiệu, câu thoại); Lịch thi; Khóa học; trang sửa tour/mẹo/hướng dẫn; Phản ánh; Hồ sơ thi; một hồ sơ (thứ tự trạng thái); Xuất bản & sao lưu; Câu học viên hay vấp; Lịch sử; mọi trang sửa còn lại (bảng, dòng, ô, nhãn trạng thái).
+2. **Hướng dẫn riêng từng trang (20 trang), từ 23/12/2026 mở bằng nút Hướng dẫn, không tự chạy; chưa xem thì nút có chấm:** trình soạn Khóa học (9 bước), Luyện tập, Thi thử; Quy tắc học & XP (chỉ thẳng vào từng ô: mốc mở khóa, số tim, mục tiêu XP, công tắc tài khoản mẫu, điểm XP); Thanh toán (tài khoản nhận tiền, nội dung chuyển khoản, giữ đơn, cách thanh toán); Gói App; Mã giới thiệu; một bé đồng hành (màu chính, màu nhấn, câu tự giới thiệu, câu thoại); Lịch thi; Khóa học; trang sửa tour/mẹo/hướng dẫn; Phản ánh; Hồ sơ thi; một hồ sơ (thứ tự trạng thái); Xuất bản & sao lưu; Câu học viên hay vấp; Lịch sử; mọi trang sửa còn lại (bảng, dòng, ô, nhãn trạng thái).
 3. **Trang Hướng dẫn sử dụng (menu Tổng quan, `#/huong-dan`):** sổ tay 21 việc hay làm, chia nhóm Soạn nội dung, Bán hàng & thanh toán, Học viên & kỳ thi, Cài đặt app, Bạn đồng hành & hướng dẫn, Lưu & xuất bản. Mỗi việc: khi nào cần, các bước bằng lời thường, nút **Chỉ tôi làm** (mở đúng trang và chạy hướng dẫn trên đó), nút Mở trang, nhãn “Đã xem hướng dẫn”. Đầu trang: **Giới hạn hiện tại** (chưa có máy chủ, bản nháp trong trình duyệt, xuất bản bằng file, phản ánh/hồ sơ chỉ thấy trên máy này), nút Xem lại tour chính, nút **Hiện lại mọi hướng dẫn** (khi bàn giao cho người mới).
 
 - **Xem lại:** nút **Hướng dẫn** (có chữ, trên điện thoại thu về icon như nút Mở app) trên thanh trên cùng của trang quản trị và của trình soạn, mở hướng dẫn của trang đang xem; trang không có hướng dẫn riêng thì mở tour chính.
@@ -1284,7 +1284,15 @@ Quy tắc: docs/10 mục 50. Cách soi: docs/14 mục 4. Bài kiểm: `bo-cuc-te
 
 ## Màn học (22/12/2026)
 
-File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm: `meo-test.js`, `cham-diem-test.js`.
+File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm: `meo-test.js`, `hoc-test.js`, `cham-diem-test.js`.
+
+- **Vòng chấm 2 (23/12/2026):**
+  - Mở phần đang học dở thì vào đúng hoạt động đang dở (`toResume`). Bấm phần chưa mở: có nút mở thẳng phần cần làm trước, địa chỉ đổi theo, không còn hộp hỏi "Mở phần 2 luôn nhé?".
+  - Chọn xong mới bấm **Kiểm tra**, ở cả buổi học, Luyện nhanh và Luyện tập không bấm giờ. Trên điện thoại, thanh Bỏ qua / Kiểm tra ghim ở đáy.
+  - **Nối cặp:** nối hết các cặp, soát lại, đổi được, rồi mới chấm. Kết quả ghi từng cặp, cặp sai hiện cặp đúng.
+  - Đếm theo đúng thứ học viên thấy: câu, ô, ý hoặc cặp (`dv` ở `lesson.js`); Sổ câu sai ghi cùng đơn vị. Bỏ câu "tính chung là 82%".
+  - Bài có đoạn văn ở Luyện nhanh tự cuộn tới đoạn đang hỏi. Bảng nhiều cột trên điện thoại xếp thành thẻ dọc (`rich.js`, lớp `the`). Thẻ từ và trang chỉ đọc: một nút để qua trang.
+  - **Mất mạng:** tải lại trang vẫn mở được app đã từng mở (`sw.js`, docs/03).
 
 - **Đếm theo câu** (`A.partTally`): màn hết phần ghi "Bạn đúng 4/10 câu". "Làm lại 6 câu sai" chỉ hỏi lại đúng những câu còn sai, câu đã đúng giữ nguyên. Bài nói, bài viết tự chấm không tính vào số câu đúng. Danh sách buổi, trang khóa, Tiến độ dùng chung `A.sessionStats`. Dữ liệu mới trong `S.lessons[..].parts[..]`: `qn` (đúng, tổng), `qw` (câu sai), `sf` (tự chấm); bài cũ không có thì suy từ `res`, `pt`.
 - **Hết phần:** một nút chính (làm nốt, làm lại câu sai hoặc sang phần sau). Danh hiệu chỉ hiện khi đạt mốc và nhận lần đầu (`S.lsRank`). **Hết buổi:** nút chính Sang Buổi kế tiếp, nút phụ Về Trang chủ.
@@ -1300,11 +1308,20 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Phòng đóng khi còn người chờ:** Cổng Mentor hỏi lại, nêu số người (`mqEndAsk`). Học viên đang chờ thấy phòng vừa hết ca, chuyển sang phòng còn mở mà giữ chỗ (`mentor.gs` `move`), hoặc nhắn câu hỏi. Phòng còn lại nhận cả người từng chọn phòng vừa đóng (`A.mq.fits`).
 - **Phòng chưa nối Zoom** (thiếu `ROOM_<mã>` hoặc khóa Zoom trên máy chủ) không vào trực được, không nhận người chờ. Đổi `mentor.gs` thì phải triển khai lại Apps Script mới có tác dụng.
 - **Tổng quan:** người đang chờ Mentor, đơn, sự cố, phản ánh mới hiện ngay kèm tên, số tiền; tự cập nhật. Phản ánh chỉ có trên trình duyệt này và Zalo của trung tâm.
-- **Đơn chuyển khoản:** nhãn là "Khách đặt đơn lúc…" vì máy chủ không biết khách đã chuyển hay chưa. Nút Chuyển thiếu ghi số còn thiếu trên máy này (`itts-ord-thieu`). Tìm đơn bỏ qua hoa thường, dấu gạch, khoảng trắng, dán cả dòng sao kê cũng được. Điện thoại: mỗi đơn xếp dọc (`.qtr-tbl.xep`).
+- **Đơn chuyển khoản:** nhãn là "Khách đặt đơn lúc…" vì máy chủ không biết khách đã chuyển hay chưa. Nút Chuyển thiếu ghi số đã nhận lên máy chủ (`mentor_ord_adm`, `act: lack`, cột trong đơn là `got`); máy chủ bản cũ thì giữ ở máy này (`itts-ord-thieu`) và nói rõ. Tìm đơn bỏ qua hoa thường, dấu gạch, khoảng trắng, dán cả dòng sao kê cũng được. Điện thoại: mỗi đơn xếp dọc (`.qtr-tbl.xep`).
 - **Ngày giờ** trong quản trị dùng `App.adm.dtx`. Dòng lưu nháp ghi đang lưu, đã lưu lúc nào, hay lỗi.
 - **Xem trên app, Mở app** mở đúng màn của ô đang sửa (`A.EDIT_ROUTES`, `UI_AT`; mục không có trên app: `A.EDIT_NOAPP`). Thêm nhóm ô mới trong Chữ trên app thì thêm vào `UI_AT` (`liveedit.js`).
 - **Tour quản trị** còn 6 bước. Tour không chạy khi đang ở màn đăng nhập.
 - **Sẵn sàng mở bán** tự kiểm thêm tài khoản mẫu, token dùng thử Cổng Mentor, mật khẩu máy chủ yếu.
+- **Trang quản trị và Cổng Mentor, vòng chấm 2 (23/12/2026):**
+  - Mọi màn đòi mật khẩu máy chủ nói vì sao cần và hỏi ai. Tên người giữ mật khẩu là ô `techWho` ở Thông tin trung tâm (chỉ ghi tên, file nội dung ai cũng tải được). Trống thì ghi "người quản lý trung tâm" kèm link Zalo.
+  - Tổng quan tải số đơn ngay khi mở, có "Cập nhật lúc…" và nút Tải lại. Đang tải thì không báo "không có việc".
+  - Đơn hủy sau khi khách đã chuyển một phần giữ dấu "Đã nhận X, cần hoàn", bấm Đã hoàn tiền thì hết. Hộp xác nhận hỏi tên người bấm một lần mỗi máy (`itts-adm-ten`).
+  - Phản ánh: nút Sửa câu này mở đúng câu. Danh sách chỉ có trên máy này, phản ánh từ máy học viên tới bằng Zalo; trang ghi rõ điều đó.
+  - Tour chỉ tự chạy ở Tổng quan (cả quản trị và Cổng Mentor); trang khác có chấm ở nút Hướng dẫn khi chưa xem.
+  - Máy người soạn mở app bằng bản nháp thì đầu trang có dải "Đang xem bản nháp", bấm để về bản học viên đang thấy (`adminmode.js`).
+  - Cổng Mentor: nút gọi ghi "Đang gọi Lan, còn 26 giây"; phòng chưa mở thì khóa cả hai nút mời; lượt gọi mà không gặp vẫn vào bảng Lượt đã gặp; câu hỏi trống không thành tin nhắn; menu có mục Tin nhắn hỏi; hết ca còn tin chưa trả lời thì không đăng xuất; "token" trên màn gọi là "mã đăng nhập".
+  - Trình soạn gọi "Dạng câu" thay Question template, bỏ mã tiếng Anh. File mẫu nhập câu ghi tên dạng bằng tiếng Việt, file cũ dùng mã vẫn nhập được.
 
 ## Trang chủ, Lộ trình, Luyện nhanh nói cùng một chuyện (22/12/2026, người dùng thử)
 
@@ -1326,3 +1343,19 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Sửa được trong admin:** Studio › thẻ từ (cột Phiên âm, Lưu ý), Đọc to (tiêu chí, lưu ý), Nói, Viết (lưu ý kèm bài mẫu), câu con của bài đọc (câu chứa đáp án); ba chữ giao diện ở Chữ giao diện.
 - **Bổ sung 23/12/2026:** đề dài tách câu lệnh, khung từ, ví dụ, gợi ý; bảng lặp cặp cột gộp một bảng trên điện thoại; nối câu dài xếp một cột, ô đang chọn đứng yên trên đầu; lời dặn trước bài đọc gập lại trên điện thoại; đổi thẻ Bài đọc, Câu hỏi không văng về đầu trang; số câu trong bài là hình tròn, số hoạt động là ô vuông. Lời giải, bài mẫu và mẹo soạn thêm: docs/06 (`scripts/olms/loi-giai.json`). Chữ sửa ở Quản trị app, Chữ giao diện: `lsMatchBtn`, `lsMatchA`, `lsMatchB`, `lsHintLine`, `lsWriteTag`.
 - **Bổ sung 23/12/2026 (hai vòng chấm mới):** mở lại bài đã chấm thấy câu mình chọn và lời giải, nút Làm lại; hỏi khi còn câu trống; đầu bài gọn trên điện thoại; bảng rộng xếp khối; lựa chọn ngắn cùng hàng; bài giảng dài có hai thẻ; ảnh hiện lại ở từng bước tả ảnh; cặp nối nhầm có nhãn. Chữ sửa ở Chữ giao diện (`lsTrong*`, `lsLamLai`, `lsMatchNham`). Nội dung: sửa câu mơ hồ, mẹo lộ đáp án, bài mẫu quá ngắn.
+
+
+## Trang chủ, Lộ trình, Khóa học, Tiến độ, Hồ sơ: vòng chấm 2 (22/12/2026)
+
+- **Đang chờ xác nhận đơn:** thẻ đơn `A.ordCard` (`views/hub.js`) nằm trên cùng Trang chủ, Khóa học, Hồ sơ: giờ đã báo chuyển khoản, mã đơn, số tiền, Nhắn Zalo, Xem lại đơn. Quá 1 ngày thì đổi thành "Đơn chờ lâu hơn thường lệ", thêm nút gọi. Giờ xác nhận đơn lấy từ `CONTACT.hours` (admin › Liên hệ), để trống thì không hiện.
+- **Nút học tiếp theo điều đã biết** (`A.planned` trong `pages.js`): đơn đang chờ, rồi kết quả tư vấn, rồi buổi học thử đang dở. Chưa biết gì thì mời chọn lộ trình, không tự gán mức.
+- **Chưa đặt mục tiêu:** Hồ sơ ghi "Chưa đặt mục tiêu", ô mục tiêu ở Hồ sơ và Lộ trình là "Chưa chọn"; lưu lộ trình thì phải chọn.
+- **Trang chủ gọn khi có nhiều chặng:** mỗi kỳ thi một chặng đang học (tối đa 2), "Tài khoản của tôi" tối đa 4 ô, còn lại ở Hồ sơ, xếp theo hạn gần nhất.
+- **Số tuần mỗi chặng một nguồn:** `A.goalLegWeeks` với giờ học của học viên (`A.myHpd`). Công thức giá không đổi.
+- **Không kịp ngày thi thì không hiện phần trăm khả năng đạt**, chỉ nói còn bao nhiêu buổi và lối xếp lại.
+- **Điểm viết dấu phẩy** qua `A.num1` (`util.js`): 8,6.
+- **Tiến độ:** có hơn 3 chặng thì chọn bằng danh sách thả, mặc định chặng đang học. Kỹ năng chưa có điểm thì mời làm bài đầu tiên.
+- **Khóa học:** bậc thang ghi "A2 → B1"; chặng chưa có bài ghi "Đang soạn bài". Bé chỉ nhắc hạn của chặng đang học.
+- **Lộ trình** có trong menu trái và bảng Thêm. Thẻ chặng ở menu trái ẩn khi trang đã có nút học tiếp hoặc màn hình thấp.
+- **Đổi máy:** lưu ngay khi rời bài học, lưu định kỳ 2 phút, lấy bản mới khi chuyển trang nếu đã quá 60 giây; có bài mới thì báo một dòng.
+- **Quên mật khẩu:** nút ở hộp Đăng nhập, mở Zalo kèm số điện thoại tài khoản.

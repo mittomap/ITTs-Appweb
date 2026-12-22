@@ -15,7 +15,7 @@
     return fetch(u, { method: 'POST', body }).then((r) => r.json()).catch(() => ({ ok: false, error: 'net' }));
   };
   const load = (force) => { if (!key() || X.busy || (!force && Date.now() - X.at < 20000)) return Promise.resolve();
-    X.busy = true; return send('list').then((r) => { X.busy = false; X.at = Date.now(); if (r.ok) { X.list = r.list; X.err = ''; } else X.err = r.error || 'net'; redraw(); if (r.ok && U() && U().navRedraw) { U().navRedraw(); if (U().route() === 'dash') U().rerender(); } }); };
+    X.busy = true; return send('list').then((r) => { X.busy = false; X.at = Date.now(); if (r.ok) { X.list = r.list; X.err = ''; } else X.err = r.error || 'net'; redraw(); if (r.ok && U() && U().navRedraw) { U().navRedraw(); } if (U() && U().route() === 'dash') U().rerender(); }); };
   const errText = (e) => (e === 'key' ? 'Mật khẩu máy chủ chưa đúng.' : e === 'noapi' ? 'Chưa có địa chỉ máy chủ (mục Hỏi Mentor › Máy chủ). Đơn chuyển khoản cần máy chủ để nhận đơn.' : e === 'action' ? 'Máy chủ chưa có phần đơn chuyển khoản. Thử lại sau ít phút.' : e === 'paid' ? 'Đơn đã nhận tiền thì không hủy được. Bấm Bỏ xác nhận trước nếu nhập nhầm.' : 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi bấm Thử lại.');
   const ST = { wait: ['er-t-amb', 'Chưa xác nhận tiền'], paid: ['er-t-grn', 'Đã nhận tiền'], off: ['', 'Đã hủy'] };
   const FIL = [['wait', 'Chưa xác nhận'], ['paid', 'Đã nhận tiền'], ['off', 'Đã hủy'], ['all', 'Tất cả']];
@@ -23,10 +23,13 @@
   /* Tìm đơn: bỏ dấu, chữ hoa thường, khoảng trắng, gạch nối. Dán cả dòng nội dung trên sao kê cũng ra đúng đơn */
   const nrm = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]/g, '');
   const hit = (o, q) => { const k = nrm(q); return !k || [o.id, o.ref, o.name, o.phone, o.email, o.what].some((x) => nrm(x).includes(k)) || (nrm(o.id).length > 5 && k.includes(nrm(o.id))); };
-  /* Ghi chú khách chuyển thiếu: số đã nhận, giữ trên máy này (máy chủ đơn chưa có chỗ ghi) */
+  /* Ghi chú khách chuyển thiếu: số đã nhận, lưu trên máy chủ (o.got, order.gs act lack). Máy chủ bản cũ chưa có act này thì giữ trên máy này như trước */
   const NK = 'itts-ord-thieu', notes = () => { try { return JSON.parse(localStorage.getItem(NK) || '{}') || {}; } catch (e) { return {}; } };
   const noteSet = (id, v) => { const N = notes(); if (v) N[id] = { got: v, at: Date.now() }; else delete N[id]; try { localStorage.setItem(NK, JSON.stringify(N)); return true; } catch (e) { return false; } };
-  const lack = (o) => { const n = notes()[o.id]; return n && o.st === 'wait' && n.got < o.total ? { got: n.got, less: o.total - n.got } : null; };
+  const gotOf = (o) => +o.got || (notes()[o.id] || {}).got || 0;
+  const lack = (o) => { const g = gotOf(o); return g && o.st === 'wait' && g < o.total ? { got: g, less: o.total - g } : null; };
+  /* Tên người bấm: hỏi ngay trong hộp xác nhận, máy này nhớ cho lần sau */
+  const WK = 'itts-adm-ten', me = () => String(localStorage.getItem(WK) || '').trim(), whoF = () => `<label class="qtr-f" style="margin-top:12px"><span>Tên bạn (ghi vào đơn)</span><input id="oda-who" class="qtr-in" maxlength="60" autocomplete="name" placeholder="Ví dụ: Hoa" value="${esc(me())}"></label>`;
   const who = (o) => `<b>${esc(o.name)}</b> · đơn <b class="mono">${esc(o.ref || o.id)}</b> · <b>${A.money(o.total)}</b>`;
   const B = () => A.payInfo ? A.payInfo() : (A.PAYMENT || {});
   const setup = () => { const P = B(), miss = [!String(P.bankCode || '').trim() && 'Mã ngân hàng cho QR', !String(P.accountNo || '').trim() && 'Số tài khoản', !api() && 'địa chỉ máy chủ'].filter(Boolean);
@@ -43,10 +46,10 @@
     const M = X.list.filter((o) => (X.f === 'all' || o.st === X.f) && hit(o, nq));
     const row = (o) => `<tr><td data-l="Đơn"><b class="mono">${esc(o.ref || o.id)}</b><br><span class="qtr-mute">Khách đặt đơn lúc ${esc(when(o.at))}</span></td>
       <td data-l="Người mua"><b>${esc(o.name)}</b><br><span class="qtr-mute">${esc(o.phone)}${o.email ? ' · ' + esc(o.email) : ''}</span></td>
-      <td data-l="Nội dung">${esc(o.what)}</td><td data-l="Số tiền"><b class="qtr-nowrap">${A.money(o.total)}</b>${lack(o) ? `<br><span class="tag er-t-red">Thiếu ${A.money(lack(o).less)}</span>` : ''}</td>
+      <td data-l="Nội dung">${esc(o.what)}</td><td data-l="Số tiền"><b class="qtr-nowrap">${A.money(o.total)}</b>${lack(o) ? `<br><span class="tag er-t-red">Thiếu ${A.money(lack(o).less)}</span>` : o.st === 'off' && gotOf(o) ? `<br><span class="tag er-t-red">Đã nhận ${A.money(gotOf(o))}, cần hoàn</span>` : ''}</td>
       <td data-l="Trạng thái"><span class="tag ${ST[o.st][0]}">${ST[o.st][1]}</span>${o.st === 'wait' ? `<br><span class="qtr-mute">${o.said ? 'Học viên báo đã chuyển ' + esc(when(o.said)) : 'Mới mở mã QR, chưa báo đã chuyển'}</span>` : ''}${o.doneAt ? `<br><span class="qtr-mute">${o.st === 'off' ? 'Hủy' : 'Xác nhận'} lúc ${esc(when(o.doneAt))}${o.by ? ' · ' + esc(o.by) : ''}</span>` : ''}</td>
-      <td class="act">${o.st === 'wait' ? `<button type="button" class="qtr-btn pri sm" data-oda="paid" data-id="${esc(o.id)}">Đã nhận tiền</button> <button type="button" class="qtr-btn ghost sm" data-oda="lack" data-id="${esc(o.id)}">Chuyển thiếu</button> <button type="button" class="qtr-btn ghost sm" data-oda="off" data-id="${esc(o.id)}">Hủy đơn</button>` : `<button type="button" class="qtr-btn ghost sm" data-oda="back" data-id="${esc(o.id)}">${o.st === 'paid' ? 'Bỏ xác nhận' : 'Mở lại'}</button>`}</td></tr>`;
-    return head + `<div class="qtr-ra" role="group" aria-label="Lọc đơn" style="margin:0 0 12px;justify-content:flex-start">${FIL.map(([f, t]) => `<button type="button" class="qtr-btn ${X.f === f ? 'pri' : 'ghost'} sm" data-oda="f" data-v="${f}" aria-pressed="${X.f === f}">${t} <small>${n(f)}</small></button>`).join('')}
+      <td class="act">${o.st === 'wait' ? `<button type="button" class="qtr-btn pri sm" data-oda="paid" data-id="${esc(o.id)}">Đã nhận tiền</button> <button type="button" class="qtr-btn ghost sm" data-oda="lack" data-id="${esc(o.id)}">Chuyển thiếu</button> <button type="button" class="qtr-btn ghost sm" data-oda="off" data-id="${esc(o.id)}">Hủy đơn</button>` : `${o.st === 'off' && gotOf(o) ? `<button type="button" class="qtr-btn ghost sm" data-oda="refund" data-id="${esc(o.id)}">Đã hoàn tiền</button> ` : ''}<button type="button" class="qtr-btn ghost sm" data-oda="back" data-id="${esc(o.id)}">${o.st === 'paid' ? 'Bỏ xác nhận' : 'Mở lại'}</button>`}</td></tr>`;
+    return head + `<div class="qtr-chips" role="group" aria-label="Lọc đơn">${FIL.map(([f, t]) => `<button type="button" class="qtr-chip" data-oda="f" data-v="${f}" aria-pressed="${X.f === f}">${t} <small>${n(f)}</small></button>`).join('')}
       <label class="vh" for="oda-q">Tìm đơn</label><input id="oda-q" class="qtr-in" data-odaq placeholder="Tìm mã đơn, tên, số điện thoại" value="${esc(X.q)}" style="max-width:280px"></div>
       ${M.length ? `<section class="qtr-card flush"><table class="qtr-tbl xep"><thead><tr><th>Đơn</th><th>Người mua</th><th>Nội dung</th><th>Số tiền</th><th>Trạng thái</th><th></th></tr></thead><tbody>${M.map(row).join('')}</tbody></table></section>`
         : `<section class="qtr-card"><p class="qtr-mute">${nq ? 'Không tìm thấy đơn nào. Bạn thử số điện thoại hoặc tên khách.' : X.f === 'wait' ? 'Không có đơn nào chưa xác nhận tiền.' : 'Chưa có đơn nào ở mục này.'}</p></section>`}
@@ -55,16 +58,27 @@
   };
   A.admPages = Object.assign(A.admPages || {}, { orders: page });
   /* Số đơn chờ tiền ở menu, Tổng quan; danh sách cho ô tìm trên cùng (admin.js). Máy này đã nhập mật khẩu thì tự tải khi mở trang quản trị */
-  A.ordAdmin = { waiting: () => (X.list || []).filter((o) => o.st === 'wait').length, list: () => X.list || [], hit };
+  A.ordAdmin = { /* need: máy chưa nhập mật khẩu; busy: chưa có số mới; at: lúc cập nhật; fresh: Tổng quan mở ra là tải ngay (bản cũ hơn 10 giây) */
+    state: () => ({ need: !!api() && (!key() || X.err === 'key'), busy: !!key() && !!api() && (X.busy || (!X.list && !X.err)), err: key() && X.err && X.err !== 'key' ? errText(X.err) : '', at: X.at }), fresh: () => { if (key() && api() && Date.now() - X.at > 10000) load(true); },
+    waiting: () => (X.list || []).filter((o) => o.st === 'wait').length, list: () => X.list || [], hit };
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('[data-ordq]'); if (a) { X.q = a.dataset.ordq; X.f = 'all'; } }, true); /* bấm một đơn ở kết quả tìm: mở trang đã lọc đúng đơn */
 
   const ask = (t, h, ok, no) => A.dialog({ cls: 'dlg-sm', title: esc(t), html: `<div class="muted dlg-who">${h}</div>`, ok, cancel: no || 'Thôi' });
-  const lackDlg = (o) => { const n = notes()[o.id]; let v = n ? String(n.got) : ''; const f = (e) => { if (e.target.id === 'oda-got') v = e.target.value; }; document.addEventListener('input', f);
-    A.dialog({ cls: 'dlg-sm', title: 'Khách chuyển thiếu?', html: `<p class="muted dlg-who">${who(o)}</p><label class="qtr-f"><span>Số tiền đã nhận</span><input id="oda-got" class="qtr-in" inputmode="numeric" placeholder="Ví dụ 700.000" value="${v ? esc(A.money(+v).replace(/[^\d.]/g, '')) : ''}"></label><p class="muted">App ghi giúp bạn còn thiếu bao nhiêu để nhắc khách. Ghi chú nằm trên máy này, khóa chưa mở. Để trống là xóa ghi chú.</p>`, ok: 'Lưu ghi chú', cancel: 'Thôi' }).then((ok) => { document.removeEventListener('input', f); if (!ok) return;
+  /* Máy chủ bản cũ trả 'id' hoặc 'action' cho act lack: ghi tạm trên máy này và nói rõ */
+  const gotSet = (o, g, msg) => send('lack', { id: o.id, got: g }).then((r) => {
+    if (r.ok) { noteSet(o.id, 0); const i = X.list.findIndex((x) => x.id === o.id); if (i >= 0) X.list[i] = r.o; U().log('Đơn chuyển khoản ' + (o.ref || o.id) + ': ' + msg); A.toast(msg, 'ok'); }
+    else if (/^(id|action)$/.test(r.error)) { if (noteSet(o.id, g)) { o.got = 0; A.toast(msg + '. Ghi chú chỉ lưu trên máy này.', 'ok'); } else A.toast('Máy hết chỗ lưu nên chưa ghi được.', { type: 'err' }); }
+    else A.toast(errText(r.error), { type: 'warn' });
+    redraw(); });
+  /* Hộp xác nhận có ô tên người bấm; bỏ trống thì hỏi lại */
+  const askMe = (t, h, ok, no) => { let v = me(); const f = (e) => { if (e.target.id === 'oda-who') v = e.target.value; }; document.addEventListener('input', f);
+    return ask(t, h + whoF(), ok, no).then((y) => { document.removeEventListener('input', f); if (!y) return false; v = v.trim(); if (!v) { A.toast('Bạn ghi tên mình để biết ai đã xác nhận đơn.', { type: 'warn' }); return askMe(t, h, ok, no); } try { localStorage.setItem(WK, v); } catch (e) { /* bỏ qua */ } return true; }); };
+  const lackDlg = (o) => { let v = gotOf(o) ? String(gotOf(o)) : ''; const f = (e) => { if (e.target.id === 'oda-got') v = e.target.value; }; document.addEventListener('input', f);
+    A.dialog({ cls: 'dlg-sm', title: 'Khách chuyển thiếu?', html: `<p class="muted dlg-who">${who(o)}</p><label class="qtr-f"><span>Số tiền đã nhận</span><input id="oda-got" class="qtr-in" inputmode="numeric" placeholder="Ví dụ ${esc(A.money(Math.max(1000, Math.round(o.total * 0.6 / 1000) * 1000)).replace(/[^\d.]/g, ''))}" value="${v ? esc(A.money(+v).replace(/[^\d.]/g, '')) : ''}"></label><p class="muted">App ghi giúp bạn còn thiếu bao nhiêu để nhắc khách. Khóa chưa mở. Để trống là xóa ghi chú.</p>`, ok: 'Lưu ghi chú', cancel: 'Thôi' }).then((ok) => { document.removeEventListener('input', f); if (!ok) return;
       const g = +String(v).replace(/\D/g, ''); if (g >= o.total) { A.toast('Số này đã đủ tiền đơn. Bạn bấm Đã nhận tiền nhé.', { type: 'warn' }); return; }
-      if (!noteSet(o.id, g)) { A.toast('Máy hết chỗ lưu nên chưa ghi được.', { type: 'err' }); return; } A.toast(g ? 'Đã ghi còn thiếu ' + A.money(o.total - g) : 'Đã xóa ghi chú', 'ok'); redraw(); });
+      gotSet(o, g, g ? 'Đã ghi còn thiếu ' + A.money(o.total - g) : 'Đã xóa ghi chú'); });
     setTimeout(() => { const i = document.getElementById('oda-got'); if (i) i.focus(); }, 60); };
-  const act = (b, a, id, msg) => A.busyBtn(send(a, { id, by: (A.adm && A.adm.who && A.adm.who()) || 'Quản trị' }).then((r) => {
+  const act = (b, a, id, msg) => A.busyBtn(send(a, { id, by: me() || 'Quản trị' }).then((r) => {
     if (!r.ok) { A.toast(errText(r.error), { type: 'warn' }); return; }
     const i = X.list.findIndex((o) => o.id === id); if (i >= 0) X.list[i] = r.o; if (a === 'paid') noteSet(id, 0); U().log('Đơn chuyển khoản ' + (r.o.ref || id) + ': ' + msg); A.toast(msg, 'ok'); redraw();
   }), b);
@@ -77,14 +91,15 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('[data-oda]'); if (!b) return; const k = b.dataset.oda, id = b.dataset.id, o = X.list && X.list.find((x) => x.id === id);
     if (k === 'reload') { X.err = ''; A.busyBtn(load(true), b); }
+    else if (k === 'refund') ask('Đã hoàn tiền cho khách?', `${who(o)}<br><br>Khách đã chuyển <b>${A.money(gotOf(o))}</b>. Bấm xác nhận thì đơn thôi nhắc hoàn tiền.`, 'Đã hoàn tiền').then((ok) => ok && gotSet(o, 0, 'Đã ghi hoàn tiền'));
     else if (k === 'f') { X.f = b.dataset.v; redraw(); }
-    else if (k === 'paid') ask('Đã nhận đủ tiền?', `Sao kê có khoản <b>${A.money(o.total)}</b> với nội dung <b>${esc(o.ref)}</b> từ ${esc(o.name)}? Bấm xác nhận là tài khoản học viên tự mở khóa.${lack(o) ? `<br><br>Bạn đang ghi đơn này còn thiếu <b>${A.money(lack(o).less)}</b>.` : ''}`, 'Đã nhận tiền').then((ok) => ok && act(b, 'paid', id, 'Đã xác nhận nhận tiền'));
+    else if (k === 'paid') askMe('Đã nhận đủ tiền?', `Sao kê có khoản <b>${A.money(o.total)}</b> với nội dung <b>${esc(o.ref)}</b> từ ${esc(o.name)}? Bấm xác nhận là tài khoản học viên tự mở khóa.${lack(o) ? `<br><br>Bạn đang ghi đơn này còn thiếu <b>${A.money(lack(o).less)}</b>.` : ''}`, 'Đã nhận tiền').then((ok) => ok && act(b, 'paid', id, 'Đã xác nhận nhận tiền'));
     else if (k === 'lack') lackDlg(o);
-    else if (k === 'off') ask('Hủy đơn này?', `${who(o)}<br><br>Học viên sẽ thấy báo đơn đã hủy và khóa không mở. Khách đã chuyển tiền thì đừng hủy. Hủy nhầm thì vào mục Đã hủy, bấm Mở lại.${lack(o) ? `<br><br>Khách đã chuyển ${A.money(lack(o).got)}, bạn nhớ hoàn lại.` : ''}`, 'Hủy đơn', 'Giữ đơn').then((ok) => ok && act(b, 'off', id, 'Đã hủy đơn'));
+    else if (k === 'off') askMe('Hủy đơn này?', `${who(o)}<br><br>Học viên sẽ thấy báo đơn đã hủy và khóa không mở. Khách đã chuyển tiền thì đừng hủy. Hủy nhầm thì vào mục Đã hủy, bấm Mở lại.${lack(o) ? `<br><br>Khách đã chuyển ${A.money(lack(o).got)}, bạn nhớ hoàn lại. Mục Đã hủy sẽ nhắc số tiền này.` : ''}`, 'Hủy đơn', 'Giữ đơn').then((ok) => ok && act(b, 'off', id, 'Đã hủy đơn'));
     else if (k === 'back') ask(o.st === 'paid' ? 'Bỏ xác nhận?' : 'Mở lại đơn?', o.st === 'paid' ? 'Chỉ dùng khi bấm nhầm. Khóa học viên đã được mở không tự đóng; cần thì xử lý ở Học viên.' : 'Đơn về lại mục Chưa xác nhận. Bấm Đã nhận tiền sau đó thì tài khoản học viên vẫn tự mở khóa (trong 7 ngày từ lúc hủy).', o.st === 'paid' ? 'Bỏ xác nhận' : 'Mở lại').then((ok) => ok && act(b, 'back', id, o.st === 'paid' ? 'Đã bỏ xác nhận' : 'Đã mở lại đơn'));
   });
   /* Đứng ở trang này thì tự tải lại mỗi 30 giây (đơn mới) */
-  setInterval(() => { if (!document.hidden && key() && !window.ITTS_PORTAL && (on() || Date.now() - X.at > 120000)) load(); }, 30000);
-  setTimeout(() => { if (key() && api() && !window.ITTS_PORTAL && !/[?&]embed=1/.test(location.search)) load(); }, 1500);
+  setInterval(() => { if (!document.hidden && key() && !window.ITTS_PORTAL && (on() || (U() && U().route() === 'dash') || Date.now() - X.at > 120000)) load(); }, 30000);
+  setTimeout(() => { if (key() && api() && !window.ITTS_PORTAL && !/[?&]embed=1/.test(location.search)) load(); }, 0);
   if (U() && on()) redraw();
 })(window.App);

@@ -42,6 +42,7 @@ node scripts/bo-cuc-test.js                               # khi đụng bố c�
 node scripts/toc-do.js                                   # đo tốc độ như máy yếu, mạng 3G nhanh (~3 phút); chấm điểm 10 hạng mục theo docs/15-thang-cham.md
 node scripts/goi-test.js                                  # khi đụng gói tải trước, tải sau (chia-goi.js, sessionsload.js) hoặc thêm file JS (~2 phút); đo máy yếu, 3G: toc-do.js; smoke-test tự gọi
 node scripts/van-hanh-test.js                            # chuyện chạy đúng mà ngoài đời không ổn (docs/14): chặng bắt đầu, lời khuyên lộ trình, bán thật, ghi âm, lưu nháp; smoke-test tự gọi
+node scripts/hoc-test.js                                 # khi đụng màn học, menu Thêm, Nối cặp, Luyện nhanh, sw.js (mất mạng): đi như học viên, điện thoại + máy tính; smoke-test tự gọi
 node scripts/meo-test.js                                 # khi đụng màn học (lesson.js), mẹo (lộ đáp án), Mini-test, đếm câu, nút Quay lại (dialog.js); smoke-test tự gọi
 node scripts/tk-test.js                                  # khi đụng tài khoản, đăng nhập, đồng bộ (auth.js, login.js, dong-bo.js, tk.gs); smoke-test tự gọi
 node scripts/dong-vai.js                                 # đóng vai người thật từng bước, nhiều người chung một máy chủ giả (cách dùng: đầu file, docs/14 mục 3)

@@ -20,7 +20,7 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
   check(await p.locator('.mk-nav .mk-q.fl').count() === 1 && await p.locator('[data-flag="2"][aria-pressed="true"]').count() === 1, 'practice: đánh dấu câu 3 hiện trên thanh số câu');
   /* chọn đúng đáp án câu 1 theo dữ liệu đề (thứ tự phương án có thể đổi khi soạn lại đề) */
   const a0 = await p.evaluate(() => App.PRACTICE.find((x) => x.id === 'reading-1').qs[0].a);
-  await p.click(`[data-q="0:${a0}"]`); await p.waitForTimeout(150);
+  await p.click(`[data-q="0:${a0}"]`); await p.click('[data-pchk="0"]'); await p.waitForTimeout(150);
   check(await p.locator('.mk-nav .mk-q').first().evaluate((e) => e.classList.contains('good')), 'practice: câu 1 đúng → ô số 1 xanh');
   check(await p.locator('.rl-hi').count() === 0, 'practice: câu ý chính không làm sáng đoạn nào');
   await p.click('[data-rlnav="4"]'); await p.waitForTimeout(500);
@@ -56,7 +56,8 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
   /* Điện thoại: tab Bài đọc / Câu hỏi, nút Đoạn chuyển sang bài đọc */
   p = await page({ width: 390, height: 844 });
   await p.goto('about:blank'); await p.goto(BASE + '#/luyen-tap/doc/de-1/khong-bam-gio'); await p.waitForTimeout(400);
-  check(await p.locator('.rl-tabs').isVisible() && !(await p.locator('.rl-pass').isVisible()), 'mobile: mặc định tab Câu hỏi, bài đọc ẩn');
+  check(await p.locator('.rl-tabs').isVisible() && await p.locator('.rl-pass').isVisible(), 'mobile: mở ra là tab Bài đọc, đọc trước rồi mới làm câu hỏi');
+  await p.click('[data-rltab="q"]'); await p.waitForTimeout(200); check(!(await p.locator('.rl-pass').isVisible()), 'mobile: sang tab Câu hỏi thì bài đọc ẩn');
   await p.click('[data-rlq="2"] [data-rlgo]'); await p.waitForTimeout(400);
   check(await p.locator('.rl-pass').isVisible() && await p.locator('.rl-pass [data-para="1"].rl-hi').count() === 1, 'mobile: bấm "Đoạn 2" → sang bài đọc, đoạn 2 sáng');
   await p.click('[data-rltab="q"]'); await p.waitForTimeout(200);

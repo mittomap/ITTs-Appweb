@@ -19,7 +19,7 @@
 | `src/admin/admin.css` | Kiểu trang quản trị; **web chép file này** |
 | `src/admin/guard.js`, `flag.js`, `flag-standalone.js` | Chống trang trắng; cờ chế độ (bản thường, bản artifact) |
 | `content.js` | Áp nội dung admin (bản xuất bản + nháp); danh sách khóa dữ liệu admin sửa được (`KEYS`) |
-| `adminmode.js`, `liveedit.js`, `pv.js` | Nút Quản trị trên app, Sửa trực tiếp chữ/ảnh (`A.UI_EDITS`), liên kết hai chiều app ↔ trình soạn |
+| `adminmode.js`, `liveedit.js`, `pv.js` | Nút Quản trị trên app, dải "Đang xem bản nháp", Sửa trực tiếp chữ/ảnh (`A.UI_EDITS`), liên kết hai chiều app ↔ trình soạn |
 
 ## Cách làm
 

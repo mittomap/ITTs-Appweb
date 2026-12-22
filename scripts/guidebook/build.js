@@ -60,6 +60,7 @@ function findAt(spec) {
       if (sh.ss) await p.addInitScript((o) => Object.entries(o).forEach(([a, b]) => sessionStorage.setItem(a, b)), sh.ss); /* vd { 'itts-login': '' } = chụp vai khách */
       if (sh.ls) { await p.goto(BASE + sh.app); await p.evaluate((o) => Object.entries(o).forEach(([a, b]) => localStorage.setItem(a, b)), sh.ls); }
       await p.goto(BASE + sh.app + (sh.query || '') + (sh.route || '')); await p.waitForTimeout(1300);
+      if (sh.thi) { await p.evaluate((n) => { const d = new Date(Date.now() + n * 864e5); App.store.get().profile.examDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; App.store.save(); }, sh.thi); await p.reload(); await p.waitForTimeout(1300); }
       await p.evaluate(() => document.querySelectorAll('[data-t="hide"]').forEach((x) => x.offsetParent && x.click())); await p.waitForTimeout(250);
       await p.addStyleTag({ content: ".cm-pick{display:none!important}" }); /* thanh "Xem thử kiểu" trang Khóa học là công cụ duyệt tạm của anh, học viên không thấy theo ý đồ: không đưa vào Sổ tay */
       for (const c of [].concat(sh.click || [])) { try { await p.locator(c).first().click({ timeout: 4000 }); } catch (e) { console.log(`  [${pg.id}] không bấm được ${c}`); } await p.waitForTimeout(800); }

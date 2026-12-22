@@ -596,7 +596,7 @@
 
   /* Lịch sử mua ở trang Hồ sơ: mọi đơn qua trang thanh toán + các gói có sẵn của tài khoản mẫu */
   A.orderHistory = () => {
-    const st = store.get(), a = A.account(), O = st.orders || [];
+    const st = store.get(), a = A.account(), O = (st.orders || []).filter((o) => o && Array.isArray(o.lines));
     const nowD = d0(Date.now());
     /* Đã trả của từng dòng = đúng số trên biên nhận: giảm module chỉ trừ vào module trả tiền, mã giới thiệu chia đều phần còn lại, dòng cuối nhận số lẻ */
     const paidOf = (o) => { const M = o.lines.reduce((t, x) => t + (x.k === 'mod' ? +x.price || 0 : 0), 0), P = o.lines.map((x) => (+x.price || 0) - (x.k === 'mod' && M ? (+x.price || 0) / M * (+o.modOff || 0) : 0)), T = P.reduce((t, x) => t + x, 0), out = P.map((x) => (T ? Math.round(x * o.total / T) : 0)), k = P.reduce((m, x, i) => (x > 0 ? i : m), 0); out[k] += o.total - out.reduce((t, x) => t + x, 0); return out; };
