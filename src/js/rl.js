@@ -34,6 +34,7 @@
     const r2 = /\b(first|second|third|fourth|fifth|sixth|seventh|last|final|opening|closing|concluding)\s+paragraph/g;
     while ((m = r2.exec(q))) add(/last|final|closing|concluding/.test(m[1]) ? n : m[1] === 'opening' ? 1 : NUM[m[1]]);
     const r3 = /đoạn\s+(\d+)/g; while ((m = r3.exec(q))) add(+m[1]);
+    const T = rl.ten(paras); if (T) { const r5 = /(?:đoạn|paragraph)\s+([a-h])(?![\p{L}])/gu; while ((m = r5.exec(q))) add(T.indexOf(m[1].toUpperCase()) + 1); }
     if (out.length) return out.sort((x, y) => x - y);
     if (/mainly (about|discuss)|main (idea|point|topic|purpose|aim)|best title|title for the passage|passage as a whole|whole passage|the passage (is|was) (mostly|mainly)|primary purpose|purpose of the passage|writer'?s? (main )?purpose|author'?s? (main )?purpose|summar|overall (attitude|tone|opinion|view|position)|main conclusion|(writer|author)'?s? (overall |general )?(attitude|view|position|opinion|conclusion)/.test(q)) return [];
     /* Giải thích ghi rõ "đoạn 2", "đoạn cuối", "đoạn đầu" */
@@ -52,17 +53,57 @@
   rl.paras = (paras, o) => { const n = (paras || []).length; if (!n) return null; const v = rl.parse(o.para, n); return v != null ? v : rl.guess(paras, o.q, o.ex, o.ev); };
   /* Câu chứa đáp án trong lời thoại (bài nghe): trường ev, không có thì lấy câu trích trong giải thích */
   rl.evText = (text, ex, ev) => { const t = norm(text), c = [].concat(ev ? [ev] : [], (norm(ex).match(/"([^"]{4,})"/g) || []).map((x) => x.slice(1, -1).split(/\s*(?:…|\.\.\.)\s*/)[0])); for (const x of c) { const y = norm(x).replace(/[\s.,;:!?]+$/, ''); const i = t.indexOf(y); if (y.length >= 4 && i >= 0) { const r = String(text).replace(/\s+/g, ' ').trim(); return r.length === t.length ? r.slice(i, i + y.length) : y; } } return null; };
-  rl.label = (list) => (list == null ? '' : list.length ? 'Đoạn ' + list.map((x) => x + 1).join(', ') : 'Cả bài');
+  /* Bài đã ghi sẵn chữ đầu đoạn "[A] …", "B …": gọi đoạn theo chữ đó, không đánh thêm số để khỏi thành hai tên (câu hỏi ghi "đoạn B") */
+  const CHU = /^\s*\[?([A-H])[\]).]?\s+/;
+  rl.ten = (paras) => { const L = (paras || []).map((t) => (CHU.exec(String(t || '')) || [])[1]); return L.length > 1 && L[0] === 'A' && L[1] === 'B' ? L.map((x, i) => (x === String.fromCharCode(65 + i) ? x : '')) : null; };
+  rl.label = (list, paras) => { const T = rl.ten(paras); return list == null ? '' : list.length ? 'Đoạn ' + list.map((x) => (T && T[x]) || x + 1).join(', ') : 'Cả bài'; };
+
+  /* Từ, cụm từ được hỏi (“The word “dense” in paragraph 4…”): chỗ của nó trong bài, để gạch chân sẵn cho dễ tìm.
+     Câu hỏi có kèm ngữ cảnh trong ngoặc thì tìm theo ngữ cảnh; từ lặp lại nhiều lần mà không có ngữ cảnh thì không đoán. */
+  rl.asked = (paras, qs) => {
+    const out = [], P = (paras || []).map((t) => String(t || '').replace(/[’‘]/g, "'"));
+    (qs || []).forEach((q) => {
+      const s = String(q || '').replace(/[’‘]/g, "'"), m = /\b(?:words?|phrase|expression|pronoun)\s+[“"]([^”"]{1,40})[”"]/i.exec(s); if (!m) return;
+      const w = m[1].trim(), rx = (x) => new RegExp('(^|[^\\w])(' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![\\w])', 'gi');
+      const n = /paragraph (\d+)/i.exec(s), last = /last paragraph/i.test(s), only = n ? +n[1] - 1 : last ? P.length - 1 : /first paragraph/i.test(s) ? 0 : null;
+      const c = /[”"][^“"(]*\([“"]([^”"]+)[”"]\)/.exec(s), ctx = c ? c[1].replace(/\s*(…|\.\.\.)\s*$/, '').trim() : '';
+      const hits = [];
+      P.forEach((t, i) => { if (only != null && i !== only) return;
+        if (ctx) { const j = t.toLowerCase().indexOf(ctx.toLowerCase()); if (j < 0) return; const k = rx(w).exec(ctx); if (k) hits.push({ para: i, at: j + k.index + k[1].length, text: t.substr(j + k.index, w.length) }); return; }
+        for (const k of t.matchAll(rx(w))) hits.push({ para: i, at: k.index + k[1].length, text: k[2] }); });
+      if (hits.length === 1 && !out.some((x) => x.para === hits[0].para && x.at < hits[0].at + w.length && hits[0].at < x.at + x.text.length)) out.push({ ask: true, para: hits[0].para, at: hits[0].at, text: String(paras[hits[0].para]).substr(hits[0].at, w.length) });
+    });
+    return out;
+  };
+  /* Câu chứa đáp án có sẵn từ được hỏi bên trong thì chỉ tô cả câu. Đoạn văn i đã gạch chân từ được hỏi và tô câu chứa đáp án (marks: [{ para, text, n, on }]). Từ được hỏi đặt trước, từ cuối đoạn lên đầu đoạn để vị trí không xê dịch */
+  /* Chỗ chứa đáp án của từng câu hỏi: trường ev, câu trích trong giải thích, không có thì chính chữ của đáp án đúng nếu nó nằm đúng một chỗ trong bài.
+     texts: các đoạn (hoặc [lời thoại]); so(i): số câu hiện trên màn. Một chỗ dùng cho nhiều câu thì mang đủ các số */
+  rl.marks = (texts, qs, so, key) => {
+    const M = [];
+    (qs || []).forEach((x, i) => {
+      let k = -1, t = null; texts.some((y, j) => { t = rl.evText(y, x.ex, x.ev); if (t) k = j; return t; });
+      if (!t && x.kind === 'mc' && x.opts && !/^(true|false|not given|both|neither|man|woman)\b/i.test(x.opts[x.a] || '')) { const o = norm(x.opts[x.a]).replace(/[.!?]+$/, ''); if (o.length >= 4) { const co = []; texts.forEach((y, j) => { const s = ' ' + norm(y).replace(/[^\p{L}\p{N}'-]+/gu, ' ') + ' ', w = ' ' + o.replace(/[^\p{L}\p{N}'-]+/gu, ' ') + ' '; const n = s.split(w).length - 1; for (let z = 0; z < n; z++) co.push(j); }); if (co.length === 1) { const y = String(texts[co[0]]), z = y.toLowerCase().replace(/[’‘`]/g, "'").indexOf(o); if (z >= 0) { k = co[0]; t = y.slice(z, z + o.length); } } } }
+      if (!t) return;
+      const cu = M.find((m) => m.para === k && (m.text.toLowerCase().includes(t.toLowerCase()) || t.toLowerCase().includes(m.text.toLowerCase())));
+      if (cu) { if (t.length > cu.text.length) cu.text = t; cu.k += ' ' + i; cu.n = cu.n + ', ' + so(i); cu.on = cu.on || rl.on(key, i); } else M.push({ para: k, text: t, k: String(i), n: String(so(i)), on: rl.on(key, i) });
+    });
+    return M;
+  };
+  rl.html = (asked, marks) => (t, i) => A.markIn(t, (asked || []).filter((m) => m.para === i && !(marks || []).some((x) => x.para === i && x.text.includes(m.text))).sort((a, b) => b.at - a.at).concat((marks || []).filter((m) => m.para === i)));
 
   /* Bài đọc: o = { key, title, paras, num (mặc định có số đoạn), html(text, i) để tô câu trích } */
+  /* Số câu khoanh tròn ①…⑳ trong bài: vẽ cùng một cỡ (nhiều phông chỉ có tới ⑨, từ ⑩ nhỏ hẳn) */
+  rl.so = (h) => String(h).replace(/[\u2460-\u2473]/g, (x) => `<span class="rl-so">${x.charCodeAt(0) - 0x245F}</span>`);
   rl.passage = (o) => {
-    const s = st(o.key);
-    return `<div class="passage rl-pass${o.cls ? ' ' + o.cls : ''}" tabindex="0" data-rlpass aria-label="Bài đọc">${o.title ? `<h4>${esc(o.title)}</h4>` : ''}${o.paras.map((t, i) => `<p data-para="${i}"${s.p.includes(i) ? ' class="rl-hi"' : ''}>${o.num === false ? '' : `<b>${i + 1}</b> `}${o.html ? o.html(t, i) : esc(t)}</p>`).join('')}</div>`;
+    const s = st(o.key), T = rl.ten(o.paras), chu = (h, i) => (T && T[i] ? h.replace(CHU, '') : h);
+    return `<div class="passage rl-pass${o.cls ? ' ' + o.cls : ''}" tabindex="0" data-rlpass aria-label="Bài đọc">${o.title ? `<h4>${esc(o.title)}</h4>` : ''}${o.paras.map((t, i) => `<p data-para="${i}"${s.p.includes(i) ? ' class="rl-hi"' : ''}>${T ? (T[i] ? `<b>${T[i]}</b> ` : '') : o.num === false ? '' : `<b>${i + 1}</b> `}${rl.so(chu(o.html ? o.html(t, i) : esc(t), i))}</p>`).join('')}</div>`;
   };
   /* Thẻ câu hỏi: thêm vào thẻ article. list = đoạn liên quan (null: không gợi ý) */
   rl.q = (key, i, list) => `data-rlq="${i}"${list ? ` data-rlp="${list.join(',')}"` : ''} tabindex="-1"`;
+  rl.start = (key, tab) => { if (!ST[key]) st(key).tab = tab; }; /* thẻ mở đầu trên điện thoại (bài giảng: đọc trước) */
+  rl.on = (key, i) => String(st(key).q) === String(i);
   rl.cur = (key, i) => (String(st(key).q) === String(i) ? ' rl-cur' : '');
-  rl.chip = (list) => (list == null ? '' : `<button type="button" class="rl-chip" data-rlgo title="Xem ${esc(rl.label(list).toLowerCase())} trong bài đọc">${icon.read(14)} ${esc(rl.label(list))}</button>`);
+  rl.chip = (list, paras) => (list == null ? '' : `<button type="button" class="rl-chip" data-rlgo title="Xem ${esc(rl.label(list, paras).replace(/^(Đoạn|Cả)/, (x) => x.toLowerCase()))} trong bài đọc">${icon.read(14)} ${esc(rl.label(list, paras))}</button>`);
   /* Khung chứa bài + câu hỏi; trên điện thoại hiện một trong hai theo tab */
   rl.wrap = (key) => `data-rlwrap="${esc(key)}" data-rlt="${st(key).tab}"`;
   rl.tabs = (key, done, total, pLabel) => { const t = st(key).tab; return `<div class="mk-tabs rl-tabs" role="group" aria-label="Chọn phần đang xem"><button type="button" data-rltab="p" aria-pressed="${t === 'p'}">${icon.read(15)} ${esc(pLabel || 'Bài đọc')}</button><button type="button" data-rltab="q" aria-pressed="${t === 'q'}">${icon.test(15)} Câu hỏi${total ? ` <small>${done}/${total}</small>` : ''}</button></div>`; };
@@ -98,7 +139,7 @@
     const s = st(wrap.dataset.rlwrap);
     wrap.querySelectorAll('[data-rlpass] [data-para]').forEach((p) => p.classList.toggle('rl-hi', s.p.includes(+p.dataset.para)));
     wrap.querySelectorAll('[data-rlq]').forEach((el) => el.classList.toggle('rl-cur', String(s.q) === el.dataset.rlq));
-    wrap.querySelectorAll('mark[data-evn]').forEach((m) => m.classList.toggle('on', String(s.q) === m.dataset.evn));
+    wrap.querySelectorAll('mark[data-evn]').forEach((m) => m.classList.toggle('on', m.dataset.evn.split(' ').includes(String(s.q))));
   }
   function scrollPass(wrap, smooth) {
     const s = st(wrap.dataset.rlwrap), p = s.p.length && wrap.querySelector(`[data-rlpass] [data-para="${s.p[0]}"]`); if (!p) return;
@@ -111,6 +152,9 @@
     const s = st(wrap.dataset.rlwrap), same = String(s.q) === el.dataset.rlq;
     s.q = el.dataset.rlq; s.p = el.dataset.rlp != null ? (el.dataset.rlp ? el.dataset.rlp.split(',').map(Number) : []) : [];
     apply(wrap); if (!same && !mobile(wrap)) scrollPass(wrap, true);
+    /* Bài nghe đã chấm: lời thoại cuộn tới câu chứa đáp án của câu vừa bấm */
+    const mk = wrap.querySelector('.transcript mark.on'), tr = mk && mk.closest('.transcript');
+    if (tr && tr.scrollHeight > tr.clientHeight + 4) tr.scrollBy({ top: (mk.getBoundingClientRect().top - tr.getBoundingClientRect().top) / (A.zf ? A.zf() : 1) - tr.clientHeight / 3, behavior: 'smooth' });
     return wrap;
   }
   function setTab(wrap, t) {
@@ -136,7 +180,7 @@
     const t = e.target.closest && e.target.closest('[data-rltab],[data-rlgo],[data-rlnav],[data-rlq]'); if (!t) return;
     const wrap = t.closest('[data-rlwrap]'); if (!wrap) return;
     topVar();
-    if (t.dataset.rltab) { const s = st(wrap.dataset.rlwrap), to = t.dataset.rltab; if (to === s.tab) return; const y = s.tab === 'q' ? s.y2 : s.y; s[s.tab === 'q' ? 'y' : 'y2'] = scrollY; setTab(wrap, to); if (y != null) { scrollTo(0, y); return; } /* mỗi thẻ nhớ chỗ đang xem, mở bài đọc rồi quay lại đúng câu đang làm */ const top = wrap.getBoundingClientRect().top; if (top < 0) wrap.scrollIntoView({ block: 'start' }); return; }
+    if (t.dataset.rltab) { const s = st(wrap.dataset.rlwrap), to = t.dataset.rltab; if (to === s.tab) return; const y = s.tab === 'q' ? s.y2 : s.y; s[s.tab === 'q' ? 'y' : 'y2'] = scrollY; const troi = wrap.getBoundingClientRect().top < 0; setTab(wrap, to); if (y != null) { const bar = wrap.querySelector('.rl-tabs'), dau = scrollY + wrap.getBoundingClientRect().top - (bar ? parseFloat(getComputedStyle(bar).top) || 0 : 0); scrollTo(0, troi ? Math.max(y, dau) : y); return; } /* đang cuộn sâu thì hai thẻ vẫn dính trên đầu, không văng về đầu trang */ /* mỗi thẻ nhớ chỗ đang xem, mở bài đọc rồi quay lại đúng câu đang làm */ const top = wrap.getBoundingClientRect().top; if (top < 0) wrap.scrollIntoView({ block: 'start' }); return; }
     if (t.dataset.rlnav != null) { rl.jump(wrap, t.dataset.rlnav); return; }
     if (t.dataset.rlgo != null) { const q = t.closest('[data-rlq]'); if (q) pick(q); if (mobile(wrap)) { const s = st(wrap.dataset.rlwrap); s.y = scrollY; setTab(wrap, 'p'); } scrollPass(wrap, true); return; }
     pick(t);

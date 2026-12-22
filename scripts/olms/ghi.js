@@ -45,7 +45,7 @@ module.exports = ({ A, G, part, T, W, root }) => {
     p.pages.forEach((g, gi) => {
       const txt = (g.text || []).join(' ');
       if (g.kind === 'passage' && g.plain && !g.qs.length && (/read|đọc/i.test(p.name + p.title) || up(p.pages[gi + 1])) && M.words(txt) >= 60 && (txt.match(vi) || []).length < (txt.match(EN) || []).length * 0.35) { flush(); hold = g; return; }
-      if (hold && g.kind === 'passage' && !g.text && (!g.audio || up(g)) && g.qs.length) { const rich = hold.text.some((x) => /^(##|- |\|)/m.test(x)); out.push({ ...g, ...(rich ? { plain: 1 } : {}), title: hold.title, ...(g.p ? { p: g.p.replace(/ ở trên/g, '') } : {}), text: rich ? hold.text : hold.text.map((x) => x.replace(/\*\*/g, '')), ...(hold.img ? { img: hold.img } : {}) }); used = true; return; }
+      if (hold && g.kind === 'passage' && !g.text && (!g.audio || up(g)) && g.qs.length) { const rich = hold.text.some((x) => /^(##|- |\|)/m.test(x)); out.push({ ...g, ...(rich ? { plain: 1 } : {}), title: hold.title, ...(g.p ? { p: g.p.replace(/ ở trên/g, '') } : {}), text: rich ? hold.text : hold.text.map((x) => x.replace(/\*\*/g, '')), ...(hold.img ? { img: hold.img } : {}), ...(rich && hold._mau ? { _mau: hold._mau } : {}) }); used = true; return; }
       out.push(g);
     });
     flush(); p.pages = out; return p;

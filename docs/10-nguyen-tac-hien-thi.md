@@ -540,3 +540,22 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Thay vào đó giữ đủ lựa chọn trên một hàng gọn (nhãn ngắn bên trái, các lựa chọn dạng viên), lựa chọn đang chọn nổi hẳn: nền màu chính, chữ trắng, dấu chọn. Bấm lựa chọn khác là đổi ngay, kết quả tính lại tại chỗ (`row` trong `openView`, CSS `.gx-orow2`, `.gx-pills`).
 - Đổi câu trước thì câu sau không còn hợp phải tự hỏi lại (đổi kỳ thi: hỏi lại mức cần đạt, mức đang có; đổi mức cần đạt thấp hơn mức đang có: hỏi lại mức đang có). Không giữ kết quả cũ.
 - Ngoại lệ: dòng tóm tắt các bước của trang Tư vấn từng bước (`gx-picks`) là thanh tiến độ, câu đang hỏi vẫn hiện đủ lựa chọn; đã rà 22/12, web giới thiệu không có kiểu bút chì này.
+
+## 52. Bài đọc, lời thoại, bảng dài trong bài học (22/12/2026, anh: "trên đó có vài chỗ chưa tối ưu, kéo về thì mình tối ưu lại luôn")
+
+- **Bài đọc và lời thoại tự cuộn trong khung của nó**, cuối khung mờ dần và có "Xem tiếp bên dưới". Không giấu chữ sau nút "Xem thêm".
+- **Câu hỏi luôn trong tầm mắt:** máy tính để cạnh bài đọc; điện thoại chuyển qua lại bằng hai thẻ Bài đọc, Câu hỏi. Bài giảng có đoạn văn kèm từ hai câu hỏi cũng theo cách này, mở vào Bài đọc trước.
+- **Câu chứa đáp án chỉ được tô sau khi bấm Kiểm tra.** Trước đó không tô gì ngoài từ được hỏi (gạch chân sẵn cho dễ tìm).
+- **Một thứ chỉ có một tên:** đề ghi "đoạn B", "Câu 9" thì trên màn cũng là B, 9; không đánh thêm số thứ hai.
+- **Tranh trên thẻ từ hiện trọn**, không cắt đầu cắt chân, không chồng hình mờ lên. Từ đang học in đậm trong câu ví dụ.
+- **Chữ đỏ, xanh** chỉ để đánh dấu chỗ sai, chỗ đúng trong bài giảng.
+- **Bài nghe:** mở lời thoại dài trên máy tính thì lời thoại sang cột trái, câu hỏi cột phải. Chấm xong, bấm số câu thì lời thoại tự cuộn tới câu chứa đáp án.
+- **Bảng rộng trên điện thoại:** cột đầu đứng yên khi kéo ngang. Bảng lặp cặp cột (Số, Chữ, Số, Chữ) thì tách thành bảng nhỏ xếp cạnh nhau.
+- **Lời dặn phải làm được trên app:** không có đồng hồ thì ghi "Làm trong 3 phút", không ghi "Bấm giờ"; không nhắc "Bước 2" của nơi khác.
+- Bài kiểm: `node scripts/olms/hien-thi-test.js`.
+- **Đề dài:** tiêu đề chỉ giữ câu lệnh; khung từ thành hàng nhãn, ví dụ và gợi ý mỗi thứ một dòng chữ thường (`A.deBai`, tự tách theo "Dùng từ trong khung:", "Ví dụ mẫu:", "Gợi ý:"...). Đề chỉ là gợi ý trong ngoặc thì đưa xuống dưới ô điền.
+- **Bảng lặp cặp cột** (Số | Chữ | Số | Chữ): máy tính giữ các bảng nhỏ cạnh nhau, điện thoại gộp một bảng, giữ thứ tự đọc.
+- **Nối câu dài trên điện thoại** (có ô trên 40 ký tự): một cột, ô đang chọn đứng yên trên đầu tới khi chọn ô ghép.
+- **Lời dặn trước bài đọc trên điện thoại** gập lại, ảnh cao 160px: hai thẻ Bài đọc, Câu hỏi phải hiện ngay màn đầu.
+- **Không nhắc màu mà màn hình không có** ("chữ đỏ", "tô xanh"): nói bằng nghĩa (từ tiêu cực, từ thận trọng).
+- **Mẹo hiện trước khi làm** thì không nêu đáp án của câu nào trong phần; lời giải phải nói vì sao, không chép lại đáp án.

@@ -1307,3 +1307,13 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Nghỉ từ 3 ngày:** Trang chủ chào ngắn và mời Luyện nhanh 5 phút. **Qua ngày thi:** hỏi Đạt rồi / Chưa đạt (`profile.examRes`). **Hết hạn:** bé không rủ học, chỉ nhắc gia hạn.
 - **Luyện nhanh:** câu theo chặng đang học (`dailyPool` trong `qbank.js`); chưa mua khóa thì chỉ có đề B1 đang mở nên dùng câu B1. Lượt đang dở giữ trong ngày ở `itts-exam-nhanh-*`. Từ 70% mới khen, từ một nửa tới 70% nói trung tính.
 - **Theo tài khoản:** tour đã xem, bé, giờ học, mục tiêu, chặng bắt đầu gửi lên ngay khi đổi (`dong-bo.js`). Kiểm: `tk-test.js`, `van-hanh-test.js`.
+
+## Bài lấy từ OLMS: giữ đủ và trình bày lại (22/12/2026, đêm)
+
+Đối chiếu từng dạng bài, từng thuộc tính của OLMS với app (bảng ở docs/06 mục "Nội dung lấy từ OLMS"), mở bài hai bên đặt cạnh nhau. Quy tắc trình bày: docs/10 mục 52.
+
+- **Thêm vào app:** phiên âm và tranh trọn trên thẻ từ, chữ đỏ chữ xanh trong bài giảng (`rich.js`), lưu ý sau bài mẫu, tiêu chí tự nghe lại của bài đọc to, câu dẫn chứng (`ev`) tô trong bài đọc và lời thoại sau khi chấm, số câu theo đề, từ được hỏi gạch chân sẵn (`rl.asked`), tên đoạn A, B, C (`rl.ten`).
+- **Dạng mới nhận được:** aptisWritingPart4, tableCompletion, sentenceCompletion.
+- **Công cụ kéo bài:** gặp thứ lạ thì giữ bài và báo tên (`scripts/olms/khung.js`, `khung.json`). Sửa luật xong chạy `LUAT_MOI=1` thì cả các phần có luật theo số trang cũng được dọn lại.
+- **Sửa được trong admin:** Studio › thẻ từ (cột Phiên âm, Lưu ý), Đọc to (tiêu chí, lưu ý), Nói, Viết (lưu ý kèm bài mẫu), câu con của bài đọc (câu chứa đáp án); ba chữ giao diện ở Chữ giao diện.
+- **Bổ sung 23/12/2026:** đề dài tách câu lệnh, khung từ, ví dụ, gợi ý; bảng lặp cặp cột gộp một bảng trên điện thoại; nối câu dài xếp một cột, ô đang chọn đứng yên trên đầu; lời dặn trước bài đọc gập lại trên điện thoại; đổi thẻ Bài đọc, Câu hỏi không văng về đầu trang; số câu trong bài là hình tròn, số hoạt động là ô vuông. Lời giải, bài mẫu và mẹo soạn thêm: docs/06 (`scripts/olms/loi-giai.json`). Chữ sửa ở Quản trị app, Chữ giao diện: `lsMatchBtn`, `lsMatchA`, `lsMatchB`, `lsHintLine`, `lsWriteTag`.

@@ -65,7 +65,7 @@
     const o = opt || {}, tr = T('gModTrial', 'Dùng thử {n} {don} miễn phí', { n: M.trial, don: (M.unit || 'bài') + ' đầu' + (/^(type|dict)$/.test(M.id) ? ' mỗi mức' : '') });
     const done = A.gTried()[M.id];
     return `<article class="card gm-card" style="--mc:${M.color};--mt:${M.tint}" data-gmc="${M.id}"><div class="gm-h"><span class="gm-ic">${icon[ART[M.id] || 'cards'](20)}</span><div><h3>${esc(M.name)}</h3><small class="gm-tr" data-gtl="${esc(tr)}">${done ? `${icon.check(13)} ${esc(T('gtDone', 'Bạn đã thử'))}` : esc(tr)}</small></div></div>
-      ${o.noDesc ? '' : `<p class="gm-d muted">${esc(String(M.desc || '').split(/(?<=\.)\s/)[0])}</p>`}
+      ${o.noDesc ? '' : `<p class="gm-d muted">${esc(String(M.desc || '').replace(/^([\s\S]*?\.)\s[\s\S]*$/, '$1'))}</p>`}
       ${A.gTryMini(M.id, o)}
       <div class="gm-f"><a class="btn btn-sm b-o" href="${M.href}">${esc(T('gtOpen', 'Vào module'))} ${icon.next(14)}</a><button type="button" class="b-link gm-buy" data-buymod="${M.id}">${esc(A.modCanBuy && A.modCanBuy() ? T('gtBuy', 'Mua {gia}', { gia: A.money(M.price) }) : T('gtBuyWith', 'Mua kèm khóa · {gia}', { gia: A.money(M.price) }))}</button></div></article>`;
   };

@@ -2,6 +2,27 @@
 
 Do `scripts/olms/chay.sh` ghi (GitHub Actions › "Cập nhật nội dung từ OLMS"), lượt mới ở trên, giữ 30 lượt có thay đổi gần nhất. Lượt không có gì mới chỉ hiện ở tab Actions. Cách vận hành: docs/06, mục "Nội dung lấy từ OLMS".
 
+## 23/12/2026 (khuya)
+
+(Chạy tay. OLMS không có bài mới; dọn lại toàn bộ theo luật mới: giữ đủ chữ màu, phiên âm, lưu ý, tiêu chí, dẫn chứng.)
+
+**Đã cập nhật 607 phần** ở năm khóa: Pre-VSTEP, VSTEP B1, VSTEP B2, APTIS A2, APTIS B1. Sau đó thêm 1.409 lời giải, 48 bài mẫu, viết lại 95 mẹo làm lộ đáp án (248 phần), máy đọc tạm cho 4 bài nghe viết.
+
+**Đang giữ lại, cần xem trên OLMS (13):**
+- aptis-b1 buổi 4 · “Luyện tập: Nghe Minh Anh gặp Ingrid ở sân bay”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 4 · “Luyện tập: Nghe Đức gọi điện hẹn lịch với Priya”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 5 · “Luyện tập: Nghe Trò đoán từ trên radio”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 5 · “Luyện tập: Nghe Bố mẹ của Sofía sắp tới”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 6 · “Luyện tập: Nghe Tú mua giày qua livestream”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 6 · “Luyện tập: Nghe Aptis Listening Part 2 lần 1”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 8 · “Luyện tập: Nghe Quang bỏ phố về quê”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 8 · “Luyện tập: Nghe Vy và Kofi gọi tới City Talk”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 9 · “Luyện tập: Nghe Hiếu đi gặp huấn luyện viên”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 9 · “Luyện tập: Nghe Lars lạc quan, Bảo bi quan”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 10 · “Luyện tập: Nghe Hai người bạn gặp lại nhau”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 10 · “Luyện tập: Nghe Giấc mơ kỳ lạ của Thùy”: chưa có file nghe trên OLMS
+- aptis-a2 buổi 6 · “Bài về nhà: Ôn tập các buổi vừa học”: OLMS có bản mới nhưng phần này được chỉnh theo từng trang (scripts/olms/sua.js), giữ bản trong app
+
 ## 22/12/2026 21:38
 
 (Chạy tay, kèm luật sửa từng câu mới.)
