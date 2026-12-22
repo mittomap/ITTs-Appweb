@@ -4,9 +4,9 @@ Do `scripts/olms/chay.sh` ghi (GitHub Actions › "Cập nhật nội dung từ 
 
 ## 22/12/2026 13:30
 
-**Đã đưa vào app (13), lượt đầu, chạy tay:**
+**Đã đưa vào app (24), lượt đầu, chạy tay:**
 - vstep-b2 buổi 5 đến 10: đưa lên buổi mới từ OLMS
-- vstep-b2 buổi 1, 4: cập nhật 3 phần
+- vstep-b2 buổi 1 đến 4: cập nhật 14 phần (bỏ chỉ dẫn nộp bài trên lớp, gợi ý lộ đáp án)
 - vstep-a2 buổi 3: thêm “Grammar: Adjectives; very / really / quite”
 - vstep-a2 buổi 10, 11, 12: xếp lại thứ tự phần theo OLMS
 
