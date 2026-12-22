@@ -3636,6 +3636,44 @@ button.afi-prog{cursor:pointer}
 .afi-code{letter-spacing:.04em;white-space:nowrap}
 .afi-new .afi-code{font-size:17px;user-select:all}
 @media (max-width:480px){.afi-new li:has(.afi-code){flex-wrap:wrap}.afi-new li:has(.afi-code)>.afi-vr{width:100%}.afi-new li:has(.afi-code) .btn{flex:1}}
+/* Khối các bước dùng chung (A.afi.steps): vỏ thu gọn được quanh er-wsteps */
+.afi-st{border-radius:16px;background:var(--card);box-shadow:var(--shadow);padding:12px 14px}
+.afi-st summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;list-style:none}
+.afi-st summary::-webkit-details-marker{display:none}
+.afi-st summary small{font-weight:500;color:var(--mute);font-size:13px}
+.afi-st .er-wsteps{margin-top:12px}
+.afi-sb{display:flex;flex-direction:column;align-items:center;gap:6px;color:inherit;text-decoration:none;position:relative;z-index:1}
+a.afi-sb{cursor:pointer}
+a.afi-sb:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:8px}
+@media (hover:hover){a.afi-sb:hover span{text-decoration:underline}}
+/* Tấm voucher trên trang thành viên: cùng ý với ảnh voucher */
+.afi-vc{border-radius:24px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.afi-vt{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 22px 28px;color:#fff;background:radial-gradient(circle at 100% 0,rgba(255,255,255,.16) 0 70px,transparent 71px 100px,rgba(255,255,255,.1) 101px 130px,transparent 131px),linear-gradient(135deg,#E8323E,#A3141F)}
+.afi-vt::before,.afi-vt::after{content:"";position:absolute;bottom:-11px;width:22px;height:22px;border-radius:50%;background:var(--bg);z-index:1}
+.afi-vt::before{left:-11px}.afi-vt::after{right:-11px}
+.afi-vt>div{min-width:0}
+.afi-vt h2{color:#fff;font-size:28px;line-height:1.2;margin:4px 0 12px;overflow-wrap:anywhere}
+.afi-vf{text-wrap:balance;font-size:15px;font-weight:500;overflow-wrap:anywhere}
+.afi-vp{display:inline-block;background:#fff;color:#B4141F;font-weight:700;font-size:15px;padding:6px 14px;border-radius:999px}
+.afi-vb{padding:18px 22px 22px;border-top:2px dashed var(--line);gap:12px}
+.afi-vb>.btn,.afi-vb form .btn{width:100%}
+.afi-vm{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.afi-vm .afi-code{color:var(--ink);font-weight:700}
+.afi-pay{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px}
+.afi-pay s{color:var(--mute);font-size:14px}.afi-pay b{font-size:20px}
+.afi-ok{display:flex;gap:12px;align-items:center}
+.afi-tick{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--grnI);color:#fff}
+.afi-res>.btn.b-r{align-self:stretch}.afi-res>.btn.b-link{align-self:center}
+@media (max-width:640px){.afi-prog{padding:14px 16px;gap:4px}.afi-prog .bar{display:none}.afi-left b{font-size:18px}.afi-left small{margin-left:0}.afi-left small::before{content:"· "}.afi-pg .ph{flex-wrap:nowrap;align-items:flex-start}.afi-pg .ph-tx{flex:1 1 0;min-width:0}.afi-pg .ph-aside{width:auto;flex:none;margin-left:0}}
+.afi-ln{border:0;background:none;padding:6px 0;font:inherit;color:var(--redI);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.afi-t2{font-size:16px;margin-bottom:6px}
+.afi-btns{justify-content:center;gap:10px;flex-wrap:wrap}
+.afi-ct{text-align:center}
+/* Dòng "bản demo, bấm là điền" dùng chung mọi form (A.demoFill) */
+.demo-fill{flex-wrap:wrap;align-items:center}
+.demo-b{min-height:36px;padding:6px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;white-space:nowrap}
+@media (hover:hover){.demo-b:hover{background:var(--soft)}}
+.vc-many{display:flex;flex-direction:column;gap:8px}
 /* ---------- Video tương tác (TOEIC, src/js/views/tvideo.js), tiền tố tv- ----------
    Khung cao cố định để trang không nhảy. Câu hỏi trượt lên ở vùng dưới, video thu nhỏ lại; không phủ gì lên trình phát YouTube đang mở. */
 .quiz:has(.tv){overflow:clip} /* để hàng nút của câu hỏi dính được ở đáy màn hình */
