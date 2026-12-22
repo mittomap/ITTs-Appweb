@@ -847,11 +847,11 @@
     { page: 'home', at: 'resume', title: 'Mình là {be}, bắt đầu nhé!', text: 'Mỗi ngày chỉ cần bấm Học tiếp là vào đúng buổi bạn đang học.', mood: 'ok', on: true },
     { page: 'home', at: 'today', title: 'Việc hôm nay', text: 'App chia sẵn việc từng ngày tới ngày thi. Làm hết là bạn đang đi đúng lộ trình.', mood: 'think', on: true },
     { page: 'home', at: 'odds', title: 'Nhà tiên tri {be}', text: 'Mình đoán tỷ lệ bạn đậu mục tiêu từ điểm làm đề, tiến độ khóa và độ đều đặn. Bấm “Dựa vào gì?” để xem chi tiết.', mood: 'think', on: true },
-    { page: 'home', at: 'nav', title: 'Các khu của app', text: 'Khóa học, Luyện tập, Thi thử, Module, Đăng ký thi. Có gói Mentor thì bấm Hỏi Mentor ở ô Mentor để gọi video với Mentor. Lần đầu mở mỗi khu, mình sẽ chỉ thêm vài chỗ cần biết.', mood: 'ok', on: true },
+    { page: 'home', at: 'nav', title: 'Các khu của app', text: 'Khóa học, Luyện tập, Thi thử nằm sẵn ở menu. Trên điện thoại, bấm Thêm để mở Module, Đăng ký thi, Tiến độ, Sổ tay. Lần đầu mở mỗi khu, mình sẽ chỉ thêm vài chỗ cần biết.', mood: 'ok', on: true },
     { page: 'home', at: 'stats', title: 'Chuỗi ngày và XP', text: 'Học mỗi ngày để giữ chuỗi, làm đúng để nhận XP. Bấm vào để xem chi tiết.', mood: 'combo', on: true },
     { page: 'home', at: 'tutor', title: 'Cần hỏi thì bấm mình', text: 'Vướng chỗ nào, bấm vào mình ở góc này để hỏi Mentor. Câu hỏi kèm sẵn trang bạn đang xem, câu trả lời hiện ở trang Hỏi Mentor.', mood: 'hi', on: true },
     { page: 'home', at: 'home-mentor', title: 'Hỏi Mentor', text: 'Dòng này báo Mentor đang trực hay khi nào trực lại. Bấm để xếp hàng gặp Mentor qua Zoom, hoặc nhắn câu hỏi khi gói của bạn có phần nhắn hỏi.', mood: 'combo', on: true },
-    { page: 'home', at: 'help', title: 'Xem lại hướng dẫn', text: 'Trang nào cũng có nút này để xem lại hướng dẫn của trang đó. Muốn xem kỹ từng màn hình có ảnh thì mở Sổ tay hướng dẫn ở menu (trên điện thoại: trong Hồ sơ). Chúc bạn học vui!', mood: 'win', on: true },
+    { page: 'home', at: 'help', title: 'Cần giúp thì bấm đây', text: 'Trang nào cũng có nút này: xem lại hướng dẫn của trang, mở Sổ tay bằng ảnh, hoặc nhắn, gọi trung tâm. Chúc bạn học vui!', mood: 'win', on: true },
 
     { page: 'courses', at: 'ctabs', title: 'Hai tab', text: 'Mục tiêu của tôi là lộ trình bạn đang học. Tư vấn đạt mục tiêu giúp bạn chọn đầu ra, số tháng học từ ngày thi và thời gian bạn có.', mood: 'think', on: true },
     { page: 'courses', at: 'goalplan', title: 'Tư vấn đạt mục tiêu', text: 'Trả lời vài câu: đầu ra, trình độ, ngày thi, giờ học mỗi ngày. App tính số giờ, khả năng đạt và gói nên chọn; bạn giữ gợi ý hoặc tự chọn.', mood: 'ok', on: true },

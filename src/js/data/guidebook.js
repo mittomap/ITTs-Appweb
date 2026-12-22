@@ -28,7 +28,7 @@
           I('Học thử miễn phí', 'Mục Học thử trên menu: chọn kỳ thi rồi thử Buổi 1 từng chặng, đề luyện, thi thử và các module ngay trong thẻ. Mục Học phí xem các chặng và giá theo tháng.', 'css:.gf-more'),
           I('Đăng nhập', 'Nút trên cùng bên phải. Đã có tài khoản thì đăng nhập bằng số điện thoại và mật khẩu.', 'css:.chip-login'),
           I('Đăng nhập hoặc tạo tài khoản', 'Chuyển giữa hai thẻ để đăng nhập hoặc tạo tài khoản mới bằng họ tên, số điện thoại và mật khẩu.', '2|css:.lg-seg')
-        ], 'Đăng xuất ở trang Hồ sơ, thẻ Tài khoản đang đăng nhập.', '#/'),
+        ], 'Đăng xuất ở trang Hồ sơ.', '#/'),
       P(H, 'Bắt đầu', 'chon-be', 'Chọn bé học cùng bạn',
         'Lần đầu mở app, bạn chọn một bé đồng hành. Bé nhắc bài, chúc mừng khi làm đúng, động viên khi sai, và đổi màu nhấn của cả app theo màu của bé.', [
           I('Ba bé, ba tính cách', 'Bé Cam nhây, hay đùa cho đỡ căng thẳng. Bé Đào ngọt ngào, khen từng tiến bộ nhỏ. Bé Dâu đanh đá, nói thẳng và nhắc liền khi bạn lười.', 'box:Bé Đào'),
@@ -46,7 +46,7 @@
           I('Chọn bé đồng hành', 'Đổi bé học cùng ngay tại đây. Màu nút và mục đang chọn của app đổi theo màu bé.', 'buddy'),
           I('Menu các khu', 'Khóa học, Luyện tập, Thi thử, Module khác, Đăng ký thi, Tiến độ, Hồ sơ và Sổ tay hướng dẫn này.', 'nav'),
           I('Chuỗi ngày và XP', 'Ngọn lửa là số ngày học liền nhau, tia sét là tổng XP. Bấm vào để xem lịch chuỗi và XP từng ngày.', 'stats'),
-          I('Nút xem lại hướng dẫn', 'Trang nào cũng có nút dấu hỏi này: bấm để bé dẫn lại các chỗ cần biết của trang đang xem.', 'help'),
+          I('Nút dấu hỏi', 'Trang nào cũng có. Bấm để xem lại hướng dẫn của trang, mở Sổ tay này, hoặc nhắn, gọi trung tâm.', 'help'),
           I('Hỏi Mentor qua bé', 'Vướng chỗ nào thì bấm bé ở góc dưới để hỏi Mentor.', 'tutor')
         ], 'Bận quá thì ít nhất làm Luyện nhanh 5 phút để giữ chuỗi ngày học.', '#/'),
       P(H, 'Bắt đầu', 'chuoi-ngay', 'Chuỗi ngày học, XP và lượt giữ chuỗi',
@@ -58,11 +58,11 @@
         ], 'Một ngày được tính là có học khi bạn làm xong ít nhất một hoạt động có chấm điểm, Luyện nhanh 5 phút là cách nhanh nhất.', '#/'),
       P(H, 'Bắt đầu', 'tren-dien-thoai', 'Dùng app trên điện thoại',
         'Trên điện thoại, menu chuyển xuống thanh dưới cùng, các nút nhỏ gom lên thanh trên. Mọi tính năng vẫn đủ như trên máy tính.', [
-          I('Thanh dưới cùng', 'Trang chủ, Khóa học, Luyện tập, Thi thử, Module, Đăng ký: chạm để chuyển khu. Có gói Mentor thì tab Mentor thay chỗ Đăng ký (Đăng ký thi mở ở Hồ sơ).', 'nav'),
+          I('Thanh dưới cùng', 'Trang chủ, Khóa học, Luyện tập, Thi thử (và Mentor khi bạn có gói). Chạm Thêm để mở Module, Đăng ký thi, Tiến độ, Sổ tay hướng dẫn.', 'nav'),
           I('Chuỗi ngày và XP', 'Chạm để xem lịch chuỗi và XP.', 'stats'),
           I('Giỏ hàng', 'Khóa đã chọn mua nằm ở đây, thanh toán một lần cho nhiều khóa.', 'cart'),
-          I('Hướng dẫn', 'Chạm để bé dẫn lại trang đang xem.', 'help'),
-          I('Hồ sơ', 'Hồ sơ, danh hiệu, thời hạn khóa, Tiến độ và Sổ tay hướng dẫn nằm trong này.', 'profile')
+          I('Nút dấu hỏi', 'Xem lại hướng dẫn của trang, mở Sổ tay, nhắn hoặc gọi trung tâm.', 'help'),
+          I('Hồ sơ', 'Mục tiêu, thời hạn khóa, đơn hàng, đổi mật khẩu, danh hiệu và cài đặt nằm trong này.', 'profile')
         ], 'Nên dùng tai nghe khi làm bài nghe và cho phép micro khi luyện nói.', '#/'),
 
       P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: mục tiêu của bạn và chọn lộ trình',
@@ -262,9 +262,9 @@
         ], 'Đây là ước đoán để tham khảo, không phải kết quả thi. Cần làm ít nhất vài bài có chấm điểm thì bé mới đoán.', '#/'),
 
       P(H, 'Hồ sơ và mua khóa', 'ho-so', 'Hồ sơ của bạn',
-        'Tên, mục tiêu, danh hiệu, thời hạn các khóa và lịch sử mua.', [
+        'Tên, mục tiêu, thời hạn các khóa, đơn hàng, đổi mật khẩu và cài đặt.', [
           I('Tên và mục tiêu', 'Mục tiêu và tổng XP.', 'css:.prof-head, .profile-head, h2'),
-          I('Danh hiệu', 'Danh hiệu đang đeo và số danh hiệu đã sưu tầm. Xem bộ sưu tập để đổi.', 'text:Xem bộ sưu tập'),
+          I('Cài đặt và hỗ trợ', 'Danh hiệu, bé đồng hành, giao diện, liên hệ trung tâm. Bấm từng dòng để mở.', 'text:Cài đặt và hỗ trợ'),
           I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày, bao nhiêu buổi.', 'text:Tài khoản của tôi'),
           I('Gia hạn', 'Gia hạn sớm để học liền mạch, hạn mới cộng nối tiếp hạn cũ.', 'text:Gia hạn')
         ], 'Mỗi khóa có hạn riêng tính từ ngày mua khóa đó; khóa đang mở dần (TOEIC) tính từ ngày mở đủ bài. Module đã mua là của bạn vĩnh viễn, dùng được khi còn ít nhất một khóa còn hạn.', '#/ho-so'),
@@ -308,11 +308,12 @@
 
       /* ============ SỔ TAY QUẢN TRỊ ============ */
       P(Q, 'Làm quen trang quản trị', 'bang-dieu-khien', 'Tổng quan và menu',
-        'Mở trang quản trị là vào Tổng quan: nội dung đang có, thay đổi chưa xuất bản và lối đi nhanh tới mọi mục.', [
+        'Mở trang quản trị là vào Tổng quan: việc đang chờ xử lý ở trên cùng, rồi tới nội dung đang có và thay đổi chưa xuất bản.', [
+          I('Đang chờ xử lý', 'Đơn chờ nhận tiền, yêu cầu tư vấn, phản ánh, hồ sơ thi còn chưa làm. Bấm một dòng để vào đúng chỗ.', 'dash-todo'),
           I('Menu các mục', 'Xếp theo việc bạn làm: Hôm nay, Việc cần xử lý, Nội dung học (khóa học, luyện tập, thi thử, module), Kỳ thi, Bán hàng, Mentor, Trải nghiệm học viên, Hướng dẫn, Cài đặt. Mỗi khóa, mỗi module có trang riêng chia thẻ. Chấm màu cạnh tên là mục có thay đổi chưa xuất bản.', 'nav'),
           I('Hướng dẫn', 'Hai nhóm: Hướng dẫn học viên (Tour học viên, Mẹo lần đầu: những gì học viên thấy trong app) và Hướng dẫn nhân sự (Hướng dẫn sử dụng có nút Chỉ tôi làm, Tour quản trị & Mentor, Sổ tay bằng ảnh là cuốn bạn đang đọc). Nút dấu hỏi trên thanh trên cùng mở hướng dẫn của trang đang xem.', 'help'),
-          I('Việc cần xử lý', 'Yêu cầu tư vấn, Phản ánh của học viên, Hồ sơ đăng ký thi, Sự cố Mentor báo, Câu học viên hay vấp; số đỏ là việc mới chưa xử lý.', 'm-consults'),
-          I('Tìm nhanh', 'Gõ một từ, một câu hay tên đề để nhảy thẳng tới chỗ cần sửa.', 'search'),
+          I('Việc cần xử lý', 'Đơn chuyển khoản, Yêu cầu tư vấn, Phản ánh của học viên, Hồ sơ đăng ký thi, Sự cố Mentor báo, Câu học viên hay vấp; số đỏ là việc mới chưa xử lý.', 'm-consults'),
+          I('Tìm nhanh', 'Gõ tên, số điện thoại học viên, mã đơn, một câu hay tên đề để nhảy thẳng tới chỗ đó.', 'search'),
           I('Xem trước bản nháp', 'Bật rồi bấm Mở app: app trên máy này hiện đúng bản đang sửa.', 'preview'),
           I('Mở app', 'Mở app học viên ở thẻ mới.', 'openapp'),
           I('Nội dung đang có', 'Số khóa, buổi, câu, đề, từ vựng. Bấm một ô để mở mục đó.', 'dash-stats'),

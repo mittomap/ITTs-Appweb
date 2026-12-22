@@ -48,6 +48,18 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - Nay: khung đứng yên (chỉ đổi mục đang chọn, tiêu đề), vùng nội dung hiện dần và nhích lên 8px trong 0,24 giây; quay lại trang trước chỉ hiện dần. Trang quản trị, Cổng Mentor: nội dung hiện dần như app, menu trái giữ chỗ cuộn, đổi thẻ trong cùng khóa / module thì không hiệu ứng. Tắt khi máy bật giảm chuyển động. Quy tắc: docs/10 mục 36. Code: `swapShell`, `render` trong `src/js/app.js`; `A.pageIn` trong `src/js/util.js`; bộ bắt `hashchange` trong `src/admin/admin.js`.
 - Không có ô admin: đây là hành vi giao diện, không phải nội dung chữ.
 
+### Rà soát UX toàn app (22/12/2026, anh: "UX tệ nha, kiểm toàn diện")
+Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `scripts/ux-test.js`.
+- **Trang chủ:** nút học tiếp ở màn đầu với mọi loại học viên; học hai kỳ thi thì nút thứ hai mở buổi tiếp của kỳ kia; nhắc sắp hết hạn, đơn chờ nhận tiền ngay dưới; bỏ thẻ XP trùng.
+- **Trang khóa:** nút "Học tiếp Buổi N" (hết hạn thì là nút gia hạn), nhãn "Buổi tiếp theo"; danh sách mở tới buổi đang học, "Xem đủ" để mở hết.
+- **Hồ sơ:** hạn khóa, đơn hàng, đổi mật khẩu ở trên; danh hiệu, bé, giao diện, liên hệ gập trong "Cài đặt và hỗ trợ". Đổi mật khẩu: `A.passDlg`, `A.auth.changePass` (chỉ khi `A.auth.canPass`).
+- **Sổ câu sai:** ba sổ (Buổi học, Luyện tập, Thi thử) chung một hàng thẻ, câu nhiều ý hiện từng ý.
+- **Bài thầy giao:** `#/bai-giao` gom bài của mọi buổi kèm trạng thái và điểm.
+- **Luyện tập:** xem lại bài đã nộp (`…/ket-qua`); giữ kỳ thi đang chọn giữa Luyện tập, Thi thử, Tiến độ. Bài trong buổi thoát giữa chừng không mất câu đã làm.
+- **Điện thoại:** thanh dưới có "Thêm"; dấu hỏi mở bảng trợ giúp.
+- **Admin:** "Đang chờ xử lý" đầu Tổng quan, Đơn chuyển khoản nằm ở Việc cần xử lý, tìm theo tên, số điện thoại, mã đơn, giá tháng ở đầu Bảng giá, nút "Xuất bản n" ở mọi trang. **Cổng Mentor:** gọn trên điện thoại.
+- **Giới hạn:** nút Xuất bản vẫn tải file, người quản trị tự chép lên (docs/04). Đếm đơn chờ cần máy chủ đơn đã kết nối.
+
 ### 1. Khóa học, buổi, phần
 - **Từ 22/12/2026, nội dung lấy từ OLMS** (Pre-VSTEP, VSTEP B1, APTIS A2 đủ buổi; VSTEP B2 buổi 1–10), **tự cập nhật mỗi sáng** bằng GitHub Actions: cách chạy, luật gộp, bảng khóa ở docs/06 mục "Nội dung lấy từ OLMS". Buổi OLMS không theo khuôn 5 phần mà theo tài liệu lớp (Mini-test, Reading, Grammar, Pronunciation, Listening, Exam practice, Bài về nhà...). Giao diện kèm theo:
   - **Trang nhiều câu** (`passage` có `qs`): qua khi đúng từ `RULES.setPass` (70%); câu con sai vẫn vào Sổ câu sai ("Sai câu 2, 5"), màn kết quả không khen như đúng hết (`UI_TEXT.lsSome`). Nút Kiểm tra ghi "Còn n câu chưa làm" (`lsLeft`).
