@@ -49,7 +49,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - Không có ô admin: đây là hành vi giao diện, không phải nội dung chữ.
 
 ### 1. Khóa học, buổi, phần
-- **Từ 22/12/2026, nội dung lấy từ OLMS** (Pre-VSTEP, VSTEP B1, APTIS A2 đủ buổi; VSTEP B2 buổi 1–4): cách lấy lại, bảng khóa ở docs/06 mục "Nội dung lấy từ OLMS". Buổi OLMS không theo khuôn 5 phần mà theo tài liệu lớp (Mini-test, Reading, Grammar, Pronunciation, Listening, Exam practice, Bài về nhà...). Giao diện kèm theo:
+- **Từ 22/12/2026, nội dung lấy từ OLMS** (Pre-VSTEP, VSTEP B1, APTIS A2 đủ buổi; VSTEP B2 buổi 1–10), **tự cập nhật mỗi sáng** bằng GitHub Actions: cách chạy, luật gộp, bảng khóa ở docs/06 mục "Nội dung lấy từ OLMS". Buổi OLMS không theo khuôn 5 phần mà theo tài liệu lớp (Mini-test, Reading, Grammar, Pronunciation, Listening, Exam practice, Bài về nhà...). Giao diện kèm theo:
   - **Trang nhiều câu** (`passage` có `qs`): qua khi đúng từ `RULES.setPass` (70%); câu con sai vẫn vào Sổ câu sai ("Sai câu 2, 5"), màn kết quả không khen như đúng hết (`UI_TEXT.lsSome`). Nút Kiểm tra ghi "Còn n câu chưa làm" (`lsLeft`).
   - **Bài giảng dạng chữ** (`plain`, `src/js/rich.js`): nhãn Bài giảng, nút "Đã đọc xong"; phần Grammar có bài giảng thì hiện ở Sổ ngữ pháp (`notes.js`).
   - **File nghe thật**: thanh tua, giờ phút, dừng rồi nghe tiếp đúng chỗ (`A.tts._pos`, `seekHTML`), lỗi mạng thì báo (`UI_TEXT.audioFail`). Điện thoại: trang chỉ có bài nghe thì ô nghe dính dưới thanh đầu trang.

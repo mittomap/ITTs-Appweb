@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /* Chuyển bài học OLMS (đã tải bằng tai-ve.sh) sang dữ liệu buổi học của app.
-   node scripts/olms/chuyen.js <thư mục đã tải> [--ghi]     không có --ghi: chỉ thống kê
+   node scripts/olms/chuyen.js <thư mục đã tải> [--xuat <file .json>]     không có --xuat: chỉ thống kê. Đưa vào app: cap-nhat.js
    - Mỗi bài online của OLMS = một phần của buổi; mỗi khối bài tập = một hoạt động (khối nhiều câu = "Bài đọc / nghe" có câu con).
    - Tên buổi, mục tiêu, bảng Tự đánh giá giữ theo app (cùng lộ trình), chỉ thay nội dung.
-   - File sinh ra: src/js/data/sessions-<khóa>.js. VSTEP B2: chỉ thay các buổi OLMS đã nhập xong, còn lại giữ bài của app.
+   - Xếp buổi theo danh mục khóa của OLMS (KHOA); khóa nào OLMS chưa nhập thì không đụng tới.
    Quy tắc xếp bài vào buổi: docs/06, mục "Nội dung lấy từ OLMS". */
-const fs = require('fs'), path = require('path');
-const root = path.join(__dirname, '../..'), DIR = process.argv[2], GHI = process.argv.includes('--ghi');
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const root = path.join(__dirname, '../..'), DIR = process.argv[2];
 const HOST = process.env.OLMS_URL || 'https://olms.ieltsthetutors.edu.vn';
 const read = (d) => fs.readdirSync(path.join(DIR, d)).flatMap((f) => JSON.parse(fs.readFileSync(path.join(DIR, d, f), 'utf8')).docs);
 const MEDIA = {}; read('media').forEach((m) => { MEDIA[m.id] = HOST + encodeURI(decodeURI(m.url)); });
@@ -203,28 +203,38 @@ function part(d, used, w) {
     if (o.p) { if (q.p) x.instr = o.p; else x.p = o.p; } pages[i] = x;
   });
   const mm = String(d.duration || '').match(/^(\d+):(\d+)/);
-  return { key, name, title, mins: Math.max(1, mm ? +mm[1] : 5), tips: String(d.tip || '').split(/\n+/).map(T).filter(Boolean), pages };
+  return { _id: d.id, _raw: rawOf(d), key, name, title, mins: Math.max(1, mm ? +mm[1] : 5), tips: String(d.tip || '').split(/\n+/).map(T).filter(Boolean), pages };
 }
-/* Gom bài online thành buổi: theo thứ tự tạo, số thứ tự quay về 0 hoặc 1 là sang nhóm mới */
-function groups(list) {
-  const g = []; let last = 99;
-  list.forEach((d) => { const m = T(d.title).match(/^(\d+)\./), n = m ? +m[1] : null; if (!g.length || (n != null && n < last && n <= 1)) g.push([]); if (n != null) last = n; g[g.length - 1].push(d); });
-  return g;
-}
-const seen = new Set(), all = read('ol').filter((d) => !seen.has(d.id) && seen.add(d.id)).sort((a, b) => (a.createdAt < b.createdAt ? -1 : 1));
-const span = (a, b) => groups(all.filter((d) => d.createdAt >= a && d.createdAt < b));
-/* Đợt nhập của OLMS (giờ UTC) */
-const G = { a2: span('2026-12-16T03:33', '2026-12-16T05:00'), ap: span('2026-12-16T05:33', '2026-12-16T07:00').concat(span('2026-12-17T05:00', '2026-12-17T06:00')), b1: span('2026-12-16T07:10', '2026-12-16T08:10'), b2: span('2026-12-21T05:00', '2027-01-01') };
-const isRev = (g) => /^1\. Grammar dạng Aptis Core Grammar/.test(g[0].title);
-module.exports = { G, groups, part, block, lex, choice, T, media, W, warn, read, HOST, isRev, words };
+const sha = (x) => crypto.createHash('sha1').update(JSON.stringify(x)).digest('hex').slice(0, 12), rawOf = (d) => sha([d.title, d.duration, d.tip, d.content]);
+/* Danh mục OLMS (online_lectures): khóa › mục "Buổi N: …" › danh sách bài. Tên khóa trên OLMS → mã khóa của app */
+const KHOA = { 'pre vstep': 'vstep-a2', 'b1 vstep': 'vstep-b1', 'b2 vstep': 'vstep-b2', 'b1 vstep cấp tốc': 'vstep-b1ct', 'b2 vstep cấp tốc': 'vstep-b2ct', 'pre aptis': 'aptis-a2', 'b1 aptis': 'aptis-b1', 'b1 aptis cấp tốc': 'aptis-b1ft', 'b2 aptis': 'aptis-b2' };
+const byId = {}; read('ol').forEach((d) => { byId[d.id] = d; });
+const chua = [], idOf = (x) => (x && typeof x === 'object' ? x.id || (x.value && (x.value.id || x.value)) || (x.lesson && (x.lesson.id || x.lesson)) : x);
+/* G[khóa] = [{ no, ds: [bài], on: [bài ôn tập theo sau buổi] }] */
+const G = {};
+JSON.parse(fs.readFileSync(path.join(DIR, 'lectures.json'), 'utf8')).docs.forEach((k) => {
+  const S = (k.sections || []).filter((s) => (s.lessons || []).length), c = KHOA[T(k.title).toLowerCase()];
+  if (!S.length) return;
+  if (!c) { chua.push(`Khóa “${T(k.title)}” trên OLMS chưa có khóa tương ứng trong app (${S.length} buổi)`); return; }
+  G[c] = [];
+  S.forEach((s) => {
+    const m = T(s.title).match(/^Buổi\s*(\d+)/i), ds = s.lessons.map(idOf).map((id) => byId[id]).filter(Boolean), last = G[c][G[c].length - 1];
+    if (ds.length < s.lessons.length) chua.push(`${c} · ${T(s.title)}: ${s.lessons.length - ds.length} bài trong danh mục không tải được`);
+    if (m) { if (G[c].some((x) => x.no === +m[1])) chua.push(`${c} · ${T(s.title)}: trùng số buổi, chỉ lấy mục đầu`); else G[c].push({ no: +m[1], ds, on: null }); } else if (last && /^(?:Revise|Ôn)/i.test(T(s.title)) && !last.on) last.on = ds; else chua.push(`${c} · mục “${T(s.title)}” không ghi số buổi, chưa biết xếp vào đâu`);
+  });
+});
+/* bài chưa nhập nội dung */
+const trong = (d) => !(d.content || []).length;
+module.exports = { sha, G, trong, part, block, lex, choice, T, media, W, warn, read, HOST, words };
 if (require.main !== module) return;
 
 global.window = { App: {}, addEventListener() {}, location: { hash: '', search: '' } }; global.localStorage = { getItem: () => null, setItem() {} };
 global.document = { addEventListener() {}, querySelector: () => null, documentElement: { dataset: {} } };
 const A = window.App; A.esc = String; A.views = {}; A.icon = new Proxy({}, { get: () => () => '' });
 [...fs.readFileSync(path.join(root, 'dev.html'), 'utf8').matchAll(/src="(src\/js\/data\/[^"?]+)/g)].forEach((m) => require(path.join(root, m[1])));
-const { build, save } = require('./ghi.js')({ A, G, part, isRev, T, W, root });
+const { build, practice } = require('./ghi.js')({ A, G, part, T, W, root });
 const R = build();
 Object.keys(R).forEach((c) => console.log(c, R[c].length + ' buổi,', R[c].reduce((n, s) => n + s.parts.length, 0) + ' phần,', R[c].reduce((n, s) => n + s.parts.reduce((k, p) => k + p.pages.length, 0), 0) + ' hoạt động,', R[c].reduce((n, s) => n + s.parts.reduce((k, p) => k + p.pages.reduce((j, g) => j + (g.qs ? g.qs.length : 1), 0), 0), 0) + ' câu'));
 Object.keys(warn).forEach((k) => { console.log('! ' + k + ': ' + warn[k].length); warn[k].slice(0, 6).forEach((x) => console.log('    ' + x.slice(0, 170))); });
-if (GHI) save(R);
+/* Mã băm của danh mục + ngày sửa từng bài: lần sau không đổi thì khỏi tải lại (scripts/olms/kiem-moi.sh) */
+const XU = process.argv.indexOf('--xuat'); if (XU > 0) fs.writeFileSync(process.argv[XU + 1], JSON.stringify({ R, P: practice(), warn, chua }));

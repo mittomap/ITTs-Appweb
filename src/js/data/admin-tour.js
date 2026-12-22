@@ -103,8 +103,7 @@
     /* Early bird */
     C('early', F('EARLY', ['start']), 'Giờ bắt đầu', 'Bấm ô để chọn ngày giờ bắt đầu, theo giờ Việt Nam, giống nhau cho mọi người. Tới giờ này dải Early bird tự hiện trong app và trên website.', 'hi'),
     C('early', F('EARLY', ['hours']), 'Diễn ra bao lâu', 'Số giờ ưu đãi, bấm 1 ngày, 2 ngày, 3 ngày cho nhanh. Hết giờ thì dải tự ẩn, trang thanh toán về giá thường. Khung Xem trước cuối trang cho thấy dải ưu đãi đúng như học viên thấy.', 'think'),
-    C('early', F('EARLY', ['price']), 'Giá Khóa lẻ', 'Giá Khóa lẻ khi mua mới trong thời gian ưu đãi. Bấm Giữ giá thường (ô trống) nếu Khóa lẻ không giảm. Điền 0 là tặng miễn phí: dòng dưới ô và khung xem trước sẽ nhắc để không lỡ tay.'),
-    C('early', F('EARLY', ['priceFull']), 'Giá Trọn bộ', 'Giá Trọn bộ khi mua mới trong thời gian ưu đãi. Bấm Giữ giá thường (ô trống) nếu Trọn bộ không giảm, điền 0 là tặng miễn phí.', 'think'),
+    C('early', F('EARLY', ['moPct']), 'Giảm bao nhiêu phần trăm', 'Điền số phần trăm giảm cho mọi gói tháng, ví dụ 10. Để trống thì không có ưu đãi. Hai ô Giá Khóa lẻ, Giá Trọn bộ bên cạnh chỉ dùng cho cách bán cũ.'),
 
     /* Nâng lên Trọn bộ */
     C('upsell', F('UPSELL', ['off']), 'Giảm thêm', 'Thẻ này chỉ hiện khi tắt Bán theo tháng. Học viên có khóa lẻ nâng lên Trọn bộ chỉ trả phần chênh lệch. Điền số tiền ở đây nếu muốn giảm thêm trong một thời hạn; 0 là không giảm thêm, thẻ không có đồng hồ.', 'hi'),
