@@ -151,7 +151,7 @@ function afiAdmin(act, p, now) {
     var club = afiStr(v.club, 80), who = afiStr(v.name, 60), ph = String(v.phone || '').trim() ? afiPhone(v.phone) : '';
     if (club.length < 2) return afiErr('Nhập tên câu lạc bộ hoặc nhóm.');
     if (who.length < 2) return afiErr('Nhập tên trưởng nhóm.');
-    if (String(v.phone || '').trim() && !ph) return afiErr('Số điện thoại cần 10 số, bắt đầu bằng 0.');
+    if (String(v.phone || '').trim() && !ph) return afiErr('Số điện thoại cần đủ 10 số và bắt đầu bằng 0.');
     var fresh = !x; if (fresh) { x = { id: 'l' + afiRand(6).toLowerCase(), at: now, h: '' }; D.L.push(x); }
     x.club = club; x.name = who; x.phone = ph; x.on = v.on !== false; x.until = afiDay(v.until); x.com = v.com === '' || v.com == null ? '' : afiInt(v.com, 0, 100, ''); x.vn = afiInt(v.vn, 0, 10, 0); x.vdue = afiDay(v.vdue); x.caps = {};
     D.P.forEach(function (q) { var n = afiInt((v.caps || {})[q.id], 0, 100000, 0); if (n > 0) x.caps[q.id] = n; });

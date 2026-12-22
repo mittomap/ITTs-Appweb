@@ -8,18 +8,18 @@
   const C = (lv, o) => Object.assign({ id: 'toeic-' + lv, exam: 'TOEIC', target: String(lv), title: 'TOEIC ' + lv, targetName: 'Mục tiêu ' + lv + '+', band: 'TOEIC Nghe và Đọc từ ' + lv + '/990', out: 'TOEIC ' + lv + '+', altOf: '', owned: false, content: false, format: 'video', cover: '', mins: 45, perWeek: 4, openDate: '' }, o);
   A.COURSES.forEach((c) => { if (c.openDate == null) c.openDate = ''; }); /* ô Ngày mở đủ bài có ở mọi khóa, để thêm kỳ thi khác vào RULES.termOpenEx là dùng được */
   A.COURSES.push(
-    C(450, { sessions: 20, fit: 'Đang khoảng 250 đến 350 điểm', way: 'Học bằng video tương tác: xem, trả lời ngay trong video, sai đâu có đoạn giảng lại đúng chỗ đó',
-      short: 'Lấy lại nền ngữ pháp, từ vựng công sở cơ bản, làm chắc Part 1, 2, 5 và làm quen Part 3, 4, 7 qua video tương tác.' }),
+    C(450, { sessions: 20, fit: 'Đang khoảng 250 đến 350 điểm', way: 'Bạn xem video và trả lời câu hỏi ngay trong video. Khi trả lời sai, video giảng lại đúng chỗ đó',
+      short: 'Bạn học lại ngữ pháp nền và từ vựng công sở cơ bản, luyện chắc Part 1, 2, 5 và làm quen Part 3, 4, 7 qua video tương tác.' }),
     C(550, { sessions: 20, fit: 'Đang khoảng 400 đến 450 điểm', way: 'Video tương tác theo từng dạng câu, thêm hội thoại Part 3 và điền đoạn Part 6',
-      short: 'Đủ 7 phần thi ở mức vừa: hội thoại ngắn, điền đoạn văn, email và thông báo công việc.' }),
+      short: 'Bạn luyện đủ 7 phần thi ở mức vừa, gồm hội thoại ngắn, điền đoạn văn, email và thông báo công việc.' }),
     C(650, { sessions: 24, fit: 'Đang khoảng 500 đến 550 điểm', way: 'Video tương tác về bẫy đáp án, diễn đạt lại (paraphrase) và quản lý 75 phút phần Đọc',
-      short: 'Tăng tốc độ Nghe, Đọc: nhận ra cách diễn đạt lại, tránh bẫy đáp án, làm kịp Part 7.' }),
+      short: 'Bạn luyện nghe, đọc nhanh hơn, nhận ra cách diễn đạt lại, tránh bẫy đáp án và làm kịp Part 7.' }),
     C(750, { sessions: 24, fit: 'Đang khoảng 600 đến 650 điểm', way: 'Video tương tác về câu khó: suy luận, hàm ý, bài đọc 2 đến 3 văn bản',
-      short: 'Lấy câu khó: ý định người nói, suy luận, từ vựng nâng cao và bài đọc nhiều văn bản.' })
+      short: 'Bạn luyện các câu khó về ý định người nói, suy luận, từ vựng nâng cao và bài đọc nhiều văn bản.' })
   );
   Object.assign(A.COURSE_INFO, {
     'toeic-450': { name: 'TOEIC 450 – Xây nền', from: '250', to: '450',
-      who: 'Đang khoảng 250 đến 350 điểm hoặc đã lâu không học tiếng Anh, cần TOEIC 450 để xét tốt nghiệp hoặc đi làm. Mới bắt đầu từ đầu thì nên học nền trước. Ngoài giờ trên app nên tự luyện thêm 30 phút mỗi ngày; kết quả tùy đầu vào và thời gian luyện.',
+      who: 'Đang khoảng 250 đến 350 điểm hoặc đã lâu không học tiếng Anh, cần TOEIC 450 để xét tốt nghiệp hoặc đi làm. Nếu mới học tiếng Anh từ đầu, bạn nên học nền trước. Ngoài giờ học trên app, bạn nên tự luyện thêm 30 phút mỗi ngày. Kết quả còn tùy trình độ đầu vào và thời gian bạn luyện.',
       focus: ['Ngữ pháp nền: từ loại, thì cơ bản, giới từ, đại từ', 'Khoảng 600 từ công sở, mua bán, đi lại', 'Nghe tranh (Part 1), hỏi – đáp (Part 2), hội thoại dễ (Part 3, 4)', 'Điền câu (Part 5) theo vị trí từ loại'],
       can: ['Chọn đúng từ loại theo vị trí trong câu', 'Nghe ra người, việc và nơi chốn trong tranh', 'Phân biệt câu hỏi Who, When, Where, Why ở Part 2', 'Đọc hiểu thông báo, tin nhắn, email ngắn'],
       booksHead: 'Video tương tác trên app', books: 'Video bài giảng có câu hỏi xen giữa, bài luyện sau mỗi video', checks: [['Buổi 10', 'Kiểm tra giữa khóa'], ['Buổi 20', 'Đề rút gọn cuối khóa']],

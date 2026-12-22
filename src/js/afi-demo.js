@@ -24,7 +24,7 @@
   const lead = (act, p, D) => {
     const no = (e) => ({ ok: false, error: e });
     if (act === 'give') {
-      const n = Math.floor(+p.n), q = leader(D).progs.find((x) => x.id === p.prog); if (!q || !(n >= 1)) return no('Nhập số mã cần lấy, từ 1 trở lên.');
+      const n = Math.floor(+p.n), q = leader(D).progs.find((x) => x.id === p.prog); if (!q || !(n >= 1)) return no('Bạn nhập số mã cần lấy, từ 1 trở lên.');
       if (n > q.left) return no(q.left ? 'Bạn còn ' + q.left + ' suất. Bạn giảm số mã rồi lấy lại nhé.' : 'Bạn đã dùng hết số suất của chương trình này.');
       const add = []; for (let i = 0; i < n; i++) { let c; do c = 'DEMO' + q.id + Array.from(crypto.getRandomValues(new Uint8Array(3)), (b) => AB[b % 32]).join(''); while (D.G.some((g) => g.c === c)); const g = { id: 'g' + c.toLowerCase(), c, p: q.id, nt: String(p.note || '').slice(0, 60), at: Date.now() }; D.G.push(g); add.push(g.id); }
       save(D); return Object.assign(leader(D), { added: add });

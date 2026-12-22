@@ -45,6 +45,7 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html', ORIGIN = BA
     /* buổi 1 mở đầu bằng trang nhiều câu: chọn đáp án đầu của từng câu */ await p.evaluate(() => { const n = document.querySelectorAll('.qt-pass .eq').length; for (let j = 0; j < n; j++) { const e = document.querySelectorAll('.qt-pass .eq')[j], o = e && e.querySelector('.opt:not([disabled])'); if (o) o.click(); } });
     const pk = p.locator('.qb > [data-pick], .opts:not(.qt-pass *) [data-pick]'); if (await pk.count()) await pk.first().click();
     const ck = p.locator('[data-act="check"]:not([disabled])'); if (await ck.count()) await ck.click();
+    /* xong phần 1 có hộp chúc mừng, danh hiệu che nút: đóng lại như học viên */ await p.evaluate(() => { const d = document.querySelector('.dlg-back [data-dlg], .dlg-back button'); if (d) d.click(); }); await p.clock.runFor(400);
     const nx = p.locator('.fb-bar [data-act="next"], .foot [data-act="next"], [data-act="nextpart"]').last(); if (await nx.count()) await nx.click();
     /* nội dung buổi 1 lấy từ OLMS (22/12/2026): mở phần sau khi chưa đạt 90% thì app hỏi lại; học viên đã mua chọn mở luôn */
     await p.clock.runFor(300); const ok = p.locator('.dlg [data-dlg="1"]'); if (await ok.count()) await ok.click();

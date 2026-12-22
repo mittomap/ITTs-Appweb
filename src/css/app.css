@@ -3132,7 +3132,6 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 @keyframes tpopTx{from{opacity:0;transform:translateX(var(--tpx,-12px))}to{opacity:1;transform:none}}
 @keyframes tpopOut{from{opacity:1;clip-path:inset(-40px round 8px)}to{opacity:0;clip-path:inset(-40px 100% -40px -40px round 8px)}}
 @keyframes tpopOutR{from{opacity:1;clip-path:inset(-40px round 8px)}to{opacity:0;clip-path:inset(-40px -40px -40px 100% round 8px)}}
- /* nền tối: xám đậm sáng hơn nền trang để bong bóng vẫn nổi */
 body.tour-on .tpop,body.tpk-on .tpop{display:none}
 @media (prefers-reduced-motion:reduce){.tpop.in,.tpop.in>*{animation:none;opacity:1}.tpop.out{animation:none;opacity:0}}
 /* Phản hồi khi bấm (anh 17/12/2026: "không biết bấm đã ăn hay chưa"; docs/10 mục 23). Nút chung của app (.btn, .ib), trang quản trị / Cổng Mentor (.qtr-btn, tab con), nút chọn (.seg, .sh-seg),

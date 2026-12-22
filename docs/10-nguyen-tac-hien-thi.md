@@ -2,6 +2,15 @@
 
 Áp cho app học viên, trang quản trị (kể cả Điều hành buổi) và web giới thiệu. Ghi ngày 16/12/2026 theo yêu cầu của anh: dù trình duyệt zoom bao nhiêu hay màn hình cỡ nào, trang vẫn phải dễ đọc và thoáng.
 
+## Nguyên tắc số một: logic đúng trước, đẹp sau
+Anh chốt 22/12/2026 ("làm việc logic đứng đầu em") sau hai lỗi: thẻ ghi 6 tháng trong khi dòng trên ghi 4 tháng, và mở trang tư vấn rồi không ra lại Trang chủ được. Màn nào cũng phải trả lời được 4 câu trước khi bàn tới màu, cỡ chữ:
+1. **Vào từ đâu?** Mọi trang có ít nhất một lối vào thấy được; người không dùng tới thì không thấy (học TOEIC không có mục Đăng ký thi VSTEP).
+2. **Ra bằng cách nào?** Có lối về Trang chủ hoặc trang cha, và nút Back của máy về đúng trang vừa rời. Trang tự chuyển hướng thì dùng `location.replace` hay `history.replaceState`, không để Back quay vòng.
+3. **Nút có tới đúng chỗ nút nói không?** Đúng trang, đúng kỳ thi, đúng khóa, đúng buổi. Mặc định lấy theo khóa của người đang xem (`A.myCourse()`), không viết cứng khóa VSTEP.
+4. **Các con số có khớp nhau không?** Trong cùng màn và với màn trước. Một con số chỉ có một hàm tính, mọi màn gọi lại hàm đó: tiến độ khóa là `A.courseProgress`, `A.courseDoneTx` (số buổi xong trên tổng số buổi); % câu đúng là chuyện khác, chỉ ghi ở từng buổi. Lời nhắc cũng là một "con số": đã ghi "Đã học xong" thì không nhắc học xong buổi đó.
+
+Thử thêm khi làm luồng: đổi lựa chọn giữa chừng, tải lại trang, bấm Back, đổi kỳ thi. Bài kiểm tự động: `scripts/logic-test.js` (8 loại học viên, admin, Cổng Mentor; smoke-test tự gọi). Tìm ra lỗi logic mới thì thêm một dòng kiểm vào đó.
+
 ## 1. Cỡ thật trên màn mới là thứ cần giữ
 Cỡ thật = cỡ trong CSS × cỡ hiển thị của trang (admin › Cỡ hiển thị, mặc định 90% trên máy tính) × zoom của trình duyệt.
 
@@ -202,6 +211,8 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 
 ## 19. Giọng văn The Tutors (17/12/2026, anh gửi skill giọng văn thương hiệu)
 
+**Viết câu nghe tự nhiên (22/12/2026, anh: "đọc nhiều chỗ ghê thật sự"): đọc `docs/12-cach-viet-cau-chu.md`** (10 quy tắc, bảng câu cũ / câu mới, `scripts/cau-chu-test.js` chặn câu cũ).
+
 Áp cho mọi chữ người đọc thấy: app học, admin app, Cổng Mentor, tour, Sổ tay, web giới thiệu. Bản đầy đủ có bảng ví dụ trước/sau: `docs/giong-van.md` của **repo web** (hai bản giữ cùng ý). Skill gốc viết cho blog IELTS: `/mnt/project-files/skills/ielts-the-tutors-voice/SKILL.md`; app, web chỉ lấy tinh thần, không đưa nội dung IELTS vào.
 
 - **Tên thương hiệu của app, web là "The Tutors"**, không dùng "IELTS The Tutors" làm tên thương hiệu. Ngoại lệ cố ý, giữ nguyên: câu nói về nguồn gốc nội dung, trung tâm đứng sau app ("đội ngũ giáo viên IELTS The Tutors biên soạn", khối Uy tín trung tâm), tên fanpage, đường link có chữ `ielts`. Không chắc thì để nguyên và hỏi anh.
@@ -398,7 +409,7 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Mọi thứ nằm trên vùng họa tiết phải có **nền đặc**: bóng thoại, thanh chọn (`.bd-seg` nền `--card`, không trong suốt), link có nền viên, hình bé có quầng nền thẻ phía sau. Thanh chọn nền bán trong suốt sẽ lộ họa tiết, coi là lỗi. Nếu trong vùng họa tiết có khối đặc lớn (thẻ học thử của khách), cho họa tiết mờ hẳn trước khối đó; đừng để họa tiết chỉ còn dải mép chạy quanh khối (thành viền hoa văn). Trên điện thoại cột bé xếp dọc gần kín bóng thoại, thanh chọn: họa tiết chỉ là một cụm nhỏ quanh hình bé (mask hình bầu dục), không trải theo cả cột (lỗi 18/12/2026: dải họa tiết mỏng chạy quanh thanh chọn bé và link "Xem phong cách từng bé").
 - Không trông vào "làm mờ dần (mask) cả khung": khung hẹp, trên điện thoại nội dung phủ kín nên họa tiết vẫn lọt sau chữ. Mask chỉ dùng để mép vùng họa tiết mềm (khoảng 40-70px).
 - Không bỏ hẳn họa tiết chỉ vì rối: nền trơn làm app chán (anh 18/12/2026). Sửa bằng cách dời họa tiết sang vùng không có chữ.
-- `--bdm` (họa tiết từng bé) khai báo trong `src/css/app.css`; web giới thiệu đọc qua `sync-from-app.js`. Áp dụng cả app, admin, Cổng Mentor và web giới thiệu. Khi audit, chụp cả điện thoại (360px) và chế độ tối, cả khách lẫn học viên.
+- `--bdm` (họa tiết từng bé) khai báo trong `src/css/app.css`; web giới thiệu đọc qua `sync-from-app.js`. Áp dụng cả app, admin, Cổng Mentor và web giới thiệu. Khi audit, chụp cả điện thoại (360px), cả khách lẫn học viên.
 
 ## 36. Gợi ý, mẹo phải đọc được khi xem lướt (22/12/2026, họp 21/12: "gợi ý quá mờ nhạt")
 - Chữ gợi ý, mẹo dành cho học viên: từ 15px, màu `--ink` hoặc `--ink2`, không dùng `--mute`, không viết hoa cả dòng. Bóng đèn `icon.bulb` màu `--amb`.

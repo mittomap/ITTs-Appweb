@@ -23,23 +23,26 @@
     if (k === 's') { const s = A.findSession(id); return s && { key, kind: 'learn', ic: 'book', title: `Học Buổi ${s.no}: ${s.title}`, mins: A.pace ? A.pace.mins(s.mins || 45) : s.mins || 45, note: (() => { const c = A.courseOfSession && A.findCourse(A.courseOfSession(s.id)); return c && +c.mins ? (A.UI_TEXT || {}).appPart || 'trên app' : ''; })(), href: A.url.lesson(id), done: () => A.sessionStats(s).done }; }
     if (k === 'p' || k === 'pr') {
       const T = A.PRACTICE.find((x) => x.id === id); if (!T) return null; const m = A.skMeta(T.skill);
-      return { key, kind: T.skill, ic: m.icon, title: `${k === 'pr' ? 'Làm lại đề' : 'Luyện đề'} ${T.skill === 'mixed' ? T.title.charAt(0).toLowerCase() + T.title.slice(1) : m.name + ': ' + T.title}`, mins: T.mins + 5, href: A.url.exam(id), note: T.skill === 'mixed' ? A.uiTx('mixPlan') : T.skill === 'speaking' ? 'Ghi âm và tự chấm' : 'Có bộ đếm, xem nhận xét thời gian sau khi nộp', done: () => tested(id, k === 'pr' ? P().day : null) };
+      return { key, kind: T.skill, ic: m.icon, title: `${k === 'pr' ? 'Làm lại đề' : 'Luyện đề'} ${T.skill === 'mixed' ? T.title.charAt(0).toLowerCase() + T.title.slice(1) : m.name + ': ' + T.title}`, mins: T.mins + 5, href: A.url.exam(id), note: T.skill === 'mixed' ? A.uiTx('mixPlan') : T.skill === 'speaking' ? 'Ghi âm và tự chấm' : 'Có bấm giờ, xem nhận xét về thời gian sau khi nộp', done: () => tested(id, k === 'pr' ? P().day : null) };
     }
     if (k === 'm1' || k === 'm2') {
       const T = A.MOCKS.find((x) => x.id === id); if (!T) return null;
-      return { key, kind: 'mock', ic: 'timer', title: `Thi thử ${T.title}: ${k === 'm1' ? 'Nghe + Đọc' : 'Viết + Nói'}`, mins: k === 'm1' ? 100 : 75, href: A.url.mock(id), note: k === 'm1' ? 'Làm liền 2 phần, bài được giữ nếu thoát giữa chừng' : 'Làm tiếp phần Viết và Nói của đề này',
+      return { key, kind: 'mock', ic: 'timer', title: `Thi thử ${T.title}: ${k === 'm1' ? 'Nghe + Đọc' : 'Viết + Nói'}`, mins: k === 'm1' ? 100 : 75, href: A.url.mock(id), note: k === 'm1' ? 'Bạn làm liền 2 phần, nếu thoát giữa chừng thì bài vẫn được giữ' : 'Làm tiếp phần Viết và Nói của đề này',
         done: () => { const D = mockState(id); return k === 'm1' ? !!(D && D.sec >= 2) || tested(id) : tested(id); } };
     }
     if (k === 'q') return { key, kind: 'quick', ic: 'bolt', title: 'Luyện nhanh 5 phút', mins: 5, href: '#/luyen-tap/luyen-nhanh', note: 'Giữ chuỗi ngày học', done: () => !!(store.get().daily || {})[A.today()] };
     if (k === 'd') { const t = A.QTYPES[id]; return t && { key, kind: 'drill', ic: 'test', title: `Luyện riêng dạng ${t.name} (${t.skill === 'reading' ? 'Đọc' : 'Nghe'})`, mins: 15, href: A.url.drill(id), manual: true }; }
-    if (k === 'r') return { key, kind: 'rest', ic: 'book', title: 'Ôn nhẹ trước ngày thi: xem lại Sổ tay, câu mẫu Viết, mẹo từng dạng câu', mins: 30, href: '#/tien-do', note: 'Không làm đề mới, ngủ sớm', manual: true };
+    if (k === 'r') return { key, kind: 'rest', ic: 'book', title: 'Ôn nhẹ trước ngày thi: xem lại Sổ tay, câu mẫu Viết, mẹo từng dạng câu', mins: 30, href: '#/tien-do', note: 'Hôm nay bạn không cần làm đề mới, nhớ ngủ sớm nhé', manual: true };
     return null;
   }
   const isDone = (t) => t.manual ? !!P().tick[t.key] : t.done();
 
   /* Thứ tự đề luyện: kỹ năng yếu trước (xoay vòng các kỹ năng), trong mỗi kỹ năng ưu tiên độ khó gần mục tiêu */
   /* Lộ trình theo khóa của chính học viên (buổi của khóa đang học); đề VSTEP chỉ xếp khi học viên có VSTEP (A.myExams) */
-  const MS = () => { const my = A.myCourse(); return my ? A.sessionsOf(my) : A.sessionsOf(A.MAIN_COURSE).slice(0, Math.max(0, A.rule('trialSes'))); }; /* chưa mua khóa: chỉ các buổi học thử */
+  /* Chặng đang học rồi tới các chặng sau đã mua của cùng kỳ thi, dừng ở đầu ra học viên chọn: mục tiêu B2 mà chỉ đếm buổi của chặng B1 thì số "Còn n buổi học" thiếu, không khớp trang Khóa học */
+  const legs = (my) => { const c = A.findCourse(my), P = c && A.pathOf ? A.pathOf(c.exam) : [], i = P.indexOf(my); if (i < 0) return [my];
+    const L = P.slice(i).filter((id) => id === my || ((A.findCourse(id) || {}).owned && A.courseHasLessons(A.findCourse(id)) && A.courseAccess(id) === 'on')), g = String(A.targetField(c.exam).val || ''), k = L.findIndex((id) => String((A.findCourse(id) || {}).target) === g); return k < 0 ? L : L.slice(0, k + 1); };
+  const MS = () => { const my = A.myCourse(); return my ? [].concat(...legs(my).map((id) => A.sessionsOf(id))) : A.sessionsOf(A.MAIN_COURSE).slice(0, Math.max(0, A.rule('trialSes'))); }; /* chưa mua khóa: chỉ các buổi học thử */
   const vOn = () => A.myExams(A.examList()).includes('VSTEP');
   function practiceOrder() {
     /* Mức đề theo mục tiêu; đang học chặng thấp hơn khóa cao nhất đã mua (vd A2, B1 trong bộ tới B2) thì theo chặng đang học, chặng A2 thêm đề A2 */
@@ -85,7 +88,7 @@
     return { days: out, over, total, N, need: N ? Math.ceil(total / N / 15) * 15 : 0 };
   }
 
-  const sig = () => [prof().examDate, A.targetField().val, A.targetField('VSTEP').val, P().mins, P().wd.join(''), A.myCourse(), A.myExams(A.examList()).join('')].join('|');
+  const sig = () => [prof().examDate, A.targetField().val, A.targetField('VSTEP').val, P().mins, P().wd.join(''), A.myCourse() ? legs(A.myCourse()).join('+') : '', A.myExams(A.examList()).join('')].join('|');
   /* Chốt việc hôm nay (một lần mỗi ngày, hoặc khi đổi cài đặt) */
   function todayTasks() {
     const pl = P(), td = A.today();
@@ -129,7 +132,7 @@
       { k: 'score', w: R('wScore'), v: 1 / (1 + Math.exp(-(avg - min) / 0.72)), name: 'Điểm làm đề gần đây', note: `Trung bình ${avg.toFixed(1)}/10 của ${L.length} bài gần nhất (thi thử tính gấp đôi), mốc ${tg} là ${min.toFixed(1)}` },
       { k: 'progress', w: R('wProgress'), v: ses.length ? doneS / ses.length : 0, name: 'Tiến độ khóa', note: `Đã xong ${doneS}/${ses.length} buổi` },
       { k: 'habit', w: R('wHabit'), v: planned ? Math.min(1, active / planned) : 0, name: 'Học đều theo lịch', note: `Có học ${active}/${planned} ngày học theo lịch trong 14 ngày qua` },
-      { k: 'time', w: R('wTime'), v: fit, name: 'Lộ trình kịp trước ngày thi', note: over ? `Còn ${over} việc chưa xếp kịp với ${hm(pl.mins)} mỗi ngày` : 'Việc còn lại xếp vừa đủ đến ngày thi' }
+      { k: 'time', w: R('wTime'), v: fit, name: 'Lộ trình kịp trước ngày thi', note: over ? `Còn ${over} việc chưa xếp hết được nếu bạn học ${hm(pl.mins)} mỗi ngày` : 'Các việc còn lại xếp vừa đủ đến ngày thi' }
     ].filter((f) => f.w > 0);
     const tw = F.reduce((s, f) => s + f.w, 0) || 1;
     const pct = Math.max(1, Math.min(99, Math.round(F.reduce((s, f) => s + f.v * f.w, 0) / tw * 100)));
@@ -142,10 +145,10 @@
     const head = `<div class="eyebrow">Nhà tiên tri ${A.buddyName()}</div>`;
     if (o.wait) return `<div class="pl-odds" data-tour-at="odds"><div class="pl-count pl-pct wait"><b>?</b><small>chưa đủ <br>dữ liệu</small></div>
       <div class="po-body">${head}<div class="bd-say">${cam('think', 40)}<p>${A.line('oddsWait', 0, o.wait)}</p></div>
-      <p class="po-need muted">Để bé dự đoán tỷ lệ đậu ${esc(o.tg)}, cần ít nhất ${o.have + o.wait} bài VSTEP có chấm điểm (đề luyện Đọc, Nghe hoặc thi thử). Bạn mới có ${o.have} bài.</p>
+      <p class="po-need muted">Để đoán khả năng đạt ${esc(o.tg)}, cần ít nhất ${o.have + o.wait} bài VSTEP có chấm điểm (đề luyện Đọc, Nghe hoặc thi thử). Bạn mới có ${o.have} bài.</p>
       <a class="btn btn-sm b-o" href="#/luyen-tap">Làm đề luyện ${icon.next(14)}</a></div></div>`;
     const seed = Math.floor(Date.now() / 864e5);
-    return `<div class="pl-odds" data-tour-at="odds"><div class="pl-count pl-pct lv${o.lv}" role="img" aria-label="Tỷ lệ đậu ${esc(o.tg)} khoảng ${o.pct}%"><b>${o.pct}%</b><small>tỷ lệ đậu <br>${esc(o.tg)}</small></div>
+    return `<div class="pl-odds" data-tour-at="odds"><div class="pl-count pl-pct lv${o.lv}" role="img" aria-label="Khả năng đạt ${esc(o.tg)} khoảng ${o.pct}%"><b>${o.pct}%</b><small>khả năng đạt <br>${esc(o.tg)}</small></div>
       <div class="po-body">${head}<div class="bd-say">${cam(MOOD[o.lv], 40)}<p>${A.line('odds' + o.lv, seed, o.pct)}</p></div>
       <details class="po-why"><summary>Dựa vào gì?</summary><ul class="po-f">${o.F.map((f) => `<li><div class="po-fh"><b>${f.name}</b><span>Đạt ${Math.round(f.v * 100)}% · tính ${f.share}% tổng</span></div><div class="bar"><i style="width:${Math.round(f.v * 100)}%"></i></div><small>${esc(f.note)}</small></li>`).join('')}</ul>
       <p class="muted po-note">Bé tính lại mỗi khi bạn làm bài. Đây là ước đoán để tham khảo, không phải kết quả thi.</p></details></div></div>`;
@@ -155,12 +158,12 @@
   /* Thẻ ở Trang chủ */
   A.planCard = () => {
     const days = A.examDays();
-    if (days == null || days < 0) return `<section class="card pad pl-cta" data-tour-at="today">${cam('hi', 64)}<div><div class="eyebrow">Lộ trình đến ngày thi</div><h3>${days == null ? 'Đặt ngày thi để có lộ trình học riêng' : 'Ngày thi đã qua, cập nhật ngày thi mới nhé'}</h3><p class="muted">App chia sẵn việc từng ngày đến hôm thi: buổi học, đề luyện theo kỹ năng còn yếu, thi thử. Bỏ lỡ hôm nào thì tự dồn sang hôm sau.</p></div><a class="btn b-r" href="#/lo-trinh">${days == null ? 'Lập lộ trình' : 'Cập nhật'} ${icon.next(16)}</a></section>`;
-    if (days === 0) return `<section class="card pad pl-cta" data-tour-at="today">${cam('happy', 64)}<div><div class="eyebrow">Hôm nay thi</div><h3>Chúc bạn thi thật tốt!</h3><p class="muted">Ăn sáng đầy đủ, mang giấy tờ tùy thân, đến sớm 30 phút. Bạn đã chuẩn bị rồi, tự tin lên.</p></div></section>`;
+    if (days == null || days < 0) return `<section class="card pad pl-cta" data-tour-at="today">${cam('hi', 64)}<div><div class="eyebrow">Lộ trình đến ngày thi</div><h3>${days == null ? 'Đặt ngày thi để có lộ trình học riêng' : 'Ngày thi đã qua, bạn cập nhật ngày thi mới nhé'}</h3><p class="muted">App chia sẵn việc cần làm mỗi ngày cho đến hôm thi, gồm buổi học, đề luyện cho kỹ năng còn yếu và thi thử. Nếu bạn lỡ một hôm, việc hôm đó được dời sang hôm sau.</p></div><a class="btn b-r" href="#/lo-trinh">${days == null ? 'Lập lộ trình' : 'Cập nhật'} ${icon.next(16)}</a></section>`;
+    if (days === 0) return `<section class="card pad pl-cta" data-tour-at="today">${cam('happy', 64)}<div><div class="eyebrow">Hôm nay thi</div><h3>Chúc bạn thi thật tốt!</h3><p class="muted">Bạn nhớ ăn sáng, mang giấy tờ tùy thân và đến sớm 30 phút nhé. Bạn đã chuẩn bị rồi, tự tin lên!</p></div></section>`;
     const T = todayTasks(), n = T.filter(isDone).length, all = n === T.length;
     return `<section class="card pad pl-home" data-tour-at="today"><a class="pl-count" href="#/lo-trinh" aria-label="${days} ngày đến ngày thi, xem lộ trình"><b>${days}</b><small>ngày đến <br>ngày thi</small></a>
       <div class="pl-today"><div class="row"><div><div class="eyebrow">Việc hôm nay · ${n}/${T.length} xong</div><h3>${all ? 'Xong hết việc hôm nay rồi!' : 'Lộ trình hôm nay'}</h3></div><a class="btn b-link" href="#/lo-trinh">Xem cả lộ trình ›</a></div>
-      <ul class="pl-list">${T.map((t) => taskRow(t, true)).join('')}</ul>${P().miss ? `<p class="pl-miss">${icon.bulb(14)} Hôm trước còn ${P().miss} việc chưa xong, đã dồn sang các ngày tới.</p>` : ''}</div>${oddsBlock()}</section>`;
+      <ul class="pl-list">${T.map((t) => taskRow(t, true)).join('')}</ul>${P().miss ? `<p class="pl-miss">${icon.bulb(14)} Hôm trước còn ${P().miss} việc chưa xong, app đã dời sang các ngày tới.</p>` : ''}</div>${oddsBlock()}</section>`;
   };
 
   /* Bấm Đánh dấu xong cho việc không tự nhận biết được */
@@ -174,7 +177,7 @@
     if (lastS >= 0) ph.push(['Học nền tảng', 0, lastS, 'Học hết các buổi còn lại của khóa']);
     const p2s = lastS + 1, p2e = firstM > 0 ? firstM - 1 : D.length - 1;
     if (p2e >= p2s) ph.push(['Luyện đề theo kỹ năng', p2s, p2e, 'Ưu tiên kỹ năng đang yếu']);
-    if (firstM >= 0) ph.push(['Thi thử, nước rút', Math.max(firstM, p2s > firstM ? p2s : firstM), D.length - 1, 'Thi thử đủ 4 kỹ năng, xem nhận xét thời gian']);
+    if (firstM >= 0) ph.push(['Thi thử, nước rút', Math.max(firstM, p2s > firstM ? p2s : firstM), D.length - 1, 'Thi thử đủ 4 kỹ năng, xem nhận xét về thời gian làm bài']);
     if (!ph.length) return '';
     return `<div class="pl-ph">${ph.map((p, i) => `<div style="flex:${Math.max(1, p[2] - p[1] + 1)}" class="ph${i}"><i></i><b>${p[0]}</b><small>${short(D[p[1]].d)} – ${short(D[p[2]].d)}</small><small>${p[3]}</small></div>`).join('')}</div>`;
   }
@@ -197,28 +200,28 @@
     html() {
       const days = A.examDays();
       if (days == null || days <= 0) {
-        return `${A.pageHead({ mood: 'hi', title: 'Lộ trình đến ngày thi', sub: days === 0 ? 'Hôm nay là ngày thi, chúc bạn thi thật tốt! Thi tiếp thì đặt ngày thi mới.' : days != null ? 'Ngày thi đã qua. Chọn ngày thi mới để lập lại lộ trình.' : 'Chọn ngày thi, app chia sẵn việc từng ngày đến hôm thi. Lỡ hôm nào, việc tự dồn sang hôm sau.' })}${settings(true)}`;
+        return `${A.pageHead({ mood: 'hi', title: 'Lộ trình đến ngày thi', sub: days === 0 ? 'Hôm nay là ngày thi, chúc bạn thi thật tốt! Nếu còn thi tiếp, bạn đặt ngày thi mới nhé.' : days != null ? 'Ngày thi đã qua. Bạn chọn ngày thi mới để lập lại lộ trình nhé.' : 'Bạn chọn ngày thi, app sẽ chia sẵn việc cần làm mỗi ngày. Nếu bạn lỡ một hôm, việc hôm đó được dời sang hôm sau.' })}${settings(true)}`;
       }
       const T = todayTasks(), pl = P(), td = parse(A.today());
       const pj = project(td), fut = project(addD(td, 1), pl.tasks);
       const n = T.filter(isDone).length, exam = parse(prof().examDate);
       const sesLeft = MS().filter((s) => !A.sessionStats(s).done).length, mkLeft = vOn() ? A.MOCKS.filter((x) => !x.secs && !tested(x.id)).length : 0;
       const status = pj.over.length
-        ? `<p class="pl-warn">${icon.bulb(15)}<span>Lộ trình đang quá dày: còn <b>${pj.over.length} việc</b> không xếp kịp trước ngày thi. Tăng lên khoảng <b>${hm(Math.min(240, pj.need))}</b> mỗi ngày hoặc thêm ngày học trong tuần.</span></p>`
+        ? `<p class="pl-warn">${icon.bulb(15)}<span>Lộ trình đang quá dày, còn <b>${pj.over.length} việc</b> chưa xếp kịp trước ngày thi. Bạn thử tăng lên khoảng <b>${hm(Math.min(240, pj.need))}</b> mỗi ngày, hoặc học thêm một ngày trong tuần nhé.</span></p>`
         : `<p class="pl-ok">${icon.check(15)}<span>Kịp lộ trình với ${hm(pl.mins)} mỗi ngày, ${pl.wd.length} ngày một tuần.</span></p>`;
       /* Thời lượng buổi học đã chỉnh theo nhịp học thật (xem pace.js) */
       const pf = A.pace ? A.pace.factor() : 1;
-      const paceNote = pf !== 1 ? `<p class="pl-miss">${icon.bulb(14)}<span>Thời lượng mỗi buổi học trên app đã tính theo nhịp học thật của bạn: khoảng ${hm(A.pace.mins(A.lessonMins(A.myCourse() || A.MAIN_COURSE)))} cho phần học trên app chuẩn ${A.lessonMins(A.myCourse() || A.MAIN_COURSE)} phút của một buổi.</span></p>` : '';
+      const paceNote = pf !== 1 ? `<p class="pl-miss">${icon.bulb(14)}<span>Theo tốc độ học thật của bạn, phần học trên app của mỗi buổi mất khoảng ${hm(A.pace.mins(A.lessonMins(A.myCourse() || A.MAIN_COURSE)))} (mức chuẩn là ${A.lessonMins(A.myCourse() || A.MAIN_COURSE)} phút).</span></p>` : '';
       const week = fut.days.slice(0, 7);
       const dayCard = (o) => `<li class="pl-day${o.rest ? ' rest' : ''}"><div class="pl-dh"><b>${short(o.d)}</b><small>${hm(o.keys.map(task).filter(Boolean).reduce((s, t) => s + t.mins, 0))}</small></div><ul>${o.keys.map(task).filter(Boolean).filter((t) => t.kind !== 'quick').map((t) => `<li><span class="pl-dot k-${t.kind}"></span>${esc(t.title)}</li>`).join('') || '<li class="muted">Luyện nhanh 5 phút</li>'}</ul></li>`;
       return `<section class="pl-hero card pad"><div class="pl-count big"><b>${days}</b><small>ngày đến ngày thi</small></div>
           <div class="pl-sum"><div class="eyebrow">Thi ngày ${full(exam)} · Mục tiêu ${esc((A.targetField().label ? A.targetField().label + ' ' : '') + A.targetField().val)}</div><h2>Còn ${sesLeft} buổi học, ${mkLeft} đề thi thử</h2>${status}${paceNote}</div>${cam(pj.over.length ? 'think' : 'happy', 84)}</section>
         ${phases(pj)}
         <section class="card pad stack"><div class="row"><div><div class="eyebrow">Hôm nay · ${short(td)}</div><h2 style="font-size:20px">${n === T.length ? 'Xong hết việc hôm nay rồi!' : `Việc hôm nay (${n}/${T.length})`}</h2></div>${n === T.length ? cam('happy', 48) : ''}</div>
-          ${pl.wd.includes(td.getDay()) ? '' : '<p class="muted">Hôm nay là ngày nghỉ theo lịch của bạn. Làm Luyện nhanh 5 phút để giữ chuỗi ngày học nhé.</p>'}
+          ${pl.wd.includes(td.getDay()) ? '' : '<p class="muted">Hôm nay là ngày nghỉ theo lịch của bạn. Bạn làm Luyện nhanh 5 phút để giữ chuỗi ngày học nhé.</p>'}
           <ul class="pl-list">${T.map((t) => taskRow(t, true)).join('')}</ul>
-          ${pl.miss ? `<p class="pl-miss">${icon.bulb(14)} Hôm trước còn ${pl.miss} việc chưa xong, app đã dồn sang các ngày tới.</p>` : ''}
-          ${n === T.length && fut.days[0] ? `<p class="muted" style="font-size:14px">Còn sức? Làm trước việc của ${short(fut.days[0].d)}: <a href="${(task(fut.days[0].keys.find((k) => k !== 'q') || 'q') || {}).href}">${esc((task(fut.days[0].keys.find((k) => k !== 'q') || 'q') || {}).title || '')}</a></p>` : ''}</section>
+          ${pl.miss ? `<p class="pl-miss">${icon.bulb(14)} Hôm trước còn ${pl.miss} việc chưa xong, app đã dời sang các ngày tới.</p>` : ''}
+          ${n === T.length && fut.days[0] ? `<p class="muted" style="font-size:14px">Bạn còn thời gian? Làm trước việc của ${short(fut.days[0].d)}: <a href="${(task(fut.days[0].keys.find((k) => k !== 'q') || 'q') || {}).href}">${esc((task(fut.days[0].keys.find((k) => k !== 'q') || 'q') || {}).title || '')}</a></p>` : ''}</section>
         <section class="stack"><div class="sec-h"><h2>7 ngày học tới</h2></div>${week.length ? `<ul class="pl-week">${week.map(dayCard).join('')}</ul>` : '<p class="muted">Không còn ngày học nào trước ngày thi.</p>'}</section>
         ${fut.days.length > 7 ? `<details class="card pad pl-all"><summary><b>Xem toàn bộ lộ trình (${fut.days.length} ngày học)</b></summary><ul class="pl-week">${fut.days.slice(7).map(dayCard).join('')}</ul></details>` : ''}
         ${settings(false)}`;
@@ -227,7 +230,7 @@
       if (A.planClick(b)) return true;
       const pl = P();
       if (b.dataset.pmins) { pl.mins = +b.dataset.pmins; store.save(); return true; }
-      if (b.dataset.pwd) { const d = +b.dataset.pwd; if (pl.wd.includes(d)) { if (pl.wd.length > 1) pl.wd = pl.wd.filter((x) => x !== d); else A.toast('Cần ít nhất 1 ngày học'); } else pl.wd = pl.wd.concat(d).sort(); store.save(); return true; }
+      if (b.dataset.pwd) { const d = +b.dataset.pwd; if (pl.wd.includes(d)) { if (pl.wd.length > 1) pl.wd = pl.wd.filter((x) => x !== d); else A.toast('Bạn chọn ít nhất 1 ngày học nhé'); } else pl.wd = pl.wd.concat(d).sort(); store.save(); return true; }
     },
     onChange(e) {
       const f = e.target.dataset && e.target.dataset.pf; if (!f) return;

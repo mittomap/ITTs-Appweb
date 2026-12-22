@@ -8,15 +8,15 @@
   const esc = A.esc;
   /* Trạng thái theo thứ tự tiến trình. side: trạng thái ngoài luồng chính */
   A.REG_STATUS = [
-    { id: 'new', name: 'Chờ bạn gửi', tone: 'amb', side: true, desc: 'Hồ sơ đang lưu trên máy này. Nhắn Zalo cho trung tâm để được đăng ký hộ.' },
+    { id: 'new', name: 'Chờ bạn gửi', tone: 'amb', side: true, desc: 'Hồ sơ đang lưu trên máy này. Bạn nhắn Zalo để trung tâm đăng ký giúp nhé.' },
     { id: 'received', name: 'Đã nhận hồ sơ', tone: 'blu', desc: 'Trung tâm đã nhận hồ sơ và đang kiểm tra thông tin, giấy tờ.' },
     { id: 'registering', name: 'Đang đăng ký', tone: 'amb', desc: 'Trung tâm đang nộp hồ sơ và lệ phí cho đơn vị tổ chức thi.' },
-    { id: 'registered', name: 'Đã đăng ký thành công', tone: 'grn', desc: 'Đơn vị tổ chức thi đã xác nhận. Chờ số báo danh và phòng thi.' },
-    { id: 'remind', name: 'Nhắc ngày thi', tone: 'red', desc: 'Sắp đến ngày thi. Mang CCCD bản gốc, đến sớm 30 phút.' },
-    { id: 'waiting', name: 'Đang chờ điểm', tone: 'amb', desc: 'Đã thi xong, đang chờ đơn vị tổ chức công bố điểm.' },
-    { id: 'scored', name: 'Đã có điểm', tone: 'grn', desc: 'Đã có điểm thi. Chứng chỉ sẽ được phát theo lịch của đơn vị.' },
-    { id: 'cert', name: 'Đã nhận bằng', tone: 'grn', desc: 'Đã nhận chứng chỉ. Chúc mừng bạn!' },
-    { id: 'fix', name: 'Cần bổ sung', tone: 'red', side: true, desc: 'Hồ sơ cần sửa hoặc bổ sung. Xem lời nhắn của trung tâm rồi sửa hồ sơ.' },
+    { id: 'registered', name: 'Đã đăng ký thành công', tone: 'grn', desc: 'Đơn vị tổ chức thi đã xác nhận. Bạn chờ thêm để nhận số báo danh và phòng thi nhé.' },
+    { id: 'remind', name: 'Nhắc ngày thi', tone: 'red', desc: 'Sắp đến ngày thi rồi. Bạn nhớ mang CCCD bản gốc và đến sớm 30 phút nhé.' },
+    { id: 'waiting', name: 'Đang chờ điểm', tone: 'amb', desc: 'Bạn đã thi xong và đang chờ đơn vị tổ chức công bố điểm.' },
+    { id: 'scored', name: 'Đã có điểm', tone: 'grn', desc: 'Bạn đã có điểm thi. Chứng chỉ sẽ được phát theo lịch của đơn vị tổ chức.' },
+    { id: 'cert', name: 'Đã nhận bằng', tone: 'grn', desc: 'Bạn đã nhận chứng chỉ. Chúc mừng bạn!' },
+    { id: 'fix', name: 'Cần bổ sung', tone: 'red', side: true, desc: 'Hồ sơ cần sửa hoặc bổ sung. Bạn xem lời nhắn của trung tâm rồi sửa hồ sơ nhé.' },
     { id: 'cancelled', name: 'Đã hủy', tone: 'gray', side: true, desc: 'Hồ sơ đã hủy.' }
   ];
   /* Chưa có máy chủ nhận hồ sơ: không hỏi số CCCD, không bắt tải ảnh giấy tờ (gửi riêng cho trung tâm qua Zalo). Có máy chủ thì bật A.EXAM_DOCS = true (docs/04) */
@@ -29,7 +29,7 @@
 
   /* ---------- Lưu trữ ---------- */
   const all = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []); } catch (e) { return []; } };
-  const saveAll = (L) => { try { localStorage.setItem(KEY, JSON.stringify(L)); return true; } catch (e) { A.toast('Bộ nhớ trình duyệt đã đầy, chưa lưu được. Hãy dùng ảnh nhỏ hơn.'); return false; } };
+  const saveAll = (L) => { try { localStorage.setItem(KEY, JSON.stringify(L)); return true; } catch (e) { A.toast('Chưa lưu được vì bộ nhớ trình duyệt đã đầy. Bạn thử dùng ảnh nhỏ hơn nhé.'); return false; } };
   const find = (id) => all().find((r) => r.id === id);
   const put = (r) => { const L = all(), i = L.findIndex((x) => x.id === r.id); if (i < 0) L.push(r); else L[i] = r; return saveAll(L); };
   A.examRegs = { all, saveAll, find, put, KEY };
@@ -72,7 +72,7 @@
       .sort((a, b) => A.regExamDate(a).localeCompare(A.regExamDate(b)))[0];
     if (!near) return '';
     const c = center(near.center) || {}, n = days(A.regExamDate(near));
-    return `<a class="card pad er-remind" href="#/dang-ky-thi/${esc(near.id)}"><span class="er-rd">${n === 0 ? 'Hôm nay' : n + ' ngày'}</span><div><div class="eyebrow">Nhắc ngày thi ${esc(near.exam)}</div><b>${n === 0 ? 'Hôm nay bạn thi' : 'Còn ' + n + ' ngày đến ngày thi'}, ${esc(dmy(A.regExamDate(near)))}</b><p class="muted">${esc(c.name || '')}${near.sbd ? ' · SBD ' + esc(near.sbd) : ''}${near.room ? ' · ' + esc(near.room) : ''}. Mang CCCD bản gốc, đến sớm 30 phút.</p></div><span class="er-go">${A.icon.next(18)}</span></a>`;
+    return `<a class="card pad er-remind" href="#/dang-ky-thi/${esc(near.id)}"><span class="er-rd">${n === 0 ? 'Hôm nay' : n + ' ngày'}</span><div><div class="eyebrow">Nhắc ngày thi ${esc(near.exam)}</div><b>${n === 0 ? 'Hôm nay bạn thi' : 'Còn ' + n + ' ngày đến ngày thi'}, ${esc(dmy(A.regExamDate(near)))}</b><p class="muted">${esc(c.name || '')}${near.sbd ? ' · SBD ' + esc(near.sbd) : ''}${near.room ? ' · ' + esc(near.room) : ''}. Bạn nhớ mang CCCD bản gốc và đến sớm 30 phút nhé.</p></div><span class="er-go">${A.icon.next(18)}</span></a>`;
   };
 
   /* ---------- Trang danh sách hồ sơ ---------- */
@@ -89,9 +89,9 @@
       ${r.msg ? `<p class="er-msg"><b>Trung tâm nhắn:</b> ${esc(r.msg)}</p>` : ''}</a>`;
   };
   const infoBox = () => `<details class="card pad er-info"><summary><b>Lịch thi VSTEP và APTIS có thống nhất toàn quốc không?</b></summary>
-    <div class="er-info-b"><p><b>VSTEP:</b> không có lịch chung. Bộ GD&ĐT cấp phép cho từng trường đại học (khoảng 36 trường); mỗi trường tự ra lịch, hạn nộp hồ sơ và lệ phí.</p>
-    <p><b>APTIS:</b> đề và chứng chỉ của British Council. Các công ty liên kết được Bộ GD&ĐT phê duyệt (VTED, ECOMS, ETE, TEDT, EPIVN, Atlantic Link) tổ chức thi; đăng ký chung qua aptistests.vn, hạn trước ngày thi 11 ngày.</p>
-    <p class="muted">Lịch trong app lấy từ thông báo của đơn vị, có ghi nguồn và ngày cập nhật. Lịch có thể đổi, trung tâm sẽ xác nhận lại khi đăng ký hộ.</p></div></details>`;
+    <div class="er-info-b"><p><b>VSTEP:</b> không có lịch chung. Bộ GD&ĐT cấp phép cho từng trường đại học (khoảng 36 trường); mỗi trường tự quyết định lịch thi, hạn nộp hồ sơ và lệ phí.</p>
+    <p><b>APTIS:</b> đề và chứng chỉ của British Council. Các công ty liên kết được Bộ GD&ĐT phê duyệt (VTED, ECOMS, ETE, TEDT, EPIVN, Atlantic Link) tổ chức thi. Thí sinh đăng ký chung qua aptistests.vn, chậm nhất 11 ngày trước ngày thi.</p>
+    <p class="muted">Lịch trong app được lấy từ thông báo của đơn vị tổ chức, có ghi nguồn và ngày cập nhật. Lịch có thể thay đổi nên trung tâm sẽ xác nhận lại khi đăng ký giúp bạn.</p></div></details>`;
 
   A.views.examReg = () => ({
     title: 'Đăng ký thi', edit: () => '#/don-vi-thi',
@@ -140,9 +140,9 @@
       const r = find(id); if (!r || !b.dataset.er) return;
       const a = b.dataset.er;
       if (a === 'zalo') { zaloReg(r); return; }
-      if (a === 'setdate') { A.store.get().profile.examDate = A.regExamDate(r); A.store.save(); A.toast('Đã đặt ngày thi cho lộ trình và đếm ngược'); return true; }
-      if (a === 'cancel') { A.dialog({ title: 'Hủy đăng ký kỳ thi này?', html: '<p class="muted">Trung tâm sẽ dừng nộp hồ sơ. Nếu đã nộp lệ phí cho đơn vị tổ chức, việc hoàn phí theo quy định của đơn vị đó.</p>', ok: 'Hủy đăng ký', cancel: 'Giữ lại', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; r.status = 'cancelled'; r.hist.push({ s: 'cancelled', at: Date.now(), note: 'Học viên hủy' }); put(r); location.hash = '#/dang-ky-thi/' + r.id; A.rerenderView && A.rerenderView(); }); return; }
-      if (a === 'del') { A.dialog({ title: 'Xóa hồ sơ khỏi máy này?', html: '<p class="muted">Thông tin và ảnh giấy tờ sẽ bị xóa khỏi trình duyệt. Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; saveAll(all().filter((x) => x.id !== id)); location.hash = '#/dang-ky-thi'; }); }
+      if (a === 'setdate') { A.store.get().profile.examDate = A.regExamDate(r); A.store.save(); A.toast('Lộ trình đã được tính theo ngày thi này'); return true; }
+      if (a === 'cancel') { A.dialog({ title: 'Hủy đăng ký kỳ thi này?', html: '<p class="muted">Trung tâm sẽ dừng nộp hồ sơ. Nếu lệ phí đã được nộp cho đơn vị tổ chức, việc hoàn phí sẽ theo quy định của đơn vị đó.</p>', ok: 'Hủy đăng ký', cancel: 'Giữ lại', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; r.status = 'cancelled'; r.hist.push({ s: 'cancelled', at: Date.now(), note: 'Học viên hủy' }); put(r); location.hash = '#/dang-ky-thi/' + r.id; A.rerenderView && A.rerenderView(); }); return; }
+      if (a === 'del') { A.dialog({ title: 'Xóa hồ sơ khỏi máy này?', html: '<p class="muted">Thông tin và ảnh giấy tờ sẽ bị xóa khỏi trình duyệt này và không lấy lại được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; saveAll(all().filter((x) => x.id !== id)); location.hash = '#/dang-ky-thi'; }); }
     }
   });
 
@@ -225,23 +225,23 @@
       return `<div class="er-kv">${row('Kỳ thi', esc(F.exam + ' · ' + F.test))}${row('Đơn vị', esc(c.name))}${row('Ngày thi', s ? esc(sessDate(s)) : 'Đợt tiếp theo khi có lịch')}${s && s.close ? row('Hạn nộp hồ sơ', esc(dmy(s.close))) : ''}${F.shift ? row('Ca thi', esc(F.shift)) : ''}${row('Lệ phí', esc(money(c.fee)))}
         ${row('Họ và tên', esc(I.fullName))}${F.exam === 'APTIS' ? row('Tên trên chứng chỉ', esc(latin(I.fullName))) : ''}${row('Ngày sinh', esc(dmy(I.dob)))}${I.idNo ? row(esc(I.idType), esc(mask(I.idNo))) : ''}${row('Điện thoại', esc(I.phone))}${row('Email', esc(I.email))}${!DOCS() ? '' : row('Ảnh', [F.photo && 'chân dung', F.idFront && 'mặt trước', F.idBack && 'mặt sau'].filter(Boolean).join(', ') || 'chưa có')}</div>
         ${s ? `<label class="er-chk"><input type="checkbox" data-f="useDate" ${F.useDate ? 'checked' : ''}><span>Dùng ngày thi này cho Lộ trình học và đếm ngược${p.examDate && p.examDate !== s.date ? ` (thay cho ${esc(dmy(p.examDate))})` : ''}</span></label>` : ''}
-        <label class="er-chk${errs.agree ? ' er-bad' : ''}"><input type="checkbox" data-f="agree" ${F.agree ? 'checked' : ''}><span>Tôi xác nhận thông tin trên đầy đủ, chính xác và khớp với giấy tờ tùy thân. Thông tin này dùng để đăng ký thi và in trên chứng chỉ; nếu giấy tờ không khớp, tôi có thể không được vào phòng thi và không được hoàn lệ phí.</span></label>
-        <label class="er-chk${errs.agree2 ? ' er-bad' : ''}"><input type="checkbox" data-f="agree2" ${F.agree2 ? 'checked' : ''}><span>Tôi đồng ý để The Tutors dùng thông tin này để đăng ký thi hộ với đơn vị tổ chức thi.</span></label>
-        ${errs.agree || errs.agree2 ? '<p class="er-err">Cần đánh dấu hai ô xác nhận để lưu hồ sơ.</p>' : ''}`;
+        <label class="er-chk${errs.agree ? ' er-bad' : ''}"><input type="checkbox" data-f="agree" ${F.agree ? 'checked' : ''}><span>Tôi xác nhận thông tin trên đầy đủ, chính xác và khớp với giấy tờ tùy thân. Thông tin này dùng để đăng ký thi và in trên chứng chỉ. Nếu giấy tờ không khớp, tôi có thể không được vào phòng thi và không được hoàn lệ phí.</span></label>
+        <label class="er-chk${errs.agree2 ? ' er-bad' : ''}"><input type="checkbox" data-f="agree2" ${F.agree2 ? 'checked' : ''}><span>Tôi đồng ý để The Tutors dùng thông tin này đăng ký thi giúp tôi với đơn vị tổ chức.</span></label>
+        ${errs.agree || errs.agree2 ? '<p class="er-err">Bạn đánh dấu cả hai ô xác nhận rồi lưu hồ sơ nhé.</p>' : ''}`;
     };
 
     const validate = () => {
       errs = {};
       if (step === 0 && !F.exam) errs.exam = 1;
-      if (step === 1 && (!F.center || !F.session)) errs.session = 'Chọn một ngày thi hoặc “Đợt tiếp theo” ở một đơn vị.';
+      if (step === 1 && (!F.center || !F.session)) errs.session = 'Bạn chọn một ngày thi hoặc “Đợt tiếp theo” ở một đơn vị nhé.';
       if (step === 2) {
         const need = ['fullName', 'dob', 'gender', 'nationality', 'phone', 'email', 'purpose'].concat(DOCS() ? ['idNo', 'idIssue', 'idPlace'] : [], F.exam === 'VSTEP' ? ['birthPlace'] : DOCS() ? ['idExpiry'] : []);
-        need.forEach((k) => { if (!String(I[k] || '').trim()) errs[k] = 'Cần điền mục này'; });
+        need.forEach((k) => { if (!String(I[k] || '').trim()) errs[k] = 'Bạn cần điền mục này'; });
         if (!F.test) errs.test = 'Chọn bài thi';
-        if (I.fullName && I.fullName.trim().split(/\s+/).length < 2) errs.fullName = 'Ghi đủ họ và tên';
+        if (I.fullName && I.fullName.trim().split(/\s+/).length < 2) errs.fullName = 'Bạn ghi đủ họ và tên nhé';
         if (I.idNo && I.idType !== 'Hộ chiếu' && !/^\d{12}$/.test(I.idNo)) errs.idNo = 'Số CCCD gồm 12 chữ số';
         if (I.idNo && I.idType === 'Hộ chiếu' && !/^[A-Z0-9]{6,12}$/i.test(I.idNo)) errs.idNo = 'Số hộ chiếu chưa đúng';
-        if (I.phone && !/^0\d{9}$/.test(I.phone.replace(/\s/g, ''))) errs.phone = 'Số điện thoại gồm 10 số, bắt đầu bằng 0';
+        if (I.phone && !/^0\d{9}$/.test(I.phone.replace(/\s/g, ''))) errs.phone = 'Số điện thoại cần đủ 10 số và bắt đầu bằng 0';
         if (I.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(I.email)) errs.email = 'Email chưa đúng';
         if (I.dob) { const age = (new Date(today()) - new Date(I.dob)) / (365.25 * 864e5); if (age < (F.exam === 'APTIS' ? 13 : 15) || age > 90) errs.dob = F.exam === 'APTIS' ? 'Aptis dành cho thí sinh từ 13 tuổi' : 'Ngày sinh chưa hợp lệ'; }
         const s = session(F.session);
@@ -265,13 +265,13 @@
       location.hash = A.url.examReg(r.id);
     };
     const BODY = [stepExam, stepCenter, stepInfo, stepDocs, stepReview];
-    const TIPS = ['Chọn kỳ thi bạn muốn đăng ký.', 'Chọn đơn vị tổ chức và ngày thi còn hạn nộp hồ sơ. Lịch có thể đổi, trung tâm sẽ xác nhận lại.', 'Điền đúng như trên giấy tờ tùy thân. Thông tin này in trên chứng chỉ.', () => F.exam === 'VSTEP' ? 'Đơn vị tổ chức VSTEP yêu cầu ảnh chân dung và ảnh 2 mặt CCCD.' : 'Aptis không bắt buộc ảnh, nhưng có ảnh CCCD giúp trung tâm đối chiếu nhanh hơn.', 'Kiểm tra lại, lưu hồ sơ rồi nhắn Zalo cho trung tâm.'];
+    const TIPS = ['Bạn muốn đăng ký kỳ thi nào?', 'Bạn chọn đơn vị tổ chức và ngày thi còn nhận hồ sơ. Lịch có thể thay đổi nên trung tâm sẽ xác nhận lại với bạn.', 'Bạn điền đúng như trên giấy tờ tùy thân nhé, vì thông tin này được in trên chứng chỉ.', () => F.exam === 'VSTEP' ? 'Đơn vị tổ chức VSTEP yêu cầu ảnh chân dung và ảnh 2 mặt CCCD.' : 'Aptis không bắt buộc ảnh, nhưng có ảnh CCCD giúp trung tâm đối chiếu nhanh hơn.', 'Bạn kiểm tra lại, lưu hồ sơ rồi nhắn Zalo cho trung tâm nhé.'];
     return {
       title: old ? 'Sửa hồ sơ đăng ký thi' : 'Đăng ký kỳ thi mới', edit: () => (step === 1 ? '#/lich-thi' : step === 2 ? '#/chu-giao-dien/reg-purposes' : '#/don-vi-thi'), crumb: [A.url.examRegs(), 'Đăng ký thi'],
       unmount: () => { if (F.exam && touched) draft(true); },
       html() {
         return `<section class="card pad stack er-wiz"><ol class="er-wsteps">${STEPS.map((t, i) => (i === 3 && !DOCS() ? '' : `<li class="${i < step ? 'done' : i === step ? 'cur' : ''}"><i>${i < step ? A.icon.check(12) : i + (i > 3 && !DOCS() ? 0 : 1)}</i><span>${t}</span></li>`)).join('')}</ol>
-          ${restored ? `<div class="er-restore"><span>${A.icon.check(14)} Đã mở lại hồ sơ bạn đang điền dở. Hồ sơ tự lưu nháp trên máy này, rời trang không mất.</span><button class="btn b-link" data-er-reset>${old ? 'Bỏ thay đổi' : 'Điền lại từ đầu'}</button></div>` : ''}
+          ${restored ? `<div class="er-restore"><span>${A.icon.check(14)} Đây là hồ sơ bạn đang điền dở. Hồ sơ được tự lưu trên máy này nên bạn rời trang cũng không mất.</span><button class="btn b-link" data-er-reset>${old ? 'Bỏ thay đổi' : 'Điền lại từ đầu'}</button></div>` : ''}
           <div><h2 style="font-size:20px">${STEPS[step]}${F.exam && step > 0 ? ` · ${F.exam}` : ''}</h2><p class="muted" style="font-size:14px">${typeof TIPS[step] === 'function' ? TIPS[step]() : TIPS[step]}</p></div>
           ${BODY[step]()}
           <div class="row er-nav">${step > (old ? 2 : 0) ? '<button class="btn b-o" data-nav="-1">Quay lại</button>' : '<span></span>'}${step === 0 && !F.exam ? '' : `<button class="btn b-r" data-nav="1">${step === 4 ? 'Lưu hồ sơ' : 'Tiếp tục'}</button>`}</div></section>`;
@@ -288,7 +288,7 @@
         if (b.dataset.nav) {
           const d = +b.dataset.nav;
           if (d < 0) { step--; if (step === 3 && !DOCS()) step--; errs = {}; scrollTo(0, 0); return true; }
-          if (!validate()) { A.toast('Kiểm tra lại các mục đánh dấu đỏ'); setTimeout(() => { const e = document.querySelector('.er-bad,.er-err'); if (!e) return; const y = e.getBoundingClientRect(); scrollBy({ top: y.top - 120 }); const i = e.querySelector('input,select'); if (i && i.type !== 'file') i.focus({ preventScroll: true }); }, 60); return true; }
+          if (!validate()) { A.toast('Bạn kiểm tra lại các mục đánh dấu đỏ nhé'); setTimeout(() => { const e = document.querySelector('.er-bad,.er-err'); if (!e) return; const y = e.getBoundingClientRect(); scrollBy({ top: y.top - 120 }); const i = e.querySelector('input,select'); if (i && i.type !== 'file') i.focus({ preventScroll: true }); }, 60); return true; }
           if (step === 4) return submit();
           step++; if (step === 3 && !DOCS()) step++; scrollTo(0, 0); return true;
         }
@@ -306,7 +306,10 @@
 })(window.App);
 /* Thẻ "Đăng ký thi" ở trang Hồ sơ */
 (function (A) {
+  /* Học viên chỉ học TOEIC thì không hiện Đăng ký thi VSTEP, APTIS (trừ khi đã có hồ sơ); chưa mua gì thì vẫn hiện */
+  A.examRegFor = () => { const own = (A.COURSES || []).filter((c) => c && c.owned).map((c) => c.exam); return A.rule('ownExamsOnly') === false || !own.length || own.some((e) => e !== 'TOEIC') || A.examRegs.all().length > 0; };
   A.examRegCard = () => {
+    if (!A.examRegFor()) return '';
     const L = A.examRegs.all().filter((r) => !['cert', 'cancelled'].includes(r.status)), st = {}; A.REG_STATUS.forEach((s) => { st[s.id] = s.name; });
     return `<section class="card pad row er-pcard"><div><h2 style="font-size:18px">Đăng ký thi VSTEP, APTIS</h2><p class="muted" style="font-size:14px">${L.length ? `${L.length} hồ sơ đang theo dõi · mới nhất: ${A.esc(st[L[L.length - 1].status])}` : A.esc(A.uiTx('erSub'))}</p></div><a class="btn b-r" href="#/dang-ky-thi">${L.length ? 'Xem hồ sơ' : 'Đăng ký thi'}</a></section>`;
   };

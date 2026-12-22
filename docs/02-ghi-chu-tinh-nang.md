@@ -3,6 +3,10 @@
 Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở đâu), **giới hạn hiện tại**.
 `S` là đối tượng tiến độ học trong `localStorage['itts-app-v1']` (xem `src/js/store.js`). Bảng đầy đủ các khóa lưu trữ ở [Mô tả vận hành › Cấu trúc dữ liệu](03-mo-ta-van-hanh.md#8-cấu-trúc-dữ-liệu-localstorage).
 
+## Viết lại câu chữ toàn app, web (22/12/2026)
+
+Anh: "đọc nhiều chỗ ghê thật sự". Đã viết lại chữ học viên, khách, popup, thông báo, tour, Sổ tay, mô tả trong trang quản trị; quy tắc và bảng câu cũ / câu mới ở `docs/12-cach-viet-cau-chu.md`. Bản nháp còn chữ mặc định cũ tự đổi (`src/js/data/chu-cu.js`), chữ đã tự sửa giữ nguyên. Số phút bài kiểm tra đầu vào lấy một chỗ: `GOAL.test.minutes` (5 phút cho 10 câu). Early bird: bỏ vế câu có giá trống không còn làm hỏng dấu phẩy của câu khác (`A.ebDrop`).
+
 ## Mục lục
 
 **Học viên**
@@ -1058,7 +1062,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Nguồn và bảng đối chiếu: [chinh-sach-khoa-hoc.md](chinh-sach-khoa-hoc.md).
 
 ### Sửa sau vòng audit toàn diện 17/12/2026
-- Nút Học tiếp (Trang chủ, thẻ Tiếp tục học): khi không còn buổi nào vừa mở vừa chưa xong (vd xong Buổi 1 nhưng chưa đạt để mở Buổi 2) thì về buổi đã mở xa nhất, không nhảy tới buổi cuối khóa (`nextSession`, `views/pages.js`).
+- Nút Học tiếp (Trang chủ, thẻ Tiếp tục học): tới buổi đầu tiên chưa học xong (`nextSession`, `views/pages.js`). Học xong một buổi (kể cả điểm dưới mốc) là buổi sau mở luôn, từ 22/12/2026; trước đó Trang chủ kẹt mãi ở buổi cũ.
 - Thẻ buổi ở trang khóa có thêm trạng thái "Đã học xong · x% đúng" (đã bấm Hoàn thành nhưng chưa đạt mức mở buổi sau), nút "Ôn lại"; bỏ viền màu `.sess.doing/.passed` theo docs/10.
 - Bấm buổi đang khóa ở khóa chưa mua / hết hạn (ngoài buổi học thử): đi thẳng trang mở khóa của buổi, không hiện câu "Bạn đã mua khóa nên vẫn mở được" (`A.sessionOpen`).
 - Hồ sơ: "Mục tiêu <kỳ thi của khóa đang học> <bậc>" thay cho "Mục tiêu VSTEP" viết cứng.
@@ -1202,3 +1206,11 @@ Anh yêu cầu rà toàn bộ xem chỗ nào còn theo cách cũ. Phần học c
 - Bấm bé ở góc dưới mở khung chat: trả lời về khóa, học phí, cách học, hạn gói của chính học viên, cách dùng app. Khách cũng dùng được. Có câu gợi ý theo trang, nút dẫn đúng chỗ, "Chưa đúng ý?" và Nhắn tư vấn viên (Zalo kèm câu vừa hỏi).
 - Không dùng AI, API: câu trả lời lấy từ Thư viện kiến thức trợ lý và dữ liệu đang chạy. Không chắc thì đưa câu để chọn hoặc chuyển người.
 - Admin › Trải nghiệm học viên › Thư viện kiến thức trợ lý: thử hỏi, thêm, sửa, tắt câu, nhập Excel, xử lý câu bé chưa trả lời được. Luật, file, dữ liệu: `docs/luong/tro-ly-be.md`.
+
+## Kiểm logic toàn app (22/12/2026)
+
+- **Tiến độ khóa** là số buổi học xong trên tổng số buổi, một hàm `A.courseProgress` (`views/pages.js`) cho Trang chủ, Khóa học, trang khóa, Tiến độ, Mentor. Trước đó Trang chủ và trang khóa tính theo % câu đúng nên ghi 16% cạnh "3/27 buổi" (11%).
+- **Lộ trình đến ngày thi** (`views/plan.js` `legs`) tính mọi chặng đã mua từ chặng đang học tới đầu ra đã chọn. Trước đó mục tiêu B2 mà chỉ đếm 24 buổi của chặng B1.
+- **Người chỉ học TOEIC**: Sổ câu sai mở đúng khóa TOEIC, không thấy mục Đăng ký thi VSTEP, APTIS (`A.examRegFor`; đã có hồ sơ thì vẫn thấy).
+- **Admin**: Tổng quan đếm buổi, câu của mọi khóa (trước chỉ VSTEP B1); trang từng khóa không còn ghi "0 buổi đã có nội dung" khi mở thẳng bằng link.
+- **Gộp main không còn làm rơi file**: `scripts/kiem-the-script.js` (build.sh gọi) thêm lại thẻ `<script>` bị rơi trong `admin.html`, dừng build khi `dev.html` thiếu.
