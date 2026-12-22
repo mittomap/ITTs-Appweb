@@ -41,7 +41,7 @@
   const KN = {}; KINDS.forEach((k) => { KN[k[0]] = k[1]; }); KN.type = 'Gõ đáp án';
   const kindOf = (pg) => (pg ? pg.kind : '');
   /* Menu "+ Thêm": nhóm theo giai đoạn của đặc tả, cuối cùng là trang học không chấm điểm */
-  const KGROUPS = [[1, 'Question template · Giai đoạn 1 (MVP)'], [2, 'Question template · Giai đoạn 2 (nâng cao)'], [0, 'Trang học (không theo đặc tả)']];
+  const KGROUPS = [[1, 'Question template · Giai đoạn 1 (MVP)'], [2, 'Question template · Giai đoạn 2 (nâng cao)'], [3, 'Question template · Thêm theo OLMS'], [0, 'Trang học (không theo đặc tả)']];
   const kindAdds = () => [].concat(...KGROUPS.map(([ph, h]) => [['', h]].concat(KINDS.filter((x) => x[3] === ph).map((x) => [x[0], x[1], x[2]]))));
   const SUBK = A.qt ? A.qt.SUB : ['mc'];
   const TPL = {
@@ -65,8 +65,11 @@
   };
   const SUBTPL = (k) => { const o = TPL[k](); delete o.instr; if (o.p === 'Hoàn thành câu' || o.p === 'Đúng hay sai?') o.p = ''; return o; };
   /* Video tương tác (TOEIC): form riêng ở src/admin/toeic.js */
-  const TV = A.tvStudio ? A.tvStudio({ esc, gv, sv, PA, I, J, fid: () => fid(), text: (...a) => text(...a), card: (...a) => card(...a), qtFields: (...a) => qtFields(...a), exF: (p) => exF(p), modal: (...a) => modal(...a), SUBK, KN, SUBTPL, snap: () => snap(), changed: (f) => changed(f), paint: () => paintAll(), fixPage: (g) => fixPage(g), toast: (t) => A.toast(t) }) : null;
+  const TV = A.tvStudio ? A.tvStudio({ esc, gv, sv, PA, I, J, fid: () => fid(), text: (...a) => text(...a), card: (...a) => card(...a), qtFields: (...a) => qtFields(...a), exF: (p) => exF(p), modal: (...a) => modal(...a), SUBK: A.qt ? A.qt.ASK : ['mc'], KN, SUBTPL, snap: () => snap(), changed: (f) => changed(f), paint: () => paintAll(), fixPage: (g) => fixPage(g), toast: (t) => A.toast(t) }) : null;
   if (TV) TPL.tvideo = TV.tpl;
+  /* Dạng thêm theo OLMS: form riêng ở src/admin/qt-them.js */
+  const QXS = A.qxStudio ? A.qxStudio({ esc, gv, sv, PA, I, J, text: (...a) => text(...a), num: (...a) => num(...a), sel: (...a) => sel(...a), list: (...a) => list(...a), grid: (...a) => grid(...a), addon: (...a) => addon(...a), audioF: (...a) => audioF(...a), ttsBar: (...a) => ttsBar(...a), exF: (p) => exF(p), snap: () => snap(), changed: (f) => changed(f) }) : null;
+  if (QXS) Object.assign(TPL, QXS.tpl);
   /* Khóa học bằng video (COURSES[].format = 'video', vd. TOEIC): khung buổi có phần Video và phần Bài luyện */
   const isVid = (c) => !!(TV && c && c.format === 'video');
   const PARTSV = [['video', 'Video', 'tvideo'], ['practice', 'Bài luyện', 'mc']];
@@ -152,6 +155,7 @@
     if (pg.kind === 'order' && Array.isArray(pg.dist)) { const ch = orderChunks(Object.assign({}, pg, { bank: (pg.bank || []).filter((x) => !pg.dist.includes(x)) })), all = ch.concat(pg.dist.filter(Boolean)); pg.bank = shuffled(all.length, all.join('|')).map((i) => all[i]); }
     if (pg.kind === 'passage') (pg.qs || []).forEach(fixPage);
     if (pg.kind === 'tvideo' && TV) TV.fix(pg);
+    if (QXS && A.qt.EXT[pg.kind]) QXS.fix(pg);
   }
   const uniq = (arr, pre) => { let n = 1 + Math.max(0, ...arr.map((x) => { const m = String(x.id || '').match(new RegExp('^' + pre + '-(\\d+)$')); return m ? +m[1] : 0; })); while (arr.some((x) => x.id === pre + '-' + n)) n++; return pre + '-' + n; };
 
@@ -396,6 +400,7 @@
   const exF = (p) => text(p.concat('ex'), 'Giải thích (explanation, hiện sau khi học viên trả lời)', { wide: true, area: true, rows: 2, ph: 'Vì sao đáp án này đúng.' });
   /* Trường riêng của từng Question template theo đặc tả (dùng cho cả câu con trong Bài đọc / nghe) */
   function qtFields(p, pg, k, sub) {
+    if (QXS && A.qt.EXT[k]) return QXS.form(p, pg, k, sub);
     const has = (f) => gv(p.concat(f)) !== undefined;
     const ask = text(p.concat('p'), sub ? 'Câu hỏi' : 'Đề bài (prompt)', { wide: true });
     const media = (sub ? '' : (has('audio') ? audioF(p, 'Đoạn nghe kèm đề (lời đọc)', p.concat(k === 'tf' ? 's' : 'p')) : '') + (has('img') ? text(p.concat('img'), 'Ảnh kèm đề (đường dẫn https://…)', { wide: true, drop: true }) : ''))
@@ -432,6 +437,7 @@
     }
     else if (['ms', 'tf', 'fill', 'dd', 'open', 'hot'].includes(k)) out.push(card('Câu hỏi', qtFields(p, pg, k)));
     if (k === 'tvideo' && TV) out.push(TV.form(p, pg));
+    if (QXS && A.qt.EXT[k]) out.push(card(esc(KN[k]), QXS.form(p, pg, k)));
     if (k === 'cat') out.push(card('Phân loại', text(p.concat('p'), 'Đề bài (prompt)', { wide: true }) + grid(p.concat('groups'), 'Các nhóm (bucket) và thẻ thuộc từng nhóm', [{ label: 'Tên nhóm', w: '200px' }, { label: 'Thẻ từ thuộc nhóm (cách nhau bằng |)', bar: true, ph: 'cat | table | book' }], { add: 'Thêm nhóm' }) + `<p class="st-hint wide">Học viên thấy mọi thẻ xáo trộn, bấm thẻ rồi bấm nhóm để xếp. Đúng khi mọi thẻ nằm đúng nhóm.</p>` + ex));
     if (k === 'ar') out.push(card('Đọc to', text(p.concat('p'), 'Đề bài (prompt)', { wide: true }) + text(p.concat('s'), 'Câu mẫu hiển thị', { wide: true, area: true, rows: 2 }) + (gv(p.concat('audio')) !== undefined ? audioF(p, 'Audio đọc mẫu (để trống = giọng máy đọc câu mẫu)', p.concat('s')) : ttsBar(p.concat('s')) + `<div class="st-addons wide">${addon(p, 'audio', 'Audio đọc mẫu riêng', '')}</div>`)
       + (gv(p.concat('ref')) !== undefined ? text(p.concat('ref'), 'Văn bản chuẩn để chấm (nếu khác câu mẫu)', { wide: true, drop: true }) : `<div class="st-addons wide">${addon(p, 'ref', 'Văn bản chuẩn để chấm riêng', '')}</div>`)
@@ -1009,7 +1015,7 @@
     if (t.tagName === 'SELECT' && typeof gv(p) === 'number') v = +v;
     if (Date.now() - lastIn > 1200) snap(); lastIn = Date.now();
     sv(p, v);
-    fixAround(p);
+    if (QXS) QXS.typing(true); fixAround(p); if (QXS) QXS.typing(false);
     if (t.tagName === 'TEXTAREA') { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
     changed(t.tagName === 'SELECT');
   }
@@ -1018,7 +1024,7 @@
     if (!t.closest || !t.closest('#st')) return;
     if (t.dataset.sans && t.type === 'radio') { snap(); sv(pj(t.dataset.sans), +t.value); return changed(true); }
     /* Rời ô câu có chỗ trống / đoạn chạm chọn từ / ô gây nhiễu: vẽ lại bảng đáp án và phần xem trước */
-    if (t.dataset.sp && t.tagName !== 'SELECT') { const pth = pj(t.dataset.sp), last = pth[pth.length - 1], par = gv(pth.slice(0, -1)); if ((last === 's' && par && ['fill', 'dd', 'hot'].includes(par.kind)) || pth[pth.length - 2] === 'dist') return changed(true); }
+    if (t.dataset.sp && t.tagName !== 'SELECT') { const pth = pj(t.dataset.sp), last = pth[pth.length - 1], par = gv(pth.slice(0, -1)); if ((last === 's' && par && ['fill', 'dd', 'hot'].includes(par.kind)) || pth[pth.length - 2] === 'dist') return changed(true); if (QXS && QXS.redraw(pth)) { fixAround(pth); return changed(true); } }
     if (t.dataset.sbool) { snap(); sv(pj(t.dataset.sbool), t.value === '1'); return changed(true); }
     if (t.dataset.smulti) { snap(); const ap = pj(t.dataset.smulti), cur = (gv(ap) || []).filter((x) => x !== +t.value); if (t.checked) cur.push(+t.value); sv(ap, cur.sort((x, y) => x - y)); return changed(true); }
     if (t.dataset.subkind) {
@@ -1096,10 +1102,10 @@
     if (a === 'setv') { snap(); sv(p, pj(d.val)); return changed(true); }
     if (a === 'unset') { snap(); const par = gv(p.slice(0, -1)); delete par[p[p.length - 1]]; return changed(true); }
     if (a === 'addrow') { snap(); const arr = gv(p); arr.push(pj(d.blank)); fixAround(p); changed(true); const ins = document.querySelectorAll(`[data-dnd='${CSS.escape(J(p))}'] .st-in`); return; }
-    if (a === 'rm') { snap(); gv(p).splice(i, 1); fixAround(p); return changed(true); }
+    if (a === 'rm') { snap(); gv(p).splice(i, 1); if (QXS) QXS.moved(p, i, -1); fixAround(p); return changed(true); }
     if (a === 'rmopt') { snap(); const arr = gv(p), ap = pj(d.ap), cur = gv(ap); arr.splice(i, 1); if (TV) TV.opts(p, i); if (cur === i) sv(ap, 0); else if (cur > i) sv(ap, cur - 1); return changed(true); }
-    if (a === 'addcol') { snap(); const pg = gv(p); pg.head.push(''); pg.rows.forEach((r) => r.push('')); return changed(true); }
-    if (a === 'delcol') { snap(); const pg = gv(p); pg.head.splice(i, 1); pg.rows.forEach((r) => r.splice(i, 1)); return changed(true); }
+    if (a === 'addcol') { snap(); const pg = gv(p); { const w = Math.max(pg.head.length, ...pg.rows.map((r) => r.length)) + 1; while (pg.head.length < w) pg.head.push(''); pg.rows.forEach((r) => { while (r.length < w) r.push(''); }); } return changed(true); }
+    if (a === 'delcol') { snap(); const pg = gv(p); pg.head.splice(i, 1); pg.rows.forEach((r) => r.splice(i, 1)); fixAround(p); return changed(true); }
     if (a === 'pastelines' || a === 'pastegrid') {
       const cols = d.cols ? pj(d.cols) : null;
       modal(a === 'pastegrid' ? 'Dán nhiều dòng' : 'Dán nhiều dòng', `<p class="st-hint">${cols ? 'Mỗi dòng một mục. Các cột cách nhau bằng phím Tab (dán thẳng từ Excel/Google Sheet) hoặc dấu |. Ví dụ: <code>get up | thức dậy | I get up at 6.</code>' : 'Mỗi dòng một mục.'}</p><textarea id="st-pastex" class="st-in st-ta mono" rows="12"></textarea>`, 'Thêm vào').then((res) => {
@@ -1203,7 +1209,7 @@
     if (!it || it.parentElement.closest('[data-dnd]') !== dg.box) return; e.preventDefault();
     const to = +it.dataset.di; if (to === dg.from) return;
     const p = pj(dg.path), arr = gv(p); snap();
-    const [x] = arr.splice(dg.from, 1); arr.splice(to, 0, x); if (TV) TV.opts(p, dg.from, to);
+    const [x] = arr.splice(dg.from, 1); arr.splice(to, 0, x); if (TV) TV.opts(p, dg.from, to); if (QXS) QXS.moved(p, dg.from, to);
     /* Đáp án đúng đi theo phương án khi kéo đổi thứ tự */
     const ans = dg.box.dataset.sans; if (ans) { const ap = pj(ans), cur = gv(ap); if (cur === dg.from) sv(ap, to); else if (dg.from < cur && to >= cur) sv(ap, cur - 1); else if (dg.from > cur && to <= cur) sv(ap, cur + 1); }
     fixAround(p);
