@@ -3969,3 +3969,4 @@ button.afi-prog{cursor:pointer}
 .g-mos .acts{margin-top:10px}
 .gf-hpd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:12px;font-size:14px}.gf-hpd .sh-seg{flex-wrap:wrap}
 .gf-test>.btn.b-r{justify-self:start}
+.gf-legs li small{font-size:13px}.gf-legs li span svg{display:block}
