@@ -26,7 +26,7 @@ Kiểm: smoke-test <all passed>, <script khác>; ảnh TRƯỚC/SAU máy tính +
 
 | Bước | Kiểm bằng |
 |---|---|
-| Kéo `main` ngay trước khi đẩy: `git fetch origin main && git merge origin/main` (nhiều thread song song). Xung đột ở file sinh ra: lấy bản nào cũng được rồi build lại | `git log origin/main..HEAD` chỉ còn commit của mình + commit gộp |
+| Kéo `main` ngay trước khi đẩy: `git fetch origin main && git merge origin/main` (nhiều thread song song). Xung đột ở file sinh ra: lấy bản nào cũng được rồi build lại; `dev.html`, `admin.html` thì giữ đủ dòng `<script>` của cả hai bên (`scripts/kiem-the-script.js` chặn khi rơi file) | `git log origin/main..HEAD` chỉ còn commit của mình + commit gộp |
 | `./scripts/build.sh` (tự `git add` `dist/` + trang HTML) | `git status` không còn `dist/` chưa thêm |
 | `python3 -m http.server 8765 & node scripts/smoke-test.js` | in `all passed`. Đụng URL thì thêm `node scripts/url-test.js` |
 | Đẩy `main` và `claude/project-thread-hwxu91` (GitHub Pages) | `git ls-remote origin main claude/project-thread-hwxu91` cùng mã commit |

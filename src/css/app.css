@@ -2269,7 +2269,6 @@ html.itts-pv #adm-fab{display:none!important}
 .qt-pass .eq .qt-line,.qt-pass .eq .qt-hot{font-size:16px}
 @media (max-width:640px){.qt-cat{grid-template-columns:1fr}.opts.qt-tf{grid-template-columns:1fr 1fr}.qt-line{font-size:16px}}
 .qt-pass .passage{max-height:calc(62vh * var(--vf, 1))}
-@media (min-width:901px){.qt-pass .rl-col-p{position:sticky;top:84px;align-self:start}}
 
 /* ===== Phong cách bé áp cho toàn trang =====
    --ac (nền nút chính, chữ trắng trên nền này), --acD (bóng nút), --acT (nền nhạt mục đang chọn), --acI (chữ trên nền nhạt).
@@ -3697,7 +3696,7 @@ body:has(.g-top) .afi-vt::before,body:has(.g-top) .afi-vt::after{background:var(
 .afi-ct{text-align:center}
 /* Dòng "bản demo, bấm là điền" dùng chung mọi form (A.demoFill) */
 .demo-fill{flex-wrap:wrap;align-items:center}
-.demo-b{min-height:36px;padding:6px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.demo-b{min-height:34px;min-height:36px;padding:6px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;white-space:nowrap}
 @media (hover:hover){.demo-b:hover{background:var(--soft)}}
 /* ---------- Khung một việc (view trả bare: true): màn nhập mã, voucher, trang trưởng nhóm (22/12/2026, anh: "chỉ cần hiện đúng cái form thôi") ----------
    Thanh trên chỉ có logo (.b-top), không menu, không thanh dưới, không bé. Màn chỉ có form (.one-card): một thẻ giữa màn hình, logo nằm trong thẻ. */
@@ -4284,3 +4283,30 @@ a.ws-chip{text-decoration:none}
 .mq-off>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink2);padding:6px 0}.mq-off[open]>summary{margin-bottom:10px}
 .pf-sec>summary{list-style:none}.pf-sec>summary::-webkit-details-marker{display:none}.pf-sec>summary>svg:last-child{transition:transform .15s}.pf-sec[open]>summary>svg:last-child{transform:rotate(90deg)}.pf-body{padding:14px 4px 10px}
 .gx-fhero,.gx-thero{padding-top:clamp(18px,2.4vw,32px)}
+
+/* Màn hai cột (docs/10 mục 42, anh 22/12/2026: "bên trái lệch bên phải"): cột đề bài dính theo khi cuộn, cao tối đa một màn, bài dài thì cuộn riêng bên trong; thanh số câu dính trên cột câu hỏi.
+   .card.quiz để overflow:clip vì overflow:hidden làm mất sticky. --rl-top = chiều cao thanh đầu bài (rl.js topVar) */
+.card.quiz:has(.has-side,.rl-tabs){overflow:clip}
+@media (min-width:1100px){
+  .q-body.has-side>:nth-child(1 of :not(.rl-tabs)){position:sticky;top:calc(var(--rl-top,65px) + 12px);align-self:start;min-width:0;max-height:calc(100vh * var(--vf, 1) - var(--rl-top,65px) - 28px);display:flex;flex-direction:column;gap:10px;overflow-y:auto;scrollbar-width:thin}
+  .q-body.has-side>:nth-child(1 of :not(.rl-tabs))>*{flex:none}
+  .q-body.has-side>:nth-child(1 of :not(.rl-tabs)):has(.passage){overflow:visible}
+  .q-body.has-side>:nth-child(1 of :not(.rl-tabs))>.passage{flex:0 1 auto;min-height:0;max-height:none}
+  .q-body.has-side .rl-navw{position:sticky;top:var(--rl-top,65px);z-index:4;background:var(--card);padding:12px 0 8px;margin-top:-12px}
+}
+@media (min-width:901px){.exam .sticky{max-height:calc(100vh * var(--vf, 1) - 100px);overflow-y:auto;scrollbar-width:thin}.exam .sticky:has(.passage){overflow:visible}}
+/* 901 đến 1099px: buổi học còn một cột, dùng hai thẻ Bài đọc / Câu hỏi như điện thoại */
+@media (max-width:1099px){.qt-pass>.rl-tabs{display:flex;flex-wrap:nowrap;position:sticky;top:var(--rl-top,62px);z-index:5;background:var(--card);padding:8px 0}.qt-pass>.rl-tabs button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .qt-pass[data-rlt=p]>.rl-col-q,.qt-pass[data-rlt=q]>.rl-col-p{display:none}.qt-pass:has(>.rl-tabs) .passage{max-height:none}}
+/* Bé nổi ở góc có lề riêng, không đè lên thẻ câu hỏi */
+@media (min-width:1024px){.tutor-fab.in-lesson{right:10px}.l-main{padding-right:72px}}
+
+/* Rà UX lượt hai (22/12/2026) */
+@media (max-width:760px){.clk-acts{position:sticky;bottom:0;z-index:2;width:100%;background:var(--card);margin:0 -4px;padding:10px 4px calc(10px + env(safe-area-inset-bottom))}.clk-acts .btn{flex:1}
+  .topbar.has-crumb .chip-streak,.topbar.has-crumb .chip-xp{display:none}}
+.ws-ctx-b{max-height:44vh;overflow:auto}
+@media (min-width:901px){.mock>.mk-read,.exam.rl-exam{padding-bottom:0}.mk-read .rl-col-q,.rl-exam .rl-col-q{padding-bottom:24px}.mk-read .sticky,.rl-exam .sticky{max-height:calc(100vh * var(--vf, 1) - 184px)}} /* cuối trang cột bài đọc không trượt dưới thanh đầu */
+/* Chỉ có thanh nghe, không có bài đọc: một cột, thanh nghe dính trên đầu (hai cột thì nửa màn trống) */
+@media (min-width:1100px){.q-body.has-side:has(>.au-top:first-child){grid-template-columns:minmax(0,1fr)}.q-body.has-side>.au-top:first-child{z-index:5}.q-body.has-side>.au-top:first-child~.rl-col-q .rl-navw{position:static;margin-top:0}}
+@media (max-width:640px){.rl-acts .rp-btn.sm{min-width:36px;height:36px;justify-content:center}.eq-h .rl-acts{gap:0;flex-wrap:nowrap}.eq-h .rl-acts>*{padding-inline:7px;font-size:12.5px;white-space:nowrap}.eq-h .rl-acts .rp-btn{margin-left:auto}}
+@media (max-width:860px){.exam-bar .mk-steps{width:auto;flex:1 1 calc(100% - 64px)}.exam-bar .rp-btn.bar{order:4}}

@@ -5,12 +5,12 @@ const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/';
 const NEW = ['#/', '#/lo-trinh', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b2', '#/khoa-hoc/vstep-b1/buoi-1', '#/khoa-hoc/vstep-b1/buoi-1/phan-1',
   '#/luyen-tap', '#/luyen-tap/doc/de-1', '#/luyen-tap/nghe/de-4/khong-bam-gio', '#/luyen-tap/viet/de-1', '#/luyen-tap/noi/de-1', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/suy-luan',
-  '#/thi-thu', '#/thi-thu/de-1', '#/thi-thu/de-5', '#/module', '#/module/tu-vung', '#/module/tu-vung/so-tay', '#/module/tu-vung/food', '#/module/luyen-go', '#/module/nghe-chep',
+  '#/thi-thu', '#/thi-thu/de-1', '#/thi-thu/de-5', '#/module', '#/module/tu-vung', '#/module/tu-vung/so-tay', '#/module/tu-vung/job', '#/module/luyen-go', '#/module/nghe-chep',
   '#/module/nhin-tranh', '#/module/nhin-tranh/animals', '#/module/shadowing', '#/module/cau-mau', '#/tien-do', '#/ho-so', '#/ho-so/ban-dong-hanh', '#/dang-ky-thi', '#/dang-ky-thi/moi'];
 const OLD = { '#/plan': '#/lo-trinh', '#/courses': '#/khoa-hoc', '#/course/vstep-b1': '#/khoa-hoc/vstep-b1', '#/learn/v2': '#/khoa-hoc/vstep-b1/buoi-2/phan-1',
   '#/practice': '#/luyen-tap', '#/exam/reading-4': '#/luyen-tap/doc/de-4', '#/exam/listening-1/luyen': '#/luyen-tap/nghe/de-1/khong-bam-gio', '#/drill/daily': '#/luyen-tap/luyen-nhanh',
   '#/drill/conv': '#/luyen-tap/dang-cau/hoi-thoai', '#/mock': '#/thi-thu', '#/mock/mock-2': '#/thi-thu/de-2', '#/more': '#/module', '#/vocab': '#/module/tu-vung', '#/vocab/mine': '#/module/tu-vung/so-tay',
-  '#/vocab/t/food': '#/module/tu-vung/food', '#/write': '#/module/luyen-go', '#/write/dict': '#/module/nghe-chep', '#/pic': '#/module/nhin-tranh', '#/shadow': '#/module/shadowing', '#/phrases': '#/module/cau-mau',
+  '#/vocab/t/job': '#/module/tu-vung/job', '#/write': '#/module/luyen-go', '#/write/dict': '#/module/nghe-chep', '#/pic': '#/module/nhin-tranh', '#/shadow': '#/module/shadowing', '#/phrases': '#/module/cau-mau',
   '#/progress': '#/tien-do', '#/profile': '#/ho-so', '#/profile/buddy': '#/ho-so/ban-dong-hanh', '#/exam-reg': '#/dang-ky-thi', '#/exam-reg/new': '#/dang-ky-thi/moi', '#/ho-so/dang-ky-thi': '#/dang-ky-thi', '#/ho-so/dang-ky-thi/moi': '#/dang-ky-thi/moi' };
 const ADMIN = { '#/tong-quan': 'Tổng quan', '#/khoa-hoc': 'Khóa học', '#/module': 'Module', '#/su-co-mentor': 'Sự cố Mentor báo', '#/tour-mentor': '', '#/thong-tin-ky-thi': 'Thông tin kỳ thi',
   '#/thong-tin-ky-thi/vstep-format': '', '#/ho-so-thi': 'Hồ sơ đăng ký thi', '#/lich-thi': 'Lịch thi', '#/xuat-ban': 'Xuất bản', '#/lich-su': 'Lịch sử' };

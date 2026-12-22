@@ -23,7 +23,7 @@
   A.views.shadow = (sid) => {
     const si = sid ? A.SHADOW.findIndex((x) => x.id === sid) : -1, S = A.SHADOW[si];
     if (sid && !S) return A.views.notFound();
-    if (S && A.modLocked('shadow', si)) { setTimeout(() => A.showModule('shadow'), 50); return A.views.shadow(); }
+    if (S && A.modLocked('shadow', si)) { A.lockedLink('shadow'); return A.views.shadow(); }
     let sDiff = 'all', qi = 0, hide = false, rec = null, chunks = [], myURL = null, myAudio = null, rate = [], phase = 'idle', root;
     const stopAll = () => { A.tts.stop(); if (myAudio) { myAudio.pause(); myAudio = null; } if (rec && rec.state === 'recording') rec.stop(); };
     const say = (t, cb) => { const ok = A.tts.play(t, cb); if (!ok) A.toast('Trình duyệt chưa hỗ trợ đọc to.'); return ok; };
@@ -160,7 +160,7 @@
   A.views.phrases = (gid) => {
     const gi = gid ? A.PHRASES.findIndex((x) => x.id === gid) : -1, G = A.PHRASES[gi];
     if (gid && !G) return A.views.notFound();
-    if (G && A.modLocked('phrase', gi)) { setTimeout(() => A.showModule('phrase'), 50); return A.views.phrases(); }
+    if (G && A.modLocked('phrase', gi)) { A.lockedLink('phrase'); return A.views.phrases(); }
     let mode = 'learn', ex = null, root;
     const newEx = () => { const Q = shuffle(G.p).slice(0, 4).map((p) => { const c = chunkify(p[0]); return { p, c, pool: shuffle(c.map((x, i) => i)), built: [], state: null }; }); return { Q, i: 0, right: 0 }; };
     function list() {
