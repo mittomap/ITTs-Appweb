@@ -4764,3 +4764,10 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 @media (min-width:901px){.card.quiz .rl-navw button.mk-q{min-width:32px;height:32px;font-size:14px}}
 .sc-khoa:disabled{white-space:normal;text-align:left;font-size:13.5px;line-height:1.3}
 @media (max-width:640px){.l-ttl small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lesson .audio .sc-khoa{flex:1 1 0;min-width:0;padding-inline:10px}.lesson .audio{flex-wrap:nowrap}.lesson .audio:has(.seek,[data-seek]){flex-wrap:wrap}}
+
+/* Bài học, vòng chấm 9: nút chính của hộp câu trống nền đậm; điện thoại: lời bé lần đầu chỉ còn nút đóng nhỏ, thanh kết quả còn hai hàng */
+.dlg-dam .dlg-acts .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}
+.card.quiz .rl-leg{font-size:13px}
+@media (max-width:640px){.dlg-dam .dlg-acts{flex-direction:column-reverse}.dlg-dam .dlg-acts .btn{flex:none;width:100%}
+  .lesson .hint-say{position:relative}.lesson .hint-say p{padding-right:44px}.lesson .hint-say .btn{position:absolute;top:0;right:0;width:44px;min-width:44px;padding:0;border:0;background:none;box-shadow:none;font-size:0}.lesson .hint-say .btn::before{content:"\00d7";font-size:22px;font-weight:500;color:var(--ink2)}
+  .card.quiz>.fb-bar.some:has(.fb-see) .m p{display:none}.card.quiz>.fb-bar:has(.fb-see):not(.mini)>.btn{flex:1 1 auto;padding-inline:8px;font-size:14.5px;white-space:nowrap}.card.quiz>.fb-bar:has(.fb-see)>.btn svg{display:none}}

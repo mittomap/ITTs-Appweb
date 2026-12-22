@@ -36,10 +36,19 @@
   }).join('');
   /* Đề dài gộp cả lệnh, khung từ, ví dụ, gợi ý trong một đoạn: tiêu đề chỉ giữ câu lệnh, mỗi phần còn lại một dòng chữ thường, khung từ thành hàng nhãn. Trả về [câu lệnh, HTML phần còn lại] */
   const DE = /\s+(?=(?:Dùng từ trong khung|Từ trong khung|Từ cho sẵn|Hộp từ|Từ mới|Ví dụ mẫu|Ví dụ|Mẫu|Gợi ý|Mẹo|Lưu ý)(?: \([^)]*\))?\s*:)/;
+  /* Câu lệnh dài dồn một khối: câu "làm gì" (Đọc, Nghe, Chọn, Điền…) đứng riêng làm tiêu đề, thời gian và lời dặn xuống dưới bằng chữ thường */
+  const LENH = /^(Chọn|Điền|Viết|Nghe|Đọc|Nối|Sắp xếp|Xếp|Hoàn thành|Trả lời|Nói|Chỉ đọc|Kéo|Ghép|Sửa|Dùng|Tìm|Đặt|Nhìn)(?=\s(?!để kiểm tra))/;
+  const tachLenh = (t) => {
+    if (t.length <= 110) return [t, ''];
+    const C = t.split(/(?<=[.?!…])\s+(?=[\p{Lu}“"🕘⏱])/u), i = C.findIndex((x) => LENH.test(x)); if (C.length < 2 || i < 0) return [t, ''];
+    let j = i + 1, n = C[i].length; while (j < C.length && LENH.test(C[j]) && n + C[j].length < 110) n += C[j++].length;
+    return [C.slice(i, j).join(' '), C.slice(0, i).concat(C.slice(j)).join(' ')];
+  };
   A.deBai = (t) => {
     const dv = /^(Ví dụ(?: mẫu)?: .+?(?:→|->|=) [^·]+?) · (.{8,})$/s.exec(String(t || '')); if (dv) t = dv[2].trim() + ' ' + dv[1].trim(); /* ví dụ đứng trước câu lệnh */
-    const L = String(t || '').split(DE); if (L.length < 2 || L[0].length < 8) return [String(t || ''), ''];
-    return [L[0].trim(), `<div class="q-ghi">${L.slice(1).map((x) => { const i = x.indexOf(':'), n = x.slice(0, i), v = x.slice(i + 1).trim(), tu = /khung|sẵn|Hộp/.test(n) ? v.replace(/\.$/, '').split(' · ') : [];
+    const L = String(t || '').split(DE); const don = L.length < 2 || L[0].length < 8, [de, them] = tachLenh((don ? String(t || '') : L[0]).trim()), dan = them ? `<p>${A.esc(them)}</p>` : '';
+    if (don) return [de, dan && `<div class="q-ghi">${dan}</div>`];
+    return [de, `<div class="q-ghi">${dan}${L.slice(1).map((x) => { const i = x.indexOf(':'), n = x.slice(0, i), v = x.slice(i + 1).trim(), tu = /khung|sẵn|Hộp/.test(n) ? v.replace(/\.$/, '').split(' · ') : [];
       return tu.length > 2 && tu.every((y) => y.length < 28) ? `<p><b>${A.esc(n)}:</b> ${tu.map((y) => `<span class="tag t-gray">${A.esc(y)}</span>`).join(' ')}</p>` : `<p><b>${A.esc(n)}:</b> ${A.esc(v)}</p>`; }).join('')}</div>`];
   };
   A.richWide = (paras) => (paras || []).some((p) => String(p || '').split('\n').some((l, i, L) => isRow(l) && cells(l).length > 3 && !lapCot([cells(L.find(isRow))])));

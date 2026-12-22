@@ -131,7 +131,7 @@
     function topbar() {
       const p = pctAll();
       return `<header class="l-top">
-        <div class="l"><a class="ib" href="#/khoa-hoc/${CID}" aria-label="Quay lại khóa ${esc(CNAME)}">${icon.back()}</a><h1>Buổi ${S.no} - ${esc(S.title)}</h1><button type="button" class="l-ttl" data-act="navtoggle" data-tour-at="lesson-nav" aria-expanded="${navOpen}"><span><small>Buổi ${S.no}${L.part === NP ? '' : ` · Phần ${L.part + 1}/${NP} · ${esc(part().name)}`}</small><b>${esc(L.part === NP ? 'Tự đánh giá' : part().title || part().name)}</b></span>${DOWN}</button></div>
+        <div class="l"><a class="ib" href="#/khoa-hoc/${CID}" aria-label="Quay lại khóa ${esc(CNAME)}">${icon.back()}</a><h1>Buổi ${S.no} - ${esc(S.title)}</h1><button type="button" class="l-ttl" data-act="navtoggle" data-tour-at="lesson-nav" aria-expanded="${navOpen}"><span><small>${L.part === NP ? 'Buổi ' + S.no : `Phần ${L.part + 1}/${NP} · ${esc(part().name)}`}</small><b>${esc(L.part === NP ? 'Tự đánh giá' : part().title || part().name)}</b></span>${DOWN}</button></div>
         <div class="row" style="gap:12px">${A.tourBtn ? A.tourBtn() : ''}<div class="row" style="gap:12px" data-tour-at="lesson-notes">${(() => { const h = A.notesHas(S); return h.vocab || h.grammar ? `<button class="btn btn-sm b-o l-notes" data-notes="${S.id}:${h.vocab ? 'vocab' : 'grammar'}" aria-haspopup="dialog" aria-label="Mở ${h.vocab && h.grammar ? 'sổ tay' : h.vocab ? 'sổ từ vựng' : 'sổ ngữ pháp'}">${h.vocab ? icon.cards(16) : icon.book(16)}<span>${h.vocab && h.grammar ? 'Sổ tay' : h.vocab ? 'Sổ từ vựng' : 'Sổ ngữ pháp'}</span></button>` : ''; })()}${(() => { const w = A.mistakes ? A.mistakes.count(S) : 0; return w ? `<button class="btn btn-sm b-o l-notes l-wrong" data-notes="${S.id}:wrong" aria-haspopup="dialog" aria-label="Mở sổ câu sai, còn ${w} câu">${icon.redo(16)}<span>Câu sai</span><i>${w}</i></button>` : ''; })()}</div><div class="ring" style="--p:${p}"><span>${p}%</span></div><span style="font-size:15px;font-weight:500;color:var(--mute)">${answered()}/${A.sessionStats(S).total} hoạt động đã làm</span></div>
       </header>`;
     }
@@ -237,7 +237,7 @@
     function hoiCham() {
       const q = page(), T = cauTrong(q), toi = () => { const b = root.querySelector(`[data-rlnav="${T[0]}"]`); if (b) b.click(); };
       if (T.length === q.qs.length || T.length === 0) return toi();
-      A.dialog({ title: esc(UT('lsTrongT', 'Còn {n} câu chưa làm').replace('{n}', T.length)), html: `<p class="muted">${esc(UT('lsTrongX', 'Bạn chưa làm câu {ds}. Câu để trống tính là sai.').replace('{ds}', T.map((i) => i + 1).join(', ')))}</p>`, ok: esc(UT('lsTrongNo', 'Làm nốt')), cancel: esc(UT('lsTrongOk', 'Chấm luôn')), cancelV: 'cham' }).then((v) => { if (v === 'cham') { check(true); ansKey = L.part + ':' + PS(L.part).qi; draw(); } else toi(); });
+      A.dialog({ title: esc(UT('lsTrongT', 'Còn {n} câu chưa làm').replace('{n}', T.length)), html: `<p class="muted">${esc(UT('lsTrongX', 'Bạn chưa làm câu {ds}. Câu để trống tính là sai.').replace('{ds}', T.map((i) => i + 1).join(', ')))}</p>`, ok: esc(UT('lsTrongNo', 'Làm nốt')), cancel: esc(UT('lsTrongOk', 'Chấm luôn')), cancelV: 'cham', cls: 'dlg-dam' }).then((v) => { if (v === 'cham') { check(true); ansKey = L.part + ':' + PS(L.part).qi; draw(); } else toi(); });
     }
     /* Vì sao chưa bấm được, hay còn thiếu gì: một dòng cạnh nút, nút chính luôn giữ một tên */
     function conThieu(q) {
