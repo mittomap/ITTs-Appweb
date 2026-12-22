@@ -28,7 +28,7 @@
           I('Học thử miễn phí', 'Mục Học thử trên menu: chọn kỳ thi rồi thử Buổi 1 từng chặng, đề luyện, thi thử và các module ngay trong thẻ. Mục Học phí xem các chặng và giá theo tháng.', 'css:.gf-more'),
           I('Đăng nhập', 'Nút trên cùng bên phải. Đã có tài khoản thì đăng nhập bằng số điện thoại và mật khẩu.', 'css:.chip-login'),
           I('Đăng nhập hoặc tạo tài khoản', 'Chuyển giữa hai thẻ để đăng nhập hoặc tạo tài khoản mới bằng họ tên, số điện thoại và mật khẩu.', '2|css:.lg-seg')
-        ], 'Đăng xuất ở trang Hồ sơ, thẻ Tài khoản đang đăng nhập.', '#/'),
+        ], 'Đăng xuất ở trang Hồ sơ, nút ngay trên thẻ đầu trang.', '#/'),
       P(H, 'Bắt đầu', 'chon-be', 'Chọn bé học cùng bạn',
         'Lần đầu mở app, bạn chọn một bé đồng hành. Bé nhắc bài, chúc mừng khi làm đúng, động viên khi sai, và đổi màu nhấn của cả app theo màu của bé.', [
           I('Ba bé, ba tính cách', 'Bé Cam nhây, hay đùa cho đỡ căng thẳng. Bé Đào ngọt ngào, khen từng tiến bộ nhỏ. Bé Dâu đanh đá, nói thẳng và nhắc liền khi bạn lười.', 'box:Bé Đào'),
@@ -263,7 +263,8 @@
 
       P(H, 'Hồ sơ và mua khóa', 'ho-so', 'Hồ sơ của bạn',
         'Tên, mục tiêu, danh hiệu, thời hạn các khóa và lịch sử mua.', [
-          I('Tên và mục tiêu', 'Mục tiêu và tổng XP.', 'css:.prof-head, .profile-head, h2'),
+          I('Tên và mục tiêu', 'Mục tiêu, tổng XP và tài khoản đang dùng.', 'css:.pf-head h2'),
+          I('Cập nhật thông tin, Đăng xuất', 'Cập nhật thông tin mở form tên, số điện thoại, email, mục tiêu, ngày thi ngay bên dưới. Đăng xuất nằm bên cạnh.', 'css:.pf-acts'),
           I('Danh hiệu', 'Danh hiệu đang đeo và số danh hiệu đã sưu tầm. Xem bộ sưu tập để đổi.', 'text:Xem bộ sưu tập'),
           I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày, bao nhiêu buổi.', 'text:Tài khoản của tôi'),
           I('Gia hạn', 'Gia hạn sớm để học liền mạch, hạn mới cộng nối tiếp hạn cũ.', 'text:Gia hạn')

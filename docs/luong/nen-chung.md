@@ -47,7 +47,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 
 | URL | Hàm | File |
 |---|---|---|
-| `#/` Trang chủ, `#/khoa-hoc`, `#/khoa-hoc/<mã>`, `#/tien-do`, `#/ho-so[/ban-dong-hanh]` | `home`, `courses`, `course`, `progress`, `profile` | `views/pages.js` |
+| `#/` Trang chủ, `#/khoa-hoc`, `#/khoa-hoc/<mã>`, `#/tien-do`, `#/ho-so[/ban-dong-hanh\|/thong-tin]` | `home`, `courses`, `course`, `progress`, `profile` | `views/pages.js` |
 | `#/ho-so/danh-hieu` | `titles` | `titles.js` |
 | `#/so-tay[/<trang>]` | `guidebook` | `guidebook.js` |
 | `#/dang-ky-thi[/moi\|/<mã>\|/<mã>/sua]` | `examReg*` | `views/examreg.js` |

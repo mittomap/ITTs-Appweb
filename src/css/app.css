@@ -3353,7 +3353,13 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .lg-wall h2{margin:0}
 .lg-wall .acts{justify-content:center}
 .lg-wall .lg-hint{align-self:stretch}
-.pf-acct{gap:12px}
+.pf-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.pf-head>div:nth-child(2){flex:1;min-width:0}
+.pf-head .pf-acct{font-size:13px;margin:0 0 4px;overflow-wrap:anywhere}
+.pf-acts{display:flex;align-items:center;gap:8px}
+.pf-acts .b-link{color:var(--ink2);height:40px;padding:0 10px}
+.pf-acts svg{flex:none}
+@media (max-width:759px){.pf-head{gap:14px}.pf-acts{flex:1 0 100%}.pf-acts .b-o{flex:1}}
 /* Trang chủ của khách */
 .g-q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 2px}
 .g-q b{font-size:15px}

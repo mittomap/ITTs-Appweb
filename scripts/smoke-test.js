@@ -45,6 +45,13 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
         scrollTo(0, document.documentElement.scrollHeight); await new Promise((z) => setTimeout(z, 150)); under('cuộn hết trang, ');
         scrollTo(0, 0); return out; }, /^#\/(luyen-tap|thi-thu)\/.|^#\/khoa-hoc\/[\w-]+\/(buoi-|so-cau-sai)/.test(r));
       check(!cover.length, `${vp.width}px ${r}: nút nổi không che nút quay lại, nút, đáp án${cover.length ? ': ' + cover.join(' | ') : ''}`); }
+    /* Hồ sơ: Cập nhật thông tin + Đăng xuất ở thẻ đầu trang (anh 22/12/2026); gõ xong bấm thẳng nút khác vẫn ăn ngay một lần */
+    await p.goto(BASE + '#/ho-so'); await p.waitForSelector('.pf-head');
+    check(await p.evaluate(() => document.querySelectorAll('[data-logout]').length === 1 && !!document.querySelector('.pf-head [data-logout]') && document.querySelector('.pf-acts').getBoundingClientRect().bottom < innerHeight), `${vp.width}px Hồ sơ: nút Cập nhật thông tin, Đăng xuất nằm ở thẻ đầu trang`);
+    { const old = await p.evaluate(() => App.store.get().profile.name);
+      await p.click('[data-act="pfedit"]'); await p.fill('#f-name', 'Lan Thử'); await p.click('.pf-head [data-logout]'); await p.waitForTimeout(200);
+      check(await p.evaluate(() => !!document.querySelector('.dlg') && document.querySelector('.pf-head h2').textContent === 'Lan Thử'), `${vp.width}px Hồ sơ: gõ tên rồi bấm Đăng xuất: tên đã lưu, hộp hỏi lại hiện ngay`);
+      await p.keyboard.press('Escape'); await p.evaluate((n) => { App.setProfile('name', n); }, old); await p.click('[data-act="pfedit"]'); check(!(await p.$('#f-name')), `${vp.width}px Hồ sơ: bấm Xong thì form đóng`); }
     /* Early bird: ô giá để trống = giữ giá thường, không phải 0đ (lỗi 16/12: ô số trong admin không xóa trống được, giá mặc định 0 thành tặng miễn phí) */
     if (vp.width > 1000) {
       const eb = await p.evaluate(() => { const A = window.App, E0 = A.EARLY, P0 = A.priceAt, st = new Date(Date.now() + 7 * 36e5 - 36e5).toISOString().slice(0, 16).replace('T', ' '), P = A.coursePlans()[0], out = [];
