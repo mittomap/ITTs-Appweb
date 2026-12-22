@@ -13,7 +13,7 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const root = path.join(__dirname, '../..');
 const H = (x) => crypto.createHash('sha1').update(typeof x === 'string' ? x : JSON.stringify(x)).digest('hex').slice(0, 12);
 /* bỏ mã bài, băm gốc, mã phần (đổi theo thứ tự) trước khi băm */
-const core = (p) => { const { _id: a, _raw: b, _hong: d, key: c, ...o } = p; return o; };
+const core = (p) => { const { _id: a, _raw: b, _hong: d, _cho: e, key: c, ...o } = p; return o; };
 const hash = (p) => H(core(p));
 const nx = (s) => String(s || '');
 /* Trang nhắc tới tranh, đoạn nghe mà không có: chưa làm được, chưa cho hiện */
@@ -25,6 +25,7 @@ function merge({ gen, repo, moc, fixed, err }) {
   const doi = [], giu = [], nho = {}, out = { repo: {}, P: null, moc: { ...moc, bai: { ...moc.bai }, buoi: { ...moc.buoi } } };
   const N = out.moc, name = (p) => '“' + [p.name, p.title].filter(Boolean).join(': ').replace(/\s+/g, ' ') + '”';
   const check = (p, where, im) => { /* bỏ trang thiếu tranh, thiếu tiếng, sai luật; trả về phần còn làm được */
+    if (p._cho) { if (!im) { const x = `${where} · ${name(p)}: chưa có file nghe trên OLMS`; giu.push(x); (nho[p._id] = nho[p._id] || []).push(x); } return { ...p, pages: [] }; }
     const pages = []; p.pages.forEach((g, i) => { const e = noPic(g, p.pages.slice(0, i)) ? ['thiếu tranh'] : noAudio(g, p.pages.slice(0, i)) ? ['thiếu file nghe'] : err(g); if (e.length && im) return; if (e.length) { const x = `${where} · ${name(p)}: hoạt động ${i + 1} ${e[0]}`; giu.push(x); (nho[p._id] = nho[p._id] || []).push(x); } else pages.push(g); });
     return { ...p, pages };
   };
@@ -129,6 +130,8 @@ function merge({ gen, repo, moc, fixed, err }) {
     out.P[i] = t; N.bai[id] = { raw: h, out: h }; doi.push(`Đề luyện: cập nhật “${t.title}”`);
   });
   Object.keys(out.repo).forEach((c) => { const L = out.repo[c]; let n = 0; L.forEach((s, i) => { if (!cuKy(s)) return; const d = dat(s, null, s.parts); if (cuKy(d) || d.self === s.self) return; L[i] = { ...s, focus: d.focus, self: d.self }; n++; }); if (n) doi.push(`${c}: đặt lại trọng tâm và bảng Tự đánh giá của ${n} buổi theo đúng tên bài`); });
+  /* tên buổi, trọng tâm, bảng Tự đánh giá sửa riêng */
+  require('./sua-cau-moi.js').BUOI.forEach(([k, x, y]) => { const [c, no] = k.split('/'), L = out.repo[c] || [], i = L.findIndex((s) => s.no === +no && s.src === 'olms'); if (i < 0) return; const s = L[i], o = { title: s.title, sub: s.sub, focus: s.focus, self: s.self }; if (typeof x === 'object' && x) { L[i] = { ...s, ...x }; return; } if (x === null) { if (!s.focus.some((f) => f[0] === y[0])) L[i] = { ...s, focus: s.focus.concat([y]) }; return; } const t = JSON.stringify(o); if (t.includes(x) && !t.includes(y)) L[i] = { ...s, ...JSON.parse(t.split(x).join(y)) }; });
   if (deMoi.length) cur.forEach((t) => { if (!gen.P.some((x) => x.id === t.id)) giu.push(`Đề luyện “${t.title}”: không còn trên OLMS, app vẫn giữ`); });
   return { ...out, doi, giu, nho, thieu, sua: doi.filter((x) => /: cập nhật /.test(x)).length };
 }
@@ -137,11 +140,12 @@ const CU = /(?:Vocabulary|Grammar|Ngữ pháp|Practice|VSTEP|APTIS|Nghe|Đọc) 
 function dat(s, g, parts) {
   const ten = (re) => [...new Set(parts.filter((p) => re.test(p.name)).map((p) => p.title))], thuong = (x) => x.replace(/^(?:VSTEP|APTIS)(?: [AB][12])? /, '').replace(/\s*·\s*◷.*$/, '');
   const T = String((g && g._ten) || '').split(/\s+[-–]\s+/), LAM = { Grammar: 'Ngữ pháp', Vocabulary: 'Từ vựng', Pronunciation: 'Phát âm', Listening: 'Nghe', Speaking: 'Nói', Writing: 'Viết', Production: 'Viết', Strategy: 'Chiến thuật', 'Exam practice': 'Làm bài thi', 'Mini Test': 'Làm bài thi', Task: 'Bài chính' };
+  const VN = /^(Từ vựng|Ngữ pháp|Nghe|Đọc|Nói|Viết|Phát âm) (?!và )(?=\S)/, kn = (p) => (p.name === 'Luyện tập' && (p.title.match(VN) || [])[1]) || '', bo = (p) => (kn(p) ? p.title.replace(VN, '').replace(/^./, (x) => x.toUpperCase()) : p.title); /* APTIS B1 ghi "Luyện tập: Ngữ pháp ..." */
   const nhieu = (p) => /,.*&/.test(p.name) && /Grammar|Vocabulary/.test(p.name), gop = parts.some(nhieu); /* bài gộp nhiều kỹ năng: tên bài không nói rõ điểm ngữ pháp, giữ trọng tâm cũ */
-  const L0 = parts.map((p, i) => [nhieu(p) ? 'Từ vựng, ngữ pháp' : LAM[p.name] || LAM[p.name.split(/,? /)[0]], LAM[p.name] === 'Làm bài thi' ? thuong(p.title) : p.title.replace(/^Chính: (.)/, (m, x) => x.toUpperCase()), i + 1, p]).filter((x) => x[0]);
+  const L0 = parts.map((p, i) => [nhieu(p) ? 'Từ vựng, ngữ pháp' : kn(p) || LAM[p.name] || LAM[p.name.split(/,? /)[0]], LAM[p.name] === 'Làm bài thi' ? thuong(p.title) : bo(p).replace(/^Chính: (.)/, (m, x) => x.toUpperCase()), i + 1, p]).filter((x) => x[0]);
   /* đề thi thử nhiều phần: gom theo kỹ năng cho gọn */
   const KN = /(?:^|· )(Nghe|Đọc|Viết|Nói)(?= )/, de = L0.filter((x) => x[0] === 'Làm bài thi' && KN.test(x[1])), L = de.length < 5 ? L0 : L0.filter((x) => !de.includes(x)).concat(['Nghe', 'Đọc', 'Viết', 'Nói'].map((k) => [k, de.filter((x) => x[1].match(KN)[1] === k).map((x) => x[2])]).filter((x) => x[1].length).map(([k, n]) => ['Làm bài thi', k, n.length > 1 ? `${n[0]}–${n[n.length - 1]}` : n[0]])), M = L.length > 6 ? L.filter((x) => x[0] !== 'Phát âm') : L;
-  const F = [['G', ten(/Grammar/)], ['V', ten(/Vocabulary/)], [((s.focus || []).find((x) => !/^[GV]$/.test(x[0])) || ['VSTEP'])[0], de.length < 5 ? ten(/^(?:Exam practice|Mini Test)/).map(thuong).concat(ten(/^Task$/).filter((x) => /^Chính: (?:Nói|Nghe|Đọc|Viết|Thư) Phần/.test(x)).map((x) => x.replace('Chính: ', ''))) : ['Đủ 4 kỹ năng: Nghe, Đọc, Viết, Nói']]].filter((x) => x[1].length).map(([k, v]) => [k, v.join('; ')]);
+  const them = (k) => parts.filter((p) => kn(p) === k).map(bo), F = [['G', ten(/Grammar/).concat(them('Ngữ pháp'))], ['V', ten(/Vocabulary/).concat(them('Từ vựng'))], [((s.focus || []).find((x) => !/^[GV]$/.test(x[0])) || ['VSTEP'])[0], de.length < 5 ? ten(/^(?:Exam practice|Mini Test)/).map(thuong).concat(ten(/^Task$/).filter((x) => /^Chính: (?:Nói|Nghe|Đọc|Viết|Thư) Phần/.test(x)).map((x) => x.replace('Chính: ', ''))) : ['Đủ 4 kỹ năng: Nghe, Đọc, Viết, Nói']]].filter((x) => x[1].length).map(([k, v]) => [k, v.join('; ')]);
   /* tối đa 7 dòng, bài thi và bài chính luôn có mặt; bài thi mà cả phần là tự nói, tự viết thì dặn nói lại, viết lại */
   const CHINH = /^(?:Làm bài thi|Bài chính)$/, con = Math.max(0, 7 - M.filter((x) => CHINH.test(x[0])).length); let dem7 = 0;
   const lam = (p, k) => !!p && p.pages.filter((g) => g.kind === k).length > p.pages.length / 2, M7 = M.filter((x) => CHINH.test(x[0]) || dem7++ < con).slice(0, 7);
@@ -151,7 +155,7 @@ function dat(s, g, parts) {
 /* r = dấu cấu trúc từng phần của buổi (tên, số trang, loại trang): phần nào đổi dấu thì app chỉ xóa tiến độ của phần đó, phần đổi chỗ thì tiến độ đi theo (src/js/demo.js) */
 const dau = (P) => P.map((p) => H([p.title, p.pages.map((g) => g.kind + (g.qs || []).length)]).slice(0, 5)).join('.');
 function build(s, parts) {
-  const P = parts.map(({ _id: a, _raw: b, _hong: h, ...p }) => p), { parts: x, self, ...o } = s;
+  const P = parts.map(({ _id: a, _raw: b, _hong: h, _cho: e, ...p }) => p), { parts: x, self, ...o } = s;
   return { ...o, mins: P.reduce((n, p) => n + p.mins, 0), src: 'olms', r: dau(P), parts: P, self };
 }
 module.exports = { dau, merge, hash, H };
