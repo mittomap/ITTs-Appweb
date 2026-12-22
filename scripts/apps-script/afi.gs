@@ -89,11 +89,11 @@ function afiOn(cids) { var E = afiExams(); return (cids || []).filter(function (
 function afiCids(g) { return g.pick || (g.actAt ? g.snap.cids : afiOn(g.snap.cids)); }
 function afiNoEx(cids) { return 'Đợt này không tặng ' + cids.map(afiExOf).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ') + '.'; }
 function afiProgPub(p) { return { id: p.id, name: p.name, pct: p.pct, cids: afiOn(p.cids).length ? afiOn(p.cids) : p.cids, pick: p.pick, months: p.months, codeDays: p.codeDays, from: p.from, to: p.to, note: p.note }; }
-function afiGrantOut(g, now) { return { id: g.id, c: g.c, l: g.l, p: g.p, n: g.n || '', ph: g.ph || '', nt: g.nt || '', sent: g.sent ? 1 : 0, at: g.at, st: afiSt(g, now), until: g.snap.until, actAt: g.actAt || 0, paidAt: g.paidAt || 0, offAt: g.offAt || 0, pct: g.snap.pct, months: g.snap.months, cids: afiCids(g).length ? afiCids(g) : g.snap.cids, one: g.snap.pick === 'one' && !g.pick && afiCids(g).length > 1, offBy: g.offAt ? (g.offBy === 'admin' ? 'admin' : 'lead') : '', ord: g.ord || '', devs: (g.devs || []).length, maxDevs: g.snap.devs }; }
+function afiGrantOut(g, now) { return { id: g.id, c: g.c, l: g.l, p: g.p, n: g.n || '', ph: g.ph || '', nt: g.nt || '', sent: g.sent ? 1 : 0, at: g.at, st: afiSt(g, now), until: g.snap.until, actAt: g.actAt || 0, paidAt: g.paidAt || 0, offAt: g.offAt || 0, pct: g.snap.pct, months: g.snap.months, cids: afiCids(g).length ? afiCids(g) : g.snap.cids, one: g.snap.pick === 'one' && !g.pick && afiCids(g).length > 1, held: g.held && !g.actAt ? 1 : 0, offBy: g.offAt ? (g.offBy === 'admin' ? 'admin' : 'lead') : '', ord: g.ord || '', devs: (g.devs || []).length, maxDevs: g.snap.devs }; }
 /* Điều người mở mã thấy: không trả họ tên, số điện thoại; mã đã dùng thì chỉ có 3 số cuối để biết là tài khoản nào */
 function afiMember(D, g, dev, now) {
   var l = afiGet(D.L, g.l) || {}, p = afiGet(D.P, g.p) || {}, on = afiCids(g), out = !on.length;
-  return { code: g.c, st: out && afiSt(g, now) === 'new' ? 'out' : afiSt(g, now), any: g.p === AFI_VH, club: l.club || '', prog: p.name || '', note: p.note || '', pct: g.snap.pct, cids: out ? g.snap.cids : on, pick: g.snap.pick, got: g.pick || null, months: g.snap.months, until: g.snap.until || 0,
+  return { code: g.c, st: out && afiSt(g, now) === 'new' ? 'out' : afiSt(g, now), any: g.p === AFI_VH, club: l.club || '', prog: p.name || '', note: p.note || '', pct: g.snap.pct, cids: out ? g.snap.cids : on, pick: g.snap.pick, got: g.pick || null, months: g.snap.months, until: g.snap.until || 0, held: g.held && !g.actAt ? 1 : 0,
     tail: (g.ph || '').slice(-3), mine: !!dev && (g.devs || []).indexOf(dev) >= 0, devs: (g.devs || []).length, maxDevs: g.snap.devs, start: g.snap.pct >= 100 ? g.actAt || 0 : g.paidAt || 0 };
 }
 
@@ -249,7 +249,7 @@ function afiAdmin(act, p, now) {
     if (!x.offAt) { x.offAt = now; x.offBy = 'admin'; afiSave(D, 'G', x); }
   } else if (act === 'resetdev') { /* thành viên đổi máy, xóa dữ liệu trình duyệt nên hết lượt máy: mở lại, hạn dùng khóa giữ nguyên */
     x = afiGet(D.G, p.id); if (!x) return afiErr('Không tìm thấy suất này.');
-    x.old = (x.old || []).concat(x.devs || []).slice(-20); x.devs = []; if (p.ph === '1') { x.ph = ''; x.n = ''; } /* gõ nhầm số lúc tạo tài khoản: gỡ ra để gắn số khác */ afiSave(D, 'G', x); /* máy cũ: check trả 'moved' để app đóng khóa ở đó */
+    x.old = (x.old || []).concat(x.devs || []).slice(-20); x.devs = []; if (p.ph === '1') { x.ph = ''; x.n = ''; x.held = 0; } /* gõ nhầm số lúc tạo tài khoản: gỡ ra để gắn số khác */ afiSave(D, 'G', x); /* máy cũ: check trả 'moved' để app đóng khóa ở đó */
   }
   return afiAdminView(D, now);
 }
@@ -306,7 +306,7 @@ function afiLeader(act, p, now) {
   }
   if (act === 'drop') {
     var g = afiGet(D.G, p.id); if (!g || g.l !== l.id) return afiErr('Không tìm thấy suất này.');
-    var s = afiSt(g, now); if (s !== 'new' && s !== 'exp') return afiErr('Suất đã kích hoạt thì chỉ quản trị thu hồi được.');
+    var s = afiSt(g, now); if (g.held && s === 'new') return afiErr('Mã này đã có người nhận nên chỉ quản trị thu hồi được.'); if (s !== 'new' && s !== 'exp') return afiErr('Suất đã kích hoạt thì chỉ quản trị thu hồi được.');
     g.offAt = now; g.offBy = l.id; afiSave(D, 'G', g);
   }
   return afiLeaderView(D, l, now);
@@ -332,7 +332,10 @@ function afiUse(act, p, now) {
     if (g.ph && ph !== g.ph) return afiErr('phone', { g: afiMember(D, g, dev, now) });
     if (g.devs.indexOf(dev) < 0) {
       if (g.devs.length >= g.snap.devs) return afiErr('devs', { g: afiMember(D, g, dev, now) });
-      if (!g.actAt) { var can = afiCids(g); if (p.cid && g.snap.pick === 'one' && can.indexOf(p.cid) < 0) return afiErr('cid', { g: afiMember(D, g, dev, now) }); if (g.snap.pick !== 'one' && can.length < g.snap.cids.length) g.pick = can; if (g.snap.pick === 'one' && !g.pick && can.length === 1) g.pick = can.slice(); }
+      if (!g.actAt) { var can = afiCids(g); if (p.cid && g.snap.pick === 'one' && can.indexOf(p.cid) < 0) return afiErr('cid', { g: afiMember(D, g, dev, now) }); 
+        /* Tạo tài khoản xong, chưa chọn khóa: giữ mã cho số này, chưa mở khóa nào, chưa tính là một máy */
+        if (!p.cid && g.snap.pick === 'one' && !g.pick && can.length > 1) { if (!g.held) { g.held = now; g.ph = ph; g.n = afiStr(p.name, 60); afiSave(D, 'G', g); } return { ok: true, g: afiMember(D, g, dev, now) }; }
+        if (g.snap.pick !== 'one' && can.length < g.snap.cids.length) g.pick = can; if (g.snap.pick === 'one' && !g.pick && can.length === 1) g.pick = can.slice(); }
       if (g.snap.pick === 'one' && !g.pick) { if (afiCids(g).indexOf(p.cid) < 0) return afiErr('cid', { g: afiMember(D, g, dev, now) }); g.pick = [p.cid]; }
       if (!g.ph) g.ph = ph; if (!g.n) g.n = afiStr(p.name, 60);
       g.devs.push(dev); g.old = (g.old || []).filter(function (o) { return o !== dev; }); if (!g.actAt) g.actAt = now; afiSave(D, 'G', g);

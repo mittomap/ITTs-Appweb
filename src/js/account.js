@@ -304,6 +304,7 @@
   /* Nhắc sắp hết hạn / đã hết hạn */
   A.expiryNote = () => {
     const a = A.account(), mods = Object.keys(store.get().modules || {}).filter((k) => store.get().modules[k]).length;
+    if (!a.items.length && A.afiPickNote && A.afiPickNote()) return A.afiPickNote();
     if (!a.items.length) return `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${icon.book(20)}</span><p>${UT('expNone', 'Bạn chưa mua khóa nào.')}</p><a class="btn btn-sm b-r" href="${A.url.goal ? A.url.goal(A.startExam()) : '#/khoa-hoc'}">${UT('heroPickBtn', 'Chọn lộ trình')}</a></div>`;
     if (!a.active.length) return `<div class="exp-note bad"><span class="exp-ic" aria-hidden="true">${icon.lock(20)}</span><p>Tất cả khóa học của bạn đã hết hạn.${mods ? ' Các module đã mua đang tạm khóa. Bạn gia hạn một khóa bất kỳ là dùng lại được, không cần mua lại module.' : ''}</p><button class="btn btn-sm b-r" data-renew="${a.items[a.items.length - 1].cid}">Gia hạn</button></div>`;
     return A.units().filter((u) => !u.wait && u.left > 0 && u.left <= 14).map((c) => `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p><b>${esc(c.short)}</b> còn <b>${c.left} ngày</b> (hết hạn ${A.fmtDate(c.end)}). ${mods && !a.active.some((x) => !c.cids.includes(x.cid)) ? ' Đây là khóa cuối cùng còn hạn, nên khi khóa hết hạn thì module cũng tạm khóa.' : ''}</p><button class="btn btn-sm b-r" data-renew="${c.cid}">Gia hạn</button></div>`).join('');

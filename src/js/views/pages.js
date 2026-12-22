@@ -341,7 +341,7 @@
           <div class="acts"><a class="btn b-r" data-tour-at="resume"${H.renew ? ` data-renew="${esc(H.renew)}"` : ''} href="${H.href}">${esc(H.btn)} →</a>${second}</div></div>
         <div class="bd-stage" data-tour-at="buddy"><div class="bd-stage-top">${cam('hi', 112)}<p class="bd-bub">${A.buddyName()}: ${A.line('hi', new Date().getDate())}</p></div>${A.buddyChips('stage')}<a class="b-link bd-more" href="#/ho-so/ban-dong-hanh">Xem phong cách từng bé ›</a></div>
       </section>
-      ${owns && A.account().active.length ? A.expiryNote() : '' /* hết hạn hẳn: khối đầu trang đã có nút Gia hạn */}
+      ${A.afiPickNote ? A.afiPickNote() : ''}${owns && A.account().active.length ? A.expiryNote() : '' /* hết hạn hẳn: khối đầu trang đã có nút Gia hạn */}
       ${A.ordWaitCard ? A.ordWaitCard() : ''}
       ${owns ? '' : `<section class="card pad f-open"><h2>${esc(U2('fHomeT', 'Tài khoản của bạn đang có'))}</h2><div class="f-open-g">${[['test', 'fHomeA', 'Đề luyện tập dùng thử', '#/luyen-tap'], ['timer', 'fHomeB', 'Đề thi thử dùng thử', '#/thi-thu'], ['chart', 'fHomeC', 'Sổ câu sai, Lộ trình, Tiến độ', '#/tien-do'], ['mentor', 'fHomeD', 'Hỏi Mentor {n} câu miễn phí', '#/hoi-mentor']].filter((x) => !(x[0] === 'mentor' && (mHas || (A.mq && A.mq.freeLeft && !A.mq.freeLeft())))).map((x) => `<a class="gt-s" href="${x[3]}"><span class="gt-s-ic">${icon[x[0]](20)}</span><span><b>${esc(String(U2(x[1], x[2])).replace('{n}', A.mq && A.mq.freeLeft ? A.mq.freeLeft() : 1) /* hết câu thử hay đã có gói Mentor thì ẩn ô này (filter ở trên) */)}</b></span>${icon.next(16)}</a>`).join('')}</div></section>`}
       ${A.earlyBanner()}
@@ -517,8 +517,9 @@
       const tabs = (mine.length ? [['own', MO ? T_('tabMine', 'Mục tiêu của tôi') : T_('tabOwned', 'Đã sở hữu'), MO ? '' : mine.length]] : []).concat(gui ? [['goal', (A.GOAL || {}).tabName || 'Tư vấn đạt mục tiêu', '']] : []);
       if (!tabs.some((t) => t[0] === tab)) tab = tabs.length ? tabs[0][0] : '';
       const bar = tabs.length > 1 ? `<div class="filters cm-tabs" role="group" aria-label="${esc(T_('tabsAria', 'Nhóm khóa học'))}" data-tour-at="ctabs">${tabs.map((t) => `<button data-ctab="${t[0]}" aria-pressed="${tab === t[0]}"${t[0] === 'goal' ? ' data-tour-at="goalplan"' : ''}>${t[0] === 'goal' ? icon.sparkle(15) + ' ' : ''}${esc(t[1])}${t[2] !== '' ? ` <small>${t[2]}</small>` : ''}</button>`).join('')}</div>` : '';
-      if (tab === 'goal') return `${A.earlyBanner()}${A.ordWaitCard ? A.ordWaitCard() : ""}${bar}<div${bar ? '' : ' data-tour-at="goalplan"'}>${gui.html()}</div>${A.courseIndex()}`;
-      return `${A.earlyBanner()}${A.ordWaitCard ? A.ordWaitCard() : ""}${bar}<section class="stack"><div class="grid g-own">${MO ? myEx.map(A.goalOwnCard).join('') : mine.map((c) => A.courseCardMini(c)).join('') + A.upsellCard()}</div>${gui && bar && !MO ? `<p class="sh-note">${esc(T_('shopGoalUp', 'Bạn muốn học lên mức cao hơn?'))} <a href="${A.url.goal(mine[0].exam)}">${esc(T_('shopGoalLink', 'Tư vấn đạt mục tiêu'))}</a></p>` : ''}</section>`;
+      const pk = A.afiPickNote ? A.afiPickNote() : '';
+      if (tab === 'goal') return `${pk}${A.earlyBanner()}${A.ordWaitCard ? A.ordWaitCard() : ""}${bar}<div${bar ? '' : ' data-tour-at="goalplan"'}>${gui.html()}</div>${A.courseIndex()}`;
+      return `${pk}${A.earlyBanner()}${A.ordWaitCard ? A.ordWaitCard() : ""}${bar}<section class="stack"><div class="grid g-own">${MO ? myEx.map(A.goalOwnCard).join('') : mine.map((c) => A.courseCardMini(c)).join('') + A.upsellCard()}</div>${gui && bar && !MO ? `<p class="sh-note">${esc(T_('shopGoalUp', 'Bạn muốn học lên mức cao hơn?'))} <a href="${A.url.goal(mine[0].exam)}">${esc(T_('shopGoalLink', 'Tư vấn đạt mục tiêu'))}</a></p>` : ''}</section>`;
     }
   }; };
 
@@ -552,7 +553,7 @@
         } else {
           main = `<div class="card pad stack"><p class="muted">Mỗi kỹ năng chấm thang 10, điểm tổng là trung bình 4 kỹ năng (làm tròn 0,5).</p><div class="levels">${A.VSTEP_LEVELS.map((l) => `<div class="level"><small>${l.band}</small><b>${l.level}</b><small>${l.note}</small></div>`).join('')}</div></div>`;
         }
-        return `
+        return `${!c.owned && A.afiNote ? A.afiNote(c.exam) : ''}
         <section class="course-hero">
           <div><div class="row" style="justify-content:flex-start;gap:10px">${A.courseAccess(c.id) === 'exp' ? `<span class="tag t-red">${icon.clock(13)} Đã hết hạn · học thử ${Math.max(0, A.rule('trialSes'))} buổi đầu</span>` : c.owned || viaAlt(c.id) ? `<span class="tag t-grn">${icon.check(13)} ${esc(ownTag())}</span>` : `<span class="tag t-gray">Chưa mua · học thử ${Math.max(0, A.rule('trialSes'))} buổi đầu</span>`}<span class="tag t-gray">${c.sessions} buổi · ${A.sesLen(c)}/buổi</span></div><div class="row" style="justify-content:flex-start;gap:14px;flex-wrap:nowrap;margin-top:10px">${A.levelBadge(c, true)}<h2 style="margin:0">${esc(A.courseName(c))}<small class="h-sub">${esc(c.targetName)} · ${esc(c.band)}</small></h2></div><p class="cd-short">${esc(c.short)}${c.owned ? '' : (c.id === A.MAIN_COURSE ? ' Mỗi buổi gồm 5 phần: Vocabulary, Noticing, Grammar, Practice và VSTEP, kèm đáp án giải thích và tự đánh giá.' : c.format === 'video' ? ' ' + ((A.UI_TEXT || {}).tvCourse || '') : ' Mỗi buổi gồm nhiều phần ngắn, kèm đáp án giải thích và tự đánh giá.')}</p>${c.owned && A.titles ? A.titles.hint(c.id) : ''}${A.courseAccess(c.id) === 'exp' ? `<div class="acts"><button class="btn b-r" data-renew="${esc(c.id)}">${esc(A.uiTx('expRenewBtn'))}</button></div>` : A.courseAccess(c.id) === 'on' && nextSession(c.id) ? (() => { const n = nextSession(c.id); return `<div class="acts"><a class="btn b-r" data-tour-at="course-go" href="${A.url.lesson(n.id)}">${A.sessionStats(n).started ? 'Học tiếp' : 'Bắt đầu'} Buổi ${n.no} →</a></div>`; })() : ''}${c.owned || viaAlt(c.id) ? '' : A.monthsOn && A.monthsOn() && A.url.goal ? `<div class="acts co-buy"><a class="btn b-r" href="${A.url.goal(c.exam)}">${esc(T_('cdMonthBtn', 'Chọn lộ trình'))}</a><span class="muted">${esc(T_('cdMonthK', 'Học cả lộ trình {kythi}, mua theo tháng').replace('{kythi}', c.exam))} · ${A.planPrice(c)}</span></div>` : `<div class="acts co-buy">${A.cartBtn ? A.cartBtn(c) : ''}<button class="btn b-r" data-checkout="${c.id}">${icon.cart(18)} Mua khóa · ${(() => { const P = A.coursePlans()[0] || {}, ep = A.earlyPrice(P, false); return A.money(ep != null ? ep : P.price || 0); })()}</button><span class="muted">Bạn đang xem trước. Mua khóa để học đủ ${c.sessions} buổi</span></div>`}</div>
           ${A.auth && A.auth.guest ? '' : `<div class="ring lg" style="--p:${p}"><span>${p}%<small>hoàn thành</small></span></div>`}
@@ -603,7 +604,7 @@
         if (b.dataset.buy) A.checkout({ cid: c.id });
         if (b.hasAttribute('data-allses')) { all = !all; return true; }
       },
-      html: () => hero() + (A.COURSE_INFO[c.id] ? A.courseDetail(c, all) : `<div class="card pad"><p class="muted">Thông tin chi tiết của khóa này đang được cập nhật.</p></div>`)
+      html: () => (!c.owned && A.afiNote ? A.afiNote(c.exam) : '') + hero() + (A.COURSE_INFO[c.id] ? A.courseDetail(c, all) : `<div class="card pad"><p class="muted">Thông tin chi tiết của khóa này đang được cập nhật.</p></div>`)
     };
   }
 

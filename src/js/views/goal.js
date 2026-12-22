@@ -266,7 +266,7 @@
           : past ? '<div class="gl-verdict"><h2>Ngày thi đã qua</h2><span class="tag t-amb">Chọn lại</span></div><p class="gl-why">Bạn chọn ngày thi sắp tới, hoặc bấm "Chọn khoảng" nếu chưa biết ngày.</p>' : result(S, R);
         const mini = waitTest || past ? '' : `<a class="gl-mini" href="#gl-res"><span><b>${R.pct}%</b> khả năng đạt · ${R.weeks} tuần · ${R.totalPrice ? A.money(R.totalPrice) : 'tư vấn'}</span><span>Xem gợi ý ${icon.next(14)}</span></a>`;
         save(S);
-        return `<div class="gl-wrap"><section class="card gl-qs" aria-label="Câu hỏi">${questions(S, R)}${mini}</section><section class="card gl-res${waitTest ? ' testing' : ''}" id="gl-res"${waitTest ? '' : ' aria-live="polite"'}>${right}</section></div>`;
+        return `<div class="gl-wrap"><section class="card gl-qs" aria-label="Câu hỏi">${questions(S, R)}${mini}</section><section class="card gl-res${waitTest ? ' testing' : ''}" id="gl-res"${waitTest ? '' : ' aria-live="polite"'}>${!waitTest && !past && A.afiNote ? A.afiNote(R.exam) : ''}${right}</section></div>`;
       },
       click(b) {
         if (b.dataset.gq) {

@@ -49,7 +49,10 @@
     return out; };
   const names = (cids, pct) => units({ cids, pct: pct == null ? 100 : pct }).map((u) => u.name).join(', ') || (cids || []).join(', ');
   /* Nội dung của một suất đã cấp; suất tự chọn mà chưa chọn thì nói rõ là một trong các lựa chọn */
-  const what = (g) => (g.one && g.cids.length > 1 ? '1 trong: ' : '') + names(g.cids, g.pct);
+  const orNames = (g) => units({ cids: g.cids, pct: g.pct }).map((u, i) => (i ? u.name.replace(/^Lộ/, 'lộ') : u.name)).join(' hoặc ') || names(g.cids, g.pct);
+  const what = (g) => (g.one && g.cids.length > 1 ? orNames(g) : names(g.cids, g.pct));
+  /* Các kỳ thi trong một danh sách khóa */
+  const exams = (cids) => [...new Set((cids || []).map((c) => ltOf(c) || (A.findCourse(c) || {}).exam).filter(Boolean))];
   /* Giá gốc của đúng số tháng được tài trợ (app và admin dùng chung). Bán theo tháng: giá gói tháng của lộ trình; tắt thì theo gói Khóa lẻ gần nhất */
   const fullPrice = (n, exam) => { if (months()) return A.goalMonthPrice(A.GOAL, n, exam).price;
     const P = A.coursePlans(exam).filter((p) => +p.months > 0 && +p.price > 0), same = P.find((p) => +p.months === +n); if (same) return +same.price;
@@ -67,7 +70,7 @@
     const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); const r = document.execCommand('copy'); a.remove(); if (!r) throw new Error('copy');
   }).then(() => A.toast(ok || 'Đã chép'), () => A.toast('Trình duyệt không cho chép. Bạn chọn chữ rồi chép tay nhé.', { type: 'warn' }));
 
-  A.afi = { cfg, tx, slug, slugs, codeOf, show, api, send, link, leadLink, names, what, units, months, fullPrice, cutPrice, steps, dmy, message, leadMsg, copy, demoOn, DEMO_TOK, sampleCode, askVh };
+  A.afi = { cfg, tx, slug, slugs, codeOf, show, api, send, link, leadLink, names, orNames, what, exams, units, months, fullPrice, cutPrice, steps, dmy, message, leadMsg, copy, demoOn, DEMO_TOK, sampleCode, askVh };
   try { ['itts-afi-demo', 'itts-afi-mau'].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* bỏ qua */ }
   if (window.ITTS_ADMIN) return;
 
@@ -104,6 +107,7 @@
     const code = codeOf(g.code), M = mine(), st = A.store.get(); const old = M[code];
     if (old && !old.off) { if (!old.paid && !old.done.length && g.start) { open(old, code, DAY0(g.start)); old.done = old.cids.slice(); old.paid = 1; old.sent = 1; A.store.save(); } return old; }
     const U = units(g), cids = [...new Set([].concat(...U.map((u) => u.cids)))];
+    if (st.afiPick) delete st.afiPick[code];
     const R = M[code] = { cids, lt: U.filter((u) => u.ex).map((u) => u.ex), pct: g.pct, months: g.months, club: g.club, prog: g.prog, until: g.until || 0, at: Date.now(), how: {}, done: [] };
     if (g.pct >= 100 || g.start) { open(R, code, DAY0(g.start || Date.now())); R.done = cids.slice(); R.paid = 1; R.sent = 1; }
     A.store.save(); return R;
@@ -170,6 +174,17 @@
     });
   };
   setTimeout(() => { if (A.auth && !A.auth.guest) A.afi.sync(); }, 4000);
+
+  /* Voucher tự chọn đã nhận mà chưa chọn khóa: nhớ trong tài khoản để nhắc ở Trang chủ, Khóa học. Máy chủ giữ mã theo số điện thoại (g.held) */
+  A.afi.wait = (g) => { const st = A.store.get(), k = codeOf(g.code); (st.afiPick = st.afiPick || {})[k] = { cids: g.cids, until: g.until || 0 }; A.store.save(); };
+  A.afi.unwait = (code) => { const W = A.store.get().afiPick, k = codeOf(code); if (W && W[k]) { delete W[k]; A.store.save(); } };
+  const waits = () => { const W = A.store.get().afiPick || {}; return Object.keys(W).filter((c) => !mine()[c] && !(W[c].until && Date.now() > W[c].until)); };
+  A.afiPickNote = () => { const c = A.auth && !A.auth.guest && cfg().on !== false && waits()[0]; return c ? `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${A.icon.book(20)}</span><p>${A.esc(tx('pickWait'))}</p><a class="btn btn-sm b-r" href="${A.url.afi(c)}">${A.esc(tx('pickGo'))}</a></div>` : ''; };
+  /* Người đang có voucher xem một kỳ thi mà voucher không gồm: một dòng nói rõ, học phí giữ nguyên. Voucher hết hạn, đã thu hồi hoặc đã có khóa của kỳ thi này thì không hiện */
+  A.afiNote = (exam) => { if (!exam || !A.auth || A.auth.guest || cfg().on === false) return ''; const on = A.account().items.filter((i) => i.left > 0), M = mine(), W = A.store.get().afiPick || {};
+    if (on.some((i) => (A.findCourse(i.cid) || {}).exam === exam)) return '';
+    const has = [...new Set([].concat(...Object.keys(M).filter((c) => !M[c].off && (M[c].paid ? M[c].cids.some((x) => on.some((i) => i.cid === x)) : live(M[c]))).map((c) => exams(M[c].cids)), ...waits().map((c) => exams(W[c].cids))))];
+    return has.length && !has.includes(exam) ? `<div class="exp-note warn afi-no"><span class="exp-ic" aria-hidden="true">${A.icon.info(20)}</span><p>${A.esc(tx('noteNo', { co: has.join(', '), kt: exam }))}</p></div>` : ''; };
 
   /* ---------- Mức tài trợ dưới 100%: gói ảo "afi:<mã>" ---------- */
   A.afi.planName = (R) => tx('planName', { thang: R.months, clb: R.club, giam: R.pct });
