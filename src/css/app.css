@@ -4354,3 +4354,5 @@ a.ws-chip{text-decoration:none}
 @media (min-width:1100px){.q-body.has-side:has(>.au-top:first-child){grid-template-columns:minmax(0,1fr)}.q-body.has-side>.au-top:first-child{z-index:5}.q-body.has-side>.au-top:first-child~.rl-col-q .rl-navw{position:static;margin-top:0}}
 @media (max-width:640px){.rl-acts .rp-btn.sm{min-width:36px;height:36px;justify-content:center}.eq-h .rl-acts{gap:0;flex-wrap:nowrap}.eq-h .rl-acts>*{padding-inline:7px;font-size:12.5px;white-space:nowrap}.eq-h .rl-acts .rp-btn{margin-left:auto}}
 @media (max-width:860px){.exam-bar .mk-steps{width:auto;flex:1 1 calc(100% - 64px)}.exam-bar .rp-btn.bar{order:4}}
+/* Màn hẹp: lộ trình → nút Học thử + học phí → 2 lối tiếp (nút chính không bị đẩy xuống dưới) */
+@media (max-width:900px){.gx-resl{display:contents}.gx-resl .gx-after{grid-template-columns:1fr;order:2}.gx-resg>.gx-buyc{order:1}}
