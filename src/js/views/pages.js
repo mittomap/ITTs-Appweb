@@ -352,7 +352,7 @@
         s: `${esc(H.note)}${days != null && days >= 0 && H.mine && !(A.planCard && owns) ? esc(A.uiTx('heroDays', { n: days })) : ''}.`,
         mid: H.c && H.mine ? A.hzSteps(A.sessionsOf(H.c.id), A.courseTotalN(H.c), H.s, A.courseDoneTx(H.c)) : '',
         cta: `<a class="btn b-r" data-tour-at="resume"${H.renew ? ` data-renew="${esc(H.renew)}"` : ''} href="${H.href}">${esc(H.s ? A.uiTx(H.started ? 'hzGoOn' : 'hzStart') : H.btn)} ${icon.next(18)}</a>`, more: second,
-        say: A.line('hi', new Date().getDate()) })}
+        say: `${A.line('hi', new Date().getDate())} <a class="hz-chg" href="#/ho-so/ban-dong-hanh">${esc(A.uiTx('hzBuddy'))}</a>` })}
       ${A.afiPickNote ? A.afiPickNote() : ''}${owns && A.account().active.length ? A.expiryNote() : '' /* hết hạn hẳn: khối đầu trang đã có nút Gia hạn */}
       ${owns ? '' : A.accountCard()}${A.tkNote ? A.tkNote() : ''}${A.ordWaitCard ? A.ordWaitCard() : ''}
       ${owns ? '' : `<section class="card pad f-open"><h2>${esc(U2('fHomeT', 'Tài khoản của bạn đang có'))}</h2><div class="f-open-g">${[['test', 'fHomeA', 'Đề luyện tập dùng thử', '#/luyen-tap'], ['timer', 'fHomeB', 'Đề thi thử dùng thử', '#/thi-thu'], ['chart', 'fHomeC', 'Sổ câu sai, Lộ trình, Tiến độ', '#/tien-do'], ['mentor', 'fHomeD', 'Hỏi Mentor {n} câu miễn phí', '#/hoi-mentor']].filter((x) => !(x[0] === 'mentor' && (mHas || (A.mq && A.mq.freeLeft && !A.mq.freeLeft())))).map((x) => `<a class="gt-s" href="${x[3]}"><span class="gt-s-ic">${icon[x[0]](20)}</span><span><b>${esc(String(U2(x[1], x[2])).replace('{n}', A.mq && A.mq.freeLeft ? A.mq.freeLeft() : 1) /* hết câu thử hay đã có gói Mentor thì ẩn ô này (filter ở trên) */)}</b></span>${icon.next(16)}</a>`).join('')}</div></section>`}

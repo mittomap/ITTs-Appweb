@@ -36,7 +36,7 @@
           I('Ba bé, ba tính cách', 'Bé Cam nhây, hay đùa cho đỡ căng thẳng. Bé Đào ngọt ngào, khen từng tiến bộ nhỏ. Bé Dâu đanh đá, nói thẳng và nhắc liền khi bạn lười.', 'box:Bé Đào'),
           I('Bấm để nghe bé tự giới thiệu', 'Bạn bấm vào từng bé để đọc lời tự giới thiệu và xem thử màu của bé trên app rồi hãy chọn.', 'text:Chọn Cam đi'),
           I('Chốt lựa chọn', 'Bạn bấm nút Chọn ở cuối thẻ. Nếu muốn xem app trước, bạn bấm Để sau và app tạm chọn Bé Cam.', 'text:Chọn Bé Cam'),
-          I('Đổi bé bất cứ lúc nào', 'Ở Trang chủ, bạn đổi bé ở ô ngay cạnh lời chào. Tiến độ học không bị ảnh hưởng.', '2|buddy')
+          I('Đổi bé bất cứ lúc nào', 'Ở Trang chủ, bấm Đổi bé cạnh lời bé nói, hoặc vào Hồ sơ, mục Bạn đồng hành. Tiến độ học không bị ảnh hưởng.', '2|buddy')
         ], 'Khi đổi bé, bạn không mất tiến độ, XP hay danh hiệu.', '#/'),
       P(H, 'Bắt đầu', 'trang-chu', 'Trang chủ: mở app là biết hôm nay học gì',
         'Mỗi ngày, bạn chỉ cần mở Trang chủ để xem buổi đang học, việc hôm nay, số ngày còn lại tới ngày thi và khả năng đạt mục tiêu.', [
