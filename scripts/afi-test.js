@@ -141,7 +141,7 @@ const ui = async () => {
   if (process.env.PHAN === 'vh') { await vhUi(ctx, wait, has, shot, wide, errs); check(!errs.length, 'không lỗi JS', errs); await b.close(); return; }
   /* Quản trị */
   const a = await ctx(1366, 'admin'); await a.goto(ORIGIN + 'admin.html#/tai-tro');
-  check(await wait(a, 'Nhập mật khẩu Mentor'), 'admin: hỏi mật khẩu máy chủ'); await shot(a, 'admin-mat-khau');
+  check(await wait(a, 'Nhập mật khẩu máy chủ'), 'admin: hỏi mật khẩu máy chủ'); await shot(a, 'admin-mat-khau');
   await a.click('[data-afaform=key] .pri'); check(await wait(a, 'Nhập mật khẩu trước'), 'admin: để trống mật khẩu thì nhắc'); await a.fill('#afa-key', 'sai'); await a.click('[data-afaform=key] .pri'); check(await wait(a, 'Mật khẩu chưa đúng'), 'admin: báo sai mật khẩu');
   await a.fill('#afa-key', KEY); await a.click('[data-afaform=key] .pri'); check(await wait(a, 'chưa có chương trình nào') && !(await a.locator('.qtr-stats, .afi-st, .qtr-chip, #afa-q').count()), 'admin: màn đầu chỉ có thẻ chương trình và nút tạo'); await shot(a, 'admin-trong');
   /* Luồng tạo ba bước */

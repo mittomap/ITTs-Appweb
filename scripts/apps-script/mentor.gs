@@ -63,6 +63,8 @@ function mentorRoute(e) {
   var act0 = String(p.action || '');
   if (MQ_ADM_ACT.test(act0) && !mqWho(p)) return mqOut({ ok: false, error: 'key' });
   if ((/^mentor_ord_(list|paid|off|back)$/.test(act0) || /^mentor_hoi_(list|del|clear)$/.test(act0)) && !(typeof afiAdminOk === 'function' ? afiAdminOk(p.key) : (mqProp('MENTOR_KEY').length >= 8 && String(p.key || '') === mqProp('MENTOR_KEY')))) { Utilities.sleep(1200); return mqOut({ ok: false, error: 'key' }); }
+  /* Mở app: đọc tài khoản học viên không cần giữ khóa ghi (tk.gs); trả null khi phải ghi */
+  if (act0 === 'mentor_tk_get' && typeof tkQuick === 'function') { try { var tq = tkQuick(p); if (tq) return mqOut(tq); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return mqOut({ ok: false, error: 'busy' });
   try {
@@ -71,6 +73,8 @@ function mentorRoute(e) {
     if (/^mentor_bai_/.test(String(p.action || ''))) return mqOut(bnHandle(p));
     /* Đơn chuyển khoản QR: action mentor_ord_... xử lý ở order.gs (cùng khóa ghi) */
     if (/^mentor_ord_/.test(String(p.action || ''))) return mqOut(typeof ordRoute === 'function' ? ordRoute(p) : { ok: false, error: 'action' });
+    /* Tài khoản học viên (đổi máy, mất máy): action mentor_tk_... xử lý ở tk.gs */
+    if (/^mentor_tk_/.test(String(p.action || ''))) return mqOut(typeof tkRoute === 'function' ? tkRoute(p) : { ok: false, error: 'action' });
     /* Câu trợ lý bé chưa trả lời được: action mentor_hoi_... xử lý ở hoi.gs */
     if (/^mentor_hoi_/.test(String(p.action || ''))) return mqOut(typeof hoiRoute === 'function' ? hoiRoute(p) : { ok: false, error: 'action' });
     return mqOut(mqHandle(p));
@@ -389,7 +393,7 @@ function mqHandle(p) {
   if (admin && !who) return { ok: false, error: 'key' };
   /* Mentor (mã riêng): tên luôn là tên trong tài khoản, chỉ điều hành phòng được phân, không làm việc của quản trị */
   if (who && !who.admin) {
-    if (/^(cfg|roomset|credit|team|teamset|issuedone|kick)$/.test(act)) return { ok: false, error: 'Việc này do quản trị làm.' };
+    if (/^(cfg|roomset|credit|team|teamset|issuedone|kick)$/.test(act)) return { ok: false, error: 'Máy này đang lưu mã Mentor thay cho mật khẩu máy chủ nên chưa lưu được cài đặt. Nhập lại mật khẩu máy chủ ở mục Mentor.' };
     p.by = who.t.name;
   }
   /* Không phân ca, không phân phòng: Mentor nào có mã cũng vào trực được phòng còn trống (mỗi phòng một Mentor) */
@@ -579,7 +583,8 @@ function mqHandle(p) {
     var aa = find(S.asks, p.id);
     if (!aa || aa.status === 'off' || !txt('text', 3000)) res = { ok: false, error: 'not_found' };
     else if (rid && aa.arid === rid) { /* gửi lại vì rớt mạng: câu này đã ghi rồi, không ghi đè lên câu hỏi thêm mới */ }
-    else { var cu = mqCur(aa); aa.arid = rid; cu.answer = txt('text', 3000); cu.ansBy = txt('by', 80) || 'Mentor'; cu.ansAt = now; aa.status = 'ans'; aa.seen = false; ch[aa.id] = aa; }
+    else if (aa.status === 'ans' && mqCur(aa).ansTid && mqCur(aa).ansTid !== (tid || 'admin')) res = { ok: false, error: 'answered', by: mqCur(aa).ansBy }; /* Mentor khác vừa trả lời: giữ câu đã tới tay học viên */
+    else { var cu = mqCur(aa); aa.arid = rid; cu.answer = txt('text', 3000); cu.ansBy = txt('by', 80) || 'Mentor'; cu.ansAt = now; cu.ansTid = tid || 'admin'; aa.status = 'ans'; aa.seen = false; ch[aa.id] = aa; }
   } else if (act === 'me') { /* Cổng Mentor: tài khoản, ca được phân, thống kê, sự cố mình đã báo */
     res.me = who.admin ? { id: 'admin', name: by, admin: true, rooms: [], shifts: [] } : mqTeamView(who.t);
     res.stats = mqStatGet(tid);

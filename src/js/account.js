@@ -38,7 +38,7 @@
      Không nói tiết kiệm, không gạch giá do mua dài; chỉ nói số tháng đang chọn vừa, thiếu hay dư so với lộ trình. Chữ: UI_TEXT.moFit*, moTier */
   A.moNeedOf = (R) => ({ gm: R.needMonths || (R.plan && R.plan.months) || 0, nw: R.needW || 0, have: R.haveD || 0, buy: !!R.byMonth, W: R.W || 0, hpd: R.hpd || 0, sig: [R.exam, R.goal, R.now, R.W, R.hpd].join('|'), late: /^(late|hopeless|classLate)$/.test(R.kind) });
   A.moNeed = (exam) => (A.goalNeed && A.goalNeed(exam)) || (A.gfPlanNeed && A.gfPlanNeed(exam)) || null;
-  A.moFit = (m, N) => { const U = A.UI_TEXT || {}, f = (k, d, V) => String(U[k] || d).replace(/\{(\w+)\}/g, (x, y) => (y in V ? V[y] : x)); if (!N || !(+N.gm > 0 || (+N.nw > 0 && +N.have > 0))) return '';
+  A.moFit = (m, N) => { const U = A.UI_TEXT || {}, f = (k, d, V) => String(U[k] || d).replace(/\{(\w+)\}/g, (x, y) => (y in V ? V[y] : x)); if (!N || !(+N.nw > 0)) return ''; /* chưa có số tuần thì không nói vừa hay thiếu */
     /* N (A.moNeedOf): gm = số tháng gợi ý, nw = số tuần lộ trình (đúng số tuần hiện trên màn), have = số ngày còn hạn, buy = còn chặng phải mua, late = không kịp ngày thi, W = số tuần tới ngày thi.
        Tính bằng ngày thật của tháng lịch (A.moDays, goal-calc.js), cùng quy tắc với số tháng gợi ý: số gợi ý luôn là số nhỏ nhất "vừa" */
     const nw = +N.nw || 0, need = nw * 7, have = +N.have || 0, days = (A.moDays ? A.moDays(m) : m * 30) + have, end = A.moEnd ? A.moEnd(m) : null;
@@ -267,7 +267,7 @@
   /* Mentor theo buổi (anh chốt 10/12: 120.000đ/buổi, combo 5 buổi giảm 10%); chấm 10 bài 1-1 / Mock test = PKG-06 */
   A.MENTOR_PRICE = 120000;
   A.MENTOR = [
-    { id: 'mt1', name: 'Buổi lẻ', qty: true, months: 0, sub: '{gia}/buổi · mỗi buổi là một ngày gọi video với Mentor ngay trong app (trong ngày đó bạn vào phòng bao nhiêu lượt cũng được) · dùng trong {hanMentor} tháng' },
+    { id: 'mt1', name: 'Buổi lẻ', qty: true, months: 0, sub: '{gia}/buổi. Mỗi buổi là một ngày gọi video với Mentor, vào phòng mấy lượt cũng được. Dùng trong {hanMentor} tháng.' },
     { id: 'mt5', name: 'Combo 5 buổi', price: 540000, months: 0, sub: 'Giảm {giam} · gốc {goc} · {soBuoi} ngày gọi video với Mentor · dùng trong {hanMentor} tháng', best: true },
     { id: 'combo', name: 'Chấm Mock test 1-1 (10 bài)', price: 2000000, months: 0, sub: 'Mentor chấm và chữa full đề Viết, Nói 1-1 với bạn' }
   ];
@@ -445,7 +445,7 @@
         .concat(u.bundle || !ex ? [] : A.bundlePlans(ex).map((p) => { const Q = A.bundleQuote(p, ex); return Q.has ? null : { id: p.id, name: 'Nâng lên ' + A.planName(p, ex), sub: `Cả ${Q.path.length} khóa, dùng chung một thời hạn` + (p.mentorMonths ? ', kèm Mentor ' + p.mentorMonths + ' tháng' : '') + (Q.early ? ' · ' + A.early().label + ', giá như người mới' : Q.credit ? ' · đã trừ ' + A.money(Q.credit) + ' bạn đã trả' : ''), price: Q.price, was: Q.early || Q.credit || Q.extra ? p.price : 0, best: p.best }; }).filter(Boolean)); };
     const modSel = new Set(cur === 'module' && sel ? [sel] : []);
     if (sel && cur !== 'module') { if (cur === 'mentor' && A.MENTOR_MONTHLY.some((m) => m.id === sel)) { mmode = 'month'; pickOf.month = sel; } else pickOf[cur] = sel; }
-    const opt = (o, on, type) => (on = on && !consult, `<label class="sh-opt${on ? ' on' : ''}${o.owned ? ' owned' : ''}${o.hero ? ' hero' : ''}"><input type="${type}" name="sh-${cur}" value="${o.id}" ${on ? 'checked' : ''} ${o.owned ? 'disabled' : ''}>
+    const opt = (o, on, type) => (on = on && !consult, `<label class="sh-opt${on ? ' on' : ''}${o.owned ? ' owned' : ''}${o.hero ? ' hero' : ''}${o.qty ? ' has-q' : ''}"><input type="${type}" name="sh-${cur}" value="${o.id}" ${on ? 'checked' : ''} ${o.owned ? 'disabled' : ''}>
       <span class="sh-tx"><b>${esc(o.name)}${o.hero || o.best ? A.bestMark() : ''}</b><small>${A.priceSub(o)}</small></span>
       ${o.qty ? `<span class="qty"><button type="button" data-qty="-1" aria-label="Bớt 1 buổi">−</button><b>${qty}</b><button type="button" data-qty="1" aria-label="Thêm 1 buổi">+</button></span>` : ''}
       <span class="sh-price">${o.owned ? 'Đã có' : (o.was ? `<s class="co-was">${A.money(o.was)}</s>` : '') + A.money(o.qty ? qty * A.MENTOR_PRICE : o.price)}</span></label>`);

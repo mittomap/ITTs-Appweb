@@ -8,7 +8,7 @@ Trưởng các câu lạc bộ được trung tâm giao một số suất, lấy
 
 | Vai | Vào đâu | Đăng nhập | Được làm |
 |---|---|---|---|
-| Quản trị | admin › Bán hàng › Tài trợ thành viên (`#/tai-tro` danh sách chương trình, `#/tai-tro-chuong-trinh/<id>` một chương trình: trưởng nhóm, mã; Cài đặt: `#/tai-tro-dot-nay`, `#/tai-tro-duong-dan`, `#/tai-tro-hoa-hong`) | Mật khẩu Mentor (`MENTOR_KEY`) | Mọi thứ: mức giảm, khóa, số tháng, hạn, số suất, trưởng nhóm, thu hồi, mở máy mới, tải CSV |
+| Quản trị | admin › Bán hàng › Tài trợ thành viên (`#/tai-tro` danh sách chương trình, `#/tai-tro-chuong-trinh/<id>` một chương trình: trưởng nhóm, mã; Cài đặt: `#/tai-tro-dot-nay`, `#/tai-tro-duong-dan`, `#/tai-tro-hoa-hong`) | Mật khẩu máy chủ (`MENTOR_KEY`) | Mọi thứ: mức giảm, khóa, số tháng, hạn, số suất, trưởng nhóm, thu hồi, mở máy mới, tải CSV |
 | Trưởng nhóm | `#/thanh-vien-dac-biet/truong-nhom` | Mã `TN-XXXX-XXXX-XXXX` (máy chủ chỉ giữ bản băm, admin thấy một lần) | Chọn số lượng, bấm Lấy mã (tối đa 50 mỗi lần, trong trần, ghi chú tùy ý); chép lời nhắn hoặc cả loạt mã kèm link; lọc mã chưa gửi; thu hồi mã **chưa** dùng. Chỉ thấy tên và 3 số cuối của người dùng mã |
 | Thành viên | `#/thanh-vien-dac-biet[/TV-XXXXXXXX]` | Tài khoản học viên bất kỳ (tài khoản mẫu demo, admin chỉ dùng được mã của chương trình Văn Hiến) | Dùng mã, hoặc nhận mức giảm rồi trả phần còn lại |
 

@@ -54,7 +54,7 @@
     let root, tick = null, playing = null, sure = false;
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { /* bỏ qua */ } };
     let run = null;
-    const stop = () => { if (run) run(); run = null; if (tick) clearInterval(tick); tick = null; A.tts.stop(); playing = null; if (spk && spk.t) clearInterval(spk.t); spk = null; A.qt.stop(); };
+    const stop = () => { A.ghi.stop(); if (run) run(); run = null; if (tick) clearInterval(tick); tick = null; A.tts.stop(); playing = null; if (spk && spk.t) clearInterval(spk.t); spk = null; A.qt.stop(); };
     const plays = (SX.find((s) => s.k === 'listening') || {}).plays || 2;
     const correct = (q, v) => q.kind === 'qt' ? !!v && A.qt.grade(q.Q, v) : v == null || v === '' ? false : q.kind === 'fl' ? okFill(v, q.ans) : v === q.a;
     /* Một câu chiếm w số thứ tự (dạng nhiều ý); got = số ý đúng (thi thử luôn chấm theo ý như đề thật, không theo công tắc Chấm từng phần), did = số ý đã trả lời */
@@ -135,7 +135,7 @@
       if (P.type === 'write') { const wi = S.parts.indexOf(P), t = D.wt[wi] || '', n = A.words(t); return `${head}<div class="exam a2-two ex-write"><div class="stack"><div class="card pad"><p style="font-size:17px;line-height:1.6;white-space:pre-line">${esc(P.prompt)}</p></div><textarea class="write" data-wt="${wi}" style="min-height:220px" placeholder="Bắt đầu viết…" ${done ? 'disabled' : ''}>${esc(t)}</textarea><span class="wc ${n >= P.min ? 'ok' : ''}" id="wc${wi}">${n} / ${P.min} từ</span></div><div class="stack sticky"><div class="card pad stack"><b>Tiêu chí</b><ul class="mk-ul">${P.checks.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>${done ? `<div class="card pad stack"><b>Bài mẫu</b><p style="white-space:pre-line;font-size:15px;line-height:1.7">${esc(P.sample)}</p></div>` : ''}</div></div>`; }
       if (P.type === 'speak') return `${head}${P.raw.map((it, i) => { const id = si + ':' + S.parts.indexOf(P) + ':' + i, on = spk && spk.id === id; return `<article class="card q-card"><div class="q-head"><span class="tag t-red">${esc(P.title)} · ${i + 1}</span><span class="muted" style="font-size:14px">Chuẩn bị ${it.prep ? A.fmt(it.prep) : 'không có'} · Nói ${A.fmt(it.lim)}</span></div>
         <div class="q-stage"><div class="ask"><span class="bub">${icon.chat()}</span><span class="who">Giám khảo hỏi</span><div class="say" style="white-space:pre-line">${esc(it.q)}</div></div></div>
-        ${done ? '' : `<div class="rec"><button class="btn btn-sm ${on && spk.phase === 'speak' ? 'b-dark' : 'b-r'}" data-spk="${id}">${icon.mic()} ${on ? (spk.phase === 'prep' ? 'Bỏ qua chuẩn bị' : 'Dừng') : 'Bắt đầu'}</button><span class="hint">${on ? (spk.phase === 'prep' ? 'Đang chuẩn bị, ghi nhanh ý chính…' : 'Đang tính giờ nói…') : 'Bấm để bắt đầu, nói to câu trả lời.'}</span><span class="clock" id="spk-${id.replace(/:/g, '-')}">${A.fmt(on ? spk.time : it.prep || it.lim)}</span></div>`}
+        ${done ? '' : `<div class="rec"><button class="btn btn-sm ${on && spk.phase === 'speak' ? 'b-dark' : 'b-r'}" data-spk="${id}">${icon.mic()} ${on ? (spk.phase === 'prep' ? 'Bỏ qua chuẩn bị' : 'Dừng') : 'Bắt đầu'}</button><span class="hint">${on ? (spk.phase === 'prep' ? 'Đang chuẩn bị, ghi nhanh ý chính…' : 'Đang tính giờ nói…') : 'Bấm để bắt đầu, nói to câu trả lời.'}</span><span class="clock" id="spk-${id.replace(/:/g, '-')}">${A.fmt(on ? spk.time : it.prep || it.lim)}</span></div>`}${on ? '' : A.ghi.html('a|' + T.id + '|' + id)}
         ${done && it.sample ? `<details class="mk-tr"><summary>Xem câu trả lời mẫu</summary><div class="transcript">${esc(it.sample)}</div></details>` : ''}</article>`; }).join('')}`;
       return '';
     }
@@ -209,7 +209,7 @@
       unmount() { stop(); save(); },
       onClick(b) {
         const d = b.dataset, si = D.sec;
-        if (d.act === 'start') { D.sec = 0; save(); draw(false); startTimer(); return; }
+        if (d.act === 'start') { D.sec = 0; save(); draw(false); scrollTo({ top: 0 }); startTimer(); return; }
         if (d.qa != null && d.qi != null) {
           /* Câu của phần 'qt' */
           const box = b.closest('[data-mq]'); if (!box || isDone()) return;
@@ -232,8 +232,8 @@
         }
         else if (d.spk && !isDone()) {
           const [a, b, c] = d.spk.split(':').map(Number), it = SX[a].parts[b].raw[c], el = () => document.getElementById('spk-' + d.spk.replace(/:/g, '-'));
-          const go = (phase, secs) => { if (spk && spk.t) clearInterval(spk.t); spk = { id: d.spk, phase, time: secs, t: setInterval(() => { spk.time--; const e = el(); if (e) e.textContent = A.fmt(Math.max(0, spk.time)); if (spk.time <= 0) { if (spk.phase === 'prep') go('speak', it.lim); else { stopSpk(); draw(); } } }, 1000) }; draw(); };
-          if (spk && spk.id === d.spk) { if (spk.phase === 'prep') go('speak', it.lim); else { stopSpk(); draw(); } return; }
+          const gkey = 'a|' + T.id + '|' + d.spk, go = (phase, secs) => { if (phase === 'speak') A.ghi.start(gkey); else A.ghi.stop(); if (spk && spk.t) clearInterval(spk.t); spk = { id: d.spk, phase, time: secs, t: setInterval(() => { spk.time--; const e = el(); if (e) e.textContent = A.fmt(Math.max(0, spk.time)); if (spk.time <= 0) { if (spk.phase === 'prep') go('speak', it.lim); else { stopSpk(); A.ghi.stop(() => root && draw()); draw(); } } }, 1000) }; draw(); };
+          if (spk && spk.id === d.spk) { if (spk.phase === 'prep') go('speak', it.lim); else { stopSpk(); A.ghi.stop(() => root && draw()); draw(); } return; }
           go(it.prep ? 'prep' : 'speak', it.prep || it.lim); return;
         }
         else if (d.act === 'submitsec') {

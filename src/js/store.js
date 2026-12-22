@@ -35,7 +35,7 @@
     reload() { const n = load(); if (n) S = n; return S; },
     /* Xóa tiến độ học: khóa đã mua, đơn, phút Mentor, module, lượt chấm, thông tin cá nhân giữ nguyên */
     /* all: xóa trắng, cho dữ liệu mẫu; không có thì giữ tài khoản, đơn, thứ đã mua */
-    reset(all) { const o = S; S = blank(); if (!all) KEEP.forEach((k) => { if (o[k] != null) S[k] = o[k]; }); if (A.clearStudy) A.clearStudy(); save(); },
+    reset(all) { const o = S; S = blank(); if (!all) KEEP.forEach((k) => { if (o[k] != null) S[k] = o[k]; }); S.clearedAt = Date.now(); if (A.clearStudy) A.clearStudy(); save(); },
     addXP(n) {
       if (!n) return;
       S.xp += n;

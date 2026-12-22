@@ -4,7 +4,7 @@
    scripts/apps-script/sync.js tự đưa file này lên cùng mentor.gs.
 
    - Học viên (uid = mã máy của tài khoản, như Hỏi Mentor): my (xem bài của mình), recv (đã nhận tài liệu), send (nộp, nộp lại khi chưa chấm hoặc thầy cho nộp lại).
-   - Người chấm (key = mật khẩu Mentor của quản trị, hoặc token riêng của từng Mentor): list, grade; del (chỉ quản trị, xóa theo yêu cầu học viên). Token dùng thử hiện công khai nên KHÔNG xem được bài của học viên.
+   - Người chấm (key = mật khẩu máy chủ của quản trị, hoặc token riêng của từng Mentor): list, grade; del (chỉ quản trị, xóa theo yêu cầu học viên). Token dùng thử hiện công khai nên KHÔNG xem được bài của học viên.
    - img: ảnh bài làm, chỉ người nộp hoặc người chấm lấy được.
    Dữ liệu: tab "Bai nop" (mỗi bài của mỗi người một dòng, nộp lại ghi đè), tab "Bai nop anh" (ảnh cắt khúc vì một ô chỉ chứa 50.000 ký tự).
    ========================================================= */

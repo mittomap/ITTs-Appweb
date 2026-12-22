@@ -839,7 +839,7 @@
   const count = (f) => { try { return f(); } catch (e) { return 0; } };
   /* Tổng quan mở đầu bằng việc đang chờ người xử lý; mục nào không có việc thì không hiện */
   const todoCard = () => { const L = Object.keys(TODO).map((id) => [id, TODO[id]()]).filter((x) => x[1]);
-    return `<section class="qtr-card" data-tour-at="dash-todo"><div class="qtr-ch"><h2>Đang chờ xử lý</h2></div>${L.length ? `<div class="qtr-stats qtr-todo">${L.map(([id, n]) => `<a class="qtr-stat" href="${secHref(id)}"><small>${esc(TODO_N[id])}</small><b>${n}</b></a>`).join('')}</div>` : '<p class="qtr-mute">Không có việc nào đang chờ.</p>'}</section>`; };
+    return `<section class="qtr-card" data-tour-at="dash-todo"><div class="qtr-ch"><h2>Đang chờ xử lý</h2></div>${L.length ? `<div class="qtr-stats qtr-todo">${L.map(([id, n]) => `<a class="qtr-stat" href="${secHref(id)}"><small>${esc(TODO_N[id])}</small><b>${n}</b></a>`).join('')}</div>` : '<p class="qtr-mute">Không có việc nào đang chờ.</p>'}${A.afi && A.afi.api && A.afi.api() && !localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key') ? `<p class="qtr-help">Máy này chưa nhập mật khẩu máy chủ nên chưa thấy đơn chuyển khoản, bài nộp và câu hỏi Mentor. <a href="${secHref('orders')}">Nhập mật khẩu</a></p>` : ''}</section>`; };
   function dash() {
     const SC = A.studio && A.studio.course ? courseList().map((c) => A.studio.course(c.id)) : []; /* đếm cả mọi khóa, khớp trang Khóa học (trước đây chỉ đếm VSTEP B1 cạnh ô "Khóa học 13") */
     const S = [
@@ -1036,7 +1036,7 @@
   const mqTHint0 = (() => { try { return !!localStorage.getItem('itts-mq-thint'); } catch (er) { return true; } })();
   const mqTime = (t) => A.mq.when(t); /* "15:09" hôm nay, "15:09 14/12" ngày khác, theo giờ VN (giống trang Hỏi Mentor) */
   const mqFiles = (L) => (L && L.length ? '<br>' + L.map((f) => `<span class="tag">${esc(f.name)}</span>`).join(' ') : '');
-  /* Máy chủ chạy thử (Apps Script): mật khẩu Mentor lưu trên máy này; cài đặt hàng chờ gửi lên máy chủ khi đổi */
+  /* Máy chủ chạy thử (Apps Script): mật khẩu máy chủ lưu trên máy này; cài đặt hàng chờ gửi lên máy chủ khi đổi */
   const MQ_CFG_KEYS = ['on', 'slots', 'days', 'rooms', 'turnMins', 'lastMins', 'callSecs', 'breakSecs', 'maxCalls', 'maxQueue', 'autoNext'];
   const mqCfgSync = () => {
     if (PORTAL || !A.mq || !A.mq.api() || !localStorage.getItem(A.mq.AKEY)) return; /* Cổng Mentor không gửi cài đặt (việc của quản trị) */
@@ -1051,10 +1051,10 @@
     if (SV === 'no') return `<section class="qtr-card" data-tour-at="mq-server"><p><span class="tag er-t-amb">Máy chủ chưa có mã Hỏi Mentor</span></p><p class="qtr-mute">Đã điền địa chỉ máy chủ ở thẻ <a href="${secHref('MENTOR_ROOM')}">Khung giờ & phòng</a> nhưng máy chủ chưa trả lời như máy chủ Hỏi Mentor: dự án Apps Script chưa thêm file mentor.gs, chưa thay file nhận đăng ký bản mới, hoặc chưa triển khai Phiên bản mới. Trong lúc đó app vẫn chạy như bản demo và không gửi gì lên máy chủ. Làm xong các bước trong hướng dẫn "Nối Zoom chạy thử" (docs/08) rồi bấm Kiểm tra lại.</p><div class="qtr-ra" style="justify-content:flex-start"><button class="qtr-btn ghost" data-a="mqping">Kiểm tra lại</button></div></section>`;
     if (!SV) return `<section class="qtr-card" data-tour-at="mq-server"><p class="qtr-mute"><b>Bản demo:</b> chưa nối máy chủ, hàng chờ chỉ nằm trong trình duyệt này. Để chạy thử với học viên thật và phòng Zoom thật, làm theo hướng dẫn "Nối Zoom chạy thử" (docs/08) rồi điền địa chỉ Apps Script ở thẻ <a href="${secHref('MENTOR_ROOM')}">Khung giờ & phòng</a>.</p></section>`;
     const N = A.mq.net(), key = localStorage.getItem(A.mq.AKEY) || '';
-    const st = N.net === false ? '<span class="tag er-t-red">Không kết nối được máy chủ</span>' : N.err === 'key' ? '<span class="tag er-t-red">Sai mật khẩu Mentor</span>' : N.at ? '<span class="tag er-t-grn">Đã nối máy chủ</span> <span class="qtr-mute">cập nhật ' + A.mq.hm(N.at) + '</span>' : '<span class="tag">Đang kết nối…</span>';
+    const st = N.net === false ? '<span class="tag er-t-red">Không kết nối được máy chủ</span>' : N.err === 'key' ? '<span class="tag er-t-red">Sai mật khẩu máy chủ</span>' : N.at ? '<span class="tag er-t-grn">Đã nối máy chủ</span> <span class="qtr-mute">cập nhật ' + A.mq.hm(N.at) + '</span>' : '<span class="tag">Đang kết nối…</span>';
     const open = !key || N.err === 'key' || N.net === false;
     return `<details class="qtr-card mqc-srv" data-tour-at="mq-server"${open ? ' open' : ''}><summary>${st}${N.zoom === false ? ' <span class="tag er-t-amb">Máy chủ chưa có khóa Zoom</span>' : N.zoom ? ' <span class="tag er-t-grn">Zoom sẵn sàng</span>' : ''}<span class="qtr-mute mqc-srv-m">Mật khẩu, kết nối</span></summary>${A.mq.roomsOff().length && A.mq.api() ? `<p>${A.mq.roomsOff().map((r) => '<b>' + esc(r.name || r.id) + '</b>').join(', ')} chưa nối phòng Zoom nên học viên chưa thấy. <span class="qtr-ra" style="display:inline-flex;justify-content:flex-start">${A.mq.roomsOff().map((r) => `<button class="qtr-btn sm" data-a="mqroomset" data-room="${esc(r.id)}">Nối phòng Zoom cho ${esc(r.name || r.id)}</button>`).join('')}</span></p>` : ''}
-      <div class="qtr-ra" style="justify-content:flex-start;flex-wrap:wrap"><label class="vh" for="mq-key">Mật khẩu Mentor</label>${pwBox(`<input id="mq-key" class="qtr-in" type="password" autocomplete="off" placeholder="Mật khẩu Mentor (MENTOR_KEY)" value="${esc(key)}">`, 'max-width:260px')}<button class="qtr-btn ghost" data-a="mqkey">${key ? 'Đổi mật khẩu' : 'Lưu mật khẩu'}</button><button class="qtr-btn ghost" data-a="mqping">Kiểm tra máy chủ</button></div>
+      <div class="qtr-ra" style="justify-content:flex-start;flex-wrap:wrap"><label class="vh" for="mq-key">Mật khẩu máy chủ</label>${pwBox(`<input id="mq-key" class="qtr-in" type="password" autocomplete="off" placeholder="Mật khẩu máy chủ (MENTOR_KEY)" value="${esc(key)}">`, 'max-width:260px')}<button class="qtr-btn ghost" data-a="mqkey">${key ? 'Đổi mật khẩu' : 'Lưu mật khẩu'}</button><button class="qtr-btn ghost" data-a="mqping">Kiểm tra máy chủ</button></div>
       <p class="qtr-mute">Mật khẩu này đặt ở máy chủ (Script Properties › MENTOR_KEY), chỉ lưu trên máy này để xem các phòng, mời Mentor ra và khóa, lưu tài khoản Mentor, cộng bù. Cài đặt khung giờ, phòng, thời lượng lượt tự gửi lên máy chủ khi mở trang này.</p></details>`;
   };
   let mqCredBy = (A.mq && localStorage.getItem(A.mq.BYK)) || '';
@@ -1143,7 +1143,7 @@
       /* Kiểm mic, camera của Mentor trước (trình duyệt hỏi quyền ngay lúc bấm); mic bị chặn thì dừng và chỉ cách bật lại */
       A.mq.devCheck().then((D) => (D.mic === 'block' ? null : A.mq.host(room))).then((res) => {
         if (res === null && A.mq.dev().mic === 'block') { mqZ = { st: '', err: 'Mic đang bị chặn nên học viên không nghe được bạn. ' + A.mq.tx(A.mq.devHelp()) }; return rerender(); }
-        if (!res || !res.zoom) { mqZ = { st: '', err: (res && res.error && res.error !== 'key' ? res.error : res && res.error === 'key' ? 'Sai mật khẩu Mentor.' : 'Máy chủ chưa phản hồi.') }; return rerender(); }
+        if (!res || !res.zoom) { mqZ = { st: '', err: (res && res.error && res.error !== 'key' ? res.error : res && res.error === 'key' ? 'Sai mật khẩu máy chủ.' : 'Máy chủ chưa phản hồi.') }; return rerender(); }
         const el = document.createElement('div'); el.className = 'mqh-zhost'; el.setAttribute('data-keep', ''); mqZ = { st: 'on', el, host: !!res.zoom.zak, why: res.hostWhy || '', wr: res.wr || '', auto: !!mqZ.auto }; rerender();
         setTimeout(() => A.mq.zoom.join(el, res.zoom, A.mq.myName(), () => { if (mqZ.el === el) { mqZ = { st: '' }; rerender(); } }, { img: (rr && rr.img) || '', mentor: A.mq.myName() })
           .then(() => { if (mqZ.el === el) { mqZ.ok = true; rerender(); A.mq.poll(true); } })
@@ -1173,7 +1173,7 @@
         ${PORTAL ? '' : `<label class="mqc-name"><span>Tên học viên thấy</span><input id="mq-by" class="qtr-in" maxlength="60" placeholder="Thầy Danh" value="${esc(myBy)}"></label>`}
         <button class="qtr-btn pri mqc-go" data-a="mqgo" ${can ? '' : 'disabled'}>${A.icon && A.icon.video ? A.icon.video(20) : ''} Vào trực</button>
         ${mqShiftNote()}
-        <p class="qtr-mute mqc-hint">${!free.length ? esc(A.mq.tx('mpFullShort')) : !demo && !live ? 'Đang kết nối máy chủ…' : !demo && !key ? 'Nhập mật khẩu Mentor ở trên để vào trực.' : 'App tự vào phòng còn trống và mở phòng Mentor ngay trong trang.'}</p>
+        <p class="qtr-mute mqc-hint">${!free.length ? esc(A.mq.tx('mpFullShort')) : !demo && !live ? 'Đang kết nối máy chủ…' : !demo && !key ? 'Nhập mật khẩu máy chủ ở trên để vào trực.' : 'App tự vào phòng còn trống và mở phòng Mentor ngay trong trang.'}</p>
         ${roomsList}${devLine}</section>`;
     }
     const r = mineR, L = A.mq.liveBy(r.id), next = wait.filter((e) => !e.want || e.want === r.id);
@@ -1598,7 +1598,7 @@
     const free = A.mq.rooms().filter((r) => !A.mq.liveBy(r.id)).length;
     const hero = lv ? `<div class="mp-hero-tx"><span class="tag er-t-grn">Đang trực</span><h2>Bạn đang trực ${esc(A.mq.roomLabel(lv))}</h2><p class="qtr-mute">${wait.length} học viên đang chờ.</p></div><a class="qtr-btn pri" href="${secHref('mentorq')}">Mở Điều hành buổi</a>`
       : `<div class="mp-hero-tx"><span class="tag">Chưa vào trực</span><h2>${free ? 'Sẵn sàng vào trực?' : 'Các phòng đều đã có Mentor trực'}</h2><p class="qtr-mute">${free ? `Còn ${free} phòng trống · ${wait.length} học viên đang chờ.` : 'Bạn thử lại sau khi có phòng trống nhé.'}</p></div><a class="qtr-btn ${free ? 'pri' : 'ghost'}" href="${secHref('mentorq')}">${free ? 'Vào trực' : 'Mở Điều hành buổi'}</a>`;
-    const todo = [asksNew ? `<li><a href="${secHref('mentorq')}#mq-asks">${asksNew} tin nhắn hỏi chờ trả lời</a></li>` : '', unnoted.length ? `<li><a href="${secHref('mstud')}">${unnoted.length} lượt tuần này chưa ghi chú</a></li>` : '', myIss ? `<li><a href="${secHref('missue')}">${myIss} sự cố bạn báo đang chờ quản trị xử lý</a></li>` : ''].filter(Boolean).join('');
+    const todo = [asksNew ? `<li><a href="${secHref('mentorq')}" data-a="mqtoasks">${asksNew} tin nhắn hỏi chờ trả lời</a></li>` : '', unnoted.length ? `<li><a href="${secHref('mstud')}">${unnoted.length} lượt tuần này chưa ghi chú</a></li>` : '', myIss ? `<li><a href="${secHref('missue')}">${myIss} sự cố bạn báo đang chờ quản trị xử lý</a></li>` : ''].filter(Boolean).join('');
     return `<div class="qtr-ph"><div><h1>${hi}, ${esc(ME.name)}</h1><p class="qtr-mute">${esc(WD[new Date(Date.now() + 7 * 3600e3).getUTCDay()])}, ${new Date().toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })} · Giờ trực chung hôm nay: ${esc(A.mq.todaySlots().join(', ') || 'chưa có')}</p></div></div>
       ${mpDemoNote()}
       ${lv ? '' : mqShiftNote()}<section class="qtr-card mp-hero" data-tour-at="mp-now">${hero}</section>
@@ -1697,7 +1697,7 @@
       <div class="mt-row"><span class="mt-lb">Câu gọi</span><div class="mt-voice"><select class="qtr-in mt-sel" data-mt="xung" data-i="${i}" aria-label="Cách gọi Mentor"><option value="thầy"${m.xung !== 'cô' ? ' selected' : ''}>Thầy</option><option value="cô"${m.xung === 'cô' ? ' selected' : ''}>Cô</option></select><select class="qtr-in mt-sel" data-mt="voice" data-i="${i}" aria-label="Giọng đọc câu gọi"><option value="nu"${m.voice !== 'nam' ? ' selected' : ''}>Giọng nữ</option><option value="nam"${m.voice === 'nam' ? ' selected' : ''}>Giọng nam</option></select><button type="button" class="qtr-btn ghost sm" data-a="mtvoice" data-i="${i}">${A.icon.play ? A.icon.play(14) : ''}Nghe thử</button><span class="qtr-mute">Chuông báo có học viên chờ đọc "Mời ${esc(m.xung === 'cô' ? 'cô' : 'thầy')} chuẩn bị"</span></div></div>
       <div class="mt-row"><span class="mt-lb">Thống kê</span>${stat(m.stats) || '<span class="qtr-mute">Chưa có lượt nào.</span>'}</div></section>`;
     return `<div class="qtr-ph"><div><h1>Tài khoản Mentor</h1><p class="qtr-mute">Mỗi Mentor đăng nhập Cổng Mentor bằng một token riêng. Bạn gửi token kèm link cổng qua Zalo hoặc email, nếu Mentor quên thì tạo token mới. Khi kết thúc ca, cổng tự đăng xuất. Mentor đang bị tạm khóa sẽ không vào trực được.</p></div><div class="qtr-ra"><button class="qtr-btn ghost" data-a="mtadd">${IC.plus} Thêm Mentor</button><button class="qtr-btn pri" data-a="mtsave" ${teamDirty || Object.keys(teamCodes).length ? '' : 'disabled'}>Lưu thay đổi</button></div></div>
-      ${teamLive() ? '' : `<section class="qtr-card"><p class="qtr-mute"><b>${A.mq.api() && A.mq.srv() === 'ok' ? 'Chưa nhập mật khẩu Mentor:' : 'Bản demo:'}</b> ${A.mq.api() && A.mq.srv() === 'ok' ? 'nhập mật khẩu quản trị (MENTOR_KEY) ở ô máy chủ thẻ <a href="' + secHref('mentorq') + '">Đang trực</a> để lưu danh sách Mentor lên máy chủ.' : 'chưa nối máy chủ nên danh sách chỉ lưu trên máy này để thử. Token tạo ở bản demo không đăng nhập được Cổng Mentor thật.'}</p></section>`}
+      ${teamLive() ? '' : `<section class="qtr-card"><p class="qtr-mute"><b>${A.mq.api() && A.mq.srv() === 'ok' ? 'Chưa nhập mật khẩu máy chủ:' : 'Bản demo:'}</b> ${A.mq.api() && A.mq.srv() === 'ok' ? 'nhập mật khẩu quản trị (MENTOR_KEY) ở ô máy chủ thẻ <a href="' + secHref('mentorq') + '">Đang trực</a> để lưu danh sách Mentor lên máy chủ.' : 'chưa nối máy chủ nên danh sách chỉ lưu trên máy này để thử. Token tạo ở bản demo không đăng nhập được Cổng Mentor thật.'}</p></section>`}
       <section class="qtr-card mt-link" data-tour-at="mt-link"><div><b>Link Cổng Mentor</b><br><span class="qtr-mute mono">${esc(portalUrl())}</span></div><div class="qtr-ra"><button class="qtr-btn ghost sm" data-a="mtcopy" data-v="${esc(portalUrl())}">${IC.copy} Chép link</button><a class="qtr-btn ghost sm" href="${esc(APP_URL ? portalUrl() : 'mentor.html')}" target="_blank" rel="noopener">${IC.ext} Mở thử cổng</a></div></section>
       ${teamDemoCard(L)}
       ${open.length ? `<a class="qtr-card qtr-link" href="${secHref('mtiss')}"><div><h3>${open.length} sự cố Mentor báo chưa xử lý</h3><p class="qtr-mute">Xem và xử lý ở Việc cần xử lý › Sự cố Mentor báo.</p></div>${IC.chev}</a>` : ''}
@@ -2234,7 +2234,7 @@
     isDraft: (k) => draftKeys().includes(k),
     appUrl: APP_URL,
     /* trang vẽ ở file riêng (src/admin/afi.js) */
-    navRedraw, secHref, pwBox, busy: qtrBusy, route: () => route
+    navRedraw, secHref, pwBox, keyHint: 'Khác mật khẩu đăng nhập trang quản trị và mã Mentor. Người cài máy chủ giữ mật khẩu này. Bạn nhập một lần, máy này nhớ cho mọi mục.', busy: qtrBusy, route: () => route
   };
   /* Mục đang mở không còn (vừa hoàn tác hoặc xóa) thì lùi về mục cha gần nhất */
   const goExisting = () => { const h = toInternal(location.hash); if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; let path = dec(parts.slice(1)); while (path.length && get(key, path) === undefined) path = path.slice(0, -1); const to = enc(key, path); if (to !== location.hash) { location.hash = to; return; } } rerender(); };
@@ -2318,6 +2318,7 @@
       if (st && st.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { const tint = (row && getComputedStyle(row).getPropertyValue('--vt').trim()) || '#E8F1FD'; try { st.animate([{ backgroundColor: tint }, { backgroundColor: getComputedStyle(st).backgroundColor }], { duration: 1400, easing: 'ease-out' }); } catch (er) { /* bỏ qua */ } }
       return; }
     if (a === 'mqqopen') { mqQOpen = !mqQOpen; return rerender(); }
+    if (a === 'mqtoasks') { let k = 0; const t = setInterval(() => { const x = document.querySelector('[data-tour-at="mq-asks"]'); if (x) x.scrollIntoView({ block: 'start' }); if (x || ++k > 20) clearInterval(t); }, 100); location.hash = b.getAttribute('href').split('#').pop(); return; }
     if (a === 'mqasks') { const t = document.querySelector('[data-tour-at="mq-asks"]'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (a === 'mqntab') { mqNTab = b.dataset.t; return rerender(); }
     /* Cổng Mentor */
@@ -2354,8 +2355,8 @@
         return;
       }
     }
-    if (a === 'mqkey') { const v = (root.querySelector('#mq-key') || {}).value || ''; if (v.length < 8) { A.toast('Mật khẩu Mentor cần ít nhất 8 ký tự, giống MENTOR_KEY ở máy chủ'); return; } localStorage.setItem(A.mq.AKEY, v); localStorage.removeItem('itts-mq-cfgsent'); A.mq.send('admin').then((r) => { A.toast(r && r.ok ? 'Đã lưu, máy chủ nhận mật khẩu' : 'Máy chủ chưa nhận mật khẩu này, kiểm tra lại MENTOR_KEY'); mqCfgSync(); rerender(); }); return; }
-    if (a === 'mqping') { A.mq.send('ping').then((r) => { A.toast(!r || !('zoom' in r) ? 'Máy chủ chưa trả lời như máy chủ Hỏi Mentor. Kiểm tra địa chỉ /exec, quyền truy cập "Bất kỳ ai", file mentor.gs và đã triển khai Phiên bản mới chưa' : 'Máy chủ trả lời. Zoom: ' + (r.zoom ? 'đã có khóa' : 'chưa có khóa') + ' · Mật khẩu Mentor: ' + (r.key ? 'đã đặt' : 'chưa đặt') + (r.rooms ? ' · Phòng Zoom: ' + Object.keys(r.rooms).length : '')); rerender(); }); return; }
+    if (a === 'mqkey') { const v = (root.querySelector('#mq-key') || {}).value || ''; if (v.length < 8) { A.toast('Mật khẩu máy chủ cần ít nhất 8 ký tự, giống MENTOR_KEY ở máy chủ'); return; } localStorage.setItem(A.mq.AKEY, v); localStorage.removeItem('itts-mq-cfgsent'); A.mq.send('admin').then((r) => { A.toast(r && r.ok ? 'Đã lưu, máy chủ nhận mật khẩu' : 'Máy chủ chưa nhận mật khẩu này, kiểm tra lại MENTOR_KEY'); mqCfgSync(); rerender(); }); return; }
+    if (a === 'mqping') { A.mq.send('ping').then((r) => { A.toast(!r || !('zoom' in r) ? 'Máy chủ chưa trả lời như máy chủ Hỏi Mentor. Kiểm tra địa chỉ /exec, quyền truy cập "Bất kỳ ai", file mentor.gs và đã triển khai Phiên bản mới chưa' : 'Máy chủ trả lời. Zoom: ' + (r.zoom ? 'đã có khóa' : 'chưa có khóa') + ' · Mật khẩu máy chủ: ' + (r.key ? 'đã đặt' : 'chưa đặt') + (r.rooms ? ' · Phòng Zoom: ' + Object.keys(r.rooms).length : '')); rerender(); }); return; }
     /* Ghi chú lượt: đánh giá nhanh, nhãn, tài liệu, lưu */
     if (a === 'mqhw' || a === 'mqhwx') { /* Giao bài luyện theo dạng câu: mở khối với dạng yếu nhất (hoặc dạng bấm ở gợi ý), hạn 3 ngày */
       const id = b.dataset.id, e = A.mq.read(false).list.concat(A.mq.read(false).hist).find((z) => z.id === id); if (!e) return;
@@ -2422,7 +2423,7 @@
         });
       return;
     }
-    if (a === 'mqans') { const t = root.querySelector(`[data-mqans="${CSS.escape(b.dataset.id)}"]`), v = t ? t.value.trim() : ''; if (!v) { A.toast('Gõ câu trả lời trước khi gửi', 'warn'); return; } delete mqAnsD[b.dataset.id]; dkSet('a:' + b.dataset.id, null); A.mq.answer(b.dataset.id, v, 'Mentor'); log('Trả lời câu hỏi Mentor'); A.toast('Đã gửi trả lời, học viên thấy ngay trong app'); return rerender(); }
+    if (a === 'mqans') { const t = root.querySelector(`[data-mqans="${CSS.escape(b.dataset.id)}"]`), v = t ? t.value.trim() : ''; if (!v) { A.toast('Gõ câu trả lời trước khi gửi', 'warn'); return; } delete mqAnsD[b.dataset.id]; dkSet('a:' + b.dataset.id, null); A.mq.answer(b.dataset.id, v, 'Mentor'); log('Trả lời câu hỏi Mentor'); (A.mq.api() ? A.mq.sent() : Promise.resolve(true)).then((ok) => { A.toast(ok ? 'Đã gửi trả lời, học viên thấy ngay trong app' : 'Câu này chưa gửi được: có thể Mentor khác vừa trả lời rồi. Bạn xem lại danh sách nhé.', ok ? 'ok' : 'warn'); }); return rerender(); }
     if (a === 'csf') { csFilter = b.dataset.f; return rerender(); }
     if (a === 'csdel') { A.dialog({ title: 'Xóa yêu cầu này?', html: '<p class="muted">Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.saveConsults(A.consults().filter((x) => x.id !== b.dataset.id)); rerender(); } }); return; }
     if (a === 'rpf') { rpFilter = b.dataset.f; return rerender(); }

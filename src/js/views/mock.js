@@ -93,7 +93,8 @@
     /* Thời gian đã dùng của phần đang thi (theo đồng hồ làm bài); cộng dồn thời gian cho bài đọc / task viết đang mở */
     const el = (s) => SECS[s].mins * 60 - D.left[s];
     const acct = () => { const s = D.sec; if (s !== 1 && s !== 2) return; const e = el(s), k = s === 1 ? 'R' : 'W', t = D.tab || 0; D.tm.tab[k][t] = (D.tm.tab[k][t] || 0) + Math.max(0, e - (D.tm.mk || 0)); D.tm.mk = e; if (s === 1) A.tm.mark(D.tm.R, e); };
-    const stop = () => { if (run) run(); run = null; if (tick) clearInterval(tick); tick = null; A.tts.stop(); playing = null; if (sp && sp.t) clearInterval(sp.t); sp = null; };
+    const gk = (i) => 'm|' + id + '|' + i; /* khóa bản ghi âm của từng câu Nói */
+    const stop = () => { A.ghi.stop(); if (run) run(); run = null; if (tick) clearInterval(tick); tick = null; A.tts.stop(); playing = null; if (sp && sp.t) clearInterval(sp.t); sp = null; };
     const right = (items, picks) => items.filter((q, i) => picks[i] === q.a).length;
     const scoreL = () => half(right(LI, D.pL) / Math.max(1, LI.length) * 10), scoreR = () => half(right(RI, D.pR) / Math.max(1, RI.length) * 10);
 
@@ -150,7 +151,7 @@
       const tabs = `<div class="mk-tabs">${T.W.map((w, i) => `<button data-tab="${i}" aria-pressed="${t === i}">${w.task} · ${w.min}+ từ (${A.words(D.texts[i])} từ)</button>`).join('')}</div>`;
       return `<div class="stack">${tabs}<div class="exam ex-write"><div class="stack"><div class="card pad stack"><div class="eyebrow">${W.task} · gợi ý ${W.mins} phút · chiếm ${t ? '2/3' : '1/3'} điểm Viết</div><p style="font-size:17px;line-height:1.6">${esc(W.prompt)}</p></div>
         <label for="essay" class="vh">Bài viết</label><textarea id="essay" class="write" style="min-height:340px" placeholder="Bắt đầu viết…" ${done ? 'disabled' : ''}>${esc(D.texts[t])}</textarea>
-        <div class="row"><span class="wc ${n >= W.min ? 'ok' : ''}" id="wc">${n} / ${W.min} từ</span>${done ? '' : `<span class="row" style="gap:8px">${t === 0 ? '<button class="btn b-o" data-act="nexttab">Task 2 ›</button>' : ''}<button class="btn b-r" data-act="submitsec">${sure ? 'Bấm lần nữa để nộp phần Viết' : 'Nộp bài Viết'}</button></span>`}</div></div>
+        <div class="row"><span class="wc ${n >= W.min ? 'ok' : ''}" id="wc">${n} / ${W.min} từ</span>${done ? '' : `<span class="row" style="gap:8px">${t === 0 ? '<button class="btn b-o" data-act="nexttab">Task 2 ›</button>' : ''}<button class="btn b-r" data-act="submitsec">${sure ? `${T.W.map((w, i) => (A.words(D.texts[i]) < w.min ? `${w.task} mới có ${A.words(D.texts[i])}/${w.min} từ. ` : '')).join('')}Bấm lần nữa để nộp` : 'Nộp bài Viết'}</button></span>`}</div></div>
         <div class="stack sticky"><div class="card pad stack"><b>Tiêu chí chấm</b><ul class="mk-ul">${W.checks.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>${done ? `<div class="card pad stack"><b>Bài mẫu / dàn ý</b><p style="white-space:pre-line;font-size:15px;line-height:1.7">${esc(W.sample)}</p></div>` : '<div class="card pad muted" style="font-size:14px">Bài mẫu hiện sau khi nộp toàn bộ bài thi.</div>'}</div></div></div>`;
     }
     function speaking() {
@@ -161,8 +162,8 @@
           ${s.options ? `<div class="options3">${s.options.map((o, i) => `<div><b>${i + 1}.</b> ${esc(o)}</div>`).join('')}</div><p class="muted" style="font-size:14px">Bạn chọn giải pháp tốt nhất, giải thích lý do chọn và lý do không chọn hai giải pháp còn lại.</p>` : ''}
           ${s.mind ? `<div class="mind"><div class="mind-h">Gợi ý triển khai</div>${s.mind.map((x, i) => `<div class="n"><span>${i + 1}</span>${esc(x)}</div>`).join('')}</div>${s.follow ? `<div class="mk-follow"><b>Câu hỏi mở rộng (giám khảo có thể hỏi thêm)</b><ul>${s.follow.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}` : ''}</div></div>
         <div class="rec"><button class="btn btn-sm ${ph === 'speak' ? 'b-dark' : 'b-r'}" data-act="spk">${icon.mic()} ${ph === 'prep' && !sp ? 'Bắt đầu chuẩn bị' : ph === 'prep' ? 'Bỏ qua chuẩn bị' : ph === 'speak' ? 'Dừng' : ph === 'end' ? 'Nói lại' : 'Bắt đầu nói'}</button>
-          <span class="hint">${ph === 'prep' && sp ? 'Đang chuẩn bị, ghi nhanh ý chính…' : ph === 'speak' ? 'Đang tính giờ nói…' : ph === 'end' ? 'Hết giờ rồi! Bạn bấm Tiếp để sang câu sau.' : 'Bấm để bắt đầu.'}</span>
-          <span class="clock ${tm <= 5 && sp ? 'low' : ''}" id="sclock">${A.fmt(tm)}</span></div>
+          <span class="hint">${ph === 'prep' && sp ? 'Đang chuẩn bị, ghi nhanh ý chính…' : ph === 'speak' ? 'Đang tính giờ nói…' : ph === 'end' ? (sp.cut ? 'Đã dừng. Bạn bấm Tiếp để sang câu sau.' : 'Hết giờ rồi! Bạn bấm Tiếp để sang câu sau.') : 'Bấm để bắt đầu.'}</span>
+          <span class="clock ${tm <= 5 && sp ? 'low' : ''}" id="sclock">${A.fmt(tm)}</span></div>${ph === 'end' ? A.ghi.html(gk(D.st)) : ''}
         <div class="q-foot"><span></span><span class="mid">${D.st + 1}/${T.S.length}</span><button class="btn b-r" data-act="snext">${D.st === T.S.length - 1 ? 'Nộp bài thi' : 'Tiếp →'}</button></div></div></div>`;
     }
     function intro() {
@@ -189,8 +190,8 @@
       return `<div class="stack mk-res"><section class="card pad score rl-score"><div><div class="eyebrow">Kết quả thi thử</div><div class="big">${all == null ? '…' : all.toFixed(1)}<small style="font-size:20px;color:var(--mute)">/10</small></div><p class="muted">${all == null ? 'Bạn tự chấm phần Viết và Nói để xem điểm tổng và trình độ ước tính nhé.' : (/^Chưa/.test(A.mockBand(all)) ? A.mockBand(all) : 'Ước tính ' + A.mockBand(all)) + '. Điểm tổng là trung bình 4 kỹ năng, làm tròn 0,5.'}</p>${say}</div><div class="chips" style="margin-left:auto"><button class="btn b-o" data-act="again">Thi lại</button><a class="btn b-r" href="#/thi-thu">Đề khác</a></div></section>
         ${fl}<div class="mk-scores">${box('Nghe', 'listening', L, '<small>' + right(LI, D.pL) + '/' + LI.length + ' câu đúng</small>')}${box('Đọc', 'reading', R, '<small>' + right(RI, D.pR) + '/' + RI.length + ' câu đúng</small>')}${box('Viết', 'writing', W, pick('W'))}${box('Nói', 'speaking', S, pick('S'))}</div>
         <div class="mk-note-row"><p class="muted mk-note">${esc((A.UI_TEXT || {}).mkScoreNote || 'Điểm Nghe và Đọc được quy đổi từ số câu đúng sang thang 10, nên có thể lệch một chút so với bảng quy đổi chính thức. Với phần Viết và Nói, bạn tự chấm theo tiêu chí và bài mẫu bên dưới, hoặc chọn gói Chấm Mock test 1-1 để Mentor chấm.')}</p>${A.comboBtn()}</div>${tmReview()}
-        ${A.wbook && A.wbook.count('m', T.id) ? `<div class="ws-res">${A.wbook.link('m', T.id)}<span class="muted">Bạn xem lại và làm lại những câu Nghe, Đọc đã sai của đề này ngay trong sổ.</span></div>` : ''}<div class="mk-tabs">${[['L', 'Xem lại Nghe'], ['R', 'Xem lại Đọc'], ['W', 'Bài Viết + bài mẫu']].map((x) => `<button data-rev="${x[0]}" aria-pressed="${rev === x[0]}">${x[1]}</button>`).join('')}</div>
-        ${rev === 'L' ? listening(true) : rev === 'R' ? reading(true) : writing(true)}</div>`;
+        ${A.wbook && A.wbook.count('m', T.id) ? `<div class="ws-res">${A.wbook.link('m', T.id)}<span class="muted">Bạn xem lại và làm lại những câu Nghe, Đọc đã sai của đề này ngay trong sổ.</span></div>` : ''}<div class="mk-tabs">${[['L', 'Xem lại Nghe'], ['R', 'Xem lại Đọc'], ['W', 'Bài Viết + bài mẫu'], ['S', 'Bài Nói']].map((x) => `<button data-rev="${x[0]}" aria-pressed="${rev === x[0]}">${x[1]}</button>`).join('')}</div>
+        ${rev === 'L' ? listening(true) : rev === 'R' ? reading(true) : rev === 'S' ? A.ghi.list(T.S.map((s, i) => ({ t: s.q, k: gk(i), s: s.sample || '' }))) : writing(true)}</div>`;
     }
     function body() {
       if (D.sec === -1) return intro();
@@ -232,16 +233,17 @@
       const s = T.S[D.st];
       const run = (phase, secs) => {
         if (sp && sp.t) clearInterval(sp.t);
+        if (phase === 'speak') A.ghi.start(gk(D.st)); else A.ghi.stop();
         sp = { phase, time: secs, t: setInterval(() => {
           sp.time--; const el = document.getElementById('sclock');
-          if (sp.time <= 0) { clearInterval(sp.t); if (sp.phase === 'prep') run('speak', s.lim); else sp = { phase: 'end', time: 0 }; draw(); return; }
+          if (sp.time <= 0) { clearInterval(sp.t); if (sp.phase === 'prep') run('speak', s.lim); else { sp = { phase: 'end', time: 0 }; A.ghi.stop(() => root && draw()); } draw(); return; }
           if (el) { el.textContent = A.fmt(sp.time); el.classList.toggle('low', sp.time <= 5); }
         }, 1000) };
         draw();
       };
       if (!sp) return run(s.prep ? 'prep' : 'speak', s.prep || s.lim);
       if (sp.phase === 'prep') return run('speak', s.lim);
-      if (sp.phase === 'speak') { clearInterval(sp.t); sp = { phase: 'end', time: 0 }; return draw(); }
+      if (sp.phase === 'speak') { clearInterval(sp.t); sp = { phase: 'end', time: sp.time, cut: 1 }; A.ghi.stop(() => root && draw()); return draw(); }
       run('speak', s.lim);
     }
     function audioText(g) { const [p, i] = g.split('-'); return p === 'p1' ? T.L.p1[+i][0] : (p === 'p2' ? T.L.p2 : T.L.p3)[+i].audio; }
@@ -253,7 +255,7 @@
       onClick(b) {
         const d = b.dataset;
         if (d.flag && D.sec < 4) { if (D.fl[d.flag]) delete D.fl[d.flag]; else D.fl[d.flag] = 1; save(); draw(); return; }
-        if (d.act === 'start') { D.sec = 0; D.tab = 0; save(); draw(false); startTimer(); return; }
+        if (d.act === 'start') { D.sec = 0; D.tab = 0; save(); draw(false); scrollTo({ top: 0 }); startTimer(); return; }
         if (d.l && D.sec === 0) { const [i, k] = d.l.split(':').map(Number); A.tm.pick(D.tm.L, i, k, D.pL[i], el(0)); D.pL[i] = k; sure = false; save(); }
         else if (d.r && D.sec === 1) { const [i, k] = d.r.split(':').map(Number); A.tm.pick(D.tm.R, i, k, D.pR[i], el(1)); D.pR[i] = k; sure = false; save(); }
         else if (d.lgo != null) { const i = +d.lgo; D.tab = LI[i].part - 1; draw(); const el = root.querySelector(`[data-l^="${i}:"]`); if (el) el.closest('.eq, .mk-sub').scrollIntoView({ block: 'center' }); return; }
@@ -272,7 +274,7 @@
           return nextSec();
         }
         else if (d.act === 'spk') return spk();
-        else if (d.act === 'snext') { if (sp && sp.t) clearInterval(sp.t); sp = null; if (D.st < T.S.length - 1) { D.st++; save(); } else return nextSec(); }
+        else if (d.act === 'snext') { A.ghi.stop(); if (sp && sp.t) clearInterval(sp.t); sp = null; if (D.st < T.S.length - 1) { D.st++; save(); } else return nextSec(); }
         else if (d.act === 'again') { stop(); D = fresh(); save(); draw(false); scrollTo({ top: 0 }); return; }
         else return;
         draw();

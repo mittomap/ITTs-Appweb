@@ -78,6 +78,7 @@
   /* Đang phát audio hoặc đang ghi âm: coi là đang học dù không bấm gì */
   setInterval(() => { if (cur && !document.hidden && ((A.tts && A.tts.speaking) || (cur.busy && cur.busy()))) act(); }, 5000);
 
+  let fMemo = {};
   const pace = {
     est,
     /* Bắt đầu (hoặc tiếp tục) đo một hoạt động. Gọi lại với cùng k thì không làm gì. */
@@ -136,6 +137,11 @@
     /* Hệ số thời lượng buổi học: thời gian thật ở các phần học đã đo đủ (≥ 80% số trang) so với thời lượng chuẩn của phần.
        Cần ≥ 3 phần; lấy trung vị, giới hạn 0,7–1,6. Chưa đủ dữ liệu: 1. */
     factor() {
+      /* Lộ trình gọi hàm này hàng trăm lần trong một lượt vẽ: chỉ tính lại khi có câu trả lời mới */
+      const S0 = P().s, k0 = S0.length + '|' + ((S0[S0.length - 1] || {}).at || '') + '|' + (A.auth ? A.auth.who : ''); if (fMemo.k === k0 && Date.now() - fMemo.t < 5000) return fMemo.v;
+      const v = pace._factor(); fMemo = { k: k0, t: Date.now(), v }; return v;
+    },
+    _factor() {
       const S = P().s.filter((s) => /^l:/.test(s.k) && !s.rd && s.d != null && !s.dx), parts = {};
       S.forEach((s) => { const [, sid, pi, gi] = s.k.split(':'), key = sid + ':' + pi; (parts[key] = parts[key] || {})[gi] = s; });
       const ratios = [];

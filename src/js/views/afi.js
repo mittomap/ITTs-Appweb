@@ -66,7 +66,7 @@
         <div class="afi-vb stack"><div class="afi-vm"><span class="afi-code">${F.show(g.code)}</span>${!g.start && g.until && !(o || {}).done ? `<span>${T('vcHan', v)}</span>` : ''}</div>${g.note ? `<p class="muted">${esc(g.note)}</p>` : ''}${foot}</div></section>`; };
     const doneCard = (g) => { const R = mineOn(), L1 = U(g), x = R && R.cids.length && R.cids.every((c) => R.how[c] === 'ext');
       return ticket(g, `<div class="afi-ok"><span class="afi-tick">${icon.check(18)}</span><div><h3 class="afi-t">${x ? T('doneExt', V(g)) : T('doneTitle', Object.assign(V(g), { khoa: V(g).khoa.replace(/^Lộ/, 'lộ').replace(/, Lộ/g, ', lộ') }))}</h3>${L1.map((u) => `<p class="muted">${L1.length > 1 ? esc(u.name) + ' · ' : ''}${esc(endOf(u))}</p>`).join('')}</div></div>
-        ${((q) => (q ? `</div></section>${q}<section><div class="stack">` : ''))(L1.map((u) => (u.ex ? A.startAsk(u.ex) : '')).join(''))}${L1.map((u, i) => `<a class="btn ${i ? 'b-o' : 'b-r'}" href="${u.ex ? A.url.courses() : A.url.course(u.cid)}">${L1.length > 1 ? 'Vào ' + esc(u.name.replace(/^Lộ/, 'lộ')) : 'Vào học'}</a>`).join('')}`, { mood: 'win', done: true }); };
+        ${((q) => (q ? `</div></section>${q}<section><div class="stack">` : ''))(L1.map((u) => (u.ex ? A.startAsk(u.ex) : '')).join(''))}${L1.map((u, i) => `<a class="btn ${i ? 'b-o' : 'b-r'}" data-gomine href="${u.ex ? A.url.courses() : A.url.course(u.cid)}">${L1.length > 1 ? 'Vào ' + esc(u.name.replace(/^Lộ/, 'lộ')) : 'Vào học'}</a>`).join('')}`, { mood: 'win', done: true }); };
     const payOf = (g) => U(g).map((u) => { const c = A.findCourse(u.cid), full = F.fullPrice(g.months, c.exam); return { u, full, price: F.cutPrice(full, g.pct) }; });
     const prLine = (W) => { const s = W.reduce((t, x) => t + x.price, 0), f = W.reduce((t, x) => t + x.full, 0); return `<div class="afi-pay"><span>${T('payLeft')}</span><span><s>${A.money(f)}</s> <b>${A.money(s)}</b></span></div>`; };
     const payCard = (g) => { const v = V(g), W = payOf(g).filter((x) => A.afiPlans(A.findCourse(x.u.cid)).some((p) => p.afi === code));
@@ -87,7 +87,7 @@
       S.acting = true; const pr = F.activate(code, ph, S.cid, S.pw).then((r) => {
         S.acting = false; if (r.g) S.g = r.g;
         if (r.ok) { const pf = A.store.get().profile; if (pf && !pf.phone) pf.phone = ph; if (g.pct >= 100 && F.mine()[code]) F.dropOrder(F.mine()[code].cids); scrollTo(0, 0); }
-        else if (r.error === 'phone') S.fe = F.tx('errPhone', V(S.g)); else if (r.error === 'devs') S.devErr = 'errDevs'; else if (r.error === 'passlock') S.devErr = 'errPassLock'; else if (r.error === 'pass') { S.pwErr = !!S.pwAsk; S.pwAsk = true; S.pw = ''; } else if (r.error === 'cid') { S.cid = F.picked[code] = ''; S[choose(S.g) ? 'cidErr' : 'fe'] = F.tx('pickGone'); } else if (!/^(off|exp|cid)$/.test(r.error)) A.toast(F.tx(r.error === 'old' ? 'errOld' : 'errNet'), { type: 'err' });
+        else if (r.error === 'phone') S.fe = F.tx('errPhone', V(S.g)); else if (r.error === 'devs') S.devErr = 'errDevs'; else if (r.error === 'dup') S.fe = F.tx('errDup', V(S.g)); else if (r.error === 'passlock') S.devErr = 'errPassLock'; else if (r.error === 'pass') { S.pwErr = !!S.pwAsk; S.pwAsk = true; S.pw = ''; } else if (r.error === 'cid') { S.cid = F.picked[code] = ''; S[choose(S.g) ? 'cidErr' : 'fe'] = F.tx('pickGone'); } else if (!/^(off|exp|cid)$/.test(r.error)) A.toast(F.tx(r.error === 'old' ? 'errOld' : 'errNet'), { type: 'err' });
         redraw();
       }); const bt = document.querySelector('[data-afiform="act"] button'); if (bt) A.busyBtn(pr, bt);
     };

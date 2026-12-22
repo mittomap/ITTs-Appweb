@@ -278,7 +278,7 @@
           if (/^(exam|goal|now|nowMode|focus)$/.test(q)) { S.picks = null; S.plan = null; }
           if (q === 'exam') { S.goal = mineOf(v); S.now = ''; S.tested = ''; S.tOpen = false; }
           if (q === 'exam' || q === 'goal' || q === 'hpd') toProfile(S, q);
-          if (q === 'now' && A.startNeed && A.startNeed(S.exam)) { save(S); A.startAdopt(S.exam); }
+          if (q === 'now' && A.startNeed && A.startNeed(S.exam)) { save(S); A.startAdopt(S.exam); } else if (q === 'now' && A.startOffer) { save(S); setTimeout(() => A.startOffer(S.exam), 50); }
           return true;
         }
         if (b.dataset.gopt) { const R = calc(), a = R.addons.find((x) => x.id === b.dataset.gopt); if (!a) return; S.gopt = Object.assign({}, S.gopt, { [a.grp]: a.id }); S.undo = null; S.picks = R.picks.filter((id) => (R.addons.find((x) => x.id === id) || {}).grp !== a.grp).concat(a.id); return true; } /* bấm Theo buổi / Không giới hạn là chọn luôn mục đó */ /* đổi Theo buổi / Không giới hạn: đang tích thì đổi luôn mục đã tích */

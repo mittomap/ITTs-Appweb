@@ -20,6 +20,15 @@
   A.loginHint = (mode, code) => { const h = T('loginHint'); if (h && mode === 'signup') { const F = A.afi, f = { '#lg-n': 'Nguyễn Minh Anh', '#lg-ph': '09' + String(Math.random()).slice(2, 10).padEnd(8, '7'), '#lg-pw': '12345' };
     return A.demoFill(T('signupDemo', 'Bấm để điền:'), [{ t: T('signupDemoInfo', 'Thông tin'), f }].concat(F && F.cfg().on !== false && F.demoOn() && !code ? [{ t: T('signupDemoCode', 'Mã kích hoạt'), get: 'afi', in: '#lg-code' }] : [])); }
     const d = A.demoHint(h, ['#lg-u', '#lg-p']); if (d) return d; return h ? `<p class="lg-hint">${A.icon.info ? A.icon.info(16) : ''}<span>${esc(h)}</span></p>` : ''; };
+  /* '' là đã vào (trang tự tải lại); khác '' là câu báo lỗi */
+  const tkGo = async (mode, phone, pw, N, truoc) => {
+    const sk = await A.tk.mark(phone, pw);
+    if (mode === 'signup') { if (await A.tk.taken(phone, pw)) return T('tkTaken', 'Số này đã có tài khoản. Bạn bấm Đăng nhập nhé.'); if (truoc) truoc(); return A.auth.signup(Object.assign({}, N, { sk })); }
+    const m = A.auth.login(phone, pw, { sk }); if (!m) return ''; /* có trên máy này và đúng mật khẩu */
+    const e = await A.tk.login(phone, pw); if (!e) return '';
+    return e === 'pass' ? T('tkBad', 'Mật khẩu chưa đúng. Quên mật khẩu thì bạn nhắn Zalo cho trung tâm để đặt lại nhé.') : e === 'lock' ? T('tkLock', 'Mật khẩu sai quá nhiều lần. Bạn thử lại sau 1 giờ, hoặc nhắn trung tâm nhé.')
+      : e === 'none' ? T('tkNone', 'Chưa có tài khoản với số này. Bạn bấm Tạo tài khoản nhé.') : /Mật khẩu/.test(m) ? m : T('tkNet', 'Chưa kiểm tra được số điện thoại này vì mạng trục trặc. Bạn thử lại nhé.');
+  };
   A.loginDlg = (why, tab) => {
     if (!A.auth || !A.auth.guest) return;
     let mode = tab === 'signup' || (tab == null && why === 'buy') ? 'signup' : 'login', err = ''; /* khách bấm thanh toán: phần lớn là người mới, mở sẵn thẻ Tạo tài khoản */
@@ -79,15 +88,24 @@
           if (!r.ok && r.error === 'code') return bad(F.tx('errCode'));
           if (g.st === 'off' || g.st === 'exp') return bad(F.tx(g.st === 'off' ? 'errOff' : 'errExp', v));
           if (g.tail && N.phone.replace(/\D/g, '').slice(-3) !== g.tail) return bad(F.tx('errPhone', v));
+          if (A.tk) { busy = true; return tkGo('signup', N.phone.replace(/\D/g, ''), N.pass, N, () => F.setGo(c)).then((m) => { busy = false; if (!m) return; err = { m, f: 'ph' }; paint(true); }); }
           F.setGo(c); A.auth.signup(N); /* mất mạng: vẫn tạo tài khoản, trang mã có nút Thử lại */
         }), el.querySelector('.lg-go')); return;
       }
       if (mode === 'login' && cv && codeOn && F.codeOf(cv).length === 8) F.setGo(cv);
-      const m = mode === 'login' ? A.auth.login(val('u'), val('p')) : A.auth.signup(N);
+      /* Số điện thoại: hỏi cả máy chủ (js/dong-bo.js), để đăng nhập được trên máy khác và không tạo trùng. demo, admin: chỉ có trên máy */
+      const phone = mode === 'login' ? val('u').replace(/\D/g, '') : N.phone.replace(/\D/g, '');
+      if (A.tk && /^0\d{9}$/.test(phone) && !/[a-z]/i.test(mode === 'login' ? val('u') : '') && (mode === 'login' ? val('p') : !A.auth.signupErr(N))) {
+        busy = true; el.querySelectorAll('.lg-form input').forEach((i) => { i.readOnly = true; });
+        A.busyBtn(tkGo(mode, phone, mode === 'login' ? val('p') : N.pass, N).then((m) => { busy = false; if (m && el.isConnected) fail(m); }), el.querySelector('.lg-go')); return;
+      }
+      fail(mode === 'login' ? A.auth.login(val('u'), val('p')) : A.auth.signup(N));
+      function fail(m) {
       if (m && codeOn) { F.putGo(''); if (location.href !== h0) history.replaceState(null, '', h0); }
       if (!m) return; /* đúng: trang tải lại với tài khoản mới */
       const f = mode === 'login' ? (/Mật khẩu/.test(m) ? 'p' : 'u') : /họ tên/i.test(m) ? 'n' : /điện thoại|Số này/.test(m) ? 'ph' : 'pw';
       err = { m, f }; paint(true);
+      }
     });
     el.addEventListener('input', (e) => { if (e.target.id === 'lg-code') code = e.target.value.trim(); });
     document.addEventListener('keydown', key, true);
@@ -103,7 +121,7 @@
   };
   document.addEventListener('change', (e) => { const t = e.target; if (t.dataset && t.dataset.passshow != null) t.form.querySelectorAll('#pw-old,#pw-new').forEach((i) => { i.type = t.checked ? 'text' : 'password'; }); });
   document.addEventListener('submit', (e) => { const f = e.target; if (!f.matches || !f.matches('[data-passform]')) return; e.preventDefault(); e.stopPropagation();
-    const v = (id) => f.querySelector('#pw-' + id), r = A.auth.changePass(v('old').value, v('new').value);
+    const v = (id) => f.querySelector('#pw-' + id), r = A.auth.changePass(v('old').value, v('new').value); if (!r && A.tk) A.tk.pass(v('old').value, v('new').value);
     f.querySelectorAll('.er-err').forEach((x) => { x.hidden = true; }); if (r) { const p = v(r.f).parentElement.querySelector('.er-err'); p.textContent = r.m; p.hidden = false; v(r.f).focus(); return; }
     const x = document.querySelector('.dlg-back .dlg-x'); if (x) x.click(); A.toast(T('passOk', 'Bạn đã đổi mật khẩu. Lần sau, bạn đăng nhập bằng mật khẩu mới nhé.'), 'ok'); }, true);
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-passdlg]'); if (b) { e.preventDefault(); e.stopPropagation(); A.passDlg(); } }, true);

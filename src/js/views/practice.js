@@ -90,7 +90,7 @@
     const m = A.skMeta(T.skill), EX = A.examOf(T), v35 = A.isV35(T);
     let left = T.mins * 60, clk = null, run = null, tick = null, done = false, picks = {}, chk = {}, text = '', checks = {}, playing = null, stage = 0, sp = null, root, tmr = A.tm.blank(), fl = {}, only = 'all', said = false;
     const K = 'p:' + id + (pm ? ':l' : ''); A.rl.reset(K);
-    const stop = () => { if (run) run(); run = null; if (tick) clearInterval(tick); tick = null; A.tts.stop(); if (sp && sp.t) clearInterval(sp.t); };
+    const stop = () => { if (run) run(); run = null; if (tick) clearInterval(tick); tick = null; A.tts.stop(); A.ghi.stop(); if (sp && sp.t) clearInterval(sp.t); };
     /* Giữ bài đang làm khi tải lại trang (F5) */
     /* Không bấm giờ: nháp ở localStorage, đóng tab hay hôm sau vẫn làm tiếp. Có bộ đếm: chỉ giữ trong tab vì đồng hồ vẫn chạy */
     const DK = 'itts-exam-' + id + (pm ? '-l' : ''), DS = pm ? localStorage : sessionStorage;
@@ -103,6 +103,7 @@
     const PATH = T.mixOf ? [A.PRACTICE.indexOf(T.mixOf), 'blocks', T.bi] : [A.PRACTICE.indexOf(T)];
     const doneL = host ? A.uiTx('mixPartDone') : pm ? 'Xem kết quả' : 'Nộp bài';
     /* Soạn bài trước khi nói (soan-noi.js): chỉ khi không có Bộ đếm (đi thi thì không có chỗ soạn) */
+    const gk = (i) => 'p|' + T.id + '|' + i; /* khóa bản ghi âm của từng câu Nói */
     const SN = () => { const s = T.stages && pm && T.stages[stage]; return s ? snOf(s, { run: !!sp && sp.phase === 'speak' }) : null; };
     const mine = (s) => pm && !!A.sn.html(snOf(s, { done: true }));
     const prep = (s) => (SN() && A.sn.text(SN().key).trim() ? 0 : s.prep); /* đã soạn bài thì nói luôn, khỏi chờ giờ chuẩn bị */
@@ -172,7 +173,7 @@
       }
       // speaking
       if (stage >= T.stages.length) {
-        return `<div class="exam" style="grid-template-columns:minmax(0,720px);justify-content:center"><div class="card end">${cam(host && !said ? 'think' : 'happy', 72)}<h3>${esc(host && !said ? A.uiTx('spkSkip') : 'Hoàn thành phần Nói!')}</h3>${T.stages.some((s) => s.sample || mine(s)) ? `${T.stages.some((s) => s.sample) ? `<p class="muted">${esc(A.uiTx('spkDone'))}</p>` : ''}<div class="spk-rv">${T.stages.map((s, i) => !s.sample && !mine(s) ? '' : `<details class="mk-tr"><summary>${i + 1}. ${esc(s.q)}</summary>${s.sample ? `<div class="transcript">${esc(s.sample)}</div>` : ''}${pm ? A.sn.html(snOf(s, { done: true, open: true })) : ''}</details>`).join('')}</div>` : ''}${host ? host.foot() + '</div></div>' : `<div class="chips"><button class="btn b-o" data-act="again">Làm lại</button><a class="btn b-r" href="#/luyen-tap">Đề khác</a></div></div></div>`}`;
+        return `<div class="exam" style="grid-template-columns:minmax(0,720px);justify-content:center"><div class="card end">${cam(host && !said ? 'think' : 'happy', 72)}<h3>${esc(host && !said ? A.uiTx('spkSkip') : 'Hoàn thành phần Nói!')}</h3>${T.stages.some((s, i) => s.sample || mine(s) || A.ghi.has(gk(i))) ? `${T.stages.some((s) => s.sample) ? `<p class="muted">${esc(A.uiTx('spkDone'))}</p>` : ''}<div class="spk-rv">${T.stages.map((s, i) => !s.sample && !mine(s) && !A.ghi.has(gk(i)) ? '' : `<details class="mk-tr"><summary>${i + 1}. ${esc(s.q)}</summary>${A.ghi.html(gk(i))}${s.sample ? `<div class="transcript">${esc(s.sample)}</div>` : ''}${pm ? A.sn.html(snOf(s, { done: true, open: true })) : ''}</details>`).join('')}</div>` : ''}${host ? host.foot() + '</div></div>' : `<div class="chips"><button class="btn b-o" data-act="again">Làm lại</button><a class="btn b-r" href="#/luyen-tap">Đề khác</a></div></div></div>`}`;
       }
       const s = T.stages[stage], pr = prep(s), ph = sp ? sp.phase : (pr ? 'prep' : 'ready'), tm = sp ? sp.time : (pr || s.lim);
       return `<div class="exam" style="grid-template-columns:minmax(0,820px);justify-content:center"><div class="card q-card">
@@ -183,7 +184,7 @@
         ${SN() ? A.sn.html(SN()) : ''}
         <div class="rec"><button class="btn btn-sm ${ph === 'speak' ? 'b-dark' : 'b-r'}" data-act="spk">${icon.mic()} ${ph === 'prep' && !sp ? 'Bắt đầu chuẩn bị' : ph === 'prep' ? 'Bỏ qua chuẩn bị' : ph === 'speak' ? 'Dừng' : ph === 'end' ? 'Nói lại' : 'Bắt đầu nói'}</button>
           <span class="hint">${ph === 'prep' && sp ? 'Đang chuẩn bị, ghi nhanh ý chính…' : ph === 'speak' ? 'Đang tính giờ nói…' : ph === 'end' ? (sp.cut ? 'Đã dừng. Bạn bấm Tiếp để sang câu sau.' : 'Hết giờ rồi! Bạn bấm Tiếp để sang câu sau.') : 'Bấm để bắt đầu.'}</span>
-          <span class="clock ${tm <= 5 && sp ? 'low' : ''}" id="sclock">${A.fmt(tm)}</span></div>
+          <span class="clock ${tm <= 5 && sp ? 'low' : ''}" id="sclock">${A.fmt(tm)}</span></div>${ph === 'end' ? A.ghi.html(gk(stage)) : ''}
         ${s.sample ? `<details class="mk-tr"><summary>Xem câu trả lời mẫu</summary><div class="transcript">${esc(s.sample)}</div></details>` : ''}
         <div class="q-foot"><button class="btn b-o" data-act="sprev" ${stage === 0 ? 'disabled' : ''}>‹ Câu trước</button><span class="mid">${stage + 1}/${T.stages.length}</span><button class="btn b-r" data-act="snext">${stage === T.stages.length - 1 ? 'Hoàn thành' : 'Tiếp →'}</button></div></div></div>`;
     }
@@ -218,16 +219,17 @@
       const s = T.stages[stage];
       const run = (phase, secs) => {
         if (sp && sp.t) clearInterval(sp.t);
+        if (phase === 'speak') A.ghi.start(gk(stage)); else A.ghi.stop();
         sp = { phase, time: secs, t: setInterval(() => {
           sp.time--; const el = document.getElementById('sclock');
-          if (sp.time <= 0) { clearInterval(sp.t); if (sp.phase === 'prep') run('speak', s.lim); else { sp = { phase: 'end', time: 0 }; } draw(); return; }
+          if (sp.time <= 0) { clearInterval(sp.t); if (sp.phase === 'prep') run('speak', s.lim); else { sp = { phase: 'end', time: 0 }; A.ghi.stop(() => root && draw()); } draw(); return; }
           if (el) { el.textContent = A.fmt(sp.time); el.classList.toggle('low', sp.time <= 5); }
         }, 1000) };
         draw();
       };
       if (!sp) return run(prep(s) ? 'prep' : 'speak', prep(s) || s.lim);
       if (sp.phase === 'prep') return run('speak', s.lim);
-      if (sp.phase === 'speak') { clearInterval(sp.t); sp = { phase: 'end', time: sp.time, cut: 1 }; return draw(); }
+      if (sp.phase === 'speak') { clearInterval(sp.t); sp = { phase: 'end', time: sp.time, cut: 1 }; A.ghi.stop(() => root && draw()); return draw(); }
       run('speak', s.lim);
     }
     return {
@@ -254,7 +256,7 @@
         else if (d.act === 'submit') { if (T.qs && nAns() < T.qs.length && !d.sure) { b.dataset.sure = '1'; b.textContent = `Còn ${T.qs.length - nAns()} câu chưa làm. Bấm lần nữa để nộp`; return; } return submit(false); }
         else if (d.act === 'again') { if (host) host.askAgain(again); else again(); return; }
         else if (d.act === 'spk') { said = true; if (host) saveDraft(); return spk(); }
-        else if (d.act === 'snext' || d.act === 'sprev') { if (sp && sp.t) clearInterval(sp.t); sp = null; stage += d.act === 'snext' ? 1 : -1; if (stage >= T.stages.length) { done = true; if (host) { saveDraft(); host.done(); } else store.addTest({ id: T.id, title: T.title, skill: 'speaking', words: 0 }); store.addXP(20); } if (host) saveDraft(); }
+        else if (d.act === 'snext' || d.act === 'sprev') { A.ghi.stop(); if (sp && sp.t) clearInterval(sp.t); sp = null; stage += d.act === 'snext' ? 1 : -1; if (stage >= T.stages.length) { done = true; if (host) { saveDraft(); host.done(); } else store.addTest({ id: T.id, title: T.title, skill: 'speaking', words: 0 }); store.addXP(20); } if (host) saveDraft(); }
         else return;
         draw();
       },

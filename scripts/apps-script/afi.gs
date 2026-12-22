@@ -112,7 +112,7 @@ function afiQuick(p) {
     c = afiCode(p.code); if (!new RegExp('^[' + AFI_ABC + ']{8}$').test(c)) return afiErr('code');
     if (CacheService.getScriptCache().get('afi_no_' + c)) return afiErr('code');
   }
-  if (/^(me|give|drop|sent|vid|viddel)$/.test(act) && !/^TN(-[A-Z0-9]{4}){3}$/.test(String(p.tok || '').trim().toUpperCase())) return afiErr('tok');
+  if (/^(me|give|drop|sent|vid|viddel)$/.test(act) && !/^TN(-[A-Z0-9]{4}){3}$/.test(afiTokIn(p.tok))) return afiErr('tok');
   if (afiNeedSeed(act, p) || !mqProp('AFI_MIG')) return null; /* tạo chương trình phải nằm trong khóa ghi */
   if (/^(admin|me|look|check)$/.test(act) && SpreadsheetApp.getActiveSpreadsheet().getSheetByName(AFI_TAB_G) && SpreadsheetApp.getActiveSpreadsheet().getSheetByName(AFI_TAB_L)) return afiRun(p);
   return null;
@@ -170,7 +170,7 @@ var AFI_VH_L = [['vh-saomai', 'Câu lạc bộ tiếng Anh Sao Mai - ĐH Văn Hi
 /* [nhóm, tên, phát cách đây mấy ngày, trạng thái, ghi chú] */
 var AFI_VH_G = [[0, 'Phạm Gia Hân', 24, 'V', 'đợt 1'], [0, 'Võ Minh Khôi', 24, 'V', 'đợt 1'], [0, 'Đặng Thảo Vy', 24, 'A', 'đợt 1'], [0, 'Bùi Anh Tuấn', 24, 'V', 'đợt 1'], [0, 'Hồ Ngọc Mai', 24, 'A', 'đợt 1'], [0, '', 29, 'new', 'đợt 1'], [0, '', 28, 'new', 'đợt 1'], [0, '', 40, 'new', 'đợt 1'], [0, '', 20, 'off', 'gửi nhầm'],
   [0, 'Đỗ Quang Vinh', 6, 'V', 'đợt 2'], [0, 'Lý Kim Ngân', 6, 'A', 'đợt 2'], [0, 'Trịnh Đức Phúc', 6, 'V', 'đợt 2'], [0, '', 6, 'new', 'đợt 2'], [1, 'Mai Phương Anh', 12, 'V', 'năm nhất'], [1, 'Cao Thành Đạt', 12, 'A', 'năm nhất'], [1, 'Huỳnh Yến Nhi', 12, 'V', 'năm nhất'], [1, 'Tạ Bích Trâm', 3, 'V', ''], [1, '', 3, 'new', ''], [1, '', 3, 'new', '']];
-function afiNeedSeed(act, p) { return !mqProp('AFI_SEED') && (AFI_ADM.test(act) || String(p.tok || '').trim().toUpperCase() === AFI_VH_TOK); }
+function afiNeedSeed(act, p) { return !mqProp('AFI_SEED') && (AFI_ADM.test(act) || afiTokIn(p.tok) === AFI_VH_TOK); }
 function afiSeed(now) {
   var D = afiLoad(), S = PropertiesService.getScriptProperties(), P = { id: AFI_VH, at: now, name: 'Đại học Văn Hiến', on: true, pct: 100, cids: ['lt-VSTEP', 'lt-APTIS'], pick: 'one', months: 6, codeDays: 30, devs: 3, cap: 0, from: '', to: '', note: '' };
   if (!afiGet(D.P, AFI_VH)) { D.P.push(P); /* ghi chương trình sau cùng: đứt giữa chừng thì lần sau làm tiếp phần còn thiếu */
@@ -293,6 +293,8 @@ function afiAdmin(act, p, now) {
   return afiAdminView(D, now);
 }
 function afiBad(D) { return 'Có ' + D.bad + ' dòng trong Sheet "' + AFI_TAB_G + '" không đọc được nên tạm ngừng cấp suất. Trung tâm cần khôi phục cột Dữ liệu của tab này (Tệp › Lịch sử phiên bản).'; }
+/* Mã trưởng nhóm gõ thiếu gạch, có dấu cách vẫn nhận */
+function afiTokIn(v) { var t = String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return /^TN[A-Z0-9]{12}$/.test(t) ? 'TN-' + t.slice(2, 6) + '-' + t.slice(6, 10) + '-' + t.slice(10) : String(v || '').trim().toUpperCase(); }
 function afiTok() { var s = afiRand(12); return 'TN-' + s.slice(0, 4) + '-' + s.slice(4, 8) + '-' + s.slice(8); }
 function afiDel(tab, head, id) { var sh = mqTab(tab, head), f = sh.getRange('A:A').createTextFinder(id).matchEntireCell(true).findNext(); if (f) sh.deleteRow(f.getRow()); }
 
@@ -307,7 +309,7 @@ function afiLeaderView(D, l, now) {
     grants: D.G.filter(function (g) { return g.l === l.id; }).slice(-1000).reverse().map(function (g) { var o = afiGrantOut(g, now); if (o.ph) o.ph = '•••' + o.ph.slice(-3); return o; }) }; /* trưởng nhóm chỉ thấy 3 số cuối, số đủ chỉ quản trị thấy */
 }
 function afiLeader(act, p, now) {
-  var tok = String(p.tok || '').trim().toUpperCase(); if (tok.length < 12) return afiErr('tok');
+  var tok = afiTokIn(p.tok); if (tok.length < 12) return afiErr('tok');
   var D = afiLoad(), h = mqHash('afi|' + tok), l = D.L.filter(function (x) { return x.h && x.h === h; })[0];
   if (!l) return afiErr('tok');
   if (!l.on) return afiErr('locked');
@@ -357,6 +359,8 @@ function afiUse(act, p, now) {
     if (!dev) return afiErr('dev'); D = afiLoad(); var out = {}, pk0 = afiPk(p.pk);
     /* Học viên đổi mật khẩu ở máy đang học: khóa mở máy khác đổi theo */
     if (pk0) String(p.codes || '').split(',').slice(0, 20).map(afiCode).forEach(function (c) { var x = D.G.filter(function (y) { return y.c === c; })[0]; if (x && x.pk !== pk0 && (x.devs || []).indexOf(dev) >= 0) { x.pk = pk0; afiSave(D, 'G', x); } });
+    /* Đăng nhập trên máy mới (tk.gs): khóa đã theo tài khoản sang, máy này tự được ghi nhận nếu đúng mật khẩu của chủ suất và còn chỗ */
+    if (pk0) String(p.codes || '').split(',').slice(0, 20).map(afiCode).forEach(function (c) { var x = D.G.filter(function (y) { return y.c === c; })[0]; if (x && x.pk === pk0 && x.actAt && !x.offAt && (x.devs || []).indexOf(dev) < 0 && (x.old || []).indexOf(dev) < 0 && x.devs.length < x.snap.devs) { x.devs.push(dev); afiSave(D, 'G', x); } });
     String(p.codes || '').split(',').slice(0, 20).map(afiCode).forEach(function (c) { var x = D.G.filter(function (y) { return y.c === c; })[0]; if (x && (x.devs || []).indexOf(dev) >= 0) out[c] = afiSt(x, now); else if (x && (x.old || []).indexOf(dev) >= 0) out[c] = x.offAt ? 'off' : 'moved'; else if (!x && (',' + mqProp('AFI_GONE') + ',').indexOf(',' + c + ',') >= 0) out[c] = 'off'; });
     return { ok: true, st: out };
   }
@@ -371,6 +375,8 @@ function afiUse(act, p, now) {
     var ph = afiPhone(p.phone); if (!ph) return afiErr('needphone', { g: afiMember(D, g, dev, now) });
     if (g.ph && ph !== g.ph) return afiErr('phone', { g: afiMember(D, g, dev, now) });
     var pk = afiPk(p.pk);
+    /* Số này đã là của thành viên khác (mật khẩu khác): gõ nhầm số thì báo ngay chứ không ăn mất một suất. Cùng một người dùng thêm mã để cộng tháng thì vẫn được */
+    if (!g.ph && pk && D.G.some(function (x) { return x !== g && x.p === g.p && x.ph === ph && x.pk && x.pk !== pk && !x.offAt && afiSt(x, now) !== 'exp'; })) return afiErr('dup', { g: afiMember(D, g, dev, now) });
     if (g.devs.indexOf(dev) < 0) {
       /* Suất đã có chủ: máy mới phải đúng mật khẩu của chủ suất. Biết mã và số điện thoại thôi thì chưa đủ (mã hay nằm trong nhóm chat) */
       if (g.pk && g.ph && (g.pf || 0) >= 10) return afiErr('passlock', { g: afiMember(D, g, dev, now) });

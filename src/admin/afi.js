@@ -21,12 +21,12 @@
   const load = (force) => { if (!key() || X.busy || (!force && Date.now() - X.at < 60000)) return; X.busy = true; F.send('admin', { key: key() }).then((r) => { X.busy = false; X.at = Date.now(); if (r.ok) { X.d = r; X.err = ''; } else { X.err = r.error; if (r.error === 'key') X.d = null; } redraw(); }); };
   /* Đang gõ dở thì không tự tải lại */
   const fresh = () => { if (!X.prog && !X.lead) load(); };
-  const errText = (r) => (/\s/.test(r.error || '') ? r.error : r.error === 'key' ? 'Mật khẩu Mentor chưa đúng.' : r.error === 'old' ? 'Máy chủ chưa có bản mới của phần tài trợ. Thử lại sau ít phút.' : 'Chưa kết nối được máy chủ, thay đổi chưa được lưu. Thử lại nhé.');
+  const errText = (r) => (/\s/.test(r.error || '') ? r.error : r.error === 'key' ? 'Mật khẩu máy chủ chưa đúng.' : r.error === 'old' ? 'Máy chủ chưa có bản mới của phần tài trợ. Thử lại sau ít phút.' : 'Chưa kết nối được máy chủ, thay đổi chưa được lưu. Thử lại nhé.');
 
   /* Chưa có mật khẩu máy chủ hoặc đang lỗi: hiện thay cho phần dữ liệu thật */
   const gate = () => {
-    if (!key() || X.err === 'key') return `<section class="qtr-card afa-one"><h2>Nhập mật khẩu Mentor</h2><p class="qtr-mute">${sub() === NEW ? 'Nhập một lần để bắt đầu tạo' : 'Nhập một lần để xem chương trình của trung tâm'}. Đây là mật khẩu bạn dùng ở mục Mentor, chỉ lưu trên máy này.</p>
-      <form data-afaform="key" class="qtr-ra afa-act"><label class="vh" for="afa-key">Mật khẩu Mentor</label>${U().pwBox('<input id="afa-key" class="qtr-in" type="password" autocomplete="off" placeholder="Mật khẩu Mentor">', 'max-width:280px')}<button class="qtr-btn pri">Tiếp tục</button></form>${X.err === 'key' && key() || X.fe ? `<p class="mq-err" role="alert">${esc(X.fe || 'Mật khẩu chưa đúng.')}</p>` : ''}</section>`;
+    if (!key() || X.err === 'key') return `<section class="qtr-card afa-one"><h2>Nhập mật khẩu máy chủ</h2><p class="qtr-mute">${sub() === NEW ? 'Nhập một lần để bắt đầu tạo' : 'Nhập một lần để xem chương trình của trung tâm'}. ${U().keyHint}</p>
+      <form data-afaform="key" class="qtr-ra afa-act"><label class="vh" for="afa-key">Mật khẩu máy chủ</label>${U().pwBox('<input id="afa-key" class="qtr-in" type="password" autocomplete="off" placeholder="Mật khẩu máy chủ">', 'max-width:280px')}<button class="qtr-btn pri">Tiếp tục</button></form>${X.err === 'key' && key() || X.fe ? `<p class="mq-err" role="alert">${esc(X.fe || 'Mật khẩu chưa đúng.')}</p>` : ''}</section>`;
     if (X.d) return ''; load();
     return X.err ? `<section class="qtr-card afa-one"><p>${esc(errText({ error: X.err }))}</p><div class="qtr-ra afa-act"><button type="button" class="qtr-btn ghost" data-afa="reload">Thử lại</button></div></section>` : `<section class="qtr-card">${U().busy('Đang tải chương trình…')}</section>`;
   };

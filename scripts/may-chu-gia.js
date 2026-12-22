@@ -18,12 +18,12 @@ module.exports = (them = {}) => {
       base64EncodeWebSafe: (s) => Buffer.from(s).toString('base64').replace(/\+/g, '-').replace(/\//g, '_'), base64Encode: (s) => Buffer.from(s).toString('base64'),
       computeHmacSha256Signature: (v, k) => byte(crypto.createHmac('sha256', k).update(v).digest()), computeDigest: (a, v) => byte(crypto.createHash('sha256').update(v).digest()) },
     UrlFetchApp: { fetch() { throw new Error('không gọi mạng'); } } };
-  vm.createContext(sb); ['mentor.gs', 'afi.gs', 'bai.gs', 'order.gs', 'hoi.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
+  vm.createContext(sb); ['mentor.gs', 'afi.gs', 'bai.gs', 'order.gs', 'hoi.gs', 'tk.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
   const gas = (p) => { try { return sb.mentorRoute({ parameter: p }).s; } catch (e) { return JSON.stringify({ ok: false, error: String(e.message) }); } };
   /* Có sẵn một Mentor: token dùng thử mentor-12345 vào được cổng */
   gas({ action: 'mentor_teamset', key: KEY, team: JSON.stringify([{ id: 'm1', name: 'Mentor Thử', on: true, rooms: [], shifts: [] }]), codes: JSON.stringify({ m1: 'MT-THU-TEST-0001' }) });
   let cid = '';
   return { KEY, sheets, datGio: (D) => { sb.Date = D; } /* dong-vai.js: dời ngày giờ của máy chủ */, cid: () => cid /* máy đang trực: để bộ kiểm báo hộ là Mentor đã ở trong Zoom */, post: (o) => { const q = {}; Object.keys(o).forEach((k) => { q[k] = typeof o[k] === 'object' ? JSON.stringify(o[k]) : String(o[k]); }); return JSON.parse(gas(q)); },
-    noi: (c) => c.route(/script\.google\.com|googleusercontent/, (r) => { const q = r.request(), p = Object.fromEntries(new URLSearchParams(new URL(q.url()).search)); Object.assign(p, Object.fromEntries(new URLSearchParams(q.postData() || ''))); if (p.live && p.cid) cid = p.cid;
-      r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: gas(p) }).catch(() => {}); }) };
+    noi: async (c) => { await c.addInitScript(() => { window.ITTS_TK_THU = 1; }); /* cho js/dong-bo.js chạy với máy chủ giả */ return c.route(/script\.google\.com|googleusercontent/, (r) => { const q = r.request(), p = Object.fromEntries(new URLSearchParams(new URL(q.url()).search)); Object.assign(p, Object.fromEntries(new URLSearchParams(q.postData() || ''))); if (p.live && p.cid) cid = p.cid;
+      r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: gas(p) }).catch(() => {}); }); } };
 };

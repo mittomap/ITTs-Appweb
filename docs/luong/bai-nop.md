@@ -25,7 +25,7 @@ Anh giao 22/12/2026: "sau mỗi bài đều sẽ có: tài liệu thầy gửi, 
 - Chỉ hiện Đã nhận, Đã nộp khi **máy chủ đã trả lời**. Mất mạng thì bài còn trong ô.
 - Học viên sửa được tới khi có điểm. Có điểm thì khóa, trừ khi người chấm bật nộp lại. Nộp lại được điền sẵn bài cũ, chưa sửa gì thì không cho nộp.
 - Máy chủ từ chối: chấm bản cũ khi học viên vừa nộp bản mới (`new`), hai người chấm đè nhau (`graded`), nộp vào bài đã chấm (`done`; app giữ lại bản sửa cho học viên chép).
-- Người xem được bài: người nộp (theo mã máy của tài khoản), quản trị (mật khẩu Mentor), Mentor có token riêng. **Token dùng thử công khai của Cổng Mentor không xem được.**
+- Người xem được bài: người nộp (theo mã máy của tài khoản), quản trị (mật khẩu máy chủ), Mentor có token riêng. **Token dùng thử công khai của Cổng Mentor không xem được.**
 - Danh sách chấm luôn đủ bài chờ chấm; bài đã chấm lấy 1.500 bài mới nhất, lượt nhận tài liệu 1.000.
 - Khách thấy bài nhưng phải tạo tài khoản mới nhận, nộp được. Tài khoản mẫu nộp được, trang chấm ghi nhãn Tài khoản mẫu.
 - Bật nộp lại thì phải viết nhận xét. Chặn gửi dồn dập: 60 lượt / 6 giờ mỗi máy, 400 lượt / giờ cả hệ thống. Tên, buổi do app gửi lên, máy chủ chưa đối chiếu được với tài khoản thật (việc cho dev khi có đăng nhập thật).

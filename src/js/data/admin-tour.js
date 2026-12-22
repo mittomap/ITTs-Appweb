@@ -91,7 +91,7 @@
     /* Mã giới thiệu */
     S('promos', 'ed-row', 'Mã giới thiệu', 'Học viên nhập mã này ở trang thanh toán, viết hoa hay viết thường đều được. Giảm % tính trên tổng đơn (100 là miễn phí), Giảm thêm là số tiền trừ thêm. Hạn dùng được viết theo dạng năm-tháng-ngày.', 'hi'),
     /* Tài trợ thành viên */
-    S('afi', 'afi-head', 'Tài trợ thành viên', 'Mỗi trường, câu lạc bộ là một chương trình. Bấm Tạo chương trình, làm ba bước là có mã gửi trưởng nhóm. Bấm vào một thẻ để xem ai đã học. Lần đầu dùng thì nhập mật khẩu Mentor.', 'hi'),
+    S('afi', 'afi-head', 'Tài trợ thành viên', 'Mỗi trường, câu lạc bộ là một chương trình. Bấm Tạo chương trình, làm ba bước là có mã gửi trưởng nhóm. Bấm vào một thẻ để xem ai đã học. Lần đầu dùng thì nhập mật khẩu máy chủ.', 'hi'),
     S('afiprog', 'afi-head', 'Một chương trình', 'Mọi thứ của chương trình nằm ở trang này. Bấm Sửa để đổi khóa học, thời gian học hoặc tạm dừng. Lưu là có hiệu lực ngay, không cần xuất bản. Mã đã phát giữ nguyên nội dung cũ.', 'think'),
     S('afiprog', 'afi-leads', 'Trưởng nhóm', 'Mỗi trưởng nhóm có số suất riêng và một mã để vào trang lấy mã. Bấm Gửi mã, chép lời nhắn rồi gửi cho họ qua Zalo. Muốn thấy đúng thứ họ thấy thì bấm Mở trang trưởng nhóm.', 'happy'),
     S('afiprog', 'afi-codes', 'Mã và thành viên', 'Ai đã kích hoạt, mã nào sắp hết hạn đều thấy ở đây. Bấm Chi tiết để thu hồi mã, hoặc cho thành viên học trên máy mới.', 'think'),
@@ -152,7 +152,7 @@
     S('mteam', 'mt-list', 'Danh sách Mentor', 'Mỗi Mentor có một thẻ, gồm tên học viên nhìn thấy và token đăng nhập. Khi Mentor nghỉ, bạn chọn Tạm khóa rồi bấm Lưu thay đổi.'),
     S('mteam', 'mt-code', 'Token đăng nhập', 'Khi bạn bấm Tạo token đăng nhập, app hiện token và link để gửi cho Mentor. Bạn không xem lại token được về sau. Nếu Mentor quên, bạn tạo token mới và token cũ sẽ ngừng dùng được ngay.', 'think'),
     S('mtiss', 'mt-issues', 'Sự cố Mentor báo', 'Khi Mentor báo sự cố ở Cổng Mentor, sự cố hiện ở đây kèm số đỏ trên menu. Xử lý xong, bạn bấm Đã xử lý.', 'hi'),
-    S('mentorq', 'mq-server', 'Mới: nối máy chủ và Zoom', 'Ô này cho biết máy chủ đã kết nối chưa và Zoom đã sẵn sàng chưa. Bạn nhập mật khẩu Mentor một lần trên máy này để xem các phòng, lưu tài khoản Mentor và cộng bù. Nếu một phòng chưa có Zoom, bạn bấm Nối phòng Zoom rồi dán số phòng, mật mã và link.', 'hi'),
+    S('mentorq', 'mq-server', 'Mới: nối máy chủ và Zoom', 'Ô này cho biết máy chủ đã kết nối chưa và Zoom đã sẵn sàng chưa. Bạn nhập mật khẩu máy chủ một lần trên máy này để xem các phòng, lưu tài khoản Mentor và cộng bù. Nếu một phòng chưa có Zoom, bạn bấm Nối phòng Zoom rồi dán số phòng, mật mã và link.', 'hi'),
     S('mentorq', 'mq-rooms', 'Mới: Mentor đang trực', 'Mỗi phòng có một dòng, ghi Mentor nào đang trực và đang làm gì. Nếu Mentor làm sai quy định, bạn bấm Mời ra và khóa. Mentor sẽ rời phòng ngay, học viên trở về đầu hàng chờ và tài khoản bị tạm khóa. Bạn mở lại ở thẻ Tài khoản.', 'think'),
     S('mentorq', 'mq-turns', 'Mới: lượt đã gặp và cộng bù', 'Gói Mentor theo buổi được tính theo ngày, lượt đầu tiên trong ngày trừ 1 buổi. Nếu có sai sót như video lỗi, Mentor vắng hay trừ nhầm, bạn bấm Cộng bù và ghi lý do. Học viên được cộng lại buổi và thấy lý do trong app.', 'ok'),
     S('mentorcfg', 'mq-cfg', 'Mới: cài đặt Hỏi Mentor', 'Ở đây bạn sửa chữ trên nút Hỏi Mentor câu này (qBtn), gợi ý trong ô hỏi nhanh (qPh), lời mời mua gói (qBuy), số câu hỏi thử (freeAsks), hạn dùng buổi Mentor (validMonths), thời lượng mỗi lượt, số giây chờ và số lần gọi.', 'think'),
@@ -189,7 +189,7 @@
     G('Soạn nội dung', 'Gửi tài liệu, giao bài cuối buổi', 'Khi muốn học viên có tài liệu hoặc bài làm thêm sau một buổi học. Dùng được cho mọi khóa.', [
       'Mở trình soạn, chọn khóa, chọn buổi, kéo xuống thẻ Tài liệu thầy gửi và Bài thầy giao.', 'Tài liệu: điền tên và link. Link Google Drive thì đặt quyền Bất kỳ ai có link đều xem được.', 'Bài giao: điền tên bài và yêu cầu, thêm link đề bài nếu có.', 'Lưu, xuất bản. Học viên thấy ở trang cuối buổi, mở tài liệu là được ghi Đã nhận.', 'Bài học viên nộp nằm ở mục Bài học viên nộp.'], '#/soan/khoa-hoc', 'soan'),
     G('Học viên & kỳ thi', 'Chấm bài học viên nộp', 'Mỗi ngày, khi menu Bài học viên nộp có số đỏ. Mentor có token riêng chấm được ở Cổng Mentor.', [
-      'Mở Bài học viên nộp, thẻ Chờ chấm. Lần đầu nhập mật khẩu Mentor.', 'Bấm Chấm bài: đọc bài, mở link hoặc ảnh, bấm vào ảnh để phóng to.', 'Nhập điểm, viết nhận xét. Cần học viên sửa thì bật Cho học viên sửa và nộp lại, lúc này điểm để trống cũng được.', 'Bấm Lưu điểm: học viên thấy điểm và nhận xét, không cần xuất bản.', 'Đổi thang điểm, sửa chữ trên thẻ: thẻ Chữ & thang điểm.'], '#/bai-nop', 'baitap'),
+      'Mở Bài học viên nộp, thẻ Chờ chấm. Lần đầu nhập mật khẩu máy chủ.', 'Bấm Chấm bài: đọc bài, mở link hoặc ảnh, bấm vào ảnh để phóng to.', 'Nhập điểm, viết nhận xét. Cần học viên sửa thì bật Cho học viên sửa và nộp lại, lúc này điểm để trống cũng được.', 'Bấm Lưu điểm: học viên thấy điểm và nhận xét, không cần xuất bản.', 'Đổi thang điểm, sửa chữ trên thẻ: thẻ Chữ & thang điểm.'], '#/bai-nop', 'baitap'),
     G('Soạn nội dung', 'Dán nhanh cả bài từ handout Word, Excel', 'Khi đã có sẵn handout và muốn đưa vào app thay vì gõ từng câu.', [
       'Mở đúng buổi và phần trong trình soạn.', 'Bấm Nhập nhiều câu ở dưới dải câu.', 'Dán chữ từ Word, Excel, hoặc chọn file (Word, Excel, CSV, TXT).', 'App tách thành từng câu: xem lại, sửa câu tách sai, rồi bấm thêm.', 'Danh sách dài (từ vựng, phương án) còn có nút Dán nhiều dòng hoặc Dán từ Excel ngay trong ô.', 'Bấm nút lỗi trên cùng để chắc không còn câu thiếu đáp án.'], '#/soan/khoa-hoc', 'soan'),
     G('Soạn nội dung', 'Tạo buổi học mới', 'Khi buổi trong lộ trình chưa có nội dung.', [
@@ -319,7 +319,7 @@
     'mqh-queue': { name: 'Điều hành buổi: thẻ Hàng chờ ở cột phải (khi có người chờ)', duty: 1 },
     'mqh-note': { name: 'Điều hành buổi: ghi chú lượt dưới khung video', duty: 1 },
     'mq-wait': { name: 'Điều hành buổi: bảng người đang chờ' },
-    'mq-server': { name: 'Điều hành buổi: máy chủ, Zoom, mật khẩu Mentor' },
+    'mq-server': { name: 'Điều hành buổi: máy chủ, Zoom, mật khẩu máy chủ' },
     'mq-turns': { name: 'Điều hành buổi: lượt đã gặp và cộng bù' },
     'mq-rooms': { name: 'Mentor › Đang trực: các phòng, mời ra và khóa' },
     'mq-sum': { name: 'Mentor › Đang trực: số người chờ, câu hỏi chờ' },

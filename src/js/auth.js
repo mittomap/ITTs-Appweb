@@ -36,6 +36,7 @@
   const NS = window.ITTS_ADMIN ? '' : who === 'thu' ? '~thu' : sample ? '' : who ? '~u' + who : '~khach';
   /* Dữ liệu riêng của từng học viên (tiến độ, đơn, bài thi dở, đăng ký thi, Hỏi Mentor, tour đã xem...) */
   const USER = /^itts-(app-v1|mock-|exam-|wb-|mq-(uid|key|remote|mynote|lost|draft|cid|by|dock|consent)|mqd|mentor-q|tutor-draft|reports|report-draft|tour-state|tour-seen|hints-seen|consults|vocab|write-lv|mk|courses-goal|goal|pace-cur|demo-who|afi-dev|ord-wait|gtry|gf-used)/;
+  let roi = false;
   const key = (k) => (NS && typeof k === 'string' && USER.test(k) && k.indexOf('~') < 0 ? k + NS : k);
   /* Đơn chờ xác nhận trước 22/12/2026 nằm chung cho cả máy: chuyển về đúng người đặt (số điện thoại trên đơn), để trung tâm nhận tiền là app của người đó vẫn tự mở khóa */
   if (NS && who && lg('itts-ord-wait')) try {
@@ -46,7 +47,7 @@
   const mine = (st, k) => st === L || (st === SS && /^itts-exam-/.test(k));
   if (NS && L) {
     P.getItem = function (k) { return g0.call(this, mine(this, k) ? key(k) : k); };
-    P.setItem = function (k, v) { return s0.call(this, mine(this, k) ? key(k) : k, v); };
+    P.setItem = function (k, v) { if (roi && this === L && USER.test(k)) return undefined; /* đã thoát dùng thử: không ghi lại dữ liệu vừa xóa trong lúc trang đang tải lại */ return s0.call(this, mine(this, k) ? key(k) : k, v); };
     P.removeItem = function (k) { return r0.call(this, mine(this, k) ? key(k) : k); };
   }
 
@@ -92,6 +93,7 @@
       const a = accounts().find((x) => x.phone && x.phone === digits(id));
       if (!a) return 'Máy này chưa có tài khoản này. Bạn bấm Tạo tài khoản nhé.';
       if (a.pw !== hash(pw)) return 'Mật khẩu chưa đúng.';
+      if (opt && opt.sk && a.sk !== opt.sk) { a.sk = opt.sk; const L2 = accounts(); L2.forEach((x) => { if (x.id === a.id) x.sk = opt.sk; }); ls(AK, JSON.stringify(L2)); }
       if (!who || who === 'thu') moveGuest(a.id);
       go(a.id); return '';
     },
@@ -105,11 +107,16 @@
     },
     /* Dấu của mật khẩu gắn với số điện thoại: máy chủ so khi mở suất tài trợ trên máy khác (js/afi.js). pw: mật khẩu vừa gõ; bỏ trống = mật khẩu của tài khoản đang mở */
     mark(phone, pw) { const a = find(who), h = pw ? hash(String(pw)) : a && a.pw; return h ? hash('afi|' + digits(phone) + '|' + h) : ''; },
+    /* Tài khoản lấy từ máy chủ về máy này (js/dong-bo.js): có sẵn thì cập nhật mật khẩu, chưa có thì thêm. Trả về id */
+    adopt(f) { const L2 = accounts(), phone = digits(f.phone); let a = L2.find((x) => x.phone === phone); if (!a) L2.push(a = { id: Date.now().toString(36), phone, at: +f.at || Date.now() }); a.name = f.name || a.name || phone; a.pw = hash(String(f.pw)); a.sk = f.sk; delete a.osk; ls(AK, JSON.stringify(L2)); return a.id; },
+    enter(id) { if (!who || who === 'thu') moveGuest(id); go(id); },
+    /* sk: dấu mật khẩu gửi máy chủ; osk: dấu cũ, còn giữ khi máy chủ chưa biết mật khẩu mới */
+    setSk(sk, osk, id) { const L2 = accounts(), a = L2.find((x) => x.id === (id || who)); if (!a) return; a.sk = sk; if (osk) { if (!a.osk) a.osk = osk; } else delete a.osk; ls(AK, JSON.stringify(L2)); },
     signup(f) {
       const bad = this.signupErr(f); if (bad) return bad;
       const name = String(f.name || '').trim(), phone = digits(f.phone), pw = String(f.pass || ''), L2 = accounts();
       const id = Date.now().toString(36);
-      L2.push({ id, name, phone, pw: hash(pw), at: Date.now() }); ls(AK, JSON.stringify(L2));
+      L2.push({ id, name, phone, pw: hash(pw), sk: f.sk || undefined, at: Date.now() }); ls(AK, JSON.stringify(L2));
       if (!who || who === 'thu') moveGuest(id);
       /* Hồ sơ của tài khoản mới: tên, số điện thoại (trang thanh toán điền sẵn người mua) */
       const k = 'itts-app-v1~u' + id; let st = {}; try { st = JSON.parse(lg(k) || '{}') || {}; } catch (e) { st = {}; }
@@ -138,6 +145,6 @@
     trial: who === 'thu',
     tryClean() { if (!L) return; const ks = []; for (let i = 0; i < L.length; i++) { const k = L.key(i); if (k && /~thu$/.test(k)) ks.push(k); } ks.forEach(lr); },
     tryStart(to) { if (who && who !== 'thu') return; sset(SK, 'thu'); /* tab khác đang dùng thử thì vào chung, không dựng lại; dữ liệu chỉ xóa khi Thoát */ location.hash = to || '#/'; location.reload(); },
-    tryEnd(to) { this.tryClean(); sset(SK, ''); location.hash = to || '#/hoc-thu'; location.reload(); }
+    tryEnd(to) { this.tryClean(); roi = true; sset(SK, ''); location.hash = to || '#/hoc-thu'; location.reload(); }
   };
 })(window.App = window.App || {});

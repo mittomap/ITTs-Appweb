@@ -6,7 +6,7 @@ const O = process.env.ORIGIN || 'http://localhost:8765/', U = O + 'index.html';
 let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') + m + (c || i === undefined ? '' : '  ·  ' + JSON.stringify(i))); if (!c) fail++; };
 
 (async () => {
-  const b = await chromium.launch(), errs = [];
+  const b = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }), errs = [];
   /* Một máy: guest hoặc tài khoản tự tạo; sale: bật Đang bán thật (sửa settings lúc tải trang) */
   const box = async (o = {}) => { const c = await b.newContext({ viewport: { width: o.w || 390, height: 800 } });
     await c.addInitScript((o) => { if (location.protocol === 'about:') return; if (!sessionStorage.getItem('__i')) { sessionStorage.setItem('__i', '1'); sessionStorage.setItem('itts-login', o.who || ''); if (o.who) localStorage.setItem('itts-login', o.who); if (o.acc) localStorage.setItem('itts-accounts', JSON.stringify([o.acc])); } }, o);
@@ -71,6 +71,25 @@ let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') +
     check(/Tài khoản nhận tiền/.test(m) && /Cần người trả lời/.test(m), 'admin có trang Sẵn sàng mở bán', m.slice(0, 200)); await q.click('.qtr-sw:has([data-mb])').catch(() => 0); await q.waitForTimeout(500); check(await q.evaluate(() => App.selling()), 'admin: bật Đang bán thật');
   };
 
-  const R = await Promise.all([hoc, khach, taitro, ban].map((f) => f().catch((e) => check(false, f.name + ' dừng giữa chừng', String(e.message).slice(0, 300)))));
+  /* Người học thật: lời khuyên phải làm theo được, đổi chặng thì mọi màn cùng đổi, thi Nói có bản ghi để tự chấm */
+  const dai = async () => {
+    const p = await box({ who: 'u1', acc: ACC }); await di(p, '#/');
+    const dung = (o) => p.evaluate((o) => { const A = App, st = A.store.get(), P = A.pathOf('VSTEP'); A.account(); st.account.items = P.map((id) => ({ name: id, cid: id, kind: 'Khóa học', at: Date.now(), months: o.thang, bundle: 'VSTEP', price: 1, paid: 1 })); P.forEach((id) => { A.findCourse(id).owned = true; }); st.ownedCourses = P; st.lessons = {}; st.profile.starts = { VSTEP: P[0] }; st.profile.goals = { VSTEP: 'B2' }; st.profile.examDate = A.dayKey(new Date(Date.now() + o.ngay * 864e5)); st.plan = { mins: 45 }; A.store.save(); }, o);
+    await dung({ thang: 2, ngay: 90 }); await di(p, '#/lo-trinh'); let t = await p.innerText('.pl-hero');
+    check(/trước ngày thi/.test(t) && !!(await p.$('.pl-hero [data-renew]')), 'khóa hết hạn trước ngày thi: báo ngay, có nút Gia hạn', t.slice(0, 200));
+    const fx = await p.$$eval('.pl-fix button', (L) => L.map((x) => x.innerText)); check(fx.length > 0 && !/việc/.test(t), 'lộ trình quá dày: có nút làm theo được, đếm theo buổi', [fx, t.slice(0, 200)]);
+    await p.click('.pl-fix [data-stpick]'); await p.waitForTimeout(300); await p.click('.dlg [data-ststage$="vstep-b2"]'); await p.waitForTimeout(500); const v = await p.innerText('#view'); check(/Việc hôm nay[\s\S]*Aiming for B2/.test(v) && !/\(chặng A1-A2\)/.test(v) && await p.evaluate(() => App.myCourse()) === 'vstep-b2', 'đổi chặng: việc hôm nay và lộ trình theo chặng mới', [await p.evaluate(() => App.myCourse()), v.slice(0, 1200)]);
+    await p.evaluate(() => { const s = App.store.get(); s.lastLesson = App.sessionsOf('vstep-b1')[0].id; App.store.save(); }); check(await p.evaluate(() => App.myCourse()) === 'vstep-b2', 'mở thử một buổi chặng khác: chặng đang học không đổi theo');
+    await dung({ thang: 12, ngay: 300 }); await p.evaluate(() => { const s = App.store.get(); s.plan = Object.assign({ mins: 60 }, s.plan, { mins: 60, day: App.dayKey(new Date(Date.now() - 20 * 864e5)), tasks: ['s:' + App.sessionsOf('vstep-a2')[0].id], tick: {} }); App.store.save(); }); await di(p, '#/lo-trinh'); check(/nghỉ 20 ngày/.test(await p.innerText('#view')), 'nghỉ 20 ngày quay lại: nói đúng số ngày nghỉ');
+    /* Học viên có nhiều dữ liệu nhịp học: trang Lộ trình không được đứng máy (từng mất hơn 5 giây) */
+    const q = await box({ who: 'admin' }); await di(q, '#/'); const ms = await q.evaluate(() => { const t0 = performance.now(); App.views.plan().html(); return Math.round(performance.now() - t0); }); check(ms < 1500, 'học viên mẫu: vẽ Lộ trình dưới 1,5 giây', ms);
+  };
+  /* Bấm Lưu trong admin: chữ mặc định nào cũng phải giữ nguyên, không nhảy sang chữ của ô khác */
+  const chu = async () => { const p = await box({ who: 'admin' }); await di(p, '#/'); const L = await p.evaluate(() => { const A = App, o = [], so = (a, b, d) => { if (typeof a === 'string') { if (a !== b) o.push(d + ': ' + a.slice(0, 40) + ' → ' + String(b).slice(0, 40)); } else if (a && typeof a === 'object') Object.keys(a).forEach((k) => so(a[k], (b || {})[k], d + '.' + k)); }; Object.keys(A.CHU_CU).forEach((k) => { if (A[k] !== undefined) { const v = JSON.parse(JSON.stringify(A[k])); so(v, A.contentFill(k, JSON.parse(JSON.stringify(v)), A[k]), k); } }); return o; }); check(!L.length, 'lưu nháp không làm đổi chữ mặc định', L.slice(0, 6)); };
+  const noi = async () => { const c = await b.newContext({ viewport: { width: 390, height: 760 }, permissions: ['microphone'] }); await may.noi(c); await c.addInitScript(() => { if (location.protocol !== 'about:') sessionStorage.setItem('itts-login', 'admin'); }); const p = await c.newPage(); p.setDefaultTimeout(5000); p.on('pageerror', (e) => errs.push(e.message)); await di(p, '#/');
+    await p.evaluate(() => { const T = App.PRACTICE.find((x) => x.skill === 'speaking' && App.guestCan('p', x.id)); location.hash = App.url.exam(T.id); }); await p.waitForTimeout(700); if (!(await p.$('[data-act=spk]'))) await p.click('.exam .b-r, #view .b-r').catch(() => 0);
+    await p.click('[data-act=spk]'); if (/Bỏ qua/.test(await p.innerText('[data-act=spk]'))) await p.click('[data-act=spk]'); await p.waitForTimeout(1200); await p.click('[data-act=spk]'); await p.waitForTimeout(500); check(await p.locator('.ghi audio').count() === 1, 'luyện Nói: dừng là nghe lại được bài vừa nói'); };
+
+  const R = await Promise.all([hoc, khach, taitro, ban, dai, chu, noi].map((f) => f().catch((e) => check(false, f.name + ' dừng giữa chừng', String(e.message).slice(0, 300)))));
   check(!errs.length, 'không lỗi JS', errs.slice(0, 3)); await b.close(); console.log(fail ? fail + ' lỗi' : 'van-hanh-test: đạt hết'); process.exit(fail ? 1 : 0); void R;
 })();

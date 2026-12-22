@@ -160,10 +160,15 @@
   const maCau = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36) + s.length.toString(36); };
   const cauMoi = {}, moiTheoMa = (k) => { if (!cauMoi[k]) { const m = cauMoi[k] = {}, need = new Set(Object.values(A.CHU_CU[k])), go = (x) => { if (typeof x === 'string') { const h = maCau(x); if (need.has(h)) m[h] = x; } else if (x && typeof x === 'object') Object.values(x).forEach(go); }; go(GOC[k]); } return cauMoi[k]; };
   const GOC = {}; Object.keys(A.CHU_CU || {}).forEach((k) => { if (A[k] !== undefined) GOC[k] = clone(A[k]); });
+  /* Mã của mọi câu mặc định đang dùng trong một khóa */
+  const dd = {}, dangDung = (k) => { if (!dd[k]) { const m = dd[k] = {}, go = (x) => { if (typeof x === 'string') m[maCau(x)] = 1; else if (x && typeof x === 'object') Object.values(x).forEach(go); }; go(GOC[k]); } return dd[k]; };
   const fill0 = A.contentFill;
   A.contentFill = (k, v, def, mv) => { v = fill0(k, v, def, mv); const M = (A.CHU_CU || {})[k]; if (!M || !GOC[k] || !v || typeof v !== 'object') return v;
-    const N = moiTheoMa(k), go = (x) => { if (typeof x === 'string') { const h = M[maCau(x)]; return h && N[h] !== undefined ? N[h] : x; } if (x && typeof x === 'object') Object.keys(x).forEach((r) => { x[r] = go(x[r]); }); return x; };
-    return go(clone(v)); };
+    /* d: chữ mặc định đang dùng ở đúng ô đó. Chữ trùng mặc định của ô thì giữ (cùng một câu "Học phí" có thể là câu cũ của ô khác); biết ô thì chỉ đổi khi câu mới đúng là mặc định của ô.
+       Không có bước này thì bấm Lưu một lần là vài ô nhảy sang chữ của ô khác, thanh "chưa lưu" không bao giờ tắt (audit 22/12/2026) */
+    const N = moiTheoMa(k), idOf = (o) => o && typeof o === 'object' && (o.id || o.key), nhan = (d, r, x) => (Array.isArray(d) && idOf(x[r]) ? d.find((y) => idOf(y) === idOf(x[r])) : d && typeof d === 'object' ? d[r] : undefined);
+    const go = (x, d) => { if (typeof x === 'string') { if (x === d) return x; const h = M[maCau(x)], m = h ? N[h] : undefined; return m === undefined ? x : typeof d === 'string' ? (m === d ? m : x) : dangDung(k)[maCau(x)] ? x : m; } if (x && typeof x === 'object') Object.keys(x).forEach((r) => { x[r] = go(x[r], nhan(d, r, x)); }); return x; };
+    return go(clone(v), GOC[k]); };
   const apply = (src) => Object.keys(src).forEach((k) => { if (KEYS.includes(k) && A.contentOK(k, src[k])) A[k] = A.contentFill(k, src[k], undefined, isO(src._mv) ? src._mv[k] : 0); });
   /* Khóa đã bỏ (IELTS): bản nháp / bản xuất bản cũ còn giữ thì lọc đi */
   const GONE = (id) => /^ielts-|^vstep-ld$/.test(String(id || '')); /* vstep-ld: khóa Luyện đề cấp tốc, sale bỏ 17/12/2026 (thay bằng VSTEP B1 Cấp tốc) */
