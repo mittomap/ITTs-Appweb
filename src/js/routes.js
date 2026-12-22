@@ -20,6 +20,7 @@
     courses: () => '#/khoa-hoc',
     course: (cid) => '#/khoa-hoc/' + cid,
     /* Sổ câu sai của khóa: gom câu sai mọi buổi */
+    homework: () => '#/bai-giao',
     mistakes: (cid) => '#/khoa-hoc/' + (cid || A.MAIN_COURSE || 'vstep-b1') + '/so-cau-sai',
     /* part: số thứ tự phần (0..), bằng số phần của buổi là trang Tự đánh giá */
     lesson: (sid, part) => {
@@ -35,6 +36,8 @@
       const T = (A.PRACTICE || []).find((x) => x.id === id), sk = T ? T.skill : String(id).split('-')[0];
       return '#/luyen-tap/' + (SK[sk] || sk) + '/' + deOf(id, sk) + (untimed ? '/khong-bam-gio' : '');
     },
+    /* Xem lại bài luyện đã nộp gần nhất của một đề (A.lastResult) */
+    result: (id) => A.url.exam(id) + '/ket-qua',
     drill: (kind) => (kind === 'daily' ? '#/luyen-tap/luyen-nhanh' : '#/luyen-tap/dang-cau/' + (QT[kind] || kind)),
     mocks: () => '#/thi-thu',
     mock: (id) => '#/thi-thu/' + deOf(id, 'mock'),

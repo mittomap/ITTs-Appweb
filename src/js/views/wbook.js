@@ -100,8 +100,8 @@
         const chip = (k, v, label, n) => `<button class="ws-chip" data-wbf="${k}|${esc(v)}" aria-pressed="${f[k] === v}">${label}${n != null ? ` <i>${n}</i>` : ''}</button>`;
         const head = A.pageHead({ mood: 'think', eyebrow: B.name, title: 'Sổ câu sai', sub: `Câu sai khi ${b === 'p' ? 'luyện đề và luyện nhanh' : 'thi thử (Nghe, Đọc)'}, kèm đáp án và giải thích. Làm lại đúng thì câu tự sang Đã xong.`,
           aside: open.length ? `<button class="btn b-r" data-wb="fix|${b}|">${icon.redo(16)} ${fixAll ? 'Thoát chế độ sửa' : 'Sửa câu sai'} <i class="ws-badge">${open.length}</i></button>` : '' });
-        if (!all0.length) return `<div class="stack ws-page">${head}<div class="card pad"><div class="ws-empty">${A.cam ? A.cam('happy', 64) : ''}<p>Chưa có câu sai nào. ${b === 'p' ? 'Làm đề Đọc, Nghe hoặc Luyện nhanh' : 'Làm xong một đề thi thử'}, câu sai sẽ tự vào sổ.</p><a class="btn b-o" href="${B.back}">Về ${B.name}</a></div></div></div>`;
-        return `<div class="stack ws-page">${head}
+        if (!all0.length) return `<div class="stack ws-page">${head}${A.wrongTabs(b)}<div class="card pad"><div class="ws-empty">${A.cam ? A.cam('happy', 64) : ''}<p>Chưa có câu sai nào. ${b === 'p' ? 'Làm đề Đọc, Nghe hoặc Luyện nhanh' : 'Làm xong một đề thi thử'}, câu sai sẽ tự vào sổ.</p><a class="btn b-o" href="${B.back}">Về ${B.name}</a></div></div></div>`;
+        return `<div class="stack ws-page">${head}${A.wrongTabs(b)}
           ${exs.length > 1 ? `<div class="ws-f">${chip('ex', 'all', 'Mọi kỳ thi', all0.filter((r) => r.st === 'open').length)}${exs.map((e) => chip('ex', e, e, all0.filter((r) => r.st === 'open' && exOf(r) === e).length)).join('')}</div>` : ''}
           ${srcs.length > 1 ? `<div class="ws-f">${chip('src', 'all', b === 'p' ? 'Mọi bài' : 'Mọi đề')}${srcs.map((s) => chip('src', s[0], esc(s[1]))).join('')}</div>` : ''}
           <div class="card pad"><div class="ws-f">${chip('st', 'open', 'Còn sai', open.length)}${chip('st', 'done', 'Đã xong', inSrc.length - open.length)}</div>

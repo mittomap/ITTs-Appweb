@@ -1,4 +1,4 @@
-/* Luồng bán: admin › Bán hàng › Đơn chuyển khoản (docs/luong/ban-khoa.md). Đơn học viên chuyển khoản qua QR nằm ở máy chủ (scripts/apps-script/order.gs).
+/* Luồng bán: admin › Việc cần xử lý › Đơn chuyển khoản (docs/luong/ban-khoa.md). Đơn học viên chuyển khoản qua QR nằm ở máy chủ (scripts/apps-script/order.gs).
    Nhân viên đối chiếu sao kê ngân hàng (số tiền + nội dung chuyển khoản), bấm "Đã nhận tiền": app của học viên tự mở khóa trong vòng vài giây khi đang mở,
    hoặc lần mở app sau. Đăng nhập máy chủ bằng mật khẩu Mentor (như Tài trợ thành viên). admin.js gọi A.admPages.orders() để vẽ; nút dùng data-oda. */
 (function (A) {
@@ -15,7 +15,7 @@
     return fetch(u, { method: 'POST', body }).then((r) => r.json()).catch(() => ({ ok: false, error: 'net' }));
   };
   const load = (force) => { if (!key() || X.busy || (!force && Date.now() - X.at < 20000)) return Promise.resolve();
-    X.busy = true; return send('list').then((r) => { X.busy = false; X.at = Date.now(); if (r.ok) { X.list = r.list; X.err = ''; } else X.err = r.error || 'net'; redraw(); }); };
+    X.busy = true; return send('list').then((r) => { X.busy = false; X.at = Date.now(); if (r.ok) { X.list = r.list; X.err = ''; } else X.err = r.error || 'net'; redraw(); if (r.ok && U() && U().navRedraw) { U().navRedraw(); if (U().route() === 'dash') U().rerender(); } }); };
   const errText = (e) => (e === 'key' ? 'Mật khẩu Mentor chưa đúng.' : e === 'noapi' ? 'Chưa có địa chỉ máy chủ (mục Hỏi Mentor › Máy chủ). Đơn chuyển khoản cần máy chủ để nhận đơn.' : e === 'action' ? 'Máy chủ chưa có phần đơn chuyển khoản. Thử lại sau ít phút.' : e === 'paid' ? 'Đơn đã nhận tiền thì không hủy được. Bấm Bỏ xác nhận trước nếu nhập nhầm.' : 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi bấm Thử lại.');
   const ST = { wait: ['er-t-amb', 'Chờ tiền'], paid: ['er-t-grn', 'Đã nhận tiền'], off: ['', 'Đã hủy'] };
   const FIL = [['wait', 'Chờ tiền'], ['paid', 'Đã nhận tiền'], ['off', 'Đã hủy'], ['all', 'Tất cả']];
@@ -44,6 +44,9 @@
         : `<section class="qtr-card"><p class="qtr-mute">${X.f === 'wait' ? 'Không có đơn nào đang chờ tiền.' : 'Chưa có đơn nào ở mục này.'}</p></section>`}`;
   };
   A.admPages = Object.assign(A.admPages || {}, { orders: page });
+  /* Số đơn chờ tiền ở menu, Tổng quan; danh sách cho ô tìm trên cùng (admin.js). Máy này đã nhập mật khẩu thì tự tải khi mở trang quản trị */
+  A.ordAdmin = { waiting: () => (X.list || []).filter((o) => o.st === 'wait').length, list: () => X.list || [] };
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('[data-ordq]'); if (a) { X.q = a.dataset.ordq; X.f = 'all'; } }, true); /* bấm một đơn ở kết quả tìm: mở trang đã lọc đúng đơn */
 
   const ask = (t, h, ok) => A.dialog({ cls: 'dlg-sm', title: esc(t), html: `<p class="muted">${h}</p>`, ok, cancel: 'Thôi' });
   const act = (b, a, id, msg) => A.busyBtn(send(a, { id, by: (A.adm && A.adm.who && A.adm.who()) || 'Quản trị' }).then((r) => {
@@ -61,6 +64,7 @@
     else if (k === 'back') ask(o.st === 'paid' ? 'Bỏ xác nhận?' : 'Mở lại đơn?', o.st === 'paid' ? 'Chỉ dùng khi bấm nhầm. Khóa học viên đã được mở không tự đóng; cần thì xử lý ở Học viên.' : 'Đơn về lại Chờ tiền.', o.st === 'paid' ? 'Bỏ xác nhận' : 'Mở lại').then((ok) => ok && act(b, 'back', id, o.st === 'paid' ? 'Đã bỏ xác nhận' : 'Đã mở lại đơn'));
   });
   /* Đứng ở trang này thì tự tải lại mỗi 30 giây (đơn mới) */
-  setInterval(() => { if (on() && !document.hidden && key()) load(); }, 30000);
+  setInterval(() => { if (!document.hidden && key() && !window.ITTS_PORTAL && (on() || Date.now() - X.at > 120000)) load(); }, 30000);
+  setTimeout(() => { if (key() && api() && !window.ITTS_PORTAL && !/[?&]embed=1/.test(location.search)) load(); }, 1500);
   if (U() && on()) redraw();
 })(window.App);
