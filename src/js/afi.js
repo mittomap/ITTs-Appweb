@@ -18,7 +18,7 @@
   /* Mã demo (docs/luong/afi.md, mục Mã demo): bắt đầu bằng DEMO, có chữ O nên không bao giờ trùng mã thật (máy chủ không dùng O, I, 0, 1).
      Máy chủ giả nằm ở src/js/afi-demo.js, chạy ngay trong trình duyệt, không đụng suất thật. Tắt ở admin › Đường dẫn & chữ */
   const demoOn = () => cfg().demo !== false, isDemo = (c) => /^DEMO[A-Z0-9]{4}$/.test(codeOf(c)), DEMO_TOK = 'TN-DEMO-DEMO-DEMO', isDemoTok = (t) => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '') === 'TNDEMODEMODEMO';
-  const DEMO = [['DEMOFREE', 'Miễn phí'], ['DEMOGIAM', 'Giảm 50%'], ['DEMOHETH', 'Hết hạn'], ['DEMODUNG', 'Đã có người dùng'], ['DEMOTHUH', 'Bị thu hồi']];
+  const DEMO = [['DEMOFREE', 'Trọn học phí'], ['DEMOGIAM', 'Giảm 50%'], ['DEMOHETH', 'Hết hạn'], ['DEMODUNG', 'Đã có người dùng'], ['DEMOTHUH', 'Bị thu hồi']];
 
   const api = () => { const u = String(cfg().api || '').trim() || String((A.MENTOR_ROOM || {}).api || '').trim(); return /^https:\/\/\S+$/.test(u) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u) ? u : ''; };
   /* Trả về { ok, ... } hoặc { ok: false, error }. error 'net': mất mạng; 'old': máy chủ chưa có afi.gs */

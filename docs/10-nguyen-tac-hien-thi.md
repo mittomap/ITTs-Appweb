@@ -416,3 +416,10 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Danh sách xếp theo **đầu ra**, chặng đang học rồi mục tiêu của học viên lên đầu.
 - Điều học viên đã trả lời (mục tiêu, ngày thi, giờ học) phải đi theo mọi trang, không hỏi lại; giá trị app điền sẵn không được tính là học viên chọn.
 - Số liệu, lối vào của phần kỳ thi chưa có đề thì ẩn, không để ô trống "—".
+
+## 39. Trang vào bằng link, bằng mã: tính đủ người mở trước khi vẽ (22/12/2026, anh: "lỡ họ chưa đăng nhập thì sao????")
+
+- Liệt kê người mở trước: khách, có tài khoản nhưng chưa đăng nhập, đang đăng nhập, đang có gói, tài khoản mẫu, vào nhầm trang, mã sai / hết hạn / đã dùng. Mỗi tình huống một màn, một nút chính, nói rõ bước tiếp theo.
+- Bắt đăng nhập giữa chừng thì xong phải quay lại đúng chỗ, không mất thứ vừa nhập. Nút Quay lại khi hộp đang mở chỉ đóng hộp.
+- Form còn ở bản demo thì có dữ liệu demo ngay dưới, bấm là điền (`A.demoFill`), có công tắc tắt.
+- Việc nhiều bước có khối các bước theo tiến độ thật, bấm được, xong thì tự thu gọn. Không thêm chữ giải thích khi nút đã nói đủ.
