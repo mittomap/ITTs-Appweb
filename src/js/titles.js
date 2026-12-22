@@ -9,16 +9,22 @@
   /* Tên điều kiện, dùng cả ở trang quản trị (ô chọn "Điều kiện") */
   A.TITLE_RULES = {
     ses: 'Hoàn thành số buổi học (Mốc = số buổi)',
-    pct: 'Học xong % số buổi của một khóa (Mốc = %)',
-    done: 'Hoàn thành trọn một khóa',
-    ace: 'Hoàn thành khóa với trung bình % câu đúng (Mốc = %)',
-    count: 'Hoàn thành số khóa (Mốc = số khóa)',
+    pct: 'Học xong % số buổi của một chặng (Mốc = %)',
+    done: 'Hoàn thành trọn một chặng',
+    ace: 'Hoàn thành chặng với trung bình % câu đúng (Mốc = %)',
+    count: 'Hoàn thành số chặng (Mốc = số chặng)',
     mock: 'Điểm một đề thi thử, thang 10 (Mốc = điểm)'
   };
   if (window.ITTS_ADMIN) return;
   const { esc, icon, store } = A;
   const num = (v, d) => (isFinite(+v) && v !== '' && v != null ? +v : d);
   const list = () => (A.COURSE_TITLES || []).filter((t) => t && t.id && t.title && t.on !== false);
+  /* Danh hiệu hiện cho học viên: đã đạt, hoặc còn đạt được với kỳ thi của họ (không hiện Chiến Thần VSTEP cho người chỉ học TOEIC; kỳ thi chưa có đề thi thử thì ẩn mốc điểm thi thử) */
+  const shown = () => {
+    const S = store.get(), got = (S.titles && S.titles.got) || {}, L = list(); if (A.adminMode && A.adminMode()) return L;
+    const ex = A.myExams(A.examList()), mock = (A.MOCKS || []).some((m) => ex.includes(A.examOf(m)));
+    return L.filter((t) => got[t.id] || ((!t.exam || ex.includes(t.exam)) && (t.rule !== 'mock' || mock)));
+  };
   const st = () => { const S = store.get(); return S.titles; };
 
   /* Số liệu một khóa: tổng buổi (đã mở trên app + sắp mở), số buổi xong, trung bình % đúng của các buổi đã xong */
@@ -29,7 +35,7 @@
     return { c, tot, done, left: Math.max(0, tot - done), full: tot > 0 && done >= tot, avg: done ? Math.round(sum / done * 100) : 0 };
   };
   const pool = (t) => (A.shownCourses ? A.shownCourses() : A.COURSES || []).filter((c) => A.courseHasLessons(c) && (!t.course || c.id === t.course) && (!t.exam || c.exam === t.exam)).map(cStat);
-  const scope = (t) => { const c = t.course && A.findCourse(t.course); return c ? 'khóa ' + A.courseName(c) : t.exam ? 'một khóa ' + t.exam : 'một khóa bất kỳ'; };
+  const scope = (t) => { const c = t.course && A.findCourse(t.course); return c ? A.courseName(c) : t.exam ? 'một chặng ' + t.exam : 'một chặng bất kỳ'; };
 
   /* Cách mở: lời admin điền (how), không có thì tự viết theo điều kiện */
   const how = (t) => {
@@ -40,7 +46,7 @@
       pct: `Học xong ${n}% số buổi của ${scope(t)}`,
       done: `Hoàn thành trọn ${scope(t)}`,
       ace: `Hoàn thành ${scope(t)} với trung bình từ ${n}% câu đúng`,
-      count: `Hoàn thành ${n} khóa học${t.exam ? ' ' + t.exam : ''}`,
+      count: `Hoàn thành ${n} chặng${t.exam ? ' ' + t.exam : ''}`,
       mock: `Đạt từ ${n}/10 ở một đề thi thử`
     })[t.rule] || 'Đang cập nhật điều kiện';
   };
@@ -49,7 +55,7 @@
   function prog(t) {
     const n = num(t.n, 0), P = pool(t);
     if (t.rule === 'ses') { const d = P.reduce((x, y) => x + y.done, 0); return { ok: d >= n, p: n ? Math.min(1, d / n) : 1, left: `Còn ${Math.max(0, n - d)} buổi` }; }
-    if (t.rule === 'count') { const d = P.filter((x) => x.full).length; return { ok: d >= n, p: n ? Math.min(1, d / n) : 1, left: `Còn ${Math.max(0, n - d)} khóa` }; }
+    if (t.rule === 'count') { const d = P.filter((x) => x.full).length; return { ok: d >= n, p: n ? Math.min(1, d / n) : 1, left: `Còn ${Math.max(0, n - d)} chặng` }; }
     if (t.rule === 'mock') {
       const b = (store.get().tests || []).filter((x) => x.skill === 'mock' && x.score10 != null).reduce((m, x) => Math.max(m, x.score10), 0);
       return { ok: n > 0 && b >= n, p: n ? Math.min(1, b / n) : 0, left: b ? `Điểm cao nhất ${b}/10` : 'Chưa làm đề thi thử' };
@@ -60,7 +66,7 @@
     const hit = P.find(okOf);
     if (hit) return { ok: true, p: 1, left: '', c: hit.c };
     const best = P.filter((x) => x.tot && x.c.owned).sort((a, b) => b.done / need(b) - a.done / need(a))[0];
-    if (!best) { const c = t.course && A.findCourse(t.course); return { ok: false, p: 0, left: c ? 'Mở khi bạn học khóa ' + A.courseName(c) : t.exam ? 'Mở khi bạn học một khóa ' + t.exam : 'Mở khi bạn bắt đầu một khóa' }; }
+    if (!best) { const c = t.course && A.findCourse(t.course); return { ok: false, p: 0, left: c ? 'Mở khi bạn học ' + A.courseName(c) : t.exam ? 'Mở khi bạn học một chặng ' + t.exam : 'Mở khi bạn bắt đầu một chặng' }; }
     const l = need(best) - best.done;
     return { ok: false, p: Math.min(1, best.done / need(best)), c: best.c, l,
       left: l > 0 ? `Còn ${l} buổi · ${A.courseName(best.c)}` : `Trung bình hiện tại ${best.avg}% · ${A.courseName(best.c)}` };
@@ -136,9 +142,9 @@
   const chip = () => { const t = worn(); return t ? `<a class="tt-chip" href="${A.url.titles()}" title="Danh hiệu đang đeo, bấm để xem bộ sưu tập"><span aria-hidden="true">${esc(t.pic || '🏅')}</span>${esc(t.title)}</a>` : ''; };
   /* Thẻ Danh hiệu ở Hồ sơ */
   const profileCard = () => {
-    const L = list(); if (!L.length) return '';
+    const L = shown(); if (!L.length) return '';
     const T = init(), got = L.filter((t) => T.got[t.id]);
-    return `<section class="card pad stack tt-pcard"><div class="row" style="gap:12px"><div><h2 style="font-size:18px">Danh hiệu</h2><p class="muted" style="font-size:14px">${got.length ? `Đã sưu tầm ${got.length}/${L.length} danh hiệu. Chọn danh hiệu đeo cạnh tên trong bộ sưu tập.` : 'Chưa có danh hiệu nào. Xong buổi học, xong khóa hay đạt điểm thi thử là mở được danh hiệu.'}</p></div><a class="btn b-o btn-sm" href="${A.url.titles()}">${icon.award(16)} Xem bộ sưu tập</a></div>
+    return `<section class="card pad stack tt-pcard"><div class="row" style="gap:12px"><div><h2 style="font-size:18px">Danh hiệu</h2><p class="muted" style="font-size:14px">${got.length ? `Đã sưu tầm ${got.length}/${L.length} danh hiệu. Chọn danh hiệu đeo cạnh tên trong bộ sưu tập.` : 'Chưa có danh hiệu nào. Xong buổi học, xong chặng hay đạt điểm thi thử là mở được danh hiệu.'}</p></div><a class="btn b-o btn-sm" href="${A.url.titles()}">${icon.award(16)} Xem bộ sưu tập</a></div>
       <div class="tt-row">${L.slice().sort((a, b) => (T.got[b.id] ? 1 : 0) - (T.got[a.id] ? 1 : 0)).slice(0, 6).map((t) => medal(t, 48, !T.got[t.id])).join('')}</div></section>`;
   };
   /* Gợi ý trên thẻ khóa: khóa đã đi được từ mốc (Quy tắc học › titleHint, mặc định 80%) thì nhắc danh hiệu sắp nhận */
@@ -159,7 +165,7 @@
   A.views.titles = () => ({
     title: 'Danh hiệu', crumb: [A.url.profile(), 'Hồ sơ'], edit: () => '#/danh-hieu-suu-tam',
     html() {
-      const L = list(), T = init(), w = worn();
+      const T = init(), L = shown(), w = worn();
       const got = L.filter((t) => T.got[t.id]), not = L.filter((t) => !T.got[t.id]), adm = A.adminMode && A.adminMode();
       const card = (t) => {
         const g = T.got[t.id], p = g ? null : prog(t), on = T.wear === t.id;
@@ -172,7 +178,7 @@
       return `<section class="hero tt-hero" data-tour-at="titles-wear">
           <div class="tt-hero-m">${w ? medal(w, 96) : near ? medal(near.t, 96, true) : ''}</div>
           <div class="stack" style="gap:6px"><div class="eyebrow">${w ? 'Danh hiệu đang đeo' : 'Bộ sưu tập danh hiệu'}</div><h2>${w ? esc(w.title) : got.length ? 'Chọn một danh hiệu để đeo' : 'Danh hiệu đầu tiên đang chờ bạn'}</h2>
-            <p>${w ? 'Danh hiệu này hiện cạnh tên bạn ở Hồ sơ và Trang chủ. Bấm danh hiệu khác bên dưới để đổi.' : near ? `Gần nhất: <b>${esc(near.t.title)}</b>. ${esc(how(near.t))}.` : 'Xong buổi học, xong khóa hay đạt điểm thi thử là mở được danh hiệu.'}</p>
+            <p>${w ? 'Danh hiệu này hiện cạnh tên bạn ở Hồ sơ và Trang chủ. Bấm danh hiệu khác bên dưới để đổi.' : near ? `Gần nhất: <b>${esc(near.t.title)}</b>. ${esc(how(near.t))}.` : 'Xong buổi học, xong chặng hay đạt điểm thi thử là mở được danh hiệu.'}</p>
             <div class="tt-count"><span class="bar"><i style="width:${L.length ? Math.round(got.length / L.length * 100) : 0}%"></i></span><span><b>${got.length}/${L.length}</b> danh hiệu</span></div></div></section>
         ${L.length ? '' : `<div class="card empty">${A.cam ? A.cam('think', 72) : ''}<p class="muted">Trung tâm chưa mở danh hiệu nào. Khi có, danh hiệu sẽ hiện ở đây.</p></div>`}
         ${got.length ? `<section class="stack" style="gap:10px"${not.length ? '' : ' data-tour-at="titles-grid"'}><h3 class="tt-h">Đã đạt <span class="muted">${got.length}</span></h3><div class="tt-grid">${got.map(card).join('')}</div></section>` : ''}
