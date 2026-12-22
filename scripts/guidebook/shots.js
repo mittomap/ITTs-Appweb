@@ -11,7 +11,7 @@ const dm = (o) => [Object.assign({ vp: 'd' }, o), Object.assign({ vp: 'm' }, o)]
 const RE = ['button:has-text("Làm lại cả phần")', '.dlg [data-dlg="1"]']; /* Làm lại cả phần giờ hỏi trước (docs/10 mục 27): bấm đồng ý */
 module.exports = {
   /* nhóm 1 tab Đã sở hữu; nhóm 2 tab APTIS (bản mẫu chưa có khóa APTIS), mục tiêu B1: các đường + khóa cấp tốc; nhóm 3 mục tiêu B2: đường có Trọn bộ. Kiểu D (Chọn theo mục tiêu) */
-  'khoa-hoc': [...dm({ route: '#/khoa-hoc', click: '[data-ctab="own"]', ls: { 'itts-courses-style': 'D' } }), ...dm({ route: '#/khoa-hoc', click: ['[data-ctab="APTIS"]', '[data-cgoal="B1"]'], ls: { 'itts-courses-style': 'D' } }), ...dm({ route: '#/khoa-hoc', click: ['[data-ctab="APTIS"]', '[data-cgoal="B2"]'], ls: { 'itts-courses-style': 'D' } })],
+  'khoa-hoc': [...dm({ route: '#/khoa-hoc', click: '[data-ctab="own"]' }), ...dm({ route: '#/khoa-hoc', click: '[data-ctab="goal"]' }), ...dm({ route: '#/khoa-hoc', click: ['[data-ctab="goal"]', '.gl-all summary'] })],
   'hoc-thu-dang-nhap': [...dm({ route: '#/', ss: { 'itts-login': '' } }), ...dm({ route: '#/', ss: { 'itts-login': '' }, click: '.chip-login' })],
   'chon-be': [...dm({ query: '?tour=1', route: '#/' }), { route: '#/', vp: 'd' }],
   'chuoi-ngay': dm({ route: '#/', click: '[data-streak]' }),
