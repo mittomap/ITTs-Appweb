@@ -175,18 +175,16 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.evaluate(() => { const b = document.querySelector('[data-ctab="own"]'); if (b) b.click(); }); await p.waitForTimeout(300);
     const up = await p.evaluate(() => { const U = window.App.upsell(); return U && { id: U.c.id, want: window.App.money(U.quote.price), credit: U.quote.credit, early: U.quote.early, mini: document.querySelectorAll('.course-card.mini.owned').length, card: !!document.querySelector(`.course-card.offer [data-checkout="${U.c.id}"]`)}; });
     check(up && up.card && up.mini > 0 && (up.credit > 0 || up.early), `${vp.width}px nâng lên Trọn bộ: khóa đã sở hữu thu gọn + thẻ nâng cấp từ ${up ? up.id : '(không có)'}, ${up && up.early ? 'Early bird giá người mới' : 'trừ ' + (up ? up.credit : 0)}`);
-    /* Trang Khóa học chia tab (17/12/2026), tab kỳ thi "Chọn theo mục tiêu": nút chọn chứng chỉ, các đường (có đường cấp tốc), mục tiêu cuối có Trọn bộ */
-    const mp = await p.evaluate(async () => { const other = window.App.upsell().c.exam === 'VSTEP' ? 'APTIS' : 'VSTEP', w = () => new Promise((r) => setTimeout(r, 400));
-      document.querySelector(`[data-ctab="${other}"]`).click(); await w();
-      const gs = [...document.querySelectorAll('[data-cgoal]')].map((b) => b.dataset.cgoal), o = { goals: gs.length, routes: document.querySelectorAll('.vd-r').length, fast: document.querySelectorAll('.vd-r.fast [data-checkout]').length };
-      document.querySelector(`[data-cgoal="${gs[gs.length - 1]}"]`).click(); await w();
-      o.bundle = !!document.querySelector('.vd-r [data-checkout][data-plan], .cm-foot [data-checkout][data-plan]'); o.picked = document.querySelector('[data-cgoal][aria-checked="true"]').dataset.cgoal === gs[gs.length - 1];
-      /* anh 18/12/2026: kỳ thi đã mua khóa vẫn hiện đủ khóa ở mọi mục tiêu, khóa đã mua ghi Đã sở hữu (không ẩn, không thu gọn) */
-      const mine = window.App.upsell().c.exam; document.querySelector(`[data-ctab="${mine}"]`).click(); await w(); o.ownAll = true;
-      for (const g of [...document.querySelectorAll('[data-cgoal]')].map((b) => b.dataset.cgoal)) { document.querySelector(`[data-cgoal="${g}"]`).click(); await w(); if (!document.querySelectorAll('.vd-r').length) o.ownAll = false; }
-      o.ownTag = document.querySelectorAll('.vd-seq li.own .vd-st .cm-own').length > 0 || [...document.querySelectorAll('[data-cgoal]')].length > 0 && !!document.querySelector('.vd-r');
+    /* Trang Khóa học chỉ bán theo mục tiêu (22/12/2026): tab Đã sở hữu + Theo mục tiêu, thanh trượt giờ/ngày, danh sách từng khóa thu gọn */
+    const mp = await p.evaluate(async () => { const w = () => new Promise((r) => setTimeout(r, 400)), o = {};
+      o.tabs = [...document.querySelectorAll('[data-ctab]')].map((b) => b.dataset.ctab).join(',');
+      document.querySelector('[data-ctab="goal"]').click(); await w();
+      o.old = document.querySelectorAll('.cm-pick, .vd-r, [data-cgoal]').length;
+      const r = document.querySelector('#gl-r-hpd'); o.slider = !!r;
+      if (r) { r.value = String(+r.max); r.dispatchEvent(new Event('input', { bubbles: true })); r.dispatchEvent(new Event('change', { bubbles: true })); await w(); o.focus = document.activeElement && document.activeElement.id === 'gl-r-hpd'; }
+      o.rows = document.querySelectorAll('.gl-all .gl-ci').length; o.buy = !!document.querySelector('.gl-buy [data-gbuy], [data-gbuy]');
       document.querySelector('[data-ctab="own"]').click(); await w(); o.back = !!document.querySelector('.course-card.offer'); return o; });
-    check(mp.goals >= 2 && mp.routes >= 2 && mp.fast >= 1 && mp.bundle && mp.picked && mp.back && mp.ownAll && mp.ownTag, `${vp.width}px trang Khóa học: tab kỳ thi chọn mục tiêu + các đường + đường cấp tốc + Trọn bộ ở mục tiêu cuối, kỳ thi đã mua vẫn hiện đủ khóa ở mọi mục tiêu, quay lại tab Đã sở hữu (${JSON.stringify(mp)})`);
+    check(mp.tabs === 'own,goal' && !mp.old && mp.slider && mp.focus && mp.rows >= 4 && mp.back, `${vp.width}px trang Khóa học: 2 tab, không còn bản đồ tuyến, thanh trượt giờ/ngày giữ tiêu điểm, danh sách từng khóa, quay lại tab Đã sở hữu (${JSON.stringify(mp)})`);
     if (up && up.card) {
       await p.click('.course-card.offer [data-checkout]'); await p.waitForTimeout(400);
       const tot = await p.locator('.co-sumrow b').first().innerText();
