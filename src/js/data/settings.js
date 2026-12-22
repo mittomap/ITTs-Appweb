@@ -711,6 +711,8 @@
     ownUp: 'Chọn mục tiêu cao hơn',
     coWait: 'Bạn chuyển đúng số tiền, giữ nguyên nội dung. Trung tâm xác nhận trong giờ làm việc, xong là app tự mở khóa. Cần hỗ trợ thì gửi mã đơn.',
     coPaidBtn: 'Tôi đã chuyển khoản',
+    coSaid: 'Bạn đóng trang này được rồi. Đơn nằm ở Trang chủ, trung tâm nhận được tiền là app tự mở khóa.',
+    coHomeBtn: 'Về Trang chủ',
     coPaidToast: 'App đã ghi nhận. Khi trung tâm xác nhận đã nhận tiền, khóa học sẽ tự mở.',
     coPaidLess: 'Đơn {ma} đã được xác nhận, nhưng số tiền không khớp với đơn trên máy này. Bạn liên hệ trung tâm và gửi kèm mã đơn để được mở khóa.',
     moFrom: 'Từ',

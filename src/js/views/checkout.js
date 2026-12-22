@@ -375,7 +375,7 @@
         <div class="co-pay"><figure class="co-qr">${live ? `<img src="${esc(qrUrl(O.total, ref))}" width="220" height="220" alt="Mã QR chuyển khoản ${esc(A.money(O.total))}, nội dung ${esc(ref)}">` : fakeQR(S.oid + S.pay + O.total)}<figcaption>${live ? 'Quét bằng app ngân hàng bất kỳ' : 'QR minh họa · không quét được'}</figcaption></figure>
           <div class="co-kv">${row('Số tiền', A.money(O.total), String(O.total))}${S.pay === 'bank' ? (String(BK.accountNo || '').trim() ? row('Ngân hàng', esc(BK.bankName || '')) + row('Số tài khoản', esc(BK.accountNo), String(BK.accountNo).replace(/\s+/g, '')) + row('Chủ tài khoản', esc(BK.accountName || '')) : `<p class="sh-note">Trung tâm đang cập nhật số tài khoản nhận tiền.${A.contact().hotline ? ` Gọi hotline <a href="tel:${esc(String(A.contact().hotline).replace(/[^\d+]/g, ''))}">${esc(A.contact().hotline)}</a> để được hướng dẫn chuyển khoản.` : ''}</p>`) : ''}${row(S.pay === 'bank' ? 'Nội dung chuyển khoản' : 'Mã đơn', ref, ref)}
             ${live ? '' : `<p class="co-hold">${icon.clock(14)} Đơn được giữ trong <b id="co-left">${A.fmt(Math.max(0, HOLD() - Math.round((Date.now() - S.oAt) / 1000)))}</b></p>`}</div></div>
-        ${live ? `<div class="mup-ok co-wait"><span class="co-spin" aria-hidden="true"></span><span>${esc((A.UI_TEXT || {}).coWait || 'Bạn chuyển đúng số tiền, giữ nguyên nội dung. Trung tâm xác nhận trong giờ làm việc, xong là app tự mở khóa. Cần hỗ trợ thì gửi mã đơn.')}</span></div>`
+        ${live ? `<div class="mup-ok co-wait"><span class="co-spin" aria-hidden="true"></span><span>${S.said ? esc((A.UI_TEXT || {}).coSaid || 'Bạn đóng trang này được rồi. Đơn nằm ở Trang chủ, trung tâm nhận được tiền là app tự mở khóa.') : esc((A.UI_TEXT || {}).coWait || 'Bạn chuyển đúng số tiền, giữ nguyên nội dung. Trung tâm xác nhận trong giờ làm việc, xong là app tự mở khóa. Cần hỗ trợ thì gửi mã đơn.')}</span></div>`
           : busy ? `<div class="mup-ok co-busy"><span class="co-spin" aria-hidden="true"></span><span>Đang xác nhận thanh toán…</span></div>` : ''}
         ${live ? '' : '<p class="sh-note">Ở bản thật, bạn chuyển khoản qua QR và đơn tự hoàn tất khi trung tâm xác nhận đã nhận tiền. Ở bản demo, bạn bấm nút bên dưới để giả lập đã nhận tiền.</p>'}</section>`;
     };
@@ -474,7 +474,7 @@
         }
         if (S.step === 1) S.step = 0;
         const body = S.step === 0 ? stepPick(O) + stepBuyer(O) : `<button class="btn b-link co-back" data-nav="-1"${busy ? ' disabled' : ''}>${icon.back(16)} Đổi phương thức hoặc sửa đơn</button>` + stepPay(O);
-        const next = S.step === 0 && A.auth && A.auth.guest ? esc((A.UI_TEXT || {}).coLoginBtn || 'Đăng nhập để thanh toán') : S.step === 0 ? (askPay(O) ? esc((A.UI_TEXT || {}).coAskBtn || 'Nhắn tư vấn viên để đặt mua') : O.total > 0 ? `Thanh toán ${A.money(O.total)}` : O.lines.length ? 'Xác nhận đơn 0đ' : 'Thanh toán') : isOff() ? esc((A.UI_TEXT || {}).ordOffBtn || 'Đặt đơn mới') : S.tok ? esc((A.UI_TEXT || {}).coPaidBtn || 'Tôi đã chuyển khoản') : 'Tôi đã thanh toán<span class="co-bar-amt"> (mô phỏng)</span>';
+        const next = S.step === 0 && A.auth && A.auth.guest ? esc((A.UI_TEXT || {}).coLoginBtn || 'Đăng nhập để thanh toán') : S.step === 0 ? (askPay(O) ? esc((A.UI_TEXT || {}).coAskBtn || 'Nhắn tư vấn viên để đặt mua') : O.total > 0 ? `Thanh toán ${A.money(O.total)}` : O.lines.length ? 'Xác nhận đơn 0đ' : 'Thanh toán') : isOff() ? esc((A.UI_TEXT || {}).ordOffBtn || 'Đặt đơn mới') : S.tok && S.said ? esc((A.UI_TEXT || {}).coHomeBtn || 'Về Trang chủ') : S.tok ? esc((A.UI_TEXT || {}).coPaidBtn || 'Tôi đã chuyển khoản') : 'Tôi đã thanh toán<span class="co-bar-amt"> (mô phỏng)</span>';
         if (S.autoFinish && S.step === 2 && !busy) { busy = true; setTimeout(finishOne, 0); }
         return `${S.tok || livePay() || A.selling() ? '' : demoNote()}${A.afiNote ? ((X) => A.afiPickNote(X) + A.afiNote(X))([...new Set(O.lines.map((l) => (A.findCourse(l.cid) || {}).exam).filter(Boolean))]) : ''}${errs.hold ? `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(errs.hold)}</p></div>` : ''}${A.earlyBanner ? A.earlyBanner(true) : ''}<div class="co-grid"><section class="card pad stack co-main">${body}
           <div class="co-bar"><div class="co-bar-t"><small>${S.step === 0 ? 'Tổng' : 'Số tiền'}</small><b>${A.money(O.total)}</b>${whyOff(O).replace('co-why', 'co-why co-why-bar')}</div><button class="btn b-r" data-nav="1"${busy ? ' disabled' : ''}>${next.replace(/ [\d.]+đ$/, '<span class="co-bar-amt">$&</span>')}</button></div></section>${summary(O)}</div>`;
@@ -482,14 +482,14 @@
       onClick(b) {
         if (b.dataset.nav) {
           const d = +b.dataset.nav, O = A.orderCalc(S);
-          if (d < 0) { if (S.tok) S.old = { id: S.oid, tok: S.tok }; S.step = 0; delete S.lockAt; delete S.tok; delete S.fx; errs = {}; clearInterval(tick); keep(); scrollTo(0, 0); return true; } /* đơn đã gửi máy chủ vẫn nằm trong danh sách chờ: chuyển rồi thì vẫn tự mở */
+          if (d < 0) { if (S.tok) S.old = { id: S.oid, tok: S.tok }; S.step = 0; delete S.lockAt; delete S.tok; delete S.said; delete S.fx; errs = {}; clearInterval(tick); keep(); scrollTo(0, 0); return true; } /* đơn đã gửi máy chủ vẫn nằm trong danh sách chờ: chuyển rồi thì vẫn tự mở */
           /* Khách (chưa đăng nhập): thanh toán phải đăng nhập hoặc tạo tài khoản; xong trang tải lại đúng đơn này (anh 18/12/2026) */
           if (A.auth && A.auth.guest) { A.loginDlg('buy'); return; }
           if (!validate(O)) { A.toast(errs.cart || 'Bạn kiểm tra lại thông tin người mua nhé'); if (!errs.cart) setTimeout(() => { const f = document.querySelector('.co-main .er-bad input'); if (f) f.focus(); }, 0); return true; }
           if (S.step === 0) {
             if (O.total <= 0) { finish(); return; }
             if (askPay(O)) { A.zaloGo('đặt mua ' + O.lines.map((x) => x.name + (x.course ? ' ' + x.course : '')).join(' + '), ['Số tiền: ' + A.money(O.total), 'Tên: ' + S.buyer.name.trim(), 'Số điện thoại tài khoản: ' + S.buyer.phone.trim()], 'app'); return; }
-            S.oid = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join(''); /* mã đơn ngẫu nhiên 8 ký tự, bỏ chữ dễ nhầm (0/O, 1/I) */ S.oAt = S.lockAt = Date.now(); S.step = 2; delete S.tok;
+            S.oid = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join(''); /* mã đơn ngẫu nhiên 8 ký tự, bỏ chữ dễ nhầm (0/O, 1/I) */ S.oAt = S.lockAt = Date.now(); S.step = 2; delete S.tok; delete S.said;
             if (livePay()) {
               /* Chuyển khoản thật: gửi đơn về máy chủ trước, lỗi mạng thì ở lại bước chọn */
               const tk = Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => ('0' + x.toString(16)).slice(-2)).join(''), B = S.buyer;
@@ -506,8 +506,9 @@
             }
             keep(); scrollTo(0, 0); A.rerenderView(); startTick(); return;
           }
-          if (S.step === 2 && isOff()) { S.step = 0; delete S.lockAt; delete S.tok; delete S.fx; keep(); scrollTo(0, 0); return true; }
-          if (S.step === 2 && S.tok) { A.toast((A.UI_TEXT || {}).coPaidToast || 'App đã ghi nhận. Khi trung tâm xác nhận đã nhận tiền, khóa học sẽ tự mở.'); pollWaits(); return; }
+          if (S.step === 2 && isOff()) { S.step = 0; delete S.lockAt; delete S.tok; delete S.said; delete S.fx; keep(); scrollTo(0, 0); return true; }
+          if (S.step === 2 && S.tok && S.said) { location.hash = '#/'; return; }
+          if (S.step === 2 && S.tok) { S.said = Date.now(); keep(); A.toast((A.UI_TEXT || {}).coPaidToast || 'App đã ghi nhận. Khi trung tâm xác nhận đã nhận tiền, khóa học sẽ tự mở.'); pollWaits(); return true; }
           if (S.step === 2) { if (holdLeft() <= 0) { expire(); scrollTo(0, 0); A.toast(errs.hold); return true; } busy = true; setTimeout(finishOne, 1200); return true; }
         }
         if (b.dataset.qty) { S.qty = Math.max(1, Math.min(20, (S.qty || 1) + +b.dataset.qty)); S.mentor = 'mt1'; keep(); return true; }

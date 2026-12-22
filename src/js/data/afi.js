@@ -33,6 +33,7 @@
       errExp: 'Mã đã quá hạn kích hoạt. Bạn nhờ {clb} gửi mã mới nhé.',
       errPhone: 'Mã này đã dùng cho số điện thoại đuôi {duoi}. Bạn nhập đúng số đó, hoặc hỏi lại người gửi mã.',
       passLabel: 'Mật khẩu bạn đã tạo ở máy đầu tiên', passHint: 'Mã này đã mở trên một máy khác. Bạn nhập đúng mật khẩu đó để học tiếp ở đây.', passErr: 'Mật khẩu chưa đúng. Nếu quên, bạn nhờ trung tâm mở lại máy giúp nhé.', errPassLock: 'Mã này đã bị nhập sai mật khẩu nhiều lần nên tạm khóa. Bạn liên hệ trung tâm để được mở lại.',
+      inclNote: 'Gồm khóa học trong app, chưa gồm buổi học với Mentor.',
       errDup: 'Số điện thoại này là của một thành viên khác đã nhận suất. Bạn tạo lại tài khoản bằng đúng số của mình, hoặc hỏi {clb} nhé.',
       errDevs: 'Mã này đã mở trên đủ số máy cho phép. Bạn liên hệ trung tâm để được mở lại.',
       errNet: 'Chưa kết nối được máy chủ. Bạn kiểm tra mạng rồi thử lại nhé.',
