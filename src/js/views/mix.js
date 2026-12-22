@@ -21,8 +21,8 @@
     const label = (i) => `${low(tx('mixPartNo', { n: i + 1, tong: N })).split('/')[0]}: ${(P.blocks[i].title || nm(i)).replace(/\s*\([^)]*\)$/, '')}`; /* bỏ "(Part 3)" cho nút gọn */
     /* Phần Viết để trống, phần Nói chưa bấm nói câu nào: xong nhưng ghi Bỏ qua */
     const skipped = (i) => { const B = P.blocks[i], d = st(i) || {}; return !B.qs && !(B.stages ? d.said : (d.text || '').trim()); };
-    /* Đúng / tổng câu máy chấm được của một phần (null: phần tự chấm) */
-    const score = (i) => { const B = P.blocks[i], d = st(i) || {}; return B.qs ? { r: B.qs.filter((q, k) => A.qRight(q, (d.picks || {})[k])).length, n: B.qs.length } : null; };
+    /* Đúng / tổng số ý máy chấm được của một phần (null: phần tự chấm) */
+    const score = (i) => { const B = P.blocks[i], d = st(i) || {}; return B.qs ? A.setPts(B.qs, d.picks) : null; };
     const next = () => { for (let k = 1; k <= N; k++) { const i = (Math.max(at, -1) + k + N) % N; if (!isDone(i)) return i; } return -1; };
     const finish = () => {
       const D = get(); if (D.fin || !P.blocks.every((b, i) => isDone(i))) return;

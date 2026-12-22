@@ -53,13 +53,18 @@
   /* Câu Luyện tập dùng Question template khác Trắc nghiệm (Đúng/Sai, Chọn nhiều, Điền từ…): pick là trạng thái làm bài của qt.js */
   A.qIsT = (q) => !!(q && q.kind && q.kind !== 'mc' && A.qt && A.qt.owns(q.kind));
   A.qRight = (q, pick) => (A.qIsT(q) ? !!pick && A.qt.grade(q, pick) : pick === q.a);
+  /* Điểm một câu / một bộ câu theo số ý đúng (A.qt.points, công tắc RULES.partial). Câu trắc nghiệm: 1 ý */
+  A.qPts = (q, pick) => (A.qIsT(q) ? A.qt.points(q, pick) : { r: pick != null && pick === q.a ? 1 : 0, n: 1 });
+  A.setPts = (Q, picks) => { const t = Q.reduce((s, q, i) => { const p = A.qPts(q, (picks || {})[i]); s.r += p.r; s.n += p.n; s.f += p.n ? p.r / p.n : 0; return s; }, { r: 0, n: 0, f: 0 }); t.u = t.n === Q.length ? 'câu' : 'ý'; return t; }; /* f: số câu quy đổi (để tính XP) */
+  /* Bản chụp câu hỏi khác Trắc nghiệm để vào sổ câu sai và làm lại đúng dạng (views/wbook.js) */
+  A.wbSnap = (q, pick) => { const p = A.qPts(q, pick); return Object.assign({ q: [q.p, q.ctx, q.s && String(q.s).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, ''), !q.p && !q.s ? A.qt.name(q.kind) : ''].filter(Boolean).join(' · '), qx: q, opts: [A.qt.answerText(q)], a: 0, u: pick ? A.qt.userText(q, pick) : '' }, p.r > 0 && p.n > 1 ? { pr: [p.r, p.n] } : {}); };
   A.recordQ = (T, i, ok, pick) => {
-    const s = ST(), q = T.qs[i], t = A.qtype(T, q), k = T.id + ':' + i;
+    const s = ST(), q = T.qs[i], P = A.qPts(q, pick), fr = ok ? 1 : P.n ? P.r / P.n : 0, t = A.qtype(T, q), k = T.id + ':' + i;
     /* Thống kê theo dạng câu chỉ tính đề VSTEP bậc 3-5 (các dạng câu ở Luyện dạng) */
-    if (A.isV35(T)) { const r = s.qstat[t] = s.qstat[t] || { r: 0, n: 0 }; r.n++; if (ok) r.r++; const L = s.qlog[t] = s.qlog[t] || []; L.push(ok ? 1 : 0); if (L.length > 40) L.splice(0, L.length - 40); } /* qlog: 40 câu gần nhất mỗi dạng, để tính theo lần làm gần đây */
+    if (A.isV35(T)) { const r = s.qstat[t] = s.qstat[t] || { r: 0, n: 0 }; r.n++; r.r += fr; const L = s.qlog[t] = s.qlog[t] || []; L.push(ok ? 1 : Math.round(fr * 100) / 100); if (L.length > 40) L.splice(0, L.length - 40); } /* qlog: 40 câu gần nhất mỗi dạng, để tính theo lần làm gần đây */
     s.qseen[k] = ok ? 1 : 0;
     /* Sổ câu sai của Luyện tập */
-    if (A.wbook) A.wbook.note('p', k, ok, () => Object.assign(A.qIsT(q) ? { q: q.p + (q.ctx ? ' · ' + q.ctx : '') + (q.s ? ' · ' + String(q.s).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, '') : ''), opts: [A.qt.answerText(q)], a: 0, u: pick ? A.qt.userText(q, pick) : '' } : { q: q.p, opts: q.opts, a: q.a, u: pick == null ? '' : q.opts[pick] }, { ex: q.ex, ctx: T.passage ? { k: 'pp', id: T.id } : null, au: q.audio || null,
+    if (A.wbook) A.wbook.note('p', k, ok, () => Object.assign(A.qIsT(q) ? A.wbSnap(q, pick) : { q: q.p, opts: q.opts, a: q.a, u: pick == null ? '' : q.opts[pick] }, { ex: q.ex, ctx: T.passage ? { k: 'pp', id: T.id } : null, au: q.audio || null,
       src: T.mixOf ? T.mixOf.id : T.id, src_t: (T.mixOf || T).title, pt: T.part || '', src_o: A.PRACTICE.indexOf(T.mixOf || T), o: (T.bi || 0) * 100 + i, sk: A.skMeta(T.skill).name, qn: i + 1, ty: (A.QTYPES[t] || {}).name }));
     store.save();
   };
@@ -71,7 +76,7 @@
   A.typeMin = () => Math.max(1, +(A.RULES || {}).typeMin || 5);
   const typeStat = (t) => {
     const s = ST(), L = s.qlog[t] || [], Q = s.qstat[t] || { r: 0, n: 0 }, W = Math.max(A.typeMin(), +(A.RULES || {}).typeRecent || 20);
-    const use = L.length ? L.slice(-W) : null, n = use ? use.length : Q.n, r = use ? use.filter(Boolean).length : Q.r;
+    const use = L.length ? L.slice(-W) : null, n = use ? use.length : Q.n, r = use ? use.reduce((x, y) => x + y, 0) : Q.r;
     return { t, n, r, tot: Math.max(Q.n, L.length), a: n ? r / n : null, ok: n >= A.typeMin() };
   };
   A.typeStat = typeStat;
@@ -83,7 +88,8 @@
   /* Lời giải thích kiểu bé đồng hành + mẹo theo dạng câu */
   A.qExplain = (T, q, pick, evBtn) => {
     const ok = A.qRight(q, pick), t = A.QTYPES[A.qtype(T, q)], L = A.qIsT(q) ? A.qt.answerText(q) : 'ABCD'[q.a];
-    return `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? `${icon.check(18)} Chính xác${A.qIsT(q) ? '' : `: <b>${L}</b>`}` : `${icon.x(18)} ${A.qIsT(q) ? A.qt.noText(q, pick) : `<span>Đáp án đúng: <b>${esc(L)}</b></span>`}`}</div><div class="qx-say">${cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${esc(q.ex)}</p></div>
+    const pp = ok ? null : A.qPts(q, pick), some = pp && pp.r > 0;
+    return `<div class="fb ${ok ? 'ok' : some ? 'some' : 'no'} qx"><div class="fbs-res">${ok ? `${icon.check(18)} Chính xác${A.qIsT(q) ? '' : `: <b>${L}</b>`}` : `${some ? icon.info(18) : icon.x(18)} ${A.qIsT(q) ? A.qt.noText(q, pick) : `<span>Đáp án đúng: <b>${esc(L)}</b></span>`}`}</div><div class="qx-say">${cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${esc(q.ex)}</p></div>
       ${A.isV35(T) && t ? `<div class="qx-tip"><span class="tag t-gray">${esc(t.name)}</span><span>${icon.bulb(14)} ${esc(t.tip)}</span></div>` : ''}${evBtn || ''}</div>`;
   };
 
@@ -119,7 +125,7 @@
 
   /* Kết quả theo dạng câu của một bài */
   A.typeBreak = (T, picks) => {
-    const g = {}; T.qs.forEach((q, i) => { const t = A.qtype(T, q); g[t] = g[t] || [0, 0]; g[t][1]++; if (A.qRight(q, picks[i])) g[t][0]++; });
+    const g = {}; T.qs.forEach((q, i) => { const t = A.qtype(T, q); g[t] = g[t] || [0, 0]; const p = A.qPts(q, picks[i]); g[t][1] += p.n; g[t][0] += p.r; });
     return `<div class="tb">${Object.keys(g).map((t) => `<span class="${g[t][0] === g[t][1] ? 'ok' : g[t][0] ? '' : 'no'}">${esc(A.QTYPES[t].name)} <b>${g[t][0]}/${g[t][1]}</b></span>`).join('')}</div>`;
   };
 
@@ -149,7 +155,7 @@
   const wkPick = (W) => { const seen = W.filter((x) => x.n), weakest = W.find((x) => x.ok && x.a < 0.8); return { weakest, tryT: !weakest && seen.length ? W.find((x) => !x.ok) : null }; };
   A.weakCard = () => {
     const W = A.weakTypes(), seen = W.filter((x) => x.n), U = A.uiTx;
-    const bar = (x) => { const p = x.a == null ? 0 : Math.round(x.a * 100), M = A.QTYPES[x.t], sub = !x.n ? U('wkNone') : !x.ok ? U('wkFew', { n: x.n }) : U('wkCount', { r: x.r, n: x.n }); return `<a class="wk-row${x.ok ? '' : ' few'}" href="${A.url.drill(x.t)}"><span>${esc(M.name)}<small>${M.skill === 'reading' ? 'Đọc' : 'Nghe'} · ${esc(sub)}</small></span><span class="wk-bar"><i style="width:${x.ok ? p : x.n ? 100 : 0}%" class="${!x.ok ? 'few' : p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo'}"></i></span><b>${x.ok ? p + '%' : '–'}</b></a>`; };
+    const bar = (x) => { const p = x.a == null ? 0 : Math.round(x.a * 100), M = A.QTYPES[x.t], sub = !x.n ? U('wkNone') : !x.ok ? U('wkFew', { n: x.n }) : U('wkCount', { r: A.ptTxt(x.r), n: x.n }); return `<a class="wk-row${x.ok ? '' : ' few'}" href="${A.url.drill(x.t)}"><span>${esc(M.name)}<small>${M.skill === 'reading' ? 'Đọc' : 'Nghe'} · ${esc(sub)}</small></span><span class="wk-bar"><i style="width:${x.ok ? p : x.n ? 100 : 0}%" class="${!x.ok ? 'few' : p >= 80 ? 'hi' : p >= 50 ? 'mid' : 'lo'}"></i></span><b>${x.ok ? p + '%' : '–'}</b></a>`; };
     const { weakest, tryT } = wkPick(W);
     return `<section class="card pad weak" data-tour-at="weak"><div class="row"><b>${esc(U('wkTitle'))}</b></div><p class="muted wk-note">${esc(seen.length ? U('wkHint', { n: Math.max(A.typeMin(), +(A.RULES || {}).typeRecent || 20), min: A.typeMin() }) : U('wkEmpty'))}</p>
         <div class="wk">${wkSort(W).map(bar).join('')}</div>
@@ -256,7 +262,7 @@
         if (d.pk != null && pick == null) {
           pick = +d.pk; A.tts.stop(); playing = false; const ok = pick === cur.q.a; res[qi] = ok;
           A.recordQ(cur.T, cur.i, ok, pick); store.addXP(ok ? A.xpRule('practiceQ') : A.xpRule('drillWrong'));
-          if (A.pace) A.pace.after(A.pace.answer('q:' + cur.k + ':' + run + qi, ok)); xp += ok ? 5 : 1;
+          if (A.pace) A.pace.after(A.pace.answer('q:' + cur.k + ':' + run + qi, ok)); xp += ok ? A.xpRule('practiceQ') : A.xpRule('drillWrong');
           /* Bài đọc đang thu gọn mà nay mở ra để thấy bằng chứng: giữ đáp án vừa bấm đứng yên trên màn (bù phần bài đọc cao thêm) */
           const y0 = b.getBoundingClientRect().top;
           combo = ok ? combo + 1 : 0; best = Math.max(best, combo); fx = true; draw();
