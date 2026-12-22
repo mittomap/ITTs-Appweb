@@ -777,7 +777,7 @@
     { page: 'home', at: 'home-mentor', title: 'Hỏi Mentor', text: 'Dòng này báo Mentor đang trực hay khi nào trực lại. Bấm để xếp hàng gặp Mentor qua Zoom, hoặc nhắn câu hỏi khi gói của bạn có phần nhắn hỏi.', mood: 'combo', on: true },
     { page: 'home', at: 'help', title: 'Xem lại hướng dẫn', text: 'Trang nào cũng có nút này để xem lại hướng dẫn của trang đó. Muốn xem kỹ từng màn hình có ảnh thì mở Sổ tay hướng dẫn ở menu (trên điện thoại: trong Hồ sơ). Chúc bạn học vui!', mood: 'win', on: true },
 
-    { page: 'courses', at: 'ctabs', title: 'Các nhóm khóa', text: 'Đã sở hữu là các khóa bạn đang có. Theo mục tiêu giúp bạn chọn lộ trình chỉ từ đầu ra và ngày thi. Tab VSTEP, APTIS, TOEIC giúp bạn chọn khóa theo chứng chỉ cần đạt.', mood: 'think', on: true },
+    { page: 'courses', at: 'ctabs', title: 'Các nhóm khóa', text: 'Đã sở hữu là các khóa bạn đang có. Theo mục tiêu giúp bạn chọn lộ trình chỉ từ đầu ra và ngày thi. Các tab còn lại theo từng kỳ thi, giúp bạn chọn khóa theo chứng chỉ cần đạt.', mood: 'think', on: true },
     { page: 'courses', at: 'goalplan', title: 'Chọn theo mục tiêu', text: 'Trả lời vài câu: đầu ra, trình độ, ngày thi, giờ học mỗi ngày. App tính số giờ, khả năng đạt và gói nên chọn; bạn giữ gợi ý hoặc tự chọn.', mood: 'ok', on: true },
     { page: 'courses', at: 'map', title: 'Các khóa của kỳ thi', text: 'Mỗi khóa ghi trình độ vào → ra, số tuần, cách học và giá; khóa cấp tốc là đường nhanh cho người đã có nền. Bấm tên khóa để xem các buổi học.', mood: 'ok', on: true },
     { page: 'courses', at: 'goal', title: 'Mục tiêu của bạn', text: 'Bấm chứng chỉ bạn cần đạt. Trang hiện các con đường tới mục tiêu đó, hợp với trình độ hiện tại của bạn.', mood: 'ok', on: true },

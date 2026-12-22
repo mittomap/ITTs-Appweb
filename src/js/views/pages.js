@@ -561,8 +561,7 @@
     html() {
       const mine = A.COURSES.filter((c) => c.owned), has = (e) => mine.some((c) => c.exam === e);
       /* Thứ tự tab kỳ thi: kỳ thi đã có khóa lên trước, còn lại theo admin (examOrder); chưa có khóa nào thì không có tab Đã sở hữu */
-      const ord = String((A.COURSE_MAP || {}).examOrder || '').split(/[,\s]+/).filter((e) => (A.PATHS || {})[e]);
-      Object.keys(A.PATHS || {}).forEach((e) => { if (!ord.includes(e)) ord.push(e); });
+      const ord = A.examList();
       const exams = ord.filter((e) => A.COURSES.some((c) => c.exam === e)).map((e, i) => [e, i]).sort((a, b) => has(b[0]) - has(a[0]) || a[1] - b[1]).map((x) => x[0]);
       /* Tab "Theo mục tiêu" (trang chọn lộ trình, views/goal.js) đứng đầu: người chưa có khóa mở vào đây trước, người đã có khóa vào Đã sở hữu */
       const GON = gui && (A.GOAL || {}).on !== false;

@@ -178,6 +178,6 @@
   };
 
   /* Lối tắt dùng dữ liệu đang chạy (app hoặc web) */
-  A.goalData = () => ({ EXAMS_ORDER: A.examList ? A.examList() : null, COURSES: A.COURSES, PATHS: A.PATHS, APP_PLANS: A.APP_PLANS, MENTOR: A.MENTOR, MENTOR_MONTHLY: A.MENTOR_MONTHLY, MENTOR_PRICE: A.MENTOR_PRICE });
+  A.goalData = () => ({ EXAMS_ORDER: A.examList ? A.examList() : null, COURSES: A.shownCourses ? A.shownCourses() : A.COURSES, PATHS: A.examList ? Object.fromEntries(A.examList().map((e) => [e, A.PATHS[e]])) : A.PATHS, APP_PLANS: A.APP_PLANS, MENTOR: A.MENTOR, MENTOR_MONTHLY: A.MENTOR_MONTHLY, MENTOR_PRICE: A.MENTOR_PRICE });
   A.goalRun = (ans) => A.goalCalc(ans, A.GOAL, A.goalData());
 })(window.App = window.App || {});

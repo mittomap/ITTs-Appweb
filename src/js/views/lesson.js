@@ -24,7 +24,7 @@
   A.views = A.views || {};
   A.views.lesson = function (sid, part0) {
     const S = A.findSession(sid);
-    if (!S) return A.views.notFound();
+    if (!S || !A.findCourse(A.courseOfSession(sid) || A.MAIN_COURSE)) return A.views.notFound(); /* kỳ thi đang tắt trong admin: findCourse không trả khóa */
     { const cid0 = A.courseOfSession(sid) || A.MAIN_COURSE; if (A.sessionOpen && !A.sessionOpen(cid0, sid)) return A.lessonLockView(cid0, S); }
     const L = store.lesson(sid);
     if (!L.parts || Array.isArray(L.parts)) L.parts = {};

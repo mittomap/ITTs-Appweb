@@ -55,6 +55,15 @@ Ba buổi gộp lại đủ mọi dạng trong `A.qt.LIST`, `PAGES`, `SUB` (tvid
 
 Thêm điểm chạm nhanh ở trang soạn: mở video, xem tới chỗ cần hỏi, bấm **Thêm điểm chạm ở đây** (`cut()` tách đoạn tại đó).
 
+## Ẩn cả kỳ thi TOEIC
+
+Admin › Kỳ thi › Thông tin kỳ thi › cột **Hiện trên app, trang bán** (`EXAMS[kỳ thi].on`), rồi Lưu và Xuất bản. Dùng được cho mọi kỳ thi.
+
+- Tắt: khóa, giá, gợi ý, tab, danh hiệu, trang Sổ tay TOEIC, bài mẫu đều ẩn; link thẳng ra trang không tìm thấy. Người đã có khóa của kỳ thi vẫn học.
+- Code: `A.examOff(ex)`, `A.shownCourses()`; `A.examList()` và `A.findCourse()` đã tự lọc. Không lọc thẳng `A.COURSES` (sửa trực tiếp ghi theo số thứ tự). Trong admin và khung xem trước luôn thấy đủ.
+- Suất tài trợ câu lạc bộ của khóa đang ẩn không mở được: thu hồi hoặc bật lại kỳ thi.
+- Kiểm: `node scripts/exam-off-test.js`. Web giới thiệu có theo công tắc này không: `luong/lien-ket-web.md`.
+
 ## Danh sách kỳ thi, giá theo kỳ thi (dùng chung cho cả app)
 
 - `A.examList()` (`data/toeic.js`): mọi kỳ thi trong `A.PATHS`, theo thứ tự `COURSE_MAP.examOrder`. Code mới dùng hàm này, **không viết cứng** `['VSTEP', 'APTIS']`. `A.examFormat(ex)`: bảng cấu trúc đề (`VSTEP_FORMAT`, `APTIS_FORMAT`, `TOEIC_FORMAT`).

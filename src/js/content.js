@@ -45,7 +45,7 @@
   A.contentFill = (k, v, def) => {
     def = def || FILL0[k];
     /* 22/12/2026: kỳ thi, giá theo kỳ thi thêm sau (TOEIC): bản đã lưu thiếu thì lấy bản gốc, giữ mọi giá trị đã sửa */
-    if ((k === 'EXAMS' || k === 'PATHS' || k === 'LEVEL_COLORS') && isO(v) && isO(FILLP[k])) return Object.assign(clone(FILLP[k]), clone(v));
+    if ((k === 'EXAMS' || k === 'PATHS' || k === 'LEVEL_COLORS') && isO(v) && isO(FILLP[k])) { v = Object.assign(clone(FILLP[k]), clone(v)); if (k === 'EXAMS') Object.keys(v).forEach((e) => { if (isO(v[e]) && v[e].on == null) v[e].on = true; }); return v; }
     if (k === 'COURSE_MAP' && isO(v) && v.examOrder === 'VSTEP, APTIS') v = Object.assign(clone(v), { examOrder: def.examOrder });
     if (k === 'APP_PLANS' && isA(v) && isA(def)) v = v.map((p) => { const d = p && def.find((y) => y && y.id === p.id); return d && d.priceBy ? Object.assign({}, p, { priceBy: Object.assign(clone(d.priceBy), isO(p.priceBy) ? clone(p.priceBy) : {}) }) : p; });
     /* 17/12/2026, chính sách khóa theo Sheet sale (docs/chinh-sach-khoa-hoc.md): bản nháp / bản xuất bản cũ thiếu khóa mới (VSTEP B1 Cấp tốc) thì thêm,

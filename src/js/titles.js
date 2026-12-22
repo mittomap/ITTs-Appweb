@@ -28,7 +28,7 @@
     S.forEach((s) => { const x = A.sessionStats(s); if (x.done) { done++; sum += x.pct; } });
     return { c, tot, done, left: Math.max(0, tot - done), full: tot > 0 && done >= tot, avg: done ? Math.round(sum / done * 100) : 0 };
   };
-  const pool = (t) => (A.COURSES || []).filter((c) => A.courseHasLessons(c) && (!t.course || c.id === t.course) && (!t.exam || c.exam === t.exam)).map(cStat);
+  const pool = (t) => (A.shownCourses ? A.shownCourses() : A.COURSES || []).filter((c) => A.courseHasLessons(c) && (!t.course || c.id === t.course) && (!t.exam || c.exam === t.exam)).map(cStat);
   const scope = (t) => { const c = t.course && A.findCourse(t.course); return c ? 'khóa ' + A.courseName(c) : t.exam ? 'một khóa ' + t.exam : 'một khóa bất kỳ'; };
 
   /* Cách mở: lời admin điền (how), không có thì tự viết theo điều kiện */

@@ -22,7 +22,7 @@
       /* ============ SỔ TAY HỌC VIÊN ============ */
       P(H, 'Bắt đầu', 'hoc-thu-dang-nhap', 'Học thử, đăng nhập và tạo tài khoản',
         'Chưa đăng nhập, bạn vẫn học thử được Buổi 1 của các khóa đã có bài, vài đề luyện, thi thử và các bài đầu của mọi module. Tạo tài khoản miễn phí hoặc đăng nhập để lưu tiến độ, hỏi Mentor hay mua khóa. Các đề luyện, thi thử còn lại và toàn bộ bài của module mở khi bạn có khóa còn hạn.', [
-          I('Bạn thi gì?', 'Chọn VSTEP, APTIS hoặc TOEIC để xem buổi học thử và các khóa phù hợp. Chưa rõ trình độ thì chọn Chưa rõ để làm một đề thi thử trước.', 'css:.g-seg'),
+          I('Bạn thi gì?', 'Chọn kỳ thi của bạn để xem buổi học thử và các khóa phù hợp. Chưa rõ trình độ thì chọn Chưa rõ để làm một đề thi thử trước.', 'css:.g-seg'),
           I('Học thử Buổi 1', 'Học ngay, chưa cần tài khoản. Phần đã học được giữ lại khi bạn tạo tài khoản trên máy này.', 'resume'),
           I('Thử ngay module', 'Mỗi thẻ module có khung thử ngay trên Trang chủ: lật thẻ từ, gõ lại câu, nghe rồi chép, nhìn tranh gõ từ, nói theo, ghép câu. Thử rồi thẻ ghi Bạn đã thử. Bấm Vào module để làm tiếp các bài đầu miễn phí. Module mua kèm khóa học còn hạn.', 'css:.gta-side .gm-card'),
           I('Chọn khóa', 'Mỗi thẻ khóa ghi đầu ra, thời lượng, dành cho ai, học xong làm được gì và giá. Bấm Chọn gói để xem đơn. Đến bước thanh toán, app mời bạn đăng nhập hoặc tạo tài khoản; đơn đang chọn vẫn giữ nguyên.', 'text:Các khóa'),
@@ -66,7 +66,7 @@
         ], 'Nên dùng tai nghe khi làm bài nghe và cho phép micro khi luyện nói.', '#/'),
 
       P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: khóa của bạn và chọn khóa theo mục tiêu',
-        'Trang chia các tab: Đã sở hữu (khóa bạn đang có, kèm tiến độ), Theo mục tiêu (chỉ cần đầu ra và ngày thi, app gợi ý lộ trình, gói, khả năng đạt) và tab từng kỳ thi VSTEP, APTIS, TOEIC (chọn chứng chỉ cần đạt, rồi chọn con đường hợp trình độ của bạn).', [
+        'Trang chia các tab: Đã sở hữu (khóa bạn đang có, kèm tiến độ), Theo mục tiêu (chỉ cần đầu ra và ngày thi, app gợi ý lộ trình, gói, khả năng đạt) và tab từng kỳ thi (chọn chứng chỉ cần đạt, rồi chọn con đường hợp trình độ của bạn).', [
           I('Các tab', 'Đã sở hữu chỉ hiện khi bạn đã có khóa. Chưa có khóa thì trang mở vào Theo mục tiêu.', 'ctabs'),
           I('Theo mục tiêu', 'Trả lời vài câu: kỳ thi, đầu ra, trình độ (tự chọn hoặc làm bài kiểm tra đầu vào), ngày thi, giờ học tối đa mỗi ngày, nhịp học, cách học. App tính số giờ, số tuần, khả năng đạt, gói nên chọn; thêm hay bỏ từng cách rút ngắn, tổng tiền đổi theo.', 'goalplan'),
           I('Khóa của bạn', 'Mỗi thẻ một khóa đã sở hữu: mục tiêu, thang điểm, số buổi, hạn dùng, buổi nên học tiếp, số buổi đã học xong và phần trăm hoạt động đã làm đúng. Bấm Vào khóa học để học tiếp.', 'owned'),
