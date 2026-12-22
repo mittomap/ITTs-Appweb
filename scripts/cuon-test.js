@@ -24,7 +24,8 @@ const soat = async () => {
     if (!e.hasAttribute('data-con')) loi.push(`${ten(e)} còn chữ mà không có dấu báo`);
     { const k = e.getBoundingClientRect(); if (k.top < innerHeight - 240 * z && k.bottom > innerHeight + 2) loi.push(`${ten(e)} dấu báo nằm dưới mép màn ${Math.round(k.bottom - innerHeight)}px`); }
     e.scrollTop = 1e6; await hai(); await hai();
-    if (e.hasAttribute('data-con')) loi.push(`${ten(e)} tới cuối mà dấu báo còn`);
+    for (let i = 0; i < 20 && e.hasAttribute('data-con'); i++) { e.scrollTop = 1e6; await new Promise((r) => setTimeout(r, 50)); } /* máy GitHub chậm, khung vẽ tới trễ */
+    if (e.hasAttribute('data-con')) loi.push(`${ten(e)} tới cuối mà dấu báo còn (còn trong trang: ${e.isConnected}, ${e.scrollTop}/${e.scrollHeight - e.clientHeight})`);
     const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let t, cuoi = null; while ((t = w.nextNode())) if (t.nodeValue.trim() && t.parentElement.getClientRects().length && !t.parentElement.closest('.vh,script,style')) cuoi = t;
     if (cuoi) { const r = document.createRange(); r.selectNodeContents(cuoi); const a = r.getBoundingClientRect(), k = e.getBoundingClientRect(); let day = a.bottom; for (let q = cuoi.parentElement; q && q !== e; q = q.parentElement) if (getComputedStyle(q).overflowY === 'hidden') day = Math.min(day, q.getBoundingClientRect().bottom); /* chữ cố ý cắt bằng dấu … không tính là khuất */ if (a.height && day > k.bottom + 2) loi.push(`${ten(e)} dòng cuối còn khuất ${Math.round(day - k.bottom)}px`); }
     e.scrollTop = y0;
@@ -65,7 +66,7 @@ const soat = async () => {
   await Promise.all(CO.map(async ([w, h, dt]) => {
     const p = await mo(w, h, dt);
     for (const [ten, di] of MAN) {
-      await di(p); if (process.env.ANH) await p.screenshot({ path: `${process.env.ANH}/${w}x${h}-${ten.replace(/[ ,:]+/g, '-')}.png` }); const o = `${w}x${h} ${ten}: `, L = await p.evaluate(soat); check(!L.length, o + L.join(' | '));
+      await di(p); if (process.env.ANH) await p.screenshot({ path: `${process.env.ANH}/${w}x${h}-${ten.replace(/[ ,:]+/g, '-')}.png` }); const o = `${w}x${h} ${ten}: `, L = await p.evaluate(soat).then((x) => (x.some((t) => /còn trong trang: false/.test(t)) ? p.evaluate(soat) : x)); /* trang vẽ lại giữa lúc đo thì đo lại trên khung mới */ check(!L.length, o + L.join(' | '));
       const nut = p.locator('[data-rlwrap] .mk-nav .mk-q'), so = await nut.count();
       if (so > 3 && /đọc/.test(ten)) {
         for (const i of [so - 1, 3]) {

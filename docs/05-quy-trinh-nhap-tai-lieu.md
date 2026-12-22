@@ -2,7 +2,7 @@
 
 Nhập file trực tiếp trên trang quản trị đã **bỏ** (11/12/2026): định dạng tài liệu thực tế rất đa dạng, đọc tự động trên trình duyệt khó ổn định. Thay bằng 2 cách:
 
-1. **Nhân sự tự nhập** bằng trình soạn trực quan (`admin.html#/soan/...`). Để nhập nhiều câu một lần, dùng nút **Nhập nhiều câu** cạnh dải câu: chọn file (.docx, .xlsx, .csv, .tsv, .txt, .json) hoặc dán văn bản theo quy ước bên dưới (hoặc chép nguyên vùng bảng từ Excel, có dòng tiêu đề), soát danh sách tách được, bấm **Thêm vào**. Bấm **Tải file mẫu (CSV)** để có mẫu đủ 12 Question template.
+1. **Nhân sự tự nhập** bằng trình soạn trực quan (`admin/soan/...`). Để nhập nhiều câu một lần, dùng nút **Nhập nhiều câu** cạnh dải câu: chọn file (.docx, .xlsx, .csv, .tsv, .txt, .json) hoặc dán văn bản theo quy ước bên dưới (hoặc chép nguyên vùng bảng từ Excel, có dòng tiêu đề), soát danh sách tách được, bấm **Thêm vào**. Bấm **Tải file mẫu (CSV)** để có mẫu đủ 12 Question template.
 2. **Gửi tài liệu cho Claude import**: anh gửi file trong project, Claude chạy công cụ nội bộ `scripts/import-content.js`, đối chiếu với tài liệu gốc, đưa vào dữ liệu và đẩy lên theo quy trình chung.
 
 ## Quy ước văn bản (dùng cho Nhập nhiều câu và công cụ nội bộ)
