@@ -1,0 +1,62 @@
+# Tự lấy nội dung khóa học mới từ OLMS, không cần ai yêu cầu. Cách vận hành: docs/06, mục "Nội dung lấy từ OLMS".
+# Kết quả từng lượt: trang của lượt chạy (tab Actions) và docs/olms-nhat-ky.md.
+# Cần 2 ô bí mật (Settings › Secrets and variables › Actions): OLMS_USER, OLMS_PASS. Repo công khai: không in nội dung thô, cookie, mật khẩu.
+name: Cập nhật nội dung từ OLMS
+
+on:
+  schedule:
+    - cron: '17 21 * * *' # 4:17 sáng giờ Việt Nam
+  workflow_dispatch:
+    inputs:
+      cach_chay:
+        description: 'Cách chạy'
+        type: choice
+        default: 'Cập nhật'
+        options: ['Cập nhật', 'Chỉ xem, không đưa lên', 'Tải lại từ đầu rồi cập nhật']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: olms
+
+jobs:
+  cap-nhat:
+    name: Lấy bài mới, kiểm, đưa lên app
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Đã điền tài khoản OLMS chưa
+        id: tk
+        env:
+          OLMS_USER: ${{ secrets.OLMS_USER }}
+          OLMS_PASS: ${{ secrets.OLMS_PASS }}
+        run: |
+          M=$(curl -sS -m 30 -o /dev/null -w '%{http_code}' https://olms.ieltsthetutors.edu.vn/api/online_lessons?limit=1 || true)
+          echo "Máy chủ GitHub gọi tới OLMS: mã $M (403 = gọi được, chưa đăng nhập)"
+          if [ -n "$OLMS_USER" ] && [ -n "$OLMS_PASS" ]; then echo "co=1" >> "$GITHUB_OUTPUT"
+          else echo "::warning::Chưa điền OLMS_USER, OLMS_PASS nên chưa cập nhật được."; echo "Chưa điền hai ô bí mật **OLMS_USER**, **OLMS_PASS** nên chưa cập nhật được. Máy chủ GitHub gọi tới OLMS: mã $M." >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Cài Playwright
+        if: steps.tk.outputs.co
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: Cập nhật
+        if: steps.tk.outputs.co
+        env:
+          OLMS_USER: ${{ secrets.OLMS_USER }}
+          OLMS_PASS: ${{ secrets.OLMS_PASS }}
+          XEM: ${{ inputs.cach_chay == 'Chỉ xem, không đưa lên' && '1' || '' }}
+          LAI: ${{ (inputs.cach_chay && inputs.cach_chay != 'Cập nhật') && '1' || '' }}
+        run: scripts/olms/chay.sh
