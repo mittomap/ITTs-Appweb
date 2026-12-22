@@ -92,6 +92,7 @@
       { id: 'dash', name: 'Tổng quan', ic: 'dash' }
     ] },
     { g: 'Việc cần xử lý', ic: 'inbox', items: [
+      { id: 'orders', name: 'Đơn chuyển khoản', ic: 'price', desc: 'Đơn học viên chuyển khoản qua QR: đối chiếu sao kê, bấm Đã nhận tiền là tài khoản tự mở khóa (src/admin/orders.js, máy chủ order.gs).' },
       { id: 'consults', name: 'Yêu cầu tư vấn', ic: 'chat' },
       { id: 'baitap', name: 'Bài học viên nộp', ic: 'test', tabs: [['Bài nộp', 'baitap'], ['Chữ & thang điểm', 'HOMEWORK']] }, /* vẽ ở src/admin/homework.js */
       { id: 'HOMEWORK', hidden: true, name: 'Bài nộp: chữ & thang điểm', desc: 'Chữ trên thẻ Tài liệu và bài thầy giao ở trang cuối buổi, và thang điểm khi chấm. Tài liệu, bài giao của từng buổi thêm ở Khóa học, trang của buổi đó.' },
@@ -134,7 +135,6 @@
       { id: 'pricing', hidden: true, name: 'Giá chung của module', desc: 'Giá module mặc định, mức giảm khi mua từ 2 module, giá cả bộ module.', keys: ['MODULE_PRICE', 'MODULE_OFF', 'MODULE_ALL'] },
       { id: 'EARLY', name: 'Early bird', desc: 'Đang bán theo tháng: chỉ cần điền ô Giảm %, để trống là không có ưu đãi. Ưu đãi chung cho mọi người trong một khung giờ: mua mới Khóa lẻ có Giá Khóa lẻ, mua mới Trọn bộ có Giá Trọn bộ (để trống = giữ giá thường; 0 = miễn phí, cả hai ô trống thì không có ưu đãi). Không áp cho gói có Mentor, gia hạn, nâng cấp. Chọn giờ bắt đầu và số giờ diễn ra rồi bật Đang chạy, xuất bản. Đúng giờ thì Trang chủ, trang Khóa học và trang thanh toán của app, cùng website giới thiệu, tự hiện dải Early bird có đồng hồ đếm ngược; hết giờ tự ẩn và về giá thường. {gia} = giá Khóa lẻ, {giatb} = giá Trọn bộ, {gio} = số giờ.' },
       { id: 'PROMOS', name: 'Mã giới thiệu', desc: 'Mã học viên nhập ở trang thanh toán (không phân biệt hoa thường). Giảm % là phần trăm tổng đơn (100 = đơn 0đ, bỏ qua bước thanh toán); Giảm thêm là số tiền trừ thêm. Hạn dùng dạng năm-tháng-ngày, để trống là không hạn. Tắt “Đang nhận mã” để ngừng.', cols: ['code', 'name', 'pct', 'amount', 'until', 'active'], one: 'mã' },
-      { id: 'orders', name: 'Đơn chuyển khoản', desc: 'Đơn học viên chuyển khoản qua QR: đối chiếu sao kê, bấm Đã nhận tiền là tài khoản tự mở khóa (src/admin/orders.js, máy chủ order.gs).' },
       /* Luồng [afi]: trang vẽ ở src/admin/afi.js, dữ liệu ở máy chủ (afi.gs); chỉ thẻ Đường dẫn & chữ là khóa dữ liệu AFI */
       { id: 'afi', name: 'Tài trợ thành viên', tabs: [['Suất đã cấp', 'afi'], ['Chương trình', 'afiprog'], ['Trưởng nhóm', 'afilead'], ['Hoa hồng', 'aficom'], ['Đường dẫn & chữ', 'AFI']] },
       { id: 'afiprog', hidden: true, name: 'Chương trình tài trợ' },
@@ -231,7 +231,7 @@
     EARLY: { moPct: 'Bán theo tháng: % giảm cho gói tháng (trống hoặc 0 = không có Early bird; ô giá Khóa lẻ, Trọn bộ không dùng khi bán theo tháng)', textMo: 'Bán theo tháng: chữ dải Early bird ({pt} = % giảm, {gio} = số giờ)', btnMo: 'Bán theo tháng: chữ nút trên dải (mở trang chọn lộ trình)', on: 'Đang chạy (tắt để dừng ngay, dù chưa hết giờ)', start: 'Bắt đầu lúc (giờ Việt Nam)', hours: 'Số giờ diễn ra', price: 'Giá Khóa lẻ (để trống = giữ giá thường, 0 = miễn phí)', priceFull: 'Giá Trọn bộ (để trống = giữ giá thường, 0 = miễn phí)', label: 'Nhãn ngắn (vd. Early bird)', title: 'Tiêu đề · {gia} = giá Khóa lẻ, {giatb} = giá Trọn bộ, {gio} = số giờ', text: 'Câu giải thích · {gia} = giá Khóa lẻ, {giatb} = giá Trọn bộ, {gio} = số giờ', btn: 'Chữ trên nút' },
     COURSE_MAP: { examOrder: 'Thứ tự kỳ thi, cách nhau dấu phẩy (trang chọn lộ trình, Hồ sơ, Luyện tập)' },
     UPSELL: { on: 'Đang mời nâng cấp (tắt để ẩn thẻ)', off: 'Giảm thêm khi nâng cấp (0 = không giảm thêm, không đếm ngược)', hours: 'Số giờ đếm ngược · tính từ lần đầu học viên thấy thẻ, hết giờ là hết phần giảm thêm', until: 'Hoặc ngày kết thúc chung · có ngày này thì dùng thay cho số giờ', label: 'Nhãn trên thẻ', text: 'Lời mời · {khoa} = các khóa đã có, {tronbo} = tên Trọn bộ, {n} = số khóa, {thang} = số tháng, {gia} = giá phải trả', textEarly: 'Lời mời khi đang Early bird · nâng cấp cùng giá người mới · {khoa} = các khóa đã có, {tronbo} = tên Trọn bộ, {n} = số khóa, {thang} = số tháng, {gia} = giá phải trả', btn: 'Chữ trên nút', recoOn: 'Gợi ý khóa (nhãn trên sơ đồ lộ trình, lý do ở thẻ nâng cấp)', reco: 'Khóa gợi ý do trung tâm chọn · bấm để chọn hoặc bỏ; không chọn khóa nào = tự gợi ý các khóa còn lại trong lộ trình', recoMax: 'Gợi ý tối đa bao nhiêu khóa', recoLabel: 'Nhãn khóa gợi ý', recoWhy: 'Lý do khi tự gợi ý theo lộ trình · {kythi} = tên kỳ thi', recoWhyPick: 'Lý do khi trung tâm tự chọn khóa' },
-    PAYMENT: { bankName: 'Ngân hàng', bankCode: 'Mã ngân hàng cho QR (VietQR: MB, VCB, TCB, ACB, BIDV...)', qrLive: 'Nhận tiền thật: đủ mã ngân hàng + số tài khoản thì QR quét được, đơn vào Bán hàng › Đơn chuyển khoản, bấm Đã nhận tiền là tài khoản học viên tự mở (tắt = thanh toán mô phỏng)', accountNo: 'Số tài khoản', accountName: 'Chủ tài khoản', refPrefix: 'Tiền tố nội dung chuyển khoản', holdMins: 'Giữ đơn (phút)', methods: 'Cách thanh toán',
+    PAYMENT: { bankName: 'Ngân hàng', bankCode: 'Mã ngân hàng cho QR (VietQR: MB, VCB, TCB, ACB, BIDV...)', qrLive: 'Nhận tiền thật: đủ mã ngân hàng + số tài khoản thì QR quét được, đơn vào Việc cần xử lý › Đơn chuyển khoản, bấm Đã nhận tiền là tài khoản học viên tự mở (tắt = thanh toán mô phỏng)', accountNo: 'Số tài khoản', accountName: 'Chủ tài khoản', refPrefix: 'Tiền tố nội dung chuyển khoản', holdMins: 'Giữ đơn (phút)', methods: 'Cách thanh toán',
       on: 'Đang dùng', short: 'Tên ngắn (nút chọn)', name: 'Tên đầy đủ', sub: 'Hướng dẫn dưới nút', ic: 'Biểu tượng (bank, wallet, card)', id: 'Mã hệ thống (không đổi)' },
     LESSON_RANKS: { min: 'Từ % đúng', title: 'Danh hiệu', desc: 'Lời nhận xét' },
     COURSE_TITLES: { id: 'Mã', title: 'Tên danh hiệu', desc: 'Lời chúc khi nhận', pic: 'Hình (emoji)', color: 'Màu nền huy hiệu', rule: 'Điều kiện', n: 'Mốc (số buổi, %, số khóa hoặc điểm tùy điều kiện)', course: 'Chỉ tính khóa', exam: 'Chỉ tính kỳ thi', how: 'Cách mở (để trống: app tự viết theo điều kiện)', on: 'Đang dùng' },
@@ -420,12 +420,16 @@
   const navOn = (s) => { const cx = ctxOf(route.startsWith('e/') ? route : 's/' + route); return cx ? cx.menu === s.id : route === s.id || route.split('/')[0] === s.id || (route.startsWith('e/') && secOfKey(route.split('/')[1]) === SEC[s.id]); };
   const navGroup = (g) => g.items.some(navOn);
   const navOpenG = (g) => (navGroup(g) && navShut !== g.g) || navOpen === g.g;
+  /* Số việc đang chờ của từng mục (số đỏ ở menu, khối Đang chờ xử lý ở Tổng quan) */
+  const TODO = { orders: () => (A.ordAdmin ? A.ordAdmin.waiting() : 0), consults: () => A.consults().filter((r) => r.status === 'new').length, baitap: () => (A.hwAdmin ? A.hwAdmin.waiting() : 0), reports: () => A.reports().filter((r) => r.status === 'new').length,
+    examregs: () => A.examRegs.all().filter((r) => r.status === 'received').length, mtiss: () => (typeof TEAMISS !== 'undefined' ? TEAMISS.filter((x) => x.st !== 'done').length : 0) };
+  const TODO_N = { orders: 'Đơn đang chờ tiền', consults: 'Yêu cầu tư vấn mới', baitap: 'Bài đang chờ chấm', reports: 'Phản ánh mới', examregs: 'Đăng ký thi mới', mtiss: 'Sự cố Mentor báo chưa xử lý' };
   const nav = () => { const dk = dirtyKeys(), drk = draftKeys(); return SECTIONS.filter((g) => !g.hidden).map((g, gi) => { let nrSum = 0, chSum = 0; const items = g.items.filter((s) => !s.hidden).map((s) => {
-    const nr = s.id === 'baitap' ? (A.hwAdmin ? A.hwAdmin.waiting() : 0) : s.id === 'reports' ? A.reports().filter((r) => r.status === 'new').length : s.id === 'consults' ? A.consults().filter((r) => r.status === 'new').length : s.id === 'examregs' ? A.examRegs.all().filter((r) => r.status === 'received').length : s.id === 'mtiss' ? (typeof TEAMISS !== 'undefined' ? TEAMISS.filter((x) => x.st !== 'done').length : 0) : s.id === 'mentorq' && PORTAL && A.mq ? mpNavN().n : 0;
-    const ch = ['baitap', 'dash', 'publish', 'history', 'reports', 'consults', 'examregs', 'pace', 'mentorq', 'mteam', 'mtiss', 'mhome', 'mstud', 'missue'].includes(s.id) ? 0 : navKeys(s).filter((k) => drk.includes(k) || dk.includes(k)).length;
+    const nr = TODO[s.id] ? TODO[s.id]() : s.id === 'mentorq' && PORTAL && A.mq ? mpNavN().n : 0;
+    const ch = ['orders', 'baitap', 'dash', 'publish', 'history', 'reports', 'consults', 'examregs', 'pace', 'mentorq', 'mteam', 'mtiss', 'mhome', 'mstud', 'missue'].includes(s.id) ? 0 : navKeys(s).filter((k) => drk.includes(k) || dk.includes(k)).length;
     const on = navOn(s);
     nrSum += nr; chSum += ch;
-    return `<a href="${secHref(s.id)}" data-tour-at="m-${s.id}" class="qtr-ni${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${IC[s.ic || g.ic] || ''}<span>${s.name}</span>${ch ? '<i class="qtr-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${nr ? `<b class="qtr-badge" title="${esc(s.id === 'mentorq' && PORTAL ? mpNavN().t : ({ consults: 'Yêu cầu tư vấn mới', examregs: 'Đăng ký thi mới', mtiss: 'Sự cố Mentor báo chưa xử lý', mentorq: 'Học viên đang chờ và tin nhắn chưa trả lời' })[s.id] || 'Phản ánh mới')}">${nr}</b>` : ''}</a>`;
+    return `<a href="${secHref(s.id)}" data-tour-at="m-${s.id}" class="qtr-ni${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${IC[s.ic || g.ic] || ''}<span>${s.name}</span>${ch ? '<i class="qtr-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${nr ? `<b class="qtr-badge" title="${esc(s.id === 'mentorq' ? mpNavN().t : TODO_N[s.id] || '')}">${nr}</b>` : ''}</a>`;
   }).join('');
     if (!gi || g.items.filter((s) => !s.hidden).length === 1) return `<div class="qtr-g qtr-g0">${items}</div>`; /* nhóm chỉ còn một mục: hiện thẳng mục đó, không cần tiêu đề nhóm */
     const open = navOpenG(g);
@@ -457,9 +461,9 @@
     return `<aside class="qtr-side" id="qtr-side" data-tour-at="nav"><a class="qtr-brand" href="${secHref('dash')}"><img src="assets/logo.png" alt="The Tutors, về Tổng quan" width="320" height="164"></a><nav aria-label="Mục quản trị">${nav()}</nav></aside>
       <div class="qtr-scrim" data-a="menu"></div>
       <div class="qtr-main"><header class="qtr-top"><button class="qtr-ib qtr-menu" data-a="menu" data-tour-at="nav" aria-label="Mở menu">${IC.menu}</button>
-        <label class="qtr-search" data-tour-at="search">${IC.search}<input id="qtr-q" type="search" placeholder="Tìm trong toàn bộ nội dung…" value="${esc(q)}" autocomplete="off" aria-label="Tìm trong toàn bộ nội dung"></label>
+        <label class="qtr-search" data-tour-at="search">${IC.search}<input id="qtr-q" type="search" placeholder="Tìm học viên, đơn, trang, nội dung…" value="${esc(q)}" autocomplete="off" aria-label="Tìm học viên, đơn, trang, nội dung"></label>
         ${APP_URL ? '' : `<label class="qtr-prev" data-tour-at="preview" title="Bật để app trên máy này dùng bản nháp"><input type="checkbox" data-a="preview" ${localStorage.getItem(PK) !== '0' ? 'checked' : ''}><span>Xem trước bản nháp</span></label>`}
-        <a class="qtr-btn ghost" data-tour-at="openapp" href="${appHref('')}"${appTarget}>${IC.ext} Mở app</a>${A.admTourBtn ? A.admTourBtn() : ''}${A.auth && A.auth.isAdmin ? '<button class="qtr-btn ghost" data-a="admlogout" title="Đăng xuất tài khoản quản trị trên tab này">Đăng xuất</button>' : ''}</header>
+        ${draftKeys().length ? `<a class="qtr-btn pri" href="${secHref('publish')}" title="Nội dung đã lưu nháp, học viên chưa thấy">Xuất bản <small>${draftKeys().length}</small></a>` : ''}<a class="qtr-btn ghost" data-tour-at="openapp" href="${appHref('')}"${appTarget}>${IC.ext} Mở app</a>${A.admTourBtn ? A.admTourBtn() : ''}${A.auth && A.auth.isAdmin ? '<button class="qtr-btn ghost" data-a="admlogout" title="Đăng xuất tài khoản quản trị trên tab này">Đăng xuất</button>' : ''}</header>
         <main class="qtr-content" id="qtr-content">${main}</main>
         ${dk.length ? `<div class="qtr-save" data-tour-at="savebar" role="region" aria-label="Thay đổi chưa lưu"><span><b>${dk.length}</b> mục có thay đổi chưa lưu: ${dk.map((k) => esc(KEY_NAME[k] || k)).join(', ')}</span><div><button class="qtr-btn ghost" data-a="revert">${IC.undo} Hoàn tác</button><button class="qtr-btn pri" data-a="save">Lưu thay đổi</button></div></div>` : ''}
       </div>`;
@@ -673,8 +677,11 @@
       : !path.length && key === 'HINTS' ? `<div class="qtr-acts2"><a class="qtr-btn ghost sm" target="_blank" rel="noopener" href="${esc(PV + '?hints=lai&tour=0#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1') + '/buoi-1/phan-1')}">${IC.ext} Xem thử mẹo</a></div>` : '';
     const stu = { VSTEP_SESSIONS: '#/soan/khoa-hoc', SYLLABUS: '#/soan/khoa-hoc', PRACTICE: '#/soan/luyen-tap', MOCKS: '#/soan/thi-thu' }[key];
     const stuBar = stu ? `<a class="qtr-card qtr-link st-promo" href="${stu}"><div><h3>${IC.edit} Mở trình soạn trực quan</h3><p class="qtr-mute">Soạn theo đúng tầng, thêm bằng nút +, kéo thả đổi thứ tự, xem trước như học viên ngay bên cạnh.</p></div>${IC.chev}</a>` : '';
-    return `${crumbs(key, path)}${stuBar}<div class="qtr-ph"><div><h1>${esc(title)} ${!path.length ? `<span data-tour-at="ed-status">${st}</span>` : ''}</h1>${tourPv}${!path.length && sec && !sec.keys && sec.desc ? descHtml(sec.desc) : ''}${!path.length && KEY_HELP[key] ? `<p class="qtr-mute">${esc(KEY_HELP[key])}</p>` : ''}</div>${sib}${acts}</div><div data-tour-at="ed-form">${node(key, path)}</div>`;
+    return `${crumbs(key, path)}${stuBar}<div class="qtr-ph"><div><h1>${esc(title)} ${!path.length ? `<span data-tour-at="ed-status">${st}</span>` : ''}</h1>${tourPv}${!path.length && sec && !sec.keys && sec.desc ? descHtml(sec.desc) : ''}${!path.length && KEY_HELP[key] ? `<p class="qtr-mute">${esc(KEY_HELP[key])}</p>` : ''}</div>${sib}${acts}</div>${key === 'APP_PLANS' && !path.length ? moPrice() : ''}<div data-tour-at="ed-form">${node(key, path)}</div>`;
   }
+  /* Bảng giá: đang bán theo tháng thì giá thật nằm ở Trang chọn lộ trình; hiện ngay giá đang bán và nút tới đúng ô */
+  const moPrice = () => { const G = W.GOAL || {}, P = G.mPrice || {}; if (G.mOn === false || !Object.keys(P).length) return '';
+    return `<section class="qtr-card"><div class="qtr-ch"><h2>Giá đang bán: theo tháng</h2><a class="qtr-btn pri" href="${enc('GOAL', ['mPrice'])}">Sửa giá theo tháng</a></div><div class="qtr-stats">${Object.keys(P).map((e) => `<div class="qtr-stat"><small>${esc(e)}, 1 tháng</small><b>${A.money(+P[e] || 0)}</b></div>`).join('')}</div><p class="qtr-help">Mua thêm mỗi tháng giảm thêm ${esc(String(G.mStep || 0))}%, tối đa ${esc(String(G.mMaxOff || 0))}%. Các gói bên dưới là cách bán cũ.</p></section>`; };
   function multiPage(sec) {
     const extra = sec.id === 'demo' ? `<section class="qtr-card"><div class="qtr-ch"><h2>Bật tài khoản mẫu</h2></div><div class="qtr-grid one">${field('RULES', ['demoAccount'], 'demoAccount', (W.RULES || {}).demoAccount, fieldLabel('RULES', [], 'demoAccount'))}${field('RULES', ['demoNames'], 'demoNames', (W.RULES || {}).demoNames, fieldLabel('RULES', [], 'demoNames'))}</div></section>`
       : sec.id === 'pricing' ? `<section class="qtr-card flush"><div class="qtr-ch"><h2>Giá bán từng module</h2></div><p class="qtr-help">Giá thật của từng module (để trống thì dùng giá mặc định bên dưới). Bấm Sửa để đổi giá, số bài dùng thử ở trang của module.</p><ul class="qtr-ul in">${modIds().map((mid) => { const m = (W.MODULES || {})[mid] || {}; return `<li><span>${esc(modName(mid))}</span><span class="qtr-mute">${m.price ? esc(A.money(m.price)) : 'Giá mặc định'}</span><a class="qtr-btn ghost sm" href="${enc('MODULES', [mid])}">${IC.edit} Sửa</a></li>`; }).join('')}</ul></section>` : '';
@@ -786,16 +793,20 @@
 
   /* ---------------- Bảng điều khiển ---------------- */
   const count = (f) => { try { return f(); } catch (e) { return 0; } };
+  /* Tổng quan mở đầu bằng việc đang chờ người xử lý; mục nào không có việc thì không hiện */
+  const todoCard = () => { const L = Object.keys(TODO).map((id) => [id, TODO[id]()]).filter((x) => x[1]);
+    return `<section class="qtr-card" data-tour-at="dash-todo"><div class="qtr-ch"><h2>Đang chờ xử lý</h2></div>${L.length ? `<div class="qtr-stats qtr-todo">${L.map(([id, n]) => `<a class="qtr-stat" href="${secHref(id)}"><small>${esc(TODO_N[id])}</small><b>${n}</b></a>`).join('')}</div>` : '<p class="qtr-mute">Không có việc nào đang chờ.</p>'}</section>`; };
   function dash() {
     const S = [
       ['Khóa học', W.COURSES.length, secHref('courses')], ['Buổi có nội dung', W.VSTEP_SESSIONS.length + ' / ' + (W.SYLLABUS['vstep-b1'] || []).length, 'VSTEP_SESSIONS'],
       ['Câu trong buổi học', count(() => W.VSTEP_SESSIONS.reduce((t, s) => t + s.parts.reduce((u, p) => u + p.pages.length, 0), 0)), 'VSTEP_SESSIONS'],
       ['Đề luyện tập', W.PRACTICE.length, 'PRACTICE'], ['Câu hỏi luyện tập', count(() => W.PRACTICE.reduce((t, x) => t + [x].concat(x.blocks || []).reduce((m, y) => m + (y.qs ? y.qs.length : 0), 0), 0)), 'PRACTICE'],
       ['Đề thi thử', W.MOCKS.length, 'MOCKS'], ['Từ trong Bộ sưu tập', count(() => W.VTOPICS.reduce((t, x) => t + x.words.length, 0)), 'VTOPICS'],
-      ['Phản ánh mới', A.reports().filter((r) => r.status === 'new').length, secHref('reports')], ['Module', Object.keys(W.MODULES).length, secHref('modhub')], ['Câu thoại của các bé', count(() => Object.values(W.BUDDIES).reduce((t, b) => t + Object.values(b.lines).flat().length, 0) + Object.values(W.BUBBLES).reduce((t, b) => t + Object.values(b).flat().length, 0)), 'BUDDIES']
+      ['Module', Object.keys(W.MODULES).length, secHref('modhub')], ['Câu thoại của các bé', count(() => Object.values(W.BUDDIES).reduce((t, b) => t + Object.values(b.lines).flat().length, 0) + Object.values(W.BUBBLES).reduce((t, b) => t + Object.values(b).flat().length, 0)), 'BUDDIES']
     ];
     const dr = draftKeys(), log = readJSON(LK, []).slice(-5).reverse();
-    return `<div class="qtr-ph"><div><h1>Tổng quan</h1><p class="qtr-mute">Quản lý toàn bộ nội dung học viên nhìn thấy trong app. Sửa xong bấm Lưu, mở app để xem trước, rồi xuất bản.</p></div></div>
+    return `<div class="qtr-ph"><div><h1>Tổng quan</h1></div></div>
+      ${todoCard()}
       <div class="qtr-stats" data-tour-at="dash-stats">${S.map((s) => `<a class="qtr-stat" href="${s[2][0] === '#' ? s[2] : STUDIO_KEYS.includes(s[2]) ? studioHash(s[2], []) : enc(s[2], [])}"><small>${s[0]}</small><b>${s[1]}</b></a>`).join('')}</div>
       <div class="qtr-cols"><section class="qtr-card" data-tour-at="dash-draft"><div class="qtr-ch"><h2>Thay đổi chưa xuất bản</h2>${dr.length ? `<a class="qtr-btn pri sm" href="${secHref('publish')}">Xuất bản</a>` : ''}</div>
         ${dr.length ? `<ul class="qtr-ul">${dr.map((k) => `<li><a href="${enc(k, [])}">${esc(KEY_NAME[k] || k)}</a><span class="qtr-mute">${esc((secOfKey(k) || {}).g || '')}</span></li>`).join('')}</ul><p class="qtr-help">Bản nháp đang lưu trên trình duyệt này. ${localStorage.getItem(PK) !== '0' ? 'App trên máy này đang hiển thị bản nháp.' : 'Bật “Xem trước bản nháp” để thấy trong app.'}</p>` : '<p class="qtr-mute">Không có thay đổi nào. Nội dung đang khớp với bản xuất bản.</p>'}</section>
@@ -1485,7 +1496,7 @@
   };
   const mpRoomName = (id) => { const r = A.mq.rooms().concat(A.mq.roomsAll ? A.mq.roomsAll() : []).find((x) => x.id === id); return r ? A.mq.roomName(r) : id || 'Phòng nào cũng được'; };
   const mpMyLive = () => A.mq.rooms().find((r) => { const L = A.mq.liveBy(r.id); return L && L.mine; });
-  const mpDemoNote = () => (ME && ME.demo ? `<section class="qtr-card mp-demo"><p class="qtr-mute"><b>Bản demo:</b> chưa nối máy chủ nên cổng dùng tài khoản mẫu và hàng chờ của trình duyệt này. Khi trung tâm nối máy chủ, mỗi Mentor đăng nhập bằng token riêng do quản trị tạo ở admin › Tài khoản Mentor.</p></section>` : '');
+  const mpDemoNote = () => (ME && ME.demo ? `<details class="qtr-card mp-demo"><summary><b>Bản demo:</b> tài khoản và hàng chờ mẫu</summary><p class="qtr-mute">Chưa nối máy chủ nên cổng dùng dữ liệu của trình duyệt này. Khi trung tâm nối máy chủ, mỗi Mentor đăng nhập bằng token riêng do quản trị tạo ở admin › Tài khoản Mentor.</p></details>` : '');
 
   /* Chỉ báo đang tải dùng chung (cùng kiểu vòng quay co-spin của app: thanh toán, kiểm tra mic) thay cho nhãn chữ trơ (anh 17/12/2026: "thiết kế chưa đẹp") */
   function qtrBusy(t) { return `<div class="co-busy qtr-busy" role="status"><span class="co-spin" aria-hidden="true"></span><span>${esc(t)}</span></div>`; }
@@ -1793,8 +1804,17 @@
     Object.keys(SEC).forEach((id) => { const sc = SEC[id]; if (norm(sc.name).includes(nq) || norm(KEY_NAME[id] || '').includes(nq)) addPg(id, ''); (sc.tabs || []).forEach(([l, t]) => { if (norm(l).includes(nq)) addPg(t, l); }); });
     Object.keys(OLD_NAMES).forEach((n) => { if (norm(n).includes(nq)) addPg(OLD_NAMES[n], n, n); });
     modIds().forEach((mid) => { if (norm(modName(mid)).includes(nq)) pages.push({ href: '#/module/' + encodeURIComponent(mid), where: 'Nội dung học › Module', name: modName(mid) }); });
+    /* Người: tìm theo tên, số điện thoại, email, mã đơn trong mọi việc đang có (đơn, tư vấn, đăng ký thi, phản ánh) */
+    const dg = q.replace(/\D/g, ''), hit = (t) => norm(t).includes(nq) || (dg.length >= 4 && String(t).replace(/\D/g, '').includes(dg)), ppl = [];
+    if (!PORTAL) {
+      ((A.ordAdmin && A.ordAdmin.list()) || []).forEach((o) => { const t = [o.name, o.phone, o.email, o.ref || o.id].filter(Boolean).join(' · '); if (hit(t)) ppl.push(['orders', t, o.what, o.ref || o.id]); });
+      A.consults().forEach((r) => { const t = [r.name, r.phone, r.email].filter(Boolean).join(' · '); if (hit(t)) ppl.push(['consults', t, r.topic || r.want || '']); });
+      A.examRegs.all().forEach((r) => { const o = r.info || {}, t = [o.fullName, o.phone, o.email, r.id].filter(Boolean).join(' · '); if (hit(t)) ppl.push(['examregs', t, r.exam || '']); });
+      A.reports().forEach((r) => { const t = [r.name, r.phone, r.email].filter(Boolean).join(' · '); if (t && hit(t)) ppl.push(['reports', t, r.note || r.text || '']); });
+    }
+    const pplHtml = ppl.length ? `<section class="qtr-card flush"><h3 class="qtr-res-h">Học viên, đơn</h3><ul class="qtr-res">${ppl.slice(0, 20).map((x) => `<li><a href="${secHref(x[0])}"${x[3] ? ` data-ordq="${esc(x[3])}"` : ''}><small>${esc(SEC[x[0]].name)}</small><span>${hl(x[1])}${x[2] ? ' <small>' + esc(String(x[2]).slice(0, 80)) + '</small>' : ''}</span></a></li>`).join('')}</ul></section>` : '';
     const pgHtml = pages.length && !PORTAL ? `<section class="qtr-card flush"><h3 class="qtr-res-h">Trang</h3><ul class="qtr-res">${pages.slice(0, 12).map((x) => `<li><a href="${x.href}"><small>${esc(x.where)}</small><span>${hl(x.name)}${x.old ? ' <small>(tên cũ: ' + hl(x.old) + ')</small>' : ''}</span></a></li>`).join('')}</ul></section>` : '';
-    return `<div class="qtr-ph"><div><h1>Kết quả tìm “${esc(q)}”</h1><p class="qtr-mute">${pages.length ? pages.length + ' trang, ' : ''}${out.length >= 80 ? 'hơn 80' : out.length} kết quả trong nội dung.</p></div></div>${pgHtml}<section class="qtr-card flush"><ul class="qtr-res">${out.map(([k, p, s]) => { const t = target(k, p); return `<li><a href="${STUDIO_KEYS.includes(k) ? studioHash(k, p) : enc(k, t)}" data-hl="${esc(q)}"><small>${esc(KEY_NAME[k] || k)}${t.map((x, i) => ' › ' + esc(crumbLabel(k, t, i))).join('')}</small><span>${hl(s)}</span></a></li>`; }).join('') || '<li class="qtr-empty">Không tìm thấy.</li>'}</ul></section>`;
+    return `<div class="qtr-ph"><div><h1>Kết quả tìm “${esc(q)}”</h1><p class="qtr-mute">${ppl.length ? ppl.length + ' học viên, đơn; ' : ''}${pages.length ? pages.length + ' trang, ' : ''}${out.length >= 80 ? 'hơn 80' : out.length} kết quả trong nội dung.</p></div></div>${pplHtml}${pgHtml}<section class="qtr-card flush"><ul class="qtr-res">${out.map(([k, p, s]) => { const t = target(k, p); return `<li><a href="${STUDIO_KEYS.includes(k) ? studioHash(k, p) : enc(k, t)}" data-hl="${esc(q)}"><small>${esc(KEY_NAME[k] || k)}${t.map((x, i) => ' › ' + esc(crumbLabel(k, t, i))).join('')}</small><span>${hl(s)}</span></a></li>`; }).join('') || '<li class="qtr-empty">Không tìm thấy.</li>'}</ul></section>`;
   }
 
   /* ---------------- Vẽ và điều hướng ---------------- */
@@ -2164,7 +2184,7 @@
     isDraft: (k) => draftKeys().includes(k),
     appUrl: APP_URL,
     /* trang vẽ ở file riêng (src/admin/afi.js) */
-    secHref, pwBox, busy: qtrBusy, route: () => route
+    navRedraw, secHref, pwBox, busy: qtrBusy, route: () => route
   };
   /* Mục đang mở không còn (vừa hoàn tác hoặc xóa) thì lùi về mục cha gần nhất */
   const goExisting = () => { const h = toInternal(location.hash); if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; let path = dec(parts.slice(1)); while (path.length && get(key, path) === undefined) path = path.slice(0, -1); const to = enc(key, path); if (to !== location.hash) { location.hash = to; return; } } rerender(); };
