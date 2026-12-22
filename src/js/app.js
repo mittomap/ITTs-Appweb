@@ -17,7 +17,7 @@
   /* Khách (chưa đăng nhập, anh 22/12/2026 "thiết kế lại toàn bộ phần chưa đăng nhập"): ba mục Tìm lộ trình (Trang chủ, views/guest.js),
      Học thử (#/hoc-thu), Học phí (#/khoa-hoc bản khách). Tên sửa ở admin › Chữ trên app (gNav*) */
   const GNAV = () => { const U = (k, d) => String((A.UI_TEXT || {})[k] || d); return [
-    ['#/', U('gNavFind', 'Tư vấn lộ trình'), 'sparkle', /^#\/?$/],
+    ['#/tu-van', U('gNavFind', 'Tư vấn lộ trình'), 'sparkle', /^#\/tu-van/], /* trang chủ khách (#/) là màn mở đầu, về bằng logo; tư vấn có đường dẫn riêng (22/12/2026, anh: "luôn bị kẹt ở đó, ko thể nào ra lại trang chủ") */
     ['#/hoc-thu', U('gNavTry', 'Trải nghiệm'), 'play', /^#\/(hoc-thu|luyen-tap|thi-thu|module)/],
     ['#/khoa-hoc', U('gNavFee', 'Học phí'), 'wallet', /^#\/(khoa-hoc|chon-lo-trinh|kiem-tra-dau-vao)/]
   ]; };
@@ -97,7 +97,7 @@
     const navLinks = (cls) => (G && A.views.guestFind && A.goalState && A.goalState.on() ? GNAV() : NAV.filter((n) => !G || /^#\/(luyen-tap|thi-thu)?$/.test(n[0]))) /* khách: Tìm lộ trình, Học thử, Học phí (22/12/2026); tắt trang chọn lộ trình thì về Trang chủ, Luyện tập, Thi thử */.filter((n) => n[0] !== '#/dang-ky-thi' || !A.examRegFor || A.examRegFor()).filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so|so-tay|module|dang-ky-thi)$/.test(n[0])).filter((n) => cls === 'nav-a' || (n[0] === '#/hoi-mentor' ? mOn : true)) /* thanh dưới điện thoại: bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm (A.moreSheet, views/hub.js; 22/12/2026) */.map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span>${n[0] === '#/luyen-tap' && hwN ? `<i class="nav-n" title="${A.uiTx ? A.uiTx('hwBadge', { n: hwN }) : hwN}">${hwN}</i>` : ''}</a>`).join('');
     const bare = !!v.bare; /* màn một việc (nhập mã, voucher, trang trưởng nhóm): thanh trên chỉ có logo, không menu bán hàng, không thanh dưới (anh 22/12/2026) */
     const gTop = !bare && G && A.views.guestFind && A.goalState && A.goalState.on(); /* khách: khung riêng, thanh trên có 3 mục, không menu trái (thiết kế lại 22/12/2026) */
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797935140" alt="The Tutors – You deserve better" width="160" height="82"></span></a>`;
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797936975" alt="The Tutors – You deserve better" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px" data-tour-at="nav">${navLinks('nav-a')}</nav>
         ${sideResume()}</aside>
@@ -162,7 +162,8 @@
     let gGo = '';
     /* Khách mở link bài kiểm tra đầu vào cũ: làm ngay trong khung Tìm lộ trình ở Trang chủ (anh 22/12/2026: không mở trang mới) */
     const kt = G0 && A.views.guestFind && A.gfStartTest && A.goalState && A.goalState.on() && hash.match(/^#\/kiem-tra-dau-vao(?:\/([\w-]+))?$/);
-    if (kt) { A.gfStartTest(kt[1] ? kt[1].toUpperCase() : ''); v = A.views.guestFind(); history.replaceState(history.state, '', location.pathname + location.search + '#/'); }
+    if (kt) { A.gfStartTest(kt[1] ? kt[1].toUpperCase() : ''); v = A.views.guestFind('ask'); history.replaceState(history.state, '', location.pathname + location.search + '#/tu-van'); }
+    else if (G0 && A.views.guestFind && A.goalState && A.goalState.on() && /^#\/tu-van\/?$/.test(hash)) v = A.views.guestFind('ask');
     else if (G0 && A.views.tryHub && A.goalState && A.goalState.on() && /^#\/(khoa-hoc|module)\/?$/.test(hash)) { if (/khoa-hoc/.test(hash)) v = A.views.guestFee ? A.views.guestFee() : A.views.guestHome(true); else { v = A.views.tryHub(); gGo = 'g-mods'; history.replaceState(history.state, '', location.pathname + location.search + '#/hoc-thu'); } }
     else if (G0) { const g = [[/^#\/khoa-hoc\/?$/, 'g-cmp'], [/^#\/module\/?$/, 'g-mods']].find((x) => x[0].test(hash)); if (g) { if (g[1] === 'g-cmp' && A.guestExam && !A.examList().includes(A.guestExam())) { A.store.get().gExam = 'VSTEP'; A.store.save(); } v = A.views.home(); gGo = g[1]; history.replaceState(history.state, '', location.pathname + location.search + '#/'); } }
     v = v || A.views.notFound();

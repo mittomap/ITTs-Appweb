@@ -483,3 +483,11 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Trang HTML mới phải có `<meta name="color-scheme" content="only light">`, `<meta name="darkreader-lock">`, `theme-color` màu sáng; CSS gốc có `color-scheme:only light` (ô nhập, thanh cuộn cũng sáng, trình duyệt không tự làm tối).
 - Vùng tối có chủ ý (khung video, khung gọi Zoom, lớp phủ sau hộp thoại, chân trang web) thì giữ.
 - Kiểm: `scripts/sang-test.js` (smoke gọi sẵn), máy giả lập chế độ tối.
+
+## 46. Màn mở đầu của khách phải tạo ấn tượng: vào là học luôn, có bạn đồng hành bên cạnh (22/12/2026, anh: "app lúc chưa đăng nhập cần phải tạo được ấn tượng"; "là vừa vào app chưa đăng nhập thấy cái này đó hả????")
+
+- Màn đầu tiên khách thấy không phải biểu mẫu. Bé đồng hành là nhân vật chính (hình lớn, chào bằng giọng của bé), khách làm ngay một câu thật của kỳ thi, bé phản hồi, rồi mới mời Học thử Buổi 1 hoặc Tìm lộ trình.
+- Đổi bé thì cả màn đổi màu và giọng nói. Hiệu ứng nhỏ (bé nhảy khi đúng, nghiêng đầu khi sai) tắt khi bật giảm chuyển động.
+- Luôn có lối đi thẳng cho người vội ngay trong màn đầu (Tìm lộ trình, Xem học phí, Trải nghiệm). Khách quay lại vẫn vào màn mở đầu, có nút Xem tiếp lộ trình.
+- Biểu mẫu nhiều câu chỉ hiện sau khi khách bấm bắt đầu, mỗi câu có một lời dẫn ngắn của bé. Không dải ảnh chụp tĩnh, không nền tối, không khung "?" chờ dữ liệu ở màn đầu.
+- Bài kiểm 5 giây: người chưa biết app xem màn đầu 5 giây phải nói được "app luyện thi, vào là làm thử được, có bé nói chuyện với mình". Trả lời kiểu "trang khảo sát", "trang tư vấn" là chưa đạt.

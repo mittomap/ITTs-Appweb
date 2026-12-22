@@ -201,6 +201,7 @@
     if (!A.BUDDIES[id] || A.buddy() === id) return;
     store.get().buddy = id; store.save();
     A.buddyRefresh(true);
+    if (document.querySelector('.gx-open')) { if (A.rerenderView) A.rerenderView(); return; } /* màn mở đầu khách: bé nói trong bong bóng của màn, không bật thêm thông báo */
     A.toast && A.toast(A.bName() + ': ' + A.lineText('hi', 0));
   };
   A.renameBuddy = (id, name) => {

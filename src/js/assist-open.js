@@ -15,7 +15,7 @@
   const goalPage = { href: (o) => A.url.goal(o.ex), set: (o) => goalSet(o, true), ok: (o) => (on('[data-gq=exam]', o.ex) || (!$('[data-gq=exam]') && A.goalState.get().exam === o.ex)) && goalOk(o) };
   const PAGE = {
     gia: { ask: 1, g: { href: () => '#/khoa-hoc', set: (o) => A.setGuestExam(o.ex), ok: (o) => on('[data-gtex],[data-gexam]', o.ex) }, s: goalPage },
-    'lo-trinh-mt': { g: { href: () => '#/', set: (o) => { A.setGuestExam(o.ex); goalSet(o); }, ok: (o) => A.goalState.get().exam === o.ex && !!$('.gx-ask,.gx-res,.gx-top,.g-seg') }, s: goalPage },
+    'lo-trinh-mt': { g: { href: () => '#/tu-van', set: (o) => { A.setGuestExam(o.ex); goalSet(o); }, ok: (o) => A.goalState.get().exam === o.ex && !!$('.gx-ask,.gx-res,.gx-top,.g-seg') }, s: goalPage },
     'hoc-thu': { ask: 1, g: { href: () => '#/hoc-thu', set: (o) => A.setGuestExam(o.ex), ok: (o) => on('[data-gtex],[data-gexam]', o.ex) }, s: { cid: course, href: (o) => A.url.course(course(o)), ok: (o) => (A.findCourse(course(o)) || {}).exam === o.ex && !!$('h1') } },
     chang: { ask: 1, a: { cid: course, href: (o) => A.url.course(course(o)), ok: (o) => (A.findCourse(course(o)) || {}).exam === o.ex && !!$('h1') } },
     'luyen-tap': { ask: 1, has: (ex) => A.testExams(A.PRACTICE).includes(ex) && count(A.PRACTICE, ex), a: { href: () => '#/luyen-tap', set: (o) => A.pickExam(o.ex), ok: test } },
