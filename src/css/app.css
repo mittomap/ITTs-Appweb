@@ -3509,6 +3509,12 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .gl-opts button[aria-checked=true]{background:var(--redT);border-color:transparent;color:var(--redI);font-weight:600}
 .gl-opts button[aria-checked=true] small{color:var(--redI)}
 .gl-opts button:disabled{opacity:.4;cursor:not-allowed}
+/* Thẻ chọn giá trị của bộ câu hỏi tư vấn: lưới đều, cùng hàng cao bằng nhau (docs/10 mục thẻ cùng hàng) */
+.gl-cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));align-items:stretch}
+.gl-cards button{display:flex;flex-direction:column;justify-content:center;width:100%}
+.gl-cards button:disabled{opacity:1;background:var(--soft2,var(--bg));color:var(--faint);border-color:transparent}
+.gl-cards button:disabled small{color:var(--faint)}
+@media (max-width:559px){.gl-cards.sub{grid-template-columns:minmax(0,1fr)}}
 .gl-date{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);max-width:260px}
 .gl-test{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;border-radius:12px;background:var(--soft2);font-size:14px}
 .gl-mini{display:none}
@@ -3571,6 +3577,14 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .gl-tright .gl-tbar,.gl-tin .gl-tbar{background:var(--card);padding:10px 0;margin-top:4px}
 .gl-tintro{margin:4px 0 6px;font-size:14px}.gl-tintro .tag{margin-left:4px}
 .gl-tin,.gl-tnote{display:none}
+.gl-optrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gl-opton{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;color:var(--mute)}
+.gl-add .gl-gain b{color:var(--ink,inherit)}.gl-add .gl-gain small{white-space:nowrap;font-weight:600;color:var(--ink,inherit)}
+.gl-add-seg button{display:flex;flex-direction:column;align-items:center;line-height:1.25}.gl-add-seg button small{font-size:12px;font-weight:500;opacity:.8}
+.gl-add.on .gl-add-seg{background:var(--card)}
+.gl-note .b-link{display:inline;border:0;padding:0;margin:0;background:none;box-shadow:none;font:inherit;font-weight:600;min-height:0;height:auto;cursor:pointer;text-decoration:underline}
+/* Cách tăng khả năng đạt: thẻ có nút chọn trong nhóm (Mentor theo buổi / không giới hạn) */
+.gl-add{display:block;cursor:default}.gl-add-h{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.gl-add-h .sh-tx{flex:1}.gl-add-seg{margin:10px 0 0 32px;display:grid;grid-template-columns:1fr 1fr}.gl-add-p{display:block;margin:8px 0 0 32px;color:var(--mute);font-size:13px}
+@media (max-width:559px){.gl-add-seg,.gl-add-p{margin-left:0}.gl-add-h .gl-gain{width:auto;padding-left:0;flex-direction:column;align-items:flex-end}}
 /* Popup Mua thêm, bán theo tháng: thanh trượt số tháng (dùng .gl-sl của trang chọn lộ trình) */
 .sh-mo{padding:6px 4px 2px}.sh-mo-i{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0;font-size:14px;color:var(--muted)}
 .gl-tkeep{margin:6px 0 0}.gl-tin .gl-tbar{box-shadow:0 10px 0 var(--card)}

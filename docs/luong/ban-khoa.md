@@ -88,3 +88,5 @@ Lập 22/12/2026 sau lần sót popup Mua thêm còn nút 1/3/6/12 tháng. Đổ
 - docs/02: mục 13, 14, 14b, 14c và các mục "Cách bán mới", "Early bird", "Trang Khóa học", "Giá tự đồng bộ", "Sửa theo audit vòng 4" (`grep -nE '^#{2,3} ' docs/02*`).
 - docs/10 mục 31 (vẽ lộ trình), 32, 33 (đã mua thì đổi trạng thái), 34 (khách); `docs/chinh-sach-khoa-hoc.md`.
 - `cover-test.js`, `cover-levels-test.js` (bìa khóa), `filter-jump-test.js`, `url-test.js`. Soát đủ loại học viên: khách, chưa mua, chỉ VSTEP, chỉ APTIS, chỉ TOEIC, nhiều kỳ thi, hết hạn.
+
+**Chặng, gợi ý tối ưu (22/12/2026):** tên chặng hiện ở trang mục tiêu, tóm tắt Zalo do `stg/stgs` trong `views/goal.js` dựng ("X → Y" từ `COURSE_INFO[id].from/to`); chặng đầu lấy mức đầu vào ở cột 3 của `GOAL.ladders` (`R.nowFrom` từ `goal-calc.js`). Nút "Theo gợi ý tối ưu" / "Hoàn tác": `data-gbest`, `data-gundo` trong `views/goal.js` (giữ `S.undo`), chữ ở `GOAL.text.optBtn/optOn/optUndo`.

@@ -18,7 +18,7 @@
       short: 'Lấy câu khó: ý định người nói, suy luận, từ vựng nâng cao và bài đọc nhiều văn bản.' })
   );
   Object.assign(A.COURSE_INFO, {
-    'toeic-450': { name: 'TOEIC 450 – Xây nền', from: '300', to: '450',
+    'toeic-450': { name: 'TOEIC 450 – Xây nền', from: '250', to: '450',
       who: 'Đang khoảng 250 đến 350 điểm hoặc đã lâu không học tiếng Anh, cần TOEIC 450 để xét tốt nghiệp hoặc đi làm. Mới bắt đầu từ đầu thì nên học nền trước. Ngoài giờ trên app nên tự luyện thêm 30 phút mỗi ngày; kết quả tùy đầu vào và thời gian luyện.',
       focus: ['Ngữ pháp nền: từ loại, thì cơ bản, giới từ, đại từ', 'Khoảng 600 từ công sở, mua bán, đi lại', 'Nghe tranh (Part 1), hỏi – đáp (Part 2), hội thoại dễ (Part 3, 4)', 'Điền câu (Part 5) theo vị trí từ loại'],
       can: ['Chọn đúng từ loại theo vị trí trong câu', 'Nghe ra người, việc và nơi chốn trong tranh', 'Phân biệt câu hỏi Who, When, Where, Why ở Part 2', 'Đọc hiểu thông báo, tin nhắn, email ngắn'],
