@@ -243,7 +243,7 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
   await shot(L, '11a-truoc-xep-hang'); const j11 = await joinQ(L); await shot(L, '11b-sau-xep-hang'); if (process.env.DBG) console.log('DBG11j', !!j11, await L.evaluate(() => [...document.querySelectorAll('[data-mqwant],[data-mqa],.dlg-back button')].map((b) => (b.dataset.mqa || b.dataset.dlg || 'want') + ':' + b.innerText.trim().slice(0, 20)).join(' | ')));
   const c11 = await until(async () => { await zOpen(); return (await S(L)).alert ? 1 : null; }, 40000, 1000);
   if (process.env.DBG) console.log('DBG11', !!c11, JSON.stringify(await M(P)), JSON.stringify(await S(L)));
-  const sk = await until(() => P.$('[data-a="mqskip"]'), 8000); if (sk) await sk.click(); const t11 = Date.now();
+  const sk = await until(() => P.$('[data-a="mqskip"]'), 8000); if (sk) await P.locator('[data-a="mqskip"]').first().click({ timeout: 8000 }); /* locator tự tìm lại nút khi thanh vừa vẽ lại */ const t11 = Date.now();
   /* học viên biết qua lượt hỏi kế tiếp (1,5 giây khi đang gọi) + độ trễ máy chủ: chờ tới 8 giây, ghi thời gian thật */
   await until(async () => { const s = await S(L), a = await M(P); return !s.alert && !/Đang gọi/.test(a.bar) ? 1 : null; }, 8000, 300);
   { const s = await S(L), a = await M(P); check(!!c11 && !!sk && !s.alert && !/Đang gọi/.test(a.bar), 'Mentor bấm Bỏ lượt lúc đang gọi: học viên hết hộp gọi, Mentor hết "Đang gọi"', `sau ${((Date.now() - t11) / 1000).toFixed(1)}s · ${a.bar.replace(/\n/g, ' ')} | ${(s.card || s.dlg).slice(0, 80)}`); }
