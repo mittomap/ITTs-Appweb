@@ -115,7 +115,7 @@
           I('Lời thoại, bài nghe', 'Bạn bấm nút phát để nghe và đổi tốc độ 1x, 0.75x nếu cần. Khi luyện, bạn nghe lại bao nhiêu lần cũng được.', ''),
           I('Bài nhiều câu', 'Bạn chọn đáp án cho từng câu và bấm số để chuyển câu. Nếu thoát giữa chừng, các câu đã chọn vẫn còn. Làm xong, bạn bấm Kiểm tra để chấm bài và xem giải thích.', 'text:Bấm số câu'),
           I('Thẻ từ, lý thuyết, gõ, nối, sắp xếp', 'Với thẻ từ, bạn bấm để lật xem nghĩa. Sau phần lý thuyết có câu kiểm tra. Các bài gõ đáp án, nối cặp, sắp xếp câu đều được chấm ngay.', ''),
-          I('Speaking, Writing', 'Bài Speaking có đồng hồ, ghi âm được nếu trình duyệt cho phép và có tiêu chí để bạn tự chấm. Bài Writing có đếm số từ, bài mẫu và tiêu chí tự chấm.', '')
+          I('Speaking, Writing', 'Speaking có chỗ soạn bài trước khi nói (không bắt buộc, không tính giờ), có đồng hồ, ghi âm nếu trình duyệt cho phép, tự chấm theo tiêu chí. Writing đếm số từ, có bài mẫu và tiêu chí tự chấm.', '')
         ], 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor câu này ở góc câu hỏi.', '#/khoa-hoc/vstep-b1/buoi-4'),
       P(H, 'Khóa học và buổi học', 'bai-thay-giao', 'Tài liệu thầy gửi, bài thầy giao',
         'Nếu buổi học có tài liệu hoặc bài làm thêm, bạn sẽ thấy ở trang cuối buổi, dưới phần tự đánh giá.', [

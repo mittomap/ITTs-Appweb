@@ -98,6 +98,11 @@
     /* Đường dẫn dữ liệu của đề (đề Tổng hợp: thêm phần) cho nút Phản ánh, trang quản trị */
     const PATH = T.mixOf ? [A.PRACTICE.indexOf(T.mixOf), 'blocks', T.bi] : [A.PRACTICE.indexOf(T)];
     const doneL = host ? A.uiTx('mixPartDone') : pm ? 'Xem kết quả' : 'Nộp bài';
+    /* Soạn bài trước khi nói (soan-noi.js): chỉ khi không có Bộ đếm (đi thi thì không có chỗ soạn) */
+    const SN = () => { const s = T.stages && pm && T.stages[stage]; return s ? snOf(s, { run: !!sp && sp.phase === 'speak' }) : null; };
+    const mine = (s) => pm && !!A.sn.html(snOf(s, { done: true }));
+    const prep = (s) => (SN() && A.sn.text(SN().key).trim() ? 0 : s.prep); /* đã soạn bài thì nói luôn, khỏi chờ giờ chuẩn bị */
+    const snOf = (s, o) => Object.assign({ key: A.sn.key(T.mixOf ? T.mixOf.id : T.id, s.q), lim: s.lim, hints: s.mind }, o);
     function bar() {
       if (host) return host.bar();
       return `<header class="exam-bar"><div class="row" style="gap:12px"><a class="ib" href="#/luyen-tap" aria-label="Thoát bài luyện"${!done && (!pm || Object.keys(picks).length || text.trim() || stage > 0) ? ` data-guard="${pm ? 'Bài đang làm dở được giữ trong phiên này. Quay lại bài này để làm tiếp.' : 'Bài làm dở được giữ trong phiên này, nhưng đồng hồ vẫn chạy khi bạn thoát. Hết giờ, bài sẽ tự nộp.'}"` : ''}>${icon.back()}</a><div><div class="eyebrow">${m.name} · ${esc(EX)}</div><b>${esc(T.title)}</b></div></div>
@@ -163,14 +168,15 @@
       }
       // speaking
       if (stage >= T.stages.length) {
-        return `<div class="exam" style="grid-template-columns:minmax(0,720px);justify-content:center"><div class="card end">${cam(host && !said ? 'think' : 'happy', 72)}<h3>${esc(host && !said ? A.uiTx('spkSkip') : 'Hoàn thành phần Nói!')}</h3>${T.stages.some((s) => s.sample) ? `<p class="muted">${esc(A.uiTx('spkDone'))}</p><div class="spk-rv">${T.stages.map((s, i) => `<details class="mk-tr"><summary>${i + 1}. ${esc(s.q)}</summary><div class="transcript">${esc(s.sample || '')}</div></details>`).join('')}</div>` : ''}${host ? host.foot() + '</div></div>' : `<div class="chips"><button class="btn b-o" data-act="again">Làm lại</button><a class="btn b-r" href="#/luyen-tap">Đề khác</a></div></div></div>`}`;
+        return `<div class="exam" style="grid-template-columns:minmax(0,720px);justify-content:center"><div class="card end">${cam(host && !said ? 'think' : 'happy', 72)}<h3>${esc(host && !said ? A.uiTx('spkSkip') : 'Hoàn thành phần Nói!')}</h3>${T.stages.some((s) => s.sample || mine(s)) ? `${T.stages.some((s) => s.sample) ? `<p class="muted">${esc(A.uiTx('spkDone'))}</p>` : ''}<div class="spk-rv">${T.stages.map((s, i) => !s.sample && !mine(s) ? '' : `<details class="mk-tr"><summary>${i + 1}. ${esc(s.q)}</summary>${s.sample ? `<div class="transcript">${esc(s.sample)}</div>` : ''}${pm ? A.sn.html(snOf(s, { done: true, open: true })) : ''}</details>`).join('')}</div>` : ''}${host ? host.foot() + '</div></div>' : `<div class="chips"><button class="btn b-o" data-act="again">Làm lại</button><a class="btn b-r" href="#/luyen-tap">Đề khác</a></div></div></div>`}`;
       }
-      const s = T.stages[stage], ph = sp ? sp.phase : (s.prep ? 'prep' : 'ready'), tm = sp ? sp.time : (s.prep || s.lim);
+      const s = T.stages[stage], pr = prep(s), ph = sp ? sp.phase : (pr ? 'prep' : 'ready'), tm = sp ? sp.time : (pr || s.lim);
       return `<div class="exam" style="grid-template-columns:minmax(0,820px);justify-content:center"><div class="card q-card">
         <div class="q-head"><span class="tag t-red">${esc(s.part)}</span><span class="muted" style="font-size:14px">${s.prep ? 'Chuẩn bị ' + A.fmt(s.prep) : 'Trả lời ngay'} · Nói ${A.fmt(s.lim)}</span></div>
         <div class="q-stage"><div class="ask"><span class="bub">${icon.chat()}</span><span class="who">${s.mind ? 'Chủ đề' : s.options ? 'Tình huống' : 'Giám khảo hỏi'}</span><div class="say">“${esc(s.q)}”</div>
           ${s.options ? `<div class="options3">${s.options.map((o, i) => `<div><b>${i + 1}.</b> ${esc(o)}</div>`).join('')}</div><p class="muted" style="font-size:14px">Bạn chọn giải pháp tốt nhất, giải thích lý do chọn và lý do không chọn hai giải pháp còn lại.</p>` : ''}
           ${s.mind ? `<div class="mind"><div class="mind-h">Gợi ý triển khai</div>${s.mind.map((x, i) => `<div class="n"><span>${i + 1}</span>${esc(x)}</div>`).join('')}</div>` : ''}</div></div>
+        ${SN() ? A.sn.html(SN()) : ''}
         <div class="rec"><button class="btn btn-sm ${ph === 'speak' ? 'b-dark' : 'b-r'}" data-act="spk">${icon.mic()} ${ph === 'prep' && !sp ? 'Bắt đầu chuẩn bị' : ph === 'prep' ? 'Bỏ qua chuẩn bị' : ph === 'speak' ? 'Dừng' : ph === 'end' ? 'Nói lại' : 'Bắt đầu nói'}</button>
           <span class="hint">${ph === 'prep' && sp ? 'Đang chuẩn bị, ghi nhanh ý chính…' : ph === 'speak' ? 'Đang tính giờ nói…' : ph === 'end' ? (sp.cut ? 'Đã dừng. Bạn bấm Tiếp để sang câu sau.' : 'Hết giờ rồi! Bạn bấm Tiếp để sang câu sau.') : 'Bấm để bắt đầu.'}</span>
           <span class="clock ${tm <= 5 && sp ? 'low' : ''}" id="sclock">${A.fmt(tm)}</span></div>
@@ -182,7 +188,7 @@
     const intro = () => A.clk.intro({ title: T.title, cancel: '#/luyen-tap', tag: `<span class="tag ${m.tag}">${m.name}</span>`,
       sub: `${T.qs ? T.qs.length + ' câu' : 'Viết tối thiểu ' + T.min + ' từ'} · ${T.mins} phút`,
       rules: ['Đồng hồ chỉ chạy khi bạn bấm Bắt đầu. Khi hết giờ, bài sẽ tự nộp.', 'Nếu bạn thoát ra hoặc tải lại trang, bài làm vẫn được giữ trong phiên này nhưng đồng hồ vẫn chạy.', 'Nếu chưa muốn làm, bạn bấm Hủy để quay lại. Bài này sẽ không được tính.'] });
-    function draw() { if (root) { const y = scrollY; root.innerHTML = started ? `<div class="lesson">${bar()}${host ? host.head() : ''}${body()}</div>` : `<div class="lesson">${intro()}</div>`; scrollTo(0, y); if (host) host.drawn(); } }
+    function draw() { if (root) { const y = scrollY; root.innerHTML = started ? `<div class="lesson">${bar()}${host ? host.head() : ''}${body()}</div>` : `<div class="lesson">${intro()}</div>`; scrollTo(0, y); A.sn.after(root); if (host) host.drawn(); } }
     function startTimer() {
       if (T.skill === 'speaking' || pm || done || !started) return;
       if (run) run(); run = null;
@@ -215,7 +221,7 @@
         }, 1000) };
         draw();
       };
-      if (!sp) return run(s.prep ? 'prep' : 'speak', s.prep || s.lim);
+      if (!sp) return run(prep(s) ? 'prep' : 'speak', prep(s) || s.lim);
       if (sp.phase === 'prep') return run('speak', s.lim);
       if (sp.phase === 'speak') { clearInterval(sp.t); sp = { phase: 'end', time: sp.time, cut: 1 }; return draw(); }
       run('speak', s.lim);
@@ -224,9 +230,10 @@
       title: T.title, full: true,
       edit: () => '#/soan/luyen-tap/' + T.skill + '/' + A.PRACTICE.indexOf(T),
       mount(el) { root = el; draw(); startTimer(); },
-      unmount() { stop(); saveDraft(); },
+      unmount() { stop(); A.sn.flush(); saveDraft(); },
       onClick(b) {
         const d = b.dataset;
+        if (d.sn && SN()) { A.sn.click(d, SN()); return draw(); }
         if (d.act === 'begin') { started = true; draw(); scrollTo({ top: 0 }); startTimer(); return; }
         if (d.flag != null && !done) { const i = +d.flag; if (fl[i]) delete fl[i]; else fl[i] = 1; saveDraft(); draw(); return; }
         if (d.only) { only = d.only; draw(); return; }
@@ -247,6 +254,7 @@
       },
       onInput(e) {
         const t = e.target;
+        if (t.id === 'sn-t' && SN()) { A.sn.input(t, SN()); const s = T.stages[stage], bt = root.querySelector('[data-act=spk]'), ck = document.getElementById('sclock'); if (s.prep && !sp && bt) { bt.lastChild.textContent = prep(s) ? ' Bắt đầu chuẩn bị' : ' Bắt đầu nói'; if (ck) ck.textContent = A.fmt(prep(s) || s.lim); } if (!said && A.sn.enough(SN())) { said = true; if (host) saveDraft(); } return; /* chỉ viết cũng tính là đã làm câu này */ }
         if (t.dataset && t.dataset.qin != null && !done) { const box = t.closest('[data-pq]'); if (!box) return; const i = +box.dataset.pq, q = T.qs[i]; if (pm && chk[i]) return; const was = ans(q, i); picks[i] = picks[i] || A.qt.fresh(q); A.qt.input(q, picks[i], t); saveDraft(); if (was !== ans(q, i)) { const k = root.querySelector(`[data-pchk="${i}"]`); if (k) { k.disabled = !ans(q, i); k.className = 'btn btn-sm ' + (ans(q, i) ? 'b-g' : 'b-x'); } const nb = root.querySelector(`[data-rlnav="${i}"]`); if (nb) nb.classList.toggle('ok', ans(q, i)); } return; }
         if (e.target.id === 'essay') { text = e.target.value; saveDraft(); const n = A.words(text), wc = document.getElementById('wc'); if (wc) { wc.textContent = n + ' / ' + T.min + ' từ'; wc.classList.toggle('ok', n >= T.min); } }
       }
