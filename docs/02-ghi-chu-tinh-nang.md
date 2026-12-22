@@ -62,7 +62,8 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Luyện tập:** xem lại bài đã nộp (`…/ket-qua`); giữ kỳ thi đang chọn giữa Luyện tập, Thi thử, Tiến độ. Bài trong buổi thoát giữa chừng không mất câu đã làm.
 - **Điện thoại:** thanh dưới có "Thêm"; dấu hỏi mở bảng trợ giúp.
 - **Admin:** "Đang chờ xử lý" đầu Tổng quan, Đơn chuyển khoản nằm ở Việc cần xử lý, tìm theo tên, số điện thoại, mã đơn, giá tháng ở đầu Bảng giá, nút "Xuất bản n" ở mọi trang. **Cổng Mentor:** gọn trên điện thoại.
-- **Màn hai cột** (docs/10 mục 46): bài đọc dính theo khi cuộn ở buổi học, Luyện tập, Thi thử, xem lại bài; điện thoại có thẻ Bài đọc / Câu hỏi nhớ chỗ (`rl.js`, `app.css`).
+- **Màn hai cột** (docs/10 mục 42): bài đọc dính theo khi cuộn ở buổi học, Luyện tập, Thi thử, xem lại bài; điện thoại có thẻ Bài đọc / Câu hỏi nhớ chỗ (`rl.js`, `app.css`).
+- **Khung cao hơn màn hình** (`src/js/cuon.js`, docs/10 mục 42): còn chữ thì đáy mờ dần và có dòng "Xem tiếp bên dưới" (chữ sửa ở admin › Chữ trên app, `cuonTiep`); cột bài đọc cao vừa phần màn còn thấy (`--cao`); cột tạm tính, kết quả, học phí trượt tới lộ đáy rồi mới dính (`--dinh`); chọn đáp án thì bài đọc giữ chỗ đang đọc.
 - **Đăng ký thi, Phản ánh** (docs/10 mục 43): lưu trên máy rồi mở Zalo kèm tóm tắt (`A.zaloGo`, không kèm số CCCD, ảnh). Hồ sơ mới có trạng thái `new` "Chờ bạn gửi"; quản trị đổi sang "Đã nhận hồ sơ" khi nhận Zalo.
 - **Luyện tập không bấm giờ:** bài làm dở lưu `localStorage itts-exam-<đề>-l` theo tài khoản (`A.practiceDraft`), thẻ đề ghi "Đang làm n/N", nút Làm tiếp. Có bộ đếm thì chỉ giữ trong tab.
 - **Sổ câu sai Luyện tập, Thi thử:** ẩn đáp án tới khi bấm Xem đáp án. **Thi thử:** bảng cấu trúc đề gập lại. **Nhắc hết hạn:** từ 14 ngày cuối.
@@ -70,7 +71,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Giới hạn:** nút Xuất bản vẫn tải file, người quản trị tự chép lên (docs/04). Đếm đơn chờ cần máy chủ đơn đã kết nối.
 
 ### 1. Khóa học, buổi, phần
-- **Từ 22/12/2026, nội dung lấy từ OLMS** (Pre-VSTEP, VSTEP B1, APTIS A2 đủ buổi; VSTEP B2 buổi 1–12), **tự cập nhật mỗi sáng** bằng GitHub Actions: cách chạy, luật gộp, bảng khóa ở docs/06 mục "Nội dung lấy từ OLMS". Buổi OLMS không theo khuôn 5 phần mà theo tài liệu lớp (Mini-test, Reading, Grammar, Pronunciation, Listening, Exam practice, Bài về nhà...). Giao diện kèm theo:
+- **Từ 22/12/2026, nội dung lấy từ OLMS** (Pre-VSTEP, VSTEP B1, APTIS A2 đủ buổi; VSTEP B2 buổi 1–24), **tự cập nhật mỗi sáng** bằng GitHub Actions: cách chạy, luật gộp, bảng khóa ở docs/06 mục "Nội dung lấy từ OLMS". Buổi OLMS không theo khuôn 5 phần mà theo tài liệu lớp (Mini-test, Reading, Grammar, Pronunciation, Listening, Exam practice, Bài về nhà...). Giao diện kèm theo:
   - **Trang nhiều câu** (`passage` có `qs`): qua khi đúng từ `RULES.setPass` (70%); câu con sai vẫn vào Sổ câu sai ("Sai câu 2, 5"), màn kết quả không khen như đúng hết (`UI_TEXT.lsSome`). Nút Kiểm tra ghi "Còn n câu chưa làm" (`lsLeft`).
   - **Bài giảng dạng chữ** (`plain`, `src/js/rich.js`): nhãn Bài giảng, nút "Đã đọc xong"; phần Grammar có bài giảng thì hiện ở Sổ ngữ pháp (`notes.js`).
   - **File nghe thật**: thanh tua, giờ phút, dừng rồi nghe tiếp đúng chỗ (`A.tts._pos`, `seekHTML`), lỗi mạng thì báo (`UI_TEXT.audioFail`). Điện thoại: trang chỉ có bài nghe thì ô nghe dính dưới thanh đầu trang.
@@ -1119,6 +1120,7 @@ Anh: "vẫn phải hiện đủ khoá, mà đổi trạng thái thành đã sở
   - **Màn mở đầu (`openView` trong guest.js, docs/10 mục 46):** mở app (phiên mới) luôn vào màn này: tiêu đề "Vào là học luôn, có bạn đồng hành bên cạnh", bé lớn chào bằng câu `hi` của bé, chọn bé (`A.buddyChips('stage')`, nền đổi theo `--bac`), một câu thật theo kỳ thi (VSTEP, APTIS, TOEIC; chữ `gxOpenQ_/O_/A_/Why_<KỲTHI>`), trả lời xong bé phản hồi và mời Học thử Buổi 1 (nút chính) hoặc Tìm lộ trình trong 1 phút. Lối đi thẳng: Tìm lộ trình, Xem học phí, Vào Trải nghiệm. Đã trả lời dở thì có nút Xem tiếp lộ trình của bạn (xem lại nếu đã đủ). Back từ câu 1 về màn mở đầu. Mỗi câu tư vấn có lời dẫn của bé (`gxBe_<bước>`). Bỏ dải ảnh "Một giờ học trên app" ở màn đầu.
   - **Không kẹt trong tư vấn (anh 22/12/2026: "luôn bị kẹt ở đó, ko thể nào ra lại trang chủ"):** trang chủ khách `#/` luôn là màn mở đầu (tải lại, mở lại app không tự nhảy vào câu đang dở); tư vấn có đường dẫn riêng `#/tu-van` (`A.views.guestFind('ask')`, mục Tư vấn lộ trình trên thanh trên trỏ vào đây; link cũ `#/kiem-tra-dau-vao/<kỳ thi>` chuyển sang `#/tu-van`). Logo về trang chủ ở mọi màn khách, tư vấn có nút Về trang chủ (giữ câu trả lời), Back ở câu 1 về trang chủ; trang chủ có Xem tiếp lộ trình của bạn và Làm lại từ đầu khi đã trả lời. `smoke-test.js` kiểm lối về trang chủ ở mọi màn khách (bài học, đề luyện: nút thoát về trang khóa / Luyện tập).
   - **Màn kết quả cân lại (anh 22/12/2026):** cột trái gồm thẻ lộ trình và 2 lối tiếp (Thử thêm đề, Tạo tài khoản) nên hai cột cao gần bằng nhau; cột phải bớt chữ nhỏ (bỏ dòng Miễn phí dưới nút, nhãn Học phí nằm cùng hàng nút −/+, câu gợi ý số tháng và ngày hết hạn ngắn lại, ghi chú chỉ còn Chưa gồm lệ phí thi).
+  - **Từ web sang app (`?ky=&dau=&nen=&tuan=&gio=`):** khách được điền sẵn câu trả lời và vào thẳng `#/tu-van` (màn lộ trình), không dừng ở màn mở đầu; đã đăng nhập thì giữ nguyên trang.
 
 ## Tài trợ thành viên đặc biệt, luồng [afi] (22/12/2026)
 

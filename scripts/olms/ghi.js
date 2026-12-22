@@ -8,7 +8,7 @@ module.exports = ({ A, G, part, T, W, root }) => {
   const cutNo = (x) => T(x).replace(/^\d+\.\s*/, '');
   const mc = (q) => { const o = q.answer.map((x) => T(x.answer).replace(/^[A-D][.)]\s+/, '')); const r = { p: cutNo(q.question), opts: o, a: q.answer.findIndex((x) => x.correctAnswer), ex: T(q.explanation) }; if (T(q.answerLocation)) r.ex = T(q.answerLocation) + '\n' + r.ex; return r; };
   const paras = (t) => String(t).split(/\n\s*\n|\s+(?=\[\d+\]\s)/).map(T).filter(Boolean).map((x) => x.replace(/^\[\d+\]\s*/, ''));
-  const reading = (n, p) => { const c = bank.reading[n][0].content[p]; return { title: T(c.passageTitle), text: paras(c.passageContent), qs: c.questions.map((q) => { const o = ['A', 'B', 'C', 'D'].map((k) => T(q['option' + k]).replace(/^[A-D][.)]\s+/, '')); return { p: cutNo(q.question), opts: o, a: 'ABCD'.indexOf(T(q.correctOption)), ex: T(q.explanation) }; }) }; };
+  const reading = (n, p) => { /* OLMS nhập bài đọc hai kiểu: một phần chứa 4 bài, hoặc 4 phần mỗi phần 1 bài */ const c = (bank.reading[n] || []).flatMap((x) => x.content || [])[p]; if (!c) throw new Error(`đề Đọc ${n} thiếu bài ${p + 1}`); return { title: T(c.passageTitle), text: paras(c.passageContent), qs: c.questions.map((q) => { const o = ['A', 'B', 'C', 'D'].map((k) => T(q['option' + k]).replace(/^[A-D][.)]\s+/, '')); return { p: cutNo(q.question), opts: o, a: 'ABCD'.indexOf(T(q.correctOption)), ex: T(q.explanation) }; }) }; };
   const talk = (n, p, i) => { const c = bank.listening[n][p].content[i]; return { title: T(c.title).replace(/\s*·\s*Questions.*$/, ''), audio: M.media(c.audio), script: T(c.transcript).replace(/\n{2,}/g, '\n'), qs: c.questions.map(mc) }; };
   const kind = (q) => ({ kind: 'mc', ...q });
   const homework = (n, lv) => {
