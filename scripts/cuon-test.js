@@ -69,7 +69,7 @@ const soat = async () => {
       const nut = p.locator('[data-rlwrap] .mk-nav .mk-q'), so = await nut.count();
       if (so > 3 && /đọc/.test(ten)) {
         for (const i of [so - 1, 3]) {
-          await p.evaluate((k) => document.querySelectorAll('[data-rlwrap] .mk-nav .mk-q')[k].click(), i); await p.waitForTimeout(400); await p.evaluate(async () => { let y, k = 0; do { y = scrollY; await new Promise((r) => setTimeout(r, 120)); } while (y !== scrollY && ++k < 30); });
+          await p.evaluate((k) => document.querySelectorAll('[data-rlwrap] .mk-nav .mk-q')[k].click(), i); await p.waitForTimeout(400); await p.evaluate(async () => { /* cuộn mượt trên máy chậm có lúc khựng: đứng yên 4 lần liền mới coi là xong */ let y = -1, d = 0; for (let k = 0; k < 40 && d < 4; k++) { d = y === scrollY ? d + 1 : 0; y = scrollY; await new Promise((r) => setTimeout(r, 120)); } });
           const r = await p.evaluate(() => { const q = document.querySelector('[data-rlq].rl-cur'); if (!q) return null; let y = 0; document.querySelectorAll('.l-top,.exam-bar,.rl-navw,.rl-tabs,.au-top').forEach((e) => { const R = e.getBoundingClientRect(); if (getComputedStyle(e).position === 'sticky' && R.height && R.top < innerHeight / 2 && !q.contains(e)) y = Math.max(y, R.bottom); }); const R = q.getBoundingClientRect(); return [Math.round(R.top), Math.round(y), innerHeight]; });
           check(!r || (r[0] >= r[1] - 1 && r[0] < r[2] - 60), `${o}bấm câu ${i + 1}, đầu câu ở ${r && r[0]}px, thanh dính tới ${r && r[1]}px`);
         }
