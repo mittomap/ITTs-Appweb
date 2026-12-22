@@ -711,5 +711,8 @@
     }
   });
 
-  A.views.notFound = () => ({ title: 'Không tìm thấy', html: () => `<div class="card empty">${cam('sad', 96)}<h2>Không tìm thấy trang</h2><a class="btn b-r" href="#/">Về trang chủ</a></div>` });
+  /* Link sai, đề đã gỡ, hay link riêng của tài khoản khác (đơn hàng, bài Mentor giao): nói vì sao và đưa về đúng khu vừa mở */
+  A.views.notFound = () => { const h = location.hash, own = /^#\/(thanh-toan\/don-hang|luyen-tap\/bai-mentor|dang-ky-thi)\//.test(h), g = A.auth && A.auth.guest;
+    const up = [['#/luyen-tap', 'Luyện tập'], ['#/thi-thu', 'Thi thử'], ['#/khoa-hoc', 'Khóa học'], ['#/module', 'Module']].find((x) => h.indexOf(x[0] + '/') === 0);
+    return { title: 'Không tìm thấy', html: () => `<div class="card empty">${cam('sad', 96)}<h2>${esc(A.uiTx('nfT'))}</h2><p class="muted">${esc(A.uiTx(own ? 'nfOwn' : 'nfS'))}</p><div class="row" style="justify-content:center;gap:8px">${own && g ? `<button type="button" class="btn b-r" data-login="page">${esc(A.uiTx('loginBtn'))}</button>` : ''}${up ? `<a class="btn ${own && g ? 'b-o' : 'b-r'}" href="${up[0]}">${esc(A.uiTx('nfUp', { trang: up[1] }))}</a>` : ''}<a class="btn ${up || (own && g) ? 'b-o' : 'b-r'}" href="#/">Về trang chủ</a></div></div>` }; };
 })(window.App);
