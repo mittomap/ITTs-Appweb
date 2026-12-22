@@ -60,7 +60,7 @@
     s.qseen[k] = ok ? 1 : 0;
     /* Sổ câu sai của Luyện tập */
     if (A.wbook) A.wbook.note('p', k, ok, () => Object.assign(A.qIsT(q) ? { q: q.p + (q.ctx ? ' · ' + q.ctx : '') + (q.s ? ' · ' + String(q.s).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, '') : ''), opts: [A.qt.answerText(q)], a: 0, u: pick ? A.qt.userText(q, pick) : '' } : { q: q.p, opts: q.opts, a: q.a, u: pick == null ? '' : q.opts[pick] }, { ex: q.ex, ctx: T.passage ? { k: 'pp', id: T.id } : null, au: q.audio || null,
-      src: T.id, src_t: T.title, src_o: A.PRACTICE.indexOf(T), o: i, sk: A.skMeta(T.skill).name, qn: i + 1, ty: (A.QTYPES[t] || {}).name }));
+      src: T.mixOf ? T.mixOf.id : T.id, src_t: (T.mixOf || T).title, pt: T.part || '', src_o: A.PRACTICE.indexOf(T.mixOf || T), o: (T.bi || 0) * 100 + i, sk: A.skMeta(T.skill).name, qn: i + 1, ty: (A.QTYPES[t] || {}).name }));
     store.save();
   };
   /* Câu của đề đang mở với người này (Luyện nhanh, luyện theo dạng): đề thuộc khóa còn hạn, hoặc bộ đề thử. Bài Mentor giao vẫn lấy từ mọi đề */

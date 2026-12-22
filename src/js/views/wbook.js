@@ -10,7 +10,7 @@
   };
   const W = (b) => { const s = store.get(); return (s[BOOK[b].key] = s[BOOK[b].key] || {}); };
   /* Kỳ thi của một câu trong sổ: theo đề nguồn (src); câu Luyện nhanh, luyện theo dạng thuộc ngân hàng VSTEP */
-  const exOf = (r) => { const T = (A.PRACTICE || []).find((x) => x.id === r.src) || (A.MOCKS || []).find((x) => x.id === r.src); return T ? A.examOf(T) : 'VSTEP'; };
+  const exOf = (r) => { const T = A.practiceOf(r.src) || (A.MOCKS || []).find((x) => x.id === r.src); return T ? A.examOf(T) : 'VSTEP'; };
   const norm = (s) => String(s || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9.:, ]/g, ' ').replace(/\s+/g, ' ').trim();
 
   /* Ghi kết quả một câu: sai thì vào sổ (hoặc tăng số lần sai), đúng thì câu đang mở chuyển sang Đã xong */
@@ -35,7 +35,7 @@
   /* redo: đang làm lại câu này thì đoạn văn (câu Đọc) mở sẵn như Luyện tập (RULES.passageOpen) */
   function ctxHTML(r, redo) {
     const c = r.ctx || {}; let out = '';
-    if (c.k === 'pp') { const T = (A.PRACTICE || []).find((x) => x.id === c.id); if (T && T.passage) out = `<b>${esc(T.passage.title)}</b>${T.passage.text.map((p, i) => `<p><b>${i + 1}</b> ${esc(p)}</p>`).join('')}`; }
+    if (c.k === 'pp') { const T = A.practiceOf(c.id); if (T && T.passage) out = `<b>${esc(T.passage.title)}</b>${T.passage.text.map((p, i) => `<p><b>${i + 1}</b> ${esc(p)}</p>`).join('')}`; }
     if (c.k === 'mr') { const T = (A.MOCKS || []).find((x) => x.id === c.id), P = T && T.R && T.R[c.pass]; if (P) out = `<b>${esc(P.title)}</b>${(Array.isArray(P.text) ? P.text : [P.text]).map((p) => `<p>${esc(p)}</p>`).join('')}`; }
     if (c.k === 'a2') {
       const T = (A.MOCKS || []).find((x) => x.id === c.id), P = T && T.secs && T.secs[c.si] && T.secs[c.si].parts[c.pi];
@@ -53,7 +53,7 @@
   let fixAll = false;
   function card(b, r, open) {
     const id = r.k, tr = tries[id], redo = fixAll && r.st === 'open' || !!tr, L = 'ABCDEFGHIJ';
-    const meta = `${esc(r.src_t || '')}${r.sk ? ' · ' + esc(r.sk) : ''}${r.qn ? ' · Câu ' + r.qn : ''}${r.ty ? ' · ' + esc(r.ty) : ''}`;
+    const meta = `${esc(r.src_t || '')}${r.pt ? ' · ' + esc(r.pt) : ''}${r.sk ? ' · ' + esc(r.sk) : ''}${r.qn ? ' · Câu ' + r.qn : ''}${r.ty ? ' · ' + esc(r.ty) : ''}`;
     const badge = r.st === 'open' ? (r.n > 1 ? `<span class="ws-n">Sai ${r.n} lần</span>` : '') : `<span class="ws-done">${icon.check(13)} ${r.st === 'got' ? 'Đã hiểu' : 'Đã làm lại đúng'}</span>`;
     const right = r.opts ? (r.opts.length > 4 || r.letters ? r.opts[r.a] : L[r.a] + '. ' + r.opts[r.a]) : (r.ans || [])[0];
     let ans;

@@ -74,12 +74,12 @@
   const isVid = (c) => !!(TV && c && c.format === 'video');
   const PARTSV = [['video', 'Video', 'tvideo'], ['practice', 'Bài luyện', 'mc']];
   const PARTS5 = [['vocab', 'Vocabulary'], ['notice', 'Noticing'], ['grammar', 'Grammar'], ['practice', 'Practice'], ['exam', 'VSTEP']];
-  const SKILLS = [['core', 'Core'], ['reading', 'Đọc'], ['listening', 'Nghe'], ['writing', 'Viết'], ['speaking', 'Nói']];
+  const SKILLS = [['core', 'Core'], ['reading', 'Đọc'], ['listening', 'Nghe'], ['writing', 'Viết'], ['speaking', 'Nói'], ['mixed', 'Tổng hợp']];
   /* Core (ngữ pháp & từ vựng) chỉ có ở khóa APTIS */
   const exOfG = (g) => ((W.COURSES.find((c) => c.id === g) || {}).exam || 'VSTEP');
   const skillsOf = (g) => SKILLS.filter(([k]) => k !== 'core' || exOfG(g) === 'APTIS');
   const SKN = {}; SKILLS.forEach((s) => { SKN[s[0]] = s[1]; });
-  const SKSLUG = { reading: 'doc', listening: 'nghe', writing: 'viet', speaking: 'noi' };
+  const SKSLUG = { core: 'core', mixed: 'tong-hop', reading: 'doc', listening: 'nghe', writing: 'viet', speaking: 'noi' };
 
   /* ---------------- Trạng thái ---------------- */
   const UK = 'itts-studio-ui';
@@ -102,7 +102,7 @@
     const area = ['khoa-hoc', 'luyen-tap', 'thi-thu'].includes(seg[0]) ? seg[0] : 'khoa-hoc';
     const n = (x) => (x == null || x === '' || isNaN(+x) ? null : +x);
     if (area === 'khoa-hoc') return { area, cid: seg[1] || null, si: n(seg[2]), pi: n(seg[3]), gi: n(seg[4]) };
-    if (area === 'luyen-tap') return { area, sk: SKN[seg[1]] ? seg[1] : null, ti: n(seg[2]), qi: n(seg[3]) };
+    if (area === 'luyen-tap') return { area, sk: SKN[seg[1]] ? seg[1] : null, ti: n(seg[2]), bi: seg[1] === 'mixed' ? n(seg[3]) : null, qi: n(seg[seg[1] === 'mixed' ? 4 : 3]) };
     return { area, mi: n(seg[1]), sec: n(seg[2]), part: n(seg[3]), grp: n(seg[4]), q: n(seg[5]) };
   }
   const MAIN = () => W.MAIN_COURSE || 'vstep-b1';
@@ -191,7 +191,7 @@
       const T = r.ti != null ? W.PRACTICE[r.ti] : null;
       if (!T) return { hash: '#/luyen-tap' };
       const de = T.id.indexOf(T.skill + '-') === 0 && /^\d+$/.test(T.id.slice(T.skill.length + 1)) ? 'de-' + T.id.slice(T.skill.length + 1) : encodeURIComponent(T.id);
-      return { hash: '#/luyen-tap/' + SKSLUG[T.skill] + '/' + de + '/khong-bam-gio', exam: T.id, scroll: r.qi != null && T.qs ? { sel: '.card.eq', i: r.qi } : null };
+      return { hash: '#/luyen-tap/' + SKSLUG[T.skill] + '/' + de + '/khong-bam-gio', exam: T.id, mix: T.skill === 'mixed' ? r.bi : null, scroll: r.qi != null && (T.skill === 'mixed' ? r.bi != null && ((T.blocks || [])[r.bi] || {}).qs : T.qs) ? { sel: '.card.eq', i: r.qi } : null };
     }
     const T = r.mi != null ? W.MOCKS[r.mi] : null;
     if (!T) return { hash: '#/thi-thu' };
@@ -291,10 +291,16 @@
       const w = `${SKN[T.skill] || T.skill} · ${T.title || T.id}`;
       if (ids[T.id]) add(H.l(T.skill, ti), w, ['mã đề “' + T.id + '” bị trùng']); ids[T.id] = 1;
       if (blankS(T.title)) add(H.l(T.skill, ti), w, ['chưa có tên đề']);
-      if (T.qs) { if (!T.qs.length) add(H.l(T.skill, ti), w, ['chưa có câu hỏi']); T.qs.forEach((q, qi) => add(H.l(T.skill, ti, qi), w + ' · Câu ' + (qi + 1), (q && q.kind && q.kind !== 'mc' ? pageErr(q) : qErr(q)).concat(T.skill === 'listening' && blankS(q.audio) ? ['chưa có lời đọc'] : []))); }
-      if (T.skill === 'writing' && blankS(T.prompt)) add(H.l(T.skill, ti), w, ['chưa có đề bài']);
-      if (T.skill === 'speaking') (T.stages || []).forEach((s, i) => { if (blankS(s.q)) add(H.l(T.skill, ti, i), w + ' · Phần ' + (i + 1), ['chưa có câu hỏi']); });
+      if (T.skill === 'mixed') {
+        if (!(T.blocks || []).length) add(H.l('mixed', ti), w, ['chưa có phần nào']);
+        (T.blocks || []).forEach((B, bi) => chkBody(B, w + ' · Phần ' + (bi + 1), (i) => H.l('mixed', ti, bi, i)));
+      } else chkBody(T, w, (i) => H.l(T.skill, ti, i));
     });
+    function chkBody(T, w, go) {
+      if (T.qs) { if (!T.qs.length) add(go(), w, ['chưa có câu hỏi']); T.qs.forEach((q, qi) => add(go(qi), w + ' · Câu ' + (qi + 1), (q && q.kind && q.kind !== 'mc' ? pageErr(q) : qErr(q)).concat(T.skill === 'listening' && blankS(q.audio) ? ['chưa có lời đọc'] : []))); }
+      if (T.skill === 'writing' && blankS(T.prompt)) add(go(), w, ['chưa có đề bài']);
+      if (T.skill === 'speaking') (T.stages || []).forEach((s, i) => { if (blankS(s.q)) add(go(i), w + ' · Câu ' + (i + 1), ['chưa có câu hỏi']); });
+    }
     const mids = {};
     W.MOCKS.forEach((T, mi) => {
       const w = T.title || T.id;
@@ -527,27 +533,19 @@
     listening: () => ({ skill: 'listening', title: 'Đề nghe mới', mins: 10, level: 'B1', desc: '', qs: [{ audio: '', p: '', opts: ['', '', '', ''], a: 0, ex: '' }] }),
     writing: () => ({ skill: 'writing', title: 'Đề viết mới', mins: 20, level: 'B1', min: 120, desc: '', prompt: '', checks: ['Đủ các ý đề yêu cầu'], sample: '' }),
     core: () => ({ skill: 'core', exam: 'APTIS', title: 'Đề Core mới', mins: 15, level: 'B1', desc: '', qs: [{ p: '', opts: ['', '', ''], a: 0, ex: '' }] }),
-    speaking: () => ({ skill: 'speaking', title: 'Đề nói mới', mins: 12, level: 'B1', desc: '', stages: [{ part: 'Part 1 – Social interaction', q: '', prep: 0, lim: 45 }] })
+    speaking: () => ({ skill: 'speaking', title: 'Đề nói mới', mins: 12, level: 'B1', desc: '', stages: [{ part: 'Part 1 – Social interaction', q: '', prep: 0, lim: 45 }] }),
+    mixed: () => ({ skill: 'mixed', title: 'Đề tổng hợp mới', mins: 30, level: 'B1', desc: '', blocks: ['listening', 'reading', 'writing', 'speaking'].map(mixBlock) })
   };
-  function practiceMain() {
-    const r = R;
-    const cg = curGroup('p'), inG = (t) => courseOfT(t) === cg;
-    if (!r.sk) return head('Luyện tập · ' + cshort(cg), 'Đề luyện của khóa này theo từng kỹ năng. Chọn khóa khác ở cây bên trái; mỗi đề đổi được khóa ở mục Thuộc khóa.') + `<div class="st-cards">${skillsOf(cg).map(([k, n]) => `<a class="st-ccard" href="${H.l(k)}" data-pc="${esc(cg)}"><span class="st-pill">${n}</span><b>${W.PRACTICE.filter((t) => t.skill === k && inG(t)).length} đề</b><small>${W.PRACTICE.filter((t) => t.skill === k).length} đề ở mọi khóa</small></a>`).join('')}</div>`;
-    const list0 = W.PRACTICE.map((t, i) => [t, i]).filter(([t]) => t.skill === r.sk && inG(t));
-    const T = r.ti != null ? W.PRACTICE[r.ti] : null;
-    if (!T || T.skill !== r.sk) {
-      return head('Luyện tập · ' + cshort(cg) + ' · ' + SKN[r.sk], 'Bấm một đề để soạn. Thêm đề mới bằng nút +, đề mới thuộc khóa đang chọn.')
-        + card('Các đề ' + SKN[r.sk], `<div class="st-sess">${list0.map(([t, i]) => { const e = errAt(H.l(r.sk, i)); return `<a class="st-ses has" href="${H.l(r.sk, i)}"><b>${esc(t.level || '')}</b><span>${esc(t.title || t.id)}<small>${t.qs ? t.qs.length + ' câu' : t.stages ? t.stages.length + ' phần' : 'Bài viết'} · ${t.mins || 0} phút</small></span>${e ? `<i class="st-e">${e}</i>` : ''}</a>`; }).join('')}<button type="button" class="st-ses st-new" data-sa="addtest" data-sk="${r.sk}" data-cid="${esc(cg)}">${I.plus}<span>Thêm đề ${SKN[r.sk].toLowerCase()}</span></button></div>`);
-    }
-    const tp = ['PRACTICE', r.ti];
-    const meta = card('Thông tin đề', text(tp.concat('title'), 'Tên đề', { wide: true }) + text(tp.concat('level'), 'Trình độ', { cls: 'sm' }) + sel(tp.concat('course'), 'Thuộc khóa', courseOpts()) + num(tp.concat('mins'), 'Thời gian', { suf: 'phút' }) + text(tp.concat('id'), 'Mã đề', { mono: true, hint: 'Dùng để lưu kết quả học viên, hạn chế đổi.' }) + text(tp.concat('desc'), 'Mô tả ngắn', { wide: true, area: true, rows: 2 }), { at: 'st-meta', acts: `<div class="st-cacts"><button type="button" class="st-btn ghost sm" data-sa="duptest" data-i="${r.ti}">${I.copy} Nhân bản đề</button><button type="button" class="st-btn ghost sm danger" data-sa="deltest" data-i="${r.ti}">${I.trash} Xóa đề</button></div>` });
+  const mixBlock = (k) => { const t = PTPL[k](); ['mins', 'level', 'desc', 'exam'].forEach((x) => delete t[x]); return Object.assign(t, { title: '', note: '' }); };
+  /* Phần nội dung của một đề một kỹ năng (T ở đường dẫn tp); đề Tổng hợp dùng lại cho từng phần. go(i) = link tới câu i */
+  function testBody(T, tp, r, go) {
     let body = '';
     if (T.qs) {
       const qi = Math.min(r.qi || 0, Math.max(0, T.qs.length - 1)), qp = tp.concat('qs', qi);
       const isT = (q) => q && q.kind && q.kind !== 'mc';
-      const items = T.qs.map((q, i) => ({ n: i + 1, sub: isT(q) ? KN[q.kind] : 'Câu', title: q.p, err: (isT(q) ? pageErr(q) : qErr(q)).length + (T.skill === 'listening' && blankS(q.audio) ? 1 : 0), href: H.l(r.sk, r.ti, i) }));
+      const items = T.qs.map((q, i) => ({ n: i + 1, sub: isT(q) ? KN[q.kind] : 'Câu', title: q.p, err: (isT(q) ? pageErr(q) : qErr(q)).length + (T.skill === 'listening' && blankS(q.audio) ? 1 : 0), href: go(i) }));
       if (T.skill === 'reading') body += card('Bài đọc', text(tp.concat('passage', 'title'), 'Tiêu đề', { wide: true }) + list(tp.concat('passage', 'text'), 'Các đoạn', { area: true, add: 'Thêm đoạn' }) + grid(tp.concat('passage', 'vocab'), 'Từ vựng trong bài', [{ label: 'Từ' }, { label: 'Nghĩa' }], { add: 'Thêm từ' }));
-      body += `<section class="st-card"><div class="st-ch"><h3>Câu hỏi</h3></div>${strip(tp.concat('qs'), items, T.qs.length ? qi : null, { go: H.l(r.sk, r.ti, '{i}'), adds: [['pq', 'Câu hỏi']], one: 'câu', imp: T.skill === 'listening' ? 'pql' : 'pq', label: 'Các câu' })}</section>`;
+      body += `<section class="st-card"><div class="st-ch"><h3>Câu hỏi</h3></div>${strip(tp.concat('qs'), items, T.qs.length ? qi : null, { go: go('{i}'), adds: [['pq', 'Câu hỏi']], one: 'câu', imp: T.skill === 'listening' ? 'pql' : 'pq', label: 'Các câu' })}</section>`;
       const Q = T.qs[qi], qk = Q && Q.kind ? Q.kind : 'mc';
       const qsel = `<div class="st-kind"><label>Question template</label><select class="st-in" data-subkind="${PA(qp)}">${SUBK.map((x) => `<option value="${x}"${x === qk ? ' selected' : ''}>${esc(KN[x])} · ${esc(A.qt.code(x))}</option>`).join('')}</select><small class="st-hint">Đề thi thật chỉ có Trắc nghiệm. Dạng khác hợp với đề luyện ôn kiến thức.</small></div>`;
       if (T.qs.length) body += `<div class="st-pageh"><h2>Câu ${qi + 1}</h2></div>` + card('', qsel + (T.skill === 'listening' ? text(qp.concat('audio'), 'Lời đọc (đoạn nghe)', { wide: true, area: true }) + ttsBar(qp.concat('audio')) : '') + (isT(Q) ? qtFields(qp, Q, qk, true) : text(qp.concat('p'), 'Câu hỏi', { wide: true }) + choice(qp.concat('opts'), qp.concat('a')) + text(qp.concat('ex'), 'Giải thích', { wide: true, area: true, rows: 2 })) + (T.skill === 'reading' && T.passage ? paraSel(qp.concat('para'), T.passage.text, Q.p, Q.ex) : ''));
@@ -555,9 +553,32 @@
       body = card('Đề viết', text(tp.concat('prompt'), 'Đề bài', { wide: true, area: true, rows: 5 }) + num(tp.concat('min'), 'Số từ yêu cầu', { suf: 'từ' }) + list(tp.concat('checks'), 'Tiêu chí tự chấm', { add: 'Thêm tiêu chí' }) + text(tp.concat('sample'), 'Bài mẫu', { wide: true, area: true, rows: 8 }));
     } else if (T.stages) {
       const qi = Math.min(r.qi || 0, Math.max(0, T.stages.length - 1)), sp2 = tp.concat('stages', qi);
-      body = `<section class="st-card"><div class="st-ch"><h3>Các phần nói</h3></div>${strip(tp.concat('stages'), T.stages.map((s, i) => ({ n: i + 1, sub: (s.part || '').split('–')[0].trim() || 'Phần', title: s.q, err: blankS(s.q) ? 1 : 0, href: H.l(r.sk, r.ti, i) })), T.stages.length ? qi : null, { go: H.l(r.sk, r.ti, '{i}'), adds: [['stage', 'Phần nói']], one: 'phần' })}</section>`
+      body = `<section class="st-card"><div class="st-ch"><h3>Các phần nói</h3></div>${strip(tp.concat('stages'), T.stages.map((s, i) => ({ n: i + 1, sub: (s.part || '').split('–')[0].trim() || 'Phần', title: s.q, err: blankS(s.q) ? 1 : 0, href: go(i) })), T.stages.length ? qi : null, { go: go('{i}'), adds: [['stage', 'Phần nói']], one: 'phần' })}</section>`
         + (T.stages.length ? card('Phần ' + (qi + 1), text(sp2.concat('part'), 'Tên phần', { wide: true }) + text(sp2.concat('q'), 'Câu hỏi / tình huống', { wide: true, area: true, rows: 3 }) + num(sp2.concat('prep'), 'Chuẩn bị', { suf: 'giây' }) + num(sp2.concat('lim'), 'Thời gian nói', { suf: 'giây' })) : '');
     }
+    return body;
+  }
+  /* Đề Tổng hợp: dải các phần, mỗi phần chọn kỹ năng khi thêm, rồi soạn như đề một kỹ năng */
+  const mixAdds = () => skillsOf(curGroup('p')).filter(([k]) => k !== 'mixed').map(([k, n]) => ['mix:' + k, 'Phần ' + n]);
+  function mixBody(T, tp, r) {
+    const L = T.blocks || (T.blocks = []), bi = Math.min(r.bi || 0, Math.max(0, L.length - 1)), B = L[bi], bp = tp.concat('blocks', bi);
+    return `<section class="st-card"><div class="st-ch"><h3>Các phần của đề <small>· mỗi phần một dạng bài, học viên làm phần nào trước cũng được</small></h3></div>${strip(tp.concat('blocks'), L.map((b, i) => ({ n: i + 1, sub: SKN[b.skill] || 'Phần', title: b.title, err: errAt(H.l('mixed', r.ti, i)), href: H.l('mixed', r.ti, i) })), L.length ? bi : null, { go: H.l('mixed', r.ti, '{i}'), adds: mixAdds(), one: 'phần', label: 'Các phần' })}</section>`
+      + (B ? `<div class="st-pageh"><h2>Phần ${bi + 1} <small class="st-mute">· ${esc(SKN[B.skill] || '')}</small></h2></div>` + card('', text(bp.concat('title'), 'Dạng bài', { wide: true, hint: 'Ví dụ: Thông báo ngắn, Hội thoại, Viết đoạn email.' }) + text(bp.concat('note'), 'Gợi ý cách làm', { wide: true, hint: 'Một câu ngắn, hiện dưới tên phần.' })) + testBody(B, bp, r, (i) => H.l('mixed', r.ti, bi, i)) : '');
+  }
+  function practiceMain() {
+    const r = R;
+    const cg = curGroup('p'), inG = (t) => courseOfT(t) === cg;
+    if (!r.sk) return head('Luyện tập · ' + cshort(cg), 'Đề luyện của khóa này theo từng kỹ năng, và đề Tổng hợp trộn nhiều dạng bài. Chọn khóa khác ở cây bên trái; mỗi đề đổi được khóa ở mục Thuộc khóa.') + `<div class="st-cards">${skillsOf(cg).map(([k, n]) => `<a class="st-ccard" href="${H.l(k)}" data-pc="${esc(cg)}"><span class="st-pill">${n}</span><b>${W.PRACTICE.filter((t) => t.skill === k && inG(t)).length} đề</b><small>${W.PRACTICE.filter((t) => t.skill === k).length} đề ở mọi khóa</small></a>`).join('')}</div>`;
+    const list0 = W.PRACTICE.map((t, i) => [t, i]).filter(([t]) => t.skill === r.sk && inG(t));
+    const T = r.ti != null ? W.PRACTICE[r.ti] : null;
+    if (!T || T.skill !== r.sk) {
+      return head('Luyện tập · ' + cshort(cg) + ' · ' + SKN[r.sk], 'Bấm một đề để soạn. Thêm đề mới bằng nút +, đề mới thuộc khóa đang chọn.')
+        + card('Các đề ' + SKN[r.sk], `<div class="st-sess">${list0.map(([t, i]) => { const e = errAt(H.l(r.sk, i)); return `<a class="st-ses has" href="${H.l(r.sk, i)}"><b>${esc(t.level || '')}</b><span>${esc(t.title || t.id)}<small>${t.blocks ? t.blocks.length + ' phần' : t.qs ? t.qs.length + ' câu' : t.stages ? t.stages.length + ' phần' : 'Bài viết'} · ${t.mins || 0} phút</small></span>${e ? `<i class="st-e">${e}</i>` : ''}</a>`; }).join('')}<button type="button" class="st-ses st-new" data-sa="addtest" data-sk="${r.sk}" data-cid="${esc(cg)}">${I.plus}<span>Thêm đề ${SKN[r.sk].toLowerCase()}</span></button></div>`);
+    }
+    const tp = ['PRACTICE', r.ti];
+    const meta = card('Thông tin đề', text(tp.concat('title'), 'Tên đề', { wide: true }) + text(tp.concat('level'), 'Trình độ', { cls: 'sm' }) + sel(tp.concat('course'), 'Thuộc khóa', courseOpts()) + num(tp.concat('mins'), 'Thời gian', { suf: 'phút' }) + text(tp.concat('id'), 'Mã đề', { mono: true, hint: 'Dùng để lưu kết quả học viên, hạn chế đổi.' }) + text(tp.concat('desc'), 'Mô tả ngắn', { wide: true, area: true, rows: 2 }), { at: 'st-meta', acts: `<div class="st-cacts"><button type="button" class="st-btn ghost sm" data-sa="duptest" data-i="${r.ti}">${I.copy} Nhân bản đề</button><button type="button" class="st-btn ghost sm danger" data-sa="deltest" data-i="${r.ti}">${I.trash} Xóa đề</button></div>` });
+    if (T.skill === 'mixed') return head(T.title || 'Đề mới', 'Tổng hợp · ' + (T.blocks || []).length + ' phần', `<span class="st-pill">Tổng hợp</span>`) + meta + mixBody(T, tp, r);
+    const body = testBody(T, tp, r, (i) => H.l(r.sk, r.ti, i));
     return head(T.title || 'Đề mới', SKN[T.skill] + ' · ' + (T.qs ? T.qs.length + ' câu' : T.stages ? T.stages.length + ' phần' : 'bài viết'), `<span class="st-pill">${SKN[T.skill]}</span>`) + meta + body;
   }
 
@@ -677,10 +698,11 @@
     /* Phần của đề A2 (MOCKS[..].secs[..].parts) dùng mẫu A2PT, không lẫn với mẫu hoạt động cùng tên (match, fill, write...) */
     if (p && p[0] === 'MOCKS' && p[p.length - 1] === 'parts') { const t = A2PT.find((x) => x[0] === tpl); if (t) return t[2](); }
     if (TPL[tpl]) return TPL[tpl]();
+    if (/^mix:/.test(tpl)) return mixBlock(tpl.slice(4));
     const Q4 = () => ['', '', '', ''];
     switch (tpl) {
       case 'part': return { key: 'part', name: 'Phần mới', title: '', mins: 15, tips: [], pages: [TPL.mc()] };
-      case 'pq': { const T = gv(p.slice(0, 2)); return T && T.skill === 'listening' ? { audio: '', p: '', opts: Q4(), a: 0, ex: '' } : { p: '', opts: Q4(), a: 0, ex: '' }; }
+      case 'pq': { const T = gv(p.slice(0, -1)); return T && T.skill === 'listening' ? { audio: '', p: '', opts: Q4(), a: 0, ex: '' } : { p: '', opts: Q4(), a: 0, ex: '' }; }
       case 'stage': return { part: 'Part 1 – Social interaction', q: '', prep: 0, lim: 45 };
       case 'p1': return ['', '', Q4(), 0, ''];
       case 'tq': return ['', Q4(), 0, ''];
@@ -712,7 +734,7 @@
       if (co && r.si != null) { const row = syl(r.cid)[r.si], S0 = sesAt(r.cid, r.si).S0; c.push(['Buổi ' + (S0 ? S0.no : row ? row[0] : r.si + 1), H.k(r.cid, r.si)]); if (S0 && r.pi != null && S0.parts[r.pi]) { c.push(['Phần ' + (r.pi + 1), H.k(r.cid, r.si, r.pi)]); c.push(['Hoạt động ' + ((r.gi || 0) + 1), null]); } }
     } else if (r.area === 'luyen-tap') {
       c.push(['Luyện tập', H.l()]); if (r.sk) c.push([SKN[r.sk], H.l(r.sk)]);
-      const T = r.ti != null ? W.PRACTICE[r.ti] : null; if (T) c.push([T.title || T.id, H.l(r.sk, r.ti)]); if (T && r.qi != null) c.push(['Câu ' + (r.qi + 1), null]);
+      const T = r.ti != null ? W.PRACTICE[r.ti] : null; if (T) c.push([T.title || T.id, H.l(r.sk, r.ti)]); if (T && r.bi != null) c.push(['Phần ' + (r.bi + 1), H.l(r.sk, r.ti, r.bi)]); if (T && r.qi != null) c.push(['Câu ' + (r.qi + 1), null]);
     } else {
       c.push(['Thi thử', H.t()]); const T = r.mi != null ? W.MOCKS[r.mi] : null;
       if (T) { c.push([T.title || T.id, H.t(r.mi)]); if (r.sec != null) c.push([T.secs ? SKN[(T.secs[r.sec] || {}).k] || '' : (VSEC[r.sec] || [])[1], H.t(r.mi, r.sec)]); }
@@ -728,7 +750,7 @@
       sessionsOf(cid).forEach((S0, si) => { if (!S0) return; add(pre + 'Buổi ' + S0.no + ' · thông tin', H.k(cid, si), { title: S0.title, sub: S0.sub, focus: S0.focus, self: S0.self });
         (S0.parts || []).forEach((P, pi) => (P.pages || []).forEach((g, gi) => add(pre + 'Buổi ' + S0.no + ' · Phần ' + (pi + 1) + ' · Hoạt động ' + (gi + 1) + ' · ' + (KN[g.type === 'Đúng hay sai' ? 'tf' : g.kind] || g.kind), H.k(cid, si, pi, gi), g))); }); });
     Object.keys(W.SYLLABUS || {}).forEach((cid) => (W.SYLLABUS[cid] || []).forEach((row, i) => add(courseName(W.COURSES.find((c) => c.id === cid) || { id: cid }) + ' · Buổi ' + row[0], H.k(cid, i), row.slice(1, 3))));
-    W.PRACTICE.forEach((T, ti) => { add(T.title + ' · đề', H.l(T.skill, ti), { title: T.title, passage: T.passage, prompt: T.prompt, sample: T.sample });
+    W.PRACTICE.forEach((T, ti) => { (T.blocks || []).forEach((B, bi) => add(T.title + ' · Phần ' + (bi + 1), H.l('mixed', ti, bi), B)); add(T.title + ' · đề', H.l(T.skill, ti), { title: T.title, passage: T.passage, prompt: T.prompt, sample: T.sample });
       (T.qs || T.stages || []).forEach((q, qi) => add(T.title + ' · Câu ' + (qi + 1), H.l(T.skill, ti, qi), q)); });
     W.MOCKS.forEach((T, mi) => { const nm = 'Đề ' + (T.no || mi + 1);
       if (T.secs) T.secs.forEach((S0, si) => S0.parts.forEach((P, pi) => add(nm + ' · ' + (SKN[S0.k] || S0.k) + ' · ' + (P.title || 'Phần ' + (pi + 1)), H.t(mi, si, pi), P)));
@@ -773,7 +795,7 @@
         skillsOf(g).forEach(([k, n]) => {
           const inr = r.sk === k, open = inr && !fold.has(H.l(k)), L = all.filter(([t]) => t.skill === k);
           h += li(H.l(k), n, { lv: 1, tw: open, fk: inr ? H.l(k) : '', on: inr && r.ti == null, n: L.length, pc: g });
-          if (open) { L.forEach(([t, i]) => { h += li(H.l(k, i), t.title || t.id, { lv: 2, on: r.ti === i, e: errAt(H.l(k, i)), n: t.qs ? t.qs.length : '' }); }); h += `<button type="button" class="st-tn st-tadd" style="--lv:2" data-sa="addtest" data-sk="${k}" data-cid="${esc(g)}"><i class="st-tw">${I.plus}</i><span>Thêm đề</span></button>`; }
+          if (open) { L.forEach(([t, i]) => { h += li(H.l(k, i), t.title || t.id, { lv: 2, on: r.ti === i, e: errAt(H.l(k, i)), n: t.blocks ? t.blocks.length : t.qs ? t.qs.length : '' }); }); h += `<button type="button" class="st-tn st-tadd" style="--lv:2" data-sa="addtest" data-sk="${k}" data-cid="${esc(g)}"><i class="st-tw">${I.plus}</i><span>Thêm đề</span></button>`; }
         });
       });
     } else {

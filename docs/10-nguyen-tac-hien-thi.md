@@ -400,3 +400,11 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Chữ gợi ý, mẹo dành cho học viên: từ 15px, màu `--ink` hoặc `--ink2`, không dùng `--mute`, không viết hoa cả dòng. Bóng đèn `icon.bulb` màu `--amb`.
 - Dòng gợi ý dẫn tới một việc nên làm (`.wk-hint`: Nên luyện thêm) có nền nhạt `--ambT`, không viền. Ghi chú đi kèm trong thẻ (`.pl-miss`, `.tm-tips`, `.nt-tips`, `.qx-tip`) chỉ đổi cỡ, màu chữ, không thêm nền để mỗi vùng còn một điểm nhấn.
 - Nút dấu hỏi xem cách làm (`.hint-q`) 32px, nền màu nhấn nhạt. CSS: khối "Gợi ý, mẹo dễ thấy hơn" cuối `app.css`.
+
+## 37. Mục lọc không nằm khuất ngoài màn; đề luyện khác đề thi thử (22/12/2026, anh: "đề luyện khác đề thi thử nhé em")
+- Hàng lọc có trên 5 mục thì trên điện thoại xuống dòng cho thấy hết, không để mục cuối trượt khuất bên phải.
+- Đề luyện: không bấm giờ (hoặc tự chọn), xem đáp án ngay, làm lại thoải mái, không lấy câu của đề thi thử. Chỗ nào dễ nhầm thì nói rõ ngay trên thẻ ("không bấm giờ") và chỉ đường sang Thi thử.
+- Thời lượng chỉ để ước lượng thì ghi "khoảng 35 phút"; "35 phút" trơn là giới hạn giờ.
+- Màn nhiều bước bên trong một trang: nút Quay lại của trình duyệt về bước trước, tải lại trang ở nguyên bước đang làm (`history.state`, `views/mix.js`).
+- Phần Viết, Nói để trống không được gắn nhãn như đã làm; bài mẫu xem lại được sau khi xong mà không phải làm lại.
+- Màn viết trên điện thoại một cột (`.ex-write`), không ép hai cột.

@@ -3,8 +3,8 @@
    (khoa-hoc › buoi › phan, luyen-tap › ky-nang › de, module › ten-module › bai, dang-ky-thi › ho-so).
    Thêm màn hình mới: thêm hàm tạo link vào A.url, thêm dòng vào ROUTES ở app.js, nếu thay link cũ thì thêm vào LEGACY bên dưới. */
 (function (A) {
-  const SK = { core: 'core', reading: 'doc', listening: 'nghe', writing: 'viet', speaking: 'noi' };
-  const SKR = { core: 'core', doc: 'reading', nghe: 'listening', viet: 'writing', noi: 'speaking' };
+  const SK = { core: 'core', reading: 'doc', listening: 'nghe', writing: 'viet', speaking: 'noi', mixed: 'tong-hop' };
+  const SKR = { core: 'core', doc: 'reading', nghe: 'listening', viet: 'writing', noi: 'speaking', 'tong-hop': 'mixed' };
   const QT = { main: 'y-chinh', detail: 'chi-tiet', vocab: 'tu-trong-ngu-canh', infer: 'suy-luan', purpose: 'muc-dich-quan-diem', ann: 'thong-bao-ngan', conv: 'hoi-thoai', talk: 'bai-noi-dai' };
   const QTR = {}; Object.keys(QT).forEach((k) => { QTR[QT[k]] = k; });
   const WR = { copy: 'luyen-go', dict: 'nghe-chep' };

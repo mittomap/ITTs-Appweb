@@ -183,6 +183,7 @@ App học viên (hash route, tiếng Việt không dấu; tạo link bằng `A.u
 | `#/khoa-hoc/<khóa>/buoi-<n>[/phan-<m>]`, `/tu-danh-gia` | Học buổi, phần, Tự đánh giá |
 | `#/khoa-hoc/<khóa>/so-cau-sai` | Sổ câu sai cả khóa |
 | `#/luyen-tap`, `#/luyen-tap/<doc|nghe|viet|noi>/de-<n>[/khong-bam-gio]` | Luyện tập, một đề |
+| `#/luyen-tap/tong-hop/<mã đề>` | Đề luyện Tổng hợp; đang ở phần nào nằm trong `history.state` (`{ mx, i }`), không nằm trong địa chỉ |
 | `#/luyen-tap/luyen-nhanh`, `#/luyen-tap/dang-cau/<dạng>` | Luyện nhanh, luyện theo dạng |
 | `#/thi-thu`, `#/thi-thu/de-<n>` | Thi thử |
 | `#/module`, `#/module/<tu-vung|luyen-go|nghe-chep|nhin-tranh|shadowing|cau-mau>[/...]` | Module |
@@ -209,6 +210,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `streakShield` | Số khiên giữ chuỗi |
 | `lessons` | Theo mã buổi: đáp án, phần, tim, combo, `done` (`notes` cũ của Hỏi giáo viên tự chuyển sang câu hỏi Mentor rồi xóa) |
 | `tests` | 50 kết quả luyện tập / thi thử gần nhất |
+| `mix` | Bài làm đề Tổng hợp: `{ <mã đề>: { p: { <phần>: { picks, chk, text, stage, done, said } }, fin } }`. Kết quả cả đề ghi một dòng vào `tests` (`skill: 'mixed'`) khi mọi phần xong; làm lại một phần thì ghi thêm dòng mới |
 | `pwrong`, `mwrong` | Sổ câu sai Luyện tập, Thi thử |
 | `qstat`, `qseen`, `daily`, `pvocab` | Ngân hàng câu, Luyện nhanh |
 | `plan` | Lộ trình đến ngày thi |
