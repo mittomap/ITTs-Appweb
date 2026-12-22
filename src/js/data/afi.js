@@ -39,7 +39,7 @@
       errTok: 'Mã trưởng nhóm chưa đúng, hoặc đã được đổi mã mới.', errLocked: 'Quyền cấp suất của bạn đang tạm khóa. Bạn liên hệ trung tâm nhé.', errEnded: 'Quyền cấp suất của bạn đã hết hạn. Bạn liên hệ trung tâm để gia hạn nhé.',
       giveTitle: 'Lấy mã', giveNum: 'Số mã cần lấy', giveMemo: 'Ghi chú (không bắt buộc)', giveMemoNote: 'Chỉ bạn và trung tâm thấy', giveBtn: 'Lấy mã',
       vcTitle: 'Voucher khóa học', vcFrom: '{clb} gửi bạn khóa học', vcPick: 'Chọn 1 trong các khóa', vcFree: 'Đã gồm học phí {thang} tháng', vcOff: 'Giảm {giam}% · học {thang} tháng', vcCode: 'Mã kích hoạt',
-      vcSteps: '1. Bấm link trong tin nhắn hoặc quét QR\n2. Tạo tài khoản với mã này\n3. Vào học ngay', vcStepsPay: '1. Bấm link trong tin nhắn hoặc quét QR\n2. Tạo tài khoản với mã này\n3. Thanh toán phần còn lại',
+      vcSteps: '1. Bấm link trong tin nhắn hoặc quét QR\n2. Tạo tài khoản, nhập mã\n3. Vào học ngay', vcStepsPay: '1. Bấm link trong tin nhắn hoặc quét QR\n2. Tạo tài khoản, nhập mã\n3. Thanh toán phần còn lại',
       vcHan: 'Dùng trước {han}', vcFoot: 'App luyện thi The Tutors · mỗi mã dùng cho một người', vcHelp: '{web} · hỗ trợ {sdt}',
       vcShare: 'Chia sẻ voucher', vcSave: 'Tải ảnh', vcTip: 'Kéo ảnh hoặc tải về rồi gửi qua Zalo, Messenger. Gửi kèm lời nhắn để người nhận bấm thẳng vào link.', vcTipTouch: 'Bấm chia sẻ là lời nhắn được chép sẵn, dán kèm ảnh. Không tải được thì nhấn giữ ảnh để lưu.', vcTipHold: 'Không tải được thì nhấn giữ ảnh để lưu, rồi gửi kèm lời nhắn qua Zalo, Messenger.',
       vidTitle: 'Video review của câu lạc bộ', vidSub: 'Quay màn hình lúc học trên app, kể ngắn cảm nhận thật của bạn, đăng lên story hoặc mạng xã hội rồi dán link vào đây. Bạn che số điện thoại và mã chưa dùng nhé.',
