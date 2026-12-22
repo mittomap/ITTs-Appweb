@@ -4401,7 +4401,6 @@ html:has(.g-top) .shell:has(.co-grid){background:var(--gxP)}
 /* Thanh toán của khách: nút đi tiếp đặc như nút chính các trang khách, thanh dính nền đặc */
 html:has(.g-top) .co-bar .btn.b-r{background:var(--ac);color:#fff;border:0;box-shadow:0 4px 0 var(--acD);white-space:nowrap}
 @media (max-width:600px){html:has(.g-top) .co-bar .btn{min-width:0}}
-<<<<<<< HEAD
 /* Bài lấy từ OLMS: chữ đỏ chỗ sai, chữ xanh chỗ đúng trong bài giảng; phiên âm trên thẻ từ; từ được hỏi gạch chân sẵn trong bài đọc */
 .r-sai{color:var(--redI)}.r-dung{color:var(--grnI);font-weight:600}
 .fc .fc-ipa{font-size:13px;color:var(--ink2);line-height:1.35}
@@ -4417,7 +4416,6 @@ html:has(.g-top) .co-bar .btn.b-r{background:var(--ac);color:#fff;border:0;box-s
 .fc.fc-img::after{content:none}
 .fc.fc-img .fc-pic img{height:clamp(110px,15vw,150px);object-fit:contain}
 .fc i b,.fc.fc-art i b{font-size:inherit;color:inherit;font-weight:700}
-=======
 
 
 /* ===== Khối mở đầu lớn (A.hz, 22/12/2026): câu to, một nút đặc, bé đứng ở mép dưới. Không viền; nền theo màu bé ===== */
@@ -4564,4 +4562,3 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .er-3{list-style:none;margin:0;padding:0;grid-template-columns:repeat(3,minmax(0,1fr))}.er-3 .hz-n{flex-direction:row;align-items:center;gap:14px}
 .er-no{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acT);color:var(--acI);font-weight:800;font-size:18px}
 @media (max-width:640px){.er-3{grid-template-columns:minmax(0,1fr)}.hz-sk{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
->>>>>>> origin/main
