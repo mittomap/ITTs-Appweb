@@ -45,7 +45,7 @@
     [/^#\/luyen-tap\/luyen-nhanh$/, () => A.views.drill('daily')],
     [/^#\/luyen-tap\/dang-cau\/([\w-]+)$/, (m) => A.views.drill(ID.drill(m[1]))],
     [/^#\/luyen-tap\/bai-mentor\/([^/]+)$/, (m) => A.views.drill('', decodeURIComponent(m[1]))],
-    [/^#\/luyen-tap\/(core|doc|nghe|viet|noi|tong-hop)\/([^/]+)(\/khong-bam-gio)?$/, (m) => A.views.exam(ID.exam(m[1], m[2]), m[3] ? 'luyen' : undefined)],
+    [/^#\/luyen-tap\/(core|doc|nghe|viet|noi|tong-hop)\/([^/]+)(\/khong-bam-gio|\/ket-qua)?$/, (m) => A.views.exam(ID.exam(m[1], m[2]), m[3] === '/ket-qua' ? 'xem' : m[3] ? 'luyen' : undefined)],
     [/^#\/thi-thu$/, () => A.views.mocks()],
     [/^#\/thi-thu\/([^/]+)$/, (m) => A.views.mock(ID.mock(m[1]))],
     [/^#\/module$/, () => A.views.more()],

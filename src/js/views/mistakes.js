@@ -20,7 +20,8 @@
       else if (q.kind === 'order') u = G.sel.map((i) => q.bank[i]).join(' ');
       else if (q.kind === 'type') u = G.typed;
       else if (q.kind === 'match') u = 'Nối sai ' + G.miss + ' lần';
-      W[k] = { u, st: 'open', t: Date.now(), n: ((e && e.n) || 0) + 1, ...(right ? { some: 1 } : {}) };
+      const x = q.kind === 'passage' && G.x && G.x.sub ? { x: JSON.parse(JSON.stringify(G.x.sub)) } : {}; /* bài nhiều câu: giữ lựa chọn từng câu để sổ hiện đúng câu nào sai */
+      W[k] = { u, ...x, st: 'open', t: Date.now(), n: ((e && e.n) || 0) + 1, ...(right ? { some: 1 } : {}) };
     }
   };
 
@@ -32,7 +33,7 @@
       const k = pi + ':' + gi, e = W[k], r = ((P[pi] || {}).res || {})[gi];
       let st = e ? e.st : r === false ? 'open' : null;
       if (st === 'open' && r === true && !(e && e.some)) st = 'fixed';
-      if (st) out.push({ S, pi, gi, q, p, k, st, u: e ? e.u : null, n: e ? e.n : 1 });
+      if (st) out.push({ S, pi, gi, q, p, k, st, x: e ? e.x : null, u: e ? e.u : null, n: e ? e.n : 1 });
     }));
     return out;
   };
@@ -44,13 +45,24 @@
   const answerText = (q) => (A.qt && A.qt.owns(q.kind) ? A.qt.answerText(q) : q.kind === 'match' ? q.pairs.map((x) => x[0] + ' – ' + x[1]).join(' · ') : q.opts ? q.opts[q.a] : q.a || '');
   const prompt = (q) => (q.kind === 'theory' || q.kind === 'dialogue' ? q.p || q.instr : q.p || q.instr || '');
 
+  /* Bài nhiều câu (đọc, nghe một đoạn): hiện từng câu sai với đề, câu đã chọn, đáp án, giải thích như Sổ câu sai của Luyện tập.
+     Bản ghi cũ chưa có lựa chọn từng câu thì lấy số câu trong chữ "Sai câu 1, 3" */
+  const gap = (s) => esc(String(s || '').replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, ''));
+  const subs = (it) => {
+    const Q = it.q.qs || [], X = it.x && it.x.length === Q.length ? it.x : null, old = String(it.u || '').match(/\d+/g) || [];
+    const bad = Q.map((q, i) => i).filter((i) => (X ? !A.qt.grade(Q[i], X[i]) : !old.length || old.includes(String(i + 1))));
+    return bad.map((i) => { const q = Q[i], done = X && A.qt.done(q, X[i]), u = X ? (done ? A.qt.userText(q, X[i]) : '') : null;
+      return `<div class="ws-sub"><div class="ws-q">${i + 1}. ${esc(prompt(q))}</div>${q.s ? `<div class="ws-s">${gap(q.s)}</div>` : ''}<div class="ws-ans">${u != null ? `<span class="ws-u">${icon.x(14)} ${u ? `Bạn chọn: <s>${esc(u)}</s>` : 'Bạn bỏ trống'}</span>` : ''}<span class="ws-a">${icon.check(14)} Đáp án: <b>${esc(answerText(q))}</b></span></div>${q.ex ? `<p class="ws-ex">${esc(q.ex)}</p>` : ''}</div>`; }).join('');
+  };
+  const srcText = (q) => { const T = q.passage && q.passage.text ? q.passage.text : q.text; const L = Array.isArray(T) ? T : T ? [T] : []; return L.length ? `<details class="ws-ctx"><summary>${icon.book ? icon.book(14) : ''} Xem đoạn văn</summary><div class="ws-ctx-b">${L.map((p) => `<p>${esc(typeof p === 'string' ? p : p.t || '')}</p>`).join('')}</div></details>` : ''; };
+
   /* Một câu trong sổ: câu đầu mở sẵn, các câu sau thu gọn (bấm để mở) */
   A.mistakes.card = (it, open, where) => {
     const { S, pi, gi, q, p, st } = it, id = S.id + ':' + pi + ':' + gi;
     const meta = `${where === 'all' ? 'Buổi ' + S.no + ' · ' : ''}Phần ${pi + 1} · ${esc(p.name)} · Hoạt động ${gi + 1}`;
     const badge = st === 'open' ? (it.n > 1 ? `<span class="ws-n">Sai ${it.n} lần</span>` : '') : `<span class="ws-done">${icon.check(13)} ${st === 'got' ? 'Đã hiểu' : 'Đã làm lại đúng'}</span>`;
     const body = `<div class="ws-q">${esc(prompt(q))}</div>${q.ctx ? `<div class="ws-s">${esc(q.ctx)}</div>` : ''}${q.s ? `<div class="ws-s">${esc(String(q.s).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, ''))}</div>` : ''}
-      <div class="ws-ans">${it.u != null && it.u !== '' ? `<span class="ws-u">${icon.x(14)} ${q.kind === 'passage' ? esc(it.u) : `Bạn chọn: <s>${esc(it.u)}</s>`}</span>` : ''}<span class="ws-a">${icon.check(14)} Đáp án: <b>${esc(answerText(q))}</b></span></div>
+      ${q.kind === 'passage' && (q.qs || []).length && subs(it) ? srcText(q) + subs(it) : `<div class="ws-ans">${it.u != null && it.u !== '' ? `<span class="ws-u">${icon.x(14)} Bạn chọn: <s>${esc(it.u)}</s></span>` : ''}<span class="ws-a">${icon.check(14)} Đáp án: <b>${esc(answerText(q))}</b></span></div>`}
       ${q.ex ? `<p class="ws-ex">${esc(q.ex)}</p>` : ''}
       <div class="ws-acts"><button class="btn btn-sm b-o" data-mk="redo:${id}" data-tour-at="ws-redo">${icon.redo(15)} Làm lại câu này</button>${st === 'open' ? `<button class="btn btn-sm b-o" data-mk="got:${id}">${icon.check(15)} Đã hiểu</button>` : `<button class="btn btn-sm b-o" data-mk="reopen:${id}">Đưa lại vào danh sách</button>`}${A.askBtn(`data-mk="ask:${id}"`)}</div>`;
     return `<details class="ws-card${st === 'open' ? '' : ' done'}"${open ? ' open' : ''}><summary><span class="ws-meta">${meta}</span>${badge}<span class="ws-sq">${esc(q.s || (q.kind === 'theory' && q.title ? q.title + ' · ' + prompt(q) : prompt(q)))}</span></summary>${body}</details>`;

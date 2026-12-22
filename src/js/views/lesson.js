@@ -46,6 +46,21 @@
     }
     const PS = (pi) => (L.parts[pi] = L.parts[pi] || { qi: 0, res: {}, hearts: A.rule('hearts'), streak: 0, best: 0, xp: 0, done: false });
     let G, ansKey = null, timer = null, rec = null;
+    /* Đang làm dở một hoạt động (đã chọn vài câu, chưa bấm Kiểm tra) mà thoát hay tải lại trang: lựa chọn giữ ở L.dr['phần:câu'], vào lại thấy nguyên.
+       Kiểm tra xong thì bỏ. Video (L.tv) và bài viết (L.writing) có chỗ giữ riêng */
+    const DRK = ['picked', 'sel', 'typed', 'matched', 'miss', 'flipped'];
+    const drClear = (pre) => { const D = L.dr || {}; Object.keys(D).forEach((k) => { if (k === pre || (pre.slice(-1) === ':' && k.indexOf(pre) === 0)) delete D[k]; }); };
+    function drSave() {
+      if (L.part >= NP || !page()) return; const k = tvKey(), q = page(); if (G.checked) return drClear(k);
+      if (q.kind === 'tvideo' || q.kind === 'write' || q.kind === 'mw' || q.kind === 'speak') return;
+      const d = {}, z = fresh(); DRK.forEach((x) => { if (JSON.stringify(G[x]) !== JSON.stringify(z[x])) d[x] = G[x]; }); if (G.x) d.x = Object.assign({}, G.x, { rec: false, err: '' });
+      if (Object.keys(d).length) { (L.dr = L.dr || {})[k] = JSON.parse(JSON.stringify(d)); } else drClear(k);
+      clearTimeout(A._lsDraftT); A._lsDraftT = setTimeout(() => store.save(), 300);
+    }
+    function drLoad() {
+      const g = fresh(), q = L.part < NP && page(), d = q && (L.dr || {})[tvKey()]; if (!d) return g;
+      try { const c = JSON.parse(JSON.stringify(d)); /* nội dung câu đã sửa trong admin (đổi số câu con) thì bỏ phần dở cũ */ if (c.x && c.x.sub && c.x.sub.length !== (q.qs || []).length) { drClear(tvKey()); return g; } return Object.assign(g, c); } catch (e) { return g; }
+    }
     const fresh = () => ({ picked: null, sel: [], typed: '', l: null, r: null, matched: [], miss: 0, flash: null, flipped: [], checked: false, gain: 0, pop: false, playing: false, showScript: false, spoke: false, time: null, running: false, audioURL: null, checks: {}, text: '' });
     G = fresh();
     const part = () => S.parts[L.part];
@@ -371,7 +386,7 @@
     function finish(right, gain, some) {
       const ps = PS(L.part), q = page();
       const soft = ['cards', 'speak', 'write'].includes(q.kind) || (QT(q.kind) && A.qt.soft(q, QX())) || readOnly(q);
-      ps.res[ps.qi] = right; G.checked = true; G.res = right;
+      ps.res[ps.qi] = right; G.checked = true; G.res = right; drClear(tvKey());
       if (A.mistakes && !soft) A.mistakes.record(sid, L.part, ps.qi, q, right, G, some);
       if (!soft) { ps.streak = right ? ps.streak + 1 : 0; ps.best = Math.max(ps.best, ps.streak); }
       G.gain = right ? (gain != null ? gain : A.xpRule('right') + (ps.streak >= 3 ? A.xpRule('combo') : 0)) : 0;
@@ -413,7 +428,7 @@
     function go(i) {
       stopAll(); if (A.pace) A.pace.leave();
       const ps = PS(L.part), T = part().pages.length;
-      ps.qi = Math.max(0, Math.min(T, i)); G = fresh();
+      ps.qi = Math.max(0, Math.min(T, i)); G = drLoad();
       if (ps.qi >= T) { ps.done = true; }
       const q = page();
       if (q && q.kind === 'write') { const w = (L.writing || {})[L.part + ':' + ps.qi]; G.text = typeof w === 'string' ? w : ''; }
@@ -421,7 +436,7 @@
     }
     function goPart(pi) {
       stopAll(); if (A.pace) A.pace.leave(); L.part = Math.max(0, Math.min(NP, pi)); G = fresh(); ansKey = null;
-      if (L.part < NP) { const ps = PS(L.part); if (ps.qi >= part().pages.length && !ps.done) ps.qi = 0; }
+      if (L.part < NP) { const ps = PS(L.part); if (ps.qi >= part().pages.length && !ps.done) ps.qi = 0; G = drLoad(); }
       L.last = Date.now(); store.get().lastLesson = sid; store.save();
       const m = document.querySelector('.l-main'); if (m && m.getBoundingClientRect().top < 0) m.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
@@ -464,7 +479,7 @@
     }
     function view() {
       const main = L.part === NP ? selfPage() : quiz() + (part() ? helpers() : '');
-      return `<div class="lesson">${topbar()}<div class="l-body">${nav()}<main class="l-main" id="main"><div class="in">${squares()}${A.auth && A.auth.guest ? '' : A.buddyChips()}${main}</div></main></div></div>`;
+      return `<div class="lesson">${topbar()}<div class="l-body">${nav()}<main class="l-main" id="main"><div class="in">${squares()}${main}</div></main></div></div>`;
     }
 
     return {
@@ -474,8 +489,8 @@
       edit: () => (L.part < NP && PS(L.part).qi >= S.parts[L.part].pages.length ? '#/danh-hieu' : L.part < NP && PS(L.part).hearts <= 0 ? '#/quy-tac-hoc' : '#/soan/khoa-hoc/' + CID + '/' + A.studioSi(CID, S) + (L.part < NP ? '/' + L.part + '/' + PS(L.part).qi : '')),
       full: true,
       path: () => A.url.lesson(sid, L.part),
-      mount(el) { root = el; while (L.part > 0 && !unlocked(L.part)) L.part--; store.get().lastLesson = sid; store.save(); draw(); },
-      unmount() { stopAll(); if (A.pace) A.pace.pause(); },
+      mount(el) { root = el; while (L.part > 0 && !unlocked(L.part)) L.part--; store.get().lastLesson = sid; if (!G.checked) G = drLoad(); store.save(); draw(); },
+      unmount() { drSave(); stopAll(); if (A.pace) A.pace.pause(); },
       onClick(b) {
         const d = b.dataset;
         if (d.sqmv) return A.sqFit(root, +d.sqmv);
@@ -535,7 +550,7 @@
             const W = (L.wrong = L.wrong || {}); Object.keys(ps.res).forEach((gi) => { const k = L.part + ':' + gi, q = part().pages[gi]; if (ps.res[gi] === false && !W[k] && q && !['cards', 'speak', 'write'].includes(q.kind)) W[k] = { u: '', st: 'open', t: Date.now(), n: 1 }; });
             if (!hadTop && n) { ps.top = Object.assign({}, ps.res); ps.topDone = !!ps.done; ps.topQi = ps.qi; ps.topXp = ps.xp || 0; ps.topBest = ps.best || 0; ps.rsV = 2; }
             ps.xpOld = (ps.xpOld || 0) + (ps.xp || 0);
-            Object.assign(ps, { qi: 0, res: {}, hearts: A.rule('hearts'), streak: 0, best: 0, xp: 0, done: false, redo: null, again: 1 }); G = fresh(); store.save();
+            Object.assign(ps, { qi: 0, res: {}, hearts: A.rule('hearts'), streak: 0, best: 0, xp: 0, done: false, redo: null, again: 1 }); drClear(L.part + ':'); G = fresh(); store.save();
             if (ps.top && !asked) A.toast(U.rsToast || 'Kết quả cũ vẫn được giữ. Làm xong, bạn chọn dùng kết quả mới hay giữ kết quả cũ.');
           };
           if ((n || hadTop) && ps.hearts > 0) {
@@ -581,12 +596,12 @@
           return;
         }
         else return;
-        draw(); if (d.qa && page() === q) A.qt.refocus(root, d);
+        drSave(); draw(); if (d.qa && page() === q) A.qt.refocus(root, d);
       },
       onInput(e) {
         const t = e.target;
-        if (t.dataset && t.dataset.qin != null) { if (!G.checked && page() && QT(page().kind)) { A.qt.input(page(), QX(), t); if (page().kind === 'mw') { L.writing = L.writing || {}; L.writing[tvKey()] = QX().vals.slice(); clearTimeout(A._wDraftT); A._wDraftT = setTimeout(() => store.save(), 400); } updateCheck(); } return; }
-        if (t.id === 'ans') { G.typed = t.value; updateCheck(); }
+        if (t.dataset && t.dataset.qin != null) { if (!G.checked && page() && QT(page().kind)) { A.qt.input(page(), QX(), t); if (page().kind === 'mw') { L.writing = L.writing || {}; L.writing[tvKey()] = QX().vals.slice(); clearTimeout(A._wDraftT); A._wDraftT = setTimeout(() => store.save(), 400); } drSave(); updateCheck(); } return; }
+        if (t.id === 'ans') { G.typed = t.value; drSave(); updateCheck(); }
         if (t.id === 'essay') {
           G.text = t.value; const n = A.words(G.text), q = page(), wc = document.getElementById('wc');
           /* Tự lưu nháp bài viết: rời trang hay tải lại vẫn còn */

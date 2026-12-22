@@ -56,11 +56,18 @@
     if (!A.guestCan('p', id) && !A.testDone('p', id)) return A.testWall('Luyện tập', 'p', id); /* chưa có khóa còn hạn của kỳ thi: chỉ bộ đề thử; đề đã nộp vẫn mở để xem lại */
     const T = A.PRACTICE.find((x) => x.id === id);
     if (!T) return A.views.notFound();
+    if (mode === 'xem') { const R = A.lastResult(id); if (!R) return A.views.exam(id, 'luyen'); return A.examRun(T, !!R.pm, null, R); }
     return T.skill === 'mixed' ? A.views.mix(T) : A.examRun(T, mode === 'luyen');
   };
 
+  /* Bài luyện đã nộp gần nhất của từng đề (store.last), để học viên xem lại đáp án, giải thích: link A.url.result(id) trên thẻ đề và ở Lịch sử (Tiến độ).
+     Giữ 40 đề mới nhất. Đề sửa trong admin làm đổi số câu, hay phần Nói (không lưu câu trả lời) thì không có gì để xem: trả null */
+  const lastMap = () => { const s = store.get(); return s.last && typeof s.last === 'object' ? s.last : (s.last = {}); };
+  A.lastResult = (id) => { const R = (store.get().last || {})[id], T = R && A.PRACTICE.find((x) => x.id === id); return T && T.skill !== 'mixed' && T.skill !== 'speaking' && (R.n || 0) === (T.qs || []).length ? R : null; };
+  const saveLast = (T, o) => { const M = lastMap(); M[T.id] = JSON.parse(JSON.stringify(Object.assign({ at: Date.now(), n: (T.qs || []).length }, o))); Object.keys(M).sort((a, b) => M[b].at - M[a].at).slice(40).forEach((k) => delete M[k]); };
+
   /* Màn làm một đề một kỹ năng. host (views/mix.js): đang làm một phần của đề Tổng hợp, màn này không tự vẽ thanh trên, không tự lưu kết quả đề mà báo lại cho host */
-  A.examRun = (T, pm, host) => {
+  A.examRun = (T, pm, host, last) => { /* last: xem lại bài đã nộp (A.lastResult) */
     const id = T.id; let evOn = null;
     const m = A.skMeta(T.skill), EX = A.examOf(T), v35 = A.isV35(T);
     let left = T.mins * 60, clk = null, run = null, tick = null, done = false, picks = {}, chk = {}, text = '', checks = {}, playing = null, stage = 0, sp = null, root, tmr = A.tm.blank(), fl = {}, only = 'all', said = false;
@@ -70,6 +77,7 @@
     const DK = 'itts-exam-' + id + (pm ? '-l' : '');
     const saveDraft = () => { if (host) return host.save({ picks, chk, text, checks, fl, stage, done, said }); if (done) return; try { sessionStorage.setItem(DK, JSON.stringify({ left, clk, picks, chk, text, checks, tmr, fl })); } catch (e) { /* bỏ qua */ } };
     if (host) { const D = host.load(); if (D) { picks = D.picks || {}; chk = D.chk || {}; text = D.text || ''; checks = D.checks || {}; fl = D.fl || {}; stage = D.stage || 0; done = !!D.done; said = !!D.said; } }
+    else if (last) { done = true; left = last.left; clk = last.clk || null; picks = last.picks || {}; text = last.text || ''; checks = last.checks || {}; tmr = last.tmr || tmr; }
     else try { const D = JSON.parse(sessionStorage.getItem(DK) || 'null'); if (D) { left = D.left; clk = D.clk || null; picks = D.picks || {}; chk = D.chk || {}; text = D.text || ''; checks = D.checks || {}; tmr = D.tmr || tmr; fl = D.fl || {}; } } catch (e) { /* bỏ qua */ }
 
     /* Đường dẫn dữ liệu của đề (đề Tổng hợp: thêm phần) cho nút Phản ánh, trang quản trị */
@@ -149,7 +157,7 @@
         <div class="q-foot"><button class="btn b-o" data-act="sprev" ${stage === 0 ? 'disabled' : ''}>‹ Câu trước</button><span class="mid">${stage + 1}/${T.stages.length}</span><button class="btn b-r" data-act="snext">${stage === T.stages.length - 1 ? 'Hoàn thành' : 'Tiếp →'}</button></div></div></div>`;
     }
     /* Bài có bộ đếm: chờ học viên bấm Bắt đầu rồi mới hiện đề và chạy giờ */
-    let started = T.skill === 'speaking' || pm || !!clk;
+    let started = T.skill === 'speaking' || pm || !!clk || !!last;
     const intro = () => A.clk.intro({ title: T.title, cancel: '#/luyen-tap', tag: `<span class="tag ${m.tag}">${m.name}</span>`,
       sub: `${T.qs ? T.qs.length + ' câu' : 'Viết tối thiểu ' + T.min + ' từ'} · ${T.mins} phút`,
       rules: ['Đồng hồ chỉ chạy khi bạn bấm Bắt đầu. Hết giờ, bài sẽ tự nộp.', 'Thoát ra hoặc tải lại trang vẫn giữ bài trong phiên này, nhưng đồng hồ vẫn chạy.', 'Bấm Hủy để quay lại, bài này không được tính.'] });
@@ -169,11 +177,12 @@
       stop(); done = true; if (host) saveDraft(); else sessionStorage.removeItem(DK);
       if (T.qs) { const right = T.qs.filter(ok).length, s10 = Math.round(right / T.qs.length * 20) / 2; T.qs.forEach((q, i) => { if (!pm || (isT(q) && !chk[i] && ans(q, i))) A.recordQ(T, i, ok(q, i), picks[i]); }); /* không bấm giờ: câu trắc nghiệm đã ghi lúc chọn; câu điền gõ rồi mà quên bấm Kiểm tra thì ghi lúc nộp */ if (!host) A.weakNudge(); if (host) host.done(); else store.addTest({ id: T.id, title: T.title + (pm ? '' : ' (có bộ đếm)'), skill: T.skill, score10: s10, flags: A.clk.sum([clk]) }); store.addXP(right * A.xpRule('practiceQ')); }
       else { if (host) host.done(); else store.addTest({ id: T.id, title: T.title, skill: T.skill, words: A.words(text), flags: A.clk.sum([clk]) }); store.addXP(A.xpRule('practiceSubmit')); }
+      if (!host && T.skill !== 'speaking') { saveLast(T, { pm: pm ? 1 : 0, left, clk, picks, text, checks, tmr }); store.save(); }
       if (auto) A.toast('Hết giờ, bài đã được nộp.');
       draw(); window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     /* Làm lại từ đầu (đề Tổng hợp hỏi trước: host.askAgain) */
-    function again() { stop(); sessionStorage.removeItem(DK); left = T.mins * 60; clk = null; tmr = A.tm.blank(); done = false; picks = {}; chk = {}; fl = {}; only = 'all'; A.rl.reset(K); evOn = null; checks = {}; stage = 0; sp = null; said = false; if (T.skill === 'writing') text = ''; if (host) saveDraft(); draw(); startTimer(); }
+    function again() { if (last) { location.hash = A.url.exam(T.id, !!pm); return; } stop(); sessionStorage.removeItem(DK); left = T.mins * 60; clk = null; tmr = A.tm.blank(); done = false; picks = {}; chk = {}; fl = {}; only = 'all'; A.rl.reset(K); evOn = null; checks = {}; stage = 0; sp = null; said = false; if (T.skill === 'writing') text = ''; if (host) saveDraft(); draw(); startTimer(); }
     function spk() {
       const s = T.stages[stage];
       const run = (phase, secs) => {
