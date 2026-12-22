@@ -154,7 +154,7 @@
           <p class="g-cc-links">${has ? `<a href="${A.url.lesson(t1x.id)}">${esc(T('gCcTrial', 'Học thử Buổi 1'))}</a><span aria-hidden="true">·</span>` : ''}<a href="#/khoa-hoc/${esc(x.id)}">${esc(T('gCcMore', 'Xem chi tiết khóa'))}</a></p>
           <div class="g-cc-f"><span class="g-cc-pr">${price}</span><button class="btn b-r btn-sm" data-checkout="${esc(x.id)}">${icon.cart(15)} ${esc(T('gPlanBtn', 'Chọn gói'))}</button></div></article>`;
       };
-      const cmp = CS.length ? `<section class="stack" id="g-cmp" aria-labelledby="g-cmp-h"><div class="sec-h"><h2 id="g-cmp-h">${esc(T('gCcTitle', 'Các khóa {kythi}', { kythi: exam }))}</h2><span class="muted" style="font-size:14px"${A.MOCKS.some((m) => A.examOf(m) === exam) ? '' : ' hidden'}>${esc(T('gCcSub', 'Chưa rõ nên học khóa nào?'))} <a href="#/thi-thu">${esc(T('gCcUnsure', 'Làm đề thi thử để biết trình độ'))}</a></span></div>
+      const cmp = CS.length ? `<section class="stack" id="g-cmp" aria-labelledby="g-cmp-h"><div class="sec-h"><h2 id="g-cmp-h">${esc(T('gCcTitle', 'Các khóa {kythi}', { kythi: exam }))}</h2><span class="muted" style="font-size:14px"${A.MOCKS.some((m) => A.examOf(m) === exam) ? '' : ' hidden'}>${esc(T('gCcSub', 'Chưa rõ nên học khóa nào?'))} <a href="#/thi-thu">${esc(T('gCcUnsure', 'Làm đề thi thử để biết trình độ'))}</a></span></div>${A.goalUI && (A.GOAL || {}).on !== false ? `<a class="card gl-cta" href="${A.url.goal(exam)}"><span class="gl-cta-ic">${icon.sparkle(20)}</span><span><b>${esc(T('gGoalT', 'Chỉ cần đầu ra và ngày thi'))}</b><small>${esc(T('gGoalS', 'Trả lời vài câu, app tính số giờ, khả năng đạt và gói nên chọn cho bạn'))}</small></span><span class="btn btn-sm b-r">${esc(T('gGoalBtn', 'Chọn lộ trình'))}</span></a>` : ''}
         <div class="grid g-ccs${CS.length === 4 ? ' n4' : ''}">${CS.map(gCard).join('')}</div></section>` : '';
       const fast = FS.length ? `<section class="stack" id="g-fast" aria-labelledby="g-fast-h"><div class="sec-h"><h2 id="g-fast-h">${esc(T('gFastTitle', 'Cần chứng chỉ sớm: khóa cấp tốc'))}</h2><span class="muted" style="font-size:14px">${esc(T('gFastSub', 'Ít buổi hơn, bỏ phần học nền, cần đầu vào cao hơn'))}${FS.some((x) => !path.includes(x.id)) ? '. ' + esc(T('gCcNoBundle', 'Bán riêng, không thuộc Trọn bộ')) : ''}</span></div>
         <div class="grid g-ccs">${FS.map(gCard).join('')}</div></section>` : '';
@@ -548,9 +548,11 @@
     for (const t of [...document.querySelectorAll('[data-ctab]')].map((b) => b.dataset.ctab)) { const b = document.querySelector(`[data-ctab="${t}"]`); if (b) b.click(); if (vis()) return;
       for (const g of [...document.querySelectorAll('[data-cgoal]')].map((x) => x.dataset.cgoal)) { const x = document.querySelector(`[data-cgoal="${g}"]`); if (x) x.click(); if (vis()) return; } }
   };
-  A.views.courses = () => { let tab = sessionStorage.getItem('itts-courses-tab') || '', goal = sessionStorage.getItem('itts-courses-goal') || ''; return { edit: () => '#/soan/khoa-hoc',
+  A.views.courses = () => { let tab = sessionStorage.getItem('itts-courses-tab') || '', goal = sessionStorage.getItem('itts-courses-goal') || ''; const gui = A.goalUI ? A.goalUI() : null; return { edit: () => (tab === 'goal' ? '#/chon-lo-trinh' : '#/soan/khoa-hoc'),
     title: 'Khóa học',
-    onClick(b) { if (b.dataset.ctab) { tab = b.dataset.ctab; goal = ''; sessionStorage.setItem('itts-courses-tab', tab); sessionStorage.removeItem('itts-courses-goal'); return true; }
+    onChange(e) { return tab === 'goal' && gui ? gui.change(e) : undefined; },
+    onClick(b) { if (tab === 'goal' && gui && !b.dataset.ctab) { const r = gui.click(b); if (r !== undefined) return r; }
+      if (b.dataset.ctab) { tab = b.dataset.ctab; goal = ''; sessionStorage.setItem('itts-courses-tab', tab); sessionStorage.removeItem('itts-courses-goal'); return true; }
       if (b.dataset.cgoal) { goal = b.dataset.cgoal; sessionStorage.setItem('itts-courses-goal', goal); return true; }
       if (b.dataset.cstyle) { localStorage.setItem('itts-courses-style', b.dataset.cstyle); return true; } },
     html() {
@@ -559,9 +561,12 @@
       const ord = String((A.COURSE_MAP || {}).examOrder || '').split(/[,\s]+/).filter((e) => (A.PATHS || {})[e]);
       Object.keys(A.PATHS || {}).forEach((e) => { if (!ord.includes(e)) ord.push(e); });
       const exams = ord.filter((e) => A.COURSES.some((c) => c.exam === e)).map((e, i) => [e, i]).sort((a, b) => has(b[0]) - has(a[0]) || a[1] - b[1]).map((x) => x[0]);
-      const tabs = (mine.length ? [['own', T_('tabOwned', 'Đã sở hữu'), mine.length]] : []).concat(exams.map((e) => [e, e, A.COURSES.filter((c) => c.exam === e).length]));
+      /* Tab "Theo mục tiêu" (trang chọn lộ trình, views/goal.js) đứng đầu: người chưa có khóa mở vào đây trước, người đã có khóa vào Đã sở hữu */
+      const GON = gui && (A.GOAL || {}).on !== false;
+      const tabs = (mine.length ? [['own', T_('tabOwned', 'Đã sở hữu'), mine.length]] : []).concat(GON ? [['goal', (A.GOAL || {}).tabName || 'Theo mục tiêu', '']] : []).concat(exams.map((e) => [e, e, A.COURSES.filter((c) => c.exam === e).length]));
       if (!tabs.some((t) => t[0] === tab)) tab = tabs.length ? tabs[0][0] : '';
-      const bar = `<div class="filters cm-tabs" role="group" aria-label="${esc(T_('tabsAria', 'Nhóm khóa học'))}" data-tour-at="ctabs">${tabs.map((t) => `<button data-ctab="${t[0]}" aria-pressed="${tab === t[0]}">${esc(t[1])} <small>${t[2]}</small></button>`).join('')}</div>`;
+      const bar = `<div class="filters cm-tabs" role="group" aria-label="${esc(T_('tabsAria', 'Nhóm khóa học'))}" data-tour-at="ctabs">${tabs.map((t) => `<button data-ctab="${t[0]}" aria-pressed="${tab === t[0]}"${t[0] === 'goal' ? ' data-tour-at="goalplan"' : ''}>${t[0] === 'goal' ? icon.sparkle(15) + ' ' : ''}${esc(t[1])}${t[2] !== '' ? ` <small>${t[2]}</small>` : ''}</button>`).join('')}</div>`;
+      if (tab === 'goal') return `${A.earlyBanner()}${bar}${gui.html()}`;
       const body = tab === 'own' ? `<div class="grid g-own">${mine.map((c) => A.courseCardMini(c)).join('')}${A.upsellCard()}</div>` : A.courseMap(tab, goal);
       /* Thanh xem thử kiểu trang: chỉ khi đang duyệt (COURSE_MAP.review) và bản có nút Quản trị; ở tab kỳ thi */
       const ST = A.courseStyle(), names = (A.COURSE_MAP || {}).styleNames || {};
