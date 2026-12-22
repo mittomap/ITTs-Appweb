@@ -9,7 +9,7 @@
     /* ---------- VSTEP A2 ---------- */
     {
       id: 'mix-vstep-a2-1', course: 'vstep-a2', exam: 'VSTEP', skill: 'mixed', title: 'Tổng hợp 1: Daily life', mins: 25, level: 'A2',
-      desc: 'Hội thoại ngắn, biển báo, đoạn văn, viết lời nhắn và nói về bản thân.',
+      desc: 'Hội thoại ngắn, biển báo, viết lời nhắn, nói về bản thân.',
       blocks: [
         { skill: 'listening', title: 'Hội thoại ngắn', note: 'Đọc câu hỏi trước, rồi nghe để tìm đúng thông tin đó.', qs: [
           { audio: 'Man: What time do you start work? Woman: I start at half past eight, but I get to the office at eight.', p: 'What time does the woman start work?', opts: ['8.00', '8.15', '8.30'], a: 2, ex: '“I start at half past eight” = 8 giờ 30. 8 giờ là lúc chị ấy tới văn phòng.' },
@@ -40,7 +40,7 @@
     /* ---------- VSTEP B1 ---------- */
     {
       id: 'mix-vstep-b1-1', course: 'vstep-b1', exam: 'VSTEP', skill: 'mixed', free: '1', title: 'Tổng hợp 1: Travel', mins: 35, level: 'B1',
-      desc: 'Thông báo, hội thoại, bài đọc, viết đoạn email và nói về du lịch.',
+      desc: 'Thông báo, hội thoại, bài đọc, viết email, nói về du lịch.',
       blocks: [
         { skill: 'listening', title: 'Thông báo ngắn', note: 'Đọc câu hỏi trước để biết cần nghe số, giờ hay địa điểm.', qs: [
           { t: 'ann', audio: 'Passengers on the ten fifteen train to Vinh, please note that your train will now leave from platform six instead of platform two.', p: 'Which platform should passengers for Vinh go to?', opts: ['Platform 2', 'Platform 6', 'Platform 10', 'Platform 15'], a: 1, ex: '“platform six instead of platform two”: tàu chuyển từ sân ga số 2 sang sân ga số 6.' },
@@ -76,7 +76,7 @@
     },
     {
       id: 'mix-vstep-b1-2', course: 'vstep-b1', exam: 'VSTEP', skill: 'mixed', title: 'Tổng hợp 2: Work and study', mins: 35, level: 'B1',
-      desc: 'Hội thoại, bài nói dài có ghi chú, bài đọc, viết đoạn email và nói về công việc.',
+      desc: 'Bài nói dài có ghi chú, bài đọc, viết email, nói về công việc.',
       blocks: [
         { skill: 'listening', title: 'Hội thoại ngắn', note: 'Nghe xem ai làm việc gì, và lý do của họ. Đi thi mỗi hội thoại dài hơn và có bốn câu hỏi.', qs: [
           { t: 'conv', audio: 'Man: You look tired. Is the new job too much? Woman: The work is fine, actually. It’s the journey. I spend almost three hours a day on the bus.', p: 'Why is the woman tired?', opts: ['Her job is difficult.', 'She works at night.', 'She travels a long way to work.', 'She has two jobs.'], a: 2, ex: '“I spend almost three hours a day on the bus”: chị mệt vì đi lại, công việc thì ổn.' },
@@ -113,7 +113,7 @@
     /* ---------- VSTEP B2 ---------- */
     {
       id: 'mix-vstep-b2-1', course: 'vstep-b2', exam: 'VSTEP', skill: 'mixed', title: 'Tổng hợp 1: Technology', mins: 40, level: 'B2',
-      desc: 'Hội thoại, bài giảng ngắn, bài đọc suy luận, viết đoạn thân bài luận và nói theo chủ đề.',
+      desc: 'Bài giảng ngắn, đọc suy luận, viết đoạn thân bài, nói theo chủ đề.',
       blocks: [
         { skill: 'listening', title: 'Hội thoại ngắn', note: 'Chú ý thái độ của người nói, không chỉ thông tin. Đi thi mỗi hội thoại dài hơn và có bốn câu hỏi.', qs: [
           { t: 'conv', audio: 'Woman: Have you tried the new scheduling software? Man: I have. It’s meant to save time, but so far I’ve spent more time learning it than using it. Woman: Give it another week. I felt the same at first, and now I wouldn’t go back.', p: 'What does the woman imply about the software?', opts: ['It should be replaced.', 'It is worth the effort.', 'It is easy to learn.', 'It is only for managers.'], a: 1, ex: '“now I wouldn’t go back”: lúc đầu chị cũng thấy khó, giờ thì không muốn quay lại cách cũ, tức là đáng bỏ công.' },
@@ -148,7 +148,7 @@
     },
     {
       id: 'mix-vstep-b2-2', course: 'vstep-b2', exam: 'VSTEP', skill: 'mixed', title: 'Tổng hợp 2: Environment', mins: 40, level: 'B2',
-      desc: 'Thông báo, bài nói dài có ghi chú, bài đọc, viết đoạn thân bài luận và nói về môi trường.',
+      desc: 'Bài nói dài có ghi chú, bài đọc, viết đoạn thân bài, nói về môi trường.',
       blocks: [
         { skill: 'listening', title: 'Thông báo ngắn', note: 'Đáp án thường nói lại bằng từ khác, không lặp nguyên văn.', qs: [
           { t: 'ann', audio: 'Due to the heavy rain expected over the next few days, the riverside market will not open this weekend. Stall owners who have already paid will receive a full refund by Wednesday.', p: 'What will happen to stall owners who have paid?', opts: ['They will get another place.', 'They will get their money back.', 'They will pay a smaller fee.', 'They will open on Wednesday.'], a: 1, ex: '“will receive a full refund” = được hoàn lại toàn bộ tiền.' },
@@ -185,7 +185,7 @@
     /* ---------- APTIS ---------- */
     {
       id: 'mix-aptis-a2-1', course: 'aptis-a2', exam: 'APTIS', skill: 'mixed', title: 'Tổng hợp 1: Free time', mins: 25, level: 'A2',
-      desc: 'Core, điền từ vào email, nghe thông tin, viết trong câu lạc bộ và trả lời về bản thân.',
+      desc: 'Core, điền từ vào email, nghe thông tin, viết ngắn, nói về bản thân.',
       blocks: [
         { skill: 'core', title: 'Ngữ pháp, từ vựng', note: 'Mỗi câu chọn một trong ba đáp án. Phần từ vựng khi thi là chọn từ trong một danh sách chung.', qs: [
           { p: 'My brother ____ football every Sunday.', opts: ['play', 'plays', 'playing'], a: 1, ex: 'Thói quen, chủ ngữ số ít (my brother) nên động từ thêm s: plays.' },
@@ -219,7 +219,7 @@
     },
     {
       id: 'mix-aptis-b1-1', course: 'aptis-b1', exam: 'APTIS', skill: 'mixed', free: '1', title: 'Tổng hợp 1: Clubs and communities', mins: 35, level: 'B1',
-      desc: 'Core, ghép ý kiến, nghe Man / Woman / Both, viết trong nhóm chat và nói có chuẩn bị.',
+      desc: 'Core, ghép ý kiến, nghe Man / Woman / Both, viết nhóm chat, nói.',
       blocks: [
         { skill: 'core', title: 'Ngữ pháp, từ vựng', note: 'Làm nhanh, khoảng 30 giây một câu như đi thi. Phần từ vựng khi thi là chọn từ trong một danh sách chung.', qs: [
           { p: 'I ____ in this club since 2023.', opts: ['am', 'was', 'have been'], a: 2, ex: '“since 2023”: việc bắt đầu trong quá khứ và còn tiếp tục, dùng hiện tại hoàn thành.' },
@@ -257,7 +257,7 @@
     },
     {
       id: 'mix-aptis-b2-1', course: 'aptis-b2', exam: 'APTIS', skill: 'mixed', title: 'Tổng hợp 1: Changes at work', mins: 40, level: 'B2',
-      desc: 'Core, chọn tiêu đề đoạn, nghe bài nói dài, viết email trang trọng và nói theo chủ đề.',
+      desc: 'Core, chọn tiêu đề đoạn, nghe bài nói dài, viết email trang trọng, nói.',
       blocks: [
         { skill: 'core', title: 'Ngữ pháp, từ vựng', note: 'Đọc hết câu rồi mới chọn, nhiều đáp án đúng nghĩa nhưng sai ngữ pháp. Phần từ vựng khi thi là chọn từ trong một danh sách chung.', qs: [
           { p: 'By the time we arrived, the meeting ____ already ____.', opts: ['has … finished', 'had … finished', 'was … finishing'], a: 1, ex: 'Việc xảy ra trước một việc khác trong quá khứ: quá khứ hoàn thành, had already finished.' },
@@ -294,7 +294,7 @@
     /* ---------- TOEIC (Nghe, Đọc; docs/luong/hoc-toeic.md). Part 1, 2: đáp án chỉ nghe, không in trên màn, giống khi thi. Part 3, 4: ba câu chung một đoạn nghe ---------- */
     {
       id: 'mix-toeic-450-1', course: 'toeic-450', exam: 'TOEIC', skill: 'mixed', free: '1', title: 'Tổng hợp 1: At the office', mins: 25, level: '450',
-      desc: 'Tranh, hỏi đáp, hội thoại ngắn, điền câu và đọc thông báo nơi làm việc.',
+      desc: 'Tả tranh, hỏi đáp, hội thoại ngắn, điền câu, đọc thông báo.',
       blocks: [
         { skill: 'listening', title: 'Tả tranh (Part 1)', note: 'Nhìn tranh trước, rồi nghe bốn câu A, B, C, D và chọn câu tả đúng. Bốn câu không in trên màn, giống khi thi.', qs: [
           { t: 'ann', pic: 'office', audio: 'A. She’s closing the window. B. She’s talking on the phone. C. She’s washing a cup. D. She’s writing on a board.', p: 'Look at the picture. Which sentence describes it best?', opts: ['Câu A', 'Câu B', 'Câu C', 'Câu D'], a: 1, ex: '“She’s talking on the phone”: người phụ nữ đang nghe điện thoại. Trong tranh có cửa sổ và cái cốc nhưng cô không đóng cửa, không rửa cốc.' },
@@ -329,7 +329,7 @@
     },
     {
       id: 'mix-toeic-550-1', course: 'toeic-550', exam: 'TOEIC', skill: 'mixed', title: 'Tổng hợp 1: Orders and deliveries', mins: 30, level: '550',
-      desc: 'Hỏi đáp, hội thoại đặt hàng, tin nhắn thoại, điền câu, điền đoạn và đọc email.',
+      desc: 'Hỏi đáp, hội thoại, tin nhắn thoại, điền câu, điền đoạn, đọc email.',
       blocks: [
         { skill: 'listening', title: 'Hỏi – đáp (Part 2)', note: 'Cẩn thận câu có từ nghe giống câu hỏi. Câu trả lời có thể không bắt đầu bằng Yes hay No.', qs: [
           { t: 'ann', audio: 'Woman: Why was the delivery late? Man: A. To the warehouse. B. There was heavy traffic. C. About twenty boxes.', p: 'Choose the best response.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 1, ex: 'Hỏi Why nên cần lý do: “There was heavy traffic”.' },
@@ -377,7 +377,7 @@
     },
     {
       id: 'mix-toeic-650-1', course: 'toeic-650', exam: 'TOEIC', skill: 'mixed', title: 'Tổng hợp 1: Hiring and training', mins: 35, level: '650',
-      desc: 'Hỏi đáp gián tiếp, hội thoại công việc, bài phát biểu, điền câu, điền đoạn và đọc hai văn bản.',
+      desc: 'Hỏi đáp gián tiếp, bài phát biểu, điền đoạn, đọc hai văn bản.',
       blocks: [
         { skill: 'listening', title: 'Trả lời gián tiếp (Part 2)', note: 'Đáp án đúng có thể không trả lời thẳng câu hỏi. Hãy tự hỏi: câu này có hợp tình huống không?', qs: [
           { t: 'ann', audio: 'Man: Have you interviewed the last candidate yet? Woman: A. She’s coming in at three. B. The last page is missing. C. Yes, I have a new address.', p: 'Choose the best response.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 0, ex: '“She’s coming in at three”: ba giờ ứng viên mới tới, tức là chưa phỏng vấn. Câu B chỉ lặp lại từ last.' },
@@ -425,7 +425,7 @@
     },
     {
       id: 'mix-toeic-750-1', course: 'toeic-750', exam: 'TOEIC', skill: 'mixed', title: 'Tổng hợp 1: Contracts and suppliers', mins: 35, level: '750',
-      desc: 'Phản hồi câu nói, ý định người nói, báo cáo kinh doanh, từ gần nghĩa, điền đoạn và suy luận.',
+      desc: 'Phản hồi câu nói, ý người nói, báo cáo, từ gần nghĩa, suy luận.',
       blocks: [
         { skill: 'listening', title: 'Phản hồi câu nói (Part 2)', note: 'Có câu không phải câu hỏi. Chọn câu đáp tự nhiên nhất trong tình huống công việc.', qs: [
           { t: 'ann', audio: 'Woman: I’m afraid the supplier can’t meet our deadline. Man: A. We’d better look for another one, then. B. They met at a trade fair. C. The line is quite long.', p: 'Choose the best response.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 0, ex: '“We’d better look for another one, then”: another one là nhà cung cấp khác. Câu B dùng lại met, câu C dùng line gần âm với deadline.' },

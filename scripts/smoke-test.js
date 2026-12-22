@@ -391,6 +391,12 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.goto('about:blank'); await p.goto(BASE + '#/tien-do'); await p.waitForTimeout(700);
     const rows = await p.locator('.weak .wk-row').count(), b1 = await over();
     await p.goto('about:blank'); await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(700);
+    /* Thẻ đề cân đối (anh 22/12/2026): cùng hàng thì cao bằng nhau, nút thẳng hàng, không hở giữa thẻ, dòng số liệu một hàng, chữ giữa nhãn */
+    const tcBad = await p.evaluate(() => { const R = (e) => e.getBoundingClientRect(), o = [], C = [...document.querySelectorAll('.grp-flow .test-card')], rows = {};
+      C.forEach((c) => { const f = c.querySelector('.tc-facts'), d = c.querySelector('h3 + p'), t = c.querySelector('h3').textContent; (rows[Math.round(R(c).top)] = rows[Math.round(R(c).top)] || []).push(c); if (R(f).height > 34) o.push(t + ': số liệu rớt dòng'); if (R(f).top - R(d).bottom > 48) o.push(t + ': hở giữa thẻ'); if (c.scrollWidth > c.clientWidth + 1) o.push(t + ': tràn'); });
+      Object.values(rows).forEach((r) => { const b = r.map((c) => c.querySelector('.tc-acts .btn')).filter(Boolean); if (Math.max(...r.map((c) => R(c).height)) - Math.min(...r.map((c) => R(c).height)) > 1) o.push('thẻ cùng hàng cao thấp khác nhau'); if (b.length && Math.max(...b.map((x) => R(x).bottom)) - Math.min(...b.map((x) => R(x).bottom)) > 2) o.push('nút không thẳng hàng'); });
+      return C.length ? o : ['không có thẻ đề']; });
+    check(!tcBad.length, `${w}px Luyện tập: thẻ đề cân đối (${tcBad.slice(0, 3).join('; ')})`);
     const b2 = await over(), lt = await p.evaluate(() => { const f = document.getElementById('pr-filter'); return { noWeak: !document.querySelector('.pr-top .weak, .pr-top + .weak'), hw: !!document.querySelector('.pr-top .mhw'), next: !!(f && f.parentElement.classList.contains('pr-filters') && f.parentElement.nextElementSibling && f.parentElement.nextElementSibling.classList.contains('grp-flow') && (!f.previousElementSibling || f.previousElementSibling.matches('.filters'))) }; });
     const y0 = await p.evaluate(() => scrollY); await p.evaluate(() => document.querySelector('#pr-filter [data-filter="listening"]').click()); await p.waitForTimeout(1200);
     const after = await p.evaluate((y0) => ({ still: Math.abs(scrollY - y0) < 2, nghe: [...document.querySelectorAll('.grp-flow .test-card')].length > 0 && document.querySelector('#pr-filter [data-filter="listening"]').getAttribute('aria-pressed') === 'true' }), y0);
