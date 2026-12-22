@@ -517,11 +517,11 @@
   const pinH = {};
   const hintOf = (id) => (Array.isArray(A.HINTS) ? A.HINTS : []).find((h) => h && h.id === id && h.on !== false && h.text);
   A.hintSay = (ids, key, phan) => { /* phan: tên phần đang mở, để lời của bé gọi đúng tên ghi trên màn */
-    const S = seenH();
+    const S = Object.assign(seenH(), (A.store && A.store.get().hs) || {}); /* đã xem thì đi theo tài khoản, đổi máy không hiện lại */
     for (const id of ids) {
       const h = hintOf(id); if (!h) continue;
       if (S[id] && pinH[id] !== key) continue;
-      if (!S[id]) { S[id] = 1; localStorage.setItem(HS, JSON.stringify(S)); pinH[id] = key; }
+      if (!S[id]) { S[id] = 1; localStorage.setItem(HS, JSON.stringify(S)); if (A.store) { const st = A.store.get(); (st.hs = st.hs || {})[id] = 1; A.store.save(); } pinH[id] = key; }
       return `<div class="bd-say hint-say" data-hint-box="${A.esc(id)}">${A.cam ? A.cam('hi', 40) : ''}<p>${A.buddyName ? A.buddyName() + ': ' : ''}<b>Lần đầu gặp ${A.esc(phan && /^part:/.test(id) ? 'phần ' + phan : h.name)}.</b> ${A.esc(fill(h.text))}</p><button type="button" class="btn btn-sm b-o" data-hint-ok="${A.esc(id)}">Đã hiểu</button></div>`;
     }
     return '';

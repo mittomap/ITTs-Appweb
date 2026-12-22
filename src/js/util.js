@@ -96,14 +96,26 @@ window.App = window.App || {};
      ps.qn[gi] = [câu đúng, tổng câu] ghi lúc kiểm tra (lesson.js); bài làm trước 22/12/2026 không có thì suy từ ps.res, ps.pt. now: tính lượt đang làm thay cho kết quả đang ghi nhận */
   A.partTally = (p, ps, now) => {
     const top = ps && !now && ps.top, res = !ps ? {} : now ? ps.res || {} : A.bestRes(ps), pt = !ps ? {} : now ? ps.pt || {} : A.bestPt(ps), qn = (ps && (top ? ps.topQn : ps.qn)) || {}, sf = (ps && (top ? ps.topSf : ps.sf)) || {};
-    const t = { ok: 0, n: 0, pt: 0, some: 0, todo: 0, done: 0, total: p.pages.length };
+    const qb = (ps && (top ? ps.topQb : ps.qb)) || {}, t = { ok: 0, n: 0, skip: 0, pt: 0, some: 0, todo: 0, done: 0, total: p.pages.length };
     p.pages.forEach((q, gi) => {
       const r = res[gi]; if (r == null) { t.todo++; return; } t.done++; if (A.selfMark(q) || sf[gi]) return;
       const z = qn[gi], n = z ? z[1] : A.qCount(q), f = A.ptOf(r, pt[gi]), ok = z ? z[0] : r === true ? n : n > 1 ? Math.floor(f * n + 1e-6) : 0;
-      t.n += n; t.ok += ok; if (n === 1 && !ok && f > 0) { t.some++; t.pt += f; }
+      t.n += n; t.ok += ok; t.skip += (qb[gi] || []).length; if (n === 1 && !ok && f > 0) { t.some++; t.pt += f; }
     });
     return t;
   };
+  /* Tên loại phần hiện cạnh số phần. Phần đặt tên chung "Luyện tập" thì gọi theo việc chiếm nhiều nhất trong phần; không rõ thì bỏ trống */
+  A.partType = (p) => {
+    if (!p || !/^luyện tập$/i.test(String(p.name || '').trim())) return (p && p.name) || '';
+    if (A.lessonIsEntry(p)) return 'Kiểm tra';
+    const c = {}; (p.pages || []).forEach((q) => { const k = q.kind === 'cards' ? 'Từ vựng' : ['speak', 'pic', 'ar', 'rd'].includes(q.kind) ? 'Nói' : ['write', 'mw'].includes(q.kind) ? 'Viết' : q.audio || q.kind === 'dialogue' ? 'Nghe' : q.kind === 'theory' || q.plain ? 'Bài giảng' : q.kind === 'passage' && (q.text || []).some((t) => String(t || '').trim()) ? 'Đọc' : ''; if (k) c[k] = (c[k] || 0) + Math.max(1, A.selfMark(q) ? 1 : A.qCount(q)); });
+    const top = Object.keys(c).sort((a, b) => c[b] - c[a])[0]; return top && c[top] * 2 >= (p.pages || []).reduce((t, q) => t + Math.max(1, A.selfMark(q) ? 1 : A.qCount(q)), 0) ? top : '';
+  };
+  /* Hộp hỏi khi còn câu trống, dùng chung cho buổi học và đề luyện: trả true nếu vẫn chấm, nộp */
+  A.hoiTrong = (ds, ok) => A.dialog({ title: A.esc(A.uiTx('lsTrongT', { n: ds.length })), html: `<p class="muted">${A.esc(A.uiTx('lsTrongX', { ds: ds.length > 12 ? ds.slice(0, 12).join(', ') + '…' : ds.join(', ') }))}</p>`, ok: A.esc(A.uiTx('lsTrongNo')), cancel: A.esc(ok), cancelV: 'cham', cls: 'dlg-dam' }).then((v) => v === 'cham');
+  A.lessonIsEntry = (p) => !!p && /kiểm tra đầu (vào|khóa)/i.test((p.name || '') + ' ' + (p.title || ''));
+  /* Khóa chặng ngay dưới, cùng kỳ thi (gợi ý khi bài kiểm tra đầu khóa đúng chưa tới nửa) */
+  A.lowerCourse = (cid) => { const LV = ['A1', 'A2', 'B1', 'B2', 'C1'], c = A.findCourse(cid), lv = (x) => LV.indexOf(String(x.target || '').slice(0, 2)); return (c && (A.COURSES || []).filter((x) => x.exam === c.exam && !x.altOf && lv(x) >= 0 && lv(x) < lv(c) && !/ct$|ft$/.test(x.id)).sort((a, b) => lv(b) - lv(a))[0]) || null; };
   /* % đúng theo câu, làm tròn xuống để không ghi 100% khi còn câu sai */
   A.tallyPct = (t) => (t.n ? Math.floor((t.ok + t.pt) / t.n * 100 + 1e-6) : null);
   /* Dữ liệu từ bản trước 17/12/2026 (ps.top không có cờ rsV, khi đó tự giữ điểm cao nhất): đã làm xong lượt mới thì giữ lần tốt hơn và bỏ ps.top;
@@ -113,7 +125,7 @@ window.App = window.App || {};
     const c = (x) => Object.values(x || {}).filter((v) => v === true).length;
     if (!ps.done) { ps.rsV = 2; return; }
     if (c(ps.top) > c(ps.res)) { ps.res = ps.top; ps.done = !!ps.topDone || ps.done; }
-    delete ps.top; delete ps.topDone; delete ps.topQi; delete ps.topQn; delete ps.topQw; delete ps.topSf;
+    delete ps.top; delete ps.topDone; delete ps.topQi; delete ps.topQn; delete ps.topQw; delete ps.topQb; delete ps.topSf;
   };
   const SQW = {};
   let sqRO = null, sqObs = null;
