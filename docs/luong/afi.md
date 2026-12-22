@@ -30,6 +30,11 @@ Gõ thẳng `.../ITTs-Appweb/thanh-vien-dac-biet` cũng tới: `404.html` ở g�
 - Khóa đang còn hạn thì **cộng thêm tháng** (thuộc Trọn bộ thì cộng cho cả bộ, một lần).
 - Mặc định form: 100%, 6 tháng, mã 30 ngày, 3 máy. Trần mặc định 0, phải tự đặt.
 
+## Voucher
+
+Anh hỏi 22/12/2026: "gửi đi theo dạng voucher hay sao, có thiết kế chưa". Mỗi mã có nút **Voucher**: ảnh dọc theo nhận diện The Tutors, có tên câu lạc bộ, khóa, quyền lợi, mã, QR tới link kích hoạt, cách dùng, hạn dùng. Chia sẻ thẳng (bảng chia sẻ của điện thoại, có Zalo, Messenger; lời nhắn chép sẵn), tải ảnh, hoặc tải cả loạt trong một file .zip. Chia sẻ, tải, chép đều đánh dấu mã đã gửi.
+Chữ trên ảnh: `A.AFI.text.vc*`, sửa ở Đường dẫn & chữ; admin bấm **Xem thử voucher** ở thẻ Chương trình. Mã 100% không ghi "miễn phí" vì trưởng nhóm được bán suất. Chữ dài tự thu nhỏ, không tràn.
+
 ## Hoa hồng trưởng nhóm (mặc định TẮT)
 
 Anh chốt 22/12/2026: làm sẵn nhưng để tắt; mức % chưa chốt. Bật ở admin › Tài trợ thành viên › Hoa hồng (`#/tai-tro-hoa-hong`), có hiệu lực ngay, không qua Xuất bản. Tắt thì trưởng nhóm không thấy gì, không khoản nào sinh hoa hồng.
@@ -38,6 +43,10 @@ Anh chốt 22/12/2026: làm sẵn nhưng để tắt; mức % chưa chốt. Bậ
 - Chỉ tính trên **tiền quản trị xác nhận đã nhận** (`recv`: `rec`, `recAt`), chốt % lúc xác nhận (`cp`). Mã 100% không có tiền nên không có hoa hồng. App báo số tiền đơn (`amt`) để điền sẵn, quản trị sửa được.
 - Còn phải chuyển = tổng hoa hồng trừ đã chuyển (`cpAmt`). Hoàn tiền sau khi đã chuyển thì thành số âm, cấn trừ lần sau. `compay` so số tiền quản trị đang thấy, lệch thì không ghi.
 - Khi app có phần quản trị xác nhận chuyển khoản QR (tài khoản tự mở): gọi `recv` ở đúng bước đó để khỏi xác nhận hai lần.
+
+## Video review của câu lạc bộ
+
+Ý trong biên bản họp 21/12, anh nhắn ý hay thì cứ dùng (22/12/2026). Form trưởng nhóm có Số video cần gửi (mặc định 1, 0 là không cần) và hạn (`vn`, `vdue`). Trưởng nhóm dán link `https://` và đánh dấu đồng ý (`vid`, `vids[]` trong dữ liệu trưởng nhóm, giữ thời điểm đồng ý `okAt`); admin bấm Duyệt hoặc Cần quay lại ở thẻ trưởng nhóm (`vidset`). Không chặn lấy mã. Không tải video lên máy chủ, chỉ giữ link.
 
 ## Mã đi vào từ đâu
 
@@ -55,6 +64,7 @@ Mã cho tự chọn khóa thì dừng ở bước chọn khóa; mã dưới 100%
 | `scripts/apps-script/afi.gs` | Máy chủ. `mentorRoute` (mentor.gs) rẽ `mentor_afi_*` sang đây: `afiQuick` chạy trước khi lấy khóa ghi (mã sai, yêu cầu chỉ đọc), `afiHandle` chạy trong khóa rồi `flush`. Ba tab Sheet: Tai tro chuong trinh, Tai tro truong nhom, Tai tro suat. Dữ liệu này **không** qua Xuất bản |
 | `src/js/data/afi.js` | `A.AFI`: bật/tắt, `slug`, `oldSlugs`, `root` (địa chỉ app trong link gửi đi), `api` (trống = máy chủ Hỏi Mentor), `text` (mọi chữ). Sửa ở thẻ Đường dẫn & chữ, cần Xuất bản |
 | `src/js/afi.js` | Dùng chung app + admin: gọi máy chủ, link, lời nhắn; phần app: `A.afiRoute`, `A.afi.apply/sync/paid`, `A.afiPlan(s)` |
+| `src/js/voucher.js`, `src/js/qr.js` | Voucher 1080×1440 (canvas): `A.voucher.open/draw/saveAll`; `A.qr` tạo mã QR quét được, không thư viện ngoài (chỗ khác cần QR thì dùng lại `A.qrDraw`) |
 | `src/js/views/afi.js` | `A.views.afi`, `A.views.afiLead` |
 | `src/admin/afi.js` | Bốn trang quản trị (`A.afiAdmin.pages`), nút `data-afa`, dùng khung `A.adm` |
 | Đoạn nối | `account.js` (`planOf`), `views/checkout.js` (`afi`), `app.js` (`afiRoute`), `auth.js` (`USER`), `content.js`, `admin.js` (`SECTIONS`, `SLUG`, `KF.AFI`) |

@@ -36,6 +36,7 @@
     /* Video tương tác (TOEIC, src/js/views/tvideo.js) */
     tvPass: 60, /* % câu trên mạch chính trả lời đúng ngay lần đầu để tính video là đạt (câu trong đoạn giảng lại không tính) */
     tvOkSecs: 6, /* trả lời đúng: sau bao nhiêu giây video tự chạy tiếp (0 = chờ học viên bấm) */
+    tvBrSecs: 3, /* câu trả lời có đoạn giảng riêng: sau mấy giây bài giảng tự chuyển sang đoạn đó (0 = chờ bấm) */
     tvNoSecs: 0, /* trả lời sai: 0 = chờ học viên đọc giải thích rồi bấm Xem tiếp */
     tvCueSecs: 4, /* báo trước điểm chạm mấy giây (0 = không báo) */
     tvBeat: 0.8, /* video dừng xong nghỉ mấy giây rồi câu hỏi mới lên */
@@ -735,13 +736,14 @@
     profProgT: 'Tiến độ', profProgS: 'Kết quả, thời gian học, kỹ năng còn yếu', /* thẻ vào trang Tiến độ ở Hồ sơ (chỉ hiện trên điện thoại: thanh dưới không có mục Tiến độ; anh chốt 18/12/2026) */
     appPart: 'trên app', /* nhãn đi kèm số phút phần học trên app của một buổi, ở khóa tính cố định thời lượng buổi (Lộ trình, danh sách buổi trong bài học) */
     /* Video tương tác (src/js/views/tvideo.js) */
-    tvIntro: 'Video dừng ở câu hỏi, bạn trả lời rồi video chạy tiếp theo câu trả lời.', tvStart: 'Bắt đầu xem', tvResume: 'Xem tiếp', tvLen: 'Khoảng {phut} phút · có câu hỏi xen giữa', tvPaused: 'Video đang dừng', tvTap: 'Chạm vào video để phát',
-    tvSeg: 'Đoạn {n}', tvCue: 'Sắp tới câu {n}', tvCueStop: 'Dừng một chút, tới câu {n}', tvCueX: 'Sắp có câu hỏi', tvQx: 'Câu luyện thêm', tvHome: 'Về chỗ đang học', tvCnt: '{n}/{t} câu', tvMark: 'Câu {n}, phút {t}', tvMarkGo: 'Bấm để xem lại đoạn này', tvQ: 'Câu {n}', tvAskL: 'Câu hỏi trong video', tvSend: 'Trả lời', tvReplay: 'Xem lại đoạn này', tvOk: 'Đúng rồi', tvNo: 'Chưa đúng', tvAns: 'Đáp án: {a}', tvYou: 'Bạn chọn: {a}',
-    tvNext: 'Xem tiếp', tvAgain: 'Xem lại đoạn này', tvToEnd: 'Xem kết quả', tvNextIs: 'Tiếp theo: {ten}', tvHold: 'Dừng để đọc', tvHint: 'Xem lại đoạn này rồi thử lần nữa. Kết quả tính theo lần trả lời đầu, nên bạn cứ thử thoải mái.', tvSkip: 'Đi tiếp', tvAnsLock: 'Đáp án mở khi bạn xem xong video.', tvRv: 'Ôn xong video!', tvRvX: 'Kết quả ghi nhận vẫn là lần làm đầu.', tvFoot: 'Xem hết video để ghi nhận kết quả', tvNoAsk: 'Bạn đã xem hết video.', tvWatchAgain: 'Xem lại video từ đầu',
+    tvDesc: 'Bài học có {n} điểm tương tác đang chờ bạn. Muốn xem lại đoạn nào, bấm vào chấm của đoạn đó trên hành trình ngay bên dưới video.', tvIntro: 'Bạn trả lời thế nào, bài giảng đi tiếp theo hướng đó.', tvStart: 'Bắt đầu xem', tvResume: 'Xem tiếp', tvLen: 'Khoảng {phut} phút · có câu hỏi xen giữa', tvPaused: 'Bài giảng đang dừng', tvTap: 'Chạm vào khung hình để phát. Nếu đang có quảng cáo thì bài học chạy ngay sau đó.',
+    tvSeg: 'Đoạn {n}', tvCue: 'Sắp tới câu {n}', tvCueStop: 'Dừng một chút, tới câu {n}', tvCueX: 'Sắp có câu hỏi', tvQx: 'Câu luyện thêm', tvHome: 'Về chỗ đang học', tvCnt: '{n}/{t} câu', tvMark: 'Câu {n}, phút {t}', tvMarkGo: 'Bấm để xem lại đoạn này', tvQ: 'Câu {n}', tvAskL: 'Câu hỏi trong bài giảng', tvSend: 'Trả lời', tvReplay: 'Xem lại đoạn này', tvOk: 'Đúng rồi', tvNo: 'Chưa đúng', tvAns: 'Đáp án: {a}', tvYou: 'Bạn chọn: {a}',
+    tvNext: 'Xem tiếp', tvAgain: 'Xem lại đoạn này', tvToEnd: 'Xem kết quả', tvNextIs: 'Tiếp theo: {ten}', tvHold: 'Dừng để đọc', tvHint: 'Xem lại đoạn này rồi thử lần nữa. Kết quả tính theo lần trả lời đầu, nên bạn cứ thử thoải mái.', tvSkip: 'Đi tiếp', tvAnsLock: 'Đáp án mở khi bạn xem xong bài giảng.', tvRv: 'Ôn xong bài giảng!', tvRvX: 'Kết quả ghi nhận vẫn là lần làm đầu.', tvFoot: 'Xem hết bài giảng để ghi nhận kết quả', tvNoAsk: 'Bạn đã xem hết bài giảng.', tvWatchAgain: 'Xem lại bài giảng từ đầu',
+    tvBr: 'Bài giảng chuyển sang phần giải thích cho: {a}', tvBrOk: 'Bài giảng chuyển sang phần nói rõ vì sao đúng', tvBrGo: 'Xem giải thích', tvBrTime: 'Giải thích {a} / {b}', tvTapF: 'Bấm để xem tiếp', tvBrX: 'Bài giảng chuyển sang phần giải thích chỗ chưa đúng', tvBrTag: 'Giải thích cho câu trả lời của bạn',
     tvPlay: 'Phát', tvPause: 'Tạm dừng', tvBack: 'Lùi 10 giây', tvRate: 'Tốc độ phát',
-    tvNoneT: 'Video đang được cập nhật', tvNoneX: 'Bài này chưa có video. Bạn bấm Bỏ qua để làm hoạt động khác trước, video xong sẽ hiện ở đây.',
-    tvErrGone: 'Video này đang không mở được', tvErrGoneX: 'Video có thể đã bị gỡ hoặc không cho phát trong app. Bạn vẫn làm được các câu hỏi của bài.', tvErrNet: 'Chưa tải được video YouTube', tvErrNetX: 'Bạn kiểm tra mạng rồi thử lại. Nếu mạng ở nơi bạn chặn YouTube, bạn vẫn làm được các câu hỏi của bài.',
-    tvOpenYt: 'Mở trên YouTube', tvNoVid: 'Làm câu hỏi, không xem video', tvRetry: 'Thử lại', tvNoNote: 'Đoạn này chỉ có trong video.',
+    tvNoneT: 'Bài giảng đang được cập nhật', tvNoneX: 'Bạn bấm Bỏ qua để làm hoạt động khác trước, bài giảng xong sẽ hiện ở đây.',
+    tvErrGone: 'Bài giảng này đang không mở được', tvErrGoneX: 'Video có thể đã bị gỡ hoặc không cho phát trong app. Bạn vẫn làm được các câu hỏi của bài.', tvErrNet: 'Chưa tải được bài giảng', tvErrNetX: 'Bạn kiểm tra mạng rồi thử lại. Nếu mạng ở nơi bạn chặn YouTube, bạn vẫn làm được các câu hỏi của bài.',
+    tvOpenYt: 'Mở trên YouTube', tvNoVid: 'Làm câu hỏi, không xem bài giảng', tvRetry: 'Thử lại', tvNoNote: 'Đoạn này chỉ có trong bài giảng.',
     fmtNote: 'Tổng thời gian khoảng 172 phút. Nguồn: định dạng đề VSTEP.3-5 của Trung tâm Khảo thí ĐHQGHN.',
     fmtNoteToeic: 'Tổng 200 câu, khoảng 120 phút, thang điểm 10–990 (Nghe 5–495, Đọc 5–495). Bài thi do ETS xây dựng; The Tutors không đại diện cho ETS.',
     earlyOther: 'Khóa {kythi} được giảm cùng số tiền này.', /* dòng thêm ở dải Early bird khi có kỳ thi bán giá riêng */
@@ -858,7 +860,7 @@
     { id: 'kind:hot', name: 'Chạm chọn từ', text: 'Chạm vào từ hoặc cụm từ đúng theo yêu cầu. Chạm lại để bỏ chọn.', on: true },
     { id: 'kind:cat', name: 'Phân loại', text: 'Bấm một thẻ trước, rồi bấm nhóm để xếp thẻ vào. Bấm thẻ trong nhóm để đưa ra lại.', on: true },
     { id: 'kind:ar', name: 'Đọc to', text: 'Bấm Thu âm rồi đọc to câu mẫu. App nghe và chấm theo câu chuẩn. Lần đầu trình duyệt sẽ hỏi quyền dùng micro.', on: true },
-    { id: 'kind:tvideo', name: 'Video tương tác', text: 'Bấm phát để xem. Tới chỗ có câu hỏi, video dừng lại; bạn trả lời rồi video chạy tiếp theo câu trả lời đó. Điểm tính theo lần trả lời đầu.', on: true },
+    { id: 'kind:tvideo', name: 'Video tương tác', text: 'Bấm phát để xem. Tới chỗ có câu hỏi, bài giảng dừng lại. Bạn chọn đáp án nào, bài giảng giải thích đúng đáp án đó rồi đi tiếp. Điểm tính theo lần trả lời đầu.', on: true },
     { id: 'kind:type', name: 'Gõ đáp án', text: 'Gõ đáp án vào ô rồi bấm Kiểm tra. Chú ý chính tả.', on: true },
     { id: 'kind:cards', name: 'Flashcard', text: 'Bấm từng thẻ để lật xem nghĩa và nghe đọc. Lật hết thẻ là qua bước tiếp.', on: true },
     { id: 'kind:theory', name: 'Lý thuyết', text: 'Đọc bảng tóm tắt bên cạnh, rồi chọn đáp án để kiểm tra mình đã hiểu chưa.', on: true },

@@ -29,7 +29,7 @@
     { id: 'aptis-b2', fit: 'Đã đạt B1 cả 4 kỹ năng, muốn lên B2', way: 'Luyện dạng đề B2 đủ 5 phần thi Aptis, có thi thử', altOf: '', out: '', exam: 'APTIS', target: 'B2', targetName: 'B2 cả 4 kỹ năng', band: 'Core từ 40/50', owned: false, content: false, sessions: 24,
       cover: '', short: 'Lên B2 với ngữ pháp nâng cao, đọc nghe bài dài và email trang trọng.' }
   ];
-  A.findCourse = (id) => A.COURSES.find((c) => c.id === id) || (id === 'vstep' ? A.COURSES[0] : null);
+  A.findCourse = (id) => A.COURSES.find((c) => c.id === id && !(A.examOff && A.examOff(c.exam))) || (id === 'vstep' ? A.COURSES[0] : null);
   /* Ảnh bìa khóa: c.cover là link ảnh (tỉ lệ khoảng 3:1). Để trống thì vẽ bìa mặc định: tranh trang trí không có chữ
      (tên kỳ thi và trình độ đã có ở thân thẻ). Màu theo kỳ thi; bậc thang lên đỉnh, cờ (giữa cờ là logo trung tâm) cắm ở bậc ứng với trình độ của khóa. */
   const STEP = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, '5.5': 3, '6': 4, '6.5': 4, 450: 2, 550: 3, 650: 4, 750: 5 };

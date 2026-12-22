@@ -454,7 +454,7 @@
     html() {
       const mine = A.COURSES.filter((c) => c.owned);
       /* Hai tab: Đã sở hữu (khi có khóa) và Theo mục tiêu. Người chưa có khóa mở thẳng vào Theo mục tiêu */
-      const MO = A.monthsOn && A.monthsOn(), myEx = MO ? A.examList(true).filter((e) => mine.some((c) => c.exam === e)) : [];
+      const MO = A.monthsOn && A.monthsOn(), myEx = MO ? A.examList().concat(Object.keys(A.PATHS || {})).filter((e, i, L) => L.indexOf(e) === i && mine.some((c) => c.exam === e)) : [];
       const tabs = (mine.length ? [['own', MO ? T_('tabMine', 'Mục tiêu của tôi') : T_('tabOwned', 'Đã sở hữu'), MO ? '' : mine.length]] : []).concat(gui ? [['goal', (A.GOAL || {}).tabName || 'Theo mục tiêu', '']] : []);
       if (!tabs.some((t) => t[0] === tab)) tab = tabs.length ? tabs[0][0] : '';
       const bar = tabs.length > 1 ? `<div class="filters cm-tabs" role="group" aria-label="${esc(T_('tabsAria', 'Nhóm khóa học'))}" data-tour-at="ctabs">${tabs.map((t) => `<button data-ctab="${t[0]}" aria-pressed="${tab === t[0]}"${t[0] === 'goal' ? ' data-tour-at="goalplan"' : ''}>${t[0] === 'goal' ? icon.sparkle(15) + ' ' : ''}${esc(t[1])}${t[2] !== '' ? ` <small>${t[2]}</small>` : ''}</button>`).join('')}</div>` : '';

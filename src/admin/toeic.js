@@ -36,7 +36,7 @@
     };
     const rangeOf = (g) => clock(g.from) + ' đến ' + (+g.to > 0 ? clock(g.to) : 'hết');
     const timeF = (path, label, i, w, hint) => { const id = X.fid(), v = gv(path); return `<div class="st-f sm st-tvt"><label for="${id}">${label}</label><input id="${id}" class="st-in mono" inputmode="decimal" data-tvt="${PA(path)}" value="${w === 'to' && !(+v > 0) ? '' : clock(v)}" placeholder="${w === 'to' ? 'hết video' : '0:00'}"><button type="button" class="st-chip" data-tva="stamp" data-sp="${PA(path)}">${I.pin} Lấy mốc <span data-tvnow></span></button>${hint ? `<small class="st-hint">${hint}</small>` : ''}</div>`; };
-    const linkTx = (u, own) => { const s = String(u || '').trim(); if (!s) return own ? '' : '<span class="st-mute">Dán link video YouTube của bài. Video để “Không công khai” vẫn dùng được, miễn là cho phép nhúng.</span>'; const y = tv.ytId(s); return y ? `<span class="st-tvok">${I.ok} Đã nhận video YouTube, mã ${esc(y)}</span>` : tv.isFile(s) ? `<span class="st-tvok">${I.ok} File video trong app</span>` : `<span class="st-tvbad">${I.warn} Chưa nhận ra link YouTube. Mở video, bấm Chia sẻ, sao chép link rồi dán lại.</span>`; };
+    const linkTx = (u, own) => { const s = String(u || '').trim(); if (!s) return own ? '' : '<span class="st-mute">Dán link video YouTube của bài. Video để “Không công khai” vẫn dùng được, miễn là cho phép nhúng. Muốn ít quảng cáo: đăng trên kênh của trung tâm, không bật kiếm tiền, không dùng nhạc hay hình có bản quyền. YouTube vẫn có quyền tự chèn, muốn chắc chắn không có thì dùng link file mp4.</span>'; const y = tv.ytId(s); return y ? `<span class="st-tvok">${I.ok} Đã nhận video YouTube, mã ${esc(y)}</span>` : tv.isFile(s) ? `<span class="st-tvok">${I.ok} File video trong app</span>` : `<span class="st-tvbad">${I.warn} Chưa nhận ra link YouTube. Mở video, bấm Chia sẻ, sao chép link rồi dán lại.</span>`; };
     const linkF = (path, label, o) => { const id = X.fid(); return `<div class="st-f wide"><label for="${id}">${label}</label><input id="${id}" class="st-in" data-sp="${PA(path)}" data-tvlink="${o && o.own ? 1 : 0}" value="${esc(gv(path) || '')}" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false"><small class="st-hint" data-tvlinkm>${linkTx(gv(path), o && o.own)}</small>${o && o.own ? `<button type="button" class="st-drop" data-sa="unset" data-sp="${PA(path)}" title="Dùng lại video chung">${I.x}</button>` : ''}</div>`; };
 
     function segHTML(p, q, S, i) {
@@ -53,7 +53,10 @@
         : goSel(S, i, gp.concat('goOk'), 'Trả lời đúng', dflt) + goSel(S, i, gp.concat('goNo'), 'Trả lời sai', dflt)
           + (g.next ? goSel(S, i, gp.concat('next'), 'Còn lại', nx) : '')
           + (hasBy ? `<p class="st-hint">Riêng từng phương án (để trống thì theo dòng Trả lời đúng, Trả lời sai ở trên):</p>` + letters.map((o, j) => goSel(S, i, gp.concat('goBy', j), `${esc(o)}${j === okI ? ' <small>· đáp án</small>' : ''}`, 'Theo Trả lời ' + (j === okI ? 'đúng' : 'sai'))).join('')
-            : byOpt ? `<div class="st-addons"><button type="button" class="st-chip" data-tva="by" data-sp="${PA(gp)}">${I.plus} Rẽ riêng theo từng phương án</button></div>` : '');
+            + (Array.isArray(g.whyBy) ? '' : `<div class="st-addons"><button type="button" class="st-chip" data-tva="why" data-sp="${PA(gp)}">${I.plus} Viết lời giải thích riêng từng phương án</button></div>`)
+            : byOpt ? `<div class="st-addons"><button type="button" class="st-chip" data-tva="by" data-sp="${PA(gp)}">${I.plus} Rẽ riêng theo từng phương án</button>${Array.isArray(g.whyBy) ? '' : `<button type="button" class="st-chip" data-tva="why" data-sp="${PA(gp)}">${I.plus} Viết lời giải thích riêng từng phương án</button>`}</div>` : '')
+          + (byOpt && Array.isArray(g.whyBy) ? `<p class="st-hint">Lời giải thích hiện ngay sau khi chọn (để trống thì dùng ô Giải thích của câu hỏi; phương án đã có đoạn video riêng thì để video nói):</p>` + letters.map((o, j) => X.text(gp.concat('whyBy', j), o + (j === okI ? ' · đáp án' : ''), { wide: true, opt: true })).join('') : '')
+          + (tv.outs(g).some((a) => !tv.hasOwn(q, i, a)) ? `<div class="st-addons"><button type="button" class="st-chip" data-tva="exps" data-sp="${PA(gp)}">${I.plus} Tạo đoạn video giải thích cho từng câu trả lời</button></div><p class="st-hint">Dùng khi thầy quay riêng phần giảng cho từng đáp án (có thể để cuối video). App tạo sẵn các đoạn và nối đường đi, bạn chỉ cần đặt giờ.</p>` : '');
       return `<div class="st-tvs on" data-di="${i}" data-tvid="${esc(g.id)}">${headH}<div class="st-fields st-tvb">
         ${X.text(gp.concat('name'), 'Tên đoạn (học viên thấy dưới video)', { wide: true, ph: 'Ví dụ: Tính từ đứng trước danh từ' })}
         ${timeF(gp.concat('from'), 'Bắt đầu', i, 'from')}${timeF(gp.concat('to'), 'Dừng ở', i, 'to')}
@@ -112,7 +115,7 @@
       const t = Math.round(nowT() * 10) / 10, same = S.filter((g) => (tv.srcOf(q, g) || {}).key === P.key);
       if (same.some((g) => g.ask && Math.abs((+g.to || -9) - t) < 1)) return X.toast('Đã có điểm chạm ở ' + clock(t) + '.');
       P.pl.pause(); X.snap(); const ng = { id: newId(S), name: '', note: '', from: 0, to: t, ask: X.SUBTPL('mc') };
-      const g = same.find((x) => t > (+x.from || 0) + 0.5 && (!(+x.to > 0) || t < +x.to - 0.5));
+      /* đoạn giải thích riêng (không có câu hỏi, có đoạn khác trỏ tới) thì không cắt */ const refs = new Set([].concat(...S.map((x) => [x.goOk, x.goNo].concat(Array.isArray(x.goBy) ? x.goBy : [])))), g = same.filter((x) => x.ask || !x.next || !refs.has(x.id)).find((x) => t > (+x.from || 0) + 0.5 && (!(+x.to > 0) || t < +x.to - 0.5));
       if (g) { ng.from = +g.from || 0; ng.name = g.name; ng.note = g.note; g.name = ''; g.note = ''; g.from = t; if (g.src) ng.src = g.src; S.forEach((x) => { ['goOk', 'goNo', 'next'].forEach((f) => { if (x[f] === g.id) x[f] = ng.id; }); if (Array.isArray(x.goBy)) x.goBy = x.goBy.map((y) => (y === g.id ? ng.id : y)); }); S.splice(S.indexOf(g), 0, ng); }
       else { const l = same[same.length - 1]; ng.from = l ? Math.min(+l.to || 0, t) : 0; S.push(ng); }
       open = ng.id; scrollTo = ng.id; X.changed(true); X.toast('Đã thêm điểm chạm ở ' + clock(t) + '. Soạn câu hỏi ở bên trái, rồi phát tiếp tới chỗ sau.');
@@ -149,8 +152,19 @@
       }
       if (a === 'add') { const q = gv(p), S = q.segs, l = S[S.length - 1]; X.snap(); const g = { id: newId(S), name: '', note: '', from: l ? +l.to || 0 : 0, to: 0 }; S.push(g); open = g.id; scrollTo = g.id; return X.changed(true); }
       if (a === 'rm') { const S = gv(p).segs, i = +b.dataset.i; X.snap(); const [g] = S.splice(i, 1); const ch = unlink(S, g.id).map((x) => S.indexOf(x) + 1); X.toast(ch.length ? 'Đã xóa. Đoạn ' + ch.join(', ') + ' đang rẽ tới đó nên đã về mặc định, bạn kiểm tra lại đường đi.' : 'Đã xóa đoạn. Bấm Hoàn tác nếu xóa nhầm.'); return X.changed(true); }
-      if (a === 'noask') { const g = gv(p); X.snap(); ['ask', 'goBy', 'goOk', 'goNo'].forEach((f) => delete g[f]); return X.changed(true); }
+      if (a === 'noask') { const g = gv(p); X.snap(); ['ask', 'goBy', 'goOk', 'goNo', 'whyBy'].forEach((f) => delete g[f]); return X.changed(true); }
       if (a === 'by') { const g = gv(p); X.snap(); const n = g.ask.kind === 'tf' ? 2 : (g.ask.opts || []).length; g.goBy = Array(n).fill(''); return X.changed(true); }
+      if (a === 'why') { const g = gv(p); X.snap(); g.whyBy = Array(g.ask.kind === 'tf' ? 2 : (g.ask.opts || []).length).fill(''); return X.changed(true); }
+      /* Mỗi câu trả lời chưa có đoạn giải thích riêng: thêm một đoạn ngay sau đoạn hỏi, nối sẵn đường đi rồi về chỗ bài giảng đang tới */
+      if (a === 'exps') {
+        const q = gv(p.slice(0, -2)), S = q.segs, i = p[p.length - 1], g = S[i], k = g.ask, to = (x) => { const t = tv.target(q, i, x); return t < 0 ? '@het' : t === i ? (S[i + 1] ? S[i + 1].id : '@het') : S[t].id; };
+        const whyTx = (y, x) => (x.opt != null && (y.whyBy || [])[x.opt]) || k.ex || ''; const need = tv.outs(g).filter((x) => !tv.hasOwn(q, i, x)).map((x) => ({ x, next: to(x) })); X.snap();
+        const made = []; need.forEach(({ x, next }) => {
+          const o = x.opt == null ? '' : k.kind === 'tf' ? ['Đúng', 'Sai'][x.opt] : k.opts[x.opt] || 'phương án ' + 'ABCDEFGH'[x.opt], n = { id: newId(S.concat(made)), note: whyTx(g, x), name: x.ok ? (o ? o + ': vì sao đúng' : 'Vì sao đúng') : o ? o + ': vì sao chưa đúng' : 'Chỗ hay nhầm', from: 0, to: 0, next };
+          if (x.opt == null) g[x.ok ? 'goOk' : 'goNo'] = n.id; else { const len = k.kind === 'tf' ? 2 : k.opts.length; g.goBy = Array.from({ length: len }, (_, j) => (g.goBy || [])[j] || ''); g.goBy[x.opt] = n.id; } made.push(n);
+        });
+        S.splice(i + 1, 0, ...made); X.toast('Đã thêm ' + made.length + ' đoạn giải thích. Đặt giờ bắt đầu, giờ dừng cho từng đoạn.'); return X.changed(true);
+      }
       if (a === 'paste') {
         X.modal('Dán danh sách đoạn', `<p class="st-hint">Mỗi dòng một đoạn: giờ bắt đầu, giờ dừng, tên đoạn, ghi chú. Các cột cách nhau bằng dấu | hoặc Tab (dán thẳng từ Excel, Google Sheet). Đặt câu hỏi và chỗ rẽ sau khi dán.</p><textarea id="st-tvx" class="st-in st-ta mono" rows="10" placeholder="0:00 | 1:24 | Mỗi từ loại có một chỗ đứng | Danh từ đứng đầu câu và sau động từ"></textarea>`, 'Thêm đoạn').then((r) => {
           if (!r) return; const L = r.el.querySelector('#st-tvx').value.split('\n').filter((x) => x.trim()).map((l) => l.split(l.includes('\t') ? '\t' : '|').map((x) => x.trim())); r.close();
@@ -170,11 +184,11 @@
 
     return {
       form,
-      tpl: () => ({ kind: 'tvideo', instr: 'Xem video và trả lời câu hỏi khi video dừng.', p: '', src: '', segs: [{ id: 'd1', name: '', note: '', from: 0, to: 0 }], ex: '' }),
+      tpl: () => ({ kind: 'tvideo', instr: '', p: '', src: '', segs: [{ id: 'd1', name: '', note: '', from: 0, to: 0 }], ex: '' }),
       /* Giữ dữ liệu khớp sau mỗi lần sửa */
-      fix(q) { (q.segs || []).forEach((g) => { if (!g) return; if (g.ask) { X.fixPage(g.ask); const n = g.ask.kind === 'tf' ? 2 : g.ask.kind === 'mc' ? (g.ask.opts || []).length : 0; if (Array.isArray(g.goBy)) { if (!n) delete g.goBy; else g.goBy.length > n && (g.goBy.length = n); } } }); },
+      fix(q) { (q.segs || []).forEach((g) => { if (!g) return; if (g.ask) { X.fixPage(g.ask); const n = g.ask.kind === 'tf' ? 2 : g.ask.kind === 'mc' ? (g.ask.opts || []).length : 0; ['goBy', 'whyBy'].forEach((f) => { if (Array.isArray(g[f])) { if (!n) delete g[f]; else g[f].length > n && (g[f].length = n); } }); } }); },
       /* Phương án bị xóa / đổi chỗ thì đường rẽ của phương án đó đi theo */
-      opts(p, from, to) { if (p[p.length - 2] !== 'ask' || p[p.length - 1] !== 'opts') return; const g = gv(p.slice(0, -2)); if (!Array.isArray(g.goBy)) return; const n = (gv(p) || []).length + (to == null ? 1 : 0), B = Array.from({ length: n }, (_, j) => g.goBy[j] || ''), [x] = B.splice(from, 1); if (to != null) B.splice(to, 0, x); g.goBy = B; }
+      opts(p, from, to) { if (p[p.length - 2] !== 'ask' || p[p.length - 1] !== 'opts') return; const g = gv(p.slice(0, -2)); ['goBy', 'whyBy'].forEach((f) => { if (!Array.isArray(g[f])) return; const n = (gv(p) || []).length + (to == null ? 1 : 0), B = Array.from({ length: n }, (_, j) => g[f][j] || ''), [x] = B.splice(from, 1); if (to != null) B.splice(to, 0, x); g[f] = B; }); }
     };
   };
 })(window.App);

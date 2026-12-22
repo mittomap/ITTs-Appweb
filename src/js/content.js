@@ -45,7 +45,7 @@
   A.contentFill = (k, v, def) => {
     def = def || FILL0[k];
     /* 22/12/2026: kỳ thi, giá theo kỳ thi thêm sau (TOEIC): bản đã lưu thiếu thì lấy bản gốc, giữ mọi giá trị đã sửa */
-    if ((k === 'EXAMS' || k === 'PATHS' || k === 'LEVEL_COLORS') && isO(v) && isO(FILLP[k])) return Object.assign(clone(FILLP[k]), clone(v));
+    if ((k === 'EXAMS' || k === 'PATHS' || k === 'LEVEL_COLORS') && isO(v) && isO(FILLP[k])) { v = Object.assign(clone(FILLP[k]), clone(v)); if (k === 'EXAMS') Object.keys(v).forEach((e) => { if (isO(v[e]) && v[e].on == null) v[e].on = true; }); return v; }
     /* 22/12/2026: anh chốt chuyển khoản QR; bản đã lưu trước đó (chưa có qrLive) còn bật ví chưa nối cổng thì tắt */
     if (k === 'PAYMENT' && isO(v) && v.qrLive === undefined && Array.isArray(v.methods)) v = Object.assign(clone(v), { methods: v.methods.map((m) => (m && ['momo', 'zalopay', 'vnpay'].includes(m.id) ? Object.assign({}, m, { on: false }) : m)) });
     if (k === 'COURSE_MAP' && isO(v) && v.examOrder === 'VSTEP, APTIS') v = Object.assign(clone(v), { examOrder: def.examOrder });

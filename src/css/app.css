@@ -586,15 +586,15 @@ button.ses-h:hover{background:var(--soft2)}
 .ptype{font-style:normal;display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:none;vertical-align:1px;margin-left:4px;color:var(--pc);background:var(--pb)}
 .pt-vocab{--pc:#1D4ED8;--pb:#E3ECFF}
 .pt-notice{--pc:#6D28D9;--pb:#EFE7FF}
-.pt-video,.pt-video2{--pc:#1D4ED8;--pb:#E3ECFF}
+.pt-video,.pt-video2,.pt-youtube{--pc:#1D4ED8;--pb:#E3ECFF}
 .pt-grammar{--pc:#A14A06;--pb:#FFF0D6}
-.pt-practice{--pc:#0F766E;--pb:#DBF4EF}
+.pt-practice,.pt-choose,.pt-arrange,.pt-listen,.pt-speak{--pc:#0F766E;--pb:#DBF4EF}
 .pt-exam{--pc:#fff;--pb:#253041}
 [data-theme=dark] .pt-vocab{--pc:#93B4FF;--pb:rgba(59,110,255,.18)}
 [data-theme=dark] .pt-notice{--pc:#C4A8FF;--pb:rgba(139,92,246,.2)}
-[data-theme=dark] .pt-video,[data-theme=dark] .pt-video2{--pc:#9DBDFF;--pb:rgba(59,130,246,.2)}
+[data-theme=dark] .pt-video,[data-theme=dark] .pt-video2,[data-theme=dark] .pt-youtube{--pc:#9DBDFF;--pb:rgba(59,130,246,.2)}
 [data-theme=dark] .pt-grammar{--pc:#FBBF6A;--pb:rgba(245,158,11,.18)}
-[data-theme=dark] .pt-practice{--pc:#5EDCC9;--pb:rgba(20,184,166,.18)}
+[data-theme=dark] .pt-practice,[data-theme=dark] .pt-choose,[data-theme=dark] .pt-arrange,[data-theme=dark] .pt-listen,[data-theme=dark] .pt-speak{--pc:#5EDCC9;--pb:rgba(20,184,166,.18)}
 [data-theme=dark] .pt-exam{--pc:#fff;--pb:#475569}
 .prog-card .tag.up{background:var(--soft);color:var(--ink2)}
 .prog-card .ptype{font-size:12px;padding:3px 10px;margin-left:0}
@@ -3613,9 +3613,18 @@ button.afi-prog{cursor:pointer}
 .afi-new li>span{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
 .afi-new small{font-size:13px;color:var(--mute)}
 .afi-new .btn{flex:none}
-.afi-fr{margin-bottom:10px}
+.afi-ag{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer}
+.afi-ag input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--red)}
+.afi-new li>.afi-vr{flex-direction:row;align-items:center;flex:none;gap:6px;flex-wrap:nowrap}
+.afi-fr{margin-bottom:10px;justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.afi-all{justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.vc-dlg{display:flex;flex-direction:column;gap:12px;max-width:460px}
+.vc-img{display:block;width:auto;max-width:100%;height:auto;max-height:56vh;margin:0 auto;border-radius:14px}
+.vc-act{display:flex;gap:8px;flex-wrap:wrap}
+.vc-act .btn{flex:1 1 auto}
 .afi-code{letter-spacing:.04em;white-space:nowrap}
 .afi-new .afi-code{font-size:17px;user-select:all}
+@media (max-width:480px){.afi-new li:has(.afi-code){flex-wrap:wrap}.afi-new li:has(.afi-code)>.afi-vr{width:100%}.afi-new li:has(.afi-code) .btn{flex:1}}
 /* ---------- Video tương tác (TOEIC, src/js/views/tvideo.js), tiền tố tv- ----------
    Khung cao cố định để trang không nhảy. Câu hỏi trượt lên ở vùng dưới, video thu nhỏ lại; không phủ gì lên trình phát YouTube đang mở. */
 .quiz:has(.tv){overflow:clip} /* để hàng nút của câu hỏi dính được ở đáy màn hình */
@@ -3729,3 +3738,23 @@ button.afi-prog{cursor:pointer}
 #g-cmp .sec-h .b-link{font-size:14px}
 #g-cmp .sec-h button.b-link{background:none;border:0;padding:4px 0;cursor:pointer;font:inherit;font-size:14px}
 @media (max-width:640px){.g-hero .g-adv~.acts{flex-direction:column;align-items:stretch}.g-hero .g-adv~.acts .btn{width:100%;justify-content:center;white-space:normal}}
+/* Gợi ý, mẹo dễ thấy hơn (họp 21/12/2026: "gợi ý quá mờ nhạt"): chữ 15px màu chữ chính, bóng đèn màu hổ phách; dòng gợi ý dẫn đi luyện có nền nhạt. docs/10 mục 36 */
+.wk-hint{position:relative;width:fit-content;max-width:100%;padding:10px 14px 10px 40px;border-radius:12px;background:var(--ambT);color:var(--ink);font-size:15px;line-height:1.5}
+.wk-hint>svg{position:absolute;left:14px;top:13px;width:17px;height:17px;color:var(--amb)}
+.wk-hint a{font-weight:600}.wk-hint a.muted{font-weight:500;color:var(--ink2)}
+.pl-miss{font-size:15px;line-height:1.5;color:var(--ink2)}
+.pl-miss>svg{width:17px;height:17px;color:var(--amb)}
+.tm-tips li,.nt-tips,.qx-tip{font-size:15px}
+.qx-tip{color:var(--ink)}
+.nt-tips{color:var(--ink)}.qx-tip svg{color:var(--amb)}
+.mind .mind-h{font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.tip{color:var(--ink)}
+.hint-q{width:32px;height:32px;background:var(--acT);color:var(--acI);border-color:transparent}
+.btn[data-act="hint"]>svg,.btn[data-hint]>svg{color:var(--amb)}
+.rec .hint{color:var(--ink2)}
+.wk-hint a:not(.muted){color:var(--acI)}
+.self-tip,.tt-hint,.qt-hint,.cp-hint,.lock-msg,.cd-next{font-size:15px}
+.gl-hint{font-size:15px}
+.self-tip,.tt-hint,.qt-hint,.gl-hint{color:var(--ink2)}
+[data-theme=dark] .qx-tip{background:rgba(255,255,255,.08)}
+[data-theme=dark] mark.ev{color:#3B2A00}

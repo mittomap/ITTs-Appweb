@@ -13,3 +13,4 @@ Repo web: `itts-app-web-info`. Đọc file này khi đổi khóa, giá, route, c
 - Tên repo: GitHub không phân biệt hoa thường (`ITTs-Appweb` trong workflow = `itts-appweb`), nhưng thư mục clone trên máy Linux là `itts-appweb`.
 - Kỳ thi mới (TOEIC): bên web nhiều chỗ cũng viết cứng VSTEP, APTIS; danh sách ở `docs/luong/trang-ban-hang.md` của repo web.
 - Tài trợ thành viên (`docs/luong/afi.md`) chỉ có ở app; web chỉ nhắc ở Chính sách bảo mật (họ tên, số điện thoại của tài khoản dùng mã được gửi lên máy chủ). Muốn giới thiệu trên web thì link sang app, không dựng trang kích hoạt ở web.
+- Ẩn cả một kỳ thi: `EXAMS[kỳ thi].on === false` (admin app › Thông tin kỳ thi). `A.COURSES`, `A.PATHS` vẫn chứa đủ, nên web phải tự lọc theo `A.EXAMS[ex].on` khi đồng bộ (khóa, giá, trang kỳ thi, form).

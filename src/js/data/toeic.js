@@ -144,9 +144,12 @@
     { skill: 'listening', time: '~45 phút', parts: 'Part 1 đến 4, 100 câu', what: 'Part 1: 6 câu tả tranh. Part 2: 25 câu hỏi – đáp. Part 3: 39 câu hội thoại. Part 4: 30 câu bài nói ngắn' },
     { skill: 'reading', time: '75 phút', parts: 'Part 5 đến 7, 100 câu', what: 'Part 5: 30 câu điền từ. Part 6: 16 câu điền đoạn. Part 7: 54 câu đọc hiểu' }
   ];
+  Object.values(A.EXAMS).forEach((E) => { if (E.on == null) E.on = true; });
+  /* Công tắc của kỳ thi (admin › Thông tin kỳ thi › Kỳ thi › Đang hiện trên app): tắt thì khóa, giá, gợi ý, bài mẫu của kỳ thi đó biến khỏi app và trang bán.
+     Người đã có khóa của kỳ thi vẫn học bình thường. Trang quản trị và khung xem trước (A.PV) luôn thấy đủ để soạn tiếp. */
+  A.examOff = (ex) => !window.ITTS_ADMIN && !A.PV && !!(A.EXAMS || {})[ex] && A.EXAMS[ex].on === false && !(A.COURSES || []).some((c) => c && c.exam === ex && c.owned);
+  A.shownCourses = () => (A.COURSES || []).filter((c) => c && !A.examOff(c.exam));
   /* Danh sách kỳ thi theo thứ tự trong admin (COURSE_MAP.examOrder); code mới dùng hàm này, không viết cứng tên kỳ thi */
-  A.examList = (all) => { const P = A.PATHS || {}, ord = String((A.COURSE_MAP || {}).examOrder || '').split(/[,\s]+/).filter((e) => P[e]); Object.keys(P).forEach((e) => { if (!ord.includes(e)) ord.push(e); }); return [...new Set(ord)].filter((e) => all || !A.examHidden(e)); };
-  /* Ẩn kỳ thi (admin › Thông tin kỳ thi › Kỳ thi ẩn khỏi app): người đã có khóa của kỳ đó vẫn thấy để học tiếp */
-  A.examHidden = (e) => String((A.COURSE_MAP || {}).examHide || '').toUpperCase().split(/[,\s]+/).includes(String(e).toUpperCase()) && !(A.COURSES || []).some((c) => c && c.exam === e && c.owned);
+  A.examList = () => { const P = A.PATHS || {}, ord = String((A.COURSE_MAP || {}).examOrder || '').split(/[,\s]+/).filter((e) => P[e]); Object.keys(P).forEach((e) => { if (!ord.includes(e)) ord.push(e); }); return [...new Set(ord)].filter((e) => !A.examOff(e)); };
   A.examFormat = (ex) => ({ APTIS: A.APTIS_FORMAT, TOEIC: A.TOEIC_FORMAT }[ex] || A.VSTEP_FORMAT);
 })(window.App);

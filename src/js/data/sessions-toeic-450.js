@@ -1,144 +1,162 @@
-/* TOEIC 450: nội dung các buổi đã soạn (video tương tác, cấu trúc trang 'tvideo': src/js/views/tvideo.js).
-   Buổi 1 đến 3 là BÀI MẪU để duyệt cách học: gom đủ mọi tình huống của video và mọi dạng câu hỏi (bảng ở docs/luong/hoc-toeic.md, mục Bài mẫu).
-   free: '1' = mở cho mọi người để xem thử (đổi ở trình soạn › Thông tin buổi). Hai video YouTube là video công khai của người khác, mốc dừng lấy theo mục lục trong mô tả video, các mốc ở giữa mục (95, 210, 385, 600 giây) là ước chừng; có video của The Tutors thì thay link và đặt lại mốc trong admin.
-   Video chữ tự dựng: scripts/toeic-mau/dung-video.js. Các buổi còn lại lấy tên từ A.SYLLABUS và hiện "Sắp mở". */
+/* TOEIC 450: nội dung các buổi đã soạn (bài giảng video tương tác, cấu trúc trang 'tvideo': src/js/views/tvideo.js).
+   Buổi 1 đến 3 là BỘ DEMO để duyệt cách học: tên buổi, tên phần, dòng hướng dẫn ghi rõ đang demo tính năng nào (bảng ở docs/luong/hoc-toeic.md, mục Bài mẫu).
+   free: '1' = mở cho mọi người để xem thử (đổi ở trình soạn › Thông tin buổi).
+   Video: mau-re-nhanh, mau-mao-tu tự dựng, giọng đọc máy (scripts/toeic-mau/dung-video.js); mau-video-dai ghép từ 3 tập của VOA Learning English, thuộc miền công cộng (scripts/toeic-mau/dai-voa.sh).
+   Có bài thật thì thay nội dung ba buổi này. Các buổi còn lại lấy tên từ A.SYLLABUS và hiện "Sắp mở". */
 (function (A) {
   A.COURSE_SESSIONS = A.COURSE_SESSIONS || {};
   A.COURSE_SESSIONS['toeic-450'] = [
-    { id: 't45s1', no: 1, free: '1', title: 'Từ loại theo vị trí', sub: 'Nhận ra chỗ cần danh từ, động từ, tính từ, trạng từ (Part 5)', mins: 32,
-      focus: [['Ngữ pháp', 'Danh từ, động từ, tính từ, trạng từ đứng ở đâu trong câu'], ['Dạng đề', 'Part 5: điền từ vào câu'], ['Cách học', 'Video tương tác, rồi bài luyện ngắn']],
+    { id: 't45s1', no: 1, free: '1', title: 'Demo 1: Bài giảng đi theo câu trả lời', sub: 'Chọn đáp án nào, thầy giải thích đúng đáp án đó', mins: 12,
+      focus: [['Demo', 'Mỗi đáp án có đoạn giải thích riêng'], ['Demo', 'Một video dài, 10 điểm tương tác'], ['Demo', 'Thanh hành trình: xem lại từng đoạn']],
       parts: [
-        { key: 'video', name: 'Video', title: 'Tính từ và trạng từ', mins: 18,
-          tips: ['Mỗi chấm trên thanh hành trình là một câu hỏi. Bấm chấm đã trả lời để xem lại đoạn đó.', 'Nhiều trạng từ có đuôi -ly, nhưng well, fast, always thì không.', 'Video nói tiếng Anh. Nghe chưa kịp thì bấm nút 1x để đổi sang 0.75x, hoặc bấm Lùi 10 giây.'],
+        { key: 'video', name: 'Demo rẽ', title: 'Demo: trả lời đúng hay sai, bài giảng đi hướng khác nhau', mins: 5,
+          tips: ['Cách thử: câu 1 chọn sai một đáp án, bài giảng chuyển sang đoạn nói vì sao đáp án đó sai.', 'Bấm Làm lại cả phần rồi chọn đáp án khác, bạn sẽ nghe một đoạn giải thích khác.', 'Bảy câu hỏi là bảy dạng dùng được ngay trong bài giảng.'],
           pages: [
-            { kind: 'tvideo', p: 'Tính từ và trạng từ, từ dễ tới khó', instr: 'Video tiếng Anh của Oxford Online English trên YouTube, dừng 10 lần để hỏi bạn.', src: 'https://www.youtube.com/watch?v=UlNuPWiyK9Y',
+            { kind: 'tvideo', p: 'Demo: chọn đáp án nào, thầy giải thích đúng đáp án đó', instr: 'Có {n} điểm tương tác. Thử chọn sai một câu xem bài giảng rẽ đi đâu.', src: 'assets/toeic/mau-re-nhanh.mp4',
               segs: [
-                { id: 'g1', name: 'Mở đầu', note: 'Tính từ (adjective) nói về người, vật: a careful driver. Trạng từ (adverb) nói rõ cách làm: She drives carefully.', from: 0, to: 50,
-                  ask: { kind: 'tf', p: 'Trong câu này, carefully là trạng từ.', s: 'She drives carefully.', a: true, ex: 'Carefully nói rõ việc lái xe được làm như thế nào, nên là trạng từ.' } },
-                { id: 'g2', name: 'Mức 1: nhận ra tính từ', note: 'Tính từ chỉ làm một việc: nói về danh từ.', from: 50, to: 95,
-                  ask: { kind: 'mc', p: 'Từ nào là tính từ? Our new office is really quiet.', opts: ['office', 'really', 'quiet'], a: 2, ex: 'Quiet nói về văn phòng nên là tính từ. Really là trạng từ, office là danh từ.' } },
-                { id: 'g3', name: 'Mức 1: nhận ra trạng từ', note: 'Trạng từ hay có đuôi -ly, nhưng well, always thì không.', from: 95, to: 142,
-                  ask: { kind: 'hot', p: 'Chạm vào trạng từ trong câu.', s: 'The new manager [[quickly]] answered every difficult question.', ex: 'Quickly cho biết người quản lý trả lời như thế nào. New và difficult là tính từ vì đứng trước danh từ.' }, goNo: '@lai' },
-                { id: 'g4', name: 'Mức 2: đặt tính từ vào đâu', note: 'Tính từ đứng trước danh từ, hoặc sau be, look, feel.', from: 142, to: 210,
-                  ask: { kind: 'fill', p: 'Chọn từ điền vào chỗ trống', s: 'He gave a {{1}} answer and looked {{2}}.', blanks: [['clear', [], ['clearly']], ['happy', [], ['happily']]], ex: 'Trước danh từ answer cần tính từ clear. Sau looked (trông có vẻ) cũng cần tính từ: happy.' } },
-                { id: 'g5', name: 'Mức 2: đặt trạng từ vào đâu', note: 'Trạng từ chỉ tần suất (always, often) đứng trước động từ thường, sau be.', from: 210, to: 285,
-                  ask: { kind: 'ms', p: 'Những câu nào đặt từ đúng chỗ? Chọn tất cả câu đúng.', opts: ['She always checks her email.', 'He is a carefully driver.', 'The food was really good.', 'They answered the phone polite.'], a: [0, 2], ex: 'Always đứng trước checks; really đứng trước good. Câu sai sửa lại: a careful driver; answered the phone politely.' } },
-                { id: 'g6', name: 'Mức 3, phần đầu', note: 'Good là tính từ, well là trạng từ: a good speaker, speak well.', from: 285, to: 385,
-                  ask: { kind: 'dd', p: 'Chọn từ đúng cho mỗi ô', s: 'She is a {{1}} speaker. She speaks very {{2}}.', blanks: [['good', ['well']], ['well', ['good']]], ex: 'Trước danh từ speaker dùng tính từ good. Nói về cách nói thì dùng trạng từ well.' } },
-                { id: 'g7', name: 'Mức 3, phần sau', note: 'Fast, hard, late vừa là tính từ vừa là trạng từ, không thêm -ly khi nói về cách làm.', from: 385, to: 494,
-                  ask: { kind: 'open', p: 'Viết dạng đúng của fast: The team worked very ___.', a: 'fast', acc: [], ex: 'Trạng từ của fast vẫn là fast. Không có từ fastly.' }, goNo: '@lai' },
-                { id: 'g8', name: 'Mức 4, phần đầu', note: 'Hard là chăm chỉ, hardly là hầu như không.', from: 494, to: 600,
-                  ask: { kind: 'mc', p: 'Câu nào nghĩa là: Anh ấy hầu như không làm việc?', opts: ['He works hard.', 'He hardly works.', 'He is a hard worker.'], a: 1, ex: 'Hardly nghĩa là hầu như không. Works hard nghĩa là làm việc chăm chỉ.' } },
-                { id: 'g9', name: 'Mức 4, phần sau', note: 'Late là trễ, lately là gần đây.', from: 600, to: 705,
-                  ask: { kind: 'tf', p: 'Câu này nghĩa là dạo này cô ấy đi làm trễ.', s: 'She has been busy lately.', a: false, ex: 'Lately nghĩa là gần đây: dạo này cô ấy bận. Đi trễ là arrive late.' } },
-                { id: 'g10', name: 'Mức 5', note: 'Tính từ ghép có số thì danh từ bên trong không thêm -s: a five-minute break.', from: 705, to: 0,
-                  ask: { kind: 'mc', p: 'We had a ___ meeting.', opts: ['two-hours', 'two-hour', 'two hours'], a: 1, ex: 'Tính từ ghép với số không thêm -s: a two-hour meeting.' } }
-              ],
-              ex: 'Tính từ nói về danh từ, trạng từ nói rõ cách làm, mức độ, tần suất.' }
-          ] },
-        { key: 'video2', name: 'Video', title: 'Từ loại theo vị trí (rẽ nhánh)', mins: 2,
-          tips: ['Nhìn từ ngay trước và ngay sau chỗ trống trước khi đọc cả câu.', 'Có danh từ ngay sau chỗ trống thì thường chọn tính từ. Không có mà phía trước là the, a, an thì chọn danh từ. Cần từ nói rõ cách làm thì chọn trạng từ.', 'Trả lời sai thì video có đoạn giảng lại đúng chỗ bạn nhầm. Câu trong đoạn giảng lại không tính điểm.'],
-          pages: [
-            { kind: 'tvideo', p: 'Từ loại theo vị trí trong câu Part 5', instr: 'Đây là video mẫu, chưa có tiếng. Xem và trả lời câu hỏi khi video dừng.', src: 'assets/toeic/mau-tu-loai.mp4',
-              segs: [
-                { id: 'd1', name: 'Mỗi từ loại có một chỗ đứng', note: 'Trong câu cơ bản, danh từ đứng đầu câu và sau động từ, động từ đứng giữa. Ví dụ: The manager signed the contract.', from: 0, to: 14,
-                  ask: { kind: 'mc', p: 'The ___ signed the contract yesterday.', opts: ['manage', 'manager', 'managerial', 'managed'], a: 1, ex: 'Sau the và trước động từ signed cần một danh từ chỉ người: manager (người quản lý).' }, goBy: ['d2a', '', 'd2b', 'd2a'], goOk: 'd3' },
-                { id: 'd2a', name: 'Vì sao không dùng động từ ở đây?', note: 'Cụm bắt đầu bằng the cần một danh từ, có thể có tính từ đứng trước: the manager, the new manager. Động từ (manage) không đứng ở đây.', from: 14, to: 24, next: 'd3' },
-                { id: 'd2b', name: 'Vì sao không dùng tính từ ở đây?', note: 'Tính từ cần một danh từ ngay sau nó: the managerial team. Đứng một mình trước động từ thì phải là danh từ.', from: 24, to: 34, next: 'd3' },
-                { id: 'd3', name: 'Tính từ đứng trước danh từ', note: 'a / an / the + tính từ + danh từ. Đuôi hay gặp: -ful, -ive, -al, -able.', from: 34, to: 48,
-                  ask: { kind: 'mc', p: 'We had a very ___ meeting with the client.', opts: ['success', 'successfully', 'successful', 'succeed'], a: 2, ex: 'Ngay sau chỗ trống là danh từ meeting, ngay trước là very, nên cần tính từ: successful.' }, goOk: 'd4', goNo: 'd3x' },
-                { id: 'd3x', name: 'Xem lại: tìm danh từ đứng sau chỗ trống', note: 'We had a very ___ meeting: có danh từ meeting ngay sau, nên chỗ trống là tính từ.', from: 48, to: 58,
-                  ask: { kind: 'mc', p: 'She gave a ___ answer to the customer.', opts: ['clear', 'clearly', 'clarity', 'clearness'], a: 0, ex: 'Ngay sau chỗ trống là danh từ answer nên cần tính từ: clear.' }, next: 'd4' },
-                { id: 'd4', name: 'Trạng từ đi với động từ', note: 'Trạng từ nói rõ việc được làm như thế nào: checks the report carefully.', from: 58, to: 72,
-                  ask: { kind: 'open', p: 'Viết dạng đúng của careful: He checked the invoice ___.', a: 'carefully', acc: [], ex: 'Từ này nói rõ việc kiểm tra được làm như thế nào, nên là trạng từ: carefully.' }, goNo: '@lai', next: 'd5' },
-                { id: 'd5', name: 'Ba câu hỏi trước khi chọn đáp án', note: 'Ngay sau chỗ trống có danh từ không? Không có, phía trước là the, a, an? Từ cần điền nói rõ cách làm?', from: 72, to: 84 }
+                { id: 'm1', name: 'Mỗi từ loại có một chỗ đứng', note: 'Danh từ đứng đầu câu và sau động từ. Ví dụ: The manager signed the contract.', from: 0, to: 15,
+                  ask: { kind: 'mc', p: 'The ___ signed the contract yesterday.', opts: ['manage', 'manager', 'managerial', 'managed'], a: 1, ex: 'Sau the và trước động từ signed cần một danh từ chỉ người: manager (người quản lý).' }, goBy: ['m1a', 'm1b', 'm1c', 'm1d'] },
+                { id: 'm1a', name: 'Vì sao không chọn manage', note: 'Manage là động từ (quản lý). Sau the cần một danh từ: the manager.', from: 15, to: 27, next: 'm2' },
+                { id: 'm1b', name: 'Vì sao chọn manager', note: 'Manager là danh từ chỉ người, đứng sau the và trước động từ signed.', from: 27, to: 38, next: 'm2' },
+                { id: 'm1c', name: 'Vì sao không chọn managerial', note: 'Managerial là tính từ, cần một danh từ ngay sau: the managerial team.', from: 38, to: 52, next: 'm2' },
+                { id: 'm1d', name: 'Vì sao không chọn managed', note: 'Câu đã có động từ chính là signed. Chỗ trống cần người ký: manager.', from: 52, to: 65, next: 'm2' },
+                { id: 'm2', name: 'Tính từ đứng trước danh từ', note: 'a / an / the + tính từ + danh từ: a successful meeting, a new office.', from: 65, to: 76,
+                  ask: { kind: 'tf', p: 'Câu dưới đây viết đúng hay sai?', s: 'She gave a clearly answer.', a: false, ex: 'Trước danh từ answer cần tính từ: a clear answer.' }, goBy: ['m2a', 'm2b'] },
+                { id: 'm2a', name: 'Vì sao câu này chưa đúng', note: 'Clearly là trạng từ. Trước danh từ answer cần tính từ: a clear answer.', from: 76, to: 88, next: 'm3' },
+                { id: 'm2b', name: 'Chỗ sai là clearly', note: 'Trước danh từ answer phải là tính từ clear.', from: 88, to: 96, next: 'm3' },
+                { id: 'm3', name: 'Trạng từ đi với động từ', note: 'Trạng từ nói rõ việc được làm như thế nào: checks the report carefully.', from: 96, to: 107,
+                  ask: { kind: 'dd', p: 'Chọn từ đúng cho mỗi ô', s: 'Ms. Lee is a {{1}} driver. She drives {{2}}.', blanks: [['careful', ['carefully']], ['carefully', ['careful']]], ex: 'A careful driver nói về người; drives carefully nói về cách lái.' }, goOk: 'm3b', goNo: 'm3a' },
+                { id: 'm3a', name: 'Nói về ai, hay về cách làm?', note: 'A careful driver: nói về người lái xe. Drives carefully: nói về cách lái.', from: 107, to: 121, next: 'm4' },
+                { id: 'm3b', name: 'Một câu, hai từ loại', note: 'Careful nói về người, carefully nói về cách lái.', from: 121, to: 131, next: 'm4' },
+                { id: 'm4', name: 'Tìm từ đứng sai chỗ', note: 'Sau the và tính từ phải là một danh từ: the new employee.', from: 131, to: 142,
+                  ask: { kind: 'hot', p: 'Chạm vào từ dùng sai từ loại.', s: 'The new [[assist]] answered the phone politely.', ex: 'Assist là động từ. Ở đây cần danh từ chỉ người: assistant.' }, goOk: 'm4b', goNo: 'm4a' },
+                { id: 'm4a', name: 'Nhìn vào từ ngay sau new', note: 'Assist là động từ (giúp). Ở đây cần danh từ chỉ người: assistant (trợ lý).', from: 142, to: 155, next: 'm5' },
+                { id: 'm4b', name: 'Đúng từ cần sửa', note: 'The new assistant answered the phone politely.', from: 155, to: 164, next: 'm5' },
+                { id: 'm5', name: 'Nhìn đuôi để đoán từ loại', note: '-ment, -tion, -sion: danh từ. -ful, -ive, -al: tính từ. -ly: thường là trạng từ.', from: 164, to: 177,
+                  ask: { kind: 'ms', p: 'Những từ nào là danh từ? Chọn tất cả.', opts: ['payment', 'helpful', 'decision', 'quickly'], a: [0, 2], ex: 'Payment và decision là danh từ. Helpful là tính từ, quickly là trạng từ.' }, goOk: 'm5b', goNo: 'm5a' },
+                { id: 'm5a', name: 'Hai danh từ cần tìm', note: 'Danh từ: payment, decision. Helpful là tính từ, quickly là trạng từ.', from: 177, to: 187, next: 'm6' },
+                { id: 'm5b', name: 'Payment và decision', note: 'Hai đuôi hay gặp của danh từ: -ment, -sion.', from: 187, to: 194, next: 'm6' },
+                { id: 'm6', name: 'Ghép cả ba lại', note: 'Sau the là danh từ. Từ nói rõ cách đọc là trạng từ.', from: 194, to: 204,
+                  ask: { kind: 'fill', p: 'Bấm từ để điền vào chỗ trống', s: 'Please read the {{1}} {{2}}.', blanks: [['instructions', [], ['instruct']], ['carefully', [], ['careful']]], ex: 'Sau the cần danh từ: instructions. Nói rõ cách đọc: carefully.' }, goOk: 'm6b', goNo: 'm6a' },
+                { id: 'm6a', name: 'Tìm danh từ trước, rồi tới trạng từ', note: 'Sau the cần danh từ instructions. Nói rõ cách đọc thì dùng carefully.', from: 204, to: 213, next: 'm7' },
+                { id: 'm6b', name: 'Câu hoàn chỉnh', note: 'Please read the instructions carefully: vui lòng đọc kỹ hướng dẫn.', from: 213, to: 221, next: 'm7' },
+                { id: 'm7', name: 'Câu cuối: tự viết', note: 'Decide là động từ. Sau We made a cần danh từ.', from: 221, to: 230,
+                  ask: { kind: 'open', p: 'Viết dạng đúng của decide: We made a ___.', a: 'decision', acc: ['a decision', 'We made a decision'], ex: 'Sau a cần danh từ. Danh từ của decide là decision.' }, goOk: 'm7b', goNo: 'm7a' },
+                { id: 'm7a', name: 'Sau a cần danh từ', note: 'Danh từ của decide là decision: We made a decision.', from: 230, to: 240, next: 'm8' },
+                { id: 'm7b', name: 'Đúng danh từ cần tìm', note: 'We made a decision: chúng tôi đã đưa ra một quyết định.', from: 240, to: 247, next: 'm8' },
+                { id: 'm8', name: 'Ba câu hỏi trước khi chọn', note: 'Ngay sau chỗ trống có danh từ? Phía trước là the, a, an? Từ cần điền nói rõ cách làm?', from: 247, to: 263 }
               ],
               ex: 'Nhìn từ đứng ngay trước và ngay sau chỗ trống để biết cần từ loại nào.' }
           ] },
-        { key: 'practice', name: 'Bài luyện', title: 'Part 5: chọn đúng từ loại', mins: 12,
-          tips: ['Đọc phần quanh chỗ trống trước, đủ để chọn thì không cần dịch cả câu.', 'Đuôi -tion, -ment, -er thường là danh từ; -ly thường là trạng từ.', 'Chưa chắc thì hỏi: từ này nói về người, vật (tính từ) hay về cách làm (trạng từ)?'],
+        { key: 'video2', name: 'Demo dài', title: 'Demo: một video dài, dừng hỏi 10 lần', mins: 7,
+          tips: ['Cách thử: để video chạy, tới chấm trên thanh hành trình thì video dừng và câu hỏi trượt lên.', 'Bấm chấm đã trả lời để xem lại đoạn đó, xong bài giảng tự về chỗ đang học.', 'Bấm 1x để đổi tốc độ. Chọn sai câu 2, 8 hoặc 10 để đọc lời giải thích riêng cho đáp án đó. Trả lời sai câu 5 để thử kiểu xem lại đoạn rồi làm lại.'],
           pages: [
-            { kind: 'mc', instr: 'Chọn từ đúng để điền vào chỗ trống.', p: 'The company will announce its ___ next Monday.', opts: ['decide', 'decision', 'decisive', 'decisively'], a: 1, ex: 'Sau its (tính từ sở hữu) cần danh từ: decision (quyết định).' },
-            { kind: 'mc', instr: 'Chọn từ đúng để điền vào chỗ trống.', p: 'Please read the instructions ___ before using the machine.', opts: ['careful', 'care', 'carefully', 'caring'], a: 2, ex: 'Từ cần điền nói rõ việc đọc được làm như thế nào, nên là trạng từ: carefully.' },
-            { kind: 'mc', instr: 'Chọn từ đúng để điền vào chỗ trống.', p: 'Our hotel offers ___ rooms at a low price.', opts: ['comfort', 'comfortably', 'comforts', 'comfortable'], a: 3, ex: 'Ngay sau chỗ trống là danh từ rooms nên cần tính từ: comfortable.' },
-            { kind: 'cat', instr: 'Bấm thẻ rồi bấm nhóm để xếp.', p: 'Xếp mỗi từ vào đúng nhóm từ loại', groups: [['Danh từ', ['payment', 'employer']], ['Tính từ', ['helpful', 'active']], ['Trạng từ', ['quickly', 'recently']]], ex: 'Đuôi -ment, -er thường là danh từ; -ful, -ive thường là tính từ; -ly thường là trạng từ.' },
-            { kind: 'hot', instr: 'Chạm vào từ dùng sai từ loại.', p: 'Từ nào dùng sai từ loại?', s: 'The new [[assist]] answered the phone politely.', ex: 'Sau The new cần danh từ chỉ người: assistant. Assist là động từ.' },
-            { kind: 'mc', instr: 'Chọn từ đúng để điền vào chỗ trống.', p: 'Ms. Lee is responsible for the ___ of new staff.', opts: ['train', 'trained', 'training', 'trainable'], a: 2, ex: 'Sau the và trước of cần danh từ: training (việc đào tạo).' }
-          ] }
-      ],
-      self: [['Tôi nói được danh từ, động từ, tính từ, trạng từ đứng ở đâu trong câu.', 'Xem lại video từ đầu, để ý các ô màu.'], ['Tôi chọn được từ loại đúng trong câu Part 5 mà không cần dịch cả câu.', 'Làm lại phần Bài luyện, chỉ nhìn từ trước và sau chỗ trống.']] },
-
-    { id: 't45s2', no: 2, free: '1', title: 'Part 1: tranh một người', sub: 'Nghe động từ chỉ hành động đang diễn ra', mins: 20,
-      focus: [['Dạng đề', 'Part 1: nghe 4 câu, chọn câu tả đúng tranh'], ['Từ vựng', 'Động từ hay gặp trong tranh công việc'], ['Cách học', 'Video tương tác, rồi bài nghe ngắn']],
-      parts: [
-        { key: 'video', name: 'Video', title: 'Cách làm Part 1', mins: 3,
-          tips: ['Xem kỹ tranh trước khi nghe: ai, đang làm gì, ở đâu, cầm gì.', 'Part 1 không in câu trả lời trong đề, bạn phải nghe.', 'Câu nhắc tới thứ không có trong tranh là câu sai.'],
-          pages: [
-            { kind: 'tvideo', p: 'Mẹo làm TOEIC Part 1', instr: 'Video tiếng Anh, công khai trên YouTube. Video dừng 3 lần, lần đầu ở giây 28.', src: 'https://www.youtube.com/watch?v=pc3sNvK122U',
+            { kind: 'tvideo', p: 'Demo: video dài có người thật, 10 điểm tương tác', instr: 'Có {n} điểm tương tác. Phần này giải thích bằng chữ ngay dưới video; bấm chấm trên hành trình để xem lại từng đoạn.', src: 'assets/toeic/mau-video-dai.mp4',
               segs: [
-                { id: 'h1', name: 'Giới thiệu Part 1', note: 'Part 1 có 6 tranh. Mỗi tranh bạn nghe 4 câu và chọn câu tả đúng nhất. Bốn câu này không in trong đề.', from: 0, to: 28,
-                  ask: { kind: 'mc', p: 'Ở Part 1, bạn tìm câu trả lời bằng cách nào?', opts: ['Đọc 4 câu in trong đề', 'Nghe 4 câu, đề chỉ có tranh', 'Viết một câu tả tranh'], a: 1, ex: 'Đề Part 1 chỉ có tranh. Bốn câu A, B, C, D chỉ được đọc một lần.' } },
-                { id: 'h2', name: 'Mẹo 1: xem kỹ tranh trước', note: 'Trước khi nghe, nhìn nhanh: người trong tranh đang làm gì, ở đâu, xung quanh có gì.', from: 28, to: 90,
-                  ask: { kind: 'fill', p: 'Chọn từ điền vào chỗ trống', s: 'Before you listen, look at the {{1}} and think about what the person is {{2}}.', blanks: [['photograph', [], ['answer sheet']], ['doing', [], ['did']]], ex: 'Xem tranh (photograph) trước và đoán người trong tranh đang làm gì (doing).' } },
-                { id: 'h3', name: 'Các mẹo còn lại', note: 'Câu nhắc tới thứ không có trong tranh là câu sai. Cẩn thận với từ nghe gần giống nhau.', from: 90, to: 0,
-                  ask: { kind: 'ms', p: 'Khi nghe 4 câu, bạn nên loại câu nào? Chọn tất cả ý đúng.', opts: ['Câu nhắc tới đồ vật không có trong tranh', 'Câu dùng they khi tranh chỉ có một người', 'Câu tả đúng việc người đó đang làm'], a: [0, 1], ex: 'Câu có đồ vật lạ hoặc sai số người là câu sai. Câu tả đúng việc đang làm là câu cần chọn.' } }
+                { id: 'g1', name: 'Trạng từ nói rõ cách làm', note: 'Adverbs (trạng từ) thường đi với động từ và trả lời câu hỏi how: làm như thế nào?', from: 0, to: 60.9,
+                  ask: { kind: 'hot', p: 'Thầy vừa nói: He speaks quickly! Chạm vào trạng từ trong câu.', s: 'He speaks [[quickly]].', ex: 'Quickly cho biết người đó nói như thế nào.' } },
+                { id: 'g2', name: 'Câu hỏi how', note: 'Quickly nói rõ cho động từ speak. Hỏi how thì trả lời bằng trạng từ.', from: 60.9, to: 87.6,
+                  ask: { kind: 'mc', p: 'How does the turtle move? (Con rùa đi như thế nào?)', opts: ['Slow', 'Slowly', 'Turtle'], a: 1, ex: 'Hỏi cách đi thì trả lời bằng trạng từ: slowly.' }, whyBy: ['Slow là tính từ: a slow turtle. Hỏi cách đi thì cần trạng từ slowly.', 'Slowly nói rõ con rùa đi như thế nào.', 'Turtle là con rùa, chưa trả lời câu hỏi đi như thế nào.'] },
+                { id: 'g3', name: 'Hai dấu hiệu của trạng từ', note: 'Trạng từ hay có đuôi -ly và bổ nghĩa cho động từ.', from: 87.6, to: 108.2,
+                  ask: { kind: 'ms', p: 'Theo thầy, trạng từ thường có đặc điểm nào? Chọn tất cả ý đúng.', opts: ['Có đuôi -ly', 'Bổ nghĩa cho động từ', 'Luôn đứng đầu câu'], a: [0, 1], ex: 'Thầy tóm tắt hai điểm: có đuôi -ly (ending) và bổ nghĩa cho động từ (modify a verb).' } },
+                { id: 'g4', name: 'Really làm tính từ mạnh hơn', note: 'Really là trạng từ hay gặp, đứng trước tính từ để nhấn mạnh.', from: 108.4, to: 142.5,
+                  ask: { kind: 'tf', p: 'Really là trạng từ, dùng để làm tính từ mạnh hơn.', s: '', a: true, ex: 'Really giống nút tăng âm lượng: làm tính từ đứng sau mạnh hơn. Really kind là rất tốt bụng.' }, whyBy: ['', 'Câu này đúng. Trên bảng ghi really makes adjectives stronger: làm tính từ mạnh hơn. Really kind là rất tốt bụng.'] },
+                { id: 'g5', name: 'Khi cool chưa đủ mạnh', note: 'Cool là tính từ tả người: He is a cool guy.', from: 142.5, to: 157.1,
+                  ask: { kind: 'open', p: 'Thêm một trạng từ để cool mạnh hơn: That guy is ___ cool.', a: 'really', acc: ['very', 'so'], ex: 'That guy is really cool. Very cool cũng được.' }, goNo: '@lai' },
+                { id: 'g6', name: 'Nói really mạnh hơn để nhấn', note: 'Nói nhấn vào really là để cho thấy cảm xúc mạnh hơn.', from: 157.1, to: 191.8,
+                  ask: { kind: 'dd', p: 'Chọn từ đúng cho mỗi ô', s: 'She is a {{1}} talented {{2}}.', blanks: [['really', ['real']], ['actress', ['act']]], ex: 'Really đứng trước tính từ talented; sau tính từ là danh từ actress.' } },
+                { id: 'g7', name: 'Tập nghe từ really', note: 'Xem phim, để ý người ta dùng really với tính từ nào.', from: 191.8, to: 211.8,
+                  ask: { kind: 'hot', p: 'Chạm vào từ làm good mạnh hơn.', s: 'You will be [[really]] good at English.', ex: 'Really đứng trước tính từ good để nhấn mạnh.' } },
+                { id: 'g8', name: 'Câu này đang thiếu gì?', note: 'Cô Jill viết quảng cáo bán đồ: I am selling table.', from: 211.9, to: 236.8,
+                  ask: { kind: 'mc', p: 'I am selling table. Câu này thiếu gì?', opts: ['Một động từ', 'Một từ như a, the, this trước table', 'Một trạng từ'], a: 1, ex: 'Table đếm được, số ít nên cần a, the hoặc this đứng trước.' }, whyBy: ['Câu đã có động từ am selling. Chỗ thiếu nằm ngay trước table.', 'Table đếm được, số ít nên cần một từ đứng trước: a table, the table, this table.', 'Trạng từ nói rõ cách làm, câu này chưa cần. Chỗ thiếu nằm ngay trước table.'] },
+                { id: 'g9', name: 'Thêm tính từ cho hay hơn', note: 'a / the / this + tính từ + danh từ: this blonde wood table.', from: 236.8, to: 302,
+                  ask: { kind: 'fill', p: 'Bấm từ để điền vào chỗ trống', s: 'I am selling {{1}} strong, {{2}} table.', blanks: [['this', [], ['quickly']], ['beautiful', [], ['beautifully']]], ex: 'This đứng đầu cụm; trước danh từ table cần tính từ beautiful.' } },
+                { id: 'g10', name: 'Hoàn thành quảng cáo', note: 'I am selling this strong, beautiful blonde wood table and six matching wood chairs.', from: 302, to: 0,
+                  ask: { kind: 'mc', p: 'Cô Jill bán thêm gì ngoài cái bàn?', opts: ['Sáu cái ghế', 'Một cái tủ', 'Một cái đèn'], a: 0, ex: 'And six matching wood chairs: và sáu cái ghế gỗ cùng bộ.' }, whyBy: ['', 'Cô không nhắc tới tủ. Cô viết thêm six matching wood chairs: sáu cái ghế gỗ cùng bộ.', 'Cô không nhắc tới đèn. Chairs là ghế: six matching wood chairs.'] }
               ],
-              ex: 'Xem tranh trước, đoán hành động, rồi nghe động từ.' }
-          ] },
-        { key: 'practice', name: 'Bài nghe', title: 'Nghe và chọn câu đúng', mins: 14,
-          tips: ['Nghe động từ đuôi -ing trước, rồi nghe đồ vật.', 'He, she, they giúp loại nhanh câu sai số người.', 'Nghe lại được nhiều lần, nhưng lần đầu nên thử chọn luôn.'],
-          pages: [
-            { kind: 'cards', instr: 'Đọc câu ví dụ, đoán nghĩa của từ in đậm rồi bấm vào thẻ để xem nghĩa.', items: [['hold', 'cầm, giữ', 'She is holding a cup of coffee.'], ['point at', 'chỉ vào', 'He is pointing at the screen.'], ['lean', 'dựa, nghiêng người', 'A man is leaning against the wall.'], ['load', 'chất hàng lên', 'The workers are loading boxes onto a truck.']] },
-            { kind: 'match', instr: 'Bấm một ô bên trái rồi bấm ô phù hợp bên phải.', p: 'Nối cụm động từ với nghĩa tiếng Việt', pairs: [['hold a cup', 'cầm một cái cốc'], ['point at a screen', 'chỉ vào màn hình'], ['lean against a wall', 'dựa vào tường'], ['load a truck', 'chất hàng lên xe tải']], ro: [2, 0, 3, 1], ex: 'Tranh Part 1 hay hỏi hành động của tay: hold, point at, load.' },
-            { kind: 'mc', instr: 'Nhìn tranh, nghe 4 câu rồi chọn câu tả đúng tranh.', p: 'Câu nào tả đúng tranh?', pic: 'office', audio: 'A. She is opening a window. B. She is talking on the phone. C. She is carrying a box. D. They are eating lunch.', opts: ['Câu A', 'Câu B', 'Câu C', 'Câu D'], a: 1, ex: 'She is talking on the phone: chị ấy đang nói chuyện điện thoại. Câu D dùng they nhưng tranh chỉ có một người.' },
-            { kind: 'tf', instr: 'Nghe một câu rồi chọn đúng hay sai.', p: 'Người đàn ông đang nói chuyện điện thoại.', audio: 'The man is talking on the phone at his desk.', s: '', a: true, ex: 'Talking on the phone: đang nói chuyện điện thoại.' },
-            { kind: 'ar', instr: 'Nghe mẫu, rồi bấm Thu âm và đọc to.', p: 'Đọc to câu sau', s: 'She is pointing at the computer screen.', ex: 'Nhấn vào pointing, computer và screen.' },
-            { kind: 'dialogue', instr: 'Nghe hoặc đọc lời thoại ở văn phòng.', lines: [['Anna', 'Who is the man near the window?'], ['Ben', 'That is Mr. Park. He is talking to a customer.'], ['Anna', 'Is he busy this afternoon?'], ['Ben', 'Yes, but he is free after four.']], p: 'Ông Park đang làm gì?', opts: ['Nói chuyện với khách hàng', 'Mở cửa sổ', 'Gọi điện thoại', 'Đi về nhà'], a: 0, ex: 'He is talking to a customer.' },
-            { kind: 'passage', instr: 'Nghe thông báo rồi trả lời các câu hỏi.', p: 'Nghe thông báo rồi trả lời các câu hỏi', title: 'Thông báo ở cửa hàng', audio: 'Attention, shoppers. The store will close in fifteen minutes. Please take your items to the cashier near the main entrance. Thank you.', text: [''], qs: [
-              { kind: 'mc', p: 'Cửa hàng đóng cửa sau bao lâu?', opts: ['5 phút', '15 phút', '50 phút'], a: 1, ex: 'The store will close in fifteen minutes.' },
-              { kind: 'tf', p: 'Quầy thu ngân ở gần cửa chính.', s: '', a: true, ex: 'The cashier near the main entrance: quầy thu ngân gần cửa chính.' }], ex: 'Thông báo ngắn thường nói việc gì, khi nào, ở đâu.' }
+              ex: 'Tính từ nói về danh từ, trạng từ nói rõ cách làm hoặc làm tính từ mạnh hơn.' }
           ] }
       ],
-      self: [['Tôi xem tranh và nói được người trong tranh đang làm gì bằng một câu tiếng Anh.', 'Xem lại thẻ từ, tập nói câu với is / are + động từ đuôi -ing.'], ['Tôi loại được câu nhắc tới thứ không có trong tranh.', 'Làm lại câu có tranh ở phần Bài nghe.']] },
+      self: [['Tôi đã thử chọn sai và thấy bài giảng chuyển sang đoạn giải thích đáp án đó.', 'Mở lại phần 1, bấm Làm lại cả phần rồi chọn đáp án khác.'], ['Tôi đã bấm chấm trên thanh hành trình để xem lại một đoạn.', 'Mở lại phần 2, bấm một chấm đã trả lời.']] },
 
-    { id: 't45s3', no: 3, free: '1', title: 'Danh từ và mạo từ', sub: 'Số ít, số nhiều, a / an / the trong câu công việc', mins: 25,
-      focus: [['Ngữ pháp', 'a, an, the và danh từ không đếm được'], ['Dạng đề', 'Part 5: điền từ, Part 7: thông báo ngắn'], ['Cách học', 'Video tương tác, bài luyện, thêm Nói và Viết']],
+    { id: 't45s2', no: 2, free: '1', title: 'Demo 2: Đủ mọi dạng câu hỏi', sub: 'Mỗi dạng một câu mẫu, có audio, lời thoại, tranh', mins: 25,
+      focus: [['Demo', 'Chọn và điền, có câu kèm audio và lời thoại'], ['Demo', 'Chạm, xếp nhóm, nối, sắp xếp câu'], ['Demo', 'Bài nghe, bài đọc, flashcard, nói, viết']],
       parts: [
-        { key: 'video', name: 'Video', title: 'a, an, the', mins: 2,
-          tips: ['Danh từ đếm được số ít luôn cần một từ đứng trước: a, an, the, my, this.', 'a hay an là theo âm đọc: an hour, a uniform.', 'information, equipment, advice không thêm -s.'],
+        { key: 'choose', name: 'Chọn, điền', title: 'Demo: các dạng chọn và điền', mins: 8,
+          tips: ['Mỗi trang là một dạng câu hỏi, tên dạng ghi ở góc trên.', 'Câu có audio: bấm nút phát để nghe, 1x để đổi tốc độ, Xem lời thoại để đọc.'],
           pages: [
-            { kind: 'tvideo', p: 'Khi nào dùng a, an, the', instr: 'Video mẫu, chưa có tiếng. Trả lời đúng hết thì video kết thúc sớm.', src: 'assets/toeic/mau-mao-tu.mp4',
+            { kind: 'mc', instr: 'Demo Trắc nghiệm: chọn một đáp án rồi bấm Kiểm tra.', p: 'The company will announce its ___ next Monday.', opts: ['decide', 'decision', 'decisive', 'decisively'], a: 1, ex: 'Sau its (tính từ sở hữu) cần danh từ: decision (quyết định).' },
+            { kind: 'mc', instr: 'Demo Trắc nghiệm có audio: bấm nghe, đổi tốc độ, bấm Xem lời thoại, rồi chọn đáp án.', p: 'Cuộc họp dời sang lúc nào?', audio: 'Hello everyone. The marketing meeting on Monday has been moved to Wednesday at two p.m. Please check your calendar.', opts: ['Thứ Hai, 2 giờ chiều', 'Thứ Tư, 2 giờ chiều', 'Thứ Tư, 10 giờ sáng'], a: 1, ex: 'Has been moved to Wednesday at two p.m.: đã dời sang 2 giờ chiều thứ Tư.' },
+            { kind: 'mc', instr: 'Demo Trắc nghiệm có tranh và audio (kiểu Part 1): nhìn tranh, nghe 4 câu rồi chọn.', p: 'Câu nào tả đúng tranh?', pic: 'office', audio: 'A. She is opening a window. B. She is talking on the phone. C. She is carrying a box. D. They are eating lunch.', opts: ['Câu A', 'Câu B', 'Câu C', 'Câu D'], a: 1, ex: 'She is talking on the phone: chị ấy đang nói chuyện điện thoại. Câu D dùng they nhưng tranh chỉ có một người.' },
+            { kind: 'ms', instr: 'Demo Chọn nhiều đáp án: chọn đủ mọi đáp án đúng.', p: 'Từ nào không đếm được?', opts: ['equipment', 'machine', 'advice', 'report'], a: [0, 2], ex: 'Equipment và advice không đếm được. Machine và report đếm được.' },
+            { kind: 'tf', instr: 'Demo Đúng / Sai có audio: nghe một câu rồi chọn.', p: 'Người đàn ông đang nói chuyện điện thoại.', audio: 'The man is talking on the phone at his desk.', s: '', a: true, ex: 'Talking on the phone: đang nói chuyện điện thoại.' },
+            { kind: 'fill', instr: 'Demo Điền vào chỗ trống: bấm từ có sẵn để điền.', p: 'Hoàn thành câu', s: 'Several {{1}} asked for {{2}} about the new schedule.', blanks: [['employees', [], ['employee']], ['information', [], ['informations']]], ex: 'Sau several cần số nhiều: employees. Information không thêm -s.' },
+            { kind: 'dd', instr: 'Demo Chọn từ thả xuống: mỗi ô mở ra một danh sách từ.', p: 'Hoàn thành câu', s: 'There is {{1}} email from the client. Please print {{2}} email before the meeting.', blanks: [['an', ['a', 'the']], ['the', ['a', 'an']]], ex: 'Lần đầu: an email. Lần sau cả hai đã biết: the email.' },
+            { kind: 'open', instr: 'Demo Tự luận ngắn: tự gõ câu trả lời.', p: 'Dịch sang tiếng Anh: Tôi cần một cái bàn mới.', a: 'I need a new desk', acc: ['I need a new table'], ex: 'Desk đếm được, số ít nên cần a: a new desk.' }
+          ] },
+        { key: 'arrange', name: 'Chạm, xếp', title: 'Demo: các dạng chạm, xếp, nối', mins: 4,
+          tips: ['Dùng được bằng chuột, chạm và bàn phím.'],
+          pages: [
+            { kind: 'hot', instr: 'Demo Chạm chọn từ: chạm thẳng vào từ trong câu.', p: 'Từ nào dùng sai từ loại?', s: 'Our manager gave a very [[help]] talk yesterday.', ex: 'Trước danh từ talk cần tính từ: helpful. Help là động từ.' },
+            { kind: 'cat', instr: 'Demo Phân loại: bấm thẻ rồi bấm nhóm để xếp.', p: 'Xếp mỗi từ vào đúng nhóm từ loại', groups: [['Danh từ', ['payment', 'employer']], ['Tính từ', ['helpful', 'active']], ['Trạng từ', ['quickly', 'recently']]], ex: 'Đuôi -ment, -er thường là danh từ; -ful, -ive thường là tính từ; -ly thường là trạng từ.' },
+            { kind: 'match', instr: 'Demo Nối cặp: bấm một ô bên trái rồi bấm ô phù hợp bên phải.', p: 'Nối cụm động từ với nghĩa tiếng Việt', pairs: [['hold a cup', 'cầm một cái cốc'], ['point at a screen', 'chỉ vào màn hình'], ['lean against a wall', 'dựa vào tường'], ['load a truck', 'chất hàng lên xe tải']], ro: [2, 0, 3, 1], ex: 'Tranh Part 1 hay hỏi hành động của tay: hold, point at, load.' },
+            { kind: 'order', instr: 'Demo Sắp xếp câu: bấm các ô chữ theo đúng thứ tự.', p: 'Sắp xếp thành câu đúng', bank: ['a room', 'The manager', 'for', 'booked', 'the meeting'], a: 'The manager booked a room for the meeting', dist: [], ex: 'Chủ ngữ + động từ + tân ngữ + for + mục đích.' }
+          ] },
+        { key: 'listen', name: 'Nghe, đọc', title: 'Demo: bài nghe, bài đọc, lời thoại', mins: 5,
+          tips: ['Một bài nghe hoặc bài đọc có nhiều câu hỏi, mỗi câu một dạng khác nhau được.'],
+          pages: [
+            { kind: 'passage', instr: 'Demo Bài nghe nhiều câu hỏi: một đoạn nghe, xem được lời thoại, nhiều câu hỏi đủ dạng.', p: 'Nghe thông báo rồi trả lời các câu hỏi', title: 'Thông báo ở cửa hàng', audio: 'Attention, shoppers. The store will close in fifteen minutes. Please take your items to the cashier near the main entrance. Thank you.', text: [''], qs: [
+              { kind: 'mc', p: 'Cửa hàng đóng cửa sau bao lâu?', opts: ['5 phút', '15 phút', '50 phút'], a: 1, ex: 'The store will close in fifteen minutes.' },
+              { kind: 'tf', p: 'Quầy thu ngân ở gần cửa chính.', s: '', a: true, ex: 'The cashier near the main entrance: quầy thu ngân gần cửa chính.' }], ex: 'Thông báo ngắn thường nói việc gì, khi nào, ở đâu.' },
+            { kind: 'passage', instr: 'Demo Bài đọc nhiều câu hỏi: bài đọc một bên, câu hỏi một bên.', p: 'Đọc thông báo rồi trả lời các câu hỏi', title: 'Notice to all staff', text: ['The printer on the second floor is broken. A technician will repair it on Thursday morning.', 'Until then, please use the printer in the mail room.'], qs: [
+              { kind: 'mc', p: 'When will the printer be repaired?', opts: ['On Tuesday', 'On Thursday', 'On Friday'], a: 1, ex: 'A technician will repair it on Thursday morning.' },
+              { kind: 'dd', p: 'Chọn từ đúng theo thông báo', s: 'Staff can use {{1}} printer in the mail room.', blanks: [['the', ['an', 'these']]], ex: 'Đã nói rõ máy in nào (ở mail room) nên dùng the.' }], ex: 'Bài thông báo ngắn: tìm việc gì, khi nào, ở đâu.' },
+            { kind: 'dialogue', instr: 'Demo Lời thoại: nghe cả đoạn, ẩn hoặc hiện lời, rồi trả lời.', lines: [['Anna', 'Who is the man near the window?'], ['Ben', 'That is Mr. Park. He is talking to a customer.'], ['Anna', 'Is he busy this afternoon?'], ['Ben', 'Yes, but he is free after four.']], p: 'Ông Park đang làm gì?', opts: ['Nói chuyện với khách hàng', 'Mở cửa sổ', 'Gọi điện thoại', 'Đi về nhà'], a: 0, ex: 'He is talking to a customer.' }
+          ] },
+        { key: 'speak', name: 'Từ, nói, viết', title: 'Demo: flashcard, lý thuyết, nói, viết', mins: 8,
+          tips: ['Đề TOEIC Nghe và Đọc không có Nói và Viết. Hai dạng này để luyện thêm.', 'Thu âm cần cho phép dùng micro.'],
+          pages: [
+            { kind: 'cards', instr: 'Demo Flashcard: đoán nghĩa từ in đậm rồi bấm vào thẻ để lật.', items: [['hold', 'cầm, giữ', 'She is holding a cup of coffee.'], ['point at', 'chỉ vào', 'He is pointing at the screen.'], ['lean', 'dựa, nghiêng người', 'A man is leaning against the wall.'], ['load', 'chất hàng lên', 'The workers are loading boxes onto a truck.']] },
+            { kind: 'theory', instr: 'Demo Lý thuyết: đọc bảng rồi trả lời câu kiểm tra ở dưới.', title: 'a, an, the', head: ['Dùng', 'Khi nào', 'Ví dụ'], rows: [['a / an', 'Một thứ, nhắc lần đầu', 'I need a desk.'], ['the', 'Cả hai đã biết thứ nào', 'The desk is too small.'], ['Không có gì', 'Số nhiều hoặc không đếm được, nói chung', 'Offices need equipment.']], note: 'Danh từ đếm được số ít không đứng một mình.', p: 'Chọn câu đúng.', opts: ['She is manager.', 'She is a manager.', 'She is an manager.'], a: 1, ex: 'Manager đếm được, số ít nên cần a.' },
+            { kind: 'ar', instr: 'Demo Đọc to: nghe mẫu, bấm Thu âm, app chấm phát âm.', p: 'Đọc to câu sau', s: 'She is pointing at the computer screen.', ex: 'Nhấn vào pointing, computer và screen.' },
+            { kind: 'speak', instr: 'Demo Nói: trả lời trong 30 giây, nghe lại bài của mình.', q: 'What is on your desk at work or at home?', lim: 30, checks: ['Kể ít nhất 3 đồ vật', 'Dùng đúng a / an cho danh từ số ít'], sample: 'There is a laptop and a small lamp on my desk. I also have an old notebook and some pens. The lamp was a gift from my sister.' },
+            { kind: 'write', instr: 'Demo Viết: viết email ngắn khoảng 40 từ, app đếm từ.', prompt: 'You need a new chair for your office. Write a short email to your manager. Say what you need and why.', min: 40, lim: 600, checks: ['Nói rõ bạn cần gì', 'Có lý do', 'Có lời chào và lời kết'], sample: 'Dear Ms. Lan,\nI am writing to ask for a new chair. The chair in my office is old and one of the legs is broken. I sit at my desk all day, so I need a comfortable chair. Could you please order one this week?\nThank you,\nMinh' }
+          ] }
+      ],
+      self: [['Tôi đã xem đủ các dạng câu hỏi trong buổi này.', 'Mở lại phần còn thiếu, bấm mũi tên để sang từng dạng.'], ['Tôi đã nghe audio và mở lời thoại.', 'Mở lại phần Chọn, điền, câu thứ hai.']] },
+
+    { id: 't45s3', no: 3, free: '1', title: 'Demo 3: Các tình huống khác của bài giảng', sub: 'Về đích sớm, lấy đoạn từ video khác, link YouTube', mins: 5,
+      focus: [['Demo', 'Trả lời đúng hết thì về đích sớm'], ['Demo', 'Trả lời sai thì học thêm đoạn lấy từ video khác'], ['Demo', 'Bài giảng chạy từ link YouTube']],
+      parts: [
+        { key: 'video', name: 'Về đích sớm', title: 'Demo: đúng hết thì về đích sớm, sai thì học thêm', mins: 2,
+          tips: ['Cách thử: trả lời đúng cả hai câu, bài giảng kết thúc sớm.', 'Làm lại và trả lời sai câu 1: bài giảng thêm hai đoạn, trong đó một đoạn lấy từ video khác.'],
+          pages: [
+            { kind: 'tvideo', p: 'Demo: đúng hết về đích sớm, sai thì học thêm', instr: 'Có {n} điểm tương tác. Trả lời đúng hết, bạn về đích sớm hơn.', src: 'assets/toeic/mau-mao-tu.mp4',
               segs: [
                 { id: 'e1', name: 'Lần đầu dùng a / an, nhắc lại dùng the', note: 'I bought a printer. The printer is very fast.', from: 0, to: 12,
                   ask: { kind: 'dd', p: 'Chọn mạo từ cho mỗi ô', s: 'We hired {{1}} assistant last month. {{2}} assistant speaks Japanese.', blanks: [['an', ['a', 'the']], ['The', ['A', 'An']]], ex: 'Lần đầu nhắc tới: an assistant (âm đầu là nguyên âm). Nhắc lại: The assistant.' }, goOk: 'e3', goNo: 'e2' },
                 { id: 'e2', name: 'Xem lại: a hay an?', note: 'an office, an hour; a report, a uniform. Nghe âm đầu, không nhìn chữ cái.', from: 12, to: 22, next: 'e4' },
-                { id: 'e4', name: 'Thêm tính từ thì đặt ở đâu?', note: 'a / an / the + tính từ + danh từ: a new printer, an old printer. Đoạn này lấy từ video của Buổi 1.', src: 'assets/toeic/mau-tu-loai.mp4', from: 34, to: 48, next: 'e3' },
+                { id: 'e4', name: 'Thêm tính từ thì đặt ở đâu?', note: 'a / an / the + tính từ + danh từ: a new printer, an old printer. Đoạn này lấy từ video của Buổi 1.', src: 'assets/toeic/mau-re-nhanh.mp4', from: 65, to: 72.9, next: 'e3' },
                 { id: 'e3', name: 'Danh từ không đếm được', note: 'information, equipment, advice: không dùng a / an, không thêm -s.', from: 22, to: 34,
                   ask: { kind: 'fill', p: 'Gõ dạng đúng của từ trong ngoặc', s: 'Please send me more {{1}} (information) about the hotel.', blanks: [['information', []]], ex: 'Information không đếm được nên không thêm -s.' }, goOk: '@het', goNo: 'e5' },
                 { id: 'e5', name: 'Tóm tắt', note: 'Đếm được số ít: cần a, an, the. Không đếm được: không dùng a, an, không thêm -s.', from: 34, to: 42 }
               ],
               ex: 'Đếm được số ít cần a, an hoặc the. Không đếm được thì không dùng a, an, không thêm -s.' }
           ] },
-        { key: 'practice', name: 'Bài luyện', title: 'Danh từ và mạo từ trong câu công việc', mins: 14,
-          tips: ['Tìm danh từ trước, rồi hỏi: đếm được không, số ít hay số nhiều?', 'Sau many, several cần danh từ số nhiều; sau much cần danh từ không đếm được.'],
+        { key: 'youtube', name: 'YouTube', title: 'Demo: bài giảng chạy từ link YouTube', mins: 3,
+          tips: ['Cách thử: bài này dán link YouTube, vẫn dừng hỏi và có thanh hành trình như video của app.', 'Video này chạy từ YouTube nên có thể có quảng cáo. Hết quảng cáo thì bài giảng chạy tiếp, không lệch điểm dừng.'],
           pages: [
-            { kind: 'theory', instr: 'Đọc bảng, rồi trả lời câu kiểm tra ở dưới.', title: 'a, an, the', head: ['Dùng', 'Khi nào', 'Ví dụ'], rows: [['a / an', 'Một thứ, nhắc lần đầu', 'I need a desk.'], ['the', 'Cả hai đã biết thứ nào', 'The desk is too small.'], ['Không có gì', 'Số nhiều hoặc không đếm được, nói chung', 'Offices need equipment.']], note: 'Danh từ đếm được số ít không đứng một mình.', p: 'Chọn câu đúng.', opts: ['She is manager.', 'She is a manager.', 'She is an manager.'], a: 1, ex: 'Manager đếm được, số ít nên cần a.' },
-            { kind: 'fill', instr: 'Bấm chọn từ để điền vào chỗ trống.', p: 'Hoàn thành câu', s: 'Several {{1}} asked for {{2}} about the new schedule.', blanks: [['employees', [], ['employee']], ['information', [], ['informations']]], ex: 'Sau several cần số nhiều: employees. Information không thêm -s.' },
-            { kind: 'dd', instr: 'Chọn từ đúng cho mỗi ô.', p: 'Hoàn thành câu', s: 'There is {{1}} email from the client. Please print {{2}} email before the meeting.', blanks: [['an', ['a', 'the']], ['the', ['a', 'an']]], ex: 'Lần đầu: an email. Lần sau cả hai đã biết: the email.' },
-            { kind: 'ms', instr: 'Chọn tất cả đáp án đúng.', p: 'Từ nào không đếm được?', opts: ['equipment', 'machine', 'advice', 'report'], a: [0, 2], ex: 'Equipment và advice không đếm được. Machine và report đếm được.' },
-            { kind: 'order', instr: 'Bấm các ô chữ theo đúng thứ tự để tạo câu.', p: 'Sắp xếp thành câu đúng', bank: ['a room', 'The manager', 'for', 'booked', 'the meeting'], a: 'The manager booked a room for the meeting', dist: [], ex: 'Chủ ngữ + động từ + tân ngữ + for + mục đích.' },
-            { kind: 'open', instr: 'Gõ câu trả lời.', p: 'Dịch sang tiếng Anh: Tôi cần một cái bàn mới.', a: 'I need a new desk', acc: ['I need a new table'], ex: 'Desk đếm được, số ít nên cần a: a new desk.' },
-            { kind: 'passage', instr: 'Đọc thông báo rồi trả lời các câu hỏi.', p: 'Đọc thông báo rồi trả lời các câu hỏi', title: 'Notice to all staff', text: ['The printer on the second floor is broken. A technician will repair it on Thursday morning.', 'Until then, please use the printer in the mail room.'], qs: [
-              { kind: 'mc', p: 'When will the printer be repaired?', opts: ['On Tuesday', 'On Thursday', 'On Friday'], a: 1, ex: 'A technician will repair it on Thursday morning.' },
-              { kind: 'dd', p: 'Chọn từ đúng theo thông báo', s: 'Staff can use {{1}} printer in the mail room.', blanks: [['the', ['an', 'these']]], ex: 'Đã nói rõ máy in nào (ở mail room) nên dùng the.' }], ex: 'Bài thông báo ngắn: tìm việc gì, khi nào, ở đâu.' }
-          ] },
-        { key: 'more', name: 'Bài luyện', title: 'Luyện thêm: Nói và Viết', mins: 8,
-          tips: ['Phần này để luyện thêm. Đề TOEIC Nghe và Đọc không có Nói và Viết.', 'Nói xong, nghe câu mẫu rồi nói lại lần nữa.'],
-          pages: [
-            { kind: 'speak', instr: 'Trả lời trong 30 giây.', q: 'What is on your desk at work or at home?', lim: 30, checks: ['Kể ít nhất 3 đồ vật', 'Dùng đúng a / an cho danh từ số ít'], sample: 'There is a laptop and a small lamp on my desk. I also have an old notebook and some pens. The lamp was a gift from my sister.' },
-            { kind: 'write', instr: 'Viết email ngắn khoảng 40 từ.', prompt: 'You need a new chair for your office. Write a short email to your manager. Say what you need and why.', min: 40, lim: 600, checks: ['Nói rõ bạn cần gì', 'Có lý do', 'Có lời chào và lời kết'], sample: 'Dear Ms. Lan,\nI am writing to ask for a new chair. The chair in my office is old and one of the legs is broken. I sit at my desk all day, so I need a comfortable chair. Could you please order one this week?\nThank you,\nMinh' }
+            { kind: 'tvideo', p: 'Demo: dán link YouTube là thành bài giảng tương tác', src: 'https://www.youtube.com/watch?v=1ufv53leV5E',
+              segs: [
+                { id: 'y1', name: 'Bao lâu làm một lần?', note: 'Always 100%, usually 90%, often 75%, sometimes 50%, rarely 5%, never 0%.', from: 0, to: 80.4,
+                  ask: { kind: 'ms', p: 'Theo bảng trong video, từ nào chỉ việc ít khi xảy ra (10% trở xuống)?', opts: ['usually', 'seldom', 'sometimes', 'rarely'], a: [1, 3], ex: 'Seldom khoảng 10%, rarely khoảng 5%.' } },
+                { id: 'y2', name: 'Đặt ở đâu trong câu?', note: 'Trạng từ chỉ tần suất thường đứng giữa chủ ngữ và động từ.', from: 80.4, to: 94,
+                  ask: { kind: 'mc', p: 'Câu nào đặt always đúng chỗ?', opts: ['Bob eats always breakfast at 8 a.m.', 'Bob always eats breakfast at 8 a.m.', 'Always Bob eats breakfast at 8 a.m.'], a: 1, ex: 'Always đứng giữa chủ ngữ Bob và động từ eats.' }, whyBy: ['Always đang đứng sau động từ eats. Đưa nó lên trước động từ.', 'Always đứng giữa chủ ngữ Bob và động từ eats.', 'Always đang đứng trước chủ ngữ. Đưa nó vào giữa Bob và eats.'] },
+                { id: 'y3', name: 'Ba ví dụ', note: 'Bob always eats breakfast. They often go to the theater. I rarely eat junk food.', from: 94, to: 0 }
+              ],
+              ex: 'Trạng từ chỉ tần suất thường đứng trước động từ thường.' }
           ] }
       ],
-      self: [['Tôi chọn được a, an hay the và nói được lý do.', 'Xem lại video, để ý lần đầu và lần nhắc lại.'], ['Tôi nhớ được vài danh từ không đếm được hay gặp trong công việc.', 'Làm lại câu chọn nhiều đáp án ở phần Bài luyện.']] }
+      self: [['Tôi đã thử trả lời đúng hết và về đích sớm.', 'Mở lại phần 1, bấm Làm lại cả phần.'], ['Tôi đã xem bài giảng chạy từ link YouTube.', 'Mở lại phần 2.']] }
   ];
 })(window.App);

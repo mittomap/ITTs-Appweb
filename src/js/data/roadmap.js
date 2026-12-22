@@ -93,7 +93,6 @@
   /* Thứ tự kỳ thi (A.examList: trang chọn lộ trình, Hồ sơ, Luyện tập...). Anh 22/12/2026 bỏ các kiểu sơ đồ lộ trình ở trang Khóa học (A, D, E),
      chỉ còn bán theo mục tiêu (A.GOAL), nên các ô kiểu trang, đang duyệt, lời khuyên, khóa sắp có cũ đã gỡ. Sửa ở admin › Thông tin kỳ thi › Thứ tự kỳ thi */
   A.COURSE_MAP = {
-    examOrder: 'VSTEP, APTIS', /* VSTEP trước: phổ biến hơn ở đại học trong nước (Tuổi Trẻ 25/5/2024, VOH), chưa có số thí sinh chính thức */
-    examHide: '' /* kỳ thi ẩn khỏi app với người chưa có khóa của kỳ đó (anh 22/12/2026: cần thì ẩn TOEIC), vd 'TOEIC' */
+    examOrder: 'VSTEP, APTIS' /* VSTEP trước: phổ biến hơn ở đại học trong nước (Tuổi Trẻ 25/5/2024, VOH), chưa có số thí sinh chính thức */
   };
 })(window.App);

@@ -8,7 +8,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 
 > **Đợt 2 (22/12/2026): bán theo tháng, chuyển khoản QR, bỏ tên khóa khi bán.** Bật `A.GOAL.mOn` (mặc định bật) thì không còn bán Khóa lẻ / Trọn bộ: một gói "Lộ trình {kỳ thi} N tháng" (`plan id 'mo:N'`) mở cả lộ trình của kỳ thi; số tháng mua cộng sau hạn dài nhất đang có. Giá: `A.goalMonthPrice(G, n, exam, goal)` ở `goal-calc.js` (dữ liệu `GOAL.mPrice/mStep/mMaxOff/mMax/mMarks/mBest/mName/mSub`). Trang chọn lộ trình dùng thanh kéo số tháng; Mua thêm gom khóa đã có theo kỳ thi (`examUnits` trong `A.showShop`); tab "Mục tiêu của tôi" ở `#/khoa-hoc` là `A.goalOwnCard(exam)` (`views/pages.js`); trang chủ khách thay khối Trọn bộ bằng bảng giá tháng (`moPlans`), ẩn nhóm khóa cấp tốc. Tắt `mOn` thì quay về cách bán cũ (giữ code cho đơn cũ).
 > **Chuyển khoản QR:** `views/checkout.js` (`A.payLive`, `ordSend`, `pollWaits`, đơn chờ ở localStorage `itts-ord-wait`), máy chủ `scripts/apps-script/order.gs` (rẽ `mentor_ord_*` trong `mentorRoute`), admin › Bán hàng › Đơn chuyển khoản `src/admin/orders.js`. Test: `node scripts/order-test.js` (`CHI_MAY_CHU=1` chỉ phần máy chủ).
-> **Ẩn kỳ thi:** `A.COURSE_MAP.examHide` (admin › Thông tin kỳ thi), `A.examHidden(e)`; `A.examList()` bỏ kỳ ẩn (trừ người đã có khóa kỳ đó), `A.examList(true)` lấy hết.
+> **Ẩn kỳ thi:** công tắc `EXAMS[kỳ thi].on` (`A.examOff`, docs/luong/hoc-toeic.md); `A.examList()` đã bỏ kỳ tắt.
 
 > Các đoạn có `afi` trong `checkout.js`, `account.js` là gói tài trợ thành viên: `docs/luong/afi.md`. Sửa thanh toán thì chạy thêm `scripts/afi-test.js`.
 

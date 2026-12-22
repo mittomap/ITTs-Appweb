@@ -24,7 +24,7 @@
   A.views = A.views || {};
   A.views.lesson = function (sid, part0) {
     const S = A.findSession(sid);
-    if (!S) return A.views.notFound();
+    if (!S || !A.findCourse(A.courseOfSession(sid) || A.MAIN_COURSE)) return A.views.notFound(); /* kỳ thi đang tắt trong admin: findCourse không trả khóa */
     { const cid0 = A.courseOfSession(sid) || A.MAIN_COURSE; if (A.sessionOpen && !A.sessionOpen(cid0, sid)) return A.lessonLockView(cid0, S); }
     const L = store.lesson(sid);
     if (!L.parts || Array.isArray(L.parts)) L.parts = {};
@@ -297,7 +297,7 @@
       const q = page(), pct = Math.round(Object.keys(ps.res).length / T * 100);
       const label = q.type || (KIND[q.kind] || [q.kind])[0];
       const prompt = q.kind === 'cards' ? q.instr : q.kind === 'theory' ? q.instr : q.kind === 'dialogue' ? q.instr : q.kind === 'speak' || q.kind === 'write' ? q.instr : q.p || q.instr || '';
-      const sub = (['mc', 'type', 'order', 'match'].includes(q.kind) || QT(q.kind)) && q.instr && q.instr !== prompt ? `<p class="q-sub">${esc(q.instr)}</p>` : '';
+      const sub = q.kind === 'tvideo' && A.tv ? `<p class="q-sub">${esc(A.tv.desc(q))}</p>` : (['mc', 'type', 'order', 'match'].includes(q.kind) || QT(q.kind)) && q.instr && q.instr !== prompt ? `<p class="q-sub">${esc(q.instr)}</p>` : '';
       const showS = q.s && !(A.qt && A.qt.ownsS(q.kind));
       return head + `<div class="card quiz">
         <div class="qtop"><a class="nav q-exit" href="#/khoa-hoc/${CID}" aria-label="${esc((A.UI_TEXT || {}).lsExit || 'Thoát về trang khóa học, kết quả được giữ')}" title="${esc((A.UI_TEXT || {}).lsExit || 'Thoát về trang khóa học, kết quả được giữ')}">${X}<span aria-hidden="true">${esc((A.UI_TEXT || {}).lsExitShort || 'Thoát')}</span></a>
