@@ -675,6 +675,7 @@
     loginLead: 'Đăng nhập để mua khóa, giữ tiến độ trên tài khoản và hỏi Mentor.', loginUser: 'Tài khoản hoặc số điện thoại', loginPass: 'Mật khẩu',
     loginWhy_buy: 'Đăng nhập hoặc tạo tài khoản để thanh toán. Đơn đang chọn và tiến độ học thử vẫn giữ nguyên.', loginWhy_mentor: 'Đăng nhập để gửi câu hỏi cho Mentor. Lượt hỏi thử tính theo tài khoản.',
     loginWhy_more: 'Các đề còn lại mở khi bạn có khóa còn hạn của kỳ thi này. Đăng nhập hoặc tạo tài khoản để chọn khóa, phần đã học thử vẫn được giữ.', loginWhy_page: 'Phần này cần tài khoản để lưu tiến độ của bạn. Tạo tài khoản miễn phí, phần đã học thử được giữ lại.',
+    loginWhy_afi: 'Tạo tài khoản để nhận khóa học được tài trợ. Dùng đúng số điện thoại đã đăng ký với câu lạc bộ.',
     loginWhy_module: 'Module dùng được khi bạn có tài khoản và một khóa học còn hạn. Đăng nhập để xem module của bạn.',
     signupName: 'Họ và tên', signupPhone: 'Số điện thoại', signupPass: 'Mật khẩu (ít nhất 5 ký tự)', signupNote: 'Tiến độ bạn đã học thử trên máy này được chuyển sang tài khoản mới.',
     loginHint: 'Bản demo: tài khoản demo / 12345', admLoginHint: 'Bản demo: admin / 12345', logoutTitle: 'Đăng xuất?', logoutText: 'Tiến độ vẫn nằm trong tài khoản trên máy này. Đăng nhập lại là thấy đủ.', logoutBtn: 'Đăng xuất', acctTitle: 'Tài khoản đang đăng nhập',

@@ -14,7 +14,7 @@
   /* 16/12/2026 gộp admin Mentor: các bước này đã bỏ (admin không vào trực nữa), bản tour đã lưu trong admin cũng bỏ theo; bước RESET lấy lại chữ mới */
   A.ADMIN_TOUR_GONE = ['main:m-mteam', 'mentorq:mqh-zoom', 'mentorq:mqh-shift', 'mentorq:mqh-rooms', 'mentorq:mqh-room', 'mentorq:mqh-next', 'mentorq:mqh-today', 'mentorq:mqh-student', 'mentorq:mqh-note', 'mentorq:mqh-ctl', 'mentorq:mqh-dev', 'mentorq:mq-wait', 'mentorq:mq-asks'];
   A.ADMIN_TOUR_RESET = ['main:m-mentorq', 'mentorq:mq-server'];
-  A.ADMIN_TOUR_NEW = ['main:m-courses', 'courses', 'course', 'modhub', 'mtiss', 'demo', 'edit:tabs', 'tourcfg:tabs', 'mteam', 'main:m-consults', 'main:m-RULES', 'mentorq', 'main:m-mentorq', 'mentorq:mq-server', 'mentorq:mq-turns', 'mentorq:mq-rooms', 'mentorcfg'];
+  A.ADMIN_TOUR_NEW = ['afi', 'afiprog', 'afilead', 'main:m-courses', 'courses', 'course', 'modhub', 'mtiss', 'demo', 'edit:tabs', 'tourcfg:tabs', 'mteam', 'main:m-consults', 'main:m-RULES', 'mentorq', 'main:m-mentorq', 'mentorq:mq-server', 'mentorq:mq-turns', 'mentorq:mq-rooms', 'mentorcfg'];
   A.ADMIN_TOUR = [
     /* Tour chính: Tổng quan */
     S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Ở đây bạn soạn và sửa mọi thứ học viên thấy trong app, không cần biết code. Mình dẫn bạn đi một vòng khoảng 2 phút, sau đó mỗi trang lần đầu mở sẽ có hướng dẫn riêng.', 'hi'),
@@ -89,6 +89,10 @@
 
     /* Mã giới thiệu */
     S('promos', 'ed-row', 'Mã giới thiệu', 'Mã học viên nhập ở trang thanh toán, không phân biệt hoa thường. Giảm % tính trên tổng đơn (100 = miễn phí), Giảm thêm là số tiền trừ thêm, Hạn dùng dạng năm-tháng-ngày.', 'hi'),
+    /* Tài trợ thành viên */
+    S('afi', 'afi-head', 'Tài trợ thành viên', 'Trưởng câu lạc bộ cấp suất học cho thành viên trong số suất bạn đặt. Trang này xem mọi suất đã cấp, thu hồi, hoặc cho thành viên mở trên máy mới. Lần đầu dùng thì nhập mật khẩu Mentor.', 'hi'),
+    S('afiprog', 'afi-head', 'Chương trình', 'Đặt khóa được tài trợ, mức giảm, số tháng học, hạn dùng mã. Bấm lưu là có hiệu lực ngay, không cần xuất bản. Suất đã cấp giữ nguyên mức lúc cấp.', 'think'),
+    S('afilead', 'afi-head', 'Trưởng nhóm', 'Thêm trưởng nhóm, đặt số suất tối đa ở từng chương trình. Mã đăng nhập chỉ hiện một lần: chép lời nhắn gửi họ trước khi rời trang.', 'happy'),
     S('promos', 'ed-add', 'Tạo mã mới', 'Bấm Thêm, điền mã và mức giảm, nhớ bật Đang nhận mã. Muốn ngừng một mã thì tắt chứ không cần xóa, để còn tra đơn cũ.', 'think'),
 
     /* Early bird */
@@ -187,6 +191,8 @@
       'Mở Bán hàng › Bảng giá (thẻ Gói khóa học).', 'Bấm gói, sửa Giá và dòng mô tả dưới giá (vd. giá mỗi tháng, tiết kiệm bao nhiêu).', 'Giá Mentor ở thẻ Mentor; mức giảm khi mua nhiều module ở thẻ Module; giá từng module ở trang của module đó.', 'Lưu, mở app xem trang thanh toán, rồi xuất bản.'], '#/goi-app', 'plans'),
     G('Bán hàng', 'Tạo mã giới thiệu', 'Khi chạy ưu đãi hoặc cho học viên nội bộ.', [
       'Mở Bán hàng › Mã giới thiệu, bấm Thêm mã.', 'Điền mã, tên, Giảm % hoặc Giảm thêm (số tiền), Hạn dùng.', 'Bật Đang nhận mã. Muốn ngừng thì tắt, không cần xóa.', 'Lưu và xuất bản.'], '#/ma-gioi-thieu', 'promos'),
+    G('Bán hàng', 'Tài trợ khóa học cho câu lạc bộ', 'Khi muốn trưởng câu lạc bộ tự cấp khóa học cho thành viên, trong số suất trung tâm đặt.', [
+      'Mở Bán hàng › Tài trợ thành viên › Chương trình, bấm Thêm chương trình: chọn khóa, mức giảm, số tháng, hạn dùng mã.', 'Sang thẻ Trưởng nhóm, thêm người và đặt số suất tối đa ở từng chương trình.', 'Chép lời nhắn có link và mã, gửi riêng cho trưởng nhóm. Mã chỉ hiện một lần, quên thì bấm Tạo mã mới.', 'Theo dõi ở thẻ Suất đã cấp: ai đã kích hoạt, thu hồi, tải danh sách.', 'Thành viên đổi máy: bấm Cho mở máy mới rồi bảo họ mở lại link.'], '#/tai-tro', 'afi'),
     G('Bán hàng', 'Đổi gợi ý và thẻ nâng lên Trọn bộ', 'Khi đổi khóa gợi ý, chạy giảm thêm cho học viên nâng cấp, hoặc tạm ẩn thẻ nâng cấp.', [
       'Mở Bán hàng › Gợi ý & nâng lên Trọn bộ.', 'Khóa gợi ý: để trống là tự theo lộ trình, hoặc điền mã khóa trung tâm muốn gợi ý.', 'Giá nâng cấp tự tính: giá Trọn bộ trừ số học viên đã trả cho khóa lẻ cùng kỳ thi. Muốn giảm thêm thì điền Giảm thêm (đồng).', 'Có giảm thêm thì đặt số giờ đếm ngược (từ lần đầu học viên thấy) hoặc ngày kết thúc chung.', 'Sửa nhãn, lời mời, chữ trên nút nếu cần. Tắt Đang mời nâng cấp để ẩn thẻ.', 'Lưu, mở app xem trang Khóa học và trang thanh toán, rồi xuất bản.'], '#/uu-dai-khoa-them', 'upsell'),
     G('Bán hàng', 'Cài tài khoản nhận tiền', 'Trước khi mở bán thật.', [
@@ -321,6 +327,9 @@
     rules: { name: 'Quy tắc học & điểm XP', re: R('quy-tac-hoc'), go: () => '#/quy-tac-hoc' },
     payment: { name: 'Thanh toán', re: R('thanh-toan'), go: () => '#/thanh-toan' },
     plans: { name: 'Bảng giá: Gói khóa học', re: R('goi-app'), go: () => '#/goi-app' },
+    afi: { name: 'Tài trợ: Suất đã cấp', re: R('tai-tro'), go: () => '#/tai-tro' },
+    afiprog: { name: 'Tài trợ: Chương trình', re: R('tai-tro-chuong-trinh'), go: () => '#/tai-tro-chuong-trinh' },
+    afilead: { name: 'Tài trợ: Trưởng nhóm', re: R('tai-tro-truong-nhom'), go: () => '#/tai-tro-truong-nhom' },
     promos: { name: 'Mã giới thiệu', re: R('ma-gioi-thieu'), go: () => '#/ma-gioi-thieu' },
     early: { name: 'Early bird', re: R('early-bird'), go: () => '#/early-bird' },
     upsell: { name: 'Gợi ý & nâng lên Trọn bộ', re: R('uu-dai-khoa-them'), go: () => '#/uu-dai-khoa-them' },

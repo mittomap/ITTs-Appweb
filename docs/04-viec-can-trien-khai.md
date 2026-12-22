@@ -201,3 +201,11 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 - Khung video nổi kéo góc, cạnh và chụm hai ngón: đã kiểm bằng Zoom giả (Playwright). Cần thử lại trên Zoom thật (máy tính và điện thoại thật), nhất là chụm hai ngón trên iPhone khi Zoom đang có người bật camera.
 - **Bộ kiểm hai phía buổi Mentor (17/12/2026):** `scripts/mentor-e2e.js` chạy Zoom giả, máy chủ giả. Khi có Zoom thật cần thử tay: (1) camera Mentor tự tắt khi hết lượt: xem tên nút camera của bản SDK đang dùng có nằm trong nhóm tên `CAM_RX` (`mentorq.js`) không; (2) học viên dùng app Zoom điện thoại, tên không có mã lượt: máy chủ dựa vào nhịp trang học viên (15 giây); (3) đo độ trễ thật hai phía theo docs/11 mục 2.
 - Cập nhật `scripts/apps-script/mentor.gs` lên Apps Script thật (cờ `lost` khi đóng lượt lúc học viên vắng, nhịp cộng 4 giây khi Mentor thấy Zoom). Chưa cập nhật thì app vẫn chạy, chỉ không có popup "Lượt của bạn đã gặp sự cố". Bản demo chạy không máy chủ cũng không có cờ `lost` (nếu cần thử trên demo thì thêm vào `tick` của `mentorq.js`).
+
+## Tài trợ thành viên: việc trước khi chạy thật (22/12/2026)
+
+- **Tài khoản trên máy chủ:** khóa được tài trợ đang mở trong trình duyệt, nên người rành kỹ thuật tự mở được, đổi trình duyệt phải kích hoạt lại. Có đăng nhập thật (P0) thì suất gắn vào tài khoản, bỏ đếm máy.
+- **OTP số điện thoại:** hiện chỉ so số đã đăng ký, chống nhập nhầm chứ chưa chống bán lại suất.
+- **Xác nhận thanh toán từ cổng:** mức dưới 100% đang tin app báo "đã trả" (thanh toán mô phỏng). Có cổng thật thì chỉ webhook được đặt `paidAt`.
+- **Chuyển khỏi Google Sheet** khi nhiều nhóm dùng cùng lúc: mỗi yêu cầu đọc cả ba tab, hợp với vài nghìn suất.
+- **Chính sách chờ anh chốt:** duyệt danh sách trước khi mã có hiệu lực; suất đã học rồi thu hồi có trả lại trần không; giới hạn một người nhận nhiều chương trình; gia hạn theo học kỳ; thời gian giữ số điện thoại thành viên.
