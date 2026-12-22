@@ -285,7 +285,7 @@
         ], 'Sau khi bạn chuyển khoản, trung tâm kiểm tra và xác nhận đơn, rồi khóa học tự mở trong tài khoản của bạn.', '#/thanh-toan/vstep-a2'),
 
       P(H, 'Đăng ký thi và hỗ trợ', 'dang-ky-thi', 'Đăng ký thi VSTEP, APTIS',
-        'Điền hồ sơ một lần, trung tâm nộp hộ và cập nhật từng bước tới khi bạn nhận bằng.', [
+        'Điền hồ sơ một lần, nhắn Zalo cho trung tâm để được đăng ký hộ, rồi theo dõi từng bước tại đây.', [
           I('Đăng ký kỳ thi mới', 'Mở 5 bước: kỳ thi, đơn vị và ngày, thông tin, giấy tờ, xem lại.', '1|text:Đăng ký kỳ thi mới'),
           I('Hồ sơ của bạn', 'Kỳ thi, đơn vị, ngày thi và trạng thái hiện tại.', '1|text:Hồ sơ của bạn'),
           I('Các bước xử lý', 'Đã nhận hồ sơ, Đang đăng ký, Đã đăng ký thành công, Nhắc ngày thi, Đang chờ điểm, Đã có điểm, Đã nhận bằng.', '1|text:Đã nhận hồ sơ'),
@@ -428,7 +428,7 @@
           I('Đổi trạng thái', 'Sửa xong chọn Đã sửa; phản ánh không đúng thì Bỏ qua.', 'css:.qtr-tbl select, td select')
         ], 'Nhớ xuất bản để học viên thấy bản đã sửa.', '#/phan-anh'),
       P(Q, 'Học viên và kỳ thi', 'ho-so-thi', 'Xử lý hồ sơ đăng ký thi',
-        'Khi học viên gửi hồ sơ trong app (menu có số đỏ).', [
+        'Khi học viên nhắn Zalo nhờ đăng ký thi (menu có số đỏ).', [
           I('Hồ sơ theo trạng thái', 'Đang xử lý gồm mọi hồ sơ chưa xong. Đổi trạng thái ngay trên dòng hoặc Mở hồ sơ.', 'er-filter'),
           I('Lịch thi, đơn vị tổ chức', 'Học viên chọn đợt thi từ danh sách này.', 'er-links'),
           I('Mở hồ sơ', 'Xem đủ thông tin và ảnh giấy tờ, cập nhật trạng thái, ghi lời nhắn.', 'text:Mở hồ sơ')
