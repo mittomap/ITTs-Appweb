@@ -30,6 +30,12 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
     const k = `${c.ex} ${c.now}→${c.g} ${c.wm === 'none' ? 'không ngày thi' : c.w + ' tuần'} ${c.h} giờ`;
     const s = await show(c, i % 2 === 0); if (!s.big || s.m == null) { check(false, k + ': chưa ra màn kết quả ' + JSON.stringify(s).slice(0, 200)); continue; }
     const W = +s.big.match(/\d+/)[0];
+    if (i % 3 === 0 && !s.cls && s.gm) { /* màn đầu của khách (thẻ Lộ trình của bạn) cùng đầu vào phải ra cùng số tuần, số tháng học phí với Tư vấn (điều phối bắt 22/12/2026) */
+      await p.evaluate(() => { location.hash = '#/'; }); await p.waitForTimeout(350);
+      const o = await p.evaluate(() => ({ wk: ((document.querySelector('.gx-owk b') || {}).innerText || ''), fee: ((document.querySelector('.gx-ofee') || {}).innerText || '') }));
+      const om = +((o.fee.match(/(\d+) tháng/) || [])[1] || 0);
+      check(+((o.wk.match(/\d+/) || [])[0] || 0) === W && om === s.gm && !/ôn lại|dự phòng/.test(o.fee), `${k}: màn đầu "${o.wk}", "${o.fee}" khác Tư vấn ${W} tuần, ${s.gm} tháng`);
+      await p.evaluate(() => { location.hash = '#/tu-van'; }); await p.waitForTimeout(350); }
     check(s.bigs.includes(s.hpdOn.replace(/\s+/g, ' ').trim()) || s.bigs.includes(s.hpdOn), `${k}: giờ trên nút (${s.hpdOn}) khác dòng dưới số tuần (${s.bigs})`);
     if (s.legs.length) check(Math.abs(s.legs.reduce((a, x) => a + x, 0) - W) <= 1, `${k}: tổng tuần các chặng ${s.legs.join('+')} khác ${W} tuần`);
     if (s.gm) check(s.m === s.gm, `${k}: vừa ra kết quả, thanh ở ${s.m} tháng, số gợi ý ${s.gm}`);
