@@ -113,4 +113,6 @@ module.exports = (R, walk, log) => {
   Object.values(B).forEach((s) => s.parts.forEach((p) => p.pages.forEach((g, i) => { if (!g.qs || g.text || g.audio || g.qs.filter((q) => /\(đoạn [A-H]\)/.test(q.p || '')).length < 3) return; const T = p.pages.slice(0, i).reverse().find((x) => x.text && /^\[A\]/.test(x.text[0])); if (T) { g.title = T.title; g.text = T.text.slice(); g.kind = 'passage'; } })));
   /* thẻ từ có ảnh sai nghĩa */
   const ANH = /clothes_take_up\.png$|\/frost\.jpg$/; Object.values(B).forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => (g.kind === 'cards' && g.items || []).forEach((x) => { if (Array.isArray(x) && ANH.test(x[3] || '') && /^(?:take up|freeze)$/.test(x[0])) x.length = 3; }))));
+  /* bước "tả ảnh" mà ảnh nằm ở trang phân tích phía trước: đưa lại ảnh vào từng bước tả */
+  Object.values(B).forEach((s) => s.parts.forEach((p) => { let anh = ''; p.pages.forEach((g) => { if (g.img) anh = g.kind === 'passage' ? g.img : ''; else if (anh && g.kind === 'speak' && /^🧱 Bước (?:[①②③④]|\d · (?:Cả nhóm|Chọn 2 người))/u.test(g.q || '')) g.img = anh; else if (g.kind === 'passage') anh = ''; }); }));
 };

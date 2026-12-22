@@ -353,7 +353,7 @@ window.App = window.App || {};
     speedBtn(cls) { const v = this.speed(); return `<button type="button" class="tts-spd${cls ? ' ' + cls : ''}${v !== 1 ? ' alt' : ''}" data-ttsspd aria-label="Tốc độ đọc ${this.label(v)}, bấm để đổi" title="Tốc độ đọc">${this.label(v)}</button>`; },
     play(text, onEnd, rate) {
       /* Question template có file âm thanh thật (audio_url theo đặc tả): trường audio là đường dẫn http(s) thì phát file */
-      if (/^https?:\/\/\S+$/i.test(String(text || '').trim())) {
+      if (/^(https?:\/\/|assets\/)\S+$/i.test(String(text || '').trim())) {
         this.stop(); this.failed = false; /* true khi file không mở được: đề thi trả lại lượt nghe */
         const exam = rate === this.EXAM, el = new Audio(String(text).trim()); el.playbackRate = exam ? 1 : this.speed();
         const key = String(text).trim(), from = exam ? 0 : this._pos[key] || 0;

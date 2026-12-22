@@ -1150,8 +1150,11 @@ Anh: "sau mỗi bài đều sẽ có: tài liệu thầy gửi, bài thầy giao
 ## TOEIC: học bằng video tương tác, 4 đầu ra (22/12/2026)
 
 Anh: "toeic khác cấu trúc, nó là dạng video có tương tác... video dừng, câu hỏi trượt lên, học viên trả lời xong, video tiếp tục theo tuyến của câu trả lời"; "4 mức đầu ra 450, 550, 650, 750"; "video dùng cho toeic là lấy link youtube".
-- Kỳ thi TOEIC có đủ ở Khóa học, Hồ sơ, Lộ trình, Bảng giá, Luyện tập, Thi thử (hai trang sau ghi rõ chưa có đề). Danh sách kỳ thi lấy từ `A.examList()`. Giá riêng qua `priceBy`.
-- Video dài nhiều điểm chạm, thanh hành trình dưới video, nhịp chuyển êm (báo trước, tiếng nhỏ dần, nghỉ một nhịp), chạy tiếp đúng chỗ dừng. Ba buổi mẫu mở cho mọi người.
+- Kỳ thi TOEIC có đủ ở Khóa học, Hồ sơ, Lộ trình, Bảng giá, Luyện tập, Thi thử. Danh sách kỳ thi lấy từ `A.examList()`. Giá riêng qua `priceBy`.
+- Video dài nhiều điểm chạm, thanh hành trình dưới video, nhịp chuyển êm (báo trước, tiếng nhỏ dần, nghỉ một nhịp), chạy tiếp đúng chỗ dừng. Các buổi mẫu mở cho mọi người.
+- **Bé giảng bài:** video do ba bé giảng, có tiếng, miệng khớp lời, dựng từ kịch bản chữ (`scripts/be-giang/`); thay bằng video thầy cô quay được trong trang soạn. Có 9 buổi mẫu: chặng 250-450 Buổi 1 đến 6, Buổi 1 của ba chặng sau.
+- **Danh sách buổi trong Thông tin khóa:** buổi đã có bài bấm vào được (đã mua: "Đã mở"; chưa mua: "Học thử"), buổi đang soạn có ổ khóa. Mở thẳng link buổi đang soạn thì hiện "Buổi N sắp mở" và nút về khóa.
+- **Đề thi thử TOEIC số 1:** đủ 7 phần, 200 câu, nghe một lần và tự phát câu kế như phòng thi, điểm ước lượng 10 đến 990 (`views/mock-sets.js`, bảng quy điểm sửa trong admin). Cách chạy: `docs/luong/hoc-toeic.md`.
 - Màn chờ của trình phát theo màu và hình bé học viên chọn (anh: "chọn hình nền theo bé cho dễ thương"), góc có tên buổi và phần. Ô "Cho phép bấm nhanh" cho người xem demo tua và nhảy tới câu hỏi, admin bật tắt từng bài.
 - Bài video: xem luật chạy, file, dữ liệu ở `docs/luong/hoc-toeic.md`.
 - Trang soạn: dán link, khung Lấy mốc nổi (không mất khi form vẽ lại, thu gọn được), mỗi đoạn một thẻ, tóm tắt "Đúng: đoạn 4 · Sai: đoạn 2" ngay ở tiêu đề, dán danh sách đoạn từ Sheet, báo đoạn không ai tới được, đi vòng mãi, thiếu giờ dừng.
@@ -1319,3 +1322,4 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Công cụ kéo bài:** gặp thứ lạ thì giữ bài và báo tên (`scripts/olms/khung.js`, `khung.json`). Sửa luật xong chạy `LUAT_MOI=1` thì cả các phần có luật theo số trang cũng được dọn lại.
 - **Sửa được trong admin:** Studio › thẻ từ (cột Phiên âm, Lưu ý), Đọc to (tiêu chí, lưu ý), Nói, Viết (lưu ý kèm bài mẫu), câu con của bài đọc (câu chứa đáp án); ba chữ giao diện ở Chữ giao diện.
 - **Bổ sung 23/12/2026:** đề dài tách câu lệnh, khung từ, ví dụ, gợi ý; bảng lặp cặp cột gộp một bảng trên điện thoại; nối câu dài xếp một cột, ô đang chọn đứng yên trên đầu; lời dặn trước bài đọc gập lại trên điện thoại; đổi thẻ Bài đọc, Câu hỏi không văng về đầu trang; số câu trong bài là hình tròn, số hoạt động là ô vuông. Lời giải, bài mẫu và mẹo soạn thêm: docs/06 (`scripts/olms/loi-giai.json`). Chữ sửa ở Quản trị app, Chữ giao diện: `lsMatchBtn`, `lsMatchA`, `lsMatchB`, `lsHintLine`, `lsWriteTag`.
+- **Bổ sung 23/12/2026 (hai vòng chấm mới):** mở lại bài đã chấm thấy câu mình chọn và lời giải, nút Làm lại; hỏi khi còn câu trống; đầu bài gọn trên điện thoại; bảng rộng xếp khối; lựa chọn ngắn cùng hàng; bài giảng dài có hai thẻ; ảnh hiện lại ở từng bước tả ảnh; cặp nối nhầm có nhãn. Chữ sửa ở Chữ giao diện (`lsTrong*`, `lsLamLai`, `lsMatchNham`). Nội dung: sửa câu mơ hồ, mẹo lộ đáp án, bài mẫu quá ngắn.

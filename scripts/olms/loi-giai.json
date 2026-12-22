@@ -1382,10 +1382,10 @@
  },
  "mau": {
   "aptis-a2|q2 tell me about your favourite place to eat": {
-   "sample": "My favourite place to eat is a small phở shop near my house in Hà Nội. I usually go there on Sunday morning with my mum. I often have beef phở and iced tea. I like it because the soup is very good and it isn’t expensive. The owner is friendly, too. She always remembers my order!"
+   "sample": "My favourite place to eat is a small phở shop near my house in Hà Nội. I usually go there on Sunday morning with my mum. I often have beef phở and iced tea. I like it because the soup is very good and it isn’t expensive. The owner is friendly, too."
   },
   "aptis-a2|q3 do you often eat street food why why not": {
-   "sample": "Yes, I do. I often eat street food because it’s cheap and quick. I usually have bánh mì before class, and I sometimes eat bún chả with my friends in the evening. But I never eat street food when it’s very hot, because sometimes it isn’t fresh. My favourite is bánh xèo. It’s delicious!"
+   "sample": "Yes, I do. I often eat street food because it’s cheap and quick. I usually have bánh mì before class, and I sometimes eat bún chả with my friends in the evening. But I never eat it when it’s very hot. My favourite is bánh xèo. It’s delicious!"
   },
   "aptis-a2|nghe đoạn ghi âm và nhắc lại các số thứ tự nhắc lại các số thứ tự từ first đến thirty first": {
    "sample": "first, second, third, fourth, fifth, sixth, seventh, eighth, ninth, tenth, eleventh, twelfth, thirteenth, fourteenth, fifteenth, sixteenth, seventeenth, eighteenth, nineteenth, twentieth, twenty-first, twenty-second, twenty-third, twenty-fourth, twenty-fifth, twenty-sixth, twenty-seventh, twenty-eighth, twenty-ninth, thirtieth, thirty-first"
@@ -1400,7 +1400,7 @@
    "checks": [
     "Có đủ câu trả lời, lý do và ví dụ (A-R-E)",
     "Sau like / love dùng đúng động từ đuôi -ing",
-    "Dùng gần hết 30 giây"
+    "Nói gần hết 30 giây"
    ]
   },
   "aptis-a2|q3 tell me about your favourite month of the year": {
@@ -1413,11 +1413,11 @@
    "checks": [
     "Có đủ câu trả lời, lý do và ví dụ (A-R-E)",
     "Nói ngày tháng đúng (the … of …)",
-    "Dùng gần hết 30 giây"
+    "Nói gần hết 30 giây"
    ]
   },
   "aptis-a2|what did you do yesterday or last weekend ghi âm 60 giây": {
-   "sample": "Last Saturday I stayed at home in the morning. I cleaned my room and washed my clothes. Then I cooked lunch for my family. In the afternoon I visited my grandmother. We talked and watched an old film. She laughed a lot! I didn’t study and I didn’t use my phone much. In the evening my friend Lan called me. We walked around the lake and chatted for an hour. I was tired, but I was very happy. I didn’t want the weekend to finish!"
+   "sample": "Last Saturday I stayed at home in the morning. I cleaned my room and washed my clothes. Then I cooked lunch for my family. In the afternoon I visited my grandmother. We talked and watched an old film. She laughed a lot! I didn’t study and I didn’t use my phone much. In the evening my friend Lan called me. We walked around the lake and chatted for an hour. I was tired, but I was very happy. It was a great weekend!"
   },
   "aptis-a2|xáo 6 mảnh giấy nhờ người nhà xếp lại hoặc tự xếp lại sau một ngày ghi âm bạn kể lại tiểu sử theo đúng thứ tự 60 90 giây": {
    "sample": "My grandfather’s name is Hùng. He was born in Nam Định in 1948. His parents were farmers. When he was a child, he lived in a small village and helped his parents. He studied at the village school and he liked maths. In 1966, when he was eighteen, he moved to Hà Nội. He worked in a bicycle factory. In 1972 he married my grandmother. They lived in a small flat and they were very happy. In 1985 he opened a bicycle shop. He worked there for more than twenty years. He retired in 2008. Now he lives with us, and he still helps me with my bicycle."
@@ -1436,20 +1436,21 @@
     "Động từ quá khứ có đuôi -ed, viết đúng chính tả",
     "Có từ chỉ thời gian (in 1990, when she was ten…)",
     "Nói năm và nơi sinh bằng was born",
-    "Dấu câu và viết hoa đúng"
+    "Đầu câu và tên riêng viết hoa, cuối câu có dấu chấm",
+    "Có 1 câu I admire him / her because…"
    ]
   },
   "aptis-a2|part 1 nghe đoạn ghi âm và trả lời 3 câu hỏi về bạn mỗi câu 30 giây 1 please tell me about your family": {
    "sample": "There are four people in my family: my parents, my sister and me. My dad is a driver and my mum works in a market. My sister is fifteen and she’s a student. We live in Vinh. We usually have dinner together and talk about our day."
   },
   "aptis-a2|2 what do you like doing at the weekend": {
-   "sample": "At the weekend I like playing football with my friends. We usually play on Saturday afternoon. I also like watching films at home with my sister. On Sunday I often visit my grandparents because they live near us."
+   "sample": "At the weekend I like playing football with my friends. We usually play on Saturday afternoon. I also like watching films at home with my sister. On Sunday I often visit my grandparents because they live near us. We always have lunch together."
   },
   "aptis-a2|3 what s the weather like in your town today": {
    "sample": "Today it’s hot and sunny in my town. It’s about 33 degrees and there isn’t any wind. I’m wearing a T-shirt and I’m drinking a lot of water. It often rains in the evening, so I always take a raincoat with me."
   },
   "aptis-a2|part 2 tiếp đoạn ghi âm mỗi câu 45 giây tranh một gia đình đang nấu ăn trong bếp bà đeo kính áo xanh đang cắt rau bố áo trắng tạp dề cam đang nấu nồi canh bốc khói bé gái áo vàng đang cầm đĩa mẹ áo đỏ đang rót nước từ bình ngoài cửa sổ trời nắng 1 describe this picture": {
-   "sample": "This is a picture of a family in the kitchen. They’re cooking together. The grandmother is wearing glasses and a blue shirt. She’s cutting vegetables. The father is wearing a white shirt and an orange apron. He’s making hot soup. The girl in the yellow shirt is holding some plates, and the mother is pouring water. She’s wearing a red shirt. It’s sunny outside. I think they’re happy."
+   "sample": "This is a picture of a family in the kitchen. They’re cooking together. The grandmother is wearing glasses and a blue shirt. She’s cutting vegetables. The father is wearing a white shirt and an orange apron. He’s cooking soup. The girl in the yellow shirt is holding some plates, and the mother is pouring water. She’s wearing a red shirt. It’s sunny outside. I think they’re happy."
   },
   "aptis-a2|2 do you like cooking why why not": {
    "sample": "Yes, I do. I like cooking because it’s relaxing and I love eating good food. I usually cook with my mum on Sunday. I can make fried rice and fish soup, but I can’t make cakes. Last week I cooked dinner for my friends and they liked it a lot. There’s only one problem. I don’t like washing the dishes!"
@@ -1458,13 +1459,13 @@
    "sample": "Last month we celebrated my grandmother’s birthday at our house in Huế. There were ten people. My mum cooked chicken and spring rolls, and I helped her in the kitchen. We talked and laughed for three hours. After dinner, my little cousin danced and everyone clapped. I enjoyed the meal because all my family was there and my grandmother was very happy."
   },
   "aptis-a2|ghi âm 60 90 giây kể về một đêm hoặc một ngày đáng nhớ của bạn when was it where did you go who were you with what did you do how did you feel": {
-   "sample": "My best day was last July. I went to Hội An with three friends. We took the bus in the morning and got there at ten o’clock. First, we ate cao lầu near the market. Then we rented bikes and rode to the beach. In the evening we bought paper lanterns and saw hundreds of lights on the river. Suddenly it rained. We didn’t have umbrellas, so we ran to a small café. We met an old man there. He told us stories about the town and sang an old song. We didn’t go back to our room until midnight. I didn’t sleep much, but I felt very happy. I still have my lantern at home."
+   "sample": "I remember a great day last July. I went to Hội An with three friends. We took the bus in the morning and got there at ten o’clock. First, we ate cao lầu near the market. Then we rented bikes and rode to the beach. In the evening we bought paper lanterns and saw hundreds of lights on the river. Suddenly it rained. We didn’t have umbrellas, so we ran to a small café. We met an old man there. He told us stories about the town and sang an old song. We went back to our room at midnight. I didn’t sleep much, but I felt very happy. I still have my lantern at home."
   },
   "aptis-a2|viết chứng cứ ngoại phạm của bạn cho tối qua 6 câu quá khứ đơn rồi ghi âm hai bạn thống nhất câu chuyện thanh tra hỏi riêng từng người tìm 3 chi tiết không khớp": {
    "sample": "Last night I was with my friend Nam. We met at half past six at a noodle shop near the university. At eight o’clock we went to the cinema and saw a comedy. After the film, we took a bus to my flat. We had some tea and talked about the film. I went to bed at eleven, and Nam slept on the sofa."
   },
   "aptis-a2|viết 60 80 từ về một ngày xui xẻo hoặc may mắn của bạn có khi nào ở đâu last summer two years ago 4 5 sự kiện theo thứ tự first then after that in the end ít nhất 6 động từ bất quy tắc 1 câu cảm xúc i felt viết để người đọc tự đoán cảm xúc của bạn ở một chi tiết": {
-   "sample": "Two years ago I had a very bad day in Đà Lạt. First, I got up late and missed my bus. Then I took a taxi, but I left my phone in it. After that, it rained and I didn’t have a coat. In the end, the driver came back and gave me my phone. I felt very lucky. I held it with two hands and said thank you five times!",
+   "sample": "Two years ago I had a very bad day in Đà Lạt. First, I got up late and missed my bus. Then I took a taxi, but I left my phone in it. After that, it rained and I didn’t have a coat. In the end, the driver came back and gave me my phone. I felt very lucky. I held it in both hands and said thank you five times!",
    "cu": [
     "IR: dạng quá khứ bất quy tắc đúng",
     "D: did + nguyên mẫu",
@@ -1472,10 +1473,12 @@
     "P: dấu câu, viết hoa"
    ],
    "checks": [
-    "Viết đúng dạng quá khứ của động từ bất quy tắc (went, had, took…)",
+    "Có ít nhất 6 động từ bất quy tắc, viết đúng dạng quá khứ (went, had, took…)",
     "Sau did / didn’t dùng động từ nguyên mẫu",
     "Kể đúng thứ tự, có từ nối (first, then, after that…)",
-    "Dấu câu và viết hoa đúng"
+    "Đầu câu và tên riêng viết hoa, cuối câu có dấu chấm",
+    "Có 1 câu nói cảm xúc với I felt…",
+    "Có khi nào và ở đâu (two years ago, in Đà Lạt…)"
    ]
   },
   "aptis-a2|ghi âm 60 giây tả phòng của bạn dùng ảnh bạn chụp": {
@@ -1494,12 +1497,12 @@
    ],
    "checks": [
     "Nêu phòng bạn thích và ít nhất một lý do với because",
-    "Dùng there is, there are đúng",
+    "there is với một vật, there are với nhiều vật",
     "Nói gần hết 45 giây"
    ]
   },
   "aptis-a2|nghe lại đoạn ghi âm ở câu 1 q3 tell me about a room in your home that you love": {
-   "sample": "I love the kitchen in my home in Đà Nẵng. It’s small, but it’s very bright. There’s a table next to the window, and there are four chairs around it. There are some plants on the wall above the table. My mum cooks there every evening and I do my homework at the table. We talk a lot. I love it because my family is always together in this room.",
+   "sample": "I love the kitchen in my home in Đà Nẵng. It’s small, but it’s very bright. There’s a table next to the window, and there are four chairs around it. There are some photos on the wall above the table. My mum cooks there every evening and I do my homework at the table. We talk a lot. I love it because my family is always together in this room.",
    "cu": [
     "Q1 có “both” và “but / while”",
     "Dùng there is / are đúng",
@@ -1507,7 +1510,7 @@
     "Nói gần hết 45 giây"
    ],
    "checks": [
-    "Dùng there is, there are đúng",
+    "there is với một vật, there are với nhiều vật",
     "Có giới từ nơi chốn: next to, between, opposite…",
     "Nêu lý do bạn thích phòng đó",
     "Nói gần hết 45 giây"
@@ -1522,10 +1525,11 @@
     "P: dấu câu, viết hoa"
    ],
    "checks": [
-    "Dùng there is với số ít, there are với số nhiều",
-    "Dùng đúng some / any",
+    "Có ít nhất 4 câu there’s / there are, đúng số ít và số nhiều",
+    "some trong câu khẳng định, any trong câu phủ định (there aren’t any…)",
     "Dùng đúng giới từ nơi chốn (next to, opposite, near…)",
-    "Dấu câu và viết hoa đúng"
+    "Đầu câu và tên riêng viết hoa, cuối câu có dấu chấm",
+    "Có nơi, giá và 1 câu vì sao phòng tốt"
    ]
   },
   "aptis-a2|ghi âm 3 câu trả lời mỗi câu 30 giây đọc câu hỏi to trước khi trả lời nói 3 4 câu 1 what did you do last weekend": {
@@ -1552,10 +1556,12 @@
     "PS: quá khứ đơn"
    ],
    "checks": [
-    "Phân biệt danh từ đếm được và không đếm được, dùng đúng a / an",
-    "Dùng đúng some / any",
-    "Dùng đúng much / many / a lot of",
-    "Kể chuyện hôm qua bằng quá khứ đơn"
+    "a / an chỉ đứng trước danh từ đếm được số ít (an egg), không đứng trước rice, water, meat",
+    "some trong câu khẳng định, any trong câu phủ định và câu hỏi",
+    "much đi với danh từ không đếm được, many đi với danh từ đếm được số nhiều",
+    "Kể chuyện hôm qua bằng quá khứ đơn",
+    "Có 1 câu hỏi How much / How many cho người đọc",
+    "Có ít nhất 3 câu với a lot of, not much, not many, a little hoặc a few"
    ]
   },
   "aptis-a2|ghi âm 45 giây so sánh thành phố của bạn với một thành phố khác": {
@@ -1579,7 +1585,7 @@
    ]
   },
   "aptis-a2|sam bạn của bạn từ úc đến thành phố bạn một ngày viết email 50 70 từ có nơi ăn ngon nhất nơi đẹp nhất so sánh 2 cách đi lại bus taxi xe máy ít nhất 2 câu so sánh hơn và 3 câu so sánh nhất mở đầu hi sam kết thúc see you soon": {
-   "sample": "Hi Sam,\nI’m happy you’re coming to Hà Nội! The best food is at a small bún chả shop near my house. The most beautiful place is Hoàn Kiếm Lake, and the oldest streets in the city are near it. The bus is cheaper than a taxi, but a taxi is faster and more comfortable. Let’s take a taxi because you only have one day!\nSee you soon,\nMinh",
+   "sample": "Hi Sam,\nI’m happy you’re coming to Hà Nội! The best place to eat is a bún chả shop near my house. The most beautiful place is Hoàn Kiếm Lake, and the oldest streets in the city are near it. The bus is cheaper than a taxi, but a taxi is faster and more comfortable. Let’s take a taxi because you only have one day!\nSee you soon,\nMinh",
    "cu": [
     "CO: so sánh hơn -er / more đúng",
     "SU: so sánh nhất the -est / the most đúng",
@@ -1587,10 +1593,12 @@
     "P: dấu câu, viết hoa"
    ],
    "checks": [
-    "So sánh hơn đúng (thêm -er hoặc dùng more)",
-    "So sánh nhất đúng (the …-est hoặc the most …)",
-    "Dùng đúng than, the và in trong câu so sánh",
-    "Dấu câu và viết hoa đúng"
+    "Có ít nhất 2 câu so sánh hơn (thêm -er hoặc dùng more)",
+    "Có ít nhất 3 câu so sánh nhất (the …-est hoặc the most …)",
+    "So sánh hơn có than, so sánh nhất có the",
+    "Đầu câu và tên riêng viết hoa, cuối câu có dấu chấm",
+    "Mở đầu bằng Hi Sam, kết thúc bằng See you soon",
+    "Có nơi ăn ngon nhất, nơi đẹp nhất và so sánh 2 cách đi lại"
    ]
   },
   "aptis-a2|ghi âm 45 giây kế hoạch của bạn cho kỳ nghỉ tết hoặc kỳ nghỉ tới": {
@@ -1603,7 +1611,7 @@
    "sample": "Kwame: Hi, Lan! What’s the weather going to be like in Nha Trang on Saturday?\nLan: It’s going to be sunny. It’s going to be about 28 degrees.\nKwame: Great! What’s the weather going to be like in Đà Nẵng?\nLan: It’s going to be cloudy and windy.\nKwame: OK. Then I’m going to go to Nha Trang because I want to swim in the sea."
   },
   "aptis-a2|viết email 50 70 từ rủ kwame đi chơi thứ bảy dùng kết quả phần 4 có nơi sẽ đi thời tiết sẽ thế nào it s going to be 3 việc sẽ làm going to 1 câu so sánh buổi 16 1 câu hỏi cho kwame": {
-   "sample": "Hi Kwame,\nDo you want to go to Nha Trang with me on Saturday? It’s going to be sunny, about 28 degrees. Nha Trang is going to be warmer than Đà Nẵng. In the morning we’re going to swim in the sea. Then we’re going to eat seafood near the beach. In the evening we’re going to visit the night market. What time can you meet me?\nMinh",
+   "sample": "Hi Kwame,\nDo you want to go to Nha Trang with me on Saturday? It’s going to be sunny, about 28 degrees. Nha Trang is going to be warmer than Đà Nẵng. In the morning we’re going to swim in the sea. Then we’re going to eat seafood. In the evening we’re going to visit the night market. What time can you meet me?\nSee you soon,\nMinh",
    "cu": [
     "GT: be + going to",
     "VB: động từ nguyên mẫu sau to",
@@ -1613,12 +1621,14 @@
    "checks": [
     "Có đủ be + going to khi nói kế hoạch",
     "Sau to dùng động từ nguyên mẫu",
-    "Câu so sánh đúng",
-    "Dấu câu và viết hoa đúng"
+    "Có 1 câu so sánh hơn có than (warmer than…)",
+    "Đầu câu và tên riêng viết hoa, cuối câu có dấu chấm",
+    "Có 1 câu hỏi cho Kwame",
+    "Có nơi sẽ đi, thời tiết (It’s going to be…) và 3 việc sẽ làm"
    ]
   },
   "aptis-a2|ghi âm 3 câu trả lời câu 1 và 3 mỗi câu 30 giây câu 2 trả lời 45 giây đọc câu hỏi to trước khi trả lời 1 what food do you like": {
-   "sample": "I like Vietnamese food, and my favourite dish is bún chả. I eat a lot of vegetables and fruit, but I don’t eat much meat. I think fish is healthier than meat. I don’t have many sweets because they’re bad for my teeth.",
+   "sample": "I like Vietnamese food, and my favourite dish is bún chả. I eat a lot of vegetables and fruit, but I don’t eat much meat. I think fish is healthier than meat. I don’t eat many sweets because they’re bad for my teeth.",
    "cu": [
     "Lượng từ đúng (much / many / a lot of)",
     "Có ít nhất 2 câu so sánh",
@@ -1626,8 +1636,8 @@
     "Nói đủ thời gian"
    ],
    "checks": [
-    "Lượng từ đúng (much, many, a lot of)",
-    "Nói đủ 30 giây"
+    "Có ít nhất 2 câu dùng much, many hoặc a lot of, đúng với danh từ đi sau",
+    "Nói gần hết 30 giây"
    ]
   },
   "aptis-a2|2 which is better for a holiday the beach or the mountains why": {
@@ -1641,7 +1651,7 @@
    "checks": [
     "Có ít nhất 2 câu so sánh",
     "Nêu lý do với because",
-    "Nói đủ 45 giây"
+    "Nói gần hết 45 giây"
    ]
   },
   "aptis-a2|3 what are you going to do next weekend": {
@@ -1653,12 +1663,12 @@
     "Nói đủ thời gian"
    ],
    "checks": [
-    "Dùng going to đúng",
-    "Nói đủ 30 giây"
+    "Mỗi kế hoạch có đủ be + going to + động từ nguyên mẫu (I’m going to visit…)",
+    "Nói gần hết 30 giây"
    ]
   },
   "aptis-a2|ghi âm 45 giây một người trong gia đình bạn làm mọi việc như thế nào ví dụ my dad drives slowly my sister speaks english well": {
-   "sample": "I’m going to talk about my mum. She gets up early every morning. She cooks well, and she always makes breakfast for us. She drives her motorbike carefully because the streets are busy. At work, she works hard. She speaks quietly and politely to everyone. But she sings badly! She sings loudly in the kitchen every evening, and we all laugh. I love my mum very much."
+   "sample": "I’m going to talk about my mum. She gets up early every morning. She cooks well, and she always makes breakfast for us. She rides her motorbike carefully because the streets are busy. At work, she works hard. She speaks quietly and politely to everyone. But she sings badly! She sings loudly in the kitchen every evening, and we all laugh. I love my mum very much."
   },
   "aptis-a2|viết 3 câu về bucket list của bạn dùng want to hope to learn to ví dụ i hope to visit egypt one day": {
    "sample": "I want to visit Japan in spring. I hope to run a marathon one day. I want to learn to play the guitar."
@@ -1693,8 +1703,11 @@
    ],
    "checks": [
     "So sánh hai tranh có “both” và “but”",
-    "Nói gần hết 45 giây"
-   ]
+    "Nói gần hết 45 giây",
+    "Tả mỗi tranh ít nhất 1 câu với there is / there are"
+   ],
+   "mauCu": "Both pictures show people on a day out. In picture A, there are two people on a blanket in a park, and a man has a kite. In picture B, people are on a beach, and there’s a big umbrella. Picture A looks quieter, but picture B looks hotter.",
+   "sample": "Both pictures show people on a day out. In picture A, there are two people on a blanket in a park, and a man has a kite. I think they’re having a picnic. In picture B, there are some people on a beach, and there’s a big umbrella. Maybe they’re going to swim. Picture A looks quieter, but picture B looks hotter. The people look happy in both pictures."
   },
   "aptis-a2|nghe lại đoạn ghi âm ở câu 1 q2 which place is better for a day out with friends why": {
    "cu": [
@@ -1707,7 +1720,9 @@
     "Có ít nhất 2 câu so sánh hơn",
     "Nêu lý do với because",
     "Nói gần hết 45 giây"
-   ]
+   ],
+   "mauCu": "I prefer the park. It’s cooler than the beach, and it’s nearer to my house. Also, I can’t swim very well!",
+   "sample": "I think the park is better for a day out with friends because it’s cooler than the beach. It’s also nearer to my house, so we can go there by bike. The beach is more exciting, but it’s more expensive and it’s very hot at midday. In the park we can sit under the trees, play badminton and have a picnic. So the park is better for us."
   }
  },
  "meo": {
@@ -1718,7 +1733,7 @@
    "I help you nghe như đang tả lịch làm việc. Người bản ngữ nói I’ll help you.": "Đề nghị giúp ngay lúc đang nói thì không dùng hiện tại đơn. Đọc cột Vì sao trước khi làm."
   },
   "aptis-b1/8/practice4": {
-   "than gần như biến mất trong câu. Dồn sức nhấn vào tính từ, đừng nhấn than.": "Đọc to cả câu so sánh hai lần. Để ý chỗ nào mình đọc rõ, chỗ nào lướt."
+   "than gần như biến mất trong câu. Dồn sức nhấn vào tính từ, đừng nhấn than.": "Đọc to cả câu so sánh hai lần. Để ý chỗ nào bạn đọc rõ, chỗ nào bạn lướt."
   },
   "aptis-b1/3/practice6": {
    "Nghe was và were như hai tiếng rất ngắn, lướt qua. Tập nhại theo cả câu, đừng dừng ở từng từ.": "Nhại theo cả câu, đừng dừng ở từng từ. So was, were ở giữa câu với was, were ở cuối câu."
@@ -1733,7 +1748,7 @@
    "Nghỉ một lúc rồi mới tự chấm. Tìm bằng chứng trong bài trước, cho điểm sau, xong mới đọc bài mẫu.": "Tìm bằng chứng trong bài trước, cho điểm sau, xong mới đọc bài mẫu."
   },
   "vstep-b1/2/vocab": {
-   "Học theo cụm (at night, in the photo, on the bus) chứ đừng học giới từ riêng lẻ.": "Học theo cụm (at the weekend, in the morning, on the wall) chứ đừng học giới từ riêng lẻ."
+   "Học theo cụm (at night, in the photo, on the bus) chứ đừng học giới từ riêng lẻ.": "Học theo cụm (at Tết, in the afternoon, on the wall) chứ đừng học giới từ riêng lẻ."
   },
   "vstep-b1/4/exam": {
    "Công thức: chọn 1 + 2 lý do + bác bỏ 2 phương án còn lại + nhắc lại lựa chọn.": "Nói theo từng bước, đừng nhảy cóc. Mỗi lý do nên gắn với hoàn cảnh trong đề."
@@ -1745,7 +1760,7 @@
    "Làm câu ý chính của cả bài sau cùng, khi bạn đã hiểu bài.": "Khi đọc, để ý điều được nhắc lại ở nhiều đoạn. Đó thường là manh mối cho ý chính."
   },
   "vstep-b1/17/exam": {
-   "Mỗi ý = nói ý + giải thích + ví dụ. Ba lần như vậy là đủ 3 phút.": "Đừng nêu ý rồi bỏ đó. Mỗi ý phải nói dài ra thì mới đủ 3 phút."
+   "Mỗi ý = nói ý + giải thích + ví dụ. Ba lần như vậy là đủ 3 phút.": "Đừng nêu ý rồi bỏ đó. Mỗi ý cần nói thêm vài câu thì mới đủ 3 phút."
   },
   "vstep-b1/18/reading": {
    "Hòa đã mất, Thu Hà còn sống. Thì của động từ sẽ mách bạn ai là ai.": "Nhìn thì của động từ: chuyện đã khép lại hay còn tiếp tục? Từ đó đoán câu nói về ai."
@@ -1757,7 +1772,7 @@
    "Kết bài không có gì mới, chỉ nói lại cho gọn và đẹp.": "Kết bài nên ngắn. Đọc lại mở bài trước khi viết để hai phần khớp nhau."
   },
   "vstep-b1/19/writing": {
-   "Mới tập viết thì chọn Cách 1: dễ giữ bố cục, ít tự mâu thuẫn.": "So hai cách với nhau: với bạn, cách nào dễ giữ bố cục hơn?"
+   "Mới tập viết thì chọn Cách 1: dễ giữ bố cục, ít tự mâu thuẫn.": "So bố cục hai cách trong bảng trước khi trả lời: cách nào đơn giản hơn?"
   },
   "vstep-b1/20/exam": {
    "Bài dài, chỉ nghe một lần: ghi chú ngắn và bám từ tín hiệu.": "Bài dài thì ghi chú ngắn và bám từ tín hiệu."
@@ -1766,7 +1781,7 @@
    "Đặt tay lên cổ họng: chỉ /dʒ/ mới rung.": "Đặt tay lên cổ họng khi đọc từng âm. Âm nào làm tay bạn thấy rung?"
   },
   "vstep-b1/22/pron": {
-   "used to đọc liền: /ˈjuːstə/, không có âm /d/.": "Nghe used to như một từ, đừng tách ra. Để ý chữ d."
+   "used to đọc liền: /ˈjuːstə/, không có âm /d/.": "Nghe used to như một từ, đừng tách ra. Nghe xem chữ d có được đọc rõ không."
   },
   "vstep-b1/23/pron": {
    "Kéo âm trượt đến cuối: phone là /fəʊn/, không phải “phôn”.": "Nguyên âm đôi có hai phần. Kéo âm trượt đến cuối, đừng dừng ở phần đầu."
@@ -1775,7 +1790,7 @@
    "Soi gương: phải thấy đầu lưỡi giữa hai hàm răng.": "Soi gương khi đọc và nhìn xem đầu lưỡi đang ở đâu."
   },
   "vstep-a2/1/grammar": {
-   "Câu tiếng Anh luôn cần chủ ngữ và be: I’m a student, It’s a club.": "Câu tiếng Anh luôn cần chủ ngữ và be: I’m a teacher, It’s a book."
+   "Câu tiếng Anh luôn cần chủ ngữ và be: I’m a student, It’s a club.": "Câu tiếng Anh luôn cần chủ ngữ. Nói ai là gì, thế nào thì phải có be: I’m a teacher, It’s a book."
   },
   "vstep-a2/1/vocab": {
    "Tên ngày luôn viết hoa. Wednesday không đọc chữ d đầu: /ˈwenzdeɪ/.": "Tên ngày luôn viết hoa. Có một ngày có chữ d không đọc, nghe kỹ nhé."
@@ -1787,19 +1802,19 @@
    "Chọn a hay an theo âm đầu, không theo chữ cái: an umbrella nhưng a university.": "Chọn a hay an theo âm đầu, không theo chữ cái: an hour nhưng a uniform."
   },
   "vstep-a2/2/vocab3": {
-   "Sau giới từ, danh từ số ít cần the / my / a: on the table, không nói on table.": "Sau giới từ, danh từ số ít cần the / my / a: in the box, không nói in box."
+   "Sau giới từ, danh từ số ít cần the / my / a: on the table, không nói on table.": "Sau giới từ, danh từ đếm được số ít cần the / my / a: in the box, không nói in box."
   },
   "vstep-a2/3/exam": {
-   "Đọc biển báo: tìm cùng ý, không tìm cùng từ. Viết tin nhắn: đủ 3 yêu cầu rồi mới lo câu hay.": "Đọc kỹ từng biển rồi mới nối. Viết tin nhắn: đủ 3 yêu cầu rồi mới lo câu hay."
+   "Đọc biển báo: tìm cùng ý, không tìm cùng từ. Viết tin nhắn: đủ 3 yêu cầu rồi mới lo câu hay.": "Đọc hết các biển một lượt rồi mới nối, vì có biển thừa. Viết tin nhắn: đủ 3 yêu cầu rồi mới lo câu hay."
   },
   "vstep-a2/4/reading": {
-   "Tìm từ chỉ thái độ: love, fantastic (khen), terrible, strange (chê). Thấy but thì có thể là cả hai.": "Gạch chân từ khen và từ chê trong từng ý kiến. Thấy but thì có thể là cả hai."
+   "Tìm từ chỉ thái độ: love, fantastic (khen), terrible, strange (chê). Thấy but thì có thể là cả hai.": "Gạch chân từ khen và từ chê trong từng ý kiến. Có ý kiến vừa khen vừa chê."
   },
   "vstep-a2/4/speaking": {
    "Trả lời thẳng trước, rồi thêm because + chủ ngữ + động từ. Không nói because of it rains.": "Trả lời thẳng trước, rồi thêm lý do. Phần lý do phải có đủ chủ ngữ + động từ."
   },
   "vstep-a2/4/exam": {
-   "Không nghe rõ? Nói: Sorry, can you repeat the question, please? Đừng im lặng.": "Đừng im lặng. Không nghe rõ thì lịch sự nhờ giám khảo nói lại."
+   "Không nghe rõ? Nói: Sorry, can you repeat the question, please? Đừng im lặng.": "Giám khảo hỏi chuyện quen thuộc của chính bạn. Câu trả lời thật và ngắn vẫn hơn câu học thuộc."
   },
   "vstep-a2/5/grammar": {
    "Tiếng Việt để từ hỏi ở cuối, tiếng Anh đưa lên đầu: Bạn sống ở đâu? → Where do you live?": "Tiếng Việt để từ hỏi ở cuối, tiếng Anh đưa lên đầu: Bạn học khi nào? → When do you study?"
@@ -1823,10 +1838,10 @@
    "go home, get home không có to. have còn nghĩa là ăn, uống, tắm: have breakfast, have a shower.": "go home, get home không có to. Học cả cụm động từ + danh từ, đừng dịch từng chữ từ tiếng Việt."
   },
   "vstep-a2/6/vocab2": {
-   "Sau 30 phút dùng to và giờ cộng thêm 1: 9.45 là quarter to ten, không phải quarter to nine.": "Sau 30 phút dùng to và giờ cộng thêm 1: 2.45 là quarter to three, không phải quarter to two."
+   "Sau 30 phút dùng to và giờ cộng thêm 1: 9.45 là quarter to ten, không phải quarter to nine.": "Quá 30 phút thì dùng to và tính theo giờ kế tiếp: 2.45 là quarter to three, không phải quarter to two."
   },
   "vstep-a2/6/pron": {
-   "Để ý âm chứ không phải chữ: home kết thúc bằng âm /m/ nên home‿at vẫn nối.": "Để ý âm cuối chứ không phải chữ cuối. Có từ viết e ở cuối nhưng đọc kết thúc bằng phụ âm."
+   "Để ý âm chứ không phải chữ: home kết thúc bằng âm /m/ nên home‿at vẫn nối.": "Để ý âm cuối chứ không phải chữ cuối. Đọc to cả cụm rồi nghe xem hai từ có dính vào nhau không."
   },
   "vstep-a2/6/grammar2": {
    "Đứng trước động từ thường, đứng sau be. never, hardly ever đã là phủ định, không thêm don’t.": "Tìm động từ trước: là be hay động từ thường? never, hardly ever đã là phủ định, không thêm don’t."
@@ -1838,7 +1853,7 @@
    "Nghe 2 trọng âm liền nhau là can’t: I CAN’T SWIM. can thì lướt rất nhanh: I can SWIM.": "Nghe nhịp cả câu, đừng chỉ chờ âm /t/. Vỗ tay theo từ được nhấn."
   },
   "vstep-a2/7/speaking": {
-   "very well / quite well đứng cuối câu: I can cook quite well.": "Câu có hai phần: làm được việc gì và giỏi đến mức nào. Đọc to từng lựa chọn rồi so với câu mẫu ở trên."
+   "very well / quite well đứng cuối câu: I can cook quite well.": "Câu có hai phần: làm được việc gì và giỏi đến mức nào. Đọc to từng lựa chọn rồi so với câu mẫu trong bảng."
   },
   "vstep-a2/7/exam": {
    "Nghe lần 1 chọn tạm, nghe lần 2 kiểm tra bẫy: cả 3 lựa chọn thường đều được nhắc tới.": "Cả 3 lựa chọn thường đều được nhắc tới. Đừng chọn chỉ vì nghe thấy từ đó."
@@ -1886,7 +1901,7 @@
    "Mỗi ngày học 5 động từ, đọc to cả 2 dạng: go – went.": "Mỗi ngày học 5 động từ, đọc to cả 2 dạng: begin – began."
   },
   "vstep-a2/13/vocab": {
-   "Đừng dịch từng chữ: đi tắm = have a shower, về đến nhà = get home.": "Đừng dịch từng chữ. Học cả cụm, ví dụ “chụp ảnh” là take a photo."
+   "Đừng dịch từng chữ: đi tắm = have a shower, về đến nhà = get home.": "Đừng dịch từng chữ. Học cả cụm động từ + danh từ và đọc to cả cụm."
   },
   "vstep-a2/13/pron": {
    "said đọc /sed/, read (quá khứ) đọc /red/. did you đọc nhanh thành /dɪdʒə/.": "Đừng đoán cách đọc theo chữ viết. Nghe rồi nhại lại. did you đọc nhanh thành /dɪdʒə/."
@@ -1904,7 +1919,7 @@
    "there = their = they’re, here = hear, where = wear: khác nghĩa nhưng đọc giống nhau.": "Có những từ viết khác, nghĩa khác mà đọc giống nhau. Đọc to rồi so."
   },
   "vstep-a2/14/vocab2": {
-   "into = đi vào trong, in = ở trong. Qua cửa → through, qua đường → across.": "Hình dung hướng đi: vào trong, qua mặt phẳng hay xuyên qua? Vẽ mũi tên cho dễ nhớ."
+   "into = đi vào trong, in = ở trong. Qua cửa → through, qua đường → across.": "Hình dung hướng đi: vào trong, băng qua hay xuyên qua? Vẽ mũi tên cho dễ nhớ."
   },
   "vstep-a2/14/pron2": {
    "Khi chép từ mới, gạch chéo chữ câm: listen gạch t, island gạch s, talk gạch l.": "Khi chép từ mới, gạch chéo chữ câm để nhớ."
@@ -1931,7 +1946,7 @@
    "Đọc nhẹ -er và than, nhấn vào tính từ và hai thứ được so sánh.": "Nghe nhịp của cả câu: từ nào rõ, từ nào lướt?"
   },
   "vstep-a2/16/grammar2": {
-   "So sánh nhất luôn có the, và dùng in với nơi chốn: the biggest city in Vietnam.": "So sánh nhất luôn có the, và dùng in với nơi chốn: the oldest school in my town."
+   "So sánh nhất luôn có the, và dùng in với nơi chốn: the biggest city in Vietnam.": "So sánh nhất thường có the, và dùng in với nơi chốn: the oldest school in my town."
   },
   "vstep-a2/16/pron2": {
    "Đọc chậm và nghe rõ /st/ ở cuối: biggest, không đọc thành bigger.": "Nghe kỹ cuối từ: có /st/ hay không là hai nghĩa khác nhau."
@@ -1946,13 +1961,13 @@
    "Mọi câu trong đoạn phải nói về câu chủ đề. Câu lạc đề thì bỏ.": "Đọc lại từng câu và hỏi: câu này có giúp gì cho câu chủ đề không?"
   },
   "vstep-a2/17/grammar2": {
-   "next week, không có the. in two weeks = hai tuần nữa. Cụm thời gian đặt cuối câu.": "next year, không có the. in three days = ba ngày nữa. Cụm thời gian đặt cuối câu."
+   "next week, không có the. in two weeks = hai tuần nữa. Cụm thời gian đặt cuối câu.": "next year, không có the. in three days = ba ngày nữa. Cụm thời gian thường đặt cuối câu."
   },
   "vstep-a2/17/vocab": {
    "Học cả cụm: book a flight, rent a motorbike, stay in a homestay.": "Nhìn danh từ đứng sau rồi mới chọn động từ. Học cả cụm."
   },
   "vstep-a2/17/vocab2": {
-   "Tên chất bài luôn có -s: the king of hearts.": "Tên chất bài luôn có -s, như trong ví dụ mẫu."
+   "Tên chất bài luôn có -s: the king of hearts.": "Tên chất bài luôn có -s."
   },
   "vstep-a2/17/pron": {
    "heart đọc /hɑːt/ như trong “car”. early, learn, earth đọc /ɜː/.": "ear có nhiều cách đọc. Đọc to từng từ rồi mới xếp nhóm."
@@ -1979,7 +1994,7 @@
    "done và won có âm /ʌ/ như up. read ở dạng 2 và 3 đọc /red/.": "Đừng đoán theo chữ viết. Đọc to rồi so với từ khoá."
   },
   "vstep-a2/20/exam": {
-   "Tìm từ đồng nghĩa: price → costs, begins → starts.": "Bài nghe thường dùng từ đồng nghĩa với phiếu. Ví dụ: begins → starts."
+   "Tìm từ đồng nghĩa: price → costs, begins → starts.": "Bài đọc thường dùng từ đồng nghĩa với phiếu. Ví dụ: begins → starts."
   },
   "vstep-a2/23/practice": {
    "Viết trước, nghỉ 5 phút, rồi Nói. Làm một mạch, xong mới xem bài mẫu.": "Làm một mạch, xong mới xem bài mẫu."
@@ -1991,7 +2006,7 @@
    "1 phút vẽ sơ đồ 3 nhánh, rồi nói 2 phút. Cách làm: Buổi 18 Phần 12.": "1 phút vẽ sơ đồ theo thẻ, rồi nói 2 phút. Cách làm: Buổi 18 Phần 12."
   },
   "vstep-a2/23/practice2": {
-   "Chọn 1 ý tốt nhất, nói vì sao, và vì sao không chọn 2 ý còn lại.": "Nêu ý kiến rõ ngay từ đầu. Mỗi ý kèm một lý do."
+   "Chọn 1 ý tốt nhất, nói vì sao, và vì sao không chọn 2 ý còn lại.": "Nêu lựa chọn rõ ngay từ đầu. Nói đến phương án nào cũng kèm một lý do."
   },
   "vstep-a2/24/minitest": {
    "Lấy điểm ở Buổi 22 và 23. Mỗi kỹ năng chỉ chọn 1 lỗi để sửa trước.": "Lấy điểm ở Buổi 22 và 23 ra trước khi bắt đầu. Xem lại ghi chú lỗi của hai buổi đó."

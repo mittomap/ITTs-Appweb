@@ -592,6 +592,7 @@
      ========================================================= */
   const VSEC = [['L', 'Nghe'], ['R', 'Đọc'], ['W', 'Viết'], ['S', 'Nói']];
   const MTPL = () => ({ id: '', no: 0, title: 'Đề thi thử mới', theme: '', L: { p1: [['', '', ['', '', '', ''], 0, '']], p2: [{ title: 'Conversation 1', audio: '', qs: [['', ['', '', '', ''], 0, '']] }], p3: [{ title: 'Talk 1', audio: '', qs: [['', ['', '', '', ''], 0, '']] }] }, R: [{ title: 'Passage 1', text: [''], qs: [['', ['', '', '', ''], 0, '']] }], W: [{ task: 'Task 1', min: 120, mins: 20, prompt: '', checks: [''], sample: '' }, { task: 'Task 2', min: 250, mins: 40, prompt: '', checks: [''], sample: '' }], S: [{ part: 'Part 1 – Social interaction', q: '', prep: 0, lim: 45 }] });
+  const A2SET = () => ({ audio: '', tr: '', qs: [['', ['', '', '', ''], 0, '']] }); /* một bộ câu của phần 'sets' (đề TOEIC) */
   const A2PT = [['mcq', 'Trắc nghiệm có bài đọc', () => ({ type: 'mcq', title: 'Part', note: '', text: [], qs: [['', ['', '', ''], 0, '']] })],
     ['mcqa', 'Trắc nghiệm nghe (mỗi câu một đoạn)', () => ({ type: 'mcq', title: 'Part', note: '', items: [{ audio: '', q: '', opts: ['', '', ''], a: 0, ex: '' }] })],
     ['mcq1', 'Trắc nghiệm nghe (một đoạn dài)', () => ({ type: 'mcq1', title: 'Part', note: '', audio: '', qs: [['', ['', '', ''], 0, '']] })],
@@ -601,6 +602,7 @@
     ['build', 'Viết câu từ gợi ý', () => ({ type: 'build', title: 'Part', note: '', items: [['', '']] })],
     ['write', 'Viết đoạn / email', () => ({ type: 'write', title: 'Part', min: 35, prompt: '', checks: [''], sample: '' })],
     ['speak', 'Nói theo câu hỏi (tự luyện)', () => ({ type: 'speak', title: 'Part', note: '', items: [{ q: '', prep: 0, lim: 30, sample: '' }] })],
+    ['sets', 'Bộ câu TOEIC (tranh, đoạn nghe, bài đọc, nhiều câu)', () => ({ type: 'sets', title: 'Part', note: '', sets: [A2SET()] })],
     ['qt', 'Dạng câu khác (ghép, sắp xếp, điền bảng, tả tranh...)', () => ({ type: 'qt', title: 'Part', note: '', qs: [TPL.lm()] })]];
   /* Dạng câu KHÔNG có trong đề thật của từng kỳ thi và lý do (đối chiếu: docs/05). Chỉ để nhắc người soạn, không chặn */
   const FIT = {
@@ -625,7 +627,7 @@
     const meta = card('Thông tin đề', text(mp.concat('title'), 'Tên đề', { wide: true }) + num(mp.concat('no'), 'Số thứ tự') + text(mp.concat('theme'), 'Chủ đề') + (T.secs ? text(mp.concat('level'), 'Trình độ', { cls: 'sm' }) : '') + sel(mp.concat('course'), 'Thuộc khóa', courseOpts()) + text(mp.concat('id'), 'Mã đề', { mono: true, hint: 'Dùng để lưu kết quả học viên, hạn chế đổi.' }), { at: 'st-meta', acts: `<div class="st-cacts"><button type="button" class="st-btn ghost sm" data-sa="dupmock" data-i="${r.mi}">${I.copy} Nhân bản đề</button><button type="button" class="st-btn ghost sm danger" data-sa="delmock" data-i="${r.mi}">${I.trash} Xóa đề</button></div>` });
     const skillTabs = (T.secs ? T.secs.map((Sx, i) => [i, SKN[Sx.k] || Sx.k, Sx.parts.length + ' phần']) : VSEC.map(([k, n], i) => [i, n, k === 'L' ? (T.L.p1.length + T.L.p2.reduce((t, g) => t + g.qs.length, 0) + T.L.p3.reduce((t, g) => t + g.qs.length, 0)) + ' câu' : k === 'R' ? T.R.reduce((t, p) => t + p.qs.length, 0) + ' câu · ' + T.R.length + ' bài' : k === 'W' ? T.W.length + ' bài' : T.S.length + ' câu']))
       .map(([i, n, sub]) => `<a class="st-sk${r.sec === i ? ' on' : ''}" href="${H.t(r.mi, i)}"><b>${esc(n)}</b><small>${esc(sub)}</small>${errAt(H.t(r.mi, i)) ? `<i class="st-e">${errAt(H.t(r.mi, i))}</i>` : ''}</a>`).join('');
-    const top = head(T.title || 'Đề thi thử', T.secs ? (String(T.exam || '').toUpperCase() === 'APTIS' ? 'Đề APTIS ' + (T.level || '') : 'Đề A2') + ' · ' + T.secs.length + ' kỹ năng' : 'Đề VSTEP · Nghe, Đọc, Viết, Nói', `<span class="st-pill">ĐỀ ${T.no || r.mi + 1}</span>`) + `<div class="st-sks" data-tour-at="st-skills">${skillTabs}${T.secs && T.secs.length < (String(T.exam || '').toUpperCase() === 'APTIS' ? 5 : 3) ? `<button type="button" class="st-sk st-new" data-sa="adda2sec" data-i="${r.mi}">${I.plus}<small>Thêm kỹ năng</small></button>` : ''}</div>`;
+    const top = head(T.title || 'Đề thi thử', T.secs ? (A.examOf(T) === 'TOEIC' ? 'Đề TOEIC' : String(T.exam || '').toUpperCase() === 'APTIS' ? 'Đề APTIS ' + (T.level || '') : 'Đề A2') + ' · ' + T.secs.length + ' kỹ năng' : 'Đề VSTEP · Nghe, Đọc, Viết, Nói', `<span class="st-pill">ĐỀ ${T.no || r.mi + 1}</span>`) + `<div class="st-sks" data-tour-at="st-skills">${skillTabs}${T.secs && T.secs.length < (String(T.exam || '').toUpperCase() === 'APTIS' ? 5 : 3) ? `<button type="button" class="st-sk st-new" data-sa="adda2sec" data-i="${r.mi}">${I.plus}<small>Thêm kỹ năng</small></button>` : ''}</div>`;
     if (r.sec == null) return top + meta;
     return top + (T.secs ? a2Sec(T, mp, r) : vstepSec(T, mp, r));
   }
@@ -690,8 +692,10 @@
     if (P.given) f += grid(pp.concat('given'), 'Dòng cho sẵn', [{ label: 'Nhãn' }, { label: 'Giá trị' }]);
     if (P.form) f += grid(pp.concat('form'), 'Các ô cần điền', [{ label: 'Nhãn' }, { label: 'Đáp án chấp nhận', bar: true, w: '1.4fr' }, { label: 'Giải thích' }, { label: 'Chữ trước', w: '90px' }, { label: 'Chữ sau', w: '90px' }], { add: 'Thêm ô' });
     if (P.type === 'speak') f += `<div class="st-f wide"><label>Các câu hỏi nói</label>${(P.items || []).map((it, i) => `<div class="st-sub">${text(pp.concat('items', i, 'q'), 'Câu ' + (i + 1), { wide: true, area: true, rows: 2 })}${num(pp.concat('items', i, 'prep'), 'Chuẩn bị', { suf: 'giây' })}${num(pp.concat('items', i, 'lim'), 'Thời gian nói', { suf: 'giây' })}${text(pp.concat('items', i, 'sample'), 'Câu mẫu', { wide: true, area: true, rows: 3 })}</div>`).join('')}</div>`;
+    if (P.type === 'sets') f += sel(pp.concat('fixed'), 'Phương án', [['', 'In trên đề'], ['1', 'Chỉ đọc trong đoạn nghe (Part 1, Part 2)']], { sm: true }) + num(pp.concat('gap'), 'Chờ mỗi câu (0 = mặc định)', { suf: 'giây' });
     if (P.type === 'build') f += grid(pp.concat('items'), 'Các câu', [{ label: 'Gợi ý (từ/ từ/ ...)', area: true }, { label: 'Câu đúng', area: true }], { add: 'Thêm câu' });
     h += card('Phần ' + (pi + 1), f);
+    if (P.type === 'sets') return h + setsForm(P, pp, pi, r, go);
     if (P.type === 'qt') {
       const L = P.qs || [], qi = Math.min(r.grp || 0, Math.max(0, L.length - 1)), OK = A.qt.mockKinds(), adds = kindAdds().filter((x) => x[0] === '' || OK.includes(x[0])).filter((x, i, a) => x[0] !== '' || (a[i + 1] && a[i + 1][0] !== ''));
       const note = L[qi] ? fitNote(T, L[qi].kind) : '';
@@ -714,6 +718,22 @@
     return h;
   }
 
+  /* Phần 'sets' của đề TOEIC (views/mock-sets.js): chọn một bộ rồi sửa tranh, đoạn nghe, bảng, bài đọc, các câu của bộ đó */
+  function setsForm(P, pp, pi, r, go) {
+    const L = P.sets || [], i = Math.min(r.grp || 0, Math.max(0, L.length - 1)), s = L[i], sp = pp.concat('sets', i), arts = [['', 'Không có']].concat(Object.keys(A.art || {}).filter((k) => /^to[A-Z]/.test(k)).map((k) => [k, k.slice(2)]));
+    let n = 0; const no = L.map((x) => { const a = n + 1; n += (x.qs || []).length; return n > a ? a + '–' + n : String(a); }), err = (x) => (x.qs || []).reduce((t, q) => t + (P.fixed ? (blankS(q[3]) ? 1 : 0) : qErr(P.docs || x.docs ? ['?'].concat(q.slice(1)) : q, TQ).length), 0);
+    let h = `<section class="st-card"><div class="st-ch"><h3>Các bộ câu <small>· số ghi là số câu trong phần</small></h3></div>${strip(pp.concat('sets'), L.map((x, k) => ({ n: k + 1, sub: 'Câu ' + no[k], title: (x.docs && x.docs[0] && x.docs[0].h) || String(x.tr || '').slice(0, 60), err: err(x), href: go(pi, k) })), L.length ? i : null, { go: go(pi, '{i}'), adds: [['a2set', 'Bộ câu']], one: 'bộ', label: 'Các bộ câu' })}</section>`;
+    if (!s) return h;
+    let f = text(sp.concat('audio'), 'File nghe (link mp3; để trống thì máy đọc lời thoại)', { wide: true }) + text(sp.concat('tr'), 'Lời thoại (mỗi lượt bắt đầu bằng Man: hoặc Woman:, hiện sau khi nộp bài)', { wide: true, area: true, rows: 4 })
+      + sel(sp.concat('pic'), 'Tranh có sẵn', arts, { sm: true }) + text(sp.concat('img'), 'Hoặc link ảnh', { wide: true });
+    if (s.table) f += text(sp.concat('table', 'title'), 'Tên bảng (Look at the graphic)', { wide: true }) + grid(sp.concat('table', 'rows'), 'Bảng, dòng đầu là tên cột', (s.table.rows[0] || ['', '']).map((x, k) => ({ label: 'Cột ' + (k + 1) })), { add: 'Thêm dòng' });
+    if (s.docs) f += `<div class="st-f wide"><label>Bài đọc</label>${s.docs.map((d, k) => `<div class="st-sub">${text(sp.concat('docs', k, 'h'), 'Tiêu đề', { wide: true })}${list(sp.concat('docs', k, 'text'), 'Các đoạn (Part 6: viết ((1)), ((2)) ở chỗ trống)', { area: true, add: 'Thêm đoạn' })}<button type="button" class="st-btn ghost sm danger" data-sa="rm" data-sp="${PA(sp.concat('docs'))}" data-i="${k}">${I.trash} Bỏ bài đọc</button></div>`).join('')}<button type="button" class="st-btn ghost sm" data-sa="addrow" data-sp="${PA(sp.concat('docs'))}" data-blank='{"h":"","text":[""]}'>${I.plus} Thêm bài đọc</button></div>`;
+    f += `<div class="st-addons wide">${addon(sp, 'table', 'Bảng', { title: '', rows: [['', ''], ['', '']] })}${addon(sp, 'docs', 'Bài đọc', [{ h: '', text: [''] }])}</div>`;
+    h += card('Bộ ' + (i + 1), f);
+    h += (s.qs || []).map((q, k) => card('Câu ' + (+no[i].split('–')[0] + k), qTuple(sp.concat('qs', k), TQ), { acts: `<button type="button" class="st-btn ghost sm danger" data-sa="rm" data-sp="${PA(sp.concat('qs'))}" data-i="${k}">${I.trash} Xóa câu</button>` })).join('');
+    return h + `<p><button type="button" class="st-btn" data-sa="addrow" data-sp="${PA(sp.concat('qs'))}" data-blank='["",["","","",""],0,""]'>${I.plus} Thêm câu vào bộ này</button></p>`;
+  }
+
   /* ---------------- Mẫu khi thêm ---------------- */
   function make(tpl, p) {
     /* Phần của đề A2 (MOCKS[..].secs[..].parts) dùng mẫu A2PT, không lẫn với mẫu hoạt động cùng tên (match, fill, write...) */
@@ -733,6 +753,7 @@
       case 'scard': return { part: 'Part 1 – Social interaction', q: '', prep: 0, lim: 45 };
       case 'czq': return [['', '', ''], 0, ''];
       case 'mtq': return ['', 'A', ''];
+      case 'a2set': return A2SET();
       case 'a2q': return ['', ['', '', ''], 0, ''];
       case 'a2item': return { audio: '', q: '', opts: ['', '', ''], a: 0, ex: '' };
       default: { const t = A2PT.find((x) => x[0] === tpl); return t ? t[2]() : ''; }

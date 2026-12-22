@@ -61,7 +61,7 @@
           ico: `<span class="ico mk-no">${icon.timer(18)}</span>`,
           kind: A.testKinds((a2 ? T.secs : SECS).map((x) => x.k)),
           st: going ? 'on' : 'ok', stTx: going ? tx('tcGoing') : A.testBest(b),
-          title: T.title, desc: T.theme ? tx('tcTheme', { chude: T.theme }) : '', facts: [a2 ? tx('tcMins', { phut: mins }) : tx('tcFull'), a2 ? '' : 'B1–C1', going && A.testBest(b)], /* số câu từng phần đã có ở bảng cấu trúc đề phía trên */
+          title: T.title, desc: T.theme ? tx('tcTheme', { chude: T.theme }) : '', facts: [a2 ? tx('tcMins', { phut: mins }) : tx('tcFull'), ex === 'TOEIC' && a2 ? tx('tcQs', { n: T.secs.reduce((t, S) => t + S.parts.reduce((n, P) => n + (P.sets || []).reduce((k, s) => k + (s.qs || []).length, 0), 0), 0) }) : a2 ? '' : 'B1–C1', going && A.testBest(b)], /* số câu từng phần đã có ở bảng cấu trúc đề phía trên */
           foot: lk ? A.guestLockLine(0, ex) : `<div class="tc-acts"><a class="btn btn-sm ${going ? 'b-r' : 'b-o'}" href="${A.url.mock(T.id)}">${esc(going ? tx('tcGo', { phan: secName }) : tx(b >= 0 ? 'tcAgain' : 'tcMock'))}</a></div>`
         });
       };
@@ -78,7 +78,7 @@
         <details class="card mk-fmt"><summary><b>${esc((A.UI_TEXT || {}).guestFmt || 'Cấu trúc đề')}</b></summary><div class="card"><div class="table-wrap"><table class="format"><thead><tr><th>Kỹ năng</th><th>Thời gian</th><th>Số phần / câu</th><th>Nội dung</th></tr></thead><tbody>${FMT.map((f) => { const m = A.skMeta(f.skill); return `<tr><td><span class="row" style="justify-content:flex-start;gap:8px;flex-wrap:nowrap"><span class="ico" style="width:32px;height:32px;border-radius:9px;background:${m.tint};color:${m.color}">${icon[m.icon](16)}</span><b>${m.name}</b></span></td><td data-l="Thời gian">${f.time}</td><td data-l="Số phần / câu">${f.parts}</td><td data-l="Nội dung">${esc(f.what)}</td></tr>`; }).join('')}</tbody></table></div></div></details>
         ${none ? A.testEmpty(ex, 'thi thử') : `<div class="row c-tabs"><h3 class="sec-h">Chọn đề</h3>${A.wbook && !(A.auth && A.auth.guest) ? (A.wbook.exam('m', ex), `<a class="btn btn-sm b-o ws-link" data-tour-at="wrongbook" href="${A.url.mockWrong()}">${icon.redo(15)} Sổ câu sai${A.wbook.count('m', '', ex) ? ` <i>${A.wbook.count('m', '', ex)}</i>` : ''}</a>`) : ''}</div>
         <div class="grp-flow${GRP.every((g) => g.list.length < 2) ? ' g1' : ''}">${GRP.map((g) => group(g.title, g.sub, g.list)).join('')}</div>
-        <p class="muted mk-note">${apt ? 'Đề thi thử do The Tutors tự soạn theo dạng đề APTIS General của Hội đồng Anh, không phải đề thi chính thức. Kết quả chỉ mang tính tham khảo.' : 'Đề thi thử do The Tutors tự soạn theo định dạng đề VSTEP bậc 3-5 của Bộ GD&ĐT (Quyết định 729/QĐ-BGDĐT) và dạng đề A2, không phải đề thi chính thức. Điểm chỉ mang tính tham khảo.'}</p>`}`;
+        <p class="muted mk-note">${ex === 'TOEIC' ? esc(A.uiTx('mkNoteToeic')) : apt ? 'Đề thi thử do The Tutors tự soạn theo dạng đề APTIS General của Hội đồng Anh, không phải đề thi chính thức. Kết quả chỉ mang tính tham khảo.' : 'Đề thi thử do The Tutors tự soạn theo định dạng đề VSTEP bậc 3-5 của Bộ GD&ĐT (Quyết định 729/QĐ-BGDĐT) và dạng đề A2, không phải đề thi chính thức. Điểm chỉ mang tính tham khảo.'}</p>`}`;
     }
   }; };
 

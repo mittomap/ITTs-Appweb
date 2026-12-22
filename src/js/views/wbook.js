@@ -40,6 +40,7 @@
     if (c.k === 'mr') { const T = (A.MOCKS || []).find((x) => x.id === c.id), P = T && T.R && T.R[c.pass]; if (P) out = `<b>${esc(P.title)}</b>${(Array.isArray(P.text) ? P.text : [P.text]).map((p) => `<p>${esc(p)}</p>`).join('')}`; }
     if (c.k === 'a2') {
       const T = (A.MOCKS || []).find((x) => x.id === c.id), P = T && T.secs && T.secs[c.si] && T.secs[c.si].parts[c.pi];
+      if (P && P.type === 'sets') { const s = (P.sets || [])[c.set]; if (s) return A.mockSets.context(s) + (r.au ? `<button class="btn btn-sm b-o" data-wbplay="${esc(r.k)}">${icon.headphones(15)} Nghe lại</button>` : ''); }
       if (P && P.audio == null) {
         if (P.text) out += (Array.isArray(P.text) ? P.text : [P.text]).map((p) => `<p>${esc(p)}</p>`).join('');
         if (P.notices) out += P.notices.map((x) => `<p><b>${esc(x[0])}</b> ${esc(x[1])}</p>`).join('');

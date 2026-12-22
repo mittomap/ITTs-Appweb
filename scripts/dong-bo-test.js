@@ -50,7 +50,7 @@ const boChuThich = (s) => s.replace(/\/\*[\s\S]*?\*\//g, (x) => x.replace(/[^\n]
   } finally { await b.close(); }
 
   /* 5. Sơ đồ tri thức: file nhắc tới phải còn */
-  const goc = ['', 'src', 'src/js', 'src/js/views', 'src/js/data', 'src/admin', 'src/css', 'scripts', 'scripts/apps-script', 'scripts/olms', 'scripts/guidebook', 'scripts/toeic-mau', 'docs', 'docs/luong', '.github/workflows'].map((d) => path.join(ROOT, d));
+  const goc = ['', 'src', 'src/js', 'src/js/views', 'src/js/data', 'src/admin', 'src/css', 'scripts', 'scripts/apps-script', 'scripts/olms', 'scripts/guidebook', 'scripts/be-giang', 'docs', 'docs/luong', '.github/workflows'].map((d) => path.join(ROOT, d));
   if (WEB) ['', 'scripts', 'scripts/video', 'src', 'server', 'docs', 'docs/luong', 'assets/js', 'assets/admin', 'assets/tai-tro', '.github/workflows'].forEach((d) => goc.push(path.join(WEB, d)));
   if (WEB) { const l = C.docsLech(ROOT, ['CLAUDE.md', 'docs/00-so-do-tri-thuc.md', 'docs/checklist-dong-bo.md', ...fs.readdirSync(path.join(ROOT, 'docs/luong')).map((f) => 'docs/luong/' + f)], goc); check(!l.length, 'sơ đồ tri thức: mọi file được nhắc tới còn thật', l); }
 

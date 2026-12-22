@@ -32,8 +32,8 @@ let fail = 0; const ok = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') + m 
     await di('#/khoa-hoc/vstep-b1/buoi-1/phan-1');
     const lam = (bad) => p.evaluate((bad) => { const q = App.VSTEP_SESSIONS[0].parts[0].pages[0], n = document.querySelectorAll('.eq').length; for (let i = 0; i < n; i++) { const e = document.querySelectorAll('.eq')[i], t = e.querySelector('h4').textContent.replace(/^\d+\. /, ''), x = q.qs.find((y) => y.p === t), o = e.querySelectorAll('.opt'); o[i < bad ? (x.a + 1) % o.length : x.a].click(); } }, bad);
     const N = await p.locator('.eq').count(), B = N - 4;
-    await p.locator('.eq .opt').first().click(); ok(/Còn \d+ câu chưa làm/.test(await p.innerText('.foot [data-act=left]')), w + ' còn câu chưa làm: nút bấm được');
-    await p.click('.foot [data-act=left]'); await p.waitForTimeout(500); ok(await p.evaluate(() => document.querySelector('.eq.rl-cur').dataset.rlq) === '1', w + ' bấm thì nhảy tới câu chưa làm đầu tiên');
+    await p.locator('.eq .opt').first().click(); ok(/Còn \d+ câu chưa làm/.test(await p.innerText('.foot .f-thieu')) && await p.isEnabled('.foot [data-act=check]'), w + ' còn câu chưa làm: ghi cạnh nút, nút vẫn bấm được');
+    await p.click('.foot [data-act=check]'); await p.waitForTimeout(200); await p.click('.dlg [data-dlg="1"]'); await p.waitForTimeout(500); ok(await p.evaluate(() => document.querySelector('.eq.rl-cur').dataset.rlq) === '1', w + ' chọn Làm nốt thì nhảy tới câu chưa làm đầu tiên');
     await lam(B); await p.click('[data-act=check]'); await p.waitForTimeout(150);
     ok(await p.evaluate(() => App.store.lesson('v1').parts[0].hearts) === await p.evaluate(() => App.rule('hearts')) && !/−1 tim/.test(await p.innerText('.fb-bar')), w + ' Mini-test không trừ tim');
     await p.click('.fb-bar [data-act=seewrong]'); await p.waitForTimeout(600); ok(await p.evaluate(() => document.querySelector('.eq.rl-cur').dataset.rlq) === '0', w + ' Xem câu sai: tới câu sai đầu tiên');

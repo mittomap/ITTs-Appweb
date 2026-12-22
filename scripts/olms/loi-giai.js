@@ -1,7 +1,7 @@
 /* Lời giải, bài mẫu, tiêu chí tự chấm và mẹo mà OLMS thiếu hoặc viết chưa ổn: soạn thêm ở loi-giai.json, mỗi lần kéo tự gắn lại (gọi cuối sua.js). OLMS vẫn chỉ đọc.
    Khóa của câu: khóa học | chữ trong câu | đáp án. OLMS đổi câu hay đổi đáp án thì khóa không còn khớp, lời giải cũ tự rơi, không giải nhầm.
    - ex:  lời giải; chỉ gắn khi OLMS bỏ trống hoặc chỉ chép lại đáp án. OLMS viết lời giải thật thì dùng của OLMS
-   - mau: bài mẫu (chỉ khi OLMS trống) và tiêu chí viết lại cho dễ hiểu (chỉ khi còn đúng chữ cũ)
+   - mau: bài mẫu (chỉ khi OLMS trống, hoặc bài OLMS còn đúng chữ ở mauCu vì quá ngắn so với đề) và tiêu chí viết lại cho dễ hiểu (chỉ khi còn đúng chữ cũ)
    - meo: mẹo nói luôn đáp án của một câu trong phần; mẹo hiện TRƯỚC khi làm nên thay bằng mẹo không lộ */
 const D = require('./loi-giai.json');
 const gon = (s) => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -20,7 +20,7 @@ function gan(R, log) {
     p.pages.forEach((g) => {
       if (TU_LAM.includes(g.kind)) {
         const m = D.mau[khoaMau(c, g)];
-        if (m) { if (m.sample && !g.sample) { g.sample = m.sample; dem.mau++; } if (m.checks && JSON.stringify(g.checks) === JSON.stringify(m.cu)) g.checks = m.checks; }
+        if (m) { if (m.sample && (!g.sample || g.sample === m.mauCu)) { g.sample = m.sample; dem.mau++; } if (m.checks && JSON.stringify(g.checks) === JSON.stringify(m.cu)) g.checks = m.checks; }
         if (!g.sample) thieu.mau[c] = (thieu.mau[c] || 0) + 1;
         return;
       }
