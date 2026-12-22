@@ -22,6 +22,15 @@ const TR = { 'aptis-a2/1/vocab': /^Nhìn tranh và nghe\. Điền vào bóng nó
 const MA = require('./sua-ma.json'), cuBai = (p, key) => MA[key] === p._id;
 const VI = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữự]/gi;
 const viet = (t) => { const w = String(t).split(/\s+/).length, n = (String(t).match(VI) || []).length; return n / Math.max(1, w) > 0.45; };
+/* Dọn ở bước cuối, cho mọi chữ kể cả lựa chọn trả lời và mẹo */
+const CUOI = [
+  /* 22/12/2026, B1 buổi 9–27, B2 buổi 13–24: người học tự học, không có giáo viên chấm, không có giấy, không có giao diện OLMS */
+  [/ Viết và Nói còn được giáo viên chấm lại\./g, ''], [/\*\*Nộp cho giáo viên:\*\*/g, '**Lưu lại để so với lần sau:**'], [/- Nộp cho giáo viên:/g, '- Lưu lại để xem trước ngày thi:'], [/- Nộp ba mở bài này cho giáo viên\./g, '- Để một lát rồi đọc lại, tự sửa ba mở bài này.'], [/, rồi nộp cho giáo viên chấm\./g, ', rồi tự chấm theo tiêu chí.'], [/- Tự chấm trước, rồi nộp cho giáo viên chấm lại\./g, '- Tự chấm, rồi chấm lại sau 1 ngày.'], [/ rồi nộp bản viết lại cho giáo viên\./g, ' rồi so với bài mẫu.'],
+  [/hỏi giáo viên lộ trình riêng/g, 'hỏi Mentor lộ trình riêng'], [/ghi câu hỏi để hỏi giáo viên ở Buổi 19/g, 'ghi câu hỏi để hỏi Mentor'], [/; giáo viên chấm lại ở Buổi 19\./g, '; Buổi 19 sẽ hướng dẫn chữa lại.'], [/để nộp trước Buổi 19/g, 'để chữa ở Buổi 19'], [/để tự chấm và nộp cho giáo viên/g, 'để tự chấm'], [/- Mang (kế hoạch, bài Viết Mock 1, file ghi âm) và 2 câu hỏi cho giáo viên đến buổi chữa 1-1\./g, '- Giữ $1. Còn thắc mắc thì hỏi Mentor.'], [/bạn muốn giáo viên trả lời ở buổi chữa 1-1/g, 'bạn muốn hỏi Mentor'],
+  [/rồi gạch chân từ vựng và cấu trúc đã dùng/g, 'rồi đọc lại, đếm từ vựng và cấu trúc đã dùng'], [/rồi gạch chân từ nối, khoanh tròn từ quy chiếu, ghi số từ/g, 'rồi đọc lại, kiểm từ nối, từ quy chiếu và số từ'], [/tự gạch chân từ nối, khoanh tròn từ quy chiếu và ghi số từ/g, 'đọc lại, kiểm từ nối, từ quy chiếu và số từ'], [/tự gạch chân từ vựng và cấu trúc đã dùng/g, 'đọc lại, đếm từ vựng và cấu trúc đã dùng'], [/khoanh mỗi từ nối/g, 'tìm từng từ nối'], [/bạn khoanh bừa/g, 'bạn chọn bừa'],
+  [/bài 3 Buổi 18 để xem cụm tô đỏ chỉ chỗ chứa đáp án/g, 'Phần 3 Buổi 18, đọc giải thích để tìm chỗ chứa đáp án'], [/bấm “sửa bài” ở Phần 7 để xem cụm tô đỏ chứa đáp án/g, 'đọc giải thích từng câu ở Phần 7 để tìm chỗ chứa đáp án'], [/Đọc lời đoạn nghe sau khi nộp\./g, 'Làm xong mới đọc lời thoại.'], [/(I get a lot of emails every day\.) → R/g, '$1 → receive (nhận)'], [/Làm theo thứ tự bài 2 → 13/g, 'Làm theo thứ tự Phần 2 → 13'],
+  [/nộp mỗi bài/g, 'kết thúc mỗi bài'], [/Đếm từ trước khi nộp/g, 'Đếm từ trước khi chấm'], [/thì khoanh (tạm|một đáp án)/g, 'thì chọn $1'], [/^khoanh tạm/g, 'chọn tạm'],
+];
 const CUT = [
   /* chữ sót của bản giấy, câu hai đáp án, câu thiếu lời dẫn (giáo viên VSTEP soát 22/12/2026) */
   [/Khoanh a, b hoặc c\./g, 'Chọn đáp án đúng.'], [/khoanh (?=mức|\d dạng)/g, 'chọn '], [/chọn câu đúng ở từng câu bên phải/g, 'chọn câu đúng ở từng câu'], [/Thanks for your email\. → O/g, 'Thanks for your email. → Mở bài'], [/(closest in meaning to…) → 2/g, '$1 → Từ vựng'],
@@ -64,8 +73,8 @@ module.exports = (R, log) => {
   Object.keys(R).filter((c) => /^vstep-b[12]$/.test(c)).forEach((c) => R[c].forEach((s) => {
     if (!s.parts.every((p, i) => p.key === 'homework' || p._n === i + 1)) return;
     const n = s.parts.length, SO = /(?<![\p{L}\d]|mở )(?:[Bb]ài|[Pp]hần) (\d{1,2})(?:[a-h](?![\p{L}\d]))?(?:(–| và (?:bài |phần )?)(\d{1,2}))?(?!\d|[.:]\d|[%/]| từ(?! vựng)| phút| câu| ô(?!n))/gu;
-    const f = (x) => x.replace(SO, (m, a, b, d, i, t) => ((Math.max(+a, +d || 0) < 5 && !(/^b/.test(m) && /(?:cụm[^.\n]{0,20} (?:ở|của)|từ (?:ở|của)|học ở|chia 2 lần:) $/.test(t.slice(Math.max(0, i - 40), i)))) || Math.max(+a, +d || 0) > n ? m : 'Phần \u2060' + a + (d ? (b[0] === '–' ? '–\u2060' : ' và Phần \u2060') + d : '')));
-    s.parts.forEach((p) => { p.tips = p.tips.map(f); p.pages.forEach((g) => { walk(g.text || [], f); ['p', 'instr', 'prompt', 'q', 'ex'].forEach((k) => { if (typeof g[k] === 'string') g[k] = f(g[k]); }); if (g.checks) g.checks = g.checks.map(f); (g.qs || []).forEach((q) => ['p', 'ex'].forEach((k) => { if (typeof q[k] === 'string') q[k] = f(q[k]); })); }); });
+    const f = (x) => (/^Mốc bài/.test(x) ? x.replace(/(Mốc|làm lại) bài (\d+)(?:(–| và )(\d+))?/g, (m, a, b, c2, d) => `${a} Phần \u2060${b}${d ? (c2 === '–' ? '–\u2060' : ' và Phần \u2060') + d : ''}`) : x).replace(SO, (m, a, b, d, i, t) => ((Math.max(+a, +d || 0) < 5 && !(/^b/.test(m) && /(?:cụm[^.\n]{0,20} (?:ở|của)|từ (?:ở|của)|học ở|chia 2 lần:|collocation ở|^Mốc|^Tóm tắt) $/.test(t.slice(Math.max(0, i - 40), i)))) || Math.max(+a, +d || 0) > n ? m : 'Phần \u2060' + a + (d ? (b[0] === '–' ? '–\u2060' : ' và Phần \u2060') + d : '')));
+    s.parts.forEach((p) => { p.tips = p.tips.map(f); p.pages.forEach((g) => { walk(g.text || [], f); ['p', 'instr', 'prompt', 'q', 'ex', 'title'].forEach((k) => { if (typeof g[k] === 'string') g[k] = f(g[k]); }); if (g.checks) g.checks = g.checks.map(f); (g.qs || []).forEach((q) => ['p', 'ex'].forEach((k) => { if (typeof q[k] === 'string') q[k] = f(q[k]); })); }); });
   }));
   /* 1. bài đọc nằm sau câu hỏi */
   each((p) => {
@@ -102,7 +111,7 @@ module.exports = (R, log) => {
   /* bài thi nhiều trang mà bài chữa sau đó gọi "câu 12", "Nghe 21": app đánh số lại ở mỗi trang nên ghi thêm số câu của cả bài */
   each((p, key, s) => {
     if (!/^(Mini Test|Exam practice)/.test(p.name) || p.pages.filter((g) => g.qs && g.qs.length).length < 2) return;
-    if (!s.parts.slice(s.parts.indexOf(p) + 1).some((x) => x.key !== 'homework' && /\((?:câu|Câu) \d+\)|(?:Nghe|Đọc) \d+, \d+/.test(JSON.stringify(x.pages)))) return;
+    if (!s.parts.slice(s.parts.indexOf(p) + 1).some((x) => x.key !== 'homework' && /\((?:câu|Câu) \d+\)|(?:Nghe|Đọc) \d+, \d+|🪤 Câu \d+/.test(JSON.stringify(x.pages)))) return;
     let n = 0; p.pages.forEach((g) => (g.qs || []).forEach((q) => { n++; if (q.p && g !== p.pages[0] && !/^\(Câu/.test(q.p)) q.p = `(Câu ${n}) ${q.p}`; }));
   });
   /* 1c. gợi ý "Câu 3: ..." nằm trên trang câu hỏi làm lộ đáp án → bỏ khỏi trang; câu chưa có lời giải thì thành lời giải của đúng câu đó */
@@ -206,7 +215,8 @@ module.exports = (R, log) => {
   each((p, key, s) => { s.parts = s.parts.filter((x) => x.pages.length); s.mins = s.parts.reduce((n, x) => n + x.mins, 0); });
   each((p) => p.pages.forEach((g) => { if (g.qs && !g.p && g.qs[0] && /person which teaches/.test(g.qs[0].p)) g.p = 'Mỗi câu có một lỗi. Viết lại phần sai.'; }));
   each((p) => { delete p._n; });
-  Object.keys(R).forEach((c) => walk(R[c], (x) => x.replace(/\u2060/g, '')));
+  Object.keys(R).forEach((c) => walk(R[c], (x) => CUOI.reduce((t, [re, y]) => t.replace(re, y), x.replace(/\u2060/g, ''))));
+  require('./sua-cau.js')(R, walk, log);
   return R;
 };
 module.exports.clean = clean;
