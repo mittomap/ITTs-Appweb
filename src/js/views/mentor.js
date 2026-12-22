@@ -484,7 +484,7 @@
                 /* Đang ở phòng chờ Zoom (Mentor chưa cho vào): chưa có khung hình là đúng, không tính là lỗi; chờ được cho vào rồi mới tính vào phòng */
                 { const u = A.mq.zoom.me(); if (u && (u.isHold || u.bHold)) { clearInterval(zcTimer); clearInterval(zcHold); zconn = false; A.rerenderView(); zattach(); admitted(e.id); return; } }
                 if (A.mq.zoom.shown(zhost)) { clearInterval(zcTimer); clearInterval(zcHold); zconn = false; A.rerenderView(); zattach(); admitted(e.id); return; }
-                if (++n > 20) { clearInterval(zcTimer); const z = { code: T('zNoVid'), reason: 'no video frame', kind: 'video', at: Date.now() }; try { localStorage.setItem('itts-mq-zerr', JSON.stringify(z)); console.warn('[Hỏi Mentor] Khung Zoom không hiện', z); } catch (x) { /* bỏ qua */ } fail(z); }
+                if (++n > 20) { clearInterval(zcTimer); const z = { code: T('zNoVid'), reason: 'no video frame', kind: 'video', at: Date.now() }; try { localStorage.setItem('itts-mq-zerr', JSON.stringify(z)); console.warn('[Hỏi Mentor] Khung gọi video không hiện', z); } catch (x) { /* bỏ qua */ } fail(z); }
               };
               chk(); if (zconn) zcTimer = setInterval(chk, 500);
             })

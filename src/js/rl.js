@@ -85,7 +85,7 @@
     const mood = p >= 0.9 ? 'win' : p >= 0.7 ? 'happy' : p >= 0.5 ? 'think' : 'sad';
     const head = p >= 0.9 ? `Xuất sắc! Đúng ${o.right}/${o.total} câu.` : p >= 0.7 ? `Làm tốt lắm, đúng ${o.right}/${o.total} câu.` : p >= 0.5 ? `Đúng ${o.right}/${o.total} câu, gần tới rồi.` : `Mới đúng ${o.right}/${o.total} câu, mình cùng xem lại nha.`;
     const tail = !wrong ? 'Không sai câu nào, giữ phong độ này nhé!'
-      : (o.skip ? `Có ${o.skip} câu bỏ trống, lần sau nhớ chọn đáp án cho mọi câu vì không bị trừ điểm. ` : '') + (o.weak ? `Câu sai nhiều nhất ở dạng ${o.weak}. ` : o.where ? `Sai nhiều nhất ở ${o.where}. ` : '') + 'Bấm số câu màu đỏ trên thanh để xem lời giải thích và đoạn chứa đáp án.';
+      : (o.skip ? `Có ${o.skip} câu bỏ trống, lần sau nhớ chọn đáp án cho mọi câu vì không bị trừ điểm. ` : '') + (o.weak ? `Câu sai nhiều nhất ở dạng ${o.weak}. ` : o.where ? `Sai nhiều nhất ở ${o.where}. ` : '') + 'Bạn bấm số câu màu đỏ trên thanh để xem giải thích và đoạn chứa đáp án.';
     return `<div class="bd-say rl-say">${A.cam(mood, 56)}<p>${A.buddyName()}: <b>${esc(head)}</b> ${esc(tail)}</p></div>`;
   };
   /* Giải thích từng câu (thi thử): cùng kiểu với lời giải ở Luyện tập */

@@ -63,9 +63,9 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       check(!eb.length, `Early bird: ô giá trống giữ giá thường, 0 là miễn phí${eb.length ? ': ' + eb.join(' | ') : ''}`);
       const eb2 = await p.evaluate(() => { const A = window.App, out = [];
         [['', null], [' ', null], ['0', 0], [0, 0], ['1.990.000đ', 1990000], [990000, 990000]].forEach(([x, y]) => { if (A.ebNum(x) !== y) out.push(`ebNum(${JSON.stringify(x)}) = ${A.ebNum(x)}, cần ${y}`); });
-        const t = 'Khóa lẻ còn {gia}, Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.';
-        if (A.ebDrop(t, '{gia}') !== 'Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.') out.push('bỏ vế Khóa lẻ sai: ' + A.ebDrop(t, '{gia}'));
-        if (A.ebDrop(t, '{giatb}') !== 'Khóa lẻ còn {gia}. Hết giờ là giá về như cũ.') out.push('bỏ vế Trọn bộ sai: ' + A.ebDrop(t, '{giatb}'));
+        const t = 'Khóa lẻ còn {gia} và cả lộ trình còn {giatb}. Sau thời gian này, giá trở lại như bình thường.';
+        if (A.ebDrop(t, '{gia}') !== 'Trọn bộ cả lộ trình còn {giatb}. Sau thời gian này, giá trở lại như bình thường.') out.push('bỏ vế Khóa lẻ sai: ' + A.ebDrop(t, '{gia}'));
+        if (A.ebDrop(t, '{giatb}') !== 'Khóa lẻ còn {gia}. Sau thời gian này, giá trở lại như bình thường.') out.push('bỏ vế Trọn bộ sai: ' + A.ebDrop(t, '{giatb}'));
         return out; });
       check(!eb2.length, `Early bird: đọc ô giá (trống, dấu cách, 1.990.000đ) và bỏ vế câu của giá để trống${eb2.length ? ': ' + eb2.join(' | ') : ''}`);
       /* Bé Cam trên màn làm bài ở nhiều cỡ màn (buổi học, đề Thi thử đang làm): không đè nút lúc mở và lúc cuộn hết (lỗi 16/12: đè nút Nộp bài, Đã hoàn thành buổi học) */

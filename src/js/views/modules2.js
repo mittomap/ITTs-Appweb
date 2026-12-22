@@ -3,8 +3,8 @@
 (function (A) {
   const { esc, icon, cam, store } = A;
   Object.assign(A.MODULES, {
-    shadow: { id: 'shadow', name: 'Shadowing', href: '#/module/shadowing', price: A.MODULE_PRICE, trial: 2, desc: 'Nghe câu mẫu, ghi âm giọng mình nói theo rồi nghe lại để so. Luyện phát âm, ngữ điệu và độ trôi chảy cho phần Nói.', color: '#BE185D', tint: '#FDECF4' },
-    phrase: { id: 'phrase', name: 'Câu mẫu Writing', unit: 'nhóm', href: '#/module/cau-mau', price: A.MODULE_PRICE, trial: 2, desc: 'Kho cụm câu mở bài, chuyển ý, kết luận cho thư và bài luận VSTEP, APTIS. Kèm bài tập ghép câu để nhớ lâu.', color: '#4338CA', tint: '#EEF0FF' }
+    shadow: { id: 'shadow', name: 'Shadowing', href: '#/module/shadowing', price: A.MODULE_PRICE, trial: 2, desc: 'Bạn nghe câu mẫu, ghi âm giọng mình nói theo rồi nghe lại để so sánh. Cách này giúp bạn luyện phát âm, ngữ điệu và độ trôi chảy cho phần Nói.', color: '#BE185D', tint: '#FDECF4' },
+    phrase: { id: 'phrase', name: 'Câu mẫu Writing', unit: 'nhóm', href: '#/module/cau-mau', price: A.MODULE_PRICE, trial: 2, desc: 'Các câu mẫu để mở bài, chuyển ý và kết luận trong thư, bài luận VSTEP, APTIS. Mỗi nhóm có bài ghép câu để bạn nhớ lâu hơn.', color: '#4338CA', tint: '#EEF0FF' }
   });
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const trialBox = (id, n, unit) => A.modBanner(id, `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES[id].trial} ${unit} đầu</b> miễn phí. Mở khóa cả ${n} ${unit} với giá ${A.money(A.MODULES[id].price)}.</span><button class="btn btn-sm b-o combo-btn" data-buymod="${id}">${icon.cart(16)} Mua module</button></div>`);
@@ -26,9 +26,9 @@
     if (S && A.modLocked('shadow', si)) { setTimeout(() => A.showModule('shadow'), 50); return A.views.shadow(); }
     let sDiff = 'all', qi = 0, hide = false, rec = null, chunks = [], myURL = null, myAudio = null, rate = [], phase = 'idle', root;
     const stopAll = () => { A.tts.stop(); if (myAudio) { myAudio.pause(); myAudio = null; } if (rec && rec.state === 'recording') rec.stop(); };
-    const say = (t, cb) => { const ok = A.tts.play(t, cb); if (!ok) A.toast('Trình duyệt chưa hỗ trợ đọc to.'); return ok; };
+    const say = (t, cb) => { const ok = A.tts.play(t, cb); if (!ok) A.toast('Trình duyệt này chưa hỗ trợ đọc to.'); return ok; };
     function list() {
-      return `${A.pageHead({ eyebrow: 'Module · Shadowing', title: 'Nghe, nói theo, nghe lại', sub: 'Mỗi bài 5 câu mẫu phần Nói. Ghi âm nói theo rồi nghe lại để so; giọng bạn không gửi đi đâu.' })}
+      return `${A.pageHead({ eyebrow: 'Module · Shadowing', title: 'Nghe, nói theo, nghe lại', sub: 'Mỗi bài có 5 câu mẫu cho phần Nói. Bạn ghi âm nói theo rồi nghe lại để so sánh. Bản ghi âm chỉ ở trên máy của bạn.' })}
         ${trialBox('shadow', A.SHADOW.length, 'bài')}
         ${A.diffChips(A.SHADOW, (x) => x.lv, sDiff)}
         <div class="grid g-other">${A.SHADOW.map((x, i) => { if (!A.diffOk(sDiff, x.lv)) return ''; const lk = A.modLocked('shadow', i), b = SB()[x.id]; return `<button class="card sh-set${lk ? ' locked' : ''}" ${lk ? 'data-buymod="shadow"' : `data-go="#/module/shadowing/${x.id}"`}><span class="row"><span class="tag t-gray">${A.diff(x.lv).name}</span>${lk ? A.lockTag() : b != null ? `<span class="tag t-grn">${icon.check(12)} ${b}/5 giống mẫu</span>` : '<span class="tag t-gray">5 câu</span>'}</span><b>Bài ${i + 1} · ${esc(x.name)}</b><small class="muted">“${esc(x.s[0])}”</small></button>`; }).join('')}</div>`;
@@ -64,11 +64,11 @@
         rec.ondataavailable = (e) => chunks.push(e.data);
         rec.onstop = () => { stream.getTracks().forEach((t) => t.stop()); if (myURL) URL.revokeObjectURL(myURL); myURL = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || 'audio/webm' })); phase = 'idle'; draw(); };
         rec.start(); phase = 'rec'; draw();
-      } catch (e) { A.toast('Chưa có quyền dùng micro. Hãy cho phép micro trong trình duyệt.'); }
+      } catch (e) { A.toast('Chưa có quyền dùng micro. Bạn cho phép micro trong trình duyệt nhé.'); }
     }
     return {
       title: 'Shadowing', edit: () => '#/shadowing', crumb: ['#/module', 'Module khác'],
-      guard: () => (phase === 'rec' ? 'Bạn đang ghi âm. Thoát ra thì bản ghi này sẽ bị bỏ.' : null),
+      guard: () => (phase === 'rec' ? 'Bạn đang ghi âm. Nếu thoát ra, bản ghi này sẽ bị xóa.' : null),
       html: () => '<div id="shd-root" class="stack"></div>',
       mount() { root = document.getElementById('shd-root'); draw(); },
       unmount() { stopAll(); if (myURL) URL.revokeObjectURL(myURL); },
@@ -164,7 +164,7 @@
     let mode = 'learn', ex = null, root;
     const newEx = () => { const Q = shuffle(G.p).slice(0, 4).map((p) => { const c = chunkify(p[0]); return { p, c, pool: shuffle(c.map((x, i) => i)), built: [], state: null }; }); return { Q, i: 0, right: 0 }; };
     function list() {
-      return `${A.pageHead({ eyebrow: 'Module · Câu mẫu Writing', title: 'Cụm câu “ăn điểm” cho thư và bài luận', sub: `${A.PHRASES.length} nhóm, mỗi nhóm 6 câu mẫu có nghĩa và cách dùng. Học xong ghép câu để nhớ lâu.` })}
+      return `${A.pageHead({ eyebrow: 'Module · Câu mẫu Writing', title: 'Câu mẫu nên biết cho thư và bài luận', sub: `${A.PHRASES.length} nhóm, mỗi nhóm có 6 câu mẫu kèm nghĩa và cách dùng. Học xong, bạn làm bài ghép câu để nhớ lâu hơn.` })}
         ${trialBox('phrase', A.PHRASES.length, 'nhóm')}
         <div class="grid g-other">${A.PHRASES.map((x, i) => { const lk = A.modLocked('phrase', i), b = PB()[x.id]; return `<button class="card ph-set${lk ? ' locked' : ''}" ${lk ? 'data-buymod="phrase"' : `data-go="#/module/cau-mau/${x.id}"`}><span class="row"><span class="tag t-gray">${esc(x.use)}</span>${lk ? A.lockTag() : b != null ? `<span class="tag t-grn">${icon.check(12)} Ghép đúng ${b}/4</span>` : '<span class="tag t-gray">6 câu</span>'}</span><b>Nhóm ${i + 1} · ${esc(x.name)}</b><small class="muted">${esc(x.p[0][0])}</small></button>`; }).join('')}</div>`;
     }
@@ -191,7 +191,7 @@
     const draw = () => { if (root) root.innerHTML = !G ? list() : mode === 'ex' ? exercise() : learn(); };
     return {
       title: G ? 'Câu mẫu · ' + G.name : 'Câu mẫu Writing', edit: () => '#/cau-mau', crumb: G ? ['#/module/cau-mau', 'Câu mẫu Writing'] : ['#/module', 'Module khác'],
-      guard: () => (mode === 'ex' && ex && ex.i < ex.Q.length && (ex.i > 0 || ex.Q[0].built.length) ? 'Bạn đang làm dở bài ghép câu. Thoát ra thì lượt này sẽ không được tính.' : null),
+      guard: () => (mode === 'ex' && ex && ex.i < ex.Q.length && (ex.i > 0 || ex.Q[0].built.length) ? 'Bạn đang làm dở bài ghép câu. Nếu thoát ra, lượt này sẽ không được tính.' : null),
       html: () => '<div id="ph-root" class="stack"></div>',
       mount() { root = document.getElementById('ph-root'); draw(); },
       unmount() { A.tts.stop(); },

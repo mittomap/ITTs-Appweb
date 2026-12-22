@@ -3,10 +3,10 @@
   const { esc, icon, cam, store } = A;
   A.MODULE_PRICE = 300000;
   A.MODULES = {
-    vocab: { id: 'vocab', name: 'Bộ sưu tập từ vựng', unit: 'topic', href: '#/module/tu-vung', price: A.MODULE_PRICE, trial: 3, desc: 'Từ vựng theo topic có hình, phiên âm, nghĩa Anh và Việt, từ đồng nghĩa, trái nghĩa và câu ví dụ. Lưu từ vào sổ tay để ôn.', color: '#C2410C', tint: '#FFF1E4' },
-    type: { id: 'type', name: 'Luyện gõ nhanh', href: '#/module/luyen-go', price: A.MODULE_PRICE, trial: 3, desc: 'Nhìn câu mẫu và chép lại. Tăng tốc độ gõ, nhớ chính tả và mẫu câu VSTEP, có kỷ lục từ/phút.', color: '#1D4ED8', tint: '#E8F0FE' },
-    dict: { id: 'dict', name: 'Nghe chép chính tả', href: '#/module/nghe-chep', price: A.MODULE_PRICE, trial: 3, desc: 'Đoạn mẫu bị ẩn, nghe rồi gõ lại. Luyện tai nghe, chính tả và trí nhớ câu.', color: '#9333EA', tint: '#F3E8FF' },
-    pic: { id: 'pic', name: 'Nhìn tranh gõ từ vựng', href: '#/module/nhin-tranh', price: A.MODULE_PRICE, trial: 2, desc: 'Nhìn hình, gõ đúng từ tiếng Anh. Học từ theo chủ đề, có gợi ý chữ cái và phát âm.', color: '#0F766E', tint: '#E0F5F2' }
+    vocab: { id: 'vocab', name: 'Bộ sưu tập từ vựng', unit: 'topic', href: '#/module/tu-vung', price: A.MODULE_PRICE, trial: 3, desc: 'Từ vựng theo topic có hình, phiên âm, nghĩa Anh và Việt, từ đồng nghĩa, trái nghĩa và câu ví dụ. Bạn lưu từ vào sổ tay để ôn lại.', color: '#C2410C', tint: '#FFF1E4' },
+    type: { id: 'type', name: 'Luyện gõ nhanh', href: '#/module/luyen-go', price: A.MODULE_PRICE, trial: 3, desc: 'Bạn nhìn câu mẫu và chép lại để gõ nhanh hơn, nhớ chính tả và mẫu câu VSTEP. App ghi lại kỷ lục số từ mỗi phút của bạn.', color: '#1D4ED8', tint: '#E8F0FE' },
+    dict: { id: 'dict', name: 'Nghe chép chính tả', href: '#/module/nghe-chep', price: A.MODULE_PRICE, trial: 3, desc: 'Bạn nghe đoạn mẫu đang ẩn rồi gõ lại, nhờ đó luyện được cả tai nghe, chính tả và cách nhớ câu.', color: '#9333EA', tint: '#F3E8FF' },
+    pic: { id: 'pic', name: 'Nhìn tranh gõ từ vựng', href: '#/module/nhin-tranh', price: A.MODULE_PRICE, trial: 2, desc: 'Bạn nhìn hình và gõ đúng từ tiếng Anh. Từ được chia theo chủ đề, có gợi ý chữ cái và phát âm.', color: '#0F766E', tint: '#E0F5F2' }
   };
   const owned = (id) => !!((store.get().modules || {})[id]);
   A.modOwned = owned;
@@ -34,7 +34,7 @@
     let qi = 0, typed = '', res = [], hint = 0, state = null, root;
     const norm = (x) => x.trim().toLowerCase().replace(/\s+/g, ' ');
     function list() {
-      return `${A.pageHead({ eyebrow: 'Module · Nhìn tranh gõ từ vựng', title: 'Nhìn hình, gõ đúng từ tiếng Anh', sub: 'Mỗi bài 8 từ theo chủ đề, gõ xong bấm Enter. Bí thì bấm Gợi ý để mở từng chữ cái.' })}
+      return `${A.pageHead({ eyebrow: 'Module · Nhìn tranh gõ từ vựng', title: 'Nhìn hình, gõ đúng từ tiếng Anh', sub: 'Mỗi bài có 8 từ cùng chủ đề, bạn gõ xong thì bấm Enter. Nếu chưa nhớ ra, bạn bấm Gợi ý để mở từng chữ cái.' })}
         ${A.modBanner('pic', `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES.pic.trial} bài đầu</b> miễn phí. Mở khóa cả ${A.PIC_SETS.length} bài với giá ${A.money(A.MODULES.pic.price)}.</span><button class="btn btn-sm b-o combo-btn" data-buymod="pic">${icon.cart(16)} Mua module</button></div>`)}
         <div class="grid g-other">${A.PIC_SETS.map((s, i) => { const lk = A.modLocked('pic', i), b = picBest()[s.id]; return `<button class="card pic-set${lk ? ' locked' : ''}" ${lk ? `data-buymod="pic"` : `data-set="${s.id}"`}><span class="pic-row">${s.words.slice(0, 4).map((w) => `<span>${w[0]}</span>`).join('')}</span><span class="row"><b>Bài ${i + 1} · ${esc(s.name)}</b>${lk ? A.lockTag() : b != null ? `<span class="tag t-grn">${icon.check(12)} ${b}/8</span>` : `<span class="tag t-gray">8 từ</span>`}</span></button>`; }).join('')}</div>`;
     }
@@ -66,7 +66,7 @@
     }
     return {
       title: 'Nhìn tranh gõ từ vựng', edit: () => '#/nhin-tranh',
-      guard: () => (S && qi < S.words.length && (qi > 0 || typed) ? 'Bạn đang làm dở bộ từ này. Thoát ra thì kết quả lượt này sẽ không được lưu.' : null),
+      guard: () => (S && qi < S.words.length && (qi > 0 || typed) ? 'Bạn đang làm dở bộ từ này. Nếu thoát ra, kết quả lượt này sẽ không được lưu.' : null),
       html: () => '<div id="pic-root" class="stack"></div>',
       mount() { root = document.getElementById('pic-root'); draw(); },
       unmount() { A.tts.stop(); },
@@ -98,7 +98,7 @@
           ${lk ? A.guestLockLine(1) : `<div class="mod-foot">${own ? `<div class="mod-price"><small>${esc(act ? (A.UI_TEXT || {}).modOwned || 'Sở hữu vĩnh viễn' : (A.UI_TEXT || {}).modPaused || 'Tạm khóa: chưa có khóa học còn hạn')}</small></div>` : `<div class="mod-price"><b>${A.money(M.price)}</b><small>${A.modCanBuy() ? '/ module' : esc((A.UI_TEXT || {}).modPriceWith || '/ module, mua kèm khóa')}</small></div>`}<div class="row" style="gap:8px"><a class="btn b-o" href="${M.href}">${own ? 'Vào học' : 'Dùng thử'}</a>${own ? (act ? '' : '<button class="btn b-r" data-renew>Gia hạn khóa học</button>') : G ? '' : `<button class="btn b-r" data-buymod="${M.id}">${icon.cart(16)} Mua</button>`}</div></div>`}</div></article>`;
       };
       const CT = A.copyTexts ? A.copyTexts() : [], tN = CT.length, tF = ['short', 'para', 'essay'].reduce((a, l) => a + Math.min(A.MODULES.type.trial, CT.filter((x) => x.lv === l).length), 0);
-      return `${A.pageHead({ title: 'Module khác', sub: esc(String((A.UI_TEXT || {}).modPageSub || 'Học thêm ngoài khóa chính: dùng thử vài bài đầu miễn phí. Mua module ({gia} một module) để mở toàn bộ bài, dùng kèm khóa học còn hạn.').replace('{gia}', A.money(A.MODULE_PRICE))) + ` <b>Từ 2 module giảm ${Math.round((A.MODULE_OFF || 0.1) * 100)}%.</b>` })}
+      return `${A.pageHead({ title: 'Module khác', sub: esc(String((A.UI_TEXT || {}).modPageSub || 'Các module này giúp bạn luyện thêm ngoài khóa chính. Vài bài đầu dùng thử miễn phí. Mỗi module giá {gia} mở toàn bộ bài và dùng kèm khóa học còn hạn.').replace('{gia}', A.money(A.MODULE_PRICE))) + ` <b>Từ 2 module giảm ${Math.round((A.MODULE_OFF || 0.1) * 100)}%.</b>` })}
         ${G ? '' : A.expiryNote() + A.modRuleBox()}
         <div class="mod-grid">${card(A.MODULES.vocab, A.VTOPICS.length, `<span>${icon.cards(48)}</span><small>${A.VTOPICS.length} topic · sổ tay riêng</small>`, A.MODULES.vocab.trial)}${card(A.MODULES.type, tN, `<span>${icon.keyboard(48)}</span><small>60 từ/phút</small>`, tF)}${card(A.MODULES.dict, tN, `<span>${icon.headphones(48)}</span><small>Nghe · gõ · so đáp án</small>`, tF)}${card(A.MODULES.pic, A.PIC_SETS.length, `<span>${icon.image(48)}</span><small>apple · dog · bicycle</small>`, A.MODULES.pic.trial)}${A.MODULES.shadow ? card(A.MODULES.shadow, A.SHADOW.length, `<span>${icon.mic(48)}</span><small>Nghe · nói theo · nghe lại</small>`, A.MODULES.shadow.trial) : ''}${A.MODULES.phrase ? card(A.MODULES.phrase, A.PHRASES.length, `<span>${icon.quote(48)}</span><small>I look forward to…</small>`, A.MODULES.phrase.trial) : ''}</div>`;
     }

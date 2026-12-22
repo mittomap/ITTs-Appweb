@@ -40,7 +40,7 @@
         ${topOn ? A.practiceTop(ex) : A.mhwCard ? A.mhwCard() : ''}
         ${exams.length > 1 ? `<div class="pr-filters"><div class="filters" role="group" aria-label="Chọn kỳ thi" data-nosnap>${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e} <small>${A.PRACTICE.filter((t) => A.examOf(t) === e).length}</small></button>`).join('')}</div></div>` : ''}
         ${A.testEmpty(ex, 'luyện tập')}`;
-        return `${A.pageHead({ lead: '', title: `Luyện tập ${esc(ex)}`, sub: A.keepH(ex === 'APTIS' ? 0 : 1, intros) + A.keepH(filter === 'mixed' ? 1 : 0, ['Mặc định xem đáp án ngay sau mỗi câu. Tích <b>Bộ đếm</b> trên thẻ đề nếu muốn tính giờ như đi thi.', esc(A.uiTx('mixLead'))]).replace('keep-h', 'ph-sub ph-note keep-h') })}
+        return `${A.pageHead({ lead: '', title: `Luyện tập ${esc(ex)}`, sub: A.keepH(ex === 'APTIS' ? 0 : 1, intros) + A.keepH(filter === 'mixed' ? 1 : 0, ['Bình thường, bạn xem được đáp án ngay sau mỗi câu. Nếu muốn tính giờ như đi thi, bạn tích <b>Bộ đếm</b> trên thẻ đề.', esc(A.uiTx('mixLead'))]).replace('keep-h', 'ph-sub ph-note keep-h') })}
         ${A.testNote(ex)}
         ${topOn ? A.practiceTop(ex) : A.mhwCard ? A.mhwCard() : ''}
         <div class="pr-filters">${exams.length > 1 ? `<div class="filters" role="group" aria-label="Chọn kỳ thi" data-nosnap>${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e} <small>${A.PRACTICE.filter((t) => A.examOf(t) === e).length}</small></button>`).join('')}</div>` : ''}
@@ -131,7 +131,7 @@
           <label for="essay" class="vh">Bài viết</label><textarea id="essay" class="write" style="min-height:${host ? 220 : 360}px" placeholder="Bắt đầu viết…" ${done ? 'disabled' : ''}>${esc(text)}</textarea>
           <div class="row"><span class="wc ${n >= T.min ? 'ok' : ''}" id="wc">${n} / ${T.min} từ</span>${done ? '' : `<button class="btn b-r" data-act="submit">${host ? doneL : 'Nộp bài'}</button>`}</div>${done && host ? host.foot() : ''}</div>
           <div class="stack sticky"><div class="card pad stack"><b>Tiêu chí tự chấm</b><div class="checks">${T.checks.map((c, i) => `<button class="ck" data-ck="${i}" aria-pressed="${!!checks[i]}">${checks[i] ? icon.check(16) : icon.circle(16)} ${esc(c)}</button>`).join('')}</div></div>
-          ${done || (pm && !host) ? `<div class="card pad stack"><b>Bài mẫu / dàn ý</b><p style="white-space:pre-line;font-size:15px;line-height:1.7">${esc(T.sample)}</p>${done && !host ? '<button class="btn b-o" data-act="again">Viết lại</button>' : ''}</div>` : `<div class="card pad muted" style="font-size:14px">${host ? esc(A.uiTx('mixSample')) : 'Bài mẫu sẽ hiện sau khi bạn nộp bài. Muốn xem trước, hãy bỏ tích Có bộ đếm.'}</div>`}</div></div>`;
+          ${done || (pm && !host) ? `<div class="card pad stack"><b>Bài mẫu / dàn ý</b><p style="white-space:pre-line;font-size:15px;line-height:1.7">${esc(T.sample)}</p>${done && !host ? '<button class="btn b-o" data-act="again">Viết lại</button>' : ''}</div>` : `<div class="card pad muted" style="font-size:14px">${host ? esc(A.uiTx('mixSample')) : 'Bài mẫu sẽ hiện sau khi bạn nộp bài. Nếu muốn xem trước, bạn bỏ tích Có bộ đếm nhé.'}</div>`}</div></div>`;
       }
       // speaking
       if (stage >= T.stages.length) {
@@ -141,10 +141,10 @@
       return `<div class="exam" style="grid-template-columns:minmax(0,820px);justify-content:center"><div class="card q-card">
         <div class="q-head"><span class="tag t-red">${esc(s.part)}</span><span class="muted" style="font-size:14px">${s.prep ? 'Chuẩn bị ' + A.fmt(s.prep) : 'Trả lời ngay'} · Nói ${A.fmt(s.lim)}</span></div>
         <div class="q-stage"><div class="ask"><span class="bub">${icon.chat()}</span><span class="who">${s.mind ? 'Chủ đề' : s.options ? 'Tình huống' : 'Giám khảo hỏi'}</span><div class="say">“${esc(s.q)}”</div>
-          ${s.options ? `<div class="options3">${s.options.map((o, i) => `<div><b>${i + 1}.</b> ${esc(o)}</div>`).join('')}</div><p class="muted" style="font-size:14px">Chọn một giải pháp tốt nhất, giải thích vì sao và vì sao không chọn hai cái còn lại.</p>` : ''}
+          ${s.options ? `<div class="options3">${s.options.map((o, i) => `<div><b>${i + 1}.</b> ${esc(o)}</div>`).join('')}</div><p class="muted" style="font-size:14px">Bạn chọn giải pháp tốt nhất, giải thích lý do chọn và lý do không chọn hai giải pháp còn lại.</p>` : ''}
           ${s.mind ? `<div class="mind"><div class="mind-h">Gợi ý triển khai</div>${s.mind.map((x, i) => `<div class="n"><span>${i + 1}</span>${esc(x)}</div>`).join('')}</div>` : ''}</div></div>
         <div class="rec"><button class="btn btn-sm ${ph === 'speak' ? 'b-dark' : 'b-r'}" data-act="spk">${icon.mic()} ${ph === 'prep' && !sp ? 'Bắt đầu chuẩn bị' : ph === 'prep' ? 'Bỏ qua chuẩn bị' : ph === 'speak' ? 'Dừng' : ph === 'end' ? 'Nói lại' : 'Bắt đầu nói'}</button>
-          <span class="hint">${ph === 'prep' && sp ? 'Đang chuẩn bị, ghi nhanh ý chính…' : ph === 'speak' ? 'Đang tính giờ nói…' : ph === 'end' ? (sp.cut ? 'Đã dừng. Bấm Tiếp để sang câu sau.' : 'Hết giờ! Bấm Tiếp để sang câu sau.') : 'Bấm để bắt đầu.'}</span>
+          <span class="hint">${ph === 'prep' && sp ? 'Đang chuẩn bị, ghi nhanh ý chính…' : ph === 'speak' ? 'Đang tính giờ nói…' : ph === 'end' ? (sp.cut ? 'Đã dừng. Bạn bấm Tiếp để sang câu sau.' : 'Hết giờ rồi! Bạn bấm Tiếp để sang câu sau.') : 'Bấm để bắt đầu.'}</span>
           <span class="clock ${tm <= 5 && sp ? 'low' : ''}" id="sclock">${A.fmt(tm)}</span></div>
         ${s.sample ? `<details class="mk-tr"><summary>Xem câu trả lời mẫu</summary><div class="transcript">${esc(s.sample)}</div></details>` : ''}
         <div class="q-foot"><button class="btn b-o" data-act="sprev" ${stage === 0 ? 'disabled' : ''}>‹ Câu trước</button><span class="mid">${stage + 1}/${T.stages.length}</span><button class="btn b-r" data-act="snext">${stage === T.stages.length - 1 ? 'Hoàn thành' : 'Tiếp →'}</button></div></div></div>`;
@@ -153,7 +153,7 @@
     let started = T.skill === 'speaking' || pm || !!clk;
     const intro = () => A.clk.intro({ title: T.title, cancel: '#/luyen-tap', tag: `<span class="tag ${m.tag}">${m.name}</span>`,
       sub: `${T.qs ? T.qs.length + ' câu' : 'Viết tối thiểu ' + T.min + ' từ'} · ${T.mins} phút`,
-      rules: ['Đồng hồ chỉ chạy khi bạn bấm Bắt đầu. Hết giờ, bài sẽ tự nộp.', 'Thoát ra hoặc tải lại trang vẫn giữ bài trong phiên này, nhưng đồng hồ vẫn chạy.', 'Bấm Hủy để quay lại, bài này không được tính.'] });
+      rules: ['Đồng hồ chỉ chạy khi bạn bấm Bắt đầu. Khi hết giờ, bài sẽ tự nộp.', 'Nếu bạn thoát ra hoặc tải lại trang, bài làm vẫn được giữ trong phiên này nhưng đồng hồ vẫn chạy.', 'Nếu chưa muốn làm, bạn bấm Hủy để quay lại. Bài này sẽ không được tính.'] });
     function draw() { if (root) { const y = scrollY; root.innerHTML = started ? `<div class="lesson">${bar()}${host ? host.head() : ''}${body()}</div>` : `<div class="lesson">${intro()}</div>`; scrollTo(0, y); if (host) host.drawn(); } }
     function startTimer() {
       if (T.skill === 'speaking' || pm || done || !started) return;
@@ -206,7 +206,7 @@
         if (d.pchk != null && !done) { const i = +d.pchk; chk[i] = 1; A.recordQ(T, i, ok(T.qs[i], i), picks[i]); saveDraft(); draw(); return; }
         if (d.q && !done) { const [i, k] = d.q.split(':').map(Number); if (pm && picks[i] != null) return; if (!pm) A.tm.pick(tmr, i, k, picks[i], T.mins * 60 - left); picks[i] = k; saveDraft(); if (pm) { A.recordQ(T, i, k === T.qs[i].a, k); evOn = i; A.tts.stop(); playing = null; draw(); const mk = root.querySelector(`mark[data-evn="${i}"]`); if (mk && innerWidth > 900) mk.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; } }
         else if (d.ev != null) { evOn = +d.ev; draw(); const mk = root.querySelector(`mark[data-evn="${evOn}"]`); if (mk) mk.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-        else if (d.play != null) { const i = +d.play; if (playing === i) { A.tts.stop(); playing = null; } else if (A.tts.play(T.qs[i].audio, () => { playing = null; draw(); })) playing = i; else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); }
+        else if (d.play != null) { const i = +d.play; if (playing === i) { A.tts.stop(); playing = null; } else if (A.tts.play(T.qs[i].audio, () => { playing = null; draw(); })) playing = i; else A.toast('Trình duyệt này chưa hỗ trợ đọc to.'); }
         else if (d.ck != null) { checks[+d.ck] = !checks[+d.ck]; saveDraft(); }
         else if (d.act === 'submit' && host && T.skill === 'writing' && A.words(text) < T.min && !d.sure) { b.dataset.sure = '1'; b.textContent = A.uiTx('mixShort', { n: A.words(text), min: T.min }); return; }
         else if (d.act === 'submit') { if (T.qs && nAns() < T.qs.length && !d.sure) { b.dataset.sure = '1'; b.textContent = `Còn ${T.qs.length - nAns()} câu chưa làm. Bấm lần nữa để nộp`; return; } return submit(false); }

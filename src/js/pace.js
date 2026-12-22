@@ -183,37 +183,37 @@
     /* Gợi ý theo dạng cho trang Tiến độ */
     advice(K) {
       const [src, k] = K.kd.split('.');
-      if (K.rushy) return `Bạn hay chọn nhanh rồi sai ở dạng này. Đọc hết câu hỏi và các đáp án trước khi chọn.`;
+      if (K.rushy) return `Bạn hay chọn nhanh rồi sai ở dạng này. Bạn đọc hết câu hỏi và các đáp án rồi hãy chọn nhé.`;
       if (src === 'q') {
         const tip = ((A.QTYPES || {})[k] || {}).tip || '';
         return (K.acc != null && K.acc < 0.7 ? 'Còn sai khá nhiều, ' : '') + esc(tip) + ` <a href="${A.url.drill(k)}">Luyện riêng dạng này</a>`;
       }
-      if (K.acc != null && K.acc < 0.7) return 'Còn sai khá nhiều. Xem lại phần Grammar, Vocabulary của buổi, đọc kỹ giải thích. Vẫn chưa hiểu thì bấm Hỏi Mentor câu này ngay trên câu đó.';
-      return { match: 'Nối cặp chắc tay hơn khi đọc lướt cả 2 cột trước, nối cặp chắc chắn trước, cặp phân vân để sau.', order: 'Tìm chủ ngữ và động từ trước, rồi ghép phần còn lại quanh chúng.', type: 'Đọc cả câu để đoán từ loại cần điền trước khi gõ.', fill: 'Đọc cả câu để đoán từ loại cần điền trước khi gõ hoặc chọn.', dd: 'Đọc cả câu rồi mới mở ô chọn, loại trừ lựa chọn sai ngữ pháp trước.',
-        ms: 'Xét từng phương án là đúng hay sai, đừng dừng lại khi thấy phương án đúng đầu tiên.', passage: 'Đọc câu hỏi trước, bấm câu để thấy đoạn liên quan rồi mới đọc kỹ đoạn đó.', cat: 'Xếp các thẻ chắc chắn trước, thẻ phân vân để cuối.', hot: 'Đọc cả câu một lượt, rồi soi từng từ theo yêu cầu.',
-        write: 'Lập dàn ý nhanh 1–2 phút rồi viết liền, sửa câu ở cuối.', speak: 'Nghĩ nhanh 2–3 ý chính trước khi bấm ghi âm.', cards: 'Đọc to từ và câu ví dụ, không cần nhớ hết ngay lần đầu.' }[k]
-        || 'Đọc câu hỏi trước, gạch từ khóa rồi mới tìm thông tin.';
+      if (K.acc != null && K.acc < 0.7) return 'Còn sai khá nhiều. Bạn xem lại phần Grammar, Vocabulary của buổi và đọc kỹ giải thích. Nếu vẫn chưa hiểu, bạn bấm Hỏi Mentor câu này ngay trên câu đó.';
+      return { match: 'Bạn đọc lướt cả 2 cột trước, nối những cặp chắc chắn rồi mới xét các cặp còn phân vân.', order: 'Bạn tìm chủ ngữ và động từ trước, rồi ghép các phần còn lại vào.', type: 'Bạn đọc cả câu để đoán từ loại cần điền trước khi gõ.', fill: 'Bạn đọc cả câu để đoán từ loại cần điền trước khi gõ hoặc chọn.', dd: 'Bạn đọc cả câu rồi mới mở ô chọn, và loại các lựa chọn sai ngữ pháp trước.',
+        ms: 'Bạn xét từng phương án là đúng hay sai, đừng dừng lại khi vừa thấy phương án đúng đầu tiên.', passage: 'Bạn đọc câu hỏi trước, bấm vào câu để thấy đoạn liên quan rồi mới đọc kỹ đoạn đó.', cat: 'Bạn xếp các thẻ chắc chắn trước, còn thẻ phân vân thì để cuối.', hot: 'Bạn đọc cả câu một lượt rồi xét từng từ theo yêu cầu.',
+        write: 'Bạn lập dàn ý nhanh trong 1–2 phút rồi viết liền mạch, sửa câu để cuối cùng.', speak: 'Bạn nghĩ nhanh 2–3 ý chính trước khi bấm ghi âm.', cards: 'Bạn đọc to từ và câu ví dụ, không cần nhớ hết ngay lần đầu.' }[k]
+        || 'Bạn đọc câu hỏi trước, gạch từ khóa rồi mới tìm thông tin.';
     },
 
     /* ---------- Thẻ "Nhịp học" ở trang Tiến độ: chỉ có lời, không có số giây ---------- */
     card() {
       const S = pace.stats(), f = S.factor;
       const head = `<section class="card pad stack pc-card"><h3 style="font-size:16px;margin:0">Nhịp học của bạn</h3>`;
-      const foot = `<p class="muted" style="font-size:13px;margin:0">App chỉ tính lúc bạn đang thao tác trên trang, không tính lúc rời tab hay để máy đứng yên. Số liệu lưu trên máy này và chỉ dùng để gợi ý cho bạn.</p></section>`;
+      const foot = `<p class="muted" style="font-size:13px;margin:0">App chỉ tính thời gian bạn đang học trên trang, không tính lúc bạn mở tab khác hay để máy đó. Số liệu được lưu trên máy này và chỉ dùng để gợi ý cho bạn.</p></section>`;
       if (S.R == null) {
         const done = MIN_ALL - S.need;
-        return `${head}<p class="muted" style="font-size:14px;margin:0">App đang làm quen với nhịp học của bạn. Làm thêm khoảng ${S.need} hoạt động trong bài học hoặc Luyện tập, app sẽ chỉnh lộ trình và gợi ý cho hợp với bạn.</p>
+        return `${head}<p class="muted" style="font-size:14px;margin:0">App đang tìm hiểu tốc độ học của bạn. Khi bạn làm thêm khoảng ${S.need} hoạt động trong bài học hoặc Luyện tập, app sẽ chỉnh lộ trình và gợi ý cho hợp với bạn.</p>
           <div class="bar" role="img" aria-label="Đã có ${done}/${MIN_ALL} hoạt động"><i style="width:${Math.round(done / MIN_ALL * 100)}%"></i></div>${foot}`;
       }
       const tips = [];
-      tips.push(S.R <= 0.8 ? 'Bạn làm bài nhanh hơn dự kiến. Thời gian dư hãy dùng để đọc kỹ giải thích và làm lại câu sai.'
-        : S.R <= 1.25 ? 'Nhịp làm bài của bạn đúng như dự kiến, cứ giữ đều như vậy.'
+      tips.push(S.R <= 0.8 ? 'Bạn làm bài nhanh hơn dự kiến. Bạn dùng thời gian còn lại để đọc kỹ giải thích và làm lại câu sai nhé.'
+        : S.R <= 1.25 ? 'Tốc độ làm bài của bạn đúng như dự kiến, bạn cứ giữ đều như vậy nhé.'
         : 'Bạn cần nhiều thời gian hơn dự kiến một chút. Không sao cả, lộ trình đã tính thêm thời gian cho bạn.');
-      if (f !== 1) tips.push(`Lộ trình đã chỉnh theo nhịp thật của bạn: mỗi buổi học trên app khoảng <b>${pace.mins(A.lessonMins ? A.lessonMins(A.MAIN_COURSE) : 45)} phút</b> thay vì ${A.lessonMins ? A.lessonMins(A.MAIN_COURSE) : 45} phút. <a href="#/lo-trinh">Xem lộ trình</a>`);
+      if (f !== 1) tips.push(`Lộ trình đã được chỉnh theo tốc độ học thật của bạn, mỗi buổi trên app khoảng <b>${pace.mins(A.lessonMins ? A.lessonMins(A.MAIN_COURSE) : 45)} phút</b> thay vì ${A.lessonMins ? A.lessonMins(A.MAIN_COURSE) : 45} phút. <a href="#/lo-trinh">Xem lộ trình</a>`);
       const slow = S.kinds.filter((k) => k.slow).sort((a, b) => b.Rk - a.Rk).slice(0, 2), rushy = S.kinds.filter((k) => k.rushy && !k.slow).slice(0, 1);
       slow.forEach((k) => tips.push(`Dạng <b>${esc(k.name)}</b> đang cần nhiều thời gian hơn các dạng khác. ${pace.advice(k)}`));
       rushy.forEach((k) => tips.push(`Dạng <b>${esc(k.name)}</b>: ${pace.advice(k)}`));
-      if (!slow.length && !rushy.length && S.kinds.some((k) => k.enough)) tips.push('Chưa thấy dạng nào làm bạn chậm hẳn hay làm vội. Tốt lắm!');
+      if (!slow.length && !rushy.length && S.kinds.some((k) => k.enough)) tips.push('Bạn làm đều tay ở mọi dạng câu. Tốt lắm!');
       return `${head}<ul class="tm-tips">${tips.map((t) => `<li>${icon.bulb(15)}<span>${t}</span></li>`).join('')}</ul>${foot}`;
     }
   };

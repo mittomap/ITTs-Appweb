@@ -122,7 +122,7 @@
     function intro() {
       return `<div class="exam" style="grid-template-columns:minmax(0,760px);justify-content:center"><div class="card pad stack mk-intro">${cam('happy', 88)}<span class="tag t-grn">${esc(LV)}</span><h2>${esc(T.title)}</h2><p class="muted">Dạng đề ${esc(LV)}: ${SX.map((x) => NAMES[x.k]).join(' → ')}. Chủ đề: ${esc(T.theme)}.</p>
         <div class="mk-rows">${SX.map((s, i) => { const m = A.skMeta(s.k); return `<div><span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](18)}</span><b>${i + 1}. ${m.name}</b><span>${s.mins} phút · ${s.qs.length ? s.qs.length + ' câu' : s.parts.length + ' phần'}</span></div>`; }).join('')}</div>
-        ${A.examHow ? A.examHow(T) : ''}<div class="eyebrow">Lưu ý khi thi</div><ul class="mk-ul"><li>Mỗi bài nghe được nghe ${plays} lần.</li>${SX.some((x) => x.parts.some((P) => P.type === 'fill')) ? '<li>Câu điền từ: viết không quá 3 từ và/hoặc một con số.</li>' : ''}${SX.some((x) => x.k === 'speaking') ? '<li>Phần Nói: đọc câu hỏi, bấm Bắt đầu rồi nói to theo đồng hồ; câu mẫu hiện sau khi nộp.</li>' : ''}<li>Nộp phần nào thì không quay lại phần đó. Hết giờ hệ thống tự nộp.</li><li>Đồng hồ chỉ chạy khi bạn bấm Bắt đầu thi. Thoát ra hoặc tải lại trang vẫn giữ nguyên bài, nhưng đồng hồ vẫn chạy.</li><li>Không chỉnh giờ máy hay can thiệp vào bài làm. Mọi can thiệp đều được ghi lại trong kết quả.</li></ul>
+        ${A.examHow ? A.examHow(T) : ''}<div class="eyebrow">Lưu ý khi thi</div><ul class="mk-ul"><li>Mỗi bài nghe được nghe ${plays} lần.</li>${SX.some((x) => x.parts.some((P) => P.type === 'fill')) ? '<li>Câu điền từ: viết không quá 3 từ và/hoặc một con số.</li>' : ''}${SX.some((x) => x.k === 'speaking') ? '<li>Phần Nói: đọc câu hỏi, bấm Bắt đầu rồi nói to theo đồng hồ; câu mẫu hiện sau khi nộp.</li>' : ''}<li>Khi đã nộp một phần, bạn không quay lại phần đó được. Hết giờ hệ thống tự nộp.</li><li>Đồng hồ chỉ chạy khi bạn bấm Bắt đầu thi. Nếu bạn thoát ra hoặc tải lại trang, bài làm vẫn được giữ nhưng đồng hồ vẫn chạy.</li><li>Bạn không chỉnh giờ máy hay can thiệp vào bài làm nhé, vì kết quả sẽ ghi lại những thay đổi đó.</li></ul>
         <div class="row clk-acts"><a class="btn b-o" href="#/thi-thu">Hủy</a><button class="btn b-r" data-act="start">Bắt đầu thi</button></div></div></div>`;
     }
     function result() {
@@ -191,7 +191,7 @@
         else if (d.play) {
           const g = d.play;
           if (playing === g) { A.tts.stop(); playing = null; }
-          else if ((D.played[g] || 0) < plays || isDone()) { A.tts.stop(); if (A.tts.play(audioText(g), () => { playing = null; draw(); }, A.tts.EXAM)) { playing = g; D.played[g] = (D.played[g] || 0) + 1; save(); } else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); }
+          else if ((D.played[g] || 0) < plays || isDone()) { A.tts.stop(); if (A.tts.play(audioText(g), () => { playing = null; draw(); }, A.tts.EXAM)) { playing = g; D.played[g] = (D.played[g] || 0) + 1; save(); } else A.toast('Trình duyệt này chưa hỗ trợ đọc to.'); }
         }
         else if (d.spk && !isDone()) {
           const [a, b, c] = d.spk.split(':').map(Number), it = SX[a].parts[b].raw[c], el = () => document.getElementById('spk-' + d.spk.replace(/:/g, '-'));

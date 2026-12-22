@@ -445,7 +445,7 @@
       return `<div class="qt-ar"><div class="say qt-say">“${esc(q.s)}”</div>
         <div class="rec"><button class="btn btn-sm b-o" ${at('arplay')}>${s.playing ? icon.stop(16) : icon.play(16)} ${s.playing ? 'Dừng' : 'Nghe mẫu'}</button>${A.tts.ok ? A.tts.speedBtn() : ''}
         <button class="btn btn-sm ${s.rec ? 'b-dark' : 'b-r'}" ${at('ar')} ${c ? 'disabled' : ''}>${icon.mic()} ${s.rec ? 'Dừng thu' : s.said != null || s.self ? 'Thu lại' : 'Thu âm'}</button>
-        <span class="qt-wave${s.rec ? ' on' : ''}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="hint">${s.rec ? 'Đang nghe, đọc to câu trên…' : sr ? 'Bấm Thu âm rồi đọc to câu trên. App nghe và chấm theo câu chuẩn.' : 'Trình duyệt này chưa nhận được giọng nói. Hãy đọc to rồi bấm “Tôi đã đọc xong”.'}</span></div>
+        <span class="qt-wave${s.rec ? ' on' : ''}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="hint">${s.rec ? 'Đang nghe, đọc to câu trên…' : sr ? 'Bạn bấm Thu âm rồi đọc to câu trên. App sẽ nghe và chấm theo câu chuẩn.' : 'Trình duyệt này chưa nhận được giọng nói. Bạn đọc to rồi bấm “Tôi đã đọc xong” nhé.'}</span></div>
         ${s.said != null ? `<div class="qt-said${c ? (s.score >= AR_PASS ? ' good' : ' bad') : ''}"><b>App nghe được:</b> ${esc(s.said || '(không nghe rõ)')} <span class="pill">${pct}% khớp</span></div>` : ''}
         ${(!sr || s.err) && !c && s.said == null ? `<button class="ck" ${at('arself')} aria-pressed="${!!s.self}">${s.self ? icon.check(16) : icon.circle(16)} Tôi đã đọc xong</button>` : ''}${s.err ? `<p class="muted" style="font-size:13px">${esc(s.err)}</p>` : ''}</div>`;
     }
@@ -456,7 +456,7 @@
   /* Dòng báo sai: dạng đã ghi đáp án ngay cạnh chỗ sai (EXT có partial) thì báo số câu đúng, khỏi lặp cả danh sách đáp án */
   function noText(q, s) {
     const { esc } = root.App, p = EXT[q.kind] && s && partial(q, s);
-    return p ? `<span>Bạn đúng <b>${p.right}/${p.total}</b> câu. ${esc((root.App.UI_TEXT || {}).qxFix || 'Đáp án đúng ghi ngay cạnh chỗ sai.')}</span>` : `<span>Đáp án đúng: <b>${esc((q.kind === 'dd' || q.kind === 'fill') && (q.blanks || []).length === 1 ? q.blanks[0][0] : answerText(q))}</b></span>`;
+    return p ? `<span>Bạn đúng <b>${p.right}/${p.total}</b> câu. ${esc((root.App.UI_TEXT || {}).qxFix || 'Đáp án đúng nằm ngay cạnh chỗ sai.')}</span>` : `<span>Đáp án đúng: <b>${esc((q.kind === 'dd' || q.kind === 'fill') && (q.blanks || []).length === 1 ? q.blanks[0][0] : answerText(q))}</b></span>`;
   }
   /* Vẽ lại xong thì trả con trỏ bàn phím về đúng nút (câu vừa dời đi theo vị trí mới, ô vừa dùng thì sang ô kế) */
   function refocus(box, d) {
@@ -473,7 +473,7 @@
   function passage(q, s, o) {
     const A = root.App, { esc, icon, rl } = A, c = !!o.checked, K = o.key || 'qt', all = (q.text || []).some((t) => String(t || '').trim()) ? q.text : [], plain = !!q.plain, paras = plain ? [] : all, sc = scriptOf(q); /* chỉ có đoạn nghe: không vẽ ô bài đọc trống; plain = bài giảng, vẽ bằng A.rich */
     if (c && o.cur != null) { /* giữ câu đang xem */ }
-    const pre = (q.audio ? `<div class="audio"><button class="play${s.playing ? ' on' : ''}" data-qa="pplay" data-qi="" aria-label="${s.playing ? 'Dừng' : 'Nghe'}">${s.playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}<div class="meta"><b>${esc(q.title && !paras.length ? q.title : 'Đoạn nghe')}</b>${A.tts.ok ? 'Bấm để nghe. Luyện tập được nghe lại nhiều lần.' : 'Trình duyệt chưa hỗ trợ đọc to, hãy bấm Xem lời thoại.'}</div>${sc ? `<button class="btn btn-sm b-o" data-qa="pscript" data-qi="">${s.script ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button>` : ''}${A.tts.seekHTML ? A.tts.seekHTML(q.audio) : ''}</div>${sc && s.script ? `<div class="transcript">${esc(sc)}</div>` : ''}` : '')
+    const pre = (q.audio ? `<div class="audio"><button class="play${s.playing ? ' on' : ''}" data-qa="pplay" data-qi="" aria-label="${s.playing ? 'Dừng' : 'Nghe'}">${s.playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}<div class="meta"><b>${esc(q.title && !paras.length ? q.title : 'Đoạn nghe')}</b>${A.tts.ok ? 'Bấm để nghe. Khi luyện tập, bạn nghe lại bao nhiêu lần cũng được.' : 'Trình duyệt này chưa hỗ trợ đọc to, bạn bấm Xem lời thoại nhé.'}</div>${sc ? `<button class="btn btn-sm b-o" data-qa="pscript" data-qi="">${s.script ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button>` : ''}${A.tts.seekHTML ? A.tts.seekHTML(q.audio) : ''}</div>${sc && s.script ? `<div class="transcript">${esc(sc)}</div>` : ''}` : '')
       + (plain && all.length ? `<div class="theory-box rich">${q.title && !o.noTitle ? `<h4>${esc(q.title)}</h4>` : ''}${A.rich(all)}</div>` : '')
       + (paras.length ? rl.passage({ key: K, title: q.title, paras, num: paras.length > 1 }) : '');
     const Q = q.qs || [], dn = Q.filter((x, i) => done(x, s.sub[i])).length;
@@ -495,7 +495,7 @@
   function click(q0, s0, d, redraw) {
     if (!d || !d.qa) return false;
     const A = root.App;
-    if (d.qa === 'pplay') { if (s0.playing) { A.tts.stop(); s0.playing = false; } else if (A.tts.play(q0.audio, () => { s0.playing = false; redraw && redraw(); })) s0.playing = true; else if (!isUrl(q0.audio)) { s0.script = true; A.toast('Trình duyệt chưa hỗ trợ đọc to, đã mở lời thoại.'); } return true; }
+    if (d.qa === 'pplay') { if (s0.playing) { A.tts.stop(); s0.playing = false; } else if (A.tts.play(q0.audio, () => { s0.playing = false; redraw && redraw(); })) s0.playing = true; else if (!isUrl(q0.audio)) { s0.script = true; A.toast('Trình duyệt này chưa hỗ trợ đọc to nên app đã mở lời thoại cho bạn.'); } return true; }
     if (d.qa === 'pscript') { s0.script = !s0.script; return true; }
     const [q, s] = subOf(q0, s0, d.qi); if (!q || !s) return false;
     if (X(q) && X(q).click && X(q).click(q, s, d, redraw)) return true;
@@ -514,16 +514,16 @@
       case 'item': s.cur = s.cur === +v ? null : +v; break;
       case 'unplace': delete s.place[+v]; s.cur = null; break;
       case 'grp': if (s.cur != null) { s.place[s.cur] = +v; s.cur = null; } else A.toast('Bấm chọn một thẻ trước, rồi bấm nhóm.'); break;
-      case 'arplay': if (s.playing) { A.tts.stop(); s.playing = false; } else if (A.tts.play(q.audio || q.s, () => { s.playing = false; redraw && redraw(); })) s.playing = true; else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); break;
+      case 'arplay': if (s.playing) { A.tts.stop(); s.playing = false; } else if (A.tts.play(q.audio || q.s, () => { s.playing = false; redraw && redraw(); })) s.playing = true; else A.toast('Trình duyệt này chưa hỗ trợ đọc to.'); break;
       case 'arself': s.self = !s.self; break;
       case 'ar': {
         if (s.rec) { stopRec(); s.rec = false; break; }
         const SR = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
-        if (!SR) { s.err = 'Trình duyệt này chưa nhận được giọng nói (nên dùng Chrome). Hãy đọc to rồi bấm “Tôi đã đọc xong”.'; break; }
+        if (!SR) { s.err = 'Trình duyệt này chưa nhận được giọng nói (nên dùng Chrome). Bạn đọc to rồi bấm “Tôi đã đọc xong” nhé.'; break; }
         A.tts.stop(); s.playing = false; stopRec(); s.err = '';
         const r = new SR(); REC = r; r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 3;
         r.onresult = (e) => { const alts = Array.from(e.results[0] || []).map((x) => x.transcript); let best = alts[0] || '', bs = -1; alts.forEach((t) => { const sc = sayScore(q.ref || q.s, t); if (sc > bs) { bs = sc; best = t; } }); s.said = best; s.score = Math.max(0, bs); };
-        r.onerror = (e) => { s.err = e.error === 'not-allowed' ? 'Chưa cho phép dùng micro. Bấm biểu tượng ổ khóa trên thanh địa chỉ để cho phép rồi thu lại.' : e.error === 'no-speech' ? 'Chưa nghe thấy gì, bấm Thu âm và đọc to hơn nhé.' : 'Không nhận được giọng nói, thử thu lại nhé.'; };
+        r.onerror = (e) => { s.err = e.error === 'not-allowed' ? 'App chưa được dùng micro. Bạn bấm biểu tượng ổ khóa trên thanh địa chỉ để cho phép rồi thu lại nhé.' : e.error === 'no-speech' ? 'Chưa nghe thấy gì, bấm Thu âm và đọc to hơn nhé.' : 'Không nhận được giọng nói, thử thu lại nhé.'; };
         r.onend = () => { s.rec = false; if (REC === r) REC = null; redraw && redraw(); };
         try { r.start(); s.rec = true; } catch (e) { s.err = 'Không mở được micro.'; }
         break;

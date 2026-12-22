@@ -64,11 +64,11 @@
     /* Đăng nhập: tên đăng nhập (demo, admin) hoặc số điện thoại của tài khoản đã tạo trên máy này */
     login(u, p, opt) {
       const id = String(u || '').trim().toLowerCase(), pw = String(p || '');
-      if (!id || !pw) return 'Nhập tài khoản và mật khẩu.';
+      if (!id || !pw) return 'Bạn nhập tài khoản và mật khẩu nhé.';
       if (BUILTIN[id]) { if (pw !== PASS) return 'Mật khẩu chưa đúng.'; if (opt && opt.adminOnly && id !== 'admin') return 'Trang quản trị cần tài khoản quản trị.'; go(id); return ''; }
       if (opt && opt.adminOnly) return 'Trang quản trị cần tài khoản quản trị.';
       const a = accounts().find((x) => x.phone && x.phone === digits(id));
-      if (!a) return 'Chưa có tài khoản này trên máy. Bấm Tạo tài khoản.';
+      if (!a) return 'Máy này chưa có tài khoản này. Bạn bấm Tạo tài khoản nhé.';
       if (a.pw !== hash(pw)) return 'Mật khẩu chưa đúng.';
       if (!who) moveGuest(a.id);
       go(a.id); return '';
@@ -76,10 +76,10 @@
     /* Soát ô nhập khi tạo tài khoản, '' là đúng (hộp đăng nhập gọi trước khi hỏi máy chủ mã kích hoạt) */
     signupErr(f) {
       const name = String(f.name || '').trim(), phone = digits(f.phone), pw = String(f.pass || '');
-      if (name.length < 2) return 'Nhập họ tên của bạn.';
-      if (!/^0\d{9}$/.test(phone)) return 'Số điện thoại cần 10 số, bắt đầu bằng 0.';
-      if (pw.length < 5) return 'Mật khẩu có ít nhất 5 ký tự.';
-      return accounts().some((x) => x.phone === phone) ? 'Số này đã có tài khoản. Bấm Đăng nhập.' : '';
+      if (name.length < 2) return 'Bạn nhập họ tên nhé.';
+      if (!/^0\d{9}$/.test(phone)) return 'Số điện thoại cần đủ 10 số và bắt đầu bằng 0.';
+      if (pw.length < 5) return 'Mật khẩu cần ít nhất 5 ký tự.';
+      return accounts().some((x) => x.phone === phone) ? 'Số này đã có tài khoản. Bạn bấm Đăng nhập nhé.' : '';
     },
     signup(f) {
       const bad = this.signupErr(f); if (bad) return bad;

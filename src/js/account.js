@@ -10,14 +10,14 @@
   /* Cách bán (anh chốt 15/12/2026, bảng "ITTs App - Bảng sản phẩm, giá và chính sách bán"): người mua trả lời 3 câu
      1. Thi gì (VSTEP / APTIS / TOEIC)?  2. Một khóa hay cả lộ trình?  3. Có thêm Mentor không?
      - Khóa lẻ 6 / 12 tháng: mua cho 1 khóa, mỗi khóa một hạn riêng tính từ ngày mua. Gia hạn (khóa lẻ hoặc cả Trọn bộ) dùng đúng 2 gói này.
-     - Trọn bộ (bundle): mở cả các khóa trong lộ trình của kỳ thi (A.PATHS), một hạn chung, tặng buổi Mentor định hướng (giftMentor) và module tự chọn (giftModule).
+     - Trọn bộ (bundle): mở cả các khóa trong lộ trình của kỳ thi (A.PATHS), dùng chung một thời hạn, tặng buổi Mentor định hướng (giftMentor) và module tự chọn (giftModule).
      - Trọn bộ + Mentor: như Trọn bộ, kèm mentorMonths tháng Mentor không giới hạn, bắt đầu tính khi học viên bấm Bắt đầu Mentor.
      Đã có khóa lẻ còn hạn mà mua Trọn bộ cùng kỳ thi = nâng cấp: trả giá Trọn bộ trừ số đã trả cho các khóa đó (A.bundleQuote).
      Tên, mô tả có thể dùng {kythi} (VSTEP / APTIS) và {n} (số khóa trong lộ trình). Sửa trong admin: Bán hàng › Bảng giá › thẻ Gói khóa học. */
   A.APP_PLANS = [
     { id: 'pkg01', name: 'Khóa lẻ 6 tháng', sub: '1 khóa · trả một lần, tương đương {moiThang} mỗi tháng học', price: 490000, priceBy: { TOEIC: 790000 }, months: 6 },
     { id: 'pkg02', name: 'Khóa lẻ 12 tháng', sub: '1 khóa · trả một lần, tương đương {moiThang} mỗi tháng học · tiết kiệm {tietKiem}', price: 790000, priceBy: { TOEIC: 1190000 }, months: 12 },
-    { id: 'full', name: 'Trọn bộ {kythi}', sub: 'Cả {n} khóa {kythi}, một hạn chung · tặng {tangMentor} buổi Mentor định hướng và {tangModule} module tự chọn', price: 1290000, priceBy: { TOEIC: 1990000 }, months: 12, bundle: true, giftMentor: 1, giftModule: 1, best: true },
+    { id: 'full', name: 'Trọn bộ {kythi}', sub: 'Cả {n} khóa {kythi}, dùng chung một thời hạn · tặng {tangMentor} buổi Mentor định hướng và {tangModule} module tự chọn', price: 1290000, priceBy: { TOEIC: 1990000 }, months: 12, bundle: true, giftMentor: 1, giftModule: 1, best: true },
     { id: 'fullm', name: 'Trọn bộ {kythi} + Mentor 3 tháng', sub: 'Trọn bộ {n} khóa kèm Mentor không giới hạn {thangMentor} tháng (hỏi bài, chữa bài ngắn khi gọi video), bắt đầu khi bạn cần', price: 1990000, priceBy: { TOEIC: 2690000 }, months: 12, bundle: true, mentorMonths: 3, giftMentor: 1, giftModule: 1 }
   ];
   /* Gói của bản cũ (trước 15/12): Combo Toàn diện pkg05, tên "App Tự học". Bản nháp / bản xuất bản cũ thì giữ giá Khóa lẻ, thay phần còn lại bằng bảng mới */
@@ -31,7 +31,7 @@
   A.bundleWord = () => (A.monthsOn() ? 'Lộ trình' : 'Trọn bộ'); /* tên gói cả kỳ thi: bán theo tháng gọi Lộ trình */
   A.monthsOn = () => !!(A.goalMonthsOn && A.goalMonthsOn(A.GOAL));
   A.monthPlan = (n, exam) => { if (!A.goalMonthPrice) return undefined; const q = A.goalMonthPrice(A.GOAL, n, exam), T = (A.GOAL || {}).mName || 'Lộ trình {kythi} {thang} tháng';
-    return { id: 'mo:' + q.months, mo: q.months, months: q.months, bundle: true, price: q.price, full: q.full, off: q.off, name: T.replace(/\{thang\}/g, q.months), sub: ((A.GOAL || {}).mSub || 'Cả lộ trình {kythi}, mọi chặng tới đầu ra, học trong {thang} tháng').replace(/\{thang\}/g, q.months), _ex: exam }; };
+    return { id: 'mo:' + q.months, mo: q.months, months: q.months, bundle: true, price: q.price, full: q.full, off: q.off, name: T.replace(/\{thang\}/g, q.months), sub: ((A.GOAL || {}).mSub || 'Học được mọi chặng của lộ trình {kythi} trong {thang} tháng').replace(/\{thang\}/g, q.months), _ex: exam }; };
   A.planOf = (id, exam) => /^mo:\d+$/.test(id) ? A.monthPlan(+id.slice(3), exam) : /^afi:/.test(id) ? (A.afiPlan ? A.afiPlan(id, exam) : undefined) /* mức tài trợ thành viên, src/js/afi.js */ : A.planFor((A.APP_PLANS || []).find((p) => p.id === id), exam);
   A.coursePlans = (exam) => (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths).map((p) => A.planFor(p, exam));
   A.bundlePlans = (exam) => (A.APP_PLANS || []).filter((p) => p.bundle).map((p) => A.planFor(p, exam));
@@ -40,7 +40,7 @@
   A.bundleInc = (exam, P, noTerm) => { /* noTerm: không in dòng hạn (Trang chủ khách đã có ô Hạn dùng riêng) */
     const T = A.UI_TEXT || {}, ids = A.pathOf(exam); if (!ids.length) return '';
     const nm = (id) => A.courseName(A.findCourse(id)).replace(new RegExp('^' + exam + '\\s+', 'i'), '');
-    const term = String(T.bundleTerm == null ? '{thang} tháng, một hạn chung' : T.bundleTerm).replace('{thang}', (P && P.months) || 12);
+    const term = String(T.bundleTerm == null ? '{thang} tháng, dùng chung một thời hạn' : T.bundleTerm).replace('{thang}', (P && P.months) || 12);
     return `<div class="co-inc"><span class="co-inc-l">${A.esc(T.bundleInc || 'Gồm các khóa:')}</span>${ids.map((id) => `<span class="co-inc-c">${A.esc(nm(id))}</span>`).join('')}${term && !noTerm ? `<small>${A.esc(term)}</small>` : ''}</div>`;
   };
   A.planText = (t, exam) => String(t || '').replace(/\{kythi\}/g, exam || '').replace(/\{n\}/g, A.pathOf(exam).length);
@@ -74,13 +74,13 @@
      off: giảm thêm (đồng) nếu nâng cấp trong thời hạn ưu đãi; hours: số giờ ưu đãi tính từ lần đầu thấy thẻ, until: ngày kết thúc chung.
      Không giảm thêm (off 0) thì không có đồng hồ, thẻ luôn hiện. {khoa} = các khóa đã có, {tronbo} = tên Trọn bộ, {n} = số khóa, {thang} = số tháng,
      {gia} = giá phải trả. Sửa trong admin: Bán hàng › Gợi ý & nâng lên Trọn bộ. */
-  A.UPSELL = { on: true, off: 0, hours: 0, until: '', label: 'Ưu đãi riêng cho bạn', text: 'Bạn đã có {khoa}. Lên {tronbo} là đủ cả {n} khóa, chung một hạn {thang} tháng, tiền đã trả được trừ vào giá.', textEarly: 'Bạn đã có {khoa}. Đang giờ Early bird, lên {tronbo} cùng giá người mới: {gia} cho cả {n} khóa, chung một hạn {thang} tháng.', btn: 'Nâng lên Trọn bộ',
+  A.UPSELL = { on: true, off: 0, hours: 0, until: '', label: 'Ưu đãi riêng cho bạn', text: 'Bạn đã có {khoa}. Nếu lên {tronbo}, bạn học được cả {n} khóa trong {thang} tháng và số tiền đã trả được trừ vào giá.', textEarly: 'Bạn đã có {khoa}. Trong giờ Early bird, bạn lên {tronbo} với giá {gia} như người mới và học được cả {n} khóa trong {thang} tháng.', btn: 'Nâng lên Trọn bộ',
     recoOn: true, reco: '', recoMax: 3, recoLabel: 'Gợi ý cho bạn', recoWhy: 'Bước tiếp theo trong lộ trình {kythi} của bạn', recoWhyPick: 'Trung tâm gợi ý cho bạn' };
   /* Early bird: trong một khung giờ chung cho mọi người (start + hours), mua mới Khóa lẻ có giá price, mua mới Trọn bộ có giá priceFull
      (đồng; 0 = miễn phí; để trống = giữ giá thường. Mặc định để trống: bật Early bird mà quên điền giá thì không thành tặng miễn phí; cả hai ô trống = không có ưu đãi, dải không hiện). Không áp cho gói có Mentor, gia hạn, nâng cấp.
      Trước giờ bắt đầu và sau khi hết giờ thì không hiện, không giảm. Website giới thiệu đọc đúng cấu hình này.
      start: năm-tháng-ngày giờ:phút theo giờ Việt Nam (vd. 2026-12-15 20:00). {gia} = giá Khóa lẻ, {giatb} = giá Trọn bộ, {gio} = số giờ. Sửa trong admin: Bán hàng › Early bird. */
-  A.EARLY = { on: false, start: '', hours: 48, price: '', priceFull: '', label: 'Early bird', title: 'Giá ưu đãi trong {gio} giờ', text: 'Khóa lẻ còn {gia}, Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.', moPct: '', textMo: 'Gói tháng giảm thêm {pt}%. Hết giờ là giá về như cũ.', btnMo: 'Chọn lộ trình', btn: 'Chọn khóa ngay' };
+  A.EARLY = { on: false, start: '', hours: 48, price: '', priceFull: '', label: 'Early bird', title: 'Giá ưu đãi trong {gio} giờ', text: 'Khóa lẻ còn {gia} và cả lộ trình còn {giatb}. Sau thời gian này, giá trở lại như bình thường.', moPct: '', textMo: 'Các gói tháng được giảm thêm {pt}%. Sau thời gian này, giá trở lại như bình thường.', btnMo: 'Chọn lộ trình', btn: 'Chọn khóa ngay' };
   A.earlyStart = (s) => { const m = String(s || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?$/); return m ? Date.parse(`${m[1]}-${m[2]}-${m[3]}T${String(m[4] || 0).padStart(2, '0')}:${m[5] || '00'}:00+07:00`) : NaN; };
   /* Đọc ô giá Early bird: trống (kể cả chỉ có dấu cách) = null = giữ giá thường; chữ có dấu chấm, phẩy, "đ" (1.990.000đ) lấy phần số */
   A.ebNum = (x) => { if (x == null) return null; if (typeof x === 'number') return isNaN(x) ? null : Math.max(0, Math.round(x)); const d = String(x).replace(/[^\d]/g, ''); return d === '' ? null : +d; };
@@ -102,7 +102,7 @@
     const gia = price != null ? (price ? A.money(price) : '0đ') : '', giatb = pf != null ? (pf ? A.money(pf) : '0đ') : '';
     /* Ô giá nào để trống (giữ giá thường) thì bỏ vế câu nói về giá đó, không ghi "Khóa lẻ còn <giá thường>" như thể đang giảm */
     const fill = (x) => (MO ? A.ebDrop(A.ebDrop(String(x || ''), '{gia}'), '{giatb}') : A.ebDrop(A.ebDrop(String(x || ''), price == null && '{gia}'), pf == null && '{giatb}').replace(/\{gia\}/g, gia).replace(/\{giatb\}/g, giatb).replace(/\{gio\}/g, h)).replace(/\{pt\}/g, mp).replace(/\{gio\}/g, h);
-    return { start: t0, end, price: MO ? null : price, priceFull: MO ? null : pf, moPct: MO ? mp : 0, label: fill(E.label) || 'Early bird', title: fill(E.title), text: fill(MO ? E.textMo || 'Gói tháng giảm thêm {pt}%. Hết giờ là giá về như cũ.' : E.text), btn: fill(E.btn) || 'Chọn khóa', other: MO ? '' : (() => { const X = A.examList().filter((e) => (A.APP_PLANS || []).some((p) => A.planFor(p, e) !== p)); return X.length ? String((A.UI_TEXT || {}).earlyOther || 'Khóa {kythi} được giảm cùng số tiền này.').replace(/\{kythi\}/g, X.join(', ')) : ''; })() };
+    return { start: t0, end, price: MO ? null : price, priceFull: MO ? null : pf, moPct: MO ? mp : 0, label: fill(E.label) || 'Early bird', title: fill(E.title), text: fill(MO ? E.textMo || 'Các gói tháng được giảm thêm {pt}%. Sau thời gian này, giá trở lại như bình thường.' : E.text), btn: fill(E.btn) || 'Chọn khóa', other: MO ? '' : (() => { const X = A.examList().filter((e) => (A.APP_PLANS || []).some((p) => A.planFor(p, e) !== p)); return X.length ? String((A.UI_TEXT || {}).earlyOther || 'Khóa {kythi} được giảm cùng số tiền này.').replace(/\{kythi\}/g, X.join(', ')) : ''; })() };
   };
   /* Giá Early bird của một gói khi mua mới (null = không áp). owned: đã có khóa này (Khóa lẻ) hoặc đã có khóa cùng kỳ thi (Trọn bộ) */
   /* Trọn bộ trong Early bird: mọi người (mua mới, nâng cấp từ khóa lẻ, có khóa đã hết hạn) cùng giá Early bird của Trọn bộ.
@@ -195,9 +195,9 @@
     const start = Math.max(+at, ...D); return { start, wait: start > now, known: true };
   };
   /* Chữ hạn dùng: đang chờ mở bài thì nói rõ, còn lại là ngày hết hạn */
-  A.endTx = (x) => { const T = A.UI_TEXT || {}; return !x.wait ? A.fmtDate(x.end) : x.known ? String(T.termFrom || 'tính từ {ngay}').replace('{ngay}', A.fmtDate(x.start)) : T.termWait || 'chưa tính, chờ khóa mở đủ bài'; };
+  A.endTx = (x) => { const T = A.UI_TEXT || {}; return !x.wait ? A.fmtDate(x.end) : x.known ? String(T.termFrom || 'tính từ {ngay}').replace('{ngay}', A.fmtDate(x.start)) : T.termWait || 'chưa tính vì khóa chưa mở đủ bài'; };
   A.leftTx = (x) => String((A.UI_TEXT || {}).termFull || 'Còn nguyên {n} ngày').replace('{n}', x.left);
-  A.termNote = (exam) => { const T = A.UI_TEXT || {}; return A.termByOpen(exam) ? T.termNoteOpen || 'hạn tính từ ngày khóa mở đủ bài' : T.termNote || 'hạn tính từ ngày mua'; };
+  A.termNote = (exam) => { const T = A.UI_TEXT || {}; return A.termByOpen(exam) ? T.termNoteOpen || 'thời hạn tính từ ngày khóa mở đủ bài' : T.termNote || 'thời hạn tính từ ngày mua'; };
   /* Mỗi khóa có hạn riêng, tính từ ngày mua (6 hoặc 12 tháng), gia hạn theo từng khóa.
      Module dùng được khi còn ít nhất 1 khóa còn hạn. Dữ liệu mẫu: B1 sắp hết hạn, B2 còn dài. */
   const CID = { 'Khóa VSTEP B1': 'vstep-b1', 'Khóa VSTEP B2': 'vstep-b2' };
@@ -224,7 +224,7 @@
     /* end / left: ngày khóa còn hạn lâu nhất, cũng là hạn dùng module */
     return { items, active, end: last ? last.end : now, endWait: !!(last && last.wait), left: last ? last.left : 0, soon: items.filter((x) => !x.wait && x.left > 0 && x.left <= 30), expired: items.filter((x) => x.left <= 0) };
   };
-  /* Đơn vị thời hạn: mỗi khóa lẻ là một đơn vị; các khóa của một Trọn bộ (item.bundle = kỳ thi) gộp thành một đơn vị, một hạn chung */
+  /* Đơn vị thời hạn: mỗi khóa lẻ là một đơn vị; các khóa của một Trọn bộ (item.bundle = kỳ thi) gộp thành một đơn vị, dùng chung một thời hạn */
   A.units = () => {
     const out = [], by = {};
     A.account().items.forEach((x) => {
@@ -242,7 +242,7 @@
   /* Mentor theo buổi (anh chốt 10/12: 120.000đ/buổi, combo 5 buổi giảm 10%); chấm 10 bài 1-1 / Mock test = PKG-06 */
   A.MENTOR_PRICE = 120000;
   A.MENTOR = [
-    { id: 'mt1', name: 'Buổi lẻ', qty: true, months: 0, sub: '{gia}/buổi · mỗi buổi là một ngày gọi video với Mentor ngay trong app (trong ngày vào phòng mấy lượt cũng được) · dùng trong {hanMentor} tháng' },
+    { id: 'mt1', name: 'Buổi lẻ', qty: true, months: 0, sub: '{gia}/buổi · mỗi buổi là một ngày gọi video với Mentor ngay trong app (trong ngày đó bạn vào phòng bao nhiêu lượt cũng được) · dùng trong {hanMentor} tháng' },
     { id: 'mt5', name: 'Combo 5 buổi', price: 540000, months: 0, sub: 'Giảm {giam} · gốc {goc} · {soBuoi} ngày gọi video với Mentor · dùng trong {hanMentor} tháng', best: true },
     { id: 'combo', name: 'Chấm Mock test 1-1 (10 bài)', price: 2000000, months: 0, sub: 'Mentor chấm và chữa full đề Viết, Nói 1-1 với bạn' }
   ];
@@ -289,26 +289,26 @@
     };
     /* quiet: học viên đã đồng ý ở hộp khác (vd. trước khi xếp hàng Zoom) thì bắt đầu luôn, không hỏi lại */
     if (quiet) return Promise.resolve(go());
-    return A.dialog({ cls: 'dlg-sm', art: A.cam ? A.cam('hi', 72) : '', title: 'Bắt đầu Mentor ' + M.pend + ' tháng?', html: `<p class="muted">${M.unl && M.uLeft > 0 ? 'Bạn đang có Mentor đến ' + A.fmtDate(M.uEnd) + ', phần mới nối tiếp sau đó' : 'Tính từ hôm nay'}, dùng đến <b>${end}</b>. Trong thời gian này bạn hỏi bài, chữa bài với Mentor không giới hạn.</p>`, ok: 'Bắt đầu Mentor', cancel: 'Để sau' }).then((ok) => (ok ? go() : false));
+    return A.dialog({ cls: 'dlg-sm', art: A.cam ? A.cam('hi', 72) : '', title: 'Bắt đầu Mentor ' + M.pend + ' tháng?', html: `<p class="muted">${M.unl && M.uLeft > 0 ? 'Gói Mentor hiện tại dùng đến ' + A.fmtDate(M.uEnd) + ', gói mới sẽ nối tiếp sau ngày đó' : 'Tính từ hôm nay'}, dùng đến <b>${end}</b>. Trong thời gian này bạn hỏi bài, chữa bài với Mentor không giới hạn.</p>`, ok: 'Bắt đầu Mentor', cancel: 'Để sau' }).then((ok) => (ok ? go() : false));
   };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-mentorstart]'); if (b) { e.preventDefault(); e.stopPropagation(); A.startMentor(); } }, true);
   /* Module quà tặng của Trọn bộ chưa chọn */
   A.giftMods = () => Math.max(0, +store.get().giftMods || 0);
 
-  /* Quy tắc hạn dùng module, hiện ở cửa hàng và trong module */
-  A.modRuleBox = () => `<div class="mod-rule"><b>Quy tắc hạn dùng module</b><ul><li>Mua một lần, module là của bạn vĩnh viễn.</li><li>Dùng được khi bạn còn <b>ít nhất 1 khóa học còn hạn</b>${A.appActive() ? A.account().endWait ? '' : ` (hiện mở đến <b>${A.fmtDate(A.account().end)}</b>)` : ', nên bạn mua module cùng lúc với khóa học'}.</li><li>Tất cả khóa hết hạn thì module tạm khóa. Gia hạn bất kỳ khóa nào là mở lại, không cần mua lại.</li></ul></div>`;
+  /* Bạn dùng module được trong bao lâu?, hiện ở cửa hàng và trong module */
+  A.modRuleBox = () => `<div class="mod-rule"><b>Bạn dùng module được trong bao lâu?</b><ul><li>Bạn mua một lần và giữ module vĩnh viễn.</li><li>Dùng được khi bạn còn <b>ít nhất 1 khóa học còn hạn</b>${A.appActive() ? A.account().endWait ? '' : ` (hiện mở đến <b>${A.fmtDate(A.account().end)}</b>)` : ', nên bạn mua module cùng lúc với khóa học'}.</li><li>Khi tất cả khóa đã hết hạn, module sẽ tạm khóa. Bạn gia hạn một khóa bất kỳ là dùng lại được, không cần mua lại module.</li></ul></div>`;
   /* Nhắc sắp hết hạn / đã hết hạn */
   A.expiryNote = () => {
     const a = A.account(), mods = Object.keys(store.get().modules || {}).filter((k) => store.get().modules[k]).length;
-    if (!a.items.length) return `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${icon.book(20)}</span><p>Bạn chưa mua khóa học nào. Mua một khóa để mở bài học, mỗi khóa ghi rõ thời hạn tính từ ngày nào.</p><a class="btn btn-sm b-r" href="#/khoa-hoc">Xem khóa học</a></div>`;
-    if (!a.active.length) return `<div class="exp-note bad"><span class="exp-ic" aria-hidden="true">${icon.lock(20)}</span><p>Tất cả khóa học của bạn đã hết hạn.${mods ? ' Các module đã mua đang tạm khóa, gia hạn bất kỳ khóa nào là mở lại, không cần mua lại.' : ''}</p><button class="btn btn-sm b-r" data-renew="${a.items[a.items.length - 1].cid}">Gia hạn</button></div>`;
-    return A.units().filter((u) => !u.wait && u.left > 0 && u.left <= 30).map((c) => `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${c.bundle ? '' : 'Khóa '}<b>${esc(c.short)}</b> còn <b>${c.left} ngày</b> (hết hạn ${A.fmtDate(c.end)}). Gia hạn sớm để học liền mạch.${mods && !a.active.some((x) => !c.cids.includes(x.cid)) ? ' Đây là khóa còn hạn cuối cùng, hết hạn thì module cũng tạm khóa.' : ''}</p><button class="btn btn-sm b-r" data-renew="${c.cid}">Gia hạn</button></div>`).join('');
+    if (!a.items.length) return `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${icon.book(20)}</span><p>Bạn chưa mua khóa học nào. Sau khi mua, bài học sẽ mở và bạn xem được thời hạn của từng khóa ở đây.</p><a class="btn btn-sm b-r" href="#/khoa-hoc">Xem khóa học</a></div>`;
+    if (!a.active.length) return `<div class="exp-note bad"><span class="exp-ic" aria-hidden="true">${icon.lock(20)}</span><p>Tất cả khóa học của bạn đã hết hạn.${mods ? ' Các module đã mua đang tạm khóa. Bạn gia hạn một khóa bất kỳ là dùng lại được, không cần mua lại module.' : ''}</p><button class="btn btn-sm b-r" data-renew="${a.items[a.items.length - 1].cid}">Gia hạn</button></div>`;
+    return A.units().filter((u) => !u.wait && u.left > 0 && u.left <= 30).map((c) => `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${c.bundle ? '' : 'Khóa '}<b>${esc(c.short)}</b> còn <b>${c.left} ngày</b> (hết hạn ${A.fmtDate(c.end)}). Bạn gia hạn trước ngày này thì việc học không bị gián đoạn.${mods && !a.active.some((x) => !c.cids.includes(x.cid)) ? ' Đây là khóa cuối cùng còn hạn, nên khi khóa hết hạn thì module cũng tạm khóa.' : ''}</p><button class="btn btn-sm b-r" data-renew="${c.cid}">Gia hạn</button></div>`).join('');
   };
   /* Khung trong trang module: dùng thử (chưa mua) hoặc tạm khóa (đã mua nhưng App hết hạn) */
   A.modBanner = (id, trialHTML) => {
-    if (!A.modOwned(id)) return A.modCanBuy() ? trialHTML : trialHTML.replace(/<\/span><button/, ' ' + UT('modTrialWith', 'Module dùng kèm khóa học còn hạn, bạn mua cùng khóa trong một đơn.') + '</span><button').replace(/Mua module<\/button>/, UT('modBuyWith', 'Mua kèm khóa') + '</button>');
+    if (!A.modOwned(id)) return A.modCanBuy() ? trialHTML : trialHTML.replace(/<\/span><button/, ' ' + UT('modTrialWith', 'Module chỉ dùng được khi bạn có khóa học còn hạn, nên bạn mua cả hai trong cùng một đơn nhé.') + '</span><button').replace(/Mua module<\/button>/, UT('modBuyWith', 'Mua kèm khóa') + '</button>');
     if (A.appActive()) return '';
-    return `<div class="mod-trial exp">${icon.lock(16)}<span>Bạn đã sở hữu module này nhưng tất cả khóa học đã hết hạn (khóa cuối hết hạn ngày <b>${A.fmtDate(A.account().end)}</b>), nên phần ngoài bài thử đang tạm khóa. Gia hạn bất kỳ khóa nào để mở lại, không cần mua lại.</span><button class="btn btn-sm b-r" data-renew>Gia hạn khóa học</button></div>`;
+    return `<div class="mod-trial exp">${icon.lock(16)}<span>Module này vẫn là của bạn, nhưng tất cả khóa học đã hết hạn (khóa cuối hết hạn ngày <b>${A.fmtDate(A.account().end)}</b>), nên hiện bạn chỉ mở được bài dùng thử. Bạn gia hạn một khóa bất kỳ là dùng lại được, không cần mua lại module.</span><button class="btn btn-sm b-r" data-renew>Gia hạn khóa học</button></div>`;
   };
 
   /* Nút Hỏi Mentor trên ô Mentor đã bỏ (22/12/2026, người duyệt): Trang chủ có dòng Mentor (pages.js A.homeMentor) báo đang trực hay giờ mở lại */
@@ -319,11 +319,11 @@
     return [
       ...A.units().map((c) => ({ ic: icon.book(20), name: c.title, val: c.wait ? A.leftTx(c) : c.left > 0 ? 'Còn ' + c.left + ' ngày' : 'Đã hết hạn', sub: (c.bundle ? c.cids.length + ' khóa · ' : '') + (c.wait ? 'Hạn ' + A.endTx(c) : (c.left > 0 ? 'Hết hạn ' : 'Hết hạn từ ') + A.fmtDate(c.end)), pct: c.pct, tab: 'app', warn: !c.wait && c.left <= 30 })),
       M.unl ? { ic: icon.chat(20), name: 'Mentor không giới hạn', val: M.uLeft > 0 ? 'Còn ' + M.uLeft + ' ngày' : 'Đã hết hạn', sub: 'Hết hạn ' + A.fmtDate(M.uEnd) + (M.pend ? ' · còn ' + M.pend + ' tháng chưa dùng' : ''), pct: M.uPct, tab: 'mentor', warn: M.uLeft <= 7 && !M.pend, act: M.pend ? `<button class="btn btn-sm b-r lim-act" data-mentorstart>Bắt đầu Mentor</button>` : '' }
-        : M.pend ? { ic: icon.chat(20), name: 'Mentor không giới hạn', val: M.pend + ' tháng · chưa bắt đầu', sub: 'Bấm khi bạn cần Mentor kèm', act: `<button class="btn btn-sm b-r lim-act" data-mentorstart>Bắt đầu Mentor</button>`, tab: 'mentor' } : null,
+        : M.pend ? { ic: icon.chat(20), name: 'Mentor không giới hạn', val: M.pend + ' tháng · chưa bắt đầu', sub: 'Bạn bấm khi muốn bắt đầu học với Mentor', act: `<button class="btn btn-sm b-r lim-act" data-mentorstart>Bắt đầu Mentor</button>`, tab: 'mentor' } : null,
       /* Chưa từng mua buổi Mentor: ghi Chưa mua, chữ nhạt như ô Module (audit 17/12: trước hiện "Còn 0 buổi · 0/0" màu cam); đang có Mentor không giới hạn thì ẩn ô này */
       !M.total && !M.left ? ((M.unl && M.uLeft > 0) || M.pend ? null : { ic: icon.mentor(20), kind: 'mtb', name: UT('limMtName', 'Mentor theo buổi'), val: UT('limMtNone', 'Chưa mua'), sub: UT('limMtNoneSub', 'Gọi video với Mentor, mua theo buổi'), tab: 'mentor', muted: true }) :
       { ic: icon.mentor(20), kind: 'mtb', name: UT('limMtName', 'Mentor theo buổi'), val: 'Còn ' + M.left + ' buổi', sub: UT('limMtUsed', 'Đã dùng {n}/{tong} buổi').replace('{n}', M.used).replace('{tong}', M.total) + (M.bonus ? ' · có ' + M.bonus + ' buổi cộng bù' : '') + (M.left && M.nextExp ? ' · dùng trước ' + A.fmtDate(M.nextExp) : '') + (M.expired ? ' · ' + M.expired + ' buổi đã quá hạn' : ''), pct: Math.round(M.left / Math.max(M.total, 1) * 100), tab: 'mentor', warn: M.left <= 1 && !(M.unl && M.uLeft > 0) },
-      { ic: icon.grid(20), name: 'Module', val: mods.length ? 'Đã sở hữu ' + mods.length : A.giftMods() ? 'Có ' + A.giftMods() + ' module quà tặng' : 'Chưa mua', sub: A.giftMods() ? 'Chọn module bạn thích, giá 0đ' : mods.length ? (a.left > 0 ? 'Mở khi còn ít nhất 1 khóa còn hạn' : 'Tạm khóa · gia hạn 1 khóa để mở') : 'Dùng thử miễn phí vài bài', tab: 'module', muted: !mods.length && !A.giftMods(), warn: mods.length && a.left <= 0, act: A.giftMods() && a.left > 0 ? `<button class="btn btn-sm b-r lim-act" data-shop="module">Chọn module</button>` : '' }
+      { ic: icon.grid(20), name: 'Module', val: mods.length ? 'Đã sở hữu ' + mods.length : A.giftMods() ? 'Có ' + A.giftMods() + ' module quà tặng' : 'Chưa mua', sub: A.giftMods() ? 'Chọn module bạn thích, giá 0đ' : mods.length ? (a.left > 0 ? 'Dùng được khi có 1 khóa còn hạn' : 'Tạm khóa · gia hạn 1 khóa để mở') : 'Dùng thử miễn phí vài bài', tab: 'module', muted: !mods.length && !A.giftMods(), warn: mods.length && a.left <= 0, act: A.giftMods() && a.left > 0 ? `<button class="btn btn-sm b-r lim-act" data-shop="module">Chọn module</button>` : '' }
     ].filter(Boolean);
   };
   const limitRow = (x) => `<div class="lim${x.warn ? ' warn' : ''}${x.muted ? ' mute' : ''}"><span class="lim-ic" aria-hidden="true">${x.ic}</span><div class="lim-tx"><small>${x.name}</small><b>${x.val}</b><span>${x.sub}</span>${x.pct != null ? `<i class="lim-bar"><i style="width:${x.pct}%"></i></i>` : ''}${x.act || ''}</div></div>`;
@@ -346,15 +346,15 @@
     const a = A.account(), M = A.mentor(), mods = store.get().modules || {};
     const own = A.units().map((x) => [x.bundle ? x.title : x.name, 'Mua ' + A.fmtDate(x.at) + ' · ' + x.months + (x.ext ? '+' + x.ext : '') + ' tháng' + (x.bundle ? ' · ' + x.sub : ''), x.wait ? 'Hạn ' + A.endTx(x) : (x.left > 0 ? 'Hết hạn ' : 'Đã hết hạn ') + A.fmtDate(x.end), icon.book(20), x.cid])
       .concat(M.unl ? [[M.unl.name, 'Bắt đầu ' + A.fmtDate(M.unl.at), 'Dùng đến ' + A.fmtDate(M.uEnd), icon.chat(20)]] : [])
-      .concat(M.pend ? [['Mentor không giới hạn ' + M.pend + ' tháng', 'Mua kèm Trọn bộ · chưa bắt đầu', 'Bấm Bắt đầu Mentor khi cần', icon.chat(20)]] : [])
+      .concat(M.pend ? [['Mentor không giới hạn ' + M.pend + ' tháng', 'Mua kèm Trọn bộ · chưa bắt đầu', 'Bạn bấm Bắt đầu Mentor khi cần', icon.chat(20)]] : [])
       .concat(M.buys.map((x) => [x.name, 'Mua ' + A.fmtDate(x.at), 'Còn ' + M.left + '/' + M.total + ' buổi', icon.mentor(20)]))
-      .concat(Object.keys(mods).filter((k) => mods[k] && A.MODULES[k]).map((k) => ['Module ' + A.MODULES[k].name, 'Mua ' + A.fmtDate(mods[k]), a.left > 0 ? 'Đã sở hữu · mở khi còn ≥1 khóa còn hạn' : 'Tạm khóa · gia hạn 1 khóa để mở', icon.grid(20)]));
+      .concat(Object.keys(mods).filter((k) => mods[k] && A.MODULES[k]).map((k) => ['Module ' + A.MODULES[k].name, 'Mua ' + A.fmtDate(mods[k]), a.left > 0 ? 'Đã sở hữu · dùng được khi có 1 khóa còn hạn' : 'Tạm khóa · gia hạn 1 khóa để mở', icon.grid(20)]));
     return `<section class="card pad stack" id="account"><div class="row"><h2 style="font-size:18px">Tài khoản của tôi</h2><button class="btn btn-sm b-r" data-renew>${plusSvg(16)} Mua thêm</button></div>
-      ${A.expiryNote()}${limsGrid()}${Object.keys(mods).length ? `<p class="acc-rule">Mỗi khóa lẻ có hạn riêng, tính từ ngày mua khóa đó${UT('termRuleOpen', ' (khóa đang mở dần thì tính từ ngày mở đủ bài)')}; Trọn bộ có một hạn chung cho cả bộ. Module đã mua là của bạn vĩnh viễn, dùng được khi còn ít nhất 1 khóa còn hạn.</p>` : ''}
+      ${A.expiryNote()}${limsGrid()}${Object.keys(mods).length ? `<p class="acc-rule">Mỗi khóa lẻ có thời hạn riêng, tính từ ngày mua khóa đó${UT('termRuleOpen', ' (nếu khóa đang mở dần thì tính từ ngày mở đủ bài)')}; các khóa trong Trọn bộ dùng chung một thời hạn. Module đã mua là của bạn vĩnh viễn và dùng được khi bạn còn ít nhất 1 khóa còn hạn.</p>` : ''}
       <div class="acc-own">${own.map((x) => `<div class="acc-item"><span class="acc-ic" aria-hidden="true">${x[3]}</span><div><b>${esc(x[0])}</b><small>${x[1]}</small></div><span class="acc-end">${x[2]}${x[4] ? `<button class="btn btn-sm b-o acc-renew" data-renew="${x[4]}">Gia hạn</button>` : ''}</span></div>`).join('')}</div></section>`;
   };
 
-  /* Yêu cầu tư vấn (lựa chọn "Được tư vấn trước" trong hộp Mua thêm). Bản demo lưu trên trình duyệt (localStorage 'itts-consults'),
+  /* Yêu cầu tư vấn (lựa chọn "Hỏi tư vấn trước" trong hộp Mua thêm). Bản demo lưu trên trình duyệt (localStorage 'itts-consults'),
      trang quản trị đọc ở mục Yêu cầu tư vấn. Khi có máy chủ: gửi lên API thay cho localStorage. */
   const CK = 'itts-consults';
   A.consults = () => { try { const v = JSON.parse(localStorage.getItem(CK) || '[]'); return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []; } catch (e) { return []; } };
@@ -373,7 +373,7 @@
     A.copyText(msg);
     try { window.open('https://zalo.me/' + num, '_blank', 'noopener'); } catch (e) { /* bỏ qua */ }
     const L = A.consults(); L.push({ id: 'tv' + Date.now().toString(36), at: Date.now(), name: pf.fullName || pf.name || '', phone: pf.phone || '', note: msg, topic: topic || '', tab: tab || '', via: 'zalo', status: 'new' }); A.saveConsults(L);
-    A.toast(CS.zaloToast || 'Đã chép bản tóm tắt. Dán vào khung chat Zalo rồi gửi nhé.');
+    A.toast(CS.zaloToast || 'App đã chép sẵn các lựa chọn của bạn. Bạn dán vào khung chat Zalo rồi gửi nhé.');
     return msg;
   };
 
@@ -400,7 +400,7 @@
       /* Bán theo tháng: các mốc tháng (A.GOAL.mMarks), số tháng khác chọn ở trang chọn lộ trình */
       if (A.monthsOn() && ex) return Array.from({ length: A.goalMonthMax ? A.goalMonthMax(A.GOAL) : 12 }, (x, i) => i + 1).map((m) => { const P = A.monthPlan(m, ex); return { id: P.id, name: (u.left > 0 ? 'Gia hạn ' : 'Học ') + m + ' tháng', sub: 'Cả lộ trình ' + ex + (P.off ? ' · tiết kiệm ' + P.off + '%' : ''), price: P.price, best: m === +((A.GOAL || {}).mBest || 0) }; });
       return A.coursePlans(ex).map((p) => ({ id: p.id, name: 'Gia hạn ' + p.months + ' tháng', sub: u.bundle ? 'Cộng cho cả ' + u.title : 'Cộng cho khóa ' + u.short, price: p.price, best: p.best }))
-        .concat(u.bundle || !ex ? [] : A.bundlePlans(ex).map((p) => { const Q = A.bundleQuote(p, ex); return Q.has ? null : { id: p.id, name: 'Nâng lên ' + A.planName(p, ex), sub: `Cả ${Q.path.length} khóa, một hạn chung` + (p.mentorMonths ? ', kèm Mentor ' + p.mentorMonths + ' tháng' : '') + (Q.early ? ' · ' + A.early().label + ', giá như người mới' : Q.credit ? ' · đã trừ ' + A.money(Q.credit) + ' bạn đã trả' : ''), price: Q.price, was: Q.early || Q.credit || Q.extra ? p.price : 0, best: p.best }; }).filter(Boolean)); };
+        .concat(u.bundle || !ex ? [] : A.bundlePlans(ex).map((p) => { const Q = A.bundleQuote(p, ex); return Q.has ? null : { id: p.id, name: 'Nâng lên ' + A.planName(p, ex), sub: `Cả ${Q.path.length} khóa, dùng chung một thời hạn` + (p.mentorMonths ? ', kèm Mentor ' + p.mentorMonths + ' tháng' : '') + (Q.early ? ' · ' + A.early().label + ', giá như người mới' : Q.credit ? ' · đã trừ ' + A.money(Q.credit) + ' bạn đã trả' : ''), price: Q.price, was: Q.early || Q.credit || Q.extra ? p.price : 0, best: p.best }; }).filter(Boolean)); };
     const modSel = new Set(cur === 'module' && sel ? [sel] : []);
     if (sel && cur !== 'module') { if (cur === 'mentor' && A.MENTOR_MONTHLY.some((m) => m.id === sel)) { mmode = 'month'; pickOf.month = sel; } else pickOf[cur] = sel; }
     const opt = (o, on, type) => (on = on && !consult, `<label class="sh-opt${on ? ' on' : ''}${o.owned ? ' owned' : ''}${o.hero ? ' hero' : ''}"><input type="${type}" name="sh-${cur}" value="${o.id}" ${on ? 'checked' : ''} ${o.owned ? 'disabled' : ''}>
@@ -409,14 +409,14 @@
       <span class="sh-price">${o.owned ? 'Đã có' : (o.was ? `<s class="co-was">${A.money(o.was)}</s>` : '') + A.money(o.qty ? qty * A.MENTOR_PRICE : o.price)}</span></label>`);
     /* Lựa chọn đầu danh sách ở mọi tab: chưa chọn gói, để lại số điện thoại cho trung tâm tư vấn */
     const cOpt = () => (A.consultOn() ? `<label class="sh-opt sh-consult${consult ? ' on' : ''}"><input type="radio" name="sh-consult" value="1" ${consult ? 'checked' : ''}>
-      <span class="sh-tx"><b>${esc(CS.title || 'Được tư vấn trước')}</b><small>${esc(CS.sub || '')}</small></span><span class="sh-ic" aria-hidden="true">${icon.chat(20)}</span></label>` : '');
+      <span class="sh-tx"><b>${esc(CS.title || 'Hỏi tư vấn trước')}</b><small>${esc(CS.sub || '')}</small></span><span class="sh-ic" aria-hidden="true">${icon.chat(20)}</span></label>` : '');
     const topic = () => (cur === 'app' ? 'Gia hạn ' + ((course() || {}).title || '') : cur === 'mentor' ? 'Gói Mentor' : 'Module');
     const cField = (k, label, attrs) => `<div class="field${errs[k] ? ' er-bad' : ''}"><label for="cs-${k}">${label}</label><input id="cs-${k}" data-cs="${k}" value="${esc(who[k])}" ${attrs}>${errs[k] ? `<small class="er-err">${esc(errs[k])}</small>` : ''}</div>`;
     const ZL = A.consultZalo();
     const cForm = () => `<div class="sh-cs"><p class="sh-note">${esc(ZL ? CS.zaloIntro || '' : CS.intro || '')}</p>${ZL ? '' : `<div class="form sh-cs-f">${cField('name', 'Họ và tên', 'autocomplete="name" maxlength="60"')}${cField('phone', 'Số điện thoại (Zalo)', 'type="tel" inputmode="tel" maxlength="11" autocomplete="tel" placeholder="09xx xxx xxx"')}</div>`}
       <div class="field"><label for="cs-note">Bạn muốn hỏi gì <span class="muted">(không bắt buộc)</span></label><textarea id="cs-note" data-cs="note" rows="2" maxlength="300" placeholder="${esc(CS.notePh || '')}">${esc(who.note)}</textarea></div>
       ${A.adminMode && A.adminMode() ? `<button type="button" class="btn btn-sm b-o skip-edit" data-dlg="edit">${icon.pen(14)} Sửa lựa chọn tư vấn</button>` : ''}</div>`;
-    const cCheck = () => { errs = {}; if (who.name.trim().split(/\s+/).filter(Boolean).length < 2) errs.name = 'Điền đủ họ và tên'; if (!/^0\d{9}$/.test(who.phone.replace(/\s/g, ''))) errs.phone = 'Số điện thoại gồm 10 số, bắt đầu bằng 0'; return !Object.keys(errs).length; };
+    const cCheck = () => { errs = {}; if (who.name.trim().split(/\s+/).filter(Boolean).length < 2) errs.name = 'Bạn điền đủ họ và tên nhé'; if (!/^0\d{9}$/.test(who.phone.replace(/\s/g, ''))) errs.phone = 'Số điện thoại cần đủ 10 số và bắt đầu bằng 0'; return !Object.keys(errs).length; };
     function cart() {
       if (cur === 'app') { const L = appLine(); return L && { name: A.monthsOn() && L.bundle ? L.name : L.upgrade ? 'Nâng lên ' + L.name : L.name + ' · ' + (L.bundle ? A.bundleWord() + ' ' + L.bundle : L.course), price: L.price, end: L.end, wait: L.wait, known: L.known, start: L.start, course: L.bundle ? A.bundleWord() + ' ' + L.bundle : L.course }; }
       if (cur === 'mentor' && mmode === 'month') { const m = A.MENTOR_MONTHLY.find((x) => x.id === pickOf.month); return m && { name: 'Mentor ' + m.name.toLowerCase(), price: m.price, months: 0 }; }
@@ -433,20 +433,20 @@
     function body() {
       let list;
       if (cur === 'app') { const PL = appPlans(); if (!PL.some((p) => p.id === pickOf.app)) pickOf.app = ((A.monthsOn() && PL.find((p) => p.id === 'mo:' + (+((A.GOAL || {}).mBest) || 1))) || PL[0] || {}).id;
-        list = UN.length ? (UN.length === 1 && A.monthsOn() ? `<p class="sh-for1">${esc(A.bundleWord() + ' ' + UN[0].short)} · <span class="muted">${UN[0].wait ? 'chưa tính hạn' : UN[0].left > 0 ? 'còn ' + UN[0].left + ' ngày' : 'hết hạn'}</span></p>` : '') + (UN.length === 1 && A.monthsOn() ? '' : `<div class="sh-for"><span>Gia hạn cho:</span><div class="sh-seg" role="radiogroup" aria-label="Chọn khóa gia hạn">${UN.map((x) => `<button type="button" role="radio" data-ccid="${esc(x.key)}" aria-checked="${x.key === ccid}">${esc(x.short)}<small>${x.wait ? 'chưa tính hạn' : x.left > 0 ? 'còn ' + x.left + ' ngày' : 'hết hạn'}</small></button>`).join('')}</div></div>`) + (A.monthsOn() && A.glSlider && PL.length ? moPick(PL) : PL.map((p) => opt(p, pickOf.app === p.id, 'radio')).join('')) + `<p class="sh-note">${A.monthsOn() ? UT('shopMoNote', 'Gói tháng mở cả lộ trình của kỳ thi. Số tháng mua được cộng vào hạn hiện tại; mua càng nhiều tháng càng rẻ.') : (course() || {}).bundle ? 'Trọn bộ có một hạn chung, gia hạn là cộng cho cả bộ.' : 'Mỗi khóa lẻ có hạn riêng. Nâng lên Trọn bộ thì số tiền đã trả cho khóa lẻ cùng kỳ thi được trừ vào giá.'}</p>`
-          : `<p class="sh-note">${UT('shopNoCourse', 'Bạn chưa có khóa nào. Trả lời vài câu (đầu ra, ngày thi, giờ học mỗi ngày), app gợi ý khóa và gói hợp với bạn.')}</p><a class="btn btn-sm b-r" href="${A.url.goal ? A.url.goal() : '#/khoa-hoc'}">${UT('shopGoalBtn', 'Chọn lộ trình')}</a>`; }
-      else if (cur === 'mentor' && mmode === 'month') list = A.MENTOR_MONTHLY.map((m) => opt(m, pickOf.month === m.id, 'radio')).join('') + `<p class="sh-note">Mua riêng thì Mentor tính từ hôm nay. Mua <b>Trọn bộ + Mentor</b> ở tab Gói app thì rẻ hơn và bắt đầu khi bạn cần.</p>`;
+        list = UN.length ? (UN.length === 1 && A.monthsOn() ? `<p class="sh-for1">${esc(A.bundleWord() + ' ' + UN[0].short)} · <span class="muted">${UN[0].wait ? 'chưa tính hạn' : UN[0].left > 0 ? 'còn ' + UN[0].left + ' ngày' : 'hết hạn'}</span></p>` : '') + (UN.length === 1 && A.monthsOn() ? '' : `<div class="sh-for"><span>Gia hạn cho:</span><div class="sh-seg" role="radiogroup" aria-label="Chọn khóa gia hạn">${UN.map((x) => `<button type="button" role="radio" data-ccid="${esc(x.key)}" aria-checked="${x.key === ccid}">${esc(x.short)}<small>${x.wait ? 'chưa tính hạn' : x.left > 0 ? 'còn ' + x.left + ' ngày' : 'hết hạn'}</small></button>`).join('')}</div></div>`) + (A.monthsOn() && A.glSlider && PL.length ? moPick(PL) : PL.map((p) => opt(p, pickOf.app === p.id, 'radio')).join('')) + `<p class="sh-note">${A.monthsOn() ? UT('shopMoNote', 'Gói tháng dùng cho cả lộ trình của kỳ thi. Số tháng bạn mua được cộng vào thời hạn đang có. Mua nhiều tháng thì giá mỗi tháng rẻ hơn.') : (course() || {}).bundle ? 'Các khóa trong Trọn bộ dùng chung một thời hạn. Khi bạn gia hạn, cả bộ cùng được cộng thêm.' : 'Mỗi khóa lẻ có thời hạn riêng. Nếu nâng lên Trọn bộ, số tiền đã trả cho khóa lẻ cùng kỳ thi được trừ vào giá.'}</p>`
+          : `<p class="sh-note">${UT('shopNoCourse', 'Bạn chưa có khóa nào. Bạn hãy chọn mức cần đạt, ngày thi và số giờ học mỗi ngày để xem khóa và gói phù hợp.')}</p><a class="btn btn-sm b-r" href="${A.url.goal ? A.url.goal() : '#/khoa-hoc'}">${UT('shopGoalBtn', 'Chọn lộ trình')}</a>`; }
+      else if (cur === 'mentor' && mmode === 'month') list = A.MENTOR_MONTHLY.map((m) => opt(m, pickOf.month === m.id, 'radio')).join('') + `<p class="sh-note">Nếu mua riêng, thời gian học với Mentor tính từ hôm nay. Nếu mua <b>Trọn bộ + Mentor</b> ở tab Gói app, bạn trả ít hơn và tự chọn ngày bắt đầu.</p>`;
       else if (cur === 'mentor') list = A.MENTOR.map((m) => opt(m, pickOf.mentor === m.id, 'radio')).join('') + `<p class="sh-note">Bạn đang còn ${A.mentor().left} buổi Mentor.</p>`;
       else { const ML = Object.values(A.MODULES), none = !ML.some((m) => A.modOwned(m.id)), all = ML.every((m) => modSel.has(m.id)), gm = A.giftMods();
-        list = (A.appActive() ? '' : `<p class="sh-note">${UT('modShopNoCourse', 'Module dùng kèm khóa học còn hạn. Bấm Thanh toán, trang sau có sẵn khóa học để bạn mua cùng.')}</p>`) + (none && +A.MODULE_ALL > 0 ? opt({ id: '__all', name: 'Cả ' + ML.length + ' module', sub: 'Trọn bộ module, sở hữu vĩnh viễn', price: +A.MODULE_ALL, was: ML.reduce((t, m) => t + m.price, 0) }, all, 'checkbox') : '')
+        list = (A.appActive() ? '' : `<p class="sh-note">${UT('modShopNoCourse', 'Bạn cần có khóa học còn hạn để dùng module. Khi bấm Thanh toán, bạn sẽ thấy khóa học để mua cùng.')}</p>`) + (none && +A.MODULE_ALL > 0 ? opt({ id: '__all', name: 'Cả ' + ML.length + ' module', sub: 'Trọn bộ module, sở hữu vĩnh viễn', price: +A.MODULE_ALL, was: ML.reduce((t, m) => t + m.price, 0) }, all, 'checkbox') : '')
           + ML.map((m) => opt({ id: m.id, name: m.name, sub: 'Mua một lần, sở hữu vĩnh viễn', price: m.price, owned: A.modOwned(m.id) }, modSel.has(m.id), 'checkbox')).join('')
-          + `<p class="sh-note">${gm ? `Bạn có <b>${gm} module quà tặng</b> của Trọn bộ: module đầu tiên bạn chọn có giá 0đ. ` : ''}Mua từ 2 module giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% tổng${none && +A.MODULE_ALL > 0 ? `, cả ${ML.length} module ${A.money(+A.MODULE_ALL)}` : ''}.</p>${A.modRuleBox()}`; }
-      if (cur === 'app' && UN.length && A.url.goal) list += `<p class="sh-note">${UT('shopGoalUp', 'Muốn học lên đầu ra cao hơn?')} <a href="${A.url.goal(((A.COURSES.find((c) => c.id === ((UN.find((u) => u.key === ccid) || UN[0]).cids || [])[0]) || {}).exam))}">${UT('shopGoalLink', 'Tư vấn đạt mục tiêu')}</a></p>`; /* mua khóa mới đi qua trang chọn lộ trình (anh 22/12/2026) */
+          + `<p class="sh-note">${gm ? `Bạn có <b>${gm} module quà tặng</b> của Trọn bộ nên module đầu tiên bạn chọn có giá 0đ. ` : ''}Khi mua từ 2 module, bạn được giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% tổng${none && +A.MODULE_ALL > 0 ? `, cả ${ML.length} module ${A.money(+A.MODULE_ALL)}` : ''}.</p>${A.modRuleBox()}`; }
+      if (cur === 'app' && UN.length && A.url.goal) list += `<p class="sh-note">${UT('shopGoalUp', 'Bạn muốn học lên mức cao hơn?')} <a href="${A.url.goal(((A.COURSES.find((c) => c.id === ((UN.find((u) => u.key === ccid) || UN[0]).cids || [])[0]) || {}).exam))}">${UT('shopGoalLink', 'Tư vấn đạt mục tiêu')}</a></p>`; /* mua khóa mới đi qua trang chọn lộ trình (anh 22/12/2026) */
       const c = cart();
       list = cOpt() + list;
       if (consult) return `<div class="sh-list">${list}</div>${cForm()}`;
       const seg = cur === 'mentor' ? `<div class="sh-seg" role="radiogroup" aria-label="Cách mua Mentor">${[['session', 'Theo buổi'], ['month', 'Theo tháng']].map((x) => `<button type="button" role="radio" data-mmode="${x[0]}" aria-checked="${mmode === x[0]}">${x[1]}</button>`).join('')}</div>` : '';
-      return `${seg}<div class="sh-list">${list}</div><div class="sh-cart">${c ? `<div><span>${esc(c.name)}</span>${c.off ? `<small class="sh-off">Đã giảm ${A.money(c.off)}</small>` : ''}${c.end ? `<small>Hạn mới của ${esc(c.course || '')}: <b>${A.endTx(c)}</b></small>` : c.modRule ? `<small>Sở hữu vĩnh viễn · mở khi còn ít nhất 1 khóa còn hạn</small>` : ''}</div><b>${A.money(c.price)}</b>` : '<div><span class="muted">Chọn một mục để tiếp tục</span></div>'}</div>`;
+      return `${seg}<div class="sh-list">${list}</div><div class="sh-cart">${c ? `<div><span>${esc(c.name)}</span>${c.off ? `<small class="sh-off">Đã giảm ${A.money(c.off)}</small>` : ''}${c.end ? `<small>Hạn mới của ${esc(c.course || '')}: <b>${A.endTx(c)}</b></small>` : c.modRule ? `<small>Sở hữu vĩnh viễn · dùng được khi có 1 khóa còn hạn</small>` : ''}</div><b>${A.money(c.price)}</b>` : '<div><span class="muted">Chọn một mục để tiếp tục</span></div>'}</div>`;
     }
     /* Bố cục cố định: đo chiều cao lớn nhất của mọi tab / mọi lựa chọn (khóa gia hạn, Mentor theo buổi / tháng, tư vấn) một lần,
        giữ khung nội dung ở chiều cao đó, ô tổng tiền luôn nằm đáy khung, nên đổi tab hay đổi lựa chọn không làm hộp co giãn, nhảy */
