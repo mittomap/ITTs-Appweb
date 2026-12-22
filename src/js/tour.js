@@ -181,7 +181,7 @@
     clearTimeout(rsT);
     rsT = setTimeout(async () => { if (!root || busy) return; const s = list[idx]; busy = true; await bring(free(s.at) ? [] : tgt(s)); busy = false; if (!root) return; pin(); snap(); }, 250);
   };
-  let root = null, hole = null, card = null, list = [], idx = 0, busy = false, raf = 0, ownNav = false, prevFocus = null, curPage = HOME, onlyNew = false, picking = false;
+  let nha = null, root = null, hole = null, card = null, list = [], idx = 0, busy = false, raf = 0, ownNav = false, prevFocus = null, curPage = HOME, onlyNew = false, picking = false;
 
   function build() {
     root = document.createElement('div');
@@ -189,7 +189,7 @@
     root.innerHTML = `<div class="tour-catch"></div><div class="tour-hole" aria-hidden="true"></div>
       <section class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-t" aria-describedby="tour-p"></section>`;
     hole = root.querySelector('.tour-hole'); card = root.querySelector('.tour-card');
-    document.body.appendChild(root); document.body.classList.add('tour-on');
+    document.body.appendChild(root); document.body.classList.add('tour-on'); nha = A.backLayer ? A.backLayer(() => finish('closed')) : null; /* nút Quay lại: đóng tour, không rời trang */
     root.addEventListener('click', onClick);
     document.addEventListener('keydown', onKey, true);
     addEventListener('resize', onResize); addEventListener('scroll', schedule, true); addEventListener('scroll', holdScroll);
@@ -315,7 +315,7 @@
       if (how === 'closed' && curPage === HOME && !onlyNew && idx < list.length / 2) o.quiet = 1;
       stSet(o);
     }
-    const r = root; root = null; busy = false;
+    const r = root; root = null; busy = false; if (nha) { nha(); nha = null; }
     document.removeEventListener('keydown', onKey, true);
     removeEventListener('resize', onResize); removeEventListener('scroll', schedule, true); removeEventListener('scroll', holdScroll); clearTimeout(rsT);
     removeEventListener('wheel', stopScroll, { capture: true }); removeEventListener('touchmove', stopScroll, { capture: true });

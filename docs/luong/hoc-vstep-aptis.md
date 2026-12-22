@@ -31,6 +31,9 @@ Buổi học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTE
 | File | Việc |
 |---|---|
 | `qt.js` | Dạng bài tập (question templates), dùng tiền tố class `qt-` |
+| `util.js` | Con số của một phần, một buổi: `A.partTally(p, ps)` (đếm theo câu), `A.tallyPct`, `A.selfMark` (câu tự chấm); cả buổi: `A.sessionStats` (`pages.js`). Màn nào cần số thì gọi các hàm này |
+| Mẹo trong bài (`A.lessonTips`, `A.tipLeaks` ở `lesson.js`), Mini-test (`A.lessonIsTest`) | Lọc mẹo có sẵn đáp án, đúng kỹ năng, không hiện ở bài kiểm tra; kiểm `scripts/meo-test.js` |
+| `dialog.js` (`A.backLayer`) | Nút Quay lại chỉ đóng hộp thoại, tour, ngăn sổ tay đang mở |
 | `rich.js` | Bài giảng dạng chữ (`A.rich`: tiêu đề, gạch đầu dòng, bảng) cho trang `passage` có `plain` |
 | `qt-them.js` | 8 dạng thêm theo OLMS (`tn, lm, tb, lb, seq, mw, pic, rd`), cắm vào `qt.js` qua `A.qt.ext`, class `qx-`; soạn ở `src/admin/qt-them.js`; kiểm `scripts/qt-them-test.js`. Thêm dạng mới thì thêm vào file này |
 | `soan-noi.js` | Chỗ soạn bài trước khi nói (`A.sn`, class `sn-`) cho Luyện nói, Tả tranh, Luyện tập nói không Bộ đếm; link câu mẫu `#/cau-mau` (`A.views.demoQ`). Đặc tả: docs/13; kiểm `scripts/soan-noi-test.js` |

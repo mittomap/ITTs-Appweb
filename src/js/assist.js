@@ -109,7 +109,7 @@
       L.push({ t, end: 1, soft: 1, ex: r.o.ex, said: !!r.o.ex, cid: r.o.cid, goal: r.o.goal, pick: r.ok ? A.assistNext(r, byId, L.map((x) => x.id0).filter(Boolean)) : null, go: r.ok || g === 'link' ? [] : [g] }); save(); paint(); if (ph) A.tutorSay(t);
     });
   };
-  const shut = () => { if (!el) return; clearTimeout(busy); busy = 0; el.remove(); el = null; document.documentElement.classList.remove('as-open'); const b = back; back = null; if (b && b.isConnected) try { b.focus({ preventScroll: true }); } catch (x) { /* bỏ qua */ } };
+  let nha = null; const shut = () => { if (nha) { nha(); nha = null; } if (!el) return; clearTimeout(busy); busy = 0; el.remove(); el = null; document.documentElement.classList.remove('as-open'); const b = back; back = null; if (b && b.isConnected) try { b.focus({ preventScroll: true }); } catch (x) { /* bỏ qua */ } };
   const zalo = () => { const cx = ctx(), c = cx.cid && A.findCourse(cx.cid), Q = [...new Set(L.filter((m) => m.me).slice(-3).map((m) => m.t.slice(0, 200)))], ex = guest() ? '' : mine(); if (phone()) shut(); A.zaloGo('Hỏi tư vấn', (Q.length ? Q.map((t) => 'Mình muốn hỏi: ' + t) : ['Mình cần tư vấn về khóa học.']).concat(cx.ex ? ['Đang hỏi về: ' + (c ? A.assistStage(c.id) : cx.ex + (cx.goal ? ', đầu ra ' + cx.goal : ''))] : []).concat(ex ? ['Đang học: ' + ex] : [])); };
   /* Người dùng tự bấm tab kỳ thi trên trang: từ đó đoạn chat nói về kỳ thi vừa chọn (cái mới hơn thắng) */
   document.addEventListener('click', (e) => {
@@ -127,7 +127,7 @@
       <div class="as-log" role="log" aria-live="polite" tabindex="0"></div>
       <form class="as-form"><textarea rows="1" maxlength="300" enterkeyhint="send" placeholder="${esc(T('ph'))}" aria-label="${esc(T('ph'))}"></textarea><button class="as-send" type="submit" aria-label="${esc(T('send'))}">${A.icon.next(20)}</button></form>
       <footer class="as-foot"><small>${esc(T('note'))}</small><button data-as="zalo">${A.icon.chat(16)}${esc(T('human'))}</button></footer></section>`;
-    document.body.appendChild(el); document.documentElement.classList.add('as-open'); kbd(); paint();
+    document.body.appendChild(el); document.documentElement.classList.add('as-open'); kbd(); paint(); if (phone() && A.backLayer) nha = A.backLayer(shut); /* điện thoại: khung chat che cả màn, nút Quay lại đóng khung */
     const t = el.querySelector('textarea');
     el.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); const v = t.value; if (busy || !v.trim()) return; t.value = ''; fit(t); ask(v); });
     t.addEventListener('input', () => fit(t)); t.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); el.querySelector('form').requestSubmit(); } });

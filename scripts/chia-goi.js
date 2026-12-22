@@ -29,7 +29,7 @@ const stub = (ss, isMain) => ss.map((s, si) => {
   o.parts = (s.parts || []).map((p) => {
     const q = {}; Object.keys(p).forEach((x) => { if (!['pages', 'tips'].includes(x)) q[x] = p[x]; });
     /* loại trang; thêm dấu ! khi trang có tiếng (tính tiến độ kỹ năng Nghe); Buổi 1 khóa chính giữ thẻ từ (câu gõ thử ở trang Trải nghiệm của khách lấy từ đây) */
-    q.pages = (p.pages || []).map((g) => (isMain && !si && g.kind === 'cards' ? { kind: g.kind, items: g.items } : g.kind + (g.audio ? '!' : '')));
+    q.pages = (p.pages || []).map((g) => (isMain && !si && g.kind === 'cards' ? { kind: g.kind, items: g.items } : g.kind + (g.kind === 'passage' ? '#' + (g.qs || []).length : '') + (g.audio ? '!' : ''))); /* #n: số câu con, để đếm câu đúng (A.partTally) khớp trước và sau khi tải nội dung */
     if ((p.pages || []).some((g) => g.kind === 'passage' && g.plain)) q.th = 1; /* có bài giảng: nút Sổ ngữ pháp hiện được trước khi tải nội dung */
     return q;
   });
@@ -48,7 +48,7 @@ A.sessionsArrive(c, v); })();\n`);
 const stubJs = `
 ;/* khung buổi học (scripts/chia-goi.js) */
 (function (A) {
-  const open = (a) => { a.forEach((s) => s.parts.forEach((p) => { p.pages = p.pages.map((k) => (typeof k !== 'string' ? k : k.endsWith('!') ? { kind: k.slice(0, -1), audio: 1 } : { kind: k })); })); Object.defineProperty(a, '__stub', { value: true }); return a; };
+  const open = (a) => { a.forEach((s) => s.parts.forEach((p) => { p.pages = p.pages.map((k) => { if (typeof k !== 'string') return k; const m = k.match(/^(\\w+)(?:#(\\d+))?(!?)$/), o = { kind: m[1] }; if (m[2]) o.nq = +m[2]; if (m[3]) o.audio = 1; return o; }); })); Object.defineProperty(a, '__stub', { value: true }); return a; };
   A.COURSE_SESSIONS = A.COURSE_SESSIONS || {};
   const D = ${hidden(S)}; Object.keys(D).forEach((k) => { A.COURSE_SESSIONS[k] = open(D[k]); });
   A.VSTEP_SESSIONS = open(${hidden(main)});

@@ -499,8 +499,21 @@
   /* Dòng báo sai: dạng đã ghi đáp án ngay cạnh chỗ sai (EXT có partial) thì báo số câu đúng, khỏi lặp cả danh sách đáp án */
   function noText(q, s) {
     const { esc } = root.App, p = EXT[q.kind] && s && partial(q, s), w = s && !p && partOn() ? raw(q, s) : null;
+    const canh = esc((root.App.UI_TEXT || {}).qxFix || 'Đáp án đúng nằm ngay cạnh chỗ sai.');
+    if (s && (q.kind === 'fill' || q.kind === 'dd')) return `<span>${w && w.r > 0 && w.n > 1 ? esc(root.App.uiTx('ptNo', { dung: w.r, tong: w.n })) + ' ' : ''}${canh}</span>`; /* đáp án đã ghi cạnh từng chỗ trống, không nhắc lại cả câu */
     if (w && w.r > 0 && w.n > 1) return `<span>${esc(root.App.uiTx('ptNo', { dung: w.r, tong: w.n }))} Đáp án đúng: <b>${esc(answerText(q))}</b></span>`;
-    return p ? `<span>Bạn đúng <b>${p.right}/${p.total}</b> ý. ${esc((root.App.UI_TEXT || {}).qxFix || 'Đáp án đúng nằm ngay cạnh chỗ sai.')}</span>` : `<span>Đáp án đúng: <b>${esc((q.kind === 'dd' || q.kind === 'fill') && (q.blanks || []).length === 1 ? q.blanks[0][0] : answerText(q))}</b></span>`;
+    return p ? `<span>Bạn đúng <b>${p.right}/${p.total}</b> ý. ${canh}</span>` : `<span>Đáp án đúng: <b>${esc(answerText(q))}</b></span>`;
+  }
+  /* Lời giải không nhắc lại đáp án vừa ghi ở dòng trên: "go → went. Động từ bất quy tắc." chỉ còn "Động từ bất quy tắc." */
+  function exText(q) {
+    const ex = String((q && q.ex) || '').trim(); if (!ex || !['fill', 'dd', 'open', 'type', 'order'].includes(q.kind)) return ex;
+    const k = (t) => String(t || '').toLowerCase().replace(/[“”"‘’'\s.,;:!?→=–-]+/g, '');
+    for (const a of [answerText(q), (q.kind === 'fill' || q.kind === 'dd') && (q.blanks || []).length === 1 ? q.blanks[0][0] : '']) {
+      const A0 = k(a); if (!A0) continue; if (k(ex) === A0) return '';
+      let i = 0, n = 0; while (i < ex.length && n < A0.length) { const c = k(ex[i]); if (c && c !== A0[n]) break; if (c) n++; i++; }
+      const m = n === A0.length && /^[”"’']?\s*[.:]\s+(?=\S)/.exec(ex.slice(i)); if (m) { const r = ex.slice(i + m[0].length).trim(); return r.charAt(0).toUpperCase() + r.slice(1); }
+    }
+    return ex;
   }
   /* Vẽ lại xong thì trả con trỏ bàn phím về đúng nút (câu vừa dời đi theo vị trí mới, ô vừa dùng thì sang ô kế) */
   function refocus(box, d) {
@@ -513,19 +526,21 @@
     else f = all(d.qa).find((x) => (x.dataset.qv || '') === (d.qv || ''));
     if (f) f.focus({ preventScroll: true });
   }
+  const khoaBtn = (A) => `<button type="button" class="btn btn-sm b-o sc-khoa" disabled title="${A.esc(A.uiTx('lsScLock'))}" aria-label="${A.esc(A.uiTx('lsScLock'))}">${A.icon.lock(14)} ${A.esc(A.uiTx('lsSc'))}</button>`;
   /* Bài đọc / nghe: đoạn gốc + câu hỏi con, bấm câu thì đoạn liên quan sáng lên, thanh số câu */
   function passage(q, s, o) {
     const A = root.App, { esc, icon, rl } = A, c = !!o.checked, K = o.key || 'qt', all = (q.text || []).some((t) => String(t || '').trim()) ? q.text : [], plain = !!q.plain, paras = plain ? [] : all, sc = scriptOf(q); /* chỉ có đoạn nghe: không vẽ ô bài đọc trống; plain = bài giảng, vẽ bằng A.rich */
-    if (c && o.cur != null) { /* giữ câu đang xem */ }
-    const pre = (q.audio ? `<div class="audio"><button class="play${s.playing ? ' on' : ''}" data-qa="pplay" data-qi="" aria-label="${s.playing ? 'Dừng' : 'Nghe'}">${s.playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}<div class="meta"><b>${esc(q.title && !paras.length ? q.title : 'Đoạn nghe')}</b>${A.tts.ok ? 'Bấm để nghe. Khi luyện tập, bạn nghe lại bao nhiêu lần cũng được.' : 'Trình duyệt này chưa hỗ trợ đọc to, bạn bấm Xem lời thoại nhé.'}</div>${sc ? `<button class="btn btn-sm b-o" data-qa="pscript" data-qi="">${s.script ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button>` : ''}${A.tts.seekHTML ? A.tts.seekHTML(q.audio) : ''}</div>${sc && s.script ? `<div class="transcript">${esc(sc)}</div>` : ''}` : '')
+    const khoa = !c && !!(q.qs || []).length && A.tts.ok && !(s.script && !isUrl(q.audio)); /* có câu hỏi thì làm xong mới đọc được lời thoại; máy không phát được tiếng thì vẫn mở */
+    const pre = (q.audio ? `<div class="audio"><button class="play${s.playing ? ' on' : ''}" data-qa="pplay" data-qi="" aria-label="${s.playing ? 'Dừng' : 'Nghe'}">${s.playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}<div class="meta"><b>${esc(q.title && !paras.length ? q.title : 'Đoạn nghe')}</b>${A.tts.ok ? 'Bấm để nghe. Khi luyện tập, bạn nghe lại bao nhiêu lần cũng được.' : 'Trình duyệt này chưa hỗ trợ đọc to, bạn bấm Xem lời thoại nhé.'}</div>${sc ? (khoa ? khoaBtn(A) : `<button class="btn btn-sm b-o" data-qa="pscript" data-qi="">${s.script ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button>`) : ''}${A.tts.seekHTML ? A.tts.seekHTML(q.audio) : ''}</div>${sc && s.script && !khoa ? `<div class="transcript">${esc(sc)}</div>` : ''}` : '')
       + (plain && all.length ? `<div class="theory-box rich">${q.title && !o.noTitle ? `<h4>${esc(q.title)}</h4>` : ''}${A.rich(all)}</div>` : '')
       + (paras.length ? rl.passage({ key: K, title: q.title, paras, num: paras.length > 1 }) : '');
     const Q = q.qs || [], dn = Q.filter((x, i) => done(x, s.sub[i])).length;
     const nav = Q.length < 2 ? '' : rl.nav(Q.map((x, i) => ({ n: i + 1, attr: `data-rlnav="${i}"`, ans: done(x, s.sub[i]), res: c ? (grade(x, s.sub[i]) ? 'good' : 'bad') : null })), { hint: c ? 'Bấm số câu để xem lời giải.' : 'Bấm số câu để nhảy tới câu đó.' });
+    const daCo = {}, exSub = (x) => { const [e, ...t] = exText(x).split(/\n\s*\nLời thoại:/), tail = t.join(''); if (!tail) return e; if (sc || daCo[tail]) return e.trim(); daCo[tail] = 1; return e + '\n\nLời thoại:' + tail; }; /* lời thoại chung của cả bài chỉ in một lần */
     const items = Q.map((x, i) => {
-      const hl = paras.length ? rl.paras(paras, { para: x.para, q: x.p, ex: x.ex, ev: x.ev }) : null, ok = c && grade(x, s.sub[i]);
+      const say = c ? exSub(x) : '', hl = paras.length ? rl.paras(paras, { para: x.para, q: x.p, ex: x.ex, ev: x.ev }) : null, ok = c && grade(x, s.sub[i]);
       const nm = BY_K[x.kind] ? BY_K[x.kind].name : '';
-      return `<article class="card eq${x.p ? '' : ' no-p'}${rl.cur(K, i)}" ${rl.q(K, i, hl)}><div class="eq-h"><h4>${Q.length < 2 ? '' : i + 1 + '. '}${esc(x.p || '')}</h4><div class="rl-acts"><span class="tag t-gray">${esc(nm)}</span>${A.hintBtn ? A.hintBtn('kind:' + x.kind) : ''}${rl.chip(hl)}</div></div>${x.ctx ? `<div class="sent ctx">${esc(x.ctx)}</div>` : ''}${x.s && !['fill', 'dd', 'hot'].includes(x.kind) ? `<div class="sent">${esc(x.s)}</div>` : ''}${body(x, s.sub[i], { checked: c, qi: i })}${c ? `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? icon.check(18) + ' Chính xác' : icon.x(18) + ' ' + noText(x, s.sub[i])}</div>${x.ex ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${esc(x.ex)}</p></div>` : ''}</div>` : ''}</article>`;
+      return `<article class="card eq${x.p ? '' : ' no-p'}${rl.cur(K, i)}" ${rl.q(K, i, hl)}><div class="eq-h"><h4>${Q.length < 2 ? '' : i + 1 + '. '}${esc(x.p || '')}</h4><div class="rl-acts${i && Q[i - 1].kind === x.kind ? ' lap' : ''}"><span class="tag t-gray">${esc(nm)}</span>${A.hintBtn ? A.hintBtn('kind:' + x.kind) : ''}${rl.chip(hl)}</div></div>${x.ctx ? `<div class="sent ctx">${esc(x.ctx)}</div>` : ''}${x.s && !['fill', 'dd', 'hot'].includes(x.kind) ? `<div class="sent">${esc(x.s)}</div>` : ''}${body(x, s.sub[i], { checked: c, qi: i })}${c ? `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? icon.check(18) + ' Chính xác' : icon.x(18) + ' ' + noText(x, s.sub[i])}</div>${say ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${esc(say)}</p></div>` : ''}</div>` : ''}</article>`;
     }).join('');
     const side = pre && Q.length && !(plain && A.richWide(all));
     return `<div class="q-body qt-pass${side ? ' has-side' : ''}${plain ? ' qt-plain' : ''}" ${rl.wrap(K)}>${paras.length ? rl.tabs(K, dn, Q.length, q.audio ? 'Bài nghe, đọc' : 'Bài đọc') : ''}${pre ? `<div class="${plain ? 'stack' : 'sticky'}${!paras.length && !plain && q.audio && Q.length > 2 ? ' au-top' : ''}${paras.length ? ' rl-col-p' : ''}">${pre}</div>` : ''}${Q.length ? `<div class="stack rl-col-q">${nav}${items}</div>` : ''}</div>`;
@@ -596,7 +611,7 @@
     /* Câu cho sẵn (s) đã nằm trong phần làm bài, không in thêm ở đầu thẻ */
     ownsS: (k) => k === 'rd' || ['fill', 'dd', 'hot', 'ar'].includes(k),
     migrate, migrateAll, migrateSessions, fromSpec, fromSpecList, toSpec, toSpecList,
-    noText, refocus, err, fresh, done, grade, partial, raw, points, partOn, filled, gapW, mockKinds, soft, isUrl, scriptOf, answerText, userText, est, body, click, input, stop,
+    noText, exText, khoaBtn, refocus, err, fresh, done, grade, partial, raw, points, partOn, filled, gapW, mockKinds, soft, isUrl, scriptOf, answerText, userText, est, body, click, input, stop,
     tokens, gapCount, ddOpts, fillChips, catItems, orderItems, sayScore, mix, norm
   };
   if (typeof module !== 'undefined' && module.exports) { module.exports = qt; require('./qt-them.js')(qt); }

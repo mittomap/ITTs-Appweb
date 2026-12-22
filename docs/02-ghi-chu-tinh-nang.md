@@ -170,6 +170,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Luyện tập, đề Tổng hợp:** điểm cộng theo ý, đơn vị ghi là "ý" khi đề có câu nhiều ý. **Luyện nhanh, thống kê điểm yếu:** cộng phần lẻ. **Sổ câu sai:** nhãn "Đúng 2/3 ý"; câu dạng khác làm lại ngay trong sổ bằng đúng dạng đó.
 - **Dữ liệu:** `S.lessons[..].parts[..].pt = { trang: [đúng, tổng] }` cạnh `res`; bài cũ không có `pt` thì tính như trước, không chấm lại. Hàm chung: `A.ptOf, A.ptSum, A.resPts` (`src/js/util.js`), `A.qPts, A.setPts` (`qbank.js`). Chỗ nào cần điểm thì gọi các hàm này, đừng đếm `res === true`.
 - **Chữ sửa được:** `UI_TEXT` khóa `pt*` (admin › Chữ trên app). **Kiểm:** `scripts/cham-diem-test.js`.
+- **Mini-test, bài kiểm tra** không trừ tim. Màn hết phần đếm theo câu: xem mục "Màn học" cuối file.
 
 ### 6. Sổ câu sai
 - **Mô tả:** Ba sổ riêng: buổi học (theo khóa), Luyện tập, Thi thử. Lọc theo buổi/kỹ năng/trạng thái; nút Sửa câu sai, Làm lại câu này, Đã hiểu, Hỏi Mentor câu này. Làm lại đúng thì sang Đã xong.
@@ -1270,3 +1271,16 @@ Quy tắc: docs/10 mục 50. Cách soi: docs/14 mục 4. Bài kiểm: `bo-cuc-te
 - **Tư vấn đạt mục tiêu (`goal.js`):** chưa chọn mức cần đạt và trình độ thì cột phải chỉ mời chọn, không hiện con số tính sẵn. Số tháng và phần thêm chuyển sang cột câu hỏi (câu 8, 9), cột kết quả chỉ để xem và mua. `A.goalNeed` không tính trình độ app tạm điền là của học viên. Chữ sửa ở admin › Tư vấn đạt mục tiêu (`waitT`, `waitNow`, `waitGoal`, `waitBoth`, `planTitle`, `addTitle`).
 - **Sửa lỗi trắng trang:** Luyện nhanh, Shadowing, Câu mẫu, Nhìn tranh bị trắng khi app vẽ lại khung giữa chừng (nhận danh hiệu, đồng bộ xong). `app.js` vẽ lại ruột sau khi vẽ khung.
 - **Quản trị:** Tổng quan đưa việc cần làm lên đầu; Tài khoản Mentor, Khung giờ & phòng đưa danh sách lên trước, phần kỹ thuật gập ở cuối; Chữ giao diện: ô nào chưa có tên thì hiện nhóm và câu gốc, không hiện mã.
+
+## Màn học (22/12/2026)
+
+File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm: `meo-test.js`, `cham-diem-test.js`.
+
+- **Đếm theo câu** (`A.partTally`): màn hết phần ghi "Bạn đúng 4/10 câu". "Làm lại 6 câu sai" chỉ hỏi lại đúng những câu còn sai, câu đã đúng giữ nguyên. Bài nói, bài viết tự chấm không tính vào số câu đúng. Danh sách buổi, trang khóa, Tiến độ dùng chung `A.sessionStats`. Dữ liệu mới trong `S.lessons[..].parts[..]`: `qn` (đúng, tổng), `qw` (câu sai), `sf` (tự chấm); bài cũ không có thì suy từ `res`, `pt`.
+- **Hết phần:** một nút chính (làm nốt, làm lại câu sai hoặc sang phần sau). Danh hiệu chỉ hiện khi đạt mốc và nhận lần đầu (`S.lsRank`). **Hết buổi:** nút chính Sang Buổi kế tiếp, nút phụ Về Trang chủ.
+- **Mini-test, bài kiểm tra** (`A.lessonIsTest`): không trừ tim, không hiện mẹo.
+- **Mẹo:** nằm trên câu hỏi, gập một dòng. Mẹo có sẵn đáp án của câu đang làm thì ẩn (`A.tipLeaks`), mẹo khác kỹ năng cũng ẩn.
+- **Thanh kết quả:** trên điện thoại cuộn lên thì gập một dòng; Xem câu sai tới câu sai đầu tiên; "Còn 1 câu chưa làm" bấm được. Lời thoại mở sau khi kiểm tra.
+- **Điện thoại:** trên câu hỏi chỉ còn thanh đầu trang và một hàng số. Nhãn dạng câu, Hỏi Mentor, Phản ánh nằm dưới câu hỏi.
+- **Nút Quay lại của trình duyệt** (`A.backLayer`): đang mở hộp thoại, tour, ngăn sổ tay, khung chat bé (điện thoại) thì chỉ đóng lớp đó. Lớp mới che cả màn thì gọi hàm này.
+- **Chữ sửa được:** `UI_TEXT` khóa `ls*`.
