@@ -20,7 +20,7 @@
   /* Một việc trong lộ trình, theo khóa: s:buổi, p:đề luyện, pr:làm lại đề, m1/m2:nửa đầu/nửa sau đề thi thử, q:luyện nhanh, d:luyện dạng, r:ôn nhẹ */
   function task(key) {
     const [k, id] = key.split(':');
-    if (k === 's') { const s = A.findSession(id); return s && { key, kind: 'learn', ic: 'book', title: `Học Buổi ${s.no}: ${s.title}`, mins: A.pace ? A.pace.mins(s.mins || 45) : s.mins || 45, note: (() => { const c = A.courseOfSession && A.findCourse(A.courseOfSession(s.id)); return c && +c.mins ? (A.UI_TEXT || {}).appPart || 'trên app' : ''; })(), href: A.url.lesson(id), done: () => A.sessionStats(s).done }; }
+    if (k === 's') { const s = A.findSession(id); return s && { key, kind: 'learn', ic: 'book', title: `Học Buổi ${s.no}${legs().length > 1 ? ` (${legName(A.courseOfSession(s.id))})` : ''}: ${s.title}`, mins: A.pace ? A.pace.mins(s.mins || 45) : s.mins || 45, note: (() => { const c = A.courseOfSession && A.findCourse(A.courseOfSession(s.id)); return c && +c.mins ? (A.UI_TEXT || {}).appPart || 'trên app' : ''; })(), href: A.url.lesson(id), done: () => A.sessionStats(s).done }; }
     if (k === 'p' || k === 'pr') {
       const T = A.PRACTICE.find((x) => x.id === id); if (!T) return null; const m = A.skMeta(T.skill);
       return { key, kind: T.skill, ic: m.icon, title: `${k === 'pr' ? 'Làm lại đề' : 'Luyện đề'} ${T.skill === 'mixed' ? T.title.charAt(0).toLowerCase() + T.title.slice(1) : m.name + ': ' + T.title}`, mins: T.mins + 5, href: A.url.exam(id), note: T.skill === 'mixed' ? A.uiTx('mixPlan') : T.skill === 'speaking' ? 'Ghi âm và tự chấm' : 'Có bấm giờ, xem nhận xét về thời gian sau khi nộp', done: () => tested(id, k === 'pr' ? P().day : null) };
@@ -35,15 +35,17 @@
     if (k === 'r') return { key, kind: 'rest', ic: 'book', title: 'Ôn nhẹ trước ngày thi: xem lại Sổ tay, câu mẫu Viết, mẹo từng dạng câu', mins: 30, href: '#/tien-do', note: 'Hôm nay bạn không cần làm đề mới, nhớ ngủ sớm nhé', manual: true };
     return null;
   }
+  const legName = (id) => { const c = A.findCourse(id) || {}, I = (A.COURSE_INFO || {})[id] || {}; return 'chặng ' + (I.from && I.to ? I.from + '-' + I.to : c.target || ''); };
   const isDone = (t) => t.manual ? !!P().tick[t.key] : t.done();
 
   /* Thứ tự đề luyện: kỹ năng yếu trước (xoay vòng các kỹ năng), trong mỗi kỹ năng ưu tiên độ khó gần mục tiêu */
   /* Lộ trình theo khóa của chính học viên (buổi của khóa đang học); đề VSTEP chỉ xếp khi học viên có VSTEP (A.myExams) */
-  /* Chặng đang học rồi tới các chặng sau đã mua của cùng kỳ thi, dừng ở đầu ra học viên chọn: mục tiêu B2 mà chỉ đếm buổi của chặng B1 thì số "Còn n buổi học" thiếu, không khớp trang Khóa học */
-  const legs = (my) => { const c = A.findCourse(my), P = c && A.pathOf ? A.pathOf(c.exam) : [], i = P.indexOf(my); if (i < 0) return [my];
-    const L = P.slice(i).filter((id) => id === my || ((A.findCourse(id) || {}).owned && A.courseHasLessons(A.findCourse(id)) && A.courseAccess(id) === 'on')), g = String(A.targetField(c.exam).val || ''), k = L.findIndex((id) => String((A.findCourse(id) || {}).target) === g); return k < 0 ? L : L.slice(0, k + 1); };
-  const MS = () => { const my = A.myCourse(); return my ? [].concat(...legs(my).map((id) => A.sessionsOf(id))) : A.sessionsOf(A.MAIN_COURSE).slice(0, Math.max(0, A.rule('trialSes'))); }; /* chưa mua khóa: chỉ các buổi học thử */
-  const vOn = () => A.myExams(A.examList()).includes('VSTEP');
+  /* Các chặng tính vào mục tiêu: A.goalLegs (views/pages.js), chung với trang Khóa học */
+  const legs = () => { const my = A.myCourse(), c = my && A.findCourse(my); if (!c) return []; const L = A.goalLegs(c.exam).L.map((x) => x.id); return L.length ? L : [my]; };
+  const MS = () => (A.myCourse() ? [].concat(...legs().map((id) => A.sessionsOf(id))) : A.sessionsOf(A.MAIN_COURSE).slice(0, Math.max(0, A.rule('trialSes')))); /* chưa mua khóa: chỉ các buổi học thử */
+  const soonN = () => (A.myCourse() ? legs().reduce((n, id) => n + Math.max(0, A.courseTotalN(A.findCourse(id)) - A.sessionsOf(id).length), 0) : 0); /* buổi trong lộ trình nhưng bài chưa mở trên app */
+  /* Đề luyện, thi thử, Luyện nhanh trong lộ trình là đề VSTEP: chỉ xếp khi đang học VSTEP (học cả hai kỳ mà đang ở APTIS thì không trộn đề VSTEP vào) */
+  const vOn = () => { const c = A.findCourse(A.myCourse() || ''); return c ? c.exam === 'VSTEP' : A.myExams(A.examList()).includes('VSTEP'); };
   function practiceOrder() {
     /* Mức đề theo mục tiêu; đang học chặng thấp hơn khóa cao nhất đã mua (vd A2, B1 trong bộ tới B2) thì theo chặng đang học, chặng A2 thêm đề A2 */
     const goal = A.targetField('VSTEP').val, now = A.stageOf('VSTEP'), N = { A2: 0, B1: 1, B2: 2, C1: 3 }, up = A.COURSES.some((c) => c.owned && c.exam === 'VSTEP' && N[c.target] > N[now]), a2 = now === 'A2';
@@ -88,7 +90,7 @@
     return { days: out, over, total, N, need: N ? Math.ceil(total / N / 15) * 15 : 0 };
   }
 
-  const sig = () => [prof().examDate, A.targetField().val, A.targetField('VSTEP').val, P().mins, P().wd.join(''), A.myCourse() ? legs(A.myCourse()).join('+') : '', A.myExams(A.examList()).join('')].join('|');
+  const sig = () => [prof().examDate, A.targetField().val, A.targetField('VSTEP').val, P().mins, P().wd.join(''), legs().join('+'), A.myExams(A.examList()).join('')].join('|');
   /* Chốt việc hôm nay (một lần mỗi ngày, hoặc khi đổi cài đặt) */
   function todayTasks() {
     const pl = P(), td = A.today();
@@ -174,7 +176,7 @@
     const idx = (re) => D.findIndex((o) => o.keys.some((k) => re.test(k)));
     const lastS = D.map((o) => o.keys.some((k) => /^s:/.test(k))).lastIndexOf(true), firstM = idx(/^m1:/);
     const ph = [];
-    if (lastS >= 0) ph.push(['Học nền tảng', 0, lastS, 'Học hết các buổi còn lại của khóa']);
+    if (lastS >= 0) ph.push(['Học nền tảng', 0, lastS, legs().length > 1 ? 'Học hết các buổi còn lại của ' + legs().map(legName).join(', ') : 'Học hết các buổi còn lại của khóa']);
     const p2s = lastS + 1, p2e = firstM > 0 ? firstM - 1 : D.length - 1;
     if (p2e >= p2s) ph.push(['Luyện đề theo kỹ năng', p2s, p2e, 'Ưu tiên kỹ năng đang yếu']);
     if (firstM >= 0) ph.push(['Thi thử, nước rút', Math.max(firstM, p2s > firstM ? p2s : firstM), D.length - 1, 'Thi thử đủ 4 kỹ năng, xem nhận xét về thời gian làm bài']);
@@ -215,7 +217,7 @@
       const week = fut.days.slice(0, 7);
       const dayCard = (o) => `<li class="pl-day${o.rest ? ' rest' : ''}"><div class="pl-dh"><b>${short(o.d)}</b><small>${hm(o.keys.map(task).filter(Boolean).reduce((s, t) => s + t.mins, 0))}</small></div><ul>${o.keys.map(task).filter(Boolean).filter((t) => t.kind !== 'quick').map((t) => `<li><span class="pl-dot k-${t.kind}"></span>${esc(t.title)}</li>`).join('') || '<li class="muted">Luyện nhanh 5 phút</li>'}</ul></li>`;
       return `<section class="pl-hero card pad"><div class="pl-count big"><b>${days}</b><small>ngày đến ngày thi</small></div>
-          <div class="pl-sum"><div class="eyebrow">Thi ngày ${full(exam)} · Mục tiêu ${esc((A.targetField().label ? A.targetField().label + ' ' : '') + A.targetField().val)}</div><h2>Còn ${sesLeft} buổi học, ${mkLeft} đề thi thử</h2>${status}${paceNote}</div>${cam(pj.over.length ? 'think' : 'happy', 84)}</section>
+          <div class="pl-sum"><div class="eyebrow">Thi ngày ${full(exam)} · Mục tiêu ${esc((A.targetField().label ? A.targetField().label + ' ' : '') + (legs().length ? A.goalLegs(A.findCourse(A.myCourse()).exam).goal : A.targetField().val))}</div><h2>Còn ${sesLeft} buổi học${soonN() ? ` (thêm ${soonN()} buổi sắp mở)` : ''}${mkLeft ? `, ${mkLeft} đề thi thử` : ''}</h2>${status}${paceNote}</div>${cam(pj.over.length ? 'think' : 'happy', 84)}</section>
         ${phases(pj)}
         <section class="card pad stack"><div class="row"><div><div class="eyebrow">Hôm nay · ${short(td)}</div><h2 style="font-size:20px">${n === T.length ? 'Xong hết việc hôm nay rồi!' : `Việc hôm nay (${n}/${T.length})`}</h2></div>${n === T.length ? cam('happy', 48) : ''}</div>
           ${pl.wd.includes(td.getDay()) ? '' : '<p class="muted">Hôm nay là ngày nghỉ theo lịch của bạn. Bạn làm Luyện nhanh 5 phút để giữ chuỗi ngày học nhé.</p>'}

@@ -298,9 +298,9 @@
           if (v === '') { save({ exam: '', goal: '' }, { unsure: 0, goal: 0 }); stepSet('exam'); return true; }
           if (v === '?') { save({ exam: '', goal: '' }, { unsure: 1, goal: 0 }); stepSet('exam'); return true; }
           if (v !== X0.S.exam) save({ exam: v, goal: '', now: '', tested: '', nowMode: 'self' }, { unsure: 0, goal: 0, now: 0, score: '' }); else save({}, { unsure: 0 });
-          store.get().gExam = v; store.save(); tSet(null);
+          A.setGuestExam(v); tSet(null);
         }
-        if (k === 'purpose') { const [ex, goal] = v.split(' '); save({ exam: ex, goal: goal || '', now: '', tested: '', nowMode: 'self' }, { unsure: 0, goal: goal ? 1 : 0, now: 0 }); store.get().gExam = ex; store.save(); }
+        if (k === 'purpose') { const [ex, goal] = v.split(' '); save({ exam: ex, goal: goal || '', now: '', tested: '', nowMode: 'self' }, { unsure: 0, goal: goal ? 1 : 0, now: 0 }); A.setGuestExam(ex); }
         if (k === 'goal') save({ goal: v }, { goal: 1 });
         if (k === 'when') save(v === 'none' ? { whenMode: 'none' } : { whenMode: 'range', when: +v }, { when: 1 });
         if (k === 'now') { save({ now: v, nowMode: 'self', tested: '' }, { now: 1, score: '' }); tSet(null); }
@@ -368,7 +368,7 @@
       return `${hero}${ses}${tests}${mods}${end}`;
     },
     onClick(b) {
-      if (b.dataset.gtex) { store.get().gExam = b.dataset.gtex; store.save(); return true; }
+      if (b.dataset.gtex) { A.setGuestExam(b.dataset.gtex); return true; }
       if (b.hasAttribute('data-gxmall')) { try { sessionStorage.setItem('itts-gx-mall', '1'); } catch (e) { /* bỏ qua */ } return true; }
       if (b.dataset.gxtry != null) { try { if (b.dataset.gxtry === '') sessionStorage.removeItem(TRY); else sessionStorage.setItem(TRY, b.dataset.gxtry); } catch (e) { /* bỏ qua */ } return true; }
       return undefined;
@@ -385,7 +385,7 @@
       const X = GS() ? state() : null, fit = X && X.ex === ex && X.goal && X.now ? (() => { const R = runOf(X); return R.ok ? R.courses.map((c) => c.id) : []; })() : [];
       const legs = path.map((c, i) => { const I = (A.COURSE_INFO || {})[c.id] || {}, s = A.courseHasLessons(c) ? A.sessionsOf(c.id)[0] : null, w = A.goalLegWeeks ? A.goalLegWeeks(c.id, hpd) : 0;
         return `<div class="gx-lc${fit.includes(c.id) ? ' fit' : ''}"><span class="gx-lc-n">${i + 1}</span><b>${esc(U('gfLeg', 'Chặng {ten}', { ten: stg(c.id) }))}</b>${fit.includes(c.id) ? `<span class="tag t-grn">${esc(U('gtFit', 'Trong lộ trình của bạn'))}</span>` : ''}
-          <small>${esc(U('gCcDurMo', '{buoi} buổi · khoảng {tuan} tuần', { buoi: c.sessions || A.sessionsOf(c.id).length, tuan: w }))}</small>${I.fit ? `<small>${esc(U('gxFitFor', 'Hợp với: {v}', { v: I.fit }))}</small>` : ''}
+          <small>${esc(U('gCcDurMo', '{buoi} buổi · khoảng {tuan} tuần', { buoi: '\u0001', tuan: w }).replace('\u0001 buổi', A.sesTx(c)).replace('\u0001', c.sessions).replace(/^./, (x) => x.toUpperCase()))}</small>${I.fit ? `<small>${esc(U('gxFitFor', 'Hợp với: {v}', { v: I.fit }))}</small>` : ''}
           <span class="gx-lc-s">${s ? `<a href="${A.url.lesson(s.id)}">${icon.play(14)} ${esc(U('gxTry1', 'Học thử Buổi 1'))}</a>` : esc(U('gxSoon1', 'Đang soạn bài'))} · <a href="${A.url.course(c.id)}">${esc(U('gCcMoreMo', 'Xem chi tiết chặng'))}</a></span></div>`; }).join('');
       const incl = (() => { const TC = A.tryCount ? A.tryCount(ex) : { p: Math.max(0, A.rule('guestPractice')), m: Math.max(0, A.rule('guestMocks')) }; return TC.m ? U('gxIncl', 'Trước khi mua, bạn học thử miễn phí Buổi 1 mỗi chặng, {luyen} đề luyện và {thithu} đề thi thử.', { thithu: TC.m, luyen: TC.p }) : U('gxInclP', 'Trước khi mua, bạn học thử miễn phí Buổi 1 mỗi chặng và {luyen} đề luyện.', { luyen: TC.p }); })();
       return `${A.earlyBanner ? A.earlyBanner() : ''}<section class="gx-paper gx-bleed gx-fhero"><div class="gx-in"><div class="gx-sech"><div>${(A.UI_TEXT || {}).gxFeeEb ? `<div class="gx-eb">${esc(A.UI_TEXT.gxFeeEb)}</div>` : ''}<h1 class="gx-h1">${esc(U('gxFeeH', 'Học phí {kythi}', { kythi: ex }))}</h1><p class="gx-lead">${esc(U('gxFeeS', 'Học được mọi chặng của kỳ thi. Trả một lần, hết hạn không tự trừ tiền.'))}</p></div>${seg}</div>
@@ -397,7 +397,7 @@
     },
     onInput: moInput,
     onClick(b) {
-      if (b.dataset.gtex) { store.get().gExam = b.dataset.gtex; store.save(); return true; }
+      if (b.dataset.gtex) { A.setGuestExam(b.dataset.gtex); return true; }
       if (b.hasAttribute('data-gzalo')) { const ex = A.guestExam ? A.guestExam() : '', box = document.querySelector('.gx-mo'), m = box ? moGet(box.dataset.ex, +box.dataset.gm || 0) : 0, P = m && A.monthPlan ? A.monthPlan(m, box.dataset.ex) : null;
         A.zaloAsk([U('zaloMine', 'Mình đã chọn:'), '- ' + U('zsCat', 'Đang xem học phí {kythi}', { kythi: box ? box.dataset.ex : ex }), P ? '- ' + U('zsMo', 'Đang xem gói {thang} tháng, {gia}', { thang: m, gia: A.money(P.price) }) : ''].filter(Boolean).join('\n'), U('gxFeeT', 'Học phí')); return false; }
       const mc = moClick(b); if (mc !== undefined) return mc;
