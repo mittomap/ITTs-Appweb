@@ -32,7 +32,7 @@
   const toProfile = (S, q) => { const st = A.store.get(), pf = st.profile || (st.profile = {}), all = q === 'buy';
     const had = (pf.goals || {})[S.exam], keep = all && had && had.by === 'self' && fit(S.exam, had.v) !== String(had.v); /* đích tự đặt cao hơn mức đang bán: mua chặng đầu không hạ đích */
     if ((q === 'goal' || all) && S.exam && S.goal && !keep) (pf.goals = pf.goals || {})[S.exam] = { v: String(S.goal), by: 'ask' };
-    if ((q === 'exam' || q === 'goal' || all) && S.exam && !A.COURSES.some((c) => c && c.owned)) st.gExam = S.exam; /* chưa mua gì: Trang chủ, Luyện tập, Tiến độ mở theo kỳ thi vừa chọn */
+    if ((q === 'exam' || q === 'goal' || all) && S.exam && !A.COURSES.some((c) => c && c.owned)) { st.gExam = S.exam; st.gExPick = 1; } /* chưa mua gì: Trang chủ, Luyện tập, Tiến độ mở theo kỳ thi vừa chọn */
     if ((q === 'hpd' || all) && +S.hpd > 0) st.plan = Object.assign(st.plan || {}, { mins: Math.round(+S.hpd * 60) });
     if ((q === 'date' || all) && S.whenMode === 'date' && S.date) pf.examDate = S.date;
     A.store.save(); };
@@ -308,7 +308,7 @@
      bấm "Xem lộ trình đầy đủ" là sang đây với 2 câu đã chọn (chuyên gia trải nghiệm 22/12/2026) */
   A.goalState = {
     get: S0, saved: load, fit,
-    set: (p) => { const S = Object.assign(S0(), p); if ('exam' in p || 'goal' in p) { S.picks = null; S.plan = null; } save(S); if (p.goal) toProfile(S, 'goal'); return S; },
+    set: (p, quiet) => { /* quiet: chỉ mở sẵn trang chọn lộ trình, không ghi thành mục tiêu của học viên */ const S = Object.assign(S0(), p); if ('exam' in p || 'goal' in p) { S.picks = null; S.plan = null; } save(S); if (p.goal && !quiet) toProfile(S, 'goal'); return S; },
     run: (S) => A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), hpd: +S.hpd, pace: S.pace, focus: S.focus, picks: S.picks, plan: S.plan }),
     ladder: (ex) => A.goalLadder(G(), A.goalData(), ex), goals: (ex) => A.goalGoals(G(), A.goalData(), ex), on: () => G().on !== false, testOn: () => (G().test || {}).on !== false
   };

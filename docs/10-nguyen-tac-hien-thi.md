@@ -444,3 +444,10 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Bắt đăng nhập giữa chừng thì xong phải quay lại đúng chỗ, không mất thứ vừa nhập. Nút Quay lại khi hộp đang mở chỉ đóng hộp.
 - Form còn ở bản demo thì có dữ liệu demo ngay dưới, bấm là điền (`A.demoFill`), có công tắc tắt.
 - Việc nhiều bước có khối các bước theo tiến độ thật, bấm được, xong thì tự thu gọn. Không thêm chữ giải thích khi nút đã nói đủ.
+
+## 42. Nút mang theo điều đang nói, mở xong thì báo (22/12/2026, anh: "bấm xem học phí toeic mà nhảy vstep à")
+
+- Nút dẫn sang trang khác phải mang theo kỳ thi, đầu ra, chặng đang nói tới, và nhãn nút ghi rõ ("Xem học phí TOEIC"). Trang đích đang mở sẵn ở kỳ thi khác thì phải đổi theo.
+- Chưa biết kỳ thi thì hỏi lại. Kỳ thi app đặt sẵn không phải là lựa chọn của người dùng.
+- Trợ lý làm giúp việc gì thì nói một câu đã làm gì, chỉ nói khi việc đã xong thật; chưa được thì nói thật và chỉ cách làm tiếp.
+- Con số dự kiến (số buổi) không nói như số đang có: "dự kiến 20 buổi, đang mở dần (hiện có 3 buổi)".

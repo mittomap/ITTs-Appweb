@@ -12,6 +12,7 @@ Anh giao 22/12/2026: bấm bé là có trợ lý trả lời khách và học vi
 | Câu trả lời tự dựng từ dữ liệu đang chạy: giá, chặng, cấu trúc đề, kho đề, Sổ tay; ô số tự động; câu riêng của học viên (hạn gói, buổi nên học, lượt Mentor); mã nút | `src/js/assist-kb.js` |
 | Hiểu câu hỏi (hàm thuần): viết tắt, đồng nghĩa, gõ sai, chấm điểm, luật chuyển người | `src/js/assist-core.js` |
 | Khung chat (`A.assistOpen`), `A.assistReply(câu)`, ghi câu chưa trả lời được | `src/js/assist.js`; bé nổi mở nó ở `tutor.js`; CSS `.as-*` cuối `app.css` |
+| Mở trang giúp: nút nào mở trang nào, đặt đúng kỳ thi, kiểm trang đã mở đúng, câu bé báo, gợi ý hỏi tiếp | `src/js/assist-open.js` (`PAGE`, `A.assistGoTo`); chữ ở `A.ASSIST.btn`, `open`, `pages`, `next`; bong bóng điện thoại `A.tutorSay` (`tutor.js`) |
 | Trang admin: thử hỏi, danh sách, soạn, nhập Excel, câu chưa trả lời được | `src/admin/assist.js` |
 | Máy chủ nhận câu chưa trả lời được | `scripts/apps-script/hoi.gs` (tab Sheet "Tro ly chua biet"); `mentor.gs` chỉ có đoạn rẽ `mentor_hoi_`; `sync.js` đưa lên |
 
@@ -24,6 +25,13 @@ Anh giao 22/12/2026: bấm bé là có trợ lý trả lời khách và học vi
 
 Không gõ tay giá, số điện thoại, quy định đổi trả trong câu trả lời: dùng ô số tự động (`A.assistVars`), để admin đổi giá là bé nói theo. Câu trả lời phải đọc riêng vẫn đúng: đừng mở đầu bằng "Không." khi nhiều cách hỏi cùng dẫn tới.
 
+## Kỳ thi đang nói tới (22/12/2026, anh: "bấm xem học phí toeic mà nhảy vstep")
+
+- Mỗi câu trong đoạn chat ghi kèm `ex` (kỳ thi), `goal` (đầu ra), `cid` (chặng). Thứ tự lấy kỳ thi: tên trong câu hỏi (hoặc mức điểm TOEIC) → kỳ thi đang nói trong chat → tab đang sáng, kỳ thi đã mua hay đã tự chọn (`A.assistExamHere`). Người dùng tự bấm đổi tab thì từ đó theo tab mới. Nhắc nhiều kỳ thi một lúc, hay hỏi B1, B2 sau TOEIC thì coi như chưa rõ.
+- Chưa rõ kỳ thi mà bấm nút cần kỳ thi: bé hỏi lại, **không tự mở VSTEP**. `A.guestExam()` luôn trả về một kỳ thi (VSTEP nếu khách chưa chọn), nên muốn biết khách đã tự chọn chưa thì dùng `A.guestPicked()`; đổi kỳ thi của khách thì gọi `A.setGuestExam()`.
+- Mở trang xong phải kiểm trang đúng kỳ thi rồi mới báo "Mình vừa mở...". Không đúng thì nói chưa mở được, để lại nút. Trang mới có tab kỳ thi: thêm vào `PAGE` (cách đặt kỳ thi, cách nhận ra trang đúng).
+- Số buổi nói với học viên lấy từ `A.sesTx(khóa)` (đếm bài đang có), không lấy thẳng `sessions` là số dự kiến.
+
 ## Dữ liệu, riêng tư
 
 - Đoạn chat ở `sessionStorage itts-as-chat-<tài khoản>`, đóng tab là mất. Câu chưa trả lời được: `localStorage itts-as-miss` và Sheet, đã che số điện thoại, email, không kèm tên; tài khoản mẫu không gửi. Đổi dữ liệu gửi đi thì sửa Chính sách bảo mật của web.
@@ -33,4 +41,5 @@ Không gõ tay giá, số điện thoại, quy định đổi trả trong câu t
 ## Kiểm
 
 - `node scripts/assist-test.js`: bộ câu hỏi mẫu `scripts/fixtures/assist-cau-hoi.json`. Đạt khi trả lời sai = 0 và từ 85% câu trong phạm vi được giúp. Thêm câu trả lời hay sửa luật thì chạy; muốn biết độ đúng thật thì nhờ người khác soạn bộ câu mới, đừng dùng bộ đã chỉnh theo.
-- `node scripts/assist-ui-test.js`: máy chủ `hoi.gs` giả + khung chat máy tính, iPhone, khách, học viên. Smoke-test tự gọi cả hai.
+- `node scripts/assist-ui-test.js`: máy chủ `hoi.gs` giả + khung chat máy tính, iPhone, khách, học viên. Smoke-test tự gọi cả ba.
+- `node scripts/assist-nut-test.js`: từng câu mẫu × ba kỳ thi × từng nút, câu nối tiếp, tự đổi tab, hỏi lại, câu báo, bong bóng điện thoại. Sửa nút, trang có tab kỳ thi thì chạy.
