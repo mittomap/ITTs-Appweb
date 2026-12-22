@@ -26,10 +26,41 @@ Ngoài buổi học: đề Đọc, Nghe của OLMS thành **bài về nhà** (ph
 - **Kết quả:** trang của từng lượt chạy, và [nhật ký](olms-nhat-ky.md) (30 lượt có thay đổi gần nhất). Phần nào đổi cấu trúc thì app chỉ xóa tiến độ của phần đó, phần đổi chỗ thì tiến độ đi theo (dấu `r` của buổi, `src/js/demo.js`). Bài đang giữ được nhắc lại mỗi lượt tới khi OLMS sửa.
 - **Không tự làm được:** bản artifact trên claude.ai (thread đăng trong lần đẩy sau); tên khóa mới trên OLMS chưa có trong bảng `KHOA` của `chuyen.js`; nội dung đã xuất bản từ trang quản trị (`content-data.js`) đè lên file dữ liệu nên buổi đã sửa và xuất bản trong admin sẽ không đổi theo OLMS.
 - **Sửa từng câu lỗi** (đáp án trùng, số câu lệch, thiếu lời dẫn, câu bảo nộp giáo viên): thêm một dòng vào `scripts/olms/sua-cau.js` hoặc `sua-cau-moi.js` (bảng của Pre-VSTEP, APTIS B1, VSTEP B2 từ buổi 25: chữ, lời dẫn, đáp án cũng nhận, tên buổi, trọng tâm, Tự đánh giá, tiêu chí tự chấm) theo khóa/buổi, không sửa thẳng file dữ liệu. OLMS sửa câu đó rồi thì dòng tự hết tác dụng và nhật ký nhắc dọn. File này cũng đổi "câu 5–12" của bài viết, nói nhiều bước thành "hoạt động 2–9" vì app chia trang khác đề giấy.
+- **Lời giải, bài mẫu, mẹo soạn thêm** (23/12/2026): `scripts/olms/loi-giai.json`, gắn bởi `loi-giai.js` ở cuối mỗi lần chuyển. `ex` là lời giải cho câu OLMS bỏ trống hoặc chỉ chép lại đáp án (hơn 1.400 câu); `mau` là bài mẫu và tiêu chí tự chấm viết lại cho dễ hiểu; `meo` thay các mẹo nói luôn đáp án của một câu trong phần (mẹo hiện trước khi làm bài). OLMS viết lời giải thật, đổi câu hay đổi đáp án thì bản soạn thêm tự nhường. Sau mỗi lần chuyển, nhật ký có dòng "còn thiếu lời giải: ...; bài mẫu: ..." để soạn tiếp.
+- **Câu nghe viết chưa có file nghe nhưng đã có chữ người đọc** (lời giải mở đầu "Lời nghe: ...", hoặc bài "Nghe lại và điền" đoạn thoại): máy đọc tạm cả bài, trước mỗi câu đọc số câu (Number 1...); OLMS có file thật thì tự dùng file thật.
+- **Nhờ bên nhập OLMS sửa tại nguồn khi tiện** (app đã tự sửa phần hiển thị): thêm lời giải cho APTIS A2 (khoảng 380 câu trống, 830 câu chỉ chép đáp án); file nghe thật cho buổi 1 APTIS A2 “Nghe lại và điền” và ba bài nghe viết ở buổi 3, 4 APTIS B1; câu APTIS A2 buổi 10 “very tired after the exam” và buổi 21 “make ___” có hai đáp án đúng; lời giải dưới 25 ký tự ở VSTEP (A2 khoảng 995 câu, B1 777, B2 467); hai đề Viết kiểu IELTS ở VSTEP B2 buổi 10 và Thi thử 1; đáp án đúng hay là lựa chọn dài nhất ở kho đề luyện (67% câu).
 - **Vừa sửa luật trong `sua.js`, `sua-cau.js`:** bài OLMS không đổi thì công cụ không dọn lại; chạy một lượt với `LUAT_MOI=1` để áp luật mới cho mọi bài (bài đã sửa tay vẫn giữ).
 - **Kiểm luật gộp:** `node scripts/olms/cap-nhat-test.js` (smoke tự gọi). **Chạy tay trên máy:** `OLMS_USER=... OLMS_PASS=... XEM=1 scripts/olms/chay.sh` (bỏ `XEM=1` là đẩy thật).
 
 Không ghi tài khoản, cookie, dữ liệu thô của OLMS vào repo, nhật ký Actions (repo công khai).
+
+**Dạng bài OLMS và chỗ của nó trên app** (rà 22/12/2026: 1.358 bài, 22 dạng; danh mục đầy đủ `scripts/olms/khung.json`):
+
+| Dạng trên OLMS | Trên app (`kind`) |
+|---|---|
+| multipleChoice | `mc`; nhiều đáp án thì `ms`; có bài đọc thì trong `passage` |
+| theory | `passage` với `plain: 1` (bài giảng); bài mẫu, câu mẫu đi kèm câu hỏi ngay sau nó |
+| vstepReading | `passage`, mỗi câu có `para`, `ev` |
+| sharedAudioMultipleChoice | `passage` chỉ có `audio`, `script` |
+| fillInBlank, listenAndFillInTheBlanks, openEnded | `fill`, `dd`, `open` |
+| tableCompletion, sentenceCompletion | `passage` có bảng giữ nguyên, ô trống đánh số, câu con để điền |
+| dropdown | `dd` |
+| flashcard | `cards`, có phiên âm và tranh |
+| matching | `match`; vế phải dùng lại nhiều lần thì chọn từ danh sách |
+| reorder | `order` |
+| trueFalseNotGiven | `mc` đủ ba lựa chọn khi cả bài có câu Not Given, còn lại `tf` |
+| speakingVstepAptis | `speak` |
+| toeicSpeakingPart1 | `ar` có `checks` |
+| describePicture | `speak` có `img` |
+| aptisWritingPart1, 3, 4 | `mw` (Part 4: hai email) |
+| aptisWritingPart2 | `write` |
+| sentenceOrdering | chưa đưa lên: OLMS chưa lưu thứ tự đúng nên không chấm được |
+
+**Gặp dạng, trường, giá trị hay kiểu chữ chưa có trong danh mục:** `khung.js` báo tên, phần đó giữ bản đang có trên app, các phần khác vẫn cập nhật bình thường. Làm thêm vào `chuyen.js` (và app nếu cần) rồi ghi vào `khung.json`: `node scripts/olms/khung.js <thư mục dữ liệu> --them`. `bo` là thứ cố ý bỏ qua, `chua` là thứ đã biết mà app chưa có chỗ hiện (video gắn vào bài, file đính kèm lời giải; hiện chỉ có ở 11 bài thử ngoài khóa học).
+
+**Thuộc tính đã giữ đủ:** chữ đỏ, chữ xanh trong bài giảng, phiên âm trên thẻ từ, lưu ý sau bài mẫu, tiêu chí tự nghe lại của bài đọc to, câu dẫn chứng của từng câu hỏi, số câu ghi trong đề ("(Câu 9)"), lời thoại, thời gian gợi ý.
+
+**Phần nhắc "tranh", "ảnh" mà không kèm tranh:** chỉ giữ lại khi thật sự phải nhìn tranh. Câu sắp xếp, câu có file nghe, tranh đã tả bằng lời thì vẫn đưa lên.
 
 **Bài nghe thiếu file:** phần nghe có trang "Trước khi nghe" mà OLMS chưa có file nghe thì công cụ chưa đưa lên app, nhật ký ghi "chưa có file nghe trên OLMS"; các phần sau tự đánh số lại. OLMS có file thì lượt sau tự lên. Trang chỉ có lời thoại trong lời giải thì app đọc bằng giọng máy.
 

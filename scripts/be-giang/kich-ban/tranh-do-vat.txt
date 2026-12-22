@@ -81,6 +81,8 @@ bảng: Không ai đang làm việc đó
 tranh: toShelf
 +x {s:are being} moved
 cam buồn: Bẫy hay gặp đó! [[The boxes are being moved]] nghĩa là có người đang chuyển hộp. Tranh này không có ai cả.
+bảng: Hộp đã nằm sẵn trên kệ
+tranh: toShelf
 +v {d:have been} placed
 cam vui: Hộp đã nằm sẵn trên kệ, nên chọn câu B.
 
@@ -95,6 +97,8 @@ bảng: Kệ không trống
 tranh: toShelf
 +x The shelf is {s:empty}
 cam buồn: [[Empty]] nghĩa là trống, mà trên kệ đang có hộp.
+bảng: Hộp đã nằm sẵn trên kệ
+tranh: toShelf
 +v {d:have been} placed
 cam vui: Vì vậy câu đúng là câu B.
 

@@ -28,7 +28,7 @@ const THAY = [
   /* ghi chú nội bộ, chữ cụt, tên phần */
   [b1 + 14, ' (câu Academic soạn thêm)', ''], [b1 + 23, ' (thang do Academic soạn thêm)', ''], ...[17, 22].map((n) => [b1 + n, 'Mở bài trước giây', 'Mở bài 15 giây']),
   [b1 + 10, '\nDạng so sánh hơn của.', ''], [b1 + 11, '\nSo sánh nhất của.', ''], [b1 + 18, '\nChia động từ.', ''],
-  [b2 + 14, 'từ của Phần A', 'từ của Phần 2–4'], [b2 + 18, '| Bài 2 |', '| Phần 2 |'], [b2 + 18, '| Bài 3 |', '| Phần 3 |'], [b2 + 24, /Nghe lại đoạn ghi âm(?:, | )24\.2/, 'Nghe lại 2 đoạn ghi âm'],
+  [b2 + 14, 'từ của Phần A', 'từ của Phần 2–4'], [b2 + 18, '| Bài 2 |', '| Phần 2 |'], [b2 + 18, '| Bài 3 |', '| Phần 3 |'], 
   [b2 + 17, 'lỡ 1 câu ở Phần 3', 'lỡ 1 câu ở Nghe Phần 3'], ...[1, 2, 3].map((n) => [b2 + 19, `(Phần ${n})`, `(Nói Phần ${n})`]), [b2 + 19, 'dù có 4 phút cho chủ đề', 'dù có 3 phút để nói'],
   [b2 + 17, 'nghe lại Phần 3 của Buổi 8, 12, 17', 'nghe lại các bài Nghe Phần 3 (bài nói dài) của Buổi 8, 12, 14, 17'],
   [b1 + 13, 'nghe kiểm tra rồi đọc theo.', 'rồi sang hoạt động sau để nghe kiểm tra và đọc theo.'], [b1 + 13, 'Nghe phần 1, thử đoán lời khuyên, rồi mới nghe phần 2.', 'Nghe Đoạn 1, thử đoán lời khuyên, rồi mới nghe Đoạn 2.'], [b1 + 13, 'rồi nghe phần 2 để kiểm tra', 'rồi nghe Đoạn 2 để kiểm tra'],
@@ -61,6 +61,7 @@ const DE = [
 ];
 const THEM = [[b1 + 18, 'Nêu lý do', ['as', 'since']], [b1 + 10, 'ngày/tháng, ví dụ 25/5', ['13/03']], [b1 + 10, 'phân số, ví dụ 1/2', ['¾']], [b1 + 20, '& Thursdays', ['Tuesday']], [b1 + 20, 'Try the tips for', ['one month', '1 month', 'month']], [b1 + 20, 'put phone on the', ['the other side']]];
 const MOI = require('./sua-cau-moi.js'); THAY.push(...MOI.THAY); DE.push(...MOI.DE); THEM.push(...MOI.THEM);
+const PRE = require('./sua-cau-pre.js'); THAY.push(...PRE.THAY); DE.push(...PRE.DE); THEM.push(...PRE.THEM); MOI.CAU.push(...PRE.CAU); MOI.BOT.push(...PRE.BOT);
 /* thiếu câu của người A nên cả hai lựa chọn đều đúng: lấy câu A trong lời giải lên đề */
 const CAU_A = /\(A: ([^)]+)\)\s*$/;
 
@@ -89,6 +90,22 @@ module.exports = (R, walk, log) => {
   Object.values(B).forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => { const m = g.kind === 'speak' && /(?:Nói|trong) (\d+) giây/.exec(g.q || ''); if (m && +m[1] >= 10) g.lim = +m[1]; if (Array.isArray(g.text)) g.text = g.text.filter((x) => !/^- Tìm chỗ tô màu: đỏ là chỗ sai/.test(x)); })));
   /* bài mẫu ngắn hơn số từ tối thiểu thì học viên viết đúng như mẫu vẫn bị báo thiếu */
   Object.values(B).forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => { const n = g.kind === 'write' && g.sample ? g.sample.trim().split(/\s+/).length : 0; if (n && g.min > n) g.min = n; })));
+  /* OLMS tách bài nhiều câu thành từng trang: chỉ trang đầu còn lệnh, trang nghe viết gọn không ghi phải viết gì, trang hỏi về bài nghe trước không có file nghe */
+  const VI = /[ạảãàáâậầấẩẫăắằặẳẵóòọõỏôộổỗồốơờớợởỡéèẻẹẽêếềệểễúùụủũưựữửừứíìịỉĩýỳỷỵỹđ]/i, chuDe = (g, q) => [g.p, g.instr, q.p].filter(Boolean).join(' ').replace(/^Câu \d+$|\(\d từ\)/gm, '');
+  if (B[PRE.O6.k]) B[PRE.O6.k].parts[PRE.O6.phan - 1].pages.forEach((g) => { if (g.kind === 'open' && /^____$/.test(g.p || '') && PRE.O6.o[g.a]) g.p = `Nghe và viết gọn thông tin này. ${PRE.O6.o[g.a]}: ____`; });
+  PRE.LENH.forEach(([k, n, loai, lenh]) => { if (!B[k]) return; let co = 0; const p = B[k].parts[n - 1]; if (p) p.pages.forEach((g) => { const q = g.qs ? (g.qs.length === 1 && g.qs[0]) : g; if (!q || q.kind !== loai || VI.test(chuDe(g, q).replace(/(?<![\p{L}])\p{Lu}[\p{L}]*/gu, ''))) return; co++; q.p = lenh + (q.p && !/^Câu \d+$/.test(q.p) ? '\n' + q.p : ''); }); if (!co) het(k, n, lenh); });
+  PRE.NGHE.forEach(([k, n, x]) => { if (!B[k]) return; const P = B[k].parts[n - 1].pages, i = P.findIndex((g) => JSON.stringify(g).includes(x)), t = P[i - 1]; if (i < 1 || P[i].audio || !t || !t.audio) return het(k, n, x); P[i].audio = t.audio; if (t.script) P[i].script = t.script; });
+  /* câu 2 trở đi lặp lại nguyên câu lệnh đã có ở đầu trang */
+  Object.values(B).forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => { const Q = g.qs || []; if (Q.length < 3 || !g.p) return; const S = Q.slice(1).map((q) => q.p || ''); let i = 0; while (S.every((x) => x[i] && x[i] === S[0][i])) i++; const d = S[0].slice(0, i), het2 = S.every((x) => x === S[0]) && Q[0].p === ''; const m = het2 ? d : (/^[\s\S]*(?:[.:)]\s|\n)/.exec(d) || [''])[0]; if (m.length < 14 || !VI.test(m) || (Q[0].p || '').startsWith(m)) return; Q.slice(1).forEach((q) => { q.p = q.p.slice(m.length); }); })));
+  /* tiêu chí "Nhắc lại đủ N từ" đếm theo dòng gợi ý, dòng có 2 từ thì lệch: đếm theo bài mẫu. Bài mẫu ghép bằng dấu phẩy sau câu đã có dấu */
+  Object.values(B).forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => { if (g.kind !== 'speak' || !g.sample) return; g.sample = g.sample.replace(/([.,?!]),(?= )/g, '$1'); const n = g.sample.split(/, | – | · |\n/).filter((x) => x.trim()).length; g.checks = (g.checks || []).map((c) => c.replace(/^(Nhắc lại đủ )\d+( từ,)/, `$1${n}$2`)); })));
+  /* nối câu với biển báo: mỗi lựa chọn là cả nội dung biển, dài và lặp ở mọi câu → biển báo hiện thành khối ở trên, lựa chọn chỉ còn tên biển */
+  Object.values(B).forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => { const Q = g.qs || []; if (g.text || Q.length < 3 || !Q.every((q) => q.kind === 'dd' && q.blanks.length === 1)) return; const L = Q.map((q) => [q.blanks[0][0], ...q.blanks[0][1]].sort()); if (!L[0].every((x) => /^[A-L]\. /.test(x)) || L[0].join('').length / L[0].length < 35 || L.some((x) => x.join() !== L[0].join())) return;
+    const ngan = (x) => x.replace(/^([A-L]\. .{3,}?)(?:[:!.]| – ).*$/s, '$1').trim(); if (new Set(L[0].map(ngan)).size !== L[0].length) return; g.text = L[0].map((x) => x.replace(/^([A-L])\. /, '**$1.** ')); g.title = g.title || 'Các biển báo'; Q.forEach((q) => { q.blanks = [[ngan(q.blanks[0][0]), q.blanks[0][1].map(ngan)]]; }); })));
+  /* OLMS (tối 22/12) chuyển từ gợi ý của câu điền, câu xếp từ sang dòng đầu lời giải: thiếu nó thì không làm được (hoặc ra hai đáp án), đưa lại lên đề */
+  Object.keys(B).filter((k) => k.startsWith('vstep-a2/')).forEach((k) => B[k].parts.forEach((p) => p.pages.forEach((g) => (g.qs || [g]).forEach((q) => { if (q.kind !== 'fill' && q.kind !== 'order') return;
+    const [d, ...r] = String(q.ex || '').split('\n'); if (!r.length || !r[0].trim() || d.length > 90 || !(/ \/ |^[✓✗○♥]/.test(d) || /đồ đựng/.test(q.p || ''))) return;
+    q.ex = r.join('\n'); if (!/theo YES\/NO|[✓✗]$/.test(d)) q.p = (q.p ? q.p.replace(/\s*$/, '\n') : '') + 'Gợi ý: ' + d.trim().replace(/\.$/, ''); }))));
   /* từ gợi ý nằm ở dòng đầu lời giải đã đưa lên đề (CAU, DE) thì bỏ khỏi lời giải */
   Object.values(B).forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => (g.qs || []).forEach((q) => { const [d, ...r] = String(q.ex || '').split('\n'); if (r.length && d.length > 8 && / \/ .*\(/.test(d) && (q.p || '').startsWith(d.replace(/\.$/, '').slice(0, 12))) q.ex = r.join('\n'); }))));
   Object.values(B).forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => (g.qs || []).forEach((q) => { const m = q.opts && /^Chọn câu đúng\.?$/.test(q.p || '') && (q.ex || '').match(CAU_A); if (m) { q.p = `A: ${m[1]} B: ___`; q.ex = q.ex.replace(CAU_A, '').trim(); } }))));

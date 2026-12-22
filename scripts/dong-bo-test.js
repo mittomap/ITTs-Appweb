@@ -61,6 +61,7 @@ const boChuThich = (s) => s.replace(/\/\*[\s\S]*?\*\//g, (x) => x.replace(/[^\n]
   canh(cuAnh, 'ảnh Sổ tay mới bằng màn hình (ONLY=<mã> node scripts/guidebook/build.js để chụp lại)');
   /* 7. Phía web: app đổi mà web còn trỏ link cũ thì lỗi ở đây; giá, ảnh web chậm hơn app thì báo XEM (--chat: lỗi) */
   const kw = WEB && path.join(WEB, 'scripts/kiem-tra-dong-bo.js');
-  if (kw && fs.existsSync(kw)) { console.log('--- phía web'); const r = require('child_process').spawnSync(process.execPath, [kw, ROOT, ...(CHAT ? ['--chat'] : [])], { stdio: 'inherit', env: { ...process.env, TU_APP: '1' } }); if (r.status) fail++; }
+  /* CI chỉ cài Playwright ở repo app: chỉ cho phía web chỗ tìm, không thì mọi lượt CI đỏ */
+  if (kw && fs.existsSync(kw)) { console.log('--- phía web'); const r = require('child_process').spawnSync(process.execPath, [kw, ROOT, ...(CHAT ? ['--chat'] : [])], { stdio: 'inherit', env: { ...process.env, TU_APP: '1', NODE_PATH: [path.resolve(require.resolve('playwright'), '../..'), process.env.NODE_PATH].filter(Boolean).join(path.delimiter) } }); if (r.status) fail++; }
   console.log(fail ? `${fail} mục lệch` : 'đồng bộ trong app: đạt'); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

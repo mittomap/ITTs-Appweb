@@ -75,7 +75,7 @@
   /* ---------- Chữ có màu theo từ loại ---------- */
   /* n danh từ, v động từ, a tính từ, r trạng từ, k ý cần nhớ; s = chỗ sai (đỏ, gạch ngang), d = chỗ đúng (xanh lá). Đỏ và xanh lá chỉ dùng cho sai và đúng. */
   const MC = { n: ['#DCEBFF', '#1D4ED8'], v: ['#D3F1F3', '#0B6570'], a: ['#FFE7CC', '#9A4400'], r: ['#FBE2F0', '#9C1F69'], k: ['#EFE7FF', '#5B21B6'], s: ['#FFE1DE', '#B3261E'], d: ['#DDF5E1', '#17692C'], '': ['', INK] };
-  const tach = (s) => { const o = []; s.split(/(\{\w:[^}]*\})/).forEach((x) => { if (!x) return; const m = x.match(/^\{(\w):([^}]*)\}$/); o.push(m ? { k: m[1], x: m[2] } : { k: '', x }); }); return o; };
+  const tach = (s) => { const o = []; s.split(/(\{\w:[^}]*\})/).forEach((x) => { if (!x) return; const m = x.match(/^\{(\w):([^}]*)\}$/); const c = o[o.length - 1], q = !m && c && c.k && x.match(/^[.,;:?!]+/); if (q) { c.x += q[0]; x = x.slice(q[0].length); } /* dấu câu nằm luôn trong ô màu, không hở */ if (x) o.push(m ? { k: m[1], x: m[2] } : { k: '', x }); }); return o; };
   const font = (z, w = 600) => (g.font = `${w} ${z}px ${F}`);
   const rong = (T, z) => { font(z); return T.reduce((s, x) => s + g.measureText(x.x).width + (x.k ? z * 0.56 : 0), 0); };
   /* Vẽ một dòng, hien 0..1 = phần đã viết ra; sang [a, b, p] = đoạn chữ đang được đọc tới */
@@ -89,10 +89,13 @@
   /* Chia một dòng thành nhiều hàng khi dài quá R: [{ T, off }], off = vị trí chữ đầu hàng trong cả dòng */
   function chia(T, z, R) {
     const o = []; let h = { T: [], off: 0 }, n = 0; const gon = () => { const c = h.T[h.T.length - 1]; if (c) c.x = c.x.replace(/ +$/, ''); if (h.T.some((q) => q.x)) o.push(h); };
-    T.forEach((q) => (q.k && rong([q], z) <= R ? [q.x] : q.x.split(/(?<= )(?! )/)).forEach((w, i) => { const c = h.T[h.T.length - 1], thu = i && c ? [...h.T.slice(0, -1), { k: q.k, x: c.x + w.trimEnd() }] : [...h.T, { k: q.k, x: w.trimEnd() }]; if (h.T.length && w.trim() && /[\p{L}\d_=→+]/u.test(w) && rong(thu, z) > R) { gon(); h = { T: [{ k: q.k, x: w }], off: n }; } else if (i && c) c.x += w; else h.T.push({ k: q.k, x: w }); n += w.length; }));
+    T.forEach((q) => (q.k && rong([q], z) <= R ? [q.x] : q.x.split(/(?<= )(?! )/)).forEach((w, i) => { const c = h.T[h.T.length - 1], thu = i && c ? [...h.T.slice(0, -1), { k: q.k, x: c.x + w.trimEnd() }] : [...h.T, { k: q.k, x: w.trimEnd() }]; if (h.T.length && w.trim() && /[\p{L}\d_=→+]/u.test(w) && rong(thu, z) > R) { const mt = c.k ? null : c.x.match(/→ *$/), dt = mt && c.x.trim() !== '→' || mt && h.T.length > 1 ? mt[0] : ''; /* mũi tên đi cùng chữ sau nó */ if (dt) c.x = c.x.slice(0, -dt.length); gon(); h = { T: dt ? [{ k: '', x: dt }, { k: q.k, x: w }] : [{ k: q.k, x: w }], off: n - dt.length }; } else if (i && c) c.x += w; else h.T.push({ k: q.k, x: w }); n += w.length; }));
     gon(); return o;
   }
   const xuong = (s, z, R, w = 500) => { font(z, w); const o = []; let l = ''; s.split(' ').forEach((x) => { const n = l ? l + ' ' + x : x; if (g.measureText(n).width > R && l) { o.push(l); l = x; } else l = n; }); if (l) o.push(l); return o; };
+
+  /* Như xuong nhưng các hàng dài gần bằng nhau, không để một chữ lẻ ở hàng cuối */
+  const can = (s, z, R, w) => { const n = xuong(s, z, R, w).length; let r = R; while (r > 120 && xuong(s, z, r - 8, w).length === n && (font(z, w), xuong(s, z, r - 8, w).every((l) => g.measureText(l).width <= r - 8))) r -= 8; return xuong(s, z, r, w); };
 
   /* ---------- Phông nền ---------- */
   const BX = 44, BY = 40, BW = 836, BH = 500; /* bảng */
@@ -148,9 +151,9 @@
   /* Xếp bảng một lần: chữ to nhất còn vừa (68 xuống 44, điện thoại vẫn đọc được), dòng dài thì xuống hàng, chừa chỗ cho hình */
   function xep(B) {
     const hv = B.hinh.reduce((n, x) => Math.max(n, x.x.split(/\s+/).length), 0), z0 = 46, day1 = BY + BH - 22;
-    const thu = (goc, dun, tu, den, boHinh) => {
+    const thu = (goc, dun, tu, den, boHinh, tw = 400) => {
       const X = { z0, goc, tr: 0 }; X.tieu = xuong(B.title, z0, BW - 84 - (goc ? hv * 82 + 10 : 0), 700); X.y0 = BY + 68 + (X.tieu.length - 1) * 54 + 24; const y = X.y0 + 18;
-      if (B.tranh && !dun) { X.tw = 400; X.th = 283; X.tr = 428; X.tx = BX + 36; X.ty = y + 18; }
+      if (B.tranh && !dun) { X.tw = tw; X.th = tw * 320 / 452; X.tr = tw + 28; X.tx = BX + 36; X.ty = y + 18; }
       if (B.tranh && !B.lines.length) { X.th = Math.min(350, day1 - y); X.tw = X.th * 452 / 320; X.tx = BX + (BW - X.tw) / 2; X.ty = y; X.z = tu; X.d = []; return X; } /* chỉ có tranh: vẽ to giữa bảng */
       for (let z = tu; z >= den; z -= 2) {
         const H = B.lines.map((l) => chia(l.T, z, BW - 86 - X.tr - (l.dau ? 66 : 0))), cao = H.reduce((n, h) => n + h.length * z * 1.45, 0) + Math.max(0, H.length - 1) * z * 0.36, chua = hv && !goc && !boHinh ? 146 : 0; let con = day1 - y - cao - chua, dau = y;
@@ -159,7 +162,7 @@
         if (hv && !goc) { const tren = c - (H.length ? 0 : z * 0.2), tr = day1 - tren; X.zh = Math.min(170, tr * 0.74, (BW - 90) / (hv * 1.45)); X.yh = tren + tr / 2; } return X;
       } return null;
     };
-    const X = (B.tranh && (thu(false, false, 64, 52) || thu(false, true, 52, 48) || thu(false, false, 50, 46))) || (!B.tranh && ((hv && thu(false, false, 68, 48)) || thu(!!hv, false, 68, 48) || thu(false, false, 60, 46, 1))); if (!X) throw new Error('Bảng "' + B.title + '" nhiều chữ quá, tách bớt sang bảng khác'); return X;
+    const X = (B.tranh && (thu(false, false, 64, 52, 0, 490) || thu(false, false, 64, 52, 0, 450) || thu(false, false, 64, 52) || thu(false, true, 52, 48) || thu(false, false, 50, 46))) || (!B.tranh && ((hv && thu(false, false, 68, 48)) || thu(!!hv, false, 68, 48) || thu(false, false, 60, 46, 1))); if (!X) throw new Error('Bảng "' + B.title + '" nhiều chữ quá, tách bớt sang bảng khác'); return X;
   }
 
   /* Cảnh lớp: bảng và giảng viên */
@@ -184,7 +187,7 @@
     be({ be: D.gv, x: 1068, y: 628, s: 292, t, noi, mo, tron: TRON(t), xuc: noi || t - Nc.t1 < 1.2 ? xuc : xuc === 'buon' ? '' : xuc, mat: chi.m > 0.3 ? [-1, kep((chi.y - 380) / 260, -1, 1)] : [Math.sin(t * 0.7) * 0.25, 0], tay: chi.m > 0 ? [chi.x + 6, chi.y, chi.m] : null, vay: noi && xuc === 'chao' && t - Nc.t < 2.2, hoan: S.kind === 'ok' && u < 1.6, nghiCam: xuc === 'nghi' && chi.m <= 0, nghieng: S.kind === 'no' && u < 1.3 ? Math.sin(u / 1.3 * Math.PI) * 0.1 : xuc === 'nghi' ? 0.05 : 0, nhay });
     if (S.kind === 'ok') phaohoa(t, t0, ['#FF8A3D', '#FFD43B', '#22A447', '#4DABF7', '#E64980']);
     /* nhãn câu trả lời của học viên */
-    if (S.tag) { const q = nay(u / 0.5), z = 43, L = xuong(S.tag, z, 290, 700); font(z, 700); const w = Math.max(...L.map((l) => g.measureText(l).width)) + 92, h = L.length * 52 + 22, x = Math.min(1074, W - 16 - w / 2), y = 300 - h; g.save(); g.translate(x, y + h / 2); g.scale(q, q); g.translate(-w / 2, -h / 2); g.shadowColor = 'rgba(80,50,20,.18)'; g.shadowBlur = 14; g.shadowOffsetY = 4; rr(0, 0, w, h, 32); g.fillStyle = '#fff'; g.fill(); g.shadowColor = 'transparent'; g.translate(40, h / 2); g.fillStyle = S.kind === 'ok' ? '#22A447' : '#E03131'; g.beginPath(); g.arc(0, 0, 20, 0, TAU); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); if (S.kind === 'ok') { g.moveTo(-8, 1); g.lineTo(-2, 7); g.lineTo(9, -7); } else { g.moveTo(-7, -7); g.lineTo(7, 7); g.moveTo(7, -7); g.lineTo(-7, 7); } g.stroke(); g.fillStyle = INK; font(z, 700); L.forEach((l, i) => g.fillText(l, 34, (i - (L.length - 1) / 2) * 52 + 15)); g.restore(); }
+    if (S.tag) { const q = nay(u / 0.5), z = 43, L = can(S.tag, z, 290, 700); font(z, 700); const w = Math.max(...L.map((l) => g.measureText(l).width)) + 92, h = L.length * 52 + 22, x = Math.min(1074, W - 16 - w / 2), y = 300 - h; g.save(); g.translate(x, y + h / 2); g.scale(q, q); g.translate(-w / 2, -h / 2); g.shadowColor = 'rgba(80,50,20,.18)'; g.shadowBlur = 14; g.shadowOffsetY = 4; rr(0, 0, w, h, 32); g.fillStyle = '#fff'; g.fill(); g.shadowColor = 'transparent'; g.translate(40, h / 2); g.fillStyle = S.kind === 'ok' ? '#22A447' : '#E03131'; g.beginPath(); g.arc(0, 0, 20, 0, TAU); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); if (S.kind === 'ok') { g.moveTo(-8, 1); g.lineTo(-2, 7); g.lineTo(9, -7); } else { g.moveTo(-7, -7); g.lineTo(7, 7); g.moveTo(7, -7); g.lineTo(-7, 7); } g.stroke(); g.fillStyle = INK; font(z, 700); L.forEach((l, i) => g.fillText(l, 34, (i - (L.length - 1) / 2) * 52 + 15)); g.restore(); }
     phude(t, N);
   }
   /* Lời đang nói, tiếng Anh in đậm */

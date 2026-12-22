@@ -46,7 +46,7 @@ Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`)
 
 | Dữ liệu | File |
 |---|---|
-| Nội dung buổi khóa chính `A.VSTEP_SESSIONS` (vstep-b1) | `sessions-vstep-b1.js` (từ OLMS, tự cập nhật mỗi sáng: `.github/workflows/olms.yml` → `scripts/olms/chay.sh`, docs/06 mục "Nội dung lấy từ OLMS") |
+| Nội dung buổi khóa chính `A.VSTEP_SESSIONS` (vstep-b1) | `sessions-vstep-b1.js` (từ OLMS, tự cập nhật mỗi sáng: `.github/workflows/olms.yml` → `scripts/olms/chay.sh`, docs/06 mục "Nội dung lấy từ OLMS"). Công cụ trong `scripts/olms/`: `chuyen.js` đổi định dạng, `khung.js` + `khung.json` danh mục dạng bài đã biết, `sua.js` + `sua-cau*.js` luật sửa (`sua-cau-pre.js`: Pre-VSTEP), `loi-giai.js` + `loi-giai.json` lời giải, bài mẫu, mẹo soạn thêm, `cap-nhat.js` gộp vào app |
 | Nội dung buổi khóa phụ `A.COURSE_SESSIONS[<mã>]` (tải sau ở bản đóng gói) | `sessions-vstep-{a2,b2}.js`, `sessions-aptis-{a2,b1,b1ft,b2}.js`. Khóa `vstep-b1ct`, `vstep-b2ct` (Cấp tốc) chưa có file nội dung buổi, chỉ có lộ trình trong `roadmap.js`. `vstep-ld` (Luyện đề) đã bỏ 17/12, `content.js` (`GONE`) tự lọc khỏi nháp cũ |
 | Đề luyện `A.PRACTICE` | `practice.js`, `practice2.js`, `practice-olms.js` (sinh từ OLMS), `extra.js`, `practice-aptis.js`; đề Tổng hợp (`skill: 'mixed'`, `blocks`): `practice-mix.js` |
 | Đề thi thử `A.MOCKS` | `mock1.js` … `mock5.js`, `mock-aptis.js` |
