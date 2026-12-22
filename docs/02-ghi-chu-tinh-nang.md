@@ -173,6 +173,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 
 ### 6. Sổ câu sai
 - **Mô tả:** Ba sổ riêng: buổi học (theo khóa), Luyện tập, Thi thử. Lọc theo buổi/kỹ năng/trạng thái; nút Sửa câu sai, Làm lại câu này, Đã hiểu, Hỏi Mentor câu này. Làm lại đúng thì sang Đã xong.
+- **Đơn vị đếm là câu** (22/12/2026): bài đọc, bài nghe sai 6 câu thì tính 6 (`A.mistakes.qn`), khớp màn cuối bài.
 - **File chính:** `src/js/views/mistakes.js` (buổi học, đọc từ `S.lessons`), `src/js/views/wbook.js` (Luyện tập, Thi thử).
 - **Dữ liệu:** buổi học trong `S.lessons`; Luyện tập `S.pwrong`; Thi thử `S.mwrong` (mỗi câu lưu bản chụp đề, phương án, đáp án, giải thích). Bộ lọc ở `sessionStorage` (`itts-mk`, `itts-wb-p|m`).
 - **Giới hạn:** Viết, Nói, Flashcard không vào sổ (tự chấm).
@@ -503,8 +504,9 @@ Nguyên tắc: mỗi đoạn chữ phải hợp với người đọc thật (h�
 
 ## Tour hướng dẫn, chọn bé lần đầu, mẹo theo dạng bài (13/12/2026)
 
-- **Tour chính (Trang chủ, 8 bước, thêm bước Nhà tiên tri 13/12):** mở đầu bằng **màn chọn bé**: 3 bé tự giới thiệu đúng tính cách (câu `pitch` trong `BUDDIES`), bấm bé nào là áp ngay tên, màu nhấn và giọng của bé đó để xem thử; nút “Chọn Bé …” hoặc “Để sau” (giữ bé đang chọn, mặc định Bé Cam). Bé được chọn dẫn tiếp: Học tiếp, Việc hôm nay, Nhà tiên tri (tỷ lệ đậu), các khu của app (cả menu một bước), chuỗi ngày và XP, nhắn Tutor, nút dấu hỏi. Lý do rút từ 14 còn 7 bước: học viên mới chỉ nhớ vài chỗ chính, chi tiết từng khu để dành lúc lần đầu mở khu đó.
-- **Tour ngắn từng trang (2–3 bước, tự chạy lần đầu vào trang):** Khóa học (danh sách buổi, tab thông tin, Sổ câu sai), Trong buổi học (thẻ tiến trình và tim, danh sách buổi/phần, Sổ tay), Luyện tập (Luyện nhanh 5 phút, điểm mạnh yếu, Bộ đếm), Thi thử (luật thi như thật, Sổ câu sai).
+- **Từ 22/12/2026: chỉ tour Trang chủ tự chạy, 4 bước, một lần cho mỗi tài khoản.** "Để sau" hay nút đóng là đóng hẳn. `itts-tour-state` đồng bộ theo tài khoản (`dong-bo.js`) nên máy thứ hai không chạy lại. Tour các trang khác, các bước `on: false` chỉ mở bằng nút dấu hỏi.
+- **Tour chính (Trang chủ, bản 13/12, 8 bước):** mở đầu bằng **màn chọn bé**: 3 bé tự giới thiệu đúng tính cách (câu `pitch` trong `BUDDIES`), bấm bé nào là áp ngay tên, màu nhấn và giọng của bé đó để xem thử; nút “Chọn Bé …” hoặc “Để sau” (giữ bé đang chọn, mặc định Bé Cam). Bé được chọn dẫn tiếp: Học tiếp, Việc hôm nay, Nhà tiên tri (tỷ lệ đậu), các khu của app (cả menu một bước), chuỗi ngày và XP, nhắn Tutor, nút dấu hỏi. Lý do rút từ 14 còn 7 bước: học viên mới chỉ nhớ vài chỗ chính, chi tiết từng khu để dành lúc lần đầu mở khu đó.
+- **Tour ngắn từng trang (2–3 bước, mở bằng nút dấu hỏi):** Khóa học (danh sách buổi, tab thông tin, Sổ câu sai), Trong buổi học (thẻ tiến trình và tim, danh sách buổi/phần, Sổ tay), Luyện tập (Luyện nhanh 5 phút, điểm mạnh yếu, Bộ đếm), Thi thử (luật thi như thật, Sổ câu sai).
 - **Mẹo lần đầu theo dạng bài:** lần đầu gặp một dạng câu hỏi (20 question template + Flashcard, Lý thuyết, Lời thoại, Gõ đáp án, Luyện nói, Luyện viết) hoặc một loại phần học (Vocabulary, Noticing, Grammar, Practice, luyện dạng đề, Nghe, Đọc, Viết, Nói, Chữa lỗi, Chiến lược), bé nói 1–2 câu cách làm ngay trên câu đó, thay câu cổ vũ thường lệ, có nút “Đã hiểu”. Không che màn hình. Nút dấu hỏi cạnh nhãn dạng câu (buổi học và đề luyện) mở lại mẹo bất cứ lúc nào.
 - **Cách làm đề thi thử (13/12/2026):** màn trước giờ thi (cả VSTEP và A2/APTIS) có khối **Cách làm từng dạng câu**, tự liệt kê đúng các dạng có trong đề đó (Chọn đáp án, Nghe rồi chọn, Đọc bài rồi chọn, Điền từ vào đoạn văn, Nối với thông báo, Điền thông tin, Viết câu từ gợi ý, Viết bài, Nói), mỗi dạng 1 câu cách thao tác; các luật thi cũ gom dưới tiêu đề **Lưu ý khi thi**. Đang thi, nút dấu hỏi trên thanh đề (cạnh đồng hồ) mở lại cách làm của phần đang làm. Không có mẹo tự bật lên giữa giờ thi để khỏi làm phân tâm. Lời sửa trong admin › Mẹo lần đầu, mã `de:…`.
 - **Xem lại:** nút dấu hỏi trên thanh trên cùng (và trên thanh buổi học) mở tour của trang đang xem; trang không có tour riêng thì mở tour chính.
@@ -1270,3 +1272,13 @@ Quy tắc: docs/10 mục 50. Cách soi: docs/14 mục 4. Bài kiểm: `bo-cuc-te
 - **Tư vấn đạt mục tiêu (`goal.js`):** chưa chọn mức cần đạt và trình độ thì cột phải chỉ mời chọn, không hiện con số tính sẵn. Số tháng và phần thêm chuyển sang cột câu hỏi (câu 8, 9), cột kết quả chỉ để xem và mua. `A.goalNeed` không tính trình độ app tạm điền là của học viên. Chữ sửa ở admin › Tư vấn đạt mục tiêu (`waitT`, `waitNow`, `waitGoal`, `waitBoth`, `planTitle`, `addTitle`).
 - **Sửa lỗi trắng trang:** Luyện nhanh, Shadowing, Câu mẫu, Nhìn tranh bị trắng khi app vẽ lại khung giữa chừng (nhận danh hiệu, đồng bộ xong). `app.js` vẽ lại ruột sau khi vẽ khung.
 - **Quản trị:** Tổng quan đưa việc cần làm lên đầu; Tài khoản Mentor, Khung giờ & phòng đưa danh sách lên trước, phần kỹ thuật gập ở cuối; Chữ giao diện: ô nào chưa có tên thì hiện nhóm và câu gốc, không hiện mã.
+
+## Trang chủ, Lộ trình, Luyện nhanh nói cùng một chuyện (22/12/2026, người dùng thử)
+
+- **Buổi đang học** (`A.myCourse`, `A.nextSession`): buổi sớm nhất chưa xong trong lộ trình của kỳ thi vừa làm bài (`A.lastWork`). Mở xem trước buổi sau không đổi gì. Trang chủ, Khóa học, Tiến độ, Lộ trình đều gọi hai hàm này.
+- **Khóa học:** đã có khóa thì vào là tab Mục tiêu của tôi; tab Tư vấn chỉ giữ theo mục lịch sử hoặc khi vào bằng `/tu-van/`. Bấm lại mục Khóa học trên thanh cũng về tab đầu.
+- **Lộ trình (`plan.js`):** lấy ngày thi, giờ học (`A.planMins`) từ câu trả lời lúc tư vấn, tính bằng số giờ mỗi buổi của `A.GOAL`. Buổi dài chia theo phần cho đầy số phút mỗi ngày. Chỉ lưu khi bấm Lưu lộ trình. Ô mục tiêu chỉ có mức đang bán.
+- **Đường buổi học (`A.hzRoad`):** có dòng tên buổi và trạng thái ở dưới. Máy tính rê chuột là đổi; điện thoại chạm lần đầu để xem tên, chạm lần hai để mở.
+- **Nghỉ từ 3 ngày:** Trang chủ chào ngắn và mời Luyện nhanh 5 phút. **Qua ngày thi:** hỏi Đạt rồi / Chưa đạt (`profile.examRes`). **Hết hạn:** bé không rủ học, chỉ nhắc gia hạn.
+- **Luyện nhanh:** câu theo chặng đang học (`dailyPool` trong `qbank.js`); chưa mua khóa thì chỉ có đề B1 đang mở nên dùng câu B1. Lượt đang dở giữ trong ngày ở `itts-exam-nhanh-*`. Từ 70% mới khen, từ một nửa tới 70% nói trung tính.
+- **Theo tài khoản:** tour đã xem, bé, giờ học, mục tiêu, chặng bắt đầu gửi lên ngay khi đổi (`dong-bo.js`). Kiểm: `tk-test.js`, `van-hanh-test.js`.

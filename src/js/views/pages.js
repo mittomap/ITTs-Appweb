@@ -75,6 +75,8 @@
     return m.id;
   };
   /* Khóa của buổi vừa làm bài gần nhất; chưa làm câu nào thì khóa của buổi vừa mở */
+  /* Đang ở Khóa học, tab Tư vấn, bấm lại mục Khóa học trên thanh: về tab đầu (Mục tiêu của tôi) */
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('.side a, .tabbar a'); if (!a || !/khoa-hoc\/?$/.test(a.getAttribute('href') || '') || !A.loc || A.loc.hash !== '#/khoa-hoc') return; const t = document.querySelector('.cm-tabs [data-ctab]'); if (t && t.getAttribute('aria-pressed') !== 'true' && A.COURSES.some((c) => c.owned)) t.click(); }, true);
   A.didSes = (id) => { const L = store.get().lessons[id] || {}; return !!L.done || Object.values(L.parts || {}).some((p) => p && Object.keys(A.bestRes(p)).length); };
   A.lastWork = () => {
     const st = store.get(), ls = st.lastLesson, of = (id) => (A.courseOfSession ? A.courseOfSession(id) : ''); if (!ls) return '';
