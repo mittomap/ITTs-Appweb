@@ -206,6 +206,7 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 ## Tài trợ thành viên: việc trước khi chạy thật (22/12/2026)
 
 - **Tài khoản trên máy chủ:** khóa được tài trợ đang mở trong trình duyệt, nên người rành kỹ thuật tự mở được, đổi trình duyệt phải kích hoạt lại. Có đăng nhập thật (P0) thì suất gắn vào tài khoản, bỏ đếm máy.
+- **Tắt mã demo** ở admin › Tài trợ thành viên › Đường dẫn & chữ rồi Xuất bản: đang bật thì ai cũng mở thử được cả lộ trình trong 24 giờ.
 - **OTP số điện thoại:** mã gắn với số người dùng tự khai lúc tạo tài khoản. Có OTP thì xác nhận đúng chủ số, hết cảnh gõ nhầm. Không dùng để cấm bán suất (anh cho phép, docs/luong/afi.md mục Luật).
 - **Xác nhận thanh toán từ cổng:** mức dưới 100% đang tin app báo "đã trả" (thanh toán mô phỏng). Có cổng thật thì chỉ webhook được đặt `paidAt`.
 - **Hoa hồng trưởng nhóm:** đang tắt, chờ anh chốt %. Nối bước xác nhận chuyển khoản QR của đơn mua với `mentor_afi_recv` để khỏi xác nhận hai lần.
