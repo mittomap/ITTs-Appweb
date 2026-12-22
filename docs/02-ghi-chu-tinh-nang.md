@@ -1149,6 +1149,7 @@ Anh: "toeic khác cấu trúc, nó là dạng video có tương tác... video d�
 - Kỳ thi TOEIC có đủ ở Khóa học, Hồ sơ, Lộ trình, Bảng giá, Luyện tập, Thi thử. Danh sách kỳ thi lấy từ `A.examList()`. Giá riêng qua `priceBy`.
 - Video dài nhiều điểm chạm, thanh hành trình dưới video, nhịp chuyển êm (báo trước, tiếng nhỏ dần, nghỉ một nhịp), chạy tiếp đúng chỗ dừng. Các buổi mẫu mở cho mọi người.
 - **Bé giảng bài:** video do ba bé giảng, có tiếng, miệng khớp lời, dựng từ kịch bản chữ (`scripts/be-giang/`); thay bằng video thầy cô quay được trong trang soạn. Có 9 buổi mẫu: chặng 250-450 Buổi 1 đến 6, Buổi 1 của ba chặng sau.
+- **Danh sách buổi trong Thông tin khóa:** buổi đã có bài bấm vào được (đã mua: "Đã mở"; chưa mua: "Học thử"), buổi đang soạn có ổ khóa. Mở thẳng link buổi đang soạn thì hiện "Buổi N sắp mở" và nút về khóa.
 - **Đề thi thử TOEIC số 1:** đủ 7 phần, 200 câu, nghe một lần và tự phát câu kế như phòng thi, điểm ước lượng 10 đến 990 (`views/mock-sets.js`, bảng quy điểm sửa trong admin). Cách chạy: `docs/luong/hoc-toeic.md`.
 - Màn chờ của trình phát theo màu và hình bé học viên chọn (anh: "chọn hình nền theo bé cho dễ thương"), góc có tên buổi và phần. Ô "Cho phép bấm nhanh" cho người xem demo tua và nhảy tới câu hỏi, admin bật tắt từng bài.
 - Bài video: xem luật chạy, file, dữ liệu ở `docs/luong/hoc-toeic.md`.

@@ -80,12 +80,18 @@ Ba bé Cam, Đào, Dâu giảng thay cho video kênh khác. Miệng khớp tiế
 - **Giọng, bản quyền:** bài giảng dùng Supertonic 3 (chạy trong máy qua sherpa-onnx, giấy phép OpenRAIL-M cho dùng thương mại), một giọng đọc được cả tiếng Việt lẫn tiếng Anh; phần Nghe của đề dùng Kokoro v1.0 (Apache 2.0). Tải mô hình từ GitHub Releases của `k2-fsa/sherpa-onnx` (mục `tts-models`, `asr-models`) và `thewh1teagle/kokoro-onnx`, đặt vào thư mục `$GIONG`; phông Lexend ở `$LEXEND`.
 - **Tự kiểm giọng:** `doc.py` đọc mỗi câu tới 5 lần, cho máy nghe lại và giữ bản khớp chữ nhất, in câu nào còn thấp. Máy chỉ bắt được đọc sai, thiếu chữ; độ tự nhiên vẫn nên có người nghe.
 - Câu tiếng Anh đặt trong `[[ ]]`. Tránh từ lẻ một âm tiết đứng riêng ("hay", "an"), giọng đọc dễ lệch.
-- Trên bảng mỗi lúc một ý; tranh có chữ dài thì chữ tự xuống dưới tranh.
+- Trên bảng mỗi lúc một ý; chữ tự chọn cỡ to nhất còn vừa, tranh tự chọn cỡ, chữ dài thì xuống dưới tranh. Nhiều chữ quá thì script báo lỗi, tách sang bảng khác.
+- Tô màu: `{s:chỗ sai}` đỏ gạch ngang, `{d:chỗ đúng}` xanh lá, chỉ dùng hai màu này cho sai và đúng. Lời thoại bài nghe viết `= ?` để không lộ chữ.
+- Đoạn rẽ nhánh phải nói về đúng câu học viên vừa trả lời trước, rồi mới tóm tắt. Nhánh trả lời đúng cũng nhắc lại cái bẫy, vì có người đoán trúng.
+- Tên đoạn và lời ghi dưới video không được lộ đáp án (`tvideo-test.js` kiểm).
+- Nhạc nền do script tự soạn, chỉ có trong lớp, tắt ở cảnh nghe.
+- Máy chủ không cho tua (không trả 206) thì trình phát tự tải cả file rồi mới nhảy đoạn (`choTua`). Chạy thử trong máy dùng `python3 scripts/may-chu.py`, đã hỗ trợ tua.
+- **Bỏ qua giữa bài giảng:** video dừng, app hỏi lại (`tvSkip*`). Bỏ qua thì phần đó chưa tính là xong, không có danh hiệu, màn cuối phần mời xem tiếp (`tvLeft*`).
 
 ## Đề thi thử (`mock-toeic-1`)
 
 - Đủ 7 phần, 200 câu (6, 25, 39, 30, 30, 16, 54), Nghe 45 phút, Đọc 75 phút; phần Đọc đánh số từ 101 (`secs[].start`). The Tutors tự soạn, không lấy câu có bản quyền. Độ khó vừa, hơi nhẹ hơn đề thật.
-- Mỗi đoạn nghe một lần. Nghe xong tự chờ (5 giây mỗi câu Part 1, 2; 8 giây mỗi câu Part 3, 4) rồi phát đoạn kế, qua phần sau luôn; có Phát ngay, Tạm dừng, tắt được. File hỏng thì trả lại lượt nghe.
+- Mỗi đoạn nghe một lần. Nghe xong tự chờ (5 giây mỗi câu Part 1, 2; 8 giây mỗi câu Part 3, 4) rồi phát đoạn kế, qua phần sau luôn; có Phát ngay, Tạm dừng, tắt được. File hỏng thì trả lại lượt nghe. Tải lại trang giữa lúc nghe thì bấm nghe tiếp từ chỗ dừng, không mất lượt (`D.cut` trong `mock-a2.js`, dùng cả cho đề APTIS có file nghe).
 - Part 1, 2 chỉ in A, B, C, D; nộp bài rồi mới hiện chữ (lấy từ `tr`).
 - **Điểm ước lượng** (`scale: 1`): bảng `tsScaleL`, `tsScaleR` ở Chữ trên app, nội suy, hiện một khoảng (cộng trừ 25 điểm) và ghi rõ là ước lượng.
 - Đề không gắn khóa (`course: ''`): nằm nhóm Dùng chung trong trang soạn, nhóm "Cho mọi mục tiêu" ở trang Thi thử. Khách làm được theo `guestMocks`.

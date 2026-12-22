@@ -77,6 +77,9 @@
   const tv = { ytId, isFile, srcOf, segs, target, okTarget, main, outs, hasOwn, reach, canEnd, err, fresh, partial, grade, answerText, userText, est };
   if (typeof module !== 'undefined' && module.exports) module.exports = tv;
   if (!root.App) return;
+  /* Dừng tạm khi mở hộp thoại đè lên bài giảng; trả về hàm chạy tiếp (đang dừng sẵn thì không tự chạy) */
+  tv.hold = () => { const m = cur; if (!m || !m.playing) return () => {}; m.pause(); return () => { if (cur === m) m.resume(); }; };
+  tv.playing = () => !!(cur && cur.playing);
   tv.has = (q) => segs(q).some((g) => srcOf(q, g)); /* đã có video để xem chưa */
   A.tv = tv;
   /* Câu mô tả dưới tên bài: ô Hướng dẫn trống thì dùng câu chung (UI_TEXT.tvDesc); {n} là số điểm tương tác học viên gặp, tự đếm như số chấm trên thanh hành trình */
@@ -150,7 +153,7 @@
     if (s.sid && (S[s.seg] || {}).id !== s.sid) { s.seg = S.findIndex((g) => g.id === s.sid); }
     if (!(s.seg >= 0 && s.seg < n)) { s.seg = 0; s.t = null; s.ph = ''; }
     let pl = null, plKey = '', poll = 0, hold = 0, wait = false, cd = 0, tapT = 0, upT = 0, beatT = 0, vol = null, vol0 = null, volT = 0, fadeAt = 0, saveAt = 0;
-    const me = { s, playing: false, want: false, kill() { clearInterval(poll); clearInterval(cd); clearTimeout(tapT); clearTimeout(upT); clearTimeout(beatT); volBack(); if (pl) pl.kill(); pl = null; me.playing = false; cb.save(); } };
+    const me = { s, playing: false, want: false, kill() { clearInterval(poll); clearInterval(cd); clearTimeout(tapT); clearTimeout(upT); clearTimeout(beatT); volBack(); if (pl) pl.kill(); pl = null; me.playing = false; cb.save(); }, pause() { if (pl) pl.pause(); }, resume() { if (pl && stage.dataset.ph === 'play') { me.want = true; pl.play(); } } };
     cur = me;
     const seg = () => S[s.seg], from = (g) => +g.from || 0, to = (g) => (+g.to > 0 ? +g.to : 0), live = () => cur === me;
     const asks = S.filter((g) => g.ask).length;

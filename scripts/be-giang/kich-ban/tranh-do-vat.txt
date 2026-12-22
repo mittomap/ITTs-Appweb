@@ -90,7 +90,11 @@ cam vui: Hộp đã nằm sẵn trên kệ, nên chọn câu B.
 bảng: Đồ vật đã nằm sẵn đó
 tranh: toShelf
 +v {d:have been} placed
-cam mừng: Đúng rồi! Hộp đã nằm sẵn trên kệ, không có ai đang chuyển.
+cam mừng: Đúng rồi! Hộp đã nằm sẵn trên kệ.
+bảng: Đừng nhầm với câu này
+tranh: toShelf
++x {s:are being} moved
+cam: Còn [[are being moved]] nghĩa là có người đang chuyển. Tranh không có ai nên loại.
 
 == t3c | Kệ không trống | no | Bạn chọn câu C
 bảng: Kệ không trống

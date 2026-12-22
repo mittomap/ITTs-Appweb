@@ -892,7 +892,7 @@ button.ses-h:hover{background:var(--soft2)}
 .mk-q.cur{box-shadow:inset 0 -2px 0 var(--ink)}
 .mk-sub{border-top:1px dashed var(--line);padding-top:12px;margin-top:4px;display:flex;flex-direction:column;gap:10px}
 .mk-sub h4{font-size:16px}
-.mk-foot{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding:6px 0}
+.mk-foot .btn{height:auto;min-height:48px;padding-block:8px;white-space:normal}.mk-foot{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding:6px 0}
 .mk-foot .muted{margin-right:auto;font-size:14px}
 .mk-read{max-width:1280px;margin:0 auto;width:100%;padding:20px clamp(16px,calc(3vw * var(--vf, 1)),32px) 96px}
 .mk-read>.exam{padding:0}
@@ -3606,7 +3606,7 @@ body:has(.g-top) .afi-vt::before,body:has(.g-top) .afi-vt::after{background:var(
 .tv-tt{position:absolute;left:14px;top:12px;max-width:min(70%,460px);display:flex;flex-direction:column;gap:1px;padding:6px 12px;border-radius:12px;background:rgba(15,17,21,.62);color:#fff;font-size:14px;line-height:1.35;text-align:left;pointer-events:none;z-index:1}
 .tv-tt small{font-size:12.5px;opacity:.85}.tv-tt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tv-cover:not([hidden])~.tv-tt b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .tv-cover:not([hidden])~.tv-tt{background:none;color:var(--ink);padding:0 2px}
-.tv-stage.run .tv-cover[hidden]~.tv-tt{opacity:0;transition:opacity .4s 3s}.tv-stage.yt .tv-cover[hidden]~.tv-tt{display:none} /* khung YouTube đang mở thì không phủ gì lên */
+.tv-stage.run .tv-cover[hidden]~.tv-tt{opacity:0;transition:opacity .4s 1.2s}.tv-stage.yt .tv-cover[hidden]~.tv-tt{display:none} /* khung YouTube đang mở thì không phủ gì lên */
 .tv-stage[data-ph=ask] .tv-cover[hidden]~.tv-tt,.tv-stage[data-ph=fb] .tv-cover[hidden]~.tv-tt,.tv-stage[data-ph=beat] .tv-cover[hidden]~.tv-tt{display:none} /* đang hỏi: khung nhỏ, không che chữ thầy đang chiếu */
 .tv-cover .btn.tv-go.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:none}
 @media (hover:hover){.tv-cover:hover .btn.tv-go.b-r{background:var(--acD)}}

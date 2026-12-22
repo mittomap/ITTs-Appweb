@@ -43,11 +43,11 @@ hình: 💻 📠 💡
 đào vui: Muốn nói một ít thì dùng [[some equipment.]]
 đào nghĩ: Bạn viết dạng đúng của từ trong câu sau nhé.
 
-== e5 | Tóm tắt | no | Có câu chưa đúng
+== e5 | Information không thêm s | no | Câu này chưa đúng
 bảng: Information không thêm s
 hình: 💡
++x more {s:informations}
 đào buồn: Mình xem lại câu này một chút nhé.
-+x {s:informations}
 đào: [[Information]] không đếm được, nên không thêm s ở cuối.
 +v more {d:information}
 đào vui: Muốn nói nhiều hơn thì dùng [[more information.]]
