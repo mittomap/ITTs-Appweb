@@ -2,7 +2,9 @@
    "## " tiêu đề nhỏ, "- " gạch đầu dòng, "| a | b |" bảng (dòng đầu là tên cột), "**chữ**" in đậm, "{-chữ-}" chữ đỏ (chỗ sai), "{+chữ+}" chữ xanh (chỗ đúng). Mỗi phần tử của mảng là một đoạn.
    Dùng: A.rich(mảng đoạn) trả về HTML. Kiểu chữ: .rich trong app.css. */
 (function (A) {
-  const inl = (t) => A.esc(t).replace(/\{([-+])([\s\S]+?)\1\}/g, (m, k, x) => `<span class="${k === '-' ? 'r-sai' : 'r-dung'}">${x}</span>`).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  /* Đoạn không nói về đúng / sai mà tô đỏ là để nhấn: hiện chữ đậm nền vàng nhạt, để dành màu đỏ cho chỗ sai */
+  let nhan = false; const DUNGSAI = /\{\+|\bsai\b|lỗi|không (?:nói|viết|dùng)|[✗✕❌✖]/i;
+  const inl = (t) => A.esc(t).replace(/\{([-+])([\s\S]+?)\1\}/g, (m, k, x) => `<span class="${k === '+' ? 'r-dung' : nhan ? 'r-nhan' : 'r-sai'}">${x}</span>`).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
   const isRow = (l) => /^\|.*\|$/.test(l.trim());
   const cells = (l) => l.trim().slice(1, -1).split(/\s\|\s|^\|\s?|\s?\|$/).map((x) => x.trim());
   /* Dòng đầu lặp lại cùng một nhóm cột (Số | Chữ | Số | Chữ): trả về số cột của một nhóm */
@@ -22,7 +24,7 @@
     return `<div class="table-wrap"><table class="rich-t${rong ? ' wide' : ''}"><thead><tr>${R[0].map((x) => `<th>${inl(x)}</th>`).join('')}</tr></thead><tbody>${R.slice(1).map((r) => `<tr>${r.map((x, i) => (i ? `<td${rong && R[0][i] ? ` data-c="${A.esc(R[0][i].replace(/\*\*|\{[-+]|[-+]\}/g, ''))}"` : ''}>${inl(x)}</td>` : `<td><b>${inl(x)}</b></td>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
   };
   A.rich = (paras) => (paras || []).map((p) => {
-    const L = String(p || '').split('\n').filter((l) => l.trim()); let h = '', i = 0;
+    const L = String(p || '').split('\n').filter((l) => l.trim()); nhan = !DUNGSAI.test(p); let h = '', i = 0;
     while (i < L.length) {
       const l = L[i];
       if (isRow(l)) { const g = []; while (i < L.length && isRow(L[i])) g.push(L[i++]); h += g.length > 1 ? table(g) : `<p>${inl(cells(g[0]).join(' · '))}</p>`; continue; }

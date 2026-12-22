@@ -359,6 +359,10 @@
   const points = (q, s) => { const p = raw(q, s); return partOn() || !p.n ? p : { r: s && grade(q, s) ? 1 : 0, n: 1 }; };
   /* Không chấm đúng/sai (đọc to khi trình duyệt không nhận được giọng nói: học viên tự chấm) */
   const soft = (q, s) => (X(q) ? !!X(q).soft : q.kind === 'ar' && (!s || s.said == null));
+  /* Lựa chọn ngắn: máy tính xếp cùng một hàng */
+  const ngan = (o) => ((o || []).length > 1 && o.length < 5 && o.every((t) => String(t).length <= 24) ? ' ngan n' + o.length : '');
+  /* Lời giải lấy từ OLMS hay chỉ có câu trích và số đoạn trong ngoặc vuông: hiện thành câu đọc được. np = số đoạn của bài */
+  const loiGiai = (x, np) => { let t = String(x || '').replace(/(Đoạn|đoạn|Dòng|dòng|Câu|câu) \[(\d+)\]/g, '$1 $2'); if (/^["“][^"”]*["”]\.?$/.test(t.trim())) return 'Câu chứa đáp án: ' + t.trim(); const m = t.match(/^\[(\d+)\] ?/); if (m && +m[1] <= np && !/ · \[\d+\]/.test(t)) t = 'Đoạn ' + m[1] + ': ' + t.slice(m[0].length); return t; };
   const fillLine = (q, f) => { let i = 0; return String(q.s || '').replace(GAP, () => f(i++)); };
   function answerText(q) {
     if (X(q)) return X(q).answer(q);
@@ -374,7 +378,7 @@
       case 'match': return (q.pairs || []).map((x) => x[0] + ' – ' + x[1]).join(' · ');
       case 'order': return q.a || '';
       case 'tvideo': return TV().answerText(q);
-      case 'passage': return (q.qs || []).map((c, i) => (i + 1) + '. ' + answerText(c)).join(' · ');
+      case 'passage': return (q.qs || []).map((c, i) => (i + 1) + '. ' + answerText(c)).join('\n');
       default: return q.a || '';
     }
   }
@@ -427,7 +431,7 @@
     const A = root.App, { esc, icon } = A, c = !!o.checked, qi = o.qi == null ? '' : o.qi;
     const at = (a, v, extra) => `data-qa="${a}" data-qi="${qi}"${v != null ? ` data-qv="${esc(v)}"` : ''}${extra || ''}`;
     if (X(q)) return X(q).body(q, s, o, qi);
-    if (q.kind === 'mc') return `<div class="opts">${(q.opts || []).map((t, i) => { let k = ''; if (c && i === q.a) k = 'good'; else if (c && i === s.pick) k = 'bad'; else if (!c && i === s.pick) k = 'sel'; return `<button class="opt ${k}" ${at('pick', i)} ${c ? 'disabled' : ''}><span class="key">${LET[i]}</span><span>${esc(t)}</span></button>`; }).join('')}</div>`;
+    if (q.kind === 'mc') return `<div class="opts${ngan(q.opts)}">${(q.opts || []).map((t, i) => { let k = ''; if (c && i === q.a) k = 'good'; else if (c && i === s.pick) k = 'bad'; else if (!c && i === s.pick) k = 'sel'; return `<button class="opt ${k}" ${at('pick', i)} ${c ? 'disabled' : ''}><span class="key">${LET[i]}</span><span>${esc(t)}</span></button>`; }).join('')}</div>`;
     if (q.kind === 'ms') {
       const A2 = arr(q.a);
       return `<p class="qt-hint">${icon.check(14)} Chọn tất cả đáp án đúng${c ? '' : ` · đã chọn ${s.picks.length}`}</p><div class="opts">${(q.opts || []).map((t, i) => { const on = s.picks.includes(i), ok = A2.includes(i); let k = ''; if (c && ok) k = on ? 'good' : 'good miss'; else if (c && on) k = 'bad'; else if (!c && on) k = 'sel'; return `<button class="opt qt-multi ${k}" ${at('tog', i)} role="checkbox" aria-checked="${on}" ${c ? 'disabled' : ''}><span class="key">${on || (c && ok) ? icon.check(16) : ''}</span><span>${esc(t)}</span>${c && ok && !on ? '<em class="qt-miss">Bỏ sót</em>' : ''}</button>`; }).join('')}</div>`;
@@ -527,7 +531,8 @@
     /* Bài giảng có in cả bài đọc ("[1] …", "[2] …"): phần đó thành bài đọc thật (nút Đoạn, gạch chân từ được hỏi, tô câu chứa đáp án), lời dặn còn lại nằm trên đầu */
     const DN = /^\[\d+\]\s+/, dp = plain && Q0.length > 1 ? all0.map((t, i) => (DN.test(t) ? i : -1)).filter((i) => i >= 0) : [], doc = dp.length > 1, ti = doc && /^\*\*[^*]+\*\*$/.test(String(all0[dp[0] - 1] || '').trim()) ? dp[0] - 1 : -1;
     const paras = doc ? dp.map((i) => all0[i].replace(DN, '')) : plain ? [] : all0, all = doc ? all0.filter((t, i) => i !== ti && !dp.includes(i)) : all0, tua = doc ? (ti >= 0 ? all0[ti].replace(/\*/g, '').trim() : '') : q.title;
-    if (paras.length && Q0.length && !c) rl.start(K, 'p'); /* điện thoại: đọc bài trước, câu hỏi ở thẻ bên */
+    const giang = plain && !doc && !q.audio && Q0.length > 2 && all.join('').length > 450; /* bài giảng dài kèm nhiều câu: điện thoại chia hai thẻ như bài đọc, xem lại bảng không phải cuộn ngược */
+    if ((paras.length || giang) && Q0.length && !c) rl.start(K, 'p'); /* điện thoại: đọc bài trước, câu hỏi ở thẻ bên */
     const dai = sc && s.script && sc.length > 700; /* lời thoại dài: máy tính để cột trái như bài đọc */
     /* Đề đánh số sẵn "(Câu 9)" thì dùng đúng số đó, không in thêm số thứ tự bên cạnh */
     const LB = (q.qs || []).map((x) => /^\(Câu (\d+)\)\s*/.exec(x.p || '')), so = LB.length && LB.every(Boolean) ? LB.map((m) => +m[1]) : null, noi = (i) => (so ? so[i] : i + 1), cau = (x, i) => (so ? x.p.slice(LB[i][0].length) : x.p || '');
@@ -541,10 +546,10 @@
       const hl = paras.length ? rl.paras(paras, { para: x.para, q: x.p, ex: x.ex, ev: x.ev }) : null, ok = c && grade(x, s.sub[i]);
       const gy = ['fill', 'dd'].includes(x.kind) && x.s && /^\(.*\)$/s.test(cau(x, i).trim()) && !/^\(.*\).*\(.*\)$/s.test(cau(x, i).trim()) ? cau(x, i).trim().slice(1, -1) : ''; /* đề chỉ có gợi ý trong ngoặc: đưa xuống dưới ô điền */
       const nm = BY_K[x.kind] ? BY_K[x.kind].name : '';
-      return `<article class="card eq${x.p && !gy ? '' : ' no-p'}${rl.cur(K, i)}" ${rl.q(K, i, hl)}><div class="eq-h"><h4>${Q.length < 2 && !so ? '' : noi(i) + '. '}${gy ? '' : esc(cau(x, i))}</h4>${mot && hl == null ? '' : `<div class="rl-acts">${mot ? '' : `<span class="tag t-gray">${esc(nm)}</span>${A.hintBtn ? A.hintBtn('kind:' + x.kind) : ''}`}${rl.chip(hl, paras)}</div>`}</div>${x.ctx ? `<div class="sent ctx">${esc(x.ctx)}</div>` : ''}${x.s && !['fill', 'dd', 'hot'].includes(x.kind) ? `<div class="sent">${esc(x.s)}</div>` : ''}${body(x, s.sub[i], { checked: c, qi: i })}${gy ? `<p class="q-sub eq-gy">${esc(((A.UI_TEXT || {}).lsHintLine || 'Gợi ý: {x}').replace('{x}', () => gy))}</p>` : ''}${c ? `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? icon.check(18) + ' Chính xác' : icon.x(18) + ' ' + noText(x, s.sub[i])}</div>${x.ex ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${rl.so(esc(x.ex))}</p></div>` : ''}</div>` : ''}</article>`;
+      return `<article class="card eq${x.p && !gy ? '' : ' no-p'}${rl.cur(K, i)}" ${rl.q(K, i, hl)}><div class="eq-h"><h4>${Q.length < 2 && !so ? '' : noi(i) + '. '}${gy ? '' : esc(cau(x, i))}</h4>${mot && hl == null ? '' : `<div class="rl-acts">${mot ? '' : `<span class="tag t-gray">${esc(nm)}</span>${A.hintBtn ? A.hintBtn('kind:' + x.kind) : ''}`}${rl.chip(hl, paras)}</div>`}</div>${x.ctx ? `<div class="sent ctx">${esc(x.ctx)}</div>` : ''}${x.s && !['fill', 'dd', 'hot'].includes(x.kind) ? `<div class="sent">${esc(x.s)}</div>` : ''}${body(x, s.sub[i], { checked: c, qi: i })}${gy ? `<p class="q-sub eq-gy">${esc(((A.UI_TEXT || {}).lsHintLine || 'Gợi ý: {x}').replace('{x}', () => gy))}</p>` : ''}${c ? `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? icon.check(18) + ' Chính xác' : icon.x(18) + ' ' + noText(x, s.sub[i])}</div>${x.ex ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${rl.so(esc(loiGiai(x.ex, paras.length)))}</p></div>` : ''}</div>` : ''}</article>`;
     }).join('');
     const side = pre && Q.length && (doc || !(plain && A.richWide(all))), dan = doc && all.length ? danBai(all) : '';
-    return `${dan}<div class="q-body qt-pass${side ? ' has-side' : ''}${plain && !doc ? ' qt-plain' : ''}" ${rl.wrap(K)}>${paras.length ? rl.tabs(K, dn, Q.length, q.audio ? 'Bài nghe, đọc' : 'Bài đọc') : ''}${pre ? `<div class="${plain && !doc ? 'stack' : 'sticky'}${!paras.length && !plain && q.audio && Q.length > 2 ? ' au-top' + (dai ? ' au-doc' : '') : ''}${paras.length ? ' rl-col-p' : ''}">${pre}</div>` : ''}${Q.length ? `<div class="stack rl-col-q">${mot && (paras.length || plain) ? `<div class="qt-dang"><span class="tag t-gray">${esc((BY_K[Q[0].kind] || {}).name || '')}</span>${A.hintBtn && paras.length ? A.hintBtn('kind:' + Q[0].kind) : ''}</div>` : ''}${nav}${items}</div>` : ''}</div>`;
+    return `${dan}<div class="q-body qt-pass${side ? ' has-side' : ''}${plain && !doc ? ' qt-plain' : ''}" ${rl.wrap(K)}>${paras.length || giang ? rl.tabs(K, dn, Q.length, giang ? (A.UI_TEXT || {}).lsTheory || 'Bài giảng' : q.audio ? 'Bài nghe, đọc' : 'Bài đọc') : ''}${pre ? `<div class="${plain && !doc ? 'stack' : 'sticky'}${!paras.length && !plain && q.audio && Q.length > 2 ? ' au-top' + (dai ? ' au-doc' : '') : ''}${paras.length || giang ? ' rl-col-p' : ''}">${pre}</div>` : ''}${Q.length ? `<div class="stack rl-col-q">${mot && (paras.length || plain) ? `<div class="qt-dang"><span class="tag t-gray">${esc((BY_K[Q[0].kind] || {}).name || '')}</span>${A.hintBtn && paras.length ? A.hintBtn('kind:' + Q[0].kind) : ''}</div>` : ''}${nav}${items}</div>` : ''}</div>`;
   }
 
   /* ---------- Thao tác ---------- */
@@ -612,7 +617,7 @@
     /* Câu cho sẵn (s) đã nằm trong phần làm bài, không in thêm ở đầu thẻ */
     ownsS: (k) => k === 'rd' || ['fill', 'dd', 'hot', 'ar'].includes(k),
     migrate, migrateAll, migrateSessions, fromSpec, fromSpecList, toSpec, toSpecList,
-    noText, navGo, refocus, err, fresh, done, grade, partial, raw, points, partOn, filled, gapW, mockKinds, soft, isUrl, scriptOf, answerText, userText, est, body, click, input, stop,
+    noText, navGo, refocus, err, fresh, done, grade, partial, raw, points, partOn, filled, gapW, mockKinds, soft, ngan, isUrl, scriptOf, answerText, userText, est, body, click, input, stop,
     tokens, gapCount, ddOpts, fillChips, catItems, orderItems, sayScore, mix, norm
   };
   if (typeof module !== 'undefined' && module.exports) { module.exports = qt; require('./qt-them.js')(qt); }

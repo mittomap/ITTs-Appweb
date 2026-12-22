@@ -321,6 +321,7 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 
 ### Kết quả phần buổi học khi làm lại (A.bestRes, 17/12/2026)
 
+- Bài đã chấm giữ ở `store.lessons[sid].kq['phần:hoạt động']` (câu đã chọn, kết quả) để mở lại xem; bỏ khi bấm Làm lại, làm lại cả phần, hoặc nội dung câu đổi (`kqSave`, `kqLoad` trong `lesson.js`). Nói, viết, video có chỗ lưu riêng.
 - Lưu trong `store.lessons[sid].parts[pi]`: `res` (lượt đang làm), `top` (kết quả ghi nhận cất lại khi bấm Làm lại cả phần), `topDone`, `topQi`, `topXp`, `topBest`, `rsV` (=2: `top` theo cách mới), `xpOld`. Có `top` nghĩa là đang làm lại hoặc chờ học viên chọn ở màn cuối (`data-act="rsold"` khôi phục `top` vào `res`; `rsnew` bỏ `top`). Code mới đọc kết quả phần thì gọi `A.bestRes(ps)` (trả `top` nếu có), không đọc thẳng `ps.res` (trừ dãy số, màn cuối của lượt đang làm, Làm lại câu sai). Dữ liệu cũ không có `top` vẫn chạy như trước; có `top` mà không có `rsV` (bản tự giữ điểm cao nhất) thì `A.rsMig` (gọi trong `A.bestRes`) chuyển: đã xong thì giữ lần tốt hơn và bỏ `top`, đang dở thì đặt `rsV=2`. Màn cuối khi còn `top`: làm hết mọi hoạt động mới hỏi chọn (`rsold`/`rsnew`), còn sót thì `rsgo` (tới hoạt động chưa làm đầu tiên) hoặc `rsold`.
 
 ### Dãy số gọn một dòng (A.sqFit, 17/12/2026)

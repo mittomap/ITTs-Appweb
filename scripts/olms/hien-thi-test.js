@@ -9,7 +9,7 @@ const PG = {
     { kind: 'mc', p: 'Chọn tiêu đề cho đoạn B.', opts: ['x', 'y'], a: 0, ex: '“Today the picture is different” là dẫn chứng.' }, { kind: 'mc', p: 'The word “slow” in paragraph 1 is closest to…', opts: ['x', 'y'], a: 1, ex: '', ev: 'Trains were slow' }] },
   giang: { kind: 'passage', plain: 1, title: 'Bài giảng có bài đọc', text: ['**ONE TITLE**', '[1] The first idea is here.', '[2] The second idea is there.', '**Cách làm**'], qs: [{ kind: 'mc', p: 'Paragraph 2 nói gì?', opts: ['x', 'y'], a: 0 }, { kind: 'mc', p: 'Ý chính?', opts: ['x', 'y'], a: 0 }] },
   nghe: { kind: 'passage', audio: 'https://example.com/a.mp3', script: TXT + 'The answer is roots in water. ' + TXT + TXT, qs: [0, 1, 2].map((i) => ({ kind: 'mc', p: 'Câu ' + i, opts: ['x', 'y'], a: 0, ex: '', ev: i === 1 ? 'The answer is roots in water' : '' })) },
-  bang: { kind: 'passage', plain: 1, title: 'B', text: ['| Số | Chữ | Số | Chữ |\n| 1 | one | 2 | two |', '{-sai-} {+đúng+}'], qs: [] }
+  bang: { kind: 'passage', plain: 1, title: 'B', text: ['| Số | Chữ | Số | Chữ |\n| 1 | one | 5 | five |\n| 2 | two | 6 | six |\n| 3 | three | 7 | seven |', '{-sai-} {+đúng+}', 'He is {-wearing-} a hat.', '| Phần | Nội dung | Cụm từ |\n| Lời chào | Dear và tên rồi dấu phẩy, xuống dòng | Dear Ann, hoặc Hi Tom, viết hoa chữ đầu |'], qs: [] }
 };
 (async () => {
   const b = await chromium.launch();
@@ -28,13 +28,29 @@ const PG = {
     await ve('nghe', true, true); await p.evaluate(() => document.querySelector('#thu-ht [data-rlnav="1"]').click()); await p.waitForTimeout(900);
     r = await p.evaluate(() => { const d = document.getElementById('thu-ht'), t = d.querySelector('.transcript'), m = t.querySelector('mark.on'), a = m && m.getBoundingClientRect(), k = t.getBoundingClientRect(), q = d.querySelector('.rl-col-q').getBoundingClientRect(); return { on: !!m, trong: !!m && a.top >= k.top - 2 && a.bottom <= k.bottom + 2, cot: q.left > k.right - 4, cuon: t.scrollHeight > t.clientHeight }; });
     ok(r.on && r.trong, N + 'bấm số câu: lời thoại cuộn tới câu chứa đáp án', r); ok(r.cot === !dt, N + (dt ? 'lời thoại ở trên câu hỏi' : 'lời thoại dài: cột trái, câu hỏi cột phải'), r);
-    await ve('bang', false); r = await p.evaluate(() => { const d = document.getElementById('thu-ht'); return { b: d.querySelectorAll('.rich-lap table').length, s: d.querySelector('.r-sai').textContent, dg: d.querySelector('.r-dung').textContent, n: document.documentElement.scrollWidth - innerWidth }; });
+    await ve('bang', false); r = await p.evaluate(() => { const d = document.getElementById('thu-ht'); return { b: d.querySelectorAll('.rich-lap table').length, s: d.querySelector('.r-sai').textContent, dg: d.querySelector('.r-dung').textContent, n: document.documentElement.scrollWidth - innerWidth, thu: [...d.querySelectorAll(innerWidth < 700 ? '.rich-gop tbody tr' : '.rich-lap tbody tr')].map((x) => x.cells[0].textContent).join(''), nhan: (d.querySelector('.r-nhan') || {}).textContent, xep: getComputedStyle(d.querySelector('.rich-t.wide tbody td')).display, sai: d.querySelectorAll('.r-sai').length }; });
+    ok(r.thu === '152637', N + 'bảng lặp cặp cột: đọc đúng thứ tự hàng của bảng gốc', r); ok(r.nhan === 'wearing' && r.sai === 1, N + 'chỗ nhấn không dùng màu đỏ', r); ok(r.n <= 0 && (r.xep === 'block') === dt, N + 'bảng rộng: điện thoại xếp thành khối, không kéo ngang', r);
     ok(r.b === 2 && r.s === 'sai' && r.dg === 'đúng', N + 'bảng lặp cặp cột tách nhỏ, chữ sai đỏ, chữ đúng xanh', r);
     r = await p.evaluate(() => { const [h, g] = App.deBai('Nghe lại và điền vào chỗ trống. Dùng từ trong khung: name · spell · number. Ví dụ mẫu: Hi, I’m Bao. Gợi ý: sau “phone…” là danh từ.'); return { h, tu: (g.match(/class="tag/g) || []).length, d: (g.match(/<p>/g) || []).length, thuong: App.deBai('Chọn đáp án đúng.')[1] }; });
     ok(r.h === 'Nghe lại và điền vào chỗ trống.' && r.tu === 3 && r.d === 3 && r.thuong === '', N + 'đề dài: tiêu đề chỉ giữ câu lệnh, khung từ thành nhãn, ví dụ và gợi ý xuống dòng', r);
     r = await p.evaluate(() => { const x = [...document.querySelectorAll('#thu-ht .rich-gop,#thu-ht .rich-lap')].map((e) => getComputedStyle(e).display !== 'none'); return x; });
     ok(r[0] === dt && r[1] === !dt, N + (dt ? 'bảng lặp cặp cột gộp thành một bảng' : 'bảng lặp cặp cột đứng cạnh nhau'), r);
     ok(!errs.length, N + 'không lỗi JS', errs); await p.close();
+  }
+  /* Bài nhiều câu trong buổi học: còn câu trống thì hỏi, chấm rồi mở lại vẫn thấy bài làm, bấm Làm lại mới trắng */
+  for (const [w, h] of [[1280, 800], [390, 844]]) {
+    const p = await b.newPage({ viewport: { width: w, height: h } }), N = w + 'px ', errs = []; p.on('pageerror', (e) => errs.push(e.message));
+    await p.addInitScript(() => { try { sessionStorage.setItem('itts-tour-off', '1'); } catch (e) { /* bỏ qua */ } });
+    const mo = async () => { await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc/vstep-b1/buoi-1/phan-1'); await p.waitForSelector('.card.quiz .eq', { timeout: 20000 }); await p.waitForTimeout(400); };
+    await p.goto(BASE); await p.waitForFunction(() => window.App && App.store); await p.evaluate(() => { localStorage.setItem('itts-demo-off', '1'); localStorage.removeItem('itts-app-v1'); }); await mo();
+    const n = await p.locator('.card.quiz .eq').count(), bam = (i) => p.evaluate((i) => document.querySelectorAll('.card.quiz .eq')[i].querySelector('.opt').click(), i), st = () => p.evaluate(() => ({ dung: document.querySelectorAll('.card.quiz .opt.good').length, chon: document.querySelectorAll('.card.quiz .opt.sel').length, chan: (document.querySelector('.card.quiz .fb-bar,.card.quiz .foot') || {}).innerText }));
+    for (let i = 0; i < n - 1; i++) await bam(i);
+    await p.click('[data-act=check]'); await p.waitForTimeout(300); const hop = p.getByRole('button', { name: 'Chấm luôn' }); ok(await hop.count() === 1, N + 'còn câu trống mà bấm nút: hỏi làm nốt hay chấm luôn');
+    await p.getByRole('button', { name: 'Làm nốt' }).click(); await p.waitForTimeout(700); ok(await p.evaluate((i) => { const y = document.querySelectorAll('.card.quiz .eq')[i].getBoundingClientRect(); return y.top >= 0 && y.top < innerHeight; }, n - 1), N + 'Làm nốt: đưa tới câu còn trống');
+    await p.click('[data-act=check]'); await p.waitForTimeout(300); await hop.click(); await p.waitForTimeout(400); let r = await st(); ok(r.dung === n && /câu/.test(r.chan) && !/ ý/.test(r.chan), N + 'chấm luôn: đủ lời giải, kết quả đếm theo câu', r);
+    await mo(); await p.evaluate(() => { const v = document.querySelector('.card.quiz [data-act=prev]'); if (!document.querySelector('.card.quiz .eq') && v) v.click(); }); r = await st(); ok(r.dung === n && /Làm lại/.test(r.chan), N + 'mở lại bài đã chấm: còn bài làm và lời giải', r);
+    await p.click('[data-act=lamlai]'); await p.waitForTimeout(300); r = await st(); ok(!r.dung && !r.chon, N + 'Làm lại: bài trắng', r);
+    ok(!errs.length, N + 'buổi học không lỗi JS', errs); await p.evaluate(() => localStorage.clear()); await p.close();
   }
   await b.close(); console.log(fail ? fail + ' FAILED' : 'all passed'); process.exit(fail ? 1 : 0);
 })();
