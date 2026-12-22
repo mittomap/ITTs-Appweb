@@ -95,7 +95,7 @@ module.exports = (R, log) => {
   each((p) => p.pages.forEach((g) => [g, ...(g.qs || [])].forEach((q) => DOI.forEach(([re, x, y]) => { if (q.opts && re.test(q.p || '') && q.opts[q.a] !== x) q.opts = q.opts.map((o) => (o === x ? y : o)); }))));
   each((p) => p.pages.forEach((g, i) => {
     /* bài chọn tiêu đề có câu mở đầu: app đánh số cả câu mở đầu nên lệch với "paragraph [1]" → đưa câu mở đầu lên lời dẫn */
-    if (g.text && g.text.length > 2 && !/^____/.test(g.text[0]) && g.text.slice(1).every((x) => /^____/.test(x)) && (g.qs || []).some((q) => /paragraph \[1\]/.test(q.p))) g.p = [g.p, `Câu mở đầu của bài: “${g.text.shift()}”`].filter(Boolean).join(' ');
+    if (g.text && g.text.length > 2 && !/^____/.test(g.text[0]) && g.text.slice(1).every((x) => /^____/.test(x)) && (g.qs || []).some((q) => /paragraph \[1\]/.test(q.p))) g.p = [g.p || 'Đọc bài rồi trả lời các câu hỏi.', `Câu mở đầu của bài: “${g.text.shift()}”`].filter(Boolean).join(' ');
     /* hỏi thang điểm trước khi bảng điểm hiện ra */
     const j = (g.qs || []).findIndex((q) => /^Điểm tổng 3\.5 vẫn đạt B1/.test(q.p)), sau = p.pages[i + 1]; if (j >= 0 && g.qs.length > 1 && sau && sau.qs && sau.qs.length && sau.kind === 'passage') sau.qs.push(...g.qs.splice(j, 1));
   }));
