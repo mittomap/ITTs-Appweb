@@ -32,6 +32,7 @@
     selfTip: 'Nếu chưa chắc:',
     /* Quyền vào bài: chưa mua hoặc khóa đã hết hạn thì chỉ học thử trialSes buổi đầu; buổi sau hiện trang mời mua / gia hạn. {khoa} = tên khóa, {ngay} = ngày hết hạn, {n} = số buổi học thử */
     trialSes: 1,
+    termOpenEx: 'TOEIC', /* kỳ thi có khóa đang mở dần: thời hạn tính từ ngày mở đủ bài (COURSES[].openDate); cách nhau dấu phẩy, để trống = mọi khóa tính từ ngày mua */
     /* Video tương tác (TOEIC, src/js/views/tvideo.js) */
     tvPass: 60, /* % câu trên mạch chính trả lời đúng ngay lần đầu để tính video là đạt (câu trong đoạn giảng lại không tính) */
     tvOkSecs: 6, /* trả lời đúng: sau bao nhiêu giây video tự chạy tiếp (0 = chờ học viên bấm) */
@@ -745,6 +746,7 @@
     cartEmptyText: 'Thấy khóa nào hợp thì bấm Thêm vào giỏ. Chọn xong vài khóa, thanh toán một lần là gọn.',
     swapNote: 'Chọn nhầm bậc? Được đổi sang khóa khác cùng giá trong 7 ngày đầu, nếu chưa học quá 3 buổi. Học phí không hoàn lại.',
     noRefund: 'Học phí không hoàn lại.',
+    termNote: 'hạn tính từ ngày mua', termFull: 'Còn nguyên {n} ngày', termNoteOpen: 'hạn tính từ ngày khóa mở đủ bài', termWait: 'chưa tính, chờ khóa mở đủ bài', termFrom: 'tính từ {ngay}', termRuleOpen: ' (khóa đang mở dần thì tính từ ngày mở đủ bài)', /* thời hạn khóa đang mở dần (RULES.termOpenEx) */
     upEarly: '{label}: giá như người mới',
     upEarlyCard: '{label}: nâng cấp cùng giá người mới, không cần trừ tiền đã trả',
     inBundle: 'Đã gồm trong Trọn bộ',
