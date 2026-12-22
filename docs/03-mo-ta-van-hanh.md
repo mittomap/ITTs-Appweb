@@ -74,7 +74,7 @@ python3 -m http.server 8765 &
 node scripts/smoke-test.js         # bắt buộc trước khi đăng
 node scripts/url-test.js           # khi sửa URL / điều hướng
 node scripts/mentor-e2e.js         # khi sửa Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả, Zoom giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor)
-node scripts/afi-test.js           # khi sửa tài trợ thành viên, thanh toán, mentor.gs: ba vai, máy chủ giả (~1 phút)
+node scripts/afi-test.js           # khi sửa mở khóa bằng mã tài trợ, thanh toán, mentor.gs (~1 phút, máy chủ web giả)
 node scripts/homework-test.js      # khi sửa tài liệu, bài thầy giao, mentor.gs: học viên, admin, Cổng Mentor, máy chủ giả (~1 phút)
 node scripts/assist-test.js          # khi sửa trợ lý bé, giá, chặng, Sổ tay: chấm bằng bộ câu hỏi mẫu, trả lời sai phải bằng 0 (~5 giây)
 node scripts/assist-ui-test.js       # khung chat trợ lý bé + máy chủ hoi.gs giả (~20 giây)
@@ -111,7 +111,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `smoke-test.js` | Mở các trang chính ở 1280px và 390px không lỗi JS; không nút/khung nào bị tiện ích chặn quảng cáo ẩn (14.644 quy tắc EasyList, ABPVN, AdGuard, Fanboy, uBlock; docs/10 mục 15); chơi một lượt Luyện nhanh (màn chờ Bắt đầu/Hủy, chơi lại về 0 XP); `index.html`, `admin.html` trỏ tới file có thật; trang quản trị (cả bản chạy riêng `flag-standalone.js`) không trắng, không hiện bảng lỗi |
 | `mentor-e2e.js` | Buổi Mentor hai phía (docs/11 mục 5), luôn chạy như lúc 10:00 sáng giờ VN để không lệch theo giờ CI (`CLOCK=11:48` để thử sát giờ hết ca): xếp hàng, gọi 1/2 2/2, bỏ lượt, vào phòng, F5 mỗi bên, đóng tab rồi mở lại, mất mạng, Chờ thêm, Xong lượt (cờ lost), giải lao 30 giây, rời hàng, Kết thúc ca (tự đăng xuất về thẻ token) rồi F5; đăng nhập bằng token dùng thử, token riêng, token sai; so chữ, đồng hồ, chấm, nút hai bên; mọi thông báo Mentor là bong bóng; camera Mentor tự tắt khi hết lượt. Chạy `mentor.gs` thật trong Node, không gọi máy chủ thật. CI chạy ở job riêng |
 | `homework-test.js` | Tài liệu thầy gửi, bài thầy giao: quyền xem, nộp, nộp lại, ảnh, chấm trùng, mất mạng; học viên, admin, trang soạn, Cổng Mentor |
-| `afi-test.js` | Tài trợ thành viên: luật máy chủ (trần, bấm lại không trừ hai lần, hạn, thu hồi, số máy, đổi số, quyền, dòng Sheet hỏng) và ba vai trên trình duyệt (admin, trưởng nhóm, thành viên; mã nhập ở hộp Tạo tài khoản, Đăng nhập, thanh toán; mức 100% và 50%; tự chọn khóa sau khi tạo tài khoản, bỏ dở, đang giữ mã; kỳ thi voucher không áp dụng; chương trình Văn Hiến; mất mạng, đóng tab giữa chừng) |
+| `afi-test.js` | Tài trợ thành viên, phần app: từ web sang (vé, số điền sẵn, đổi số, số đã có tài khoản), link cũ dẫn sang web, mã ở hộp Tạo tài khoản, Đăng nhập, thanh toán; mức 100% và một phần; tự chọn khóa; thu hồi; mất mạng, đóng tab giữa chừng; gửi dữ liệu cũ sang web. Luật trần, quyền kiểm ở repo web `scripts/tai-tro-test.js` |
 | `order-test.js` | Đơn chuyển khoản QR: luật máy chủ (`order.gs`: tạo, tra bằng khóa bí mật, xác nhận, hủy, chặn quá 20 đơn chờ), rồi trình duyệt: QR thật, admin bấm Đã nhận tiền, app tự mở lộ trình |
 | `url-test.js` | Mọi link mới mở đúng trang, link cũ chuyển sang link mới, tiêu đề tab, nút quay lại, URL theo phần học, URL trang quản trị |
 | `cover-test.js` | Bìa thẻ khóa, ảnh bìa từ admin, link ảnh hỏng không vỡ |
@@ -261,7 +261,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `itts-mq-uid`, `itts-mq-remote` | Có máy chủ chạy thử: mã ngẫu nhiên của học viên trên trình duyệt này, bản hàng chờ gần nhất lấy từ máy chủ | `mentorq.js` |
 | `itts-mq-key`, `itts-mq-cfgsent`, `itts-mq-by` | Admin, có máy chủ: mật khẩu máy chủ, cài đặt đã gửi lên máy chủ, tên người cộng bù gần nhất | `admin.js` |
 | `itts-app-v1` › `hw`, `hwD`; `itts-hw-by` | Bài thầy giao: trạng thái lấy từ máy chủ, chữ đang viết dở; admin: tên người chấm gần nhất | `homework.js`, `admin/homework.js` |
-| `itts-afi-dev`, `itts-afi-tok` | Tài trợ thành viên: mã máy (riêng từng tài khoản), mã trưởng nhóm đang đăng nhập; suất đã kích hoạt ở `itts-app-v1` › `afi` | `afi.js`, `views/afi.js` |
+| `itts-afi-dev` | Tài trợ thành viên: mã máy (riêng từng tài khoản); suất đã kích hoạt ở `itts-app-v1` › `afi` | `afi.js`, `views/afi.js` |
 | `itts-mq-force` | Bản demo: xem như trong giờ / ngoài giờ trực | `mentorq.js` |
 | `itts-tutor-bubble`, `itts-tutor-draft` | Trạng thái nút Tutor, nháp câu hỏi | `tutor.js` |
 | `itts-as-miss`; `sessionStorage itts-as-chat-*` | Câu trợ lý bé chưa trả lời được (đã che số); đoạn chat đang mở | `assist.js`, `admin/assist.js` |

@@ -24,7 +24,7 @@
     ['Ai xem đơn chuyển khoản mỗi ngày, trong khung giờ nào?', 'App không tự nhắn khi có đơn mới. Người trực cần mở trang này, mục Đơn chuyển khoản, và để sẵn: trang tự tải lại mỗi 30 giây.', 'orders'],
     ['Ai trả lời Zalo ngoài giờ?', 'Khách chuyển tiền buổi tối sẽ chờ tới khi có người bấm Đã nhận tiền.', 'consults'],
     ['Token dùng thử của Cổng Mentor đã tắt chưa?', 'Token này ai cũng biết và vào được phòng thật.', 'mteam'],
-    ['Đã xóa chương trình tài trợ mẫu chưa?', 'Chương trình Đại học Văn Hiến là dữ liệu mẫu.', 'afi']
+    ['Đã xóa hai trường demo chưa?', 'Văn Hiến, Văn Lang là dữ liệu mẫu. Xóa ở Quản trị web › Tài trợ thành viên › Cài đặt.', 'AFI']
   ];
   const page = () => {
     const on = sell(), L = checks(), miss = L.filter((x) => !x.ok), stop = miss.filter((x) => x.must);

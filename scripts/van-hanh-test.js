@@ -45,15 +45,12 @@ let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') +
   };
 
   const taitro = async () => {
-    const K = may.KEY, pr = may.post({ action: 'mentor_afi_prog', key: K, v: JSON.stringify({ name: 'Thử', on: true, pct: 100, cids: ['lt-VSTEP'], pick: 'all', months: 6, codeDays: 30, devs: 3 }) });
-    const pid = ((pr.progs || []).find((x) => x.name === 'Thử') || {}).id, ld = may.post({ action: 'mentor_afi_lead', key: K, v: JSON.stringify({ name: 'Phúc', club: 'CLB Thử', on: true, caps: { [pid]: 5 } }) });
-    const lead = (ld.leads || []).find((x) => x.name === 'Phúc') || {}, tk = ld.tok || (may.post({ action: 'mentor_afi_leadtok', key: K, id: lead.id }) || {}).tok, gv = may.post({ action: 'mentor_afi_give', tok: tk, prog: pid, n: 1 }), c = gv.grants && gv.grants[0] && gv.grants[0].c;
-    check(!!c, 'tài trợ: dựng được một mã để thử', { pr: pr.error, ld: ld.error, gv: gv.error }); if (!c) return;
-    const act = (dev, pk) => may.post({ action: 'mentor_afi_act', code: c, phone: '0912000222', name: 'Vy', dev: dev.repeat(32), pk });
+    const c = may.web.ma();
+    const act = (dev, pk) => may.web.goi('act', { code: c, phone: '0912000222', name: 'Vy', dev: dev.repeat(32), pk });
     check(act('a', 'dau1').ok, 'tài trợ: chủ suất mở ở máy đầu'); const x = act('b', 'dau2'); check(!x.ok && x.error === 'pass', 'biết mã và số điện thoại mà sai mật khẩu: không vào được suất của người khác', x);
     check(act('b', 'dau1').ok, 'đúng mật khẩu thì học tiếp ở máy thứ hai');
     for (let i = 0; i < 12; i++) act('c', 'sai' + i); check(act('c', 'dau1').error === 'passlock', 'đoán mật khẩu nhiều lần thì khóa', act('c', 'dau1').error);
-    may.post({ action: 'mentor_afi_resetdev', key: K, id: gv.grants[0].id }); check(act('c', 'moi1').ok, 'trung tâm mở lại máy: quên mật khẩu vẫn học tiếp được');
+    may.web.doiMay(c); check(act('c', 'moi1').ok, 'trung tâm mở lại máy: quên mật khẩu vẫn học tiếp được');
     /* Trên giao diện: máy mới tạo tài khoản bằng mật khẩu khác thì được hỏi mật khẩu cũ */
     const p = await box({ who: 'u9', acc: { id: 'u9', name: 'Vy Hai', phone: '0912000222', pw: 'khac' } }); await di(p, '#/'); await p.evaluate(() => { Object.assign(App.store.get().profile, { fullName: 'Vy Hai', phone: '0912000222' }); App.store.save(); }); await di(p, '#/thanh-vien-dac-biet/TV-' + c); await p.waitForTimeout(500);
     const bt = await p.$('[data-afiform="act"] button[type=submit]'); check(!!bt, 'máy mới, đúng số: có nút mở khóa'); if (bt) { await bt.click(); await p.waitForTimeout(700); check(!!(await p.$('#afi-pw')) && await p.evaluate(() => !App.COURSES.some((x) => x.owned)), 'máy mới, khác mật khẩu: hỏi mật khẩu đã tạo ở máy đầu, chưa mở khóa', await p.evaluate(() => document.getElementById('view').innerText.slice(0, 400))); }

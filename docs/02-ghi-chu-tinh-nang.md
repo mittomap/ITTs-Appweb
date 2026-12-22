@@ -1125,21 +1125,13 @@ Anh: "vẫn phải hiện đủ khoá, mà đổi trạng thái thành đã sở
 
 ## Tài trợ thành viên đặc biệt, luồng [afi] (22/12/2026)
 
-Anh giao: trưởng câu lạc bộ được cấp khóa học cho thành viên trong số suất tối đa; quản trị toàn quyền mức giảm, khóa, thời hạn; đặt trên app, link `/thanh-vien-dac-biet` đổi được. Luật, file, cách đổi đường dẫn: `docs/luong/afi.md`.
+**Tối 22/12/2026 chuyển toàn bộ quản lý sang web** (anh: "các thao tác quản lý này nọ toàn bộ ở web, khi học viên kích hoạt xong thì nhảy qua tạo tài khoản trên app"). Web giữ danh sách mã duy nhất trong Postgres; mã, link, QR đã phát vẫn dùng được, link cũ trên app dẫn sang web. Phần app: `docs/luong/afi.md`. Mô hình trường, câu lạc bộ, trưởng nhóm, trần, bàn giao: repo web `docs/luong/tai-tro.md`.
 
-- **Xoay quanh chương trình (22/12/2026, anh: "làm gọn đẹp hơn, vào rối cái thì thôi"):** admin mở ra là danh sách chương trình, bấm vào một chương trình thấy trưởng nhóm và mã ở cùng một trang; Cài đặt gom kỳ thi được tặng, đường dẫn & chữ, hoa hồng. Chương trình Đại học Văn Hiến chạy trên máy chủ thật, xóa được bằng một nút.
+- **Từ web sang app:** hộp Tạo tài khoản tự mở, điền sẵn số, không hỏi lại mã, khối các bước nối tiếp từ web (bước 3 trên 4). Số đã có tài khoản thì sang thẻ Đăng nhập.
+- Đã bỏ khỏi app: trang trưởng nhóm, ảnh voucher, trang quản trị tài trợ, video cách cấp mã.
 - **Đợt này chỉ tặng VSTEP, APTIS**, đổi được trong admin. Người có voucher xem TOEIC thấy một dòng voucher không áp dụng, học phí như bình thường.
-- **Thông điệp kích hoạt (22/12/2026):** voucher tự chọn thì tạo tài khoản xong báo Đã nhận voucher và mời chọn khóa học; chọn xong mới báo Đã mở lộ trình nào, học đến ngày nào, Vào học.
-- **Làm lại ba trang (22/12/2026, anh thử và chê chưa kỹ):** mã demo và tài khoản demo bấm là điền; khối các bước có tiến độ thật; trang thành viên là một tấm voucher với một nút, đủ các trạng thái; tài trợ theo lộ trình thay cho khóa; gửi nhiều voucher một lần. Bảng trạng thái, mã demo: `docs/luong/afi.md`.
 - **Màn nhập mã chỉ còn đúng cái form (22/12/2026):** trang trưởng nhóm và trang thành viên bỏ menu bán hàng, gộp tiêu đề vào thẻ form giữa màn hình, cùng khung với đăng nhập admin và Cổng Mentor; nút chính ở các màn này, voucher, hộp Đăng nhập / Tạo tài khoản tô đậm sẵn (docs/10 mục 41).
-- Số suất giữ ở máy chủ (`afi.gs`), không ở trình duyệt, để trưởng nhóm không tự nới trần. Dùng chung máy chủ, mật khẩu với Hỏi Mentor.
-- **Đổi cách cấp (22/12/2026, anh: "cấp suất nên gọn, đưa mã, rồi người ta tự tạo tài khoản với mã là tự vào"):** trưởng nhóm chỉ chọn số lượng rồi lấy mã; hộp Tạo tài khoản có ô mã, tạo xong khóa tự mở; ô mã ở trang thanh toán và Hồ sơ cũng nhận mã này. Bỏ nhập tên, số điện thoại, bỏ luật một số một suất. Góp ý đã sửa: rớt mạng bấm lại bị trừ suất hai lần, tài khoản mẫu nuốt mã, gõ nhầm số bị kẹt, thêm đánh dấu mã chưa gửi (chuyên gia phân phối mã); lỗi mã nằm xa ô, hứa "khóa tự mở" với mã giảm một phần (người duyệt giao diện).
-- **Voucher (22/12/2026, anh hỏi mã gửi đi dạng gì):** ảnh có QR quét được, chia sẻ thẳng hoặc tải về, tải cả loạt .zip; `src/js/voucher.js`, `src/js/qr.js`. Góp ý đã sửa (chuyên gia thiết kế voucher): thêm địa chỉ app và "bấm link trong tin nhắn" vì người nhận khó tự quét ảnh trên chính máy mình, ghi "Đã gồm học phí", chữ bước to hơn, nhắc dán lời nhắn sau khi chia sẻ.
-- **Video review của câu lạc bộ (22/12/2026, từ biên bản họp 21/12):** trưởng nhóm dán link video và đồng ý cho dùng, admin duyệt ở thẻ Trưởng nhóm; không chặn lấy mã.
-- **Hoa hồng trưởng nhóm (22/12/2026, anh: "cứ build nhưng mặc định là OFF"):** chỉ tính trên tiền trung tâm xác nhận đã nhận; bật ở thẻ Hoa hồng. Góp ý đã sửa (chuyên gia hoa hồng cộng tác viên): hoàn tiền sau khi đã chuyển thì cấn trừ, ghi chuyển một lượt, đơn không nhận được tiền, bật phải nhập %.
-- Điều khoản chốt lúc cấp; thu hồi, quá hạn thì trả suất; đã kích hoạt thì chỉ quản trị thu hồi được.
 - Trang thanh toán: vào từ suất tài trợ thì chỉ hiện mức tài trợ, gói khác nằm trong "Xem gói khác".
-- Góp ý đã sửa trước khi đưa lên. Người duyệt giao diện: danh sách trưởng nhóm vỡ cột trên điện thoại, bảng admin phải cuộn ngang, "Dùng trước" dễ hiểu nhầm là hạn học, chép cả khối lời nhắn dễ lộ mã người khác (cách cấp cũ). Chuyên gia vận hành đối tác: suất tự chọn khóa bị ghi như được tặng hết, thiếu nút thu hồi cả loạt, CSV thiếu cột đối soát, link mở trong Zalo. Kỹ sư bảo mật: chờ Sheet ghi xong rồi mới nhả khóa, mật khẩu sai không giữ khóa chung với Mentor, Sheet hết dòng, máy cũ thoát thu hồi, báo thanh toán mất mạng thì gửi lại.
 
 ## Tài liệu thầy gửi, bài thầy giao cuối mỗi buổi (22/12/2026)
 

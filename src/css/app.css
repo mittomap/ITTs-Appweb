@@ -3507,56 +3507,18 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .afi-pg.wide{max-width:none}
 .afi-t{font-size:20px;line-height:1.3}
 .afi-box .btn.b-r{align-self:stretch}
-.afi-box .afi-c .btn{align-self:center}
+
 .afi-help{font-size:13.5px;line-height:1.5}
-.afi-lead{text-align:center;font-size:14px}
-.afi-gift{justify-content:flex-start;flex-wrap:nowrap;gap:14px}
-.afi-c{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--soft)}
-.afi-c>div{flex:1;min-width:0;display:flex;flex-direction:column}
-.afi-c small,.afi-rn small,.afi-rs small,.afi-left small{font-size:13px;color:var(--mute)}
-.afi-pr{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}
-.afi-pr s{font-size:13px;color:var(--mute)}
-.afi-progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-.afi-prog{display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:inherit}
-button.afi-prog{cursor:pointer}
-.afi-prog.on{background:var(--redT)}
-.afi-prog .muted{font-size:14px}
+
 .afi-ph{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.afi-left{margin-top:auto;display:flex;align-items:baseline;gap:6px}
-.afi-left b{font-size:24px}
-.afi-left small{margin-left:auto}
-.afi-prog .bar{height:8px;display:block}
-.afi-gh{flex-wrap:wrap;gap:10px}
-.afi-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+
 .afi-go{align-self:flex-start;min-width:180px}
-.afi-tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.afi-q{flex:0 1 300px}
-.afi-rows{list-style:none;margin:0;padding:4px 16px}
-.afi-r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.afi-r:last-child{border-bottom:0}
-.afi-rn,.afi-rs{display:flex;flex-direction:column;gap:3px;min-width:0;overflow-wrap:anywhere}
-.afi-rs .tag{align-self:flex-start}
-.afi-ra{display:flex;gap:6px;justify-content:flex-end;min-width:210px}
-.afi-none{padding:20px 0;text-align:center}
-@media (max-width:640px){.afi-two{grid-template-columns:1fr}.afi-go{align-self:stretch}.afi-q{flex:1 1 100%}.afi-r{grid-template-columns:minmax(0,1fr);gap:8px}.afi-ra{justify-content:flex-start;min-width:0}.afi-pg .ph .btn{width:auto;flex:none}.afi-ra:empty{display:none}}
+
+@media (max-width:640px){.afi-go{align-self:stretch}.afi-pg .ph .btn{width:auto;flex:none}}
 .afi-tel{white-space:nowrap}
-.afi-new{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto}
-.afi-new li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
-.afi-new li>span{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
-.afi-new small{font-size:13px;color:var(--mute)}
-.afi-new .btn{flex:none}
-.afi-ag{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer}
-.afi-ag input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--red)}
-.afi-new li>.afi-vr{flex-direction:row;align-items:center;flex:none;gap:6px;flex-wrap:nowrap}
-.afi-fr{margin-bottom:10px;justify-content:flex-start;gap:8px;flex-wrap:wrap}
-.afi-all{justify-content:flex-start;gap:8px;flex-wrap:wrap}
-.vc-dlg{display:flex;flex-direction:column;gap:12px;max-width:460px}
-.vc-img{display:block;width:auto;max-width:100%;height:auto;max-height:56vh;margin:0 auto;border-radius:14px}
-.vc-act{display:flex;gap:8px;flex-wrap:wrap}
-.vc-act .btn{flex:1 1 auto}
+
 .afi-code{letter-spacing:.04em;white-space:nowrap}
-.afi-new .afi-code{font-size:17px;user-select:all}
-@media (max-width:480px){.afi-new li:has(.afi-code){flex-wrap:wrap}.afi-new li:has(.afi-code)>.afi-vr{width:100%}.afi-new li:has(.afi-code) .btn{flex:1}}
+
 /* Khối các bước dùng chung (A.afi.steps): vỏ thu gọn được quanh er-wsteps */
 .afi-st{border-radius:16px;background:var(--card);box-shadow:var(--shadow);padding:12px 14px}
 .afi-st summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;list-style:none}
@@ -3585,10 +3547,10 @@ body:has(.g-top) .afi-vt::before,body:has(.g-top) .afi-vt::after{background:var(
 .afi-pay s{color:var(--mute);font-size:14px}.afi-pay b{font-size:20px}
 .afi-ok{display:flex;gap:12px;align-items:center}
 .afi-tick{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--grnI);color:#fff}
-.afi-res>.btn.b-r{align-self:stretch}.afi-res>.btn.b-link{align-self:center}
-@media (max-width:640px){.afi-pg{padding-bottom:76px}.afi-prog{padding:14px 16px;gap:4px}.afi-prog .bar{display:none}.afi-left b{font-size:18px}.afi-left small{margin-left:0}.afi-left small::before{content:"· "}.afi-pg .ph{flex-wrap:nowrap;align-items:flex-start}.afi-pg .ph-tx{flex:1 1 0;min-width:0}.afi-pg .ph-aside{width:auto;flex:none;margin-left:0}}
+
+@media (max-width:640px){.afi-pg{padding-bottom:76px}.afi-pg .ph{flex-wrap:nowrap;align-items:flex-start}.afi-pg .ph-tx{flex:1 1 0;min-width:0}.afi-pg .ph-aside{width:auto;flex:none;margin-left:0}}
 .afi-ln{border:0;background:none;padding:6px 0;font:inherit;color:var(--redI);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.afi-t2{font-size:16px;margin-bottom:6px}
+
 .afi-btns{justify-content:center;gap:10px;flex-wrap:wrap}
 .afi-ct{text-align:center}
 /* Dòng "bản demo, bấm là điền" dùng chung mọi form (A.demoFill) */
@@ -3620,11 +3582,11 @@ body:has(.g-top) .afi-vt::before,body:has(.g-top) .afi-vt::after{background:var(
 /* Màn thấp (điện thoại ngang, bàn phím mở): bỏ logo, thu đệm để nút chính vẫn trong tầm mắt */
 @media (max-height:560px){.one-logo{display:none}.one-card{padding:18px 20px;gap:8px}.one-card h1{font-size:20px}.shell:has(.one-card) .content{padding-top:12px;padding-bottom:12px}}
 /* Màn chỉ có một nút chính thì nút tô đậm sẵn, không để nhạt như đang khóa */
-.one-card .btn.b-r,.afi-vb .btn.b-r,.afi-pg .btn.afi-go,.afi-res .btn.b-r,.afi-box .btn.b-r,.vc-many .btn.b-r,.lg-dlg .lg-go{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}
+.one-card .btn.b-r,.afi-vb .btn.b-r,.afi-pg .btn.afi-go,.afi-box .btn.b-r,.lg-dlg .lg-go{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}
 /* Đang có mã mới chờ gửi thì nút Gửi là chính, nút Lấy mã nhạt lại */
-.afi-pg:has(.afi-res) .btn.afi-go{background:var(--acT);color:var(--acI);box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 22%,transparent)}
+
 @media (max-width:640px){.one-card{padding:28px 20px}}
-.vc-many{display:flex;flex-direction:column;gap:8px}
+
 /* ---------- Video tương tác (TOEIC, src/js/views/tvideo.js), tiền tố tv- ----------
    Khung cao cố định để trang không nhảy. Câu hỏi trượt lên ở vùng dưới, video thu nhỏ lại; không phủ gì lên trình phát YouTube đang mở. */
 .quiz:has(.tv){overflow:clip} /* để hàng nút của câu hỏi dính được ở đáy màn hình */
