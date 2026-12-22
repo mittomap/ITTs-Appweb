@@ -1,6 +1,6 @@
 /* Tour hướng dẫn dùng app và mẹo lần đầu.
-   - Tour chính (Trang chủ, 7 bước): tự chạy lần đầu vào app. Tour ngắn của từng trang (Khóa học, buổi học, Luyện tập, Thi thử):
-     tự chạy lần đầu vào trang đó. Nút dấu hỏi trên thanh trên cùng (A.tourBtn) mở lại tour của trang đang xem (trang không có tour riêng: tour chính).
+   - Tour chính (Trang chủ, 4 bước): tự chạy một lần cho mỗi tài khoản. Tour ngắn của từng trang (Khóa học, buổi học, Luyện tập, Thi thử):
+     chỉ mở khi học viên bấm. Nút dấu hỏi trên thanh trên cùng (A.tourBtn) mở lại tour của trang đang xem (trang không có tour riêng: tour chính).
    - Mẹo lần đầu (A.hintSay, A.hintBtn): lần đầu gặp một dạng câu hỏi hoặc loại phần học, bé nói cách làm ngay trên câu đó.
    - Nội dung từng bước ở A.TOUR (src/js/data/settings.js), sửa được trong trang quản trị: Hướng dẫn học viên › Tour học viên.
    - Mỗi bước chỉ vào một chỗ (A.TOUR_AT). Chỗ không hiện trên màn hình đang dùng thì bỏ qua bước đó.
@@ -182,7 +182,7 @@
     clearTimeout(rsT);
     rsT = setTimeout(async () => { if (!root || busy) return; const s = list[idx]; busy = true; await bring(free(s.at) ? [] : tgt(s)); busy = false; if (!root) return; pin(); snap(); }, 250);
   };
-  let root = null, hole = null, card = null, list = [], idx = 0, busy = false, raf = 0, ownNav = false, prevFocus = null, curPage = HOME, onlyNew = false, picking = false;
+  let nha = null, root = null, hole = null, card = null, list = [], idx = 0, busy = false, raf = 0, ownNav = false, prevFocus = null, curPage = HOME, onlyNew = false, picking = false;
 
   function build() {
     root = document.createElement('div');
@@ -190,7 +190,7 @@
     root.innerHTML = `<div class="tour-catch"></div><div class="tour-hole" aria-hidden="true"></div>
       <section class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-t" aria-describedby="tour-p"></section>`;
     hole = root.querySelector('.tour-hole'); card = root.querySelector('.tour-card');
-    document.body.appendChild(root); document.body.classList.add('tour-on');
+    document.body.appendChild(root); document.body.classList.add('tour-on'); nha = A.backLayer ? A.backLayer(() => finish('closed')) : null; /* nút Quay lại: đóng tour, không rời trang */
     root.addEventListener('click', onClick);
     document.addEventListener('keydown', onKey, true);
     addEventListener('resize', onResize); addEventListener('scroll', schedule, true); addEventListener('scroll', holdScroll);
@@ -215,7 +215,7 @@
       <p id="tour-p">${A.esc(fill(s.text))}</p>
       ${s.at === 'pick' ? pickHtml() : ''}
       <div class="tour-f"><div class="tour-dots" aria-hidden="true">${dots}</div>
-        <div class="tour-acts">${s.at === 'pick' ? '<button type="button" class="btn btn-sm b-o" data-tour="next">Để sau</button>' : i ? '<button type="button" class="btn btn-sm b-o" data-tour="prev">Trước</button>' : '<button type="button" class="btn btn-sm b-o" data-tour="close">Bỏ qua</button>'}
+        <div class="tour-acts">${s.at === 'pick' ? '<button type="button" class="btn btn-sm b-o" data-tour="close">Để sau</button>' : i ? '<button type="button" class="btn btn-sm b-o" data-tour="prev">Trước</button>' : '<button type="button" class="btn btn-sm b-o" data-tour="close">Bỏ qua</button>'}
         <button type="button" class="btn btn-sm b-r" data-tour="next">${s.at === 'pick' ? 'Chọn ' + A.esc(A.bName ? A.bName() : '') : last ? 'Xong' : i ? 'Tiếp' : 'Bắt đầu'}</button></div></div>`;
   }
 
@@ -316,7 +316,7 @@
       if (how === 'closed' && curPage === HOME && !onlyNew && idx < list.length / 2) o.quiet = 1;
       stSet(o);
     }
-    const r = root; root = null; busy = false;
+    const r = root; root = null; busy = false; if (nha) { nha(); nha = null; }
     document.removeEventListener('keydown', onKey, true);
     removeEventListener('resize', onResize); removeEventListener('scroll', schedule, true); removeEventListener('scroll', holdScroll); clearTimeout(rsT);
     removeEventListener('wheel', stopScroll, { capture: true }); removeEventListener('touchmove', stopScroll, { capture: true });
@@ -387,20 +387,23 @@
      - Bị cắt ngang 2 lần thì thôi tự chạy. Mẹo lần đầu nằm ngay trong câu hỏi, không che màn hình, nên đi cùng tour được. */
   const plan = (pg) => {
     const o = stGet(), P = o.pages[pg] || {};
+    /* App học viên (22/12/2026: "quá nhiều tour"): chỉ tour Trang chủ tự chạy, một lần cho mỗi tài khoản (itts-tour-state đồng bộ, dong-bo.js); đóng hay xem xong thì thôi. Trang khác mở bằng nút dấu hỏi */
+    if (!ADM) return pg !== HOME || P.done || (P.tries || 0) >= 2 || !usable(steps(pg)).length ? null : 'all';
     if (P.done) { const fresh = usable(steps(pg)).filter((s) => !(P.ids || []).includes(sid(s))).map(sid); return fresh.length ? fresh : null; }
     /* Trang của tính năng mới (A.TOUR_NEW) vẫn tự chạy tour một lần dù học viên đã bỏ qua tour chính, để ai cũng biết tính năng mới */
     if ((o.quiet && pg !== HOME && !((MP ? [] : ADM ? A.ADMIN_TOUR_NEW : A.TOUR_NEW) || []).includes(pg)) || (P.tries || 0) >= 2) return null;
     return usable(steps(pg)).length ? 'all' : null;
   };
   A.tourPlan = plan;
+  const CHUA = '.mp-login, .mp-boot';
   const auto = () => {
     const pg = pageNow(), force = forced.v && (forced.v === '1' || forced.v === pg);
     if (root || !pg) return;
-    if ((MP || ADM) && document.querySelector('.mp-login')) return; /* Cổng Mentor, trang quản trị: chưa đăng nhập thì chưa chạy tour */
+    if ((MP || ADM) && document.querySelector(CHUA)) return; /* Cổng Mentor, trang quản trị: chưa đăng nhập thì chưa chạy tour */
     if (!ADM && !MP && !force && A.auth && A.auth.guest) return; /* khách (chưa đăng nhập): màn khách gọn, không tự chạy tour; đăng nhập rồi mới chạy */
     if (navigator.webdriver && !Q.has('tour')) return;
     setTimeout(() => {
-      if (root || pageNow() !== pg || document.querySelector('.dlg-back') || document.body.classList.contains('adm-drawer-on') || document.querySelector('.st-modal') || picking) return;
+      if (root || pageNow() !== pg || ((MP || ADM) && document.querySelector(CHUA)) || document.querySelector('.dlg-back') || document.body.classList.contains('adm-drawer-on') || document.querySelector('.st-modal') || picking) return;
       const how = force ? 'all' : plan(pg); if (!how) return;
       if (force) forced.v = null;
       const o = stGet(), P = o.pages[pg] = o.pages[pg] || {};

@@ -99,11 +99,11 @@ function mqCfg() {
   if (!Array.isArray(c.rooms)) c.rooms = [{ id: 'p1', name: 'Phòng 1' }, { id: 'p2', name: 'Phòng 2' }];
   return c;
 }
-/* Phòng dùng được: bật trong admin và đã có ROOM_<mã> trong Script Properties (chưa đặt phòng Zoom nào thì coi như bản thử, dùng hết) */
+/* Phòng dùng được: bật trong admin, đã có ROOM_<mã> và khóa Zoom trong Script Properties. Phòng chưa nối Zoom thì Mentor không vào trực, học viên không xếp hàng được
+   (22/12/2026: trước đây chưa nối phòng nào thì nhận hết, học viên chờ tới lượt mới biết không vào được) */
 function mqRooms(C) {
   var all = (C.rooms || []).filter(function (r) { return r && r.on !== false && r.id; });
-  var set = all.filter(function (r) { return !!mqProp('ROOM_' + r.id); });
-  return set.length ? set : all;
+  return mqZoomReady() ? all.filter(function (r) { return !!mqProp('ROOM_' + r.id); }) : [];
 }
 function mqSlots(C) { return (C.slots || []).filter(function (s) { return s && s.on !== false && s.from && s.to; }); }
 
@@ -427,6 +427,7 @@ function mqHandle(p) {
     }
     if (lid === '-') { /* đã báo các phòng đều có Mentor */ }
     else if (!/^\w{1,20}$/.test(lid) || !cid) res = { ok: false, error: 'room' };
+    else if (p.on === '1' && !mqRooms(C).some(function (r) { return r.id === lid; })) res = { ok: false, error: 'Phòng này chưa nối với Zoom. Bạn báo quản trị nối phòng giúp nhé.' };
     else if (p.on === '1') { if (cid) delete S.off[cid]; if (mqLiveOn(lid, Date.now()) && !mine(lid)) res = { ok: false, error: 'Phòng này đang có ' + (S.live[lid].by || 'Mentor khác') + ' trực. Bạn chọn phòng còn lại nhé.' }; else {
       /* Quản trị mở ca mà không ghi tên riêng: lấy tên Mentor được phân phòng này để học viên thấy đúng thầy đang trực */
       var lby = by; if (who && who.admin && /^mentor$/i.test(lby)) { var tm = mqTeam().filter(function (m) { return m.on !== false && (m.rooms || []).indexOf(lid) >= 0; }); if (tm.length === 1) lby = tm[0].name; }
@@ -496,7 +497,8 @@ function mqHandle(p) {
     else if (act === 'leave' && (x.status === 'wait' || x.status === 'call')) { x.status = 'left'; x.endAt = now; x.endWhy = 'self'; ch[x.id] = x; }
     else if (act === 'move') { /* đổi phòng một lần, xếp lại cuối hàng */
       var nw = mqRooms(C).some(function (r) { return r.id === p.want; }) ? String(p.want) : '';
-      if (x.status !== 'wait' || x.moved) res = { ok: false, error: 'Bạn đã đổi phòng một lần rồi.' };
+      if (x.status === 'wait' && x.want && !mqRoomOpen(C, x.want, now)) { x.want = nw; ch[x.id] = x; } /* phòng đã chọn hết ca: đổi mà giữ nguyên chỗ, không tính là lần đổi */
+      else if (x.status !== 'wait' || x.moved) res = { ok: false, error: 'Bạn đã đổi phòng một lần rồi.' };
       else { x.want = nw; x.moved = true; x.at = now; ch[x.id] = x; }
     }
     /* Vé vào phòng: chỉ cho người đang được mời hoặc đang trong phòng (vào lại trong cùng lượt) */

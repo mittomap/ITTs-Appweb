@@ -89,7 +89,7 @@
   /* Màn hình hẹp (điện thoại, máy tính bảng dọc): cây nội dung là lớp phủ, mặc định đóng, tự đóng khi chọn mục */
   const NARROW = () => matchMedia('(max-width:900px)').matches; let mobTree = false;
   const treeOn = () => (NARROW() ? mobTree : ui.tree);
-  let R = {}, undo = [], redo = [], lastIn = 0, saveT = null, pvT = null, errT = null, status = 'saved', root = null, pvFrame = null, pvReady = false;
+  let R = {}, undo = [], redo = [], lastIn = 0, saveT = null, pvT = null, errT = null, savedAt = 0, status = 'saved', root = null, pvFrame = null, pvReady = false;
 
   /* ---------------- Định tuyến #/soan/... ---------------- */
   const H = {
@@ -163,7 +163,8 @@
   const pick = () => { const o = {}; SKEYS.forEach((k) => { o[k] = W[k]; }); return o; };
   function snap() { undo.push(J(pick())); if (undo.length > 60) undo.shift(); redo = []; }
   function restore(from, to) { if (!from.length) return; to.push(J(pick())); const o = JSON.parse(from.pop()); SKEYS.forEach((k) => { W[k] = o[k]; }); changed(true); }
-  function setStatus(s) { status = s; const el = document.getElementById('st-status'); if (el) { el.className = 'st-status ' + s; el.textContent = s === 'saving' ? 'Đang lưu…' : s === 'fail' ? 'Chưa lưu được' : 'Đã lưu nháp'; } }
+  const stTx = () => (status === 'saving' ? 'Đang lưu…' : status === 'fail' ? 'Chưa lưu được' : savedAt ? 'Đã lưu nháp lúc ' + A.mq.hm(savedAt) : SKEYS.some((k) => M.isDraft(k)) ? 'Có bản nháp, học viên chưa thấy' : 'Chưa sửa gì');
+  function setStatus(s) { if (s === 'saved') savedAt = Date.now(); status = s; const el = document.getElementById('st-status'); if (el) { el.className = 'st-status ' + s; el.textContent = stTx(); } }
   function changed(full) {
     setStatus('saving');
     clearTimeout(saveT); saveT = setTimeout(() => {
@@ -870,7 +871,7 @@
     return `<a class="st-brand" href="${R.area === 'khoa-hoc' && R.cid ? '#/khoa-hoc/' + encodeURIComponent(R.cid) : R.area === 'khoa-hoc' ? '#/khoa-hoc' : '#/tong-quan'}" title="${R.area === 'khoa-hoc' ? 'Về trang Khóa học' : 'Về trang quản trị'}">${I.back}<img src="assets/logo.png" alt="The Tutors"><span>Soạn nội dung</span></a>
       <nav class="st-tabs" data-tour-at="st-tabs" aria-label="Khu soạn">${tabs.map(([k, t, h]) => `<a href="${h}" class="${R.area === k ? 'on' : ''}"${R.area === k ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
       <nav class="st-crumb" aria-label="Đường dẫn">${crumbs()}</nav>
-      <span id="st-status" data-tour-at="st-status" class="st-status ${status}">${status === 'saving' ? 'Đang lưu…' : status === 'fail' ? 'Chưa lưu được' : 'Đã lưu nháp'}</span>
+      <span id="st-status" data-tour-at="st-status" class="st-status ${status}">${stTx()}</span>
       <button type="button" class="st-ib" data-sa="undo" ${undo.length ? '' : 'disabled'} title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác">${I.undo}</button><button type="button" class="st-ib" data-sa="redo" ${redo.length ? '' : 'disabled'} title="Làm lại (Ctrl+Shift+Z)" aria-label="Làm lại">${I.redo}</button>
       <button type="button" class="st-btn ${n ? 'warn' : 'okb'}" data-sa="errs" data-tour-at="st-errs" id="st-errb" aria-haspopup="dialog">${n ? I.warn + ' ' + n + '<span class="st-bl"> lỗi</span>' : I.ok + '<span class="st-bl"> Không có lỗi</span>'}</button>
       ${ui.pv === 'off' ? `<button type="button" class="st-btn ghost" data-sa="pv" data-v="phone">${I.eye} Xem trước</button>` : ''}
@@ -932,7 +933,7 @@
     const main = document.getElementById('st-main'), y = main.scrollTop;
     const top = document.getElementById('st-top'); if (top) top.innerHTML = topHTML();
     const tree = document.getElementById('st-tree'); if (tree) tree.innerHTML = findQ ? findHTML() : treeHTML();
-    main.innerHTML = (EMBED ? `<div class="st-embedh"><nav class="st-crumb">${crumbs()}</nav><span id="st-status" class="st-status ${status}">Đã lưu nháp</span><button type="button" class="st-ib" data-sa="undo" ${undo.length ? '' : 'disabled'} title="Hoàn tác" aria-label="Hoàn tác">${I.undo}</button></div>` : '') + mainHTML();
+    main.innerHTML = (EMBED ? `<div class="st-embedh"><nav class="st-crumb">${crumbs()}</nav><span id="st-status" class="st-status ${status}">${stTx()}</span><button type="button" class="st-ib" data-sa="undo" ${undo.length ? '' : 'disabled'} title="Hoàn tác" aria-label="Hoàn tác">${I.undo}</button></div>` : '') + mainHTML();
     main.scrollTop = y;
     main.querySelectorAll('textarea.st-in').forEach((t) => { if (t.scrollHeight > t.clientHeight + 2) t.style.height = t.scrollHeight + 2 + 'px'; });
     document.title = titleNow() + ' · Soạn nội dung · The Tutors';

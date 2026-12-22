@@ -4631,6 +4631,101 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .gx-pills button[aria-checked="true"]{background:var(--ac);color:#fff;box-shadow:0 3px 0 var(--acD)}
 @media (hover:hover){.gx-pills button[aria-checked="false"]:hover{background:var(--soft2)}}
 @media (max-width:600px){.gx-orow2{gap:6px 8px;flex-wrap:nowrap}.gx-oq2{min-width:58px;font-size:13px}.gx-pills button{padding:7px 13px;font-size:14px}}
+
+
+/* Bậc thang tới đầu ra: góc phải khối mở đầu trang Khóa học (A.hzStair) */
+.hz-rs .hz-be{width:auto;padding:28px 40px 0 24px;align-items:flex-end}
+.hz-stair{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,104px));align-items:end;gap:10px;min-width:calc(var(--n)*96px)}
+.hz-stair li{display:flex;flex-direction:column;align-items:center}
+.hz-stair .hz-sb{display:flex;flex-direction:column;align-items:center;color:var(--ink);min-height:30px;justify-content:flex-end}
+.hz-stair .hz-sb>.mascot{width:96px;height:96px;margin-bottom:-6px}
+.hz-stair li>a,.hz-stair .hz-sq{position:relative;overflow:hidden;width:100%;height:calc(52px + var(--i)*46px);border-radius:16px;background:var(--card);display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;color:var(--ink);text-decoration:none;font-size:20px}
+.hz-stair i{position:absolute;inset:auto 0 0;height:var(--p);background:var(--ac)}
+.hz-stair b{position:relative;padding:2px 10px;border-radius:9px;background:var(--card);color:var(--ink)}
+.hz-stair li.on b{background:none;color:#fff}
+@media (prefers-reduced-motion:no-preference){.hz-stair i{animation:stFill .7s ease-out both}.hz-stair .cur .mascot,.rd-n.cur>a .mascot{animation:stHop .6s .35s ease-out}}
+@keyframes stFill{from{height:0}}
+@keyframes stHop{0%,100%{transform:none}40%{transform:translateY(-14px)}70%{transform:translateY(-3px)}}
+.g-own-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+@media (max-width:759px){
+  .hz-rs .hz-be{position:static;width:auto;grid-column:1/-1;padding:0 18px 8px;height:auto;justify-content:stretch}
+  .hz-rs .hz-be::before{display:none}
+  .hz-stair{width:100%;min-width:0;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+  .hz-stair li{align-items:stretch}.hz-stair .hz-sb,.hz-stair.mot{display:none}
+  .hz-stair li>a,.hz-stair .hz-sq{height:44px;border-radius:12px;font-size:16px;align-items:center;padding:0}
+  .hz-stair i{inset:0 auto 0 0;height:auto;width:var(--p);animation:none}
+  .hz-r .hz-a>.btn.b-o{background:none;min-height:44px;padding:4px}
+}
+
+/* Mẹo làm bài: đứng trên câu hỏi, thu gọn còn một dòng (views/lesson.js, tipBar) */
+.ls-tip{padding:0;background:var(--ambT);border-color:transparent;box-shadow:none}
+.ls-tip>summary{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 16px;cursor:pointer;list-style:none}
+.ls-tip>summary::-webkit-details-marker{display:none}
+.ls-tip-h{display:inline-flex;align-items:center;gap:6px;flex:none;font-weight:700;font-size:15px;color:var(--amb)}
+.ls-tip-1{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.ls-tip[open] .ls-tip-1{visibility:hidden}
+.ls-tip-c{flex:none;color:var(--amb);display:grid}.ls-tip[open] .ls-tip-c{transform:rotate(180deg)}
+.ls-tip ul{margin:0;padding:0 18px 14px 40px;display:grid;gap:4px;font-size:15px;line-height:1.5}
+/* Trả lời xong là thấy ngay đúng hay sai: thanh phản hồi của bé dính đáy màn khi câu dài hơn màn hình, cuộn tới cuối thì nằm đúng chỗ dưới câu hỏi */
+.card.quiz:has(>.fb-bar){overflow:clip}
+.card.quiz>.fb-bar{position:sticky;bottom:0;z-index:6;box-shadow:0 -6px 18px rgba(18,21,28,.08)}
+.card.quiz>.fb-bar .m{max-height:38vh;overflow:auto;overscroll-behavior:contain;align-items:flex-start}
+@media (max-width:759px){/* lời giải dài thì cuộn trong khung, nút Tiếp tục luôn thấy */.card.quiz>.fb-bar{padding:12px 16px calc(12px + env(safe-area-inset-bottom));gap:10px}.card.quiz>.fb-bar .mascot{width:44px;height:44px}.card.quiz>.fb-bar .m{gap:10px;flex:1 1 100%}.card.quiz>.fb-bar>.btn{flex:1 1 100%}}
+
+/* ---------- Màn học (22/12/2026): gộp tầng trên câu hỏi, màn cuối phần, thanh phản hồi thu gọn ---------- */
+.l-ttl,.fb-1{display:none}
+.end-rank{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;color:var(--orgI)}
+.ses-next{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.ses-next b{display:inline-flex;align-items:center;gap:8px;font-size:17px}
+.sc-khoa:disabled{opacity:1;color:var(--mute);cursor:default;gap:6px}
+.card.quiz>.fb-bar .btn{flex:none}
+/* mỗi màn một nút chính, nền đậm */
+.quiz .done-acts .btn.b-r,.quiz .fb-bar .btn.b-r,.quiz .rs-btns .btn.b-r,.ses-next .btn.b-r,.ask-teacher .btn[data-act=finish]{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}
+.done-acts .btn,.foot .btn,.fb-bar .btn,.rs-btns .btn{height:auto;min-height:48px;white-space:normal;text-align:center}
+@media (max-width:640px){
+  .l-top h1,.l-top .ring,.l-nav .l-toggle{display:none}
+  .l-nav:not(.show){display:none}.l-body{align-content:flex-start}
+  .l-ttl{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:1;min-width:0;min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+  .l-ttl span{min-width:0;display:grid;line-height:1.25}.l-ttl small{font-size:12px;color:var(--mute)}.l-ttl b{font-size:15px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  .l-ttl svg{flex:none;transition:transform .2s}.l-ttl[aria-expanded=true] svg,.q-n[aria-expanded=true] svg{transform:rotate(180deg)}
+  .l-main{padding:8px 10px 24px;gap:8px}.l-main>.in{gap:8px}
+  .prog-card:not(.on){display:none}
+  .prog-card.on{display:block}.prog-card.on .squares{flex-wrap:wrap;gap:8px}.prog-card.on .sq{width:44px;height:44px;font-size:15px}.prog-card.on .sq-strip,.prog-card.on .sq-more{display:none!important}.prog-card.on .squares .sq[data-sqi]{display:inline-flex!important;align-items:center;justify-content:center;padding:0}
+  .qtop{padding:6px 8px 0;gap:6px}.qtop .q-exit{display:none}.qtop .nav{width:44px;height:44px;border:0;order:5}.qtop .nav[data-act=prev]{order:0}.qtop .bar.big{height:8px;min-width:30px}
+  .q-n{display:inline-flex;align-items:center;gap:2px;min-width:44px;height:44px;padding:0 6px;border:0;border-radius:10px;background:none;font:inherit;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;flex:none}.q-n svg{width:15px;height:15px}
+  .qb{padding:6px 14px 0;gap:8px}.qb h3{font-size:19px}.qb h3.long{font-size:16px}
+  .q-redo{align-self:flex-start}
+  .q-body{padding:10px 14px 16px}
+  .q-more{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 14px 10px}.q-more .qb-acts{margin-left:auto}.q-more .hint-q,.q-more .rp-btn{min-width:44px;height:44px;justify-content:center}
+  .eq .hint-q{position:relative}.eq .hint-q::after{content:"";position:absolute;inset:-6px}
+  .hint-say{flex-wrap:nowrap;margin:0;gap:4px}.hint-say .mascot{display:none}.hint-say p{flex:1;padding:8px 12px;font-size:14px;border:0;border-radius:12px}.hint-say .btn{margin:0;flex:none;min-height:44px;padding:0 10px}
+  .ls-tip>summary{min-height:44px;padding:4px 12px;gap:8px}.ls-tip-h,.ls-tip-1{font-size:14px}
+  /* bài nhiều câu: hàng số câu một dòng, kéo ngang; nhãn dạng câu chỉ ghi khi đổi dạng */
+  .lesson .rl-navw:not(.rl-sticky) .mk-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px}.lesson .mk-nav .mk-q{flex:none;min-width:44px;height:44px;font-size:14px;border-radius:10px}
+  .lesson .rl-leg em,.lesson .rl-navw:not(:has(.good,.bad,.some)) .rl-leg{display:none}
+  .lesson .eq-h .rl-acts{flex-wrap:wrap;gap:4px 8px}.lesson .eq-h .rl-acts>.tag{white-space:normal;height:auto}.lesson .rl-acts.lap:not(:has(.rl-chip)){display:none}.lesson .rl-acts.lap>.tag,.lesson .rl-acts.lap>.hint-q{display:none}
+  .lesson .eq-h .rl-acts>.tag{flex:none;max-width:100%}.lesson [data-rltab]{min-height:46px}
+  .lesson .rl-chip{min-height:44px;padding-inline:12px!important}
+  .lesson .btn-sm,.lesson .chip-help,.lesson .ib,.lesson .audio button,.lesson .tts-spd,.lesson .checks .ck,.lesson .qt-dd,.lesson .qt-gap,.lesson .qt-slot,.lesson .qt-body .btn,.lesson .q-body button.ck{min-height:44px;height:auto}.lesson .chip-help{min-width:44px}.lesson .btn-sm,.lesson .btn{white-space:normal}.l-top .btn-sm{white-space:nowrap;min-width:44px}
+  .lesson .qt-pass .au-top:has(.transcript){position:static}.lesson .transcript{max-height:40vh;overflow:auto;overscroll-behavior:contain}
+  .q-body .dlg{max-height:46vh;overflow:auto;overscroll-behavior:contain;width:auto}
+  .q-body .table-wrap{overflow-x:auto;max-width:100%}.rich-t.c4 th,.rich-t.c4 td{padding:6px 5px;font-size:13.5px}.lesson .theory-box{padding:12px 10px}
+  .lesson .eq.no-p .eq-h:has(.rl-acts) h4{flex:0 0 auto}.lesson .eq.no-p .eq-h .rl-acts{flex:1 1 0;min-width:0;justify-content:flex-end}
+  .done-acts{display:grid;width:100%;gap:8px}.done-acts .btn{width:100%;justify-content:center}
+  .ses-next .row{width:100%}.ses-next .btn{flex:1}
+  .card.quiz>.fb-bar>.btn{flex:1 1 40%}
+  .card.quiz>.fb-bar.mini{flex-wrap:nowrap;gap:6px;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+  .card.quiz>.fb-bar.mini .m{display:none}.card.quiz>.fb-bar.mini>.btn{flex:none;min-height:44px;padding:4px 12px;font-size:14px}
+  .card.quiz>.fb-bar.mini .fb-1{display:block;flex:1;min-width:0;min-height:44px;padding:0 4px;border:0;background:none;color:inherit;font:inherit;font-size:15px;font-weight:700;text-align:left;cursor:pointer}
+}
+/* Đường buổi học: dòng tên buổi + trạng thái; cờ đích không tràn mép; hỏi kết quả thi (22/12/2026) */
+.rd-i{grid-column:1/-1;margin-left:16px;margin-right:16px;margin-bottom:16px;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 14px;border-radius:14px;background:var(--card)}
+.rd-i>span{min-width:0;display:grid;gap:2px}.rd-i small{font-size:13px;color:var(--ink2,var(--mute))}.rd-i b{font-size:15px;line-height:1.35}
+.rd-i .btn{flex:none}
+.rd-n.sel:not(.cur)>a{outline:3px solid var(--ink);outline-offset:2px}
+ .pl-askb{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:759px){.tabbar a,.tabbar button.tab{min-width:0;line-height:1.2;text-align:center}.tabbar a>span,.tabbar button.tab>span{max-width:100%;overflow-wrap:anywhere}}
+.card.pf-head{border:0;box-shadow:none;border-radius:28px;background:radial-gradient(620px 320px at 92% 10%,color-mix(in srgb,var(--ac) 30%,transparent) 0%,transparent 72%),color-mix(in srgb,var(--ac) 7%,var(--gxP))}
 /* Kết quả bài kiểm tra trình độ ở Tư vấn (vòng chấm 1, 22/12/2026): nền nhạt, không viền màu */
 .gx-tres{display:flex;gap:12px;align-items:flex-start;background:var(--grnT);border-radius:14px;padding:14px 16px;margin:0 0 14px}
 .gx-tres-ic{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--grnI)}

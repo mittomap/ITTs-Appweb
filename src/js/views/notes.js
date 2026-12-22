@@ -30,14 +30,14 @@
   A.showNotes = (sid, tab) => {
     const S = A.findSession(sid); if (!S) return;
     /* Khóa phụ chưa tải xong nội dung buổi (src/js/sessionsload.js): chờ rồi mở */
-    if (A.sessionsThen && !A.sessionsFull(A.courseOfSession(sid))) { A.sessionsThen(() => A.showNotes(sid, tab)); return; }
+    if (A.sessionsThen && !A.sessionsFull(A.courseOfSession(sid))) { A.sessionsThen(() => A.showNotes(sid, tab), A.courseOfSession(sid)); return; }
     const H = Object.assign({}, A.notesHas(S), { wrong: !!A.mistakes && A.mistakes.items(S).length > 0 });
     if (tab === 'wrong') H.wrong = true; /* mở thẳng Sổ câu sai: luôn hiện tab, kể cả khi chưa sai câu nào */
     if (!H.vocab && !H.grammar && !H.wrong) return;
     if (!H[tab]) tab = H.vocab ? 'vocab' : H.grammar ? 'grammar' : 'wrong';
     const TABS = [['vocab', 'Sổ từ vựng'], ['grammar', 'Sổ ngữ pháp'], ['wrong', 'Sổ câu sai']].filter((t) => H[t[0]]);
     const mf = { sk: 'all', st: 'open' };
-    const wrongHTML = () => { const list = A.mistakes.items(S), n = list.filter((x) => x.st === 'open').length;
+    const wrongHTML = () => { const list = A.mistakes.items(S), n = A.mistakes.sum(list.filter((x) => x.st === 'open'));
       return `${n ? `<div class="ws-top"><p class="nt-sum">Còn <b>${n}</b> câu sai trong buổi này</p><button class="btn btn-sm b-r" data-mk="all:${S.id}">${icon.redo(15)} Sửa câu sai <i class="ws-badge">${n}</i></button></div>` : ''}${A.mistakes.listHTML(list, mf, 'ses')}
         <a class="btn b-o btn-sm" href="${A.url.mistakes(A.courseOfSession(S.id))}">${icon.redo(16)} Mở Sổ câu sai của cả khóa</a>`; };
     if (open) open.close();
@@ -49,7 +49,7 @@
         ${TABS.length > 1 ? `<div class="nt-tabs" role="tablist">${TABS.map((t) => `<button role="tab" data-nttab="${t[0]}" aria-selected="${tab === t[0]}">${t[1]}</button>`).join('')}</div>` : ''}
         <div class="nt-body">${tab === 'grammar' ? grammarHTML(S) : tab === 'wrong' ? wrongHTML() : vocabHTML(S)}</div></aside>`;
     };
-    const close = () => { if (!el.isConnected) return; el.remove(); window.removeEventListener('hashchange', close); document.removeEventListener('keydown', key, true); A.tts.stop(); open = null; if (prev && prev.focus) prev.focus({ preventScroll: true }); };
+    let nha = null; const close = () => { if (nha) { nha(); nha = null; } if (!el.isConnected) return; el.remove(); window.removeEventListener('hashchange', close); document.removeEventListener('keydown', key, true); A.tts.stop(); open = null; if (prev && prev.focus) prev.focus({ preventScroll: true }); };
     const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
     el.addEventListener('click', (e) => {
       if (e.target === el || e.target.closest('[data-ntclose]')) return close();
@@ -59,7 +59,7 @@
       const s = e.target.closest('[data-ntsay]'); if (s) { A.tts.play(s.dataset.ntsay); return; }
       const k = e.target.closest('[data-ntk]'); if (k) { const K = known(), w = k.dataset.ntk; if (K[w]) delete K[w]; else K[w] = 1; store.save(); const y = el.querySelector('.nt-body').scrollTop; paint(); el.querySelector('.nt-body').scrollTop = y; }
     });
-    paint(); document.body.appendChild(el);
+    paint(); document.body.appendChild(el); nha = A.backLayer ? A.backLayer(() => close()) : null;
     document.addEventListener('keydown', key, true); setTimeout(() => window.addEventListener('hashchange', close), 0);
     open = { close }; (el.querySelector('[data-nttab][aria-selected="true"]') || el.querySelector('[data-ntclose]')).focus();
   };

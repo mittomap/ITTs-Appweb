@@ -4,7 +4,7 @@
 (function (A) {
   const inl = (t) => A.esc(t).replace(/\{([-+])([\s\S]+?)\1\}/g, (m, k, x) => `<span class="${k === '-' ? 'r-sai' : 'r-dung'}">${x}</span>`).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
   const isRow = (l) => /^\|.*\|$/.test(l.trim());
-  const cells = (l) => l.trim().slice(1, -1).split(/\s\|\s|^\|\s?|\s?\|$/).map((x) => x.trim());
+  const cells = (l) => l.trim().slice(1, -1).split(/\s\|(?=\s)|^\|\s?|\s?\|$/).map((x) => x.trim());
   /* Dòng đầu lặp lại cùng một nhóm cột (Số | Chữ | Số | Chữ): trả về số cột của một nhóm */
   const lapCot = (R) => { const h = R[0].map((x) => x.toLowerCase()), n = h.length; if (n < 4) return 0; for (let k = 2; k <= n / 2; k++) if (n % k === 0 && h.slice(0, k).every(Boolean) && h.every((x, i) => x === h[i % k])) return k; return 0; };
   const table = (L) => {

@@ -23,8 +23,7 @@ admin.html            Trang quản trị (nạp bản đóng gói app + src/admi
 content-data.js       Nội dung đã xuất bản từ admin (window.ITTS_CONTENT). {} = dùng nội dung gốc trong code
 version.json          Số phiên bản hiện tại, app đọc để nhắc tải lại
 dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ các bản trong 1 giờ gần nhất, ít nhất 12 bản); app-<V>.js đủ nội dung, dùng cho admin
-dist/hv-<V>.js        Gói của app học viên (index.html): nội dung buổi các khóa phụ chỉ có khung
-dist/bai-<V>.js       Nội dung buổi đầy đủ của các khóa phụ, app tải sau khi trang đầu đã hiện (src/js/sessionsload.js)
+dist/hv-<V>.js        Gói mở đầu của app học viên; hoc, sau, de, bai-<khóa>: gói tải sau; admin: mã quản trị cho Cổng Mentor (mục 3)
 assets/               Logo, favicon
 src/css/app.css       Toàn bộ giao diện app
 src/js/               Lõi: util, routes, store, content, examclock, timing, buddy, bubble, report, account, streak, xp, update, rl (bài Đọc / Nghe dùng chung)...
@@ -58,10 +57,22 @@ Sửa ở `src/` rồi xem bằng `dev.html`. Trước khi đăng phải build �
 Script làm:
 1. Lấy số phiên bản `V = date +%s`, thay mọi `?v=` trong `dev.html`, `admin.html`, `src/js/app.js`.
 2. Gộp các file `src/js/*` theo đúng thứ tự trong `dev.html`, nén thành `dist/app-<V>.js` (bản đủ, cho admin); nén CSS thành `dist/app-<V>.css`.
-   Cho app học viên: `scripts/split-sessions.js` tách nội dung buổi của các khóa phụ (mọi `data/sessions-*.js` không đụng tới khóa chính) thành khung buổi nằm trong `dist/hv-<V>.js` và nội dung đầy đủ `dist/bai-<V>.js`. App vẽ trang đầu bằng khung (tên buổi, số trang, loại trang: đủ cho danh sách buổi, phần trăm, mở khóa, đếm câu sai), tải ngầm `bai` khi rảnh; vào học buổi hay Sổ câu sai của khóa phụ trước khi tải xong thì hiện màn chờ "Đang mở bài học…" (chữ ở `UI_TEXT.lessonLoading`, `lessonLoadFail`, `lessonLoadRetry`). Khóa nào admin đã xuất bản nội dung riêng thì giữ bản của admin. Gói đầu từ 1,47 MB xuống khoảng 0,67 MB (nén gzip). `index.html` có màn mở app (logo) hiện ngay khi trang vừa tải.
-3. Sinh `index.html` từ `dev.html` (chỉ nạp 1 JS + 1 CSS, có `onerror` tự tải lại một lần nếu file đóng gói không tồn tại).
+   Cho app học viên và Cổng Mentor: `scripts/chia-goi.js` chia thành nhiều gói (22/12/2026, để trang mở đầu nhẹ):
+
+   | Gói | Có gì | Khi nào tải |
+   |---|---|---|
+   | `hv-<V>.js` | Khung app, Trang chủ, trang khách, Khóa học, giỏ hàng; khung buổi (tên, số trang, loại trang), khung đề (thông tin trên thẻ) | Ngay |
+   | `hoc-<V>.js` | Mã học một buổi, video tương tác | Ngay sau trang đầu, hoặc khi mở link buổi học |
+   | `sau-<V>.js` | Mã Luyện tập, Thi thử, Hỏi Mentor, Sổ tay, trợ lý bé... | Sau `hoc` |
+   | `bai-<khóa>-<V>.js` | Nội dung buổi của một khóa | Khóa đang học (khách: khóa học thử) tải ngầm; khóa khác khi mở, hoặc tải ngầm nếu mạng 4G |
+   | `de-<V>.js` | Câu hỏi đề luyện, đề thi thử | Tải ngầm sau khóa đang học, hoặc khi mở Luyện tập, Thi thử |
+   | `admin-<V>.js` | Mã trang quản trị đã nén, chỉ `mentor.html` dùng | |
+
+   Trang nào cần gói nào: `A.goiCan` trong `src/js/sessionsload.js`. Thiếu gói thì hiện màn chờ "Đang mở bài học…" rồi tự vẽ, mất mạng thì có nút Thử lại (chữ ở `UI_TEXT.lessonLoading`, `lessonLoadFail`, `lessonLoadRetry`). Bản admin đã xuất bản và bản nháp vẫn đè lên nội dung tải sau (`A.contentLate`, `A.draftJoin` trong `content.js`). `dev.html`, `admin.html` nạp đủ ngay, không chia gói.
+   **Thêm file JS:** mặc định vào gói đầu. Trang ít mở, file nặng thì kể tên trong `SAU` hoặc `HOC` của `chia-goi.js`, rồi chạy `node scripts/goi-test.js` (so từng trang với `dev.html`, thử mất mạng, bản nháp). Đo tốc độ: `node scripts/toc-do.js`.
+3. `scripts/trang-goi.js` sinh `index.html` từ `dev.html`, `mentor.html` từ `admin.html` (mỗi thẻ script có `onerror` tự tải lại một lần nếu file đóng gói không tồn tại). `index.html` kèm sẵn HTML màn mở đầu của khách (`src/man-dau.html`, `scripts/man-dau.js` chụp từ app vừa dựng; máy không có Playwright thì giữ bản đã lưu): khách thấy chữ và nút ngay, bấm sớm thì app tới sẽ bấm giúp. Khách, link `#/` mới dùng màn này.
 4. Ghi `version.json`.
-5. Xóa bản đóng gói (app, hv, bai, css, kể cả file mồ côi) cũ hơn 1 giờ (luôn giữ ít nhất 12 bản) để trang HTML cũ còn trong bộ nhớ đệm (Pages đệm 10 phút) vẫn tìm thấy file; `git add -A dist/` đưa cả việc xóa vào git. Trước 17/12/2026 giữ 2 ngày làm `dist/` lên 1841 file, 5,3 GB (giới hạn GitHub Pages 1 GB).
+5. Xóa bản đóng gói (app, hv, hoc, sau, de, bai, admin, css, kể cả file mồ côi) cũ hơn 1 giờ (luôn giữ ít nhất 12 bản) để trang HTML cũ còn trong bộ nhớ đệm (Pages đệm 10 phút) vẫn tìm thấy file; `git add -A dist/` đưa cả việc xóa vào git. Trước 17/12/2026 giữ 2 ngày làm `dist/` lên 1841 file, 5,3 GB (giới hạn GitHub Pages 1 GB).
 
 Tên file mang số phiên bản để không trình duyệt / CDN nào dùng lại bản cũ (chỉ thêm `?v=` là chưa đủ). Commit cả thư mục `dist/` sau khi build.
 
@@ -88,6 +99,7 @@ node scripts/exam-off-test.js      # khi sửa danh sách kỳ thi, khóa: công
 node scripts/thi-toeic-test.js     # khi sửa đề thi thử TOEIC (mock-sets.js, mock-toeic.js, mock-a2.js): ~20 giây; smoke-test tự gọi
 node scripts/tvideo-test.js        # khi sửa video tương tác TOEIC (tvideo.js, src/admin/toeic.js): YouTube giả, ~30 giây; smoke-test tự gọi
 node scripts/soan-noi-test.js      # khi sửa chỗ soạn bài trước khi nói, link câu mẫu (src/js/soan-noi.js), ~25 giây; smoke-test tự gọi
+node scripts/meo-test.js           # khi sửa màn học (lesson.js), mẹo, Mini-test, đếm câu, nút Quay lại (dialog.js): ~40 giây; smoke-test tự gọi
 node scripts/cham-diem-test.js     # khi đụng cách chấm (qt.js points, lesson.js finish), sổ câu sai, loại phần qt trong Thi thử, đề APTIS B1 số 2: ~60 giây; smoke-test tự gọi
 node scripts/qt-them-test.js       # khi sửa 8 dạng câu thêm (src/js/qt-them.js, src/admin/qt-them.js): học viên + trình soạn, ~40 giây; smoke-test tự gọi
 node scripts/cover-test.js         # khi sửa thẻ khóa / ảnh bìa
@@ -144,8 +156,8 @@ git push origin main:claude/project-thread-hwxu91   # không bắt buộc nữa:
 - **File đóng gói phải đi cùng trang HTML** (16/12/2026: một lần đẩy chỉ commit `admin.html`, `index.html`, `mentor.html` mà quên `dist/`, trang thật trỏ tới file không có, admin hiện "Trang quản trị chưa mở được" cho mọi người). Nay `build.sh` tự `git add` file đóng gói mới cùng các trang HTML; `smoke-test.js` báo FAIL nếu trang trỏ tới file `dist/` chưa có trong git. Nếu gộp main bị xung đột ở `admin.html`, `index.html`, `mentor.html`, `dev.html`, `version.json`: lấy bản nào cũng được rồi chạy lại `build.sh` (riêng `dev.html`, `admin.html`, `mentor.html` giữ danh sách `<script src="src/...">`: lấy bản có ĐỦ file mới của cả hai bên, thường là bản `main`, rồi thêm file của mình; lấy nhầm bản thiếu thì trang mới trắng).
 - **Bản nháp cũ phải mở được:** `smoke-test.js` mở admin với bản nháp lưu từ bản 15/12 (`scripts/fixtures/admin-draft-15-12.json`) và nhóm menu tên cũ. Không bao giờ hướng dẫn người dùng xóa nháp để sửa lỗi; thêm cài đặt mới thì code phải tự điền giá trị mặc định khi nháp cũ thiếu.
 - **GitHub Pages**: Settings › Pages › Deploy from branch `claude/project-thread-hwxu91`, thư mục gốc. Pages cho đệm khoảng 10 phút.
-- **Artifact app** (`LSCkJMtjztdv6jK8soFxGh`): đăng các file của bản đã gộp `main`: `index.html`, `admin.html`, `dev.html`, `404.html`, `content-data.js`, `version.json`, `assets/*`, `dist/app-<V>.*`, `dist/hv-<V>.js`, `dist/bai-<V>.js` mới, `src/**` (cần cho `dev.html` và admin).
-- **Artifact admin** (`3hkMLTCkHBXALd3whKPkYc`, khi có đổi admin): `index.html` = `admin.html` nhưng thay `src/admin/flag.js` bằng `src/admin/flag-standalone.js`; `app.html` = bản sao `index.html` của app (khung xem trước của trình soạn); kèm `dist/app-<V>.*`, `dist/hv-<V>.js`, `dist/bai-<V>.js` (khung xem trước `app.html` dùng), `content-data.js`, `assets/*`, `src/admin/*`.
+- **Artifact app** (`LSCkJMtjztdv6jK8soFxGh`): đăng các file của bản đã gộp `main`: `index.html`, `admin.html`, `dev.html`, `404.html`, `content-data.js`, `version.json`, `assets/*`, `dist/app-<V>.*`, mọi `dist/*-<V>.js` mới (hv, hoc, sau, de, bai-*, admin), `src/**` (cần cho `dev.html` và admin).
+- **Artifact admin** (`3hkMLTCkHBXALd3whKPkYc`, khi có đổi admin): `index.html` = `admin.html` nhưng thay `src/admin/flag.js` bằng `src/admin/flag-standalone.js`; `app.html` = bản sao `index.html` của app (khung xem trước của trình soạn); kèm `dist/app-<V>.*`, `dist/hv|hoc|sau|de|bai-*-<V>.js` (khung xem trước `app.html` dùng), `content-data.js`, `assets/*`, `src/admin/*`.
 - Không đăng từ nhánh riêng chưa gộp `main`.
 - **Đổi cấu trúc** (thêm, bỏ, đổi tên file, thư mục, trang, mục admin, biến dữ liệu, workflow): sửa luôn file luồng trong `docs/luong/` (và `docs/00-so-do-tri-thuc.md`, `CLAUDE.md` nếu đổi luồng, file chung) trong cùng lần đẩy, để thread sau tìm đúng chỗ mà không phải đọc lại cả repo.
 

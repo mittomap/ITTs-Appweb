@@ -23,9 +23,18 @@ window.App = window.App || {};
     const n = Math.max(total || 0, S.length) + 1, at = (i, w) => { const r = Math.floor(i / w), k = i % w; return { r: r + 1, c: (r % 2 ? w - k : k + 1), d: i === n - 1 ? '' : k === w - 1 ? 'd' : r % 2 ? 'l' : 'r' }; };
     const W = [8, 9, 10, 11].sort((a, b) => (a - n % a) % a - (b - n % b) % b)[0]; /* số ô một hàng: chọn sao cho hàng cuối ít trống nhất */
     return `<ol class="rd" style="--w:${W}" aria-label="${A.esc(o.label || '')}">${[...Array(n)].map((_, i) => { const a = at(i, W), b = at(i, 5), s = S[i], end = i === n - 1, dn = s && A.sessionStats(s).done, cu = s && cur && s.id === cur.id;
-      const cls = `rd-n${dn ? ' on' : ''}${cu ? ' cur' : ''}${end ? ' end' : ''}${!s && !end ? ' soon' : ''}`, tt = end ? '' : A.esc(s ? A.uiTx('hzLesson', { n: s.no }) + ' · ' + s.title : A.uiTx('hzLesson', { n: i + 1 }) + ' · ' + A.uiTx('hzSoon'));
+      const cls = `rd-n${dn ? ' on' : ''}${cu ? ' cur' : ''}${end ? ' end' : ''}${!s && !end ? ' soon' : ''}`, stt = !s ? '' : A.uiTx(dn ? 'rdDone' : cu ? (A.sessionStats(s).started ? 'rdDoing' : 'rdNext') : 'rdNew'), tt = end ? '' : A.esc(s ? A.uiTx('hzLesson', { n: s.no }) + ' · ' + s.title + ' · ' + stt : A.uiTx('hzLesson', { n: i + 1 }) + ' · ' + A.uiTx('hzSoon'));
       const inn = end ? `<b>${A.icon.flag(20)} ${A.esc(o.goal)}</b>${o.sub ? `<small>${A.esc(o.sub)}</small>` : ''}` : cu ? `${A.cam('hi', 60)}<b>${s.no}</b>` : dn ? A.icon.check(20) : s ? s.no : i + 1;
-      return `<li class="${cls}" style="--r:${a.r};--c:${a.c};--r2:${b.r};--c2:${b.c}" data-d="${a.d}" data-m="${b.d}">${s ? `<a href="${o.link(s)}" title="${tt}" aria-label="${tt}"${cu ? ' aria-current="step"' : ''}>${inn}</a>` : `<span${tt ? ` title="${tt}"` : ''}>${inn}</span>`}</li>`; }).join('')}</ol>`; };
+      return `<li class="${cls}" style="--r:${a.r};--c:${a.c};--r2:${b.r};--c2:${b.c}" data-d="${a.d}" data-m="${b.d}">${s ? `<a href="${o.link(s)}" title="${tt}" aria-label="${tt}" data-rd="${A.esc(s.no + '|' + stt + '|' + s.title)}"${cu ? ' aria-current="step"' : ''}>${inn}</a>` : `<span${tt ? ` title="${tt}"` : ''}>${inn}</span>`}</li>`; }).join('')}</ol>${(() => { const s = cur || S[S.length - 1]; if (!s) return ''; const st = A.sessionStats(s); return A.rdInfo(s.no, A.uiTx(st.done ? 'rdDone' : st.started ? 'rdDoing' : 'rdNext'), s.title, o.link(s)); })()}`; };
+  /* Dòng dưới con đường: tên và trạng thái của buổi đang trỏ tới. Có chuột: rê là đổi, bấm là vào. Màn cảm ứng: chạm lần đầu để xem tên, chạm lần nữa hoặc bấm nút để mở */
+  A.rdInfo = (no, st, title, href) => `<div class="rd-i" aria-live="polite"><span><small>${A.esc(A.uiTx('hzLesson', { n: no }))} · ${A.esc(st)}</small><b>${A.esc(title)}</b></span><a class="btn btn-sm b-o" href="${href}">${A.esc(A.uiTx('rdOpen'))}</a></div>`;
+  const rdShow = (a) => { const box = a.closest('.hz') && a.closest('.hz').querySelector('.rd-i'); if (!box) return; const [no, st, ...t] = a.dataset.rd.split('|'), x = document.createElement('div'); x.innerHTML = A.rdInfo(no, st, t.join('|'), a.getAttribute('href')); box.innerHTML = x.firstChild.innerHTML; a.closest('.rd').querySelectorAll('.sel').forEach((e) => e.classList.remove('sel')); a.parentNode.classList.add('sel'); };
+  ['pointerover', 'focusin'].forEach((ev) => document.addEventListener(ev, (e) => { const a = e.target.closest && e.target.closest('.rd [data-rd]'); if (a && (ev === 'focusin' ? a.matches(':focus-visible') : e.pointerType === 'mouse')) rdShow(a); }));
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('.rd [data-rd]'); if (a && e.detail && matchMedia('(hover:none)').matches && !a.parentNode.matches('.sel,.cur')) { e.preventDefault(); e.stopPropagation(); rdShow(a); } }, true);
+  /* Bậc thang tới đầu ra (góc phải khối mở đầu trang Khóa học): mỗi mức một bậc, đầy dần theo số buổi đã học, bé đứng ở mức đang có, cờ ở đích.
+     L: [{ t (tên mức), p (0–100, phần đã học để tới mức này), href, tip }]; bậc đầu là mức lúc bắt đầu. at: bậc bé đang đứng */
+  A.hzStair = (L, at, mood) => `<ol class="hz-stair${L.length < 3 ? ' mot' : ''}" style="--n:${L.length}">${L.map((x, i) => { const end = i === L.length - 1, b = `<i style="--p:${x.p}%"></i><b>${A.esc(x.t)}</b>`;
+    return `<li style="--i:${i}" class="${i === at ? 'cur' : ''}${end ? ' dich' : ''}${x.p >= 100 ? ' on' : ''}"><span class="hz-sb">${end ? A.icon.flag(26) : ''}${i === at ? A.cam(mood || 'happy', 120) : ''}</span>${x.href ? `<a href="${x.href}" title="${A.esc(x.tip)}" aria-label="${A.esc(x.t + ' · ' + x.tip)}">${b}</a>` : `<span class="hz-sq">${b}</span>`}</li>`; }).join('')}</ol>`;
   /* Chia trang dùng chung (docs/10 mục 20) cho mọi danh sách, bảng có thể dài: app học viên, trang quản trị, Cổng Mentor.
      A.pager(id, list, { per, key, admin }) → { rows, html, page, pages }. id: tên danh sách, duy nhất trên trang; key: bộ lọc / ô tìm đang dùng,
      đổi bộ lọc thì về trang 1; admin: nút kiểu trang quản trị; per: số mục mỗi trang (mặc định DISPLAY.perPage / perPageAdmin, sửa ở admin › Cỡ hiển thị).
@@ -73,6 +82,24 @@ window.App = window.App || {};
   A.ptSum = (res, pt) => Object.keys(res || {}).reduce((t, k) => t + A.ptOf(res[k], (pt || {})[k]), 0);
   A.resPts = (ps) => A.ptSum(A.bestRes(ps), A.bestPt(ps));
   A.ptTxt = (x) => String(Math.floor(x * 10 + 1e-6) / 10).replace('.', ',');
+  /* Câu tự chấm (thẻ từ, nói, viết, bài giảng không câu hỏi): làm xong là qua, nhưng không tính vào số câu đúng, % đúng, danh hiệu */
+  A.selfMark = (q) => !!q && (['cards', 'speak', 'write', 'mw', 'pic', 'rd'].includes(q.kind) || (q.kind === 'passage' && !A.qCount(q)));
+  /* Số câu trong một hoạt động; nq: nội dung chưa tải về (scripts/chia-goi.js) */
+  A.qCount = (q) => (q.kind !== 'passage' ? 1 : q.qs ? q.qs.length : q.nq || 0);
+  /* Kết quả một phần đếm theo CÂU, một cách tính cho mọi màn: { ok, n: câu đúng / câu có chấm đã làm, pt: điểm lẻ của câu đúng một phần, some: số câu đúng một phần, todo: hoạt động chưa làm, done, total: hoạt động }.
+     ps.qn[gi] = [câu đúng, tổng câu] ghi lúc kiểm tra (lesson.js); bài làm trước 22/12/2026 không có thì suy từ ps.res, ps.pt. now: tính lượt đang làm thay cho kết quả đang ghi nhận */
+  A.partTally = (p, ps, now) => {
+    const top = ps && !now && ps.top, res = !ps ? {} : now ? ps.res || {} : A.bestRes(ps), pt = !ps ? {} : now ? ps.pt || {} : A.bestPt(ps), qn = (ps && (top ? ps.topQn : ps.qn)) || {}, sf = (ps && (top ? ps.topSf : ps.sf)) || {};
+    const t = { ok: 0, n: 0, pt: 0, some: 0, todo: 0, done: 0, total: p.pages.length };
+    p.pages.forEach((q, gi) => {
+      const r = res[gi]; if (r == null) { t.todo++; return; } t.done++; if (A.selfMark(q) || sf[gi]) return;
+      const z = qn[gi], n = z ? z[1] : A.qCount(q), f = A.ptOf(r, pt[gi]), ok = z ? z[0] : r === true ? n : n > 1 ? Math.floor(f * n + 1e-6) : 0;
+      t.n += n; t.ok += ok; if (n === 1 && !ok && f > 0) { t.some++; t.pt += f; }
+    });
+    return t;
+  };
+  /* % đúng theo câu, làm tròn xuống để không ghi 100% khi còn câu sai */
+  A.tallyPct = (t) => (t.n ? Math.floor((t.ok + t.pt) / t.n * 100 + 1e-6) : null);
   /* Dữ liệu từ bản trước 17/12/2026 (ps.top không có cờ rsV, khi đó tự giữ điểm cao nhất): đã làm xong lượt mới thì giữ lần tốt hơn và bỏ ps.top;
      đang làm lại dở thì coi là lượt làm lại theo cách mới (kết quả cũ vẫn ghi nhận, làm xong chọn). Chạy một lần, lưu cùng lần ghi kế tiếp. */
   A.rsMig = (ps) => {
@@ -80,7 +107,7 @@ window.App = window.App || {};
     const c = (x) => Object.values(x || {}).filter((v) => v === true).length;
     if (!ps.done) { ps.rsV = 2; return; }
     if (c(ps.top) > c(ps.res)) { ps.res = ps.top; ps.done = !!ps.topDone || ps.done; }
-    delete ps.top; delete ps.topDone; delete ps.topQi;
+    delete ps.top; delete ps.topDone; delete ps.topQi; delete ps.topQn; delete ps.topQw; delete ps.topSf;
   };
   const SQW = {};
   let sqRO = null, sqObs = null;

@@ -128,7 +128,7 @@
     const C = () => A.mq.cfg();
     /* Ô thời hạn gói (Còn n buổi...) chỉ hiện khi học viên đã có hoặc từng có gói Mentor */
     const hasPkg = () => { const M = A.mentor ? A.mentor() : null; return !!(M && (M.total || M.unl || M.pend)); };
-    const state = (d) => { const e = A.mq.mine(d), L = A.mq.lastMine(d), R = A.mq.right(); return [e ? e.id + e.status + e.calls + (e.want || '') + (e.moved ? 1 : 0) + (e.back ? 'b' : '') + (A.mq.paused(e) ? 'p' + e.pz : '') : '', zmode, zerr, joining, (d.cred || []).length, JSON.stringify(A.mq.net().rooms || {}), A.mq.nowSlot() ? 1 : 0, R.ok ? 1 : 0, R.text ? 1 : 0, R.pend, L ? L.id + L.status : '', d.list.concat(d.hist).filter((x) => x.me && (x.tip || (x.docs || []).length || (x.hw && x.hw.t))).map((x) => x.id + (x.noteAt || '') + (x.hw && x.hw.at || '')).join(), d.asks.filter((a) => a.me && a.status === 'ans').length, editing, JSON.stringify(A.mq.dev()), A.mq.rooms().map((r) => r.id).join(','), A.mq.loading() ? 1 : 0, A.mq.liveNow().join()].join('|'); };
+    const state = (d) => { const e = A.mq.mine(d), L = A.mq.lastMine(d), R = A.mq.right(); return [e ? e.id + e.status + e.calls + (e.want || '') + (e.moved ? 1 : 0) + (e.back ? 'b' : '') + (A.mq.paused(e) ? 'p' + e.pz : '') : '', zmode, zerr, joining, (d.cred || []).length, JSON.stringify(A.mq.net().rooms || {}), A.mq.nowSlot() ? 1 : 0, R.ok ? 1 : 0, R.text ? 1 : 0, R.pend, L ? L.id + L.status : '', d.list.concat(d.hist).filter((x) => x.me && (x.tip || (x.docs || []).length || (x.hw && x.hw.t))).map((x) => x.id + (x.noteAt || '') + (x.hw && x.hw.at || '')).join(), d.asks.filter((a) => a.me && a.status === 'ans').length, editing, JSON.stringify(A.mq.dev()), A.mq.rooms().map((r) => r.id).join(','), A.mq.loading() ? 1 : 0, A.mq.liveNow().join(), A.mq.shut(e) ? 1 : 0].join('|'); };
 
     /* ---------- Giờ trực và các phòng ---------- */
     const statusLine = () => {
@@ -148,9 +148,12 @@
     /* Mỗi phòng: tên theo phòng Zoom (kèm tên chủ phòng nếu máy chủ đọc được), đang trống hay đang hỗ trợ, số người chọn phòng này và giờ chờ dự kiến */
     const av = (r) => { const n = String(A.mq.roomName(r)), d = n.match(/\d+/); return esc(d ? d[0] : n.replace(/^(Phòng|Phong)\s*/i, '').charAt(0).toUpperCase() || 'P'); };
     /* Đã xếp hàng (anh 17/12/2026): thẻ Phòng Mentor lúc này đổi thành số lượt còn trước mình, thời gian dự kiến và lời dặn để nguyên trang, mở tab khác, bật loa */
+    /* Phòng mình chọn vừa hết ca, còn phòng khác đang mở: vẫn giữ chỗ; bấm là chuyển hẳn sang phòng đó, hoặc nhắn câu hỏi thay vì chờ */
+    const shutBox = (e) => { const op = A.mq.rooms().filter((r) => A.mq.roomOpen(r)); if (!op.length) return '';
+      return `<div class="mq-warn" role="status">${icon.clock(16)} <span>${H('wShut', { room: wantLabel(e.want) })}</span></div><div class="row" style="justify-content:flex-start;gap:8px">${op.map((r) => `<button type="button" class="btn b-r btn-sm" data-mqa="shutgo" data-room="${esc(r.id)}">${H('bShutGo', { room: A.mq.roomLabel(r) })}</button>`).join('')}<button type="button" class="btn b-o btn-sm" data-mqa="reask">${H('qxBtn')}</button></div>`; };
     const myWaitHTML = (d, e) => {
       const E = A.mq.estimate(d, e.id) || { pos: 1, mins: 0 }, ahead = Math.max(0, (E.pos || 1) - 1);
-      return `<article class="mq-rc on mq-mywait"><div class="mq-mw-h">${A.cam ? A.cam('hi', 56) : ''}<b>${H('wlTitle')}</b></div>
+      return `<article class="mq-rc on mq-mywait"><div class="mq-mw-h">${A.cam ? A.cam('hi', 56) : ''}<b>${H('wlTitle')}</b></div>${A.mq.shut(e) ? shutBox(e) : ''}
         <dl class="mq-rc-m"><div><dt>${H('wlAhead')}</dt><dd data-mq-ahead>${ahead ? H('wlAheadV', { n: ahead }) : H('wlAhead0')}</dd></div><div><dt>${H('wlEta')}</dt><dd data-mq-eta>${E.mins ? H('wlEtaV', { n: E.mins }) : H('wlEta0')}</dd></div></dl>
         <p class="mq-mw-tip">${icon.volume ? icon.volume(18) : icon.bell(18)}<span>${H(phoneNow() ? 'wlTipM' : 'wlTip')}</span></p></article>`;
     };
@@ -177,7 +180,7 @@
     };
     /* Chọn phòng khi xếp hàng: mặc định "Phòng nào trống trước" (hàng chung), hoặc chọn đích danh một phòng */
     const wantOpts = (d) => [{ id: '', l: T('wAny'), E: A.mq.estimate(d, null, '') }].concat(A.mq.rooms().filter((r) => A.mq.roomOpen(r)).map((r) => ({ id: r.id, l: A.mq.roomLabel(r), E: A.mq.estimate(d, null, r.id) })));
-    const wantLabel = (id) => (id ? A.mq.roomLabel(A.mq.rooms().find((r) => r.id === id)) || T('wLabel') : T('wAny'));
+    const wantLabel = (id) => (id ? A.mq.roomLabel(A.mq.roomsAll().find((r) => r.id === id)) || T('wLabel') : T('wAny'));
     const roomPick = (d) => (A.mq.rooms().filter((r) => A.mq.roomOpen(r)).length > 1 ? `<div class="field"><span class="mq-lb" id="mq-rm-l">${H('wLabel')} <small class="muted">${H('wHint')}</small></span><div class="filters mq-sk" role="group" aria-labelledby="mq-rm-l" data-tour-at="mq-room">${wantOpts(d).map((o) => `<button type="button" data-mqwant="${esc(o.id)}" aria-pressed="${(F.want || '') === o.id}">${esc(o.l)}${o.E ? ` <small>· ${o.E.mins ? H('wAbout', { n: o.E.mins }) : H('wNow')}</small>` : ''}</button>`).join('')}</div></div>` : '');
 
     /* ---------- Ô ghi câu hỏi ---------- */
@@ -210,7 +213,9 @@
       if (L.status === 'done' && L.lost) return `<div class="mq-warn" role="status">${icon.bell(16)} <span>${[H('lostTitle') + '.', L.usedSession ? H('nDoneSes') : ''].filter(Boolean).join(' ')}</span><button type="button" class="btn b-sm" data-mqa="requeue">${H('lostBtn')}</button></div>`;
       if (L.status === 'done') return `<div class="mup-ok mq-note-ok">${icon.check(16)} <span>${[H('nDone', { room: A.mq.roomLabel(r), time: A.mq.hm(L.endAt) }), L.usedSession ? H('nDoneSes') : '', L.endWhy === 'time' ? H('nTime') : '', H('nAgain')].filter(Boolean).join(' ')}</span></div>`;
       if (L.status === 'skip') return `<div class="mq-warn" role="status">${icon.bell(16)} <span>${L.endWhy === 'nocall' ? H('nNoCall', { n: +C().maxCalls || 2 }) : H('nSkip')}</span></div>`;
-      if (L.status === 'left' && L.endWhy === 'closed') return `<div class="mq-warn" role="status">${icon.clock(16)} <span>${H('nClosed', { next: A.mq.nextTxt() })}</span></div>`;
+      if (L.status === 'left' && L.endWhy === 'closed') { const S = A.mq.nowSlot(), no = A.mq.noQ(L.text); /* ca khác vừa mở lại: xếp hàng lại ngay được; chưa ghi câu hỏi thì mời viết để Mentor trả lời */
+        const canZ = S && A.mq.right().ok && !A.mq.late('');
+        return `<div class="mq-warn" role="status">${icon.clock(16)} <span>${H(no ? 'nClosedNo' : 'nClosed', { next: A.mq.nextTxt() })}</span>${canZ ? `<button type="button" class="btn b-sm" data-mqa="requeue">${H('lostBtn')}</button>` : no && (A.mq.right().text || A.mq.freeLeft() > 0) ? `<button type="button" class="btn b-sm" data-mqa="reask">${H('qxBtn')}</button>` : ''}</div>`; }
       return '';
     };
     const estTx = (E) => (E.mins ? T('wEst', { time: A.mq.hm(E.start), n: E.mins }) : T('wSoon'));
@@ -221,10 +226,10 @@
         <p class="muted">${H('wHow', { s: +C().callSecs || 30, n: +C().maxCalls || 2 })}</p>
         ${e.back ? `<div class="mq-warn ok">${icon.check ? icon.check(16) : icon.clock(16)} <span>${H('wBack')}</span></div>` : ''}
         ${late ? `<div class="mq-warn">${icon.clock(16)} <span>${H('wLate', { time: A.mq.hm(S.end), next: A.mq.nextTxt() })}</span></div>` : ''}
-        ${A.mq.rooms().length > 1 ? `<p class="mq-wantnow">${icon.video(16)} <span>${H('wRoom', { room: '\u0000' }).replace('\u0000', '<b>' + esc(wantLabel(e.want)) + '</b>')}${e.moved ? ' · ' + H('wMoved') : ''}</span></p>` : ''}
+        ${A.mq.rooms().length > 1 && !A.mq.shut(e) ? `<p class="mq-wantnow">${icon.video(16)} <span>${H('wRoom', { room: '\u0000' }).replace('\u0000', '<b>' + esc(wantLabel(e.want)) + '</b>')}${e.moved ? ' · ' + H('wMoved') : ''}</span></p>` : ''}
         <div class="mq-q">${e.skill && e.skill !== T('skillAny') ? `<span class="tag t-blu">${esc(e.skill)}</span>` : ''}${A.mq.ctxHTML(e.ctx)}${qText(e)}${files(e.files)}</div>
         ${devCard()}
-        <div class="row" style="justify-content:flex-start;gap:8px"><button class="btn b-o btn-sm" data-mqa="edit">${icon.pen(16)} ${H('bEditQ')}</button>${A.mq.rooms().length > 1 && !e.moved ? `<button class="btn b-o btn-sm" data-mqa="move" data-tour-at="mq-move">${H('bMove')}</button>` : ''}<button class="btn b-o btn-sm" data-mqa="leave">${H('bLeave')}</button></div></section>`;
+        <div class="row" style="justify-content:flex-start;gap:8px"><button class="btn b-o btn-sm" data-mqa="edit">${icon.pen(16)} ${H('bEditQ')}</button>${A.mq.rooms().length > 1 && !e.moved && !A.mq.shut(e) ? `<button class="btn b-o btn-sm" data-mqa="move" data-tour-at="mq-move">${H('bMove')}</button>` : ''}<button class="btn b-o btn-sm" data-mqa="leave">${H('bLeave')}</button></div></section>`;
     };
     /* Mic, camera, thông báo: gọn 1 dòng. Đủ quyền thì chỉ 1 dòng tick; thiếu thì 1 dòng + nút Cho phép; bị chặn thì cách bật lại + link nhỏ Kiểm tra lại */
     const devCard = () => A.mq.devBox({ tour: 'mq-dev', act: (k) => `data-mqa="${{ allow: 'devAllow', check: 'devCheck', noti: 'devNoti' }[k]}"` });
@@ -319,7 +324,7 @@
       if (e && e.status === 'call') return callCard(e);
       if (e) return waitCard(d, e);
       /* Không còn quyền gặp Zoom, hoặc chỉ còn buổi quà mà đang ngoài giờ (buổi quà không mở nhắn hỏi không giới hạn) */
-      if (!R.ok || (!S && !R.text)) return noRight(R);
+      if (!R.ok || (!S && !R.text)) return notice(d) + noRight(R);
       /* Nhận lượt cuối: ca sắp hết và hàng đã đủ người kịp gặp thì không cho xếp hàng, mời nhắn câu hỏi (máy chủ tính lại liên tục, có chỗ trống là mở lại) */
       const LT = S ? A.mq.late(F.want || '') : null, live = !!S && !LT;
       if (LT && !R.text) return `${notice(d)}<section class="card pad stack" data-tour-at="mq-main"><div class="mq-warn" role="status">${icon.clock(16)} <span>${H('lateNo', { next: LT.next })}</span></div>${form(false, d)}</section>`;
@@ -459,6 +464,8 @@
         const a = b.dataset.mqgo ? 'join' : b.dataset.mqa; if (!a) return;
         const d = A.mq.read(), e = A.mq.mine(d);
         if (a === 'requeue') { const L = A.mq.lastMine(d); if (L) requeue(L); return; }
+        if (a === 'shutgo' && e) { const r = b.dataset.room; A.mq.moveRoom(e.id, r); A.toast(T('tShutGo', { room: wantLabel(r) }), 'ok'); A.rerenderView(); return; }
+        if (a === 'reask') { A.mentorAsk({ title: T('qxBtn') }).then(() => A.rerenderView()); return; }
         if (a === 'devCheck') { A.mq.devCheck().then(() => A.rerenderView()); return; }
         if (a === 'devAllow') { A.mq.devCheck().then(() => A.mq.devNoti()).then(() => A.rerenderView()); return; }
         if (a === 'devNoti') { A.mq.devNoti().then(() => A.rerenderView()); return; }

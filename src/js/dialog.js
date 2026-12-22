@@ -1,6 +1,24 @@
 /* Hộp thoại nhẹ dùng chung: xác nhận thoát bài, poster combo chấm bài */
 (function (A) {
   let last = null, kb = false;
+  /* Nút Quay lại của trình duyệt chỉ đóng lớp đang mở (hộp thoại, tour, ngăn sổ tay), không rời trang.
+     nha = A.backLayer(dong): gọi khi mở lớp; nha() khi lớp đóng bằng cách khác. Đang có lớp thì trên cùng lịch sử là một mục đệm cùng địa chỉ (history.state.ov);
+     lớp đóng thì gỡ mục đệm, chuyển trang khi lớp còn mở thì A.loc.hash thay luôn mục đệm (duong-dan.js). */
+  const LOP = []; let own = false, tren = false, at = '';
+  const dem = () => { try { return !!(history.state && history.state.ov); } catch (e) { return false; } };
+  const day = () => { at = A.loc.hash; if (dem()) { tren = true; return; } try { history.scrollRestoration = 'manual'; history.pushState(Object.assign({}, history.state, { ov: 1 }), ''); tren = true; } catch (e) { /* khung nhúng không cho: thôi */ } };
+  const lui = () => { own = true; history.back(); };
+  A.backLayer = (dong) => {
+    const L = { dong }; LOP.push(L); day();
+    return () => { const i = LOP.indexOf(L); if (i >= 0) LOP.splice(i, 1); setTimeout(() => { if (!LOP.length && !own && dem()) lui(); }, 0); };
+  };
+  window.addEventListener('popstate', (e) => {
+    if (dem()) { if (!LOP.length) { e.stopImmediatePropagation(); lui(); } return; } /* mục đệm còn sót giữa đường: bước qua */
+    if (own) { own = false; e.stopImmediatePropagation(); if (LOP.length) day(); else try { history.scrollRestoration = 'auto'; } catch (x) { /* bỏ qua */ } return; }
+    if (!LOP.length || !tren || A.loc.hash !== at) return; /* đang chuyển trang: lớp tự đóng theo hashchange */
+    e.stopImmediatePropagation(); tren = false; LOP.pop().dong(); if (LOP.length) day();
+  });
+  window.addEventListener('hashchange', () => { tren = dem(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') kb = true; }, true);
   document.addEventListener('pointerdown', () => { kb = false; }, true);
   A.dialog = (o) => new Promise((done) => {
@@ -11,8 +29,8 @@
       ${o.close !== false ? `<button class="dlg-x" data-dlg="0" aria-label="Đóng">×</button>` : ''}
       ${o.art || ''}<h2 id="dlg-t">${o.title}</h2>${o.html || ''}
       <div class="dlg-acts">${o.cancel ? `<button class="btn b-o" data-dlg="0">${o.cancel}</button>` : ''}${o.ok ? `<button class="btn b-r" data-dlg="1">${o.ok}</button>` : ''}</div></section>`;
-    const end = (v) => { if (!el.isConnected) return; el.remove(); window.removeEventListener('hashchange', hc); document.removeEventListener('keydown', key, true); last = null; if (prev && prev.focus) { try { prev.focus({ preventScroll: true, focusVisible: kb }); } catch (e) { prev.focus(); } if (!kb && prev.blur) prev.blur(); } done(v); };
-    const hc = () => end(false);
+    const end = (v) => { nha(); if (!el.isConnected) return; el.remove(); window.removeEventListener('hashchange', hc); document.removeEventListener('keydown', key, true); last = null; if (prev && prev.focus) { try { prev.focus({ preventScroll: true, focusVisible: kb }); } catch (e) { prev.focus(); } if (!kb && prev.blur) prev.blur(); } done(v); };
+    const hc = () => end(false), nha = A.backLayer ? A.backLayer(() => end(false)) : () => {};
     const key = (e) => {
       if (e.key === 'Escape') { e.stopPropagation(); end(false); }
       if (e.key === 'Tab') { const f = el.querySelectorAll('button,a[href],input,select'); const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
@@ -20,8 +38,8 @@
     el.addEventListener('click', (e) => { if (e.target === el) return end(false); const b = e.target.closest('[data-dlg]'); if (b) { e.stopPropagation(); const v = b.dataset.dlg; end(v === '1' ? true : v === '0' ? false : v); } });
     document.addEventListener('keydown', key, true);
     setTimeout(() => window.addEventListener('hashchange', hc), 0);
-    if (last) last.remove();
-    last = el; document.body.appendChild(el);
+    if (last) { last.remove(); if (last._nha) last._nha(); }
+    last = el; el._nha = nha; document.body.appendChild(el);
     const f = el.querySelector('[data-dlg="1"]') || el.querySelector('button'); if (f) f.focus({ preventScroll: true }); /* không cuộn popup dài xuống nút cuối: học viên phải thấy tiêu đề, nút đóng trước */
   });
 

@@ -87,8 +87,8 @@
   /* ---------- Khung giờ ---------- */
   const slots = () => (cfg().slots || []).filter((s) => s && s.on !== false && s.from && s.to);
   const roomsAll = () => (cfg().rooms || []).filter((r) => r && r.on !== false);
-  /* Có máy chủ: chỉ hiện các phòng máy chủ báo đã có phòng Zoom (ROOM_<mã> trong Script Properties), phòng chưa đặt thì ẩn với học viên */
-  const rooms = () => { const A0 = roomsAll(), R = api() && Array.isArray(RS.ready) ? RS.ready : null; if (!R) return A0; const f = A0.filter((r) => R.includes(r.id)); return f.length ? f : A0; };
+  /* Có máy chủ: chỉ hiện các phòng máy chủ báo đã có phòng Zoom (ROOM_<mã> trong Script Properties), phòng chưa đặt thì ẩn với học viên. Chưa nối phòng nào thì không còn phòng, không ai vào trực hay xếp hàng được */
+  const rooms = () => { const A0 = roomsAll(), R = api() && Array.isArray(RS.ready) ? RS.ready : null; if (!R) return A0; return A0.filter((r) => R.includes(r.id)); };
   const roomsOff = () => { const on = rooms().map((r) => r.id); return roomsAll().filter((r) => !on.includes(r.id)); };
   /* Tên mentor = tên phòng Zoom (máy chủ đọc tên cuộc họp: rooms[id].topic, vd. "Cô Lan - Viết, Nói"); chưa nối Zoom thì tên phòng trong admin ("Phòng 1") */
   const zr = (r) => (RS.rooms && r && RS.rooms[r.id]) || {};
@@ -211,6 +211,8 @@
     }
     return out(pick({ want: want || '' }));
   };
+  /* Phòng học viên chọn vừa hết ca mà mình còn đang chờ: báo rõ, đổi phòng không mất chỗ */
+  const shut = (e) => !!(e && e.status === 'wait' && e.want && !roomOpen(rooms().find((x) => x.id === e.want)));
   /* Nhận lượt cuối: giờ hết khung trực hôm nay (đang trong khung, hoặc vừa hết khung mà thầy còn trực nốt) */
   const hoursEnd = (t = Date.now()) => { const H = hoursNow(t); return H ? H.end : 0; }; /* ngoài khung giờ mà Mentor còn trực: không giới hạn lượt cuối */
   const cutAt = (t = Date.now()) => { const end = hoursEnd(t); return end ? end - Math.max(0, cfg().lastMins == null ? +cfg().turnMins || 5 : +cfg().lastMins) * MIN : 0; };
@@ -414,7 +416,7 @@
 
   A.mq = {
     turnLeft, paused, hereSet: (v) => { HERE = v || ''; }, zkSet: (room, ids, trust) => { const k0 = ZK.room + '|' + ZK.ids.join(',') + '|' + ZK.tr, n = { room: room || '', ids: ids || [], tr: trust ? 1 : 0 }; ZK = n; if (ADM && api() && k0 !== n.room + '|' + n.ids.join(',') + '|' + n.tr) setTimeout(() => poll(true), 0); }, /* học viên vào / ra Zoom: báo máy chủ ngay, không chờ nhịp 1,5 giây (đồng hồ hai bên dừng / chạy cùng lúc hơn) */
-    say: (t) => say(t), KEY, FORCE, cfg, slots, rooms, roomOpen, liveOn, liveNow, liveBy, myName, hoursNow, setLive, setPause, liveBeat, liveMs: () => LIVE_MS, hb: () => HB, hbSet: (r) => { HB = r || ''; }, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, nextTxt, dayTxt, tx, todaySlots, right, estimate, late, lateMine, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
+    say: (t) => say(t), KEY, FORCE, cfg, slots, rooms, roomOpen, liveOn, liveNow, liveBy, myName, hoursNow, setLive, setPause, liveBeat, liveMs: () => LIVE_MS, hb: () => HB, hbSet: (r) => { HB = r || ''; }, own, mentorOf, roomName, roomLabel, roomStats, nowSlot, nextSlot, nextTxt, dayTxt, fits, shut, tx, todaySlots, right, estimate, late, lateMine, hm, when, vday, today, isDemo, forced, read, mut, mine, lastMine, turnMs, bonus,
     /* Đang tải: có máy chủ mà chưa biết máy chủ có trả lời không, hoặc chưa nhận bản hàng chờ đầu tiên. Lúc này không hiện phòng mẫu trong cài đặt */
     loading: () => { const s = srv(); if (s === 'wait') return true; if (s !== 'ok') return false; read(); return !RS.at && !Array.isArray(RS.ready); },
     roomsOff, roomsAll, api, url, srv, poll, send, uid, meName, consent, consentGet, consentSet, onSync: (f) => subs.push(f), net: () => RS, AKEY, BYK, PORTAL,
@@ -430,7 +432,7 @@
     }, 'join', (r) => (r.ok ? { skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || '', prof: r.ok.prof || '', want: q.want || '' } : null)),
     sent: () => SENT,
     /* Đổi phòng khi đang chờ: một lần, xếp lại cuối hàng của phòng mới (want '' = phòng nào trống trước) */
-    moveRoom: (id, want) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && e.status === 'wait' && !e.moved) { e.want = want || ''; e.moved = true; e.at = Date.now(); } return e; }, 'move', { id, want: want || '' }),
+    moveRoom: (id, want) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && shut(e)) e.want = want || ''; else if (e && e.status === 'wait' && !e.moved) { e.want = want || ''; e.moved = true; e.at = Date.now(); } return e; }, 'move', { id, want: want || '' }),
     ask: (q) => both((d) => { const a = { id: nid(d, 'a'), me: true, name: meName(), skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || null, trial: !!q.trial, at: Date.now(), from: q.from || 'text', status: 'new' }; d.asks.push(a); return a; }, 'ask', { skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || '', trial: q.trial ? '1' : '', from: q.from || 'text' }),
     /* Câu hỏi dùng thử miễn phí cho học viên chưa có gói Mentor (cfg().freeAsks, mặc định 1) */
     freeLeft: () => { const st = A.store ? A.store.get() : {}; return Math.max(0, (cfg().freeAsks == null ? 1 : +cfg().freeAsks || 0) - (+st.mentorFree || 0)); },
@@ -842,7 +844,7 @@
     clip(first && cfg().speak !== false ? turnUrl(last) : CHIME);
     try { navigator.vibrate && navigator.vibrate([400, 150, 400, 150, 400]); } catch (e) { /* bỏ qua */ }
   };
-  let bar = null, pop = null, lastCall = '', hid = '', rang = 0, base = '', flip = 0, autoGo = false, noti = null, eng = '';
+  let shutK = '', leftK = '', bar = null, pop = null, lastCall = '', hid = '', rang = 0, base = '', flip = 0, autoGo = false, noti = null, eng = '';
   /* Học viên đã bấm Vào phòng (đang mở Zoom) thì thôi mọi lời nhắc đến lượt: hộp báo, chuông, nháy tab, thanh báo, thông báo máy,
      kể cả khi Mentor gọi lại lần sau trong lúc Zoom còn đang nối (anh yêu cầu 17/12/2026). Lỗi vào phòng thì trang Hỏi Mentor gọi engage('') để nhắc lại */
   const engage = (id) => { eng = id || ''; if (eng) { stopRing(); closePop(); unflash(); if (bar) { bar.remove(); bar = null; } closeNoti(); } };
@@ -893,6 +895,10 @@
       const lm = lastMine(d), lk = lastCall.split(':')[0];
       if (lk && lm && lm.id === lk && lm.status === 'skip' && lm.endWhy === 'nocall') { stopRing(); if (!onPage && A.toast) A.toast(tx('nNoCall', { n: +cfg().maxCalls || 2 }), { type: 'warn', long: true, key: 'mq-nocall' }); /* ở trang Hỏi Mentor đã có dòng báo ngay trong trang */ }
       if (lk && (!lm || lm.id !== lk || lm.status !== 'call')) lastCall = '';
+      /* Mentor kết thúc ca khi mình đang chờ: báo một lần, có chuông. Trang Hỏi Mentor có dòng báo kèm nút; ở trang khác thì thẻ có nút mở trang */
+      const tellShut = (t) => { clip(CHIME); if ((!onPage || scrollY > 300) && A.toast) A.toast(t, { type: 'warn', long: true, key: 'mq-shut', action: onPage ? undefined : { label: tx('tSee'), fn: () => { A.loc.hash = '#/hoi-mentor'; } } }); };
+      if (e && shut(e) && liveNow().length) { if (shutK !== e.id + e.want) { shutK = e.id + e.want; tellShut(tx('wShut', { room: roomLabel(roomsAll().find((x) => x.id === e.want)) })); } }
+      if (e) leftK = e.id; else if (leftK) { if (lm && lm.id === leftK && lm.status === 'left' && lm.endWhy === 'closed') tellShut(tx(A.mq.noQ(lm.text) ? 'nClosedNo' : 'nClosed', { next: nextTxt() })); leftK = ''; }
     }
     /* Mentor vừa gửi lời dặn hoặc tài liệu: báo một lần (lần đầu chỉ ghi mốc, không báo việc cũ) */
     try {

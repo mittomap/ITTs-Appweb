@@ -38,7 +38,7 @@
   const clean = (h) => { const m = /^((index|admin|mentor)\.html)?(\?[^#]*)?(#\/.*)?$/.exec(h || ''); if (!m || !(m[1] || m[4])) return ''; return toUrl(m[4] || SEP, m[3], !m[1] ? pre : m[2] === 'index' ? '' : m[2] + '/'); };
 
   if (old) {
-    A.loc = { clean: false, root: '', vao: L.search, get hash() { return L.hash; }, set hash(k) { L.hash = k; }, replace: (k) => L.replace(k), link: (k) => L.href.split('#')[0] + k, href: () => '' };
+    A.loc = { clean: false, root: '', vao: L.search, get hash() { return L.hash; }, set hash(k) { if (H.state && H.state.ov) L.replace(k); else L.hash = k; }, replace: (k) => L.replace(k), link: (k) => L.href.split('#')[0] + k, href: () => '' };
     return;
   }
   if (!document.querySelector('base')) { const b = document.createElement('base'); b.href = full(''); document.head.insertBefore(b, document.head.firstChild); } /* ảnh, script viết tương đối luôn tính từ gốc app */
@@ -62,7 +62,7 @@
   A.loc = {
     clean: true, root: full(''), vao,
     get hash() { return read(); },
-    set hash(k) { k = has(k) ? cut(k) : SEP + String(k || '').replace(/^#?\/?/, ''); if (norm(k) !== norm(read())) L.hash = k; },
+    set hash(k) { k = has(k) ? cut(k) : SEP + String(k || '').replace(/^#?\/?/, ''); if (norm(k) === norm(read())) return; if (H.state && H.state.ov) { H.replaceState(null, '', k); last = ''; setTimeout(fire, 0); } else L.hash = k; }, /* ov: mục đệm của hộp thoại đang mở (dialog.js), thay chứ không thêm */
     replace(k) { H.replaceState(H.state, '', k); last = ''; setTimeout(fire, 0); },
     link: (k) => toUrl(k, ''),
     href: clean

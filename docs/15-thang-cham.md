@@ -32,3 +32,9 @@ Tốc độ đo bằng máy (`node scripts/toc-do.js`: máy chậm 4 lần, mạ
 
 | Vòng | Bản | 1 Hiểu | 2 Dùng | 3 Đẹp | 4 Đồng bộ | 5 Chữ | 6 Tin | 7 ĐT | 8 Tốc | 9 Bài | 10 Trọn |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 1, app (00:00 ngày 23/12) | `5a46da28` | 6 | 6 | 7 | 5,5 | 6,5 | 5 | 6 | 5 (9,4 giây) | VSTEP 7, APTIS 6, TOEIC 3 | 6 |
+| 1, web | cùng lúc | | | 7 | 7 | 8 | 6 | | | | 6 |
+| 1, quản trị | cùng lúc | 6 | 4 | | 6 | 6,5 | 5 | | | | |
+| 1, Cổng Mentor | cùng lúc | 8 | 5 | | 7 | | 4 | | | | |
+
+Vòng 1: 10 người chấm. Một người cho bản mốc điểm ngang bản mới ở mục 1 và cao hơn ở mục 6 nên điểm hai mục đó của người này không tính. Bản mốc 21:19 do cùng người chấm: đẹp 6, bản mới 7 đến 8.

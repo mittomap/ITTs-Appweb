@@ -84,11 +84,39 @@ let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') +
     const q = await box({ who: 'admin' }); await di(q, '#/'); const ms = await q.evaluate(() => { const t0 = performance.now(); App.views.plan().html(); return Math.round(performance.now() - t0); }); check(ms < 1500, 'học viên mẫu: vẽ Lộ trình dưới 1,5 giây', ms);
   };
   /* Bấm Lưu trong admin: chữ mặc định nào cũng phải giữ nguyên, không nhảy sang chữ của ô khác */
+  /* Người dùng thử 22/12/2026: xem trước buổi sau không đổi buổi đang học; Sổ câu sai đếm theo câu; Luyện nhanh không đưa câu quá sức, tải lại không mất lượt; Khóa học mở Mục tiêu của tôi */
+  const motBuoi = async () => {
+    const p = await box({ who: 'u1', acc: ACC }); await di(p, '#/');
+    const dat = (start, goal) => p.evaluate(([start, goal]) => { const A = App, s = A.store.get(), C = A.pathOf('VSTEP'); s.account = { v2: 1, v3: 1, items: C.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now(), months: 6, bundle: 'VSTEP', price: 1, paid: 1 })) }; s.ownedCourses = C; s.profile.starts = { VSTEP: start }; s.profile.goals = { VSTEP: { v: goal, by: 'ask' } }; s.profile.examDate = A.dayKey(new Date(Date.now() + 120 * 864e5)); s.lessons = {}; A.sessionsOf(start).slice(0, 2).forEach((x) => { A.store.lesson(x.id).done = true; }); s.lastLesson = A.sessionsOf(start)[9].id; A.store.lesson(s.lastLesson); A.store.save(); }, [start, goal]);
+    await dat('vstep-b1', 'B1'); const o = [];
+    for (const h of ['#/', '#/khoa-hoc', '#/tien-do', '#/lo-trinh']) { await di(p, h); const t = await p.innerText('#view'); o.push((t.match(/Buổi (\d+)/) || [])[1]); }
+    check(o.join() === '3,3,3,3', 'xem trước Buổi 10: bốn trang vẫn nói Buổi 3', o);
+    const tab = () => p.evaluate(() => (document.querySelector('.cm-tabs [aria-pressed="true"]') || { dataset: {} }).dataset.ctab); await di(p, '#/tu-van'); const t1 = await tab(); await di(p, '#/khoa-hoc'); const t2 = await tab(); check(t1 === 'goal' && t2 !== 'goal', 'đã mua: link tư vấn mở Tư vấn, Khóa học mở Mục tiêu của tôi', [t1, t2]);
+    const n = await p.evaluate(() => { const A = App, qs = [1, 2, 3, 4, 5, 6].map(() => ({})); return A.mistakes.sum([{ q: { kind: 'passage', qs }, pt: [0, 6] }, { q: { kind: 'mc' } }]); }); check(n === 7, 'Sổ câu sai: hoạt động sai 6 câu tính là 6', n);
+    await dat('vstep-a2', 'A2'); await di(p, '#/luyen-tap/luyen-nhanh'); await p.click('#dr-root .opt:not([disabled])'); await p.waitForTimeout(200); const doc = () => p.evaluate(() => { const k = Object.keys(localStorage).find((x) => /itts-exam-nhanh/.test(x)); return k ? JSON.parse(localStorage[k]) : null; }), v = await doc(); await p.reload(); await p.waitForSelector('#dr-root .opt'); await p.waitForTimeout(400); const w = await doc();
+    check(v && v.ks.every((k) => /^vp-a2-/.test(k)), 'Luyện nhanh, chặng A1 → A2: chỉ câu A2', v && v.ks); check(v && w && w.run === v.run && w.res.length === v.res.length, 'Luyện nhanh: tải lại trang vẫn còn lượt đang làm', [v, w]); await p.context().close(); };
   const chu = async () => { const p = await box({ who: 'admin' }); await di(p, '#/'); const L = await p.evaluate(() => { const A = App, o = [], so = (a, b, d) => { if (typeof a === 'string') { if (a !== b) o.push(d + ': ' + a.slice(0, 40) + ' → ' + String(b).slice(0, 40)); } else if (a && typeof a === 'object') Object.keys(a).forEach((k) => so(a[k], (b || {})[k], d + '.' + k)); }; Object.keys(A.CHU_CU).forEach((k) => { if (A[k] !== undefined) { const v = JSON.parse(JSON.stringify(A[k])); so(v, A.contentFill(k, JSON.parse(JSON.stringify(v)), A[k]), k); } }); return o; }); check(!L.length, 'lưu nháp không làm đổi chữ mặc định', L.slice(0, 6)); };
   const noi = async () => { const c = await b.newContext({ viewport: { width: 390, height: 760 }, permissions: ['microphone'] }); await may.noi(c); await c.addInitScript(() => { if (location.protocol !== 'about:') sessionStorage.setItem('itts-login', 'admin'); }); const p = await c.newPage(); p.setDefaultTimeout(20000); p.on('pageerror', (e) => errs.push(e.message)); await di(p, '#/');
     await p.evaluate(() => { const T = App.PRACTICE.find((x) => x.skill === 'speaking' && App.guestCan('p', x.id)); location.hash = App.url.exam(T.id); }); await p.waitForTimeout(700); if (!(await p.$('[data-act=spk]'))) await p.click('.exam .b-r, #view .b-r').catch(() => 0);
     await p.click('[data-act=spk]'); if (/Bỏ qua/.test(await p.innerText('[data-act=spk]'))) await p.click('[data-act=spk]'); await p.waitForTimeout(1200); await p.click('[data-act=spk]'); await p.waitForTimeout(500); check(await p.locator('.ghi audio').count() === 1, 'luyện Nói: dừng là nghe lại được bài vừa nói'); };
 
-  const R = await Promise.all([hoc, khach, taitro, ban, dai, chu, noi].map((f) => f().catch((e) => check(false, f.name + ' dừng giữa chừng', String(e.message).slice(0, 300)))));
+  /* Nhân viên: phòng chưa nối Zoom không nhận người chờ, phòng đóng thì người chờ không kẹt, duyệt đơn không nhầm */
+  const nhanVien = async () => {
+    const G = require('./may-chu-gia'), T = [{ id: 'm1', name: 'Mentor A', on: true, rooms: [], shifts: [] }, { id: 'm2', name: 'Mentor B', on: true, rooms: [], shifts: [] }];
+    const mo = (g) => { g.post({ action: 'mentor_teamset', key: g.KEY, team: T, codes: { m1: 'MT-MOT-0001', m2: 'MT-HAI-0002' } }); return (n, room, on) => g.post({ action: 'mentor_live', key: ['MT-MOT-0001', 'MT-HAI-0002'][n], on: on ? '1' : '', room, cid: 'may-' + n }); };
+    const g0 = G({ ROOM_p1: '', ROOM_p2: '' }), r0 = mo(g0)(0, 'p1', 1), j0 = g0.post({ action: 'mentor_join', uid: 'hocvienthu00000001', name: 'A', text: 'Câu hỏi về Task 1' });
+    check(!r0.ok && /Zoom/.test(r0.error) && /Chưa có Mentor/.test(j0.error), 'phòng chưa nối Zoom: Mentor không vào trực được, học viên không vào hàng chờ', [r0.error, j0.error]);
+    const g1 = G(), live = mo(g1); live(0, 'p1', 1); live(1, 'p2', 1); const j1 = g1.post({ action: 'mentor_join', uid: 'hocvienthu00000001', name: 'A', text: 'Câu hỏi về Task 1', want: 'p1' }); live(0, 'p1', 0);
+    const st = () => g1.post({ action: 'mentor_state', uid: 'hocvienthu00000001' }).state.list.find((x) => x.me), e = st();
+    g1.post({ action: 'mentor_move', uid: 'hocvienthu00000001', id: e.id, want: 'p2' }); const e2 = st();
+    check(j1.ok && e.status === 'wait' && e2.want === 'p2' && e2.at === e.at, 'phòng đã chọn vừa đóng: chuyển sang phòng khác vẫn giữ chỗ', [e, e2]);
+    [['K7M2P9QX', 'Nguyễn Thu Hà', 805000], ['ZZ4TREWQ', 'Trần Minh', 429000]].forEach((x) => may.post({ action: 'mentor_ord_new', id: x[0], tok: 'a'.repeat(32), ref: 'TT ' + x[0], name: x[1], phone: '0912345678', total: x[2], what: 'Lộ trình', email: '' }));
+    const p = await box({ who: 'admin', w: 390 }); await p.evaluate((k) => localStorage.setItem('itts-mq-key', k), may.KEY).catch(() => 0); await p.goto(O + 'admin.html'); await p.evaluate((k) => localStorage.setItem('itts-mq-key', k), may.KEY); await p.goto(O + 'admin.html#/don-chuyen-khoan'); await p.reload(); await p.waitForSelector('#oda-q', { timeout: 20000 });
+    await p.fill('#oda-q', 'ck tt-k7m2 p9qx'); await p.waitForTimeout(500); const L = await p.$$eval('.qtr-tbl.xep tbody tr', (t) => t.map((x) => x.innerText)); check(L.length === 1 && /Thu Hà/.test(L[0]), 'tìm đơn: mã gõ thường, có gạch, có khoảng trắng vẫn ra', L);
+    const w = await p.$eval('[data-oda=paid]', (x) => { const r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }); await p.click('[data-oda=off]'); const d = await p.innerText('.dlg');
+    check(w && /Thu Hà/.test(d) && /K7M2P9QX/.test(d) && /805\.000/.test(d), 'điện thoại: nút duyệt đơn nằm trong màn; hộp Hủy đơn nêu tên, mã, số tiền', d);
+  };
+
+  const R = await Promise.all([hoc, motBuoi, khach, taitro, ban, dai, chu, noi, nhanVien].map((f) => f().catch((e) => check(false, f.name + ' dừng giữa chừng', String(e.message).slice(0, 300)))));
   check(!errs.length, 'không lỗi JS', errs.slice(0, 3)); await b.close(); console.log(fail ? fail + ' lỗi' : 'van-hanh-test: đạt hết'); process.exit(fail ? 1 : 0); void R;
 })();

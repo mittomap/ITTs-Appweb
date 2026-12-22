@@ -5,7 +5,7 @@
    Không gửi: hồ sơ đăng ký thi (CCCD, ảnh), phản ánh, bản nháp đang gõ, bản ghi âm. Tài khoản mẫu, khách, trang quản trị không đồng bộ. */
 (function (A) {
   if (window.ITTS_ADMIN || !A.auth) return;
-  const KEYS = /^itts-(app-v1|goal|mq-uid|mq-key|ord-wait|mock-[\w-]+)$/, MAX = 260000;
+  const KEYS = /^itts-(app-v1|goal|mq-uid|mq-key|ord-wait|tour-state|mock-[\w-]+)$/, MAX = 260000;
   const L = window.localStorage, raw = Storage.prototype, au = A.auth;
   const sfx = (id) => '~u' + id, T = (k, d) => (A.UI_TEXT || {})[k] || d;
   /* Trình duyệt tự động (test, chụp ảnh) không được chạm máy chủ thật: bộ kiểm dùng máy chủ giả thì đặt window.ITTS_TK_THU */
@@ -136,7 +136,7 @@
   /* Rời một buổi học, một đề: lưu ngay */
   let truoc = inWork(); window.addEventListener('hashchange', () => { const n = inWork(); if (truoc && !n && Date.now() - upAt > 15e3) setTimeout(() => { if (dirtyNow()) sync(); }, 800); truoc = n; });
   /* Có đơn mới, khóa mới: lưu ngay, không chờ nhịp */
-  let own = ''; const sig = () => { const s = A.store.get(); return JSON.stringify([(s.account || {}).items, s.orders, (A.ordWaits ? A.ordWaits() : []).map((w) => w.oid + (w.off ? '-' : ''))]); };
+  let own = ''; const sig = () => { const s = A.store.get(); return JSON.stringify([(s.account || {}).items, s.orders, (A.ordWaits ? A.ordWaits() : []).map((w) => w.oid + (w.off ? '-' : '')), /* lựa chọn của người học: bé, mục tiêu, ngày thi, chặng bắt đầu, giờ học, tour đã xem; sang máy khác phải có ngay */ s.buddy, s.buddyNames, (s.profile || {}).goals, (s.profile || {}).examDate, (s.profile || {}).starts, (s.plan || {}).mins, (s.plan || {}).wd, localStorage.getItem('itts-goal'), localStorage.getItem('itts-tour-state')]); };
   setTimeout(() => { own = sig(); setInterval(() => { const n = sig(); if (n !== own) { own = n; sync(); } }, 3000); }, 2500);
   /* Đăng xuất, đổi người: lưu lần cuối rồi mới thoát (chờ tối đa 6 giây) */
   const thoat = au.logout; au.logout = function () { if (!url() || !dirtyNow()) return thoat.call(au); A.toast(T('tkSaving', 'Đang lưu tiến độ…')); return Promise.race([sync(), new Promise((r) => setTimeout(r, 6000))]).then(() => thoat.call(au), () => thoat.call(au)); };

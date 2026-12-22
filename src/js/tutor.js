@@ -9,9 +9,11 @@
   let bub = null, lastShow = 0, tq = null, force = false; /* force: bé phải nói câu này kể cả khi lời bé tự động đang tắt (khách, đã ẩn lời nhắn) */
   const newLine = () => { force = false; bub = A.bubbleLine ? A.bubbleLine() : { text: A.lineText('tutor', 0) }; lastShow = Date.now(); };
   const bubbleHidden = () => sessionStorage.getItem(KEY) === '0' || !!(A.auth && A.auth.guest); /* khách: không bật lời bé tự động (che thẻ), vẫn có nút bé */
-  const asOn = () => !!A.assistOpen && (A.ASSIST || {}).on !== false;
+  const cho = () => A.goiCo && !A.goiCo('sau'); /* trợ lý nằm ở gói tải sau (sessionsload.js): bấm bé lúc gói chưa tới thì chờ rồi mở */
+  const asOn = () => (!!A.assistOpen || cho()) && (A.ASSIST || {}).on !== false;
   /* Bấm bé: mở Trợ lý bé; trợ lý tắt thì mở hộp Hỏi Mentor (A.mentorAsk) kèm sẵn trang đang xem. Kênh "Nhắn cho Tutor" cũ chỉ lưu trên máy nên đã gộp vào Hỏi Mentor. */
   const ask = () => {
+    if (cho()) return A.goiKhi('sau', ask);
     if (asOn()) return A.assistOpen();
     if (!A.mentorAsk) return;
     const v = A.curView && A.curView(), page = (v && v.title) || document.title.replace(/\s*[·|–-].*$/, '');
@@ -19,7 +21,7 @@
   };
   function draw() {
     el.innerHTML = `${bubbleHidden() && !force ? '' : `<div class="tutor-bubble"><button class="tb-txt" data-t="open">${esc((bub || {}).text || A.lineText('tutor', 0))}</button><button class="tp-x" data-t="hide" aria-label="Ẩn lời nhắn">×</button></div>`}
-      <button class="tutor-cam" data-t="open" data-tour-at="tutor" aria-label="${esc(asOn() ? A.assistFill(A.ASSIST.text.title) : A.mq ? A.mq.tx('fabTitle') : 'Hỏi Mentor')}">${A.cam('hi', 64)}</button>`;
+      <button class="tutor-cam" data-t="open" data-tour-at="tutor" aria-label="${esc(asOn() && A.assistFill ? A.assistFill(A.ASSIST.text.title) : A.mq ? A.mq.tx('fabTitle') : 'Hỏi Mentor')}">${A.cam('hi', 64)}</button>`;
   }
   el.addEventListener('click', (e) => {
     const b = e.target.closest('[data-t]'); if (!b) return;
@@ -41,6 +43,7 @@
   /* Đo chỗ bé đang chiếm ở đáy màn (0 khi bé ẩn, vd. trang thanh toán) để trang chừa đúng chừng đó, không thừa không thiếu */
   const pad = () => { const c = el.querySelector('.tutor-cam'), r = c && c.getClientRects().length ? Math.max(0, innerHeight - c.getBoundingClientRect().top) : 0; document.documentElement.style.setProperty('--fab-h', Math.round(r) + 'px'); };
   const sync = () => { el.classList.toggle('g-off', !asOn() && !!(A.auth && A.auth.guest)); /* khách hỏi được trợ lý; chỉ khi trợ lý tắt mới ẩn bé (khách không có Hỏi Mentor, docs/10 mục 34) */ el.classList.toggle('in-lesson', task(A.legacyHash(A.loc.hash) || A.loc.hash || '#/')); requestAnimationFrame(() => requestAnimationFrame(pad)); };
+  window.addEventListener('itts:sau', () => { draw(); sync(); });
   window.addEventListener('hashchange', sync); window.addEventListener('resize', () => requestAnimationFrame(pad));
   /* Hiện bong bóng vài giây rồi thu lại để không che nội dung; rê chuột vào bé để xem lại.
      Đổi câu khi có sự kiện, hoặc khi đã hơn 90 giây kể từ câu trước. */
