@@ -92,7 +92,7 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html', ORIGIN = BA
   /* 9. trang quản trị */
   await p.goto(ORIGIN + 'admin.html#/toc-do-hoc'); await p.clock.runFor(400);
   const adm = await p.locator('#admin').innerText();
-  check(/Câu học viên hay vấp/.test(adm) && /Bài đọc \/ nghe/.test(adm) && /Theo Question template/.test(adm) && !/Số liệu mẫu/.test(adm), 'quản trị: link cũ mở trang Câu học viên hay vấp, đủ số liệu thật thì không hiện số liệu mẫu');
+  check(/Câu học viên hay vấp/.test(adm) && /Bài đọc \/ nghe/.test(adm) && /Theo dạng câu/.test(adm) && !/Số liệu mẫu/.test(adm), 'quản trị: link cũ mở trang Câu học viên hay vấp, đủ số liệu thật thì không hiện số liệu mẫu');
   /* máy chưa có lượt đo: hiện số liệu mẫu có nhãn, không để trống */
   const p2 = await b.newPage(); p2.on('pageerror', (e) => errs.push(e.message)); await p2.addInitScript(() => { try { localStorage.setItem('itts-demo-off', '1'); } catch (e) { /* about:blank */ } });
   await p2.goto(ORIGIN + 'admin.html#/noi-dung-can-xem-lai'); await p2.waitForTimeout(600);

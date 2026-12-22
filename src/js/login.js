@@ -38,7 +38,7 @@
     const fld = (id, label, type, ac, ph) => `<div class="field${err && err.f === id ? ' er-bad' : ''}"><label for="lg-${id}">${label}</label><input id="lg-${id}" type="${type}" autocomplete="${ac}"${ph ? ` placeholder="${esc(ph)}"` : ''}${type === 'tel' ? ' inputmode="numeric"' : ''}>${id === 'code' && err && err.f === id ? `<p class="er-err" role="alert">${esc(err.m)}</p>` : ''}</div>`;
     const paint = (keep) => {
       const vals = {}; if (keep) el.querySelectorAll('input').forEach((i) => { vals[i.id] = i.value; });
-      const lead = T('loginWhy_' + (why || ''), '') || T('loginLead', 'Bạn đăng nhập để mua khóa, lưu tiến độ và hỏi Mentor.');
+      const lead = mode === 'signup' && why !== 'afi' ? T('signupLead', 'Tạo tài khoản miễn phí để lưu tiến độ, mua khóa và hỏi Mentor.') : T('loginWhy_' + (why || ''), '') || T('loginLead', 'Bạn đăng nhập để mua khóa, lưu tiến độ và hỏi Mentor.');
       el.innerHTML = `<section class="dlg lg-dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><button class="dlg-x" data-lg="x" aria-label="Đóng">×</button>
         <div class="lg-head">${A.buddyArt ? `<span class="lg-be" aria-hidden="true">${A.buddyArt(mode === 'login' ? 'hi' : 'win', 60)}</span>` : ''}<div><h2 id="dlg-t">${esc(mode === 'login' ? T('loginTitle', 'Đăng nhập') : T('signupTitle', 'Tạo tài khoản'))}</h2>${mode === 'login' && why === 'afi' ? '' : `<p class="muted lg-lead">${esc(lead)}</p>`}</div></div>
         <div class="sh-seg lg-seg" role="tablist" aria-label="Đăng nhập hoặc tạo tài khoản"><button type="button" role="tab" data-lg="login" aria-selected="${mode === 'login'}">${esc(T('loginTab', 'Đăng nhập'))}</button><button type="button" role="tab" data-lg="signup" aria-selected="${mode === 'signup'}">${esc(T('signupTab', 'Tạo tài khoản'))}</button></div>
@@ -47,6 +47,7 @@
           : fld('n', esc(T('signupName', 'Họ và tên')), 'text', 'name') + fld('ph', esc(T('signupPhone', 'Số điện thoại')), 'tel', 'tel', '0901234567') + fld('pw', esc(T('signupPass', 'Mật khẩu (ít nhất 5 ký tự)')), 'password', 'new-password') + (codeOn && code && F.ves[F.codeOf(code)] ? `<input type="hidden" id="lg-code"><p class="muted lg-small">${esc(F.tx('signNote2', { ma: F.show(code) }))}</p>` /* từ web sang: mã đã nhận rồi, không hỏi lại */ : codeOn ? fld('code', esc(F.tx('signLabel')), 'text', 'off', F.tx('codePh')) : '')}
           ${mode === 'login' && code && F.codeOf(code).length === 8 ? `<p class="muted lg-small">${esc(F.tx('signNote', { ma: F.show(code) }))}</p>` : ''}
           ${mode === 'signup' ? `<p class="muted lg-small lg-priv">${esc(T('signupPrivacy', 'The Tutors dùng họ tên và số điện thoại để quản lý tài khoản, lưu tiến độ học và hỗ trợ bạn khi mua khóa.'))} <a href="${esc(T('privacyUrl', 'https://thetutors.edu.vn/chinh-sach-bao-mat/'))}" target="_blank" rel="noopener">${esc(T('privacyLink', 'Chính sách bảo mật'))}</a></p>` : ''}${err && err.f !== 'code' ? `<p class="er-err" role="alert">${esc(err.m)}</p>` : ''}<button class="btn b-r lg-go" type="submit">${esc(mode === 'login' ? T('loginBtn', 'Đăng nhập') : T('signupBtn', 'Tạo tài khoản'))}</button></form>
+        ${mode === 'login' && A.zaloNum && A.zaloNum() ? `<button type="button" class="b-link lg-forgot" data-lg="forgot">${esc(T('forgotBtn', 'Quên mật khẩu?'))}</button>` : ''}
         ${mode === 'signup' ? `<p class="muted lg-small">${esc(T('signupNote', 'Phần bạn đã học thử trên máy này sẽ được chuyển sang tài khoản mới.'))}</p>` : ''}${A.loginHint(mode, code)}</section>`;
       if (!keep && mode === 'signup') { /* đang ở trang thanh toán: lấy sẵn họ tên, số điện thoại vừa nhập để khỏi gõ lại */
         const B = Object.assign({}, (A.store && A.store.get().buyer) || {}), q = (k) => document.querySelector('#co-' + k);
@@ -72,6 +73,8 @@
       if (e.target === el) return end();
       const b = e.target.closest('[data-lg]'); if (!b) return;
       const v = b.dataset.lg; if (v === 'x') return end();
+      /* Quên mật khẩu: nhắn Zalo kèm số điện thoại, nhân viên đặt lại ở admin › Tài khoản học viên rồi gửi mật khẩu tạm */
+      if (v === 'forgot') { const u = ((el.querySelector('#lg-u') || {}).value || '').trim(); end(); setTimeout(() => A.zaloGo(T('forgotTopic', 'đặt lại mật khẩu'), [T('forgotLine', 'Số điện thoại tài khoản: {sdt}').replace('{sdt}', u || '…')]), 60); return; }
       if (v !== mode) { mode = v; err = ''; paint(); }
     });
     el.addEventListener('submit', (e) => {

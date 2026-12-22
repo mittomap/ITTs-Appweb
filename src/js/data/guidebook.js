@@ -46,7 +46,7 @@
           I('Việc hôm nay', 'App chia sẵn việc cần làm mỗi ngày cho tới ngày thi. Bạn bấm Làm ở từng việc, làm xong thì việc đó được đánh dấu. Muốn xem các ngày tới, bạn bấm Xem cả lộ trình.', 'today'),
           I('Nhà tiên tri', 'Bé đoán khả năng bạn đạt mục tiêu dựa vào điểm làm đề, tiến độ khóa và việc bạn học có đều không. Bấm Dựa vào gì? để xem từng phần.', 'odds'),
           I('Chọn bé đồng hành', 'Bạn đổi bé học cùng ngay tại đây. Màu của app sẽ đổi theo màu của bé.', 'buddy'),
-          I('Menu các khu', 'Menu có Khóa học, Luyện tập, Thi thử, Module khác, Đăng ký thi, Tiến độ, Hồ sơ và Sổ tay hướng dẫn này.', 'nav'),
+          I('Menu các khu', 'Menu có Khóa học, Lộ trình, Luyện tập, Thi thử, Module khác, Đăng ký thi, Tiến độ, Hồ sơ và Sổ tay hướng dẫn này.', 'nav'),
           I('Chuỗi ngày và XP', 'Ngọn lửa là số ngày bạn học liền nhau, tia sét là tổng XP. Bạn bấm vào để xem lịch học và XP từng ngày.', 'stats'),
           I('Nút dấu hỏi', 'Trang nào cũng có nút này. Bạn bấm vào để xem lại hướng dẫn của trang, mở Sổ tay này, hoặc nhắn, gọi cho trung tâm.', 'help'),
           I('Hỏi bé', 'Muốn hỏi về khóa học, học phí hay cách dùng app, bạn bấm bé ở góc dưới.', 'tutor')
@@ -158,13 +158,13 @@
           I('Chọn kỳ thi và kỹ năng', 'App chỉ hiện kỳ thi của khóa bạn đã mua. Nếu học nhiều kỳ thi, bạn có thêm hàng để chọn. Bạn lọc theo Nghe, Đọc, Viết, Nói hoặc Tổng hợp ngay trên danh sách đề.', 'css:#pr-filter'),
           I('Luyện nhanh 5 phút', 'App chọn 5 câu theo dạng bạn còn yếu, rất hợp để giữ chuỗi vào ngày bận. Dòng Nên luyện thêm bên dưới cho biết dạng câu yếu nhất, bạn bấm vào là luyện được ngay. Bảng điểm mạnh, yếu đầy đủ nằm ở trang Tiến độ.', 'daily'),
           I('Thẻ đề', 'Mỗi thẻ ghi thời gian, nội dung, mức độ và điểm cao nhất của bạn. Bấm Bắt đầu để làm.', 'box:Reading mini test 1'),
-          I('Bấm giờ', 'Bình thường app không tính giờ và bạn xem được đáp án ngay. Nếu muốn làm như đi thi, bạn tích ô Bấm giờ.', 'timer'),
+          I('Bấm giờ', 'Bình thường app không tính giờ, làm câu nào bạn bấm Kiểm tra là xem được lời giải câu đó. Nếu muốn làm như đi thi, bạn tích ô Bấm giờ.', 'timer'),
           I('Sổ câu sai', 'Các câu sai trong đề luyện nằm ở đây, số bên cạnh là số câu còn sai.', 'text:Sổ câu sai')
         ], '', '#/luyen-tap'),
       P(H, 'Luyện tập', 'luyen-nhanh', 'Luyện nhanh 5 phút',
         '5 câu Đọc và Nghe trong 5 phút, chọn theo dạng câu bạn còn yếu. Bạn làm xong là giữ được chuỗi ngày học hôm nay.', [
           I('Đồng hồ và tiến độ', 'Bạn vào là làm câu 1 ngay, đồng hồ chạy luôn.', 'css:.ex-top, .exam-top, header'),
-          I('Chọn đáp án', 'Mỗi câu được chấm ngay khi bạn chọn, kèm giải thích.', 'css:.opts, .opt')
+          I('Chọn đáp án', 'Bạn chọn đáp án rồi bấm Kiểm tra để xem đúng hay sai và lời giải.', 'css:.opts, .opt')
         ], 'Bạn không nên chỉnh giờ máy hay thoát giữa chừng, vì kết quả sẽ ghi lại những thay đổi đó.', '#/luyen-tap/luyen-nhanh'),
       P(H, 'Luyện tập', 'dang-cau', 'Luyện riêng một dạng câu',
         'Bạn bấm dòng Nên luyện thêm ở trang Luyện tập, hoặc bấm một dạng ở bảng Điểm mạnh, yếu trong trang Tiến độ để luyện riêng dạng đó.', [
@@ -259,7 +259,7 @@
           I('Tiến độ khóa', 'Số buổi đã xong của khóa đang học.', 'text:Đã xong'),
           I('Học đều theo lịch', 'Số ngày có học trong 14 ngày qua.', 'text:Học đều theo lịch'),
           I('Lộ trình kịp trước ngày thi', 'Phần này cho biết các việc còn lại có xếp đủ trước ngày thi không.', 'text:Lộ trình kịp')
-        ], 'Đây là ước đoán để tham khảo, không phải kết quả thi. Bạn cần làm ít nhất vài bài có chấm điểm thì bé mới đoán được.', '#/'),
+        ], 'Đây là ước đoán để tham khảo, không phải kết quả thi. Bạn cần làm ít nhất vài bài có chấm điểm thì bé mới đoán được. Lộ trình chưa kịp ngày thi thì bé mời bạn xếp lại trước.', '#/'),
 
       P(H, 'Hồ sơ và mua khóa', 'ho-so', 'Hồ sơ của bạn',
         'Bạn xem tên, mục tiêu, thời hạn các khóa, đơn hàng, và đổi mật khẩu, cài đặt ở đây.', [
@@ -323,7 +323,7 @@
       P(Q, 'Làm quen trang quản trị', 'nhap-xuat-ban', 'Lưu nháp, xem trước và xuất bản',
         'Mọi thay đổi đều đi qua ba bước dưới đây. Nếu bạn đã sửa mà học viên chưa thấy, thường là do còn thiếu bước xuất bản.', [
           I('Bước 1: Xem trước', 'Bạn bật Xem trước bản nháp ở thanh trên rồi mở app trên máy này để kiểm tra. Học viên khác chưa bị ảnh hưởng.', 'pub-preview'),
-          I('Bước 2: Xuất bản', 'Bạn tải file content-data.js và đưa lên website, thường là nhờ người phụ trách kỹ thuật, rồi bấm Đánh dấu đã xuất bản. Trước đó học viên vẫn thấy bản cũ.', 'pub-file'),
+          I('Bước 2: Gửi đi xuất bản', 'Bạn bấm Tải file để gửi, gửi file cho người phụ trách kỹ thuật đưa lên website, xong thì bấm Đánh dấu đã xuất bản. Trước đó học viên vẫn thấy bản cũ.', 'pub-file'),
           I('Bước 3: Sao lưu', 'Bản nháp chỉ nằm trong trình duyệt này nên bạn nên tải bản sao lưu sau mỗi buổi làm việc. Khi sang máy khác, bạn chọn Nhập từ file sao lưu.', 'pub-backup'),
           I('Mục có thay đổi', 'Chấm màu trên menu cho biết mục nào đang có bản nháp.', 'm-publish')
         ], 'Khi bạn bấm Lưu thay đổi, nội dung thành bản nháp và chỉ máy này thấy. Học viên thấy sau khi bạn xuất bản.', '#/xuat-ban'),
@@ -424,7 +424,7 @@
       P(Q, 'Học viên và kỳ thi', 'phan-anh', 'Xử lý phản ánh của học viên',
         'Mỗi ngày, khi menu Phản ánh có số đỏ.', [
           I('Lọc theo trạng thái', 'Mặc định hiện phản ánh Mới.', 'rp-filter'),
-          I('Bảng phản ánh', 'Mỗi dòng ghi chỗ học viên gặp lỗi và lời mô tả. Nút Sửa nội dung mở đúng câu đó trong trình soạn.', 'rp-table'),
+          I('Bảng phản ánh', 'Mỗi dòng ghi chỗ học viên gặp lỗi và lời mô tả. Nút Sửa câu này mở đúng câu đó trong trình soạn.', 'rp-table'),
           I('Đổi trạng thái', 'Sửa xong, bạn chọn Đã sửa. Nếu phản ánh không đúng, bạn chọn Bỏ qua.', 'css:.qtr-tbl select, td select')
         ], 'Nhớ xuất bản để học viên thấy bản đã sửa.', '#/phan-anh'),
       P(Q, 'Học viên và kỳ thi', 'ho-so-thi', 'Xử lý hồ sơ đăng ký thi',
@@ -444,7 +444,7 @@
           I('Số người chờ', 'Số học viên đang chờ và số tin nhắn hỏi Mentor chưa trả lời.', 'mq-sum'),
           I('Các phòng', 'Mỗi phòng một dòng: Mentor nào đang trực và đang làm gì (đang gặp, đang mời học viên, tạm nghỉ). Mentor làm sai quy định thì bấm Mời ra và khóa: Mentor rời phòng ngay, học viên đang gặp về đầu hàng chờ và giữ thời gian còn lại, tài khoản chuyển Tạm khóa.', 'mq-rooms'),
           I('Lượt đã gặp và cộng bù', 'Mỗi ngày, lượt vào phòng đầu tiên trừ 1 buổi. Nếu có sai sót, bạn bấm Cộng bù, ghi lý do và tên người cộng.', 'mq-turns')
-        ], 'Muốn mở lại cho Mentor đã bị khóa, bạn vào thẻ Tài khoản và bật Đang dùng. Nếu nghi lộ token, bạn tạo token mới. Giờ trực, phòng, thời gian mỗi lượt sửa ở thẻ Khung giờ & phòng.', '#/hang-cho-mentor'),
+        ], 'Muốn mở lại cho Mentor đã bị khóa, bạn vào thẻ Tài khoản và bật Đang dùng. Nếu nghi lộ mã, bạn tạo mã mới. Giờ trực, phòng, thời gian mỗi lượt sửa ở thẻ Khung giờ & phòng.', '#/hang-cho-mentor'),
       P(Q, 'Học viên và kỳ thi', 'hang-cho-mentor', 'Cổng Mentor: Điều hành buổi (việc của Mentor)',
         'Phần này giúp bạn hướng dẫn Mentor mới. Trong một ca trực, Mentor làm mọi việc trên cùng một trang, gồm gọi video, xem hàng chờ và hồ sơ học viên.', [
           I('Vào trực', 'Bạn bấm Vào trực, app sẽ xếp bạn vào phòng còn trống và bật âm thanh để gọi bạn. Khi chưa có học viên, bạn cứ để trang mở. Nếu bạn đóng trang, máy ngủ hoặc mất mạng quá 3 phút, ca trực tự kết thúc và người đang chờ được chuyển sang Mentor khác hoặc sang tin nhắn hỏi.', 'mqh-shift'),
@@ -459,12 +459,12 @@
           I('Lượt đã gặp gần đây', 'Các lượt vừa gặp và lượt lỡ. Cộng bù do quản trị làm ở Mentor › Đang trực.', 'mq-turns'),
           I('Tin nhắn hỏi Mentor', 'Đây là câu hỏi học viên gửi ngoài giờ hoặc gửi từ nút Hỏi Mentor câu này trong bài. Bạn trả lời bằng tin nhắn, học viên xem ở trang Hỏi Mentor.', 'mq-asks')
         ], 'Nếu học viên rớt mạng hoặc đổi máy, chỗ và thời gian còn lại vẫn được giữ. Nếu Mentor rớt mạng quá 3 phút, học viên trở về đầu hàng chờ. Giờ trực, phòng và thời gian mỗi lượt được sửa ở Mentor › Khung giờ & phòng.', ''),
-      P(Q, 'Học viên và kỳ thi', 'mentor-phan-ca', 'Tài khoản Mentor: token vào Cổng Mentor',
-        'Khi có Mentor mới hoặc Mentor quên token. Mentor làm việc ở Cổng Mentor (mentor.html), không vào trang quản trị.', [
-          I('Link Cổng Mentor', 'Bạn chép link này gửi cho Mentor. Mentor đăng nhập bằng token riêng và chỉ thấy các trang phục vụ việc gặp học viên, không thấy mật khẩu hay phần cài đặt.', 'mt-link'),
+      P(Q, 'Học viên và kỳ thi', 'mentor-phan-ca', 'Tài khoản Mentor: mã vào Cổng Mentor',
+        'Khi có Mentor mới hoặc Mentor quên mã. Mentor làm việc ở Cổng Mentor (mentor.html), không vào trang quản trị.', [
+          I('Link Cổng Mentor', 'Bạn chép link này gửi cho Mentor. Mentor đăng nhập bằng mã riêng và chỉ thấy các trang phục vụ việc gặp học viên, không thấy mật khẩu hay phần cài đặt.', 'mt-link'),
           I('Danh sách Mentor', 'Mỗi Mentor có một thẻ với tên học viên nhìn thấy. Khi Mentor nghỉ, bạn chọn Tạm khóa. Muốn mở lại, bạn bật Đang dùng.', 'mt-list'),
-          I('Tạo token đăng nhập', 'Khi bạn bấm Tạo token, app hiện token và link để gửi cho Mentor. Bạn không xem lại token được về sau. Nếu Mentor quên, bạn tạo token mới và token cũ sẽ ngừng dùng được ngay. Mentor nhập lại token ở mỗi ca trực.', 'mt-code'),
-          I('Token dùng thử', 'Token này (mặc định là mentor-12345) hiện ở dưới khung đăng nhập Cổng Mentor để người xem thử vào được. Khi chạy thật, bạn nhớ xóa token này rồi bấm Lưu.', 'mt-demo')
+          I('Tạo mã đăng nhập', 'Khi bạn bấm Tạo mã, app hiện mã và link để gửi cho Mentor. Bạn không xem lại mã được về sau. Nếu Mentor quên, bạn tạo mã mới và mã cũ sẽ ngừng dùng được ngay. Mentor nhập lại mã ở mỗi ca trực.', 'mt-code'),
+          I('Mã dùng thử', 'Mã này (mặc định là mentor-12345) hiện ở dưới khung đăng nhập Cổng Mentor để người xem thử vào được. Khi chạy thật, bạn nhớ xóa mã này rồi bấm Lưu.', 'mt-demo')
         ], 'Bạn không cần phân ca. Đến giờ, Mentor bấm Vào trực và được xếp vào phòng trống. Trước khi lưu danh sách, bạn nhập mật khẩu quản trị Mentor ở thẻ Đang trực.', '#/mentor-phan-ca'),
       P(Q, 'Học viên và kỳ thi', 'su-co-mentor', 'Xử lý sự cố Mentor báo',
         'Khi menu Sự cố Mentor báo (nhóm Việc cần xử lý) có số đỏ.', [
@@ -513,7 +513,7 @@
 
       P(Q, 'Lưu và xuất bản', 'sao-luu', 'Sao lưu, chuyển máy, khôi phục',
         'Sau mỗi buổi làm việc, hoặc khi đổi máy, đổi trình duyệt.', [
-          I('Tải bản sao lưu', 'File .json chứa mọi nội dung khác nội dung gốc.', 'pub-backup'),
+          I('Tải bản sao lưu', 'File .json chứa mọi nội dung bạn đã sửa.', 'pub-backup'),
           I('Lịch sử thay đổi', '50 lần lưu gần nhất trên trình duyệt này.', 'm-history')
         ], 'Nhập từ file sao lưu đưa nội dung vào bản nháp để xem lại trước khi xuất bản.', '#/xuat-ban')
   ];

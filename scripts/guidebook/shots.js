@@ -5,6 +5,7 @@
      click: bộ chọn Playwright hoặc danh sách, bấm lần lượt trước khi chụp   h: chiều cao khung (px, mặc định 800 / 844)
      clip: { x, y, width, height } chỉ chụp một vùng   scroll: chỗ chỉ (như ô chỗ chỉ của dòng giải thích) cuộn lên đầu màn hình
      ls: { khóa: giá trị } ghi vào localStorage trước khi mở   ss: { khóa: giá trị } ghi vào sessionStorage (vd { 'itts-login': '' } = vai khách chưa đăng nhập)
+     thi: số ngày tới ngày thi (học viên mẫu học không kịp thì app không hiện khả năng đạt)
    Ảnh điện thoại thuộc cùng nhóm với ảnh máy tính ngay trước nó; tiền tố "2|" ở chỗ chỉ nghĩa là nhóm ảnh thứ 2. */
 const A = 'index.html', AD = 'admin.html';
 const dm = (o) => [Object.assign({ vp: 'd' }, o), Object.assign({ vp: 'm' }, o)];
@@ -32,7 +33,7 @@ module.exports = {
   'de-luyen': [...dm({ route: '#/luyen-tap/doc/de-4' }), ...dm({ route: '#/luyen-tap/doc/de-4', click: 'button:has-text("Bắt đầu")' })],
   'tu-vung': [...dm({ route: '#/module/tu-vung' }), ...dm({ route: '#/module/tu-vung/so-tay' })],
   'nhin-tranh': [{ route: '#/module/nhin-tranh', vp: 'd' }, { route: '#/module/shadowing', vp: 'd' }, { route: '#/module/cau-mau', vp: 'd' }],
-  'nha-tien-tri': dm({ route: '#/', click: 'text=Dựa vào gì?', scroll: 'odds' }),
+  'nha-tien-tri': dm({ route: '#/', thi: 300, click: 'text=Dựa vào gì?', scroll: 'odds' }),
   'dang-ky-thi': [...dm({ route: '#/dang-ky-thi' }), ...dm({ route: '#/dang-ky-thi/moi' })],
   'hoi-tutor': dm({ route: '#/', click: '[data-tour-at="tutor"]' }),
   'hoi-mentor': [{ route: '#/hoi-mentor', vp: 'd', h: 1800, ls: { 'itts-mq-force': 'open' } }, { route: '#/hoi-mentor', vp: 'm', ls: { 'itts-mq-force': 'open' } }],

@@ -1,19 +1,19 @@
 /* Bài học viên nộp (docs/luong/bai-nop.md): admin › Việc cần xử lý, và Cổng Mentor. Xem bài, chấm điểm, nhận xét, cho nộp lại; xem ai đã nhận tài liệu.
    Dữ liệu ở máy chủ (scripts/apps-script/bai.gs): lưu là học viên thấy ngay, không qua Xuất bản. admin.js gọi A.hwAdmin.page() để vẽ; nút dùng data-hwa.
-   Người vào được: quản trị (mật khẩu máy chủ) và Mentor có token riêng. File này còn vẽ thẻ soạn tài liệu, bài giao ở trang buổi học (A.hwAdmin.edit, studio.js gọi). */
+   Người vào được: quản trị (mật khẩu máy chủ) và Mentor có mã riêng. File này còn vẽ thẻ soạn tài liệu, bài giao ở trang buổi học (A.hwAdmin.edit, studio.js gọi). */
 (function (A) {
   if (!A.hw || !window.ITTS_ADMIN) return;
   const { esc } = A, H = A.hw, U = () => A.adm, IC = () => A.adm.IC, PORTAL = window.ITTS_PORTAL === 'mentor';
   const X = { list: null, err: '', busy: false, at: 0, f: 'sent', q: '', cur: '', d: null, fe: '', dr: {} }; /* dr: nhận xét đang viết dở theo từng bài */
   const KEY = () => (A.mq && A.mq.AKEY) || 'itts-mq-key', key = () => localStorage.getItem(KEY()) || '';
   const on = () => U().route() === 'baitap', redraw = () => { if (on()) U().rerender(); };
-  const errText = (r) => (/\s/.test(r.error || '') ? r.error : r.error === 'key' ? 'Mật khẩu hoặc token chưa đúng.' : r.error === 'new' ? 'Học viên vừa nộp bản mới. Đã tải lại, bạn xem bản mới rồi chấm nhé.' : r.error === 'graded' ? 'Bài này vừa được người khác chấm. Đã tải lại điểm mới, bạn xem lại rồi lưu nếu vẫn muốn đổi.' : r.error === 'old' ? 'Máy chủ chưa có bản mới của phần bài nộp. Thử lại sau ít phút.' : 'Chưa kết nối được máy chủ, điểm chưa được lưu. Thử lại nhé.');
+  const errText = (r) => (/\s/.test(r.error || '') ? r.error : r.error === 'key' ? 'Mật khẩu hoặc mã đăng nhập chưa đúng.' : r.error === 'new' ? 'Học viên vừa nộp bản mới. Đã tải lại, bạn xem bản mới rồi chấm nhé.' : r.error === 'graded' ? 'Bài này vừa được người khác chấm. Đã tải lại điểm mới, bạn xem lại rồi lưu nếu vẫn muốn đổi.' : r.error === 'old' ? 'Máy chủ chưa có bản mới của phần bài nộp. Thử lại sau ít phút.' : 'Chưa kết nối được máy chủ, điểm chưa được lưu. Thử lại nhé.');
   const load = (force) => { if (!key() || X.busy || (!force && Date.now() - X.at < 60000)) return Promise.resolve(); X.busy = true;
     return H.send('list', { key: key() }).then((r) => { X.busy = false; X.at = Date.now(); if (r.ok) { X.list = (r.list || []).sort((a, b) => b.at - a.at); X.err = ''; } else { X.err = r.error; if (r.error === 'key') X.list = null; } if (!(X.cur && X.d)) redraw(); }); }; /* đang chấm một bài thì không vẽ lại, tránh mất chữ đang gõ */
   const gate = () => {
     if (!PORTAL && (!key() || X.err === 'key')) return `<section class="qtr-card" style="max-width:560px"><h2>Nhập mật khẩu máy chủ để xem bài nộp</h2><p class="qtr-mute">${U().keyHint}</p><form data-hwaform="key" class="qtr-ra"><label class="vh" for="hwa-key">Mật khẩu máy chủ</label>${U().pwBox('<input id="hwa-key" class="qtr-in" type="password" autocomplete="off" placeholder="Mật khẩu máy chủ">', 'max-width:280px')}<button class="qtr-btn pri">Mở</button></form>${X.err === 'key' ? '<p class="mq-err" role="alert">Mật khẩu chưa đúng.</p>' : ''}</section>`;
     if (X.list) return ''; load();
-    return X.err ? `<section class="qtr-card"><p>${esc(PORTAL && X.err === 'key' ? 'Tài khoản dùng thử không xem được bài của học viên. Đăng nhập bằng token riêng của bạn.' : errText({ error: X.err }))}</p><button type="button" class="qtr-btn ghost" data-hwa="reload">Thử lại</button></section>` : `<section class="qtr-card">${U().busy('Đang tải bài nộp…')}</section>`;
+    return X.err ? `<section class="qtr-card"><p>${esc(PORTAL && X.err === 'key' ? 'Tài khoản dùng thử không xem được bài của học viên. Đăng nhập bằng mã riêng của bạn.' : errText({ error: X.err }))}</p><button type="button" class="qtr-btn ghost" data-hwa="reload">Thử lại</button></section>` : `<section class="qtr-card">${U().busy('Đang tải bài nộp…')}</section>`;
   };
   const FIL = [['sent', 'Chờ chấm'], ['done', 'Đã chấm'], ['again', 'Chờ nộp lại'], ['all', 'Mọi bài nộp'], ['docs', 'Đã nhận tài liệu']];
   const inF = (x, f) => (f === 'docs' ? x.k === 'd' : x.k === 't' && (f === 'all' || H.state(x)[0] === f));

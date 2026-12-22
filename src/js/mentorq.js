@@ -82,7 +82,7 @@
   const save = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* bộ nhớ đầy */ } };
   const nid = (d, p) => p + (++d.seq).toString(36) + Date.now().toString(36).slice(-3);
   const cur = (a) => (a.more && a.more.length ? a.more[a.more.length - 1] : a);
-  const toAsk = (d, x) => { d.asks.push({ id: 'h' + x.id, me: x.me, name: x.name, skill: x.skill, text: x.text, files: x.files || [], ctx: x.ctx || null, at: Date.now(), from: 'queue', status: 'new' }); };
+  const toAsk = (d, x) => { if (A.mq.noQ(x.text) && !(x.files || []).length) return; d.asks.push({ id: 'h' + x.id, me: x.me, name: x.name, skill: x.skill, text: x.text, files: x.files || [], ctx: x.ctx || null, at: Date.now(), from: 'queue', status: 'new' }); };
 
   /* ---------- Khung giờ ---------- */
   const slots = () => (cfg().slots || []).filter((s) => s && s.on !== false && s.from && s.to);

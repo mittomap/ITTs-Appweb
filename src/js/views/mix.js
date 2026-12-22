@@ -27,7 +27,7 @@
     const finish = () => {
       const D = get(); if (D.fin || !P.blocks.every((b, i) => isDone(i))) return;
       D.fin = 1; let r = 0, n = 0; P.blocks.forEach((b, i) => { const s = score(i); if (s) { r += s.r; n += s.n; } });
-      store.addTest(Object.assign({ id: P.id, title: P.title, skill: 'mixed' }, n ? { score10: Math.round(r / n * 20) / 2 } : {}));
+      store.addTest(Object.assign({ id: P.id, title: P.title, skill: 'mixed' }, n ? { score10: Math.round(r / n * 20) / 2, r, n } : {}));
     };
     const host = (i) => ({
       load: () => st(i),

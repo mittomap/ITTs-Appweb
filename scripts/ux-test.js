@@ -29,6 +29,10 @@ let fail = 0; const check = (ok, t) => { console.log((ok ? 'OK  ' : 'LỖI ') + 
       check(!p.errs.length, `${w}px ${who}: không lỗi JS ${p.errs[0] || ''}`); await p.context().close();
     }
     const p = await open('demo', w);
+    /* 3b) Mục là link trong hộp (Thêm, Trợ giúp): từ trang nào cũng đi tới nơi, không chỉ từ Trang chủ (vòng chấm 2: hộp chặn cú bấm nên trình duyệt tự mở địa chỉ khác rồi bị lùi lại) */
+    { const sai = []; for (const f of w < 700 ? ['#/luyen-tap', '#/thi-thu', '#/module', '#/khoa-hoc/vstep-b1', '#/lo-trinh'] : ['#/luyen-tap', '#/khoa-hoc/vstep-b1']) { const hub = w < 700 ? '.tabbar [data-hub=more]' : '[data-hub=help]'; await p.to(f); await p.click(hub); const L = await p.$$eval('.dlg-hub a[href^="#/"]', (a) => a.map((x) => x.getAttribute('href'))); await p.keyboard.press('Escape');
+      for (const h of L) { await p.to(f); await p.click(hub); await p.click(`.dlg-hub a[href="${h}"]`); await p.waitForTimeout(260); const t = await p.evaluate(() => App.loc.hash.replace(/\/$/, '')); if (t !== h) sai.push(f + ' → ' + h + ' ra ' + t); } }
+      check(!sai.length, `${w}px mục trong hộp Thêm, Trợ giúp: bấm là tới trang, từ mọi trang ${sai.slice(0, 3)}`); }
     /* 4) Ba Sổ câu sai đi qua lại được */
     await p.to('#/luyen-tap/so-cau-sai'); check(await p.locator('.ws-books a').count() === 3, `${w}px Sổ câu sai: có đủ ba sổ`);
     await p.click('.ws-books a:first-child'); await p.waitForTimeout(300); check(/khoa-hoc\/.*so-cau-sai/.test(await p.evaluate(() => App.loc.hash)) && await p.locator('.ws-books [aria-current=page]').count() === 1, `${w}px Sổ câu sai: sang sổ Buổi học`);
