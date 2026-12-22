@@ -102,9 +102,9 @@
         ], 'Kết quả được tính theo lần trả lời đầu. Câu hỏi trong đoạn giảng lại chỉ để luyện thêm. Khi bạn xem lại video để ôn, kết quả cũ vẫn được giữ.', '#/khoa-hoc/toeic-450/buoi-1/phan-2'),
       P(H, 'Khóa học và buổi học', 'hoc-mot-buoi', 'Học một buổi: từng phần, từng hoạt động',
         'Buổi học VSTEP, APTIS được chia thành nhiều phần ngắn như ôn buổi trước, từ vựng, ngữ pháp, 4 kỹ năng, luyện dạng đề và bài về nhà. Buổi TOEIC gồm video tương tác và bài luyện. Mỗi trang có một hoạt động, làm xong bạn bấm Tiếp tục.', [
-          I('Danh sách buổi và phần', 'Đây là các buổi và phần của khóa. Chấm màu cho biết phần nào đang làm, đúng, sai hay chưa làm. Bạn bấm vào để chuyển phần.', 'lesson-nav'),
-          I('Tiến trình phần', 'Mỗi ô là một hoạt động, màu xanh là đúng và màu hồng là sai. Với phần dài, bạn bấm … để xem các hoạt động trước hoặc sau.', 'lesson-prog'),
-          I('Tim và combo', 'Mỗi phần có 5 tim, mỗi lần sai mất một tim. Khi trả lời đúng liền từ 3 câu, bạn được combo và cộng thêm XP.', 'css:.qtop'),
+          I('Danh sách buổi và phần', 'Đây là các buổi và phần của khóa. Chấm màu cho biết phần nào đang làm, đúng, đúng một phần, sai hay chưa làm.', 'lesson-nav'),
+          I('Tiến trình phần', 'Mỗi ô là một hoạt động. Màu xanh là đúng, vàng là đúng một phần, hồng là sai. Với phần dài, bạn bấm … để xem các số khác.', 'lesson-prog'),
+          I('Tim và combo', 'Mỗi phần có 5 tim, mỗi lần sai mất một tim. Câu có nhiều ý mà đúng phần lớn thì vẫn giữ tim và được điểm từng ý. Đúng liền 3 câu, bạn được combo và cộng thêm XP.', 'css:.qtop'),
           I('Hỏi Mentor câu này, Phản ánh', 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor. App gửi kèm câu đang làm và đáp án bạn chọn. Nếu thấy đề hoặc đáp án bị sai, bạn bấm Phản ánh.', 'ask-mentor'),
           I('Sổ tay, Câu sai', 'Từ mới, ngữ pháp và câu sai của buổi nằm ở đây để bạn ôn lại.', 'lesson-notes'),
           I('Tiến độ buổi', 'Số hoạt động đã làm trên tổng số của buổi.', 'text:hoạt động đã làm')

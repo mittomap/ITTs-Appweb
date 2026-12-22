@@ -71,9 +71,10 @@
 
   /* Thanh số câu. cells: [{ n, attr, ans, fl, res: 'good'|'bad'|'skip', cur }] */
   rl.nav = (cells, o = {}) => {
-    const cnt = (f) => cells.filter(f).length;
-    const say = (c) => `Câu ${c.n}: ${c.res === 'good' ? 'đúng' : c.res === 'bad' ? 'sai' : c.res === 'skip' ? 'bỏ trống' : c.ans ? 'đã làm' : 'chưa làm'}${c.fl ? ', đã đánh dấu' : ''}`;
-    const leg = [['good', 'Đúng', cnt((c) => c.res === 'good')], ['bad', 'Sai', cnt((c) => c.res === 'bad')], ['skip', 'Bỏ trống', cnt((c) => c.res === 'skip')], ['ok', 'Đã làm', cnt((c) => c.ans && !c.res)], ['', 'Chưa làm', cnt((c) => !c.ans && !c.res)], ['fl', 'Đánh dấu', cnt((c) => c.fl)]]
+    /* Ô đại diện nhiều số câu (vd 6–10) mang thêm w = tổng ý, did = số ý đã trả lời, got = số ý đúng: chú giải đếm theo từng ý cho khớp điểm */
+    const cnt = (f, g) => cells.reduce((t, c) => t + (c.w > 1 && g ? g(c) : f(c) ? 1 : 0), 0), part = cells.some((c) => c.res === 'some');
+    const say = (c) => `Câu ${c.n}: ${c.res === 'good' ? 'đúng' : c.res === 'bad' ? 'sai' : c.res === 'some' ? 'đúng một phần' : c.res === 'skip' ? 'bỏ trống' : c.ans ? 'đã làm' : 'chưa làm'}${c.fl ? ', đã đánh dấu' : ''}`;
+    const leg = [['good', 'Đúng', cnt((c) => c.res === 'good', (c) => (c.res ? c.got : 0))], ['some', 'Đúng một phần', part ? (cells.some((c) => c.w > 1) ? ' ' : cnt((c) => c.res === 'some')) : 0], ['bad', 'Sai', cnt((c) => c.res === 'bad', (c) => (c.res ? c.did - c.got : 0))], ['skip', 'Bỏ trống', cnt((c) => c.res === 'skip', (c) => (c.res ? c.w - c.did : 0))], ['ok', 'Đã làm', cnt((c) => c.ans && !c.res, (c) => (c.res ? 0 : c.did))], ['', 'Chưa làm', cnt((c) => !c.ans && !c.res, (c) => (c.res ? 0 : c.w - c.did))], ['fl', 'Đánh dấu', cnt((c) => c.fl)]]
       .filter((x) => x[2]).map((x) => `<span><i class="mk-q ${x[0]}"></i>${x[1]} ${x[2]}</span>`).join('');
     return `<div class="rl-navw${o.sticky ? ' rl-sticky' : ''}"><div class="mk-nav" role="group" aria-label="Bảng câu hỏi">${cells.map((c) => `<button type="button" class="mk-q${c.ans ? ' ok' : ''}${c.fl ? ' fl' : ''}${c.res ? ' ' + c.res : ''}${c.cur ? ' cur' : ''}" ${c.attr} aria-label="${say(c)}" title="${say(c)}">${c.n}</button>`).join('')}</div><div class="rl-leg">${leg}${o.hint ? `<em>${esc(o.hint)}</em>` : ''}</div>${o.extra || ''}</div>`;
   };
@@ -81,11 +82,11 @@
 
   /* Bé đồng hành nhận xét kết quả. o = { right, total, weak: tên dạng câu sai nhiều nhất, skip: số câu bỏ trống } */
   rl.say = (o) => {
-    const p = o.total ? o.right / o.total : 0, wrong = o.total - o.right;
+    const u = o.u || 'câu', p = o.total ? o.right / o.total : 0, wrong = o.total - o.right;
     const mood = p >= 0.9 ? 'win' : p >= 0.7 ? 'happy' : p >= 0.5 ? 'think' : 'sad';
-    const head = p >= 0.9 ? `Xuất sắc! Đúng ${o.right}/${o.total} câu.` : p >= 0.7 ? `Làm tốt lắm, đúng ${o.right}/${o.total} câu.` : p >= 0.5 ? `Đúng ${o.right}/${o.total} câu, gần tới rồi.` : `Mới đúng ${o.right}/${o.total} câu, mình cùng xem lại nha.`;
-    const tail = !wrong ? 'Không sai câu nào, giữ phong độ này nhé!'
-      : (o.skip ? `Có ${o.skip} câu bỏ trống, lần sau nhớ chọn đáp án cho mọi câu vì không bị trừ điểm. ` : '') + (o.weak ? `Câu sai nhiều nhất ở dạng ${o.weak}. ` : o.where ? `Sai nhiều nhất ở ${o.where}. ` : '') + 'Bạn bấm số câu màu đỏ trên thanh để xem giải thích và đoạn chứa đáp án.';
+    const head = p >= 0.9 ? `Xuất sắc! Đúng ${o.right}/${o.total} ${u}.` : p >= 0.7 ? `Làm tốt lắm, đúng ${o.right}/${o.total} ${u}.` : p >= 0.5 ? `Đúng ${o.right}/${o.total} ${u}, gần tới rồi.` : `Mới đúng ${o.right}/${o.total} ${u}, mình cùng xem lại nha.`;
+    const tail = !wrong ? `Không sai ${u} nào, giữ phong độ này nhé!`
+      : (o.skip ? `Có ${o.skip} ${u} bỏ trống, lần sau nhớ làm hết, đừng để trống nhé. ` : '') + (o.weak ? `Câu sai nhiều nhất ở dạng ${o.weak}. ` : o.where ? `Sai nhiều nhất ở ${o.where}. ` : '') + 'Bạn bấm số câu màu đỏ trên thanh để xem giải thích và đoạn chứa đáp án.';
     return `<div class="bd-say rl-say">${A.cam(mood, 56)}<p>${A.buddyName()}: <b>${esc(head)}</b> ${esc(tail)}</p></div>`;
   };
   /* Giải thích từng câu (thi thử): cùng kiểu với lời giải ở Luyện tập */

@@ -34,6 +34,8 @@
     trialSes: 1,
     termOpenEx: 'TOEIC', /* kỳ thi có khóa đang mở dần: thời hạn tính từ ngày mở đủ bài (COURSES[].openDate); cách nhau dấu phẩy, để trống = mọi khóa tính từ ngày mua */
     /* Video tương tác (TOEIC, src/js/views/tvideo.js) */
+    partial: true, /* Chấm từng phần: câu nhiều ý (ghép, điền bảng, sắp xếp đoạn, chọn nhiều...) mỗi ý đúng được tính điểm riêng, ở buổi học, Luyện tập, đề Tổng hợp và Thi thử. Tắt = sai một ý là cả câu sai (docs/02) */
+    partialKeep: 60, /* buổi học: đúng từ bấy nhiêu % số ý thì không mất tim và có XP theo phần (60: câu 3 ý đúng 2 là giữ tim) */
     tvPass: 60, setPass: 70, /* % câu trên mạch chính trả lời đúng ngay lần đầu để tính video là đạt (câu trong đoạn giảng lại không tính) */
     tvOkSecs: 6, /* trả lời đúng: sau bao nhiêu giây video tự chạy tiếp (0 = chờ học viên bấm) */
     tvBrSecs: 3, /* câu trả lời có đoạn giảng riêng: sau mấy giây bài giảng tự chuyển sang đoạn đó (0 = chờ bấm) */
@@ -768,6 +770,8 @@
     /* Dạng câu hỏi thêm (src/js/qt-them.js) */
     qxReuse: 'Một mục có thể dùng nhiều lần.', qxFirst: 'câu cho sẵn', qxNext: 'Bấm câu tiếp theo ở dưới', qxSample: 'Bài mẫu', qxPicN: 'Tranh {n}',
     qxWc: '{n} từ, đề yêu cầu {a} đến {b}', qxWcMin: '{n} từ, đề yêu cầu từ {a}', qxMwDone: 'Bài mẫu hiện dưới từng ô để bạn so sánh.', qxRdDone: 'Bạn nghe giọng mẫu, rồi nghe lại bài của mình để so sánh.', qxFix: 'Đáp án đúng được ghi ngay cạnh chỗ sai.',
+    ptTitle: 'Đúng {dung}/{tong} ý', ptKeep: 'Bạn xem lại {con} ý còn lại nhé.', ptLost: 'Bạn đúng dưới {moc}% số ý nên mất 1 tim. Bạn xem lại {con} ý còn lại nhé.', ptEach: 'Lời giải từng câu nằm ở trên.', ptNo: 'Bạn đúng {dung}/{tong} ý.', ptBook: 'Đúng {dung}/{tong} ý',
+    ptEnd: 'Có thêm {n} hoạt động đúng một phần, tính chung là {pct}%.',
     qxStart: 'Bắt đầu', qxAsk: 'Đang mở micro…', qxSkip: 'Nói luôn', qxStop: 'Dừng', qxAgain: 'Làm lại', qxIdle: 'Bạn có {b} để nói.', qxIdleP: 'Bạn có {a} để chuẩn bị, rồi {b} để nói.', qxAskX: 'Khi trình duyệt hỏi quyền dùng micro, bạn bấm Cho phép nhé.',
     qxPrepX: 'Bạn đang có thời gian chuẩn bị. Khi hết giờ, app sẽ tự chuyển sang phần nói.', qxGoX: 'Đang ghi âm, bạn nói to nhé.', qxEndX: 'Bạn nghe lại bài của mình rồi tự chấm theo các ý dưới đây.', qxGoN: 'Bạn nói to nhé, đồng hồ đang chạy.', qxShort: 'Bạn mới nói rất ngắn. Bạn bấm Làm lại để nói thêm nhé.', qxEndN: 'Hết giờ. Bạn tự chấm theo các ý dưới đây.', qxNoMic: 'Chưa ghi âm được trên máy này. Bạn cứ nói to theo đồng hồ rồi tự chấm.',
     /* Video tương tác (src/js/views/tvideo.js) */
@@ -805,7 +809,7 @@
     mixDoing: 'Đang làm', mixOkOf: 'Đúng {dung}/{tong}', mixSelf: 'Đã làm', mixSkip: 'Bỏ qua', mixSkipped: 'Còn {n} phần Viết, Nói bạn bỏ qua.', mixLast: 'Kết quả lần trước: {diem}/10', spkSkip: 'Bạn chưa nói câu nào', mixWeak: 'Bạn nên xem lại {phan}.', mixRedoPartAsk: 'Làm lại phần này?', mixRedoPartText: 'Câu trả lời của phần này sẽ được xóa. Khi bạn làm xong, app ghi thêm một kết quả mới. Kết quả cũ và Sổ câu sai vẫn được giữ.', spkDone: 'Bạn so câu trả lời của mình với câu mẫu theo 3 tiêu chí là trôi chảy, từ vựng và ngữ pháp.',
     mixPartDone: 'Xong phần này', mixNext: 'Sang {phan}', mixEnd: 'Xem kết quả cả đề', mixBack: 'Về các phần của đề', mixRedoPart: 'Làm lại phần này', mixRedoAll: 'Làm lại cả đề', mixOther: 'Đề khác',
     mixSample: 'Bài mẫu hiện sau khi bạn bấm Xong phần này.', mixShort: 'Bạn mới viết {n}/{min} từ. Bấm lần nữa để xong phần này',
-    mixResult: 'Điểm được tính trên {tong} câu app chấm được. Với phần Viết và Nói, bạn tự so với bài mẫu nhé.', mixAll: 'Bạn đã làm xong cả đề', mixPlan: 'Bạn làm từng phần, không bấm giờ',
+    mixResult: 'Điểm tính trên phần app chấm được. Phần Viết và Nói, bạn tự so với bài mẫu nhé.', mixAll: 'Bạn đã làm xong cả đề', mixPlan: 'Bạn làm từng phần, không bấm giờ',
     mixRedoAsk: 'Làm lại cả đề từ đầu?', mixRedoText: 'Các câu trả lời của lần này sẽ được xóa. Điểm đã lưu và Sổ câu sai vẫn được giữ.',
     bestLabel: 'Nên chọn',
     tabOwned: 'Đã sở hữu', tabsAria: 'Nhóm khóa học', /* trang Khóa học: tab đầu (chỉ hiện khi đã có khóa) và tên thanh tab cho trình đọc màn hình */
@@ -870,7 +874,7 @@
     { page: 'course', at: 'course-tabs', title: 'Thông tin khóa', text: 'Bạn xem mục tiêu, cấu trúc đề và thang điểm của khóa ở các tab này.', mood: 'think', on: true },
     { page: 'course', at: 'wrongbook', title: 'Sổ câu sai', text: 'Các câu bạn làm sai được lưu ở đây. Bạn làm lại cho tới khi đúng để nhớ lâu hơn nhé.', mood: 'think', on: true },
 
-    { page: 'lesson', at: 'lesson-prog', title: 'Tiến trình phần học', text: 'Mỗi ô là một hoạt động, màu xanh là đúng và màu hồng là sai. Với phần dài, bạn bấm … để xem các hoạt động trước hoặc sau. Mỗi phần có 5 tim, mỗi lần sai mất 1 tim.', mood: 'think', on: true },
+    { page: 'lesson', at: 'lesson-prog', title: 'Tiến trình phần học', text: 'Mỗi ô là một hoạt động. Màu xanh là đúng, vàng là đúng một phần, hồng là sai. Mỗi phần có 5 tim, mỗi lần sai mất 1 tim.', mood: 'think', on: true },
     { page: 'lesson', at: 'lesson-nav', title: 'Danh sách buổi và phần', text: 'Bấm vào đây để chuyển phần. Bạn nên làm lần lượt và đúng từ {pct}% rồi hãy sang phần sau. Nếu muốn làm trước, bạn cứ bấm vào phần đó, mình hỏi lại một câu rồi mở cho bạn.', mood: 'ok', on: true },
     { page: 'lesson', at: 'lesson-notes', title: 'Sổ tay của buổi', text: 'Từ mới, ngữ pháp và câu sai của buổi này đều nằm ở đây để bạn ôn lại.', mood: 'ok', on: true },
     { page: 'lesson', at: 'ask-mentor', title: 'Mới: Hỏi Mentor câu này', text: 'Nếu đọc giải thích rồi vẫn chưa hiểu, bạn bấm nút này để nhắn hỏi hoặc xếp hàng gọi video với Mentor. App sẽ gửi kèm câu bạn đang làm và đáp án bạn chọn. Nút này cũng có ở Luyện tập, Luyện nhanh và màn xem lại sau khi nộp bài thi thử.', mood: 'combo', on: true },

@@ -50,6 +50,14 @@ window.App = window.App || {};
   /* Kết quả đang ghi nhận của một phần buổi học. Đang "Làm lại cả phần" thì kết quả cũ cất ở ps.top và vẫn là kết quả ghi nhận
      cho mở khóa phần sau, tiến độ buổi/khóa, trang Tiến độ; làm xong lượt mới học viên chọn dùng kết quả nào (docs/10 mục 27). */
   A.bestRes = (ps) => (!ps ? {} : (A.rsMig(ps), ps.top || ps.res || {}));
+  /* Chấm từng phần (docs/02): hoạt động chưa đúng hết cất số ý đúng ở ps.pt[gi] = [đúng, tổng ý] (lần cũ khi đang làm lại: ps.topPt); ps.res vẫn chỉ đúng / sai.
+     bestPt = phần điểm từng phần của kết quả đang ghi nhận. ptOf = điểm một hoạt động 0..1. resPts = tổng điểm một phần. ptTxt = in ra: bỏ số lẻ thừa, làm tròn xuống, dấu phẩy.
+     Tắt công tắc (RULES.partial) thì điểm lẻ đã cất không được cộng, bật lại thì có lại. */
+  A.bestPt = (ps) => (!ps ? {} : (A.rsMig(ps), (ps.top ? ps.topPt : ps.pt) || {}));
+  A.ptOf = (r, p) => (r === true ? 1 : r === false && p && p[1] > 0 && A.rule('partial') !== false ? Math.min(1, p[0] / p[1]) : 0);
+  A.ptSum = (res, pt) => Object.keys(res || {}).reduce((t, k) => t + A.ptOf(res[k], (pt || {})[k]), 0);
+  A.resPts = (ps) => A.ptSum(A.bestRes(ps), A.bestPt(ps));
+  A.ptTxt = (x) => String(Math.floor(x * 10 + 1e-6) / 10).replace('.', ',');
   /* Dữ liệu từ bản trước 17/12/2026 (ps.top không có cờ rsV, khi đó tự giữ điểm cao nhất): đã làm xong lượt mới thì giữ lần tốt hơn và bỏ ps.top;
      đang làm lại dở thì coi là lượt làm lại theo cách mới (kết quả cũ vẫn ghi nhận, làm xong chọn). Chạy một lần, lưu cùng lần ghi kế tiếp. */
   A.rsMig = (ps) => {
