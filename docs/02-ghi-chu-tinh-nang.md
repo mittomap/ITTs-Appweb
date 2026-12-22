@@ -287,7 +287,7 @@ Anh chốt: coi như app đã ra mắt; vào app mà chưa đăng nhập là **k
 - **Giờ Việt Nam:** giờ trực, ngày trực, ngày trừ buổi và giờ hiển thị trong Hỏi Mentor (app và admin) tính theo UTC+7, không theo múi giờ máy (`A.mq.vday`, `at`, `hm`, `when`). Giờ ghi một kiểu "15:09" (hôm nay) hoặc "15:09 14/12".
 - **Chữ trong admin:** toàn bộ chữ trên trang Hỏi Mentor, hộp Hỏi Mentor câu này, hộp báo đến lượt, ô kiểm tra mic/camera, khối "Còn chỗ nào chưa hiểu?" cuối buổi học nằm ở `MENTOR_ROOM.text` (danh sách mã, nhãn, chữ mặc định ở `A.MQ_TEXT`, `settings.js`); code đọc qua `A.mq.tx(mã, {n, time, room...})`. Admin › Mentor › Khung giờ & phòng › **Chữ trên trang Hỏi Mentor** (mở rộng ra để sửa). Bản lưu cũ thiếu dòng mới tự lấy chữ mặc định (`content.js`).
 - **Sửa trực tiếp:** hộp Hỏi Mentor có nút "Sửa" khi bật Sửa trực tiếp tại giao diện (mở Mentor › Khung giờ & phòng); Sổ câu sai có "Sửa trang này" (cùng chỗ). Tiêu đề hộp theo chữ nút `qBtn`, chữ ngắn trên điện thoại là `text.qBtnS`.
-- **Gộp "Nhắn cho Tutor":** bấm bé ở góc dưới mở hộp Hỏi Mentor kèm "Đang xem: tên trang". Tin cũ `S.tutorMsgs` tự chuyển thành câu hỏi gửi Mentor (nguồn "chuyển từ tin nhắn cho Tutor cũ") rồi xóa. Lời bé, bước tour Trang chủ, Sổ tay "Hỏi Mentor qua bé" đổi theo; bản lưu cũ trong admin tự đổi chữ cũ sang chữ mới.
+- **Gộp "Nhắn cho Tutor"** (từ 22/12/2026 bấm bé mở trợ lý bé, hộp này mở từ nút Hỏi Mentor trong trợ lý): bấm bé ở góc dưới mở hộp Hỏi Mentor kèm "Đang xem: tên trang". Tin cũ `S.tutorMsgs` tự chuyển thành câu hỏi gửi Mentor (nguồn "chuyển từ tin nhắn cho Tutor cũ") rồi xóa. Lời bé, bước tour Trang chủ, Sổ tay "Hỏi Mentor qua bé" đổi theo; bản lưu cũ trong admin tự đổi chữ cũ sang chữ mới.
 - **Trang Hỏi Mentor khi chưa có gói:** không hiện ô "Còn 0 buổi"; thẻ nói rõ vì sao, cách có gói, còn mấy câu thử, có nút **Gửi câu hỏi thử** và **Chọn gói Mentor**.
 - **Khác:** ghi chú cuối buổi cũ chuyển sang Mentor giữ cả ghi chú ngắn, kỹ năng đoán theo tên phần; ngữ cảnh câu hỏi bỏ ngoặc kép lồng; dòng "Gửi lúc" nằm ngay dưới câu hỏi; nút Rút lại có icon; lời mời mua gói trong hộp hỏi dùng nền trung tính (không giống báo lỗi); gợi ý ô hỏi nhanh bỏ "đáp án B" (hiện cả ở flashcard). Admin: ngày trực là ô tích Thứ 2 … Chủ nhật; trên điện thoại các bảng Điều hành buổi thành thẻ. Chữ "hỏi giáo viên" trong gợi ý Tự đánh giá của các khóa và "gửi cho Tutor chấm" ở Thi thử đổi thành Mentor; gói Chấm Mock ghi "Mentor chấm và chữa 1-1".
 
@@ -1155,3 +1155,9 @@ Anh yêu cầu rà toàn bộ xem chỗ nào còn theo cách cũ. Phần học c
 - **Khóa con gọi là chặng** (anh chốt 22/12/2026): `A.courseName` (`data/courses.js`) trả "VSTEP chặng A2-B1", bài đi nhanh thêm "nhịp nhanh", TOEIC đầu vào 250 ("TOEIC chặng 250-450"). Mẫu chữ `UI_TEXT.stageName`, `stageFast`; đầu vào, đầu ra lấy ở `COURSE_INFO.from/to`. Không viết tên khóa riêng ở chỗ khác. Tên trong admin và đơn cũ giữ nguyên.
 - **Chữ trong admin:** mục Bảng giá, Early bird, Gợi ý & nâng lên Trọn bộ, tour quản trị và Sổ tay ghi rõ phần nào chỉ dùng khi tắt Bán theo tháng.
 - Kiểm tự động: `scripts/muc-tieu-test.js`.
+
+## Trợ lý bé (22/12/2026)
+
+- Bấm bé ở góc dưới mở khung chat: trả lời về khóa, học phí, cách học, hạn gói của chính học viên, cách dùng app. Khách cũng dùng được. Có câu gợi ý theo trang, nút dẫn đúng chỗ, "Chưa đúng ý?" và Nhắn tư vấn viên (Zalo kèm câu vừa hỏi).
+- Không dùng AI, API: câu trả lời lấy từ Thư viện kiến thức trợ lý và dữ liệu đang chạy. Không chắc thì đưa câu để chọn hoặc chuyển người.
+- Admin › Trải nghiệm học viên › Thư viện kiến thức trợ lý: thử hỏi, thêm, sửa, tắt câu, nhập Excel, xử lý câu bé chưa trả lời được. Luật, file, dữ liệu: `docs/luong/tro-ly-be.md`.

@@ -838,7 +838,7 @@
      at: chỗ chỉ vào (mã trong A.TOUR_AT, gắn bằng data-tour-at trên giao diện). Chỗ không có trên màn hình đang dùng thì bước đó tự bỏ qua.
      Trong lời: {be} = tên bé đang chọn, {pct} = mốc mở khóa. */
   /* Trang của tính năng mới: tour trang tự chạy một lần kể cả khi học viên đã bỏ qua tour chính (src/js/tour.js). Bước mới thêm vào trang đã xem thì tự chạy riêng bước mới. */
-  A.TOUR_NEW = ['progress:weak', 'mentor', 'home:home-mentor', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'lesson:homework', 'mistakes', 'mentor:mq-dev', 'courses:ctabs', 'courses:goalplan', 'courses:cindex', 'practice:mix']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
+  A.TOUR_NEW = ['progress:weak', 'mentor', 'home:home-mentor', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'lesson:homework', 'mistakes', 'mentor:mq-dev', 'courses:ctabs', 'courses:goalplan', 'courses:cindex', 'practice:mix', 'home:tutor']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
   A.TOUR = [
     { page: 'home', at: 'pick', title: 'Chọn một bé học cùng bạn', text: 'Mỗi bé một tính cách và màu riêng. Bấm vào bé để xem thử, đổi lúc nào cũng được.', mood: 'hi', on: true },
     { page: 'home', at: 'resume', title: 'Mình là {be}, bắt đầu nhé!', text: 'Mỗi ngày chỉ cần bấm Học tiếp là vào đúng buổi bạn đang học.', mood: 'ok', on: true },
@@ -846,7 +846,7 @@
     { page: 'home', at: 'odds', title: 'Nhà tiên tri {be}', text: 'Mình đoán tỷ lệ bạn đậu mục tiêu từ điểm làm đề, tiến độ khóa và độ đều đặn. Bấm “Dựa vào gì?” để xem chi tiết.', mood: 'think', on: true },
     { page: 'home', at: 'nav', title: 'Các khu của app', text: 'Khóa học, Luyện tập, Thi thử, Module, Đăng ký thi. Có gói Mentor thì bấm Hỏi Mentor ở ô Mentor để gọi video với Mentor. Lần đầu mở mỗi khu, mình sẽ chỉ thêm vài chỗ cần biết.', mood: 'ok', on: true },
     { page: 'home', at: 'stats', title: 'Chuỗi ngày và XP', text: 'Học mỗi ngày để giữ chuỗi, làm đúng để nhận XP. Bấm vào để xem chi tiết.', mood: 'combo', on: true },
-    { page: 'home', at: 'tutor', title: 'Cần hỏi thì bấm mình', text: 'Vướng chỗ nào, bấm vào mình ở góc này để hỏi Mentor. Câu hỏi kèm sẵn trang bạn đang xem, câu trả lời hiện ở trang Hỏi Mentor.', mood: 'hi', on: true },
+    { page: 'home', at: 'tutor', title: 'Cần hỏi thì bấm mình', text: 'Hỏi gì về khóa học, học phí hay cách dùng app, bấm vào mình ở góc này là có câu trả lời. Câu nào mình không chắc, mình chuyển bạn qua tư vấn viên.', mood: 'hi', on: true },
     { page: 'home', at: 'home-mentor', title: 'Hỏi Mentor', text: 'Dòng này báo Mentor đang trực hay khi nào trực lại. Bấm để xếp hàng gặp Mentor qua Zoom, hoặc nhắn câu hỏi khi gói của bạn có phần nhắn hỏi.', mood: 'combo', on: true },
     { page: 'home', at: 'help', title: 'Xem lại hướng dẫn', text: 'Trang nào cũng có nút này để xem lại hướng dẫn của trang đó. Muốn xem kỹ từng màn hình có ảnh thì mở Sổ tay hướng dẫn ở menu (trên điện thoại: trong Hồ sơ). Chúc bạn học vui!', mood: 'win', on: true },
 

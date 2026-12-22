@@ -47,7 +47,7 @@
           I('Menu các khu', 'Khóa học, Luyện tập, Thi thử, Module khác, Đăng ký thi, Tiến độ, Hồ sơ và Sổ tay hướng dẫn này.', 'nav'),
           I('Chuỗi ngày và XP', 'Ngọn lửa là số ngày học liền nhau, tia sét là tổng XP. Bấm vào để xem lịch chuỗi và XP từng ngày.', 'stats'),
           I('Nút xem lại hướng dẫn', 'Trang nào cũng có nút dấu hỏi này: bấm để bé dẫn lại các chỗ cần biết của trang đang xem.', 'help'),
-          I('Hỏi Mentor qua bé', 'Vướng chỗ nào thì bấm bé ở góc dưới để hỏi Mentor.', 'tutor')
+          I('Hỏi bé', 'Thắc mắc về khóa học, học phí, cách dùng app thì bấm bé ở góc dưới.', 'tutor')
         ], 'Bận quá thì ít nhất làm Luyện nhanh 5 phút để giữ chuỗi ngày học.', '#/'),
       P(H, 'Bắt đầu', 'chuoi-ngay', 'Chuỗi ngày học, XP và lượt giữ chuỗi',
         'Học mỗi ngày giữ được chuỗi, làm đúng nhận XP. Bấm ngọn lửa ở thanh trên cùng để xem lịch chuỗi.', [
@@ -291,11 +291,11 @@
           I('Lời nhắn của trung tâm', 'Việc trung tâm đã làm, việc bạn cần bổ sung.', '1|text:Trung tâm nhắn'),
           I('Chọn kỳ thi', 'Bước 1: VSTEP hoặc APTIS, kèm lệ phí và cách thi.', '2|text:Chọn kỳ thi bạn muốn')
         ], 'Lịch thi do từng đơn vị công bố. Hồ sơ thiếu giấy tờ, trung tâm sẽ báo Cần bổ sung.', '#/dang-ky-thi'),
-      P(H, 'Đăng ký thi và hỗ trợ', 'hoi-tutor', 'Hỏi Mentor qua bé và báo lỗi nội dung',
-        'Bấm bé ở góc dưới là mở hộp Hỏi Mentor, kèm sẵn trang bạn đang xem. Trong câu hỏi có nút Hỏi Mentor câu này và Phản ánh.', [
-          I('Hộp Hỏi Mentor', 'Ghi chỗ đang vướng. Hộp ghi sẵn trang bạn đang xem để Mentor biết bạn hỏi về đâu.', 'text:Đang xem'),
-          I('Gửi câu hỏi', 'Câu hỏi đi thẳng tới Mentor, câu trả lời hiện ở trang Hỏi Mentor. Chưa có gói Mentor thì gửi thử miễn phí.', 'text:Gửi câu hỏi'),
-          I('Bé ở góc dưới', 'Bấm bé để hỏi Mentor. Khi đang làm bài trên điện thoại, máy tính bảng, bé ẩn đi cho khỏi che đáp án: dùng nút Hỏi Mentor câu này.', 'tutor')
+      P(H, 'Đăng ký thi và hỗ trợ', 'hoi-tutor', 'Hỏi bé và báo lỗi nội dung',
+        'Bấm bé ở góc dưới để hỏi về khóa học, học phí, hạn gói hay cách dùng app. Bé trả lời tự động từ thông tin của trung tâm; câu nào không chắc, bé chuyển bạn qua tư vấn viên hoặc Mentor.', [
+          I('Câu gợi ý', 'Bấm một câu là có câu trả lời ngay. Gợi ý đổi theo trang bạn đang xem.', 'css:.as-chips'),
+          I('Ô gõ câu hỏi', 'Gõ không dấu, viết tắt cũng được. Dưới câu trả lời có nút đi thẳng tới trang cần xem.', 'css:.as-form'),
+          I('Nhắn tư vấn viên', 'Mở Zalo của trung tâm, câu bạn vừa hỏi được soạn sẵn.', 'css:.as-foot button')
         ], 'Gặp câu sai đề, sai đáp án thì bấm Phản ánh ngay trên câu đó: trung tâm biết chính xác câu nào để sửa.', '#/'),
       P(H, 'Đăng ký thi và hỗ trợ', 'hoi-mentor', 'Hỏi Mentor và gọi video với Mentor',
         'Có gói Mentor, bạn ghi câu hỏi, xếp hàng và gọi video với Mentor ngay trong app, trong giờ gặp Mentor mỗi ngày.', [

@@ -177,6 +177,8 @@
      open: link mở trang; tour: mã trang có hướng dẫn để nút Chỉ tôi làm chạy. Sửa được ở admin › Hướng dẫn nhân sự › Hướng dẫn sử dụng › thẻ Sửa sổ tay công việc. */
   const G = (group, title, when, steps, open, tour) => ({ group, title, when, steps, open: open || '', tour: tour || '', on: true });
   A.ADMIN_GUIDES = [
+    G('Trợ lý bé', 'Thêm câu trả lời cho trợ lý bé', 'Khi học viên hay hỏi một điều mà bé chưa biết, hoặc chính sách của trung tâm thay đổi.', [
+      'Mở Trải nghiệm học viên › Thư viện kiến thức trợ lý.', 'Gõ thử câu hỏi ở ô Thử hỏi bé, viết như học viên hay gõ, để xem bé đang trả lời thế nào.', 'Bé chưa biết thì bấm Thêm câu trả lời cho câu này. Trả lời sai ý thì bấm Sửa câu này.', 'Điền thêm nhiều cách hỏi, mỗi dòng một cách. Giá, số điện thoại, giờ Mentor thì bấm Chèn số tự động, đừng gõ tay.', 'Lưu, thử hỏi lại, rồi Xuất bản.', 'Mỗi tuần mở thẻ Chưa trả lời được để bổ sung các câu học viên đã hỏi.'], '#/thu-vien-tro-ly'),
     G('Soạn nội dung', 'Sửa hoặc thêm câu trong một buổi học', 'Khi phát hiện câu sai đáp án, lời giải thích chưa rõ, hoặc cần thêm hoạt động.', [
       'Mở Nội dung học › Khóa học, bấm khóa cần sửa, bấm Mở trình soạn buổi học.', 'Ở cây bên trái chọn buổi, rồi phần.', 'Bấm số câu trên dải để sửa, hoặc ô + để thêm câu từ mẫu.', 'Điền đề, phương án, bấm chữ cái để chọn đáp án đúng, viết lời giải thích.', 'Nhìn khung xem trước bên phải để chắc học viên thấy đúng.', 'Trình soạn tự lưu nháp. Khi xong cả đợt, sang Xuất bản & sao lưu.'], '#/soan/khoa-hoc', 'soan'),
     G('Soạn nội dung', 'Soạn bài video tương tác (TOEIC)', 'Khi có video YouTube mới cho một buổi TOEIC, hoặc cần đổi chỗ dừng, câu hỏi, đường rẽ.', [

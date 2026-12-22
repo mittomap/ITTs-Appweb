@@ -132,6 +132,8 @@ Nút nào bị tắt ở tài khoản thì Zoom tự bỏ khỏi thanh công c�
 
 ## Tự cập nhật mã Apps Script (không phải dán tay)
 
+Các file đi kèm `mentor.gs` (`afi.gs`, `bai.gs`, `order.gs`, `hoi.gs`) cũng được đưa lên cùng lúc.
+
 Từ 15/12/2026 repo app có GitHub Action `.github/workflows/apps-script.yml`. Mỗi khi main của app có mentor.gs mới (và mỗi sáng 8:15 để lấy file nhận form mới của repo web), Action lấy mã đang chạy trong dự án Apps Script của Sheet "ITTs - App data", thay **mentor.gs** bằng bản trong repo app, thay **file nhận form** bằng `scripts/google-apps-script.gs` của repo web (giữ nguyên `ADMIN_KEY`, `NOTIFY_EMAIL` đang điền trong Apps Script), rồi triển khai lại **đúng bản triển khai của link `/exec` app đang dùng** (lấy từ `MENTOR_ROOM.api` trong `src/js/data/settings.js`) nên link không đổi. Không có gì mới thì không triển khai. Script Properties (khóa Zoom, ROOM_…) không bị đụng tới.
 
 Cài một lần (anh làm, không gửi gì qua chat):

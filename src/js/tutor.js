@@ -1,4 +1,4 @@
-/* Bạn đồng hành nổi góc dưới bên phải: bấm bé để hỏi Mentor (hộp Hỏi Mentor kèm sẵn trang đang xem) */
+/* Bạn đồng hành nổi góc dưới bên phải: bấm bé là mở Trợ lý bé (assist.js). Tắt trợ lý trong admin thì bé quay về mở Hỏi Mentor như trước */
 (function (A) {
   if (window.ITTS_ADMIN) return; /* trang quản trị chỉ dùng dữ liệu, không chạy giao diện học viên */
   const { esc, store } = A;
@@ -9,15 +9,17 @@
   let bub = null, lastShow = 0, tq = null;
   const newLine = () => { bub = A.bubbleLine ? A.bubbleLine() : { text: A.lineText('tutor', 0) }; lastShow = Date.now(); };
   const bubbleHidden = () => sessionStorage.getItem(KEY) === '0' || !!(A.auth && A.auth.guest); /* khách: không bật lời bé tự động (che thẻ), vẫn có nút bé */
-  /* Bấm bé: mở hộp Hỏi Mentor (A.mentorAsk) kèm sẵn trang đang xem. Kênh "Nhắn cho Tutor" cũ chỉ lưu trên máy nên đã gộp vào Hỏi Mentor. */
+  const asOn = () => !!A.assistOpen && (A.ASSIST || {}).on !== false;
+  /* Bấm bé: mở Trợ lý bé; trợ lý tắt thì mở hộp Hỏi Mentor (A.mentorAsk) kèm sẵn trang đang xem. Kênh "Nhắn cho Tutor" cũ chỉ lưu trên máy nên đã gộp vào Hỏi Mentor. */
   const ask = () => {
+    if (asOn()) return A.assistOpen();
     if (!A.mentorAsk) return;
     const v = A.curView && A.curView(), page = (v && v.title) || document.title.replace(/\s*[·|–-].*$/, '');
     A.mentorAsk({ where: A.mq.tx('fabWhere', { page }), title: A.mq.tx('fabTitle') });
   };
   function draw() {
     el.innerHTML = `${bubbleHidden() ? '' : `<div class="tutor-bubble"><button class="tb-txt" data-t="open">${esc((bub || {}).text || A.lineText('tutor', 0))}</button><button class="tp-x" data-t="hide" aria-label="Ẩn lời nhắn">×</button></div>`}
-      <button class="tutor-cam" data-t="open" data-tour-at="tutor" aria-label="${esc(A.mq ? A.mq.tx('fabTitle') : 'Hỏi Mentor')}">${A.cam('hi', 64)}</button>`;
+      <button class="tutor-cam" data-t="open" data-tour-at="tutor" aria-label="${esc(asOn() ? A.assistFill(A.ASSIST.text.title) : A.mq ? A.mq.tx('fabTitle') : 'Hỏi Mentor')}">${A.cam('hi', 64)}</button>`;
   }
   el.addEventListener('click', (e) => {
     const b = e.target.closest('[data-t]'); if (!b) return;
@@ -38,7 +40,7 @@
   const task = (h) => ['lesson', 'exam', 'mockTest', 'mistakes'].includes(A.routeArea(h)) || /^#\/(luyen-tap|thi-thu)\/./.test(h);
   /* Đo chỗ bé đang chiếm ở đáy màn (0 khi bé ẩn, vd. trang thanh toán) để trang chừa đúng chừng đó, không thừa không thiếu */
   const pad = () => { const c = el.querySelector('.tutor-cam'), r = c && c.getClientRects().length ? Math.max(0, innerHeight - c.getBoundingClientRect().top) : 0; document.documentElement.style.setProperty('--fab-h', Math.round(r) + 'px'); };
-  const sync = () => { el.classList.toggle('g-off', !!(A.auth && A.auth.guest)); /* khách không có Hỏi Mentor (docs/10 mục 34): ẩn nút bé, Trang chủ khách đã có Bé Cam ở đầu trang */ el.classList.toggle('in-lesson', task(A.legacyHash(location.hash) || location.hash || '#/')); requestAnimationFrame(() => requestAnimationFrame(pad)); };
+  const sync = () => { el.classList.toggle('g-off', !asOn() && !!(A.auth && A.auth.guest)); /* khách hỏi được trợ lý; chỉ khi trợ lý tắt mới ẩn bé (khách không có Hỏi Mentor, docs/10 mục 34) */ el.classList.toggle('in-lesson', task(A.legacyHash(location.hash) || location.hash || '#/')); requestAnimationFrame(() => requestAnimationFrame(pad)); };
   window.addEventListener('hashchange', sync); window.addEventListener('resize', () => requestAnimationFrame(pad));
   /* Hiện bong bóng vài giây rồi thu lại để không che nội dung; rê chuột vào bé để xem lại.
      Đổi câu khi có sự kiện, hoặc khi đã hơn 90 giây kể từ câu trước. */
