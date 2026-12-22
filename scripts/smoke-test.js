@@ -359,7 +359,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     const ADM_PAGE = await p.evaluate(() => Object.fromEntries(Object.entries(window.App.ADMIN_TOUR_PAGES).filter(([k]) => k !== 'examreg').map(([k, P]) => [k, P.go()])));
     for (const [pg, route] of Object.entries(ADM_PAGE)) {
       await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html' + route); await p.waitForTimeout(500);
-      const miss = await p.evaluate(([pg, later]) => (window.App.ADMIN_TOUR || []).filter((s) => s.on !== false && s.page === pg && s.at !== 'center' && !later.includes(s.at) && !((window.App.ADMIN_TOUR_AT || {})[s.at] || {}).duty)
+      const miss = await p.evaluate(([pg, later]) => (window.App.ADMIN_TOUR || []).filter((s) => s.on !== false && s.page === pg && s.at !== 'center' && !later.includes(s.at) && !((window.App.ADMIN_TOUR_AT || {})[s.at] || {}).duty && !((window.App.ADMIN_TOUR_AT || {})[s.at] || {}).srv /* cần dữ liệu trên máy chủ: afi-test.js kiểm */)
         .map((s) => s.sel || s.at).filter((at) => { if (window.App.admReveal) window.App.admReveal(at); /* mục menu trong nhóm đang đóng: hướng dẫn tự mở nhóm */
           return ![...document.querySelectorAll(/^[\w-]+$/.test(at) ? `[data-tour-at="${at}"]` : at)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0); }), [pg, LATER]);
       check(!miss.length, `hướng dẫn admin ${pg}: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);

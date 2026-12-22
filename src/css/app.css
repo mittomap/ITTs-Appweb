@@ -1447,6 +1447,7 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .exp-note{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.45}
 .exp-note span{font-size:20px}
 .exp-note p{margin:0;flex:1}
+.gl-q .afi-no{margin-top:10px}
 .exp-note.warn{background:#FFF7E6;border:1px solid #FDE2A8}
 .exp-note.bad{background:#FFF1EC;border:1px solid #FAD3C4}
 /* Dải Early bird (A.earlyBanner): thông báo .exp-note + đồng hồ .up-cd + nút */
@@ -3614,7 +3615,9 @@ body:has(.g-top) .afi-vt::before,body:has(.g-top) .afi-vt::after{background:var(
 /* Màn thấp (điện thoại ngang, bàn phím mở): bỏ logo, thu đệm để nút chính vẫn trong tầm mắt */
 @media (max-height:560px){.one-logo{display:none}.one-card{padding:18px 20px;gap:8px}.one-card h1{font-size:20px}.shell:has(.one-card) .content{padding-top:12px;padding-bottom:12px}}
 /* Màn chỉ có một nút chính thì nút tô đậm sẵn, không để nhạt như đang khóa */
-.one-card .btn.b-r,.afi-vb .btn.b-r,.afi-pg .btn.afi-go,.lg-dlg .lg-go{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}
+.one-card .btn.b-r,.afi-vb .btn.b-r,.afi-pg .btn.afi-go,.afi-res .btn.b-r,.afi-box .btn.b-r,.vc-many .btn.b-r,.lg-dlg .lg-go{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}
+/* Đang có mã mới chờ gửi thì nút Gửi là chính, nút Lấy mã nhạt lại */
+.afi-pg:has(.afi-res) .btn.afi-go{background:var(--acT);color:var(--acI);box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 22%,transparent)}
 @media (max-width:640px){.one-card{padding:28px 20px}}
 .vc-many{display:flex;flex-direction:column;gap:8px}
 /* ---------- Video tương tác (TOEIC, src/js/views/tvideo.js), tiền tố tv- ----------
