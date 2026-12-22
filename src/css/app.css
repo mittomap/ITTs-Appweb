@@ -4325,3 +4325,7 @@ a.ws-chip{text-decoration:none}
 body:has(.gx-open) .tutor-fab{display:none} /* màn mở đầu: bé đã là nhân vật chính, không thêm bé nổi */
 @media (max-width:759px){.gx-ofast{display:none}.gx-ofoot .gx-ocont{width:100%;justify-content:center}}
 .gx-exit{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px -8px;color:var(--ink2);font-weight:600}.gx-top .gx-exit{margin-bottom:4px}
+
+/* Màn kết quả tư vấn: cột trái gồm lộ trình + 2 lối tiếp theo để hai cột cao gần bằng nhau (anh 22/12/2026) */
+.gx-resl{display:flex;flex-direction:column;gap:12px;min-width:0}.gx-resl .gx-after{grid-template-columns:1fr 1fr}
+.gx-buyc .gx-moh{align-items:center}.gx-buyc .gx-moh .gx-eb{margin:0}
