@@ -22,6 +22,7 @@ dev.html              App học viên nạp từng file nguồn; thứ tự <scr
 admin.html            Trang quản trị (nạp bản đóng gói app + src/admin/*)
 content-data.js       Nội dung đã xuất bản từ admin (window.ITTS_CONTENT). {} = dùng nội dung gốc trong code
 version.json          Số phiên bản hiện tại, app đọc để nhắc tải lại
+sw.js                 Giữ bản app gần nhất trong máy để mất mạng vẫn mở được (viết tay, không sinh ra). Trang luôn hỏi mạng trước; file có số phiên bản mới lấy từ máy. Không đụng admin, mentor, version.json, âm thanh, video. Tắt: admin, ô "Mở được khi mất mạng" (`RULES.offline`), máy đã cài tự gỡ. Đăng ký ở `src/js/update.js`, chỉ chạy trên https
 dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ các bản trong 1 giờ gần nhất, ít nhất 12 bản); app-<V>.js đủ nội dung, dùng cho admin
 dist/hv-<V>.js        Gói mở đầu của app học viên; hoc, sau, de, bai-<khóa>: gói tải sau; admin: mã quản trị cho Cổng Mentor (mục 3)
 assets/               Logo, favicon
@@ -98,6 +99,7 @@ node scripts/order-test.js         # khi sửa chuyển khoản QR: luật máy 
 node scripts/exam-off-test.js      # khi sửa danh sách kỳ thi, khóa: công tắc ẩn kỳ thi (EXAMS.on), ~40 giây
 node scripts/tvideo-test.js        # khi sửa video tương tác TOEIC (tvideo.js, src/admin/toeic.js): YouTube giả, ~30 giây; smoke-test tự gọi
 node scripts/soan-noi-test.js      # khi sửa chỗ soạn bài trước khi nói, link câu mẫu (src/js/soan-noi.js), ~25 giây; smoke-test tự gọi
+node scripts/hoc-test.js           # khi sửa màn học, menu Thêm, Nối cặp, Luyện nhanh, sw.js: đi như học viên trên điện thoại và máy tính; smoke-test tự gọi
 node scripts/meo-test.js           # khi sửa màn học (lesson.js), mẹo, Mini-test, đếm câu, nút Quay lại (dialog.js): ~40 giây; smoke-test tự gọi
 node scripts/cham-diem-test.js     # khi đụng cách chấm (qt.js points, lesson.js finish), sổ câu sai, loại phần qt trong Thi thử, đề APTIS B1 số 2: ~60 giây; smoke-test tự gọi
 node scripts/qt-them-test.js       # khi sửa 8 dạng câu thêm (src/js/qt-them.js, src/admin/qt-them.js): học viên + trình soạn, ~40 giây; smoke-test tự gọi

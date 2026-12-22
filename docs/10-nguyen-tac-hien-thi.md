@@ -568,3 +568,5 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Một việc một mã: mã đơn trong nội dung chuyển khoản, trên thẻ đơn chờ, màn xong và tin nhắn Zalo là cùng một mã.
 - Chưa có cam kết thì chưa thành trạng thái: mở mã QR chưa phải "đơn chờ"; chỉ khi bấm "Tôi đã chuyển khoản" mới hiện thẻ đơn chờ, và thẻ nói rõ ai xác nhận, khoảng bao lâu, nhắn ai kèm mã gì.
 - Cùng một thành phần thì cùng một kiểu ở mọi nơi: vạch dưới thanh trượt số tháng lấy chung `A.moMarks` (mốc ở admin, `GOAL.mMarks`).
+- Mục trong hộp thoại, ngăn kéo mà là đường dẫn thì bấm phải tới trang đó: hộp thoại không được chặn cú bấm của thẻ `a`. Đã có lần cả menu Thêm trên điện thoại bấm không đi đâu.
+- Chọn rồi mới Kiểm tra, ở mọi màn có câu hỏi. Đếm bằng đúng thứ người học thấy trên màn (câu, ô, cặp), không đổi ra phần trăm.

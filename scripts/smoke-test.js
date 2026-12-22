@@ -294,7 +294,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(await p.locator('.dr-hero .mascot, .dr-hero svg').count() > 0, 'drill: buddy in hero');
     check(await p.locator('.dr-dots li').count() === 5, 'drill: 5 progress dots');
     for (let i = 0; i < 5; i++) {
-      await p.click('.dr [data-pk="0"]'); await p.waitForTimeout(100);
+      await p.click('.dr [data-pk="0"]'); await p.click('.dr [data-act="check"]'); await p.waitForTimeout(100);
       check(await p.locator('.dr-dots li.ok, .dr-dots li.no').count() === i + 1, `drill: dot ${i + 1} marked`);
       await p.click('[data-act="next"]'); await p.waitForTimeout(100);
     }
@@ -656,6 +656,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   { console.log('\nLỗi từng sửa trong đợt audit 22/12…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'audit-test.js')], { stdio: 'inherit' }); check(r.status === 0, 'lỗi audit 22/12 không quay lại: chấm điểm, nhập file, tài khoản chung máy, lộ trình hết hạn, chuỗi ngày (audit-test.js)'); }
   { console.log('\nBố cục theo mắt người lướt (docs/14 mục 4)…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'bo-cuc-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'chỗ chọn trước kết quả, không ở góc, không trắng trang (bo-cuc-test.js)'); }
   { console.log('\nMàn học: mẹo, đếm theo câu, nút Quay lại…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'meo-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { ORIGIN: BASE.replace(/[\w-]+\.html.*$/, '') }) }); check(r.status === 0, 'màn học: mẹo đúng kỹ năng, không lộ đáp án, đếm theo câu, Quay lại chỉ đóng hộp thoại (scripts/meo-test.js)'); }
+  { console.log('\nMàn học: mẹo, đếm theo câu, nút Quay lại…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'hoc-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { ORIGIN: BASE.replace(/[\w-]+\.html.*$/, '') }) }); check(r.status === 0, 'màn học: mẹo đúng kỹ năng, không lộ đáp án, đếm theo câu, Quay lại chỉ đóng hộp thoại (scripts/hoc-test.js)'); }
   { console.log('\nChuyện ngoài đời (đóng vai, docs/14)…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'van-hanh-test.js')], { stdio: 'inherit' }); check(r.status === 0, 'vận hành thật: chặng bắt đầu, giờ học, suất tài trợ, bán thật (van-hanh-test.js)'); }
   { console.log('\nTài khoản theo số điện thoại (đổi máy)…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'tk-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { ORIGIN: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'đổi máy: đăng ký, đăng nhập, đồng bộ, đặt lại mật khẩu (tk-test.js)'); }
   { console.log('\nKhung cao hơn màn hình vẫn đọc hết…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'cuon-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'khối đứng yên, khung cuộn: đọc tới dòng cuối, có dấu báo, không che câu (cuon-test)'); }

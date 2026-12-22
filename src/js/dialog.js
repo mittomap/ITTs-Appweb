@@ -35,7 +35,7 @@
       if (e.key === 'Escape') { e.stopPropagation(); end(false); }
       if (e.key === 'Tab') { const f = el.querySelectorAll('button,a[href],input,select'); const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
     };
-    el.addEventListener('click', (e) => { if (e.target === el) return end(false); const b = e.target.closest('[data-dlg]'); if (b) { e.stopPropagation(); const v = b.dataset.dlg; end(v === '1' ? true : v === '0' ? false : v); } });
+    el.addEventListener('click', (e) => { if (e.target === el) return end(false); const b = e.target.closest('[data-dlg]'); if (b) { if (!b.matches('a[href]')) e.stopPropagation(); /* mục là link: để bộ điều hướng ở duong-dan.js nhận cú bấm; chặn ở đây thì trình duyệt tự mở <gốc>#/... và lùi lịch sử hủy mất (menu Thêm bấm mà không đi, vòng chấm 2) */ const v = b.dataset.dlg; end(v === '1' ? true : v === '0' ? false : v); } });
     document.addEventListener('keydown', key, true);
     setTimeout(() => window.addEventListener('hashchange', hc), 0);
     if (last) { last.remove(); if (last._nha) last._nha(); }

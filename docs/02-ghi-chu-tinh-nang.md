@@ -1277,7 +1277,15 @@ Quy tắc: docs/10 mục 50. Cách soi: docs/14 mục 4. Bài kiểm: `bo-cuc-te
 
 ## Màn học (22/12/2026)
 
-File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm: `meo-test.js`, `cham-diem-test.js`.
+File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm: `meo-test.js`, `hoc-test.js`, `cham-diem-test.js`.
+
+- **Vòng chấm 2 (23/12/2026):**
+  - Mở phần đang học dở thì vào đúng hoạt động đang dở (`toResume`). Bấm phần chưa mở: có nút mở thẳng phần cần làm trước, địa chỉ đổi theo, không còn hộp hỏi "Mở phần 2 luôn nhé?".
+  - Chọn xong mới bấm **Kiểm tra**, ở cả buổi học, Luyện nhanh và Luyện tập không bấm giờ. Trên điện thoại, thanh Bỏ qua / Kiểm tra ghim ở đáy.
+  - **Nối cặp:** nối hết các cặp, soát lại, đổi được, rồi mới chấm. Kết quả ghi từng cặp, cặp sai hiện cặp đúng.
+  - Đếm theo đúng thứ học viên thấy: câu, ô, ý hoặc cặp (`dv` ở `lesson.js`); Sổ câu sai ghi cùng đơn vị. Bỏ câu "tính chung là 82%".
+  - Bài có đoạn văn ở Luyện nhanh tự cuộn tới đoạn đang hỏi. Bảng nhiều cột trên điện thoại xếp thành thẻ dọc (`rich.js`, lớp `the`). Thẻ từ và trang chỉ đọc: một nút để qua trang.
+  - **Mất mạng:** tải lại trang vẫn mở được app đã từng mở (`sw.js`, docs/03).
 
 - **Đếm theo câu** (`A.partTally`): màn hết phần ghi "Bạn đúng 4/10 câu". "Làm lại 6 câu sai" chỉ hỏi lại đúng những câu còn sai, câu đã đúng giữ nguyên. Bài nói, bài viết tự chấm không tính vào số câu đúng. Danh sách buổi, trang khóa, Tiến độ dùng chung `A.sessionStats`. Dữ liệu mới trong `S.lessons[..].parts[..]`: `qn` (đúng, tổng), `qw` (câu sai), `sf` (tự chấm); bài cũ không có thì suy từ `res`, `pt`.
 - **Hết phần:** một nút chính (làm nốt, làm lại câu sai hoặc sang phần sau). Danh hiệu chỉ hiện khi đạt mốc và nhận lần đầu (`S.lsRank`). **Hết buổi:** nút chính Sang Buổi kế tiếp, nút phụ Về Trang chủ.

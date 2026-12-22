@@ -19,7 +19,7 @@
       else if (q.kind === 'mc' || q.kind === 'theory' || q.kind === 'dialogue') u = q.opts[G.picked];
       else if (q.kind === 'order') u = G.sel.map((i) => q.bank[i]).join(' ');
       else if (q.kind === 'type') u = G.typed;
-      else if (q.kind === 'match') u = 'Nối sai ' + G.miss + ' lần';
+      else if (q.kind === 'match') u = 'Nối đúng ' + (pt ? pt[0] : 0) + '/' + q.pairs.length + ' cặp';
       const x = q.kind === 'passage' && G.x && G.x.sub ? { x: JSON.parse(JSON.stringify(G.x.sub)) } : {}; /* bài nhiều câu: giữ lựa chọn từng câu để sổ hiện đúng câu nào sai */
       const w = q.kind === 'passage' && G.x && G.x.sub ? (q.qs || []).filter((c, i) => !A.qt.grade(c, G.x.sub[i])).length : 1; /* số câu sai trong bài, để mọi chỗ đếm theo câu */
       W[k] = { u, ...x, st: 'open', t: Date.now(), n: ((e && e.n) || 0) + 1, ...(w > 1 ? { w } : {}), ...(right ? { some: 1 } : {}), ...(pt ? { pt } : {}) };

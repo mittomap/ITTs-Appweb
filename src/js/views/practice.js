@@ -54,8 +54,8 @@
         ${A.testEmpty(ex, 'luyện tập')}`;
         /* Mở đầu: có ngân hàng câu theo dạng (VSTEP) thì mời Luyện nhanh; kỳ thi khác thì mời đúng một đề nên làm trước (đang làm dở, không thì đề đầu chưa làm của mục tiêu) */
         const all = GRP.reduce((a, g) => a.concat(g.list), []).filter((t) => A.guestCan('p', t.id)), rec = all.find((t) => !going(t)) || all.find((t) => !A.testDone('p', t.id)) || all[0];
-        const note = onlyMix ? esc(A.uiTx('mixLead' + (A.MOCKS.some((x) => A.examOf(x) === ex) ? '' : 'NoMock'))) : filter === 'mixed' ? esc(A.uiTx('mixLead')) : 'Bạn xem đáp án ngay sau mỗi câu. Muốn tính giờ thì tích <b>Bấm giờ</b> trên thẻ đề.';
-        const recHero = () => (rec ? `${A.mhwCard ? A.mhwCard() : ''}${A.hz({ mood: 'hi', k: `<span>${esc(A.uiTx(going(rec) ? 'hzTestK' : 'hzTestGo'))}</span>`, t: esc(rec.title), s: esc([A.skMeta(rec.skill).name, A.uiTx(rec.skill === 'mixed' ? 'tcAbout' : 'tcMins', { phut: rec.mins })].join(' · ')), cta: `<button class="btn b-r" data-start="${rec.id}">${esc(A.uiTx(going(rec) ? 'hzStart' : 'hzGoOn'))} ${icon.next(18)}</button>` })}` : A.mhwCard ? A.mhwCard() : '');
+        const note = onlyMix ? esc(A.uiTx('mixLead' + (A.MOCKS.some((x) => A.examOf(x) === ex) ? '' : 'NoMock'))) : filter === 'mixed' ? esc(A.uiTx('mixLead')) : esc(A.uiTx('prNote')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+        const recHero = () => (rec ? `${A.mhwCard ? A.mhwCard() : ''}${A.hz({ mood: 'hi', k: `<span>${esc(A.uiTx(going(rec) ? 'hzTestK' : 'hzTestGo'))}</span>`, t: esc(rec.title), s: esc([A.skMeta(rec.skill).name, A.uiTx(rec.skill === 'mixed' ? 'tcAbout' : 'tcMins', { phut: rec.mins })].join(' · ')), cta: `<button class="btn b-r" data-start="${rec.id}">${esc(A.uiTx(going(rec) ? 'hzStart' : 'mixGo'))} ${icon.next(18)}</button>` })}` : A.mhwCard ? A.mhwCard() : '');
         /* Chọn kỳ thi đứng trên cùng: mọi thứ bên dưới đổi theo, và thanh chọn không nhảy khi bấm */
         return `${exams.length > 1 ? `<div class="pr-ex"><div class="filters" role="group" aria-label="Chọn kỳ thi" data-nosnap>${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e} <small>${A.PRACTICE.filter((t) => A.examOf(t) === e).length}</small></button>`).join('')}</div></div>` : ''}
         ${topOn ? A.practiceTop(ex) : recHero()}
@@ -125,7 +125,7 @@
     const ok = (q, i) => A.qRight(q, picks[i]);
     const pts = () => A.setPts(T.qs, picks); /* điểm theo ý đúng (chấm từng phần) */
     const nAns = () => T.qs.filter(ans).length;
-    const shown = (q, i) => (isT(q) ? !!chk[i] : picks[i] != null);
+    const shown = (q, i) => !!chk[i]; /* chọn xong bấm Kiểm tra mới chấm, cùng một cách với buổi học */
     const resOf = (q, i) => (done ? (!ans(q, i) && !A.qPts(q, picks[i]).r ? 'skip' : grOf(q, i)) : pm && shown(q, i) && ans(q, i) ? grOf(q, i) : null);
     const grOf = (q, i) => (ok(q, i) ? 'good' : A.qPts(q, picks[i]).r > 0 ? 'some' : 'bad');
     /* Các câu chung một đoạn nghe (TOEIC Part 3, 4...): ô nghe ghi rõ dùng chung, lời thoại chỉ hiện khi đã làm hết nhóm để không lộ đáp án câu sau */
@@ -142,7 +142,7 @@
       }
       return `<article class="card eq${A.rl.cur(K, i)}" ${A.rl.q(K, i, hl)}><div class="eq-h"><h4>${i + 1}. ${esc(q.p)}</h4><div class="rl-acts">${A.rl.chip(hl, (T.passage || {}).text)}${done ? '' : A.rl.flagBtn(fl[i], `data-flag="${i}"`)}${A.askCtx({ where: `Luyện tập · ${T.title} · Câu ${i + 1}`, part: T.skill === 'listening' ? 'listen' : T.skill, q: q.p || '', mine: A.optTxt(q.opts, picks[i]), right: c ? A.optTxt(q.opts, q.a) : '' }, 'sm')}${A.reportBtn({ where: `${T.title} · Câu ${i + 1}`, key: 'PRACTICE', path: PATH.concat('qs', i) }, 'sm')}</div></div>${q.audio ? `<div class="audio"><button class="play${playing === i ? ' on' : ''}" data-play="${i}" aria-label="Nghe đoạn ${i + 1}">${playing === i ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}<div class="meta"><b>${esc(auName(q, i))}</b>Bấm để nghe${c || pm ? '' : ', đi thi chỉ được nghe một lần'}.</div></div>${c && heard(q) && A.qt.scriptOf(q) ? `<div class="transcript"><small>Lời thoại</small>${A.markIn(A.qt.scriptOf(q), ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : ''}` : ''}
         ${q.pic && A.art[q.pic] ? `<div class="pic"><div>${A.art[q.pic]()}</div></div>` : ''}<div class="opts">${q.opts.map((o, k) => { let cl = ''; if (c && k === q.a) cl = 'good'; else if (c && picks[i] === k) cl = 'bad'; else if (!c && picks[i] === k) cl = 'sel'; return `<button class="opt ${cl}" data-q="${i}:${k}" ${c ? 'disabled' : ''}><span class="key">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>
-        ${c ? A.qExplain(T, q, picks[i], T.passage && ev ? `<button class="btn btn-sm b-o ev-btn" data-ev="${i}">${icon.book ? icon.book(15) : ''} Xem trong bài</button>` : '') : ''}</article>`;
+        ${c ? A.qExplain(T, q, picks[i], T.passage && ev ? `<button class="btn btn-sm b-o ev-btn" data-ev="${i}">${icon.book ? icon.book(15) : ''} Xem trong bài</button>` : '') : pm ? `<button class="btn btn-sm ${ans(q, i) ? 'b-g' : 'b-x'}" data-pchk="${i}" ${ans(q, i) ? '' : 'disabled'}>Kiểm tra</button>` : ''}</article>`;
     }
     /* Thanh số câu: đã làm / chưa làm / đánh dấu; sau khi nộp: đúng / sai / bỏ trống */
     function qnav() {
@@ -212,7 +212,7 @@
     }
     function submit(auto) {
       stop(); done = true; if (host) saveDraft(); else DS.removeItem(DK);
-      if (T.qs) { const { r: right, n: total, f } = pts(), s10 = Math.round(right / (total || 1) * 20) / 2; T.qs.forEach((q, i) => { if (!pm || (isT(q) && !chk[i] && ans(q, i))) A.recordQ(T, i, ok(q, i), picks[i]); }); /* không bấm giờ: câu trắc nghiệm đã ghi lúc chọn; câu điền gõ rồi mà quên bấm Kiểm tra thì ghi lúc nộp */ if (!host) A.weakNudge(); if (host) host.done(); else store.addTest({ id: T.id, title: T.title + (pm ? '' : ' (có bấm giờ)'), skill: T.skill, score10: s10, flags: A.clk.sum([clk]) }); store.addXP(Math.floor(f * A.xpRule('practiceQ') + 1e-6)); }
+      if (T.qs) { const { r: right, n: total, f } = pts(), s10 = Math.round(right / (total || 1) * 20) / 2; T.qs.forEach((q, i) => { if (!pm || (!chk[i] && ans(q, i))) A.recordQ(T, i, ok(q, i), picks[i]); }); /* không bấm giờ: câu đã ghi lúc bấm Kiểm tra; quên bấm thì ghi lúc nộp */ if (!host) A.weakNudge(); if (host) host.done(); else store.addTest({ id: T.id, title: T.title + (pm ? '' : ' (có bấm giờ)'), skill: T.skill, score10: s10, flags: A.clk.sum([clk]) }); store.addXP(Math.floor(f * A.xpRule('practiceQ') + 1e-6)); }
       else { if (host) host.done(); else store.addTest({ id: T.id, title: T.title, skill: T.skill, words: A.words(text), flags: A.clk.sum([clk]) }); store.addXP(A.xpRule('practiceSubmit')); }
       if (!host && T.skill !== 'speaking') { saveLast(T, { pm: pm ? 1 : 0, left, clk, picks, text, checks, tmr }); store.save(); }
       if (auto) A.toast('Hết giờ, bài đã được nộp.');
@@ -252,8 +252,8 @@
         if (d.only) { only = d.only; draw(); return; }
         /* Question template khác Trắc nghiệm */
         if (d.qa != null && d.qi != null) { const box = b.closest('[data-pq]'); if (box && !done) { const i = +box.dataset.pq, q = T.qs[i]; if (pm && chk[i]) return; picks[i] = picks[i] || A.qt.fresh(q); const dd = Object.assign({}, d); A.qt.click(q, picks[i], d, draw); saveDraft(); draw(); A.qt.refocus(root.querySelector(`[data-pq="${i}"]`), dd); } return; }
-        if (d.pchk != null && !done) { const i = +d.pchk; chk[i] = 1; A.recordQ(T, i, ok(T.qs[i], i), picks[i]); saveDraft(); draw(); return; }
-        if (d.q && !done) { const [i, k] = d.q.split(':').map(Number); if (pm && picks[i] != null) return; if (!pm) A.tm.pick(tmr, i, k, picks[i], T.mins * 60 - left); picks[i] = k; saveDraft(); if (pm) { A.recordQ(T, i, k === T.qs[i].a, k); evOn = i; A.tts.stop(); playing = null; draw(); const mk = root.querySelector(`mark[data-evn="${i}"]`); if (mk && innerWidth > 900) mk.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; } }
+        if (d.pchk != null && !done) { const i = +d.pchk; chk[i] = 1; A.recordQ(T, i, ok(T.qs[i], i), picks[i]); if (!isT(T.qs[i])) { evOn = i; A.tts.stop(); playing = null; } saveDraft(); draw(); const mk = root.querySelector(`mark[data-evn="${i}"]`); if (mk && innerWidth > 900) mk.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+        if (d.q && !done) { const [i, k] = d.q.split(':').map(Number); if (pm && chk[i]) return; if (!pm) A.tm.pick(tmr, i, k, picks[i], T.mins * 60 - left); picks[i] = k; saveDraft(); }
         else if (d.ev != null) { evOn = +d.ev; draw(); const mk = root.querySelector(`mark[data-evn="${evOn}"]`); if (mk) mk.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
         else if (d.play != null) { const i = +d.play; if (playing === i) { A.tts.stop(); playing = null; } else if (A.tts.play(T.qs[i].audio, () => { playing = null; draw(); })) playing = i; else A.toast('Trình duyệt này chưa hỗ trợ đọc to.'); }
         else if (d.ck != null) { checks[+d.ck] = !checks[+d.ck]; saveDraft(); }
