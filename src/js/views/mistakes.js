@@ -10,17 +10,17 @@
 
   /* Đáp án học viên đã chọn, dạng chữ để hiện lại trong sổ */
   A.mistakes = {
-    record(sid, pi, gi, q, right, G) {
+    record(sid, pi, gi, q, right, G, some) { /* some: đạt mốc nhưng còn câu con sai */
       if (!q || SOFT.includes(q.kind)) return;
       const W = book(sid), k = pi + ':' + gi, e = W[k];
-      if (right) { if (e && e.st === 'open') { e.st = 'fixed'; e.t = Date.now(); } return; }
+      if (right && !some) { if (e && e.st === 'open') { e.st = 'fixed'; e.t = Date.now(); } return; }
       let u = '';
       if (A.qt && A.qt.owns(q.kind)) u = A.qt.userText(q, G.x);
       else if (q.kind === 'mc' || q.kind === 'theory' || q.kind === 'dialogue') u = q.opts[G.picked];
       else if (q.kind === 'order') u = G.sel.map((i) => q.bank[i]).join(' ');
       else if (q.kind === 'type') u = G.typed;
       else if (q.kind === 'match') u = 'Nối sai ' + G.miss + ' lần';
-      W[k] = { u, st: 'open', t: Date.now(), n: ((e && e.n) || 0) + 1 };
+      W[k] = { u, st: 'open', t: Date.now(), n: ((e && e.n) || 0) + 1, ...(right ? { some: 1 } : {}) };
     }
   };
 
@@ -31,7 +31,7 @@
       if (SOFT.includes(q.kind)) return;
       const k = pi + ':' + gi, e = W[k], r = ((P[pi] || {}).res || {})[gi];
       let st = e ? e.st : r === false ? 'open' : null;
-      if (st === 'open' && r === true) st = 'fixed';
+      if (st === 'open' && r === true && !(e && e.some)) st = 'fixed';
       if (st) out.push({ S, pi, gi, q, p, k, st, u: e ? e.u : null, n: e ? e.n : 1 });
     }));
     return out;

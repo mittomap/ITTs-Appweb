@@ -233,7 +233,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
         const A = window.App, H = new Set((A.HINTS || []).filter((h) => h && h.on !== false && h.text).map((h) => h.id)), kinds = new Set(), parts = {};
         if (A.qt && A.qt.LIST) A.qt.LIST.forEach((x) => kinds.add(x.k));
         ['mc', 'type', 'order', 'match', 'cards', 'theory', 'dialogue', 'speak', 'write'].forEach((k) => kinds.add(k));
-        [].concat(A.VSTEP_SESSIONS || [], ...Object.values(A.COURSE_SESSIONS || {})).forEach((s) => (s.parts || []).forEach((pt) => { parts[pt.key] = (parts[pt.key] || 0) + 1; (pt.pages || []).forEach((g) => g.kind && kinds.add(g.kind)); }));
+        [].concat(A.VSTEP_SESSIONS || [], ...Object.values(A.COURSE_SESSIONS || {})).forEach((s) => (s.parts || []).forEach((pt) => { const pk = String(pt.key).replace(/\d+$/, ''); parts[pk] = (parts[pk] || 0) + 1; (pt.pages || []).forEach((g) => g.kind && kinds.add(g.kind)); }));
         const de = new Set(); (A.MOCKS || []).forEach((T) => (A.examHowIds ? A.examHowIds(T) : []).forEach((id) => de.add(id)));
         return [...kinds].map((k) => 'kind:' + k).concat(Object.keys(parts).filter((k) => parts[k] >= 20).map((k) => 'part:' + k), [...de]).filter((id) => !H.has(id));
       });

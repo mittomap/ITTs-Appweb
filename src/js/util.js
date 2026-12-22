@@ -260,7 +260,17 @@ window.App = window.App || {};
      Tốc độ đọc học viên chọn (0.5x đến 1.25x) được nhớ trong máy và áp dụng cho mọi chỗ có audio;
      riêng Thi thử truyền rate = A.tts.EXAM để luôn đọc tốc độ chuẩn 1x như thi thật. */
   const BASE = 0.92, SPD_KEY = 'itts-tts-speed';
+  /* File nghe thật: thanh chạy ở đáy ô nghe đang phát (kéo để tua) và giờ đang nghe. Trang vẽ lại thì lần cập nhật kế tiếp gắn lại. */
+  const auT = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  function auBar(el) {
+    const b = document.querySelector('.audio .play.on'), box = b && b.closest('.audio'); if (!box || !(el.duration > 0)) return;
+    let r = box.querySelector('.au-seek');
+    if (!r) { r = document.createElement('input'); r.type = 'range'; r.className = 'au-seek'; r.min = 0; r.max = 1000; r.setAttribute('aria-label', 'Tua đoạn nghe'); r.addEventListener('input', () => { const a = A.tts._a; if (a && a.duration > 0) a.currentTime = r.value / 1000 * a.duration; }); box.appendChild(r); const t = document.createElement('span'); t.className = 'au-t'; box.appendChild(t); }
+    const v = Math.round(el.currentTime / el.duration * 1000); r.value = v; r.style.setProperty('--v', v / 10 + '%');
+    r.title = auT(el.currentTime) + ' / ' + auT(el.duration); r.setAttribute('aria-valuetext', r.title); r.nextSibling.textContent = r.title;
+  }
   A.tts = {
+    _pos: {}, /* bấm dừng rồi nghe tiếp: file chạy tiếp chỗ đang dở (đi thi thì luôn từ đầu) */
     ok: 'speechSynthesis' in window,
     speaking: false,
     EXAM: 'exam',
@@ -275,9 +285,14 @@ window.App = window.App || {};
       if (/^https?:\/\/\S+$/i.test(String(text || '').trim())) {
         this.stop();
         const exam = rate === this.EXAM, el = new Audio(String(text).trim()); el.playbackRate = exam ? 1 : this.speed();
-        el.onended = el.onerror = () => { if (el._dead) return; this.speaking = false; this._a = null; onEnd && onEnd(); };
+        const key = String(text).trim(), from = exam ? 0 : this._pos[key] || 0;
+        if (from) el.currentTime = from;
+        if (!exam) el.ontimeupdate = () => { if (el._dead) return; this._pos[key] = el.currentTime; auBar(el); };
+        const bad = () => { if (el._dead) return; el._dead = true; this.speaking = false; this._a = null; A.toast && A.toast((A.UI_TEXT || {}).audioFail || 'Chưa mở được file nghe. Kiểm tra mạng rồi bấm nghe lại.', 'err'); onEnd && onEnd(); };
+        el.onerror = bad;
+        el.onended = () => { if (el._dead) return; delete this._pos[key]; this.speaking = false; this._a = null; onEnd && onEnd(); };
         this._a = el; this._cur = { text, onEnd, rate, exam }; this.speaking = true;
-        el.play().catch(() => { if (el._dead) return; this.speaking = false; this._a = null; onEnd && onEnd(); });
+        el.play().catch((e) => { if (e && e.name === 'AbortError') return; bad(); });
         return true;
       }
       if (!this.ok) { onEnd && onEnd(); return false; }

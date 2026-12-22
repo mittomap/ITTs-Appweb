@@ -404,7 +404,7 @@
       return ask + text(p.concat('s'), 'Câu có chỗ trống, đánh dấu bằng {{1}}, {{2}}…', { wide: true, area: true, rows: 2, hint: 'Ví dụ: She {{1}} to school every day. Mỗi {{số}} là một chỗ trống; bảng đáp án bên dưới tự thêm dòng theo số chỗ trống.' })
         + (B.length ? `<div class="st-f wide st-nogrid-add">${grid(p.concat('blanks'), 'Đáp án từng chỗ trống (dòng 1 = {{1}})', cols, { add: 'Thêm chỗ trống' })}</div>` : '<p class="st-hint wide">Thêm {{1}} vào câu để tạo chỗ trống.</p>') + prev + media + exF(p);
     }
-    if (k === 'open') return ask + (has('s') ? text(p.concat('s'), 'Câu cho sẵn', { wide: true, drop: true }) : '') + media + (sub ? '' : `<div class="st-addons wide">${addon(p, 's', 'Câu cho sẵn', '')}</div>`) + text(p.concat('a'), 'Đáp án chuẩn nhất', { wide: true }) + list(p.concat('acc'), 'Đáp án phụ chấp nhận được (accepted_answers)', { help: '· mỗi dòng một cách viết khác vẫn tính đúng. Không phân biệt hoa thường, dấu câu cuối.', add: 'Thêm cách viết' }) + exF(p);
+    if (k === 'open') return ask + (has('s') ? text(p.concat('s'), 'Câu cho sẵn', { wide: true, drop: true }) : '') + media + (sub ? '' : `<div class="st-addons wide">${addon(p, 's', 'Câu cho sẵn', '')}</div>`) + text(p.concat('a'), 'Đáp án chuẩn nhất', { wide: true }) + `<div class="st-f wide"><label>Cách chấm</label><div class="st-seg">${[[false, 'Đúng từng chữ'], [true, 'Đủ ý là đúng']].map(([v, t]) => `<label><input type="radio" name="lo${p.join('')}" data-sbool="${PA(p.concat('loose'))}" value="${v ? 1 : 0}"${!!pg.loose === v ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></div>` + list(p.concat('acc'), 'Đáp án phụ chấp nhận được (accepted_answers)', { help: '· mỗi dòng một cách viết khác vẫn tính đúng. Không phân biệt hoa thường, dấu câu cuối.', add: 'Thêm cách viết' }) + exF(p);
     if (k === 'hot') {
       const T = A.qt.tokens(pg.s);
       return ask + text(p.concat('s'), 'Đoạn chữ, đặt từ/cụm từ đúng trong [[ ]]', { wide: true, area: true, rows: 3, hint: 'Ví dụ: They [[was]] very happy yesterday. Học viên chạm đúng các từ trong [[ ]] mới được tính đúng.' })
@@ -413,6 +413,7 @@
     return '';
   }
   function pageForm(p) {
+    const has = (f) => gv(p.concat(f)) !== undefined;
     const pg = gv(p), k = kindOf(pg), out = [];
     const opt = (x) => `<option value="${x[0]}"${x[0] === k ? ' selected' : ''}>${esc(x[1])}${x[3] ? ' · ' + esc(String(x[2]).split(' · ')[0]) : ''}</option>`;
     const kindSel = `<div class="st-kind"><label for="st-kind">Question template</label><select id="st-kind" class="st-in" data-kind="${PA(p)}">${KGROUPS.map(([ph, h]) => `<optgroup label="${esc(h)}">${KINDS.filter((x) => x[3] === ph).map(opt).join('')}</optgroup>`).join('')}${KN[k] && !KINDS.some((x) => x[0] === k) ? opt([k, KN[k]]) : ''}</select><small class="st-hint">${esc((KINDS.find((x) => x[0] === k) || [])[2] || '')}</small></div>`;
@@ -437,11 +438,12 @@
         + `<div class="st-f wide"><label>Ô chữ học viên sẽ thấy</label><div class="st-bank">${(pg.bank || []).map((b) => `<span class="${(pg.dist || []).includes(b) ? 'st-tokno' : ''}">${esc(b)}</span>`).join('') || '<i class="st-mute">Chưa có</i>'}</div></div>` + ex));
     }
     if (k === 'passage') {
-      const Q = pg.qs || [], has = (f) => gv(p.concat(f)) !== undefined;
+      const Q = pg.qs || [];
       out.push(card('Bài mẹ: đoạn văn / đoạn nghe gốc', text(p.concat('p'), 'Đề bài (prompt)', { wide: true }) + text(p.concat('title'), 'Tiêu đề', { wide: true, opt: true })
-        + (has('text') ? list(p.concat('text'), 'Đoạn văn (mỗi ô một đoạn, học viên bấm câu hỏi thì đoạn liên quan sáng lên)', { area: true, add: 'Thêm đoạn' }) : '')
-        + (has('audio') ? audioF(p, 'Đoạn nghe (lời đọc)') : '')
-        + `<div class="st-addons wide">${addon(p, 'text', 'Đoạn văn', [''])}${addon(p, 'audio', 'Đoạn nghe', '')}</div>`));
+        + (has('text') ? `<div class="st-f wide"><label>Kiểu nội dung</label><div class="st-seg">${[[false, 'Bài đọc (đánh số đoạn)'], [true, 'Bài giảng (bảng, gạch đầu dòng)']].map(([v, t]) => `<label><input type="radio" name="pl${p.join('')}" data-sbool="${PA(p.concat('plain'))}" value="${v ? 1 : 0}"${!!pg.plain === v ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></div>` + list(p.concat('text'), pg.plain ? 'Nội dung bài giảng (mỗi ô một đoạn: “## ” tiêu đề nhỏ, “- ” gạch đầu dòng, “| cột 1 | cột 2 |” bảng, **chữ** in đậm)' : 'Đoạn văn (mỗi ô một đoạn, học viên bấm câu hỏi thì đoạn liên quan sáng lên)', { area: true, add: 'Thêm đoạn' }) : '')
+        + (has('img') ? text(p.concat('img'), 'Ảnh (đường dẫn https://…)', { wide: true, drop: true }) : '')
+        + (has('audio') ? audioF(p, 'Đoạn nghe (lời đọc, hoặc đường dẫn file https://…)') + text(p.concat('script'), 'Lời thoại để hiện cho học viên (khi đoạn nghe là file)', { wide: true, area: true, rows: 3, opt: true }) : '')
+        + `<div class="st-addons wide">${addon(p, 'text', 'Đoạn văn', [''])}${addon(p, 'audio', 'Đoạn nghe', '')}${addon(p, 'img', 'Ảnh', '')}</div>`));
       out.push(`<section class="st-card"><div class="st-ch"><h3>Câu hỏi con <small class="st-mute">· ${Q.length} câu, cùng dùng đoạn gốc ở trên</small></h3></div><div class="st-fields">${Q.map((c, ci) => {
         const cp = p.concat('qs', ci), e = pageErr(c);
         return `<div class="st-sub wide st-child"><div class="st-subh"><b>Câu ${ci + 1}</b><span class="st-row-add"><select class="st-in st-sm" data-subkind="${PA(cp)}" aria-label="Question template của câu ${ci + 1}">${SUBK.map((x) => `<option value="${x}"${x === c.kind ? ' selected' : ''}>${esc(KN[x])}</option>`).join('')}</select><button type="button" class="st-ib" data-sa="mvsub" data-sp="${PA(p.concat('qs'))}" data-i="${ci}" data-d="-1" ${ci ? '' : 'disabled'} aria-label="Đưa lên">${I.up}</button><button type="button" class="st-ib" data-sa="mvsub" data-sp="${PA(p.concat('qs'))}" data-i="${ci}" data-d="1" ${ci < Q.length - 1 ? '' : 'disabled'} aria-label="Đưa xuống">${I.down}</button><button type="button" class="st-ib" data-sa="rm" data-sp="${PA(p.concat('qs'))}" data-i="${ci}" aria-label="Xóa câu ${ci + 1}">${I.x}</button></span></div>${e.length ? `<span class="st-errs wide">${I.warn} ${esc(e.join(' · '))}</span>` : ''}
@@ -449,7 +451,7 @@
       }).join('')}<div class="st-addons wide">${SUBK.map((x) => `<button type="button" class="st-chip" data-sa="addsub" data-sp="${PA(p.concat('qs'))}" data-k="${x}">${I.plus} ${esc(KN[x])}</button>`).join('')}</div></div></section>`);
       out.push(card('', text(p.concat('ex'), 'Giải thích chung cho cả bài (không bắt buộc)', { wide: true, area: true, rows: 2 })));
     }
-    if (k === 'cards') out.push(card('Thẻ từ', grid(p.concat('items'), 'Mỗi dòng một thẻ', [{ label: 'Từ / cụm từ', w: '1fr' }, { label: 'Nghĩa', w: '1fr' }, { label: 'Câu ví dụ', w: '1.6fr', area: true }], { add: 'Thêm thẻ' })));
+    if (k === 'cards') out.push(card('Thẻ từ', grid(p.concat('items'), 'Mỗi dòng một thẻ', [{ label: 'Từ / cụm từ', w: '1fr' }, { label: 'Nghĩa', w: '1fr' }, { label: 'Câu ví dụ', w: '1.6fr', area: true }, { label: 'Ảnh (https://…, không bắt buộc)', w: '1fr' }], { add: 'Thêm thẻ' })));
     if (k === 'match') out.push(card('Câu hỏi', text(p.concat('p'), 'Đề bài (prompt)', { wide: true }) + grid(p.concat('pairs'), 'Các cặp (vế phải sẽ tự xáo khi hiện cho học viên)', [{ label: 'Vế trái' }, { label: 'Vế phải' }], { add: 'Thêm cặp' }) + ex));
     if (k === 'dialogue') out.push(card('Lời thoại', grid(p.concat('lines'), 'Các lượt nói', [{ label: 'Người nói', w: '140px' }, { label: 'Lời', area: true }], { add: 'Thêm lượt' })) + card('Câu hỏi sau lời thoại', text(p.concat('p'), 'Câu hỏi', { wide: true }) + choice(p.concat('opts'), p.concat('a')) + ex));
     if (k === 'theory') {
@@ -462,7 +464,7 @@
         + text(p.concat('note'), 'Ghi chú dưới bảng', { wide: true, area: true, rows: 2, opt: true })));
       out.push(card('Câu kiểm tra nhanh', text(p.concat('p'), 'Câu hỏi', { wide: true }) + choice(p.concat('opts'), p.concat('a')) + ex));
     }
-    if (k === 'speak') out.push(card('Luyện nói', text(p.concat('q'), 'Câu hỏi của giám khảo', { wide: true, area: true, rows: 2 }) + num(p.concat('lim'), 'Thời gian nói', { suf: 'giây' }) + list(p.concat('checks'), 'Tiêu chí tự chấm', { add: 'Thêm tiêu chí' }) + text(p.concat('sample'), 'Câu trả lời mẫu', { wide: true, area: true, rows: 4 })));
+    if (k === 'speak') out.push(card('Luyện nói', text(p.concat('q'), 'Câu hỏi của giám khảo', { wide: true, area: true, rows: 2 }) + num(p.concat('lim'), 'Thời gian nói', { suf: 'giây' }) + (has('audio') ? text(p.concat('audio'), 'File nghe câu hỏi (https://…)', { wide: true, drop: true }) : '') + (has('img') ? text(p.concat('img'), 'Ảnh kèm đề (https://…)', { wide: true, drop: true }) : '') + (has('hints') ? list(p.concat('hints'), 'Gợi ý triển khai', { add: 'Thêm ý' }) : '') + `<div class="st-addons wide">${addon(p, 'audio', 'File nghe câu hỏi', '')}${addon(p, 'img', 'Ảnh', '')}${addon(p, 'hints', 'Gợi ý triển khai', [''])}</div>` + list(p.concat('checks'), 'Tiêu chí tự chấm', { add: 'Thêm tiêu chí' }) + text(p.concat('sample'), 'Câu trả lời mẫu', { wide: true, area: true, rows: 4 })));
     if (k === 'write') out.push(card('Luyện viết', text(p.concat('prompt'), 'Đề bài', { wide: true, area: true, rows: 4 }) + num(p.concat('min'), 'Số từ yêu cầu', { suf: 'từ' }) + num(p.concat('lim'), 'Thời gian', { suf: 'giây', hint: '1200 giây = 20 phút' }) + list(p.concat('checks'), 'Tiêu chí tự chấm', { add: 'Thêm tiêu chí' }) + text(p.concat('sample'), 'Bài mẫu', { wide: true, area: true, rows: 6 })));
     return out.join('');
   }

@@ -8,6 +8,8 @@
    ========================================================= */
 (function (A) {
   const { esc, norm, icon, cam, store } = A;
+  const VN = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữự]/i; /* đề nói có chỉ dẫn tiếng Việt: hiện như đề bài, không phải lời giám khảo */
+  const partKey = (p) => String(p.key || '').replace(/\d+$/, ''); /* listening2 → listening: phần cùng loại dùng chung màu, mẹo */
   const KIND = {
     mc: ['Trắc nghiệm', 't-pur'], order: ['Sắp xếp câu', 't-blu'], match: ['Nối cặp', 't-amb'], type: ['Gõ đáp án', 't-grn'],
     cards: ['Flashcard', 't-red'], theory: ['Lý thuyết', 't-red'], dialogue: ['Lời thoại', 't-blu'], speak: ['Speaking', 't-red'], write: ['Writing', 't-amb'],
@@ -89,7 +91,7 @@
       const attr = s.id === sid ? `data-part="${pi}"` : `data-goto="${s.id}:${pi}"`;
       return `<button class="l-item st-${state}" ${attr} aria-current="${cur ? 'page' : 'false'}" ${open ? '' : 'aria-disabled="true"'} aria-label="Buổi ${s.no}, phần ${pi + 1}: ${esc(p.name)}. ${open ? (d + ' trên ' + n + ' hoạt động đã làm') : 'Chưa tới lượt, bấm để mở trước'}">
         <span class="dot">${dot}</span>
-        <span class="l-tx"><span class="part-k">Phần ${pi + 1} <em class="ptype pt-${p.key}">${esc(p.name)}</em></span><span class="t"><b>${esc(p.title)}</b></span>${segs(s, pi, open)}<span class="m">${meta}</span></span></button>`;
+        <span class="l-tx"><span class="part-k">Phần ${pi + 1} <em class="ptype pt-${partKey(p)}">${esc(p.name)}</em></span><span class="t"><b>${esc(p.title)}</b></span>${segs(s, pi, open)}<span class="m">${meta}</span></span></button>`;
     }
     /* Mở trước buổi/phần chưa tới lượt: hỏi nhẹ (A.askSkip), đồng ý thì mở cả buổi đó (hoặc toàn bộ khóa) rồi đi tới */
     const skip = (id, what, prev, go) => A.askSkip({ s: what, prev }).then((r) => { if (!r) return; A.openSession(id, r === 'all'); A.toast(r === 'all' ? 'Đã mở toàn bộ buổi và phần' : 'Đã mở ' + what); go(); });
@@ -135,12 +137,15 @@
       const nOk = Object.values(ps.res).filter((x) => x === true).length, nNo = Object.values(ps.res).filter((x) => x === false).length;
       const strip = T > 6 ? `<div class="sq-strip" aria-hidden="true" hidden>${p.pages.map((_, gi) => `<i class="${stOf(gi)}"></i>`).join('')}</div><span class="vh" aria-live="polite"><span class="sq-sum"></span>. ${esc((U.sqTally || 'Đúng {ok}, sai {no}, chưa làm {todo}').replace('{ok}', nOk).replace('{no}', nNo).replace('{todo}', T - nOk - nNo))}</span>` : '';
       return `<section class="card prog-card" data-tour-at="lesson-prog" aria-label="Tiến trình phần đang học">
-        <div class="prog-h"><span class="prog-k"><span class="tag up">Buổi ${S.no} · Phần ${L.part + 1}</span><em class="ptype pt-${p.key}">${esc(p.name)}</em><span class="muted">${T} hoạt động · 5 tim</span></span><b>${esc(p.title)}</b></div>
+        <div class="prog-h"><span class="prog-k"><span class="tag up">Buổi ${S.no} · Phần ${L.part + 1}</span><em class="ptype pt-${partKey(p)}">${esc(p.name)}</em><span class="muted">${T} hoạt động · 5 tim</span></span><b>${esc(p.title)}</b></div>
         <div class="sq-wrap"><div class="squares" data-sqfit="${esc(sid)}:${L.part}">${out}</div>${strip}</div>
       </section>`;
     }
 
     /* ---------- nội dung từng loại trang ---------- */
+    const wMin = (q) => Math.min(40, q.min || 40); /* số từ tối thiểu để nộp */
+    const UT = (k, d) => (A.UI_TEXT || {})[k] || d;
+    const readOnly = (q) => q.kind === 'passage' && !(q.qs || []).length; /* trang bài giảng, không có câu hỏi */
     function canCheck(q) {
       if (QT(q.kind)) return A.qt.done(q, QX());
       switch (q.kind) {
@@ -149,15 +154,16 @@
         case 'type': return G.typed.trim().length > 0;
         case 'cards': return G.flipped.length === q.items.length;
         case 'speak': return G.spoke;
-        case 'write': return A.words(G.text) >= Math.min(40, q.min || 40);
+        case 'write': return A.words(G.text) >= wMin(q);
         default: return false;
       }
     }
     function checkLabel(q) {
       if (q.kind === 'match') return 'Nối hết các cặp';
       if (q.kind === 'cards') return G.flipped.length === q.items.length ? 'Đã xem hết' : `Lật ${q.items.length - G.flipped.length} thẻ nữa`;
-      if (q.kind === 'speak') return 'Xong, xem bài mẫu';
+      if (q.kind === 'speak') return q.sample ? 'Xong, xem bài mẫu' : 'Xong';
       if (q.kind === 'write') return 'Nộp bài';
+      if (readOnly(q)) return UT('lsRead', 'Đã đọc xong');
       return 'Kiểm tra';
     }
     function opts(q) {
@@ -169,16 +175,17 @@
     }
     /* dlg: lời thoại nhiều lượt đã có thẻ trình bày theo người nói, nên nút chỉ ẩn/hiện thẻ đó, không in thêm khối chữ trơn trùng nội dung */
     function audioBox(text, label, dlg) {
+      const url = !dlg && A.qt.isUrl(text), sc = url ? page().script || '' : text;
       const shown = dlg ? !G.hideDlg : G.showScript;
       return `<div class="audio"><button class="play${G.playing ? ' on' : ''}" data-act="play" aria-label="${G.playing ? 'Dừng' : 'Nghe'}">${G.playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}
         <div class="meta"><b>${esc(label)}</b>${A.tts.ok ? 'Bấm để nghe. Có thể nghe lại nhiều lần khi luyện, đi thi chỉ được nghe một lần.' : 'Trình duyệt chưa hỗ trợ đọc to, hãy bấm Xem lời thoại.'}</div>
-        <button class="btn btn-sm b-o" data-act="script">${shown ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button></div>
-        ${dlg ? (shown ? dlg : '') : G.showScript ? `<div class="transcript">${esc(text)}</div>` : ''}`;
+        ${dlg || sc ? `<button class="btn btn-sm b-o" data-act="script">${shown ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button>` : ''}</div>
+        ${dlg ? (shown ? dlg : '') : G.showScript && sc ? `<div class="transcript">${esc(sc)}</div>` : ''}`;
     }
     function body(q) {
       const c = G.checked;
       if (q.kind === 'tvideo') return A.qt.body(q, QX(), { checked: c });
-      if (q.kind === 'passage') return A.qt.body(q, QX(), { checked: c, key: 'ls:' + sid + ':' + L.part + ':' + PS(L.part).qi });
+      if (q.kind === 'passage') return A.qt.body(q, QX(), { checked: c, noTitle: true, key: 'ls:' + sid + ':' + L.part + ':' + PS(L.part).qi });
       if (QT(q.kind)) return `<div class="q-body">${q.audio && q.kind !== 'ar' ? audioBox(q.audio, 'Đoạn ghi âm') : ''}${A.qt.body(q, QX(), { checked: c, main: true })}</div>`;
       if (q.kind === 'mc') {
         let pre = '';
@@ -200,8 +207,8 @@
       }
       if (q.kind === 'cards') {
         return `<div class="q-body"><div class="flash">${q.items.map((w, i) => {
-          const on = G.flipped.includes(i), art = A.wordArt(w[0], 'Buổi ' + S.no);
-          return `<button class="fc fc-art${art.own ? '' : ' fc-topic'}${on ? ' on' : ''}" ${A.cardBg(art)} data-flip="${i}" aria-pressed="${on}"><em class="fc-pic" aria-hidden="true">${art.pic}</em><b>${esc(w[0])}</b><i>${esc(w[2])}</i><span>${on ? esc(w[1]) : 'Bấm để xem nghĩa'}</span></button>`;
+          const on = G.flipped.includes(i), pic = w[3], art = A.wordArt(w[0], 'Buổi ' + S.no);
+          return `<button class="fc fc-art${pic ? ' fc-img' : art.own ? '' : ' fc-topic'}${on ? ' on' : ''}" ${A.cardBg(art)} data-flip="${i}" aria-pressed="${on}"><em class="fc-pic" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="" loading="lazy">` : art.pic}</em><b>${esc(w[0])}</b>${w[2] ? `<i>${esc(w[2])}</i>` : ''}<span>${on ? esc(w[1]) : 'Bấm để xem nghĩa'}</span></button>`;
         }).join('')}</div></div>`;
       }
       if (q.kind === 'order') {
@@ -222,7 +229,7 @@
       }
       if (q.kind === 'speak') {
         const lim = q.lim || 30, time = G.time == null ? lim : G.time;
-        return `<div class="q-body"><div class="ask"><span class="bub">${icon.chat()}</span><span class="who">Giám khảo hỏi</span><div class="say">“${esc(q.q)}”</div></div>
+        return `<div class="q-body">${VN.test(q.q) ? `<div class="prompt-box">${esc(q.q)}</div>` : `<div class="ask"><span class="bub">${icon.chat()}</span><span class="who">Giám khảo hỏi</span><div class="say">“${esc(q.q)}”</div></div>`}${q.audio ? audioBox(q.audio, 'Nghe câu hỏi') : ''}${(q.hints || []).length ? `<div class="note"><b>${esc(UT('lsHints', 'Gợi ý triển khai'))}</b><ul>${q.hints.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
           <div><span class="pill">Nói trong ${A.fmt(lim)}</span></div>
           <div class="rec"><button class="btn btn-sm ${G.running ? 'b-dark' : 'b-r'}" data-act="rec" ${c ? 'disabled' : ''}>${icon.mic()} ${G.running ? 'Dừng' : time <= 0 ? 'Nói lại' : time < lim ? 'Tiếp tục' : 'Bắt đầu nói'}</button>
             <span class="hint">${G.running ? 'Đang tính giờ, nói to câu trả lời của bạn…' : time <= 0 ? 'Hết giờ! Tự chấm bên dưới rồi bấm Xong.' : 'Bấm để bắt đầu tính giờ và nói to câu trả lời.'}</span>
@@ -234,8 +241,8 @@
         const n = A.words(G.text);
         return `<div class="q-body"><div class="prompt-box">${esc(q.prompt)}</div>
           <label for="essay" class="vh">Bài viết của bạn</label>
-          <textarea id="essay" class="write" placeholder="Viết email của bạn ở đây…" ${c ? 'disabled' : ''}>${esc(G.text)}</textarea>
-          <div class="row"><span class="wc ${n >= q.min ? 'ok' : ''}" id="wc">${n} / ${q.min} từ</span><span class="muted" style="font-size:13px">Viết ít nhất 40 từ để nộp bài, đề yêu cầu khoảng ${q.min} từ.</span></div>
+          <textarea id="essay" class="write" placeholder="${esc(UT('lsWritePh', 'Viết bài của bạn ở đây…'))}" ${c ? 'disabled' : ''}>${esc(G.text)}</textarea>
+          <div class="row"><span class="wc ${n >= q.min ? 'ok' : ''}" id="wc">${n} / ${q.min} từ</span><span class="muted" style="font-size:13px">Viết ít nhất ${wMin(q)} từ để nộp bài${q.max ? `, đề yêu cầu ${q.min}–${q.max} từ` : q.min > wMin(q) ? `, đề yêu cầu khoảng ${q.min} từ` : ''}.</span></div>
           <div class="checks"><span>Tự chấm:</span>${(q.checks || []).map((l, i) => `<button class="ck" data-ck="${i}" aria-pressed="${!!G.checks[i]}">${G.checks[i] ? icon.check(16) : icon.circle(16)} ${esc(l)}</button>`).join('')}</div></div>`;
       }
       return '';
@@ -253,13 +260,13 @@
         if (q.kind === 'tvideo') return `<div class="foot row"><button class="btn b-o" data-act="next">Bỏ qua</button><span class="muted tv-foot">${esc((A.UI_TEXT || {}).tvFoot || 'Xem hết video để ghi nhận kết quả')}</span></div>`;
         return `<div class="foot row"><button class="btn b-o" data-act="next">Bỏ qua</button>${q.kind === 'match' ? `<button class="btn b-x" disabled>${checkLabel(q)}</button>` : `<button class="btn ${can ? 'b-g' : 'b-x'}" data-act="check" ${can ? '' : 'disabled'}>${checkLabel(q)}</button>`}</div>`;
       }
-      const soft = ['cards', 'speak', 'write'].includes(q.kind) || (q.kind === 'ar' && A.qt.soft(q, QX()));
+      const soft = ['cards', 'speak', 'write'].includes(q.kind) || (q.kind === 'ar' && A.qt.soft(q, QX())) || readOnly(q);
       const pp = q.kind === 'passage' || q.kind === 'tvideo' ? A.qt.partial(q, QX()) : null;
       if (G.rv) return `<div class="fb-bar ok"><div class="m">${cam('ok')}<div><strong>${esc((A.UI_TEXT || {}).tvRv || 'Ôn xong video!')}</strong><p>${pp.total ? `Lần này đúng ${pp.right}/${pp.total} câu. ` : ''}${esc((A.UI_TEXT || {}).tvRvX || 'Kết quả ghi nhận vẫn là lần làm đầu.')}</p></div></div><button class="btn b-g" data-act="next">Tiếp tục</button></div>`;
       if (G.res === true) {
         const combo = ps.streak >= 3 && !soft;
-        const msg = soft ? ({ cards: 'Xem hết thẻ rồi!', speak: 'Nói xong rồi, giỏi lắm!', write: 'Đã nộp bài!', ar: 'Đọc xong rồi, giỏi lắm!' }[q.kind]) : A.line('ok', ps.qi);
-        const extra = pp ? `<p>${!pp.total ? 'Bạn đã xem hết video.' : pp.right === pp.total ? `Đúng cả ${pp.total}/${pp.total} câu.` : `Đúng ${pp.right}/${pp.total} câu.`}${q.ex ? ' ' + esc(q.ex) : ''}</p>` : q.kind === 'ar' && soft ? '<p>Nghe lại giọng đọc mẫu để so cách phát âm nhé.</p>' : q.kind === 'speak' ? `<p><b>Bài mẫu:</b> ${esc(q.sample)}</p>` : q.kind === 'write' ? `<p>Bạn viết ${A.words(G.text)} từ. Mở mục Đáp án bên dưới để so với bài mẫu.</p>` : q.kind === 'cards' ? '<p>Giờ làm bài tập để nhớ lâu hơn nhé.</p>' : `<p>${esc(q.ex)}</p>`;
+        const msg = soft ? ({ cards: 'Xem hết thẻ rồi!', speak: 'Nói xong rồi, giỏi lắm!', write: 'Đã nộp bài!', ar: 'Đọc xong rồi, giỏi lắm!', passage: UT('lsReadDone', 'Đọc xong bài giảng rồi!') }[q.kind]) : A.line('ok', ps.qi);
+        const extra = readOnly(q) ? '' : pp ? `<p>${!pp.total ? 'Bạn đã xem hết video.' : pp.right === pp.total ? `Đúng cả ${pp.total}/${pp.total} câu.` : `Đúng ${pp.right}/${pp.total} câu.${q.kind === 'passage' ? ' ' + esc(UT('lsPart', 'Đạt mốc rồi, xem lại câu sai ở trên nhé.')) : ''}`}${q.ex ? ' ' + esc(q.ex) : ''}</p>` : q.kind === 'ar' && soft ? '<p>Nghe lại giọng đọc mẫu để so cách phát âm nhé.</p>' : q.kind === 'speak' ? (q.sample ? `<p><b>Bài mẫu:</b> <span class="pl">${esc(q.sample)}</span></p>` : `<p>${esc(UT('lsNoSample', 'Nghe lại phần ghi âm rồi so với tiêu chí tự chấm nhé.'))}</p>`) : q.kind === 'write' ? `<p>Bạn viết ${A.words(G.text)} từ. ${q.sample ? 'Mở mục Đáp án bên dưới để so với bài mẫu.' : 'So lại bài với các tiêu chí tự chấm nhé.'}</p>` : q.kind === 'cards' ? '<p>Giờ làm bài tập để nhớ lâu hơn nhé.</p>' : `<p>${esc(q.ex)}</p>`;
         return `<div class="fb-bar ok"><div class="m">${cam(combo ? 'combo' : 'ok')}<div><strong>${msg}<span class="xp-pill" style="background:var(--grn)">+${G.gain} XP</span></strong>${combo ? `<p style="color:var(--orgI);font-weight:700">${A.line('combo', ps.streak, ps.streak)}</p>` : ''}${extra}</div></div><button class="btn b-g" data-act="next">Tiếp tục</button></div>`;
       }
       if (pp) return `<div class="fb-bar no"><div class="m">${cam('sad')}<div><strong>${A.line('no', ps.qi)}<span class="xp-pill" style="background:#E03131">−1 tim</span></strong><p>Bạn đúng <b>${pp.right}/${pp.total}</b> câu. Xem lời giải từng câu ở trên.${q.ex ? ' ' + esc(q.ex) : ''}</p><p class="bd-tease">${A.line('tease', ps.qi + 1)}</p></div></div><button class="btn b-r" data-act="next">Tiếp tục</button></div>`;
@@ -295,9 +302,11 @@
           ${pass || passB ? '' : `<p class="lock-msg">${icon.bulb(14)}<span>${A.buddyName()} gợi ý đúng ít nhất <b>${need}/${T}</b> hoạt động rồi hãy sang ${last ? 'Tự đánh giá' : 'phần tiếp theo'}${need === T ? ' (mốc gợi ý là đúng từ ' + A.passPct() + '%, phần này có ' + T + ' hoạt động nên cần đúng hết)' : ' (mốc gợi ý là đúng từ ' + A.passPct() + '%)'}. Bấm <b>Làm lại câu sai</b> để chỉ làm lại những trang chưa đúng${unlocked(L.part + 1) ? '' : ', hoặc vẫn mở phần sau nếu bạn muốn'}.</span></p>`}</div></div>`;
       }
       const q = page(), pct = Math.round(Object.keys(ps.res).length / T * 100);
-      const label = q.type || (KIND[q.kind] || [q.kind])[0];
-      const prompt = q.kind === 'cards' ? q.instr : q.kind === 'theory' ? q.instr : q.kind === 'dialogue' ? q.instr : q.kind === 'speak' || q.kind === 'write' ? q.instr : q.p || q.instr || '';
-      const sub = q.kind === 'tvideo' && A.tv ? `<p class="q-sub">${esc(A.tv.desc(q))}</p>` : (['mc', 'type', 'order', 'match'].includes(q.kind) || QT(q.kind)) && q.instr && q.instr !== prompt ? `<p class="q-sub">${esc(q.instr)}</p>` : '';
+      const label = q.type || (q.kind === 'passage' && q.plain ? ((q.qs || []).length > 5 ? UT('lsRich', 'Bài đọc') : UT('lsTheory', 'Bài giảng')) : q.kind === 'passage' && !(q.text || []).length ? (q.audio ? UT('lsListen', 'Bài nghe') : UT('lsSet', 'Bài tập')) : (KIND[q.kind] || [q.kind])[0]);
+      const hk = q.kind === 'passage' && (q.plain || !(q.text || []).length) ? ((q.qs || [])[0] || {}).kind || '' : q.kind; /* mẹo theo dạng câu: bài giảng, bộ câu hỏi lấy mẹo của câu con */
+      const prompt = q.kind === 'cards' ? q.instr : q.kind === 'theory' ? q.instr : q.kind === 'dialogue' ? q.instr : q.kind === 'speak' || q.kind === 'write' ? q.instr : q.plain && q.title ? q.title : q.p || q.instr || (q.kind === 'passage' && (q.text || []).length ? UT('lsReadAsk', 'Đọc bài rồi trả lời các câu hỏi.') : '') || q.title || (q.kind === 'passage' ? UT('lsSetAsk', 'Làm các câu sau.') : '');
+      const psub = q.kind === 'passage' && q.plain && q.p && q.p !== prompt ? `<p class="q-sub">${esc(q.p)}</p>` : '';
+      const sub = psub || (q.kind === 'tvideo' && A.tv ? `<p class="q-sub">${esc(A.tv.desc(q))}</p>` : (['mc', 'type', 'order', 'match'].includes(q.kind) || QT(q.kind)) && q.instr && q.instr !== prompt ? `<p class="q-sub">${esc(q.instr)}</p>` : '');
       const showS = q.s && !(A.qt && A.qt.ownsS(q.kind));
       return head + `<div class="card quiz">
         <div class="qtop"><a class="nav q-exit" href="#/khoa-hoc/${CID}" aria-label="${esc((A.UI_TEXT || {}).lsExit || 'Thoát về trang khóa học, kết quả được giữ')}" title="${esc((A.UI_TEXT || {}).lsExit || 'Thoát về trang khóa học, kết quả được giữ')}">${X}<span aria-hidden="true">${esc((A.UI_TEXT || {}).lsExitShort || 'Thoát')}</span></a>
@@ -307,8 +316,8 @@
           <span class="stat" style="color:#E03131">${HEART}<span class="vh">Số tim</span>${ps.hearts}</span>
           <button class="nav" data-act="prev" aria-label="Hoạt động trước" ${ps.qi === 0 ? 'disabled' : ''}>${PREV}</button>
           <button class="nav" data-act="next" aria-label="Hoạt động tiếp theo">${icon.next()}</button></div>
-        <div class="qb"><div class="row" style="align-items:flex-start"><span class="tag up ${(KIND[q.kind] || ['', 't-gray'])[1]}">${esc(label)}</span>${A.hintBtn ? A.hintBtn('kind:' + q.kind) : ''}${L.redoN ? `<span class="tag t-amb">Ôn câu sai ${L.redoAt}/${L.redoN}</span>` : ps.redo && ps.redo.includes(ps.qi) ? `<span class="tag t-amb">Làm lại câu sai ${ps.redo.indexOf(ps.qi) + 1}/${ps.redo.length}</span>` : ''}<div class="qb-acts">${A.askBtn('data-act="askmentor"')}${A.reportBtn({ where: `Buổi ${S.no} · Phần ${L.part + 1} (${part().name}) · Hoạt động ${ps.qi + 1}`, key: CID === A.MAIN_COURSE ? 'VSTEP_SESSIONS' : 'COURSE_SESSIONS', path: (CID === A.MAIN_COURSE ? [] : [CID]).concat([SS.indexOf(S), 'parts', L.part, 'pages', ps.qi]) })}</div></div>
-          <h3>${esc(prompt)}</h3>${G.checked ? '' : (A.hintSay ? A.hintSay((ps.qi === 0 ? ['part:' + part().key] : []).concat('kind:' + q.kind), sid + ':' + L.part + ':' + ps.qi) : '') || A.buddySay('think', ps.qi + L.part)}${sub}${q.ctx ? `<div class="sent">${esc(q.ctx)}</div>` : ''}${showS ? `<div class="sent">${esc(q.s)}</div>` : ''}${q.img ? `<div class="pic"><img src="${esc(q.img)}" alt="" loading="lazy"></div>` : ''}
+        <div class="qb"><div class="row" style="align-items:flex-start"><span class="tag up ${(KIND[q.kind] || ['', 't-gray'])[1]}">${esc(label)}</span>${A.hintBtn && hk ? A.hintBtn('kind:' + hk) : ''}${L.redoN ? `<span class="tag t-amb">Ôn câu sai ${L.redoAt}/${L.redoN}</span>` : ps.redo && ps.redo.includes(ps.qi) ? `<span class="tag t-amb">Làm lại câu sai ${ps.redo.indexOf(ps.qi) + 1}/${ps.redo.length}</span>` : ''}<div class="qb-acts">${A.askBtn('data-act="askmentor"')}${A.reportBtn({ where: `Buổi ${S.no} · Phần ${L.part + 1} (${part().name}) · Hoạt động ${ps.qi + 1}`, key: CID === A.MAIN_COURSE ? 'VSTEP_SESSIONS' : 'COURSE_SESSIONS', path: (CID === A.MAIN_COURSE ? [] : [CID]).concat([SS.indexOf(S), 'parts', L.part, 'pages', ps.qi]) })}</div></div>
+          <h3${prompt.length > 90 ? ' class="long"' : ''}>${esc(prompt)}</h3>${G.checked ? '' : (A.hintSay ? A.hintSay((ps.qi === 0 ? ['part:' + partKey(part())] : []).concat(hk ? 'kind:' + hk : []), sid + ':' + L.part + ':' + ps.qi) : '') || A.buddySay('think', ps.qi + L.part)}${sub}${q.ctx ? `<div class="sent">${esc(q.ctx)}</div>` : ''}${showS ? `<div class="sent">${esc(q.s)}</div>` : ''}${q.img ? `<div class="pic pic-img"><img src="${esc(q.img)}" alt="" loading="lazy"></div>` : ''}
           ${q.pic && A.art[q.pic] ? `<div class="pic"><div>${A.art[q.pic]()}</div></div>` : ''}
           ${q.kind === 'mc' && (q.passage || q.audio) ? '' : ''}</div>
         ${body(q)}
@@ -329,8 +338,8 @@
         return `<div class="ans"><b>${esc(head)}</b><p style="white-space:pre-line">${esc(bodyT)}</p></div>`;
       }).join('');
       return `<section class="helpers" aria-label="Mẹo và đáp án">
-        <div class="card"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--ambT);color:var(--amb);width:32px;height:32px;border-radius:10px">${icon.bulb()}</span><h3>Mẹo</h3></div>${p.tips.map((t) => `<div class="tip">${esc(t)}</div>`).join('')}</div>
-        ${p.pages[qi] ? `<div class="card"><div class="row"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--grnT);color:var(--grnI);width:32px;height:32px;border-radius:10px">${icon.check()}</span><h3>Đáp án có giải thích · Hoạt động ${qi + 1}</h3></div>
+        ${(p.tips || []).length ? `<div class="card"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--ambT);color:var(--amb);width:32px;height:32px;border-radius:10px">${icon.bulb()}</span><h3>Mẹo</h3></div>${p.tips.map((t) => `<div class="tip">${esc(t)}</div>`).join('')}</div>` : ''}
+        ${p.pages[qi] && !readOnly(p.pages[qi]) ? `<div class="card"><div class="row"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--grnT);color:var(--grnI);width:32px;height:32px;border-radius:10px">${icon.check()}</span><h3>Đáp án có giải thích · Hoạt động ${qi + 1}</h3></div>
           ${p.pages[qi].kind === 'tvideo' && !G.checked ? '' : `<button class="btn btn-sm b-o" data-act="toggleans" aria-expanded="${showAns}">${showAns ? 'Ẩn đáp án' : 'Hiện đáp án'}</button>`}</div>
           ${showAns ? `<div class="stack" style="gap:10px">${items}</div>` : `<p class="muted" style="font-size:14px">${p.pages[qi].kind === 'tvideo' ? esc((A.UI_TEXT || {}).tvAnsLock || 'Đáp án mở khi bạn xem xong video.') : 'Làm xong hoạt động này rồi hãy mở đáp án để so nhé.'}</p>`}</div>` : '' /* màn hết phần: không có hoạt động nào để xem đáp án */}
       </section>`;
@@ -350,11 +359,11 @@
     }
 
     /* ---------- hành động ---------- */
-    function finish(right, gain) {
+    function finish(right, gain, some) {
       const ps = PS(L.part), q = page();
-      const soft = ['cards', 'speak', 'write'].includes(q.kind) || (q.kind === 'ar' && A.qt.soft(q, QX()));
+      const soft = ['cards', 'speak', 'write'].includes(q.kind) || (q.kind === 'ar' && A.qt.soft(q, QX())) || readOnly(q);
       ps.res[ps.qi] = right; G.checked = true; G.res = right;
-      if (A.mistakes && !soft) A.mistakes.record(sid, L.part, ps.qi, q, right, G);
+      if (A.mistakes && !soft) A.mistakes.record(sid, L.part, ps.qi, q, right, G, some);
       if (!soft) { ps.streak = right ? ps.streak + 1 : 0; ps.best = Math.max(ps.best, ps.streak); }
       G.gain = right ? (gain != null ? gain : A.xpRule('right') + (ps.streak >= 3 ? A.xpRule('combo') : 0)) : 0;
       ps.xp += G.gain; store.addXP(G.gain);
@@ -382,7 +391,7 @@
       const q = page(); if (!q || G.checked || !canCheck(q)) return;
       stopAll(); G.running = false; G.playing = false;
       if (q.kind === 'ar' && A.qt.soft(q, QX())) finish(true, 10);
-      else if (QT(q.kind)) { const pp = A.qt.partial(q, QX()); if (q.kind === 'tvideo' && L.tv) delete L.tv[tvKey()]; finish(A.qt.grade(q, QX()), pp ? pp.right * 5 + 5 : null); }
+      else if (QT(q.kind)) { const pp = A.qt.partial(q, QX()); if (q.kind === 'tvideo' && L.tv) delete L.tv[tvKey()]; /* bài nhiều câu: đạt mốc % là qua, câu sai vẫn vào Sổ câu sai */ const all = A.qt.grade(q, QX()); finish(all || (q.kind === 'passage' && pp.total > 0 && pp.right / pp.total * 100 >= (A.rule('setPass') || 70)), pp ? pp.right * 5 + 5 : null, !all); }
       else if (q.kind === 'mc' || q.kind === 'theory' || q.kind === 'dialogue') finish(G.picked === q.a);
       else if (q.kind === 'order') finish(norm(G.sel.map((i) => q.bank[i]).join(' ')) === norm(q.a));
       else if (q.kind === 'type') finish(q.acc.some((a) => norm(a) === norm(G.typed)));

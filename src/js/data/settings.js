@@ -34,7 +34,7 @@
     trialSes: 1,
     termOpenEx: 'TOEIC', /* kỳ thi có khóa đang mở dần: thời hạn tính từ ngày mở đủ bài (COURSES[].openDate); cách nhau dấu phẩy, để trống = mọi khóa tính từ ngày mua */
     /* Video tương tác (TOEIC, src/js/views/tvideo.js) */
-    tvPass: 60, /* % câu trên mạch chính trả lời đúng ngay lần đầu để tính video là đạt (câu trong đoạn giảng lại không tính) */
+    tvPass: 60, setPass: 70, /* % câu trên mạch chính trả lời đúng ngay lần đầu để tính video là đạt (câu trong đoạn giảng lại không tính) */
     tvOkSecs: 6, /* trả lời đúng: sau bao nhiêu giây video tự chạy tiếp (0 = chờ học viên bấm) */
     tvBrSecs: 3, /* câu trả lời có đoạn giảng riêng: sau mấy giây bài giảng tự chuyển sang đoạn đó (0 = chờ bấm) */
     tvNoSecs: 0, /* trả lời sai: 0 = chờ học viên đọc giải thích rồi bấm Xem tiếp */
@@ -735,6 +735,8 @@
     heroNoteFixed: 'Mỗi buổi {thoiluong} theo khóa; phần học trên app khoảng {tuhoc}, từng phần ngắn đi lần lượt.', /* khóa tính cố định thời lượng buổi (vd 2 giờ theo chính sách sale): tách rõ buổi của khóa với phần học trên app (anh chốt 18/12/2026: "Buổi" = buổi của khóa; số phút trên app luôn ghi kèm "học trên app") */
     profProgT: 'Tiến độ', profProgS: 'Kết quả, thời gian học, kỹ năng còn yếu', /* thẻ vào trang Tiến độ ở Hồ sơ (chỉ hiện trên điện thoại: thanh dưới không có mục Tiến độ; anh chốt 18/12/2026) */
     appPart: 'trên app', /* nhãn đi kèm số phút phần học trên app của một buổi, ở khóa tính cố định thời lượng buổi (Lộ trình, danh sách buổi trong bài học) */
+    /* Buổi học: bài giảng dạng chữ, bộ câu hỏi, bài nói, bài viết (src/js/views/lesson.js) */
+    audioFail: 'Chưa mở được file nghe. Kiểm tra mạng rồi bấm nghe lại.', lsTheory: 'Bài giảng', lsRich: 'Bài đọc', lsListen: 'Bài nghe', lsSet: 'Bài tập', lsSetAsk: 'Làm các câu sau.', lsReadAsk: 'Đọc bài rồi trả lời các câu hỏi.', lsRead: 'Đã đọc xong', lsReadDone: 'Đọc xong bài giảng rồi!', lsPart: 'Đạt mốc rồi, xem lại câu sai ở trên nhé.', lsHints: 'Gợi ý triển khai', lsNoSample: 'Nghe lại phần ghi âm rồi so với tiêu chí tự chấm nhé.', lsWritePh: 'Viết bài của bạn ở đây…',
     /* Video tương tác (src/js/views/tvideo.js) */
     tvDesc: 'Bài học có {n} điểm tương tác đang chờ bạn. Muốn xem lại đoạn nào, bấm vào chấm của đoạn đó trên hành trình ngay bên dưới video.', tvIntro: 'Bạn trả lời thế nào, bài giảng đi tiếp theo hướng đó.', tvStart: 'Bắt đầu xem', tvResume: 'Xem tiếp', tvLen: 'Khoảng {phut} phút · có câu hỏi xen giữa', tvPaused: 'Bài giảng đang dừng', tvTap: 'Chạm vào khung hình để phát. Nếu đang có quảng cáo thì bài học chạy ngay sau đó.',
     tvSeg: 'Đoạn {n}', tvCue: 'Sắp tới câu {n}', tvCueStop: 'Dừng một chút, tới câu {n}', tvCueX: 'Sắp có câu hỏi', tvQx: 'Câu luyện thêm', tvHome: 'Về chỗ đang học', tvCnt: '{n}/{t} câu', tvMark: 'Câu {n}, phút {t}', tvMarkGo: 'Bấm để xem lại đoạn này', tvQ: 'Câu {n}', tvAskL: 'Câu hỏi trong bài giảng', tvSend: 'Trả lời', tvReplay: 'Xem lại đoạn này', tvOk: 'Đúng rồi', tvNo: 'Chưa đúng', tvAns: 'Đáp án: {a}', tvYou: 'Bạn chọn: {a}',
@@ -871,8 +873,11 @@
     { id: 'part:notice', name: 'Phần Noticing', text: 'Đọc ví dụ và tự tìm ra quy tắc trước khi học lý thuyết. Sai cũng không sao, đó là cách nhớ lâu.', on: true },
     { id: 'part:grammar', name: 'Phần Grammar', text: 'Xem bảng ngữ pháp rồi làm bài áp dụng ngay.', on: true },
     { id: 'part:practice', name: 'Phần Practice', text: 'Luyện tổng hợp từ và ngữ pháp vừa học, có cả nghe, nói, viết.', on: true },
+    { id: 'part:minitest', name: 'Phần Mini-test', text: 'Vài câu ôn lại buổi trước. Làm nhanh, không cần xem lại bài cũ.', on: true },
+    { id: 'part:pron', name: 'Phần Pronunciation', text: 'Nghe mẫu rồi đọc to theo. Chú ý âm cuối và trọng âm.', on: true },
+    { id: 'part:homework', name: 'Phần Bài về nhà', text: 'Bài Đọc, Nghe để tự làm sau buổi học. Có thể làm từng hoạt động, app nhớ chỗ đang dở.', on: true },
     { id: 'part:exam', name: 'Phần luyện dạng đề', text: 'Câu hỏi theo đúng dạng đề thi thật. Làm như đi thi, rồi đọc kỹ lời giải.', on: true },
-    { id: 'part:listening', name: 'Phần Nghe', text: 'Nghe đoạn băng rồi trả lời. Khi luyện được nghe lại nhiều lần, cần thì bấm Xem lời thoại.', on: true },
+    { id: 'part:listening', name: 'Phần Nghe', text: 'Nghe đoạn băng rồi trả lời. Khi luyện được nghe lại nhiều lần, bấm dừng rồi nghe tiếp thì chạy tiếp chỗ đang dở.', on: true },
     { id: 'part:reading', name: 'Phần Đọc', text: 'Đọc câu hỏi trước rồi mới đọc bài, tìm ý sẽ nhanh hơn.', on: true },
     { id: 'part:writing', name: 'Phần Viết', text: 'Viết theo đề, đủ số từ thì nộp được. Nộp xong so với bài mẫu và tự chấm theo tiêu chí.', on: true },
     { id: 'part:speaking', name: 'Phần Nói', text: 'Đọc đề, chuẩn bị ý rồi nói to câu trả lời. Xong so với bài mẫu.', on: true },

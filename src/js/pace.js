@@ -143,7 +143,7 @@
         const [sid, pi] = key.split(':'), ses = A.findSession && A.findSession(sid), part = ses && ses.parts[+pi];
         if (!part || !part.mins) return;
         const pages = part.pages, got = parts[key], idx = Object.keys(got).map(Number).filter((i) => i < pages.length);
-        if (idx.length < Math.max(2, Math.ceil(pages.length * 0.8))) return;
+        if (idx.length < Math.ceil(pages.length * 0.8)) return;
         const eAll = pages.reduce((t, q) => t + est.lesson(q), 0), eGot = idx.reduce((t, i) => t + est.lesson(pages[i]), 0);
         const d = idx.reduce((t, i) => t + got[i].d, 0) * (eAll / eGot); /* bù phần trang chưa đo theo tỉ lệ thời gian dự kiến */
         ratios.push(d / (part.mins * 60));

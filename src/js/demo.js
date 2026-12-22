@@ -67,6 +67,7 @@
   const wrongPick = (q) => {
     if ((q.kind === 'mc' || q.kind === 'theory' || q.kind === 'dialogue') && q.opts && q.opts.length > 1 && typeof q.a === 'number') return q.opts[(q.a + 1) % q.opts.length];
     if (q.kind === 'type' && q.a) { const a = String(Array.isArray(q.a) ? q.a[0] : q.a); return a.length > 3 ? a.slice(0, -2) : a + 's'; }
+    if (q.kind === 'passage' && (q.qs || []).length > 1) return 'Đúng ' + Math.floor(q.qs.length * 0.6) + '/' + q.qs.length + ' câu'; /* trang nhiều câu: ghi số câu đúng như A.qt.userText */
     if (q.kind === 'order' && q.bank && q.bank.length > 2) return q.bank.slice().reverse().join(' ');
     return null;
   };
@@ -242,6 +243,13 @@
       return false;
     }
   };
+  /* 22/12/2026: nội dung buổi của Pre-VSTEP, VSTEP B1, APTIS A2 và 4 buổi đầu VSTEP B2 thay bằng bài trên OLMS (S.src = 'olms'). Tiến độ cũ lưu theo số thứ tự câu nên không khớp bài mới:
+     xóa tiến độ của các buổi đó một lần (giữ XP, chuỗi ngày học). Đổi nội dung kiểu này lần nữa thì tăng số REV. */
+  const REV = 1, S0 = store.get();
+  if ((S0.contentRev || 0) < REV) {
+    [].concat(A.VSTEP_SESSIONS || [], ...Object.values(A.COURSE_SESSIONS || {})).forEach((s) => { if (s && s.src === 'olms' && S0.lessons) delete S0.lessons[s.id]; });
+    S0.contentRev = REV; if (S0.demo) S0.demo = 'cu'; store.save();
+  }
   A.demo.ensure();
   /* Để tab mở qua đêm: quay lại tab khi đã sang ngày mới thì dựng lại và tải lại trang */
   if (!window.ITTS_ADMIN) document.addEventListener('visibilitychange', () => { if (!document.hidden && on() && store.get().demo !== stamp()) { A.demo.seed(); location.reload(); } });
