@@ -87,7 +87,7 @@
       S.acting = true; const pr = F.activate(code, ph, S.cid).then((r) => {
         S.acting = false; if (r.g) S.g = r.g;
         if (r.ok) { const pf = A.store.get().profile; if (pf && !pf.phone) pf.phone = ph; if (g.pct >= 100 && F.mine()[code]) F.dropOrder(F.mine()[code].cids); scrollTo(0, 0); }
-        else if (r.error === 'phone') S.fe = F.tx('errPhone', V(S.g)); else if (r.error === 'devs') S.devErr = true; else if (r.error === 'cid') { S.cid = F.picked[code] = ''; S.cidErr = F.tx('pickGone'); } else if (!/^(off|exp|cid)$/.test(r.error)) A.toast(F.tx(r.error === 'old' ? 'errOld' : 'errNet'), { type: 'err' });
+        else if (r.error === 'phone') S.fe = F.tx('errPhone', V(S.g)); else if (r.error === 'devs') S.devErr = true; else if (r.error === 'cid') { S.cid = F.picked[code] = ''; S[choose(S.g) ? 'cidErr' : 'fe'] = F.tx('pickGone'); } else if (!/^(off|exp|cid)$/.test(r.error)) A.toast(F.tx(r.error === 'old' ? 'errOld' : 'errNet'), { type: 'err' });
         redraw();
       }); const bt = document.querySelector('[data-afiform="act"] button'); if (bt) A.busyBtn(pr, bt);
     };

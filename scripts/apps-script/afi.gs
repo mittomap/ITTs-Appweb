@@ -85,7 +85,7 @@ function afiShut(p, now) {
 var AFI_EXAMS = ['VSTEP', 'APTIS'];
 function afiExams() { var e = mqJson(mqProp('AFI_EXAMS') || 'null', 500); return Array.isArray(e) && e.length ? e : AFI_EXAMS; }
 function afiExOf(cid) { return String(cid).replace(/^lt-/, '').split('-')[0].toUpperCase(); }
-function afiOn(cids) { var E = afiExams(); return (cids || []).filter(function (c) { return E.indexOf(afiExOf(c)) >= 0; }); }
+function afiOn(cids, E) { E = E || afiExams(); return (cids || []).filter(function (c) { return E.indexOf(afiExOf(c)) >= 0; }); }
 function afiCids(g) { return g.pick || g.snap.cids; }
 function afiNoEx(cids) { return 'Đợt này không tặng ' + cids.map(afiExOf).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ') + '.'; }
 function afiProgPub(p) { return { id: p.id, name: p.name, pct: p.pct, cids: afiOn(p.cids).length ? afiOn(p.cids) : p.cids, pick: p.pick, months: p.months, codeDays: p.codeDays, from: p.from, to: p.to, note: p.note }; }
@@ -129,29 +129,35 @@ function afiRun(p) {
 }
 
 /* ---------- Đổi mã đã phát theo đợt tặng ---------- */
-/* Anh yêu cầu 22/12/2026: mã cũ chưa kích hoạt cũng theo đúng khóa của đợt. Chỉ đổi khóa; mức giảm, số tháng, hạn dùng, mã, link giữ nguyên.
-   Lộ trình thì thành mọi kỳ thi của đợt (chọn 1); chặng lẻ giữ nguyên nếu kỳ thi đó còn được tặng. Đã kích hoạt, chờ thanh toán, hết hạn, thu hồi: không đụng */
-function afiFit(cids, pick) {
-  var lt = cids.every(function (c) { return /^lt-/.test(c); }), on = afiOn(cids); if (!lt && on.length) return { cids: on, pick: on.length > 1 ? pick : 'all' };
-  var n = afiExams().map(function (e) { return 'lt-' + e; }); return { cids: n, pick: n.length < 2 ? 'all' : lt && cids.length > 1 ? pick : 'one' };
+/* Anh yêu cầu 22/12/2026: mã cũ chưa kích hoạt cũng theo đúng khóa của đợt. Chương trình theo đợt, mã theo chương trình của nó.
+   Chỉ đổi khóa; mã, link, mức giảm, số tháng, hạn giữ nguyên. Đã nhận (held), đã kích hoạt, chờ thanh toán, hết hạn, thu hồi: không đụng */
+function afiKey(o) { return o.cids.slice().sort().join() + (o.cids.length > 1 ? '|' + o.pick : ''); }
+/* Khóa mới của một chương trình: đang tặng đủ các kỳ thi của đợt cũ (hoặc chuyển lần đầu, wide) thì theo đủ đợt mới; cố ý tặng ít hơn thì giữ phần còn được tặng */
+function afiNext(x, old, E, wide) {
+  var lt = x.cids.every(function (c) { return /^lt-/.test(c); }), on = afiOn(x.cids, E), all = E.map(function (e) { return 'lt-' + e; });
+  var n = !lt ? (on.length ? on : x.cids) : wide || !on.length || x.cids.map(afiExOf).sort().join() === old.slice().sort().join() ? all : on;
+  return { cids: n, pick: n.length < 2 ? 'all' : x.cids.length > 1 ? x.pick : 'one' };
 }
-function afiDiff(x) { var f = afiFit(x.cids, x.pick), k = function (o) { return o.cids.slice().sort().join() + (o.cids.length > 1 ? o.pick : ''); }; return k(f) === k(x) ? null : f; }
-/* codes: đổi cả mã chưa kích hoạt; progs: đổi khóa của chương trình (mã lấy từ nay). dry: chỉ đếm */
-function afiMove(D, now, codes, progs, dry) {
-  var G = codes ? D.G.filter(function (g) { return afiSt(g, now) === 'new' && afiDiff(g.snap); }) : [], P = progs ? D.P.filter(afiDiff) : [];
-  var o = { n: G.length, p: P.length, before: D.G.length, after: D.G.length, at: now }; if (dry || (!G.length && !P.length)) return o;
-  afiBackup(); /* không sao lưu được thì báo lỗi ở đây, chưa ghi gì */
-  P.forEach(function (x) { var f = afiDiff(x); x.cids = f.cids; x.pick = f.pick; afiSave(D, 'P', x); });
-  if (G.length) { var hit = {}, sh = mqTab(AFI_TAB_G, AFI_HEAD_G), ids = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues(), i = 0, j; G.forEach(function (g) { var f = afiDiff(g.snap); g.snap.cids = f.cids; g.snap.pick = f.pick; hit[g.id] = g; });
+/* o: { old, E: đợt cũ, đợt mới; codes: đổi cả mã đã phát; wide; dry: chỉ đếm; bk: hàm sao lưu } */
+function afiMove(D, now, o) {
+  var next = {}, P = D.P.filter(function (x) { next[x.id] = afiNext(x, o.old, o.E, o.wide); return afiKey(next[x.id]) !== afiKey(x); });
+  var pick = function (L) { return L.filter(function (g) { var n = next[g.p]; return n && !g.held && afiSt(g, now) === 'new' && afiKey(n) !== afiKey(g.snap); }); }, sum = function (L) { var c = {}; L.forEach(function (g) { var k = afiSt(g, now); c[k] = (c[k] || 0) + 1; }); return JSON.stringify(['new', 'claim', 'act', 'exp', 'off'].map(function (k) { return c[k] || 0; })); };
+  var G = pick(D.G), st = sum(D.G), r = { n: G.length, p: P.length, before: D.G.length, after: D.G.length, ok: 1, at: now }; if (!o.codes) { r.n = 0; G = []; } if (o.dry || (!G.length && !P.length)) return r;
+  if (o.bk) o.bk(); /* không sao lưu được thì dừng ở đây, chưa ghi gì */
+  P.forEach(function (x) { x.cids = next[x.id].cids; x.pick = next[x.id].pick; afiSave(D, 'P', x); });
+  if (G.length) { var hit = {}, sh = mqTab(AFI_TAB_G, AFI_HEAD_G), ids = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues(), i = 0, j; G.forEach(function (g) { g.snap.cids = next[g.p].cids; g.snap.pick = next[g.p].pick; hit[g.id] = g; });
     while (i < ids.length) { if (!hit[ids[i][0]]) { i++; continue; } j = i; var rows = []; while (j < ids.length && hit[ids[j][0]]) rows.push(afiRow(D, 'G', hit[ids[j++][0]])); sh.getRange(i + 2, 1, rows.length, rows[0].length).setValues(rows); i = j; } }
-  SpreadsheetApp.flush(); o.after = afiLoad().G.length; return o;
+  SpreadsheetApp.flush(); var N = afiLoad(); r.after = N.G.length; r.ok = r.after === r.before && N.bad <= D.bad && sum(N.G) === st && (!o.codes || !pick(N.G).length) ? 1 : 0; return r; /* đối chiếu: đủ số mã, số mã theo từng trạng thái như cũ, không còn mã nào lệch */
 }
 function afiBackup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), t = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd-MM-yyyy HHmmss');
-  [[AFI_TAB_P, 'chuong trinh'], [AFI_TAB_G, 'suat']].forEach(function (v) { var sh = ss.getSheetByName(v[0]); if (sh) sh.copyTo(ss).setName('Sao luu ' + v[1] + ' ' + t).hideSheet(); });
+  [[AFI_TAB_P, 'chuong trinh'], [AFI_TAB_G, 'suat']].forEach(function (v) { var sh = ss.getSheetByName(v[0]), c = sh && sh.copyTo(ss); if (!c) return; try { c.setName('Sao luu ' + v[1] + ' ' + t); } catch (e) { ss.deleteSheet(c); throw e; } c.hideSheet(); });
 }
-/* Chuyển một lần cho mọi mã phát trước khi có kỳ thi theo đợt. Kết quả (số mã) lưu ở AFI_MIG, xem bằng mentor_afi_ping */
-function afiMig(now) { PropertiesService.getScriptProperties().setProperty('AFI_MIG', JSON.stringify(afiMove(afiLoad(), now, true, true))); }
+/* Chuyển một lần cho mọi mã phát trước khi có kỳ thi theo đợt. Kết quả (số mã) lưu ở AFI_MIG, xem bằng mentor_afi_ping. Lỗi thì lần gọi sau làm tiếp, tối đa 3 lần, chỉ sao lưu một lần */
+function afiMig(now) {
+  var S = PropertiesService.getScriptProperties(), k = +mqProp('AFI_MIG_TRY') || 0; if (k >= 3) { S.setProperty('AFI_MIG', JSON.stringify({ ok: 0, at: now })); return; } S.setProperty('AFI_MIG_TRY', String(k + 1));
+  var E = afiExams(), r = afiMove(afiLoad(), now, { old: E, E: E, codes: true, wide: true, bk: function () { if (!mqProp('AFI_MIG_BK')) { afiBackup(); S.setProperty('AFI_MIG_BK', '1'); } } }); S.setProperty('AFI_MIG', JSON.stringify(r)); S.deleteProperty('AFI_MIG_TRY');
+}
 
 /* ---------- Chương trình Đại học Văn Hiến ---------- */
 /* Anh yêu cầu 22/12/2026: một chương trình có sẵn, chạy đúng như chương trình thật (cùng Sheet, cùng luật) để xem trọn luồng; tên người, số điện thoại đều là giả.
@@ -216,10 +222,11 @@ function afiAdmin(act, p, now) {
     afiSave(D, 'P', x);
   } else if (act === 'exams') { /* đổi các kỳ thi được tặng của đợt này */
     v = mqJson(p.v, 500); v = (Array.isArray(v) ? v : []).map(function (e) { return String(e).toUpperCase(); }).filter(function (e, i, a) { return /^[A-Z0-9]{2,20}$/.test(e) && a.indexOf(e) === i; }).slice(0, 12); if (!v.length) return afiErr('Chọn ít nhất một kỳ thi được tặng.');
-    /* dry: chỉ đếm số mã chưa kích hoạt sẽ đổi; all: đổi cả các mã đó. Khóa của chương trình thì theo đợt mới khi danh sách kỳ thi thay đổi */
-    var S = PropertiesService.getScriptProperties(), old = mqProp('AFI_EXAMS'), chg = afiExams().slice().sort().join() !== v.slice().sort().join(), all = p.all === '1', mv; S.setProperty('AFI_EXAMS', JSON.stringify(v));
-    if (p.dry === '1') { mv = afiMove(D, now, true, chg, true); S.setProperty('AFI_EXAMS', old || JSON.stringify(AFI_EXAMS)); return { ok: true, n: mv.n, p: mv.p }; }
-    try { mv = afiMove(D, now, all, chg || all); } catch (e) { S.setProperty('AFI_EXAMS', old || JSON.stringify(AFI_EXAMS)); return afiErr('Chưa sao lưu được dữ liệu nên chưa đổi gì. Bạn thử lại sau ít phút.'); }
+    /* dry: chỉ đếm số mã chưa kích hoạt sẽ đổi; all: đổi cả các mã đó. Đợt mới chỉ ghi sau khi đổi xong; đứt giữa chừng thì lưu lại là làm tiếp phần còn thiếu */
+    var bk = 0, o = { old: afiExams(), E: v, codes: p.all === '1' || p.dry === '1', dry: p.dry === '1', bk: function () { afiBackup(); bk = 1; } }, mv;
+    try { mv = afiMove(D, now, o); } catch (e) { return afiErr(bk ? 'Máy chủ dừng giữa chừng, một số mã chưa đổi xong. Bạn bấm Lưu lần nữa để làm tiếp.' : 'Chưa sao lưu được dữ liệu nên chưa đổi gì. Bạn thử lại sau ít phút.'); }
+    if (o.dry) return { ok: true, n: mv.n, p: mv.p };
+    PropertiesService.getScriptProperties().setProperty('AFI_EXAMS', JSON.stringify(v));
     var rv = afiAdminView(afiLoad(), now); rv.mv = mv; return rv;
   } else if (act === 'vhdel') { afiSeedDel(); D = afiLoad();
   } else if (act === 'vhnew') { afiSeed(now); D = afiLoad();
@@ -361,7 +368,7 @@ function afiUse(act, p, now) {
     if (g.ph && ph !== g.ph) return afiErr('phone', { g: afiMember(D, g, dev, now) });
     if (g.devs.indexOf(dev) < 0) {
       if (g.devs.length >= g.snap.devs) return afiErr('devs', { g: afiMember(D, g, dev, now) });
-      if (!g.actAt) { var can = afiCids(g); if (p.cid && g.snap.pick === 'one' && can.indexOf(p.cid) < 0) return afiErr('cid', { g: afiMember(D, g, dev, now) }); 
+      if (!g.actAt) { var can = afiCids(g); if (p.cid && can.indexOf(p.cid) < 0) return afiErr('cid', { g: afiMember(D, g, dev, now) }); 
         /* Tạo tài khoản xong, chưa chọn khóa: giữ mã cho số này, chưa mở khóa nào, chưa tính là một máy */
         if (!p.cid && g.snap.pick === 'one' && !g.pick && can.length > 1) { if (!g.held) { g.held = now; g.ph = ph; g.n = afiStr(p.name, 60); afiSave(D, 'G', g); } return { ok: true, g: afiMember(D, g, dev, now) }; }
         if (g.snap.pick === 'one' && !g.pick && can.length === 1) g.pick = can.slice(); }

@@ -21,7 +21,7 @@
   /* Chương trình đó đã bị xóa thì tự ẩn nút, không chờ Xuất bản. Hỏi máy chủ một lần mỗi lượt mở app */
   let asked = false; const noVh = () => { try { sessionStorage.setItem(NOVH, '1'); } catch (e) { /* bỏ qua */ } if (A.rerenderView) A.rerenderView(); };
   const askVh = () => { if (asked || !demoOn()) return; asked = true; send('ping').then((r) => { if (r.ok && r.vh === false) noVh(); }); };
-  const sampleCode = () => send('me', { tok: DEMO_TOK }).then((r) => { if (r.error === 'tok') { noVh(); return { ok: false, error: 'het' }; } if (!r.ok) return r; const now = Date.now(), N = r.grants.filter((g) => g.st === 'new' && (!g.until || g.until - now > 864e5)), G = N[Math.floor(Math.random() * N.length)]; if (G) return { ok: true, c: G.c };
+  const sampleCode = () => send('me', { tok: DEMO_TOK }).then((r) => { if (r.error === 'tok') { noVh(); return { ok: false, error: 'het' }; } if (!r.ok) return r; const now = Date.now(), N = r.grants.filter((g) => g.st === 'new' && !g.held && (!g.until || g.until - now > 864e5)), G = N[Math.floor(Math.random() * N.length)]; if (G) return { ok: true, c: G.c };
     const p = r.progs.find((x) => !x.shut && x.left > 0); return p ? send('give', { tok: DEMO_TOK, prog: p.id, n: 1 }).then((q) => (q.ok ? { ok: true, c: q.grants.find((g) => q.added.includes(g.id)).c } : q)) : { ok: false, error: 'het' }; });
 
   const api = () => { const u = String(cfg().api || '').trim() || String((A.MENTOR_ROOM || {}).api || '').trim(); return /^https:\/\/\S+$/.test(u) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u) ? u : ''; };
