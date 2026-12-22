@@ -323,7 +323,7 @@
       P(Q, 'Làm quen trang quản trị', 'nhap-xuat-ban', 'Lưu nháp, xem trước và xuất bản',
         'Mọi thay đổi đều đi qua ba bước dưới đây. Nếu bạn đã sửa mà học viên chưa thấy, thường là do còn thiếu bước xuất bản.', [
           I('Bước 1: Xem trước', 'Bạn bật Xem trước bản nháp ở thanh trên rồi mở app trên máy này để kiểm tra. Học viên khác chưa bị ảnh hưởng.', 'pub-preview'),
-          I('Bước 2: Gửi đi xuất bản', 'Bạn bấm Tải file để gửi, gửi file cho người phụ trách kỹ thuật đưa lên website, xong thì bấm Đánh dấu đã xuất bản. Trước đó học viên vẫn thấy bản cũ.', 'pub-file'),
+          I('Bước 2: Tải file xuất bản', 'Bạn bấm Tải file xuất bản, gửi file cho người phụ trách kỹ thuật đưa lên website, xong thì bấm Đánh dấu đã xuất bản. Trước đó học viên vẫn thấy bản cũ.', 'pub-file'),
           I('Bước 3: Sao lưu', 'Bản nháp chỉ nằm trong trình duyệt này nên bạn nên tải bản sao lưu sau mỗi buổi làm việc. Khi sang máy khác, bạn chọn Nhập từ file sao lưu.', 'pub-backup'),
           I('Mục có thay đổi', 'Chấm màu trên menu cho biết mục nào đang có bản nháp.', 'm-publish')
         ], 'Khi bạn bấm Lưu thay đổi, nội dung thành bản nháp và chỉ máy này thấy. Học viên thấy sau khi bạn xuất bản.', '#/xuat-ban'),
@@ -348,8 +348,8 @@
           I('Sửa câu', 'Bạn điền đề, phương án và lời giải thích, rồi bấm chữ cái để chọn đáp án đúng. Câu nào thiếu thông tin sẽ có cảnh báo màu đỏ.', '2|st-form'),
           I('Xem trước như học viên', 'Khung bên phải chạy đúng app của học viên, bạn sửa tới đâu là thấy tới đó.', '2|st-pv'),
           I('Tự lưu nháp, Hoàn tác', 'Trình soạn tự lưu nháp. Nếu lỡ tay, bạn bấm Hoàn tác (Ctrl+Z).', '2|st-status'),
-          I('Gửi đi xuất bản', 'Khi không còn lỗi, bạn bấm đây để tải file và gửi cho người phụ trách kỹ thuật.', '2|st-publish')
-        ], 'Bấm số lỗi cạnh nút Gửi đi xuất bản để nhảy tới từng câu còn thiếu.', '#/soan/khoa-hoc'),
+          I('Tải file xuất bản', 'Khi không còn lỗi, bạn bấm đây để tải file và gửi cho người phụ trách kỹ thuật.', '2|st-publish')
+        ], 'Bấm số lỗi cạnh nút Tải file xuất bản để nhảy tới từng câu còn thiếu.', '#/soan/khoa-hoc'),
       P(Q, 'Soạn nội dung', 'dan-handout', 'Dán nhanh cả bài từ handout Word, Excel',
         'Khi đã có handout và muốn đưa vào app thay vì gõ từng câu.', [
           I('Mở đúng phần', 'Trong trình soạn chọn buổi và phần cần thêm.', '1|st-tree'),

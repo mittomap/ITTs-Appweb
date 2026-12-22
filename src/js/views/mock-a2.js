@@ -87,7 +87,7 @@
     const KEY2 = (si) => 'a2:' + T.id + ':' + si + ':' + (D.tab || 0);
     const qa = (si, q, hl) => `${A.rl.q(KEY2(si), q.n, hl)}`;
     /* Hỏi Mentor câu này chỉ có ở màn xem lại sau khi nộp (đang thi thì không) */
-    const askOf = (si, q, text) => { const v = sel(si, q); return A.askCtx({ where: `Thi thử · ${T.title} · ${SX[si] ? NAMES[SX[si].k] || '' : ''} câu ${q.n}`.replace(' ·  câu', ' · câu'), part: SX[si] ? SX[si].k : '', q: text || q.q || '', mine: v == null || v === '' ? 'Bỏ trống' : q.opts ? A.optTxt(q.opts, v) : String(v), right: q.opts ? A.optTxt(q.opts, q.a) : '' }, 'sm'); };
+    const askOf = (si, q, text) => { const v = sel(si, q); return A.askCtx({ where: `Thi thử · ${T.title} · ${SX[si] ? NAMES[SX[si].k] || '' : ''} câu ${q.n}`.replace(' ·  câu', ' · câu'), part: SX[si] ? SX[si].k : '', q: text || q.q || '', mine: v == null || v === '' ? 'Bỏ trống' : q.opts ? A.optTxt(q.opts, v) : String(v), right: q.opts ? A.optTxt(q.opts, q.a) : '', opts: q.opts }, 'sm'); };
     const qh = (si, q, text, done, hl) => `<div class="eq-h"><h4>${q.n}.${text ? ' ' + esc(text) : ''}</h4><div class="rl-acts">${done ? A.rl.chip(hl) + askOf(si, q, text) : A.rl.flagBtn(D.fl[si + ':' + q.n], `data-flag="${si}:${q.n}"`)}</div></div>`;
     /* Phần 'qt': một câu bất kỳ của qt.js. Đang thi không hiện gì về đúng sai; xem lại thì đáp án hiện ngay trong câu */
     function qtCard(si, q, done) {

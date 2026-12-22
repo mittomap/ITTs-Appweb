@@ -115,7 +115,7 @@
     /* Hỏi Mentor câu này chỉ có ở màn xem lại sau khi nộp (đang thi thì không, như phòng thi thật) */
     function qHead(i, text, tag, done, list) {
       const q = (tag === 'L' ? LI : RI)[i] || {}, pk = (tag === 'L' ? D.pL : D.pR)[i];
-      const ask = done ? A.askCtx({ where: `Thi thử · ${T.title} · ${tag === 'L' ? 'Nghe' : 'Đọc'} câu ${i + 1}`, part: tag === 'L' ? 'listen' : 'reading', q: text || '', mine: pk == null ? 'Chưa làm' : A.optTxt(q.opts, pk), right: A.optTxt(q.opts, q.a) }, 'sm') : '';
+      const ask = done ? A.askCtx({ where: `Thi thử · ${T.title} · ${tag === 'L' ? 'Nghe' : 'Đọc'} câu ${i + 1}`, part: tag === 'L' ? 'listen' : 'reading', q: text || '', mine: pk == null ? 'Chưa làm' : A.optTxt(q.opts, pk), right: A.optTxt(q.opts, q.a), opts: q.opts }, 'sm') : '';
       return `<div class="eq-h"><h4>${i + 1}. ${esc(text)}</h4><div class="rl-acts">${done ? A.rl.chip(list) + ask : A.rl.flagBtn(D.fl[tag + i], `data-flag="${tag + i}"`)}</div></div>`;
     }
     function audioBtn(g, text, label, done) {

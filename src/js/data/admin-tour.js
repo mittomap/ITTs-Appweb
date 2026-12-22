@@ -38,7 +38,7 @@
     S('soan', 'st-pv', 'Xem trước như học viên', 'Khung này chạy đúng app của học viên nên bạn sửa tới đâu là thấy tới đó. Bạn đổi được sang điện thoại hoặc máy tính, và kéo mép để chỉnh độ rộng.'),
     S('soan', 'st-status', 'Tự lưu nháp', 'Trình soạn tự lưu vào bản nháp trên máy này nên bạn không cần bấm Lưu. Nếu lỡ tay, bạn bấm Hoàn tác (Ctrl+Z) ngay bên cạnh.'),
     S('soan', 'st-errs', 'Kiểm tra lỗi', 'Khi còn lỗi, ví dụ câu thiếu đáp án, bạn chưa xuất bản được. Bạn bấm vào đây để xem danh sách lỗi và tới từng chỗ cần sửa.', 'think'),
-    S('soan', 'st-publish', 'Gửi đi xuất bản', 'Xong thì bấm đây để tải file và gửi cho người phụ trách kỹ thuật. File được đưa lên app thì học viên mới thấy.', 'win'),
+    S('soan', 'st-publish', 'Tải file xuất bản', 'Xong thì bấm đây để tải file và gửi cho người phụ trách kỹ thuật. File được đưa lên app thì học viên mới thấy.', 'win'),
 
     /* Trình soạn: Luyện tập */
     S('soan-lt', 'st-tree', 'Chọn khóa và kỹ năng', 'Đề luyện được xếp theo khóa, rồi theo kỹ năng Nghe, Đọc, Viết, Nói. Mục Tổng hợp là các đề có nhiều dạng bài. Bạn bấm vào một đề để sửa.', 'hi'),
@@ -206,7 +206,7 @@
     G('Bán hàng', 'Cài tài khoản nhận tiền', 'Trước khi mở bán thật.', [
       'Mở Bán hàng › Thanh toán.', 'Điền ngân hàng, số tài khoản, tên chủ tài khoản: app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'Đặt tiền tố nội dung chuyển khoản và số phút giữ đơn.', 'MoMo, ZaloPay, VNPay đang tắt sẵn, chỉ bật khi đã nối cổng thật.', 'Khi học viên chuyển khoản xong, đơn hiện ở Việc cần xử lý › Đơn chuyển khoản. Bạn đối chiếu sao kê rồi bấm Xác nhận đã nhận tiền, tài khoản của học viên sẽ tự kích hoạt.', 'Lưu, xuất bản, rồi thử một đơn trên app.'], '#/thanh-toan', 'payment'),
     G('Học viên & kỳ thi', 'Xử lý phản ánh của học viên', 'Mỗi ngày, khi menu Phản ánh có số đỏ.', [
-      'Mở Phản ánh của học viên (mặc định lọc Mới).', 'Đọc vị trí và mô tả, bấm Sửa câu này để mở đúng câu.', 'Lời phản ánh ghim ở đầu trình soạn. Sửa xong bấm Đã sửa ở đó; phản ánh không đúng thì về danh sách chọn Bỏ qua.', 'Nhớ gửi đi xuất bản để học viên thấy bản đã sửa.'], '#/phan-anh', 'reports'),
+      'Mở Phản ánh của học viên (mặc định lọc Mới).', 'Đọc vị trí và mô tả, bấm Sửa câu này để mở đúng câu.', 'Lời phản ánh ghim ở đầu trình soạn. Sửa xong bấm Đã sửa ở đó; phản ánh không đúng thì về danh sách chọn Bỏ qua.', 'Nhớ tải file xuất bản để học viên thấy bản đã sửa.'], '#/phan-anh', 'reports'),
     G('Bán hàng', 'Gọi lại học viên cần tư vấn', 'Mỗi ngày, khi menu Yêu cầu tư vấn có số đỏ.', [
       'Mở Yêu cầu tư vấn (mặc định lọc Mới).', 'Gọi hoặc nhắn Zalo theo số điện thoại, xem cột Đang xem và Muốn hỏi để biết học viên quan tâm gói nào.', 'Đổi trạng thái thành Đã liên hệ; học viên mua thì Đã mua, không mua thì Chưa mua.', 'Muốn đổi chữ hoặc tạm ẩn lựa chọn này trong app, bạn vào Bán hàng › Hỏi tư vấn trước.'], '#/yeu-cau-tu-van', 'consults'),
     G('Học viên & kỳ thi', 'Theo dõi Mentor đang trực', 'Trong ca trực (mặc định 9:00–12:00 và 15:00–20:00), khi cần xem các phòng.', [
@@ -228,7 +228,7 @@
     G('Bạn đồng hành & hướng dẫn', 'Sửa hướng dẫn cho người quản trị', 'Khi bàn giao cho người mới hoặc đổi cách làm.', [
       'Mở Hướng dẫn nhân sự › Tour quản trị & Mentor › thẻ Trang quản trị (các bước chạy trên từng trang), hoặc thẻ Sửa sổ tay công việc ở trang này.', 'Sửa lời, thêm bước, tắt bước.', 'Bấm Xem thử để chạy ngay, chưa cần lưu. Lưu và xuất bản để máy khác cũng thấy.'], '#/huong-dan-quan-tri', 'tourcfg'),
     G('Lưu & xuất bản', 'Đưa thay đổi tới học viên', 'Sau mỗi đợt sửa.', [
-      'Bấm Lưu thay đổi (trình soạn tự lưu): thay đổi vào bản nháp, chỉ máy này thấy.', 'Bật Xem trước bản nháp, bấm Mở app để kiểm tra.', 'Mở Xuất bản & sao lưu, bấm Tải file để gửi.', 'Gửi file cho người phụ trách kỹ thuật (tên ghi ngay ở trang đó) để đưa lên website.', 'Bấm Đánh dấu đã xuất bản. Học viên đang mở app sẽ được báo có bản mới.'], '#/xuat-ban', 'publish'),
+      'Bấm Lưu thay đổi (trình soạn tự lưu): thay đổi vào bản nháp, chỉ máy này thấy.', 'Bật Xem trước bản nháp, bấm Mở app để kiểm tra.', 'Mở Xuất bản & sao lưu, bấm Tải file xuất bản.', 'Gửi file cho người phụ trách kỹ thuật (tên ghi ngay ở trang đó) để đưa lên website.', 'Bấm Đánh dấu đã xuất bản. Học viên đang mở app sẽ được báo có bản mới.'], '#/xuat-ban', 'publish'),
     G('Lưu & xuất bản', 'Sao lưu, chuyển máy, khôi phục', 'Cuối mỗi buổi làm việc, hoặc khi đổi máy, đổi trình duyệt.', [
       'Mở Xuất bản & sao lưu, bấm Tải bản sao lưu (.json), cất vào Drive hoặc máy.', 'Sang máy khác: mở trang quản trị, Nhập từ file sao lưu, kiểm tra rồi bấm Lưu.', 'Sửa nhầm một mục: mở mục đó, Hoàn tác (nếu chưa lưu) hoặc Về nội dung gốc.', 'Xem ai sửa gì ở Lịch sử thay đổi.'], '#/xuat-ban', 'publish')
   ];
@@ -285,7 +285,7 @@
     'st-pv': { name: 'Trình soạn: khung xem trước', side: 'left' },
     'st-status': { name: 'Trình soạn: Đã lưu nháp, Hoàn tác' },
     'st-errs': { name: 'Trình soạn: nút kiểm tra lỗi' },
-    'st-publish': { name: 'Trình soạn: nút Gửi đi xuất bản' },
+    'st-publish': { name: 'Trình soạn: nút Tải file xuất bản' },
     'rp-filter': { name: 'Phản ánh: lọc theo trạng thái' },
     'rp-table': { name: 'Phản ánh: bảng phản ánh' },
     'cs-filter': { name: 'Yêu cầu tư vấn: lọc theo trạng thái' },
