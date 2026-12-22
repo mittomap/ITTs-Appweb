@@ -47,6 +47,8 @@ function lex(content) {
 
 /* ---------- Câu hỏi ---------- */
 const TFW = [/^(true|đúng|t)$/i, /^(false|sai|f)$/i];
+/* lựa chọn ghi "A a pizza", "B some fish", "C rice": chữ cái đứng đầu theo thứ tự ở mọi lựa chọn thì bỏ */
+const boChu = (o) => (o.length > 2 && o.every((x, i) => new RegExp('^' + 'ABCDEFGH'[i] + ' [\\p{L}“]', 'u').test(x)) ? o.map((x) => x.slice(2)) : o);
 const cut = (t) => T(t).replace(/^[A-H][.)]\s+/, '');
 function choice(p, opts, a, ex) {
   const q = {}; p = T(p);
@@ -59,6 +61,7 @@ function choice(p, opts, a, ex) {
 function mc(q, w) {
   const A = (q.answer || []).filter((x) => T(x.answer)), ex = T(q.explanation);
   let opts = A.map((x) => T(x.answer)); if (opts.length <= 4 && opts.every((o, i) => o.startsWith('ABCD'[i] + '.') || o.startsWith('ABCD'[i] + ')'))) opts = opts.map(cut);
+  if (/^[A-H] \S/.test(opts[0] || '') && !/(?:^|[^A-Za-z])[A-H](?: \(|$| là bẫy)/.test(ex)) opts = boChu(opts);
   const good = A.map((x, i) => (x.correctAnswer ? i : -1)).filter((i) => i >= 0);
   if (opts.length < 2 || !good.length) { W('câu trắc nghiệm thiếu phương án hoặc đáp án', w + ' · ' + T(q.question)); return null; }
   const c = good.length > 1 ? { kind: 'ms', p: T(q.question), opts, a: good, ex } : choice(q.question, opts, good[0], ex);
@@ -160,6 +163,12 @@ function block(b, w) {
   if (t === 'flashcard') return Q.map((q) => ({ kind: 'cards', instr: T(q.question) || 'Xem từ, đoán nghĩa rồi bấm vào thẻ để kiểm tra.', items: (q.cards || []).filter((c) => T(c.word) && T(c.meaning)).map((c) => { const im = media(c.image), r = [T(c.word), T(c.meaning) + (T(c.exampleTranslation) ? ' · ' + T(c.exampleTranslation) : ''), T(c.example) || T(c.phonetic)]; if (im) r.push(im); return r; }) })).filter((p) => p.items.length);
   if (t === 'speakingVstepAptis' || t === 'describePicture') return Q.map((q) => speak(q, w)).filter(Boolean);
   if (t === 'aptisWritingPart2') return Q.map((q) => write(q, w)).filter(Boolean);
+  /* Aptis Writing Part 1 (5 câu, 1–5 từ), Part 3 (nhóm chat 3 người, 30–40 từ): một tình huống nhiều ô viết */
+  if (t === 'aptisWritingPart1' || t === 'aptisWritingPart3') {
+    const boxes = Q.map((q) => [T(q.senderName), T(q.question), +b.minWords || 1, +b.maxWords || 0, T(q.sampleAnswer)]).filter((x) => x[1] && x[4]), ck = crit(b);
+    if (boxes.length < Q.length || !Q.length) W('ô viết thiếu câu hỏi hoặc bài mẫu', w); if (!boxes.length) return [];
+    return [{ kind: 'mw', instr: `Viết câu trả lời vào từng ô${b.timeLimitMinutes ? `, bấm giờ ${b.timeLimitMinutes} phút` : ''}, rồi so với bài mẫu.`, p: '', sit: T(b.prompt), boxes, checks: ck.length ? ck : ['Trả lời đúng câu hỏi', 'Đủ số từ yêu cầu'], ...(T(b.explanation) ? { ex: T(b.explanation) } : {}) }];
+  }
   if (t === 'toeicSpeakingPart1') return Q.map((q) => ({ kind: 'ar', p: T(q.instruction) || 'Nghe và nhắc lại.', s: T(q.passage).replace(/\[(\d+)\]\s*\.?/g, '$1. '), ...(media(q.audio) ? { audio: media(q.audio) } : {}) })).filter((q) => q.s);
   if (t === 'vstepReading') {
     const text = T(b.passageContent) ? String(b.passageContent).split(/\n\s*\n|\s+(?=\[\d+\]\s)/).map(T).filter(Boolean).map((x) => x.replace(/^\[\d+\]\s*/, '')) : [];

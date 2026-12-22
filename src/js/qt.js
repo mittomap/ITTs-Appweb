@@ -278,7 +278,9 @@
   /* viết tắt hay viết đầy đủ (didn't / did not, it's / it is, let's / let us) đều được */
   const full = (x) => norm(x).replace(/\bcan't\b|\bcannot\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/n't\b/g, ' not').replace(/'re\b/g, ' are').replace(/'m\b/g, ' am').replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/\b(it|he|she|that|there|what|where|who|here)'s\b/g, '$1 is').replace(/\blet's\b/g, 'let us'); /* 'd: có thể là would hoặc had */
   const fulls = (x) => { const t = full(x); return /\b(i|you|he|she|it|we|they|there|who)'d\b/.test(t) ? [t.replace(/'d\b/g, ' would'), t.replace(/'d\b/g, ' had')] : [t]; };
-  const okText = (v, a, acc) => !blank(v) && [a].concat(acc || []).some((x) => !blank(x) && (norm(x) === norm(v) || fulls(x).some((t) => fulls(v).includes(t))));
+  /* tên riêng tiếng Việt gõ không dấu (Da Lat = Đà Lạt) cũng đúng */
+  const khongDau = (x) => norm(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  const okText = (v, a, acc) => !blank(v) && [a].concat(acc || []).some((x) => !blank(x) && (norm(x) === norm(v) || fulls(x).some((t) => fulls(v).includes(t) || fulls(v).some((u) => khongDau(u) === khongDau(t)))));
   /* Trả lời ngắn sau bài đọc, nghe (loose): viết đủ ý là đúng, không bắt đúng từng chữ (có từ 60% số từ của một đáp án) */
   const okOpen = (q, s) => okText(s.text, q.a, q.acc) || (!!q.loose && !blank(s.text) && [q.a].concat(q.acc || []).some((x) => sayScore(x, s.text) >= 0.6));
   /* So câu đọc to với câu chuẩn: tỉ lệ từ của câu chuẩn có trong lời nhận được (đúng thứ tự gần đúng) */

@@ -4,6 +4,7 @@
    THEM: [khóa/buổi, chữ trong câu hỏi, các đáp án cũng nhận] */
 const b1 = 'vstep-b1/', b2 = 'vstep-b2/', N = (a) => (Array.isArray(a) ? a : [a]);
 const THAY = [
+  [b2 + 15, 'Đoạn B Phần 6, 16 từ', 'Đoạn B Phần 6, 17 từ'],
   /* từ được hỏi có hai chỗ trong đoạn → nói rõ chỗ nào */
   [b1 + 23, 'in “when they talk to real people” (paragraph 3)', 'in “because they were too long” (paragraph 3)'],
   [b1 + 25, 'The word “them” in paragraph 3 refers to', 'The word “them” in “who runs one of them” (paragraph 3) refers to'],
@@ -13,7 +14,6 @@ const THAY = [
   [b1 + 16, '- Đừng chỉ ghi đáp án đúng. Hãy ghi vì sao mình sai.', '- Số Question tính liền cả đề Buổi 15: Nghe Phần 1 là 1–8, Ngân và Phong là 9–12, Phỏng vấn Tú là 13–16, Đọc bài 1 là 17–26, Đọc bài 2 là 27–36.\n- Đừng chỉ ghi đáp án đúng. Hãy ghi vì sao mình sai.'],
   [b1 + 15, /^Ngân và Phong$/, 'Ngân và Phong (Questions 9–12)'], [b1 + 15, /^Phỏng vấn Tú$/, 'Phỏng vấn Tú (Questions 13–16)'],
   [b1 + 17, /^Câu 4$/, 'Câu 1'], [b1 + 17, /^Câu 5$/, 'Câu 2'], [b1 + 17, /^Câu 6$/, 'Câu 3'], [b1 + 17, /^Câu 7$/, 'Câu 4'],
-  [b2 + 15, 'viết câu tóm tắt tối đa 20 từ (câu 1). Bước 3: đọc cả bài, trả lời câu 2–6. Bước 4: so câu tóm tắt với bài mẫu.', 'viết nháp câu tóm tắt tối đa 20 từ. Bước 3: đọc cả bài, trả lời câu 1–5. Bước 4: sang hoạt động 2, gõ câu tóm tắt rồi so với bài mẫu.'], [b2 + 15, 'Đoạn B Phần 6, 16 từ', 'Đoạn B Phần 6, 17 từ'],
   /* app không giữ bản ghi âm của buổi trước */
   [b1 + 16, 'Nghe lại file ghi âm Buổi 15. Chọn 2 câu chưa tốt nhất để làm lại.', 'Nhớ lại 2 câu bạn trả lời chưa tốt ở Buổi 15 rồi làm lại ở đây.'], [b1 + 9, 'Nghe lại bài ghi âm của bạn ở Phần 6 và soi 3 lỗi này.', 'Nhớ lại các câu bạn vừa nói ở Phần 6 và soi 3 lỗi này.'],
   [b1 + 15, 'file ghi âm Nói kèm điểm tự chấm', 'điểm tự chấm phần Nói'], [b1 + 15, 'Nghe lại bản ghi âm, viết ra 3 câu cần sửa', 'Ghi âm lại, nghe ngay rồi viết ra 3 câu cần sửa'],
@@ -60,6 +60,7 @@ const DE = [
   [b2 + 21, 4, 'nhiễm không khí', 'Mỗi câu là một chủ đề. Chọn câu phù hợp nhất cho bài Nói B2.']
 ];
 const THEM = [[b1 + 18, 'Nêu lý do', ['as', 'since']], [b1 + 10, 'ngày/tháng, ví dụ 25/5', ['13/03']], [b1 + 10, 'phân số, ví dụ 1/2', ['¾']], [b1 + 20, '& Thursdays', ['Tuesday']], [b1 + 20, 'Try the tips for', ['one month', '1 month', 'month']], [b1 + 20, 'put phone on the', ['the other side']]];
+const MOI = require('./sua-cau-moi.js'); THAY.push(...MOI.THAY); DE.push(...MOI.DE); THEM.push(...MOI.THEM);
 /* thiếu câu của người A nên cả hai lựa chọn đều đúng: lấy câu A trong lời giải lên đề */
 const CAU_A = /\(A: ([^)]+)\)\s*$/;
 
@@ -76,10 +77,18 @@ module.exports = (R, walk, log) => {
   const B = {}; Object.keys(R).forEach((c) => R[c].forEach((s) => { if (s.src === 'olms') B[c + '/' + s.no] = s; }));
   const het = (...a) => log('câu sửa riêng không còn khớp (OLMS đã đổi), dọn trong sua-cau.js', a.join(' · ').slice(0, 110));
   Object.values(B).forEach((s) => s.parts.forEach((p) => { if (p.key === 'homework' || p._hong) return; const f = doiSo(p); if (!f) return; const L = (x) => x.split('\n').map(f).join('\n'); p.tips = p.tips.map(L); p.pages.forEach((g) => { if (g.text) g.text = g.text.map(L); ['p', 'instr', 'prompt'].forEach((k) => { if (typeof g[k] === 'string') g[k] = L(g[k]); }); }); }));
-  THAY.forEach(([k, a, b]) => { if (!B[k]) return; let n = 0; B[k].parts.forEach((p) => walk(p, (x) => { const y = typeof a === 'string' ? x.split(a).join(b) : x.replace(a, b); if (y !== x) n++; return y; })); if (!n) het(k, a); });
+  THAY.forEach(([k, a, b, so]) => { if (!B[k]) return; let n = 0; B[k].parts.forEach((p, i) => (!so || so === i + 1) && walk(p, (x) => { const y = typeof a === 'string' ? x.split(a).join(b) : x.replace(a, b); if (y !== x) n++; return y; })); if (!n) het(k, a); });
   const trang = (k, f) => (B[k] ? B[k].parts.flatMap((p, i) => p.pages.filter((g) => f(g, i + 1))) : []);
-  DE.forEach(([k, n, x, de]) => { if (!B[k]) return; const G = trang(k, (g, i) => i === n && g.qs && g.qs.some((q) => [q.p, q.s, ...(q.opts || [])].join('\n').includes(x))); if (!G.length) het(k, n, x); G.forEach((g) => { g.p = de; }); });
-  THEM.forEach(([k, x, acc]) => { if (!B[k]) return; let n = 0; trang(k, () => 1).forEach((g) => N(g.qs || g).forEach((q) => { if (!(q.p || '').includes(x)) return; if (q.kind === 'open') { q.acc = [...new Set((q.acc || []).concat(acc))]; n++; } else if (q.kind === 'fill') { q.blanks[0][1] = [...new Set((q.blanks[0][1] || []).concat(acc))]; n++; } })); if (!n) het(k, x); });
+  DE.forEach(([k, n, x, de, q1]) => { if (!B[k]) return; const G = trang(k, (g, i) => i === n && g.qs && g.qs.some((q, j) => [j ? '' : g.p, q.p, q.s, ...(q.opts || [])].join('\n').includes(x)) || (i === n && g.kind === 'match' && JSON.stringify(g).includes(x))); if (!G.length) het(k, n, x); G.forEach((g) => { g.p = de; if (q1 != null) g.qs[0].p = q1; }); });
+  const cau = (k, x, f) => { let n = 0; trang(k, () => 1).forEach((g) => N(g.qs || g).forEach((q) => { if (![q.p, q.s, q.a].join('\n').includes(x)) return; f(q); n++; })); if (!n) het(k, x); };
+  THEM.forEach(([k, x, acc, o]) => { if (B[k]) cau(k, x, (q) => { if (q.kind === 'open') q.acc = [...new Set((q.acc || []).concat(acc))]; else if (q.kind === 'fill') { const b = q.blanks[o || 0]; if (b) b[1] = [...new Set((b[1] || []).concat(acc))]; } }); });
+  MOI.CAU.forEach(([k, x, de]) => { if (B[k]) cau(k, x, (q) => { q.p = de; }); });
+  MOI.BOT.forEach(([k, x, o, bo]) => { if (B[k]) cau(k, x, (q) => { if (q.blanks && q.blanks[o]) q.blanks[o][1] = q.blanks[o][1].filter((y) => !bo.includes(y)); }); });
+  MOI.TIEUCHI.forEach(([k, x, cu, moi]) => { if (!B[k]) return; let n = 0; trang(k, (g) => g.checks && String(g.q || g.prompt || '').includes(x)).forEach((g) => { g.checks = g.checks.map((c) => (c === cu ? (n++, moi) : c)); }); if (!n) het(k, cu); });
+  /* bài mẫu ngắn hơn số từ tối thiểu thì học viên viết đúng như mẫu vẫn bị báo thiếu */
+  Object.values(B).forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => { const n = g.kind === 'write' && g.sample ? g.sample.trim().split(/\s+/).length : 0; if (n && g.min > n) g.min = n; })));
+  /* từ gợi ý nằm ở dòng đầu lời giải đã đưa lên đề (CAU, DE) thì bỏ khỏi lời giải */
+  Object.values(B).forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => (g.qs || []).forEach((q) => { const [d, ...r] = String(q.ex || '').split('\n'); if (r.length && d.length > 8 && / \/ .*\(/.test(d) && (q.p || '').startsWith(d.replace(/\.$/, '').slice(0, 12))) q.ex = r.join('\n'); }))));
   Object.values(B).forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => (g.qs || []).forEach((q) => { const m = q.opts && /^Chọn câu đúng\.?$/.test(q.p || '') && (q.ex || '').match(CAU_A); if (m) { q.p = `A: ${m[1]} B: ___`; q.ex = q.ex.replace(CAU_A, '').trim(); } }))));
   /* câu hỏi "(đoạn A)" mà bài đọc ở trang trước nữa → hiện bài đọc cạnh câu hỏi */
   Object.values(B).forEach((s) => s.parts.forEach((p) => p.pages.forEach((g, i) => { if (!g.qs || g.text || g.audio || g.qs.filter((q) => /\(đoạn [A-H]\)/.test(q.p || '')).length < 3) return; const T = p.pages.slice(0, i).reverse().find((x) => x.text && /^\[A\]/.test(x.text[0])); if (T) { g.title = T.title; g.text = T.text.slice(); g.kind = 'passage'; } })));
