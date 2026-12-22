@@ -4316,6 +4316,10 @@ a.ws-chip{text-decoration:none}
 .gx-opts3{display:flex;flex-direction:column;gap:12px}
 .sh-seg.gx-osug>button[aria-checked="true"]{background:color-mix(in srgb,var(--bac,#C2410C) 6%,transparent);font-weight:600}
 .gx-olate{margin:0;font-size:13.5px;color:var(--ink2)}
+.gx-feeg.gx-feeg1{grid-template-columns:minmax(0,640px)}
+.gx-fex{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}.gx-fex b{font-size:15px}
+.gx-fex.gx-fex0{border-bottom:0;padding-bottom:0;margin-bottom:10px}
+.gx-fzalo{margin:10px 0 0}
 .gx-owait{margin:0;padding:14px 16px;border-radius:16px;background:var(--bg2,#F6F4F1);color:var(--ink2);font-size:14px}
 .gx-orow .gx-ohint{margin:4px 0 0}
 .gx-ofee{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px solid var(--line)}.gx-ofee span{color:var(--ink2);font-size:14px}.gx-ofee b{font-size:20px}
