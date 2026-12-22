@@ -366,7 +366,7 @@
       const c = G.checked;
       if (!c) {
         const can = canCheck(q);
-        if (q.kind === 'tvideo') return `<div class="foot row"><button class="btn b-o" data-act="next">Bỏ qua</button><span class="muted tv-foot">${esc((A.UI_TEXT || {}).tvFoot || 'Xem hết video để ghi nhận kết quả')}</span></div>`;
+        if (q.kind === 'tvideo') return `<div class="foot row"><button class="btn b-o" data-act="next">${esc((A.UI_TEXT || {}).tvBoQua || 'Bỏ qua phần này')}</button><span class="muted tv-foot">${esc((A.UI_TEXT || {}).tvFoot || 'Xem hết video để ghi nhận kết quả')}</span></div>`;
         const thieu = conThieu(q);
         return `<div class="foot row${coThe(q) ? ' f-the' : ''}"><button class="btn b-o" data-act="next">Bỏ qua</button><span class="f-thieu" role="status">${esc(thieu)}</span>${coThe(q) ? `<button class="btn b-g f-sang" data-act="sangcau">${esc(UT('lsSangCau', 'Sang câu hỏi'))}</button>` : ''}${`<button class="btn f-cham ${can || conTrong(q) ? 'b-g' : 'b-x'}" data-act="check" ${can || conTrong(q) ? '' : 'disabled'}>${checkLabel(q)}</button>`}</div>`;
       }
@@ -473,7 +473,7 @@
       const ph = PH(), kindTag = `<span class="tag up ${(KIND[q.kind] || ['', 't-gray'])[1]}">${esc(nhan)}</span>${A.hintBtn && hk ? A.hintBtn('kind:' + hk) : ''}`;
       const redoTag = L.redoN ? `<span class="tag t-amb q-redo">Làm lại câu sai${L.redoN > 1 ? ` ${L.redoAt}/${L.redoN}` : ''}</span>` : ps.redo && ps.redo.includes(ps.qi) ? `<span class="tag t-amb q-redo">Làm lại câu sai${ps.redo.length > 1 ? ` ${ps.redo.indexOf(ps.qi) + 1}/${ps.redo.length}` : ''}</span>` : '';
       const actB = `<div class="qb-acts">${A.askBtn('data-act="askmentor"')}${A.reportBtn({ where: `Buổi ${S.no} · Phần ${L.part + 1} (${part().name}) · Hoạt động ${ps.qi + 1}`, key: CID === A.MAIN_COURSE ? 'VSTEP_SESSIONS' : 'COURSE_SESSIONS', path: (CID === A.MAIN_COURSE ? [] : [CID]).concat([SS.indexOf(S), 'parts', L.part, 'pages', ps.qi]) })}</div>`;
-      const acts = ph ? `<div class="q-more">${kindTag}${actB}</div>` : '';
+      const acts = ph ? `<div class="q-more">${q.kind === 'tvideo' ? '' /* tên bài đã nói là video */ : kindTag}${actB}</div>` : '';
       const meo = A.lessonTips(p, q, G.checked).length > 0, bub = G.checked || meo || ps.again || ps.redo || L.redoN ? '' : (A.hintSay ? A.hintSay((ps.qi === 0 && (noHeart(p) || (!/[,&]/.test(p.name || '') /* phần gộp nhiều kỹ năng: nói theo dạng bài đang mở */ && hopKyNang((A.HINTS || []).find((h) => h && h.id === 'part:' + partKey(p)), q))) ? ['part:' + partKey(p)] : []).concat(hk && !noHeart(p) && !(ph && q.kind === 'passage' && A.qt.haiThe(q)) ? 'kind:' + hk : []), /* lời theo dạng câu có nói mất tim, không đúng ở Mini-test */ sid + ':' + L.part + ':' + ps.qi, p.name) : '') || (ph ? '' : A.buddySay('think', ps.qi + L.part));
       return head + `<div class="card quiz">
         <div class="qtop"><a class="nav q-exit" href="#/khoa-hoc/${CID}" aria-label="${esc((A.UI_TEXT || {}).lsExit || 'Thoát về trang khóa học, kết quả vẫn được giữ')}" title="${esc((A.UI_TEXT || {}).lsExit || 'Thoát về trang khóa học, kết quả vẫn được giữ')}">${X}<span aria-hidden="true">${esc((A.UI_TEXT || {}).lsExitShort || 'Thoát')}</span></a>

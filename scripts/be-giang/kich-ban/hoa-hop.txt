@@ -15,6 +15,13 @@ cam: [[The list of new products is on the desk.]]
 cam: Cái gì ở trên bàn? Danh sách, không phải sản phẩm. Vì vậy động từ là [[is.]]
 + {n:danh từ chính} + of ... + {v:động từ}
 cam: Gặp chữ [[of,]] bạn nhìn danh từ đứng trước nó.
+bảng: Nhìn danh từ đứng sau of
+cam: Riêng [[most of, some of, all of, a number of]] thì ngược lại, bạn nhìn danh từ đứng sau.
++ most of {n:the employees} {v:are}
++ most of {n:the information} {v:is}
+cam: [[Most of the employees are here,]] nhưng [[most of the information is new.]]
++ {n:the number of} visitors {v:has}
+cam: Còn [[the number of]] là con số nên luôn chia số ít: [[The number of visitors has risen.]]
 cam nghĩ: Câu này thì chọn động từ nào?
 
 == h1a | Results mới là chủ ngữ | no | Chưa đúng động từ
@@ -39,17 +46,17 @@ cam: [[Every order is checked twice.]] Đơn hàng nào cũng được kiểm tr
 cam: Có [[each]] hoặc [[every]] thì động từ chia số ít, dù phía sau có bao nhiêu người đi nữa.
 cam nghĩ: Bạn tìm từ sai trong câu sau nhé.
 
-== h2a | Every ... has to | no | Bạn chạm chưa đúng từ
-bảng: Every đi với has
-+x Every manager and every assistant {s:have} to attend.
+== h2a | Every one ... needs | no | Bạn chạm chưa đúng từ
+bảng: Every one đi với needs
++x Every one of the new printers {s:need} an update.
 cam buồn: Từ đó không sai đâu. Bạn nhìn động từ nhé.
-+v Every manager and every assistant {d:has} to attend.
-cam vui: Hai người nối bằng [[and,]] nhưng có [[every]] nên vẫn chia số ít: [[has to attend.]]
++v Every one of the new printers {d:needs} an update.
+cam vui: Phía sau là [[printers,]] số nhiều, nhưng có [[every one]] nên vẫn chia số ít: [[needs an update.]]
 
-== h2b | Đúng, phải là has | ok | Bạn chạm vào have
-bảng: Every đi với has
-+v Every manager and every assistant {d:has} to attend.
-cam mừng: Tinh mắt ghê! Có [[every]] nên chia số ít: [[has to attend.]]
+== h2b | Đúng, phải là needs | ok | Bạn chạm vào need
+bảng: Every one đi với needs
++v Every one of the new printers {d:needs} an update.
+cam mừng: Tinh mắt ghê! Có [[every one]] nên chia số ít: [[needs an update.]]
 
 == h3 | Either ... or, neither ... nor
 bảng: Nhìn chủ ngữ gần nhất
@@ -98,7 +105,7 @@ cam mừng: Đúng rồi! Che đoạn chen giữa đi là thấy ngay: [[The eng
 bảng: Ba bước chọn động từ
 hình: 🔍
 + 1. Che cụm {k:of, who, which}
-cam: Tóm lại nhé. Một, che cụm bắt đầu bằng [[of, who]] hoặc [[which.]]
+cam: Tóm lại nhé. Một, che cụm bắt đầu bằng [[of, who]] hoặc [[which,]] trừ khi phía trước là [[most, some, all, a number.]]
 + 2. Có {k:each, every} thì số ít
 cam: Hai, có [[each, every]] thì chia số ít.
 + 3. {k:or, nor}: lấy chủ ngữ gần nhất
