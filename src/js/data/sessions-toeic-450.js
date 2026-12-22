@@ -12,7 +12,7 @@
         { key: 'video', name: 'Demo rẽ', title: 'Demo: trả lời đúng hay sai, bài giảng đi hướng khác nhau', mins: 5,
           tips: ['Bạn thử chọn sai ở câu 1 nhé. Bé Cam sẽ giải thích vì sao đáp án đó chưa đúng.', 'Sau đó bấm Làm lại cả phần và chọn đáp án khác. Bạn sẽ nghe một lời giải thích khác.', 'Phần này có bảy câu, mỗi câu là một dạng câu hỏi khác nhau.'],
           pages: [
-            { kind: 'tvideo', fast: true, p: 'Demo: chọn đáp án nào, Bé Cam giải thích đúng đáp án đó', instr: 'Video sẽ dừng {n} lần để hỏi bạn. Bạn thử chọn sai một câu để nghe Bé Cam giải thích nhé.', src: 'assets/toeic/be-tu-loai.mp4',
+            { kind: 'tvideo', fast: true, p: 'Demo: chọn đáp án nào, Bé Cam giải thích đúng đáp án đó', instr: 'Video sẽ dừng {n} lần để hỏi bạn.', src: 'assets/toeic/be-tu-loai.mp4',
               segs: [
                 { id: 'm1', name: 'Mỗi từ loại có một chỗ đứng', note: 'Danh từ đứng trước động từ để nói ai làm, sau động từ để nói làm cái gì: The director opened the meeting.', from: 0, to: 19.6,
                   ask: { kind: 'mc', p: 'The ___ signed the contract yesterday.', opts: ['manage', 'manager', 'managerial', 'managed'], a: 1, ex: 'Sau the và trước động từ signed cần một danh từ chỉ người: manager (người quản lý).' }, goBy: ['m1a', 'm1b', 'm1c', 'm1d'] },

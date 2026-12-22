@@ -3622,7 +3622,7 @@ body:has(.g-top) .afi-vt::before,body:has(.g-top) .afi-vt::after{background:var(
 .tv-qb{flex:1;padding:14px 20px 10px;display:flex;flex-direction:column;gap:10px}
 .tv-k{font-size:13px;font-weight:600;color:var(--mute)}
 .tv-qh{font-size:18px;line-height:1.35;outline:none}
-.tv-qb .opts{gap:10px}.tv-qb .opt{min-height:46px;font-size:15px;box-shadow:none}
+.tv-qb .opts{gap:10px}.tv-qb .opts:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.tv-qb .opt{min-height:46px;font-size:15px;box-shadow:none}
 .tv-qb .sent{margin:0}
 .tv-qf{position:sticky;bottom:0;background:var(--card);z-index:1;border-radius:0 0 16px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
 .tv-qf .btn[hidden]{display:none}.tv-qf .btn:last-child{margin-left:auto}
@@ -3657,8 +3657,8 @@ body:has(.g-top) .afi-vt::before,body:has(.g-top) .afi-vt::after{background:var(
   .tv-stage{--th:480px;background:var(--soft2);margin-inline:-24px;border-radius:0}
   .tv-vid,.tv-stage[data-ph] .tv-vid{height:213px}.tv-cover{gap:7px;padding:56px 12px 8px;font-size:16px}.tv-cover .mascot{width:54px;height:54px}.tv-tt{left:10px;top:8px;max-width:calc(100% - 20px);font-size:13.5px}.tv-fast small{display:none}.tv-cover[hidden]~.tv-tt{padding:3px 10px}.tv-cover[hidden]~.tv-tt small{display:none}
   .tv-dock{height:auto;flex:1;padding:8px 16px}.tv-mark{width:24px;height:38px;margin:-19px 0 0 -12px}.tv-mark i{width:19px;height:19px;font-size:11px}
-  .tv-qb{padding:12px 16px 8px;gap:8px}.tv-qf{padding:10px 16px;gap:8px}.tv-qf .btn{padding-left:14px;padding-right:14px}.tv-bar{padding:0 2px;gap:7px}.tv-time,.tv-cnt{font-size:12.5px}
-  .tv-qb .opts{grid-template-columns:1fr;gap:8px}.tv-qb .opt{min-height:44px;padding:6px 12px}.tv-qh{font-size:17px}
+  .tv-qb{padding:12px 16px 8px;gap:8px}.tv-qf{padding:10px 16px;gap:8px}.tv-qf .btn{padding-left:14px;padding-right:14px}.tv-bar{padding:0 8px;gap:7px}.tv-time,.tv-cnt{font-size:12.5px}
+  .tv-qb .opts,.tv-qb .opts:has(>:nth-child(4):last-child){grid-template-columns:1fr;gap:8px}.tv-qb .opt{min-height:44px;padding:6px 12px}.tv-qh{font-size:17px}
 }
 .tv-nm .tag{white-space:normal}.tv-nm{font-size:15px}.tv-nm .btn{margin-left:10px;vertical-align:middle}.tv-note{font-size:15px;color:var(--mute);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}@media (max-width:700px){.tv-note{display:block}}
 
@@ -3913,7 +3913,7 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
   .topbar.g-top:not(.has-crumb) .g-tnav{margin:0;justify-self:center}
   .topbar.g-top:not(.has-crumb)>:last-child{justify-self:end}
 }
-.g-tn{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;font-weight:600;font-size:15px;color:var(--ink2);text-decoration:none}
+.g-tn{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;font-weight:600;font-size:15px;color:var(--ink2);text-decoration:none;white-space:nowrap}
 .g-tn svg{display:none}
 .g-tn[aria-current=page]{background:var(--redT);color:var(--redI)}
 @media (hover:hover){.g-tn:hover{background:var(--soft2)}.g-tn[aria-current=page]:hover{background:var(--redT)}}
@@ -4695,7 +4695,7 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
   .q-n{display:inline-flex;align-items:center;gap:2px;min-width:44px;height:44px;padding:0 6px;border:0;border-radius:10px;background:none;font:inherit;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;flex:none}.q-n svg{width:15px;height:15px}
   .qb{padding:6px 14px 0;gap:8px}.qb h3{font-size:19px}.qb h3.long{font-size:16px}
   .q-redo{align-self:flex-start}
-  .q-body{padding:10px 14px 16px}
+  .q-body{padding:10px 14px 16px}.tv-stage{margin-inline:-14px}
   .q-more{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 14px 10px}.q-more .qb-acts{margin-left:auto}.q-more .hint-q,.q-more .rp-btn{min-width:44px;height:44px;justify-content:center}
   .eq .hint-q{position:relative}.eq .hint-q::after{content:"";position:absolute;inset:-6px}
   .hint-say{flex-wrap:nowrap;margin:0;gap:4px}.hint-say .mascot{display:none}.hint-say p{flex:1;padding:8px 12px;font-size:14px;border:0;border-radius:12px}.hint-say .btn{margin:0;flex:none;min-height:44px;padding:0 10px}
