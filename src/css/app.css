@@ -2495,18 +2495,18 @@ button.tt-card:hover{border-color:var(--line2)}
 .grp-flow>section{flex:var(--n,1) 1 calc(var(--n,1) * 260px + (var(--n,1) - 1) * 16px);min-width:0}
 .grp-flow>section>.grid{flex:1}
 @media (max-width:640px){.grp-flow>section{flex-basis:100%}}
-/* Bảng cấu trúc đề trên điện thoại: mỗi kỹ năng thành một khối, nhãn cột đứng trước giá trị (bảng 4 cột bị ép thành cột chữ hẹp) */
+/* Bảng cấu trúc đề trên điện thoại: mỗi kỹ năng thành một khối, nhãn cột đứng trước giá trị (bảng 4 cột bị ép thành cột chữ hẹp). Chỉ bảng có nhãn data-l; bảng ngữ pháp trong buổi học giữ dạng bảng, còn hàng tiêu đề */
 @media (max-width:640px){
-  table.format thead{display:none}
-  table.format,table.format tbody,table.format tr,table.format td{display:block;width:100%}
-  table.format tr{padding:12px 14px;border-bottom:1px solid var(--line)}
-  table.format tr:last-child{border-bottom:0}
-  table.format td{border:0;padding:3px 0}
-  table.format td:first-child{padding-bottom:8px}
-  table.format td[data-l]{display:grid;grid-template-columns:104px 1fr;gap:10px;font-size:14px}
-  table.format td[data-l]::before{content:attr(data-l);color:var(--mute);font-size:13px}
-  table.format td[data-l]>.tag{justify-self:start}
-  table.format td.co-none{display:none} /* Lịch sử mua: không có mã giới thiệu thì bỏ dòng trên điện thoại */
+  table.format:has([data-l]) thead{display:none}
+  table.format:has([data-l]),table.format:has([data-l]) tbody,table.format:has([data-l]) tr,table.format:has([data-l]) td{display:block;width:100%}
+  table.format:has([data-l]) tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  table.format:has([data-l]) tr:last-child{border-bottom:0}
+  table.format:has([data-l]) td{border:0;padding:3px 0}
+  table.format:has([data-l]) td:first-child{padding-bottom:8px}
+  table.format:has([data-l]) td[data-l]{display:grid;grid-template-columns:104px 1fr;gap:10px;font-size:14px}
+  table.format:has([data-l]) td[data-l]::before{content:attr(data-l);color:var(--mute);font-size:13px}
+  table.format:has([data-l]) td[data-l]>.tag{justify-self:start}
+  table.format:has([data-l]) td.co-none{display:none} /* Lịch sử mua: không có mã giới thiệu thì bỏ dòng trên điện thoại */
   .co-hist td,.co-hist td:nth-child(2),.co-hist td:nth-child(3){white-space:normal;min-width:0}
 }
 /* Dòng gợi ý có icon + chữ có in đậm: icon một cột, chữ chảy liền một khối (trước đây mỗi đoạn chữ bị tách thành một cột) */

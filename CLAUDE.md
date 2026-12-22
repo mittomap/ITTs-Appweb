@@ -74,4 +74,4 @@ Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.htm
 - Mọi chữ / nội dung mới phải sửa được trong admin (thêm vào `src/js/data/settings.js` hoặc dữ liệu tương ứng + ô trong `src/admin/admin.js`), không code cứng. Nháp cũ phải mở được: thiếu khóa mới thì tự điền mặc định.
 - Giao diện hợp từng loại học viên (chỉ một kỳ thi VSTEP / APTIS / TOEIC, nhiều kỳ thi, chưa mua gì).
 - Thay đổi giao diện / luồng: người duyệt độc lập soát (trừ sửa rất nhỏ, mục "Mời người duyệt") trước khi báo; tự chụp ảnh máy tính + điện thoại.
-- Không dùng công cụ remote-browser; kiểm bằng Playwright headless. Video giới thiệu (`scripts/demo-video/`) đang TẠM DỪNG.
+- Không dùng công cụ remote-browser; kiểm bằng Playwright headless. Video giới thiệu tự quay lại mỗi đêm khi app đổi (repo web `docs/video.md`): đổi nút, đổi trang có trong kịch bản `video/canh/` thì sửa kịch bản đó luôn.
