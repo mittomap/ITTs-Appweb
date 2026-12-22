@@ -39,7 +39,7 @@
       cam: 'Mình vừa mở {trang}, bạn tham khảo nhé.',
       dao: 'Mình mở {trang} cho bạn rồi nè, bạn xem thử nha.',
       dau: '{trang} mở rồi đó. Bạn xem kỹ rồi hỏi tiếp nha.',
-      giaHv: 'Học phí nằm ở mục Gói học nha.',
+      giaHv: 'Bạn chọn trình độ xong là thấy học phí nha.',
       here: 'Bạn đang ở {trang} rồi đó.',
       fail: 'Mình chưa mở được {trang}. Bạn bấm lại nút này, hoặc tự mở trong menu giúp mình nha.'
     },

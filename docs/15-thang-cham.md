@@ -1,0 +1,34 @@
+# 15. Thang chấm 10 hạng mục
+
+Chốt 23:30 ngày 22/12/2026, trước lần chấm đầu. Không đổi giữa chừng; muốn đổi thì đánh số bản mới và chấm lại từ đầu. Đích của anh: **mọi hạng mục từ 9/10**.
+
+Điểm chẵn lẻ nội suy giữa các mốc. Không chắc giữa hai mức thì lấy mức thấp. Dưới 9 phải kèm lỗi cụ thể: màn nào, thấy gì, vì sao người học bị ảnh hưởng.
+
+| Hạng mục | 5 | 7 | 9 |
+|---|---|---|---|
+| 1. Hiểu ngay | Phải đọc hết màn mới biết đây là đâu, làm gì | Nhìn 5 giây biết trang này để làm gì, còn phải tìm nút | Nhìn 5 giây biết mình đang ở đâu, việc tiếp theo là gì, nút nào; kể lại đúng khi che màn |
+| 2. Dễ dùng | Có việc không làm được nếu không ai chỉ | Làm được hết, có 1 đến 2 lần khựng hay bấm nhầm | Làm được hết ngay lần đầu, bấm sai thì quay lại được, không mất bài |
+| 3. Đẹp và ấn tượng | Sạch nhưng giống mẫu có sẵn, thẻ xếp đều, nhiều chỗ trống | Có nét riêng ở vài màn, còn màn nhạt | Màn nào cũng có một điểm nhìn chính, nhận ra The Tutors khi che logo, muốn cho bạn xem |
+| 4. Đồng bộ | Cùng một việc mà mỗi trang một kiểu nút, một tên gọi | Lệch ở vài màn phụ | Cùng việc thì cùng nút, cùng tên, cùng chỗ ở app, web, quản trị |
+| 5. Chữ | Nhiều câu dài, câu khẩu hiệu, từ khó | Ngắn, đúng, còn vài câu phải đọc lại | Đọc lướt hiểu ngay, nói như người thật, không câu nào bỏ đi mà không mất gì |
+| 6. Tin cậy | Có con số vênh nhau, lời hứa không có người làm | Không vênh, còn chỗ thiếu bằng chứng hay thiếu người chịu trách nhiệm | Mọi con số khớp, lời hứa nào cũng có người và giờ, điều chưa có thì nói rõ là chưa |
+| 7. Điện thoại | Phải phóng to, chữ hay nút bị che | Dùng được, có màn phải cuộn nhiều hay chật | Một tay làm hết, nút chính trong màn đầu, chữ to 130% vẫn không vỡ |
+| 8. Tốc độ | Hơn 5 giây mới dùng được trên máy yếu, mạng chậm | 3 đến 5 giây; bấm có trễ | Dưới 3 giây thấy nội dung, bấm phản hồi dưới 0,2 giây, mất mạng không mất bài |
+| 9. Nội dung bài | Có câu sai, đáp án sai hoặc giải thích không giúp gì | Đúng, giải thích hiểu được, có buổi còn mỏng | Đúng dạng đề thật, giải thích nói vì sao đúng và vì sao sai, đủ bài để đạt mức đã nói |
+| 10. Trọn hành trình | Có chỗ đứt, phải tự tìm đường | Đi hết được, có chỗ không biết chờ ai | Từ khách lạ tới buổi học đầu và hôm sau quay lại, bước nào cũng biết bước kế |
+
+Tốc độ đo bằng máy (`node scripts/toc-do.js`: máy chậm 4 lần, mạng 3G nhanh), không chấm theo cảm giác.
+
+## Cách chấm
+
+1. Mỗi vòng dùng người chấm mới. Không nói đích là 9, không nói điểm vòng trước, không nói đã sửa gì.
+2. Mỗi hạng mục ít nhất hai người chấm độc lập, lấy **điểm thấp hơn**.
+3. Chấm lẫn mốc: bản app lúc 21:19 ngày 22/12 (commit `8e8a735c`, bản anh chê) với tên giả. Người nào cho bản này ngang hoặc cao hơn bản mới, hoặc từ 8 trở lên ở hạng mục 1, 3 thì bỏ kết quả của người đó. Trước khi chấm, người chấm tự nêu một app học họ cho là 9 và vì sao, để hai người dùng cùng một thước.
+4. Người chấm phải bấm và gõ thật (`scripts/dong-vai.js`), không chỉ nhìn ảnh, trừ nhóm chấm riêng cảm giác 5 giây.
+5. Sửa đúng lỗi họ nêu, không sửa để chiều người chấm. Trái quyết định cũ của anh thì giữ quyết định của anh, ghi lại.
+6. Chỗ cần thứ thật (video giáo viên, số liệu học viên, thử trên iPhone, giá chính thức): ghi đúng điểm, ghi cần gì, dừng ở đó. Không bịa số liệu hay lời khen.
+
+## Bảng điểm
+
+| Vòng | Bản | 1 Hiểu | 2 Dùng | 3 Đẹp | 4 Đồng bộ | 5 Chữ | 6 Tin | 7 ĐT | 8 Tốc | 9 Bài | 10 Trọn |
+|---|---|---|---|---|---|---|---|---|---|---|---|

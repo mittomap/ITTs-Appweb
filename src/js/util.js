@@ -11,6 +11,21 @@ window.App = window.App || {};
      Không nhắc lại tên trang ở nhãn nhỏ phía trên; hướng dẫn phụ đặt ở chỗ dùng (nhãn nút, mẹo lần đầu, tour), không dồn vào đây.
      o: { title, sub (html đã an toàn), eyebrow, mood, lead (html thay cho bé, vd. vòng %), aside (html nút), tour, cls } */
   A.pageHead = (o) => `<section class="card ph${o.cls ? ' ' + o.cls : ''}"${o.tour ? ` data-tour-at="${o.tour}"` : ''}>${o.lead != null ? o.lead : A.cam(o.mood || 'happy', 52)}<div class="ph-tx">${o.eyebrow ? `<div class="eyebrow">${o.eyebrow}</div>` : ''}<h2 class="ph-t">${o.title}</h2>${o.sub ? (o.sub.startsWith('<p class="keep-h">') ? o.sub.replace('<p class="keep-h">', '<p class="ph-sub keep-h">') : `<p class="ph-sub">${o.sub}</p>`) : ''}</div>${o.aside ? `<div class="ph-aside">${o.aside}</div>` : ''}</section>`;
+  /* Khối mở đầu lớn cho các trang chính của học viên (22/12/2026, docs/10 mục "Ấn tượng"): một câu hoặc một con số thật to, MỘT nút đặc màu, bé to đứng ở mép khối.
+     Mỗi trang chỉ một khối. o: { k (dòng nhỏ), t (câu to), s (một dòng phụ), mid (chặng đường, vòng %), cta (html nút chính), more (html lối phụ), mood, say (lời bé), tour, art (html thay bé), cls } . Chữ là html đã an toàn */
+  A.hz = (o) => `<section class="hz${o.cls ? ' ' + o.cls : ''}"${o.tour ? ` data-tour-at="${o.tour}"` : ''}><div class="hz-tx">${o.k ? `<div class="hz-k">${o.k}</div>` : ''}<h2 class="hz-t">${o.t}</h2>${o.s ? `<p class="hz-s">${o.s}</p>` : ''}${o.mid || ''}${o.cta || o.more ? `<div class="hz-a">${o.cta || ''}${o.more || ''}</div>` : ''}</div><div class="hz-be"${o.beTour ? ` data-tour-at="${o.beTour}"` : ''}>${o.say ? `<p class="hz-say">${o.say}</p>` : ''}${o.art || A.cam(o.mood || 'happy', 180)}</div>${o.wide || ''}</section>`;
+  /* Chặng đường từng buổi: mỗi buổi một chấm, đã học thì đặc, buổi kế tiếp to và ghi số. Hơn 40 buổi thì dùng thanh ngang cho đỡ rối */
+  A.hzSteps = (S, total, cur, label, hide) => { const n = Math.max(total || 0, S.length), d = S.filter((x) => A.sessionStats(x).done).length, ci = cur ? S.findIndex((x) => x.id === cur.id) : -1;
+    return `<div class="hz-st" role="img" aria-label="${A.esc(label)}">${n > 40 ? `<div class="bar"><i style="width:${n ? Math.round(d / n * 100) : 0}%"></i></div>` : `<div class="hz-dots">${[...Array(n)].map((_, i) => `<i class="${S[i] && A.sessionStats(S[i]).done ? 'on' : i === ci ? 'cur' : ''}">${i === ci ? S[i].no : ''}</i>`).join('')}</div>`}${hide ? '' : `<small>${A.esc(label)}</small>`}</div>`; };
+  /* Con đường buổi học (trang Khóa học): mỗi buổi một chặng trên đường uốn khúc, bé đứng ở buổi kế tiếp, cờ đích ghi đầu ra. Bấm vào buổi là vào học.
+     Máy tính 8 đến 11 ô một hàng, điện thoại 5 ô; hàng chẵn đi ngược lại nên đường luôn liền. S: các buổi đã có bài, total: tổng số buổi, o: { goal, sub (dưới cờ), link (buổi) => url } */
+  A.hzRoad = (S, total, cur, o) => {
+    const n = Math.max(total || 0, S.length) + 1, at = (i, w) => { const r = Math.floor(i / w), k = i % w; return { r: r + 1, c: (r % 2 ? w - k : k + 1), d: i === n - 1 ? '' : k === w - 1 ? 'd' : r % 2 ? 'l' : 'r' }; };
+    const W = [8, 9, 10, 11].sort((a, b) => (a - n % a) % a - (b - n % b) % b)[0]; /* số ô một hàng: chọn sao cho hàng cuối ít trống nhất */
+    return `<ol class="rd" style="--w:${W}" aria-label="${A.esc(o.label || '')}">${[...Array(n)].map((_, i) => { const a = at(i, W), b = at(i, 5), s = S[i], end = i === n - 1, dn = s && A.sessionStats(s).done, cu = s && cur && s.id === cur.id;
+      const cls = `rd-n${dn ? ' on' : ''}${cu ? ' cur' : ''}${end ? ' end' : ''}${!s && !end ? ' soon' : ''}`, tt = end ? '' : A.esc(s ? A.uiTx('hzLesson', { n: s.no }) + ' · ' + s.title : A.uiTx('hzLesson', { n: i + 1 }) + ' · ' + A.uiTx('hzSoon'));
+      const inn = end ? `<b>${A.icon.flag(20)} ${A.esc(o.goal)}</b>${o.sub ? `<small>${A.esc(o.sub)}</small>` : ''}` : cu ? `${A.cam('hi', 60)}<b>${s.no}</b>` : dn ? A.icon.check(20) : s ? s.no : i + 1;
+      return `<li class="${cls}" style="--r:${a.r};--c:${a.c};--r2:${b.r};--c2:${b.c}" data-d="${a.d}" data-m="${b.d}">${s ? `<a href="${o.link(s)}" title="${tt}" aria-label="${tt}"${cu ? ' aria-current="step"' : ''}>${inn}</a>` : `<span${tt ? ` title="${tt}"` : ''}>${inn}</span>`}</li>`; }).join('')}</ol>`; };
   /* Chia trang dùng chung (docs/10 mục 20) cho mọi danh sách, bảng có thể dài: app học viên, trang quản trị, Cổng Mentor.
      A.pager(id, list, { per, key, admin }) → { rows, html, page, pages }. id: tên danh sách, duy nhất trên trang; key: bộ lọc / ô tìm đang dùng,
      đổi bộ lọc thì về trang 1; admin: nút kiểu trang quản trị; per: số mục mỗi trang (mặc định DISPLAY.perPage / perPageAdmin, sửa ở admin › Cỡ hiển thị).
@@ -243,6 +258,7 @@ window.App = window.App || {};
     bank: (s = 18) => svg('<path d="M3 10l9-6 9 6"/><path d="M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/>', s),
     wallet: (s = 18) => svg('<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M21 9h-6a3 3 0 0 0 0 6h6z"/>', s),
     card: (s = 18) => svg('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>', s),
+    flag: (s = 18) => svg('<path d="M5 22V4"/><path d="M5 4h13l-2.5 4.5L18 13H5"/>', s),
     award: (s = 18) => svg('<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>', s),
     share: (s = 18) => svg('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>', s),
     copy: (s = 16) => svg('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>', s),

@@ -88,7 +88,7 @@
       <p class="muted">${d ? (s ? esc(sessDate(s)) : esc(dmy(d))) : 'Chờ đợt thi tiếp theo'} · ${esc((r.info || {}).fullName || '')}</p></div>${newTag(r)}</div>${progressBar(r)}
       ${r.msg ? `<p class="er-msg"><b>Trung tâm nhắn:</b> ${esc(r.msg)}</p>` : ''}</a>`;
   };
-  const infoBox = () => `<details class="card pad er-info"><summary><b>Lịch thi VSTEP và APTIS có thống nhất toàn quốc không?</b></summary>
+  const infoBox = (open) => `<details class="card pad er-info"${open ? ' open' : ''}><summary><b>Lịch thi VSTEP và APTIS có thống nhất toàn quốc không?</b></summary>
     <div class="er-info-b"><p><b>VSTEP:</b> không có lịch chung. Bộ GD&ĐT cấp phép cho từng trường đại học (khoảng 36 trường); mỗi trường tự quyết định lịch thi, hạn nộp hồ sơ và lệ phí.</p>
     <p><b>APTIS:</b> đề và chứng chỉ của British Council. Các công ty liên kết được Bộ GD&ĐT phê duyệt (VTED, ECOMS, ETE, TEDT, EPIVN, Atlantic Link) tổ chức thi. Thí sinh đăng ký chung qua aptistests.vn, chậm nhất 11 ngày trước ngày thi.</p>
     <p class="muted">Lịch trong app được lấy từ thông báo của đơn vị tổ chức, có ghi nguồn và ngày cập nhật. Lịch có thể thay đổi nên trung tâm sẽ xác nhận lại khi đăng ký giúp bạn.</p></div></details>`;
@@ -97,12 +97,14 @@
     title: 'Đăng ký thi', edit: () => '#/don-vi-thi',
     html() {
       const L = all().slice().reverse(), act = L.filter((r) => !['cert', 'cancelled'].includes(r.status)), old = L.filter((r) => ['cert', 'cancelled'].includes(r.status));
-      return `${A.pageHead({ cls: 'er-hero', title: 'Đăng ký thi VSTEP, APTIS', sub: esc(A.uiTx('erSub')),
+      const top = (o) => (L.length ? A.pageHead(o) : A.hz({ mood: 'hi', t: o.title, s: o.sub, cta: o.aside }));
+      return `${top({ cls: 'er-hero', title: 'Đăng ký thi VSTEP, APTIS', sub: esc(A.uiTx('erSub')),
         aside: (() => { let d = null; try { d = JSON.parse(localStorage.getItem('itts-exam-reg-draft') || 'null'); } catch (e) { d = null; } return d && d.F && d.F.exam ? `<a class="btn b-r" href="${A.url.examRegNew()}">Điền tiếp hồ sơ ${esc(d.F.exam)} đang dở</a>` : `<a class="btn b-r" href="${A.url.examRegNew()}">Đăng ký kỳ thi mới</a>`; })() })}
         ${A.examRegReminder()}
-        <section class="stack"><div class="sec-h"><h2>Hồ sơ của bạn</h2></div>${act.length ? act.map(regCard).join('') : `<div class="card empty">${A.cam('think', 72)}<p class="muted">${esc(A.uiTx('erEmpty'))}</p></div>`}</section>
+        ${act.length ? `<section class="stack"><div class="sec-h"><h2>Hồ sơ của bạn</h2></div>${act.map(regCard).join('')}</section>` : ''}
         ${old.length ? `<section class="stack"><div class="sec-h"><h2>Đã xong hoặc đã hủy</h2></div>${old.map(regCard).join('')}</section>` : ''}
-        ${infoBox()}
+        ${L.length ? '' : `<ol class="hz-next er-3">${['erS1', 'erS2', 'erS3'].map((k, i) => `<li class="card hz-n"><span class="er-no">${i + 1}</span><b>${esc(A.uiTx(k))}</b></li>`).join('')}</ol>`}
+        ${infoBox(!L.length)}
         <p class="er-priv">${A.icon.lock(13)} ${esc(A.uiTx('erPriv'))}</p>`;
     }
   });
