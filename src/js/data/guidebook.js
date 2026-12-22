@@ -20,15 +20,15 @@
   ];
   A.GUIDEBOOK = [
       /* ============ SỔ TAY HỌC VIÊN ============ */
-      P(H, 'Bắt đầu', 'hoc-thu-dang-nhap', 'Học thử, đăng nhập và tạo tài khoản',
-        'Khi chưa đăng nhập, bạn thấy trang Tìm lộ trình đầu tiên. Bạn trả lời 4 câu để biết nên học gì, bắt đầu từ đâu và mất bao lâu. Mục Học thử có Buổi 1 của các khóa, vài đề luyện, đề thi thử và bài đầu của mọi module. Khi muốn lưu tiến độ, hỏi Mentor hoặc mua khóa, bạn tạo tài khoản miễn phí hoặc đăng nhập.', [
-          I('Tìm lộ trình trong 4 câu', 'Bạn chọn kỳ thi, mức cần đạt, thời gian cần có chứng chỉ và trình độ hiện tại. Nếu chưa rõ nên thi gì, bạn chọn mục đích để app gợi ý kỳ thi. Lộ trình hiện ở khung bên phải (trên điện thoại là ngay bên dưới), cho biết bạn có kịp ngày cần không, học những chặng nào, mất khoảng mấy tuần và nên chọn gói nào.', 'css:.gf-qs'),
-          I('Làm bài kiểm tra ngắn nếu chưa chắc trình độ', 'Bạn bấm Làm bài kiểm tra ở câu 4 và làm ngay trong khung. Mỗi lần làm, app lấy ngẫu nhiên một đề. Khi bạn làm xong, trình độ được điền sẵn và lộ trình được tính lại.', 'css:.gf-panel'),
-          I('Học thử Buổi 1, mua theo gợi ý', 'Ngay trong khung lộ trình, bạn học thử miễn phí Buổi 1 của chặng đầu tiên, hoặc bấm Mua theo gợi ý để xem đơn. Nếu muốn đổi giờ học, tốc độ hay cách học, bạn bấm Chỉnh giờ học, tốc độ và cách học.', 'css:.gf-panel'),
-          I('Học thử miễn phí', 'Trong mục Học thử trên menu, bạn chọn kỳ thi rồi thử Buổi 1 của từng chặng, đề luyện, đề thi thử và các module. Muốn xem các chặng và giá theo tháng, bạn vào mục Học phí.', 'css:.gf-more'),
-          I('Đăng nhập', 'Nút này ở trên cùng bên phải. Nếu đã có tài khoản, bạn đăng nhập bằng số điện thoại và mật khẩu.', 'css:.chip-login'),
-          I('Đăng nhập hoặc tạo tài khoản', 'Bạn chọn một trong hai thẻ để đăng nhập, hoặc tạo tài khoản mới bằng họ tên, số điện thoại và mật khẩu.', '2|css:.lg-seg')
-        ], 'Khi muốn đăng xuất, bạn vào trang Hồ sơ và tìm thẻ Tài khoản đang đăng nhập.', '#/'),
+      P(H, 'Bắt đầu', 'hoc-thu-dang-nhap', 'Tư vấn lộ trình, trải nghiệm và tạo tài khoản',
+        'Khi chưa đăng nhập, bạn thấy ba mục là Tư vấn lộ trình, Trải nghiệm và Học phí ở thanh phía trên (trên điện thoại là thanh dưới). Ở mục Tư vấn lộ trình, app hỏi từng câu để gợi ý lộ trình hợp với bạn. Ở mục Trải nghiệm, bạn học thử trước khi mua. Muốn lưu lộ trình và tiến độ, bạn tạo tài khoản miễn phí.', [
+          I('Mỗi màn một câu', 'Bạn trả lời 5 câu về kỳ thi, mức cần đạt, thời gian cần có chứng chỉ, trình độ hiện tại và giờ học mỗi ngày. Câu đã trả lời hiện thành nút nhỏ phía trên, bạn bấm vào để sửa. Trên máy tính, lộ trình hiện dần ở cột bên phải.', 'css:.gx-qcol'),
+          I('Chưa chắc trình độ? Làm bài 10 câu', 'Ở câu hỏi về trình độ, bạn bấm Làm bài 10 câu và làm ngay tại đó. Đề được lấy ngẫu nhiên, không trùng đề bạn đã làm. Khi bạn làm xong, app tự điền trình độ ước lượng.', '2|css:.gx-test'),
+          I('Lộ trình của bạn', 'Màn kết quả cho biết bạn cần học bao nhiêu tuần, mỗi chặng mất khoảng bao lâu và có kịp ngày bạn cần không. Bạn học thử được ngay Buổi 1 của chặng đầu, hoặc kéo thanh trượt chọn số tháng để xem giá.', '3|css:.gx-res'),
+          I('Trải nghiệm', 'Mục Trải nghiệm bắt đầu bằng một câu hỏi thật trong buổi học. Phía dưới có Buổi 1 của từng chặng, đề luyện, đề thi thử và các module để bạn làm thử.', '4|css:.gx-thero'),
+          I('Đăng nhập', 'Nút này ở trên cùng bên phải. Nếu đã có tài khoản, bạn đăng nhập bằng số điện thoại và mật khẩu. Sau khi đăng nhập, lộ trình bạn đã tìm hiện ở đầu Trang chủ.', 'css:.chip-login'),
+          I('Đăng nhập hoặc tạo tài khoản', 'Bạn chọn một trong hai thẻ để đăng nhập, hoặc tạo tài khoản mới bằng họ tên, số điện thoại và mật khẩu.', '5|css:.lg-seg')
+        ], 'Câu trả lời được lưu trên máy của bạn. Lần sau mở app, bạn làm tiếp câu đang dở hoặc xem lại lộ trình.', '#/'),
       P(H, 'Bắt đầu', 'chon-be', 'Chọn bé học cùng bạn',
         'Lần đầu mở app, bạn chọn một bé đồng hành. Bé nhắc bạn học, chúc mừng khi bạn làm đúng và động viên khi bạn làm sai. Màu của app cũng đổi theo màu của bé.', [
           I('Ba bé, ba tính cách', 'Bé Cam nhây, hay đùa cho đỡ căng thẳng. Bé Đào ngọt ngào, khen từng tiến bộ nhỏ. Bé Dâu đanh đá, nói thẳng và nhắc liền khi bạn lười.', 'box:Bé Đào'),
@@ -263,7 +263,8 @@
 
       P(H, 'Hồ sơ và mua khóa', 'ho-so', 'Hồ sơ của bạn',
         'Tên, mục tiêu, danh hiệu, thời hạn các khóa và lịch sử mua.', [
-          I('Tên và mục tiêu', 'Mục tiêu và tổng XP.', 'css:.prof-head, .profile-head, h2'),
+          I('Tên và mục tiêu', 'Mục tiêu, tổng XP và tài khoản đang dùng.', 'css:.pf-head h2'),
+          I('Cập nhật thông tin, Đăng xuất', 'Bấm Cập nhật thông tin để sửa tên, số điện thoại, email, mục tiêu và ngày thi ngay bên dưới. Nút Đăng xuất nằm bên cạnh.', 'css:.pf-acts'),
           I('Danh hiệu', 'Danh hiệu đang đeo và số danh hiệu đã sưu tầm. Xem bộ sưu tập để đổi.', 'text:Xem bộ sưu tập'),
           I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày, bao nhiêu buổi.', 'text:Tài khoản của tôi'),
           I('Gia hạn', 'Bạn gia hạn sớm để việc học không bị gián đoạn. Thời hạn mới được cộng tiếp vào thời hạn cũ.', 'text:Gia hạn')

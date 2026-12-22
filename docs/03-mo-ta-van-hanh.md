@@ -141,6 +141,7 @@ Có 3 nơi chạy, mỗi nơi tự cập nhật khi đẩy `main` của repo tư
 |---|---|---|---|
 | **Web giới thiệu** https://thetutors.edu.vn/ (Vercel) + bản dự phòng GitHub Pages | `itts-app-web-info`, `.github/workflows/dong-bo-app.yml` | Dựng trang → `kiem-tra.js` (mọi trang, khung xem trước Quản trị web) → đăng Vercel → mở thử tên miền thật (phải trả 200) → đăng Pages | 3 secret `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` trong repo web (README web, mục Triển khai tự động). Chưa có thì chỉ Pages cập nhật |
 | **App học viên + admin cũ** https://mittomap.github.io/ITTs-Appweb/ | `ITTs-Appweb`, `.github/workflows/ci.yml`, việc *Smoke test app* và *Cập nhật GitHub Pages* | `smoke-test.js` trên đúng bản đóng gói đã đẩy (máy tính + điện thoại, file `dist/` có trong git) → qua thì đưa commit sang `claude/project-thread-hwxu91` | Không cần gì |
+| **Nội dung khóa học từ OLMS** (vào app) | `ITTs-Appweb`, `.github/workflows/olms.yml` | Không theo lần đẩy: chạy 4:17 sáng mỗi ngày và nút Run workflow; kiểm đạt mới đẩy `main` + nhánh Pages (docs/06, mục "Nội dung lấy từ OLMS") | Hai ô bí mật `OLMS_USER`, `OLMS_PASS` |
 | **Admin Next.js** (`admin-next/`) | `ITTs-Appweb`, `ci.yml`, việc *Admin Next.js* | Khi `main` có `admin-next/`: `npm ci`, `typecheck`, `build`, `smoke`. **Chưa đưa lên mạng** vì chưa có đăng nhập | Khi có đăng nhập: project Vercel thứ hai (Root Directory `admin-next`, tên miền `admin.thetutors.edu.vn`), secret `VERCEL_ADMIN_PROJECT_ID` (+ `VERCEL_TOKEN`, `VERCEL_ORG_ID`), biến `ADMIN_DEPLOY` = `1` |
 
 Ghi chú:

@@ -55,7 +55,7 @@
     KEEP.forEach((k) => { if (old[k] != null) keep[k] = old[k]; });
     store.reset();
     const S = store.get();
-    Object.assign(S, keep, { mig2: 1, contentRev: REV, unlockAll: false });
+    Object.assign(S, keep, { mig2: 1, contentRev: REV, unlockAll: false }, old.sesR ? { sesR: old.sesR } : {});
     if (theme) S.profile.theme = theme;
     dropMocks();
     writeL(LS.reports, readL(LS.reports).filter((r) => !r.demo));
@@ -250,6 +250,23 @@
   if ((S0.contentRev || 0) < REV) {
     [].concat(A.VSTEP_SESSIONS || [], ...Object.values(A.COURSE_SESSIONS || {})).forEach((s) => { if (s && s.src === 'olms' && S0.lessons) delete S0.lessons[s.id]; });
     S0.contentRev = REV; if (S0.demo) S0.demo = 'cu'; store.save();
+  }
+  /* Buổi do công cụ OLMS cập nhật mang dấu cấu trúc r, mỗi phần một dấu (scripts/olms/cap-nhat.js): phần đổi thì chỉ xóa tiến độ phần đó, phần đổi chỗ thì tiến độ đi theo.
+     Tiến độ lưu theo khóa "số phần" hoặc "số phần:câu" */
+  {
+    const seen = S0.sesR || {}, dau = !S0.sesR; let n = 0;
+    [].concat(A.VSTEP_SESSIONS || [], ...Object.values(A.COURSE_SESSIONS || {})).forEach((s) => {
+      if (!s || !s.r || seen[s.id] === s.r) return;
+      const L = (S0.lessons || {})[s.id], old = seen[s.id]; seen[s.id] = s.r; n++; if (!L) return;
+      if (!old) { if (!dau || /^(vb2-([1-9]|10)|va2-(3|10|11|12))$/.test(s.id)) delete S0.lessons[s.id]; return; } /* lần đầu có dấu (22/12/2026): chỉ các buổi vừa đổi phải xóa */
+      const now = s.r.split('.'), to = {}; old.split('.').forEach((x, i) => { const j = now.indexOf(x); if (j >= 0) { to[i] = j; now[j] = ''; } });
+      Object.keys(L).forEach((k) => {
+        const v = L[k]; if (k === 'self' || !v || typeof v !== 'object' || Array.isArray(v)) return;
+        L[k] = Object.keys(v).reduce((o, x) => { const m = x.match(/^(\d+)(.*)$/); if (!m) o[x] = v[x]; else if (to[m[1]] != null) o[to[m[1]] + m[2]] = v[x]; return o; }, {});
+      });
+      L.part = to[L.part] || 0; L.idx = 0; L.done = false;
+    });
+    if (n) { S0.sesR = seen; if (S0.demo) S0.demo = 'cu'; store.save(); }
   }
   A.demo.ensure();
   /* Để tab mở qua đêm: quay lại tab khi đã sang ngày mới thì dựng lại và tải lại trang */

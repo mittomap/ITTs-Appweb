@@ -23,14 +23,14 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `scripts/demo-video/` | Quay video giới thiệu: **TẠM DỪNG**, không đụng |
 | `huong-dan/` | Sổ tay bằng ảnh bản in, SINH RA |
 | `assets/` | Logo, favicon; `mentor/` = âm thanh phòng Mentor (chuông, câu gọi, báo tới lượt) + ảnh Mentor mẫu `mentor-1.png`, `mentor-2.png` |
-| `.github/workflows/` | `ci.yml` (smoke test → đưa `main` sang nhánh Pages `claude/project-thread-hwxu91`), `apps-script.yml` (đẩy `mentor.gs` + file nhận form của repo web lên Apps Script) |
+| `.github/workflows/` | `ci.yml` (smoke test → đưa `main` sang nhánh Pages `claude/project-thread-hwxu91`), `apps-script.yml` (đẩy `mentor.gs` + file nhận form của repo web lên Apps Script), `olms.yml` (4:17 sáng lấy nội dung mới từ OLMS, `scripts/olms/chay.sh`, docs/06) |
 
 ## Lõi `src/js/`
 
 | File | Việc |
 |---|---|
 | `auth.js` | Đăng nhập bản demo (nạp ĐẦU TIÊN): tài khoản `demo`/`admin` (mật khẩu 12345), tài khoản tự tạo, phiên riêng từng tab, tách dữ liệu học viên theo tài khoản; `A.auth` (docs/02 mục 14c, docs/03 mục 8b) |
-| `app.js` (khách) | Menu khách `GNAV` (Tìm lộ trình, Học thử, Học phí; chữ `gNav*`), khách mở `#/khoa-hoc` = Học phí, `#/module` → `#/hoc-thu`, `#/kiem-tra-dau-vao` → bài kiểm tra trong khung Tìm lộ trình (luồng bán khóa, `views/guest.js`) |
+| `app.js` (khách) | Khung khách riêng: thanh trên `.g-top` có 3 mục `GNAV` (Tư vấn lộ trình, Trải nghiệm, Học phí; chữ `gNav*`), ẩn menu trái; khách mở `#/khoa-hoc` = `A.views.guestFee`, `#/module` → `#/hoc-thu`, `#/kiem-tra-dau-vao` → bài kiểm tra tại chỗ ở Tư vấn lộ trình (luồng bán khóa, `views/guest.js`) |
 | `login.js` | Hộp Đăng nhập / Tạo tài khoản (`A.loginDlg`), trang cần đăng nhập (`A.loginWall`), khách làm thử (`A.guestCan`) |
 | `app.js` | Định tuyến hash (bảng route ở đầu file = nguồn đúng nhất cho URL), khung app, vẽ lại trang |
 | `routes.js` | Tạo link `A.url.*`, đọc link, đổi link cũ → mới |
@@ -47,7 +47,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 
 | URL | Hàm | File |
 |---|---|---|
-| `#/` Trang chủ, `#/khoa-hoc`, `#/khoa-hoc/<mã>`, `#/tien-do`, `#/ho-so[/ban-dong-hanh]` | `home`, `courses`, `course`, `progress`, `profile` | `views/pages.js` |
+| `#/` Trang chủ, `#/khoa-hoc`, `#/khoa-hoc/<mã>`, `#/tien-do`, `#/ho-so[/ban-dong-hanh\|/thong-tin]` | `home`, `courses`, `course`, `progress`, `profile` | `views/pages.js` |
 | `#/ho-so/danh-hieu` | `titles` | `titles.js` |
 | `#/so-tay[/<trang>]` | `guidebook` | `guidebook.js` |
 | `#/dang-ky-thi[/moi\|/<mã>\|/<mã>/sua]` | `examReg*` | `views/examreg.js` |
