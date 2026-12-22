@@ -70,13 +70,43 @@
   document.addEventListener('pointercancel', (e) => { const t = e.target; if (!isR(t) || t._v0 == null) return; t._cx = true; if (t.value !== t._v0) { t.value = t._v0; t.dispatchEvent(new Event('input', { bubbles: true })); } }, true);
   ['change', 'touchend'].forEach((ev) => document.addEventListener(ev, (e) => { const t = e.target; if (!isR(t) || !t._cx) return; if (t.value !== t._v0) t.value = t._v0; if (ev === 'change') e.stopImmediatePropagation(); }, true));
 
+  /* Bài kiểm tra đầu vào làm ngay trong trang chọn lộ trình (anh 22/12/2026: "tận dụng khung bên phải làm kiểm tra luôn"): máy tính ở khung kết quả bên phải,
+     điện thoại ngay dưới câu 3. Nhiều đề, mỗi lần lấy ngẫu nhiên một đề của kỳ thi đang chọn (GOAL.test.sets; exam trống = mọi kỳ thi). Bài đang làm nhớ trong phiên (TKEY) */
+  const ptSets = (ex) => { const T = G().test || {}; let L = (Array.isArray(T.sets) ? T.sets : A.GOAL_TEST_SETS || []).filter((x) => x && Array.isArray(x.questions) && x.questions.some((q) => q && q.q && Array.isArray(q.o)));
+    if (!L.length && Array.isArray(T.questions)) L = [{ id: 'mau', exam: '', name: 'Đề mẫu', questions: T.questions }];
+    const up = (x) => String(x || '').trim().toUpperCase(), M = L.filter((x) => up(x.exam) === up(ex)), all = L.filter((x) => !up(x.exam)); return M.length ? M : all.length ? all : L; };
+  const ptSave = (v) => { try { sessionStorage.setItem(TKEY, JSON.stringify(v)); } catch (e) { /* bỏ qua */ } };
+  const ptNew = (ex, avoid) => { const L = ptSets(ex), pool = L.length > 1 ? L.filter((x) => x.id !== avoid) : L, x = pool[Math.floor(Math.random() * pool.length)] || {}; const v = { ex, set: x.id || '', ans: {}, done: false }; ptSave(v); return v; };
+  const ptCur = (ex) => { let v = null; try { v = JSON.parse(sessionStorage.getItem(TKEY) || 'null'); } catch (e) { v = null; } if (!v || !v.ans || v.used || v.ex !== ex || !ptSets(ex).some((x) => x.id === v.set)) v = ptNew(ex, v && v.ex === ex ? v.set : ''); /* đã dùng kết quả: lần sau lấy đề khác đề vừa làm */ return v; };
+  const ptUsed = () => { let v = null; try { v = JSON.parse(sessionStorage.getItem(TKEY) || 'null'); } catch (e) { v = null; } if (v) { v.used = true; ptSave(v); } };
+  const ptSet = (v) => ptSets(v.ex).find((x) => x.id === v.set) || {};
+  const ptQs = (v) => (ptSet(v).questions || []).filter((q) => q && q.q && Array.isArray(q.o));
+  const ptScore = (v) => ptQs(v).filter((q, i) => v.ans[i] === +q.a).length;
+  const ptLevel = (v) => { const T = G().test || {}, LD = A.goalLadder(G(), A.goalData(), v.ex), n = ptQs(v).length, r = ptScore(v) / Math.max(1, n) * 100, c = T.cut || [40, 75]; return r < c[0] ? LD[0] : r < c[1] ? LD[1] || LD[0] : LD[2] || LD[LD.length - 1]; };
+  const ptHtml = (v, page) => {
+    const T = G().test || {}, QS = ptQs(v), n = Object.keys(v.ans).length, nS = ptSets(v.ex).length;
+    if (v.done) { const L = ptLevel(v); return `<div class="gl-tres"><span class="tag t-grn">${icon.check(13)} Đúng ${ptScore(v)}/${QS.length} câu</span><h3>Ước lượng trình độ: ${esc(L[1])}</h3><p class="muted">${esc(T.resNote || 'Kết quả bài ngắn để chọn lộ trình. Muốn chắc hơn, làm một đề Thi thử đủ 4 kỹ năng.')}</p><div class="gl-acts"><button type="button" class="btn b-r" data-gtuse="${esc(L[0])}">${esc(T.useBtn || 'Dùng kết quả này')}</button>${nS > 1 ? `<button type="button" class="btn b-o" data-gtredo>${esc(T.redoBtn || 'Làm đề khác')}</button>` : `<button type="button" class="btn b-o" data-gtredo>Làm lại</button>`}</div></div>`; }
+    return `<p class="${page ? 'gl-intro' : 'muted gl-tintro'}">${esc(fill(T.intro, { n: QS.length, phut: T.minutes || 10 }))}${nS > 1 ? ` <span class="tag t-gray">${esc(ptSet(v).name || '')}</span>` : ''}</p>
+      <ol class="gl-tq${page ? '' : ' in'}">${QS.map((q, i) => `<li class="${page ? 'card pad' : 'gl-tqi'}"><p><b>${i + 1}.</b> ${esc(q.q)}</p><div class="gl-opts" role="radiogroup" aria-label="Câu ${i + 1}">${q.o.map((o, j) => `<button type="button" role="radio" data-gt="${i}" data-gtv="${j}" aria-checked="${v.ans[i] === j}">${esc(o)}</button>`).join('')}</div></li>`).join('')}</ol>
+      <div class="gl-tbar${page ? ' card pad' : ''}"><span>Đã làm ${n}/${QS.length} câu</span><button type="button" class="btn b-r" data-gtdone${n < QS.length ? ' disabled' : ''}>Xem kết quả</button></div>`;
+  };
+  /* Bấm trong bài: trả true khi đã xử lý (vẽ lại) */
+  const ptClick = (b, v) => {
+    if (b.dataset.gt != null) { v.ans[b.dataset.gt] = +b.dataset.gtv; ptSave(v); return true; }
+    /* Bài ngắn lại (kết quả) hoặc đổi đề: kéo phần bài đang hiện (khung phải hay dưới câu 3) vào tầm mắt, không để màn hình trống */
+    const see = () => setTimeout(() => { const x = [...document.querySelectorAll('.gl-tres, .gl-tq')].find((e) => e.offsetParent); if (x && x.getBoundingClientRect().top < 70) x.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 30);
+    if (b.hasAttribute('data-gtdone')) { v.done = true; ptSave(v); see(); return true; }
+    if (b.hasAttribute('data-gtredo')) { Object.assign(v, ptNew(v.ex, v.set)); see(); return true; }
+    return false;
+  };
+
   function questions(S, R) {
     const g = G(), Q = g.q || {}, H = g.hint || {}, D = A.goalData(), ex = R.exam;
     const LD = A.goalLadder(g, D, ex), GL = A.goalGoals(g, D, ex), rk = (x) => LD.findIndex((l) => l[0] === x);
     const T = g.test || {};
     const nowBlock = S.nowMode === 'test'
-      ? `<div class="gl-test">${S.tested ? `<span class="tag t-grn">${icon.check(13)} Kết quả: ${esc((LD.find((l) => l[0] === S.tested) || [, S.tested])[1])}</span>` : `<span class="muted">${esc(fill(T.intro, { n: (T.questions || []).length, phut: T.minutes || 10 }))}</span>`}
-          <a class="btn btn-sm ${S.tested ? 'b-o' : 'b-r'}" href="${A.url.placement(ex)}">${esc(S.tested ? 'Làm lại bài kiểm tra' : 'Làm bài kiểm tra')}</a></div>`
+      ? (S.tOpen || !S.tested ? `<span class="muted gl-tside">${esc(T.sideNote || 'Làm bài ở khung bên phải, xong bài gợi ý hiện ngay.')}</span><div class="gl-tin">${ptHtml(ptCur(ex))}</div>`
+        : `<div class="gl-test"><span class="tag t-grn">${icon.check(13)} Kết quả: ${esc((LD.find((l) => l[0] === S.tested) || [, S.tested])[1])}</span><button type="button" class="btn btn-sm b-o" data-gtagain>${esc(T.againBtn || 'Làm lại bài kiểm tra')}</button></div>`)
       : opts('now', LD.map((l) => [l[0], l[1]]), R.now) + (T.on !== false && H.now ? `<small class="gl-hint">${esc(H.now)}</small>` : '');
     const WW = (g.whenWeeks || [2, 4, 8, 13, 26, 52]).map(Number).filter((x) => x > 0).sort((a, b) => a - b), HH = (g.hpdOptions || [0.5, 1, 2, 3]).map(Number).filter((x) => x > 0).sort((a, b) => a - b);
     const whenBlock = S.whenMode === 'date'
@@ -181,22 +211,26 @@
     const ui = {
       html() {
         const R = calc(); if (!R.ok) return '<div class="card pad">Chưa có khóa nào để gợi ý.</div>';
-        const waitTest = S.nowMode === 'test' && !S.tested, past = weeksOf(S) < 0;
-        const right = waitTest ? `<div class="gl-verdict"><h2>Làm bài kiểm tra để app xếp trình độ</h2></div><p class="gl-why">Xong bài, gợi ý hiện ở đây. Hoặc bấm "Tự chọn" nếu bạn đã biết trình độ của mình.</p>`
+        const waitTest = S.nowMode === 'test' && (!S.tested || S.tOpen), past = weeksOf(S) < 0, TT = G().test || {};
+        const right = waitTest ? `<div class="gl-tright"><div class="gl-verdict"><h2>${esc(TT.title || 'Kiểm tra đầu vào')}</h2></div>${ptHtml(ptCur(R.exam))}</div><p class="gl-why gl-tnote">${esc(TT.phoneNote || 'Làm bài kiểm tra ở câu 3 phía trên. Xong bài, gợi ý hiện ở đây. Hoặc bấm "Tự chọn" nếu bạn đã biết trình độ của mình.')}</p>`
           : past ? '<div class="gl-verdict"><h2>Ngày thi đã qua</h2><span class="tag t-amb">Chọn lại</span></div><p class="gl-why">Chọn ngày thi sắp tới, hoặc bấm "Chọn khoảng" nếu chưa biết ngày.</p>' : result(S, R);
         const mini = waitTest || past ? '' : `<a class="gl-mini" href="#gl-res"><span><b>${R.pct}%</b> khả năng đạt · ${R.weeks} tuần · ${R.totalPrice ? A.money(R.totalPrice) : 'tư vấn'}</span><span>Xem gợi ý ${icon.next(14)}</span></a>`;
         save(S);
-        return `<div class="gl-wrap"><section class="card gl-qs" aria-label="Câu hỏi">${questions(S, R)}${mini}</section><section class="card gl-res" id="gl-res" aria-live="polite">${right}</section></div>`;
+        return `<div class="gl-wrap"><section class="card gl-qs" aria-label="Câu hỏi">${questions(S, R)}${mini}</section><section class="card gl-res${waitTest ? ' testing' : ''}" id="gl-res" aria-live="polite">${right}</section></div>`;
       },
       click(b) {
         if (b.dataset.gq) {
           const q = b.dataset.gq, v = b.dataset.gv; S[q] = /^(hpd|when)$/.test(q) ? +v : v;
           if (/^(exam|goal|now|nowMode|focus)$/.test(q)) { S.picks = null; S.plan = null; }
-          if (q === 'exam') { S.goal = ''; S.now = ''; S.tested = ''; }
+          if (q === 'exam') { S.goal = ''; S.now = ''; S.tested = ''; S.tOpen = false; }
           if (q === 'goal') toProfile(S);
           return true;
         }
         if (b.hasAttribute('data-greset')) { S.picks = null; S.plan = null; return true; }
+        if (b.hasAttribute('data-gtagain')) { ptCur(S.exam); S.tOpen = true; return true; }
+        if (b.dataset.gtuse) { S.tested = b.dataset.gtuse; S.now = b.dataset.gtuse; S.tOpen = false; S.picks = null; S.plan = null; ptUsed();
+          setTimeout(() => { const x = document.getElementById('gl-res'); if (x && innerWidth < 1024) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); return true; }
+        if (S.nowMode === 'test' && (b.dataset.gt != null || b.hasAttribute('data-gtdone') || b.hasAttribute('data-gtredo'))) { const v = ptCur(S.exam); return ptClick(b, v) || undefined; }
         if (b.hasAttribute('data-galt')) { const R = calc(); if (R.alt) { if (R.alt.fast) { S.pace = 'fast'; if (R.alt.cls) S.focus = 'class'; } else { S.pace = 'slow'; if (S.focus === 'class') S.focus = 'app'; } S.picks = null; S.plan = null; } return true; }
         if (b.hasAttribute('data-gbuy')) { const R = calc(); if (R.cls) consult(R, 'Đăng ký lớp có giáo viên ' + lvl(R.cls.cid)); else A.checkout(R.cart); return false; }
         if (b.hasAttribute('data-gconsult')) { consult(calc(), A.consultCfg().title || 'Được tư vấn trước'); return false; }
@@ -237,30 +271,27 @@
     };
   };
 
-  /* Bài Kiểm tra đầu vào (mẫu): một trang, chấm xong xếp bậc theo thang của kỳ thi, mang kết quả về trang chọn lộ trình */
-  A.views.placement = (examPick) => {
-    const T = G().test || {}, QS = (T.questions || []).filter((q) => q && q.q && Array.isArray(q.o));
-    const ex = exams().find((x) => x.toLowerCase() === String(examPick || '').toLowerCase()) || S0().exam || exams()[0];
-    let ans = {}, done = false;
-    try { ans = JSON.parse(sessionStorage.getItem(TKEY) || '{}') || {}; } catch (e) { ans = {}; }
-    const score = () => QS.filter((q, i) => ans[i] === +q.a).length;
-    const level = () => { const LD = A.goalLadder(G(), A.goalData(), ex), r = score() / Math.max(1, QS.length) * 100, c = T.cut || [40, 75]; return (r < c[0] ? LD[0] : r < c[1] ? LD[1] || LD[0] : LD[2] || LD[LD.length - 1]); };
+  /* Bài kiểm tra vẽ được ở chỗ khác (Trang chủ khách, thread trang chủ 22/12/2026): A.placementUI(exam, onDone) trả { html(), click(b) }.
+     Bấm "Dùng kết quả này" ghi trình độ vào A.goalState (kỳ thi, cách xác định = test, trình độ) rồi gọi onDone(level, S); click trả true khi cần vẽ lại */
+  A.placementUI = (examPick, onDone, opt) => {
+    const ex = exams().find((x) => x.toLowerCase() === String(examPick || '').toLowerCase()) || S0().exam || exams()[0], page = !!(opt && opt.page);
     return {
-      title: T.title || 'Kiểm tra đầu vào', crumb: [A.url.goal(ex), G().title || 'Chọn lộ trình'], edit: () => '#/chon-lo-trinh',
-      html() {
-        const n = Object.keys(ans).length;
-        if (done) { const L = level(); return `<section class="card pad gl-tres"><span class="tag t-grn">${icon.check(13)} Đúng ${score()}/${QS.length} câu</span><h2>Ước lượng trình độ: ${esc(L[1])}</h2><p class="muted">Kết quả bài mẫu để chọn lộ trình. Muốn chắc hơn, làm một đề Thi thử đủ 4 kỹ năng.</p><div class="gl-acts"><button type="button" class="btn b-r" data-gtuse="${esc(L[0])}">Dùng kết quả này để chọn lộ trình</button><button type="button" class="btn b-o" data-gtredo>Làm lại</button></div></section>`; }
-        return `<p class="gl-intro">${esc(fill(T.intro, { n: QS.length, phut: T.minutes || 10 }))}</p>
-          <ol class="gl-tq">${QS.map((q, i) => `<li class="card pad"><p><b>${i + 1}.</b> ${esc(q.q)}</p><div class="gl-opts" role="radiogroup">${q.o.map((o, j) => `<button type="button" role="radio" data-gt="${i}" data-gtv="${j}" aria-checked="${ans[i] === j}">${esc(o)}</button>`).join('')}</div></li>`).join('')}</ol>
-          <div class="gl-tbar card pad"><span>Đã làm ${n}/${QS.length} câu</span><button type="button" class="btn b-r" data-gtdone${n < QS.length ? ' disabled' : ''}>Xem kết quả</button></div>`;
-      },
-      onClick(b) {
-        if (b.dataset.gt != null) { ans[b.dataset.gt] = +b.dataset.gtv; try { sessionStorage.setItem(TKEY, JSON.stringify(ans)); } catch (e) { /* bỏ qua */ } return true; }
-        if (b.hasAttribute('data-gtdone')) { done = true; scrollTo(0, 0); return true; }
-        if (b.hasAttribute('data-gtredo')) { ans = {}; done = false; try { sessionStorage.removeItem(TKEY); } catch (e) { /* bỏ qua */ } scrollTo(0, 0); return true; }
-        if (b.dataset.gtuse) { const S = S0(); S.exam = ex; S.nowMode = 'test'; S.tested = b.dataset.gtuse; S.now = b.dataset.gtuse; S.picks = null; S.plan = null; save(S); try { sessionStorage.removeItem(TKEY); } catch (e) { /* bỏ qua */ } location.hash = A.url.goal(ex); }
-        return undefined;
+      exam: ex, sets: () => ptSets(ex).length,
+      html: () => ptHtml(ptCur(ex), page),
+      click(b) {
+        const v = ptCur(ex);
+        if (b.dataset.gtuse) { const S = A.goalState.set({ exam: ex, nowMode: 'test', tested: b.dataset.gtuse, now: b.dataset.gtuse, tOpen: false }); ptUsed(); if (onDone) onDone(b.dataset.gtuse, S); return true; }
+        const r = ptClick(b, v); if (r && page && !b.hasAttribute('data-gt')) scrollTo(0, 0); return r || undefined;
       }
+    };
+  };
+
+  /* Trang riêng #/kiem-tra-dau-vao: giữ cho đường dẫn cũ, link ngoài. Trong app, bài làm ngay ở trang chọn lộ trình */
+  A.views.placement = (examPick) => {
+    const T = G().test || {}, P = A.placementUI(examPick, (l, S) => { location.hash = A.url.goal(S.exam); }, { page: true });
+    return {
+      title: T.title || 'Kiểm tra đầu vào', crumb: [A.url.goal(P.exam), G().title || 'Chọn lộ trình'], edit: () => '#/chon-lo-trinh',
+      html: () => P.html(), onClick: (b) => P.click(b)
     };
   };
 })(window.App);

@@ -140,14 +140,14 @@
         /* Trọn bộ: mua mới, hoặc nâng cấp từ khóa lẻ còn hạn (trừ số đã trả). Đã có Trọn bộ còn hạn thì không bán lại */
         if (done.has(c.exam) || pickB[c.exam].id !== P.id) return; done.add(c.exam);
         const Q = A.bundleQuote(P, c.exam); if (Q.has) return;
-        if (P.mo) Object.assign(Q, { price: P.price, credit: 0, extra: 0, early: false }); /* gói tháng: giá theo số tháng, không trừ tiền khóa lẻ cũ (hạn chung vẫn không ngắn hơn khóa đang có) */
+        if (P.mo) { const ep = A.earlyBundle(P); Object.assign(Q, { price: ep != null ? ep : P.price, credit: 0, extra: 0, early: ep != null }); } /* gói tháng: giá theo số tháng, không trừ tiền khóa lẻ cũ (hạn chung vẫn không ngắn hơn khóa đang có) */
         /* Nâng cấp không rút ngắn hạn: hạn chung lấy mốc xa hơn giữa hôm nay + số tháng gói và hạn dài nhất của khóa lẻ đang có (ext = tháng cộng thêm) */
         const keepEnd = Math.max(0, ...Q.from.map((x) => +x.end || 0)); const from0 = Math.max(+A.termInfo(c.id, c.exam, +d0(Date.now())).start, ...Q.from.map((x) => +x.start || 0)); /* khóa lẻ đang chờ mở bài: so từ cùng mốc bắt đầu, không cộng dư tháng */
         let ext = 0; while (+addM(d0(from0), (P.mo ? 0 : P.months) + ext) < +d0(keepEnd || 0) && ext < 240) ext++; /* gói tháng: số tháng mua cộng sau hạn dài nhất đang có (anh 22/12/2026: mua bao nhiêu tháng thì có thêm bấy nhiêu) */
         if (P.mentorMonths) combo = true;
         const eb = Q.early, nm = A.planName(P, c.exam), T = A.UI_TEXT || {};
-        const sub = P.mo ? A.planText(P.sub, c.exam) + (Q.from.length ? ' · cộng sau hạn đang có' : '') : Q.from.length ? 'Nâng cấp từ khóa ' + Q.from.map((x) => x.short).join(', ') + (eb ? ' · ' + String(T.upEarly || '{label}: giá như người mới').replace('{label}', A.early().label) : ' · đã trừ ' + A.money(Q.credit) + (Q.extra ? ' và ưu đãi ' + A.money(Q.extra) : '')) : `Cả ${Q.path.length} khóa ${c.exam}, một hạn chung` + (eb ? ` · ${A.early().label}` : '');
-        L.push({ k: 'app', id: P.id, name: nm, sub, price: Q.price, full: P.mo ? (P.off ? P.full : 0) : eb || Q.credit || Q.extra ? P.price : 0, early: eb, months: P.months, mentorMonths: P.mentorMonths || 0, giftMentor: +P.giftMentor || 0, giftModule: +P.giftModule || 0, cid: c.id, course: (P.mo ? 'Lộ trình ' : 'Trọn bộ ') + c.exam, bundle: c.exam, cids: Q.path, upgrade: Q.from.length > 0, ext, ...term(c.id, c.exam, P.months + ext) });
+        const sub = P.mo ? A.planText(P.sub, c.exam) + (Q.from.length ? ' · cộng sau hạn đang có' : '') + (eb ? ' · ' + A.early().label : '') : Q.from.length ? 'Nâng cấp từ khóa ' + Q.from.map((x) => x.short).join(', ') + (eb ? ' · ' + String(T.upEarly || '{label}: giá như người mới').replace('{label}', A.early().label) : ' · đã trừ ' + A.money(Q.credit) + (Q.extra ? ' và ưu đãi ' + A.money(Q.extra) : '')) : `Cả ${Q.path.length} khóa ${c.exam}, một hạn chung` + (eb ? ` · ${A.early().label}` : '');
+        L.push({ k: 'app', id: P.id, name: nm, sub, price: Q.price, full: P.mo ? (P.off || Q.early ? P.full : 0) : eb || Q.credit || Q.extra ? P.price : 0, early: eb, months: P.months, mentorMonths: P.mentorMonths || 0, giftMentor: +P.giftMentor || 0, giftModule: +P.giftModule || 0, cid: c.id, course: (P.mo ? 'Lộ trình ' : 'Trọn bộ ') + c.exam, bundle: c.exam, cids: Q.path, upgrade: Q.from.length > 0, ext, ...term(c.id, c.exam, P.months + ext) });
         return;
       }
       if (bundleEx.has(c.exam) && !(item && item.bundle)) return;

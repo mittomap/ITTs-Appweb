@@ -80,7 +80,7 @@
      (đồng; 0 = miễn phí; để trống = giữ giá thường. Mặc định để trống: bật Early bird mà quên điền giá thì không thành tặng miễn phí; cả hai ô trống = không có ưu đãi, dải không hiện). Không áp cho gói có Mentor, gia hạn, nâng cấp.
      Trước giờ bắt đầu và sau khi hết giờ thì không hiện, không giảm. Website giới thiệu đọc đúng cấu hình này.
      start: năm-tháng-ngày giờ:phút theo giờ Việt Nam (vd. 2026-12-15 20:00). {gia} = giá Khóa lẻ, {giatb} = giá Trọn bộ, {gio} = số giờ. Sửa trong admin: Bán hàng › Early bird. */
-  A.EARLY = { on: false, start: '', hours: 48, price: '', priceFull: '', label: 'Early bird', title: 'Giá ưu đãi trong {gio} giờ', text: 'Khóa lẻ còn {gia}, Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.', btn: 'Chọn khóa ngay' };
+  A.EARLY = { on: false, start: '', hours: 48, price: '', priceFull: '', label: 'Early bird', title: 'Giá ưu đãi trong {gio} giờ', text: 'Khóa lẻ còn {gia}, Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.', moPct: '', textMo: 'Gói tháng giảm thêm {pt}%. Hết giờ là giá về như cũ.', btnMo: 'Chọn lộ trình', btn: 'Chọn khóa ngay' };
   A.earlyStart = (s) => { const m = String(s || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?$/); return m ? Date.parse(`${m[1]}-${m[2]}-${m[3]}T${String(m[4] || 0).padStart(2, '0')}:${m[5] || '00'}:00+07:00`) : NaN; };
   /* Đọc ô giá Early bird: trống (kể cả chỉ có dấu cách) = null = giữ giá thường; chữ có dấu chấm, phẩy, "đ" (1.990.000đ) lấy phần số */
   A.ebNum = (x) => { if (x == null) return null; if (typeof x === 'number') return isNaN(x) ? null : Math.max(0, Math.round(x)); const d = String(x).replace(/[^\d]/g, ''); return d === '' ? null : +d; };
@@ -96,17 +96,19 @@
     const E = A.EARLY || {}, t0 = A.earlyStart(E.start), h = +E.hours, now = at || A.priceAt || Date.now(); /* A.priceAt: giờ chốt giá của đơn đang thanh toán (checkout.js) */
     if (E.on === false || isNaN(t0) || !(h > 0)) return null;
     const end = t0 + h * 36e5; if (now < t0 || now >= end) return null;
-    const price = A.ebNum(E.price), pf = A.ebNum(E.priceFull);
-    if (price == null && pf == null) return null; /* chưa điền giá nào: không có gì để giảm, không hiện dải */
+    const price = A.ebNum(E.price), pf = A.ebNum(E.priceFull), mp = Math.min(90, A.ebNum(E.moPct) || 0), MO = A.monthsOn && A.monthsOn();
+    /* Bán theo tháng (22/12/2026): Early bird chỉ là % giảm cho gói tháng (EARLY.moPct); trống hoặc 0 thì không có Early bird. Số tiền Khóa lẻ / Trọn bộ không áp cho gói tháng (thread web phát hiện: trừ thẳng làm gói 1 tháng về 0đ) */
+    if (MO ? !(mp > 0) : price == null && pf == null) return null; /* chưa điền giá nào: không có gì để giảm, không hiện dải */
     const gia = price != null ? (price ? A.money(price) : '0đ') : '', giatb = pf != null ? (pf ? A.money(pf) : '0đ') : '';
     /* Ô giá nào để trống (giữ giá thường) thì bỏ vế câu nói về giá đó, không ghi "Khóa lẻ còn <giá thường>" như thể đang giảm */
-    const fill = (x) => A.ebDrop(A.ebDrop(String(x || ''), price == null && '{gia}'), pf == null && '{giatb}').replace(/\{gia\}/g, gia).replace(/\{giatb\}/g, giatb).replace(/\{gio\}/g, h);
-    return { start: t0, end, price, priceFull: pf, label: fill(E.label) || 'Early bird', title: fill(E.title), text: fill(E.text), btn: fill(E.btn) || 'Chọn khóa', other: (() => { const X = A.examList().filter((e) => (A.APP_PLANS || []).some((p) => A.planFor(p, e) !== p)); return X.length ? String((A.UI_TEXT || {}).earlyOther || 'Khóa {kythi} được giảm cùng số tiền này.').replace(/\{kythi\}/g, X.join(', ')) : ''; })() };
+    const fill = (x) => (MO ? String(x || '') : A.ebDrop(A.ebDrop(String(x || ''), price == null && '{gia}'), pf == null && '{giatb}').replace(/\{gia\}/g, gia).replace(/\{giatb\}/g, giatb).replace(/\{gio\}/g, h)).replace(/\{pt\}/g, mp).replace(/\{gio\}/g, h);
+    return { start: t0, end, price: MO ? null : price, priceFull: MO ? null : pf, moPct: MO ? mp : 0, label: fill(E.label) || 'Early bird', title: fill(E.title), text: fill(MO ? E.textMo || 'Gói tháng giảm thêm {pt}%. Hết giờ là giá về như cũ.' : E.text), btn: fill(E.btn) || 'Chọn khóa', other: (() => { const X = A.examList().filter((e) => (A.APP_PLANS || []).some((p) => A.planFor(p, e) !== p)); return X.length ? String((A.UI_TEXT || {}).earlyOther || 'Khóa {kythi} được giảm cùng số tiền này.').replace(/\{kythi\}/g, X.join(', ')) : ''; })() };
   };
   /* Giá Early bird của một gói khi mua mới (null = không áp). owned: đã có khóa này (Khóa lẻ) hoặc đã có khóa cùng kỳ thi (Trọn bộ) */
   /* Trọn bộ trong Early bird: mọi người (mua mới, nâng cấp từ khóa lẻ, có khóa đã hết hạn) cùng giá Early bird của Trọn bộ.
      Trọn bộ + Mentor giảm đúng phần giảm của Trọn bộ (giá gói − (giá Trọn bộ − giá Early bird)), để không rẻ hơn Trọn bộ Early bird + Mentor mua riêng */
   A.earlyBundle = (P) => {
+    if (P && P.mo) { const E = A.early(); if (!E || !(E.moPct > 0)) return null; const v = Math.round(P.price * (1 - E.moPct / 100) / 1000) * 1000; return v < P.price ? v : null; } /* gói tháng: giảm theo % (EARLY.moPct) */
     const E = P && P.bundle && A.early(); if (!E || E.priceFull == null) return null;
     const B = A.bundlePlans().find((p) => !p.mentorMonths); if (!B) return null;
     /* Gói + Mentor và kỳ thi có giá riêng (priceBy): giảm cùng số tiền với Trọn bộ giá chung */
@@ -120,7 +122,7 @@
     const E = A.early(); if (!E) return '';
     /* Đã có Trọn bộ còn hạn của mọi kỳ thi thì không còn gì để mua giá Early bird: ẩn dải (rà 18/12/2026) */
     if (!(A.auth && A.auth.guest) && A.examList().every((e) => A.units().some((x) => x.bundle === e && x.left > 0))) return '';
-    return `<div class="exp-note bad eb-note" data-tour-at="early"><span class="exp-ic" aria-hidden="true">${icon.sparkle(20)}</span><p><b class="eb-l">${esc(E.label)}</b> <b>${esc(E.title)}</b><br><span class="muted">${esc(E.text)}${E.other ? ' ' + esc(E.other) : ''}</span></p>${A.upCountdown(E.end)}${noBtn ? '' : `<a class="btn btn-sm b-r" href="#/khoa-hoc">${esc(E.btn)}</a>`}${A.adminMode && A.adminMode() ? `<span class="c-offer-ed" role="button" tabindex="0" data-admat="#/early-bird" title="Sửa Early bird trong trình soạn">${icon.pen(13)} Sửa</span>` : ''}</div>`;
+    return `<div class="exp-note bad eb-note" data-tour-at="early"><span class="exp-ic" aria-hidden="true">${icon.sparkle(20)}</span><p><b class="eb-l">${esc(E.label)}</b> <b>${esc(E.title)}</b><br><span class="muted">${esc(E.text)}${E.other ? ' ' + esc(E.other) : ''}</span></p>${A.upCountdown(E.end)}${noBtn ? '' : `<a class="btn btn-sm b-r" href="${E.moPct && A.url.goal ? A.url.goal() : '#/khoa-hoc'}">${esc(E.moPct ? (A.EARLY || {}).btnMo || 'Chọn lộ trình' : E.btn)}</a>`}${A.adminMode && A.adminMode() ? `<span class="c-offer-ed" role="button" tabindex="0" data-admat="#/early-bird" title="Sửa Early bird trong trình soạn">${icon.pen(13)} Sửa</span>` : ''}</div>`;
   };
 
   /* Khóa gợi ý ở mục Khóa học khác (trang Khóa học): xếp lên đầu, có nhãn và lý do ngắn. reco = mã khóa cách nhau dấu phẩy (trung tâm tự chọn),
