@@ -731,6 +731,8 @@
     hwRedo: 'Làm lại',
     heroMine: 'Đang học: {khoa}', /* Trang chủ, học viên có khóa: {khoa} = tên khóa */
     heroDays: ', còn {n} ngày đến ngày thi', /* nối sau heroMine khi học viên đã đặt ngày thi */
+    heroDone: 'Bạn đã học xong {khoa}. Làm đề thi thử để biết mình đang ở đâu', heroDoneBtn: 'Vào thi thử', heroDoneSide: 'Đã học xong',
+    heroWait: 'Bạn đã học xong các buổi đang mở của {khoa}. Buổi mới sẽ mở dần', heroWaitBtn: 'Xem các buổi', heroWaitSide: 'Chờ buổi mới',
     heroSoon: 'Đang học: {khoa}. Bài học trên app đang soạn, trong lúc chờ bạn cứ luyện đề và thi thử', heroSoonBtn: 'Xem khóa học', heroSoonSide: 'Bài học trên app đang soạn',
     heroExp: '{khoa} đã hết hạn. Gia hạn để học tiếp các buổi', heroExpBtn: 'Gia hạn khóa',
     heroNone: 'Bạn đang ở phần học thử. Học miễn phí buổi đầu, hoặc trả lời vài câu để app gợi ý lộ trình theo mục tiêu của bạn', heroNoneBtn: 'Học thử Buổi {n}', heroNoneSide: 'Học thử miễn phí',
