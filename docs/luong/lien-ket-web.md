@@ -12,3 +12,4 @@ Repo web: `itts-app-web-info`. Đọc file này khi đổi khóa, giá, route, c
 - Chiều ngược duy nhất: `apps-script.yml` của repo này checkout repo web để lấy `scripts/google-apps-script.gs` (file nhận form) rồi đẩy chung với `mentor.gs` lên Apps Script. Workflow chạy khi đẩy `scripts/apps-script/**` của app, mỗi sáng 8:15 giờ VN, hoặc bấm tay; sửa file đó bên web thì chờ lượt 8:15 hoặc bấm tay.
 - Tên repo: GitHub không phân biệt hoa thường (`ITTs-Appweb` trong workflow = `itts-appweb`), nhưng thư mục clone trên máy Linux là `itts-appweb`.
 - Kỳ thi mới (TOEIC): bên web nhiều chỗ cũng viết cứng VSTEP, APTIS; danh sách ở `docs/luong/trang-ban-hang.md` của repo web.
+- Tài trợ thành viên (`docs/luong/afi.md`) chỉ có ở app; web chỉ nhắc ở Chính sách bảo mật (họ tên, số điện thoại thành viên gửi lên máy chủ). Muốn giới thiệu trên web thì link sang app, không dựng trang kích hoạt ở web.

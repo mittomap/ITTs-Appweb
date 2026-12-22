@@ -66,7 +66,7 @@ window.ITTS_LINK = function (post) {
     A.PV = go;
     if (go.lesson) {
       var L = A.store.lesson(go.lesson.sid), ps = {}; ps[go.lesson.pi] = { qi: go.lesson.gi || 0, res: {}, hearts: 5, streak: 0, best: 0, xp: 0, done: false };
-      L.part = go.lesson.pi; L.parts = ps; L.redoN = 0;
+      L.part = go.lesson.pi; L.parts = ps; L.redoN = 0; delete L.tv; /* video tương tác: sửa bài xong thử lại từ đầu */
     }
     if (go.mock) delete mem['itts-mock-' + go.mock.id];
     if (go.exam) { delete mem['itts-exam-' + go.exam]; delete mem['itts-exam-' + go.exam + '-l']; }

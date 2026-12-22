@@ -4,6 +4,8 @@
 
 `admin.html`, trình soạn nội dung, nháp và xuất bản. **Không phải** Quản trị web (repo web).
 
+> Bán hàng › Tài trợ thành viên vẽ ở `src/admin/afi.js` (dữ liệu ở máy chủ, không qua Xuất bản): xem `docs/luong/afi.md`.
+
 ## File
 
 | File | Việc |

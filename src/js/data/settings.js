@@ -32,6 +32,11 @@
     selfTip: 'Nếu chưa chắc:',
     /* Quyền vào bài: chưa mua hoặc khóa đã hết hạn thì chỉ học thử trialSes buổi đầu; buổi sau hiện trang mời mua / gia hạn. {khoa} = tên khóa, {ngay} = ngày hết hạn, {n} = số buổi học thử */
     trialSes: 1,
+    /* Video tương tác (TOEIC, src/js/views/tvideo.js) */
+    tvPass: 60, /* % câu trên mạch chính trả lời đúng ngay lần đầu để tính video là đạt (câu trong đoạn giảng lại không tính) */
+    tvOkSecs: 6, /* trả lời đúng: sau bao nhiêu giây video tự chạy tiếp (0 = chờ học viên bấm) */
+    tvNoSecs: 0, /* trả lời sai: 0 = chờ học viên đọc giải thích rồi bấm Xem tiếp */
+    tvLoop: 3, /* xem lại một đoạn tối đa mấy lần vì trả lời sai, quá số này thì video đi tiếp */
     /* Khách (chưa đăng nhập, src/js/auth.js): số đề Luyện tập (mỗi kỳ thi, mỗi đề một kỹ năng khác nhau) và số đề Thi thử mỗi kỳ thi được làm thử; còn lại hiện ổ khóa (anh 18/12/2026: chỉ mở 1-2 chỗ) */
     guestPractice: 2,
     guestMocks: 1,
@@ -693,6 +698,14 @@
     heroNoteFixed: 'Mỗi buổi {thoiluong} theo khóa; phần học trên app khoảng {tuhoc}, từng phần ngắn đi lần lượt.', /* khóa tính cố định thời lượng buổi (vd 2 giờ theo chính sách sale): tách rõ buổi của khóa với phần học trên app (anh chốt 18/12/2026: "Buổi" = buổi của khóa; số phút trên app luôn ghi kèm "học trên app") */
     profProgT: 'Tiến độ', profProgS: 'Kết quả, thời gian học, kỹ năng còn yếu', /* thẻ vào trang Tiến độ ở Hồ sơ (chỉ hiện trên điện thoại: thanh dưới không có mục Tiến độ; anh chốt 18/12/2026) */
     appPart: 'trên app', /* nhãn đi kèm số phút phần học trên app của một buổi, ở khóa tính cố định thời lượng buổi (Lộ trình, danh sách buổi trong bài học) */
+    /* Video tương tác (src/js/views/tvideo.js) */
+    tvIntro: 'Video dừng ở câu hỏi, bạn trả lời rồi video chạy tiếp theo câu trả lời.', tvStart: 'Bắt đầu xem', tvResume: 'Xem tiếp', tvLen: 'Khoảng {phut} phút · có câu hỏi xen giữa', tvPaused: 'Video đang dừng', tvTap: 'Chạm vào video để phát',
+    tvSeg: 'Đoạn {n}', tvDone: 'Đã trả lời {n} câu', tvQ: 'Câu {n}', tvAskL: 'Câu hỏi trong video', tvSend: 'Trả lời', tvReplay: 'Xem lại đoạn này', tvOk: 'Đúng rồi', tvNo: 'Chưa đúng', tvAns: 'Đáp án: {a}', tvYou: 'Bạn chọn: {a}',
+    tvNext: 'Xem tiếp', tvAgain: 'Xem lại đoạn này', tvToEnd: 'Xem kết quả', tvNextIs: 'Tiếp theo: {ten}', tvHold: 'Dừng để đọc', tvHint: 'Xem lại đoạn này rồi thử lần nữa. Kết quả tính theo lần trả lời đầu, nên bạn cứ thử thoải mái.', tvSkip: 'Đi tiếp', tvAnsLock: 'Đáp án mở khi bạn xem xong video.', tvRv: 'Ôn xong video!', tvRvX: 'Kết quả ghi nhận vẫn là lần làm đầu.', tvFoot: 'Xem hết video để ghi nhận kết quả', tvNoAsk: 'Bạn đã xem hết video.', tvWatchAgain: 'Xem lại video từ đầu',
+    tvPlay: 'Phát', tvPause: 'Tạm dừng', tvBack: 'Lùi 10 giây', tvRate: 'Tốc độ phát',
+    tvNoneT: 'Video đang được cập nhật', tvNoneX: 'Bài này chưa có video. Bạn bấm Bỏ qua để làm hoạt động khác trước, video xong sẽ hiện ở đây.',
+    tvErrGone: 'Video này đang không mở được', tvErrGoneX: 'Video có thể đã bị gỡ hoặc không cho phát trong app. Bạn vẫn làm được các câu hỏi của bài.', tvErrNet: 'Chưa tải được video YouTube', tvErrNetX: 'Bạn kiểm tra mạng rồi thử lại. Nếu mạng ở nơi bạn chặn YouTube, bạn vẫn làm được các câu hỏi của bài.',
+    tvOpenYt: 'Mở trên YouTube', tvNoVid: 'Làm câu hỏi, không xem video', tvRetry: 'Thử lại', tvNoNote: 'Đoạn này chỉ có trong video.',
     fmtNote: 'Tổng thời gian khoảng 172 phút. Nguồn: định dạng đề VSTEP.3-5 của Trung tâm Khảo thí ĐHQGHN.',
     fmtNoteToeic: 'Tổng 200 câu, khoảng 120 phút, thang điểm 10–990 (Nghe 5–495, Đọc 5–495). Bài thi do ETS xây dựng; The Tutors không đại diện cho ETS.',
     earlyOther: 'Khóa {kythi} được giảm cùng số tiền này.', /* dòng thêm ở dải Early bird khi có kỳ thi bán giá riêng */
@@ -760,7 +773,7 @@
     { page: 'home', at: 'mentor-go', title: 'Mới: gọi video với Mentor', text: 'Có gói Mentor thì bấm đây: ghi câu hỏi, xếp hàng gọi video với Mentor ngay trong app trong giờ gặp Mentor. Ngoài giờ thì nhắn câu hỏi cho Mentor.', mood: 'combo', on: true },
     { page: 'home', at: 'help', title: 'Xem lại hướng dẫn', text: 'Trang nào cũng có nút này để xem lại hướng dẫn của trang đó. Muốn xem kỹ từng màn hình có ảnh thì mở Sổ tay hướng dẫn ở menu (trên điện thoại: trong Hồ sơ). Chúc bạn học vui!', mood: 'win', on: true },
 
-    { page: 'courses', at: 'ctabs', title: 'Ba nhóm khóa', text: 'Đã sở hữu là các khóa bạn đang có. Tab VSTEP, APTIS giúp bạn chọn khóa theo chứng chỉ cần đạt.', mood: 'think', on: true },
+    { page: 'courses', at: 'ctabs', title: 'Ba nhóm khóa', text: 'Đã sở hữu là các khóa bạn đang có. Tab VSTEP, APTIS, TOEIC giúp bạn chọn khóa theo chứng chỉ cần đạt.', mood: 'think', on: true },
     { page: 'courses', at: 'map', title: 'Các khóa của kỳ thi', text: 'Mỗi khóa ghi trình độ vào → ra, số tuần, cách học và giá; khóa cấp tốc là đường nhanh cho người đã có nền. Bấm tên khóa để xem các buổi học.', mood: 'ok', on: true },
     { page: 'courses', at: 'goal', title: 'Mục tiêu của bạn', text: 'Bấm chứng chỉ bạn cần đạt. Trang hiện các con đường tới mục tiêu đó, hợp với trình độ hiện tại của bạn.', mood: 'ok', on: true },
     { page: 'courses', at: 'fast', title: 'Khi cần chứng chỉ sớm', text: 'Khóa cấp tốc bỏ phần học nền, đi thẳng vào dạng đề, tự học và thi thử nhiều hơn. Dành cho bạn đã có nền và cần chứng chỉ sớm.', mood: 'combo', on: true },
@@ -814,6 +827,7 @@
     { id: 'kind:hot', name: 'Chạm chọn từ', text: 'Chạm vào từ hoặc cụm từ đúng theo yêu cầu. Chạm lại để bỏ chọn.', on: true },
     { id: 'kind:cat', name: 'Phân loại', text: 'Bấm một thẻ trước, rồi bấm nhóm để xếp thẻ vào. Bấm thẻ trong nhóm để đưa ra lại.', on: true },
     { id: 'kind:ar', name: 'Đọc to', text: 'Bấm Thu âm rồi đọc to câu mẫu. App nghe và chấm theo câu chuẩn. Lần đầu trình duyệt sẽ hỏi quyền dùng micro.', on: true },
+    { id: 'kind:tvideo', name: 'Video tương tác', text: 'Bấm phát để xem. Tới chỗ có câu hỏi, video dừng lại; bạn trả lời rồi video chạy tiếp theo câu trả lời đó. Điểm tính theo lần trả lời đầu.', on: true },
     { id: 'kind:type', name: 'Gõ đáp án', text: 'Gõ đáp án vào ô rồi bấm Kiểm tra. Chú ý chính tả.', on: true },
     { id: 'kind:cards', name: 'Flashcard', text: 'Bấm từng thẻ để lật xem nghĩa và nghe đọc. Lật hết thẻ là qua bước tiếp.', on: true },
     { id: 'kind:theory', name: 'Lý thuyết', text: 'Đọc bảng tóm tắt bên cạnh, rồi chọn đáp án để kiểm tra mình đã hiểu chưa.', on: true },

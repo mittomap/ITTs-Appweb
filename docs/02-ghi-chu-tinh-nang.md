@@ -1034,3 +1034,12 @@ Anh giao: trưởng câu lạc bộ được cấp khóa học cho thành viên 
 - Điều khoản chốt lúc cấp; thu hồi, quá hạn thì trả suất; đã kích hoạt thì chỉ quản trị thu hồi được.
 - Trang thanh toán: vào từ suất tài trợ thì chỉ hiện mức tài trợ, gói khác nằm trong "Xem gói khác".
 - Góp ý đã sửa trước khi đưa lên. Người duyệt giao diện: danh sách trưởng nhóm vỡ cột trên điện thoại, bảng admin phải cuộn ngang, "Dùng trước" dễ hiểu nhầm là hạn học, chép cả khối lời nhắn dễ lộ mã người khác. Chuyên gia vận hành đối tác: suất tự chọn khóa bị ghi như được tặng hết, thiếu nút thu hồi cả loạt, CSV thiếu cột đối soát, link mở trong Zalo. Kỹ sư bảo mật: chờ Sheet ghi xong rồi mới nhả khóa, mật khẩu sai không giữ khóa chung với Mentor, Sheet hết dòng, máy cũ thoát thu hồi, báo thanh toán mất mạng thì gửi lại.
+
+## TOEIC: học bằng video tương tác, 4 đầu ra (22/12/2026)
+
+Anh: "toeic khác cấu trúc, nó là dạng video có tương tác... video dừng, câu hỏi trượt lên, học viên trả lời xong, video tiếp tục theo tuyến của câu trả lời"; "4 mức đầu ra 450, 550, 650, 750"; "video dùng cho toeic là lấy link youtube".
+- Kỳ thi TOEIC có đủ ở Khóa học, Hồ sơ, Lộ trình, Bảng giá, Luyện tập, Thi thử (hai trang sau ghi rõ chưa có đề). Danh sách kỳ thi lấy từ `A.examList()`. Giá riêng qua `priceBy`.
+- Bài video: xem luật chạy, file, dữ liệu ở `docs/luong/hoc-toeic.md`.
+- Trang soạn: dán link, khung Lấy mốc nổi (không mất khi form vẽ lại, thu gọn được), mỗi đoạn một thẻ, tóm tắt "Đúng: đoạn 4 · Sai: đoạn 2" ngay ở tiêu đề, dán danh sách đoạn từ Sheet, báo đoạn không ai tới được, đi vòng mãi, thiếu giờ dừng.
+- Trang khóa chưa đủ bài ghi "Trên app đã mở 1/20 buổi, các buổi còn lại đang soạn" (mọi kỳ thi).
+- Chuyên gia duyệt bắt được: nhánh sai lặp mãi, dừng trễ ở tốc độ 1.25x lộ hình đoạn sau, tính điểm cả câu giảng lại nên không công bằng, màn 360px mất nút, lấy mốc khi video lỗi ghi đè giờ thành 0, sửa bài làm lệch chỗ đang xem. Đã sửa, có ca kiểm trong `scripts/tvideo-test.js`.

@@ -49,7 +49,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 
 ## 4. Quy ước giữa các luồng
 
-- **Kỳ thi** là khóa của `A.EXAMS` (`VSTEP`, `APTIS`, sắp có `TOEIC`). Code mới lấy danh sách từ `A.EXAMS`, không viết cứng hai kỳ thi. **Đổi các chỗ viết cứng cũ là việc của luồng TOEIC** (danh sách ở `docs/luong/hoc-toeic.md`): làm thành một commit nhỏ, đẩy sớm; luồng này được sửa đúng các dòng đó trong mọi file chung. Trang bán không tự đổi những dòng này.
+- **Kỳ thi** là khóa của `A.EXAMS` (`VSTEP`, `APTIS`, `TOEIC`). Code mới lấy danh sách từ `A.EXAMS`, không viết cứng hai kỳ thi. **Đổi các chỗ viết cứng cũ là việc của luồng TOEIC** (danh sách ở `docs/luong/hoc-toeic.md`): làm thành một commit nhỏ, đẩy sớm; luồng này được sửa đúng các dòng đó trong mọi file chung. Trang bán không tự đổi những dòng này.
 - **Khóa** là một dòng `A.COURSES`: luồng học khai `id`, `exam`, `target`, `targetName`, `sessions`, `mins`, `perWeek`, `altOf`; trang bán chỉ đọc các trường này, không cần biết bài học là câu hỏi hay video. Thứ tự lộ trình: `A.PATHS[<kỳ thi>]`.
 - **Có bài để học chưa**: `A.courseHasLessons(khóa)`. **Đã mua, còn hạn**: `A.courseAccess(mã)`. **Giá**: hàm ở `account.js`.
 - Chữ, số, tham số mới đều có ô trong admin; nháp cũ phải mở được và có đủ mục mới. Việc này **không tự có**: làm đủ các bước "Biến dữ liệu mới" ở `docs/luong/quan-tri.md`.

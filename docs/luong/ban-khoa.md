@@ -6,6 +6,8 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 
 > **Đang làm (22/12/2026):** trang bán theo đầu ra (chọn mục tiêu, trình độ, ngày thi, thời gian học; ước tính khả năng đạt; bài Kiểm tra đầu vào mẫu; mọi tham số trong admin). Bản vẽ: artifact `XTCacWTgb1iU7PBSikkapR`. Lên thật thì thread đó ghi file, hàm vào đây. Nên để ở **file riêng** (vd. `src/js/views/goal.js`), không viết thêm vào `pages.js`.
 
+> Các đoạn có `afi` trong `checkout.js`, `account.js` là gói tài trợ thành viên: `docs/luong/afi.md`. Sửa thanh toán thì chạy thêm `scripts/afi-test.js`.
+
 ## Trang và hàm
 
 | Chỗ | Hàm | File |
@@ -47,4 +49,4 @@ Giá mua mới, nâng cấp trả chênh lệch, gia hạn đều tính trong `a
 
 - docs/02: mục 13, 14, 14b, 14c và các mục "Cách bán mới", "Early bird", "Trang Khóa học", "Giá tự đồng bộ", "Sửa theo audit vòng 4" (`grep -nE '^#{2,3} ' docs/02*`).
 - docs/10 mục 31 (vẽ lộ trình), 32, 33 (đã mua thì đổi trạng thái), 34 (khách); `docs/chinh-sach-khoa-hoc.md`.
-- `cover-test.js`, `cover-levels-test.js` (bìa khóa), `filter-jump-test.js`, `url-test.js`. Soát đủ loại học viên: khách, chưa mua, chỉ VSTEP, chỉ APTIS, chỉ TOEIC (khi có), nhiều kỳ thi, hết hạn.
+- `cover-test.js`, `cover-levels-test.js` (bìa khóa), `filter-jump-test.js`, `url-test.js`. Soát đủ loại học viên: khách, chưa mua, chỉ VSTEP, chỉ APTIS, chỉ TOEIC, nhiều kỳ thi, hết hạn.

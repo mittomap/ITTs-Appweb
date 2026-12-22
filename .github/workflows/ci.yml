@@ -41,6 +41,7 @@ jobs:
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
           MENTOR_E2E=0 node scripts/smoke-test.js
+          node scripts/afi-test.js
 
   # Bộ kiểm hai phía buổi Mentor: học viên + Mentor cùng lúc, máy chủ giả chạy mentor.gs thật, Zoom giả (docs/11). Không gọi máy chủ thật
   kiem-tra-mentor:

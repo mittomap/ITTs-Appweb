@@ -31,6 +31,7 @@
     eye: SV('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'), side: SV('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>'),
     move: SV('<path d="M5 12h14M13 6l6 6-6 6"/>'), file: SV('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 18v-6M9 15l3-3 3 3"/>'),
     paste: SV('<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/>'), reload: SV('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>'),
+    pin: SV('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>'),
     back: SV('<path d="M15 18l-6-6 6-6"/>'), chev: SV('<path d="M9 6l6 6-6 6"/>'), chevd: SV('<path d="M6 9l6 6 6-6"/>'), dl: SV('<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>')
   };
 
@@ -63,6 +64,12 @@
     write: () => ({ kind: 'write', instr: 'Viết email khoảng 120 từ.', prompt: '', min: 120, lim: 1200, checks: ['Đủ các ý đề yêu cầu', 'Đúng bố cục email'], sample: '' })
   };
   const SUBTPL = (k) => { const o = TPL[k](); delete o.instr; if (o.p === 'Hoàn thành câu' || o.p === 'Đúng hay sai?') o.p = ''; return o; };
+  /* Video tương tác (TOEIC): form riêng ở src/admin/toeic.js */
+  const TV = A.tvStudio ? A.tvStudio({ esc, gv, sv, PA, I, J, fid: () => fid(), text: (...a) => text(...a), card: (...a) => card(...a), qtFields: (...a) => qtFields(...a), exF: (p) => exF(p), modal: (...a) => modal(...a), SUBK, KN, SUBTPL, snap: () => snap(), changed: (f) => changed(f), paint: () => paintAll(), fixPage: (g) => fixPage(g), toast: (t) => A.toast(t) }) : null;
+  if (TV) TPL.tvideo = TV.tpl;
+  /* Khóa học bằng video (COURSES[].format = 'video', vd. TOEIC): khung buổi có phần Video và phần Bài luyện */
+  const isVid = (c) => !!(TV && c && c.format === 'video');
+  const PARTSV = [['video', 'Video', 'tvideo'], ['practice', 'Bài luyện', 'mc']];
   const PARTS5 = [['vocab', 'Vocabulary'], ['notice', 'Noticing'], ['grammar', 'Grammar'], ['practice', 'Practice'], ['exam', 'VSTEP']];
   const SKILLS = [['core', 'Core'], ['reading', 'Đọc'], ['listening', 'Nghe'], ['writing', 'Viết'], ['speaking', 'Nói']];
   /* Core (ngữ pháp & từ vựng) chỉ có ở khóa APTIS */
@@ -144,6 +151,7 @@
     if (pg.kind === 'fill' || pg.kind === 'dd') { const n = A.qt.gapCount(pg.s), b = pg.blanks = Array.isArray(pg.blanks) ? pg.blanks : []; while (b.length < n) b.push(pg.kind === 'fill' ? ['', [], []] : ['', []]); if (b.length > n) b.length = n; }
     if (pg.kind === 'order' && Array.isArray(pg.dist)) { const ch = orderChunks(Object.assign({}, pg, { bank: (pg.bank || []).filter((x) => !pg.dist.includes(x)) })), all = ch.concat(pg.dist.filter(Boolean)); pg.bank = shuffled(all.length, all.join('|')).map((i) => all[i]); }
     if (pg.kind === 'passage') (pg.qs || []).forEach(fixPage);
+    if (pg.kind === 'tvideo' && TV) TV.fix(pg);
   }
   const uniq = (arr, pre) => { let n = 1 + Math.max(0, ...arr.map((x) => { const m = String(x.id || '').match(new RegExp('^' + pre + '-(\\d+)$')); return m ? +m[1] : 0; })); while (arr.some((x) => x.id === pre + '-' + n)) n++; return pre + '-' + n; };
 
@@ -416,6 +424,7 @@
       out.push(card('Câu hỏi', pic + extra + qtFields(p, pg, k)));
     }
     else if (['ms', 'tf', 'fill', 'dd', 'open', 'hot'].includes(k)) out.push(card('Câu hỏi', qtFields(p, pg, k)));
+    if (k === 'tvideo' && TV) out.push(TV.form(p, pg));
     if (k === 'cat') out.push(card('Phân loại', text(p.concat('p'), 'Đề bài (prompt)', { wide: true }) + grid(p.concat('groups'), 'Các nhóm (bucket) và thẻ thuộc từng nhóm', [{ label: 'Tên nhóm', w: '200px' }, { label: 'Thẻ từ thuộc nhóm (cách nhau bằng |)', bar: true, ph: 'cat | table | book' }], { add: 'Thêm nhóm' }) + `<p class="st-hint wide">Học viên thấy mọi thẻ xáo trộn, bấm thẻ rồi bấm nhóm để xếp. Đúng khi mọi thẻ nằm đúng nhóm.</p>` + ex));
     if (k === 'ar') out.push(card('Đọc to', text(p.concat('p'), 'Đề bài (prompt)', { wide: true }) + text(p.concat('s'), 'Câu mẫu hiển thị', { wide: true, area: true, rows: 2 }) + (gv(p.concat('audio')) !== undefined ? audioF(p, 'Audio đọc mẫu (để trống = giọng máy đọc câu mẫu)', p.concat('s')) : ttsBar(p.concat('s')) + `<div class="st-addons wide">${addon(p, 'audio', 'Audio đọc mẫu riêng', '')}</div>`)
       + (gv(p.concat('ref')) !== undefined ? text(p.concat('ref'), 'Văn bản chuẩn để chấm (nếu khác câu mẫu)', { wide: true, drop: true }) : `<div class="st-addons wide">${addon(p, 'ref', 'Văn bản chuẩn để chấm riêng', '')}</div>`)
@@ -480,7 +489,7 @@
     if (!S0) {
       const main = r.cid === mc, next = !main || r.si === ss.length;
       return head('Buổi ' + (row[0] || r.si + 1) + ' · ' + (row[1] || 'Buổi mới'), next ? 'Buổi này chưa có nội dung bài học. Thêm phần để bắt đầu soạn.' : 'Soạn các buổi theo thứ tự: soạn xong buổi ' + ss.length + ' rồi mới tới buổi này.')
-        + (next ? `<section class="st-card st-cta"><div><h3>Thêm phần cho buổi này</h3><p class="st-mute">Mỗi buổi gồm các phần, mỗi phần là một dải câu theo các Question template (trắc nghiệm, điền từ, nối, nghe, nói, viết…). Bắt đầu với một phần trống, hoặc tạo sẵn khung 5 phần Vocabulary · Noticing · Grammar · Practice · ${esc(c.exam || 'VSTEP')} như khóa B1. Thêm, bớt, đổi tên phần tùy ý.</p></div><div class="st-ctas"><button type="button" class="st-btn pri" data-sa="mkses" data-m="1" data-cid="${esc(r.cid)}" data-i="${r.si}">${I.plus} Thêm phần</button><button type="button" class="st-btn" data-sa="mkses" data-m="5" data-cid="${esc(r.cid)}" data-i="${r.si}">${I.plus} Tạo khung 5 phần</button></div></section>` : '')
+        + (next ? `<section class="st-card st-cta"><div><h3>Thêm phần cho buổi này</h3><p class="st-mute">Mỗi buổi gồm các phần, mỗi phần là một dải câu theo các Question template (trắc nghiệm, điền từ, nối, nghe, nói, viết…). ${isVid(c) ? 'Khóa này học bằng video tương tác: tạo khung gồm phần Video (dán link YouTube, đặt chỗ dừng, câu hỏi) và phần Bài luyện.' : `Bắt đầu với một phần trống, hoặc tạo sẵn khung 5 phần Vocabulary · Noticing · Grammar · Practice · ${esc(c.exam || 'VSTEP')} như khóa B1.`} Thêm, bớt, đổi tên phần tùy ý.</p></div><div class="st-ctas">${isVid(c) ? `<button type="button" class="st-btn pri" data-sa="mkses" data-m="5" data-cid="${esc(r.cid)}" data-i="${r.si}">${I.plus} Tạo khung Video + Bài luyện</button><button type="button" class="st-btn" data-sa="mkses" data-m="1" data-cid="${esc(r.cid)}" data-i="${r.si}">${I.plus} Chỉ phần Video</button>` : `<button type="button" class="st-btn pri" data-sa="mkses" data-m="1" data-cid="${esc(r.cid)}" data-i="${r.si}">${I.plus} Thêm phần</button><button type="button" class="st-btn" data-sa="mkses" data-m="5" data-cid="${esc(r.cid)}" data-i="${r.si}">${I.plus} Tạo khung 5 phần</button>`}</div></section>` : '')
         + outline + `<div class="st-dz"><button type="button" class="st-btn ghost sm danger" data-sa="delrow" data-cid="${esc(r.cid)}" data-i="${r.si}">${I.trash} Xóa buổi khỏi lộ trình</button></div>`;
     }
     const NP = S0.parts.length;
@@ -992,7 +1001,9 @@
       ['p', 'ex', 'para', 'audio'].forEach((f) => { if (old[f] !== undefined) nw[f] = old[f]; });
       if (old.s !== undefined && nw.s !== undefined) nw.s = old.s;
       if (Array.isArray(old.opts) && Array.isArray(nw.opts)) { nw.opts = old.opts; nw.a = t.value === 'ms' ? [typeof old.a === 'number' ? old.a : 0] : typeof old.a === 'number' ? old.a : 0; }
-      fixPage(nw); sv(cp, nw); return changed(true);
+      const lost = Array.isArray(old.opts) && !Array.isArray(nw.opts) && old.opts.some((x) => String(x).trim()) || (!blankS(old.s) && nw.s === undefined) || (typeof old.a === 'string' && !blankS(old.a) && typeof nw.a !== 'string');
+      if (cp[cp.length - 1] === 'ask') delete gv(cp.slice(0, -1)).goBy; /* video tương tác: đường rẽ theo phương án cũ không còn đúng */
+      fixPage(nw); sv(cp, nw); changed(true); if (lost) A.toast('Đã đổi sang ' + KN[t.value] + ', phương án và đáp án cũ không dùng được nữa. Bấm Hoàn tác nếu muốn lấy lại.'); return;
     }
     if (t.dataset.kind) {
       const p = pj(t.dataset.kind), old = gv(p), nk = t.value, nw = make(nk);
@@ -1061,7 +1072,7 @@
     if (a === 'unset') { snap(); const par = gv(p.slice(0, -1)); delete par[p[p.length - 1]]; return changed(true); }
     if (a === 'addrow') { snap(); const arr = gv(p); arr.push(pj(d.blank)); fixAround(p); changed(true); const ins = document.querySelectorAll(`[data-dnd='${CSS.escape(J(p))}'] .st-in`); return; }
     if (a === 'rm') { snap(); gv(p).splice(i, 1); fixAround(p); return changed(true); }
-    if (a === 'rmopt') { snap(); const arr = gv(p), ap = pj(d.ap), cur = gv(ap); arr.splice(i, 1); if (cur === i) sv(ap, 0); else if (cur > i) sv(ap, cur - 1); return changed(true); }
+    if (a === 'rmopt') { snap(); const arr = gv(p), ap = pj(d.ap), cur = gv(ap); arr.splice(i, 1); if (TV) TV.opts(p, i); if (cur === i) sv(ap, 0); else if (cur > i) sv(ap, cur - 1); return changed(true); }
     if (a === 'addcol') { snap(); const pg = gv(p); pg.head.push(''); pg.rows.forEach((r) => r.push('')); return changed(true); }
     if (a === 'delcol') { snap(); const pg = gv(p); pg.head.splice(i, 1); pg.rows.forEach((r) => r.splice(i, 1)); return changed(true); }
     if (a === 'pastelines' || a === 'pastegrid') {
@@ -1113,7 +1124,7 @@
       const main = d.cid === MAIN(), ids = allSesIds(), co = W.COURSES.find((x) => x.id === d.cid) || {};
       let id = main ? 'v' + row[0] : d.cid + '-' + row[0]; while (ids.includes(id)) id += 'b';
       const P5 = PARTS5.map(([key, name]) => [key, key === 'exam' ? (co.exam || name) : name]);
-      const parts = (d.m === '1' && !main ? [['part', 'Phần 1']] : P5).map(([key, name]) => ({ key, name, title: '', mins: 15, tips: [], pages: [TPL.mc()] }));
+      const parts = (d.m === '1' && !main ? [isVid(co) ? PARTSV[0] : ['part', 'Phần 1']] : isVid(co) ? PARTSV : P5).map(([key, name, k]) => ({ key, name, title: '', mins: 15, tips: [], pages: [TPL[k || 'mc']()] }));
       const S1 = { id, no: row[0], title: row[1] || 'Buổi mới', sub: '', mins: 90, focus: [], parts, self: [] };
       if (main) { W.VSTEP_SESSIONS.push(S1); changed(false); location.hash = H.k(d.cid, W.VSTEP_SESSIONS.length - 1, 0, 0); return; }
       const C = CSO(), arr = (C[d.cid] = Array.isArray(C[d.cid]) ? C[d.cid] : []);
@@ -1167,7 +1178,7 @@
     if (!it || it.parentElement.closest('[data-dnd]') !== dg.box) return; e.preventDefault();
     const to = +it.dataset.di; if (to === dg.from) return;
     const p = pj(dg.path), arr = gv(p); snap();
-    const [x] = arr.splice(dg.from, 1); arr.splice(to, 0, x);
+    const [x] = arr.splice(dg.from, 1); arr.splice(to, 0, x); if (TV) TV.opts(p, dg.from, to);
     /* Đáp án đúng đi theo phương án khi kéo đổi thứ tự */
     const ans = dg.box.dataset.sans; if (ans) { const ap = pj(ans), cur = gv(ap); if (cur === dg.from) sv(ap, to); else if (dg.from < cur && to >= cur) sv(ap, cur - 1); else if (dg.from > cur && to <= cur) sv(ap, cur + 1); }
     fixAround(p);
