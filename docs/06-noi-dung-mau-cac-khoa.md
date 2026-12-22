@@ -11,8 +11,9 @@ Anh chốt: nội dung khóa học trên app lấy từ OLMS, nơi học thuật
 | Pre-VSTEP (`vstep-a2`) | 24/24 buổi | |
 | VSTEP B1 | 27/27 buổi (buổi 26 Full Mock 2, buổi 27 Full Mock 3) | |
 | APTIS A2 | 24/24 buổi | |
-| VSTEP B2 | buổi 1–24 (buổi 18 là Mock 1) | buổi 25–36 (OLMS chưa nhập tới; nhập tới đâu công cụ tự đưa lên tới đó) |
-| APTIS B1, B1 Fast Track, B2 | chưa có trên OLMS | toàn bộ |
+| VSTEP B2 | buổi 1–30 (buổi 18 là Mock 1, buổi 30 là Mock 2) | buổi 31–36 (OLMS chưa nhập tới; nhập tới đâu công cụ tự đưa lên tới đó) |
+| APTIS B1 | buổi 1–10 (buổi 7 là Mini Test 1) | buổi 11–24 (OLMS chưa nhập tới) |
+| APTIS B1 Fast Track, B2 | chưa có trên OLMS | toàn bộ |
 
 Ngoài buổi học: đề Đọc, Nghe của OLMS thành **bài về nhà** (phần `homework` cuối buổi: 23 buổi B1, 32 buổi B2; buổi kiểm tra không có) và **32 đề luyện** `src/js/data/practice-olms.js`. Tên buổi, trọng tâm, bảng Tự đánh giá của B1 ở `scripts/olms/ten-buoi.json`; các khóa khác giữ của app.
 
@@ -24,11 +25,15 @@ Ngoài buổi học: đề Đọc, Nghe của OLMS thành **bài về nhà** (ph
 - **Luật gộp** (mỗi bài OLMS = một phần của buổi, mốc so ở `scripts/olms/moc.json`): bài đổi thì lấy bản mới; bài thêm thì thêm; buổi mới chỉ lên khi đã nhập gần đủ (tối đa 20% bài trống, ít nhất 3 phần, 8 hoạt động). **Giữ bản trong app và ghi vào nhật ký** khi: phần đã bị sửa tay trong repo, bản mới ngắn hẳn (dưới 80% số câu), phần có chỉnh riêng từng trang trong `sua.js` (gắn theo mã bài gốc ở `sua-ma.json`; bài nhập lại với mã mới thì luật riêng tự hết hiệu lực), bài nhập kiểu lạ. OLMS xóa bài thì app **không** xóa theo. Học thuật nhập lại cả buổi (bài cũ mất, bài mới mã khác) thì thay cả buổi khi bản mới đủ câu (từ 80%); chưa đủ hoặc buổi cũ có phần sửa tay thì giữ buổi cũ. Buổi thay mới lấy tên từ OLMS. Trọng tâm và bảng Tự đánh giá tự đặt theo tên bài ("Xem lại Phần 3 rồi làm lại các câu sai"), cả với buổi mới và buổi còn nhắc bài đã bỏ ("làm lại Practice 1"). Bản mới có ít hơn nửa số bài thì chưa thay. Nhập lại một bài lẻ thì thay tại chỗ, không để hai bản. Hoạt động thiếu tranh, thiếu file nghe, sai cấu trúc không lên.
 - **Kết quả:** trang của từng lượt chạy, và [nhật ký](olms-nhat-ky.md) (30 lượt có thay đổi gần nhất). Phần nào đổi cấu trúc thì app chỉ xóa tiến độ của phần đó, phần đổi chỗ thì tiến độ đi theo (dấu `r` của buổi, `src/js/demo.js`). Bài đang giữ được nhắc lại mỗi lượt tới khi OLMS sửa.
 - **Không tự làm được:** bản artifact trên claude.ai (thread đăng trong lần đẩy sau); tên khóa mới trên OLMS chưa có trong bảng `KHOA` của `chuyen.js`; nội dung đã xuất bản từ trang quản trị (`content-data.js`) đè lên file dữ liệu nên buổi đã sửa và xuất bản trong admin sẽ không đổi theo OLMS.
-- **Sửa từng câu lỗi** (đáp án trùng, số câu lệch, thiếu lời dẫn, câu bảo nộp giáo viên): thêm một dòng vào `scripts/olms/sua-cau.js` theo khóa/buổi, không sửa thẳng file dữ liệu. OLMS sửa câu đó rồi thì dòng tự hết tác dụng và nhật ký nhắc dọn. File này cũng đổi "câu 5–12" của bài viết, nói nhiều bước thành "hoạt động 2–9" vì app chia trang khác đề giấy.
+- **Sửa từng câu lỗi** (đáp án trùng, số câu lệch, thiếu lời dẫn, câu bảo nộp giáo viên): thêm một dòng vào `scripts/olms/sua-cau.js` hoặc `sua-cau-moi.js` (bảng của Pre-VSTEP, APTIS B1, VSTEP B2 từ buổi 25: chữ, lời dẫn, đáp án cũng nhận, tên buổi, trọng tâm, Tự đánh giá, tiêu chí tự chấm) theo khóa/buổi, không sửa thẳng file dữ liệu. OLMS sửa câu đó rồi thì dòng tự hết tác dụng và nhật ký nhắc dọn. File này cũng đổi "câu 5–12" của bài viết, nói nhiều bước thành "hoạt động 2–9" vì app chia trang khác đề giấy.
 - **Vừa sửa luật trong `sua.js`, `sua-cau.js`:** bài OLMS không đổi thì công cụ không dọn lại; chạy một lượt với `LUAT_MOI=1` để áp luật mới cho mọi bài (bài đã sửa tay vẫn giữ).
 - **Kiểm luật gộp:** `node scripts/olms/cap-nhat-test.js` (smoke tự gọi). **Chạy tay trên máy:** `OLMS_USER=... OLMS_PASS=... XEM=1 scripts/olms/chay.sh` (bỏ `XEM=1` là đẩy thật).
 
 Không ghi tài khoản, cookie, dữ liệu thô của OLMS vào repo, nhật ký Actions (repo công khai).
+
+**Bài nghe thiếu file:** phần nghe có trang "Trước khi nghe" mà OLMS chưa có file nghe thì công cụ chưa đưa lên app, nhật ký ghi "chưa có file nghe trên OLMS"; các phần sau tự đánh số lại. OLMS có file thì lượt sau tự lên. Trang chỉ có lời thoại trong lời giải thì app đọc bằng giọng máy.
+
+**Còn thiếu ở đợt 22/12 tối:** file nghe của 12 phần nghe APTIS B1 (buổi 4, 5, 6, 8, 9, 10, mỗi buổi 2 phần); file nghe trang phát âm buổi 3, buổi 4 và Strategy buổi 4; tranh APTIS B1 buổi 2 (sắp xếp bài tả ảnh), buổi 10 (Strategy Speaking Part 2); tranh Pre-VSTEP buổi 7 (Spot the differences).
 
 **Học thuật cần bổ sung trên OLMS** (bộ chuyển đang bỏ 14 trang vì đề nhắc tranh hoặc file nghe mà không có): VSTEP B1 buổi 13 (Nghe, luyện đề), buổi 14 (Nghe); APTIS A2 buổi 1, 2, 3, 4, 7, 9, 14 (tranh, file nghe). Ngoài ra: đa số file nghe chưa có lời thoại; một số bài Viết, Nói chưa có bài mẫu; khoảng 38 câu "Lỗi hay mắc" có phương án để lộ đáp án.
 File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ hay khóa quyền xem thì app mất tiếng, mất hình.

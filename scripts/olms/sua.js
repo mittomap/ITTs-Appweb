@@ -70,7 +70,7 @@ module.exports = (R, log) => {
   /* 0. VSTEP B1, B2: buổi đánh số bài 1, 2, 3... liền nhau thì bài N trên OLMS = Phần N trong app, nên đổi "bài 8" thành "Phần 8" (dấu \u2060 giữ số khỏi luật "phần trước" ở CUT, bỏ ở cuối).
      Số 1–4 chỉ đổi khi rõ là phần của buổi ("cụm từ ở bài 4", "học ở bài 3"). Không đụng "Phần 1–4" của đề thi, "bài đọc 3–4", "thân bài 2" */
   const walk = (o, f) => { if (Array.isArray(o)) o.forEach((x, i) => { if (typeof x === 'string') o[i] = f(x); else walk(x, f); }); else if (o && typeof o === 'object') Object.keys(o).forEach((k) => { if (k[0] === '_' || k === 'audio' || k === 'img' || k === 'key') return; if (typeof o[k] === 'string') o[k] = f(o[k]); else walk(o[k], f); }); };
-  Object.keys(R).filter((c) => /^vstep-b[12]$/.test(c)).forEach((c) => R[c].forEach((s) => {
+  Object.keys(R).filter((c) => /^(?:vstep-(?:a2|b[12])|aptis-b1)$/.test(c)).forEach((c) => R[c].forEach((s) => {
     if (!s.parts.every((p, i) => p.key === 'homework' || p._n === i + 1)) return;
     const n = s.parts.length, SO = /(?<![\p{L}\d]|mở )(?:[Bb]ài|[Pp]hần) (\d{1,2})(?:[a-h](?![\p{L}\d]))?(?:(–| và (?:bài |phần )?)(\d{1,2}))?(?!\d|[.:]\d|[%/]| từ(?! vựng)| phút| câu| ô(?!n))/gu;
     const f = (x) => (/^Mốc bài/.test(x) ? x.replace(/(Mốc|làm lại) bài (\d+)(?:(–| và )(\d+))?/g, (m, a, b, c2, d) => `${a} Phần \u2060${b}${d ? (c2 === '–' ? '–\u2060' : ' và Phần \u2060') + d : ''}`) : x).replace(SO, (m, a, b, d, i, t) => ((Math.max(+a, +d || 0) < 5 && !(/^b/.test(m) && /(?:cụm[^.\n]{0,20} (?:ở|của)|từ (?:ở|của)|học ở|chia 2 lần:|collocation ở|^Mốc|^Tóm tắt) $/.test(t.slice(Math.max(0, i - 40), i)))) || Math.max(+a, +d || 0) > n ? m : 'Phần \u2060' + a + (d ? (b[0] === '–' ? '–\u2060' : ' và Phần \u2060') + d : '')));
@@ -99,6 +99,16 @@ module.exports = (R, log) => {
   /* 1b2. tiêu chí "Nêu đúng Idea 1": Idea nằm trong bảng ở trang trước → ghi luôn ý đó vào tiêu chí */
   each((p) => { let T = ''; p.pages.forEach((g) => { if (g.kind === 'passage' && g.text) T = g.text.join('\n'); else if (g.kind === 'write' && g.checks) g.checks = g.checks.map((x) => { const m = x.match(/^(Nêu đúng Idea (\d))$/), d = m && T.match(new RegExp('\\| Idea ' + m[2] + ' \\| ([^|]+) \\|')); return d ? `Nêu đúng ý: ${d[1].trim()}` : x; }); }); });
   each((p) => p.pages.forEach((g) => { if (g.qs && /^Nghe và trả lời\.?$/.test(g.p || '') && g.qs.every((q) => q.kind === 'fill' || q.kind === 'dd')) g.p = 'Nghe và điền từ còn thiếu.'; }));
+  /* đề chung dính vào câu 1 ("Điền phiếu. Ví dụ: Tour length: two days. · Bus leaves at:", "Viết quốc tịch. Ví dụ: ..."): đưa lên lời dẫn của trang */
+  const LENH = /^(?:★|✓|♥|Ví dụ|Viết|Điền|Chia|Dùng|Chọn|Hoàn thành|Mỗi|Xếp|Nghe|Ghi chú|Từ cho sẵn|Phiếu|Không xem|Nối|Tìm danh từ|Có quy tắc|Thẻ|Nhóm)/;
+  each((p) => p.pages.forEach((g) => {
+    if (!g.qs || g.qs.length < 2 || !/^(?:|Nghe và trả lời\.?)$/.test(g.p || '')) return;
+    const q = g.qs[0], t = String(q.p || '');
+    if (q.kind === 'fill' || q.kind === 'dd') { if (q.s && LENH.test(t) && t.length > 12 && !g.qs.slice(1).some((x) => LENH.test(x.p || ''))) { g.p = t.replace(/\s*(?:Câu|Số) \d+\s*[:.]?$/, ''); q.p = ''; } return; }
+    if (q.kind !== 'open' || !/Ví dụ|Điền|Viết|Nghe|Ghi (?:chú|1)|Từ cho sẵn/.test(t) || g.qs.slice(1).some((x) => /Ví dụ:/.test(x.p || ''))) return;
+    const m = t.match(/^([\s\S]{12,}) · ([^·]{2,})$/) || t.match(/^([\s\S]{12,}[.!?”)])\s+([^.\n]{2,}(?:____?[^\n]{0,40}|[:→?]))\s*$/);
+    if (m && (m[1].match(/\(/g) || []).length === (m[1].match(/\)/g) || []).length) { g.p = m[1].trim(); q.p = m[2].trim(); }
+  }));
   /* 1b3. câu có hai đáp án đúng: đổi lựa chọn gây nhiễu */
   const DOI = [[/give me a ___ to the station/, 'ride', 'walk'], [/heard about the accident ___ the news/, 'in', 'to']];
   each((p) => p.pages.forEach((g) => [g, ...(g.qs || [])].forEach((q) => DOI.forEach(([re, x, y]) => { if (q.opts && re.test(q.p || '') && q.opts[q.a] !== x) q.opts = q.opts.map((o) => (o === x ? y : o)); }))));
@@ -217,6 +227,24 @@ module.exports = (R, log) => {
   each((p) => { delete p._n; });
   Object.keys(R).forEach((c) => walk(R[c], (x) => CUOI.reduce((t, [re, y]) => t.replace(re, y), x.replace(/\u2060/g, ''))));
   require('./sua-cau.js')(R, walk, log);
+  /* Bài nghe mà OLMS chưa gắn file nghe: chỉ có trang "Trước khi nghe" và câu hỏi thì chưa làm được, giữ lại chờ file (cap-nhat.js báo mỗi lượt). Số "Phần N" trong buổi, và "Buổi X, Phần N", dời theo.
+     Bài nghe có lời thoại trong lời giải ("Lời nghe: ...") thì máy đọc tạm cho tới khi có file thật */
+  const doiP = {};
+  Object.keys(R).forEach((c) => R[c].forEach((s) => {
+    const coTieng = (p) => p.pages.some((g) => g.audio || (g.qs || []).some((q) => q.audio)), m = {}; let n = 0;
+    s.parts.forEach((p, i) => {
+      if (p._hong || p.key === 'homework') return;
+      if (/^Nghe /.test(p.title) && !coTieng(p) && p.pages.some((g) => /Trước khi nghe/.test(g.title || ''))) { p._cho = 1; return; }
+      m[i + 1] = ++n;
+      p.pages.forEach((g) => { if (g.audio || !g.qs || !g.qs.length || !g.qs.every((q) => !q.audio && /\nLời nghe: /.test(q.ex || ''))) return; const L = g.qs.map((q, k) => `${k + 1}. ${q.ex.split('\nLời nghe: ')[1]}`); g.audio = L.map((x) => x.replace(/(?:^|(?<=[.?!] ))(?:Man|Woman|Speaker|[A-Z][a-z]+): /g, '').replace(/^(\d+)\. (?:Man|Woman): /, 'Number $1. ').replace(/^(\d+)\. /, 'Number $1. ')).join('\n'); g.script = L.join('\n'); g.p = g.p || 'Nghe từng đoạn ngắn rồi chọn đáp án đúng. Đoạn 1 cho câu 1, đoạn 2 cho câu 2, cứ thế tới hết.'; });
+    });
+    if (Object.keys(m).length < s.parts.filter((p) => p.key !== 'homework').length) doiP[c + '/' + s.no] = m;
+  }));
+  const KN = /(?:Reading|Listening|Speaking|Writing|Core|Nghe|Đọc|Viết|Nói|đề|bài) $/;
+  Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => walk(p, (x) => {
+    let b = 0; /* "Buổi 5, Phần 5 và Phần 9": cả hai số đều của Buổi 5 */
+    return x.replace(/Buổi (\d+)(?=,? Phần)|\n|\||Phần (\d+)(?:–(\d+))?/g, (t, bu, a, z, i) => { if (bu) { b = +bu; return t; } if (!a) { b = 0; return t; } const m = doiP[c + '/' + (b || s.no)]; return !m || KN.test(x.slice(0, i)) || !m[a] ? t : `Phần ${m[a]}${z ? '–' + (m[z] || z) : ''}`; });
+  }))));
   return R;
 };
 module.exports.clean = clean;

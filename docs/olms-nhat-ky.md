@@ -2,6 +2,148 @@
 
 Do `scripts/olms/chay.sh` ghi (GitHub Actions › "Cập nhật nội dung từ OLMS"), lượt mới ở trên, giữ 30 lượt có thay đổi gần nhất. Lượt không có gì mới chỉ hiện ở tab Actions. Cách vận hành: docs/06, mục "Nội dung lấy từ OLMS".
 
+## 22/12/2026 21:38
+
+(Chạy tay, kèm luật sửa từng câu mới.)
+
+**Đã đưa vào app (116):**
+- aptis-b1 buổi 1: đưa lên buổi mới từ OLMS, 16 phần, 105 hoạt động
+- aptis-b1 buổi 2: đưa lên buổi mới từ OLMS, 15 phần, 96 hoạt động
+- aptis-b1 buổi 3: đưa lên buổi mới từ OLMS, 15 phần, 56 hoạt động
+- aptis-b1 buổi 4: đưa lên buổi mới từ OLMS, 13 phần, 49 hoạt động
+- aptis-b1 buổi 5: đưa lên buổi mới từ OLMS, 14 phần, 59 hoạt động
+- aptis-b1 buổi 6: đưa lên buổi mới từ OLMS, 13 phần, 51 hoạt động
+- aptis-b1 buổi 7: đưa lên buổi mới từ OLMS, 10 phần, 37 hoạt động
+- aptis-b1 buổi 8: đưa lên buổi mới từ OLMS, 13 phần, 59 hoạt động
+- aptis-b1 buổi 9: đưa lên buổi mới từ OLMS, 13 phần, 51 hoạt động
+- aptis-b1 buổi 10: đưa lên buổi mới từ OLMS, 14 phần, 64 hoạt động
+- aptis-a2 buổi 3: cập nhật “Production: Tự viết, tự kiểm, tự đọc to”
+- aptis-a2 buổi 3: cập nhật “Bài về nhà: Ôn tập các buổi vừa học”
+- aptis-a2 buổi 4: cập nhật “Strategy: Reading Part 1 (sentence comprehension)”
+- aptis-a2 buổi 14: cập nhật “Bài về nhà: Ôn tập các buổi vừa học”
+- aptis-a2 buổi 15: cập nhật “Vocabulary, Grammar, Listening & Pronunciation: What did you eat yesterday?”
+- aptis-a2 buổi 15: cập nhật “Reading, Grammar & Speaking: My sugar week”
+- aptis-a2 buổi 16: cập nhật “Reading, Grammar & Speaking: The best places in town”
+- aptis-a2 buổi 18: cập nhật “Vocabulary, Reading, Grammar, Listening & Pronunciation: Good neighbours?”
+- aptis-a2 buổi 18: cập nhật “Reading & Grammar: My bucket list”
+- aptis-a2 buổi 19: cập nhật “Vocabulary, Grammar, Listening & Pronunciation: Technology in our lives”
+- aptis-a2 buổi 20: cập nhật “Listening, Grammar & Pronunciation: Have you ever…? When did you…?”
+- aptis-a2 buổi 20: cập nhật “Bài về nhà: Ôn tập các buổi vừa học”
+- vstep-b2 buổi 1: cập nhật “Practice: Bài B1 và bài B2 đặt cạnh nhau”
+- vstep-b2 buổi 3: cập nhật “Practice: Nhận ra paraphrase và đọc lướt”
+- vstep-b2 buổi 3: cập nhật “Practice: Tìm câu chứa đáp án · All aboard the night train”
+- vstep-b2 buổi 3: cập nhật “Exam practice: VSTEP Đọc · The Holiday Paradox”
+- vstep-b2 buổi 4: cập nhật “Practice: Viết lại thư phàn nàn quá thẳng”
+- vstep-b2 buổi 4: cập nhật “Practice: Phân tích thư đề xuất mức B2”
+- vstep-b2 buổi 4: cập nhật “Exam practice: VSTEP Viết Task 1: thư trả lời trang trọng”
+- vstep-b2 buổi 5: cập nhật “Practice: Phân tích bài mẫu và lập dàn ý 1 phút”
+- vstep-b2 buổi 6: cập nhật “Review: Cấu tạo từ về sở thích”
+- vstep-b2 buổi 6: cập nhật “Practice: 4 đoạn ngắn · 8 câu suy luận, thái độ, mục đích”
+- vstep-b2 buổi 6: cập nhật “Practice: Task chính: tô màu sắc thái rồi trả lời”
+- vstep-b2 buổi 6: cập nhật “Exam practice: VSTEP Đọc bài 3–4 · ◷ 15 phút”
+- vstep-b2 buổi 7: cập nhật “Practice: Task chính: viết 3 mở bài cho một đề”
+- vstep-b2 buổi 7: cập nhật “Exam practice: VSTEP Viết Task 2: luận opinion · ◷ 40 phút”
+- vstep-b2 buổi 8: cập nhật “Vocabulary: Cấu tạo từ về khoa học”
+- vstep-b2 buổi 9: cập nhật “Review: Cấu tạo từ”
+- vstep-b2 buổi 9: cập nhật “Practice: Bài đọc · task chính: tự ra câu hỏi từ vựng”
+- vstep-b2 buổi 10: cập nhật “Practice: Task chính: tự tranh luận 2 phe, ghi lý lẽ làm dàn ý”
+- vstep-b2 buổi 10: cập nhật “Exam practice: VSTEP Viết Task 2: luận discussion · ◷ 40 phút”
+- vstep-b2 buổi 11: cập nhật “Vocabulary: Cấu tạo từ về truyền thông”
+- vstep-b2 buổi 11: cập nhật “Exam practice: VSTEP Nghe Phần 1 và Phần 2 · 20 câu”
+- vstep-b2 buổi 11: cập nhật “Practice: Chữa bài nghe bằng cặp paraphrase”
+- vstep-b2 buổi 11: cập nhật “Exam practice: VSTEP Nói Phần 1 và Phần 2”
+- vstep-b2 buổi 13: cập nhật “Practice: Phân tích thư đề nghị mức B2”
+- vstep-b2 buổi 13: cập nhật “Exam practice: VSTEP Viết Task 1: thư yêu cầu và đề nghị · ◷ 20 phút”
+- vstep-b2 buổi 14: cập nhật “Vocabulary: Cấu tạo từ về con người, xã hội”
+- vstep-b2 buổi 15: cập nhật “Task: Chính: tóm tắt 20 từ và câu hỏi tổng hợp”
+- vstep-b2 buổi 16: cập nhật “Task: Chính: dàn ý 2 dạng đề và viết thân bài”
+- vstep-b2 buổi 16: cập nhật “Exam practice: VSTEP Viết Task 2 · luận cause–solution”
+- vstep-b2 buổi 17: cập nhật “Vocabulary: Cấu tạo từ”
+- vstep-b2 buổi 20: cập nhật “Vocabulary: Cấu tạo từ”
+- vstep-b2 buổi 20: cập nhật “Exam practice: Đoạn thân bài Task 2 chủ đề sức khoẻ”
+- vstep-b2 buổi 21: cập nhật “Task: Chính: Nói Phần 3 có ghi âm”
+- vstep-b2 buổi 23: cập nhật “Vocabulary: Cấu tạo từ”
+- vstep-b2 buổi 23: cập nhật “Task: Chính: xếp lại đoạn văn bị xáo câu”
+- vstep-b2 buổi 23: cập nhật “Exam practice: VSTEP Viết Task 2”
+- vstep-b2 buổi 25: đưa lên buổi mới từ OLMS, 10 phần, 29 hoạt động
+- vstep-b2 buổi 26: đưa lên buổi mới từ OLMS, 9 phần, 24 hoạt động
+- vstep-b2 buổi 27: đưa lên buổi mới từ OLMS, 9 phần, 19 hoạt động
+- vstep-b2 buổi 28: đưa lên buổi mới từ OLMS, 10 phần, 30 hoạt động
+- vstep-b2 buổi 29: đưa lên buổi mới từ OLMS, 11 phần, 31 hoạt động
+- vstep-b2 buổi 30: đưa lên buổi mới từ OLMS, 7 phần, 48 hoạt động
+- vstep-b1 buổi 1: cập nhật “Vocabulary: Kỳ nghỉ”
+- vstep-b1 buổi 3: cập nhật “Vocabulary: Cụm động từ kể chuyện”
+- vstep-b1 buổi 4: cập nhật “Vocabulary & Listening: Ở sân bay”
+- vstep-b1 buổi 4: cập nhật “Luyện tập: Luyện Nói Phần 1: đi lại”
+- vstep-b1 buổi 5: cập nhật “Vocabulary & Pronunciation: Động từ + giới từ, nối âm”
+- vstep-b1 buổi 6: cập nhật “Review: Sổ từ vựng của bạn”
+- vstep-b1 buổi 7: cập nhật “Vocabulary: Việc nhà, make hay do?”
+- vstep-b1 buổi 7: cập nhật “Practice: Chủ đề: gia đình”
+- vstep-b1 buổi 8: cập nhật “Vocabulary: Mua sắm”
+- vstep-b1 buổi 9: cập nhật “Vocabulary: Tính từ -ed và -ing”
+- vstep-b1 buổi 9: cập nhật “Vocabulary: Nói về sở thích”
+- vstep-b1 buổi 11: cập nhật “Vocabulary: Mô tả thành phố”
+- vstep-b1 buổi 11: cập nhật “Vocabulary: Nói về quê hương”
+- vstep-b1 buổi 12: cập nhật “Vocabulary: Sức khoẻ và cơ thể”
+- vstep-b1 buổi 12: cập nhật “Vocabulary: Nói về sức khoẻ”
+- vstep-b1 buổi 13: cập nhật “Vocabulary: Các nghĩa của get”
+- vstep-b1 buổi 16: cập nhật “Vocabulary & Pronunciation: Động vật, côn trùng”
+- vstep-b1 buổi 17: cập nhật “Reading & Vocabulary: Những nỗi sợ”
+- vstep-b1 buổi 17: cập nhật “Vocabulary: Giao tiếp và Internet”
+- vstep-b1 buổi 18: cập nhật “Vocabulary & Pronunciation: Các mốc cuộc đời”
+- vstep-b1 buổi 19: cập nhật “Vocabulary: Play, do hay go?”
+- vstep-b1 buổi 19: cập nhật “Reading: Bad losers?”
+- vstep-b1 buổi 20: cập nhật “Vocabulary: Phrasal verbs”
+- vstep-b1 buổi 21: cập nhật “Vocabulary: Các nước và người dân”
+- vstep-b1 buổi 22: cập nhật “Vocabulary: Các môn học”
+- vstep-b1 buổi 22: cập nhật “Speaking: Ôn cấu trúc bài thi Nói và từ vựng chủ đề”
+- vstep-b1 buổi 23: cập nhật “Vocabulary: Biến động từ thành danh từ”
+- vstep-b1 buổi 24: cập nhật “Vocabulary: Giống nhau và khác nhau”
+- vstep-a2 buổi 1: OLMS nhập lại cả buổi, thay bằng bản mới (249 câu, bản cũ 189 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 2: OLMS nhập lại cả buổi, thay bằng bản mới (152 câu, bản cũ 115 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 3: OLMS nhập lại cả buổi, thay bằng bản mới (144 câu, bản cũ 113 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 4: OLMS nhập lại cả buổi, thay bằng bản mới (149 câu, bản cũ 112 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 5: OLMS nhập lại cả buổi, thay bằng bản mới (148 câu, bản cũ 101 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 6: OLMS nhập lại cả buổi, thay bằng bản mới (285 câu, bản cũ 211 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 7: OLMS nhập lại cả buổi, thay bằng bản mới (196 câu, bản cũ 158 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 8: OLMS nhập lại cả buổi, thay bằng bản mới (211 câu, bản cũ 164 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 9: OLMS nhập lại cả buổi, thay bằng bản mới (210 câu, bản cũ 156 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 10: OLMS nhập lại cả buổi, thay bằng bản mới (171 câu, bản cũ 111 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 11: OLMS nhập lại cả buổi, thay bằng bản mới (107 câu, bản cũ 95 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 12: OLMS nhập lại cả buổi, thay bằng bản mới (46 câu, bản cũ 42 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 13: OLMS nhập lại cả buổi, thay bằng bản mới (147 câu, bản cũ 122 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 14: OLMS nhập lại cả buổi, thay bằng bản mới (130 câu, bản cũ 91 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 15: OLMS nhập lại cả buổi, thay bằng bản mới (140 câu, bản cũ 108 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 16: OLMS nhập lại cả buổi, thay bằng bản mới (174 câu, bản cũ 123 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 17: OLMS nhập lại cả buổi, thay bằng bản mới (129 câu, bản cũ 87 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 18: OLMS nhập lại cả buổi, thay bằng bản mới (138 câu, bản cũ 93 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 19: OLMS nhập lại cả buổi, thay bằng bản mới (137 câu, bản cũ 105 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 20: OLMS nhập lại cả buổi, thay bằng bản mới (135 câu, bản cũ 113 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 21: OLMS nhập lại cả buổi, thay bằng bản mới (127 câu, bản cũ 108 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 22: OLMS nhập lại cả buổi, thay bằng bản mới (71 câu, bản cũ 53 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 23: OLMS nhập lại cả buổi, thay bằng bản mới (43 câu, bản cũ 17 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+- vstep-a2 buổi 24: OLMS nhập lại cả buổi, thay bằng bản mới (81 câu, bản cũ 47 câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)
+
+**Đang giữ lại, cần xem trên OLMS (18):**
+- aptis-b1 buổi 2 · “Practice: Sắp xếp bài tả ảnh và sửa bài viết”: hoạt động 1 thiếu tranh
+- aptis-b1 buổi 3 · “Luyện tập: Phát âm was, were và trọng âm từ”: hoạt động 2 thiếu file nghe
+- aptis-b1 buổi 4 · “Luyện tập: Nghe Minh Anh gặp Ingrid ở sân bay”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 4 · “Luyện tập: Phát âm Chữ g và nối âm”: hoạt động 5 thiếu file nghe
+- aptis-b1 buổi 4 · “Luyện tập: Nghe Đức gọi điện hẹn lịch với Priya”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 4 · “Strategy: Listening Part 1 và Writing Part 3”: hoạt động 2 thiếu file nghe
+- aptis-b1 buổi 5 · “Luyện tập: Nghe Trò đoán từ trên radio”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 5 · “Luyện tập: Nghe Bố mẹ của Sofía sắp tới”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 6 · “Luyện tập: Nghe Tú mua giày qua livestream”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 6 · “Luyện tập: Nghe Aptis Listening Part 2 lần 1”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 8 · “Luyện tập: Nghe Quang bỏ phố về quê”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 8 · “Luyện tập: Nghe Vy và Kofi gọi tới City Talk”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 9 · “Luyện tập: Nghe Hiếu đi gặp huấn luyện viên”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 9 · “Luyện tập: Nghe Lars lạc quan, Bảo bi quan”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 10 · “Luyện tập: Nghe Hai người bạn gặp lại nhau”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 10 · “Luyện tập: Nghe Giấc mơ kỳ lạ của Thùy”: chưa có file nghe trên OLMS
+- aptis-b1 buổi 10 · “Strategy: Core và Speaking Part 2”: hoạt động 3 thiếu tranh
+- vstep-a2 buổi 7 · “Listening & Speaking: Spot the differences”: hoạt động 2 thiếu tranh
+
 ## 22/12/2026 16:53
 
 (Chạy tay, kèm luật sửa từng câu mới.)
