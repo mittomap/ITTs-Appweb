@@ -25,7 +25,7 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
     /* Học xong n buổi đầu nhưng điểm thấp: trường hợp dễ lộ lỗi nhất */
     if (done) { await p.evaluate((n) => { const A = App, S = A.store.get(); A.sessionsOf(S.course).slice(0, n).forEach((s) => { A.store.lesson(s.id).done = true; }); A.store.save(); }, done); await p.reload(); await p.waitForTimeout(400); }
     p.shut = async () => { for (let i = 0; i < 3 && await p.$('.dlg-back'); i++) { await p.keyboard.press('Escape'); await p.waitForTimeout(90); } };
-    p.at = () => p.evaluate(() => App.loc.hash || '#/');
+    p.at = async () => { await p.waitForFunction(() => window.App && App.loc && App.curView && App.curView()); return p.evaluate(() => App.loc.hash || '#/'); };
     p.hop = async (h) => { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(130); await p.shut(); };
     await p.shut(); return p;
   };
