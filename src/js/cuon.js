@@ -1,0 +1,55 @@
+/* Khung cao hơn màn hình (anh 22/12/2026: "nội dung vượt quá chiều cao màn hình thì sao, đọc hết được không"; docs/10 mục 42)
+   1. Khung tự cuộn bên trong (bài đọc, danh sách bài, mục lục, menu trái, hộp thoại): còn chữ bên dưới thì mang data-con, app.css vẽ dải mờ ở đáy;
+      bài đọc và hộp thoại có thêm dòng "Xem tiếp bên dưới", bấm vào thì cuộn xuống. Tới cuối thì mất.
+   2. Cột đứng yên không cuộn riêng (tạm tính, kết quả, học phí): cao hơn màn thì trượt tới khi lộ đáy rồi mới dính (--dinh). Cùng cách với web giới thiệu (.pl-in).
+   3. Cột bài đọc chưa dính (mới mở bài, đầu trang còn chiếm chỗ): cao vừa phần màn còn thấy (--cao), để đáy bài và dấu báo luôn nằm trong màn.
+   4. Trang vẽ lại (chọn đáp án, đánh dấu) thay khung mới: trả lại đúng chỗ đang đọc. */
+(function () {
+  const A = (window.App = window.App || {});
+  A.CUON = '.passage,.l-panel,.side,.gb-toc,.dlg-back .dlg,.q-body.has-side>*,.exam .sticky,.ws-ctx-b,.sn-read,.qtr-side,.nt-body';
+  A.TREO = '.co-sum,.gl-res,.gx-pcol,.gx-buyc';
+  const CHU = '.passage,.dlg-back .dlg,.q-body.has-side>*,.exam .sticky,.ws-ctx-b,.sn-read';
+  const COT = '.q-body.has-side>*,.exam .sticky', DOC = '.passage,' + COT + ',.ws-ctx-b,.sn-read';
+  const chu = () => (A.UI_TEXT || {}).cuonTiep || 'Xem tiếp bên dưới';
+  const gan = (el, k, v) => { if (v == null) { if (el.hasAttribute(k)) el.removeAttribute(k); } else if (el.getAttribute(k) !== v) el.setAttribute(k, v); };
+  const tuCuon = (el) => /auto|scroll/.test(getComputedStyle(el).overflowY);
+  function xem(el) {
+    if (el.scrollHeight - el.clientHeight < 25 || !tuCuon(el)) { gan(el, 'data-con', null); return; }
+    gan(el, 'data-con', el.scrollHeight - el.clientHeight - el.scrollTop > 24 ? (el.matches(CHU) ? chu() + ' ↓' : '') : null);
+    /* Bàn phím: khung chỉ có chữ thì phải đứng vào được để bấm mũi tên */
+    if (!el.hasAttribute('tabindex') && !el.querySelector('a[href],button,input,textarea,select,[tabindex]')) el.tabIndex = 0;
+  }
+  function vua(el) {
+    const z = A.zf ? A.zf() : 1, r = el.getBoundingClientRect(); let v = '';
+    if (r.height && getComputedStyle(el).position === 'sticky' && (el.matches('.passage') || el.querySelector('.passage') || tuCuon(el))) v = Math.max(220, Math.round((innerHeight - Math.max(0, r.top)) / z) - 12) + 'px';
+    if (el.style.getPropertyValue('--cao') !== v) { if (v) el.style.setProperty('--cao', v); else el.style.removeProperty('--cao'); }
+  }
+  /* Chỗ đang đọc của từng khung, nhớ theo nội dung khung trong trang đang mở */
+  let nho = {}, trang = location.hash; const khoa = (el) => el.classList[0] + '|' + el.textContent.trim().slice(0, 80);
+  const nhoCho = (el) => { if (trang !== location.hash) { trang = location.hash; nho = {}; } if (el.matches(DOC)) nho[khoa(el)] = [el.scrollTop, el]; };
+  const traCho = (el) => { const n = trang === location.hash && el.matches(DOC) && !el.scrollTop && nho[khoa(el)]; if (n && n[0] && n[1] !== el && !n[1].isConnected) el.scrollTop = n[0]; };
+  function treo(el) {
+    const top = document.querySelector('.topbar'), h = el.getBoundingClientRect().height, z = A.zf ? A.zf() : 1;
+    const duoi = top ? top.getBoundingClientRect().height + 14 * z : 84 * z;
+    const v = h && h + duoi > innerHeight - 12 ? Math.round((innerHeight - h - 12) / z) + 'px' : '';
+    if (el.style.getPropertyValue('--dinh') !== v) { if (v) el.style.setProperty('--dinh', v); else el.style.removeProperty('--dinh'); }
+  }
+  const RO = window.ResizeObserver ? new ResizeObserver((es) => es.forEach((e) => { if (e.target.isConnected) (e.target.matches(A.TREO) ? treo : xem)(e.target); })) : null;
+  const thay = new WeakSet();
+  A.xemCuon = () => {
+    document.querySelectorAll(COT).forEach(vua);
+    document.querySelectorAll(A.CUON).forEach((el) => { if (RO && !thay.has(el)) { thay.add(el); RO.observe(el); traCho(el); } xem(el); });
+    document.querySelectorAll(A.TREO).forEach((el) => { if (RO && !thay.has(el)) { thay.add(el); RO.observe(el); } treo(el); });
+  };
+  let raf = 0; const hen = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; A.xemCuon(); }); };
+  document.addEventListener('scroll', (e) => { const t = e.target; if (t === document) { if (document.querySelector(COT)) hen(); } else if (t && t.nodeType === 1 && t.matches(A.CUON)) { nhoCho(t); xem(t); } }, { capture: true, passive: true });
+  addEventListener('resize', hen);
+  /* A.morph vẽ lại trang thì gỡ mất data-con, style: gắn lại ngay trong khung hình đó */
+  new MutationObserver(hen).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-con', 'data-rlt', 'open'] });
+  document.addEventListener('click', (e) => {
+    const el = e.target; if (!el.matches || !el.matches('[data-con]:not([data-con=""])')) return;
+    const r = el.getBoundingClientRect(), z = A.zf ? A.zf() : 1; if (e.clientY < r.bottom - 64 * z) return;
+    el.scrollBy({ top: el.clientHeight * 0.7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  hen();
+})();

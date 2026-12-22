@@ -457,6 +457,14 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Màn hẹp (một cột): hai thẻ "Bài đọc" / "Câu hỏi" dính trên đầu, mỗi thẻ nhớ chỗ đang xem để quay lại đúng câu.
 - Dùng khung có sẵn: `.q-body.has-side` (buổi học), `.exam` + `.sticky.rl-col-p` + `.rl-col-q` (Luyện tập, Thi thử). Không đặt `overflow:hidden` ở thẻ bọc ngoài vì sẽ mất dính. Kiểm: `node scripts/ux-test.js`.
 
+**Khối đứng yên cao hơn màn hình** (anh 22/12/2026: "lỡ nội dung vượt quá chiều cao màn hình thì sao, người dùng đọc hết được không"):
+- Khối nào đứng yên khi cuộn thì hoặc tự cuộn bên trong (cao tối đa phần màn còn thấy), hoặc trượt tới lộ đáy rồi mới dính. Không có cách thứ ba.
+- Còn nội dung bên dưới thì đáy mờ dần, bài đọc và hộp thoại có dòng "Xem tiếp bên dưới" (bấm được); tới cuối thì mất. Dấu báo phải nằm trong màn ngay từ lúc mở bài.
+- Trang vẽ lại (chọn đáp án, đánh dấu) phải giữ đúng chỗ đang đọc.
+- Bấm số câu thì đầu câu nằm ngay dưới thanh đang dính; dưới thanh dính có dải mờ, chữ không bị cắt ngang.
+- Thanh dính đáy đặt theo `--tabh` (menu dưới chỉ có trên điện thoại đứng), không viết cứng 76px; chừa chỗ cho bé nổi ở góc phải.
+- Khung cuộn mới thì thêm vào `A.CUON`, cột đứng yên mới thì thêm vào `A.TREO` (`src/js/cuon.js`). `scripts/cuon-test.js` tự soát 28 màn ở 7 cỡ màn hình và mọi mục admin.
+
 ## 43. Chỉ báo "đã gửi" khi thật sự có người nhận (22/12/2026)
 - Chưa có máy chủ nhận thì ghi "đã lưu" và đưa ngay cách gửi thật (nhắn Zalo kèm sẵn nội dung, `A.zaloGo`). Không gửi kèm số CCCD, ảnh giấy tờ.
 - Bài đang làm không bấm giờ thì tự lưu, thẻ đề ghi "Đang làm n/N" và nút "Làm tiếp"; không hỏi khi thoát.
