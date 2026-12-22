@@ -116,7 +116,14 @@ function common(Q, f) { const v = Q.map((q) => T(q[f])).filter(Boolean); return 
 /* Tách "Câu 1: ..." khỏi phần chỉ dẫn dài của câu đầu */
 function lead(Q, f) {
   const c = common(Q, f); if (c && Q.length > 1) return { instr: c, of: () => '' };
-  const m = T(Q[0] && Q[0][f]).match(/^([\s\S]{12,}?)\s*((?:Câu|Số|Question)\s*\d+\s*[:.]\s*[\s\S]*)$/);
+  const dau = T(Q[0] && Q[0][f]);
+  /* "Gợi ý: Câu 2, 5: ... Câu 4: ... Câu 1: đề thật": các "Câu N:" trong gợi ý không phải đề. Đề của câu đầu là mốc CUỐI, mang đúng số của câu đầu và không đứng ngay sau "Gợi ý:" */
+  const gy = dau.search(/Gợi ý\s*:/); let m = null;
+  if (gy >= 0 && Q.length > 1 && /(?:Câu|Số)\s*\d+(?:\s*(?:,|và|–)\s*\d+)*\s*:/.test(dau.slice(gy))) {
+    const moc = [...dau.matchAll(/(?:Câu|Số|Question)\s*(\d+)(?:\s*(?:,|và|–)\s*\d+)*\s*(?:[:.]|$)/g)], z = moc[moc.length - 1], sau = T(Q[1][f]).match(/^(?:Câu|Số|Question)\s*(\d+)/);
+    if (!z || +z[1] !== (sau ? +sau[1] - 1 : 1) || z.index < gy || /Gợi ý\s*:\s*$/.test(dau.slice(0, z.index))) return { instr: dau, of: (q, i) => (i ? T(q[f]) : '') };
+    m = [dau, dau.slice(0, z.index).trim(), dau.slice(z.index)];
+  } else m = dau.match(/^([\s\S]{12,}?)\s*((?:Câu|Số|Question)\s*\d+\s*[:.]\s*[\s\S]*)$/);
   if (m && Q.length > 1) return { instr: m[1], of: (q, i) => (i ? T(q[f]) : m[2]) };
   if (Q.length > 1 && /^(Câu|Tìm)/.test(T(Q[1][f])) && words(Q[0][f]) > 12) return { instr: T(Q[0][f]), of: (q, i) => (i ? T(q[f]) : '') };
   return { instr: '', of: (q) => T(q[f]) };

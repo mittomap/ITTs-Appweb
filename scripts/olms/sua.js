@@ -239,6 +239,16 @@ module.exports = (R, log) => {
   require('./sua-cau.js')(R, walk, log); const SOMAU = { duoc: 0, rot: 0 };
   /* Bài nghe mà OLMS chưa gắn file nghe: chỉ có trang "Trước khi nghe" và câu hỏi thì chưa làm được, giữ lại chờ file (cap-nhat.js báo mỗi lượt). Số "Phần N" trong buổi, và "Buổi X, Phần N", dời theo.
      Bài nghe có lời thoại trong lời giải ("Lời nghe: ...") thì máy đọc tạm cho tới khi có file thật */
+  /* Câu nghe viết mà OLMS chưa gắn file nghe nhưng chữ người đọc đã có sẵn: máy đọc tạm từng câu, có file thật thì dùng file.
+     - lời giải mở đầu bằng "Lời nghe: ...": đọc đúng phần tiếng Anh, bỏ phần dịch và giải thích phía sau
+     - "Nghe lại và điền" một đoạn thoại: đọc câu thoại đã điền đủ, bỏ tên người nói */
+  const phanAnh = (x) => { const t = x.split('\n')[0].replace(/ \(.*$/, ''), S = t.match(/[^.?!]+[.?!]*(?:\s|$)/g) || [t], i = S.findIndex((c, k) => k && (/^\s*\p{Ll}/u.test(c) || /(?:nhấn|nối âm|đọc|nghĩa là)/i.test(c))); return (i < 0 ? S : S.slice(0, i)).join('').trim(); };
+  const boTen = (x) => x.replace(/^\d+ · [^.]*\. (?=\p{Lu}[\p{L}]*: )/u, '').replace(/(^|[.?!] )\p{Lu}[\p{L}]*: /gu, '$1').trim();
+  each((p) => p.pages.forEach((g, i) => {
+    const Q = g.qs || []; if (g.audio || !Q.length || Q.some((q) => q.audio)) return;
+    if (Q.every((q) => /^Lời nghe: /.test(q.ex || ''))) Q.forEach((q) => { q.audio = phanAnh(q.ex.replace('Lời nghe: ', '')); });
+    else if (/^(?:🎧 )?Nghe (?:lại )?và điền/.test(g.p || '') && !p.pages.slice(0, i).some((x) => x.audio) && Q.every((q) => q.kind === 'fill' && /\p{Lu}[\p{L}]*: /u.test(q.s || ''))) Q.forEach((q) => { q.audio = boTen(q.s.replace(/\{\{(\d+)\}\}/g, (m, n) => q.blanks[n - 1][0])); });
+  }));
   const doiP = {};
   Object.keys(R).forEach((c) => R[c].forEach((s) => {
     const coTieng = (p) => p.pages.some((g) => g.audio || (g.qs || []).some((q) => q.audio)), m = {}; let n = 0;
@@ -264,6 +274,7 @@ module.exports = (R, log) => {
       g.text = g.text.map((l) => (xong ? l : l.replace(re, (m, q, w, vt) => { if (/\{[-+]/.test(w) || (!a.trim() && vt > 0 && !/[|·\n]\s*(?:\*\*)?$/.test(l.slice(0, vt))) || l.slice(Math.max(0, vt + q.length - 2), vt + q.length).match(/\{[-+]/)) return m; xong = 1; const b = (w.match(/\*\*/g) || []).length % 2; return b ? m : `${q}{${k}${w}${k}}`; }))); if (!xong) SOMAU.rot++; else SOMAU.duoc++; });
   }))));
   if (SOMAU.duoc) log('chữ tô màu đã gắn ' + SOMAU.duoc + ' chỗ, chỗ không khớp', SOMAU.rot + ' chỗ (đoạn đã sửa hoặc lặp), không ảnh hưởng bài học');
+  require('./loi-giai.js').gan(R, log); /* lời giải, bài mẫu, mẹo soạn thêm: sau mọi luật sửa chữ, vì khóa tính theo chữ cuối cùng */
   return R;
 };
 module.exports.clean = clean;

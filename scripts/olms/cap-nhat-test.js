@@ -64,6 +64,18 @@ r = run([G0[0], part('b', 6, 'r2', { _hong: 'dạng bài mới “kéo thả”'
   ok('bài có video: báo, không lặng lẽ bỏ', has(la(bai(mc, { videoUrl: 'https://x' })), /videoUrl/) && !!K.chua['bài › videoUrl']);
 }
 /* Chỉ đọc OLMS: mọi lệnh gọi mạng nằm ở goi.sh, goi.sh từ chối mọi thứ ngoài đăng nhập và đọc bài học (từ chối trước khi gọi mạng) */
+{ /* lời giải, bài mẫu, mẹo soạn thêm (loi-giai.json) */
+  const L = require('./loi-giai.js'), D = require('./loi-giai.json');
+  const [k, ex] = Object.entries(D.ex).find(([x]) => x.startsWith('aptis-a2|') && x.endsWith('|hi')), chu = k.split('|')[1];
+  const mau = (o) => ({ 'aptis-a2': [{ no: 1, parts: [{ key: 'x', tips: [], pages: [{ kind: 'passage', qs: [{ kind: 'fill', s: chu.replace(/ 1 /, ' {{1}} '), blanks: [['Hi', []]], ...o }] }] }] }] });
+  const thu = (o) => { const R = mau(o); L.gan(R, () => {}); return R['aptis-a2'][0].parts[0].pages[0].qs[0].ex; };
+  ok('lời giải soạn thêm: câu trống hoặc chỉ chép đáp án thì gắn', thu({}) === ex && thu({ ex: 'Hi.' }) === ex, thu({}));
+  ok('lời giải soạn thêm: OLMS đã viết lời giải thật thì giữ của OLMS', thu({ ex: 'Câu chào thân mật khi gặp bạn bè hằng ngày.' }) === 'Câu chào thân mật khi gặp bạn bè hằng ngày.');
+  ok('lời giải soạn thêm: đáp án đổi thì không gắn lời giải cũ', !thu({ blanks: [['Bye', []]] }));
+  const [ma, M] = Object.entries(D.meo)[0], [c, no, key] = ma.split('/'), cu = Object.keys(M)[0], R = { [c]: [{ no: +no, parts: [{ key, tips: [cu, 'Mẹo khác'], pages: [] }] }] }; L.gan(R, () => {});
+  ok('mẹo lộ đáp án: thay đúng mẹo đó, giữ mẹo khác', R[c][0].parts[0].tips.join('|') === [M[cu], 'Mẹo khác'].join('|'), R[c][0].parts[0].tips);
+  ok('loi-giai.json: lời giải không dài quá 220 ký tự', !Object.values(D.ex).some((x) => x.length > 220));
+}
 {
   const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
   const goi = path.join(__dirname, 'goi.sh'), src = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8').split('\n').filter((x) => !/^\s*(#|\/\/)/.test(x)).join('\n');

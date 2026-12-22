@@ -6,14 +6,11 @@ Do `scripts/olms/chay.sh` ghi (GitHub Actions › "Cập nhật nội dung từ 
 
 (Chạy tay. OLMS không có bài mới; dọn lại toàn bộ theo luật mới: giữ đủ chữ màu, phiên âm, lưu ý, tiêu chí, dẫn chứng.)
 
-**Đã cập nhật 607 phần** ở năm khóa: Pre-VSTEP, VSTEP B1, VSTEP B2, APTIS A2, APTIS B1.
+**Đã cập nhật 607 phần** ở năm khóa: Pre-VSTEP, VSTEP B1, VSTEP B2, APTIS A2, APTIS B1. Sau đó thêm 1.409 lời giải, 48 bài mẫu, viết lại 95 mẹo làm lộ đáp án (248 phần), máy đọc tạm cho 4 bài nghe viết.
 
-**Đang giữ lại, cần xem trên OLMS (16):**
-- aptis-b1 buổi 3 · “Luyện tập: Phát âm was, were và trọng âm từ”: hoạt động 2 thiếu file nghe
+**Đang giữ lại, cần xem trên OLMS (13):**
 - aptis-b1 buổi 4 · “Luyện tập: Nghe Minh Anh gặp Ingrid ở sân bay”: chưa có file nghe trên OLMS
-- aptis-b1 buổi 4 · “Luyện tập: Phát âm Chữ g và nối âm”: hoạt động 5 thiếu file nghe
 - aptis-b1 buổi 4 · “Luyện tập: Nghe Đức gọi điện hẹn lịch với Priya”: chưa có file nghe trên OLMS
-- aptis-b1 buổi 4 · “Strategy: Listening Part 1 và Writing Part 3”: hoạt động 2 thiếu file nghe
 - aptis-b1 buổi 5 · “Luyện tập: Nghe Trò đoán từ trên radio”: chưa có file nghe trên OLMS
 - aptis-b1 buổi 5 · “Luyện tập: Nghe Bố mẹ của Sofía sắp tới”: chưa có file nghe trên OLMS
 - aptis-b1 buổi 6 · “Luyện tập: Nghe Tú mua giày qua livestream”: chưa có file nghe trên OLMS

@@ -9,6 +9,11 @@
 const a = 'vstep-a2/', p = 'aptis-b1/', b2 = 'vstep-b2/', nhieu = (k, ds, cu, moi) => ds.map((n) => [k + n, cu, moi]);
 const CHOT = 'Đây là lần chốt.', LAI = 'Nhớ lại bài vừa nói';
 const THAY = [
+  /* hai đáp án đều đúng, lựa chọn lộ đáp án, nhắc nghe lại mà bài đã nghe ở trang trước */
+  ['aptis-a2/10', 'I {{1}} very tired after the exam.', 'I {{1}} very tired after the exam, so I went to bed early.'],
+  ['aptis-a2/21', 'F lunch', 'F tennis'], ['aptis-a2/21', 'G money', 'G tired'], ['aptis-a2/21', 'I music', 'I always'],
+  ['aptis-a2/13', 'his photos of the rice fields (and the camera)', 'his photos of the rice fields'],
+  ['aptis-b1/9', 'Nghe lại và chọn người nói. Mẫu:', 'Nhớ lại bài vừa nghe rồi chọn người nói. Mẫu:'],
   /* --- lượt duyệt cuối 22/12 --- */
   [p + 3, 'It {{4}}, so we stayed at home.', 'It {{4}} when we left the cinema, so we took a taxi.'], [p + 3, 'the students {{7}}.', 'the students {{7}} loudly, so she asked them to stop.'], [p + 3, 'Trời đang mưa là bối cảnh.', 'Lúc ra khỏi rạp thì trời đang mưa.'], [p + 3, 'Học sinh đang nói chuyện thì cô vào.', 'Học sinh đang nói chuyện ồn thì cô vào.'],
   [p + 6, 'Viết 4 câu hỏi để biết đủ 5 điều', 'Viết 5 câu hỏi để biết đủ 5 điều'], [a + 22, 'have breakfast. Xem lại Buổi 4.', 'have breakfast. Xem lại Buổi 6.'], [a + 22, 'Nêu lý do. Xem lại Buổi 11.', 'Nêu lý do. Xem lại Buổi 4.'],
