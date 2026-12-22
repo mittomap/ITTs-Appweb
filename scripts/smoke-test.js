@@ -197,16 +197,21 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     else check(up && up.card && up.mini > 0 && (up.credit > 0 || up.early), `${vp.width}px nâng lên Trọn bộ: khóa đã sở hữu thu gọn + thẻ nâng cấp từ ${up ? up.id : '(không có)'}, ${up && up.early ? 'Early bird giá người mới' : 'trừ ' + (up ? up.credit : 0)}`);
     /* Điểm chạm bán hàng (docs/luong/ban-khoa.md, 22/12/2026): khi bán theo tháng, mọi màn bán không còn chữ kiểu cũ, chọn số tháng bằng thanh trượt dùng chung */
     if (MOx && vp.width > 1000) {
-      const BAD = /Trọn bộ|Khóa lẻ|Fast Track|Cấp tốc/i, bad = [], h0 = await p.evaluate(() => location.hash);
+      const BAD = /Trọn bộ|Khóa lẻ|Fast Track|Cấp tốc|tiết kiệm \d|càng rẻ/i, /* tiết kiệm %, càng rẻ: không thúc mua dài (docs/10 mục 46) */ bad = [], h0 = await p.evaluate(() => location.hash);
       const txt = () => p.evaluate(() => { const d = document.querySelector('.dlg'); return (d || document.querySelector('#app main, main') || document.body).innerText; });
       for (const h of ['#/khoa-hoc', '#/chon-lo-trinh/vstep', '#/chon-lo-trinh/toeic', '#/']) { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(700); (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push(h + ': ' + l.slice(0, 80))); }
       for (const t of ['app', 'mentor', 'module']) { await p.evaluate((x) => { window.App.showShop(x); }, t); await p.waitForTimeout(500); (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push('Mua thêm ' + t + ': ' + l.slice(0, 80)));
         if (t === 'app' && !(await p.$('.dlg .gl-range'))) bad.push('Mua thêm: chọn tháng không có thanh trượt'); await p.keyboard.press('Escape'); await p.waitForTimeout(250); }
+      /* Giờ Early bird: giá trên thanh trượt Mua thêm phải bằng giá trên nút thanh toán (cùng A.orderCalc) */
+      { const E0 = await p.evaluate(() => { const E0 = window.App.EARLY; window.App.EARLY = Object.assign({}, E0, { on: true, start: '2026-01-01 00:00', hours: 24 * 365 * 5, moPct: 10 }); window.App.showShop('app'); return E0; }); await p.waitForTimeout(500);
+        const eb = await p.evaluate(() => { const d = document.querySelector('.dlg'), pr = (s) => ((s.match(/([\d.]+)đ/) || [])[1] || ''); return { sl: pr(((d && d.querySelector('.sh-mo')) || {}).innerText || ''), btn: pr([...(d ? d.querySelectorAll('button') : [])].map((x) => x.innerText).find((x) => /Thanh toán/.test(x)) || '') }; });
+        if (!eb.sl || eb.sl !== eb.btn) bad.push(`Mua thêm giờ Early bird: thanh trượt ${eb.sl}đ, nút thanh toán ${eb.btn}đ`);
+        await p.keyboard.press('Escape'); await p.waitForTimeout(250); await p.evaluate((E0) => { window.App.EARLY = E0; }, E0); }
       await p.evaluate(() => { const c = window.App.COURSES.find((x) => x.exam === 'VSTEP'); window.App.checkout({ cid: c.id, plan: 'mo:3' }); }); await p.waitForTimeout(800);
       (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push('Thanh toán: ' + l.slice(0, 80)));
       if (!(await p.$('.gl-range[data-gr="cos"]')) || (await p.$$('input[name="co-plan"][value^="mo:"]')).length) bad.push('Thanh toán: chọn tháng không dùng thanh trượt');
       await p.evaluate((x) => { location.hash = x; }, h0); await p.waitForTimeout(500);
-      check(!bad.length, `điểm chạm bán hàng: không còn chữ Trọn bộ / Khóa lẻ / Fast Track / Cấp tốc, chọn tháng bằng thanh trượt${bad.length ? ': ' + bad.join(' | ') : ''}`);
+      check(!bad.length, `điểm chạm bán hàng: không còn chữ Trọn bộ / Khóa lẻ / Fast Track / Cấp tốc / tiết kiệm %, chọn tháng bằng thanh trượt${bad.length ? ': ' + bad.join(' | ') : ''}`);
     }
     /* Gói tháng cộng sau hạn đang có: hạn mới = hạn cũ + số tháng, đúng tới ngày (đợt kiểm UX 22/12/2026); thẻ lộ trình ghi mục tiêu học viên chọn + chặng đang học; thẻ đơn đang chờ */
     if (MOx) { const t = await p.evaluate(() => { const A = window.App, st = A.store.get(), keep = JSON.stringify(st.account.items), it = st.account.items.filter((x) => (A.findCourse(x.cid) || {}).exam === 'VSTEP');
@@ -562,7 +567,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.click('[data-gf="hpd"][data-gv="1.5"]'); await p.waitForTimeout(300);
     check(/aptis-/.test((await p.getAttribute('.gx-res a.gx-cta', 'href').catch(() => '')) || ''), `${vp.width}px khách: kết quả lộ trình APTIS, nút Học thử Buổi 1 của chặng đầu`);
     check(await p.evaluate(() => { const R = App.goalState.run(Object.assign({}, App.goalState.get(), { picks: null, plan: null })), big = document.querySelector('.gx-big'), L = [...document.querySelectorAll('.gx-route .gx-legs li span')].map((x) => +x.textContent.replace(/\D/g, ''));
-      return big && +big.textContent.replace(/\D/g, '') === R.weeks && L.reduce((t, x) => t + x, 0) === R.weeks; }), `${vp.width}px khách: số tuần ở kết quả bằng tổng các chặng và bằng công thức`);
+      const RW = R.cls ? R.weeks : (R.ownW || R.weeks); /* số tuần ở đúng giờ khách chọn (một nguồn số, 22/12/2026) */ return big && +big.textContent.replace(/\D/g, '') === RW && L.reduce((t, x) => t + x, 0) === RW; }), `${vp.width}px khách: số tuần ở kết quả bằng tổng các chặng và bằng công thức`);
     check(await p.evaluate(() => { let got = ''; const t = App.zaloAsk; App.zaloAsk = (x) => { got = x; }; const b = document.querySelector('.gx-res [data-gfzalo]'); if (b) b.click(); App.zaloAsk = t;
       return !b || (/Mình đã chọn:/.test(got) && /Mỗi ngày học được/.test(got) && /App gợi ý:/.test(got)); }), `${vp.width}px khách: tóm tắt Zalo tách "Mình đã chọn" và "App gợi ý"`);
     check(await p.evaluate(() => { const r = document.getElementById('gl-r-gxmo'); if (!r) return false; const v0 = +r.value; document.querySelector('[data-gxmo="1"]').click(); const r2 = document.getElementById('gl-r-gxmo'); return +r2.value === Math.min(+r2.max, v0 + 1); }), `${vp.width}px khách: nút + của thanh số tháng đổi số tháng`);
@@ -627,6 +632,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   { console.log('\nCâu chữ…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'cau-chu-test.js')], { stdio: 'inherit' }); if (r.status) fail++; }
   { console.log('\nCông tắc ẩn kỳ thi…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'exam-off-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'công tắc ẩn kỳ thi (exam-off-test.js) qua hết'); }
   { console.log('\nNhịp học…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'pace-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'nhịp học (pace-test.js) qua hết'); } /* hỏng âm thầm trên main 22/12/2026: chạy chung smoke-test, CI */
+  { console.log('\nMột nguồn số trên màn tư vấn của khách…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'so-thang-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'số tháng, số tuần, giờ học cùng một nguồn (so-thang-test.js) qua hết'); }
   /* Bộ kiểm hai phía buổi Mentor (scripts/mentor-e2e.js, ~8 phút, máy chủ giả + Zoom giả, không gọi máy chủ thật). Chạy khi có đổi phần Mentor so với main
      (hoặc MENTOR_E2E=1); CI (ci.yml) luôn chạy ở job riêng. MENTOR_E2E=0 để bỏ qua */
   if (process.env.MENTOR_E2E !== '0') {

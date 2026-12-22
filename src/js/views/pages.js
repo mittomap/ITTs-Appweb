@@ -165,12 +165,13 @@
   A.trialCourse = (exam) => { const P = (A.pathOf ? A.pathOf(exam) : []).map(A.findCourse).filter((c) => c && A.courseHasLessons(c)); return (exam === 'VSTEP' && A.findCourse(A.MAIN_COURSE)) || P.find((c) => /b1$/.test(c.id)) || P[0] || (exam && A.pathOf ? A.findCourse(A.pathOf(exam)[0]) : null) || A.findCourse(A.MAIN_COURSE); };
   /* cat: trang Khóa học và học phí của khách (#/khoa-hoc, 22/12/2026 anh tách phần chưa đăng nhập: Trang chủ = Tìm lộ trình ở views/guest.js,
      Học thử = #/hoc-thu). Không cat: bản Trang chủ khách cũ, chỉ còn dùng khi tắt trang chọn lộ trình (A.GOAL.on = false) */
-  /* Chữ bên dưới thanh trượt số tháng (Học phí khách): giá, giá mỗi tháng, tiết kiệm, hạn, nút mua. Chữ: gMo* */
+  /* Chữ bên dưới thanh trượt số tháng (Học phí khách): giá, giá mỗi tháng, hạn, số tháng so với lộ trình (A.moFit; chưa có lộ trình thì câu bậc giá A.moTier), nút mua. Không gạch giá, không nhãn tiết kiệm (anh 22/12/2026). Chữ: gMo* */
   A.gMoInfo = (m, exam, gm) => { if (gm == null && A.gfPlanMonths) gm = A.gfPlanMonths(exam); const T = (k, d, v) => String((A.UI_TEXT || {})[k] || d).replace(/\{(\w+)\}/g, (x, y) => (v && v[y] != null ? v[y] : x)); const P = A.monthPlan(m, exam); if (!P) return '';
-    const best = !gm && +((A.GOAL || {}).mBest) === m, end = new Date(Date.now() + m * 30 * 864e5);
-    return `<div class="g-mos-i"><div><b class="g-mos-m">${m} ${esc(T('gCcMonth', 'tháng'))}</b>${best ? A.bestMark() : ''}${gm === m ? `<span class="tag t-grn">${esc(T('gMoMine', 'Theo lộ trình của bạn'))}</span>` : ''}<p class="muted">${esc(T('gMoPer', 'khoảng {gia} mỗi tháng', { gia: A.money(Math.round(P.price / m / 1000) * 1000) }))}${P.off ? ' · ' + esc(T('gMoSave', 'tiết kiệm {pt}%', { pt: P.off })) : ''}</p>
+    const N = A.moNeed ? A.moNeed(exam) : null, fit = A.moFit ? A.moFit(m, N && N.gm ? N : gm ? { gm } : null) : '', end = A.moEnd ? A.moEnd(m) : new Date(Date.now() + m * 30 * 864e5);
+    return `<div class="g-mos-i"><div><b class="g-mos-m">${m} ${esc(T('gCcMonth', 'tháng'))}</b>${gm === m ? `<span class="tag t-grn">${esc(T('gMoMine', 'Theo lộ trình của bạn'))}</span>` : ''}<p class="muted">${esc(T('gMoPer', 'khoảng {gia} mỗi tháng', { gia: A.money(Math.round(P.price / m / 1000) * 1000) }))}</p>
+      <p class="muted">${esc(fit || (A.moTier ? A.moTier() : ''))}</p>
       <p class="muted">${esc(T('gMoEnd', 'Bạn học được mọi chặng {kythi} đến hết ngày {ngay}', { kythi: exam, ngay: end.toLocaleDateString('vi-VN') }))}</p></div>
-      <div class="g-mos-p">${P.off ? `<s>${A.money(P.full)}</s>` : ''}<b>${A.money(P.price)}</b></div></div>
+      <div class="g-mos-p"><b>${A.money(P.price)}</b></div></div>
       <div class="acts"><button type="button" class="btn b-r" data-gmobuy="${m}">${esc(T('gMoBuy', 'Mua {thang} tháng · {gia}', { thang: m, gia: A.money(P.price) }))}</button></div>`; };
   A.views.guestHome = (cat) => ({
     title: cat ? String((A.UI_TEXT || {}).gCatTitle || 'Các chặng và học phí') : 'Trang chủ', edit: () => '#/chu-giao-dien',
@@ -263,7 +264,7 @@
       /* Bán theo tháng (anh 22/12/2026): thay khối Trọn bộ bằng bảng giá theo tháng của cả lộ trình, số tháng chọn ở trang chọn lộ trình (mốc GOAL.mMarks) */
       /* Gói tháng: thanh trượt 1–mMax tháng, thông tin ngay bên dưới (anh 22/12/2026: "bán theo tháng thì cứ thanh trượt từ 1-12, hiện thông tin bên dưới").
          Kéo là đổi chữ ngay (onInput, A.gMoInfo), số tháng nhớ trong sessionStorage 'itts-g-mo'. Nút mua: gói mo:N cho chặng đầu của kỳ thi (gói mở cả lộ trình) */
-      const moPlans = MO && exam && A.monthPlan ? (() => { const G = A.GOAL || {}, mM = Math.max(1, Math.round(+G.mMax || 12)), gm = A.gfPlanMonths ? Math.min(mM, A.gfPlanMonths(exam)) : 0, m0 = gm || Math.min(mM, Math.max(1, +(sessionStorage.getItem('itts-g-mo') || G.mBest || 6) || 6));
+      const moPlans = MO && exam && A.monthPlan ? (() => { const G = A.GOAL || {}, mM = Math.max(1, Math.round(+G.mMax || 12)), gm = Math.min(mM, (A.moNeed ? (A.moNeed(exam) || {}).gm : 0) || 0), m0 = gm || Math.min(mM, Math.max(1, +(sessionStorage.getItem('itts-g-mo') || G.mBest || 3) || 3));
         return `<section class="stack" id="g-plans" aria-labelledby="g-plans-h"><div class="sec-h"><h2 id="g-plans-h">${esc(T('gMoTitle', 'Học cả lộ trình {kythi} theo tháng', { kythi: exam }))}</h2><span class="muted" style="font-size:14px">${esc(T('gMoSub', 'Với một gói, bạn học được mọi chặng của lộ trình.'))}</span></div>
         <div class="card pad g-mos">${A.glSlider ? (() => { const ST = Array.from({ length: mM }, (x, k) => k + 1); A.glFmt.gmo = (m) => m + ' ' + T('gCcMonth', 'tháng') + ' · ' + A.money(A.monthPlan(m, exam).price);
             return A.glSlider('gmo', ST, m0, A.glFmt.gmo, T('gMoPick', 'Kéo để chọn số tháng'), ST.filter((m) => m === 1 || m === mM || m === Math.round(mM / 2) || m === Math.round(mM / 4)).map((m) => [m, m === mM ? m + ' ' + T('gCcMonth', 'tháng') : String(m)]), null); })() : ''}
