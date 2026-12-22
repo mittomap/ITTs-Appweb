@@ -24,9 +24,9 @@ module.exports = {
   'video-toeic': dm({ route: '#/khoa-hoc/toeic-450/buoi-1/phan-2', click: '.tv-cover' }),
   'mo-truoc': dm({ route: '#/khoa-hoc/vstep-b1', click: 'button:has-text("Mở Buổi 5")' }),
   'hoc-mot-buoi': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4', click: RE }),
-  'dang-hoat-dong': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4', click: RE }),
+  'dang-hoat-dong': dm({ route: '#/khoa-hoc/vstep-b1/buoi-1/phan-1', click: RE }),
   'het-phan': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4' }),
-  'so-tay-buoi': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4', click: 'button:has-text("Sổ tay")' }),
+  'so-tay-buoi': dm({ route: '#/khoa-hoc/vstep-b1/buoi-1', click: '[data-tour-at="lesson-notes"]' }),
   'luyen-nhanh': [...dm({ route: '#/luyen-tap/luyen-nhanh' }), ...dm({ route: '#/luyen-tap/luyen-nhanh', click: 'button:has-text("Bắt đầu")' })],
   'de-luyen': [...dm({ route: '#/luyen-tap/doc/de-4' }), ...dm({ route: '#/luyen-tap/doc/de-4', click: 'button:has-text("Bắt đầu")' })],
   'tu-vung': [...dm({ route: '#/module/tu-vung' }), ...dm({ route: '#/module/tu-vung/so-tay' })],
@@ -52,6 +52,6 @@ module.exports = {
   'hang-cho-mentor': [{ app: 'mentor.html', route: '#/hang-cho-mentor', vp: 'd', h: 2600, ls: { 'itts-mq-force': 'open', 'itts-mp-key': 'mentor-12345' } }, { app: 'mentor.html', route: '#/hang-cho-mentor', vp: 'd', h: 2000, ls: { 'itts-mq-force': 'open', 'itts-mp-key': 'mentor-12345' }, click: '[data-a="mqgo"]' }],
   'mentor-dang-truc': [{ app: AD, route: '#/hang-cho-mentor', vp: 'd', h: 1100, ls: { 'itts-mq-mock': 'A' } }],
   'mentor-phan-ca': [{ app: AD, route: '#/mentor-phan-ca', vp: 'd', h: 1100 }],
-  'cai-dat-mentor': [{ app: AD, route: '#/khung-gio-mentor', vp: 'd', h: 4800 }],
+  'cai-dat-mentor': [{ app: AD, route: '#/khung-gio-mentor', vp: 'd', h: 5400 }],
   'ban-dong-hanh': [{ app: AD, route: '#/ban-dong-hanh/~cam', vp: 'd', h: 1300 }]
 };
