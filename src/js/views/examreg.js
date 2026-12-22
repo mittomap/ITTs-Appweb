@@ -97,10 +97,11 @@
     title: 'Đăng ký thi', edit: () => '#/don-vi-thi',
     html() {
       const L = all().slice().reverse(), act = L.filter((r) => !['cert', 'cancelled'].includes(r.status)), old = L.filter((r) => ['cert', 'cancelled'].includes(r.status));
-      return `${A.pageHead({ cls: 'er-hero', title: 'Đăng ký thi VSTEP, APTIS', sub: esc(A.uiTx('erSub')),
+      const top = (o) => (L.length ? A.pageHead(o) : A.hz({ mood: 'hi', t: o.title, s: o.sub, cta: o.aside }));
+      return `${top({ cls: 'er-hero', title: 'Đăng ký thi VSTEP, APTIS', sub: esc(A.uiTx('erSub')),
         aside: (() => { let d = null; try { d = JSON.parse(localStorage.getItem('itts-exam-reg-draft') || 'null'); } catch (e) { d = null; } return d && d.F && d.F.exam ? `<a class="btn b-r" href="${A.url.examRegNew()}">Điền tiếp hồ sơ ${esc(d.F.exam)} đang dở</a>` : `<a class="btn b-r" href="${A.url.examRegNew()}">Đăng ký kỳ thi mới</a>`; })() })}
         ${A.examRegReminder()}
-        <section class="stack"><div class="sec-h"><h2>Hồ sơ của bạn</h2></div>${act.length ? act.map(regCard).join('') : `<div class="card empty">${A.cam('think', 72)}<p class="muted">${esc(A.uiTx('erEmpty'))}</p></div>`}</section>
+        ${act.length ? `<section class="stack"><div class="sec-h"><h2>Hồ sơ của bạn</h2></div>${act.map(regCard).join('')}</section>` : ''}
         ${old.length ? `<section class="stack"><div class="sec-h"><h2>Đã xong hoặc đã hủy</h2></div>${old.map(regCard).join('')}</section>` : ''}
         ${infoBox()}
         <p class="er-priv">${A.icon.lock(13)} ${esc(A.uiTx('erPriv'))}</p>`;

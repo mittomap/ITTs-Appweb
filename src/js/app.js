@@ -204,6 +204,7 @@
     /* Hàng nút cuộn ngang (điện thoại): nhớ đã kéo sang đâu để vẽ lại không bật về đầu hàng */
     const sx = []; if (key) for (let e = anchor.parentElement, d = 1; e && e !== app; e = e.parentElement, d++) if (e.scrollLeft || e.scrollTop) sx.push([d, e.scrollLeft, e.scrollTop]);
     if (cur.soft && A.morph && app.firstChild) A.morph(app, shell(cur, location.hash || '#/')); else app.innerHTML = shell(cur, location.hash || '#/');
+    { const vw = document.getElementById('view'); if (cur.mount && vw && !vw.textContent.trim()) cur.mount(); } /* màn tự vẽ trong mount() (Luyện nhanh, Shadowing, Câu mẫu, Nhìn tranh): vẽ lại khung thì phải vẽ lại ruột, không thì trắng trang */
     const side2 = app.querySelector('.side'); if (side2) side2.scrollTop = sideY;
     let ty = y;
     const el = key && idx >= 0 ? app.querySelectorAll(key)[idx] : null;
