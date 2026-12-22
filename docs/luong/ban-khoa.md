@@ -6,6 +6,8 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 
 > **Đang làm (22/12/2026):** trang bán theo đầu ra (chọn mục tiêu, trình độ, ngày thi, thời gian học; ước tính khả năng đạt; bài Kiểm tra đầu vào mẫu; mọi tham số trong admin). Bản vẽ: artifact `XTCacWTgb1iU7PBSikkapR`. Lên thật thì thread đó ghi file, hàm vào đây. Nên để ở **file riêng** (vd. `src/js/views/goal.js`), không viết thêm vào `pages.js`.
 
+> Các đoạn có `afi` trong `checkout.js`, `account.js` là gói tài trợ thành viên: `docs/luong/afi.md`. Sửa thanh toán thì chạy thêm `scripts/afi-test.js`.
+
 ## Trang và hàm
 
 | Chỗ | Hàm | File |

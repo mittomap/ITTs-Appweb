@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Đang mở trang · The Tutors</title>
+<!-- GitHub Pages trả trang này khi địa chỉ không có file. App dùng đường dẫn sau dấu #, nên địa chỉ gõ thẳng như
+     .../thanh-vien-dac-biet/TV-XXXXXXXX được chuyển sang .../#/thanh-vien-dac-biet/TV-XXXXXXXX (docs/luong/afi.md). Không viết cứng tên đường dẫn: đổi trong admin là chạy theo. -->
+<script>
+(function () {
+  var p = location.pathname, root = /\.github\.io$/i.test(location.hostname) ? '/' + (p.split('/')[1] || '') + '/' : '/';
+  if (root === '//') root = '/';
+  var rest = p.slice(root.length).replace(/^\/+|\/+$/g, '');
+  /* File thiếu thật (có đuôi) hay thư mục con lạ thì không chuyển */
+  if (rest && !/\.[a-z0-9]{2,5}$/i.test(rest) && rest.split('/').length <= 3) location.replace(root + location.search + '#/' + rest);
+  window.HOME = root;
+})();
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.6 Lexend,system-ui,sans-serif;color:#1f2430;background:#faf8f6;text-align:center}main{padding:24px}h1{font-size:22px;margin:0 0 6px}p{margin:0 0 18px;color:#5d6472}a{display:inline-block;padding:11px 20px;border-radius:999px;background:#b3202c;color:#fff;text-decoration:none;font-weight:600}</style>
+</head>
+<body><main><h1>Không tìm thấy trang</h1><p>Địa chỉ này không có trong app The Tutors.</p><a id="h" href="./">Về trang chủ</a></main><script>document.getElementById('h').href = window.HOME || './';</script></body>
+</html>

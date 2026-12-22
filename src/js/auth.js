@@ -33,7 +33,7 @@
   const sample = who === 'demo' || who === 'admin';
   const NS = window.ITTS_ADMIN || sample ? '' : who ? '~u' + who : '~khach';
   /* Dữ liệu riêng của từng học viên (tiến độ, đơn, bài thi dở, đăng ký thi, Hỏi Mentor, tour đã xem...) */
-  const USER = /^itts-(app-v1|mock-|exam-|wb-|mq-(uid|key|remote|mynote|lost|draft|cid|by|dock)|mqd|mentor-q|tutor-draft|reports|report-draft|tour-state|tour-seen|hints-seen|consults|vocab|write-lv|mk|courses-goal|pace-cur|demo-who)/;
+  const USER = /^itts-(app-v1|mock-|exam-|wb-|mq-(uid|key|remote|mynote|lost|draft|cid|by|dock)|mqd|mentor-q|tutor-draft|reports|report-draft|tour-state|tour-seen|hints-seen|consults|vocab|write-lv|mk|courses-goal|pace-cur|demo-who|afi-dev)/;
   const key = (k) => (NS && typeof k === 'string' && USER.test(k) && k.indexOf('~') < 0 ? k + NS : k);
   if (NS && L) {
     P.getItem = function (k) { return g0.call(this, this === L ? key(k) : k); };

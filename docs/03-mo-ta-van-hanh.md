@@ -74,6 +74,7 @@ python3 -m http.server 8765 &
 node scripts/smoke-test.js         # bắt buộc trước khi đăng
 node scripts/url-test.js           # khi sửa URL / điều hướng
 node scripts/mentor-e2e.js         # khi sửa Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả, Zoom giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor)
+node scripts/afi-test.js           # khi sửa tài trợ thành viên, thanh toán, mentor.gs: ba vai, máy chủ giả (~1 phút)
 node scripts/tvideo-test.js        # khi sửa video tương tác TOEIC (tvideo.js, src/admin/toeic.js): YouTube giả, ~30 giây; smoke-test tự gọi
 node scripts/cover-test.js         # khi sửa thẻ khóa / ảnh bìa
 node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ảnh ở /tmp/shots)
@@ -91,6 +92,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `adblock-lists.js` | Làm mới `scripts/fixtures/adblock-generic.txt` (quy tắc ẩn chung của các danh sách chặn quảng cáo) cho smoke test. Chạy vài tháng một lần, cần mạng. |
 | `smoke-test.js` | Mở các trang chính ở 1280px và 390px không lỗi JS; không nút/khung nào bị tiện ích chặn quảng cáo ẩn (14.644 quy tắc EasyList, ABPVN, AdGuard, Fanboy, uBlock; docs/10 mục 15); chơi một lượt Luyện nhanh (màn chờ Bắt đầu/Hủy, chơi lại về 0 XP); `index.html`, `admin.html` trỏ tới file có thật; trang quản trị (cả bản chạy riêng `flag-standalone.js`) không trắng, không hiện bảng lỗi |
 | `mentor-e2e.js` | Buổi Mentor hai phía (docs/11 mục 5): xếp hàng, gọi 1/2 2/2, bỏ lượt, vào phòng, F5 mỗi bên, đóng tab rồi mở lại, mất mạng, Chờ thêm, Xong lượt (cờ lost), giải lao 30 giây, rời hàng, Kết thúc ca (tự đăng xuất về thẻ token) rồi F5; đăng nhập bằng token dùng thử, token riêng, token sai; so chữ, đồng hồ, chấm, nút hai bên; mọi thông báo Mentor là bong bóng; camera Mentor tự tắt khi hết lượt. Chạy `mentor.gs` thật trong Node, không gọi máy chủ thật. CI chạy ở job riêng |
+| `afi-test.js` | Tài trợ thành viên: luật máy chủ (trần, trùng số, hạn, thu hồi, số máy, quyền, dòng Sheet hỏng) và ba vai trên trình duyệt (admin, trưởng nhóm, thành viên; mức 100% và 50% qua thanh toán; mất mạng) |
 | `url-test.js` | Mọi link mới mở đúng trang, link cũ chuyển sang link mới, tiêu đề tab, nút quay lại, URL theo phần học, URL trang quản trị |
 | `cover-test.js` | Bìa thẻ khóa, ảnh bìa từ admin, link ảnh hỏng không vỡ |
 | `cover-levels-test.js` | Cờ + logo nằm trọn trong bìa ở mọi trình độ và độ rộng |
@@ -117,7 +119,7 @@ git push origin main:claude/project-thread-hwxu91   # không bắt buộc nữa:
 - **File đóng gói phải đi cùng trang HTML** (16/12/2026: một lần đẩy chỉ commit `admin.html`, `index.html`, `mentor.html` mà quên `dist/`, trang thật trỏ tới file không có, admin hiện "Trang quản trị chưa mở được" cho mọi người). Nay `build.sh` tự `git add` file đóng gói mới cùng các trang HTML; `smoke-test.js` báo FAIL nếu trang trỏ tới file `dist/` chưa có trong git. Nếu gộp main bị xung đột ở `admin.html`, `index.html`, `mentor.html`, `dev.html`, `version.json`: lấy bản nào cũng được rồi chạy lại `build.sh`.
 - **Bản nháp cũ phải mở được:** `smoke-test.js` mở admin với bản nháp lưu từ bản 15/12 (`scripts/fixtures/admin-draft-15-12.json`) và nhóm menu tên cũ. Không bao giờ hướng dẫn người dùng xóa nháp để sửa lỗi; thêm cài đặt mới thì code phải tự điền giá trị mặc định khi nháp cũ thiếu.
 - **GitHub Pages**: Settings › Pages › Deploy from branch `claude/project-thread-hwxu91`, thư mục gốc. Pages cho đệm khoảng 10 phút.
-- **Artifact app** (`LSCkJMtjztdv6jK8soFxGh`): đăng các file của bản đã gộp `main`: `index.html`, `admin.html`, `dev.html`, `content-data.js`, `version.json`, `assets/*`, `dist/app-<V>.*`, `dist/hv-<V>.js`, `dist/bai-<V>.js` mới, `src/**` (cần cho `dev.html` và admin).
+- **Artifact app** (`LSCkJMtjztdv6jK8soFxGh`): đăng các file của bản đã gộp `main`: `index.html`, `admin.html`, `dev.html`, `404.html`, `content-data.js`, `version.json`, `assets/*`, `dist/app-<V>.*`, `dist/hv-<V>.js`, `dist/bai-<V>.js` mới, `src/**` (cần cho `dev.html` và admin).
 - **Artifact admin** (`3hkMLTCkHBXALd3whKPkYc`, khi có đổi admin): `index.html` = `admin.html` nhưng thay `src/admin/flag.js` bằng `src/admin/flag-standalone.js`; `app.html` = bản sao `index.html` của app (khung xem trước của trình soạn); kèm `dist/app-<V>.*`, `dist/hv-<V>.js`, `dist/bai-<V>.js` (khung xem trước `app.html` dùng), `content-data.js`, `assets/*`, `src/admin/*`.
 - Không đăng từ nhánh riêng chưa gộp `main`.
 - **Đổi cấu trúc** (thêm, bỏ, đổi tên file, thư mục, trang, mục admin, biến dữ liệu, workflow): sửa luôn file luồng trong `docs/luong/` (và `docs/00-so-do-tri-thuc.md`, `CLAUDE.md` nếu đổi luồng, file chung) trong cùng lần đẩy, để thread sau tìm đúng chỗ mà không phải đọc lại cả repo.
@@ -230,6 +232,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `itts-mentor-q` | Điều hành buổi trong ngày, tin nhắn hỏi Mentor và câu trả lời, lịch sử lượt, cộng bù `cred` (app và admin cùng trình duyệt dùng chung; chỉ dùng khi chưa điền máy chủ) | `mentorq.js`, `views/mentor.js`, admin |
 | `itts-mq-uid`, `itts-mq-remote` | Có máy chủ chạy thử: mã ngẫu nhiên của học viên trên trình duyệt này, bản hàng chờ gần nhất lấy từ máy chủ | `mentorq.js` |
 | `itts-mq-key`, `itts-mq-cfgsent`, `itts-mq-by` | Admin, có máy chủ: mật khẩu Mentor, cài đặt đã gửi lên máy chủ, tên người cộng bù gần nhất | `admin.js` |
+| `itts-afi-dev`, `itts-afi-tok` | Tài trợ thành viên: mã máy (riêng từng tài khoản), mã trưởng nhóm đang đăng nhập; suất đã kích hoạt ở `itts-app-v1` › `afi` | `afi.js`, `views/afi.js` |
 | `itts-mq-force` | Bản demo: xem như trong giờ / ngoài giờ trực | `mentorq.js` |
 | `itts-tutor-bubble`, `itts-tutor-draft` | Trạng thái nút Tutor, nháp câu hỏi | `tutor.js` |
 | `itts-bub-recent` | Câu bong bóng vừa hiện | `bubble.js` |

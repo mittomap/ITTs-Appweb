@@ -3481,6 +3481,49 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 @media (max-width:860px){.f-open-g{grid-auto-flow:row;grid-template-columns:1fr 1fr}.f-open-g>:last-child:nth-child(odd){grid-column:1/-1}}
 .gt-nudge{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--grn) 9%,var(--card));font-size:14px}.gt-nudge>svg{color:var(--grn);flex:none}.gt-nudge span{flex:1;min-width:200px}
 
+/* Luồng [afi]: trang Thành viên đặc biệt và trang Trưởng nhóm (views/afi.js). Tiền tố afi- */
+.afi-pg{width:100%;max-width:640px;margin:0 auto;gap:16px}
+.afi-pg.wide{max-width:none}
+.afi-t{font-size:20px;line-height:1.3}
+.afi-box .btn.b-r{align-self:stretch}
+.afi-box .afi-c .btn{align-self:center}
+.afi-help{font-size:13.5px;line-height:1.5}
+.afi-lead{text-align:center;font-size:14px}
+.afi-gift{justify-content:flex-start;flex-wrap:nowrap;gap:14px}
+.afi-c{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--soft)}
+.afi-c>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.afi-c small,.afi-rn small,.afi-rs small,.afi-left small{font-size:13px;color:var(--mute)}
+.afi-pr{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}
+.afi-pr s{font-size:13px;color:var(--mute)}
+.afi-progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.afi-prog{display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:inherit}
+button.afi-prog{cursor:pointer}
+.afi-prog.on{background:var(--redT)}
+.afi-prog .muted{font-size:14px}
+.afi-ph{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.afi-left{margin-top:auto;display:flex;align-items:baseline;gap:6px}
+.afi-left b{font-size:24px}
+.afi-left small{margin-left:auto}
+.afi-prog .bar{height:8px;display:block}
+.afi-gh{flex-wrap:wrap;gap:10px}
+.afi-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.afi-go{align-self:flex-start;min-width:180px}
+.afi-tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.afi-q{flex:0 1 300px}
+.afi-rows{list-style:none;margin:0;padding:4px 16px}
+.afi-r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.afi-r:last-child{border-bottom:0}
+.afi-rn,.afi-rs{display:flex;flex-direction:column;gap:3px;min-width:0;overflow-wrap:anywhere}
+.afi-rs .tag{align-self:flex-start}
+.afi-ra{display:flex;gap:6px;justify-content:flex-end;min-width:210px}
+.afi-none{padding:20px 0;text-align:center}
+@media (max-width:640px){.afi-two{grid-template-columns:1fr}.afi-go{align-self:stretch}.afi-q{flex:1 1 100%}.afi-r{grid-template-columns:minmax(0,1fr);gap:8px}.afi-ra{justify-content:flex-start;min-width:0}.afi-pg .ph .btn{width:auto;flex:none}.afi-ra:empty{display:none}}
+.afi-tel{white-space:nowrap}
+.afi-new{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto}
+.afi-new li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.afi-new li>span{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.afi-new small{font-size:13px;color:var(--mute)}
+.afi-new .btn{flex:none}
 /* ---------- Video tương tác (TOEIC, src/js/views/tvideo.js), tiền tố tv- ----------
    Khung cao cố định để trang không nhảy. Câu hỏi trượt lên ở vùng dưới, video thu nhỏ lại; không phủ gì lên trình phát YouTube đang mở. */
 .quiz:has(.tv){overflow:clip} /* để hàng nút của câu hỏi dính được ở đáy màn hình */

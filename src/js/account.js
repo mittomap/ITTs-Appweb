@@ -26,7 +26,7 @@
   /* Giá riêng theo kỳ thi: gói có priceBy: { TOEIC: 790000 } thì kỳ thi đó bán theo giá này, kỳ thi không ghi thì theo price. Mọi nơi hiện giá, tính tiền
      lấy gói qua 3 hàm dưới (truyền exam), không đọc thẳng A.APP_PLANS[i].price. Gói trả về là bản sao nên so sánh gói bằng id, không bằng === */
   A.planFor = (P, exam) => { const v = P && exam && P.priceBy ? P.priceBy[exam] : null; return v == null || v === '' || !(+v >= 0) ? P : Object.assign({}, P, { price: +v, _ex: exam }); };
-  A.planOf = (id, exam) => A.planFor((A.APP_PLANS || []).find((p) => p.id === id), exam);
+  A.planOf = (id, exam) => /^afi:/.test(id) ? (A.afiPlan ? A.afiPlan(id, exam) : undefined) /* mức tài trợ thành viên, src/js/afi.js */ : A.planFor((A.APP_PLANS || []).find((p) => p.id === id), exam);
   A.coursePlans = (exam) => (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths).map((p) => A.planFor(p, exam));
   A.bundlePlans = (exam) => (A.APP_PLANS || []).filter((p) => p.bundle).map((p) => A.planFor(p, exam));
   A.pathOf = (exam) => ((A.PATHS || {})[exam] || []).filter((id) => A.findCourse(id));
