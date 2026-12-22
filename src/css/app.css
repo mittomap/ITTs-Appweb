@@ -3727,3 +3727,23 @@ button.afi-prog{cursor:pointer}
 #g-cmp .sec-h .b-link{font-size:14px}
 #g-cmp .sec-h button.b-link{background:none;border:0;padding:4px 0;cursor:pointer;font:inherit;font-size:14px}
 @media (max-width:640px){.g-hero .g-adv~.acts{flex-direction:column;align-items:stretch}.g-hero .g-adv~.acts .btn{width:100%;justify-content:center;white-space:normal}}
+/* Gợi ý, mẹo dễ thấy hơn (họp 21/12/2026: "gợi ý quá mờ nhạt"): chữ 15px màu chữ chính, bóng đèn màu hổ phách; dòng gợi ý dẫn đi luyện có nền nhạt. docs/10 mục 36 */
+.wk-hint{position:relative;width:fit-content;max-width:100%;padding:10px 14px 10px 40px;border-radius:12px;background:var(--ambT);color:var(--ink);font-size:15px;line-height:1.5}
+.wk-hint>svg{position:absolute;left:14px;top:13px;width:17px;height:17px;color:var(--amb)}
+.wk-hint a{font-weight:600}.wk-hint a.muted{font-weight:500;color:var(--ink2)}
+.pl-miss{font-size:15px;line-height:1.5;color:var(--ink2)}
+.pl-miss>svg{width:17px;height:17px;color:var(--amb)}
+.tm-tips li,.nt-tips,.qx-tip{font-size:15px}
+.qx-tip{color:var(--ink)}
+.nt-tips{color:var(--ink)}.qx-tip svg{color:var(--amb)}
+.mind .mind-h{font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.tip{color:var(--ink)}
+.hint-q{width:32px;height:32px;background:var(--acT);color:var(--acI);border-color:transparent}
+.btn[data-act="hint"]>svg,.btn[data-hint]>svg{color:var(--amb)}
+.rec .hint{color:var(--ink2)}
+.wk-hint a:not(.muted){color:var(--acI)}
+.self-tip,.tt-hint,.qt-hint,.cp-hint,.lock-msg,.cd-next{font-size:15px}
+.gl-hint{font-size:15px}
+.self-tip,.tt-hint,.qt-hint,.gl-hint{color:var(--ink2)}
+[data-theme=dark] .qx-tip{background:rgba(255,255,255,.08)}
+[data-theme=dark] mark.ev{color:#3B2A00}
