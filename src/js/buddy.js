@@ -72,7 +72,7 @@
       pitch: 'Chọn Cam đi! Học với Cam không bao giờ buồn ngủ, sai cũng có câu đùa cho đỡ quê.', /* câu tự giới thiệu ở màn chọn bé lần đầu vào app (tour.js) */
       lines: {
         hi: ['Hế lô! Cam đây, học xíu rồi đi ăn vặt nha!', 'Ủa bạn tới rồi hả? Cam chờ nãy giờ mỏi cả cuống!'],
-        think: ['Câu này dễ như ăn cam, làm liền!', 'Suy nghĩ kỹ nha, đừng chọn bừa như chọn người yêu.', 'Cam tin bạn, nhưng Cam vẫn hơi run.', 'Đọc kỹ đề, đừng để đề nó lừa nha.', 'Làm đúng câu này Cam thưởng một múi!'],
+        think: ['Câu này dễ như ăn cam, làm liền!', 'Suy nghĩ kỹ nha, đừng chọn bừa như chọn người yêu.', 'Cam tin bạn, nhưng Cam vẫn hơi run.', 'Đọc kỹ đề, đừng để đề nó lừa nha.', 'Bài này hợp với bạn đó, thử xem.'],
         ok: ['Đỉnh nóc, kịch trần!', 'Chuẩn không cần chỉnh!', 'Ghê chưa, ghê chưa!', 'Đúng rồi, thưởng bạn một múi cam!', 'Não hôm nay chạy bằng vitamin C hả?'],
         combo: ['Combo x{n}! Đang cháy, ai cản nổi!', 'Combo x{n}! Cam phải đeo kính râm vì bạn chói quá!'],
         no: ['Ối dồi ôi, trật lất!', 'Toang nhẹ rồi bạn ơi', 'Sai mà vẫn duyên ghê', 'Não vừa đi uống trà sữa', 'Suýt đúng… xa lắm'],
