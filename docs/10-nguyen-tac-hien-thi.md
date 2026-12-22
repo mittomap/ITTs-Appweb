@@ -380,6 +380,7 @@ Dòng đang chọn ở Hôm nay: chỉ nền nhạt theo màu dấu nhận diệ
 Trang danh mục (khóa học, gói, module...) luôn hiện đủ mục cho người đã mua; mục đã mua đổi trạng thái (Đã sở hữu, tiến độ, Vào học / Gia hạn), không ẩn hay thu gọn thành một dòng. Bớt lặp bằng cách bỏ nút trùng (một chỗ có nút, chỗ khác ghi "Giống…"), không bằng cách giấu mục.
 
 ## 34. Khách (chưa đăng nhập) là một loại học viên; trang chủ khách không bao giờ trống (18/12/2026, anh: "chưa đăng nhập thì chỉ thấy trang mua gói, học thử, muốn mua phải tạo tài khoản")
+- Khách thấy bé nổi (22/12/2026) vì bé là trợ lý trả lời được cả khách. **Trợ lý tự động phải nói rõ là tự động, chỉ trả lời điều chắc; hiểu một phần thì đưa câu để chọn; luôn có đường tới người thật.**
 - Khi soát "giao diện hợp từng loại học viên", thêm vai **khách**: không hiện chỉ số cá nhân (streak, XP, Tiến độ), không hiện nút vô nghĩa (Sổ câu sai, Mở khóa toàn bộ), lời bé không nhắc "buổi đang dở".
 - Khách đi một đường, mua ở một chỗ: menu khách chỉ Trang chủ, Luyện tập, Thi thử; so sánh khóa, module, giá đều nằm ở Trang chủ (không thêm tab danh mục cho khách).
 - Trang đầu của khách phải có ngay nút học thử và giá, kể cả khi khách chưa chọn gì (chọn sẵn theo link hoặc khóa chính), không để người lướt gặp một câu hỏi và khoảng trống.

@@ -180,8 +180,8 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
         const k = JSON.parse(keep); st.mentor = k.m; st.mentorFree = k.f; A.RULES.demoAccount = k.d; A.store.save(); if (q0) localStorage.setItem('itts-mentor-q', q0); else localStorage.removeItem('itts-mentor-q');
         return o;
       });
-      await p.click('.tutor-cam'); await p.waitForTimeout(400); const fab = await p.locator('.dlg-mqa').count(); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
-      check(Object.values(r).every(Boolean) && fab, `quyền Hỏi Mentor: chưa có gói, câu thử, rút lại trả lượt, buổi quá hạn, buổi quà, giờ VN, chữ từ admin, bấm bé mở hộp hỏi (${JSON.stringify(r)}, bé ${fab})`);
+      await p.click('.tutor-cam'); await p.waitForTimeout(400); const fab = await p.locator('.as-box').count(); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+      check(Object.values(r).every(Boolean) && fab, `quyền Hỏi Mentor: chưa có gói, câu thử, rút lại trả lượt, buổi quá hạn, buổi quà, giờ VN, chữ từ admin, bấm bé mở trợ lý (${JSON.stringify(r)}, bé ${fab})`);
     }
     /* Nâng lên Trọn bộ (A.UPSELL): thẻ mời ở trang Khóa học, bấm ra trang thanh toán với giá Trọn bộ trừ phần đã trả cho khóa lẻ cùng kỳ thi */
     await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc'); await p.waitForTimeout(350);
@@ -591,6 +591,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   { console.log('\nChấm từng phần…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'cham-diem-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'chấm từng phần (cham-diem-test.js) qua hết'); }
   { console.log('\nGộp nội dung OLMS…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'olms/cap-nhat-test.js')], { stdio: 'inherit' }); check(r.status === 0, 'luật gộp nội dung OLMS (olms/cap-nhat-test.js) qua hết'); }
   { console.log('\nTài liệu, bài thầy giao…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'homework-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { ORIGIN: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'tài liệu, bài thầy giao: đạt hết (homework-test.js)'); }
+  { console.log('\nTrợ lý bé…'); for (const f of ['assist-test.js', 'assist-ui-test.js']) { const u = BASE.replace(/index\.html.*$/, ''), r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, f)], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: u, URL: u.replace(/\/$/, ''), SHOT: '' }) }); check(r.status === 0, 'trợ lý bé: ' + f + ' qua hết'); } }
   /* Việc hằng ngày tìm thấy trong 1-2 lần bấm, không mất bài dở, xem lại được bài đã nộp (scripts/ux-test.js, ~30 giây) */
   { console.log('\nViệc hằng ngày của học viên…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'ux-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'ux-test'); }
   { console.log('\nCông tắc ẩn kỳ thi…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'exam-off-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'công tắc ẩn kỳ thi (exam-off-test.js) qua hết'); }
