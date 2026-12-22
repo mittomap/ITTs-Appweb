@@ -5,16 +5,16 @@ dùng lại: k1=m1, k2=m2, k4=m4, k5=m5, k6=m6, k7=m7, k8=m8, e4=m2-
 
 == m1 | Mỗi từ loại có một chỗ đứng
 cảnh: văn phòng
-đào: [[Who signed the contract?]] = Ai đã ký hợp đồng?
-dâu: [[The manager signed the contract.]] = Quản lý đã ký hợp đồng.
+đào: [[Who opened the meeting?]] = Ai đã mở đầu cuộc họp?
+dâu: [[The director opened the meeting.]] = Giám đốc đã mở đầu cuộc họp.
 cảnh: lớp
 bảng: Mỗi từ loại có một chỗ đứng
-hình: 👩‍💼 ✍️ 📄
+hình: 🧑‍💼 📢 👥
 cam chào: Chào bạn, mình là Bé Cam. Hôm nay mình học từ loại.
-+ {n:The manager} {v:signed} {n:the contract}.
-cam: Bạn vừa nghe Dâu nói: [[The manager signed the contract.]]
-+ ai  →  làm gì  →  cái gì
-cam: Danh từ đứng đầu câu, và đứng sau động từ. Ai ký? Quản lý. Ký cái gì? Hợp đồng.
++ {n:The director} {v:opened} {n:the meeting}.
+cam: Bạn vừa nghe Dâu nói: [[The director opened the meeting.]]
++ {n:danh từ} → {v:động từ} → {n:danh từ}
+cam: Danh từ đứng trước động từ để nói ai làm. Sau động từ là danh từ nói làm cái gì.
 cam nghĩ: Tới lượt bạn. Chỗ trống này cần từ nào?
 
 == m1a | Vì sao không chọn manage | no | Bạn chọn manage
@@ -22,15 +22,15 @@ bảng: Manage là động từ
 hình: 👩‍💼
 + {v:manage} = quản lý
 cam buồn: Ối, chưa đúng rồi. [[Manage]] là động từ, nghĩa là quản lý.
-+x the {v:manage}
++x the {s:manage}
 cam: Sau chữ [[the]] cần một danh từ, nên động từ chưa đứng được ở đây.
-+v the {n:manager} 👩‍💼
++v the {d:manager} 👩‍💼
 cam vui: Từ chỉ người là [[manager.]]
 
 == m1b | Vì sao chọn manager | ok | Bạn chọn manager
 bảng: Manager là danh từ chỉ người
 hình: 👩‍💼 🎉
-+v The {n:manager} {v:signed} the contract.
++v The {d:manager} signed the contract.
 cam mừng: Đúng rồi! [[Manager]] là danh từ chỉ người, đứng sau [[the]] và trước động từ.
 + {n:employer}   {n:trainer}
 hình: 👷 🏋️
@@ -41,17 +41,17 @@ bảng: Managerial là tính từ
 hình: 👥
 +v the {a:managerial} {n:team}
 cam buồn: Gần đúng rồi! [[Managerial]] là tính từ. Nó cần một danh từ ngay sau, ví dụ [[the managerial team.]]
-+x the {a:managerial} {v:signed}
++x the {s:managerial} signed
 cam: Còn trong câu này, ngay sau chỗ trống là động từ.
-+v the {n:manager} {v:signed}
++v the {d:manager} signed
 cam vui: Vậy nên mình cần danh từ: [[manager.]]
 
 == m1d | Vì sao không chọn managed | no | Bạn chọn managed
 bảng: Một câu, một động từ chính
 hình: ✍️
-+x The {v:managed} {v:signed} the contract.
++x The {s:managed} signed the contract.
 cam buồn: Khoan đã. [[Managed]] là động từ ở quá khứ, mà câu này đã có động từ chính là [[signed]] rồi.
-+v The {n:manager} {v:signed} the contract.
++v The {d:manager} signed the contract.
 cam vui: Chỗ trống cần người ký, nên chọn [[manager.]]
 
 == m2 | Tính từ đứng trước danh từ
@@ -67,16 +67,16 @@ cam nghĩ: Câu sau đây đúng hay sai?
 == m2a | Vì sao câu này chưa đúng | no | Bạn chọn Đúng
 bảng: Clearly là trạng từ
 hình: 💡
-+x a {r:clearly} {n:answer}
++x a {s:clearly} answer
 cam buồn: Câu này sai bạn nhé. [[Clearly]] là trạng từ.
-+v a {a:clear} {n:answer}
++v a {d:clear} answer
 cam vui: Ngay trước danh từ [[answer]] cần một tính từ. Câu đúng là: [[She gave a clear answer.]]
 
 == m2b | Chỗ sai là clearly | ok | Bạn chọn Sai
 bảng: Bạn đã thấy chỗ sai
 hình: 💡 🎉
-+x a {r:clearly} {n:answer}
-+v a {a:clear} {n:answer}
++x a {s:clearly} answer
++v a {d:clear} answer
 cam mừng: Chính xác! Trước danh từ [[answer]] phải là tính từ [[clear,]] không phải trạng từ [[clearly.]]
 
 == m3 | Trạng từ đi với động từ
@@ -100,15 +100,15 @@ cam vui: [[She drives carefully.]] Từ này nói về cách lái, nên dùng tr
 == m3b | Một câu, hai từ loại | ok | Cả hai ô đều đúng
 bảng: Một câu, hai từ loại
 hình: 🚗 🎉
-+v a {a:careful} {n:driver}
++v a {d:careful} driver
 cam mừng: Tốt lắm! Tính từ [[careful]] nói về người lái xe.
-+v {v:drives} {r:carefully}
++v drives {d:carefully}
 cam vui: Trạng từ [[carefully]] nói về cách lái.
 
 == m4 | Tìm từ đứng sai chỗ
 bảng: Tìm từ đứng sai chỗ
 hình: 🧑‍💻
-+ the + tính từ + {n:danh từ}
++ the + {a:tính từ} + {n:danh từ}
 cam: Giờ mình đổi cách hỏi. Sau [[the]] và tính từ phải là một danh từ.
 + the {a:new} {n:employee}
 cam: Ví dụ: [[the new employee,]] nhân viên mới.
@@ -118,27 +118,27 @@ cam nghĩ: Câu sau có một từ đứng sai chỗ. Bạn tìm giúp Cam nhé.
 bảng: Nhìn vào từ ngay sau new
 hình: 🙋
 cam buồn: Từ bạn chạm đang đứng đúng chỗ rồi. Bạn nhìn lại từ ngay sau [[new.]]
-+x the new {v:assist}
++x the new {s:assist}
 cam: [[Assist]] là động từ, nghĩa là giúp.
-+v the new {n:assistant}
++v the new {d:assistant}
 cam vui: Ở đây cần danh từ chỉ người: [[assistant,]] nghĩa là trợ lý.
 
 == m4b | Đúng từ cần sửa | ok | Bạn chạm vào assist
 bảng: Đúng từ cần sửa
 hình: ☎️ 🎉
-+x the new {v:assist}
++x the new {s:assist}
 cam mừng: Đúng rồi! [[Assist]] là động từ, phải đổi thành danh từ [[assistant.]]
-+v The new {n:assistant} answered the phone.
++v The new {d:assistant} answered the phone politely.
 cam vui: Cả câu là: [[The new assistant answered the phone politely.]]
 
 == m5 | Nhìn đuôi để đoán từ loại
 bảng: Nhìn đuôi để đoán từ loại
 hình: 🔍
-+ {n:-ment, -tion, -sion}  danh từ
++ {n:-ment, -tion, -sion}
 cam: Mẹo nhỏ của Cam là nhìn đuôi. [[Movement, information]] là danh từ.
-+ {a:-ful, -ive, -al}  tính từ
++ {a:-ful, -ive, -al}
 cam: [[Useful, active]] là tính từ.
-+ {r:-ly}  thường là trạng từ
++ {r:-ly}
 cam: Còn đuôi ly thường là trạng từ, như [[quickly.]]
 cam: Đuôi chỉ là gợi ý thôi nha. [[Proposal]] có đuôi al mà là danh từ đó.
 cam nghĩ: Trong bốn từ sau, từ nào là danh từ?
@@ -147,7 +147,7 @@ cam nghĩ: Trong bốn từ sau, từ nào là danh từ?
 bảng: Hai danh từ cần tìm
 hình: 💳 🤔
 cam buồn: Còn nhầm hoặc còn thiếu một từ rồi.
-+v {n:payment}   {n:decision}
++v {d:payment}   {d:decision}
 cam: Hai danh từ là [[payment]] và [[decision.]]
 + {a:helpful} tính từ   {r:quickly} trạng từ
 cam vui: [[Helpful]] là tính từ, còn [[quickly]] là trạng từ.
@@ -155,7 +155,7 @@ cam vui: [[Helpful]] là tính từ, còn [[quickly]] là trạng từ.
 == m5b | Payment và decision | ok | Bạn chọn đủ cả hai
 bảng: Payment và decision
 hình: 💳 🤔 🎉
-+v {n:payment}   {n:decision}
++v {d:payment}   {d:decision}
 cam mừng: Đủ cả hai rồi! [[Payment]] và [[decision]] đều là danh từ. Nhìn đuôi là nhận ra ngay.
 
 == m6 | Ghép cả ba lại
@@ -168,15 +168,15 @@ cam nghĩ: Bạn điền hai chỗ trống này đi.
 == m6a | Tìm danh từ trước, rồi tới trạng từ | no | Có chỗ trống chưa đúng
 bảng: Tìm danh từ trước
 hình: 📋 👀
-+v read the {n:instructions}
++v read the {d:instructions}
 cam buồn: Có chỗ trống chưa đúng rồi. Sau [[the]] cần danh từ: [[instructions.]]
-+v read ... {r:carefully}
++v read ... {d:carefully}
 cam vui: Đọc như thế nào? Đọc kỹ, nên dùng trạng từ [[carefully.]]
 
 == m6b | Câu hoàn chỉnh | ok | Cả hai chỗ đều đúng
 bảng: Câu hoàn chỉnh
 hình: 📋 🎉
-+v Please read the {n:instructions} {r:carefully}.
++v Please read the {d:instructions} {d:carefully}.
 cam mừng: Rất tốt! [[Please read the instructions carefully.]]
 + Vui lòng đọc kỹ hướng dẫn.
 cam vui: Nghĩa là: vui lòng đọc kỹ hướng dẫn.
@@ -194,23 +194,23 @@ bảng: Sau a cần danh từ
 hình: 💭
 + {v:decide}  →  {n:decision}
 cam buồn: Chưa đúng dạng từ rồi. Danh từ của [[decide]] là [[decision.]]
-+v We made a {n:decision}.
++v We made a {d:decision}.
 cam vui: Cả câu là: [[We made a decision.]]
 
 == m7b | Đúng danh từ cần tìm | ok | Bạn viết decision
 bảng: Đúng danh từ cần tìm
 hình: 💭 🎉
-+v We made a {n:decision}.
++v We made a {d:decision}.
 cam mừng: Đúng rồi! [[We made a decision.]] Chúng tôi đã đưa ra một quyết định.
 
 == m8 | Ba câu hỏi trước khi chọn
-bảng: Ba câu hỏi trước khi chọn
+bảng: Tự hỏi ba câu
 hình: 🙋
-cam: Trước khi chọn đáp án, bạn hỏi mình ba câu nhé.
-+ 1. Ngay sau có danh từ?  →  {a:tính từ}
+cam: Trước khi chọn đáp án, bạn tự hỏi ba câu.
++ ___ + danh từ: {a:tính từ}
 cam: Một. Ngay sau chỗ trống có danh từ không? Có thì chọn tính từ.
-+ 2. Có the, a, an, sau trống?  →  {n:danh từ}
++ the, a, an + ___: {n:danh từ}
 cam: Hai. Phía trước là [[the, a, an,]] mà phía sau không có danh từ, thì chọn danh từ.
-+ 3. Làm như thế nào?  →  {r:trạng từ}
++ Làm thế nào: {r:trạng từ}
 cam: Ba. Từ này cho biết việc được làm như thế nào? Đó là trạng từ.
 cam chào: Vậy là xong phần một. Hẹn gặp bạn ở phần sau nhé!

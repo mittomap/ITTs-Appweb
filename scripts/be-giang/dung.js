@@ -7,11 +7,12 @@
      dùng lại: k1=m1, e4=m2-   đoạn k1 ở phần khác của bài học chiếu lại đoạn m1; thêm dấu - để bỏ câu nói cuối (câu dẫn vào câu hỏi)
      == mã | tên đoạn | ok hoặc no | nhãn câu trả lời     mở một đoạn; mã trùng mã đoạn (id) trong bài học
      bảng: tiêu đề          lau bảng, viết tiêu đề mới
-     + dòng chữ             viết thêm một dòng (+v có dấu đúng, +x có dấu sai; + ~ chữ nhỏ). Tô màu từ loại: {n:danh từ} {v:động từ} {a:tính từ} {r:trạng từ} {k:khác}
+     + dòng chữ             viết thêm một dòng (+v có dấu đúng, +x có dấu sai). Tô màu từ loại: {n:danh từ} {v:động từ} {a:tính từ} {r:trạng từ}; ý cần nhớ {k:...}; trong dòng đúng sai: {s:chỗ sai} đỏ gạch ngang, {d:chỗ đúng} xanh lá
      hình: 📄 ✍️            hình minh họa to ở phần bảng còn trống, thay hình trước đó
      tranh: toShelf         tranh trong A.art (src/js/art.js, art-toeic.js) ở nửa trái bảng, chữ viết bên phải
      cam vui: lời nói       tiếng Anh để trong [[...]]. Nét mặt: chào, vui, nghĩ, mừng, buồn, ngạc nhiên, tự tin; bỏ trống là bình thường
-     cảnh: văn phòng        chuyển sang tình huống (văn phòng, quầy, nhà ga); lời thoại viết "dâu: [[English]] = nghĩa tiếng Việt". "cảnh: lớp" quay lại lớp
+     cảnh: văn phòng        chuyển sang tình huống (văn phòng, quầy, nhà ga); lời thoại viết "dâu: [[English]] = nghĩa tiếng Việt". "cảnh: lớp" quay lại lớp.
+                            Bài nghe: viết "dâu: [[English]] = ?" thì không in lời, chỉ hiện sóng âm (hoặc A, B, C sáng dần)
      nghỉ: 1                nghỉ 1 giây */
 const fs = require('fs'), path = require('path'), { execFileSync, spawn } = require('child_process');
 const root = path.join(__dirname, '../..'), ten = process.argv[2], iA = process.argv.indexOf('--anh'), FPS = 25;
@@ -46,15 +47,15 @@ const D = { fps: FPS, gv: K.gv, seg: [], canh: [], board: [], say: [], mo: [], t
 const tron = (n) => Math.ceil(n * FPS - 1e-6) / FPS;
 K.seg.forEach((s) => {
   s.from = t; D.seg.push({ t, id: s.id, kind: s.kind, tag: s.tag }); if (s.kind) keu.push([t + 0.05, s.kind]); D.canh.push({ t, x: canh, ai: [] });
-  t += s.kind ? 0.75 : 0.4; let cho = [];
+  t += s.kind ? 0.6 : 0.2; let cho = [];
   s.viec.forEach((v) => {
     if (v.k === 'nghi') { t += v.s; return; }
-    if (v.k === 'canh') { if (canh !== 'lớp' || t - s.from > 0.5) t += 0.35; else t = s.from; canh = v.x; const i = s.viec.indexOf(v), ai = []; for (const y of s.viec.slice(i + 1)) { if (y.k === 'canh') break; if (y.k === 'noi' && !ai.includes(y.who)) ai.push(y.who); } if (t === s.from) D.canh.pop(); D.canh.push({ t, x: canh, ai }); t += canh === 'lớp' ? 0.35 : 0.8; return; }
-    if (v.k === 'bang') { D.board.push({ t, title: v.x, lines: [], hinh: [] }); t += 0.3; return; }
+    if (v.k === 'canh') { if (canh !== 'lớp' || t - s.from > 0.5) { t += 0.12; keu.push([t - 0.28, 'vut']); } else t = s.from; canh = v.x; const i = s.viec.indexOf(v), ai = []; for (const y of s.viec.slice(i + 1)) { if (y.k === 'canh') break; if (y.k === 'noi' && !ai.includes(y.who)) ai.push(y.who); } if (t === s.from) D.canh.pop(); D.canh.push({ t, x: canh, ai }); t += canh === 'lớp' ? 0.25 : 0.55; return; }
+    if (v.k === 'bang') { D.board.push({ t, title: v.x, lines: [], hinh: [] }); t += 0.12; return; }
     if (v.k === 'tranh') { const B = D.board[D.board.length - 1]; B.tranh = v.x; B.tt = B.t + 0.25; D.tranh[v.x] = ART[v.x]().replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" '); return; }
     if (v.k === 'hinh') { D.board[D.board.length - 1].hinh.push({ t: t + 0.05, x: v.x }); keu.push([t + 0.05, 'viet']); return; }
     if (v.k === 'dong') { cho.push(v); return; }
-    cho.forEach((d, i) => { const B = D.board[D.board.length - 1]; if (!B) throw new Error(s.id + ': viết dòng trước khi có "bảng:"'); const a = Math.max(t - 0.2, B.t + 0.3) + i * 0.4; B.lines.push({ t: a, x: d.x, dau: d.dau }); keu.push([a + (d.dau ? 0.35 : 0), 'viet']); }); cho = [];
+    cho.forEach((d, i) => { const B = D.board[D.board.length - 1]; if (!B) throw new Error(s.id + ': viết dòng trước khi có "bảng:"'); const a = Math.max(t - 0.2, B.t + 0.2) + i * 0.4; B.lines.push({ t: a, x: d.x, dau: d.dau }); keu.push([a + (d.dau ? 0.35 : 0), 'viet']); }); cho = [];
     const q = { t, who: v.who, xuc: v.xuc, dich: v.dich, chunks: [] };
     v.manh.forEach((c, i) => { if (i) t += /[.!?:]$/.test(v.manh[i - 1].text) ? 0.2 : 0.07; const a = wav(c.out); tieng.push([t, a]); c.t = t; t += a.length / SR; c.t1 = t; q.chunks.push({ t: c.t, t1: c.t1, text: c.text, lang: c.lang });
       const N = Math.ceil(a.length / SR * FPS), e = []; for (let f = 0; f < N; f++) { let r = 0, n = 0; for (let j = Math.floor(f / FPS * SR); j < Math.min(a.length, (f + 1) / FPS * SR); j++) { r += a[j] * a[j]; n++; } e.push(Math.sqrt(r / Math.max(1, n))); } const dinh = [...e].sort((x, y) => x - y)[Math.floor(e.length * 0.92)] || 1, f0 = Math.round(c.t * FPS); let vo = 0;
@@ -62,12 +63,12 @@ K.seg.forEach((s) => {
     q.t1 = t; const luc = (p) => { const c = v.manh.find((x) => p <= x.p1) || v.manh[v.manh.length - 1]; return c.t + Math.max(0, Math.min(1, (p - c.p0) / (c.p1 - c.p0))) * (c.t1 - c.t); };
     /* Phụ đề: tách theo câu, câu dài thì cắt ở dấu phẩy */
     const cau = []; let bd = 0; const x = v.x; const chot = (e) => { if (x.slice(bd, e).trim()) cau.push([bd, e]); bd = e; };
-    for (let i = 0; i < x.length; i++) { const ng = (x.slice(0, i).match(/\[\[/g) || []).length > (x.slice(0, i).match(/\]\]/g) || []).length; let e = i + 1; if (/[.!?]/.test(x[i])) { if (x.slice(e, e + 2) === ']]') e += 2; if (e >= x.length || x[e] === ' ') { if (!ng || e > i + 1) { chot(e); i = e - 1; } } } else if (!ng && /[,:]/.test(x[i]) && i - bd > 44) chot(e); }
-    chot(x.length); for (let i = 1; i < cau.length;) { if (cau[i][1] - cau[i - 1][0] < 58 && (cau[i][1] - cau[i][0] < 24 || cau[i - 1][1] - cau[i - 1][0] < 24)) { cau[i - 1][1] = cau[i][1]; cau.splice(i, 1); } else i++; }
-    q.pd = cau.map(([a, b]) => ({ t: luc(a), t1: luc(b), x: x.slice(a, b).trim() })); q.pd.forEach((p, i) => { if (q.pd[i + 1]) p.t1 = q.pd[i + 1].t; }); D.say.push(q); t += 0.3;
+    for (let i = 0; i < x.length; i++) { const ng = (x.slice(0, i).match(/\[\[/g) || []).length > (x.slice(0, i).match(/\]\]/g) || []).length; let e = i + 1; if (/[.!?]/.test(x[i])) { if (x.slice(e, e + 2) === ']]') e += 2; if (e >= x.length || x[e] === ' ') { if (!ng || e > i + 1) { chot(e); i = e - 1; } } } else if (!ng && /[,:]/.test(x[i]) && i - bd > 34) chot(e); }
+    chot(x.length); for (let i = 1; i < cau.length;) { if (cau[i][1] - cau[i - 1][0] < 52 && (cau[i][1] - cau[i][0] < 24 || cau[i - 1][1] - cau[i - 1][0] < 24)) { cau[i - 1][1] = cau[i][1]; cau.splice(i, 1); } else i++; }
+    q.pd = cau.map(([a, b]) => ({ t: luc(a), t1: luc(b), x: x.slice(a, b).trim() })); q.pd.forEach((p, i) => { if (q.pd[i + 1]) p.t1 = q.pd[i + 1].t; }); D.say.push(q); t += 0.26;
   });
   if (canh !== 'lớp') throw new Error(s.id + ': cuối đoạn phải quay lại "cảnh: lớp"');
-  s.bot = tron(D.say.length > 1 ? D.say[D.say.length - 1].t - 0.12 : t); t = tron(t + 0.45); s.to = t;
+  s.bot = tron(D.say.length > 1 ? D.say[D.say.length - 1].t - 0.12 : t); t = tron(t + 0.3); s.to = t;
 });
 D.t1 = t; const NF = Math.round(t * FPS); for (let i = 0; i < NF; i++) { D.mo[i] = D.mo[i] || 0; D.tron[i] = D.tron[i] || 0; }
 const mem = (L, k) => L.map((x, i) => (x * 2 + (L[i - 1] || 0) * k + (L[i + 1] || 0) * k) / (2 + 2 * k)); D.mo = mem(D.mo, 0.6).map((x) => +x.toFixed(3)); D.tron = mem(mem(D.tron, 1), 1).map((x) => +x.toFixed(2));
@@ -75,7 +76,10 @@ const mem = (L, k) => L.map((x, i) => (x * 2 + (L[i - 1] || 0) * k + (L[i + 1] |
 /* ---------- Tiếng: lời + tiếng động nhỏ tự tạo ---------- */
 const mix = new Float32Array(Math.ceil((t + 0.1) * SR)); tieng.forEach(([a, w]) => { const o = Math.round(a * SR); for (let i = 0; i < w.length && o + i < mix.length; i++) mix[o + i] += w[i]; });
 const chuong = (a, f, d, to) => { const o = Math.round(a * SR); for (let i = 0; i < d * SR && o + i < mix.length; i++) { const u = i / SR; mix[o + i] += Math.sin(2 * Math.PI * f * u) * Math.exp(-u * 7 / d) * Math.min(1, i / 200) * to; } };
-keu.forEach(([a, k]) => { if (k === 'ok') { chuong(a, 784, 0.5, 0.09); chuong(a + 0.12, 1047, 0.6, 0.09); chuong(a + 0.24, 1319, 0.8, 0.08); } else if (k === 'no') { chuong(a, 392, 0.4, 0.08); chuong(a + 0.16, 330, 0.5, 0.08); } else chuong(a, 900, 0.09, 0.035); });
+keu.forEach(([a, k]) => { if (k === 'ok') { chuong(a, 784, 0.5, 0.09); chuong(a + 0.12, 1047, 0.6, 0.09); chuong(a + 0.24, 1319, 0.8, 0.08); } else if (k === 'no') { chuong(a, 392, 0.4, 0.08); chuong(a + 0.16, 330, 0.5, 0.08); } else if (k === 'vut') { const o = Math.round(a * SR), n = Math.round(0.42 * SR); let lp = 0; for (let i = 0; i < n && o + i < mix.length; i++) { const u = i / n; lp += ((Math.sin(i * 12.9898) * 43758.5453 % 1) - lp) * (0.05 + 0.25 * Math.sin(Math.PI * u)); if (o + i >= 0) mix[o + i] += lp * Math.sin(Math.PI * u) ** 2 * 0.1; } } else chuong(a, 900, 0.09, 0.035); });
+/* Nhạc nền tự viết, rất nhỏ: chỉ ở cảnh lớp, đầu mỗi đoạn vào dần, trước câu hỏi nhỏ dần rồi tắt. Bốn hợp âm Đô, La thứ, Pha, Son; nốt gảy ngắn. */
+const HOP = [[60, 64, 67, 72], [57, 60, 64, 69], [53, 57, 60, 65], [55, 59, 62, 67]], NHIP = 0.33, MAU = [0, 2, 1, 3, 2, 1, 3, 2];
+K.seg.forEach((s) => { for (let n = 0; s.from + n * NHIP < s.to - 0.4; n++) { const a = s.from + n * NHIP, c = D.canh.filter((x) => x.t <= a + 0.05).pop(); if (c && c.x !== 'lớp') continue; const to = Math.min(1, n / 6) * Math.min(1, (s.to - 0.4 - a) / 1.6), h = HOP[(n >> 3) % 4], f = (m) => 440 * 2 ** ((m - 69) / 12); if (n % 8 === 0) chuong(a, f(h[0] - 12), 1.6, 0.02 * to); if (n % 8 !== 5) chuong(a, f(h[MAU[n % 8]]), 0.55, 0.011 * to); } });
 const ra = Buffer.alloc(44 + mix.length * 2); ra.write('RIFF', 0); ra.writeUInt32LE(36 + mix.length * 2, 4); ra.write('WAVEfmt ', 8); ra.writeUInt32LE(16, 16); ra.writeUInt16LE(1, 20); ra.writeUInt16LE(1, 22); ra.writeUInt32LE(SR, 24); ra.writeUInt32LE(SR * 2, 28); ra.writeUInt16LE(2, 32); ra.writeUInt16LE(16, 34); ra.write('data', 36); ra.writeUInt32LE(mix.length * 2, 40); mix.forEach((x, i) => ra.writeInt16LE(Math.round(Math.max(-1, Math.min(1, x)) * 32000), 44 + i * 2)); fs.writeFileSync(path.join(tmp, 'tieng.wav'), ra);
 
 /* ---------- Hình ---------- */

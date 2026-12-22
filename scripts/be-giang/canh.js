@@ -23,7 +23,7 @@
   const ve1 = (s) => goi(s).forEach((e) => hinh(e));
   const MIENG = ['bigSmile', 'smile', 'tongue', 'smirk', 'oMouth', 'flat', 'frown', 'wobbly', 'bawl'], MO = ['eyesOpen', 'eyesUp'];
   const MAU = { cam: ['#FF8A3D', '#E8712A'], dao: ['#FFB199', '#EE8D74'], dau: ['#E5384A', '#C22739'] };
-  const CAMXUC = { '': ['eyesOpen', 'smile', 'cheeks'], chao: 'hi', vui: ['eyesArc', 'smile', 'cheeks'], nghi: 'think', mung: 'combo', buon: ['eyesOpen', 'mayLo', 'frown'], ngac: ['eyesOpen', 'browUp', 'oMouth'], tuTin: 'win' };
+  const CAMXUC = { '': ['eyesOpen', 'smile', 'cheeks'], chao: 'hi', vui: ['eyesArc', 'smile', 'cheeks'], nghi: 'think', nghiDau: ['eyesUp', 'browUp', 'cheeks', 'smile'], mung: 'combo', buon: ['eyesOpen', 'mayLo', 'frown'], ngac: ['eyesOpen', 'browUp', 'oMouth'], tuTin: 'win' };
 
   /* b = { be, x, y (chân), s (cỡ), mo (độ mở miệng 0..1), tron (môi tròn 0..1), mat: [dx, dy], xuc, tay: [x, y] chỗ đang chỉ | null, vay, t, noi } */
   function be(b) {
@@ -55,7 +55,7 @@
     g.restore();
   }
   function mat(b) {
-    const X = CAMXUC[b.xuc] || CAMXUC[''], L = typeof X === 'string' ? BE.face[b.be][X] : X, P = BE.part, so = { cam: 0.3, dao: 1.1, dau: 1.9 }[b.be];
+    const X = CAMXUC[b.be === 'dau' && b.xuc === 'nghi' ? 'nghiDau' : b.xuc] || CAMXUC[''], L = typeof X === 'string' ? BE.face[b.be][X] : X, P = BE.part, so = { cam: 0.3, dao: 1.1, dau: 1.9 }[b.be];
     const ky = 3.1 + so * 0.4, nh = Math.floor((b.t + so) / ky), u = (b.t + so) % ky, chop = u < 0.13 || (ngau(nh) > 0.7 && u > 0.26 && u < 0.38);
     L.forEach((x) => {
       if (MIENG.includes(x)) return;
@@ -73,7 +73,8 @@
   }
 
   /* ---------- Chữ có màu theo từ loại ---------- */
-  const MC = { n: ['#DCEBFF', '#1D4ED8'], v: ['#FFE3DC', '#B3261E'], a: ['#E3F6E5', '#1E7A34'], r: ['#FFF0CC', '#8A5300'], k: ['#EFE7FF', '#5B21B6'], '': ['', INK] };
+  /* n danh từ, v động từ, a tính từ, r trạng từ, k ý cần nhớ; s = chỗ sai (đỏ, gạch ngang), d = chỗ đúng (xanh lá). Đỏ và xanh lá chỉ dùng cho sai và đúng. */
+  const MC = { n: ['#DCEBFF', '#1D4ED8'], v: ['#D3F1F3', '#0B6570'], a: ['#FFE7CC', '#9A4400'], r: ['#FBE2F0', '#9C1F69'], k: ['#EFE7FF', '#5B21B6'], s: ['#FFE1DE', '#B3261E'], d: ['#DDF5E1', '#17692C'], '': ['', INK] };
   const tach = (s) => { const o = []; s.split(/(\{\w:[^}]*\})/).forEach((x) => { if (!x) return; const m = x.match(/^\{(\w):([^}]*)\}$/); o.push(m ? { k: m[1], x: m[2] } : { k: '', x }); }); return o; };
   const font = (z, w = 600) => (g.font = `${w} ${z}px ${F}`);
   const rong = (T, z) => { font(z); return T.reduce((s, x) => s + g.measureText(x.x).width + (x.k ? z * 0.56 : 0), 0); };
@@ -82,13 +83,19 @@
     const R = rong(T, z); g.save(); g.beginPath(); g.rect(x - 12, y - z, (R + 24) * em(hien), z * 1.9); g.clip(); let cx = x, n = 0;
     T.forEach((q) => { font(z); const w = g.measureText(q.x).width, p = q.k ? z * 0.28 : 0; if (q.k) { g.fillStyle = MC[q.k][0]; rr(cx, y - z * 0.98, w + 2 * p, z * 1.42, z * 0.3); g.fill(); }
       if (sang) { const a = Math.max(sang[0], n), b = Math.min(sang[1], n + q.x.length); if (b > a) { const x0 = g.measureText(q.x.slice(0, a - n)).width, x1 = g.measureText(q.x.slice(0, b - n)).width; g.fillStyle = 'rgba(255,196,0,.95)'; const doi = kep((sang[2] * (sang[1] - sang[0]) - (a - sang[0])) / Math.max(1, b - a)); rr(cx + p + x0, y + z * 0.2, (x1 - x0) * doi, z * 0.13, z * 0.06); g.fill(); } }
-      g.fillStyle = MC[q.k][1]; g.textBaseline = 'alphabetic'; g.fillText(q.x, cx + p, y); cx += w + 2 * p; n += q.x.length; });
+      g.fillStyle = MC[q.k][1]; g.textBaseline = 'alphabetic'; g.fillText(q.x, cx + p, y); if (q.k === 's') { g.strokeStyle = MC.s[1]; g.lineWidth = Math.max(3, z * 0.07); g.beginPath(); g.moveTo(cx + p * 0.5, y - z * 0.27); g.lineTo(cx + 1.5 * p + w, y - z * 0.27); g.stroke(); } cx += w + 2 * p; n += q.x.length; });
     g.restore(); return R;
+  }
+  /* Chia một dòng thành nhiều hàng khi dài quá R: [{ T, off }], off = vị trí chữ đầu hàng trong cả dòng */
+  function chia(T, z, R) {
+    const o = []; let h = { T: [], off: 0 }, n = 0; const gon = () => { const c = h.T[h.T.length - 1]; if (c) c.x = c.x.replace(/ +$/, ''); if (h.T.some((q) => q.x)) o.push(h); };
+    T.forEach((q) => (q.k && rong([q], z) <= R ? [q.x] : q.x.split(/(?<= )(?! )/)).forEach((w, i) => { const c = h.T[h.T.length - 1], thu = i && c ? [...h.T.slice(0, -1), { k: q.k, x: c.x + w.trimEnd() }] : [...h.T, { k: q.k, x: w.trimEnd() }]; if (h.T.length && w.trim() && /[\p{L}\d_=→+]/u.test(w) && rong(thu, z) > R) { gon(); h = { T: [{ k: q.k, x: w }], off: n }; } else if (i && c) c.x += w; else h.T.push({ k: q.k, x: w }); n += w.length; }));
+    gon(); return o;
   }
   const xuong = (s, z, R, w = 500) => { font(z, w); const o = []; let l = ''; s.split(' ').forEach((x) => { const n = l ? l + ' ' + x : x; if (g.measureText(n).width > R && l) { o.push(l); l = x; } else l = n; }); if (l) o.push(l); return o; };
 
   /* ---------- Phông nền ---------- */
-  const BX = 44, BY = 40, BW = 836, BH = 546; /* bảng */
+  const BX = 44, BY = 40, BW = 836, BH = 500; /* bảng */
   const NEN = {};
   const giu = (ten, f) => { if (!NEN[ten]) { const o = document.createElement('canvas'); o.width = W; o.height = H; const cu = g; o.g = o.getContext('2d'); window.__g = o.g; f(o.g); NEN[ten] = o; void cu; } g.drawImage(NEN[ten], 0, 0); };
   const hcn = (q, x, y, w, h, r, m) => { q.fillStyle = m; q.beginPath(); q.roundRect(x, y, w, h, r); q.fill(); };
@@ -108,7 +115,7 @@
     'văn phòng': (q) => { hcn(q, 0, 0, W, H, 0, '#E8F1FB'); hcn(q, 0, 560, W, 160, 0, '#C9D8EA'); hcn(q, 0, 554, W, 8, 0, '#fff'); [90, 860].forEach((x) => { hcn(q, x, 70, 320, 200, 16, '#fff'); hcn(q, x + 12, 82, 296, 176, 10, '#BFE3FF'); [[40, 90], [96, 130], [150, 70], [214, 110]].forEach(([a, h], i) => hcn(q, x + 12 + a, 258 - h, 46, h, 4, i % 2 ? '#9CC7EC' : '#8AB8E2')); hcn(q, x + 156, 82, 8, 176, 0, '#fff'); });
       hcn(q, 470, 470, 340, 22, 8, '#A9744A'); hcn(q, 492, 490, 16, 118, 4, '#8F5F3A'); hcn(q, 772, 490, 16, 118, 4, '#8F5F3A'); hcn(q, 560, 372, 130, 88, 10, '#3B4557'); hcn(q, 568, 380, 114, 72, 6, '#8FD0FF'); hcn(q, 612, 458, 26, 14, 2, '#3B4557'); hcn(q, 712, 446, 26, 26, 6, '#fff'); hcn(q, 500, 452, 48, 8, 2, '#fff'); hcn(q, 504, 444, 44, 8, 2, '#FFD8A8'); hcn(q, 496, 436, 48, 8, 2, '#fff'); },
     'quầy': (q) => { hcn(q, 0, 0, W, H, 0, '#FFF4E3'); hcn(q, 0, 560, W, 160, 0, '#E9CFA9'); hcn(q, 0, 554, W, 8, 0, '#fff'); [80, 250].forEach((y, r) => { hcn(q, 380, y + 96, 520, 14, 6, '#B97C48'); for (let i = 0; i < 8; i++) hcn(q, 396 + i * 62, y + 96 - (44 + ((i * 7 + r * 3) % 4) * 10), 44, 44 + ((i * 7 + r * 3) % 4) * 10, 6, ['#FF9F68', '#7CC6A4', '#8AB8E2', '#F2C14E'][(i + r) % 4]); }); hcn(q, 440, 452, 400, 26, 10, '#A9744A'); hcn(q, 460, 476, 360, 138, 6, '#C98F5E'); hcn(q, 590, 398, 100, 56, 8, '#3B4557'); hcn(q, 598, 406, 84, 34, 4, '#BFF0D0'); },
-    'nhà ga': (q) => { hcn(q, 0, 0, W, H, 0, '#EAF3EF'); hcn(q, 0, 560, W, 160, 0, '#B9C9C2'); hcn(q, 0, 560, W, 12, 0, '#F2C14E'); hcn(q, 360, 60, 560, 150, 16, '#24303F'); q.font = "600 30px Lexend"; [['08:15', 'Hue', '3'], ['08:40', 'Da Nang', '5'], ['09:05', 'Ha Noi', '1']].forEach((r, i) => { q.fillStyle = '#FFD43B'; q.fillText(r[0], 396, 106 + i * 42); q.fillStyle = '#fff'; q.fillText(r[1], 540, 106 + i * 42); q.fillText(r[2], 860, 106 + i * 42); }); hcn(q, 0, 300, W, 214, 0, '#5C7FA3'); for (let i = 0; i < 8; i++) hcn(q, 40 + i * 160, 336, 110, 84, 14, '#D7ECFF'); hcn(q, 0, 452, W, 12, 0, '#fff'); }
+    'nhà ga': (q) => { hcn(q, 0, 0, W, H, 0, '#EAF3EF'); hcn(q, 0, 560, W, 160, 0, '#B9C9C2'); hcn(q, 0, 560, W, 12, 0, '#F2C14E'); hcn(q, 360, 60, 560, 150, 16, '#24303F'); q.font = "600 30px Lexend"; [['08:15', 'Hue', '3'], ['08:40', 'Da Nang', '?'], ['09:05', 'Ha Noi', '1']].forEach((r, i) => { q.fillStyle = '#FFD43B'; q.fillText(r[0], 396, 106 + i * 42); q.fillStyle = '#fff'; q.fillText(r[1], 540, 106 + i * 42); q.fillText(r[2], 860, 106 + i * 42); }); hcn(q, 0, 300, W, 214, 0, '#5C7FA3'); for (let i = 0; i < 8; i++) hcn(q, 40 + i * 160, 336, 110, 84, 14, '#D7ECFF'); hcn(q, 0, 452, W, 12, 0, '#fff'); }
   };
 
   /* Tranh trong A.art, vẽ sẵn một lần */
@@ -138,36 +145,55 @@
     return true;
   };
 
+  /* Xếp bảng một lần: chữ to nhất còn vừa (68 xuống 44, điện thoại vẫn đọc được), dòng dài thì xuống hàng, chừa chỗ cho hình */
+  function xep(B) {
+    const hv = B.hinh.reduce((n, x) => Math.max(n, x.x.split(/\s+/).length), 0), z0 = 46, day1 = BY + BH - 22;
+    const thu = (goc, dun, tu, den, boHinh) => {
+      const X = { z0, goc, tr: 0 }; X.tieu = xuong(B.title, z0, BW - 84 - (goc ? hv * 82 + 10 : 0), 700); X.y0 = BY + 68 + (X.tieu.length - 1) * 54 + 24; const y = X.y0 + 18;
+      if (B.tranh && !dun) { X.tw = 400; X.th = 283; X.tr = 428; X.tx = BX + 36; X.ty = y + 18; }
+      if (B.tranh && !B.lines.length) { X.th = Math.min(350, day1 - y); X.tw = X.th * 452 / 320; X.tx = BX + (BW - X.tw) / 2; X.ty = y; X.z = tu; X.d = []; return X; } /* chỉ có tranh: vẽ to giữa bảng */
+      for (let z = tu; z >= den; z -= 2) {
+        const H = B.lines.map((l) => chia(l.T, z, BW - 86 - X.tr - (l.dau ? 66 : 0))), cao = H.reduce((n, h) => n + h.length * z * 1.45, 0) + Math.max(0, H.length - 1) * z * 0.36, chua = hv && !goc && !boHinh ? 146 : 0; let con = day1 - y - cao - chua, dau = y;
+        if (B.tranh && dun) { if (con < 190) continue; X.th = Math.min(300, con - 14); X.tw = X.th * 452 / 320; X.tx = BX + (BW - X.tw) / 2; X.ty = y; dau = X.ty + X.th + 4; con = 0; }
+        if (con < 0) continue; if (B.tranh && dun) X.h1 = 1; let c = dau + (hv && !goc ? 0 : Math.min(30, con * 0.3)); X.z = z; X.d = H.map((h) => { const Y = h.map((_, j) => c + z * (1.12 + j * 1.45)); c += h.length * z * 1.45 + z * 0.36; return { h, y: Y }; });
+        if (hv && !goc) { const tren = c - (H.length ? 0 : z * 0.2), tr = day1 - tren; X.zh = Math.min(170, tr * 0.74, (BW - 90) / (hv * 1.45)); X.yh = tren + tr / 2; } return X;
+      } return null;
+    };
+    const X = (B.tranh && (thu(false, false, 64, 52) || thu(false, true, 52, 48) || thu(false, false, 50, 46))) || (!B.tranh && ((hv && thu(false, false, 68, 48)) || thu(!!hv, false, 68, 48) || thu(false, false, 60, 46, 1))); if (!X) throw new Error('Bảng "' + B.title + '" nhiều chữ quá, tách bớt sang bảng khác'); return X;
+  }
+
   /* Cảnh lớp: bảng và giảng viên */
   function day(t, S, C, N, Nc) {
-    lop(); const B = cuoi(D.board, t), t0 = S.t, u = t - t0, chi = { x: 0, y: 0, m: 0 };
+    lop(); let B = cuoi(D.board, t); if (B && B.t < S.t - 0.001) { const cha = S.kind ? D.seg[D.seg.map((x) => !x.kind && x.t < S.t).lastIndexOf(true)] : null, sau = cha && D.seg[D.seg.indexOf(cha) + 1]; B = cha ? cuoi(D.board, sau.t - 0.04) : null; } const t0 = S.t, u = t - t0, chi = { x: 0, y: 0, m: 0 };
     if (B) {
-      const vao = kep((t - B.t) / 0.45); let y = BY + 74; g.save(); rr(BX, BY, BW, BH, 16); g.clip();
-      const z0 = 38, tieu = xuong(B.title, z0, BW - 84, 700); g.globalAlpha = em(vao); g.fillStyle = INK; tieu.forEach((l, i) => { font(z0, 700); g.fillText(l, BX + 42 - (1 - em(vao)) * 26, y + i * 48); }); g.globalAlpha = 1; y += (tieu.length - 1) * 48;
-      g.strokeStyle = { cam: '#FF8A3D', dao: '#F08A9B', dau: '#E5384A' }[D.gv]; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(BX + 44, y + 22); g.lineTo(BX + 44 + 120 * em((t - B.t - 0.2) / 0.5), y + 22); if (t > B.t + 0.2) g.stroke();
-      const tong = B.lines.length, dun = B.dun != null ? B.dun : (B.dun = !!B.tranh && B.lines.some((l) => rong(l.T, 42) > BW - 92 - 484 - (l.dau ? 62 : 0))) /* chữ dài thì xếp dưới tranh, không thu nhỏ chữ */, th = dun ? Math.min(300, BY + BH - y - 70 - tong * 64) : 320, tw = th * 452 / 320, tr = B.tranh && !dun ? 484 : 0, y1 = dun ? y + th + 14 : y, cach = dun ? 64 : Math.min(118, (BH - (y - BY) - 70) / Math.max(1, tong)), en = N && N.chunks.find((x) => x.lang === 'en' && t >= x.t && t < x.t1), kh = en && khop(B, en.text);
-      if (!B.z) { B.z = dun ? 42 : 48; B.lines.forEach((l) => { while (B.z > 24 && rong(l.T, B.z) > BW - 92 - tr - (l.dau ? 62 : 0)) B.z -= 1; }); }
-      if (B.tranh && t > B.tt) { const q = nay((t - B.tt) / 0.5), tx = BX + 38, ty = y + (dun ? 42 : 62); g.save(); g.translate(tx + tw / 2, ty + th / 2); g.scale(q, q); rr(-tw / 2, -th / 2, tw, th, 18); g.clip(); g.drawImage(TR[B.tranh], -tw / 2, -th / 2, tw, th); g.restore(); }
-      B.lines.forEach((l, i) => { if (t < l.t) return; const p = kep((t - l.t) / 0.55), z = B.z, T = l.T, dau = l.dau ? 62 : 0; const ly = y1 + (dun ? 88 : 100) + i * cach, lx = BX + 46 + dau + tr;
-        if (l.dau) { const q = nay((t - l.t - 0.35) / 0.45); if (t > l.t + 0.35) { g.save(); g.translate(BX + 68 + tr, ly - z * 0.33); g.scale(q, q); g.fillStyle = l.dau === 'v' ? '#22A447' : '#E03131'; g.beginPath(); g.arc(0, 0, 21, 0, TAU); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 5.5; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); if (l.dau === 'v') { g.moveTo(-9, 1); g.lineTo(-2, 8); g.lineTo(10, -7); } else { g.moveTo(-7, -7); g.lineTo(7, 7); g.moveTo(7, -7); g.lineTo(-7, 7); } g.stroke(); g.restore(); } }
-        const sg = kh && kh.i === i ? [kh.a, kh.b, kep((t - en.t) / Math.max(0.25, en.t1 - en.t - 0.1))] : null, R = dong(T, lx, ly, z, p, sg);
-        let cx = lx + R * 0.5; if (sg) { font(z); const s = T.map((q) => q.x).join(''); cx = lx + R * ((sg[0] + (sg[1] - sg[0]) * sg[2]) / s.length); }
-        if (sg || (t - l.t < 2.4 && N)) { chi.x = cx; chi.y = ly + z * 0.5; chi.m = sg ? kep((t - en.t + 0.15) / 0.25) * kep((en.t1 + 0.35 - t) / 0.2) : kep((t - l.t) / 0.3) * kep((2.4 - (t - l.t)) / 0.35); } });
-      /* hình minh họa ở phần bảng còn trống */
-      const hv = cuoi(B.hinh, t); if (hv) { const y0 = y + 100 + (tong - 1) * cach + 34, cao = BY + BH - 14 - y0; if (cao > 96) { const z = Math.min(128, cao * 0.74), L = hv.x.split(/\s+/); L.forEach((x, i) => { const q = nay((t - hv.t - i * 0.16) / 0.55); if (t < hv.t + i * 0.16) return; g.save(); g.translate(BX + 120 + i * (z * 1.5), y0 + cao / 2 + Math.sin(t * 2 + i) * 4); g.rotate(Math.sin(t * 1.6 + i * 2) * 0.05); g.scale(q, q); font(z, 400); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = INK; g.fillText(x, 0, 0); g.restore(); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; }); } }
+      const vao = kep((t - B.t) / 0.3), X = B.X || (B.X = xep(B)), en = N && N.chunks.find((x) => x.lang === 'en' && t >= x.t && t < x.t1), kh = en && khop(B, en.text); g.save(); rr(BX, BY, BW, BH, 16); g.clip();
+      g.globalAlpha = em(vao); g.fillStyle = INK; X.tieu.forEach((l, i) => { font(X.z0, 700); g.fillText(l, BX + 42 - (1 - em(vao)) * 26, BY + 68 + i * 54); }); g.globalAlpha = 1;
+      g.strokeStyle = { cam: '#FF8A3D', dao: '#F08A9B', dau: '#E5384A' }[D.gv]; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(BX + 44, X.y0); g.lineTo(BX + 44 + 120 * em((t - B.t - 0.1) / 0.4), X.y0); if (t > B.t + 0.1) g.stroke();
+      if (B.tranh && t > B.tt) { const q = nay((t - B.tt) / 0.5); g.save(); g.translate(X.tx + X.tw / 2, X.ty + X.th / 2); g.scale(q, q); rr(-X.tw / 2, -X.th / 2, X.tw, X.th, 18); g.clip(); g.drawImage(TR[B.tranh], -X.tw / 2, -X.th / 2, X.tw, X.th); g.restore(); }
+      const z = X.z;
+      B.lines.forEach((l, i) => { if (t < l.t) return; const d0 = X.d[i], dau = l.dau ? 66 : 0, lx = BX + 46 + dau + X.tr;
+        if (l.dau) { const q = nay((t - l.t - 0.35) / 0.45); if (t > l.t + 0.35) { g.save(); g.translate(BX + 70 + X.tr, d0.y[0] - z * 0.33); g.scale(q, q); g.fillStyle = l.dau === 'v' ? '#22A447' : '#E03131'; g.beginPath(); g.arc(0, 0, 24, 0, TAU); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 6; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); if (l.dau === 'v') { g.moveTo(-10, 1); g.lineTo(-2, 9); g.lineTo(11, -8); } else { g.moveTo(-8, -8); g.lineTo(8, 8); g.moveTo(8, -8); g.lineTo(-8, 8); } g.stroke(); g.restore(); } }
+        const p = kh && kh.i === i ? kep((t - en.t) / Math.max(0.25, en.t1 - en.t - 0.1)) : null; let cx = lx, cy = d0.y[0];
+        d0.h.forEach((h, j) => { const dai = h.T.reduce((n, q) => n + q.x.length, 0), sg = p === null ? null : [kh.a - h.off, kh.b - h.off, p], ly = d0.y[j], R = dong(h.T, lx, ly, z, kep((t - l.t - j * 0.3) / 0.5), sg); if (p === null) { if (!j) cx = lx + R * 0.5; } else { const c = kh.a + (kh.b - kh.a) * p - h.off; if (c >= 0 || !j) { cx = lx + R * kep(c / Math.max(1, dai)); cy = ly; } } });
+        if (p !== null || (t - l.t < 2.4 && N)) { chi.x = cx; chi.y = cy + z * 0.5; chi.m = p !== null ? kep((t - en.t + 0.15) / 0.25) * kep((en.t1 + 0.35 - t) / 0.2) : kep((t - l.t) / 0.3) * kep((2.4 - (t - l.t)) / 0.35); } });
+      /* hình minh họa: phần bảng còn trống, bảng đầy thì lên góc phải tiêu đề */
+      const hv = cuoi(B.hinh, t); if (hv) { const L = hv.x.split(/\s+/), z1 = X.goc ? 66 : X.zh; if (z1 > 70 || X.goc) L.forEach((x, i) => { const q = nay((t - hv.t - i * 0.16) / 0.55); if (t < hv.t + i * 0.16) return; g.save(); if (X.goc) g.translate(BX + BW - 60 - (L.length - 1 - i) * 82, BY + 54 + Math.sin(t * 2 + i) * 3); else g.translate(BX + BW / 2 + (i - (L.length - 1) / 2) * (z1 * 1.45), X.yh + Math.sin(t * 2 + i) * 5); g.rotate(Math.sin(t * 1.6 + i * 2) * 0.05); g.scale(q, q); font(z1, 400); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = INK; g.fillText(x, 0, 0); g.restore(); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; }); }
       g.restore();
     }
-    /* nhãn câu trả lời của học viên */
-    if (S.tag) { const q = nay(u / 0.5), z = 25; font(z, 700); const w = g.measureText(S.tag).width + 74, x = 1066 - w / 2, y = 244; g.save(); g.translate(x + w / 2, y + 26); g.scale(q, q); g.translate(-w / 2, -26); g.shadowColor = 'rgba(80,50,20,.18)'; g.shadowBlur = 14; g.shadowOffsetY = 4; rr(0, 0, w, 52, 26); g.fillStyle = '#fff'; g.fill(); g.shadowColor = 'transparent'; g.fillStyle = S.kind === 'ok' ? '#22A447' : '#E03131'; g.beginPath(); g.arc(28, 26, 14, 0, TAU); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); if (S.kind === 'ok') { g.moveTo(22, 27); g.lineTo(26, 31); g.lineTo(34, 21); } else { g.moveTo(23, 21); g.lineTo(33, 31); g.moveTo(33, 21); g.lineTo(23, 31); } g.stroke(); g.fillStyle = INK; g.fillText(S.tag, 52, 35); g.restore(); }
     const noi = !!N, xuc = Nc ? Nc.xuc : 'chao', mo = noi ? ENV(N.who, t) : 0, nhay = S.kind === 'ok' && u < 1.1 ? Math.abs(Math.sin(u / 1.1 * TAU)) : 0;
     be({ be: D.gv, x: 1068, y: 628, s: 292, t, noi, mo, tron: TRON(t), xuc: noi || t - Nc.t1 < 1.2 ? xuc : xuc === 'buon' ? '' : xuc, mat: chi.m > 0.3 ? [-1, kep((chi.y - 380) / 260, -1, 1)] : [Math.sin(t * 0.7) * 0.25, 0], tay: chi.m > 0 ? [chi.x + 6, chi.y, chi.m] : null, vay: noi && xuc === 'chao' && t - Nc.t < 2.2, hoan: S.kind === 'ok' && u < 1.6, nghiCam: xuc === 'nghi' && chi.m <= 0, nghieng: S.kind === 'no' && u < 1.3 ? Math.sin(u / 1.3 * Math.PI) * 0.1 : xuc === 'nghi' ? 0.05 : 0, nhay });
     if (S.kind === 'ok') phaohoa(t, t0, ['#FF8A3D', '#FFD43B', '#22A447', '#4DABF7', '#E64980']);
+    /* nhãn câu trả lời của học viên */
+    if (S.tag) { const q = nay(u / 0.5), z = 43, L = xuong(S.tag, z, 290, 700); font(z, 700); const w = Math.max(...L.map((l) => g.measureText(l).width)) + 92, h = L.length * 52 + 22, x = Math.min(1074, W - 16 - w / 2), y = 300 - h; g.save(); g.translate(x, y + h / 2); g.scale(q, q); g.translate(-w / 2, -h / 2); g.shadowColor = 'rgba(80,50,20,.18)'; g.shadowBlur = 14; g.shadowOffsetY = 4; rr(0, 0, w, h, 32); g.fillStyle = '#fff'; g.fill(); g.shadowColor = 'transparent'; g.translate(40, h / 2); g.fillStyle = S.kind === 'ok' ? '#22A447' : '#E03131'; g.beginPath(); g.arc(0, 0, 20, 0, TAU); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); if (S.kind === 'ok') { g.moveTo(-8, 1); g.lineTo(-2, 7); g.lineTo(9, -7); } else { g.moveTo(-7, -7); g.lineTo(7, 7); g.moveTo(7, -7); g.lineTo(-7, 7); } g.stroke(); g.fillStyle = INK; font(z, 700); L.forEach((l, i) => g.fillText(l, 34, (i - (L.length - 1) / 2) * 52 + 15)); g.restore(); }
     phude(t, N);
   }
   /* Lời đang nói, tiếng Anh in đậm */
   function phude(t, N) {
-    if (!N) return; const P = N.pd.find((x) => t >= x.t && t < x.t1) || N.pd[N.pd.length - 1], z = 27, cat = P.x.split(/(\[\[.*?\]\])/).filter(Boolean).map((x) => (x[0] === '[' && x[1] === '[' ? { en: 1, x: x.slice(2, -2) } : { x })); let w = 0; cat.forEach((q) => { font(z, q.en ? 700 : 500); q.w = g.measureText(q.x).width; w += q.w; });
-    const k = Math.min(1, 1150 / w); g.save(); g.translate(W / 2, 672); g.scale(k, k); rr(-w / 2 - 26, -26, w + 52, 52, 26); g.fillStyle = 'rgba(31,36,48,.86)'; g.fill(); let x = -w / 2; g.textBaseline = 'alphabetic'; cat.forEach((q) => { font(z, q.en ? 700 : 500); g.fillStyle = q.en ? '#FFD98A' : '#fff'; g.fillText(q.x, x, 10); x += q.w; }); g.restore();
+    if (!N) return; const P = N.pd.find((x) => t >= x.t && t < x.t1) || N.pd[N.pd.length - 1];
+    if (!P.h) { let en = 0; const tu = []; P.x.split(/(\[\[|\]\])/).forEach((x) => { if (x === '[[') en = 1; else if (x === ']]') en = 0; else x.split(/(?<= )/).forEach((w) => w && tu.push({ en, x: w })); });
+      const xep2 = (z, R) => { const H = [[]]; let w = 0; tu.forEach((q) => { font(z, q.en ? 700 : 500); const a = g.measureText(q.x).width, b = g.measureText(q.x.trimEnd()).width; if (w + b > R && w) { H.push([]); w = 0; } H[H.length - 1].push({ en: q.en, x: q.x, w: a, l: w }); w += a; }); return H; }; let z = 50; while (z > 38 && xep2(z, 850).length > 2) z--; P.z = z; P.h = xep2(z, 850); if (P.h.length === 2) for (let R = 840; R > 300; R -= 20) { const H = xep2(z, R); if (H.length > 2) break; P.h = H; } } /* hai hàng dài gần bằng nhau, không để một chữ rơi xuống */
+    const z = P.z, W1 = Math.max(...P.h.map((r) => r[r.length - 1].l + r[r.length - 1].w)), hg = z * 1.2, h = P.h.length * hg + 16, x0 = BX + BW / 2, y0 = Math.min(646 - h / 2, 712 - h); g.save(); rr(x0 - W1 / 2 - 24, y0, W1 + 48, h, 26); g.fillStyle = 'rgba(31,36,48,.88)'; g.fill(); g.textBaseline = 'alphabetic';
+    P.h.forEach((r, i) => { const c = r[r.length - 1], w = c.l + c.w; r.forEach((q) => { font(z, q.en ? 700 : 500); g.fillStyle = q.en ? '#FFD98A' : '#fff'; g.fillText(q.x, x0 - w / 2 + q.l, y0 + 8 + (i + 0.5) * hg + z * 0.35); }); }); g.restore();
   }
 
   /* Cảnh tình huống: hai bé nói chuyện */
@@ -178,9 +204,13 @@
       const X = noi ? N.xuc : (D.say.filter((s) => s.who === w && s.t <= t && s.t >= C.t).pop() || {}).xuc || ''; g.save(); if (kia >= 0) g.globalAlpha = 1;
       be({ be: w, x: x + dx, y: 636, s: 262, t, noi, mo: noi ? ENV(w, t) : 0, tron: TRON(t), xuc: X, mat: [kia >= 0 ? Math.sign(chỗ[kia] - x) : i === 0 ? 0.6 : -0.6, 0], nghieng: !noi && dang && t - dang.t < 0.6 ? 0.03 : 0, hoan: noi && X === 'mung' && t - N.t < 1.4 }); g.restore(); });
     g.restore();
-    if (N) { const i = L.indexOf(N.who), x = chỗ[i], q = nay((t - N.t) / 0.35), z = 34, en = N.chunks.map((c1) => c1.text).join(' '), D1 = xuong(en, z, 500, 700), D2 = N.dich ? xuong(N.dich, 25, 500, 500) : []; font(z, 700); let w = Math.max(...D1.map((l) => { font(z, 700); return g.measureText(l).width; }), ...D2.map((l) => { font(25, 500); return g.measureText(l).width; })) + 60; const h = D1.length * 44 + D2.length * 34 + 40, bx = kep(x - w / 2, 30, W - w - 30), by = Math.max(24, 330 - h);
-      g.save(); g.translate(x, by + h + 20); g.scale(q, q); g.translate(-x, -by - h - 20); g.shadowColor = 'rgba(40,50,70,.2)'; g.shadowBlur = 18; g.shadowOffsetY = 6; rr(bx, by, w, h, 26); g.fillStyle = '#fff'; g.fill(); g.beginPath(); g.moveTo(x - 18, by + h - 2); g.lineTo(x + 18, by + h - 2); g.lineTo(x, by + h + 24); g.fill(); g.shadowColor = 'transparent';
-      const p = (t - N.t) / Math.max(0.3, N.t1 - N.t) * en.length; let n = 0; D1.forEach((l, j) => { font(z, 700); g.fillStyle = '#9AA3B2'; g.fillText(l, bx + 30, by + 52 + j * 44); const k = kep(p + 1.5 - n, 0, l.length); if (k > 0) { g.save(); g.beginPath(); g.rect(bx + 20, by + 10 + j * 44, 10 + g.measureText(l.slice(0, Math.ceil(k))).width, 60); g.clip(); g.fillStyle = INK; g.fillText(l, bx + 30, by + 52 + j * 44); g.restore(); } n += l.length + 1; }); D2.forEach((l, j) => { font(25, 500); g.fillStyle = '#5B6473'; g.fillText(l, bx + 30, by + 46 + D1.length * 44 + j * 34); }); g.restore(); }
+    if (N) { const i = L.indexOf(N.who), x = chỗ[i], q = nay((t - N.t) / 0.35), z = 48, kin = N.dich === '?', en = N.chunks.map((c1) => c1.text).join(' '), abc = kin && /^A\. /.test(en), D1 = kin ? [] : xuong(en, z, 640, 700), D2 = N.dich && !kin ? xuong(N.dich, 43, 640, 500) : []; let w = Math.max(...D1.map((l) => { font(z, 700); return g.measureText(l).width; }), ...D2.map((l) => { font(43, 500); return g.measureText(l).width; }), abc ? 300 : 210) + 64; const h = kin ? 118 : D1.length * 58 + D2.length * 52 + 36, bx = kep(x - w / 2, 60, W - w - 60), by = Math.max(26, 326 - h);
+      g.save(); g.translate(x, by + h + 20); g.scale(q, q); g.translate(-x, -by - h - 20); g.shadowColor = 'rgba(40,50,70,.2)'; g.shadowBlur = 18; g.shadowOffsetY = 6; rr(bx, by, w, h, 28); g.fillStyle = '#fff'; g.fill(); g.beginPath(); g.moveTo(x - 18, by + h - 2); g.lineTo(x + 18, by + h - 2); g.lineTo(x, by + h + 24); g.fill(); g.shadowColor = 'transparent';
+      const p = (t - N.t) / Math.max(0.3, N.t1 - N.t) * en.length; let n = 0;
+      /* Bài nghe: không in lời ra. Ba lựa chọn thì sáng dần A, B, C; một câu thì hiện sóng âm */
+      if (abc) ['A', 'B', 'C'].forEach((k, j) => { const a = en.indexOf(k + '. '), b = j < 2 ? en.indexOf('ABC'[j + 1] + '. ') : en.length, dang = p >= a && p < b, cx = bx + w / 2 + (j - 1) * 112, r = dang ? 44 + Math.sin(t * 9) * 2 : 38; g.fillStyle = dang ? '#5B21B6' : p >= b ? '#D9CCF7' : '#EEF0F4'; g.beginPath(); g.arc(cx, by + h / 2, r, 0, TAU); g.fill(); font(42, 700); g.textAlign = 'center'; g.fillStyle = dang ? '#fff' : p >= b ? '#5B21B6' : '#6B7280'; g.fillText(k, cx, by + h / 2 + 15); g.textAlign = 'left'; });
+      else if (kin) for (let j = 0; j < 9; j++) { const m = ENV(N.who, t - Math.abs(j - 4) * 0.04), a = 12 + m * (62 - Math.abs(j - 4) * 7) * (0.6 + 0.4 * Math.sin(t * 13 + j * 1.9)); g.fillStyle = '#5B21B6'; rr(bx + w / 2 + (j - 4) * 24 - 6, by + h / 2 - a / 2, 12, a, 6); g.fill(); }
+      D1.forEach((l, j) => { const yy = by + 62 + j * 58; font(z, 700); g.fillStyle = '#8A93A3'; g.fillText(l, bx + 32, yy); const k = kep(p + 1.5 - n, 0, l.length); if (k > 0) { g.save(); g.beginPath(); g.rect(bx + 20, yy - 48, 12 + g.measureText(l.slice(0, Math.ceil(k))).width, 64); g.clip(); g.fillStyle = INK; g.fillText(l, bx + 32, yy); g.restore(); } n += l.length + 1; }); D2.forEach((l, j) => { font(43, 500); g.fillStyle = '#4B5463'; g.fillText(l, bx + 32, by + 58 + D1.length * 58 + j * 52); }); g.restore(); }
   }
   window.anh = (t, q) => { window.ve(t); return c.toDataURL('image/jpeg', q || 0.93); };
 })();

@@ -495,6 +495,8 @@
       if (!cur || (closing && x[3] === 'learn')) { cur = { items: [], test: null }; stages.push(cur); closing = false; }
       cur.items.push(x); if (x[3] === 'test') { closing = true; if (!cur.test) cur.test = x[1]; }
     });
+    /* Khóa mới mở vài buổi: buổi đã có bài bấm vào được, buổi còn soạn có ổ khóa */
+    const mo1 = new Set(A.sessionsOf(c.id).map((x) => String(x.no))), dang = mo1.size > 0 && mo1.size < S.length;
     const shown = new Set(list.map((x) => x[0]));
     const weeks = (stages.length > 1 ? stages : [{ items: S }]).map((g, i) => ({ g, i, W: g.items.filter((x) => shown.has(x[0])) })).filter((o) => o.W.length);
     return `<section class="cd-facts">
@@ -507,8 +509,8 @@
         <section class="card pad"><h3 class="cd-h">Sau khóa học, bạn có thể</h3><ul class="cd-ul ok">${I.can.map((f) => `<li>${icon.check(16)}<span>${esc(f)}</span></li>`).join('')}</ul></section>
       </div>
       <section class="card pad"><h3 class="cd-h">Kiểm tra và đánh giá</h3><div class="cd-checks">${I.checks.map((x) => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div><p class="cd-next">${icon.bulb(16)} ${esc(I.next)}</p></section>
-      ${S.length ? `<section class="card pad"><div class="row"><h3 class="cd-h" style="margin:0">Lộ trình ${S.length} buổi</h3><span class="muted" style="font-size:13px">Bạn nên học lần lượt từng buổi</span></div>
-        <div class="cd-weeks">${weeks.map(({ g, i, W }) => `<div class="cd-week${stages.length > 1 ? '' : ' flat'}">${stages.length > 1 ? `<div class="cd-wk"><b>Chặng ${i + 1} · Buổi ${g.items[0][0]}–${g.items[g.items.length - 1][0]}</b>${g.test ? `<small>Mốc cuối chặng: ${esc(g.test)}</small>` : ''}</div>` : ''}<div>${W.map((x) => `<div class="cd-ses${x[3] !== 'learn' ? ' ' + x[3] : ''}"><span class="n">${x[0]}</span><div><b>${esc(x[1])}</b>${KIND_TAG[x[3]][1] ? ` <span class="tag ${KIND_TAG[x[3]][0]}">${KIND_TAG[x[3]][1]}</span>` : ''}<small>${esc(x[2])}</small></div></div>`).join('')}</div></div>`).join('')}</div>
+      ${S.length ? `<section class="card pad"><div class="row"><h3 class="cd-h" style="margin:0">Lộ trình ${S.length} buổi</h3><span class="muted" style="font-size:13px">${dang ? esc(A.uiTx('sesOpenNote', { n: mo1.size })) : 'Bạn nên học lần lượt từng buổi'}</span></div>
+        <div class="cd-weeks">${weeks.map(({ g, i, W }) => `<div class="cd-week${stages.length > 1 ? '' : ' flat'}">${stages.length > 1 ? `<div class="cd-wk"><b>Chặng ${i + 1} · Buổi ${g.items[0][0]}–${g.items[g.items.length - 1][0]}</b>${g.test ? `<small>Mốc cuối chặng: ${esc(g.test)}</small>` : ''}</div>` : ''}<div>${W.map((x) => { const mo = dang && mo1.has(String(x[0])), tg = mo ? 'a' : 'div'; return `<${tg} class="cd-ses${x[3] !== 'learn' ? ' ' + x[3] : ''}${dang && !mo ? ' cho' : ''}"${mo ? ` href="#/khoa-hoc/${c.id}/buoi-${x[0]}"` : ''}><span class="n">${x[0]}</span><div><b>${esc(x[1])}</b>${KIND_TAG[x[3]][1] ? ` <span class="tag ${KIND_TAG[x[3]][0]}">${KIND_TAG[x[3]][1]}</span>` : ''}<small>${esc(x[2])}</small></div>${mo ? `<span class="tag t-grn cd-mo">${esc(A.uiTx('sesOpen'))}</span>` : dang ? `<span class="cd-mo muted" title="${esc(A.uiTx('hzSoon'))}" aria-label="${esc(A.uiTx('hzSoon'))}">${icon.lock(14)}</span>` : ''}</${tg}>`; }).join('')}</div></div>`).join('')}</div>
         ${S.length > list.length || showAll ? `<button class="btn b-o btn-sm" data-allses style="align-self:center">${showAll ? 'Thu gọn' : `Xem đủ ${S.length} buổi`}</button>` : ''}</section>` : ''}`;
   };
 

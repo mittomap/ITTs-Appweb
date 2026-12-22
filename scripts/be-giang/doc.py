@@ -56,6 +56,21 @@ def cat(w, sr):
     return w
 
 
+def nen(f, ra, lang=0.32):
+    """Khoảng lặng giữa câu dài quá thì rút còn lang giây (giọng máy đôi khi nín 2, 3 giây)."""
+    w, sr = sf.read(f, dtype='float32'); n = sr // 100
+    e = np.array([np.abs(w[i:i + n]).max() for i in range(0, len(w), n)]) > 0.015
+    k = np.where(e)[0]
+    if not len(k):
+        return shutil.copy(f, ra)
+    giu, im = [], 0
+    for i in range(max(0, k[0] - 3), min(len(e), k[-1] + 8)):
+        im = 0 if e[i] else im + 1
+        if im * 0.01 <= lang:
+            giu.append(w[i * n:(i + 1) * n])
+    sf.write(ra, np.concatenate(giu), sr, subtype='PCM_16')
+
+
 def doc(x):
     khoa = hashlib.sha1(json.dumps([x['text'], x['lang'], x['sid'], x.get('cao', 0), x.get('nhanh', 1), 3]).encode()).hexdigest()
     f = os.path.join(KHO, khoa + '.wav'); m = f[:-4] + '.json'
@@ -74,7 +89,7 @@ def doc(x):
         sf.write(f + '.a.wav', np.clip(w, -0.98, 0.98), sr)
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f + '.a.wav', '-af', 'rubberband=pitch=%.4f:formant=preserved,alimiter=limit=0.9' % 2 ** (x.get('cao', 0) / 12), '-ar', '44100', '-ac', '1', f], check=True)
         os.remove(f + '.a.wav'); json.dump({'khop': round(d, 3), 'nghe': nghet}, open(m, 'w'), ensure_ascii=False)
-    shutil.copy(f, x['out'])
+    nen(f, x['out'])
     return dict(json.load(open(m)), text=x['text'], lang=x['lang'])
 
 

@@ -17,42 +17,43 @@ dâu nghĩ: Bạn đoán xem đáp án nào đúng?
 
 == p1a | Printer không hỏng | no | Bạn chọn câu A
 bảng: Printer không hỏng
-+x A printer is {a:broken}.
++x A printer is {s:broken}.
 dâu buồn: Chưa đúng rồi. Bạn nghe thấy [[printer]] nên chọn liền đúng không? Cam đâu có nói máy hỏng.
-+v Some {n:supplies} have {v:run out}.
++v Some supplies have {d:run out}.
 dâu vui: Hết giấy in, nói cách khác là: [[Some supplies have run out.]]
 
 == p1b | Paper thành supplies | ok | Bạn chọn câu B
 bảng: Paper thành supplies
-+ {n:printer paper} → {n:supplies}
++ {k:printer paper} → {k:supplies}
 dâu mừng: Được đấy! [[Printer paper]] được gọi chung là [[supplies,]] tức là đồ dùng văn phòng.
-+ {k:out of} → {v:run out}
++ {k:out of} → {k:run out}
 dâu vui: Còn [[out of]] đổi thành [[run out.]]
 
 == p1c | Chưa ai giao giấy cả | no | Bạn chọn câu C
 bảng: Chưa ai giao giấy cả
-+x Some paper was {v:delivered}.
++x Some paper was {s:delivered}.
 dâu buồn: Ngược rồi. [[Delivered]] là đã giao tới, mà Đào mới định đặt thôi.
-+v Some {n:supplies} have {v:run out}.
++v Some supplies have {d:run out}.
 dâu vui: Hết giấy in, nói cách khác là: [[Some supplies have run out.]]
 
 == p2 | Ba cách đổi hay gặp
 bảng: Ba cách đổi hay gặp
-+ 1. {n:laptops} → {n:equipment}
+hình: 🔄
++ 1. {k:laptops} → {k:equipment}
 dâu: Cách một, gọi bằng tên chung. [[Laptops]] thành [[equipment.]]
-+ 2. {v:postpone} → {v:put off}
++ 2. {k:postpone} → {k:put off}
 dâu: Cách hai, dùng từ cùng nghĩa. [[Postpone]] thành [[put off,]] đều là hoãn lại.
-+ 3. {a:free} → {k:at no cost}
++ 3. {k:free} → {k:at no cost}
 dâu: Cách ba, đổi hẳn cách nói. [[Free]] thành [[at no cost.]]
 dâu nghĩ: Bạn ghép từng cụm với cách nói khác của nó. Có một mục thừa đó nha.
 
 == p2a | Ghép lại từng cụm | no | Có cụm ghép chưa đúng
 bảng: Ghép lại từng cụm
-+ 10% off → a {n:discount}
++ 10% off → a {k:discount}
 dâu buồn: Có cụm chưa đúng rồi. [[Ten percent off]] là một khoản giảm giá: [[a discount.]]
-+ chairs and desks → {n:furniture}
++ chairs, desks → {k:furniture}
 dâu: [[Chairs and desks]] gọi chung là [[furniture.]]
-+ hire more staff → {v:recruit}
++ hire more staff → {k:recruit}
 dâu vui: Còn [[hire more staff]] là [[recruit employees.]]
 
 == p2b | Ghép đúng cả ba | ok | Bạn ghép đúng hết
@@ -69,53 +70,55 @@ cảnh: văn phòng
 cam: [[I can't. I'll be at a client's office all day.]] = Mình không tới được. Cả ngày mình ở chỗ khách hàng.
 cảnh: lớp
 bảng: Vì sao Cam không tới được?
+hình: 📅 ❓
 dâu nghĩ: Bạn chọn một câu nhé.
 
 == p3a | Visit a client là đáp án | ok | Bạn chọn câu A
 bảng: Bạn không bị đánh lừa
 + {k:be at a client's office}
-+v {v:visit} a {n:client}
++v {d:visit a client}
 dâu mừng: Khá lắm! [[Be at a client's office]] nói cách khác là [[visit a client.]]
 
 == p3b | Training chỉ là từ nhắc lại | no | Bạn chọn câu B
 bảng: Training chỉ là từ nhắc lại
-+x He is {v:training} new staff.
++x He is {s:training} new staff.
 dâu buồn: Dính bẫy lặp từ rồi. Cam được mời đi tập huấn, chứ không phải người dạy.
-+v He will {v:visit} a {n:client}.
++v He will {d:visit a client}.
 dâu vui: Cả ngày ở chỗ khách hàng, tức là [[visit a client.]]
 
 == p3c | Văn phòng nào đóng cửa? | no | Bạn chọn câu C
 bảng: Không ai nói đóng cửa
-+x His {n:office} is {a:closed}.
++x His office is {s:closed}.
 dâu buồn: Trong bài có [[office]] và [[Monday,]] nhưng đâu có ai nói đóng cửa.
-+v He will {v:visit} a {n:client}.
++v He will {d:visit a client}.
 dâu vui: Cả ngày ở chỗ khách hàng, tức là [[visit a client.]]
 
 == p4 | Phần Đọc cũng vậy
 bảng: Phần Đọc cũng vậy
-+ {n:Refunds} are {v:issued} within {k:five business days}.
+hình: 💵 📆
++ {k:Refunds} are issued within {k:five business days}.
 dâu: Phần Đọc cũng đổi cách nói. [[Refunds are issued within five business days.]]
 dâu: [[Refund]] là hoàn tiền. [[Five business days]] là năm ngày làm việc.
 dâu nghĩ: Câu dưới đây có đúng ý đó không?
 
 == p4a | Get their money back là refund | no | Bạn chọn Sai
 bảng: Hai câu cùng một ý
-+ {n:refund} = {k:get your money back}
++ {k:refund} = {k:get your money back}
 dâu buồn: Hai câu này cùng ý đó. [[Refund]] chính là [[get your money back.]]
-+ five business days = about a week
++ 5 business days = {k:about a week}
 dâu vui: Năm ngày làm việc, cộng cuối tuần là khoảng một tuần.
 
 == p4b | Bạn nhận ra cách nói khác | ok | Bạn chọn Đúng
 bảng: Bạn nhận ra cách nói khác
-+v {n:refund} = {k:get your money back}
-+v five business days = about a week
++v {k:refund} = {k:get your money back}
++v 5 business days = {k:about a week}
 dâu mừng: Chuẩn luôn! Khác chữ mà cùng ý.
 
 == p5 | Cách làm khi đi thi
 bảng: Cách làm khi đi thi
 + 1. Tóm ý câu vừa nghe
 dâu: Đi thi thì làm vậy nè. Một, tóm lại ý câu vừa nghe trong đầu.
-+ 2. Tìm câu cùng {k:ý}, không tìm cùng {k:từ}
++ 2. Tìm {k:cùng ý}, đừng tìm cùng từ
 dâu: Hai, tìm câu cùng ý, đừng tìm câu có từ giống.
 + 3. Từ giống hệt: đọc kỹ lại
 dâu: Ba, thấy từ giống hệt thì đọc kỹ lại rồi mới chọn.

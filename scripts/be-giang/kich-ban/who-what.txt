@@ -8,33 +8,34 @@ hình: 🧑‍💼 🏢
 dâu chào: Bé Dâu đây. [[Part two]] không in câu hỏi ra giấy, nên bạn phải nghe từ đầu tiên.
 + {k:Who} is leading the project?
 dâu: [[Who is leading the project?]] Ai phụ trách dự án?
-+ Ms. Kim.   The sales team.
++ {k:Ms. Kim.} / {k:The sales team.}
 dâu: Trả lời có thể là tên người như [[Ms. Kim.]] Cũng có khi là tên phòng ban như [[the sales team.]]
 dâu nghĩ: Giờ nghe Cam hỏi rồi chọn câu trả lời.
 cảnh: văn phòng
 cam: [[Who ordered these desks?]] = Ai đã đặt mấy cái bàn này?
-dâu: [[A. By Friday. B. The office manager. C. In the storage room.]]
+dâu: [[A. By Friday. B. The office manager. C. In the storage room.]] = ?
 cảnh: lớp
 bảng: Bạn chọn câu nào?
++ {k:Who} ordered these desks?
 dâu: Câu A, B hay C?
 
 == w1a | By Friday trả lời cho When | no | Bạn chọn câu A
 bảng: By Friday trả lời cho When
-+x By Friday
++x {s:By Friday}
 dâu buồn: Chưa đúng rồi. [[By Friday]] là muộn nhất thứ Sáu, dùng để trả lời câu hỏi [[When.]]
-+v The office manager
++v {d:The office manager}
 dâu vui: Hỏi [[Who]] thì tìm người: [[The office manager.]]
 
 == w1b | Who trả lời bằng người | ok | Bạn chọn câu B
 bảng: Who trả lời bằng người
-+v The office manager
++v {d:The office manager}
 dâu mừng: Được đó! Hỏi [[Who,]] trả lời bằng người: [[The office manager.]]
 
 == w1c | In the storage room trả lời cho Where | no | Bạn chọn câu C
 bảng: Câu này trả lời cho Where
-+x In the storage room
++x {s:In the storage room}
 dâu buồn: Chưa đúng rồi. [[In the storage room]] là nơi chốn, dùng để trả lời câu hỏi [[Where.]]
-+v The office manager
++v {d:The office manager}
 dâu vui: Hỏi [[Who]] thì tìm người: [[The office manager.]]
 
 == w2 | What phải nghe thêm từ thứ hai
@@ -70,29 +71,30 @@ dâu: Đề rất thích dùng từ nghe na ná nhau. [[Copy, coffee.]]
 dâu ngạc nhiên: Người ta hỏi về bản sao mà đáp án nói cà phê, là bẫy đó.
 cảnh: văn phòng
 đào: [[What did you copy for the meeting?]] = Bạn đã sao tài liệu gì cho cuộc họp?
-cam: [[A. The sales report. B. Yes, a large coffee. C. In the meeting room.]]
+cam: [[A. The sales report. B. Yes, a large coffee. C. In the meeting room.]] = ?
 cảnh: lớp
 bảng: Câu nào đúng?
++ {k:What} did you copy for the meeting?
 dâu nghĩ: Câu A, B hay C?
 
 == w3a | Coffee là bẫy âm | no | Bạn chọn câu B
 bảng: Coffee là bẫy âm
-+x Yes, a large coffee.
++x {s:Yes}, a large {s:coffee}.
 dâu buồn: Dính bẫy rồi nha. [[Coffee]] chỉ nghe giống [[copy]] thôi. Với lại câu hỏi [[What]] không trả lời bằng [[yes.]]
-+v The sales report.
++v {d:The sales report.}
 dâu vui: Câu đúng là: [[The sales report.]]
 
 == w3b | Không dính bẫy | ok | Bạn chọn câu A
 bảng: Không dính bẫy
-+v The sales report.
++v {d:The sales report.}
 dâu mừng: Khá đó! Không dính bẫy. Sao tài liệu gì? [[The sales report.]]
 
 == w3c | In the meeting room trả lời cho Where | no | Bạn chọn câu C
 bảng: Câu này trả lời cho Where
-+x In the meeting room.
++x {s:In the meeting room.}
 dâu buồn: Chưa đúng rồi. [[Meeting]] có trong câu hỏi, nhưng [[in the meeting room]] là nơi chốn.
-+v The sales report.
-dâu vui: Hỏi [[What]] thì tìm đồ vật: [[The sales report.]]
++v {d:The sales report.}
+dâu vui: Đào hỏi sao tài liệu gì, nên chọn [[The sales report.]]
 
 == w4 | Hai việc cần nhớ
 bảng: Hai việc cần nhớ

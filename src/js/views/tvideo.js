@@ -118,10 +118,13 @@
     box.innerHTML = ''; box.appendChild(v);
     v.addEventListener('playing', () => !dead && on.play()); v.addEventListener('waiting', () => !dead && on.wait && on.wait()); v.addEventListener('pause', () => !dead && !v.ended && on.pause()); v.addEventListener('ended', () => !dead && on.end()); v.addEventListener('error', () => !dead && url && on.err('file'));
     const go = () => { const r = v.play(); if (r && r.catch) r.catch((e) => { if (!dead && e && e.name === 'NotAllowedError') on.pause(); }); };
+    /* Máy chủ không cho tua (không trả từng khúc): tải trọn file rồi phát từ bộ nhớ, không thì bấm tua hay rẽ nhánh video lại chạy từ đầu */
+    let kho = ''; const choTua = () => { if (dead || kho || !url || !/^(https?:|assets|\.|\/)/.test(url) || !v.duration || (v.seekable.length && v.seekable.end(v.seekable.length - 1) > 1)) return; const u = url; fetch(u).then((r) => (r.ok ? r.blob() : Promise.reject(r.status))).then((b) => { if (dead || url !== u) return; const chay = !v.paused; kho = URL.createObjectURL(b); v.src = kho; v.addEventListener('loadedmetadata', () => { v.currentTime = at0; if (chay) go(); }, { once: true }); }).catch(() => { /* giữ cách phát cũ */ }); };
+    v.addEventListener('loadedmetadata', choTua);
     return {
-      open(src, at) { if (url !== src.file) { url = src.file; v.src = url; } at0 = at || 0; if (at) { if (v.readyState) v.currentTime = at; else v.addEventListener('loadedmetadata', () => { v.currentTime = at0; }, { once: true }); } else if (v.readyState) v.currentTime = 0; go(); return Promise.resolve(); },
+      open(src, at) { if (url !== src.file) { url = src.file; if (kho) URL.revokeObjectURL(kho); kho = ''; v.src = url; } at0 = at || 0; if (at) { if (v.readyState) v.currentTime = at; else v.addEventListener('loadedmetadata', () => { v.currentTime = at0; }, { once: true }); } else if (v.readyState) v.currentTime = 0; go(); return Promise.resolve(); },
       play: go, pause() { v.pause(); }, seek(t) { at0 = t; v.currentTime = t; }, time: () => v.currentTime || 0, dur: () => (isFinite(v.duration) ? v.duration : 0), rate(x) { v.playbackRate = x; }, vol(x) { if (x == null) return v.volume; v.volume = Math.max(0, Math.min(1, x)); return x; },
-      kill() { dead = true; url = ''; v.pause(); v.removeAttribute('src'); v.load(); box.innerHTML = ''; }
+      kill() { dead = true; url = ''; if (kho) URL.revokeObjectURL(kho); v.pause(); v.removeAttribute('src'); v.load(); box.innerHTML = ''; }
     };
   };
 
@@ -180,7 +183,7 @@
     const coverTx = (t, sub, mood, btn = true) => { cover.hidden = false; cover.disabled = !btn; cover.classList.toggle('dim', !btn); cover.innerHTML = `${A.buddyArt(mood || 'hi', 104)}${!t ? '' : btn ? `<span class="btn b-r tv-go">${icon.play(18)} ${esc(t)}</span>` : `<b>${esc(t)}</b>`}${sub ? `<small>${esc(sub)}</small>` : ''}`; };
     const setPlay = (on) => { me.playing = on; stage.classList.toggle('run', on); const b = $('[data-tv-a=toggle]'); b.innerHTML = on ? icon.pause ? icon.pause(18) : icon.stop(18) : icon.play(18); b.setAttribute('aria-label', on ? T('tvPause', 'Tạm dừng') : T('tvPlay', 'Phát')); };
     /* Dòng cho biết đang xem đoạn nào, ghi chú của đoạn, đã trả lời mấy câu */
-    const drawNow = (msg) => { const g = seg(); now.innerHTML = `<p class="tv-nm">${msg ? esc(msg) : `<b>${esc(g.name || T('tvSeg', 'Đoạn {n}', { n: s.seg + 1 }))}</b>`}${!msg && s.br && s.br.id === g.id ? ` <span class="tag ${s.br.ok ? 't-grn' : 't-amb'}">${esc(s.br.u && s.br.u.length < 40 ? T('tvBrTagA', 'Bạn chọn: {a}. Xem xong đoạn này, bạn học tiếp nhé', { a: s.br.u }) : T('tvBrTag', 'Giải thích cho câu trả lời của bạn'))}</span>` : ''}${away() ? `<button type="button" class="btn btn-sm b-o" data-tv-a="home">${esc(T('tvHome', 'Về chỗ đang học'))}</button>` : ''}</p>${g.note ? `<p class="tv-note">${esc(g.note)}</p>` : ''}`; };
+    const drawNow = (msg) => { const g = seg(); now.innerHTML = `<p class="tv-nm">${msg ? esc(msg) : `<b>${esc(g.name || T('tvSeg', 'Đoạn {n}', { n: s.seg + 1 }))}</b>`}${!msg && s.br && s.br.id === g.id ? ` <span class="tag ${s.br.ok ? 't-grn' : 't-amb'}">${esc(s.br.u && s.br.u.length < 40 ? T('tvBrTagA', 'Bạn chọn: {a}. Xem xong đoạn này, bạn học tiếp nhé', { a: String(s.br.u).replace(/[.\s]+$/, '') }) : T('tvBrTag', 'Giải thích cho câu trả lời của bạn'))}</span>` : ''}${away() ? `<button type="button" class="btn btn-sm b-o" data-tv-a="home">${esc(T('tvHome', 'Về chỗ đang học'))}</button>` : ''}</p>${g.note ? `<p class="tv-note">${esc(g.note)}</p>` : ''}`; };
 /* Thanh hành trình: cả bài trên một đường (mạch chính), mỗi câu hỏi một chấm. Đang ở đoạn giảng lại thì thanh đứng ở câu vừa trả lời */
     const M = [...main(q)].map((id) => S.find((g) => g.id === id)), marks = M.filter((g) => g.ask);
     /* Độ dài thật chỉ biết khi video đã tải: nhớ lại cho lần sau; chưa biết thì không ghi tổng giờ */
