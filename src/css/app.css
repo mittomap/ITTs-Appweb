@@ -3671,6 +3671,7 @@ a.afi-sb:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-ra
 .afi-vc{border-radius:24px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
 .afi-vt{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 22px 28px;color:#fff;background:radial-gradient(circle at 100% 0,rgba(255,255,255,.16) 0 70px,transparent 71px 100px,rgba(255,255,255,.1) 101px 130px,transparent 131px),linear-gradient(135deg,#E8323E,#A3141F)}
 .afi-vt::before,.afi-vt::after{content:"";position:absolute;bottom:-11px;width:22px;height:22px;border-radius:50%;background:var(--bg);z-index:1}
+body:has(.g-top) .afi-vt::before,body:has(.g-top) .afi-vt::after{background:var(--card)} /* khung khách nền trắng: khấc voucher theo nền */
 .afi-vt::before{left:-11px}.afi-vt::after{right:-11px}
 .afi-vt>div{min-width:0}
 .afi-vt h2{color:#fff;font-size:28px;line-height:1.2;margin:4px 0 12px;overflow-wrap:anywhere}
