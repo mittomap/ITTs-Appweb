@@ -552,7 +552,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Chữ đỏ, xanh** chỉ để đánh dấu chỗ sai, chỗ đúng trong bài giảng. Bài gốc tô đỏ để nhấn (đuôi -ing, âm cần đọc) thì app hiện đậm trên nền vàng nhạt (`.r-nhan`, `rich.js` tự phân biệt).
 - **Bài nghe:** mở lời thoại dài trên máy tính thì lời thoại sang cột trái, câu hỏi cột phải. Chấm xong, bấm số câu thì lời thoại tự cuộn tới câu chứa đáp án.
 - **Bảng rộng trên điện thoại:** mỗi hàng thành một khối, ô nào ghi tên cột đó; không kéo ngang. Bảng lặp cặp cột (Số, Chữ, Số, Chữ) thì tách thành bảng nhỏ xếp cạnh nhau.
-- **Lời dặn phải làm được trên app:** không có đồng hồ thì ghi "Làm trong 3 phút", không ghi "Bấm giờ"; không nhắc "Bước 2" của nơi khác.
+- **Lời dặn phải làm được trên app:** không nhắc "Bước 2" của nơi khác.
 - Bài kiểm: `node scripts/olms/hien-thi-test.js`.
 - **Đề dài:** tiêu đề chỉ giữ câu lệnh; khung từ thành hàng nhãn, ví dụ và gợi ý mỗi thứ một dòng chữ thường (`A.deBai`, tự tách theo "Dùng từ trong khung:", "Ví dụ mẫu:", "Gợi ý:"...). Đề chỉ là gợi ý trong ngoặc thì đưa xuống dưới ô điền.
 - **Bảng lặp cặp cột** (Số | Chữ | Số | Chữ): máy tính giữ các bảng nhỏ cạnh nhau, điện thoại gộp một bảng, giữ thứ tự đọc.
@@ -565,12 +565,15 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Còn câu trống:** nút vẫn bấm được, hỏi "Làm nốt" (đưa tới câu trống) hay "Chấm luôn". Không có nút tắt mà không nói vì sao.
 - **Đếm bằng đúng tên thứ đang làm:** "câu" trong bài nhiều câu, "cặp" trong bài nối, "ý" chỉ khi một câu có nhiều ô.
 - **Lựa chọn ngắn** (tối đa 24 ký tự): máy tính xếp cùng một hàng. Điền từ: số câu nằm cùng dòng với câu.
-- **Bài giảng dài kèm từ 3 câu hỏi:** điện thoại cũng chia hai thẻ Bài giảng, Câu hỏi.
 - **Điện thoại:** nút trong bài cao ít nhất 40px; dãy số hoạt động gập sau nút "8/15"; nhãn dạng bài, đáp án đúng chỉ nêu một lần.
 - **Mẹo hiện trước khi làm** thì không nêu đáp án của câu nào trong phần; lời giải phải nói vì sao, không chép lại đáp án.
 - Bài giảng dài ở cột trái máy tính: trượt cùng trang tới hết rồi mới đứng yên (`.ls-gi`, `--dinh` trong `cuon.js`), không cuộn lồng, không mờ dần. Bài đọc nhiều đoạn vẫn cuộn riêng vì nút "Đoạn" phải nhảy tới đúng đoạn.
 - Trang chữ là đề bài, thư cần sửa, quiz thì gọi "Đề bài" (`A.qt.tenGiang`), không gọi "Bài giảng". Cột câu sai trong bảng lỗi không in đậm.
 - Hộp "Còn n câu chưa làm": nút chính là Làm nốt, ghi rõ câu số mấy; đóng hộp thì không chấm. Phần chỉ có một hoạt động thì không hiện 1/1 cạnh bài có nhiều câu.
+- **Lời dặn phải làm được ngay trên màn (23/12/2026).** Lời dặn có số phút ("Làm trong 8 phút", "Thời gian gợi ý: 10 phút") thì có nút **Bấm giờ** tại chỗ; đồng hồ chỉ nhắc, hết giờ không khóa bài. Câu hỏi về đoạn vừa nghe mà OLMS tách sang trang sau thì trang đó phải có nút nghe (`NGHE_TIEP` trong `scripts/olms/sua.js`).
+- **Điện thoại: bài giảng dài kèm câu hỏi, dù chỉ một câu, đều chia thẻ** Bài giảng / Câu hỏi, để người lướt biết còn câu phải làm.
+- **Đúng chưa tới nửa thì nút chính là Xem câu sai**, không phải Tiếp tục. Bấm vào tim thì đọc được luật mất tim (số % lấy từ admin).
+- **Lời bé gọi đúng tên phần ghi trên màn.** Phần gộp nhiều kỹ năng thì nói theo dạng bài đang mở.
 
 ## 53. Con số và lời nói phải có căn cứ của chính người đó (vòng chấm 1, 22/12/2026, 10 người bấm thật)
 
@@ -579,3 +582,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Một việc một mã: mã đơn trong nội dung chuyển khoản, trên thẻ đơn chờ, màn xong và tin nhắn Zalo là cùng một mã.
 - Chưa có cam kết thì chưa thành trạng thái: mở mã QR chưa phải "đơn chờ"; chỉ khi bấm "Tôi đã chuyển khoản" mới hiện thẻ đơn chờ, và thẻ nói rõ ai xác nhận, khoảng bao lâu, nhắn ai kèm mã gì.
 - Cùng một thành phần thì cùng một kiểu ở mọi nơi: vạch dưới thanh trượt số tháng lấy chung `A.moMarks` (mốc ở admin, `GOAL.mMarks`).
+- Một phép tính cho một con số (vòng chấm 2): "3 tháng" ở Tư vấn, Học phí, hạn gói khi mua đều đi qua `A.moAdd` (goal-calc.js: tháng lịch nhưng không ngắn hơn 30,44 ngày, nên 3 tháng luôn đủ 13 tuần). Không chỗ nào tự đổi tuần ra tháng bằng phép riêng.
+- Một việc một tên (vòng chấm 2): việc tư vấn cho khách chỉ gọi "Tư vấn lộ trình" (menu, nút, liên kết, trang khóa); khách bấm "Chọn lộ trình" cũ cũng vào đúng trang Tư vấn (`A.url.goal`).
+- App đổi lựa chọn của người dùng thì phải nói vì sao và cho giữ lựa chọn cũ: bài kiểm tra khác mức tự chọn thì hiện cả hai mức, đúng bao nhiêu câu thì lên mức trên, hai nút "Theo bài kiểm tra" và "Giữ mức tôi chọn".
+- Đã trả lời ở đâu thì không hỏi lại: Tư vấn đi tới câu chưa trả lời; sửa một câu khi đã đủ thì về thẳng kết quả.

@@ -9,7 +9,7 @@
   const DAY = 864e5, KEY = 'itts-checkout';
   const d0 = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
   const term = (cid, bundle, m) => { const I = A.termInfo(cid, bundle, +d0(Date.now())); return Object.assign({ end: addM(I.start, m) }, I); }; /* hạn của gói mua mới: từ hôm nay, hoặc từ ngày khóa mở đủ bài */
-  const addM = (d, m) => { const x = new Date(d), day = x.getDate(); x.setDate(1); x.setMonth(x.getMonth() + m); x.setDate(Math.min(day, new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); return x; };
+  const addM = (d, m) => A.moAdd(d, m); /* hạn gói học: goal-calc.js (tháng lịch, không ngắn hơn 30,44 ngày) */
 
   /* Khóa đã mua qua trang thanh toán: ghi trong S.ownedCourses, áp lên A.COURSES (kể cả sau khi admin áp nội dung mới) */
   /* Tắt tài khoản mẫu trong admin: cờ owned trong dữ liệu khóa (chỉ dành cho tài khoản mẫu) bị bỏ, chỉ khóa tự mua mới là đã sở hữu */
@@ -350,7 +350,7 @@
           const MX = A.goalMonthMax ? A.goalMonthMax(G) : 12, Lc = lineOf(k.id, its[0].plan) || {}, U = A.UI_TEXT || {};
           const moSl = A.glSlider ? (() => { A.glFmt.cos = (m) => m + ' tháng · ' + A.money((lineOf(k.id, 'mo:' + m) || A.monthPlan(m, k.exam)).price); const ST = Array.from({ length: MX }, (x, i) => i + 1);
             return `<div class="sh-mo">${A.glSlider('cos', ST, cur, A.glFmt.cos, 'Số tháng', A.moMarks(ST), null)}<p class="sh-mo-i">${Lc.early ? `<span class="tag t-red">${esc(A.early().label)} −${A.early().moPct}%</span>` : ''}</p><p class="sh-mo-fit">${esc(A.moFit(cur, A.moNeed(k.exam)) || A.moTier())}</p></div>`; })() : `<div class="sh-list">${String((A.GOAL || {}).mMarks || '1, 3, 6, 12').split(',').map((x) => Math.round(+x)).filter((m) => m >= 1).map(mrow).join('')}</div>`;
-          h += `<section class="stack"><div><h2 style="font-size:18px">${esc(A.bundleWord() + ' ' + k.exam)}</h2><p class="muted" style="font-size:14px">${far ? (far.left > 0 ? `Đang có đến ${A.fmtDate(far.end)}, số tháng bạn mua được cộng thêm sau ngày này.` : `Đã hết hạn từ ${A.fmtDate(far.end)}, gói mới tính từ hôm nay.`) : esc(A.planText(G.mSub || '', k.exam).replace(/\{thang\}( tháng)?/g, 'số tháng bạn chọn'))}</p></div>${moSl}${A.url.goal ? `<p class="sh-note">${esc((A.UI_TEXT || {}).shopGoalUp || 'Bạn muốn học lên mức cao hơn?')} <a href="${A.url.goal(k.exam)}">${esc((A.UI_TEXT || {}).shopGoalLink || 'Tư vấn đạt mục tiêu')}</a></p>` : ''}${noRefund()}</section>`; }
+          h += `<section class="stack"><div><h2 style="font-size:18px">${esc(A.bundleWord() + ' ' + k.exam)}</h2><p class="muted" style="font-size:14px">${far ? (far.left > 0 ? `Đang có đến ${A.fmtDate(far.end)}, số tháng bạn mua được cộng thêm sau ngày này.` : `Đã hết hạn từ ${A.fmtDate(far.end)}, gói mới tính từ hôm nay.`) : esc(A.planText(G.mSub || '', k.exam).replace(/\{thang\}( tháng)?/g, 'số tháng bạn chọn'))}</p></div>${moSl}${A.url.goal ? `<p class="sh-note">${esc((A.UI_TEXT || {}).shopGoalUp || 'Bạn muốn học lên mức cao hơn?')} <a href="${A.url.goal(k.exam)}">${esc(A.auth && A.auth.guest ? (A.UI_TEXT || {}).gNavFind || 'Tư vấn lộ trình' : (A.UI_TEXT || {}).shopGoalLink || 'Tư vấn đạt mục tiêu')}</a></p>` : ''}${noRefund()}</section>`; }
         else h += `<section class="stack"><div><h2 style="font-size:18px">${inB ? 'Gia hạn ' + esc(unit.title) : upTb ? 'Nâng lên Trọn bộ ' + esc(k.exam) : (it0 ? 'Gia hạn ' : '') + esc(A.courseName(k)) + (!it0 && all.length ? ' hoặc Trọn bộ ' + esc(k.exam) : '')}</h2><p class="muted" style="font-size:14px">${upTb ? 'Bạn đã có ' + esc(A.bundleQuote(all.find((p) => p.id === its[0].plan), k.exam).from.map((x) => x.short).join(', ')) + '. Nếu lên Trọn bộ, bạn học được cả lộ trình với cùng một thời hạn.' : unit ? (unit.wait ? `Hạn ${A.endTx(unit)}, gói mới cộng thêm vào thời hạn đang có.` : unit.left > 0 ? `Đang có đến ${A.fmtDate(unit.end)}, gói mới được cộng thêm sau ngày này.` : `Đã hết hạn từ ${A.fmtDate(unit.end)}, gói mới tính từ hôm nay.`) : `${esc(k.targetName)} · ${k.sessions} buổi · ${A.termNote(k.exam)}`}</p></div>
           ${(() => { const g1 = `${all.length ? `<div class="eyebrow co-q">${inB ? '' : upTb ? 'Hoặc chỉ mua ' + esc(A.courseName(k)) : 'Chỉ khóa này'}</div>` : ''}<div class="sh-list">${one.map(row).join('')}</div>`,
             g2 = all.length ? `<div class="eyebrow co-q">Cả lộ trình ${esc(k.exam)} · ${A.pathOf(k.exam).length} khóa</div>${A.bundleInc(k.exam, all[0])}<div class="sh-list">${all.map(row).join('')}</div>` : '';
@@ -486,7 +486,10 @@
     return {
       title: mode === 'renew' ? 'Gia hạn khóa học' : 'Thanh toán', edit: () => (S.step >= 2 ? '#/thanh-toan' : '#/goi-app'), crumb: c && A.isBundle(A.planOf((S.items[0] || {}).plan, c.exam)) ? [A.url.courses(), 'Khóa học'] : c ? [A.url.course(c.id), A.courseName(c)] : S.fromCart ? [A.url.cart(), 'Giỏ hàng'] : [A.url.courses(), 'Khóa học'],
       path: () => A.url.checkout(cid),
-      mount() { document.body.classList.add('co-page'); if (S.step === 2) startTick(); },
+      mount() { document.body.classList.add('co-page'); if (S.step === 2) startTick();
+        /* Vòng chấm 2: khách bấm "Đăng nhập và thanh toán", tạo tài khoản xong trang tải lại đúng đơn: đi tiếp luôn tới bước thanh toán, không bắt bấm lần nữa (hiệu lực 15 phút) */
+        let go = 0; try { go = +sessionStorage.getItem('itts-co-go') || 0; if (go && !(A.auth && A.auth.guest)) sessionStorage.removeItem('itts-co-go'); } catch (e) { /* bỏ qua */ }
+        if (go && Date.now() - go < 9e5 && S.step === 0 && !(A.auth && A.auth.guest)) setTimeout(() => { const n = document.querySelector('.co-bar [data-nav="1"]'); if (n && !n.disabled) n.click(); }, 350); },
       unmount() { clearInterval(tick); document.body.classList.remove('co-page'); },
       html() {
         const O = A.orderCalc(S);
@@ -505,7 +508,7 @@
           const d = +b.dataset.nav, O = A.orderCalc(S);
           if (d < 0) { if (S.tok) S.old = { id: S.oid, tok: S.tok }; S.step = 0; delete S.lockAt; delete S.tok; delete S.said; delete S.fx; errs = {}; clearInterval(tick); keep(); scrollTo(0, 0); return true; } /* đơn đã gửi máy chủ vẫn nằm trong danh sách chờ: chuyển rồi thì vẫn tự mở */
           /* Khách (chưa đăng nhập): thanh toán phải đăng nhập hoặc tạo tài khoản; xong trang tải lại đúng đơn này (anh 18/12/2026) */
-          if (A.auth && A.auth.guest) { A.loginDlg('buy'); return; }
+          if (A.auth && A.auth.guest) { try { sessionStorage.setItem('itts-co-go', String(Date.now())); } catch (e) { /* bỏ qua */ } A.loginDlg('buy'); return; }
           if (!validate(O)) { A.toast(errs.cart || 'Bạn kiểm tra lại thông tin người mua nhé'); if (!errs.cart) setTimeout(() => { const f = document.querySelector('.co-main .er-bad input'); if (f) f.focus(); }, 0); return true; }
           if (S.step === 0) {
             if (O.total <= 0) { finish(); return; }
