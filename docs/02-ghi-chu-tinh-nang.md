@@ -63,6 +63,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Điện thoại:** thanh dưới có "Thêm"; dấu hỏi mở bảng trợ giúp.
 - **Admin:** "Đang chờ xử lý" đầu Tổng quan, Đơn chuyển khoản nằm ở Việc cần xử lý, tìm theo tên, số điện thoại, mã đơn, giá tháng ở đầu Bảng giá, nút "Xuất bản n" ở mọi trang. **Cổng Mentor:** gọn trên điện thoại.
 - **Màn hai cột** (docs/10 mục 42): bài đọc dính theo khi cuộn ở buổi học, Luyện tập, Thi thử, xem lại bài; điện thoại có thẻ Bài đọc / Câu hỏi nhớ chỗ (`rl.js`, `app.css`).
+- **Khung cao hơn màn hình** (`src/js/cuon.js`, docs/10 mục 42): còn chữ thì đáy mờ dần và có dòng "Xem tiếp bên dưới" (chữ sửa ở admin › Chữ trên app, `cuonTiep`); cột bài đọc cao vừa phần màn còn thấy (`--cao`); cột tạm tính, kết quả, học phí trượt tới lộ đáy rồi mới dính (`--dinh`); chọn đáp án thì bài đọc giữ chỗ đang đọc.
 - **Đăng ký thi, Phản ánh** (docs/10 mục 43): lưu trên máy rồi mở Zalo kèm tóm tắt (`A.zaloGo`, không kèm số CCCD, ảnh). Hồ sơ mới có trạng thái `new` "Chờ bạn gửi"; quản trị đổi sang "Đã nhận hồ sơ" khi nhận Zalo.
 - **Luyện tập không bấm giờ:** bài làm dở lưu `localStorage itts-exam-<đề>-l` theo tài khoản (`A.practiceDraft`), thẻ đề ghi "Đang làm n/N", nút Làm tiếp. Có bộ đếm thì chỉ giữ trong tab.
 - **Sổ câu sai Luyện tập, Thi thử:** ẩn đáp án tới khi bấm Xem đáp án. **Thi thử:** bảng cấu trúc đề gập lại. **Nhắc hết hạn:** từ 14 ngày cuối.
