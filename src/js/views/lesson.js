@@ -160,6 +160,7 @@
     }
     function checkLabel(q) {
       if (q.kind === 'match') return 'Nối hết các cặp';
+      if (q.kind === 'passage') { const n = (q.qs || []).filter((x, i) => !A.qt.done(x, QX().sub[i])).length; if (n && n < q.qs.length) return UT('lsLeft', 'Còn {n} câu chưa làm').replace('{n}', n); }
       if (q.kind === 'cards') return G.flipped.length === q.items.length ? 'Đã xem hết' : `Lật ${q.items.length - G.flipped.length} thẻ nữa`;
       if (q.kind === 'speak') return q.sample ? 'Xong, xem bài mẫu' : 'Xong';
       if (q.kind === 'write') return 'Nộp bài';
@@ -179,7 +180,7 @@
       const shown = dlg ? !G.hideDlg : G.showScript;
       return `<div class="audio"><button class="play${G.playing ? ' on' : ''}" data-act="play" aria-label="${G.playing ? 'Dừng' : 'Nghe'}">${G.playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}
         <div class="meta"><b>${esc(label)}</b>${A.tts.ok ? 'Bấm để nghe. Có thể nghe lại nhiều lần khi luyện, đi thi chỉ được nghe một lần.' : 'Trình duyệt chưa hỗ trợ đọc to, hãy bấm Xem lời thoại.'}</div>
-        ${dlg || sc ? `<button class="btn btn-sm b-o" data-act="script">${shown ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button>` : ''}</div>
+        ${dlg || sc ? `<button class="btn btn-sm b-o" data-act="script">${shown ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button>` : ''}${url ? A.tts.seekHTML(text) : ''}</div>
         ${dlg ? (shown ? dlg : '') : G.showScript && sc ? `<div class="transcript">${esc(sc)}</div>` : ''}`;
     }
     function body(q) {
@@ -281,7 +282,8 @@
       }
       if (ps.qi >= T) {
         const score = Object.values(ps.res).filter(Boolean).length, r = score / T;
-        const rk0 = A.lessonRank(r), rk = [0, esc(rk0.title), esc(rk0.desc || '')];
+        const some = Object.keys(L.wrong || {}).filter((k) => k.indexOf(L.part + ':') === 0 && L.wrong[k].some && L.wrong[k].st === 'open').length; /* trang nhiều câu đạt mốc nhưng còn câu sai: không khen như đúng hết */
+        const rk0 = A.lessonRank(some ? Math.min(r, 0.89) : r), rk = [0, esc(rk0.title), esc(rk0.desc || '')];
         const last = L.part === NP - 1, pass = r >= PASS, passB = scoreOf(L.part) >= PASS, need = Math.ceil(PASS * T), wrongs = wrongOf(ps, T); /* passB: kết quả đang ghi nhận đã đạt mốc */
         if (ps.top) {
           /* Đang có lượt làm lại (docs/10 mục 27): chưa có danh hiệu, lời khen/chê; làm hết mọi hoạt động thì hỏi ghi nhận lần nào, còn sót thì mời làm tiếp hoặc bỏ lượt */
@@ -295,7 +297,7 @@
           <div class="chips"><span style="color:#9A5B00;background:#FFF4E0">+${ps.xp} XP</span><span style="color:#B03A0A;background:#FFE8DC">Combo cao nhất: ${ps.best}</span></div>
           ${box}<div class="chips done-acts"><button class="btn b-o" data-act="prev">‹ Xem lại câu cuối</button></div></div></div>`;
         }
-        return head + `<div class="card quiz"><div class="end">${cam(pass ? 'win' : 'sad', 96)}<div class="eyebrow" style="color:var(--orgI)">${TROPHY.replace('width="40" height="40"', 'width="16" height="16"')} Danh hiệu mới</div><h3>${rk[1]}</h3><p class="muted">${rk[2]}</p><div class="bd-say end-say"><p>${A.buddyName()}: ${A.line(pass ? 'win' : 'meh', score)}</p></div>
+        return head + `<div class="card quiz"><div class="end">${cam(pass ? 'win' : 'sad', 96)}<div class="eyebrow" style="color:var(--orgI)">${TROPHY.replace('width="40" height="40"', 'width="16" height="16"')} Danh hiệu mới</div><h3>${rk[1]}</h3><p class="muted">${rk[2]}</p><div class="bd-say end-say"><p>${A.buddyName()}: ${some && pass ? esc(UT('lsSome', 'Đạt mốc rồi! Còn vài câu sai ở {n} hoạt động, bấm số hoạt động để xem lại nhé.').replace('{n}', some)) : A.line(pass ? 'win' : 'meh', score)}</p></div>
           <div class="chips"><span style="color:#9A5B00;background:#FFF4E0">+${ps.xp} XP</span><span style="color:#B03A0A;background:#FFE8DC">Combo cao nhất: ${ps.best}</span></div>
           <p>Bạn làm đúng <b>${score}/${T}</b> hoạt động.</p><div class="bar" style="width:min(100%,480px);height:16px"><i style="width:${Math.round(r * 100)}%"></i></div>
           <div class="chips done-acts" style="margin-top:8px"><button class="btn b-o" data-act="prev">‹ Xem lại câu cuối</button>${wrongs.length ? `<button class="btn b-r" data-act="redo">${icon.redo(16)} Làm lại ${wrongs.length} câu sai</button>` : ''}<button class="btn b-o" data-act="restart">Làm lại cả phần</button>${pass || unlocked(L.part + 1) ? `<button class="btn ${pass ? 'b-r' : 'b-o'}" data-act="nextpart">${last ? 'Tự đánh giá →' : 'Học bước tiếp →'}</button>` : `<button class="btn b-o" data-act="nextpart">${esc(A.skipText('skipBtn', { s: last ? 'Tự đánh giá' : 'phần tiếp' }))}</button>`}</div>
@@ -590,7 +592,7 @@
     };
     function updateCheck() {
       const k = root && root.querySelector('[data-act=check]'); if (!k) return;
-      const can = canCheck(page()); k.disabled = !can; k.className = 'btn ' + (can ? 'b-g' : 'b-x');
+      const can = canCheck(page()); k.disabled = !can; k.className = 'btn ' + (can ? 'b-g' : 'b-x'); k.textContent = checkLabel(page());
     }
   };
 })(window.App);

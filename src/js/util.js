@@ -265,14 +265,27 @@ window.App = window.App || {};
   const BASE = 0.92, SPD_KEY = 'itts-tts-speed';
   /* File nghe thật: thanh chạy ở đáy ô nghe đang phát (kéo để tua) và giờ đang nghe. Trang vẽ lại thì lần cập nhật kế tiếp gắn lại. */
   const auT = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const auBox = (el) => { const b = document.querySelector('.audio .play.on'); return b && b.closest('.audio'); };
+  const auInp = (key) => `<input type="range" class="au-seek" min="0" max="1000" value="0" aria-label="Tua đoạn nghe" data-au="${A.esc(key)}"><span class="au-t"></span>`;
+  function auPaint(box, t, d) {
+    const r = box.querySelector('.au-seek'); if (!r || !(d > 0)) return;
+    const v = Math.round(t / d * 1000), s = auT(t) + ' / ' + auT(d); r.value = v; r.style.setProperty('--v', v / 10 + '%'); r.title = s; r.setAttribute('aria-valuetext', s); r.nextElementSibling.textContent = s;
+  }
+  /* Kéo thanh tua: đang phát thì nhảy tới, đang dừng thì lần nghe tiếp bắt đầu từ đó */
+  document.addEventListener('input', (e) => {
+    const r = e.target.closest && e.target.closest('.au-seek'); if (!r) return; e.stopPropagation();
+    const T = A.tts, d = T._dur[r.dataset.au], t = r.value / 1000 * (d || 0), a = T._a; if (!d) return;
+    T._pos[r.dataset.au] = t; if (a && a._key === r.dataset.au) a.currentTime = t; auPaint(r.closest('.audio'), t, d);
+  }, true);
   function auBar(el) {
-    const b = document.querySelector('.audio .play.on'), box = b && b.closest('.audio'); if (!box || !(el.duration > 0)) return;
-    let r = box.querySelector('.au-seek');
-    if (!r) { r = document.createElement('input'); r.type = 'range'; r.className = 'au-seek'; r.min = 0; r.max = 1000; r.setAttribute('aria-label', 'Tua đoạn nghe'); r.addEventListener('input', () => { const a = A.tts._a; if (a && a.duration > 0) a.currentTime = r.value / 1000 * a.duration; }); box.appendChild(r); const t = document.createElement('span'); t.className = 'au-t'; box.appendChild(t); }
-    const v = Math.round(el.currentTime / el.duration * 1000); r.value = v; r.style.setProperty('--v', v / 10 + '%');
-    r.title = auT(el.currentTime) + ' / ' + auT(el.duration); r.setAttribute('aria-valuetext', r.title); r.nextSibling.textContent = r.title;
+    const box = auBox(); if (!box || !(el.duration > 0)) return;
+    if (!box.querySelector('.au-seek')) box.insertAdjacentHTML('beforeend', auInp(el._key));
+    auPaint(box, el.currentTime, el.duration);
   }
   A.tts = {
+    _dur: {}, /* độ dài file đã nghe, để vẽ thanh tua cả khi đang dừng */
+    /* Thanh tua khi đang dừng giữa chừng (trang vẽ lại): đặt trong ô .audio. Chưa nghe lần nào hoặc đã nghe hết thì không có */
+    seekHTML(text) { const k = String(text || '').trim(), t = this._pos[k], d = this._dur[k]; if (!t || !d) return ''; const s = auT(t) + ' / ' + auT(d), v = Math.round(t / d * 1000); return auInp(k).replace('value="0"', `value="${v}" style="--v:${v / 10}%" aria-valuetext="${s}"`).replace('></span>', `>${s}</span>`); },
     _pos: {}, /* bấm dừng rồi nghe tiếp: file chạy tiếp chỗ đang dở (đi thi thì luôn từ đầu) */
     ok: 'speechSynthesis' in window,
     speaking: false,
@@ -289,8 +302,8 @@ window.App = window.App || {};
         this.stop();
         const exam = rate === this.EXAM, el = new Audio(String(text).trim()); el.playbackRate = exam ? 1 : this.speed();
         const key = String(text).trim(), from = exam ? 0 : this._pos[key] || 0;
-        if (from) el.currentTime = from;
-        if (!exam) el.ontimeupdate = () => { if (el._dead) return; this._pos[key] = el.currentTime; auBar(el); };
+        el._key = key; if (from) el.currentTime = from;
+        if (!exam) el.ontimeupdate = () => { if (el._dead) return; this._pos[key] = el.currentTime; if (el.duration > 0) this._dur[key] = el.duration; auBar(el); };
         const bad = () => { if (el._dead) return; el._dead = true; this.speaking = false; this._a = null; A.toast && A.toast((A.UI_TEXT || {}).audioFail || 'Chưa mở được file nghe. Kiểm tra mạng rồi bấm nghe lại.', 'err'); onEnd && onEnd(); };
         el.onerror = bad;
         el.onended = () => { if (el._dead) return; delete this._pos[key]; this.speaking = false; this._a = null; onEnd && onEnd(); };

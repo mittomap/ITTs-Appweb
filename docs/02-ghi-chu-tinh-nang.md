@@ -49,6 +49,12 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - Không có ô admin: đây là hành vi giao diện, không phải nội dung chữ.
 
 ### 1. Khóa học, buổi, phần
+- **Từ 22/12/2026, nội dung lấy từ OLMS** (Pre-VSTEP, VSTEP B1, APTIS A2 đủ buổi; VSTEP B2 buổi 1–4): cách lấy lại, bảng khóa ở docs/06 mục "Nội dung lấy từ OLMS". Buổi OLMS không theo khuôn 5 phần mà theo tài liệu lớp (Mini-test, Reading, Grammar, Pronunciation, Listening, Exam practice, Bài về nhà...). Giao diện kèm theo:
+  - **Trang nhiều câu** (`passage` có `qs`): qua khi đúng từ `RULES.setPass` (70%); câu con sai vẫn vào Sổ câu sai ("Sai câu 2, 5"), màn kết quả không khen như đúng hết (`UI_TEXT.lsSome`). Nút Kiểm tra ghi "Còn n câu chưa làm" (`lsLeft`).
+  - **Bài giảng dạng chữ** (`plain`, `src/js/rich.js`): nhãn Bài giảng, nút "Đã đọc xong"; phần Grammar có bài giảng thì hiện ở Sổ ngữ pháp (`notes.js`).
+  - **File nghe thật**: thanh tua, giờ phút, dừng rồi nghe tiếp đúng chỗ (`A.tts._pos`, `seekHTML`), lỗi mạng thì báo (`UI_TEXT.audioFail`). Điện thoại: trang chỉ có bài nghe thì ô nghe dính dưới thanh đầu trang.
+  - **Trả lời ngắn** (`loose`): đủ 60% số từ của đáp án là đúng; viết tắt hay viết đầy đủ (didn't / did not) đều được.
+  - Tiến độ cũ của các buổi đã thay nội dung được xóa một lần (`contentRev` trong `demo.js`), XP và chuỗi ngày học giữ nguyên.
 - **Mô tả:** Khóa chia theo kỳ thi (VSTEP, APTIS; khóa IELTS đã bỏ) và mục tiêu đầu ra. Mỗi buổi có 5 phần *Vocabulary · Noticing · Grammar · Practice · VSTEP*, cuối buổi có Đáp án có giải thích và Tự đánh giá. Mỗi trang đúng một tương tác (thẻ từ, lý thuyết + câu kiểm tra, lời thoại, trắc nghiệm, đúng/sai, gõ đáp án, ghép câu, nối cặp, Speaking có ghi âm, Writing đếm từ). Thẻ bài kiểu trò chơi: thanh tiến độ, combo, 5 tim, màn hết tim, màn danh hiệu.
 - **Mở khóa (chỉ là gợi ý tiến độ):** mặc định phần sau mở khi phần trước đúng ≥ 90% số trang, buổi sau mở khi buổi trước đạt 90%. Học viên đã mua khóa có quyền mở bất kỳ buổi/phần nào:
   - Thẻ buổi chưa tới lượt ở trang khóa: nhãn bóng đèn "Gợi ý: học xong Buổi n trước" (không còn chữ "Cần đạt"), nút **Mở Buổi n** bên phải; bấm nút hoặc cả thẻ thì hiện hộp hỏi nhẹ (bé khuyên học buổi trước, 3 lựa chọn: Mở buổi này / Học buổi trước / Mở toàn bộ buổi và phần của khóa). Đồng ý thì mở buổi đó (lưu `S.openSes[id]`) và vào học luôn.

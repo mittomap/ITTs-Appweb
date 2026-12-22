@@ -71,6 +71,21 @@ Trang học không thuộc đặc tả vẫn giữ: `cards` (Flashcard), `theory
 
 **Luyện tập:** câu trong `PRACTICE[đề].qs` có thể thêm `kind` (tf, ms, fill, dd, open, hot) với cùng trường như trên. Không có `kind` = trắc nghiệm như cũ. Thi thử giữ đúng dạng đề thật (trắc nghiệm, điền form), không thêm template khác.
 
+**Trường thêm từ 22/12/2026** (nội dung OLMS dùng, trình soạn sửa được):
+
+| Trường | Ở đâu | Nghĩa |
+|---|---|---|
+| `plain: 1` | `passage` | `text` là bài giảng, không phải bài đọc: hiện dạng chữ có `## tiêu đề`, `- gạch đầu dòng`, `\| bảng \|`, `**đậm**` (`src/js/rich.js`), không đánh số đoạn. Không có `qs` thì học viên bấm "Đã đọc xong" |
+| `script` | trang, câu có `audio` là đường dẫn | Lời thoại hiện sau khi làm xong |
+| `img` | trang, câu | Hình kèm đề |
+| `loose: 1` | `open` | Chấm theo ý: giống từ 60% số từ của đáp án là đạt |
+| `hints` | `speak`, `write` | Gợi ý thu gọn, bấm để mở |
+| `max` | `write` | Số từ tối đa nên viết |
+| phần tử thứ 4 của thẻ `cards` | `cards` | Đường dẫn hình của thẻ |
+| `src: 'olms'` | buổi | Buổi lấy từ OLMS (docs/06) |
+
+Trang nhiều câu đạt khi đúng từ `RULES.setPass` (70%, admin › Cài đặt); câu con sai vẫn vào Sổ câu sai.
+
 ### Nhập hàng loạt từ Excel / CSV
 
 Trình soạn › dải câu của một phần › **Nhập nhiều câu** › **Tải file mẫu (CSV)**. Mở bằng Excel hoặc Google Sheet, mỗi dòng một câu, rồi chọn file (hoặc dán) để nhập. Cột của file mẫu:

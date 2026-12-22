@@ -3761,6 +3761,7 @@ button.afi-prog{cursor:pointer}
 
 /* ---------- Bài giảng dạng chữ (A.rich), bộ câu hỏi và file nghe trong buổi học ---------- */
 .rich{font-size:15.5px;line-height:1.65;color:var(--ink)}
+.transcript{white-space:pre-line}
 .rich p{margin:0}
 .rich h5{font-size:16px;margin:8px 0 0;color:var(--ink)}
 .rich h5:first-child{margin-top:0}
@@ -3797,7 +3798,7 @@ button.afi-prog{cursor:pointer}
 .qt-ddw{flex-wrap:wrap}
 .qt-pass .eq.no-p .eq-h{flex-wrap:nowrap;justify-content:space-between;align-items:center}
 .pic-img img{max-width:min(100%,680px)}
-@media (max-width:900px){.qt-pass .au-top{position:sticky;top:8px;z-index:5}.qt-pass .au-top .meta{display:none}}
+@media (max-width:900px){/* .card.quiz đang overflow:hidden làm mất sticky; 129px = thanh đầu trang bài học trên điện thoại */ .card.quiz:has(.au-top){overflow:clip}.qt-pass .au-top{position:sticky;top:137px;z-index:5}.qt-pass .au-top .meta{display:none}}
 @media (max-width:600px){.rich .table-wrap:has(.rich-t.wide){-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}}
 /* Đề luyện Tổng hợp (views/mix.js): danh sách phần, thanh phần dùng lại .mk-step của Thi thử */
 .mx-h{max-width:1280px;margin:0 auto;width:100%;padding:18px clamp(16px,calc(3vw * var(--vf, 1)),32px) 0}

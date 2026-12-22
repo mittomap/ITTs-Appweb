@@ -228,7 +228,7 @@
       if (op.filter((x) => !blank(x)).length < 2) e.push('cần ít nhất 2 phương án');
       if (op.some(blank)) e.push('có phương án để trống');
       if (o.strict && op.length > (multi ? 6 : 4)) e.push(multi ? 'tối đa 6 phương án' : 'tối đa 4 phương án (A–D)');
-      if (new Set(op.map((x) => norm(x))).size !== op.length && !op.some(blank)) e.push('có phương án trùng nhau');
+      if (new Set(op.map((x) => String(x).trim())).size !== op.length && !op.some(blank)) /* so đúng chữ gốc: câu trọng âm AIR-port / air-PORT, câu viết hoa là phương án khác nhau */ e.push('có phương án trùng nhau');
       if (multi) { const a = arr(q.a); if (a.length < 2) e.push('chọn ít nhất 2 đáp án đúng'); if (a.some((x) => !(x >= 0 && x < op.length))) e.push('đáp án ngoài phạm vi'); }
       else if (!(Number.isInteger(q.a) && q.a >= 0 && q.a < op.length)) e.push('chưa chọn đáp án đúng');
     };
@@ -262,7 +262,9 @@
 
   /* ---------- Chấm điểm ---------- */
   const fresh = (q) => (q && q.kind === 'tvideo' ? TV().fresh() : q && q.kind === 'passage' ? { sub: (q.qs || []).map(fresh) } : { pick: null, picks: [], vals: [], at: 0, text: '', sel: [], place: {}, cur: null, said: null, score: null, rec: false, err: '' });
-  const okText = (v, a, acc) => !blank(v) && [a].concat(acc || []).some((x) => !blank(x) && norm(x) === norm(v));
+  /* câu từ 3 từ: viết tắt hay viết đầy đủ (didn't / did not, it's / it is) đều được */
+  const full = (x) => { const t = norm(x); return t.split(' ').length < 3 ? t : t.replace(/\bcan't\b|\bcannot\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/n't\b/g, ' not').replace(/'re\b/g, ' are').replace(/'m\b/g, ' am').replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/\b(it|he|she|that|there|what|where|who|here)'s\b/g, '$1 is'); };
+  const okText = (v, a, acc) => !blank(v) && [a].concat(acc || []).some((x) => !blank(x) && (norm(x) === norm(v) || full(x) === full(v)));
   /* Trả lời ngắn sau bài đọc, nghe (loose): viết đủ ý là đúng, không bắt đúng từng chữ (có từ 60% số từ của một đáp án) */
   const okOpen = (q, s) => okText(s.text, q.a, q.acc) || (!!q.loose && !blank(s.text) && [q.a].concat(q.acc || []).some((x) => sayScore(x, s.text) >= 0.6));
   /* So câu đọc to với câu chuẩn: tỉ lệ từ của câu chuẩn có trong lời nhận được (đúng thứ tự gần đúng) */
@@ -342,7 +344,7 @@
       case 'cat': { const I = catItems(q); return I.map((x, i) => x.t + ' → ' + ((q.groups[s.place[i]] || [])[0] || '?')).join(' · '); }
       case 'ar': return s.said || '';
       case 'tvideo': return TV().userText(q, s);
-      case 'passage': { const p = partial(q, s); return 'Đúng ' + p.right + '/' + p.total + ' câu'; }
+      case 'passage': { const w = (q.qs || []).map((c, i) => (grade(c, s.sub[i]) ? 0 : i + 1)).filter(Boolean); return 'Sai câu ' + w.join(', '); }
       default: return '';
     }
   }
@@ -437,7 +439,7 @@
   function passage(q, s, o) {
     const A = root.App, { esc, icon, rl } = A, c = !!o.checked, K = o.key || 'qt', all = (q.text || []).some((t) => String(t || '').trim()) ? q.text : [], plain = !!q.plain, paras = plain ? [] : all, sc = scriptOf(q); /* chỉ có đoạn nghe: không vẽ ô bài đọc trống; plain = bài giảng, vẽ bằng A.rich */
     if (c && o.cur != null) { /* giữ câu đang xem */ }
-    const pre = (q.audio ? `<div class="audio"><button class="play${s.playing ? ' on' : ''}" data-qa="pplay" data-qi="" aria-label="${s.playing ? 'Dừng' : 'Nghe'}">${s.playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}<div class="meta"><b>${esc(q.title && !paras.length ? q.title : 'Đoạn nghe')}</b>${A.tts.ok ? 'Bấm để nghe. Luyện tập được nghe lại nhiều lần.' : 'Trình duyệt chưa hỗ trợ đọc to, hãy bấm Xem lời thoại.'}</div>${sc ? `<button class="btn btn-sm b-o" data-qa="pscript" data-qi="">${s.script ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button>` : ''}</div>${sc && s.script ? `<div class="transcript">${esc(sc)}</div>` : ''}` : '')
+    const pre = (q.audio ? `<div class="audio"><button class="play${s.playing ? ' on' : ''}" data-qa="pplay" data-qi="" aria-label="${s.playing ? 'Dừng' : 'Nghe'}">${s.playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}<div class="meta"><b>${esc(q.title && !paras.length ? q.title : 'Đoạn nghe')}</b>${A.tts.ok ? 'Bấm để nghe. Luyện tập được nghe lại nhiều lần.' : 'Trình duyệt chưa hỗ trợ đọc to, hãy bấm Xem lời thoại.'}</div>${sc ? `<button class="btn btn-sm b-o" data-qa="pscript" data-qi="">${s.script ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button>` : ''}${A.tts.seekHTML ? A.tts.seekHTML(q.audio) : ''}</div>${sc && s.script ? `<div class="transcript">${esc(sc)}</div>` : ''}` : '')
       + (plain && all.length ? `<div class="theory-box rich">${q.title && !o.noTitle ? `<h4>${esc(q.title)}</h4>` : ''}${A.rich(all)}</div>` : '')
       + (paras.length ? rl.passage({ key: K, title: q.title, paras, num: paras.length > 1 }) : '');
     const Q = q.qs || [], dn = Q.filter((x, i) => done(x, s.sub[i])).length;
