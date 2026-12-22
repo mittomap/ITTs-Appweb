@@ -52,6 +52,7 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
     const own = WHO[who][0]; if (own && own.length) {
       const cid = own[0].cid, txt = async (h) => { await p.hop(h); return p.evaluate(() => document.querySelector('#view').innerText.replace(/\u00a0/g, ' ')); };
       const D = WHO[who][1], T = await p.evaluate((c) => App.courseTotalN(App.findCourse(c)), cid), pc = Math.round(D / T * 100) + '%';
+      await p.evaluate(() => ['itts-ex', 'itts-prog-c'].forEach((k) => sessionStorage.removeItem(k)) || (App.store.get().lastLesson = '')); /* lúc đi link đã vào học APTIS nên khóa đang học đổi theo: đặt lại để xem khóa đầu */
       const home = await txt('#/'), prof = await txt('#/ho-so'), shop = await txt('#/khoa-hoc'), page = await txt('#/khoa-hoc/' + cid), prog = await txt('#/tien-do');
       check(home.includes(`Đã học ${D}/${T} buổi`) && home.includes(pc) && shop.includes(`${D}/${T} buổi`) && (WHO[who][2] < 700 || page.includes(pc)) && prog.includes(`${D}/${T} buổi`), `${who}: tiến độ khóa ${D}/${T} buổi = ${pc} như nhau ở Trang chủ, Khóa học, trang khóa, Tiến độ`);
       const left = (s) => (s.match(/Còn (?:nguyên )?(\d+) ngày/) || [])[1], end = (s) => (s.match(/ết hạn[: ]+(\d\d\/\d\d\/\d{4})/) || [])[1];
