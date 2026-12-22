@@ -26,6 +26,7 @@ Buổi học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTE
 | File | Việc |
 |---|---|
 | `qt.js` | Dạng bài tập (question templates), dùng tiền tố class `qt-` |
+| `qt-them.js` | 8 dạng thêm theo OLMS (`tn, lm, tb, lb, seq, mw, pic, rd`), cắm vào `qt.js` qua `A.qt.ext`, class `qx-`; soạn ở `src/admin/qt-them.js`; kiểm `scripts/qt-them-test.js`. Thêm dạng mới thì thêm vào file này |
 | `rl.js` | Bài Đọc / Nghe dùng chung (đoạn liên quan, thanh số câu, đánh dấu) |
 | `pace.js`, `timing.js`, `examclock.js` | Đo nhịp học, nhận xét thời gian, đồng hồ thi chống gian lận |
 | `sessionsload.js` | Tải sau `dist/bai-<V>.js` |

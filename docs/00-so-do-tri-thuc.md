@@ -41,7 +41,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | `src/css/app.css` | Nền chung | Thêm một khối có chú thích tên luồng, tiền tố class riêng |
 | `src/js/app.js`, `routes.js`, `dev.html`, `admin.html` | Nền chung | Thêm route, `A.url.*`, thẻ `<script>` |
 | `src/js/views/plan.js`, `practice.js`, `mock.js`, `mock-a2.js` | Học VSTEP, APTIS | TOEIC chỉ sửa chỗ viết cứng kỳ thi, thang mục tiêu |
-| `src/js/views/lesson.js`, `qt.js` | Học VSTEP, APTIS | TOEIC gọi `A.qt`; cần sửa `qt.js` thì thử lại cả bài VSTEP, APTIS |
+| `src/js/views/lesson.js`, `qt.js`, `qt-them.js` | Học VSTEP, APTIS | TOEIC gọi `A.qt`; cần sửa `qt.js` thì thử lại cả bài VSTEP, APTIS |
 | `src/js/views/checkout.js` | Trang bán | Luồng [afi] giữ các dòng có `afi` (gói tài trợ) |
 | `scripts/apps-script/mentor.gs` | Hỏi Mentor | Luồng [afi] chỉ giữ hai đoạn rẽ `mentor_afi_` trong `mentorRoute`; `afi.gs` dùng lại `mqRows`, `mqTab`, `mqTxt`, `mqHash`... |
 | `scripts/smoke-test.js` | Nền chung | Thêm bước của luồng mình |

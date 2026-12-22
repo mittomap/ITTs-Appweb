@@ -1,0 +1,89 @@
+/* Kiểm 8 dạng câu hỏi thêm theo OLMS (src/js/qt-them.js, src/admin/qt-them.js). ~40 giây.
+   python3 -m http.server 8765 &  node scripts/qt-them-test.js     (smoke-test.js tự gọi)
+   Học viên (máy tính + điện thoại): làm sai, làm đúng, bàn phím, không tràn ngang, ghi âm có / không có micro.
+   Trình soạn: thêm từng dạng, xóa / kéo mục mà đáp án đi theo, đặt số trên hình. Bài mẫu: TOEIC 450 Buổi 2, phần "Dạng mới". */
+const { chromium } = require('playwright');
+const BASE = process.env.BASE || 'http://localhost:8765/';
+let fail = 0; const ok = (c, n, x) => { if (!c) fail++; console.log((c ? 'ok   ' : 'FAIL ') + n + (c || x === undefined ? '' : '  ·  ' + JSON.stringify(x))); };
+(async () => {
+  const b = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
+  const open = async (w, h, mic) => {
+    const c = await b.newContext({ viewport: { width: w, height: h }, permissions: mic ? ['microphone'] : [] }), p = await c.newPage(), errs = [];
+    p.on('pageerror', (x) => errs.push(x.message)); p.on('dialog', (d) => d.accept()); await p.route(/script\.google/, (r) => r.abort());
+    await p.addInitScript((mic) => { try { sessionStorage.setItem('itts-login', ''); sessionStorage.setItem('itts-tour-off', '1'); localStorage.setItem('itts-admin-tour-off', '1'); } catch (e) { /* bỏ qua */ } if (!mic && navigator.mediaDevices) navigator.mediaDevices.getUserMedia = () => Promise.reject(new Error('NotAllowed')); }, mic);
+    return [p, errs, c];
+  };
+  const PI = 4, SID = 't45s2', HASH = '#/khoa-hoc/toeic-450/buoi-2';
+  const goQ = async (p, gi) => {
+    await p.evaluate(([gi, PI, SID]) => { const L = App.store.lesson(SID); L.parts[PI] = Object.assign(L.parts[PI] || {}, { qi: gi, hearts: 5, res: {}, streak: 0, best: 0, xp: 0, done: false }); location.hash = '#/khoa-hoc'; }, [gi, PI, SID]);
+    await p.waitForTimeout(120); await p.evaluate((h) => { location.hash = h; }, HASH + '/phan-' + (PI + 1)); await p.waitForSelector('[data-act=check]');
+  };
+  /* Trả lời theo đúng (right) hoặc sai, bằng thao tác thật trên trang */
+  const solve = (p, gi, right) => p.evaluate(async ([gi, PI, right]) => {
+    const q = App.sessionsOf('toeic-450')[1].parts[PI].pages[gi], all = (s) => [...document.querySelectorAll(s)], w = () => new Promise((r) => setTimeout(r, 25));
+    const put = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
+    if (q.kind === 'tn') all('.qx-tn .opt')[right ? q.a : (q.a + 1) % 3].click();
+    if (q.kind === 'lm') for (let i = 0; i < q.items.length; i++) { put(all('select[data-qin=lm]')[i], String(right ? q.items[i][1] : (q.items[i][1] + 1) % q.list.length)); await w(); }
+    if (q.kind === 'tb') for (let i = 0; i < q.blanks.length; i++) { const el = all(`input[data-qb="${i}"]`)[0]; if (el) put(el, right ? q.blanks[i][0] : 'xx'); else { const t = all('.bank .tile:not(.ghost)'); (right ? t.find((x) => x.textContent.trim() === q.blanks[i][0]) : t.find((x) => x.textContent.trim() !== q.blanks[i][0])).click(); } await w(); }
+    if (q.kind === 'lb') for (let i = 0; i < q.pins.length; i++) { put(all('.qx-row select')[i], right ? q.pins[i][2] : q.dist[0]); await w(); }
+    if (q.kind === 'seq') for (const t of right ? q.items : [...q.items].reverse()) { all('[data-qa=sqa]').find((x) => x.textContent.trim() === t).click(); await w(); }
+    if (q.kind === 'mw') all('[data-qin=mw]').forEach((e, i) => put(e, right ? q.boxes[i][4] : ''));
+    await w();
+  }, [gi, PI, right]);
+  const student = async (w, h) => {
+    const [p, errs, c] = await open(w, h, true), N = w + 'px ';
+    try {
+      await p.goto(BASE + 'index.html' + HASH); await p.waitForFunction(() => window.App && App.sessionsOf && App.sessionsOf('toeic-450').length > 1);
+      const kinds = await p.evaluate((PI) => App.sessionsOf('toeic-450')[1].parts[PI].pages.map((x) => x.kind), PI);
+      ok(await p.evaluate((k) => Object.keys(App.qt.EXT).every((x) => k.includes(x)), kinds), N + 'bài mẫu có đủ mọi dạng thêm', kinds);
+      for (let gi = 0; gi < kinds.length; gi++) {
+        const k = kinds[gi]; if (k === 'pic' || k === 'rd') continue;
+        for (const right of [false, true]) {
+          await goQ(p, gi); await solve(p, gi, right); const off = await p.isDisabled('[data-act=check]');
+          if (k === 'mw' && !right) { ok(off, N + 'mw: chưa viết thì chưa nộp được'); continue; }
+          await p.click('[data-act=check]'); await p.waitForTimeout(80);
+          const r = await p.evaluate(([gi, PI, SID]) => ({ v: App.store.lesson(SID).parts[PI].res[gi], over: document.documentElement.scrollWidth - innerWidth }), [gi, PI, SID]);
+          ok(r.v === right && r.over <= 0, N + (gi + 1) + ' ' + k + (right ? ': làm đúng' : ': làm sai'), r);
+        }
+      }
+      if (w > 700) { /* bàn phím: xếp câu, dời câu mà con trỏ không rơi về đầu trang */
+        await goQ(p, kinds.indexOf('seq')); await p.focus('[data-qa=sqa]'); await p.keyboard.press('Enter'); await p.keyboard.press('Enter');
+        const n = await p.evaluate(() => [document.querySelectorAll('.qx-seq li.on').length, document.activeElement.dataset.qa]); ok(n[0] === 2 && n[1] === 'sqa', N + 'seq: bấm Enter liên tiếp để xếp', n);
+        await p.focus('[data-qa=sqm][data-qv="1:-1"]'); await p.keyboard.press('Enter'); ok(await p.evaluate(() => document.activeElement.dataset.qa === 'sqm'), N + 'seq: dời câu, con trỏ đi theo');
+      } else { await goQ(p, 2); ok(await p.evaluate(() => getComputedStyle(document.querySelector('.qx-tb td'), '::before').content.includes('Time')), N + 'tb: điện thoại vẫn thấy tên cột'); }
+    } catch (e) { ok(false, N + 'chạy hết', e.message.slice(0, 300)); }
+    ok(!errs.length, N + 'không có lỗi JS', errs); await c.close();
+  };
+  const speak = async (mic) => {
+    const [p, errs, c] = await open(1280, 800, mic), N = mic ? 'có micro: ' : 'không micro: ';
+    try {
+      await p.goto(BASE + 'index.html' + HASH); await p.waitForFunction(() => window.App && App.sessionsOf && App.sessionsOf('toeic-450').length > 1);
+      const gi = await p.evaluate((PI) => { const P = App.sessionsOf('toeic-450')[1].parts[PI].pages, i = P.findIndex((x) => x.kind === 'rd'); P[i].prep = 60; P[i].lim = 2; return i; }, PI);
+      await goQ(p, gi); await p.click('[data-qa=rrec]'); await p.waitForTimeout(400); await p.click('[data-qa=arplay]'); await p.click('[data-qa=rrec]');
+      ok(await p.evaluate(() => !App.tts.speaking), N + 'bắt đầu nói thì giọng mẫu tắt');
+      await p.waitForSelector('[data-act=check]:not([disabled])', { timeout: 6000 }); await p.waitForTimeout(300);
+      ok(!!(await p.$('.qx-audio')) === mic, N + (mic ? 'có bản ghi để nghe lại' : 'không hứa có bản ghi')); await p.click('[data-act=check]'); await p.waitForTimeout(150);
+      ok(!(await p.$('[data-qa=rrec]')), N + 'nộp rồi thì không còn nút ghi');
+    } catch (e) { ok(false, N + 'chạy hết', e.message.slice(0, 300)); }
+    ok(!errs.length, N + 'không có lỗi JS', errs); await c.close();
+  };
+  const admin = async () => {
+    const [p, errs, c] = await open(1440, 900, false), url = (g) => BASE + 'admin.html#/soan/khoa-hoc/toeic-450/1/4/' + g;
+    const at = async (g) => { await p.evaluate((u) => { location.hash = u.split('#')[1]; }, url(g)); await p.waitForTimeout(500); };
+    const pg = async (g) => { await p.waitForTimeout(700); return p.evaluate((g) => { const d = JSON.parse(localStorage.getItem('itts-admin-draft')); return (d.data || d).COURSE_SESSIONS['toeic-450'][1].parts[4].pages[g]; }, g); };
+    try {
+      await p.goto(url(1)); await p.waitForSelector('.st-add', { timeout: 20000 });
+      await p.click(`[data-sa=rm][data-sp*='"list"'][data-i="0"]`); let q = await pg(1); ok(JSON.stringify(q.items.map((x) => x[1])) === '[2,0,-1]', 'soạn lm: xóa một mục, đáp án các câu khác đi theo', q.items);
+      await at(2); await p.click(`[data-sa=rm][data-sp*='"rows"'][data-i="0"]`); q = await pg(2); ok(q.blanks.length === 1 && q.blanks[0][0] === 'factory' && /\{\{1\}\}/.test(q.rows[0][2]), 'soạn tb: xóa một hàng, đáp án hàng còn lại giữ nguyên', q);
+      await p.fill(`[data-sp*='"rows",0,0']`, '{{9}} p.m.'); await p.press(`[data-sp*='"rows",0,0']`, 'Tab'); q = await pg(2); ok(q.rows[0][0] === '{{1}} p.m.' && q.blanks[0][0] === '' && q.blanks[1][0] === 'factory', 'soạn tb: chèn chỗ trống phía trước, đáp án cũ không lệch', q);
+      await at(4); await p.locator('[data-qxmap] .qx-pin').nth(1).click(); q = await pg(4).catch(() => null); ok(await p.evaluate(() => document.querySelectorAll('[data-qxmap] .qx-pin').length === 3 && document.activeElement.value === 'meeting room'), 'soạn lb: bấm số đã có thì tới ô đáp án, không đẻ số mới');
+      const m = p.locator('[data-qxmap]'), pin = await m.locator('.qx-pin').nth(1).boundingBox(); await p.mouse.move(pin.x + 8, pin.y + 8); await p.mouse.down(); await p.mouse.move(pin.x + 60, pin.y + 40, { steps: 4 }); await p.mouse.up(); q = await pg(4); ok(q.pins.length === 3 && q.pins[1][0] > 52, 'soạn lb: kéo số để dời chỗ', q.pins);
+      const bx = await m.boundingBox(); await m.click({ position: { x: bx.width * 0.2, y: bx.height * 0.7 } }); q = await pg(4); ok(q.pins.length === 4, 'soạn lb: bấm chỗ trống thì thêm số', q.pins);
+      const codes = await p.evaluate(() => Object.keys(App.qt.EXT).map((k) => App.qt.EXT[k].code));
+      for (const k of codes) { await p.locator('.st-add').first().scrollIntoViewIfNeeded(); await p.waitForTimeout(150); await p.click('.st-add'); await p.evaluate((k) => [...document.querySelectorAll('.st-menu button')].find((x) => x.textContent.includes(k)).click(), k); await p.waitForTimeout(250); ok((await p.textContent('.st-pageh')).includes(k), 'soạn: thêm dạng ' + k); if (k === 'DESCRIBE_PICTURE') { await p.waitForTimeout(700); await p.reload(); await p.waitForSelector('.st-add', { timeout: 20000 }); ok(!!(await p.$('.st-pic')), 'soạn pic: tải lại trang vẫn còn chỗ chọn tranh'); } }
+    } catch (e) { ok(false, 'trình soạn chạy hết', e.message.slice(0, 300)); }
+    ok(!errs.length, 'trình soạn không có lỗi JS', errs); await c.close();
+  };
+  await Promise.all([student(1280, 800), student(360, 740), speak(true), speak(false), admin()]);
+  await b.close(); console.log(fail ? fail + ' FAILED' : 'all passed'); process.exit(fail ? 1 : 0);
+})();

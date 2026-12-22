@@ -285,3 +285,5 @@ body.st-rzing{cursor:col-resize;user-select:none}body.st-rzing iframe{pointer-ev
 .st-tvm{font-size:13px;color:var(--bad,#c33);margin:8px 0 0}
 .st-tvp footer{display:flex;gap:6px;margin-top:8px;justify-content:center;flex-wrap:wrap}
 @media (max-width:560px){.st-tvp{right:12px;bottom:12px}.st-tvgo{grid-template-columns:1fr;gap:4px}.st-tvp footer .st-btn{padding:0 9px}}
+/* Điền nhãn trên hình: bấm vào hình để đánh số (qt-them.js) */
+.st-qxmap{max-width:520px;cursor:crosshair}

@@ -30,7 +30,7 @@ src/css/app.css       Toàn bộ giao diện app
 src/js/               Lõi: util, routes, store, content, examclock, timing, buddy, bubble, report, account, streak, xp, update, rl (bài Đọc / Nghe dùng chung)...
 src/js/data/          Nội dung: courses, roadmap, vstep, practice*, extra, mock1-5, vtopics, wordpics, examreg
 src/js/views/         Các trang: pages, lesson, practice, qbank, mock, mock-a2, mistakes, wbook, notes, plan, tools, modules*, vtopics, examreg
-src/admin/            admin.js, studio.js (trình soạn), toeic.js (soạn video tương tác), guard.js, flag.js, flag-standalone.js, css
+src/admin/            admin.js, studio.js (trình soạn), toeic.js (soạn video tương tác), qt-them.js (soạn 8 dạng câu thêm theo OLMS), guard.js, flag.js, flag-standalone.js, css
 scripts/              build.sh, các script kiểm thử Playwright, demo-video/ (quay video, tạm dừng), guidebook/ (dựng Sổ tay hướng dẫn bằng ảnh)
 huong-dan/            Sổ tay hướng dẫn bằng ảnh (SINH RA bởi scripts/guidebook/build.js)
 docs/                 Tài liệu bàn giao này
@@ -77,6 +77,7 @@ node scripts/mentor-e2e.js         # khi sửa Hỏi Mentor / Cổng Mentor / me
 node scripts/afi-test.js           # khi sửa tài trợ thành viên, thanh toán, mentor.gs: ba vai, máy chủ giả (~1 phút)
 node scripts/exam-off-test.js      # khi sửa danh sách kỳ thi, khóa: công tắc ẩn kỳ thi (EXAMS.on), ~40 giây
 node scripts/tvideo-test.js        # khi sửa video tương tác TOEIC (tvideo.js, src/admin/toeic.js): YouTube giả, ~30 giây; smoke-test tự gọi
+node scripts/qt-them-test.js       # khi sửa 8 dạng câu thêm (src/js/qt-them.js, src/admin/qt-them.js): học viên + trình soạn, ~40 giây; smoke-test tự gọi
 node scripts/cover-test.js         # khi sửa thẻ khóa / ảnh bìa
 node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ảnh ở /tmp/shots)
 node scripts/pace-test.js          # khi sửa đo tốc độ học (pace.js)

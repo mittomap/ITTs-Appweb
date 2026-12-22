@@ -43,7 +43,7 @@ Câu Đọc có thể ghi đoạn văn chứa đáp án để app làm sáng đo
 
 ## Question template (dạng bài tập theo tài liệu đặc tả)
 
-Bộ phận học thuật gọi các dạng bài là **Question template**. App làm theo "Tài liệu Đặc tả Dạng bài tập (Question Templates) cho IT": 12 template, mỗi câu có `ex` (explanation, hiện sau khi học viên trả lời), câu gõ có đáp án phụ (accepted_answers). Mã nguồn chung: `src/js/qt.js` (tên, chuyển nội dung cũ, kiểm tra lỗi, chấm điểm, giao diện làm bài).
+Bộ phận học thuật gọi các dạng bài là **Question template**. App làm theo "Tài liệu Đặc tả Dạng bài tập (Question Templates) cho IT" (12 template) và thêm 8 dạng có trên OLMS, mỗi câu có `ex` (explanation, hiện sau khi học viên trả lời), câu gõ có đáp án phụ (accepted_answers). Mã nguồn chung: `src/js/qt.js` (tên, chuyển nội dung cũ, kiểm tra lỗi, chấm điểm, giao diện làm bài).
 
 | Mã (question_type) | `kind` trong dữ liệu app | Tên hiện trên giao diện | Trường riêng |
 |---|---|---|---|
@@ -54,12 +54,41 @@ Bộ phận học thuật gọi các dạng bài là **Question template**. App 
 | MATCHING | `match` | Nối cặp | `pairs`: `[[trái, phải], …]` (4–6 cặp), `ro`: thứ tự vế phải |
 | REORDER | `order` | Sắp xếp câu | `a`: câu đúng, `bank`: các ô chữ (tự xáo), `dist`: ô gây nhiễu. Khi nhập có thể ghi `items` (đúng thứ tự) + `dist` |
 | OPEN_ENDED | `open` | Tự luận ngắn | `p`, `s` (không bắt buộc), `a`: đáp án chuẩn nhất, `acc`: đáp án phụ |
-| PASSAGE | `passage` | Bài đọc / nghe | Bài mẹ: `title`, `text` (mảng đoạn) và/hoặc `audio`; `qs`: câu con (mc, ms, tf, fill, dd, open, hot), mỗi câu con có `para` (đoạn liên quan) |
+| PASSAGE | `passage` | Bài đọc / nghe | Bài mẹ: `title`, `text` (mảng đoạn) và/hoặc `audio`; `qs`: câu con (mc, ms, tf, fill, dd, open, hot, tn, lm, tb, lb, seq), mỗi câu con có `para` (đoạn liên quan) |
 | DROPDOWN | `dd` | Chọn từ thả xuống | `s` có `{{1}}`…; `blanks`: `[[đáp án đúng, [lựa chọn sai]], …]`, app tự xáo thứ tự trong ô |
 | HOT_TEXT | `hot` | Chạm chọn từ | `s`: đoạn chữ, từ/cụm từ đúng đặt trong `[[ ]]`, ví dụ `They [[was]] very happy.` |
 | VIDEO_BRANCH | `tvideo` | Video tương tác | `src` (link YouTube), `segs` (đoạn, câu hỏi, đường rẽ); xem `docs/luong/hoc-toeic.md`. Soạn trong trình soạn, không nhập từ Word |
 | CATEGORIZE | `cat` | Phân loại | `groups`: `[[tên nhóm, [thẻ, thẻ]], …]` |
 | AUDIO_RESPONSE | `ar` | Đọc to | `s`: câu mẫu, `audio`: lời đọc mẫu (để trống = giọng máy đọc `s`), `ref`: văn bản chuẩn để chấm (nếu khác `s`) |
+| TRUE_FALSE_NOT_GIVEN | `tn` | Đúng / Sai / Không có thông tin | `s`: mệnh đề, `ctx`: đoạn ngắn (không bắt buộc), `set`: `tf` / `yn`, `a`: 0 đúng, 1 sai, 2 không có |
+| LIST_MATCHING | `lm` | Ghép với danh sách | `list`: danh sách A, B, C… (thừa được), `items`: `[[câu, số thứ tự mục đúng], …]`, `reuse`: một mục dùng nhiều lần |
+| TABLE_COMPLETION | `tb` | Điền bảng, sơ đồ, ghi chú | `look`: `table` / `flow` / `note`, `title`, `head`, `rows` (chỗ trống `{{1}}`), `blanks` như FILL_BLANK |
+| IMAGE_LABEL | `lb` | Điền nhãn trên hình | `pic`: tên tranh trong `art.js` hoặc link ảnh, `pins`: `[[ngang %, dọc %, đáp án, [cách viết khác]], …]`, `dist`: tên gây nhiễu (có thì chọn, không thì gõ) |
+| SENTENCE_ORDERING | `seq` | Sắp xếp đoạn văn | `first`: câu đầu cho sẵn, `items`: các câu đúng thứ tự (app tự xáo) |
+| MULTI_WRITING | `mw` | Viết nhiều ô | `sit`: tình huống, `boxes`: `[[tên, câu hỏi, từ ít nhất, nhiều nhất, bài mẫu], …]`, `checks`: tiêu chí tự chấm |
+| DESCRIBE_PICTURE | `pic` | Tả tranh | `pics`: 1 hoặc 2 tranh, `q`: yêu cầu, `prep`, `lim`: giây, `checks`, `sample` |
+| READ_ALOUD | `rd` | Đọc đoạn văn | `s`: đoạn văn, `prep`, `lim`: giây, `audio`: giọng mẫu riêng, `checks` |
+
+**Đối chiếu với OLMS** (xem ngày 22/12/2026, chỉ đọc; tài khoản xem được đề VSTEP, bài học online và đề IELTS, mục đề APTIS và TOEIC đang trống):
+
+| Tên khối trên OLMS | Dạng trong app |
+|---|---|
+| multipleChoice, chooseTitle, sharedAudioMultipleChoice | `mc`, nhiều câu chung audio thì `passage` |
+| listenAndFillInTheBlanks, fillInBlank, sentenceCompletion, summaryCompletion | `fill` |
+| shortAnswer, openEnded | `open` |
+| reorder | `order` |
+| sentenceOrdering | `seq` |
+| dropdown, hotText, matching, classificationMatching, flashcard, theory | `dd`, `hot`, `match`, `cat`, `cards`, `theory` |
+| vstepReading | `passage` |
+| trueFalseNotGiven, yesNoNotGiven | `tn` |
+| matchingHeading, matchingParagraphInfo, matchingSentenceEnding | `lm` |
+| tableCompletion, flowChartCompletion | `tb` |
+| digramCompletion (diagram) | `lb` |
+| aptisWritingPart1, 3, 4 | `mw` (Part 2: `write`) |
+| speakingVstepAptis | `speak` |
+| describePicture | `pic` |
+| toeicSpeakingPart1 | `rd` |
+
 
 Trang học không thuộc đặc tả vẫn giữ: `cards` (Flashcard), `theory` (Lý thuyết), `dialogue` (Lời thoại), `speak` (Luyện nói), `write` (Luyện viết).
 
@@ -69,7 +98,7 @@ Trang học không thuộc đặc tả vẫn giữ: `cards` (Flashcard), `theory
 
 **Chấm Đọc to:** dùng nhận giọng nói của trình duyệt (Chrome, Edge), so tỉ lệ từ khớp với câu chuẩn, từ 70% là đạt. Trình duyệt không hỗ trợ hoặc không nghe được thì học viên bấm "Tôi đã đọc xong", câu không chấm đúng/sai (giống Luyện nói).
 
-**Luyện tập:** câu trong `PRACTICE[đề].qs` có thể thêm `kind` (tf, ms, fill, dd, open, hot) với cùng trường như trên. Không có `kind` = trắc nghiệm như cũ. Thi thử giữ đúng dạng đề thật (trắc nghiệm, điền form), không thêm template khác.
+**Luyện tập:** câu trong `PRACTICE[đề].qs` có thể thêm `kind` (tf, ms, fill, dd, open, hot, tn, lm, tb, lb, seq) với cùng trường như trên. Không có `kind` = trắc nghiệm như cũ. Thi thử giữ đúng dạng đề thật (trắc nghiệm, điền form), không thêm template khác.
 
 ### Nhập hàng loạt từ Excel / CSV
 
@@ -88,6 +117,8 @@ Trình soạn › dải câu của một phần › **Nhập nhiều câu** › 
 | Từ gây nhiễu | Cách nhau bằng `\|`; DROPDOWN: lựa chọn sai của từng ô |
 | Giải thích, Lời đọc, Đoạn | Như các mục trên |
 
+8 dạng thêm: file mẫu CSV (nút tải trong Nhập nhiều câu) có một dòng ví dụ cho từng dạng, chép dòng đó rồi sửa chữ. IMAGE_LABEL phải đặt số lên hình nên chỉ soạn trong trình soạn.
+
 Nhập được cả file JSON theo đặc tả backend (`question_type`, `prompt_text`, `audio_url`, `payload`, `explanation`, `parent_id`).
 
 ## Công cụ nội bộ: `scripts/import-content.js`
@@ -97,14 +128,14 @@ Bộ tách dùng chung với ô Nhập nhiều câu của trình soạn: `src/ad
 ```
 node scripts/import-content.js tai-lieu.docx --as page          # hoạt động buổi học (mặc định)
 node scripts/import-content.js de-doc.xlsx  --as pq --out q.json # câu đề luyện Đọc
-node scripts/import-content.js --mau mau.csv                     # ghi file mẫu nhập hàng loạt (12 Question template)
+node scripts/import-content.js --mau mau.csv                     # ghi file mẫu nhập hàng loạt (Question template, trừ IMAGE_LABEL)
 node scripts/import-content.js cau-hoi.json                      # JSON backend theo đặc tả → dữ liệu app
 node scripts/import-content.js mau.csv --spec                    # dữ liệu app → JSON backend theo đặc tả (question_type + payload, parent_id)
 ```
 
 | `--as` | Đưa vào | Hình dạng mỗi mục |
 |---|---|---|
-| `page` | `VSTEP_SESSIONS[buổi].parts[phần].pages` | `{kind, instr, p, …, ex}` theo bảng Question template ở trên (12 template + Flashcard) |
+| `page` | `VSTEP_SESSIONS[buổi].parts[phần].pages` | `{kind, instr, p, …, ex}` theo bảng Question template ở trên (20 template + Flashcard) |
 | `pq` | `PRACTICE[đề].qs` (Đọc) | `{p, opts, a, ex, para?}` |
 | `pql` | `PRACTICE[đề].qs` (Nghe) | `{audio, p, opts, a, ex}` |
 | `p1` | `MOCKS[đề].L.p1` | `[audio, câu hỏi, phương án, đáp án, giải thích]` |

@@ -2,7 +2,7 @@
    Một trang trong buổi học: { kind:'tvideo', p, instr, src, segs:[đoạn...], ex }
      src   link YouTube (mọi dạng link, hoặc mã 11 ký tự) hoặc file .mp4 / .webm
      đoạn  { id, name, note, src (để trống = video chung), from, to (giây; to = 0 là tới hết video), ask, goBy, goOk, goNo, next }
-     ask   câu hỏi khi video dừng ở cuối đoạn: một câu theo dạng trong A.qt.SUB (trắc nghiệm, đúng/sai, điền từ...), không có = chạy tiếp luôn
+     ask   câu hỏi khi video dừng ở cuối đoạn: một câu theo dạng trong A.qt.ASK (trắc nghiệm, đúng/sai, điền từ...), không có = chạy tiếp luôn
      goBy  [mã đoạn theo từng phương án] (trắc nghiệm; đúng/sai: 0 = True, 1 = False); goOk / goNo: khi trả lời đúng / sai; next: khi không rẽ
      whyBy [lời giải thích theo từng phương án], hiện ngay sau khi trả lời; ô trống thì dùng ask.ex
      Đoạn giải thích riêng: đoạn KHÔNG có câu hỏi, có next, được goBy / goOk / goNo trỏ tới. Trả lời xong bài giảng tự chuyển sang đoạn đó (RULES.tvBrSecs), hết đoạn thì đi theo next.

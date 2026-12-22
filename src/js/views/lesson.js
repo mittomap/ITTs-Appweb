@@ -15,7 +15,10 @@
     ms: ['Chọn nhiều đáp án', 't-pur'], tf: ['Đúng / Sai', 't-blu'], fill: ['Điền vào chỗ trống', 't-grn'], open: ['Tự luận ngắn', 't-grn'], passage: ['Bài đọc / nghe', 't-blu'],
     dd: ['Chọn từ thả xuống', 't-amb'], hot: ['Chạm chọn từ', 't-red'], cat: ['Phân loại', 't-amb'], ar: ['Đọc to', 't-red'], tvideo: ['Video tương tác', 't-red']
   };
+  /* Dạng thêm (qt-them.js): tên, màu nhãn khai cùng dạng */
+  Object.values((A.qt && A.qt.EXT) || {}).forEach((t) => { KIND[t.k] = [t.name, t.tone || 't-blu']; });
   const QT = (k) => A.qt && A.qt.owns(k);
+  const XT = (q) => (A.qt && A.qt.EXT[q.kind]) || {};
   const TROPHY = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v5M8 21h8"/></svg>';
   const X = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
   const PREV = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
@@ -49,7 +52,9 @@
     /* Trạng thái làm bài của các Question template dùng qt.js */
     /* Video tương tác: chỗ đang xem dở, câu đã trả lời giữ trong tiến độ buổi (L.tv), rời trang quay lại xem tiếp */
     const tvKey = () => L.part + ':' + PS(L.part).qi;
-    const QX = () => G.x || (G.x = page().kind === 'tvideo' ? ((L.tv = L.tv || {})[tvKey()] = L.tv[tvKey()] || A.qt.fresh(page())) : A.qt.fresh(page()));
+    const QX = () => G.x || (G.x = page().kind === 'tvideo' ? ((L.tv = L.tv || {})[tvKey()] = L.tv[tvKey()] || A.qt.fresh(page())) : mwLoad(A.qt.fresh(page())));
+    /* Viết nhiều ô: bài đang viết giữ trong tiến độ buổi như Luyện viết */
+    const mwLoad = (x) => { const w = page().kind === 'mw' && (L.writing || {})[tvKey()]; if (Array.isArray(w)) x.vals = w.slice(); return x; };
 
     /* ---------- tiến độ chung ---------- */
     const flat = A.flatPages(S);
@@ -158,6 +163,7 @@
       if (q.kind === 'cards') return G.flipped.length === q.items.length ? 'Đã xem hết' : `Lật ${q.items.length - G.flipped.length} thẻ nữa`;
       if (q.kind === 'speak') return 'Xong, xem bài mẫu';
       if (q.kind === 'write') return 'Nộp bài';
+      if (XT(q).doneLabel) return XT(q).doneLabel;
       return 'Kiểm tra';
     }
     function opts(q) {
@@ -179,7 +185,7 @@
       const c = G.checked;
       if (q.kind === 'tvideo') return A.qt.body(q, QX(), { checked: c });
       if (q.kind === 'passage') return A.qt.body(q, QX(), { checked: c, key: 'ls:' + sid + ':' + L.part + ':' + PS(L.part).qi });
-      if (QT(q.kind)) return `<div class="q-body">${q.audio && q.kind !== 'ar' ? audioBox(q.audio, 'Đoạn ghi âm') : ''}${A.qt.body(q, QX(), { checked: c, main: true })}</div>`;
+      if (QT(q.kind)) return `<div class="q-body">${q.audio && q.kind !== 'ar' && !XT(q).ownsAudio ? audioBox(q.audio, 'Đoạn ghi âm') : ''}${A.qt.body(q, QX(), { checked: c, main: true })}</div>`;
       if (q.kind === 'mc') {
         let pre = '';
         /* Bài đọc: bấm vào câu hỏi thì đoạn liên quan sáng lên; làm xong thì tự sáng đoạn chứa đáp án */
@@ -253,16 +259,16 @@
         if (q.kind === 'tvideo') return `<div class="foot row"><button class="btn b-o" data-act="next">Bỏ qua</button><span class="muted tv-foot">${esc((A.UI_TEXT || {}).tvFoot || 'Xem hết video để ghi nhận kết quả')}</span></div>`;
         return `<div class="foot row"><button class="btn b-o" data-act="next">Bỏ qua</button>${q.kind === 'match' ? `<button class="btn b-x" disabled>${checkLabel(q)}</button>` : `<button class="btn ${can ? 'b-g' : 'b-x'}" data-act="check" ${can ? '' : 'disabled'}>${checkLabel(q)}</button>`}</div>`;
       }
-      const soft = ['cards', 'speak', 'write'].includes(q.kind) || (q.kind === 'ar' && A.qt.soft(q, QX()));
-      const pp = q.kind === 'passage' || q.kind === 'tvideo' ? A.qt.partial(q, QX()) : null;
+      const soft = ['cards', 'speak', 'write'].includes(q.kind) || (QT(q.kind) && A.qt.soft(q, QX()));
+      const pp = QT(q.kind) ? A.qt.partial(q, QX()) : null;
       if (G.rv) return `<div class="fb-bar ok"><div class="m">${cam('ok')}<div><strong>${esc((A.UI_TEXT || {}).tvRv || 'Ôn xong video!')}</strong><p>${pp.total ? `Lần này đúng ${pp.right}/${pp.total} câu. ` : ''}${esc((A.UI_TEXT || {}).tvRvX || 'Kết quả ghi nhận vẫn là lần làm đầu.')}</p></div></div><button class="btn b-g" data-act="next">Tiếp tục</button></div>`;
       if (G.res === true) {
         const combo = ps.streak >= 3 && !soft;
-        const msg = soft ? ({ cards: 'Xem hết thẻ rồi!', speak: 'Nói xong rồi, giỏi lắm!', write: 'Đã nộp bài!', ar: 'Đọc xong rồi, giỏi lắm!' }[q.kind]) : A.line('ok', ps.qi);
-        const extra = pp ? `<p>${!pp.total ? 'Bạn đã xem hết video.' : pp.right === pp.total ? `Đúng cả ${pp.total}/${pp.total} câu.` : `Đúng ${pp.right}/${pp.total} câu.`}${q.ex ? ' ' + esc(q.ex) : ''}</p>` : q.kind === 'ar' && soft ? '<p>Nghe lại giọng đọc mẫu để so cách phát âm nhé.</p>' : q.kind === 'speak' ? `<p><b>Bài mẫu:</b> ${esc(q.sample)}</p>` : q.kind === 'write' ? `<p>Bạn viết ${A.words(G.text)} từ. Mở mục Đáp án bên dưới để so với bài mẫu.</p>` : q.kind === 'cards' ? '<p>Giờ làm bài tập để nhớ lâu hơn nhé.</p>' : `<p>${esc(q.ex)}</p>`;
+        const msg = soft ? ({ cards: 'Xem hết thẻ rồi!', speak: 'Nói xong rồi, giỏi lắm!', write: 'Đã nộp bài!', ar: 'Đọc xong rồi, giỏi lắm!' }[q.kind] || XT(q).doneMsg) : A.line('ok', ps.qi);
+        const extra = pp ? `<p>${!pp.total ? 'Bạn đã xem hết video.' : pp.right === pp.total ? `Đúng cả ${pp.total}/${pp.total} câu.` : `Đúng ${pp.right}/${pp.total} câu.`}${q.ex ? ' ' + esc(q.ex) : ''}</p>` : q.kind === 'ar' && soft ? '<p>Nghe lại giọng đọc mẫu để so cách phát âm nhé.</p>' : q.kind === 'speak' || q.kind === 'pic' ? `<p><b>Bài mẫu:</b> ${esc(q.sample)}</p>` : q.kind === 'mw' ? `<p>${esc((A.UI_TEXT || {}).qxMwDone || 'Bài mẫu hiện dưới từng ô để bạn so.')}</p>` : q.kind === 'rd' ? `<p>${esc(q.ex || (A.UI_TEXT || {}).qxRdDone || 'Nghe giọng mẫu rồi nghe lại bài của bạn để so.')}</p>` : q.kind === 'write' ? `<p>Bạn viết ${A.words(G.text)} từ. Mở mục Đáp án bên dưới để so với bài mẫu.</p>` : q.kind === 'cards' ? '<p>Giờ làm bài tập để nhớ lâu hơn nhé.</p>' : `<p>${esc(q.ex)}</p>`;
         return `<div class="fb-bar ok"><div class="m">${cam(combo ? 'combo' : 'ok')}<div><strong>${msg}<span class="xp-pill" style="background:var(--grn)">+${G.gain} XP</span></strong>${combo ? `<p style="color:var(--orgI);font-weight:700">${A.line('combo', ps.streak, ps.streak)}</p>` : ''}${extra}</div></div><button class="btn b-g" data-act="next">Tiếp tục</button></div>`;
       }
-      if (pp) return `<div class="fb-bar no"><div class="m">${cam('sad')}<div><strong>${A.line('no', ps.qi)}<span class="xp-pill" style="background:#E03131">−1 tim</span></strong><p>Bạn đúng <b>${pp.right}/${pp.total}</b> câu. Xem lời giải từng câu ở trên.${q.ex ? ' ' + esc(q.ex) : ''}</p><p class="bd-tease">${A.line('tease', ps.qi + 1)}</p></div></div><button class="btn b-r" data-act="next">Tiếp tục</button></div>`;
+      if (pp) return `<div class="fb-bar no"><div class="m">${cam('sad')}<div><strong>${A.line('no', ps.qi)}<span class="xp-pill" style="background:#E03131">−1 tim</span></strong><p>Bạn đúng <b>${pp.right}/${pp.total}</b> câu. ${XT(q).k ? esc((A.UI_TEXT || {}).qxFix || 'Đáp án đúng ghi ngay cạnh chỗ sai.') : 'Xem lời giải từng câu ở trên.'}${q.ex ? ' ' + esc(q.ex) : ''}</p><p class="bd-tease">${A.line('tease', ps.qi + 1)}</p></div></div><button class="btn b-r" data-act="next">Tiếp tục</button></div>`;
       const ans = q.kind === 'match' ? `Bạn nối sai ${G.miss} lần, lần sau nối một phát ăn ngay nhé.` : esc(q.ex);
       return `<div class="fb-bar no"><div class="m">${cam('sad')}<div><strong>${A.line('no', ps.qi)}<span class="xp-pill" style="background:#E03131">−1 tim</span></strong><p>Đáp án đúng: <b>${esc(answerText(q))}</b>. ${ans}</p><p class="bd-tease">${A.line('tease', ps.qi + 1)}</p></div></div><button class="btn b-r" data-act="next">Tiếp tục</button></div>`;
     }
@@ -308,8 +314,8 @@
           <button class="nav" data-act="prev" aria-label="Hoạt động trước" ${ps.qi === 0 ? 'disabled' : ''}>${PREV}</button>
           <button class="nav" data-act="next" aria-label="Hoạt động tiếp theo">${icon.next()}</button></div>
         <div class="qb"><div class="row" style="align-items:flex-start"><span class="tag up ${(KIND[q.kind] || ['', 't-gray'])[1]}">${esc(label)}</span>${A.hintBtn ? A.hintBtn('kind:' + q.kind) : ''}${L.redoN ? `<span class="tag t-amb">Ôn câu sai ${L.redoAt}/${L.redoN}</span>` : ps.redo && ps.redo.includes(ps.qi) ? `<span class="tag t-amb">Làm lại câu sai ${ps.redo.indexOf(ps.qi) + 1}/${ps.redo.length}</span>` : ''}<div class="qb-acts">${A.askBtn('data-act="askmentor"')}${A.reportBtn({ where: `Buổi ${S.no} · Phần ${L.part + 1} (${part().name}) · Hoạt động ${ps.qi + 1}`, key: CID === A.MAIN_COURSE ? 'VSTEP_SESSIONS' : 'COURSE_SESSIONS', path: (CID === A.MAIN_COURSE ? [] : [CID]).concat([SS.indexOf(S), 'parts', L.part, 'pages', ps.qi]) })}</div></div>
-          <h3>${esc(prompt)}</h3>${G.checked ? '' : (A.hintSay ? A.hintSay((ps.qi === 0 ? ['part:' + part().key] : []).concat('kind:' + q.kind), sid + ':' + L.part + ':' + ps.qi) : '') || A.buddySay('think', ps.qi + L.part)}${sub}${q.ctx ? `<div class="sent">${esc(q.ctx)}</div>` : ''}${showS ? `<div class="sent">${esc(q.s)}</div>` : ''}${q.img ? `<div class="pic"><img src="${esc(q.img)}" alt="" loading="lazy"></div>` : ''}
-          ${q.pic && A.art[q.pic] ? `<div class="pic"><div>${A.art[q.pic]()}</div></div>` : ''}
+          <h3>${esc(prompt)}</h3>${G.checked ? '' : (A.hintSay ? A.hintSay((ps.qi === 0 ? ['part:' + part().key] : []).concat('kind:' + q.kind), sid + ':' + L.part + ':' + ps.qi) : '') || A.buddySay('think', ps.qi + L.part)}${sub}${q.ctx ? `<div class="sent${showS ? ' ctx' : ''}">${esc(q.ctx)}</div>` : ''}${showS ? `<div class="sent">${esc(q.s)}</div>` : ''}${q.img ? `<div class="pic"><img src="${esc(q.img)}" alt="" loading="lazy"></div>` : ''}
+          ${q.pic && q.kind !== 'lb' && A.art[q.pic] ? `<div class="pic"><div>${A.art[q.pic]()}</div></div>` : ''}
           ${q.kind === 'mc' && (q.passage || q.audio) ? '' : ''}</div>
         ${body(q)}
         ${footer(q, ps)}
@@ -352,7 +358,7 @@
     /* ---------- hành động ---------- */
     function finish(right, gain) {
       const ps = PS(L.part), q = page();
-      const soft = ['cards', 'speak', 'write'].includes(q.kind) || (q.kind === 'ar' && A.qt.soft(q, QX()));
+      const soft = ['cards', 'speak', 'write'].includes(q.kind) || (QT(q.kind) && A.qt.soft(q, QX()));
       ps.res[ps.qi] = right; G.checked = true; G.res = right;
       if (A.mistakes && !soft) A.mistakes.record(sid, L.part, ps.qi, q, right, G);
       if (!soft) { ps.streak = right ? ps.streak + 1 : 0; ps.best = Math.max(ps.best, ps.streak); }
@@ -381,7 +387,7 @@
     function check() {
       const q = page(); if (!q || G.checked || !canCheck(q)) return;
       stopAll(); G.running = false; G.playing = false;
-      if (q.kind === 'ar' && A.qt.soft(q, QX())) finish(true, 10);
+      if (QT(q.kind) && A.qt.soft(q, QX())) finish(true, 10 + Object.values(QX().ck || {}).filter(Boolean).length * 2);
       else if (QT(q.kind)) { const pp = A.qt.partial(q, QX()); if (q.kind === 'tvideo' && L.tv) delete L.tv[tvKey()]; finish(A.qt.grade(q, QX()), pp ? pp.right * 5 + 5 : null); }
       else if (q.kind === 'mc' || q.kind === 'theory' || q.kind === 'dialogue') finish(G.picked === q.a);
       else if (q.kind === 'order') finish(norm(G.sel.map((i) => q.bank[i]).join(' ')) === norm(q.a));
@@ -482,7 +488,7 @@
           return;
         }
         const q = page(), ps = PS(L.part);
-        if (d.qa && QT(q.kind)) { if (G.checked && !['pplay', 'pscript', 'arplay'].includes(d.qa)) return; if (!A.qt.click(q, QX(), d, draw)) return; if (d.qa === 'pplay' || d.qa === 'arplay') G.playing = false; }
+        if (d.qa && QT(q.kind)) { if (G.checked && !['pplay', 'pscript', 'arplay', 'ck'].includes(d.qa)) return; if (!A.qt.click(q, QX(), d, draw)) return; if (d.qa === 'pplay' || d.qa === 'arplay') G.playing = false; }
         else if (d.pick != null && !G.checked) G.picked = +d.pick;
         else if (d.add != null && !G.checked && !G.sel.includes(+d.add)) G.sel.push(+d.add);
         else if (d.rm != null && !G.checked) G.sel.splice(+d.rm, 1);
@@ -563,11 +569,11 @@
           return;
         }
         else return;
-        draw();
+        draw(); if (d.qa && page() === q) A.qt.refocus(root, d);
       },
       onInput(e) {
         const t = e.target;
-        if (t.dataset && t.dataset.qin != null) { if (!G.checked && page() && QT(page().kind)) { A.qt.input(page(), QX(), t); updateCheck(); } return; }
+        if (t.dataset && t.dataset.qin != null) { if (!G.checked && page() && QT(page().kind)) { A.qt.input(page(), QX(), t); if (page().kind === 'mw') { L.writing = L.writing || {}; L.writing[tvKey()] = QX().vals.slice(); clearTimeout(A._wDraftT); A._wDraftT = setTimeout(() => store.save(), 400); } updateCheck(); } return; }
         if (t.id === 'ans') { G.typed = t.value; updateCheck(); }
         if (t.id === 'essay') {
           G.text = t.value; const n = A.words(G.text), q = page(), wc = document.getElementById('wc');
