@@ -51,7 +51,7 @@
       next: 'Sẵn sàng thi: thi thử lần 2 (buổi 15) đạt trung bình 4 kỹ năng từ 6.0 (tổng từ 24 điểm, không dựa vào làm tròn) và không kỹ năng nào dưới 5.0. Nếu chưa đạt, bạn học tiếp khóa VSTEP B2 hoặc luyện thêm kỹ năng còn yếu.'
     },
     'aptis-a2': {
-      name: 'APTIS Foundation – nền A2', from: 'A1', to: 'A2',
+      name: 'APTIS A1 → A2, học nền', from: 'A1', to: 'A2',
       who: 'Bạn có kết quả kiểm tra đầu vào chưa đủ điểm vào khóa B1.',
       focus: ['Ngữ pháp, từ vựng A1–A2 theo English File', 'Mỗi buổi 1 phần làm quen dạng đề Aptis bấm giờ', 'Core mini-test tích lũy mỗi buổi', 'Ghi âm Nói hằng tuần, giữ danh sách lỗi'],
       can: ['Dùng đúng ngữ pháp A1–A2 và khoảng 1.000 từ thông dụng', 'Làm chắc Đọc Part 1–2, tìm được ai nghĩ gì trong bài ngắn', 'Bắt đúng số, giờ, giá, địa điểm khi nghe', 'Nói đủ ý, đúng giờ Part 1 (30 giây) và Part 2 (45 giây)', 'Làm đúng Viết Part 1–2, viết email thân mật khoảng 50 từ'],
@@ -60,8 +60,8 @@
       next: 'Lên khóa B1 khi Core từ 30/50, Nói và Viết Part 1–2 đủ ý, đúng giờ.'
     },
     'aptis-b1': {
-      name: 'APTIS B1 Target', from: 'A2', to: 'B1',
-      who: 'Đã hoàn thành Foundation, hoặc kiểm tra đầu vào A2 (Core từ 30/50).',
+      name: 'APTIS A2 → B1', from: 'A2', to: 'B1',
+      who: 'Đã học xong chặng A1 → A2, hoặc kiểm tra đầu vào A2 (Core từ 30/50).',
       focus: ['Ngữ pháp, từ vựng B1: thì, so sánh, câu điều kiện, bị động, collocation', 'Đủ 5 phần thi Aptis: Core, Đọc, Nghe, Nói, Viết', 'Đề luyện đúng dạng đề Aptis cho Mini Test và Mock', 'Tự chấm Nói, Viết theo thang 0–5 của Hội đồng Anh'],
       can: ['Đạt B1 ở cả 4 kỹ năng, Core từ 35/50', 'Đọc chắc Part 1–3, làm phần lớn Part 4 trong 35 phút', 'Nghe ra thông tin, ý kiến, thái độ, ý định ở Part 1–4', 'Nói đủ giờ cả 4 phần, có lý do, ví dụ; nói 2 phút ở Part 4', 'Viết đủ 4 phần trong 50 phút, phân biệt văn phong thân mật và trang trọng'],
       booksHead: 'Bài học soạn theo', books: 'English File Pre-intermediate (Oxford), Aptis General Practice Tests (Hội đồng Anh). Bài đã có sẵn trong app, bạn không cần mua sách.',
@@ -69,10 +69,10 @@
       next: 'Đăng ký thi B1 khi Mock cuối khóa đạt B1 cả 4 kỹ năng và Core từ 35/50.'
     },
     'aptis-b1ft': {
-      name: 'APTIS B1 Fast Track', from: 'A2+', to: 'B1',
+      name: 'APTIS A2+ → B1, nhịp nhanh', from: 'A2+', to: 'B1',
       who: 'Đã có nền khá: Core từ 35/50, ít nhất 2 kỹ năng đạt B1, không kỹ năng nào dưới A2.',
       focus: ['Lộ trình rút gọn 16 buổi, đi thẳng vào dạng đề', 'Tập trung kỹ năng còn dưới B1', 'Mini Test và Mock bằng đề mẫu Hội đồng Anh'],
-      can: ['Đầu ra như khóa B1 Target: B1 cả 4 kỹ năng, Core từ 35/50'],
+      can: ['Đầu ra như chặng A2 → B1: B1 cả 4 kỹ năng, Core từ 35/50'],
       books: 'Aptis Candidate Guide + Aptis General Practice Tests (Hội đồng Anh)',
       checks: [['Buổi 8', 'Mock giữa khóa'], ['Buổi 15', 'Mock cuối khóa']],
       next: 'Đăng ký thi B1 khi Mock cuối khóa đạt B1 cả 4 kỹ năng.'

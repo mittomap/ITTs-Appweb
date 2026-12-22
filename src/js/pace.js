@@ -209,7 +209,7 @@
       if (S.R == null) {
         const done = MIN_ALL - S.need;
         /* Thời lượng buổi đo xong trước (đủ 3 phần), so từng dạng câu cần nhiều bài hơn: nói đúng cái nào đã có */
-        if (f !== 1) return `${head}<p class="muted" style="font-size:14px;margin:0">${esc(A.uiTx('paceHalf', { phut: pace.mins(A.lessonMins(A.myCourse() || A.MAIN_COURSE)), n: S.need }))} <a href="#/lo-trinh">Xem lộ trình</a></p>${foot}`;
+        if (f !== 1) return `${head}<p class="muted" style="font-size:14px;margin:0">${esc(A.uiTx('paceHalf', { phut: pace.mins(A.sesMins(A.myCourse() || A.MAIN_COURSE)), n: S.need }))} <a href="#/lo-trinh">Xem lộ trình</a></p>${foot}`;
         return `${head}<p class="muted" style="font-size:14px;margin:0">App đang tìm hiểu tốc độ học của bạn. Khi bạn làm thêm khoảng ${S.need} hoạt động trong bài học${A.testGroups && A.PRACTICE.some((t) => A.myExams(A.examList()).includes(A.examOf(t))) ? ' hoặc Luyện tập' : ''}, app sẽ chỉnh lộ trình và gợi ý cho hợp với bạn.</p>
           <div class="bar" role="img" aria-label="Đã có ${done}/${MIN_ALL} hoạt động"><i style="width:${Math.round(done / MIN_ALL * 100)}%"></i></div>${foot}`;
       }
@@ -217,7 +217,7 @@
       tips.push(S.R <= 0.8 ? 'Bạn làm bài nhanh hơn dự kiến. Bạn dùng thời gian còn lại để đọc kỹ giải thích và làm lại câu sai nhé.'
         : S.R <= 1.25 ? 'Tốc độ làm bài của bạn đúng như dự kiến, bạn cứ giữ đều như vậy nhé.'
         : 'Bạn cần nhiều thời gian hơn dự kiến một chút. Không sao cả, lộ trình đã tính thêm thời gian cho bạn.');
-      if (f !== 1) tips.push(`Lộ trình đã được chỉnh theo tốc độ học thật của bạn, mỗi buổi trên app khoảng <b>${pace.mins(A.lessonMins ? A.lessonMins(A.myCourse() || A.MAIN_COURSE) : 45)} phút</b> thay vì ${A.lessonMins ? A.lessonMins(A.myCourse() || A.MAIN_COURSE) : 45} phút. <a href="#/lo-trinh">Xem lộ trình</a>`);
+      if (f !== 1) tips.push(`Lộ trình đã được chỉnh theo tốc độ học thật của bạn, mỗi buổi khoảng <b>${pace.mins(A.sesMins ? A.sesMins(A.myCourse() || A.MAIN_COURSE) : 120)} phút</b> thay vì ${A.sesMins ? A.sesMins(A.myCourse() || A.MAIN_COURSE) : 120} phút. <a href="#/lo-trinh">Xem lộ trình</a>`);
       const slow = S.kinds.filter((k) => k.slow).sort((a, b) => b.Rk - a.Rk).slice(0, 2), rushy = S.kinds.filter((k) => k.rushy && !k.slow).slice(0, 1);
       slow.forEach((k) => tips.push(`Dạng <b>${esc(k.name)}</b> đang cần nhiều thời gian hơn các dạng khác. ${pace.advice(k)}`));
       rushy.forEach((k) => tips.push(`Dạng <b>${esc(k.name)}</b>: ${pace.advice(k)}`));
