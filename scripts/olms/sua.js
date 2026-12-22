@@ -21,6 +21,12 @@ const TR = { 'aptis-a2/1/vocab': /^Nhìn tranh và nghe\. Điền vào bóng nó
 const VI = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữự]/gi;
 const viet = (t) => { const w = String(t).split(/\s+/).length, n = (String(t).match(VI) || []).length; return n / Math.max(1, w) > 0.45; };
 const CUT = [
+  /* lớp học có nộp bài; app tự học không có chỗ nộp */
+  [/\s*(?:🎙\s*)?Nộp trước Buổi \d+:[\s\S]*$/g, ''], [/: nộp bài(?=\.| ·)/g, ': đạt yêu cầu'], [/ rồi mới nộp\./g, ' rồi tự chấm lại.'], [/Nộp ảnh bài, ghi số từ và thời gian\./g, 'Ghi lại số từ và thời gian.'], [/trước khi nộp bài viết/g, 'trước khi viết bài'],
+  [/\s*(?:Buổi này|Khoá B2 Buổi 1) không có file nghe\./g, ''], [/Khoanh (?=A, B)/g, 'Chọn '], [/Làm xong mới lật (\d+) thẻ flashcard bên dưới/g, 'Làm xong mới lật $1 thẻ từ ở trang sau'], [/lần 2 làm câu 7–9/g, 'lần 2 làm các câu ở trang sau'],
+  [/Câu \d+–\d+ luyện từng câu/g, 'Các bước đầu luyện từng câu'], [/Câu \d+ là thi thử/g, 'Trang cuối là thi thử'], [/(mỗi mở bài) \d ô/g, '$1 theo các tiêu chí'],
+  [/Bấm nghe lại ◀ (Talk \d) ở trên một lần nữa/g, 'Nghe lại $1 một lần nữa'], [/\s*Đoạn 1: để ý “I’ll give them that[\s\S]*$/g, ''], [/Đọc lướt cả bài, tô màu trong đầu, rồi viết 1 câu (\([^)]*\)) dự đoán thái độ của tác giả/g, 'Nhớ lại những từ vừa tô màu, rồi viết 1 câu $1 tóm lại thái độ của tác giả'],
+  [/Bấm nghe ◀ Đoạn ghi âm ở trên\.?/g, 'Bấm nghe đoạn ghi âm.'],
   [/\s*\((?:lựa chọn )?(?:do )?(?:Academic|trung tâm) soạn(?: thêm)?\)/gi, ''], [/\s*\((?:nhân vật|câu chuyện|nội dung) do trung tâm soạn\)/gi, ''], [/\s*\(Academic soạn thêm\)/gi, ''],
   [/\s*\(cần chèn hình[^)]*\)/gi, ''], [/,?\s*\(?hình trong tài liệu\)?|\s*\(trong tài liệu\)/gi, ''],
   [/(?:^|(?<=[.!?\n·…]))\s*(?:🎙\s*)?(?:Bài nộp giáo viên|Nộp file ghi âm(?: cho giáo viên)?|Nộp giáo viên(?: chữa| chấm)?|Chụp ảnh bài làm (?:để nộp|nộp giáo viên)|Bài tự nói, nộp giáo viên)[^.\n]*\.?/gi, ''],
@@ -42,7 +48,18 @@ const isSet = (g) => g.kind === 'passage' && !(g.text || []).length;
 const HINT = /\s*(?:\n|(?<=[.!?”)]) )Gợi ý\s*:\s*([\s\S]*)$/;
 
 module.exports = (R, log) => {
-  const each = (f) => Object.keys(R).forEach((c) => R[c].forEach((s) => { if (s.src === 'olms') s.parts.forEach((p) => f(p, c + '/' + s.no + '/' + p.key, s, c)); }));
+  const each = (f) => Object.keys(R).forEach((c) => R[c].forEach((s) => { if (s.src === 'olms') s.parts.forEach((p) => {
+    /* một bài nhập kiểu lạ không được làm hỏng cả lượt: bài đó bị giữ lại, cap-nhat.js báo */
+    if (p._hong) return; try { f(p, c + '/' + s.no + '/' + p.key, s, c); } catch (e) { p._hong = 1; log('không chỉnh được bài', c + '/' + s.no + '/' + p.key + ': ' + e.message); }
+  }); }));
+  /* 0. VSTEP B2: bài N trên OLMS = Phần N trong app, nên đổi "bài 8" thành "Phần 8" (dấu \u2060 giữ số khỏi luật "phần trước" ở CUT, bỏ ở cuối).
+     Không đụng "Phần 1–4" của đề thi, "bài đọc 3–4", "thân bài 2" */
+  const walk = (o, f) => { if (Array.isArray(o)) o.forEach((x, i) => { if (typeof x === 'string') o[i] = f(x); else walk(x, f); }); else if (o && typeof o === 'object') Object.keys(o).forEach((k) => { if (k[0] === '_' || k === 'audio' || k === 'img' || k === 'key') return; if (typeof o[k] === 'string') o[k] = f(o[k]); else walk(o[k], f); }); };
+  Object.keys(R).filter((c) => c === 'vstep-b2').forEach((c) => R[c].forEach((s) => {
+    const n = s.parts.length, SO = /(?<![\p{L}\d]|mở )(?:[Bb]ài|[Pp]hần) (\d{1,2})(?:[a-h](?![\p{L}\d]))?(?:(–| và (?:bài |phần )?)(\d{1,2}))?(?!\d|[.:]\d|[%/]| từ(?! vựng)| phút| câu| ô(?!n))/gu;
+    const f = (x) => x.replace(SO, (m, a, b, d) => (Math.max(+a, +d || 0) < 5 || Math.max(+a, +d || 0) > n ? m : 'Phần \u2060' + a + (d ? (b[0] === '–' ? '–\u2060' : ' và Phần \u2060') + d : '')));
+    s.parts.forEach((p) => { p.tips = p.tips.map(f); p.pages.forEach((g) => { walk(g.text || [], f); ['p', 'instr', 'prompt', 'q', 'ex'].forEach((k) => { if (typeof g[k] === 'string') g[k] = f(g[k]); }); }); });
+  }));
   /* 1. bài đọc nằm sau câu hỏi */
   each((p) => {
     for (let i = 0; i < p.pages.length; i++) {
@@ -54,6 +71,36 @@ module.exports = (R, log) => {
       if (g.kind === 'passage') p.pages[i] = { ...g, ...src }; else { const { instr, audio, ...q } = g; p.pages[i] = { kind: 'passage', p: instr || q.p, ...src, ...(audio ? { audio } : {}), qs: [{ ...q, p: instr ? q.p : '' }] }; }
       p.pages[i].p = p.pages[i].p.replace(/ ở trên/g, ''); p.pages.splice(j, 1);
     }
+  });
+  /* 1b. viết theo từng bước "Bước 3/12": đề bài nằm ở trang trước → nhắc lại đề ngay trong từng bước */
+  each((p) => {
+    let de = '';
+    p.pages.forEach((g) => {
+      if (g.kind === 'passage' && g.text) { const m = /Đề/.test([g.title, ...g.text].join(' ')) && g.text.join('\n').match(/\*\*([A-Z][^*]{60,400})\*\*/); if (m) de = m[1].trim(); }
+      else if (g.kind === 'write' && de && /Bước \d+\/\d+/.test(g.prompt || '') && !g.prompt.includes(de)) g.prompt = 'Đề: ' + de + '\n' + g.prompt;
+    });
+  });
+  /* 1c. gợi ý "Câu 3: ..." nằm trên trang câu hỏi làm lộ đáp án → bỏ khỏi trang; câu chưa có lời giải thì thành lời giải của đúng câu đó */
+  each((p) => p.pages.forEach((g) => {
+    if (g.kind !== 'passage' || !g.qs || g.qs.length < 3) return;
+    const move = (line) => {
+      const S = line.replace(/^- /, '').split(/(?<=[.!?”)])\s+(?=(?:Câu|Chỗ trống) \d)/), keep = [];
+      S.forEach((x) => {
+        const m = x.match(/^(?:Câu|Chỗ trống) (\d+(?:(?:, | và |–)\d+)*)(?::| (?=\p{L}))/u); if (!m) { const k = x.search(/(?<=[.!?”)])\s+(?:Câu|Chỗ trống) \d/); keep.push(k < 0 ? x : x.slice(0, k)); return; }
+        const N = m[1].split(/, | và /).flatMap((r) => { const [a, b] = r.split('–').map(Number); return b ? Array.from({ length: b - a + 1 }, (_, i) => a + i) : [a]; });
+        if (N.some((n) => !g.qs[n - 1])) { keep.push(x); return; }
+        const t = m[0].endsWith(':') && N.length === 1 ? x.slice(m[0].length).trim() : x; N.forEach((n) => { const q = g.qs[n - 1]; if (!q.ex) q.ex = 'Gợi ý: ' + t; });
+      });
+      const k = keep.join(' ').trim(); return k && line.startsWith('- ') ? '- ' + k : k;
+    };
+    const has = (x) => /(?:^|[.!?”)] |^- )(?:Câu|Chỗ trống) \d+[^\n]{0,14}?(?::| là | cần | đã | dùng )/.test(x) && !/Xem|bảng/.test(x.slice(0, 12)) && !x.startsWith('|');
+    if (g.p && has(g.p)) g.p = g.p.split('\n').map((x) => (has(x) ? move(x) : x)).filter(Boolean).join('\n');
+    if (g.text) g.text = g.text.map((x) => (/\n/.test(x) || !has(x) ? x : move(x))).filter(Boolean);
+  }));
+  /* 1d. đề viết nhắc "đoạn [5]" của bài đọc ở trang trước → chép đoạn đó vào đề */
+  each((p) => {
+    let T = [];
+    p.pages.forEach((g) => { if (g.kind === 'passage' && g.text) T = g.text; else if (g.kind === 'write') { const m = (g.prompt || '').match(/đoạn \[(\d+)\]/), d = m && T.find((x) => x.startsWith('[' + m[1] + ']')); if (d && !g.prompt.includes(d)) g.prompt += '\n' + d; } });
   });
   /* 2. bỏ trang thiếu tranh, thiếu file nghe */
   each((p, key) => { if (BO[key]) { p.pages = p.pages.filter((g, i) => !BO[key].includes(i)); log('bỏ trang thiếu tranh hoặc file nghe', key + ' trang ' + BO[key].join(', ')); } });
@@ -78,7 +125,7 @@ module.exports = (R, log) => {
         const by = {}; g.qs.forEach((q) => { if (q.ex) by[q.ex] = (by[q.ex] || 0) + 1; });
         Object.keys(by).forEach((x) => { if (by[x] < 3) return; const codes = /^\d+\s*[a-kA-K]\b(?:\s*·|\s*$)/.test(x); g.qs.forEach((q) => { if (q.ex === x) q.ex = ''; }); if (!codes && x.split(/\s+/).length > 3) g.ex = [g.ex, x].filter(Boolean).join('\n'); });
         /* ô chọn là cả đoạn thoại → "Đoạn 1", "Đoạn 2"...; lời thoại để ở nút Xem lời thoại */
-        if (g.audio && g.qs.every((q) => q.kind === 'dd' && q.blanks.length === 1 && [q.blanks[0][0]].concat(q.blanks[0][1]).every((o) => /^\d+\s/.test(o) && o.length > 40))) {
+        if (g.audio && g.qs.length && g.qs.every((q) => q.kind === 'dd' && q.blanks.length === 1 && [q.blanks[0][0]].concat(q.blanks[0][1]).every((o) => /^\d+\s/.test(o) && o.length > 40))) {
           const all = [g.qs[0].blanks[0][0]].concat(g.qs[0].blanks[0][1]).sort((a, b) => parseInt(a, 10) - parseInt(b, 10)), sh = (o) => 'Đoạn ' + parseInt(o, 10);
           g.script = all.map((o) => o.replace(/^(\d+)\s+/, 'Đoạn $1. ')).join('\n'); g.qs.forEach((q) => { q.blanks = [[sh(q.blanks[0][0]), q.blanks[0][1].map(sh).sort()]]; q.ex = ''; });
         }
@@ -132,6 +179,7 @@ module.exports = (R, log) => {
   /* 6. đề nhắc tranh mà OLMS chưa có tranh */
   each((p, key) => { const n = p.pages.length; if (TR[key]) { p.pages = p.pages.filter((g) => !TR[key].test(g.p || '')); log('bỏ trang thiếu tranh hoặc file nghe', key + ' (theo chữ đề) ' + (n - p.pages.length)); } });
   each((p, key, s) => { s.parts = s.parts.filter((x) => x.pages.length); s.mins = s.parts.reduce((n, x) => n + x.mins, 0); });
+  Object.keys(R).forEach((c) => walk(R[c], (x) => x.replace(/\u2060/g, '')));
   return R;
 };
 module.exports.clean = clean;

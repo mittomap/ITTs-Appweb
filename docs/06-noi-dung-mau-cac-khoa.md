@@ -11,17 +11,20 @@ Anh chốt: nội dung khóa học trên app lấy từ OLMS, nơi học thuật
 | Pre-VSTEP (`vstep-a2`) | 24/24 buổi | |
 | VSTEP B1 | 27/27 buổi (buổi 26 Full Mock 2, buổi 27 Full Mock 3) | |
 | APTIS A2 | 24/24 buổi | |
-| VSTEP B2 | buổi 1–4 | buổi 5–36 (OLMS chưa nhập tới) |
+| VSTEP B2 | buổi 1–10 | buổi 11–36 (OLMS chưa nhập tới; nhập tới đâu công cụ tự đưa lên tới đó) |
 | APTIS B1, B1 Fast Track, B2 | chưa có trên OLMS | toàn bộ |
 
 Ngoài buổi học: đề Đọc, Nghe của OLMS thành **bài về nhà** (phần `homework` cuối buổi: 23 buổi B1, 32 buổi B2; buổi kiểm tra không có) và **32 đề luyện** `src/js/data/practice-olms.js`. Tên buổi, trọng tâm, bảng Tự đánh giá của B1 ở `scripts/olms/ten-buoi.json`; các khóa khác giữ của app.
 
-**Lấy lại khi OLMS nhập thêm:**
-1. Đăng nhập OLMS bằng tài khoản được cấp, ghi cookie vào file cấu hình curl NGOÀI repo. `OLMS_COOKIE_CFG=<file> scripts/olms/tai-ve.sh <thư mục ngoài repo>` (chỉ đọc; `LAI=1` tải lại từ đầu).
-2. `node scripts/olms/chuyen.js <thư mục>` xem thống kê, thêm `--ghi` để ghi dữ liệu. Bộ chuyển: `chuyen.js` (đổi khối OLMS sang Question template), `sua.js` (dọn chữ nội bộ, gắn bài đọc vào câu hỏi, bỏ trang thiếu tranh / file nghe), `ghi.js` (ghi file, bài về nhà, đề luyện).
-3. `node scripts/check-sessions.js`, build, smoke. Nội dung một buổi đổi thứ tự câu thì tăng `REV` trong `src/js/demo.js` (xóa tiến độ cũ của các buổi `src: 'olms'` một lần, giữ XP).
+**Tự cập nhật (công cụ, không cần Claude):** GitHub Actions › [Cập nhật nội dung từ OLMS](https://github.com/mittomap/itts-appweb/actions/workflows/olms.yml) (`.github/workflows/olms.yml` → `scripts/olms/chay.sh`) chạy 4:17 mỗi sáng; muốn chạy ngay thì mở trang đó, bấm **Run workflow**. Ba cách chạy: Cập nhật; Chỉ xem, không đưa lên; Tải lại từ đầu rồi cập nhật.
+- **Cần điền một lần** ở [Settings › Secrets › Actions](https://github.com/mittomap/itts-appweb/settings/secrets/actions): `OLMS_USER`, `OLMS_PASS` (nên là tài khoản riêng chỉ có quyền đọc). Đổi mật khẩu OLMS thì đổi ở đây.
+- **Một lượt:** đăng nhập → so mã mọi bài với lần trước (không đổi thì dừng, khoảng 5 giây) → tải, thiếu trang nào thì dừng → chuyển (`chuyen.js`, `sua.js`) → gộp vào main mới nhất (`cap-nhat.js`) → `check-sessions.js`, build, `smoke-test.js` → đạt hết mới đẩy `main` và nhánh GitHub Pages. Hỏng bước nào thì app giữ nguyên, lượt chạy báo đỏ (GitHub gửi email cho chủ repo).
+- **Luật gộp** (mỗi bài OLMS = một phần của buổi, mốc so ở `scripts/olms/moc.json`): bài đổi thì lấy bản mới; bài thêm thì thêm; buổi mới chỉ lên khi đã nhập gần đủ (tối đa 20% bài trống, ít nhất 3 phần, 8 hoạt động). **Giữ bản trong app và ghi vào nhật ký** khi: phần đã bị sửa tay trong repo, bản mới ngắn hẳn (dưới 60% số câu), phần có chỉnh riêng từng trang trong `sua.js`, bài nhập kiểu lạ. OLMS xóa bài thì app **không** xóa theo. Hoạt động thiếu tranh, thiếu file nghe, sai cấu trúc không lên.
+- **Kết quả:** trang của từng lượt chạy, và [nhật ký](olms-nhat-ky.md) (30 lượt có thay đổi gần nhất). Buổi đổi cấu trúc thì app tự xóa tiến độ cũ của riêng buổi đó (dấu `r` của buổi, `src/js/demo.js`).
+- **Không tự làm được:** bản artifact trên claude.ai (thread đăng trong lần đẩy sau); tên khóa mới trên OLMS chưa có trong bảng `KHOA` của `chuyen.js`; nội dung đã xuất bản từ trang quản trị (`content-data.js`) đè lên file dữ liệu nên buổi đã sửa và xuất bản trong admin sẽ không đổi theo OLMS.
+- **Kiểm luật gộp:** `node scripts/olms/cap-nhat-test.js` (smoke tự gọi). **Chạy tay trên máy:** `OLMS_USER=... OLMS_PASS=... XEM=1 scripts/olms/chay.sh` (bỏ `XEM=1` là đẩy thật).
 
-Không ghi tài khoản, cookie, dữ liệu thô của OLMS vào repo (repo công khai). Sửa tay file dữ liệu của buổi `src: 'olms'` sẽ mất khi chạy lại: sửa trên OLMS, hoặc thêm luật vào `sua.js`.
+Không ghi tài khoản, cookie, dữ liệu thô của OLMS vào repo, nhật ký Actions (repo công khai).
 
 **Học thuật cần bổ sung trên OLMS** (bộ chuyển đang bỏ 14 trang vì đề nhắc tranh hoặc file nghe mà không có): VSTEP B1 buổi 13 (Nghe, luyện đề), buổi 14 (Nghe); APTIS A2 buổi 1, 2, 3, 4, 7, 9, 14 (tranh, file nghe). Ngoài ra: đa số file nghe chưa có lời thoại; một số bài Viết, Nói chưa có bài mẫu; khoảng 38 câu "Lỗi hay mắc" có phương án để lộ đáp án.
 File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ hay khóa quyền xem thì app mất tiếng, mất hình.
@@ -54,7 +57,7 @@ Mỗi file gán `A.COURSE_SESSIONS['<mã khóa>']` (B1 nối tiếp `A.VSTEP_SES
 
 ## Việc giáo viên cần soát trước khi dạy
 
-> Ghi chú của VSTEP A2, B1, APTIS A2 và VSTEP B2 buổi 1–4 bên dưới nói về bài app tự soạn trước 22/12/2026, nay đã thay bằng bài OLMS.
+> Ghi chú của VSTEP A2, B1, APTIS A2 và VSTEP B2 buổi 1–10 bên dưới nói về bài app tự soạn trước 22/12/2026, nay đã thay bằng bài OLMS.
 
 Chung cho mọi khóa:
 - **Quy tắc điểm và điều kiện đăng ký thi** do Claude viết theo course map, cần trung tâm thống nhất: điểm VSTEP = trung bình 4 kỹ năng làm tròn 0,5 (B1 buổi 26, 29; B2 buổi 19, 31, 36; Luyện đề buổi 6, 12); điều kiện thi B2 "Mock từ 6.5, không kỹ năng dưới 5.5" (B2 buổi 19, 36); thi B1 khi Mock từ 4.0 (B1 buổi 30); Luyện đề buổi 12 hiểu "không kỹ năng nào thấp hơn ngưỡng 0.5" là B1 ≥ 3.5, B2 ≥ 5.5.

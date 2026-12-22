@@ -10,9 +10,10 @@ n=$(curl -sS -m 60 -K "$CK" "$B/api/online_lessons?limit=1&depth=0" | node -pe '
 curl -sS -m 90 --retry 3 -K "$CK" -o "$OUT/lectures.json" "$B/api/online_lectures?limit=100&depth=0"
 node -e 'if(!JSON.parse(require("fs").readFileSync(process.argv[1])).docs.length)process.exit(1)' "$OUT/lectures.json"
 # OLMS trả chậm khi gọi dồn: tối đa 3 lượt cùng lúc, trang nào hỏng thì chạy lại script là tải bù
+v=$(curl -sS -f -m 60 --retry 3 -K "$CK" "$B/api/vstep_tests?limit=1&depth=0" | node -e 'let s="";process.stdin.on("data",(d)=>s+=d).on("end",()=>console.log(Math.ceil(JSON.parse(s).totalDocs/20)))')
 ok() { node -e 'JSON.parse(require("fs").readFileSync(process.argv[1])).docs.length' "$1" 2>/dev/null; }
 for i in $(seq 1 "$n"); do { [ -z "${LAI:-}" ] && ok "$OUT/ol/$i.json" >/dev/null; } || echo "$i"; done | xargs -r -P 3 -I{} curl -sS -m 90 -K "$CK" -o "$OUT/ol/{}.json" "$B/api/online_lessons?limit=20&page={}&depth=0&sort=createdAt"
-for i in 1 2 3 4 5 6 7 8 9 10; do { [ -z "${LAI:-}" ] && ok "$OUT/vt/$i.json" >/dev/null; } || curl -sS -m 90 -K "$CK" -o "$OUT/vt/$i.json" "$B/api/vstep_tests?limit=20&page=$i&depth=1&sort=createdAt"; done
+for i in $(seq 1 "$v"); do { [ -z "${LAI:-}" ] && ok "$OUT/vt/$i.json" >/dev/null; } || curl -sS -m 90 -K "$CK" -o "$OUT/vt/$i.json" "$B/api/vstep_tests?limit=20&page=$i&depth=1&sort=createdAt"; done
 node -e '
 const fs=require("fs"),d=process.argv[1],S=new Set();
 const w=(v,k)=>{if(Array.isArray(v))v.forEach((x)=>w(x,k));else if(v&&typeof v==="object")Object.keys(v).forEach((q)=>w(v[q],q));else if((k==="audio"||k==="image")&&typeof v==="string")S.add(v)};
@@ -21,8 +22,8 @@ const L=[...S].sort();for(let i=0;i<L.length;i+=40)console.log(L.slice(i,i+40).j
   { [ -z "${LAI:-}" ] && ok "$OUT/media/$i.json" >/dev/null; } || curl -sS -f --retry 3 -m 90 -K "$CK" -G -o "$OUT/media/$i.json" --data-urlencode "where[id][in]=$ids" -d limit=100 -d depth=0 "$B/api/media"; done
 # Thiếu một trang nào cũng coi là hỏng (thiếu file nghe thì cả loạt bài tưởng nhầm là OLMS bỏ tiếng): chạy lại là tải bù
 node -e '
-const fs=require("fs"),[d,n]=process.argv.slice(1),L=(k)=>fs.readdirSync(d+"/"+k).flatMap((f)=>JSON.parse(fs.readFileSync(d+"/"+k+"/"+f)).docs);
+const fs=require("fs"),[d,n,v]=process.argv.slice(1),L=(k)=>fs.readdirSync(d+"/"+k).flatMap((f)=>JSON.parse(fs.readFileSync(d+"/"+k+"/"+f)).docs);
 const S=new Set(),w=(v,k)=>{if(Array.isArray(v))v.forEach((x)=>w(x,k));else if(v&&typeof v==="object")Object.keys(v).forEach((q)=>w(v[q],q));else if((k==="audio"||k==="image")&&typeof v==="string")S.add(v)};
 const ol=L("ol"),vt=L("vt"),co=new Set(L("media").map((m)=>m.id));ol.forEach((x)=>w(x.content));
-const mat=[...S].filter((x)=>!co.has(x));if(fs.readdirSync(d+"/ol").length<+n||!vt.length){console.error("Tải thiếu trang");process.exit(1)}
-console.log("Đã tải: "+ol.length+" bài học, "+vt.length+" đề, "+co.size+" tệp nghe và hình"+(mat.length?" (OLMS không còn "+mat.length+" tệp bài học nhắc tới)":""))' "$OUT" "$n"
+const mat=[...S].filter((x)=>!co.has(x));if(fs.readdirSync(d+"/ol").length<+n||fs.readdirSync(d+"/vt").length<+v||!vt.length){console.error("Tải thiếu trang");process.exit(1)}
+console.log("Đã tải: "+ol.length+" bài học, "+vt.length+" đề, "+co.size+" tệp nghe và hình"+(mat.length?" (OLMS không còn "+mat.length+" tệp bài học nhắc tới)":""))' "$OUT" "$n" "$v"
