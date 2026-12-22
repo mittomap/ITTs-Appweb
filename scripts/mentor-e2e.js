@@ -7,6 +7,12 @@ const { chromium } = require('playwright');
 const fs = require('fs'), vm = require('vm'), crypto = require('crypto'), path = require('path');
 const ORIGIN = process.env.ORIGIN || 'http://localhost:8765/', SHOT = process.env.SHOT || '';
 const KEY = 'test-key-123';
+/* Giờ cố định (22/12/2026): bộ kiểm luôn bắt đầu lúc 10:00 sáng giờ Việt Nam, giữa Ca sáng (09:00 đến 12:00), dù chạy lúc nào. Trước đây dùng giờ thật nên CI chạy sát 12:00
+   thì khối "Còn 9 phút hết giờ trực" hiện thêm và làm lệch kết quả. Dời Date (Date.now, new Date()) của cả ba nơi: bộ kiểm, máy chủ giả, mọi trang; đồng hồ vẫn chạy thật.
+   CLOCK=11:48 để thử sát giờ hết ca. */
+const SHIFT = (() => { const [h, m] = (process.env.CLOCK || '10:00').split(':').map(Number), day = 864e5, vnNow = Date.now() + 7 * 3600e3; return (h * 60 + m) * 60e3 - (vnNow % day); })();
+const shiftDate = (ms) => { const D0 = Date; globalThis.Date = class extends D0 { constructor(...a) { if (a.length) super(...a); else super(D0.now() + ms); } static now() { return D0.now() + ms; } }; };
+shiftDate(SHIFT);
 
 /* ---------- Máy chủ giả: mentor.gs thật ---------- */
 const props = { MENTOR_KEY: KEY, ZOOM_SDK_KEY: 'abc', ZOOM_SDK_SECRET: 'sec', ROOM_p1: '81234567890|pw1', ROOM_p2: '81234567891|pw2', ZOOM_API_ACCOUNT: 'acc', ZOOM_API_ID: 'id', ZOOM_API_SECRET: 'sec',
@@ -64,6 +70,7 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
   const errs = [];
   const mkCtx = async (vp, tag) => {
     const c = await b.newContext(Object.assign({ viewport: vp, permissions: ['microphone', 'camera'] }, vp.width < 800 ? { hasTouch: true, isMobile: true } : {}));
+    await c.addInitScript(`(${shiftDate})(${SHIFT})`);
     await c.route(/script\.google\.com|googleusercontent/, serve);
     await c.addInitScript(() => { try { if (!localStorage.getItem('itts-mq-consent')) localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now(), v: 1 })); } catch (e) { /* bỏ qua */ } }); /* học viên đã tích ô đồng ý gửi cho Mentor (smoke-test kiểm phần giao diện của ô này) */
     await c.route(/source\.zoom\.us/, (r) => r.fulfill({ status: 200, contentType: 'text/javascript', headers: { 'Access-Control-Allow-Origin': '*' }, body: /zoom-meeting-embedded/.test(r.request().url()) ? STUB : '' }));
@@ -81,7 +88,7 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
   const shot = async (pg, n) => { if (SHOT) { fs.mkdirSync(SHOT, { recursive: true }); await pg.screenshot({ path: path.join(SHOT, n + '.png') }).catch(() => {}); } };
   /* Đọc trạng thái hai bên */
   const M = async (p) => p.evaluate(() => { const q = (s) => document.querySelector(s); const row = q('.mqs-trow.live');
-    return { bar: (q('.mqc-bar .mqs-clock') || {}).innerText || '', cls: (q('.mqc-bar .mqs-clock') || {}).className || '', clock: ((q('.mqc-bar .mqs-clock b') || {}).innerText || ''), gone: (q('.mqs-gone') || {}).innerText || '', goneWait: !!q('.mqs-gone.wait'),
+    return { bar: (q('.mqc-bar .mqs-clock') || {}).innerText || '', cls: (q('.mqc-bar .mqs-clock') || {}).className || '', clock: ((q('.mqc-bar .mqs-clock b') || {}).innerText || ''), gone: (q('.mqs-gone:not(.mqs-shift)') || {}).innerText || '', goneWait: !!q('.mqs-gone.wait:not(.mqs-shift)') /* .mqs-shift là khối báo hết ca, không phải khối học viên vắng */,
       row: row ? row.innerText.replace(/\n/g, ' / ') : '', dot: row ? (row.querySelector('.mp-av') || {}).className || '' : '', cards: [...document.querySelectorAll('.toast')].map((e) => e.innerText.replace(/\n/g, ' / ')),
       lobby: !!q('[data-a="mqgo"]'), live: !!q('.mqc-bar'), z: !!q('.mqh-zhost .zstub, #mq-zslot .zstub'), cam: window.__zCam }; });
   const S = async (p) => p.evaluate(() => { const q = (s) => document.querySelector(s); const t = q('[data-mq-turn]') || q('.mq-myin');
