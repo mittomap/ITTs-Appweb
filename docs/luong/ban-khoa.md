@@ -13,7 +13,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 | Chỗ | Hàm | File |
 |---|---|---|
 | `#/chon-lo-trinh[/<kỳ thi>]`, tab Theo mục tiêu ở `#/khoa-hoc`, `#/kiem-tra-dau-vao[/<kỳ thi>]` | `A.views.goal`, `A.goalUI` (dùng chung trang riêng và tab), `A.views.placement`; tính: `A.goalCalc(ans, G, D)` / `A.goalRun(ans)`, `A.goalExams`, `A.goalLadder`, `A.goalGoals` (hàm thuần, web chép nguyên file) | `views/goal.js`, `goal-calc.js` |
-| `#/khoa-hoc`, `#/khoa-hoc/<mã>` | `A.views.courses`, `A.views.course`; sơ đồ theo mục tiêu `A.courseMap` (`mapA`, `mapD`, `mapE`), thẻ `A.courseCard`, chi tiết `A.courseDetail`, giá trên thẻ `A.planPrice` | `views/pages.js` |
+| `#/khoa-hoc`, `#/khoa-hoc/<mã>` | `A.views.courses` (tab Đã sở hữu + Theo mục tiêu, danh sách gọn `A.courseIndex`; sơ đồ lộ trình A/D/E đã bỏ 22/12/2026), `A.views.course`, thẻ `A.courseCard`, chi tiết `A.courseDetail`, giá trên thẻ `A.planPrice` | `views/pages.js` |
 | Trang chủ khách | `A.views.guestHome`, `A.guestExam`, `A.trialCourse` | `views/pages.js` |
 | Khung thử module ngay trên Trang chủ (khách, tài khoản chưa mua), dải 4 lối thử, khối 3 mức | `A.gTryMini`, `A.gModCard`, `A.gModsSection`, `A.gTryStrip`, `A.gTiers` | `views/gtry.js` |
 | `#/gio-hang`, `#/thanh-toan[/<mã>]`, `#/thanh-toan/don-hang/<mã>` | `cart`, `checkout`, `order` | `views/checkout.js` |
@@ -26,7 +26,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 |---|---|
 | `A.GOAL`: câu hỏi, thang trình độ, đầu ra, cách tính giờ, lớp + học phí Cấp tốc, khả năng đạt, addon, bài kiểm tra đầu vào (admin › Bán hàng › Trang chọn lộ trình) | `data/goal.js` |
 | `A.COURSES`, `A.MAIN_COURSE` (= `vstep-b1`), `VSTEP_FORMAT`, `APTIS_FORMAT` | `courses.js` |
-| Lộ trình buổi `A.SYLLABUS`, lộ trình khóa `A.PATHS`, sơ đồ lộ trình trang Khóa học `A.COURSE_MAP` (kiểu tab kỳ thi A/D/E (F bỏ 18/12) + thanh xem thử `review`, thứ tự tab, khóa sắp có; khóa đi nhanh = trường `altOf`, cách học `way`, ảnh nhỏ `thumb` / `A.courseThumb` ở courses.js; vẽ ở pages.js `mapA/mapD/mapE`) | `roadmap.js`, `syllabus-aptis.js`; vẽ ở `A.courseMap` trong `views/pages.js` |
+| Lộ trình buổi `A.SYLLABUS`, lộ trình khóa `A.PATHS`, thứ tự kỳ thi `A.COURSE_MAP.examOrder` (`A.examList()`); khóa đi nhanh = trường `altOf`, cách học `way`, ảnh nhỏ `thumb` / `A.courseThumb` ở courses.js | `roadmap.js`, `syllabus-aptis.js` |
 | Gói, giá, Early bird, mã giới thiệu, Mentor | KHÔNG ở `data/`: `src/js/account.js`; module: `src/js/views/modules.js` |
 | **Chính sách khóa học** (tên khóa, buổi, thời lượng, học liệu, đầu vào, đầu ra, kiểm tra, điều kiện lên khóa, giá, thời hạn, Mentor): nguồn chuẩn, mọi nơi hiện, bản cũ / bản mới, bảng đối chiếu với Sheet sale | `docs/chinh-sach-khoa-hoc.md` |
 
