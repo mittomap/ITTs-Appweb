@@ -20,7 +20,6 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `scripts/` | `build.sh`, `split-sessions.js`, `kiem-the-script.js` (build gọi), `logic-test.js` (4 câu hỏi logic, docs/10), test Playwright (`smoke-test.js`, `url-test.js`, `mentor-e2e.js` (buổi Mentor hai phía, máy chủ giả + Zoom giả, docs/11 mục 5), `rl-test.js`, `pace-test.js`, `sang-test.js` (máy chế độ tối vẫn nền sáng), `muc-tieu-test.js` (mục tiêu lúc mua đi theo vào phần học), `filter-jump-test.js`, `cover*-test.js`, `float-audit.js`), `check-sessions.js`, `para-coverage.js`, `import-content.js`, `adblock-lists.js` + `fixtures/`, `viec-kem-theo.js` (in việc kèm theo theo file vừa đổi) |
 | `scripts/guidebook/` | Dựng Sổ tay bằng ảnh → `huong-dan/` và `src/js/data/guidebook-shots.js` (README riêng trong thư mục) |
 | `scripts/apps-script/` | `mentor.gs` (máy chủ chạy thử Hỏi Mentor trên Google Apps Script), `sync.js` (workflow `apps-script.yml` dùng) |
-| `scripts/demo-video/` | Quay video giới thiệu: **TẠM DỪNG**, không đụng |
 | `huong-dan/` | Sổ tay bằng ảnh bản in, SINH RA |
 | `assets/` | Logo, favicon; `mentor/` = âm thanh phòng Mentor (chuông, câu gọi, báo tới lượt) + ảnh Mentor mẫu `mentor-1.png`, `mentor-2.png` |
 | `.github/workflows/` | `ci.yml` (smoke test → đưa `main` sang nhánh Pages `claude/project-thread-hwxu91`), `apps-script.yml` (đẩy `mentor.gs` + file nhận form của repo web lên Apps Script), `olms.yml` (4:17 sáng lấy nội dung mới từ OLMS, `scripts/olms/chay.sh`, docs/06) |
