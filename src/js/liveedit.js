@@ -10,29 +10,42 @@
 (function (A) {
   /* ---------- Trang app nên mở để thấy một mục nội dung (dùng cho nút "Xem trên app" của admin) ---------- */
   const MAIN = () => A.MAIN_COURSE || 'vstep-b1';
+  /* Buổi học: ô nằm trong một phần thì mở thẳng phần đó */
+  const phan = (p, i) => (p[i] === 'parts' && typeof p[i + 1] === 'number' ? '/phan-' + (p[i + 1] + 1) : '');
+  const byId = (list, p, url) => { const x = p[0] != null && (A[list] || [])[p[0]]; return x && x.id ? url(x.id) : url(); };
+  /* Chữ trên app: đoán màn theo đầu mã của ô; không nằm trong bảng thì mở Trang chủ */
+  const UI_AT = [[/^(gx|g[A-Z]|gt[A-Z]|guest[A-Z]|zalo|zs[A-Z])/, '#/tu-van'], [/^(gf|st[A-Z]|moFit|moTier)/, '#/chon-lo-trinh'], [/^(own|cIndex|tabs?[A-Z]|gCc|shop|cd[A-Z]|exp[A-Z]|dur|map|stage|price|bundle|plExp)/, '#/khoa-hoc'],
+    [/^(tv|ls[A-Z]|lesson|qx|sn[A-Z]|pt[A-Z]|hw|cuon|au[A-Z])/, () => '#/khoa-hoc/' + MAIN() + '/buoi-1/phan-1'], [/^(wb|sesS|sesN)/, () => '#/khoa-hoc/' + MAIN()], [/^(mix|pr[IA]|practice|daily|grp|wkMore|spk|test|rp[A-Z])/, '#/luyen-tap'], [/^(tc|mk)/, '#/thi-thu'],
+    [/^(pf|prof|acct|pass|logout|ohShow)/, '#/ho-so'], [/^(prog|wk|odds|po[A-Z]|hzNoScore|hzTry1)/, '#/tien-do'], [/^er[A-Z]/, '#/dang-ky-thi'], [/^mod[A-Z]/, '#/module'], [/^hbHw/, '#/bai-giao'], [/^(cart|inBundle)/, '#/gio-hang'], [/^(co[A-Z]|ord|why|noRefund|swapNote|pgRangeOrders)/, '#/thanh-toan'], [/^cp[A-Z]/, '#/module/luyen-go']];
   A.EDIT_ROUTES = {
+    GOAL: '#/chon-lo-trinh', COURSE_MAP: '#/khoa-hoc',
     COURSES: (p) => '#/khoa-hoc' + (p[0] != null && A.COURSES && A.COURSES[p[0]] ? '/' + A.COURSES[p[0]].id : ''),
     AFI: () => (A.afi ? '#/' + A.afi.slug() : '#/'), COURSE_INFO: (p) => '#/khoa-hoc' + (p[0] ? '/' + p[0] : ''), SYLLABUS: (p) => '#/khoa-hoc/' + (p[0] || MAIN()),
-    VSTEP_SESSIONS: (p) => '#/khoa-hoc/' + MAIN() + (p[0] != null ? '/buoi-' + (p[0] + 1) : ''),
-    COURSE_SESSIONS: (p) => { const S = p[0] && A.COURSE_SESSIONS && (A.COURSE_SESSIONS[p[0]] || [])[p[1]]; return '#/khoa-hoc/' + (p[0] || MAIN()) + (S ? '/buoi-' + S.no : ''); },
+    VSTEP_SESSIONS: (p) => '#/khoa-hoc/' + MAIN() + (p[0] != null ? '/buoi-' + (((A.VSTEP_SESSIONS || [])[p[0]] || {}).no || p[0] + 1) + phan(p, 1) : ''),
+    COURSE_SESSIONS: (p) => { const S = p[0] && A.COURSE_SESSIONS && (A.COURSE_SESSIONS[p[0]] || [])[p[1]]; return '#/khoa-hoc/' + (p[0] || MAIN()) + (S ? '/buoi-' + S.no + phan(p, 2) : ''); },
     EXAMS: '#/khoa-hoc', PATHS: '#/khoa-hoc', VSTEP_FORMAT: '#/thi-thu', APTIS_FORMAT: '#/thi-thu', TOEIC_FORMAT: '#/thi-thu', VSTEP_LEVELS: '#/thi-thu', LEVEL_COLORS: '#/khoa-hoc',
-    PRACTICE: '#/luyen-tap', MOCKS: '#/thi-thu', QTYPES: '#/luyen-tap', HINTS: '#/luyen-tap', DIFFS: '#/luyen-tap',
+    PRACTICE: (p) => byId('PRACTICE', p, (id) => (id ? A.url.exam(id) : '#/luyen-tap')), MOCKS: (p) => byId('MOCKS', p, (id) => (id ? A.url.mock(id) : '#/thi-thu')), QTYPES: '#/luyen-tap', HINTS: '#/luyen-tap', DIFFS: '#/luyen-tap',
     VTOPICS: '#/module/tu-vung', VOCAB_TOPICS: '#/module/tu-vung/so-tay', WORD_PIC: '#/module/tu-vung', TOPIC_ART: '#/module/tu-vung', POS: '#/module/tu-vung/so-tay',
-    MODULES: '#/module', PIC_SETS: '#/module/nhin-tranh', SHADOW: '#/module/shadowing', PHRASES: '#/module/cau-mau', COPY_EXTRA: '#/module/luyen-go',
+    MODULES: (p) => ((A.MODULES || {})[p[0]] || {}).href || '#/module', PIC_SETS: '#/module/nhin-tranh', SHADOW: '#/module/shadowing', PHRASES: '#/module/cau-mau', COPY_EXTRA: '#/module/luyen-go',
     APP_PLANS: '#/gio-hang', PROMOS: '#/thanh-toan', UPSELL: '#/khoa-hoc', EARLY: '#/', HOMEWORK: '#/khoa-hoc/toeic-450/buoi-1/tu-danh-gia', ASSIST: '#/', CONSULT: '#/khoa-hoc', MENTOR_ROOM: '#/hoi-mentor', MENTOR: '#/hoi-mentor', MENTOR_MONTHLY: '#/hoi-mentor', MENTOR_PRICE: '#/hoi-mentor',
     MODULE_PRICE: '#/module', MODULE_OFF: '#/module', MODULE_ALL: '#/module', MAIN_COURSE: '#/', BUDDIES: '#/ho-so/ban-dong-hanh', BUBBLES: '#/',
     EXAM_CENTERS: '#/dang-ky-thi', EXAM_SESSIONS: '#/dang-ky-thi/moi', REG_PURPOSES: '#/dang-ky-thi/moi', RULES: '#/tien-do', DISPLAY: '#/ho-so', PAYMENT: '#/thanh-toan',
-    LESSON_RANKS: '#/khoa-hoc/' + 'vstep-b1', COURSE_TITLES: '#/ho-so/danh-hieu', UI_TEXT: '#/', TOUR: '#/', GUIDEBOOK: '#/so-tay', GUIDEBOOK_BOOKS: '#/so-tay', REPORT_REASONS: '#/luyen-tap', CONTACT: '#/ho-so',
+    LESSON_RANKS: () => '#/khoa-hoc/' + MAIN(), COURSE_TITLES: '#/ho-so/danh-hieu', UI_TEXT: (p) => { const r = UI_AT.find((x) => x[0].test(p[0] || '')); return !r ? '#/' : typeof r[1] === 'function' ? r[1]() : r[1]; },
+    TOUR: (p) => { const s = p[0] != null && (A.TOUR || [])[p[0]], g = s && (A.TOUR_PAGES || {})[s.page]; return g ? g.go() : '#/'; }, GUIDEBOOK: '#/so-tay', GUIDEBOOK_BOOKS: '#/so-tay', REPORT_REASONS: '#/luyen-tap', CONTACT: '#/ho-so',
     UI_EDITS: (p, v) => (v && v.at) || '#/'
   };
   A.editRoute = (key, path, item) => { const r = A.EDIT_ROUTES[key]; try { return typeof r === 'function' ? r(path || [], item) : r || '#/'; } catch (e) { return '#/'; } };
+  /* Mục chỉ có ở trang quản trị, Cổng Mentor: không có màn nào trên app để xem */
+  A.EDIT_NOAPP = ['ADMIN_TOUR', 'MENTOR_TOUR', 'ADMIN_GUIDES'];
   /* Tên ngắn của từng nhóm nội dung (hiện trong hộp chọn khi một chữ có ở nhiều chỗ) */
   A.KEY_LABEL = { ASSIST: 'Trợ lý bé', GOAL: 'Trang chọn lộ trình', COURSES: 'Khóa học', COURSE_INFO: 'Giới thiệu khóa', SYLLABUS: 'Lộ trình buổi', VSTEP_SESSIONS: 'Nội dung buổi học', COURSE_SESSIONS: 'Nội dung buổi học', EXAMS: 'Kỳ thi', PATHS: 'Lộ trình theo kỳ thi',
     VSTEP_FORMAT: 'Cấu trúc đề VSTEP', APTIS_FORMAT: 'Cấu trúc đề APTIS', TOEIC_FORMAT: 'Cấu trúc đề TOEIC', VSTEP_LEVELS: 'Quy đổi điểm VSTEP', PRACTICE: 'Đề luyện tập', MOCKS: 'Đề thi thử', QTYPES: 'Dạng câu hỏi', VTOPICS: 'Bộ sưu tập từ vựng', VOCAB_TOPICS: 'Từ theo chủ đề',
     MODULES: 'Thông tin & giá module', PIC_SETS: 'Nhìn tranh gõ từ', SHADOW: 'Shadowing', PHRASES: 'Câu mẫu Writing', COPY_EXTRA: 'Bài chép mẫu', APP_PLANS: 'Bảng giá: gói khóa học', PROMOS: 'Mã giới thiệu', UPSELL: 'Gợi ý & nâng lên Trọn bộ (cách bán cũ)',
     EARLY: 'Early bird', AFI: 'Tài trợ thành viên: đường dẫn & chữ', HOMEWORK: 'Bài học viên nộp: chữ & thang điểm', CONSULT: 'Hỏi tư vấn trước', MENTOR_ROOM: 'Khung giờ & phòng Mentor', MENTOR: 'Mentor theo buổi', MENTOR_MONTHLY: 'Mentor theo tháng', BUDDIES: 'Bạn đồng hành', BUBBLES: 'Lời nhắn theo ngữ cảnh',
     EXAM_CENTERS: 'Đơn vị tổ chức thi', EXAM_SESSIONS: 'Lịch thi', RULES: 'Quy tắc học', DISPLAY: 'Cỡ hiển thị', PAYMENT: 'Thanh toán', LESSON_RANKS: 'Danh hiệu cuối phần', COURSE_TITLES: 'Danh hiệu sưu tầm', UI_TEXT: 'Trang chủ',
-    TOUR: 'Tour học viên', HINTS: 'Mẹo lần đầu', GUIDEBOOK: 'Sổ tay bằng ảnh', GUIDEBOOK_BOOKS: 'Sổ tay bằng ảnh', DIFFS: 'Nhãn độ khó', REPORT_REASONS: 'Lý do phản ánh', REG_PURPOSES: 'Mục đích thi', CONTACT: 'Thông tin trung tâm', UI_EDITS: 'Chữ & ảnh sửa trên app' };
+    TOUR: 'Tour học viên', HINTS: 'Mẹo lần đầu', GUIDEBOOK: 'Sổ tay bằng ảnh', GUIDEBOOK_BOOKS: 'Sổ tay bằng ảnh', DIFFS: 'Nhãn độ khó', REPORT_REASONS: 'Lý do phản ánh', REG_PURPOSES: 'Mục đích thi', CONTACT: 'Thông tin trung tâm', UI_EDITS: 'Chữ & ảnh sửa trên app',
+    COURSE_MAP: 'Sơ đồ lộ trình', LEVEL_COLORS: 'Màu trình độ', WORD_PIC: 'Hình từ vựng', TOPIC_ART: 'Hình chủ đề', POS: 'Loại từ', MENTOR_PRICE: 'Giá Mentor', MODULE_PRICE: 'Giá module', MODULE_OFF: 'Module đang tắt', MODULE_ALL: 'Gói mọi module', MAIN_COURSE: 'Khóa chính',
+    ADMIN_TOUR: 'Tour quản trị', MENTOR_TOUR: 'Tour Cổng Mentor', ADMIN_GUIDES: 'Sổ tay công việc' };
 
   if (window.ITTS_ADMIN) return;
   const norm = (t) => String(t == null ? '' : t).toLowerCase().replace(/[*_`]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -120,7 +133,7 @@
   const tplRe = (v) => { const parts = norm(v).split(/\{[\w.]+\}/); if (parts.length < 2) return null; const lit = parts.join('').replace(/\s/g, ''); if (lit.length < 6) return null; try { return new RegExp('^' + parts.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.{0,60}?') + '$'); } catch (e) { return null; } };
   /* Tìm nguồn của chữ vừa chọn: khớp đúng cả chữ, khớp mẫu có {biến}, rồi tới chữ dài nằm trong khối */
   /* Chữ ngắn trùng với nội dung của trang khác (vd. "Luyện tập" vừa là tên menu vừa là tên chương Sổ tay) thì không tính là nguồn */
-  const here = (l) => { const r = A.editRoute(l.key, l.path), h = (A.loc.hash || '#/').split('?')[0]; return r === '#/' || h === r || h.startsWith(r + '/') || r.startsWith(h + '/') || !['GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'TOUR', 'VSTEP_SESSIONS', 'COURSE_SESSIONS', 'PRACTICE', 'MOCKS', 'VOCAB_TOPICS', 'VTOPICS', 'SYLLABUS', 'COPY_EXTRA', 'SHADOW', 'PHRASES', 'PIC_SETS', 'EXAM_CENTERS', 'EXAM_SESSIONS'].includes(l.key); };
+  const here = (l) => { const r = A.editRoute(l.key, l.path), h = (A.loc.hash || '#/').split('?')[0]; return r === '#/' || l.key === 'UI_TEXT' || l.key === 'GOAL' || h === r || h.startsWith(r + '/') || r.startsWith(h + '/') || !['GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'TOUR', 'VSTEP_SESSIONS', 'COURSE_SESSIONS', 'PRACTICE', 'MOCKS', 'VOCAB_TOPICS', 'VTOPICS', 'SYLLABUS', 'COPY_EXTRA', 'SHADOW', 'PHRASES', 'PIC_SETS', 'EXAM_CENTERS', 'EXAM_SESSIONS'].includes(l.key); };
   function sources(texts, img) {
     const L = leaves(), found = [], seen = new Set();
     const add = (l, how) => { const id = l.key + JSON.stringify(l.path); if (seen.has(id) || (norm(l.v).length < 30 && !here(l))) return; seen.add(id); found.push(Object.assign({ how }, l)); };

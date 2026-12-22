@@ -326,7 +326,7 @@
   const ENUM_TT = { rule: A.TITLE_RULES || {}, course: Object.assign({ '': 'Mọi khóa' }, Object.fromEntries((A.COURSES || []).map((c) => [c.id, A.courseName(c)]))), exam: Object.assign({ '': 'Mọi kỳ thi' }, Object.fromEntries(Object.keys(A.EXAMS || {}).map((e) => [e, e]))) };
   const ENUM_UP = {};
   const ENUM_GB = { book: { 'hoc-vien': 'Sổ tay học viên', 'quan-tri': 'Sổ tay quản trị' } };
-  const ENUM_MC = Object.fromEntries((A.COURSES || []).map((c) => [c.id, A.courseName(c) + ' (' + c.id + ')']));
+  const ENUM_MC = Object.fromEntries((A.COURSES || []).map((c) => [c.id, A.courseName(c)]));
   const ENUM_VOICE = { nu: 'Giọng nữ', nam: 'Giọng nam' };
   const enumOf = (key, k) => (key === 'MENTOR_ROOM' && k === 'hvVoice' ? [Object.keys(ENUM_VOICE), ENUM_VOICE] : key === 'MAIN_COURSE' ? [Object.keys(ENUM_MC), ENUM_MC] : key === 'GUIDEBOOK' && ENUM_GB[k] ? [Object.keys(ENUM_GB[k]), ENUM_GB[k]] : key === 'UPSELL' && ENUM_UP[k] ? [Object.keys(ENUM_UP[k]), ENUM_UP[k]] : (key === 'ADMIN_TOUR' || (key === 'ADMIN_GUIDES' && k === 'tour')) && ENUM_ADM[k] ? [Object.keys(ENUM_ADM[k]), ENUM_ADM[k]] : key === 'MENTOR_TOUR' && ENUM_MPT[k] ? [Object.keys(ENUM_MPT[k]), ENUM_MPT[k]] : key === 'COURSE_TITLES' && ENUM_TT[k] ? [Object.keys(ENUM_TT[k]), ENUM_TT[k]] : [ENUM[k], ENUM_NAME[k]]);
   const TOURISH = (key) => key === 'UPSELL' || key === 'TOUR' || key === 'ADMIN_TOUR' || key === 'MENTOR_TOUR' || key === 'ADMIN_GUIDES' || key === 'COURSE_TITLES';
@@ -464,7 +464,9 @@
   /* Số việc đang chờ của từng mục (số đỏ ở menu, khối Đang chờ xử lý ở Tổng quan) */
   const TODO = { orders: () => (A.ordAdmin ? A.ordAdmin.waiting() : 0), consults: () => A.consults().filter((r) => r.status === 'new').length, baitap: () => (A.hwAdmin ? A.hwAdmin.waiting() : 0), reports: () => A.reports().filter((r) => r.status === 'new').length,
     examregs: () => A.examRegs.all().filter((r) => ['new', 'received'].includes(r.status)).length, mtiss: () => (typeof TEAMISS !== 'undefined' ? TEAMISS.filter((x) => x.st !== 'done').length : 0) };
-  const TODO_N = { orders: 'Đơn đang chờ tiền', consults: 'Yêu cầu tư vấn mới', baitap: 'Bài đang chờ chấm', reports: 'Phản ánh mới', examregs: 'Đăng ký thi mới', mtiss: 'Sự cố Mentor báo chưa xử lý' };
+  /* Hàng chờ gặp Mentor và tin nhắn hỏi Mentor: đọc từ máy chủ, chỉ khi máy này đã nhập mật khẩu máy chủ */
+  const mqN = (k) => { if (PORTAL || !A.mq || !A.mq.api() || !localStorage.getItem(A.mq.AKEY)) return 0; const d = A.mq.read(false); return k === 'ask' ? d.asks.filter((x) => x.status === 'new').length : d.list.filter((x) => x.status === 'wait' || x.status === 'call').length; };
+  const TODO_N = { mqWait: 'Học viên đang chờ gặp Mentor', mqAsk: 'Tin nhắn hỏi Mentor chưa trả lời', orders: 'Đơn chưa xác nhận tiền', consults: 'Yêu cầu tư vấn mới', baitap: 'Bài đang chờ chấm', reports: 'Phản ánh mới', examregs: 'Đăng ký thi mới', mtiss: 'Sự cố Mentor báo chưa xử lý' };
   /* Bán theo tháng thì mục gợi ý, nâng cấp khóa lẻ không có tác dụng nên không hiện ở menu; tắt bán theo tháng là hiện lại */
   const shown = (s) => !s.hidden && !(s.id === 'UPSELL' && (W.GOAL || {}).mOn !== false && !navOn(s));
   const nav = () => { const dk = dirtyKeys(), drk = draftKeys(); return SECTIONS.filter((g) => !g.hidden).map((g, gi) => { let nrSum = 0, chSum = 0; const items = g.items.filter(shown).map((s) => {
@@ -479,7 +481,7 @@
     return `<div class="qtr-g${open ? ' open' : ''}"><button type="button" class="qtr-gh" data-a="navg" data-g="${esc(g.g)}" aria-expanded="${open}" data-tour-at="g-${gi}">${IC[g.ic] || ''}<span>${esc(g.g)}</span>${!open && nrSum ? `<b class="qtr-badge">${nrSum}</b>` : ''}${!open && chSum ? '<i class="qtr-dot" title="Có thay đổi chưa xuất bản"></i>' : ''}${IC.chev}</button><div class="qtr-gi">${items}</div></div>`; }).join(''); };
   /* Số đỏ trên mục Điều hành buổi của Cổng Mentor (anh hỏi 17/12/2026 "kiểm lại con số 2 này"): trước đây đọc kho thử trên máy (localStorage), nên khi chạy máy chủ thật
      số lấy từ dữ liệu cũ, không khớp hàng chờ. Nay đọc cùng nguồn với trang (A.mq.read): học viên đang chờ phòng bạn (hoặc chưa chọn phòng) + tin nhắn chưa trả lời; rê chuột thấy tách từng loại */
-  function mpNavN() { try { const d = A.mq.read(false), mr = A.mq.rooms().find((x) => { const L = A.mq.liveBy(x.id); return L && L.mine; }); const w = (d.list || []).filter((e) => e.status === 'wait' && (!mr || !e.want || e.want === mr.id)).length, a = (d.asks || []).filter((x) => x.status === 'new').length; return { n: w + a, t: A.mq.tx('mpNavBadge', { w, a }) }; } catch (e) { return { n: 0, t: '' }; } }
+  function mpNavN() { try { const d = A.mq.read(false), mr = A.mq.rooms().find((x) => { const L = A.mq.liveBy(x.id); return L && L.mine; }); const w = (d.list || []).filter((e) => e.status === 'wait' && (!mr || A.mq.fits(e, mr))).length, a = (d.asks || []).filter((x) => x.status === 'new').length; return { n: w + a, t: A.mq.tx('mpNavBadge', { w, a }) }; } catch (e) { return { n: 0, t: '' }; } }
   const navRedraw = () => { const el = document.querySelector('#qtr-side nav'); if (el) { if (A.morph) A.morph(el, nav()); else el.innerHTML = nav(); } }; /* morph: chỉ sửa chỗ đổi (số đỏ), không mất ô đang chọn bằng bàn phím */
   /* Hướng dẫn chỉ vào một mục trong nhóm đang đóng: mở nhóm đó trước (src/js/tour.js gọi) */
   A.admReveal = (at) => { if (!/^m-/.test(at || '')) return; const g = SECTIONS.find((x) => x.items.some((s) => 'm-' + s.id === at)); if (g && !navOpenG(g)) { navOpen = g.g; navShut = ''; navRedraw(); } };
@@ -487,18 +489,23 @@
      và báo app vẽ lại đến đó (giống trình soạn trực quan) */
   const EMBED = /[?&]embed=1\b/.test(location.search) && window.parent !== window;
   if (EMBED) document.body.classList.add('qtr-embed');
-  let embT = null;
+  let embT = null, embSt = '', embAt = 0;
+  /* Dòng trạng thái nháp: đang lưu, đã lưu lúc mấy giờ, chưa lưu được; chưa sửa gì thì nói chưa sửa */
+  const embTx = () => (embSt === 'wait' ? 'Đang lưu…' : embSt === 'fail' ? 'Chưa lưu được' : embSt === 'ok' ? 'Đã lưu nháp lúc ' + A.mq.hm(embAt) : 'Sửa tới đâu app lưu nháp tới đó');
+  const embCls = () => 'qtr-tag' + (embSt === 'ok' ? ' grn' : embSt === 'fail' ? ' amb' : '');
+  const embSay = (k) => { embSt = k; const st = document.getElementById('qtr-emb-st'); if (st) { st.textContent = embTx(); st.className = embCls(); } };
   const embedSave = () => { clearTimeout(embT); embT = setTimeout(() => {
-    const dk = dirtyKeys(); if (!dk.length) return;
-    if (!putDraft(dk)) return;
+    const dk = dirtyKeys(); if (!dk.length) return embSay(embAt ? 'ok' : '');
+    if (!putDraft(dk)) return embSay('fail');
+    embAt = Date.now();
     if (Date.now() - (embedSave.logAt || 0) > 60000) { embedSave.logAt = Date.now(); log('Sửa trên giao diện: ' + dk.map((k) => KEY_NAME[k] || k).join(', ')); }
     const o = {}; dk.forEach((k) => { o[k] = W[k]; });
     try { window.parent.postMessage({ type: 'itts-draft', keys: o }, location.origin); } catch (e) { /* bỏ qua */ }
-    const st = document.getElementById('qtr-emb-st'); if (st) st.textContent = 'Đã lưu nháp';
-  }, 400); const st = document.getElementById('qtr-emb-st'); if (st) st.textContent = 'Đang lưu…'; };
+    embSay('ok');
+  }, 400); embSay('wait'); };
   function shell(main) {
     if (PORTAL) return portalShell(main);
-    if (EMBED) return `<div class="qtr-main"><main class="qtr-content" id="qtr-content"><div class="qtr-embh"><span id="qtr-emb-st" class="qtr-tag grn">Đã lưu nháp</span></div>${main}</main></div>`;
+    if (EMBED) return `<div class="qtr-main"><main class="qtr-content" id="qtr-content"><div class="qtr-embh"><span id="qtr-emb-st" role="status" class="${embCls()}">${embTx()}</span></div>${main}</main></div>`;
     const dk = dirtyKeys();
     return `<aside class="qtr-side" id="qtr-side" data-tour-at="nav"><a class="qtr-brand" href="${secHref('dash')}"><img src="assets/logo.png" alt="The Tutors, về Tổng quan" width="320" height="164"></a><nav aria-label="Mục quản trị">${nav()}</nav></aside>
       <div class="qtr-scrim" data-a="menu"></div>
@@ -549,6 +556,8 @@
   const WIDE = ['p', 'q', 's', 'title', 'name', 'sub', 'band', 'targetName'];
   /* Chuẩn ô nhập (16/12/2026): nhãn ngắn ở trên, phần giải thích trong ngoặc hoặc sau “·” thành chữ gợi ý nhỏ dưới ô,
      các biến {x} = … thành nút bấm chèn vào ô. Chữ nhãn vẫn viết một dòng trong KF/F như cũ. */
+  /* Ngày giờ ở trang quản trị viết một kiểu: "15:09 hôm nay", "15:09 14/12", năm khác thì thêm năm; giờ Việt Nam */
+  const dtx = (t) => { if (!t) return ''; const w = A.mq.when(t), y = A.mq.vday(t).slice(0, 4); return w.length < 6 ? w + ' hôm nay' : y === A.mq.today().slice(0, 4) ? w : w + '/' + y; };
   const splitLabel = (l) => {
     let s = String(l == null ? '' : l); const vars = [];
     s = s.replace(/\s*[·,;]?\s*\{(\w+)\}\s*=\s*((?:[^,;·{}()]|\([^)]*\))+?)(?=\s*(?:[,;·]\s*\{|[;·]|$))/g, (m, c, d) => { vars.push([c, d.trim()]); return ''; }).trim().replace(/[\s·,;]+$/, '');
@@ -846,8 +855,16 @@
   /* ---------------- Bảng điều khiển ---------------- */
   const count = (f) => { try { return f(); } catch (e) { return 0; } };
   /* Tổng quan mở đầu bằng việc đang chờ người xử lý; mục nào không có việc thì không hiện */
-  const todoCard = () => { const L = Object.keys(TODO).map((id) => [id, TODO[id]()]).filter((x) => x[1]);
-    return `<section class="qtr-card" data-tour-at="dash-todo"><div class="qtr-ch"><h2>Đang chờ xử lý</h2></div>${L.length ? `<div class="qtr-stats qtr-todo">${L.map(([id, n]) => `<a class="qtr-stat" href="${secHref(id)}"><small>${esc(TODO_N[id])}</small><b>${n}</b></a>`).join('')}</div>` : '<p class="qtr-mute">Không có việc nào đang chờ.</p>'}${A.afi && A.afi.api && A.afi.api() && !localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key') ? `<div class="exp-note warn qtr-need"><span class="exp-ic" aria-hidden="true">${A.icon && A.icon.info ? A.icon.info(18) : ''}</span><p>Máy này chưa thấy đơn chuyển khoản, bài nộp và câu hỏi Mentor vì chưa nhập mật khẩu máy chủ.</p><a class="qtr-btn pri sm" href="${secHref('orders')}">Nhập mật khẩu</a></div>` : ''}</section>`; };
+  /* Vài việc mới nhất nêu rõ tên, số tiền, nội dung để làm ngay; đơn chờ lâu nhất đứng trước */
+  const todoRows = () => {
+    const row = (t, sub, href, btn, attr) => `<li><span><b>${esc(t)}</b><br><span class="qtr-mute">${esc(sub)}</span></span><a class="qtr-btn ghost sm" href="${href}"${attr || ''}>${btn}</a></li>`, cut = (t) => { t = String(t || '').trim(); return t.length > 90 ? t.slice(0, 88) + '…' : t; };
+    const od = ((A.ordAdmin && A.ordAdmin.list()) || []).filter((o) => o.st === 'wait').sort((a, b) => a.at - b.at).slice(0, 3).map((o) => row(o.name + ' · ' + A.money(o.total), 'Khách đặt đơn lúc ' + dtx(o.at) + ', chưa xác nhận tiền', secHref('orders'), 'Xem đơn', ` data-ordq="${esc(o.ref || o.id)}"`));
+    const is = TEAMISS.filter((x) => x.st !== 'done').slice(-3).reverse().map((x) => row('Sự cố: ' + x.kind, x.by + ' báo lúc ' + dtx(x.at) + '. ' + cut(x.text), secHref('mtiss'), 'Xử lý'));
+    const rp = A.reports().filter((r) => r.status === 'new').slice(-3).reverse().map((r) => row('Phản ánh: ' + r.reason, dtx(r.at) + ' · ' + cut(r.where + (r.text ? '. ' + r.text : '')), secHref('reports'), 'Xử lý'));
+    const L = is.concat(od, rp); return L.length ? `<ul class="qtr-ul mb-ul qtr-now">${L.join('')}</ul>` : '';
+  };
+  const todoCard = () => { const HR = { mqWait: 'mentorq', mqAsk: 'mentorq' }, L = [['mqWait', mqN('wait')]].concat(['orders', 'mtiss', 'reports'].map((id) => [id, TODO[id]()]), [['mqAsk', mqN('ask')]], ['consults', 'baitap', 'examregs'].map((id) => [id, TODO[id]()])).filter((x) => x[1]);
+    return `<section class="qtr-card" data-tour-at="dash-todo"><div class="qtr-ch"><h2>Đang chờ xử lý</h2></div>${L.length ? `<div class="qtr-stats qtr-todo">${L.map(([id, n]) => `<a class="qtr-stat" href="${secHref(HR[id] || id)}"><small>${esc(TODO_N[id])}</small><b>${n}</b></a>`).join('')}</div>${todoRows()}` : '<p class="qtr-mute">Không có việc nào đang chờ.</p>'}${A.zaloNum && A.zaloNum() ? '<p class="qtr-help">Phản ánh học viên gửi qua Zalo nằm ở Zalo của trung tâm, bạn nhớ xem thêm ở đó.</p>' : ''}${A.afi && A.afi.api && A.afi.api() && !localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key') ? `<div class="exp-note warn qtr-need"><span class="exp-ic" aria-hidden="true">${A.icon && A.icon.info ? A.icon.info(18) : ''}</span><p>Máy này chưa thấy đơn chuyển khoản, bài nộp và câu hỏi Mentor vì chưa nhập mật khẩu máy chủ.</p><a class="qtr-btn pri sm" href="${secHref('orders')}">Nhập mật khẩu</a></div>` : ''}</section>`; };
   function dash() {
     const SC = A.studio && A.studio.course ? courseList().map((c) => A.studio.course(c.id)) : []; /* đếm cả mọi khóa, khớp trang Khóa học (trước đây chỉ đếm VSTEP B1 cạnh ô "Khóa học 13") */
     const S = [
@@ -860,9 +877,9 @@
     const dr = draftKeys(), log = readJSON(LK, []).slice(-5).reverse();
     return `<div class="qtr-ph"><div><h1>Tổng quan</h1></div></div>
       ${todoCard()}
-      <div class="qtr-cols"><section class="qtr-card" data-tour-at="dash-draft"><div class="qtr-ch"><h2>Thay đổi chưa xuất bản</h2>${dr.length ? `<a class="qtr-btn pri sm" href="${secHref('publish')}">Xuất bản</a>` : ''}</div>
-        ${dr.length ? `<ul class="qtr-ul">${dr.map((k) => `<li><a href="${enc(k, [])}">${esc(KEY_NAME[k] || k)}</a><span class="qtr-mute">${esc((secOfKey(k) || {}).g || '')}</span></li>`).join('')}</ul><p class="qtr-help">Bản nháp đang được lưu trên trình duyệt này. ${localStorage.getItem(PK) !== '0' ? 'App trên máy này đang hiển thị bản nháp.' : 'Bạn bật “Xem trước bản nháp” để xem trong app.'}</p>` : '<p class="qtr-mute">Không có thay đổi nào. Nội dung đang khớp với bản xuất bản.</p>'}</section>
-        <section class="qtr-card"><div class="qtr-ch"><h2>Hoạt động gần đây</h2><a class="qtr-btn ghost sm" href="${secHref('history')}">Xem tất cả</a></div>${log.length ? `<ul class="qtr-ul">${log.map((x) => `<li><span>${esc(x.what)}</span><span class="qtr-mute">${esc(new Date(x.at).toLocaleString('vi-VN'))}</span></li>`).join('')}</ul>` : '<p class="qtr-mute">Chưa có thay đổi nào.</p>'}</section></div>
+      <div class="qtr-cols"><section class="qtr-card" data-tour-at="dash-draft"><div class="qtr-ch"><h2>Thay đổi chưa xuất bản</h2>${dr.length ? `<span class="qtr-tag amb">Học viên chưa thấy</span><a class="qtr-btn pri sm" href="${secHref('publish')}">Xuất bản</a>` : ''}</div>
+        ${dr.length ? `<ul class="qtr-ul">${dr.map((k) => `<li><a href="${enc(k, [])}">${esc(KEY_NAME[k] || k)}</a><span class="qtr-mute">${esc((secOfKey(k) || {}).g || '')}</span></li>`).join('')}</ul><p class="qtr-help">Bản nháp chỉ lưu trên máy này. ${localStorage.getItem(PK) !== '0' ? 'App trên máy này đang hiển thị bản nháp.' : 'Bạn bật “Xem trước bản nháp” để xem trong app.'}</p>` : '<p class="qtr-mute">Không có thay đổi nào. Học viên đang thấy đúng nội dung ở đây.</p>'}</section>
+        <section class="qtr-card"><div class="qtr-ch"><h2>Hoạt động gần đây</h2><a class="qtr-btn ghost sm" href="${secHref('history')}">Xem tất cả</a></div>${log.length ? `<ul class="qtr-ul">${log.map((x) => `<li><span>${esc(x.what)}</span><span class="qtr-mute">${esc(dtx(x.at))}</span></li>`).join('')}</ul>` : '<p class="qtr-mute">Chưa có thay đổi nào.</p>'}</section></div>
       <div class="qtr-stats" data-tour-at="dash-stats">${S.map((s) => `<a class="qtr-stat" href="${s[2][0] === '#' ? s[2] : STUDIO_KEYS.includes(s[2]) ? studioHash(s[2], []) : enc(s[2], [])}"><small>${s[0]}</small><b>${s[1]}</b></a>`).join('')}</div>
       <section class="qtr-card" data-tour-at="dash-quick"><h2>Đi nhanh tới</h2><div class="qtr-quick">${SECTIONS.slice(1, -1).filter((g) => !g.hidden).map((g) => `<div><h3>${IC[g.ic]} ${g.g}</h3>${g.items.filter(shown).map((s) => `<a href="${secHref(s.id)}">${s.name}</a>`).join('')}</div>`).join('')}</div></section>`;
   }
@@ -902,18 +919,19 @@
   const nKeys = (m) => Object.keys(m).filter((k) => KEYS.includes(k)).length;
   function publish() {
     const dr = draftKeys(), m = merged();
-    return `<div class="qtr-ph"><div><h1>Xuất bản & sao lưu</h1><p class="qtr-mute">Trang quản trị chưa có máy chủ riêng nên bản nháp chỉ được lưu trên máy này. Để mọi học viên thấy nội dung mới, bạn tải file xuất bản và đưa lên thư mục gốc của website.</p></div></div>
+    return `<div class="qtr-ph"><div><h1>Xuất bản & sao lưu</h1><p class="qtr-mute">Nội dung bạn lưu mới là bản nháp trên máy này. Xuất bản xong, học viên mới thấy.</p></div></div>
+      ${dr.length ? `<div class="exp-note warn" role="status"><span class="exp-ic" aria-hidden="true">${A.icon.info(18)}</span><p><b>Học viên chưa thấy ${dr.length} mục bạn đã sửa:</b> ${esc(dr.map((k) => KEY_NAME[k] || k).join(', '))}.</p></div>` : `<div class="exp-note" role="status"><span class="exp-ic" aria-hidden="true">${A.icon.check(18)}</span><p>Không còn mục nào chờ xuất bản.</p></div>`}
       <section class="qtr-card" data-tour-at="pub-preview"><h2>1. Xem trước</h2><p>Bạn bật “Xem trước bản nháp” ở thanh trên rồi bấm “Mở app”. Chỉ app trên máy này dùng bản nháp, học viên khác chưa bị ảnh hưởng.</p></section>
       <section class="qtr-card" data-tour-at="pub-file"><h2>2. Xuất bản cho mọi học viên</h2><p>Có <b>${Object.keys(m).length}</b> mục khác nội dung gốc${dr.length ? `, trong đó <b>${dr.length}</b> mục là bản nháp chưa xuất bản` : ''}.</p>
-        <ol class="qtr-ol"><li>Tải file <code>content-data.js</code> bên dưới.</li><li>Thay file cùng tên ở thư mục gốc của website (cạnh index.html).</li><li>Học viên đang mở app sẽ thấy dải “Đã có bản mới” và tải lại để dùng nội dung mới.</li></ol>
-        <div class="qtr-row"><button class="qtr-btn pri" data-a="dlpub">Tải file content-data.js</button><button class="qtr-btn ghost" data-a="markpub">Đánh dấu đã xuất bản</button></div>
-        <p class="qtr-help">Sau khi đưa file lên website, bạn bấm “Đánh dấu đã xuất bản” để trang quản trị không còn báo bản nháp.</p></section>
+        <ol class="qtr-ol"><li>Tải file nội dung bên dưới. Tới bước này học viên vẫn chưa thấy gì.</li><li>Gửi file cho người phụ trách kỹ thuật để đưa lên app (thay file <code>content-data.js</code> cũ rồi đăng lại app).</li><li>Khoảng 10 phút sau khi app được đăng lại, học viên mở app là thấy. Ai đang mở app thì tải lại trang.</li></ol>
+        <div class="qtr-row"><button class="qtr-btn pri" data-a="dlpub">Tải file nội dung</button><button class="qtr-btn ghost" data-a="markpub">Đánh dấu đã xuất bản</button></div>
+        <p class="qtr-help">Chỉ khi app đã được đăng lại, bạn mới bấm “Đánh dấu đã xuất bản”. Nút này chỉ tắt lời nhắc ở trang quản trị, không đưa nội dung tới học viên.</p></section>
       <section class="qtr-card" data-tour-at="pub-backup"><h2>3. Sao lưu và khôi phục</h2><div class="qtr-row"><button class="qtr-btn ghost" data-a="backup">Tải bản sao lưu (.json)</button><label class="qtr-btn ghost">Nhập từ file sao lưu<input type="file" accept=".json,application/json" data-a="import" hidden></label><button class="qtr-btn ghost danger" data-a="dropdraft">Bỏ toàn bộ bản nháp</button></div>
         <p class="qtr-help">Bản sao lưu có mọi nội dung bạn đã sửa so với nội dung gốc. Khi bạn nhập file, nội dung được đưa vào bản nháp để xem lại trước khi xuất bản.</p></section>`;
   }
   function history() {
     const log = readJSON(LK, []).slice().reverse(), P = A.pager('log', log, { admin: true });
-    return `<div class="qtr-ph"><div><h1>Lịch sử thay đổi</h1><p class="qtr-mute">50 lần lưu gần nhất trên trình duyệt này.</p></div></div><section class="qtr-card flush" data-pgl="log"><div class="qtr-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="qtr-tbl"><thead><tr><th>Thời gian</th><th>Thay đổi</th></tr></thead><tbody>${P.rows.map((x) => `<tr><td class="qtr-nowrap">${esc(new Date(x.at).toLocaleString('vi-VN'))}</td><td>${esc(x.what)}</td></tr>`).join('') || '<tr><td colspan="2" class="qtr-empty">Chưa có lần lưu nào trên trình duyệt này. Mỗi lần bấm Lưu khi sửa nội dung sẽ được ghi lại ở đây.</td></tr>'}</tbody></table></div>${P.html}</section>`;
+    return `<div class="qtr-ph"><div><h1>Lịch sử thay đổi</h1><p class="qtr-mute">50 lần lưu gần nhất trên trình duyệt này.</p></div></div><section class="qtr-card flush" data-pgl="log"><div class="qtr-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="qtr-tbl"><thead><tr><th>Thời gian</th><th>Thay đổi</th></tr></thead><tbody>${P.rows.map((x) => `<tr><td class="qtr-nowrap">${esc(dtx(x.at))}</td><td>${esc(x.what)}</td></tr>`).join('') || '<tr><td colspan="2" class="qtr-empty">Chưa có lần lưu nào trên trình duyệt này. Mỗi lần bấm Lưu khi sửa nội dung sẽ được ghi lại ở đây.</td></tr>'}</tbody></table></div>${P.html}</section>`;
   }
 
   /* ---------------- Phản ánh của học viên ---------------- */
@@ -941,7 +959,7 @@
     return `<div class="qtr-ph"><div><h1>Phản ánh của học viên</h1><p class="qtr-mute">Đây là phản ánh học viên gửi từ từng câu, hoạt động hoặc bài thi. Mỗi phản ánh có ghi vị trí để bạn mở đúng nội dung cần sửa. Bản demo chưa có máy chủ nên bạn chỉ thấy phản ánh gửi từ trình duyệt này.</p></div></div>
       <div class="qtr-chips" data-tour-at="rp-filter" role="group" aria-label="Lọc theo trạng thái">${[['all', 'Tất cả', all.length]].concat(RST.map((x) => [x[0], x[1], cnt(x[0])])).map((x) => `<button class="qtr-chip" data-a="rpf" data-f="${x[0]}" aria-pressed="${rpFilter === x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('')}</div>
       <section class="qtr-card flush" data-pgl="reports"><div class="qtr-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="qtr-tbl qtr-rp" data-tour-at="rp-table"><thead><tr><th>Thời gian</th><th>Vị trí</th><th>Loại phản hồi</th><th>Mô tả của học viên</th><th>Trạng thái</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
-      ${P.rows.map((r) => `<tr><td class="qtr-nowrap">${esc(new Date(r.at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }))}</td>
+      ${P.rows.map((r) => `<tr><td class="qtr-nowrap">${esc(dtx(r.at))}</td>
         <td><b>${esc(r.where)}</b>${r.q ? `<br><small class="qtr-mute">Câu ${esc(r.q)}</small>` : ''}</td><td>${esc(r.reason)}</td><td>${r.text ? esc(r.text) : '<span class="qtr-mute">(không có)</span>'}</td>
         <td><select class="qtr-in qtr-st" data-rp="${esc(r.id)}" aria-label="Trạng thái">${RST.map((x) => `<option value="${x[0]}" ${r.status === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></td>
         <td class="act"><div class="qtr-ra">${rpEdit(r) ? `<a class="qtr-btn ghost sm" href="${rpEdit(r)}">${IC.edit} Sửa nội dung</a>` : ''}<a class="qtr-ib" href="${appHref(r.link || '')}"${appTarget} aria-label="Xem trong app">${IC.ext}</a><button class="qtr-ib danger" data-a="rpdel" data-id="${esc(r.id)}" aria-label="Xóa phản ánh">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="6" class="qtr-empty">${all.length ? (rpFilter === 'new' ? 'Không có phản ánh mới. Các phản ánh đã xử lý nằm ở bộ lọc khác.' : 'Không có phản ánh nào ở trạng thái này.') : 'Chưa có phản ánh nào. Khi học viên bấm nút “Phản ánh” ở một câu trong app, phản ánh sẽ hiện ở đây.'}</td></tr>`}</tbody></table></div>${P.html}</section>`;
@@ -1029,7 +1047,7 @@
     return `<div class="qtr-ph"><div><h1>Yêu cầu tư vấn</h1><p class="qtr-mute">Khi học viên chọn “${esc((W.CONSULT || {}).title || 'Hỏi tư vấn trước')}” trong app, yêu cầu sẽ hiện ở đây. Dòng ghi "Qua Zalo" là học viên đã mở Zalo của trung tâm để nhắn trực tiếp. Dòng có số điện thoại là học viên chờ trung tâm gọi lại. Liên hệ xong, bạn đổi trạng thái để dễ theo dõi. Bản demo chưa có máy chủ nên bạn chỉ thấy yêu cầu gửi từ trình duyệt này${APP_URL ? ' (trang quản trị chạy riêng không thấy dữ liệu của app)' : ''}.</p></div><div class="qtr-ra"><a class="qtr-btn ghost" href="${secHref('CONSULT')}">${IC.edit} Sửa chữ, bật tắt</a></div></div>
       <div class="qtr-chips" data-tour-at="cs-filter" role="group" aria-label="Lọc theo trạng thái">${[['all', 'Tất cả', all.length]].concat(CST.map((x) => [x[0], x[1], cnt(x[0])])).map((x) => `<button class="qtr-chip" data-a="csf" data-f="${x[0]}" aria-pressed="${csFilter === x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('')}</div>
       <section class="qtr-card flush" data-pgl="consults"><div class="qtr-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="qtr-tbl" data-tour-at="cs-table"><thead><tr><th>Gửi lúc</th><th>Học viên</th><th>Đang xem</th><th>Muốn hỏi</th><th>Trạng thái</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
-      ${P.rows.map((r) => `<tr><td class="qtr-nowrap">${esc(new Date(r.at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }))}</td>
+      ${P.rows.map((r) => `<tr><td class="qtr-nowrap">${esc(dtx(r.at))}</td>
         <td><b>${esc(r.name || '')}</b>${r.via === 'zalo' ? `${r.name ? '<br>' : ''}<span class="qtr-mute">Qua Zalo</span>` : ''}${r.phone ? `<br><a class="qtr-mute" href="tel:${esc(r.phone)}">${esc(r.phone)}</a>` : ''}</td><td>${esc(r.topic || '')}</td><td style="white-space:pre-line">${r.note ? esc(r.note) : '<span class="qtr-mute">(không ghi)</span>'}</td>
         <td><select class="qtr-in qtr-st" data-cs="${esc(r.id)}" aria-label="Trạng thái">${CST.map((x) => `<option value="${x[0]}" ${r.status === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></td>
         <td class="act"><div class="qtr-ra"><button class="qtr-ib danger" data-a="csdel" data-id="${esc(r.id)}" aria-label="Xóa yêu cầu">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="6" class="qtr-empty">${all.length ? (csFilter === 'new' ? 'Không có yêu cầu mới. Các yêu cầu đã liên hệ nằm ở bộ lọc khác.' : 'Không có yêu cầu nào ở trạng thái này.') : 'Chưa có yêu cầu tư vấn nào. Khi học viên chọn “' + esc((W.CONSULT || {}).title || 'Hỏi tư vấn trước') + '” trong app, yêu cầu sẽ hiện ở đây.'}</td></tr>`}</tbody></table></div>${P.html}</section>`;
@@ -1177,14 +1195,14 @@
       return `<section class="qtr-card mqc-lobby" data-tour-at="mqh-shift">
         <span class="mp-av mqc-av" aria-hidden="true">${esc(mpInit(nm || 'M'))}</span>
         <h2>${nm ? 'Sẵn sàng vào trực, ' + esc(nm) + '?' : 'Sẵn sàng vào trực?'}</h2>
-        <p class="mqc-sub">${wait.length ? `<b>${wait.length}</b> học viên đang chờ` : 'Chưa có học viên chờ'} · ${free.length ? `còn ${free.length}/${R.length} phòng trống` : 'các phòng đều đã có Mentor'}</p>
+        <p class="mqc-sub">${wait.length ? `<b>${wait.length}</b> học viên đang chờ` : 'Chưa có học viên chờ'} · ${free.length ? `còn ${free.length}/${R.length} phòng trống` : R.length ? 'các phòng đều đã có Mentor' : 'chưa có phòng nào nối Zoom'}</p>
         ${PORTAL ? '' : `<label class="mqc-name"><span>Tên học viên thấy</span><input id="mq-by" class="qtr-in" maxlength="60" placeholder="Thầy Danh" value="${esc(myBy)}"></label>`}
         <button class="qtr-btn pri mqc-go" data-a="mqgo" ${can ? '' : 'disabled'}>${A.icon && A.icon.video ? A.icon.video(20) : ''} Vào trực</button>
         ${mqShiftNote()}
-        <p class="qtr-mute mqc-hint">${!free.length ? esc(A.mq.tx('mpFullShort')) : !demo && !live ? 'Đang kết nối máy chủ…' : !demo && !key ? 'Nhập mật khẩu máy chủ ở trên để vào trực.' : 'App tự vào phòng còn trống và mở phòng Mentor ngay trong trang.'}</p>
+        <p class="qtr-mute mqc-hint">${!R.length ? esc(A.mq.tx(PORTAL ? 'mpNoZoom' : 'mpNoZoomQt')) : !free.length ? esc(A.mq.tx('mpFullShort')) : !demo && !live ? 'Đang kết nối máy chủ…' : !demo && !key ? 'Nhập mật khẩu máy chủ ở trên để vào trực.' : 'App tự vào phòng còn trống và mở phòng Mentor ngay trong trang.'}</p>
         ${roomsList}${devLine}</section>`;
     }
-    const r = mineR, L = A.mq.liveBy(r.id), next = wait.filter((e) => !e.want || e.want === r.id);
+    const r = mineR, L = A.mq.liveBy(r.id), next = wait.filter((e) => A.mq.fits(e, r)); /* gồm cả người chọn phòng vừa hết ca: trước đây bị bỏ sót nên phòng còn lại không đổ chuông, không mở, học viên chờ mãi (22/12/2026) */
     /* Tạm nghỉ (anh chốt 16/12/2026): chỉ breakSecs giây (mặc định 30), hết giờ máy chủ tự nhận lại. pz = số giây còn lại; -1 = đang nhận */
     const pzLeft = L.pause ? A.mq.breakMs() - (now - L.pause) : 0, pz = pzLeft > 0 ? Math.ceil(pzLeft / 1000) : -1, bS = Math.round(A.mq.breakMs() / 1000);
     /* Hết tạm nghỉ (tự hết giờ, không phải bấm Nhận lại ngay): chuông nhẹ + thông báo để thầy biết app đã nhận lại (anh góp ý 16/12/2026) */
@@ -1608,7 +1626,7 @@
     const live = A.mq.rooms().map((r) => { const L = A.mq.liveBy(r.id); return `<li><span class="mp-dot${L ? ' on' : ''}"></span><b>${esc(A.mq.roomLabel(r))}</b> <span class="qtr-mute">${L ? esc(L.by) + (L.mine ? ' (bạn)' : '') + ' đang trực' : 'chưa có Mentor trực'}</span></li>`; }).join('');
     const free = A.mq.rooms().filter((r) => !A.mq.liveBy(r.id)).length;
     const hero = lv ? `<div class="mp-hero-tx"><span class="tag er-t-grn">Đang trực</span><h2>Bạn đang trực ${esc(A.mq.roomLabel(lv))}</h2><p class="qtr-mute">${wait.length} học viên đang chờ.</p></div><a class="qtr-btn pri" href="${secHref('mentorq')}">Mở Điều hành buổi</a>`
-      : `<div class="mp-hero-tx"><h2>${free ? 'Sẵn sàng vào trực?' : 'Các phòng đều đã có Mentor trực'}</h2><p class="qtr-mute">${free ? `Còn ${free} phòng trống · ${wait.length} học viên đang chờ.` : 'Bạn thử lại sau khi có phòng trống nhé.'}</p></div><a class="qtr-btn ${free ? 'pri' : 'ghost'}" href="${secHref('mentorq')}">${free ? 'Vào trực' : 'Mở Điều hành buổi'}</a>`;
+      : `<div class="mp-hero-tx"><h2>${free ? 'Sẵn sàng vào trực?' : A.mq.rooms().length ? 'Các phòng đều đã có Mentor trực' : 'Chưa có phòng nào nối Zoom'}</h2><p class="qtr-mute">${free ? `Còn ${free} phòng trống · ${wait.length} học viên đang chờ.` : !A.mq.rooms().length ? esc(A.mq.tx('mpNoZoom')) : 'Bạn thử lại sau khi có phòng trống nhé.'}</p></div><a class="qtr-btn ${free ? 'pri' : 'ghost'}" href="${secHref('mentorq')}">${free ? 'Vào trực' : 'Mở Điều hành buổi'}</a>`;
     const todo = [asksNew ? `<li><a href="${secHref('mentorq')}" data-a="mqtoasks">${asksNew} tin nhắn hỏi chờ trả lời</a></li>` : '', unnoted.length ? `<li><a href="${secHref('mstud')}">${unnoted.length} lượt tuần này chưa ghi chú</a></li>` : '', myIss ? `<li><a href="${secHref('missue')}">${myIss} sự cố bạn báo đang chờ quản trị xử lý</a></li>` : ''].filter(Boolean).join('');
     return `<div class="qtr-ph"><div><h1>${hi}, ${esc(ME.name)}</h1><p class="qtr-mute">${esc(WD[new Date(Date.now() + 7 * 3600e3).getUTCDay()])}, ${new Date().toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })} · Giờ trực chung hôm nay: ${esc(A.mq.todaySlots().join(', ') || 'chưa có')}</p></div></div>
       ${mpDemoNote()}
@@ -1683,7 +1701,7 @@
     if (!teamLive()) { if (!TEAM) { teamSrc = 'demo'; TEAM = teamSeed(readJSON('itts-mq-team', [])); TEAMISS = readJSON('itts-mp-issues', []); navRedraw(); } return; }
     if (teamSrc === 'demo') { TEAM = null; teamDirty = false; teamCodes = {}; teamSrc = ''; } /* máy chủ vừa sẵn sàng: bỏ danh sách demo */
     if (teamBusy || (!force && TEAM && Date.now() - teamAt < 120000)) return;
-    teamBusy = true; A.mq.send('team').then((r) => { teamBusy = false; teamAt = Date.now(); if (r && r.ok && r.team) { if (!teamDirty) { teamSrc = 'srv'; TEAM = teamSeed(r.team); if (r.demo) TEAMDEMO = { tok: String(r.demo.tok || ''), id: String(r.demo.id || '') }; } TEAMISS = r.issues || []; TEAMADM = r.adminStats; } navRedraw(); if (route === 'mteam' || route === 'mentorq' || route === 'mtiss') rerender(); });
+    teamBusy = true; A.mq.send('team').then((r) => { teamBusy = false; teamAt = Date.now(); if (r && r.ok && r.team) { if (!teamDirty) { teamSrc = 'srv'; TEAM = teamSeed(r.team); if (r.demo) TEAMDEMO = { tok: String(r.demo.tok || ''), id: String(r.demo.id || '') }; } TEAMISS = r.issues || []; TEAMADM = r.adminStats; } navRedraw(); if (route === 'mteam' || route === 'mentorq' || route === 'mtiss' || route === 'dash' || route === 'moban') rerender(); });
   };
   const teamSave = () => {
     if (mtTokErr()) { A.toast(mtTokErr(), 'warn'); const i = root.querySelector('.mt-tok'); if (i) i.focus(); return Promise.resolve(false); }
@@ -1786,7 +1804,7 @@
       <h2 class="qtr-h2">Toàn bộ hàng chờ (${wait.length})</h2>
       <section class="qtr-card flush" data-pgl="mq-wait"><div class="qtr-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="qtr-tbl" data-tour-at="mq-wait"><thead><tr><th>Thứ tự</th><th>Học viên</th><th>Câu hỏi</th><th>Phòng chọn</th><th>Đã chờ</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
       ${PW.rows.map((e, i) => `<tr><td><b>${PW.page * A.pagerPer(true) + i + 1}</b></td><td><b>${esc(e.name)}</b>${e.me ? ' <span class="tag">trên máy này</span>' : ''}<br><span class="qtr-mute">xếp lúc ${A.mq.hm(e.at)}</span></td><td><span class="tag">${esc(e.skill)}</span> ${A.mq.qHTML(e.text)}${mqFiles(e.files)}${A.mq.ctxHTML(e.ctx, 'qtr')}</td><td>${e.want ? esc(A.mq.roomName(A.mq.rooms().find((r) => r.id === e.want))) : '<span class="qtr-mute">Mentor nào rảnh trước</span>'}${e.moved ? '<br><span class="qtr-mute">đã đổi phòng</span>' : ''}</td><td class="qtr-nowrap">${Math.floor((now - e.at) / 6e4)} phút</td>
-        <td class="act"><div class="qtr-ra">${A.mq.rooms().filter((r) => A.mq.roomOpen(r) && (!e.want || e.want === r.id) && !d.list.some((x) => x.room === r.id && ['in', 'call'].includes(x.status))).filter((r) => canRoomP(r.id)).map((r) => `<button class="qtr-btn ghost sm" data-a="mqto" data-id="${esc(e.id)}" data-room="${esc(r.id)}">Mời vào ${esc(A.mq.roomName(r))}</button>`).join('')}<button class="qtr-ib danger" data-a="mqrm" data-id="${esc(e.id)}" aria-label="Bỏ khỏi hàng chờ">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="6" class="qtr-empty">${S ? 'Chưa có ai chờ.' : 'Chưa có Mentor trực nên hàng chờ đang đóng. Bấm Vào trực để mở hàng chờ.'}</td></tr>`}</tbody></table></div>${PW.html}</section>
+        <td class="act"><div class="qtr-ra">${A.mq.rooms().filter((r) => A.mq.roomOpen(r) && A.mq.fits(e, r) && !d.list.some((x) => x.room === r.id && ['in', 'call'].includes(x.status))).filter((r) => canRoomP(r.id)).map((r) => `<button class="qtr-btn ghost sm" data-a="mqto" data-id="${esc(e.id)}" data-room="${esc(r.id)}">Mời vào ${esc(A.mq.roomName(r))}</button>`).join('')}<button class="qtr-ib danger" data-a="mqrm" data-id="${esc(e.id)}" aria-label="Bỏ khỏi hàng chờ">${IC.trash}</button></div></td></tr>`).join('') || `<tr><td colspan="6" class="qtr-empty">${S ? 'Chưa có ai chờ.' : 'Chưa có Mentor trực nên hàng chờ đang đóng. Bấm Vào trực để mở hàng chờ.'}</td></tr>`}</tbody></table></div>${PW.html}</section>
       ${mqTurns(d)}
       <h2 class="qtr-h2">Tin nhắn hỏi Mentor</h2>
       <div class="qtr-chips" role="group" aria-label="Lọc câu hỏi">${[['new', 'Chờ trả lời', nNew], ['ans', 'Đã trả lời', asks.filter((a) => a.status === 'ans').length], ['all', 'Tất cả', asks.length]].map((x) => `<button class="qtr-chip" data-a="mqaf" data-f="${x[0]}" aria-pressed="${mqAsk === x[0]}">${x[1]} <small>${x[2]}</small></button>`).join('')}</div>
@@ -1806,7 +1824,7 @@
       ${near.length ? `<section class="qtr-card er-alert"><b>${near.length} hồ sơ thi trong 7 ngày tới chưa được nhắc:</b> ${near.map((r) => `<a href="${esc(secHref('examregs', r.id))}">${esc((r.info || {}).fullName || r.id)} (${esc(A.regDmy(r.date))})</a>`).join(', ')}. Mở hồ sơ, chọn “Nhắc ngày thi” để học viên thấy lời nhắc.</section>` : ''}
       <div class="qtr-chips" data-tour-at="er-filter" role="group" aria-label="Lọc theo trạng thái">${chips.map((x) => `<button class="qtr-chip" data-a="erf" data-f="${x[0]}" aria-pressed="${erFilter === x[0]}">${esc(x[1])} <small>${x[2]}</small></button>`).join('')}</div>
       <section class="qtr-card flush" data-pgl="examregs"><div class="qtr-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="qtr-tbl"><thead><tr><th>Gửi lúc</th><th>Thí sinh</th><th>Kỳ thi, đơn vị</th><th>Ngày thi</th><th>Lệ phí</th><th>Trạng thái</th><th class="act"><span class="vh">Thao tác</span></th></tr></thead><tbody>
-      ${P.rows.map((r) => { const i = r.info || {}, c = (A.EXAM_CENTERS || []).find((x) => x.id === r.center) || {}, d = erDays(r.date); return `<tr><td class="qtr-nowrap">${esc(new Date(r.at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }))}</td>
+      ${P.rows.map((r) => { const i = r.info || {}, c = (A.EXAM_CENTERS || []).find((x) => x.id === r.center) || {}, d = erDays(r.date); return `<tr><td class="qtr-nowrap">${esc(dtx(r.at))}</td>
         <td><b>${esc(i.fullName || '')}</b><br><small class="qtr-mute">${esc(i.phone || '')} · ${esc(i.email || '')}</small></td><td>${esc(r.exam)} · ${esc(r.test || '')}<br><small class="qtr-mute">${esc(c.name || r.centerName || '')}</small></td>
         <td class="qtr-nowrap">${r.date ? esc(A.regDmy(r.date)) + (d != null && d >= 0 ? `<br><small class="qtr-mute">còn ${d} ngày</small>` : '') : '<span class="qtr-mute">Đợt tiếp theo</span>'}</td><td>${r.paid ? '<span class="tag t-grn">Đã thu</span>' : '<span class="tag t-gray">Chưa</span>'}</td>
         <td><select class="qtr-in qtr-st" data-ers="${esc(r.id)}" aria-label="Trạng thái">${ERS().map((s) => `<option value="${s.id}" ${r.status === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></td>
@@ -1832,7 +1850,7 @@
         ${kv(esc(i.idType || 'CCCD'), `${esc(erShowId ? i.idNo : A.regMask(i.idNo))} <button class="qtr-btn ghost sm" data-a="erid">${erShowId ? 'Ẩn' : 'Hiện'}</button>`)}${kv('Ngày cấp', esc(A.regDmy(i.idIssue)))}${kv('Nơi cấp', esc(i.idPlace))}${kv('Hết hạn', esc(A.regDmy(i.idExpiry)))}
         ${kv('Điện thoại', esc(i.phone))}${kv('Email', esc(i.email))}${kv('Trường, cơ quan', esc(i.org))}${kv('Mục đích', esc(i.purpose))}${kv('Nhận chứng chỉ', i.pickup === 'center' ? 'Trung tâm nhận hộ' : 'Tự nhận')}${i.special ? kv('Hỗ trợ đặc biệt', esc(i.specialNote || 'Có')) : ''}</div>
         <div class="er-docs">${[['photo', 'Ảnh chân dung'], ['idFront', 'Mặt trước'], ['idBack', 'Mặt sau']].map(([k, t]) => r[k] ? `<button class="er-img" data-a="erimg" data-t="${t}"><img src="${r[k]}" alt="${t}"><small>${t}</small></button>` : `<span class="er-noimg">${t}: chưa có</span>`).join('')}</div></section></div>
-      <section class="qtr-card flush"><table class="qtr-tbl"><thead><tr><th>Thời gian</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead><tbody>${(r.hist || []).slice().reverse().map((h) => `<tr><td class="qtr-nowrap">${esc(new Date(h.at).toLocaleString('vi-VN'))}</td><td>${erTag(h.s)}</td><td>${esc(h.note || '')}</td></tr>`).join('')}</tbody></table></section>`;
+      <section class="qtr-card flush"><table class="qtr-tbl"><thead><tr><th>Thời gian</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead><tbody>${(r.hist || []).slice().reverse().map((h) => `<tr><td class="qtr-nowrap">${esc(dtx(h.at))}</td><td>${erTag(h.s)}</td><td>${esc(h.note || '')}</td></tr>`).join('')}</tbody></table></section>`;
   }
   function erSave(b) {
     const id = (toInternal(A.loc.hash).split('/')[2] || ''), L = A.examRegs.all(), r = L.find((x) => x.id === id); if (!r) return;
@@ -1870,7 +1888,7 @@
     /* Người: tìm theo tên, số điện thoại, email, mã đơn trong mọi việc đang có (đơn, tư vấn, đăng ký thi, phản ánh) */
     const dg = q.replace(/\D/g, ''), hit = (t) => norm(t).includes(nq) || (dg.length >= 4 && String(t).replace(/\D/g, '').includes(dg)), ppl = [];
     if (!PORTAL) {
-      ((A.ordAdmin && A.ordAdmin.list()) || []).forEach((o) => { const t = [o.name, o.phone, o.email, o.ref || o.id].filter(Boolean).join(' · '); if (hit(t)) ppl.push(['orders', t, o.what, o.ref || o.id]); });
+      ((A.ordAdmin && A.ordAdmin.list()) || []).forEach((o) => { const t = [o.name, o.phone, o.email, o.ref || o.id].filter(Boolean).join(' · '); if (hit(t) || (nq.replace(/[^a-z0-9]/g, '').length > 3 && A.ordAdmin.hit(o, nq))) ppl.push(['orders', t, o.what, o.ref || o.id]); });
       A.consults().forEach((r) => { const t = [r.name, r.phone, r.email].filter(Boolean).join(' · '); if (hit(t)) ppl.push(['consults', t, r.topic || r.want || '']); });
       A.examRegs.all().forEach((r) => { const o = r.info || {}, t = [o.fullName, o.phone, o.email, r.id].filter(Boolean).join(' · '); if (hit(t)) ppl.push(['examregs', t, r.exam || '']); });
       A.reports().forEach((r) => { const t = [r.name, r.phone, r.email].filter(Boolean).join(' · '); if (t && hit(t)) ppl.push(['reports', t, r.note || r.text || '']); });
@@ -2067,6 +2085,15 @@
   }
   /* Kết thúc ca ở Cổng Mentor (anh 18/12/2026): đăng xuất ngay, về thẻ đăng nhập token (máy chung không giữ phiên). Bản demo (chưa nối máy chủ) giữ tài khoản mẫu */
   const mqOtOut = () => { if (!PORTAL || !ME) return false; localStorage.removeItem(A.mq.AKEY); mqDkClear(); ME = null; MESTAT = null; MEISS = []; MEERR = ''; A.toast(A.mq.tx('mpShiftOut'), 'ok'); render(); return true; };
+  /* Bấm Kết thúc ca khi còn người chờ hoặc đang trong lượt: hỏi lại, nêu số người và họ sẽ ra sao (22/12/2026). Không còn ai thì kết thúc luôn */
+  const mqEndAsk = () => {
+    const d = A.mq.read(false), id = mqHostRoom || A.mq.hb(), r = A.mq.rooms().find((x) => x.id === id); if (!r) return '';
+    const n = d.list.filter((e) => e.status === 'wait' && A.mq.fits(e, r)).length, cur = d.list.find((e) => e.room === id && ['in', 'call'].includes(e.status)), other = A.mq.liveNow().filter((x) => x !== id).length;
+    if (!n && !cur) return '';
+    return [cur ? A.mq.tx('mEndAskIn', { name: mqNm(cur.name) }) : '', n ? A.mq.tx('mEndAskN', { n }) : '', A.mq.tx(other ? 'mEndAskOther' : 'mEndAskMsg')].filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join('');
+  };
+  const mqEndTry = () => { const h = mqEndAsk(); if (!h) return mqEndGo(); A.dialog({ title: A.mq.tx('mEndAskT'), html: h, ok: esc(A.mq.tx('mEndBtn')), cancel: esc(A.mq.tx('mEndStay')), cls: 'dlg-sm' }).then((ok) => { if (ok) mqEndGo(); }); };
+  const mqEndGo = () => { const b = root.querySelector('[data-a="mqlive"]:not([data-on="1"])'); if (b) { b.dataset.sure = '1'; b.click(); } else mqEndShift(''); };
   const mqEndShift = (why) => {
     const lk = +localStorage.getItem('itts-mq-ending') || 0; if (Date.now() - lk < 10000) return; localStorage.setItem('itts-mq-ending', String(Date.now())); /* hai tab cùng máy: chỉ một tab kết thúc */
     const b = root.querySelector('[data-a="mqlive"]:not([data-on="1"])'); mqAutoWhy = why || '';
@@ -2100,7 +2127,7 @@
     const waitN = d.list.filter((e) => e.status === 'wait' && (!e.want || e.want === room || !A.mq.liveOn(e.want))).length;
     const inTurn = d.list.some((e) => e.room === room && ['call', 'in'].includes(e.status)), busy = inTurn || waitN > 0;
     const W = (n) => (n ? A.mq.tx('mEndWait', { n }) : '');
-    const endAct = { label: A.mq.tx('mEndBtn'), fn: () => mqEndShift('') };
+    const endAct = { label: A.mq.tx('mEndBtn'), fn: () => mqEndTry() };
     if (H) {
       const end = mqShiftEnd(H.end), wm = mqMin(C.endWarnMins, 10), cut = end - Math.max(0, C.lastMins == null ? +C.turnMins || 5 : +C.lastMins) * 60000;
       mqSS('hend', String(end)); mqShIdle = 0; mqEndK = '';
@@ -2236,7 +2263,7 @@
     if (ids.length) { A.dialog({ title: 'Có mã bị trùng', html: `<p class="muted">Mỗi mục cần một mã riêng. Hãy sửa: ${esc(ids.join(', '))}</p>`, ok: 'Để tôi sửa', cls: 'dlg-sm' }); return; }
     if (!putDraft(dk)) return;
     log('Lưu ' + dk.map((k) => KEY_NAME[k] || k).join(', '));
-    A.toast('Đã lưu. Mở app trên máy này để xem trước.');
+    A.toast('Đã lưu nháp lúc ' + A.mq.hm(Date.now()) + '. Học viên chưa thấy, bạn xuất bản thì mới hiện.', 'ok');
     rerender();
   }
   /* Cho trình soạn trực quan (studio.js): dùng chung bản làm việc W, tự lưu nháp các khóa nó sửa */
@@ -2246,7 +2273,7 @@
     isDraft: (k) => draftKeys().includes(k),
     appUrl: APP_URL,
     /* trang vẽ ở file riêng (orders.js, homework.js, assist.js...) */
-    navRedraw, secHref, pwBox, keyHint: 'Khác mật khẩu đăng nhập trang quản trị và mã Mentor. Người cài máy chủ giữ mật khẩu này. Bạn nhập một lần, máy này nhớ cho mọi mục.', busy: qtrBusy, route: () => route
+    navRedraw, secHref, pwBox, dtx, demoTok: () => (teamSrc === 'srv' ? TEAMDEMO.tok : null), /* token dùng thử của Cổng Mentor trên máy chủ; null: chưa đọc được */ keyHint: 'Khác mật khẩu đăng nhập trang quản trị và mã Mentor. Người cài máy chủ giữ mật khẩu này. Bạn nhập một lần, máy này nhớ cho mọi mục.', busy: qtrBusy, route: () => route
   };
   /* Mục đang mở không còn (vừa hoàn tác hoặc xóa) thì lùi về mục cha gần nhất */
   const goExisting = () => { const h = toInternal(A.loc.hash); if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; let path = dec(parts.slice(1)); while (path.length && get(key, path) === undefined) path = path.slice(0, -1); const to = enc(key, path); if (to !== A.loc.hash) { A.loc.hash = to; return; } } rerender(); };
@@ -2267,9 +2294,10 @@
     if (a === 'mqzmuteall') { A.mq.zoom.muteAll().then(() => { A.toast(A.mq.tx('zMutedAll'), 'ok'); setTimeout(rerender, 600); }).catch(() => A.toast('Chưa tắt được mic', 'err')); return; }
     if (a === 'mqzexpel') { A.dialog({ title: 'Mời ' + esc(mqNm(b.dataset.name) || 'người này') + ' ra khỏi cuộc họp?', html: '<p class="qtr-mute">Người này rời phòng ngay. Muốn kết thúc lượt trong hàng chờ thì bấm Xong lượt ở thẻ phòng.</p>', ok: 'Mời ra', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) A.mq.zoom.expel(+b.dataset.uid).then(() => { A.toast(A.mq.tx('zExpelled', { name: zNm() }), 'ok'); setTimeout(rerender, 600); }).catch(() => A.toast('Chưa mời ra được', 'err')); }); return; }
     if (a === 'mqzleave') { A.mq.zoom.leave(); if (mqZ.el) mqZ.el.remove(); mqZ = { st: '' }; return rerender(); }
-    if (a === 'mqshend') { mqEndShift(''); return; }
+    if (a === 'mqshend') return mqEndTry();
     if (a === 'mqshkeep') { mqShKeep(); mqShSet(null); A.toast(A.mq.tx('mKeepDone'), 'ok'); return; }
     if (a === 'mqlive') {
+      if (b.dataset.on !== '1' && !mqAutoWhy && !b.dataset.sure && mqEndAsk()) return mqEndTry();
       const on = b.dataset.on === '1', room = mqHostRoom, nm = PORTAL ? (ME && ME.name) : (document.getElementById('mq-by') || {}).value;
       if (on) { const v = String(nm || '').trim(); if (!v) { A.toast('Nhập tên hiển thị của bạn trước, vd. Thầy Danh', 'warn'); const f = document.getElementById('mq-by'); if (f) f.focus(); return; } localStorage.setItem(A.mq.BYK, v.slice(0, 60)); }
       const why = on ? '' : mqAutoWhy; if (!on) mqShiftMark(why ? { why, at: Date.now() } : null);
@@ -2456,8 +2484,8 @@
     if (a === 'revert') { const dk0 = dirtyKeys(); dk0.forEach((k) => { W[k] = clone(saved(k)); }); admStash(dk0); A.toast('Đã hoàn tác các thay đổi chưa lưu'); return goExisting(); }
     if (a === 'reset') { A.dialog({ title: 'Đưa về nội dung gốc?', html: `<p class="muted">${esc(KEY_NAME[b.dataset.k])} sẽ quay về nội dung gốc trong code. Bạn vẫn cần bấm Lưu thay đổi.</p>`, ok: 'Đưa về gốc', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { W[b.dataset.k] = clone(DEF[b.dataset.k]); rerender(); } }); return; }
     if (a === 'dlpub' && A.studio && A.studio.errors().length && !b.dataset.force) { A.studio.blockPublish(b); return; }
-    if (a === 'dlpub') { const m = merged(); dl('content-data.js', '/* Nội dung đã xuất bản từ trang quản trị The Tutors · ' + new Date().toLocaleString('vi-VN') + ' */\nwindow.ITTS_CONTENT = ' + JSON.stringify(m) + ';\n', 'text/javascript'); log('Tải file xuất bản (' + nKeys(m) + ' mục)'); return; }
-    if (a === 'markpub') { A.dialog({ title: 'Đánh dấu đã xuất bản?', html: '<p class="muted">Chỉ dùng sau khi đã thay file content-data.js trên website. Bản nháp sẽ được coi là bản đã xuất bản trên trình duyệt này.</p>', ok: 'Đã đưa lên website', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; Object.assign(PUB, merged()); localStorage.setItem('itts-admin-pub', JSON.stringify(A.draftPack(PUB))); DRAFT = {}; localStorage.setItem(DK, '{}'); log('Đánh dấu đã xuất bản'); rerender(); }); return; }
+    if (a === 'dlpub') { const m = merged(); dl('content-data.js', '/* Nội dung đã xuất bản từ trang quản trị The Tutors · ' + new Date().toLocaleString('vi-VN') + ' */\nwindow.ITTS_CONTENT = ' + JSON.stringify(m) + ';\n', 'text/javascript'); log('Tải file xuất bản (' + nKeys(m) + ' mục)'); A.toast('Đã tải file. Học viên chưa thấy cho tới khi file được đưa lên app.', { type: 'info', long: true }); return; }
+    if (a === 'markpub') { A.dialog({ title: 'Đánh dấu đã xuất bản?', html: '<p class="muted">Chỉ bấm khi file nội dung đã được đưa lên app. Nút này không tự gửi nội dung cho học viên, chỉ tắt lời nhắc bản nháp trên máy này.</p>', ok: 'File đã lên app', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; Object.assign(PUB, merged()); localStorage.setItem('itts-admin-pub', JSON.stringify(A.draftPack(PUB))); DRAFT = {}; localStorage.setItem(DK, '{}'); log('Đánh dấu đã xuất bản'); A.toast('Đã ghi nhận. Khoảng 10 phút sau khi app được đăng lại, học viên mở app là thấy.', { type: 'ok', long: true }); rerender(); }); return; }
     if (a === 'backup') { dl('the-tutors-noi-dung-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ app: 'the-tutors', at: new Date().toISOString(), content: merged() }, null, 1), 'application/json'); return; }
     if (a === 'dropdraft') { A.dialog({ title: 'Bỏ toàn bộ bản nháp?', html: '<p class="muted">Mọi thay đổi chưa xuất bản sẽ mất. Không hoàn tác được.</p>', ok: 'Bỏ bản nháp', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; DRAFT = {}; localStorage.setItem(DK, '{}'); KEYS.forEach((k) => { W[k] = clone(saved(k)); }); log('Bỏ toàn bộ bản nháp'); rerender(); }); return; }
     const c = ctx(b); if (!c) return;
@@ -2524,13 +2552,18 @@
     if (m.type === 'itts-adm-focus') { const t = () => { const el = (m.p && [...document.querySelectorAll('[data-p]')].find((x) => x.dataset.p === m.p && !x.matches('[type=color]'))) || fieldByText([m.text]); if (el) goTo(el); return !!el; }; if (!t()) setTimeout(t, 400); }
     if (m.type === 'itts-pv-click' && Array.isArray(m.texts)) { const el = fieldByText(m.texts); if (el) goTo(el); }
   });
+  /* Nút Mở app: mở đúng màn của mục đang sửa (ô vừa bấm, không thì ô đầu trang); trang không sửa nội dung thì mở Trang chủ */
+  const openHref = (from) => { const el = (from && from.closest && from.closest('#qtr-content [data-p]')) || document.querySelector('#qtr-content [data-p]'); if (!A.editRoute) return ''; const R = route.split('/');
+    if (!el) return R[0] === 'courses' && R[1] ? '#/khoa-hoc/' + R[1] : R[0] === 'modhub' && R[1] ? A.editRoute('MODULES', [R[1]]) : R[0] === 'e' && !(A.EDIT_NOAPP || []).includes(R[1]) ? A.editRoute(R[1], dec(R.slice(2))) : '';
+    const [key, path] = parseP(el.dataset.p); return (A.EDIT_NOAPP || []).includes(key) ? '' : A.editRoute(key, path, null); };
+  if (!APP_URL) ['pointerdown', 'focusin'].forEach((ev) => document.addEventListener(ev, (e) => { const a = e.target.closest && e.target.closest('a[data-tour-at="openapp"]'); if (a) a.href = 'index.html' + openHref(ev === 'focusin' ? e.relatedTarget : document.activeElement); }, true));
   let hlT2 = null;
   document.addEventListener('focusin', (e) => {
     const el = e.target; if (!el.matches || !el.matches(FIELDS)) return;
     if (EMBED) { clearTimeout(hlT2); hlT2 = setTimeout(() => { try { window.parent.postMessage({ type: 'itts-pv-hl', text: el.tagName === 'SELECT' ? '' : el.value }, location.origin); } catch (er) { /* bỏ qua */ } }, 60); return; }
     const box = el.closest('.qtr-f, .qtr-li'); if (!box || box.querySelector('.qtr-seeapp') || !A.editRoute) return;
     document.querySelectorAll('.qtr-seeapp').forEach((x) => x.remove());
-    const [key, path] = parseP(el.dataset.p);
+    const [key, path] = parseP(el.dataset.p); if ((A.EDIT_NOAPP || []).includes(key)) return;
     const item = key === 'UI_EDITS' && path.length > 1 ? get(key, path.slice(0, 2)) : null;
     const a = document.createElement('a'); a.className = 'qtr-btn ghost sm qtr-seeapp'; a.target = '_blank'; a.rel = 'noopener';
     a.title = 'Mở app ở trang có chỗ này và tô sáng chữ đang sửa'; a.innerHTML = IC.ext + ' Xem trên app';
@@ -2539,5 +2572,7 @@
     box.appendChild(a);
   });
   render();
+  /* Tổng quan tự cập nhật người chờ Mentor, tin nhắn, sự cố khi đang mở */
+  if (!PORTAL && A.mq) { let k0 = ''; A.mq.onSync(() => { const k = mqN('wait') + '|' + mqN('ask'); if (k !== k0) { k0 = k; if (route === 'dash') rerender(); } }); setInterval(() => { if (route === 'dash' && !document.hidden) teamLoad(); }, 30000); }
   if (!PORTAL) setTimeout(() => teamLoad(), 300); /* số đỏ Sự cố Mentor báo hiện ngay trên menu, không cần mở trang Mentor trước */
 })(window.App);

@@ -1270,3 +1270,14 @@ Quy tắc: docs/10 mục 50. Cách soi: docs/14 mục 4. Bài kiểm: `bo-cuc-te
 - **Tư vấn đạt mục tiêu (`goal.js`):** chưa chọn mức cần đạt và trình độ thì cột phải chỉ mời chọn, không hiện con số tính sẵn. Số tháng và phần thêm chuyển sang cột câu hỏi (câu 8, 9), cột kết quả chỉ để xem và mua. `A.goalNeed` không tính trình độ app tạm điền là của học viên. Chữ sửa ở admin › Tư vấn đạt mục tiêu (`waitT`, `waitNow`, `waitGoal`, `waitBoth`, `planTitle`, `addTitle`).
 - **Sửa lỗi trắng trang:** Luyện nhanh, Shadowing, Câu mẫu, Nhìn tranh bị trắng khi app vẽ lại khung giữa chừng (nhận danh hiệu, đồng bộ xong). `app.js` vẽ lại ruột sau khi vẽ khung.
 - **Quản trị:** Tổng quan đưa việc cần làm lên đầu; Tài khoản Mentor, Khung giờ & phòng đưa danh sách lên trước, phần kỹ thuật gập ở cuối; Chữ giao diện: ô nào chưa có tên thì hiện nhóm và câu gốc, không hiện mã.
+
+## Quản trị, Cổng Mentor: dễ dùng cho nhân viên (23/12/2026)
+
+- **Phòng đóng khi còn người chờ:** Cổng Mentor hỏi lại, nêu số người (`mqEndAsk`). Học viên đang chờ thấy phòng vừa hết ca, chuyển sang phòng còn mở mà giữ chỗ (`mentor.gs` `move`), hoặc nhắn câu hỏi. Phòng còn lại nhận cả người từng chọn phòng vừa đóng (`A.mq.fits`).
+- **Phòng chưa nối Zoom** (thiếu `ROOM_<mã>` hoặc khóa Zoom trên máy chủ) không vào trực được, không nhận người chờ. Đổi `mentor.gs` thì phải triển khai lại Apps Script mới có tác dụng.
+- **Tổng quan:** người đang chờ Mentor, đơn, sự cố, phản ánh mới hiện ngay kèm tên, số tiền; tự cập nhật. Phản ánh chỉ có trên trình duyệt này và Zalo của trung tâm.
+- **Đơn chuyển khoản:** nhãn là "Khách đặt đơn lúc…" vì máy chủ không biết khách đã chuyển hay chưa. Nút Chuyển thiếu ghi số còn thiếu trên máy này (`itts-ord-thieu`). Tìm đơn bỏ qua hoa thường, dấu gạch, khoảng trắng, dán cả dòng sao kê cũng được. Điện thoại: mỗi đơn xếp dọc (`.qtr-tbl.xep`).
+- **Ngày giờ** trong quản trị dùng `App.adm.dtx`. Dòng lưu nháp ghi đang lưu, đã lưu lúc nào, hay lỗi.
+- **Xem trên app, Mở app** mở đúng màn của ô đang sửa (`A.EDIT_ROUTES`, `UI_AT`; mục không có trên app: `A.EDIT_NOAPP`). Thêm nhóm ô mới trong Chữ trên app thì thêm vào `UI_AT` (`liveedit.js`).
+- **Tour quản trị** còn 6 bước. Tour không chạy khi đang ở màn đăng nhập.
+- **Sẵn sàng mở bán** tự kiểm thêm tài khoản mẫu, token dùng thử Cổng Mentor, mật khẩu máy chủ yếu.

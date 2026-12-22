@@ -17,13 +17,20 @@
       L.push({ ok: got >= tot, t: 'Bài học ' + ex, s: got >= tot ? `Đủ ${tot} buổi.` : `Mới có ${got}/${tot} buổi. Bạn cho mở bán, hoặc ẩn kỳ thi này ở trang Khóa học.`, go: h('courses') }); });
     const full = (W.PROMOS || []).filter((p) => p && p.active !== false && +p.pct >= 100);
     L.push({ ok: !full.length || sell(), t: 'Mã giảm 100%', s: !full.length ? 'Không có mã nào đang bật.' : (sell() ? 'App không nhận mã ' : 'Đang nhận mã ') + full.map((p) => p.code).join(', ') + (sell() ? ' khi đang bán thật.' : ' để dùng thử. Bật Đang bán thật thì app tự ngừng nhận.'), go: h('PROMOS') });
+    /* Bản đang chạy còn mở cửa thử nghiệm không: chỉ báo điều đọc được từ dữ liệu */
+    const seen = ((A.CONTENT_PUBLISHED || {}).RULES || {}).selling === true;
+    L.push({ ok: seen && sell(), t: 'Tài khoản mẫu', s: seen && sell() ? 'Đã khóa. Trang quản trị vào bằng mật khẩu máy chủ.' : sell() ? 'Bạn đã bật bán thật nhưng chưa xuất bản, nên tài khoản mẫu và mật khẩu mẫu ngoài app thật vẫn dùng được.' : 'Đang mở: ai biết mật khẩu mẫu cũng vào được, kể cả trang quản trị. Bật Đang bán thật rồi xuất bản thì app tự khóa.', go: h(sell() ? 'publish' : 'RULES') });
+    const tok = U().demoTok ? U().demoTok() : null;
+    if (tok !== null) L.push({ ok: !tok, t: 'Token dùng thử của Cổng Mentor', s: tok ? 'Đang bật và hiện ngay ở màn đăng nhập, ai cũng vào được phòng thật. Tắt ở thẻ Tài khoản.' : 'Đã tắt.', go: h('mteam') });
+    const key = String(localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key') || '');
+    if (key && (/demo|test|thu-?nghiem|123456|password|matkhau/i.test(key) || key.length < 12)) L.push({ ok: false, t: 'Mật khẩu máy chủ', s: 'Mật khẩu đang lưu trên máy này ngắn hoặc giống mật khẩu thử nên dễ bị đoán. Bạn nhờ người cài máy chủ đổi mật khẩu dài hơn.', go: h('orders') });
     return L;
   };
   /* Việc máy không tự biết được, người phụ trách phải trả lời */
   const ASK = [
     ['Ai xem đơn chuyển khoản mỗi ngày, trong khung giờ nào?', 'App không tự nhắn khi có đơn mới. Người trực cần mở trang này, mục Đơn chuyển khoản, và để sẵn: trang tự tải lại mỗi 30 giây.', 'orders'],
     ['Ai trả lời Zalo ngoài giờ?', 'Khách chuyển tiền buổi tối sẽ chờ tới khi có người bấm Đã nhận tiền.', 'consults'],
-    ['Token dùng thử của Cổng Mentor đã tắt chưa?', 'Token này ai cũng biết và vào được phòng thật.', 'mteam'],
+    ['Token dùng thử của Cổng Mentor đã tắt chưa?', 'Token này ai cũng biết và vào được phòng thật.', 'mteam', () => !U().demoTok || U().demoTok() === null], /* đọc được từ máy chủ thì đã nằm ở App tự kiểm */
     ['Đã xóa hai trường demo chưa?', 'Văn Hiến, Văn Lang là dữ liệu mẫu. Xóa ở Quản trị web › Tài trợ thành viên › Cài đặt.', 'AFI']
   ];
   const page = () => {
@@ -34,7 +41,7 @@
         <p class="qtr-help">Bật thì app bỏ thanh toán mô phỏng, nút điền thông tin mẫu, tài khoản mẫu và mã giảm 100%. Trang quản trị đăng nhập bằng mật khẩu máy chủ. Học viên thấy sau khi bạn xuất bản.</p>
         ${on && stop.length ? `<p class="qtr-help"><b>Khách chưa tự trả tiền được:</b> còn thiếu ${esc(stop.map((x) => x.t.toLowerCase()).join(', '))}. Nút mua đang mời khách nhắn tư vấn viên.</p>` : ''}</section>
       <section class="qtr-card flush"><div class="qtr-ch"><h2>App tự kiểm</h2><span class="qtr-mute">${L.length - miss.length}/${L.length} việc xong</span></div><ul class="qtr-ul in mb-ul">${L.map(row).join('')}</ul></section>
-      <section class="qtr-card flush"><div class="qtr-ch"><h2>Cần người trả lời</h2></div><ul class="qtr-ul in mb-ul">${ASK.map(([q, why, k]) => `<li><span><b>${esc(q)}</b><br><span class="qtr-mute">${esc(why)}</span></span><a class="qtr-btn ghost sm" href="${U().secHref(k)}">Mở</a></li>`).join('')}</ul></section>`;
+      <section class="qtr-card flush"><div class="qtr-ch"><h2>Cần người trả lời</h2></div><ul class="qtr-ul in mb-ul">${ASK.filter((x) => !x[3] || x[3]()).map(([q, why, k]) => `<li><span><b>${esc(q)}</b><br><span class="qtr-mute">${esc(why)}</span></span><a class="qtr-btn ghost sm" href="${U().secHref(k)}">Mở</a></li>`).join('')}</ul></section>`;
   };
   A.admPages = Object.assign(A.admPages || {}, { moban: page });
   document.addEventListener('change', (e) => { const t = e.target; if (!t.dataset || t.dataset.mb !== 'on') return; const W = U().W, v = t.checked;
