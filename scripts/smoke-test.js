@@ -419,8 +419,8 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     const kept = stay && await p.evaluate(() => /Đang làm/.test(document.querySelector('.mx-list [data-mix="0"]').innerText));
     for (let i = 0; i < T.n; i++) { await p.evaluate((i) => document.querySelector('.mx-list [data-mix="' + i + '"], .mx-bar [data-mix="' + i + '"]').click(), i); await p.evaluate(() => { for (let k = 0; k < 9; k++) { const s = document.querySelector('[data-act="snext"], [data-act="submit"]'); if (s) s.click(); } }); await p.waitForTimeout(150); }
     await p.evaluate(() => document.querySelector('.mx-foot [data-mix="-1"]').click()); await p.waitForTimeout(200);
-    const fin = await p.evaluate((id) => ({ t: App.store.get().tests.filter((x) => x.id === id && x.skill === 'mixed' && x.score10 != null).length, w: App.wbook.count('p', id) }), T.id);
-    check(chip && !dup && kept && fin.t === 1 && fin.w >= 1 && !er.length, `${vp.width}px đề Tổng hợp: nút lọc trong màn (${chip}), không trùng câu Thi thử (${dup}), giữ bài dở (${kept}), xong đề ghi 1 kết quả (${fin.t}), câu sai vào sổ (${fin.w}) ${er.slice(0, 2).join(' | ')}`);
+    const fin = await p.evaluate((id) => ({ t: App.store.get().tests.filter((x) => x.id === id && x.skill === 'mixed' && x.score10 != null).length, w: App.wbook.count('p', id), tick: document.querySelectorAll('.mx-bar .mk-step.done').length === App.PRACTICE.find((x) => x.id === id).blocks.filter((B) => B.qs).length && /Còn 2 phần/.test(document.querySelector('.mx-res').innerText) }), T.id); /* tick: phần Viết, Nói để trống không có dấu đã làm */
+    check(chip && !dup && kept && fin.t === 1 && fin.w >= 1 && fin.tick && !er.length, `${vp.width}px đề Tổng hợp: nút lọc trong màn (${chip}), không trùng câu Thi thử (${dup}), giữ bài dở (${kept}), xong đề ghi 1 kết quả (${fin.t}), câu sai vào sổ (${fin.w}), phần để trống không tích xanh (${fin.tick}) ${er.slice(0, 2).join(' | ')}`);
     await p.close();
   }
   /* Cổng Mentor: màn đăng nhập căn giữa ở mọi cỡ màn (lỗi 16/12/2026: dồn vào cột 260px bên trái), máy chủ treo thì sau 6 giây vẫn hiện ô nhập token */
