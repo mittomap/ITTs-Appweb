@@ -56,7 +56,7 @@
   A.ordCard = () => { if (guest()) return ''; const w = A.ordSaid(), off = (A.ordOffs ? A.ordOffs() : []).pop(), C = A.contact(), tel = String(C.hotline || '').replace(/[^\d+]/g, ''), p = (n) => String(n).padStart(2, '0');
     const zalo = (o, r) => (A.zaloNo && A.zaloNo() ? `<button type="button" class="btn btn-sm ${r ? 'b-r' : 'b-o'}" data-ordzalo="${esc(o.oid)}">${T('ordWaitZalo')}</button>` : ''), call = tel ? `<a class="btn btn-sm b-o" href="tel:${esc(tel)}">${T('hbCall')} ${esc(C.hotline)}</a>` : '', no = (o) => `<small class="muted">${T('ordNo', { ma: o.oid })}${o.tot ? ' · ' + A.money(o.tot) : ''}</small>`;
     const box = (o, t, s, btn) => `<section class="card pad od-w" role="status"><span class="gt-s-ic" aria-hidden="true">${icon.clock(20)}</span><div class="od-tx"><h2>${t}</h2><p>${s}</p>${no(o)}</div><div class="od-a">${btn}</div></section>`;
-    const x = off && !w ? box(off, T('ordOffT'), T('ordOffS'), `${zalo(off, 1)}${call}<button type="button" class="btn btn-sm b-link" data-ordhid="${esc(off.oid)}">${T('ordOffX')}</button>`) : '';
+    const x = off && !w ? box(off, T('ordOffT'), +off.back > 0 ? esc(A.ordOffMore(off).trim()) : T('ordOffS') + esc(A.ordOffMore(off)), `${zalo(off, 1)}${call}<button type="button" class="btn btn-sm b-link" data-ordhid="${esc(off.oid)}">${T('ordOffX')}</button>`) : '';
     if (!w) return x;
     const d = new Date(w.said), late = Date.now() - w.said > 864e5, see = `<button type="button" class="btn btn-sm b-link" data-ordwait="${esc(w.oid)}">${T('ordSee')}</button>`, thieu = +w.got > 0 && w.tot > w.got ? w.tot - w.got : 0;
     if (thieu) return box(w, T('ordLackT', { tien: A.money(thieu) }), T('ordLackS', { co: A.money(w.got), tien: A.money(thieu) }), zalo(w, 1) + see);

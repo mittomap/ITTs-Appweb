@@ -61,7 +61,7 @@
           ico: `<span class="ico mk-no">${icon.timer(18)}</span>`,
           kind: A.testKinds((a2 ? T.secs : SECS).map((x) => x.k)),
           st: going ? 'on' : 'ok', stTx: going ? tx('tcGoing') : A.testBest(b),
-          title: T.title, desc: T.theme ? tx('tcTheme', { chude: T.theme }) : '', facts: [a2 ? tx('tcMins', { phut: mins }) : tx('tcFull'), ex === 'TOEIC' && a2 ? tx('tcQs', { n: T.secs.reduce((t, S) => t + S.parts.reduce((n, P) => n + (P.sets || []).reduce((k, s) => k + (s.qs || []).length, 0), 0), 0) }) : a2 ? '' : 'B1–C1', going && A.testBest(b)], /* số câu từng phần đã có ở bảng cấu trúc đề phía trên */
+          title: T.title, desc: T.theme ? tx('tcTheme', { chude: T.theme }) : '', facts: [a2 ? tx('tcMins', { phut: mins }) : tx('tcFull'), ex === 'TOEIC' && a2 ? tx('tcQs', { n: T.secs.reduce((t, S) => t + S.parts.reduce((n, P) => n + (P.sets || []).reduce((k, s) => k + (s.qs || []).length, 0), 0), 0) }) : a2 ? '' : tx('tcLv'), going && A.testBest(b)], /* số câu từng phần đã có ở bảng cấu trúc đề phía trên */
           foot: lk ? A.guestLockLine(0, ex) : `<div class="tc-acts"><a class="btn btn-sm ${going ? 'b-r' : 'b-o'}" href="${A.url.mock(T.id)}">${esc(going ? tx('tcGo', { phan: secName }) : tx(b >= 0 ? 'tcAgain' : 'tcMock'))}</a></div>`
         });
       };
@@ -173,7 +173,7 @@
     function intro() {
       return `<div class="exam" style="grid-template-columns:minmax(0,760px);justify-content:center"><div class="card pad stack mk-intro">${cam('happy', 88)}<h2>${esc(T.title)}</h2><p class="muted">Chủ đề xuyên suốt: ${esc(T.theme)}</p>
         <div class="mk-rows">${SECS.map((s, i) => { const m = A.skillMeta[s.k]; return `<div><span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](18)}</span><b>${i + 1}. ${m.name}</b><span>${s.k === 'speaking' ? 'khoảng 12 phút · 3 phần' : s.mins + ' phút · ' + (s.k === 'writing' ? '2 bài' : s.n + ' câu')}</span></div>`; }).join('')}</div>
-        <div class="eyebrow">Lưu ý khi thi</div><ul class="mk-ul"><li>Làm lần lượt Nghe → Đọc → Viết → Nói. Khi đã nộp một phần, bạn không quay lại phần đó được.</li><li>Mỗi đoạn nghe chỉ phát một lần, nên bạn đeo tai nghe và chuẩn bị sẵn trước khi bấm nghe.</li><li>Khi hết giờ của một phần, bài làm phần đó được tự nộp.</li><li>Đồng hồ chỉ chạy khi bạn bấm Bắt đầu thi. Nếu bạn thoát ra hoặc tải lại trang, bài làm vẫn được giữ nhưng đồng hồ vẫn chạy.</li><li>Bạn không chỉnh giờ máy hay can thiệp vào bài làm nhé, vì kết quả sẽ ghi lại những thay đổi đó.</li></ul>${A.examHow ? `<details class="mk-how"><summary>${esc(A.uiTx('mkHow'))}</summary>${A.examHow(T)}</details>` : ''}
+        <div class="eyebrow">Lưu ý khi thi</div><ul class="mk-ul"><li>Làm lần lượt Nghe → Đọc → Viết → Nói. Khi đã nộp một phần, bạn không quay lại phần đó được.</li><li>Mỗi đoạn nghe chỉ phát một lần, nên bạn đeo tai nghe và chuẩn bị sẵn trước khi bấm nghe.</li><li>Khi hết giờ của một phần, bài làm phần đó được tự nộp.</li><li>Đồng hồ chỉ chạy khi bạn bấm Bắt đầu thi. Nếu bạn thoát ra hoặc tải lại trang, bài làm vẫn được giữ nhưng đồng hồ vẫn chạy.</li><li>Bạn giữ nguyên giờ máy khi làm bài để đồng hồ tính đúng nhé.</li></ul>${A.examHow ? `<details class="mk-how"><summary>${esc(A.uiTx('mkHow'))}</summary>${A.examHow(T)}</details>` : ''}
         <div class="row clk-acts"><a class="btn b-o" href="#/thi-thu">Hủy</a><button class="btn b-r" data-act="start">Bắt đầu thi</button></div></div></div>`;
     }
     function tmReview() {
