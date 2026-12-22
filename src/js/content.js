@@ -65,7 +65,7 @@
     if (k === 'APP_PLANS' && isA(v) && isA(def) && !v.some((p) => p && p.bundle)) { const by = {}; v.forEach((p) => { if (p && p.id) by[p.id] = p; }); return clone(def).map((p) => (by[p.id] && !p.bundle && +by[p.id].price > 0 ? Object.assign(p, { price: +by[p.id].price }) : p)); }
     /* Tour đã lưu trong admin: thêm các bước của tính năng mới (A.TOUR_NEW, A.ADMIN_TOUR_NEW) mà bản đã lưu chưa có, chèn đúng chỗ như bản gốc */
     if ((k === 'TOUR' || k === 'ADMIN_TOUR') && isA(v) && isA(def)) {
-      const NEW = (k === 'TOUR' ? A.TOUR_NEW : A.ADMIN_TOUR_NEW) || [], id = (s) => (s && (s.page || '') + ':' + (s.sel || s.at)) || '', has = new Set(v.map(id)), out = clone(v);
+      const NEW = (k === 'TOUR' ? A.TOUR_NEW : A.ADMIN_TOUR_NEW) || [], id = (s) => (s && (s.page || '') + ':' + (s.sel || s.at)) || '', out = clone(v).map((x) => (x && x.at === 'mentor-go' ? Object.assign(x, { at: 'home-mentor' }) : x)) /* 22/12/2026: nút Hỏi Mentor ở ô Mentor đã bỏ, bước tour cũ chỉ vào dòng Mentor Trang chủ */, has = new Set(out.map(id));
       def.forEach((s, i) => { if (!s || has.has(id(s)) || !(NEW.includes(s.page) || NEW.includes(id(s)))) return; const prev = def.slice(0, i).reverse().find((x) => has.has(id(x))), at = prev ? out.findIndex((x) => id(x) === id(prev)) + 1 : out.length; out.splice(at, 0, clone(s)); has.add(id(s)); });
       /* 16/12/2026: bước tour học viên đã lưu còn chữ Zoom, giờ trực… mà bản gốc đã bỏ thì lấy chữ bản gốc */
       /* 16/12/2026: admin không điều hành lượt nữa (gộp mục Mentor): bỏ bước cũ trỏ vào chỗ không còn, lấy lại chữ bản gốc cho bước đã đổi nghĩa */

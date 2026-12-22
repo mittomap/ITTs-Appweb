@@ -3477,8 +3477,8 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 @media (max-width:700px){.gm-grid{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;margin-inline:-16px;padding-inline:16px}.gm-grid>.gm-card{flex:0 0 86%;scroll-snap-align:center}}
 .gm-card .gt-box{justify-content:flex-start}
 @media (max-width:700px){.gt-s{flex-direction:column;align-items:flex-start;gap:6px;padding:10px}.gt-s>svg:last-child{display:none}.gt-s-ic{width:32px;height:32px}}
-.f-open h2{font-size:18px;margin:0 0 10px}.f-open-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media (max-width:860px){.f-open-g{grid-template-columns:1fr 1fr}}
+.f-open h2{font-size:18px;margin:0 0 10px}.f-open-g{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px} /* 3 hoặc 4 ô (ô Hỏi Mentor ẩn khi đã có gói / hết câu thử) */
+@media (max-width:860px){.f-open-g{grid-auto-flow:row;grid-template-columns:1fr 1fr}.f-open-g>:last-child:nth-child(odd){grid-column:1/-1}}
 .gt-nudge{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--grn) 9%,var(--card));font-size:14px}.gt-nudge>svg{color:var(--grn);flex:none}.gt-nudge span{flex:1;min-width:200px}
 
 /* Luồng [afi]: trang Thành viên đặc biệt và trang Trưởng nhóm (views/afi.js). Tiền tố afi- */
@@ -3577,3 +3577,7 @@ button.afi-prog{cursor:pointer}
 }
 .tv-nm{font-size:15px}.tv-note{font-size:15px;color:var(--mute);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}@media (max-width:700px){.tv-note{display:block}}
 .tv-dots{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;color:var(--mute);flex-wrap:wrap}.tv-dots i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--grnT);color:var(--grnI)}.tv-dots i.no{background:var(--badT);color:var(--redI)}
+
+/* Dòng Mentor ở Trang chủ (pages.js A.homeMentor): một hàng ngang ở mọi cỡ màn, chấm xanh cạnh tiêu đề khi Mentor đang trực */
+.hm-m.gt-s{padding:12px 14px}.hm-m b{display:inline-flex;align-items:center;gap:8px}.hm-dot{width:9px;height:9px;border-radius:50%;background:var(--grn,#16a34a);flex:none}
+@media (max-width:700px){.hm-m.gt-s{flex-direction:row;align-items:center;gap:10px;padding:12px}.hm-m.gt-s>svg:last-child{display:block}}
