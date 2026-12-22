@@ -409,9 +409,9 @@ button.ses-h:hover{background:var(--soft2)}
 .week small{font-size:12px;color:var(--mute)}
 .week span{font-size:12px;font-weight:600;color:var(--ink2)}
 .hist{display:flex;flex-direction:column}
-.hist div{display:grid;grid-template-columns:minmax(0,1fr) 92px 64px;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-.hist div:last-child{border-bottom:0}
-.hist div>:last-child{text-align:right} /* ngày và điểm thẳng cột */
+.hist>*{display:grid;grid-template-columns:minmax(0,1fr) 92px 64px;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hist>:last-child{border-bottom:0}
+.hist>*>:last-child{text-align:right} /* ngày và điểm thẳng cột */
 
 /* ---------- Hồ sơ ---------- */
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -4122,3 +4122,26 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .dlg-zalo > .dlg-acts:empty{display:none}
 .dlg-zalo .z-sum{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px;line-height:1.5;background:var(--soft);border-radius:12px;padding:12px 14px;margin:10px 0 14px;max-height:40vh;overflow:auto;text-align:left}
 .dlg-zalo .z-acts .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+
+/* Lối đi chung (views/hub.js, 22/12/2026): hàng bấm được trong hộp Trợ giúp, hộp Thêm, trang Bài thầy giao; thanh chọn sổ câu sai */
+.hb-l{display:flex;flex-direction:column;gap:6px;width:100%}
+.hb-row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border:0;border-radius:12px;background:var(--soft2);color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.hb-row>svg{flex:none;color:var(--mute)}.hb-tx{flex:1;min-width:0;display:flex;flex-direction:column}.hb-row .hb-tx b{color:var(--ink);display:flex;align-items:center;gap:8px;font-size:15px}.hb-tx small{color:var(--mute);font-size:13px;line-height:1.4}
+@media (hover:hover){.hb-row:hover{background:var(--soft)}}
+.hb-row:active{transform:scale(.985)}
+.hb-g{gap:8px}.hb-g+.hb-g{margin-top:10px}.hb-sc{font-size:16px;color:var(--acI)}
+.dlg-hub{align-items:stretch;text-align:left;gap:14px}.dlg-hub>.dlg-acts:empty{display:none}
+.sh-seg a{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute);text-decoration:none;white-space:nowrap}.sh-seg a[aria-current=page]{background:var(--redT);color:var(--redI)}.sh-seg a i{font-style:normal;font-size:12px;opacity:.8}
+.ws-books{max-width:100%}@media (max-width:480px){.ws-books{display:flex;align-self:stretch}.ws-books a{flex:1;text-align:center;padding:8px 6px}}
+a.ws-chip{text-decoration:none}
+@media (max-width:860px){.hb-todo.f-open-g{grid-template-columns:1fr}}
+.hb-todo:has(>:only-child){grid-template-columns:1fr}
+.tabbar button.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border:0;border-radius:10px;background:transparent;color:var(--mute);font:inherit;font-size:11px;font-weight:500;min-height:52px;justify-content:center;cursor:pointer}
+.tabbar button.tab[aria-current=page]{color:var(--acI);font-weight:700}
+.hist a{color:inherit;text-decoration:none}.hist a>b{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px}
+@media (hover:hover){.hist a:hover{color:var(--acI)}}
+.sess-now{margin-left:8px;align-self:flex-start}
+.ws-sub{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-top:1px solid var(--line)}.ws-sub:first-of-type{border-top:0}
+.acc-card .acc-top{flex-wrap:nowrap}
+.mq-off>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink2);padding:6px 0}.mq-off[open]>summary{margin-bottom:10px}
+.pf-sec>summary{list-style:none}.pf-sec>summary::-webkit-details-marker{display:none}.pf-sec>summary>svg:last-child{transition:transform .15s}.pf-sec[open]>summary>svg:last-child{transform:rotate(90deg)}.pf-body{padding:14px 4px 10px}

@@ -119,6 +119,7 @@
     ['title', 'Trang: tiêu đề', 'Hỏi Mentor'],
     ['pkTitle', 'Trang: tiêu đề phần gói Mentor của học viên', 'Gói Mentor:'],
     ['pkBuy', 'Trang: nút mua thêm gói Mentor', 'Mua thêm'],
+    ['roomsShow', 'Trang: dòng bấm mở các phòng khi ngoài giờ', 'Xem các phòng Mentor'],
     ['liveTitle', 'Trang: tiêu đề khu phòng và hàng chờ', 'Phòng Mentor lúc này'],
     ['stPaused', 'Giờ trực: nhãn khi tạm dừng', 'Tạm dừng'],
     ['stPausedText', 'Giờ trực: lời báo khi tạm dừng', 'Trung tâm đang tạm dừng gọi video với Mentor.'],
@@ -674,6 +675,8 @@
   A.UI_EDITS = { text: [], img: [] };
   /* Chữ trên giao diện: lời chào Trang chủ, nhãn gói nên chọn (trang mua, gia hạn) */
   A.UI_TEXT = {
+    /* Lối đi chung: hộp Trợ giúp, hộp Thêm, Sổ câu sai, Bài thầy giao (views/hub.js) */
+    expRenewBtn: 'Gia hạn để học tiếp', limBuy: 'Mua thêm', hbMore: 'Thêm', nfT: 'Không tìm thấy trang', nfS: 'Đường dẫn này sai hoặc nội dung đã được gỡ.', nfOwn: 'Đường dẫn này thuộc một tài khoản khác, hoặc đã hết hạn. Đăng nhập đúng tài khoản rồi mở lại nhé.', nfUp: 'Về {trang}', pfData: 'Dữ liệu và tài khoản trên máy này', pfMore: 'Cài đặt và hỗ trợ', pfTitles: 'Danh hiệu', pfTitlesN: 'Đã sưu tầm {n}/{tong}', pfBuddy: 'Bạn đồng hành', pfLook: 'Giao diện', pfContact: 'Liên hệ trung tâm', accMore: 'Chi tiết từng gói đã mua', passT: 'Đổi mật khẩu', passOld: 'Mật khẩu hiện tại', passNew: 'Mật khẩu mới (ít nhất 5 ký tự)', passBtn: 'Đổi mật khẩu', passOk: 'Đã đổi mật khẩu. Lần sau đăng nhập bằng mật khẩu mới.', hbHelpT: 'Trợ giúp', hbHelpS: 'Hướng dẫn, Zalo, hotline', hbHelpTour: 'Xem hướng dẫn trang này', hbHelpTourA: 'Xem hướng dẫn dùng app', hbHelpTourS: 'Chỉ từng chỗ trên màn hình', hbHelpBook: 'Sổ tay hướng dẫn', hbHelpBookS: 'Ảnh từng màn hình, đánh số chỗ cần biết', hbHelpMentor: 'Hỏi Mentor', hbHelpMentorS: 'Hỏi bài, nhờ giải thích câu chưa hiểu', hbZalo: 'Nhắn Zalo trung tâm', hbCall: 'Gọi hotline', hbZaloTopic: 'cần hỗ trợ dùng app', hbZaloPage: 'Trang đang mở: {trang}', hbProg: 'Tiến độ', hbProgS: 'Kết quả, kỹ năng cần luyện thêm', hbMod: 'Module khác', hbModS: 'Từ vựng, nghe chép, shadowing', hbReg: 'Đăng ký thi', hbRegS: 'Nhờ trung tâm đăng ký giúp, xem hồ sơ đã gửi', hbProf: 'Hồ sơ', hbProfS: 'Thông tin, gói học, mật khẩu, đăng xuất', hbWrongT: 'Sổ câu sai', hbWrongS: 'Câu sai kèm đáp án và giải thích', hbWrongN: '{n} câu cần làm lại', hbWrongAria: 'Chọn sổ câu sai', hbWrongL: 'Buổi học', hbWrongP: 'Luyện tập', hbWrongM: 'Thi thử', hbHwT: 'Bài thầy giao', hbHwS: 'Bấm một bài để mở đúng chỗ nộp trong buổi học.', hbHwTodo: 'Cần làm', hbHwSent: 'Chờ chấm', hbHwDone: 'Đã chấm', hbHwNone: 'Chưa có bài nào. Học tới buổi có bài thầy giao, bài sẽ hiện ở đây.', hbHwAgain: '{n} bài cần nộp lại', hbHwN: '{n} bài chưa nộp', hbHwWait: '{n} bài đang chờ chấm', hbHwAll: 'Đã chấm xong mọi bài', hbHwDocs: 'Tài liệu thầy gửi', sesNext: 'Buổi tiếp theo', sesAll: 'Xem đủ {n} buổi',
     /* Bán theo tháng, thẻ Mục tiêu của tôi, thanh toán chuyển khoản (22/12/2026) */
     shopMoPer: '{gia} mỗi tháng', shopMoOff: 'Tiết kiệm {pt}%',
     shopMoNote: 'Gói tháng mở cả lộ trình của kỳ thi. Số tháng mua được cộng vào hạn hiện tại; mua càng nhiều tháng càng rẻ.',
@@ -849,11 +852,11 @@
     { page: 'home', at: 'resume', title: 'Mình là {be}, bắt đầu nhé!', text: 'Mỗi ngày chỉ cần bấm Học tiếp là vào đúng buổi bạn đang học.', mood: 'ok', on: true },
     { page: 'home', at: 'today', title: 'Việc hôm nay', text: 'App chia sẵn việc từng ngày tới ngày thi. Làm hết là bạn đang đi đúng lộ trình.', mood: 'think', on: true },
     { page: 'home', at: 'odds', title: 'Nhà tiên tri {be}', text: 'Mình đoán tỷ lệ bạn đậu mục tiêu từ điểm làm đề, tiến độ khóa và độ đều đặn. Bấm “Dựa vào gì?” để xem chi tiết.', mood: 'think', on: true },
-    { page: 'home', at: 'nav', title: 'Các khu của app', text: 'Khóa học, Luyện tập, Thi thử, Module, Đăng ký thi. Có gói Mentor thì bấm Hỏi Mentor ở ô Mentor để gọi video với Mentor. Lần đầu mở mỗi khu, mình sẽ chỉ thêm vài chỗ cần biết.', mood: 'ok', on: true },
+    { page: 'home', at: 'nav', title: 'Các khu của app', text: 'Khóa học, Luyện tập, Thi thử nằm sẵn ở menu. Trên điện thoại, bấm Thêm để mở Module, Đăng ký thi, Tiến độ, Sổ tay. Lần đầu mở mỗi khu, mình sẽ chỉ thêm vài chỗ cần biết.', mood: 'ok', on: true },
     { page: 'home', at: 'stats', title: 'Chuỗi ngày và XP', text: 'Học mỗi ngày để giữ chuỗi, làm đúng để nhận XP. Bấm vào để xem chi tiết.', mood: 'combo', on: true },
     { page: 'home', at: 'tutor', title: 'Cần hỏi thì bấm mình', text: 'Vướng chỗ nào, bấm vào mình ở góc này để hỏi Mentor. Câu hỏi kèm sẵn trang bạn đang xem, câu trả lời hiện ở trang Hỏi Mentor.', mood: 'hi', on: true },
     { page: 'home', at: 'home-mentor', title: 'Hỏi Mentor', text: 'Dòng này báo Mentor đang trực hay khi nào trực lại. Bấm để xếp hàng gặp Mentor qua Zoom, hoặc nhắn câu hỏi khi gói của bạn có phần nhắn hỏi.', mood: 'combo', on: true },
-    { page: 'home', at: 'help', title: 'Xem lại hướng dẫn', text: 'Trang nào cũng có nút này để xem lại hướng dẫn của trang đó. Muốn xem kỹ từng màn hình có ảnh thì mở Sổ tay hướng dẫn ở menu (trên điện thoại: trong Hồ sơ). Chúc bạn học vui!', mood: 'win', on: true },
+    { page: 'home', at: 'help', title: 'Cần giúp thì bấm đây', text: 'Trang nào cũng có nút này: xem lại hướng dẫn của trang, mở Sổ tay bằng ảnh, hoặc nhắn, gọi trung tâm. Chúc bạn học vui!', mood: 'win', on: true },
 
     { page: 'courses', at: 'ctabs', title: 'Hai tab', text: 'Mục tiêu của tôi là lộ trình bạn đang học. Tư vấn đạt mục tiêu giúp bạn chọn đầu ra, số tháng học từ ngày thi và thời gian bạn có.', mood: 'think', on: true },
     { page: 'courses', at: 'goalplan', title: 'Tư vấn đạt mục tiêu', text: 'Trả lời vài câu: đầu ra, trình độ, ngày thi, giờ học mỗi ngày. App tính số giờ, khả năng đạt và gói nên chọn; bạn giữ gợi ý hoặc tự chọn.', mood: 'ok', on: true },
