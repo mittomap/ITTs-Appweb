@@ -9,6 +9,8 @@
    - Trưởng nhóm (tok = mã đăng nhập do quản trị tạo, máy chủ chỉ giữ bản băm): chọn số lượng rồi lấy mã trong trần (anh chốt 22/12/2026: không nhập tên, số), thu hồi mã CHƯA dùng.
    - Thành viên (code): nhập mã lúc tạo tài khoản. Lần kích hoạt đầu gắn mã với họ tên, số điện thoại của tài khoản; máy sau phải cùng số đó.
 
+   Hoa hồng cho trưởng nhóm (anh chốt 22/12/2026: làm sẵn, mặc định TẮT): chỉ tính trên tiền quản trị xác nhận đã nhận, % chốt lúc xác nhận. Tắt thì không tính, trưởng nhóm không thấy gì.
+
    Trần, hạn, số máy đều kiểm ở đây, không dựa vào giao diện. Điều khoản của một suất (snap) chốt lúc cấp: quản trị sửa chương trình
    sau đó chỉ áp cho suất cấp mới. Suất thu hồi hoặc quá hạn chưa dùng thì trả lại trần.
    Dữ liệu: 3 tab của Sheet, cột cuối là JSON cho app đọc.
@@ -87,7 +89,7 @@ function afiMember(D, g, dev, now) {
 }
 
 /* ---------- Xử lý từng yêu cầu ---------- */
-var AFI_ADM = /^(admin|prog|progdel|lead|leadtok|leaddel|leadoff|revoke|resetdev)$/;
+var AFI_ADM = /^(admin|prog|progdel|lead|leadtok|leaddel|leadoff|revoke|resetdev|com|recv|compay)$/;
 function afiAdminOk(k) { var K = mqProp('MENTOR_KEY'); return K.length >= 8 && String(k || '') === K; }
 /* Chạy TRƯỚC khi lấy khóa ghi (mentorRoute gọi): trả kết quả nếu xong được ngay, null nếu cần khóa.
    Mật khẩu sai thì chờ 1,2 giây ở đây chứ không chờ trong lúc giữ khóa; mã sai khuôn hoặc vừa hỏi thấy không có thì khỏi đọc Sheet */
@@ -113,11 +115,18 @@ function afiRun(p) {
   return afiErr('action');
 }
 
+/* ---------- Hoa hồng ---------- */
+/* Cài đặt nằm ở máy chủ (ScriptProperties) để trưởng nhóm không sửa được từ trình duyệt. Suất có: amt = số tiền app báo, recAt + rec = lúc và số tiền
+   quản trị xác nhận đã nhận, cp = % chốt lúc đó (0 nếu đang tắt), cpAmt + cpAt = hoa hồng đã chuyển cho trưởng nhóm và lúc chuyển.
+   Còn phải chi = tổng hoa hồng trừ đã chuyển: hoàn tiền sau khi đã chuyển thì ra số âm, tự cấn trừ vào lần chuyển sau */
+function afiCom() { var c = mqJson(mqProp('AFI_COM') || '{}', 500) || {}; return { on: c.on === true, pct: afiInt(c.pct, 1, 100, '') }; } /* mức chung chưa chốt nên để trống, bật thì phải nhập */
+function afiComOf(g) { return g.recAt && g.cp > 0 ? Math.round(g.rec * g.cp / 100) : 0; }
+function afiComSum(D, lid) { var o = { rec: 0, got: 0, paid: 0, left: 0 }; D.G.forEach(function (g) { if (g.l !== lid) return; if (g.recAt && g.cp > 0) o.rec += g.rec; o.got += afiComOf(g); o.paid += g.cpAmt || 0; }); o.left = o.got - o.paid; return o; }
 function afiAdminView(D, now) {
-  return { ok: true, now: now, bad: D.bad,
+  return { ok: true, now: now, bad: D.bad, com: afiCom(),
     progs: D.P.map(function (x) { var o = JSON.parse(JSON.stringify(x)); o.used = afiUsed(D, x.id, '', now); o.all = D.G.filter(function (g) { return g.p === x.id; }).length; o.shut = afiShut(x, now); return o; }),
-    leads: D.L.map(function (x) { var o = JSON.parse(JSON.stringify(x)); delete o.h; o.hasTok = !!x.h; o.used = {}; D.P.forEach(function (q) { o.used[q.id] = afiUsed(D, q.id, x.id, now); }); o.all = D.G.filter(function (g) { return g.l === x.id; }).length; return o; }),
-    grants: D.G.slice(-5000).reverse().map(function (g) { return afiGrantOut(g, now); }), total: D.G.length };
+    leads: D.L.map(function (x) { var o = JSON.parse(JSON.stringify(x)); delete o.h; o.hasTok = !!x.h; o.used = {}; D.P.forEach(function (q) { o.used[q.id] = afiUsed(D, q.id, x.id, now); }); o.all = D.G.filter(function (g) { return g.l === x.id; }).length; o.cs = afiComSum(D, x.id); return o; }),
+    grants: D.G.slice(-5000).reverse().map(function (g) { var o = afiGrantOut(g, now); o.amt = g.amt || 0; o.rec = g.rec || 0; o.recAt = g.recAt || 0; o.cp = g.cp || 0; o.cv = afiComOf(g); o.cpAt = g.cpAmt ? g.cpAt : 0; o.cpAmt = g.cpAmt || 0; return o; }), total: D.G.length };
 }
 function afiAdmin(act, p, now) {
   var D = afiLoad(), v, x;
@@ -144,7 +153,7 @@ function afiAdmin(act, p, now) {
     if (who.length < 2) return afiErr('Nhập tên trưởng nhóm.');
     if (String(v.phone || '').trim() && !ph) return afiErr('Số điện thoại cần 10 số, bắt đầu bằng 0.');
     var fresh = !x; if (fresh) { x = { id: 'l' + afiRand(6).toLowerCase(), at: now, h: '' }; D.L.push(x); }
-    x.club = club; x.name = who; x.phone = ph; x.on = v.on !== false; x.until = afiDay(v.until); x.caps = {};
+    x.club = club; x.name = who; x.phone = ph; x.on = v.on !== false; x.until = afiDay(v.until); x.com = v.com === '' || v.com == null ? '' : afiInt(v.com, 0, 100, ''); x.caps = {};
     D.P.forEach(function (q) { var n = afiInt((v.caps || {})[q.id], 0, 100000, 0); if (n > 0) x.caps[q.id] = n; });
     var tok = ''; if (fresh) { tok = afiTok(); x.h = mqHash('afi|' + tok); x.tokAt = now; }
     afiSave(D, 'L', x); v = afiAdminView(D, now); v.id = x.id; if (tok) v.tok = tok; return v;
@@ -160,6 +169,24 @@ function afiAdmin(act, p, now) {
     var hit = 0; D.G.forEach(function (g) { if (g.l === x.id && afiSt(g, now) === 'new') { g.offAt = now; g.offBy = 'admin'; hit++; } });
     if (hit) mqTab(AFI_TAB_G, AFI_HEAD_G).getRange(2, 1, D.G.length, AFI_HEAD_G.length).setValues(D.G.map(function (g) { return afiRow(D, 'G', g); }));
     v = afiAdminView(D, now); v.hit = hit; return v;
+  } else if (act === 'com') {
+    v = mqJson(p.v, 500) || {}; if (v.on === true && !(+v.pct >= 1 && +v.pct <= 100)) return afiErr('Nhập mức chung từ 1 đến 100% trước khi bật.');
+    PropertiesService.getScriptProperties().setProperty('AFI_COM', JSON.stringify({ on: v.on === true, pct: v.pct === '' ? '' : afiInt(v.pct, 1, 100, '') }));
+  } else if (act === 'recv') { /* xác nhận đã nhận tiền; 0 = không nhận được tiền; trống = bỏ xác nhận (nhập nhầm, hoàn tiền) */
+    x = afiGet(D.G, p.id); if (!x) return afiErr('Không tìm thấy suất này.');
+    if (String(p.amt || '').trim() === '') { delete x.rec; delete x.recAt; delete x.cp; }
+    else {
+      if (x.snap.pct >= 100 || !x.paidAt) return afiErr('Mã này chưa có đơn thanh toán.');
+      if (x.recAt) return afiErr('Mã này đã được xác nhận trước đó. Bạn bấm Tải lại để xem số mới nhất.');
+      var a = Math.round(+p.amt); if (!(a >= 0 && a <= 1e9)) return afiErr('Số tiền đã nhận chưa đúng.');
+      var C = afiCom(), l0 = afiGet(D.L, x.l) || {}; x.rec = a; x.recAt = now; x.cp = C.on ? (l0.com === '' || l0.com == null ? C.pct : l0.com) : 0;
+    }
+    afiSave(D, 'G', x);
+  } else if (act === 'compay') { /* đã chuyển hoa hồng cho trưởng nhóm: sum là số quản trị đang thấy, lệch thì không ghi */
+    x = afiGet(D.L, p.id); if (!x) return afiErr('Không tìm thấy trưởng nhóm này.'); if (D.bad) return afiErr(afiBad(D));
+    var due = afiComSum(D, x.id).left; if (due <= 0) return afiErr('Không còn hoa hồng chờ chi cho trưởng nhóm này.'); if (due !== +p.sum) return afiErr('Số tiền vừa thay đổi. Bạn bấm Tải lại rồi kiểm tra lại nhé.');
+    D.G.forEach(function (g) { if (g.l === x.id && (g.cpAmt || 0) !== afiComOf(g)) { g.cpAmt = afiComOf(g); g.cpAt = now; } });
+    mqTab(AFI_TAB_G, AFI_HEAD_G).getRange(2, 1, D.G.length, AFI_HEAD_G.length).setValues(D.G.map(function (g) { return afiRow(D, 'G', g); })); /* ghi một lượt: không dở dang giữa chừng */
   } else if (act === 'revoke') {
     x = afiGet(D.G, p.id); if (!x) return afiErr('Không tìm thấy suất này.');
     if (!x.offAt) { x.offAt = now; x.offBy = 'admin'; afiSave(D, 'G', x); }
@@ -174,7 +201,8 @@ function afiTok() { var s = afiRand(12); return 'TN-' + s.slice(0, 4) + '-' + s.
 function afiDel(tab, head, id) { var sh = mqTab(tab, head), f = sh.getRange('A:A').createTextFinder(id).matchEntireCell(true).findNext(); if (f) sh.deleteRow(f.getRow()); }
 
 function afiLeaderView(D, l, now) {
-  return { ok: true, now: now, batch: AFI_BATCH, me: { id: l.id, club: l.club, name: l.name, until: l.until || '' },
+  var C = afiCom();
+  return { ok: true, now: now, batch: AFI_BATCH, com: C.on ? (function (s) { s.pct = l.com === '' || l.com == null ? C.pct : l.com; return s; })(afiComSum(D, l.id)) : null, me: { id: l.id, club: l.club, name: l.name, until: l.until || '' },
     progs: D.P.filter(function (q) { return (l.caps || {})[q.id] > 0; }).map(function (q) {
       var o = afiProgPub(q), used = afiUsed(D, q.id, l.id, now), left = Math.max(0, l.caps[q.id] - used);
       /* Tổng số suất của cả chương trình (cap) có thể hết trước trần riêng của trưởng nhóm */
@@ -241,7 +269,7 @@ function afiUse(act, p, now) {
     }
   } else if (act === 'paid') {
     if (g.devs.indexOf(dev) < 0) return afiErr('dev');
-    if (g.snap.pct < 100 && !g.paidAt) { g.paidAt = now; g.ord = afiStr(p.ord, 20); afiSave(D, 'G', g); }
+    if (g.snap.pct < 100 && !g.paidAt) { g.paidAt = now; g.ord = afiStr(p.ord, 20); g.amt = afiInt(p.amt, 0, 1e9, 0); afiSave(D, 'G', g); }
   }
   return { ok: true, g: afiMember(D, g, dev, now) };
 }
