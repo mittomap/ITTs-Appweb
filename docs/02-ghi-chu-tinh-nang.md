@@ -58,6 +58,11 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Luyện tập:** xem lại bài đã nộp (`…/ket-qua`); giữ kỳ thi đang chọn giữa Luyện tập, Thi thử, Tiến độ. Bài trong buổi thoát giữa chừng không mất câu đã làm.
 - **Điện thoại:** thanh dưới có "Thêm"; dấu hỏi mở bảng trợ giúp.
 - **Admin:** "Đang chờ xử lý" đầu Tổng quan, Đơn chuyển khoản nằm ở Việc cần xử lý, tìm theo tên, số điện thoại, mã đơn, giá tháng ở đầu Bảng giá, nút "Xuất bản n" ở mọi trang. **Cổng Mentor:** gọn trên điện thoại.
+- **Màn hai cột** (docs/10 mục 41): bài đọc dính theo khi cuộn ở buổi học, Luyện tập, Thi thử, xem lại bài; điện thoại có thẻ Bài đọc / Câu hỏi nhớ chỗ (`rl.js`, `app.css`).
+- **Đăng ký thi, Phản ánh** (docs/10 mục 42): lưu trên máy rồi mở Zalo kèm tóm tắt (`A.zaloGo`, không kèm số CCCD, ảnh). Hồ sơ mới có trạng thái `new` "Chờ bạn gửi"; quản trị đổi sang "Đã nhận hồ sơ" khi nhận Zalo.
+- **Luyện tập không bấm giờ:** bài làm dở lưu `localStorage itts-exam-<đề>-l` theo tài khoản (`A.practiceDraft`), thẻ đề ghi "Đang làm n/N", nút Làm tiếp. Có bộ đếm thì chỉ giữ trong tab.
+- **Sổ câu sai Luyện tập, Thi thử:** ẩn đáp án tới khi bấm Xem đáp án. **Thi thử:** bảng cấu trúc đề gập lại. **Nhắc hết hạn:** từ 14 ngày cuối.
+- **Tài khoản thử:** cặp "tài khoản / mật khẩu" trong `UI_TEXT.loginHint` là nút bấm vào luôn; để trống ô này trong admin là tắt (phải tắt trước khi bán thật).
 - **Giới hạn:** nút Xuất bản vẫn tải file, người quản trị tự chép lên (docs/04). Đếm đơn chờ cần máy chủ đơn đã kết nối.
 
 ### 1. Khóa học, buổi, phần

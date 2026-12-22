@@ -118,9 +118,9 @@
       if (done) return `<div class="mk-tr-audio"><div class="audio"><button class="play${on ? ' on' : ''}" data-play="${g}" aria-label="${on ? 'Dừng' : 'Nghe lại'} ${esc(label)}">${on ? icon.stop() : icon.play()}</button><div class="meta"><b>${esc(label)}</b>${on ? 'Đang phát…' : 'Nghe lại không giới hạn'}</div></div><details class="mk-tr" open><summary>Xem lời thoại · ${esc(label)}</summary><div class="transcript">${A.markIn(text, LI.map((q, i) => (q.g === g ? { n: i, text: A.rl.evText(text, q.ex, q.ev) } : null)).filter((x) => x && x.text))}</div></details></div>`;
       return `<div class="audio"><button class="play${on ? ' on' : ''}" data-play="${g}" ${used && !on ? 'disabled' : ''} aria-label="Nghe ${esc(label)}">${on ? icon.stop() : icon.play()}</button><div class="meta"><b>${esc(label)}</b>${on ? 'Đang phát…' : used ? 'Đã nghe. Đi thi chỉ được nghe một lần.' : 'Bấm để nghe. Chỉ được nghe một lần.'}</div></div>`;
     }
-    function nav(items, picks, tag, base) {
+    function nav(items, picks, tag, base, sticky) {
       const done = D.sec === 4, T2 = tag.toUpperCase();
-      return A.rl.nav(items.map((q, i) => ({ n: i + 1, attr: `data-${tag}go="${i}"`, ans: picks[i] != null, fl: !done && D.fl[T2 + i], cur: base(i), res: done ? (picks[i] == null ? 'skip' : picks[i] === q.a ? 'good' : 'bad') : null })), { hint: done ? 'Bấm số câu để xem lại lời giải.' : 'Bấm số câu để nhảy tới câu đó.' });
+      return A.rl.nav(items.map((q, i) => ({ n: i + 1, attr: `data-${tag}go="${i}"`, ans: picks[i] != null, fl: !done && D.fl[T2 + i], cur: base(i), res: done ? (picks[i] == null ? 'skip' : picks[i] === q.a ? 'good' : 'bad') : null })), { sticky, hint: done ? 'Bấm số câu để xem lại lời giải.' : 'Bấm số câu để nhảy tới câu đó.' });
     }
     function listening(done) {
       const part = D.tab || 0, P = part + 1;
@@ -138,8 +138,8 @@
       const tabs = `<div class="mk-tabs">${T.R.map((x, i) => { const ix = RI.map((q, j) => (q.pass === i ? j + 1 : 0)).filter(Boolean); return `<button data-tab="${i}" aria-pressed="${p === i}">Bài ${i + 1}${ix.length ? ' (' + ix[0] + '–' + ix[ix.length - 1] + ')' : ''}</button>`; }).join('')}</div>`;
       /* Đang thi: không gợi ý đoạn (giống phòng thi). Xem lại sau khi nộp: bấm câu hỏi thì đoạn chứa đáp án sáng lên */
       const K = 'm:' + id + ':r' + p, mine = RI.filter((q) => q.pass === p).length, did = RI.filter((q, i) => q.pass === p && D.pR[i] != null).length;
-      return `<div class="stack mk-read">${tabs}${nav(RI, D.pR, 'r', (i) => RI[i].pass === p)}<div class="exam" ${A.rl.wrap(K)}>${A.rl.tabs(K, did, mine)}<div class="sticky rl-col-p">${A.rl.passage({ key: K, title: Pg.title, paras: Pg.text })}</div>
-        <div class="stack rl-col-q">${RI.map((q, i) => { if (q.pass !== p) return ''; const hl = done ? A.rl.paras(Pg.text, { para: q.para, q: q.q, ex: q.ex, ev: q.ev }) : null; return `<article class="card eq${A.rl.cur(K, i)}" id="rq${i}" ${A.rl.q(K, i, hl)}>${qHead(i, q.q, 'R', done, hl)}${opts(q, i, D.pR, 'r', done)}</article>`; }).join('')}${done ? '' : foot("Đọc", RI, D.pR, p < T.R.length - 1)}</div></div></div>`;
+      return `<div class="stack mk-read">${tabs}<div class="exam" ${A.rl.wrap(K)}>${A.rl.tabs(K, did, mine)}<div class="sticky rl-col-p">${A.rl.passage({ key: K, title: Pg.title, paras: Pg.text })}</div>
+        <div class="stack rl-col-q">${nav(RI, D.pR, 'r', (i) => RI[i].pass === p, true)}${RI.map((q, i) => { if (q.pass !== p) return ''; const hl = done ? A.rl.paras(Pg.text, { para: q.para, q: q.q, ex: q.ex, ev: q.ev }) : null; return `<article class="card eq${A.rl.cur(K, i)}" id="rq${i}" ${A.rl.q(K, i, hl)}>${qHead(i, q.q, 'R', done, hl)}${opts(q, i, D.pR, 'r', done)}</article>`; }).join('')}${done ? '' : foot("Đọc", RI, D.pR, p < T.R.length - 1)}</div></div></div>`;
     }
     function foot(name, items, picks, more) {
       const n = Object.keys(picks).length;

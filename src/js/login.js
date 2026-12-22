@@ -5,7 +5,8 @@
   const T = (k, d) => { const v = (A.UI_TEXT || {})[k]; return v != null && v !== '' ? String(v) : d || ''; };
   const esc = (s) => A.esc(s);
   /* Dòng gợi ý tài khoản demo (anh 18/12/2026: đang demo nên ghi thẳng tài khoản và mật khẩu) */
-  A.loginHint = () => { const h = T('loginHint'); return h ? `<p class="lg-hint">${A.icon.info ? A.icon.info(16) : ''}<span>${esc(h)}</span></p>` : ''; };
+  A.loginHint = () => { const h = T('loginHint'); return h ? `<p class="lg-hint">${A.icon.info ? A.icon.info(16) : ''}<span>${esc(h).replace(/([^\s:/]+)\s*\/\s*([^\s:/,.;]+)/g, (m, u, p) => `<button type="button" class="lg-demo" data-demologin="${u}/${p}">${m}</button>`)}</span></p>` : ''; }; /* cặp "tài khoản / mật khẩu" trong dòng gợi ý thành nút, bấm là vào luôn; để trống ô loginHint trong admin là ẩn */
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-demologin]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const [u, p] = b.dataset.demologin.split('/'), m = A.auth.login(u, p); if (m) A.toast(m); }, true);
   A.loginDlg = (why, tab) => {
     if (!A.auth || !A.auth.guest) return;
     let mode = tab === 'signup' || (tab == null && why === 'buy') ? 'signup' : 'login', err = ''; /* khách bấm thanh toán: phần lớn là người mới, mở sẵn thẻ Tạo tài khoản */
