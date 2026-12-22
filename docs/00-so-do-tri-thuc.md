@@ -39,16 +39,17 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | `src/admin/admin.js` | Quản trị (phần `mq*` của Hỏi Mentor) | Thêm dòng `SECTIONS`; trang dài để ở file riêng |
 | `src/css/app.css` | Nền chung | Thêm một khối có chú thích tên luồng, tiền tố class riêng |
 | `src/js/app.js`, `routes.js`, `dev.html`, `admin.html` | Nền chung | Thêm route, `A.url.*`, thẻ `<script>` |
+| `src/js/views/plan.js`, `practice.js`, `mock.js`, `mock-a2.js` | Học VSTEP, APTIS | TOEIC chỉ sửa chỗ viết cứng kỳ thi, thang mục tiêu |
 | `src/js/views/lesson.js`, `qt.js` | Học VSTEP, APTIS | TOEIC gọi `A.qt`; cần sửa `qt.js` thì thử lại cả bài VSTEP, APTIS |
 | `scripts/smoke-test.js` | Nền chung | Thêm bước của luồng mình |
 | `index.html`, `mentor.html`, `version.json`, `dist/` | Không ai: SINH RA | Xung đột thì lấy bản nào cũng được rồi chạy lại `build.sh` |
 
 ## 4. Quy ước giữa các luồng
 
-- **Kỳ thi** là khóa của `A.EXAMS` (`VSTEP`, `APTIS`, sắp có `TOEIC`). Code mới lấy danh sách từ `A.EXAMS`, không viết cứng hai kỳ thi.
+- **Kỳ thi** là khóa của `A.EXAMS` (`VSTEP`, `APTIS`, sắp có `TOEIC`). Code mới lấy danh sách từ `A.EXAMS`, không viết cứng hai kỳ thi. **Đổi các chỗ viết cứng cũ là việc của luồng TOEIC** (danh sách ở `docs/luong/hoc-toeic.md`): làm thành một commit nhỏ, đẩy sớm; luồng này được sửa đúng các dòng đó trong mọi file chung. Trang bán không tự đổi những dòng này.
 - **Khóa** là một dòng `A.COURSES`: luồng học khai `id`, `exam`, `target`, `targetName`, `sessions`, `mins`, `perWeek`, `altOf`; trang bán chỉ đọc các trường này, không cần biết bài học là câu hỏi hay video. Thứ tự lộ trình: `A.PATHS[<kỳ thi>]`.
 - **Có bài để học chưa**: `A.courseHasLessons(khóa)`. **Đã mua, còn hạn**: `A.courseAccess(mã)`. **Giá**: hàm ở `account.js`.
-- Chữ, số, tham số mới đều có ô trong admin; nháp cũ thiếu khóa thì tự điền mặc định.
+- Chữ, số, tham số mới đều có ô trong admin; nháp cũ phải mở được và có đủ mục mới. Việc này **không tự có**: làm đủ các bước "Biến dữ liệu mới" ở `docs/luong/quan-tri.md`.
 
 ## 5. Kiến trúc trong 6 dòng
 

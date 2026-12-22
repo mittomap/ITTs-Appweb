@@ -21,6 +21,7 @@
 
 - Menu: hằng `SECTIONS` trong `admin.js` (11 nhóm, nhóm cuối là Cổng Mentor; đếm lại bằng `grep -o "{ g: '" src/admin/admin.js`). Danh sách nhóm và trang: docs/02 mục "Menu quản trị theo việc". Tên cũ → mới: `OLD_NAMES`.
 - Thêm cài đặt mới sửa được: thêm giá trị mặc định ở file dữ liệu (thường `settings.js`), thêm khóa vào `KEYS` của `content.js` nếu là biến mới, thêm ô ở mục tương ứng trong `admin.js`. Nháp cũ thiếu khóa phải tự điền mặc định (smoke test mở nháp `scripts/fixtures/admin-draft-15-12.json`).
+- **Biến dữ liệu mới, đủ các bước** (nháp cũ KHÔNG tự điền nếu thiếu bước 3): 1) giá trị mặc định ở `data/`; 2) `KEYS` trong `content.js`; 3) `FILL0` và nhánh điền ô thiếu trong `A.contentFill` (chỉ `COURSES`, `COURSE_INFO`, `SYLLABUS` ở `FILLP` tự thêm khóa mới); 4) `SHAPE` nếu dữ liệu sai hình dạng làm trắng trang; 5) `SECTIONS` (`keys`) và `KEY_NAME` trong `admin.js`; 6) `A.KEY_LABEL` trong `liveedit.js`. Thêm ô vào object có sẵn thì vẫn kiểm bước 3 (object đó có trong dòng điền ô thiếu chưa).
 - Trình soạn buổi / đề / câu: `studio.js` (`#/soan/khoa-hoc/<mã>`...). Dán nhanh từ Word/Excel: `import-parse.js`; nhập file lớn: `scripts/import-content.js` + docs/05 (skill `itts-import-noi-dung`).
 - Cổng Mentor: cùng `admin.js`, chế độ Mentor bật bằng `flag-mentor.js`. Máy chủ chạy thử: `scripts/apps-script/mentor.gs`.
 - Tiền tố class: trang quản trị + Cổng Mentor (`admin.css`) `qtr-`; trình soạn (`studio.css`) `st-`; tour `tour-`, `tp-`; sổ tay ảnh `gb-`; `qt-` là của dạng câu hỏi (`qt.js`). Bước tour / chú thích sổ tay chỉ vào phần tử admin thì dùng selector `qtr-` (`A.fixSel` đổi selector cũ `ad-`). Không dùng `ad-`.
@@ -31,5 +32,5 @@ Mỗi luồng tự thêm mục admin của mình: một dòng trong `SECTIONS`, 
 
 ## Docs và test
 
-- docs/02 mục 22 đến 25, "Menu quản trị theo việc", "Bố cục admin mới"; docs/03 mục 6, 12; docs/05.
+- docs/02 mục "22. Trang quản trị" đến 25, "Menu quản trị theo việc", "Bố cục admin mới"; docs/03 mục 6, 12; docs/05.
 - Tour quản trị `A.ADMIN_TOUR`, Hướng dẫn sử dụng `A.ADMIN_GUIDES` (`data/admin-tour.js`). Đổi admin thì đăng artifact admin.

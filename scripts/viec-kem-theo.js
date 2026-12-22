@@ -16,7 +16,7 @@ const RULES = [
   [/^src\/js\/data\/(courses|roadmap|syllabus|sessions|practice|mock|vstep)/, 'Nội dung khóa / đề: node scripts/check-sessions.js; số khóa, buổi, đề trên web và fanpage (đừng ghi số tay)'],
   [/^src\/admin\/admin\.css$/, 'admin.css: repo web chép file này, kiểm Quản trị web (kiem-tra.js kiểu dáng qt-)'],
   [/^scripts\/apps-script\//, 'mentor.gs: workflow apps-script.yml tự đẩy; docs/07, 08'],
-  [/^(dev\.html|scripts\/build\.sh)$|^src\/.*\.js$/, 'Thêm / bỏ file: thứ tự <script> trong dev.html, docs/00-so-do-tri-thuc.md, CLAUDE.md, danh sách file artifact (docs/03 mục 5)'],
+  [/^(dev\.html|scripts\/build\.sh)$|^src\/.*\.js$/, 'Thêm / bỏ file: thứ tự <script> trong dev.html, file luồng trong docs/luong/ (docs/00, CLAUDE.md nếu đổi luồng, file chung), danh sách file artifact (docs/03 mục 5)'],
 ];
 const hit = new Map();
 for (const f of files) for (const [re, msg] of RULES) if (re.test(f)) { if (!hit.has(msg)) hit.set(msg, []); hit.get(msg).push(f); }

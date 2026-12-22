@@ -22,7 +22,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 | Dữ liệu | File |
 |---|---|
 | `A.COURSES`, `A.MAIN_COURSE` (= `vstep-b1`), `VSTEP_FORMAT`, `APTIS_FORMAT` | `courses.js` |
-| Lộ trình buổi `A.SYLLABUS`, lộ trình khóa `A.PATHS`, sơ đồ lộ trình trang Khóa học `A.COURSE_MAP` (kiểu tab kỳ thi A/D/E (F bỏ 18/12) + thanh xem thử `review`, thứ tự tab, khóa sắp có; khóa đi nhanh = trường `altOf`, cách học `way`, ảnh nhỏ `thumb` / `A.courseThumb` ở courses.js; vẽ ở pages.js `mapA/mapD/mapE/mapF`) | `roadmap.js`, `syllabus-aptis.js`; vẽ ở `A.courseMap` trong `views/pages.js` |
+| Lộ trình buổi `A.SYLLABUS`, lộ trình khóa `A.PATHS`, sơ đồ lộ trình trang Khóa học `A.COURSE_MAP` (kiểu tab kỳ thi A/D/E (F bỏ 18/12) + thanh xem thử `review`, thứ tự tab, khóa sắp có; khóa đi nhanh = trường `altOf`, cách học `way`, ảnh nhỏ `thumb` / `A.courseThumb` ở courses.js; vẽ ở pages.js `mapA/mapD/mapE`) | `roadmap.js`, `syllabus-aptis.js`; vẽ ở `A.courseMap` trong `views/pages.js` |
 | Gói, giá, Early bird, mã giới thiệu, Mentor | KHÔNG ở `data/`: `src/js/account.js`; module: `src/js/views/modules.js` |
 | **Chính sách khóa học** (tên khóa, buổi, thời lượng, học liệu, đầu vào, đầu ra, kiểm tra, điều kiện lên khóa, giá, thời hạn, Mentor): nguồn chuẩn, mọi nơi hiện, bản cũ / bản mới, bảng đối chiếu với Sheet sale | `docs/chinh-sach-khoa-hoc.md` |
 
@@ -32,12 +32,19 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 
 Module: `A.MODULES`, `A.MODULE_PRICE` ở `views/modules.js`. Được tư vấn trước `A.CONSULT`, thanh toán `A.PAYMENT`: `data/settings.js`.
 
+## Dữ liệu học viên đã có, dùng lại
+
+- Mục tiêu, ngày thi: `store.get().profile` (`target`, `examDate`); lịch học mỗi ngày: `views/plan.js`. Đọc và ghi vào đây, không tạo bộ thứ hai.
+- `A.oddsBlock` (`plan.js`, Nhà tiên tri) là tỷ lệ đậu theo điểm đề VSTEP đã làm. "Khả năng đạt" lúc mua là số khác: đặt tên hàm và chữ khác nhau.
+
 ## Giá
+
+**`A.APP_PLANS` hiện là một bảng giá chung cho mọi kỳ thi, mọi khóa.** Muốn giá riêng theo kỳ thi hay khóa: thêm trường vào `APP_PLANS`, rồi sửa `A.coursePlans`, `A.bundlePlans`, `A.earlyBundle`, `A.showShop`, `checkout.js`, bảng giá trong admin, và bên web `sync-from-app.js` + `render.js`. Luồng trang bán làm việc này, TOEIC chỉ đưa số.
 
 Giá mua mới, nâng cấp trả chênh lệch, gia hạn đều tính trong `account.js` + `checkout.js`; không viết tay số tiền ở chữ. Sửa số ở admin › Bán hàng › Bảng giá. Web lấy giá theo: đổi xong phải đồng bộ web (`luong/lien-ket-web.md`).
 
 ## Docs và test
 
-- docs/02: mục 13, 14, 14b, 14c và các mục "Cách bán mới", "Early bird", "Trang Khóa học", "Giá tự đồng bộ", "Sửa theo audit vòng 4" (`grep -n '^## ' docs/02*`).
+- docs/02: mục 13, 14, 14b, 14c và các mục "Cách bán mới", "Early bird", "Trang Khóa học", "Giá tự đồng bộ", "Sửa theo audit vòng 4" (`grep -nE '^#{2,3} ' docs/02*`).
 - docs/10 mục 31 (vẽ lộ trình), 32, 33 (đã mua thì đổi trạng thái), 34 (khách); `docs/chinh-sach-khoa-hoc.md`.
 - `cover-test.js`, `cover-levels-test.js` (bìa khóa), `filter-jump-test.js`, `url-test.js`. Soát đủ loại học viên: khách, chưa mua, chỉ VSTEP, chỉ APTIS, chỉ TOEIC (khi có), nhiều kỳ thi, hết hạn.
