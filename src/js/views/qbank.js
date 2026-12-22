@@ -95,7 +95,14 @@
 
   /* Độ khó: một mức duy nhất, kèm trình độ tương đương (lấy mức cao của khoảng) */
   A.DIFFS = [['d1', 'Cơ bản'], ['d2', 'Trung bình'], ['d3', 'Nâng cao']];
-  A.diff = (level) => { const top = String(level || '').split(/[–-]/).pop().trim(), n = /C/.test(top) ? 3 : top === 'B2' ? 2 : 1; return { n, key: 'd' + n, name: A.DIFFS[n - 1][1], cefr: top }; };
+  A.diff = (level) => { const top = String(level || '').split(/[–-]/).pop().trim(), n = /^\d+$/.test(top) ? (+top >= 750 ? 3 : +top >= 650 ? 2 : 1) /* TOEIC tính bằng điểm */ : /C/.test(top) ? 3 : top === 'B2' ? 2 : 1; return { n, key: 'd' + n, name: A.DIFFS[n - 1][1], cefr: top }; };
+  /* Thẻ đề dùng chung cho Luyện tập, Tổng hợp, Thi thử (anh 22/12/2026: "thiết kế thiếu cân đối quá"; docs/10 mục 9).
+     Hàng 1: biểu tượng + loại đề, bên phải chỉ có trạng thái (đang làm, điểm cao nhất); tiêu đề; mô tả; một dòng số liệu; một nút.
+     o = { cls, attr, ico, kind, st: 'on' | 'ok' | '', stTx, title, desc, facts: [], link, foot }. Mọi chữ là chữ thường, thẻ tự thoát HTML; ico, link, foot là HTML. */
+  A.testCard = (o) => `<article class="test-card${o.cls ? ' ' + o.cls : ''}"${o.attr || ''}><div class="tc-top">${o.ico}<span class="tc-kind">${esc(o.kind)}</span>${o.stTx ? `<span class="tc-st ${o.st}">${esc(o.stTx)}</span>` : ''}</div><h3 title="${esc(o.title)}">${esc(o.title)}</h3>${o.desc ? `<p title="${esc(o.desc)}">${esc(o.desc)}</p>` : ''}<div class="tc-facts">${o.facts.filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join('')}${o.link || ''}</div>${o.foot}</article>`;
+  A.testKinds = (ks) => { const n = ks.filter((k) => k !== 'core').length, c = ks.includes('core') ? 'Core, ' : ''; return n > 3 || ks.length > 4 ? c + A.uiTx('tcSkills', { n }) : ks.map((k) => A.skMeta(k).name).join(', '); };
+  A.testSeen = (id) => { const r = A.lastResult && A.url.result && A.lastResult(id); return r ? `<a class="tc-see" href="${esc(A.url.result(id))}">${esc(A.uiTx('tcView'))}</a>` : ''; }; /* xem lại bài đã nộp */
+  A.testBest = (b) => (b >= 0 ? A.uiTx('tcBest', { diem: b.toFixed(1).replace(/\.0$/, '') }) : '');
   A.diffTag = (level) => { const d = A.diff(level); return `<span class="dif ${d.key}"><b>${d.name}</b>${d.cefr ? `<small>≈ ${esc(d.cefr)}</small>` : ''}</span>`; };
   /* Hàng chọn độ khó bên trong module: chỉ hiện các mức có bài */
   A.diffChips = (items, getLv, cur) => { const cnt = { all: items.length }; items.forEach((x) => { const k = A.diff(getLv(x)).key; cnt[k] = (cnt[k] || 0) + 1; }); const opts = [['all', 'Tất cả']].concat(A.DIFFS.filter((d) => cnt[d[0]])); return opts.length > 2 ? `<div class="filters dif-f" role="group" aria-label="Độ khó">${opts.map((o) => `<button data-diff="${o[0]}" aria-pressed="${cur === o[0]}">${o[1]} <small>${cnt[o[0]]}</small></button>`).join('')}</div>` : ''; };

@@ -45,8 +45,11 @@
   const OLD_TEXT = /\{pct\}|Gói App Tự học \{gia\} cho mọi khóa|^Mua app \{gia\}/;
   A.contentFill = (k, v, def) => {
     def = def || FILL0[k];
-    /* 22/12/2026: đề Tổng hợp thêm sau: bản đã lưu chưa có đề Tổng hợp nào thì thêm bộ mẫu, giữ nguyên mọi đề đã sửa */
-    if (k === 'PRACTICE' && isA(v)) return v.some((t) => t && t.skill === 'mixed') ? v : v.concat(clone(MIX0));
+    /* 22/12/2026: đề Tổng hợp thêm sau: kỳ thi nào trong bản đã lưu chưa có đề Tổng hợp thì thêm bộ mẫu của kỳ thi đó, giữ nguyên mọi đề đã sửa */
+    if (k === 'PRACTICE' && isA(v)) { const mx = v.filter((t) => t && t.skill === 'mixed'), exT = (t) => t.exam || (/^(aptis|toeic)-/.exec(t.course || '') || ['', 'vstep'])[1].toUpperCase(), has = new Set(mx.map(exT));
+      /* bản lưu trước khi có ô "Ai được làm" (chưa đề nào của kỳ thi có khóa free): mở đề mẫu mặc định cho khách; admin đã chọn thì giữ */
+      const open = MIX0.filter((d) => d.free === '1' && has.has(d.exam) && !mx.some((t) => exT(t) === d.exam && 'free' in t)).map((d) => d.id);
+      return (open.length ? v.map((t) => (t && open.includes(t.id) ? Object.assign({}, t, { free: '1' }) : t)) : v).concat(clone(MIX0.filter((t) => !has.has(t.exam)))); }
     /* 22/12/2026: kỳ thi, giá theo kỳ thi thêm sau (TOEIC): bản đã lưu thiếu thì lấy bản gốc, giữ mọi giá trị đã sửa */
     if ((k === 'EXAMS' || k === 'PATHS' || k === 'LEVEL_COLORS') && isO(v) && isO(FILLP[k])) { v = Object.assign(clone(FILLP[k]), clone(v)); if (k === 'EXAMS') Object.keys(v).forEach((e) => { if (isO(v[e]) && v[e].on == null) v[e].on = true; }); return v; }
     /* 22/12/2026: anh chốt chuyển khoản QR; bản đã lưu trước đó (chưa có qrLive) còn bật ví chưa nối cổng thì tắt */
