@@ -284,6 +284,15 @@ module.exports = (R, log) => {
   /* Câu còn mơ hồ, đáp án lộ, tiếng Anh chưa tự nhiên (người chấm nội dung 23/12): [khóa/buổi, chữ cũ, chữ mới], đổi đúng chuỗi trong buổi đó */
   SUA_CHU.forEach(([k, a, b]) => { const [c, n] = k.split('/'), s = (R[c] || []).find((x) => String(x.no) === n); let co = 0; if (s) walk(s.parts, (x) => { if (!x.includes(a)) return x; co++; return x.split(a).join(b); }); if (!co) log('sửa chữ không còn khớp', k + ': ' + a.slice(0, 50)); });
   Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => (g.qs || [g]).forEach((q) => { const d = SUA_DE.find(([k, x]) => k === c + '/' + s.no && [q.p, ...(q.opts || [])].includes(x)); if (d) Object.assign(q, d[2]); const w = NHAN_THEM.find(([k, x]) => k === c + '/' + s.no && (q.s || '').includes(x)); if (w && q.blanks) q.blanks[0][1] = [...new Set([...q.blanks[0][1], ...w[2]])]; if (c === 'vstep-b1' && String(s.no) === '5' && q.opts) { if (q.opts[0] === 'fly' && q.opts[1] === 'are flying') q.opts[0] = 'flown'; if (q.p === 'Chọn câu đúng.' && /hiện tại tiếp diễn|lịch tối nay/.test(q.ex || '') && !/be going to/.test(q.ex)) q.p = 'Chọn câu hợp với việc đã hẹn trước.'; } })))));
+  /* Câu hỏi tách trang nhưng vẫn hỏi về đoạn vừa nghe ("Nghe lại đoạn ghi âm…", "bài vừa nghe") thì mang theo nút nghe của trang đó, học viên không phải lùi lại */
+  Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => p.pages.forEach((g, i, P) => {
+    if (g.audio || g.kind !== 'passage' || !(g.qs || []).length) return;
+    const t = g.p || '', sau = /^Nghe câu khẳng định \(Đoạn ghi âm ở bài sau/.test(t);
+    if (!sau && !/Nghe lại đoạn ghi âm|bài vừa nghe/.test(t) && !NGHE_TIEP.includes([c, s.no, p.key, i].join('/'))) return;
+    const n = sau ? P[i + 1] : P.slice(0, i).reverse().find((x) => x.audio); if (!n || !n.audio) return log('không thấy đoạn nghe để mang theo', [c, s.no, p.key, i].join('/'));
+    g.audio = n.audio; if (n.script) g.script = n.script;
+    g.p = t.replace(/ \((?:bài trước|Đoạn ghi âm ở bài sau)\)/, '').replace(/ (?:theo|đúng như) bài vừa nghe ở hoạt động (?:trước|đầu)/, ' theo đoạn nghe');
+  }))));
   return R;
 };
 module.exports.clean = clean;
@@ -295,7 +304,10 @@ const SUA_DE = [
   ['vstep-b1/13', 'I think you shouldn’t go.', { p: 'Câu nào nghe tự nhiên hơn?' }],
   ['vstep-b1/10', 'What will they buy for their mother?', { instr: 'Nghe hội thoại, chọn đáp án đúng.' }]
 ];
+/* trang không ghi lời dặn nhưng câu hỏi nằm trong đoạn nghe liền trước: khóa/buổi/phần/trang (đếm từ 0) */
+const NGHE_TIEP = ['vstep-b1/4/practice2/2', 'vstep-b1/5/listening/1', 'vstep-b1/7/listening/1', 'aptis-b1/1/practice7/1', 'aptis-b1/2/practice7/1'];
 const SUA_CHU = [
+  ['aptis-a2/6', '🕘 Listening: nghe đoạn ghi âm (mỗi đoạn 2 lần), không dừng. Core: 4 phút. Làm liền, không xem lại tài liệu. Hết giờ mới xem đáp án.', 'Nghe mỗi đoạn 2 lần, không dừng giữa chừng. Làm xong hết mới xem đáp án.'],
   ['vstep-b1/13', 'VSTEP B1 Nghe Phần 2 (8 câu)', 'VSTEP B1 Nghe Phần 2 (2 trong 3 đoạn, 8 câu)'],
   ['vstep-b1/2', 'I ___ my phone at the airport.', 'I ___ my phone at the airport yesterday.'],
   ['vstep-b1/2', 'the Nho Quế River was shining green', 'the Nho Quế River was bright green'],

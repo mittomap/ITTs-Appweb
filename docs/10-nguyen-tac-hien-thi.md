@@ -571,6 +571,10 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Bài giảng dài ở cột trái máy tính: trượt cùng trang tới hết rồi mới đứng yên (`.ls-gi`, `--dinh` trong `cuon.js`), không cuộn lồng, không mờ dần. Bài đọc nhiều đoạn vẫn cuộn riêng vì nút "Đoạn" phải nhảy tới đúng đoạn.
 - Trang chữ là đề bài, thư cần sửa, quiz thì gọi "Đề bài" (`A.qt.tenGiang`), không gọi "Bài giảng". Cột câu sai trong bảng lỗi không in đậm.
 - Hộp "Còn n câu chưa làm": nút chính là Làm nốt, ghi rõ câu số mấy; đóng hộp thì không chấm. Phần chỉ có một hoạt động thì không hiện 1/1 cạnh bài có nhiều câu.
+- **Lời dặn phải làm được ngay trên màn (23/12/2026).** Lời dặn có số phút ("Làm trong 8 phút", "Thời gian gợi ý: 10 phút") thì có nút **Bấm giờ** tại chỗ; đồng hồ chỉ nhắc, hết giờ không khóa bài. Câu hỏi về đoạn vừa nghe mà OLMS tách sang trang sau thì trang đó phải có nút nghe (`NGHE_TIEP` trong `scripts/olms/sua.js`).
+- **Điện thoại: bài giảng dài kèm câu hỏi, dù chỉ một câu, đều chia thẻ** Bài giảng / Câu hỏi, để người lướt biết còn câu phải làm.
+- **Đúng chưa tới nửa thì nút chính là Xem câu sai**, không phải Tiếp tục. Bấm vào tim thì đọc được luật mất tim (số % lấy từ admin).
+- **Lời bé gọi đúng tên phần ghi trên màn.** Phần gộp nhiều kỹ năng thì nói theo dạng bài đang mở.
 
 ## 53. Con số và lời nói phải có căn cứ của chính người đó (vòng chấm 1, 22/12/2026, 10 người bấm thật)
 

@@ -806,7 +806,7 @@
     lsSo: 'Bạn đúng {dung}/{tong} câu', lsSeeWrong: 'Xem câu sai', lsFbQ: 'Đúng {dung}/{tong}', lsFbOk: 'Đúng rồi', lsFbNo: 'Chưa đúng', lsFbDone: 'Đã làm xong', lsFbMore: 'Mở lại nhận xét', lsSc: 'Lời thoại mở khi chấm xong', lsScLock: 'Kiểm tra xong là xem được lời thoại',
     lsTodo: 'Bạn còn {n} hoạt động chưa làm', lsTodoX: 'Bạn làm nốt để biết mình nắm phần này tới đâu nhé.', lsPartDone: 'Bạn đã làm xong phần này', lsSelfDone: 'Phần này bạn tự chấm nên app không tính câu đúng, sai.', lsNeed: '{be} gợi ý làm đúng từ {pct}% rồi hãy sang phần sau. Bạn vẫn có thể học tiếp nếu muốn.',
     lsSesDone: 'Bạn đã hoàn thành Buổi {n}', lsHome: 'Về Trang chủ', lsToCourse: 'Xem các buổi của khóa',
-    lsLeft: 'Còn {n} câu chưa làm', lsSome: 'Bạn đạt mốc rồi. Vẫn còn {n} câu sai, làm lại cho chắc nhé.', audioFail: 'Chưa mở được file nghe. Bạn kiểm tra mạng rồi bấm nghe lại nhé.', lsTheory: 'Bài giảng', lsDe: 'Đề bài', lsRich: 'Bài đọc', lsListen: 'Bài nghe', lsSet: 'Bài tập', lsSetAsk: 'Làm các câu sau.', lsReadAsk: 'Bạn đọc bài rồi trả lời các câu hỏi.', lsRead: 'Đã đọc xong', lsReadDone: 'Đọc xong bài giảng rồi!', lsPart: 'Bạn đạt mốc rồi, xem lại câu sai ở trên nhé.', lsHints: 'Gợi ý triển khai', lsNoSample: 'Bạn nghe lại phần ghi âm rồi so với tiêu chí tự chấm nhé.', lsWritePh: 'Viết bài của bạn ở đây…',
+    lsLeft: 'Còn {n} câu chưa làm', lsSome: 'Bạn đạt mốc rồi. Vẫn còn {n} câu sai, làm lại cho chắc nhé.', audioFail: 'Chưa mở được file nghe. Bạn kiểm tra mạng rồi bấm nghe lại nhé.', lsTheory: 'Bài giảng', lsDe: 'Đề bài', lsClock: 'Bấm giờ {n} phút', lsClockLeft: 'Còn {x}', lsClockEnd: 'Hết giờ', lsClockStop: 'Dừng bấm giờ', lsClockSay: 'Hết giờ rồi. Bạn bấm Kiểm tra để xem mình làm được bao nhiêu nhé.', lsHeartT: 'Bạn còn {x} tim', lsHeart: 'Mỗi lần bấm Kiểm tra mà sai, hoặc đúng dưới {p}% số câu, bạn mất 1 tim. Hết tim thì bấm một nút là hồi lại, không mất bài đã làm. Mini-test không tính tim.', lsRich: 'Bài đọc', lsListen: 'Bài nghe', lsSet: 'Bài tập', lsSetAsk: 'Làm các câu sau.', lsReadAsk: 'Bạn đọc bài rồi trả lời các câu hỏi.', lsRead: 'Đã đọc xong', lsReadDone: 'Đọc xong bài giảng rồi!', lsPart: 'Bạn đạt mốc rồi, xem lại câu sai ở trên nhé.', lsHints: 'Gợi ý triển khai', lsNoSample: 'Bạn nghe lại phần ghi âm rồi so với tiêu chí tự chấm nhé.', lsWritePh: 'Viết bài của bạn ở đây…',
     lsHintLine: 'Gợi ý: {x}', lsMatchBtn: 'Còn {n} cặp chưa nối', lsMatchA: '1. Chọn một câu ở nhóm này', lsMatchB: '2. Chọn câu đi cùng ở nhóm này', lsWriteTag: 'Bài viết', qxWcDu: '{n} từ, dài hơn đề yêu cầu ({a} đến {b})', lsNote: 'Lưu ý', arChecks: 'Tự nghe lại theo từng ý', arGuide: 'Cách đọc',
     lsTrongT: 'Còn {n} câu chưa làm', lsTrongX: 'Bạn chưa làm câu {ds}. Câu để trống tính là sai.', lsTrongOk: 'Chấm luôn', lsTrongNo: 'Làm nốt', lsLamLai: 'Làm lại', lsCanLat: 'Còn {n} thẻ chưa lật', lsCanViet: 'Viết từ {n} từ là nộp được', lsCanNoi: 'Bấm ghi âm và nói để xem bài mẫu', lsCanLam: 'Làm xong rồi bấm nút này', lsSangCau: 'Sang câu hỏi', lsMatchNham: 'nối nhầm lúc đầu', lsAnsAll: 'đáp án từng câu', lsProgAria: 'Hoạt động {i} trên {n}, bấm để chọn hoạt động khác', qxNoGap: 'Chưa đúng',
     /* Soạn bài trước khi nói (src/js/soan-noi.js) */
@@ -967,7 +967,7 @@
      (part:<mã phần>), bé nói 1–2 câu cách làm ngay trên câu đó (thay câu cổ vũ thường lệ). Nút dấu hỏi cạnh nhãn dạng câu mở lại mẹo.
      Dạng hoặc loại phần mới thêm vào app mà chưa có mẹo thì scripts/smoke-test.js báo lỗi. */
   A.HINTS = [
-    { id: 'kind:mc', name: 'Trắc nghiệm', text: 'Chọn một đáp án rồi bấm Kiểm tra. Nếu sai, bạn mất 1 tim và đọc lời giải rồi làm tiếp.', on: true },
+    { id: 'kind:mc', name: 'Trắc nghiệm', text: 'Chọn đáp án cho từng câu rồi bấm Kiểm tra. App giải thích từng câu ngay sau khi chấm.', on: true },
     { id: 'kind:ms', name: 'Chọn nhiều đáp án', text: 'Câu này có từ 2 đáp án đúng. Chọn đủ, không chọn thừa, rồi bấm Kiểm tra.', on: true },
     { id: 'kind:tf', name: 'Đúng / Sai', text: 'Đọc hoặc nghe ngữ cảnh, rồi chọn câu được hỏi là Đúng hay Sai.', on: true },
     { id: 'kind:fill', name: 'Điền vào chỗ trống', text: 'Điền từ còn thiếu vào từng chỗ trống. Nếu có sẵn ô chữ, bạn bấm vào ô để điền.', on: true },
@@ -997,11 +997,11 @@
     { id: 'part:vocab', name: 'Phần Vocabulary', text: 'Học từ mới của buổi: lật thẻ, nghe đọc, rồi làm bài để nhớ từ.', on: true },
     { id: 'part:notice', name: 'Phần Noticing', text: 'Đọc ví dụ và thử tự đoán quy tắc trước. Đoán sai cũng không sao.', on: true },
     { id: 'part:grammar', name: 'Phần Grammar', text: 'Xem bảng ngữ pháp rồi làm bài áp dụng ngay.', on: true },
-    { id: 'part:practice', name: 'Phần Practice', text: 'Luyện tổng hợp từ và ngữ pháp vừa học, có cả nghe, nói, viết.', on: true },
+    { id: 'part:practice', name: 'Phần Practice', text: 'Bạn dùng lại những gì vừa học để làm bài. Quên chỗ nào thì mở Sổ tay xem lại.', on: true },
     { id: 'part:minitest', name: 'Phần Mini-test', text: 'Vài câu ngắn để xem bạn đang nhớ tới đâu. Làm sai cũng không mất tim.', on: true },
     { id: 'part:pron', name: 'Phần Pronunciation', text: 'Nghe mẫu rồi đọc to theo. Chú ý âm cuối và trọng âm.', on: true },
-    { id: 'part:homework', name: 'Phần Bài về nhà', text: 'Đây là bài Đọc, Nghe để bạn tự làm sau buổi học. Bạn có thể làm từng hoạt động, app nhớ chỗ bạn đang dở.', on: true },
-    { id: 'part:exam', name: 'Phần luyện dạng đề', text: 'Câu hỏi theo đúng dạng đề thi thật. Làm như đi thi, rồi đọc kỹ lời giải.', on: true },
+    { id: 'part:homework', name: 'Phần Bài về nhà', text: 'Đây là bài để bạn tự làm sau buổi học. Bạn có thể làm từng hoạt động, app nhớ chỗ bạn đang dở.', on: true },
+    { id: 'part:exam', name: 'Phần luyện dạng đề', text: 'Phần này nói về dạng đề thi thật: cách làm trước, câu luyện sau. Làm xong, bạn đọc kỹ lời giải.', on: true },
     { id: 'part:listening', name: 'Phần Nghe', text: 'Nghe rồi trả lời. Khi luyện, bạn được nghe lại nhiều lần.', on: true },
     { id: 'part:reading', name: 'Phần Đọc', text: 'Đọc câu hỏi trước rồi mới đọc bài, tìm ý sẽ nhanh hơn.', on: true },
     { id: 'part:writing', name: 'Phần Viết', text: 'Viết theo đề. Khi đủ số từ, bạn nộp bài rồi so với bài mẫu và tự chấm theo tiêu chí.', on: true },
