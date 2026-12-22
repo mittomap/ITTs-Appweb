@@ -4138,7 +4138,7 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .gx-lc-s{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--redI)}
 .gx-lc .tag{align-self:flex-start}
 @media (hover:hover){a.gx-lc:hover{background:var(--soft)}a.gx-lc.fit:hover{background:color-mix(in srgb,var(--grnT) 80%,var(--grn))}}
-.gx-tis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gx-tis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
 .gx-ti{display:flex;flex-direction:column;gap:4px;color:var(--ink);text-decoration:none}
 .gx-ti .gx-shot{margin-bottom:8px}.gx-ti b{font-size:16.5px}.gx-ti small{color:var(--mute);font-size:14px}
 .gx-endg{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
