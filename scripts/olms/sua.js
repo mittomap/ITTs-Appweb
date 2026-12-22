@@ -322,6 +322,8 @@ const SUA_DE = [
 /* trang không ghi lời dặn nhưng câu hỏi nằm trong đoạn nghe liền trước: khóa/buổi/phần/trang (đếm từ 0) */
 const NGHE_TIEP = ['vstep-b1/4/practice2/2', 'vstep-b1/5/listening/1', 'vstep-b1/7/listening/1', 'aptis-b1/1/practice7/1', 'aptis-b1/2/practice7/1'];
 const SUA_CHU = [
+  ['vstep-a2/11', 'Câu hỏi cần trợ động từ (QuASI).', 'Câu hỏi cần trợ động từ: từ để hỏi + do / does + chủ ngữ + động từ.'],
+  ['vstep-a2/13', 'Câu hỏi cần did (QuASI).', 'Câu hỏi cần did: từ để hỏi + did + chủ ngữ + động từ nguyên mẫu.'],
   ['vstep-b2/7', 'Đọc đoạn thân bài cho đề ở Phần 8.', 'Đọc đoạn thân bài cho đề ở Phần 8: Working from home will soon replace working in an office completely. To what extent do you agree or disagree?'],
   ['vstep-b1/5', 'Chọn câu đúng với bạn, rồi tính điểm:', 'Đọc quiz và nhẩm câu đúng với bạn. Cách tính điểm:'],
   ['vstep-b1/5', 'Làm bài trắc nghiệm vui trước, cộng điểm, rồi trả lời câu hỏi bên cạnh.', 'Đọc quiz trước cho biết từ, rồi trả lời 5 câu hỏi về bài.'],

@@ -478,7 +478,7 @@
     }
     if (q.kind === 'open') {
       const ok = c && okOpen(q, s);
-      return `<div class="qt-open"><label for="${o.main ? 'ans' : 'qo' + qi}" class="muted" style="font-size:13px">Gõ câu trả lời của bạn</label><input id="${o.main ? 'ans' : 'qo' + qi}" class="inp ${c ? (ok ? 'good' : 'bad') : ''}" data-qin="open" data-qi="${qi}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập câu trả lời…" value="${esc(s.text)}" ${c ? 'disabled' : ''}></div>`;
+      return `<div class="qt-open"><input id="${o.main ? 'ans' : 'qo' + qi}" aria-label="Câu trả lời của bạn" class="inp ${c ? (ok ? 'good' : 'bad') : ''}" data-qin="open" data-qi="${qi}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập câu trả lời…" value="${esc(s.text)}" ${c ? 'disabled' : ''}></div>`;
     }
     if (q.kind === 'hot') {
       const T = tokens(q.s);
@@ -578,7 +578,7 @@
     /* Đề đánh số sẵn "(Câu 9)" thì dùng đúng số đó, không in thêm số thứ tự bên cạnh */
     const LB = (q.qs || []).map((x) => /^\(Câu (\d+)\)\s*/.exec(x.p || '')), so = LB.length && LB.every(Boolean) ? LB.map((m) => +m[1]) : null, noi = (i) => (so ? so[i] : i + 1), cau = (x, i) => (so ? x.p.slice(LB[i][0].length) : x.p || '');
     if (c && o.cur != null) { /* giữ câu đang xem */ }
-    const pre = (q.audio ? `<div class="audio"><button class="play${s.playing ? ' on' : ''}" data-qa="pplay" data-qi="" aria-label="${s.playing ? 'Dừng' : 'Nghe'}">${s.playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}<div class="meta"><b>${esc(q.title && !paras.length && !plain ? q.title : 'Đoạn nghe')}</b>${A.tts.ok ? 'Luyện tập thì nghe lại được. Muốn giống đi thi, bạn nghe một lượt rồi làm.' : 'Trình duyệt này chưa hỗ trợ đọc to, bạn bấm Xem lời thoại nhé.'}</div>${sc ? (khoa ? khoaBtn(A) : `<button class="btn btn-sm b-o" data-qa="pscript" data-qi="">${s.script ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button>`) : ''}${A.tts.seekHTML ? A.tts.seekHTML(q.audio) : ''}</div>${sc && s.script && !khoa ? `<div class="transcript">${c ? A.markIn(sc, rl.marks([sc], Q0, noi, K)) : esc(sc)}</div>` : ''}` : '')
+    const pre = (q.audio ? `<div class="audio"><button class="play${s.playing ? ' on' : ''}" data-qa="pplay" data-qi="" aria-label="${s.playing ? 'Dừng' : 'Nghe'}">${s.playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}<div class="meta"><b>${esc(q.title && !paras.length && !plain ? q.title : 'Đoạn nghe')}</b>${A.tts.ok ? esc((root.App.UI_TEXT || {}).lsNghe || 'Bấm để nghe, nghe lại được nhiều lần.') : 'Trình duyệt này chưa hỗ trợ đọc to, bạn bấm Xem lời thoại nhé.'}</div>${sc ? (khoa ? khoaBtn(A) : `<button class="btn btn-sm b-o" data-qa="pscript" data-qi="">${s.script ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button>`) : ''}${A.tts.seekHTML ? A.tts.seekHTML(q.audio) : ''}</div>${sc && s.script && !khoa ? `<div class="transcript">${c ? A.markIn(sc, rl.marks([sc], Q0, noi, K)) : esc(sc)}</div>` : ''}` : '')
       + (plain && all.length && !doc ? `<div class="theory-box rich">${q.title && !o.noTitle ? `<h4>${esc(q.title)}</h4>` : ''}${A.rich(all)}</div>` : '')
       + (paras.length ? rl.passage({ key: K, title: (o.main || o.noTitle) && doc && norm(tua) === norm(q.title) ? '' : tua, paras, num: paras.length > 1, html: rl.html(rl.asked(paras, (q.qs || []).map((x) => x.p)), c ? rl.marks(paras, Q0, noi, K) : []) }) : '');
     const Q = q.qs || [], dn = Q.filter((x, i) => done(x, s.sub[i])).length;

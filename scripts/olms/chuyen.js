@@ -218,9 +218,13 @@ const VIE = [[/^Nghe và phát âm\s*:\s*/i, 'Listening & Pronunciation'], [/^Ng
   /* tên không có dấu hai chấm: giữ nguyên tên, chỉ gắn nhãn kỹ năng */
   [/^Luyện thi\s*:?\s*/i, 'Exam practice'], [/^(?=Mock \d+ · (?:Nghe|Đọc|Viết|Nói))/i, 'Exam practice'], [/^(?=(?:Nghe|Đọc|Viết|Nói) (?:Phần|Task|bài) \d+(?: \(Questions| ·|: thư|$))/i, 'Exam practice'], [/^Luyện (?:nghe|đọc)\s*:\s*/i, 'Practice'], [/^Chiến lược\s*:?\s*/i, 'Strategy'],
   [/^Từ vựng và phát âm\s*:\s*/i, 'Vocabulary & Pronunciation'], [/^Đọc và từ vựng\s*:\s*/i, 'Reading & Vocabulary'], [/^(?=Trước khi thi)/i, 'Hướng dẫn'], [/^(?=Chấm điểm|Quy đổi điểm|Tự chấm|Chữa )/i, 'Review'], [/^(?=Viết )/i, 'Writing'], [/^(?=Bài nói mẫu|Ôn cấu trúc bài thi Nói)/i, 'Speaking'], [/^Language focus\s*:\s*/i, 'Vocabulary'], [/^Language\s*:\s*/i, 'Grammar']];
+/* APTIS B1 đặt tên bằng tiếng Việt, không có dấu hai chấm ("Từ vựng Đi mua sắm", "Nói Aptis Speaking Part 1 lần 1"): sau tên kỹ năng là chữ hoa thì tách nhãn */
+const TEN = [[/^Kiểm tra đầu vào\s+(?=\p{Lu})/u, 'Mini-test'], [/^(?:Nghe|Đọc|Nói|Viết)\s+(?=Aptis (?:Listening|Reading|Speaking|Writing))/, 'Exam practice'], [/^Đọc và nghe:?\s+/, 'Reading & Listening'], [/^Đọc và Ngữ pháp\s+/, 'Reading & Grammar'], [/^Nói và Viết\s+/, 'Speaking & Writing'], [/^Từ vựng\s+(?=\p{Lu})/u, 'Vocabulary'], [/^Ngữ pháp\s+/, 'Grammar'], [/^Phát âm\s+/, 'Pronunciation'], [/^Đọc\s+(?=\p{Lu})/u, 'Reading'], [/^Nghe\s+(?=\p{Lu})/u, 'Listening'], [/^Nói\s+(?=\p{Lu})/u, 'Speaking'], [/^Nhiệm vụ\s+(?=\p{Lu})/u, 'Task'],
+  [/^Kiểm tra:\s*/, 'Exam practice'], [/^(?=Luyện Nói )/, 'Speaking'], [/^(?=Bài mẫu: bức thư)/, 'Writing'], [/^(?=Đọc và Core |Làm lại |Đề mới |Core test |Aptis Core )/, 'Exam practice'], [/^(?=Tổng quan bài thi)/, 'Exam overview'], [/^(?=Clinic |Đọc kết quả|Sổ lỗi|Phân tích lỗi|Tự xếp lỗi|Kế hoạch ôn|Bản đồ ngữ pháp|Tổng kết giai đoạn|Thang chấm)/, 'Review']];
 function part(d, used, w) {
   let t = T(d.title).replace(/^\d+\.\s*/, ''), name = 'Luyện tập', title = t; const m = t.match(RE), vi = m ? null : VIE.find((x) => x[0].test(t));
   if (m) { name = m[1].replace(/\s+/g, ' '); title = m[2] || t; } else if (vi) { name = vi[1]; title = t.replace(vi[0], '') || t; } else if (/^Lỗi người Việt/.test(t)) { name = 'Lỗi hay mắc'; } else if (/^Hướng dẫn/.test(t)) name = 'Hướng dẫn';
+  else { const x = TEN.find((k) => k[0].test(t)); if (x) { name = x[1]; title = t.replace(x[0], '') || t; } }
   title = title.charAt(0).toUpperCase() + title.slice(1);
   let key = (KEY.find((k) => k[0].test(name)) || [0, name === 'Lỗi hay mắc' ? 'notice' : 'practice'])[1];
   if (used[key]) key += ++used[key]; else used[key] = 1;
