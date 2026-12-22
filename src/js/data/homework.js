@@ -1,0 +1,29 @@
+/* Tài liệu thầy gửi, bài thầy giao cuối mỗi buổi (docs/luong/bai-nop.md): chữ và thang điểm, sửa ở admin › Việc cần xử lý › Bài học viên nộp › Chữ & thang điểm.
+   Tài liệu và bài giao của từng buổi nằm trong dữ liệu buổi: S.docs = [{ id, name, url, note }], S.tasks = [{ id, name, text, url }] (soạn ở trang buổi học).
+   Biến trong chữ: {n}, {t} số đã xong / tổng, {ten} tên bài, {diem} điểm, {max} thang điểm, {ai} người chấm, {luc} thời điểm, {lan} lần nộp. */
+(function (A) {
+  A.HOMEWORK = {
+    on: true,
+    max: 10,
+    text: {
+      title: 'Tài liệu và bài thầy giao',
+      sub: 'Nhận tài liệu, làm bài rồi nộp ngay ở đây. Thầy chấm xong, điểm và nhận xét hiện tại chỗ này.',
+      subDocs: 'Mở tài liệu để xem hoặc tải về máy.',
+      docs: 'Tài liệu thầy gửi', tasks: 'Bài thầy giao',
+      docOpen: 'Mở tài liệu', docGot: 'Đã nhận', docTodo: 'Chưa nhận', docBtn: 'Đánh dấu đã nhận',
+      stTodo: 'Chưa nộp', stSent: 'Đã nộp, chờ chấm', stDone: 'Đã chấm điểm', stAgain: 'Cần nộp lại',
+      fText: 'Bài làm của bạn', fTextPh: 'Viết bài ở đây, hoặc dán link, chọn ảnh chụp bài viết tay bên dưới',
+      fLink: 'Link bài làm (nếu có)', fLinkPh: 'https://docs.google.com/...', fPick: 'Chọn ảnh', fPickNote: 'Tối đa 3 ảnh. Nộp trước khi đóng trang để không phải chọn lại.', imgOld: '{n} ảnh đã nộp',
+      send: 'Nộp bài', resend: 'Nộp lại', edit: 'Sửa bài đã nộp', cancel: 'Thôi', openTask: 'Mở đề bài', seeMine: 'Xem bài bạn đã nộp',
+      privacy: 'Tên và bài làm của bạn được gửi tới giáo viên chấm bài của The Tutors.',
+      sentAt: 'Đã nộp lúc {luc}', gradedBy: '{ai} chấm lúc {luc}', score: '{diem}/{max} điểm', noteOf: 'Nhận xét', oldTry: 'Lần trước: {diem}/{max} điểm',
+      sentOk: 'Đã nộp bài. Thầy chấm xong bạn sẽ thấy điểm ở đây.', gradedNew: 'Bài "{ten}" đã được chấm.', againNew: 'Thầy nhắn bạn nộp lại bài "{ten}".', view: 'Xem',
+      guest: 'Tạo tài khoản để nhận tài liệu và nộp bài.',
+      eEmpty: 'Bài đang trống. Viết bài, dán link hoặc chọn ảnh trước khi nộp.', eSame: 'Bài chưa có gì thay đổi. Sửa bài theo nhận xét rồi nộp lại nhé.', eLost: 'Thầy vừa chấm bài này nên bản sửa dưới đây chưa được gửi. Bạn chép lại nếu cần.', lostOk: 'Đã hiểu',
+      eLong: 'Ảnh quá dài nên chữ sẽ bị mờ. Bạn chụp thành từng phần nhé.', eLink: 'Link cần bắt đầu bằng https://',
+      eNet: 'Chưa nộp được vì mất kết nối. Bài vẫn còn ở đây, bạn thử lại nhé.', eOld: 'Phần nộp bài đang được cập nhật. Bài vẫn còn ở đây, bạn thử lại sau ít phút.',
+      eImg: 'Không đọc được ảnh này, bạn chọn ảnh khác nhé.', eDoc: 'Chưa lưu được, bạn thử lại nhé.',
+      nav: 'Bài thầy giao: {n}/{t} đã nộp', navDone: 'Bài thầy giao: đã chấm điểm', navAgain: 'Có bài cần nộp lại', navDocs: 'Tài liệu: {n}/{t} đã nhận'
+    }
+  };
+})(window.App = window.App || {});

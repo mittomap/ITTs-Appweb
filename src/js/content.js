@@ -6,7 +6,7 @@
   const KEYS = ['COURSES', 'COURSE_INFO', 'SYLLABUS', 'VSTEP_SESSIONS', 'COURSE_SESSIONS', 'EXAMS', 'PATHS', 'COURSE_MAP', 'VSTEP_FORMAT', 'VSTEP_LEVELS', 'LEVEL_COLORS',
     'PRACTICE', 'MOCKS', 'QTYPES', 'VTOPICS', 'VOCAB_TOPICS', 'WORD_PIC', 'TOPIC_ART', 'POS',
     'MODULES', 'PIC_SETS', 'SHADOW', 'PHRASES', 'COPY_EXTRA',
-    'APP_PLANS', 'PROMOS', 'UPSELL', 'EARLY', 'AFI', 'CONSULT', 'MENTOR_ROOM', 'MENTOR', 'MENTOR_MONTHLY', 'MENTOR_PRICE', 'MODULE_PRICE', 'MODULE_OFF', 'MODULE_ALL', 'MAIN_COURSE',
+    'APP_PLANS', 'PROMOS', 'UPSELL', 'EARLY', 'AFI', 'HOMEWORK', 'CONSULT', 'MENTOR_ROOM', 'MENTOR', 'MENTOR_MONTHLY', 'MENTOR_PRICE', 'MODULE_PRICE', 'MODULE_OFF', 'MODULE_ALL', 'MAIN_COURSE',
     'BUDDIES', 'BUBBLES', 'EXAM_CENTERS', 'EXAM_SESSIONS',
     'APTIS_FORMAT', 'TOEIC_FORMAT', 'RULES', 'DISPLAY', 'PAYMENT', 'LESSON_RANKS', 'COURSE_TITLES', 'UI_TEXT', 'UI_EDITS', 'TOUR', 'ADMIN_TOUR', 'MENTOR_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'HINTS', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES', 'CONTACT', 'GOAL'];
   const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -40,7 +40,7 @@
      để bản đã lưu không làm mất mục mới, và trang quản trị vẫn hiện mục đó để sửa */
   const FILLP = { COURSES: clone(A.COURSES || []), COURSE_INFO: clone(A.COURSE_INFO || {}), SYLLABUS: clone(A.SYLLABUS || {}), EXAMS: clone(A.EXAMS || {}), PATHS: clone(A.PATHS || {}), LEVEL_COLORS: clone(A.LEVEL_COLORS || {}) };
   const MIX0 = (A.PRACTICE || []).filter((t) => t && t.skill === 'mixed').map(clone);
-  const FILL0 = { COURSE_MAP: clone(A.COURSE_MAP || {}), BUDDIES: clone(A.BUDDIES || {}), RULES: clone(A.RULES || {}), DISPLAY: clone(A.DISPLAY || {}), UPSELL: clone(A.UPSELL || {}), EARLY: clone(A.EARLY || {}), AFI: clone(A.AFI || {}), CONSULT: clone(A.CONSULT || {}), GOAL: clone(A.GOAL || {}), MENTOR_ROOM: clone(A.MENTOR_ROOM || {}), TOUR: clone(A.TOUR || []), ADMIN_TOUR: clone(A.ADMIN_TOUR || []), APP_PLANS: clone(A.APP_PLANS || []), CONTACT: clone(A.CONTACT || {}), UI_TEXT: clone(A.UI_TEXT || {}) };
+  const FILL0 = { COURSE_MAP: clone(A.COURSE_MAP || {}), BUDDIES: clone(A.BUDDIES || {}), RULES: clone(A.RULES || {}), DISPLAY: clone(A.DISPLAY || {}), UPSELL: clone(A.UPSELL || {}), EARLY: clone(A.EARLY || {}), AFI: clone(A.AFI || {}), HOMEWORK: clone(A.HOMEWORK || {}), CONSULT: clone(A.CONSULT || {}), GOAL: clone(A.GOAL || {}), MENTOR_ROOM: clone(A.MENTOR_ROOM || {}), TOUR: clone(A.TOUR || []), ADMIN_TOUR: clone(A.ADMIN_TOUR || []), APP_PLANS: clone(A.APP_PLANS || []), CONTACT: clone(A.CONTACT || {}), UI_TEXT: clone(A.UI_TEXT || {}) };
   /* Cách bán mới (15/12/2026): bản nháp / bản xuất bản cũ còn Combo Toàn diện, ưu đãi giảm % khóa thêm, chữ Early bird "Gói App Tự học" thì đổi sang bảng mới, giữ giá Khóa lẻ đã sửa */
   const OLD_TEXT = /\{pct\}|Gói App Tự học \{gia\} cho mọi khóa|^Mua app \{gia\}/;
   A.contentFill = (k, v, def) => {
@@ -94,14 +94,24 @@
     if (k === 'MENTOR_ROOM') { delete v.mentors; if (isA(v.rooms)) { v.rooms.forEach((r) => { if (isO(r)) { delete r.mentor; delete r.live; } }); v.rooms = v.rooms.filter((r) => !(r && ((r.id === 'p3' && r.name === 'Phòng đặc biệt') || (r.id === 'p4' && r.name === 'Phòng ngoài giờ')))); /* chỉ còn Phòng 1, Phòng 2: phòng mở khi có Mentor trực */ } }
     /* 16/12/2026: lời chào ghi cứng 45 phút, nay theo số phút của khóa đang học ({phut}) */
     if (k === 'UI_TEXT' && isO(v) && (v.heroNote === 'Mỗi buổi chừng 45 phút, từng phần ngắn đi lần lượt.' || v.heroNote === 'Mỗi buổi chừng {phut} phút, từng phần ngắn đi lần lượt.')) { v = clone(v); v.heroNote = 'Mỗi buổi {thoiluong}, từng phần ngắn đi lần lượt.'; }
-    if (k === 'UPSELL' || k === 'EARLY' || k === 'AFI' || k === 'CONSULT' || k === 'GOAL' || k === 'MENTOR_ROOM' || k === 'DISPLAY' || k === 'UI_TEXT' || k === 'COURSE_MAP') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
-    if (k === 'AFI' && isO(def.text)) { if (!isO(v.text)) v.text = {}; Object.keys(def.text).forEach((r) => { if (v.text[r] == null) v.text[r] = def.text[r]; }); }
+    if (k === 'UPSELL' || k === 'EARLY' || k === 'AFI' || k === 'HOMEWORK' || k === 'CONSULT' || k === 'GOAL' || k === 'MENTOR_ROOM' || k === 'DISPLAY' || k === 'UI_TEXT' || k === 'COURSE_MAP') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
+    if ((k === 'AFI' || k === 'HOMEWORK') && isO(def.text)) { if (!isO(v.text)) v.text = {}; Object.keys(def.text).forEach((r) => { if (v.text[r] == null) v.text[r] = def.text[r]; }); }
     /* Trang chọn lộ trình: điền cả ô thiếu trong các nhóm con (câu hỏi, chữ, khả năng đạt, bài kiểm tra) khi nháp cũ thiếu ô mới */
     /* Câu giờ học đổi chữ 22/12/2026 (anh): nháp còn chữ cũ thì lấy chữ mới */
     if (k === 'GOAL' && isO(v)) { if (isO(v.text)) Object.keys(v.text).forEach((x) => { if (typeof v.text[x] === 'string') v.text[x] = v.text[x].replace(/\{(can|co)\} giờ/g, '{$1}'); }); /* 22/12/2026: {can} {co} đã gồm đơn vị (2 giờ 15 phút) */
       if (isO(v.q) && v.q.hpd === 'Mỗi ngày bạn có tối đa bao lâu?') v.q.hpd = def.q.hpd;
       if (isO(v.hint) && /^Chọn khoảng thì/.test(v.hint.when || '')) v.hint.when = def.hint.when; if (isO(v.hint) && /^Thời gian tối đa bạn dành được/.test(v.hint.hpd || '')) v.hint.hpd = def.hint.hpd;
       if (isA(v.hpdOptions) && v.hpdOptions.join() === '0.5,1,1.5,2,3') v.hpdOptions = clone(def.hpdOptions); delete v.whenOptions; delete v.on; } /* thanh trượt thay nút chọn */
+    /* 22/12/2026 (anh: tên tùy ngữ cảnh, "Tư vấn đạt mục tiêu"): chữ mặc định cũ trong nháp đổi sang tên mới; chữ đã tự sửa thì giữ */
+    { const REN = { 'Theo mục tiêu': 'Tư vấn đạt mục tiêu', 'Chọn lộ trình theo mục tiêu': 'Tư vấn đạt mục tiêu', 'Chọn theo mục tiêu': 'Tư vấn đạt mục tiêu', 'Chưa chắc khóa này hợp? Chọn theo mục tiêu, app gợi ý khóa và gói cho bạn': 'Chưa chắc khóa này hợp? Tư vấn đạt mục tiêu: app gợi ý lộ trình và gói cho bạn', 'Mục tiêu của tôi là lộ trình bạn đang học. Theo mục tiêu giúp bạn chọn đầu ra, số tháng học từ ngày thi và thời gian bạn có.': 'Mục tiêu của tôi là lộ trình bạn đang học. Tư vấn đạt mục tiêu giúp bạn chọn đầu ra, số tháng học từ ngày thi và thời gian bạn có.' };
+      const ren = (o, ks) => ks.forEach((x) => { if (o && typeof o[x] === 'string' && REN[o[x]]) o[x] = x === 'shopGoalLink' ? 'Tư vấn đạt mục tiêu mới' : x === 'gMoBtn' ? 'Tư vấn lộ trình cho bạn' : REN[o[x]]; });
+      if (k === 'GOAL' && isO(v)) ren(v, ['tabName', 'title']);
+      if (k === 'GOAL' && isO(v) && isO(v.ladders)) Object.values(v.ladders).forEach((L) => isA(L) && L.forEach((l) => { if (isA(l) && l[1] === 'Mất gốc, A1') l[1] = 'Mới bắt đầu (A1)'; })); /* tránh từ "mất gốc" với khách (chuyên gia tuyển sinh 22/12/2026) */
+      if (k === 'UI_TEXT' && isO(v)) ren(v, ['gMoBtn', 'shopGoalLink', 'cdGoal']);
+      if (k === 'TOUR' && isA(v)) v.forEach((st) => ren(st, ['title', 'text'])); }
+    /* 22/12/2026: bài kiểm tra từ một bộ câu (test.questions) thành nhiều đề (test.sets). Nháp còn bộ câu mẫu cũ thì nhận các đề mới; bộ câu đã sửa thì giữ thành một đề dùng cho mọi kỳ thi */
+    if (k === 'GOAL' && isO(v) && isO(v.test) && !isA(v.test.sets) && isA(v.test.questions)) { const Q = v.test.questions, mau = Q.length === 12 && /^She ___ a nurse/.test((Q[0] || {}).q || '') && /put off/.test(JSON.stringify(Q[11] || {})); /* bộ 12 câu mẫu cũ */ if (!mau) v.test.sets = [{ id: 'mau', exam: '', name: 'Đề mẫu', questions: v.test.questions }]; delete v.test.questions; }
+    if (k === 'GOAL' && isO(v) && isO(v.test) && typeof v.test.intro === 'string') v.test.intro = v.test.intro.replace('Xong bài, app xếp trình độ và mang kết quả về trang chọn lộ trình.', 'Xong bài, app xếp trình độ và gợi ý lộ trình ngay.');
     if (k === 'GOAL' && isO(v) && isO(def)) ['q', 'hint', 'odds', 'text', 'auto', 'order', 'test', 'ladders', 'goals'].forEach((r) => { if (isO(v[r]) && isO(def[r])) Object.keys(def[r]).forEach((x) => { if (v[r][x] == null) v[r][x] = clone(def[r][x]); }); });
     /* Chữ trên trang Hỏi Mentor: bản đã lưu thiếu dòng mới thì lấy chữ mặc định */
     if (k === 'MENTOR_ROOM' && !String(v.api || '').trim() && def.api) v.api = def.api;

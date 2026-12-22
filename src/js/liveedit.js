@@ -19,7 +19,7 @@
     PRACTICE: '#/luyen-tap', MOCKS: '#/thi-thu', QTYPES: '#/luyen-tap', HINTS: '#/luyen-tap', DIFFS: '#/luyen-tap',
     VTOPICS: '#/module/tu-vung', VOCAB_TOPICS: '#/module/tu-vung/so-tay', WORD_PIC: '#/module/tu-vung', TOPIC_ART: '#/module/tu-vung', POS: '#/module/tu-vung/so-tay',
     MODULES: '#/module', PIC_SETS: '#/module/nhin-tranh', SHADOW: '#/module/shadowing', PHRASES: '#/module/cau-mau', COPY_EXTRA: '#/module/luyen-go',
-    APP_PLANS: '#/gio-hang', PROMOS: '#/thanh-toan', UPSELL: '#/khoa-hoc', EARLY: '#/', CONSULT: '#/khoa-hoc', MENTOR_ROOM: '#/hoi-mentor', MENTOR: '#/hoi-mentor', MENTOR_MONTHLY: '#/hoi-mentor', MENTOR_PRICE: '#/hoi-mentor',
+    APP_PLANS: '#/gio-hang', PROMOS: '#/thanh-toan', UPSELL: '#/khoa-hoc', EARLY: '#/', HOMEWORK: '#/khoa-hoc/toeic-450/buoi-1/tu-danh-gia', CONSULT: '#/khoa-hoc', MENTOR_ROOM: '#/hoi-mentor', MENTOR: '#/hoi-mentor', MENTOR_MONTHLY: '#/hoi-mentor', MENTOR_PRICE: '#/hoi-mentor',
     MODULE_PRICE: '#/module', MODULE_OFF: '#/module', MODULE_ALL: '#/module', MAIN_COURSE: '#/', BUDDIES: '#/ho-so/ban-dong-hanh', BUBBLES: '#/',
     EXAM_CENTERS: '#/dang-ky-thi', EXAM_SESSIONS: '#/dang-ky-thi/moi', REG_PURPOSES: '#/dang-ky-thi/moi', RULES: '#/tien-do', DISPLAY: '#/ho-so', PAYMENT: '#/thanh-toan',
     LESSON_RANKS: '#/khoa-hoc/' + 'vstep-b1', COURSE_TITLES: '#/ho-so/danh-hieu', UI_TEXT: '#/', TOUR: '#/', GUIDEBOOK: '#/so-tay', GUIDEBOOK_BOOKS: '#/so-tay', REPORT_REASONS: '#/luyen-tap', CONTACT: '#/ho-so',
@@ -30,7 +30,7 @@
   A.KEY_LABEL = { GOAL: 'Trang chọn lộ trình', COURSES: 'Khóa học', COURSE_INFO: 'Giới thiệu khóa', SYLLABUS: 'Lộ trình buổi', VSTEP_SESSIONS: 'Nội dung buổi học', COURSE_SESSIONS: 'Nội dung buổi học', EXAMS: 'Kỳ thi', PATHS: 'Lộ trình theo kỳ thi',
     VSTEP_FORMAT: 'Cấu trúc đề VSTEP', APTIS_FORMAT: 'Cấu trúc đề APTIS', TOEIC_FORMAT: 'Cấu trúc đề TOEIC', VSTEP_LEVELS: 'Quy đổi điểm VSTEP', PRACTICE: 'Đề luyện tập', MOCKS: 'Đề thi thử', QTYPES: 'Dạng câu hỏi', VTOPICS: 'Bộ sưu tập từ vựng', VOCAB_TOPICS: 'Từ theo chủ đề',
     MODULES: 'Thông tin & giá module', PIC_SETS: 'Nhìn tranh gõ từ', SHADOW: 'Shadowing', PHRASES: 'Câu mẫu Writing', COPY_EXTRA: 'Bài chép mẫu', APP_PLANS: 'Bảng giá: gói khóa học', PROMOS: 'Mã giới thiệu', UPSELL: 'Gợi ý & nâng lên Trọn bộ',
-    EARLY: 'Early bird', AFI: 'Tài trợ thành viên: đường dẫn & chữ', CONSULT: 'Được tư vấn trước', MENTOR_ROOM: 'Khung giờ & phòng Mentor', MENTOR: 'Mentor theo buổi', MENTOR_MONTHLY: 'Mentor theo tháng', BUDDIES: 'Bạn đồng hành', BUBBLES: 'Lời nhắn theo ngữ cảnh',
+    EARLY: 'Early bird', AFI: 'Tài trợ thành viên: đường dẫn & chữ', HOMEWORK: 'Bài học viên nộp: chữ & thang điểm', CONSULT: 'Được tư vấn trước', MENTOR_ROOM: 'Khung giờ & phòng Mentor', MENTOR: 'Mentor theo buổi', MENTOR_MONTHLY: 'Mentor theo tháng', BUDDIES: 'Bạn đồng hành', BUBBLES: 'Lời nhắn theo ngữ cảnh',
     EXAM_CENTERS: 'Đơn vị tổ chức thi', EXAM_SESSIONS: 'Lịch thi', RULES: 'Quy tắc học', DISPLAY: 'Cỡ hiển thị', PAYMENT: 'Thanh toán', LESSON_RANKS: 'Danh hiệu cuối phần', COURSE_TITLES: 'Danh hiệu sưu tầm', UI_TEXT: 'Trang chủ',
     TOUR: 'Tour học viên', HINTS: 'Mẹo lần đầu', GUIDEBOOK: 'Sổ tay bằng ảnh', GUIDEBOOK_BOOKS: 'Sổ tay bằng ảnh', DIFFS: 'Nhãn độ khó', REPORT_REASONS: 'Lý do phản ánh', REG_PURPOSES: 'Mục đích thi', CONTACT: 'Thông tin trung tâm', UI_EDITS: 'Chữ & ảnh sửa trên app' };
 

@@ -1,0 +1,35 @@
+# Luồng tài liệu thầy gửi, bài thầy giao (cuối mỗi buổi)
+
+> Đọc file này khi việc nói tới tài liệu, bài về nhà, nộp bài, chấm điểm cuối buổi. Dùng cho MỌI khóa (VSTEP, APTIS, TOEIC). Khác với Writing trong buổi (dạng `write`) và Hỏi Mentor.
+
+Anh giao 22/12/2026: "sau mỗi bài đều sẽ có: tài liệu thầy gửi, bài thầy giao, phải có phương thức đã nhận, đã nộp, đã chấm điểm".
+
+## File
+
+| Phần | File |
+|---|---|
+| Thẻ của học viên ở trang cuối buổi, nháp, nén ảnh, báo khi được chấm | `src/js/homework.js` (`A.hw`), gọi từ `selfPage()` và mục lục buổi của `views/lesson.js` |
+| Chữ, thang điểm, bật tắt | `src/js/data/homework.js` (`A.HOMEWORK`); admin › Bài học viên nộp › Chữ & thang điểm |
+| Trang chấm bài (admin và Cổng Mentor), hai thẻ soạn ở trang buổi học | `src/admin/homework.js` (`A.hwAdmin`) |
+| Máy chủ | `scripts/apps-script/bai.gs`; `mentor.gs` chỉ có hai đoạn rẽ `mentor_bai_`; `sync.js` đưa lên |
+| CSS | cuối `src/css/app.css` (`.hw*`, `.hwa*`), `.st-hw` trong `studio.css` |
+
+## Dữ liệu
+
+- Trong buổi: `S.docs = [{ id, name, url, note }]`, `S.tasks = [{ id, name, text, url }]`. `id` tự sinh, đừng đổi: bài đã nộp gắn với id. Mục chưa có tên thì học viên không thấy.
+- Máy chủ (Google Sheet của Hỏi Mentor): tab `Bai nop` (mỗi người mỗi bài một dòng), `Bai nop anh` (ảnh cắt khúc 45.000 ký tự).
+- Máy học viên: `store.hw` (bản ghi lấy từ máy chủ), `store.hwD` (chữ đang viết dở).
+
+## Luật
+
+- Chỉ hiện Đã nhận, Đã nộp khi **máy chủ đã trả lời**. Mất mạng thì bài còn trong ô.
+- Học viên sửa được tới khi có điểm. Có điểm thì khóa, trừ khi người chấm bật nộp lại. Nộp lại được điền sẵn bài cũ, chưa sửa gì thì không cho nộp.
+- Máy chủ từ chối: chấm bản cũ khi học viên vừa nộp bản mới (`new`), hai người chấm đè nhau (`graded`), nộp vào bài đã chấm (`done`; app giữ lại bản sửa cho học viên chép).
+- Người xem được bài: người nộp (theo mã máy của tài khoản), quản trị (mật khẩu Mentor), Mentor có token riêng. **Token dùng thử công khai của Cổng Mentor không xem được.**
+- Danh sách chấm luôn đủ bài chờ chấm; bài đã chấm lấy 1.500 bài mới nhất, lượt nhận tài liệu 1.000.
+- Khách thấy bài nhưng phải tạo tài khoản mới nhận, nộp được. Tài khoản mẫu nộp được, trang chấm ghi nhãn Tài khoản mẫu.
+- Đổi máy: bài gắn với mã máy nên tài khoản trên máy khác chưa thấy bài cũ (giới hạn chung của app khi chưa có đăng nhập thật).
+
+## Kiểm
+
+`node scripts/homework-test.js` (~1 phút, máy chủ giả): luật máy chủ và luồng học viên, quản trị, Cổng Mentor.
