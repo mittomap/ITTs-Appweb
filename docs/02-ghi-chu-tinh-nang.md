@@ -1220,6 +1220,7 @@ Anh: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá
 - Bỏ câu `gxMoWhy`, `gxMoShort` của khách (câu `moFit` thay); trang Tư vấn bỏ câu `GOAL.mHave` vừa thêm sáng nay (gộp vào `moFitOkHave`). "App khuyến nghị" ở trang Tư vấn đổi thành "App gợi ý".
 - **Câu kịp / vừa kịp ở kết quả khách** (guest.js, `tag`): so số tuần đang hiện (`RW`) với ngày thi, chừa tuần ôn `GOAL.bufferWeeks`; không so với hạn gói gợi ý (goal-calc đặt `WS` = hạn gói khi bán theo tháng, mà gói gợi ý vừa khít lộ trình nên trước đây lúc nào cũng báo "vừa kịp"). `so-thang-test.js` kiểm câu này ở mọi tổ hợp có ngày thi.
 - **Popup Mua thêm giờ Early bird** (account.js `moPick`): giá trên thanh trượt lấy từ `A.orderCalc` như nút thanh toán (trước đây thanh 805.000đ, nút 725.000đ). Smoke kiểm hai số bằng nhau.
+- **Giờ học mỗi ngày không vượt trần tính toán** (goal.js thanh giờ học, guest.js `HPD`, goal-calc `maxD`): bỏ mốc trên `GOAL.mHpdCap` (trước đây chọn 4 giờ mà số tuần, số tháng tính theo 3 giờ). Câu "Bạn cần học X mỗi ngày để kịp thi" (trang Tư vấn) lấy mốc nhỏ nhất trên thanh mà lộ trình xong trước ngày thi; không mốc nào kịp thì hiện câu "Chưa đủ thời gian cho đợt thi này" (trước đây lấy `R.recD`, có cộng tuần ôn, có khi ra 3 giờ 45 phút). `so-thang-test.js` kiểm cả hai.
 
 
 ## Trợ lý bé (22/12/2026)

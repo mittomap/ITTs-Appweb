@@ -12,6 +12,15 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
   const check = (c, msg) => { n++; if (!c) { fail++; if (fail <= 25) console.log('FAIL ' + msg); } };
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } }); p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(BASE + '#/'); await p.waitForTimeout(1500);
+  /* Trang Tư vấn (đã đăng nhập): thanh giờ học không có mốc vượt trần mHpdCap; "cần học X mỗi ngày" là mốc trên thanh mà lộ trình xong trước ngày thi, không vượt mốc cao nhất */
+  for (const [now, when, hpd] of [['A2', 13, 1], ['A2', 13, 0.5], ['A1', 8, 1], ['A2', 8, 1]]) {
+    await p.evaluate(([now, when, hpd]) => { localStorage.setItem('itts-goal', JSON.stringify({ exam: 'VSTEP', goal: 'B2', nowMode: 'self', now, whenMode: 'range', when, hpd, pace: 'mid', focus: 'app', tk: { goal: 1 } })); location.hash = '#/hoc-thu'; }, [now, when, hpd]);
+    await p.waitForTimeout(150); await p.evaluate(() => { location.hash = '#/chon-lo-trinh/vstep'; }); await p.waitForTimeout(900);
+    const r = await p.evaluate(() => { const v = (document.querySelector('.gl-verdict') || {}).innerText || '', sl = document.querySelector('[data-gr="hpd"]'), G = App.GOAL || {}, cap = +G.mHpdCap > 0 ? +G.mHpdCap : 3;
+      const stops = sl ? sl.dataset.stops.split(',').map(Number) : [], m = v.match(/cần học (\d+) giờ(?: (\d+) phút)?|cần học (\d+) phút/), can = m ? (m[3] ? +m[3] / 60 : +m[1] + (+m[2] || 0) / 60) : 0;
+      const S = JSON.parse(localStorage.getItem('itts-goal')), ok = can ? App.goalState.run(Object.assign({}, S, { hpd: can })) : null, W = App.goalState.run(S).W;
+      return { v: v.replace(/\s+/g, ' ').slice(0, 120), over: stops.filter((x) => x > cap), can, inStops: !can || stops.includes(can), fits: !ok || (ok.ownW || ok.weeks) <= W }; });
+    check(!r.over.length && r.inStops && r.fits, `Tư vấn ${now}→B2 thi sau ${when} tuần, ${hpd} giờ: "${r.v}" mốc vượt trần ${r.over}, cần ${r.can} giờ có trên thanh ${r.inStops}, đủ kịp ${r.fits}`); }
   await p.evaluate(() => { if (App.auth && App.auth.logout) App.auth.logout(); }); await p.waitForTimeout(400);
   const combos = await p.evaluate(() => { const GS = App.goalState, out = [], HP = [1, 1.5, 2, 3];
     (App.examList ? App.examList() : ['VSTEP', 'APTIS', 'TOEIC']).forEach((ex) => { const G = GS.goals(ex).map((g) => g[0]), L = GS.ladder(ex).map((l) => l[0]);
