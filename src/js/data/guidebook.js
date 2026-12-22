@@ -106,7 +106,7 @@
         'Buổi học VSTEP, APTIS được chia thành nhiều phần ngắn như ôn buổi trước, từ vựng, ngữ pháp, 4 kỹ năng, luyện dạng đề và bài về nhà. Buổi TOEIC gồm video tương tác và bài luyện. Mỗi trang có một hoạt động, làm xong bạn bấm Tiếp tục.', [
           I('Danh sách buổi và phần', 'Đây là các buổi và phần của khóa. Chấm màu cho biết phần nào đang làm, đúng, đúng một phần, sai hay chưa làm.', 'lesson-nav'),
           I('Tiến trình phần', 'Mỗi ô là một hoạt động. Màu xanh là đúng, vàng là đúng một phần, hồng là sai. Với phần dài, bạn bấm … để xem các số khác.', 'lesson-prog'),
-          I('Tim và combo', 'Mỗi phần có 5 tim, mỗi lần sai mất một tim. Câu có nhiều ý mà đúng phần lớn thì vẫn giữ tim và được điểm từng ý. Đúng liền 3 câu, bạn được combo và cộng thêm XP.', 'css:.qtop'),
+          I('Tim và combo', 'Mỗi phần có 5 tim, mỗi lần sai mất một tim. Câu có nhiều ý mà đúng phần lớn thì vẫn giữ tim và được điểm từng ý. Đúng liền 3 câu, bạn được combo và cộng thêm XP. Mini-test và bài kiểm tra không trừ tim.', 'css:.qtop'),
           I('Hỏi Mentor câu này, Phản ánh', 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor. App gửi kèm câu đang làm và đáp án bạn chọn. Nếu thấy đề hoặc đáp án bị sai, bạn bấm Phản ánh.', 'ask-mentor'),
           I('Sổ tay, Câu sai', 'Từ mới, ngữ pháp và câu sai của buổi nằm ở đây để bạn ôn lại.', 'lesson-notes'),
           I('Tiến độ buổi', 'Số hoạt động đã làm trên tổng số của buổi.', 'text:hoạt động đã làm')
@@ -128,10 +128,10 @@
         ], 'Khi thầy chấm xong, app sẽ báo lúc bạn mở lại. Điểm và nhận xét nằm ngay ở bài đó.', '#/khoa-hoc/toeic-450/buoi-1/tu-danh-gia'),
       P(H, 'Khóa học và buổi học', 'het-phan', 'Hết một phần: kết quả và mở phần sau',
         'Khi bạn làm hết một phần, app cho biết bạn đúng bao nhiêu, nhận được bao nhiêu XP và nên làm lại hay đi tiếp.', [
-          I('Danh hiệu cuối phần', 'Lời nhận xét theo tỷ lệ đúng của phần vừa làm.', 'css:h3'),
-          I('XP và combo', 'XP cộng thêm của phần và combo dài nhất bạn đạt.', 'text:Combo cao nhất'),
-          I('Số hoạt động đúng', 'Thanh xanh là tỷ lệ đúng. Khi đạt {pct}%, phần sau tự mở.', 'text:Bạn làm đúng'),
-          I('Làm lại câu sai', 'Chỉ làm lại những trang chưa đúng, nhanh hơn làm cả phần.', 'css:.done-acts [data-act=redo]'),
+          I('Danh hiệu cuối phần', 'Chỉ hiện khi bạn đạt mốc và nhận được danh hiệu này lần đầu.', 'css:.end-rank'),
+          I('XP', 'XP cộng thêm của phần và số lần bạn làm đúng liền nhau.', 'css:.end .chips'),
+          I('Số câu đúng', 'Bài nói, bài viết bạn tự chấm nên không tính vào đây. Khi đạt {pct}%, phần sau tự mở.', 'css:.end h3'),
+          I('Làm lại câu sai', 'Chỉ làm lại đúng những câu còn sai. Câu đã đúng được giữ nguyên.', 'css:.done-acts [data-act=redo]'),
           I('Làm lại cả phần', 'Bạn làm lại từ hoạt động 1. Kết quả cũ vẫn được giữ trong lúc làm lại. Làm xong, bạn xem điểm của hai lần rồi chọn dùng kết quả nào. Nếu muốn dừng giữa chừng, bạn chọn Bỏ lượt làm lại. Sổ câu sai và XP đã nhận vẫn được giữ.', 'text:Làm lại cả phần'),
           I('Mở phần tiếp', 'Nếu chưa đủ mốc, bạn vẫn đi tiếp được sau khi bé hỏi lại một lần.', 'text:Mở phần tiếp'),
           I('Lời gợi ý của bé', 'Bé cho biết phần này cần đúng bao nhiêu và bạn nên làm gì tiếp.', 'css:.hint-tip, .res-note, [class*=note]')

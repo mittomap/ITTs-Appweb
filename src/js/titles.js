@@ -30,9 +30,9 @@
   /* Số liệu một khóa: tổng buổi (đã mở trên app + sắp mở), số buổi xong, trung bình % đúng của các buổi đã xong */
   const cStat = (c) => {
     const S = A.sessionsOf(c.id) || [], tot = S.length + ((A.upcomingOf && A.upcomingOf(c.id)) || []).length;
-    let done = 0, sum = 0;
-    S.forEach((s) => { const x = A.sessionStats(s); if (x.done) { done++; sum += x.pct; } });
-    return { c, tot, done, left: Math.max(0, tot - done), full: tot > 0 && done >= tot, avg: done ? Math.round(sum / done * 100) : 0 };
+    let done = 0, sum = 0, k = 0;
+    S.forEach((s) => { const x = A.sessionStats(s); if (x.done) { done++; if (x.acc != null) { k++; sum += x.acc; } } }); /* câu nói, viết tự chấm không tính vào % đúng */
+    return { c, tot, done, left: Math.max(0, tot - done), full: tot > 0 && done >= tot, avg: k ? Math.round(sum / k) : 0 };
   };
   const pool = (t) => (A.shownCourses ? A.shownCourses() : A.COURSES || []).filter((c) => A.courseHasLessons(c) && (!t.course || c.id === t.course) && (!t.exam || c.exam === t.exam)).map(cStat);
   const scope = (t) => { const c = t.course && A.findCourse(t.course); return c ? A.courseName(c) : t.exam ? 'một chặng ' + t.exam : 'một chặng bất kỳ'; };

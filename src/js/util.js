@@ -77,6 +77,24 @@ window.App = window.App || {};
   A.ptSum = (res, pt) => Object.keys(res || {}).reduce((t, k) => t + A.ptOf(res[k], (pt || {})[k]), 0);
   A.resPts = (ps) => A.ptSum(A.bestRes(ps), A.bestPt(ps));
   A.ptTxt = (x) => String(Math.floor(x * 10 + 1e-6) / 10).replace('.', ',');
+  /* Câu tự chấm (thẻ từ, nói, viết, bài giảng không câu hỏi): làm xong là qua, nhưng không tính vào số câu đúng, % đúng, danh hiệu */
+  A.selfMark = (q) => !!q && (['cards', 'speak', 'write', 'mw', 'pic', 'rd'].includes(q.kind) || (q.kind === 'passage' && !A.qCount(q)));
+  /* Số câu trong một hoạt động; nq: nội dung chưa tải về (scripts/chia-goi.js) */
+  A.qCount = (q) => (q.kind !== 'passage' ? 1 : q.qs ? q.qs.length : q.nq || 0);
+  /* Kết quả một phần đếm theo CÂU, một cách tính cho mọi màn: { ok, n: câu đúng / câu có chấm đã làm, pt: điểm lẻ của câu đúng một phần, some: số câu đúng một phần, todo: hoạt động chưa làm, done, total: hoạt động }.
+     ps.qn[gi] = [câu đúng, tổng câu] ghi lúc kiểm tra (lesson.js); bài làm trước 22/12/2026 không có thì suy từ ps.res, ps.pt. now: tính lượt đang làm thay cho kết quả đang ghi nhận */
+  A.partTally = (p, ps, now) => {
+    const top = ps && !now && ps.top, res = !ps ? {} : now ? ps.res || {} : A.bestRes(ps), pt = !ps ? {} : now ? ps.pt || {} : A.bestPt(ps), qn = (ps && (top ? ps.topQn : ps.qn)) || {}, sf = (ps && (top ? ps.topSf : ps.sf)) || {};
+    const t = { ok: 0, n: 0, pt: 0, some: 0, todo: 0, done: 0, total: p.pages.length };
+    p.pages.forEach((q, gi) => {
+      const r = res[gi]; if (r == null) { t.todo++; return; } t.done++; if (A.selfMark(q) || sf[gi]) return;
+      const z = qn[gi], n = z ? z[1] : A.qCount(q), f = A.ptOf(r, pt[gi]), ok = z ? z[0] : r === true ? n : n > 1 ? Math.floor(f * n + 1e-6) : 0;
+      t.n += n; t.ok += ok; if (n === 1 && !ok && f > 0) { t.some++; t.pt += f; }
+    });
+    return t;
+  };
+  /* % đúng theo câu, làm tròn xuống để không ghi 100% khi còn câu sai */
+  A.tallyPct = (t) => (t.n ? Math.floor((t.ok + t.pt) / t.n * 100 + 1e-6) : null);
   /* Dữ liệu từ bản trước 17/12/2026 (ps.top không có cờ rsV, khi đó tự giữ điểm cao nhất): đã làm xong lượt mới thì giữ lần tốt hơn và bỏ ps.top;
      đang làm lại dở thì coi là lượt làm lại theo cách mới (kết quả cũ vẫn ghi nhận, làm xong chọn). Chạy một lần, lưu cùng lần ghi kế tiếp. */
   A.rsMig = (ps) => {
@@ -84,7 +102,7 @@ window.App = window.App || {};
     const c = (x) => Object.values(x || {}).filter((v) => v === true).length;
     if (!ps.done) { ps.rsV = 2; return; }
     if (c(ps.top) > c(ps.res)) { ps.res = ps.top; ps.done = !!ps.topDone || ps.done; }
-    delete ps.top; delete ps.topDone; delete ps.topQi;
+    delete ps.top; delete ps.topDone; delete ps.topQi; delete ps.topQn; delete ps.topQw; delete ps.topSf;
   };
   const SQW = {};
   let sqRO = null, sqObs = null;

@@ -785,7 +785,10 @@
     profProgT: 'Tiến độ', profProgS: 'Xem kết quả, thời gian học và kỹ năng còn yếu', /* thẻ vào trang Tiến độ ở Hồ sơ (chỉ hiện trên điện thoại: thanh dưới không có mục Tiến độ; anh chốt 18/12/2026) */
     appPart: 'trên app', /* nhãn đi kèm số phút phần học trên app của một buổi, ở khóa tính cố định thời lượng buổi (Lộ trình, danh sách buổi trong bài học) */
     /* Buổi học: bài giảng dạng chữ, bộ câu hỏi, bài nói, bài viết (src/js/views/lesson.js) */
-    lsLeft: 'Còn {n} câu chưa làm', lsSome: 'Bạn đạt mốc rồi! Vẫn còn vài câu sai ở {n} hoạt động, bấm số hoạt động để xem lại nhé.', audioFail: 'Chưa mở được file nghe. Bạn kiểm tra mạng rồi bấm nghe lại nhé.', lsTheory: 'Bài giảng', lsRich: 'Bài đọc', lsListen: 'Bài nghe', lsSet: 'Bài tập', lsSetAsk: 'Làm các câu sau.', lsReadAsk: 'Bạn đọc bài rồi trả lời các câu hỏi.', lsRead: 'Đã đọc xong', lsReadDone: 'Đọc xong bài giảng rồi!', lsPart: 'Bạn đạt mốc rồi, xem lại câu sai ở trên nhé.', lsHints: 'Gợi ý triển khai', lsNoSample: 'Bạn nghe lại phần ghi âm rồi so với tiêu chí tự chấm nhé.', lsWritePh: 'Viết bài của bạn ở đây…',
+    lsSo: 'Bạn đúng {dung}/{tong} câu', lsSeeWrong: 'Xem câu sai', lsFbQ: 'Đúng {dung}/{tong}', lsFbOk: 'Đúng rồi', lsFbNo: 'Chưa đúng', lsFbDone: 'Đã làm xong', lsFbMore: 'Mở lại nhận xét', lsSc: 'Lời thoại', lsScLock: 'Kiểm tra xong là xem được lời thoại',
+    lsTodo: 'Bạn còn {n} hoạt động chưa làm', lsTodoX: 'Bạn làm nốt để biết mình nắm phần này tới đâu nhé.', lsPartDone: 'Bạn đã làm xong phần này', lsSelfDone: 'Phần này bạn tự chấm nên app không tính câu đúng, sai.', lsNeed: '{be} gợi ý làm đúng từ {pct}% rồi hãy sang phần sau. Bạn vẫn có thể học tiếp nếu muốn.',
+    lsSesDone: 'Bạn đã hoàn thành Buổi {n}', lsHome: 'Về Trang chủ', lsToCourse: 'Xem các buổi của khóa',
+    lsLeft: 'Còn {n} câu chưa làm', lsSome: 'Bạn đạt mốc rồi. Vẫn còn {n} câu sai, làm lại cho chắc nhé.', audioFail: 'Chưa mở được file nghe. Bạn kiểm tra mạng rồi bấm nghe lại nhé.', lsTheory: 'Bài giảng', lsRich: 'Bài đọc', lsListen: 'Bài nghe', lsSet: 'Bài tập', lsSetAsk: 'Làm các câu sau.', lsReadAsk: 'Bạn đọc bài rồi trả lời các câu hỏi.', lsRead: 'Đã đọc xong', lsReadDone: 'Đọc xong bài giảng rồi!', lsPart: 'Bạn đạt mốc rồi, xem lại câu sai ở trên nhé.', lsHints: 'Gợi ý triển khai', lsNoSample: 'Bạn nghe lại phần ghi âm rồi so với tiêu chí tự chấm nhé.', lsWritePh: 'Viết bài của bạn ở đây…',
     /* Soạn bài trước khi nói (src/js/soan-noi.js) */
     snOpen: 'Soạn bài trước khi nói', snOpenX: 'Không bắt buộc, không tính giờ. Viết xong vừa nhìn vừa nói.', snTitle: 'Bài soạn của bạn', snMine: 'Bài soạn của bạn', snPh: 'Viết ý chính hoặc cả câu trả lời. Lúc ghi âm, bài soạn vẫn hiện ở đây để bạn nhìn theo.', snHints: 'Chèn gợi ý', snShut: 'Thu gọn',
     snFree: 'Không tính giờ, app tự lưu.', snCount: '{n} từ, nói khoảng {phut} / {gioihan}', snLong: '{n} từ, nói khoảng {phut}, hơi dài so với {gioihan}', snMore: 'Viết thêm {n} từ hoặc bấm nói để xong câu này', snHide: 'Ẩn để tự nói', snShow: 'Hiện bài soạn',
@@ -794,7 +797,7 @@
     qxReuse: 'Một mục có thể dùng nhiều lần.', qxFirst: 'câu cho sẵn', qxNext: 'Bấm câu tiếp theo ở dưới', qxSample: 'Bài mẫu', qxPicN: 'Tranh {n}',
     qxWc: '{n} từ, đề yêu cầu {a} đến {b}', qxWcMin: '{n} từ, đề yêu cầu từ {a}', qxMwDone: 'Bài mẫu hiện dưới từng ô để bạn so sánh.', qxRdDone: 'Bạn nghe giọng mẫu, rồi nghe lại bài của mình để so sánh.', qxFix: 'Đáp án đúng được ghi ngay cạnh chỗ sai.',
     ptTitle: 'Đúng {dung}/{tong} ý', ptKeep: 'Bạn xem lại {con} ý còn lại nhé.', ptLost: 'Bạn đúng dưới {moc}% số ý nên mất 1 tim. Bạn xem lại {con} ý còn lại nhé.', ptEach: 'Lời giải từng câu nằm ở trên.', ptNo: 'Bạn đúng {dung}/{tong} ý.', ptBook: 'Đúng {dung}/{tong} ý',
-    ptEnd: 'Có thêm {n} hoạt động đúng một phần, tính chung là {pct}%.',
+    ptEnd: 'Có thêm {n} câu đúng một phần, tính chung là {pct}%.',
     qxStart: 'Bắt đầu', qxAsk: 'Đang mở micro…', qxSkip: 'Nói luôn', qxStop: 'Dừng', qxAgain: 'Làm lại', qxIdle: 'Bạn có {b} để nói.', qxIdleP: 'Bạn có {a} để chuẩn bị, rồi {b} để nói.', qxAskX: 'Khi trình duyệt hỏi quyền dùng micro, bạn bấm Cho phép nhé.',
     qxPrepX: 'Bạn đang có thời gian chuẩn bị. Khi hết giờ, app sẽ tự chuyển sang phần nói.', qxGoX: 'Đang ghi âm, bạn nói to nhé.', qxEndX: 'Bạn nghe lại bài của mình rồi tự chấm theo các ý dưới đây.', qxGoN: 'Bạn nói to nhé, đồng hồ đang chạy.', qxShort: 'Bạn mới nói rất ngắn. Bạn bấm Làm lại để nói thêm nhé.', qxEndN: 'Hết giờ. Bạn tự chấm theo các ý dưới đây.', qxNoMic: 'Chưa ghi âm được trên máy này. Bạn cứ nói to theo đồng hồ rồi tự chấm.',
     /* Video tương tác (src/js/views/tvideo.js) */
@@ -974,7 +977,7 @@
     { id: 'part:notice', name: 'Phần Noticing', text: 'Đọc ví dụ và thử tự đoán quy tắc trước. Đoán sai cũng không sao.', on: true },
     { id: 'part:grammar', name: 'Phần Grammar', text: 'Xem bảng ngữ pháp rồi làm bài áp dụng ngay.', on: true },
     { id: 'part:practice', name: 'Phần Practice', text: 'Luyện tổng hợp từ và ngữ pháp vừa học, có cả nghe, nói, viết.', on: true },
-    { id: 'part:minitest', name: 'Phần Mini-test', text: 'Vài câu ôn lại buổi trước. Làm nhanh, không cần xem lại bài cũ.', on: true },
+    { id: 'part:minitest', name: 'Phần Mini-test', text: 'Vài câu ngắn để xem bạn đang nhớ tới đâu. Làm sai cũng không mất tim.', on: true },
     { id: 'part:pron', name: 'Phần Pronunciation', text: 'Nghe mẫu rồi đọc to theo. Chú ý âm cuối và trọng âm.', on: true },
     { id: 'part:homework', name: 'Phần Bài về nhà', text: 'Đây là bài Đọc, Nghe để bạn tự làm sau buổi học. Bạn có thể làm từng hoạt động, app nhớ chỗ bạn đang dở.', on: true },
     { id: 'part:exam', name: 'Phần luyện dạng đề', text: 'Câu hỏi theo đúng dạng đề thi thật. Làm như đi thi, rồi đọc kỹ lời giải.', on: true },
