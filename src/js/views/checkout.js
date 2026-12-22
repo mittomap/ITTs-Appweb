@@ -274,7 +274,7 @@
 
     const showMods = (S.mods || []).length > 0;
     let errs = {}, promoMsg = '', promoIn = S.promo || '', tick = 0, busy = false;
-    const livePay = () => A.payLive(S.pay) && !S.items.some((x) => A.afi && /^afi:/.test(x.plan) && A.afi.isDemo(x.plan.slice(4))); /* mã demo của luồng [afi]: luôn thanh toán mô phỏng */
+    const livePay = () => A.payLive(S.pay);
     const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* bỏ qua */ } };
     const acc = A.account(), item = c && acc.items.find((x) => x.cid === c.id);
     const mode = c ? (item ? 'renew' : 'buy') : S.fromCart ? 'cart' : 'extra';
@@ -374,7 +374,7 @@
       const O = A.orderCalc(S), st = store.get(), now = d0(Date.now()), at = Date.now();
       /* Đơn chuyển khoản: chỉ mở quyền lợi khi số tiền máy chủ ghi nhận (nhân viên đã đối chiếu) đủ cho đơn trên máy; thiếu (đơn trên máy bị sửa, giá đã tăng) thì giữ đơn chờ, nhờ liên hệ */
       if (S.autoFinish && S.paidTotal != null && O.total > +S.paidTotal) { busy = false; delete S.autoFinish; keep(); putWaits(waits().filter((w) => w.oid !== S.oid)); A.toast(String((A.UI_TEXT || {}).coPaidLess || 'Đơn {ma} đã được xác nhận nhưng số tiền không khớp với đơn trên máy này. Bạn liên hệ trung tâm kèm mã đơn để được mở khóa.').replace('{ma}', S.oid || ''), { type: 'warn' }); return; }
-      A.account(); A.mentor(); if (A.afi && A.afi.prePay) A.afi.prePay(O.lines);
+      A.account(); A.mentor();
       const ends = [];
       O.lines.forEach((x) => {
         if (x.k === 'app') {

@@ -4,7 +4,7 @@
 (function (A) {
   A.AFI = {
     on: true,
-    demo: true, /* mã demo dưới ô nhập (src/js/afi-demo.js); tắt khi chạy thật */
+    demo: true, /* nút điền mã nhanh dưới ô nhập (mã của nhóm Sao Mai); tắt trước khi mở bán */
     slug: 'thanh-vien-dac-biet',
     oldSlugs: '',
     root: 'https://mittomap.github.io/ITTs-Appweb/',
@@ -16,7 +16,7 @@
       giftBy: '{clb} gửi bạn',
       ltName: 'Lộ trình {kythi}',
       stMem: 'Các bước vào học', stCode: 'Nhập mã', stAcc: 'Tạo tài khoản', stPay: 'Thanh toán', stGo: 'Vào học', mineTitle: 'Mã đang chờ thanh toán:', swapAcc: 'Đổi tài khoản',
-      pickAsk: 'Chọn 1 phần bạn muốn học', pickNote: 'Nhận rồi thì không đổi sang phần khác được.', pickErr: 'Bạn chọn một phần trước nhé.',
+      pickAsk: 'Chọn 1 phần bạn muốn học', pickNote: 'Nhận rồi thì không đổi sang phần khác được.', pickErr: 'Bạn chọn một phần trước nhé.', pickGone: 'Phần bạn vừa chọn không còn trong đợt này. Bạn chọn lại nhé.',
       phoneLabel: 'Số điện thoại của bạn', phoneHint: 'Dùng để mở lại khóa khi bạn đổi máy',
       actBtn: 'Nhận và vào học', claimBtn: 'Nhận mức giảm {giam}%', guestBtn: 'Tạo tài khoản để nhận', guestHave: 'Mình đã có tài khoản',
       extNote: '{khoa} của bạn đang còn hạn, dùng mã là được cộng thêm {thang} tháng.', payLeft: 'Bạn trả', profLink: 'Nhập mã kích hoạt',
@@ -29,6 +29,7 @@
       claimTitle: 'Đã nhận mức giảm {giam}%', payBtn: 'Thanh toán phần còn lại',
       errCode: 'Không tìm thấy mã này. Kiểm tra lại từng ký tự, hoặc hỏi người đã gửi mã cho bạn.',
       errOff: 'Mã này đã được thu hồi. Bạn hỏi lại {clb} nhé.',
+      outTitle: 'Đợt này không tặng {kt}', errOut: 'Chương trình đã đổi kỳ thi được tặng nên mã này không dùng được nữa. Bạn nhờ {clb} gửi mã mới nhé.',
       errExp: 'Mã đã quá hạn kích hoạt. Bạn nhờ {clb} gửi mã mới nhé.',
       errPhone: 'Mã này đã dùng cho số điện thoại đuôi {duoi}. Bạn nhập đúng số đó, hoặc hỏi lại người gửi mã.',
       errDevs: 'Mã này đã mở trên đủ số máy cho phép. Bạn liên hệ trung tâm để được mở lại.',
@@ -38,7 +39,7 @@
       leadTitle: 'Trang trưởng nhóm', leadSub: 'Lấy mã học để gửi cho thành viên câu lạc bộ của bạn.',
       stLead: 'Các bước cấp mã', stTok: 'Nhập mã trưởng nhóm', stGet: 'Lấy mã', stSend: 'Gửi voucher', stSee: 'Xem ai đã kích hoạt', leadAsk: 'Chưa có hoặc quên mã trưởng nhóm?', needHelp: 'Cần hỗ trợ?',
       wrongLead: 'Đây là mã trưởng nhóm nên mình đưa bạn sang trang này. Bấm nút bên dưới để vào.', wrongMem: 'Đây là mã của thành viên, mình đưa bạn sang trang của thành viên.',
-      demoMem: 'Dùng thử:', demoLeadRow: 'Dùng thử:', demoLeadNote: 'Bạn đang dùng thử, mã lấy ở đây chỉ để xem.', demoAgain: 'Làm lại từ đầu', demoDone: 'Mã dùng thử, tự đóng sau 24 giờ.', demoPay: 'Mã dùng thử, thanh toán mô phỏng, không trừ tiền.', demoOrg: 'Đại học Văn Hiến', demoClub: 'CLB Tiếng Anh (bản thử)', demoLead: 'Nguyễn Minh Anh', demoProgA: 'Trọn học phí', demoProgB: 'Giảm nửa học phí',
+      demoMem: 'Bấm để điền:', demoMemBtn: 'Mã của nhóm Sao Mai', demoLeadRow: 'Bấm để điền:', demoNone: 'Nhóm Sao Mai đã phát hết mã.',
       leadTok: 'Mã trưởng nhóm', leadBtn: 'Vào trang lấy mã',
       errTok: 'Mã trưởng nhóm chưa đúng, hoặc đã được đổi mã mới.', errLocked: 'Quyền cấp suất của bạn đang tạm khóa. Bạn liên hệ trung tâm nhé.', errEnded: 'Quyền cấp suất của bạn đã hết hạn. Bạn liên hệ trung tâm để gia hạn nhé.',
       giveTitle: 'Lấy mã', giveNum: 'Số mã cần lấy', giveMemo: 'Ghi chú (không bắt buộc)', giveMemoNote: 'Chỉ bạn và trung tâm thấy', giveBtn: 'Lấy mã', resNote: 'Voucher là ảnh có mã QR để gửi Zalo, Messenger. Lời nhắn là chữ, có sẵn mã và link.',
@@ -51,6 +52,7 @@
       vidLabel: 'Link video', vidAgree: 'Mình đồng ý cho The Tutors dùng video này để giới thiệu app, và người có mặt trong video cũng đã đồng ý.', vidBtn: 'Gửi link',
       comTitle: 'Hoa hồng của bạn', comNote: 'Tính {hh}% trên số tiền trung tâm đã nhận. Mã miễn phí thì không có hoa hồng.',
       giveNote: 'Mỗi mã dùng cho một người. Họ mở link, tạo tài khoản là dùng được mã, bạn không cần nhập thông tin của họ.',
+      leadMsg: 'Chào {ten}, The Tutors gửi bạn quyền lấy mã học cho thành viên {clb}.\nChương trình {ct}: {n} suất, {khoa}, {muc}, học {thang} tháng.\nTrang lấy mã: {link}\nMã trưởng nhóm: {ma}\nMã này dành riêng cho bạn, bạn đừng chuyển cho người khác nhé.',
       msg: '{clb} gửi bạn mã {loai} {khoa} ({thang} tháng) trên app The Tutors.\nMã của bạn: {ma}\nMở link này bằng Chrome hoặc Safari trên máy bạn dùng để học rồi bấm Tạo tài khoản để nhận, mã đã điền sẵn: {link}{han}',
       msgHan: '\nDùng mã trước {han}.', msgHanPay: '\nDùng mã và thanh toán phần còn lại trước {han}.',
       goneOff: 'Mã kích hoạt của bạn đã được thu hồi nên khóa học đã đóng. Bạn liên hệ câu lạc bộ hoặc trung tâm nếu cần hỏi thêm.', goneMoved: 'Mã kích hoạt đã được chuyển sang máy khác nên khóa ở máy này đã đóng. Muốn học lại ở đây, bạn mở lại link kích hoạt.',
