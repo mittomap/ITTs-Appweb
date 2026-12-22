@@ -94,10 +94,14 @@
        mode 'zalo' = mọi nút tư vấn mở Zalo trung tâm, bản tóm tắt chép sẵn để dán; 'form' = hộp để lại số điện thoại như cũ. zalo trống = số Zalo ở Thông tin trung tâm */
     mode: 'zalo', zalo: '',
     zaloMsg: 'Chào The Tutors, mình cần tư vấn: {chude}\n{tomtat}',
-    zaloIntro: 'Bấm nút bên dưới để mở Zalo của trung tâm. App chép sẵn bản tóm tắt lựa chọn của bạn, chỉ cần dán vào khung chat rồi gửi.',
+    zaloIntro: 'Bấm nút bên dưới để xem bản tóm tắt lựa chọn của bạn, rồi mở Zalo của trung tâm và dán vào khung chat.',
     zaloBtn: 'Nhắn Zalo tư vấn',
     zaloToast: 'Đã chép bản tóm tắt. Dán vào khung chat Zalo rồi gửi nhé.',
-    zaloDone: 'Zalo đã mở trong thẻ mới (hoặc ứng dụng Zalo). Bản tóm tắt đã chép sẵn, dán vào khung chat rồi gửi; chưa thấy Zalo mở thì nhắn số {zalo}.'
+    zaloTitle: 'Gửi tóm tắt cho tư vấn viên qua Zalo',
+    zaloHowPc: 'Bấm "Mở Zalo". Trong khung chat Zalo, bấm vào ô nhập tin, nhấn {phim} để dán rồi gửi.',
+    zaloHowMb: 'Bấm "Mở Zalo". Trong khung chat Zalo, nhấn giữ ô nhập tin, chọn Dán rồi gửi.',
+    zaloOpen: 'Mở Zalo', zaloCopy: 'Chép lại',
+    zaloMine: 'Mình đã chọn:', zaloSug: 'App gợi ý:'
   };
   /* Hỏi Mentor qua Zoom (trang #/hoi-mentor, src/js/mentorq.js, src/js/views/mentor.js): mỗi ngày có các khung giờ trực, mỗi phòng Zoom một mentor.
      Học viên có gói Mentor ghi câu hỏi rồi xếp hàng; ai xếp trước vào trước. Mentor bấm mời người kế tiếp ở trang quản trị › Điều hành buổi.

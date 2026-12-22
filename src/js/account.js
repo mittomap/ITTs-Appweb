@@ -365,15 +365,28 @@
      Gọi ngay trong lúc bấm (không sau await) để trình duyệt cho mở thẻ mới. Vẫn ghi vào Yêu cầu tư vấn của admin (via: 'zalo') */
   A.zaloNum = () => { const C = A.contact ? A.contact() : A.CONTACT || {}; return String(A.consultCfg().zalo || C.zalo || '').replace(/\D/g, ''); };
   A.consultZalo = () => A.consultCfg().mode !== 'form' && !!A.zaloNum();
-  A.zaloMsg = (topic, lines) => String(A.consultCfg().zaloMsg || 'Chào The Tutors, mình cần tư vấn: {chude}\n{tomtat}').replace(/\\n/g, '\n').replace(/\{chude\}/g, topic || '').replace(/\{tomtat\}/g, (lines || []).filter(Boolean).map((x) => '- ' + x).join('\n')).trim();
+  A.zaloMsg = (topic, lines) => String(A.consultCfg().zaloMsg || 'Chào The Tutors, mình cần tư vấn: {chude}\n{tomtat}').replace(/\\n/g, '\n').replace(/\{chude\}/g, topic || '').replace(/\{tomtat\}/g, (lines || []).filter(Boolean).map((x) => (/^- |:$/.test(x) ? x : '- ' + x)).join('\n')).trim();
   A.copyText = (t) => { const old = () => { try { const x = document.createElement('textarea'); x.value = t; x.setAttribute('readonly', ''); x.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(x); x.select(); document.execCommand('copy'); x.remove(); } catch (e) { /* bỏ qua */ } };
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(old); else old(); } catch (e) { old(); } };
+  /* Tư vấn qua Zalo (anh 22/12/2026: "chưa hiện form mà bấm đã nhảy qua Zalo"): hiện khung tóm tắt trước, chỉ mở Zalo khi học viên bấm "Mở Zalo".
+     Link thật (a target=_blank) để trình duyệt không chặn; bấm thì chép lại tóm tắt, ghi vào Yêu cầu tư vấn rồi đóng khung. Hướng dẫn dán theo máy (chạm hay chuột). */
+  let zaloCur = null;
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest && e.target.closest('[data-zopen],[data-zcopy]'); if (!t || !zaloCur) return;
+    const Z = zaloCur, CS = A.consultCfg();
+    A.copyText(Z.msg);
+    if (t.hasAttribute('data-zcopy')) { e.preventDefault(); A.toast(CS.zaloToast || 'Đã chép bản tóm tắt.'); return; }
+    if (!Z.saved) { Z.saved = true; const pf = (A.store.get().profile || {}), L = A.consults(); L.push({ id: 'tv' + Date.now().toString(36), at: Date.now(), name: pf.fullName || pf.name || '', phone: pf.phone || '', note: Z.msg, topic: Z.topic || '', tab: Z.tab || '', via: 'zalo', status: 'new' }); A.saveConsults(L); }
+    setTimeout(() => { const x = document.querySelector('.dlg-zalo [data-dlg="0"]'); if (x) x.click(); }, 0);
+  }, true);
   A.zaloGo = (topic, lines, tab) => {
-    const CS = A.consultCfg(), msg = A.zaloMsg(topic, lines), num = A.zaloNum(), pf = (A.store.get().profile || {});
-    A.copyText(msg);
-    try { window.open('https://zalo.me/' + num, '_blank', 'noopener'); } catch (e) { /* bỏ qua */ }
-    const L = A.consults(); L.push({ id: 'tv' + Date.now().toString(36), at: Date.now(), name: pf.fullName || pf.name || '', phone: pf.phone || '', note: msg, topic: topic || '', tab: tab || '', via: 'zalo', status: 'new' }); A.saveConsults(L);
-    A.toast(CS.zaloToast || 'Đã chép bản tóm tắt. Dán vào khung chat Zalo rồi gửi nhé.');
+    const CS = A.consultCfg(), msg = A.zaloMsg(topic, lines), num = A.zaloNum(), esc = A.esc;
+    const touch = window.matchMedia && matchMedia('(pointer: coarse)').matches, mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
+    const how = touch ? (CS.zaloHowMb || 'Bấm "Mở Zalo". Trong khung chat Zalo, nhấn giữ ô nhập tin, chọn Dán rồi gửi.') : String(CS.zaloHowPc || 'Bấm "Mở Zalo". Trong khung chat Zalo, bấm vào ô nhập tin, nhấn {phim} để dán rồi gửi.').replace(/\{phim\}/g, mac ? '⌘ + V' : 'Ctrl + V');
+    zaloCur = { msg, topic, tab, saved: false };
+    A.copyText(msg); /* chép sẵn nếu trình duyệt cho; bấm Mở Zalo sẽ chép lại */
+    A.dialog({ cls: 'dlg-sm dlg-zalo', title: esc(CS.zaloTitle || 'Gửi tóm tắt cho tư vấn viên qua Zalo'),
+      html: `<p class="muted">${esc(how)}</p><pre class="z-sum">${esc(msg)}</pre><div class="dlg-acts z-acts"><button type="button" class="btn b-o" data-zcopy>${esc(CS.zaloCopy || 'Chép lại')}</button><a class="btn b-r" href="https://zalo.me/${esc(num)}" target="_blank" rel="noopener" data-zopen>${A.icon.chat ? A.icon.chat(18) + ' ' : ''}${esc(CS.zaloOpen || 'Mở Zalo')}</a></div>` });
     return msg;
   };
 
@@ -412,7 +425,7 @@
       <span class="sh-tx"><b>${esc(CS.title || 'Được tư vấn trước')}</b><small>${esc(CS.sub || '')}</small></span><span class="sh-ic" aria-hidden="true">${icon.chat(20)}</span></label>` : '');
     const topic = () => (cur === 'app' ? 'Gia hạn ' + ((course() || {}).title || '') : cur === 'mentor' ? 'Gói Mentor' : 'Module');
     const cField = (k, label, attrs) => `<div class="field${errs[k] ? ' er-bad' : ''}"><label for="cs-${k}">${label}</label><input id="cs-${k}" data-cs="${k}" value="${esc(who[k])}" ${attrs}>${errs[k] ? `<small class="er-err">${esc(errs[k])}</small>` : ''}</div>`;
-    const ZL = A.consultZalo();
+    const ZL = A.consultZalo(); let zArgs = null;
     const cForm = () => `<div class="sh-cs"><p class="sh-note">${esc(ZL ? CS.zaloIntro || '' : CS.intro || '')}</p>${ZL ? '' : `<div class="form sh-cs-f">${cField('name', 'Họ và tên', 'autocomplete="name" maxlength="60"')}${cField('phone', 'Số điện thoại (Zalo)', 'type="tel" inputmode="tel" maxlength="11" autocomplete="tel" placeholder="09xx xxx xxx"')}</div>`}
       <div class="field"><label for="cs-note">Bạn muốn hỏi gì <span class="muted">(không bắt buộc)</span></label><textarea id="cs-note" data-cs="note" rows="2" maxlength="300" placeholder="${esc(CS.notePh || '')}">${esc(who.note)}</textarea></div>
       ${A.adminMode && A.adminMode() ? `<button type="button" class="btn btn-sm b-o skip-edit" data-dlg="edit">${icon.pen(14)} Sửa lựa chọn tư vấn</button>` : ''}</div>`;
@@ -477,7 +490,7 @@
     const onInput = (e) => { const k = e.target.dataset && e.target.dataset.cs; if (!k) return; who[k] = e.target.value; if (errs[k]) { delete errs[k]; const f = e.target.closest('.field'); f.classList.remove('er-bad'); const m = f.querySelector('.er-err'); if (m) m.remove(); } };
     const onClick = (e) => {
       const go = consult && e.target.closest && e.target.closest('.dlg [data-dlg="1"]');
-      if (go && ZL) { const u = course(), ex = cur === 'app' && u ? (A.findCourse(u.cid) || {}).exam : ''; A.zaloGo(topic(), [cur === 'app' && u ? (u.left > 0 ? 'Đang có: ' + u.title + ', còn ' + u.left + ' ngày' : u.title) : '', ex && A.monthsOn() ? 'Kỳ thi: ' + ex : '', who.note.trim() ? 'Câu hỏi: ' + who.note.trim() : ''], cur); }
+      if (go && ZL) { const u = course(), ex = cur === 'app' && u ? (A.findCourse(u.cid) || {}).exam : ''; zArgs = [topic(), [cur === 'app' && u ? (u.left > 0 ? 'Đang có: ' + u.title + ', còn ' + u.left + ' ngày' : u.title) : '', ex && A.monthsOn() ? 'Kỳ thi: ' + ex : '', who.note.trim() ? 'Câu hỏi: ' + who.note.trim() : ''], cur]; }
       else if (go && !cCheck()) { e.preventDefault(); e.stopPropagation(); paint(); const f = document.querySelector('.sh-cs .er-bad input'); if (f) f.focus(); return; }
       const q = e.target.closest && e.target.closest('[data-qty]');
       if (q) { e.preventDefault(); e.stopPropagation(); qty = Math.max(1, Math.min(20, qty + +q.dataset.qty)); pickOf.mentor = 'mt1'; return paint(); }
@@ -501,7 +514,7 @@
     return p.then((ok) => {
       document.removeEventListener('change', onChange); document.removeEventListener('click', onClick, true); document.removeEventListener('input', onInput);
       if (ok === 'edit') { if (A.adminEdit) A.adminEdit('#/tu-van-truoc'); return; }
-      if (ok && consult) return ZL ? A.dialog({ cls: 'dlg-sm', title: esc(CS.zaloBtn || 'Nhắn Zalo tư vấn'), html: `<p class="muted">${esc(String(CS.zaloDone || '').replace('{zalo}', A.zaloNum()))}</p>`, ok: 'Đã hiểu' }) : sendConsult();
+      if (ok && consult) return ZL ? (zArgs && A.zaloGo(...zArgs)) : sendConsult(); /* Zalo: khung tóm tắt + nút Mở Zalo (A.zaloGo) */
       const c = cart();
       if (ok && c) A.checkout(cur === 'app' ? { cid: course().cid, plan: pickOf.app }
         : cur === 'mentor' ? (mmode === 'month' ? { mentor: pickOf.month } : pickOf.mentor === 'combo' ? { grade: true } : { mentor: pickOf.mentor, qty })

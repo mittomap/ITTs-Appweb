@@ -19,9 +19,9 @@
   const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } };
   const save = (S) => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* bỏ qua */ } };
   /* Lần đầu: lấy mục tiêu, ngày thi đã có ở Hồ sơ (store.profile.target, examDate); chọn lại ở đây thì ghi ngược về Hồ sơ, không giữ bộ thứ hai */
-  const S0 = () => { const L = load(), pf = (A.store.get().profile || {}), x = Object.assign({ exam: '', goal: '', nowMode: 'self', now: '', tested: '', whenMode: 'range', when: 10, date: '', hpd: 1.5, pace: 'mid', focus: 'app', picks: null, plan: null }, L);
+  const S0 = () => { const L = load(), pf = (A.store.get().profile || {}), x = Object.assign({ exam: '', goal: '', nowMode: 'self', now: '', tested: '', whenMode: 'range', when: 10, date: '', hpd: 1.5, pace: 'mid', focus: 'app', picks: null, plan: null, tk: {} }, L); if (!x.tk || typeof x.tk !== 'object') x.tk = {}; /* tk: câu học viên đã tự chọn (tóm tắt gửi tư vấn chỉ ghi các câu này, không ghi mặc định) */
     if (!L.exam && pf.target) x.goal = pf.target;
-    if (!L.exam && pf.examDate && new Date(pf.examDate) > new Date()) { x.whenMode = 'date'; x.date = pf.examDate; }
+    if (!L.exam && pf.examDate && new Date(pf.examDate) > new Date()) { x.whenMode = 'date'; x.date = pf.examDate; x.tk.when = 1; }
     if (x.whenMode === 'range' && !(+x.when > 0)) { x.whenMode = 'none'; x.when = 10; } /* bản lưu cũ: nút Chưa có lịch (when 0) */
     return x; };
   const toProfile = (S) => { if (A.auth && A.auth.guest) return; const st = A.store.get(), pf = st.profile || (st.profile = {}); let ch = false;
@@ -210,17 +210,23 @@
     if (A.consultZalo && A.consultZalo()) {
       const S = S0(), LD = A.goalLadder(G(), A.goalData(), R.exam), nowL = (LD.find((l) => l[0] === R.now) || [, R.now])[1], P = R.plan || {};
       const PACE = { fast: 'nhanh', mid: 'vừa phải', slow: 'chậm mà chắc' }, FOC = { app: 'tự học trên app', mix: 'app + có người kèm', class: 'học lớp có giáo viên' };
-      A.zaloGo(topic, [
-        `Kỳ thi: ${R.exam}, đầu ra ${R.goal}`,
-        `Trình độ hiện tại: ${nowL || 'chưa rõ'}${S.nowMode === 'test' && S.tested ? ' (theo bài kiểm tra đầu vào trong app)' : ''}`,
-        S.whenMode === 'date' && S.date ? `Ngày thi: ${S.date.split('-').reverse().join('/')}` : S.whenMode === 'none' ? 'Ngày thi: chưa có lịch' : `Thi khoảng ${R.W || S.when} tuần nữa`,
-        `Học tối đa mỗi ngày: ${hm(+S.hpd)}`,
-        R.pace && PACE[R.pace] ? `Nhịp học: ${PACE[R.pace]}` : '', R.focus && FOC[R.focus] ? `Cách học: ${FOC[R.focus]}` : '',
-        `Các chặng: ${stgs(R.courses, R.nowFrom)}, khoảng ${R.weeks} tuần, khả năng đạt ${R.pct}%`,
-        R.cls ? `Lớp có giáo viên ${lvl(R.cls.cid)}${R.cls.fee ? ', ' + A.money(R.cls.fee) : ''}` : P.months ? `Gói: ${P.months} tháng, ${A.money(P.price)}` : '',
-        R.addons.filter((a) => a.on).length ? `Thêm: ${R.addons.filter((a) => a.on).map((a) => a.name).join(', ')}` : '',
+      const T = S.tk || {}, ZT = (A.CONSULT || {}), on = R.addons.filter((a) => a.on);
+      const mine = [
+        `Kỳ thi: ${R.exam}${T.goal ? ', đầu ra ' + R.goal : ''}`,
+        T.now ? `Trình độ hiện tại: ${nowL || 'chưa rõ'}${S.nowMode === 'test' && S.tested ? ' (theo bài kiểm tra đầu vào trong app)' : ''}` : '',
+        T.when ? (S.whenMode === 'date' && S.date ? `Ngày thi: ${S.date.split('-').reverse().join('/')}` : S.whenMode === 'none' ? 'Ngày thi: chưa có lịch' : `Thi khoảng ${R.W || S.when} tuần nữa`) : '',
+        T.hpd ? `Học được mỗi ngày: ${hm(+S.hpd)}` : '',
+        T.pace && R.pace && PACE[R.pace] ? `Nhịp học: ${PACE[R.pace]}` : '', T.focus && R.focus && FOC[R.focus] ? `Cách học: ${FOC[R.focus]}` : '',
+        S.plan && P.months ? `Gói chọn: ${P.months} tháng, ${A.money(P.price)}` : '',
+        R.own && on.length ? `Phần thêm chọn: ${on.map((a) => a.name).join(', ')}` : ''
+      ].filter(Boolean);
+      const sug = [
+        `Lộ trình${T.goal ? '' : ' ' + R.exam + ' ' + R.goal}: ${stgs(R.courses, R.nowFrom)}, khoảng ${R.weeks} tuần, khả năng đạt ước tính ${R.pct}%${T.now ? '' : ` (tạm tính từ mức ${nowL}, bạn chưa chọn trình độ)`}`,
+        R.cls ? `Lớp có giáo viên ${lvl(R.cls.cid)}${R.cls.fee ? ', ' + A.money(R.cls.fee) : ''}` : !S.plan && P.months ? `Gói: ${P.months} tháng, ${A.money(P.price)}` : '',
+        !R.own && on.length ? `Phần thêm: ${on.map((a) => a.name).join(', ')}` : '',
         R.totalPrice ? `Tổng tạm tính: ${A.money(R.totalPrice)}` : ''
-      ], 'lo-trinh');
+      ].filter(Boolean);
+      A.zaloGo(topic, [ZT.zaloMine || 'Mình đã chọn:'].concat(mine.map((x) => '- ' + x), [ZT.zaloSug || 'App gợi ý:'], sug.map((x) => '- ' + x)), 'lo-trinh');
       return;
     }
     const pf = (A.store.get().profile || {}), who = { name: pf.fullName || pf.name || '', phone: pf.phone || '' };
@@ -258,6 +264,7 @@
       click(b) {
         if (b.dataset.gq) {
           const q = b.dataset.gq, v = b.dataset.gv; S[q] = /^(hpd|when)$/.test(q) ? +v : v; S.undo = null; /* đổi câu hỏi: hoàn tác cũ không còn nghĩa */
+          S.tk = Object.assign({}, S.tk, { [q === 'whenMode' ? 'when' : q === 'nowMode' ? 'nowMode' : q]: 1 }); if (q === 'exam') { delete S.tk.goal; delete S.tk.now; }
           if (/^(exam|goal|now|nowMode|focus)$/.test(q)) { S.picks = null; S.plan = null; }
           if (q === 'exam') { S.goal = ''; S.now = ''; S.tested = ''; S.tOpen = false; }
           if (q === 'goal') toProfile(S);
@@ -268,7 +275,7 @@
         if (b.hasAttribute('data-gundo')) { if (S.undo) { S.picks = S.undo.picks; S.plan = S.undo.plan; } S.undo = null; return true; }
         if (b.hasAttribute('data-gtkeep')) { S.tOpen = false; return true; }
         if (b.hasAttribute('data-gtagain')) { ptCur(S.exam); S.tOpen = true; return true; }
-        if (b.dataset.gtuse) { S.tested = b.dataset.gtuse; S.now = b.dataset.gtuse; S.tOpen = false; S.picks = null; S.plan = null; ptUsed(ex);
+        if (b.dataset.gtuse) { S.tested = b.dataset.gtuse; S.now = b.dataset.gtuse; S.tk = Object.assign({}, S.tk, { now: 1 }); S.tOpen = false; S.picks = null; S.plan = null; ptUsed(ex);
           setTimeout(() => { const x = document.getElementById('gl-res'); if (x && innerWidth < 1024) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); return true; }
         if (S.nowMode === 'test' && (b.dataset.gt != null || b.hasAttribute('data-gtdone') || b.hasAttribute('data-gtredo'))) { const v = ptCur(S.exam); return ptClick(b, v) || undefined; }
         if (b.hasAttribute('data-galt')) { const R = calc(); if (R.alt) { if (R.alt.fast) { S.pace = 'fast'; if (R.alt.cls) S.focus = 'class'; } else { S.pace = 'slow'; if (S.focus === 'class') S.focus = 'app'; } S.picks = null; S.plan = null; } return true; }
@@ -282,8 +289,8 @@
           if (t.checked) { cur = cur.filter((x) => !a.grp || ((G().addons || []).find((y) => y.id === x) || {}).grp !== a.grp); cur.push(k); } else cur = cur.filter((x) => x !== k);
           S.picks = R.addons.map((x) => x.id).filter((x) => cur.includes(x)); S.undo = null; return true; }
         if (t.dataset.gplan) { S.plan = t.dataset.gplan; S.undo = null; return true; }
-        if (t.dataset.gr) { const st = t.dataset.stops.split(',').map(Number), q = t.dataset.gr; if (q === 'months') { S.plan = 'mo:' + st[+t.value]; S.undo = null; } else { S[q] = st[+t.value]; S.undo = null; } setTimeout(() => { const x = document.getElementById('gl-r-' + q); if (x && document.activeElement === document.body) x.focus({ preventScroll: true }); }, 0); return true; }
-        if (t.id === 'gl-date') { S.date = t.value; if (weeksOf(S) > 0) toProfile(S); return true; }
+        if (t.dataset.gr) { const st = t.dataset.stops.split(',').map(Number), q = t.dataset.gr; if (q === 'months') { S.plan = 'mo:' + st[+t.value]; S.undo = null; } else { S[q] = st[+t.value]; S.undo = null; S.tk = Object.assign({}, S.tk, { [q]: 1 }); } setTimeout(() => { const x = document.getElementById('gl-r-' + q); if (x && document.activeElement === document.body) x.focus({ preventScroll: true }); }, 0); return true; }
+        if (t.id === 'gl-date') { S.date = t.value; S.tk = Object.assign({}, S.tk, { when: 1 }); if (weeksOf(S) > 0) toProfile(S); return true; }
         return undefined;
       }
     };

@@ -123,6 +123,7 @@
       if (k === 'GOAL' && isO(v) && isO(v.ladders) && isA(v.ladders.TOEIC)) v.ladders.TOEIC.forEach((l) => { if (isA(l) && l[2] == null && (l[0] === '0' || l[0] === '300')) l[2] = l[0] === '0' ? '250' : '300'; }); /* chặng TOEIC bắt đầu từ mức đầu vào (22/12/2026) */
       if (k === 'COURSE_INFO' && isO(v) && isO(v['toeic-450']) && v['toeic-450'].from === '300') v['toeic-450'].from = '250';
       if (k === 'UI_TEXT' && isO(v)) ren(v, ['gMoBtn', 'shopGoalLink', 'cdGoal']);
+      if (k === 'CONSULT' && isO(v) && v.zaloIntro === 'Bấm nút bên dưới để mở Zalo của trung tâm. App chép sẵn bản tóm tắt lựa chọn của bạn, chỉ cần dán vào khung chat rồi gửi.') v.zaloIntro = def && def.zaloIntro; /* Zalo: khung tóm tắt hiện trước (22/12/2026) */
       if (k === 'TOUR' && isA(v)) v.forEach((st) => ren(st, ['title', 'text'])); }
     /* 22/12/2026: bài kiểm tra từ một bộ câu (test.questions) thành nhiều đề (test.sets). Nháp còn bộ câu mẫu cũ thì nhận các đề mới; bộ câu đã sửa thì giữ thành một đề dùng cho mọi kỳ thi */
     if (k === 'GOAL' && isO(v) && isO(v.test) && !isA(v.test.sets) && isA(v.test.questions)) { const Q = v.test.questions, mau = Q.length === 12 && /^She ___ a nurse/.test((Q[0] || {}).q || '') && /put off/.test(JSON.stringify(Q[11] || {})); /* bộ 12 câu mẫu cũ */ if (!mau) v.test.sets = [{ id: 'mau', exam: '', name: 'Đề mẫu', questions: v.test.questions }]; delete v.test.questions; }

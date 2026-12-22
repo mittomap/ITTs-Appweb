@@ -3943,3 +3943,7 @@ button.afi-prog{cursor:pointer}
 .g-mos .acts{margin-top:10px}
 .gf-hpd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:12px;font-size:14px}.gf-hpd .sh-seg{flex-wrap:wrap}
 .gf-test>.btn.b-r{justify-self:start}
+/* Khung tóm tắt trước khi mở Zalo (A.zaloGo, 22/12/2026) */
+.dlg-zalo > .dlg-acts:empty{display:none}
+.dlg-zalo .z-sum{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px;line-height:1.5;background:var(--soft);border-radius:12px;padding:12px 14px;margin:10px 0 14px;max-height:40vh;overflow:auto;text-align:left}
+.dlg-zalo .z-acts .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
