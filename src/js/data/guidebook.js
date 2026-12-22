@@ -251,7 +251,7 @@
           I('Danh hiệu', 'Danh hiệu đang đeo và số danh hiệu đã sưu tầm. Xem bộ sưu tập để đổi.', 'text:Xem bộ sưu tập'),
           I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày, bao nhiêu buổi.', 'text:Tài khoản của tôi'),
           I('Gia hạn', 'Gia hạn sớm để học liền mạch, hạn mới cộng nối tiếp hạn cũ.', 'text:Gia hạn')
-        ], 'Mỗi khóa có hạn riêng tính từ ngày mua khóa đó. Module đã mua là của bạn vĩnh viễn, dùng được khi còn ít nhất một khóa còn hạn.', '#/ho-so'),
+        ], 'Mỗi khóa có hạn riêng tính từ ngày mua khóa đó; khóa đang mở dần (TOEIC) tính từ ngày mở đủ bài. Module đã mua là của bạn vĩnh viễn, dùng được khi còn ít nhất một khóa còn hạn.', '#/ho-so'),
       P(H, 'Hồ sơ và mua khóa', 'danh-hieu', 'Danh hiệu',
         'Xong buổi, xong khóa, đạt điểm thi thử là có danh hiệu. Chọn một danh hiệu để đeo cạnh tên.', [
           I('Danh hiệu đang đeo', 'Hiện cạnh tên bạn ở Hồ sơ và Trang chủ.', 'titles-wear'),

@@ -39,6 +39,10 @@ Module: `A.MODULES`, `A.MODULE_PRICE` ở `views/modules.js`. Được tư vấn
 - Mục tiêu, ngày thi: `store.get().profile` (`target`, `examDate`); lịch học mỗi ngày: `views/plan.js`. Đọc và ghi vào đây, không tạo bộ thứ hai.
 - `A.oddsBlock` (`plan.js`, Nhà tiên tri) là tỷ lệ đậu theo điểm đề VSTEP đã làm. "Khả năng đạt" lúc mua là số khác: đặt tên hàm và chữ khác nhau.
 
+## Thời hạn khóa đang mở dần
+
+Mặc định hạn tính từ ngày mua. Kỳ thi ghi trong `A.RULES.termOpenEx` (admin › Quy tắc học, hiện là TOEIC) thì hạn tính từ ngày khóa mở đủ bài: `COURSES[].openDate` (admin › Khóa học, ô Ngày mở đủ bài; trống = chưa đủ). Trọn bộ tính từ khóa mở sau cùng của lộ trình. Hàm ở `account.js`: `A.termInfo` (ngày bắt đầu tính), `A.endTx` (chữ hạn dùng), `A.termNote(kỳ thi)` (câu "hạn tính từ..."). Chữ hiện hạn luôn đi qua `A.endTx`, không viết `A.fmtDate(x.end)` cho khóa. Kiểm: `node scripts/term-test.js` (cần cổng 8765).
+
 ## Giá
 
 **Giá riêng theo kỳ thi (22/12/2026):** mỗi gói trong `A.APP_PLANS` có thể có `priceBy: { TOEIC: 790000 }`; kỳ thi không ghi thì theo `price`. Luôn lấy gói qua `A.coursePlans(exam)`, `A.bundlePlans(exam)`, `A.planOf(id, exam)`, `A.planFor(P, exam)`, không đọc thẳng `A.APP_PLANS[i].price`; gói trả về là bản sao nên so bằng `id`. `A.bundleQuote(P, exam)` tự đổi sang giá của kỳ thi. Early bird của kỳ thi có giá riêng: giảm cùng số tiền. Bên web: `sync-from-app.js` + `render.js` phải đọc `priceBy`.
