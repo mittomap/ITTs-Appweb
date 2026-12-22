@@ -30,7 +30,7 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
     await p.shut(); return p;
   };
   const look = (p) => p.evaluate(() => { const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && getComputedStyle(e).visibility !== 'hidden'; }, v = document.querySelector('#view') || document.querySelector('#full') || document.body, all = [...document.querySelectorAll('a[href^="#/"]')].filter(vis);
-    return { nf: /Không tìm thấy trang/.test(v.innerText), len: v.innerText.trim().length, head: [...document.querySelectorAll('h1,h2')].filter(vis).slice(0, 3).map((x) => x.innerText).join(' '), out: all.length || document.querySelectorAll('[aria-label*="Thoát"],[aria-label*="Quay lại"]').length,
+    return { hole: (document.body.innerText.match(/\{[a-z]{1,8}\}|\bundefined\b|\bNaN\b/) || [''])[0], nf: /Không tìm thấy trang/.test(v.innerText), len: v.innerText.trim().length, head: [...document.querySelectorAll('h1,h2')].filter(vis).slice(0, 3).map((x) => x.innerText).join(' '), out: all.length || document.querySelectorAll('[aria-label*="Thoát"],[aria-label*="Quay lại"]').length,
       L: all.map((a) => ({ to: a.getAttribute('href'), t: (a.getAttribute('aria-label') || a.innerText).replace(/\s+/g, ' ').trim().slice(0, 60) })) }; });
 
   const walk = async (who) => {
@@ -38,6 +38,7 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
     while (Q.length && n < 60) {
       const [h, from, tx] = Q.shift(), w = `${who}: ở ${from} bấm "${tx}" (${h})`; n++;
       if (from) await p.hop(from); const a0 = await p.at(); if (h !== '#/') await p.hop(h); const i = await look(p), a1 = await p.at();
+      check(!i.hole, `· ${w} có chữ chưa điền: ${i.hole}`);
       check(!i.nf, `· ${w} tới trang không tồn tại`); check(i.len > 40, `· ${w} ra trang trống`); check(i.out > 0, `· ${w} vào rồi không có lối ra`);
       const want = EX.filter((x) => tx.includes(x)); if (want.length === 1 && EX.some((x) => i.head.includes(x))) check(i.head.includes(want[0]), `· ${w} mở nhầm kỳ thi: ${i.head.slice(0, 60)}`);
       check(!p.errs.length, `· ${w} lỗi JS ${p.errs.splice(0)[0]}`);

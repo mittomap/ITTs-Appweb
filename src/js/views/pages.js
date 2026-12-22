@@ -554,7 +554,7 @@
           const G = A.auth && A.auth.guest, gt = A.guestTrim(S, (s) => A.sessionOpen(c.id, s.id)); /* khách: buổi học thử + 2 buổi khóa + dòng +N (login.js) */
           /* Danh sách dài: hiện các buổi đã mở + 3 buổi kế, phần còn lại sau nút Xem đủ */
           const lastOn = S.reduce((n, s, i) => (A.sessionOpen(c.id, s.id) && A.sessionUnlocked(i, S) ? i : n), 0), cut = G || allSes || S.length <= lastOn + 6 ? S.length : lastOn + 4;
-          main = `<div class="path">${(G ? gt.show : S.slice(0, cut)).map((s) => sessionRow(s, S.indexOf(s), S)).join('')}${G ? A.guestMore(gt.more + UP.length, 'buổi', ` data-checkout="${esc(c.id)}"`) : ''}${cut < S.length ? `<button type="button" class="btn b-o" data-allses style="align-self:center">${esc(A.uiTx('sesAll', { n: S.length + UP.length }))}</button>` : ''}${(G || cut < S.length ? [] : UP).map((u) => `
+          main = `<div class="path">${(G ? gt.show : S.slice(0, cut)).map((s) => sessionRow(s, S.indexOf(s), S)).join('')}${G ? A.guestMore(gt.more + UP.length, 'buổi', ` data-checkout="${esc(c.id)}"`) : ''}${cut < S.length ? `<button type="button" class="btn b-o" data-allses style="align-self:center">${esc(A.uiTx('sesShowAll', { n: S.length + UP.length }))}</button>` : ''}${(G || cut < S.length ? [] : UP).map((u) => `
             <div class="sess locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(16)}</span></span><div class="tx"><span class="k">Buổi ${u.no} · Sắp mở</span><b>${esc(u.title)}</b><small>${esc(u.focus)}</small></div></div>`).join('')}</div>`;
         } else if (filter === 'info') {
           main = A.courseDetail(c, allSes);
