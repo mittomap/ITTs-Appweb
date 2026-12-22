@@ -36,7 +36,7 @@
     };
     const rangeOf = (g) => clock(g.from) + ' đến ' + (+g.to > 0 ? clock(g.to) : 'hết');
     const timeF = (path, label, i, w, hint) => { const id = X.fid(), v = gv(path); return `<div class="st-f sm st-tvt"><label for="${id}">${label}</label><input id="${id}" class="st-in mono" inputmode="decimal" data-tvt="${PA(path)}" value="${w === 'to' && !(+v > 0) ? '' : clock(v)}" placeholder="${w === 'to' ? 'hết video' : '0:00'}"><button type="button" class="st-chip" data-tva="stamp" data-sp="${PA(path)}">${I.pin} Lấy mốc <span data-tvnow></span></button>${hint ? `<small class="st-hint">${hint}</small>` : ''}</div>`; };
-    const linkTx = (u, own) => { const s = String(u || '').trim(); if (!s) return own ? '' : '<span class="st-mute">Dán link video YouTube của bài. Video để “Không công khai” vẫn dùng được, miễn là cho phép nhúng. Để không có quảng cáo: đăng trên kênh của trung tâm, không bật kiếm tiền, không dùng nhạc hay hình có bản quyền. Video của kênh khác có thể bị YouTube chèn quảng cáo.</span>'; const y = tv.ytId(s); return y ? `<span class="st-tvok">${I.ok} Đã nhận video YouTube, mã ${esc(y)}</span>` : tv.isFile(s) ? `<span class="st-tvok">${I.ok} File video trong app</span>` : `<span class="st-tvbad">${I.warn} Chưa nhận ra link YouTube. Mở video, bấm Chia sẻ, sao chép link rồi dán lại.</span>`; };
+    const linkTx = (u, own) => { const s = String(u || '').trim(); if (!s) return own ? '' : '<span class="st-mute">Dán link video YouTube của bài. Video để “Không công khai” vẫn dùng được, miễn là cho phép nhúng. Muốn ít quảng cáo: đăng trên kênh của trung tâm, không bật kiếm tiền, không dùng nhạc hay hình có bản quyền. YouTube vẫn có quyền tự chèn, muốn chắc chắn không có thì dùng link file mp4.</span>'; const y = tv.ytId(s); return y ? `<span class="st-tvok">${I.ok} Đã nhận video YouTube, mã ${esc(y)}</span>` : tv.isFile(s) ? `<span class="st-tvok">${I.ok} File video trong app</span>` : `<span class="st-tvbad">${I.warn} Chưa nhận ra link YouTube. Mở video, bấm Chia sẻ, sao chép link rồi dán lại.</span>`; };
     const linkF = (path, label, o) => { const id = X.fid(); return `<div class="st-f wide"><label for="${id}">${label}</label><input id="${id}" class="st-in" data-sp="${PA(path)}" data-tvlink="${o && o.own ? 1 : 0}" value="${esc(gv(path) || '')}" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false"><small class="st-hint" data-tvlinkm>${linkTx(gv(path), o && o.own)}</small>${o && o.own ? `<button type="button" class="st-drop" data-sa="unset" data-sp="${PA(path)}" title="Dùng lại video chung">${I.x}</button>` : ''}</div>`; };
 
     function segHTML(p, q, S, i) {
@@ -115,7 +115,7 @@
       const t = Math.round(nowT() * 10) / 10, same = S.filter((g) => (tv.srcOf(q, g) || {}).key === P.key);
       if (same.some((g) => g.ask && Math.abs((+g.to || -9) - t) < 1)) return X.toast('Đã có điểm chạm ở ' + clock(t) + '.');
       P.pl.pause(); X.snap(); const ng = { id: newId(S), name: '', note: '', from: 0, to: t, ask: X.SUBTPL('mc') };
-      const g = same.find((x) => t > (+x.from || 0) + 0.5 && (!(+x.to > 0) || t < +x.to - 0.5));
+      /* đoạn giải thích riêng (không có câu hỏi, có đoạn khác trỏ tới) thì không cắt */ const refs = new Set([].concat(...S.map((x) => [x.goOk, x.goNo].concat(Array.isArray(x.goBy) ? x.goBy : [])))), g = same.filter((x) => x.ask || !x.next || !refs.has(x.id)).find((x) => t > (+x.from || 0) + 0.5 && (!(+x.to > 0) || t < +x.to - 0.5));
       if (g) { ng.from = +g.from || 0; ng.name = g.name; ng.note = g.note; g.name = ''; g.note = ''; g.from = t; if (g.src) ng.src = g.src; S.forEach((x) => { ['goOk', 'goNo', 'next'].forEach((f) => { if (x[f] === g.id) x[f] = ng.id; }); if (Array.isArray(x.goBy)) x.goBy = x.goBy.map((y) => (y === g.id ? ng.id : y)); }); S.splice(S.indexOf(g), 0, ng); }
       else { const l = same[same.length - 1]; ng.from = l ? Math.min(+l.to || 0, t) : 0; S.push(ng); }
       open = ng.id; scrollTo = ng.id; X.changed(true); X.toast('Đã thêm điểm chạm ở ' + clock(t) + '. Soạn câu hỏi ở bên trái, rồi phát tiếp tới chỗ sau.');
@@ -158,9 +158,9 @@
       /* Mỗi câu trả lời chưa có đoạn giải thích riêng: thêm một đoạn ngay sau đoạn hỏi, nối sẵn đường đi rồi về chỗ bài giảng đang tới */
       if (a === 'exps') {
         const q = gv(p.slice(0, -2)), S = q.segs, i = p[p.length - 1], g = S[i], k = g.ask, to = (x) => { const t = tv.target(q, i, x); return t < 0 ? '@het' : t === i ? (S[i + 1] ? S[i + 1].id : '@het') : S[t].id; };
-        const need = tv.outs(g).filter((x) => !tv.hasOwn(q, i, x)).map((x) => ({ x, next: to(x) })); X.snap();
+        const whyTx = (y, x) => (x.opt != null && (y.whyBy || [])[x.opt]) || k.ex || ''; const need = tv.outs(g).filter((x) => !tv.hasOwn(q, i, x)).map((x) => ({ x, next: to(x) })); X.snap();
         const made = []; need.forEach(({ x, next }) => {
-          const o = x.opt == null ? '' : k.kind === 'tf' ? ['Đúng', 'Sai'][x.opt] : k.opts[x.opt] || 'phương án ' + 'ABCDEFGH'[x.opt], n = { id: newId(S.concat(made)), name: x.ok ? (o ? o + ': vì sao đúng' : 'Vì sao đúng') : o ? o + ': vì sao chưa đúng' : 'Chỗ hay nhầm', note: '', from: 0, to: 0, next };
+          const o = x.opt == null ? '' : k.kind === 'tf' ? ['Đúng', 'Sai'][x.opt] : k.opts[x.opt] || 'phương án ' + 'ABCDEFGH'[x.opt], n = { id: newId(S.concat(made)), note: whyTx(g, x), name: x.ok ? (o ? o + ': vì sao đúng' : 'Vì sao đúng') : o ? o + ': vì sao chưa đúng' : 'Chỗ hay nhầm', from: 0, to: 0, next };
           if (x.opt == null) g[x.ok ? 'goOk' : 'goNo'] = n.id; else { const len = k.kind === 'tf' ? 2 : k.opts.length; g.goBy = Array.from({ length: len }, (_, j) => (g.goBy || [])[j] || ''); g.goBy[x.opt] = n.id; } made.push(n);
         });
         S.splice(i + 1, 0, ...made); X.toast('Đã thêm ' + made.length + ' đoạn giải thích. Đặt giờ bắt đầu, giờ dừng cho từng đoạn.'); return X.changed(true);

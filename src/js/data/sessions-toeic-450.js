@@ -21,7 +21,7 @@
                 { id: 'm1c', name: 'Vì sao không chọn managerial', note: 'Managerial là tính từ, cần một danh từ ngay sau: the managerial team.', from: 38, to: 52, next: 'm2' },
                 { id: 'm1d', name: 'Vì sao không chọn managed', note: 'Câu đã có động từ chính là signed. Chỗ trống cần người ký: manager.', from: 52, to: 65, next: 'm2' },
                 { id: 'm2', name: 'Tính từ đứng trước danh từ', note: 'a / an / the + tính từ + danh từ: a successful meeting, a new office.', from: 65, to: 76,
-                  ask: { kind: 'tf', p: 'Câu này viết đúng.', s: 'She gave a clearly answer.', a: false, ex: 'Trước danh từ answer cần tính từ: a clear answer.' }, goBy: ['m2a', 'm2b'] },
+                  ask: { kind: 'tf', p: 'Câu dưới đây viết đúng hay sai?', s: 'She gave a clearly answer.', a: false, ex: 'Trước danh từ answer cần tính từ: a clear answer.' }, goBy: ['m2a', 'm2b'] },
                 { id: 'm2a', name: 'Vì sao câu này chưa đúng', note: 'Clearly là trạng từ. Trước danh từ answer cần tính từ: a clear answer.', from: 76, to: 88, next: 'm3' },
                 { id: 'm2b', name: 'Chỗ sai là clearly', note: 'Trước danh từ answer phải là tính từ clear.', from: 88, to: 96, next: 'm3' },
                 { id: 'm3', name: 'Trạng từ đi với động từ', note: 'Trạng từ nói rõ việc được làm như thế nào: checks the report carefully.', from: 96, to: 107,
@@ -32,47 +32,47 @@
                   ask: { kind: 'hot', p: 'Chạm vào từ dùng sai từ loại.', s: 'The new [[assist]] answered the phone politely.', ex: 'Assist là động từ. Ở đây cần danh từ chỉ người: assistant.' }, goOk: 'm4b', goNo: 'm4a' },
                 { id: 'm4a', name: 'Nhìn vào từ ngay sau new', note: 'Assist là động từ (giúp). Ở đây cần danh từ chỉ người: assistant (trợ lý).', from: 142, to: 155, next: 'm5' },
                 { id: 'm4b', name: 'Đúng từ cần sửa', note: 'The new assistant answered the phone politely.', from: 155, to: 164, next: 'm5' },
-                { id: 'm5', name: 'Nhìn đuôi để đoán từ loại', note: '-ment, -tion, -sion: danh từ. -ful, -ive, -al: tính từ. -ly: thường là trạng từ.', from: 164, to: 176,
+                { id: 'm5', name: 'Nhìn đuôi để đoán từ loại', note: '-ment, -tion, -sion: danh từ. -ful, -ive, -al: tính từ. -ly: thường là trạng từ.', from: 164, to: 177,
                   ask: { kind: 'ms', p: 'Những từ nào là danh từ? Chọn tất cả.', opts: ['payment', 'helpful', 'decision', 'quickly'], a: [0, 2], ex: 'Payment và decision là danh từ. Helpful là tính từ, quickly là trạng từ.' }, goOk: 'm5b', goNo: 'm5a' },
-                { id: 'm5a', name: 'Hai danh từ cần tìm', note: 'Danh từ: payment, decision. Helpful là tính từ, quickly là trạng từ.', from: 176, to: 186, next: 'm6' },
-                { id: 'm5b', name: 'Payment và decision', note: 'Hai đuôi hay gặp của danh từ: -ment, -sion.', from: 186, to: 193, next: 'm6' },
-                { id: 'm6', name: 'Ghép cả ba lại', note: 'Sau the là danh từ. Từ nói rõ cách đọc là trạng từ.', from: 193, to: 203,
+                { id: 'm5a', name: 'Hai danh từ cần tìm', note: 'Danh từ: payment, decision. Helpful là tính từ, quickly là trạng từ.', from: 177, to: 187, next: 'm6' },
+                { id: 'm5b', name: 'Payment và decision', note: 'Hai đuôi hay gặp của danh từ: -ment, -sion.', from: 187, to: 194, next: 'm6' },
+                { id: 'm6', name: 'Ghép cả ba lại', note: 'Sau the là danh từ. Từ nói rõ cách đọc là trạng từ.', from: 194, to: 204,
                   ask: { kind: 'fill', p: 'Bấm từ để điền vào chỗ trống', s: 'Please read the {{1}} {{2}}.', blanks: [['instructions', [], ['instruct']], ['carefully', [], ['careful']]], ex: 'Sau the cần danh từ: instructions. Nói rõ cách đọc: carefully.' }, goOk: 'm6b', goNo: 'm6a' },
-                { id: 'm6a', name: 'Tìm danh từ trước, rồi tới trạng từ', note: 'Sau the cần danh từ instructions. Nói rõ cách đọc thì dùng carefully.', from: 203, to: 212, next: 'm7' },
-                { id: 'm6b', name: 'Câu hoàn chỉnh', note: 'Please read the instructions carefully: vui lòng đọc kỹ hướng dẫn.', from: 212, to: 220, next: 'm7' },
-                { id: 'm7', name: 'Câu cuối: tự viết', note: 'Decide là động từ. Sau We made a cần danh từ.', from: 220, to: 229,
-                  ask: { kind: 'open', p: 'Viết dạng đúng của decide: We made a ___.', a: 'decision', acc: [], ex: 'Sau a cần danh từ. Danh từ của decide là decision.' }, goOk: 'm7b', goNo: 'm7a' },
-                { id: 'm7a', name: 'Sau a cần danh từ', note: 'Danh từ của decide là decision: We made a decision.', from: 229, to: 239, next: 'm8' },
-                { id: 'm7b', name: 'Đúng danh từ cần tìm', note: 'We made a decision: chúng tôi đã đưa ra một quyết định.', from: 239, to: 246, next: 'm8' },
-                { id: 'm8', name: 'Ba câu hỏi trước khi chọn', note: 'Ngay sau chỗ trống có danh từ? Phía trước là the, a, an? Từ cần điền nói rõ cách làm?', from: 246, to: 262 }
+                { id: 'm6a', name: 'Tìm danh từ trước, rồi tới trạng từ', note: 'Sau the cần danh từ instructions. Nói rõ cách đọc thì dùng carefully.', from: 204, to: 213, next: 'm7' },
+                { id: 'm6b', name: 'Câu hoàn chỉnh', note: 'Please read the instructions carefully: vui lòng đọc kỹ hướng dẫn.', from: 213, to: 221, next: 'm7' },
+                { id: 'm7', name: 'Câu cuối: tự viết', note: 'Decide là động từ. Sau We made a cần danh từ.', from: 221, to: 230,
+                  ask: { kind: 'open', p: 'Viết dạng đúng của decide: We made a ___.', a: 'decision', acc: ['a decision', 'We made a decision'], ex: 'Sau a cần danh từ. Danh từ của decide là decision.' }, goOk: 'm7b', goNo: 'm7a' },
+                { id: 'm7a', name: 'Sau a cần danh từ', note: 'Danh từ của decide là decision: We made a decision.', from: 230, to: 240, next: 'm8' },
+                { id: 'm7b', name: 'Đúng danh từ cần tìm', note: 'We made a decision: chúng tôi đã đưa ra một quyết định.', from: 240, to: 247, next: 'm8' },
+                { id: 'm8', name: 'Ba câu hỏi trước khi chọn', note: 'Ngay sau chỗ trống có danh từ? Phía trước là the, a, an? Từ cần điền nói rõ cách làm?', from: 247, to: 263 }
               ],
               ex: 'Nhìn từ đứng ngay trước và ngay sau chỗ trống để biết cần từ loại nào.' }
           ] },
         { key: 'video2', name: 'Demo dài', title: 'Demo: một video dài, dừng hỏi 10 lần', mins: 7,
-          tips: ['Cách thử: để video chạy, tới chấm trên thanh hành trình thì video dừng và câu hỏi trượt lên.', 'Bấm chấm đã trả lời để xem lại đoạn đó, xong bài giảng tự về chỗ đang học.', 'Bấm 1x để đổi tốc độ. Chọn sai câu 2 hoặc câu 8 để đọc lời giải thích riêng cho đáp án đó.'],
+          tips: ['Cách thử: để video chạy, tới chấm trên thanh hành trình thì video dừng và câu hỏi trượt lên.', 'Bấm chấm đã trả lời để xem lại đoạn đó, xong bài giảng tự về chỗ đang học.', 'Bấm 1x để đổi tốc độ. Chọn sai câu 2, 8 hoặc 10 để đọc lời giải thích riêng cho đáp án đó. Trả lời sai câu 5 để thử kiểu xem lại đoạn rồi làm lại.'],
           pages: [
-            { kind: 'tvideo', p: 'Demo: video dài có người thật, 10 điểm tương tác', src: 'assets/toeic/mau-video-dai.mp4',
+            { kind: 'tvideo', p: 'Demo: video dài có người thật, 10 điểm tương tác', instr: 'Có {n} điểm tương tác. Phần này giải thích bằng chữ ngay dưới video; bấm chấm trên hành trình để xem lại từng đoạn.', src: 'assets/toeic/mau-video-dai.mp4',
               segs: [
                 { id: 'g1', name: 'Trạng từ nói rõ cách làm', note: 'Adverbs (trạng từ) thường đi với động từ và trả lời câu hỏi how: làm như thế nào?', from: 0, to: 60.9,
                   ask: { kind: 'hot', p: 'Thầy vừa nói: He speaks quickly! Chạm vào trạng từ trong câu.', s: 'He speaks [[quickly]].', ex: 'Quickly cho biết người đó nói như thế nào.' } },
                 { id: 'g2', name: 'Câu hỏi how', note: 'Quickly nói rõ cho động từ speak. Hỏi how thì trả lời bằng trạng từ.', from: 60.9, to: 87.6,
                   ask: { kind: 'mc', p: 'How does the turtle move? (Con rùa đi như thế nào?)', opts: ['Slow', 'Slowly', 'Turtle'], a: 1, ex: 'Hỏi cách đi thì trả lời bằng trạng từ: slowly.' }, whyBy: ['Slow là tính từ: a slow turtle. Hỏi cách đi thì cần trạng từ slowly.', 'Slowly nói rõ con rùa đi như thế nào.', 'Turtle là con rùa, chưa trả lời câu hỏi đi như thế nào.'] },
                 { id: 'g3', name: 'Hai dấu hiệu của trạng từ', note: 'Trạng từ hay có đuôi -ly và bổ nghĩa cho động từ.', from: 87.6, to: 108.2,
-                  ask: { kind: 'ms', p: 'Theo thầy, trạng từ thường có đặc điểm nào? Chọn tất cả ý đúng.', opts: ['Có đuôi -ly', 'Bổ nghĩa cho động từ', 'Luôn đứng đầu câu'], a: [0, 1], ex: 'Thầy tóm tắt hai điểm: -ly ending và modify a verb.' } },
+                  ask: { kind: 'ms', p: 'Theo thầy, trạng từ thường có đặc điểm nào? Chọn tất cả ý đúng.', opts: ['Có đuôi -ly', 'Bổ nghĩa cho động từ', 'Luôn đứng đầu câu'], a: [0, 1], ex: 'Thầy tóm tắt hai điểm: có đuôi -ly (ending) và bổ nghĩa cho động từ (modify a verb).' } },
                 { id: 'g4', name: 'Really làm tính từ mạnh hơn', note: 'Really là trạng từ hay gặp, đứng trước tính từ để nhấn mạnh.', from: 108.4, to: 142.5,
-                  ask: { kind: 'tf', p: 'Really là trạng từ, dùng để làm tính từ mạnh hơn.', s: '', a: true, ex: 'Really is an amplifier: it makes adjectives stronger.' }, whyBy: ['', 'Thầy vừa viết trên bảng: Really is an amplifier, it makes adjectives stronger.'] },
+                  ask: { kind: 'tf', p: 'Really là trạng từ, dùng để làm tính từ mạnh hơn.', s: '', a: true, ex: 'Really giống nút tăng âm lượng: làm tính từ đứng sau mạnh hơn. Really kind là rất tốt bụng.' }, whyBy: ['', 'Câu này đúng. Trên bảng ghi really makes adjectives stronger: làm tính từ mạnh hơn. Really kind là rất tốt bụng.'] },
                 { id: 'g5', name: 'Khi cool chưa đủ mạnh', note: 'Cool là tính từ tả người: He is a cool guy.', from: 142.5, to: 157.1,
-                  ask: { kind: 'open', p: 'Thêm một trạng từ để cool mạnh hơn: That guy is ___ cool.', a: 'really', acc: ['very', 'so'], ex: 'That guy is really cool. Very cool cũng được.' } },
+                  ask: { kind: 'open', p: 'Thêm một trạng từ để cool mạnh hơn: That guy is ___ cool.', a: 'really', acc: ['very', 'so'], ex: 'That guy is really cool. Very cool cũng được.' }, goNo: '@lai' },
                 { id: 'g6', name: 'Nói really mạnh hơn để nhấn', note: 'Nói nhấn vào really là để cho thấy cảm xúc mạnh hơn.', from: 157.1, to: 191.8,
                   ask: { kind: 'dd', p: 'Chọn từ đúng cho mỗi ô', s: 'She is a {{1}} talented {{2}}.', blanks: [['really', ['real']], ['actress', ['act']]], ex: 'Really đứng trước tính từ talented; sau tính từ là danh từ actress.' } },
                 { id: 'g7', name: 'Tập nghe từ really', note: 'Xem phim, để ý người ta dùng really với tính từ nào.', from: 191.8, to: 211.8,
                   ask: { kind: 'hot', p: 'Chạm vào từ làm good mạnh hơn.', s: 'You will be [[really]] good at English.', ex: 'Really đứng trước tính từ good để nhấn mạnh.' } },
                 { id: 'g8', name: 'Câu này đang thiếu gì?', note: 'Cô Jill viết quảng cáo bán đồ: I am selling table.', from: 211.9, to: 236.8,
-                  ask: { kind: 'mc', p: 'I am selling table. Câu này thiếu gì?', opts: ['Một động từ', 'Một từ như a, the, this trước table', 'Một trạng từ'], a: 1, ex: 'Table đếm được, số ít nên cần a, the hoặc this đứng trước.' }, whyBy: ['Câu đã có động từ am selling. Chỗ thiếu nằm ngay trước table.', 'Đúng, thầy gọi nhóm từ này là determiner: a, an, the, this, his, her.', 'Trạng từ nói rõ cách làm, câu này chưa cần. Chỗ thiếu nằm ngay trước table.'] },
+                  ask: { kind: 'mc', p: 'I am selling table. Câu này thiếu gì?', opts: ['Một động từ', 'Một từ như a, the, this trước table', 'Một trạng từ'], a: 1, ex: 'Table đếm được, số ít nên cần a, the hoặc this đứng trước.' }, whyBy: ['Câu đã có động từ am selling. Chỗ thiếu nằm ngay trước table.', 'Table đếm được, số ít nên cần một từ đứng trước: a table, the table, this table.', 'Trạng từ nói rõ cách làm, câu này chưa cần. Chỗ thiếu nằm ngay trước table.'] },
                 { id: 'g9', name: 'Thêm tính từ cho hay hơn', note: 'a / the / this + tính từ + danh từ: this blonde wood table.', from: 236.8, to: 302,
                   ask: { kind: 'fill', p: 'Bấm từ để điền vào chỗ trống', s: 'I am selling {{1}} strong, {{2}} table.', blanks: [['this', [], ['quickly']], ['beautiful', [], ['beautifully']]], ex: 'This đứng đầu cụm; trước danh từ table cần tính từ beautiful.' } },
                 { id: 'g10', name: 'Hoàn thành quảng cáo', note: 'I am selling this strong, beautiful blonde wood table and six matching wood chairs.', from: 302, to: 0,
-                  ask: { kind: 'mc', p: 'Cô Jill bán thêm gì ngoài cái bàn?', opts: ['Sáu cái ghế', 'Một cái tủ', 'Một cái đèn'], a: 0, ex: 'And six matching wood chairs: và sáu cái ghế gỗ cùng bộ.' }, whyBy: ['', 'Cô viết thêm six matching wood chairs: sáu cái ghế gỗ cùng bộ.', 'Cô viết thêm six matching wood chairs: sáu cái ghế gỗ cùng bộ.'] }
+                  ask: { kind: 'mc', p: 'Cô Jill bán thêm gì ngoài cái bàn?', opts: ['Sáu cái ghế', 'Một cái tủ', 'Một cái đèn'], a: 0, ex: 'And six matching wood chairs: và sáu cái ghế gỗ cùng bộ.' }, whyBy: ['', 'Cô không nhắc tới tủ. Cô viết thêm six matching wood chairs: sáu cái ghế gỗ cùng bộ.', 'Cô không nhắc tới đèn. Chairs là ghế: six matching wood chairs.'] }
               ],
               ex: 'Tính từ nói về danh từ, trạng từ nói rõ cách làm hoặc làm tính từ mạnh hơn.' }
           ] }
@@ -97,7 +97,7 @@
         { key: 'arrange', name: 'Chạm, xếp', title: 'Demo: các dạng chạm, xếp, nối', mins: 4,
           tips: ['Dùng được bằng chuột, chạm và bàn phím.'],
           pages: [
-            { kind: 'hot', instr: 'Demo Chạm chọn từ: chạm thẳng vào từ trong câu.', p: 'Từ nào dùng sai từ loại?', s: 'The new [[assist]] answered the phone politely.', ex: 'Sau The new cần danh từ chỉ người: assistant. Assist là động từ.' },
+            { kind: 'hot', instr: 'Demo Chạm chọn từ: chạm thẳng vào từ trong câu.', p: 'Từ nào dùng sai từ loại?', s: 'Our manager gave a very [[help]] talk yesterday.', ex: 'Trước danh từ talk cần tính từ: helpful. Help là động từ.' },
             { kind: 'cat', instr: 'Demo Phân loại: bấm thẻ rồi bấm nhóm để xếp.', p: 'Xếp mỗi từ vào đúng nhóm từ loại', groups: [['Danh từ', ['payment', 'employer']], ['Tính từ', ['helpful', 'active']], ['Trạng từ', ['quickly', 'recently']]], ex: 'Đuôi -ment, -er thường là danh từ; -ful, -ive thường là tính từ; -ly thường là trạng từ.' },
             { kind: 'match', instr: 'Demo Nối cặp: bấm một ô bên trái rồi bấm ô phù hợp bên phải.', p: 'Nối cụm động từ với nghĩa tiếng Việt', pairs: [['hold a cup', 'cầm một cái cốc'], ['point at a screen', 'chỉ vào màn hình'], ['lean against a wall', 'dựa vào tường'], ['load a truck', 'chất hàng lên xe tải']], ro: [2, 0, 3, 1], ex: 'Tranh Part 1 hay hỏi hành động của tay: hold, point at, load.' },
             { kind: 'order', instr: 'Demo Sắp xếp câu: bấm các ô chữ theo đúng thứ tự.', p: 'Sắp xếp thành câu đúng', bank: ['a room', 'The manager', 'for', 'booked', 'the meeting'], a: 'The manager booked a room for the meeting', dist: [], ex: 'Chủ ngữ + động từ + tân ngữ + for + mục đích.' }
@@ -136,7 +136,7 @@
                 { id: 'e1', name: 'Lần đầu dùng a / an, nhắc lại dùng the', note: 'I bought a printer. The printer is very fast.', from: 0, to: 12,
                   ask: { kind: 'dd', p: 'Chọn mạo từ cho mỗi ô', s: 'We hired {{1}} assistant last month. {{2}} assistant speaks Japanese.', blanks: [['an', ['a', 'the']], ['The', ['A', 'An']]], ex: 'Lần đầu nhắc tới: an assistant (âm đầu là nguyên âm). Nhắc lại: The assistant.' }, goOk: 'e3', goNo: 'e2' },
                 { id: 'e2', name: 'Xem lại: a hay an?', note: 'an office, an hour; a report, a uniform. Nghe âm đầu, không nhìn chữ cái.', from: 12, to: 22, next: 'e4' },
-                { id: 'e4', name: 'Thêm tính từ thì đặt ở đâu?', note: 'a / an / the + tính từ + danh từ: a new printer, an old printer. Đoạn này lấy từ video của Buổi 1.', src: 'assets/toeic/mau-re-nhanh.mp4', from: 65, to: 76, next: 'e3' },
+                { id: 'e4', name: 'Thêm tính từ thì đặt ở đâu?', note: 'a / an / the + tính từ + danh từ: a new printer, an old printer. Đoạn này lấy từ video của Buổi 1.', src: 'assets/toeic/mau-re-nhanh.mp4', from: 65, to: 72.9, next: 'e3' },
                 { id: 'e3', name: 'Danh từ không đếm được', note: 'information, equipment, advice: không dùng a / an, không thêm -s.', from: 22, to: 34,
                   ask: { kind: 'fill', p: 'Gõ dạng đúng của từ trong ngoặc', s: 'Please send me more {{1}} (information) about the hotel.', blanks: [['information', []]], ex: 'Information không đếm được nên không thêm -s.' }, goOk: '@het', goNo: 'e5' },
                 { id: 'e5', name: 'Tóm tắt', note: 'Đếm được số ít: cần a, an, the. Không đếm được: không dùng a, an, không thêm -s.', from: 34, to: 42 }
@@ -144,7 +144,7 @@
               ex: 'Đếm được số ít cần a, an hoặc the. Không đếm được thì không dùng a, an, không thêm -s.' }
           ] },
         { key: 'youtube', name: 'YouTube', title: 'Demo: bài giảng chạy từ link YouTube', mins: 3,
-          tips: ['Cách thử: bài này dán link YouTube, vẫn dừng hỏi và có thanh hành trình như video của app.', 'Video đăng trên kênh của trung tâm và không bật kiếm tiền thì không có quảng cáo.'],
+          tips: ['Cách thử: bài này dán link YouTube, vẫn dừng hỏi và có thanh hành trình như video của app.', 'Video này chạy từ YouTube nên có thể có quảng cáo. Hết quảng cáo thì bài giảng chạy tiếp, không lệch điểm dừng.'],
           pages: [
             { kind: 'tvideo', p: 'Demo: dán link YouTube là thành bài giảng tương tác', src: 'https://www.youtube.com/watch?v=1ufv53leV5E',
               segs: [

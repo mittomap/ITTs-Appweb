@@ -33,6 +33,9 @@
   };
   /* Câu trả lời này có đoạn giải thích riêng không */
   const hasOwn = (q, i, a) => { const S = segs(q), g = S[i] || {}, t = (a.opt != null ? arr(g.goBy)[a.opt] : '') || (a.ok ? g.goOk : g.goNo) || '', x = t && t[0] !== '@' ? S.find((y) => y.id === t) : null; return !!(x && !x.ask && x.next); };
+  const whyOf = (g, opt) => (opt != null ? String(arr(g.whyBy)[opt] || '') : '');
+  /* Lời giải thích bằng chữ cho câu trả lời: viết riêng theo phương án, rồi ghi chú của đoạn giải thích riêng, rồi giải thích chung */
+  const exOf = (q, g, a) => { const i = segs(q).indexOf(g), o = whyOf(g, a.opt); if (o) return o; if (hasOwn(q, i, a)) { const x = segs(q)[target(q, i, a)]; if (x && x.note) return x.note; } return (g.ask && g.ask.ex) || ''; };
   /* Mọi cách trả lời của một đoạn: [{ ok, opt }] */
   const outs = (g) => { const k = g.ask; if (!k) return [null]; if (k.kind === 'mc') return arr(k.opts).map((x, j) => ({ ok: j === k.a, opt: j })); if (k.kind === 'tf') return [0, 1].map((j) => ({ ok: (j === 0) === !!k.a, opt: j })); return [{ ok: true, opt: null }, { ok: false, opt: null }]; };
   /* Các đoạn tới được từ đoạn đầu; các đoạn từ đó đi được tới hết video */
@@ -201,11 +204,11 @@
     const prog = () => {
       const g = seg(), t = s.t == null ? from(g) : s.t, all = sum(M.length), k = M.indexOf(g), last = k < 0 ? Math.max(-1, ...M.map((x, n) => (s.ans[x.id] ? n : -1))) : k;
       const x = k < 0 ? sum(last + 1) : sum(k) + Math.max(0, Math.min(lenOf(g), t - from(g))), n = marks.filter((y) => s.ans[y.id]).length;
-      $('.tv-prog i').style.width = Math.min(100, x / all * 100) + '%'; $('.tv-time').textContent = mmss(x) + (M.every((y) => to(y) || durOf(y)) ? ' / ' + mmss(all) : '');
+      $('.tv-prog i').style.width = Math.min(100, x / all * 100) + '%'; $('.tv-time').textContent = k < 0 && !g.ask && lenOf(g) ? T('tvBrTime', 'Giải thích {a} / {b}', { a: mmss(Math.max(0, Math.min(lenOf(g), t - from(g)))), b: mmss(lenOf(g)) }) : mmss(x) + (M.every((y) => to(y) || durOf(y)) ? ' / ' + mmss(all) : '');
       $('.tv-cnt').textContent = marks.length ? T('tvCnt', '{n}/{t} câu', { n, t: marks.length }) : ''; drawLine();
     };
     const on = {
-      play() { if (!live()) return; wait = false; if (stage.dataset.ph !== 'play') { if (pl) pl.pause(); return; } /* đang hỏi: bấm vào video không chạy qua mốc */ clearTimeout(tapT); me.want = false; setPlay(true); if (!cue) drawNow(); },
+      play() { if (!live()) return; wait = false; if (cover.dataset.tvA === 'toggle') { cover.hidden = true; cover.dataset.tvA = 'start'; } if (stage.dataset.ph !== 'play') { if (pl) pl.pause(); return; } /* đang hỏi: bấm vào video không chạy qua mốc */ clearTimeout(tapT); me.want = false; setPlay(true); if (!cue) drawNow(); },
       pause() { if (live()) setPlay(false); }, wait() { wait = true; },
       end() { if (live() && inAd()) { const d = pl.dur(); setTimeout(() => { if (live() && pl && !me.playing && pl.dur() === d) { noAd = d; on.end(); } }, 3000); return; } if (live()) { setPlay(false); if (stage.dataset.ph === 'play') arrive(); } },
       err(c) { if (live()) fail(c); }
@@ -220,7 +223,7 @@
       if (s.nv || !src) return noVid();
       if (kb) $('[data-tv-a=toggle]').focus({ preventScroll: true });
       hold = near ? 0 : Date.now() + 12000; wait = false; me.want = true; clearInterval(poll); poll = setInterval(tick, 100);
-      clearTimeout(tapT); tapT = setTimeout(() => { if (live() && !me.playing && stage.dataset.ph === 'play') drawNow(T('tvTap', 'Chạm vào khung hình để phát. Nếu đang có quảng cáo thì bài học chạy ngay sau đó.')); }, 3500);
+      clearTimeout(tapT); tapT = setTimeout(() => { if (live() && !me.playing && stage.dataset.ph === 'play') { if (src.yt) drawNow(T('tvTap', 'Chạm vào khung hình để phát. Nếu đang có quảng cáo thì bài học chạy ngay sau đó.')); else { coverTx(T('tvTapF', 'Bấm để xem tiếp')); cover.disabled = false; cover.classList.remove('dim'); cover.dataset.tvA = 'toggle'; } } }, src.yt ? 3500 : 1500);
       fadeAt = back ? Date.now() : 0; if (same) { if (!near) pl.seek(start); pl.play(); }
       else { if (pl) { if (!!src.yt !== (plKey.slice(0, 3) === 'yt:')) { pl.kill(); pl = null; } } if (!pl) pl = tv.player(box, on, src); plKey = src.key; pl.open(src, start).then(() => { if (live() && pl) pl.rate(RATES[rateI]); }, () => live() && fail('net')); }
       if (same && rateI) pl.rate(RATES[rateI]);
@@ -264,7 +267,7 @@
     function see() { const z = A.zf ? A.zf() : 1, bar = document.querySelector('.l-top'), hd = bar && getComputedStyle(bar).position === 'sticky' ? bar.getBoundingClientRect().height : 0, r = stage.getBoundingClientRect(); if (r.top >= hd && r.bottom <= innerHeight) return; const d = r.height <= innerHeight - hd - 16 ? r.top - hd - (innerHeight - hd - r.height) / 2 : stage.dataset.ph === 'play' ? r.top - hd - 8 : r.bottom - innerHeight + 8; /* màn thấp: đang xem thì ưu tiên video, đang hỏi thì ưu tiên câu hỏi và nút */ window.scrollBy({ top: d / z, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
     const noCue = () => { cue = ''; stage.classList.remove('cue'); };
     function ask() {
-      clearInterval(poll); volBack(); noCue(); const g = seg(); if (s.ans[g.id]) s.qs[g.id] = A.qt.fresh(g.ask); /* xem lại đoạn rồi trả lời lại: ô trống, điểm vẫn tính lần đầu */
+      clearInterval(poll); volBack(); noCue(); s.fb = null; const g = seg(); if (s.ans[g.id]) s.qs[g.id] = A.qt.fresh(g.ask); /* xem lại đoạn rồi trả lời lại: ô trống, điểm vẫn tính lần đầu */
       settle(); stage.classList.remove('up'); void stage.offsetWidth; stage.classList.add('up'); /* các dòng câu hỏi hiện lần lượt, chỉ lần đầu */
       glide(true, () => { phase('ask'); askEl.hidden = false; drawAsk(); prog(); }, see); cb.save(); clearTimeout(upT); upT = setTimeout(() => stage.classList.remove('up'), 1500);
       const h = askEl.querySelector('.tv-qh'); if (h) h.focus({ preventScroll: true });
@@ -278,22 +281,26 @@
           : `<button type="button" class="btn btn-sm b-o" data-tv-a="replay">${icon.redo(15)} ${esc(T('tvReplay', 'Xem lại đoạn này'))}</button><button type="button" class="btn ${can ? 'b-g' : 'b-x'}" data-tv-a="send" ${can ? '' : 'disabled'}>${esc(T('tvSend', 'Trả lời'))}</button>`}</div>`;
     }
     let fbNow = null, fbAt = 0;
+    /* Phản hồi của câu vừa trả lời, dựng từ s.fb nên rời bài rồi quay lại vẫn thấy */
+    function mkFb() {
+      const g = seg(), f = s.fb, a = { ok: f.ok, opt: f.opt }, k = f.k < n ? f.k : -1, own = !f.last && k !== s.seg && hasOwn(q, s.seg, a);
+      fbNow = { ok: f.ok, k, own, why: whyOf(g, f.opt), u: g.ask.kind === 'mc' ? String(A.qt.userText(g.ask, stOf(g)) || '') : '', hide: !f.ok && !f.last && k === s.seg, left: Math.max(0, Math.round(own ? rule('tvBrSecs', 3) : rule(f.ok ? 'tvOkSecs' : 'tvNoSecs', f.ok ? 6 : 0))) };
+    }
     function answer() {
       const g = seg(), x = stOf(g); if (fbNow || !A.qt.done(g.ask, x)) return;
       const ok = A.qt.grade(g.ask, x), a = { ok, opt: optOf(g.ask, x) };
-      if (!s.ans[g.id]) { s.ans[g.id] = { ok, u: A.qt.userText(g.ask, x) }; s.order.push(g.id); }
+      if (!s.ans[g.id]) { s.ans[g.id] = { ok, u: A.qt.userText(g.ask, x), opt: a.opt }; s.order.push(g.id); }
       let k = target(q, s.seg, a), last = false;
       /* Trả lời sai nhiều lần cùng một câu: đi tiếp như khi đúng, không giữ học viên lại mãi (kể cả nhánh vòng qua đoạn giảng lại) */
       if (!ok) { s.wrong[g.id] = (s.wrong[g.id] || 0) + 1; if (s.wrong[g.id] >= rule('tvLoop', 3)) { last = true; k = okTarget(q, s.seg); } }
       /* Sai và phải xem lại chính đoạn này: chưa hiện đáp án để còn thử lại; có nút Đi tiếp cho ai không muốn xem lại */
-      const own = !last && k !== s.seg && hasOwn(q, s.seg, a), u = A.qt.userText(g.ask, x), why = a.opt != null ? String(arr(g.whyBy)[a.opt] || '') : '';
-      fbNow = { ok, k, own, why, u: a.opt != null ? String(u || '') : '', hide: !ok && !last && k === s.seg, left: Math.max(0, Math.round(own ? rule('tvBrSecs', 3) : rule(ok ? 'tvOkSecs' : 'tvNoSecs', ok ? 6 : 0))) };
+      s.fb = { id: g.id, ok, opt: a.opt, last, k }; mkFb();
       fbAt = Date.now(); stage.dataset.ph = 'fb'; drawAsk(fbNow); prog(); cb.save();
       see();
       const b = askEl.querySelector('[data-tv-a=next]'); if (b) b.focus({ preventScroll: true });
       if (fbNow.left) { clearInterval(cd); cd = setInterval(() => { if (!live() || !fbNow) return clearInterval(cd); if (document.hidden) return; /* sang tab khác: ngừng đếm */ fbNow.left--; if (fbNow.left <= 0) return cont(); const c = askEl.querySelector('.tv-cd'); if (c) c.textContent = ' (' + fbNow.left + ')'; }, 1000); }
     }
-    function cont() { clearInterval(cd); const f = fbNow; fbNow = null; if (!f) return; s.br = f.own ? { id: S[f.k].id, ok: f.ok, u: f.u } : null; go(f.k); }
+    function cont() { clearInterval(cd); const f = fbNow, x = s.fb; fbNow = null; s.fb = null; if (!f) return; s.br = f.own ? { id: S[f.k].id, ok: f.ok, ex: x ? exOf(q, seg(), x) : '' } : null; go(f.k); }
     const holdOn = () => { if (!fbNow || !fbNow.left) return; clearInterval(cd); fbNow.left = 0; const c = askEl.querySelector('.tv-cd'), h = askEl.querySelector('[data-tv-a=hold]'); if (c) c.textContent = ''; if (h) h.hidden = true; };
     /* Không mở được YouTube (mạng chặn, video bị gỡ, chủ video không cho nhúng): nói rõ, cho thử lại, hoặc làm câu hỏi không cần video */
     function fail(c) {
@@ -306,7 +313,7 @@
     function noVid() {
       const g = seg(); clearInterval(poll); if (!g.note && away()) return home(); if (g.ask && !g.note) return ask();
       settle(); phase('note'); askEl.hidden = false; stage.classList.add('up');
-      askEl.innerHTML = `<div class="tv-qb"><h4 class="tv-qh" tabindex="-1">${esc(g.name || T('tvSeg', 'Đoạn {n}', { n: s.seg + 1 }))}</h4><p>${esc(g.note || T('tvNoNote', 'Đoạn này chỉ có trong bài giảng.'))}</p></div><div class="tv-qf"><span></span><button type="button" class="btn b-r" data-tv-a="note">${esc(T('tvNext', 'Xem tiếp'))}</button></div>`;
+      askEl.innerHTML = `<div class="tv-qb"><h4 class="tv-qh" tabindex="-1">${esc(g.name || T('tvSeg', 'Đoạn {n}', { n: s.seg + 1 }))}</h4><p>${esc(g.note || (s.br && s.br.id === g.id && s.br.ex) || T('tvNoNote', 'Đoạn này chỉ có trong bài giảng.'))}</p></div><div class="tv-qf"><span></span><button type="button" class="btn b-r" data-tv-a="note">${esc(T('tvNext', 'Xem tiếp'))}</button></div>`;
     }
     const start = () => run(s.seg, s.t);
     el.addEventListener('click', (e) => {
@@ -319,7 +326,7 @@
       else if (a === 'toggle') { if (!pl) start(); else if (me.playing) pl.pause(); else { me.want = true; pl.play(); } }
       else if (a === 'back') { if (pl) { const t = Math.max(from(seg()), pl.time() - 10); volBack(); noCue(); drawNow(); s.t = t; hold = Date.now() + 12000; pl.seek(t); pl.play(); prog(); } }
       else if (a === 'rate') { rateI = (rateI + 1) % RATES.length; b.textContent = RATES[rateI] + 'x'; if (pl) pl.rate(RATES[rateI]); }
-      else if (a === 'mark') { const k = S.findIndex((g) => g.id === b.dataset.id); if (k >= 0 && s.ans[b.dataset.id]) { clearInterval(cd); fbNow = null; const r = away() ? s.ret : { id: s.sid, t: s.t }; s.ret = r.id === S[k].id || s.t == null ? null : r; run(k, from(S[k])); } }
+      else if (a === 'mark') { const k = S.findIndex((g) => g.id === b.dataset.id); if (k >= 0 && s.ans[b.dataset.id]) { clearInterval(cd); fbNow = null; s.fb = null; const r = away() ? s.ret : { id: s.sid, t: s.t }; s.ret = r.id === S[k].id || s.t == null ? null : r; run(k, from(S[k])); } }
       else if (a === 'send') answer();
       else if (a === 'next') cont();
       else if (a === 'skip') { const k = okTarget(q, s.seg); if (fbNow) fbNow.k = k === s.seg ? (s.seg + 1 < n ? s.seg + 1 : -1) : k; cont(); }
@@ -330,10 +337,12 @@
       else if (a === 'home') { if (away()) home(); }
       else if (a === 'note') { if (away()) home(); else if (seg().ask) ask(); else go(target(q, s.seg, null)); }
     });
+    /* Video của app: chạm khung hình để dừng, phát (khung YouTube tự lo) */
+    box.addEventListener('click', () => { if (!pl || plKey.slice(0, 3) === 'yt:' || stage.dataset.ph !== 'play') return; if (me.playing) pl.pause(); else { me.want = true; pl.play(); } });
     el.addEventListener('input', (e) => { const t = e.target; if (t.dataset.qin == null || fbNow) return; e.stopPropagation(); A.qt.input(seg().ask, stOf(seg()), t); const b = askEl.querySelector('[data-tv-a=send]'), can = A.qt.done(seg().ask, stOf(seg())); if (b) { b.disabled = !can; b.className = 'btn ' + (can ? 'b-g' : 'b-x'); } });
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.repeat) return e.preventDefault(); if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); e.stopPropagation(); answer(); } });
     prog();
-    if (s.ph === 'ask' && seg().ask) { drawNow(); coverTx(T('tvPaused', 'Bài giảng đang dừng')); cover.disabled = true; cover.classList.add('dim'); phase('ask'); askEl.hidden = false; drawAsk(); prog(); return; }
+    if (s.ph === 'ask' && seg().ask) { drawNow(); coverTx(T('tvPaused', 'Bài giảng đang dừng')); cover.disabled = true; cover.classList.add('dim'); phase('ask'); askEl.hidden = false; if (s.fb && s.fb.id === seg().id) { mkFb(); fbNow.left = 0; stage.dataset.ph = 'fb'; } drawAsk(fbNow); prog(); return; }
     if (was) return start(); /* trang vẽ lại khi đang xem (vd. đổi bé, mở mục lục): phát tiếp ngay chỗ cũ */
     const going = s.t != null && (s.seg > 0 || s.t > from(S[0]) + 1), len = Math.round(est(q) / 60);
     phase('idle'); drawNow(going ? '' : T('tvIntro', 'Bạn trả lời thế nào, bài giảng đi tiếp theo hướng đó.'));
@@ -343,7 +352,7 @@
   /* Xem xong: danh sách câu đã trả lời, đáp án, giải thích */
   function review(q, s) {
     const { esc, icon } = A, L = arr(s && s.order).map((id) => segs(q).find((g) => g.id === id)).filter((g) => g && g.ask);
-    return `<div class="q-body tv-wrap"><div class="tv-rv">${L.length ? L.map((g, i) => { const a = s.ans[g.id]; return `<div class="tv-rq ${a.ok ? 'ok' : 'no'}"><span class="tv-ic">${a.ok ? icon.check(15) : icon.x(15)}</span><div><b>${i + 1}. ${esc(g.ask.p || '')}</b>${g.ask.s ? `<p class="tv-rs">${esc(String(g.ask.s).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, ''))}</p>` : ''}<p>${a.ok ? '' : `<span class="tv-u">${esc(T('tvYou', 'Bạn chọn: {a}', { a: a.u || '–' }))}</span> · `}${esc(T('tvAns', 'Đáp án: {a}', { a: ansOf(g) }))}</p>${g.ask.ex ? `<p class="muted">${esc(g.ask.ex)}</p>` : ''}</div></div>`; }).join('') : `<p class="muted">${esc(T('tvNoAsk', 'Bạn đã xem hết bài giảng.'))}</p>`}</div>
+    return `<div class="q-body tv-wrap"><div class="tv-rv">${L.length ? L.map((g, i) => { const a = s.ans[g.id]; return `<div class="tv-rq ${a.ok ? 'ok' : 'no'}"><span class="tv-ic">${a.ok ? icon.check(15) : icon.x(15)}</span><div><b>${i + 1}. ${esc(g.ask.p || '')}</b>${g.ask.s ? `<p class="tv-rs">${esc(String(g.ask.s).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, ''))}</p>` : ''}<p>${a.ok ? '' : `<span class="tv-u">${esc(T('tvYou', 'Bạn chọn: {a}', { a: a.u || '–' }))}</span> · `}${esc(T('tvAns', 'Đáp án: {a}', { a: ansOf(g) }))}</p>${exOf(q, g, a) ? `<p class="muted">${esc(exOf(q, g, a))}</p>` : ''}</div></div>`; }).join('') : `<p class="muted">${esc(T('tvNoAsk', 'Bạn đã xem hết bài giảng.'))}</p>`}</div>
       <div><button class="btn btn-sm b-o" data-act="tvagain">${icon.play(15)} ${esc(T('tvWatchAgain', 'Xem lại bài giảng từ đầu'))}</button></div></div>`;
   }
 })(typeof window !== 'undefined' ? window : globalThis);
