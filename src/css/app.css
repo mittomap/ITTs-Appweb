@@ -1802,7 +1802,7 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .pl-hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
 .pl-sum h2{font-size:clamp(20px,calc(2.4vw * var(--vf, 1)),26px);margin-top:6px}
 .pl-ph{display:flex;gap:6px}
-.pl-ph>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pl-ph>div{display:flex;flex-direction:column;gap:2px;min-width:170px}
 .pl-ph i{height:10px;border-radius:6px;background:var(--red);margin-bottom:6px}
 .pl-ph .ph1 i{background:var(--pur)}.pl-ph .ph2 i{background:var(--org)}
 .pl-ph b{font-size:14px}

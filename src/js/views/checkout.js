@@ -360,7 +360,7 @@
           <p class="er-priv">${icon.user(13)} Khi bạn sửa ở đây, thông tin trong Hồ sơ cũng đổi theo.</p>`
         : `<div class="co-acct"><span class="avatar" aria-hidden="true">${esc(S.buyer.name.trim().split(/\s+/).pop().charAt(0).toUpperCase())}</span><div><small>Mua bằng tài khoản</small><b>${esc(S.buyer.name)}</b><span>${esc([S.buyer.phone, S.buyer.email].filter(Boolean).join(' · '))}</span></div><button class="btn btn-sm b-o" data-editbuyer>${icon.pen(16)} Sửa</button></div>`}</section>
       ${codeBox(O)}
-      ${O.total > 0 ? `<section class="stack co-sec"><div><h2 style="font-size:18px">Thanh toán bằng</h2></div><div class="co-paygrid" style="--n:${((n) => n <= 3 ? n : n === 4 ? 2 : 3)(PAY().length)}" role="radiogroup" aria-label="Phương thức thanh toán">${PAY().map((p) => `<label class="sh-opt co-pm${S.pay === p.id ? ' on' : ''}"><input type="radio" name="co-pay" value="${p.id}" ${S.pay === p.id ? 'checked' : ''}><span class="co-pic" aria-hidden="true">${icon[p.ic](18)}</span><span class="sh-tx"><b>${esc(p.short)}</b></span></label>`).join('')}</div><p class="sh-note">${esc((PAY().find((p) => p.id === S.pay) || PAY()[0]).sub)}</p></section>`
+      ${askPay(O) ? '' : O.total > 0 ? `<section class="stack co-sec"><div><h2 style="font-size:18px">Thanh toán bằng</h2></div><div class="co-paygrid" style="--n:${((n) => n <= 3 ? n : n === 4 ? 2 : 3)(PAY().length)}" role="radiogroup" aria-label="Phương thức thanh toán">${PAY().map((p) => `<label class="sh-opt co-pm${S.pay === p.id ? ' on' : ''}"><input type="radio" name="co-pay" value="${p.id}" ${S.pay === p.id ? 'checked' : ''}><span class="co-pic" aria-hidden="true">${icon[p.ic](18)}</span><span class="sh-tx"><b>${esc(p.short)}</b></span></label>`).join('')}</div><p class="sh-note">${esc((PAY().find((p) => p.id === S.pay) || PAY()[0]).sub)}</p></section>`
         : O.promo ? '' : `<div class="mup-ok">${icon.check(16)}<span>Đơn của bạn là <b>0đ</b>, không cần thanh toán.</span></div>`}`;
 
     if (S.step === 2 && !S.tok && A.selling()) { S.step = 0; delete S.oid; delete S.lockAt; } /* đơn mô phỏng dở từ trước khi bán thật */
@@ -463,7 +463,7 @@
     const startTick = () => { clearInterval(tick); tick = setInterval(() => { const el = document.getElementById('co-left'); if (!el) return; const s = holdLeft(); el.textContent = A.fmt(s); if (s <= 0 && !busy && !S.tok) { expire(); scrollTo(0, 0); A.rerenderView(); A.toast(errs.hold); } }, 1000); };
 
     return {
-      title: mode === 'renew' ? 'Gia hạn khóa học' : 'Thanh toán', edit: () => (S.step >= 2 ? '#/thanh-toan' : '#/goi-app'), crumb: c ? [A.url.course(c.id), A.courseName(c)] : S.fromCart ? [A.url.cart(), 'Giỏ hàng'] : [A.url.courses(), 'Khóa học'],
+      title: mode === 'renew' ? 'Gia hạn khóa học' : 'Thanh toán', edit: () => (S.step >= 2 ? '#/thanh-toan' : '#/goi-app'), crumb: c && A.isBundle(A.planOf((S.items[0] || {}).plan, c.exam)) ? [A.url.courses(), 'Khóa học'] : c ? [A.url.course(c.id), A.courseName(c)] : S.fromCart ? [A.url.cart(), 'Giỏ hàng'] : [A.url.courses(), 'Khóa học'],
       path: () => A.url.checkout(cid),
       mount() { document.body.classList.add('co-page'); if (S.step === 2) startTick(); },
       unmount() { clearInterval(tick); document.body.classList.remove('co-page'); },
@@ -554,7 +554,7 @@
   A.views.order = (id) => {
     const o = (store.get().orders || []).find((x) => x.id === id);
     if (!o) return null;
-    const app = o.lines.find((x) => x.k === 'app');
+    const app = o.lines.find((x) => x.k === 'app'), my = A.myCourse(), goC = app && app.bundle && (app.cids || []).includes(my) ? my : app && app.cid; /* mua cả lộ trình: vào đúng chặng đang học, không phải chặng thấp nhất */
     const kv = (k, v) => `<div><span>${k}</span><b>${v}</b></div>`;
     return {
       title: 'Đơn ' + o.id, edit: () => '#/thanh-toan', crumb: [A.url.profile(), 'Hồ sơ'],
@@ -563,7 +563,7 @@
         ${o.lines.some((x) => x.giftMentor || x.giftModule || x.mentorMonths) ? `<div class="mup-ok co-gifts"><span>${icon.sparkle(16)} ${[o.lines.some((x) => x.giftMentor) ? 'Quà tặng: ' + (o.lines.find((x) => x.giftMentor) || {}).giftMentor + ' buổi Mentor định hướng (đã cộng vào số buổi Mentor)' : '', A.giftMods() ? A.giftMods() + ' module tự chọn, chọn lúc nào cũng được' : '', A.mentor().pend ? 'Mentor ' + A.mentor().pend + ' tháng chưa bắt đầu, bấm Bắt đầu Mentor khi bạn cần' : ''].filter(Boolean).join('. ')}.</span><span class="row" style="gap:8px">${A.giftMods() ? '<button class="btn btn-sm b-o" data-shop="module">Chọn module</button>' : ''}${A.mentor().pend ? '<button class="btn btn-sm b-r" data-mentorstart>Bắt đầu Mentor</button>' : ''}</span></div>` : ''}
         <div class="er-kv">${kv('Mã đơn', esc(o.id))}${kv('Ngày mua', A.fmtDate(o.at))}${kv('Người mua', esc(o.buyer.name))}${(o.buyer.email ? kv('Email', esc(o.buyer.email)) : '')}${kv('Phương thức', esc(payName(o.pay)))}${o.promo ? kv('Mã giới thiệu', esc(o.promo)) : ''}</div>
         ${o.demo ? '<p class="sh-note">Đơn mô phỏng trong bản demo, không có tiền thật được chuyển.</p>' : ''}
-        <div class="row er-nav" style="justify-content:flex-start;gap:10px">${app ? `<a class="btn b-r" href="${A.url.course(app.cid)}">${app.bundle ? 'Vào ' + esc(A.courseName(A.findCourse(app.cid))) : 'Vào ' + esc(app.course)}</a>` : `<a class="btn b-r" href="#/">Về trang chủ</a>`}<a class="btn b-o" href="${A.url.profile()}">Xem lịch sử mua</a></div></section>
+        <div class="row er-nav" style="justify-content:flex-start;gap:10px">${app ? `<a class="btn b-r" href="${A.url.course(goC)}">${app.bundle ? 'Vào ' + esc(A.courseName(A.findCourse(goC))) : 'Vào ' + esc(app.course)}</a>` : `<a class="btn b-r" href="#/">Về trang chủ</a>`}<a class="btn b-o" href="${A.url.profile()}">Xem lịch sử mua</a></div></section>
         <aside class="card pad stack co-sum"><h2 style="font-size:18px">Chi tiết</h2><div class="co-lines">${o.lines.map((x) => `<div class="co-line"><div><b>${esc(x.name)}</b><small>${esc(x.sub || '')}</small></div><span>${A.money(x.price)}</span></div>`).join('')}</div>
         <div class="co-tot">${o.modOff ? `<div><span>${esc(o.modOffLabel || 'Giảm khi mua nhiều module')}</span><span>−${A.money(o.modOff)}</span></div>` : ''}${o.promo ? `<div class="co-promo-ok"><span>Mã ${esc(o.promo)}</span><span>−${A.money(o.promoOff)}</span></div>` : ''}<div class="co-sumrow"><span>Đã thanh toán</span><b>${A.money(o.total)}</b></div></div></aside></div>`
     };

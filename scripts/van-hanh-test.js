@@ -1,0 +1,76 @@
+/* Chuyện chạy đúng mà ngoài đời không ổn, bắt được khi đóng vai người dùng thật (docs/14). Mỗi bài giữ một chỗ đã sửa để không tái phát:
+   chặng bắt đầu, mục tiêu sau khi mua, buổi chia theo giờ học, hạn học TOEIC, suất tài trợ mở ở máy khác, chế độ Đang bán thật, trang Sẵn sàng mở bán.
+   Chạy: python3 -m http.server 8765 & node scripts/van-hanh-test.js  (~30 giây; máy chủ giả, smoke-test.js tự gọi) */
+const { chromium } = require('playwright'), may = require('./may-chu-gia')();
+const O = process.env.ORIGIN || 'http://localhost:8765/', U = O + 'index.html';
+let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') + m + (c || i === undefined ? '' : '  ·  ' + JSON.stringify(i))); if (!c) fail++; };
+
+(async () => {
+  const b = await chromium.launch(), errs = [];
+  /* Một máy: guest hoặc tài khoản tự tạo; sale: bật Đang bán thật (sửa settings lúc tải trang) */
+  const box = async (o = {}) => { const c = await b.newContext({ viewport: { width: o.w || 390, height: 800 } });
+    await c.addInitScript((o) => { if (location.protocol === 'about:') return; if (!sessionStorage.getItem('__i')) { sessionStorage.setItem('__i', '1'); sessionStorage.setItem('itts-login', o.who || ''); if (o.who) localStorage.setItem('itts-login', o.who); if (o.acc) localStorage.setItem('itts-accounts', JSON.stringify([o.acc])); } }, o);
+    await may.noi(c); const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); return p; };
+  const di = async (p, h) => { await p.goto('about:blank'); await p.goto(U + h); await p.waitForFunction(() => window.App && document.getElementById('view')); await p.waitForTimeout(500); };
+  const ACC = { id: 'u1', name: 'Lê Thu Trâm', phone: '0912000111', pw: 'x1' };
+
+  const hoc = async () => {
+    const p = await box({ who: 'u1', acc: ACC }); await di(p, '#/');
+    const mua = (ex, goal, now, hpd) => p.evaluate(([ex, goal, now, hpd]) => { const A = App, st = A.store.get(); st.account = { v2: 1, v3: 1, items: [] }; st.profile.starts = null; st.profile.goals = null; st.lessons = {}; A.COURSES.forEach((c) => { c.owned = false; });
+      A.goalState.set({ exam: ex, goal, now, nowMode: 'self', hpd, whenMode: 'date', date: A.dayKey(new Date(Date.now() + 150 * 864e5)) }); st.plan = { mins: hpd * 60 };
+      const cid = A.startFrom(ex); A.pathOf(ex).forEach((id) => { st.account.items.push({ name: id, cid: id, kind: 'Khóa học', at: Date.now(), months: 6, bundle: ex, price: 1, paid: 1 }); A.findCourse(id).owned = true; });
+      st.ownedCourses = A.pathOf(ex); A.startAdopt(ex, cid); st.profile.examDate = A.dayKey(new Date(Date.now() + 150 * 864e5)); A.store.save();
+      return { cid, my: A.myCourse(), goal: A.targetField(ex).val, legs: A.goalLegs(ex).L.map((x) => x.id) }; }, [ex, goal, now, hpd]);
+    let r = await mua('VSTEP', 'B1', 'A2', 1);
+    check(r.my === 'vstep-b1' && r.goal === 'B1' && r.legs.join() === 'vstep-b1', 'mua để đạt B1 từ A2: học chặng A2-B1, mục tiêu vẫn là B1', r);
+    r = await mua('VSTEP', 'B2', 'A1', 1); check(r.my === 'vstep-a2' && r.legs[0] === 'vstep-a2' && r.goal === 'B2', 'mất gốc muốn B2: bắt đầu từ chặng A1-A2', r);
+    r = await mua('VSTEP', 'B2', 'B1', 1); check(r.my === 'vstep-b2' && r.legs.join() === 'vstep-b2', 'đã có B1 muốn B2: không bắt học lại từ A2', r);
+    await mua('VSTEP', 'B1', 'A2', 1); await di(p, '#/lo-trinh');
+    const pl = await p.evaluate(() => ({ d: [...document.querySelectorAll('.pl-day')].map((x) => x.querySelector('.pl-dh small').innerText + '|' + x.innerText.slice(0, 90)), t: document.querySelector('.pl-hero').innerText }));
+    const mins = pl.d.map((x) => { const m = x.match(/(?:(\d+) giờ)?\s*(?:(\d+) phút)?\|/); return (+m[1] || 0) * 60 + (+m[2] || 0); });
+    check(mins.length > 3 && mins.every((m) => m <= 75), 'học 1 giờ mỗi ngày: không ngày nào giao quá 1 giờ 15', pl.d); check(/Mục tiêu B1/i.test(pl.t), 'lộ trình ghi đúng mục tiêu B1', pl.t.slice(0, 120));
+    /* Chưa ai hỏi trình độ (được tặng): hỏi một câu, trả lời xong thì thôi */
+    await p.evaluate(() => { App.store.get().profile.starts = null; localStorage.removeItem('itts-goal'); App.store.save(); });
+    await p.evaluate(() => { Object.keys(localStorage).filter((k) => /goal/.test(k)).forEach((k) => localStorage.removeItem(k)); }); await di(p, '#/khoa-hoc');
+    const ask = await p.$$eval('[data-ststage]', (L) => L.map((x) => x.innerText)); check(ask.length === 3, 'chưa rõ trình độ: trang Khóa học hỏi bắt đầu từ chặng nào', ask);
+    if (ask.length) { await p.click('[data-ststage$="vstep-b2"]'); await p.waitForTimeout(300); check(!(await p.$('[data-ststage]')) && await p.evaluate(() => App.myCourse()) === 'vstep-b2', 'chọn xong thì học đúng chặng đó, không hỏi lại'); }
+  };
+
+  const khach = async () => {
+    const p = await box(); await di(p, '#/khoa-hoc');
+    const L = await p.evaluate(() => { const el = document.createElement('div'); el.innerHTML = App.gMoInfo(4, 'TOEIC'); const w = App.termInfo(App.pathOf('TOEIC')[0], 'TOEIC', Date.now()).wait; const e2 = document.createElement('div'); e2.innerHTML = App.gMoInfo(4, 'VSTEP'); return { w, t: el.innerText, v: e2.innerText }; });
+    check(!L.w || (!/đến hết ngày/.test(L.t) && /mở đủ bài/.test(L.t)), 'TOEIC đang mở bài dần: Học phí không hứa ngày hết hạn trái với trang thanh toán', L.t); check(/đến hết ngày/.test(L.v), 'VSTEP: Học phí vẫn ghi ngày hết hạn', L.v);
+    await di(p, '#/chon-lo-trinh/vstep'); await p.waitForTimeout(300);
+    if (await p.$('.gl-mini')) { const h = await p.evaluate(() => location.hash); await p.click('.gl-mini'); await p.waitForTimeout(600); const s = await p.evaluate(() => ({ h: location.hash, top: document.getElementById('gl-res').getBoundingClientRect().top })); check(s.h === h && s.top < 500, 'nút Xem gợi ý cuộn tới kết quả, không nhảy trang', s); }
+  };
+
+  const taitro = async () => {
+    const K = may.KEY, pr = may.post({ action: 'mentor_afi_prog', key: K, v: JSON.stringify({ name: 'Thử', on: true, pct: 100, cids: ['lt-VSTEP'], pick: 'all', months: 6, codeDays: 30, devs: 3 }) });
+    const pid = ((pr.progs || []).find((x) => x.name === 'Thử') || {}).id, ld = may.post({ action: 'mentor_afi_lead', key: K, v: JSON.stringify({ name: 'Phúc', club: 'CLB Thử', on: true, caps: { [pid]: 5 } }) });
+    const lead = (ld.leads || []).find((x) => x.name === 'Phúc') || {}, tk = ld.tok || (may.post({ action: 'mentor_afi_leadtok', key: K, id: lead.id }) || {}).tok, gv = may.post({ action: 'mentor_afi_give', tok: tk, prog: pid, n: 1 }), c = gv.grants && gv.grants[0] && gv.grants[0].c;
+    check(!!c, 'tài trợ: dựng được một mã để thử', { pr: pr.error, ld: ld.error, gv: gv.error }); if (!c) return;
+    const act = (dev, pk) => may.post({ action: 'mentor_afi_act', code: c, phone: '0912000222', name: 'Vy', dev: dev.repeat(32), pk });
+    check(act('a', 'dau1').ok, 'tài trợ: chủ suất mở ở máy đầu'); const x = act('b', 'dau2'); check(!x.ok && x.error === 'pass', 'biết mã và số điện thoại mà sai mật khẩu: không vào được suất của người khác', x);
+    check(act('b', 'dau1').ok, 'đúng mật khẩu thì học tiếp ở máy thứ hai');
+    for (let i = 0; i < 12; i++) act('c', 'sai' + i); check(act('c', 'dau1').error === 'passlock', 'đoán mật khẩu nhiều lần thì khóa', act('c', 'dau1').error);
+    may.post({ action: 'mentor_afi_resetdev', key: K, id: gv.grants[0].id }); check(act('c', 'moi1').ok, 'trung tâm mở lại máy: quên mật khẩu vẫn học tiếp được');
+    /* Trên giao diện: máy mới tạo tài khoản bằng mật khẩu khác thì được hỏi mật khẩu cũ */
+    const p = await box({ who: 'u9', acc: { id: 'u9', name: 'Vy Hai', phone: '0912000222', pw: 'khac' } }); await di(p, '#/'); await p.evaluate(() => { Object.assign(App.store.get().profile, { fullName: 'Vy Hai', phone: '0912000222' }); App.store.save(); }); await di(p, '#/thanh-vien-dac-biet/TV-' + c); await p.waitForTimeout(500);
+    const bt = await p.$('[data-afiform="act"] button[type=submit]'); check(!!bt, 'máy mới, đúng số: có nút mở khóa'); if (bt) { await bt.click(); await p.waitForTimeout(700); check(!!(await p.$('#afi-pw')) && await p.evaluate(() => !App.COURSES.some((x) => x.owned)), 'máy mới, khác mật khẩu: hỏi mật khẩu đã tạo ở máy đầu, chưa mở khóa', await p.evaluate(() => document.getElementById('view').innerText.slice(0, 400))); }
+  };
+
+  const ban = async () => {
+    const p = await box({ who: 'u1', acc: ACC }); await di(p, '#/');
+    const go = async (sale) => p.evaluate(async (sale) => { App.RULES.selling = sale; sessionStorage.clear(); sessionStorage.setItem('itts-login', 'u1'); Object.assign(App.store.get().profile, { fullName: 'Lê Thu Trâm', phone: '0912000111' }); App.store.save(); const c = App.pathOf('VSTEP')[0]; App.checkout({ items: [{ cid: c, plan: 'mo:3' }] }); await new Promise((r) => setTimeout(r, 500)); return document.getElementById('view').innerText; }, sale);
+    const t0 = await go(false); check(/mô phỏng/i.test(t0), 'bản dùng thử: trang thanh toán ghi rõ là mô phỏng'); const t1 = await go(true); check(!/mô phỏng|bản demo/i.test(t1) && /Nhắn tư vấn viên để đặt mua/.test(t1), 'đang bán thật, chưa có tài khoản nhận tiền: mời nhắn tư vấn viên, không mở khóa giả', t1.slice(-300));
+    await p.click('[data-nav="1"]'); await p.waitForTimeout(500); const z = await p.evaluate(() => ({ z: (document.querySelector('.z-sum') || {}).innerText || '', own: App.COURSES.some((c) => c.owned) }));
+    check(/0912000111/.test(z.z) && /Số tiền/.test(z.z) && !z.own, 'tin gửi tư vấn viên có đủ đơn, số tiền, số điện thoại', z);
+    const x = await p.evaluate(() => ({ f: App.demoFill('x', [{ t: 'a', f: {} }]), pr: (App.PROMOS.filter((x) => +x.pct >= 100 && x.active !== false).map((x) => App.findPromo(x.code).err || 'nhận')), lg: App.auth.login('demo', '12345'), pay: App.payMethods().map((m) => m.id) }));
+    check(x.f === '' && !x.pr.includes('nhận') && /đã tắt/.test(x.lg) && x.pay.join() === 'bank', 'đang bán thật: hết nút điền mẫu, mã 100%, tài khoản mẫu, cổng chưa nối', x);
+    const q = await box({ who: 'admin', w: 1280 }); await q.goto(O + 'admin.html#/mo-ban'); await q.waitForTimeout(1800); const m = await q.evaluate(() => document.body.innerText);
+    check(/Tài khoản nhận tiền/.test(m) && /Cần người trả lời/.test(m), 'admin có trang Sẵn sàng mở bán', m.slice(0, 200)); await q.click('.qtr-sw:has([data-mb])').catch(() => 0); await q.waitForTimeout(500); check(await q.evaluate(() => App.selling()), 'admin: bật Đang bán thật');
+  };
+
+  const R = await Promise.all([hoc, khach, taitro, ban].map((f) => f().catch((e) => check(false, f.name + ' dừng giữa chừng', String(e.message).slice(0, 300)))));
+  check(!errs.length, 'không lỗi JS', errs.slice(0, 3)); await b.close(); console.log(fail ? fail + ' lỗi' : 'van-hanh-test: đạt hết'); process.exit(fail ? 1 : 0); void R;
+})();

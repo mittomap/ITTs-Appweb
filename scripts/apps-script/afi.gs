@@ -373,7 +373,8 @@ function afiUse(act, p, now) {
     var pk = afiPk(p.pk);
     if (g.devs.indexOf(dev) < 0) {
       /* Suất đã có chủ: máy mới phải đúng mật khẩu của chủ suất. Biết mã và số điện thoại thôi thì chưa đủ (mã hay nằm trong nhóm chat) */
-      if (g.pk && g.ph && g.pk !== pk) { if ((g.pf || 0) >= 10) return afiErr('passlock', { g: afiMember(D, g, dev, now) }); if (pk) { g.pf = (g.pf || 0) + 1; afiSave(D, 'G', g); } return afiErr('pass', { g: afiMember(D, g, dev, now) }); }
+      if (g.pk && g.ph && (g.pf || 0) >= 10) return afiErr('passlock', { g: afiMember(D, g, dev, now) });
+      if (g.pk && g.ph && g.pk !== pk) { if (pk) { g.pf = (g.pf || 0) + 1; afiSave(D, 'G', g); } return afiErr('pass', { g: afiMember(D, g, dev, now) }); }
       if (g.pf) g.pf = 0; if (pk) g.pk = pk;
       if (g.devs.length >= g.snap.devs) return afiErr('devs', { g: afiMember(D, g, dev, now) });
       if (!g.actAt) { var can = afiCids(g); if (p.cid && can.indexOf(p.cid) < 0) return afiErr('cid', { g: afiMember(D, g, dev, now) }); 
