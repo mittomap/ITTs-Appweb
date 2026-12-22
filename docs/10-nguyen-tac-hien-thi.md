@@ -582,3 +582,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Một việc một mã: mã đơn trong nội dung chuyển khoản, trên thẻ đơn chờ, màn xong và tin nhắn Zalo là cùng một mã.
 - Chưa có cam kết thì chưa thành trạng thái: mở mã QR chưa phải "đơn chờ"; chỉ khi bấm "Tôi đã chuyển khoản" mới hiện thẻ đơn chờ, và thẻ nói rõ ai xác nhận, khoảng bao lâu, nhắn ai kèm mã gì.
 - Cùng một thành phần thì cùng một kiểu ở mọi nơi: vạch dưới thanh trượt số tháng lấy chung `A.moMarks` (mốc ở admin, `GOAL.mMarks`).
+- Một phép tính cho một con số (vòng chấm 2): "3 tháng" ở Tư vấn, Học phí, hạn gói khi mua đều đi qua `A.moAdd` (goal-calc.js: tháng lịch nhưng không ngắn hơn 30,44 ngày, nên 3 tháng luôn đủ 13 tuần). Không chỗ nào tự đổi tuần ra tháng bằng phép riêng.
+- Một việc một tên (vòng chấm 2): việc tư vấn cho khách chỉ gọi "Tư vấn lộ trình" (menu, nút, liên kết, trang khóa); khách bấm "Chọn lộ trình" cũ cũng vào đúng trang Tư vấn (`A.url.goal`).
+- App đổi lựa chọn của người dùng thì phải nói vì sao và cho giữ lựa chọn cũ: bài kiểm tra khác mức tự chọn thì hiện cả hai mức, đúng bao nhiêu câu thì lên mức trên, hai nút "Theo bài kiểm tra" và "Giữ mức tôi chọn".
+- Đã trả lời ở đâu thì không hỏi lại: Tư vấn đi tới câu chưa trả lời; sửa một câu khi đã đủ thì về thẳng kết quả.

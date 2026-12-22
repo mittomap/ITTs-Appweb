@@ -39,7 +39,7 @@
     if ((q === 'date' || all) && S.whenMode === 'date' && S.date) pf.examDate = S.date;
     A.store.save(); };
   /* Số tháng gợi ý theo lần tư vấn đã lưu của học viên (A.moNeed, account.js): hộp Mua thêm, Thanh toán nói số tháng đang chọn vừa / thiếu / dư so với lộ trình */
-  A.goalNeed = (ex) => { const S = load(); if (!S.exam || S.exam !== ex || !S.goal || !(S.now || S.tested) || !((S.tk || {}).now || S.tested || (A.startOf && A.startOf(ex)))) return null; /* trình độ app tạm điền thì chưa tính là lộ trình của học viên */ try { const R = A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), hpd: +S.hpd || 1.5, pace: S.pace, focus: S.focus, picks: S.picks, plan: S.plan });
+  A.goalNeed = (ex) => { const S = load(); if (!S.exam || S.exam !== ex || !S.goal || !(S.now || S.tested) || !((S.tk || {}).now || S.tested || (A.startOf && A.startOf(ex)))) return null; /* trình độ app tạm điền thì chưa tính là lộ trình của học viên */ try { const R = A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd || 1.5, pace: S.pace, focus: S.focus, picks: S.picks, plan: S.plan });
     return R && R.ok && !R.cls && (R.byMonth ? R.needMonths : R.haveD) ? A.moNeedOf(R) : null; /* đã có đủ hạn (không cần mua): vẫn trả để Mua thêm nói "chưa cần mua thêm" */ } catch (e) { return null; } };
   const weeksOf = (S) => {
     if (S.whenMode === 'none') return 0;
@@ -48,6 +48,7 @@
     const [y, m, d] = S.date.split('-').map(Number), dd = (new Date(y, m - 1, d) - today0()) / 864e5;
     return dd < 0 ? -1 : Math.max(1, Math.floor(dd / 7)); /* còn dưới 1 tuần vẫn là 1 tuần, chỉ ngày đã qua mới báo đã qua */
   };
+  const daysOf = (S) => { if (S.whenMode !== 'date' || !S.date) return 0; const [y, m, d] = S.date.split('-').map(Number); return Math.max(0, Math.round((new Date(y, m - 1, d) - today0()) / 864e5)); }; /* số ngày tới ngày thi tự đặt: gói gợi ý phải còn hạn tới ngày đó */
   const exams = () => A.goalExams(G(), A.goalData());
   const pcCol = (p) => (p >= 75 ? 'var(--grn)' : p >= 55 ? 'var(--org)' : 'var(--red)');
   const pcCls = (p) => (p >= 75 ? 'g' : p >= 55 ? 'a' : 'r');
@@ -268,7 +269,7 @@
     let S = S0();
     if (examPick) { const e = exams().find((x) => x.toLowerCase() === String(examPick).toLowerCase()); if (e && e !== S.exam) { S.exam = e; S.goal = mineOf(e); S.now = ''; S.picks = null; S.plan = null; } }
     /* gw = đầu ra học viên muốn, gOut = đầu ra công thức vừa trả. Trình độ cao thì công thức đẩy đầu ra lên; trình độ về thấp thì phải về đúng mức học viên muốn (Fable bắt được ở form web 22/12/2026) */
-    const ans = () => ({ exam: S.exam, goal: S.gOut && S.goal === S.gOut ? S.gw : S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), hpd: +S.hpd, pace: S.pace, focus: S.focus, picks: S.picks, plan: S.plan });
+    const ans = () => ({ exam: S.exam, goal: S.gOut && S.goal === S.gOut ? S.gw : S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd, pace: S.pace, focus: S.focus, picks: S.picks, plan: S.plan });
     const calc = () => { const a = ans(), R = A.goalRun(a); if (R.ok) { S.exam = R.exam; S.gw = a.goal; S.goal = S.gOut = R.goal; if (S.nowMode !== 'test') S.now = R.now; } return R; };
     const ui = {
       html() {
@@ -324,11 +325,11 @@
   A.goalState = {
     get: S0, saved: load, fit,
     set: (p, quiet) => { /* quiet: chỉ mở sẵn trang chọn lộ trình, không ghi thành mục tiêu của học viên */ const S = Object.assign(S0(), p); S.tk = Object.assign({}, S.tk, p.goal ? { goal: 1 } : {}, p.now ? { now: 1 } : {}); if ('exam' in p && !p.now && 'now' in p) delete S.tk.now; if ('exam' in p && !p.goal && 'goal' in p) delete S.tk.goal; if ('exam' in p || 'goal' in p) { S.picks = null; S.plan = null; } save(S); if (p.goal && !quiet) toProfile(S, 'goal'); return S; },
-    run: (S) => A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), hpd: +S.hpd, pace: S.pace, focus: S.focus, picks: S.picks, plan: S.plan }),
+    run: (S) => A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), examDays: daysOf(S), hpd: +S.hpd, pace: S.pace, focus: S.focus, picks: S.picks, plan: S.plan }),
     ladder: (ex) => A.goalLadder(G(), A.goalData(), ex), goals: (ex) => A.goalGoals(G(), A.goalData(), ex), on: () => G().on !== false, testOn: () => (G().test || {}).on !== false
   };
 
-  A.url.goal = (exam) => '#/chon-lo-trinh' + (exam ? '/' + String(exam).toLowerCase() : '');
+  A.url.goal = (exam) => (A.auth && A.auth.guest && A.views.guestFind && A.goalState.on() ? '#/tu-van' : '#/chon-lo-trinh' + (exam ? '/' + String(exam).toLowerCase() : '')); /* khách: một chỗ tư vấn duy nhất là Tư vấn lộ trình (vòng chấm 2: một việc bốn tên) */
   A.url.placement = (exam) => '#/kiem-tra-dau-vao' + (exam ? '/' + String(exam).toLowerCase() : '');
 
   A.views.goal = (exam) => {

@@ -4729,6 +4729,7 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .gx-tres{display:flex;gap:12px;align-items:flex-start;background:var(--grnT);border-radius:14px;padding:14px 16px;margin:0 0 14px}
 .gx-tres-ic{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--grnI)}
 .gx-tres b{font-size:16px}.gx-tres p{margin:4px 0 10px}
+.gx-tres-b{display:flex;flex-wrap:wrap;gap:8px}.gx-tres p.gx-sm{margin:0 0 10px}
 .gx-pick.on{cursor:default}
 /* Thanh toán: nút chính ở thanh dưới luôn đậm (vòng chấm 1: "Xác nhận đơn" nhạt như nút phụ); màn hẹp hoặc chữ phóng to thì nút xuống hàng riêng, không bị cắt */
 .co-bar .btn.b-r{background:var(--ac);color:#fff;border:0;box-shadow:0 4px 0 var(--acD)}
@@ -4752,6 +4753,10 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .mt-n{font-size:13.5px;font-weight:600;color:var(--mute)}@media (min-width:641px){.mt-n{display:none}}
 /* ô số câu trong bài là hình tròn, khác ô vuông của hàng hoạt động ở trên */
 .card.quiz .rl-navw .mk-q{border-radius:999px}
+/* Vòng chấm 2: điện thoại, trang có đường dẫn (Thanh toán...) mà khách còn nút Đăng nhập: tiêu đề bị cắt "Thanh…". Nút chỉ còn hình người, chữ vẫn đọc được bằng trình đọc màn hình */
+@media (max-width:420px){.g-top.has-crumb .chip-login span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+/* Vòng chấm 2: vòng xoay trong ô xanh "đang chờ xác nhận" bị ép thành hình bầu dục trên điện thoại khi chữ dài */
+.mup-ok .co-spin{flex:none;align-self:flex-start;margin-top:2px}
 
 /* Bài học, vòng chấm 5 */
 .qt-dang{display:flex;align-items:center;gap:6px}@media (min-width:901px){.qt-dang{margin-bottom:10px}}
