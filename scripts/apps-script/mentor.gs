@@ -66,6 +66,8 @@ function mentorRoute(e) {
     if (/^mentor_bai_/.test(String(p.action || ''))) return mqOut(bnHandle(p));
     /* Đơn chuyển khoản QR: action mentor_ord_... xử lý ở order.gs (cùng khóa ghi) */
     if (/^mentor_ord_/.test(String(p.action || ''))) return mqOut(typeof ordRoute === 'function' ? ordRoute(p) : { ok: false, error: 'action' });
+    /* Câu trợ lý bé chưa trả lời được: action mentor_hoi_... xử lý ở hoi.gs */
+    if (/^mentor_hoi_/.test(String(p.action || ''))) return mqOut(typeof hoiRoute === 'function' ? hoiRoute(p) : { ok: false, error: 'action' });
     return mqOut(mqHandle(p));
   } catch (err) {
     return mqOut({ ok: false, error: String((err && err.message) || err) });

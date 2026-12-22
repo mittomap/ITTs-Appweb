@@ -76,6 +76,8 @@ node scripts/url-test.js           # khi sửa URL / điều hướng
 node scripts/mentor-e2e.js         # khi sửa Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả, Zoom giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor)
 node scripts/afi-test.js           # khi sửa tài trợ thành viên, thanh toán, mentor.gs: ba vai, máy chủ giả (~1 phút)
 node scripts/homework-test.js      # khi sửa tài liệu, bài thầy giao, mentor.gs: học viên, admin, Cổng Mentor, máy chủ giả (~1 phút)
+node scripts/assist-test.js          # khi sửa trợ lý bé, giá, chặng, Sổ tay: chấm bằng bộ câu hỏi mẫu, trả lời sai phải bằng 0 (~5 giây)
+node scripts/assist-ui-test.js       # khung chat trợ lý bé + máy chủ hoi.gs giả (~20 giây)
 node scripts/order-test.js         # khi sửa chuyển khoản QR: luật máy chủ order.gs + app tạo đơn, admin xác nhận, app tự mở
 node scripts/exam-off-test.js      # khi sửa danh sách kỳ thi, khóa: công tắc ẩn kỳ thi (EXAMS.on), ~40 giây
 node scripts/tvideo-test.js        # khi sửa video tương tác TOEIC (tvideo.js, src/admin/toeic.js): YouTube giả, ~30 giây; smoke-test tự gọi
@@ -209,7 +211,7 @@ Trang quản trị: `#/<mục>` (`#/tong-quan`, `#/phan-anh`, `#/khoa-hoc`, `#/d
 
 ## 8. Cấu trúc dữ liệu (localStorage)
 
-- `spk` (trong `itts-app-v1`): bài soạn trước khi nói, `{ "<buổi hoặc đề>:<băm câu hỏi>": "chữ" }` (docs/12).
+- `spk` (trong `itts-app-v1`): bài soạn trước khi nói, `{ "<buổi hoặc đề>:<băm câu hỏi>": "chữ" }` (docs/13).
 
 Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend cần thay thế.**
 
@@ -256,6 +258,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `itts-afi-dev`, `itts-afi-tok` | Tài trợ thành viên: mã máy (riêng từng tài khoản), mã trưởng nhóm đang đăng nhập; suất đã kích hoạt ở `itts-app-v1` › `afi` | `afi.js`, `views/afi.js` |
 | `itts-mq-force` | Bản demo: xem như trong giờ / ngoài giờ trực | `mentorq.js` |
 | `itts-tutor-bubble`, `itts-tutor-draft` | Trạng thái nút Tutor, nháp câu hỏi | `tutor.js` |
+| `itts-as-miss`; `sessionStorage itts-as-chat-*` | Câu trợ lý bé chưa trả lời được (đã che số); đoạn chat đang mở | `assist.js`, `admin/assist.js` |
 | `itts-bub-recent` | Câu bong bóng vừa hiện | `bubble.js` |
 | `itts-tts-speed` | Tốc độ audio | `util.js` |
 | `itts-navw` | Độ rộng sidebar khóa học | `navgrip.js` |

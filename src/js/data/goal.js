@@ -6,7 +6,7 @@
   A.GOAL = {
     tabName: 'Tư vấn đạt mục tiêu', /* anh 22/12/2026: tên tùy ngữ cảnh, tab này là "Tư vấn đạt mục tiêu" */
     title: 'Tư vấn đạt mục tiêu',
-    intro: 'Bạn cho app biết mức cần đạt và thời gian mình có. App sẽ ước tính số giờ cần học, khả năng đạt và gói nên chọn. Bạn theo gợi ý hoặc tự chọn đều được.',
+    intro: 'Bạn trả lời vài câu, app gợi ý lộ trình và gói học.',
     /* Câu hỏi (chữ). Câu "focus" phân biệt người chủ yếu tự học trên app với người muốn có thêm người kèm */
     q: {
       exam: 'Bạn thi gì?', goal: 'Bạn cần đạt mức nào?', now: 'Hiện bạn đang ở trình độ nào?', when: 'Khi nào bạn thi?',
@@ -77,17 +77,17 @@
       noFast: 'Chưa có lộ trình học nhanh cho trình độ và cách học này', noClass: 'Chưa mở lớp cho kỳ thi này', noClassHere: 'Hiện chỉ có lớp cho {chang}. Chặng của bạn thì học trên app',
       okEqWhy: 'Nếu học đều {can} mỗi ngày, bạn sẽ xong lộ trình và còn khoảng {du} tuần để ôn trước ngày thi.', /* khi giờ khuyến nghị bằng giờ bạn có */
       tight: 'Vừa kịp nếu bạn học {co} mỗi ngày', tightWhy: 'Với {co} mỗi ngày, bạn học xong sát ngày thi. Nếu tăng lên {can}, bạn sẽ có thêm thời gian để ôn.', tightEqWhy: 'Nếu học đều {co} mỗi ngày, bạn học xong ngay trước ngày thi và gần như không còn thời gian ôn.',
-      late: 'Bạn cần học {can} mỗi ngày để kịp thi', lateWhy: 'Với {co} mỗi ngày, bạn cần khoảng {tuan} tuần, trong khi chỉ còn {con} tuần là tới ngày thi. Bạn có thể tăng giờ học, xem các cách rút ngắn thời gian bên dưới, hoặc chọn đợt thi sau.',
+      late: 'Bạn cần học {can} mỗi ngày để kịp thi', lateWhy: 'Bạn cần khoảng {tuan} tuần nhưng chỉ còn {con} tuần là tới ngày thi. Bạn tăng giờ học hoặc chọn đợt thi sau nhé.',
       free: 'Khoảng {tuan} tuần nếu bạn học {can} mỗi ngày', freeWhy: 'Khi có ngày thi, bạn nhập vào để app xem có kịp không.',
       hopeless: 'Chưa đủ thời gian cho đợt thi này', hopelessWhy: 'Dù dùng hết các cách rút ngắn, bạn vẫn chưa kịp học xong trước ngày thi. Nếu học {co} mỗi ngày, bạn nên chọn đợt thi khoảng tháng {thang}.',
       classOk: 'Kịp thi nếu bạn học lớp {lop} buổi mỗi tuần', classOkWhy: 'Lớp kết thúc vào khoảng tuần {tuan}. Ngoài giờ học ở lớp, bạn tự học thêm {phut} phút mỗi ngày.',
       classTight: 'Vừa kịp nếu bạn học lớp {lop} buổi mỗi tuần', classTightWhy: 'Lớp kết thúc vào khoảng tuần {tuan}, sát ngày thi nên gần như không còn thời gian ôn. Bạn nên đi học đủ mọi buổi và tự học thêm {phut} phút mỗi ngày.',
       classLow: 'Nếu học lớp, bạn cần tự học thêm {phut} phút mỗi ngày', classLowWhy: 'Ngoài giờ học ở lớp, bạn cần tự học khoảng {phut} phút mỗi ngày, trong khi bạn chỉ có {co}. Bạn có thể tăng thời gian học, hoặc chọn tự học trên app để chủ động hơn.',
       classLate: 'Lớp kéo dài khoảng {tuan} tuần nên không kịp ngày thi', classLateWhy: 'Lớp học cố định {lop} buổi mỗi tuần. Bạn nên chọn đợt thi sau, hoặc hỏi tư vấn viên về lịch lớp gần nhất.',
-      oddsNote: 'Đây là ước tính nếu bạn học theo lộ trình, dựa trên thời gian bạn có, trình độ hiện tại và cách học bạn chọn. Con số này không phải cam kết điểm.',
+      oddsNote: 'Chỉ là ước tính, không phải cam kết điểm.',
       ifMore: 'Nếu bạn học {can} mỗi ngày thì khoảng {pct}%',
-      mNote: 'Bạn nên chọn {goi} tháng để đủ thời gian cho lộ trình{toi}. Với gói tháng, bạn học được cả lộ trình {kythi}. Mua nhiều tháng thì mỗi tháng rẻ hơn, cứ thêm một tháng, mức giảm tăng thêm {buoc}%.', mSave: 'Gói {thang} tháng tiết kiệm {pct}%.',
-      note: 'Giờ học ở đây là ước tính. App tính mỗi buổi khoảng {hb} giờ, gồm bài trên app và bài tập. Mỗi đề thi thử khoảng {hd} giờ, kể cả lúc xem lại lỗi. App cũng để dành {du} tuần cho bạn ôn trước ngày thi.'
+      mNote: 'Bạn nên chọn {goi} tháng để đủ thời gian cho cả lộ trình {kythi}{toi}.', mSave: 'Gói {thang} tháng tiết kiệm {pct}%.',
+      note: 'Đây là số ước tính, mỗi buổi khoảng {hb} giờ, mỗi đề thi thử khoảng {hd} giờ, kèm {du} tuần ôn trước ngày thi.'
     },
     /* Bài kiểm tra đầu vào (mẫu, anh 22/12/2026: "làm thử 1 bài"). Đúng dưới cut[0] phần trăm số câu = bậc 1 của thang, dưới cut[1] = bậc 2, còn lại bậc 3 */
     test: {

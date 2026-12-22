@@ -10,13 +10,33 @@ Nếu một tư vấn viên nói câu đó với học viên mà nghe kỳ thì 
 1. **Đủ chủ ngữ và từ nối.** Không viết kiểu điện tín. Tên mục, nhãn, nút thì được ngắn.
 2. **Chủ ngữ phải làm được việc đó.** Gói không "học", lớp không "cần", đợt thi không "chưa đủ". Viết "Với gói tháng, bạn học được cả lộ trình".
 3. **Mỗi câu một ý.** Không nối ba vế bằng dấu phẩy, không nhồi ý bằng dấu hai chấm, chấm phẩy.
-4. **Điều kiện viết đủ:** "Nếu / Khi bạn …, …", không viết "Hết hạn thì gia hạn".
+4. **Điều kiện đọc lên phải rõ ai làm gì.** Câu ngắn kiểu "Chưa biết thì bấm tính thử" được, miễn nghe như người nói.
 5. **Tin không vui:** nói tình huống trước, sau đó nói bạn làm được gì.
 6. **Nút là động từ + việc,** tối đa khoảng 5 chữ: "Học thử Buổi 1", "Nhờ tư vấn viên xem giúp".
 7. **Không để "app" hay "bạn" lặp ở mọi câu.** Câu đã rõ ai làm thì bỏ bớt.
 8. **Không dùng chữ nội bộ** với học viên: đầu ra, kịp hạn, nhịp, khuyến nghị, mở lộ trình, đường nhanh, bộ đếm.
 9. **Một thứ một tên:** chặng (không "phần lộ trình", "khóa con"), khả năng đạt, thời hạn, bấm giờ, tư vấn viên, bé đồng hành / bạn đồng hành (đứng cạnh chữ "bạn" thì dùng "bé").
 10. **Không hứa, không ép:** con số dự đoán đi với "ước tính".
+
+## Ngắn, cụ thể, không khẩu hiệu (22/12/2026)
+
+Anh: "ví dụ nè, 1 nùi chữ", "rất chi là vô tri", "học mấy tháng, trả bấy nhiêu =))))", "ko có cần khuyến khích mua nhiều làm gì".
+
+1. **Bỏ trước khi sửa.** Tiêu đề đã đủ ý thì bỏ dòng phụ. Mỗi khối nhiều nhất một dòng phụ. Chỉ giữ dòng mà thiếu nó thì người dùng làm sai, hoặc hiểu nhầm giá, thời hạn.
+2. **Thử tiêu đề bằng 4 câu:** app khác nói câu này có đúng không (đúng thì bỏ)? Đọc xong kể lại được app làm gì không? Có con số, tên kỳ thi, thứ nhìn thấy trên màn không? Đọc to có giống người nói không?
+3. **Không câu đối hai vế, chơi chữ, giả tục ngữ.** Khối quen thuộc gọi thẳng tên: Học phí, Hỏi đáp, Các cơ sở.
+4. **Không giục mua nhiều tháng** ("rẻ hơn", "tiết kiệm %", giá chia theo tháng). Số tháng là kết quả của phần tư vấn theo mục tiêu. Không viết chữ "cá nhân hóa" cho học viên đọc.
+5. **Số từ nhiều nhất** (`MUC_*` trong `scripts/cau-chu-test.js`; web: `MUC` trong `kiem-tra-cau-chu.js`). Dài hơn thì cắt, đừng nới số.
+
+| Loại chữ | Nhiều nhất | Nên |
+|---|---|---|
+| Tiêu đề | 13 từ | dưới 8 |
+| Dòng phụ, bước hướng dẫn (tour), trạng thái trống | 34 từ (web 30) | dưới 15 |
+| Gạch đầu dòng | 20 từ | dưới 10 |
+| Nút | 7 từ | 2 đến 5 |
+| Câu trả lời Hỏi đáp (web) | 75 từ | dưới 45 |
+
+Bảng câu cũ, câu mới của web và cách viết học từ trang quen (Cake, MoMo, STUDY4): `docs/giong-van.md` của repo web.
 
 ## Câu cũ, câu mới
 
@@ -29,9 +49,8 @@ Nếu một tư vấn viên nói câu đó với học viên mà nghe kỳ thì 
 | gói 4 tháng mở cả 2 chặng | gói 4 tháng, học được cả lộ trình |
 | Đã chép tóm tắt, bạn dán vào Zalo nhé | Bạn dán tin nhắn này vào Zalo nhé |
 | Bạn cần đầu ra nào? | Bạn cần đạt mức nào? |
-| Mua dài rẻ hơn | Mua nhiều tháng thì mỗi tháng rẻ hơn |
-| Mỗi tháng thêm giảm thêm 2% | Cứ thêm một tháng, mức giảm tăng thêm 2% |
-| Một gói học được mọi chặng | Với một gói, bạn học được mọi chặng của lộ trình |
+| Mua dài rẻ hơn | (bỏ, không giục mua nhiều tháng) |
+| Một gói cho mọi chặng VSTEP | Học phí VSTEP |
 | Khóa vừa trình độ, kịp ngày thi | Lộ trình hợp với trình độ và ngày thi của bạn |
 | Đợt thi này chưa đủ thời gian | Chưa đủ thời gian cho đợt thi này |
 | Lớp cần khoảng 8 tuần nên chưa kịp ngày thi | Lớp kéo dài khoảng 8 tuần nên không kịp ngày thi |

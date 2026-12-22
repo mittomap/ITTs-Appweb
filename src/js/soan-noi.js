@@ -2,7 +2,7 @@
    Soạn bài trước khi nói (A.sn, 22/12/2026): chỗ viết nằm ngay trên thanh ghi âm của mọi câu Nói tự luyện.
    Dùng ở: Luyện nói, Tả tranh trong buổi học (views/lesson.js), phần Nói ở Luyện tập không bấm giờ và đề Tổng hợp (views/practice.js).
    Không dùng ở: Thi thử, Luyện tập có Bộ đếm (giữ như đi thi), Đọc đoạn văn / Đọc to / Shadowing (đã có sẵn chữ để đọc).
-   Đặc tả cho dev OLMS: docs/12-soan-bai-truoc-khi-noi.md.
+   Đặc tả cho dev OLMS: docs/13-soan-bai-truoc-khi-noi.md.
 
    Trạng thái: thu gọn (một dòng) · đang soạn · đang nói (chỉ đọc, ẩn / hiện được) · đã xong (thu gọn, để so với bài mẫu).
    Lưu: store.spk[mã] = chữ; mã = nơi làm + băm của câu hỏi, nên buổi học thêm bớt câu thì bài soạn vẫn đi đúng câu.

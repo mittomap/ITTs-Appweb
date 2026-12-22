@@ -176,9 +176,12 @@ function block(b, w) {
 const CAT = '(?:Practical English|Exam practice|Exam overview|Core Grammar|Core Vocabulary|Mini-test|Mini Test|Pre-task|Self-practice|Bridge to B1|Listening|Reading|Speaking|Writing|Grammar|Vocabulary|Pronunciation|Practice|Strategy|Exam|Production|Task|Model|Review|Analysis|Discovery|Decision)';
 const RE = new RegExp('^(' + CAT + '(?:\\s*(?:&|,|and)\\s*' + CAT + ')*)\\s*(?:review)?\\s*[:·]?\\s*(.*)$');
 const KEY = [[/mini-?\s?test/i, 'minitest'], [/exam|strategy/i, 'exam'], [/^grammar|^core grammar/i, 'grammar'], [/^vocab|^core voc/i, 'vocab'], [/pronun/i, 'pron'], [/^listen/i, 'listening'], [/^read/i, 'reading'], [/^speak/i, 'speaking'], [/^writ/i, 'writing'], [/production|task|bridge/i, 'practice']];
+/* Bài đặt tên tiếng Việt ("Đọc: ...", "Ngữ pháp: ...") vẫn dùng nhãn phần chung của app */
+const VIE = [[/^Nghe và phát âm\s*:\s*/i, 'Listening & Pronunciation'], [/^Nghe và nói\s*:\s*/i, 'Listening & Speaking'], [/^Từ vựng và nghe\s*:\s*/i, 'Vocabulary & Listening'], [/^Đọc\s*:\s*/i, 'Reading'], [/^Nghe\s*:\s*/i, 'Listening'], [/^Nói\s*:\s*/i, 'Speaking'], [/^Viết\s*:\s*/i, 'Writing'], [/^Ngữ pháp\s*:\s*/i, 'Grammar'], [/^Từ vựng\s*:\s*/i, 'Vocabulary'], [/^Phát âm\s*:\s*/i, 'Pronunciation'],
+  [/^Viết hoàn chỉnh\s*:\s*/i, 'Production'], [/^Luyện viết\s*:\s*/i, 'Practice'], [/^Chiến thuật\s*:?\s*/i, 'Strategy'], [/^Thi thử\s*:?\s*/i, 'Exam practice'], [/^Luyện tập\s*:?\s*/i, 'Practice'], [/^Ôn tập\s*:?\s*/i, 'Review'], [/^(?=Bài thi (?:VSTEP|APTIS))/i, 'Exam overview']];
 function part(d, used, w) {
-  let t = T(d.title).replace(/^\d+\.\s*/, ''), name = 'Luyện tập', title = t; const m = t.match(RE);
-  if (m) { name = m[1].replace(/\s+/g, ' '); title = m[2] || t; } else if (/^Lỗi người Việt/.test(t)) { name = 'Lỗi hay mắc'; } else if (/^Hướng dẫn/.test(t)) name = 'Hướng dẫn';
+  let t = T(d.title).replace(/^\d+\.\s*/, ''), name = 'Luyện tập', title = t; const m = t.match(RE), vi = m ? null : VIE.find((x) => x[0].test(t));
+  if (m) { name = m[1].replace(/\s+/g, ' '); title = m[2] || t; } else if (vi) { name = vi[1]; title = t.replace(vi[0], '') || t; } else if (/^Lỗi người Việt/.test(t)) { name = 'Lỗi hay mắc'; } else if (/^Hướng dẫn/.test(t)) name = 'Hướng dẫn';
   title = title.charAt(0).toUpperCase() + title.slice(1);
   let key = (KEY.find((k) => k[0].test(name)) || [0, name === 'Lỗi hay mắc' ? 'notice' : 'practice'])[1];
   if (used[key]) key += ++used[key]; else used[key] = 1;
@@ -203,7 +206,7 @@ function part(d, used, w) {
     if (o.p) { if (q.p) x.instr = o.p; else x.p = o.p; } pages[i] = x;
   });
   const mm = String(d.duration || '').match(/^(\d+):(\d+)/);
-  return { _id: d.id, _raw: rawOf(d), key, name, title, mins: Math.max(1, mm ? +mm[1] : 5), tips: String(d.tip || '').split(/\n+/).map(T).filter(Boolean), pages };
+  return { _id: d.id, _raw: rawOf(d), _n: +(T(d.title).match(/^(\d+)\./) || [])[1] || 0, key, name, title, mins: Math.max(1, mm ? +mm[1] : 5), tips: String(d.tip || '').split(/\n+/).map(T).filter(Boolean), pages };
 }
 const sha = (x) => crypto.createHash('sha1').update(JSON.stringify(x)).digest('hex').slice(0, 12), rawOf = (d) => sha([d.title, d.duration, d.tip, d.content]);
 /* Danh mục OLMS (online_lectures): khóa › mục "Buổi N: …" › danh sách bài. Tên khóa trên OLMS → mã khóa của app */
@@ -219,8 +222,7 @@ JSON.parse(fs.readFileSync(path.join(DIR, 'lectures.json'), 'utf8')).docs.forEac
   G[c] = [];
   S.forEach((s) => {
     const m = T(s.title).match(/^Buổi\s*(\d+)/i), ds = s.lessons.map(idOf).map((id) => byId[id]).filter(Boolean), last = G[c][G[c].length - 1];
-    if (ds.length < s.lessons.length) chua.push(`${c} · ${T(s.title)}: ${s.lessons.length - ds.length} bài trong danh mục không tải được`);
-    if (m) { if (G[c].some((x) => x.no === +m[1])) chua.push(`${c} · ${T(s.title)}: trùng số buổi, chỉ lấy mục đầu`); else G[c].push({ no: +m[1], ds, on: null }); } else if (last && /^(?:Revise|Ôn)/i.test(T(s.title)) && !last.on) last.on = ds; else chua.push(`${c} · mục “${T(s.title)}” không ghi số buổi, chưa biết xếp vào đâu`);
+    if (m) { if (G[c].some((x) => x.no === +m[1])) chua.push(`${c} · ${T(s.title)}: trùng số buổi, chỉ lấy mục đầu`); else G[c].push({ no: +m[1], ds, on: null, an: s.lessons.length - ds.length, ten: T(s.title).replace(/^Buổi\s*\d+\s*[:.]?\s*/i, '') }); } else if (last && /^(?:Revise|Ôn)/i.test(T(s.title)) && !last.on) last.on = ds; else chua.push(`${c} · mục “${T(s.title)}” không ghi số buổi, chưa biết xếp vào đâu`);
   });
 });
 /* bài chưa nhập nội dung */
@@ -237,4 +239,4 @@ const R = build();
 Object.keys(R).forEach((c) => console.log(c, R[c].length + ' buổi,', R[c].reduce((n, s) => n + s.parts.length, 0) + ' phần,', R[c].reduce((n, s) => n + s.parts.reduce((k, p) => k + p.pages.length, 0), 0) + ' hoạt động,', R[c].reduce((n, s) => n + s.parts.reduce((k, p) => k + p.pages.reduce((j, g) => j + (g.qs ? g.qs.length : 1), 0), 0), 0) + ' câu'));
 Object.keys(warn).forEach((k) => { console.log('! ' + k + ': ' + warn[k].length); warn[k].slice(0, 6).forEach((x) => console.log('    ' + x.slice(0, 170))); });
 /* Mã băm của danh mục + ngày sửa từng bài: lần sau không đổi thì khỏi tải lại (scripts/olms/kiem-moi.sh) */
-const XU = process.argv.indexOf('--xuat'); if (XU > 0) fs.writeFileSync(process.argv[XU + 1], JSON.stringify({ R, P: practice(), warn, chua }));
+const XU = process.argv.indexOf('--xuat'); if (XU > 0) fs.writeFileSync(process.argv[XU + 1], JSON.stringify({ R, P: practice(), warn, chua, ten: Object.fromEntries(Object.entries(KHOA).map(([t, c]) => [c, t.toUpperCase()])) }));

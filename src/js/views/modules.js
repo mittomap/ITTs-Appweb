@@ -3,10 +3,10 @@
   const { esc, icon, cam, store } = A;
   A.MODULE_PRICE = 300000;
   A.MODULES = {
-    vocab: { id: 'vocab', name: 'Bộ sưu tập từ vựng', unit: 'topic', href: '#/module/tu-vung', price: A.MODULE_PRICE, trial: 3, desc: 'Từ vựng theo topic có hình, phiên âm, nghĩa Anh và Việt, từ đồng nghĩa, trái nghĩa và câu ví dụ. Bạn lưu từ vào sổ tay để ôn lại.', color: '#C2410C', tint: '#FFF1E4' },
-    type: { id: 'type', name: 'Luyện gõ nhanh', href: '#/module/luyen-go', price: A.MODULE_PRICE, trial: 3, desc: 'Bạn nhìn câu mẫu và chép lại để gõ nhanh hơn, nhớ chính tả và mẫu câu VSTEP. App ghi lại kỷ lục số từ mỗi phút của bạn.', color: '#1D4ED8', tint: '#E8F0FE' },
-    dict: { id: 'dict', name: 'Nghe chép chính tả', href: '#/module/nghe-chep', price: A.MODULE_PRICE, trial: 3, desc: 'Bạn nghe đoạn mẫu đang ẩn rồi gõ lại, nhờ đó luyện được cả tai nghe, chính tả và cách nhớ câu.', color: '#9333EA', tint: '#F3E8FF' },
-    pic: { id: 'pic', name: 'Nhìn tranh gõ từ vựng', href: '#/module/nhin-tranh', price: A.MODULE_PRICE, trial: 2, desc: 'Bạn nhìn hình và gõ đúng từ tiếng Anh. Từ được chia theo chủ đề, có gợi ý chữ cái và phát âm.', color: '#0F766E', tint: '#E0F5F2' }
+    vocab: { id: 'vocab', name: 'Bộ sưu tập từ vựng', unit: 'topic', href: '#/module/tu-vung', price: A.MODULE_PRICE, trial: 3, desc: 'Từ vựng theo topic có hình, phiên âm, nghĩa Anh, Việt và câu ví dụ.', color: '#C2410C', tint: '#FFF1E4' },
+    type: { id: 'type', name: 'Luyện gõ nhanh', href: '#/module/luyen-go', price: A.MODULE_PRICE, trial: 3, desc: 'Bạn nhìn câu mẫu và chép lại, app tính số từ mỗi phút.', color: '#1D4ED8', tint: '#E8F0FE' },
+    dict: { id: 'dict', name: 'Nghe chép chính tả', href: '#/module/nghe-chep', price: A.MODULE_PRICE, trial: 3, desc: 'Bạn nghe đoạn mẫu rồi gõ lại.', color: '#9333EA', tint: '#F3E8FF' },
+    pic: { id: 'pic', name: 'Nhìn tranh gõ từ vựng', href: '#/module/nhin-tranh', price: A.MODULE_PRICE, trial: 2, desc: 'Bạn nhìn hình và gõ đúng từ tiếng Anh.', color: '#0F766E', tint: '#E0F5F2' }
   };
   const owned = (id) => !!((store.get().modules || {})[id]);
   A.modOwned = owned;

@@ -180,8 +180,8 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
         const k = JSON.parse(keep); st.mentor = k.m; st.mentorFree = k.f; A.RULES.demoAccount = k.d; A.store.save(); if (q0) localStorage.setItem('itts-mentor-q', q0); else localStorage.removeItem('itts-mentor-q');
         return o;
       });
-      await p.click('.tutor-cam'); await p.waitForTimeout(400); const fab = await p.locator('.dlg-mqa').count(); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
-      check(Object.values(r).every(Boolean) && fab, `quyền Hỏi Mentor: chưa có gói, câu thử, rút lại trả lượt, buổi quá hạn, buổi quà, giờ VN, chữ từ admin, bấm bé mở hộp hỏi (${JSON.stringify(r)}, bé ${fab})`);
+      await p.click('.tutor-cam'); await p.waitForTimeout(400); const fab = await p.locator('.as-box').count(); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+      check(Object.values(r).every(Boolean) && fab, `quyền Hỏi Mentor: chưa có gói, câu thử, rút lại trả lượt, buổi quá hạn, buổi quà, giờ VN, chữ từ admin, bấm bé mở trợ lý (${JSON.stringify(r)}, bé ${fab})`);
     }
     /* Nâng lên Trọn bộ (A.UPSELL): thẻ mời ở trang Khóa học, bấm ra trang thanh toán với giá Trọn bộ trừ phần đã trả cho khóa lẻ cùng kỳ thi */
     await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc'); await p.waitForTimeout(350);
@@ -555,6 +555,21 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(await p.evaluate(() => { let got = ''; const t = App.zaloAsk; App.zaloAsk = (x) => { got = x; }; const b = document.querySelector('.gx-res [data-gfzalo]'); if (b) b.click(); App.zaloAsk = t;
       return !b || (/Mình đã chọn:/.test(got) && /Mỗi ngày học được/.test(got) && /App gợi ý:/.test(got)); }), `${vp.width}px khách: tóm tắt Zalo tách "Mình đã chọn" và "App gợi ý"`);
     check(await p.evaluate(() => { const r = document.getElementById('gl-r-gxmo'); if (!r) return false; const v0 = +r.value; document.querySelector('[data-gxmo="1"]').click(); const r2 = document.getElementById('gl-r-gxmo'); return +r2.value === Math.min(+r2.max, v0 + 1); }), `${vp.width}px khách: nút + của thanh số tháng đổi số tháng`);
+    /* Quay lại (anh báo 22/12/2026 không back được): Back trình duyệt lùi một câu, không thoát trang; câu cũ giữ đáp án đã chọn; chọn lại thì sang đúng câu kế; thẻ đã chọn và vạch tiến độ bấm về được */
+    { const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(BASE + '#/'); await p.waitForTimeout(800); /* tab mới: không vướng mục lịch sử của popup Zalo */
+    if (await p.$('.gx-res')) {
+      await p.click('.gx-steps button[data-gxstep="when"]'); await p.waitForTimeout(300); await p.click('[data-gf="when"][aria-checked="true"]'); await p.waitForTimeout(300);
+      check(!!(await p.$('[data-gf="now"], [data-gftest]')), `${vp.width}px khách: từ kết quả bấm vạch câu 3, chọn lại đáp án cũ thì sang câu 4, không nhảy tới kết quả`);
+      await p.goBack(); await p.waitForTimeout(300); check(!!(await p.$('[data-gf="when"][aria-checked="true"]')) && /#\/$/.test(await p.evaluate(() => location.hash)), `${vp.width}px khách: Back trình duyệt lùi một câu, không thoát trang, vẫn đánh dấu lựa chọn cũ`);
+      await p.goBack(); await p.waitForTimeout(300); check(!!(await p.$('.gx-res')), `${vp.width}px khách: Back lần nữa về màn kết quả`);
+      await p.click('.gx-steps button[data-gxstep="goal"]'); await p.waitForTimeout(300); check(!!(await p.$('[data-gf="goal"][aria-checked="true"]')), `${vp.width}px khách: bấm vạch tiến độ về câu 2, đáp án cũ còn hiện`);
+      await p.click('[data-gf="goal"][aria-checked="true"]'); await p.waitForTimeout(300); check(!!(await p.$('[data-gf="when"][aria-checked="true"]')), `${vp.width}px khách: chọn lại đúng đáp án cũ thì sang câu 3, không nhảy tới kết quả`);
+      await p.click('[data-gxstep="exam"].gx-pick'); await p.waitForTimeout(300); check(!!(await p.$('[data-gf="exam"]')), `${vp.width}px khách: bấm thẻ đã chọn (kỳ thi) về đúng câu đó`);
+      await p.click('[data-gf="exam"][data-gv="VSTEP"]'); await p.waitForTimeout(300); await p.click('[data-gf="goal"][data-gv="B1"]'); await p.waitForTimeout(300);
+      check(await p.evaluate(() => { const L = [...document.querySelectorAll('.gx-pv .gx-legs b')].map((x) => x.textContent); return L.length && !L.some((t) => /B1\s*→\s*B2/.test(t)); }), `${vp.width}px khách: đầu ra VSTEP B1 không hiện chặng B1 → B2`);
+      await p.click('[data-gxstep="exam"].gx-pick'); await p.waitForTimeout(300); await p.click('[data-gf="exam"][data-gv="APTIS"]'); await p.waitForTimeout(300); /* trả lại APTIS cho các bước sau */
+    } else check(false, `${vp.width}px khách: chưa tới màn kết quả để thử quay lại`);
+    await p.close(); }
     /* Số tuần: chia theo chặng (A.goalSplit) cộng đúng bằng số tuần của Tìm lộ trình, mỗi chặng khớp thẻ chặng ở Học phí (A.goalLegWeeks) cùng giờ mỗi ngày */
     check(await p.evaluate(() => { const bad = []; for (const ex of App.goalExams(App.GOAL, App.goalData())) for (const [g] of App.goalState.goals(ex)) for (const [n] of App.goalState.ladder(ex)) for (const hpd of [1, 1.5, 2]) {
       const R = App.goalRun({ exam: ex, goal: g, now: n, hpd, weeks: 0, pace: 'mid', focus: 'app', picks: [] }); if (!R.ok || R.cls || !R.courses.length) continue; const SP = App.goalSplit(R);
@@ -591,6 +606,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   { console.log('\nChấm từng phần…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'cham-diem-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'chấm từng phần (cham-diem-test.js) qua hết'); }
   { console.log('\nGộp nội dung OLMS…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'olms/cap-nhat-test.js')], { stdio: 'inherit' }); check(r.status === 0, 'luật gộp nội dung OLMS (olms/cap-nhat-test.js) qua hết'); }
   { console.log('\nTài liệu, bài thầy giao…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'homework-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { ORIGIN: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'tài liệu, bài thầy giao: đạt hết (homework-test.js)'); }
+  { console.log('\nTrợ lý bé…'); for (const f of ['assist-test.js', 'assist-ui-test.js']) { const u = BASE.replace(/index\.html.*$/, ''), r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, f)], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: u, URL: u.replace(/\/$/, ''), SHOT: '' }) }); check(r.status === 0, 'trợ lý bé: ' + f + ' qua hết'); } }
   /* Việc hằng ngày tìm thấy trong 1-2 lần bấm, không mất bài dở, xem lại được bài đã nộp (scripts/ux-test.js, ~30 giây) */
   { console.log('\nViệc hằng ngày của học viên…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'ux-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'ux-test'); }
   { console.log('\nCâu chữ…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'cau-chu-test.js')], { stdio: 'inherit' }); if (r.status) fail++; }

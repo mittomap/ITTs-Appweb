@@ -30,7 +30,7 @@
       afternoon: ['Chiều rồi, làm vài câu cho đỡ buồn ngủ nha.', 'Giờ này làm một bài nghe là hợp nè.'],
       evening: ['Tối rồi, học xíu rồi đi chơi nha.', 'Buổi tối học từ vựng là nhớ lâu nhất đó.'],
       late: ['Khuya rồi đó! Học xong bài này đi ngủ nha.', 'Thức khuya hại da lắm, Cam nói thiệt.'],
-      general: ['Chưa hiểu chỗ nào? Bấm Cam để hỏi Mentor nha!', 'Có câu nào chưa hiểu thì bấm vào Cam, gửi câu hỏi cho Mentor.', 'Cam ở đây nè, cần gì cứ gọi.']
+      general: ['Thắc mắc gì cứ bấm Cam hỏi nha!', 'Học phí, lộ trình, cách dùng app: bấm Cam là có câu trả lời.', 'Cam ở đây nè, cần gì cứ gọi.']
     },
     dao: {
       rush: ['Mình chậm lại một chút nha, đọc hết đề và các đáp án rồi hẵng chọn.', 'Không cần vội đâu bạn, đọc kỹ là đúng thôi. Đào chờ được mà.'],
@@ -57,7 +57,7 @@
       afternoon: ['Buổi chiều vui vẻ! Học một chút nha.', 'Chiều rồi, mình ôn lại bài sáng nay nhé.'],
       evening: ['Buổi tối yên tĩnh, học vào lắm đó.', 'Tối nay mình học một buổi nhỏ nha.'],
       late: ['Khuya rồi, học xong bài này nghỉ sớm nha.', 'Ngủ đủ giấc cũng giúp nhớ từ đó, đi ngủ sớm nha.'],
-      general: ['Chưa hiểu chỗ nào? Bấm Đào để hỏi Mentor nha!', 'Có gì chưa hiểu cứ bấm vào Đào để hỏi Mentor nha.', 'Đào luôn ở đây cổ vũ bạn.']
+      general: ['Thắc mắc gì cứ bấm Đào hỏi nha!', 'Chưa rõ gói học hay cách dùng app thì bấm vào Đào nha.', 'Đào luôn ở đây cổ vũ bạn.']
     },
     dau: {
       rush: ['Bấm nhanh vậy rồi sai hoài là sao? Đọc hết đề đi rồi hẵng chọn.', 'Chậm lại! Không ai bấm giờ đâu, đọc kỹ từng đáp án cho Dâu.'],
@@ -84,7 +84,7 @@
       afternoon: ['Chiều rồi, làm một bài nghe cho tỉnh nha.', 'Còn sức thì luyện thêm một đề nhỏ.'],
       evening: ['Tối rồi, học xong một buổi hẵng xem phim.', 'Buổi tối là giờ vàng để ôn từ đó.'],
       late: ['Khuya rồi! Xong bài này là đi ngủ, nghe chưa.', 'Học khuya quá mai mệt đó, nghỉ sớm đi.'],
-      general: ['Không hiểu thì hỏi Mentor đi, đừng đoán bừa!', 'Bấm vào Dâu để gửi câu hỏi cho Mentor nè.', 'Dâu đang theo dõi tiến độ đó nha.']
+      general: ['Không rõ thì bấm Dâu hỏi, đừng đoán bừa!', 'Bấm vào Dâu mà hỏi nè, Dâu trả lời liền.', 'Dâu đang theo dõi tiến độ đó nha.']
     }
   };
   A.BUBBLES = B;

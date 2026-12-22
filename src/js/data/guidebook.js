@@ -47,7 +47,7 @@
           I('Menu các khu', 'Menu có Khóa học, Luyện tập, Thi thử, Module khác, Đăng ký thi, Tiến độ, Hồ sơ và Sổ tay hướng dẫn này.', 'nav'),
           I('Chuỗi ngày và XP', 'Ngọn lửa là số ngày bạn học liền nhau, tia sét là tổng XP. Bạn bấm vào để xem lịch học và XP từng ngày.', 'stats'),
           I('Nút dấu hỏi', 'Trang nào cũng có nút này. Bạn bấm vào để xem lại hướng dẫn của trang, mở Sổ tay này, hoặc nhắn, gọi cho trung tâm.', 'help'),
-          I('Hỏi Mentor qua bé', 'Khi có chỗ chưa hiểu, bạn bấm vào bé ở góc dưới để hỏi Mentor.', 'tutor')
+          I('Hỏi bé', 'Muốn hỏi về khóa học, học phí hay cách dùng app, bạn bấm bé ở góc dưới.', 'tutor')
         ], 'Hôm nào bận, bạn làm Luyện nhanh 5 phút để giữ chuỗi ngày học nhé.', '#/'),
       P(H, 'Bắt đầu', 'chuoi-ngay', 'Chuỗi ngày học, XP và lượt giữ chuỗi',
         'Bạn học mỗi ngày để giữ chuỗi và làm đúng để nhận XP. Muốn xem lịch học, bạn bấm ngọn lửa ở thanh trên cùng.', [
@@ -69,7 +69,7 @@
         'Trang này có hai tab. Mục tiêu của tôi là lộ trình bạn đang học, kèm tiến độ và thời hạn. Tư vấn đạt mục tiêu giúp bạn chọn lộ trình mới. Bạn chỉ cần cho biết mức cần đạt, ngày thi và giờ học mỗi ngày, app sẽ gợi ý lộ trình, số tháng nên học và khả năng đạt.', [
           I('Hai tab', 'Tab Mục tiêu của tôi chỉ hiện khi bạn đã có khóa. Nếu chưa có khóa, trang mở thẳng vào Tư vấn đạt mục tiêu.', 'ctabs'),
           I('Mục tiêu của bạn', 'Mỗi kỳ thi có một thẻ, ghi mức bạn cần đạt, thời hạn, tiến độ và buổi nên học tiếp. Bạn bấm Học tiếp để vào bài, hoặc bấm vào từng chặng để xem kỹ hơn.', 'owned'),
-          I('Gia hạn, chọn mục tiêu cao hơn', 'Khi bạn bấm Gia hạn thêm tháng, số tháng mới được cộng vào thời hạn của cả lộ trình. Mua nhiều tháng thì mỗi tháng rẻ hơn. Nếu muốn học lên mức cao hơn, bạn bấm Chọn mục tiêu cao hơn.', 'goal-more'),
+          I('Gia hạn, chọn mục tiêu cao hơn', 'Bấm Gia hạn thêm tháng thì số tháng mới được cộng vào thời hạn đang có. Muốn học lên mức cao hơn, bạn bấm Chọn mục tiêu cao hơn.', 'goal-more'),
           I('Tư vấn đạt mục tiêu', 'Bạn trả lời vài câu về kỳ thi, mức cần đạt, trình độ, ngày thi, giờ học mỗi ngày và cách học. Nếu chưa rõ trình độ, bạn làm bài kiểm tra ngay trong trang. App sẽ tính số giờ, số tuần, khả năng đạt và gói nên chọn.', '2|goalplan'),
           I('Tăng khả năng đạt', 'Khi thêm Mentor hoặc chấm Mock test, khả năng đạt tăng lên và thời gian học ngắn lại. Bạn tích hoặc bỏ tùy ý, số tiền và thời gian sẽ đổi theo. Khóa bạn đã có thì không tính tiền lại.', '2|text:Cách tăng khả năng đạt'),
           I('Gói học, Mua theo gợi ý', 'Gói học và tổng tiền nằm ở cuối phần gợi ý. Bạn bấm Mua theo gợi ý để tới trang thanh toán với đúng những gì đã chọn. Nếu bạn đã có đủ khóa, nút này là Vào học. Muốn hỏi thêm trước khi mua, bạn bấm Nhắn Zalo tư vấn.', '2|text:Gói học'),
@@ -277,7 +277,7 @@
         ], 'Nhận danh hiệu mới, bạn có thể chia sẻ ảnh danh hiệu với bạn bè.', '#/ho-so/danh-hieu'),
       P(H, 'Hồ sơ và mua khóa', 'thanh-toan', 'Mua khóa và thanh toán',
         'Bạn xem gói tháng, nhập mã giới thiệu nếu có rồi chọn cách thanh toán. Khi chuyển khoản, bạn quét mã QR đã điền sẵn số tiền và nội dung. Khóa học tự mở sau khi trung tâm xác nhận đã nhận tiền.', [
-          I('Gói tháng', 'Với gói tháng, bạn học được cả lộ trình của kỳ thi trong số tháng đã chọn. Mua nhiều tháng thì giá mỗi tháng rẻ hơn.', 'text:Lộ trình VSTEP'),
+          I('Gói tháng', 'Với gói tháng, bạn học được cả lộ trình của kỳ thi trong số tháng đã chọn.', 'text:Lộ trình VSTEP'),
           I('Người mua', 'Đây là thông tin tài khoản dùng cho đơn. Bạn bấm Sửa nếu cần đổi.', 'text:Người mua'),
           I('Mã giới thiệu', 'Nhập mã rồi bấm Áp dụng, tổng tiền giảm ngay.', 'text:Mã giới thiệu'),
           I('Cách thanh toán', 'Chuyển khoản bằng mã QR.', 'text:Thanh toán bằng'),
@@ -292,11 +292,11 @@
           I('Lời nhắn của trung tâm', 'Ở đây ghi việc trung tâm đã làm và việc bạn cần bổ sung.', '1|text:Trung tâm nhắn'),
           I('Chọn kỳ thi', 'Bước 1: VSTEP hoặc APTIS, kèm lệ phí và cách thi.', '2|text:Bạn muốn đăng ký kỳ thi nào')
         ], 'Lịch thi do từng đơn vị công bố. Nếu hồ sơ thiếu giấy tờ, trung tâm sẽ báo Cần bổ sung.', '#/dang-ky-thi'),
-      P(H, 'Đăng ký thi và hỗ trợ', 'hoi-tutor', 'Hỏi Mentor qua bé và báo lỗi nội dung',
-        'Bạn bấm bé ở góc dưới để mở hộp Hỏi Mentor. Trên mỗi câu hỏi cũng có nút Hỏi Mentor câu này và nút Phản ánh.', [
-          I('Hộp Hỏi Mentor', 'Bạn ghi chỗ chưa hiểu vào đây. App đã ghi sẵn trang bạn đang xem để Mentor biết bạn hỏi về phần nào.', 'text:Đang xem'),
-          I('Gửi câu hỏi', 'Câu hỏi được gửi tới Mentor và câu trả lời hiện ở trang Hỏi Mentor. Nếu chưa có gói Mentor, bạn được gửi thử miễn phí.', 'text:Gửi câu hỏi'),
-          I('Bé ở góc dưới', 'Bạn bấm bé để hỏi Mentor. Khi bạn làm bài trên điện thoại hoặc máy tính bảng, bé ẩn đi để không che đáp án. Lúc đó, bạn dùng nút Hỏi Mentor câu này.', 'tutor')
+      P(H, 'Đăng ký thi và hỗ trợ', 'hoi-tutor', 'Hỏi bé và báo lỗi nội dung',
+        'Bấm bé ở góc dưới để hỏi về khóa học, học phí, hạn gói hay cách dùng app. Bé trả lời tự động từ thông tin của trung tâm; câu nào không chắc, bé chuyển bạn qua tư vấn viên hoặc Mentor.', [
+          I('Câu gợi ý', 'Bấm một câu là có câu trả lời ngay. Gợi ý đổi theo trang bạn đang xem.', 'css:.as-chips'),
+          I('Ô gõ câu hỏi', 'Gõ không dấu, viết tắt cũng được. Dưới câu trả lời có nút đi thẳng tới trang cần xem.', 'css:.as-form'),
+          I('Nhắn tư vấn viên', 'Mở Zalo của trung tâm, câu bạn vừa hỏi được soạn sẵn.', 'css:.as-foot button')
         ], 'Nếu thấy đề hoặc đáp án bị sai, bạn bấm Phản ánh ngay trên câu đó để trung tâm biết chính xác câu cần sửa.', '#/'),
       P(H, 'Đăng ký thi và hỗ trợ', 'hoi-mentor', 'Hỏi Mentor và gọi video với Mentor',
         'Khi có gói Mentor, bạn gọi video với Mentor ngay trong app vào giờ gặp Mentor mỗi ngày. Bạn chỉ cần xếp hàng, và ghi trước câu hỏi nếu muốn.', [
@@ -399,7 +399,7 @@
       P(Q, 'Bán hàng', 'doi-gia', 'Đổi giá gói học',
         'App bán theo tháng. Bạn đặt giá 1 tháng và mức giảm ở Bán hàng › Trang chọn lộ trình, app sẽ tự tính giá cho mọi số tháng.', [
           I('Giá 1 tháng', 'Đặt giá 1 tháng cho từng kỳ thi.', 'css:.qtr-f:has([data-p=\'GOAL:["mPrice","VSTEP"]\'])'),
-          I('Mức giảm cho mỗi tháng mua thêm', 'Học viên mua nhiều tháng thì giá mỗi tháng thấp hơn. Ô bên cạnh là mức giảm tối đa.', 'css:.qtr-f:has([data-p=\'GOAL:["mStep"]\'])'),
+          I('Mức giảm cho mỗi tháng mua thêm', 'Số % giảm khi học viên mua thêm một tháng. Ô bên cạnh là mức giảm tối đa.', 'css:.qtr-f:has([data-p=\'GOAL:["mStep"]\'])'),
           I('Giá Mentor, module', 'Bạn sửa ở Bán hàng › Bảng giá, thẻ Mentor và thẻ Module. Giá của từng module được sửa ở trang của module đó.', '')
         ], 'Sau khi lưu, mở app xem trang thanh toán rồi xuất bản.', '#/chon-lo-trinh'),
       P(Q, 'Bán hàng', 'ma-gioi-thieu', 'Tạo mã giới thiệu',

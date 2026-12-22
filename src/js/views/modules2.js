@@ -3,8 +3,8 @@
 (function (A) {
   const { esc, icon, cam, store } = A;
   Object.assign(A.MODULES, {
-    shadow: { id: 'shadow', name: 'Shadowing', href: '#/module/shadowing', price: A.MODULE_PRICE, trial: 2, desc: 'Bạn nghe câu mẫu, ghi âm giọng mình nói theo rồi nghe lại để so sánh. Cách này giúp bạn luyện phát âm, ngữ điệu và độ trôi chảy cho phần Nói.', color: '#BE185D', tint: '#FDECF4' },
-    phrase: { id: 'phrase', name: 'Câu mẫu Writing', unit: 'nhóm', href: '#/module/cau-mau', price: A.MODULE_PRICE, trial: 2, desc: 'Các câu mẫu để mở bài, chuyển ý và kết luận trong thư, bài luận VSTEP, APTIS. Mỗi nhóm có bài ghép câu để bạn nhớ lâu hơn.', color: '#4338CA', tint: '#EEF0FF' }
+    shadow: { id: 'shadow', name: 'Shadowing', href: '#/module/shadowing', price: A.MODULE_PRICE, trial: 2, desc: 'Bạn nghe câu mẫu, nói theo rồi nghe lại giọng mình để so sánh.', color: '#BE185D', tint: '#FDECF4' },
+    phrase: { id: 'phrase', name: 'Câu mẫu Writing', unit: 'nhóm', href: '#/module/cau-mau', price: A.MODULE_PRICE, trial: 2, desc: 'Các câu mẫu để mở bài, chuyển ý và kết luận khi viết thư, bài luận.', color: '#4338CA', tint: '#EEF0FF' }
   });
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const trialBox = (id, n, unit) => A.modBanner(id, `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES[id].trial} ${unit} đầu</b> miễn phí. Mở khóa cả ${n} ${unit} với giá ${A.money(A.MODULES[id].price)}.</span><button class="btn btn-sm b-o combo-btn" data-buymod="${id}">${icon.cart(16)} Mua module</button></div>`);
