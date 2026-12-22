@@ -3833,3 +3833,53 @@ button.afi-prog{cursor:pointer}
 .score.rl-score.mx-res{display:flex;flex-flow:row nowrap;align-items:center;gap:14px;text-align:left}
 .eq-h .rl-acts{flex-wrap:wrap}}
 @media (max-width:480px){.mx-row{flex-wrap:wrap;row-gap:6px}.mx-t{flex:1 1 calc(100% - 48px)}.mx-row .tag{margin-left:48px}}
+/* Phần chưa đăng nhập: Tìm lộ trình (Trang chủ khách) + Học thử miễn phí (views/guest.js, 22/12/2026). Dùng lại .gl-q, .gl-opts, .gt-s, .sh-seg */
+.gf-head{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.gf-head h2{margin:0 0 4px;font-size:24px;line-height:1.25}.gf-head p{margin:0}
+.gf-short{font-size:14.5px}.gf-short a,.gf-res a,.gf-fix a{color:var(--redI);font-weight:500}
+.gf-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.gf-qs{padding:6px 20px}
+.gf-step.gf-off{opacity:.45}.gf-step.gf-off h3{margin:0}
+.gf-step .sh-seg{flex-wrap:wrap}
+.gf-why{margin-top:12px;padding:12px;border-radius:12px;background:var(--soft2);display:grid;gap:10px}
+.gf-why .gl-opts button{text-align:left}
+.gf-tbtn{margin-top:10px}.gf-tres{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gf-panel{position:sticky;top:76px;padding:20px;min-height:260px}
+.gf-wait{display:grid;justify-items:center;text-align:center;gap:6px;padding:28px 10px}.gf-wait p{margin:0;max-width:34ch}
+.gf-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--soft2);color:var(--org);margin-bottom:6px}
+.gf-res h2{margin:10px 0 12px;font-size:21px;line-height:1.3}
+.gf-legs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.gf-legs li{display:flex;align-items:center;gap:8px;font-size:15px}
+.gf-legs span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:12.5px;font-weight:600;color:var(--mute)}
+.gf-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gf-figs div{padding:10px 12px;border-radius:12px;background:var(--soft2);display:flex;flex-direction:column;gap:2px}
+.gf-figs b{font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}.gf-figs b small{font-size:14px;font-weight:500}
+.gf-figs span{font-size:13px;color:var(--mute)}
+.gf-note,.gf-fix{margin:12px 0 0;font-size:14px}.gf-fix{padding:10px 12px;border-radius:12px;background:var(--ambT)}
+.gf-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.gf-links{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:12px 0 0;font-size:14px}
+.gf-test{display:grid;gap:12px}.gf-th{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.gf-bar{display:block;height:6px;border-radius:99px;background:var(--soft);overflow:hidden}.gf-bar b{display:block;height:100%;background:var(--org);border-radius:99px;transition:width .25s}
+.gf-q{margin:0;font-size:16.5px;line-height:1.5;font-weight:500}
+.gf-opts{display:grid;grid-template-columns:minmax(0,1fr)}.gf-opts button{text-align:left}
+.gf-tf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.gf-more{margin-top:16px}.gf-acc{text-align:center;margin:18px 0 4px}
+.gt-hex{margin-bottom:12px}.gt-ses{margin-top:4px}
+@media (max-width:899px){.gf-wrap{grid-template-columns:minmax(0,1fr)}.gf-panel{position:static;min-height:0}}
+@media (max-width:559px){.gf-qs{padding:4px 14px}.gf-panel{padding:16px 14px}.gf-head h2{font-size:21px}.gf-acts .btn{flex:1 1 100%}.gf-wait{padding:16px 6px}}
+@media (prefers-reduced-motion:reduce){.gf-bar b{transition:none}}
+.gf-links .b-link,.gf-tres .b-link,.gf-acc .b-link,.gf-tf .b-link{padding:0;min-height:0;font-size:inherit}
+.gf-tbtn{white-space:normal;height:auto;min-height:40px;max-width:100%;text-align:left}
+.gf-sub,.gf-res a.gf-sub,.gf-links .b-link.gf-sub,.gf-tf .b-link.gf-sub,.gf-tres .b-link.gf-sub,.gf-note .b-link.gf-sub{color:var(--mute);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.gf-note .b-link{padding:0;min-height:0;font-size:inherit}
+.gf-short a{color:var(--ink)}
+@media (max-width:899px){.gf-wait{padding:14px 6px}.gf-wait .gf-ic{display:none}}
+/* Học phí khách: thanh trượt số tháng (pages.js A.gMoInfo), dùng lại .gl-range của trang chọn lộ trình */
+.g-mos{display:grid;gap:6px}.g-mos-l{font-weight:600;font-size:14.5px}
+.g-mos-t{position:relative;height:18px;font-size:12.5px;color:var(--faint)}
+.g-mos-i{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--soft2)}
+.g-mos-i p{margin:2px 0 0;font-size:13.5px}.g-mos-m{font-size:20px;margin-right:8px}
+.g-mos-p{display:flex;gap:8px;align-items:baseline}.g-mos-p s{color:var(--faint);font-size:14px}.g-mos-p b{font-size:24px;color:var(--redI)}
+.g-mos .acts{margin-top:10px}
+.gf-hpd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:12px;font-size:14px}.gf-hpd .sh-seg{flex-wrap:wrap}
+.gf-test>.btn.b-r{justify-self:start}

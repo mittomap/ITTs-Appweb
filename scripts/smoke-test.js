@@ -508,10 +508,14 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await ctx.addInitScript(() => { if (sessionStorage.getItem('itts-login') == null) sessionStorage.setItem('itts-login', ''); });
     const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message));
     await p.goto(BASE + '#/'); await p.waitForTimeout(800);
-    check(!!(await p.$('[data-gexam]')) && !(await p.$('.chip-adm')) && !(await p.$('.chip-streak')) && !!(await p.$('.chip-login')), `${vp.width}px khách: trang chủ khách (Bạn thi gì?), nút Đăng nhập, không bánh răng, không XP`);
+    check(!!(await p.$('[data-gf="exam"]')) && !(await p.$('.chip-adm')) && !(await p.$('.chip-streak')) && !!(await p.$('.chip-login')), `${vp.width}px khách: trang chủ khách (Bạn thi gì?), nút Đăng nhập, không bánh răng, không XP`);
     check(await p.evaluate(() => !App.COURSES.some((c) => c.owned)), `${vp.width}px khách: không có khóa của tài khoản mẫu`);
-    await p.click('[data-gexam="APTIS"]'); await p.waitForTimeout(300);
-    check(/aptis-/.test((await p.getAttribute('[data-tour-at="resume"]', 'href')) || ''), `${vp.width}px khách chọn APTIS: học thử khóa APTIS`);
+    /* Tìm lộ trình (views/guest.js): chọn APTIS, đầu ra, hạn; bài kiểm tra chạy ngay trong khung; Học thử theo kỳ thi đã chọn */
+    await p.click('[data-gf="exam"][data-gv="APTIS"]'); await p.waitForTimeout(300); await p.click('[data-gf="goal"]'); await p.waitForTimeout(200); await p.click('[data-gf="when"][data-gv="26"]'); await p.waitForTimeout(200);
+    await p.click('[data-gftest]'); await p.waitForTimeout(300); check(!!(await p.$('#gf-panel .gf-test [data-gfa]')) && /#\/$/.test(await p.evaluate(() => location.hash)), `${vp.width}px khách: bài kiểm tra trình độ chạy ngay trong khung, không đổi trang`);
+    for (let i = 0; i < 40 && await p.$('#gf-panel [data-gfa]'); i++) { await p.click((await p.$('#gf-panel [data-gfend]')) ? '#gf-panel [data-gfend]' : '#gf-panel [data-gfa]'); await p.waitForTimeout(60); }
+    check(/aptis-/.test((await p.getAttribute('#gf-panel [data-tour-at="resume"]', 'href').catch(() => '')) || ''), `${vp.width}px khách xong bài kiểm tra: lộ trình APTIS, nút Học thử Buổi 1`);
+    await p.goto(BASE + '#/hoc-thu'); await p.waitForTimeout(500); check(!!(await p.$('.gt-ses a[href*="aptis-"]')), `${vp.width}px khách: Học thử miễn phí theo APTIS đã chọn`);
     await p.goto(BASE + '#/tien-do'); await p.waitForTimeout(400); check(!!(await p.$('.lg-wall')), `${vp.width}px khách mở Tiến độ: thẻ mời đăng nhập`);
     await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(500); check((await p.$$('[data-testbuy]')).length > 0 && (await p.$$('[data-start]')).length > 0, `${vp.width}px khách: Luyện tập có đề làm thử và đề đang khóa (bấm sang Khóa học)`);
     await p.goto(BASE + '#/thanh-toan/vstep-b1'); await p.waitForTimeout(800); await p.click('.co-bar [data-nav="1"]'); await p.waitForTimeout(300);
