@@ -68,11 +68,11 @@
     warn(key) {
       if (warned[key]) return; warned[key] = 1;
       const show = () => A.dialog ? A.dialog({ title: 'Bạn đã can thiệp vào trình tự làm bài', cls: 'dlg-sm', ok: 'Tôi hiểu',
-        html: '<p class="muted">Hãy tuân thủ quy định để kết quả học tập thể hiện đúng năng lực của bạn. Thời gian làm bài vẫn được tính theo đồng hồ của app, và lần can thiệp này được ghi lại trong kết quả.</p>' }) : alert('Bạn đã can thiệp vào trình tự làm bài. Hãy tuân thủ quy định để kết quả học tập thể hiện đúng năng lực của bạn.');
+        html: '<p class="muted">Bạn giữ đúng quy định làm bài để kết quả phản ánh đúng năng lực của mình nhé. Thời gian làm bài vẫn được tính theo đồng hồ của app, và lần can thiệp này được ghi lại trong kết quả.</p>' }) : alert('Bạn đã can thiệp vào trình tự làm bài. Bạn giữ đúng quy định làm bài để kết quả phản ánh đúng năng lực của mình nhé.');
       setTimeout(show, 50);
     },
     /* Màn chờ trước khi chạy bộ đếm: đồng hồ chỉ chạy khi bấm Bắt đầu, Hủy thì quay lại không tính gì */
-    RULE: '<li>Không chỉnh giờ máy hay can thiệp vào bài làm. Mọi can thiệp đều được ghi lại trong kết quả.</li>',
+    RULE: '<li>Bạn không chỉnh giờ máy hay can thiệp vào bài làm nhé, vì kết quả sẽ ghi lại những thay đổi đó.</li>',
     intro(o) {
       return `<div class="exam" style="grid-template-columns:minmax(0,760px);justify-content:center"><div class="card pad stack mk-intro clk-intro">${A.cam ? A.cam('happy', 88) : ''}${o.tag || ''}<h2>${A.esc(o.title)}</h2>${o.sub ? `<p class="muted">${o.sub}</p>` : ''}
         ${o.rows ? `<div class="mk-rows">${o.rows}</div>` : ''}

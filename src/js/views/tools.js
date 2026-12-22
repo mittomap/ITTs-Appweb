@@ -41,7 +41,7 @@
         <button class="v-k" data-known="${esc(v.w)}" aria-pressed="${!!known()[v.w]}">${known()[v.w] ? icon.check(15) + ' Đã thuộc' : 'Đánh dấu thuộc'}</button></div>`;
     function listHtml() {
       const L = list();
-      if (!L.length) return `<div class="card pad empty">${cam('happy', 64)}<p>Không có từ nào khớp. Thử bỏ bớt bộ lọc nhé.</p></div>`;
+      if (!L.length) return `<div class="card pad empty">${cam('happy', 64)}<p>Không có từ nào khớp. Bạn thử bỏ bớt bộ lọc nhé.</p></div>`;
       if (mode === 'cards') {
         idx = Math.min(idx, L.length - 1); const v = L[idx], art = A.wordArt(v.w, v.topic || 'Buổi ' + v.sno);
         return `<div class="vflash-wrap"><button class="vflash${flipped ? ' on' : ''}${art.own ? '' : ' fc-topic'}" ${A.cardBg(art)} data-flip aria-label="Lật thẻ">
@@ -59,8 +59,8 @@
       title: 'Sổ tay từ vựng', edit: () => '#/tu-theo-chu-de',
       html() {
         const all = A.vocabList(), k = all.filter((v) => known()[v.w]).length, pct = all.length ? Math.round(k / all.length * 100) : 0;
-        return `${A.vcrumb([['Module khác', '#/module'], ['Bộ sưu tập từ vựng', '#/module/tu-vung'], ['Sổ tay của tôi']])}${A.pageHead({ lead: `<div class="ring" style="--p:${pct}"><span>${pct}%</span></div>`, eyebrow: 'Từ vựng của bạn', title: `${k}/${all.length} từ đã thuộc`, sub: 'Từ các buổi học và chủ đề hay gặp trong đề. Bấm loa để nghe, đánh dấu từ đã thuộc để ôn phần còn lại.' })}
-          ${A.mistakes ? (() => { const [, , to, w] = A.wrongBooks()[0]; return `<a class="card ws-nudge ws-nb" href="${to}"><span class="ico">${icon.redo(20)}</span><div><b>Sổ câu sai${w ? ` · còn ${w} câu` : ''}</b><p class="muted">Câu làm sai trong các buổi học, kèm đáp án đúng và giải thích. Lọc theo buổi, kỹ năng.</p></div><span class="btn btn-sm b-o">Mở sổ ${icon.next(14)}</span></a>`; })() : ''}
+        return `${A.vcrumb([['Module khác', '#/module'], ['Bộ sưu tập từ vựng', '#/module/tu-vung'], ['Sổ tay của tôi']])}${A.pageHead({ lead: `<div class="ring" style="--p:${pct}"><span>${pct}%</span></div>`, eyebrow: 'Từ vựng của bạn', title: `${k}/${all.length} từ đã thuộc`, sub: 'Đây là từ trong các buổi học và các chủ đề hay gặp trong đề. Bạn bấm loa để nghe và đánh dấu từ đã thuộc để ôn phần còn lại.' })}
+          ${A.mistakes ? (() => { const [, , to, w] = A.wrongBooks()[0]; return `<a class="card ws-nudge ws-nb" href="${to}"><span class="ico">${icon.redo(20)}</span><div><b>Sổ câu sai${w ? ` · còn ${w} câu` : ''}</b><p class="muted">Những câu bạn đã làm sai trong các buổi học, kèm đáp án đúng và giải thích. Bạn lọc được theo buổi và kỹ năng.</p></div><span class="btn btn-sm b-o">Mở sổ ${icon.next(14)}</span></a>`; })() : ''}
           <div class="row v-tools">
             <div class="filters" role="group" aria-label="Lọc">${[['all', 'Tất cả', all.length], ['learning', 'Đang học', all.length - k], ['known', 'Đã thuộc', k]].map((f) => `<button data-filter="${f[0]}" aria-pressed="${filter === f[0]}">${f[1]} <small>${f[2]}</small></button>`).join('')}</div>
             <div class="row" style="gap:10px"><select class="v-search v-src-sel" data-src aria-label="Nguồn từ">${['all', ...new Set(all.map(srcName))].map((x) => `<option value="${esc(x)}" ${src === x ? 'selected' : ''}>${x === 'all' ? 'Tất cả nguồn' : esc(x)}</option>`).join('')}</select><input class="v-search" data-q placeholder="Tìm từ hoặc nghĩa..." value="${esc(q)}" aria-label="Tìm từ">
@@ -128,11 +128,11 @@
       const me = L[L.length - 1], prevs = L.slice(0, -1);
       const fast = Math.min(...L.map((x) => x.secs)), slow = Math.max(...L.map((x) => x.secs)), bestAcc = Math.max(...L.map((x) => x.acc));
       let line;
-      if (!prevs.length) line = `${icon.flame(16)} Lần đầu chép bài này. Làm lại để phá kỷ lục ${mmss(me.secs)} của chính mình nhé!`;
+      if (!prevs.length) line = `${icon.flame(16)} Đây là lần đầu bạn chép bài này. Bạn thử làm lại để phá kỷ lục ${mmss(me.secs)} của chính mình nhé!`;
       else {
         const last = prevs[prevs.length - 1], d = last.secs - me.secs, pf = Math.min(...prevs.map((x) => x.secs));
         if (me.secs < pf) line = `${icon.flame(16)} <b>Kỷ lục mới!</b> Nhanh hơn kỷ lục cũ ${pf - me.secs} giây.`;
-        else if (d > 0) line = `${icon.bolt(16)} Nhanh hơn lần trước <b>${d} giây</b>. Tiến bộ rõ luôn!`;
+        else if (d > 0) line = `${icon.bolt(16)} Nhanh hơn lần trước <b>${d} giây</b>. Bạn tiến bộ rõ rồi!`;
         else if (d === 0) line = `${icon.bolt(16)} Bằng đúng lần trước. Giữ phong độ tốt lắm!`;
         else line = `${icon.bulb(16)} Chậm hơn lần trước ${-d} giây, nhưng ${me.acc >= last.acc ? 'chính xác không kém' : 'không sao'}. Chậm mà chắc vẫn hơn!`;
         if (me.acc > Math.max(...prevs.map((x) => x.acc))) line += ` Độ chính xác cao nhất từ trước đến giờ (${me.acc}%)!`;
@@ -167,12 +167,12 @@
       }).join('')}</div>`;
     }
     return {
-      guard: () => (cur && t0 && !done ? 'Bạn đang chép dở bài này. Thoát ra thì lượt này sẽ không được lưu.' : null),
+      guard: () => (cur && t0 && !done ? 'Bạn đang chép dở bài này. Nếu thoát ra, lượt này sẽ không được lưu.' : null),
       title: MID === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh', edit: () => '#/bai-chep',
       unmount() { stop(); },
       html() {
-        if (!cur) return `${A.pageHead({ eyebrow: `Module · ${MID === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh'}`, title: MID === 'dict' ? 'Nghe và gõ lại thật chuẩn' : 'Chép lại câu mẫu thật nhanh, thật chuẩn', sub: 'Gõ đúng tới đâu, chữ tô <b style="color:var(--grnI)">xanh</b> tới đó, sai tô <b class="tx-amb">vàng</b>. Đồng hồ chạy khi bạn bắt đầu gõ.' })}
-          <div class="row" style="gap:12px;align-items:center"><a class="btn btn-sm b-o" href="#/module">${icon.back()} Module khác</a><span class="muted" style="font-size:13px">${how === 'dict' ? 'Đoạn mẫu bị ẩn. Bấm Nghe, gõ lại những gì bạn nghe được.' : 'Nhìn đoạn mẫu và chép lại.'}</span></div>
+        if (!cur) return `${A.pageHead({ eyebrow: `Module · ${MID === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh'}`, title: MID === 'dict' ? 'Nghe và gõ lại thật chuẩn' : 'Chép lại câu mẫu thật nhanh, thật chuẩn', sub: 'Chữ bạn gõ đúng có màu <b style="color:var(--grnI)">xanh</b>, chữ sai có màu <b class="tx-amb">vàng</b>. Đồng hồ chạy khi bạn bắt đầu gõ.' })}
+          <div class="row" style="gap:12px;align-items:center"><a class="btn btn-sm b-o" href="#/module">${icon.back()} Module khác</a><span class="muted" style="font-size:13px">${how === 'dict' ? 'Đoạn mẫu đang được ẩn. Bạn bấm Nghe rồi gõ lại những gì nghe được.' : 'Bạn nhìn đoạn mẫu và chép lại.'}</span></div>
           ${statsHtml()}
           <div class="filters">${LV.map((l) => `<button data-lv="${l[0]}" aria-pressed="${lv === l[0]}">${l[1]} <small>${A.copyTexts().filter((x) => x.lv === l[0]).length}</small></button>`).join('')}</div>${itemsHtml()}`;
         const p = paint('');

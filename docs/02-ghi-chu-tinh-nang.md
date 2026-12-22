@@ -3,6 +3,10 @@
 Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở đâu), **giới hạn hiện tại**.
 `S` là đối tượng tiến độ học trong `localStorage['itts-app-v1']` (xem `src/js/store.js`). Bảng đầy đủ các khóa lưu trữ ở [Mô tả vận hành › Cấu trúc dữ liệu](03-mo-ta-van-hanh.md#8-cấu-trúc-dữ-liệu-localstorage).
 
+## Viết lại câu chữ toàn app, web (22/12/2026)
+
+Anh: "đọc nhiều chỗ ghê thật sự". Đã viết lại chữ học viên, khách, popup, thông báo, tour, Sổ tay, mô tả trong trang quản trị; quy tắc và bảng câu cũ / câu mới ở `docs/12-cach-viet-cau-chu.md`. Bản nháp còn chữ mặc định cũ tự đổi (`src/js/data/chu-cu.js`), chữ đã tự sửa giữ nguyên. Số phút bài kiểm tra đầu vào lấy một chỗ: `GOAL.test.minutes` (5 phút cho 10 câu). Early bird: bỏ vế câu có giá trống không còn làm hỏng dấu phẩy của câu khác (`A.ebDrop`).
+
 ## Mục lục
 
 **Học viên**
@@ -1200,6 +1204,7 @@ Anh yêu cầu rà toàn bộ xem chỗ nào còn theo cách cũ. Phần học c
 ## Trợ lý bé (22/12/2026)
 
 - Bấm bé ở góc dưới mở khung chat: trả lời về khóa, học phí, cách học, hạn gói của chính học viên, cách dùng app. Khách cũng dùng được. Có câu gợi ý theo trang, nút dẫn đúng chỗ, "Chưa đúng ý?" và Nhắn tư vấn viên (Zalo kèm câu vừa hỏi).
+- Bé nhớ kỳ thi, đầu ra đang nói; nút ghi rõ và mở đúng kỳ thi, chưa rõ thì hỏi lại. Mở xong bé báo "Mình vừa mở trang học phí TOEIC, bạn tham khảo nhé" theo giọng bé đang chọn, kèm 1 đến 2 câu nên hỏi tiếp; điện thoại thì khung chat thu lại, câu báo ở bong bóng cạnh bé.
 - Không dùng AI, API: câu trả lời lấy từ Thư viện kiến thức trợ lý và dữ liệu đang chạy. Không chắc thì đưa câu để chọn hoặc chuyển người.
 - Admin › Trải nghiệm học viên › Thư viện kiến thức trợ lý: thử hỏi, thêm, sửa, tắt câu, nhập Excel, xử lý câu bé chưa trả lời được. Luật, file, dữ liệu: `docs/luong/tro-ly-be.md`.
 
