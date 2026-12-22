@@ -9,6 +9,9 @@
   const book = (sid) => { const L = store.lesson(sid); return (L.wrong = L.wrong || {}); };
 
   /* Đáp án học viên đã chọn, dạng chữ để hiện lại trong sổ */
+  /* Câu sai trong bài nhiều câu: đã trả lời mà chưa đúng. Câu để trống là chưa làm, không phải câu sai */
+  const lam = (q, s) => !!s && (A.qt.done(q, s) || A.qt.filled(q, s) > 0);
+  const saiCua = (q, X) => (q.qs || []).map((c, i) => i).filter((i) => lam(q.qs[i], X[i]) && !A.qt.grade(q.qs[i], X[i]));
   A.mistakes = {
     record(sid, pi, gi, q, right, G, some, pt) { /* some: đạt mốc nhưng còn câu con sai; pt = [số ý đúng, tổng ý] khi đúng một phần */
       if (!q || SOFT.includes(q.kind)) return;
@@ -21,7 +24,7 @@
       else if (q.kind === 'type') u = G.typed;
       else if (q.kind === 'match') u = 'Nối đúng ' + (pt ? pt[0] : 0) + '/' + q.pairs.length + ' cặp';
       const x = q.kind === 'passage' && G.x && G.x.sub ? { x: JSON.parse(JSON.stringify(G.x.sub)) } : {}; /* bài nhiều câu: giữ lựa chọn từng câu để sổ hiện đúng câu nào sai */
-      const w = q.kind === 'passage' && G.x && G.x.sub ? (q.qs || []).filter((c, i) => !A.qt.grade(c, G.x.sub[i])).length : 1; /* số câu sai trong bài, để mọi chỗ đếm theo câu */
+      const w = q.kind === 'passage' && G.x && G.x.sub ? saiCua(q, G.x.sub).length : 1; /* số câu sai trong bài, để mọi chỗ đếm theo câu */
       W[k] = { u, ...x, st: 'open', t: Date.now(), n: ((e && e.n) || 0) + 1, ...(w > 1 ? { w } : {}), ...(right ? { some: 1 } : {}), ...(pt ? { pt } : {}) };
     }
   };
@@ -32,7 +35,7 @@
     S.parts.forEach((p, pi) => p.pages.forEach((q, gi) => {
       if (SOFT.includes(q.kind)) return;
       const k = pi + ':' + gi, e = W[k], r = ((P[pi] || {}).res || {})[gi];
-      let st = e ? e.st : r === false ? 'open' : null;
+      const bo = ((P[pi] || {}).qb || {})[gi], sw = ((P[pi] || {}).qw || {})[gi]; let st = e ? e.st : r === false && !(bo && !sw) ? 'open' : null; if (e && st === 'open' && e.x && q.qs && e.x.length === q.qs.length && !saiCua(q, e.x).length) st = null; /* chỉ còn câu để trống */
       if (st === 'open' && r === true && !(e && e.some)) st = 'fixed';
       if (st) out.push({ S, pi, gi, q, p, k, st, x: e ? e.x : null, w: (e && e.w) || 0, u: e ? e.u : null, pt: e ? e.pt : null, n: e ? e.n : 1 });
     }));
@@ -41,7 +44,7 @@
   const openOf = (S) => items(S).filter((x) => x.st === 'open');
   A.mistakes.items = items;
   /* Đơn vị là CÂU, khớp màn cuối bài: số câu sai ghi lúc kiểm tra (w); bài làm trước 22/12/2026 chưa ghi thì suy từ từng câu, số ý đúng, rồi "Sai câu 1, 3" */
-  const qn = (it) => { if (it.w) return it.w; const Q = it.q.qs || []; if (it.q.kind !== 'passage' || !Q.length) return 1; if (it.x && it.x.length === Q.length) return Math.max(1, Q.filter((q, i) => !A.qt.grade(q, it.x[i])).length); if (it.pt) return Math.max(1, it.pt[1] - it.pt[0]); return Math.max(1, (String(it.u || '').match(/\d+/g) || []).length); };
+  const qn = (it) => { const Q = it.q.qs || []; if (it.q.kind === 'passage' && it.x && Q.length && it.x.length === Q.length) return Math.max(1, saiCua(it.q, it.x).length); if (it.w) return it.w; if (it.q.kind !== 'passage' || !Q.length) return 1; if (it.pt) return Math.max(1, it.pt[1] - it.pt[0]); return Math.max(1, (String(it.u || '').match(/\d+/g) || []).length); };
   const sum = (L) => L.reduce((n, x) => n + qn(x), 0); A.mistakes.sum = sum; A.mistakes.qn = qn;
   A.mistakes.count = (S) => sum(openOf(S));
   A.mistakes.total = (cid) => (cid ? A.sessionsOf(cid) : A.sessionsOf(A.myCourse() || A.MAIN_COURSE)).reduce((n, S) => n + sum(openOf(S)), 0);
@@ -54,16 +57,16 @@
   const gap = (s) => esc(String(s || '').replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, ''));
   const subs = (it) => {
     const Q = it.q.qs || [], X = it.x && it.x.length === Q.length ? it.x : null, old = String(it.u || '').match(/\d+/g) || [];
-    const bad = Q.map((q, i) => i).filter((i) => (X ? !A.qt.grade(Q[i], X[i]) : !old.length || old.includes(String(i + 1))));
+    const bad = Q.map((q, i) => i).filter((i) => (X ? lam(Q[i], X[i]) && !A.qt.grade(Q[i], X[i]) : !old.length || old.includes(String(i + 1))));
     return bad.map((i) => { const q = Q[i], done = X && A.qt.done(q, X[i]), u = X ? (done ? A.qt.userText(q, X[i]) : '') : null;
-      return `<div class="ws-sub"><div class="ws-q">${i + 1}. ${esc(prompt(q))}</div>${q.s ? `<div class="ws-s">${gap(q.s)}</div>` : ''}<div class="ws-ans">${u != null ? `<span class="ws-u">${icon.x(14)} ${u ? `Bạn chọn: <s>${esc(u)}</s>` : 'Bạn bỏ trống'}</span>` : ''}</div><details class="ws-key"><summary>${esc(A.uiTx('wsKey'))}</summary><span class="ws-a">${icon.check(14)} <b>${esc(answerText(q))}</b></span>${q.ex ? `<p class="ws-ex">${esc(q.ex)}</p>` : ''}</details></div>`; }).join('');
+      return `<div class="ws-sub"><div class="ws-q">${i + 1}. ${esc(prompt(q))}</div>${q.s ? `<div class="ws-s">${gap(q.s)}</div>` : ''}<div class="ws-ans">${u != null ? `<span class="ws-u">${icon.x(14)} ${u ? `Bạn chọn: <s>${esc(u)}</s>` : 'Bạn chưa làm'}</span>` : ''}</div><details class="ws-key"><summary>${esc(A.uiTx('wsKey'))}</summary><span class="ws-a">${icon.check(14)} <b>${esc(answerText(q))}</b></span>${q.ex ? `<p class="ws-ex">${esc(q.ex)}</p>` : ''}</details></div>`; }).join('');
   };
   const srcText = (q) => { const T = q.passage && q.passage.text ? q.passage.text : q.text; const L = Array.isArray(T) ? T : T ? [T] : []; return L.length ? `<details class="ws-ctx"><summary>${icon.book ? icon.book(14) : ''} Xem đoạn văn</summary><div class="ws-ctx-b">${L.map((p) => `<p>${esc(typeof p === 'string' ? p : p.t || '')}</p>`).join('')}</div></details>` : ''; };
 
   /* Một câu trong sổ: câu đầu mở sẵn, các câu sau thu gọn (bấm để mở) */
   A.mistakes.card = (it, open, where) => {
     const { S, pi, gi, q, p, st } = it, id = S.id + ':' + pi + ':' + gi;
-    const nq = qn(it), meta = `${where === 'all' ? 'Buổi ' + S.no + ' · ' : ''}Phần ${pi + 1} · ${esc(p.name)} · Hoạt động ${gi + 1}${nq > 1 ? ` · ${nq} câu` : ''}`;
+    const nq = qn(it), meta = `${where === 'all' ? 'Buổi ' + S.no + ' · ' : ''}Phần ${pi + 1}${A.partType(p) ? ' · ' + esc(A.partType(p)) : ''} · Hoạt động ${gi + 1}${nq > 1 ? ` · ${nq} câu` : ''}`;
     const badge = st === 'open' ? (it.pt ? `<span class="ws-pt">${esc(A.uiTx('ptBook', { dung: it.pt[0], tong: it.pt[1] }))}</span>` : '') + (it.n > 1 ? `<span class="ws-n">Sai ${it.n} lần</span>` : '') : `<span class="ws-done">${icon.check(13)} ${st === 'got' ? 'Đã hiểu' : 'Đã làm lại đúng'}</span>`;
     const body = `<div class="ws-q">${esc(prompt(q))}</div>${q.ctx ? `<div class="ws-s">${esc(q.ctx)}</div>` : ''}${q.s ? `<div class="ws-s">${esc(String(q.s).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, ''))}</div>` : ''}
       ${q.kind === 'passage' && (q.qs || []).length && subs(it) ? srcText(q) + subs(it) : `<div class="ws-ans">${it.u != null && it.u !== '' ? `<span class="ws-u">${icon.x(14)} ${it.pt || q.kind === 'passage' ? `Bạn làm: ${esc(it.u)}` : `Bạn chọn: <s>${esc(it.u)}</s>`}</span>` : ''}</div><details class="ws-key"><summary>${esc(A.uiTx('wsKey'))}</summary><span class="ws-a">${icon.check(14)} <b>${esc(answerText(q))}</b></span>${q.ex ? `<p class="ws-ex">${esc(q.ex)}</p>` : ''}</details>`}
@@ -91,6 +94,8 @@
     const L = store.lesson(sid); if (!L.parts || Array.isArray(L.parts)) L.parts = {};
     const q = keys.map((k) => k.split(':').map(Number)).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     q.forEach(([pi]) => { const ps = (L.parts[pi] = L.parts[pi] || { qi: 0, res: {}, hearts: 5, streak: 0, best: 0, xp: 0, done: false }); Object.assign(ps, { hearts: 5, streak: 0, redo: null }); });
+    /* Bài nhiều câu: chỉ mở các câu còn sai, sửa đúng câu nào thì sổ bớt câu đó */
+    items(S).filter((x) => keys.includes(x.k) && x.st === 'open' && x.x && x.q.qs && x.x.length === x.q.qs.length).forEach((x) => { const w = saiCua(x.q, x.x), ps = L.parts[x.pi]; if (w.length) (ps.rq = ps.rq || {})[x.gi] = w; });
     const [pi, gi] = q.shift();
     const nQ = sum(items(S).filter((x) => keys.includes(x.k))); L.redoQ = q.length ? q : null; L.redoN = q.length + 1; L.redoAt = 1;
     L.part = pi; L.parts[pi].qi = gi; store.get().lastLesson = sid; store.save();

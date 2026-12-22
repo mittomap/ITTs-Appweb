@@ -104,6 +104,8 @@
   rl.on = (key, i) => String(st(key).q) === String(i);
   rl.cur = (key, i) => (String(st(key).q) === String(i) ? ' rl-cur' : '');
   rl.chip = (list, paras) => (list == null ? '' : `<button type="button" class="rl-chip" data-rlgo title="Xem ${esc(rl.label(list, paras).replace(/^(Đoạn|Cả)/, (x) => x.toLowerCase()))} trong bài đọc">${icon.read(14)} ${esc(rl.label(list, paras))}</button>`);
+  /* Điện thoại: câu hỏi về đúng một đoạn thì mở đoạn đó tại chỗ, khỏi lật thẻ */
+  rl.doan = (list, paras) => (list && list.length === 1 && paras && paras.length > 1 && paras[list[0]] ? `<details class="eq-doan"><summary>${icon.read(15)} ${esc(A.uiTx('rlDoan', { doan: rl.label(list, paras).replace(/^Đoạn/, 'đoạn') }))}</summary><p>${esc(String(paras[list[0]]).replace(/\*\*/g, ''))}</p></details>` : '');
   /* Khung chứa bài + câu hỏi; trên điện thoại hiện một trong hai theo tab */
   rl.wrap = (key) => `data-rlwrap="${esc(key)}" data-rlt="${st(key).tab}"`;
   rl.tabs = (key, done, total, pLabel) => { const t = st(key).tab; return `<div class="mk-tabs rl-tabs" role="group" aria-label="Chọn phần đang xem"><button type="button" data-rltab="p" aria-pressed="${t === 'p'}">${icon.read(15)} ${esc(pLabel || 'Bài đọc')}</button><button type="button" data-rltab="q" aria-pressed="${t === 'q'}">${icon.test(15)} Câu hỏi${total ? ` <small>${done}/${total}</small>` : ''}</button></div>`; };
@@ -114,8 +116,8 @@
   rl.nav = (cells, o = {}) => {
     /* Ô đại diện nhiều số câu (vd 6–10) mang thêm w = tổng ý, did = số ý đã trả lời, got = số ý đúng: chú giải đếm theo từng ý cho khớp điểm */
     const cnt = (f, g) => cells.reduce((t, c) => t + (c.w > 1 && g ? g(c) : f(c) ? 1 : 0), 0), part = cells.some((c) => c.res === 'some');
-    const say = (c) => `Câu ${c.n}: ${c.res === 'good' ? 'đúng' : c.res === 'bad' ? 'sai' : c.res === 'some' ? 'đúng một phần' : c.res === 'skip' ? 'bỏ trống' : c.ans ? 'đã làm' : 'chưa làm'}${c.fl ? ', đã đánh dấu' : ''}`;
-    const leg = [['good', 'Đúng', cnt((c) => c.res === 'good', (c) => (c.res ? c.got : 0))], ['some', 'Đúng một phần', part ? (cells.some((c) => c.w > 1) ? ' ' : cnt((c) => c.res === 'some')) : 0], ['bad', 'Sai', cnt((c) => c.res === 'bad', (c) => (c.res ? c.did - c.got : 0))], ['skip', 'Bỏ trống', cnt((c) => c.res === 'skip', (c) => (c.res ? c.w - c.did : 0))], ['ok', 'Đã làm', cnt((c) => c.ans && !c.res, (c) => (c.res ? 0 : c.did))], ['', 'Chưa làm', cnt((c) => !c.ans && !c.res, (c) => (c.res ? 0 : c.w - c.did))], ['fl', 'Đánh dấu', cnt((c) => c.fl)]]
+    const say = (c) => `Câu ${c.n}: ${c.res === 'good' ? 'đúng' : c.res === 'bad' ? 'sai' : c.res === 'some' ? 'đúng một phần' : c.res === 'skip' ? 'chưa làm' : c.ans ? 'đã làm' : 'chưa làm'}${c.fl ? ', đã đánh dấu' : ''}`;
+    const leg = [['good', 'Đúng', cnt((c) => c.res === 'good', (c) => (c.res ? c.got : 0))], ['some', 'Đúng một phần', part ? (cells.some((c) => c.w > 1) ? ' ' : cnt((c) => c.res === 'some')) : 0], ['bad', 'Sai', cnt((c) => c.res === 'bad', (c) => (c.res ? c.did - c.got : 0))], ['skip', 'Chưa làm', cnt((c) => c.res === 'skip', (c) => (c.res ? c.w - c.did : 0))], ['ok', 'Đã làm', cnt((c) => c.ans && !c.res, (c) => (c.res ? 0 : c.did))], ['', 'Chưa làm', cnt((c) => !c.ans && !c.res, (c) => (c.res ? 0 : c.w - c.did))], ['fl', 'Đánh dấu', cnt((c) => c.fl)]]
       .filter((x) => x[2]).map((x) => `<span><i class="mk-q ${x[0]}"></i>${x[1]} ${x[2]}</span>`).join('');
     return `<div class="rl-navw${o.sticky ? ' rl-sticky' : ''}"><div class="mk-nav" role="group" aria-label="Bảng câu hỏi">${cells.map((c) => `<button type="button" class="mk-q${c.ans ? ' ok' : ''}${c.fl ? ' fl' : ''}${c.res ? ' ' + c.res : ''}${c.cur ? ' cur' : ''}" ${c.attr} aria-label="${say(c)}" title="${say(c)}">${c.n}</button>`).join('')}</div><div class="rl-leg">${leg}${o.hint ? `<em>${esc(o.hint)}</em>` : ''}</div>${o.extra || ''}</div>`;
   };
@@ -127,11 +129,11 @@
     const mood = p >= 0.9 ? 'win' : p >= 0.7 ? 'happy' : p >= 0.5 ? 'think' : 'sad';
     const head = p >= 0.9 ? `Xuất sắc! Đúng ${o.right}/${o.total} ${u}.` : p >= 0.7 ? `Làm tốt lắm, đúng ${o.right}/${o.total} ${u}.` : p >= 0.5 ? `Đúng ${o.right}/${o.total} ${u}, gần tới rồi.` : `Mới đúng ${o.right}/${o.total} ${u}, mình cùng xem lại nha.`;
     const tail = !wrong ? `Không sai ${u} nào, giữ phong độ này nhé!`
-      : (o.skip ? `Có ${o.skip} ${u} bỏ trống, lần sau nhớ làm hết, đừng để trống nhé. ` : '') + (o.weak ? `Câu sai nhiều nhất ở dạng ${o.weak}. ` : o.where ? `Sai nhiều nhất ở ${o.where}. ` : '') + 'Bạn bấm số câu màu đỏ trên thanh để xem giải thích và đoạn chứa đáp án.';
+      : (o.skip ? `Có ${o.skip} ${u} chưa làm, lần sau bạn làm hết nhé. ` : '') + (o.weak ? `Câu sai nhiều nhất ở dạng ${o.weak}. ` : o.where ? `Sai nhiều nhất ở ${o.where}. ` : '') + 'Bạn bấm số câu màu đỏ trên thanh để xem giải thích và đoạn chứa đáp án.';
     return `<div class="bd-say rl-say">${A.cam(mood, 56)}<p>${A.buddyName()}: <b>${esc(head)}</b> ${esc(tail)}</p></div>`;
   };
   /* Giải thích từng câu (thi thử): cùng kiểu với lời giải ở Luyện tập */
-  rl.explain = (ok, letter, ex, blank, extra) => `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? `${icon.check(18)} Chính xác: <b>${esc(letter)}</b>` : `${icon.x(18)} ${blank ? 'Bỏ trống. ' : ''}Đáp án đúng: <b>${esc(letter)}</b>`}</div>${ex ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${esc(ex)}</p></div>` : ''}${extra || ''}</div>`;
+  rl.explain = (ok, letter, ex, blank, extra) => `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? `${icon.check(18)} Chính xác: <b>${esc(letter)}</b>` : `${icon.x(18)} ${blank ? 'Chưa làm. ' : ''}Đáp án đúng: <b>${esc(letter)}</b>`}</div>${ex ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${esc(ex)}</p></div>` : ''}${extra || ''}</div>`;
 
   /* ---------- Tương tác (dùng chung, không cần màn hình tự xử lý) ---------- */
   const mobile = (w) => { const t = w && w.querySelector('.rl-tabs'); return t ? getComputedStyle(t).display !== 'none' : innerWidth <= 900; }; /* đang hiện một trong hai cột (thẻ Bài đọc / Câu hỏi) */

@@ -4854,3 +4854,25 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 @media (max-height:820px){.side-course{display:none}}
 @media (max-width:759px){.od-w{grid-template-columns:auto 1fr}.od-w .od-a{grid-column:1/-1;justify-content:stretch}.od-w .od-a .btn{flex:1 1 auto;min-height:44px}
   .tabbar a>span,.tabbar button.tab>span{white-space:nowrap;letter-spacing:-.02em}.tabbar a,.tabbar button.tab{font-size:10.5px}}
+/* Buổi học và đề luyện: chung kiểu số câu, bớt khung lồng, màn hết phần có một nút chính, một nút phụ, còn lại chữ nhẹ */
+.rl-navw .mk-q{border-radius:999px}
+.done-nhe{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px}
+.done-nhe .link-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;border:0;background:none;font:inherit;font-size:15px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (hover:hover){.done-nhe .link-btn:hover{color:var(--ink)}}
+@media (max-width:640px){
+  .card.quiz .qt-pass .card.eq{border:0;box-shadow:none;border-radius:0;padding:16px 0 0;background:none}
+  .card.quiz .qt-pass .card.eq+.card.eq{border-top:1px solid var(--line)}
+  .card.quiz>.fb-bar .bd-tease{display:none}.card.quiz>.fb-bar .m{max-height:26vh}.card.quiz>.fb-bar{padding-top:10px}.card.quiz>.fb-bar .mascot{width:36px;height:36px}
+  .ls-gio{margin-top:6px}
+}
+/* Bài đọc trên điện thoại: đọc lại đúng đoạn đang hỏi ngay dưới câu hỏi */
+.eq-doan{display:none}
+@media (max-width:900px){.eq-doan{display:block;margin:6px 0 10px}.eq-doan>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:var(--ac);cursor:pointer;list-style:none}.eq-doan>summary::-webkit-details-marker{display:none}.eq-doan>p{margin:0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px;line-height:1.6;max-height:38vh;overflow:auto}}
+.q-de{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.q-de>h3{flex:1;min-width:0}.q-de>.ls-gio{flex:none;margin:0}
+.rl-navw button.mk-q.mk-q{border-radius:999px}
+@media (max-width:900px){.eq:has(>.eq-doan) .rl-chip{display:none}.eq-doan{margin:0 0 6px}}
+@media (max-width:640px){
+  .l-top .row.row{gap:6px!important}.l-top .l{gap:4px}.q-de>.ls-gio .btn{padding-inline:10px;white-space:nowrap}
+  .exam-bar:not(:has(.mk-steps)){flex-wrap:nowrap}.exam-bar:not(:has(.mk-steps))>.row{min-width:0;flex:1 1 auto;flex-wrap:nowrap}.exam-bar>.row b{overflow-wrap:anywhere}.exam-bar>.tag,.exam-bar>.timer,.exam-bar>.rp-btn{flex:none}
+  .lesson:has(>.exam-bar) .eq-h .rl-acts .rp-btn.sm:not(.rl-flag):not(.ask-btn){display:none}/* phản ánh cả đề ở thanh trên, hỏi luôn câu số mấy */
+}
