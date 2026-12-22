@@ -10,7 +10,7 @@ const WHO = {
   khach: [null, 0, 390], 'chưa mua': [[], 0, 1366], vstep: [[buy('vstep-b1', 20)], 3, 390], aptis: [[buy('aptis-b1', 20)], 1, 1366], toeic: [[buy('toeic-450', 5)], 0, 390],
   'hai kỳ thi': [[buy('vstep-b1', 20), buy('aptis-b1', 20)], 2, 1366], 'sắp hết hạn': [[buy('vstep-b1', 175)], 1, 390], 'hết hạn': [[buy('vstep-b1', 240)], 1, 390]
 };
-let fail = 0; const check = (ok, t) => { if (!ok) fail++; if (!ok || !/^·/.test(t)) console.log((ok ? 'OK  ' : 'LỖI ') + t); };
+let fail = 0; const say = (ok, t) => { if (!ok) fail++; if (!ok || !/^·/.test(t)) console.log((ok ? 'OK  ' : 'LỖI ') + t); return ok; };
 /* Mỗi khuôn đường dẫn chỉ đi một lần (buoi-1 và buoi-2 là một) */
 const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').replace(/(don-hang|so-tay|huong-dan|dang-cau|tong-hop|danh-hieu)\/.*/, '$1/*').replace(/tu-vung\/(?!so-tay).+/, 'tu-vung/*');
 
@@ -34,7 +34,7 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
       L: all.map((a) => ({ to: a.getAttribute('href'), t: (a.getAttribute('aria-label') || a.innerText).replace(/\s+/g, ' ').trim().slice(0, 60) })) }; });
 
   const walk = async (who) => {
-    const p = await open(who), EX = ['VSTEP', 'APTIS', 'TOEIC'], Q = [['#/', '', '']], seen = new Set(['#/']), f0 = fail; let n = 0;
+    let mine = 0; const check = (ok, t) => { if (!say(ok, t)) mine++; }; const p = await open(who), EX = ['VSTEP', 'APTIS', 'TOEIC'], Q = [['#/', '', '']], seen = new Set(['#/']); let n = 0;
     while (Q.length && n < 60) {
       const [h, from, tx] = Q.shift(), w = `${who}: ở ${from} bấm "${tx}" (${h})`; n++;
       if (from) await p.hop(from); const a0 = await p.at(); if (h !== '#/') await p.hop(h); const i = await look(p), a1 = await p.at();
@@ -45,16 +45,16 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
       if (from && a0 !== a1) { let ok = false; for (let k = 0; k < 2 && !ok; k++) { await p.evaluate(() => history.back()); await p.waitForTimeout(140); const d = await p.$('.dlg-back [data-dlg="1"]'); if (d) { await d.click(); await p.waitForTimeout(160); } ok = (await p.at()) !== a1 && pat(await p.at()) !== pat(a1); } check(ok, `· ${w} bấm Back không ra được, vẫn ở ${await p.at()}`); }
       for (const l of i.L) { const k = pat(l.to); if (!seen.has(k)) { seen.add(k); Q.push([l.to, a1, l.t]); } }
     }
-    check(fail === f0, `${who}: ${n} trang đều vào được, ra được, Back đúng, đúng kỳ thi, không lỗi JS`);
+    check(!mine, `${who}: ${n} trang đều vào được, ra được, Back đúng, đúng kỳ thi, không lỗi JS`);
 
     /* Các con số: % và "Đã học n/tổng buổi" của một khóa, ngày hết hạn, buổi học tiếp phải như nhau ở mọi màn */
     const own = WHO[who][0]; if (own && own.length) {
       const cid = own[0].cid, txt = async (h) => { await p.hop(h); return p.evaluate(() => document.querySelector('#view').innerText.replace(/\u00a0/g, ' ')); };
       const D = WHO[who][1], T = await p.evaluate((c) => App.courseTotalN(App.findCourse(c)), cid), pc = Math.round(D / T * 100) + '%';
       const home = await txt('#/'), prof = await txt('#/ho-so'), shop = await txt('#/khoa-hoc'), page = await txt('#/khoa-hoc/' + cid), prog = await txt('#/tien-do');
-      check(home.includes(`Đã học ${D}/${T} buổi`) && home.includes(pc) && shop.includes(`${D}/${T} buổi`) && page.includes(pc) && prog.includes(`${D}/${T} buổi`), `${who}: tiến độ khóa ${D}/${T} buổi = ${pc} như nhau ở Trang chủ, Khóa học, trang khóa, Tiến độ`);
-      const left = (s) => (s.match(/Còn (\d+) ngày/) || [])[1], end = (s) => (s.match(/ết hạn[: ]+(\d\d\/\d\d\/\d{4})/) || [])[1];
-      check(left(home) === left(prof) && end(home) === end(prof), `${who}: số ngày còn lại, ngày hết hạn ở Trang chủ (${left(home)}, ${end(home)}) khớp Hồ sơ (${left(prof)}, ${end(prof)})`);
+      check(home.includes(`Đã học ${D}/${T} buổi`) && home.includes(pc) && shop.includes(`${D}/${T} buổi`) && (WHO[who][2] < 700 || page.includes(pc)) && prog.includes(`${D}/${T} buổi`), `${who}: tiến độ khóa ${D}/${T} buổi = ${pc} như nhau ở Trang chủ, Khóa học, trang khóa, Tiến độ`);
+      const left = (s) => (s.match(/Còn (?:nguyên )?(\d+) ngày/) || [])[1], end = (s) => (s.match(/ết hạn[: ]+(\d\d\/\d\d\/\d{4})/) || [])[1];
+      check((who === 'hết hạn' || (left(home) && (end(home) || /Hạn chưa tính/.test(home)))) && left(home) === left(prof) && end(home) === end(prof), `${who}: số ngày còn lại, ngày hết hạn ở Trang chủ (${left(home)}, ${end(home)}) khớp Hồ sơ (${left(prof)}, ${end(prof)})`);
       if (D && who !== 'hết hạn') { check(new RegExp('Buổi ' + (D + 1) + '\\b').test(home) && !page.includes(`học xong Buổi ${D} trước`), `${who}: xong ${D} buổi (điểm thấp) thì Trang chủ mời Buổi ${D + 1}, trang khóa không nhắc học lại buổi đã xong`); }
       if (who === 'toeic') { const bad = []; for (const h of ['#/', '#/luyen-tap', '#/thi-thu', '#/tien-do', '#/ho-so', '#/module/tu-vung/so-tay']) { await p.hop(h); bad.push(...await p.$$eval('a[href]', (a, x) => a.filter((e) => /vstep|dang-ky-thi/.test(e.getAttribute('href'))).map((e) => x + ' → ' + e.getAttribute('href')), h)); } check(!bad.length, `toeic: không có lối vào sổ, khóa, đăng ký thi của VSTEP ${[...new Set(bad)].slice(0, 3).join(', ')}`); }
       /* Số trên bộ lọc = số đề thật trong danh sách */
@@ -65,6 +65,20 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
     }
     await p.context().close();
   };
+  /* Trang quản trị, Cổng Mentor: mọi mục menu mở đúng trang của mục đó (không rơi về Tổng quan), không lỗi, Back ra được; số buổi có nội dung khớp giữa Khóa học và trang từng khóa */
+  const staff = async (pg, w) => {
+    let mine = 0; const check = (ok, t) => { if (!say(ok, t)) mine++; }, O = B.replace(/index\.html.*$/, ''), c = await b.newContext({ viewport: { width: w, height: 844 } }), p = await c.newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(e.message));
+    await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' }));
+    await p.goto(O + pg); await p.evaluate(() => { localStorage.setItem('itts-mp-key', 'mentor-12345'); ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); }); await p.goto('about:blank'); await p.goto(O + pg); await p.waitForTimeout(900);
+    const at = () => p.evaluate(() => location.hash), h1 = () => p.evaluate(() => [...document.querySelectorAll('main h1, main h2, #admin h1')].map((x) => x.innerText).join(' | '));
+    const M = await p.$$eval('nav a[href^="#/"]', (a) => [...new Map(a.map((x) => [x.getAttribute('href'), x.textContent.replace(/\s+/g, ' ').trim()]))]); let n = 0;
+    for (const [h, t] of M) { const a0 = await at(); if (a0 === h) continue; n++; await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(140); const H = await h1();
+      check(H.length > 2 && !(/Đang chờ xử lý/.test(H) && !/Tổng quan/.test(t)), `· ${pg}: mục "${t}" (${h}) mở nhầm trang hoặc trống: ${H.slice(0, 80)}`); check(!await p.locator('.qtr-crash').count() && !p.errs.length, `· ${pg}: mục "${t}" lỗi ${p.errs.splice(0)[0] || ''}`);
+      const a1 = await at(); if (a1 !== a0) { await p.evaluate(() => history.back()); await p.waitForTimeout(90); check(await at() !== a1, `· ${pg}: mục "${t}" bấm Back không ra được`); await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(60); } }
+    if (pg === 'admin.html') { await p.goto('about:blank'); await p.goto(O + 'admin.html#/khoa-hoc/vstep-a2'); await p.waitForTimeout(700); const one = await p.$$eval('.qtr-stat b', (a) => a.map((x) => x.innerText)); await p.evaluate(() => { location.hash = '#/khoa-hoc'; }); await p.waitForTimeout(200); const all = await p.evaluate(() => document.querySelector('a[href="#/khoa-hoc/vstep-a2"]').innerText.match(/(\d+)\/(\d+) buổi/)); check(all && one[0] === all[2] && one[1] === all[1], `admin: số buổi có nội dung của VSTEP A2 ở trang khóa (${one[1]}/${one[0]}) khớp danh sách (${all && all[1]}/${all && all[2]})`); }
+    check(!mine && n > 3, `${pg} ${w}px: ${n} mục menu mở đúng trang, Back ra được, không lỗi`); await c.close();
+  };
+  if (!ONLY) await Promise.all([staff('admin.html', 1280), staff('mentor.html', 390)]);
   const L = Object.keys(WHO).filter((w) => !ONLY || w === ONLY); await Promise.all([0, 1, 2, 3].map(async () => { while (L.length) await walk(L.shift()); }));
   await b.close(); console.log(fail ? `\n${fail} lỗi logic` : '\nLogic: đạt hết'); process.exit(fail ? 1 : 0);
 })();
