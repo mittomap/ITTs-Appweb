@@ -146,13 +146,14 @@
   /* ---------- Học phí theo tháng: thanh trượt 1–12 có nút − / +, thông tin ngay dưới (dùng ở kết quả và trang Học phí) ---------- */
   const MOKEY = 'itts-g-mo';
   const mMax = () => Math.max(1, Math.round(+G().mMax || 12));
-  const moGet = (ex, gm) => { const mM = mMax(); let v = 0; try { v = +(sessionStorage.getItem(MOKEY + '-' + ex) || 0); } catch (e) { /* bỏ qua */ } return Math.min(mM, Math.max(1, v || gm || +G().mBest || 3)); };
-  const moSet = (ex, m) => { try { sessionStorage.setItem(MOKEY + '-' + ex, m); sessionStorage.setItem(MOKEY, m); } catch (e) { /* bỏ qua */ } };
+  /* Số tháng khách tự kéo chỉ giữ cho đúng lần tư vấn đó (gm): ra kết quả mới hay từ trang Học phí sang thì thanh về số gợi ý (anh 22/12/2026: chữ ghi 4 tháng mà thanh ở 6) */
+  const moGet = (ex, gm) => { const mM = mMax(); let v = 0; try { const o = JSON.parse(sessionStorage.getItem(MOKEY + '-' + ex) || 'null'); v = o && typeof o === 'object' && (+o.gm || 0) === (+gm || 0) ? +o.m || 0 : 0; } catch (e) { /* bỏ qua */ } return Math.min(mM, Math.max(1, v || gm || +G().mBest || 3)); };
+  const moSet = (ex, m, gm) => { try { sessionStorage.setItem(MOKEY + '-' + ex, JSON.stringify({ m, gm: +gm || 0 })); sessionStorage.setItem(MOKEY, m); } catch (e) { /* bỏ qua */ } };
   const moInfo = (m, ex, gm, legsN, N) => { const P = A.monthPlan ? A.monthPlan(m, ex) : null; if (!P) return '';
     const end = new Date(Date.now() + m * 30 * 864e5).toLocaleDateString('vi-VN');
     return `<div class="gx-moi"><div><p>${esc(U('gMoPer', 'khoảng {gia} mỗi tháng', { gia: A.money(Math.round(P.price / m / 1000) * 1000) }))}</p>
       <p>${esc(U('gxMoEnd', 'Bạn học được mọi chặng {kythi} tới hết ngày {ngay}.', { kythi: ex, ngay: end }))}</p>
-      <p class="gx-fit">${esc((gm && A.moFit ? A.moFit(m, N || { gm }) : '') || (A.moTier ? A.moTier() : ''))}</p></div>
+      <p class="gx-fit">${esc((gm && A.moFit ? A.moFit(m, N || { gm }) : '') || (A.moTier ? A.moTier() : ''))}${gm && m !== gm ? ` <button type="button" class="b-link gx-mo-back" data-gxmo-to="${gm}">${esc(U('gxMoBack', 'Về {thang} tháng', { thang: gm }))}</button>` : ''}</p></div>
       <div class="gx-mop"><b>${A.money(P.price)}</b></div></div>`; };
   const moBox = (ex, gm, legsN, N) => { const mM = mMax(), m = moGet(ex, gm), ST = Array.from({ length: mM }, (x, k) => k + 1);
     A.glFmt.gxmo = (v) => v + ' ' + U('gCcMonth', 'tháng');
@@ -161,10 +162,11 @@
       <div id="gx-mo-info" aria-live="polite">${moInfo(m, ex, gm, legsN, N)}</div>
       <button type="button" class="btn b-o gx-buy" data-gxbuy="${m}">${esc(U('gxBuy', 'Mua {thang} tháng', { thang: m }))}</button></div>`; };
   const moInput = (e) => { const r = e.target; if (!r || !r.dataset || r.dataset.gr !== 'gxmo') return; const box = r.closest('.gx-mo'); if (!box) return;
-    const m = r.dataset.stops.split(',').map(Number)[+r.value], ex = box.dataset.ex, gm = +box.dataset.gm || 0; moSet(ex, m);
+    const m = r.dataset.stops.split(',').map(Number)[+r.value], ex = box.dataset.ex, gm = +box.dataset.gm || 0; moSet(ex, m, gm);
     const el = document.getElementById('gx-mo-info'); if (el) el.innerHTML = moInfo(m, ex, gm, 0, (() => { try { return JSON.parse(box.dataset.need || 'null'); } catch (x) { return null; } })()); const b = box.querySelector('[data-gxbuy]'); if (b) { b.dataset.gxbuy = m; b.textContent = U('gxBuy', 'Mua {thang} tháng', { thang: m }); }
     box.querySelectorAll('[data-gxmo]').forEach((x) => { x.disabled = x.dataset.gxmo === '-1' ? m <= 1 : m >= mMax(); }); };
-  const moClick = (b) => { const box = b.closest('.gx-mo'); if (b.dataset.gxmo && box) { const ex = box.dataset.ex, gm = +box.dataset.gm || 0; moSet(ex, Math.min(mMax(), Math.max(1, moGet(ex, gm) + +b.dataset.gxmo))); return true; }
+  const moClick = (b) => { const box = b.closest('.gx-mo'); if (b.dataset.gxmoTo && box) { moSet(box.dataset.ex, +b.dataset.gxmoTo, +box.dataset.gm || 0); return true; } /* nút Về số tháng gợi ý */
+    if (b.dataset.gxmo && box) { const ex = box.dataset.ex, gm = +box.dataset.gm || 0; moSet(ex, Math.min(mMax(), Math.max(1, moGet(ex, gm) + +b.dataset.gxmo)), gm); return true; }
     if (b.dataset.gxbuy) { const ex = box ? box.dataset.ex : '', cid = (A.pathOf ? A.pathOf(ex) : [])[0]; if (cid && A.checkout) A.checkout({ items: [{ cid, plan: 'mo:' + b.dataset.gxbuy }] }); return false; }
     return undefined; };
 
@@ -191,9 +193,11 @@
     const wrap = (b) => `<div class="gx-res">${b}</div>`;
     if (!R.ok) return wrap(`<div class="gx-card"><h2 class="gx-h">${esc(U('gfErrT', 'Chưa tính được lộ trình'))}</h2><p class="muted">${esc(U('gfErr', 'Kỳ thi hoặc mức này chưa có chặng trên app. Bạn chọn lại, hoặc hỏi tư vấn viên.'))}</p>${zal}</div>`);
     if (!R.courses.length) return wrap(`<div class="gx-card"><h2 class="gx-h">${esc(U('gfHaveT', 'Bạn đã đạt mức này'))}</h2><p class="muted">${esc(U('gfHave', 'Với trình độ hiện tại, bạn đã có mức đã chọn. Bạn có thể chọn mục tiêu cao hơn, hoặc làm bài kiểm tra để xem lại trình độ.'))}</p><button type="button" class="btn b-o" data-gxstep="goal">${esc(U('gxPickGoal', 'Chọn mục tiêu khác'))}</button> ${zal}</div>`);
-    const ids = [...new Set(R.courses.map((c) => c.id))], SP = A.goalSplit ? A.goalSplit(R) : [], wk = (id) => (SP.find((x) => x.id === id) || {}).weeks;
+    /* Một nguồn số: số tuần ở đúng số giờ học viên đang chọn (R.ownW); lớp có giáo viên giữ R.weeks. Chặng chia theo cùng số tuần, số tháng gợi ý, câu dưới thanh tháng cũng từ đây */
+    const RW = R.cls ? R.weeks : (R.ownW || R.weeks), onW = R.cls ? 0 : Math.max(0, (R.needW || 0) - RW);
+    const ids = [...new Set(R.courses.map((c) => c.id))], SP = A.goalSplit ? A.goalSplit(Object.assign({}, R, { weeks: RW })) : [], wk = (id) => (SP.find((x) => x.id === id) || {}).weeks;
     const han = (WHEN().find((w) => +w[0] === +R.W) || [, R.W + ' ' + U('gfWeeks', 'tuần')])[1].replace(/^Trong /, '').toLowerCase();
-    const tag = R.tag || 'grn', late = tag === 'red', tight = tag === 'amb', months = Math.max(1, Math.round(R.weeks / 4.33 * 2) / 2);
+    const tag = R.tag || 'grn', late = tag === 'red', tight = tag === 'amb', months = Math.max(1, Math.round((R.cls ? R.weeks : (R.ownW || R.weeks)) / 4.33 * 2) / 2);
     const st = R.kind === 'classLow' ? U('gfVLow', 'Học lớp cần thêm giờ tự học mỗi ngày.') : !R.W ? U('gxVFree', 'Bạn chưa có ngày thi, nên học đều theo số giờ đã chọn.')
       : late ? U('gxVLate', 'Học {gio} mỗi ngày thì chưa kịp {han}. Bạn có thể học thêm giờ mỗi ngày, hoặc chọn ngày thi muộn hơn.', { gio: hpdLbl(R.hpd), han })
       : tight ? U('gxVTight', 'Học {gio} mỗi ngày thì vừa đủ {han}. Bạn nên học đều, ít nghỉ.', { gio: hpdLbl(R.hpd), han }) : U('gxVOk', 'Học {gio} mỗi ngày thì kịp ngày bạn cần ({han}).', { gio: hpdLbl(R.hpd), han });
@@ -201,10 +205,10 @@
     const notes = [kN >= 0 && kF > kN ? U('gfBelow', 'App bắt đầu từ mức {muc}. Bạn vẫn học được từ chặng đầu, nhưng vài buổi đầu sẽ hơi khó. Bạn nên học thử Buổi 1 trước.', { muc: X.LD[kF][1] }) : '',
       R.courses.some((c) => !A.courseHasLessons(A.findCourse(c.id) || {})) ? U('gfSoon', 'Có chặng đang soạn bài và sẽ mở dần theo lịch. Bạn vẫn học được phần đã có.') : '',
       X.S.nowMode === 'test' && X.S.tested ? U('gfTestHint', 'Bài ngắn chỉ đo ngữ pháp, từ vựng và đọc. Bạn nên học thử Buổi 1 để tự kiểm lại.') : ''].filter(Boolean);
-    const L1 = firstLesson(ids), gm = R.cls ? 0 : +((R.plan || {}).months || (R.plan || {}).mo || 0);
+    const L1 = firstLesson(ids), gm = R.cls ? 0 : +(R.needMonths || (R.plan || {}).months || (R.plan || {}).mo || 0);
     const hpdSeg = `<div class="gx-hpd"><span>${esc(U('gfHpdQ', 'Mỗi ngày bạn học được khoảng'))}</span><div class="sh-seg" role="radiogroup">${HPD().map(([h, t]) => `<button type="button" role="radio" data-gf="hpd" data-gv="${h}" aria-checked="${+R.hpd === h}">${esc(t)}</button>`).join('')}</div></div>`;
     const left = `<div class="gx-card gx-route"><div class="gx-eb">${esc(U('gfResT', 'Lộ trình {kythi} {dau} của bạn', { kythi: R.exam, dau: R.goal }))}</div>
-      <div class="gx-big">${R.weeks} ${esc(U('gfWeeks', 'tuần'))}</div><p class="gx-bigs">${esc(U('gxWeeksS', 'khoảng {thang} tháng, mỗi ngày học {gio}', { thang: nf(months), gio: hpdLbl(R.cls ? R.hpd : R.useD || R.hpd) }))}</p>
+      <div class="gx-big">${RW} ${esc(U('gfWeeks', 'tuần'))}</div><p class="gx-bigs">${esc(onW > 0 ? U('gxWeeksS', 'mỗi ngày học {gio}, app chừa thêm {on} tuần dự phòng', { gio: hpdLbl(R.hpd), on: onW, thang: nf(months) }) : U('gxWeeksS0', 'mỗi ngày học {gio}', { gio: hpdLbl(R.hpd), thang: nf(months) }))}</p>
       <p class="gx-st"><i class="dot d-${tag}"></i>${esc(st)}</p>${hpdSeg}
       <ol class="gx-legs">${ids.map((id, i) => `<li><i>${i + 1}</i><b>${esc(U('gfLeg', 'Chặng {ten}', { ten: stg(id) }))}</b>${wk(id) ? `<span>${esc(U('gfLegW', 'khoảng {tuan} tuần', { tuan: wk(id) }))}</span>` : ''}</li>`).join('')}${wk('mock') ? `<li><i>${icon.timer(13)}</i><b>${esc(U('gfMockLeg', 'Luyện đề trước khi thi'))}</b><span>${esc(U('gfLegW', 'khoảng {tuan} tuần', { tuan: wk('mock') }))}</span></li>` : ''}</ol>
       ${notes.map((n) => `<p class="gx-note">${esc(n)}</p>`).join('')}</div>`;

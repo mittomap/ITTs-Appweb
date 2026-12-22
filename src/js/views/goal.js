@@ -207,8 +207,8 @@
       <div class="gl-sec gl-buy">
         <div class="gl-total"><div><b>${R.totalPrice ? A.money(R.totalPrice) : R.cls ? 'Được tư vấn' : '0đ'}</b><span>${R.soonOn.length ? 'chưa gồm phần sắp có' : !R.totalPrice && ownC.length ? 'đã có khóa' : 'tổng tiền'}</span></div><div><b>${R.weeks} tuần</b><span>${hm(R.useD)} mỗi ngày</span></div></div>
         <div class="gl-acts">${canBuy ? `<button type="button" class="btn b-r" data-gbuy>${esc(buyTxt)}</button>` : `<a class="btn b-r" href="#/khoa-hoc/${esc(R.courses[0].id)}">Vào học</a>`}${A.consultOn() ? `<button type="button" class="${canBuy ? 'btn b-o' : 'btn btn-sm b-o'}" data-gconsult>${A.consultZalo() ? icon.chat(16) + ' ' + esc(A.consultCfg().zaloBtn || 'Nhắn Zalo tư vấn') : esc(A.consultCfg().title || 'Được tư vấn trước')}</button>` : ''}</div>
-        ${R.renew ? `<p class="gl-note">Cần gia hạn phần lộ trình ${esc(stgs(R.renew))}: còn ${R.renew.map((c) => c.left).join(', ')} ngày, chưa đủ cho lộ trình nên app tính như mua mới.</p>` : ''}
-        ${R.planShort ? `<p class="gl-note">Lộ trình dài hơn hạn gói khoảng ${R.planShort} tháng: bạn sẽ cần gia hạn thêm khi gần hết hạn.</p>` : ''}
+        ${R.renew && !R.byMonth ? `<p class="gl-note">${esc(fill(X.renewNote || 'Chặng {chang} của bạn còn {ngay} ngày, chưa đủ để học hết, nên app tính thêm thời gian cho chặng này.', { chang: stgs(R.renew), ngay: R.renew.map((c) => c.left).join(', ') }))}</p>` : ''}
+        ${R.planShort && !R.byMonth ? `<p class="gl-note">Lộ trình dài hơn hạn gói khoảng ${R.planShort} tháng: bạn sẽ cần gia hạn thêm khi gần hết hạn.</p>` : ''} <!-- gói tháng: câu A.moFit dưới thanh trượt đã nói thiếu / dư, không lặp -->
         ${soonCourses.length ? `<p class="gl-note">Phần ${esc([...new Set(soonCourses)].join(', '))} đang mở dần trên app. Bạn vẫn mua trước được, buổi học mở dần theo lịch.</p>` : ''}</div>
       ${alt}
       <p class="gl-note">${esc(fill(X.note, { hb: nf(R.hb), hd: nf(R.hd), du: R.buffer }))}</p>`;

@@ -53,7 +53,7 @@
     classPerWeek: 3,
     /* Khả năng đạt (%), ước tính, không phải cam kết. Lý do chọn mặc định: docs/02.
        base: người tự học trên app, học đủ giờ app khuyến nghị, nhảy 1 bậc. Giờ có ít hơn giờ cần thì trừ dần (shortK), dư giờ thì cộng ít (extraK, tối đa extraMax). */
-    mHpdCap: 1.5, /* giờ/ngày tối đa dùng để tính số tháng gợi ý (không lấy số giờ quá cao học viên nhập) */
+    mHpdCap: 3, /* giờ/ngày tối đa dùng để tính số tháng gợi ý (không lấy số giờ quá cao học viên nhập) */
     noMock: ['TOEIC'], /* kỳ thi chưa có đề Thi thử trên app: không tính, không hứa phần luyện đề */
     odds: { base: 80, min: 25, max: 95, jump: 5, shortK: 55, extraK: 15, extraMax: 5, slow: 3, classBonus: 5, noDate: 1.1 },
     /* Cách rút ngắn / tăng khả năng đạt. buy: cách thêm vào đơn ở trang thanh toán (mentor = mã gói Mentor, qty = số buổi lẻ, grade = gói Chấm Mock test).
@@ -85,7 +85,7 @@
       classLow: 'Lớp cần tự học {phut} phút mỗi ngày', classLowWhy: 'Ngoài giờ lớp, mỗi ngày cần tự học khoảng {phut} phút; bạn có {co}. Tăng thời gian, hoặc chọn Tự học trên app để học theo nhịp của bạn.',
       classLate: 'Lớp cần khoảng {tuan} tuần, dài hơn lịch thi', classLateWhy: 'Lớp chạy cố định {lop} buổi mỗi tuần. Nên chọn đợt thi sau, hoặc hỏi tư vấn lịch lớp gần nhất.',
       oddsNote: 'Ước tính nếu bạn học theo lộ trình, từ thời gian bạn có, khoảng cách trình độ và cách học bạn chọn. Không phải cam kết điểm.',
-      ifMore: 'Nếu học {can} mỗi ngày: khoảng {pct}%',
+      ifMore: 'Nếu học {can} mỗi ngày: khoảng {pct}%', renewNote: 'Chặng {chang} của bạn còn {ngay} ngày, chưa đủ để học hết, nên app tính thêm thời gian cho chặng này.',
       note: 'Giờ học là ước tính: mỗi buổi khoảng {hb} giờ gồm bài trên app và bài tập, mỗi đề thi thử khoảng {hd} giờ kể cả xem lại lỗi, chừa {du} tuần ôn trước ngày thi.'
     },
     /* Bài kiểm tra đầu vào (mẫu, anh 22/12/2026: "làm thử 1 bài"). Đúng dưới cut[0] phần trăm số câu = bậc 1 của thang, dưới cut[1] = bậc 2, còn lại bậc 3 */

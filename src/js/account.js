@@ -44,7 +44,7 @@
     if (nw && cover < nw - 0.5) return f('moFitShort', '{thang} tháng đi được một phần lộ trình khoảng {tuan} tuần của bạn. Bạn có thể học trước rồi gia hạn thêm khi cần.', V);
     if (N.late) return f('moFitLate', '{thang} tháng đủ học hết lộ trình khoảng {tuan} tuần, dài hơn thời gian tới ngày thi bạn chọn. Bạn xem lại ngày thi ở trang Tư vấn đạt mục tiêu nhé.', V);
     if (m > +N.gm) return f('moFitLong', '{thang} tháng dài hơn lộ trình của bạn khoảng {du} tháng. Bạn có thêm thời gian để ôn lại hoặc học chậm hơn.', V);
-    return have > 0 ? f('moFitOkHave', '{thang} tháng, cộng với {ngay} ngày bạn còn hạn, vừa với lộ trình khoảng {tuan} tuần của bạn (tính cả thời gian ôn).', V) : f('moFitOk', '{thang} tháng vừa với lộ trình khoảng {tuan} tuần của bạn (tính cả thời gian ôn).', V); };
+    return have > 0 ? f('moFitOkHave', '{thang} tháng, cộng với {ngay} ngày bạn còn hạn, vừa với lộ trình khoảng {tuan} tuần của bạn (tính cả thời gian dự phòng).', V) : f('moFitOk', '{thang} tháng vừa với lộ trình khoảng {tuan} tuần của bạn (tính cả thời gian dự phòng).', V); };
   A.moTier = () => String((A.UI_TEXT || {}).moTier || 'Chưa biết cần mấy tháng? Trả lời vài câu tư vấn, app gợi ý số tháng theo lộ trình của bạn.');
   A.planOf = (id, exam) => /^mo:\d+$/.test(id) ? A.monthPlan(+id.slice(3), exam) : /^afi:/.test(id) ? (A.afiPlan ? A.afiPlan(id, exam) : undefined) /* mức tài trợ thành viên, src/js/afi.js */ : A.planFor((A.APP_PLANS || []).find((p) => p.id === id), exam);
   A.coursePlans = (exam) => (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths).map((p) => A.planFor(p, exam));

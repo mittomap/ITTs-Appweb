@@ -4258,3 +4258,5 @@ a.ws-chip{text-decoration:none}
 .mq-off>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink2);padding:6px 0}.mq-off[open]>summary{margin-bottom:10px}
 .pf-sec>summary{list-style:none}.pf-sec>summary::-webkit-details-marker{display:none}.pf-sec>summary>svg:last-child{transition:transform .15s}.pf-sec[open]>summary>svg:last-child{transform:rotate(90deg)}.pf-body{padding:14px 4px 10px}
 .gx-fhero,.gx-thero{padding-top:clamp(18px,2.4vw,32px)}
+.gx-mo-back{margin-left:4px;font-size:inherit;padding:0}
+.gx-mo .gl-sl,.sh-mo .gl-sl,.g-mos .gl-sl{max-width:none} /* thanh tháng dài bằng bề ngang thẻ, thẳng mép nút Mua (anh 22/12/2026) */

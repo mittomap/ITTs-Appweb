@@ -137,8 +137,10 @@
     const PL = plansFor(B, need0), MO = PL.length && PL[0].mo;
     /* Số tháng gợi ý (web 22/12/2026): tháng = 52,18/12 = 4,348 tuần (13 tuần ra đúng 3 tháng, không 4); chỉ đủ học hết lộ trình + tuần ôn, không kéo tới ngày thi xa
        (thi sau 1 năm mà 3 tháng là xong thì gợi ý 3 tháng); có ngày thi gần hơn thì lấy tới ngày thi */
-    /* Tuần học thật ở nhịp của học viên (tối đa 1,5 giờ/ngày cho gợi ý số tháng): base0.weeks đã giãn theo ngày thi xa nên không dùng (Fable soát 22/12/2026) */
-    const wkOwn = Math.ceil((base0.total || 0) / (Math.max(0.25, Math.min(hpd, num(G.mHpdCap, 1.5))) * DAYS) - 1e-9) || base0.weeks;
+    /* Tuần học thật ở đúng số giờ học viên chọn: base0.weeks đã giãn theo ngày thi xa nên không dùng (Fable soát 22/12/2026).
+       Một nguồn số (anh 22/12/2026: trang khách ghi 15 tuần, 1,25 giờ, 4 tháng mà nút chọn 2 giờ): số tuần hiện cho học viên (R.ownW), số tháng gợi ý, câu A.moFit cùng tính từ số này.
+       GOAL.mHpdCap (trần giờ/ngày) chỉ còn tác dụng khi admin đặt nhỏ hơn mức giờ cao nhất; mặc định 3 = không giới hạn với các nút hiện có */
+    const wkOwn = Math.ceil((base0.total || 0) / (Math.max(0.25, Math.min(hpd, num(G.mHpdCap, 3))) * DAYS) - 1e-9) || base0.weeks;
     /* Hạn gói tháng đang có của kỳ thi (ngày): gói mới cộng sau hạn này, nên số tháng gợi ý trừ phần còn hạn (Fable soát chéo 22/12/2026) */
     const haveD = Math.max(0, ...pathOf(D, exam).map((c) => +c.left || 0));
     const needW = W ? (base0.weeks <= W ? Math.min(W, wkOwn + BUF) : base0.weeks) : wkOwn + BUF; /* số tuần gói tháng cần phủ (đã gồm tuần ôn), A.moFit dùng để nói vừa / thiếu / dư */
@@ -197,7 +199,7 @@
     let fitW = 0; if (kind === 'hopeless') fitW = Math.ceil(base0.selfH / (Math.max(hpd, 1) * DAYS)) + BUF;
 
     return {
-      ok: true, WS, haveD, needW, exam, goal, now, nowFrom: (LD.find((x) => x[0] === now) || [])[2] || '', pace, focus, hpd, W, days: DAYS, buffer: BUF, hb: HB, hd: HD, perWeek: PW,
+      ok: true, WS, haveD, needW, ownW: wkOwn, exam, goal, now, nowFrom: (LD.find((x) => x[0] === now) || [])[2] || '', pace, focus, hpd, W, days: DAYS, buffer: BUF, hb: HB, hd: HD, perWeek: PW,
       courses: B.cs.map((c) => ({ id: c.id, sessions: +c.sessions || 0, cls: !!clsOf(c.id), content: !!c.content || !!c.owned || !!c.ready, owned: !!c.owned })),
       cls: B.cl ? { cid: B.cl.cid, selfMin: num(B.cl.selfMin, 45), fee: num(B.cl.fee, 0) } : null,
       alt: alt && (() => { const w = run(alt, [], hpd).weeks; return !W || w <= W ? { courses: alt.cs.map((c) => c.id), cls: !!alt.cl, weeks: w, fast: alt !== normal, owned: alt.cs.every((c) => c.owned) } : null; })(),

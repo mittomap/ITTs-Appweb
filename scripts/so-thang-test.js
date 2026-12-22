@@ -1,0 +1,48 @@
+/* Một nguồn số trên màn kết quả tư vấn của khách (anh 22/12/2026: chữ ghi "đặt sẵn 4 tháng" mà thanh ở 6, "mỗi ngày học 1.25" mà nút chọn 2 giờ).
+   Quét mọi kỳ thi × đầu ra × trình độ × thời gian × giờ học, bắt mọi chỗ nói lệch nhau:
+   - giờ học trên nút đang chọn = giờ ghi dưới số tuần; tổng tuần các chặng = số tuần lớn
+   - thanh tháng, câu dưới thanh, nút Mua cùng một số tháng; vừa ra kết quả thì thanh ở đúng số gợi ý, kể cả khi trang Học phí còn nhớ số khác
+   - câu "vừa" nói đúng số tuần (số tuần lớn + tuần ôn); kéo khác số gợi ý thì câu đổi theo và có nút "Về N tháng"
+   - không còn "tiết kiệm", giá gạch do mua dài
+   Chạy: python3 -m http.server 8765 (ở thư mục gốc), rồi node scripts/so-thang-test.js (smoke-test tự gọi) */
+const { chromium } = require('playwright');
+const BASE = process.env.BASE || 'http://localhost:8765/index.html';
+(async () => {
+  const b = await chromium.launch(); let fail = 0, n = 0; const errs = [];
+  const check = (c, msg) => { n++; if (!c) { fail++; if (fail <= 25) console.log('FAIL ' + msg); } };
+  const p = await b.newPage({ viewport: { width: 1280, height: 900 } }); p.on('pageerror', (e) => errs.push(e.message));
+  await p.goto(BASE + '#/'); await p.waitForTimeout(1500);
+  await p.evaluate(() => { if (App.auth && App.auth.logout) App.auth.logout(); }); await p.waitForTimeout(400);
+  const combos = await p.evaluate(() => { const GS = App.goalState, out = [], HP = [1, 1.5, 2, 3];
+    (App.examList ? App.examList() : ['VSTEP', 'APTIS', 'TOEIC']).forEach((ex) => { const G = GS.goals(ex).map((g) => g[0]), L = GS.ladder(ex).map((l) => l[0]);
+      G.forEach((g, gi) => { const lowers = L.filter((l) => L.indexOf(l) < L.indexOf(g)); [lowers[0], lowers[lowers.length - 1]].filter((x, i, a) => x && a.indexOf(x) === i).forEach((now) => {
+        [['none', 10], ['range', 8], ['range', 26], ['range', 52]].forEach(([wm, w]) => HP.forEach((h) => { if ((gi + out.length) % 3 === 0 || h === 2) out.push({ ex, g, now, wm, w, h }); })); }); }); });
+    return out; });
+  const read = () => p.evaluate(() => { const q = (s) => document.querySelector(s), t = (s) => ((q(s) || {}).innerText || '').trim();
+    const r = q('[data-gr="gxmo"]'), m = r ? r.dataset.stops.split(',').map(Number)[+r.value] : null, box = q('.gx-mo');
+    return { big: t('.gx-big'), bigs: t('.gx-bigs'), hpdOn: t('.gx-hpd [aria-checked="true"]'), legs: [...document.querySelectorAll('.gx-legs li span')].map((x) => +(x.innerText.match(/\d+/) || [0])[0]),
+      m, gm: box ? +box.dataset.gm : 0, fit: t('.gx-fit'), buy: t('[data-gxbuy]'), mop: (q('.gx-mop') || {}).innerHTML || '', info: t('#gx-mo-info'), back: !!q('[data-gxmo-to]'), cls: !!q('.gx-cls') }; });
+  const show = async (c, stale) => {
+    await p.evaluate(([c, stale]) => { localStorage.setItem('itts-goal', JSON.stringify({ exam: c.ex, goal: c.g, nowMode: 'self', now: c.now, whenMode: c.wm, when: c.w, hpd: c.h, pace: 'mid', focus: 'app', tk: {}, gf: { goal: 1, when: 1, now: 1, hpd: 1 } }));
+      sessionStorage.clear(); if (stale) sessionStorage.setItem('itts-g-mo-' + c.ex, JSON.stringify({ m: 11, gm: 0 })); location.hash = '#/hoc-thu'; }, [c, stale]);
+    await p.waitForTimeout(120); await p.evaluate(() => { location.hash = '#/'; }); await p.waitForTimeout(350); return read(); };
+  for (const [i, c] of combos.entries()) {
+    const k = `${c.ex} ${c.now}→${c.g} ${c.wm === 'none' ? 'không ngày thi' : c.w + ' tuần'} ${c.h} giờ`;
+    const s = await show(c, i % 2 === 0); if (!s.big || s.m == null) { check(false, k + ': chưa ra màn kết quả ' + JSON.stringify(s).slice(0, 200)); continue; }
+    const W = +s.big.match(/\d+/)[0], on = +((s.bigs.match(/(\d+) tuần dự phòng/) || [0, 0])[1]);
+    check(s.bigs.includes(s.hpdOn.replace(/\s+/g, ' ').trim()) || s.bigs.includes(s.hpdOn), `${k}: giờ trên nút (${s.hpdOn}) khác dòng dưới số tuần (${s.bigs})`);
+    if (s.legs.length) check(Math.abs(s.legs.reduce((a, x) => a + x, 0) - W) <= 1, `${k}: tổng tuần các chặng ${s.legs.join('+')} khác ${W} tuần`);
+    if (s.gm) check(s.m === s.gm, `${k}: vừa ra kết quả, thanh ở ${s.m} tháng, số gợi ý ${s.gm}`);
+    check(s.buy.includes(s.m + ' tháng'), `${k}: nút mua "${s.buy}" khác thanh ${s.m}`);
+    check(!s.fit || /^Chưa biết/.test(s.fit) || s.fit.startsWith(s.m + ' tháng') || /^Hạn bạn/.test(s.fit), `${k}: câu dưới thanh "${s.fit}" khác thanh ${s.m}`);
+    if (/vừa với lộ trình khoảng (\d+) tuần/.test(s.fit)) check(+s.fit.match(/khoảng (\d+) tuần/)[1] === W + on, `${k}: câu nói ${s.fit.match(/khoảng (\d+) tuần/)[1]} tuần, màn ghi ${W} tuần + ${on} tuần dự phòng`);
+    check(!/tiết kiệm/i.test(s.info) && !/<s>/.test(s.mop), `${k}: còn tiết kiệm / giá gạch`);
+    if (i % 5 === 0 && s.gm && s.gm < 11) { /* kéo thanh: câu, nút mua đổi theo; có nút Về N tháng, bấm thì về số gợi ý */
+      const m2 = s.gm + 2; await p.evaluate((m2) => { const r = document.querySelector('[data-gr="gxmo"]'); r.value = r.dataset.stops.split(',').map(Number).indexOf(m2); r.dispatchEvent(new Event('input', { bubbles: true })); }, m2); await p.waitForTimeout(150);
+      const d = await read(); check(d.fit.startsWith(m2 + ' tháng') && d.buy.includes(m2 + ' tháng') && d.back, `${k}: kéo ${m2} tháng mà câu "${d.fit}", nút "${d.buy}", nút Về ${d.back}`);
+      await p.click('[data-gxmo-to]'); await p.waitForTimeout(300); const e = await read(); check(e.m === s.gm && e.buy.includes(s.gm + ' tháng') && !e.back, `${k}: bấm Về ${s.gm} tháng mà thanh ${e.m}`);
+    }
+  }
+  check(!errs.length, 'không lỗi JS ' + errs.slice(0, 3).join(' | '));
+  await b.close(); console.log(`${combos.length} tổ hợp, ${n} lần kiểm`); console.log(fail ? `${fail} failed` : 'all passed'); process.exit(fail ? 1 : 0);
+})();
