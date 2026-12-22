@@ -6,8 +6,8 @@
   const el = document.createElement('div');
   el.className = 'tutor-fab';
   document.body.appendChild(el);
-  let bub = null, lastShow = 0, tq = null;
-  const newLine = () => { bub = A.bubbleLine ? A.bubbleLine() : { text: A.lineText('tutor', 0) }; lastShow = Date.now(); };
+  let bub = null, lastShow = 0, tq = null, force = false; /* force: bé phải nói câu này kể cả khi lời bé tự động đang tắt (khách, đã ẩn lời nhắn) */
+  const newLine = () => { force = false; bub = A.bubbleLine ? A.bubbleLine() : { text: A.lineText('tutor', 0) }; lastShow = Date.now(); };
   const bubbleHidden = () => sessionStorage.getItem(KEY) === '0' || !!(A.auth && A.auth.guest); /* khách: không bật lời bé tự động (che thẻ), vẫn có nút bé */
   const asOn = () => !!A.assistOpen && (A.ASSIST || {}).on !== false;
   /* Bấm bé: mở Trợ lý bé; trợ lý tắt thì mở hộp Hỏi Mentor (A.mentorAsk) kèm sẵn trang đang xem. Kênh "Nhắn cho Tutor" cũ chỉ lưu trên máy nên đã gộp vào Hỏi Mentor. */
@@ -18,12 +18,12 @@
     A.mentorAsk({ where: A.mq.tx('fabWhere', { page }), title: A.mq.tx('fabTitle') });
   };
   function draw() {
-    el.innerHTML = `${bubbleHidden() ? '' : `<div class="tutor-bubble"><button class="tb-txt" data-t="open">${esc((bub || {}).text || A.lineText('tutor', 0))}</button><button class="tp-x" data-t="hide" aria-label="Ẩn lời nhắn">×</button></div>`}
+    el.innerHTML = `${bubbleHidden() && !force ? '' : `<div class="tutor-bubble"><button class="tb-txt" data-t="open">${esc((bub || {}).text || A.lineText('tutor', 0))}</button><button class="tp-x" data-t="hide" aria-label="Ẩn lời nhắn">×</button></div>`}
       <button class="tutor-cam" data-t="open" data-tour-at="tutor" aria-label="${esc(asOn() ? A.assistFill(A.ASSIST.text.title) : A.mq ? A.mq.tx('fabTitle') : 'Hỏi Mentor')}">${A.cam('hi', 64)}</button>`;
   }
   el.addEventListener('click', (e) => {
     const b = e.target.closest('[data-t]'); if (!b) return;
-    if (b.dataset.t === 'hide') { sessionStorage.setItem(KEY, '0'); draw(); return; }
+    if (b.dataset.t === 'hide') { if (force) { force = false; quiet(); return draw(); } sessionStorage.setItem(KEY, '0'); draw(); return; }
     if (b.dataset.t === 'open') ask();
   });
   /* Tin nhắn cho Tutor cũ (store.tutorMsgs, nháp itts-tutor-draft): chuyển thành tin nhắn gửi Mentor, không để mất */
@@ -47,6 +47,9 @@
   const quiet = () => { clearTimeout(tq); el.classList.add('quiet'); el.classList.remove('ev'); };
   let shownAt = 0;
   const show = (ms, ev) => { shownAt = Date.now(); el.classList.remove('quiet'); el.classList.toggle('ev', !!ev); clearTimeout(tq); tq = setTimeout(quiet, ms); };
+  window.addEventListener('hashchange', () => { if (force) { force = false; quiet(); draw(); } }); /* sang trang khác thì câu báo cũ không còn đúng */
+  /* Trợ lý bé vừa mở trang giúp (assist-open.js): báo một câu ở bong bóng cạnh bé, bấm vào là mở lại khung chat. Trả false khi bé đang ẩn */
+  A.tutorSay = (text) => { if (!el.querySelector('.tutor-cam').getClientRects().length) return false; force = true; bub = { text, ev: true }; lastShow = Date.now(); draw(); show(8000, true); setTimeout(() => { if (force && Date.now() - shownAt > 7900) { force = false; draw(); } }, 8600); return true; };
   /* Người học bắt đầu cuộn hay bấm vào trang thì bong bóng thu lại ngay, không che chỗ đang đọc, đang bấm */
   window.addEventListener('scroll', () => { if (!el.classList.contains('quiet') && Date.now() - shownAt > 1000) quiet(); }, { passive: true }); /* bỏ qua cú cuộn về đầu trang khi đổi trang */
   document.addEventListener('pointerdown', (e) => { if (!el.contains(e.target) && !el.classList.contains('quiet')) quiet(); }, true);

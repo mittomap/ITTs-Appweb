@@ -833,6 +833,7 @@
     cartEmptyText: 'Bạn chọn mục tiêu và số tháng muốn học trước, sau đó app sẽ mở đơn thanh toán cho bạn.',
     swapNote: 'Nếu chọn nhầm trình độ, bạn được đổi sang khóa khác cùng giá trong 7 ngày đầu, miễn là chưa học quá 3 buổi. Học phí không hoàn lại.',
     noRefund: 'Học phí không hoàn lại.',
+    sesAll: '{tong} buổi', sesPart: 'dự kiến {tong} buổi, đang mở dần (hiện có {co} buổi)', sesSoon: 'dự kiến {tong} buổi, đang soạn bài',
     termNote: 'thời hạn tính từ ngày mua', termFull: 'Còn nguyên {n} ngày', termNoteOpen: 'thời hạn tính từ ngày khóa mở đủ bài', termWait: 'chưa tính vì khóa chưa mở đủ bài', termFrom: 'tính từ {ngay}', termRuleOpen: ' (nếu khóa đang mở dần thì tính từ ngày mở đủ bài)', /* thời hạn khóa đang mở dần (RULES.termOpenEx) */
     upEarly: '{label}, giá như người mới mua',
     upEarlyCard: '{label}, bạn nâng cấp với giá như người mới mua',

@@ -146,10 +146,13 @@
   const GX = () => A.examList(); let kyDone = false;
   /* Kỳ thi của khách: đã chọn thì giữ; chưa chọn thì lấy theo link (?ky=aptis, web giới thiệu trang APTIS), không có thì VSTEP (khóa chính)
      để người lướt thấy ngay nút học thử và giá, không gặp trang trống (người duyệt, chuyên gia 18/12/2026) */
+  /* Khách tự chọn kỳ thi (hoặc vào từ link có ?ky): ghi thêm gExPick, để biết khác với VSTEP do app đặt sẵn. A.guestPicked(): '' khi khách chưa chọn */
+  A.setGuestExam = (e) => { const st = store.get(); st.gExam = e; st.gExPick = e === '?' ? 0 : 1; store.save(); };
+  A.guestPicked = () => { const st = store.get(), e = st.gExam; A.guestExam(); return GX().includes(st.gExam) && (st.gExPick || (e && e !== 'VSTEP')) ? st.gExam : ''; };
   A.guestExam = () => {
     /* Link có ?ky (web giới thiệu mở app từ trang kỳ thi, landing) thì theo link, một lần mỗi lần mở trang; sau đó khách tự bấm đổi thì giữ lựa chọn của khách (thread web 18/12/2026) */
     const st = store.get(); let e = st.gExam;
-    if (!kyDone) { kyDone = true; const q = String(new URLSearchParams(location.search).get('ky') || '').toUpperCase(); if (GX().includes(q) && q !== e) { e = q; st.gExam = e; store.save(); } }
+    if (!kyDone) { kyDone = true; const q = String(new URLSearchParams(location.search).get('ky') || '').toUpperCase(); if (GX().includes(q) && q !== e) { e = q; A.setGuestExam(e); } }
     if (!(GX().includes(e) || e === '?')) { e = 'VSTEP'; st.gExam = e; store.save(); }
     return e;
   };
@@ -273,7 +276,7 @@
       try { sessionStorage.setItem('itts-g-mo', m); } catch (x) { /* bỏ qua */ } const el = document.getElementById('g-mo-info'); if (el) el.innerHTML = A.gMoInfo(m, GX().includes(ex) ? ex : GX()[0]); },
     onClick(b) { if (b.hasAttribute('data-gzalo') && A.zaloAsk) { const ex = A.guestExam(), r = document.getElementById('gl-r-gmo'), rv = r ? r.dataset.stops.split(',')[+r.value] : ''; A.zaloAsk('- ' + (GX().includes(ex) ? String((A.UI_TEXT || {}).zsCat || 'Đang xem học phí {kythi}').replace('{kythi}', ex) + (rv ? ', gói ' + rv + ' tháng' : '') : 'Chưa rõ nên thi gì')); return false; }
       if (b.dataset.gmobuy) { const ex0 = A.guestExam(), ex = GX().includes(ex0) ? ex0 : GX()[0], cid = (A.pathOf(ex) || [])[0]; if (cid && A.checkout) A.checkout({ items: [{ cid, plan: 'mo:' + b.dataset.gmobuy }] }); return false; }
-      if (b.dataset.gexam) { store.get().gExam = b.dataset.gexam; store.save(); if (A.goalState && b.dataset.gexam !== '?' && A.goalState.get().exam !== b.dataset.gexam) A.goalState.set({ exam: b.dataset.gexam, goal: '', now: '', tested: '' }); return true; }
+      if (b.dataset.gexam) { A.setGuestExam(b.dataset.gexam); if (A.goalState && b.dataset.gexam !== '?' && A.goalState.get().exam !== b.dataset.gexam) A.goalState.set({ exam: b.dataset.gexam, goal: '', now: '', tested: '' }); return true; }
       if (b.dataset.ggoal) { const ex = A.guestExam(); A.goalState.set(Object.assign(A.goalState.get().exam === ex ? {} : { now: '', tested: '', nowMode: 'self' }, { exam: ex, goal: b.dataset.ggoal })); return true; }
       if (b.hasAttribute('data-gall')) { sessionStorage.setItem('itts-g-all', A.guestExam()); return true; } if (b.dataset.gscroll) { const el = document.getElementById(b.dataset.gscroll); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
   });
