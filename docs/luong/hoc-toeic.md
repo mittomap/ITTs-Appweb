@@ -52,13 +52,13 @@ Ba buổi đều đặt `free: '1'` (ô "Ai được học" ở trang soạn bu�
 
 | Buổi | Demo gì |
 |---|---|
-| 1 | Phần 1: 7 câu, mỗi đáp án một đoạn giải thích riêng (có tiếng, đủ 7 dạng hỏi trong video). Phần 2: video người thật 5 phút, 10 điểm tương tác, giải thích riêng bằng chữ |
+| 1 | Phần 1: 7 câu, mỗi đáp án một đoạn giải thích riêng (có tiếng, 7 dạng hỏi). Phần 2: video người thật 5 phút, 10 điểm tương tác, giải thích riêng bằng chữ |
 | 2 | Mỗi dạng câu hỏi một câu mẫu: có trắc nghiệm kèm audio, lời thoại; kèm tranh |
-| 3 | Phần 1: đúng hết về đích sớm (`@het`), sai thì học thêm đoạn từ video khác. Phần 2: link YouTube |
+| 3 | Phần 1: đúng hết về đích sớm (`@het`), sai thì học thêm đoạn từ video khác. Phần 2: 6 dạng hỏi còn lại giữa bài giảng (tn, lb, cat, seq, tb, lm). Phần 3: link YouTube |
 
-Tên buổi, phần, dòng hướng dẫn ghi **đang demo tính năng gì** và cách thử, không ghi như bài học thật (anh dặn). Ba buổi gộp lại đủ mọi dạng trong `A.qt.LIST`, `PAGES`, `SUB` (tvideo-test kiểm trên dữ liệu thật; các test luật chạy khác dùng dữ liệu cố định `scripts/fixtures/tvideo-mau.js`).
+Tên buổi, phần, dòng hướng dẫn ghi **đang demo tính năng gì** và cách thử, không ghi như bài học thật (anh dặn). Ba buổi gộp lại đủ mọi dạng trong `A.qt.LIST`, `PAGES`; câu hỏi giữa video đủ mọi dạng trong `A.qt.ASK` (13 dạng: Buổi 1 phần 1 có 7, Buổi 3 phần 2 có 6; `match`, `order` do `lesson.js` vẽ nên chỉ làm ở trang riêng). 8 dạng thêm theo OLMS nằm ở Buổi 2 phần 5 (tvideo-test kiểm trên dữ liệu thật; các test luật chạy khác dùng dữ liệu cố định `scripts/fixtures/tvideo-mau.js`).
 
-Video trong `assets/toeic/`: `mau-re-nhanh`, `mau-mao-tu` tự dựng bằng `scripts/toeic-mau/dung-video.js` (giọng đọc máy); `mau-video-dai` ghép từ 3 tập Everyday Grammar của VOA Learning English, thuộc miền công cộng, được dùng lại, ghi nguồn learningenglish.voanews.com (`scripts/toeic-mau/dai-voa.sh`). Buổi 3 phần 2 dùng link YouTube của VOA: chưa kiểm được có quảng cáo hay không. Chromium không giao diện không phát được mp4, muốn chụp ảnh thì đổi tạm sang webm.
+Video trong `assets/toeic/`: `mau-re-nhanh`, `mau-mao-tu` tự dựng bằng `scripts/toeic-mau/dung-video.js` (giọng đọc máy); `mau-video-dai` ghép từ 3 tập Everyday Grammar của VOA Learning English, thuộc miền công cộng, được dùng lại, ghi nguồn learningenglish.voanews.com (`scripts/toeic-mau/dai-voa.sh`). Buổi 3 phần 3 dùng link YouTube của VOA: chưa kiểm được có quảng cáo hay không. Chromium không giao diện không phát được mp4, muốn chụp ảnh thì đổi tạm sang webm.
 
 Thêm điểm chạm nhanh ở trang soạn: mở video, xem tới chỗ cần hỏi, bấm **Thêm điểm chạm ở đây** (`cut()` tách đoạn tại đó).
 

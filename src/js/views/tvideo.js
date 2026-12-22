@@ -2,7 +2,7 @@
    Một trang trong buổi học: { kind:'tvideo', p, instr, src, segs:[đoạn...], ex }
      src   link YouTube (mọi dạng link, hoặc mã 11 ký tự) hoặc file .mp4 / .webm
      đoạn  { id, name, note, src (để trống = video chung), from, to (giây; to = 0 là tới hết video), ask, goBy, goOk, goNo, next }
-     ask   câu hỏi khi video dừng ở cuối đoạn: một câu theo dạng trong A.qt.SUB (trắc nghiệm, đúng/sai, điền từ...), không có = chạy tiếp luôn
+     ask   câu hỏi khi video dừng ở cuối đoạn: một câu theo dạng trong A.qt.ASK (trắc nghiệm, đúng/sai, điền từ...), không có = chạy tiếp luôn
      goBy  [mã đoạn theo từng phương án] (trắc nghiệm; đúng/sai: 0 = True, 1 = False); goOk / goNo: khi trả lời đúng / sai; next: khi không rẽ
      whyBy [lời giải thích theo từng phương án], hiện ngay sau khi trả lời; ô trống thì dùng ask.ex
      Đoạn giải thích riêng: đoạn KHÔNG có câu hỏi, có next, được goBy / goOk / goNo trỏ tới. Trả lời xong bài giảng tự chuyển sang đoạn đó (RULES.tvBrSecs), hết đoạn thì đi theo next.
@@ -22,7 +22,7 @@
 
   /* ---------- Đường đi giữa các đoạn ---------- */
   const segs = (q) => arr(q && q.segs).filter((g) => g && typeof g === 'object');
-  const optOf = (ask, st) => (!ask || !st ? null : ask.kind === 'mc' ? st.pick : ask.kind === 'tf' ? (st.pick == null ? null : st.pick ? 0 : 1) : null);
+  const optOf = (ask, st) => (!ask || !st ? null : ask.kind === 'mc' || ask.kind === 'tn' ? st.pick : ask.kind === 'tf' ? (st.pick == null ? null : st.pick ? 0 : 1) : null);
   /* a = { ok, opt }; trả về vị trí đoạn tiếp theo, -1 = hết video */
   const target = (q, i, a) => {
     const S = segs(q), g = S[i] || {}, by = g.ask && a && a.opt != null ? arr(g.goBy)[a.opt] : '';
@@ -37,7 +37,7 @@
   /* Lời giải thích bằng chữ cho câu trả lời: viết riêng theo phương án, rồi ghi chú của đoạn giải thích riêng, rồi giải thích chung */
   const exOf = (q, g, a) => { const i = segs(q).indexOf(g), o = whyOf(g, a.opt); if (o) return o; if (hasOwn(q, i, a)) { const x = segs(q)[target(q, i, a)]; if (x && x.note) return x.note; } return (g.ask && g.ask.ex) || ''; };
   /* Mọi cách trả lời của một đoạn: [{ ok, opt }] */
-  const outs = (g) => { const k = g.ask; if (!k) return [null]; if (k.kind === 'mc') return arr(k.opts).map((x, j) => ({ ok: j === k.a, opt: j })); if (k.kind === 'tf') return [0, 1].map((j) => ({ ok: (j === 0) === !!k.a, opt: j })); return [{ ok: true, opt: null }, { ok: false, opt: null }]; };
+  const outs = (g) => { const k = g.ask; if (!k) return [null]; if (k.kind === 'mc') return arr(k.opts).map((x, j) => ({ ok: j === k.a, opt: j })); if (k.kind === 'tn') return [0, 1, 2].map((j) => ({ ok: j === k.a, opt: j })); if (k.kind === 'tf') return [0, 1].map((j) => ({ ok: (j === 0) === !!k.a, opt: j })); return [{ ok: true, opt: null }, { ok: false, opt: null }]; };
   /* Các đoạn tới được từ đoạn đầu; các đoạn từ đó đi được tới hết video */
   const reach = (q) => { const S = segs(q), seen = new Set(), st = S.length ? [0] : []; while (st.length) { const i = st.pop(); if (seen.has(i)) continue; seen.add(i); outs(S[i]).forEach((a) => { const k = target(q, i, a); if (k >= 0) st.push(k); }); } return seen; };
   const canEnd = (q) => { const S = segs(q), ok = new Set(); let more = true; while (more) { more = false; S.forEach((g, i) => { if (!ok.has(i) && outs(g).some((a) => { const k = target(q, i, a); return k < 0 || ok.has(k); })) { ok.add(i); more = true; } }); } return ok; };
@@ -63,7 +63,7 @@
 
   /* ---------- Trạng thái, chấm điểm ---------- */
   const fresh = () => ({ seg: 0, sid: '', t: null, ph: '', ans: {}, order: [], qs: {}, wrong: {}, steps: 0, done: false });
-  const okOpt = (k) => (!k ? null : k.kind === 'mc' ? k.a : k.kind === 'tf' ? (k.a ? 0 : 1) : null);
+  const okOpt = (k) => (!k ? null : k.kind === 'mc' || k.kind === 'tn' ? k.a : k.kind === 'tf' ? (k.a ? 0 : 1) : null);
   const okTarget = (q, i) => target(q, i, { ok: true, opt: okOpt((segs(q)[i] || {}).ask) });
   /* Mạch chính: các đoạn đi qua khi trả lời đúng hết. Câu trong đoạn giảng lại (chỉ người sai mới gặp) là để luyện thêm, không tính điểm */
   const main = (q) => { const S = segs(q), out = new Set(); let i = S.length ? 0 : -1; while (i >= 0 && !out.has(S[i].id)) { out.add(S[i].id); i = okTarget(q, i); } return out; };
@@ -308,7 +308,7 @@
     function drawAsk(fb) {
       const g = seg(), k = g.ask, x = stOf(g), can = A.qt.done(k, x), sent = k.s && !A.qt.ownsS(k.kind);
       const nx = fb ? fb.k : 0, nxTx = !fb ? '' : nx < 0 ? T('tvToEnd', 'Xem kết quả') : nx === s.seg ? T('tvAgain', 'Xem lại đoạn này') : fb.own ? T('tvBrGo', 'Xem giải thích') : T('tvNext', 'Xem tiếp');
-      askEl.innerHTML = `<div class="tv-qb"><p class="tv-k">${esc(qNo() ? T('tvQ', 'Câu {n}', { n: qNo() }) : T('tvQx', 'Câu luyện thêm'))}</p><h4 class="tv-qh" tabindex="-1">${esc(k.p || '')}</h4>${sent ? `<div class="sent">${esc(k.s)}</div>` : ''}${A.qt.body(k, x, { checked: !!fb && !fb.hide, main: false })}
+      askEl.innerHTML = `<div class="tv-qb"><p class="tv-k">${esc(qNo() ? T('tvQ', 'Câu {n}', { n: qNo() }) : T('tvQx', 'Câu luyện thêm'))}</p><h4 class="tv-qh" tabindex="-1">${esc(k.p || '')}</h4>${k.ctx ? `<div class="sent ctx">${esc(k.ctx)}</div>` : ''}${sent ? `<div class="sent">${esc(k.s)}</div>` : ''}${A.qt.body(k, x, { checked: !!fb && !fb.hide, main: false })}
           ${fb ? `<div class="tv-fb ${fb.ok ? 'ok' : 'no'}" role="status"><b>${fb.ok ? icon.check(16) : icon.x(16)} ${esc(fb.ok ? T('tvOk', 'Đúng rồi') : T('tvNo', 'Chưa đúng'))}</b>${fb.hide ? `<p>${esc(T('tvHint', 'Xem lại đoạn này rồi thử lần nữa. Kết quả tính theo lần trả lời đầu, nên bạn cứ thử thoải mái.'))}</p>` : ''}${fb.own ? `<p>${esc(fb.ok ? T('tvBrOk', 'Bài giảng chuyển sang phần nói rõ vì sao đúng') : fb.u ? T('tvBr', 'Bài giảng chuyển sang phần giải thích cho: {a}', { a: fb.u }) : T('tvBrX', 'Bài giảng chuyển sang phần giải thích chỗ chưa đúng'))}</p>` : ''}${fb.ok || fb.hide || fb.own ? '' : `<span>${esc(T('tvAns', 'Đáp án: {a}', { a: ansOf(g) }))}</span>`}${(fb.why || k.ex) && !fb.hide && !fb.own ? `<p>${esc(fb.why || k.ex)}</p>` : ''}${!fb.own && nx >= 0 && nx !== s.seg && S[nx].name ? `<p class="tv-nx">${esc(T('tvNextIs', 'Tiếp theo: {ten}', { ten: S[nx].name }))}</p>` : ''}</div>` : ''}</div>
         <div class="tv-qf">${fb ? fb.hide ? `<button type="button" class="btn btn-sm b-o" data-tv-a="skip">${esc(T('tvSkip', 'Đi tiếp'))}</button><button type="button" class="btn b-r" data-tv-a="next">${esc(nxTx)}</button>` : `<button type="button" class="btn btn-sm b-o" data-tv-a="hold"${fb.left ? '' : ' hidden'}>${esc(T('tvHold', 'Dừng để đọc'))}</button><button type="button" class="btn b-r" data-tv-a="next">${esc(nxTx)}<span class="tv-cd">${fb.left ? ' (' + fb.left + ')' : ''}</span></button>`
           : `<button type="button" class="btn btn-sm b-o" data-tv-a="replay">${icon.redo(15)} ${esc(T('tvReplay', 'Xem lại đoạn này'))}</button><button type="button" class="btn ${can ? 'b-g' : 'b-x'}" data-tv-a="send" ${can ? '' : 'disabled'}>${esc(T('tvSend', 'Trả lời'))}</button>`}</div>`;
@@ -317,7 +317,7 @@
     /* Phản hồi của câu vừa trả lời, dựng từ s.fb nên rời bài rồi quay lại vẫn thấy */
     function mkFb() {
       const g = seg(), f = s.fb, a = { ok: f.ok, opt: f.opt }, k = f.k < n ? f.k : -1, own = !f.last && k !== s.seg && hasOwn(q, s.seg, a);
-      fbNow = { ok: f.ok, k, own, why: whyOf(g, f.opt), u: g.ask.kind === 'mc' ? String(A.qt.userText(g.ask, stOf(g)) || '') : '', hide: !f.ok && !f.last && k === s.seg, left: Math.max(0, Math.round(own ? rule('tvBrSecs', 3) : rule(f.ok ? 'tvOkSecs' : 'tvNoSecs', f.ok ? 6 : 0))) };
+      fbNow = { ok: f.ok, k, own, why: whyOf(g, f.opt), u: g.ask.kind === 'mc' || g.ask.kind === 'tn' ? String(A.qt.userText(g.ask, stOf(g)) || '') : '', hide: !f.ok && !f.last && k === s.seg, left: Math.max(0, Math.round(own ? rule('tvBrSecs', 3) : rule(f.ok ? 'tvOkSecs' : 'tvNoSecs', f.ok ? 6 : 0))) };
     }
     function answer() {
       const g = seg(), x = stOf(g); if (fbNow || !A.qt.done(g.ask, x)) return;

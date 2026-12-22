@@ -30,6 +30,7 @@ Anh giao 22/12/2026: "sau mỗi bài đều sẽ có: tài liệu thầy gửi, 
 - Khách thấy bài nhưng phải tạo tài khoản mới nhận, nộp được. Tài khoản mẫu nộp được, trang chấm ghi nhãn Tài khoản mẫu.
 - Bật nộp lại thì phải viết nhận xét. Chặn gửi dồn dập: 60 lượt / 6 giờ mỗi máy, 400 lượt / giờ cả hệ thống. Tên, buổi do app gửi lên, máy chủ chưa đối chiếu được với tài khoản thật (việc cho dev khi có đăng nhập thật).
 - Khách xem được một bài mẫu đã chấm (`sample*` trong Chữ & thang điểm).
+- Đúng chính sách bảo mật trên web (https://thetutors.edu.vn/chinh-sach-bao-mat/): bài quá 12 tháng kể từ lần nộp cuối tự xóa kèm ảnh (`bnClean`, chạy khi có người ghi, tối đa 6 giờ một lượt); học viên yêu cầu xóa thì quản trị mở bài, bấm **Xóa theo yêu cầu của học viên** (Mentor không có nút này); trên phần tài liệu có dòng báo trước `docNote`. Đổi thời hạn thì sửa cả hai nơi.
 - Đổi máy: bài gắn với mã máy nên tài khoản trên máy khác chưa thấy bài cũ (giới hạn chung của app khi chưa có đăng nhập thật).
 
 ## Kiểm

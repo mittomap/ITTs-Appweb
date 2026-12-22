@@ -10,7 +10,7 @@
       sub: 'Nhận tài liệu, làm bài rồi nộp ngay ở đây. Thầy chấm xong, điểm và nhận xét hiện tại chỗ này.',
       subDocs: 'Mở tài liệu để xem hoặc tải về máy.',
       docs: 'Tài liệu thầy gửi', tasks: 'Bài thầy giao',
-      docOpen: 'Mở tài liệu', docGot: 'Đã nhận', docTodo: 'Chưa nhận', docBtn: 'Đánh dấu đã nhận',
+      docOpen: 'Mở tài liệu', docGot: 'Đã nhận', docTodo: 'Chưa nhận', docBtn: 'Đánh dấu đã nhận', docNote: 'Khi bạn mở tài liệu, tên và giờ nhận được báo cho giáo viên của The Tutors.',
       stTodo: 'Chưa nộp', stSent: 'Đã nộp, chờ chấm', stDone: 'Đã chấm điểm', stAgain: 'Cần nộp lại',
       fText: 'Bài làm của bạn', fTextPh: 'Viết bài ở đây, hoặc dán link, chọn ảnh chụp bài viết tay bên dưới',
       fLink: 'Link bài làm (nếu có)', fLinkPh: 'https://docs.google.com/...', fPick: 'Chọn ảnh', fPickNote: 'Tối đa 3 ảnh. Nộp trước khi đóng trang để không phải chọn lại.', imgOld: '{n} ảnh đã nộp',
