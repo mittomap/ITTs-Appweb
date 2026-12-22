@@ -16,3 +16,5 @@ Repo web: `itts-app-web-info`. Đọc file này khi đổi khóa, giá, route, c
 - Tài liệu, bài thầy giao (`docs/luong/bai-nop.md`): bài làm, ảnh, tên học viên được gửi tới máy chủ cho giáo viên chấm, nên Chính sách bảo mật của web phải nhắc.
 - Tài trợ thành viên (`docs/luong/afi.md`) chỉ có ở app; web chỉ nhắc ở Chính sách bảo mật (họ tên, số điện thoại của tài khoản dùng mã được gửi lên máy chủ). Muốn giới thiệu trên web thì link sang app, không dựng trang kích hoạt ở web.
 - Ẩn cả một kỳ thi: `EXAMS[kỳ thi].on === false` (admin app › Thông tin kỳ thi). `A.COURSES`, `A.PATHS` vẫn chứa đủ, nên web phải tự lọc theo `A.EXAMS[ex].on` khi đồng bộ (khóa, giá, trang kỳ thi, form).
+
+**Bài kiểm tra trình độ trên web (22/12/2026):** web chép `GOAL.test.sets` (qua `sync-from-app.js`) và dùng `A.goalTestSets`, `A.goalTestLevel` trong `goal-calc.js`. Đổi đề, mốc xếp bậc ở app thì web tự theo sau lần đồng bộ; đổi tên hai hàm này thì báo thread web.
