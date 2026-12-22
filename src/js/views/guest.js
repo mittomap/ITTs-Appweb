@@ -142,23 +142,23 @@
   /* ---------- Học phí theo tháng: thanh trượt 1–12 có nút − / +, thông tin ngay dưới (dùng ở kết quả và trang Học phí) ---------- */
   const MOKEY = 'itts-g-mo';
   const mMax = () => Math.max(1, Math.round(+G().mMax || 12));
-  const moGet = (ex, gm) => { const mM = mMax(); let v = 0; try { v = +(sessionStorage.getItem(MOKEY + '-' + ex) || 0); } catch (e) { /* bỏ qua */ } return Math.min(mM, Math.max(1, v || gm || +G().mBest || 6)); };
+  const moGet = (ex, gm) => { const mM = mMax(); let v = 0; try { v = +(sessionStorage.getItem(MOKEY + '-' + ex) || 0); } catch (e) { /* bỏ qua */ } return Math.min(mM, Math.max(1, v || gm || +G().mBest || 3)); };
   const moSet = (ex, m) => { try { sessionStorage.setItem(MOKEY + '-' + ex, m); sessionStorage.setItem(MOKEY, m); } catch (e) { /* bỏ qua */ } };
-  const moInfo = (m, ex, gm, legsN) => { const P = A.monthPlan ? A.monthPlan(m, ex) : null; if (!P) return '';
+  const moInfo = (m, ex, gm, legsN, wk) => { const P = A.monthPlan ? A.monthPlan(m, ex) : null; if (!P) return '';
     const end = new Date(Date.now() + m * 30 * 864e5).toLocaleDateString('vi-VN');
-    return `<div class="gx-moi"><div><p>${esc(U('gMoPer', 'khoảng {gia} mỗi tháng', { gia: A.money(Math.round(P.price / m / 1000) * 1000) }))}${P.off ? ' · ' + esc(U('gMoSave', 'tiết kiệm {pt}%', { pt: P.off })) : ''}</p>
+    return `<div class="gx-moi"><div><p>${esc(U('gMoPer', 'khoảng {gia} mỗi tháng', { gia: A.money(Math.round(P.price / m / 1000) * 1000) }))}</p>
       <p>${esc(U('gxMoEnd', 'Bạn học được mọi chặng {kythi} tới hết ngày {ngay}.', { kythi: ex, ngay: end }))}</p>
-      ${gm && m < gm ? `<p class="gx-warn">${esc(U('gxMoShort', 'Lộ trình của bạn cần khoảng {thang} tháng. Bạn vẫn gia hạn thêm được sau.', { thang: gm }))}</p>` : ''}</div>
-      <div class="gx-mop">${P.off ? `<s>${A.money(P.full)}</s>` : ''}<b>${A.money(P.price)}</b></div></div>`; };
+      <p class="gx-fit">${esc((gm && A.moFit ? A.moFit(m, { gm, wk }) : '') || (A.moTier ? A.moTier() : ''))}</p></div>
+      <div class="gx-mop"><b>${A.money(P.price)}</b></div></div>`; };
   const moBox = (ex, gm, legsN, wk) => { const mM = mMax(), m = moGet(ex, gm), ST = Array.from({ length: mM }, (x, k) => k + 1);
     A.glFmt.gxmo = (v) => v + ' ' + U('gCcMonth', 'tháng');
-    return `<div class="gx-mo" data-ex="${esc(ex)}" data-gm="${gm || 0}"><div class="gx-moh"><b>${esc(U('gxMoT', 'Chọn số tháng học'))}</b><span class="gx-step"><button type="button" class="gx-pm" data-gxmo="-1" aria-label="${esc(U('gxMoLess', 'Bớt một tháng'))}"${m <= 1 ? ' disabled' : ''}>−</button><button type="button" class="gx-pm" data-gxmo="1" aria-label="${esc(U('gxMoMore', 'Thêm một tháng'))}"${m >= mM ? ' disabled' : ''}>+</button></span></div>
+    return `<div class="gx-mo" data-ex="${esc(ex)}" data-gm="${gm || 0}" data-wk="${wk || 0}"><div class="gx-moh"><b>${esc(U('gxMoT', 'Chọn số tháng học'))}</b><span class="gx-step"><button type="button" class="gx-pm" data-gxmo="-1" aria-label="${esc(U('gxMoLess', 'Bớt một tháng'))}"${m <= 1 ? ' disabled' : ''}>−</button><button type="button" class="gx-pm" data-gxmo="1" aria-label="${esc(U('gxMoMore', 'Thêm một tháng'))}"${m >= mM ? ' disabled' : ''}>+</button></span></div>
       ${A.glSlider('gxmo', ST, m, A.glFmt.gxmo, U('gMoPick', 'Kéo để chọn số tháng'), ST.filter((v) => v === 1 || v === mM || v === Math.round(mM / 2) || v === Math.round(mM / 4) || v === Math.round(mM * 3 / 4)).map((v) => [v, v === mM ? v + ' ' + U('gCcMonth', 'tháng') : String(v)]), null)}
-      ${gm && wk ? `<p class="gx-why">${esc(U('gxMoWhy', 'Lộ trình của bạn khoảng {tuan} tuần, nên app đặt sẵn {thang} tháng.', { tuan: wk, thang: gm }))}</p>` : ''}<div id="gx-mo-info" aria-live="polite">${moInfo(m, ex, gm, legsN)}</div>
+      <div id="gx-mo-info" aria-live="polite">${moInfo(m, ex, gm, legsN, wk)}</div>
       <button type="button" class="btn b-o gx-buy" data-gxbuy="${m}">${esc(U('gxBuy', 'Mua {thang} tháng', { thang: m }))}</button></div>`; };
   const moInput = (e) => { const r = e.target; if (!r || !r.dataset || r.dataset.gr !== 'gxmo') return; const box = r.closest('.gx-mo'); if (!box) return;
     const m = r.dataset.stops.split(',').map(Number)[+r.value], ex = box.dataset.ex, gm = +box.dataset.gm || 0; moSet(ex, m);
-    const el = document.getElementById('gx-mo-info'); if (el) el.innerHTML = moInfo(m, ex, gm); const b = box.querySelector('[data-gxbuy]'); if (b) { b.dataset.gxbuy = m; b.textContent = U('gxBuy', 'Mua {thang} tháng', { thang: m }); }
+    const el = document.getElementById('gx-mo-info'); if (el) el.innerHTML = moInfo(m, ex, gm, 0, +box.dataset.wk || 0); const b = box.querySelector('[data-gxbuy]'); if (b) { b.dataset.gxbuy = m; b.textContent = U('gxBuy', 'Mua {thang} tháng', { thang: m }); }
     box.querySelectorAll('[data-gxmo]').forEach((x) => { x.disabled = x.dataset.gxmo === '-1' ? m <= 1 : m >= mMax(); }); };
   const moClick = (b) => { const box = b.closest('.gx-mo'); if (b.dataset.gxmo && box) { const ex = box.dataset.ex, gm = +box.dataset.gm || 0; moSet(ex, Math.min(mMax(), Math.max(1, moGet(ex, gm) + +b.dataset.gxmo))); return true; }
     if (b.dataset.gxbuy) { const ex = box ? box.dataset.ex : '', cid = (A.pathOf ? A.pathOf(ex) : [])[0]; if (cid && A.checkout) A.checkout({ items: [{ cid, plan: 'mo:' + b.dataset.gxbuy }] }); return false; }
@@ -276,8 +276,9 @@
   });
 
   /* Số tháng của gói gợi ý (đã trả lời đủ, cùng kỳ thi): thanh trượt Học phí đặt sẵn ở số này */
-  A.gfPlanMonths = (ex) => { if (!GS() || !GS().on()) return 0; const X = state(); if (X.ex !== ex || !X.goal || X.when === '' || !X.now) return 0;
-    const R = runOf(X); return R.ok && !R.cls && R.plan ? +(R.plan.months || R.plan.mo || 0) : 0; };
+  A.gfPlanNeed = (ex) => { if (!GS() || !GS().on()) return null; const X = state(); if (X.ex !== ex || !X.goal || X.when === '' || !X.now) return null;
+    const R = runOf(X), gm = R.ok && !R.cls && R.plan ? +(R.plan.months || R.plan.mo || 0) : 0; return gm ? { gm, wk: R.weeks } : null; };
+  A.gfPlanMonths = (ex) => (A.gfPlanNeed(ex) || {}).gm || 0;
 
   /* Vừa đăng nhập, chưa mua gì: lộ trình đã tìm lúc là khách hiện ở đầu Trang chủ (pages.js) */
   A.gfHomeCard = () => { if (!GS() || !GS().on() || (A.auth && A.auth.guest)) return ''; const X = state(); if (!X.ex || !X.goal || !X.now) return '';

@@ -197,7 +197,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     else check(up && up.card && up.mini > 0 && (up.credit > 0 || up.early), `${vp.width}px nâng lên Trọn bộ: khóa đã sở hữu thu gọn + thẻ nâng cấp từ ${up ? up.id : '(không có)'}, ${up && up.early ? 'Early bird giá người mới' : 'trừ ' + (up ? up.credit : 0)}`);
     /* Điểm chạm bán hàng (docs/luong/ban-khoa.md, 22/12/2026): khi bán theo tháng, mọi màn bán không còn chữ kiểu cũ, chọn số tháng bằng thanh trượt dùng chung */
     if (MOx && vp.width > 1000) {
-      const BAD = /Trọn bộ|Khóa lẻ|Fast Track|Cấp tốc/i, bad = [], h0 = await p.evaluate(() => location.hash);
+      const BAD = /Trọn bộ|Khóa lẻ|Fast Track|Cấp tốc|tiết kiệm \d|càng rẻ/i, /* tiết kiệm %, càng rẻ: không thúc mua dài (docs/10 mục 42) */ bad = [], h0 = await p.evaluate(() => location.hash);
       const txt = () => p.evaluate(() => { const d = document.querySelector('.dlg'); return (d || document.querySelector('#app main, main') || document.body).innerText; });
       for (const h of ['#/khoa-hoc', '#/chon-lo-trinh/vstep', '#/chon-lo-trinh/toeic', '#/']) { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(700); (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push(h + ': ' + l.slice(0, 80))); }
       for (const t of ['app', 'mentor', 'module']) { await p.evaluate((x) => { window.App.showShop(x); }, t); await p.waitForTimeout(500); (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push('Mua thêm ' + t + ': ' + l.slice(0, 80)));
@@ -206,7 +206,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push('Thanh toán: ' + l.slice(0, 80)));
       if (!(await p.$('.gl-range[data-gr="cos"]')) || (await p.$$('input[name="co-plan"][value^="mo:"]')).length) bad.push('Thanh toán: chọn tháng không dùng thanh trượt');
       await p.evaluate((x) => { location.hash = x; }, h0); await p.waitForTimeout(500);
-      check(!bad.length, `điểm chạm bán hàng: không còn chữ Trọn bộ / Khóa lẻ / Fast Track / Cấp tốc, chọn tháng bằng thanh trượt${bad.length ? ': ' + bad.join(' | ') : ''}`);
+      check(!bad.length, `điểm chạm bán hàng: không còn chữ Trọn bộ / Khóa lẻ / Fast Track / Cấp tốc / tiết kiệm %, chọn tháng bằng thanh trượt${bad.length ? ': ' + bad.join(' | ') : ''}`);
     }
     /* Gói tháng cộng sau hạn đang có: hạn mới = hạn cũ + số tháng, đúng tới ngày (đợt kiểm UX 22/12/2026); thẻ lộ trình ghi mục tiêu học viên chọn + chặng đang học; thẻ đơn đang chờ */
     if (MOx) { const t = await p.evaluate(() => { const A = window.App, st = A.store.get(), keep = JSON.stringify(st.account.items), it = st.account.items.filter((x) => (A.findCourse(x.cid) || {}).exam === 'VSTEP');

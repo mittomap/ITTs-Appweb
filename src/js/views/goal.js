@@ -36,6 +36,9 @@
     if ((q === 'hpd' || all) && +S.hpd > 0) st.plan = Object.assign(st.plan || {}, { mins: Math.round(+S.hpd * 60) });
     if ((q === 'date' || all) && S.whenMode === 'date' && S.date) pf.examDate = S.date;
     A.store.save(); };
+  /* Số tháng gợi ý theo lần tư vấn đã lưu của học viên (A.moNeed, account.js): hộp Mua thêm, Thanh toán nói số tháng đang chọn vừa / thiếu / dư so với lộ trình */
+  A.goalNeed = (ex) => { const S = load(); if (!S.exam || S.exam !== ex || !S.goal || !(S.now || S.tested)) return null; try { const R = A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), hpd: +S.hpd || 1.5, pace: S.pace, focus: S.focus, picks: S.picks, plan: S.plan });
+    return R && R.ok && R.byMonth && !R.cls && R.needMonths ? { gm: R.needMonths, wk: R.weeks, have: R.haveD || 0 } : null; } catch (e) { return null; } };
   const weeksOf = (S) => {
     if (S.whenMode === 'none') return 0;
     if (S.whenMode !== 'date') return +S.when || 0;
@@ -59,7 +62,7 @@
   const posOf = (stops, v) => { const n = stops.length - 1; if (!n) return 0; if (v <= stops[0]) return 0; if (v >= stops[n]) return 100;
     const i = stops.findIndex((x) => x >= v); return ((i - 1) + (v - stops[i - 1]) / (stops[i] - stops[i - 1])) / n * 100; };
   const slider = (q, stops, cur, fmt, label, marks, rec) => { const n = stops.length - 1, i = near(stops, cur), pc = n ? i / n * 100 : 0, over = rec != null && rec > stops[n];
-    return `<div class="gl-sl"><div class="gl-slh"><output class="gl-slv" for="gl-r-${q}" id="gl-o-${q}">${esc(fmt(stops[i]))}</output>${rec != null ? `<small class="gl-recl">${over ? `Cần hơn ${esc(fmt(stops[n]))}` : `<i></i>App khuyến nghị ${esc(fmt(Math.round(rec * 4) / 4))}`}</small>` : ''}</div>
+    return `<div class="gl-sl"><div class="gl-slh"><output class="gl-slv" for="gl-r-${q}" id="gl-o-${q}">${esc(fmt(stops[i]))}</output>${rec != null ? `<small class="gl-recl">${over ? `Cần hơn ${esc(fmt(stops[n]))}` : `<i></i>App gợi ý ${esc(fmt(Math.round(rec * 4) / 4))}`}</small>` : ''}</div>
       <div class="gl-track"><input type="range" class="gl-range" id="gl-r-${q}" min="0" max="${n}" step="1" value="${i}" data-gr="${q}" data-stops="${stops.join(',')}" aria-label="${esc(label)}" aria-valuetext="${esc(fmt(stops[i]))}" style="--p:${pc}%">
       ${rec != null && !over ? `<i class="gl-recm" style="left:calc(13px + (100% - 26px) * ${posOf(stops, rec) / 100})"></i>` : ''}</div>
       <div class="gl-ticks" aria-hidden="true">${marks.map(([v, t]) => { const x = posOf(stops, v); return `<span class="${x <= 0 ? 'l' : x >= 100 ? 'r' : ''}" style="left:${x}%">${esc(t)}</span>`; }).join('')}</div></div>`; };
@@ -160,7 +163,7 @@
     const mx = Math.max(R.recD, R.hpd, 0.5);
     const enough = R.hpd >= R.recD;
     const cmp = R.cls || R.hopeless ? '' : `<div class="gl-sec"><h4>Thời gian học mỗi ngày</h4><div class="gl-cmp">
-        <div><span>App khuyến nghị</span><i><b class="gl-rec" style="width:${Math.max(4, R.recD / mx * 100)}%"></b></i><strong>${hm(R.recD)}</strong></div>
+        <div><span>App gợi ý</span><i><b class="gl-rec" style="width:${Math.max(4, R.recD / mx * 100)}%"></b></i><strong>${hm(R.recD)}</strong></div>
         <div><span>Bạn dành được</span><i><b class="${enough ? 'gl-ok' : 'gl-lack'}" style="width:${Math.max(4, R.hpd / mx * 100)}%"></b></i><strong>${hm(R.hpd)}</strong></div></div>
         ${R.ifMore ? `<p class="gl-note">${esc(fill(X.ifMore, { can: hm(R.ifMore.d), pct: R.ifMore.pct }))}</p>` : ''}</div>`;
     /* Cách tăng khả năng đạt (làm lại 22/12/2026 theo chuyên gia tuyển sinh + định giá): một con số tổng ở đầu (text.total), mỗi thẻ chỉ ghi +X% so với lựa chọn hiện tại,
@@ -184,7 +187,7 @@
     const planBox = R.byMonth && !R.cls
       ? `${ownC.length ? `<p class="gl-note" style="margin:0 0 8px">Bạn đã có phần lộ trình ${esc(ownC.join(', '))}: gói tháng mở cả lộ trình, hạn đang có được cộng thêm tháng.</p>` : ''}
         ${slider('months', MS, P.months || R.needMonths, fmtM, 'Số tháng học', MS.filter((m) => m === 1 || m === MX || String(G().mMarks || '1, 3, 6, 12').split(',').map((x) => +x).includes(m)).map((m) => [m, m === MX ? m + ' tháng' : String(m)]), R.needMonths)}
-        <p class="gl-note">${esc(fill(X.mNote || 'Gợi ý {goi} tháng: đủ cho lộ trình{toi}. Gói tháng mở cả lộ trình {kythi}; mua càng nhiều tháng càng rẻ, mỗi tháng thêm giảm thêm {buoc}%.', { goi: R.needMonths, toi: R.W && R.WS >= R.W && !/^(late|hopeless|classLate)$/.test(R.kind) ? ' tới ngày thi' : '', kythi: R.exam, buoc: +(g.mStep != null ? g.mStep : 2) }))}${P.early && A.early() ? ` <b>${esc(A.early().label)}: giảm thêm ${A.early().moPct}% (${esc(A.money(P.pre))} còn ${esc(A.money(P.price))}).</b>` : ''}${P.off ? ` <b>${esc(fill(X.mSave || '{thang} tháng: tiết kiệm {pct}%', { thang: P.months, pct: P.off }))}</b>` : ''}${R.haveD > 0 ? ' ' + esc(fill(X.mHave || 'Đã tính cả {ngay} ngày bạn còn hạn.', { ngay: R.haveD })) : ''}</p>`
+        <p class="gl-note">${esc(A.moFit(P.months || R.needMonths, { gm: R.needMonths, wk: R.weeks, have: R.haveD || 0 }) || A.moTier())}${P.early && A.early() ? ` <b>${esc(A.early().label)}: giảm thêm ${A.early().moPct}% (${esc(A.money(P.pre))} còn ${esc(A.money(P.price))}).</b>` : ''}</p>`
       : R.cls
       ? `<div class="sh-list"><div class="sh-opt on"><span class="sh-tx"><b>Lớp có giáo viên ${esc(lvl(R.cls.cid))}</b><small>${R.courses[0].sessions} buổi trực tuyến có giáo viên, ${R.perWeek} buổi mỗi tuần, tự học thêm ${R.cls.selfMin} phút mỗi ngày</small></span><span class="sh-price">${R.cls.fee ? A.money(R.cls.fee) : 'Được tư vấn'}</span></div></div>`
       : !R.plans.length ? `<p class="gl-note">Bạn đã có đủ phần lộ trình ${esc(ownC.join(', '))}, không cần mua thêm. Thêm cách rút ngắn ở trên nếu muốn.</p>`

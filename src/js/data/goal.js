@@ -22,7 +22,7 @@
     hpdOptions: [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4],
     /* Bán theo tháng (anh chốt 22/12/2026): học viên chọn số tháng, trang gợi ý số tháng đủ cho lộ trình. Giá 1 tháng hơi cao, mỗi tháng thêm giảm thêm mStep %,
        tối đa mMaxOff %. mPrice theo kỳ thi; riêng một đầu ra thì thêm khóa "VSTEP B2". mOn false = quay về Khóa lẻ / Trọn bộ. Giá tạm, chờ bảng giá chốt 24/12 */
-    mOn: true, mPrice: { VSTEP: 149000, APTIS: 149000, TOEIC: 229000 }, mStep: 2, mMaxOff: 30, mMax: 12, mMarks: '1, 3, 6, 12', mBest: 6,
+    mOn: true, mPrice: { VSTEP: 149000, APTIS: 149000, TOEIC: 229000 }, mStep: 2, mMaxOff: 30, mMax: 12, mMarks: '1, 3, 6, 12', mBest: 3,
     mName: 'Lộ trình {kythi} {thang} tháng', mSub: 'Cả lộ trình {kythi}, mọi chặng tới đầu ra, học trong {thang} tháng',
     paceOptions: [['fast', 'Nhanh', 'Vào thẳng dạng đề nếu đủ nền'], ['mid', 'Vừa phải', 'Đều đặn theo lộ trình chuẩn'], ['slow', 'Chậm mà chắc', 'Ôn kỹ, thêm đề thi thử']],
     focusOptions: [['app', 'Tự học trên app', 'Theo lộ trình, chi phí gọn'], ['addon', 'App + Mentor kèm', 'Hỏi bài, chấm chữa 1-1'], ['class', 'Lớp có giáo viên', 'Trực tuyến, lịch cố định']],
@@ -73,7 +73,7 @@
     /* Chữ kết quả: {gio} {can} {co} {tuan} {con} {pct} {thang} {phut} */
     text: {
       ok: 'Kịp thi nếu học {can} mỗi ngày', okWhy: 'Bạn có tối đa {co}, chỉ cần {can} là xong lộ trình, còn khoảng {du} tuần để ôn.',
-      addTitle: 'Cách tăng khả năng đạt', mHave: 'Đã tính cả {ngay} ngày bạn còn hạn.', total: 'Có phần thêm: khả năng đạt {goc}% → {pct}%', optBtn: 'Theo gợi ý tối ưu', optOn: 'Đang theo gợi ý tối ưu', optUndo: 'Hoàn tác',
+      addTitle: 'Cách tăng khả năng đạt', total: 'Có phần thêm: khả năng đạt {goc}% → {pct}%', optBtn: 'Theo gợi ý tối ưu', optOn: 'Đang theo gợi ý tối ưu', optUndo: 'Hoàn tác',
       noFast: 'Chưa có cho trình độ và cách học này', noClass: 'Chưa mở lớp cho kỳ thi này', noClassHere: 'Lớp mở cho {chang}; chặng của bạn học trên app',
       okEqWhy: 'Học đều {can} mỗi ngày là xong lộ trình, còn khoảng {du} tuần để ôn trước ngày thi.', /* khi giờ khuyến nghị bằng giờ bạn có */
       tight: 'Vừa kịp với {co} mỗi ngày', tightWhy: 'App khuyến nghị {can} để còn tuần ôn; với {co} bạn xong sát ngày thi.', tightEqWhy: 'Học đều {co} mỗi ngày là xong vừa kịp, gần như không còn tuần ôn trước ngày thi.',
@@ -86,7 +86,6 @@
       classLate: 'Lớp cần khoảng {tuan} tuần, dài hơn lịch thi', classLateWhy: 'Lớp chạy cố định {lop} buổi mỗi tuần. Nên chọn đợt thi sau, hoặc hỏi tư vấn lịch lớp gần nhất.',
       oddsNote: 'Ước tính nếu bạn học theo lộ trình, từ thời gian bạn có, khoảng cách trình độ và cách học bạn chọn. Không phải cam kết điểm.',
       ifMore: 'Nếu học {can} mỗi ngày: khoảng {pct}%',
-      mNote: 'Gợi ý {goi} tháng: đủ cho lộ trình{toi}. Gói tháng mở cả lộ trình {kythi}; mua càng nhiều tháng càng rẻ, mỗi tháng thêm giảm thêm {buoc}%.', mSave: '{thang} tháng: tiết kiệm {pct}%',
       note: 'Giờ học là ước tính: mỗi buổi khoảng {hb} giờ gồm bài trên app và bài tập, mỗi đề thi thử khoảng {hd} giờ kể cả xem lại lỗi, chừa {du} tuần ôn trước ngày thi.'
     },
     /* Bài kiểm tra đầu vào (mẫu, anh 22/12/2026: "làm thử 1 bài"). Đúng dưới cut[0] phần trăm số câu = bậc 1 của thang, dưới cut[1] = bậc 2, còn lại bậc 3 */
