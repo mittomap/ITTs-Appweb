@@ -24,14 +24,17 @@
 | Nối vào hệ câu hỏi, buổi học | `qt.js` (dạng `tvideo`, mã `VIDEO_BRANCH`), `views/lesson.js` (`tvKey`, `QX`, `tvagain`) |
 | Trang soạn | `src/admin/toeic.js` (`A.tvStudio`), nối vào `studio.js` qua biến `TV`; nạp trước `studio.js` trong `admin.html` |
 | Kiểu dáng | khối `tv-` cuối `app.css`; `st-tv*` cuối `studio.css` |
-| Chữ, luật | `settings.js`: `UI_TEXT.tv*`, `RULES.tvPass / tvOkSecs / tvNoSecs / tvLoop / tvCueSecs / tvBeat / tvBackSecs`, mẹo `kind:tvideo`; nhãn ô sửa ở `admin.js` |
+| Chữ, luật | `settings.js`: `UI_TEXT.tv*`, `RULES.tvPass / tvOkSecs / tvNoSecs / tvBrSecs / tvLoop / tvCueSecs / tvBeat / tvBackSecs`, mẹo `kind:tvideo`; nhãn ô sửa ở `admin.js` |
 | Video mẫu | `assets/toeic/mau-tu-loai.mp4`, `mau-mao-tu.mp4` (chữ, không tiếng), dựng bằng `scripts/toeic-mau/dung-video.js [mau-tu-loai|mau-mao-tu]` |
 | Kiểm | `scripts/tvideo-test.js` (~30 giây, YouTube giả, học viên + trang soạn; smoke-test tự gọi) |
 
 ## Luật chạy video
 
-- Trang `{kind:'tvideo', p, instr, src, segs, ex}`; đoạn `{id, name, note, src, from, to, ask, goBy, goOk, goNo, next}`. `src` là link YouTube mọi dạng (hoặc file mp4). `to` trống = tới hết video.
+- Trang `{kind:'tvideo', p, instr, src, segs, ex}`; đoạn `{id, name, note, src, from, to, ask, goBy, whyBy, goOk, goNo, next}`. `src` là link YouTube mọi dạng (hoặc file mp4). `to` trống = tới hết video.
 - Chọn đường: `goBy` của phương án, rồi `goOk` / `goNo`, rồi `next`, rồi đoạn kế trong danh sách. `@lai` = xem lại đoạn, `@het` = kết thúc.
+- **Giải thích đúng đáp án đã chọn** (`A.tv.hasOwn`): `goBy[phương án]` / `goOk` / `goNo` trỏ tới một đoạn không có câu hỏi và có `next` thì trả lời xong app báo "Bài giảng chuyển sang phần giải thích cho: ...", sau `tvBrSecs` (3) giây tự chuyển, hết đoạn đi theo `next`; đoạn đó có nhãn `tvBrTag`. Không có đoạn riêng thì hiện chữ `whyBy[phương án]`, trống nữa thì `ask.ex`. Trang soạn: nút Tạo đoạn video giải thích cho từng câu trả lời (`exps`), Viết lời giải thích riêng (`why`).
+- **Câu mô tả**: `instr` trống thì dùng `UI_TEXT.tvDesc`, `{n}` tự đếm (`A.tv.desc`). Không ghi tên kênh nguồn cho học viên.
+- **Quảng cáo YouTube** (`inAd` trong `tvideo.js`): trình phát báo độ dài ngắn hơn mốc đã soạn thì coi là đang chen quảng cáo, không xét mốc dừng, không ghi chỗ đang xem, trả tiếng về bình thường; quá 65 giây thì coi là video thật. YouTube không cho app tắt quảng cáo: chỉ hết khi video đăng trên kênh của trung tâm và không bật kiếm tiền, hoặc dùng file mp4 của app.
 - **Điểm**: lần trả lời đầu, chỉ câu trên **mạch chính** (đường của người trả lời đúng hết, `A.tv.main`). Câu trong đoạn giảng lại không tính. Đạt từ `tvPass` (60%). Bấm Xem lại video từ đầu là ôn: không ghi điểm, không XP, không trừ tim.
 - Sai cùng một câu đủ `tvLoop` lần thì đi tiếp đường đúng. Rẽ `@lai` thì chưa hiện đáp án, có nút Đi tiếp.
 - **Nhịp chuyển**: trước điểm chạm `tvCueSecs` (4) giây hiện "Sắp tới câu n", chấm nhấp nháy; 1,2 giây cuối tiếng nhỏ dần; video dừng, nghỉ `tvBeat` (0,8) giây rồi câu hỏi mới trượt lên (`glide`, chỉ dùng transform; máy tắt chuyển động thì đổi ngay). Chạy tiếp thì tiếng lớn dần. Tua, đổi đoạn phải gọi `volBack()`.
@@ -45,13 +48,15 @@
 
 Ba buổi đều đặt `free: '1'` (ô "Ai được học" ở trang soạn buổi; `A.sesForAll`): ai cũng mở được, kể cả khách.
 
-| Buổi | Để xem gì |
+| Buổi | Demo gì |
 |---|---|
-| 1 | Phần 1: một video dài người thật, 10 điểm chạm. Phần 2: video chữ, rẽ nhánh và giảng lại. Phần 3: bài luyện |
-| 2 | Video ngắn 3 điểm chạm, các dạng câu nghe, tranh |
-| 3 | Đủ dạng hỏi trong video, đoạn lấy từ video khác, kết thúc sớm (`@het`), Nói, Viết |
+| 1 | Phần 1: 7 câu, mỗi đáp án một đoạn giải thích riêng (có tiếng, đủ 7 dạng hỏi trong video). Phần 2: video người thật 5 phút, 10 điểm tương tác, giải thích riêng bằng chữ |
+| 2 | Mỗi dạng câu hỏi một câu mẫu: có trắc nghiệm kèm audio, lời thoại; kèm tranh |
+| 3 | Phần 1: đúng hết về đích sớm (`@het`), sai thì học thêm đoạn từ video khác. Phần 2: link YouTube |
 
-Ba buổi gộp lại đủ mọi dạng trong `A.qt.LIST`, `PAGES`, `SUB` (tvideo-test kiểm). Video người thật là của kênh khác trên YouTube, chỉ để thử: thay bằng video của trung tâm trước khi bán. Mốc 95, 210, 385, 600 giây ở Buổi 1 là ước lượng.
+Tên buổi, phần, dòng hướng dẫn ghi **đang demo tính năng gì** và cách thử, không ghi như bài học thật (anh dặn). Ba buổi gộp lại đủ mọi dạng trong `A.qt.LIST`, `PAGES`, `SUB` (tvideo-test kiểm trên dữ liệu thật; các test luật chạy khác dùng dữ liệu cố định `scripts/fixtures/tvideo-mau.js`).
+
+Video trong `assets/toeic/`: `mau-re-nhanh`, `mau-mao-tu` tự dựng bằng `scripts/toeic-mau/dung-video.js` (giọng đọc máy); `mau-video-dai` ghép từ 3 tập Everyday Grammar của VOA Learning English, thuộc miền công cộng, được dùng lại, ghi nguồn learningenglish.voanews.com (`scripts/toeic-mau/dai-voa.sh`). Buổi 3 phần 2 dùng link YouTube của VOA: chưa kiểm được có quảng cáo hay không. Chromium không giao diện không phát được mp4, muốn chụp ảnh thì đổi tạm sang webm.
 
 Thêm điểm chạm nhanh ở trang soạn: mở video, xem tới chỗ cần hỏi, bấm **Thêm điểm chạm ở đây** (`cut()` tách đoạn tại đó).
 

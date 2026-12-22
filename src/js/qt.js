@@ -427,7 +427,7 @@
   }
   /* Bài đọc / nghe: đoạn gốc + câu hỏi con, bấm câu thì đoạn liên quan sáng lên, thanh số câu */
   function passage(q, s, o) {
-    const A = root.App, { esc, icon, rl } = A, c = !!o.checked, K = o.key || 'qt', paras = q.text || [];
+    const A = root.App, { esc, icon, rl } = A, c = !!o.checked, K = o.key || 'qt', paras = (q.text || []).some((t) => String(t || '').trim()) ? q.text : []; /* chỉ có đoạn nghe: không vẽ ô bài đọc trống */
     if (c && o.cur != null) { /* giữ câu đang xem */ }
     const pre = (q.audio ? `<div class="audio"><button class="play${s.playing ? ' on' : ''}" data-qa="pplay" data-qi="" aria-label="${s.playing ? 'Dừng' : 'Nghe'}">${s.playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}<div class="meta"><b>${esc(q.title && !paras.length ? q.title : 'Đoạn nghe')}</b>${A.tts.ok ? 'Bấm để nghe. Luyện tập được nghe lại nhiều lần.' : 'Trình duyệt chưa hỗ trợ đọc to, hãy bấm Xem lời thoại.'}</div><button class="btn btn-sm b-o" data-qa="pscript" data-qi="">${s.script ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button></div>${s.script ? `<div class="transcript">${esc(q.audio)}</div>` : ''}` : '')
       + (paras.length ? rl.passage({ key: K, title: q.title, paras, num: paras.length > 1 }) : '');
@@ -438,7 +438,7 @@
       const nm = BY_K[x.kind] ? BY_K[x.kind].name : '';
       return `<article class="card eq${rl.cur(K, i)}" ${rl.q(K, i, hl)}><div class="eq-h"><h4>${i + 1}. ${esc(x.p || '')}</h4><div class="rl-acts"><span class="tag t-gray">${esc(nm)}</span>${A.hintBtn ? A.hintBtn('kind:' + x.kind) : ''}${rl.chip(hl)}</div></div>${x.s && !['fill', 'dd', 'hot'].includes(x.kind) ? `<div class="sent">${esc(x.s)}</div>` : ''}${body(x, s.sub[i], { checked: c, qi: i })}${c ? `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? icon.check(18) + ' Chính xác' : icon.x(18) + ' Đáp án đúng: <b>' + esc(answerText(x)) + '</b>'}</div>${x.ex ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${esc(x.ex)}</p></div>` : ''}</div>` : ''}</article>`;
     }).join('');
-    return `<div class="q-body qt-pass${pre ? ' has-side' : ''}" ${rl.wrap(K)}>${pre ? rl.tabs(K, dn, Q.length, paras.length ? 'Bài đọc' : 'Đoạn nghe') : ''}${pre ? `<div class="sticky rl-col-p">${pre}</div>` : ''}<div class="stack rl-col-q">${nav}${items}</div></div>`;
+    return `<div class="q-body qt-pass${pre ? ' has-side' : ''}" ${rl.wrap(K)}>${paras.length ? rl.tabs(K, dn, Q.length, q.audio ? 'Bài nghe, đọc' : 'Bài đọc') : ''}${pre ? `<div class="sticky${paras.length ? ' rl-col-p' : ''}">${pre}</div>` : ''}<div class="stack rl-col-q">${nav}${items}</div></div>`;
   }
 
   /* ---------- Thao tác ---------- */

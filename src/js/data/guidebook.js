@@ -95,10 +95,10 @@
           I('Mở toàn bộ khóa', 'Mở hết buổi và phần, không hỏi lại nữa. Tắt lại được bằng công tắc Mở khóa toàn bộ trong buổi học.', 'text:Mở toàn bộ buổi')
         ], 'Học vượt vẫn tính tiến độ bình thường, nhưng học lần lượt giúp bạn không hổng kiến thức.', '#/khoa-hoc/vstep-b1'),
       P(H, 'Khóa học và buổi học', 'video-toeic', 'Khóa TOEIC: học bằng video tương tác',
-        'Gần tới câu hỏi, dưới video có dòng báo trước. Video dừng, câu hỏi trượt lên. Bạn trả lời xong, video chạy tiếp theo câu trả lời đó: sai chỗ nào có đoạn giảng lại chỗ đó.', [
+        'Gần tới câu hỏi, dưới video có dòng báo trước. Bài giảng dừng, câu hỏi trượt lên. Bạn chọn đáp án nào, bài giảng giải thích đúng đáp án đó, bằng một đoạn video riêng hoặc bằng lời, rồi đi tiếp.', [
           I('Bắt đầu xem', 'Bấm vào video để phát. Nút tạm dừng, lùi 10 giây và tốc độ nằm dưới thanh hành trình.', 'css:.tv-vid'),
           I('Thanh hành trình', 'Mỗi chấm là một câu hỏi. Câu đã trả lời thì bấm vào chấm để xem lại đoạn đó, xem xong app đưa bạn về chỗ đang học.', 'css:.tv-line'),
-          I('Đang xem đoạn nào', 'Tên đoạn và ghi chú ngắn. Không mở được YouTube thì đọc ghi chú rồi trả lời câu hỏi vẫn được.', 'css:.tv-dock'),
+          I('Đang xem đoạn nào', 'Tên đoạn và ghi chú ngắn. Có nhãn Giải thích cho câu trả lời của bạn là đang ở đoạn giảng riêng cho đáp án bạn vừa chọn. Không mở được YouTube thì đọc ghi chú rồi trả lời câu hỏi vẫn được.', 'css:.tv-dock'),
           I('Bỏ qua', 'Làm hoạt động khác trước, quay lại sau app nhớ chỗ đang xem dở.', 'css:.foot .btn')
         ], 'Kết quả tính theo lần trả lời đầu. Câu trong đoạn giảng lại chỉ để luyện thêm. Xem lại video để ôn thì kết quả cũ vẫn giữ.', '#/khoa-hoc/toeic-450/buoi-1/phan-2'),
       P(H, 'Khóa học và buổi học', 'hoc-mot-buoi', 'Học một buổi: từng phần, từng hoạt động',

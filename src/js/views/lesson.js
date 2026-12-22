@@ -297,7 +297,7 @@
       const q = page(), pct = Math.round(Object.keys(ps.res).length / T * 100);
       const label = q.type || (KIND[q.kind] || [q.kind])[0];
       const prompt = q.kind === 'cards' ? q.instr : q.kind === 'theory' ? q.instr : q.kind === 'dialogue' ? q.instr : q.kind === 'speak' || q.kind === 'write' ? q.instr : q.p || q.instr || '';
-      const sub = (['mc', 'type', 'order', 'match'].includes(q.kind) || QT(q.kind)) && q.instr && q.instr !== prompt ? `<p class="q-sub">${esc(q.instr)}</p>` : '';
+      const sub = q.kind === 'tvideo' && A.tv ? `<p class="q-sub">${esc(A.tv.desc(q))}</p>` : (['mc', 'type', 'order', 'match'].includes(q.kind) || QT(q.kind)) && q.instr && q.instr !== prompt ? `<p class="q-sub">${esc(q.instr)}</p>` : '';
       const showS = q.s && !(A.qt && A.qt.ownsS(q.kind));
       return head + `<div class="card quiz">
         <div class="qtop"><a class="nav q-exit" href="#/khoa-hoc/${CID}" aria-label="${esc((A.UI_TEXT || {}).lsExit || 'Thoát về trang khóa học, kết quả được giữ')}" title="${esc((A.UI_TEXT || {}).lsExit || 'Thoát về trang khóa học, kết quả được giữ')}">${X}<span aria-hidden="true">${esc((A.UI_TEXT || {}).lsExitShort || 'Thoát')}</span></a>

@@ -6,13 +6,13 @@ const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/';
 const YT = `(()=>{window.YT={Player:function(el,o){const s=this;let t=o.playerVars.start||0,pl=0,l=Date.now(),v=o.videoId;const d=document.createElement('div');d.className='fakeyt';d.style.cssText='width:100%;height:100%;background:#246;color:#fff;display:grid;place-items:center';d.textContent='YT '+v;el.replaceWith(d);
 const u=()=>{const n=Date.now();if(pl)t+=(n-l)/1000;l=n};const st=(x)=>setTimeout(()=>o.events.onStateChange({data:x}),20);
-s.getCurrentTime=()=>{u();return t};s.getDuration=()=>300;s.playVideo=()=>{u();pl=1;st(1)};s.pauseVideo=()=>{u();pl=0;st(2)};s.seekTo=(x)=>{u();t=x};s.loadVideoById=(a)=>{u();t=a.startSeconds||0;v=a.videoId;s.playVideo()};s.setPlaybackRate=()=>{};s.__v=100;s.getVolume=()=>s.__v;s.setVolume=(x)=>{s.__v=x};s.destroy=()=>d.remove();
+s.ad=0;s.getCurrentTime=()=>{if(s.ad)return s.ad===1?(Date.now()-s.adAt)/1000:t;u();return t};s.getDuration=()=>s.ad===1?15:(window.__ytdur||1200);s.adOn=(m)=>{u();s.ad=m;s.adAt=Date.now();pl=0};s.adOff=()=>{s.ad=0;l=Date.now();pl=1;st(1)};s.playVideo=()=>{u();pl=1;st(1)};s.pauseVideo=()=>{u();pl=0;st(2)};s.seekTo=(x)=>{u();t=x};s.loadVideoById=(a)=>{u();t=a.startSeconds||0;v=a.videoId;s.playVideo()};s.setPlaybackRate=()=>{};s.__v=100;s.getVolume=()=>s.__v;s.setVolume=(x)=>{s.__v=x};s.destroy=()=>d.remove();
 window.__yt=s;setTimeout(()=>window.__yterr?o.events.onError({data:window.__yterr}):o.events.onReady({target:s}),50)}};setTimeout(()=>window.onYouTubeIframeAPIReady&&window.onYouTubeIframeAPIReady(),10)})()`;
 let fail = 0; const ok = (c, n, x) => { if (!c) fail++; console.log((c ? 'ok   ' : 'FAIL ') + n + (c || x === undefined ? '' : '  ·  ' + JSON.stringify(x))); };
-const LK = 'https://youtu.be/dQw4w9WgXcQ';
+const LK = 'https://youtu.be/dQw4w9WgXcQ', FIX = '\n;' + require('fs').readFileSync(require('path').join(__dirname, 'fixtures/tvideo-mau.js'), 'utf8');
 (async () => {
   const b = await chromium.launch();
-  const open = async (w, h) => { const c = await b.newContext({ viewport: { width: w, height: h } }), p = await c.newPage(), e = []; p.on('pageerror', (x) => e.push(x.message)); await p.route(/script\.google|ytimg|fonts\.g/, (x) => x.abort()); await p.route('**/iframe_api', (r) => (p.__block ? r.abort() : r.fulfill({ contentType: 'text/javascript', body: YT }))); return [p, e, c]; };
+  const open = async (w, h, real) => { const c = await b.newContext({ viewport: { width: w, height: h } }), p = await c.newPage(), e = []; p.on('pageerror', (x) => e.push(x.message)); await p.route(/script\.google|ytimg|fonts\.g/, (x) => x.abort()); await p.route('**/iframe_api', (r) => (p.__block ? r.abort() : r.fulfill({ contentType: 'text/javascript', body: YT }))); if (!real) await p.route(/\/dist\/.*\.js/, async (r) => { const x = await r.fetch(), t = await x.text(); return r.fulfill({ response: x, body: t.includes('t45s1') ? t + FIX : t }); }); return [p, e, c]; };
 
   const student = async (w, h) => {
     const [p, errs, c] = await open(w, h), N = w + 'px ';
@@ -59,8 +59,6 @@ const LK = 'https://youtu.be/dQw4w9WgXcQ';
       p.__block = true; await p.reload(); await p.waitForSelector('[data-tv] > *'); await swap(); await enter(LK); await p.click('.tv-cover'); await p.waitForSelector('[data-tv-a=retry]', { timeout: 15000 }); ok(true, N + 'mạng chặn YouTube: hiện nút thử lại');
       p.__block = false; await p.evaluate(() => { window.__yterr = 0; }); await p.click('[data-tv-a=retry]'); await p.waitForFunction(() => window.__yt && window.__yt.getCurrentTime() > 0.3, null, { timeout: 8000 }); ok(true, N + 'bấm Thử lại: xem được');
       /* 3 buổi mẫu: khách mở được, đủ mọi dạng câu hỏi, kết thúc sớm (@het), đoạn dùng video khác, bảng câu hỏi trượt xuống rồi ẩn hẳn */
-      const K = await p.evaluate(() => { const S = App.COURSE_SESSIONS['toeic-450'], P = [].concat(...S.map((s) => [].concat(...s.parts.map((x) => x.pages)))), k = new Set(P.map((x) => x.kind)), a = new Set([].concat(...P.filter((x) => x.kind === 'tvideo').map((x) => x.segs.map((g) => g.ask && g.ask.kind)))); const Q = App.qt; return { miss: Q.LIST.concat(Q.PAGES).map((x) => x.k).filter((x) => !k.has(x)), ask: Q.SUB.filter((x) => !a.has(x)), open: S.every((s) => App.sessionOpen('toeic-450', s.id) && App.sesFree(s.id)) }; });
-      ok(!K.miss.length && !K.ask.length && K.open, N + 'buổi mẫu: đủ mọi dạng câu hỏi, đủ dạng hỏi trong video, khách mở được cả 3 buổi', K);
       await p.evaluate((u) => { const g = App.COURSE_SESSIONS['toeic-450'][2].parts[0].pages[0]; g.src = u; g.segs[2].src = 'https://youtu.be/AAAAAAAAAAA'; location.hash = '#/khoa-hoc/toeic-450/buoi-3/phan-1'; }, LK); await p.waitForTimeout(500); await p.click('.tv-cover'); await p.waitForFunction(() => window.__yt.getCurrentTime() > 0.3); await jump(11.5); await p.waitForFunction(() => document.querySelector('.tv-stage.mv[data-ph=ask]') && document.querySelector('.tv-ask').getAnimations().length > 0, null, { polling: 'raf', timeout: 6000 }); ok(true, N + 'câu hỏi trượt lên có chuyển động'); await asked();
       await p.selectOption('.tv-ask select >> nth=0', 'an'); await p.selectOption('.tv-ask select >> nth=1', 'The'); await p.click('[data-tv-a=send]'); await p.waitForTimeout(450); await p.click('[data-tv-a=next]'); await p.waitForTimeout(650);
       ok(await p.evaluate(() => document.querySelector('.tv-ask').hidden && !/\b(mv|out)\b/.test(document.querySelector('.tv-stage').className)), N + 'trả lời xong: bảng câu hỏi trượt xuống rồi ẩn hẳn');
@@ -72,6 +70,10 @@ const LK = 'https://youtu.be/dQw4w9WgXcQ';
       await p.click('.tv-mark >> nth=1'); await p.waitForFunction(() => window.__yt.getCurrentTime() > 50 && window.__yt.getCurrentTime() < 56, null, { timeout: 5000 }); ok(true, N + 'bấm chấm đã trả lời: xem lại đúng đoạn'); await p.click('[data-tv-a=home]'); await p.waitForFunction(() => window.__yt.getCurrentTime() > 149.5 && window.__yt.getCurrentTime() < 154, null, { timeout: 5000 }); ok(!(await p.$('[data-tv-a=home]')), N + 'Về chỗ đang học: đúng câu đang dở');
       await p.waitForTimeout(500); await p.click('.tv-mark >> nth=0'); await p.waitForTimeout(700); await jump(49); await p.waitForFunction(() => window.__yt.getCurrentTime() > 149.5, null, { timeout: 5000 }); ok(await p.evaluate(() => document.querySelector('.tv-ask').hidden), N + 'xem lại hết đoạn: tự về chỗ đang học, không hỏi lại');
       await p.waitForTimeout(500); await jump(208.8); await p.waitForFunction(() => window.__yt.__v < 70, null, { timeout: 5000 }); await p.click('[data-tv-a=back]'); await p.waitForTimeout(1500); ok((await p.evaluate(() => window.__yt.__v)) === 100 && !(await p.$('.tv-cue')) && !(await p.$('.tv-mark.soon')), N + 'lùi 10 giây khi tiếng đang nhỏ dần: tiếng trở lại như cũ, bỏ báo trước');
+      /* Quảng cáo YouTube chen giữa bài: kiểu 1 trả giờ, độ dài của quảng cáo; kiểu 2 đứng giờ */
+      for (const m of [1, 2]) { await jump(m === 1 ? 203 : 209.2); await p.waitForTimeout(400); const a0 = await p.evaluate((m) => { window.__yt.adOn(m); return [App.store.lesson('t45s1').tv['1:0'].sid, document.querySelector('.tv-time').textContent]; }, m); await p.waitForTimeout(2600);
+        const a1 = await p.evaluate(() => [App.store.lesson('t45s1').tv['1:0'].sid, document.querySelector('.tv-time').textContent, document.querySelector('.tv-ask').hidden, window.__yt.__v]); ok(a1[0] === a0[0] && a1[2] && a1[3] === 100 && Math.abs(parseInt(a1[1].split(':')[1], 10) - parseInt(a0[1].split(':')[1], 10)) <= 1, N + 'quảng cáo kiểu ' + m + ': bài đứng yên, không hỏi nhầm, tiếng không kẹt nhỏ', [a0, a1]);
+        await p.evaluate(() => window.__yt.adOff()); if (m === 1) { await p.waitForTimeout(700); continue; } await p.waitForSelector('.tv-stage[data-ph=ask]:not(.mv)', { timeout: 9000 }); ok(/Câu 4/.test(await p.textContent('.tv-k')), N + 'hết quảng cáo: dừng đúng câu 4'); await p.click('[data-tv-a=replay]'); await p.waitForTimeout(900); }
       await jump(207); await p.waitForSelector('.tv-cue'); ok(/câu 4/.test(await p.textContent('.tv-cue')), N + 'tua xong tới gần lại vẫn báo trước, đúng số câu'); await p.evaluate(() => { location.hash = '#/khoa-hoc/toeic-450/buoi-3/phan-1'; }); await p.waitForTimeout(300);
       await back(0, 'e1', 11); await p.selectOption('.tv-ask select >> nth=0', 'a'); await p.selectOption('.tv-ask select >> nth=1', 'The'); await p.dblclick('[data-tv-a=send]'); await p.waitForTimeout(200); ok(!!(await p.$('.tv-fb')) && (await p.evaluate(() => document.querySelector('.tv-stage').dataset.ph)) === 'fb', N + 'bấm đúp Trả lời: không mất phần giải thích');
       await p.waitForTimeout(400); await p.click('[data-tv-a=next]'); await p.waitForFunction(() => window.__yt && window.__yt.getCurrentTime() > 12.2); await p.waitForTimeout(600); await jump(21.5); await p.waitForTimeout(900); const k4 = await p.evaluate(() => [App.store.lesson('t45s3').tv['0:0'].sid, window.__yt.getCurrentTime()]); ok(k4[0] === 'e4' && k4[1] >= 33.9 && k4[1] < 37, N + 'trả lời sai: giảng lại rồi sang đoạn lấy từ video khác', k4);
@@ -81,20 +83,44 @@ const LK = 'https://youtu.be/dQw4w9WgXcQ';
     ok(!errs.length, N + 'không lỗi JS', errs[0]); await c.close();
   };
 
-  const admin = async () => {
-    const [p, errs, c] = await open(1500, 950), N = 'admin ';
-    const Q = async (si) => { await p.waitForTimeout(600); return p.evaluate(() => { const d = JSON.parse(localStorage.getItem('itts-admin-draft')); return (d.data || d).COURSE_SESSIONS['toeic-450'][0].parts[1].pages[0]; }); };
+  /* Bộ demo thật (không dùng dữ liệu cố định): đủ mọi dạng; mỗi đáp án rẽ sang đoạn giải thích riêng rồi về mạch chính; câu mô tả tự đếm */
+  const demo = async (w, h) => {
+    const [p, errs, c] = await open(w, h, true), N = 'demo ' + w + 'px ', cur = () => p.evaluate(() => App.store.lesson('t45s1').tv['0:0'].sid), jump = (t) => p.evaluate((t) => window.__yt.seekTo(t), t);
+    await p.addInitScript(() => { try { sessionStorage.setItem('itts-login', ''); sessionStorage.setItem('itts-tour-off', '1'); } catch (e) { /* bỏ qua */ } });
     try {
-      await p.goto(BASE + 'admin.html#/soan/khoa-hoc/toeic-450/0/1/0'); await p.waitForSelector('.st-tvl', { timeout: 20000 }); await p.evaluate(() => document.querySelectorAll('[class^=tour]').forEach((x) => x.remove()));
+      await p.goto(BASE + 'index.html#/khoa-hoc/toeic-450/buoi-1/phan-1'); await p.waitForSelector('.tv-cover'); await p.evaluate(() => document.querySelectorAll('[class^=tour]').forEach((x) => x.remove()));
+      const K = await p.evaluate(() => { const S = App.COURSE_SESSIONS['toeic-450'], P = [].concat(...S.map((s) => [].concat(...s.parts.map((x) => x.pages)))), k = new Set(P.map((x) => x.kind)), a = new Set([].concat(...P.filter((x) => x.kind === 'tvideo').map((x) => x.segs.map((g) => g.ask && g.ask.kind)))); const Q = App.qt; return { miss: Q.LIST.concat(Q.PAGES).map((x) => x.k).filter((x) => !k.has(x)), ask: Q.SUB.filter((x) => !a.has(x)), open: S.every((s) => App.sessionOpen('toeic-450', s.id) && App.sesFree(s.id)) }; });
+      ok(!K.miss.length && !K.ask.length && K.open, N + 'buổi mẫu: đủ mọi dạng câu hỏi, đủ dạng hỏi trong video, khách mở được cả 3 buổi', K);
+      ok(/Có 7 điểm tương tác/.test(await p.textContent('.q-sub')), N + 'câu mô tả: tự đếm 7 điểm tương tác', await p.textContent('.q-sub'));
+      await p.evaluate((u) => { App.COURSE_SESSIONS['toeic-450'][0].parts[0].pages[0].src = u; location.hash = '#/khoa-hoc/toeic-450'; }, LK); await p.waitForTimeout(300);
+      const S = await p.evaluate(() => App.COURSE_SESSIONS['toeic-450'][0].parts[0].pages[0].segs.map((g) => ({ id: g.id, from: g.from, to: g.to })));
+      for (const [i, id, no] of [[0, 'm1a', 1], [1, 'm1b', 0], [2, 'm1c', 1], [3, 'm1d', 1]]) {
+        await p.evaluate(() => { App.store.lesson('t45s1').tv = { '0:0': Object.assign(App.tv.fresh(), { seg: 0, sid: 'm1', t: 14, ph: 'ask' }) }; location.hash = '#/khoa-hoc/toeic-450/buoi-1/phan-1'; }); await p.waitForSelector('.tv-ask .opt');
+        await p.click(`.tv-ask .opt >> nth=${i}`); await p.click('[data-tv-a=send]'); await p.waitForSelector('.tv-fb.' + (no ? 'no' : 'ok')); const tx = await p.textContent('.tv-fb'); ok(/Bài giảng chuyển sang phần/.test(tx) && !/Đáp án:/.test(tx), N + 'đáp án ' + 'ABCD'[i] + ': báo sắp chuyển sang phần giải thích', tx);
+        await p.waitForFunction((id) => App.store.lesson('t45s1').tv['0:0'].sid === id && window.__yt && window.__yt.getCurrentTime() > App.COURSE_SESSIONS['toeic-450'][0].parts[0].pages[0].segs.find((g) => g.id === id).from, id, { timeout: 7000 }); ok(!!(await p.$('.tv-nm .tag')), N + 'tự chuyển sang đoạn ' + id + ', có nhãn giải thích riêng');
+        await p.waitForTimeout(800); await jump(S.find((x) => x.id === id).to - 0.4); await p.waitForFunction(() => App.store.lesson('t45s1').tv['0:0'].sid === 'm2', null, { timeout: 5000 }); ok(!(await p.$('.tv-nm .tag')), N + 'hết phần giải thích: học tiếp đoạn sau'); await p.evaluate(() => { location.hash = '#/khoa-hoc/toeic-450'; }); await p.waitForTimeout(300);
+      }
+      /* Lời giải thích viết riêng cho từng phương án (không có đoạn video riêng) */
+      await p.evaluate((u) => { App.COURSE_SESSIONS['toeic-450'][0].parts[1].pages[0].src = u; App.store.lesson('t45s1').tv = { '1:0': Object.assign(App.tv.fresh(), { seg: 1, sid: 'g2', t: 87, ph: 'ask' }) }; location.hash = '#/khoa-hoc/toeic-450/buoi-1/phan-2'; }, LK); await p.waitForSelector('.tv-ask .opt'); await p.click('.tv-ask .opt >> nth=0'); await p.click('[data-tv-a=send]'); ok(/Slow là tính từ/.test(await p.textContent('.tv-fb')), N + 'giải thích đúng phương án đã chọn');
+    } catch (x) { ok(false, N + 'dừng giữa chừng: ' + (x.message + ' ' + x.stack).replace(/\s+/g, ' ').slice(0, 900)); }
+    ok(!errs.length, N + 'không lỗi JS', errs[0]); await c.close();
+  };
+
+  const admin = async () => {
+    const [p, errs, c] = await open(1500, 950, true), N = 'admin ';
+    const Q = async (si) => { await p.waitForTimeout(600); return p.evaluate(() => { const d = JSON.parse(localStorage.getItem('itts-admin-draft')); return (d.data || d).COURSE_SESSIONS['toeic-450'][0].parts[0].pages[0]; }); };
+    try {
+      await p.goto(BASE + 'admin.html#/soan/khoa-hoc/toeic-450/0/0/0'); await p.waitForSelector('.st-tvl', { timeout: 20000 }); await p.evaluate(() => document.querySelectorAll('[class^=tour]').forEach((x) => x.remove()));
       await p.fill('[data-tvlink="0"]', 'https://www.youtube.com/watch?list=x&v=dQw4w9WgXcQ&t=3'); ok((await p.textContent('[data-tvlinkm]')).includes('dQw4w9WgXcQ'), N + 'dán link YouTube: nhận đúng mã');
       await p.click('[data-tva=open] >> nth=0'); await p.click('[data-tva=panel]'); await p.waitForTimeout(500); await p.evaluate(() => window.__yt.seekTo(12.3)); await p.waitForTimeout(250); await p.click('.st-tvs.on [data-tva=stamp] >> nth=1');
       let q = await Q(); ok(q.segs[0].to >= 12.3 && q.segs[0].to < 14 && q.segs[1].from === q.segs[0].to, N + 'Lấy mốc: ghi giờ đang xem, đoạn kế nối theo', q.segs.slice(0, 2).map((g) => [g.from, g.to])); ok(!!(await p.$('.st-tvp')), N + 'khung video không mất khi form vẽ lại');
       await p.fill('.st-tvs.on [data-tvt] >> nth=1', '1:05'); await p.keyboard.press('Tab'); q = await Q(); ok(q.segs[0].to === 65, N + 'gõ giờ 1:05');
-      await p.click('.st-tvs.on [data-sa=rmopt] >> nth=0'); q = await Q(); ok(JSON.stringify(q.segs[0].goBy) === '["","d2b","d2a"]', N + 'xóa phương án A: đường rẽ B, C không lệch', q.segs[0].goBy);
+      await p.click('.st-tvs.on [data-sa=rmopt] >> nth=0'); q = await Q(); ok(JSON.stringify(q.segs[0].goBy) === '["m1b","m1c","m1d"]', N + 'xóa phương án A: đường rẽ B, C không lệch', q.segs[0].goBy);
       await p.selectOption('.st-tvs.on [data-tvgo] >> nth=1', '@het'); q = await Q(); ok(q.segs[0].goNo === '@het', N + 'đặt nhánh khi trả lời sai');
-      await p.click('.st-tvs [data-tva=rm] >> nth=3'); q = await Q(); ok(q.segs.length === 6 && q.segs[0].goOk === undefined, N + 'xóa đoạn: gỡ luôn các nhánh trỏ tới đoạn đó');
-      await p.click('[data-tva=add]'); await p.click('.st-tvs.on [data-sa=set] >> nth=1'); q = await Q(); ok(q.segs.length === 7 && !!q.segs[6].ask, N + 'thêm đoạn, thêm câu hỏi');
-      await p.click('[data-tva=paste]'); await p.fill('#st-tvx', '2:00 | 2:30 | Đoạn dán\nsai mẫu'); await p.click('.st-modal footer [data-m="1"]'); q = await Q(); ok(q.segs.length === 8 && q.segs[7].from === 120, N + 'dán danh sách đoạn');
+      await p.click('.st-tvs [data-tva=rm] >> nth=3'); q = await Q(); ok(q.segs.length === 23 && q.segs[0].goBy[1] === '', N + 'xóa đoạn: gỡ luôn các nhánh trỏ tới đoạn đó');
+      await p.click('[data-tva=add]'); await p.click('.st-tvs.on [data-sa=set] >> nth=1'); q = await Q(); ok(q.segs.length === 24 && !!q.segs[23].ask, N + 'thêm đoạn, thêm câu hỏi');
+      await p.click('[data-tva=paste]'); await p.fill('#st-tvx', '2:00 | 2:30 | Đoạn dán\nsai mẫu'); await p.click('.st-modal footer [data-m="1"]'); q = await Q(); ok(q.segs.length === 25 && q.segs[24].from === 120, N + 'dán danh sách đoạn');
+      await p.click('.st-tvs [data-tva=open] >> nth=0'); await p.waitForTimeout(200); if (!(await p.$('.st-tvs.on[data-di="0"]'))) await p.click('.st-tvs [data-tva=open] >> nth=0'); const n0 = q.segs.length; await p.click('.st-tvs.on [data-tva=exps]'); q = await Q(); const g0 = q.segs[0], own = g0.goBy.map((x) => q.segs.find((y) => y.id === x)); ok(q.segs.length > n0 && own.every((x) => x && !x.ask && x.next), N + 'tạo đoạn giải thích cho từng câu trả lời: đủ phương án, nối sẵn đường về', [g0.goBy, q.segs.length]);
       await p.evaluate(() => { location.hash = '#/soan/khoa-hoc/toeic-450/3'; }); await p.waitForTimeout(700); ok(!(await p.$('.st-tvp')), N + 'rời bài: khung video tự đóng');
       await p.click('[data-sa=mkses][data-m="5"]'); await p.waitForTimeout(500); ok(!!(await p.$('.st-tvl')), N + 'buổi mới: tạo khung Video + Bài luyện');
       /* Video dài: phát tới đâu bấm Thêm điểm chạm tới đó */
@@ -103,6 +129,6 @@ const LK = 'https://youtu.be/dQw4w9WgXcQ';
     } catch (x) { ok(false, N + 'dừng giữa chừng: ' + (x.message + ' ' + x.stack).replace(/\s+/g, ' ').slice(0, 900)); }
     ok(!errs.length, N + 'không lỗi JS', errs[0]); await c.close();
   };
-  await Promise.all([student(1280, 800), student(390, 844), admin()]); await b.close();
+  await Promise.all([student(1280, 800), student(390, 844), demo(1280, 800), demo(390, 844), admin()]); await b.close();
   console.log(fail ? fail + ' failed' : 'all passed'); process.exit(fail ? 1 : 0);
 })();
