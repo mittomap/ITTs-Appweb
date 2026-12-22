@@ -3,7 +3,7 @@
 (function (A) {
   /* Dòng "bản demo, bấm là điền" dùng chung cho mọi form (đăng nhập app, quản trị, Cổng Mentor, mã tài trợ): L = [{ t: chữ trên nút, f: { '#ô': giá trị } }].
      Bấm là điền vào các ô rồi đưa con trỏ tới nút chính của form (anh 22/12/2026) */
-  A.demoFill = (label, L, go) => `<div class="lg-hint demo-fill"><span>${A.esc(label)}</span>${L.map((x) => `<button type="button" class="demo-b" ${go ? ' data-demogo' : ''} ${x.get ? `data-demoget="${x.get}" data-demoin="${x.in}"` : `data-demofill="${A.esc(JSON.stringify(x.f))}"`}>${A.esc(x.t)}</button>`).join('')}</div>`;
+  A.demoFill = (label, L, go) => (A.selling && A.selling() ? '' : `<div class="lg-hint demo-fill"><span>${A.esc(label)}</span>${L.map((x) => `<button type="button" class="demo-b" ${go ? ' data-demogo' : ''} ${x.get ? `data-demoget="${x.get}" data-demoin="${x.in}"` : `data-demofill="${A.esc(JSON.stringify(x.f))}"`}>${A.esc(x.t)}</button>`).join('')}</div>`);
   /* Câu gợi ý viết trong admin dạng "Bản demo: tài khoản demo / 12345": phần cuối là giá trị cần điền, chữ trước là nhãn. Không đúng dạng thì hiện chữ thường */
   A.demoHint = (h, ids) => { const m = String(h || '').trim().match(ids.length > 1 ? /^(.*?)\s*(\S+)\s*\/\s*(\S+)$/ : /^(.*?)\s*(\S+)$/); if (!m || !m[1]) return ''; const f = {}; ids.forEach((id, i) => { f[id] = m[2 + i]; }); return A.demoFill(m[1], [{ t: m.slice(2).join(' / '), f }], ids.length > 1); }; /* có đủ tài khoản + mật khẩu: bấm là đăng nhập luôn. Tắt khi bán thật: xóa trống câu gợi ý trong admin */
   /* Nút điền phải hỏi máy chủ trước (mã tài trợ): get = tên hàm trong A.demoGet trả Promise<chuỗi>, in = ô cần điền */

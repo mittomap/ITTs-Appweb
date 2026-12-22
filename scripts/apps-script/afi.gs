@@ -59,6 +59,7 @@ function afiAppend(D, list) {
   var need = sh.getLastRow() + rows.length - sh.getMaxRows(); if (need > 0) sh.insertRowsAfter(sh.getMaxRows(), need + 200); /* tab mới chỉ có 1.000 dòng */
   sh.getRange(sh.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
 }
+function afiPk(v) { v = String(v || ''); return /^[a-z0-9]{4,16}$/.test(v) ? v : ''; } /* dấu của mật khẩu trên máy học viên (A.auth.mark), không phải mật khẩu */
 function afiGet(L, id) { return L.filter(function (x) { return x.id === id; })[0]; }
 
 /* ---------- Trạng thái, trần ---------- */
@@ -287,7 +288,7 @@ function afiAdmin(act, p, now) {
     if (!x.offAt) { x.offAt = now; x.offBy = 'admin'; afiSave(D, 'G', x); }
   } else if (act === 'resetdev') { /* thành viên đổi máy, xóa dữ liệu trình duyệt nên hết lượt máy: mở lại, hạn dùng khóa giữ nguyên */
     x = afiGet(D.G, p.id); if (!x) return afiErr('Không tìm thấy suất này.');
-    x.old = (x.old || []).concat(x.devs || []).slice(-20); x.devs = []; if (p.ph === '1') { x.ph = ''; x.n = ''; x.held = 0; } /* gõ nhầm số lúc tạo tài khoản: gỡ ra để gắn số khác */ afiSave(D, 'G', x); /* máy cũ: check trả 'moved' để app đóng khóa ở đó */
+    x.old = (x.old || []).concat(x.devs || []).slice(-20); x.devs = []; x.pk = ''; x.pf = 0; /* quên mật khẩu: máy mở lại đầu tiên đặt mật khẩu mới */ if (p.ph === '1') { x.ph = ''; x.n = ''; x.held = 0; } /* gõ nhầm số lúc tạo tài khoản: gỡ ra để gắn số khác */ afiSave(D, 'G', x); /* máy cũ: check trả 'moved' để app đóng khóa ở đó */
   }
   return afiAdminView(D, now);
 }
@@ -353,7 +354,9 @@ function afiLeader(act, p, now) {
 function afiUse(act, p, now) {
   var dev = mqOwner(p.dev), D, g;
   if (act === 'check') { /* app hỏi các mã đã kích hoạt trên máy này còn hiệu lực không (quản trị thu hồi thì app đóng khóa) */
-    if (!dev) return afiErr('dev'); D = afiLoad(); var out = {};
+    if (!dev) return afiErr('dev'); D = afiLoad(); var out = {}, pk0 = afiPk(p.pk);
+    /* Học viên đổi mật khẩu ở máy đang học: khóa mở máy khác đổi theo */
+    if (pk0) String(p.codes || '').split(',').slice(0, 20).map(afiCode).forEach(function (c) { var x = D.G.filter(function (y) { return y.c === c; })[0]; if (x && x.pk !== pk0 && (x.devs || []).indexOf(dev) >= 0) { x.pk = pk0; afiSave(D, 'G', x); } });
     String(p.codes || '').split(',').slice(0, 20).map(afiCode).forEach(function (c) { var x = D.G.filter(function (y) { return y.c === c; })[0]; if (x && (x.devs || []).indexOf(dev) >= 0) out[c] = afiSt(x, now); else if (x && (x.old || []).indexOf(dev) >= 0) out[c] = x.offAt ? 'off' : 'moved'; else if (!x && (',' + mqProp('AFI_GONE') + ',').indexOf(',' + c + ',') >= 0) out[c] = 'off'; });
     return { ok: true, st: out };
   }
@@ -367,7 +370,11 @@ function afiUse(act, p, now) {
   if (act === 'act') {
     var ph = afiPhone(p.phone); if (!ph) return afiErr('needphone', { g: afiMember(D, g, dev, now) });
     if (g.ph && ph !== g.ph) return afiErr('phone', { g: afiMember(D, g, dev, now) });
+    var pk = afiPk(p.pk);
     if (g.devs.indexOf(dev) < 0) {
+      /* Suất đã có chủ: máy mới phải đúng mật khẩu của chủ suất. Biết mã và số điện thoại thôi thì chưa đủ (mã hay nằm trong nhóm chat) */
+      if (g.pk && g.ph && g.pk !== pk) { if ((g.pf || 0) >= 10) return afiErr('passlock', { g: afiMember(D, g, dev, now) }); if (pk) { g.pf = (g.pf || 0) + 1; afiSave(D, 'G', g); } return afiErr('pass', { g: afiMember(D, g, dev, now) }); }
+      if (g.pf) g.pf = 0; if (pk) g.pk = pk;
       if (g.devs.length >= g.snap.devs) return afiErr('devs', { g: afiMember(D, g, dev, now) });
       if (!g.actAt) { var can = afiCids(g); if (p.cid && can.indexOf(p.cid) < 0) return afiErr('cid', { g: afiMember(D, g, dev, now) }); 
         /* Tạo tài khoản xong, chưa chọn khóa: giữ mã cho số này, chưa mở khóa nào, chưa tính là một máy */

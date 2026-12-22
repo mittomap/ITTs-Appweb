@@ -1,4 +1,4 @@
-/* Máy chủ giả dùng chung cho bộ kiểm giao diện: mentor.gs + afi.gs + bai.gs THẬT chạy trong Node (vm, giả Sheet), không gọi máy chủ thật.
+/* Máy chủ giả dùng chung cho bộ kiểm giao diện: mọi file .gs THẬT (mentor, afi, bai, order, hoi) chạy trong Node (vm, giả Sheet), không gọi máy chủ thật.
    const may = require('./may-chu-gia')(); may.post({ action: 'mentor_me', key: 'mentor-12345' }); await may.noi(context) (chặn script.google.com của mọi trang trong context rồi trả lời thay). */
 const fs = require('fs'), vm = require('vm'), crypto = require('crypto'), path = require('path');
 module.exports = (them = {}) => {
@@ -6,9 +6,9 @@ module.exports = (them = {}) => {
   const mkSheet = () => { const rows = []; return { rows, appendRow: (r) => rows.push(r.slice()), setFrozenRows() {}, hideColumns() {}, getLastRow: () => rows.length, getMaxRows: () => 5000, deleteRow: (i) => rows.splice(i - 1, 1),
     getRange(a, c, nr, nc) { if (typeof a === 'string') return { createTextFinder: (t) => ({ matchEntireCell: () => ({ findNext: () => { const i = rows.findIndex((r) => String(r[0]) === t); return i < 0 ? null : { getRow: () => i + 1 }; } }) }) };
       return { getValues: () => rows.slice(a - 1, a - 1 + nr).map((r) => r.slice(c - 1, c - 1 + nc)), setValues: (v) => v.forEach((r, i) => { rows[a - 1 + i] = r.slice(); }) }; } }; };
-  const vn = (d) => new Date(new Date(d).getTime() + 7 * 3600e3).toISOString();
+  const vn = (d) => new Date(+d + 7 * 3600e3).toISOString();
   const byte = (b) => [...b].map((x) => (x > 127 ? x - 256 : x));
-  const sb = { PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => props[k] || null, setProperty: (k, v) => { props[k] = String(v); }, deleteProperty: (k) => { delete props[k]; } }) },
+  const sb = { Date, PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => props[k] || null, setProperty: (k, v) => { props[k] = String(v); }, deleteProperty: (k) => { delete props[k]; } }) },
     CacheService: { getScriptCache: () => ({ get: (k) => cache[k] || null, put: (k, v) => { cache[k] = v; }, remove: (k) => { delete cache[k]; } }) },
     LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
     SpreadsheetApp: { flush() {}, getActiveSpreadsheet: () => ({ getName: () => 'Test', getSheetByName: (n) => sheets[n] || null, insertSheet: (n) => (sheets[n] = mkSheet()) }) },
@@ -18,12 +18,12 @@ module.exports = (them = {}) => {
       base64EncodeWebSafe: (s) => Buffer.from(s).toString('base64').replace(/\+/g, '-').replace(/\//g, '_'), base64Encode: (s) => Buffer.from(s).toString('base64'),
       computeHmacSha256Signature: (v, k) => byte(crypto.createHmac('sha256', k).update(v).digest()), computeDigest: (a, v) => byte(crypto.createHash('sha256').update(v).digest()) },
     UrlFetchApp: { fetch() { throw new Error('không gọi mạng'); } } };
-  vm.createContext(sb); ['mentor.gs', 'afi.gs', 'bai.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
+  vm.createContext(sb); ['mentor.gs', 'afi.gs', 'bai.gs', 'order.gs', 'hoi.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
   const gas = (p) => { try { return sb.mentorRoute({ parameter: p }).s; } catch (e) { return JSON.stringify({ ok: false, error: String(e.message) }); } };
   /* Có sẵn một Mentor: token dùng thử mentor-12345 vào được cổng */
   gas({ action: 'mentor_teamset', key: KEY, team: JSON.stringify([{ id: 'm1', name: 'Mentor Thử', on: true, rooms: [], shifts: [] }]), codes: JSON.stringify({ m1: 'MT-THU-TEST-0001' }) });
   let cid = '';
-  return { KEY, sheets, cid: () => cid /* máy đang trực: để bộ kiểm báo hộ là Mentor đã ở trong Zoom */, post: (o) => { const q = {}; Object.keys(o).forEach((k) => { q[k] = typeof o[k] === 'object' ? JSON.stringify(o[k]) : String(o[k]); }); return JSON.parse(gas(q)); },
+  return { KEY, sheets, datGio: (D) => { sb.Date = D; } /* dong-vai.js: dời ngày giờ của máy chủ */, cid: () => cid /* máy đang trực: để bộ kiểm báo hộ là Mentor đã ở trong Zoom */, post: (o) => { const q = {}; Object.keys(o).forEach((k) => { q[k] = typeof o[k] === 'object' ? JSON.stringify(o[k]) : String(o[k]); }); return JSON.parse(gas(q)); },
     noi: (c) => c.route(/script\.google\.com|googleusercontent/, (r) => { const q = r.request(), p = Object.fromEntries(new URLSearchParams(new URL(q.url()).search)); Object.assign(p, Object.fromEntries(new URLSearchParams(q.postData() || ''))); if (p.live && p.cid) cid = p.cid;
       r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: gas(p) }).catch(() => {}); }) };
 };

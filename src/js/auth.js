@@ -84,6 +84,7 @@
     login(u, p, opt) {
       const id = String(u || '').trim().toLowerCase(), pw = String(p || '');
       if (!id || !pw) return 'Bạn nhập tài khoản và mật khẩu nhé.';
+      if (id === 'demo' && A.selling && A.selling()) return 'Tài khoản mẫu đã tắt. Bạn bấm Tạo tài khoản nhé.';
       if (BUILTIN[id]) { if (pw !== PASS) return 'Mật khẩu chưa đúng.'; if (opt && opt.adminOnly && id !== 'admin') return 'Trang quản trị cần tài khoản quản trị.'; go(id); return ''; }
       if (opt && opt.adminOnly) return 'Trang quản trị cần tài khoản quản trị.';
       const a = accounts().find((x) => x.phone && x.phone === digits(id));
@@ -100,6 +101,8 @@
       if (pw.length < 5) return 'Mật khẩu cần ít nhất 5 ký tự.';
       return accounts().some((x) => x.phone === phone) ? 'Số này đã có tài khoản. Bạn bấm Đăng nhập nhé.' : '';
     },
+    /* Dấu của mật khẩu gắn với số điện thoại: máy chủ so khi mở suất tài trợ trên máy khác (js/afi.js). pw: mật khẩu vừa gõ; bỏ trống = mật khẩu của tài khoản đang mở */
+    mark(phone, pw) { const a = find(who), h = pw ? hash(String(pw)) : a && a.pw; return h ? hash('afi|' + digits(phone) + '|' + h) : ''; },
     signup(f) {
       const bad = this.signupErr(f); if (bad) return bad;
       const name = String(f.name || '').trim(), phone = digits(f.phone), pw = String(f.pass || ''), L2 = accounts();

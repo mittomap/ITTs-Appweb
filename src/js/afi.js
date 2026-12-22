@@ -17,7 +17,7 @@
 
   /* Mã bấm là điền dưới ô nhập (docs/luong/afi.md, mục Chương trình Đại học Văn Hiến): mã trưởng nhóm của nhóm Sao Mai, và một mã thành viên thật lấy từ chính nhóm đó.
      Chạy trên máy chủ như mọi mã khác. Tắt ở Cài đặt › Đường dẫn & chữ (A.AFI.demo) */
-  const NOVH = 'itts-afi-novh', demoOn = () => { if (cfg().demo === false) return false; try { return !sessionStorage.getItem(NOVH); } catch (e) { return true; } }, DEMO_TOK = 'TN-SMVH-2026-SAOM', isOld = (c) => /^DEMO[A-Z0-9]{4}$/.test(codeOf(c)); /* DEMO....: mã thử đời đầu, chỉ còn để dọn */
+  const NOVH = 'itts-afi-novh', demoOn = () => { if (cfg().demo === false || A.selling()) return false; try { return !sessionStorage.getItem(NOVH); } catch (e) { return true; } }, DEMO_TOK = 'TN-SMVH-2026-SAOM', isOld = (c) => /^DEMO[A-Z0-9]{4}$/.test(codeOf(c)); /* DEMO....: mã thử đời đầu, chỉ còn để dọn */
   /* Chương trình đó đã bị xóa thì tự ẩn nút, không chờ Xuất bản. Hỏi máy chủ một lần mỗi lượt mở app */
   let asked = false; const noVh = () => { try { sessionStorage.setItem(NOVH, '1'); } catch (e) { /* bỏ qua */ } if (A.rerenderView) A.rerenderView(); };
   const askVh = () => { if (asked || !demoOn()) return; asked = true; send('ping').then((r) => { if (r.ok && r.vh === false) noVh(); }); };
@@ -159,16 +159,16 @@
     A.store.save();
   };
   /* Gửi kích hoạt. Ghi mã đang chờ vào tài khoản trước khi gửi, xóa khi máy chủ đã trả lời dứt khoát: đóng tab hay mất mạng giữa chừng thì lần mở app sau làm tiếp */
-  A.afi.activate = (code, phone, cid) => {
+  A.afi.activate = (code, phone, cid, pw) => {
     const st = A.store.get(), P = st.profile || {}; st.afiGo = { c: codeOf(code), phone, cid: cid || '' }; A.store.save();
-    return send('act', { code: codeOf(code), phone, cid: cid || '', name: P.fullName || P.name || '', dev: A.afi.dev() }).then((r) => { if (!/^(net|old)$/.test(r.error || '')) { if (r.ok) A.afi.apply(r.g); delete A.store.get().afiGo; A.store.save(); } return r; });
+    return send('act', { code: codeOf(code), phone, cid: cid || '', name: P.fullName || P.name || '', pk: A.auth.mark(phone, pw), dev: A.afi.dev() }).then((r) => { if (!/^(net|old)$/.test(r.error || '')) { if (r.ok) A.afi.apply(r.g); delete A.store.get().afiGo; A.store.save(); } return r; });
   };
   /* Hỏi máy chủ các suất trên tài khoản này còn hiệu lực không: mở app, tối đa 6 giờ một lần */
   A.afi.sync = (force) => {
     const W = A.store.get().afiGo; if (W && !A.auth.sample) A.afi.activate(W.c, W.phone, W.cid).then((r) => { if (r.ok && A.rerenderView) A.rerenderView(); });
     { const D = mine(), old = Object.keys(D).filter((c) => isOld(c) && !D[c].off); if (old.length) { old.forEach((c) => { close(c); delete D[c]; }); A.store.save(); if (A.rerenderView) A.rerenderView(); } } /* dọn mã thử đời đầu còn sót trên máy này */
     checkWaits(); report(); const M = mine(), L = Object.keys(M).filter((c) => !M[c].off), st = A.store.get(); if (!L.length || (!force && Date.now() - (st.afiAt || 0) < 216e5)) return Promise.resolve();
-    return send('check', { codes: L.join(','), dev: A.afi.dev() }).then((r) => {
+    return send('check', { codes: L.join(','), pk: A.auth.mark(st.profile && st.profile.phone), dev: A.afi.dev() }).then((r) => {
       if (!r.ok || !r.st) return; A.store.get().afiAt = Date.now(); const gone = L.filter((c) => /^(off|moved)$/.test(r.st[c])); gone.forEach(close); A.store.save();
       if (gone.length) { A.toast(tx(r.st[gone[0]] === 'moved' ? 'goneMoved' : 'goneOff'), { type: 'warn', long: true }); if (A.rerenderView) A.rerenderView(); }
     });

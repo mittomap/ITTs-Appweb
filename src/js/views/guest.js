@@ -147,7 +147,7 @@
   const moInfo = (m, ex, gm, legsN, N) => { const P = A.monthPlan ? A.monthPlan(m, ex) : null; if (!P) return '';
     const end = (A.moEnd ? A.moEnd(m) : new Date(Date.now() + m * 30 * 864e5)).toLocaleDateString('vi-VN'); /* tháng lịch, như hạn thật khi mua (checkout.js) */
     return `<div class="gx-moi"><div>${m > 1 ? `<p>${esc(U('gMoPer', 'khoảng {gia} mỗi tháng', { gia: A.money(Math.round(P.price / m / 1000) * 1000) }))}</p>` : ''}
-      <p>${esc(U('gxMoEnd', 'Học mọi chặng {kythi} tới {ngay}.', { kythi: ex, ngay: end }))}</p>
+      <p>${esc(A.endLine(ex, m, U('gxMoEnd', 'Học mọi chặng {kythi} tới {ngay}.', { kythi: ex, ngay: end })))}</p>
       <p class="gx-fit">${esc((gm && A.moFit ? A.moFit(m, N || { gm }) : '') || (A.moTier ? A.moTier() : ''))}${gm && m !== gm ? ` <button type="button" class="b-link gx-mo-back" data-gxmo-to="${gm}">${esc(U('gxMoBack', 'Về {thang} tháng', { thang: gm }))}</button>` : ''}</p></div>
       <div class="gx-mop"><b>${A.money(P.price)}</b></div></div>`; };
   const moBox = (ex, gm, legsN, N, lbl) => { const mM = mMax(), m = moGet(ex, gm, (N || {}).sig), ST = Array.from({ length: mM }, (x, k) => k + 1);

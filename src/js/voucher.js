@@ -38,7 +38,7 @@
     let sy = qy + 182; String(t(!free ? 'vcStepsPay' : g.one && g.cids.length > 1 ? 'vcStepsPick' : 'vcSteps')).split('\n').filter(Boolean).slice(0, 4).forEach((s) => { const k = fit(c, s, TW, 34, 28, 2, 500); c.fillStyle = INK; k.L.forEach((l) => { c.fillText(l, TX, sy); sy += k.s * 1.25; }); sy += 10; });
     if (g.until) { c.fillStyle = INK; const e = fit(c, t('vcHan'), IW, 34, 26, 1, 700); c.fillText(e.L[0], L, Y + h - 46); }
     /* Chân */
-    c.textAlign = 'center'; c.fillStyle = '#FFFFFF'; const f1 = fit(c, t('vcFoot'), w, 34, 24, 1, 700); c.fillText(f1.L[0], W / 2, 1318); const C = A.contact ? A.contact() : A.CONTACT || {}, hot = C.hotline || C.zalo; if (hot) { const f2 = fit(c, F.tx('vcHelp', { sdt: hot, web: F.link().replace(/^https?:\/\//, '').replace(/\/?#.*$/, '') }), w, 31, 22, 1, 500); c.fillStyle = '#FFFFFF'; c.fillText(f2.L[0], W / 2, 1370); }
+    c.textAlign = 'center'; c.fillStyle = '#FFFFFF'; const f1 = fit(c, t('vcFoot'), w, 34, 24, 1, 700); c.fillText(f1.L[0], W / 2, 1318); const C = A.contact ? A.contact() : A.CONTACT || {}, hot = C.hotline || C.zalo; if (hot) { const f2 = fit(c, F.tx('vcHelp', { sdt: hot, web: F.link().replace(/^https?:\/\//, '') }), w, 31, 22, 1, 500); c.fillStyle = '#FFFFFF'; c.fillText(f2.L[0], W / 2, 1370); }
     return cv;
   };
   const blobOf = async (g, club) => { const cv = await draw(g, club); return new Promise((ok, no) => cv.toBlob((b) => (b ? ok(b) : no(new Error('blob'))), 'image/png')); };

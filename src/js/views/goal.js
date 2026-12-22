@@ -93,7 +93,7 @@
   const ptSave = (v) => { const m = ptAll(); m[v.ex] = v; try { sessionStorage.setItem(TKEY, JSON.stringify(m)); } catch (e) { /* bỏ qua */ } };
   const ptNew = (ex, avoid) => { const L = ptSets(ex), pool = L.length > 1 ? L.filter((x) => x.id !== avoid) : L, x = pool[Math.floor(Math.random() * pool.length)] || {}; const v = { ex, set: x.id || '', ans: {}, done: false }; ptSave(v); return v; };
   const ptCur = (ex) => { let v = ptAll()[ex] || null; if (!v || !v.ans || v.used || v.ex !== ex || !ptSets(ex).some((x) => x.id === v.set)) v = ptNew(ex, v && v.ex === ex ? v.set : ''); /* đã dùng kết quả: lần sau lấy đề khác đề vừa làm */ return v; };
-  const ptUsed = (ex) => { const v = ptAll()[ex]; if (v) { v.used = true; ptSave(v); } };
+  const ptUsed = (ex) => { const v = ptAll()[ex]; if (v) { v.used = true; ptSave(v); } setTimeout(() => { if (A.startNeed && A.startNeed(ex)) { A.startAdopt(ex); if (A.startOf(ex) && A.rerenderView) A.rerenderView(); } }, 60); };
   const ptOk = (ex) => (G().test || {}).on !== false && ptSets(ex).some((x) => (x.questions || []).length); /* tắt bài, hoặc chưa có đề nào: không cho chọn Làm bài kiểm tra */
   const ptSet = (v) => ptSets(v.ex).find((x) => x.id === v.set) || {};
   const ptQs = (v) => (ptSet(v).questions || []).filter((q) => q && q.q && Array.isArray(q.o));
@@ -266,17 +266,19 @@
         const waitTest = S.nowMode === 'test' && (!S.tested || S.tOpen), past = weeksOf(S) < 0, TT = G().test || {};
         const right = waitTest ? `<div class="gl-tright"><div class="gl-verdict"><h2>${esc(TT.title || 'Kiểm tra đầu vào')}</h2></div>${ptHtml(ptCur(R.exam))}</div><p class="gl-why gl-tnote">${esc(TT.phoneNote || 'Bạn làm bài kiểm tra ở câu 3 phía trên, làm xong thì gợi ý lộ trình sẽ hiện ở đây. Nếu đã biết trình độ của mình, bạn bấm "Tự chọn" nhé.')}</p>`
           : past ? '<div class="gl-verdict"><h2>Ngày thi đã qua</h2><span class="tag t-amb">Chọn lại</span></div><p class="gl-why">Bạn chọn ngày thi sắp tới, hoặc bấm "Chọn khoảng" nếu chưa biết ngày.</p>' : result(S, R);
-        const mini = waitTest || past ? '' : `<a class="gl-mini" href="#gl-res"><span><b>${R.pct}%</b> khả năng đạt · ${R.weeks} tuần · ${R.totalPrice ? A.money(R.totalPrice) : 'tư vấn'}</span><span>Xem gợi ý ${icon.next(14)}</span></a>`;
+        const mini = waitTest || past ? '' : `<button type="button" class="gl-mini" data-gmini><span><b>${R.pct}%</b> khả năng đạt · ${R.weeks} tuần · ${R.totalPrice ? A.money(R.totalPrice) : 'tư vấn'}</span><span>Xem gợi ý ${icon.next(14)}</span></button>`;
         save(S);
         return `<div class="gl-wrap"><section class="card gl-qs" aria-label="Câu hỏi">${questions(S, R)}${mini}</section><section class="card gl-res${waitTest ? ' testing' : ''}" id="gl-res"${waitTest ? '' : ' aria-live="polite"'}>${right}</section></div>`;
       },
       click(b) {
+        if (b.hasAttribute('data-gmini')) { const x = document.getElementById('gl-res'); if (x) x.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return false; }
         if (b.dataset.gq) {
           const q = b.dataset.gq, v = b.dataset.gv; S[q] = /^(hpd|when)$/.test(q) ? +v : v; S.undo = null; if (q === 'exam' || q === 'goal') S.gOut = ''; /* đổi câu hỏi: hoàn tác cũ không còn nghĩa */
           S.tk = Object.assign({}, S.tk, { [q === 'whenMode' ? 'when' : q === 'nowMode' ? 'nowMode' : q]: 1 }); if (q === 'exam') { delete S.tk.goal; delete S.tk.now; }
           if (/^(exam|goal|now|nowMode|focus)$/.test(q)) { S.picks = null; S.plan = null; }
           if (q === 'exam') { S.goal = mineOf(v); S.now = ''; S.tested = ''; S.tOpen = false; }
           if (q === 'exam' || q === 'goal' || q === 'hpd') toProfile(S, q);
+          if (q === 'now' && A.startNeed && A.startNeed(S.exam)) { save(S); A.startAdopt(S.exam); }
           return true;
         }
         if (b.dataset.gopt) { const R = calc(), a = R.addons.find((x) => x.id === b.dataset.gopt); if (!a) return; S.gopt = Object.assign({}, S.gopt, { [a.grp]: a.id }); S.undo = null; S.picks = R.picks.filter((id) => (R.addons.find((x) => x.id === id) || {}).grp !== a.grp).concat(a.id); return true; } /* bấm Theo buổi / Không giới hạn là chọn luôn mục đó */ /* đổi Theo buổi / Không giới hạn: đang tích thì đổi luôn mục đã tích */

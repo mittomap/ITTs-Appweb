@@ -66,7 +66,7 @@
         <div class="afi-vb stack"><div class="afi-vm"><span class="afi-code">${F.show(g.code)}</span>${!g.start && g.until && !(o || {}).done ? `<span>${T('vcHan', v)}</span>` : ''}</div>${g.note ? `<p class="muted">${esc(g.note)}</p>` : ''}${foot}</div></section>`; };
     const doneCard = (g) => { const R = mineOn(), L1 = U(g), x = R && R.cids.length && R.cids.every((c) => R.how[c] === 'ext');
       return ticket(g, `<div class="afi-ok"><span class="afi-tick">${icon.check(18)}</span><div><h3 class="afi-t">${x ? T('doneExt', V(g)) : T('doneTitle', Object.assign(V(g), { khoa: V(g).khoa.replace(/^Lộ/, 'lộ').replace(/, Lộ/g, ', lộ') }))}</h3>${L1.map((u) => `<p class="muted">${L1.length > 1 ? esc(u.name) + ' · ' : ''}${esc(endOf(u))}</p>`).join('')}</div></div>
-        ${L1.map((u, i) => `<a class="btn ${i ? 'b-o' : 'b-r'}" href="${u.ex ? A.url.courses() : A.url.course(u.cid)}">${L1.length > 1 ? 'Vào ' + esc(u.name.replace(/^Lộ/, 'lộ')) : 'Vào học'}</a>`).join('')}`, { mood: 'win', done: true }); };
+        ${((q) => (q ? `</div></section>${q}<section><div class="stack">` : ''))(L1.map((u) => (u.ex ? A.startAsk(u.ex) : '')).join(''))}${L1.map((u, i) => `<a class="btn ${i ? 'b-o' : 'b-r'}" href="${u.ex ? A.url.courses() : A.url.course(u.cid)}">${L1.length > 1 ? 'Vào ' + esc(u.name.replace(/^Lộ/, 'lộ')) : 'Vào học'}</a>`).join('')}`, { mood: 'win', done: true }); };
     const payOf = (g) => U(g).map((u) => { const c = A.findCourse(u.cid), full = F.fullPrice(g.months, c.exam); return { u, full, price: F.cutPrice(full, g.pct) }; });
     const prLine = (W) => { const s = W.reduce((t, x) => t + x.price, 0), f = W.reduce((t, x) => t + x.full, 0); return `<div class="afi-pay"><span>${T('payLeft')}</span><span><s>${A.money(f)}</s> <b>${A.money(s)}</b></span></div>`; };
     const payCard = (g) => { const v = V(g), W = payOf(g).filter((x) => A.afiPlans(A.findCourse(x.u.cid)).some((p) => p.afi === code));
@@ -78,16 +78,16 @@
       if (G0()) return ticket(g, `${price}<button class="btn b-r" data-login="afi" data-login-tab="signup">${T('guestBtn')}</button><button type="button" class="btn b-link" data-login="afi" data-login-tab="login">${T('guestHave')}</button><p class="muted afi-help">${T('seeNote', v)}</p>`);
       if (barred()) return ticket(g, `<p class="muted">${T('sampleNote')}</p><button type="button" class="btn b-r" data-logout>${T('sampleBtn')}</button>`);
       return ticket(g, `${pick}${ext(g) ? `<p class="muted">${T('extNote', v)}</p>` : ''}${price}<form class="stack" data-afiform="act">${myPh() ? '' : `<div class="field${S.fe ? ' er-bad' : ''}"><label for="afi-ph">${T('phoneLabel')}</label><input id="afi-ph" type="tel" inputmode="tel" autocomplete="tel" data-afii="phone" value="${esc(S.phone)}" aria-describedby="afi-phh"><p class="muted afi-help" id="afi-phh">${T('phoneHint', v)}</p></div>`}${S.fe ? `<p class="er-err" role="alert">${esc(S.fe)}</p>` : ''}
-          ${S.devErr ? `<p class="er-err" role="alert">${T('errDevs')}</p>` : ''}<button type="submit" class="btn b-r">${one && g.pct >= 100 ? T('pickBtn') : g.pct >= 100 ? T('actBtn', v) : T('claimBtn', v)}</button></form>${me(T('accNote', v))}<p class="muted afi-help">${T('seeNote', v)}</p>`);
+          ${S.pwAsk ? `<div class="field${S.pwErr ? ' er-bad' : ''}"><label for="afi-pw">${T('passLabel')}</label><input id="afi-pw" type="password" autocomplete="current-password" data-afii="pw" value="${esc(S.pw || '')}" aria-describedby="afi-pwh"><p class="muted afi-help" id="afi-pwh">${T('passHint')}</p></div>${S.pwErr ? `<p class="er-err" role="alert">${T('passErr')}</p>` : ''}` : ''}${S.devErr ? `<p class="er-err" role="alert">${T(S.devErr)}</p>` : ''}<button type="submit" class="btn b-r">${one && g.pct >= 100 ? T('pickBtn') : g.pct >= 100 ? T('actBtn', v) : T('claimBtn', v)}</button></form>${me(T('accNote', v))}<p class="muted afi-help">${T('seeNote', v)}</p>`);
     };
     const act = () => {
-      const g = S.g, ph = myPh() || phoneOk(S.phone); S.fe = S.cidErr = ''; S.devErr = false;
+      const g = S.g, ph = myPh() || phoneOk(S.phone); S.fe = S.cidErr = ''; S.devErr = ''; S.pwErr = false; if (S.pwAsk && !S.pw) { S.pwErr = true; redraw(); return; }
       if (choose(g) && !S.cid) { S.cidErr = F.tx('pickErr'); redraw(); return; }
       if (!ph) { S.fe = 'Số điện thoại cần đủ 10 số và bắt đầu bằng 0.'; redraw(); return; }
-      S.acting = true; const pr = F.activate(code, ph, S.cid).then((r) => {
+      S.acting = true; const pr = F.activate(code, ph, S.cid, S.pw).then((r) => {
         S.acting = false; if (r.g) S.g = r.g;
         if (r.ok) { const pf = A.store.get().profile; if (pf && !pf.phone) pf.phone = ph; if (g.pct >= 100 && F.mine()[code]) F.dropOrder(F.mine()[code].cids); scrollTo(0, 0); }
-        else if (r.error === 'phone') S.fe = F.tx('errPhone', V(S.g)); else if (r.error === 'devs') S.devErr = true; else if (r.error === 'cid') { S.cid = F.picked[code] = ''; S[choose(S.g) ? 'cidErr' : 'fe'] = F.tx('pickGone'); } else if (!/^(off|exp|cid)$/.test(r.error)) A.toast(F.tx(r.error === 'old' ? 'errOld' : 'errNet'), { type: 'err' });
+        else if (r.error === 'phone') S.fe = F.tx('errPhone', V(S.g)); else if (r.error === 'devs') S.devErr = 'errDevs'; else if (r.error === 'passlock') S.devErr = 'errPassLock'; else if (r.error === 'pass') { S.pwErr = !!S.pwAsk; S.pwAsk = true; S.pw = ''; } else if (r.error === 'cid') { S.cid = F.picked[code] = ''; S[choose(S.g) ? 'cidErr' : 'fe'] = F.tx('pickGone'); } else if (!/^(off|exp|cid)$/.test(r.error)) A.toast(F.tx(r.error === 'old' ? 'errOld' : 'errNet'), { type: 'err' });
         redraw();
       }); const bt = document.querySelector('[data-afiform="act"] button'); if (bt) A.busyBtn(pr, bt);
     };
@@ -114,7 +114,7 @@
         if (F.isTok(raw)) { L.try = raw.trim().toUpperCase(); L.wrong = 1; location.hash = A.url.afiLead(); return; }
         if (c.length !== 8) { typed = raw; typedErr = F.tx('signErrLen'); redraw(); return; }
         if (c === code) { load(); redraw(); return; } location.hash = A.url.afi(c); },
-      onInput(e) { const k = e.target.dataset.afii; if (k === 'code') { typed = e.target.value; } if (k === 'phone') S.phone = e.target.value; },
+      onInput(e) { const k = e.target.dataset.afii; if (k === 'code') { typed = e.target.value; } if (k === 'phone') S.phone = e.target.value; if (k === 'pw') S.pw = e.target.value; },
       onChange(e) { if (e.target.name === 'afi-cid') { S.cid = F.picked[code] = e.target.value; S.cidErr = ''; return true; } },
       onClick(b) { const k = b.dataset.afi; if (k === 'reload') { S.g = null; load(); return true; }
         if (k === 'pay') { const g = S.g; A.checkout({ items: U(g).map((u) => u.cid).filter((id) => A.afiPlans(A.findCourse(id)).some((p) => p.afi === code)).map((cid) => ({ cid, plan: 'afi:' + code })) }); } }

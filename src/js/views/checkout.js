@@ -135,7 +135,7 @@
     const p = (A.PROMOS || []).find((x) => x && String(x.code || '').trim().toUpperCase() === k);
     if (!p && /^TV-?[A-Z0-9]{8}$/.test(k)) return { err: 'Đây là mã thành viên đặc biệt. Bạn mở trang Thành viên đặc biệt để kích hoạt nhé.' };
     if (!p) return { err: 'Mã không đúng hoặc không tồn tại' };
-    if (p.active === false) return { err: 'Mã này đang tạm tắt' };
+    if (p.active === false || (A.selling() && +p.pct >= 100)) return { err: 'Mã này đang tạm tắt' };
     if (p.until && A.today() > p.until) return { err: 'Mã đã hết hạn' };
     return p;
   };
@@ -289,8 +289,7 @@
     /* Người mua: lấy từ Hồ sơ (họ tên, điện thoại, email); thiếu thì lấy lần mua trước */
     /* Thông tin người mua luôn là thông tin tài khoản: đọc từ Hồ sơ, sửa ở đây ghi thẳng vào Hồ sơ */
     S.buyer = { name: pf.fullName || buyer0.name || '', phone: pf.phone || buyer0.phone || '', email: pf.email || buyer0.email || '' };
-    const isAfi = () => S.items.some((x) => /^afi:/.test(x.plan)); /* thành viên câu lạc bộ đăng ký bằng số điện thoại, không bắt điền email */
-    const okB = (B) => B.name && B.name.trim().split(/\s+/).length >= 2 && /^0\d{9}$/.test(String(B.phone).replace(/\s/g, '')) && (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(B.email).trim()) || (isAfi() && !String(B.email).trim()));
+    const okB = (B) => B.name && B.name.trim().split(/\s+/).length >= 2 && /^0\d{9}$/.test(String(B.phone).replace(/\s/g, '')) && (!String(B.email || '').trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(B.email).trim())); /* email không bắt buộc: app chưa gửi email nào, trung tâm liên hệ qua điện thoại, Zalo */
     S.who = (A.auth && A.auth.who) || '';
     if (S.editBuyer == null) S.editBuyer = !okB(S.buyer);
 
@@ -298,6 +297,8 @@
     let errs = {}, promoMsg = '', promoBad = false, promoIn = S.promo || '', tick = 0, busy = false;
     const isOff = () => !!S.tok && waits().some((w) => w.oid === S.oid && w.off);
     const livePay = () => A.payLive(S.pay);
+    /* Đang bán thật mà chưa đủ chỗ nhận tiền: không mở khóa giả, mời khách nhắn tư vấn viên kèm đúng đơn đang chọn */
+    const askPay = (O) => A.selling() && !livePay() && !S.tok && O.total > 0;
     const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* bỏ qua */ } };
     const acc = A.account(), item = c && acc.items.find((x) => x.cid === c.id);
     const mode = c ? (item ? 'renew' : 'buy') : S.fromCart ? 'cart' : 'extra';
@@ -306,7 +307,7 @@
       ${O.lines.length ? `<div class="co-lines">${O.lines.map((x) => `<div class="co-line"><div><b>${esc(x.name)}</b><small>${esc(x.sub || '')}${x.end ? ` · ${x.wait ? 'hạn' : 'hạn mới'} ${A.endTx(x)}` : ''}</small></div><span>${x.full ? `<s class="co-was">${A.money(x.full)}</s>` : ''}${A.money(x.price)}</span></div>`).join('')}</div>` : '<p class="muted" style="font-size:14px">Chưa chọn gói nào.</p>'}
       <div class="co-tot">${O.modOff ? `<div><span>${esc(O.modOffLabel)}</span><span>−${A.money(O.modOff)}</span></div>` : ''}${O.promo && O.promoOff ? `<div class="co-promo-ok"><span>Mã ${esc(O.promo.code)}${O.promo.name ? ' · ' + esc(O.promo.name) : ''}</span><span>−${A.money(O.promoOff)}</span></div>` : ''}
         <div class="co-sumrow"><span>Tổng thanh toán</span><b>${A.money(O.total)}</b></div>${whyOff(O)}</div>
-      <p class="er-priv">${icon.lock(13)} Bản demo không lưu thông tin thẻ. Khi có cổng thật, bạn sẽ trả tiền trên trang của ngân hàng hoặc ví.</p></aside>`;
+      </aside>`;
 
     const stepPick = (O) => {
       let h = '';
@@ -354,14 +355,15 @@
 
     const field = (k, label, attrs, hint) => `<div class="field${errs[k] ? ' er-bad' : ''}"><label for="co-${k}">${label}</label><input id="co-${k}" data-buyer="${k}" value="${esc(S.buyer[k] || '')}" ${attrs || ''}>${errs[k] ? `<small class="er-err">${esc(errs[k])}</small>` : hint ? `<small class="muted">${hint}</small>` : ''}</div>`;
     const codeBox = (O) => `<section class="co-code"><label for="co-promo">${esc((A.UI_TEXT || {}).coCode || 'Mã giới thiệu hoặc mã kích hoạt')}</label><div class="row" style="gap:8px;flex-wrap:nowrap"><input id="co-promo" data-co="promoIn" value="${esc(promoIn)}" placeholder="Nhập mã nếu có" autocomplete="off" autocapitalize="characters" maxlength="30"><button class="btn btn-sm b-o" data-promo>${O.promo ? 'Đổi mã' : 'Áp dụng'}</button></div>${promoMsg ? `<small class="${O.promo && !promoBad ? 'co-ok' : 'er-err'}"${promoBad ? ' role="alert"' : ''}>${esc(promoMsg)}</small>` : ''}${O.promo ? '<button class="btn b-link" data-promo-x>Bỏ mã</button>' : ''}</section>`;
-    const stepBuyer = (O) => `<section class="stack co-sec"><div><h2 style="font-size:18px">Người mua</h2>${S.editBuyer ? '<p class="muted" style="font-size:14px">Trung tâm dùng thông tin này để gửi biên nhận và liên hệ khi cần hỗ trợ.</p>' : ''}</div>
-        ${S.editBuyer ? `<div class="form">${field('name', 'Họ và tên', 'autocomplete="name" maxlength="60"')}${field('phone', 'Số điện thoại', 'type="tel" inputmode="tel" maxlength="11" autocomplete="tel"')}${field('email', 'Email nhận biên nhận' + (isAfi() ? ' (không bắt buộc)' : ''), 'type="email" autocomplete="email" maxlength="80"')}</div>
+    const stepBuyer = (O) => `<section class="stack co-sec"><div><h2 style="font-size:18px">Người mua</h2>${S.editBuyer ? '<p class="muted" style="font-size:14px">Trung tâm dùng thông tin này để nhận ra đơn và liên hệ khi cần.</p>' : ''}</div>
+        ${S.editBuyer ? `<div class="form">${field('name', 'Họ và tên', 'autocomplete="name" maxlength="60"')}${field('phone', 'Số điện thoại', 'type="tel" inputmode="tel" maxlength="11" autocomplete="tel"')}${field('email', 'Email (không bắt buộc)', 'type="email" autocomplete="email" maxlength="80"')}</div>
           <p class="er-priv">${icon.user(13)} Khi bạn sửa ở đây, thông tin trong Hồ sơ cũng đổi theo.</p>`
-        : `<div class="co-acct"><span class="avatar" aria-hidden="true">${esc(S.buyer.name.trim().split(/\s+/).pop().charAt(0).toUpperCase())}</span><div><small>Mua bằng tài khoản</small><b>${esc(S.buyer.name)}</b><span>${esc(S.buyer.phone)} · ${esc(S.buyer.email)}</span></div><button class="btn btn-sm b-o" data-editbuyer>${icon.pen(16)} Sửa</button></div>`}</section>
+        : `<div class="co-acct"><span class="avatar" aria-hidden="true">${esc(S.buyer.name.trim().split(/\s+/).pop().charAt(0).toUpperCase())}</span><div><small>Mua bằng tài khoản</small><b>${esc(S.buyer.name)}</b><span>${esc([S.buyer.phone, S.buyer.email].filter(Boolean).join(' · '))}</span></div><button class="btn btn-sm b-o" data-editbuyer>${icon.pen(16)} Sửa</button></div>`}</section>
       ${codeBox(O)}
       ${O.total > 0 ? `<section class="stack co-sec"><div><h2 style="font-size:18px">Thanh toán bằng</h2></div><div class="co-paygrid" style="--n:${((n) => n <= 3 ? n : n === 4 ? 2 : 3)(PAY().length)}" role="radiogroup" aria-label="Phương thức thanh toán">${PAY().map((p) => `<label class="sh-opt co-pm${S.pay === p.id ? ' on' : ''}"><input type="radio" name="co-pay" value="${p.id}" ${S.pay === p.id ? 'checked' : ''}><span class="co-pic" aria-hidden="true">${icon[p.ic](18)}</span><span class="sh-tx"><b>${esc(p.short)}</b></span></label>`).join('')}</div><p class="sh-note">${esc((PAY().find((p) => p.id === S.pay) || PAY()[0]).sub)}</p></section>`
         : O.promo ? '' : `<div class="mup-ok">${icon.check(16)}<span>Đơn của bạn là <b>0đ</b>, không cần thanh toán.</span></div>`}`;
 
+    if (S.step === 2 && !S.tok && A.selling()) { S.step = 0; delete S.oid; delete S.lockAt; } /* đơn mô phỏng dở từ trước khi bán thật */
     const stepPay = (O) => {
       const P = PAY().find((p) => p.id === S.pay) || PAY()[0], ref = REF(S.oid), BK = A.payInfo(), live = !!S.tok;
       if (isOff()) return `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(String((A.UI_TEXT || {}).ordOff || 'Đơn {ma} đã được hủy nên bạn đừng chuyển tiền cho đơn này nữa. Lỡ chuyển rồi thì bạn nhắn trung tâm kèm mã đơn.').replace('{ma}', S.oid))}</p></div>`;
@@ -386,7 +388,7 @@
         if (!S.editBuyer && !okB(B)) S.editBuyer = true;
         if (!String(B.name || '').trim()) errs.name = 'Bạn cần điền mục này'; else if (B.name.trim().split(/\s+/).length < 2) errs.name = 'Bạn ghi đủ họ và tên nhé';
         if (!String(B.phone || '').trim()) errs.phone = 'Bạn cần điền mục này'; else if (!/^0\d{9}$/.test(B.phone.replace(/\s/g, ''))) errs.phone = 'Số điện thoại cần đủ 10 số và bắt đầu bằng 0';
-        if (!String(B.email || '').trim()) errs.email = isAfi() ? '' : 'Cần điền mục này'; else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(B.email.trim())) errs.email = 'Email chưa đúng';
+        if (String(B.email || '').trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(B.email.trim())) errs.email = 'Email chưa đúng';
       }
       if (!errs.email) delete errs.email;
       return !Object.keys(errs).length;
@@ -402,6 +404,7 @@
       /* Đơn chuyển khoản: chỉ mở quyền lợi khi số tiền máy chủ ghi nhận (nhân viên đã đối chiếu) đủ cho đơn trên máy; thiếu (đơn trên máy bị sửa, giá đã tăng) thì giữ đơn chờ, nhờ liên hệ */
       if (S.autoFinish && S.paidTotal != null && O.total > +S.paidTotal) { busy = false; delete S.autoFinish; keep(); putWaits(waits().filter((w) => w.oid !== S.oid)); A.toast(String((A.UI_TEXT || {}).coPaidLess || 'Đơn {ma} đã được xác nhận, nhưng số tiền không khớp với đơn trên máy này. Bạn liên hệ trung tâm và gửi kèm mã đơn để được mở khóa.').replace('{ma}', S.oid || ''), { type: 'warn' }); return; }
       A.account(); A.mentor();
+      const starts = O.lines.filter((x) => x.k === 'app' && x.bundle && !x.renew).map((x) => [x.bundle, A.startFrom ? A.startFrom(x.bundle) : '']);
       const ends = [];
       O.lines.forEach((x) => {
         if (x.k === 'app') {
@@ -445,7 +448,7 @@
       st.buyer = order.buyer;
       Object.assign(st.profile, { fullName: order.buyer.name, phone: order.buyer.phone, email: order.buyer.email });
       st.cart = (st.cart || []).filter((x) => !order.lines.some((l) => l.cid === x.cid));
-      store.save(); applyOwned();
+      store.save(); applyOwned(); starts.forEach(([ex, cid]) => { if (cid) A.startAdopt(ex, cid); });
       try { sessionStorage.removeItem(KEY); } catch (e) { /* bỏ qua */ }
       /* Không bật toast ở đây: biên nhận đã ghi rõ những gì vừa mở, toast từng đè lên mã đơn trên điện thoại */
       location.hash = A.url.order(id);
@@ -471,9 +474,9 @@
         }
         if (S.step === 1) S.step = 0;
         const body = S.step === 0 ? stepPick(O) + stepBuyer(O) : `<button class="btn b-link co-back" data-nav="-1"${busy ? ' disabled' : ''}>${icon.back(16)} Đổi phương thức hoặc sửa đơn</button>` + stepPay(O);
-        const next = S.step === 0 && A.auth && A.auth.guest ? esc((A.UI_TEXT || {}).coLoginBtn || 'Đăng nhập để thanh toán') : S.step === 0 ? (O.total > 0 ? `Thanh toán ${A.money(O.total)}` : O.lines.length ? 'Xác nhận đơn 0đ' : 'Thanh toán') : isOff() ? esc((A.UI_TEXT || {}).ordOffBtn || 'Đặt đơn mới') : S.tok ? esc((A.UI_TEXT || {}).coPaidBtn || 'Tôi đã chuyển khoản') : 'Tôi đã thanh toán<span class="co-bar-amt"> (mô phỏng)</span>';
+        const next = S.step === 0 && A.auth && A.auth.guest ? esc((A.UI_TEXT || {}).coLoginBtn || 'Đăng nhập để thanh toán') : S.step === 0 ? (askPay(O) ? esc((A.UI_TEXT || {}).coAskBtn || 'Nhắn tư vấn viên để đặt mua') : O.total > 0 ? `Thanh toán ${A.money(O.total)}` : O.lines.length ? 'Xác nhận đơn 0đ' : 'Thanh toán') : isOff() ? esc((A.UI_TEXT || {}).ordOffBtn || 'Đặt đơn mới') : S.tok ? esc((A.UI_TEXT || {}).coPaidBtn || 'Tôi đã chuyển khoản') : 'Tôi đã thanh toán<span class="co-bar-amt"> (mô phỏng)</span>';
         if (S.autoFinish && S.step === 2 && !busy) { busy = true; setTimeout(finishOne, 0); }
-        return `${S.tok || livePay() ? '' : demoNote()}${A.afiNote ? ((X) => A.afiPickNote(X) + A.afiNote(X))([...new Set(O.lines.map((l) => (A.findCourse(l.cid) || {}).exam).filter(Boolean))]) : ''}${errs.hold ? `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(errs.hold)}</p></div>` : ''}${A.earlyBanner ? A.earlyBanner(true) : ''}<div class="co-grid"><section class="card pad stack co-main">${body}
+        return `${S.tok || livePay() || A.selling() ? '' : demoNote()}${A.afiNote ? ((X) => A.afiPickNote(X) + A.afiNote(X))([...new Set(O.lines.map((l) => (A.findCourse(l.cid) || {}).exam).filter(Boolean))]) : ''}${errs.hold ? `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(errs.hold)}</p></div>` : ''}${A.earlyBanner ? A.earlyBanner(true) : ''}<div class="co-grid"><section class="card pad stack co-main">${body}
           <div class="co-bar"><div class="co-bar-t"><small>${S.step === 0 ? 'Tổng' : 'Số tiền'}</small><b>${A.money(O.total)}</b>${whyOff(O).replace('co-why', 'co-why co-why-bar')}</div><button class="btn b-r" data-nav="1"${busy ? ' disabled' : ''}>${next.replace(/ [\d.]+đ$/, '<span class="co-bar-amt">$&</span>')}</button></div></section>${summary(O)}</div>`;
       },
       onClick(b) {
@@ -485,6 +488,7 @@
           if (!validate(O)) { A.toast(errs.cart || 'Bạn kiểm tra lại thông tin người mua nhé'); if (!errs.cart) setTimeout(() => { const f = document.querySelector('.co-main .er-bad input'); if (f) f.focus(); }, 0); return true; }
           if (S.step === 0) {
             if (O.total <= 0) { finish(); return; }
+            if (askPay(O)) { A.zaloGo('đặt mua ' + O.lines.map((x) => x.name + (x.course ? ' ' + x.course : '')).join(' + '), ['Số tiền: ' + A.money(O.total), 'Tên: ' + S.buyer.name.trim(), 'Số điện thoại tài khoản: ' + S.buyer.phone.trim()], 'app'); return; }
             S.oid = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join(''); /* mã đơn ngẫu nhiên 8 ký tự, bỏ chữ dễ nhầm (0/O, 1/I) */ S.oAt = S.lockAt = Date.now(); S.step = 2; delete S.tok;
             if (livePay()) {
               /* Chuyển khoản thật: gửi đơn về máy chủ trước, lỗi mạng thì ở lại bước chọn */
@@ -557,8 +561,8 @@
       html: () => `<div class="co-grid"><section class="card pad stack co-main">${stepsBar(4)}
         <div class="row co-done" style="justify-content:flex-start;gap:16px;flex-wrap:nowrap">${A.cam('win', 80)}<div><h2 style="font-size:22px">${o.total > 0 ? 'Thanh toán thành công' : 'Đã xác nhận đơn 0đ'}</h2><p class="muted" style="font-size:14px">${o.lines.filter((x) => x.endAt || x.waitTx).map((x) => { /* chờ mở bài: đọc lại từ tài khoản, vì khóa có thể đã mở sau khi mua */ const e = x.waitTx && A.account().items.find((i) => i.cid === x.cid); return e ? Object.assign({}, x, { endAt: +e.end, waitTx: e.wait ? A.endTx(e) : '' }) : x; }).map((x) => x.waitTx ? `${esc(x.bundle ? x.course : 'Khóa ' + x.course)}: hạn <b>${esc(x.waitTx)}</b>` : `${esc(x.k === 'app' ? (x.bundle ? x.course : 'Khóa ' + x.course) : 'Mentor không giới hạn')} dùng đến <b>${A.fmtDate(x.endAt)}</b>`).join(' · ') || 'Gói đã được thêm vào tài khoản của bạn.'}</p></div></div>
         ${o.lines.some((x) => x.giftMentor || x.giftModule || x.mentorMonths) ? `<div class="mup-ok co-gifts"><span>${icon.sparkle(16)} ${[o.lines.some((x) => x.giftMentor) ? 'Quà tặng: ' + (o.lines.find((x) => x.giftMentor) || {}).giftMentor + ' buổi Mentor định hướng (đã cộng vào số buổi Mentor)' : '', A.giftMods() ? A.giftMods() + ' module tự chọn, chọn lúc nào cũng được' : '', A.mentor().pend ? 'Mentor ' + A.mentor().pend + ' tháng chưa bắt đầu, bấm Bắt đầu Mentor khi bạn cần' : ''].filter(Boolean).join('. ')}.</span><span class="row" style="gap:8px">${A.giftMods() ? '<button class="btn btn-sm b-o" data-shop="module">Chọn module</button>' : ''}${A.mentor().pend ? '<button class="btn btn-sm b-r" data-mentorstart>Bắt đầu Mentor</button>' : ''}</span></div>` : ''}
-        <div class="er-kv">${kv('Mã đơn', esc(o.id))}${kv('Ngày mua', A.fmtDate(o.at))}${kv('Người mua', esc(o.buyer.name))}${kv('Biên nhận gửi tới', esc(o.buyer.email))}${kv('Phương thức', esc(payName(o.pay)))}${o.promo ? kv('Mã giới thiệu', esc(o.promo)) : ''}</div>
-        <p class="sh-note">${o.demo ? 'Đơn mô phỏng trong bản demo, không có tiền thật được chuyển. ' : ''}Khi có cổng thanh toán thật, biên nhận và hóa đơn điện tử sẽ gửi qua email.</p>
+        <div class="er-kv">${kv('Mã đơn', esc(o.id))}${kv('Ngày mua', A.fmtDate(o.at))}${kv('Người mua', esc(o.buyer.name))}${(o.buyer.email ? kv('Email', esc(o.buyer.email)) : '')}${kv('Phương thức', esc(payName(o.pay)))}${o.promo ? kv('Mã giới thiệu', esc(o.promo)) : ''}</div>
+        ${o.demo ? '<p class="sh-note">Đơn mô phỏng trong bản demo, không có tiền thật được chuyển.</p>' : ''}
         <div class="row er-nav" style="justify-content:flex-start;gap:10px">${app ? `<a class="btn b-r" href="${A.url.course(app.cid)}">${app.bundle ? 'Vào ' + esc(A.courseName(A.findCourse(app.cid))) : 'Vào ' + esc(app.course)}</a>` : `<a class="btn b-r" href="#/">Về trang chủ</a>`}<a class="btn b-o" href="${A.url.profile()}">Xem lịch sử mua</a></div></section>
         <aside class="card pad stack co-sum"><h2 style="font-size:18px">Chi tiết</h2><div class="co-lines">${o.lines.map((x) => `<div class="co-line"><div><b>${esc(x.name)}</b><small>${esc(x.sub || '')}</small></div><span>${A.money(x.price)}</span></div>`).join('')}</div>
         <div class="co-tot">${o.modOff ? `<div><span>${esc(o.modOffLabel || 'Giảm khi mua nhiều module')}</span><span>−${A.money(o.modOff)}</span></div>` : ''}${o.promo ? `<div class="co-promo-ok"><span>Mã ${esc(o.promo)}</span><span>−${A.money(o.promoOff)}</span></div>` : ''}<div class="co-sumrow"><span>Đã thanh toán</span><b>${A.money(o.total)}</b></div></div></aside></div>`

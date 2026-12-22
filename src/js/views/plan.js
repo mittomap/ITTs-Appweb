@@ -18,8 +18,19 @@
   const mockState = (id) => { try { return JSON.parse(localStorage.getItem('itts-mock-' + id) || 'null'); } catch (e) { return null; } };
 
   /* Một việc trong lộ trình, theo khóa: s:buổi, p:đề luyện, pr:làm lại đề, m1/m2:nửa đầu/nửa sau đề thi thử, q:luyện nhanh, d:luyện dạng, r:ôn nhẹ */
+  /* Buổi dài hơn thời gian học mỗi ngày thì chia theo phần cho nhiều ngày: khóa việc là s:<buổi>:<phần đầu>-<phần cuối> (đếm từ 0). Cách chia chỉ phụ thuộc số phút mỗi ngày nên việc hôm nay và các ngày sau khớp nhau */
+  const paced = (m) => (A.pace ? A.pace.mins(m) : m);
+  const chunks = (s, cap) => {
+    const M = (s.parts || []).map((p) => paced(+p.mins || 0)), sum = M.reduce((a, b) => a + b, 0); if (M.length < 2 || !M.every((m) => m > 0) || sum <= cap * 1.2) return ['s:' + s.id];
+    const out = []; let a = 0, u = 0; M.forEach((m, i) => { if (i > a && u + m > cap) { out.push([a, i - 1]); a = i; u = 0; } u += m; }); out.push([a, M.length - 1]);
+    return out.map((x) => 's:' + s.id + ':' + x.join('-'));
+  };
+  const partsDone = (s, a, b) => { const L = store.get().lessons[s.id] || {}; if (L.done) return true; for (let i = a; i <= b; i++) if (Object.keys(A.bestRes((L.parts || {})[i])).length < s.parts[i].pages.length) return false; return true; };
   function task(key) {
-    const [k, id] = key.split(':');
+    const [k, id, rng] = key.split(':');
+    if (k === 's' && rng) { const s = A.findSession(id), [a, b] = rng.split('-').map(Number); if (!s || !s.parts[b]) return null;
+      const n0 = s.parts.findIndex((p, i) => i >= a && i <= b && !partsDone(s, i, i));
+      return { key, kind: 'learn', ic: 'book', title: `Học Buổi ${s.no}${legs().length > 1 ? ` (${legName(A.courseOfSession(s.id))})` : ''}, ${a === b ? 'phần ' + (a + 1) : `phần ${a + 1} đến ${b + 1}`}: ${s.title}`, mins: s.parts.slice(a, b + 1).reduce((t, p) => t + paced(+p.mins || 0), 0), href: A.url.lesson(id, n0 < 0 ? a : n0), done: () => partsDone(s, a, b) }; }
     if (k === 's') { const s = A.findSession(id); return s && { key, kind: 'learn', ic: 'book', title: `Học Buổi ${s.no}${legs().length > 1 ? ` (${legName(A.courseOfSession(s.id))})` : ''}: ${s.title}`, mins: A.pace ? A.pace.mins(s.mins || 45) : s.mins || 45, note: (() => { const c = A.courseOfSession && A.findCourse(A.courseOfSession(s.id)); return c && +c.mins ? (A.UI_TEXT || {}).appPart || 'trên app' : ''; })(), href: A.url.lesson(id), done: () => A.sessionStats(s).done }; }
     if (k === 'p' || k === 'pr') {
       const T = A.PRACTICE.find((x) => x.id === id); if (!T) return null; const m = A.skMeta(T.skill);
@@ -64,7 +75,8 @@
     for (let d = new Date(start); d < exam; d = addD(d, 1)) if (pl.wd.includes(d.getDay())) days.push(new Date(d));
     const q = [];
     const ses = MS().filter((s) => !A.sessionStats(s).done && A.sessionOpen(A.courseOfSession(s.id), s.id)); /* khóa hết hạn: không xếp buổi đang khóa vào lộ trình */
-    ses.forEach((s, i) => q.push({ key: 's:' + s.id, f: ses.length > 1 ? Math.min(i / (ses.length - 1) * 0.55, i * 2 / Math.max(1, days.length)) : 0 }));
+    const room = Math.max(20, pl.mins) - (vOn() ? 5 : 0); /* chừa 5 phút Luyện nhanh */
+    ses.forEach((s, i) => chunks(s, room).forEach((key) => q.push({ key, f: ses.length > 1 ? Math.min(i / (ses.length - 1) * 0.55, i * 2 / Math.max(1, days.length)) : 0 })));
     const pr = practiceOrder();
     pr.forEach((T, i) => q.push({ key: 'p:' + T.id, f: 0.1 + (pr.length > 1 ? i / (pr.length - 1) : 0) * 0.72 }));
     const mk = vOn() ? A.MOCKS.filter((T) => !T.secs && !tested(T.id) && A.guestCan('m', T.id)) : [];

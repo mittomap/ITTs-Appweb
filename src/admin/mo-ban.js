@@ -1,0 +1,43 @@
+/* Trang quản trị › Tổng quan › Sẵn sàng mở bán (docs/luong/ban-khoa.md, docs/14). Một công tắc cho cả app: "Đang bán thật" (RULES.selling, đọc bằng A.selling()).
+   Bật thì app tự bỏ mọi thứ của bản dùng thử: thanh toán mô phỏng, nút điền thông tin mẫu, tài khoản mẫu, mã giảm 100%. Danh sách bên dưới tự kiểm những việc phải làm tay. */
+(function (A) {
+  if (!window.ITTS_ADMIN) return;
+  const { esc } = A, U = () => A.adm;
+  const has = (v) => !!String(v == null ? '' : v).trim();
+  /* { ok, t: việc, s: đang ra sao, go: nơi sửa, must: thiếu thì khách không mua được } */
+  const checks = () => {
+    const W = U().W, P = W.PAYMENT || {}, C = W.CONTACT || {}, L = [], h = (k) => U().secHref(k);
+    const api = has((W.AFI || {}).api) || has((W.MENTOR_ROOM || {}).api), bank = [!has(P.bankCode) && 'mã ngân hàng', !/^\d{6,20}$/.test(String(P.accountNo || '').replace(/\s/g, '')) && 'số tài khoản', !has(P.accountName) && 'tên chủ tài khoản'].filter(Boolean);
+    L.push({ must: 1, ok: !bank.length && P.qrLive !== false, t: 'Tài khoản nhận tiền', s: bank.length ? 'Còn thiếu ' + bank.join(', ') + '. Khi chưa có, khách bấm mua sẽ được mời nhắn tư vấn viên.' : P.qrLive === false ? 'Đang tắt Nhận tiền thật.' : 'Đủ thông tin, mã QR quét được. Bạn chuyển thử một khoản nhỏ trước khi bán.', go: h('PAYMENT') });
+    L.push({ must: 1, ok: api, t: 'Máy chủ nhận đơn', s: api ? 'Đã có địa chỉ máy chủ.' : 'Chưa có địa chỉ máy chủ nên đơn không về trang quản trị.', go: h('MENTOR_ROOM') });
+    L.push({ must: 1, ok: has(C.hotline) && has(C.zalo), t: 'Hotline và Zalo', s: has(C.hotline) && has(C.zalo) ? C.hotline + ' · Zalo ' + C.zalo : 'Khách cần chỗ hỏi khi đã chuyển tiền mà khóa chưa mở.', go: h('CONTACT') });
+    A.examList().forEach((ex) => { const cs = (A.COURSES || []).filter((c) => c && c.exam === ex && (A.pathOf(ex) || []).includes(c.id)), tot = cs.reduce((n, c) => n + A.courseTotalN(c), 0), got = cs.reduce((n, c) => n + A.sessionsOf(c.id).length, 0); if (!tot) return;
+      L.push({ ok: got >= tot, t: 'Bài học ' + ex, s: got >= tot ? `Đủ ${tot} buổi.` : `Mới có ${got}/${tot} buổi. Bạn cho mở bán, hoặc ẩn kỳ thi này ở trang Khóa học.`, go: h('courses') }); });
+    const full = (W.PROMOS || []).filter((p) => p && p.active !== false && +p.pct >= 100);
+    L.push({ ok: !full.length || A.selling(), t: 'Mã giảm 100%', s: !full.length ? 'Không có mã nào đang bật.' : (A.selling() ? 'App không nhận mã ' : 'Đang nhận mã ') + full.map((p) => p.code).join(', ') + (A.selling() ? ' khi đang bán thật.' : ' để dùng thử. Bật Đang bán thật thì app tự ngừng nhận.'), go: h('PROMOS') });
+    return L;
+  };
+  /* Việc máy không tự biết được, người phụ trách phải trả lời */
+  const ASK = [
+    ['Ai xem đơn chuyển khoản mỗi ngày, trong khung giờ nào?', 'App không tự nhắn khi có đơn mới. Người trực cần mở trang này, mục Đơn chuyển khoản, và để sẵn: trang tự tải lại mỗi 30 giây.', 'orders'],
+    ['Ai trả lời Zalo ngoài giờ?', 'Khách chuyển tiền buổi tối sẽ chờ tới khi có người bấm Đã nhận tiền.', 'consults'],
+    ['Token dùng thử của Cổng Mentor đã tắt chưa?', 'Token này ai cũng biết và vào được phòng thật.', 'mteam'],
+    ['Đã xóa chương trình tài trợ mẫu chưa?', 'Chương trình Đại học Văn Hiến là dữ liệu mẫu.', 'afi']
+  ];
+  const page = () => {
+    const on = A.selling(), L = checks(), miss = L.filter((x) => !x.ok), stop = miss.filter((x) => x.must);
+    const row = (x) => `<li><span><b>${esc(x.t)}</b><br><span class="qtr-mute">${esc(x.s)}</span></span><span class="tag ${x.ok ? 'er-t-grn' : x.must ? 'er-t-red' : 'er-t-amb'}">${x.ok ? 'Xong' : x.must ? 'Còn thiếu' : 'Nên xem'}</span><a class="qtr-btn ghost sm" href="${x.go}">Mở</a></li>`;
+    return `<div class="qtr-ph"><div><h1>Sẵn sàng mở bán</h1><p class="qtr-mute">${on ? 'App đang ở chế độ bán thật.' : 'App đang ở chế độ dùng thử: khách bấm mua là khóa mở, không thu tiền.'}</p></div></div>
+      <section class="qtr-card"><div class="mt-top"><b>Đang bán thật</b><label class="qtr-sw"><input type="checkbox" data-mb="on" ${on ? 'checked' : ''}><i></i><span>${on ? 'Đang bật' : 'Đang tắt'}</span></label></div>
+        <p class="qtr-help">Bật thì app bỏ thanh toán mô phỏng, nút điền thông tin mẫu, tài khoản học viên mẫu và mã giảm 100%. Học viên thấy sau khi bạn xuất bản.</p>
+        ${on && stop.length ? `<p class="qtr-help"><b>Khách chưa tự trả tiền được:</b> còn thiếu ${esc(stop.map((x) => x.t.toLowerCase()).join(', '))}. Nút mua đang mời khách nhắn tư vấn viên.</p>` : ''}</section>
+      <section class="qtr-card flush"><div class="qtr-ch"><h2>App tự kiểm</h2><span class="qtr-mute">${L.length - miss.length}/${L.length} việc xong</span></div><ul class="qtr-ul in mb-ul">${L.map(row).join('')}</ul></section>
+      <section class="qtr-card flush"><div class="qtr-ch"><h2>Cần người trả lời</h2></div><ul class="qtr-ul in mb-ul">${ASK.map(([q, why, k]) => `<li><span><b>${esc(q)}</b><br><span class="qtr-mute">${esc(why)}</span></span><a class="qtr-btn ghost sm" href="${U().secHref(k)}">Mở</a></li>`).join('')}</ul></section>`;
+  };
+  A.admPages = Object.assign(A.admPages || {}, { moban: page });
+  document.addEventListener('change', (e) => { const t = e.target; if (!t.dataset || t.dataset.mb !== 'on') return; const W = U().W, v = t.checked;
+    const set = () => { (W.RULES = W.RULES || {}).selling = v; A.RULES.selling = v; const n = U().saveKeys(['RULES']); if (n < 0) { A.toast('Trình duyệt hết chỗ lưu nên chưa lưu được.', { type: 'err' }); return; } U().log(v ? 'Bật chế độ bán thật' : 'Tắt chế độ bán thật'); A.toast(v ? 'Đã bật. Bạn xuất bản để học viên thấy.' : 'Đã tắt. Bạn xuất bản để học viên thấy.', 'ok'); U().rerender(); };
+    if (v) return set();
+    A.dialog({ cls: 'dlg-sm', title: 'Quay lại chế độ dùng thử?', html: '<p class="muted">Sau khi xuất bản, ai bấm mua cũng được mở khóa mà không trả tiền.</p>', ok: 'Tắt bán thật', cancel: 'Giữ nguyên' }).then((ok) => { if (ok) set(); else U().rerender(); }); });
+  if (U() && U().route() === 'moban') U().rerender();
+})(window.App);

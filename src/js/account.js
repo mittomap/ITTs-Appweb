@@ -217,6 +217,8 @@
     if (!D.length || D.some((x) => !x)) return { start: now, wait: true, known: false };
     const start = Math.max(+at, ...D); return { start, wait: start > now, known: true };
   };
+  /* Câu "học tới ngày nào" trước khi mua (Tư vấn lộ trình, Học phí, trang chọn lộ trình): kỳ thi đang mở bài dần thì nói số tháng và lúc bắt đầu tính, đúng như trang thanh toán và biên nhận; còn lại dùng câu có ngày d */
+  A.endLine = (exam, m, d) => { const T = A.UI_TEXT || {}, w = A.termByOpen(exam) ? A.termInfo(A.pathOf(exam)[0], exam, Date.now()) : null; if (!w || !w.wait) return d; return String(w.known ? T.endOpen || 'Học {thang} tháng, tính từ {ngay} khi các chặng {kythi} mở đủ bài.' : T.endWait || 'Học đủ {thang} tháng, chỉ bắt đầu tính khi các chặng {kythi} mở đủ bài.').replace('{thang}', m).replace('{kythi}', exam).replace('{ngay}', A.fmtDate(w.start)); };
   /* Chữ hạn dùng: đang chờ mở bài thì nói rõ, còn lại là ngày hết hạn */
   A.endTx = (x) => { const T = A.UI_TEXT || {}; return !x.wait ? A.fmtDate(x.end) : x.known ? String(T.termFrom || 'tính từ {ngay}').replace('{ngay}', A.fmtDate(x.start)) : T.termWait || 'chưa tính vì khóa chưa mở đủ bài'; };
   A.leftTx = (x) => String((A.UI_TEXT || {}).termFull || 'Còn nguyên {n} ngày').replace('{n}', x.left);
