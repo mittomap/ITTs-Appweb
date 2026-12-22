@@ -555,6 +555,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Lời dặn phải làm được trên app:** không nhắc "Bước 2" của nơi khác.
 - Bài kiểm: `node scripts/olms/hien-thi-test.js`.
 - **Đề dài:** tiêu đề chỉ giữ câu lệnh; khung từ thành hàng nhãn, ví dụ và gợi ý mỗi thứ một dòng chữ thường (`A.deBai`, tự tách theo "Dùng từ trong khung:", "Ví dụ mẫu:", "Gợi ý:"...). Đề chỉ là gợi ý trong ngoặc thì đưa xuống dưới ô điền.
+- **Vòng chấm 8 (23/12/2026):** gợi ý là một câu trong ngoặc ở cuối đề điền thì xuống dòng "Gợi ý" dưới ô; lời giải kiểu "Đáp án: cả câu" bị bỏ vì đáp án đã hiện cạnh ô (`exText`); câu bỏ trống sau khi chấm dùng khung xám "Chưa làm", không ✕ đỏ (`.fb.skip`, chữ `lsSkip`); bài đọc chỉ có thời gian gợi ý thì tiêu đề phải có câu lệnh; phiên âm /…/ không ngắt dòng (`.r-ipa`); nguồn ảnh là chữ nhỏ (`.r-anh`); bong bóng lời bé đè nút chính thì tự thôi (`deNut`, tutor.js); điện thoại gộp nút Sổ tay và Câu sai thành một nút có số đỏ.
 - **Bảng lặp cặp cột** (Số | Chữ | Số | Chữ): máy tính giữ các bảng nhỏ cạnh nhau, điện thoại gộp một bảng, giữ thứ tự đọc.
 - **Nối câu dài trên điện thoại** (có ô trên 40 ký tự): một cột, ô đang chọn đứng yên trên đầu tới khi chọn ô ghép.
 - **Lời dặn trước bài đọc trên điện thoại** gập lại, ảnh cao 160px: hai thẻ Bài đọc, Câu hỏi phải hiện ngay màn đầu.

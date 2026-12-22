@@ -49,7 +49,9 @@
      Đổi câu khi có sự kiện, hoặc khi đã hơn 90 giây kể từ câu trước. */
   const quiet = () => { clearTimeout(tq); el.classList.add('quiet'); el.classList.remove('ev'); };
   let shownAt = 0;
-  const show = (ms, ev) => { shownAt = Date.now(); el.classList.remove('quiet'); el.classList.toggle('ev', !!ev); clearTimeout(tq); tq = setTimeout(quiet, ms); };
+  /* Trong buổi học, bong bóng đè lên nút chính (Kiểm tra, Đã đọc xong, Tiếp tục) thì thôi không nói */
+  const deNut = () => { const b = !force && el.classList.contains('in-lesson') && el.querySelector('.tutor-bubble'), r = b && b.getBoundingClientRect(); return !!r && [...document.querySelectorAll('.card.quiz .foot .btn, .card.quiz .fb-bar .btn')].some((x) => { const q = x.getBoundingClientRect(); return q.width && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }); };
+  const show = (ms, ev) => { shownAt = Date.now(); el.classList.remove('quiet'); el.classList.toggle('ev', !!ev); clearTimeout(tq); tq = setTimeout(quiet, ms); if (deNut()) quiet(); };
   window.addEventListener('hashchange', () => { if (force) { force = false; quiet(); draw(); } }); /* sang trang khác thì câu báo cũ không còn đúng */
   /* Trợ lý bé vừa mở trang giúp (assist-open.js): báo một câu ở bong bóng cạnh bé, bấm vào là mở lại khung chat. Trả false khi bé đang ẩn */
   A.tutorSay = (text) => { if (!el.querySelector('.tutor-cam').getClientRects().length) return false; force = true; bub = { text, ev: true }; lastShow = Date.now(); draw(); show(8000, true); setTimeout(() => { if (force && Date.now() - shownAt > 7900) { force = false; draw(); } }, 8600); return true; };
