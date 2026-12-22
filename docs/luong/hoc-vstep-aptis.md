@@ -50,5 +50,5 @@ Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`)
 ## Docs và test
 
 - docs/02 mục 1 đến 13 (`grep -n '^### '`), "Làm lại cả phần" và "Dãy số hoạt động"; docs/06 (nội dung mẫu các khóa); docs/05 + skill `itts-import-noi-dung` (nhập Word, Excel, PDF); docs/10 mục 26, 27, 32.
-- `node scripts/check-sessions.js` (sửa nội dung buổi), `rl-test.js` (Đọc, Nghe), `pace-test.js` (nhịp học), `filter-jump-test.js` (hàng lọc), `para-coverage.js` (thêm câu Đọc).
+- `node scripts/check-sessions.js` (sửa nội dung buổi), `rl-test.js` (Đọc, Nghe), `pace-test.js` (nhịp học), `muc-tieu-test.js` (mục tiêu, nhóm đề theo đầu ra `A.testGroups`, chặng đang học `A.stageOf`), `filter-jump-test.js` (hàng lọc), `para-coverage.js` (thêm câu Đọc).
 - Soạn nội dung trong admin: `luong/quan-tri.md`.
