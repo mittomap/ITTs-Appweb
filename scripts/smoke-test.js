@@ -284,7 +284,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       await p.evaluate(() => { localStorage.removeItem('itts-demo-off'); localStorage.removeItem('itts-app-v1'); });
       /* Màn trước giờ thi: có khối Cách làm từng dạng câu (VSTEP và A2/APTIS) */
       for (const [mid, n] of [['mock-1', 4], ['mock-5', 7], ['mock-aptis-b1', 6], ['mock-aptis-b1-2', 8]]) {
-        await p.goto('about:blank'); await p.goto(BASE + '#/thi-thu/' + mid.replace(/^mock-(\d+)$/, 'de-$1')); await p.evaluate((k) => localStorage.removeItem('itts-mock-' + k), mid); await p.reload(); await p.waitForTimeout(400);
+        await p.goto('about:blank'); await p.goto(BASE + '#/thi-thu/' + mid.replace(/^mock-(\d+)$/, 'de-$1')); await p.evaluate((k) => localStorage.removeItem('itts-mock-' + k), mid); await p.reload(); await p.waitForFunction(() => window.App && App.store && document.querySelector('.mock,.mk-intro,main')); await p.waitForTimeout(400);
         if (/aptis/.test(mid)) { /* đề APTIS chỉ mở khi có khóa APTIS còn hạn (18/12/2026): thêm khóa APTIS cho tài khoản demo trong phiên này rồi vẽ lại */ await p.evaluate(() => { const A = window.App, st = A.store.get(); st.account.items.push({ name: 'Khóa APTIS B1', cid: 'aptis-b1', kind: 'Khóa học', at: Date.now(), months: 6, price: 490000 }); A.store.save(); const h = App.loc.hash; location.hash = '#/thi-thu'; setTimeout(() => { location.hash = h; }, 150); }); await p.waitForTimeout(900); }
         check(await p.locator('.mk-intro .mk-how li').count() === n, `thi thử ${mid}: màn trước giờ thi có Cách làm từng dạng câu (${n} dạng)`);
       }
@@ -635,6 +635,8 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await ctx.close();
   }
   await b.close();
+  /* Đề thi thử TOEIC (scripts/thi-toeic-test.js, ~20 giây): đủ câu, tự phát câu kế, điểm ước lượng, trang soạn */
+  { console.log('\nĐề thi thử TOEIC…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'thi-toeic-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'đề thi thử TOEIC (thi-toeic-test.js) qua hết'); }
   /* Video tương tác TOEIC (scripts/tvideo-test.js, ~30 giây, trình phát YouTube giả): học viên + trang soạn */
   { console.log('\nVideo tương tác TOEIC…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'tvideo-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'video tương tác TOEIC (tvideo-test.js) qua hết'); }
   /* 8 dạng câu thêm theo OLMS (scripts/qt-them-test.js, ~40 giây): học viên + trình soạn */

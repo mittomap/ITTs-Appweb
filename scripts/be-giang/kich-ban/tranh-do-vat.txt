@@ -1,0 +1,118 @@
+# TOEIC 450, Buổi 4: Part 1, tranh đồ vật và nơi chốn.
+video: be-tranh-do-vat
+giảng viên: cam
+
+== t1 | Nhìn tranh trước khi nghe
+bảng: Nhìn tranh trước khi nghe
+tranh: toMeeting
+cam chào: Chào bạn, Bé Cam đây. Hôm nay mình luyện [[Part one,]] phần tả tranh.
++ Có ai?
+cam: Trước khi nghe, bạn nhìn tranh và hỏi ba câu. Một, có ai trong tranh?
++ Có gì?
+cam: Hai, có đồ vật gì?
++ Nằm ở đâu?
+cam: Ba, đồ vật đó nằm ở đâu?
+cam nghĩ: Bạn thử nghe một câu tả tranh này nhé. [[Some people are sitting around a table.]] Câu này đúng hay sai?
+
+== t1a | Tranh có người ngồi quanh bàn | no | Bạn chọn Sai
+bảng: Có người ngồi quanh bàn
+tranh: toMeeting
+cam buồn: Bạn nhìn lại tranh nhé.
++v people
++v sitting
++v around a table
+cam: Có người, họ đang ngồi, và ngồi quanh một cái bàn. [[Some people are sitting around a table.]] Câu này đúng.
+
+== t1b | Đủ người, việc và nơi chốn | ok | Bạn chọn Đúng
+bảng: Đủ người, việc, nơi chốn
+tranh: toMeeting
++v people
++v sitting
++v around a table
+cam mừng: Chuẩn luôn! Có người, họ đang ngồi, và ngồi quanh bàn.
+
+== t2 | Giới từ chỉ vị trí
+bảng: On là ở trên
+tranh: vtTren
+cam: Tranh không có người thì đề hay hỏi vị trí. Hộp ở trên bàn, mình nói [[on the table.]]
+bảng: Under là ở dưới
+tranh: vtDuoi
+cam: Hộp ở dưới bàn thì là [[under the table.]]
+bảng: Next to là bên cạnh
+tranh: vtCanh
+cam: Chậu cây ở bên cạnh ghế, mình nói [[next to the chair.]]
+bảng: Against là dựa vào
+tranh: vtDua
+cam: Còn cái thang dựa vào tường là [[against the wall.]]
+bảng: Bốn từ chỉ vị trí
++ {k:on} trên, {k:under} dưới
++ {k:next to} bên cạnh
++ {k:against} dựa vào
+cam nghĩ: Bạn nhìn tranh dưới đây rồi chọn từ cho đúng nhé.
+
+== t2a | Nhìn lại vị trí từng món | no | Có ô chưa đúng
+bảng: Nhìn lại từng món
+tranh: toBikes
+cam buồn: Có ô chưa đúng rồi. Bạn nhìn từng món nhé.
++ {k:against} the wall
+cam: Xe đạp dựa vào tường: [[The bicycles are leaning against the wall.]]
++ {k:next to} the door
+cam vui: Còn chậu cây ở bên cạnh cửa: [[next to the door.]]
+
+== t2b | Đúng cả hai vị trí | ok | Cả hai ô đều đúng
+bảng: Đúng cả hai vị trí
+tranh: toBikes
++v {d:against} the wall
++v {d:next to} the door
+cam mừng: Đỉnh! Xe đạp [[against the wall,]] chậu cây [[next to the door.]]
+
+== t3 | Hai mẫu câu hay gặp
+bảng: Hai mẫu câu hay gặp
+tranh: toBikes
++ {k:There are}
+cam: Mẫu một bắt đầu bằng [[There is]] hoặc [[There are.]] Ví dụ: [[There are two bicycles by the wall.]]
++ {k:have been} parked
+cam: Mẫu hai là [[Two bicycles have been parked by the wall.]] Nghĩa là hai chiếc xe đã được dựng ở đó.
+cam: Hai câu tả cùng một tranh. Câu sau nghe lạ tai, nhưng ý giống nhau.
+cam nghĩ: Bạn thử chọn câu tả đúng bức tranh này nhé.
+
+== t3a | Không ai đang làm việc | no | Bạn chọn câu A
+bảng: Không ai đang làm việc đó
+tranh: toShelf
++x {s:are being} moved
+cam buồn: Bẫy hay gặp đó! [[The boxes are being moved]] nghĩa là có người đang chuyển hộp. Tranh này không có ai cả.
+bảng: Hộp đã nằm sẵn trên kệ
+tranh: toShelf
++v {d:have been} placed
+cam vui: Hộp đã nằm sẵn trên kệ, nên chọn câu B.
+
+== t3b | Đồ vật đã nằm sẵn đó | ok | Bạn chọn câu B
+bảng: Đồ vật đã nằm sẵn đó
+tranh: toShelf
++v {d:have been} placed
+cam mừng: Đúng rồi! Hộp đã nằm sẵn trên kệ.
+bảng: Đừng nhầm với câu này
+tranh: toShelf
++x {s:are being} moved
+cam: Còn [[are being moved]] nghĩa là có người đang chuyển. Tranh không có ai nên loại.
+
+== t3c | Kệ không trống | no | Bạn chọn câu C
+bảng: Kệ không trống
+tranh: toShelf
++x The shelf is {s:empty}
+cam buồn: [[Empty]] nghĩa là trống, mà trên kệ đang có hộp.
+bảng: Hộp đã nằm sẵn trên kệ
+tranh: toShelf
++v {d:have been} placed
+cam vui: Vì vậy câu đúng là câu B.
+
+== t4 | Ba bước làm Part 1
+bảng: Ba bước làm Part 1
+hình: 👀 👂 ✅
++ 1. Nhìn: ai, gì, đâu
+cam: Tóm lại, trước khi nghe, bạn nhìn xem có ai, có gì, ở đâu.
++ 2. Nghe động từ, giới từ
+cam: Lúc nghe, bạn chú ý động từ và giới từ.
++ 3. Loại thứ không có
+cam: Câu nào nhắc tới thứ không có trong tranh thì loại ngay.
+cam chào: Bạn sang phần luyện tập nhé. Cam chờ ở buổi sau!

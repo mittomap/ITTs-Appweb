@@ -430,6 +430,9 @@
           ${chips ? `<div class="chips">${chips}</div>` : ''}
           ${box}<div class="chips done-acts"><button class="btn b-o" data-act="prev">‹ Xem lại câu cuối</button></div></div></div>`;
         }
+        /* Bài giảng video mới bỏ qua, chưa xem hết: chưa có danh hiệu, mời quay lại */
+        const tvi = tvLeft(ps);
+        if (tvi >= 0) return head + `<div class="card quiz"><div class="end">${cam('think', 96)}<h3>${esc(UT('tvLeftT', 'Bạn chưa xem hết bài giảng'))}</h3><p class="muted">${esc(UT('tvLeftX', 'App đã nhớ chỗ bạn đang xem. Xem hết rồi phần này mới được tính.'))}</p><div class="chips done-acts"><button class="btn b-r" data-act="tvback" data-i="${tvi}">${esc(UT('tvLeftGo', 'Xem tiếp bài giảng'))}</button><button class="btn b-o" data-act="nextpart">${esc(A.skipText('skipBtn', { s: last ? 'Tự đánh giá' : 'phần tiếp' }))}</button></div></div></div>`;
         /* Danh hiệu: chỉ khi đạt mốc và chưa từng nhận danh hiệu này (lưu ở store.lsRank kèm phần đã nhận, để vẽ lại màn vẫn còn) */
         const rk = A.lessonRank(rate), key = sid + ':' + L.part, had = (store.get().lsRank = store.get().lsRank || {}), isNew = pass && !t.todo && t.n > 0 && (!had[rk.title] || had[rk.title] === key);
         if (isNew && !had[rk.title]) { had[rk.title] = key; store.save(); }
@@ -587,11 +590,12 @@
       const tip = root.querySelector('.ls-tip'), at = scrollY + c.getBoundingClientRect().top, y1 = tip && !tip.open ? scrollY + tip.getBoundingClientRect().top : at;
       window.scrollTo(0, at < innerHeight * 0.3 * z ? 0 : Math.max(0, Math.round(y1 - off)));
     }
+    const tvLeft = (ps) => part().pages.findIndex((x, i) => x.kind === 'tvideo' && ps.res[i] === undefined && A.tv && A.tv.has(x)); /* video chưa xem hết trong phần, -1 = không còn */
     function go(i) {
       stopAll(); if (A.pace) A.pace.leave();
       const ps = PS(L.part), T = part().pages.length;
       ps.qi = Math.max(0, Math.min(T, i)); toTop = true; sqOpen = false; if (ps.qi >= T) ps.rq = null; G = drLoad();
-      if (ps.qi >= T) { ps.done = true; }
+      if (ps.qi >= T && tvLeft(ps) < 0) ps.done = true; /* bài giảng mới bỏ qua, chưa xem hết: chưa tính là xong phần */
       const q = page();
       if (q && q.kind === 'write') { const w = (L.writing || {})[L.part + ':' + ps.qi]; G.text = typeof w === 'string' ? w : ''; }
       store.save();
@@ -720,6 +724,10 @@
           if (nx) { L.redoAt++; goPart(nx[0]); go(nx[1]); }
           else { const n = L.redoN; endRedo(); PS(L.part).rq = null; A.toast(n > 1 ? 'Xong lượt ôn ' + n + ' câu sai' : 'Xong câu ôn lại'); if (unlocked(NP)) goPart(NP); else go(part().pages.length); }
         }
+        else if (d.act === 'next' && page() && page().kind === 'tvideo' && !G.checked && ps.res[ps.qi] === undefined && A.tv.has(page())) {
+          /* Bỏ qua giữa bài giảng: hỏi lại, vì chưa xem hết thì chưa có kết quả */
+          const tiep = A.tv.hold(); A.dialog({ title: esc(UT('tvSkipT', 'Bỏ qua bài giảng?')), art: cam('think', 72), cls: 'dlg-sm dlg-skip', html: `<p class="muted">${esc(UT('tvSkipX', 'Bạn chưa xem hết nên phần này chưa được tính. App nhớ chỗ đang xem để bạn quay lại sau.'))}</p><button type="button" class="btn b-link skip-all" data-dlg="skip">${esc(UT('tvSkipGo', 'Vẫn bỏ qua'))}</button>`, ok: esc(UT('tvSkipBack', 'Xem tiếp')) }).then((r) => { if (r === 'skip' && root && root.isConnected) { go(ps.qi + 1); draw(); } else tiep(); }); return; /* không vẽ lại, bài giảng giữ nguyên chỗ đang dừng */
+        }
         else if (d.act === 'next') { if (ps.redo && ps.redo.length) { const n = ps.redo.find((x) => x > ps.qi); if (n == null) { ps.redo = null; go(part().pages.length); } else go(n); } else go(ps.qi + 1); }
         else if (d.act === 'redo') { const w = wrongOf(ps, part().pages.length); if (!w.length) return; ps.redo = w; ps.rq = {}; w.forEach((i) => { if (ps.qw && ps.qw[i]) ps.rq[i] = ps.qw[i].slice(); }); w.forEach((i) => drClear(L.part + ':' + i)); Object.assign(ps, { hearts: A.rule('hearts'), streak: 0 }); go(w[0]); }
         else if (d.act === 'prev') go(ps.qi - 1);
@@ -759,6 +767,7 @@
           ['top', 'topPt', 'topQn', 'topQw', 'topSf', 'topDone', 'topQi', 'topXp', 'topBest', 'rsV', 'again'].forEach((k) => delete ps[k]); store.save();
           A.toast(d.act === 'rsold' ? (U.rsKeptOld || 'Đã giữ kết quả cũ') : (U.rsKeptNew || 'Đã dùng kết quả mới'));
         }
+        else if (d.act === 'tvback') go(+d.i);
         else if (d.act === 'tvagain') { L.tv = L.tv || {}; go(ps.qi); L.tv[tvKey()] = Object.assign(A.qt.fresh(page()), { rv: true }); draw(); } /* xem lại để ôn: không ghi điểm, không cộng XP, không trừ tim */
         else if (d.act === 'refill') { Object.assign(ps, { hearts: A.rule('hearts'), streak: 0 }); G = fresh(); store.save(); }
         else if (d.act === 'nextpart') { if (!unlocked(L.part + 1)) return lockedMsg(L.part + 1); goPart(L.part + 1); }

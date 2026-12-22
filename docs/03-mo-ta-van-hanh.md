@@ -96,6 +96,7 @@ node scripts/bo-cuc-test.js        # chỗ chọn trước kết quả, không �
 node scripts/van-hanh-test.js      # chuyện ngoài đời (docs/14)
 node scripts/order-test.js         # khi sửa chuyển khoản QR: luật máy chủ order.gs + app tạo đơn, admin xác nhận, app tự mở
 node scripts/exam-off-test.js      # khi sửa danh sách kỳ thi, khóa: công tắc ẩn kỳ thi (EXAMS.on), ~40 giây
+node scripts/thi-toeic-test.js     # khi sửa đề thi thử TOEIC (mock-sets.js, mock-toeic.js, mock-a2.js): ~20 giây; smoke-test tự gọi
 node scripts/tvideo-test.js        # khi sửa video tương tác TOEIC (tvideo.js, src/admin/toeic.js): YouTube giả, ~30 giây; smoke-test tự gọi
 node scripts/soan-noi-test.js      # khi sửa chỗ soạn bài trước khi nói, link câu mẫu (src/js/soan-noi.js), ~25 giây; smoke-test tự gọi
 node scripts/meo-test.js           # khi sửa màn học (lesson.js), mẹo, Mini-test, đếm câu, nút Quay lại (dialog.js): ~40 giây; smoke-test tự gọi

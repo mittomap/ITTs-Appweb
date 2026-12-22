@@ -104,7 +104,7 @@
         { key: 'video', name: 'Video', title: 'a, an, the', mins: 2,
           tips: ['Danh từ đếm được số ít luôn cần một từ đứng trước: a, an, the, my, this.', 'a hay an là theo âm đọc: an hour, a uniform.', 'information, equipment, advice không thêm -s.'],
           pages: [
-            { kind: 'tvideo', p: 'Khi nào dùng a, an, the', instr: 'Video mẫu, chưa có tiếng. Trả lời đúng hết thì video kết thúc sớm.', src: 'assets/toeic/mau-mao-tu.mp4',
+            { kind: 'tvideo', p: 'Khi nào dùng a, an, the', instr: 'Video mẫu, chưa có tiếng. Trả lời đúng hết thì video kết thúc sớm.', src: 'assets/toeic/be-mao-tu.mp4',
               segs: [
                 { id: 'e1', name: 'Lần đầu dùng a / an, nhắc lại dùng the', note: 'I bought a printer. The printer is very fast.', from: 0, to: 12,
                   ask: { kind: 'dd', p: 'Chọn mạo từ cho mỗi ô', s: 'We hired {{1}} assistant last month. {{2}} assistant speaks Japanese.', blanks: [['an', ['a', 'the']], ['The', ['A', 'An']]], ex: 'Lần đầu nhắc tới: an assistant (âm đầu là nguyên âm). Nhắc lại: The assistant.' }, goOk: 'e3', goNo: 'e2' },
