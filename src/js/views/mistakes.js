@@ -73,11 +73,11 @@
     const open = list.filter((x) => x.st === 'open'), done = list.length - open.length;
     if (!list.length) return `<div class="ws-empty">${A.cam ? A.cam('happy', 64) : ''}<p>Chưa có câu sai nào${where === 'all' ? '' : ' trong buổi này'}. Làm bài tới đâu, câu sai sẽ tự vào sổ tới đó.</p></div>`;
     const names = []; list.forEach((x) => { if (!names.includes(x.p.name)) names.push(x.p.name); });
-    const pool = f.st === 'done' ? list.filter((x) => x.st !== 'open') : open;
+    const pool = f.st === 'done' ? list.filter((x) => x.st !== 'open') : open, sks = names.filter((n) => n === f.sk || pool.some((x) => x.p.name === n)); /* phần không có câu nào thì không hiện ô lọc */
     const shown = pool.filter((x) => f.sk === 'all' || x.p.name === f.sk);
     const chip = (k, v, label, n) => `<button class="ws-chip" data-mkf="${k}:${esc(v)}" aria-pressed="${f[k] === v}">${label} <i>${n}</i></button>`;
     return `<div class="ws-f">${chip('st', 'open', 'Còn sai', open.length)}${chip('st', 'done', 'Đã xong', done)}</div>
-      ${names.length > 1 ? `<div class="ws-f">${chip('sk', 'all', 'Tất cả', pool.length)}${names.map((n) => chip('sk', n, esc(n), pool.filter((x) => x.p.name === n).length)).join('')}</div>` : ''}
+      ${sks.length > 1 ? `<div class="ws-f">${chip('sk', 'all', 'Tất cả', pool.length)}${sks.map((n) => chip('sk', n, esc(n), pool.filter((x) => x.p.name === n).length)).join('')}</div>` : ''}
       ${shown.length ? `<div class="ws-list">${shown.map((x, i) => A.mistakes.card(x, i === 0, where)).join('')}</div>` : `<p class="muted ws-none">${f.st === 'open' ? 'Không còn câu sai nào ở mục này. Giỏi lắm!' : 'Chưa có câu nào ở mục này.'}</p>`}
       ${f.st === 'open' && shown.length ? '<p class="ws-foot">Bấm “Đã hiểu” hoặc làm lại đúng thì câu chuyển sang mục Đã xong.</p>' : ''}`;
   };

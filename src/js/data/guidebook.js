@@ -104,7 +104,6 @@
         'Buổi VSTEP, APTIS chia thành nhiều phần ngắn: ôn buổi trước, từ vựng, ngữ pháp, đọc, nghe, nói, viết, luyện dạng đề, bài về nhà; buổi TOEIC gồm video tương tác và bài luyện. Mỗi trang đúng một hoạt động, làm xong bấm Tiếp tục.', [
           I('Danh sách buổi và phần', 'Buổi và phần của khóa, chấm màu cho biết đang làm, đúng, sai, chưa làm. Bấm để chuyển phần.', 'lesson-nav'),
           I('Tiến trình phần', 'Mỗi ô là một hoạt động của phần: xanh là đúng, hồng là sai, ô đang làm có màu nhấn. Phần dài thì dãy số chỉ gọn một dòng, tự trượt theo hoạt động đang làm; bấm … để xem số trước hoặc sau, dải màu mảnh bên dưới cho thấy cả phần.', 'lesson-prog'),
-          I('Bạn đồng hành', 'Đổi bé ngay trong bài, lời nhắc đổi theo tính cách bé.', 'text:Bạn đồng hành'),
           I('Tim và combo', 'Mỗi phần có 5 tim, sai mất một tim. Đúng liền từ 3 câu được combo, cộng thêm XP.', 'css:.qtop'),
           I('Hỏi Mentor câu này, Phản ánh', 'Hỏi Mentor khi đọc giải thích vẫn chưa hiểu: câu hỏi tự kèm buổi, câu và đáp án bạn chọn. Phản ánh khi thấy câu sai đề, sai đáp án.', 'ask-mentor'),
           I('Sổ tay, Câu sai', 'Từ mới, ngữ pháp và câu sai của buổi gom ở đây để ôn.', 'lesson-notes'),
@@ -112,9 +111,9 @@
         ], 'Lần đầu gặp một dạng câu mới, bé nói cách làm ngay trên câu đó. Bấm Đã hiểu để ẩn.', '#/khoa-hoc/vstep-b1/buoi-4'),
       P(H, 'Khóa học và buổi học', 'dang-hoat-dong', 'Các dạng hoạt động trong buổi học',
         'Mỗi trang là một dạng hoạt động. Câu hỏi luôn ghi rõ cần làm gì; lần đầu gặp dạng mới, bé có lời hướng dẫn ngay trên câu.', [
-          I('Nhãn dạng câu', 'Cho biết dạng hoạt động. Bấm dấu hỏi cạnh nhãn để xem lại cách làm.', 'text:Lời thoại'),
-          I('Lời thoại, bài nghe', 'Bấm nút phát để nghe, đổi tốc độ 1x, 0.75x. Luyện thì nghe lại nhiều lần được.', 'text:Bấm để nghe'),
-          I('Chọn đáp án', 'Bấm một phương án, app chấm ngay và hiện giải thích.', 'box:Tàu hỏa'),
+          I('Nhãn dạng câu', 'Cho biết dạng hoạt động. Bấm dấu hỏi cạnh nhãn để xem lại cách làm.', 'text:Bài tập'),
+          I('Lời thoại, bài nghe', 'Bấm nút phát để nghe, đổi tốc độ 1x, 0.75x. Luyện thì nghe lại nhiều lần được.', ''),
+          I('Bài nhiều câu', 'Chọn đáp án cho từng câu, bấm số để nhảy tới câu đó. Thoát giữa chừng thì câu đã chọn vẫn còn. Bấm Kiểm tra để chấm và xem giải thích.', 'text:Bấm số câu'),
           I('Thẻ từ, lý thuyết, gõ, nối, sắp xếp', 'Thẻ từ bấm để lật xem nghĩa. Lý thuyết đọc xong có câu kiểm tra. Gõ đáp án, nối cặp, sắp xếp câu đều chấm ngay.', ''),
           I('Speaking, Writing', 'Speaking có đồng hồ, ghi âm nếu trình duyệt cho phép, tự chấm theo tiêu chí. Writing đếm số từ, có bài mẫu và tiêu chí tự chấm.', '')
         ], 'Bấm Hỏi Mentor câu này ở góc câu hỏi nếu đọc giải thích vẫn chưa hiểu.', '#/khoa-hoc/vstep-b1/buoi-4'),
@@ -138,18 +137,19 @@
       P(H, 'Khóa học và buổi học', 'so-tay-buoi', 'Sổ tay của buổi',
         'Bấm Sổ tay ở thanh trên của buổi học: từ mới, ngữ pháp và câu sai của đúng buổi đó hiện bên phải, không phải rời bài.', [
           I('Ba ngăn', 'Sổ từ vựng, Sổ ngữ pháp, Sổ câu sai của buổi.', 'text:Sổ ngữ pháp'),
-          I('Từ mới kèm ví dụ', 'Từ, nghĩa và câu ví dụ trong bài. Bấm để nghe đọc.', 'box:boarding pass'),
+          I('Từ mới kèm ví dụ', 'Từ, nghĩa và câu ví dụ trong bài. Bấm để nghe đọc.', 'box:go abroad'),
           I('Đã thuộc?', 'Đánh dấu từ đã thuộc để lần sau chỉ ôn từ còn lại.', 'text:Đã thuộc?'),
-          I('Sổ tay của tôi', 'Mở sổ tay đầy đủ, gom từ của mọi buổi và các chủ đề.', 'text:Mở toàn bộ Sổ tay')
+          I('Sổ tay của tôi', 'Mở sổ tay đầy đủ, gom từ của mọi buổi và các chủ đề.', '')
         ], '', '#/khoa-hoc/vstep-b1/buoi-4'),
       P(H, 'Khóa học và buổi học', 'so-cau-sai', 'Sổ câu sai',
         'Mọi câu bạn làm sai trong các buổi học đều nằm ở đây, kèm đáp án đúng và giải thích. Làm lại tới khi đúng để nhớ lâu.', [
+          I('Ba sổ câu sai', 'Câu sai trong buổi học, khi luyện tập và khi thi thử. Bấm để chuyển sổ.', 'css:.ws-books'),
           I('Lọc theo buổi', 'Xem câu sai của mọi buổi hoặc một buổi.', 'text:Mọi buổi'),
           I('Còn sai, đã xong', 'Câu còn sai cần làm lại; câu đã làm đúng hoặc đã hiểu chuyển sang Đã xong.', 'text:Còn sai'),
-          I('Lọc theo phần', 'Chỉ xem câu sai ở Vocabulary, Grammar, phần kỳ thi...', 'text:Noticing'),
-          I('Bạn chọn và đáp án', 'Câu trả lời của bạn (gạch đỏ) và đáp án đúng kèm giải thích.', 'text:Bạn chọn'),
+          I('Lọc theo phần', 'Chỉ xem câu sai ở Vocabulary, Grammar, phần kỳ thi... Hiện khi có câu sai ở nhiều phần.', ''),
+          I('Bạn chọn và đáp án', 'Câu trả lời của bạn (gạch đỏ) và đáp án đúng kèm giải thích.', 'text:Đáp án'),
           I('Làm lại, Đã hiểu, Hỏi Mentor câu này', 'Làm lại câu này để chấm lại. Đã hiểu khi chỉ cần đọc giải thích. Hỏi Mentor câu này khi vẫn thắc mắc.', 'text:Làm lại câu này')
-        ], 'Luyện tập và Thi thử cũng có Sổ câu sai riêng, mở bằng nút Sổ câu sai ở đầu mỗi trang.', '#/khoa-hoc/vstep-b1/so-cau-sai'),
+        ], 'Mở nhanh từ nút Sổ câu sai ở trang khóa học, Luyện tập, Thi thử.', '#/khoa-hoc/vstep-b1/so-cau-sai'),
 
       P(H, 'Luyện tập', 'luyen-tap', 'Trang Luyện tập',
         'Đề rút gọn theo đúng dạng bài thi: luyện riêng từng kỹ năng, hoặc làm đề Tổng hợp trộn nhiều dạng bài. Đọc và Nghe chấm ngay, quy đổi thang 10; Viết và Nói có bài mẫu, tiêu chí tự chấm. Đề của kỳ thi nào mở hết khi bạn có khóa còn hạn của kỳ thi đó; chưa có thì làm được vài đề thử, đề đã làm vẫn mở lại được.', [
@@ -226,7 +226,7 @@
         'Nhìn câu mẫu chép lại (Luyện gõ nhanh) hoặc nghe rồi chép (Nghe chép chính tả). Tăng tốc độ gõ, nhớ chính tả và mẫu câu.', [
           I('Mức bài', 'Câu ngắn, Đoạn văn, Bài viết.', 'css:.filters'),
           I('Dùng thử', 'Số bài miễn phí và nút mua module.', 'text:Mua module'),
-          I('Một bài', 'Câu mẫu và buổi học có câu đó. Bài khóa có nhãn Mua để mở.', 'box:grow up')
+          I('Một bài', 'Câu mẫu và buổi học có câu đó. Bài khóa có nhãn Mua để mở.', 'box:warm, sunny')
         ], 'Gõ đúng tới đâu chữ tô xanh tới đó, sai tô vàng. Đồng hồ chạy khi bạn bắt đầu gõ.', '#/module/luyen-go'),
       P(H, 'Module khác', 'nhin-tranh', 'Nhìn tranh gõ từ, Shadowing, Câu mẫu Writing',
         'Ba module luyện kỹ năng ngắn, mỗi bài vài phút.', [
