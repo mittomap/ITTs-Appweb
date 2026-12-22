@@ -4286,3 +4286,17 @@ a.ws-chip{text-decoration:none}
 .try-pill .btn{min-height:32px}
 @media (max-width:759px){.try-pill{left:12px;transform:none;bottom:calc(var(--tabh,68px) + 10px)}.try-x{display:none}.try-bar{padding:8px 12px;gap:6px}.try-su{display:none}.try-r1 p{flex:1 1 auto}.try-h,.try-l{display:none}.try-r2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.try-c{flex:none}
   .gx-thu{flex-direction:column;align-items:flex-start}.gx-thu .btn{width:100%;justify-content:center}.gx-thu-art{display:none}}
+
+/* Màn mở đầu: thẻ Lộ trình của bạn (guest.js openView). Chọn là lộ trình đổi ngay; số tuần lớn, chặng, học phí; một nút chính */
+.gx-oroute{display:flex;flex-direction:column;gap:12px}
+.gx-orow{display:flex;flex-direction:column;gap:6px}.gx-orow>span{font-size:13px;font-weight:600;color:var(--ink2)}
+.gx-orow .gx-oseg{margin:0;flex-wrap:wrap;align-self:flex-start;max-width:100%}
+.gx-oout{background:color-mix(in srgb,var(--bac,#C2410C) 7%,var(--card));border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.gx-owk{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.gx-owk b{font-size:clamp(30px,3.2vw,40px);line-height:1;letter-spacing:-.02em}.gx-owk span{color:var(--ink2);font-size:14.5px}
+.gx-olegs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.gx-olegs li{display:flex;align-items:center;gap:10px;font-size:15px}.gx-olegs i{font-style:normal;font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;background:var(--card);color:var(--bac,#C2410C)}
+.gx-olegs span{margin-left:auto;color:var(--ink2);font-size:13.5px}
+.gx-ofee{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px solid var(--line)}.gx-ofee span{color:var(--ink2);font-size:14px}.gx-ofee b{font-size:20px}
+.gx-ohint{margin:-2px 0 0;font-size:13.5px;color:var(--ink2)}
+.gx-oacts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+@media (max-width:759px){.gx-ohost .gx-opick{display:none}.gx-oacts .gx-solid{width:100%;justify-content:center}.gx-ofoot{gap:2px 12px}}
