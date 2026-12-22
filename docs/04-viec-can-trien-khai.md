@@ -4,11 +4,23 @@ Sắp theo mức ưu tiên. **P0** = bắt buộc trước khi cho học viên t
 Cột "Chỗ gắn" chỉ file trong bản demo đang giữ phần việc tương ứng, để thay bằng API mà không phải đổi giao diện.
 
 ## Mục lục
+- [Việc phải làm trước khi mở bán](#việc-phải-làm-trước-khi-mở-bán)
 - [P0: Nền tảng bắt buộc](#p0-nền-tảng-bắt-buộc)
 - [P1: Vận hành thương mại](#p1-vận-hành-thương-mại)
 - [P2: Chất lượng học và thi](#p2-chất-lượng-học-và-thi)
 - [P3: Mở rộng](#p3-mở-rộng)
 - [Gợi ý thứ tự làm](#gợi-ý-thứ-tự-làm)
+
+## Việc phải làm trước khi mở bán
+App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán thật thì ghi vào danh sách này, không hỏi anh lẻ tẻ; tới lúc mở bán thì đi hết danh sách.
+
+| # | Việc | Ghi chú |
+|---|---|---|
+| 1 | Tắt mã ITTs giảm 100% | Anh đồng ý giữ để dùng thử (22/12/2026). Mã nằm trong mã nguồn app, ai cũng xem được. Khi có máy chủ, mã giảm giá kiểm ở máy chủ (P1 mục 15a). |
+| 2 | Quyết định ẩn hay hiện TOEIC theo số buổi đã có | 22/12/2026 TOEIC mới có 3/20 buổi; anh để hiện bình thường vì chưa mở bán. Công tắc ẩn: admin, mục kỳ thi (`exam-off`). |
+| 3 | Điền số tài khoản ngân hàng thật | admin › Bán hàng › Thanh toán (`A.PAYMENT`); mã QR chuyển khoản đọc từ đây. |
+| 4 | Chốt giá | admin › Bán hàng › Bảng giá (giá 1 tháng mỗi kỳ thi, mức giảm mỗi tháng thêm, mức giảm tối đa, Early bird). |
+| 5 | Giáo viên soát đề do AI soạn | 12 đề Tổng hợp, đề APTIS B1 số 2. |
 
 ## P0: Nền tảng bắt buộc
 

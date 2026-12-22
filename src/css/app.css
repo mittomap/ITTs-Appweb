@@ -3489,6 +3489,7 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 @media (max-width:559px){.gl-add-seg,.gl-add-p{margin-left:0}.gl-add-h .gl-gain{width:auto;padding-left:0;flex-direction:column;align-items:flex-end}}
 /* Popup Mua thêm, bán theo tháng: thanh trượt số tháng (dùng .gl-sl của trang chọn lộ trình) */
 .sh-mo{padding:6px 4px 2px}.sh-mo-i{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0;font-size:14px;color:var(--muted)}
+.sh-mo-fit{margin:4px 0 0;font-size:13px;color:var(--muted)}
 .gl-tkeep{margin:6px 0 0}.gl-tin .gl-tbar{box-shadow:0 10px 0 var(--card)}
 @media (max-width:1023px){.gl-tright,.gl-tside{display:none}.gl-tin{display:block;width:100%;margin-top:8px}.gl-tnote{display:block}}
 @media (max-width:1023px){.gl-wrap{grid-template-columns:minmax(0,1fr)}.gl-res{position:static}.gl-tbar{bottom:calc(8px + var(--tabh,0px));z-index:5}
@@ -4036,7 +4037,7 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .gx-pm:disabled{opacity:.4;cursor:default}
 .gx-moi{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-top:4px}
 .gx-moi p{margin:0 0 4px;font-size:14px;color:var(--ink2)}
-.gx-moi .gx-warn{color:var(--amb,#8A5200)}
+
 .gx-mop{text-align:right;flex:none}.gx-mop s{display:block;color:var(--faint);font-size:13.5px}.gx-mop b{font-size:24px;letter-spacing:-.02em}
 .gx-buy{margin-top:8px}
 .gx-cls{margin-top:14px}
@@ -4215,6 +4216,8 @@ a.ws-chip{text-decoration:none}
 /* bé nổi (trợ lý) giữ ở màn mở đầu: khách hỏi được ngay */
 @media (max-width:759px){.gx-ofast{display:none}.gx-ofoot .gx-ocont{width:100%;justify-content:center}}
 .gx-exit{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px -8px;color:var(--ink2);font-weight:600}.gx-top .gx-exit{margin-bottom:4px}
+.gx-mo-back{margin-left:4px;font-size:inherit;padding:0}
+.gx-mo .gl-sl,.sh-mo .gl-sl,.g-mos .gl-sl{max-width:none} /* thanh tháng dài bằng bề ngang thẻ, thẳng mép nút Mua (anh 22/12/2026) */
 
 /* Màn kết quả tư vấn: cột trái gồm lộ trình + 2 lối tiếp theo để hai cột cao gần bằng nhau (anh 22/12/2026) */
 .gx-resl{display:flex;flex-direction:column;gap:12px;min-width:0}.gx-resl .gx-after{grid-template-columns:1fr 1fr}
