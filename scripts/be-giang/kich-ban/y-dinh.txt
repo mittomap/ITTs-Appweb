@@ -42,7 +42,7 @@ hình: 👂 ⬅️
 đào: Bí quyết là câu đứng ngay trước. Người kia đang hỏi, đang nhờ, hay đang than phiền?
 đào: Mình nghe thử một đoạn nữa nha.
 cảnh: văn phòng
-đào buồn: [[Will the projector be working by noon? The board meeting starts at one.]] = Trưa nay máy chiếu chạy được chưa? Một giờ là họp ban giám đốc rồi.
+đào buồn: [[Will the projector be working by noon? The board meeting starts at one.]] = Tới trưa máy chiếu có chạy lại được không? Một giờ là họp ban giám đốc rồi.
 dâu vui: [[The technician just walked in.]] = Kỹ thuật viên vừa bước vào.
 cảnh: lớp
 bảng: Dâu muốn nói gì?
@@ -76,12 +76,12 @@ hình: 📅 🖨️
 bảng: Dâu thấy còn quá sớm
 + {k:even}, {k:yet}: chưa sẵn sàng
 đào buồn: Có chỗ chưa đúng rồi. Bạn để ý [[even]] và [[yet.]] Hai từ này cho thấy mọi thứ chưa sẵn sàng.
-+v It is {k:too early}. They are not {a:ready}.
-đào vui: Vậy ý của Dâu là: [[It is too early, because they are not ready.]]
++v It is {k:too soon}. They are not {a:ready}.
+đào vui: Vậy ý của Dâu là: [[It is too soon, because they are not ready.]]
 
 == i3b | Đúng ý của Dâu | ok | Cả hai chỗ đều đúng
 bảng: Đúng ý của Dâu
-+v It is {k:too early}. They are not {a:ready}.
++v It is {k:too soon}. They are not {a:ready}.
 đào mừng: Tuyệt vời! [[Even]] và [[yet]] cho thấy mọi thứ chưa sẵn sàng, nên Dâu thấy còn quá sớm.
 
 == i4 | Cùng một câu, hai ý khác nhau

@@ -72,7 +72,7 @@
                 { id: 'g9', name: 'Đổi giờ họp', note: 'Cam: Is the meeting still at two? Đào: No, it was moved to three thirty.', from: 0, to: 1,
                   ask: { kind: 'fill', p: 'Bấm từ để điền vào chỗ trống', s: 'The meeting was {{1}} to {{2}}.', blanks: [['moved', [], ['still']], ['3:30', [], ['2:00']]], ex: 'It was moved to three thirty: đã dời sang ba giờ rưỡi. Two là giờ cũ.' } },
                 { id: 'g10', name: 'Tình huống cuối', note: 'Đào: Which platform does the Da Nang train leave from? Cam: Platform five. Hurry, it leaves in ten minutes!', from: 1, to: 0,
-                  ask: { kind: 'mc', p: 'Which platform does the Da Nang train leave from?', opts: ['Platform 5', 'Platform 9', 'Platform 10'], a: 0, ex: 'Platform five. Ten minutes là số phút còn lại trước khi tàu chạy.' }, whyBy: ['Platform five: đường ray số 5.', 'Cam nói five, nghe gần giống nine. Đường ray là số 5.', 'Ten là số phút còn lại (it leaves in ten minutes), không phải số đường ray.'] }
+                  ask: { kind: 'mc', p: 'Which platform does the Da Nang train leave from?', opts: ['Platform 5', 'Platform 9', 'Platform 10'], a: 0, ex: 'Platform five. Ten minutes là số phút còn lại trước khi tàu chạy.' }, whyBy: ['Platform five: sân ga số 5.', 'Cam nói five, nghe gần giống nine. Sân ga là số 5.', 'Ten là số phút còn lại (it leaves in ten minutes), không phải số đường ray.'] }
               ],
               ex: 'Nghe kỹ từ đầu tiên của câu hỏi: Who hỏi người, Where hỏi nơi chốn, When hỏi thời gian, Why hỏi lý do, How hỏi cách.' }
           ] }
@@ -241,7 +241,7 @@
                 { id: 'd2a', name: 'Sau đó có danh từ không?', note: 'Trước laptop phải là her: her laptop.', from: 0, to: 1, next: 'd3' },
                 { id: 'd2b', name: 'Her đi với laptop', note: 'Ms. Lee left her laptop in the meeting room.', from: 0, to: 1, next: 'd3' },
                 { id: 'd3', name: 'Tự mình làm', note: 'Ms. Lan wrote it herself: cô Lan tự viết. By himself: một mình.', from: 0, to: 1,
-                  ask: { kind: 'open', p: 'Điền một từ: Nobody helped Mr. Park. He fixed the printer ___.', a: 'himself', acc: ['by himself'], ex: 'Mr. Park là đàn ông và tự sửa máy in: himself.' }, goOk: 'd3b', goNo: 'd3a' },
+                  ask: { kind: 'open', p: 'Điền một đại từ có đuôi self: Nobody helped Mr. Park. He fixed the printer ___.', a: 'himself', acc: ['by himself'], ex: 'Mr. Park là đàn ông và tự sửa máy in: himself.' }, goOk: 'd3b', goNo: 'd3a' },
                 { id: 'd3a', name: 'Mr. Park đi với himself', note: 'Mr. là đàn ông nên dùng himself. Ms. thì dùng herself.', from: 0, to: 1, next: 'd4' },
                 { id: 'd3b', name: 'Mr. Park tự sửa', note: 'He fixed the printer himself.', from: 0, to: 1, next: 'd4' },
                 { id: 'd4', name: 'Nhìn hai bên chỗ trống', note: 'Trước động từ: he, she, they. Sau động từ: him, her, them. Trước danh từ: his, her, their.', from: 1, to: 0 }
@@ -274,17 +274,18 @@
               segs: [
                 { id: 'w1', name: 'Who thì tìm người', note: 'Who ordered these desks? A. By Friday. B. The office manager. C. In the storage room.', from: 0, to: 1,
                   ask: { kind: 'mc', p: 'Who ordered these desks?', opts: ['Câu A', 'Câu B', 'Câu C'], a: 1, ex: 'Who hỏi người: The office manager.' }, goBy: ['w1a', 'w1b', 'w1c'] },
-                { id: 'w1a', name: 'By Friday trả lời cho When', note: 'By Friday là trước thứ Sáu, dùng để trả lời When. Who cần một người: The office manager.', from: 0, to: 1, next: 'w2' },
+                { id: 'w1a', name: 'By Friday trả lời cho When', note: 'By Friday là muộn nhất thứ Sáu, dùng để trả lời When. Who cần một người: The office manager.', from: 0, to: 1, next: 'w2' },
                 { id: 'w1b', name: 'Who trả lời bằng người', note: 'The office manager: quản lý văn phòng.', from: 0, to: 1, next: 'w2' },
                 { id: 'w1c', name: 'Câu này trả lời cho Where', note: 'In the storage room là nơi chốn, dùng để trả lời Where. Who cần một người: The office manager.', from: 0, to: 1, next: 'w2' },
                 { id: 'w2', name: 'What: nghe thêm từ thứ hai', note: 'What time hỏi giờ, What color hỏi màu, What do you think hỏi ý kiến.', from: 0, to: 1,
                   ask: { kind: 'lm', p: 'Chọn câu trả lời cho mỗi câu hỏi. Có một câu thừa.', list: ['At nine thirty.', 'Dark blue.', 'It looks great.', 'By bus.'], items: [['What time does the store open?', 0], ['What color is the new sign?', 1], ['What do you think of the design?', 2]], ex: 'Hỏi giờ thì trả lời bằng giờ, hỏi màu thì trả lời bằng màu, hỏi ý kiến thì nhận xét. By bus trả lời cho How.' }, goOk: 'w2b', goNo: 'w2a' },
                 { id: 'w2a', name: 'Hỏi gì, trả lời nấy', note: 'What time: At nine thirty. What color: Dark blue. What do you think: It looks great.', from: 0, to: 1, next: 'w3' },
                 { id: 'w2b', name: 'Đúng cả ba câu', note: 'Bắt được hai từ đầu là gần như biết đáp án.', from: 0, to: 1, next: 'w3' },
-                { id: 'w3', name: 'Bẫy nghe giống nhau', note: 'What did you copy for the meeting? A. The sales report. B. Yes, a large coffee.', from: 0, to: 1,
-                  ask: { kind: 'mc', p: 'What did you copy for the meeting?', opts: ['Câu A', 'Câu B'], a: 0, ex: 'Coffee chỉ nghe giống copy. Câu đúng là The sales report.' }, goBy: ['w3b', 'w3a'] },
+                { id: 'w3', name: 'Bẫy nghe giống nhau', note: 'What did you copy for the meeting? A. The sales report. B. Yes, a large coffee. C. In the meeting room.', from: 0, to: 1,
+                  ask: { kind: 'mc', p: 'What did you copy for the meeting?', opts: ['Câu A', 'Câu B', 'Câu C'], a: 0, ex: 'What hỏi đồ vật: The sales report. Coffee chỉ nghe giống copy, còn In the meeting room là nơi chốn.' }, goBy: ['w3b', 'w3a', 'w3c'] },
                 { id: 'w3a', name: 'Coffee là bẫy âm', note: 'Coffee chỉ nghe giống copy, và câu hỏi What không trả lời bằng Yes.', from: 0, to: 1, next: 'w4' },
                 { id: 'w3b', name: 'Không dính bẫy', note: 'The sales report: báo cáo bán hàng.', from: 0, to: 1, next: 'w4' },
+                { id: 'w3c', name: 'In the meeting room trả lời cho Where', note: 'In the meeting room là nơi chốn. Hỏi What thì tìm đồ vật: The sales report.', from: 0, to: 1, next: 'w4' },
                 { id: 'w4', name: 'Hai việc cần nhớ', note: 'Nghe hai từ đầu tiên. Hỏi Who, What mà đáp án bắt đầu bằng Yes hoặc No thì loại ngay.', from: 1, to: 0 }
               ],
               ex: 'Bắt hai từ đầu của câu hỏi, rồi loại đáp án trả lời cho câu hỏi khác.' }
@@ -295,7 +296,7 @@
             { kind: 'mc', p: 'Nghe câu hỏi và ba câu trả lời, rồi chọn.', audio: 'Man: Who is going to train the new staff? Woman: A. In the main hall. B. Ms. Rossi from Human Resources. C. It starts at eight.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 1, ex: 'Who hỏi người: Ms. Rossi from Human Resources. Câu A là nơi chốn, câu C là giờ.' },
             { kind: 'mc', p: 'Nghe câu hỏi và ba câu trả lời, rồi chọn.', audio: 'Woman: What time does the last bus leave? Man: A. At a quarter to eleven. B. From the main station. C. No, I came by taxi.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 0, ex: 'What time hỏi giờ: At a quarter to eleven (10 giờ 45). Câu C bắt đầu bằng No nên loại ngay.' },
             { kind: 'mc', p: 'Nghe câu hỏi và ba câu trả lời, rồi chọn.', audio: 'Man: Who left this umbrella here? Woman: A. It will rain tonight. B. On the left side. C. I think it belongs to Peter.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 2, ex: 'It belongs to Peter: của Peter, nên Peter để lại. Câu A đánh lừa bằng rain, câu B lặp lại từ left với nghĩa khác (bên trái).' },
-            { kind: 'mc', p: 'Nghe câu hỏi và ba câu trả lời, rồi chọn.', audio: 'Woman: What is the problem with the copier? Man: A. Two cups, please. B. It keeps running out of ink. C. Yes, on the second floor.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 1, ex: 'Hỏi máy photocopy bị gì: It keeps running out of ink (cứ hết mực hoài). Câu A dùng cups để gợi tới coffee, nghe gần giống copier.' },
+            { kind: 'mc', p: 'Nghe câu hỏi và ba câu trả lời, rồi chọn.', audio: 'Woman: What is the problem with the copier? Man: A. A cup of coffee, please. B. The paper keeps getting stuck. C. Yes, on the second floor.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 1, ex: 'Hỏi máy photocopy bị gì: The paper keeps getting stuck (giấy cứ bị kẹt). Câu A dùng coffee, nghe gần giống copier.' },
             { kind: 'cat', p: 'Câu trả lời này đi với câu hỏi nào?', groups: [['Who', ['My assistant did.', 'The IT team.']], ['What time', ['At noon.', 'Half past six.']], ['Where', ['Next to the lobby.', 'On the top floor.']]], ex: 'Who: người, phòng ban. What time: giờ. Where: nơi chốn.' },
             { kind: 'tb', look: 'table', p: 'Nghe tin nhắn rồi điền bảng, mỗi ô một từ hoặc một giờ', audio: 'Hi, this is Laura from the design team. The client wants to change the color of the logo to green. Can you meet me at two o\'clock to talk about it?', title: 'Phone message', head: ['Question', 'Answer'], rows: [['Who called?', '{{1}}'], ['What color does the client want?', '{{2}}'], ['What time is the meeting?', '{{3}}']], blanks: [['Laura', ['laura'], []], ['green', [], []], ['2:00', ['two', "two o'clock", '2', '2 pm', '2 p.m.', '2:00 p.m.', '14:00', '2h', '2 giờ'], []]], ex: 'This is Laura; change the color to green; meet me at two o\'clock.' }
           ] }

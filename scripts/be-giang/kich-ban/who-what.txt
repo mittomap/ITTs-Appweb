@@ -21,7 +21,7 @@ dâu: Câu A, B hay C?
 == w1a | By Friday trả lời cho When | no | Bạn chọn câu A
 bảng: By Friday trả lời cho When
 +x By Friday
-dâu buồn: Trật rồi. [[By Friday]] là trước thứ Sáu, dùng để trả lời câu hỏi [[When.]]
+dâu buồn: Chưa đúng rồi. [[By Friday]] là muộn nhất thứ Sáu, dùng để trả lời câu hỏi [[When.]]
 +v The office manager
 dâu vui: Hỏi [[Who]] thì tìm người: [[The office manager.]]
 
@@ -33,7 +33,7 @@ dâu mừng: Được đó! Hỏi [[Who,]] trả lời bằng người: [[The of
 == w1c | In the storage room trả lời cho Where | no | Bạn chọn câu C
 bảng: Câu này trả lời cho Where
 +x In the storage room
-dâu buồn: Trật rồi. [[In the storage room]] là nơi chốn, dùng để trả lời câu hỏi [[Where.]]
+dâu buồn: Chưa đúng rồi. [[In the storage room]] là nơi chốn, dùng để trả lời câu hỏi [[Where.]]
 +v The office manager
 dâu vui: Hỏi [[Who]] thì tìm người: [[The office manager.]]
 
@@ -70,10 +70,10 @@ dâu: Đề rất thích dùng từ nghe na ná nhau. [[Copy, coffee.]]
 dâu ngạc nhiên: Người ta hỏi về bản sao mà đáp án nói cà phê, là bẫy đó.
 cảnh: văn phòng
 đào: [[What did you copy for the meeting?]] = Bạn đã sao tài liệu gì cho cuộc họp?
-cam: [[A. The sales report. B. Yes, a large coffee.]]
+cam: [[A. The sales report. B. Yes, a large coffee. C. In the meeting room.]]
 cảnh: lớp
 bảng: Câu nào đúng?
-dâu nghĩ: Câu A hay câu B?
+dâu nghĩ: Câu A, B hay C?
 
 == w3a | Coffee là bẫy âm | no | Bạn chọn câu B
 bảng: Coffee là bẫy âm
@@ -85,7 +85,14 @@ dâu vui: Câu đúng là: [[The sales report.]]
 == w3b | Không dính bẫy | ok | Bạn chọn câu A
 bảng: Không dính bẫy
 +v The sales report.
-dâu mừng: Khá đó! Không dính bẫy. Sao cái gì? [[The sales report.]]
+dâu mừng: Khá đó! Không dính bẫy. Sao tài liệu gì? [[The sales report.]]
+
+== w3c | In the meeting room trả lời cho Where | no | Bạn chọn câu C
+bảng: Câu này trả lời cho Where
++x In the meeting room.
+dâu buồn: Chưa đúng rồi. [[Meeting]] có trong câu hỏi, nhưng [[in the meeting room]] là nơi chốn.
++v The sales report.
+dâu vui: Hỏi [[What]] thì tìm đồ vật: [[The sales report.]]
 
 == w4 | Hai việc cần nhớ
 bảng: Hai việc cần nhớ
@@ -93,4 +100,4 @@ bảng: Hai việc cần nhớ
 dâu: Nhớ hai việc thôi. Một, nghe thật kỹ hai từ đầu tiên của câu hỏi.
 + 2. {k:Who, What} không đi với {k:Yes / No}
 dâu: Hai, hỏi [[Who, What]] mà đáp án bắt đầu bằng [[Yes]] hoặc [[No]] thì loại ngay.
-dâu vui: Xong rồi đó. Qua phần luyện tập, đừng làm Dâu thất vọng nha.
+dâu vui: Xong rồi đó. Dâu chờ bạn ở phần luyện tập nha.

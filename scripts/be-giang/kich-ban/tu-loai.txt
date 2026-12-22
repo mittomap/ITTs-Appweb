@@ -140,6 +140,7 @@ cam: Mẹo nhỏ của Cam là nhìn đuôi. [[Movement, information]] là danh 
 cam: [[Useful, active]] là tính từ.
 + {r:-ly}  thường là trạng từ
 cam: Còn đuôi ly thường là trạng từ, như [[quickly.]]
+cam: Đuôi chỉ là gợi ý thôi nha. [[Proposal]] có đuôi al mà là danh từ đó.
 cam nghĩ: Trong bốn từ sau, từ nào là danh từ?
 
 == m5a | Hai danh từ cần tìm | no | Còn nhầm hoặc còn thiếu
@@ -208,8 +209,8 @@ hình: 🙋
 cam: Trước khi chọn đáp án, bạn hỏi mình ba câu nhé.
 + 1. Ngay sau có danh từ?  →  {a:tính từ}
 cam: Một. Ngay sau chỗ trống có danh từ không? Có thì chọn tính từ.
-+ 2. Phía trước là the, a, an?  →  {n:danh từ}
-cam: Hai. Phía trước là [[the, a,]] hay [[an]] thì chọn danh từ.
++ 2. Có the, a, an, sau trống?  →  {n:danh từ}
+cam: Hai. Phía trước là [[the, a, an,]] mà phía sau không có danh từ, thì chọn danh từ.
 + 3. Làm như thế nào?  →  {r:trạng từ}
 cam: Ba. Từ này cho biết việc được làm như thế nào? Đó là trạng từ.
 cam chào: Vậy là xong phần một. Hẹn gặp bạn ở phần sau nhé!

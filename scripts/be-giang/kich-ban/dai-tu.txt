@@ -5,7 +5,7 @@ giảng viên: đào
 == d1 | He, him, his khác nhau chỗ nào?
 cảnh: văn phòng
 cam: [[Is this Tom's phone?]] = Đây là điện thoại của Tom à?
-dâu: [[Yes, it's his. Please give it to him.]] = Ừ, của anh ấy. Đưa cho anh ấy giúp mình.
+dâu: [[Yes, it's his. Please call him.]] = Ừ, của anh ấy. Bạn gọi anh ấy giúp mình nhé.
 cảnh: lớp
 bảng: He, him, his
 đào chào: Chào bạn, Bé Đào đây. Cùng nói về Tom mà lúc thì [[his,]] lúc thì [[him.]]
@@ -13,6 +13,8 @@ bảng: He, him, his
 đào: Đứng trước động từ thì dùng [[he.]] [[He called the client.]]
 + I {v:called} {n:him}.
 đào: Đứng sau động từ thì dùng [[him.]] [[I called him.]]
++ {a:his} {n:phone}
+đào: Còn [[his phone]] là điện thoại của anh ấy. Nói gọn thì là [[It's his.]]
 đào nghĩ: Bạn chọn từ cho câu sau nhé.
 
 == d1a | They đứng trước động từ | no | Bạn chọn they
@@ -47,7 +49,7 @@ hình: 🔑 📓
 == d2a | Nhìn xem sau đó có danh từ không | no | Bạn chạm chưa đúng từ
 bảng: Sau đó có danh từ không?
 +x {n:hers} {n:laptop}
-đào buồn: Từ đó đúng rồi bạn. Bạn nhìn chỗ trước [[laptop.]]
+đào buồn: Từ bạn chạm không sai đâu. Bạn nhìn từ đứng trước [[laptop]] nhé.
 +v {a:her} {n:laptop}
 đào vui: Có danh từ [[laptop]] theo sau, nên phải là [[her laptop.]]
 

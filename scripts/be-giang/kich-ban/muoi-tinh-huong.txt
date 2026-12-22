@@ -33,7 +33,7 @@ bảng: Tình huống 3
 hình: 🪑 🚚
 dâu nghĩ: Bạn chạm vào từ cho biết thời gian nhé.
 
-== g4 | Vì sao đi muộn?
+== g4 | Vì sao tàu trễ?
 cảnh: nhà ga
 đào: [[Why is the train late?]] = Vì sao tàu trễ?
 cam buồn: [[Because of the heavy rain.]] = Vì mưa lớn.
@@ -89,9 +89,9 @@ dâu nghĩ: Bạn điền lại tin nhắn cho đồng nghiệp nhé.
 
 == g10 | Tình huống cuối
 cảnh: nhà ga
-đào: [[Which platform does the Da Nang train leave from?]] = Tàu đi Đà Nẵng ở đường ray số mấy?
+đào: [[Which platform does the Da Nang train leave from?]] = Tàu đi Đà Nẵng ở sân ga số mấy?
 cam: [[Platform five. Hurry, it leaves in ten minutes!]] = Số năm. Nhanh lên, mười phút nữa tàu chạy!
 cảnh: lớp
 bảng: Tình huống 10
 hình: 🚆 5️⃣
-dâu vui: Câu cuối rồi đó. Tàu đi Đà Nẵng ở đường ray số mấy?
+dâu vui: Câu cuối rồi đó. Tàu đi Đà Nẵng ở sân ga số mấy?
