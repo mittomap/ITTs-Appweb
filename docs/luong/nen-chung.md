@@ -1,0 +1,65 @@
+# Luồng nền chung
+
+> Luồng của repo [app]. Bảng chọn luồng, file dùng chung, quy ước giữa các luồng: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy.
+
+Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ tay, Đăng ký thi, build, CI. Việc ở đây ảnh hưởng mọi luồng: làm gọn, đẩy sớm.
+
+## Bản đồ thư mục
+
+| Đường dẫn | Lo việc gì |
+|---|---|
+| `dev.html` | Khung app nạp từng file nguồn; sửa danh sách `<script>` ở đây khi thêm file JS |
+| `index.html`, `mentor.html`, `version.json`, `dist/` | SINH RA bởi `build.sh`, không sửa tay |
+| `admin.html` | Khung trang quản trị (sửa tay được). Mỗi lần build đổi số phiên bản `?v=` / tên `dist/` trong `admin.html`, `dev.html`, `src/js/app.js` và tự `git add`: diff ở 3 file này sau build là bình thường |
+| `content-data.js` | Nội dung đã xuất bản từ admin (`{}` = dùng nội dung gốc trong code) |
+| `src/css/app.css` | Toàn bộ giao diện app học viên |
+| `src/js/*.js` | Lõi và tính năng dùng chung (bảng Lõi bên dưới + file từng luồng) |
+| `src/js/views/*.js` | Từng trang học viên (bảng Trang bên dưới + file từng luồng) |
+| `src/js/data/*.js` | Nội dung và cài đặt (bảng Dữ liệu bên dưới + file từng luồng) |
+| `src/admin/` | `admin.js` (menu `SECTIONS`, mọi trang quản trị, Cổng Mentor), `studio.js` + `studio.css` (trình soạn `#/soan/...`), `import-parse.js` (tách Word/Excel/văn bản), `admin.css`, `guard.js` (chống trang trắng), `flag*.js` |
+| `scripts/` | `build.sh`, `split-sessions.js` (build gọi), test Playwright (`smoke-test.js`, `url-test.js`, `mentor-e2e.js` (buổi Mentor hai phía, máy chủ giả + Zoom giả, docs/11 mục 5), `rl-test.js`, `pace-test.js`, `filter-jump-test.js`, `cover*-test.js`, `float-audit.js`), `check-sessions.js`, `para-coverage.js`, `import-content.js`, `adblock-lists.js` + `fixtures/`, `viec-kem-theo.js` (in việc kèm theo theo file vừa đổi) |
+| `scripts/guidebook/` | Dựng Sổ tay bằng ảnh → `huong-dan/` và `src/js/data/guidebook-shots.js` (README riêng trong thư mục) |
+| `scripts/apps-script/` | `mentor.gs` (máy chủ chạy thử Hỏi Mentor trên Google Apps Script), `sync.js` (workflow `apps-script.yml` dùng) |
+| `scripts/demo-video/` | Quay video giới thiệu: **TẠM DỪNG**, không đụng |
+| `huong-dan/` | Sổ tay bằng ảnh bản in, SINH RA |
+| `assets/` | Logo, favicon; `mentor/` = âm thanh phòng Mentor (chuông, câu gọi, báo tới lượt) + ảnh Mentor mẫu `mentor-1.png`, `mentor-2.png` |
+| `.github/workflows/` | `ci.yml` (smoke test → đưa `main` sang nhánh Pages `claude/project-thread-hwxu91`), `apps-script.yml` (đẩy `mentor.gs` + file nhận form của repo web lên Apps Script) |
+
+## Lõi `src/js/`
+
+| File | Việc |
+|---|---|
+| `auth.js` | Đăng nhập bản demo (nạp ĐẦU TIÊN): tài khoản `demo`/`admin` (mật khẩu 12345), tài khoản tự tạo, phiên riêng từng tab, tách dữ liệu học viên theo tài khoản; `A.auth` (docs/02 mục 14c, docs/03 mục 8b) |
+| `login.js` | Hộp Đăng nhập / Tạo tài khoản (`A.loginDlg`), trang cần đăng nhập (`A.loginWall`), khách làm thử (`A.guestCan`) |
+| `app.js` | Định tuyến hash (bảng route ở đầu file = nguồn đúng nhất cho URL), khung app, vẽ lại trang |
+| `routes.js` | Tạo link `A.url.*`, đọc link, đổi link cũ → mới |
+| `util.js` | `A.icon` (bộ line icon), `A.pageHead` (khối đầu trang), linh vật, đọc to |
+| `store.js` | Tiến độ học trong `localStorage 'itts-app-v1'` |
+| `tour.js` | Tour hướng dẫn, mẹo lần đầu (dữ liệu `A.TOUR` trong `data/settings.js`, `A.ADMIN_TOUR` trong `data/admin-tour.js`) |
+| `guidebook.js` | Sổ tay hướng dẫn bằng ảnh (`#/so-tay`, admin) |
+| `buddy.js`, `bubble.js`, `tutor.js` | Ba bé (`A.BUDDIES`), bong bóng lời bé (`A.BUBBLES`), bé nổi mở Hỏi Mentor |
+| `titles.js`, `xp.js`, `streak.js` | Danh hiệu, bảng XP, lịch chuỗi ngày |
+| `demo.js` | Dữ liệu mẫu tự làm mới mỗi ngày |
+| `report.js`, `dialog.js`, `navgrip.js`, `update.js`, `art.js` | Phản ánh, hộp thoại chung, núm kéo sidebar, nhắc tải lại bản mới, tranh SVG |
+
+## Trang
+
+| URL | Hàm | File |
+|---|---|---|
+| `#/` Trang chủ, `#/khoa-hoc`, `#/khoa-hoc/<mã>`, `#/tien-do`, `#/ho-so[/ban-dong-hanh]` | `home`, `courses`, `course`, `progress`, `profile` | `views/pages.js` |
+| `#/ho-so/danh-hieu` | `titles` | `titles.js` |
+| `#/so-tay[/<trang>]` | `guidebook` | `guidebook.js` |
+| `#/dang-ky-thi[/moi\|/<mã>\|/<mã>/sua]` | `examReg*` | `views/examreg.js` |
+
+## Dữ liệu
+
+| Dữ liệu | File |
+|---|---|
+| Cài đặt chung: `A.RULES`, `A.DISPLAY`, `A.CONTACT`, `A.CONSULT` (Được tư vấn trước, web cũng dùng), `A.PAYMENT`, `A.HINTS`, `A.MENTOR_ROOM`, `A.COURSE_TITLES`, `A.UI_TEXT`, `A.UI_EDITS`, `A.TOUR` | `settings.js` |
+| Đơn vị, lịch thi `A.EXAM_CENTERS`, `EXAM_SESSIONS` | `examreg.js` |
+| Tour quản trị, Sổ tay | `admin-tour.js`, `guidebook.js`, `guidebook-shots.js` (SINH RA) |
+
+## Docs và test
+
+- docs/02 mục 11, 12, 14, 14c, 16 đến 22; docs/03 mục 3 đến 5a (build, test, đăng, CI), 7 (URL), 8 (`localStorage`), 8b (đăng nhập demo), 9 (trang trắng), 11, 13 (tour, danh hiệu).
+- `smoke-test.js` luôn chạy; `url-test.js` khi đụng URL; `float-audit.js` khi đụng phần nổi.

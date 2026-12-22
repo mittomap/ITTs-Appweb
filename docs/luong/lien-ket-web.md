@@ -1,0 +1,14 @@
+# Liên kết app ↔ web giới thiệu
+
+> Luồng của repo [app]. Bảng chọn luồng, file dùng chung, quy ước giữa các luồng: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy.
+
+Repo web: `itts-app-web-info`. Đọc file này khi đổi khóa, giá, route, class hay giao diện mà web dùng lại.
+
+- Dữ liệu chảy **app → web**; code web không ghi gì vào repo này. Workflow `dong-bo-app.yml` của repo web (mỗi sáng 8:00 giờ VN khi `main` app có commit mới, hoặc bấm tay) lấy `main` của repo này, chạy `scripts/sync-from-app.js` bên web: mở **`index.html` đã build** trong Chromium, đọc `window.App` (khóa, giá `APP_PLANS`, `EARLY`, `CONTACT`, `CONSULT`, `BUDDIES`, `VSTEP_FORMAT`... kể cả phần admin đã xuất bản trong `content-data.js`) vào `src/app-data.json` của web, chụp ảnh app (`SHOTS`, ẩn phần tử theo `HIDE`), chép `src/admin/admin.css` sang `assets/admin/admin.css` của web. `record-clips.js`, `og-image.js` bên web cũng mở app. ⇒ Sửa `src/` mà chưa `build.sh` thì web không thấy.
+- Trang web còn đọc trực tiếp `content-data.js` đang chạy của app (Early bird) qua `appUrl`.
+- Vì vậy: đổi tên biến dữ liệu trên, đổi route hay class mà `sync-from-app.js` / `record-clips.js` dùng (vd. `#/luyen-tap/doc/<đề>/khong-bam-gio`, `.adm-menu`, `.chip-adm`, `.tutor-fab`), đổi `admin.css` → kiểm repo web có hỏng theo không.
+- Giá, Early bird, liên hệ, bé, cấu trúc đề: sửa ở **admin app**, web tự theo (riêng Early bird, Quản trị web có chế độ "Web tự đặt" / "Tắt trên web", `earlyWeb` bên web). Chữ, khối, hỏi đáp của web: sửa ở **Quản trị web** (repo web), không ở đây.
+- Trùng tên giữa hai admin, đừng nhầm: "Yêu cầu tư vấn" (admin app: `A.consults()` trên máy; Quản trị web: bảng `web_leads`), "Tổng quan", "Sửa trực tiếp", "Early bird"; trùng tên file `admin.js`, `admin.css`, `render.js`, `build.sh` (app) và `build.js` (web; app cũng có `scripts/guidebook/build.js`).
+- Chiều ngược duy nhất: `apps-script.yml` của repo này checkout repo web để lấy `scripts/google-apps-script.gs` (file nhận form) rồi đẩy chung với `mentor.gs` lên Apps Script. Workflow chạy khi đẩy `scripts/apps-script/**` của app, mỗi sáng 8:15 giờ VN, hoặc bấm tay; sửa file đó bên web thì chờ lượt 8:15 hoặc bấm tay.
+- Tên repo: GitHub không phân biệt hoa thường (`ITTs-Appweb` trong workflow = `itts-appweb`), nhưng thư mục clone trên máy Linux là `itts-appweb`.
+- Kỳ thi mới (TOEIC): bên web nhiều chỗ cũng viết cứng VSTEP, APTIS; danh sách ở `docs/luong/trang-ban-hang.md` của repo web.

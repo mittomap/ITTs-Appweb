@@ -4,9 +4,21 @@
 > **KHÔNG phải** web giới thiệu thetutors.edu.vn: web nằm ở repo **mittomap/itts-app-web-info** ([web], có `CLAUDE.md` riêng).
 > "Web" anh nói mặc định là web giới thiệu. "Quản trị web" là admin của web giới thiệu, không phải `admin.html` ở đây.
 
-Đọc tiếp: **[docs/00-so-do-tri-thuc.md](docs/00-so-do-tri-thuc.md)** (việc gì sửa file nào, đọc docs nào).
+Đọc tiếp: **[docs/00-so-do-tri-thuc.md](docs/00-so-do-tri-thuc.md)** để **chọn luồng**, rồi mở **đúng một file** trong `docs/luong/` (việc gì sửa file nào, đọc docs nào):
 
-**Tiết kiệm token (anh dặn, bắt buộc):** đi từ sơ đồ tới đúng file, không dò cả repo. Không đọc trọn file dài (docs/02 hơn 1.000 dòng, `admin.js`, `app.css`...): `grep -n` tên trong sơ đồ rồi đọc đoạn quanh đó. Lệnh in nhiều thì cắt bằng `| head`, `| tail`, `| cut -c1-200`; không in `git diff` của `dist/`, `dev.html`, `index.html`. Test lỗi thì chạy lại phần lỗi. Sơ đồ sai hay thiếu chỗ mình vừa phải tự dò thì sửa sơ đồ luôn trong lần đẩy đó.
+| Luồng | File |
+|---|---|
+| Học VSTEP, APTIS (chung cấu trúc) | `docs/luong/hoc-vstep-aptis.md` |
+| Học TOEIC (video tương tác) | `docs/luong/hoc-toeic.md` |
+| Trang bán, giá, thanh toán, trang khách | `docs/luong/ban-khoa.md` |
+| Hỏi Mentor, Cổng Mentor | `docs/luong/hoi-mentor.md` |
+| Trang quản trị app | `docs/luong/quan-tri.md` |
+| Khung app, tài khoản, bé, tour, build, CI | `docs/luong/nen-chung.md` |
+| Web phải theo app chỗ nào | `docs/luong/lien-ket-web.md` |
+
+**Nhiều thread cùng lúc:** mỗi thread giữ một luồng, tính năng mới để ở file riêng của luồng; sửa file chung (`pages.js`, `account.js`, `settings.js`, `admin.js`, `app.css`...) thì theo luật ở docs/00 mục 3.
+
+**Tiết kiệm token (anh dặn, bắt buộc):** đi từ sơ đồ tới đúng luồng, đúng file, không đọc hết các luồng, không dò cả repo. Không đọc trọn file dài (docs/02 hơn 1.000 dòng, `admin.js`, `app.css`...): `grep -n` tên trong sơ đồ rồi đọc đoạn quanh đó. Lệnh in nhiều thì cắt bằng `| head`, `| tail`, `| cut -c1-200`; không in `git diff` của `dist/`, `dev.html`, `index.html`. Test lỗi thì chạy lại phần lỗi. Sơ đồ sai hay thiếu chỗ mình vừa phải tự dò thì sửa sơ đồ luôn trong lần đẩy đó.
 
 ## Lệnh
 
@@ -27,16 +39,16 @@ Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.htm
 1. `git fetch origin main && git merge origin/main` ngay trước khi đẩy (nhiều thread song song). Xung đột ở `index.html`, `admin.html`, `mentor.html`, `dev.html`, `version.json`, `dist/`: lấy bản nào cũng được rồi chạy lại `build.sh`.
 2. `build.sh` → `smoke-test.js` → commit → `git push origin HEAD:main` và `git push origin HEAD:claude/project-thread-hwxu91` (GitHub Pages chạy từ nhánh này; CI `ci.yml` cũng tự đưa sau khi smoke qua). Không mở PR.
 3. Đăng artifact app `LSCkJMtjztdv6jK8soFxGh` (và artifact admin `3hkMLTCkHBXALd3whKPkYc` nếu đổi admin) từ bản đã gộp main. Danh sách file: docs/03 mục 5.
-4. Cùng lần đẩy: cập nhật docs/ (02 tính năng, 03 vận hành, 04 việc dev còn làm), tour (`src/js/tour.js`, `TOUR` trong settings), Sổ tay nếu đổi giao diện; **đổi cấu trúc (thêm/bỏ/đổi tên file, thư mục, trang, mục admin) thì sửa luôn docs/00-so-do-tri-thuc.md và file này**.
-5. Đổi tính năng / giao diện học viên → kiểm web giới thiệu có phải sửa theo không (repo web đọc `index.html` đã build của app, ảnh chụp; docs/00 mục 8). Báo cáo có mục "Web giới thiệu" và danh sách file docs/ đã sửa.
+4. Cùng lần đẩy: cập nhật docs/ (02 tính năng, 03 vận hành, 04 việc dev còn làm), tour (`src/js/tour.js`, `TOUR` trong settings), Sổ tay nếu đổi giao diện; **đổi cấu trúc (thêm/bỏ/đổi tên file, thư mục, trang, mục admin) thì sửa luôn file luồng trong docs/luong/ (và docs/00, file này nếu đổi luồng, file chung)**.
+5. Đổi tính năng / giao diện học viên → kiểm web giới thiệu có phải sửa theo không (repo web đọc `index.html` đã build của app, ảnh chụp; docs/luong/lien-ket-web.md). Báo cáo có mục "Web giới thiệu" và danh sách file docs/ đã sửa.
 
 ## Nguyên tắc tóm tắt (đầy đủ: docs/10)
 
 - Dùng lại thành phần sẵn có (nút, popup, thẻ, `A.pageHead`, `.sh-seg`, line icon `A.icon`); không tạo kiểu mới khi đã có mẫu.
 - Không viền màu / vạch màu để nhấn; dùng nền nhạt, chấm màu, nhãn chữ. Mỗi vùng một điểm nhấn.
 - Chữ viết theo giọng văn The Tutors (docs/10 mục 19): tên thương hiệu là **The Tutors** (câu nguồn gốc "đội ngũ giáo viên IELTS The Tutors" là cố ý, giữ); xưng "bạn"; không hứa chắc, không thúc ép; phòng Mentor gọi "Mentor", không "Thầy".
-- Không class/id bắt đầu bằng `ad-`, `ads`, `banner`... (tiện ích chặn quảng cáo ẩn mất). Trang quản trị, Cổng Mentor dùng `qtr-`, trình soạn `st-`; `qt-` là của dạng câu hỏi (docs/00 mục 6).
+- Không class/id bắt đầu bằng `ad-`, `ads`, `banner`... (tiện ích chặn quảng cáo ẩn mất). Trang quản trị, Cổng Mentor dùng `qtr-`, trình soạn `st-`; `qt-` là của dạng câu hỏi (docs/00 mục 7).
 - Mọi chữ / nội dung mới phải sửa được trong admin (thêm vào `src/js/data/settings.js` hoặc dữ liệu tương ứng + ô trong `src/admin/admin.js`), không code cứng. Nháp cũ phải mở được: thiếu khóa mới thì tự điền mặc định.
-- Giao diện hợp từng loại học viên (chỉ VSTEP, chỉ APTIS, cả hai, chưa mua gì).
+- Giao diện hợp từng loại học viên (chỉ một kỳ thi VSTEP / APTIS / TOEIC, nhiều kỳ thi, chưa mua gì).
 - Thay đổi giao diện / luồng: người duyệt độc lập (subagent mới) soát trước khi báo; tự chụp ảnh máy tính + điện thoại.
 - Không dùng công cụ remote-browser; kiểm bằng Playwright headless. Video giới thiệu (`scripts/demo-video/`) đang TẠM DỪNG.

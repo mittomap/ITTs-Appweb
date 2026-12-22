@@ -5,7 +5,7 @@ Bộ tài liệu cho đội phát triển tiếp nhận bản demo app luyện t
 
 | # | Tài liệu | Dùng để |
 |---|---|---|
-| 0 | [Sơ đồ tri thức](00-so-do-tri-thuc.md) | Đọc đầu tiên: việc gì sửa file nào, trang nào nằm ở file nào, đọc docs nào; ranh giới app và web giới thiệu. Kèm `CLAUDE.md` ở gốc repo |
+| 0 | [Sơ đồ tri thức](00-so-do-tri-thuc.md) | Đọc đầu tiên để chọn luồng; mỗi luồng một file trong `luong/` (học VSTEP / APTIS, học TOEIC, bán khóa, Hỏi Mentor, quản trị, nền chung, liên kết web): việc gì sửa file nào, đọc docs nào. Kèm `CLAUDE.md` ở gốc repo |
 | 1 | [Biên bản bàn giao](01-bien-ban-ban-giao.md) | Biết đã làm gì, đang chạy ở đâu, trạng thái hiện tại |
 | 2 | [Ghi chú tính năng](02-ghi-chu-tinh-nang.md) | Tra từng tính năng: mô tả, file chính, dữ liệu, giới hạn |
 | 3 | [Mô tả vận hành](03-mo-ta-van-hanh.md) | Build, test, đăng bản mới, cập nhật nội dung, xử lý sự cố, URL, dữ liệu |

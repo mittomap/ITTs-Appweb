@@ -119,7 +119,7 @@ git push origin main:claude/project-thread-hwxu91   # không bắt buộc nữa:
 - **Artifact app** (`LSCkJMtjztdv6jK8soFxGh`): đăng các file của bản đã gộp `main`: `index.html`, `admin.html`, `dev.html`, `content-data.js`, `version.json`, `assets/*`, `dist/app-<V>.*`, `dist/hv-<V>.js`, `dist/bai-<V>.js` mới, `src/**` (cần cho `dev.html` và admin).
 - **Artifact admin** (`3hkMLTCkHBXALd3whKPkYc`, khi có đổi admin): `index.html` = `admin.html` nhưng thay `src/admin/flag.js` bằng `src/admin/flag-standalone.js`; `app.html` = bản sao `index.html` của app (khung xem trước của trình soạn); kèm `dist/app-<V>.*`, `dist/hv-<V>.js`, `dist/bai-<V>.js` (khung xem trước `app.html` dùng), `content-data.js`, `assets/*`, `src/admin/*`.
 - Không đăng từ nhánh riêng chưa gộp `main`.
-- **Đổi cấu trúc** (thêm, bỏ, đổi tên file, thư mục, trang, mục admin, biến dữ liệu, workflow): sửa luôn `docs/00-so-do-tri-thuc.md` và `CLAUDE.md` trong cùng lần đẩy, để thread sau tìm đúng chỗ mà không phải đọc lại cả repo.
+- **Đổi cấu trúc** (thêm, bỏ, đổi tên file, thư mục, trang, mục admin, biến dữ liệu, workflow): sửa luôn file luồng trong `docs/luong/` (và `docs/00-so-do-tri-thuc.md`, `CLAUDE.md` nếu đổi luồng, file chung) trong cùng lần đẩy, để thread sau tìm đúng chỗ mà không phải đọc lại cả repo.
 
 ## 5a. CI/CD (GitHub Actions, từ 16/12/2026)
 

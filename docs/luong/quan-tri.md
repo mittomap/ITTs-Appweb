@@ -1,0 +1,35 @@
+# Luồng trang quản trị app
+
+> Luồng của repo [app]. Bảng chọn luồng, file dùng chung, quy ước giữa các luồng: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy.
+
+`admin.html`, trình soạn nội dung, nháp và xuất bản. **Không phải** Quản trị web (repo web).
+
+## File
+
+| File | Việc |
+|---|---|
+| `admin.html` | Khung trang (sửa tay được); build tự đổi số phiên bản |
+| `src/admin/admin.js` | Menu `SECTIONS`, mọi trang quản trị, cả Cổng Mentor |
+| `src/admin/studio.js`, `studio.css` | Trình soạn `#/soan/...` |
+| `src/admin/import-parse.js` | Tách Word, Excel, văn bản khi dán nhanh |
+| `src/admin/admin.css` | Kiểu trang quản trị; **web chép file này** |
+| `src/admin/guard.js`, `flag.js`, `flag-standalone.js` | Chống trang trắng; cờ chế độ (bản thường, bản artifact) |
+| `content.js` | Áp nội dung admin (bản xuất bản + nháp); danh sách khóa dữ liệu admin sửa được (`KEYS`) |
+| `adminmode.js`, `liveedit.js`, `pv.js` | Nút Quản trị trên app, Sửa trực tiếp chữ/ảnh (`A.UI_EDITS`), liên kết hai chiều app ↔ trình soạn |
+
+## Cách làm
+
+- Menu: hằng `SECTIONS` trong `admin.js` (11 nhóm, nhóm cuối là Cổng Mentor; đếm lại bằng `grep -o "{ g: '" src/admin/admin.js`). Danh sách nhóm và trang: docs/02 mục "Menu quản trị theo việc". Tên cũ → mới: `OLD_NAMES`.
+- Thêm cài đặt mới sửa được: thêm giá trị mặc định ở file dữ liệu (thường `settings.js`), thêm khóa vào `KEYS` của `content.js` nếu là biến mới, thêm ô ở mục tương ứng trong `admin.js`. Nháp cũ thiếu khóa phải tự điền mặc định (smoke test mở nháp `scripts/fixtures/admin-draft-15-12.json`).
+- Trình soạn buổi / đề / câu: `studio.js` (`#/soan/khoa-hoc/<mã>`...). Dán nhanh từ Word/Excel: `import-parse.js`; nhập file lớn: `scripts/import-content.js` + docs/05 (skill `itts-import-noi-dung`).
+- Cổng Mentor: cùng `admin.js`, chế độ Mentor bật bằng `flag-mentor.js`. Máy chủ chạy thử: `scripts/apps-script/mentor.gs`.
+- Tiền tố class: trang quản trị + Cổng Mentor (`admin.css`) `qtr-`; trình soạn (`studio.css`) `st-`; tour `tour-`, `tp-`; sổ tay ảnh `gb-`; `qt-` là của dạng câu hỏi (`qt.js`). Bước tour / chú thích sổ tay chỉ vào phần tử admin thì dùng selector `qtr-` (`A.fixSel` đổi selector cũ `ad-`). Không dùng `ad-`.
+
+## Thêm việc cho luồng khác
+
+Mỗi luồng tự thêm mục admin của mình: một dòng trong `SECTIONS`, phần còn lại ở file riêng trong `src/admin/` nếu dài hơn vài ô (nạp trong `admin.html`, thêm vào danh sách đăng artifact docs/03 mục 5). `mentor.html` sinh từ `admin.html` nên tự có theo.
+
+## Docs và test
+
+- docs/02 mục 22 đến 25, "Menu quản trị theo việc", "Bố cục admin mới"; docs/03 mục 6, 12; docs/05.
+- Tour quản trị `A.ADMIN_TOUR`, Hướng dẫn sử dụng `A.ADMIN_GUIDES` (`data/admin-tour.js`). Đổi admin thì đăng artifact admin.

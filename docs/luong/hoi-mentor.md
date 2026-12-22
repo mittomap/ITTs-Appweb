@@ -1,0 +1,24 @@
+# Luồng Hỏi Mentor, Cổng Mentor
+
+> Luồng của repo [app]. Bảng chọn luồng, file dùng chung, quy ước giữa các luồng: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy.
+
+Hàng chờ và phòng gặp Mentor qua Zoom, hai phía: học viên (`#/hoi-mentor`) và Mentor (`mentor.html`).
+
+| File | Việc |
+|---|---|
+| `mentorq.js` | Luật hàng chờ Hỏi Mentor qua Zoom (dùng chung app + admin + Cổng Mentor) |
+| `views/mentor.js` | Trang `#/hoi-mentor` (`A.views.mentor`) |
+| `tutor.js`, `bubble.js` | Bé nổi mở Hỏi Mentor, bong bóng lời |
+| `src/admin/admin.js` | Cổng Mentor và mục Mentor trong admin; tìm bằng `grep -n "mq[A-Z]\|mentorq\|mteam" src/admin/admin.js` |
+| `src/admin/flag-mentor.js` | Bật chế độ Mentor (nguồn, sửa tay); `mentor.html` SINH RA từ `admin.html` khi build |
+| `scripts/apps-script/mentor.gs` | Máy chủ chạy thử trên Google Apps Script; workflow `apps-script.yml` tự đẩy lên |
+| `A.MENTOR_ROOM` (`data/settings.js`) | Khung giờ, phòng, chữ, link máy chủ `/exec` ở `A.MENTOR_ROOM.api` |
+| `assets/mentor/` | Chuông, câu gọi, ảnh Mentor mẫu |
+
+Giá và gói Mentor (`A.MENTOR_PRICE`, `A.MENTOR`, `A.MENTOR_MONTHLY`) thuộc `luong/ban-khoa.md`.
+
+## Docs và test
+
+- **docs/11** (ma trận tình huống hai phía, sửa cùng lần đẩy), docs/07 (đặc tả), docs/08 (nối Zoom), docs/10 mục 12, 24; docs/02 mục 15 đến 15d.
+- `node scripts/mentor-e2e.js` (hai phía cùng lúc, khoảng 8 phút; smoke-test tự gọi khi có đổi phần Mentor).
+- Gọi học viên là "bạn", gọi "Mentor", không "Thầy".

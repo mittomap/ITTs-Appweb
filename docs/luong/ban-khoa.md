@@ -1,0 +1,43 @@
+# Luồng trang bán, giá, thanh toán
+
+> Luồng của repo [app]. Bảng chọn luồng, file dùng chung, quy ước giữa các luồng: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy.
+
+Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, giỏ hàng, thanh toán, Trang chủ của khách. Một nơi bán chung cho **mọi** kỳ thi (VSTEP, APTIS, TOEIC).
+
+> **Đang làm (22/12/2026):** trang bán theo đầu ra (chọn mục tiêu, trình độ, ngày thi, thời gian học; ước tính khả năng đạt; bài Kiểm tra đầu vào mẫu; mọi tham số trong admin). Bản vẽ: artifact `XTCacWTgb1iU7PBSikkapR`. Lên thật thì thread đó ghi file, hàm vào đây. Nên để ở **file riêng** (vd. `src/js/views/goal.js`), không viết thêm vào `pages.js`.
+
+## Trang và hàm
+
+| Chỗ | Hàm | File |
+|---|---|---|
+| `#/khoa-hoc`, `#/khoa-hoc/<mã>` | `A.views.courses`, `A.views.course`; sơ đồ theo mục tiêu `A.courseMap` (`mapA`, `mapD`, `mapE`), thẻ `A.courseCard`, chi tiết `A.courseDetail`, giá trên thẻ `A.planPrice` | `views/pages.js` |
+| Trang chủ khách | `A.views.guestHome`, `A.guestExam`, `A.trialCourse` | `views/pages.js` |
+| Khung thử module ngay trên Trang chủ (khách, tài khoản chưa mua), dải 4 lối thử, khối 3 mức | `A.gTryMini`, `A.gModCard`, `A.gModsSection`, `A.gTryStrip`, `A.gTiers` | `views/gtry.js` |
+| `#/gio-hang`, `#/thanh-toan[/<mã>]`, `#/thanh-toan/don-hang/<mã>` | `cart`, `checkout`, `order` | `views/checkout.js` |
+| Hộp Mua thêm, gia hạn, module | `A.showShop`, `A.showRenew`, `A.showModule`, `A.showCombo` | `account.js` |
+| Tính tiền đơn hàng, mã giới thiệu | `A.orderCalc`, `A.findPromo` | `views/checkout.js` |
+
+## Dữ liệu
+
+| Dữ liệu | File |
+|---|---|
+| `A.COURSES`, `A.MAIN_COURSE` (= `vstep-b1`), `VSTEP_FORMAT`, `APTIS_FORMAT` | `courses.js` |
+| Lộ trình buổi `A.SYLLABUS`, lộ trình khóa `A.PATHS`, sơ đồ lộ trình trang Khóa học `A.COURSE_MAP` (kiểu tab kỳ thi A/D/E (F bỏ 18/12) + thanh xem thử `review`, thứ tự tab, khóa sắp có; khóa đi nhanh = trường `altOf`, cách học `way`, ảnh nhỏ `thumb` / `A.courseThumb` ở courses.js; vẽ ở pages.js `mapA/mapD/mapE/mapF`) | `roadmap.js`, `syllabus-aptis.js`; vẽ ở `A.courseMap` trong `views/pages.js` |
+| Gói, giá, Early bird, mã giới thiệu, Mentor | KHÔNG ở `data/`: `src/js/account.js`; module: `src/js/views/modules.js` |
+| **Chính sách khóa học** (tên khóa, buổi, thời lượng, học liệu, đầu vào, đầu ra, kiểm tra, điều kiện lên khóa, giá, thời hạn, Mentor): nguồn chuẩn, mọi nơi hiện, bản cũ / bản mới, bảng đối chiếu với Sheet sale | `docs/chinh-sach-khoa-hoc.md` |
+
+| File | Việc |
+|---|---|
+| `account.js` | Khóa đã mua, thời hạn, `A.APP_PLANS` (gói Khóa lẻ / Trọn bộ, giá), `A.EARLY` (Early bird), `A.PROMOS` (mã giới thiệu), `A.UPSELL`, `A.MENTOR`, `A.MENTOR_PRICE`, `A.MENTOR_MONTHLY` |
+
+Module: `A.MODULES`, `A.MODULE_PRICE` ở `views/modules.js`. Được tư vấn trước `A.CONSULT`, thanh toán `A.PAYMENT`: `data/settings.js`.
+
+## Giá
+
+Giá mua mới, nâng cấp trả chênh lệch, gia hạn đều tính trong `account.js` + `checkout.js`; không viết tay số tiền ở chữ. Sửa số ở admin › Bán hàng › Bảng giá. Web lấy giá theo: đổi xong phải đồng bộ web (`luong/lien-ket-web.md`).
+
+## Docs và test
+
+- docs/02: mục 13, 14, 14b, 14c và các mục "Cách bán mới", "Early bird", "Trang Khóa học", "Giá tự đồng bộ", "Sửa theo audit vòng 4" (`grep -n '^## ' docs/02*`).
+- docs/10 mục 31 (vẽ lộ trình), 32, 33 (đã mua thì đổi trạng thái), 34 (khách); `docs/chinh-sach-khoa-hoc.md`.
+- `cover-test.js`, `cover-levels-test.js` (bìa khóa), `filter-jump-test.js`, `url-test.js`. Soát đủ loại học viên: khách, chưa mua, chỉ VSTEP, chỉ APTIS, chỉ TOEIC (khi có), nhiều kỳ thi, hết hạn.

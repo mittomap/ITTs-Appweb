@@ -1,0 +1,51 @@
+# Luồng học VSTEP, APTIS
+
+> Luồng của repo [app]. Bảng chọn luồng, file dùng chung, quy ước giữa các luồng: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy.
+
+Buổi học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP và APTIS **chung một cấu trúc** (buổi → phần → trang câu hỏi; đề theo kỹ năng), chỉ khác dữ liệu, nên sửa một chỗ phải thử cả hai kỳ thi. TOEIC là luồng khác: `luong/hoc-toeic.md`.
+
+## Trang
+
+| URL | Hàm | File |
+|---|---|---|
+| `#/khoa-hoc/<mã>/buoi-N[/phan-M\|/tu-danh-gia]` | `lesson` | `views/lesson.js` (+ `notes.js` ngăn sổ tay) |
+| `#/khoa-hoc/<mã>/so-cau-sai` | `mistakes` | `views/mistakes.js` |
+| `#/lo-trinh` | `plan` | `views/plan.js` |
+| `#/luyen-tap`, `#/luyen-tap/<doc\|nghe\|viet\|noi\|core>/<đề>[/khong-bam-gio]` | `practice`, `exam` | `views/practice.js` |
+| `#/luyen-tap/luyen-nhanh`, `/dang-cau/<dạng>`, `/bai-mentor/<mã>` | `drill` | `views/qbank.js` (cả `A.QTYPES` dạng câu) |
+| `#/luyen-tap/so-cau-sai`, `#/thi-thu/so-cau-sai` | `wbook` | `views/wbook.js` |
+| `#/thi-thu`, `#/thi-thu/<đề>` | `mocks`, `mock` | `views/mock.js` (đề nhiều phần A2, APTIS: `views/mock-a2.js`) |
+| `#/module` | `more` | `views/modules.js` |
+| `#/module/tu-vung[/<topic>\|/so-tay]` | `vocab`, `vocabMine` | `views/vtopics.js`, `views/tools.js` |
+| `#/module/luyen-go[/<bài>]`, `/nghe-chep[/<bài>]` | `write` | `views/tools.js` |
+| `#/module/nhin-tranh[/<bộ>]` | `pic` | `views/modules.js` (cả `A.MODULES`, `A.MODULE_PRICE`) |
+| `#/module/shadowing[/<mã>]`, `/cau-mau[/<mã>]` | `shadow`, `phrases` | `views/modules2.js` |
+
+## Lõi của luồng
+
+| File | Việc |
+|---|---|
+| `qt.js` | Dạng bài tập (question templates), dùng tiền tố class `qt-` |
+| `rl.js` | Bài Đọc / Nghe dùng chung (đoạn liên quan, thanh số câu, đánh dấu) |
+| `pace.js`, `timing.js`, `examclock.js` | Đo nhịp học, nhận xét thời gian, đồng hồ thi chống gian lận |
+| `sessionsload.js` | Tải sau `dist/bai-<V>.js` |
+
+Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`). Buổi của khóa: `A.sessionsOf`, `A.findSession`, `A.courseHasLessons` (`data/vstep.js`). Quyền mở buổi: `A.courseAccess`, `A.sessionOpen`; kỳ thi được thấy: `A.myExams`, `A.startExam` (`views/pages.js`). Dạng trang trong buổi vẽ theo `q.kind` ở `views/lesson.js`.
+
+## Dữ liệu (`src/js/data/`)
+
+| Dữ liệu | File |
+|---|---|
+| Nội dung buổi khóa chính `A.VSTEP_SESSIONS` (vstep-b1) | `vstep.js` + `sessions-vstep-b1.js` |
+| Nội dung buổi khóa phụ `A.COURSE_SESSIONS[<mã>]` (tải sau ở bản đóng gói) | `sessions-vstep-{a2,b2}.js`, `sessions-aptis-{a2,b1,b1ft,b2}.js`. Khóa `vstep-b1ct`, `vstep-b2ct` (Cấp tốc) chưa có file nội dung buổi, chỉ có lộ trình trong `roadmap.js`. `vstep-ld` (Luyện đề) đã bỏ 17/12, `content.js` (`GONE`) tự lọc khỏi nháp cũ |
+| Đề luyện `A.PRACTICE` | `practice.js`, `practice2.js`, `extra.js`, `practice-aptis.js` |
+| Đề thi thử `A.MOCKS` | `mock1.js` … `mock5.js`, `mock-aptis.js` |
+| Từ vựng | `vtopics.js` (Topic), `extra.js` (`VOCAB_TOPICS`), `wordpics.js` (hình flashcard) |
+
+`A.COURSES`, `A.SYLLABUS`, `A.PATHS`, `VSTEP_FORMAT`, `APTIS_FORMAT` dùng chung với trang bán: xem `luong/ban-khoa.md`.
+
+## Docs và test
+
+- docs/02 mục 1 đến 13 (`grep -n '^### '`), "Làm lại cả phần" và "Dãy số hoạt động"; docs/06 (nội dung mẫu các khóa); docs/05 + skill `itts-import-noi-dung` (nhập Word, Excel, PDF); docs/10 mục 26, 27, 32.
+- `node scripts/check-sessions.js` (sửa nội dung buổi), `rl-test.js` (Đọc, Nghe), `pace-test.js` (nhịp học), `filter-jump-test.js` (hàng lọc), `para-coverage.js` (thêm câu Đọc).
+- Soạn nội dung trong admin: `luong/quan-tri.md`.
