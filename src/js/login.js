@@ -108,7 +108,7 @@
   };
   A.testCan = A.guestCan;
   /* Đề đã nộp: luôn mở lại được để xem kết quả, đáp án (khóa hết hạn vẫn giữ phần đã học) */
-  A.testDone = (kind, id) => !!(A.auth && !A.auth.guest && A.store && (A.store.get().tests || []).some((x) => x && x.id === id));
+  A.testDone = (kind, id) => !!(A.auth && !A.auth.guest && A.store && ((A.store.get().tests || []).some((x) => x && x.id === id) || (kind === 'p' && !!(A.store.get().mix || {})[id]))); /* đề Tổng hợp đang làm dở cũng mở lại được */
   /* Ổ khóa chung cho mọi thẻ, dòng chưa mở được (anh 18/12/2026: "chỉ mở 1-2 chỗ, còn lại phải có hình ổ khóa").
      Thẻ giữ nguyên khung (không nhảy bố cục), bỏ mọi nút của thẻ, thay bằng một dòng xám có ổ khóa. Bấm cả thẻ: khách mở hộp Tạo tài khoản;
      đã đăng nhập mở đường mua khóa của kỳ thi đó (hết hạn thì Gia hạn). guestTrim(list, can): mục mở + tối đa 2 mục khóa, phần còn lại gộp thành một dòng "+N". */
@@ -122,7 +122,7 @@
     if (!open.length) return { show, more: shut.length };
     return { show, more: shut.length - Math.min(k, shut.length) };
   };
-  A.guestMore = (n, unit, attr, ex) => n > 0 ? `<button type="button" class="g-more"${attr || (ex ? ` data-testbuy="${esc(ex)}"` : ' data-login="more" data-login-tab="signup"')}>${A.icon.lock(15)}<span>${esc((attr ? T('guestMorePaid', '+{n} {dv} nữa · mở khi mua khóa') : ex && A.examExp(ex) ? T('guestMoreExp', '+{n} {dv} nữa · mở khi gia hạn khóa') : T('guestMore', '+{n} {dv} nữa · mở khi có khóa còn hạn')).replace('{n}', n).replace('{dv}', unit || 'đề'))}</span></button>` : '';
+  A.guestMore = (n, unit, attr, ex, none) => n > 0 ? `<button type="button" class="g-more"${attr || (ex ? ` data-testbuy="${esc(ex)}"` : ' data-login="more" data-login-tab="signup"')}>${A.icon.lock(15)}<span>${esc((attr ? T('guestMorePaid', '+{n} {dv} nữa · mở khi mua khóa') : ex && A.examExp(ex) ? T('guestMoreExp', '+{n} {dv} nữa · mở khi gia hạn khóa') : T('guestMore', '+{n} {dv} nữa · mở khi có khóa còn hạn')).replace(none ? /^\+| nữa/g : /$^/, '').replace('{n}', n).replace('{dv}', unit || 'đề'))}</span></button>` : ''; /* none: chưa hiện đề nào phía trên thì bỏ chữ "nữa" */
   /* Bấm thẻ đề đang khóa (đã đăng nhập): kỳ thi từng có khóa thì mở Gia hạn đúng khóa đó, chưa có thì sang Khóa học của kỳ thi đó */
   A.testBuy = (ex) => { const cid = A.examExp(ex); if (cid) return A.showShop(cid); location.hash = A.url.goal ? A.url.goal(ex) : '#/khoa-hoc'; };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-testbuy]'); if (b) { e.preventDefault(); e.stopPropagation(); A.testBuy(b.dataset.testbuy); } }, true);

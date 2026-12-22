@@ -192,6 +192,7 @@ window.App = window.App || {};
     ear: (s) => svg('<path d="M6 8.5a6 6 0 1 1 12 0c0 3.5-3 4.5-3 7.5a3 3 0 0 1-6 0"/><path d="M9 9a3 3 0 0 1 6 0"/>', s),
     read: (s) => svg('<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>', s),
     cards: (s) => svg('<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/>', s),
+    layers: (s = 18) => svg('<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/>', s),
     pen: (s) => svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', s),
     mic: (s = 18) => svg('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/>', s),
     chat: (s = 24) => svg('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', s),
@@ -248,7 +249,9 @@ window.App = window.App || {};
   };
   /* Core (Ngữ pháp & Từ vựng) chỉ có ở APTIS: để riêng, không lẫn vào 4 kỹ năng VSTEP; A.skMeta lấy được cả hai */
   A.coreMeta = { name: 'Core', en: 'Grammar & Vocabulary', icon: 'cards', tag: 't-grn', color: '#137A42', tint: 'var(--grnT)' };
-  A.skMeta = (k) => A.skillMeta[k] || (k === 'core' ? A.coreMeta : A.skillMeta.reading);
+  /* Tổng hợp: đề luyện trộn nhiều dạng bài của nhiều kỹ năng (views/mix.js); chỉ có ở Luyện tập, không phải một kỹ năng thi nên cũng để riêng */
+  A.mixMeta = { name: 'Tổng hợp', en: 'Mixed practice', icon: 'layers', tag: 't-gray', color: 'var(--ink2)', tint: 'var(--soft)' };
+  A.skMeta = (k) => A.skillMeta[k] || (k === 'core' ? A.coreMeta : k === 'mixed' ? A.mixMeta : A.skillMeta.reading);
 
   /* Linh vật quả cam (giữ từ thiết kế gốc) */
   A.cam = (mood, sz = 56) => `<svg class="mascot" width="${sz}" height="${sz}" viewBox="0 0 56 56" aria-hidden="true" style="flex:none"><ellipse cx="28" cy="31" rx="24" ry="22" fill="#FF8A3D"/><path d="M20 10c2-6 8-7 9-2" fill="none" stroke="#2F9E44" stroke-width="3" stroke-linecap="round"/>` +
