@@ -236,7 +236,7 @@
       if (by[x.bundle]) { by[x.bundle].cids.push(x.cid); return; }
       by[x.bundle] = Object.assign({}, x, { key: 'b:' + x.bundle, title: A.bundleWord() + ' ' + x.bundle, short: A.bundleWord() + ' ' + x.bundle, cids: [x.cid] }); out.push(by[x.bundle]);
     });
-    out.forEach((u) => { if (u.bundle) u.sub = u.cids.length + ' khóa: ' + u.cids.map((id) => { const c = A.findCourse(id); return c ? (c.lvlLabel ? A.courseName(c).replace(/^\S+\s/, '') : c.target) : id; }).join(', '); });
+    out.forEach((u) => { if (u.bundle) u.sub = u.cids.length + (A.monthsOn() ? ' chặng: ' : ' khóa: ') + u.cids.map((id) => { const c = A.findCourse(id); return c ? (c.lvlLabel ? A.courseName(c).replace(/^\S+\s/, '') : c.target) : id; }).join(', '); });
     return out;
   };
 

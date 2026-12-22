@@ -1,11 +1,21 @@
 /* Hộp Đăng nhập / Tạo tài khoản của app học viên (bản demo, src/js/auth.js). Mở bằng A.loginDlg(lý do) hoặc nút có data-login="<lý do>".
    Lý do (buy, mentor, more, page, '') đổi dòng giải thích đầu hộp. Chữ sửa ở admin › Chữ trên app (khóa login*, signup*). */
 (function (A) {
+  /* Dòng "bản demo, bấm là điền" dùng chung cho mọi form (đăng nhập app, quản trị, Cổng Mentor, mã tài trợ): L = [{ t: chữ trên nút, f: { '#ô': giá trị } }].
+     Bấm là điền vào các ô rồi đưa con trỏ tới nút chính của form (anh 22/12/2026) */
+  A.demoFill = (label, L) => `<div class="lg-hint demo-fill"><span>${A.esc(label)}</span>${L.map((x) => `<button type="button" class="demo-b" data-demofill="${A.esc(JSON.stringify(x.f))}">${A.esc(x.t)}</button>`).join('')}</div>`;
+  /* Câu gợi ý viết trong admin dạng "Bản demo: tài khoản demo / 12345": phần cuối là giá trị cần điền, chữ trước là nhãn. Không đúng dạng thì hiện chữ thường */
+  A.demoHint = (h, ids) => { const m = String(h || '').trim().match(ids.length > 1 ? /^(.*?)\s*(\S+)\s*\/\s*(\S+)$/ : /^(.*?)\s*(\S+)$/); if (!m || !m[1]) return ''; const f = {}; ids.forEach((id, i) => { f[id] = m[2 + i]; }); return A.demoFill(m[1], [{ t: m.slice(2).join(' / '), f }]); };
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-demofill]'); if (!b) return; e.preventDefault(); e.stopPropagation(); let f = {}, last = null; try { f = JSON.parse(b.dataset.demofill); } catch (er) { return; }
+    const box = b.closest('.dlg, .card, form') || document; Object.keys(f).forEach((k) => { const i = box.querySelector(k) || document.querySelector(k); if (!i) return; i.value = f[k]; i.dispatchEvent(new Event('input', { bubbles: true })); last = i; });
+    const go = last && last.form && last.form.querySelector('button[type=submit], button:not([type])'); if (go) go.focus({ preventScroll: true }); }, true);
   if (window.ITTS_ADMIN) return;
   const T = (k, d) => { const v = (A.UI_TEXT || {})[k]; return v != null && v !== '' ? String(v) : d || ''; };
   const esc = (s) => A.esc(s);
   /* Dòng gợi ý tài khoản demo (anh 18/12/2026: đang demo nên ghi thẳng tài khoản và mật khẩu) */
-  A.loginHint = () => { const h = T('loginHint'); return h ? `<p class="lg-hint">${A.icon.info ? A.icon.info(16) : ''}<span>${esc(h)}</span></p>` : ''; };
+  A.loginHint = (mode, code) => { const h = T('loginHint'); if (h && mode === 'signup') { const F = A.afi, f = { '#lg-n': 'Nguyễn Minh Anh', '#lg-ph': '09' + String(Math.random()).slice(2, 10).padEnd(8, '7'), '#lg-pw': '12345' };
+    return A.demoFill(T('signupDemo', 'Bản demo, bấm để điền:'), [{ t: T('signupDemoInfo', 'Thông tin thử'), f }].concat(F && F.cfg().on !== false && F.demoOn() && !code ? [{ t: T('signupDemoCode', 'Mã kích hoạt thử'), f: { '#lg-code': F.show('DEMOFREE') } }] : [])); }
+    const d = A.demoHint(h, ['#lg-u', '#lg-p']); if (d) return d; return h ? `<p class="lg-hint">${A.icon.info ? A.icon.info(16) : ''}<span>${esc(h)}</span></p>` : ''; };
   A.loginDlg = (why, tab) => {
     if (!A.auth || !A.auth.guest) return;
     let mode = tab === 'signup' || (tab == null && why === 'buy') ? 'signup' : 'login', err = ''; /* khách bấm thanh toán: phần lớn là người mới, mở sẵn thẻ Tạo tài khoản */
@@ -18,14 +28,14 @@
       const vals = {}; if (keep) el.querySelectorAll('input').forEach((i) => { vals[i.id] = i.value; });
       const lead = T('loginWhy_' + (why || ''), '') || T('loginLead', 'Bạn đăng nhập để mua khóa, lưu tiến độ và hỏi Mentor.');
       el.innerHTML = `<section class="dlg lg-dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><button class="dlg-x" data-lg="x" aria-label="Đóng">×</button>
-        <h2 id="dlg-t">${esc(mode === 'login' ? T('loginTitle', 'Đăng nhập') : T('signupTitle', 'Tạo tài khoản'))}</h2><p class="muted lg-lead">${esc(lead)}</p>
+        <h2 id="dlg-t">${esc(mode === 'login' ? T('loginTitle', 'Đăng nhập') : T('signupTitle', 'Tạo tài khoản'))}</h2>${mode === 'login' && why === 'afi' ? '' : `<p class="muted lg-lead">${esc(lead)}</p>`}
         <div class="sh-seg lg-seg" role="tablist" aria-label="Đăng nhập hoặc tạo tài khoản"><button type="button" role="tab" data-lg="login" aria-selected="${mode === 'login'}">${esc(T('loginTab', 'Đăng nhập'))}</button><button type="button" role="tab" data-lg="signup" aria-selected="${mode === 'signup'}">${esc(T('signupTab', 'Tạo tài khoản'))}</button></div>
         <form class="stack lg-form" novalidate>${mode === 'login'
           ? fld('u', esc(T('loginUser', 'Tài khoản hoặc số điện thoại')), 'text', 'username') + fld('p', esc(T('loginPass', 'Mật khẩu')), 'password', 'current-password')
           : fld('n', esc(T('signupName', 'Họ và tên')), 'text', 'name') + fld('ph', esc(T('signupPhone', 'Số điện thoại')), 'tel', 'tel', '0901234567') + fld('pw', esc(T('signupPass', 'Mật khẩu (ít nhất 5 ký tự)')), 'password', 'new-password') + (codeOn ? fld('code', esc(F.tx('signLabel')), 'text', 'off', F.tx('codePh')) : '')}
           ${mode === 'login' && code && F.codeOf(code).length === 8 ? `<p class="muted lg-small">${esc(F.tx('signNote', { ma: F.show(code) }))}</p>` : ''}
           ${mode === 'signup' ? `<p class="muted lg-small lg-priv">${esc(T('signupPrivacy', 'The Tutors dùng họ tên và số điện thoại để quản lý tài khoản, lưu tiến độ học và hỗ trợ bạn khi mua khóa.'))} <a href="${esc(T('privacyUrl', 'https://thetutors.edu.vn/chinh-sach-bao-mat/'))}" target="_blank" rel="noopener">${esc(T('privacyLink', 'Chính sách bảo mật'))}</a></p>` : ''}${err && err.f !== 'code' ? `<p class="er-err" role="alert">${esc(err.m)}</p>` : ''}<button class="btn b-r lg-go" type="submit">${esc(mode === 'login' ? T('loginBtn', 'Đăng nhập') : T('signupBtn', 'Tạo tài khoản'))}</button></form>
-        ${mode === 'signup' ? `<p class="muted lg-small">${esc(T('signupNote', 'Phần bạn đã học thử trên máy này sẽ được chuyển sang tài khoản mới.'))}</p>` : ''}${A.loginHint()}</section>`;
+        ${mode === 'signup' ? `<p class="muted lg-small">${esc(T('signupNote', 'Phần bạn đã học thử trên máy này sẽ được chuyển sang tài khoản mới.'))}</p>` : ''}${A.loginHint(mode, code)}</section>`;
       if (!keep && mode === 'signup') { /* đang ở trang thanh toán: lấy sẵn họ tên, số điện thoại vừa nhập để khỏi gõ lại */
         const B = Object.assign({}, (A.store && A.store.get().buyer) || {}), q = (k) => document.querySelector('#co-' + k);
         ['name', 'phone'].forEach((k) => { if (q(k) && q(k).value.trim()) B[k] = q(k).value.trim(); });
@@ -35,7 +45,9 @@
       Object.keys(vals).forEach((id) => { const i = el.querySelector('#' + id); if (i) i.value = vals[id]; });
       const f = (err && err.f && el.querySelector('#lg-' + err.f)) || [...el.querySelectorAll('input')].find((i) => !i.value && i.id !== 'lg-code') || el.querySelector('input'); if (f) f.focus({ preventScroll: true });
     };
-    const end = () => { el.remove(); document.removeEventListener('keydown', key, true); window.removeEventListener('hashchange', end); if (prev && prev.focus) prev.focus({ preventScroll: true }); };
+    /* Nút Quay lại của máy chỉ đóng hộp, không rời trang đang xem */
+    const pop = () => end({ type: 'hashchange' });
+    const end = (ev) => { window.removeEventListener('popstate', pop); if (!(ev && ev.type === 'hashchange') && history.state && history.state.lg) history.back(); el.remove(); document.removeEventListener('keydown', key, true); window.removeEventListener('hashchange', end); if (prev && prev.focus) prev.focus({ preventScroll: true }); };
     const key = (e) => {
       if (e.key === 'Escape') { e.stopPropagation(); end(); return; }
       if (e.key !== 'Tab') return; /* giữ phím Tab trong hộp như A.dialog (dialog.js) */
@@ -54,6 +66,7 @@
       const val = (id) => (el.querySelector('#lg-' + id) || {}).value || '';
       const N = { name: val('n'), phone: val('ph'), pass: val('pw') }, cv = mode === 'signup' ? val('code').trim() : code, h0 = location.href;
       if (mode === 'signup' && cv && !A.auth.signupErr(N)) { /* có mã: hỏi máy chủ trước, mã sai thì báo ngay tại ô */
+        if (F.isTok(cv)) { err = { m: F.tx('signErrTok'), f: 'code' }; paint(true); return; }
         const c = F.codeOf(cv), bad = (m) => { err = { m, f: 'code' }; paint(true); };
         if (c.length !== 8) { const p = A.findPromo && A.findPromo(cv); return bad(p && !p.err ? F.tx('signErrRef') : F.tx('signErrLen')); }
         busy = true; el.querySelectorAll('.lg-form input').forEach((i) => { i.readOnly = true; });
@@ -75,6 +88,7 @@
     el.addEventListener('input', (e) => { if (e.target.id === 'lg-code') code = e.target.value.trim(); });
     document.addEventListener('keydown', key, true);
     window.addEventListener('hashchange', end);
+    history.pushState({ lg: 1 }, ''); window.addEventListener('popstate', pop);
     document.body.appendChild(el); paint();
   };
   /* Hộp Đổi mật khẩu (Hồ sơ): nút có data-passdlg */
