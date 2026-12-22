@@ -72,7 +72,7 @@ Phía học viên: **Thẻ** = "Phòng Mentor lúc này" · **Đồng hồ** · 
 Chạy cùng lúc **hai trình duyệt**: học viên (`index.html#/hoi-mentor`, máy tính, thêm một học viên điện thoại 390px) và Mentor (`mentor.html` › Điều hành buổi). Máy chủ là **`scripts/apps-script/mentor.gs` thật** chạy trong Node (`vm`, giả PropertiesService / CacheService / Sheet / Zoom API); mọi yêu cầu `script.google.com` bị chặn và trả từ máy chủ giả này, **không bao giờ gọi máy chủ thật**. Zoom giả dùng chung một phòng cho hai trang: vào, rời, F5, đóng tab, mất mạng đều bắn `user-added` / `user-removed` sang trang kia như Zoom thật; có nút camera (Stop/Start Video) để kiểm camera Mentor tự bật, tắt.
 
 ```bash
-python3 -m http.server 8765 &
+python3 scripts/may-chu.py &
 node scripts/mentor-e2e.js                 # ~8 phút; SHOT=/tmp/anh lưu ảnh từng bước; QUICK=1 bỏ phần vắng / F5 (gỡ nhanh phần hàng chờ); DBG=1 in thêm trạng thái
 ```
 

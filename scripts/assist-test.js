@@ -1,5 +1,5 @@
 /* Chấm Trợ lý bé bằng bộ câu hỏi mẫu (scripts/fixtures/assist-cau-hoi.json, người khác soạn, không nhìn kho). Quan trọng nhất: KHÔNG trả lời sai (mục human luôn mời gặp tư vấn viên nên tính là chuyển người).
-   python3 -m http.server 8765 & node scripts/assist-test.js [--chi-tiet] [--file <đường dẫn>]. Đạt khi: trả lời sai = 0, câu trong phạm vi được giúp (đúng ngay hoặc có trong gợi ý) từ 85%. */
+   python3 scripts/may-chu.py & node scripts/assist-test.js [--chi-tiet] [--file <đường dẫn>]. Đạt khi: trả lời sai = 0, câu trong phạm vi được giúp (đúng ngay hoặc có trong gợi ý) từ 85%. */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : ''; };
 const file = arg('--file') || path.join(__dirname, 'fixtures/assist-cau-hoi.json'), S = JSON.parse(fs.readFileSync(file, 'utf8')), full = process.argv.includes('--chi-tiet'), [f0, f1] = (arg('--doan') || '0,9999').split(',').map(Number);

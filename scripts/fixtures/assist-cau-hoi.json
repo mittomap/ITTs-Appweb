@@ -456,7 +456,7 @@
 {"q":"hoc tren dien thoai duoc ko hay phai may tinh","loai":"trong","ok":["cai-dat"]},
 {"q":"bạn là AI hay người thật vậy, dùng chatgpt hả","loai":"ngoai","ok":["be-la-ai"]},
 {"q":"cho e xin số điện thoại riêng của mentor hôm qua","loai":"ngoai","ok":[]},
-{"q":"goi 1 thang bao nhieu tien vay ad","loai":"trong","ok":["gia-vstep"]},
+{"q":"goi 1 thang bao nhieu tien vay ad","loai":"trong","ok":["gia-vstep","hoc-phi"],"vi":" (tài khoản có nhiều kỳ thi thì trả học phí chung)"},
 {"q":"có app trên ch play không hay vào bằng web","loai":"trong","ok":["cai-dat"]},
 {"q":"app này học thử miễn phí được ko ạ","loai":"trong","ok":["hoc-thu"]},
 {"q":"e ko hỏi giá, e hỏi là sao bị trừ tiền 2 lần cho 1 gói","loai":"ngoai","ok":[]},

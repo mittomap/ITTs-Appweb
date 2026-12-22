@@ -43,7 +43,7 @@ const gio = (t) => new Date((t + 7 * 3600) * 1000).toISOString().slice(5, 16).re
 
 /* Mở từng link #/... trong app đang mở ở trang p, trả về link rơi vào màn "không tìm thấy". Chạy được khi app đổi dạng link: link # cũ vẫn phải mở được */
 /* Link hỏng đã giao luồng khác sửa, bỏ qua tạm. Sửa xong thì xóa dòng */
-const CHO_SUA = ['#/tu-van']; /* luồng Bỏ dấu # đã sửa, chờ đẩy (23/12/2026) */
+const CHO_SUA = []; /* đường dẫn đang chờ luồng khác sửa, vd ['#/ten-trang'] */
 const linkChet = async (p, base, ds) => {
   const chet = [];
   /* link chuyển hẳn sang web (trang câu lạc bộ): cho mở trang trống để không vào trang lỗi của trình duyệt */

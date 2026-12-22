@@ -19,7 +19,7 @@ Có thể đăng lên GitHub Pages (Settings › Pages › Deploy from branch) �
 
 ## Các trang (sơ đồ URL)
 
-Mọi màn hình có URL riêng dạng `#/...` (hash route: chạy được cả trên GitHub Pages lẫn trong khung artifact, không cần 404.html), tiếng Việt không dấu, chữ thường, có thứ bậc. Nút quay lại của trình duyệt và tiêu đề tab đổi theo trang. Tạo link trong code bằng `A.url.*` ở `src/js/routes.js`; link cũ (`#/learn/v1`, `#/exam-reg`...) tự chuyển sang link mới.
+Mọi màn hình có địa chỉ riêng, **không có dấu #** từ 22/12/2026: `#/luyen-tap` trong bảng dưới là khóa viết trong code, thanh địa chỉ hiện `…/ITTs-Appweb/luyen-tap/` (cách đổi: docs/03 mục 7). Tiếng Việt không dấu, chữ thường, có thứ bậc. Nút quay lại của trình duyệt và tiêu đề tab đổi theo trang. Tạo link trong code bằng `A.url.*` ở `src/js/routes.js`; link cũ (`#/learn/v1`, `#/exam-reg`...) tự chuyển sang link mới.
 
 | URL | Trang | Link cũ |
 |---|---|---|
@@ -50,7 +50,7 @@ Mọi màn hình có URL riêng dạng `#/...` (hash route: chạy được cả
 | `#/so-tay[/:trang]` | Sổ tay hướng dẫn bằng ảnh | |
 | `#/gio-hang`, `#/thanh-toan[/:mã khóa]`, `#/thanh-toan/don-hang/:mã` | Giỏ hàng, thanh toán, đơn hàng | |
 
-Trang quản trị (`admin.html`): `#/<mục>` cho từng mục (`#/tong-quan`, `#/phan-anh`, `#/khoa-hoc`, `#/noi-dung-buoi`, `#/de-luyen-tap`, `#/de-thi-thu`, `#/bo-tu-vung`, `#/ho-so-thi`, `#/lich-thi`, `#/xuat-ban`, `#/lich-su`...), `#/<mục>/<vị trí>/~<khóa>...` để sửa sâu (vd. `#/noi-dung-buoi/0`), `#/<nhóm>/<khóa>` cho mục nhiều khóa (vd. `#/thong-tin-ky-thi/vstep-format`), `#/ho-so-thi/:mã` cho một hồ sơ thi. Link cũ `#/s/...`, `#/e/...` tự chuyển.
+Trang quản trị (địa chỉ `…/admin/<mục>/`, khóa trong code `#/<mục>`) (`#/tong-quan`, `#/phan-anh`, `#/khoa-hoc`, `#/noi-dung-buoi`, `#/de-luyen-tap`, `#/de-thi-thu`, `#/bo-tu-vung`, `#/ho-so-thi`, `#/lich-thi`, `#/xuat-ban`, `#/lich-su`...), `#/<mục>/<vị trí>/~<khóa>...` để sửa sâu (vd. `#/noi-dung-buoi/0`), `#/<nhóm>/<khóa>` cho mục nhiều khóa (vd. `#/thong-tin-ky-thi/vstep-format`), `#/ho-so-thi/:mã` cho một hồ sơ thi. Link cũ `#/s/...`, `#/e/...` tự chuyển.
 
 Kiểm tra: `node scripts/url-test.js` (mở mọi link mới, link cũ, nút quay lại, URL theo phần học, trang quản trị).
 

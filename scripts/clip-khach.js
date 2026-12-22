@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Quay cảnh cận, khổ dọc, từ app thật cho phần khách (docs/10 mục 49): mỗi cảnh đúng một khoảnh khắc, chữ to đọc được trong khung điện thoại.
-   Chạy: python3 -m http.server 8765 & node scripts/clip-khach.js [tên,tên]   → assets/gioi-thieu/vd/<tên>.mp4 + <tên>.webp (ảnh chờ)
+   Chạy: python3 scripts/may-chu.py & node scripts/clip-khach.js [tên,tên]   → assets/gioi-thieu/vd/<tên>.mp4 + <tên>.webp (ảnh chờ)
    Cần ffmpeg. App đổi giao diện chỗ nào có trong cảnh thì chạy lại lệnh này (docs/luong/ban-khoa.md, mục clip khách).
    Mỗi cảnh: vai (khach/hoc-vien), duong, chuanBi (JS chạy trong app), buoc: [cho giây] | [cham bộ chọn, giây chờ] | [cuon bộ chọn] | [doi bộ chọn] | [bo giây: chờ mà không quay]. */
 'use strict';

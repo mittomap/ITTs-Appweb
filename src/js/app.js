@@ -1,4 +1,4 @@
-/* Bộ định tuyến theo hash (#/...) và khung ứng dụng. Không cần máy chủ hay bước build. */
+/* Bộ định tuyến theo khóa '#/...' (thanh địa chỉ không có #: duong-dan.js) và khung ứng dụng. Không cần máy chủ hay bước build. */
 (function (A) {
   if (window.ITTS_ADMIN) return; /* trang quản trị chỉ dùng dữ liệu, không chạy giao diện học viên */
   const { icon, store } = A;
@@ -81,9 +81,9 @@
     /* Theo khóa của chính học viên (A.heroCta ở pages.js): học tiếp, khóa đang soạn bài, hay học thử khi chưa mua */
     const H = A.heroCta ? A.heroCta() : null, U = (k, d) => A.esc((A.UI_TEXT || {})[k] || d);
     /* Chưa mua và đã học thử xong: thẻ mời chọn khóa thay vì biến mất (rà 18/12/2026) */
-    if (H && !H.c && H.none && !(A.auth && A.auth.guest && /^(#\/?)?$/.test(location.hash))) return `<a class="side-course" href="${H.href}"><small>${U('sideDoneS', 'Đã học thử xong')}</small><b>${U('sideDoneB', 'Chọn khóa để học tiếp')}</b><span class="sc-go">${A.esc(H.btn || '')} ${icon.next(16)}</span></a>`;
+    if (H && !H.c && H.none && !(A.auth && A.auth.guest && /^(#\/?)?$/.test(A.loc.hash))) return `<a class="side-course" href="${H.href}"><small>${U('sideDoneS', 'Đã học thử xong')}</small><b>${U('sideDoneB', 'Chọn khóa để học tiếp')}</b><span class="sc-go">${A.esc(H.btn || '')} ${icon.next(16)}</span></a>`;
     if (!H || !H.c) return '';
-    if (A.auth && A.auth.guest && ((A.guestExam && !A.examList().includes(A.guestExam())) || /^(#\/?)?$/.test(location.hash))) return ''; /* khách: chưa chọn kỳ thi, hay đang ở Trang chủ (khối đầu trang đã có nút học thử) */ /* khách chưa chọn kỳ thi (hoặc Chưa rõ): chưa gợi ý khóa học thử */
+    if (A.auth && A.auth.guest && ((A.guestExam && !A.examList().includes(A.guestExam())) || /^(#\/?)?$/.test(A.loc.hash))) return ''; /* khách: chưa chọn kỳ thi, hay đang ở Trang chủ (khối đầu trang đã có nút học thử) */ /* khách chưa chọn kỳ thi (hoặc Chưa rõ): chưa gợi ý khóa học thử */
     if (!H.s) return `<a class="side-course" href="${H.href}"><small>${A.esc(H.small)}</small><b>${A.esc(A.courseName(H.c))}</b><span class="sc-t">${A.esc(H.side || '')}</span><span class="sc-go">${A.esc(H.btn)} ${icon.next(16)}</span></a>`;
     const s = H.s;
     return `<a class="side-course" href="${H.href}"><small>${A.esc(H.small)}</small><b>${A.esc(A.courseName(H.c))} · Buổi ${s.no}</b><span class="sc-t">${U('sideTopic', 'Chủ đề')}: ${A.esc(s.title)}</span>
@@ -97,7 +97,7 @@
     const navLinks = (cls) => (G && A.views.guestFind && A.goalState && A.goalState.on() ? GNAV() : NAV.filter((n) => !G || /^#\/(luyen-tap|thi-thu)?$/.test(n[0]))) /* khách: Tìm lộ trình, Học thử, Học phí (22/12/2026); tắt trang chọn lộ trình thì về Trang chủ, Luyện tập, Thi thử */.filter((n) => n[0] !== '#/dang-ky-thi' || !A.examRegFor || A.examRegFor()).filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so|so-tay|module|dang-ky-thi)$/.test(n[0])).filter((n) => cls === 'nav-a' || (n[0] === '#/hoi-mentor' ? mOn : true)) /* thanh dưới điện thoại: bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm (A.moreSheet, views/hub.js; 22/12/2026) */.map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span>${n[0] === '#/luyen-tap' && hwN ? `<i class="nav-n" title="${A.uiTx ? A.uiTx('hwBadge', { n: hwN }) : hwN}">${hwN}</i>` : ''}</a>`).join('');
     const bare = !!v.bare; /* màn một việc (nhập mã, voucher, trang trưởng nhóm): thanh trên chỉ có logo, không menu bán hàng, không thanh dưới (anh 22/12/2026) */
     const gTop = !bare && G && A.views.guestFind && A.goalState && A.goalState.on(); /* khách: khung riêng, thanh trên có 3 mục, không menu trái (thiết kế lại 22/12/2026) */
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797959414" alt="The Tutors – You deserve better" width="160" height="82"></span></a>`;
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797960418" alt="The Tutors – You deserve better" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px" data-tour-at="nav">${navLinks('nav-a')}</nav>
         ${sideResume()}</aside>
@@ -109,10 +109,13 @@
 
   /* Chặn rời bài đang làm: mọi đường thoát (nút back trong app, back trình duyệt, menu) đều hỏi trước */
   /* Link cũ đổi ngay sang link mới (thay mục lịch sử, không thêm), để nút quay lại của trình duyệt không vấp vào link cũ */
-  const canon = () => { const h = location.hash || '#/', n = A.legacyHash(h); if (n && n !== h) { history.replaceState(null, '', n); return n; } return h; };
+  const canon = () => { let h = A.loc.hash || '#/', n = A.legacyHash(h);
+    /* Link Tư vấn lộ trình gửi cho khách mà người mở đã đăng nhập: sang tab Tư vấn đạt mục tiêu của trang Khóa học */
+    if (!G0 && /^#\/tu-van\/?$/.test(h)) { n = '#/khoa-hoc'; try { sessionStorage.setItem('itts-courses-tab', 'goal|' + (A.COURSES.some((c) => c.owned) ? 1 : 0)); } catch (e) { /* bỏ qua */ } }
+    if (n && n !== h) { history.replaceState(null, '', n); return n; } return h; };
   /* Màn hình tự đổi trạng thái bên trong (vd. chuyển phần trong buổi học) thì cập nhật URL theo, không thêm mục lịch sử */
   const syncPath = () => {
-    const p = cur && cur.path && cur.path(); if (!p || p === location.hash || location.hash !== shown) return; /* đang chuyển trang thì thôi */
+    const p = cur && cur.path && cur.path(); if (!p || p === A.loc.hash || A.loc.hash !== shown) return; /* đang chuyển trang thì thôi */
     history.replaceState(null, '', p); if (trail[trail.length - 1] === shown) trail[trail.length - 1] = p; shown = p;
   };
   A.syncPath = syncPath;
@@ -142,7 +145,7 @@
     if (msg) {
       history.pushState(null, '', shown);
       A.dialog({ title: 'Thoát khỏi bài đang làm?', html: `<p class="muted">${A.esc(msg)}</p>`, art: A.cam ? A.cam('think', 72) : '', ok: 'Thoát', cancel: 'Ở lại làm tiếp', cls: 'dlg-sm' })
-        .then((ok) => { if (ok) { A._skipGuard = true; location.hash = hash; } });
+        .then((ok) => { if (ok) { A._skipGuard = true; A.loc.hash = hash; } });
       return;
     }
     /* Nhớ vị trí cuộn của trang đang rời; nếu là quay lại trang trước thì trả về đúng chỗ cũ */
@@ -157,7 +160,7 @@
     for (let i = 0; i < routes.length; i++) { const m = hash.match(routes[i][0]); if (m) { v = routes[i][1](m); ri = i; break; } }
     if (!v && A.afiRoute) v = A.afiRoute(hash); /* luồng [afi]: đường dẫn đổi được trong admin (A.AFI.slug) */
     /* Khách mở trang cần tài khoản (link cũ, gõ tay): thẻ mời đăng nhập thay cho trang */
-    if (A.auth && A.auth.trial && /^#\/(gio-hang|thanh-toan)/.test(hash) && A.tryLeaveBuy) { A.tryLeaveBuy().then((ok) => { if (!ok) location.hash = '#/'; }); return; } /* dùng thử: không thanh toán giả */
+    if (A.auth && A.auth.trial && /^#\/(gio-hang|thanh-toan)/.test(hash) && A.tryLeaveBuy) { A.tryLeaveBuy().then((ok) => { if (!ok) A.loc.hash = '#/'; }); return; } /* dùng thử: không thanh toán giả */
     if (G0 && A.loginWall) { const w = GUEST_WALL.find((x) => x[0].test(hash)); if (w) v = A.loginWall(w[1], w[2]); }
     /* Khách mở trang không có trong menu khách (Khóa học, Module, Hỏi Mentor): về Trang chủ, cuộn tới bảng so sánh khóa / Module */
     let gGo = '';
@@ -203,7 +206,7 @@
     }
     /* Hàng nút cuộn ngang (điện thoại): nhớ đã kéo sang đâu để vẽ lại không bật về đầu hàng */
     const sx = []; if (key) for (let e = anchor.parentElement, d = 1; e && e !== app; e = e.parentElement, d++) if (e.scrollLeft || e.scrollTop) sx.push([d, e.scrollLeft, e.scrollTop]);
-    if (cur.soft && A.morph && app.firstChild) A.morph(app, shell(cur, location.hash || '#/')); else app.innerHTML = shell(cur, location.hash || '#/');
+    if (cur.soft && A.morph && app.firstChild) A.morph(app, shell(cur, A.loc.hash || '#/')); else app.innerHTML = shell(cur, A.loc.hash || '#/');
     { const vw = document.getElementById('view'); if (cur.mount && vw && !vw.textContent.trim()) cur.mount(); } /* màn tự vẽ trong mount() (Luyện nhanh, Shadowing, Câu mẫu, Nhìn tranh): vẽ lại khung thì phải vẽ lại ruột, không thì trắng trang */
     const side2 = app.querySelector('.side'); if (side2) side2.scrollTop = sideY;
     let ty = y;

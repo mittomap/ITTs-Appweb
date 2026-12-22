@@ -1,4 +1,4 @@
-/* Kiểm thời hạn khóa đang mở dần (TOEIC): hạn tính từ ngày mở đủ bài. Chạy: python3 -m http.server 8765 &  node scripts/term-test.js */
+/* Kiểm thời hạn khóa đang mở dần (TOEIC): hạn tính từ ngày mở đủ bài. Chạy: python3 scripts/may-chu.py &  node scripts/term-test.js */
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(), p = await b.newPage(); let bad = 0; const ok = (c, t, x) => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', t, c ? '' : JSON.stringify(x)); };

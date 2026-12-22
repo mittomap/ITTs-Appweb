@@ -74,7 +74,7 @@
   A.afi.go = (code) => { try { const g = JSON.parse(sessionStorage.getItem(GK) || 'null'); if (g && g.c === codeOf(code) && g.ve) A.afi.ves[g.c] = g.ve; } catch (e) { /* bỏ qua */ } }; /* trang vừa tải lại sau khi tạo tài khoản: lấy lại vé trước khi hỏi máy chủ */
   A.afi.takeGo = (code) => { try { const g = JSON.parse(sessionStorage.getItem(GK) || 'null'); if (!g || g.c !== codeOf(code)) return null; sessionStorage.removeItem(GK); return g; } catch (e) { return null; } };
   /* Mã đang mở trên trang Thành viên đặc biệt ('' nếu không ở đó): hộp Tạo tài khoản điền sẵn */
-  A.afi.here = () => { const m = location.hash.split('?')[0].match(/^#\/([^/?]+)\/([^/?]+)\/?$/); let s = m ? m[1] : ''; try { s = decodeURIComponent(s); } catch (e) { /* giữ nguyên */ } return m && m[2] !== 'truong-nhom' && slugs().includes(slugify(s)) && codeOf(m[2]).length === 8 ? show(m[2]) : ''; };
+  A.afi.here = () => { const m = A.loc.hash.split('?')[0].match(/^#\/([^/?]+)\/([^/?]+)\/?$/); let s = m ? m[1] : ''; try { s = decodeURIComponent(s); } catch (e) { /* giữ nguyên */ } return m && m[2] !== 'truong-nhom' && slugs().includes(slugify(s)) && codeOf(m[2]).length === 8 ? show(m[2]) : ''; };
   /* Ô mã ở trang thanh toán: có phải mã kích hoạt không */
   A.afi.isCode = (v) => cfg().on !== false && /^TV[A-HJ-NP-Z2-9]{8}$/.test(String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''));
   /* Gõ nhầm mã trưởng nhóm (TN-...) vào chỗ nhập mã thành viên */

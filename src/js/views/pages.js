@@ -161,7 +161,7 @@
   A.guestExam = () => {
     /* Link có ?ky (web giới thiệu mở app từ trang kỳ thi, landing) thì theo link, một lần mỗi lần mở trang; sau đó khách tự bấm đổi thì giữ lựa chọn của khách (thread web 18/12/2026) */
     const st = store.get(); let e = st.gExam;
-    if (!kyDone) { kyDone = true; const q = String(new URLSearchParams(location.search).get('ky') || '').toUpperCase(); if (GX().includes(q) && q !== e) { e = q; A.setGuestExam(e); } }
+    if (!kyDone) { kyDone = true; const q = String(new URLSearchParams(A.loc.vao).get('ky') || '').toUpperCase(); if (GX().includes(q) && q !== e) { e = q; A.setGuestExam(e); } }
     if (!(GX().includes(e) || e === '?')) { e = 'VSTEP'; st.gExam = e; store.save(); }
     return e;
   };
@@ -598,8 +598,8 @@
           const si = +b.dataset.locked, ses = A.sessionsOf(c.id)[si];
           if (!ses) return;
           /* Chưa mua / hết hạn: lời nhắc "đã mua khóa nên vẫn mở được" sai với người này, đưa thẳng tới trang mở khóa của buổi */
-          if (A.sessionOpen && !A.sessionOpen(c.id, ses.id)) { location.hash = A.url.lesson(ses.id); return; }
-          A.askSkip({ s: 'Buổi ' + ses.no, prev: 'Buổi ' + si }).then((r) => { if (!r) return; A.openSession(ses.id, r === 'all'); A.toast(r === 'all' ? 'Đã mở toàn bộ buổi và phần' : 'Đã mở Buổi ' + ses.no); location.hash = A.url.lesson(ses.id); });
+          if (A.sessionOpen && !A.sessionOpen(c.id, ses.id)) { A.loc.hash = A.url.lesson(ses.id); return; }
+          A.askSkip({ s: 'Buổi ' + ses.no, prev: 'Buổi ' + si }).then((r) => { if (!r) return; A.openSession(ses.id, r === 'all'); A.toast(r === 'all' ? 'Đã mở toàn bộ buổi và phần' : 'Đã mở Buổi ' + ses.no); A.loc.hash = A.url.lesson(ses.id); });
         }
       }
     };
@@ -708,10 +708,10 @@
 
   /* ---------- Hồ sơ ---------- */
   /* Thẻ đầu trang giữ hai việc hay cần nhất: Cập nhật thông tin (mở form ngay dưới thẻ) và Đăng xuất (anh 22/12/2026: không để tận cuối trang) */
-  A.views.profile = () => { let editing = /thong-tin$/.test(location.hash); /* #/ho-so/thong-tin: mở sẵn form */
+  A.views.profile = () => { let editing = /thong-tin$/.test(A.loc.hash); /* #/ho-so/thong-tin: mở sẵn form */
     const av = (p) => esc((p.name || 'B').trim().charAt(0).toUpperCase()), nm = (p) => esc(p.name || 'Học viên The Tutors'), goalL = () => `Mục tiêu ${esc(A.targetField().exam + ' ' + A.targetField().val)} · ${store.get().xp} XP`;
     return {
-    title: 'Hồ sơ', edit: () => (/ban-dong-hanh/.test(location.hash) ? '#/ban-dong-hanh' : '#/thong-tin-trung-tam'),
+    title: 'Hồ sơ', edit: () => (/ban-dong-hanh/.test(A.loc.hash) ? '#/ban-dong-hanh' : '#/thong-tin-trung-tam'),
     html() {
       const p = store.get().profile;
       /* Mục ít dùng thu thành một dòng, bấm thì mở tại chỗ (docs/10: việc hay làm ở trên, phần còn lại gập) */
@@ -736,7 +736,7 @@
       <section class="card pad stack"><div><h2 style="font-size:18px">${esc(A.uiTx('pfMore'))}</h2>${A.tk && A.tk.savedAt && A.tk.savedAt() ? `<p class="muted" style="font-size:14px">${esc(A.uiTx('tkSaved', { luc: ((d) => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' ' + A.fmtDate(d))(new Date(A.tk.savedAt())) }))}</p>` : ''}</div><div class="hb-l">
       ${A.auth && A.auth.canPass ? `<button type="button" class="hb-row" data-passdlg><span class="hw-ic" aria-hidden="true">${icon.lock(18)}</span><span class="hb-tx"><b>${esc(A.uiTx('passT'))}</b></span>${icon.next(16)}</button>` : ''}
       ${A.titles && A.titles.count ? `<a class="hb-row" href="${A.url.titles()}"><span class="hw-ic" aria-hidden="true">${icon.award(18)}</span><span class="hb-tx"><b>${esc(A.uiTx('pfTitles'))}</b><small>${esc(A.uiTx('pfTitlesN', A.titles.count()))}</small></span>${icon.next(16)}</a>` : ''}
-      ${sec('buddy', 'user', 'pfBuddy', `<p class="muted" style="font-size:14px">Bạn đồng hành khen, chọc và động viên bạn trong bài học, tập viết và thi thử. Mỗi bé một giọng, đổi lúc nào cũng được. Bạn có thể đặt tên riêng cho bé, tên mới hiện ở mọi lời thoại (lưu trên máy này).</p>${A.buddyCards()}`, /ban-dong-hanh/.test(location.hash))}
+      ${sec('buddy', 'user', 'pfBuddy', `<p class="muted" style="font-size:14px">Bạn đồng hành khen, chọc và động viên bạn trong bài học, tập viết và thi thử. Mỗi bé một giọng, đổi lúc nào cũng được. Bạn có thể đặt tên riêng cho bé, tên mới hiện ở mọi lời thoại (lưu trên máy này).</p>${A.buddyCards()}`, /ban-dong-hanh/.test(A.loc.hash))}
       ${sec('giao-dien', 'gear', 'pfLook', `<div class="stack" style="gap:6px"><b style="font-size:14px">Màu nhấn</b><div class="seg" role="group" aria-label="Màu nhấn">${[['buddy', 'Theo bé đồng hành'], ['brand', 'Đỏ The Tutors']].map((t) => `<button data-bdtheme="${t[0]}" aria-pressed="${(p.bdTheme || 'buddy') === t[0]}">${t[1]}</button>`).join('')}</div><p class="muted" style="font-size:13px">Khi chọn Theo bé, nút chính, mục đang chọn và khung chào sẽ có màu của ${A.buddyName()}. Màu báo đúng, sai vẫn giữ nguyên.</p></div>`)}
       ${(() => { const C = A.contact(), tel = String(C.hotline || '').replace(/[^\d+]/g, ''), row = (k, v) => (v ? `<div class="co-kv-r"><span>${k}</span><b>${v}</b></div>` : '');
         return C.hotline || C.zalo || C.email || (C.branches || []).length ? sec('lien-he', 'phone', 'pfContact', `<div><p class="muted" style="font-size:14px">Cần hỗ trợ về khóa học, thanh toán hay đăng ký thi, bạn gọi hoặc nhắn cho ${esc(C.brand || 'trung tâm')}.</p></div>
@@ -767,7 +767,7 @@
   }; };
 
   /* Link sai, đề đã gỡ, hay link riêng của tài khoản khác (đơn hàng, bài Mentor giao): nói vì sao và đưa về đúng khu vừa mở */
-  A.views.notFound = () => { const h = location.hash, own = /^#\/(thanh-toan\/don-hang|luyen-tap\/bai-mentor|dang-ky-thi)\//.test(h), g = A.auth && A.auth.guest;
+  A.views.notFound = () => { const h = A.loc.hash, own = /^#\/(thanh-toan\/don-hang|luyen-tap\/bai-mentor|dang-ky-thi)\//.test(h), g = A.auth && A.auth.guest;
     const up = [['#/luyen-tap', 'Luyện tập'], ['#/thi-thu', 'Thi thử'], ['#/khoa-hoc', 'Khóa học'], ['#/module', 'Module']].find((x) => h.indexOf(x[0] + '/') === 0);
     return { title: 'Không tìm thấy', html: () => `<div class="card empty">${cam('sad', 96)}<h2>${esc(A.uiTx('nfT'))}</h2><p class="muted">${esc(A.uiTx(own ? 'nfOwn' : 'nfS'))}</p><div class="row" style="justify-content:center;gap:8px">${own && g ? `<button type="button" class="btn b-r" data-login="page">${esc(A.uiTx('loginBtn'))}</button>` : ''}${up ? `<a class="btn ${own && g ? 'b-o' : 'b-r'}" href="${up[0]}">${esc(A.uiTx('nfUp', { trang: up[1] }))}</a>` : ''}<a class="btn ${up || (own && g) ? 'b-o' : 'b-r'}" href="#/">Về trang chủ</a></div></div>` }; };
 })(window.App);

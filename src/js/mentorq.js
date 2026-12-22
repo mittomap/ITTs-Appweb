@@ -372,7 +372,7 @@
     if (!HB) return false; const busy = d.list.some((x) => x.room === HB && (x.status === 'call' || x.status === 'in'));
     return busy || d.list.some((x) => x.status === 'wait' && (!x.room || x.room === HB)); /* phòng mình có lượt, hoặc có người chờ mà phòng mình đang trống */
   };
-  const poll = (force) => { if (force && RS.busy) { RS.want = true; return; } if (!api() || RS.busy) return; if (RS.want) { RS.want = false; force = true; } const d = read(), e = mine(d), page = ADM || /^#\/hoi-mentor/.test(location.hash) || e; if (force || Date.now() - (RS.lastPoll || 0) >= (hot(d, e) ? 1500 : page ? 4000 : 30000)) { RS.lastPoll = Date.now(); send(ADM ? 'admin' : 'state'); } };
+  const poll = (force) => { if (force && RS.busy) { RS.want = true; return; } if (!api() || RS.busy) return; if (RS.want) { RS.want = false; force = true; } const d = read(), e = mine(d), page = ADM || /^#\/hoi-mentor/.test(A.loc.hash) || e; if (force || Date.now() - (RS.lastPoll || 0) >= (hot(d, e) ? 1500 : page ? 4000 : 30000)) { RS.lastPoll = Date.now(); send(ADM ? 'admin' : 'state'); } };
   /* Thay đổi tại chỗ + gửi lên máy chủ (nếu có) */
   /* Hồ sơ học tập rút gọn gửi kèm khi xếp hàng: Mentor thấy ngay khi học viên vào phòng (khóa, tiến độ, buổi gần nhất, điểm gần đây, tỷ lệ đậu, dạng câu yếu) */
   const prof = () => {
@@ -849,7 +849,7 @@
   const closeNoti = () => { if (noti) { try { noti.close(); } catch (x) { /* bỏ qua */ } noti = null; } };
   const unflash = () => { if (base) { document.title = base; base = ''; } };
   const closePop = () => { if (pop) { pop.remove(); pop = null; } };
-  const go = () => { hid = lastCall; closePop(); if (/^#\/hoi-mentor/.test(location.hash)) { const b = document.querySelector('[data-mqa="enter"]'); if (b) b.click(); } else { autoGo = true; location.hash = '#/hoi-mentor'; } };
+  const go = () => { hid = lastCall; closePop(); if (/^#\/hoi-mentor/.test(A.loc.hash)) { const b = document.querySelector('[data-mqa="enter"]'); if (b) b.click(); } else { autoGo = true; A.loc.hash = '#/hoi-mentor'; } };
   document.addEventListener('click', (ev) => { const b = ev.target.closest && ev.target.closest('[data-mqal]'); if (!b) return; ev.preventDefault(); if (b.dataset.mqal === 'go') go(); else { hid = lastCall; closePop(); loop(); } });
   document.addEventListener('keydown', (ev) => { if (pop && ev.key === 'Escape') { hid = lastCall; closePop(); loop(); } });
   const popHTML = (e, r, left) => `<section class="dlg dlg-mqcall" role="alertdialog" aria-modal="true" aria-labelledby="mqal-t" aria-describedby="mqal-d">
@@ -863,13 +863,13 @@
   const loop = () => {
     poll();
     let d; try { d = read(); } catch (e) { return; }
-    const e = mine(d), onPage = /^#\/hoi-mentor/.test(location.hash);
+    const e = mine(d), onPage = /^#\/hoi-mentor/.test(A.loc.hash);
     if (e && e.status === 'call') {
       const key = e.id + ':' + e.calls, r = rooms().find((x) => x.id === e.room) || {};
       const left = Math.max(0, Math.ceil(((+cfg().callSecs || 30) * 1000 - (Date.now() - e.callAt)) / 1000));
       if (key !== lastCall) {
         lastCall = key; rang = 0;
-        if (document.hidden && DEV.noti === 'ok' && eng !== e.id) { try { closeNoti(); const n = noti = new Notification(tx('cbTitle'), { body: tx('cbSub', { room: roomLabel(r), s: left, n: e.calls, m: +cfg().maxCalls || 2 }), tag: 'itts-mq', requireInteraction: true }); n.onclick = () => { window.focus(); n.close(); location.hash = '#/hoi-mentor'; }; } catch (x) { /* bỏ qua */ } }
+        if (document.hidden && DEV.noti === 'ok' && eng !== e.id) { try { closeNoti(); const n = noti = new Notification(tx('cbTitle'), { body: tx('cbSub', { room: roomLabel(r), s: left, n: e.calls, m: +cfg().maxCalls || 2 }), tag: 'itts-mq', requireInteraction: true }); n.onclick = () => { window.focus(); n.close(); A.loc.hash = '#/hoi-mentor'; }; } catch (x) { /* bỏ qua */ } }
       }
       if (eng === e.id) { closePop(); unflash(); closeNoti(); if (bar) { bar.remove(); bar = null; } }
       else {
@@ -898,10 +898,10 @@
     try {
       /* Đang trong phòng: tài liệu, bài luyện hiện ngay ở cột công cụ cạnh video, không bật thông báo có nút dẫn ra khỏi trang phòng */
       const inRm = (() => { const m0 = mine(d); return !!(m0 && m0.status === 'in' && document.querySelector('.mq-tools')); })(); /* chỉ khi cột công cụ đang hiện; F5, Zoom lỗi thì vẫn báo */
-      if (A.mhwSync) A.mhwSync(d.list.concat(d.hist).filter((x) => x.me && x.hw && x.hw.t), (h, x) => inRm ? null : A.toast(tx('hwNew', { who: x.noteBy || 'Mentor', dang: ((A.QTYPES || {})[h.t] || {}).name || '' }), { type: 'info', long: true, action: { label: tx('tSee'), fn: () => { location.hash = A.url.practice(); } } }));
+      if (A.mhwSync) A.mhwSync(d.list.concat(d.hist).filter((x) => x.me && x.hw && x.hw.t), (h, x) => inRm ? null : A.toast(tx('hwNew', { who: x.noteBy || 'Mentor', dang: ((A.QTYPES || {})[h.t] || {}).name || '' }), { type: 'info', long: true, action: { label: tx('tSee'), fn: () => { A.loc.hash = A.url.practice(); } } }));
       const got = d.list.concat(d.hist).filter((x) => x.me && x.noteAt && (x.tip || (x.docs || []).length)), top = got.reduce((m, x) => (x.noteAt > m.noteAt ? x : m), { noteAt: 0 });
       const seen = +localStorage.getItem('itts-mq-tipseen') || 0;
-      if (top.noteAt > seen) { localStorage.setItem('itts-mq-tipseen', top.noteAt); if (seen && !inRm) A.toast(tx('tipNew', { who: top.noteBy || 'Mentor' }), { type: 'info', long: true, action: { label: tx('tSee'), fn: () => { location.hash = A.url.mentor(); } } }); }
+      if (top.noteAt > seen) { localStorage.setItem('itts-mq-tipseen', top.noteAt); if (seen && !inRm) A.toast(tx('tipNew', { who: top.noteBy || 'Mentor' }), { type: 'info', long: true, action: { label: tx('tSee'), fn: () => { A.loc.hash = A.url.mentor(); } } }); }
       else if (!seen) localStorage.setItem('itts-mq-tipseen', 1);
     } catch (x) { /* bỏ qua */ }
     if (onPage && autoGo) { const b = document.querySelector('[data-mqa="enter"]'); if (b) { autoGo = false; b.click(); } else if (!e || e.status !== 'call') autoGo = false; }

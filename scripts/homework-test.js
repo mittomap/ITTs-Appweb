@@ -1,6 +1,6 @@
 /* Bộ kiểm tài liệu thầy gửi, bài thầy giao (docs/luong/bai-nop.md). Máy chủ = mentor.gs + bai.gs THẬT chạy trong Node (vm, giả Sheet), không gọi máy chủ thật.
    Phần 1: luật máy chủ (quyền xem, nộp lại, chấm, ảnh, giới hạn). Phần 2: học viên nộp trên điện thoại, quản trị chấm, học viên xem điểm, nộp lại, trang soạn, Cổng Mentor.
-   Chạy: python3 -m http.server 8765 & node scripts/homework-test.js   (chỉ phần 1: CHI_MAY_CHU=1). Biến môi trường: ORIGIN, SHOT=thư mục lưu ảnh. */
+   Chạy: python3 scripts/may-chu.py & node scripts/homework-test.js   (chỉ phần 1: CHI_MAY_CHU=1). Biến môi trường: ORIGIN, SHOT=thư mục lưu ảnh. */
 const fs = require('fs'), vm = require('vm'), crypto = require('crypto'), path = require('path');
 const ORIGIN = process.env.ORIGIN || 'http://localhost:8765/', SHOT = process.env.SHOT || '', KEY = 'test-key-123';
 let fails = 0; const check = (ok, name, info) => { if (!ok) fails++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (!ok && info !== undefined ? '  ·  ' + JSON.stringify(info).slice(0, 400) : '')); };

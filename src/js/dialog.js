@@ -31,7 +31,7 @@
     if (!a || !a.dataset.guard) return;
     e.preventDefault(); e.stopPropagation();
     A.dialog({ title: a.dataset.guardTitle || 'Thoát khỏi bài đang làm?', html: `<p class="muted">${A.esc(a.dataset.guard)}</p>`, art: A.cam ? A.cam('think', 72) : '', ok: 'Thoát', cancel: 'Ở lại làm tiếp', cls: 'dlg-sm' })
-      .then((ok) => { if (ok) { A._skipGuard = true; location.hash = a.getAttribute('href'); } });
+      .then((ok) => { if (ok) { A._skipGuard = true; A.loc.hash = a.getAttribute('href'); } });
   }, true);
 
   /* Nút mua gói chấm bài: mở cửa hàng, tab Mentor, chọn sẵn gói Chấm 10 bài 1-1 / Mock test */

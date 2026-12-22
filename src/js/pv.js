@@ -70,7 +70,7 @@ window.ITTS_LINK = function (post) {
     }
     if (go.mock) delete mem['itts-mock-' + go.mock.id];
     if (go.exam) { delete mem['itts-exam-' + go.exam]; delete mem['itts-exam-' + go.exam + '-l']; if (st.mix) delete st.mix[go.exam]; }
-    if (go.hash && location.hash !== go.hash) history.replaceState(null, '', go.hash);
+    if (go.hash && A.loc.hash !== go.hash) history.replaceState(null, '', go.hash);
     A.reroute();
     LK.reset();
     setTimeout(function () {

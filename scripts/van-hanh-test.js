@@ -1,6 +1,6 @@
 /* Chuyện chạy đúng mà ngoài đời không ổn, bắt được khi đóng vai người dùng thật (docs/14). Mỗi bài giữ một chỗ đã sửa để không tái phát:
    chặng bắt đầu, mục tiêu sau khi mua, buổi chia theo giờ học, hạn học TOEIC, suất tài trợ mở ở máy khác, chế độ Đang bán thật, trang Sẵn sàng mở bán.
-   Chạy: python3 -m http.server 8765 & node scripts/van-hanh-test.js  (~30 giây; máy chủ giả, smoke-test.js tự gọi) */
+   Chạy: python3 scripts/may-chu.py & node scripts/van-hanh-test.js  (~30 giây; máy chủ giả, smoke-test.js tự gọi) */
 const { chromium } = require('playwright'), may = require('./may-chu-gia')();
 const O = process.env.ORIGIN || 'http://localhost:8765/', U = O + 'index.html';
 let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') + m + (c || i === undefined ? '' : '  ·  ' + JSON.stringify(i))); if (!c) fail++; };
@@ -41,7 +41,7 @@ let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') +
     const L = await p.evaluate(() => { const el = document.createElement('div'); el.innerHTML = App.gMoInfo(4, 'TOEIC'); const w = App.termInfo(App.pathOf('TOEIC')[0], 'TOEIC', Date.now()).wait; const e2 = document.createElement('div'); e2.innerHTML = App.gMoInfo(4, 'VSTEP'); return { w, t: el.innerText, v: e2.innerText }; });
     check(!L.w || (!/đến hết ngày/.test(L.t) && /mở đủ bài/.test(L.t)), 'TOEIC đang mở bài dần: Học phí không hứa ngày hết hạn trái với trang thanh toán', L.t); check(/đến hết ngày/.test(L.v), 'VSTEP: Học phí vẫn ghi ngày hết hạn', L.v);
     await di(p, '#/chon-lo-trinh/vstep'); await p.waitForTimeout(300);
-    if (await p.$('.gl-mini')) { const h = await p.evaluate(() => location.hash); await p.click('.gl-mini'); await p.waitForTimeout(600); const s = await p.evaluate(() => ({ h: location.hash, top: document.getElementById('gl-res').getBoundingClientRect().top })); check(s.h === h && s.top < 500, 'nút Xem gợi ý cuộn tới kết quả, không nhảy trang', s); }
+    if (await p.$('.gl-mini')) { const h = await p.evaluate(() => App.loc.hash); await p.click('.gl-mini'); await p.waitForTimeout(600); const s = await p.evaluate(() => ({ h: App.loc.hash, top: document.getElementById('gl-res').getBoundingClientRect().top })); check(s.h === h && s.top < 500, 'nút Xem gợi ý cuộn tới kết quả, không nhảy trang', s); }
   };
 
   const taitro = async () => {

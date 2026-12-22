@@ -1,5 +1,5 @@
 /* Luôn nền sáng (docs/10 mục 45): máy để chế độ tối, tài khoản cũ từng chọn nền tối, mọi trang chính vẫn nền sáng, chữ đậm.
-   Chạy: python3 -m http.server 8765 (ở thư mục gốc) rồi node scripts/sang-test.js. SHOT=<thư mục> để lưu ảnh. smoke-test.js gọi sẵn. */
+   Chạy: python3 scripts/may-chu.py (ở thư mục gốc) rồi node scripts/sang-test.js. SHOT=<thư mục> để lưu ảnh. smoke-test.js gọi sẵn. */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const BASE = process.env.BASE || 'http://localhost:8765/', SHOT = process.env.SHOT || '';
 let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };

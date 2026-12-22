@@ -98,7 +98,7 @@
     t: (...a) => '#/soan/thi-thu' + a.filter((x) => x != null && x !== '').map((x) => '/' + x).join('')
   };
   function parse() {
-    const seg = location.hash.replace(/^#\/soan\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+    const seg = A.loc.hash.replace(/^#\/soan\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
     const area = ['khoa-hoc', 'luyen-tap', 'thi-thu'].includes(seg[0]) ? seg[0] : 'khoa-hoc';
     const n = (x) => (x == null || x === '' || isNaN(+x) ? null : +x);
     if (area === 'khoa-hoc') return { area, cid: seg[1] || null, si: n(seg[2]), pi: n(seg[3]), gi: n(seg[4]) };
@@ -239,7 +239,7 @@
   window.addEventListener('message', (e) => {
     if (e.origin !== location.origin || e.source !== (EMBED ? parent : pvFrame && pvFrame.contentWindow)) return;
     const m = e.data || {};
-    if (m.type === 'itts-pv-at' && m.user && m.hash && m.hash !== location.hash && !location.hash.startsWith(m.hash + '/')) { skipGo = true; location.hash = m.hash; }
+    if (m.type === 'itts-pv-at' && m.user && m.hash && m.hash !== A.loc.hash && !A.loc.hash.startsWith(m.hash + '/')) { skipGo = true; A.loc.hash = m.hash; }
     if (m.type === 'itts-pv-click' && Array.isArray(m.texts)) {
       const tryIt = () => { const el = matchField(m.texts); if (el) jumpTo(el); return !!el; };
       setTimeout(() => { if (!tryIt()) setTimeout(tryIt, 500); }, 120);
@@ -923,7 +923,7 @@
   let lastArea = null;
   function render(el) {
     root = el; const prev = R; R = parse();
-    const hh = location.hash; if (hh !== lastHash && NARROW() && mobTree) { mobTree = false; const st0 = document.getElementById('st'); if (st0) st0.classList.add('no-tree'); }
+    const hh = A.loc.hash; if (hh !== lastHash && NARROW() && mobTree) { mobTree = false; const st0 = document.getElementById('st'); if (st0) st0.classList.add('no-tree'); }
     if (hh !== lastHash) { lastHash = hh; [...fold].forEach((k) => { if (hh === k || hh.startsWith(k + '/')) fold.delete(k); }); }
     if (!built || !document.getElementById('st')) build();
     const scrollTop = prev.area !== R.area || J(prev) === J(R);
@@ -986,7 +986,7 @@
       /* Nhiều thẻ từ liền nhau thì gộp thành một trang Flashcard */
       if (page) { const merged = []; add.forEach((x) => { const last = merged[merged.length - 1]; if (x.kind === 'cards' && last && last.kind === 'cards') last.items.push(x.items[0]); else merged.push(x); }); add = merged; add.forEach(fixPage); }
       arr.splice(at, 0, ...add); A.toast('Đã thêm ' + add.length + ' câu');
-      changed(false); location.hash = go.replace('{i}', at);
+      changed(false); A.loc.hash = go.replace('{i}', at);
     });
     const ta = document.getElementById('st-impx'), list0 = document.getElementById('st-impl'), cnt = document.getElementById('st-impn');
     const show = () => { cnt.textContent = items.length ? 'Tách được ' + items.length + ' câu · soát lại rồi bấm Thêm vào' : 'Chưa có câu nào'; list0.innerHTML = items.map((it, i) => { const w = warnOf(it, imp); return `<div class="st-iit${w ? ' w' : ''}"><span class="st-n">${i + 1}</span><div>${describe(it)}${w ? `<small>${I.warn} ${esc(w)}</small>` : ''}</div></div>`; }).join(''); };
@@ -1008,7 +1008,7 @@
 
   /* ---------------- Sự kiện ---------------- */
   const pj = (s) => JSON.parse(s);
-  const goTo = (tpl, i) => { if (tpl) location.hash = tpl.replace('{i}', i); else changed(true); };
+  const goTo = (tpl, i) => { if (tpl) A.loc.hash = tpl.replace('{i}', i); else changed(true); };
   function onInput(e) {
     if (e.target && e.target.id === 'st-q') { findQ = e.target.value; const tree = document.getElementById('st-tree'); if (tree) tree.innerHTML = findQ ? findHTML() : treeHTML(); return; }
     const t = e.target;
@@ -1083,19 +1083,19 @@
   function onClick(e) {
     if (!e.target.closest || !e.target.closest('#st, .st-modalb')) return;
     if (NARROW() && mobTree && !e.target.closest('.st-tree, [data-sa=tree]')) { mobTree = false; document.getElementById('st').classList.add('no-tree'); }
-    const hit = e.target.closest('a.st-hit[data-find]'); if (hit) { try { sessionStorage.setItem('st-find', hit.dataset.find); } catch (er) { /* bỏ qua */ } if (hit.getAttribute('href') === location.hash) { e.preventDefault(); findNow(); } if (NARROW()) { mobTree = false; document.getElementById('st').classList.add('no-tree'); } return; }
+    const hit = e.target.closest('a.st-hit[data-find]'); if (hit) { try { sessionStorage.setItem('st-find', hit.dataset.find); } catch (er) { /* bỏ qua */ } if (hit.getAttribute('href') === A.loc.hash) { e.preventDefault(); findNow(); } if (NARROW()) { mobTree = false; document.getElementById('st').classList.add('no-tree'); } return; }
     const gn = e.target.closest('.st-tn[data-grp]');
     if (gn) {
       e.preventDefault(); const g = gn.dataset.grp, kind = gn.dataset.kind, gk = gn.dataset.gk, was = curGroup(kind);
-      if (was === g && (e.target.closest('.st-tw') || location.hash === gn.getAttribute('href'))) { if (fold.has(gk)) fold.delete(gk); else fold.add(gk); }
+      if (was === g && (e.target.closest('.st-tw') || A.loc.hash === gn.getAttribute('href'))) { if (fold.has(gk)) fold.delete(gk); else fold.add(gk); }
       else fold.delete(gk);
       ui[kind + 'c'] = g; saveUI();
-      if (location.hash !== gn.getAttribute('href')) location.hash = gn.getAttribute('href'); else render(root);
+      if (A.loc.hash !== gn.getAttribute('href')) A.loc.hash = gn.getAttribute('href'); else render(root);
       return;
     }
     const pcl = e.target.closest('[data-pc]'); if (pcl) { ui.pc = pcl.dataset.pc; saveUI(); }
     const fn = e.target.closest('.st-tn[data-fold]');
-    if (fn && (e.target.closest('.st-tw') || fn.getAttribute('href') === location.hash)) {
+    if (fn && (e.target.closest('.st-tw') || fn.getAttribute('href') === A.loc.hash)) {
       e.preventDefault(); const k = fn.dataset.fold; if (fold.has(k)) fold.delete(k); else fold.add(k);
       const tree = document.getElementById('st-tree'); if (tree) { tree.innerHTML = treeHTML(); const f = tree.querySelector(`[data-fold="${k}"]`); if (f) f.focus(); } return;
     }
@@ -1146,11 +1146,11 @@
     /* Xóa hàng loạt: hộp xác nhận ghi rõ số mục, xóa xong vẫn bấm Hoàn tác được */
     const bulk = (title, html, ok, run) => A.dialog({ title, html: html + '<p class="muted">Có thể bấm Hoàn tác ngay sau khi xóa.</p>', ok, cancel: 'Hủy', cls: 'dlg-sm' }).then((y) => { if (!y) return; snap(); run(); changed(true); });
     const pgN = (S0) => (S0 && S0.parts ? S0.parts.reduce((t, P) => t + ((P && P.pages) || []).length, 0) : 0);
-    if (a === 'clrpages') { const arr = gv(JSON.parse(d.p)); if (!Array.isArray(arr) || !arr.length) return; return bulk('Xóa toàn bộ ' + arr.length + ' hoạt động của phần này?', '<p>Phần vẫn giữ lại, chỉ trống hoạt động.</p>', 'Xóa ' + arr.length + ' hoạt động', () => { arr.splice(0); location.hash = d.go; }); }
-    if (a === 'clrparts') { const arr = gv(JSON.parse(d.p)); if (!Array.isArray(arr) || !arr.length) return; const n = arr.reduce((t, P) => t + ((P && P.pages) || []).length, 0); return bulk('Xóa toàn bộ ' + arr.length + ' phần của buổi này?', '<p>Gồm ' + n + ' hoạt động. Thông tin buổi (tên, trọng tâm, tự đánh giá) vẫn giữ.</p>', 'Xóa ' + arr.length + ' phần', () => { arr.splice(0); location.hash = d.go; }); }
+    if (a === 'clrpages') { const arr = gv(JSON.parse(d.p)); if (!Array.isArray(arr) || !arr.length) return; return bulk('Xóa toàn bộ ' + arr.length + ' hoạt động của phần này?', '<p>Phần vẫn giữ lại, chỉ trống hoạt động.</p>', 'Xóa ' + arr.length + ' hoạt động', () => { arr.splice(0); A.loc.hash = d.go; }); }
+    if (a === 'clrparts') { const arr = gv(JSON.parse(d.p)); if (!Array.isArray(arr) || !arr.length) return; const n = arr.reduce((t, P) => t + ((P && P.pages) || []).length, 0); return bulk('Xóa toàn bộ ' + arr.length + ' phần của buổi này?', '<p>Gồm ' + n + ' hoạt động. Thông tin buổi (tên, trọng tâm, tự đánh giá) vẫn giữ.</p>', 'Xóa ' + arr.length + ' phần', () => { arr.splice(0); A.loc.hash = d.go; }); }
     if (a === 'clrses') {
       const cid = d.cid, rows = syl(cid), main = cid === MAIN(), ss = main ? W.VSTEP_SESSIONS : (Array.isArray(CSO()[cid]) ? CSO()[cid] : []), n = ss.reduce((t, S0) => t + pgN(S0), 0);
-      return bulk('Xóa toàn bộ ' + rows.length + ' buổi của khóa ' + esc(cshort(cid)) + '?', '<p>Xóa cả lộ trình ' + rows.length + ' buổi và nội dung ' + ss.length + ' buổi đã soạn (' + n + ' hoạt động). Khóa vẫn giữ lại.</p>', 'Xóa ' + rows.length + ' buổi', () => { rows.splice(0); ss.splice(0); location.hash = H.k(cid); });
+      return bulk('Xóa toàn bộ ' + rows.length + ' buổi của khóa ' + esc(cshort(cid)) + '?', '<p>Xóa cả lộ trình ' + rows.length + ' buổi và nội dung ' + ss.length + ' buổi đã soạn (' + n + ' hoạt động). Khóa vẫn giữ lại.</p>', 'Xóa ' + rows.length + ' buổi', () => { rows.splice(0); ss.splice(0); A.loc.hash = H.k(cid); });
     }
     if (a === 'delcourse') {
       const cid = d.cid, ci = W.COURSES.findIndex((c) => c.id === cid); if (ci < 0) return;
@@ -1160,12 +1160,12 @@
       return bulk('Xóa khóa ' + esc(cshort(cid)) + '?', '<p>Khóa biến mất khỏi app và trình soạn, cùng lộ trình ' + rows.length + ' buổi và nội dung ' + ss.length + ' buổi đã soạn (' + n + ' hoạt động).' + (tn ? ' ' + tn + ' đề luyện tập / thi thử gắn khóa này vẫn giữ, chuyển về nhóm theo trình độ.' : '') + '</p>', 'Xóa khóa', () => {
         W.COURSES.splice(ci, 1); delete W.SYLLABUS[cid]; delete CSO()[cid];
         [W.PRACTICE, W.MOCKS].forEach((arr) => arr.forEach((t) => { if (t && t.course === cid) delete t.course; }));
-        location.hash = H.k();
+        A.loc.hash = H.k();
       });
     }
     if (a === 'addses') {
       snap(); const rows = syl(d.cid), no = rows.length ? Math.max(...rows.map((x) => +x[0] || 0)) + 1 : 1;
-      rows.push([no, 'Buổi mới', '', 'learn']); changed(false); location.hash = H.k(d.cid, rows.length - 1); return;
+      rows.push([no, 'Buổi mới', '', 'learn']); changed(false); A.loc.hash = H.k(d.cid, rows.length - 1); return;
     }
     if (a === 'mkses') {
       const rows = syl(d.cid), row = rows[i]; if (!row) return; snap();
@@ -1174,23 +1174,23 @@
       const P5 = PARTS5.map(([key, name]) => [key, key === 'exam' ? (co.exam || name) : name]);
       const parts = (d.m === '1' && !main ? [isVid(co) ? PARTSV[0] : ['part', 'Phần 1']] : isVid(co) ? PARTSV : P5).map(([key, name, k]) => ({ key, name, title: '', mins: 15, tips: [], pages: [TPL[k || 'mc']()] }));
       const S1 = { id, no: row[0], title: row[1] || 'Buổi mới', sub: '', mins: 90, focus: [], parts, self: [] };
-      if (main) { W.VSTEP_SESSIONS.push(S1); changed(false); location.hash = H.k(d.cid, W.VSTEP_SESSIONS.length - 1, 0, 0); return; }
+      if (main) { W.VSTEP_SESSIONS.push(S1); changed(false); A.loc.hash = H.k(d.cid, W.VSTEP_SESSIONS.length - 1, 0, 0); return; }
       const C = CSO(), arr = (C[d.cid] = Array.isArray(C[d.cid]) ? C[d.cid] : []);
       let at = arr.findIndex((x) => x && +x.no > +row[0]); if (at < 0) at = arr.length; arr.splice(at, 0, S1);
-      changed(false); location.hash = H.k(d.cid, i, 0, 0); return;
+      changed(false); A.loc.hash = H.k(d.cid, i, 0, 0); return;
     }
     if (a === 'delrow') {
       const own = d.cid !== MAIN() && sesAt(d.cid, i).sp;
-      return A.dialog({ title: 'Xóa buổi khỏi lộ trình?', html: '<p class="muted">' + (own ? 'Nội dung bài học của buổi này cũng bị xóa. ' : '') + 'Có thể bấm Hoàn tác ngay sau khi xóa.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; snap(); if (own) CSO()[d.cid].splice(own[2], 1); syl(d.cid).splice(i, 1); changed(false); location.hash = H.k(d.cid); });
+      return A.dialog({ title: 'Xóa buổi khỏi lộ trình?', html: '<p class="muted">' + (own ? 'Nội dung bài học của buổi này cũng bị xóa. ' : '') + 'Có thể bấm Hoàn tác ngay sau khi xóa.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; snap(); if (own) CSO()[d.cid].splice(own[2], 1); syl(d.cid).splice(i, 1); changed(false); A.loc.hash = H.k(d.cid); });
     }
-    if (a === 'addtest') { snap(); const t = PTPL[d.sk](); const cg = d.cid != null ? d.cid : curGroup('p'); if (cg) { t.course = cg; const co = W.COURSES.find((c) => c.id === cg); if (co && /^(A2|B1|B2|C1)$/.test(co.target)) t.level = co.target; } t.id = uniq(W.PRACTICE, d.sk); W.PRACTICE.push(t); changed(false); location.hash = H.l(d.sk, W.PRACTICE.length - 1); return; }
-    if (a === 'duptest') { snap(); const t = clone(W.PRACTICE[i]); t.id = uniq(W.PRACTICE, t.skill); t.title += ' (bản sao)'; W.PRACTICE.splice(i + 1, 0, t); changed(false); location.hash = H.l(t.skill, i + 1); return; }
-    if (a === 'deltest') { const t = W.PRACTICE[i]; return A.dialog({ title: 'Xóa đề “' + esc(t.title) + '”?', html: '<p class="muted">Có thể bấm Hoàn tác ngay sau khi xóa.</p>', ok: 'Xóa đề', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; snap(); W.PRACTICE.splice(i, 1); changed(false); location.hash = H.l(t.skill); }); }
-    if (a === 'addmock') { snap(); const t = d.k === 'a2' ? { id: '', no: 0, level: 'A2', title: 'Đề A2 mới', theme: '', secs: [{ k: 'reading', mins: 40, parts: [A2PT[0][2]()] }, { k: 'listening', mins: 25, plays: 2, parts: [A2PT[1][2]()] }, { k: 'writing', mins: 35, parts: [A2PT[7][2]()] }] } : MTPL(); t.id = uniq(W.MOCKS, 'mock'); t.no = W.MOCKS.length + 1; { const cg = d.cid != null ? d.cid : curGroup('m'); if (cg) t.course = cg; } W.MOCKS.push(t); changed(false); location.hash = H.t(W.MOCKS.length - 1); return; }
-    if (a === 'dupmock') { snap(); const t = clone(W.MOCKS[i]); t.id = uniq(W.MOCKS, 'mock'); t.no = W.MOCKS.length + 1; t.title += ' (bản sao)'; W.MOCKS.push(t); changed(false); location.hash = H.t(W.MOCKS.length - 1); return; }
-    if (a === 'delmock') { const t = W.MOCKS[i]; return A.dialog({ title: 'Xóa “' + esc(t.title) + '”?', html: '<p class="muted">Có thể bấm Hoàn tác ngay sau khi xóa.</p>', ok: 'Xóa đề', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; snap(); W.MOCKS.splice(i, 1); changed(false); location.hash = H.t(); }); }
-    if (a === 'adda2sec') { const T = W.MOCKS[i], have = T.secs.map((s) => s.k), apt = String(T.exam || '').toUpperCase() === 'APTIS', k = (apt ? ['core', 'reading', 'listening', 'writing', 'speaking'] : ['reading', 'listening', 'writing']).find((x) => !have.includes(x)); if (!k) return A.toast(apt ? 'Đề APTIS đã đủ 5 phần' : 'Đề A2 đã đủ Đọc, Nghe, Viết'); snap(); T.secs.push({ k, mins: 30, parts: [k === 'writing' ? A2PT[7][2]() : k === 'speaking' ? A2PT[8][2]() : k === 'listening' ? A2PT[1][2]() : k === 'core' ? Object.assign(A2PT[0][2](), { text: undefined }) : A2PT[0][2]()] }); changed(false); location.hash = H.t(i, T.secs.length - 1); return; }
-    if (a === 'dela2sec') { const T = W.MOCKS[R.mi]; return A.dialog({ title: 'Xóa kỹ năng này khỏi đề?', html: '<p class="muted">Có thể bấm Hoàn tác ngay sau khi xóa.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; snap(); T.secs.splice(i, 1); changed(false); location.hash = H.t(R.mi); }); }
+    if (a === 'addtest') { snap(); const t = PTPL[d.sk](); const cg = d.cid != null ? d.cid : curGroup('p'); if (cg) { t.course = cg; const co = W.COURSES.find((c) => c.id === cg); if (co && /^(A2|B1|B2|C1)$/.test(co.target)) t.level = co.target; } t.id = uniq(W.PRACTICE, d.sk); W.PRACTICE.push(t); changed(false); A.loc.hash = H.l(d.sk, W.PRACTICE.length - 1); return; }
+    if (a === 'duptest') { snap(); const t = clone(W.PRACTICE[i]); t.id = uniq(W.PRACTICE, t.skill); t.title += ' (bản sao)'; W.PRACTICE.splice(i + 1, 0, t); changed(false); A.loc.hash = H.l(t.skill, i + 1); return; }
+    if (a === 'deltest') { const t = W.PRACTICE[i]; return A.dialog({ title: 'Xóa đề “' + esc(t.title) + '”?', html: '<p class="muted">Có thể bấm Hoàn tác ngay sau khi xóa.</p>', ok: 'Xóa đề', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; snap(); W.PRACTICE.splice(i, 1); changed(false); A.loc.hash = H.l(t.skill); }); }
+    if (a === 'addmock') { snap(); const t = d.k === 'a2' ? { id: '', no: 0, level: 'A2', title: 'Đề A2 mới', theme: '', secs: [{ k: 'reading', mins: 40, parts: [A2PT[0][2]()] }, { k: 'listening', mins: 25, plays: 2, parts: [A2PT[1][2]()] }, { k: 'writing', mins: 35, parts: [A2PT[7][2]()] }] } : MTPL(); t.id = uniq(W.MOCKS, 'mock'); t.no = W.MOCKS.length + 1; { const cg = d.cid != null ? d.cid : curGroup('m'); if (cg) t.course = cg; } W.MOCKS.push(t); changed(false); A.loc.hash = H.t(W.MOCKS.length - 1); return; }
+    if (a === 'dupmock') { snap(); const t = clone(W.MOCKS[i]); t.id = uniq(W.MOCKS, 'mock'); t.no = W.MOCKS.length + 1; t.title += ' (bản sao)'; W.MOCKS.push(t); changed(false); A.loc.hash = H.t(W.MOCKS.length - 1); return; }
+    if (a === 'delmock') { const t = W.MOCKS[i]; return A.dialog({ title: 'Xóa “' + esc(t.title) + '”?', html: '<p class="muted">Có thể bấm Hoàn tác ngay sau khi xóa.</p>', ok: 'Xóa đề', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; snap(); W.MOCKS.splice(i, 1); changed(false); A.loc.hash = H.t(); }); }
+    if (a === 'adda2sec') { const T = W.MOCKS[i], have = T.secs.map((s) => s.k), apt = String(T.exam || '').toUpperCase() === 'APTIS', k = (apt ? ['core', 'reading', 'listening', 'writing', 'speaking'] : ['reading', 'listening', 'writing']).find((x) => !have.includes(x)); if (!k) return A.toast(apt ? 'Đề APTIS đã đủ 5 phần' : 'Đề A2 đã đủ Đọc, Nghe, Viết'); snap(); T.secs.push({ k, mins: 30, parts: [k === 'writing' ? A2PT[7][2]() : k === 'speaking' ? A2PT[8][2]() : k === 'listening' ? A2PT[1][2]() : k === 'core' ? Object.assign(A2PT[0][2](), { text: undefined }) : A2PT[0][2]()] }); changed(false); A.loc.hash = H.t(i, T.secs.length - 1); return; }
+    if (a === 'dela2sec') { const T = W.MOCKS[R.mi]; return A.dialog({ title: 'Xóa kỹ năng này khỏi đề?', html: '<p class="muted">Có thể bấm Hoàn tác ngay sau khi xóa.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; snap(); T.secs.splice(i, 1); changed(false); A.loc.hash = H.t(R.mi); }); }
   }
   function fixAround(p) { const pgi = p.indexOf('pages'), qi = p[0] === 'PRACTICE' || (p[0] === 'MOCKS' && p.includes('parts')) ? p.indexOf('qs') : -1; if (pgi > 0) fixPage(gv(p.slice(0, pgi + 2))); else if (qi > 0 && p.length > qi + 1) { const q = gv(p.slice(0, qi + 2)); if (q && q.kind) fixPage(q); } }
   /* Chuyển hoạt động sang phần/buổi khác */
@@ -1201,7 +1201,7 @@
     modal('Chuyển câu ' + (i + 1) + ' sang…', `<div class="st-mvl">${opts.map((o, k) => `<label class="st-mvo"><input type="radio" name="st-mv" value="${k}"${k === 0 ? ' checked' : ''}><span>${esc(o[2])}</span></label>`).join('')}</div><p class="st-hint">Câu được thêm vào cuối phần đích.</p>`, 'Chuyển').then((res) => {
       if (!res) return; const k = +(res.el.querySelector('input[name=st-mv]:checked') || {}).value; res.close(); const o = opts[k]; if (!o) return;
       snap(); const pg = gv(p).splice(i, 1)[0], dst = o[3].parts[o[1]].pages; dst.push(pg); changed(false);
-      A.toast('Đã chuyển sang Buổi ' + o[3].no + ' · Phần ' + (o[1] + 1)); location.hash = H.k(r.cid, o[0], o[1], dst.length - 1);
+      A.toast('Đã chuyển sang Buổi ' + o[3].no + ' · Phần ' + (o[1] + 1)); A.loc.hash = H.k(r.cid, o[0], o[1], dst.length - 1);
     });
   }
   function showErrs() {
@@ -1231,7 +1231,7 @@
     const ans = dg.box.dataset.sans; if (ans) { const ap = pj(ans), cur = gv(ap); if (cur === dg.from) sv(ap, to); else if (dg.from < cur && to >= cur) sv(ap, cur - 1); else if (dg.from > cur && to <= cur) sv(ap, cur + 1); }
     fixAround(p);
     const go = dg.box.dataset.go; changed(!go);
-    if (go) { const cur = location.hash, sel = R.area === 'khoa-hoc' ? R.gi : null; location.hash = go.replace('{i}', to); if (cur === location.hash || sel == null) changed(true); }
+    if (go) { const cur = A.loc.hash, sel = R.area === 'khoa-hoc' ? R.gi : null; A.loc.hash = go.replace('{i}', to); if (cur === A.loc.hash || sel == null) changed(true); }
   }
   function onDragEnd() { drag = null; document.querySelectorAll('.st-over,.st-dragging').forEach((x) => x.classList.remove('st-over', 'st-dragging')); }
   function onKey(e) {
@@ -1270,9 +1270,9 @@
     },
     blockPublish(btn) {
       const L = errors();
-      A.dialog({ title: 'Còn ' + L.length + ' lỗi trong nội dung', html: `<p class="muted">Sửa hết lỗi trước khi xuất bản để học viên không gặp câu thiếu đáp án hay phần trống.</p><ul class="st-errl">${L.slice(0, 8).map((x) => `<li><a href="${x.href}"><b>${esc(x.where)}</b><span>${esc(x.m)}</span></a></li>`).join('')}</ul>${L.length > 8 ? `<p class="muted">… và ${L.length - 8} lỗi khác.</p>` : ''}`, ok: 'Đi sửa lỗi', cancel: 'Đóng', cls: 'dlg-md' }).then((ok) => { if (ok) location.hash = L[0].href; });
+      A.dialog({ title: 'Còn ' + L.length + ' lỗi trong nội dung', html: `<p class="muted">Sửa hết lỗi trước khi xuất bản để học viên không gặp câu thiếu đáp án hay phần trống.</p><ul class="st-errl">${L.slice(0, 8).map((x) => `<li><a href="${x.href}"><b>${esc(x.where)}</b><span>${esc(x.m)}</span></a></li>`).join('')}</ul>${L.length > 8 ? `<p class="muted">… và ${L.length - 8} lỗi khác.</p>` : ''}`, ok: 'Đi sửa lỗi', cancel: 'Đóng', cls: 'dlg-md' }).then((ok) => { if (ok) A.loc.hash = L[0].href; });
     }
   };
-  if (/^#\/soan(\/|$)/.test(location.hash) || (EMBED && !/^#\/./.test(location.hash))) { if (EMBED && !/^#\/./.test(location.hash)) location.hash = '#/soan/khoa-hoc'; M.rerender(); }
+  if (/^#\/soan(\/|$)/.test(A.loc.hash) || (EMBED && !/^#\/./.test(A.loc.hash))) { if (EMBED && !/^#\/./.test(A.loc.hash)) A.loc.hash = '#/soan/khoa-hoc'; M.rerender(); }
   else if (M.route && /^(dash|courses)/.test(M.route() || '')) M.rerender(); /* admin.js vẽ lần đầu trước khi file này chạy: trang khóa ghi "0 buổi đã có nội dung" dù đã soạn đủ */
 })(window.App);

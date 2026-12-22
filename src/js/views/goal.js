@@ -355,7 +355,7 @@
 
   /* Trang riêng #/kiem-tra-dau-vao: giữ cho đường dẫn cũ, link ngoài. Trong app, bài làm ngay ở trang chọn lộ trình */
   A.views.placement = (examPick) => {
-    const T = G().test || {}, P = A.placementUI(examPick, (l, S) => { location.hash = A.url.goal(S.exam); }, { page: true });
+    const T = G().test || {}, P = A.placementUI(examPick, (l, S) => { A.loc.hash = A.url.goal(S.exam); }, { page: true });
     return {
       title: T.title || 'Kiểm tra đầu vào', crumb: [A.url.goal(P.exam), G().title || 'Chọn lộ trình'], edit: () => '#/chon-lo-trinh',
       html: () => P.html(), onClick: (b) => P.click(b)

@@ -25,9 +25,9 @@
     if (el.style.getPropertyValue('--cao') !== v) { if (v) el.style.setProperty('--cao', v); else el.style.removeProperty('--cao'); }
   }
   /* Chỗ đang đọc của từng khung, nhớ theo nội dung khung trong trang đang mở */
-  let nho = {}, trang = location.hash; const khoa = (el) => el.classList[0] + '|' + el.textContent.trim().slice(0, 80);
-  const nhoCho = (el) => { if (trang !== location.hash) { trang = location.hash; nho = {}; } if (el.matches(DOC)) nho[khoa(el)] = [el.scrollTop, el]; };
-  const traCho = (el) => { const n = trang === location.hash && el.matches(DOC) && !el.scrollTop && nho[khoa(el)]; if (n && n[0] && n[1] !== el && !n[1].isConnected) el.scrollTop = n[0]; };
+  let nho = {}, trang = A.loc.hash; const khoa = (el) => el.classList[0] + '|' + el.textContent.trim().slice(0, 80);
+  const nhoCho = (el) => { if (trang !== A.loc.hash) { trang = A.loc.hash; nho = {}; } if (el.matches(DOC)) nho[khoa(el)] = [el.scrollTop, el]; };
+  const traCho = (el) => { const n = trang === A.loc.hash && el.matches(DOC) && !el.scrollTop && nho[khoa(el)]; if (n && n[0] && n[1] !== el && !n[1].isConnected) el.scrollTop = n[0]; };
   function treo(el) {
     const top = document.querySelector('.topbar'), h = el.getBoundingClientRect().height, z = A.zf ? A.zf() : 1;
     const duoi = top ? top.getBoundingClientRect().height + 14 * z : 84 * z;

@@ -1,5 +1,5 @@
 /* Đổi một nơi thì mọi nơi phải đổi theo (anh, 22/12/2026): phần máy kiểm được ở phía app. smoke-test.js tự gọi, hoặc chạy riêng (~30 giây):
-     python3 -m http.server 8765 &  node scripts/dong-bo-test.js            thêm --chat: ảnh Sổ tay cũ cũng tính là lỗi (dùng trước khi báo xong)
+     python3 scripts/may-chu.py &  node scripts/dong-bo-test.js            thêm --chat: ảnh Sổ tay cũ cũng tính là lỗi (dùng trước khi báo xong)
    Có repo web đặt cạnh (../itts-app-web-info) thì kiểm thêm link từ app sang web. Phía web: scripts/kiem-tra-dong-bo.js của repo web.
    Phần máy không kiểm được: bảng đầu docs/checklist-dong-bo.md. */
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright'); const C = require('./dong-bo-chung.js');

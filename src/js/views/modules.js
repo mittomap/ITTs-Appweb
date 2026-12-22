@@ -3,7 +3,7 @@
   const { esc, icon, cam, store } = A;
   A.MODULE_PRICE = 300000;
   /* Mở thẳng link một mục đang khóa: thay mục lịch sử bằng trang danh sách rồi mới hiện chỗ mua, để nút Back không quay lại mục khóa và bị đẩy đi lần nữa */
-  A.lockedLink = (id) => { const at = location.hash; setTimeout(() => { if (location.hash !== at) return; location.replace((A.MODULES[id] || {}).href || '#/module'); setTimeout(() => A.showModule(id), 80); }, 50); };
+  A.lockedLink = (id) => { const at = A.loc.hash; setTimeout(() => { if (A.loc.hash !== at) return; A.loc.replace((A.MODULES[id] || {}).href || '#/module'); setTimeout(() => A.showModule(id), 80); }, 50); };
   A.MODULES = {
     vocab: { id: 'vocab', name: 'Bộ sưu tập từ vựng', unit: 'topic', href: '#/module/tu-vung', price: A.MODULE_PRICE, trial: 3, desc: 'Từ vựng theo topic có hình, phiên âm, nghĩa Anh, Việt và câu ví dụ.', color: '#C2410C', tint: '#FFF1E4' },
     type: { id: 'type', name: 'Luyện gõ nhanh', href: '#/module/luyen-go', price: A.MODULE_PRICE, trial: 3, desc: 'Bạn nhìn câu mẫu và chép lại, app tính số từ mỗi phút.', color: '#1D4ED8', tint: '#E8F0FE' },
@@ -74,14 +74,14 @@
       unmount() { A.tts.stop(); },
       onClick(b) {
         const d = b.dataset;
-        if (d.set) { location.hash = '#/module/nhin-tranh/' + d.set; return; }
-        if (d.act === 'back') { location.hash = '#/module/nhin-tranh'; return; }
+        if (d.set) { A.loc.hash = '#/module/nhin-tranh/' + d.set; return; }
+        if (d.act === 'back') { A.loc.hash = '#/module/nhin-tranh'; return; }
         if (d.act === 'check') return check();
         if (d.act === 'hint') { hint = Math.min(hint + 1, S.words[qi][1].length); typed = S.words[qi][1].slice(0, hint); return draw(); }
         if (d.act === 'say') { A.tts.play(S.words[qi][1], null); return; }
         if (d.act === 'next') { qi++; typed = ''; hint = 0; state = null; if (qi >= S.words.length) { const ok = res.filter(Boolean).length, B = picBest(); B[S.id] = Math.max(B[S.id] || 0, ok); store.save(); } return draw(); }
         if (d.act === 'again') { qi = 0; typed = ''; hint = 0; state = null; res = []; return draw(); }
-        if (d.act === 'nextset') { const n = A.PIC_SETS[si + 1]; if (A.modLocked('pic', si + 1)) return A.showModule('pic'); location.hash = '#/module/nhin-tranh/' + n.id; }
+        if (d.act === 'nextset') { const n = A.PIC_SETS[si + 1]; if (A.modLocked('pic', si + 1)) return A.showModule('pic'); A.loc.hash = '#/module/nhin-tranh/' + n.id; }
       },
       onInput(e) { if (e.target.id === 'pic-in') typed = e.target.value; },
       onKey(e) { if (e.key === 'Enter' && e.target.id === 'pic-in' && !state && typed.trim()) { e.preventDefault(); check(); } }

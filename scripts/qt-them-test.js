@@ -1,5 +1,5 @@
 /* Kiểm 8 dạng câu hỏi thêm theo OLMS (src/js/qt-them.js, src/admin/qt-them.js). ~40 giây.
-   python3 -m http.server 8765 &  node scripts/qt-them-test.js     (smoke-test.js tự gọi)
+   python3 scripts/may-chu.py &  node scripts/qt-them-test.js     (smoke-test.js tự gọi)
    Học viên (máy tính + điện thoại): làm sai, làm đúng, bàn phím, không tràn ngang, ghi âm có / không có micro.
    Trình soạn: thêm từng dạng, xóa / kéo mục mà đáp án đi theo, đặt số trên hình. Bài mẫu: TOEIC 450 Buổi 2, phần "Dạng mới". */
 const { chromium } = require('playwright');
