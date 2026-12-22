@@ -31,7 +31,8 @@ function bnOut(x, all) { var o = JSON.parse(JSON.stringify(x)); if (all) o.who =
 /* Người chấm: quản trị hoặc Mentor có token riêng */
 function bnWho(p) { var w = mqWho(p, null); return w && !w.demo && !w.open ? w : null; }
 /* Một tài khoản ghi tối đa 60 lần trong 6 giờ */
-function bnFlood(owner) { var C = CacheService.getScriptCache(), k = 'bn_' + owner.slice(0, 24), n = +C.get(k) || 0; if (n >= 60) return true; C.put(k, String(n + 1), 21600); return false; }
+/* Mỗi máy 60 lượt trong 6 giờ, cả hệ thống 400 lượt mỗi giờ: người lạ đổi mã máy liên tục cũng không đổ đầy được danh sách chấm */
+function bnFlood(owner) { var C = CacheService.getScriptCache(), g = 'bnall_' + Math.floor(Date.now() / 3600000), m = +C.get(g) || 0; if (m >= 400) return true; C.put(g, String(m + 1), 3700); var k = 'bn_' + owner.slice(0, 24), n = +C.get(k) || 0; if (n >= 60) return true; C.put(k, String(n + 1), 21600); return false; }
 
 function bnImgDel(id) { var sh = mqTab(BN_TAB_I, BN_HEAD_I); for (var i = 0; i < BN_IMGS; i++) { var f = sh.getRange('A:A').createTextFinder(id + '-' + i).matchEntireCell(true).findNext(); if (f) sh.deleteRow(f.getRow()); } }
 function bnImgPut(id, list) {
@@ -70,6 +71,7 @@ function bnRun(p) {
     var again = p.again === '1', max = Math.max(1, Math.min(1000, +p.max || 10)), sc = String(p.sc == null ? '' : p.sc).trim() === '' ? null : Math.round(+String(p.sc).replace(',', '.') * 100) / 100;
     if (sc != null && !(sc >= 0 && sc <= max)) return bnErr('Điểm phải từ 0 đến ' + max + '.');
     if (sc == null && !again) return bnErr('Nhập điểm trước khi lưu.');
+    if (again && !bnStr(p.note, 3000)) return bnErr('Viết nhận xét để học viên biết cần sửa gì.');
     if (x.gat) x.old = (x.old || []).concat([{ sc: x.sc, max: x.max, note: x.note, by: x.by, gat: x.gat }]).slice(-3);
     x.sc = sc; x.max = max; x.note = bnStr(p.note, 3000); x.by = p.who.admin ? bnStr(p.by, 60) || 'The Tutors' : p.who.t.name; x.gat = now; x.again = again ? 1 : 0;
     bnSave(x); return { ok: true, x: bnOut(x, true) };

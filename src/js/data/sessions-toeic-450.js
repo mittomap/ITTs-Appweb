@@ -14,7 +14,7 @@
           pages: [
             { kind: 'tvideo', fast: true, p: 'Demo: chọn đáp án nào, thầy giải thích đúng đáp án đó', instr: 'Có {n} điểm tương tác. Thử chọn sai một câu xem bài giảng rẽ đi đâu.', src: 'assets/toeic/mau-re-nhanh.mp4',
               segs: [
-                { id: 'm1', name: 'Mỗi từ loại có một chỗ đứng', note: 'Danh từ đứng đầu câu và sau động từ. Ví dụ: The manager signed the contract.', from: 0, to: 15,
+                { id: 'm1', name: 'Mỗi từ loại có một chỗ đứng', note: 'Danh từ làm chủ ngữ trước động từ, hoặc tân ngữ sau động từ. Ví dụ: The manager signed the contract.', from: 0, to: 15,
                   ask: { kind: 'mc', p: 'The ___ signed the contract yesterday.', opts: ['manage', 'manager', 'managerial', 'managed'], a: 1, ex: 'Sau the và trước động từ signed cần một danh từ chỉ người: manager (người quản lý).' }, goBy: ['m1a', 'm1b', 'm1c', 'm1d'] },
                 { id: 'm1a', name: 'Vì sao không chọn manage', note: 'Manage là động từ (quản lý). Sau the cần một danh từ: the manager.', from: 15, to: 27, next: 'm2' },
                 { id: 'm1b', name: 'Vì sao chọn manager', note: 'Manager là danh từ chỉ người, đứng sau the và trước động từ signed.', from: 27, to: 38, next: 'm2' },
@@ -56,7 +56,7 @@
                 { id: 'g1', name: 'Trạng từ nói rõ cách làm', note: 'Adverbs (trạng từ) thường đi với động từ và trả lời câu hỏi how: làm như thế nào?', from: 0, to: 60.9,
                   ask: { kind: 'hot', p: 'Thầy vừa nói: He speaks quickly! Chạm vào trạng từ trong câu.', s: 'He speaks [[quickly]].', ex: 'Quickly cho biết người đó nói như thế nào.' } },
                 { id: 'g2', name: 'Câu hỏi how', note: 'Quickly nói rõ cho động từ speak. Hỏi how thì trả lời bằng trạng từ.', from: 60.9, to: 87.6,
-                  ask: { kind: 'mc', p: 'How does the turtle move? (Con rùa đi như thế nào?)', opts: ['Slow', 'Slowly', 'Turtle'], a: 1, ex: 'Hỏi cách đi thì trả lời bằng trạng từ: slowly.' }, whyBy: ['Slow là tính từ: a slow turtle. Hỏi cách đi thì cần trạng từ slowly.', 'Slowly nói rõ con rùa đi như thế nào.', 'Turtle là con rùa, chưa trả lời câu hỏi đi như thế nào.'] },
+                  ask: { kind: 'mc', p: 'How does the turtle move? (Con rùa đi như thế nào?)', opts: ['Slow', 'Slowly', 'Slowness'], a: 1, ex: 'Hỏi cách đi thì trả lời bằng trạng từ: slowly.' }, whyBy: ['Slow là tính từ: a slow turtle. Hỏi cách đi thì cần trạng từ slowly.', 'Slowly nói rõ con rùa đi như thế nào.', 'Slowness là danh từ (sự chậm chạp). Hỏi cách đi thì cần trạng từ slowly.'] },
                 { id: 'g3', name: 'Hai dấu hiệu của trạng từ', note: 'Trạng từ hay có đuôi -ly và bổ nghĩa cho động từ.', from: 87.6, to: 108.2,
                   ask: { kind: 'ms', p: 'Theo thầy, trạng từ thường có đặc điểm nào? Chọn tất cả ý đúng.', opts: ['Có đuôi -ly', 'Bổ nghĩa cho động từ', 'Luôn đứng đầu câu'], a: [0, 1], ex: 'Thầy tóm tắt hai điểm: có đuôi -ly (ending) và bổ nghĩa cho động từ (modify a verb).' } },
                 { id: 'g4', name: 'Really làm tính từ mạnh hơn', note: 'Really là trạng từ hay gặp, đứng trước tính từ để nhấn mạnh.', from: 108.4, to: 142.5,

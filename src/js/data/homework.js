@@ -19,6 +19,7 @@
       sentAt: 'Đã nộp lúc {luc}', gradedBy: '{ai} chấm lúc {luc}', score: '{diem}/{max} điểm', noteOf: 'Nhận xét', oldTry: 'Lần trước: {diem}/{max} điểm',
       sentOk: 'Đã nộp bài. Thầy chấm xong bạn sẽ thấy điểm ở đây.', gradedNew: 'Bài "{ten}" đã được chấm.', againNew: 'Thầy nhắn bạn nộp lại bài "{ten}".', view: 'Xem',
       guest: 'Tạo tài khoản để nhận tài liệu và nộp bài.',
+      sample: 'Xem mẫu một bài đã chấm', sampleText: '1. She speaks English clearly.\n2. He drives careful every day.', sampleScore: '8', sampleNote: 'Câu 1 đúng. Câu 2: sau động từ drives cần trạng từ carefully.', sampleBy: 'Giáo viên The Tutors',
       eEmpty: 'Bài đang trống. Viết bài, dán link hoặc chọn ảnh trước khi nộp.', eSame: 'Bài chưa có gì thay đổi. Sửa bài theo nhận xét rồi nộp lại nhé.', eLost: 'Thầy vừa chấm bài này nên bản sửa dưới đây chưa được gửi. Bạn chép lại nếu cần.', lostOk: 'Đã hiểu',
       eLong: 'Ảnh quá dài nên chữ sẽ bị mờ. Bạn chụp thành từng phần nhé.', eLink: 'Link cần bắt đầu bằng https://',
       eNet: 'Chưa nộp được vì mất kết nối. Bài vẫn còn ở đây, bạn thử lại nhé.', eOld: 'Phần nộp bài đang được cập nhật. Bài vẫn còn ở đây, bạn thử lại sau ít phút.',

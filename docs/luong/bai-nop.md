@@ -28,6 +28,8 @@ Anh giao 22/12/2026: "sau mỗi bài đều sẽ có: tài liệu thầy gửi, 
 - Người xem được bài: người nộp (theo mã máy của tài khoản), quản trị (mật khẩu Mentor), Mentor có token riêng. **Token dùng thử công khai của Cổng Mentor không xem được.**
 - Danh sách chấm luôn đủ bài chờ chấm; bài đã chấm lấy 1.500 bài mới nhất, lượt nhận tài liệu 1.000.
 - Khách thấy bài nhưng phải tạo tài khoản mới nhận, nộp được. Tài khoản mẫu nộp được, trang chấm ghi nhãn Tài khoản mẫu.
+- Bật nộp lại thì phải viết nhận xét. Chặn gửi dồn dập: 60 lượt / 6 giờ mỗi máy, 400 lượt / giờ cả hệ thống. Tên, buổi do app gửi lên, máy chủ chưa đối chiếu được với tài khoản thật (việc cho dev khi có đăng nhập thật).
+- Khách xem được một bài mẫu đã chấm (`sample*` trong Chữ & thang điểm).
 - Đổi máy: bài gắn với mã máy nên tài khoản trên máy khác chưa thấy bài cũ (giới hạn chung của app khi chưa có đăng nhập thật).
 
 ## Kiểm
