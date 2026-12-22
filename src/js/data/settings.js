@@ -45,6 +45,7 @@
     /* Khách (chưa đăng nhập, src/js/auth.js): số đề Luyện tập (mỗi kỳ thi, mỗi đề một kỹ năng khác nhau) và số đề Thi thử mỗi kỳ thi được làm thử; còn lại hiện ổ khóa (anh 18/12/2026: chỉ mở 1-2 chỗ) */
     guestPractice: 2,
     guestMocks: 1,
+    lockPartTitle: 'Chặng này chưa có trong gói của bạn', lockPartText: 'Bạn đang học một chặng khác của {kythi}. Khi mua thêm tháng, bạn học được cả lộ trình {kythi}, gồm cả chặng này.',
     lockNoneTitle: 'Buổi này nằm ngoài phần học thử',
     lockNoneText: 'Bạn được học thử {n} buổi đầu. Chọn lộ trình theo mục tiêu của bạn để học tiếp, tiến độ đã làm vẫn giữ nguyên.',
     lockNoneBtn: 'Chọn lộ trình',
@@ -96,10 +97,14 @@
        mode 'zalo' = mọi nút tư vấn mở Zalo trung tâm, bản tóm tắt chép sẵn để dán; 'form' = hộp để lại số điện thoại như cũ. zalo trống = số Zalo ở Thông tin trung tâm */
     mode: 'zalo', zalo: '',
     zaloMsg: 'Chào The Tutors, mình cần tư vấn: {chude}\n{tomtat}',
-    zaloIntro: 'Bấm nút bên dưới để mở Zalo của trung tâm. App chép sẵn bản tóm tắt lựa chọn của bạn, chỉ cần dán vào khung chat rồi gửi.',
+    zaloIntro: 'Bấm nút bên dưới để xem bản tóm tắt lựa chọn của bạn, rồi mở Zalo của trung tâm và dán vào khung chat.',
     zaloBtn: 'Nhắn Zalo tư vấn',
     zaloToast: 'Đã chép bản tóm tắt. Dán vào khung chat Zalo rồi gửi nhé.',
-    zaloDone: 'Zalo đã mở trong thẻ mới (hoặc ứng dụng Zalo). Bản tóm tắt đã chép sẵn, dán vào khung chat rồi gửi; chưa thấy Zalo mở thì nhắn số {zalo}.'
+    zaloTitle: 'Gửi tóm tắt cho tư vấn viên qua Zalo',
+    zaloHowPc: 'Bấm "Mở Zalo". Trong khung chat Zalo, bấm vào ô nhập tin, nhấn {phim} để dán rồi gửi.',
+    zaloHowMb: 'Bấm "Mở Zalo". Trong khung chat Zalo, nhấn giữ ô nhập tin, chọn Dán rồi gửi.',
+    zaloOpen: 'Mở Zalo', zaloCopy: 'Chép lại',
+    zaloMine: 'Mình đã chọn:', zaloSug: 'App gợi ý:'
   };
   /* Hỏi Mentor qua Zoom (trang #/hoi-mentor, src/js/mentorq.js, src/js/views/mentor.js): mỗi ngày có các khung giờ trực, mỗi phòng Zoom một mentor.
      Học viên có gói Mentor ghi câu hỏi rồi xếp hàng; ai xếp trước vào trước. Mentor bấm mời người kế tiếp ở trang quản trị › Điều hành buổi.
@@ -697,6 +702,7 @@
     moFrom: 'Từ',
     moPer: 'mỗi tháng',
     cdMonthBtn: 'Chọn lộ trình',
+    stageOpen: 'Đang mở', homeMine: 'Chặng của bạn',
     cdMonthK: 'Học cả lộ trình {kythi}, mua theo tháng',
     heroTitle: 'Hôm nay học gì? Bấm vào là đi',
     wkTitle: 'Điểm mạnh, yếu theo dạng câu',
@@ -762,7 +768,7 @@
     qxStart: 'Bắt đầu', qxAsk: 'Đang mở micro…', qxSkip: 'Nói luôn', qxStop: 'Dừng', qxAgain: 'Làm lại', qxIdle: 'Bạn có {b} để nói.', qxIdleP: 'Có {a} chuẩn bị, rồi {b} để nói.', qxAskX: 'Trình duyệt hỏi quyền dùng micro thì bấm Cho phép.',
     qxPrepX: 'Đang chuẩn bị, hết giờ app tự chuyển sang phần nói.', qxGoX: 'Đang ghi âm, bạn nói to nhé.', qxEndX: 'Nghe lại bài của bạn, tự chấm theo các ý dưới đây.', qxGoN: 'Bạn nói to nhé, đồng hồ đang chạy.', qxShort: 'Bạn mới nói rất ngắn. Bấm Làm lại để nói tiếp nhé.', qxEndN: 'Hết giờ. Bạn tự chấm theo các ý dưới đây.', qxNoMic: 'Chưa ghi âm được trên máy này. Bạn cứ nói to theo đồng hồ rồi tự chấm.',
     /* Video tương tác (src/js/views/tvideo.js) */
-    tvDesc: 'Bài học có {n} điểm tương tác đang chờ bạn. Muốn xem lại đoạn nào, bấm vào chấm của đoạn đó trên hành trình ngay bên dưới video.', tvIntro: 'Bạn trả lời thế nào, bài giảng đi tiếp theo hướng đó.', tvStart: 'Bắt đầu xem', tvFast: 'Cho phép bấm nhanh', tvFastX: 'Kéo thanh hoặc bấm số để tua', tvNextQ: 'Tới câu kế tiếp', tvSkim: 'Bạn mới xem lướt, chưa làm câu nào', tvSkimX: 'Làm ít nhất một câu thì bài mới có kết quả.', tvSkimGo: 'Tới câu 1', tvSkipN: 'Còn {n} câu chưa làm.', tvSeek: 'Tua bài giảng', tvMarkTo: 'Bấm để tới câu này', tvLoad: 'Đang mở bài giảng', tvTitle: 'Buổi {buoi} · Phần {phan}', tvResume: 'Xem tiếp', tvLen: 'Khoảng {phut} phút · có câu hỏi xen giữa', tvPaused: 'Bài giảng đang dừng', tvTap: 'Chạm vào khung hình để phát. Nếu đang có quảng cáo thì bài học chạy ngay sau đó.',
+    tvDesc: 'Bài học có {n} điểm tương tác đang chờ bạn. Muốn xem lại đoạn nào, bấm vào chấm của đoạn đó trên hành trình ngay bên dưới video.', tvIntro: 'Bạn trả lời thế nào, bài giảng đi tiếp theo hướng đó.', tvStart: 'Bắt đầu xem', tvFast: 'Cho phép bấm nhanh', tvFastX: 'Kéo thanh hoặc bấm số để tua', tvNextQ: 'Tới câu kế tiếp', tvSkim: 'Bạn mới xem lướt, chưa làm câu nào', tvSkimX: 'Làm hết các câu thì bài mới có kết quả.', tvSkimN: 'Bạn đã làm {n}/{t} câu', tvSkimGoN: 'Làm câu còn lại', tvBrTagA: 'Bạn chọn: {a}. Xem xong sẽ học tiếp', tvSkimGo: 'Tới câu 1', tvSkipN: 'Còn {n} câu chưa làm.', tvSeek: 'Tua bài giảng', tvMarkTo: 'Bấm để tới câu này', tvLoad: 'Đang mở bài giảng', tvTitle: 'Buổi {buoi} · Phần {phan}', tvResume: 'Xem tiếp', tvLen: 'Khoảng {phut} phút · có câu hỏi xen giữa', tvPaused: 'Bài giảng đang dừng', tvTap: 'Chạm vào khung hình để phát. Nếu đang có quảng cáo thì bài học chạy ngay sau đó.',
     tvSeg: 'Đoạn {n}', tvCue: 'Sắp tới câu {n}', tvCueStop: 'Dừng một chút, tới câu {n}', tvCueX: 'Sắp có câu hỏi', tvQx: 'Câu luyện thêm', tvHome: 'Về chỗ đang học', tvCnt: '{n}/{t} câu', tvMark: 'Câu {n}, phút {t}', tvMarkGo: 'Bấm để xem lại đoạn này', tvQ: 'Câu {n}', tvAskL: 'Câu hỏi trong bài giảng', tvSend: 'Trả lời', tvReplay: 'Xem lại đoạn này', tvOk: 'Đúng rồi', tvNo: 'Chưa đúng', tvAns: 'Đáp án: {a}', tvYou: 'Bạn chọn: {a}',
     tvNext: 'Xem tiếp', tvAgain: 'Xem lại đoạn này', tvToEnd: 'Xem kết quả', tvNextIs: 'Tiếp theo: {ten}', tvHold: 'Dừng để đọc', tvHint: 'Xem lại đoạn này rồi thử lần nữa. Kết quả tính theo lần trả lời đầu, nên bạn cứ thử thoải mái.', tvSkip: 'Đi tiếp', tvAnsLock: 'Đáp án mở khi bạn xem xong bài giảng.', tvRv: 'Ôn xong bài giảng!', tvRvX: 'Kết quả ghi nhận vẫn là lần làm đầu.', tvFoot: 'Xem hết bài giảng để ghi nhận kết quả', tvNoAsk: 'Bạn đã xem hết bài giảng.', tvWatchAgain: 'Xem lại bài giảng từ đầu',
     tvBr: 'Bài giảng chuyển sang phần giải thích cho: {a}', tvBrOk: 'Bài giảng chuyển sang phần nói rõ vì sao đúng', tvBrGo: 'Xem giải thích', tvBrTime: 'Giải thích {a} / {b}', tvTapF: 'Bấm để xem tiếp', tvBrX: 'Bài giảng chuyển sang phần giải thích chỗ chưa đúng', tvBrTag: 'Giải thích cho câu trả lời của bạn',
@@ -805,8 +811,8 @@
     shopNoCourse: 'Bạn chưa có khóa nào. Trả lời vài câu (đầu ra, ngày thi, giờ học mỗi ngày), app gợi ý khóa và gói hợp với bạn.', shopGoalBtn: 'Chọn lộ trình', shopGoalUp: 'Muốn học lên đầu ra cao hơn?', shopGoalLink: 'Tư vấn đạt mục tiêu mới', /* hộp Mua thêm, tab Gói app */
     cIndexT: 'Xem thông tin từng khóa', cIndexS: 'Nội dung, số buổi, đầu ra của mỗi khóa', /* trang Khóa học: danh sách gọn dưới bộ câu hỏi Theo mục tiêu */
     priceLe: '/ khóa · học trong {thang} tháng', priceLeOr: 'hoặc {gia} nếu học trong {thang} tháng', priceGoi: '/ cả lộ trình · học trong {thang} tháng', priceUp: 'trả thêm', /* chữ nhỏ sau giá: trả một lần, {thang} = thời hạn học */
-    cartEmptyTitle: 'Giỏ còn trống, chọn khóa đi bạn',
-    cartEmptyText: 'Thấy khóa nào hợp thì bấm Thêm vào giỏ. Chọn xong vài khóa, thanh toán một lần là gọn.',
+    cartEmptyTitle: 'Bạn chưa chọn gói nào',
+    cartEmptyText: 'Bạn chọn mục tiêu và số tháng muốn học trước, sau đó app sẽ mở đơn thanh toán cho bạn.',
     swapNote: 'Chọn nhầm bậc? Được đổi sang khóa khác cùng giá trong 7 ngày đầu, nếu chưa học quá 3 buổi. Học phí không hoàn lại.',
     noRefund: 'Học phí không hoàn lại.',
     termNote: 'hạn tính từ ngày mua', termFull: 'Còn nguyên {n} ngày', termNoteOpen: 'hạn tính từ ngày khóa mở đủ bài', termWait: 'chưa tính, chờ khóa mở đủ bài', termFrom: 'tính từ {ngay}', termRuleOpen: ' (khóa đang mở dần thì tính từ ngày mở đủ bài)', /* thời hạn khóa đang mở dần (RULES.termOpenEx) */
