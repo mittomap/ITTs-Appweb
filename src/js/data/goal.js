@@ -4,8 +4,8 @@
    Mặc định của khả năng đạt và lý do chọn: docs/02 mục "Chọn lộ trình theo mục tiêu". */
 (function (A) {
   A.GOAL = {
-    tabName: 'Theo mục tiêu',
-    title: 'Chọn lộ trình theo mục tiêu',
+    tabName: 'Tư vấn đạt mục tiêu', /* anh 22/12/2026: tên tùy ngữ cảnh, tab này là "Tư vấn đạt mục tiêu" */
+    title: 'Tư vấn đạt mục tiêu',
     intro: 'Chọn đầu ra và thời gian bạn có. App tính số giờ cần học, khả năng đạt, gói nên chọn và cách rút ngắn. Bạn giữ gợi ý của app hoặc tự chọn.',
     /* Câu hỏi (chữ). Câu "focus" phân biệt người chủ yếu tự học trên app với người muốn có thêm người kèm */
     q: {
@@ -29,8 +29,8 @@
     /* Thang trình độ hiện tại của từng kỳ thi, từ thấp lên cao: [mã, tên]. Mã khớp trường target của khóa.
        Kỳ thi không khai ở đây (vd. TOEIC) thì app tự dựng: "Mới bắt đầu" rồi lần lượt các target trong lộ trình */
     ladders: {
-      VSTEP: [['A1', 'Mất gốc, A1'], ['A2', 'Có nền A2'], ['B1', 'Đã có B1']],
-      APTIS: [['A1', 'Mất gốc, A1'], ['A2', 'Có nền A2'], ['B1', 'Đã có B1']],
+      VSTEP: [['A1', 'Mới bắt đầu (A1)'], ['A2', 'Có nền A2'], ['B1', 'Đã có B1']],
+      APTIS: [['A1', 'Mới bắt đầu (A1)'], ['A2', 'Có nền A2'], ['B1', 'Đã có B1']],
       TOEIC: [['0', 'Mới bắt đầu, dưới 250'], ['300', 'Khoảng 250–350'], ['450', 'Đã có 450'], ['550', 'Đã có 550'], ['650', 'Đã có 650']]
     },
     /* Đầu ra chọn được: [mã, dòng phụ]. Không khai thì lấy mọi target trong lộ trình trừ mức nền A2 */
@@ -87,9 +87,10 @@
     test: {
       on: true, minutes: 10, title: 'Kiểm tra đầu vào',
       intro: '{n} câu ngữ pháp, từ vựng và đọc hiểu từ dễ đến khó, khoảng {phut} phút. Xong bài, app xếp trình độ và gợi ý lộ trình ngay.',
-      sideNote: 'Làm bài ở khung bên phải, xong bài gợi ý hiện ngay.', phoneNote: 'Làm bài kiểm tra ở câu 3 phía trên. Xong bài, gợi ý hiện ở đây. Hoặc bấm "Tự chọn" nếu bạn đã biết trình độ của mình.',
-      resNote: 'Kết quả bài ngắn để chọn lộ trình. Muốn chắc hơn, làm một đề Thi thử đủ 4 kỹ năng.', useBtn: 'Dùng kết quả này', redoBtn: 'Làm đề khác', againBtn: 'Làm lại bài kiểm tra',
-      cut: [40, 85],
+      sideNote: 'Làm bài ở khung bên phải, xong bài gợi ý hiện ngay.', phoneNote: 'Làm bài kiểm tra ở câu 3 phía trên. Xong bài, gợi ý lộ trình hiện ngay tại đây. Hoặc bấm "Tự chọn" nếu bạn đã biết trình độ của mình.',
+      resTitle: 'Điểm bắt đầu gợi ý: {muc}', resNote: 'Ước tính từ bài ngắn ngữ pháp, từ vựng, đọc; chưa kiểm nghe, nói, viết. Muốn chắc hơn, làm một đề Thi thử đủ 4 kỹ năng.',
+      doneBtn: 'Xem kết quả', useBtn: 'Dùng kết quả này', redoBtn: 'Làm đề khác', redoOne: 'Làm lại', againBtn: 'Làm lại bài kiểm tra', keepBtn: 'Giữ kết quả cũ', setTag: 'Đề {so}/{tong}',
+      cut: [50, 85], /* % câu đúng; 4 lựa chọn, đoán bừa trung bình 25%: mốc 1 để 50% (chuyên gia đánh giá 22/12/2026) */
       /* Nhiều đề (anh 22/12/2026: "nên có nhiều đề chạy random"): mỗi lần làm lấy ngẫu nhiên một đề của kỳ thi đang chọn (exam trống = dùng cho mọi kỳ thi).
          Thêm, sửa đề ở admin › Trang chọn lộ trình › Bài kiểm tra đầu vào. Đề mẫu, chờ học thuật thay đề chuẩn. */
       sets: [
@@ -98,14 +99,12 @@
           { q: 'I usually ___ breakfast at 6:30.', o: ['has', 'have', 'having', 'to have'], a: 1 },
           { q: 'Choose the word that means the opposite of "cheap".', o: ['small', 'expensive', 'easy', 'old'], a: 1 },
           { q: 'Yesterday we ___ to the museum by bus.', o: ['go', 'goes', 'went', 'gone'], a: 2 },
-          { q: 'This road is ___ than the one near my house.', o: ['narrow', 'narrower', 'narrowest', 'more narrow'], a: 1 },
           { q: 'There isn\'t ___ milk left in the fridge.', o: ['some', 'many', 'any', 'a'], a: 2 },
           { q: 'I have lived in Da Nang ___ 2019.', o: ['for', 'since', 'from', 'during'], a: 1 },
           { q: 'If it ___ tomorrow, we will stay at home.', o: ['rains', 'rained', 'will rain', 'raining'], a: 0 },
-          { q: 'Read: "The library closes at 8 p.m. on weekdays and at 5 p.m. on Saturdays. It is closed on Sundays." When can you visit the library on Saturday evening at 6 p.m.?', o: ['Yes, it is open', 'No, it closes at 5 p.m.', 'Only on Sundays', 'It opens at 8 p.m.'], a: 1 },
+          { q: 'Read: "The library closes at 8 p.m. on weekdays and at 5 p.m. on Saturdays. It is closed on Sundays." Can you visit the library at 6 p.m. on Saturday?', o: ['Yes, it is open', 'No, it closes at 5 p.m.', 'Only on Sundays', 'It opens at 8 p.m.'], a: 1 },
           { q: 'The new bridge ___ by the end of next year.', o: ['will complete', 'will be completed', 'is completing', 'completes'], a: 1 },
-          { q: 'Had I known about the traffic, I ___ earlier.', o: ['would leave', 'will leave', 'would have left', 'had left'], a: 2 },
-          { q: 'Choose the best word: The company decided to ___ the meeting until next week because the manager was ill.', o: ['put off', 'put on', 'take off', 'give up'], a: 0 }
+          { q: 'Had I known about the traffic, I ___ earlier.', o: ['would leave', 'will leave', 'would have left', 'had left'], a: 2 }
         ] },
         { id: 'vstep-2', exam: 'VSTEP', name: 'Đề VSTEP 2', questions: [
           { q: 'My brother ___ football every Sunday.', o: ['play', 'plays', 'playing', 'to play'], a: 1 },
@@ -114,7 +113,7 @@
           { q: 'She ___ TV when I called her.', o: ['watched', 'was watching', 'watches', 'has watched'], a: 1 },
           { q: 'This is the ___ film I have ever seen.', o: ['good', 'better', 'best', 'most good'], a: 2 },
           { q: 'You ___ wear a helmet when you ride a motorbike. It is the law.', o: ['must', 'might', 'could', 'would'], a: 0 },
-          { q: 'He asked me where I ___.', o: ['live', 'lived', 'am living', 'do live'], a: 1 },
+          { q: 'He asked me where I ___ before I moved to Hue.', o: ['live', 'had lived', 'have lived', 'am living'], a: 1 },
           { q: 'Read: "Books must be returned within 14 days. Late books cost 2,000 VND per day." A student returns a book 3 days late. How much does he pay?', o: ['2,000 VND', '6,000 VND', '14,000 VND', 'Nothing'], a: 1 },
           { q: 'The work ___ by the time the director arrives.', o: ['will finish', 'will have been finished', 'finishes', 'has finished'], a: 1 },
           { q: 'Not until the end of the meeting ___ the real problem.', o: ['we realised', 'did we realise', 'we did realise', 'realised we'], a: 1 }
@@ -122,13 +121,13 @@
         { id: 'aptis-1', exam: 'APTIS', name: 'Đề APTIS 1', questions: [
           { q: 'I ___ from Ha Noi.', o: ['am', 'is', 'are', 'be'], a: 0 },
           { q: 'Choose the word that does not belong with the others.', o: ['apple', 'banana', 'carrot', 'orange'], a: 2 },
-          { q: 'We ___ dinner when the lights went out.', o: ['had', 'were having', 'have', 'are having'], a: 1 },
+          { q: 'We ___ dinner when the lights went out.', o: ['have', 'were having', 'are having', 'has had'], a: 1 },
           { q: 'Choose the correct sentence.', o: ['He don\'t like coffee.', 'He doesn\'t like coffee.', 'He not like coffee.', 'He doesn\'t likes coffee.'], a: 1 },
           { q: 'Read: "Dear Lan, I can\'t come to your party on Friday because I have an exam on Saturday morning. Minh" Why can\'t Minh go to the party?', o: ['He is ill', 'He has an exam the next day', 'He is working', 'He forgot'], a: 1 },
           { q: 'I\'m looking forward to ___ you next week.', o: ['see', 'seeing', 'saw', 'be seen'], a: 1 },
           { q: 'The weather was bad, ___ we still enjoyed the trip.', o: ['so', 'because', 'but', 'or'], a: 2 },
           { q: 'She suggested ___ a taxi because it was late.', o: ['take', 'taking', 'to take', 'took'], a: 1 },
-          { q: 'By the time we got to the cinema, the film ___.', o: ['already started', 'has already started', 'had already started', 'was already starting'], a: 2 },
+          { q: 'By the time we got to the cinema, the film ___.', o: ['has started', 'has already started', 'had already started', 'starts'], a: 2 },
           { q: 'The manager was very ___ about the delay and promised it would not happen again.', o: ['apologetic', 'apology', 'apologise', 'apologetically'], a: 0 }
         ] },
         { id: 'aptis-2', exam: 'APTIS', name: 'Đề APTIS 2', questions: [
@@ -151,20 +150,20 @@
           { q: 'Our new office is ___ located near the train station.', o: ['convenient', 'conveniently', 'convenience', 'more convenient'], a: 1 },
           { q: 'Read: "The cafeteria will be closed on Thursday for cleaning. Staff may use the coffee shop on the 2nd floor." Where can staff get food on Thursday?', o: ['In the cafeteria', 'In the coffee shop on the 2nd floor', 'Outside the building', 'Nowhere'], a: 1 },
           { q: '___ the heavy rain, the outdoor event went ahead as planned.', o: ['Although', 'Despite', 'Because', 'Unless'], a: 1 },
-          { q: 'The manager asked that the documents ___ by noon.', o: ['be submitted', 'are submitted', 'submitting', 'to submit'], a: 0 },
+          { q: 'The manager asked that the documents ___ by noon.', o: ['be submitted', 'submit', 'submitting', 'to submit'], a: 0 },
           { q: 'Sales increased ___ 15 percent last quarter.', o: ['by', 'at', 'on', 'with'], a: 0 },
           { q: 'Had the shipment arrived on time, we ___ the order last week.', o: ['would complete', 'would have completed', 'will complete', 'completed'], a: 1 }
         ] },
         { id: 'toeic-2', exam: 'TOEIC', name: 'Đề TOEIC 2', questions: [
           { q: 'Could you ___ me the price list, please?', o: ['send', 'sending', 'sent', 'to send'], a: 0 },
-          { q: 'The printer on the third floor is out of ___.', o: ['order', 'work', 'use', 'service'], a: 0 },
+          { q: 'The printer on the third floor is out of ___.', o: ['order', 'duty', 'charge', 'hand'], a: 0 },
           { q: 'Ms. Kim will ___ the training session tomorrow.', o: ['lead', 'leads', 'leading', 'led'], a: 0 },
-          { q: 'The hotel offers free breakfast to ___ guests.', o: ['it', 'its', 'it\'s', 'their'], a: 1 },
+          { q: 'The hotel offers free breakfast to ___ guests.', o: ['it', 'its', 'it\'s', 'theirs'], a: 1 },
           { q: 'Applications must be received ___ March 31.', o: ['no later than', 'as soon as', 'in case', 'so that'], a: 0 },
           { q: 'Read: "Hi Tom, the client moved our call from 2 p.m. to 4 p.m. today. Please update the calendar. Anna" What does Anna ask Tom to do?', o: ['Call the client at 2 p.m.', 'Change the calendar', 'Cancel the call', 'Email the client'], a: 1 },
           { q: 'The company is looking for an ___ accountant with at least five years of experience.', o: ['experience', 'experienced', 'experiencing', 'experiences'], a: 1 },
           { q: 'Neither the manager ___ his assistant was at the meeting.', o: ['or', 'nor', 'and', 'but'], a: 1 },
-          { q: 'The budget ___ approved by the board before the project can start.', o: ['must be', 'must', 'has', 'is being'], a: 0 },
+          { q: 'The budget ___ approved by the board before the project can start.', o: ['must be', 'must', 'has', 'must have'], a: 0 },
           { q: 'Only after the contract was signed ___ the full cost.', o: ['they discovered', 'did they discover', 'they did discover', 'discovered they'], a: 1 }
         ] }
       ]

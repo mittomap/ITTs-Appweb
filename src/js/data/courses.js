@@ -8,7 +8,7 @@
   };
   A.LEVEL_COLORS = { A2: '#0E7490', B1: '#15803D', B2: '#1D4ED8', C1: '#6D28D9', '6': '#B45309' };
   A.COURSES = [
-    { id: 'vstep-a2', fit: 'Mất gốc hoặc mới có nền A1', way: 'Học nền English File, mỗi buổi làm quen một dạng câu VSTEP', altOf: '', out: 'A2 vững', title: 'Pre-VSTEP', exam: 'VSTEP', target: 'A2', targetName: 'A2 vững', band: 'Pre-VSTEP · cầu nối sang B1', owned: false, content: false, sessions: 24, mins: 120, perWeek: 3,
+    { id: 'vstep-a2', fit: 'Mới bắt đầu hoặc mới có nền A1', way: 'Học nền English File, mỗi buổi làm quen một dạng câu VSTEP', altOf: '', out: 'A2 vững', title: 'Pre-VSTEP', exam: 'VSTEP', target: 'A2', targetName: 'A2 vững', band: 'Pre-VSTEP · cầu nối sang B1', owned: false, content: false, sessions: 24, mins: 120, perWeek: 3,
       cover: '', short: 'Xây nền ngữ pháp, từ vựng A1–A2 và làm quen dạng đề VSTEP trước khi vào khóa B1.' },
     { id: 'vstep-b1', fit: 'Đã có nền A2, cần chứng chỉ B1', way: 'Học nền English File rồi luyện ngay dạng đề VSTEP; cuối khóa 2 đề thi thử chữa 1-1', altOf: '', out: 'B1 · VSTEP 4.0–5.5', exam: 'VSTEP', target: 'B1', targetName: 'Đạt B1', band: 'Điểm VSTEP 4.0–5.5', owned: true, content: true, sessions: 27, mins: 120, perWeek: 3,
       cover: '', short: 'Đạt B1 với đủ 4 kỹ năng theo đúng dạng đề VSTEP bậc 3–5, có Full Mock trên máy và chữa 1-1.' },

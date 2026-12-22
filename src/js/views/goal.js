@@ -1,5 +1,5 @@
 /* Trang Chọn lộ trình theo mục tiêu (bán khóa theo đầu ra) + bài Kiểm tra đầu vào. Anh 21–22/12/2026.
-   Link: #/chon-lo-trinh[/<kỳ thi>] (khách cũng mở được), tab "Theo mục tiêu" ở trang Khóa học (cùng A.goalUI), #/kiem-tra-dau-vao[/<kỳ thi>].
+   Link: #/chon-lo-trinh[/<kỳ thi>] (khách cũng mở được), tab "Tư vấn đạt mục tiêu" ở trang Khóa học (cùng A.goalUI), #/kiem-tra-dau-vao[/<kỳ thi>].
    Phần tính ở src/js/goal-calc.js (A.goalRun), tham số ở A.GOAL (src/js/data/goal.js, admin › Bán hàng › Trang chọn lộ trình).
    Câu trả lời lưu trên máy (localStorage 'itts-goal') để quay lại vẫn còn. */
 (function (A) {
@@ -56,8 +56,9 @@
   const fmtH = (h) => hm(h) + ' mỗi ngày';
   const fmtW = (w) => (w >= 52 ? 'Khoảng 1 năm nữa' : w + ' tuần nữa') + (w >= 8 ? ` (khoảng ${String(Math.round(w / 4.33 * 2) / 2).replace('.', ',')} tháng)` : '');
   let mEx = '', mGoal = ''; /* kỳ thi, đầu ra đang tính: để chữ của thanh số tháng hiện giá ngay khi kéo */
-  const fmtM = (m) => m + ' tháng · ' + A.money(A.goalMonthPrice(G(), m, mEx, mGoal).price);
+  const fmtM = (m) => { const q = A.goalMonthPrice(G(), m, mEx, mGoal).price, eb = A.earlyBundle ? A.earlyBundle({ mo: m, price: q }) : null; return m + ' tháng · ' + A.money(eb != null ? eb : q); };
   const fmtOf = { hpd: fmtH, when: fmtW, months: fmtM };
+  A.glSlider = slider; A.glFmt = fmtOf; /* thanh trượt dùng chung: popup Mua thêm (account.js) chọn số tháng */
   /* Kéo: đổi chữ và phần tô của thanh ngay, chưa vẽ lại trang */
   document.addEventListener('input', (e) => { const t = e.target; if (!t || !t.dataset || !t.dataset.gr) return;
     const st = t.dataset.stops.split(',').map(Number), v = st[+t.value], f = fmtOf[t.dataset.gr] || String, o = document.getElementById('gl-o-' + t.dataset.gr);
@@ -75,20 +76,23 @@
   const ptSets = (ex) => { const T = G().test || {}; let L = (Array.isArray(T.sets) ? T.sets : A.GOAL_TEST_SETS || []).filter((x) => x && Array.isArray(x.questions) && x.questions.some((q) => q && q.q && Array.isArray(q.o)));
     if (!L.length && Array.isArray(T.questions)) L = [{ id: 'mau', exam: '', name: 'Đề mẫu', questions: T.questions }];
     const up = (x) => String(x || '').trim().toUpperCase(), M = L.filter((x) => up(x.exam) === up(ex)), all = L.filter((x) => !up(x.exam)); return M.length ? M : all.length ? all : L; };
-  const ptSave = (v) => { try { sessionStorage.setItem(TKEY, JSON.stringify(v)); } catch (e) { /* bỏ qua */ } };
+  /* Lưu theo từng kỳ thi: đổi kỳ thi giữa chừng rồi quay lại vẫn còn bài đang làm */
+  const ptAll = () => { let m = null; try { m = JSON.parse(sessionStorage.getItem(TKEY) || 'null'); } catch (e) { m = null; } return m && typeof m === 'object' && !m.ans ? m : {}; };
+  const ptSave = (v) => { const m = ptAll(); m[v.ex] = v; try { sessionStorage.setItem(TKEY, JSON.stringify(m)); } catch (e) { /* bỏ qua */ } };
   const ptNew = (ex, avoid) => { const L = ptSets(ex), pool = L.length > 1 ? L.filter((x) => x.id !== avoid) : L, x = pool[Math.floor(Math.random() * pool.length)] || {}; const v = { ex, set: x.id || '', ans: {}, done: false }; ptSave(v); return v; };
-  const ptCur = (ex) => { let v = null; try { v = JSON.parse(sessionStorage.getItem(TKEY) || 'null'); } catch (e) { v = null; } if (!v || !v.ans || v.used || v.ex !== ex || !ptSets(ex).some((x) => x.id === v.set)) v = ptNew(ex, v && v.ex === ex ? v.set : ''); /* đã dùng kết quả: lần sau lấy đề khác đề vừa làm */ return v; };
-  const ptUsed = () => { let v = null; try { v = JSON.parse(sessionStorage.getItem(TKEY) || 'null'); } catch (e) { v = null; } if (v) { v.used = true; ptSave(v); } };
+  const ptCur = (ex) => { let v = ptAll()[ex] || null; if (!v || !v.ans || v.used || v.ex !== ex || !ptSets(ex).some((x) => x.id === v.set)) v = ptNew(ex, v && v.ex === ex ? v.set : ''); /* đã dùng kết quả: lần sau lấy đề khác đề vừa làm */ return v; };
+  const ptUsed = (ex) => { const v = ptAll()[ex]; if (v) { v.used = true; ptSave(v); } };
+  const ptOk = (ex) => (G().test || {}).on !== false && ptSets(ex).some((x) => (x.questions || []).length); /* tắt bài, hoặc chưa có đề nào: không cho chọn Làm bài kiểm tra */
   const ptSet = (v) => ptSets(v.ex).find((x) => x.id === v.set) || {};
   const ptQs = (v) => (ptSet(v).questions || []).filter((q) => q && q.q && Array.isArray(q.o));
   const ptScore = (v) => ptQs(v).filter((q, i) => v.ans[i] === +q.a).length;
   const ptLevel = (v) => { const T = G().test || {}, LD = A.goalLadder(G(), A.goalData(), v.ex), n = ptQs(v).length, r = ptScore(v) / Math.max(1, n) * 100, c = T.cut || [40, 75]; return r < c[0] ? LD[0] : r < c[1] ? LD[1] || LD[0] : LD[2] || LD[LD.length - 1]; };
   const ptHtml = (v, page) => {
-    const T = G().test || {}, QS = ptQs(v), n = Object.keys(v.ans).length, nS = ptSets(v.ex).length;
-    if (v.done) { const L = ptLevel(v); return `<div class="gl-tres"><span class="tag t-grn">${icon.check(13)} Đúng ${ptScore(v)}/${QS.length} câu</span><h3>Ước lượng trình độ: ${esc(L[1])}</h3><p class="muted">${esc(T.resNote || 'Kết quả bài ngắn để chọn lộ trình. Muốn chắc hơn, làm một đề Thi thử đủ 4 kỹ năng.')}</p><div class="gl-acts"><button type="button" class="btn b-r" data-gtuse="${esc(L[0])}">${esc(T.useBtn || 'Dùng kết quả này')}</button>${nS > 1 ? `<button type="button" class="btn b-o" data-gtredo>${esc(T.redoBtn || 'Làm đề khác')}</button>` : `<button type="button" class="btn b-o" data-gtredo>Làm lại</button>`}</div></div>`; }
-    return `<p class="${page ? 'gl-intro' : 'muted gl-tintro'}">${esc(fill(T.intro, { n: QS.length, phut: T.minutes || 10 }))}${nS > 1 ? ` <span class="tag t-gray">${esc(ptSet(v).name || '')}</span>` : ''}</p>
+    const T = G().test || {}, QS = ptQs(v), n = Object.keys(v.ans).length, SS = ptSets(v.ex), nS = SS.length, own = String(ptSet(v).exam || '').toUpperCase() === String(v.ex).toUpperCase();
+    if (v.done) { const L = ptLevel(v); return `<div class="gl-tres"><span class="tag t-grn">${icon.check(13)} Đúng ${ptScore(v)}/${QS.length} câu</span><h3>${esc(fill(T.resTitle || 'Điểm bắt đầu gợi ý: {muc}', { muc: L[1] }))}</h3><p class="muted">${esc(T.resNote || 'Ước tính từ bài ngắn ngữ pháp, từ vựng, đọc; chưa kiểm nghe, nói, viết. Muốn chắc hơn, làm một đề Thi thử đủ 4 kỹ năng.')}</p><div class="gl-acts"><button type="button" class="btn b-r" data-gtuse="${esc(L[0])}">${esc(T.useBtn || 'Dùng kết quả này')}</button>${nS > 1 ? `<button type="button" class="btn b-o" data-gtredo>${esc(T.redoBtn || 'Làm đề khác')}</button>` : `<button type="button" class="btn b-o" data-gtredo>${esc(T.redoOne || 'Làm lại')}</button>`}</div></div>`; }
+    return `<p class="${page ? 'gl-intro' : 'muted gl-tintro'}">${esc(fill(T.intro, { n: QS.length, phut: T.minutes || 10 }))}${nS > 1 && own ? ` <span class="tag t-gray">${esc(fill(T.setTag || 'Đề {so}/{tong}', { so: SS.indexOf(ptSet(v)) + 1, tong: nS }))}</span>` : ''}</p>
       <ol class="gl-tq${page ? '' : ' in'}">${QS.map((q, i) => `<li class="${page ? 'card pad' : 'gl-tqi'}"><p><b>${i + 1}.</b> ${esc(q.q)}</p><div class="gl-opts" role="radiogroup" aria-label="Câu ${i + 1}">${q.o.map((o, j) => `<button type="button" role="radio" data-gt="${i}" data-gtv="${j}" aria-checked="${v.ans[i] === j}">${esc(o)}</button>`).join('')}</div></li>`).join('')}</ol>
-      <div class="gl-tbar${page ? ' card pad' : ''}"><span>Đã làm ${n}/${QS.length} câu</span><button type="button" class="btn b-r" data-gtdone${n < QS.length ? ' disabled' : ''}>Xem kết quả</button></div>`;
+      <div class="gl-tbar${page ? ' card pad' : ''}"><span>Đã làm ${n}/${QS.length} câu</span>${page ? '' : `<span class="vh" aria-live="polite">Đã làm ${n}/${QS.length} câu</span>`}<button type="button" class="btn ${n < QS.length ? 'b-o' : 'b-r'}" data-gtdone${n < QS.length ? ' disabled' : ''}>${esc(T.doneBtn || 'Xem kết quả')}</button></div>`;
   };
   /* Bấm trong bài: trả true khi đã xử lý (vẽ lại) */
   const ptClick = (b, v) => {
@@ -105,9 +109,9 @@
     const LD = A.goalLadder(g, D, ex), GL = A.goalGoals(g, D, ex), rk = (x) => LD.findIndex((l) => l[0] === x);
     const T = g.test || {};
     const nowBlock = S.nowMode === 'test'
-      ? (S.tOpen || !S.tested ? `<span class="muted gl-tside">${esc(T.sideNote || 'Làm bài ở khung bên phải, xong bài gợi ý hiện ngay.')}</span><div class="gl-tin">${ptHtml(ptCur(ex))}</div>`
+      ? (S.tOpen || !S.tested ? `<span class="muted gl-tside">${esc(T.sideNote || 'Làm bài ở khung bên phải, xong bài gợi ý hiện ngay.')}</span>${S.tested ? `<button type="button" class="btn btn-sm b-o gl-tkeep" data-gtkeep>${esc(T.keepBtn || 'Giữ kết quả cũ')}</button>` : ''}<div class="gl-tin">${ptHtml(ptCur(ex))}</div>`
         : `<div class="gl-test"><span class="tag t-grn">${icon.check(13)} Kết quả: ${esc((LD.find((l) => l[0] === S.tested) || [, S.tested])[1])}</span><button type="button" class="btn btn-sm b-o" data-gtagain>${esc(T.againBtn || 'Làm lại bài kiểm tra')}</button></div>`)
-      : opts('now', LD.map((l) => [l[0], l[1]]), R.now) + (T.on !== false && H.now ? `<small class="gl-hint">${esc(H.now)}</small>` : '');
+      : opts('now', LD.map((l) => [l[0], l[1]]), R.now) + (ptOk(ex) && H.now ? `<small class="gl-hint">${esc(H.now)}</small>` : '');
     const WW = (g.whenWeeks || [2, 4, 8, 13, 26, 52]).map(Number).filter((x) => x > 0).sort((a, b) => a - b), HH = (g.hpdOptions || [0.5, 1, 2, 3]).map(Number).filter((x) => x > 0).sort((a, b) => a - b);
     const whenBlock = S.whenMode === 'date'
       ? `<input type="date" class="gl-date" id="gl-date" value="${esc(S.date || '')}" min="${ymd(today0())}" aria-label="Ngày thi"><small class="gl-hint">${S.date ? (weeksOf(S) < 0 ? 'Ngày này đã qua, chọn lại ngày thi sắp tới.' : `Còn khoảng ${weeksOf(S)} tuần tới ngày thi.`) : 'Chọn ngày thi bạn đã đăng ký.'}</small>`
@@ -117,7 +121,7 @@
     const rows = [
       [Q.exam, exams().length > 1 ? seg('exam', exams().map((e) => [e, e]), ex) : `<b>${esc(ex)}</b>`],
       [Q.goal, opts('goal', GL.map((x) => [x[0], x[0], x[1]]), R.goal, (v) => rk(v) >= 0 && rk(v) <= rk(R.now))],
-      [Q.now, `<div class="gl-pick">${T.on !== false ? seg('nowMode', [['self', 'Tự chọn'], ['test', 'Làm bài kiểm tra']], S.nowMode) : ''}${nowBlock}</div>`],
+      [Q.now, `<div class="gl-pick">${ptOk(ex) ? seg('nowMode', [['self', 'Tự chọn'], ['test', 'Làm bài kiểm tra']], S.nowMode) : ''}${nowBlock}</div>`],
       [Q.when, `<div class="gl-pick">${seg('whenMode', [['range', 'Chọn khoảng'], ['date', 'Có ngày thi'], ['none', 'Chưa có lịch']], S.whenMode)}${whenBlock}</div>`],
       [Q.hpd, slider('hpd', HH, +S.hpd || 1.5, fmtH, Q.hpd || 'Thời gian học mỗi ngày', HH.filter((h) => [0.5, 1, 2, 4].includes(h)).map((h) => [h, h < 1 ? Math.round(h * 60) + ' phút' : h + ' giờ']), R.ok && !R.cls && R.recD ? Math.min(HH[HH.length - 1], R.recD) : null) + (H.hpd ? `<small class="gl-hint">${esc(fill(H.hpd, { ngay: R.days }))}</small>` : '')],
       [Q.pace, opts('pace', g.paceOptions || [], S.pace, (v) => v === 'fast' && !R.fastAvail) + (!R.fastAvail ? '<small class="gl-hint">Chưa có đường nhanh cho trình độ và cách học này.</small>' : '')],
@@ -159,7 +163,7 @@
     const planBox = R.byMonth && !R.cls
       ? `${ownC.length ? `<p class="gl-note" style="margin:0 0 8px">Bạn đã có phần lộ trình ${esc(ownC.join(', '))}: gói tháng mở cả lộ trình, hạn đang có được cộng thêm tháng.</p>` : ''}
         ${slider('months', MS, P.months || R.needMonths, fmtM, 'Số tháng học', MS.filter((m) => m === 1 || m === MX || String(G().mMarks || '1, 3, 6, 12').split(',').map((x) => +x).includes(m)).map((m) => [m, m === MX ? m + ' tháng' : String(m)]), R.needMonths)}
-        <p class="gl-note">${esc(fill(X.mNote || 'Gợi ý {goi} tháng: đủ cho lộ trình{toi}. Gói tháng mở cả lộ trình {kythi}; mua càng nhiều tháng càng rẻ, mỗi tháng thêm giảm thêm {buoc}%.', { goi: R.needMonths, toi: R.W ? ' tới ngày thi' : '', kythi: R.exam, buoc: +(g.mStep != null ? g.mStep : 2) }))}${P.off ? ` <b>${esc(fill(X.mSave || '{thang} tháng: tiết kiệm {pct}%', { thang: P.months, pct: P.off }))}</b>` : ''}</p>`
+        <p class="gl-note">${esc(fill(X.mNote || 'Gợi ý {goi} tháng: đủ cho lộ trình{toi}. Gói tháng mở cả lộ trình {kythi}; mua càng nhiều tháng càng rẻ, mỗi tháng thêm giảm thêm {buoc}%.', { goi: R.needMonths, toi: R.W ? ' tới ngày thi' : '', kythi: R.exam, buoc: +(g.mStep != null ? g.mStep : 2) }))}${P.early && A.early() ? ` <b>${esc(A.early().label)}: giảm thêm ${A.early().moPct}% (${esc(A.money(P.pre))} còn ${esc(A.money(P.price))}).</b>` : ''}${P.off ? ` <b>${esc(fill(X.mSave || '{thang} tháng: tiết kiệm {pct}%', { thang: P.months, pct: P.off }))}</b>` : ''}</p>`
       : R.cls
       ? `<div class="sh-list"><div class="sh-opt on"><span class="sh-tx"><b>Lớp có giáo viên ${esc(lvl(R.cls.cid))}</b><small>${R.courses[0].sessions} buổi trực tuyến có giáo viên, ${R.perWeek} buổi mỗi tuần, tự học thêm ${R.cls.selfMin} phút mỗi ngày</small></span><span class="sh-price">${R.cls.fee ? A.money(R.cls.fee) : 'Được tư vấn'}</span></div></div>`
       : !R.plans.length ? `<p class="gl-note">Bạn đã có đủ phần lộ trình ${esc(ownC.join(', '))}, không cần mua thêm. Thêm cách rút ngắn ở trên nếu muốn.</p>`
@@ -177,7 +181,7 @@
       ${addons}
       <div class="gl-sec"><h4>Gói học</h4>${planBox}
         <div class="gl-total"><div><b>${R.totalPrice ? A.money(R.totalPrice) : R.cls ? 'Được tư vấn' : '0đ'}</b><span>${R.soonOn.length ? 'chưa gồm phần sắp có' : !R.totalPrice && ownC.length ? 'đã có khóa' : 'tổng tiền'}</span></div><div><b>${R.weeks} tuần</b><span>${hm(R.useD)} mỗi ngày</span></div></div>
-        <div class="gl-acts">${canBuy ? `<button type="button" class="btn b-r" data-gbuy>${esc(buyTxt)}</button>` : `<a class="btn b-r" href="#/khoa-hoc/${esc(R.courses[0].id)}">Vào học</a>`}${A.consultOn() ? `<button type="button" class="${canBuy ? 'btn b-o' : 'btn btn-sm b-o'}" data-gconsult>${esc(A.consultCfg().title || 'Được tư vấn trước')}</button>` : ''}</div>
+        <div class="gl-acts">${canBuy ? `<button type="button" class="btn b-r" data-gbuy>${esc(buyTxt)}</button>` : `<a class="btn b-r" href="#/khoa-hoc/${esc(R.courses[0].id)}">Vào học</a>`}${A.consultOn() ? `<button type="button" class="${canBuy ? 'btn b-o' : 'btn btn-sm b-o'}" data-gconsult>${A.consultZalo() ? icon.chat(16) + ' ' + esc(A.consultCfg().zaloBtn || 'Nhắn Zalo tư vấn') : esc(A.consultCfg().title || 'Được tư vấn trước')}</button>` : ''}</div>
         ${R.renew ? `<p class="gl-note">Cần gia hạn phần lộ trình ${esc(stgs(R.renew))}: còn ${R.renew.map((c) => c.left).join(', ')} ngày, chưa đủ cho lộ trình nên app tính như mua mới.</p>` : ''}
         ${R.planShort ? `<p class="gl-note">Lộ trình dài hơn hạn gói khoảng ${R.planShort} tháng: bạn sẽ cần gia hạn thêm khi gần hết hạn.</p>` : ''}
         ${soonCourses.length ? `<p class="gl-note">Phần ${esc([...new Set(soonCourses)].join(', '))} đang mở dần trên app. Bạn vẫn mua trước được, buổi học mở dần theo lịch.</p>` : ''}</div>
@@ -187,6 +191,23 @@
 
   /* Hộp gửi yêu cầu tư vấn (lớp có giáo viên, hoặc "Được tư vấn trước"): lưu như yêu cầu tư vấn khác, admin xem ở mục Yêu cầu tư vấn */
   function consult(R, topic) {
+    /* Tư vấn qua Zalo (anh 22/12/2026): mở Zalo trung tâm, chép sẵn tóm tắt những gì học viên đã chọn */
+    if (A.consultZalo && A.consultZalo()) {
+      const S = S0(), LD = A.goalLadder(G(), A.goalData(), R.exam), nowL = (LD.find((l) => l[0] === R.now) || [, R.now])[1], P = R.plan || {};
+      const PACE = { fast: 'nhanh', mid: 'vừa phải', slow: 'chậm mà chắc' }, FOC = { app: 'tự học trên app', mix: 'app + có người kèm', class: 'học lớp có giáo viên' };
+      A.zaloGo(topic, [
+        `Kỳ thi: ${R.exam}, đầu ra ${R.goal}`,
+        `Trình độ hiện tại: ${nowL || 'chưa rõ'}${S.nowMode === 'test' && S.tested ? ' (theo bài kiểm tra đầu vào trong app)' : ''}`,
+        S.whenMode === 'date' && S.date ? `Ngày thi: ${S.date.split('-').reverse().join('/')}` : S.whenMode === 'none' ? 'Ngày thi: chưa có lịch' : `Thi khoảng ${R.W || S.when} tuần nữa`,
+        `Học tối đa mỗi ngày: ${hm(+S.hpd)}`,
+        R.pace && PACE[R.pace] ? `Nhịp học: ${PACE[R.pace]}` : '', R.focus && FOC[R.focus] ? `Cách học: ${FOC[R.focus]}` : '',
+        `Các chặng: ${stgs(R.courses)}, khoảng ${R.weeks} tuần, khả năng đạt ${R.pct}%`,
+        R.cls ? `Lớp có giáo viên ${lvl(R.cls.cid)}${R.cls.fee ? ', ' + A.money(R.cls.fee) : ''}` : P.months ? `Gói: ${P.months} tháng, ${A.money(P.price)}` : '',
+        R.addons.filter((a) => a.on).length ? `Thêm: ${R.addons.filter((a) => a.on).map((a) => a.name).join(', ')}` : '',
+        R.totalPrice ? `Tổng tạm tính: ${A.money(R.totalPrice)}` : ''
+      ], 'lo-trinh');
+      return;
+    }
     const pf = (A.store.get().profile || {}), who = { name: pf.fullName || pf.name || '', phone: pf.phone || '' };
     const sum = `${R.exam} ${R.goal}: ${stgs(R.courses)} · ${R.weeks} tuần · ${R.pct}% · ${R.totalPrice ? A.money(R.totalPrice) : 'tư vấn'}`;
     const html = `<p class="muted">${esc(sum)}</p><div class="field"><label for="gl-cn">Họ tên</label><input id="gl-cn" value="${esc(who.name)}" autocomplete="name"></div><div class="field"><label for="gl-cp">Số điện thoại (Zalo)</label><input id="gl-cp" value="${esc(who.phone)}" inputmode="tel" autocomplete="tel"></div>`;
@@ -211,12 +232,13 @@
     const ui = {
       html() {
         const R = calc(); if (!R.ok) return '<div class="card pad">Chưa có khóa nào để gợi ý.</div>';
+        if (S.nowMode === 'test' && !ptOk(R.exam)) { S.nowMode = 'self'; return ui.html(); }
         const waitTest = S.nowMode === 'test' && (!S.tested || S.tOpen), past = weeksOf(S) < 0, TT = G().test || {};
         const right = waitTest ? `<div class="gl-tright"><div class="gl-verdict"><h2>${esc(TT.title || 'Kiểm tra đầu vào')}</h2></div>${ptHtml(ptCur(R.exam))}</div><p class="gl-why gl-tnote">${esc(TT.phoneNote || 'Làm bài kiểm tra ở câu 3 phía trên. Xong bài, gợi ý hiện ở đây. Hoặc bấm "Tự chọn" nếu bạn đã biết trình độ của mình.')}</p>`
           : past ? '<div class="gl-verdict"><h2>Ngày thi đã qua</h2><span class="tag t-amb">Chọn lại</span></div><p class="gl-why">Chọn ngày thi sắp tới, hoặc bấm "Chọn khoảng" nếu chưa biết ngày.</p>' : result(S, R);
         const mini = waitTest || past ? '' : `<a class="gl-mini" href="#gl-res"><span><b>${R.pct}%</b> khả năng đạt · ${R.weeks} tuần · ${R.totalPrice ? A.money(R.totalPrice) : 'tư vấn'}</span><span>Xem gợi ý ${icon.next(14)}</span></a>`;
         save(S);
-        return `<div class="gl-wrap"><section class="card gl-qs" aria-label="Câu hỏi">${questions(S, R)}${mini}</section><section class="card gl-res${waitTest ? ' testing' : ''}" id="gl-res" aria-live="polite">${right}</section></div>`;
+        return `<div class="gl-wrap"><section class="card gl-qs" aria-label="Câu hỏi">${questions(S, R)}${mini}</section><section class="card gl-res${waitTest ? ' testing' : ''}" id="gl-res"${waitTest ? '' : ' aria-live="polite"'}>${right}</section></div>`;
       },
       click(b) {
         if (b.dataset.gq) {
@@ -227,13 +249,14 @@
           return true;
         }
         if (b.hasAttribute('data-greset')) { S.picks = null; S.plan = null; return true; }
+        if (b.hasAttribute('data-gtkeep')) { S.tOpen = false; return true; }
         if (b.hasAttribute('data-gtagain')) { ptCur(S.exam); S.tOpen = true; return true; }
-        if (b.dataset.gtuse) { S.tested = b.dataset.gtuse; S.now = b.dataset.gtuse; S.tOpen = false; S.picks = null; S.plan = null; ptUsed();
+        if (b.dataset.gtuse) { S.tested = b.dataset.gtuse; S.now = b.dataset.gtuse; S.tOpen = false; S.picks = null; S.plan = null; ptUsed(ex);
           setTimeout(() => { const x = document.getElementById('gl-res'); if (x && innerWidth < 1024) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); return true; }
         if (S.nowMode === 'test' && (b.dataset.gt != null || b.hasAttribute('data-gtdone') || b.hasAttribute('data-gtredo'))) { const v = ptCur(S.exam); return ptClick(b, v) || undefined; }
         if (b.hasAttribute('data-galt')) { const R = calc(); if (R.alt) { if (R.alt.fast) { S.pace = 'fast'; if (R.alt.cls) S.focus = 'class'; } else { S.pace = 'slow'; if (S.focus === 'class') S.focus = 'app'; } S.picks = null; S.plan = null; } return true; }
         if (b.hasAttribute('data-gbuy')) { const R = calc(); if (R.cls) consult(R, 'Đăng ký lớp có giáo viên ' + lvl(R.cls.cid)); else A.checkout(R.cart); return false; }
-        if (b.hasAttribute('data-gconsult')) { consult(calc(), A.consultCfg().title || 'Được tư vấn trước'); return false; }
+        if (b.hasAttribute('data-gconsult')) { { const R = calc(); consult(R, A.consultZalo() ? `${(G().tabName || 'Tư vấn đạt mục tiêu')} ${R.exam} ${R.goal}` : A.consultCfg().title || 'Được tư vấn trước'); } return false; }
         return undefined;
       },
       change(e) {
@@ -265,7 +288,7 @@
   A.views.goal = (exam) => {
     const ui = A.goalUI(exam);
     return {
-      title: (G().title || 'Chọn lộ trình theo mục tiêu'), crumb: ['#/khoa-hoc', 'Khóa học'], edit: () => '#/chon-lo-trinh',
+      title: (G().title || 'Tư vấn đạt mục tiêu'), crumb: ['#/khoa-hoc', 'Khóa học'], edit: () => '#/chon-lo-trinh',
       html: () => `${G().intro ? `<p class="gl-intro">${esc(G().intro)}</p>` : ''}${ui.html()}`,
       onClick: (b) => ui.click(b), onChange: (e) => ui.change(e)
     };
@@ -280,7 +303,7 @@
       html: () => ptHtml(ptCur(ex), page),
       click(b) {
         const v = ptCur(ex);
-        if (b.dataset.gtuse) { const S = A.goalState.set({ exam: ex, nowMode: 'test', tested: b.dataset.gtuse, now: b.dataset.gtuse, tOpen: false }); ptUsed(); if (onDone) onDone(b.dataset.gtuse, S); return true; }
+        if (b.dataset.gtuse) { const S = A.goalState.set({ exam: ex, nowMode: 'test', tested: b.dataset.gtuse, now: b.dataset.gtuse, tOpen: false }); ptUsed(S.exam); if (onDone) onDone(b.dataset.gtuse, S); return true; }
         const r = ptClick(b, v); if (r && page && !b.hasAttribute('data-gt')) scrollTo(0, 0); return r || undefined;
       }
     };

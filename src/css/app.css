@@ -3571,6 +3571,9 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .gl-tright .gl-tbar,.gl-tin .gl-tbar{background:var(--card);padding:10px 0;margin-top:4px}
 .gl-tintro{margin:4px 0 6px;font-size:14px}.gl-tintro .tag{margin-left:4px}
 .gl-tin,.gl-tnote{display:none}
+/* Popup Mua thêm, bán theo tháng: thanh trượt số tháng (dùng .gl-sl của trang chọn lộ trình) */
+.sh-mo{padding:6px 4px 2px}.sh-mo-i{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0;font-size:14px;color:var(--muted)}
+.gl-tkeep{margin:6px 0 0}.gl-tin .gl-tbar{box-shadow:0 10px 0 var(--card)}
 @media (max-width:1023px){.gl-tright,.gl-tside{display:none}.gl-tin{display:block;width:100%;margin-top:8px}.gl-tnote{display:block}}
 @media (max-width:1023px){.gl-wrap{grid-template-columns:minmax(0,1fr)}.gl-res{position:static}.gl-tbar{bottom:calc(76px + env(safe-area-inset-bottom));z-index:5}
   .gl-mini{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:4;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:10px;margin:4px 0 12px;padding:10px 12px;border-radius:12px;background:var(--redT);color:var(--redI);font-size:13.5px;text-decoration:none}
