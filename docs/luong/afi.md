@@ -37,7 +37,7 @@ Mỗi màn một việc, một nút chính. Trang thành viên:
 
 | Tình huống | Màn hiện |
 |---|---|
-| Không có mã | Ô nhập mã, dòng mã demo, Zalo trung tâm; đã đăng nhập thì ghi tài khoản nào, có danh sách mã đã dùng |
+| Không có mã | Đúng một thẻ form giữa màn hình (`one()` trong views/afi.js, `.one-card`): logo, tên trang, ô mã, nút, mã demo, Zalo trung tâm; đang đăng nhập thì thêm một dòng tài khoản nào và link về app, mã đã nhận mà chưa thanh toán. Không menu, không khối các bước. Nhập nhầm mã trưởng nhóm thì tự sang đúng trang |
 | Có mã, chưa đăng nhập | Tấm voucher (câu lạc bộ, lộ trình, quyền lợi, mã, hạn) + **Tạo tài khoản để nhận**, phụ: Mình đã có tài khoản. Xong thì quay lại đúng mã và tự mở |
 | Có mã, đã đăng nhập | Voucher + **Nhận và vào học**, ghi tài khoản nào, Đổi tài khoản. Đang còn hạn thì báo được cộng thêm mấy tháng |
 | Mã dưới 100% | Voucher có số tiền phải trả → Nhận mức giảm → Thanh toán phần còn lại |
@@ -106,3 +106,5 @@ Admin › Tài trợ thành viên › Đường dẫn & chữ: đổi ô Đườ
 - `node scripts/afi-test.js` (khoảng 1 phút, máy chủ giả, không gọi máy chủ thật): luật + ba vai trên trình duyệt. CI chạy riêng. `CHI_MAY_CHU=1` chỉ kiểm luật.
 - Máy chủ tự đăng khi đẩy `main` (workflow `apps-script.yml`). Kiểm: `<link /exec>?action=mentor_afi_ping` trả `afi: 1`.
 - Giới hạn bản chạy thử và việc dev: docs/04 mục "Tài trợ thành viên".
+
+**Khung một việc (22/12/2026, anh: "chỉ cần hiện đúng cái form thôi"):** các màn của luồng này trả `bare: true` cho `shell()` (app.js): thanh trên chỉ còn logo (`.b-top`), không menu bán hàng, không thanh dưới, không bé. Màn nhập mã của trưởng nhóm và thành viên cùng khung thẻ với đăng nhập admin, Cổng Mentor (`.mp-login-card`). Khối các bước chỉ hiện sau khi vào trong hoặc đã có voucher.
