@@ -46,12 +46,14 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html', ORIGIN = BA
     const pk = p.locator('.qb > [data-pick], .opts:not(.qt-pass *) [data-pick]'); if (await pk.count()) await pk.first().click();
     const ck = p.locator('[data-act="check"]:not([disabled])'); if (await ck.count()) await ck.click();
     const nx = p.locator('.fb-bar [data-act="next"], .foot [data-act="next"], [data-act="nextpart"]').last(); if (await nx.count()) await nx.click();
+    /* nội dung buổi 1 lấy từ OLMS (22/12/2026): mở phần sau khi chưa đạt 90% thì app hỏi lại; học viên đã mua chọn mở luôn */
+    await p.clock.runFor(300); const ok = p.locator('.dlg [data-dlg="1"]'); if (await ok.count()) await ok.click();
   }
   const L = await p.evaluate(() => App.store.get().pace.s.filter((x) => /^l:/.test(x.k)));
   check(L.length >= 2 && L.every((x) => x.kd && x.e > 0 && x.t > 0), `bài học ghi ${L.length} mẫu: ${L.map((x) => x.kd + ' ' + x.t + '/' + x.e + 's').join(', ')}`);
   check(L.slice(0, -1).some((x) => x.d != null), 'rời trang ghi thêm tổng thời gian ở trang (d)');
   /* 6. làm vội mà sai: 3/6 câu gần nhất → bé nhắc; không nhắc lại trong 15 phút */
-  await p.evaluate(() => { const o = App.buddyEvent; window.__ev = []; App.buddyEvent = (k, d) => { window.__ev.push({ kind: k, data: d || {} }); App.buddyEventAt = 0; }; });
+  await p.evaluate(() => { const o = App.buddyEvent; window.__ev = []; App.buddyEvent = (k, d) => { window.__ev.push({ kind: k, data: d || {} }); App.buddyEventAt = 0; }; App.buddyEventAt = 0; }); /* bé vừa nói ở bước 5 (mở phần sau) thì pace.after chờ 3 giây: xóa mốc để đo đúng phần nhắc */
   const ev = await p.evaluate(() => {
     const P = App.store.get().pace; P.s = []; P.nudge = {}; const now = Date.now();
     for (let i = 0; i < 20; i++) P.s.push({ k: 'q:x:' + i, kd: 'q.detail', sk: 'reading', t: 40, e: 40, ok: true, at: now - 60000 });

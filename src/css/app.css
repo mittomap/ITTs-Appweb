@@ -4168,6 +4168,8 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .dlg-zalo > .dlg-acts:empty{display:none}
 .dlg-zalo .z-sum{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px;line-height:1.5;background:var(--soft);border-radius:12px;padding:12px 14px;margin:10px 0 14px;max-height:40vh;overflow:auto;text-align:left}
 .dlg-zalo .z-acts .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.g-own-chg{font-size:13px;font-weight:600;margin-left:6px;vertical-align:middle;background:none;border:0;padding:0;color:var(--redI);text-decoration:underline;cursor:pointer}
+.ord-wait .muted{font-size:13px}.ord-wait{margin-bottom:12px}
 
 /* ===== Soạn bài trước khi nói (soan-noi.js), tiền tố sn-. Dùng lại .write, .btn, .rec ===== */
 .sn{display:block;width:100%;border:0;border-radius:14px;background:var(--soft2,var(--soft));padding:12px 16px;text-align:left}
