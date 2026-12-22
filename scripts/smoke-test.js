@@ -515,6 +515,14 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.click('[data-gftest]'); await p.waitForTimeout(300); check(!!(await p.$('#gf-panel .gf-test [data-gfa]')) && /#\/$/.test(await p.evaluate(() => location.hash)), `${vp.width}px khách: bài kiểm tra trình độ chạy ngay trong khung, không đổi trang`);
     for (let i = 0; i < 40 && await p.$('#gf-panel [data-gfa]'); i++) { await p.click((await p.$('#gf-panel [data-gfend]')) ? '#gf-panel [data-gfend]' : '#gf-panel [data-gfa]'); await p.waitForTimeout(60); }
     check(/aptis-/.test((await p.getAttribute('#gf-panel [data-tour-at="resume"]', 'href').catch(() => '')) || ''), `${vp.width}px khách xong bài kiểm tra: lộ trình APTIS, nút Học thử Buổi 1`);
+    /* Số tuần: chia theo chặng (A.goalSplit) cộng đúng bằng số tuần của Tìm lộ trình, mỗi chặng khớp thẻ chặng ở Học phí (A.goalLegWeeks) cùng giờ mỗi ngày */
+    check(await p.evaluate(() => { const bad = []; for (const ex of App.goalExams(App.GOAL, App.goalData())) for (const [g] of App.goalState.goals(ex)) for (const [n] of App.goalState.ladder(ex)) for (const hpd of [1, 1.5, 2]) {
+      const R = App.goalRun({ exam: ex, goal: g, now: n, hpd, weeks: 0, pace: 'mid', focus: 'app', picks: [] }); if (!R.ok || R.cls || !R.courses.length) continue; const SP = App.goalSplit(R);
+      if (SP.reduce((t, x) => t + x.weeks, 0) !== R.weeks) bad.push(ex + g + n + ' tổng'); SP.filter((x) => x.id !== 'mock').forEach((x) => { if (Math.abs(x.weeks - App.goalLegWeeks(x.id, R.useD)) > 1) bad.push(ex + g + n + hpd + ' ' + x.id); }); }
+      return !bad.length || (console.log(bad.slice(0, 5)), false); }), `${vp.width}px số tuần: từng chặng ở Tìm lộ trình khớp thẻ chặng Học phí, tổng khớp lộ trình`);
+    /* Đề kiểm tra: mỗi kỳ thi từ 5 đề, làm 5 lần liền không lặp đề */
+    check(await p.evaluate(() => ['VSTEP', 'APTIS', 'TOEIC'].every((ex) => { const L = (App.GOAL.test.sets || []).filter((x) => x.exam === ex); if (L.length < 5) return false; localStorage.removeItem('itts-gf-used'); const seen = new Set();
+      for (let i = 0; i < L.length; i++) { App.gfStartTest(ex); const t = JSON.parse(sessionStorage.getItem('itts-gf-test')); seen.add(t.set); } return seen.size === L.length; })), `${vp.width}px đề kiểm tra: mỗi kỳ thi từ 5 đề, làm liền không lặp`);
     await p.goto(BASE + '#/hoc-thu'); await p.waitForTimeout(500); check(!!(await p.$('.gt-ses a[href*="aptis-"]')), `${vp.width}px khách: Học thử miễn phí theo APTIS đã chọn`);
     await p.goto(BASE + '#/tien-do'); await p.waitForTimeout(400); check(!!(await p.$('.lg-wall')), `${vp.width}px khách mở Tiến độ: thẻ mời đăng nhập`);
     await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(500); check((await p.$$('[data-testbuy]')).length > 0 && (await p.$$('[data-start]')).length > 0, `${vp.width}px khách: Luyện tập có đề làm thử và đề đang khóa (bấm sang Khóa học)`);
