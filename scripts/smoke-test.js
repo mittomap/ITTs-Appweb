@@ -582,7 +582,9 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.click('[data-gf="when"][data-gv="26"]'); await p.waitForTimeout(200);
     await p.click('[data-gftest]'); await p.waitForTimeout(300); check(!!(await p.$('.gx-qcol .gf-test [data-gfa]')) && /#\/tu-van$/.test(await p.evaluate(() => App.loc.hash)), `${vp.width}px khách: bài kiểm tra trình độ chạy ngay tại chỗ, không đổi trang`);
     for (let i = 0; i < 40 && await p.$('.gf-test [data-gfa]'); i++) { await p.click((await p.$('.gf-test [data-gfend]')) ? '.gf-test [data-gfend]' : '.gf-test [data-gfa]'); await p.waitForTimeout(60); }
-    check(!!(await p.$('[data-gf="hpd"]')), `${vp.width}px khách xong bài kiểm tra: sang câu giờ học mỗi ngày`);
+    check(/Kết quả: đúng \d+\/\d+ câu/.test(await p.evaluate(() => (document.querySelector('.gx-tres') || {}).innerText || '')), `${vp.width}px khách xong bài kiểm tra: thấy kết quả (số câu đúng, mức app xếp) trước khi đi tiếp`);
+    await p.click('.gx-tres [data-gxstep]'); await p.waitForTimeout(300);
+    check(!!(await p.$('[data-gf="hpd"]')), `${vp.width}px khách xong bài kiểm tra: bấm đi tiếp thì sang câu giờ học mỗi ngày`);
     await p.click('[data-gf="hpd"][data-gv="1.5"]'); await p.waitForTimeout(300);
     check(/aptis-/.test((await p.getAttribute('.gx-res a.gx-cta', 'href').catch(() => '')) || ''), `${vp.width}px khách: kết quả lộ trình APTIS, nút Học thử Buổi 1 của chặng đầu`);
     check(await p.evaluate(() => { const R = App.goalState.run(Object.assign({}, App.goalState.get(), { picks: null, plan: null })), big = document.querySelector('.gx-big'), L = [...document.querySelectorAll('.gx-route .gx-legs li span')].map((x) => +x.textContent.replace(/\D/g, ''));

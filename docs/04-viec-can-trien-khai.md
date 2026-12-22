@@ -25,6 +25,8 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 7 | Phân người: ai xem đơn chuyển khoản, ai giữ Zalo, khung giờ nào | App chưa nhắn tin khi có đơn mới (docs/14 mục 5). Có giờ rồi thì ghi vào chữ "trong giờ làm việc" ở trang chuyển khoản (`coWait`). |
 | 8 | Quyết cách báo đơn mới tới điện thoại nhân viên | Đề xuất: bot Telegram gọi từ `order.gs`, không tốn tiền. Cần anh tạo bot và đồng ý. |
 | 9 | Tắt token dùng thử của Cổng Mentor | Admin › Mentor › Tài khoản. |
+| 10 | Triển khai lại Apps Script có `order.gs` mới | Vòng chấm 1 (22/12/2026) thêm hành động `said` (học viên báo đã chuyển). Chưa triển khai thì admin › Đơn chuyển khoản ghi mọi đơn là "Mới mở mã QR". Cách triển khai: docs/03 mục Đơn chuyển khoản QR. |
+| 11 | Ghi giờ xác nhận đơn thật | Thẻ đơn chờ đang nói "thường trong giờ làm việc cùng ngày" (UI_TEXT `ordWaitSub`, `coSaid`). Chốt khung giờ nhân viên (dòng 7) rồi sửa câu này trong admin cho đúng. |
 
 ## P0: Nền tảng bắt buộc
 

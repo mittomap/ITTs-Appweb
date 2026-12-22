@@ -7,6 +7,8 @@
   const { esc, icon } = A;
   const KEY = 'itts-goal', TKEY = 'itts-goal-test';
   const G = () => A.GOAL || {};
+  /* Số % khả năng đạt trên trang chọn lộ trình: mặc định TẮT (vòng chấm 1, 22/12/2026: người chưa làm bài nào thấy "82%", "+4%" như lời hứa đỗ, không có căn cứ). Bật lại: admin › Quy tắc › goalPct */
+  const PCT = () => A.rule('goalPct') === true;
   const nf = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
   const fill = (t, V) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => (k in V ? V[k] : m));
   /* Bán theo mục tiêu không nêu tên khóa con (anh 22/12/2026: tên khóa bên trong do học thuật đặt): nói theo chặng đầu vào → đầu ra */
@@ -181,9 +183,9 @@
     AD.forEach((a) => { if (!a.grp) { cards.push([a]); return; } if (gseen[a.grp]) { gseen[a.grp].push(a); return; } gseen[a.grp] = [a]; cards.push(gseen[a.grp]); });
     const pr = (a) => (a.up ? `${A.money(a.price)} · lên ${esc(A.planName((A.APP_PLANS || []).find((p) => p.id === a.up), R.exam))}` : a.consult ? 'Giá được tư vấn' : A.money(a.price));
     const card = (L) => { const a = L.find((x) => x.on) || L.find((x) => x.id === (S.gopt || {})[L[0].grp]) || L[0], many = L.length > 1;
-      return `<div class="sh-opt gl-add${a.on ? ' on' : ''}"><label class="gl-add-h"><input type="checkbox" data-gadd="${esc(a.id)}"${a.on ? ' checked' : ''}><span class="sh-tx"><b>${esc(many ? a.grpName || a.name : a.name)}</b>${a.why ? `<small>${esc(a.why)}</small>` : ''}<small>${esc(a.desc)}${a.saveW ? ` · rút ngắn khoảng ${a.saveW} tuần` : ''}</small></span><span class="gl-gain">${a.gain > 0 ? `<b>+${a.gain}%</b>` : ''}<small>${many ? '' : pr(a)}</small></span></label>
+      return `<div class="sh-opt gl-add${a.on ? ' on' : ''}"><label class="gl-add-h"><input type="checkbox" data-gadd="${esc(a.id)}"${a.on ? ' checked' : ''}><span class="sh-tx"><b>${esc(many ? a.grpName || a.name : a.name)}</b>${a.why ? `<small>${esc(a.why)}</small>` : ''}<small>${esc(a.desc)}${a.saveW ? ` · rút ngắn khoảng ${a.saveW} tuần` : ''}</small></span><span class="gl-gain">${a.gain > 0 && PCT() ? `<b>+${a.gain}%</b>` : ''}<small>${many ? '' : pr(a)}</small></span></label>
         ${many ? `<div class="sh-seg gl-add-seg" role="radiogroup" aria-label="${esc(a.grpName || 'Chọn gói')}">${L.map((x) => `<button type="button" role="radio" data-gopt="${esc(x.id)}" aria-checked="${x.id === a.id}">${esc(x.opt || x.name)}<small>${pr(x)}</small></button>`).join('')}</div>` : ''}</div>`; };
-    const addons = R.hopeless || !cards.length ? '' : `${R.pct <= R.pct0 && AD.some((a) => a.gain > 0) ? `<p class="gl-steps">${esc(X.gainNote || 'Số % là khả năng đạt tăng thêm.')}</p>` : ''}${R.pct > R.pct0 ? `<p class="gl-steps">${fill(esc(X.total || 'Nếu thêm các phần này, khả năng đạt ước tính tăng từ {goc}% lên {pct}%'), { pct: `<b>${R.pct}</b>`, goc: R.pct0 })}</p>` : ''}
+    const addons = R.hopeless || !cards.length ? '' : `${!PCT() ? '' : R.pct <= R.pct0 && AD.some((a) => a.gain > 0) ? `<p class="gl-steps">${esc(X.gainNote || 'Số % là khả năng đạt tăng thêm.')}</p>` : ''}${PCT() && R.pct > R.pct0 ? `<p class="gl-steps">${fill(esc(X.total || 'Nếu thêm các phần này, khả năng đạt ước tính tăng từ {goc}% lên {pct}%'), { pct: `<b>${R.pct}</b>`, goc: R.pct0 })}</p>` : ''}
       <div class="sh-list">${cards.map(card).join('')}</div>`;
     /* Nút "Theo gợi ý tối ưu" (anh 22/12/2026): một lần bấm chọn phần thêm theo cách học (GOAL.auto, autoTo) và số tháng nên mua (needMonths); có Hoàn tác. Chỉnh tay thì nút hiện lại */
     const optRow = R.own ? `<button type="button" class="btn btn-sm b-o" data-gbest>${icon.sparkle ? icon.sparkle(14) + ' ' : ''}${esc(X.optBtn || 'Theo gợi ý tối ưu')}</button>`
@@ -207,7 +209,7 @@
     const canBuy = R.cls || R.cart.items.length || R.cart.mentor || R.cart.grade;
     return { more, html: `<div class="gl-verdict"><h2>${esc(h)}</h2><span class="tag t-${R.tag === 'grn' ? 'grn' : R.tag === 'amb' ? 'amb' : 'red'}">${esc(lab)}</span></div>
       <p class="gl-why">${esc(why)}</p>
-      <div class="gl-odds"><div class="gl-pc gl-${pcCls(R.pct)}">${R.pct}%<small>khả năng đạt ${esc(R.goal)}</small></div><div><i class="gl-meter"><b style="width:${R.pct}%;background:${pcCol(R.pct)}"></b></i><p>${esc(X.oddsNote || '')}</p></div></div>
+      ${PCT() ? `<div class="gl-odds"><div class="gl-pc gl-${pcCls(R.pct)}">${R.pct}%<small>khả năng đạt ${esc(R.goal)}</small></div><div><i class="gl-meter"><b style="width:${R.pct}%;background:${pcCol(R.pct)}"></b></i><p>${esc(X.oddsNote || '')}</p></div></div>` : ''}
       ${cmp}
       <div class="gl-figs"><div><b>${Math.round(R.total)}<small> giờ</small></b><span>tổng cộng</span></div><div><b>${R.weeks}<small> tuần</small></b><span>${R.W ? 'còn ' + R.W + ' tuần tới ngày thi' : 'để xong lộ trình'}</span></div><div><b>${R.courses.length}<small> chặng</small></b><span>${esc(stgs(R.courses, R.nowFrom))}</span></div></div>
       <div class="gl-sec"><h4>Lộ trình của bạn</h4>${road(R)}</div>
@@ -238,7 +240,7 @@
         R.own && on.length ? `Phần thêm chọn: ${on.map((a) => a.name).join(', ')}` : ''
       ].filter(Boolean);
       const sug = [
-        `Lộ trình${T.goal ? '' : ' ' + R.exam + ' ' + R.goal}: ${stgs(R.courses, R.nowFrom)}, khoảng ${R.weeks} tuần, khả năng đạt ước tính ${R.pct}%${T.now ? '' : ` (tạm tính từ mức ${nowL}, bạn chưa chọn trình độ)`}`,
+        `Lộ trình${T.goal ? '' : ' ' + R.exam + ' ' + R.goal}: ${stgs(R.courses, R.nowFrom)}, khoảng ${R.weeks} tuần${PCT() ? `, khả năng đạt ước tính ${R.pct}%` : ''}${T.now ? '' : ` (tạm tính từ mức ${nowL}, bạn chưa chọn trình độ)`}`,
         R.cls ? `Lớp có giáo viên ${lvl(R.cls.cid)}${R.cls.fee ? ', ' + A.money(R.cls.fee) : ''}` : !S.plan && P.months ? `Gói: ${P.months} tháng, ${A.money(P.price)}` : '',
         !R.own && on.length ? `Phần thêm: ${on.map((a) => a.name).join(', ')}` : '',
         R.totalPrice ? `Tổng tạm tính: ${A.money(R.totalPrice)}` : ''
@@ -275,7 +277,7 @@
         const waitTest = S.nowMode === 'test' && (!S.tested || S.tOpen), past = weeksOf(S) < 0, X = G().text || {}, kg = knowGoal(S, R), kn = knowNow(S, R), res = !waitTest && !past && kg && kn ? result(S, R) : null, TT = G().test || {};
         const right = waitTest ? `<div class="gl-tright"><div class="gl-verdict"><h2>${esc(TT.title || 'Kiểm tra đầu vào')}</h2></div>${ptHtml(ptCur(R.exam))}</div><p class="gl-why gl-tnote">${esc(TT.phoneNote || 'Bạn làm bài kiểm tra ở câu 3 phía trên, làm xong thì gợi ý lộ trình sẽ hiện ở đây. Nếu đã biết trình độ của mình, bạn bấm "Tự chọn" nhé.')}</p>`
           : past ? '<div class="gl-verdict"><h2>Ngày thi đã qua</h2><span class="tag t-amb">Chọn lại</span></div><p class="gl-why">Bạn chọn ngày thi sắp tới, hoặc bấm "Chọn khoảng" nếu chưa biết ngày.</p>' : res ? res.html : `<div class="gl-wait">${A.cam ? A.cam('happy', 150) : ''}<h2>${esc(X.waitT || 'Lộ trình của bạn hiện ở đây')}</h2><p>${esc(kg ? X.waitNow || 'Bạn chọn trình độ hiện tại ở câu 3 nhé.' : kn ? X.waitGoal || 'Bạn chọn mức cần đạt ở câu 2 nhé.' : X.waitBoth || 'Bạn chọn mức cần đạt và trình độ hiện tại nhé.')}</p></div>`;
-        const mini = !res ? '' : `<button type="button" class="gl-mini" data-gmini><span><b>${R.pct}%</b> khả năng đạt · ${R.weeks} tuần · ${R.totalPrice ? A.money(R.totalPrice) : 'tư vấn'}</span><span>Xem gợi ý ${icon.next(14)}</span></button>`;
+        const mini = !res ? '' : `<button type="button" class="gl-mini" data-gmini><span>${PCT() ? `<b>${R.pct}%</b> khả năng đạt · ` : ''}<b>${R.weeks} tuần</b> · ${R.totalPrice ? A.money(R.totalPrice) : 'tư vấn'}</span><span>Xem gợi ý ${icon.next(14)}</span></button>`;
         save(S);
         return `<div class="gl-wrap"><section class="card gl-qs" aria-label="Câu hỏi">${questions(S, R, res ? res.more : null)}${mini}</section><section class="card gl-res${waitTest ? ' testing' : ''}${res || waitTest || past ? '' : ' wait'}" id="gl-res"${waitTest ? '' : ' aria-live="polite"'}>${right}</section></div>`;
       },

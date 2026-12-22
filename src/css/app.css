@@ -4571,3 +4571,14 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .gx-pills button[aria-checked="true"]{background:var(--ac);color:#fff;box-shadow:0 3px 0 var(--acD)}
 @media (hover:hover){.gx-pills button[aria-checked="false"]:hover{background:var(--soft2)}}
 @media (max-width:600px){.gx-orow2{gap:6px 8px;flex-wrap:nowrap}.gx-oq2{min-width:58px;font-size:13px}.gx-pills button{padding:7px 13px;font-size:14px}}
+/* Kết quả bài kiểm tra trình độ ở Tư vấn (vòng chấm 1, 22/12/2026): nền nhạt, không viền màu */
+.gx-tres{display:flex;gap:12px;align-items:flex-start;background:var(--grnT);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.gx-tres-ic{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--grnI)}
+.gx-tres b{font-size:16px}.gx-tres p{margin:4px 0 10px}
+.gx-pick.on{cursor:default}
+/* Thanh toán: nút chính ở thanh dưới luôn đậm (vòng chấm 1: "Xác nhận đơn" nhạt như nút phụ); màn hẹp hoặc chữ phóng to thì nút xuống hàng riêng, không bị cắt */
+.co-bar .btn.b-r{background:var(--ac);color:#fff;border:0;box-shadow:0 4px 0 var(--acD)}
+@media (max-width:370px){.co-bar{flex-wrap:wrap}.co-bar .btn{flex:1 1 100%;justify-content:center}}
+/* Ảnh QR thật: giữ vuông, không bị kéo méo trên điện thoại (vòng chấm 1) */
+.co-qr img{width:min(220px,100%);height:auto;aspect-ratio:1/1;object-fit:contain;display:block}
+.co-qrsave{margin-top:2px}
