@@ -70,9 +70,9 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       check(!eb.length, `Early bird: ô giá trống giữ giá thường, 0 là miễn phí${eb.length ? ': ' + eb.join(' | ') : ''}`);
       const eb2 = await p.evaluate(() => { const A = window.App, out = [];
         [['', null], [' ', null], ['0', 0], [0, 0], ['1.990.000đ', 1990000], [990000, 990000]].forEach(([x, y]) => { if (A.ebNum(x) !== y) out.push(`ebNum(${JSON.stringify(x)}) = ${A.ebNum(x)}, cần ${y}`); });
-        const t = 'Khóa lẻ còn {gia}, Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.';
-        if (A.ebDrop(t, '{gia}') !== 'Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.') out.push('bỏ vế Khóa lẻ sai: ' + A.ebDrop(t, '{gia}'));
-        if (A.ebDrop(t, '{giatb}') !== 'Khóa lẻ còn {gia}. Hết giờ là giá về như cũ.') out.push('bỏ vế Trọn bộ sai: ' + A.ebDrop(t, '{giatb}'));
+        const t = 'Khóa lẻ còn {gia}, cả lộ trình còn {giatb}. Sau thời gian này, giá trở lại như bình thường.';
+        if (A.ebDrop(t, '{gia}') !== 'Cả lộ trình còn {giatb}. Sau thời gian này, giá trở lại như bình thường.') out.push('bỏ vế Khóa lẻ sai: ' + A.ebDrop(t, '{gia}'));
+        if (A.ebDrop(t, '{giatb}') !== 'Khóa lẻ còn {gia}. Sau thời gian này, giá trở lại như bình thường.') out.push('bỏ vế Trọn bộ sai: ' + A.ebDrop(t, '{giatb}'));
         return out; });
       check(!eb2.length, `Early bird: đọc ô giá (trống, dấu cách, 1.990.000đ) và bỏ vế câu của giá để trống${eb2.length ? ': ' + eb2.join(' | ') : ''}`);
       /* Bé Cam trên màn làm bài ở nhiều cỡ màn (buổi học, đề Thi thử đang làm): không đè nút lúc mở và lúc cuộn hết (lỗi 16/12: đè nút Nộp bài, Đã hoàn thành buổi học) */
@@ -610,6 +610,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   /* Việc hằng ngày tìm thấy trong 1-2 lần bấm, không mất bài dở, xem lại được bài đã nộp (scripts/ux-test.js, ~30 giây) */
   { console.log('\nLogic: vào, ra, nút, con số…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'logic-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'mọi trang vào được, ra được, nút tới đúng chỗ, con số khớp (logic-test)'); }
   { console.log('\nViệc hằng ngày của học viên…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'ux-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'ux-test'); }
+  { console.log('\nCâu chữ…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'cau-chu-test.js')], { stdio: 'inherit' }); if (r.status) fail++; }
   { console.log('\nCông tắc ẩn kỳ thi…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'exam-off-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'công tắc ẩn kỳ thi (exam-off-test.js) qua hết'); }
   { console.log('\nNhịp học…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'pace-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'nhịp học (pace-test.js) qua hết'); } /* hỏng âm thầm trên main 22/12/2026: chạy chung smoke-test, CI */
   /* Bộ kiểm hai phía buổi Mentor (scripts/mentor-e2e.js, ~8 phút, máy chủ giả + Zoom giả, không gọi máy chủ thật). Chạy khi có đổi phần Mentor so với main

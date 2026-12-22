@@ -149,7 +149,7 @@
         if (A.recordQ) A.recordQ(T, i, !miss, pk);
       });
       const s10 = Math.round(right / T.qs.length * 20) / 2;
-      tests.push({ id: T.id, title: T.title + ' (có bộ đếm)', skill: T.skill, score10: s10, date: new Date(at(ds[j], 20, 15)).toISOString() });
+      tests.push({ id: T.id, title: T.title + ' (có bấm giờ)', skill: T.skill, score10: s10, date: new Date(at(ds[j], 20, 15)).toISOString() });
     }));
     const W = pick('writing', 1)[0]; if (W) tests.push({ id: W.id, title: W.title, skill: 'writing', words: (W.min || 120) + 14, date: new Date(at(-5, 21, 0)).toISOString() });
     const Sp = pick('speaking', 1)[0]; if (Sp) tests.push({ id: Sp.id, title: Sp.title, skill: 'speaking', words: 0, date: new Date(at(-4, 21, 30)).toISOString() });

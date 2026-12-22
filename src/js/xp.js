@@ -24,7 +24,7 @@
     const today = days[6].v, week = days.reduce((s, x) => s + x.v, 0), hit = days.filter((x) => x.v >= goal).length;
     const pct = Math.min(100, Math.round(today / goal * 100)), max = Math.max(goal, ...days.map((x) => x.v)), gy = Math.round(goal / max * 100);
     const head = `<div class="xp-head"><div class="xp-ring" style="--p:${pct}" role="img" aria-label="Hôm nay ${today} trên ${goal} XP"><div><b>${today}</b><small>/${goal} XP</small></div></div>
-      <div><h3>${today >= goal ? 'Đạt mục tiêu hôm nay!' : today ? `Còn ${goal - today} XP nữa là đạt` : 'Chưa có XP hôm nay'}</h3><p>${today >= goal ? 'Học thêm vẫn được cộng điểm, mai nhớ quay lại nhé.' : 'Làm đúng vài hoạt động trong bài học là đạt mục tiêu.'}</p></div></div>
+      <div><h3>${today >= goal ? 'Đạt mục tiêu hôm nay!' : today ? `Còn ${goal - today} XP nữa là đạt` : 'Chưa có XP hôm nay'}</h3><p>${today >= goal ? 'Bạn học thêm thì vẫn được cộng điểm. Mai nhớ quay lại nhé.' : 'Bạn làm đúng vài hoạt động trong bài học là đạt mục tiêu.'}</p></div></div>
       <div class="stk-stats"><div>${bolt(16)}<b>${st.xp}</b><small>tổng</small></div><div><b>${week}</b><small>7 ngày</small></div><div><b>${hit}/7</b><small>ngày đạt</small></div></div>`;
     const chart = `<div class="xp-chart" role="img" aria-label="XP 7 ngày gần nhất: ${days.map((x) => WD[x.d.getDay()] + ' ' + x.v).join(', ')}">
       <div class="xp-goal" style="bottom:${20 + Math.round(gy * 0.84)}px"></div><span class="xp-gl">Mục tiêu ${goal} XP</span>

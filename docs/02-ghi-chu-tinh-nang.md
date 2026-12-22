@@ -3,6 +3,10 @@
 Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở đâu), **giới hạn hiện tại**.
 `S` là đối tượng tiến độ học trong `localStorage['itts-app-v1']` (xem `src/js/store.js`). Bảng đầy đủ các khóa lưu trữ ở [Mô tả vận hành › Cấu trúc dữ liệu](03-mo-ta-van-hanh.md#8-cấu-trúc-dữ-liệu-localstorage).
 
+## Viết lại câu chữ toàn app, web (22/12/2026)
+
+Anh: "đọc nhiều chỗ ghê thật sự". Đã viết lại chữ học viên, khách, popup, thông báo, tour, Sổ tay, mô tả trong trang quản trị; quy tắc và bảng câu cũ / câu mới ở `docs/12-cach-viet-cau-chu.md`. Bản nháp còn chữ mặc định cũ tự đổi (`src/js/data/chu-cu.js`), chữ đã tự sửa giữ nguyên. Số phút bài kiểm tra đầu vào lấy một chỗ: `GOAL.test.minutes` (5 phút cho 10 câu). Early bird: bỏ vế câu có giá trống không còn làm hỏng dấu phẩy của câu khác (`A.ebDrop`).
+
 ## Mục lục
 
 **Học viên**
