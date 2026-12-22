@@ -762,6 +762,16 @@
     modPaused: 'Tạm khóa: chưa có khóa học còn hạn',
     practiceMore: 'Xem đủ {n} đề',
     practiceLess: 'Thu gọn',
+    prIntro: 'Luyện riêng từng kỹ năng, hoặc làm đề Tổng hợp trộn nhiều dạng bài.', /* câu đầu trang Luyện tập */
+    prIntroAptis: 'Luyện riêng Core, từng kỹ năng, hoặc làm đề Tổng hợp trộn nhiều dạng bài.',
+    /* Đề luyện Tổng hợp (views/mix.js) */
+    mixNote: 'Đây là đề luyện, không phải đề thi thử: không bấm giờ, chọn xong xem đáp án ngay, làm phần nào trước cũng được. Phần Viết, Nói có bài mẫu để so. Thoát ra lúc nào bài cũng được giữ.',
+    mixLead: 'Làm từng phần, không bấm giờ, xem đáp án ngay. Muốn thử như đi thi, vào mục Thi thử.', mixAbout: 'khoảng {phut} phút', mixParts: '{n} phần · không bấm giờ', mixGoing: 'Đang làm {n}/{tong} phần', mixStart: 'Bắt đầu {phan}', mixGo: 'Làm tiếp', mixGoPart: 'Làm tiếp {phan}', mixPartNo: 'Phần {n}/{tong}',
+    mixTodo: 'Chưa làm', mixDoing: 'Đang làm', mixOkOf: 'Đúng {dung}/{tong}', mixSelf: 'Đã làm', mixSkip: 'Bỏ qua', mixWeak: 'Nên xem lại {phan}.', mixRedoPartAsk: 'Làm lại phần này?', mixRedoPartText: 'Câu trả lời của phần này sẽ được xóa. Làm xong, app ghi thêm một kết quả mới; kết quả cũ và Sổ câu sai vẫn giữ.', spkDone: 'So câu trả lời của bạn với câu mẫu theo 3 tiêu chí: trôi chảy, từ vựng, ngữ pháp.',
+    mixPartDone: 'Xong phần này', mixNext: 'Sang {phan}', mixEnd: 'Xem kết quả cả đề', mixBack: 'Về các phần của đề', mixRedoPart: 'Làm lại phần này', mixRedoAll: 'Làm lại cả đề', mixOther: 'Đề khác',
+    mixSample: 'Bài mẫu hiện sau khi bạn bấm Xong phần này.', mixShort: 'Mới viết {n}/{min} từ. Bấm lần nữa để xong phần này',
+    mixResult: 'Điểm tính trên {tong} câu app chấm được. Phần Viết, Nói bạn so với bài mẫu.', mixAll: 'Bạn đã làm xong cả đề', mixPlan: 'Làm từng phần, không bấm giờ',
+    mixRedoAsk: 'Làm lại cả đề từ đầu?', mixRedoText: 'Các câu trả lời của lần này sẽ được xóa. Điểm đã lưu và Sổ câu sai vẫn giữ.',
     bestLabel: 'Nên chọn',
     tabOwned: 'Đã sở hữu', tabsAria: 'Nhóm khóa học', /* trang Khóa học: tab đầu (chỉ hiện khi đã có khóa) và tên thanh tab cho trình đọc màn hình */
     mapSelf: '{buoi} buổi tự học', mapExp: 'Đã hết hạn', mapRenew: 'Gia hạn', /* thẻ khóa ở Trang chủ khách và tab Đã sở hữu (các chữ của sơ đồ lộ trình cũ đã gỡ 22/12/2026) */
@@ -796,7 +806,7 @@
      at: chỗ chỉ vào (mã trong A.TOUR_AT, gắn bằng data-tour-at trên giao diện). Chỗ không có trên màn hình đang dùng thì bước đó tự bỏ qua.
      Trong lời: {be} = tên bé đang chọn, {pct} = mốc mở khóa. */
   /* Trang của tính năng mới: tour trang tự chạy một lần kể cả khi học viên đã bỏ qua tour chính (src/js/tour.js). Bước mới thêm vào trang đã xem thì tự chạy riêng bước mới. */
-  A.TOUR_NEW = ['progress:weak', 'mentor', 'home:home-mentor', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'mistakes', 'mentor:mq-dev', 'courses:ctabs', 'courses:goalplan', 'courses:cindex']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
+  A.TOUR_NEW = ['progress:weak', 'mentor', 'home:home-mentor', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'mistakes', 'mentor:mq-dev', 'courses:ctabs', 'courses:goalplan', 'courses:cindex', 'practice:mix']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
   A.TOUR = [
     { page: 'home', at: 'pick', title: 'Chọn một bé học cùng bạn', text: 'Mỗi bé một tính cách và màu riêng. Bấm vào bé để xem thử, đổi lúc nào cũng được.', mood: 'hi', on: true },
     { page: 'home', at: 'resume', title: 'Mình là {be}, bắt đầu nhé!', text: 'Mỗi ngày chỉ cần bấm Học tiếp là vào đúng buổi bạn đang học.', mood: 'ok', on: true },
@@ -831,6 +841,7 @@
 
     { page: 'practice', at: 'daily', title: 'Luyện nhanh 5 phút', text: '5 câu chọn theo dạng bạn còn yếu. Ngày bận thì làm cái này để giữ chuỗi.', mood: 'combo', on: true },
     { page: 'progress', at: 'weak', title: 'Điểm mạnh, yếu', text: 'Tỉ lệ đúng theo từng dạng câu Đọc, Nghe trong Luyện tập. Dạng chưa đủ câu thì thanh sọc xám, chưa có %. Bấm một dạng để luyện riêng dạng đó.', mood: 'think', on: true },
+    { page: 'practice', at: 'mix', title: 'Đề Tổng hợp', text: 'Muốn luyện nhiều dạng trong một bài thì chọn Tổng hợp. Mỗi đề có nhiều phần Nghe, Đọc, Viết, Nói; làm từng phần, xem đáp án ngay, bài làm dở được giữ.', mood: 'ok', on: true },
     { page: 'practice', at: 'timer', title: 'Có bấm giờ hay không', text: 'Mặc định không bấm giờ và xem đáp án ngay. Tích Bộ đếm nếu muốn làm như đi thi.', mood: 'think', on: true },
 
     { page: 'mock', at: 'mock-card', title: 'Thi như thật', text: 'Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần, nộp phần nào là khóa phần đó. Đang làm dở có thể quay lại làm tiếp.', mood: 'think', on: true },

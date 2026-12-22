@@ -141,7 +141,7 @@
     try {
       if (Array.isArray(W.VSTEP_SESSIONS)) migrateSessions(W.VSTEP_SESSIONS);
       if (W.COURSE_SESSIONS && typeof W.COURSE_SESSIONS === 'object') Object.values(W.COURSE_SESSIONS).forEach(migrateSessions);
-      if (Array.isArray(W.PRACTICE)) W.PRACTICE.forEach((T) => { if (T && Array.isArray(T.qs)) T.qs.forEach((q) => { if (q && q.kind) migrate(q); }); });
+      if (Array.isArray(W.PRACTICE)) W.PRACTICE.forEach((P) => { if (P) [P].concat(Array.isArray(P.blocks) ? P.blocks : []).forEach((T) => { if (T && Array.isArray(T.qs)) T.qs.forEach((q) => { if (q && q.kind) migrate(q); }); }); });
     } catch (e) { /* dữ liệu lạ: để nguyên */ }
     return W;
   }
