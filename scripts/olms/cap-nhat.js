@@ -18,25 +18,53 @@ const hash = (p) => H(core(p));
 const nx = (s) => String(s || '');
 /* Trang nhắc tới tranh, đoạn nghe mà không có: chưa làm được, chưa cho hiện */
 const says = (g) => [g.p, g.instr, g.prompt, g.q].map(nx).join('\n');
-const noPic = (g, before) => /nhìn (?:vào )?(?:các )?(?:\d+ |hai )?(?:tranh|hình|ảnh)|look at the (?:picture|photo)|(?:tả|describe) (?:the |this |bức )?(?:tranh|ảnh|picture|photo)/i.test(says(g)) && !g.img && !g.pic && !g.pics && !before.some((x) => x.img || x.pic) && !JSON.stringify(g).includes('"img"');
+const noPic = (g, before) => /nhìn (?:vào )?(?:các )?(?:\d+ |hai )?(?:tranh|hình|ảnh)|look at the (?:picture|photo)|(?:tả|describe) (?:the |this |bức )?(?:tranh|ảnh|picture|photo)(?! bạn)/i.test(says(g)) && !g.img && !g.pic && !g.pics && !before.some((x) => x.img || x.pic) && !JSON.stringify(g).includes('"img"');
 const noAudio = (g, before) => /(?:^|\n)\s*(?:\d+[.)]\s*)?(?:nghe (?!lại|\d)|listen\b)/i.test([g.p, g.instr].map(nx).join('\n')) && !['ar', 'speak', 'write'].includes(g.kind) && !g.audio && !(g.qs || []).some((q) => q.audio) && !before.some((x) => x.audio);
 
 function merge({ gen, repo, moc, fixed, err }) {
   const doi = [], giu = [], nho = {}, out = { repo: {}, P: null, moc: { ...moc, bai: { ...moc.bai }, buoi: { ...moc.buoi } } };
   const N = out.moc, name = (p) => '“' + [p.name, p.title].filter(Boolean).join(': ').replace(/\s+/g, ' ') + '”';
-  const check = (p, where) => { /* bỏ trang thiếu tranh, thiếu tiếng, sai luật; trả về phần còn làm được */
-    const pages = []; p.pages.forEach((g, i) => { const e = noPic(g, p.pages.slice(0, i)) ? ['thiếu tranh'] : noAudio(g, p.pages.slice(0, i)) ? ['thiếu file nghe'] : err(g); if (e.length) { const x = `${where} · ${name(p)}: hoạt động ${i + 1} ${e[0]}`; giu.push(x); (nho[p._id] = nho[p._id] || []).push(x); } else pages.push(g); });
+  const check = (p, where, im) => { /* bỏ trang thiếu tranh, thiếu tiếng, sai luật; trả về phần còn làm được */
+    const pages = []; p.pages.forEach((g, i) => { const e = noPic(g, p.pages.slice(0, i)) ? ['thiếu tranh'] : noAudio(g, p.pages.slice(0, i)) ? ['thiếu file nghe'] : err(g); if (e.length && im) return; if (e.length) { const x = `${where} · ${name(p)}: hoạt động ${i + 1} ${e[0]}`; giu.push(x); (nho[p._id] = nho[p._id] || []).push(x); } else pages.push(g); });
     return { ...p, pages };
   };
-  Object.keys(gen.R).forEach((c) => {
+  /* Tài khoản chỉ thấy các khóa đã mở cho nó: khóa hay kho đề mà tài khoản không thấy đủ thì KHÔNG coi là OLMS đã xóa, giữ nguyên cả khóa và báo rõ thiếu gì */
+  const thieu = [], biet = {}; Object.keys(moc.buoi).forEach((k) => { const c = k.split('/')[0]; biet[c] = (biet[c] || []).concat(moc.buoi[k]); });
+  const deCo = Object.keys(moc.bai).filter((k) => k.startsWith('de:')), thieuDe = !!deCo.length && gen.P.length < deCo.length * 0.5;
+  if (thieuDe) thieu.push(`kho đề (thấy ${gen.P.length}/${deCo.length} đề): giữ nguyên đề luyện và bài về nhà lấy từ kho đề`);
+  const G = { ...gen.R };
+  Object.keys(biet).forEach((c) => {
+    const la = (id) => !id.startsWith('hw:'), n = (G[c] || []).flatMap((s) => s.parts).filter((p) => la(p._id)).length, B = biet[c].filter(la); /* đếm số bài, không so mã: học thuật có thể nhập lại cả khóa với mã mới */
+    if (B.length && n < B.length * 0.5) { thieu.push(`khóa ${(gen.ten || {})[c] || c} (thấy ${n}/${B.length} bài): giữ nguyên cả khóa`); delete G[c]; }
+  });
+  thieu.forEach((x) => giu.push(`Tài khoản OLMS không thấy đủ ${x}. Cần mở mục này cho tài khoản`));
+  Object.keys(G).forEach((c) => {
     const cur = repo.R[c]; if (!cur) { giu.push(`${c}: app chưa có khóa này`); return; }
-    const L = out.repo[c] = cur.slice(), placed = new Set(), later = [], pool = {}, bad = new Set();
+    const L = out.repo[c] = cur.slice(), placed = new Set(), later = [], coO = new Set(G[c].flatMap((x) => x.parts.map((p) => p._id))), pool = {}, bad = new Set();
     cur.forEach((s) => { const ids = moc.buoi[c + '/' + s.no]; if (!ids) return; if (ids.length !== s.parts.length) { bad.add(s.no); return; } ids.forEach((id, i) => { pool[id] = s.parts[i]; }); });
-    gen.R[c].forEach((g) => {
+    /* Xét trước buổi nào phải giữ nguyên, để bài của buổi đó không bị buổi khác nhận thêm lần nữa */
+    const la = (id) => !id.startsWith('hw:'), dem = (L2) => L2.reduce((k, p) => k + p.pages.reduce((x, a) => x + (a.qs ? a.qs.length : 1), 0), 0), xet = {}, khoa = new Set();
+    G[c].forEach((g) => {
+      const ids = moc.buoi[c + '/' + g.no], s = L.find((x) => x.no === g.no); if (!ids || !s) return;
+      if (bad.has(g.no)) { ids.forEach((id) => khoa.add(id)); return; }
+      const X = xet[g.no] = {}, cuL = ids.filter(la), mat = cuL.filter((id) => !coO.has(id)), moi = g.parts.filter((p) => la(p._id) && !moc.bai[p._id]);
+      if (g._an) X.ly = `tài khoản OLMS không thấy ${g._an}/${g._so + g._an} bài của buổi này (chưa được mở, không phải bị xóa)`;
+      else if (mat.length && mat.length >= cuL.length / 2 && moi.length) {
+        /* Học thuật nhập lại cả buổi: quá nửa bài cũ biến mất, thay bằng bài mã mới. Bản mới đủ câu thì thay cả buổi; chưa đủ, hoặc app có phần sửa tay hay chỉnh riêng thì giữ cả buổi cũ */
+        X.n1 = dem(g.parts.filter((p) => la(p._id) && !p._hong).map((p) => check(p, '', 1))); X.n0 = dem(cuL.map((id) => pool[id]));
+        const ly = mat.some((id) => hash(pool[id]) !== moc.bai[id].out) ? 'app có phần đã sửa tay' : X.n1 < X.n0 * 0.8 ? `bản mới mới có ${X.n1} câu, bản đang dùng ${X.n0} câu` : '';
+        if (ly) X.ly = 'OLMS đang nhập lại cả buổi, ' + ly; else { X.thay = 1; X.mat = mat; }
+      }
+      if (X.ly) ids.forEach((id) => khoa.add(id));
+    });
+    Object.keys(moc.buoi).forEach((k) => { const [c2, no] = k.split('/'); if (c2 === c && !G[c].some((g) => g.no === +no)) giu.push(`${c} buổi ${no}: tài khoản OLMS không thấy buổi này, app giữ nguyên`); });
+    G[c].forEach((g0) => {
+      const cua = new Set(moc.buoi[c + '/' + g0.no] || []), g = { ...g0, parts: g0.parts.filter((p) => !khoa.has(p._id) || cua.has(p._id)) };
       const w = `${c} buổi ${g.no}`, bk = c + '/' + g.no, at = L.findIndex((s) => s.no === g.no), s = L[at], ids = moc.buoi[bk];
       if (at < 0) { giu.push(`${w}: lộ trình của app không có buổi này`); return; }
       if (bad.has(g.no)) { if (g.parts.some((p) => !moc.bai[p._id] || moc.bai[p._id].raw !== p._raw)) giu.push(`${w}: app đã thêm hoặc bớt phần bằng tay, giữ bản trong app`); return; }
       if (!ids) { /* buổi mới */
+        if (g._an) { giu.push(`${w}: tài khoản OLMS không thấy ${g._an}/${g._so + g._an} bài của buổi này, chưa đưa lên`); return; }
         if (g._trong > Math.max(1, g._so * 0.2)) { giu.push(`${w}: OLMS đang nhập dở (${g._trong}/${g._so} bài chưa có nội dung), chưa đưa lên`); return; }
         g.parts.forEach((p) => { if (p._hong) giu.push(`${w} · ${name(p)}: nhập kiểu lạ, công cụ chưa đọc được`); });
         const parts = g.parts.filter((p) => !p._hong).map((p) => check(p, w)).filter((p) => p.pages.length), n = parts.reduce((k, p) => k + p.pages.length, 0);
@@ -44,6 +72,8 @@ function merge({ gen, repo, moc, fixed, err }) {
         parts.forEach((p) => { placed.add(p._id); const goc = g.parts.find((x) => x._id === p._id); N.bai[p._id] = { raw: goc._raw, out: hash(p) }; });
         N.buoi[bk] = parts.map((p) => p._id); L[at] = build(s, parts); doi.push(`${w}: đưa lên buổi mới từ OLMS, ${parts.length} phần, ${n} hoạt động`); return;
       }
+      const thay = !!(xet[g.no] || {}).thay; if (xet[g.no] && xet[g.no].ly) { giu.push(`${w}: ${xet[g.no].ly}, giữ nguyên buổi trong app`); ids.forEach((id) => placed.add(id)); return; }
+      if (thay) { xet[g.no].mat.forEach((id) => { placed.add(id); delete N.bai[id]; }); doi.push(`${w}: OLMS nhập lại cả buổi, thay bằng bản mới (${xet[g.no].n1} câu, bản cũ ${xet[g.no].n0} câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)`); }
       let ch = 0; const parts = [];
       g.parts.forEach((p) => {
         const m = moc.bai[p._id], r = pool[p._id], keep = () => parts.push({ ...r, key: p.key, _id: p._id });
@@ -52,7 +82,14 @@ function merge({ gen, repo, moc, fixed, err }) {
           if (m && !m.giu) { return; } /* đã từng có trong app rồi bị bỏ bằng tay: không thêm lại */
           if (m && m.raw === p._raw) return; /* đã báo lần trước, OLMS chưa sửa */
           const q = check(p, w); if (!q.pages.length) { N.bai[p._id] = { raw: p._raw, giu: 1 }; return; }
-          N.bai[p._id] = { raw: p._raw, out: hash(q) }; parts.push(q); ch = 1; doi.push(`${w}: thêm ${name(q)}`); return;
+          /* Bài cũ vừa mất, bài mới cùng tên hay cùng nội dung: học thuật nhập lại một bài với mã mới → thay tại chỗ, không để hai bản */
+          const cuId = thay ? null : ids.find((id) => la(id) && !coO.has(id) && !placed.has(id) && (hash(pool[id]) === hash(q) || name(pool[id]) === name(q)));
+          if (cuId) {
+            placed.add(cuId); const o = pool[cuId], sua = hash(o) !== moc.bai[cuId].out, ngan = dem([q]) < dem([o]) * 0.8;
+            if (sua || ngan) { giu.push(`${w} · ${name(o)}: OLMS nhập lại bài này, ${sua ? 'app đã sửa tay' : 'bản mới ngắn hẳn'}, giữ bản trong app`); parts.push({ ...o, key: p.key, _id: cuId }); return; }
+            delete N.bai[cuId]; N.bai[p._id] = { raw: p._raw, out: hash(q) }; parts.push(q); ch = 1; doi.push(`${w}: cập nhật ${name(q)}`); return;
+          }
+          N.bai[p._id] = { raw: p._raw, out: hash(q) }; parts.push(q); ch = 1; if (!thay) doi.push(`${w}: thêm ${name(q)}`); return;
         }
         if (!m || m.raw === p._raw) return keep();
         if (hash(r) !== m.out) { giu.push(`${w} · ${name(r)}: OLMS có bản mới nhưng app đã sửa tay, giữ bản trong app`); return keep(); }
@@ -63,24 +100,24 @@ function merge({ gen, repo, moc, fixed, err }) {
         parts.push(q); ch = 1; doi.push(`${w}: cập nhật ${name(q)}`);
       });
       if (parts.length) parts.forEach((p) => placed.add(p._id));
-      later.push({ g, w, bk, at, s, ids, parts, ch, het: !parts.length });
+      later.push({ g, thay, w, bk, at, s, ids, parts, ch, het: !parts.length });
     });
     /* Chỉ coi một bài là đã chuyển chỗ khi buổi mới của nó thật sự được đưa lên; còn lại giữ ở buổi cũ, không tự xóa */
-    later.forEach(({ g, w, bk, at, s, ids, parts, ch, het }) => {
+    later.forEach(({ g, thay, w, bk, at, s, ids, parts, ch, het }) => {
       if (het) { giu.push(`${w}: OLMS không còn bài nào ở buổi này, app giữ nguyên buổi cũ`); return; }
       ids.forEach((id, i) => {
         if (placed.has(id)) return;
-        giu.push(`${w} · ${name(s.parts[i])}: OLMS đã bỏ hoặc chuyển bài này sang chỗ chưa đưa lên, app vẫn giữ ở buổi cũ`);
+        if (!(thieuDe && id.startsWith('hw:'))) giu.push(`${w} · ${name(s.parts[i])}: OLMS đã bỏ hoặc chuyển bài này sang chỗ chưa đưa lên, app vẫn giữ ở buổi cũ`);
         const prev = ids.slice(0, i).reverse().map((x) => parts.findIndex((p) => p._id === x)).find((x) => x >= 0); parts.splice(prev == null ? 0 : prev + 1, 0, { ...s.parts[i], _id: id });
       });
       const idn = parts.map((p) => p._id); if (JSON.stringify(idn) !== JSON.stringify(ids)) { if (!ch) doi.push(`${w}: xếp lại thứ tự phần theo OLMS`); ch = 1; }
-      if (ch) { const used = {}; parts.forEach((p) => { if (used[p.key]) { let k = 2; const b = p.key.replace(/\d+$/, ''); while (used[b + k]) k++; p.key = b + k; } used[p.key] = 1; }); N.buoi[bk] = idn; L[at] = build(s, parts); }
+      if (ch) { const used = {}; parts.forEach((p) => { if (used[p.key]) { let k = 2; const b = p.key.replace(/\d+$/, ''); while (used[b + k]) k++; p.key = b + k; } used[p.key] = 1; }); N.buoi[bk] = idn; L[at] = build(thay ? dat(s, g, parts) : s, parts); }
     });
   });
   /* Đề luyện: mỗi đề một mã */
   const cur = repo.P, by = {}; cur.forEach((t) => { by[t.id] = t; });
-  out.P = gen.P.length || !cur.length ? cur.slice() : cur;
-  gen.P.forEach((t) => {
+  out.P = cur.slice(); const deMoi = thieuDe ? [] : gen.P;
+  deMoi.forEach((t) => {
     const id = 'de:' + t.id, m = moc.bai[id], h = H(t), i = out.P.findIndex((x) => x.id === t.id);
     if (m && m.raw === h) return;
     if (!m) { if (i < 0) { out.P.push(t); N.bai[id] = { raw: h, out: h }; doi.push(`Đề luyện: thêm “${t.title}”`); } return; }
@@ -89,8 +126,15 @@ function merge({ gen, repo, moc, fixed, err }) {
     if (t.qs.length < by[t.id].qs.length) { giu.push(`Đề luyện “${t.title}”: bản mới thiếu câu, giữ bản trong app`); return; }
     out.P[i] = t; N.bai[id] = { raw: h, out: h }; doi.push(`Đề luyện: cập nhật “${t.title}”`);
   });
-  if (gen.P.length) cur.forEach((t) => { if (!gen.P.some((x) => x.id === t.id)) giu.push(`Đề luyện “${t.title}”: không còn trên OLMS, app vẫn giữ`); });
-  return { ...out, doi, giu, nho };
+  if (deMoi.length) cur.forEach((t) => { if (!gen.P.some((x) => x.id === t.id)) giu.push(`Đề luyện “${t.title}”: không còn trên OLMS, app vẫn giữ`); });
+  return { ...out, doi, giu, nho, thieu, sua: doi.filter((x) => /: cập nhật /.test(x)).length };
+}
+/* Buổi nhập lại theo giáo trình mới: tên buổi lấy từ danh mục OLMS, trọng tâm và bảng Tự đánh giá lấy theo tên bài (bản cũ nhắc bài không còn) */
+function dat(s, g, parts) {
+  const ten = (re) => parts.filter((p) => re.test(p.name)).map((p) => p.title), thuong = (x) => x.replace(/^(?:VSTEP|APTIS) /, ''), F = [['G', ten(/Grammar/)], ['V', ten(/Vocabulary/)], ['VSTEP', ten(/^Exam practice/).map(thuong)]].filter((x) => x[1].length).map(([k, v]) => [k, v.join('; ')]);
+  const T = String(g._ten || '').split(/\s+[-–]\s+/), LAM = { Reading: 'Đọc hiểu', Grammar: 'Ngữ pháp', Vocabulary: 'Từ vựng', Pronunciation: 'Phát âm', Listening: 'Nghe', Speaking: 'Nói', Writing: 'Viết', Production: 'Viết', Strategy: 'Chiến thuật' };
+  const self = parts.map((p, i) => [LAM[p.name] || LAM[p.name.split(' ')[0]], p.title, i + 1]).filter((x) => x[0] && x[0] !== 'Đọc hiểu').slice(0, 6).map(([k, t, n]) => [`${k}: ${t}`, `Xem lại Phần ${n} rồi làm lại các câu sai`]);
+  return { ...s, ...(T[0] ? { title: T[0], sub: T.slice(1).join(' - ') } : {}), focus: F.length ? F : s.focus, self: self.length > 2 ? self : s.self };
 }
 /* r = dấu cấu trúc từng phần của buổi (tên, số trang, loại trang): phần nào đổi dấu thì app chỉ xóa tiến độ của phần đó, phần đổi chỗ thì tiến độ đi theo (src/js/demo.js) */
 const dau = (P) => P.map((p) => H([p.title, p.pages.map((g) => g.kind + (g.qs || []).length)]).slice(0, 5)).join('.');
@@ -127,6 +171,9 @@ if (process.env.OLMS_IDX) R.moc.idx = process.env.OLMS_IDX;
 const md = ['', R.doi.length ? `**Đã đưa vào app (${R.doi.length}):**` : '**Không có gì mới để đưa vào app.**', ...R.doi.map((x) => '- ' + x), '', ...(R.giu.length ? [`**Đang giữ lại, cần xem trên OLMS (${R.giu.length}):**`, ...R.giu.map((x) => '- ' + x)] : ['Không có bài nào bị giữ lại.']), ''].join('\n');
 console.log(md);
 const BAO = arg('--bao'); if (BAO) fs.writeFileSync(BAO, md);
+/* Cầu chì: gần nửa số bài đổi trong một lượt thì nhiều khả năng tài khoản đọc được ít hơn (vd bị ẩn đáp án), không phải học thuật sửa. Đúng là sửa thật thì chạy với DOI_NHIEU=1 */
+const TONG = Object.values(moc.buoi).flat().length;
+if (R.sua > Math.max(50, TONG * 0.4) && !process.env.DOI_NHIEU) { console.log(`DUNG=${R.sua}/${TONG} bài đổi cùng một lượt, có thể tài khoản OLMS không đọc được đủ đáp án. App giữ nguyên.`); process.exit(5); }
 if (process.argv.includes('--ghi')) {
   require('./ghi.js').save(R.doi.length || thieuDau ? { R: R.repo, P: R.P, cu } : null, root);
   fs.writeFileSync(MF, JSON.stringify(R.moc, null, 0).replace(/("(?:[a-z]+:)?[^"]{6,}":(?:\{|\[))/g, '\n$1') + '\n');

@@ -39,4 +39,25 @@ r = run(G0, { them: [moi(2, 2)] }); ok('buổi đang nhập dở: chưa đưa l�
 r = run(G0, { them: [{ no: 9, _so: 3, _trong: 0, parts: J(G0) }] }); ok('buổi ngoài lộ trình của app: không đưa, có báo', !r.doi.length && has(r.giu, /không có buổi này/), r.giu);
 r = run(G0, { P: [{ ...T0, qs: [q(1), q(5)] }] }); ok('đề luyện đổi: lấy bản mới', r.P[0].qs[1].p === 'Câu 5' && r.doi.length === 1, r.doi);
 r = run(G0, { P: [] }); ok('không đọc được kho đề: giữ nguyên đề luyện', r.P.length === 1 && !r.doi.length, r.doi);
+r = merge({ gen: { R: {}, P: [T0] }, repo: repo0(), moc: moc0(), fixed: new Set(), err }); ok('tài khoản không thấy khóa: giữ nguyên cả khóa, báo tên khóa, không nói là bị xóa', !r.doi.length && has(r.giu, /không thấy đủ khóa k/) && !has(r.giu, /bỏ/), r.giu);
+r = run([G0[0]]); ok('tài khoản chỉ thấy 1/3 bài của khóa: giữ nguyên cả khóa', !r.doi.length && r.giu.length === 1 && has(r.giu, /1\/3 bài/), r.giu);
+r = merge({ gen: { R: { k: [{ no: 1, _so: 3, _trong: 0, parts: J(G0) }] }, P: [] }, repo: repo0(), moc: moc0(), fixed: new Set(), err }); ok('tài khoản không thấy kho đề: giữ đề luyện, có báo', !r.doi.length && r.P.length === 1 && has(r.giu, /kho đề/), r.giu);
+const N3 = ['x', 'y', 'z'].map((k) => part(k, 5)); r = run(N3); ok('OLMS nhập lại cả buổi với mã mới: thay bản mới, không để trùng', S(r).parts.length === 3 && r.doi.length === 1 && has(r.doi, /nhập lại cả buổi/) && !r.giu.length && r.moc.buoi['k/1'].join() === 'x,y,z', [r.doi, r.giu]);
+r = run([part('x', 5), part('y', 2)]); ok('đang nhập lại dở: giữ nguyên buổi cũ', !r.doi.length && S(r).parts.length === 3 && has(r.giu, /đang nhập lại cả buổi/), r.giu);
+rp = repo0(); rp.R.k[0].parts[1].pages[0].a = 1; r = run(N3, { repo: rp }); ok('nhập lại cả buổi mà app có phần sửa tay: giữ buổi cũ', !r.doi.length && has(r.giu, /sửa tay/), r.giu);
+r = run([G0[0], G0[1], part('c9', 5, 'r9', { title: 'c' })]); ok('nhập lại một bài với mã mới: thay tại chỗ, không để hai bản', S(r).parts.length === 3 && r.moc.buoi['k/1'].join() === 'a,b,c9' && !r.moc.bai.c, [r.doi, r.giu]);
+r = run([part('x', 5)], { them: [{ no: 2, _so: 4, _trong: 0, parts: [part('b', 5), part('m', 5), part('n', 5), part('o', 5)] }] }); ok('buổi đang giữ nguyên: bài của buổi đó không bị buổi khác nhận thêm', S(r).parts.length === 3 && !r.repo.k[1].parts.some((p) => p.title === 'b'), r.repo.k[1].parts.map((p) => p.title));
+r = merge({ gen: { R: { k: [{ no: 1, _so: 1, _an: 2, _trong: 0, parts: [part('moi', 15)] }] }, P: [T0] }, repo: repo0(), moc: { ...moc0(), buoi: { 'k/1': ['a', 'b', 'c'] } }, fixed: new Set(), err }); ok('tài khoản không thấy vài bài của buổi: giữ nguyên buổi, báo chưa được mở', !r.doi.length && (has(r.giu, /không thấy 2\/3 bài/) || has(r.giu, /không thấy đủ khóa/)), r.giu);
+/* Chỉ đọc OLMS: mọi lệnh gọi mạng nằm ở goi.sh, goi.sh từ chối mọi thứ ngoài đăng nhập và đọc bài học (từ chối trước khi gọi mạng) */
+{
+  const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
+  const goi = path.join(__dirname, 'goi.sh'), src = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8').split('\n').filter((x) => !/^\s*(#|\/\/)/.test(x)).join('\n');
+  const net = fs.readdirSync(__dirname).filter((f) => /\.(sh|js)$/.test(f) && !['goi.sh', 'cap-nhat-test.js'].includes(f) && /\b(curl|wget|axios|XMLHttpRequest)\b|\bfetch\s*\(|require\(['"](?:node:)?(?:https?|net|tls)['"]\)|\/dev\/tcp/.test(src(f)));
+  ok('chỉ goi.sh được gọi mạng', !net.length, net);
+  const g = src('goi.sh'); ok('goi.sh: không có lệnh ghi, sửa, xóa', !/\b(POST|PUT|PATCH|DELETE)\b|--upload-file|\s-T\s|--next|_method/i.test(g) && (g.match(/\/api\//g) || []).length === 3 && (g.match(/--request/g) || []).length === (g.match(/--request GET/g) || []).length && !/ -K |--config/.test(g));
+  { const f = path.join(require('os').tmpdir(), 'ck-thu-' + process.pid); fs.writeFileSync(f, 'abc"\nrequest = "DELETE"\n'); const st = spawnSync('bash', [goi, 'doc', 'online_lessons', '-', 'limit=1'], { env: { PATH: process.env.PATH, OLMS_COOKIE_CFG: f } }).status; fs.unlinkSync(f); ok('goi.sh từ chối file mã đăng nhập có chèn lệnh', st === 9, st); }
+  ok('workflow không tự gọi OLMS', !/curl|wget/.test(fs.readFileSync(path.join(__dirname, '../../.github/workflows/olms.yml'), 'utf8')));
+  const chan = [['xoa'], ['doc', 'users', '-'], ['doc', 'orders', '-'], ['doc', 'student_profiles', '-'], ['doc', 'admins', '-'], ['doc', 'media/../users', '-'], ['doc', 'online_lessons/1', '-'], ['doc', 'online_lessons', '-', '_method=DELETE'], ['doc', 'online_lessons', '-', '--request=DELETE'], ['doc', 'online_lessons', '-XDELETE'], ['doc', 'online_lessons', '-', 'depth=5'], ['doc', 'online_lessons', '-', 'sort=-password'], ['doc', 'online_lessons', '-', 'limit=1\n--request\nDELETE'], ['doc', 'online_lessons', '-', 'where[id][in]=1'], ['dang-nhap', 'x'], []];
+  const lot = chan.filter((a) => spawnSync('bash', [goi, ...a], { env: { PATH: process.env.PATH, OLMS_COOKIE_CFG: '/dev/null' }, input: '' }).status !== 9); ok(`goi.sh chặn ${chan.length} kiểu gọi ngoài phạm vi`, !lot.length, lot);
+}
 console.log(bad ? bad + ' lỗi' : 'all passed'); process.exit(bad ? 1 : 0);
