@@ -12,7 +12,11 @@ const RE = ['button:has-text("Làm lại cả phần")', '.dlg [data-dlg="1"]'];
 module.exports = {
   /* nhóm 1 tab Đã sở hữu; nhóm 2 tab APTIS (bản mẫu chưa có khóa APTIS), mục tiêu B1: các đường + khóa cấp tốc; nhóm 3 mục tiêu B2: đường có Trọn bộ. Kiểu D (Chọn theo mục tiêu) */
   'khoa-hoc': [...dm({ route: '#/khoa-hoc', click: '[data-ctab="own"]' }), ...dm({ route: '#/khoa-hoc', click: ['[data-ctab="goal"]', '[data-gq="goal"][data-gv="B1"]'] }), ...dm({ route: '#/khoa-hoc', click: ['[data-ctab="goal"]', '[data-gq="goal"][data-gv="B1"]', '.gl-all summary'] })],
-  'hoc-thu-dang-nhap': [...dm({ route: '#/', ss: { 'itts-login': '' } }), ...dm({ route: '#/', ss: { 'itts-login': '' }, click: '.chip-login' })],
+  /* khách: 1 câu đầu Tư vấn lộ trình; 2 câu trình độ; 3 kết quả; 4 Trải nghiệm; 5 hộp đăng nhập */
+  'hoc-thu-dang-nhap': [...dm({ route: '#/', ss: { 'itts-login': '' } }),
+    ...dm({ route: '#/', ss: { 'itts-login': '' }, click: ['[data-gf=exam][data-gv=VSTEP]', '[data-gf=goal][data-gv=B2]', '[data-gf=when][data-gv="13"]'] }),
+    ...dm({ route: '#/', ss: { 'itts-login': '' }, click: ['[data-gf=exam][data-gv=VSTEP]', '[data-gf=goal][data-gv=B2]', '[data-gf=when][data-gv="13"]', '[data-gf=now][data-gv=A2]', '[data-gf=hpd][data-gv="1.5"]'] }),
+    ...dm({ route: '#/hoc-thu', ss: { 'itts-login': '' } }), ...dm({ route: '#/', ss: { 'itts-login': '' }, click: '.chip-login' })],
   'chon-be': [...dm({ query: '?tour=1', route: '#/' }), { route: '#/', vp: 'd' }],
   'chuoi-ngay': dm({ route: '#/', click: '[data-streak]' }),
   'tren-dien-thoai': [{ route: '#/', vp: 'm' }],
@@ -20,9 +24,9 @@ module.exports = {
   'video-toeic': dm({ route: '#/khoa-hoc/toeic-450/buoi-1/phan-2', click: '.tv-cover' }),
   'mo-truoc': dm({ route: '#/khoa-hoc/vstep-b1', click: 'button:has-text("Mở Buổi 5")' }),
   'hoc-mot-buoi': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4', click: RE }),
-  'dang-hoat-dong': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4', click: RE }),
+  'dang-hoat-dong': dm({ route: '#/khoa-hoc/vstep-b1/buoi-1/phan-1', click: RE }),
   'het-phan': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4' }),
-  'so-tay-buoi': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4', click: 'button:has-text("Sổ tay")' }),
+  'so-tay-buoi': dm({ route: '#/khoa-hoc/vstep-b1/buoi-1', click: '[data-tour-at="lesson-notes"]' }),
   'luyen-nhanh': [...dm({ route: '#/luyen-tap/luyen-nhanh' }), ...dm({ route: '#/luyen-tap/luyen-nhanh', click: 'button:has-text("Bắt đầu")' })],
   'de-luyen': [...dm({ route: '#/luyen-tap/doc/de-4' }), ...dm({ route: '#/luyen-tap/doc/de-4', click: 'button:has-text("Bắt đầu")' })],
   'tu-vung': [...dm({ route: '#/module/tu-vung' }), ...dm({ route: '#/module/tu-vung/so-tay' })],
@@ -48,6 +52,6 @@ module.exports = {
   'hang-cho-mentor': [{ app: 'mentor.html', route: '#/hang-cho-mentor', vp: 'd', h: 2600, ls: { 'itts-mq-force': 'open', 'itts-mp-key': 'mentor-12345' } }, { app: 'mentor.html', route: '#/hang-cho-mentor', vp: 'd', h: 2000, ls: { 'itts-mq-force': 'open', 'itts-mp-key': 'mentor-12345' }, click: '[data-a="mqgo"]' }],
   'mentor-dang-truc': [{ app: AD, route: '#/hang-cho-mentor', vp: 'd', h: 1100, ls: { 'itts-mq-mock': 'A' } }],
   'mentor-phan-ca': [{ app: AD, route: '#/mentor-phan-ca', vp: 'd', h: 1100 }],
-  'cai-dat-mentor': [{ app: AD, route: '#/khung-gio-mentor', vp: 'd', h: 4800 }],
+  'cai-dat-mentor': [{ app: AD, route: '#/khung-gio-mentor', vp: 'd', h: 5400 }],
   'ban-dong-hanh': [{ app: AD, route: '#/ban-dong-hanh/~cam', vp: 'd', h: 1300 }]
 };

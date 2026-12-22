@@ -39,7 +39,7 @@
 - Sai cùng một câu đủ `tvLoop` lần thì đi tiếp đường đúng. Rẽ `@lai` thì chưa hiện đáp án, có nút Đi tiếp.
 - **Nhịp chuyển**: trước điểm chạm `tvCueSecs` (4) giây hiện "Sắp tới câu n", chấm nhấp nháy; 1,2 giây cuối tiếng nhỏ dần; video dừng, nghỉ `tvBeat` (0,8) giây rồi câu hỏi mới trượt lên (`glide`, chỉ dùng transform; máy tắt chuyển động thì đổi ngay). Chạy tiếp thì tiếng lớn dần. Tua, đổi đoạn phải gọi `volBack()`.
 - **Thanh hành trình** (`drawLine`, `prog`): tính theo mạch chính; đoạn giảng lại không có chấm, câu ở đó ghi "Câu luyện thêm". Bấm chấm đã trả lời thì xem lại đoạn đó, có nút Về chỗ đang học, hết đoạn tự về (`s.ret`), không hỏi lại.
-- **Bấm nhanh** (`q.fast`, `seekTo`, `jump`): ô "Cho phép bấm nhanh" chỉ hiện ở bài bật mục cùng tên trong trang soạn (bài demo), tích sẵn. Bật thì kéo thanh để tua, bấm số để tới vài giây trước câu đó, kể cả chưa trả lời; mũi tên trái phải tua 5 giây; nút Tới câu kế tiếp. Chỗ kéo, vạch đỏ, núm nội suy theo vị trí chấm đang thấy (`pct`, `secAt`), thả ngay trên chấm là tới câu đó. Tua tới cuối mà chưa làm câu nào thì không có kết quả (`skim`). Tua qua câu nào thì câu đó không có điểm, điểm tính trên các câu đã làm. Bài học thật để tắt.
+- **Bấm nhanh** (`q.fast`, `seekTo`, `jump`): ô "Cho phép bấm nhanh" chỉ hiện ở bài bật mục cùng tên trong trang soạn (bài demo), tích sẵn. Bật thì kéo thanh để tua, bấm số để tới vài giây trước câu đó, kể cả chưa trả lời; mũi tên trái phải tua 5 giây; nút Tới câu kế tiếp. Chỗ kéo, vạch đỏ, núm nội suy theo vị trí chấm đang thấy (`pct`, `secAt`), thả ngay trên chấm là tới câu đó. Đã tua mà tới cuối còn câu chưa làm thì chưa có kết quả, không XP, không trừ tim: hiện "Bạn đã làm 1/7 câu" và nút Làm câu còn lại (`skim`). Bài học thật để tắt.
 - **Màn che** (`coverTx`): lúc chưa phát, đang mở, dừng sau khi quay lại, lỗi, làm không cần video đều là nền màu của bé đang chọn (`--acT`) có hình bé, không dùng nền đen hay ảnh bìa YouTube. Góc trái ghi buổi và tên phần (`.tv-tt`); với file mp4 thì tên hiện thêm lúc tạm dừng và 3 giây đầu, với YouTube chỉ hiện trên màn che. Khung video đúng 16:9, phần dư hai bên là nền màu của bé.
 - Không phủ gì lên trình phát YouTube khi video đang mở (điều khoản YouTube): câu hỏi nằm **dưới** video, video thu nhỏ, tối thiểu cao 200px.
 - Lỗi: mạng chặn, video gỡ hoặc tắt nhúng, khung phát không lên sau 12 giây đều ra màn có Thử lại, Mở trên YouTube, Làm câu hỏi không xem video (đọc ghi chú đoạn).
@@ -52,13 +52,13 @@ Ba buổi đều đặt `free: '1'` (ô "Ai được học" ở trang soạn bu�
 
 | Buổi | Demo gì |
 |---|---|
-| 1 | Phần 1: 7 câu, mỗi đáp án một đoạn giải thích riêng (có tiếng, đủ 7 dạng hỏi trong video). Phần 2: video người thật 5 phút, 10 điểm tương tác, giải thích riêng bằng chữ |
+| 1 | Phần 1: 7 câu, mỗi đáp án một đoạn giải thích riêng (có tiếng, 7 dạng hỏi). Phần 2: video người thật 5 phút, 10 điểm tương tác, giải thích riêng bằng chữ |
 | 2 | Mỗi dạng câu hỏi một câu mẫu: có trắc nghiệm kèm audio, lời thoại; kèm tranh |
-| 3 | Phần 1: đúng hết về đích sớm (`@het`), sai thì học thêm đoạn từ video khác. Phần 2: link YouTube |
+| 3 | Phần 1: đúng hết về đích sớm (`@het`), sai thì học thêm đoạn từ video khác. Phần 2: 6 dạng hỏi còn lại giữa bài giảng (tn, lb, cat, seq, tb, lm). Phần 3: link YouTube |
 
-Tên buổi, phần, dòng hướng dẫn ghi **đang demo tính năng gì** và cách thử, không ghi như bài học thật (anh dặn). Ba buổi gộp lại đủ mọi dạng trong `A.qt.LIST`, `PAGES`; câu hỏi giữa video đủ mọi dạng trong `A.qt.ASK` (7 dạng, `SUB` là danh sách rộng hơn cho bài đọc và Luyện tập). 8 dạng thêm theo OLMS nằm ở Buổi 2 phần 5 (tvideo-test kiểm trên dữ liệu thật; các test luật chạy khác dùng dữ liệu cố định `scripts/fixtures/tvideo-mau.js`).
+Tên buổi, phần, dòng hướng dẫn ghi **đang demo tính năng gì** và cách thử, không ghi như bài học thật (anh dặn). Ba buổi gộp lại đủ mọi dạng trong `A.qt.LIST`, `PAGES`; câu hỏi giữa video đủ mọi dạng trong `A.qt.ASK` (13 dạng: Buổi 1 phần 1 có 7, Buổi 3 phần 2 có 6; `match`, `order` do `lesson.js` vẽ nên chỉ làm ở trang riêng). 8 dạng thêm theo OLMS nằm ở Buổi 2 phần 5 (tvideo-test kiểm trên dữ liệu thật; các test luật chạy khác dùng dữ liệu cố định `scripts/fixtures/tvideo-mau.js`).
 
-Video trong `assets/toeic/`: `mau-re-nhanh`, `mau-mao-tu` tự dựng bằng `scripts/toeic-mau/dung-video.js` (giọng đọc máy); `mau-video-dai` ghép từ 3 tập Everyday Grammar của VOA Learning English, thuộc miền công cộng, được dùng lại, ghi nguồn learningenglish.voanews.com (`scripts/toeic-mau/dai-voa.sh`). Buổi 3 phần 2 dùng link YouTube của VOA: chưa kiểm được có quảng cáo hay không. Chromium không giao diện không phát được mp4, muốn chụp ảnh thì đổi tạm sang webm.
+Video trong `assets/toeic/`: `mau-re-nhanh`, `mau-mao-tu` tự dựng bằng `scripts/toeic-mau/dung-video.js` (giọng đọc máy); `mau-video-dai` ghép từ 3 tập Everyday Grammar của VOA Learning English, thuộc miền công cộng, được dùng lại, ghi nguồn learningenglish.voanews.com (`scripts/toeic-mau/dai-voa.sh`). Buổi 3 phần 3 dùng link YouTube của VOA: chưa kiểm được có quảng cáo hay không. Chromium không giao diện không phát được mp4, muốn chụp ảnh thì đổi tạm sang webm.
 
 Thêm điểm chạm nhanh ở trang soạn: mở video, xem tới chỗ cần hỏi, bấm **Thêm điểm chạm ở đây** (`cut()` tách đoạn tại đó).
 

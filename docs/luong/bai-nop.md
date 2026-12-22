@@ -28,8 +28,13 @@ Anh giao 22/12/2026: "sau mỗi bài đều sẽ có: tài liệu thầy gửi, 
 - Người xem được bài: người nộp (theo mã máy của tài khoản), quản trị (mật khẩu Mentor), Mentor có token riêng. **Token dùng thử công khai của Cổng Mentor không xem được.**
 - Danh sách chấm luôn đủ bài chờ chấm; bài đã chấm lấy 1.500 bài mới nhất, lượt nhận tài liệu 1.000.
 - Khách thấy bài nhưng phải tạo tài khoản mới nhận, nộp được. Tài khoản mẫu nộp được, trang chấm ghi nhãn Tài khoản mẫu.
+- Bật nộp lại thì phải viết nhận xét. Chặn gửi dồn dập: 60 lượt / 6 giờ mỗi máy, 400 lượt / giờ cả hệ thống. Tên, buổi do app gửi lên, máy chủ chưa đối chiếu được với tài khoản thật (việc cho dev khi có đăng nhập thật).
+- Khách xem được một bài mẫu đã chấm (`sample*` trong Chữ & thang điểm).
+- Đúng chính sách bảo mật trên web (https://thetutors.edu.vn/chinh-sach-bao-mat/): bài quá 12 tháng kể từ lần nộp cuối tự xóa kèm ảnh (`bnClean`, chạy khi có người ghi, tối đa 6 giờ một lượt); học viên yêu cầu xóa thì quản trị mở bài, bấm **Xóa theo yêu cầu của học viên** (Mentor không có nút này); trên phần tài liệu có dòng báo trước `docNote`. Đổi thời hạn thì sửa cả hai nơi.
 - Đổi máy: bài gắn với mã máy nên tài khoản trên máy khác chưa thấy bài cũ (giới hạn chung của app khi chưa có đăng nhập thật).
 
 ## Kiểm
 
 `node scripts/homework-test.js` (~1 phút, máy chủ giả): luật máy chủ và luồng học viên, quản trị, Cổng Mentor.
+
+**Trang gom bài** `#/bai-giao` (`views/hub.js`, `A.views.homework`, dữ liệu `A.hw.rec`/`pull`): mọi bài thầy giao đã tới lượt, kèm trạng thái, điểm. Sửa trạng thái bài thì kiểm cả trang này.

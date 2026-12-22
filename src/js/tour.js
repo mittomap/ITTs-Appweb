@@ -116,7 +116,7 @@
   const HELP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.3h.01"/></svg>';
   /* Nút dấu hỏi trên thanh trên cùng của trang quản trị: st = thanh của trình soạn */
   A.admTourBtn = (st) => `<button type="button" class="${st ? 'st-btn ghost' : 'qtr-btn ghost'}" data-tour-open data-tour-at="help" title="Xem lại hướng dẫn của trang này" aria-label="Xem lại hướng dẫn" aria-haspopup="dialog">${HELP}${st ? '<span class="st-bl"> Hướng dẫn</span>' : ' Hướng dẫn'}</button>`;
-  A.tourBtn = () => `<button type="button" class="chip-stat chip-btn chip-help" data-tour-open data-tour-at="help" title="Hướng dẫn dùng app" aria-label="Xem hướng dẫn dùng app" aria-haspopup="dialog">${A.icon && A.icon.help ? A.icon.help(18) : HELP}</button>`;
+  A.tourBtn = () => `<button type="button" class="chip-stat chip-btn chip-help" data-hub="help" data-tour-at="help" title="${A.esc(A.uiTx('hbHelpT'))}" aria-label="${A.esc(A.uiTx('hbHelpT'))}" aria-haspopup="dialog">${A.icon && A.icon.help ? A.icon.help(18) : HELP}</button>`;
 
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const narrow = () => innerWidth < 640;
@@ -124,6 +124,7 @@
   const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
   const isHome = () => PAGES()[HOME].re.test(location.hash || '#/');
   const pageNow = () => { const h = location.hash || '#/', P = PAGES(); return Object.keys(P).find((k) => P[k].re.test(h)) || null; };
+  A.tourHere = () => !!pageNow(); /* trang đang mở có tour riêng không (hộp Trợ giúp ghi tên nút theo đó) */
   /* Trạng thái tour trên máy này (localStorage 'itts-tour-state'):
      pages[pg] = { done: đã xem xong hoặc đã đóng, ids: mã các bước đã gặp, tries: số lần tự chạy mà bị cắt ngang }, quiet: đã bỏ qua tour chính.
      Mã bước = trang + chỗ chỉ (không gồm lời), nên admin sửa lời không làm học viên xem lại; thêm bước ở chỗ mới thì lần sau vào trang chỉ chạy các bước mới. */
