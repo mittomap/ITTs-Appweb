@@ -19,6 +19,7 @@ module.exports = ({ A, G, part, T, W, root }) => {
     return { _id: 'hw:' + lv + ':' + n, key: 'homework', name: 'Bài về nhà', title: 'Đọc và Nghe dạng đề VSTEP', mins: 25, tips: ['Đọc: xem câu hỏi trước, rồi tìm đoạn có chứa ý đó.', 'Nghe: nghe một lần như đi thi, làm xong mới nghe lại chỗ mình sai.', 'Không cần làm hết trong một lần. Sai câu nào, đọc giải thích rồi tìm lại chỗ có đáp án trong bài.'], pages };
   };
   const practice = () => {
+    if (!bank.reading.length || !bank.listening.length) return []; /* tài khoản không xem được kho đề */
     const out = [], N = 8, z = (n) => String(n).padStart(2, '0');
     for (let i = 1; i <= N; i++) [['B1', 1, 'vstep-b1'], ['B2', 3, 'vstep-b2']].forEach(([lv, p, c]) => {
       const r = reading(i, p); out.push({ id: `reading-olms-${lv.toLowerCase()}-${i}`, course: c, skill: 'reading', title: `Đọc ${lv} · ${r.title}`, mins: 15, level: lv, desc: `Đề ${z(i)}: 1 bài đọc, 10 câu hỏi dạng đề VSTEP.`, passage: { title: r.title, text: r.text }, qs: r.qs });
@@ -63,7 +64,7 @@ module.exports = ({ A, G, part, T, W, root }) => {
       R[c] = G[c].map((g) => {
         const o = { ...(old(c).find((x) => x.no === g.no) || { no: g.no }), ...((NAMES[c] || {})[g.no] || {}) };
         const s = session(o, g.ds, g.on, c + ' buổi ' + g.no), h = HW[c];
-        s._so = g.ds.length; s._trong = g.ds.filter(M.trong).length;
+        s._so = g.ds.length; s._an = g.an; s._ten = g.ten; s._trong = g.ds.filter(M.trong).length;
         if (h && !h[1].includes(g.no)) { try { s.parts.push(homework(g.no, h[0])); } catch (e) { W('kho đề thiếu đề cho bài về nhà', c + ' buổi ' + g.no); } }
         return s;
       });
