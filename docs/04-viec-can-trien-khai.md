@@ -234,3 +234,4 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 - **Hoa hồng trưởng nhóm:** đang tắt, chờ anh chốt %. Nối bước xác nhận chuyển khoản QR của đơn mua (admin app) với xác nhận đã nhận tiền ở Quản trị web (`recv`) để khỏi xác nhận hai lần.
 - **Chuyển khỏi Google Sheet** khi nhiều nhóm dùng cùng lúc: mỗi yêu cầu đọc cả ba tab, hợp với vài nghìn suất.
 - **Chính sách chờ anh chốt:** suất đã học rồi thu hồi có trả lại trần không; giới hạn một người dùng nhiều mã (hiện cộng dồn tháng); gia hạn theo học kỳ; thời gian giữ số điện thoại thành viên.
+- **Giờ xác nhận đơn chuyển khoản, chờ anh cho giờ:** ô `CONTACT.hours` (admin › Liên hệ) đang trống nên thẻ đơn đang chờ không nói giờ làm việc.

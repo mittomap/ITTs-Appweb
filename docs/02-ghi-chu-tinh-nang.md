@@ -1332,3 +1332,19 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Sửa được trong admin:** Studio › thẻ từ (cột Phiên âm, Lưu ý), Đọc to (tiêu chí, lưu ý), Nói, Viết (lưu ý kèm bài mẫu), câu con của bài đọc (câu chứa đáp án); ba chữ giao diện ở Chữ giao diện.
 - **Bổ sung 23/12/2026:** đề dài tách câu lệnh, khung từ, ví dụ, gợi ý; bảng lặp cặp cột gộp một bảng trên điện thoại; nối câu dài xếp một cột, ô đang chọn đứng yên trên đầu; lời dặn trước bài đọc gập lại trên điện thoại; đổi thẻ Bài đọc, Câu hỏi không văng về đầu trang; số câu trong bài là hình tròn, số hoạt động là ô vuông. Lời giải, bài mẫu và mẹo soạn thêm: docs/06 (`scripts/olms/loi-giai.json`). Chữ sửa ở Quản trị app, Chữ giao diện: `lsMatchBtn`, `lsMatchA`, `lsMatchB`, `lsHintLine`, `lsWriteTag`.
 - **Bổ sung 23/12/2026 (hai vòng chấm mới):** mở lại bài đã chấm thấy câu mình chọn và lời giải, nút Làm lại; hỏi khi còn câu trống; đầu bài gọn trên điện thoại; bảng rộng xếp khối; lựa chọn ngắn cùng hàng; bài giảng dài có hai thẻ; ảnh hiện lại ở từng bước tả ảnh; cặp nối nhầm có nhãn. Chữ sửa ở Chữ giao diện (`lsTrong*`, `lsLamLai`, `lsMatchNham`). Nội dung: sửa câu mơ hồ, mẹo lộ đáp án, bài mẫu quá ngắn.
+
+
+## Trang chủ, Lộ trình, Khóa học, Tiến độ, Hồ sơ: vòng chấm 2 (22/12/2026)
+
+- **Đang chờ xác nhận đơn:** thẻ đơn `A.ordCard` (`views/hub.js`) nằm trên cùng Trang chủ, Khóa học, Hồ sơ: giờ đã báo chuyển khoản, mã đơn, số tiền, Nhắn Zalo, Xem lại đơn. Quá 1 ngày thì đổi thành "Đơn chờ lâu hơn thường lệ", thêm nút gọi. Giờ xác nhận đơn lấy từ `CONTACT.hours` (admin › Liên hệ), để trống thì không hiện.
+- **Nút học tiếp theo điều đã biết** (`A.planned` trong `pages.js`): đơn đang chờ, rồi kết quả tư vấn, rồi buổi học thử đang dở. Chưa biết gì thì mời chọn lộ trình, không tự gán mức.
+- **Chưa đặt mục tiêu:** Hồ sơ ghi "Chưa đặt mục tiêu", ô mục tiêu ở Hồ sơ và Lộ trình là "Chưa chọn"; lưu lộ trình thì phải chọn.
+- **Trang chủ gọn khi có nhiều chặng:** mỗi kỳ thi một chặng đang học (tối đa 2), "Tài khoản của tôi" tối đa 4 ô, còn lại ở Hồ sơ, xếp theo hạn gần nhất.
+- **Số tuần mỗi chặng một nguồn:** `A.goalLegWeeks` với giờ học của học viên (`A.myHpd`). Công thức giá không đổi.
+- **Không kịp ngày thi thì không hiện phần trăm khả năng đạt**, chỉ nói còn bao nhiêu buổi và lối xếp lại.
+- **Điểm viết dấu phẩy** qua `A.num1` (`util.js`): 8,6.
+- **Tiến độ:** có hơn 3 chặng thì chọn bằng danh sách thả, mặc định chặng đang học. Kỹ năng chưa có điểm thì mời làm bài đầu tiên.
+- **Khóa học:** bậc thang ghi "A2 → B1"; chặng chưa có bài ghi "Đang soạn bài". Bé chỉ nhắc hạn của chặng đang học.
+- **Lộ trình** có trong menu trái và bảng Thêm. Thẻ chặng ở menu trái ẩn khi trang đã có nút học tiếp hoặc màn hình thấp.
+- **Đổi máy:** lưu ngay khi rời bài học, lưu định kỳ 2 phút, lấy bản mới khi chuyển trang nếu đã quá 60 giây; có bài mới thì báo một dòng.
+- **Quên mật khẩu:** nút ở hộp Đăng nhập, mở Zalo kèm số điện thoại tài khoản.

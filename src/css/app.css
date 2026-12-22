@@ -1109,7 +1109,7 @@ button.ses-h:hover{background:var(--soft2)}
 .vt-table tr:last-child td{border-bottom:0}
 .vt-table tr.on td{background:color-mix(in srgb,var(--grnT) 55%,transparent)}
 .vt-table .c-add{width:64px}
-.vt-table .c-word{min-width:200px;text-align:left}
+.vt-table .c-word{min-width:248px;text-align:left}
 .vt-table .c-img{width:80px}
 .vt-table .c-lvl b{color:var(--redI);font-size:16px}
 .vt-table .c-ex{min-width:220px}
@@ -4841,3 +4841,13 @@ p.ls-ans0{font-size:14px;text-decoration:none}
   .tabbar a>span,.tabbar button.tab>span{white-space:nowrap;overflow-wrap:normal;letter-spacing:-.2px}
   .tabbar:has(>:nth-child(6)) a>span,.tabbar:has(>:nth-child(6)) .tab>span{font-size:10px;letter-spacing:-.35px}
 }
+
+/* Trang chủ, Tiến độ vòng chấm 2 (23/12/2026) */
+.od-w{display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:center;background:var(--acT)}
+.od-w h2{font-size:18px;margin:0}.od-w p{margin:4px 0 2px}.od-w .od-a{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.hz .pg-csel{display:block;max-width:calc(100% - 84px)}.pg-csel select{height:44px;padding:0 34px 0 12px;width:auto;min-width:248px;font-weight:700;max-width:100%;margin:0}
+.acc-all{align-self:flex-start;font-size:14px}.lg-forgot{align-self:flex-start;border:0;background:none;padding:10px 0;font:inherit;font-size:14px;font-weight:600;color:var(--accent-ink,var(--orange));cursor:pointer}.pl-app{font-size:14px;margin:6px 0 0}
+.hz-stair b{white-space:nowrap}.hz-stair li>a b{font-size:14px;padding:2px 7px}
+@media (max-height:820px){.side-course{display:none}}
+@media (max-width:759px){.od-w{grid-template-columns:auto 1fr}.od-w .od-a{grid-column:1/-1;justify-content:stretch}.od-w .od-a .btn{flex:1 1 auto;min-height:44px}
+  .tabbar a>span,.tabbar button.tab>span{white-space:nowrap;letter-spacing:-.02em}.tabbar a,.tabbar button.tab{font-size:10.5px}}

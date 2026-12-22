@@ -322,6 +322,7 @@
     removeEventListener('wheel', stopScroll, { capture: true }); removeEventListener('touchmove', stopScroll, { capture: true });
     removeEventListener('hashchange', onHash); document.documentElement.classList.remove('tour-lock');
     document.body.classList.remove('tour-on');
+    if (how !== 'cut' && curPage === HOME) scrollTo(0, 0); /* xong tour Trang chủ: về đầu trang, nơi có thẻ đơn đang chờ và nút học tiếp */
     r.classList.remove('in'); r.classList.add('out');
     setTimeout(() => r.remove(), reduce() ? 0 : 260);
     if (prevFocus && prevFocus.isConnected) try { prevFocus.focus({ preventScroll: true }); } catch (e) { /* bỏ qua */ }

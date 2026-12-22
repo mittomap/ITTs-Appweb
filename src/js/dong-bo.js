@@ -115,7 +115,7 @@
     if (!await fix()) return;
     hoi = Date.now(); const m = meta(); delete m.sai; let s = pack(au.who), dirty = h32(s) !== m.sig;
     if (!keep || !m.rev) { const r = await send('get', { phone: u.phone, pk: u.sk, rev: m.rev || 0 });
-      if (r.ok && !r.same) { const D = await mo(r.data); if (D.loi) return; s = pack(au.who); dirty = h32(s) !== m.sig; adopt(D, dirty, m); m.rev = r.rev; s = pack(au.who); Object.assign(m, moc(D.k)); if (!dirty) m.sig = h32(s); m.tam = r.tam || 0; m.loi = ''; m.luc = Date.now(); setMeta(m); }
+      if (r.ok && !r.same) { const D = await mo(r.data); if (D.loi) return; s = pack(au.who); dirty = h32(s) !== m.sig; if (m.rev && !inWork()) A.toast(T('tkPull', 'Đã lấy bài bạn vừa học ở máy khác.'), 'ok'); adopt(D, dirty, m); m.rev = r.rev; s = pack(au.who); Object.assign(m, moc(D.k)); if (!dirty) m.sig = h32(s); m.tam = r.tam || 0; m.loi = ''; m.luc = Date.now(); setMeta(m); }
       else if (r.ok) { if (m.loi || !!m.tam !== !!r.tam) { m.loi = ''; m.tam = r.tam || 0; setMeta(m); } }
       else if (r.error !== 'none') { bad(r); return; } }
     for (let i = 0; dirty && i < 3; i++) {
@@ -131,10 +131,10 @@
   A.tk.savedAt = () => +meta().luc || 0;
   const dirtyNow = () => h32(pack(au.who)) !== meta().sig;
   setTimeout(() => { sync(); }, 1500);
-  setInterval(() => { if (!document.hidden && Date.now() - upAt > 6e5 && dirtyNow()) sync(); }, 6e4);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (Date.now() - upAt > 15e3 && dirtyNow()) sync(true); } else if (Date.now() - hoi > 3e5) sync(); /* mở lại app liên tục thì không hỏi máy chủ mỗi lần */ });
+  setInterval(() => { if (!document.hidden && Date.now() - upAt > 12e4 && dirtyNow()) sync(); }, 6e4);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (Date.now() - upAt > 15e3 && dirtyNow()) sync(true); } else if (Date.now() - hoi > 6e4) sync(); /* mở lại app liên tục thì không hỏi máy chủ mỗi lần */ });
   /* Rời một buổi học, một đề: lưu ngay */
-  let truoc = inWork(); window.addEventListener('hashchange', () => { const n = inWork(); if (truoc && !n && Date.now() - upAt > 15e3) setTimeout(() => { if (dirtyNow()) sync(); }, 800); truoc = n; });
+  let truoc = inWork(); window.addEventListener('hashchange', () => { const n = inWork(); if (truoc && !n) setTimeout(() => { if (dirtyNow()) sync(); }, 800); else if (!n && Date.now() - hoi > 6e4) sync(); /* sang trang khác, hơn một phút chưa hỏi: lấy bài vừa học ở máy kia */ truoc = n; });
   /* Có đơn mới, khóa mới: lưu ngay, không chờ nhịp */
   let own = ''; const sig = () => { const s = A.store.get(); return JSON.stringify([(s.account || {}).items, s.orders, (A.ordWaits ? A.ordWaits() : []).map((w) => w.oid + (w.off ? '-' : '')), /* lựa chọn của người học: bé, mục tiêu, ngày thi, chặng bắt đầu, giờ học, tour đã xem; sang máy khác phải có ngay */ s.buddy, s.buddyNames, (s.profile || {}).goals, (s.profile || {}).examDate, (s.profile || {}).starts, (s.plan || {}).mins, (s.plan || {}).wd, localStorage.getItem('itts-goal'), localStorage.getItem('itts-tour-state')]); };
   setTimeout(() => { own = sig(); setInterval(() => { const n = sig(); if (n !== own) { own = n; sync(); } }, 3000); }, 2500);
