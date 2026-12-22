@@ -58,6 +58,18 @@
   const X = (q) => (q && EXT[q.kind]) || null;
   const LET = 'ABCDEFGH';
   /* Video tương tác: xử lý ở views/tvideo.js (trong Node: tự nạp file đó) */
+  /* Thời lượng video tương tác theo mạch trả lời đúng (giây). Để ở đây vì Trang chủ, Khóa học tính nhịp học khi mã video (gói 'hoc') chưa tải */
+  const tvEst = (q) => {
+    const S = (Array.isArray(q && q.segs) ? q.segs : []).filter((g) => g && typeof g === 'object'); let i = 0, n = 0, t = 0;
+    while (i >= 0 && n++ < 60 && S[i]) {
+      const g = S[i], k = g.ask, o = !k ? null : k.kind === 'mc' || k.kind === 'tn' ? k.a : k.kind === 'tf' ? (k.a ? 0 : 1) : null;
+      t += Math.max(5, (+g.to || (+g.from || 0) + 60) - (+g.from || 0)) + (k ? 15 : 0);
+      const d = (k && o != null && (Array.isArray(g.goBy) ? g.goBy : [])[o]) || (k ? g.goOk : '') || g.next || '';
+      if (d === '@het') break; if (d === '@lai') continue;
+      const j = d ? S.findIndex((x) => x.id === d) : -1; i = j >= 0 ? j : i + 1;
+    }
+    return t || 60;
+  };
   const TV = () => (root.App && root.App.tv) || (typeof require === 'function' ? require('./views/tvideo.js') : null);
 
   const blank = (x) => x == null || !String(x).trim();
@@ -413,7 +425,7 @@
       case 'hot': e += 8 + tokens(q.s).length * 0.6; break;
       case 'cat': e += catItems(q).length * 5; break;
       case 'ar': e += 25; break;
-      case 'tvideo': e = TV().est(q); break;
+      case 'tvideo': e = tvEst(q); break;
       case 'passage': e += W(q.text) / (q.plain ? 3.2 : 2.5) + AU(q) + (q.qs || []).reduce((t, c) => t + est(c) - 8, 0); break;
       case 'mc': e += W(q.opts) / 2.5 + 3 * (q.opts || []).length + AU(q); break;
       default: e += 12;
