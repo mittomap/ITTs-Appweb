@@ -17,7 +17,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `src/js/views/*.js` | Từng trang học viên (bảng Trang bên dưới + file từng luồng) |
 | `src/js/data/*.js` | Nội dung và cài đặt (bảng Dữ liệu bên dưới + file từng luồng) |
 | `src/admin/` | `admin.js` (menu `SECTIONS`, mọi trang quản trị, Cổng Mentor), `studio.js` + `studio.css` (trình soạn `#/soan/...`), `import-parse.js` (tách Word/Excel/văn bản), `admin.css`, `guard.js` (chống trang trắng), `flag*.js` |
-| `scripts/` | `build.sh`, `split-sessions.js`, `kiem-the-script.js` (build gọi), `logic-test.js` (4 câu hỏi logic, docs/10), test Playwright (`smoke-test.js`, `url-test.js`, `mentor-e2e.js` (buổi Mentor hai phía, máy chủ giả + Zoom giả, docs/11 mục 5), `rl-test.js`, `pace-test.js`, `sang-test.js` (máy chế độ tối vẫn nền sáng), `muc-tieu-test.js` (mục tiêu lúc mua đi theo vào phần học), `filter-jump-test.js`, `cover*-test.js`, `float-audit.js`), `check-sessions.js`, `para-coverage.js`, `import-content.js`, `adblock-lists.js` + `fixtures/`, `viec-kem-theo.js` (in việc kèm theo theo file vừa đổi) |
+| `scripts/` | `build.sh`, `split-sessions.js`, `kiem-the-script.js` (build gọi), `logic-test.js` (4 câu hỏi logic, docs/10), `dong-bo-test.js` + `dong-bo-chung.js` (đổi một nơi thì mọi nơi đổi theo, bảng đầu `docs/checklist-dong-bo.md`), test Playwright (`smoke-test.js`, `url-test.js`, `mentor-e2e.js` (buổi Mentor hai phía, máy chủ giả + Zoom giả, docs/11 mục 5), `rl-test.js`, `pace-test.js`, `sang-test.js` (máy chế độ tối vẫn nền sáng), `muc-tieu-test.js` (mục tiêu lúc mua đi theo vào phần học), `filter-jump-test.js`, `cover*-test.js`, `float-audit.js`), `check-sessions.js`, `para-coverage.js`, `import-content.js`, `adblock-lists.js` + `fixtures/`, `viec-kem-theo.js` (in việc kèm theo theo file vừa đổi) |
 | `scripts/guidebook/` | Dựng Sổ tay bằng ảnh → `huong-dan/` và `src/js/data/guidebook-shots.js` (README riêng trong thư mục) |
 | `scripts/apps-script/` | `mentor.gs` (máy chủ chạy thử Hỏi Mentor trên Google Apps Script), `sync.js` (workflow `apps-script.yml` dùng) |
 | `huong-dan/` | Sổ tay bằng ảnh bản in, SINH RA |
@@ -34,7 +34,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `login.js` | Hộp Đăng nhập / Tạo tài khoản (`A.loginDlg`), trang cần đăng nhập (`A.loginWall`), khách làm thử (`A.guestCan`) |
 | `app.js` | Định tuyến hash (bảng route ở đầu file = nguồn đúng nhất cho URL), khung app, vẽ lại trang |
 | `routes.js` | Tạo link `A.url.*`, đọc link, đổi link cũ → mới |
-| `util.js` | `A.icon` (bộ line icon), `A.pageHead` (khối đầu trang), linh vật, đọc to |
+| `util.js` | `A.icon` (bộ line icon), `A.pageHead` (khối đầu trang), `A.hz`, `A.hzRoad`, `A.hzSteps` (khối mở đầu lớn, con đường, các bước; docs/10 mục 50), linh vật, đọc to |
 | `store.js` | Tiến độ học trong `localStorage 'itts-app-v1'` |
 | `tour.js` | Tour hướng dẫn, mẹo lần đầu (dữ liệu `A.TOUR` trong `data/settings.js`, `A.ADMIN_TOUR` trong `data/admin-tour.js`) |
 | `guidebook.js` | Sổ tay hướng dẫn bằng ảnh (`#/so-tay`, admin) |

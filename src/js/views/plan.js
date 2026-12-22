@@ -159,12 +159,11 @@
   const MOOD = ['sad', 'think', 'ok', 'win'];
   function oddsBlock() {
     if (!vOn()) return ''; /* Nhà tiên tri tính theo đề VSTEP: học viên không có VSTEP thì không hiện */
+    if (!A.targetField('VSTEP').set) return ''; /* chưa đặt mục tiêu: không đoán theo mức app tự gán */
     let o; try { o = A.passOdds(); } catch (e) { return ''; }
     const head = `<div class="eyebrow">Nhà tiên tri ${A.buddyName()}</div>`;
-    if (o.wait) return `<div class="pl-odds" data-tour-at="odds"><div class="pl-count pl-pct wait"><b>?</b><small>chưa đủ <br>dữ liệu</small></div>
-      <div class="po-body">${head}<div class="bd-say">${cam('think', 40)}<p>${A.line('oddsWait', 0, o.wait)}</p></div>
-      <p class="po-need muted">Để đoán khả năng đạt ${esc(o.tg)}, cần ít nhất ${o.have + o.wait} bài VSTEP có chấm điểm (đề luyện Đọc, Nghe hoặc thi thử). Bạn mới có ${o.have} bài.</p>
-      <a class="btn btn-sm b-o" href="#/luyen-tap">Làm đề luyện ${icon.next(14)}</a></div></div>`;
+    /* Chưa đủ dữ liệu: một dòng nói còn thiếu gì, không bày vòng "?" trống */
+    if (o.wait) return `<div class="po-wait" data-tour-at="odds">${cam('think', 44)}<p>${esc(A.uiTx('oddsNeed', { n: o.wait, dich: o.tg }))}</p><a class="btn btn-sm b-o" href="#/luyen-tap">${esc(A.uiTx('hzPrac'))}</a></div>`;
     const seed = Math.floor(Date.now() / 864e5);
     return `<div class="pl-odds" data-tour-at="odds"><div class="pl-count pl-pct lv${o.lv}" role="img" aria-label="Khả năng đạt ${esc(o.tg)} khoảng ${o.pct}%"><b>${o.pct}%</b><small>khả năng đạt <br>${esc(o.tg)}</small></div>
       <div class="po-body">${head}<div class="bd-say">${cam(MOOD[o.lv], 40)}<p>${A.line('odds' + o.lv, seed, o.pct)}</p></div>
@@ -197,7 +196,7 @@
     if (p2e >= p2s) ph.push(['Luyện đề theo kỹ năng', p2s, p2e, 'Ưu tiên kỹ năng đang yếu']);
     if (firstM >= 0) ph.push(['Thi thử, nước rút', Math.max(firstM, p2s > firstM ? p2s : firstM), D.length - 1, 'Thi thử đủ 4 kỹ năng, xem nhận xét về thời gian làm bài']);
     if (!ph.length) return '';
-    return `<div class="pl-ph">${ph.map((p, i) => `<div style="flex:${Math.max(1, p[2] - p[1] + 1)}" class="ph${i}"><i></i><b>${p[0]}</b><small>${short(D[p[1]].d)} – ${short(D[p[2]].d)}</small><small>${p[3]}</small></div>`).join('')}</div>`;
+    return `<div class="pl-ph">${ph.map((p, i) => `<div style="flex:${Math.max(1, p[2] - p[1] + 1)}" class="ph${i}"><i></i><b>${p[0]}</b><small>${p[1] === p[2] ? short(D[p[1]].d) : short(D[p[1]].d) + ' – ' + short(D[p[2]].d)}</small><small>${p[3]}</small></div>`).join('')}</div>`;
   }
 
   function settings(first) {

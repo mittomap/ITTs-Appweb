@@ -11,7 +11,8 @@ const dm = (o) => [Object.assign({ vp: 'd' }, o), Object.assign({ vp: 'm' }, o)]
 const RE = ['button:has-text("Làm lại cả phần")', '.dlg [data-dlg="1"]']; /* Làm lại cả phần giờ hỏi trước (docs/10 mục 27): bấm đồng ý */
 module.exports = {
   /* nhóm 1 tab Đã sở hữu; nhóm 2 tab APTIS (bản mẫu chưa có khóa APTIS), mục tiêu B1: các đường + khóa cấp tốc; nhóm 3 mục tiêu B2: đường có Trọn bộ. Kiểu D (Chọn theo mục tiêu) */
-  'khoa-hoc': [...dm({ route: '#/khoa-hoc', click: '[data-ctab="own"]' }), ...dm({ route: '#/khoa-hoc', click: ['[data-ctab="goal"]', '[data-gq="goal"][data-gv="B1"]'] }), ...dm({ route: '#/khoa-hoc', click: ['[data-ctab="goal"]', '[data-gq="goal"][data-gv="B1"]', '.gl-all summary'] })],
+  'trang-chu': dm({ route: '#/', h: 1000 }), /* dòng Mentor nằm dưới khối mở đầu và việc hôm nay */
+  'khoa-hoc': [...dm({ route: '#/khoa-hoc', click: '[data-ctab="own"]', h: 1100 }), ...dm({ route: '#/khoa-hoc', click: ['[data-ctab="goal"]', '[data-gq="goal"][data-gv="B1"]', '[data-gq="now"][data-gv="A2"]'], h: 1900 }), ...dm({ route: '#/khoa-hoc', click: ['[data-ctab="goal"]', '[data-gq="goal"][data-gv="B1"]', '[data-gq="now"][data-gv="A2"]', '.gl-all summary'] })],
   /* khách: 1 câu đầu Tư vấn lộ trình; 2 câu trình độ; 3 kết quả; 4 Trải nghiệm; 5 hộp đăng nhập */
   'hoc-thu-dang-nhap': [...dm({ route: '#/', ss: { 'itts-login': '' } }),
     ...dm({ route: '#/', ss: { 'itts-login': '' }, click: ['[href="#/tu-van"]:visible', '[data-gf=exam][data-gv=VSTEP]', '[data-gf=goal][data-gv=B2]', '[data-gf=when][data-gv="13"]'] }),
@@ -27,7 +28,7 @@ module.exports = {
   'dang-hoat-dong': dm({ route: '#/khoa-hoc/vstep-b1/buoi-1/phan-1', click: RE }),
   'het-phan': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4' }),
   'so-tay-buoi': dm({ route: '#/khoa-hoc/vstep-b1/buoi-1', click: '.l-notes:not(.l-wrong)' }),
-  'luyen-nhanh': [...dm({ route: '#/luyen-tap/luyen-nhanh' }), ...dm({ route: '#/luyen-tap/luyen-nhanh', click: 'button:has-text("Bắt đầu")' })],
+  'luyen-nhanh': [...dm({ route: '#/luyen-tap/luyen-nhanh' })],
   'de-luyen': [...dm({ route: '#/luyen-tap/doc/de-4' }), ...dm({ route: '#/luyen-tap/doc/de-4', click: 'button:has-text("Bắt đầu")' })],
   'tu-vung': [...dm({ route: '#/module/tu-vung' }), ...dm({ route: '#/module/tu-vung/so-tay' })],
   'nhin-tranh': [{ route: '#/module/nhin-tranh', vp: 'd' }, { route: '#/module/shadowing', vp: 'd' }, { route: '#/module/cau-mau', vp: 'd' }],
