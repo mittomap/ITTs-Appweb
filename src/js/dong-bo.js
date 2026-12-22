@@ -54,8 +54,24 @@
     ['ownedCourses', 'orders'].forEach((k) => { if (Array.isArray(a[k]) || Array.isArray(b[k])) r[k] = uni(a[k], b[k], (x) => (x && typeof x === 'object' ? x.oid || x.id || JSON.stringify(x) : x)); });
     return r;
   };
+  const h32 = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return s.length + '.' + (h >>> 0).toString(36); };
   /* Phần nhỏ giữ lại làm mốc so sánh cho lần gộp sau */
   const goc = (s) => { const o = Object.assign({}, J(s)); ['lessons', 'tests', 'activity', 'xp', 'orders'].forEach((k) => delete o[k]); return o; };
+  /* Mốc của lần khớp máy chủ gần nhất: goc (phần nhỏ của itts-app-v1) và dấu băm từng khóa còn lại */
+  const moc = (k) => { const kh = {}; Object.keys(k || {}).forEach((x) => { if (x !== 'itts-app-v1' && x !== 'itts-ord-wait') kh[x] = h32(k[x]); }); return { goc: goc((k || {})['itts-app-v1']), kh }; };
+  /* Gộp bản máy chủ R vào máy này (id), m: mốc cũ, sua: máy này có thay đổi chưa gửi. Khóa nào máy này không đổi từ mốc thì theo máy chủ, kể cả khi máy chủ đã xóa */
+  const ghep = (id, R, m, sua) => {
+    const lay = (x) => raw.getItem.call(L, x + sfx(id)), k = Object.assign({}, R), g = (m && m.goc) || null, kh = (m && m.kh) || {}, end = sfx(id), xoa = [];
+    const co = Object.keys(L).filter((x) => x.slice(-end.length) === end).map((x) => x.slice(0, -end.length)).filter((x) => KEYS.test(x) && x !== 'itts-app-v1' && x !== 'itts-ord-wait');
+    co.forEach((x) => { const moiO = sua && h32(lay(x)) !== kh[x]; if (moiO) delete k[x]; else if (!(x in k) && x in kh) xoa.push(x); });
+    if (sua) Object.keys(k).forEach((x) => { if (x in kh && lay(x) == null) delete k[x]; }); /* máy này vừa xóa (vd nộp xong đề đang làm dở) */
+    if (sua && R['itts-app-v1'] && lay('itts-app-v1')) { const r = merge(J(lay('itts-app-v1')), J(R['itts-app-v1']), g);
+      /* Suất tài trợ đã đóng ở một máy (thu hồi) thì không sống lại vì bản cũ của máy khác */
+      ((r.account || {}).items || []).forEach((i) => { const S = i.afi && (r.afi || {})[i.afi]; if (S && S.off) { i.months = 0; i.ext = 0; i.bundle = ''; delete i.afi; } }); k['itts-app-v1'] = JSON.stringify(r); }
+    /* Đơn chuyển khoản đang chờ: gộp theo mã đơn, đơn đã mở quyền lợi rồi thì thôi chờ */
+    { const W = (s) => { const x = J(s); return Array.isArray(x) ? x : []; }, xong = new Set((J(k['itts-app-v1'] || lay('itts-app-v1')).orders || []).map((o) => o.oid).filter(Boolean)), w = uni(W(lay('itts-ord-wait')), W(R['itts-ord-wait']), (x) => x.oid).filter((x) => x && !xong.has(x.oid)); if (w.length || lay('itts-ord-wait')) k['itts-ord-wait'] = JSON.stringify(w.slice(-10)); }
+    put(id, k); xoa.forEach((x) => raw.removeItem.call(L, x + sfx(id)));
+  };
   A.tkMerge = merge; /* bộ kiểm gọi thẳng */
 
   /* ---------- Đăng nhập, tạo tài khoản, đổi mật khẩu (login.js) ---------- */
@@ -65,13 +81,12 @@
     async login(phone, pw) {
       const p = dig(phone); if (!/^0\d{9}$/.test(p)) return 'no'; const pk = await mark(p, pw), r = pk ? await send('get', { phone: p, pk }) : { error: 'net' };
       if (!r.ok) return r.error || 'net';
-      const D0 = await mo(r.data); if (D0.loi) return 'cu'; const id = au.adopt({ phone: p, name: r.name, pw, sk: pk, at: r.at }), D = D0.k || {}, old = raw.getItem.call(L, 'itts-app-v1' + sfx(id));
-      if (old && D['itts-app-v1']) D['itts-app-v1'] = JSON.stringify(merge(J(old), J(D['itts-app-v1'])));
-      put(id, D); raw.setItem.call(L, 'itts-tk' + sfx(id), JSON.stringify({ rev: r.rev, sig: '', tam: r.tam || 0, goc: old ? null : goc(D['itts-app-v1']) })); au.enter(id); return '';
+      const D0 = await mo(r.data); if (D0.loi) return 'cu'; const id = au.adopt({ phone: p, name: r.name, pw, sk: pk, at: r.at }), D = D0.k || {}, mk = 'itts-tk' + sfx(id), m0 = J(raw.getItem.call(L, mk)), co = raw.getItem.call(L, 'itts-app-v1' + sfx(id));
+      ghep(id, D, m0, !!co); raw.setItem.call(L, mk, JSON.stringify(Object.assign({ rev: r.rev, sig: '', tam: r.tam || 0 }, moc(D)))); au.enter(id); return '';
     },
     /* Trước khi tạo tài khoản: số này đã có ai dùng chưa. '' là tạo được (kể cả khi mất mạng: máy này tạo trước, lần sau lưu bù) */
     async taken(phone, pw) { const pk = await mark(phone, pw), r = pk ? await send('get', { phone: dig(phone), pk }) : {}; return r.ok || r.error === 'pass' || r.error === 'lock' ? 'co' : ''; },
-    async pass(old, nw) { const u = au.user(); if (!u || !u.phone) return; const pk = u.sk || await mark(u.phone, old), nk = await mark(u.phone, nw); if (!nk) return; au.setSk(nk, pk); await fix(); const k = 'itts-tk' + sfx(au.who), m = J(raw.getItem.call(L, k)); if (m.tam || m.sai) { delete m.tam; delete m.sai; raw.setItem.call(L, k, JSON.stringify(m)); } if (A.rerenderView) A.rerenderView(); }
+    async pass(old, nw) { const u = au.user(); if (!u || !u.phone || !u.sk) return; /* chưa đưa lên máy chủ thì chỉ đổi trên máy này */ const pk = u.sk, nk = await mark(u.phone, nw); if (!nk) return; au.setSk(nk, pk); await fix(); const k = 'itts-tk' + sfx(au.who), m = J(raw.getItem.call(L, k)); if (m.tam || m.sai) { delete m.tam; delete m.sai; raw.setItem.call(L, k, JSON.stringify(m)); } if (A.rerenderView) A.rerenderView(); }
   };
   /* Câu báo lỗi đăng nhập, dùng chung hộp đăng nhập và hộp nhập lại */
   A.tkErr = (e) => (e === 'pass' ? T('tkBad', 'Mật khẩu chưa đúng. Quên mật khẩu thì bạn nhắn Zalo cho trung tâm để đặt lại nhé.') : e === 'lock' ? T('tkLock', 'Mật khẩu sai quá nhiều lần. Bạn thử lại sau 1 giờ, hoặc nhắn trung tâm nhé.') : e === 'het' ? T('tkHet', 'Mật khẩu tạm đã quá 24 giờ. Bạn nhắn trung tâm để lấy mật khẩu mới nhé.') : e === 'cu' ? T('tkCu', 'Trình duyệt này cũ quá, chưa mở được tài khoản của bạn. Bạn cập nhật trình duyệt rồi thử lại nhé.') : T('tkNet', 'Chưa kiểm tra được số điện thoại này vì mạng trục trặc. Bạn thử lại nhé.'));
@@ -81,18 +96,14 @@
   /* ---------- Tự đồng bộ của người đang đăng nhập ---------- */
   const me = au.user(); if (!me || au.sample || !me.phone) return;
   const MK = 'itts-tk' + sfx(au.who), meta = () => J(raw.getItem.call(L, MK)), setMeta = (m) => { try { raw.setItem.call(L, MK, JSON.stringify(m)); } catch (e) { /* đầy */ } };
-  const h32 = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return s.length + '.' + (h >>> 0).toString(36); };
   let busy = null, again = false, upAt = 0, hoi = 0;
   const what = () => { try { return A.account().active.map((x) => x.name).slice(0, 6).join(', '); } catch (e) { return ''; } };
   const app = () => raw.getItem.call(L, 'itts-app-v1' + sfx(au.who));
   /* Đang làm bài thì chưa vẽ lại dưới tay học viên: dữ liệu đã ghi, rời bài là thấy */
   const inWork = () => /\/buoi-\d+|\/thi-thu\/|\/luyen-tap\/./.test(location.hash) || !!(A.guardMsg && A.guardMsg());
-  const adopt = (D, both, g) => {
-    const now = J(app()), R = D.k || {}, k = Object.assign({}, R);
-    if (both) { Object.keys(k).forEach((x) => { if (x !== 'itts-app-v1' && raw.getItem.call(L, x + sfx(au.who)) != null) delete k[x]; }); if (R['itts-app-v1']) k['itts-app-v1'] = JSON.stringify(merge(now, J(R['itts-app-v1']), g)); }
-    /* Đơn chuyển khoản đang chờ: gộp theo mã đơn, đơn đã mở quyền lợi rồi thì thôi chờ */
-    { const W = (s) => { const x = J(s); return Array.isArray(x) ? x : []; }, xong = new Set((J(k['itts-app-v1'] || app()).orders || []).map((o) => o.oid).filter(Boolean)), w = uni(W(raw.getItem.call(L, 'itts-ord-wait' + sfx(au.who))), W(R['itts-ord-wait']), (x) => x.oid).filter((x) => x && !xong.has(x.oid)); k['itts-ord-wait'] = JSON.stringify(w.slice(-10)); }
-    const own0 = JSON.stringify(now.ownedCourses || []); put(au.who, k); A.store.reload();
+  const adopt = (D, both, m) => {
+    const now = J(app());
+    const own0 = JSON.stringify(now.ownedCourses || []); ghep(au.who, D.k || {}, m, both); A.store.reload();
     /* Có thêm khóa từ máy kia: tải lại trang để mở khóa ở mọi chỗ; đang làm bài thì lần mở sau */
     if (JSON.stringify(A.store.get().ownedCourses || []) !== own0 && !inWork() && !document.querySelector('.dlg-back')) { setTimeout(() => location.reload(), 0); return; }
     if (!inWork() && A.reroute && document.getElementById('app')) { const f = document.activeElement; if (!(f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) && !document.querySelector('.dlg-back')) A.reroute(); }
@@ -104,13 +115,13 @@
     if (!await fix()) return;
     hoi = Date.now(); const m = meta(); delete m.sai; let s = pack(au.who), dirty = h32(s) !== m.sig;
     if (!keep || !m.rev) { const r = await send('get', { phone: u.phone, pk: u.sk, rev: m.rev || 0 });
-      if (r.ok && !r.same) { const D = await mo(r.data); if (D.loi) return; s = pack(au.who); dirty = h32(s) !== m.sig; adopt(D, dirty, m.goc); m.rev = r.rev; s = pack(au.who); m.goc = goc((D.k || {})['itts-app-v1']); if (!dirty) m.sig = h32(s); m.tam = r.tam || 0; m.loi = ''; m.luc = Date.now(); setMeta(m); }
+      if (r.ok && !r.same) { const D = await mo(r.data); if (D.loi) return; s = pack(au.who); dirty = h32(s) !== m.sig; adopt(D, dirty, m); m.rev = r.rev; s = pack(au.who); Object.assign(m, moc(D.k)); if (!dirty) m.sig = h32(s); m.tam = r.tam || 0; m.loi = ''; m.luc = Date.now(); setMeta(m); }
       else if (r.ok) { if (m.loi || !!m.tam !== !!r.tam) { m.loi = ''; m.tam = r.tam || 0; setMeta(m); } }
       else if (r.error !== 'none') { bad(r); return; } }
     for (let i = 0; dirty && i < 3; i++) {
-      s = pack(au.who); const a0 = app(), r = await send('up', { phone: u.phone, pk: u.sk, name: u.name, rev: m.rev || 0, what: what(), data: await nen(s) }, keep);
-      if (r.ok) { m.rev = r.rev; m.sig = h32(s); m.goc = goc(a0); m.loi = ''; m.luc = upAt = Date.now(); setMeta(m); break; }
-      if (r.error === 'old') { const D = await mo(r.data); if (D.loi) return; adopt(D, true, m.goc); m.rev = r.rev; m.goc = goc((D.k || {})['itts-app-v1']); setMeta(m); continue; }
+      s = pack(au.who); const r = await send('up', { phone: u.phone, pk: u.sk, name: u.name, rev: m.rev || 0, what: what(), data: await nen(s) }, keep);
+      if (r.ok) { m.rev = r.rev; m.sig = h32(s); Object.assign(m, moc(J(s).k)); m.loi = ''; m.luc = upAt = Date.now(); setMeta(m); break; }
+      if (r.error === 'old') { const D = await mo(r.data); if (D.loi) return; adopt(D, true, m); m.rev = r.rev; Object.assign(m, moc(D.k)); setMeta(m); continue; }
       bad(r); break;
     }
   };

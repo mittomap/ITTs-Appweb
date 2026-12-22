@@ -5,6 +5,8 @@
   const { esc } = A, U = () => A.adm;
   const has = (v) => !!String(v == null ? '' : v).trim();
   /* { ok, t: việc, s: đang ra sao, go: nơi sửa, must: thiếu thì khách không mua được } */
+  /* Bản đang sửa (nháp), không phải bản học viên đang thấy: tải lại trang mà chưa xuất bản thì công tắc vẫn đúng */
+  const sell = () => ((U().W || {}).RULES || {}).selling === true;
   const checks = () => {
     const W = U().W, P = W.PAYMENT || {}, C = W.CONTACT || {}, L = [], h = (k) => U().secHref(k);
     const api = has((W.AFI || {}).api) || has((W.MENTOR_ROOM || {}).api), bank = [!has(P.bankCode) && 'mã ngân hàng', !/^\d{6,20}$/.test(String(P.accountNo || '').replace(/\s/g, '')) && 'số tài khoản', !has(P.accountName) && 'tên chủ tài khoản'].filter(Boolean);
@@ -14,7 +16,7 @@
     A.examList().forEach((ex) => { const cs = (A.COURSES || []).filter((c) => c && c.exam === ex && (A.pathOf(ex) || []).includes(c.id)), tot = cs.reduce((n, c) => n + A.courseTotalN(c), 0), got = cs.reduce((n, c) => n + A.sessionsOf(c.id).length, 0); if (!tot) return;
       L.push({ ok: got >= tot, t: 'Bài học ' + ex, s: got >= tot ? `Đủ ${tot} buổi.` : `Mới có ${got}/${tot} buổi. Bạn cho mở bán, hoặc ẩn kỳ thi này ở trang Khóa học.`, go: h('courses') }); });
     const full = (W.PROMOS || []).filter((p) => p && p.active !== false && +p.pct >= 100);
-    L.push({ ok: !full.length || A.selling(), t: 'Mã giảm 100%', s: !full.length ? 'Không có mã nào đang bật.' : (A.selling() ? 'App không nhận mã ' : 'Đang nhận mã ') + full.map((p) => p.code).join(', ') + (A.selling() ? ' khi đang bán thật.' : ' để dùng thử. Bật Đang bán thật thì app tự ngừng nhận.'), go: h('PROMOS') });
+    L.push({ ok: !full.length || sell(), t: 'Mã giảm 100%', s: !full.length ? 'Không có mã nào đang bật.' : (sell() ? 'App không nhận mã ' : 'Đang nhận mã ') + full.map((p) => p.code).join(', ') + (sell() ? ' khi đang bán thật.' : ' để dùng thử. Bật Đang bán thật thì app tự ngừng nhận.'), go: h('PROMOS') });
     return L;
   };
   /* Việc máy không tự biết được, người phụ trách phải trả lời */
@@ -25,7 +27,7 @@
     ['Đã xóa chương trình tài trợ mẫu chưa?', 'Chương trình Đại học Văn Hiến là dữ liệu mẫu.', 'afi']
   ];
   const page = () => {
-    const on = A.selling(), L = checks(), miss = L.filter((x) => !x.ok), stop = miss.filter((x) => x.must);
+    const on = sell(), L = checks(), miss = L.filter((x) => !x.ok), stop = miss.filter((x) => x.must);
     const row = (x) => `<li><span><b>${esc(x.t)}</b><br><span class="qtr-mute">${esc(x.s)}</span></span><span class="tag ${x.ok ? 'er-t-grn' : x.must ? 'er-t-red' : 'er-t-amb'}">${x.ok ? 'Xong' : x.must ? 'Còn thiếu' : 'Nên xem'}</span><a class="qtr-btn ghost sm" href="${x.go}">Mở</a></li>`;
     return `<div class="qtr-ph"><div><h1>Sẵn sàng mở bán</h1><p class="qtr-mute">${on ? 'App đang ở chế độ bán thật.' : 'App đang ở chế độ dùng thử: khách bấm mua là khóa mở, không thu tiền.'}</p></div></div>
       <section class="qtr-card"><div class="mt-top"><b>Đang bán thật</b><label class="qtr-sw"><input type="checkbox" data-mb="on" ${on ? 'checked' : ''}><i></i><span>${on ? 'Đang bật' : 'Đang tắt'}</span></label></div>

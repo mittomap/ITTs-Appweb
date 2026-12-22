@@ -26,7 +26,7 @@
     if (mode === 'signup') { if (await A.tk.taken(phone, pw)) return T('tkTaken', 'Số này đã có tài khoản. Bạn bấm Đăng nhập nhé.'); if (truoc) truoc(); return A.auth.signup(Object.assign({}, N, { sk })); }
     const m = A.auth.login(phone, pw, { sk }); if (!m) return ''; /* có trên máy này và đúng mật khẩu */
     const e = await A.tk.login(phone, pw); if (!e) return '';
-    return e === 'none' ? T('tkNone', 'Chưa có tài khoản với số này. Bạn bấm Tạo tài khoản nhé.') : e === 'net' && /Mật khẩu/.test(m) ? m : A.tkErr(e);
+    return /^(none|net)$/.test(e) && /Mật khẩu/.test(m) ? m : e === 'none' ? T('tkNone', 'Chưa có tài khoản với số này. Bạn bấm Tạo tài khoản nhé.') : A.tkErr(e);
   };
   A.loginDlg = (why, tab) => {
     if (!A.auth || !A.auth.guest) return;

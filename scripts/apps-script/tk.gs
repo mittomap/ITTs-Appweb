@@ -19,7 +19,7 @@ function tkSheet() { return mqTab(TK_TAB, TK_HEAD); }
 function tkFind(phone) {
   var sh = tkSheet(), f = sh.getRange('A:A').createTextFinder('ĐT ' + phone).matchEntireCell(true).findNext(); if (!f) return null;
   var r = sh.getRange(f.getRow(), 1, 1, TK_HEAD.length).getValues()[0], o; try { o = JSON.parse(r[TK_COL - 1]); } catch (e) { return null; }
-  o._row = f.getRow(); o._data = r.slice(TK_COL).map(function (x) { return String(x).replace(/^~/, ''); }).join(''); return o;
+  o._row = f.getRow(); o.what = String(r[4] || ''); o._data = r.slice(TK_COL).map(function (x) { return String(x).replace(/^~/, ''); }).join(''); return o;
 }
 function tkSave(o, data) {
   var sh = tkSheet(), meta = { phone: o.phone, name: o.name, h: o.h, at: o.at, up: o.up, rev: o.rev, reset: o.reset || 0, tmp: o.tmp || '', tam: o.tam || 0, devs: o.devs || [] }, cells = [];
@@ -36,8 +36,9 @@ function tkMiss(phone) { var c = CacheService.getScriptCache(), n = +(c.get(tkLo
 function tkOpen(o, p) {
   var h = mqHash('tk|' + tkMark(p.pk)), dev = tkDev(p.dev), biet = dev && (o.devs || []).indexOf(dev) >= 0;
   if (+(CacheService.getScriptCache().get(tkLockKey(o.phone)) || 0) >= 10 && !biet) return tkErr('lock');
-  if (o.tmp && o.tmp === h) { if (Date.now() - o.reset > 864e5) return tkErr('het'); o.h = h; o.tmp = ''; o.reset = 0; o.tam = 1; o.devs = dev ? [dev] : []; o._moi = 1; return null; }
+  if (o.tmp && o.tmp === h) { if (Date.now() - o.reset > 864e5) return tkErr('het'); o.h = h; o.tmp = ''; o.reset = 0; o.tam = Date.now(); o.devs = dev ? [dev] : []; o._moi = 1; return null; }
   if (o.h !== h) return tkMiss(o.phone);
+  if (o.tam && !biet && Date.now() - o.tam > 3 * 864e5) return tkErr('het'); /* mật khẩu tạm chưa đổi sau 3 ngày: chỉ máy đang dùng còn vào được */
   if (dev && !biet) { o.devs = (o.devs || []).concat(dev).slice(-8); o._moi = 1; } return null;
 }
 function tkOut(o, rev) { return { ok: true, name: o.name, at: o.at, up: o.up, rev: o.rev, tam: o.tam ? 1 : 0, same: +rev === o.rev ? 1 : 0, data: +rev === o.rev ? '' : o._data }; }
