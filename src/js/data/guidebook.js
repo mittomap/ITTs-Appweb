@@ -163,10 +163,8 @@
         ], '', '#/luyen-tap'),
       P(H, 'Luyện tập', 'luyen-nhanh', 'Luyện nhanh 5 phút',
         '5 câu Đọc và Nghe trong 5 phút, chọn theo dạng câu bạn còn yếu. Bạn làm xong là giữ được chuỗi ngày học hôm nay.', [
-          I('Luật làm bài', 'Đồng hồ chỉ chạy khi bấm Bắt đầu. Mỗi câu được chấm ngay khi bạn chọn, kèm giải thích.', '1|text:Đồng hồ chỉ chạy'),
-          I('Bắt đầu, Hủy', 'Bạn bấm Bắt đầu để làm. Nếu chưa muốn làm, bạn bấm Hủy và lượt này không được tính.', '1|text:Bắt đầu'),
-          I('Đồng hồ và tiến độ', 'Thời gian còn lại và câu đang làm.', '2|css:.ex-top, .exam-top, header'),
-          I('Chọn đáp án', 'Chọn xong, bạn xem giải thích rồi sang câu tiếp.', '2|css:.opts, .opt')
+          I('Đồng hồ và tiến độ', 'Bạn vào là làm câu 1 ngay, đồng hồ chạy luôn.', 'css:.ex-top, .exam-top, header'),
+          I('Chọn đáp án', 'Mỗi câu được chấm ngay khi bạn chọn, kèm giải thích.', 'css:.opts, .opt')
         ], 'Bạn không nên chỉnh giờ máy hay thoát giữa chừng, vì kết quả sẽ ghi lại những thay đổi đó.', '#/luyen-tap/luyen-nhanh'),
       P(H, 'Luyện tập', 'dang-cau', 'Luyện riêng một dạng câu',
         'Bạn bấm dòng Nên luyện thêm ở trang Luyện tập, hoặc bấm một dạng ở bảng Điểm mạnh, yếu trong trang Tiến độ để luyện riêng dạng đó.', [
