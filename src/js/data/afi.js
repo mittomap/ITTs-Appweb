@@ -16,7 +16,7 @@
       giftBy: '{clb} gửi bạn',
       ltName: 'Lộ trình {kythi}',
       stMem: 'Các bước vào học', stCode: 'Nhập mã', stAcc: 'Tạo tài khoản', stPick: 'Chọn khóa học', stPay: 'Thanh toán', stGo: 'Vào học', mineTitle: 'Mã đang chờ thanh toán:', swapAcc: 'Đổi tài khoản',
-      gotTitle: 'Đã nhận voucher', gotSub: 'Bạn chọn 1 khóa học muốn mở nhé.', pickAsk: 'Chọn 1 khóa học', pickBtn: 'Mở khóa học đã chọn', pickNote: 'Khi đã mở, bạn không đổi sang khóa khác được.', pickErr: 'Bạn chọn một khóa học trước nhé.', pickWait: 'Bạn có voucher chưa chọn khóa học.', pickGo: 'Chọn khóa học', pickGone: 'Khóa học bạn vừa chọn không còn trong đợt này. Bạn chọn lại nhé.',
+      gotTitle: 'Đã nhận voucher', gotSub: 'Bạn chọn 1 khóa học nhé.', pickAsk: 'Chọn 1 khóa học', pickBtn: 'Mở khóa học đã chọn', pickNote: 'Chọn xong, bạn không đổi sang khóa khác được.', optExt: 'Bạn đang học, cộng thêm {thang} tháng', heldTitle: 'Voucher đang chờ bạn chọn khóa học', heldNote: 'Mã này được giữ cho số điện thoại đuôi {duoi}. Nếu đó là số của bạn, bạn đăng nhập để chọn nhé.', heldBtn: 'Đăng nhập', pickErr: 'Bạn chọn một khóa học trước nhé.', pickWait: 'Bạn có voucher chưa chọn khóa học.', pickGo: 'Chọn khóa học', pickGone: 'Khóa học bạn vừa chọn không còn trong đợt này. Bạn chọn lại nhé.',
       phoneLabel: 'Số điện thoại của bạn', phoneHint: 'Bạn sẽ cần số này để mở lại khóa khi đổi máy',
       actBtn: 'Mở khóa học', claimBtn: 'Nhận mức giảm {giam}%', guestBtn: 'Tạo tài khoản để nhận', guestHave: 'Mình đã có tài khoản',
       extNote: '{khoa} của bạn đang còn hạn. Khi dùng mã, bạn được cộng thêm {thang} tháng.', payLeft: 'Bạn trả', profLink: 'Nhập mã kích hoạt',

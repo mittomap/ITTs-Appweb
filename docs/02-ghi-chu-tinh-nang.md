@@ -1121,6 +1121,9 @@ Anh: "vẫn phải hiện đủ khoá, mà đổi trạng thái thành đã sở
 
 Anh giao: trưởng câu lạc bộ được cấp khóa học cho thành viên trong số suất tối đa; quản trị toàn quyền mức giảm, khóa, thời hạn; đặt trên app, link `/thanh-vien-dac-biet` đổi được. Luật, file, cách đổi đường dẫn: `docs/luong/afi.md`.
 
+- **Xoay quanh chương trình (22/12/2026, anh: "làm gọn đẹp hơn, vào rối cái thì thôi"):** admin mở ra là danh sách chương trình, bấm vào một chương trình thấy trưởng nhóm và mã ở cùng một trang; Cài đặt gom kỳ thi được tặng, đường dẫn & chữ, hoa hồng. Chương trình Đại học Văn Hiến chạy trên máy chủ thật, xóa được bằng một nút.
+- **Đợt này chỉ tặng VSTEP, APTIS**, đổi được trong admin. Người có voucher xem TOEIC thấy một dòng voucher không áp dụng, học phí như bình thường.
+- **Thông điệp kích hoạt (22/12/2026):** voucher tự chọn thì tạo tài khoản xong báo Đã nhận voucher và mời chọn khóa học; chọn xong mới báo Đã mở lộ trình nào, học đến ngày nào, Vào học.
 - **Làm lại ba trang (22/12/2026, anh thử và chê chưa kỹ):** mã demo và tài khoản demo bấm là điền; khối các bước có tiến độ thật; trang thành viên là một tấm voucher với một nút, đủ các trạng thái; tài trợ theo lộ trình thay cho khóa; gửi nhiều voucher một lần. Bảng trạng thái, mã demo: `docs/luong/afi.md`.
 - **Màn nhập mã chỉ còn đúng cái form (22/12/2026):** trang trưởng nhóm và trang thành viên bỏ menu bán hàng, gộp tiêu đề vào thẻ form giữa màn hình, cùng khung với đăng nhập admin và Cổng Mentor; nút chính ở các màn này, voucher, hộp Đăng nhập / Tạo tài khoản tô đậm sẵn (docs/10 mục 41).
 - Số suất giữ ở máy chủ (`afi.gs`), không ở trình duyệt, để trưởng nhóm không tự nới trần. Dùng chung máy chủ, mật khẩu với Hỏi Mentor.

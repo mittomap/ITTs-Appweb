@@ -167,7 +167,7 @@
   A.afi.sync = (force) => {
     const W = A.store.get().afiGo; if (W && !A.auth.sample) A.afi.activate(W.c, W.phone, W.cid).then((r) => { if (r.ok && A.rerenderView) A.rerenderView(); });
     { const D = mine(), old = Object.keys(D).filter((c) => isOld(c) && !D[c].off); if (old.length) { old.forEach((c) => { close(c); delete D[c]; }); A.store.save(); if (A.rerenderView) A.rerenderView(); } } /* dọn mã thử đời đầu còn sót trên máy này */
-    report(); const M = mine(), L = Object.keys(M).filter((c) => !M[c].off), st = A.store.get(); if (!L.length || (!force && Date.now() - (st.afiAt || 0) < 216e5)) return Promise.resolve();
+    checkWaits(); report(); const M = mine(), L = Object.keys(M).filter((c) => !M[c].off), st = A.store.get(); if (!L.length || (!force && Date.now() - (st.afiAt || 0) < 216e5)) return Promise.resolve();
     return send('check', { codes: L.join(','), dev: A.afi.dev() }).then((r) => {
       if (!r.ok || !r.st) return; A.store.get().afiAt = Date.now(); const gone = L.filter((c) => /^(off|moved)$/.test(r.st[c])); gone.forEach(close); A.store.save();
       if (gone.length) { A.toast(tx(r.st[gone[0]] === 'moved' ? 'goneMoved' : 'goneOff'), { type: 'warn', long: true }); if (A.rerenderView) A.rerenderView(); }
@@ -178,13 +178,18 @@
   /* Voucher tự chọn đã nhận mà chưa chọn khóa: nhớ trong tài khoản để nhắc ở Trang chủ, Khóa học. Máy chủ giữ mã theo số điện thoại (g.held) */
   A.afi.wait = (g) => { const st = A.store.get(), k = codeOf(g.code); (st.afiPick = st.afiPick || {})[k] = { cids: g.cids, until: g.until || 0 }; A.store.save(); };
   A.afi.unwait = (code) => { const W = A.store.get().afiPick, k = codeOf(code); if (W && W[k]) { delete W[k]; A.store.save(); } };
+  /* Mã đang chờ chọn đã bị thu hồi, hết hạn, đổi sang số khác, hoặc đã chọn khóa ở máy khác: thôi nhắc */
+  const checkWaits = () => waits().forEach((c) => send('look', { code: c, dev: A.afi.dev() }).then((r) => { const ph = String((A.store.get().profile || {}).phone || '').replace(/\D/g, ''); if (r.error === 'code' || (r.ok && (r.g.st !== 'new' || r.g.got || !r.g.held || (ph && r.g.tail !== ph.slice(-3))))) { A.afi.unwait(c); if (A.rerenderView) A.rerenderView(); } }));
+  /* Khóa vừa mở bằng voucher miễn phí thì bỏ khỏi giỏ và đơn đang mua dở, để không trả tiền cho đúng khóa đó */
+  A.afi.dropOrder = (cids) => { const E = exams(cids), hit = (it) => cids.includes(it.cid) || (/^mo:/.test(it.plan || '') && E.includes((A.findCourse(it.cid) || {}).exam));
+    if (A.cart) A.cart.items().filter(hit).forEach((it) => A.cart.remove(it.cid));
+    try { const S = JSON.parse(sessionStorage.getItem('itts-checkout') || 'null'); if (S && S.items && S.items.some(hit)) { S.items = S.items.filter((it) => !hit(it)); if (S.items.length) sessionStorage.setItem('itts-checkout', JSON.stringify(S)); else sessionStorage.removeItem('itts-checkout'); } } catch (e) { /* bỏ qua */ } };
   const waits = () => { const W = A.store.get().afiPick || {}; return Object.keys(W).filter((c) => !mine()[c] && !(W[c].until && Date.now() > W[c].until)); };
-  A.afiPickNote = () => { const c = A.auth && !A.auth.guest && cfg().on !== false && waits()[0]; return c ? `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${A.icon.book(20)}</span><p>${A.esc(tx('pickWait'))}</p><a class="btn btn-sm b-r" href="${A.url.afi(c)}">${A.esc(tx('pickGo'))}</a></div>` : ''; };
+  A.afiPickNote = (ex) => { /* ex: các kỳ thi của đơn đang mua, chỉ nhắc khi voucher dùng được cho đơn đó */ const W = A.store.get().afiPick || {}, c = A.auth && !A.auth.guest && cfg().on !== false && waits().find((k) => !ex || exams(W[k].cids).some((e) => ex.includes(e))); return c ? `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${A.icon.book(20)}</span><p>${A.esc(tx('pickWait'))}</p><a class="btn btn-sm b-r" href="${A.url.afi(c)}">${A.esc(tx('pickGo'))}</a></div>` : ''; };
   /* Người đang có voucher xem một kỳ thi mà voucher không gồm: một dòng nói rõ, học phí giữ nguyên. Voucher hết hạn, đã thu hồi hoặc đã có khóa của kỳ thi này thì không hiện */
-  A.afiNote = (exam) => { if (!exam || !A.auth || A.auth.guest || cfg().on === false) return ''; const on = A.account().items.filter((i) => i.left > 0), M = mine(), W = A.store.get().afiPick || {};
-    if (on.some((i) => (A.findCourse(i.cid) || {}).exam === exam)) return '';
+  A.afiNote = (exam) => { let X = [].concat(exam || []); if (!X.length || !A.auth || A.auth.guest || cfg().on === false) return ''; const on = A.account().items.filter((i) => i.left > 0), M = mine(), W = A.store.get().afiPick || {};
     const has = [...new Set([].concat(...Object.keys(M).filter((c) => !M[c].off && (M[c].paid ? M[c].cids.some((x) => on.some((i) => i.cid === x)) : live(M[c]))).map((c) => exams(M[c].cids)), ...waits().map((c) => exams(W[c].cids))))];
-    return has.length && !has.includes(exam) ? `<div class="exp-note warn afi-no"><span class="exp-ic" aria-hidden="true">${A.icon.info(20)}</span><p>${A.esc(tx('noteNo', { co: has.join(', '), kt: exam }))}</p></div>` : ''; };
+    X = X.filter((e) => !has.includes(e) && !on.some((i) => (A.findCourse(i.cid) || {}).exam === e)); return has.length && X.length ? `<div class="exp-note warn afi-no"><span class="exp-ic" aria-hidden="true">${A.icon.info(20)}</span><p>${A.esc(tx('noteNo', { co: has.join(', '), kt: X.join(', ') }))}</p></div>` : ''; };
 
   /* ---------- Mức tài trợ dưới 100%: gói ảo "afi:<mã>" ---------- */
   A.afi.planName = (R) => tx('planName', { thang: R.months, clb: R.club, giam: R.pct });

@@ -742,7 +742,7 @@
     loginLead: 'Bạn đăng nhập để mua khóa, lưu tiến độ và hỏi Mentor.', loginUser: 'Tài khoản hoặc số điện thoại', loginPass: 'Mật khẩu',
     loginWhy_buy: 'Bạn đăng nhập hoặc tạo tài khoản để thanh toán. Đơn đang chọn vẫn được giữ.', loginWhy_mentor: 'Bạn đăng nhập để gửi câu hỏi cho Mentor. Số câu hỏi miễn phí được tính theo tài khoản.',
     loginWhy_more: 'Để làm các đề còn lại, bạn cần có khóa học của kỳ thi này. Bạn đăng nhập hoặc tạo tài khoản để chọn khóa, phần đã học thử vẫn được giữ.', loginWhy_page: 'Phần này cần tài khoản để lưu tiến độ. Tạo tài khoản miễn phí.',
-    loginWhy_afi: 'Bạn tạo tài khoản xong là dùng được mã ngay.',
+    loginWhy_afi: 'Bạn tạo tài khoản để nhận voucher.',
     loginWhy_module: 'Để dùng module, bạn cần có tài khoản và một khóa học còn hạn. Bạn đăng nhập để xem các module của mình nhé.',
     signupName: 'Họ và tên', signupPhone: 'Số điện thoại', signupPass: 'Mật khẩu (ít nhất 5 ký tự)', signupNote: 'Phần bạn đã học thử trên máy này sẽ được chuyển sang tài khoản mới.',
     testTryExpP: 'Khóa {ky} của bạn đã hết hạn. Bạn vẫn làm được {luyen} đề luyện miễn phí và mở lại các đề đã làm.', guestTryNoteP: 'Bạn đang dùng thử {luyen} đề luyện {ky}. Khi có khóa {ky}, bạn làm được mọi đề.', loginHint: 'Bấm để vào thử: demo / 12345', signupDemo: 'Bấm để điền:', signupDemoInfo: 'Thông tin', signupDemoCode: 'Mã kích hoạt', admLoginHint: 'Bản demo: admin / 12345', logoutTitle: 'Đăng xuất?', logoutText: 'Tiến độ vẫn được lưu trên máy này.', logoutBtn: 'Đăng xuất', acctTitle: 'Tài khoản', profEditBtn: 'Cập nhật thông tin', profEditDone: 'Xong', profEditNote: 'Bạn sửa xong ô nào, app lưu ngay ô đó.', logoutDraft: 'Bạn còn bài luyện tập chưa nộp. Nếu đăng xuất, bài này sẽ mất.',

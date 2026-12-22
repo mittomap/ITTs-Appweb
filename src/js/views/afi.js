@@ -44,7 +44,7 @@
       /* Vừa tạo tài khoản / đăng nhập kèm mã: tự kích hoạt, khỏi bấm thêm lần nữa */
       const go = !G0() && F.takeGo(code); if (go) { if (go.cid) S.cid = go.cid; if (!barred() && /^(new|act|claim)$/.test(r.g.st) && !(R && !R.off) && myPh() && !other(r.g)) { if (choose(r.g)) hold(); else { act(); return; } } } } else { S.err = r.error; if (r.error === 'code') S.g = null; } redraw(); }); };
     /* Voucher tự chọn khóa: tạo tài khoản xong thì giữ mã cho tài khoản này, rồi mời chọn khóa. Chưa mở khóa nào nên chưa báo "đã mở" */
-    const hold = () => { S.held = true; F.wait(S.g); F.send('act', { code, phone: myPh(), cid: '', name: P0().fullName || P0().name || '', dev: F.dev() }).then((r) => { if (r.g) S.g = r.g; if (/^(off|exp|out|phone)$/.test(r.error || '')) { S.held = false; F.unwait(code); } redraw(); }); };
+    const hold = () => { S.acting = true; redraw(); F.send('act', { code, phone: myPh(), cid: '', name: P0().fullName || P0().name || '', dev: F.dev() }).then((r) => { S.acting = false; if (r.g) S.g = r.g; if (r.ok && r.g.held) F.wait(r.g); /* máy chủ chưa giữ được (mất mạng) thì chỉ mời chọn, không báo đã nhận */ redraw(); }); };
     if (code && !S.busy) load(); /* mỗi lần mở trang hỏi lại: suất có thể vừa bị thu hồi hoặc vừa thanh toán */
     const oth = () => `<a class="btn b-o" href="${A.url.afi()}">${T('otherBtn')}</a>`;
     const mineOn = () => { const R = F.mine()[code]; return R && !R.off ? R : null; };
@@ -71,12 +71,12 @@
       return ticket(g, `<h3 class="afi-t">${T('claimTitle', v)}</h3>${W.length ? prLine(W) + `<button class="btn b-r" data-afi="pay">${T('payBtn')}</button>` : ''}`); };
     const offer = (g) => {
       const v = V(g), one = choose(g), OP = one ? F.units({ cids: g.cids, pct: g.pct }) : [];
-      const held = S.held || g.held, pick = one && !G0() ? `${held ? `<div class="afi-ok" role="status"><span class="afi-tick">${icon.check(18)}</span><div><h3 class="afi-t">${T('gotTitle')}</h3><p class="muted">${T('gotSub')}</p></div></div>` : `<h3 class="afi-t">${T('pickAsk')}</h3>`}<div class="stack afi-list" role="radiogroup" aria-label="${T('pickAsk')}">${OP.map((u) => `<label class="sh-opt${S.cid === u.id ? ' on' : ''}"><input type="radio" name="afi-cid" value="${esc(u.id)}"${S.cid === u.id ? ' checked' : ''}><span class="sh-tx"><b>${esc(u.name)}</b><small>${esc(u.sub)}</small></span></label>`).join('')}</div>${S.cidErr ? `<p class="er-err" role="alert">${esc(S.cidErr)}</p>` : `<p class="muted afi-help">${T('pickNote')}</p>`}` : '';
+      const held = g.held, on = (u) => u.cids.every((cid) => A.account().items.some((i) => i.cid === cid && i.left > 0)), prO = (u) => { const w = payOf({ cids: [u.id], pct: g.pct, months: g.months })[0]; return w ? T('payLeft') + ' ' + A.money(w.price) : ''; }, pick = one && !G0() ? `${held ? `<div class="afi-ok" role="status"><span class="afi-tick">${icon.check(18)}</span><div><h3 class="afi-t">${T('gotTitle')}</h3><p class="muted">${T('gotSub')}</p></div></div>` : `<h3 class="afi-t">${T('pickAsk')}</h3>`}<div class="stack afi-list" role="radiogroup" aria-label="${T('pickAsk')}">${OP.map((u) => `<label class="sh-opt${S.cid === u.id ? ' on' : ''}"><input type="radio" name="afi-cid" value="${esc(u.id)}"${S.cid === u.id ? ' checked' : ''}><span class="sh-tx"><b>${esc(u.name)}</b><small>${esc(on(u) ? F.tx('optExt', v) : u.sub)}${g.pct < 100 ? ' · ' + prO(u) : ''}</small></span></label>`).join('')}</div>${S.cidErr ? `<p class="er-err" role="alert">${esc(S.cidErr)}</p>` : `<p class="muted afi-help">${T('pickNote')}</p>`}` : '';
       const price = g.pct < 100 && !one ? prLine(payOf(g)) : '';
       if (G0()) return ticket(g, `${price}<button class="btn b-r" data-login="afi" data-login-tab="signup">${T('guestBtn')}</button><button type="button" class="btn b-link" data-login="afi" data-login-tab="login">${T('guestHave')}</button><p class="muted afi-help">${T('seeNote', v)}</p>`);
       if (barred()) return ticket(g, `<p class="muted">${T('sampleNote')}</p><button type="button" class="btn b-r" data-logout>${T('sampleBtn')}</button>`);
       return ticket(g, `${pick}${ext(g) ? `<p class="muted">${T('extNote', v)}</p>` : ''}${price}<form class="stack" data-afiform="act">${myPh() ? '' : `<div class="field${S.fe ? ' er-bad' : ''}"><label for="afi-ph">${T('phoneLabel')}</label><input id="afi-ph" type="tel" inputmode="tel" autocomplete="tel" data-afii="phone" value="${esc(S.phone)}" aria-describedby="afi-phh"><p class="muted afi-help" id="afi-phh">${T('phoneHint', v)}</p></div>`}${S.fe ? `<p class="er-err" role="alert">${esc(S.fe)}</p>` : ''}
-          ${S.devErr ? `<p class="er-err" role="alert">${T('errDevs')}</p>` : ''}<button type="submit" class="btn b-r">${one ? T('pickBtn') : g.pct >= 100 ? T('actBtn', v) : T('claimBtn', v)}</button></form>${me(T('accNote', v))}<p class="muted afi-help">${T('seeNote', v)}</p>`);
+          ${S.devErr ? `<p class="er-err" role="alert">${T('errDevs')}</p>` : ''}<button type="submit" class="btn b-r">${one && g.pct >= 100 ? T('pickBtn') : g.pct >= 100 ? T('actBtn', v) : T('claimBtn', v)}</button></form>${me(T('accNote', v))}<p class="muted afi-help">${T('seeNote', v)}</p>`);
     };
     const act = () => {
       const g = S.g, ph = myPh() || phoneOk(S.phone); S.fe = S.cidErr = ''; S.devErr = false;
@@ -84,7 +84,7 @@
       if (!ph) { S.fe = 'Số điện thoại cần đủ 10 số và bắt đầu bằng 0.'; redraw(); return; }
       S.acting = true; const pr = F.activate(code, ph, S.cid).then((r) => {
         S.acting = false; if (r.g) S.g = r.g;
-        if (r.ok) { const pf = A.store.get().profile; if (pf && !pf.phone) pf.phone = ph; scrollTo(0, 0); }
+        if (r.ok) { const pf = A.store.get().profile; if (pf && !pf.phone) pf.phone = ph; if (g.pct >= 100 && F.mine()[code]) F.dropOrder(F.mine()[code].cids); scrollTo(0, 0); }
         else if (r.error === 'phone') S.fe = F.tx('errPhone', V(S.g)); else if (r.error === 'devs') S.devErr = true; else if (r.error === 'cid') { S.cid = F.picked[code] = ''; S.cidErr = F.tx('pickGone'); } else if (!/^(off|exp|out|cid)$/.test(r.error)) A.toast(F.tx(r.error === 'old' ? 'errOld' : 'errNet'), { type: 'err' });
         redraw();
       }); const bt = document.querySelector('[data-afiform="act"] button'); if (bt) A.busyBtn(pr, bt);
@@ -95,11 +95,12 @@
       const g = S.g, R = mineOn();
       if (!g) return S.err === 'code' ? [openForm(F.tx('errCode')), ''] : [S.err ? netBox(S.err, 'reload') : spin('Đang mở mã của bạn…'), '', !!S.err];
       if (/^(off|exp|out)$/.test(g.st)) F.unwait(code);
-      if (S.acting && !document.querySelector('[data-afiform="act"]')) return [spin('Đang mở khóa học của bạn…'), ''];
+      if (S.acting && !document.querySelector('[data-afiform="act"]')) return [spin(choose(g) ? 'Đang nhận voucher…' : 'Đang mở khóa học của bạn…'), ''];
       if (R && !G0() && R.paid && g.st === 'exp') return [doneCard(g), '']; /* đã trả tiền, máy chủ chưa nhận được báo */
       if (g.st === 'out') return [box('think', T('outTitle', { kt: [...new Set(g.cids.map((c) => c.replace(/^lt-/, '').split('-')[0].toUpperCase()))].join(', ') }), T('errOut', V(g)), oth()), '', true];
       if (g.st === 'off' || g.st === 'exp') return [box('sad', g.st === 'off' ? 'Mã đã thu hồi' : 'Mã đã hết hạn', T(g.st === 'off' ? 'errOff' : 'errExp', V(g)), oth()), '', true];
       if (R && !G0()) return R.paid || g.pct >= 100 ? [doneCard(g), ''] : [payCard(g), steps(g)];
+      if (g.held && G0()) return [box('hi', T('heldTitle'), T('heldNote', V(g)), `<div class="row afi-btns"><button class="btn b-r" data-login="afi" data-login-tab="login">${T('heldBtn')}</button><button class="btn b-o" data-login="afi" data-login-tab="signup">${T('guestBtn')}</button></div>`), '', true];
       if (g.tail && !g.mine && (G0() || other(g))) return [box('think', T('usedTitle'), T(G0() ? 'usedNote' : 'usedNoteIn', V(g)), `<div class="row afi-btns">${G0() ? `<button class="btn b-r" data-login="afi" data-login-tab="signup">${T('usedBtn')}</button>` : `<button type="button" class="btn b-r" data-logout>${T('swapAcc')}</button>`}${oth()}</div>`), '', true];
       return [offer(g), steps(g)];
     };
