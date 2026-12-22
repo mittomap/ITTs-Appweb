@@ -89,11 +89,12 @@
     if (t === 'write') return 'de:viet'; if (t === 'speak') return 'de:noi'; if (t === 'build') return 'de:build';
     if (t === 'match') return 'de:match'; if (t === 'cloze') return 'de:cloze'; if (t === 'fill') return 'de:fill';
     if (t === 'mcq' || t === 'mcq1') return P.audio || (P.items || []).some((x) => x && x.audio) ? 'de:nghe' : P.text ? 'de:doc' : 'de:chon';
+    if (t === 'qt') return P.qs && P.qs[0] ? 'kind:' + P.qs[0].kind : ''; /* các dạng của qt.js: dùng mẹo của dạng câu */
     return 'de:' + t;
   };
   A.examHowOf = howOf;
   A.examHowIds = (T) => { const ids = []; const add = (id) => { if (id && ids.indexOf(id) < 0) ids.push(id); };
-    if (T && T.secs) T.secs.forEach((S) => (S.parts || []).forEach((P) => add(howOf(S.k, P))));
+    if (T && T.secs) T.secs.forEach((S) => (S.parts || []).forEach((P) => (P.type === 'qt' ? (P.qs || []).forEach((q) => add('kind:' + q.kind)) : add(howOf(S.k, P)))));
     else if (T) ['listening', 'reading', 'writing', 'speaking'].forEach((k) => add(howOf(k)));
     return ids; };
   const hintGet = (id) => (Array.isArray(A.HINTS) ? A.HINTS : []).find((h) => h && h.id === id && h.on !== false && h.text);
