@@ -283,10 +283,11 @@
     const nowName = (v) => (NL.find((x) => x[0] === v) || [])[2] || v;
     /* Câu đang hỏi: thẻ to (chữ lớn là mức, dòng nhỏ là nghĩa của mức). Câu đã trả lời thu thành chip ở trên, bấm chip là hỏi lại câu đó */
     const tiles = (k, L, lab) => `<p class="gx-oq">${esc(lab)}</p><div class="gx-big${L.length > 4 ? ' n5' : L.length > 3 ? ' n4' : ''}" role="radiogroup" aria-label="${esc(lab)}">${L.map((x) => `<button type="button" role="radio" aria-checked="false" data-${k}="${esc(x[0])}"><b>${esc(x[1])}</b>${x[2] ? `<span>${esc(x[2])}</span>` : ''}</button>`).join('')}</div>`;
-    const chip = (k, t) => `<button type="button" class="gx-ans" data-gxoback="${k}" aria-label="${esc(U('gxAnsEdit', 'Đổi: {v}', { v: t.replace(/<[^>]+>/g, '') }))}">${t} ${icon.pen(13)}</button>`;
-    const ans = (XS.length > 1 && ex ? chip('ex', esc(U('gxAnsEx', 'Thi {v}', { v: '\u0001' })).replace('\u0001', `<b>${esc(ex)}</b>`)) : '')
-      + (goal && GL.length > 1 ? chip('goal', esc(U('gxAnsGoal', 'Cần đạt {v}', { v: '\u0001' })).replace('\u0001', `<b>${esc(goal)}</b>`)) : '')
-      + (now && NL.length > 1 ? chip('now', esc(U('gxAnsNow', 'Đang ở {v}', { v: '\u0001' })).replace('\u0001', `<b>${esc(nowName(now))}</b>`)) : '');
+    /* Câu đã trả lời: vẫn hiện đủ lựa chọn trên một hàng gọn, lựa chọn đang chọn nổi hẳn (nền đậm, dấu chọn), bấm cái khác là đổi ngay và tính lại (docs/10 mục 50) */
+    const row = (k, L, lab, cur) => `<div class="gx-orow2"><span class="gx-oq2">${esc(lab)}</span><div class="gx-pills" role="radiogroup" aria-label="${esc(lab)}">${L.map((x) => { const on = String(x[0]) === String(cur); return `<button type="button" role="radio" aria-checked="${on}" data-${k}="${esc(x[0])}">${on ? icon.check(14) : ''}${esc(x[1])}</button>`; }).join('')}</div></div>`;
+    const ans = (XS.length > 1 && ex ? row('gxoex', XS.map((e) => [e, e]), U('gxRowEx', 'Kỳ thi'), ex) : '')
+      + (goal && GL.length > 1 ? row('gxog', GL.map((g) => [g[0], g[0]]), U('gxRowGoal', 'Cần đạt'), goal) : '')
+      + (now && NL.length > 1 ? row('gxon', NL.map((x) => [x[0], x[2] || x[0]]), U('gxRowNow', 'Đang ở'), now) : '');
     const ask = !ex ? tiles('gxoex', XS.map((e) => [e, e, exSub(e)]), U('gExamQ', 'Bạn thi gì?'))
       : !goal ? tiles('gxog', GL.map((g) => [g[0], g[0], g[1] || '']), U('gxOpenGoalQ', 'Bạn cần đạt mức nào?'))
       : !now ? tiles('gxon', NL.map((x) => [x[0], x[2] || x[0], short(x[1])]), U('gxOpenNowQ', 'Bây giờ bạn đang ở mức nào?'))
@@ -368,11 +369,6 @@
         const LD = GS().ladder(O.ex), gi = LD.findIndex((l) => l[0] === P.goal); if (O.now && gi > 0 && LD.findIndex((l) => l[0] === O.now) >= gi) { P.now = ''; P.tested = ''; P.nowMode = 'self'; f.now = 0; } /* đổi đầu ra thấp hơn mức đang có: hỏi lại mức đang có */
         GS().set(Object.assign(P, { gf: f })); showOut(); return true; }
       if (b.dataset.gxon) { const O = openPick(); GS().set({ exam: O.ex, now: b.dataset.gxon, nowMode: 'self', gf: Object.assign({}, O.S.gf || {}, { now: 1 }) }); showOut(); return true; }
-      if (b.dataset.gxoback) { const O = openPick(), f = Object.assign({}, O.S.gf || {}), w = b.dataset.gxoback; /* bấm chip câu đã trả lời: hỏi lại câu đó (và các câu sau) */
-        if (w === 'ex') GS().set({ exam: '', goal: '', now: '', tested: '', nowMode: 'self', gf: Object.assign(f, { goal: 0, now: 0 }) });
-        else if (w === 'goal') GS().set({ goal: '', now: '', tested: '', nowMode: 'self', gf: Object.assign(f, { goal: 0, now: 0 }) });
-        else GS().set({ now: '', tested: '', nowMode: 'self', gf: Object.assign(f, { now: 0 }) });
-        return true; }
       if (b.dataset.gxoh) { const O = openPick(); GS().set({ hpd: +b.dataset.gxoh, gf: Object.assign({}, O.S.gf || {}, { hpd: 1 }) }); return true; }
       if (b.dataset.gxroute != null) { const X1 = state(); stepSet(X1.done ? 'res' : X1.left[0]); location.hash = '#/tu-van'; return false; }
       if (b.dataset.gf) {

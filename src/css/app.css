@@ -4305,7 +4305,7 @@ a.ws-chip{text-decoration:none}
 @media (hover:hover){.gx-big>button:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ac) 35%,transparent)}}
 .gx-big>button:active{transform:translateY(1px)}
 .gx-big>button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.gx-anss{display:flex;flex-wrap:wrap;gap:8px}
+.gx-anss{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
 .gx-ans{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;color:var(--ink2);cursor:pointer}
 .gx-ans b{color:var(--ac)}.gx-ans svg{color:var(--mute)}
 @media (hover:hover){.gx-ans:hover{background:var(--soft2)}}
@@ -4416,3 +4416,12 @@ html:has(.g-top) .co-bar .btn.b-r{background:var(--ac);color:#fff;border:0;box-s
 .gx-tm .tag{align-self:flex-start;margin-top:2px}
 @media (max-width:1100px){.gx-tms{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.gx-tms{grid-template-columns:1fr;gap:10px}.gx-tm img{width:60px;height:60px}}
+
+/* Câu đã trả lời ở màn mở đầu: hàng gọn vẫn đủ lựa chọn, lựa chọn đang chọn nền đậm + dấu chọn (docs/10 mục 50) */
+.gx-orow2{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gx-oq2{min-width:64px;font-size:14px;font-weight:600;color:var(--mute)}
+.gx-pills{display:flex;flex-wrap:wrap;gap:8px}
+.gx-pills button{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:15px;font-weight:700;color:var(--ink);background:var(--card);border:0;border-radius:999px;padding:8px 16px;cursor:pointer;box-shadow:0 6px 16px -12px rgba(60,30,12,.45);transition:background .15s,color .15s}
+.gx-pills button[aria-checked="true"]{background:var(--ac);color:#fff;box-shadow:0 3px 0 var(--acD)}
+@media (hover:hover){.gx-pills button[aria-checked="false"]:hover{background:var(--soft2)}}
+@media (max-width:600px){.gx-orow2{gap:6px 8px;flex-wrap:nowrap}.gx-oq2{min-width:58px;font-size:13px}.gx-pills button{padding:7px 13px;font-size:14px}}

@@ -522,3 +522,10 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Bé:** đứng DƯỚI khung máy, không đè lên clip; nói một câu theo bước khách đang ở (chưa chọn: mời chọn; xong: nói lộ trình). Đổi bé thì màu nhấn cả trang đổi. Chọn bé là một hàng chip nhỏ, không to hơn câu hỏi chính.
 - **Chuyển động:** thẻ kết quả trồi lên 0,45 giây, bé nhún nhẹ, thẻ nổi lên khi rê chuột; tất cả tắt khi `prefers-reduced-motion`.
 - **Phần dưới đầu trang:** "Mở app ra là thấy gì" 3 ô clip (bấm sang Trải nghiệm) + dải nền nhạt "Xem app của một bạn đang học". Không thẻ làm thử một câu.
+
+## 50. Lựa chọn đã chọn vẫn phải thấy đủ (22/12/2026, anh: "chỗ này là chọn khoá học quan tâm hả, sao ko hiện hết ra và làm nổi bật lên")
+
+- Câu đã trả lời không thu thành một viên nhỏ có bút chì ("Thi TOEIC ✎"): người lướt không nhận ra đó là chỗ chọn, không biết còn lựa chọn khác.
+- Thay vào đó giữ đủ lựa chọn trên một hàng gọn (nhãn ngắn bên trái, các lựa chọn dạng viên), lựa chọn đang chọn nổi hẳn: nền màu chính, chữ trắng, dấu chọn. Bấm lựa chọn khác là đổi ngay, kết quả tính lại tại chỗ (`row` trong `openView`, CSS `.gx-orow2`, `.gx-pills`).
+- Đổi câu trước thì câu sau không còn hợp phải tự hỏi lại (đổi kỳ thi: hỏi lại mức cần đạt, mức đang có; đổi mức cần đạt thấp hơn mức đang có: hỏi lại mức đang có). Không giữ kết quả cũ.
+- Ngoại lệ: dòng tóm tắt các bước của trang Tư vấn từng bước (`gx-picks`) là thanh tiến độ, câu đang hỏi vẫn hiện đủ lựa chọn; đã rà 22/12, web giới thiệu không có kiểu bút chì này.
