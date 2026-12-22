@@ -549,6 +549,9 @@
     const n = box.querySelector('.qt-pass .rl-navw'), h = navCau(q, s, false); if (n && h) n.outerHTML = h;
     const t = box.querySelector('.qt-pass [data-rltab="q"] small'); if (t) t.textContent = (q.qs || []).filter((x, i) => done(x, s.sub[i])).length + '/' + q.qs.length;
   }
+  /* Trang chữ là đề bài (đề thi, thư cần sửa, quiz) thì gọi "Đề bài", còn lại là "Bài giảng" */
+  const laDe = (q) => /^[^\p{L}\d]*(đề|thẻ đề|quiz|thư của)(?=[\s:·])/iu.test(q.title || '');
+  const tenGiang = (q) => { const U = root.App.UI_TEXT || {}; return laDe(q) ? U.lsDe || 'Đề bài' : U.lsTheory || 'Bài giảng'; };
   const laGiang = (q) => !!q.plain && !q.audio && (q.qs || []).length > 2 && (q.text || []).join('').length > 450;
   /* Điện thoại chia hai thẻ (bài đọc hoặc bài giảng / câu hỏi)? */
   const haiThe = (q) => { const T = (q.text || []).filter((t) => String(t || '').trim()), n = (q.qs || []).length; return n > 0 && T.length > 0 && (!q.plain || laGiang(q) || (n > 1 && T.filter((t) => /^\[\d+\]\s+/.test(t)).length > 1)); };
@@ -579,7 +582,7 @@
       return `<article class="card eq${x.p && !gy ? '' : ' no-p'}${rl.cur(K, i)}" ${rl.q(K, i, hl)}><div class="eq-h"><h4>${Q.length < 2 && !so ? '' : noi(i) + '. '}${gy ? '' : esc(cau(x, i))}</h4>${mot && hl == null ? '' : `<div class="rl-acts">${mot ? '' : `<span class="tag t-gray">${esc(nm)}</span>${A.hintBtn ? A.hintBtn('kind:' + x.kind) : ''}`}${rl.chip(hl, paras)}</div>`}</div>${x.ctx ? `<div class="sent ctx">${esc(x.ctx)}</div>` : ''}${x.s && !['fill', 'dd', 'hot'].includes(x.kind) ? `<div class="sent">${esc(x.s)}</div>` : ''}${body(x, s.sub[i], { checked: c, qi: i })}${gy ? `<p class="q-sub eq-gy">${esc(((A.UI_TEXT || {}).lsHintLine || 'Gợi ý: {x}').replace('{x}', () => gy))}</p>` : ''}${c ? `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? icon.check(18) + ' Chính xác' : icon.x(18) + ' ' + noText(x, s.sub[i])}</div>${say ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${rl.so(esc(loiGiai(say, paras.length)))}</p></div>` : ''}</div>` : ''}</article>`;
     }).join('');
     const side = pre && Q.length && (doc || !(plain && A.richWide(all))), dan = doc && all.length ? danBai(all) : '';
-    return `${dan}<div class="q-body qt-pass${side ? ' has-side' : ''}${plain && !doc ? ' qt-plain' : ''}" ${rl.wrap(K)}>${paras.length || giang ? rl.tabs(K, dn, Q.length, giang ? (A.UI_TEXT || {}).lsTheory || 'Bài giảng' : q.audio ? 'Bài nghe, đọc' : 'Bài đọc') : ''}${pre ? `<div class="${plain && !doc ? 'stack' : 'sticky'}${!paras.length && !plain && q.audio && Q.length > 2 ? ' au-top' + (dai ? ' au-doc' : '') : ''}${paras.length || giang ? ' rl-col-p' : ''}">${pre}</div>` : ''}${Q.length ? `<div class="stack rl-col-q">${mot && (paras.length || plain) ? `<div class="qt-dang"><span class="tag t-gray">${esc((BY_K[Q[0].kind] || {}).name || '')}</span>${A.hintBtn && paras.length ? A.hintBtn('kind:' + Q[0].kind) : ''}</div>` : ''}${nav}${items}</div>` : ''}</div>`;
+    return `${dan}<div class="q-body qt-pass${side ? ' has-side' : ''}${plain && !doc ? ' qt-plain' : ''}" ${rl.wrap(K)}>${paras.length || giang ? rl.tabs(K, dn, Q.length, giang ? tenGiang(q) : q.audio ? 'Bài nghe, đọc' : 'Bài đọc') : ''}${pre ? `<div class="${plain && !doc ? 'stack ls-gi' : 'sticky'}${!paras.length && !plain && q.audio && Q.length > 2 ? ' au-top' + (dai ? ' au-doc' : '') : ''}${paras.length || giang ? ' rl-col-p' : ''}">${pre}</div>` : ''}${Q.length ? `<div class="stack rl-col-q">${mot && (paras.length || plain) ? `<div class="qt-dang"><span class="tag t-gray">${esc((BY_K[Q[0].kind] || {}).name || '')}</span>${A.hintBtn && paras.length ? A.hintBtn('kind:' + Q[0].kind) : ''}</div>` : ''}${nav}${items}</div>` : ''}</div>`;
   }
 
   /* ---------- Thao tác ---------- */
@@ -647,7 +650,7 @@
     /* Câu cho sẵn (s) đã nằm trong phần làm bài, không in thêm ở đầu thẻ */
     ownsS: (k) => k === 'rd' || ['fill', 'dd', 'hot', 'ar'].includes(k),
     migrate, migrateAll, migrateSessions, fromSpec, fromSpecList, toSpec, toSpecList,
-    noText, exText, khoaBtn, navGo, refocus, err, fresh, done, grade, partial, raw, points, partOn, filled, gapW, mockKinds, soft, ngan, haiThe, isUrl, scriptOf, answerText, userText, est, body, click, input, stop,
+    noText, exText, khoaBtn, navGo, refocus, err, fresh, done, grade, partial, raw, points, partOn, filled, gapW, mockKinds, soft, ngan, haiThe, tenGiang, isUrl, scriptOf, answerText, userText, est, body, click, input, stop,
     tokens, gapCount, ddOpts, fillChips, catItems, orderItems, sayScore, mix, norm
   };
   if (typeof module !== 'undefined' && module.exports) { module.exports = qt; require('./qt-them.js')(qt); }

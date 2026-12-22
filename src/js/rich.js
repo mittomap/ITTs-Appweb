@@ -11,8 +11,8 @@
   const lapCot = (R) => { const h = R[0].map((x) => x.toLowerCase()), n = h.length; if (n < 4) return 0; for (let k = 2; k <= n / 2; k++) if (n % k === 0 && h.slice(0, k).every(Boolean) && h.every((x, i) => x === h[i % k])) return k; return 0; };
   const table = (L) => {
     const R = L.map(cells), n = Math.max(...R.map((r) => r.length));
-    const lap = lapCot(R);
-    const hang = (r) => `<tr>${r.map((x, i) => (i ? `<td>${inl(x)}</td>` : `<td><b>${inl(x)}</b></td>`)).join('')}</tr>`;
+    const lap = lapCot(R), ten = (i) => A.esc(R[0][i].replace(/\*\*|\{[-+]|[-+]\}/g, '').trim()), cotSai = /^[^\p{L}]*(sai|câu sai|lỗi)$/iu.test(ten(0)); /* cột câu sai không in đậm, kẻo nhớ nhầm câu sai */
+    const hang = (r) => `<tr>${r.map((x, i) => (i ? `<td>${inl(x)}</td>` : (cotSai ? `<td data-c="${ten(0)}">${inl(x)}</td>` : `<td><b>${inl(x)}</b></td>`))).join('')}</tr>`;
     /* Dòng gộp theo đúng thứ tự đọc của bảng gốc. Điện thoại một bảng; máy tính chia hai bảng cạnh nhau, đọc hết cột trái rồi sang cột phải */
     if (lap) {
       const D = R.slice(1).flatMap((r) => Array.from({ length: n / lap }, (_, k) => r.slice(k * lap, k * lap + lap))).filter((r) => r.some(Boolean)), nua = D.length > 5 ? Math.ceil(D.length / 2) : D.length;
@@ -21,7 +21,7 @@
     }
     /* Bảng rộng: điện thoại xếp mỗi hàng thành một khối, ô nào mang tên cột đó (data-c), không phải kéo ngang */
     const rong = n > 3 || (n === 3 && R.slice(1).some((r) => r.filter((x) => x.length > 24).length > 1));
-    return `<div class="table-wrap"><table class="rich-t${rong ? ' wide' : ''}"><thead><tr>${R[0].map((x) => `<th>${inl(x)}</th>`).join('')}</tr></thead><tbody>${R.slice(1).map((r) => `<tr>${r.map((x, i) => (i ? `<td${rong && R[0][i] ? ` data-c="${A.esc(R[0][i].replace(/\*\*|\{[-+]|[-+]\}/g, ''))}"` : ''}>${inl(x)}</td>` : `<td><b>${inl(x)}</b></td>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+    return `<div class="table-wrap"><table class="rich-t${rong ? ' wide' : ''}"><thead><tr>${R[0].map((x) => `<th>${inl(x)}</th>`).join('')}</tr></thead><tbody>${R.slice(1).map((r) => `<tr>${r.map((x, i) => (i ? `<td${rong && R[0][i] ? ` data-c="${ten(i)}"` : ''}>${inl(x)}</td>` : (cotSai ? `<td data-c="${ten(0)}">${inl(x)}</td>` : `<td><b>${inl(x)}</b></td>`))).join('')}</tr>`).join('')}</tbody></table></div>`;
   };
   A.rich = (paras) => (paras || []).map((p) => {
     const L = String(p || '').split('\n').filter((l) => l.trim()); nhan = !DUNGSAI.test(p); let h = '', i = 0;

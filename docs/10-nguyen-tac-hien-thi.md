@@ -568,6 +568,9 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Bài giảng dài kèm từ 3 câu hỏi:** điện thoại cũng chia hai thẻ Bài giảng, Câu hỏi.
 - **Điện thoại:** nút trong bài cao ít nhất 40px; dãy số hoạt động gập sau nút "8/15"; nhãn dạng bài, đáp án đúng chỉ nêu một lần.
 - **Mẹo hiện trước khi làm** thì không nêu đáp án của câu nào trong phần; lời giải phải nói vì sao, không chép lại đáp án.
+- Bài giảng dài ở cột trái máy tính: trượt cùng trang tới hết rồi mới đứng yên (`.ls-gi`, `--dinh` trong `cuon.js`), không cuộn lồng, không mờ dần. Bài đọc nhiều đoạn vẫn cuộn riêng vì nút "Đoạn" phải nhảy tới đúng đoạn.
+- Trang chữ là đề bài, thư cần sửa, quiz thì gọi "Đề bài" (`A.qt.tenGiang`), không gọi "Bài giảng". Cột câu sai trong bảng lỗi không in đậm.
+- Hộp "Còn n câu chưa làm": nút chính là Làm nốt, ghi rõ câu số mấy; đóng hộp thì không chấm. Phần chỉ có một hoạt động thì không hiện 1/1 cạnh bài có nhiều câu.
 
 ## 53. Con số và lời nói phải có căn cứ của chính người đó (vòng chấm 1, 22/12/2026, 10 người bấm thật)
 
