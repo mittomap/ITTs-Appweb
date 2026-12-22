@@ -69,7 +69,7 @@
   A.openSession = (id, all) => { const st = store.get(); if (all) st.unlockAll = true; else (st.openSes = st.openSes || {})[id] = true; store.save(); };
   A.skillProgress = () => {
     const out = { listening: [0, 0], reading: [0, 0], writing: [0, 0], speaking: [0, 0] };
-    const map = (q) => q.kind === 'speak' || q.kind === 'ar' ? 'speaking' : q.kind === 'write' ? 'writing' : q.audio || q.kind === 'dialogue' ? 'listening' : 'reading';
+    const map = (q) => A.qt && (A.qt.EXT[q.kind] || {}).skill ? A.qt.EXT[q.kind].skill : q.kind === 'speak' || q.kind === 'ar' ? 'speaking' : q.kind === 'write' ? 'writing' : q.audio || q.kind === 'dialogue' ? 'listening' : 'reading';
     A.VSTEP_SESSIONS.forEach((s) => {
       const L = store.get().lessons[s.id] || {}, parts = L.parts || {};
       s.parts.forEach((p, pi) => p.pages.forEach((q, gi) => {
@@ -572,7 +572,7 @@
      Tầng 1: số liệu chung (chuỗi ngày, XP). Tầng 2: theo khóa đang chọn. Tầng 3: Luyện tập theo kỳ thi (kho chung, không thuộc khóa). */
   const lessonSkill = (sessions) => {
     const out = { listening: [0, 0], reading: [0, 0], writing: [0, 0], speaking: [0, 0] };
-    const map = (q) => q.kind === 'speak' || q.kind === 'ar' ? 'speaking' : q.kind === 'write' ? 'writing' : q.audio || q.kind === 'dialogue' ? 'listening' : 'reading';
+    const map = (q) => A.qt && (A.qt.EXT[q.kind] || {}).skill ? A.qt.EXT[q.kind].skill : q.kind === 'speak' || q.kind === 'ar' ? 'speaking' : q.kind === 'write' ? 'writing' : q.audio || q.kind === 'dialogue' ? 'listening' : 'reading';
     sessions.forEach((s) => { const L = store.get().lessons[s.id] || {}, parts = L.parts || {}; s.parts.forEach((p, pi) => p.pages.forEach((q, gi) => { const k = map(q); out[k][1]++; if (A.bestRes(parts[pi])[gi]) out[k][0]++; })); });
     return out;
   };
