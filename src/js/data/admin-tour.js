@@ -98,13 +98,12 @@
 
     /* Trang chọn lộ trình: bán theo tháng */
     C('goalcfg', F('GOAL', ['mPrice', 'VSTEP']), 'Giá 1 tháng', 'Đây là giá bán đang dùng. Bạn đặt giá 1 tháng cho từng kỳ thi, app tự tính giá cho các số tháng khác.', 'hi'),
-    C('goalcfg', F('GOAL', ['mStep']), 'Mỗi tháng thêm giảm thêm', 'Học viên chọn càng nhiều tháng thì giá mỗi tháng càng thấp. Ô bên cạnh là mức giảm tối đa.', 'think'),
+    C('goalcfg', F('GOAL', ['mStep']), 'Mức giảm cho mỗi tháng mua thêm', 'Học viên chọn càng nhiều tháng thì giá mỗi tháng càng thấp. Ô bên cạnh là mức giảm tối đa.', 'think'),
 
     /* Early bird */
     C('early', F('EARLY', ['start']), 'Giờ bắt đầu', 'Bạn bấm vào ô để chọn ngày giờ bắt đầu theo giờ Việt Nam. Đến giờ này, dải Early bird tự hiện trong app và trên website.', 'hi'),
     C('early', F('EARLY', ['hours']), 'Diễn ra bao lâu', 'Bạn chọn số giờ ưu đãi, hoặc bấm nhanh 1 ngày, 2 ngày, 3 ngày. Hết giờ, dải ưu đãi tự ẩn và giá trở về như cũ. Khung Xem trước ở cuối trang cho thấy đúng những gì học viên sẽ thấy.', 'think'),
-    C('early', F('EARLY', ['price']), 'Giá Khóa lẻ', 'Đây là giá Khóa lẻ khi mua mới trong thời gian ưu đãi. Nếu không giảm, bạn bấm Giữ giá thường. Nếu điền 0, khóa sẽ được tặng miễn phí, app sẽ nhắc lại để bạn không bấm nhầm.'),
-    C('early', F('EARLY', ['priceFull']), 'Giá Trọn bộ', 'Đây là giá Trọn bộ khi mua mới trong thời gian ưu đãi. Nếu không giảm, bạn bấm Giữ giá thường. Nếu điền 0, Trọn bộ sẽ được tặng miễn phí.', 'think'),
+    C('early', F('EARLY', ['moPct']), 'Giảm bao nhiêu phần trăm', 'Bạn điền số phần trăm giảm cho mọi gói tháng, ví dụ 10. Nếu để trống thì không có ưu đãi. Hai ô Giá Khóa lẻ và Giá Trọn bộ bên cạnh chỉ dùng cho cách bán cũ.'),
 
     /* Nâng lên Trọn bộ */
     C('upsell', F('UPSELL', ['off']), 'Giảm thêm', 'Thẻ này chỉ hiện khi tắt Bán theo tháng. Học viên có khóa lẻ chỉ trả phần chênh lệch khi nâng lên Trọn bộ. Muốn giảm thêm trong một thời gian, bạn điền số tiền ở đây. Điền 0 là không giảm thêm.', 'hi'),

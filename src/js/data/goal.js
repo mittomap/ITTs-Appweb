@@ -13,9 +13,9 @@
       hpd: 'Mỗi ngày bạn có thể dành bao nhiêu thời gian để học?', pace: 'Bạn muốn học nhanh hay chậm?', focus: 'Bạn muốn học theo cách nào?'
     },
     hint: {
-      now: 'Nếu chưa chắc trình độ của mình, bạn làm bài kiểm tra khoảng 10 phút để app ước lượng giúp.',
-      when: 'Bạn kéo tới khoảng thời gian còn lại trước ngày thi. Nếu chưa chắc ngày, bạn nên chọn mốc sớm hơn một chút.',
-      hpd: 'Bạn chọn mức mình giữ được đều đặn, tính {ngay} ngày mỗi tuần. App sẽ gợi ý số giờ vừa đủ.'
+      now: '',
+      when: 'Nếu chưa chắc ngày thi, bạn nên chọn mốc sớm hơn một chút.',
+      hpd: 'Bạn chọn mức mình giữ được đều đặn, tính {ngay} ngày mỗi tuần.'
     },
     /* Thanh trượt (anh 22/12/2026: kéo theo mốc thay cho bấm chọn). Các mốc dừng của thanh: số tuần tới ngày thi, số giờ mỗi ngày */
     whenWeeks: [2, 3, 4, 6, 8, 10, 13, 17, 22, 26, 35, 52],
@@ -24,14 +24,14 @@
        tối đa mMaxOff %. mPrice theo kỳ thi; riêng một đầu ra thì thêm khóa "VSTEP B2". mOn false = quay về Khóa lẻ / Trọn bộ. Giá tạm, chờ bảng giá chốt 24/12 */
     mOn: true, mPrice: { VSTEP: 149000, APTIS: 149000, TOEIC: 229000 }, mStep: 2, mMaxOff: 30, mMax: 12, mMarks: '1, 3, 6, 12', mBest: 6,
     mName: 'Lộ trình {kythi} {thang} tháng', mSub: 'Học được mọi chặng của lộ trình {kythi} trong {thang} tháng',
-    paceOptions: [['fast', 'Nhanh', 'Học thẳng vào dạng đề nếu bạn đã có nền'], ['mid', 'Vừa phải', ''], ['slow', 'Chậm mà chắc', 'Ôn kỹ hơn và làm thêm đề thi thử']],
-    focusOptions: [['app', 'Tự học trên app là chính', 'Bạn tự học theo lộ trình, chi phí thấp nhất'], ['addon', 'Học trên app, có người kèm', 'Mentor giải đáp và chữa bài 1-1'], ['class', 'Học lớp có giáo viên', 'Lớp trực tuyến có lịch cố định']],
+    paceOptions: [['fast', 'Nhanh', 'Học thẳng vào dạng đề nếu bạn đã có nền'], ['mid', 'Vừa phải', 'Đều đặn theo lộ trình chuẩn'], ['slow', 'Chậm mà chắc', 'Ôn kỹ hơn và làm thêm đề thi thử']],
+    focusOptions: [['app', 'Tự học trên app', 'Bạn tự học theo lộ trình, chi phí thấp nhất'], ['addon', 'Học trên app, có Mentor kèm', 'Được hỏi bài và chữa bài 1-1'], ['class', 'Lớp có giáo viên', 'Học trực tuyến theo lịch cố định']],
     /* Thang trình độ hiện tại của từng kỳ thi, từ thấp lên cao: [mã, tên]. Mã khớp trường target của khóa.
        Kỳ thi không khai ở đây (vd. TOEIC) thì app tự dựng: "Mới bắt đầu" rồi lần lượt các target trong lộ trình */
     ladders: {
       VSTEP: [['A1', 'Mới bắt đầu (A1)'], ['A2', 'Đã có nền A2'], ['B1', 'Đã có B1']],
       APTIS: [['A1', 'Mới bắt đầu (A1)'], ['A2', 'Đã có nền A2'], ['B1', 'Đã có B1']],
-      TOEIC: [['0', 'Mới bắt đầu, dưới 250'], ['300', 'Khoảng 250–350'], ['450', 'Đã có 450'], ['550', 'Đã có 550'], ['650', 'Đã có 650']]
+      TOEIC: [['0', 'Mới bắt đầu, dưới 250', '250'], ['300', 'Khoảng 250–350', '300'], ['450', 'Đã có 450'], ['550', 'Đã có 550'], ['650', 'Đã có 650']]
     },
     /* Đầu ra chọn được: [mã, dòng phụ]. Không khai thì lấy mọi target trong lộ trình trừ mức nền A2 */
     goals: {
@@ -53,24 +53,30 @@
     classPerWeek: 3,
     /* Khả năng đạt (%), ước tính, không phải cam kết. Lý do chọn mặc định: docs/02.
        base: người tự học trên app, học đủ giờ app khuyến nghị, nhảy 1 bậc. Giờ có ít hơn giờ cần thì trừ dần (shortK), dư giờ thì cộng ít (extraK, tối đa extraMax). */
+    mHpdCap: 1.5, /* giờ/ngày tối đa dùng để tính số tháng gợi ý (không lấy số giờ quá cao học viên nhập) */
+    noMock: ['TOEIC'], /* kỳ thi chưa có đề Thi thử trên app: không tính, không hứa phần luyện đề */
     odds: { base: 80, min: 25, max: 95, jump: 5, shortK: 55, extraK: 15, extraMax: 5, slow: 3, classBonus: 5, noDate: 1.1 },
     /* Cách rút ngắn / tăng khả năng đạt. buy: cách thêm vào đơn ở trang thanh toán (mentor = mã gói Mentor, qty = số buổi lẻ, grade = gói Chấm Mock test).
        price: chỉ dùng khi không có buy (0 = "Được tư vấn"). soon: chưa có trên app (không tính vào khả năng đạt chính, không mua được). grp: cùng nhóm chỉ chọn 1.
        gain: điểm % cộng thêm; notFor: các kỳ thi không áp dụng (vd ['TOEIC']); cut: phần giờ tự học giảm (0.05 = 5%). bundlePlan: khi đang chọn Trọn bộ thì nâng lên gói này thay vì mua riêng */
     addons: [
-      { id: 'm10', on: true, name: 'Mentor 10 buổi', desc: 'Gọi video để hỏi bài và chữa lỗi ngay khi bạn vướng', buy: { mentor: 'mt1', qty: 10 }, gain: 5, cut: 0.05, grp: 'mt' },
-      { id: 'mu3', on: true, name: 'Mentor không giới hạn 3 tháng', desc: 'Mỗi ngày bạn đều được hỏi bài và nhờ chữa bài ngắn khi Mentor sẵn sàng', buy: { mentor: 'mu3' }, bundlePlan: 'fullm', gain: 7, cut: 0.08, grp: 'mt' },
-      { id: 'mock', on: true, name: 'Chấm Mock test 1-1 (10 bài)', desc: 'Mentor chấm và chữa trọn đề Viết, Nói cùng bạn', buy: { grade: true }, gain: 6, cut: 0.04, notFor: ['TOEIC'] }, /* TOEIC ở app chỉ Nghe, Đọc: không có bài Viết, Nói để chấm */
-      { id: 'tutor', on: true, name: 'Học 1-1 với giảng viên trực tuyến', desc: '10 buổi kèm riêng những phần bạn còn yếu', price: 3000000, soon: true, gain: 8, cut: 0.15 }
+      /* 22/12/2026 (chuyên gia tuyển sinh + định giá): Mentor gộp một thẻ, chọn Theo buổi / Không giới hạn (cùng grp, opt = nhãn nút, grpName = tên thẻ); 10 buổi giá lẻ (1.200.000đ) gần bằng
+         không giới hạn 3 tháng nên đổi sang combo 5 buổi. why = dòng "khi nào nên chọn". Mục soon (sắp có) không hiện trên trang */
+      { id: 'm5', on: true, name: 'Mentor 5 buổi', grpName: 'Mentor', opt: '5 buổi', why: 'Hợp khi bạn tự học được, chỉ cần hỏi vài lần khi gặp chỗ khó', desc: 'Gọi video để hỏi bài và chữa lỗi ngay khi bạn vướng', buy: { mentor: 'mt5' }, gain: 3, cut: 0.03, grp: 'mt' },
+      { id: 'mu3', on: true, name: 'Mentor không giới hạn 3 tháng', grpName: 'Mentor', opt: 'Không giới hạn 3 tháng', why: 'Hợp khi bạn muốn hỏi bài và chữa bài gần như mỗi ngày', desc: 'Mỗi ngày bạn đều được hỏi bài và nhờ chữa bài ngắn khi Mentor sẵn sàng', buy: { mentor: 'mu3' }, bundlePlan: 'fullm', gain: 6, cut: 0.08, grp: 'mt' },
+      { id: 'mock', on: true, name: 'Chấm, chữa đề thi thử 1-1 (10 bài)', why: 'Hợp khi bạn chưa rõ phần Viết, Nói đang ở mức nào', desc: 'Mentor chấm và chữa trọn đề Viết, Nói cùng bạn', buy: { grade: true }, gain: 8, cut: 0.04, notFor: ['TOEIC'] }, /* TOEIC ở app chỉ Nghe, Đọc: không có bài Viết, Nói để chấm */
+      { id: 'tutor', on: true, name: 'Học 1-1 với giảng viên trực tuyến', why: 'Hợp khi bạn cần người kèm riêng phần mình yếu nhất', desc: '10 buổi kèm riêng những phần bạn còn yếu', price: 3000000, soon: true, gain: 8, cut: 0.15 }
     ],
     /* Thứ tự gợi ý theo cách học (câu focus); app tự tích sẵn bao nhiêu mục (auto) và dừng khi khả năng đạt tới autoTo */
-    order: { app: ['m10', 'mock', 'tutor', 'mu3'], addon: ['mu3', 'mock', 'm10', 'tutor'], class: ['mock', 'm10', 'mu3', 'tutor'] },
+    order: { app: ['m5', 'mock', 'tutor', 'mu3'], addon: ['mu3', 'mock', 'm5', 'tutor'], class: ['mock', 'm5', 'mu3', 'tutor'] },
     auto: { app: 0, addon: 1, class: 0 }, autoTo: 90,
     /* Chữ kết quả: {gio} {can} {co} {tuan} {con} {pct} {thang} {phut} */
     text: {
       ok: 'Kịp thi nếu bạn học {can} mỗi ngày', okWhy: 'Bạn có tối đa {co} mỗi ngày nhưng chỉ cần học {can}. Như vậy bạn vẫn còn khoảng {du} tuần để ôn trước ngày thi.',
+      addTitle: 'Cách tăng khả năng đạt', total: 'Khi có phần học thêm, khả năng đạt tăng từ {goc}% lên {pct}%', optBtn: 'Theo gợi ý tối ưu', optOn: 'Đang theo gợi ý tối ưu', optUndo: 'Hoàn tác',
+      noFast: 'Chưa có lộ trình học nhanh cho trình độ và cách học này', noClass: 'Chưa mở lớp cho kỳ thi này', noClassHere: 'Hiện có lớp cho {chang}. Chặng của bạn học trên app',
       okEqWhy: 'Nếu học đều {can} mỗi ngày, bạn sẽ xong lộ trình và còn khoảng {du} tuần để ôn trước ngày thi.', /* khi giờ khuyến nghị bằng giờ bạn có */
-      tight: 'Vừa kịp nếu bạn học {co} mỗi ngày', tightWhy: 'Với {co} mỗi ngày, bạn học xong sát ngày thi. Nếu tăng lên {can}, bạn sẽ có thêm thời gian để ôn.',
+      tight: 'Vừa kịp nếu bạn học {co} mỗi ngày', tightWhy: 'Với {co} mỗi ngày, bạn học xong sát ngày thi. Nếu tăng lên {can}, bạn sẽ có thêm thời gian để ôn.', tightEqWhy: 'Nếu học đều {co} mỗi ngày, bạn học xong ngay trước ngày thi và gần như không còn thời gian ôn.',
       late: 'Bạn cần học {can} mỗi ngày để kịp thi', lateWhy: 'Với {co} mỗi ngày, bạn cần khoảng {tuan} tuần, trong khi chỉ còn {con} tuần là tới ngày thi. Bạn có thể tăng giờ học, xem các cách rút ngắn thời gian bên dưới, hoặc chọn đợt thi sau.',
       free: 'Khoảng {tuan} tuần nếu bạn học {can} mỗi ngày', freeWhy: 'Khi có ngày thi, bạn nhập vào để app xem có kịp không.',
       hopeless: 'Đợt thi này chưa đủ thời gian', hopelessWhy: 'Dù thêm mọi cách rút ngắn, bạn vẫn cần nhiều hơn số tuần còn lại. Nếu học {co} mỗi ngày, bạn nên chọn đợt thi khoảng tháng {thang}.',

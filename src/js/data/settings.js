@@ -45,6 +45,7 @@
     /* Khách (chưa đăng nhập, src/js/auth.js): số đề Luyện tập (mỗi kỳ thi, mỗi đề một kỹ năng khác nhau) và số đề Thi thử mỗi kỳ thi được làm thử; còn lại hiện ổ khóa (anh 18/12/2026: chỉ mở 1-2 chỗ) */
     guestPractice: 2,
     guestMocks: 1,
+    lockPartTitle: 'Chặng này chưa có trong gói của bạn', lockPartText: 'Bạn đang học một chặng khác của {kythi}. Khi mua thêm tháng, bạn học được cả lộ trình {kythi}, trong đó có chặng này.',
     lockNoneTitle: 'Buổi này nằm ngoài phần học thử',
     lockNoneText: 'Bạn được học thử {n} buổi đầu. Để học tiếp, bạn chọn lộ trình theo mục tiêu của mình nhé. Phần đã làm vẫn được giữ.',
     lockNoneBtn: 'Chọn lộ trình',
@@ -96,10 +97,14 @@
        mode 'zalo' = mọi nút tư vấn mở Zalo trung tâm, bản tóm tắt chép sẵn để dán; 'form' = hộp để lại số điện thoại như cũ. zalo trống = số Zalo ở Thông tin trung tâm */
     mode: 'zalo', zalo: '',
     zaloMsg: 'Chào The Tutors, mình cần tư vấn: {chude}\n{tomtat}',
-    zaloIntro: 'Bạn bấm nút bên dưới để mở Zalo của trung tâm. App đã chép sẵn các lựa chọn của bạn, bạn chỉ cần dán vào khung chat rồi gửi.',
+    zaloIntro: 'Bạn bấm nút bên dưới để xem tóm tắt các lựa chọn của mình, rồi mở Zalo của trung tâm và dán vào khung chat.',
     zaloBtn: 'Nhắn Zalo tư vấn',
     zaloToast: 'App đã chép sẵn các lựa chọn của bạn. Bạn dán vào khung chat Zalo rồi gửi nhé.',
-    zaloDone: 'Zalo đã mở ở thẻ mới hoặc trong ứng dụng Zalo. Bạn dán phần app đã chép sẵn vào khung chat rồi gửi nhé. Nếu chưa thấy Zalo mở, bạn nhắn tới số {zalo}.'
+    zaloTitle: 'Gửi các lựa chọn của bạn cho tư vấn viên',
+    zaloHowPc: 'Bạn bấm "Mở Zalo". Trong khung chat, bạn bấm vào ô nhập tin, nhấn {phim} để dán rồi gửi.',
+    zaloHowMb: 'Bạn bấm "Mở Zalo". Trong khung chat, bạn nhấn giữ ô nhập tin, chọn Dán rồi gửi.',
+    zaloOpen: 'Mở Zalo', zaloCopy: 'Chép lại',
+    zaloMine: 'Mình đã chọn:', zaloSug: 'App gợi ý:'
   };
   /* Hỏi Mentor qua Zoom (trang #/hoi-mentor, src/js/mentorq.js, src/js/views/mentor.js): mỗi ngày có các khung giờ trực, mỗi phòng Zoom một mentor.
      Học viên có gói Mentor ghi câu hỏi rồi xếp hàng; ai xếp trước vào trước. Mentor bấm mời người kế tiếp ở trang quản trị › Điều hành buổi.
@@ -697,6 +702,7 @@
     moFrom: 'Từ',
     moPer: 'mỗi tháng',
     cdMonthBtn: 'Chọn lộ trình',
+    stageOpen: 'Đang mở', homeMine: 'Chặng của bạn',
     cdMonthK: 'Học cả lộ trình {kythi}, mua theo tháng',
     heroTitle: 'Hôm nay bạn học gì?',
     wkTitle: 'Điểm mạnh, yếu theo dạng câu',
@@ -805,8 +811,8 @@
     shopNoCourse: 'Bạn chưa có khóa nào. Bạn hãy chọn mức cần đạt, ngày thi và số giờ học mỗi ngày để xem khóa và gói phù hợp.', shopGoalBtn: 'Chọn lộ trình', shopGoalUp: 'Bạn muốn học lên mức cao hơn?', shopGoalLink: 'Tư vấn đạt mục tiêu mới', /* hộp Mua thêm, tab Gói app */
     cIndexT: 'Xem thông tin từng khóa', cIndexS: 'Xem nội dung, số buổi và mức đạt được của mỗi khóa', /* trang Khóa học: danh sách gọn dưới bộ câu hỏi Theo mục tiêu */
     priceLe: '/ khóa · học trong {thang} tháng', priceLeOr: 'hoặc {gia} nếu học trong {thang} tháng', priceGoi: '/ cả lộ trình · học trong {thang} tháng', priceUp: 'trả thêm', /* chữ nhỏ sau giá: trả một lần, {thang} = thời hạn học */
-    cartEmptyTitle: 'Giỏ hàng của bạn còn trống',
-    cartEmptyText: 'Thấy khóa nào hợp, bạn bấm Thêm vào giỏ. Bạn chọn được nhiều khóa rồi thanh toán một lần.',
+    cartEmptyTitle: 'Bạn chưa chọn gói nào',
+    cartEmptyText: 'Bạn chọn mục tiêu và số tháng muốn học trước, sau đó app sẽ mở đơn thanh toán cho bạn.',
     swapNote: 'Nếu chọn nhầm trình độ, bạn được đổi sang khóa khác cùng giá trong 7 ngày đầu, miễn là chưa học quá 3 buổi. Học phí không hoàn lại.',
     noRefund: 'Học phí không hoàn lại.',
     termNote: 'thời hạn tính từ ngày mua', termFull: 'Còn nguyên {n} ngày', termNoteOpen: 'thời hạn tính từ ngày khóa mở đủ bài', termWait: 'chưa tính vì khóa chưa mở đủ bài', termFrom: 'tính từ {ngay}', termRuleOpen: ' (nếu khóa đang mở dần thì tính từ ngày mở đủ bài)', /* thời hạn khóa đang mở dần (RULES.termOpenEx) */
