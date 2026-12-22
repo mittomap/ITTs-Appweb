@@ -8,8 +8,8 @@
   const redraw = () => { if (A.rerenderView) A.rerenderView(); };
   const phoneOk = (v) => { let d = String(v || '').replace(/\D/g, ''); if (/^84\d{9}$/.test(d)) d = '0' + d.slice(2); return /^0\d{9}$/.test(d) ? d : ''; };
   const spin = (t) => `<div class="card empty afi-wait" aria-busy="true"><span class="co-spin" aria-hidden="true"></span><p class="muted">${esc(t)}</p></div>`;
-  const netBox = (e, act) => `<div class="card empty">${A.cam('think', 80)}<p class="muted">${T(e === 'old' ? 'errOld' : 'errNet')}</p><button class="btn b-o" data-afi="${act}">Thử lại</button></div>`;
-  const offPage = () => ({ title: F.tx('title'), edit: () => '#/tai-tro-duong-dan', html: () => `<div class="card empty">${A.cam('think', 88)}<h2>${T('offTitle')}</h2><p class="muted">${T('offSub')}</p><a class="btn b-r" href="#/">Về trang chủ</a></div>` });
+  const netBox = (e, act, more) => `<div class="card empty">${A.cam('think', 80)}<p class="muted">${T(e === 'old' ? 'errOld' : 'errNet')}</p><button class="btn b-o" data-afi="${act}">Thử lại</button>${more || ''}</div>`;
+  const offPage = () => ({ title: F.tx('title'), bare: true, edit: () => '#/tai-tro-duong-dan', html: () => `<div class="card empty">${A.cam('think', 88)}<h2>${T('offTitle')}</h2><p class="muted">${T('offSub')}</p><a class="btn b-r" href="#/">Về trang chủ</a></div>` });
   const contact = (k) => { const C = A.contact(), z = String(C.zalo || C.hotline || '').replace(/\D/g, ''); return z ? `<p class="muted afi-help afi-ct">${T(k || 'needHelp')} <a href="https://zalo.me/${esc(z)}" target="_blank" rel="noopener">Nhắn Zalo trung tâm</a>${C.hotline ? ` hoặc gọi <a class="afi-tel" href="tel:${esc(String(C.hotline).replace(/[^\d+]/g, ''))}">${esc(C.hotline)}</a>` : ''}.</p>` : ''; };
 
   /* Biểu mẫu của luồng: bắt ở document vì khung trang được vẽ lại nhiều lần */
@@ -20,6 +20,8 @@
     const el = document.querySelector(sel); if (!el) return; el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); if (/^(INPUT|BUTTON|A)$/.test(el.tagName)) el.focus({ preventScroll: true }); });
   document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('afi-sb')) { e.preventDefault(); e.target.click(); } });
   const demoRow = (k, L) => (F.demoOn() ? A.demoFill(F.tx(k), L) : '');
+  /* Khung một form: một thẻ giữa màn hình, logo về trang chủ, tên trang, một dòng, ô nhập, nút (anh 22/12/2026: "chỉ cần hiện đúng cái form thôi") */
+  const one = (form, t, sub, inner) => `<form class="card one-card stack" data-afiform="${form}"><a class="one-logo" href="#/" aria-label="The Tutors, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png" alt="The Tutors" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png" alt="" aria-hidden="true" width="160" height="82"></span></a><h1>${t}</h1><p class="muted">${sub}</p>${inner}</form>`;
   const box = (mood, t, sub, btns) => `<div class="card empty afi-box">${A.cam(mood, 88)}<h2>${t}</h2><p class="muted">${sub}</p>${btns || ''}</div>`;
 
   /* ---------- Thành viên ----------
@@ -27,7 +29,7 @@
   const MEM = {}; /* trạng thái theo mã, giữ khi vẽ lại */
   A.views.afi = (raw) => {
     if (F.cfg().on === false) return offPage();
-    if (F.isTok(raw)) { L.try = String(raw).toUpperCase(); L.wrong = 1; setTimeout(() => location.replace(A.url.afiLead()), 0); return { title: F.tx('leadTitle'), html: () => spin('Đang mở trang trưởng nhóm…') }; }
+    if (F.isTok(raw)) { L.try = String(raw).toUpperCase(); L.wrong = 1; setTimeout(() => location.replace(A.url.afiLead()), 0); return { title: F.tx('leadTitle'), bare: true, html: () => spin('Đang mở trang trưởng nhóm…') }; }
     const code = F.codeOf(raw), demo = F.isDemo(code), S = MEM[code] = MEM[code] || { g: null, err: '', phone: '', cid: '', busy: false }; let typed = '', typedErr = '';
     const U = (g) => F.units(g);
     const V = (g) => ({ clb: g.club || 'câu lạc bộ', ct: g.prog, khoa: U(g).map((u) => u.name).join(', '), thang: g.months, giam: g.pct, han: F.dmy(g.until), duoi: g.tail, ma: F.show(g.code), tk: tk() });
@@ -43,12 +45,12 @@
     if (code && !S.busy) load(); /* mỗi lần mở trang hỏi lại: suất có thể vừa bị thu hồi hoặc vừa thanh toán */
     const oth = () => `<a class="btn b-o" href="${A.url.afi()}">${T('otherBtn')}</a>`;
     const mineOn = () => { const R = F.mine()[code]; return R && !R.off ? R : null; };
-    /* Khối các bước; g: suất đang mở (chưa có thì mới ở bước nhập mã) */
-    const steps = (g) => { const inn = !G0() && !barred(), W = [{ t: F.tx('stCode'), done: !!g, go: g ? '' : 'data-afigo="#afi-code"' }, { t: F.tx('stAcc'), done: inn, go: inn || !g ? '' : G0() ? 'data-login="afi" data-login-tab="signup"' : 'data-logout' }];
-      if (g && g.pct < 100) W.push({ t: F.tx('stPay'), done: false, go: inn ? 'data-afigo=".afi-pg .b-r"' : '' }); W.push({ t: F.tx('stGo'), done: false, go: inn && g && g.pct >= 100 ? 'data-afigo=".afi-pg .b-r"' : '' }); return F.steps(F.tx('stMem'), W); };
-    const used = () => { const M = F.mine(), K = Object.keys(M).filter((c) => !M[c].off).sort((a, b) => M[b].at - M[a].at).slice(0, 5); return G0() || !K.length ? '' : `<section class="card pad"><h2 class="afi-t2">${T('mineTitle')}</h2><ul class="afi-new">${K.map((c) => `<li><span><b class="afi-code">${F.show(c)}</b><small>${esc(M[c].club)} · ${esc(F.names((M[c].lt || []).length ? M[c].lt.map((x) => 'lt-' + x) : M[c].cids))}</small></span><a class="btn btn-sm b-o" href="${A.url.afi(c)}">${M[c].paid || M[c].pct >= 100 ? 'Xem' : 'Thanh toán'}</a></li>`).join('')}</ul></section>`; };
-    const openForm = (err) => `<form class="card pad stack afi-box" data-afiform="code"><div class="field${err ? ' er-bad' : ''}"><label for="afi-code">${T('codeLabel')}</label><input id="afi-code" data-afii="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="22" placeholder="${T('codePh')}" value="${esc(typed || (err ? F.show(code) : ''))}"${err ? ' aria-describedby="afi-err"' : ''}>${err ? `<p class="er-err" id="afi-err" role="alert">${esc(err)}</p>` : ''}</div>
-      <button type="submit" class="btn b-r">${T('codeBtn')}</button>${demoRow('demoMem', F.DEMO.slice(0, 2).map(([c, t]) => ({ t, f: { '#afi-code': F.show(c) } })))}${G0() ? `<p class="muted afi-help">${T('codeHelp')}</p>` : me(T('accNote', { tk: tk() }))}</form>`;
+    /* Khối các bước, chỉ hiện khi đã có voucher; g: suất đang mở */
+    const steps = (g) => { const inn = !G0() && !barred(), W = [{ t: F.tx('stCode'), done: true }, { t: F.tx('stAcc'), done: inn, go: inn ? '' : G0() ? 'data-login="afi" data-login-tab="signup"' : 'data-logout' }];
+      if (g.pct < 100) W.push({ t: F.tx('stPay'), done: false, go: inn ? 'data-afigo=".afi-pg .b-r"' : '' }); W.push({ t: F.tx('stGo'), done: false, go: inn && g.pct >= 100 ? 'data-afigo=".afi-pg .b-r"' : '' }); return F.steps(F.tx('stMem'), W); };
+    const used = () => { const M = F.mine(), K = Object.keys(M).filter((c) => !M[c].off && !M[c].paid && M[c].pct < 100).sort((a, b) => M[b].at - M[a].at).slice(0, 2); return G0() || !K.length ? '' : `<p class="muted afi-help">${T('mineTitle')} ${K.map((c) => `<a href="${A.url.afi(c)}">${F.show(c)}</a>`).join(', ')}</p>`; }; /* mã giảm một phần đã nhận mà chưa trả: một dòng để quay lại */
+    const openForm = (err) => one('code', T('title'), T('sub'), `<div class="field${err ? ' er-bad' : ''}"><label for="afi-code">${T('codeLabel')}</label><input id="afi-code" data-afii="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="22" placeholder="${T('codePh')}" value="${esc(typed || (err ? F.show(code) : ''))}"${err ? ' aria-describedby="afi-err"' : ''}>${err ? `<p class="er-err" id="afi-err" role="alert">${esc(err)}</p>` : ''}</div>
+      <button type="submit" class="btn b-r">${T('codeBtn')}</button>${demoRow('demoMem', F.DEMO.slice(0, 2).map(([c, t]) => ({ t, f: { '#afi-code': F.show(c) } })))}${used()}${G0() ? '' : `<p class="muted afi-help afi-me">${T('accNote', { tk: tk() })} · <a href="#/">${T('backApp')}</a></p>`}${contact()}`);
     /* Mọi phần của suất đều đang còn hạn trong tài khoản: tài trợ cộng thêm tháng, không tính lại từ đầu */
     const ext = (g) => { const C = [].concat(...U(g).map((u) => u.cids)); return !G0() && !choose(g) && C.length > 0 && C.every((cid) => A.account().items.some((i) => i.cid === cid && i.left > 0)); };
     const endOf = (u) => { const x = A.account().items.find((i) => i.cid === u.cid); return !x ? '' : x.wait ? 'Hạn ' + A.endTx(x) : 'Học đến ' + F.dmy(x.end); };
@@ -85,9 +87,9 @@
     };
     /* Trả về [phần thân, có hiện khối các bước không, có hiện dòng liên hệ không] */
     const body = () => {
-      if (!code) return [openForm(typedErr) + used(), steps(null), true];
+      if (!code) return [openForm(typedErr), ''];
       const g = S.g, R = mineOn();
-      if (!g) return S.err === 'code' ? [openForm(F.tx('errCode')), steps(null), true] : [S.err ? netBox(S.err, 'reload') : spin('Đang mở mã của bạn…'), '', !!S.err];
+      if (!g) return S.err === 'code' ? [openForm(F.tx('errCode')), ''] : [S.err ? netBox(S.err, 'reload') : spin('Đang mở mã của bạn…'), '', !!S.err];
       if (S.acting && !document.querySelector('[data-afiform="act"]')) return [spin('Đang mở khóa học của bạn…'), ''];
       if (R && !G0() && R.paid && g.st === 'exp') return [doneCard(g), '']; /* đã trả tiền, máy chủ chưa nhận được báo */
       if (g.st === 'off' || g.st === 'exp') return [box('sad', g.st === 'off' ? 'Mã đã thu hồi' : 'Mã đã hết hạn', T(g.st === 'off' ? 'errOff' : 'errExp', V(g)), oth()), '', true];
@@ -96,8 +98,8 @@
       return [offer(g), steps(g)];
     };
     return {
-      title: F.tx('title'), edit: () => '#/tai-tro-duong-dan',
-      html: () => { const [h, st, help] = body(); return `<div class="afi-pg stack">${code && S.g ? '' : A.pageHead({ title: T('title'), sub: T('sub') })}${st || ''}${h}${help ? contact() : ''}${code && S.g ? '' : `<p class="afi-lead"><a href="${A.url.afiLead()}">${T('leadLink')}</a></p>`}</div>`; },
+      title: F.tx('title'), bare: true, edit: () => '#/tai-tro-duong-dan',
+      html: () => { const [h, st, help] = body(); return `<div class="afi-pg stack">${st || ''}${h}${help ? contact() : ''}</div>`; },
       afiSubmit(m) {
         if (m === 'act') return act();
         const raw = (document.getElementById('afi-code') || {}).value, c = F.codeOf(raw);
@@ -125,8 +127,8 @@
     if (tok() && !L.busy) lead('me').then(redraw);
     const errT = { tok: 'errTok', locked: 'errLocked', ended: 'errEnded' };
     /* Các bước của trưởng nhóm, tiến độ lấy từ mã đã lấy, đã gửi, đã kích hoạt */
-    const steps = () => { const G = L.d ? L.d.grants : [], ok = !!L.d; return F.steps(F.tx('stLead'), [{ t: F.tx('stTok'), done: ok, go: ok ? '' : 'data-afigo="#afi-tok"' }, { t: F.tx('stGet'), done: G.length > 0, go: ok ? 'data-afigo="#afi-num"' : '' }, { t: F.tx('stSend'), done: G.some((g) => g.sent || /^(act|claim)$/.test(g.st)), go: ok && G.length ? `data-afigo="${L.added ? '.afi-res' : '#afi-list|fresh'}"` : '' }, { t: F.tx('stSee'), done: G.some((g) => g.st === 'act'), go: ok && G.length ? 'data-afigo="#afi-list|all"' : '' }]); };
-    const login = () => `${A.pageHead({ title: T('leadTitle'), sub: T('leadSub') })}${steps()}<form class="card pad stack afi-box" data-afiform="tok"><div class="field${errT[L.err] ? ' er-bad' : ''}"><label for="afi-tok">${T('leadTok')}</label><input id="afi-tok" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TN-XXXX-XXXX-XXXX" value="${esc(L.try || '')}">${L.wrong ? `<p class="muted afi-help" role="status">${T('wrongLead')}</p>` : ''}${errT[L.err] ? `<p class="er-err" role="alert">${T(errT[L.err])}</p>` : ''}</div><button type="submit" class="btn b-r">${T('leadBtn')}</button>${demoRow('demoLeadRow', [{ t: F.DEMO_TOK, f: { '#afi-tok': F.DEMO_TOK } }])}</form>${contact('leadAsk')}<p class="afi-lead"><a href="${A.url.afi()}">${T('memLink')}</a></p>`;
+    const steps = () => { const G = L.d ? L.d.grants : [], ok = !!L.d; return F.steps(F.tx('stLead'), [{ t: F.tx('stTok'), done: ok }, { t: F.tx('stGet'), done: G.length > 0, go: ok ? 'data-afigo="#afi-num"' : '' }, { t: F.tx('stSend'), done: G.some((g) => g.sent || /^(act|claim)$/.test(g.st)), go: ok && G.length ? `data-afigo="${L.added ? '.afi-res' : '#afi-list|fresh'}"` : '' }, { t: F.tx('stSee'), done: G.some((g) => g.st === 'act'), go: ok && G.length ? 'data-afigo="#afi-list|all"' : '' }]); };
+    const login = () => one('tok', T('leadTitle'), T('leadSub'), `<div class="field${errT[L.err] ? ' er-bad' : ''}"><label for="afi-tok">${T('leadTok')}</label><input id="afi-tok" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TN-XXXX-XXXX-XXXX" value="${esc(L.try || '')}">${L.wrong ? `<p class="muted afi-help" role="status">${T('wrongLead')}</p>` : ''}${errT[L.err] ? `<p class="er-err" role="alert">${T(errT[L.err])}</p>` : ''}</div><button type="submit" class="btn b-r">${T('leadBtn')}</button>${demoRow('demoLeadRow', [{ t: F.DEMO_TOK, f: { '#afi-tok': F.DEMO_TOK } }])}${contact('leadAsk')}`);
     const cur = () => { const P = L.d.progs; return P.find((p) => p.id === L.prog) || P.find((p) => !p.shut && p.left > 0) || P[0]; };
     const progCard = (p, on, many) => `<${many ? 'button type="button" role="radio" aria-checked="' + on + '" data-afiprog="' + esc(p.id) + '"' : 'div'} class="card pad afi-prog${on && many ? ' on' : ''}"><span class="afi-ph"><b>${esc(p.name)}</b>${p.shut ? '<span class="tag er-t-gray">Tạm dừng</span>' : ''}</span>
       <span class="muted">${p.pct >= 100 ? 'Miễn phí' : 'Giảm ' + p.pct + '%'} · ${esc(p.pick === 'one' ? 'chọn 1 trong ' + p.cids.length : F.names(p.cids, p.pct))} · ${p.months} tháng${p.to ? ' · đến ' + esc(p.to.split('-').reverse().join('/')) : ''}</span>
@@ -182,8 +184,8 @@
     const sent = (G) => { const N = G.filter((g) => !g.sent && g.st === 'new'); if (!N.length) return; N.forEach((g) => { g.sent = 1; }); F.send('sent', { tok: tok(), ids: N.map((g) => g.id).join(',') }); redraw(); };
     const msg = (g) => F.message(g, L.d.me.club);
     return {
-      title: F.tx('leadTitle'), edit: () => '#/tai-tro-duong-dan', soft: true,
-      html: () => `<div class="afi-pg stack${L.d ? ' wide' : ''}">${!tok() || errT[L.err] ? login() : L.d ? home() : L.err ? netBox(L.err, 'reload') : spin('Đang mở trang của bạn…')}</div>`,
+      title: F.tx('leadTitle'), bare: true, edit: () => '#/tai-tro-duong-dan', soft: true,
+      html: () => `<div class="afi-pg stack${L.d ? ' wide' : ''}">${!tok() || errT[L.err] ? login() : L.d ? home() : L.err ? netBox(L.err, 'reload', `<button type="button" class="btn b-link" data-afi="out">${T('otherBtn')}</button>`) + contact('leadAsk') : spin('Đang mở trang của bạn…')}</div>`,
       afiSubmit(m, form) { if (m === 'give') return give(); if (m === 'vid') return sendVid(form);
         const v = String((document.getElementById('afi-tok') || {}).value || '').trim().toUpperCase(); L.wrong = 0; if (F.isCode(v)) { A.toast(F.tx('wrongMem')); location.hash = A.url.afi(F.codeOf(v)); return; } L.try = v; localStorage.setItem(TK, v); L.err = ''; L.d = null;
         A.busyBtn(lead('me').then((r) => { if (r.error === 'stale') return; if (/^(tok|locked|ended)$/.test(L.err)) localStorage.removeItem(TK); else L.try = ''; redraw(); }), form.querySelector('button')); },

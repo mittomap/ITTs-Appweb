@@ -3698,6 +3698,33 @@ body:has(.g-top) .afi-vt::before,body:has(.g-top) .afi-vt::after{background:var(
 .demo-fill{flex-wrap:wrap;align-items:center}
 .demo-b{min-height:34px;min-height:36px;padding:6px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;white-space:nowrap}
 @media (hover:hover){.demo-b:hover{background:var(--soft)}}
+/* ---------- Khung một việc (view trả bare: true): màn nhập mã, voucher, trang trưởng nhóm (22/12/2026, anh: "chỉ cần hiện đúng cái form thôi") ----------
+   Thanh trên chỉ có logo (.b-top), không menu, không thanh dưới, không bé. Màn chỉ có form (.one-card): một thẻ giữa màn hình, logo nằm trong thẻ. */
+.shell:has(.b-top) .side,.shell:has(.b-top) .tabbar,.shell:has(.b-top)~.tutor-fab,body:has(.b-top) .tutor-fab{display:none}
+.topbar.b-top{width:100%;max-width:1200px;margin:0 auto;background:none;backdrop-filter:none;position:static;padding-top:16px;padding-bottom:8px}
+.topbar.b-top .brand{display:flex}
+.topbar.b-top .brand-logo img{height:44px;width:auto}
+.topbar.b-top h1{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.shell:has(.b-top) .content{padding-bottom:40px}
+.shell:has(.b-top) .afi-pg{padding-bottom:0}
+.shell:has(.one-card) .topbar.b-top{position:absolute;width:auto;margin:0;right:0;top:0;padding:12px 16px}
+.shell:has(.one-card) .topbar.b-top .brand,.shell:has(.one-card) .topbar.b-top h1{display:none}
+.shell:has(.one-card) .content{justify-content:safe center;padding-top:24px;padding-bottom:24px}
+.one-card{width:min(420px,100%);margin:0 auto;padding:32px 28px;gap:12px;border-radius:20px}
+.one-card h1{margin:0;font-size:26px;line-height:1.25}
+.one-card .field{margin-top:4px}
+.one-card input{height:52px;font-size:17px}
+.one-card .afi-ct{text-align:left;margin:0}
+.one-logo{display:block;width:min(150px,100%);margin-bottom:6px}
+.one-logo .brand-logo img{width:100%;height:auto}
+/* Dòng dùng thử trong thẻ: một hàng nhẹ, không thành một khối nặng ngang ô nhập */
+.one-card .demo-fill{background:none;padding:0;gap:8px}
+.one-card .demo-b{padding:6px 12px;font-size:13px}
+/* Màn thấp (điện thoại ngang, bàn phím mở): bỏ logo, thu đệm để nút chính vẫn trong tầm mắt */
+@media (max-height:560px){.one-logo{display:none}.one-card{padding:18px 20px;gap:8px}.one-card h1{font-size:20px}.shell:has(.one-card) .content{padding-top:12px;padding-bottom:12px}}
+/* Màn chỉ có một nút chính thì nút tô đậm sẵn, không để nhạt như đang khóa */
+.one-card .btn.b-r,.afi-vb .btn.b-r,.afi-pg .btn.afi-go,.lg-dlg .lg-go,[data-theme=dark] .one-card .btn.b-r,[data-theme=dark] .afi-vb .btn.b-r,[data-theme=dark] .afi-pg .btn.afi-go,[data-theme=dark] .lg-dlg .lg-go{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}
+@media (max-width:640px){.one-card{padding:28px 20px}}
 .vc-many{display:flex;flex-direction:column;gap:8px}
 /* ---------- Video tương tác (TOEIC, src/js/views/tvideo.js), tiền tố tv- ----------
    Khung cao cố định để trang không nhảy. Câu hỏi trượt lên ở vùng dưới, video thu nhỏ lại; không phủ gì lên trình phát YouTube đang mở. */
