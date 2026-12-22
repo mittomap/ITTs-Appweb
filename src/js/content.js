@@ -18,7 +18,7 @@
     GOAL: (v) => isO(v) && (!v.addons || isA(v.addons)) && (!v.test || isO(v.test)),
     VSTEP_SESSIONS: (v) => every(v, (s) => isO(s) && every(s.parts, (p) => isO(p) && every(p.pages, (g) => isO(g) && typeof g.kind === 'string'))),
     COURSE_SESSIONS: (v) => isO(v) && Object.values(v).every((ss) => every(ss, (s) => isO(s) && typeof s.id === 'string' && every(s.parts, (p) => isO(p) && every(p.pages, (g) => isO(g) && typeof g.kind === 'string')))),
-    MOCKS: (v) => every(v, (m) => isO(m) && typeof m.id === 'string' && (m.secs ? every(m.secs, (s) => isO(s) && typeof s.k === 'string' && every(s.parts, (p) => isO(p) && typeof p.type === 'string'))
+    MOCKS: (v) => every(v, (m) => isO(m) && typeof m.id === 'string' && (m.secs ? every(m.secs, (s) => isO(s) && typeof s.k === 'string' && every(s.parts, (p) => isO(p) && typeof p.type === 'string' && (p.type !== 'qt' || every(p.qs, isO))))
       : isO(m.L) && isA(m.L.p1) && isA(m.L.p2) && isA(m.L.p3) && every(m.R, (r) => isO(r) && isA(r.qs) && isA(r.text)) && every(m.W, isO) && every(m.S, isO))),
     PRACTICE: (v) => every(v, (t) => isO(t) && typeof t.id === 'string' && typeof t.skill === 'string' && (t.skill !== 'mixed' || (every(t.blocks, (b) => isO(b) && typeof b.skill === 'string' && (b.qs ? isA(b.qs) : b.skill === 'writing' ? isA(b.checks) : isA(b.stages)))))),
     COURSES: (v) => every(v, (c) => isO(c) && typeof c.id === 'string'),

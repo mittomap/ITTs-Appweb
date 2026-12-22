@@ -10,7 +10,7 @@
     s.parts.forEach((p, i) => {
       const br = A.bestRes(parts[i]); /* lần tốt nhất, kể cả trước khi làm lại cả phần */
       total += p.pages.length;
-      right += Object.values(br).filter(Boolean).length;
+      right += A.resPts(parts[i]); /* có thể lẻ: hoạt động đúng một phần (A.ptOf) */
       doneN += Object.keys(br).length;
     });
     return { total, right, doneN, pct: total ? right / total : 0, done: !!L.done, started: doneN > 0 };
@@ -74,7 +74,7 @@
       const L = store.get().lessons[s.id] || {}, parts = L.parts || {};
       s.parts.forEach((p, pi) => p.pages.forEach((q, gi) => {
         const k = map(q); out[k][1]++;
-        if (A.bestRes(parts[pi])[gi]) out[k][0]++;
+        out[k][0] += A.ptOf(A.bestRes(parts[pi])[gi], A.bestPt(parts[pi])[gi]);
       }));
     });
     store.get().tests.forEach((t) => { if (out[t.skill] && t.score10 != null) { out[t.skill][0] += t.score10 / 10 * 5; out[t.skill][1] += 5; } });
@@ -573,7 +573,7 @@
   const lessonSkill = (sessions) => {
     const out = { listening: [0, 0], reading: [0, 0], writing: [0, 0], speaking: [0, 0] };
     const map = (q) => A.qt && (A.qt.EXT[q.kind] || {}).skill ? A.qt.EXT[q.kind].skill : q.kind === 'speak' || q.kind === 'ar' ? 'speaking' : q.kind === 'write' ? 'writing' : q.audio || q.kind === 'dialogue' ? 'listening' : 'reading';
-    sessions.forEach((s) => { const L = store.get().lessons[s.id] || {}, parts = L.parts || {}; s.parts.forEach((p, pi) => p.pages.forEach((q, gi) => { const k = map(q); out[k][1]++; if (A.bestRes(parts[pi])[gi]) out[k][0]++; })); });
+    sessions.forEach((s) => { const L = store.get().lessons[s.id] || {}, parts = L.parts || {}; s.parts.forEach((p, pi) => p.pages.forEach((q, gi) => { const k = map(q); out[k][1]++; out[k][0] += A.ptOf(A.bestRes(parts[pi])[gi], A.bestPt(parts[pi])[gi]); })); });
     return out;
   };
   const courseSessions = (c) => A.sessionsOf(c.id);

@@ -197,7 +197,7 @@
     if (!T) return { hash: '#/thi-thu' };
     const hash = '#/thi-thu/' + (/^mock-\d+$/.test(T.id) ? 'de-' + T.id.slice(5) : encodeURIComponent(T.id));
     if (r.sec == null) return { hash, mock: { id: T.id, sec: -1 } };
-    if (T.secs) return { hash, mock: { id: T.id, sec: r.sec } };
+    if (T.secs) return { hash, mock: { id: T.id, sec: r.sec, tab: r.part || 0 }, scroll: r.grp != null ? { sel: '.card.eq', i: r.grp } : null };
     const tab = r.sec < 2 ? r.part || 0 : 0, st = r.sec === 3 ? r.part || 0 : 0;
     return { hash, mock: { id: T.id, sec: r.sec, tab, st }, scroll: r.sec < 2 && (r.grp != null) ? { sel: '.card.eq', i: r.grp } : null };
   }
@@ -314,6 +314,7 @@
           if (P.type === 'match') P.qs.forEach((q, i) => { if (blankS(q[0]) || blankS(q[1])) add(at(i), wp + ' · Câu ' + (i + 1), ['thiếu câu hoặc đáp án']); });
           if (P.type === 'fill') (P.form || []).forEach((f, i) => { if (blankS(f[0]) || !(f[1] || []).some((x) => !blankS(x))) add(at(), wp, ['dòng ' + (i + 1) + ' thiếu nhãn hoặc đáp án']); });
           if (P.type === 'write' && blankS(P.prompt)) add(at(), wp, ['chưa có đề bài']);
+          if (P.type === 'qt') { if (!(P.qs || []).length) add(at(), wp, ['chưa có câu hỏi']); (P.qs || []).forEach((q, i) => add(at(i), wp + ' · Câu ' + (i + 1), pageErr(q).concat(A.qt.mockKinds().includes(q.kind) ? [] : ['dạng này chưa dùng được trong Thi thử']))); }
         }));
         return;
       }
@@ -598,7 +599,11 @@
     ['fill', 'Điền thông tin vào form', () => ({ type: 'fill', title: 'Part', note: '', docs: [{ h: '', body: '' }], formTitle: '', form: [['', [''], '', '', '']] })],
     ['build', 'Viết câu từ gợi ý', () => ({ type: 'build', title: 'Part', note: '', items: [['', '']] })],
     ['write', 'Viết đoạn / email', () => ({ type: 'write', title: 'Part', min: 35, prompt: '', checks: [''], sample: '' })],
-    ['speak', 'Nói theo câu hỏi (tự luyện)', () => ({ type: 'speak', title: 'Part', note: '', items: [{ q: '', prep: 0, lim: 30, sample: '' }] })]];
+    ['speak', 'Nói theo câu hỏi (tự luyện)', () => ({ type: 'speak', title: 'Part', note: '', items: [{ q: '', prep: 0, lim: 30, sample: '' }] })],
+    ['qt', 'Dạng câu khác (ghép, sắp xếp, điền bảng, tả tranh...)', () => ({ type: 'qt', title: 'Part', note: '', qs: [TPL.lm()] })]];
+  /* Dạng câu nào có trong đề thật của từng kỳ thi (đối chiếu: docs/05). Chỉ để nhắc người soạn, không chặn */
+  const FIT = { APTIS: ['lm', 'seq', 'mw', 'pic'], VSTEP: ['tb', 'fill'], TOEIC: ['rd', 'pic', 'mw'] };
+  const fitNote = (T, k) => { const ex = String(T.exam || 'VSTEP').toUpperCase(), L = FIT[ex]; return !L || L.includes(k) ? '' : `Đề ${ex} thật không có dạng “${KN[k] || k}”. Nên dùng dạng này ở Luyện tập hoặc buổi học, trừ khi bạn muốn đề khác đề thật.`; };
   const qTuple = (p, o, label) => {
     const q = gv(p);
     return (o.q != null ? text(p.concat(o.q), label || 'Câu hỏi', { wide: true }) : '') + choice(p.concat(o.opts), p.concat(o.a)) + text(p.concat(o.ex), 'Giải thích', { wide: true, area: true, rows: 2 }) + (q ? '' : '');
@@ -669,7 +674,8 @@
       + `<section class="st-card"><div class="st-ch"><h3>Các phần</h3></div>${strip(sp.concat('parts'), Sx.parts.map((x, i) => ({ n: i + 1, sub: ptName(x).split(' ')[0] === 'Trắc' ? 'Trắc nghiệm' : ptName(x).split('(')[0].trim().slice(0, 14), title: (x.title || '') + ' · ' + ptName(x), err: errAt(go(i)), href: go(i) })), Sx.parts.length ? pi : null, { go: go('{i}'), adds: A2PT.map((t) => [t[0], t[1]]), one: 'phần' })}</section>`;
     if (!P) return h;
     let f = text(pp.concat('title'), 'Tên phần') + `<div class="st-f"><label>Dạng</label><div class="st-ro">${esc(ptName(P))}</div></div>` + text(pp.concat('note'), 'Hướng dẫn', { wide: true, area: true, rows: 2 });
-    if (P.text !== undefined) f += text(pp.concat('text'), P.type === 'cloze' ? 'Đoạn văn (đánh số chỗ trống, ví dụ (1) ...)' : 'Bài đọc', { wide: true, area: true, rows: 6 });
+    if (P.type === 'qt') f += (P.text !== undefined ? list(pp.concat('text'), 'Bài đọc dùng chung (mỗi ô một đoạn)', { area: true, add: 'Thêm đoạn' }) : '') + `<div class="st-addons wide">${addon(pp, 'text', 'Bài đọc dùng chung', [''])}${addon(pp, 'audio', 'Đoạn nghe dùng chung', '')}</div>`;
+    else if (P.text !== undefined) f += text(pp.concat('text'), P.type === 'cloze' ? 'Đoạn văn (đánh số chỗ trống, ví dụ (1) ...)' : 'Bài đọc', { wide: true, area: true, rows: 6 });
     if (P.audio !== undefined) f += text(pp.concat('audio'), 'Lời đọc (đoạn nghe)', { wide: true, area: true, rows: 5 });
     if (P.min !== undefined) f += num(pp.concat('min'), 'Số từ tối thiểu', { suf: 'từ' });
     if (P.prompt !== undefined) f += text(pp.concat('prompt'), 'Đề bài', { wide: true, area: true, rows: 4 }) + list(pp.concat('checks'), 'Tiêu chí tự chấm', { add: 'Thêm tiêu chí' }) + text(pp.concat('sample'), 'Bài mẫu', { wide: true, area: true, rows: 6 });
@@ -681,6 +687,13 @@
     if (P.type === 'speak') f += `<div class="st-f wide"><label>Các câu hỏi nói</label>${(P.items || []).map((it, i) => `<div class="st-sub">${text(pp.concat('items', i, 'q'), 'Câu ' + (i + 1), { wide: true, area: true, rows: 2 })}${num(pp.concat('items', i, 'prep'), 'Chuẩn bị', { suf: 'giây' })}${num(pp.concat('items', i, 'lim'), 'Thời gian nói', { suf: 'giây' })}${text(pp.concat('items', i, 'sample'), 'Câu mẫu', { wide: true, area: true, rows: 3 })}</div>`).join('')}</div>`;
     if (P.type === 'build') f += grid(pp.concat('items'), 'Các câu', [{ label: 'Gợi ý (từ/ từ/ ...)', area: true }, { label: 'Câu đúng', area: true }], { add: 'Thêm câu' });
     h += card('Phần ' + (pi + 1), f);
+    if (P.type === 'qt') {
+      const L = P.qs || [], qi = Math.min(r.grp || 0, Math.max(0, L.length - 1)), OK = A.qt.mockKinds(), adds = kindAdds().filter((x) => x[0] === '' || OK.includes(x[0])).filter((x, i, a) => x[0] !== '' || (a[i + 1] && a[i + 1][0] !== ''));
+      const note = L[qi] ? fitNote(T, L[qi].kind) : '';
+      h += `<section class="st-card"><div class="st-ch"><h3>Câu hỏi <small>· câu nhiều ý chiếm nhiều số thứ tự, mỗi ý một điểm</small></h3></div>${strip(pp.concat('qs'), L.map((q, i) => ({ n: i + 1, sub: pageSub(q), title: q.p || q.q || '', err: pageErr(q).length, href: go(pi, i) })), L.length ? qi : null, { go: go(pi, '{i}'), adds, one: 'câu', label: 'Các câu' })}</section>`;
+      if (L[qi]) h += (note ? `<p class="st-hint st-fit">${I.warn} ${esc(note)}</p>` : '') + pageForm(pp.concat('qs', qi));
+      return h;
+    }
     const qsArr = P.type === 'mcq' && P.items ? P.items : ['mcq', 'mcq1', 'cloze', 'match'].includes(P.type) ? P.qs : null;
     if (qsArr) {
       const key = P.items ? 'items' : 'qs', qi = Math.min(r.grp || 0, Math.max(0, qsArr.length - 1)), qp = pp.concat(key, qi);
@@ -1175,7 +1188,7 @@
     if (a === 'adda2sec') { const T = W.MOCKS[i], have = T.secs.map((s) => s.k), apt = String(T.exam || '').toUpperCase() === 'APTIS', k = (apt ? ['core', 'reading', 'listening', 'writing', 'speaking'] : ['reading', 'listening', 'writing']).find((x) => !have.includes(x)); if (!k) return A.toast(apt ? 'Đề APTIS đã đủ 5 phần' : 'Đề A2 đã đủ Đọc, Nghe, Viết'); snap(); T.secs.push({ k, mins: 30, parts: [k === 'writing' ? A2PT[7][2]() : k === 'speaking' ? A2PT[8][2]() : k === 'listening' ? A2PT[1][2]() : k === 'core' ? Object.assign(A2PT[0][2](), { text: undefined }) : A2PT[0][2]()] }); changed(false); location.hash = H.t(i, T.secs.length - 1); return; }
     if (a === 'dela2sec') { const T = W.MOCKS[R.mi]; return A.dialog({ title: 'Xóa kỹ năng này khỏi đề?', html: '<p class="muted">Có thể bấm Hoàn tác ngay sau khi xóa.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; snap(); T.secs.splice(i, 1); changed(false); location.hash = H.t(R.mi); }); }
   }
-  function fixAround(p) { const pgi = p.indexOf('pages'), qi = p[0] === 'PRACTICE' ? p.indexOf('qs') : -1; if (pgi > 0) fixPage(gv(p.slice(0, pgi + 2))); else if (qi > 0 && p.length > qi + 1) { const q = gv(p.slice(0, qi + 2)); if (q && q.kind) fixPage(q); } }
+  function fixAround(p) { const pgi = p.indexOf('pages'), qi = p[0] === 'PRACTICE' || (p[0] === 'MOCKS' && p.includes('parts')) ? p.indexOf('qs') : -1; if (pgi > 0) fixPage(gv(p.slice(0, pgi + 2))); else if (qi > 0 && p.length > qi + 1) { const q = gv(p.slice(0, qi + 2)); if (q && q.kind) fixPage(q); } }
   /* Chuyển hoạt động sang phần/buổi khác */
   function moveTo(p, i) {
     const r = R; if (r.area !== 'khoa-hoc') return;
