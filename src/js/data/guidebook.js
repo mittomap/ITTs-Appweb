@@ -152,8 +152,8 @@
         ], 'Luyện tập và Thi thử cũng có Sổ câu sai riêng, mở bằng nút Sổ câu sai ở đầu mỗi trang.', '#/khoa-hoc/vstep-b1/so-cau-sai'),
 
       P(H, 'Luyện tập', 'luyen-tap', 'Trang Luyện tập',
-        'Đề rút gọn theo đúng dạng bài thi, luyện riêng từng kỹ năng. Đọc và Nghe chấm ngay, quy đổi thang 10; Viết và Nói có bài mẫu, tiêu chí tự chấm. Đề của kỳ thi nào mở hết khi bạn có khóa còn hạn của kỳ thi đó; chưa có thì làm được vài đề thử, đề đã làm vẫn mở lại được.', [
-          I('Chọn kỳ thi và kỹ năng', 'Chỉ hiện kỳ thi của khóa bạn đã mua; mua nhiều kỳ thi thì có thêm hàng chọn kỳ thi. Lọc Nghe, Đọc, Viết, Nói ngay trên danh sách đề, bấm lọc trang không nhảy.', 'css:#pr-filter'),
+        'Đề rút gọn theo đúng dạng bài thi: luyện riêng từng kỹ năng, hoặc làm đề Tổng hợp trộn nhiều dạng bài. Đọc và Nghe chấm ngay, quy đổi thang 10; Viết và Nói có bài mẫu, tiêu chí tự chấm. Đề của kỳ thi nào mở hết khi bạn có khóa còn hạn của kỳ thi đó; chưa có thì làm được vài đề thử, đề đã làm vẫn mở lại được.', [
+          I('Chọn kỳ thi và kỹ năng', 'Chỉ hiện kỳ thi của khóa bạn đã mua; mua nhiều kỳ thi thì có thêm hàng chọn kỳ thi. Lọc Nghe, Đọc, Viết, Nói hoặc Tổng hợp ngay trên danh sách đề, bấm lọc trang không nhảy.', 'css:#pr-filter'),
           I('Luyện nhanh 5 phút', '5 câu chọn theo dạng bạn còn yếu. Ngày bận làm cái này để giữ chuỗi. Dòng Nên luyện thêm bên dưới chỉ dạng câu yếu nhất, bấm là luyện ngay; bảng điểm mạnh, yếu đầy đủ ở trang Tiến độ.', 'daily'),
           I('Thẻ đề', 'Thời gian, nội dung, mức độ, điểm cao nhất bạn đạt. Bấm Bắt đầu để làm.', 'box:Reading mini test 1'),
           I('Bộ đếm', 'Mặc định không bấm giờ và xem đáp án ngay. Tích Bộ đếm để làm như đi thi.', 'timer'),
@@ -182,6 +182,13 @@
           I('Hỏi Mentor câu này', 'Câu nào chưa hiểu thì bấm, câu hỏi tự kèm tên đề, số câu và đáp án bạn chọn.', '2|css:.ask-btn'),
           I('Nộp bài', 'Nộp xong xem điểm quy đổi thang 10, đáp án và giải thích từng câu.', '2|text:Nộp')
         ], '', '#/luyen-tap/doc/de-4'),
+
+      P(H, 'Luyện tập', 'de-tong-hop', 'Làm đề Tổng hợp',
+        'Một đề trộn nhiều dạng bài quanh một chủ đề. Khác thi thử ở chỗ không bấm giờ, chọn xong xem đáp án ngay và làm phần nào trước cũng được.', [
+          I('Các phần của đề', 'Mỗi dòng là một dạng bài. Bấm dòng nào làm phần đó; nhãn bên phải cho biết chưa làm, đang làm hay đúng mấy câu.', 'css:.mx-list'),
+          I('Bắt đầu, làm tiếp', 'Mở phần kế tiếp chưa làm. Thoát ra rồi vào lại, bài làm dở vẫn còn.', 'css:.mx-acts'),
+          I('Chuyển phần', 'Trong lúc làm, thanh trên cùng có đủ các phần để chuyển qua lại; phần đã xong có dấu tích.')
+        ], 'Phần Viết, Nói tự chấm: bài mẫu của phần Viết hiện sau khi bấm Xong phần này.', '#/luyen-tap/tong-hop/mix-vstep-b1-1'),
 
       P(H, 'Thi thử', 'thi-thu', 'Trang Thi thử',
         'Đề mô phỏng đầy đủ bài thi thật, đủ 4 kỹ năng. Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần, nộp phần nào khóa phần đó. Mọi đề thi thử của kỳ thi mở khi bạn có khóa còn hạn của kỳ thi đó.', [

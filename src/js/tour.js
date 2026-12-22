@@ -58,6 +58,7 @@
     daily: { name: 'Luyện tập: Luyện nhanh 5 phút' },
     weak: { name: 'Tiến độ: điểm mạnh, yếu theo dạng câu (chuyển từ Luyện tập sang 16/12/2026)' },
     timer: { name: 'Luyện tập: ô Bộ đếm trên thẻ đề' },
+    mix: { name: 'Luyện tập: nút lọc Tổng hợp' },
     'mock-card': { name: 'Thi thử: thẻ đề đầu tiên' },
     'titles-wear': { name: 'Danh hiệu: danh hiệu đang đeo' },
     'titles-grid': { name: 'Danh hiệu: danh sách danh hiệu (chưa đạt, hoặc đã đạt nếu đủ hết)' },

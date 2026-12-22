@@ -3783,3 +3783,42 @@ button.afi-prog{cursor:pointer}
 .hwa-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:16px;align-items:start}.hwa-two form{display:flex;flex-direction:column;gap:12px}.hwa-w{max-width:70ch;line-height:1.65}
 @media (max-width:860px){.hwa-two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.hw-it:not(.hw-task){flex-wrap:wrap}.hw-it .hw-act{width:100%;justify-content:space-between}.hw-task .hw-ic{display:none}.hw-go .row{width:100%}.hw-go .btn{flex:1}}
+
+/* Đề luyện Tổng hợp (views/mix.js): danh sách phần, thanh phần dùng lại .mk-step của Thi thử */
+.mx-h{max-width:1280px;margin:0 auto;width:100%;padding:18px clamp(16px,calc(3vw * var(--vf, 1)),32px) 0}
+.mx-h h2{font-size:20px}
+.mx-h p{margin:4px 0 0;font-size:15px}
+.mx-h+.exam{padding-top:16px}
+.mx-bar .mk-step{font-family:inherit;background:var(--card);cursor:pointer;min-height:34px}
+.mx-bar .mk-step.on{background:var(--acT);color:var(--acI);border-color:transparent}
+.mx-bar .mk-step.done{background:var(--grnT);color:var(--grnI)}
+.mx-bar .mk-step{color:var(--mute)}
+.mx-home h2{font-size:24px}
+.mx-list{display:flex;flex-direction:column;gap:8px}
+.mx-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.mx-row .ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+.mx-row .tag{flex:none}
+.mx-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mx-t small{font-size:13px;color:var(--mute)}
+@media (hover:hover){.mx-row:hover{background:var(--soft)}}
+.mx-note{display:flex;gap:8px;font-size:14px;margin:0}
+.mx-note svg{flex:none;margin-top:2px}
+.mx-acts{gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.mx-n{font-size:13px;font-weight:600;flex:1;min-width:0;text-align:right}
+.mx-bar>.row{flex:1 1 220px;min-width:0;flex-wrap:nowrap;justify-content:flex-start}
+.mx-bar>.row>div{min-width:0}
+.mx-bar>.row b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx-foot .btn,.mx-acts .btn{white-space:normal;height:auto;min-height:44px}
+.mx-res>div:first-child{flex:none}.mx-res>div+div{min-width:0}
+.mx-weak{margin:8px 0 0}
+.spk-rv{display:grid;gap:8px;width:100%;text-align:left}
+.mx-one{max-width:calc(820px + 2*clamp(16px,calc(3vw * var(--vf, 1)),32px))}
+/* Màn Viết (đề luyện, thi thử): đề bên trái, tiêu chí bên phải; điện thoại, máy tính bảng dọc xếp một cột */
+.exam.ex-write{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
+@media (max-width:900px){.exam.ex-write{grid-template-columns:minmax(0,1fr)}
+/* Hàng lọc kỹ năng ở Luyện tập: xuống dòng để thấy đủ mọi mục, không giấu mục cuối ngoài mép màn hình */
+#pr-filter{gap:8px;justify-content:flex-start}.pr-sk{display:contents}.pr-sk button{height:38px;padding:0 12px;gap:6px}#pr-filter .ws-link{height:38px;margin:0 0 0 auto}
+.mx-bar{flex-wrap:wrap}.mx-bar>.row{flex:1 1 0}.mx-bar .mk-steps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mx-bar .mk-step{flex:none}
+.score.rl-score.mx-res{display:flex;flex-flow:row nowrap;align-items:center;gap:14px;text-align:left}
+.eq-h .rl-acts{flex-wrap:wrap}}
+@media (max-width:480px){.mx-row{flex-wrap:wrap;row-gap:6px}.mx-t{flex:1 1 calc(100% - 48px)}.mx-row .tag{margin-left:48px}}

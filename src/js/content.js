@@ -20,7 +20,7 @@
     COURSE_SESSIONS: (v) => isO(v) && Object.values(v).every((ss) => every(ss, (s) => isO(s) && typeof s.id === 'string' && every(s.parts, (p) => isO(p) && every(p.pages, (g) => isO(g) && typeof g.kind === 'string')))),
     MOCKS: (v) => every(v, (m) => isO(m) && typeof m.id === 'string' && (m.secs ? every(m.secs, (s) => isO(s) && typeof s.k === 'string' && every(s.parts, (p) => isO(p) && typeof p.type === 'string'))
       : isO(m.L) && isA(m.L.p1) && isA(m.L.p2) && isA(m.L.p3) && every(m.R, (r) => isO(r) && isA(r.qs) && isA(r.text)) && every(m.W, isO) && every(m.S, isO))),
-    PRACTICE: (v) => every(v, (t) => isO(t) && typeof t.id === 'string' && typeof t.skill === 'string'),
+    PRACTICE: (v) => every(v, (t) => isO(t) && typeof t.id === 'string' && typeof t.skill === 'string' && (t.skill !== 'mixed' || (every(t.blocks, (b) => isO(b) && typeof b.skill === 'string' && (b.qs ? isA(b.qs) : b.skill === 'writing' ? isA(b.checks) : isA(b.stages)))))),
     COURSES: (v) => every(v, (c) => isO(c) && typeof c.id === 'string'),
     SYLLABUS: (v) => isO(v) && Object.values(v).every((rows) => every(rows, isA)),
     GUIDEBOOK: (v) => every(v, (p) => isO(p) && typeof p.id === 'string' && isA(p.items))
@@ -39,11 +39,14 @@
   /* Mục mới thêm vào code sau khi admin đã lưu bản nháp / xuất bản (vd. nhóm câu thoại mới của bé, quy tắc mới) thì lấy từ nội dung gốc,
      để bản đã lưu không làm mất mục mới, và trang quản trị vẫn hiện mục đó để sửa */
   const FILLP = { COURSES: clone(A.COURSES || []), COURSE_INFO: clone(A.COURSE_INFO || {}), SYLLABUS: clone(A.SYLLABUS || {}), EXAMS: clone(A.EXAMS || {}), PATHS: clone(A.PATHS || {}), LEVEL_COLORS: clone(A.LEVEL_COLORS || {}) };
+  const MIX0 = (A.PRACTICE || []).filter((t) => t && t.skill === 'mixed').map(clone);
   const FILL0 = { COURSE_MAP: clone(A.COURSE_MAP || {}), BUDDIES: clone(A.BUDDIES || {}), RULES: clone(A.RULES || {}), DISPLAY: clone(A.DISPLAY || {}), UPSELL: clone(A.UPSELL || {}), EARLY: clone(A.EARLY || {}), AFI: clone(A.AFI || {}), HOMEWORK: clone(A.HOMEWORK || {}), CONSULT: clone(A.CONSULT || {}), GOAL: clone(A.GOAL || {}), MENTOR_ROOM: clone(A.MENTOR_ROOM || {}), TOUR: clone(A.TOUR || []), ADMIN_TOUR: clone(A.ADMIN_TOUR || []), APP_PLANS: clone(A.APP_PLANS || []), CONTACT: clone(A.CONTACT || {}), UI_TEXT: clone(A.UI_TEXT || {}) };
   /* Cách bán mới (15/12/2026): bản nháp / bản xuất bản cũ còn Combo Toàn diện, ưu đãi giảm % khóa thêm, chữ Early bird "Gói App Tự học" thì đổi sang bảng mới, giữ giá Khóa lẻ đã sửa */
   const OLD_TEXT = /\{pct\}|Gói App Tự học \{gia\} cho mọi khóa|^Mua app \{gia\}/;
   A.contentFill = (k, v, def) => {
     def = def || FILL0[k];
+    /* 22/12/2026: đề Tổng hợp thêm sau: bản đã lưu chưa có đề Tổng hợp nào thì thêm bộ mẫu, giữ nguyên mọi đề đã sửa */
+    if (k === 'PRACTICE' && isA(v)) return v.some((t) => t && t.skill === 'mixed') ? v : v.concat(clone(MIX0));
     /* 22/12/2026: kỳ thi, giá theo kỳ thi thêm sau (TOEIC): bản đã lưu thiếu thì lấy bản gốc, giữ mọi giá trị đã sửa */
     if ((k === 'EXAMS' || k === 'PATHS' || k === 'LEVEL_COLORS') && isO(v) && isO(FILLP[k])) { v = Object.assign(clone(FILLP[k]), clone(v)); if (k === 'EXAMS') Object.keys(v).forEach((e) => { if (isO(v[e]) && v[e].on == null) v[e].on = true; }); return v; }
     /* 22/12/2026: anh chốt chuyển khoản QR; bản đã lưu trước đó (chưa có qrLive) còn bật ví chưa nối cổng thì tắt */
