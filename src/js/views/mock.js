@@ -53,14 +53,21 @@
       const FMT = A.examFormat(ex) || [], none = !list.length; /* kỳ thi chưa có đề (TOEIC): vẫn hiện cấu trúc đề, phần danh sách là khối nói rõ vì sao trống */
       const card = (T) => {
         const D = load(T.id), b = best(T.id), a2 = !!T.secs, nS = a2 ? T.secs.length : 4, going = D && D.sec >= 0 && D.sec < nS, secName = going ? (a2 ? A.skMeta(T.secs[D.sec].k).name : SECS[D.sec].name) : '';
-        const mins = a2 ? T.secs.reduce((t, x) => t + (x.mins || 0), 0) : 0, lv = a2 ? (A.examOf(T) === 'APTIS' ? 'APTIS ' : '') + (T.level || 'A2') : 'B1–C1';
-        const what = !a2 ? `Chủ đề xuyên suốt: ${esc(T.theme)}. 35 câu Nghe · 40 câu Đọc · 2 bài Viết · 3 phần Nói.` : A.examOf(T) === 'APTIS' ? `Dạng đề APTIS rút gọn đủ 5 phần. Chủ đề: ${esc(T.theme)}.` : `Dạng đề A2. Chủ đề: ${esc(T.theme)}. 30 câu Đọc · 25 câu Nghe · 3 phần Viết.`;
+        const mins = a2 ? T.secs.reduce((t, x) => t + (x.mins || 0), 0) : 0;
         const lk = !A.guestCan('m', T.id) && !A.testDone('m', T.id); /* đề đã làm vẫn mở lại được */
-        return `<article class="test-card mock-card${lk ? ' g-locked' : ''}" data-tour-at="mock-card"${lk ? A.guestLockAttr('more', ex) : ''}><div class="row" style="align-items:flex-start"><span class="mk-no">${T.no}</span><span class="row" style="gap:6px"><span class="tag t-gray">${esc(lv)}</span><span class="tag t-gray">${icon.clock(13)} ${a2 ? mins + ' phút' : '~3 giờ'}</span></span></div><h3>${esc(T.title)}</h3><p>${what}</p><div class="meta">${(a2 ? T.secs.map((x) => x.k) : SECS.map((x) => x.k)).map((k) => { const m = A.skMeta(k); return `<span class="tag t-gray">${m.name}</span>`; }).join('')}</div>${lk ? A.guestLockLine(0, ex) : `<div class="tc-best">${ b >= 0 ? `<span class="tag t-grn">Cao nhất ${b.toFixed(1)}</span>` : `<span class="tag t-gray">${going ? 'Đang làm dở' : 'Chưa thi'}</span>`}</div><a class="btn btn-sm ${going ? 'b-r' : 'b-o'}" href="${A.url.mock(T.id)}">${going ? 'Làm tiếp · phần ' + secName : 'Vào thi'}</a>`}</article>`;
+        const tx = A.uiTx;
+        return A.testCard({
+          cls: 'mock-card' + (lk ? ' g-locked' : ''), attr: ' data-tour-at="mock-card"' + (lk ? A.guestLockAttr('more', ex) : ''),
+          ico: `<span class="ico mk-no">${icon.timer(18)}</span>`,
+          kind: A.testKinds((a2 ? T.secs : SECS).map((x) => x.k)),
+          st: going ? 'on' : 'ok', stTx: going ? tx('tcGoing') : A.testBest(b),
+          title: T.title, desc: T.theme ? tx('tcTheme', { chude: T.theme }) : '', facts: [a2 ? tx('tcMins', { phut: mins }) : tx('tcFull'), a2 ? '' : 'B1–C1', going && A.testBest(b)], /* số câu từng phần đã có ở bảng cấu trúc đề phía trên */
+          foot: lk ? A.guestLockLine(0, ex) : `<div class="tc-acts"><a class="btn btn-sm ${going ? 'b-r' : 'b-o'}" href="${A.url.mock(T.id)}">${esc(going ? tx('tcGo', { phan: secName }) : tx(b >= 0 ? 'tcAgain' : 'tcMock'))}</a></div>`
+        });
       };
       const GRP = A.testGroups(list, ex);
       const group = (title, sub, L) => { const gt = A.guestTrim(L, (T) => A.guestCan('m', T.id) || A.testDone('m', T.id)); /* khách: nhóm không có đề mở chỉ còn dòng +N (login.js) */
-        return `<section class="stack" style="--n:${Math.max(1, Math.min(L.length, 3))}"><div class="sec-h"><h2>${esc(title)}</h2><span class="muted" style="font-size:14px">${sub}${L.length} đề</span></div>${gt.show.length ? `<div class="grid g-auto">${gt.show.map(card).join('')}</div>` : ''}${A.guestMore(gt.more, '', '', ex, !gt.show.length)}</section>`; };
+        return `<section class="stack" style="--n:${Math.max(1, Math.min(L.length, 3))}"><div class="sec-h"><h2>${esc(title)}</h2><span class="muted" style="font-size:14px">${sub && L.length === 1 ? sub.replace(/ · $/, '') : sub + L.length + ' đề'}</span></div>${gt.show.length ? `<div class="grid g-auto">${gt.show.map(card).join('')}</div>` : ''}${A.guestMore(gt.more, '', '', ex, !gt.show.length)}</section>`; };
       return `${A.pageHead({ title: `Thi thử ${esc(ex)}`, sub: none ? `<p class="ph-sub">${esc((A.UI_TEXT || {}).fmtNoteToeic || '')}</p>` : A.keepH(apt ? 1 : 0, ['Đề B1–C1 đủ 4 kỹ năng như bài thi thật. Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần và phần đã nộp thì không sửa lại được. Ở đây còn có đề A2.', 'Đề APTIS rút gọn có đủ 5 phần theo thứ tự Core, Đọc, Nghe, Viết, Nói. Mỗi phần có đồng hồ riêng, bài nghe được phát tối đa 2 lần và phần đã nộp thì không sửa lại được.']) })}
         ${none ? '' : A.testNote(ex)}
         ${exams.length > 1 ? `<div class="filters" role="group" aria-label="Chọn kỳ thi">${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e} <small>${A.MOCKS.filter((T) => A.examOf(T) === e).length}</small></button>`).join('')}</div>` : ''}

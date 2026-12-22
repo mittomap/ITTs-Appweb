@@ -31,6 +31,8 @@ if (require.main === module) {
   const di = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => { const p = path.join(d, e.name); if (e.isDirectory()) di(p); else if (/\.js$/.test(p) && !BO.test(p.replace(/\\/g, '/'))) files.push(p); });
   di(path.join(ROOT, 'src'));
   let loi = 0;
+  /* dev.html hay bị xung đột khi gộp main: thiếu tệp này thì bản nháp cũ vẫn hiện câu cũ */
+  if (!/data\/chu-cu\.js/.test(fs.readFileSync(path.join(ROOT, 'dev.html'), 'utf8'))) { loi++; console.log('FAIL dev.html thiếu <script src="src/js/data/chu-cu.js"> (đặt sau settings.js)'); }
   files.forEach((f) => chuoi(fs.readFileSync(f, 'utf8')).forEach(([n, t]) => {
     /* content.js giữ câu cũ để đổi bản nháp cũ sang câu mới */
     if (/src\/js\/content\.js$/.test(f.replace(/\\/g, '/'))) return;

@@ -71,16 +71,17 @@ Ghi ngày 16/12/2026 theo góp ý của anh: ở màn làm câu Đọc, nút "Xe
 - **Điểm nhấn dành cho việc chính của vùng đó.** Việc phụ, nhất là việc lặp ở mọi câu, dùng nút trầm `b-q` (không nền, không viền, chữ màu chữ phụ, rê chuột mới có nền nhạt).
 - **Nhãn loại** (BÀI ĐỌC, đoạn, phần...) để chữ trầm, không tô nền màu khi cạnh nó đã có nút chính.
 - **Không dùng viền màu** (kể cả vạch màu bên trái) để nhấn hay phân biệt trạng thái; dùng nền nhạt, chấm màu, nhãn chữ.
-- Thẻ đề Luyện tập, Thi thử: điểm màu duy nhất là biểu tượng kỹ năng; nhãn kỹ năng, cấp độ, số đề để xám; nút Bắt đầu/Vào thi để viền, chỉ đề đang làm dở dùng nút màu nhấn (một trang có hàng chục thẻ, toàn nút cam gây mỏi mắt).
+- Thẻ đề Luyện tập, Thi thử: điểm màu duy nhất là biểu tượng kỹ năng; loại đề, thời lượng, độ khó để chữ thường; nút Bắt đầu/Vào thi để viền, chỉ đề đang làm dở dùng nút màu nhấn (một trang có hàng chục thẻ, toàn nút cam gây mỏi mắt).
 - Đã áp: khối bài đọc ở Luyện dạng câu và Luyện nhanh (nhãn Bài đọc trầm; từ 16/12/2026 bài đọc tự trượt mở sẵn nên nút đổi thành Thu gọn dạng viền, khi học viên thu gọn và chưa chọn đáp án thì Xem bài đọc là nút màu nhấn duy nhất của khối; đã chọn đáp án thì nút này về dạng viền vì Câu tiếp là điểm nhấn); nút Hỏi Mentor câu này ở mọi chỗ (buổi học, đề luyện Đọc/Nghe, Luyện nhanh, Sổ câu sai, xem lại Thi thử) chuyển sang `b-q`. Code: `A.askBtn` trong `src/js/report.js`, `.b-q` và `.dr-src` trong `src/css/app.css`.
 
 ## 9. Thẻ trong lưới: cân đối, nút thẳng hàng
 Ghi ngày 16/12/2026 theo góp ý của anh: thẻ đề ở Luyện tập lên xuống không đều (mô tả dài ngắn khác nhau, nhãn độ khó gãy 2 dòng, nhãn Cao nhất lúc có lúc không).
 - Các thẻ cùng hàng cao bằng nhau (lưới để `stretch`).
-- Tiêu đề tối đa 2 dòng. Mô tả hiện đủ, không cắt (có số câu, dạng câu là thông tin để chọn đề); thẳng hàng nhờ phần đáy dồn xuống.
+- **Thẻ đề (22/12/2026, anh: "thiết kế thiếu cân đối quá")** dùng chung một hàm `A.testCard` (`qbank.js`) cho Luyện tập, Tổng hợp, Thi thử, từ trên xuống: biểu tượng nhỏ + loại đề (bên phải chỉ có trạng thái: Đang làm 2/5, Cao nhất 8.0; chưa làm thì không ghi gì); tiêu đề tối đa 2 dòng; mô tả tối đa 3 dòng (điện thoại hiện đủ), nên viết dưới 65 ký tự; một dòng số liệu chữ thường (thời lượng · số phần · độ khó); một nút rộng hết thẻ. Không lặp trên thẻ điều tiêu đề hay tên nhóm đã nói, không rải nhiều nhãn.
 - Nhãn không gãy chữ (`white-space: nowrap`; nhãn độ khó "Trung bình ≈ B2" nằm 1 dòng).
 - Phần đáy thẻ (nhãn, giá, nút) dồn xuống đáy bằng `margin-top: auto`, nên nhãn và nút thẳng hàng giữa các thẻ.
-- Thẻ cùng loại có cùng cấu trúc: dòng nào có ở thẻ này thì có ở mọi thẻ (ví dụ dòng điểm luôn có: "Cao nhất 8.0" hoặc "Chưa làm"/"Chưa thi").
+- Thẻ cùng loại có cùng cấu trúc. Thứ lúc có lúc không (điểm, trạng thái) đặt vào chỗ trống sẵn có của một hàng luôn hiện, không thành hàng riêng.
+- Hàng nhãn nằm trong khung flex: nhãn phải `align-items: center`, không `baseline` (nhãn bị kéo cao thì chữ lệch lên).
 - `scripts/smoke-test.js` kiểm mọi lưới thẻ trên các trang chính (máy tính): thẻ cùng loại cùng hàng thì nút cuối thẻ lệch tối đa 3px. Đã rà thêm bằng cùng phép đo: Khóa học, Thi thử, Module, Trang chủ, Tiến độ, Hồ sơ, Danh hiệu, giỏ hàng, admin (Tổng quan, Khóa học), web giới thiệu (trang chủ, VSTEP, APTIS): không còn chỗ lệch.
 
 ## 10. Khi audit
@@ -114,6 +115,7 @@ Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không 
     - `.sq.cur`
     - `.pg-ctabs`
     - `.mq-call`, `.mq-callbar`, `.dlg-mqcall`
+  - Đã bỏ (22/12/2026): câu đang làm `.eq.rl-cur` và đoạn đang dò `.rl-hi` (Luyện tập, Thi thử, Tổng hợp), thẻ chọn bé `.bd-card.on`, `.tp-bd.on`, từ đã lưu `.vt-table tr.on` trên điện thoại: chỉ còn nền nhạt. `smoke-test.js` chặn viền màu ở câu đang làm.
   - Đã bỏ (17/12/2026, thread Ngôi sao gợi ý): mọi trạng thái "đang chọn" của nút, dòng, chip chỉ còn nền nhạt và màu chữ: `.course-card.on`, `.course-card.reco` (đã có khối chữ `.c-reco`), `.course-card.bundle` (đã có nhãn Tiết kiệm), `.course-card.offer` (viền đứt đỏ; đã có nhãn Ưu đãi riêng và nền nhạt), `.fc.on` (giữ chữ nghĩa nền xanh), `.tt-card.on` (nền xanh nhạt + nhãn Đang đeo), `.cd-step.on`, `.er-opt[aria-pressed]`, `.sh-opt.on`, `.sh-opt.hero`, `.acc-opt:has(:checked)`, `.filters button[aria-pressed=true]`, `.filters a.gb-tab`, `.sections button[aria-pressed]`, `.er-s[aria-pressed]`, `.vt-plus.on`, `.ws-chip[aria-pressed]`; admin.css `.qtr-chip[aria-pressed]`, đáp án đúng đang chọn trong trình soạn `.qtr-opts … :checked>.qtr-in`; web: `.sh-seg` đang chọn, `.sh-opt.on`, `.lp-tiles .tile[aria-checked]`, `.demo-tabs` đang chọn.
   - Đã bỏ (16/12/2026):
     - thẻ hồ sơ và thẻ ghi chú ở Điều hành buổi;

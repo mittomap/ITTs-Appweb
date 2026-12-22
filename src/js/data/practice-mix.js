@@ -1,6 +1,7 @@
 /* Đề luyện Tổng hợp (22/12/2026): một đề trộn nhiều dạng bài của nhiều kỹ năng quanh một chủ đề, làm từng phần. The Tutors tự soạn theo dạng đề, không phải đề thi chính thức.
    Khác đề thi thử: không bấm giờ, không đủ số câu như đề thật, xem đáp án ngay từng câu.
    blocks: mỗi phần có cùng hình dạng với một đề luyện một kỹ năng (passage + qs, qs, prompt + min + checks + sample, stages), thêm title (dạng bài) và note (cách làm).
+   free: '1' = khách, người chưa mua cũng làm được (mỗi kỳ thi một đề). pic = tranh trong A.art.
    Màn làm bài: views/mix.js. Soạn: trình soạn › Luyện tập › Tổng hợp. */
 (function (A) {
   A.PRACTICE = A.PRACTICE || [];
@@ -8,7 +9,7 @@
     /* ---------- VSTEP A2 ---------- */
     {
       id: 'mix-vstep-a2-1', course: 'vstep-a2', exam: 'VSTEP', skill: 'mixed', title: 'Tổng hợp 1: Daily life', mins: 25, level: 'A2',
-      desc: 'Hội thoại ngắn, biển báo, đoạn văn, viết lời nhắn và nói về bản thân.',
+      desc: 'Hội thoại ngắn, biển báo, viết lời nhắn, nói về bản thân.',
       blocks: [
         { skill: 'listening', title: 'Hội thoại ngắn', note: 'Đọc câu hỏi trước, rồi nghe để tìm đúng thông tin đó.', qs: [
           { audio: 'Man: What time do you start work? Woman: I start at half past eight, but I get to the office at eight.', p: 'What time does the woman start work?', opts: ['8.00', '8.15', '8.30'], a: 2, ex: '“I start at half past eight” = 8 giờ 30. 8 giờ là lúc chị ấy tới văn phòng.' },
@@ -38,8 +39,8 @@
     },
     /* ---------- VSTEP B1 ---------- */
     {
-      id: 'mix-vstep-b1-1', course: 'vstep-b1', exam: 'VSTEP', skill: 'mixed', title: 'Tổng hợp 1: Travel', mins: 35, level: 'B1',
-      desc: 'Thông báo, hội thoại, bài đọc, viết đoạn email và nói về du lịch.',
+      id: 'mix-vstep-b1-1', course: 'vstep-b1', exam: 'VSTEP', skill: 'mixed', free: '1', title: 'Tổng hợp 1: Travel', mins: 35, level: 'B1',
+      desc: 'Thông báo, hội thoại, bài đọc, viết email, nói về du lịch.',
       blocks: [
         { skill: 'listening', title: 'Thông báo ngắn', note: 'Đọc câu hỏi trước để biết cần nghe số, giờ hay địa điểm.', qs: [
           { t: 'ann', audio: 'Passengers on the ten fifteen train to Vinh, please note that your train will now leave from platform six instead of platform two.', p: 'Which platform should passengers for Vinh go to?', opts: ['Platform 2', 'Platform 6', 'Platform 10', 'Platform 15'], a: 1, ex: '“platform six instead of platform two”: tàu chuyển từ sân ga số 2 sang sân ga số 6.' },
@@ -75,7 +76,7 @@
     },
     {
       id: 'mix-vstep-b1-2', course: 'vstep-b1', exam: 'VSTEP', skill: 'mixed', title: 'Tổng hợp 2: Work and study', mins: 35, level: 'B1',
-      desc: 'Hội thoại, bài nói dài có ghi chú, bài đọc, viết đoạn email và nói về công việc.',
+      desc: 'Bài nói dài có ghi chú, bài đọc, viết email, nói về công việc.',
       blocks: [
         { skill: 'listening', title: 'Hội thoại ngắn', note: 'Nghe xem ai làm việc gì, và lý do của họ. Đi thi mỗi hội thoại dài hơn và có bốn câu hỏi.', qs: [
           { t: 'conv', audio: 'Man: You look tired. Is the new job too much? Woman: The work is fine, actually. It’s the journey. I spend almost three hours a day on the bus.', p: 'Why is the woman tired?', opts: ['Her job is difficult.', 'She works at night.', 'She travels a long way to work.', 'She has two jobs.'], a: 2, ex: '“I spend almost three hours a day on the bus”: chị mệt vì đi lại, công việc thì ổn.' },
@@ -112,7 +113,7 @@
     /* ---------- VSTEP B2 ---------- */
     {
       id: 'mix-vstep-b2-1', course: 'vstep-b2', exam: 'VSTEP', skill: 'mixed', title: 'Tổng hợp 1: Technology', mins: 40, level: 'B2',
-      desc: 'Hội thoại, bài giảng ngắn, bài đọc suy luận, viết đoạn thân bài luận và nói theo chủ đề.',
+      desc: 'Bài giảng ngắn, đọc suy luận, viết đoạn thân bài, nói theo chủ đề.',
       blocks: [
         { skill: 'listening', title: 'Hội thoại ngắn', note: 'Chú ý thái độ của người nói, không chỉ thông tin. Đi thi mỗi hội thoại dài hơn và có bốn câu hỏi.', qs: [
           { t: 'conv', audio: 'Woman: Have you tried the new scheduling software? Man: I have. It’s meant to save time, but so far I’ve spent more time learning it than using it. Woman: Give it another week. I felt the same at first, and now I wouldn’t go back.', p: 'What does the woman imply about the software?', opts: ['It should be replaced.', 'It is worth the effort.', 'It is easy to learn.', 'It is only for managers.'], a: 1, ex: '“now I wouldn’t go back”: lúc đầu chị cũng thấy khó, giờ thì không muốn quay lại cách cũ, tức là đáng bỏ công.' },
@@ -147,7 +148,7 @@
     },
     {
       id: 'mix-vstep-b2-2', course: 'vstep-b2', exam: 'VSTEP', skill: 'mixed', title: 'Tổng hợp 2: Environment', mins: 40, level: 'B2',
-      desc: 'Thông báo, bài nói dài có ghi chú, bài đọc, viết đoạn thân bài luận và nói về môi trường.',
+      desc: 'Bài nói dài có ghi chú, bài đọc, viết đoạn thân bài, nói về môi trường.',
       blocks: [
         { skill: 'listening', title: 'Thông báo ngắn', note: 'Đáp án thường nói lại bằng từ khác, không lặp nguyên văn.', qs: [
           { t: 'ann', audio: 'Due to the heavy rain expected over the next few days, the riverside market will not open this weekend. Stall owners who have already paid will receive a full refund by Wednesday.', p: 'What will happen to stall owners who have paid?', opts: ['They will get another place.', 'They will get their money back.', 'They will pay a smaller fee.', 'They will open on Wednesday.'], a: 1, ex: '“will receive a full refund” = được hoàn lại toàn bộ tiền.' },
@@ -184,7 +185,7 @@
     /* ---------- APTIS ---------- */
     {
       id: 'mix-aptis-a2-1', course: 'aptis-a2', exam: 'APTIS', skill: 'mixed', title: 'Tổng hợp 1: Free time', mins: 25, level: 'A2',
-      desc: 'Core, điền từ vào email, nghe thông tin, viết trong câu lạc bộ và trả lời về bản thân.',
+      desc: 'Core, điền từ vào email, nghe thông tin, viết ngắn, nói về bản thân.',
       blocks: [
         { skill: 'core', title: 'Ngữ pháp, từ vựng', note: 'Mỗi câu chọn một trong ba đáp án. Phần từ vựng khi thi là chọn từ trong một danh sách chung.', qs: [
           { p: 'My brother ____ football every Sunday.', opts: ['play', 'plays', 'playing'], a: 1, ex: 'Thói quen, chủ ngữ số ít (my brother) nên động từ thêm s: plays.' },
@@ -217,8 +218,8 @@
       ]
     },
     {
-      id: 'mix-aptis-b1-1', course: 'aptis-b1', exam: 'APTIS', skill: 'mixed', title: 'Tổng hợp 1: Clubs and communities', mins: 35, level: 'B1',
-      desc: 'Core, ghép ý kiến, nghe Man / Woman / Both, viết trong nhóm chat và nói có chuẩn bị.',
+      id: 'mix-aptis-b1-1', course: 'aptis-b1', exam: 'APTIS', skill: 'mixed', free: '1', title: 'Tổng hợp 1: Clubs and communities', mins: 35, level: 'B1',
+      desc: 'Core, ghép ý kiến, nghe Man / Woman / Both, viết nhóm chat, nói.',
       blocks: [
         { skill: 'core', title: 'Ngữ pháp, từ vựng', note: 'Làm nhanh, khoảng 30 giây một câu như đi thi. Phần từ vựng khi thi là chọn từ trong một danh sách chung.', qs: [
           { p: 'I ____ in this club since 2023.', opts: ['am', 'was', 'have been'], a: 2, ex: '“since 2023”: việc bắt đầu trong quá khứ và còn tiếp tục, dùng hiện tại hoàn thành.' },
@@ -256,7 +257,7 @@
     },
     {
       id: 'mix-aptis-b2-1', course: 'aptis-b2', exam: 'APTIS', skill: 'mixed', title: 'Tổng hợp 1: Changes at work', mins: 40, level: 'B2',
-      desc: 'Core, chọn tiêu đề đoạn, nghe bài nói dài, viết email trang trọng và nói theo chủ đề.',
+      desc: 'Core, chọn tiêu đề đoạn, nghe bài nói dài, viết email trang trọng, nói.',
       blocks: [
         { skill: 'core', title: 'Ngữ pháp, từ vựng', note: 'Đọc hết câu rồi mới chọn, nhiều đáp án đúng nghĩa nhưng sai ngữ pháp. Phần từ vựng khi thi là chọn từ trong một danh sách chung.', qs: [
           { p: 'By the time we arrived, the meeting ____ already ____.', opts: ['has … finished', 'had … finished', 'was … finishing'], a: 1, ex: 'Việc xảy ra trước một việc khác trong quá khứ: quá khứ hoàn thành, had already finished.' },
@@ -287,6 +288,185 @@
           sample: 'Dear Sir or Madam,\n\nI am writing about your decision to close the club at 7 p.m. from next month. I understand that costs have increased; however, I am disappointed by this change.\n\nLike many members, I work until 6 p.m. and usually arrive at the club at about 6.30. If it closed at 7 p.m., I would no longer be able to use it on weekdays, and I am afraid that several of my friends would have to cancel their membership.\n\nMay I suggest an alternative? The club could stay open until 10 p.m. on three evenings a week and close early on the other days. In addition, the swimming pool, which is expensive to heat, could close at 8 p.m.\n\nI hope you will consider this suggestion.\n\nYours faithfully,\nTran Minh Anh' },
         { skill: 'speaking', title: 'Nói theo chủ đề (Part 4)', note: 'Một phút chuẩn bị, hai phút nói. Trả lời đủ ba ý trong câu hỏi.', stages: [
           { part: 'Part 4 – Discussion', q: 'Tell me about a big change you experienced at work or at school. How did you deal with it? Do you think people should welcome change?', prep: 60, lim: 120, sample: 'Two years ago, my company merged with a larger one, and within a month I had a new manager, a new team and completely different software. At first I found it overwhelming. What helped me was breaking the problem into smaller parts: I learned one feature of the software each day, and I made a point of having lunch with a different colleague every week. After about three months, I felt at home again. As for whether people should welcome change, I would say it depends. Change for its own sake is tiring, and it is natural to be cautious. However, refusing every change means missing opportunities. In my case, I now have skills I would never have learned otherwise, so on balance I am glad it happened.' }
+        ] }
+      ]
+    },
+    /* ---------- TOEIC (Nghe, Đọc; docs/luong/hoc-toeic.md). Part 1, 2: đáp án chỉ nghe, không in trên màn, giống khi thi. Part 3, 4: ba câu chung một đoạn nghe ---------- */
+    {
+      id: 'mix-toeic-450-1', course: 'toeic-450', exam: 'TOEIC', skill: 'mixed', free: '1', title: 'Tổng hợp 1: At the office', mins: 25, level: '450',
+      desc: 'Tả tranh, hỏi đáp, hội thoại ngắn, điền câu, đọc thông báo.',
+      blocks: [
+        { skill: 'listening', title: 'Tả tranh (Part 1)', note: 'Nhìn tranh trước, rồi nghe bốn câu A, B, C, D và chọn câu tả đúng. Bốn câu không in trên màn, giống khi thi.', qs: [
+          { t: 'ann', pic: 'office', audio: 'A. She’s closing the window. B. She’s talking on the phone. C. She’s washing a cup. D. She’s writing on a board.', p: 'Look at the picture. Which sentence describes it best?', opts: ['Câu A', 'Câu B', 'Câu C', 'Câu D'], a: 1, ex: '“She’s talking on the phone”: người phụ nữ đang nghe điện thoại. Trong tranh có cửa sổ và cái cốc nhưng cô không đóng cửa, không rửa cốc.' },
+          { t: 'ann', pic: 'laptop', audio: 'A. The laptop is closed. B. Some papers are on the keyboard. C. Two people can be seen on the screen. D. A man is carrying a computer.', p: 'Look at the picture. Which sentence describes it best?', opts: ['Câu A', 'Câu B', 'Câu C', 'Câu D'], a: 2, ex: '“Two people can be seen on the screen”: màn hình có hai người, như đang họp trực tuyến. Máy đang mở, không có giấy tờ trên bàn phím.' }
+        ] },
+        { skill: 'listening', title: 'Hỏi – đáp (Part 2)', note: 'Nghe câu hỏi rồi ba câu trả lời A, B, C. Bắt từ để hỏi đầu tiên: who, when, where, what.', qs: [
+          { t: 'ann', audio: 'Man: Where is the meeting room? Woman: A. At ten o’clock. B. On the second floor. C. Yes, I met him.', p: 'Choose the best response.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 1, ex: 'Hỏi Where nên cần nơi chốn: “On the second floor”. Câu A trả lời cho When. Câu C dùng met để gây nhầm với meeting.' },
+          { t: 'ann', audio: 'Woman: Who sent this package? Man: A. The Hanoi office did. B. It’s very heavy. C. By the front door.', p: 'Choose the best response.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 0, ex: 'Hỏi Who: “The Hanoi office did”, tức là văn phòng Hà Nội gửi. Who có thể được trả lời bằng tên phòng ban, không chỉ tên người.' },
+          { t: 'ann', audio: 'Man: When does the training start? Woman: A. In the main hall. B. Mr. Lee is the trainer. C. Next Monday morning.', p: 'Choose the best response.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 2, ex: 'Hỏi When nên cần thời gian: “Next Monday morning”. Câu A là nơi chốn, câu B là người.' }
+        ] },
+        { skill: 'listening', title: 'Hội thoại ngắn (Part 3)', note: 'Ba câu hỏi chung một hội thoại, bấm nghe ở câu nào cũng được. Đọc cả ba câu hỏi trước khi nghe.', qs: [
+          { t: 'conv', audio: 'Woman: Hi, Tom. The printer on our floor isn’t working again. Man: Really? I need to print ten copies of the sales report before lunch. Woman: You can use the one on the third floor. It’s next to the kitchen. Man: Great. I’ll go up there now.', p: 'What is the problem?', opts: ['A report is missing.', 'A printer is not working.', 'The kitchen is closed.', 'A meeting is late.'], a: 1, ex: '“The printer on our floor isn’t working again”.' },
+          { t: 'conv', audio: 'Woman: Hi, Tom. The printer on our floor isn’t working again. Man: Really? I need to print ten copies of the sales report before lunch. Woman: You can use the one on the third floor. It’s next to the kitchen. Man: Great. I’ll go up there now.', p: 'What does the man need to do before lunch?', opts: ['Print a report', 'Call a customer', 'Clean the kitchen', 'Buy some paper'], a: 0, ex: '“I need to print ten copies of the sales report before lunch”.' },
+          { t: 'conv', audio: 'Woman: Hi, Tom. The printer on our floor isn’t working again. Man: Really? I need to print ten copies of the sales report before lunch. Woman: You can use the one on the third floor. It’s next to the kitchen. Man: Great. I’ll go up there now.', p: 'What will the man probably do next?', opts: ['Have lunch', 'Repair the printer', 'Write an email', 'Go to the third floor'], a: 3, ex: '“I’ll go up there now”: there là tầng ba, nơi có máy in khác.' }
+        ] },
+        { skill: 'reading', title: 'Điền câu (Part 5)', note: 'Nhìn từ đứng trước và sau chỗ trống để biết cần loại từ nào.', qs: [
+          { t: 'vocab', p: 'Ms. Hoa is a very ____ manager.', opts: ['help', 'helpful', 'helpfully', 'helps'], a: 1, ex: 'Trước danh từ manager cần tính từ: helpful (hay giúp đỡ).' },
+          { t: 'vocab', p: 'The staff meeting is ____ Friday at 9 a.m.', opts: ['in', 'at', 'to', 'on'], a: 3, ex: 'Với ngày trong tuần dùng on: on Friday. Với giờ dùng at.' },
+          { t: 'vocab', p: 'Mr. Khan ____ the office at six every day.', opts: ['leaves', 'leaving', 'leave', 'to leave'], a: 0, ex: '“every day” là thói quen, chủ ngữ số ít nên dùng leaves.' },
+          { t: 'vocab', p: 'Please give this form to Anna when you see ____.', opts: ['she', 'hers', 'her', 'herself'], a: 2, ex: 'Sau động từ see cần đại từ làm tân ngữ: her.' }
+        ] },
+        { skill: 'reading', title: 'Đọc thông báo (Part 7)', note: 'Đọc câu hỏi trước, tìm ai, khi nào, ở đâu.', passage: { title: 'Notice to all staff', text: [
+          'The staff parking area will be closed on Tuesday, May 6, because workers will paint new lines.',
+          'On that day, please use the public parking lot on Green Street. It is a five-minute walk from our building. Keep your parking ticket and give it to Ms. Lan at the front desk. The company will pay you back.',
+          'The staff parking area will open again on Wednesday morning.'
+        ], vocab: [['parking area', 'bãi đỗ xe'], ['front desk', 'quầy lễ tân'], ['pay back', 'hoàn tiền']] }, qs: [
+          { t: 'detail', p: 'Why will the parking area be closed?', opts: ['New lines will be painted.', 'There is a public event.', 'The building is being sold.', 'It is a holiday.'], a: 0, ex: '“workers will paint new lines”.' },
+          { t: 'detail', p: 'What should staff give to Ms. Lan?', opts: ['Their car keys', 'A form', 'Their parking ticket', 'Some money'], a: 2, ex: '“Keep your parking ticket and give it to Ms. Lan at the front desk”.' },
+          { t: 'detail', p: 'When can staff use the parking area again?', opts: ['On Monday', 'On Tuesday afternoon', 'On Friday', 'On Wednesday'], a: 3, ex: '“will open again on Wednesday morning”.' }
+        ] }
+      ]
+    },
+    {
+      id: 'mix-toeic-550-1', course: 'toeic-550', exam: 'TOEIC', skill: 'mixed', title: 'Tổng hợp 1: Orders and deliveries', mins: 30, level: '550',
+      desc: 'Hỏi đáp, hội thoại, tin nhắn thoại, điền câu, điền đoạn, đọc email.',
+      blocks: [
+        { skill: 'listening', title: 'Hỏi – đáp (Part 2)', note: 'Cẩn thận câu có từ nghe giống câu hỏi. Câu trả lời có thể không bắt đầu bằng Yes hay No.', qs: [
+          { t: 'ann', audio: 'Woman: Why was the delivery late? Man: A. To the warehouse. B. There was heavy traffic. C. About twenty boxes.', p: 'Choose the best response.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 1, ex: 'Hỏi Why nên cần lý do: “There was heavy traffic”.' },
+          { t: 'ann', audio: 'Man: You’ve ordered more paper, haven’t you? Woman: A. The newspaper is on the desk. B. In the bottom drawer. C. Yes, it should arrive tomorrow.', p: 'Choose the best response.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 2, ex: 'Câu hỏi đuôi, trả lời như câu hỏi Yes / No: “Yes, it should arrive tomorrow”. Câu A dùng newspaper để gây nhầm với paper.' },
+          { t: 'ann', audio: 'Woman: Would you like to pay by card or in cash? Man: A. By card, please. B. Yes, I would. C. It’s on the card.', p: 'Choose the best response.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 0, ex: 'Câu hỏi chọn một trong hai không trả lời bằng Yes. “By card, please” chọn cách trả tiền.' }
+        ] },
+        { skill: 'listening', title: 'Hội thoại đặt hàng (Part 3)', note: 'Ba câu hỏi chung một hội thoại. Câu hỏi thường theo đúng thứ tự thông tin trong bài.', qs: [
+          { t: 'conv', audio: 'Man: Good morning, Bright Office Supplies. Woman: Hello. I ordered six desk lamps last week, but only four arrived. Man: I’m sorry about that. Could you give me your order number? Woman: It’s two seven five one. We’re opening a new meeting room on Thursday, so I need the lamps before then. Man: I’ll send the other two by express delivery today, at no extra cost.', p: 'Why is the woman calling?', opts: ['To cancel an order', 'To ask about a price', 'To report missing items', 'To change an address'], a: 2, ex: '“I ordered six desk lamps last week, but only four arrived”: còn thiếu hai cái.' },
+          { t: 'conv', audio: 'Man: Good morning, Bright Office Supplies. Woman: Hello. I ordered six desk lamps last week, but only four arrived. Man: I’m sorry about that. Could you give me your order number? Woman: It’s two seven five one. We’re opening a new meeting room on Thursday, so I need the lamps before then. Man: I’ll send the other two by express delivery today, at no extra cost.', p: 'What will happen on Thursday?', opts: ['A meeting room will open.', 'A store will close.', 'A new lamp will go on sale.', 'A manager will visit.'], a: 0, ex: '“We’re opening a new meeting room on Thursday”.' },
+          { t: 'conv', audio: 'Man: Good morning, Bright Office Supplies. Woman: Hello. I ordered six desk lamps last week, but only four arrived. Man: I’m sorry about that. Could you give me your order number? Woman: It’s two seven five one. We’re opening a new meeting room on Thursday, so I need the lamps before then. Man: I’ll send the other two by express delivery today, at no extra cost.', p: 'What does the man offer to do?', opts: ['Give a full refund', 'Provide free express delivery', 'Repair the lamps', 'Send a new catalogue'], a: 1, ex: '“by express delivery today, at no extra cost”: no extra cost = free.' }
+        ] },
+        { skill: 'listening', title: 'Tin nhắn thoại (Part 4)', note: 'Ba câu hỏi chung một tin nhắn. Nghe ai gọi, gọi để làm gì, cần làm gì tiếp.', qs: [
+          { t: 'talk', audio: 'Hello, this is Karen Mills from Lakeside Furniture. I’m calling about the bookcase you ordered. Our truck is being repaired, so we can’t deliver it on Monday as planned. We can bring it on Wednesday or Thursday instead. Please call me back at our store and let me know which day is better for you. Thank you for your patience.', p: 'Why is the speaker calling?', opts: ['To advertise a sale', 'To change a delivery date', 'To ask for payment', 'To describe a new product'], a: 1, ex: '“we can’t deliver it on Monday as planned. We can bring it on Wednesday or Thursday instead”: đổi ngày giao.' },
+          { t: 'talk', audio: 'Hello, this is Karen Mills from Lakeside Furniture. I’m calling about the bookcase you ordered. Our truck is being repaired, so we can’t deliver it on Monday as planned. We can bring it on Wednesday or Thursday instead. Please call me back at our store and let me know which day is better for you. Thank you for your patience.', p: 'What has caused the problem?', opts: ['Bad weather', 'A wrong address', 'A lost order', 'A vehicle being repaired'], a: 3, ex: '“Our truck is being repaired”: truck (xe tải) được nói lại bằng vehicle (phương tiện).' },
+          { t: 'talk', audio: 'Hello, this is Karen Mills from Lakeside Furniture. I’m calling about the bookcase you ordered. Our truck is being repaired, so we can’t deliver it on Monday as planned. We can bring it on Wednesday or Thursday instead. Please call me back at our store and let me know which day is better for you. Thank you for your patience.', p: 'What is the listener asked to do?', opts: ['Return a phone call', 'Visit the store', 'Send a photo', 'Pay a fee'], a: 0, ex: '“Please call me back at our store”.' }
+        ] },
+        { skill: 'reading', title: 'Điền câu (Part 5)', note: 'Tìm chủ ngữ thật và dấu hiệu thời gian trước khi chọn.', qs: [
+          { t: 'vocab', p: 'The boxes in the storeroom ____ to be moved by noon.', opts: ['needs', 'need', 'needing', 'is needed'], a: 1, ex: 'Chủ ngữ là The boxes (số nhiều), không phải storeroom, nên dùng need.' },
+          { t: 'vocab', p: 'All orders ____ within two days last month.', opts: ['ship', 'are shipping', 'have been shipped', 'were shipped'], a: 3, ex: '“last month” là quá khứ đã xong nên không dùng hiện tại hay hiện tại hoàn thành. Đơn hàng được gửi đi: were shipped.' },
+          { t: 'vocab', p: 'The store was closed ____ the heavy rain.', opts: ['because', 'although', 'because of', 'so'], a: 2, ex: 'Sau chỗ trống là cụm danh từ (the heavy rain) nên dùng because of. Because đi với một mệnh đề.' },
+          { t: 'vocab', p: 'Customers ____ spend over $50 receive free delivery.', opts: ['who', 'which', 'whose', 'where'], a: 0, ex: 'Thay cho Customers (người) và làm chủ ngữ của spend: who.' }
+        ] },
+        { skill: 'reading', title: 'Điền đoạn (Part 6)', note: 'Đọc cả câu trước và câu sau chỗ trống. Có một chỗ phải chọn cả câu. Đi thi mỗi đoạn có bốn chỗ trống.', passage: { title: 'An email to customers', text: [
+          'Dear Customer,',
+          'Thank you for shopping with Green Kitchen. We are pleased to tell you that your order (1) ____ our warehouse yesterday evening.',
+          'It should reach you in three to five days. (2) ____ Just click the link at the bottom of this email.',
+          'If any item is damaged, please contact us (3) ____ seven days. We will be happy to send a replacement.',
+          'Kind regards,', 'Green Kitchen Customer Service'
+        ], vocab: [['warehouse', 'nhà kho'], ['damaged', 'bị hỏng'], ['replacement', 'hàng thay thế']] }, qs: [
+          { t: 'vocab', p: 'Gap 1', opts: ['will leave', 'left', 'leaving', 'leaves'], a: 1, para: 2, ex: '“yesterday evening” là quá khứ: đơn hàng đã rời kho, dùng left.' },
+          { t: 'infer', p: 'Gap 2', opts: ['We are closed on Sundays.', 'Our prices have gone up.', 'You can follow its progress online.', 'Thank you for your application.'], a: 2, para: 3, ex: 'Câu sau bảo bấm vào liên kết, nên câu này phải nói về việc theo dõi đơn hàng trên mạng.' },
+          { t: 'vocab', p: 'Gap 3', opts: ['within', 'since', 'until', 'during'], a: 0, para: 4, ex: 'within seven days = trong vòng bảy ngày.' }
+        ] },
+        { skill: 'reading', title: 'Đọc email (Part 7)', note: 'Câu hỏi mục đích email thường có đáp án ở hai câu đầu.', passage: { title: 'Email: Your catering order', text: [
+          'To: Daniel Ross\nFrom: Mai Pham, City Catering\nSubject: Your order for June 12',
+          'Dear Mr. Ross, I am writing to confirm your lunch order for forty people on June 12. The food will arrive at 11:30 a.m. at your office on Hill Road.',
+          'You asked whether we could provide vegetarian meals. We can prepare up to fifteen at no extra charge. Please tell me how many you need by June 8.',
+          'The total is $480. You have already paid $100, so the remaining $380 is due on the day of the event.'
+        ], vocab: [['confirm', 'xác nhận'], ['at no extra charge', 'không tính thêm tiền'], ['due', 'đến hạn trả']] }, qs: [
+          { t: 'purpose', p: 'What is the purpose of the email?', opts: ['To confirm an order', 'To apply for a job', 'To complain about food', 'To invite someone to lunch'], a: 0, ex: '“I am writing to confirm your lunch order”.' },
+          { t: 'detail', p: 'What should Mr. Ross do by June 8?', opts: ['Pay $480', 'Choose a new date', 'Visit City Catering', 'Say how many vegetarian meals he needs'], a: 3, ex: '“Please tell me how many you need by June 8”: how many là số suất chay, nhắc ở câu ngay trước.' },
+          { t: 'detail', p: 'How much must be paid on June 12?', opts: ['$100', '$380', '$480', '$580'], a: 1, ex: '“the remaining $380 is due on the day of the event”: ngày sự kiện là June 12.' }
+        ] }
+      ]
+    },
+    {
+      id: 'mix-toeic-650-1', course: 'toeic-650', exam: 'TOEIC', skill: 'mixed', title: 'Tổng hợp 1: Hiring and training', mins: 35, level: '650',
+      desc: 'Hỏi đáp gián tiếp, bài phát biểu, điền đoạn, đọc hai văn bản.',
+      blocks: [
+        { skill: 'listening', title: 'Trả lời gián tiếp (Part 2)', note: 'Đáp án đúng có thể không trả lời thẳng câu hỏi. Hãy tự hỏi: câu này có hợp tình huống không?', qs: [
+          { t: 'ann', audio: 'Man: Have you interviewed the last candidate yet? Woman: A. She’s coming in at three. B. The last page is missing. C. Yes, I have a new address.', p: 'Choose the best response.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 0, ex: '“She’s coming in at three”: ba giờ ứng viên mới tới, tức là chưa phỏng vấn. Câu B chỉ lặp lại từ last.' },
+          { t: 'ann', audio: 'Woman: Who’s going to lead the training session? Man: A. It leads to the lobby. B. That hasn’t been decided yet. C. By train, I think.', p: 'Choose the best response.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 1, ex: '“That hasn’t been decided yet”: chưa chốt ai dẫn. Câu A lặp lead, câu C dùng train gần âm với training.' },
+          { t: 'ann', audio: 'Man: Could you help me set up the projector? Woman: A. The project went well. B. Eight o’clock is fine. C. I’m just about to join a call.', p: 'Choose the best response.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 2, ex: '“I’m just about to join a call”: sắp vào cuộc gọi, một cách từ chối lịch sự. Câu A dùng project gần âm với projector.' }
+        ] },
+        { skill: 'listening', title: 'Hội thoại công việc (Part 3)', note: 'Ba câu hỏi chung một hội thoại. Để ý ai nói gì: câu hỏi thường nhắc the man hoặc the woman.', qs: [
+          { t: 'conv', audio: 'Woman: Marco, do you have a minute? Priya and I are looking at the applications for the designer position. Man: Sure. Has anyone stood out? Woman: Two people have strong portfolios, but only one of them can start before the product launch in March. Man: Then I’d meet that person first. Shall I book a room for Thursday? Woman: Please do. And could you invite the head of marketing as well?', p: 'What are the speakers discussing?', opts: ['Launching a website', 'Filling a job opening', 'Moving to a new office', 'Planning a holiday party'], a: 1, ex: '“the applications for the designer position”: đang chọn người cho một vị trí tuyển dụng.' },
+          { t: 'conv', audio: 'Woman: Marco, do you have a minute? Priya and I are looking at the applications for the designer position. Man: Sure. Has anyone stood out? Woman: Two people have strong portfolios, but only one of them can start before the product launch in March. Man: Then I’d meet that person first. Shall I book a room for Thursday? Woman: Please do. And could you invite the head of marketing as well?', p: 'According to the woman, how are the two strong applicants different?', opts: ['Their salary requests', 'Their years of experience', 'Their languages', 'Their availability'], a: 3, ex: '“only one of them can start before the product launch”: khác nhau ở thời điểm có thể bắt đầu làm (availability).' },
+          { t: 'conv', audio: 'Woman: Marco, do you have a minute? Priya and I are looking at the applications for the designer position. Man: Sure. Has anyone stood out? Woman: Two people have strong portfolios, but only one of them can start before the product launch in March. Man: Then I’d meet that person first. Shall I book a room for Thursday? Woman: Please do. And could you invite the head of marketing as well?', p: 'What is the man asked to do?', opts: ['Invite a colleague', 'Review a budget', 'Update a portfolio', 'Postpone a launch'], a: 0, ex: '“could you invite the head of marketing as well?”: head of marketing được nói lại bằng a colleague.' }
+        ] },
+        { skill: 'listening', title: 'Bài phát biểu (Part 4)', note: 'Ba câu hỏi chung một bài nói. Nghe chỗ chuyển ý: before we begin, one change this year.', qs: [
+          { t: 'talk', audio: 'Welcome, everyone, to your first day at Norton Hotels. My name is David, and I’ll be looking after you this week. Before we begin the tour, please make sure you’ve picked up your name badge from the front table. One change this year: you’ll complete the safety course online rather than in a classroom, so you can do it whenever it suits you, as long as it’s finished by Friday. Now, if you’ll follow me, we’ll start in the kitchen.', p: 'Who most likely are the listeners?', opts: ['Hotel guests', 'Safety inspectors', 'New employees', 'Tour operators'], a: 2, ex: '“your first day at Norton Hotels”, lại phải học khóa an toàn trong tuần: người nghe là nhân viên mới.' },
+          { t: 'talk', audio: 'Welcome, everyone, to your first day at Norton Hotels. My name is David, and I’ll be looking after you this week. Before we begin the tour, please make sure you’ve picked up your name badge from the front table. One change this year: you’ll complete the safety course online rather than in a classroom, so you can do it whenever it suits you, as long as it’s finished by Friday. Now, if you’ll follow me, we’ll start in the kitchen.', p: 'What is new this year?', opts: ['A course is taken online.', 'Badges have been redesigned.', 'The kitchen has been moved.', 'The tour lasts a week.'], a: 0, ex: '“you’ll complete the safety course online rather than in a classroom”.' },
+          { t: 'talk', audio: 'Welcome, everyone, to your first day at Norton Hotels. My name is David, and I’ll be looking after you this week. Before we begin the tour, please make sure you’ve picked up your name badge from the front table. One change this year: you’ll complete the safety course online rather than in a classroom, so you can do it whenever it suits you, as long as it’s finished by Friday. Now, if you’ll follow me, we’ll start in the kitchen.', p: 'What will the listeners probably do next?', opts: ['Collect their pay', 'Watch a video', 'Fill in a form', 'Visit the kitchen'], a: 3, ex: '“if you’ll follow me, we’ll start in the kitchen”.' }
+        ] },
+        { skill: 'reading', title: 'Điền câu (Part 5)', note: 'Bốn từ cùng gốc: xem chỗ trống cần loại từ nào. Bốn từ khác nghĩa: tìm từ hay đi cùng.', qs: [
+          { t: 'vocab', p: 'Applicants must submit two letters of ____ with their résumé.', opts: ['recommend', 'recommendation', 'recommended', 'recommending'], a: 1, ex: 'Sau of cần danh từ: letters of recommendation = thư giới thiệu.' },
+          { t: 'vocab', p: 'All staff are expected to ____ with the new safety rules.', opts: ['follow', 'obey', 'comply', 'observe'], a: 2, ex: 'comply with rules = tuân thủ quy định. follow, obey, observe không đi với with.' },
+          { t: 'vocab', p: 'The workshop ____ by Ms. Tran covers customer service skills.', opts: ['led', 'leading', 'leads', 'to lead'], a: 0, ex: 'Mệnh đề rút gọn bị động: The workshop (which is) led by Ms. Tran. Động từ chính của câu là covers.' },
+          { t: 'vocab', p: 'Please register at least one week ____ to guarantee a place.', opts: ['ahead of', 'forward', 'previous', 'in advance'], a: 3, ex: 'one week in advance = trước một tuần. ahead of phải có danh từ theo sau.' }
+        ] },
+        { skill: 'reading', title: 'Điền đoạn (Part 6)', note: 'Chọn từ nối theo quan hệ giữa hai câu: thêm ý, trái ý hay kết quả. Đi thi mỗi đoạn có bốn chỗ trống.', passage: { title: 'Memo: Mentoring program', text: [
+          'To: All department heads',
+          'Our mentoring program will begin its second year in September. Last year, new employees who had a mentor were (1) ____ to stay with the company than those who did not.',
+          'We are (2) ____ looking for twenty experienced staff members to act as mentors. Mentors meet their partner for one hour every two weeks.',
+          '(3) ____ A half-day training session will prepare them for the role.',
+          'Please send the names of interested staff to Human Resources by August 15.'
+        ], vocab: [['mentor', 'người hướng dẫn'], ['department head', 'trưởng phòng'], ['experienced', 'có kinh nghiệm']] }, qs: [
+          { t: 'vocab', p: 'Gap 1', opts: ['likely', 'most likely', 'as likely', 'more likely'], a: 3, para: 2, ex: 'Có than ở sau nên cần so sánh hơn: more likely to stay than.' },
+          { t: 'infer', p: 'Gap 2', opts: ['therefore', 'however', 'otherwise', 'instead'], a: 0, para: 3, ex: 'Chương trình có hiệu quả và sắp chạy tiếp, vì vậy cần thêm người: therefore chỉ kết quả.' },
+          { t: 'infer', p: 'Gap 3', opts: ['The program was cancelled last year.', 'Lunch is served at noon.', 'No previous mentoring experience is required.', 'New employees start in August.'], a: 2, para: 4, ex: 'Câu sau nói có buổi tập huấn để chuẩn bị, nên câu này hợp ý: chưa từng làm mentor cũng được.' }
+        ] },
+        { skill: 'reading', title: 'Đọc hai văn bản (Part 7)', note: 'Có câu phải ghép thông tin của cả hai văn bản: tìm điều kiện ở bài một, đối chiếu ở bài hai.', passage: { title: 'Job advertisement and email', text: [
+          'JOB ADVERTISEMENT. Front Desk Supervisor, Harbor View Hotel. Requirements: at least three years of hotel experience, good spoken English, and willingness to work weekends. Knowledge of a second foreign language is an advantage. Send your résumé to Ms. Grace Lim by October 10.',
+          'EMAIL. To: Grace Lim. From: Quang Vu. Date: October 7.',
+          'Dear Ms. Lim, I would like to apply for the position of Front Desk Supervisor. I have worked at the Riverside Hotel for five years, two of them as a team leader. I speak English every day at work, and I also have an intermediate certificate in Japanese.',
+          'I am currently taking a management course on Saturday mornings. It ends on October 31, and after that I will be free to work on any day of the week. My résumé is attached.'
+        ], vocab: [['supervisor', 'giám sát'], ['willingness', 'sự sẵn lòng'], ['advantage', 'lợi thế'], ['attached', 'đính kèm']] }, qs: [
+          { t: 'detail', p: 'What is required for the position?', opts: ['A management degree', 'Weekend work', 'A second foreign language', 'Experience in sales'], a: 1, ex: '“willingness to work weekends” nằm trong phần Requirements. Ngoại ngữ thứ hai chỉ là lợi thế.' },
+          { t: 'infer', p: 'What gives Mr. Vu an advantage over some other applicants?', opts: ['He lives near the hotel.', 'He has met Ms. Lim before.', 'He has studied Japanese.', 'He can start immediately.'], a: 2, ex: 'Ghép hai văn bản: tin tuyển nói “a second foreign language is an advantage”, còn email nói có chứng chỉ tiếng Nhật.' },
+          { t: 'infer', p: 'What can be inferred about Mr. Vu?', opts: ['He cannot work Saturday mornings until November.', 'He missed the application deadline.', 'He has never led a team.', 'He wants to leave the hotel industry.'], a: 0, ex: '“taking a management course on Saturday mornings. It ends on October 31”: tới hết tháng 10 anh bận sáng thứ Bảy.' }
+        ] }
+      ]
+    },
+    {
+      id: 'mix-toeic-750-1', course: 'toeic-750', exam: 'TOEIC', skill: 'mixed', title: 'Tổng hợp 1: Contracts and suppliers', mins: 35, level: '750',
+      desc: 'Phản hồi câu nói, ý người nói, báo cáo, từ gần nghĩa, suy luận.',
+      blocks: [
+        { skill: 'listening', title: 'Phản hồi câu nói (Part 2)', note: 'Có câu không phải câu hỏi. Chọn câu đáp tự nhiên nhất trong tình huống công việc.', qs: [
+          { t: 'ann', audio: 'Woman: I’m afraid the supplier can’t meet our deadline. Man: A. We’d better look for another one, then. B. They met at a trade fair. C. The line is quite long.', p: 'Choose the best response.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 0, ex: '“We’d better look for another one, then”: another one là nhà cung cấp khác. Câu B dùng lại met, câu C dùng line gần âm với deadline.' },
+          { t: 'ann', audio: 'Man: Didn’t the legal team approve the contract? Woman: A. The contact details are on the website. B. They asked for two changes. C. It’s a four-year degree.', p: 'Choose the best response.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 1, ex: '“They asked for two changes”: còn yêu cầu sửa, tức là chưa duyệt. Câu A dùng contact gần âm với contract.' },
+          { t: 'ann', audio: 'Woman: The invoice doesn’t seem to match our order. Man: A. I watched the match last night. B. In alphabetical order. C. Let me pull up the original request.', p: 'Choose the best response.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 2, ex: '“Let me pull up the original request”: để tôi mở lại yêu cầu ban đầu mà đối chiếu. Câu A, B dùng match và order với nghĩa khác.' }
+        ] },
+        { skill: 'listening', title: 'Ý định người nói (Part 3)', note: 'Ba câu hỏi chung một hội thoại. Câu hỏi ý định: xem câu ngay trước câu được trích.', qs: [
+          { t: 'conv', audio: 'Man: Helen, the packaging company just sent a new quote. They’ve raised the price by twelve percent. Woman: Again? That’s the second increase this year. Man: They say the cost of cardboard has gone up. Should I go ahead and sign the renewal? Woman: Well, our contract doesn’t end until June. Man: Good point. I’ll get quotes from a few other companies first. Woman: Send them to me by the end of the month, and I’ll bring them up at the budget meeting.', p: 'What has the packaging company done?', opts: ['Missed a delivery', 'Increased its price', 'Changed its address', 'Ended a contract'], a: 1, ex: '“They’ve raised the price by twelve percent”: raised = increased.' },
+          { t: 'conv', audio: 'Man: Helen, the packaging company just sent a new quote. They’ve raised the price by twelve percent. Woman: Again? That’s the second increase this year. Man: They say the cost of cardboard has gone up. Should I go ahead and sign the renewal? Woman: Well, our contract doesn’t end until June. Man: Good point. I’ll get quotes from a few other companies first. Woman: Send them to me by the end of the month, and I’ll bring them up at the budget meeting.', p: 'What does the woman mean when she says, “our contract doesn’t end until June”?', opts: ['She is worried about a delay.', 'She made a mistake about a date.', 'She wants to sign immediately.', 'She thinks there is time to compare options.'], a: 3, ex: 'Người đàn ông vừa hỏi có nên ký luôn. Câu đáp ngụ ý chưa cần vội, và anh nói tiếp: “I’ll get quotes from a few other companies first”.' },
+          { t: 'conv', audio: 'Man: Helen, the packaging company just sent a new quote. They’ve raised the price by twelve percent. Woman: Again? That’s the second increase this year. Man: They say the cost of cardboard has gone up. Should I go ahead and sign the renewal? Woman: Well, our contract doesn’t end until June. Man: Good point. I’ll get quotes from a few other companies first. Woman: Send them to me by the end of the month, and I’ll bring them up at the budget meeting.', p: 'What will the woman do at the budget meeting?', opts: ['Present some price quotes', 'Announce her retirement', 'Introduce a new supplier’s staff', 'Ask for more packaging'], a: 0, ex: '“I’ll bring them up at the budget meeting”: them là các báo giá.' }
+        ] },
+        { skill: 'listening', title: 'Báo cáo kinh doanh (Part 4)', note: 'Ba câu hỏi chung một bài nói. Đọc câu hỏi trước để biết cần nghe số liệu hay lý do.', qs: [
+          { t: 'talk', audio: 'Good afternoon. I’ll keep this short, since most of you have already read the quarterly report. Overall sales rose by six percent, which is slightly below our target of eight. Online orders, on the other hand, grew by almost a third. The weak point was our downtown store, where road construction kept customers away for most of the quarter. The city tells us the work will be finished in April. Until then, we’ll be offering free parking behind the store on weekends.', p: 'What does the speaker say about overall sales?', opts: ['They fell slightly.', 'They matched last year’s figures.', 'They grew, but less than planned.', 'They were not included in the report.'], a: 2, ex: '“Overall sales rose by six percent, which is slightly below our target of eight”: có tăng nhưng dưới mục tiêu.' },
+          { t: 'talk', audio: 'Good afternoon. I’ll keep this short, since most of you have already read the quarterly report. Overall sales rose by six percent, which is slightly below our target of eight. Online orders, on the other hand, grew by almost a third. The weak point was our downtown store, where road construction kept customers away for most of the quarter. The city tells us the work will be finished in April. Until then, we’ll be offering free parking behind the store on weekends.', p: 'Why did the downtown store perform poorly?', opts: ['Access was affected by roadwork.', 'It was short of staff.', 'Its prices were too high.', 'It moved to a new location.'], a: 0, ex: '“road construction kept customers away”: road construction = roadwork.' },
+          { t: 'talk', audio: 'Good afternoon. I’ll keep this short, since most of you have already read the quarterly report. Overall sales rose by six percent, which is slightly below our target of eight. Online orders, on the other hand, grew by almost a third. The weak point was our downtown store, where road construction kept customers away for most of the quarter. The city tells us the work will be finished in April. Until then, we’ll be offering free parking behind the store on weekends.', p: 'What will the company do until April?', opts: ['Close a store', 'Provide free weekend parking', 'Reduce online prices', 'Hire a construction firm'], a: 1, ex: '“Until then, we’ll be offering free parking behind the store on weekends”.' }
+        ] },
+        { skill: 'reading', title: 'Từ gần nghĩa, ngữ pháp khó (Part 5)', note: 'Dịch từng từ chưa đủ. Tìm cụm từ cố định và cấu trúc của cả câu.', qs: [
+          { t: 'vocab', p: 'The board requested that the report ____ before the audit.', opts: ['is revised', 'be revised', 'revised', 'will be revised'], a: 1, ex: 'Sau request that dùng động từ nguyên mẫu; report được sửa nên là bị động: be revised.' },
+          { t: 'vocab', p: 'Either party may ____ the agreement with thirty days’ written notice.', opts: ['expire', 'dismiss', 'conclude', 'terminate'], a: 3, ex: 'terminate an agreement = chấm dứt hợp đồng trước hạn. Hợp đồng tự expire (hết hạn); dismiss dùng với nhân viên; conclude an agreement là ký kết.' },
+          { t: 'vocab', p: 'The discount applies ____ the invoice is paid within ten days.', opts: ['provided that', 'nonetheless', 'otherwise', 'in case of'], a: 0, ex: 'Cần liên từ nối hai mệnh đề, nghĩa là với điều kiện: provided that. nonetheless, otherwise là trạng từ; in case of đi với danh từ.' },
+          { t: 'vocab', p: 'Rarely ____ such a detailed proposal from a new supplier.', opts: ['we have received', 'we received', 'have we received', 'we are receiving'], a: 2, ex: 'Rarely đứng đầu câu thì đảo ngữ: have we received.' }
+        ] },
+        { skill: 'reading', title: 'Điền đoạn (Part 6)', note: 'Theo dõi đại từ và mạch ý để chọn câu còn thiếu. Đi thi mỗi đoạn có bốn chỗ trống.', passage: { title: 'Letter to suppliers', text: [
+          'Dear Partner,',
+          'Starting January 1, Orion Foods will use a new online system for all purchase orders. Paper orders will no longer be (1) ____ after that date.',
+          'The system lets you see orders, confirm delivery dates and send invoices in one place. (2) ____ Most of them reported that they were paid several days sooner than before.',
+          'To create your account, follow the instructions enclosed with this letter. (3) ____ you experience any difficulty, our support team will be glad to assist.'
+        ], vocab: [['purchase order', 'đơn đặt hàng'], ['invoice', 'hóa đơn'], ['enclosed', 'gửi kèm']] }, qs: [
+          { t: 'vocab', p: 'Gap 1', opts: ['accepted', 'accepting', 'accept', 'acceptance'], a: 0, para: 2, ex: 'Đơn giấy sẽ không còn được nhận: bị động be accepted.' },
+          { t: 'infer', p: 'Gap 2', opts: ['Our offices will be closed in January.', 'We regret the delay in payment.', 'Paper orders are easier to store.', 'A small group of suppliers tested it this autumn.'], a: 3, para: 3, ex: 'Câu sau có Most of them và they were paid: them phải là một nhóm nhà cung cấp vừa được nhắc tới.' },
+          { t: 'vocab', p: 'Gap 3', opts: ['Unless', 'Whether', 'Should', 'Although'], a: 2, para: 4, ex: 'Should you experience = If you should experience: đảo ngữ thay cho if.' }
+        ] },
+        { skill: 'reading', title: 'Suy luận, hàm ý (Part 7)', note: 'Câu có suggest, imply, most likely: đáp án phải dựa được vào một câu trong bài.', passage: { title: 'Local firm rethinks its supply chain', text: [
+          'For fifteen years, furniture maker Dalton & Reed bought nearly all of its wood from a single supplier abroad. The arrangement was simple and, for the most part, cheap. Then, two winters ago, storms closed a major port for three weeks, and the company’s workshops fell silent.',
+          '“We had orders, we had staff, and we had nothing to build with,” recalls operations director Ana Reed. The company has since signed agreements with four smaller suppliers, two of them within a day’s drive of its main workshop.',
+          'The change has not been free. Ms. Reed estimates that materials now cost about seven percent more. Yet the company has not missed a delivery date in eighteen months, and several hotel chains have become regular clients. “They told us price was not the deciding factor,” she says.',
+          'Dalton & Reed plans to open a second workshop next spring.'
+        ], vocab: [['supply chain', 'chuỗi cung ứng'], ['workshop', 'xưởng'], ['deciding factor', 'yếu tố quyết định']] }, qs: [
+          { t: 'infer', p: 'What does the article suggest happened two winters ago?', opts: ['The company changed its name.', 'Staff went on strike.', 'Production stopped for lack of materials.', 'A workshop was damaged by a storm.'], a: 2, ex: '“the company’s workshops fell silent” và “we had nothing to build with”: có người, có đơn mà hết gỗ. Bão làm đóng cảng, không làm hỏng xưởng.' },
+          { t: 'infer', p: 'Why did the hotel chains most likely choose Dalton & Reed?', opts: ['It delivers on time.', 'It offers the lowest prices.', 'It owns several hotels.', 'It uses imported wood.'], a: 0, ex: '“has not missed a delivery date in eighteen months”, và khách nói “price was not the deciding factor”.' },
+          { t: 'vocab', p: 'The word “regular” in paragraph 3 is closest in meaning to', opts: ['ordinary', 'even', 'polite', 'frequent'], a: 3, ex: 'regular clients = khách mua thường xuyên, gần nghĩa nhất với frequent. ordinary (bình thường) là nghĩa khác của regular.' }
         ] }
       ]
     }
