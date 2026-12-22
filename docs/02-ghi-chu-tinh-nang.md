@@ -1238,3 +1238,9 @@ Anh: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá
 - **Người chỉ học TOEIC**: Sổ câu sai mở đúng khóa TOEIC, không thấy mục Đăng ký thi VSTEP, APTIS (`A.examRegFor`; đã có hồ sơ thì vẫn thấy).
 - **Admin**: Tổng quan đếm buổi, câu của mọi khóa (trước chỉ VSTEP B1); trang từng khóa không còn ghi "0 buổi đã có nội dung" khi mở thẳng bằng link.
 - **Gộp main không còn làm rơi file**: `scripts/kiem-the-script.js` (build.sh gọi) thêm lại thẻ `<script>` bị rơi trong `admin.html`, dừng build khi `dev.html` thiếu.
+
+## Video hướng dẫn trong app (22/12/2026)
+
+- Hai chỗ: đầu trang Hỏi Mentor (nút Xem cách hỏi Mentor) và trang trưởng nhóm câu lạc bộ (nút Xem cách cấp mã). Bấm mở hộp chiếu, có Dừng, Xem lại; không có tiếng; điện thoại dùng bản dọc.
+- Video quay từ app thật, mỗi đêm tự quay lại khi màn đổi (repo web, docs/video.md). Thanh toán không làm video vì trang đã có khối các bước, app ngân hàng mỗi người một khác.
+- Kèm theo: xếp hàng gặp Mentor xong thì màn hình về khối phòng (trước đây trên điện thoại rơi xuống khối trống); ô Gửi video trước ngày ở form trưởng nhóm hiện ngay khi gõ số video.
