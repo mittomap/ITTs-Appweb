@@ -108,7 +108,7 @@
     { const REN = { 'Theo mục tiêu': 'Tư vấn đạt mục tiêu', 'Chọn lộ trình theo mục tiêu': 'Tư vấn đạt mục tiêu', 'Chọn theo mục tiêu': 'Tư vấn đạt mục tiêu', 'Chưa chắc khóa này hợp? Chọn theo mục tiêu, app gợi ý khóa và gói cho bạn': 'Chưa chắc khóa này hợp? Tư vấn đạt mục tiêu: app gợi ý lộ trình và gói cho bạn', 'Mục tiêu của tôi là lộ trình bạn đang học. Theo mục tiêu giúp bạn chọn đầu ra, số tháng học từ ngày thi và thời gian bạn có.': 'Mục tiêu của tôi là lộ trình bạn đang học. Tư vấn đạt mục tiêu giúp bạn chọn đầu ra, số tháng học từ ngày thi và thời gian bạn có.' };
       const ren = (o, ks) => ks.forEach((x) => { if (o && typeof o[x] === 'string' && REN[o[x]]) o[x] = x === 'shopGoalLink' ? 'Tư vấn đạt mục tiêu mới' : x === 'gMoBtn' ? 'Tư vấn lộ trình cho bạn' : REN[o[x]]; });
       if (k === 'GOAL' && isO(v)) ren(v, ['tabName', 'title']);
-      if (k === 'GOAL' && isO(v) && isO(v.text) && v.text.okWhy === 'Bạn có tối đa {co}, chỉ cần {can} là xong trước ngày thi khoảng {du} tuần để ôn.') v.text.okWhy = 'Bạn có tối đa {co} mỗi ngày nhưng chỉ cần học {can}. Như vậy bạn vẫn còn khoảng {du} tuần để ôn trước ngày thi.';
+      if (k === 'GOAL' && isO(v) && isO(v.text) && v.text.okWhy === 'Bạn có tối đa {co}, chỉ cần {can} là xong trước ngày thi khoảng {du} tuần để ôn.') v.text.okWhy = 'Mỗi ngày bạn có {co} nhưng chỉ cần học {can}. Như vậy bạn vẫn còn khoảng {du} tuần để ôn trước ngày thi.';
       /* Cách tăng khả năng đạt làm lại (22/12/2026): Mentor 10 buổi giá lẻ (mặc định cũ) → combo 5 buổi; thêm why / opt / grpName cho mục mặc định; số % mặc định cũ → mới. Mục đã tự sửa thì giữ */
       if (k === 'GOAL' && isO(v) && isA(v.addons) && isO(def) && isA(def.addons)) {
         const D = (id) => def.addons.find((x) => x.id === id) || {};

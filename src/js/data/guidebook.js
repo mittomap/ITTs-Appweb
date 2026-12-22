@@ -37,12 +37,12 @@
           I('Đổi bé bất cứ lúc nào', 'Ở Trang chủ, bạn đổi bé ở ô ngay cạnh lời chào. Tiến độ học không bị ảnh hưởng.', '2|buddy')
         ], 'Khi đổi bé, bạn không mất tiến độ, XP hay danh hiệu.', '#/'),
       P(H, 'Bắt đầu', 'trang-chu', 'Trang chủ: mở app là biết hôm nay học gì',
-        'Mỗi ngày, bạn chỉ cần mở Trang chủ để xem buổi đang học, việc hôm nay, số ngày còn lại tới ngày thi và khả năng đậu mục tiêu.', [
+        'Mỗi ngày, bạn chỉ cần mở Trang chủ để xem buổi đang học, việc hôm nay, số ngày còn lại tới ngày thi và khả năng đạt mục tiêu.', [
           I('Học tiếp', 'Đây là nút lớn nhất trang, bấm vào là tới đúng phần bạn đang học dở.', 'resume'),
           I('Dòng Mentor', 'Dòng này cho biết Mentor đang sẵn sàng (có chấm xanh) hay mấy giờ có mặt lại. Bạn bấm vào để xếp hàng gặp Mentor hoặc nhắn câu hỏi. Nếu gói Mentor đã hết, dòng này dẫn tới các gói Mentor. Nếu chưa có gói, bạn xem được mình còn mấy câu hỏi thử.', 'home-mentor'),
           I('Đếm ngược ngày thi', 'Ô này cho biết còn bao nhiêu ngày tới ngày thi. Nếu bạn chưa đặt ngày thi, ô này nhắc bạn đặt để app chia lộ trình.', 'text:ngày đến'),
           I('Việc hôm nay', 'App chia sẵn việc cần làm mỗi ngày cho tới ngày thi. Bạn bấm Làm ở từng việc, làm xong thì việc đó được đánh dấu. Muốn xem các ngày tới, bạn bấm Xem cả lộ trình.', 'today'),
-          I('Nhà tiên tri', 'Bé đoán khả năng bạn đậu mục tiêu dựa vào điểm làm đề, tiến độ khóa và việc bạn học có đều không. Bấm Dựa vào gì? để xem từng phần.', 'odds'),
+          I('Nhà tiên tri', 'Bé đoán khả năng bạn đạt mục tiêu dựa vào điểm làm đề, tiến độ khóa và việc bạn học có đều không. Bấm Dựa vào gì? để xem từng phần.', 'odds'),
           I('Chọn bé đồng hành', 'Bạn đổi bé học cùng ngay tại đây. Màu của app sẽ đổi theo màu của bé.', 'buddy'),
           I('Menu các khu', 'Menu có Khóa học, Luyện tập, Thi thử, Module khác, Đăng ký thi, Tiến độ, Hồ sơ và Sổ tay hướng dẫn này.', 'nav'),
           I('Chuỗi ngày và XP', 'Ngọn lửa là số ngày bạn học liền nhau, tia sét là tổng XP. Bạn bấm vào để xem lịch học và XP từng ngày.', 'stats'),
@@ -156,7 +156,7 @@
           I('Chọn kỳ thi và kỹ năng', 'App chỉ hiện kỳ thi của khóa bạn đã mua. Nếu học nhiều kỳ thi, bạn có thêm hàng để chọn. Bạn lọc theo Nghe, Đọc, Viết, Nói hoặc Tổng hợp ngay trên danh sách đề.', 'css:#pr-filter'),
           I('Luyện nhanh 5 phút', 'App chọn 5 câu theo dạng bạn còn yếu, rất hợp để giữ chuỗi vào ngày bận. Dòng Nên luyện thêm bên dưới cho biết dạng câu yếu nhất, bạn bấm vào là luyện được ngay. Bảng điểm mạnh, yếu đầy đủ nằm ở trang Tiến độ.', 'daily'),
           I('Thẻ đề', 'Mỗi thẻ ghi thời gian, nội dung, mức độ và điểm cao nhất của bạn. Bấm Bắt đầu để làm.', 'box:Reading mini test 1'),
-          I('Bộ đếm', 'Bình thường app không bấm giờ và bạn xem được đáp án ngay. Nếu muốn làm như đi thi, bạn tích Bộ đếm.', 'timer'),
+          I('Bấm giờ', 'Bình thường app không tính giờ và bạn xem được đáp án ngay. Nếu muốn làm như đi thi, bạn tích ô Bấm giờ.', 'timer'),
           I('Sổ câu sai', 'Các câu sai trong đề luyện nằm ở đây, số bên cạnh là số câu còn sai.', 'text:Sổ câu sai')
         ], '', '#/luyen-tap'),
       P(H, 'Luyện tập', 'luyen-nhanh', 'Luyện nhanh 5 phút',
@@ -251,9 +251,9 @@
           I('Thói quen học', 'Bạn xem được XP 7 ngày qua. Bấm dòng XP hôm nay để xem chi tiết.', 'text:Thói quen học'),
           I('Nhịp học', 'App so thời gian làm bài của bạn với dự kiến, rồi cho biết dạng câu nào bạn làm chậm hoặc làm vội.', 'text:Nhịp học của bạn'),
           I('Lịch sử', '10 bài luyện tập, thi thử gần nhất kèm điểm.', 'text:Lịch sử luyện tập')
-        ], 'App chỉ tính thời gian bạn đang học, không tính lúc bạn mở tab khác hay để máy đó.', '#/tien-do'),
+        ], 'App chỉ tính thời gian bạn đang học, không tính lúc bạn mở tab khác hay để máy không dùng.', '#/tien-do'),
       P(H, 'Lộ trình và tiến độ', 'nha-tien-tri', 'Nhà tiên tri: tỷ lệ đậu dựa vào gì',
-        'Bé đoán khả năng bạn đậu mục tiêu. Bấm Dựa vào gì? để xem bé tính từ đâu và bạn cần cố thêm phần nào.', [
+        'Bé đoán khả năng bạn đạt mục tiêu. Bấm Dựa vào gì? để xem bé tính từ đâu và bạn cần cố thêm phần nào.', [
           I('Tỷ lệ đậu', 'Con số bé đoán cho trình độ mục tiêu.', 'odds'),
           I('Điểm làm đề gần đây', 'Trung bình các bài gần nhất, thi thử tính gấp đôi, so với mốc mục tiêu.', 'text:Điểm làm đề gần đây'),
           I('Tiến độ khóa', 'Số buổi đã xong của khóa đang học.', 'text:Đã xong'),

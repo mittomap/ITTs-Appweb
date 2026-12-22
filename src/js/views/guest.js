@@ -22,7 +22,7 @@
      Zalo không nhận chữ soạn sẵn qua link, nên app chép tóm tắt vào bộ nhớ tạm rồi mở Zalo, khách dán vào. Dùng chung: A.zaloAsk(tóm tắt). */
   A.zaloNo = () => String((A.CONTACT || {}).zalo || '').replace(/\D/g, '');
   A.zaloAsk = (sum, topic) => {
-    if (A.zaloGo) return A.zaloGo(topic || U('zaloTopic', 'Tìm lộ trình'), String(sum || '').split('\n').map((x) => x.replace(/^- /, '')).filter(Boolean)); /* bản dùng chung của trang bán (ghi cả vào admin › Yêu cầu tư vấn) */
+    if (A.zaloGo) return A.zaloGo(topic || U('zaloTopic', 'lộ trình học'), String(sum || '').split('\n').map((x) => x.replace(/^- /, '')).filter(Boolean)); /* bản dùng chung của trang bán (ghi cả vào admin › Yêu cầu tư vấn) */
     const z = A.zaloNo(), txt = U('zaloIntro', 'Chào The Tutors, mình cần tư vấn thêm:') + '\n' + String(sum || '').trim();
     const done = () => { if (A.toast) A.toast(U('zaloCopied', 'App đã chép sẵn các lựa chọn của bạn. Bạn dán vào khung chat Zalo rồi gửi nhé.')); };
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => {}); else done(); } catch (e) { /* bỏ qua */ }
@@ -89,7 +89,7 @@
     const nowB = !ex ? '' : `${X.testing ? '' : opts('now', X.LD.map((l) => [l[0], l[1]]), X.now)}
       ${X.testing ? '' : X.S.nowMode === 'test' && X.S.tested ? `<small class="gl-hint">${esc(U('gfTestHint', 'Bài này chỉ kiểm tra ngữ pháp, từ vựng và đọc hiểu, chưa có Nghe, Viết, Nói. Bạn nên học thử Buổi 1 để xem bài có vừa sức không.'))}</small>` : ''}
       ${X.testing ? '' : X.S.nowMode === 'test' && X.S.tested ? `<p class="gf-tres"><span class="tag t-grn">${icon.check(13)} ${esc(U('gfStart', 'Trình độ ước lượng: {muc}', { muc: (X.LD.find((l) => l[0] === X.S.tested) || [, X.S.tested])[1] }))}${X.f.score ? ' · ' + esc(U('gfScore', 'đúng {s} câu', { s: X.f.score })) : ''}</span> <button type="button" class="btn b-link gf-sub" data-gftest>${esc(sets(ex).length > 1 ? U('gfRetest', 'Làm đề khác') : U('gfRetest1', 'Làm lại'))}</button></p>`
-        : GS().testOn() && sets(ex).length ? `<button type="button" class="btn btn-sm b-o gf-tbtn" data-gftest>${icon.test(15)} ${esc(U('gfTestBtn', 'Chưa chắc? Làm bài kiểm tra {phut} phút', { n: (sets(ex)[0] || []).length, phut: Math.max(3, Math.round((sets(ex)[0] || []).length * 0.4)) }))}</button>` : ''}`;
+        : GS().testOn() && sets(ex).length ? `<button type="button" class="btn btn-sm b-o gf-tbtn" data-gftest>${icon.test(15)} ${esc(U('gfTestBtn', 'Chưa chắc? Làm bài kiểm tra {phut} phút', { n: (sets(ex)[0] || []).length, phut: ((A.GOAL || {}).test || {}).minutes || 5 }))}</button>` : ''}`;
     return row(1, U('gExamQ', 'Bạn thi gì?'), exSeg + why, true)
       + row(2, U('gAdvGoalQ', 'Bạn cần đạt mức nào?'), ex ? opts('goal', X.GL.map((x) => [x[0], x[0], x[1]]), X.goal, true) : '', !!ex)
       + row(3, U('gfWhenQ', 'Bạn cần có chứng chỉ trong bao lâu nữa?'), ex ? opts('when', WHEN(), X.when) : '', !!ex)
@@ -107,14 +107,14 @@
       if (X.when !== '') parts.push(U('zsWhen', 'Thời gian cần có chứng chỉ: {v}', { v: L(WHEN(), X.when) }));
       if (X.now) parts.push(U('zsNow', 'Trình độ hiện tại: {v}', { v: L(X.LD, X.now) + (X.S.nowMode === 'test' && X.f.score ? ' (bài kiểm tra ngắn, đúng ' + X.f.score + ' câu)' : '') }));
       if ([X.goal, X.when, X.now].every((v) => v !== '' && v != null)) { const R = GS().run(Object.assign({}, X.S, { exam: X.ex, goal: X.goal, picks: null, plan: null }));
-        if (R.ok && R.courses.length) { const P = R.plan || {}; parts.push(U('zsPlan', 'App gợi ý: {chang}, khoảng {tuan} tuần{goi}', { chang: R.courses.map((c) => U('gfLeg', 'Chặng {ten}', { ten: stg(c.id) })).join(', '), tuan: R.weeks, goi: !R.cls && R.planPrice ? ', gói ' + (P.months || '') + ' tháng ' + A.money(R.planPrice) : '' })); } }
+        if (R.ok && R.courses.length) { const P = R.plan || {}; parts.push(U('zsPlan', 'App gợi ý: {chang}, khoảng {tuan} tuần{goi}', { chang: U('gfLeg', 'Chặng {ten}', { ten: R.courses.map((c) => stg(c.id)).join(', ') }).replace(/^Chặng/, 'chặng'), tuan: R.weeks, goi: !R.cls && R.planPrice ? ', gói ' + (P.months || '') + ' tháng ' + A.money(R.planPrice) : '' })); } }
     }
     return parts.map((x) => '- ' + x).join('\n');
   }
   function result(X) {
     const left = [X.ex, X.goal, X.when, X.now].filter((v) => v === '' || v == null).length;
     const cam = `<span class="gf-ic">${icon.sparkle(26)}</span>`;
-    if (left) return `<div class="gf-wait">${cam}<b>${esc(U('gfWaitT', 'Lộ trình của bạn sẽ hiện ở đây'))}</b><p class="muted">${esc(U('gfWait', 'Bạn trả lời thêm {n} câu nữa là xem được lộ trình. Bạn không cần để lại số điện thoại.', { n: left }))}</p></div>`;
+    if (left) return `<div class="gf-wait">${cam}<b>${esc(U('gfWaitT', 'Lộ trình của bạn sẽ hiện ở đây'))}</b><p class="muted">${esc(U('gfWait', 'Bạn trả lời {n} câu nữa là xem được lộ trình. Bạn không cần để lại số điện thoại.', { n: left }))}</p></div>`;
     const R = GS().run(Object.assign({}, X.S, { exam: X.ex, goal: X.goal, picks: null, plan: null }));
     if (!R.ok) return `<div class="gf-wait">${cam}<b>${esc(U('gfErrT', 'Chưa tính được lộ trình'))}</b><p class="muted">${esc(U('gfErr', 'App chưa có chặng học cho kỳ thi hoặc mức này. Bạn chọn lại hoặc hỏi tư vấn viên nhé.'))}</p>${A.zaloNo() ? `<button type="button" class="btn b-o" data-gfzalo>${esc(U('gfWhyZalo', 'Hỏi tư vấn viên qua Zalo'))}</button>` : ''}</div>`;
     if (!R.courses.length) return `<div class="gf-wait">${cam}<b>${esc(U('gfHaveT', 'Bạn đã đạt mức này'))}</b><p class="muted">${esc(U('gfHave', 'Trình độ hiện tại của bạn đã bằng mức bạn chọn. Bạn có thể chọn mục tiêu cao hơn, hoặc làm bài kiểm tra để xem lại trình độ.'))}</p>${A.zaloNo() ? `<button type="button" class="btn btn-sm b-o" data-gfzalo>${esc(U('gfWhyZalo', 'Hỏi tư vấn viên qua Zalo'))}</button>` : ''}</div>`;
@@ -207,7 +207,7 @@
       const ses = path.length ? `<section class="stack" aria-labelledby="gt-ses-h"><div class="sec-h"><h2 id="gt-ses-h">${esc(U('gtSesT', 'Buổi học thử theo chặng'))}</h2></div>${fit.length ? '' : `<p class="muted">${esc(U('gtWhich', 'Chưa biết bắt đầu từ chặng nào?'))} <a href="#/">${esc(U('gtWhichA', 'Trả lời 4 câu để app gợi ý'))}</a></p>`}<div class="grid g-3 gt-ses">${path.map((c) => { const s = A.sessionsOf(c.id)[0], d = A.sessionStats(s).done;
         return `<a class="card gt-s" href="${A.url.lesson(s.id)}"><span class="gt-s-ic">${icon.book(20)}</span><span><b>${esc(U('gfLeg', 'Chặng {ten}', { ten: stg(c.id) }))}${fit.includes(c.id) ? ` <span class="tag t-grn">${esc(U('gtFit', 'Trong lộ trình của bạn'))}</span>` : ''}</b><small>${esc(d ? U('gtSesDone', 'Đã học thử Buổi 1') : U('gtSes1', 'Buổi 1: {ten}', { ten: s.title || '' }))}</small></span>${icon.next(16)}</a>`; }).join('')}</div></section>` : '';
       const MD = A.MODULES ? Object.values(A.MODULES) : [];
-      const mods = A.gModsSection ? A.gModsSection(MD, U('gModsTry', 'Thử ngay module luyện thêm'), U('gModsSub2', 'Bạn thử được ngay tại đây mà chưa cần tài khoản. Giá {gia} một module, dùng kèm khóa học còn hạn.', { gia: A.money(A.MODULE_PRICE || 0) })) : '';
+      const mods = A.gModsSection ? A.gModsSection(MD, U('gModsTry', 'Thử ngay module luyện thêm'), U('gModsSub2', 'Bạn thử được ngay tại đây mà chưa cần tài khoản. Mỗi module giá {gia}, dùng được khi bạn có khóa học còn hạn.', { gia: A.money(A.MODULE_PRICE || 0) })) : '';
       return `<section class="gf-head"><div><p class="muted">${esc(U('gtHubS', 'Bạn cứ học thử trước rồi hãy chọn lộ trình, chưa cần tài khoản. Tạo tài khoản miễn phí thì kết quả được lưu lại.'))}</p></div><p class="gf-short"><a href="#/">${esc(U('gtHubFind', 'Chưa biết nên học gì? Tìm lộ trình'))}</a></p></section>
         <div class="gt-hex">${seg}</div>${ses}${tests}${mods}`;
     },

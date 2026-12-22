@@ -200,6 +200,8 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 
 ## 19. Giọng văn The Tutors (17/12/2026, anh gửi skill giọng văn thương hiệu)
 
+**Viết câu nghe tự nhiên (22/12/2026, anh: "đọc nhiều chỗ ghê thật sự"): đọc `docs/12-cach-viet-cau-chu.md`** (10 quy tắc, bảng câu cũ / câu mới, `scripts/cau-chu-test.js` chặn câu cũ).
+
 Áp cho mọi chữ người đọc thấy: app học, admin app, Cổng Mentor, tour, Sổ tay, web giới thiệu. Bản đầy đủ có bảng ví dụ trước/sau: `docs/giong-van.md` của **repo web** (hai bản giữ cùng ý). Skill gốc viết cho blog IELTS: `/mnt/project-files/skills/ielts-the-tutors-voice/SKILL.md`; app, web chỉ lấy tinh thần, không đưa nội dung IELTS vào.
 
 - **Tên thương hiệu của app, web là "The Tutors"**, không dùng "IELTS The Tutors" làm tên thương hiệu. Ngoại lệ cố ý, giữ nguyên: câu nói về nguồn gốc nội dung, trung tâm đứng sau app ("đội ngũ giáo viên IELTS The Tutors biên soạn", khối Uy tín trung tâm), tên fanpage, đường link có chữ `ielts`. Không chắc thì để nguyên và hỏi anh.

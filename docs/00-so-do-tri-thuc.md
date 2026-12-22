@@ -72,7 +72,7 @@ Docs riêng của luồng ghi ở cuối file luồng.
 |---|---|
 | **Trước khi báo xong mọi việc** | **docs/checklist-dong-bo.md** (Danh sách việc kèm theo: đổi X → làm kèm Y → kiểm bằng Z, mẫu báo cáo; web, fanpage ở file cùng tên của repo web) |
 | Mọi việc giao diện (app, admin, Cổng Mentor) | docs/10 (nguyên tắc), docs/09 (cách audit, `float-audit.js`) |
-| Viết, sửa chữ (app, admin, tour, Sổ tay) | docs/10 mục 19 (giọng văn The Tutors) + `docs/giong-van.md` của repo web |
+| Viết, sửa chữ (app, admin, tour, Sổ tay) | **docs/12 (cách viết câu chữ, bảng câu cũ / câu mới)**, docs/10 mục 19 (giọng văn) + `docs/giong-van.md` của repo web; xong chạy `cau-chu-test.js`, `chu-cu.js` |
 | Tìm một tính năng đã làm, lý do, file | docs/02 (`grep -n` theo tên tính năng) |
 | Build, test, đẩy, artifact, CI, sự cố trang trắng, `localStorage` | docs/03 (mục 3, 4, 5, 5a, 8, 9) |
 | Việc dev còn phải triển khai (máy chủ, thanh toán, đăng nhập... theo mức P0 đến P3) | `docs/04-viec-can-trien-khai.md`; việc dở ghi nhanh 17-18/12 (chờ anh chốt kiểu trang Khóa học, đăng nhập demo...) ở `docs/04-viec-dev-con-lam.md` |

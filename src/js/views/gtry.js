@@ -172,7 +172,7 @@
       bx.querySelector('.gt-mask').textContent = w.split('').map((c, j) => (v[j] === c ? c : '_')).join(' ');
       if (v === w) {
         res(inp, `${icon.check(14)} ${esc(w)} = ${esc(W[i][2])}`, true); mark('pic');
-        setTimeout(() => { const j = (i + 1) % W.length; res(inp, j ? '' : esc(T('gtPicEnd', 'Bạn đã gõ hết {n} hình học thử. Bạn vào module để chơi tiếp nhé.', { n: W.length }))); p.dataset.i = j; p.querySelector('.gt-em').textContent = W[j][0]; bx.querySelector('.gt-mask').textContent = W[j][1].replace(/\S/g, '_').split('').join(' '); inp.value = ''; }, 900);
+        setTimeout(() => { const j = (i + 1) % W.length; res(inp, j ? '' : esc(T('gtPicEnd', 'Bạn đã làm xong {n} hình dùng thử. Bạn vào module để luyện tiếp nhé.', { n: W.length }))); p.dataset.i = j; p.querySelector('.gt-em').textContent = W[j][0]; bx.querySelector('.gt-mask').textContent = W[j][1].replace(/\S/g, '_').split('').join(' '); inp.value = ''; }, 900);
       }
     }
   });

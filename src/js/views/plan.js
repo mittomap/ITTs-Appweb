@@ -23,7 +23,7 @@
     if (k === 's') { const s = A.findSession(id); return s && { key, kind: 'learn', ic: 'book', title: `Học Buổi ${s.no}: ${s.title}`, mins: A.pace ? A.pace.mins(s.mins || 45) : s.mins || 45, note: (() => { const c = A.courseOfSession && A.findCourse(A.courseOfSession(s.id)); return c && +c.mins ? (A.UI_TEXT || {}).appPart || 'trên app' : ''; })(), href: A.url.lesson(id), done: () => A.sessionStats(s).done }; }
     if (k === 'p' || k === 'pr') {
       const T = A.PRACTICE.find((x) => x.id === id); if (!T) return null; const m = A.skMeta(T.skill);
-      return { key, kind: T.skill, ic: m.icon, title: `${k === 'pr' ? 'Làm lại đề' : 'Luyện đề'} ${T.skill === 'mixed' ? T.title.charAt(0).toLowerCase() + T.title.slice(1) : m.name + ': ' + T.title}`, mins: T.mins + 5, href: A.url.exam(id), note: T.skill === 'mixed' ? A.uiTx('mixPlan') : T.skill === 'speaking' ? 'Ghi âm và tự chấm' : 'Có bộ đếm, xem nhận xét thời gian sau khi nộp', done: () => tested(id, k === 'pr' ? P().day : null) };
+      return { key, kind: T.skill, ic: m.icon, title: `${k === 'pr' ? 'Làm lại đề' : 'Luyện đề'} ${T.skill === 'mixed' ? T.title.charAt(0).toLowerCase() + T.title.slice(1) : m.name + ': ' + T.title}`, mins: T.mins + 5, href: A.url.exam(id), note: T.skill === 'mixed' ? A.uiTx('mixPlan') : T.skill === 'speaking' ? 'Ghi âm và tự chấm' : 'Có bấm giờ, xem nhận xét về thời gian sau khi nộp', done: () => tested(id, k === 'pr' ? P().day : null) };
     }
     if (k === 'm1' || k === 'm2') {
       const T = A.MOCKS.find((x) => x.id === id); if (!T) return null;
@@ -174,7 +174,7 @@
     if (lastS >= 0) ph.push(['Học nền tảng', 0, lastS, 'Học hết các buổi còn lại của khóa']);
     const p2s = lastS + 1, p2e = firstM > 0 ? firstM - 1 : D.length - 1;
     if (p2e >= p2s) ph.push(['Luyện đề theo kỹ năng', p2s, p2e, 'Ưu tiên kỹ năng đang yếu']);
-    if (firstM >= 0) ph.push(['Thi thử, nước rút', Math.max(firstM, p2s > firstM ? p2s : firstM), D.length - 1, 'Thi thử đủ 4 kỹ năng, xem nhận xét thời gian']);
+    if (firstM >= 0) ph.push(['Thi thử, nước rút', Math.max(firstM, p2s > firstM ? p2s : firstM), D.length - 1, 'Thi thử đủ 4 kỹ năng, xem nhận xét về thời gian làm bài']);
     if (!ph.length) return '';
     return `<div class="pl-ph">${ph.map((p, i) => `<div style="flex:${Math.max(1, p[2] - p[1] + 1)}" class="ph${i}"><i></i><b>${p[0]}</b><small>${short(D[p[1]].d)} – ${short(D[p[2]].d)}</small><small>${p[3]}</small></div>`).join('')}</div>`;
   }
@@ -204,11 +204,11 @@
       const n = T.filter(isDone).length, exam = parse(prof().examDate);
       const sesLeft = MS().filter((s) => !A.sessionStats(s).done).length, mkLeft = vOn() ? A.MOCKS.filter((x) => !x.secs && !tested(x.id)).length : 0;
       const status = pj.over.length
-        ? `<p class="pl-warn">${icon.bulb(15)}<span>Lộ trình đang quá dày: còn <b>${pj.over.length} việc</b> chưa xếp được trước ngày thi. Bạn học tăng lên khoảng <b>${hm(Math.min(240, pj.need))}</b> mỗi ngày, hoặc học thêm ngày trong tuần nhé.</span></p>`
+        ? `<p class="pl-warn">${icon.bulb(15)}<span>Lộ trình đang quá dày, còn <b>${pj.over.length} việc</b> chưa xếp kịp trước ngày thi. Bạn thử tăng lên khoảng <b>${hm(Math.min(240, pj.need))}</b> mỗi ngày, hoặc học thêm một ngày trong tuần nhé.</span></p>`
         : `<p class="pl-ok">${icon.check(15)}<span>Kịp lộ trình với ${hm(pl.mins)} mỗi ngày, ${pl.wd.length} ngày một tuần.</span></p>`;
       /* Thời lượng buổi học đã chỉnh theo nhịp học thật (xem pace.js) */
       const pf = A.pace ? A.pace.factor() : 1;
-      const paceNote = pf !== 1 ? `<p class="pl-miss">${icon.bulb(14)}<span>Thời lượng mỗi buổi được tính theo tốc độ học thật của bạn, khoảng ${hm(A.pace.mins(A.lessonMins(A.myCourse() || A.MAIN_COURSE)))} cho phần học trên app chuẩn ${A.lessonMins(A.myCourse() || A.MAIN_COURSE)} phút của một buổi.</span></p>` : '';
+      const paceNote = pf !== 1 ? `<p class="pl-miss">${icon.bulb(14)}<span>Theo tốc độ học thật của bạn, phần học trên app của mỗi buổi mất khoảng ${hm(A.pace.mins(A.lessonMins(A.myCourse() || A.MAIN_COURSE)))} (mức chuẩn là ${A.lessonMins(A.myCourse() || A.MAIN_COURSE)} phút).</span></p>` : '';
       const week = fut.days.slice(0, 7);
       const dayCard = (o) => `<li class="pl-day${o.rest ? ' rest' : ''}"><div class="pl-dh"><b>${short(o.d)}</b><small>${hm(o.keys.map(task).filter(Boolean).reduce((s, t) => s + t.mins, 0))}</small></div><ul>${o.keys.map(task).filter(Boolean).filter((t) => t.kind !== 'quick').map((t) => `<li><span class="pl-dot k-${t.kind}"></span>${esc(t.title)}</li>`).join('') || '<li class="muted">Luyện nhanh 5 phút</li>'}</ul></li>`;
       return `<section class="pl-hero card pad"><div class="pl-count big"><b>${days}</b><small>ngày đến ngày thi</small></div>

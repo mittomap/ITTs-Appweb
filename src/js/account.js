@@ -87,9 +87,11 @@
   /* Bỏ các vế câu (ngăn bởi , . ;) có chứa tok; vế đứng trước đổi dấu phẩy thành dấu chấm cho câu còn lại tròn nghĩa. Website dùng bản giống hệt (site.js ebDrop) */
   A.ebDrop = (x, tok) => {
     if (!tok || x.indexOf(tok) < 0) return x;
-    const P = x.replace(/([,.;])\s+/g, '$1\u0001').split('\u0001'), K = P.filter((p) => p.indexOf(tok) < 0);
+    const P = x.replace(/([,.;])\s+/g, '$1\u0001').split('\u0001'), has = (p) => p != null && p.indexOf(tok) >= 0;
+    /* Chỉ đổi dấu phẩy thành dấu chấm khi vế ngay sau bị bỏ; câu khác giữ nguyên dấu phẩy */
+    const K = P.map((p, i) => (has(p) ? null : has(P[i + 1]) ? p.replace(/[,;]$/, '.') : p)).filter((p) => p != null);
     if (!K.length) return '';
-    const r = K.map((p) => p.replace(/[,;]$/, '.')).join(' ');
+    const r = K.join(' ').replace(/[,;]$/, '.').replace(/([.] )(\p{Ll})/gu, (_, d, c) => d + c.toUpperCase());
     return r.charAt(0).toUpperCase() + r.slice(1);
   };
   A.early = (at) => {
@@ -251,7 +253,7 @@
   /* Mentor không giới hạn theo tháng: hỏi bài và chữa bài ngắn qua hàng chờ Zoom trong app, không giới hạn số lượt (chấm full đề Viết, Nói là gói Chấm Mock test). Mua riêng thì tính từ ngày mua */
   A.MENTOR_MONTHLY = [
     { id: 'mu1', name: 'Không giới hạn 1 tháng', sub: 'Hỏi bài, chữa bài ngắn khi gọi video với Mentor trong giờ Mentor sẵn sàng, không giới hạn số lượt', price: 500000 },
-    { id: 'mu3', name: 'Không giới hạn 3 tháng', sub: 'Trả một lần, tương đương {moiThang} mỗi tháng · tiết kiệm {tietKiem} · hỏi bài, chữa bài ngắn khi gọi video, không giới hạn số lượt', price: 1350000, best: true }
+    { id: 'mu3', name: '3 tháng, hỏi không giới hạn', sub: 'Trả một lần, tương đương {moiThang} mỗi tháng · tiết kiệm {tietKiem} · hỏi bài, chữa bài ngắn khi gọi video, không giới hạn số lượt', price: 1350000, best: true }
   ];
   /* Hạn dùng buổi Mentor (tháng, sửa trong admin › Khung giờ & phòng Mentor: validMonths) */
   Object.defineProperty(A, 'MENTOR_VALID', { get: () => Math.max(1, +(A.MENTOR_ROOM || {}).validMonths || 6), configurable: true });
@@ -298,7 +300,7 @@
   A.giftMods = () => Math.max(0, +store.get().giftMods || 0);
 
   /* Bạn dùng module được trong bao lâu?, hiện ở cửa hàng và trong module */
-  A.modRuleBox = () => `<div class="mod-rule"><b>Bạn dùng module được trong bao lâu?</b><ul><li>Bạn mua một lần và giữ module vĩnh viễn.</li><li>Dùng được khi bạn còn <b>ít nhất 1 khóa học còn hạn</b>${A.appActive() ? A.account().endWait ? '' : ` (hiện mở đến <b>${A.fmtDate(A.account().end)}</b>)` : ', nên bạn mua module cùng lúc với khóa học'}.</li><li>Khi tất cả khóa đã hết hạn, module sẽ tạm khóa. Bạn gia hạn một khóa bất kỳ là dùng lại được, không cần mua lại module.</li></ul></div>`;
+  A.modRuleBox = () => `<div class="mod-rule"><b>Bạn dùng module được trong bao lâu?</b><ul><li>Bạn mua một lần và giữ module vĩnh viễn.</li><li>Dùng được khi bạn có <b>ít nhất 1 khóa học còn hạn</b>${A.appActive() ? A.account().endWait ? '' : ` (hiện tới <b>${A.fmtDate(A.account().end)}</b>)` : ', nên bạn mua module cùng lúc với khóa học'}.</li><li>Khi tất cả khóa đã hết hạn, module sẽ tạm khóa. Bạn gia hạn một khóa bất kỳ là dùng lại được, không cần mua lại module.</li></ul></div>`;
   /* Nhắc sắp hết hạn / đã hết hạn */
   A.expiryNote = () => {
     const a = A.account(), mods = Object.keys(store.get().modules || {}).filter((k) => store.get().modules[k]).length;
@@ -367,7 +369,7 @@
      Gọi ngay trong lúc bấm (không sau await) để trình duyệt cho mở thẻ mới. Vẫn ghi vào Yêu cầu tư vấn của admin (via: 'zalo') */
   A.zaloNum = () => { const C = A.contact ? A.contact() : A.CONTACT || {}; return String(A.consultCfg().zalo || C.zalo || '').replace(/\D/g, ''); };
   A.consultZalo = () => A.consultCfg().mode !== 'form' && !!A.zaloNum();
-  A.zaloMsg = (topic, lines) => String(A.consultCfg().zaloMsg || 'Chào The Tutors, mình cần tư vấn: {chude}\n{tomtat}').replace(/\\n/g, '\n').replace(/\{chude\}/g, topic || '').replace(/\{tomtat\}/g, (lines || []).filter(Boolean).map((x) => (/^- |:$/.test(x) ? x : '- ' + x)).join('\n')).trim();
+  A.zaloMsg = (topic, lines) => String(A.consultCfg().zaloMsg || 'Chào The Tutors, mình cần tư vấn về {chude}.\n{tomtat}').replace(/\\n/g, '\n').replace(/\{chude\}/g, () => String(topic || '').replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase())).replace(/\{tomtat\}/g, (lines || []).filter(Boolean).map((x) => (/^- |:$/.test(x) ? x : '- ' + x)).join('\n')).trim();
   A.copyText = (t) => { const old = () => { try { const x = document.createElement('textarea'); x.value = t; x.setAttribute('readonly', ''); x.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(x); x.select(); document.execCommand('copy'); x.remove(); } catch (e) { /* bỏ qua */ } };
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(old); else old(); } catch (e) { old(); } };
   /* Tư vấn qua Zalo (anh 22/12/2026: "chưa hiện form mà bấm đã nhảy qua Zalo"): hiện khung tóm tắt trước, chỉ mở Zalo khi học viên bấm "Mở Zalo".
