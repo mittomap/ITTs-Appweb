@@ -1272,7 +1272,7 @@ Quy tắc: docs/10 mục 50. Cách soi: docs/14 mục 4. Bài kiểm: `bo-cuc-te
 
 ## Bài lấy từ OLMS: giữ đủ và trình bày lại (22/12/2026, đêm)
 
-Đối chiếu từng dạng bài, từng thuộc tính của OLMS với app (bảng ở docs/06 mục "Nội dung lấy từ OLMS"), mở bài hai bên đặt cạnh nhau. Quy tắc trình bày: docs/10 mục 51.
+Đối chiếu từng dạng bài, từng thuộc tính của OLMS với app (bảng ở docs/06 mục "Nội dung lấy từ OLMS"), mở bài hai bên đặt cạnh nhau. Quy tắc trình bày: docs/10 mục 52.
 
 - **Thêm vào app:** phiên âm và tranh trọn trên thẻ từ, chữ đỏ chữ xanh trong bài giảng (`rich.js`), lưu ý sau bài mẫu, tiêu chí tự nghe lại của bài đọc to, câu dẫn chứng (`ev`) tô trong bài đọc và lời thoại sau khi chấm, số câu theo đề, từ được hỏi gạch chân sẵn (`rl.asked`), tên đoạn A, B, C (`rl.ten`).
 - **Dạng mới nhận được:** aptisWritingPart4, tableCompletion, sentenceCompletion.

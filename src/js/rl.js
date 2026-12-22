@@ -75,8 +75,8 @@
     });
     return out;
   };
-  /* Đoạn văn i đã gạch chân từ được hỏi và tô câu chứa đáp án (marks: [{ para, text, n, on }]). Từ được hỏi đặt trước, từ cuối đoạn lên đầu đoạn để vị trí không xê dịch */
-  rl.html = (asked, marks) => (t, i) => A.markIn(t, (asked || []).filter((m) => m.para === i).sort((a, b) => b.at - a.at).concat((marks || []).filter((m) => m.para === i)));
+  /* Câu chứa đáp án có sẵn từ được hỏi bên trong thì chỉ tô cả câu. Đoạn văn i đã gạch chân từ được hỏi và tô câu chứa đáp án (marks: [{ para, text, n, on }]). Từ được hỏi đặt trước, từ cuối đoạn lên đầu đoạn để vị trí không xê dịch */
+  rl.html = (asked, marks) => (t, i) => A.markIn(t, (asked || []).filter((m) => m.para === i && !(marks || []).some((x) => x.para === i && x.text.includes(m.text))).sort((a, b) => b.at - a.at).concat((marks || []).filter((m) => m.para === i)));
 
   /* Bài đọc: o = { key, title, paras, num (mặc định có số đoạn), html(text, i) để tô câu trích } */
   /* Số câu khoanh tròn ①…⑳ trong bài: vẽ cùng một cỡ (nhiều phông chỉ có tới ⑨, từ ⑩ nhỏ hẳn) */

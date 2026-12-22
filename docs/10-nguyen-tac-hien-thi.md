@@ -534,8 +534,14 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Trong admin:** việc cần làm và danh sách đứng đầu, phần kỹ thuật (máy chủ, mã, link) gập ở cuối. Cột đầu của bảng là tên người đọc hiểu, mã để cột cuối.
 - Kiểm bằng `node scripts/bo-cuc.js` và người chấm chỉ nhìn ảnh (docs/14 mục 4).
 
-<<<<<<< HEAD
-## 51. Bài đọc, lời thoại, bảng dài trong bài học (22/12/2026, anh: "trên đó có vài chỗ chưa tối ưu, kéo về thì mình tối ưu lại luôn")
+## 51. Lựa chọn đã chọn vẫn phải thấy đủ (22/12/2026, anh: "chỗ này là chọn khoá học quan tâm hả, sao ko hiện hết ra và làm nổi bật lên")
+
+- Câu đã trả lời không thu thành một viên nhỏ có bút chì ("Thi TOEIC ✎"): người lướt không nhận ra đó là chỗ chọn, không biết còn lựa chọn khác.
+- Thay vào đó giữ đủ lựa chọn trên một hàng gọn (nhãn ngắn bên trái, các lựa chọn dạng viên), lựa chọn đang chọn nổi hẳn: nền màu chính, chữ trắng, dấu chọn. Bấm lựa chọn khác là đổi ngay, kết quả tính lại tại chỗ (`row` trong `openView`, CSS `.gx-orow2`, `.gx-pills`).
+- Đổi câu trước thì câu sau không còn hợp phải tự hỏi lại (đổi kỳ thi: hỏi lại mức cần đạt, mức đang có; đổi mức cần đạt thấp hơn mức đang có: hỏi lại mức đang có). Không giữ kết quả cũ.
+- Ngoại lệ: dòng tóm tắt các bước của trang Tư vấn từng bước (`gx-picks`) là thanh tiến độ, câu đang hỏi vẫn hiện đủ lựa chọn; đã rà 22/12, web giới thiệu không có kiểu bút chì này.
+
+## 52. Bài đọc, lời thoại, bảng dài trong bài học (22/12/2026, anh: "trên đó có vài chỗ chưa tối ưu, kéo về thì mình tối ưu lại luôn")
 
 - **Bài đọc và lời thoại tự cuộn trong khung của nó**, cuối khung mờ dần và có "Xem tiếp bên dưới". Không giấu chữ sau nút "Xem thêm".
 - **Câu hỏi luôn trong tầm mắt:** máy tính để cạnh bài đọc; điện thoại chuyển qua lại bằng hai thẻ Bài đọc, Câu hỏi. Bài giảng có đoạn văn kèm từ hai câu hỏi cũng theo cách này, mở vào Bài đọc trước.
@@ -543,11 +549,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Một thứ chỉ có một tên:** đề ghi "đoạn B", "Câu 9" thì trên màn cũng là B, 9; không đánh thêm số thứ hai.
 - **Tranh trên thẻ từ hiện trọn**, không cắt đầu cắt chân, không chồng hình mờ lên. Từ đang học in đậm trong câu ví dụ.
 - **Chữ đỏ, xanh** chỉ để đánh dấu chỗ sai, chỗ đúng trong bài giảng.
-=======
-## 51. Lựa chọn đã chọn vẫn phải thấy đủ (22/12/2026, anh: "chỗ này là chọn khoá học quan tâm hả, sao ko hiện hết ra và làm nổi bật lên")
-
-- Câu đã trả lời không thu thành một viên nhỏ có bút chì ("Thi TOEIC ✎"): người lướt không nhận ra đó là chỗ chọn, không biết còn lựa chọn khác.
-- Thay vào đó giữ đủ lựa chọn trên một hàng gọn (nhãn ngắn bên trái, các lựa chọn dạng viên), lựa chọn đang chọn nổi hẳn: nền màu chính, chữ trắng, dấu chọn. Bấm lựa chọn khác là đổi ngay, kết quả tính lại tại chỗ (`row` trong `openView`, CSS `.gx-orow2`, `.gx-pills`).
-- Đổi câu trước thì câu sau không còn hợp phải tự hỏi lại (đổi kỳ thi: hỏi lại mức cần đạt, mức đang có; đổi mức cần đạt thấp hơn mức đang có: hỏi lại mức đang có). Không giữ kết quả cũ.
-- Ngoại lệ: dòng tóm tắt các bước của trang Tư vấn từng bước (`gx-picks`) là thanh tiến độ, câu đang hỏi vẫn hiện đủ lựa chọn; đã rà 22/12, web giới thiệu không có kiểu bút chì này.
->>>>>>> origin/main
+- **Bài nghe:** mở lời thoại dài trên máy tính thì lời thoại sang cột trái, câu hỏi cột phải. Chấm xong, bấm số câu thì lời thoại tự cuộn tới câu chứa đáp án.
+- **Bảng rộng trên điện thoại:** cột đầu đứng yên khi kéo ngang. Bảng lặp cặp cột (Số, Chữ, Số, Chữ) thì tách thành bảng nhỏ xếp cạnh nhau.
+- **Lời dặn phải làm được trên app:** không có đồng hồ thì ghi "Làm trong 3 phút", không ghi "Bấm giờ"; không nhắc "Bước 2" của nơi khác.
+- Bài kiểm: `node scripts/olms/hien-thi-test.js`.
