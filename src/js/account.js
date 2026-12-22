@@ -143,7 +143,9 @@
   /* Báo giá Trọn bộ P của kỳ thi exam cho tài khoản hiện tại: mua mới, nâng cấp (trừ số đã trả cho khóa lẻ cùng kỳ thi còn hạn), hay đã có Trọn bộ */
   A.bundleQuote = (P, exam) => {
     P = A.planFor(P, exam);
-    const acc = A.account(), path = A.pathOf(exam), mine = acc.items.filter((x) => path.includes(x.cid));
+    const acc = A.account(), path = A.pathOf(exam);
+    /* gói tháng: tính cả khóa nhịp nhanh cũ của kỳ thi (altOf, không nằm trong PATHS) để số tháng mua cộng sau đúng hạn đang có */
+    const mine = acc.items.filter((x) => path.includes(x.cid) || (P.mo && path.includes((A.findCourse(x.cid) || {}).altOf)));
     const has = mine.find((x) => x.bundle === exam && x.left > 0);
     const from = mine.filter((x) => !x.bundle && x.left > 0), credit = from.reduce((t, x) => t + (+(x.paid != null ? x.paid : x.price) || 0), 0);
     const U = from.length ? A.upsellFor(exam) : null, extra = U && U.off ? U.off : 0;
