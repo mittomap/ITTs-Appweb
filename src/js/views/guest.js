@@ -192,7 +192,8 @@
     const RW = R.cls ? R.weeks : (R.ownW || R.weeks);
     const ids = [...new Set(R.courses.map((c) => c.id))], SP = A.goalSplit ? A.goalSplit(Object.assign({}, R, { weeks: RW })) : [], wk = (id) => (SP.find((x) => x.id === id) || {}).weeks;
     const han = (WHEN().find((w) => +w[0] === +R.W) || [, R.W + ' ' + U('gfWeeks', 'tuần')])[1].replace(/^Trong /, '').toLowerCase();
-    const tag = R.tag || 'grn', late = tag === 'red', tight = tag === 'amb', months = Math.max(1, Math.round((R.cls ? R.weeks : (R.ownW || R.weeks)) / 4.33 * 2) / 2);
+    /* Câu kịp / vừa kịp / chưa kịp so với NGÀY THI ở đúng số tuần đang hiện (RW), không so với hạn gói gợi ý: gói gợi ý vốn vừa khít lộ trình, so với nó thì lúc nào cũng "vừa kịp" (22/12/2026) */
+    const bufW = Math.max(0, +((A.GOAL || {}).bufferWeeks != null ? A.GOAL.bufferWeeks : 2)), tag = R.cls || !R.W ? (R.tag || 'grn') : RW > R.W ? 'red' : RW > R.W - Math.min(bufW, Math.floor(R.W / 4)) ? 'amb' : 'grn', late = tag === 'red', tight = tag === 'amb', months = Math.max(1, Math.round((R.cls ? R.weeks : (R.ownW || R.weeks)) / 4.33 * 2) / 2);
     const st = R.kind === 'classLow' ? U('gfVLow', 'Nếu học lớp, bạn cần thêm giờ tự học mỗi ngày.') : !R.W ? U('gxVFree', 'Bạn chưa có ngày thi nên cứ học đều theo số giờ đã chọn.')
       : late && +R.hpd >= Math.max(...HPD().map((x) => +x[0])) ? U('gxVLateMax', 'Nếu học {gio} mỗi ngày, bạn chưa kịp trong {han}. Bạn có thể chọn ngày thi muộn hơn, hoặc hỏi tư vấn viên.', { gio: hpdLbl(R.hpd), han })
       : late ? U('gxVLate', 'Nếu học {gio} mỗi ngày, bạn chưa kịp trong {han}. Bạn có thể tăng giờ học, hoặc chọn ngày thi muộn hơn.', { gio: hpdLbl(R.hpd), han })

@@ -21,7 +21,7 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
   const read = () => p.evaluate(() => { const q = (s) => document.querySelector(s), t = (s) => ((q(s) || {}).innerText || '').trim();
     const r = q('[data-gr="gxmo"]'), m = r ? r.dataset.stops.split(',').map(Number)[+r.value] : null, box = q('.gx-mo');
     return { big: t('.gx-big'), bigs: t('.gx-bigs'), hpdOn: t('.gx-hpd [aria-checked="true"]'), legs: [...document.querySelectorAll('.gx-legs li span')].map((x) => +(x.innerText.match(/\d+/) || [0])[0]),
-      m, gm: box ? +box.dataset.gm : 0, fit: t('.gx-fit'), buy: t('[data-gxbuy]'), mop: (q('.gx-mop') || {}).innerHTML || '', info: t('#gx-mo-info'), back: !!q('[data-gxmo-to]'), cls: !!q('.gx-cls') }; });
+      m, gm: box ? +box.dataset.gm : 0, fit: t('.gx-fit'), buy: t('[data-gxbuy]'), mop: (q('.gx-mop') || {}).innerHTML || '', info: t('#gx-mo-info'), back: !!q('[data-gxmo-to]'), cls: !!q('.gx-cls'), dot: ((q('.gx-st .dot') || {}).className || '').replace(/.*d-/, ''), st: t('.gx-st') }; });
   const show = async (c, stale) => {
     await p.evaluate(([c, stale]) => { localStorage.setItem('itts-goal', JSON.stringify({ exam: c.ex, goal: c.g, nowMode: 'self', now: c.now, whenMode: c.wm, when: c.w, hpd: c.h, pace: 'mid', focus: 'app', tk: {}, gf: { goal: 1, when: 1, now: 1, hpd: 1 } }));
       sessionStorage.clear(); if (stale) sessionStorage.setItem('itts-g-mo-' + c.ex, JSON.stringify({ m: 11, gm: 0 })); location.hash = '#/hoc-thu'; }, [c, stale]);
@@ -36,6 +36,8 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
     check(s.buy.includes(s.m + ' tháng'), `${k}: nút mua "${s.buy}" khác thanh ${s.m}`);
     check(!s.fit || /^Chưa biết/.test(s.fit) || s.fit.startsWith(s.m + ' tháng') || /^Hạn bạn/.test(s.fit), `${k}: câu dưới thanh "${s.fit}" khác thanh ${s.m}`);
     const fw = s.fit.match(/lộ trình (\d+) tuần/); if (fw) check(+fw[1] === W, `${k}: câu nói lộ trình ${fw[1]} tuần, màn ghi ${W} tuần`);
+    /* Câu kịp / vừa kịp / chưa kịp so với ngày thi ở đúng số tuần đang hiện, không so với hạn gói gợi ý (gói gợi ý vừa khít nên lúc nào cũng "vừa kịp") */
+    if (c.wm === 'range' && !s.cls) { const ok = W <= c.w - Math.min(2, Math.floor(c.w / 4)); check(W > c.w ? s.dot === 'red' : ok ? s.dot === 'grn' : s.dot === 'amb', `${k}: ${W} tuần, ngày thi sau ${c.w} tuần mà câu "${s.st}" (${s.dot})`); }
     check(!/dự phòng/.test(s.bigs + s.fit), `${k}: còn "dự phòng" (hai số tuần)`);
     if (s.gm > 1) { /* số gợi ý là số nhỏ nhất đủ: bớt 1 tháng thì phải "chưa đủ" (hoặc còn hạn), không được cũng "vừa" */
       await p.evaluate((m) => { const r = document.querySelector('[data-gr="gxmo"]'); r.value = r.dataset.stops.split(',').map(Number).indexOf(m); r.dispatchEvent(new Event('input', { bubbles: true })); }, s.gm - 1); await p.waitForTimeout(120);
