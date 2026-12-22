@@ -446,7 +446,7 @@
     const A = root.App, { esc, icon } = A, c = !!o.checked, qi = o.qi == null ? '' : o.qi;
     const at = (a, v, extra) => `data-qa="${a}" data-qi="${qi}"${v != null ? ` data-qv="${esc(v)}"` : ''}${extra || ''}`;
     if (X(q)) return X(q).body(q, s, o, qi);
-    if (q.kind === 'mc') return `<div class="opts${ngan(q.opts)}">${(q.opts || []).map((t, i) => { let k = ''; if (c && i === q.a) k = 'good'; else if (c && i === s.pick) k = 'bad'; else if (!c && i === s.pick) k = 'sel'; return `<button class="opt ${k}" ${at('pick', i)} ${c ? 'disabled' : ''}><span class="key">${LET[i]}</span><span>${esc(t)}</span></button>`; }).join('')}</div>`;
+    if (q.kind === 'mc') return `<div class="opts${ngan(q.opts)}">${(q.opts || []).map((t, i) => { let k = ''; if (c && i === q.a) k = 'good'; else if (c && i === s.pick) k = 'bad'; else if (!c && i === s.pick) k = 'sel'; return `<button class="opt ${k}" ${at('pick', i)} ${c ? 'disabled' : ''}><span class="key">${(q.chu || LET)[i]}</span><span>${esc(t)}</span></button>`; }).join('')}</div>`;
     if (q.kind === 'ms') {
       const A2 = arr(q.a);
       return `<p class="qt-hint">${icon.check(14)} Chọn tất cả đáp án đúng${c ? '' : ` · đã chọn ${s.picks.length}`}</p><div class="opts">${(q.opts || []).map((t, i) => { const on = s.picks.includes(i), ok = A2.includes(i); let k = ''; if (c && ok) k = on ? 'good' : 'good miss'; else if (c && on) k = 'bad'; else if (!c && on) k = 'sel'; return `<button class="opt qt-multi ${k}" ${at('tog', i)} role="checkbox" aria-checked="${on}" ${c ? 'disabled' : ''}><span class="key">${on || (c && ok) ? icon.check(16) : ''}</span><span>${esc(t)}</span>${c && ok && !on ? '<em class="qt-miss">Bỏ sót</em>' : ''}</button>`; }).join('')}</div>`;
@@ -509,7 +509,7 @@
     /* điền, chọn từ: đáp án đã nằm ngay cạnh ô nên không chép lại; trắc nghiệm: phương án đúng đã tô xanh, chỉ nhắc chữ cái */
     if (['fill', 'dd'].includes(q.kind)) return `<span>${w && w.r > 0 && w.n > 1 ? esc(root.App.uiTx('ptNo', { dung: w.r, tong: w.n })) + ' ' : ''}${esc(root.App.uiTx('qxNoGap'))}</span>`;
     if (w && w.r > 0 && w.n > 1) return `<span>${esc(root.App.uiTx('ptNo', { dung: w.r, tong: w.n }))} Đáp án đúng: <b>${esc(answerText(q))}</b></span>`;
-    if (q.kind === 'mc' && LET[q.a]) return `<span>Đáp án đúng: <b>${LET[q.a]}</b></span>`;
+    if (q.kind === 'mc' && LET[q.a]) return `<span>Đáp án đúng: <b>${(q.chu || LET)[q.a]}</b></span>`; /* q.chu: chữ của người viết trong bài đọc (A · Thu, C · Priya) */
     return p ? `<span>Bạn đúng <b>${p.right}/${p.total}</b> ý. ${esc((root.App.UI_TEXT || {}).qxFix || 'Đáp án đúng nằm ngay cạnh chỗ sai.')}</span>` : `<span>Đáp án đúng: <b>${esc((q.kind === 'dd' || q.kind === 'fill') && (q.blanks || []).length === 1 ? q.blanks[0][0] : answerText(q))}</b></span>`;
   }
   /* Lời giải không nhắc lại đáp án vừa ghi ở dòng trên: "go → went. Động từ bất quy tắc." chỉ còn "Động từ bất quy tắc." */
@@ -559,11 +559,13 @@
   }
   /* Trang chữ là đề bài (đề thi, thư cần sửa, quiz) thì gọi "Đề bài", còn lại là "Bài giảng" */
   const laDe = (q) => /^[^\p{L}\d]*(đề|thẻ đề|quiz|thư của)(?=[\s:·])/iu.test(q.title || '');
-  const tenGiang = (q) => { const U = root.App.UI_TEXT || {}; return laDe(q) ? U.lsDe || 'Đề bài' : U.lsTheory || 'Bài giảng'; };
+  const tenGiang = (q) => { const U = root.App.UI_TEXT || {}; if (/^[^\p{L}]*Reading\b.{0,20}làm trong/iu.test((q.text || [])[0] || '')) return 'Bài đọc'; return laDe(q) ? U.lsDe || 'Đề bài' : U.lsTheory || 'Bài giảng'; };
   const laGiang = (q) => !!q.plain && !q.audio && (q.qs || []).length > 0 && (q.text || []).join('').length > 450;
   /* Điện thoại chia hai thẻ (bài đọc hoặc bài giảng / câu hỏi)? */
   const haiThe = (q) => { const T = (q.text || []).filter((t) => String(t || '').trim()), n = (q.qs || []).length; return n > 0 && T.length > 0 && (!q.plain || laGiang(q) || (n > 1 && T.filter((t) => /^\[\d+\]\s+/.test(t)).length > 1)); };
   /* Bài đọc / nghe: đoạn gốc + câu hỏi con, bấm câu thì đoạn liên quan sáng lên, thanh số câu */
+  /* Hình trang trí đứng đầu câu lệnh, câu hỏi (✏️, 🎯, 🧭…) không mang nghĩa: bỏ khi vẽ. Hình là nội dung câu hỏi (🍎 = ?) thì giữ */
+  const boHinh = (t) => String(t || '').replace(/^(?:(?:✏️?|🎯|🧭|🎤|🃏|📘|📖|📝|⏱️?|🔍|🚨|🩺|🔊|👂|🚫✅|⚠️?|🙏|😤|🕘|🕙|◷|💡|📌|✅|🎧|💬|🗣️?|🛠️?|🏨|👯|🌧️?)\s*)+(?=[\p{L}\d“"(])/u, '');
   function passage(q, s, o) {
     const A = root.App, { esc, icon, rl } = A, c = !!o.checked, K = o.key || 'qt', all0 = (q.text || []).some((t) => String(t || '').trim()) ? q.text : [], plain = !!q.plain, sc = scriptOf(q), Q0 = q.qs || []; /* chỉ có đoạn nghe: không vẽ ô bài đọc trống; plain = bài giảng, vẽ bằng A.rich */
     /* Bài giảng có in cả bài đọc ("[1] …", "[2] …"): phần đó thành bài đọc thật (nút Đoạn, gạch chân từ được hỏi, tô câu chứa đáp án), lời dặn còn lại nằm trên đầu */
@@ -589,7 +591,7 @@
       /* Gợi ý là một câu riêng trong ngoặc ở cuối đề ("… heart. (Đảo ngữ: cần trợ động từ does.)"): cũng xuống dưới ô điền, đề chỉ còn câu cần làm */
       const gc = !gy && ['fill', 'dd'].includes(x.kind) && x.s ? /^([\s\S]*[.?!”"])\s*\(((?!Ví dụ)[^()]*[à-ỹđ][^()]*)\)\.?$/i.exec(cau(x, i).trim()) : null, de = gc ? gc[1] : cau(x, i), goi = gc ? gc[2] : gy, trong = c && !ok && !done(x, s.sub[i]);
       const nm = BY_K[x.kind] ? BY_K[x.kind].name : '';
-      return `<article class="card eq${x.p && !gy ? '' : ' no-p'}${rl.cur(K, i)}" ${rl.q(K, i, hl)}><div class="eq-h"><h4>${Q.length < 2 && !so ? '' : noi(i) + '. '}${gy ? '' : esc(de)}</h4>${mot && hl == null ? '' : `<div class="rl-acts">${mot || (i && Q[i - 1].kind === x.kind) ? '' : `<span class="tag t-gray">${esc(nm)}</span>${A.hintBtn ? A.hintBtn('kind:' + x.kind) : ''}`}${rl.chip(hl, paras)}</div>`}</div>${x.ctx ? `<div class="sent ctx">${esc(x.ctx)}</div>` : ''}${x.s && !['fill', 'dd', 'hot'].includes(x.kind) ? `<div class="sent">${esc(x.s)}</div>` : ''}${body(x, s.sub[i], { checked: c, qi: i })}${goi ? `<p class="q-sub eq-gy">${esc(((A.UI_TEXT || {}).lsHintLine || 'Gợi ý: {x}').replace('{x}', () => goi))}</p>` : ''}${c ? `<div class="fb ${ok ? 'ok' : trong ? 'skip' : 'no'} qx"><div class="fbs-res">${ok ? icon.check(18) + ' Chính xác' : trong ? `<span>${esc((A.UI_TEXT || {}).lsSkip || 'Chưa làm')}</span>` + (['fill', 'dd'].includes(x.kind) ? '' : noText(x, s.sub[i])) : icon.x(18) + ' ' + noText(x, s.sub[i])}</div>${say ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${rl.so(esc(loiGiai(say, paras.length)))}</p></div>` : ''}</div>` : ''}</article>`;
+      return `<article class="card eq${x.p && !gy ? '' : ' no-p'}${rl.cur(K, i)}" ${rl.q(K, i, hl)}><div class="eq-h"><h4>${Q.length < 2 && !so ? '' : noi(i) + '. '}${gy ? '' : esc(boHinh(de))}</h4>${mot && hl == null ? '' : `<div class="rl-acts">${mot || (i && Q[i - 1].kind === x.kind) ? '' : `<span class="tag t-gray">${esc(nm)}</span>${A.hintBtn ? A.hintBtn('kind:' + x.kind) : ''}`}${rl.chip(hl, paras)}</div>`}</div>${x.ctx ? `<div class="sent ctx">${esc(x.ctx)}</div>` : ''}${x.s && !['fill', 'dd', 'hot'].includes(x.kind) ? `<div class="sent">${esc(x.s)}</div>` : ''}${body(x, s.sub[i], { checked: c, qi: i })}${goi ? `<p class="q-sub eq-gy">${esc(((A.UI_TEXT || {}).lsHintLine || 'Gợi ý: {x}').replace('{x}', () => goi))}</p>` : ''}${c ? `<div class="fb ${ok ? 'ok' : trong ? 'skip' : 'no'} qx"><div class="fbs-res">${ok ? icon.check(18) + ' Chính xác' : trong ? `<span>${esc((A.UI_TEXT || {}).lsSkip || 'Chưa làm')}</span>` + (['fill', 'dd'].includes(x.kind) ? '' : noText(x, s.sub[i])) : icon.x(18) + ' ' + noText(x, s.sub[i])}</div>${say ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${rl.so(esc(loiGiai(say, paras.length)))}</p></div>` : ''}</div>` : ''}</article>`;
     }).join('');
     const side = pre && Q.length && (doc || !(plain && A.richWide(all))), dan = doc && all.length ? danBai(all) : '';
     return `${dan}<div class="q-body qt-pass${side ? ' has-side' : ''}${plain && !doc ? ' qt-plain' : ''}" ${rl.wrap(K)}>${paras.length || giang ? rl.tabs(K, dn, Q.length, giang ? tenGiang(q) : q.audio ? 'Bài nghe, đọc' : 'Bài đọc') : ''}${pre ? `<div class="${plain && !doc ? 'stack ls-gi' : 'sticky'}${!paras.length && !plain && q.audio && Q.length ? ' au-top' + (dai ? ' au-doc' : '') : ''}${paras.length || giang ? ' rl-col-p' : ''}">${pre}</div>` : ''}${Q.length ? `<div class="stack rl-col-q">${mot && (paras.length || plain) ? `<div class="qt-dang"><span class="tag t-gray">${esc((BY_K[Q[0].kind] || {}).name || '')}</span>${A.hintBtn && paras.length ? A.hintBtn('kind:' + Q[0].kind) : ''}</div>` : ''}${nav}${items}</div>` : ''}</div>`;
@@ -660,7 +662,7 @@
     /* Câu cho sẵn (s) đã nằm trong phần làm bài, không in thêm ở đầu thẻ */
     ownsS: (k) => k === 'rd' || ['fill', 'dd', 'hot', 'ar'].includes(k),
     migrate, migrateAll, migrateSessions, fromSpec, fromSpecList, toSpec, toSpecList,
-    noText, exText, khoaBtn, navGo, refocus, err, fresh, done, grade, partial, raw, points, partOn, filled, gapW, mockKinds, soft, ngan, haiThe, tenGiang, isUrl, scriptOf, answerText, userText, est, body, click, input, stop,
+    noText, exText, boHinh, khoaBtn, navGo, refocus, err, fresh, done, grade, partial, raw, points, partOn, filled, gapW, mockKinds, soft, ngan, haiThe, tenGiang, isUrl, scriptOf, answerText, userText, est, body, click, input, stop,
     tokens, gapCount, ddOpts, fillChips, catItems, orderItems, sayScore, mix, norm
   };
   if (typeof module !== 'undefined' && module.exports) { module.exports = qt; require('./qt-them.js')(qt); }
