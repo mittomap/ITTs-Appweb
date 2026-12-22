@@ -34,6 +34,8 @@
     trialSes: 1,
     termOpenEx: 'TOEIC', /* kỳ thi có khóa đang mở dần: thời hạn tính từ ngày mở đủ bài (COURSES[].openDate); cách nhau dấu phẩy, để trống = mọi khóa tính từ ngày mua */
     /* Video tương tác (TOEIC, src/js/views/tvideo.js) */
+    partial: true, /* Chấm từng phần: câu nhiều ý (ghép, điền bảng, sắp xếp đoạn, chọn nhiều...) mỗi ý đúng được tính điểm riêng, ở buổi học, Luyện tập, đề Tổng hợp và Thi thử. Tắt = sai một ý là cả câu sai (docs/02) */
+    partialKeep: 60, /* buổi học: đúng từ bấy nhiêu % số ý thì không mất tim và có XP theo phần (60: câu 3 ý đúng 2 là giữ tim) */
     tvPass: 60, setPass: 70, /* % câu trên mạch chính trả lời đúng ngay lần đầu để tính video là đạt (câu trong đoạn giảng lại không tính) */
     tvOkSecs: 6, /* trả lời đúng: sau bao nhiêu giây video tự chạy tiếp (0 = chờ học viên bấm) */
     tvBrSecs: 3, /* câu trả lời có đoạn giảng riêng: sau mấy giây bài giảng tự chuyển sang đoạn đó (0 = chờ bấm) */
@@ -736,10 +738,10 @@
     loginLead: 'Đăng nhập để mua khóa, giữ tiến độ trên tài khoản và hỏi Mentor.', loginUser: 'Tài khoản hoặc số điện thoại', loginPass: 'Mật khẩu',
     loginWhy_buy: 'Đăng nhập hoặc tạo tài khoản để thanh toán. Đơn đang chọn và tiến độ học thử vẫn giữ nguyên.', loginWhy_mentor: 'Đăng nhập để gửi câu hỏi cho Mentor. Lượt hỏi thử tính theo tài khoản.',
     loginWhy_more: 'Các đề còn lại mở khi bạn có khóa còn hạn của kỳ thi này. Đăng nhập hoặc tạo tài khoản để chọn khóa, phần đã học thử vẫn được giữ.', loginWhy_page: 'Phần này cần tài khoản để lưu tiến độ của bạn. Tạo tài khoản miễn phí, phần đã học thử được giữ lại.',
-    loginWhy_afi: 'Mã đã điền sẵn, tạo tài khoản xong là dùng được ngay.',
+    loginWhy_afi: 'Tạo tài khoản xong là mã được dùng ngay.',
     loginWhy_module: 'Module dùng được khi bạn có tài khoản và một khóa học còn hạn. Đăng nhập để xem module của bạn.',
     signupName: 'Họ và tên', signupPhone: 'Số điện thoại', signupPass: 'Mật khẩu (ít nhất 5 ký tự)', signupNote: 'Tiến độ bạn đã học thử trên máy này được chuyển sang tài khoản mới.',
-    testTryExpP: 'Khóa {ky} của bạn đã hết hạn. Bạn vẫn làm được {luyen} đề luyện dùng thử và mở lại các đề đã làm; gia hạn để mở tất cả.', guestTryNoteP: 'Bạn đang dùng thử {luyen} đề luyện {ky}. Các đề còn lại mở khi bạn có khóa {ky} còn hạn.', loginHint: 'Bản demo: tài khoản demo / 12345', admLoginHint: 'Bản demo: admin / 12345', logoutTitle: 'Đăng xuất?', logoutText: 'Tiến độ vẫn nằm trong tài khoản trên máy này. Đăng nhập lại là thấy đủ.', logoutBtn: 'Đăng xuất', acctTitle: 'Tài khoản', profEditBtn: 'Cập nhật thông tin', profEditDone: 'Xong', profEditNote: 'Sửa xong ô nào, app lưu ngay ô đó.', logoutDraft: 'Bạn còn bài luyện tập làm dở chưa nộp. Bài dở chỉ được giữ trên tab này, đóng tab là mất. Nên nộp bài trước khi đăng xuất.',
+    testTryExpP: 'Khóa {ky} của bạn đã hết hạn. Bạn vẫn làm được {luyen} đề luyện dùng thử và mở lại các đề đã làm; gia hạn để mở tất cả.', guestTryNoteP: 'Bạn đang dùng thử {luyen} đề luyện {ky}. Các đề còn lại mở khi bạn có khóa {ky} còn hạn.', loginHint: 'Bản demo: tài khoản demo / 12345', signupDemo: 'Bản demo, bấm để điền:', signupDemoInfo: 'Thông tin thử', signupDemoCode: 'Mã kích hoạt thử', admLoginHint: 'Bản demo: admin / 12345', logoutTitle: 'Đăng xuất?', logoutText: 'Tiến độ vẫn nằm trong tài khoản trên máy này. Đăng nhập lại là thấy đủ.', logoutBtn: 'Đăng xuất', acctTitle: 'Tài khoản', profEditBtn: 'Cập nhật thông tin', profEditDone: 'Xong', profEditNote: 'Sửa xong ô nào, app lưu ngay ô đó.', logoutDraft: 'Bạn còn bài luyện tập làm dở chưa nộp. Bài dở chỉ được giữ trên tab này, đóng tab là mất. Nên nộp bài trước khi đăng xuất.',
     guestWallTitle: 'Đăng nhập để dùng phần này', guestLockBtn: 'Mở khi có khóa còn hạn', guestLockTag: 'Cần tài khoản', coLoginBtn: 'Đăng nhập để thanh toán', guestTryNote: 'Bạn đang dùng thử {luyen} đề luyện, {thithu} đề thi thử {ky}. Các đề còn lại mở khi bạn có khóa {ky} còn hạn.', guestLockLine: 'Mở khi có khóa còn hạn', guestLockPaid: 'Mở khi mua lộ trình', guestMore: '+{n} {dv} nữa · mở khi có khóa còn hạn', guestMorePaid: '+{n} {dv} nữa · mở khi mua lộ trình', guestLessonSub: 'Học thử Buổi 1, chưa cần tài khoản', guestFmt: 'Cấu trúc đề',
     /* Trang chủ của khách: {khoa} = khóa học thử, {kythi} = kỳ thi, {thithu} {luyen} = số đề khách làm thử (Quy tắc học) */
     gEyebrow: 'Chào bạn', gHeroTitle: 'Học thử Buổi 1 miễn phí trước khi mua', gExamQ: 'Bạn thi gì?', gUnsure: 'Chưa rõ', gPick: 'Chọn kỳ thi để xem buổi học thử và các khóa phù hợp.',
@@ -768,6 +770,8 @@
     /* Dạng câu hỏi thêm (src/js/qt-them.js) */
     qxReuse: 'Một mục có thể dùng nhiều lần.', qxFirst: 'câu cho sẵn', qxNext: 'Bấm câu tiếp theo ở dưới', qxSample: 'Bài mẫu', qxPicN: 'Tranh {n}',
     qxWc: '{n} từ, đề yêu cầu {a} đến {b}', qxWcMin: '{n} từ, đề yêu cầu từ {a}', qxMwDone: 'Bài mẫu hiện dưới từng ô để bạn so.', qxRdDone: 'Nghe giọng mẫu rồi nghe lại bài của bạn để so.', qxFix: 'Đáp án đúng ghi ngay cạnh chỗ sai.',
+    ptTitle: 'Đúng {dung}/{tong} ý', ptKeep: 'Xem lại {con} ý còn lại nhé.', ptLost: 'Dưới {moc}% số ý nên mất 1 tim. Xem lại {con} ý còn lại nhé.', ptEach: 'Xem lời giải từng câu ở trên.', ptNo: 'Bạn đúng {dung}/{tong} ý.', ptBook: 'Đúng {dung}/{tong} ý',
+    ptEnd: 'Thêm {n} hoạt động đúng một phần, tính ra {pct}%.',
     qxStart: 'Bắt đầu', qxAsk: 'Đang mở micro…', qxSkip: 'Nói luôn', qxStop: 'Dừng', qxAgain: 'Làm lại', qxIdle: 'Bạn có {b} để nói.', qxIdleP: 'Có {a} chuẩn bị, rồi {b} để nói.', qxAskX: 'Trình duyệt hỏi quyền dùng micro thì bấm Cho phép.',
     qxPrepX: 'Đang chuẩn bị, hết giờ app tự chuyển sang phần nói.', qxGoX: 'Đang ghi âm, bạn nói to nhé.', qxEndX: 'Nghe lại bài của bạn, tự chấm theo các ý dưới đây.', qxGoN: 'Bạn nói to nhé, đồng hồ đang chạy.', qxShort: 'Bạn mới nói rất ngắn. Bấm Làm lại để nói tiếp nhé.', qxEndN: 'Hết giờ. Bạn tự chấm theo các ý dưới đây.', qxNoMic: 'Chưa ghi âm được trên máy này. Bạn cứ nói to theo đồng hồ rồi tự chấm.',
     /* Video tương tác (src/js/views/tvideo.js) */
@@ -805,7 +809,7 @@
     mixDoing: 'Đang làm', mixOkOf: 'Đúng {dung}/{tong}', mixSelf: 'Đã làm', mixSkip: 'Bỏ qua', mixSkipped: 'Còn {n} phần Viết, Nói bạn bỏ qua.', mixLast: 'Kết quả lần trước: {diem}/10', spkSkip: 'Bạn chưa nói câu nào', mixWeak: 'Nên xem lại {phan}.', mixRedoPartAsk: 'Làm lại phần này?', mixRedoPartText: 'Câu trả lời của phần này sẽ được xóa. Làm xong, app ghi thêm một kết quả mới; kết quả cũ và Sổ câu sai vẫn giữ.', spkDone: 'So câu trả lời của bạn với câu mẫu theo 3 tiêu chí: trôi chảy, từ vựng, ngữ pháp.',
     mixPartDone: 'Xong phần này', mixNext: 'Sang {phan}', mixEnd: 'Xem kết quả cả đề', mixBack: 'Về các phần của đề', mixRedoPart: 'Làm lại phần này', mixRedoAll: 'Làm lại cả đề', mixOther: 'Đề khác',
     mixSample: 'Bài mẫu hiện sau khi bạn bấm Xong phần này.', mixShort: 'Mới viết {n}/{min} từ. Bấm lần nữa để xong phần này',
-    mixResult: 'Điểm tính trên {tong} câu app chấm được. Phần Viết, Nói bạn so với bài mẫu.', mixAll: 'Bạn đã làm xong cả đề', mixPlan: 'Làm từng phần, không bấm giờ',
+    mixResult: 'Điểm tính trên phần app chấm được. Phần Viết, Nói bạn so với bài mẫu.', mixAll: 'Bạn đã làm xong cả đề', mixPlan: 'Làm từng phần, không bấm giờ',
     mixRedoAsk: 'Làm lại cả đề từ đầu?', mixRedoText: 'Các câu trả lời của lần này sẽ được xóa. Điểm đã lưu và Sổ câu sai vẫn giữ.',
     bestLabel: 'Nên chọn',
     tabOwned: 'Đã sở hữu', tabsAria: 'Nhóm khóa học', /* trang Khóa học: tab đầu (chỉ hiện khi đã có khóa) và tên thanh tab cho trình đọc màn hình */
@@ -870,7 +874,7 @@
     { page: 'course', at: 'course-tabs', title: 'Thông tin khóa', text: 'Mục tiêu, cấu trúc đề và thang điểm của khóa xem ở các tab này.', mood: 'think', on: true },
     { page: 'course', at: 'wrongbook', title: 'Sổ câu sai', text: 'Câu làm sai trong các buổi tự vào đây. Làm lại tới khi đúng để nhớ lâu.', mood: 'think', on: true },
 
-    { page: 'lesson', at: 'lesson-prog', title: 'Tiến trình phần học', text: 'Mỗi ô là một hoạt động: xanh là đúng, hồng là sai. Phần dài thì chỉ hiện các số quanh hoạt động đang làm, bấm … để xem số trước hoặc sau. Mỗi phần có 5 tim, sai mất 1 tim.', mood: 'think', on: true },
+    { page: 'lesson', at: 'lesson-prog', title: 'Tiến trình phần học', text: 'Mỗi ô là một hoạt động: xanh là đúng, vàng là đúng một phần, hồng là sai. Phần dài thì chỉ hiện các số quanh hoạt động đang làm, bấm … để xem số trước hoặc sau. Mỗi phần có 5 tim, sai mất 1 tim.', mood: 'think', on: true },
     { page: 'lesson', at: 'lesson-nav', title: 'Danh sách buổi và phần', text: 'Bấm để chuyển phần. Mình gợi ý làm lần lượt, đúng từ {pct}% rồi sang phần sau. Muốn làm trước thì cứ bấm vào phần đó, mình hỏi một câu rồi mở cho bạn.', mood: 'ok', on: true },
     { page: 'lesson', at: 'lesson-notes', title: 'Sổ tay của buổi', text: 'Từ mới, ngữ pháp và câu sai của buổi này gom ở đây để ôn lại.', mood: 'ok', on: true },
     { page: 'lesson', at: 'ask-mentor', title: 'Mới: Hỏi Mentor câu này', text: 'Đọc giải thích rồi vẫn chưa hiểu? Bấm nút này ngay trên câu: câu hỏi tự kèm buổi, câu và đáp án bạn chọn. Nhắn câu hỏi, hoặc xếp hàng gọi video với Mentor trong giờ Mentor sẵn sàng. Nút này cũng có ở đề Luyện tập, Luyện nhanh và màn xem lại sau khi nộp bài thi thử.', mood: 'combo', on: true },

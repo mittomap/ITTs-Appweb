@@ -109,9 +109,11 @@
     const isT = (q) => A.qIsT(q);
     const ans = (q, i) => (isT(q) ? !!picks[i] && A.qt.done(q, picks[i]) : picks[i] != null);
     const ok = (q, i) => A.qRight(q, picks[i]);
+    const pts = () => A.setPts(T.qs, picks); /* điểm theo ý đúng (chấm từng phần) */
     const nAns = () => T.qs.filter(ans).length;
     const shown = (q, i) => (isT(q) ? !!chk[i] : picks[i] != null);
-    const resOf = (q, i) => (done ? (!ans(q, i) ? 'skip' : ok(q, i) ? 'good' : 'bad') : pm && shown(q, i) && ans(q, i) ? (ok(q, i) ? 'good' : 'bad') : null);
+    const resOf = (q, i) => (done ? (!ans(q, i) && !A.qPts(q, picks[i]).r ? 'skip' : grOf(q, i)) : pm && shown(q, i) && ans(q, i) ? grOf(q, i) : null);
+    const grOf = (q, i) => (ok(q, i) ? 'good' : A.qPts(q, picks[i]).r > 0 ? 'some' : 'bad');
     /* Các câu chung một đoạn nghe (TOEIC Part 3, 4...): ô nghe ghi rõ dùng chung, lời thoại chỉ hiện khi đã làm hết nhóm để không lộ đáp án câu sau */
     const same = (q) => T.qs.map((x, k) => (x.audio === q.audio ? k : -1)).filter((k) => k >= 0);
     const auName = (q, i) => { const g = same(q); return g.length > 1 ? A.uiTx('auShared', { tu: g[0] + 1, den: g[g.length - 1] + 1 }) : `Đoạn ${i + 1}`; };
@@ -136,11 +138,11 @@
     }
     function result() {
       if (!done || !T.qs) return '';
-      const right = T.qs.filter(ok).length, s10 = Math.round(right / T.qs.length * 20) / 2;
+      const { r: right, n: total, u } = pts(), skip = T.qs.reduce((t, q, i) => t + (u === 'ý' && isT(q) ? A.qt.raw(q, null).n - A.qt.filled(q, picks[i]) : ans(q, i) ? 0 : 1), 0), s10 = Math.round(right / (total || 1) * 20) / 2;
       const g = {}; T.qs.forEach((q, i) => { if (!ok(q, i)) { const t = A.qtype(T, q); g[t] = (g[t] || 0) + 1; } }); const wk = Object.keys(g).sort((x, y) => g[y] - g[x])[0];
-      if (host) return host.result({ right, total: T.qs.length, say: A.rl.say({ right, total: T.qs.length, skip: T.qs.filter((q, i) => !ans(q, i)).length }) });
-      const say = A.rl.say({ right, total: T.qs.length, skip: T.qs.filter((q, i) => !ans(q, i)).length, weak: v35 && wk && g[wk] > 1 && A.QTYPES[wk] ? A.QTYPES[wk].name : '' });
-      return A.clk.note(A.clk.sum([clk])) + `<section class="card pad score rl-score"><div><div class="eyebrow">Kết quả</div><div class="big">${s10.toFixed(1)}<small style="font-size:20px;color:var(--mute)">/10</small></div><p class="muted">Đúng ${right}/${T.qs.length} câu${v35 ? ` · ${/^Chưa/.test(A.vstepLevel(s10)) ? A.vstepLevel(s10).toLowerCase() : 'ước tính ' + A.vstepLevel(s10)} (đề rút gọn chỉ mang tính tham khảo)` : ' (đề rút gọn, điểm quy về thang 10 chỉ để theo dõi tiến bộ)'}</p>${v35 ? A.typeBreak(T, picks) : ''}${say}</div><div class="chips" style="margin-left:auto">${A.wbook ? A.wbook.link('p', T.id) : ''}<button class="btn b-o" data-act="again">Làm lại</button><a class="btn b-r" href="#/luyen-tap">Đề khác</a></div></section>` + (pm ? '' : A.tm.practice(T, tmr, picks, left));
+      if (host) return host.result({ right, total, u, say: A.rl.say({ right, total, u, skip }) });
+      const say = A.rl.say({ right, total, u, skip, weak: v35 && wk && g[wk] > 1 && A.QTYPES[wk] ? A.QTYPES[wk].name : '' });
+      return A.clk.note(A.clk.sum([clk])) + `<section class="card pad score rl-score"><div><div class="eyebrow">Kết quả</div><div class="big">${s10.toFixed(1)}<small style="font-size:20px;color:var(--mute)">/10</small></div><p class="muted">Đúng ${right}/${total} ${u}${v35 ? ` · ${/^Chưa/.test(A.vstepLevel(s10)) ? A.vstepLevel(s10).toLowerCase() : 'ước tính ' + A.vstepLevel(s10)} (đề rút gọn chỉ mang tính tham khảo)` : ' (đề rút gọn, điểm quy về thang 10 chỉ để theo dõi tiến bộ)'}</p>${v35 ? A.typeBreak(T, picks) : ''}${say}</div><div class="chips" style="margin-left:auto">${A.wbook ? A.wbook.link('p', T.id) : ''}<button class="btn b-o" data-act="again">Làm lại</button><a class="btn b-r" href="#/luyen-tap">Đề khác</a></div></section>` + (pm ? '' : A.tm.practice(T, tmr, picks, left));
     }
     function body() {
       if (T.skill === 'reading' && T.passage) {
@@ -194,7 +196,7 @@
     }
     function submit(auto) {
       stop(); done = true; if (host) saveDraft(); else sessionStorage.removeItem(DK);
-      if (T.qs) { const right = T.qs.filter(ok).length, s10 = Math.round(right / T.qs.length * 20) / 2; T.qs.forEach((q, i) => { if (!pm || (isT(q) && !chk[i] && ans(q, i))) A.recordQ(T, i, ok(q, i), picks[i]); }); /* không bấm giờ: câu trắc nghiệm đã ghi lúc chọn; câu điền gõ rồi mà quên bấm Kiểm tra thì ghi lúc nộp */ if (!host) A.weakNudge(); if (host) host.done(); else store.addTest({ id: T.id, title: T.title + (pm ? '' : ' (có bộ đếm)'), skill: T.skill, score10: s10, flags: A.clk.sum([clk]) }); store.addXP(right * A.xpRule('practiceQ')); }
+      if (T.qs) { const { r: right, n: total, f } = pts(), s10 = Math.round(right / (total || 1) * 20) / 2; T.qs.forEach((q, i) => { if (!pm || (isT(q) && !chk[i] && ans(q, i))) A.recordQ(T, i, ok(q, i), picks[i]); }); /* không bấm giờ: câu trắc nghiệm đã ghi lúc chọn; câu điền gõ rồi mà quên bấm Kiểm tra thì ghi lúc nộp */ if (!host) A.weakNudge(); if (host) host.done(); else store.addTest({ id: T.id, title: T.title + (pm ? '' : ' (có bộ đếm)'), skill: T.skill, score10: s10, flags: A.clk.sum([clk]) }); store.addXP(Math.floor(f * A.xpRule('practiceQ') + 1e-6)); }
       else { if (host) host.done(); else store.addTest({ id: T.id, title: T.title, skill: T.skill, words: A.words(text), flags: A.clk.sum([clk]) }); store.addXP(A.xpRule('practiceSubmit')); }
       if (!host && T.skill !== 'speaking') { saveLast(T, { pm: pm ? 1 : 0, left, clk, picks, text, checks, tmr }); store.save(); }
       if (auto) A.toast('Hết giờ, bài đã được nộp.');

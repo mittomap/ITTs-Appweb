@@ -8,7 +8,7 @@
   /* Ngắt dòng theo bề rộng; quá số dòng thì thu nhỏ chữ dần */
   const fit = (g, text, w, size, min, maxLines, weight, maxH) => { for (let s = size; ; s -= 2) { g.font = font(weight, s); const L = []; let ln = ''; String(text).split(/[ \n]+/).forEach((x) => { const t = ln ? ln + ' ' + x : x; if (ln && g.measureText(t).width > w) { L.push(ln); ln = x; } else ln = t; }); if (ln) L.push(ln);
     if (L.length <= maxLines && (!maxH || L.length * s * 1.18 <= maxH) && L.every((l) => g.measureText(l).width <= w)) return { L, s }; if (s <= min) { if (L.length > maxLines) { L.length = maxLines; L[maxLines - 1] += '…'; } return { L, s }; } } };
-  const vars = (g, club) => ({ clb: club, khoa: F.names(g.cids), thang: g.months, giam: g.pct, ma: F.show(g.c), han: F.dmy(g.until) });
+  const vars = (g, club) => ({ clb: club, khoa: F.names(g.cids, g.pct), thang: g.months, giam: g.pct, ma: F.show(g.c), han: F.dmy(g.until) });
   /* Trả về canvas. g: suất như máy chủ trả ({ c, cids, one, months, pct, until }) */
   const draw = async (g, club) => {
     const v = vars(g, club), t = (k) => F.tx(k, v), free = g.pct >= 100;
@@ -30,7 +30,7 @@
     /* Nửa trên: ai gửi, khóa gì, được gì */
     let y = Y + 236; c.fillStyle = RED; c.font = font(700, 30); c.fillText(t('vcTitle').toUpperCase(), L, y); y += 50; const from = fit(c, t('vcFrom'), IW, 36, 26, 2, 500); c.fillStyle = MUTE; from.L.forEach((l) => { c.fillText(l, L, y); y += from.s * 1.3; }); y -= from.s * 0.35;
     if (g.one && g.cids.length > 1) { c.font = font(700, 34); c.fillStyle = INK; c.fillText(t('vcPick'), L, y + 28); y += 62; }
-    const gy = Y + CUT - 134, name = fit(c, g.cids.map((id) => F.names([id]).replace(/ /g, '\u00a0')).join(', '), IW, 110, 30, 4, 700, gy - 14 - y); y += name.s * 0.9; c.fillStyle = INK; name.L.forEach((l) => { c.fillText(l, L, y); y += name.s * 1.18; });
+    const gy = Y + CUT - 134, name = fit(c, F.units({ cids: g.cids, pct: g.pct }).map((u) => u.name.replace(/ /g, '\u00a0')).join(', '), IW, 110, 30, 4, 700, gy - 14 - y); y += name.s * 0.9; c.fillStyle = INK; name.L.forEach((l) => { c.fillText(l, L, y); y += name.s * 1.18; });
     const gift = fit(c, t(free ? 'vcFree' : 'vcOff'), IW - 72, 44, 28, 1, 700), gw = c.measureText(gift.L[0]).width + 72; c.fillStyle = '#FDECEC'; c.beginPath(); c.moveTo(L + 42, gy); c.arcTo(L + gw, gy, L + gw, gy + 84, 42); c.arcTo(L + gw, gy + 84, L, gy + 84, 42); c.arcTo(L, gy + 84, L, gy, 42); c.arcTo(L, gy, L + gw, gy, 42); c.fill(); c.fillStyle = '#B4141F'; c.fillText(gift.L[0], L + 36, gy + 42 + gift.s * 0.36);
     /* Nửa dưới: QR, mã, cách dùng */
     const Q = 372, qy = Y + CUT + 46; A.qrDraw(c, F.link(g.c), L - 26, qy - 10, Q, INK); const TX = L + Q + 12, TW = X + w - 48 - TX;
@@ -60,7 +60,7 @@
     const file = () => new File([blob], fname(g), { type: 'image/png' }), can = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [file()] })); } catch (e) { return false; } };
     try { blob = await blobOf(g, club); } catch (e) { A.toast('Chưa tạo được ảnh voucher. Bạn chép lời nhắn để gửi nhé.', { type: 'err' }); return; }
     url = URL.createObjectURL(blob); const share = can(), touch = matchMedia('(pointer: coarse)').matches, el = document.createElement('div');
-    el.className = 'dlg-back'; el.innerHTML = `<section class="dlg vc-dlg" role="dialog" aria-modal="true" aria-labelledby="vc-t"><button type="button" class="dlg-x" data-vc="x" aria-label="Đóng">×</button><h2 id="vc-t">${o.demo ? 'Xem thử voucher' : 'Voucher ' + F.show(g.c)}</h2><img class="vc-img" src="${url}" width="${W}" height="${H}" alt="Voucher ${esc(F.names(g.cids))}, mã ${F.show(g.c)}, có mã QR mở khóa">
+    el.className = 'dlg-back'; el.innerHTML = `<section class="dlg vc-dlg" role="dialog" aria-modal="true" aria-labelledby="vc-t"><button type="button" class="dlg-x" data-vc="x" aria-label="Đóng">×</button><h2 id="vc-t">${o.demo ? 'Xem thử voucher' : 'Voucher ' + F.show(g.c)}</h2><img class="vc-img" src="${url}" width="${W}" height="${H}" alt="Voucher ${esc(F.names(g.cids, g.pct))}, mã ${F.show(g.c)}, có mã QR mở khóa">
       <div class="vc-act">${share && !o.demo ? `<button type="button" class="btn b-r" data-vc="share">${icon.share(16)} ${esc(F.tx('vcShare'))}</button>` : ''}<button type="button" class="btn ${share && !o.demo ? 'b-o' : 'b-r'}" data-vc="save">${esc(F.tx('vcSave'))}</button>${o.demo ? '' : `<button type="button" class="btn b-o" data-vc="msg">${icon.copy(15)} Chép lời nhắn</button>`}</div>${o.demo ? '<p class="muted afi-help">Mã và link trong ảnh này chỉ để xem, không dùng được.</p>' : `<p class="muted afi-help">${esc(F.tx(share ? 'vcTipTouch' : touch ? 'vcTipHold' : 'vcTip'))}</p>`}</section>`;
     const prev = document.activeElement, end = () => { el.remove(); document.removeEventListener('keydown', key, true); window.removeEventListener('hashchange', end); setTimeout(() => URL.revokeObjectURL(url), 8000); if (prev && prev.isConnected) prev.focus({ preventScroll: true }); };
     const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); end(); return; } if (e.key !== 'Tab') return; const B = [...el.querySelectorAll('button')], a = B[0], z = B[B.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } };
@@ -69,5 +69,23 @@
       else if (k === 'share') { const m = F.message(g, club); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(m).catch(() => {}); try { await navigator.share({ files: [file()], text: m }); done(); A.toast('Chưa thấy link trong tin nhắn thì dán lời nhắn vào cùng cuộc trò chuyện nhé, lời nhắn đã được chép sẵn.', { long: true }); } catch (er) { if (!er || er.name !== 'AbortError') A.toast('Máy không mở được bảng chia sẻ. Bạn tải ảnh rồi gửi nhé.', { type: 'warn' }); } } });
     document.addEventListener('keydown', key, true); window.addEventListener('hashchange', end); document.body.appendChild(el); (el.querySelector('.vc-act .btn') || el).focus({ preventScroll: true });
   };
-  A.voucher = { draw, blobOf, open, saveAll };
+  /* Điện thoại có bảng chia sẻ nhận file: gửi nhiều voucher một lần. Zalo, Messenger nhận tối đa khoảng 10 ảnh mỗi lượt nên chia nhóm 10; mỗi nhóm một nút */
+  const PER = 10;
+  const canMany = () => { try { return matchMedia('(pointer: coarse)').matches && !!navigator.canShare && navigator.canShare({ files: [new File([new Uint8Array(8)], 'a.png', { type: 'image/png' })] }); } catch (e) { return false; } };
+  const openMany = async (G, club, sent) => {
+    const { esc, icon } = A, T = (k, v) => esc(F.tx(k, v)), files = [], sentG = new Set(); let stop = false, err = false; const N = Math.ceil(G.length / PER), el = document.createElement('div'); el.className = 'dlg-back';
+    const paint = () => { const n = files.length, busy = n < G.length;
+      el.innerHTML = `<section class="dlg vc-dlg" role="dialog" aria-modal="true" aria-labelledby="vc-t" tabindex="-1"><button type="button" class="dlg-x" data-vc="x" aria-label="Đóng">×</button><h2 id="vc-t">${T('vmTitle', { n: G.length })}</h2>
+        ${err ? `<p class="er-err" role="alert">Chưa tạo được voucher. Đóng hộp này rồi thử lại nhé.</p>` : busy ? `<div role="status"><p class="muted">${T('vmBusy', { i: n + 1, n: G.length })}</p><span class="bar" aria-hidden="true"><i style="width:${Math.round(n / G.length * 100)}%"></i></span></div>`
+          : `<div class="vc-many">${Array.from({ length: N }, (_, i) => { const m = Math.min(PER, G.length - i * PER), ok = sentG.has(i); return `<button type="button" class="btn ${ok || i > [...Array(N).keys()].find((x) => !sentG.has(x)) ? 'b-o' : 'b-r'}" data-vcg="${i}">${ok ? icon.check(16) : icon.share(16)} ${N > 1 ? T('vmBtnGroup', { i: i + 1, m }) : T('vmBtn', { m })}</button>`; }).join('')}</div><p class="muted afi-help">${T('vmTip')}</p><button type="button" class="btn b-link" data-vc="zip">${T('vmZip')}</button>`}</section>`; };
+    const end = () => { stop = true; el.remove(); document.removeEventListener('keydown', key, true); window.removeEventListener('hashchange', end); };
+    const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); end(); } };
+    el.addEventListener('click', async (e) => { if (e.target === el) return end(); const b = e.target.closest('[data-vc],[data-vcg]'); if (!b) return; e.stopPropagation();
+      if (b.dataset.vc === 'x') return end(); if (b.dataset.vc === 'zip') { A.busyBtn(saveAll(G, club).then(() => sent(G)), b); return; }
+      const i = +b.dataset.vcg, S = G.slice(i * PER, i * PER + PER), text = S.map((g) => F.show(g.c) + '  ' + F.link(g.c)).join('\n'); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(() => {});
+      try { await navigator.share({ files: files.slice(i * PER, i * PER + PER) }); sentG.add(i); sent(S); paint(); } catch (er) { if (!er || er.name !== 'AbortError') A.toast('Máy không mở được bảng chia sẻ. Bạn bấm tải cả loạt rồi gửi nhé.', { type: 'warn' }); } });
+    document.addEventListener('keydown', key, true); window.addEventListener('hashchange', end); document.body.appendChild(el); paint(); el.querySelector('.dlg').focus({ preventScroll: true });
+    try { for (const g of G) { if (stop) return; files.push(new File([await blobOf(g, club)], fname(g), { type: 'image/png' })); if (!stop) paint(); } } catch (e) { err = true; paint(); }
+  };
+  A.voucher = { draw, blobOf, open, saveAll, canMany, openMany };
 })(window.App);
