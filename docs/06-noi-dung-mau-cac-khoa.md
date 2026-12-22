@@ -31,6 +31,34 @@ Ngoài buổi học: đề Đọc, Nghe của OLMS thành **bài về nhà** (ph
 
 Không ghi tài khoản, cookie, dữ liệu thô của OLMS vào repo, nhật ký Actions (repo công khai).
 
+**Dạng bài OLMS và chỗ của nó trên app** (rà 22/12/2026: 1.358 bài, 22 dạng; danh mục đầy đủ `scripts/olms/khung.json`):
+
+| Dạng trên OLMS | Trên app (`kind`) |
+|---|---|
+| multipleChoice | `mc`; nhiều đáp án thì `ms`; có bài đọc thì trong `passage` |
+| theory | `passage` với `plain: 1` (bài giảng); bài mẫu, câu mẫu đi kèm câu hỏi ngay sau nó |
+| vstepReading | `passage`, mỗi câu có `para`, `ev` |
+| sharedAudioMultipleChoice | `passage` chỉ có `audio`, `script` |
+| fillInBlank, listenAndFillInTheBlanks, openEnded | `fill`, `dd`, `open` |
+| tableCompletion, sentenceCompletion | `passage` có bảng giữ nguyên, ô trống đánh số, câu con để điền |
+| dropdown | `dd` |
+| flashcard | `cards`, có phiên âm và tranh |
+| matching | `match`; vế phải dùng lại nhiều lần thì chọn từ danh sách |
+| reorder | `order` |
+| trueFalseNotGiven | `mc` đủ ba lựa chọn khi cả bài có câu Not Given, còn lại `tf` |
+| speakingVstepAptis | `speak` |
+| toeicSpeakingPart1 | `ar` có `checks` |
+| describePicture | `speak` có `img` |
+| aptisWritingPart1, 3, 4 | `mw` (Part 4: hai email) |
+| aptisWritingPart2 | `write` |
+| sentenceOrdering | chưa đưa lên: OLMS chưa lưu thứ tự đúng nên không chấm được |
+
+**Gặp dạng, trường, giá trị hay kiểu chữ chưa có trong danh mục:** `khung.js` báo tên, phần đó giữ bản đang có trên app, các phần khác vẫn cập nhật bình thường. Làm thêm vào `chuyen.js` (và app nếu cần) rồi ghi vào `khung.json`: `node scripts/olms/khung.js <thư mục dữ liệu> --them`. `bo` là thứ cố ý bỏ qua, `chua` là thứ đã biết mà app chưa có chỗ hiện (video gắn vào bài, file đính kèm lời giải; hiện chỉ có ở 11 bài thử ngoài khóa học).
+
+**Thuộc tính đã giữ đủ:** chữ đỏ, chữ xanh trong bài giảng, phiên âm trên thẻ từ, lưu ý sau bài mẫu, tiêu chí tự nghe lại của bài đọc to, câu dẫn chứng của từng câu hỏi, số câu ghi trong đề ("(Câu 9)"), lời thoại, thời gian gợi ý.
+
+**Phần nhắc "tranh", "ảnh" mà không kèm tranh:** chỉ giữ lại khi thật sự phải nhìn tranh. Câu sắp xếp, câu có file nghe, tranh đã tả bằng lời thì vẫn đưa lên.
+
 **Bài nghe thiếu file:** phần nghe có trang "Trước khi nghe" mà OLMS chưa có file nghe thì công cụ chưa đưa lên app, nhật ký ghi "chưa có file nghe trên OLMS"; các phần sau tự đánh số lại. OLMS có file thì lượt sau tự lên. Trang chỉ có lời thoại trong lời giải thì app đọc bằng giọng máy.
 
 **Còn thiếu ở đợt 22/12 tối:** file nghe của 12 phần nghe APTIS B1 (buổi 4, 5, 6, 8, 9, 10, mỗi buổi 2 phần); file nghe trang phát âm buổi 3, buổi 4 và Strategy buổi 4; tranh APTIS B1 buổi 2 (sắp xếp bài tả ảnh), buổi 10 (Strategy Speaking Part 2); tranh Pre-VSTEP buổi 7 (Spot the differences).

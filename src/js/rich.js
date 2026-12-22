@@ -5,8 +5,12 @@
   const inl = (t) => A.esc(t).replace(/\{([-+])([\s\S]+?)\1\}/g, (m, k, x) => `<span class="${k === '-' ? 'r-sai' : 'r-dung'}">${x}</span>`).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
   const isRow = (l) => /^\|.*\|$/.test(l.trim());
   const cells = (l) => l.trim().slice(1, -1).split(/\s\|\s|^\|\s?|\s?\|$/).map((x) => x.trim());
+  /* Dòng đầu lặp lại cùng một nhóm cột (Số | Chữ | Số | Chữ): trả về số cột của một nhóm */
+  const lapCot = (R) => { const h = R[0].map((x) => x.toLowerCase()), n = h.length; if (n < 4) return 0; for (let k = 2; k <= n / 2; k++) if (n % k === 0 && h.slice(0, k).every(Boolean) && h.every((x, i) => x === h[i % k])) return k; return 0; };
   const table = (L) => {
     const R = L.map(cells), n = Math.max(...R.map((r) => r.length));
+    const lap = lapCot(R);
+    if (lap) return `<div class="rich-lap">${Array.from({ length: n / lap }, (_, k) => `<table class="rich-t"><thead><tr>${R[0].slice(0, lap).map((x) => `<th>${inl(x)}</th>`).join('')}</tr></thead><tbody>${R.slice(1).map((r) => r.slice(k * lap, k * lap + lap)).filter((r) => r.some(Boolean)).map((r) => `<tr>${r.map((x, i) => (i ? `<td>${inl(x)}</td>` : `<td><b>${inl(x)}</b></td>`)).join('')}</tr>`).join('')}</tbody></table>`).join('')}</div>`;
     return `<div class="table-wrap"><table class="rich-t${n > 3 ? ' wide' : ''}"><thead><tr>${R[0].map((x) => `<th>${inl(x)}</th>`).join('')}</tr></thead><tbody>${R.slice(1).map((r) => `<tr>${r.map((x, i) => (i ? `<td>${inl(x)}</td>` : `<td><b>${inl(x)}</b></td>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
   };
   A.rich = (paras) => (paras || []).map((p) => {
@@ -20,7 +24,7 @@
     }
     return h;
   }).join('');
-  A.richWide = (paras) => (paras || []).some((p) => String(p || '').split('\n').some((l) => isRow(l) && cells(l).length > 3));
+  A.richWide = (paras) => (paras || []).some((p) => String(p || '').split('\n').some((l, i, L) => isRow(l) && cells(l).length > 3 && !lapCot([cells(L.find(isRow))])));
   /* Bản chữ trơn để đọc to, tìm kiếm */
   A.richText = (paras) => (paras || []).join('\n').replace(/\*\*|\{[-+]|[-+]\}|^##\s+/gm, '').replace(/^\|\s*|\s*\|$/gm, '').replace(/\s\|\s/g, ' · ');
 })(window.App);

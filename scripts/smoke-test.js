@@ -515,6 +515,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       for (const m of t.matchAll(/\bid\s*=\s*\\?["'`]([\w-]+)/g)) if (BAD.test(m[1])) bad.push(path.relative(ROOT, q) + ': id ' + m[1]);
       for (const m of t.matchAll(/(?:^|[\s,{}>+~(])[.#]([a-zA-Z][\w-]*)/g)) if (/\.css$/.test(f) && BAD.test(m[1])) bad.push(path.relative(ROOT, q) + ': css ' + m[1]);
       /* Tên ghép trong code (`${c ? 'ad-x' : ''}`, cls + ' ad-x'...): mọi chuỗi ad-/ad_ đứng sau dấu nháy, khoảng trắng, . hay # */
+      if (!/[\\/]data[\\/](?:sessions-|practice)/.test(q)) /* nội dung bài học có chữ tách âm tiết, vd "ad-mi-nis-tra-tor" */
       for (const m of t.matchAll(/(?<=["'`\s.#])(ad[-_][a-zA-Z0-9][\w-]*)/g)) bad.push(path.relative(ROOT, q) + ': chuỗi ' + m[1]);
       for (const m of t.matchAll(/classList\.(?:add|toggle)\(\s*["'`]([\w-]+)/g)) if (BAD.test(m[1])) bad.push(path.relative(ROOT, q) + ': classList ' + m[1]); };
     ['src', 'admin.html', 'dev.html', 'mentor.html'].forEach((x) => walk(path.join(ROOT, x)));

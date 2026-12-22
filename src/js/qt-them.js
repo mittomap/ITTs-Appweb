@@ -223,7 +223,7 @@
     ]);
 
     function wcText(b, n) { return b[3] ? T('qxWc', '{n} từ, đề yêu cầu {a} đến {b}', { n, a: b[2] || 1, b: b[3] }) : T('qxWcMin', '{n} từ, đề yêu cầu từ {a}', { n, a: b[2] || 1 }); }
-    function wcCls(b, n) { return n >= (b[2] || 1) && (!b[3] || n <= b[3]) ? ' ok' : ''; }
+    function wcCls(b, n) { return n >= (b[2] || 1) && (!b[3] || n <= b[3]) ? ' ok' : b[3] && n > b[3] ? ' du' : ''; }
     const ARW = (up) => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${up ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'}"/></svg>`;
     /* Ghép với danh sách: cập nhật tại chỗ, không vẽ lại cả trang (giữ ô chọn đang mở, con trỏ) */
     function sync(t, q, s) {

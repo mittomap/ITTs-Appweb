@@ -345,7 +345,7 @@
   function paraSel(p, paras, q, ex) {
     if (!Array.isArray(paras) || paras.length < 2) return '';
     const auto = A.rl ? A.rl.guess(paras, q, ex) : null;
-    return sel(p, 'Đoạn liên quan', [['', 'Tự nhận: ' + (auto == null ? 'chưa nhận ra, nên chọn' : A.rl.label(auto).toLowerCase())], ['0', 'Cả bài']].concat(paras.map((x, i) => [String(i + 1), 'Đoạn ' + (i + 1) + ' · ' + String(x || '').slice(0, 36) + (String(x || '').length > 36 ? '…' : '')])), { hint: 'Học viên bấm vào câu hỏi (lúc làm không bấm giờ hoặc khi xem lại bài) thì đoạn này sáng lên. Để Tự nhận nếu câu hỏi hay giải thích đã nêu rõ đoạn.' });
+    return sel(p, 'Đoạn liên quan', [['', 'Tự nhận: ' + (auto == null ? 'chưa nhận ra, nên chọn' : A.rl.label(auto, paras).replace(/^(Đoạn|Cả)/, (w) => w.toLowerCase()))], ['0', 'Cả bài']].concat(paras.map((x, i) => [String(i + 1), A.rl.label([i], paras) + ' · ' + String(x || '').slice(0, 36) + (String(x || '').length > 36 ? '…' : '')])), { hint: 'Học viên bấm vào câu hỏi (lúc làm không bấm giờ hoặc khi xem lại bài) thì đoạn này sáng lên. Để Tự nhận nếu câu hỏi hay giải thích đã nêu rõ đoạn.' });
   }
   /* Danh sách chữ (mỗi dòng một mục), kéo để đổi thứ tự */
   function list(p, label, o = {}) {

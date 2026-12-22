@@ -533,3 +533,12 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Cùng hệ hình ảnh với khách (mục 49): nút chính đặc màu có bóng dưới, nền giấy ấm, quầng màu của bé, chữ to ít bậc.
 - **Trong admin:** việc cần làm và danh sách đứng đầu, phần kỹ thuật (máy chủ, mã, link) gập ở cuối. Cột đầu của bảng là tên người đọc hiểu, mã để cột cuối.
 - Kiểm bằng `node scripts/bo-cuc.js` và người chấm chỉ nhìn ảnh (docs/14 mục 4).
+
+## 51. Bài đọc, lời thoại, bảng dài trong bài học (22/12/2026, anh: "trên đó có vài chỗ chưa tối ưu, kéo về thì mình tối ưu lại luôn")
+
+- **Bài đọc và lời thoại tự cuộn trong khung của nó**, cuối khung mờ dần và có "Xem tiếp bên dưới". Không giấu chữ sau nút "Xem thêm".
+- **Câu hỏi luôn trong tầm mắt:** máy tính để cạnh bài đọc; điện thoại chuyển qua lại bằng hai thẻ Bài đọc, Câu hỏi. Bài giảng có đoạn văn kèm từ hai câu hỏi cũng theo cách này, mở vào Bài đọc trước.
+- **Câu chứa đáp án chỉ được tô sau khi bấm Kiểm tra.** Trước đó không tô gì ngoài từ được hỏi (gạch chân sẵn cho dễ tìm).
+- **Một thứ chỉ có một tên:** đề ghi "đoạn B", "Câu 9" thì trên màn cũng là B, 9; không đánh thêm số thứ hai.
+- **Tranh trên thẻ từ hiện trọn**, không cắt đầu cắt chân, không chồng hình mờ lên. Từ đang học in đậm trong câu ví dụ.
+- **Chữ đỏ, xanh** chỉ để đánh dấu chỗ sai, chỗ đúng trong bài giảng.

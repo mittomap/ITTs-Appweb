@@ -24,6 +24,9 @@ const VI = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếề�
 const viet = (t) => { const w = String(t).split(/\s+/).length, n = (String(t).match(VI) || []).length; return n / Math.max(1, w) > 0.45; };
 /* Dọn ở bước cuối, cho mọi chữ kể cả lựa chọn trả lời và mẹo */
 const CUOI = [
+  /* App không có đồng hồ ở các trang này và không có "Bước N" của OLMS: ghi thành thời gian cần đạt */
+  [/(?:[🎬🕘✍️⏱◷]\uFE0F?\s*)?Bấm giờ:?\s*((?:Core|Part \d|Writing)[^.\n]*? = \d+ phút[^.\n]*)\./gu, (m, x) => 'Thời gian: ' + x.replace(/ = /g, ' ') + '.'],
+  [/(?:[🎬🕘✍️⏱◷]\uFE0F?\s*)?(?:Tự b|B)ấm giờ (?=\d+ phút)/gu, 'Làm trong '], [/(?<=[,.] )bấm giờ (?=\d+ phút)/g, 'trong '], [/không nhìn lại Bước \d+/g, 'không xem lại bài trước'],
   /* 22/12/2026, B1 buổi 9–27, B2 buổi 13–24: người học tự học, không có giáo viên chấm, không có giấy, không có giao diện OLMS */
   [/ Viết và Nói còn được giáo viên chấm lại\./g, ''], [/\*\*Nộp cho giáo viên:\*\*/g, '**Lưu lại để so với lần sau:**'], [/- Nộp cho giáo viên:/g, '- Lưu lại để xem trước ngày thi:'], [/- Nộp ba mở bài này cho giáo viên\./g, '- Để một lát rồi đọc lại, tự sửa ba mở bài này.'], [/, rồi nộp cho giáo viên chấm\./g, ', rồi tự chấm theo tiêu chí.'], [/- Tự chấm trước, rồi nộp cho giáo viên chấm lại\./g, '- Tự chấm, rồi chấm lại sau 1 ngày.'], [/ rồi nộp bản viết lại cho giáo viên\./g, ' rồi so với bài mẫu.'],
   [/hỏi giáo viên lộ trình riêng/g, 'hỏi Mentor lộ trình riêng'], [/ghi câu hỏi để hỏi giáo viên ở Buổi 19/g, 'ghi câu hỏi để hỏi Mentor'], [/; giáo viên chấm lại ở Buổi 19\./g, '; Buổi 19 sẽ hướng dẫn chữa lại.'], [/để nộp trước Buổi 19/g, 'để chữa ở Buổi 19'], [/để tự chấm và nộp cho giáo viên/g, 'để tự chấm'], [/- Mang (kế hoạch, bài Viết Mock 1, file ghi âm) và 2 câu hỏi cho giáo viên đến buổi chữa 1-1\./g, '- Giữ $1. Còn thắc mắc thì hỏi Mentor.'], [/bạn muốn giáo viên trả lời ở buổi chữa 1-1/g, 'bạn muốn hỏi Mentor'],

@@ -231,7 +231,7 @@
         const hpdC = (A.goalState && +A.goalState.get().hpd) || 1.5;
         const dur = MO && A.goalLegWeeks ? T('gCcDurMo', '{buoi} buổi · khoảng {tuan} tuần', { buoi: x.sessions, tuan: A.goalLegWeeks(x.id, hpdC) }) : x.perWeek ? T('gCcDur', '{buoi} buổi · {tuan} tuần', { buoi: x.sessions, tuan: Math.ceil(x.sessions / x.perWeek) }) : A.uiTx('mapSelf', { buoi: x.sessions }); /* thẻ gọn: bỏ số giờ (ở trang chi tiết) */
         const t1x = has ? A.sessionsOf(x.id)[0] : null, CP = A.coursePlans(x.exam), EP = CP[0] && A.earlyPrice ? A.earlyPrice(CP[0], false) : null;
-        const fit = x.fit || String(I.who || '').split(/(?<=[.;])\s+(?=[A-ZĐÂÊÔƠƯÁÀẢÃẠ])/)[0];
+        const fit = x.fit || String(I.who || '').replace(/^([\s\S]*?[.;])\s+[A-ZĐÂÊÔƠƯÁÀẢÃẠ][\s\S]*$/, '$1');
         /* Giá gọn một dòng: giá các gói Khóa lẻ theo số tháng (Early bird thì gói đầu gạch giá cũ); Trọn bộ ở khối ngay dưới nên không nhắc lại */
         const price = MO ? A.planPrice(x) : CP.map((p, j) => `${j ? '<span class="g-cc-or">·</span>' : ''}<span class="nw">${!j && EP != null && EP < +p.price ? `<s>${A.money(+p.price)}</s> ` : ''}<b>${A.money(!j && EP != null ? EP : +p.price)}</b> / ${p.months} ${esc(T('gCcMonth', 'tháng'))}</span>`).join(' ');
         return `<article class="course-card other g-cc"><div class="g-cc-h"><span class="g-cc-th">${A.courseThumb(x, 44)}</span><div><small class="g-cc-k">${esc(step)}${has ? '' : ` · ${esc(T('gCcSoonTx', 'Bài đang soạn'))}`}</small><div class="g-cc-n"><h3>${esc(MO && lv ? T('gfLeg', 'Chặng {ten}', { ten: lv }) : A.courseName(x))}</h3>${lv && !MO ? `<span class="tag g-cc-lv">${esc(lv)}</span>` : ''}</div></div></div>

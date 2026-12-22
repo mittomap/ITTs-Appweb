@@ -129,6 +129,12 @@ Nguồn khung APTIS: tài liệu Aptis General của British Council (test forma
 | `loose: 1` | `open` | Chấm theo ý: giống từ 60% số từ của đáp án là đạt |
 | `hints` | `speak`, `write` | Gợi ý thu gọn, bấm để mở |
 | `max` | `write` | Số từ tối đa nên viết |
+| `note` | `cards`, `ar`, `speak`, `write` | Lưu ý. Thẻ từ, đọc to: hiện sẵn trên đầu hoặc dưới câu mẫu. Nói, viết: hiện cùng bài mẫu sau khi làm |
+| `checks` | `ar` | Tiêu chí để tự nghe lại, hiện dưới câu mẫu |
+| `ev` | câu con của `passage` | Câu trong bài đọc hay lời thoại chứa đáp án. Chép đúng nguyên văn; app chỉ tô sau khi học viên bấm Kiểm tra |
+| ô thứ 4, 5 của mỗi thẻ | `cards.items` | Tranh, phiên âm: `[từ, nghĩa, câu ví dụ, tranh, phiên âm]` |
+
+Chữ màu trong bài giảng: `{-chỗ sai-}` ra đỏ, `{+chỗ đúng+}` ra xanh. Bài đọc mà mọi đoạn mở đầu bằng `[A]`, `[B]`… thì app gọi đoạn theo chữ đó, không đánh thêm số.
 | phần tử thứ 4 của thẻ `cards` | `cards` | Đường dẫn hình của thẻ |
 | `src: 'olms'` | buổi | Buổi lấy từ OLMS (docs/06) |
 

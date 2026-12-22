@@ -146,7 +146,7 @@ function block(b, w) {
     return P;
   }
   if (t === 'trueFalseNotGiven') {
-    const tt = common(Q, 'questionTitle'), ba = Q.some((q) => !/^(?:true|false)$/i.test(T(q.correctAnswer))), BA = ['True', 'False', 'Not Given'], qs = Q.map((q) => { const a = T(q.correctAnswer).toLowerCase(); /* có câu Not Given thì cả bộ hiện đủ ba lựa chọn như OLMS, không lộ câu nào chỉ có hai */ return ba ? choice(q.question, BA, a === 'true' ? 0 : a === 'false' ? 1 : 2, T(q.explanation)) : a === 'true' || a === 'false' ? { kind: 'tf', s: T(q.question), a: a === 'true', ex: T(q.explanation) } : choice(q.question, ['True', 'False', 'Not Given'], 2, T(q.explanation)); });
+    const laDA = Q.filter((q) => !/^(?:true|false|not\s*given|ng)$/i.test(T(q.correctAnswer))); if (laDA.length) { W('câu Đúng / Sai / Không có thông tin có đáp án lạ hoặc trống', w); return []; } const tt = common(Q, 'questionTitle'), ba = Q.some((q) => !/^(?:true|false)$/i.test(T(q.correctAnswer))), BA = ['True', 'False', 'Not Given'], qs = Q.map((q) => { const a = T(q.correctAnswer).toLowerCase(); /* có câu Not Given thì cả bộ hiện đủ ba lựa chọn như OLMS, không lộ câu nào chỉ có hai */ return ba ? choice(q.question, BA, a === 'true' ? 0 : a === 'false' ? 1 : 2, T(q.explanation)) : a === 'true' || a === 'false' ? { kind: 'tf', s: T(q.question), a: a === 'true', ex: T(q.explanation) } : choice(q.question, ['True', 'False', 'Not Given'], 2, T(q.explanation)); });
     return [set({ p: tt, qs })];
   }
   if (t === 'fillInBlank' || t === 'dropdown') {
@@ -175,7 +175,7 @@ function block(b, w) {
   if (t === 'aptisWritingPart1' || t === 'aptisWritingPart3') {
     const boxes = Q.map((q) => [T(q.senderName), T(q.question), +b.minWords || 1, +b.maxWords || 0, T(q.sampleAnswer)]).filter((x) => x[1] && x[4]), ck = crit(b);
     if (boxes.length < Q.length || !Q.length) W('ô viết thiếu câu hỏi hoặc bài mẫu', w); if (!boxes.length) return [];
-    return [{ kind: 'mw', instr: `Viết câu trả lời vào từng ô${b.timeLimitMinutes ? `, bấm giờ ${b.timeLimitMinutes} phút` : ''}, rồi so với bài mẫu.`, p: '', sit: T(b.prompt), boxes, checks: ck.length ? ck : ['Trả lời đúng câu hỏi', 'Đủ số từ yêu cầu'], ...(T(b.explanation) ? { ex: T(b.explanation) } : Q.some((q) => T(q.explanation)) ? { ex: Q.map((q, i) => (T(q.explanation) ? `${i + 1}. ${T(q.explanation)}` : '')).filter(Boolean).join('\n') } : {}) }];
+    return [{ kind: 'mw', instr: `Viết câu trả lời vào từng ô${b.timeLimitMinutes ? ` trong ${b.timeLimitMinutes} phút` : ''}, rồi so với bài mẫu.`, p: '', sit: T(b.prompt), boxes, checks: ck.length ? ck : ['Trả lời đúng câu hỏi', 'Đủ số từ yêu cầu'], ...(T(b.explanation) ? { ex: T(b.explanation) } : Q.some((q) => T(q.explanation)) ? { ex: Q.map((q, i) => (T(q.explanation) ? `${i + 1}. ${T(q.explanation)}` : '')).filter(Boolean).join('\n') } : {}) }];
   }
   if (t === 'toeicSpeakingPart1') return Q.map((q) => ({ kind: 'ar', p: T(q.instruction) || 'Nghe và nhắc lại.', s: T(q.passage).replace(/\[(\d+)\]\s*\.?/g, '$1. '), ...(media(q.audio) ? { audio: media(q.audio) } : {}), ...(crit(q).length ? { checks: crit(q) } : {}), ...note(q.explanation) })).filter((q) => q.s);
   if (t === 'vstepReading') {
@@ -192,7 +192,7 @@ function block(b, w) {
     const D0 = b.questions || {}, O = []; let e; try { e = JSON.parse(D0.editor); } catch (x) { e = null; } if (!e || !e.root) { W('bảng điền không đọc được', w); return []; }
     const go = (n) => { if (n.uuid && 'answer' in n) { O.push({ a: T(n.answer), ex: T(n.explanation) }); return { type: 'text', format: 0, text: `⟦${O.length}⟧` }; } return n.children ? { ...n, children: n.children.map(go) } : n; }, L = lex({ root: go(e.root) });
     if (!O.length || O.some((x) => !x.a)) { W('bảng điền có ô chưa nhập đáp án', w); return []; }
-    const bang = L.some((x) => /^\|/m.test(x)), o1 = (k) => { const v = O[k - 1].a.split(/\s*[/|]\s*/).map(T).filter(Boolean); return [v[0], v.slice(1), []]; };
+    const bang = L.some((x) => /^\|/m.test(x)), o1 = (k) => { const v = O[k - 1].a.split(/\s+\/\s+|\s*\|\s*/).map(T).filter(Boolean); return [v[0], v.slice(1), []]; };
     if (bang) return [set({ plain: 1, title: T(b.blockName), text: L.map((x) => x.replace(/⟦(\d+)⟧/g, '($1) ____')), qs: O.map((x, i) => ({ kind: 'fill', p: '', s: `(${i + 1}) {{1}}`, blanks: [o1(i + 1)], ex: x.ex })) })];
     const D1 = L.flatMap((x) => x.split('\n')).map(T).filter(Boolean), co = D1.filter((x) => /⟦\d+⟧/.test(x)), dan = D1.filter((x) => !/⟦\d+⟧/.test(x)).join('\n').replace(/\*\*/g, '');
     return [set({ p: dan || 'Điền vào chỗ trống.', qs: co.map((x) => { const N = [...x.matchAll(/⟦(\d+)⟧/g)].map((m) => +m[1]); let i = 0; return { kind: 'fill', p: '', s: x.replace(/\*\*/g, '').replace(/^\d+\s*[.)]\s+/, '').replace(/\s*⟦\d+⟧\s*/g, () => ` {{${++i}}} `).replace(/ (?=[?.!,;:])/g, '').trim(), blanks: N.map(o1), ex: N.map((k) => O[k - 1].ex).filter(Boolean).join(' ') }; }) })];

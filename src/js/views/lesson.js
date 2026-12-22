@@ -224,7 +224,7 @@
         if (q.passage && c && hl) A.rl.set(K, 0, hl);
         if (q.passage) pre += A.rl.passage({ key: K, title: q.passage.title, paras: q.passage.text, num: q.passage.text.length > 1 });
         if (q.audio) pre += audioBox(q.audio, 'Đoạn ghi âm');
-        return `<div class="q-body${q.passage ? ' has-side' : ''}"${q.passage ? ' ' + A.rl.wrap(K) : ''}>${q.passage ? `<div>${pre}</div><div class="stack${A.rl.cur(K, 0)}" ${A.rl.q(K, 0, hl)}>${hl && q.passage.text.length > 1 ? `<div>${A.rl.chip(hl)}</div>` : ''}${opts(q)}</div>` : pre + opts(q)}</div>`;
+        return `<div class="q-body${q.passage ? ' has-side' : ''}"${q.passage ? ' ' + A.rl.wrap(K) : ''}>${q.passage ? `<div>${pre}</div><div class="stack${A.rl.cur(K, 0)}" ${A.rl.q(K, 0, hl)}>${hl && q.passage.text.length > 1 ? `<div>${A.rl.chip(hl, q.passage.text)}</div>` : ''}${opts(q)}</div>` : pre + opts(q)}</div>`;
       }
       if (q.kind === 'theory') {
         return `<div class="q-body has-side"><div class="theory-box"><h4>${esc(q.title)}</h4><div class="table-wrap"><table class="format"><thead><tr>${q.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${q.rows.map((r) => `<tr>${r.map((x, i) => `<td>${q.head[0] === 'Sai' && i === 0 ? `<s style="color:var(--bad)">${esc(x)}</s>` : i === 0 ? `<b>${esc(x)}</b>` : esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${q.note ? `<div class="note">${esc(q.note)}</div>` : ''}</div>
@@ -237,7 +237,7 @@
       }
       if (q.kind === 'cards') {
         /* tô đậm từ đang học ngay trong câu ví dụ (cùng cách với Sổ tay từ vựng) */
-        const hl = (ex, w) => { const i = ex.toLowerCase().indexOf(w.toLowerCase()); return i < 0 ? esc(ex) : `${esc(ex.slice(0, i))}<b>${esc(ex.slice(i, i + w.length))}</b>${esc(ex.slice(i + w.length))}`; };
+        const hl = (ex, w) => { const i = ex.toLowerCase().indexOf(w.toLowerCase()); if (i < 0) return esc(ex); const n = i + w.length + ex.slice(i + w.length).match(/^[a-z]*/i)[0].length; return `${esc(ex.slice(0, i))}<b>${esc(ex.slice(i, n))}</b>${esc(ex.slice(n))}`; };
         return `<div class="q-body">${q.note ? `<div class="note"><b>${esc(UT('lsNote', 'Lưu ý'))}</b><p class="pl">${esc(q.note)}</p></div>` : ''}<div class="flash">${q.items.map((w, i) => {
           const on = G.flipped.includes(i), pic = w[3], art = A.wordArt(w[0], 'Buổi ' + S.no);
           return `<button class="fc fc-art${pic ? ' fc-img' : art.own ? '' : ' fc-topic'}${on ? ' on' : ''}" ${A.cardBg(art)} data-flip="${i}" aria-pressed="${on}"><em class="fc-pic" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="" loading="lazy">` : art.pic}</em><b>${esc(w[0])}</b>${w[4] ? `<small class="fc-ipa">${esc(w[4])}</small>` : ''}${w[2] ? `<i>${hl(w[2], w[0])}</i>` : ''}<span>${on ? esc(w[1]) : 'Bấm để xem nghĩa'}</span></button>`;
@@ -343,7 +343,7 @@
           ${pass || passB ? '' : `<p class="lock-msg">${icon.bulb(14)}<span>${A.buddyName()} gợi ý đúng ít nhất <b>${need}/${T}</b> hoạt động rồi hãy sang ${last ? 'Tự đánh giá' : 'phần tiếp theo'}${need === T ? ' (mốc gợi ý là đúng từ ' + A.passPct() + '%, phần này có ' + T + ' hoạt động nên cần đúng hết)' : ' (mốc gợi ý là đúng từ ' + A.passPct() + '%)'}. Bấm <b>Làm lại câu sai</b> để chỉ làm lại những trang chưa đúng${unlocked(L.part + 1) ? '' : ', hoặc vẫn mở phần sau nếu bạn muốn'}.</span></p>`}</div></div>`;
       }
       const q = page(), pct = Math.round(Object.keys(ps.res).length / T * 100);
-      const label = q.type || (q.kind === 'passage' && q.plain ? ((q.qs || []).length > 5 ? UT('lsRich', 'Bài đọc') : UT('lsTheory', 'Bài giảng')) : q.kind === 'passage' && !(q.text || []).length ? (q.audio ? UT('lsListen', 'Bài nghe') : UT('lsSet', 'Bài tập')) : (KIND[q.kind] || [q.kind])[0]);
+      const label = q.type || (q.kind === 'passage' && q.plain ? ((q.text || []).filter((t) => /^\[\d+\]\s/.test(t)).length > 1 && (q.qs || []).length > 1 ? UT('lsRich', 'Bài đọc') : q.audio && (q.qs || []).length > 1 ? UT('lsListen', 'Bài nghe') : UT('lsTheory', 'Bài giảng')) : q.kind === 'passage' && !(q.text || []).length ? (q.audio ? UT('lsListen', 'Bài nghe') : UT('lsSet', 'Bài tập')) : (KIND[q.kind] || [q.kind])[0]);
       const hk = q.kind === 'passage' && (q.plain || !(q.text || []).length) ? ((q.qs || [])[0] || {}).kind || '' : q.kind; /* mẹo theo dạng câu: bài giảng, bộ câu hỏi lấy mẹo của câu con */
       const prompt = q.kind === 'cards' ? q.instr : q.kind === 'theory' ? q.instr : q.kind === 'dialogue' ? q.instr : q.kind === 'speak' || q.kind === 'write' ? q.instr : q.plain && q.title ? q.title : q.p || q.instr || (q.kind === 'passage' && (q.text || []).length ? UT('lsReadAsk', 'Bạn đọc bài rồi trả lời các câu hỏi.') : '') || q.title || (q.kind === 'passage' ? UT('lsSetAsk', 'Làm các câu sau.') : '');
       const psub = q.kind === 'passage' && q.plain && q.p && q.p !== prompt ? `<p class="q-sub">${esc(q.p)}</p>` : '';
