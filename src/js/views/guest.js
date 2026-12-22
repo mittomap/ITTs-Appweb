@@ -232,6 +232,7 @@
     TOEIC: ['Please submit the sales report ___ Friday.', 'by | until | since | at', 0, '"by Friday" là hạn chót: nộp trước hoặc đúng thứ Sáu.']
   };
   const OK = 'itts-gx-open';
+  const ONO = { cam: 'Trật nhẹ thôi, câu này nhiều bạn nhầm lắm. Học Buổi 1 với Cam là nhớ liền!', dao: 'Không sao đâu nè, câu này dễ nhầm lắm. Mình học Buổi 1 cùng nhau nha!', dau: 'Câu này dễ nhầm, chưa sao. Học Buổi 1 với Dâu là hết nhầm!' };
   const openQ = (ex) => { const d = OQ[ex] || OQ.VSTEP, o = U('gxOpenO_' + ex, d[1]).split('|').map((x) => x.trim()).filter(Boolean); return { q: U('gxOpenQ_' + ex, d[0]), o, a: Math.min(o.length - 1, Math.max(0, +U('gxOpenA_' + ex, String(d[2])) || 0)), why: U('gxOpenWhy_' + ex, d[3]) }; };
   const openGet = () => { try { return JSON.parse(sessionStorage.getItem(OK) || 'null'); } catch (e) { return null; } };
   const openSet = (v) => { try { if (v) sessionStorage.setItem(OK, JSON.stringify(v)); else sessionStorage.removeItem(OK); } catch (e) { /* bỏ qua */ } };
@@ -241,22 +242,23 @@
     const path = (A.pathOf ? A.pathOf(ex) : []).map(A.findCourse).filter((c) => c && A.courseHasLessons(c)), L1 = path[0] ? A.sessionsOf(path[0].id)[0] : null;
     const seg = `<div class="sh-seg gx-oseg" role="radiogroup" aria-label="${esc(U('gExamQ', 'Bạn thi gì?'))}">${XS.map((e) => `<button type="button" role="radio" data-gxoex="${e}" aria-checked="${e === ex}">${esc(e)}</button>`).join('')}</div>`;
     const q = pick == null
-      ? `<div class="gx-oq"><div class="gx-eb">${esc(U('gxOpenEb', 'Một câu trong Buổi 1 {kythi}', { kythi: ex }))}</div><p class="gx-mq">${esc(Q.q)}</p><div class="gx-opts gx-opts2" role="radiogroup">${Q.o.map((o, j) => `<button type="button" role="radio" data-gxoa="${j}" aria-checked="false"><span><b>${esc(o)}</b></span></button>`).join('')}</div></div>`
+      ? `<div class="gx-oq"><div class="gx-eb">${esc(L1 ? U('gxOpenEb', 'Một câu trong Buổi 1 {kythi}', { kythi: ex }) : U('gxOpenEb0', 'Một câu {kythi}', { kythi: ex }))}</div><p class="gx-mq">${esc(Q.q)}</p><div class="gx-opts gx-opts2" role="radiogroup">${Q.o.map((o, j) => `<button type="button" role="radio" data-gxoa="${j}" aria-checked="false"><span><b>${esc(o)}</b></span></button>`).join('')}</div></div>`
       : `<div class="gx-oq gx-odone"><div class="gx-ores ${ok ? 'ok' : 'no'}">${ok ? icon.check(18) : icon.x(18)} <span>${esc(ok ? U('gxOpenOk', 'Đúng rồi: {dap}', { dap: Q.o[Q.a] }) : U('gxOpenNo', 'Đáp án là: {dap}', { dap: Q.o[Q.a] }))}</span></div>
           <p class="gx-owhy">${esc(Q.why)}</p>
-          <div class="gx-acts">${L1 ? `<a class="btn b-r gx-solid" href="${A.url.lesson(L1.id)}">${esc(U('gxOpenGo', 'Học thử Buổi 1 {kythi}', { kythi: ex }))} ${icon.next(16)}</a>` : ''}<button type="button" class="btn b-o" data-gxstep="exam">${esc(U('gxOpenFind', 'Tìm lộ trình trong 1 phút'))}</button></div>
+          <div class="gx-acts">${L1 ? `<a class="btn b-r gx-solid" href="${A.url.lesson(L1.id)}">${esc(U('gxOpenGo', 'Học thử Buổi 1 {kythi}', { kythi: ex }))} ${icon.next(16)}</a>` : ''}<button type="button" class="btn ${L1 ? 'b-o' : 'b-r gx-solid'}" data-gxstep="exam">${esc(U('gxOpenFind', 'Tìm lộ trình trong 1 phút'))}</button></div>
           <button type="button" class="btn b-link gx-sm" data-gxoa="">${esc(U('gxOpenAgain', 'Làm lại câu này'))}</button></div>`;
-    const say = pick == null ? A.line ? A.line('hi', 0) : '' : A.line ? A.line(ok ? 'ok' : 'tease', 1) : '';
+    const cont = X && (X.ex || X.f.unsure) ? `<button type="button" class="btn ${pick == null ? 'b-r gx-solid' : 'b-o'} gx-ocont" data-gxstep="${X.done ? 'res' : X.left[0]}">${esc(X.done ? U('gxOpenRes', 'Xem lại lộ trình {kythi} của bạn', { kythi: X.ex }) : U('gxOpenCont', 'Xem tiếp lộ trình của bạn'))} ${icon.next(14)}</button>` : '';
+    const bd = A.buddy ? A.buddy() : 'cam', say = pick == null ? (A.line ? A.line('hi', 0) : '') : ok ? (A.line ? A.line('ok', 1) : '') : esc(U('gxOpenNoBe_' + bd, ONO[bd] || ONO.cam)); /* sai ở màn mở đầu: lời nhẹ riêng, không dùng lời chọc của buổi học */
     return `<section class="gx-open gx-bleed${pick == null ? '' : ok ? ' is-ok' : ' is-no'}" aria-labelledby="gx-open-h"><div class="gx-in gx-og">
       <div class="gx-ohost">
+        <div class="gx-eb">${esc(U('gxOpenTop', 'Luyện thi {ds}', { ds: XS.join(' · ') }))}</div>
         <h1 id="gx-open-h" class="gx-h1">${esc(U('gxOpenH', 'Vào là học luôn, có bạn đồng hành bên cạnh'))}</h1>
-        ${X && (X.ex || X.f.unsure) ? `<div><button type="button" class="btn b-o gx-ocont" data-gxstep="${X.done ? 'res' : X.left[0]}">${esc(X.done ? U('gxOpenRes', 'Xem lại lộ trình {kythi} của bạn', { kythi: X.ex }) : U('gxOpenCont', 'Xem tiếp lộ trình của bạn'))} ${icon.next(14)}</button></div>` : ''}
         <div class="gx-obe"><div class="gx-oart">${cam(pick == null ? 'hi' : ok ? 'yay' : 'think', 150)}</div><div class="gx-obub" aria-live="polite">${A.buddyName ? A.buddyName() : '<b>Bé Cam</b>'}<p>${say}</p></div></div>
         <div class="gx-opick"><span>${esc(U('gxOpenPick', 'Chọn bạn học cùng'))}</span>${A.buddyChips ? A.buddyChips('stage') : ''}</div>
       </div>
       <div class="gx-ocard">${seg}${q}</div>
     </div>
-    <div class="gx-in gx-ofoot"><span>${esc(U('gxOpenFast', 'Đã biết mình cần gì?'))}</span><button type="button" class="btn b-link" data-gxstep="exam">${esc(U('gxOpenFastFind', 'Tìm lộ trình'))}</button><a class="btn b-link" href="#/khoa-hoc">${esc(U('gxSkipFee', 'Xem học phí'))}</a><a class="btn b-link" href="#/hoc-thu">${esc(U('gxSkipTry', 'Vào Trải nghiệm'))}</a></div></section>`;
+    ${cont ? `<div class="gx-in gx-ofoot">${cont}</div>` : pick == null ? `<div class="gx-in gx-ofoot gx-ofast"><span>${esc(U('gxOpenFast', 'Đã biết mình cần gì?'))}</span><button type="button" class="btn b-link" data-gxstep="exam">${esc(U('gxOpenFastFind', 'Tìm lộ trình'))}</button><a class="btn b-link" href="#/khoa-hoc">${esc(U('gxSkipFee', 'Xem học phí'))}</a><a class="btn b-link" href="#/hoc-thu">${esc(U('gxSkipTry', 'Vào Trải nghiệm'))}</a></div>` : ''}</section>`;
   }
 
   A.views.guestFind = () => ({
@@ -314,7 +316,7 @@
       }
       if (t && b.hasAttribute('data-gfprev')) { t.i = Math.max(0, t.i - 1); tSet(t); return true; }
       if (b.hasAttribute('data-gfquit')) { tSet(null); return true; }
-      if (b.hasAttribute('data-gfreset')) { tSet(null); stepSet(''); save({ exam: '', goal: '', now: '', tested: '', nowMode: 'self', whenMode: 'range', when: 10 }, { unsure: 0, goal: 0, when: 0, now: 0, hpd: 0, score: '' }); scrollTo(0, 0); return true; }
+      if (b.hasAttribute('data-gfreset')) { tSet(null); stepSet('exam'); save({ exam: '', goal: '', now: '', tested: '', nowMode: 'self', whenMode: 'range', when: 10 }, { unsure: 0, goal: 0, when: 0, now: 0, hpd: 0, score: '' }); scrollTo(0, 0); return true; }
       if (b.hasAttribute('data-gfzalo')) { A.zaloAsk(summary(state())); return false; }
       const mc = moClick(b); if (mc !== undefined) return mc;
       if (b.hasAttribute('data-login') && A.loginDlg) { A.loginDlg(); return false; }

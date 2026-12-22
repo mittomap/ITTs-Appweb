@@ -4258,7 +4258,7 @@ a.ws-chip{text-decoration:none}
 .pf-sec>summary{list-style:none}.pf-sec>summary::-webkit-details-marker{display:none}.pf-sec>summary>svg:last-child{transition:transform .15s}.pf-sec[open]>summary>svg:last-child{transform:rotate(90deg)}.pf-body{padding:14px 4px 10px}
 .gx-fhero,.gx-thero{padding-top:clamp(18px,2.4vw,32px)}
 /* ---------- Màn mở đầu khách (.gx-open, guest.js openView): bé là nhân vật chính, nền ấm theo màu bé đang chọn (--bacT), một câu thật làm ngay ---------- */
-.gx-open{background:linear-gradient(180deg,color-mix(in srgb,var(--bac,#C2410C) 16%,var(--card)) 0%,color-mix(in srgb,var(--bac,#C2410C) 5%,var(--gxP)) 100%);padding:clamp(20px,4vw,56px) 0 clamp(18px,3vw,32px);min-height:calc(100vh * var(--vf,1) - 64px);display:flex;flex-direction:column;justify-content:center;transition:background .35s}
+.gx-open{background:linear-gradient(180deg,color-mix(in srgb,var(--bac,#C2410C) 16%,var(--card)) 0%,color-mix(in srgb,var(--bac,#C2410C) 5%,var(--gxP)) 100%);padding:clamp(20px,4vw,56px) 0 clamp(18px,3vw,32px);min-height:calc(88vh * var(--vf,1) - 64px);display:flex;flex-direction:column;justify-content:flex-start;padding-top:clamp(28px,7vh,88px);transition:background .35s}
 .gx-open>.gx-in{width:100%}
 .gx-og{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;width:100%}
 .gx-ohost{display:flex;flex-direction:column;gap:18px;min-width:0}
@@ -4293,3 +4293,7 @@ a.ws-chip{text-decoration:none}
   .gx-oart svg{width:84px;height:84px}.gx-obub{font-size:15px;padding:10px 14px;margin-bottom:10px}
   .gx-ocard{border-radius:20px}
 }
+
+.gx-ohost .gx-eb{margin-bottom:-8px}
+body:has(.gx-open) .tutor-fab{display:none} /* màn mở đầu: bé đã là nhân vật chính, không thêm bé nổi */
+@media (max-width:759px){.gx-ofast{display:none}.gx-ofoot .gx-ocont{width:100%;justify-content:center}}
