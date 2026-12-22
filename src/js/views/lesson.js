@@ -133,7 +133,7 @@
       const p = pctAll();
       return `<header class="l-top">
         <div class="l"><a class="ib" href="#/khoa-hoc/${CID}" aria-label="Quay lại khóa ${esc(CNAME)}">${icon.back()}</a><h1>Buổi ${S.no} - ${esc(S.title)}</h1><button type="button" class="l-ttl" data-act="navtoggle" data-tour-at="lesson-nav" aria-expanded="${navOpen}"><span><small>${L.part === NP ? 'Buổi ' + S.no : `Phần ${L.part + 1} · ${esc(part().name)}`}</small><b>${esc(L.part === NP ? 'Tự đánh giá' : part().title || part().name)}</b></span>${DOWN}</button></div>
-        <div class="row" style="gap:12px">${A.tourBtn ? A.tourBtn() : ''}<div class="row" style="gap:12px" data-tour-at="lesson-notes">${(() => { const h = A.notesHas(S); return (h.vocab || h.grammar) && !(PH() && A.mistakes && A.mistakes.count(S)) /* điện thoại: có câu sai thì gộp vào một nút, sổ mở ra có đủ các thẻ */ ? `<button class="btn btn-sm b-o l-notes" data-notes="${S.id}:${h.vocab ? 'vocab' : 'grammar'}" aria-haspopup="dialog" aria-label="Mở ${h.vocab && h.grammar ? 'sổ tay' : h.vocab ? 'sổ từ vựng' : 'sổ ngữ pháp'}">${h.vocab ? icon.cards(16) : icon.book(16)}<span>${h.vocab && h.grammar ? 'Sổ tay' : h.vocab ? 'Sổ từ vựng' : 'Sổ ngữ pháp'}</span></button>` : ''; })()}${(() => { const w = A.mistakes ? A.mistakes.count(S) : 0; return w ? `<button class="btn btn-sm b-o l-notes l-wrong" data-notes="${S.id}:wrong" aria-haspopup="dialog" aria-label="Mở sổ tay của buổi, còn ${w} câu sai">${PH() ? icon.cards(16) : icon.redo(16)}<span>Câu sai</span><i>${w}</i></button>` : ''; })()}</div><div class="ring" style="--p:${p}"><span>${p}%</span></div><span style="font-size:15px;font-weight:500;color:var(--mute)">${answered()}/${A.sessionStats(S).total} hoạt động đã làm</span></div>
+        <div class="row" style="gap:12px">${A.tourBtn ? A.tourBtn() : ''}<div class="row" style="gap:12px" data-tour-at="lesson-notes">${(() => { const h = A.notesHas(S); return (h.vocab || h.grammar) && !(PH() && A.mistakes && A.mistakes.count(S)) /* điện thoại: có câu sai thì gộp vào một nút, sổ mở ra có đủ các thẻ */ ? `<button class="btn btn-sm b-o l-notes" data-notes="${S.id}:${h.vocab ? 'vocab' : 'grammar'}" aria-haspopup="dialog" aria-label="Mở ${h.vocab && h.grammar ? 'sổ tay' : h.vocab ? 'sổ từ vựng' : 'sổ ngữ pháp'}">${h.vocab ? icon.cards(16) : icon.book(16)}<span>${h.vocab && h.grammar ? 'Sổ tay' : h.vocab ? 'Sổ từ vựng' : 'Sổ ngữ pháp'}</span></button>` : ''; })()}${(() => { const w = A.mistakes ? A.mistakes.count(S) : 0; return w ? `<button class="btn btn-sm b-o l-notes l-wrong" data-notes="${S.id}:wrong" aria-haspopup="dialog" aria-label="Mở sổ tay của buổi, còn ${w} câu sai">${PH() ? `<b class="l-sai">${w} sai</b>` : `${icon.redo(16)}<span>Câu sai</span><i>${w}</i>`}</button>` : ''; })()}</div><div class="ring" style="--p:${p}"><span>${p}%</span></div><span style="font-size:15px;font-weight:500;color:var(--mute)">${answered()}/${A.sessionStats(S).total} hoạt động đã làm</span></div>
       </header>`;
     }
     /* Mở khóa: phần sau chỉ mở khi phần trước đạt ≥ mốc mở khóa (admin › Quy tắc học) số trang đúng */
@@ -234,6 +234,8 @@
     }
     /* Bài nhiều câu còn câu trống: nút vẫn bấm được, đưa tới câu trống đầu tiên hoặc cho chấm luôn */
     const cauTrong = (q) => (q.kind === 'passage' ? (q.qs || []).map((x, i) => (A.qt.done(x, QX().sub[i]) ? -1 : i)).filter((i) => i >= 0) : []);
+    /* Đã chấm mà bỏ trống từ nửa số câu: trả số câu trống, thanh kết quả mời làm nốt thay vì chê sai */
+    const boTrong = (q, pp) => { if (!pp || q.kind !== 'passage' || G.res === true) return 0; const n = cauTrong(q).length; return n * 2 >= (q.qs || []).length ? n : 0; };
     const conTrong = (q) => q && q.kind === 'passage' && !readOnly(q) && !canCheck(q);
     function hoiCham() {
       const q = page(), T = cauTrong(q), toi = () => { const b = root.querySelector(`[data-rlnav="${T[0]}"]`); if (b) b.click(); };
@@ -245,6 +247,7 @@
       if (readOnly(q)) return '';
       if (q.kind === 'match') return UT('lsMatchBtn', 'Còn {n} cặp chưa nối').replace('{n}', q.pairs.length - G.matched.length);
       if (q.kind === 'passage') { const n = cauTrong(q).length; return n ? UT('lsLeft', 'Còn {n} câu chưa làm').replace('{n}', n) : ''; }
+      if (q.kind === 'seq' || (q.kind === 'order' && q.bank && !(q.dist || []).length)) { const n = q.kind === 'seq' ? q.items.length - (QX().sel || []).length : q.bank.length - G.sel.length; return n ? UT('lsCanXep', 'Còn {n} mảnh chưa xếp').replace('{n}', n) : ''; }
       if (canCheck(q)) return '';
       if (q.kind === 'cards') return UT('lsCanLat', 'Còn {n} thẻ chưa lật').replace('{n}', q.items.length - G.flipped.length);
       if (q.kind === 'write') return UT('lsCanViet', 'Viết từ {n} từ là nộp được').replace('{n}', wMin(q));
@@ -369,7 +372,7 @@
       if (G.rv) return `<div class="fb-bar ok"><div class="m">${cam('ok')}<div><strong>${esc((A.UI_TEXT || {}).tvRv || 'Ôn xong video!')}</strong><p>${pp.total ? `Lần này đúng ${pp.right}/${pp.total} câu. ` : ''}${esc((A.UI_TEXT || {}).tvRvX || 'Kết quả ghi nhận vẫn là lần làm đầu.')}</p></div></div>${lai}<button class="btn b-g" data-act="next">Tiếp tục</button></div>`;
       if (G.res === true) {
         const combo = ps.streak >= 3 && !soft;
-        const msg = G.wrote && !spoke(q) ? esc(A.uiTx('snWrote')) : soft ? ({ cards: 'Xem hết thẻ rồi!', speak: UT('lsSpeakDone', 'Xong! Bạn so với bài mẫu rồi tự chấm nhé.'), write: 'Đã nộp bài!', ar: 'Đọc xong rồi, giỏi lắm!', passage: UT('lsReadDone', 'Đọc xong bài giảng rồi!') }[q.kind] || XT(q).doneMsg) : pp && pp.right < pp.total ? esc(UT('lsSo', 'Bạn đúng {dung}/{tong} câu').replace('{dung}', pp.right).replace('{tong}', pp.total)) : A.line('ok', ps.qi);
+        const msg = G.wrote && !spoke(q) ? esc(A.uiTx('snWrote')) : soft ? ({ cards: 'Xem hết thẻ rồi!', speak: UT('lsSpeakDone', 'Xong! Bạn so với bài mẫu rồi tự chấm nhé.'), write: 'Đã nộp bài!', ar: 'Đọc xong rồi, giỏi lắm!', passage: A.qt.laDe(q) ? UT('lsReadDe', 'Đọc xong đề rồi, giờ làm nhé!') : A.qt.tenGiang(q) === 'Bài đọc' ? 'Đọc xong rồi!' : UT('lsReadDone', 'Đọc xong bài giảng rồi!') }[q.kind] || XT(q).doneMsg) : pp && pp.right < pp.total ? esc(UT('lsSo', 'Bạn đúng {dung}/{tong} câu').replace('{dung}', pp.right).replace('{tong}', pp.total)) : A.line('ok', ps.qi);
         const extra = readOnly(q) ? '' : pp ? `<p>${!pp.total ? 'Bạn đã xem hết video.' : pp.right === pp.total ? `Đúng cả ${pp.total}/${pp.total} câu.` : q.kind === 'passage' ? esc(UT('lsPart', 'Bạn đạt mốc rồi, xem lại câu sai ở trên nhé.')) : ''}${pp.skip ? ' ' + esc(((A.UI_TEXT || {}).tvSkipN || 'Còn {n} câu chưa làm.').replace('{n}', pp.skip)) : ''}${q.ex ? ' ' + esc(q.ex) : ''}</p>` : q.kind === 'ar' && soft ? '<p>Bạn nghe lại giọng đọc mẫu để so cách phát âm nhé.</p>' : q.kind === 'speak' || q.kind === 'pic' ? (G.wrote && !spoke(q) ? `<p>${esc(A.uiTx('snWroteX'))}</p>` : '') + (q.sample ? `<p><b>Bài mẫu:</b> <span class="pl">${esc(q.sample)}</span></p>` : `<p>${esc(UT('lsNoSample', 'Bạn nghe lại phần ghi âm rồi so với tiêu chí tự chấm nhé.'))}</p>`) + noteP(q) : q.kind === 'mw' ? `<p>${esc((A.UI_TEXT || {}).qxMwDone || 'Bài mẫu hiện dưới từng ô để bạn so.')}</p>` : q.kind === 'rd' ? `<p>${esc(q.ex || (A.UI_TEXT || {}).qxRdDone || 'Bạn nghe giọng mẫu rồi nghe lại bài của mình để so sánh nhé.')}</p>` : q.kind === 'write' ? `<p>Bạn viết ${A.words(G.text)} từ. ${q.sample ? 'Bạn so với bài mẫu ở ngay trên nhé.' : 'Bạn so lại bài với các tiêu chí tự chấm nhé.'}</p>` : q.kind === 'cards' ? '<p>Giờ làm bài tập để nhớ lâu hơn nhé.</p>' : ex1 ? `<p>${esc(ex1)}</p>` : '';
         return `<div class="fb-bar ok"><div class="m">${cam(combo ? 'combo' : 'ok')}<div><strong>${msg}${G.gain ? `<span class="xp-pill" style="background:var(--grn)">+${G.gain} XP</span>` : ''}</strong>${combo ? `<p style="color:var(--orgI);font-weight:700">${A.line('combo', ps.streak, ps.streak)}</p>` : ''}${extra}</div></div>${lai}<button class="btn b-g" data-act="next">Tiếp tục</button></div>`;
       }
@@ -380,8 +383,8 @@
         return `<div class="fb-bar some"><div class="m">${cam('think')}<div><strong>${W('ptTitle', 'Đúng {dung}/{tong} ý')}${G.gain ? `<span class="xp-pill" style="background:var(--grn)">+${G.gain} XP</span>` : ''}${mat}</strong><p>${W(G.lost ? 'ptLost' : 'ptKeep', G.lost ? 'Bạn đúng dưới {moc}% số ý nên mất 1 tim. Bạn xem lại {con} ý còn lại nhé.' : 'Bạn xem lại {con} ý còn lại nhé.')} ${pp ? esc(fix) : q.kind === 'match' ? '' : `Đáp án đúng: <b>${esc(answerText(q))}</b>.`}${ex1 ? ' ' + esc(ex1) : ''}</p></div></div>${lai}<button class="btn b-r" data-act="next">Tiếp tục</button></div>`;
       }
       /* Bỏ trống từ nửa bài trở lên: chưa phải làm sai, nói số câu còn thiếu và mời làm lại */
-      const bo = pp ? pp.skip || cauTrong(q).length : 0;
-      if (pp && bo * 2 >= pp.total) return `<div class="fb-bar some"><div class="m">${cam('think')}<div><strong>${esc(((A.UI_TEXT || {}).tvSkipN || 'Còn {n} câu chưa làm.').replace('{n}', bo).replace(/\.$/, ''))}${mat}</strong><p>Bạn đúng <b>${pp.right}/${pp.total}</b> câu. ${esc(UT('lsSkipX', 'Câu để trống tính là chưa đúng. Bạn bấm Làm lại để làm nốt nhé.'))}</p></div></div>${lai}<button class="btn b-r" data-act="next">Tiếp tục</button></div>`;
+      const bo = boTrong(q, pp);
+      if (bo) return `<div class="fb-bar some bo"><div class="m">${cam('think')}<div><strong>${esc(((A.UI_TEXT || {}).tvSkipN || 'Còn {n} câu chưa làm.').replace('{n}', bo).replace(/\.$/, ''))}${mat}</strong><p>Bạn đúng <b>${pp.right}/${pp.total}</b> câu. ${esc(UT('lsSkipX', 'Câu để trống tính là chưa đúng.'))}</p></div></div><button class="btn b-r" data-act="lamnot">${esc(UT('lsLamNot', 'Làm nốt {n} câu').replace('{n}', bo))}</button><button class="btn b-o" data-act="next">Tiếp tục</button></div>`;
       if (pp) return `<div class="fb-bar no"><div class="m">${cam('sad')}<div><strong>${A.line('no', ps.qi)}${mat}</strong><p>Bạn đúng <b>${pp.right}/${pp.total}</b> câu. ${pp.skip ? esc(((A.UI_TEXT || {}).tvSkipN || 'Còn {n} câu chưa làm.').replace('{n}', pp.skip)) + ' ' : ''}${XT(q).k ? esc((A.UI_TEXT || {}).qxFix || 'Đáp án đúng nằm ngay cạnh chỗ sai.') : 'Lời giải từng câu nằm ở trên.'}${q.ex ? ' ' + esc(q.ex) : ''}</p><p class="bd-tease">${A.line('tease', ps.qi + 1)}</p></div></div>${lai}<button class="btn b-r" data-act="next">Tiếp tục</button></div>`;
       const ans = q.kind === 'match' ? `Bạn nối sai ${G.miss} lần, lần sau bạn thử nối đúng ngay từ đầu nhé.` : esc(ex1);
       return `<div class="fb-bar no"><div class="m">${cam('sad')}<div><strong>${A.line('no', ps.qi)}${mat}</strong><p>${['fill', 'dd'].includes(q.kind) ? '' : `Đáp án đúng: <b>${esc(answerText(q))}</b>.`} ${ans}</p><p class="bd-tease">${A.line('tease', ps.qi + 1)}</p></div></div>${lai}<button class="btn b-r" data-act="next">Tiếp tục</button></div>`;
@@ -406,7 +409,7 @@
     }
     function fbBar(q, ps) {
       const h = footer(q, ps); if (!G.checked) return h;
-      const pp = QT(q.kind) ? A.qt.partial(q, QX()) : null, bad = badQ(q).length, see = bad ? `<button type="button" class="btn b-o fb-see" data-act="seewrong">${esc(UT('lsSeeWrong', 'Xem câu sai'))}</button>` : '';
+      const pp = QT(q.kind) ? A.qt.partial(q, QX()) : null, bad = boTrong(q, pp) ? 0 : badQ(q).length, see = bad ? `<button type="button" class="btn b-o fb-see" data-act="seewrong">${esc(UT('lsSeeWrong', 'Xem câu sai'))}</button>` : '';
       const one = pp && pp.total > 1 ? UT('lsFbQ', 'Đúng {dung}/{tong}').replace('{dung}', pp.right).replace('{tong}', pp.total) : A.selfMark(q) ? UT('lsFbDone', 'Đã làm xong') : G.res === true ? UT('lsFbOk', 'Đúng rồi') : G.pt ? UT('ptTitle', 'Đúng {dung}/{tong} ý').replace('{dung}', G.pt[0]).replace('{tong}', G.pt[1]) : UT('lsFbNo', 'Chưa đúng');
       const yeu = bad && pp && pp.total > 1 && pp.right / pp.total < .5; /* đúng chưa tới nửa: nút chính là xem câu sai */
       return h.replace('<div class="m">', () => `<button type="button" class="fb-1" data-act="fbopen" aria-label="${esc(one)}. ${esc(UT('lsFbMore', 'Mở lại nhận xét'))}">${esc(one)}</button><div class="m">`).replace(/(<button class="btn [^>]*data-act="next">)/, (m) => (yeu ? see.replace('b-o', 'b-r') + m.replace(/\bb-[rg]\b/, 'b-o') : see + m));
@@ -561,7 +564,7 @@
         else if (right && ps.streak >= 5 && ps.streak % 5 === 0) A.buddyEvent('combo', { n: ps.streak });
       }
       /* Nhịp học: ghi thời gian thao tác tới lúc trả lời (trang không chấm như Flashcard, Speaking, Writing: ok = null) */
-      if (A.pace) A.pace.after(A.pace.answer(paceKey(), soft ? null : right));
+      if (A.pace) { const s = A.pace.answer(paceKey(), soft ? null : right); if (!boTrong(page(), QT(page().kind) ? A.qt.partial(page(), QX()) : null)) A.pace.after(s); } /* bỏ trống nhiều thì không nhắc "chọn vội" */
     }
     const paceKey = () => 'l:' + sid + ':' + L.part + ':' + PS(L.part).qi;
     /* Bắt đầu đo khi trang đang hiện và chưa trả lời; đã trả lời thì đồng hồ chạy tiếp để đo thời gian đọc giải thích */
@@ -719,6 +722,7 @@
         }
         else if (d.act === 'check' && conTrong(q)) { hoiCham(); return; }
         else if (d.act === 'sangcau') { const t = root.querySelector('[data-rltab=q]'); if (t) t.click(); return; }
+        else if (d.act === 'lamnot') { const x = G.x, i = cauTrong(page())[0]; kqClear(tvKey()); drClear(tvKey()); ansKey = null; G = fresh(); G.x = x; store.save(); setTimeout(() => { const b = root.querySelector(`[data-rlnav="${i}"]`); if (b) b.click(); }, 80); } /* giữ câu đã làm, tới câu trống đầu tiên */
         else if (d.act === 'lamlai') { kqClear(tvKey()); drClear(tvKey()); ansKey = null; G = fresh(); store.save(); }
         else if (d.act === 'check') { check(); ansKey = L.part + ':' + PS(L.part).qi; }
         else if (d.act === 'next' && L.redoN) {

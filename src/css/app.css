@@ -4822,3 +4822,4 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 @media (max-width:700px){.note.ls-mau{margin:0 14px 14px}}
 @media (min-width:1024px){.sq-ten{display:block;font-size:13.5px;line-height:1.3;color:var(--mute)}}
 .qt-open .inp{max-width:560px}
+.l-sai{font-size:14px;color:var(--red);white-space:nowrap}

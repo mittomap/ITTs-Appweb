@@ -558,7 +558,7 @@
     const t = box.querySelector('.qt-pass [data-rltab="q"] small'); if (t) t.textContent = (q.qs || []).filter((x, i) => done(x, s.sub[i])).length + '/' + q.qs.length;
   }
   /* Trang chữ là đề bài (đề thi, thư cần sửa, quiz) thì gọi "Đề bài", còn lại là "Bài giảng" */
-  const laDe = (q) => /^[^\p{L}\d]*(đề|thẻ đề|quiz|thư của)(?=[\s:·])/iu.test(q.title || '');
+  const laDe = (q) => /^[^\p{L}\d]*(đề|thẻ đề|quiz|thư của|nhiệm vụ)(?=[\s:·])/iu.test(q.title || '');
   const tenGiang = (q) => { const U = root.App.UI_TEXT || {}; if (/^[^\p{L}]*Reading\b.{0,20}làm trong/iu.test((q.text || [])[0] || '')) return 'Bài đọc'; return laDe(q) ? U.lsDe || 'Đề bài' : U.lsTheory || 'Bài giảng'; };
   const laGiang = (q) => !!q.plain && !q.audio && (q.qs || []).length > 0 && (q.text || []).join('').length > 450;
   /* Điện thoại chia hai thẻ (bài đọc hoặc bài giảng / câu hỏi)? */
@@ -662,7 +662,7 @@
     /* Câu cho sẵn (s) đã nằm trong phần làm bài, không in thêm ở đầu thẻ */
     ownsS: (k) => k === 'rd' || ['fill', 'dd', 'hot', 'ar'].includes(k),
     migrate, migrateAll, migrateSessions, fromSpec, fromSpecList, toSpec, toSpecList,
-    noText, exText, boHinh, khoaBtn, navGo, refocus, err, fresh, done, grade, partial, raw, points, partOn, filled, gapW, mockKinds, soft, ngan, haiThe, tenGiang, isUrl, scriptOf, answerText, userText, est, body, click, input, stop,
+    noText, exText, boHinh, laDe, khoaBtn, navGo, refocus, err, fresh, done, grade, partial, raw, points, partOn, filled, gapW, mockKinds, soft, ngan, haiThe, tenGiang, isUrl, scriptOf, answerText, userText, est, body, click, input, stop,
     tokens, gapCount, ddOpts, fillChips, catItems, orderItems, sayScore, mix, norm
   };
   if (typeof module !== 'undefined' && module.exports) { module.exports = qt; require('./qt-them.js')(qt); }
