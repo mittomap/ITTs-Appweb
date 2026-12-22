@@ -34,7 +34,7 @@ for f in $(grep -o 'src="src/js/[^"?]*' dev.html | sed 's/src="//'); do
   printf '\n;/* %s */\n' "$f" >> dist/app.src.js
   cat "$f" >> dist/app.src.js
 done
-$ESB dist/app.src.js --minify --target=es2019 --legal-comments=none --log-level=warning --outfile=dist/app-$V.js
+$ESB dist/app.src.js --minify --target=es2019 --legal-comments=none --log-override:duplicate-object-key=error --log-level=warning --outfile=dist/app-$V.js
 # Bản cho học viên (index.html): nội dung buổi của các khóa phụ tải sau (src/js/sessionsload.js).
 # Gói chính dist/hv-<V>.js chỉ có khung buổi của các khóa đó; nội dung đầy đủ ở dist/bai-<V>.js. Trang quản trị vẫn dùng dist/app-<V>.js (đủ nội dung).
 LAZY=""
@@ -49,8 +49,8 @@ for f in $(grep -o 'src="src/js/[^"?]*' dev.html | sed 's/src="//'); do
   printf '\n;/* %s */\n' "$f" >> dist/hv.src.js
   cat "$f" >> dist/hv.src.js
 done
-$ESB dist/hv.src.js --minify --target=es2019 --legal-comments=none --log-level=warning --outfile=dist/hv-$V.js
-$ESB dist/bai.src.js --minify --target=es2019 --legal-comments=none --log-level=warning --outfile=dist/bai-$V.js
+$ESB dist/hv.src.js --minify --target=es2019 --legal-comments=none --log-override:duplicate-object-key=error --log-level=warning --outfile=dist/hv-$V.js
+$ESB dist/bai.src.js --minify --target=es2019 --legal-comments=none --log-override:duplicate-object-key=error --log-level=warning --outfile=dist/bai-$V.js
 rm dist/hv.src.js dist/bai.src.js dist/stub.src.js
 $ESB src/css/app.css --minify --log-level=warning --outfile=dist/app-$V.css
 rm dist/app.src.js
