@@ -212,6 +212,7 @@
     const S0 = wipe();
     const who = A.demoWho();
     Object.assign(S0.profile, { name: who.name, fullName: who.fullName, phone: who.phone, email: who.email, contactSeed: 1, target: 'B1', dailyGoal: 0 });
+    if (A.rule('demoAll') !== false) S0.profile.starts = Object.assign({}, S0.profile.starts, { VSTEP: 'vstep-b1' }); /* có đủ chặng: học viên mẫu bắt đầu từ chặng A2-B1, chặng A1-A2 vẫn mở được nhưng không xếp vào lộ trình */
     S0.pace = { s: [], nudge: {} };
     /* Ngày có học: 12 ngày liền tới hôm nay (chuỗi đang giữ), trước đó học rải rác 3 tuần */
     const streakDays = Array.from({ length: 12 }, (x, i) => -11 + i), older = [-14, -15, -17, -19, -20, -22, -24, -27, -29, -32];
@@ -219,7 +220,7 @@
     let xp = 0;
     try { xp += seedLessons(S0); } catch (e) { console.warn('Dữ liệu mẫu: buổi học', e); }
     /* Đủ mọi kỳ thi (RULES.demoAll): mỗi kỳ thi khác học dở chặng đầu có bài (APTIS 2 buổi xong, TOEIC 1 buổi), để không toàn 0% */
-    if (A.rule('demoAll') !== false) ['APTIS', 'TOEIC'].forEach((ex, j) => { try { const id = (A.pathOf ? A.pathOf(ex) : []).find((c) => A.sessionsOf(c).some((s) => s.parts && s.parts.some((p) => (p.pages || []).length))); if (id) xp += seedLessons(S0, id, j ? 1 : 2, j ? [-5] : [-10, -6]); } catch (e) { console.warn('Dữ liệu mẫu: buổi học ' + ex, e); } });
+    if (A.rule('demoAll') !== false) ['APTIS', 'TOEIC'].forEach((ex, j) => { if (((A.EXAMS || {})[ex] || {}).on === false) return; try { const id = (A.pathOf ? A.pathOf(ex) : []).find((c) => A.sessionsOf(c).some((s) => s.parts && s.parts.some((p) => (p.pages || []).length))); if (id) xp += seedLessons(S0, id, j ? 1 : 2, j ? [-5] : [-10, -6]); } catch (e) { console.warn('Dữ liệu mẫu: buổi học ' + ex, e); } });
     try { xp += seedPractice(S0); } catch (e) { console.warn('Dữ liệu mẫu: luyện tập', e); }
     try { seedShop(S0); } catch (e) { console.warn('Dữ liệu mẫu: đơn mua', e); }
     try { seedShared(S0); } catch (e) { console.warn('Dữ liệu mẫu: hồ sơ thi, phản ánh', e); }
