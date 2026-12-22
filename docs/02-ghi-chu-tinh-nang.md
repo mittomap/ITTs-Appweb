@@ -75,7 +75,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 
 ### 3. Luyện tập theo kỹ năng
 - **Mô tả:** Đề rút gọn Đọc, Nghe, Viết, Nói (APTIS thêm **Core**: ngữ pháp, từ vựng); làm có bấm giờ hoặc không bấm giờ (`/khong-bam-gio`); Nghe nghe một lần khi bấm giờ (APTIS ghi chú được nghe tối đa 2 lần); Viết có tiêu chí và bài mẫu; Nói có đồng hồ chuẩn bị / nói và câu trả lời mẫu (trường `sample` của từng phần).
-- **Chia theo kỳ thi và khóa:** hàng nút VSTEP / APTIS (mặc định theo kỳ thi của khóa đang học), rồi lọc kỹ năng; đề xếp thành nhóm theo khóa (trường `course`, thiếu thì suy theo kỳ thi + trình độ, giống trang soạn), khóa đang học lên đầu. Đề APTIS và VSTEP A2 không quy đổi bậc VSTEP, không tính vào thống kê dạng câu và Luyện nhanh (`A.isV35`).
+- **Chia theo kỳ thi và khóa:** hàng nút VSTEP / APTIS (mặc định theo kỳ thi của khóa đang học), rồi lọc kỹ năng; đề xếp thành nhóm theo **đầu ra** (`A.testGroups`, từ 22/12/2026: "VSTEP B1", "VSTEP B2"..., khóa cùng đầu ra chung một nhóm, không hiện tên khóa), chặng đang học rồi mục tiêu của học viên lên đầu. Trang soạn trong admin vẫn nhóm theo khóa (trường `course`). Đề APTIS và VSTEP A2 không quy đổi bậc VSTEP, không tính vào thống kê dạng câu và Luyện nhanh (`A.isV35`).
 - **Gọn trên điện thoại (16/12/2026):** ở bộ lọc Tất cả, mỗi khóa chỉ hiện vài đề đầu (điện thoại 3, máy tính 6), nút **Xem đủ N đề** / **Thu gọn** như danh sách buổi ở trang khóa học. Lọc theo một kỹ năng thì hiện hết.
 - **Hiện có (chưa tính Tổng hợp):** VSTEP B1 15 đề, B2 14, A2 7; APTIS A2 10, B1 11, B2 11 (khóa B1 Fast Track dùng chung bộ B1). Đường dẫn Core: `#/luyen-tap/core/<mã đề>`.
 - **File chính:** `src/js/views/practice.js`, dữ liệu `src/js/data/practice.js`, `practice2.js`, `extra.js`, `practice-aptis.js` (APTIS + VSTEP A2).
@@ -87,7 +87,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 - **Khác Thi thử:** không bấm giờ (thẻ không có ô Bộ đếm), xem đáp án ngay từng câu, không đủ số câu như đề thật, không khóa phần đã làm. Câu hỏi không lấy từ `A.MOCKS`. Không bán riêng, quyền mở như mọi đề luyện (`A.guestCan('p', ...)`).
 - **Bộ mẫu:** 8 đề (VSTEP A2 1, B1 2, B2 2; APTIS A2, B1, B2 mỗi bậc 1) ở `src/js/data/practice-mix.js`, trung tâm nên đọc lại trước khi dùng chính thức.
 - **Dữ liệu:** `{ skill: 'mixed', blocks: [{ skill, title, note, ...như đề một kỹ năng }] }`. Bài làm giữ trong hồ sơ học viên `S.mix[<đề>] = { p, fin }`; xong mọi phần mới ghi một kết quả vào `S.tests` (điểm thang 10 theo câu máy chấm được). Câu sai vào Sổ câu sai Luyện tập, khóa `<đề>~<phần>:<câu>` (`A.practiceOf` tìm lại phần). Câu Đọc, Nghe VSTEP tính vào thống kê dạng câu; chưa vào ngân hàng Luyện nhanh.
-- **Làm lại, làm dở:** làm lại một phần hay cả đề đều hỏi trước; xong thì ghi thêm một kết quả, kết quả cũ giữ trong lịch sử. Đề đang làm dở lên đầu nhóm ngoài danh sách; khóa hết hạn vẫn mở lại được đề đã làm dở (`A.testDone`). Quay lại từ đề về đúng bộ lọc cũ. Phần Viết, Nói để trống ghi "Bỏ qua". Màn kết quả chỉ ra phần đúng thấp nhất.
+- **Làm lại, làm dở:** làm lại một phần hay cả đề đều hỏi trước; xong thì ghi thêm một kết quả, kết quả cũ giữ trong lịch sử. Đề đang làm dở lên đầu nhóm ngoài danh sách; khóa hết hạn vẫn mở lại được đề đã làm dở (`A.testDone`). Quay lại từ đề về đúng bộ lọc cũ. Phần Viết, Nói để trống ghi "Bỏ qua", không có dấu tích, màn kết quả nhắc còn mấy phần. Đang làm lại thì màn đề ghi kết quả lần trước. Câu điền từ gõ rồi mà quên bấm Kiểm tra vẫn được chấm và vào Sổ câu sai khi xong phần. Màn kết quả chỉ ra phần đúng thấp nhất.
 - **Kèm theo cho mọi bài Nói ở Luyện tập:** xong phần Nói xem lại được từng câu hỏi và câu mẫu; bỏ câu "nghe lại phần ghi âm" vì màn này không ghi âm (`UI_TEXT.spkDone`).
 - **Lộ trình đến ngày thi:** xếp đề Tổng hợp sau mỗi vòng đủ 4 kỹ năng.
 - **Admin:** trình soạn › Luyện tập › khóa › Tổng hợp (`#/soan/luyen-tap/mixed/<đề>/<phần>/<câu>`). Chữ ở `UI_TEXT.mix*`, `prIntro*`. Nháp cũ chưa có đề Tổng hợp nào thì tự thêm bộ mẫu (xóa hết thì bộ mẫu hiện lại, nên giữ ít nhất một đề).
@@ -163,7 +163,7 @@ Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở 
 ### 10. Lộ trình đến ngày thi
 - **Mô tả:** Từ ngày thi, mục tiêu, số phút mỗi ngày và các ngày học trong tuần, chia việc còn lại (buổi học, đề luyện theo kỹ năng yếu, thi thử, Luyện nhanh) ra từng ngày. Việc hôm nay chốt lúc mở app trong ngày; việc chưa xong dồn sang ngày sau.
 - **File chính:** `src/js/views/plan.js` (URL `#/lo-trinh`).
-- **Dữ liệu:** `S.plan` (`mins`, `wd`, `tasks`, `tick`…), `S.profile.examDate`, `S.profile.target`.
+- **Dữ liệu:** `S.plan` (`mins`, `wd`, `tasks`, `tick`…), `S.profile.examDate`, mục tiêu theo kỳ thi `S.profile.goals` (đọc qua `A.targetField(kỳ thi)`).
 - **Nhà tiên tri (13/12/2026):** hàng dưới thẻ Việc hôm nay ở Trang chủ, ô tỷ lệ cùng kiểu và thẳng cột với ô đếm ngày thi. Bé đang chọn (theo tên học viên đặt) đoán **tỷ lệ đậu bậc mục tiêu** kèm câu thoại theo mức, mục "Dựa vào gì?" mở ra từng yếu tố (thanh, % đạt, phần trăm tính vào tổng, câu giải thích). `A.passOdds()` trong `plan.js`:
   - **Điểm làm đề** (mặc định 55%): trung bình các bài VSTEP có chấm điểm gần nhất (`RULES.odds.recent`, mặc định 6; thi thử tính gấp đôi; bỏ APTIS và đề A2) so với mốc của bậc mục tiêu trong bảng **Quy đổi điểm VSTEP** (admin). Đúng mốc = 50%, hơn 1 điểm ≈ 80%, kém 1 điểm ≈ 20% (logistic, độ dốc 0,72).
   - **Tiến độ khóa** (20%): số buổi đã xong / tổng buổi khóa chính. **Học đều theo lịch** (10%): ngày có học / ngày học theo lịch (Lộ trình) trong 14 ngày qua. **Lộ trình kịp** (15%): phần việc còn lại xếp kịp trước ngày thi / tổng việc còn lại.
@@ -559,7 +559,7 @@ Soát toàn bộ app học viên (38 trang) và admin (24 mục) ở máy tính 
 - **Chữ vỡ cột**: khối có icon + chữ + chữ in đậm dùng `display:flex` làm mỗi đoạn chữ thành một cột hẹp (Lộ trình: “Lộ trình đang quá dày…”, màn xong phần trong buổi học, số danh hiệu). Sửa: bọc phần chữ trong `<span>`. `scripts/smoke-test.js` kiểm lỗi này trên mọi trang chính.
 - **Khung giá trang khóa chưa mua** (vd APTIS B1): nút “Thêm vào giỏ” đè chữ “/ 6 tháng”. Mọi khung giá lớn giờ cùng một bố cục với khung có ưu đãi: giá ở trên, hai nút chia đều ở hàng dưới (`.price.big`).
 - **Khóa lặp hai lần ở trang Khóa học**: khóa có thẻ ưu đãi ở mục Khóa đã sở hữu không lặp lại trong mục Khóa học khác; nếu khóa đó cũng là khóa gợi ý thì dòng “Gợi ý cho bạn: …” hiện ngay trên thẻ ưu đãi (bước tour `reco` chỉ vào dòng này).
-- **Đề nằm chơ vơ ở Thi thử / Luyện tập**: nhóm đề theo khóa (`.grp-flow`) đứng cạnh nhau khi ít đề, cột thẳng hàng giữa các nhóm.
+- **Đề nằm chơ vơ ở Thi thử / Luyện tập**: nhóm đề (`.grp-flow`) đứng cạnh nhau khi ít đề, cột thẳng hàng giữa các nhóm.
 - **Bảng cấu trúc đề trên điện thoại** (Thi thử, tab Cấu trúc đề): bảng 4 cột thành từng khối theo kỹ năng, nhãn cột đứng trước giá trị.
 - **Ô thời hạn** (Trang chủ, Hồ sơ): số cột theo số ô và bề ngang khung (`container query`), không còn ô Module nằm lẻ hàng cuối; điện thoại 2 cột, ô lẻ trải hết hàng.
 - **Phương thức thanh toán**: 4 cách thì 2×2 (trước đây 3 + 1 lẻ).
@@ -1140,3 +1140,18 @@ Anh: "toeic khác cấu trúc, nó là dạng video có tương tác... video d�
 - **Chặng theo đầu vào (22/12/2026, anh: "chặng 250 (đầu vào học viên) - 450"):** tên khóa con gọi là "chặng X → Y". Chặng đầu tiên lấy mức đầu vào của học viên từ cột thứ 3 của `GOAL.ladders` (TOEIC: "Mới bắt đầu, dưới 250" → "250", "Khoảng 250–350" → "300"), trống thì theo `from` của khóa. Mặc định TOEIC 450 đổi `from` 300 → 250; nháp cũ tự chuyển.
 - **Tư vấn qua Zalo: hiện khung tóm tắt trước (22/12/2026, anh: "chưa hiện form này mà bấm đã nhảy luôn qua zalo"):** `A.zaloGo(chủ đề, dòng, tab)` không mở Zalo ngay nữa mà hiện khung `.dlg-zalo`: tiêu đề `CONSULT.zaloTitle`, hướng dẫn dán theo máy (`zaloHowPc` có `{phim}` = Ctrl + V hoặc ⌘ + V; `zaloHowMb` cho máy cảm ứng), bản tóm tắt, nút "Chép lại" (`zaloCopy`) và link "Mở Zalo" (`zaloOpen`, thẻ a thật nên trình duyệt không chặn). Bấm Mở Zalo mới chép lại tóm tắt, ghi vào Yêu cầu tư vấn (via zalo) rồi đóng khung. Tóm tắt ở trang Tư vấn đạt mục tiêu chia hai phần: "Mình đã chọn:" (`zaloMine`, chỉ các câu học viên đã tự bấm, lưu ở `S.tk`; không ghi giá trị mặc định) và "App gợi ý:" (`zaloSug`: chặng, gói, phần thêm, tổng). Hộp Mua thêm: bấm nút Zalo thì đóng hộp rồi hiện khung này (bỏ lời nhắc `zaloDone`).
 
+
+## Rà logic theo cách bán mới: mục tiêu lúc mua đi theo vào phần học (22/12/2026)
+
+Anh yêu cầu rà toàn bộ xem chỗ nào còn theo cách cũ. Phần học còn giữ nếp "theo khóa", đã sửa:
+
+- **Mục tiêu lưu riêng từng kỳ thi:** `profile.goals = { VSTEP: { v: 'B2', by: 'ask' } }`. `by: 'ask'` là bấm ở trang chọn lộ trình, `'self'` là tự đổi ở Hồ sơ / Lộ trình; lần chọn sau cùng được tính, hai nơi cập nhật cho nhau. Đọc bằng `A.targetField(kỳ thi)`, ghi bằng `A.setProfile` (Hồ sơ, Lộ trình) và `toProfile` (`views/goal.js`), không đọc thẳng `profile.target` (ô của bản lưu cũ). Chưa chọn thì theo đầu ra cao nhất đã mua. Trước đây ai cũng mặc định B2 nên học viên B1 thấy "tỷ lệ đậu B2".
+- **Chỉ câu học viên bấm mới ghi** (hoặc bấm mua theo gợi ý). Mở trang chọn lộ trình xem rồi ra thì không đổi gì. Giờ học mỗi ngày ghi sang Lộ trình (`plan.mins`); số phút lạ (vd 2 giờ 15 phút) hiện thêm một nút ở Cài đặt lộ trình.
+- **Chưa mua gì:** chọn kỳ thi ở trang chọn lộ trình thì Hồ sơ, Luyện tập, Tiến độ mở theo kỳ thi đó. Khách trả lời rồi đăng nhập / tạo tài khoản: câu trả lời đi theo tài khoản; `itts-goal` tách theo từng tài khoản trên cùng máy (`USER` trong `auth.js`).
+- **Đề theo đầu ra, chặng đang học** (`A.testGroups`, `A.stageOf`): học viên nền A2 thấy đề A2 trước, lộ trình ngày xếp đề A2 trước.
+- **Chỉ học TOEIC:** Tiến độ bỏ ô thi thử, điểm luyện tập, lối Mở Luyện tập (chưa có đề); Danh hiệu ẩn cái của kỳ thi không học và mốc điểm thi thử; thêm danh hiệu Cao Thủ TOEIC.
+- **Màn bài khóa, thẻ mời khi chưa mua:** nút sang trang chọn lộ trình thay "Mua khóa", "Xem các khóa học". Chữ sửa ở admin (`lockNoneBtn`, `lockExpBtn`, `heroPickBtn`, `grpGoal`, `grpNow`, `grpMine`, `grpAll`, `progFresh*`, `progNoHist`); nháp còn đúng câu gốc cũ tự lấy câu mới (`content.js`).
+- **Đề thi thử không trùng đề luyện:** thay 6 câu ở đề thi thử APTIS A2, B1 và 1 câu VSTEP số 4 trùng (hoặc gần trùng) với đề luyện.
+- **Khóa con gọi là chặng** (anh chốt 22/12/2026): `A.courseName` (`data/courses.js`) trả "VSTEP chặng A2-B1", bài đi nhanh thêm "nhịp nhanh", TOEIC đầu vào 250 ("TOEIC chặng 250-450"). Mẫu chữ `UI_TEXT.stageName`, `stageFast`; đầu vào, đầu ra lấy ở `COURSE_INFO.from/to`. Không viết tên khóa riêng ở chỗ khác. Tên trong admin và đơn cũ giữ nguyên.
+- **Chữ trong admin:** mục Bảng giá, Early bird, Gợi ý & nâng lên Trọn bộ, tour quản trị và Sổ tay ghi rõ phần nào chỉ dùng khi tắt Bán theo tháng.
+- Kiểm tự động: `scripts/muc-tieu-test.js`.

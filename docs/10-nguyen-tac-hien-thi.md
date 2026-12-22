@@ -408,3 +408,10 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Màn nhiều bước bên trong một trang: nút Quay lại của trình duyệt về bước trước, tải lại trang ở nguyên bước đang làm (`history.state`, `views/mix.js`).
 - Phần Viết, Nói để trống không được gắn nhãn như đã làm; bài mẫu xem lại được sau khi xong mà không phải làm lại.
 - Màn viết trên điện thoại một cột (`.ex-write`), không ép hai cột.
+
+## 38. Tên khóa con và mục tiêu (anh chốt 22/12/2026)
+
+- Khóa con gọi là **chặng**, theo đầu vào - đầu ra: "VSTEP chặng A2-B1", "TOEIC chặng 250-450". Luôn lấy qua `A.courseName`. Không dùng Fast Track, Cấp tốc, Pre-VSTEP, Trọn bộ, Khóa lẻ trên màn hình học viên (đơn cũ giữ tên cũ).
+- Danh sách xếp theo **đầu ra**, chặng đang học rồi mục tiêu của học viên lên đầu.
+- Điều học viên đã trả lời (mục tiêu, ngày thi, giờ học) phải đi theo mọi trang, không hỏi lại; giá trị app điền sẵn không được tính là học viên chọn.
+- Số liệu, lối vào của phần kỳ thi chưa có đề thì ẩn, không để ô trống "—".

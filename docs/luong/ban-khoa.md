@@ -43,7 +43,7 @@ Module: `A.MODULES`, `A.MODULE_PRICE` ở `views/modules.js`. Được tư vấn
 
 ## Dữ liệu học viên đã có, dùng lại
 
-- Mục tiêu, ngày thi: `store.get().profile` (`target`, `examDate`); lịch học mỗi ngày: `views/plan.js`. Đọc và ghi vào đây, không tạo bộ thứ hai.
+- Mục tiêu theo từng kỳ thi: đọc `A.targetField(kỳ thi)`, ghi qua `toProfile` (`views/goal.js`, chỉ ghi câu học viên bấm) hoặc `A.setProfile` (`views/pages.js`), lưu ở `profile.goals`; ngày thi `profile.examDate`; giờ học mỗi ngày `plan.mins` (`views/plan.js`). Không đọc thẳng `profile.target`, không tạo bộ thứ hai. Kiểm: `scripts/muc-tieu-test.js`.
 - `A.oddsBlock` (`plan.js`, Nhà tiên tri) là tỷ lệ đậu theo điểm đề VSTEP đã làm. "Khả năng đạt" lúc mua là số khác: đặt tên hàm và chữ khác nhau.
 
 ## Thời hạn khóa đang mở dần
