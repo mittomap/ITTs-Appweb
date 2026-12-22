@@ -35,10 +35,12 @@
   /* Dữ liệu riêng của từng học viên (tiến độ, đơn, bài thi dở, đăng ký thi, Hỏi Mentor, tour đã xem...) */
   const USER = /^itts-(app-v1|mock-|exam-|wb-|mq-(uid|key|remote|mynote|lost|draft|cid|by|dock)|mqd|mentor-q|tutor-draft|reports|report-draft|tour-state|tour-seen|hints-seen|consults|vocab|write-lv|mk|courses-goal|goal|pace-cur|demo-who|afi-dev)/;
   const key = (k) => (NS && typeof k === 'string' && USER.test(k) && k.indexOf('~') < 0 ? k + NS : k);
+  /* sessionStorage: chỉ bài Luyện tập đang làm dở (itts-exam-<đề>) tách theo người, để người đăng nhập sau trên cùng tab không thấy đáp án của người trước */
+  const mine = (st, k) => st === L || (st === SS && /^itts-exam-/.test(k));
   if (NS && L) {
-    P.getItem = function (k) { return g0.call(this, this === L ? key(k) : k); };
-    P.setItem = function (k, v) { return s0.call(this, this === L ? key(k) : k, v); };
-    P.removeItem = function (k) { return r0.call(this, this === L ? key(k) : k); };
+    P.getItem = function (k) { return g0.call(this, mine(this, k) ? key(k) : k); };
+    P.setItem = function (k, v) { return s0.call(this, mine(this, k) ? key(k) : k, v); };
+    P.removeItem = function (k) { return r0.call(this, mine(this, k) ? key(k) : k); };
   }
 
   /* Chuyển tiến độ học thử của khách sang tài khoản vừa tạo / vừa đăng nhập (không chuyển sang demo, admin) */
@@ -52,6 +54,8 @@
       } else if (lg(dst) == null || base === 'itts-goal') ls(dst, v); /* câu trả lời chọn lộ trình: lần trả lời lúc là khách mới hơn */
       lr(k);
     });
+    /* Bài luyện khách đang làm dở trên tab này đi theo tài khoản mới */
+    try { Object.keys(SS).filter((k) => /^itts-exam-.*~khach$/.test(k)).forEach((k) => { const to2 = k.slice(0, -6) + to; if (sg(to2) == null) sset(to2, sg(k)); r0.call(SS, k); }); } catch (e) { /* bỏ qua */ }
   };
   const go = (id) => { sset(SK, id); if (id) ls(LK, id); else lr(LK); location.reload(); };
 

@@ -45,6 +45,13 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
         scrollTo(0, document.documentElement.scrollHeight); await new Promise((z) => setTimeout(z, 150)); under('cuộn hết trang, ');
         scrollTo(0, 0); return out; }, /^#\/(luyen-tap|thi-thu)\/.|^#\/khoa-hoc\/[\w-]+\/(buoi-|so-cau-sai)/.test(r));
       check(!cover.length, `${vp.width}px ${r}: nút nổi không che nút quay lại, nút, đáp án${cover.length ? ': ' + cover.join(' | ') : ''}`); }
+    /* Hồ sơ: Cập nhật thông tin + Đăng xuất ở thẻ đầu trang (anh 22/12/2026); gõ xong bấm thẳng nút khác vẫn ăn ngay một lần */
+    await p.goto(BASE + '#/ho-so'); await p.waitForSelector('.pf-head');
+    check(await p.evaluate(() => document.querySelectorAll('[data-logout]').length === 1 && !!document.querySelector('.pf-head [data-logout]') && document.querySelector('.pf-acts').getBoundingClientRect().bottom < innerHeight), `${vp.width}px Hồ sơ: nút Cập nhật thông tin, Đăng xuất nằm ở thẻ đầu trang`);
+    { const old = await p.evaluate(() => App.store.get().profile.name);
+      await p.click('[data-act="pfedit"]'); await p.fill('#f-name', 'Lan Thử'); await p.click('.pf-head [data-logout]'); await p.waitForTimeout(200);
+      check(await p.evaluate(() => !!document.querySelector('.dlg') && document.querySelector('.pf-head h2').textContent === 'Lan Thử'), `${vp.width}px Hồ sơ: gõ tên rồi bấm Đăng xuất: tên đã lưu, hộp hỏi lại hiện ngay`);
+      await p.keyboard.press('Escape'); await p.evaluate((n) => { App.setProfile('name', n); }, old); await p.click('[data-act="pfedit"]'); check(!(await p.$('#f-name')), `${vp.width}px Hồ sơ: bấm Xong thì form đóng`); }
     /* Early bird: ô giá để trống = giữ giá thường, không phải 0đ (lỗi 16/12: ô số trong admin không xóa trống được, giá mặc định 0 thành tặng miễn phí) */
     if (vp.width > 1000) {
       const eb = await p.evaluate(() => { const A = window.App, E0 = A.EARLY, P0 = A.priceAt, st = new Date(Date.now() + 7 * 36e5 - 36e5).toISOString().slice(0, 16).replace('T', ' '), P = A.coursePlans()[0], out = [];
@@ -510,11 +517,22 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.goto(BASE + '#/'); await p.waitForTimeout(800);
     check(!!(await p.$('[data-gf="exam"]')) && !(await p.$('.chip-adm')) && !(await p.$('.chip-streak')) && !!(await p.$('.chip-login')), `${vp.width}px khách: trang chủ khách (Bạn thi gì?), nút Đăng nhập, không bánh răng, không XP`);
     check(await p.evaluate(() => !App.COURSES.some((c) => c.owned)), `${vp.width}px khách: không có khóa của tài khoản mẫu`);
-    /* Tìm lộ trình (views/guest.js): chọn APTIS, đầu ra, hạn; bài kiểm tra chạy ngay trong khung; Học thử theo kỳ thi đã chọn */
-    await p.click('[data-gf="exam"][data-gv="APTIS"]'); await p.waitForTimeout(300); await p.click('[data-gf="goal"]'); await p.waitForTimeout(200); await p.click('[data-gf="when"][data-gv="26"]'); await p.waitForTimeout(200);
-    await p.click('[data-gftest]'); await p.waitForTimeout(300); check(!!(await p.$('#gf-panel .gf-test [data-gfa]')) && /#\/$/.test(await p.evaluate(() => location.hash)), `${vp.width}px khách: bài kiểm tra trình độ chạy ngay trong khung, không đổi trang`);
-    for (let i = 0; i < 40 && await p.$('#gf-panel [data-gfa]'); i++) { await p.click((await p.$('#gf-panel [data-gfend]')) ? '#gf-panel [data-gfend]' : '#gf-panel [data-gfa]'); await p.waitForTimeout(60); }
-    check(/aptis-/.test((await p.getAttribute('#gf-panel [data-tour-at="resume"]', 'href').catch(() => '')) || ''), `${vp.width}px khách xong bài kiểm tra: lộ trình APTIS, nút Học thử Buổi 1`);
+    /* Tư vấn lộ trình (views/guest.js, thiết kế lại 22/12/2026): khung riêng không menu trái, mỗi màn một câu, bài kiểm tra chạy ngay tại chỗ,
+       quay lại thì tiếp đúng câu, kết quả có Học thử Buổi 1 đúng kỳ thi, tóm tắt Zalo chỉ ghi điều khách đã chọn */
+    check(await p.evaluate(() => { const s = document.querySelector('.side'); return (!s || getComputedStyle(s).display === 'none') && document.querySelectorAll(innerWidth > 759 ? '.g-tnav a' : '.tabbar a').length === 3; }), `${vp.width}px khách: khung riêng, không menu trái, 3 mục điều hướng`);
+    await p.click('[data-gf="exam"][data-gv="APTIS"]'); await p.waitForTimeout(300); await p.click('[data-gf="goal"]'); await p.waitForTimeout(200);
+    await p.reload(); await p.waitForTimeout(800); check(!!(await p.$('[data-gf="when"]')) && !(await p.$('[data-gf="goal"]')), `${vp.width}px khách mở lại app: tiếp đúng câu đang dở`);
+    await p.click('[data-gf="when"][data-gv="26"]'); await p.waitForTimeout(200);
+    await p.click('[data-gftest]'); await p.waitForTimeout(300); check(!!(await p.$('.gx-qcol .gf-test [data-gfa]')) && /#\/$/.test(await p.evaluate(() => location.hash)), `${vp.width}px khách: bài kiểm tra trình độ chạy ngay tại chỗ, không đổi trang`);
+    for (let i = 0; i < 40 && await p.$('.gf-test [data-gfa]'); i++) { await p.click((await p.$('.gf-test [data-gfend]')) ? '.gf-test [data-gfend]' : '.gf-test [data-gfa]'); await p.waitForTimeout(60); }
+    check(!!(await p.$('[data-gf="hpd"]')), `${vp.width}px khách xong bài kiểm tra: sang câu giờ học mỗi ngày`);
+    await p.click('[data-gf="hpd"][data-gv="1.5"]'); await p.waitForTimeout(300);
+    check(/aptis-/.test((await p.getAttribute('.gx-res a.gx-cta', 'href').catch(() => '')) || ''), `${vp.width}px khách: kết quả lộ trình APTIS, nút Học thử Buổi 1 của chặng đầu`);
+    check(await p.evaluate(() => { const R = App.goalState.run(Object.assign({}, App.goalState.get(), { picks: null, plan: null })), big = document.querySelector('.gx-big'), L = [...document.querySelectorAll('.gx-route .gx-legs li span')].map((x) => +x.textContent.replace(/\D/g, ''));
+      return big && +big.textContent.replace(/\D/g, '') === R.weeks && L.reduce((t, x) => t + x, 0) === R.weeks; }), `${vp.width}px khách: số tuần ở kết quả bằng tổng các chặng và bằng công thức`);
+    check(await p.evaluate(() => { let got = ''; const t = App.zaloAsk; App.zaloAsk = (x) => { got = x; }; const b = document.querySelector('.gx-res [data-gfzalo]'); if (b) b.click(); App.zaloAsk = t;
+      return !b || (/Mình đã chọn:/.test(got) && /Mỗi ngày học được/.test(got) && /App gợi ý:/.test(got)); }), `${vp.width}px khách: tóm tắt Zalo tách "Mình đã chọn" và "App gợi ý"`);
+    check(await p.evaluate(() => { const r = document.getElementById('gl-r-gxmo'); if (!r) return false; const v0 = +r.value; document.querySelector('[data-gxmo="1"]').click(); const r2 = document.getElementById('gl-r-gxmo'); return +r2.value === Math.min(+r2.max, v0 + 1); }), `${vp.width}px khách: nút + của thanh số tháng đổi số tháng`);
     /* Số tuần: chia theo chặng (A.goalSplit) cộng đúng bằng số tuần của Tìm lộ trình, mỗi chặng khớp thẻ chặng ở Học phí (A.goalLegWeeks) cùng giờ mỗi ngày */
     check(await p.evaluate(() => { const bad = []; for (const ex of App.goalExams(App.GOAL, App.goalData())) for (const [g] of App.goalState.goals(ex)) for (const [n] of App.goalState.ladder(ex)) for (const hpd of [1, 1.5, 2]) {
       const R = App.goalRun({ exam: ex, goal: g, now: n, hpd, weeks: 0, pace: 'mid', focus: 'app', picks: [] }); if (!R.ok || R.cls || !R.courses.length) continue; const SP = App.goalSplit(R);
@@ -523,7 +541,9 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     /* Đề kiểm tra: mỗi kỳ thi từ 5 đề, làm 5 lần liền không lặp đề */
     check(await p.evaluate(() => ['VSTEP', 'APTIS', 'TOEIC'].every((ex) => { const L = (App.GOAL.test.sets || []).filter((x) => x.exam === ex); if (L.length < 5) return false; localStorage.removeItem('itts-gf-used'); const seen = new Set();
       for (let i = 0; i < L.length; i++) { App.gfStartTest(ex); const t = JSON.parse(sessionStorage.getItem('itts-gf-test')); seen.add(t.set); } return seen.size === L.length; })), `${vp.width}px đề kiểm tra: mỗi kỳ thi từ 5 đề, làm liền không lặp`);
-    await p.goto(BASE + '#/hoc-thu'); await p.waitForTimeout(500); check(!!(await p.$('.gt-ses a[href*="aptis-"]')), `${vp.width}px khách: Học thử miễn phí theo APTIS đã chọn`);
+    await p.goto(BASE + '#/hoc-thu'); await p.waitForTimeout(500); check(!!(await p.$('.gx-legc a[href*="aptis-"]')) && !!(await p.$('.gx-stage [data-gxtry]')), `${vp.width}px khách: Trải nghiệm có câu học thật, Buổi 1 theo APTIS đã chọn`);
+    await p.goto(BASE + '#/khoa-hoc'); await p.waitForTimeout(500); check(!!(await p.$('#gl-r-gxmo')) && !!(await p.$('.gx-legc .gx-lc')), `${vp.width}px khách: Học phí xem ngay: thanh số tháng và các chặng`);
+    for (const h of ['#/', '#/hoc-thu', '#/khoa-hoc']) { await p.goto(BASE + h); await p.waitForTimeout(400); check(!/\{[a-zA-Z]+\}/.test(await p.evaluate(() => document.getElementById('view').innerText)), `${vp.width}px khách ${h}: không lộ chữ {biến} chưa thay`); }
     await p.goto(BASE + '#/tien-do'); await p.waitForTimeout(400); check(!!(await p.$('.lg-wall')), `${vp.width}px khách mở Tiến độ: thẻ mời đăng nhập`);
     await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(500); check((await p.$$('[data-testbuy]')).length > 0 && (await p.$$('[data-start]')).length > 0, `${vp.width}px khách: Luyện tập có đề làm thử và đề đang khóa (bấm sang Khóa học)`);
     await p.goto(BASE + '#/thanh-toan/vstep-b1'); await p.waitForTimeout(800); await p.click('.co-bar [data-nav="1"]'); await p.waitForTimeout(300);
