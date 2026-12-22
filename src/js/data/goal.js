@@ -73,7 +73,7 @@
     /* Chữ kết quả: {gio} {can} {co} {tuan} {con} {pct} {thang} {phut} */
     text: {
       ok: 'Kịp thi nếu bạn học {can} mỗi ngày', okWhy: 'Mỗi ngày bạn có {co} nhưng chỉ cần học {can}. Như vậy bạn vẫn còn khoảng {du} tuần để ôn trước ngày thi.',
-      addTitle: 'Cách tăng khả năng đạt', total: 'Nếu thêm các phần này, khả năng đạt ước tính tăng từ {goc}% lên {pct}%', optBtn: 'Theo gợi ý tối ưu', optOn: 'Đang theo gợi ý tối ưu', optUndo: 'Hoàn tác',
+      waitT: 'Lộ trình của bạn hiện ở đây', waitNow: 'Bạn chọn trình độ hiện tại ở câu 3 nhé.', waitGoal: 'Bạn chọn mức cần đạt ở câu 2 nhé.', waitBoth: 'Bạn chọn mức cần đạt và trình độ hiện tại nhé.', gainNote: 'Số % là khả năng đạt tăng thêm.', buyMo: 'thời hạn học', planTitle: 'Bạn học mấy tháng?', addTitle: 'Bạn muốn thêm gì không?', total: 'Nếu thêm các phần này, khả năng đạt ước tính tăng từ {goc}% lên {pct}%', optBtn: 'Theo gợi ý tối ưu', optOn: 'Đang theo gợi ý tối ưu', optUndo: 'Hoàn tác',
       noFast: 'Chưa có lộ trình học nhanh cho trình độ và cách học này', noClass: 'Chưa mở lớp cho kỳ thi này', noClassHere: 'Hiện chỉ có lớp cho {chang}. Chặng của bạn thì học trên app',
       okEqWhy: 'Nếu học đều {can} mỗi ngày, bạn sẽ xong lộ trình và còn khoảng {du} tuần để ôn trước ngày thi.', /* khi giờ khuyến nghị bằng giờ bạn có */
       tight: 'Vừa kịp nếu bạn học {co} mỗi ngày', tightWhy: 'Với {co} mỗi ngày, bạn học xong sát ngày thi. Nếu tăng lên {can}, bạn sẽ có thêm thời gian để ôn.', tightEqWhy: 'Nếu học đều {co} mỗi ngày, bạn học xong ngay trước ngày thi và gần như không còn thời gian ôn.',

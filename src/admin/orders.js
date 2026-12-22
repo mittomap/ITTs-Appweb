@@ -27,7 +27,7 @@
 
   const page = () => {
     const head = `<div class="qtr-ph"><div><h1>Đơn chuyển khoản</h1><p class="qtr-mute">Đối chiếu sao kê ngân hàng (đúng số tiền và nội dung chuyển khoản), rồi bấm Đã nhận tiền. Tài khoản học viên tự mở khóa, không cần gửi mã.</p></div>${key() ? '<div class="qtr-ra"><button type="button" class="qtr-btn ghost" data-oda="reload">Tải lại</button></div>' : ''}</div>${setup()}`;
-    if (!key() || X.err === 'key') return head + `<section class="qtr-card" style="max-width:560px"><h2>Nhập mật khẩu máy chủ</h2><p class="qtr-mute">${U().keyHint}</p>
+    if (!key() || X.err === 'key') return head + `<section class="qtr-card" style="max-width:560px"><h2>Nhập mật khẩu máy chủ để xem đơn</h2><p class="qtr-mute">${U().keyHint}</p>
       <form data-odaform="key" class="qtr-ra"><label class="vh" for="oda-key">Mật khẩu máy chủ</label>${U().pwBox('<input id="oda-key" class="qtr-in" type="password" autocomplete="off" placeholder="Mật khẩu máy chủ">', 'max-width:280px')}<button class="qtr-btn pri">Mở</button></form>${X.err === 'key' ? `<p class="mq-err" role="alert">${errText('key')}</p>` : ''}</section>`;
     if (!X.list) { if (!X.err) load(true); return head + (X.err ? `<section class="qtr-card"><p>${esc(errText(X.err))}</p><button type="button" class="qtr-btn ghost" data-oda="reload">Thử lại</button></section>` : `<section class="qtr-card">${U().busy('Đang tải đơn…')}</section>`); }
     load();

@@ -92,6 +92,10 @@ function findAt(spec) {
   }
   await browser.close();
   fs.writeFileSync(DATA, '/* SINH RA bởi scripts/guidebook/build.js: ảnh và vị trí số chú thích của Sổ tay bằng ảnh ([trái, trên, rộng, cao] theo % ảnh). Không sửa tay. */\nwindow.App.GUIDEBOOK_SHOTS = ' + JSON.stringify(out) + ';\n');
+  /* Giờ chụp từng trang: dong-bo-test.js so với lần sửa màn hình để biết ảnh có cũ không */
+  const FC = path.join(OUT, 'chup.json'); let CH = {}; try { CH = JSON.parse(fs.readFileSync(FC, 'utf8')); } catch (e) { /* lần đầu */ }
+  Object.keys(out).forEach((id) => { if (!ONLY.length || ONLY.includes(id)) CH[id] = Math.round(Date.now() / 1000); }); Object.keys(CH).forEach((id) => { if (!out[id]) delete CH[id]; });
+  fs.writeFileSync(FC, JSON.stringify(CH, null, 1) + '\n');
   /* Ảnh cũ không còn dùng thì xóa */
   const used = new Set(Object.values(out).flat().map((f) => path.basename(f.img)));
   fs.readdirSync(IMG).forEach((f) => { if (/\.jpg$/.test(f) && !used.has(f)) fs.unlinkSync(path.join(IMG, f)); });

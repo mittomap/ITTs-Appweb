@@ -17,10 +17,10 @@ let fail = 0; const check = (ok, t) => { console.log((ok ? 'OK  ' : 'LỖI ') + 
   await Promise.all([390, 1366].map(async (w) => {
     /* 1) Trang chủ: nút học tiếp / gia hạn ngay màn đầu cho mọi loại học viên; không tràn ngang */
     for (const who of Object.keys(WHO)) {
-      const p = await open(who, w), r = await p.evaluate(() => { const a = document.querySelector('.bd-hero .acts .b-r'), R = a && a.getBoundingClientRect(); return { y: R ? R.bottom : 9999, h: innerHeight, over: document.documentElement.scrollWidth > innerWidth + 1, two: [...document.querySelectorAll('.bd-hero .acts a')].map((x) => x.textContent.trim()) }; });
+      const p = await open(who, w), r = await p.evaluate(() => { const a = document.querySelector('.hz .hz-a .b-r'), R = a && a.getBoundingClientRect(); return { y: R ? R.bottom : 9999, h: innerHeight, over: document.documentElement.scrollWidth > innerWidth + 1, two: [...document.querySelectorAll('.hz .hz-a a')].map((x) => x.textContent.trim()) }; });
       check(r.y < r.h - 70 && !r.over, `${w}px ${who}: việc chính ở màn đầu Trang chủ (${r.two.join(' | ')})`);
       if (who === 'hai') check(/^(APTIS|VSTEP): Buổi/.test(r.two[1] || ''), `${w}px hai kỳ thi: Trang chủ có lối vào cả hai`);
-      if (who === 'het') check(await p.locator('.bd-hero [data-renew]').first().evaluate((e) => e.getBoundingClientRect().bottom < innerHeight) && await p.locator('#view [data-renew]').count() < 3, `${w}px hết hạn: nút Gia hạn ở màn đầu, không lặp`);
+      if (who === 'het') check(await p.locator('.hz [data-renew], .hz [data-more]').first().evaluate((e) => e.getBoundingClientRect().bottom < innerHeight) && await p.locator('#view [data-renew]').count() < 3, `${w}px hết hạn: nút Gia hạn ở màn đầu, không lặp`);
       /* 2) Trợ giúp: một lần bấm thấy Zalo, hotline, hướng dẫn */
       await p.click('[data-hub=help]'); check(await p.locator('.dlg-hub [data-dlg=zalo], .dlg-hub a[href^="tel:"], .dlg-hub [data-dlg=tour]').count() >= 3, `${w}px ${who}: nút ? có hướng dẫn, Zalo, hotline`); await p.keyboard.press('Escape');
       /* 3) Điện thoại: mọi trang chính cách tối đa 2 lần bấm */

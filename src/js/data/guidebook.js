@@ -36,7 +36,7 @@
           I('Ba bé, ba tính cách', 'Bé Cam nhây, hay đùa cho đỡ căng thẳng. Bé Đào ngọt ngào, khen từng tiến bộ nhỏ. Bé Dâu đanh đá, nói thẳng và nhắc liền khi bạn lười.', 'box:Bé Đào'),
           I('Bấm để nghe bé tự giới thiệu', 'Bạn bấm vào từng bé để đọc lời tự giới thiệu và xem thử màu của bé trên app rồi hãy chọn.', 'text:Chọn Cam đi'),
           I('Chốt lựa chọn', 'Bạn bấm nút Chọn ở cuối thẻ. Nếu muốn xem app trước, bạn bấm Để sau và app tạm chọn Bé Cam.', 'text:Chọn Bé Cam'),
-          I('Đổi bé bất cứ lúc nào', 'Ở Trang chủ, bạn đổi bé ở ô ngay cạnh lời chào. Tiến độ học không bị ảnh hưởng.', '2|buddy')
+          I('Đổi bé bất cứ lúc nào', 'Ở Trang chủ, bấm Đổi bé cạnh lời bé nói, hoặc vào Hồ sơ, mục Bạn đồng hành. Tiến độ học không bị ảnh hưởng.', '2|buddy')
         ], 'Khi đổi bé, bạn không mất tiến độ, XP hay danh hiệu.', '#/'),
       P(H, 'Bắt đầu', 'trang-chu', 'Trang chủ: mở app là biết hôm nay học gì',
         'Mỗi ngày, bạn chỉ cần mở Trang chủ để xem buổi đang học, việc hôm nay, số ngày còn lại tới ngày thi và khả năng đạt mục tiêu.', [
@@ -73,8 +73,8 @@
           I('Mục tiêu của bạn', 'Mỗi kỳ thi có một thẻ, ghi mức bạn cần đạt, thời hạn, tiến độ và buổi nên học tiếp. Bạn bấm Học tiếp để vào bài, hoặc bấm vào từng chặng để xem kỹ hơn.', 'owned'),
           I('Gia hạn, chọn mục tiêu cao hơn', 'Bấm Gia hạn thêm tháng thì số tháng mới được cộng vào thời hạn đang có. Dưới thanh trượt, app cho biết số tháng bạn chọn vừa, thiếu hay dư so với lộ trình của bạn. Muốn học lên mức cao hơn, bạn bấm Chọn mục tiêu cao hơn.', 'goal-more'),
           I('Tư vấn đạt mục tiêu', 'Bạn trả lời vài câu về kỳ thi, mức cần đạt, trình độ, ngày thi, giờ học mỗi ngày và cách học. Nếu chưa rõ trình độ, bạn làm bài kiểm tra ngay trong trang. App sẽ tính số giờ, số tuần, khả năng đạt và gói nên chọn.', '2|goalplan'),
-          I('Tăng khả năng đạt', 'Khi thêm Mentor hoặc chấm Mock test, khả năng đạt tăng lên và thời gian học ngắn lại. Bạn tích hoặc bỏ tùy ý, số tiền và thời gian sẽ đổi theo. Khóa bạn đã có thì không tính tiền lại.', '2|text:Cách tăng khả năng đạt'),
-          I('Gói học, Mua theo gợi ý', 'Gói học và tổng tiền nằm ở cuối phần gợi ý. Bạn bấm Mua theo gợi ý để tới trang thanh toán với đúng những gì đã chọn. Nếu bạn đã có đủ khóa, nút này là Vào học. Muốn hỏi thêm trước khi mua, bạn bấm Nhắn Zalo tư vấn.', '2|text:Gói học'),
+          I('Học thêm với Mentor', 'Câu này hiện sau khi bạn chọn trình độ. Khi thêm Mentor hoặc chấm Mock test, khả năng đạt tăng lên và thời gian học ngắn lại. Bạn tích hoặc bỏ tùy ý, số tiền và thời gian sẽ đổi theo. Khóa bạn đã có thì không tính tiền lại.', '2|text:Bạn muốn thêm gì không?'),
+          I('Số tháng, Mua theo gợi ý', 'App chọn sẵn số tháng vừa với lộ trình, bạn kéo thanh để đổi. Tổng tiền nằm ở khung kết quả. Bạn bấm Mua theo gợi ý để tới trang thanh toán với đúng những gì đã chọn. Nếu bạn đã có đủ khóa, nút này là Vào học. Muốn hỏi thêm trước khi mua, bạn bấm Nhắn Zalo tư vấn.', '2|text:Bạn học mấy tháng?'),
           I('Thông tin từng khóa', 'Muốn xem nội dung, số buổi và mức đạt được của một khóa, bạn mở danh sách này rồi bấm tên khóa.', '3|cindex')
         ], 'Nếu chưa rõ trình độ, bạn bấm Làm bài kiểm tra ở câu hỏi về trình độ hiện tại.', '#/khoa-hoc'),
       P(H, 'Khóa học và buổi học', 'mot-khoa', 'Trang một khóa: các buổi học',
@@ -163,10 +163,8 @@
         ], '', '#/luyen-tap'),
       P(H, 'Luyện tập', 'luyen-nhanh', 'Luyện nhanh 5 phút',
         '5 câu Đọc và Nghe trong 5 phút, chọn theo dạng câu bạn còn yếu. Bạn làm xong là giữ được chuỗi ngày học hôm nay.', [
-          I('Luật làm bài', 'Đồng hồ chỉ chạy khi bấm Bắt đầu. Mỗi câu được chấm ngay khi bạn chọn, kèm giải thích.', '1|text:Đồng hồ chỉ chạy'),
-          I('Bắt đầu, Hủy', 'Bạn bấm Bắt đầu để làm. Nếu chưa muốn làm, bạn bấm Hủy và lượt này không được tính.', '1|text:Bắt đầu'),
-          I('Đồng hồ và tiến độ', 'Thời gian còn lại và câu đang làm.', '2|css:.ex-top, .exam-top, header'),
-          I('Chọn đáp án', 'Chọn xong, bạn xem giải thích rồi sang câu tiếp.', '2|css:.opts, .opt')
+          I('Đồng hồ và tiến độ', 'Bạn vào là làm câu 1 ngay, đồng hồ chạy luôn.', 'css:.ex-top, .exam-top, header'),
+          I('Chọn đáp án', 'Mỗi câu được chấm ngay khi bạn chọn, kèm giải thích.', 'css:.opts, .opt')
         ], 'Bạn không nên chỉnh giờ máy hay thoát giữa chừng, vì kết quả sẽ ghi lại những thay đổi đó.', '#/luyen-tap/luyen-nhanh'),
       P(H, 'Luyện tập', 'dang-cau', 'Luyện riêng một dạng câu',
         'Bạn bấm dòng Nên luyện thêm ở trang Luyện tập, hoặc bấm một dạng ở bảng Điểm mạnh, yếu trong trang Tiến độ để luyện riêng dạng đó.', [

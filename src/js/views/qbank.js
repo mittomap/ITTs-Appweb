@@ -169,11 +169,10 @@
      (không đổi theo kỹ năng hay kỳ thi đang lọc để trang không nhảy), bấm là luyện ngay. Bảng điểm mạnh, yếu đầy đủ ở trang Tiến độ. ex: kỳ thi đang xem, khác VSTEP thì Luyện nhanh ghi rõ là câu VSTEP */
   A.practiceTop = (ex) => {
     const d = ST().daily[A.today()], U = A.uiTx, hwC = A.mhwCard ? A.mhwCard() : '';
-    const { weakest, tryT } = wkPick(A.weakTypes()), tip = weakest || tryT, tipOk = true;
+    const { weakest, tryT } = wkPick(A.weakTypes()), tip = weakest || tryT;
     return `<div class="pr-top${hwC ? ' has-hw' : ''}">${hwC}
-      <section class="card pad daily${d ? ' done' : ''}" data-tour-at="daily">${cam(d ? 'win' : 'hi', 44)}<div class="daily-t"><div class="eyebrow">Luyện nhanh 5 phút${ex && ex !== 'VSTEP' ? ' · ' + esc(U('topVstep')) : ''}</div><h3>${d ? `Hôm nay xong rồi: đúng ${d.r}/${d.n}` : '5 câu chọn theo dạng bạn còn yếu'}</h3><p class="muted">${A.auth && A.auth.guest ? esc(U('dailyGuest') || 'Khi bạn làm xong, app sẽ gợi ý dạng câu nên luyện thêm.') : d ? 'Chuỗi ngày học đã được giữ. Nếu muốn, bạn làm thêm một lượt nữa.' : 'Bạn làm xong là giữ được chuỗi ngày học hôm nay.'}</p></div>
-        <a class="btn btn-sm ${d ? 'b-o' : 'b-r'}" href="#/luyen-tap/luyen-nhanh">${d ? 'Làm thêm 5 câu' : 'Bắt đầu'} ${icon.next(16)}</a></section></div>
-      ${tipOk && tip ? `<p class="wk-hint pr-tip" data-tour-at="pr-tip">${icon.bulb(14)} <a href="${A.url.drill(tip.t)}">${esc(U(weakest ? 'wkTip' : 'wkTry', { dang: A.QTYPES[tip.t].name }))}</a>${A.auth && A.auth.guest ? '' : `<span class="muted"> · </span><a class="muted" href="#/tien-do">${esc(U('wkMore'))}</a>`}</p>` : ''}`;
+      ${A.hz({ tour: 'daily', cls: d ? 'hz-done' : '', mood: d ? 'win' : 'hi', k: `<span>${esc(U('hzDaily'))}${ex && ex !== 'VSTEP' ? ' · ' + esc(U('topVstep')) : ''}</span>`, t: d ? esc(U('hzDailyDone', { r: d.r, n: d.n })) : esc(U(tip ? 'hzDailyT' : 'hzDailyT0')), s: tip && !(A.auth && A.auth.guest) ? '' : A.auth && A.auth.guest ? esc(U('dailyGuest')) : '',
+        cta: `<a class="btn ${d ? 'b-o' : 'b-r'}" href="#/luyen-tap/luyen-nhanh">${esc(U(d ? 'hzDailyMore' : 'hzStart'))} ${icon.next(18)}</a>`, more: tip ? `<a class="hz-tip" data-tour-at="pr-tip" href="${A.url.drill(tip.t)}">${icon.bulb(15)} ${esc(U(weakest ? 'wkTip' : 'wkTry', { dang: A.QTYPES[tip.t].name }))}</a>` : '' })}</div>`;
   };
 
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -198,14 +197,12 @@
     /* Bài đọc tự mở (16/12/2026, anh duyệt): mặc định khối Bài đọc trượt mở sẵn (RULES.passageOpen, tắt ở admin › Quy tắc học & điểm XP).
        showP = null là theo mặc định; học viên bấm Thu gọn/Xem bài đọc thì giữ lựa chọn đó cho các câu sau của lượt Chọn đáp án xong thì bài đọc luôn mở (không trượt, giữ đáp án vừa bấm đứng yên) để thấy chỗ tô bằng chứng; sau đó bấm Thu gọn chỉ áp cho câu đang xem (qOpen). pShown = bài đọc đang mở ở lần vẽ trước, để chỉ chạy hiệu ứng trượt khi bài đọc vừa mở ra (đổi bài hoặc bấm mở), không chạy lại khi chọn đáp án */
     let qi = 0, pick = null, res = [], t0 = performance.now(), tEnd = 0, tick = null, root, showP = null, qOpen = null, pShown = null, pTog = false, playing = false;
-    let combo = 0, best = 0, xp = 0, fx = false, started = !daily;
+    let combo = 0, best = 0, xp = 0, fx = false, started = true; /* đã bấm Bắt đầu ở trang trước thì vào thẳng câu 1, không bắt đọc nội quy (người duyệt 22/12/2026) */
     const left = () => Math.max(0, 300 - Math.floor((performance.now() - t0) / 1000));
-    const intro = () => A.clk.intro({ title: 'Luyện nhanh 5 phút', cancel: '#/luyen-tap', sub: `${Q.length} câu Đọc và Nghe · 5 phút`,
-      rules: ['Đồng hồ chỉ chạy khi bạn bấm Bắt đầu.', 'Mỗi câu được chấm ngay khi bạn chọn, kèm giải thích.', 'Nếu chưa muốn làm, bạn bấm Hủy để quay lại. Lượt này sẽ không được tính.'] });
     let run = Date.now().toString(36);
     /* Nhịp học: đo từ lúc câu hiện tới lúc chọn đáp án (chỉ thời gian thao tác thật) */
     const track = () => { if (!A.pace) return; if (!started || qi >= Q.length) return A.pace.leave(); if (pick == null) { const c = Q[qi]; A.pace.start('q:' + c.k + ':' + run + qi, { kd: 'q.' + c.t, sk: c.T.skill, e: A.pace.est.drill(c.T, c.q), rd: ST().qseen[c.k] != null }); } };
-    const draw = () => { if (!root) return; root.innerHTML = !started ? intro() : qi >= Q.length ? end() : one(); fx = false; track(); };
+    const draw = () => { if (!root) return; root.innerHTML = qi >= Q.length ? end() : one(); fx = false; track(); };
     /* Hàng chấm tiến độ: mỗi câu một chấm, đúng xanh, sai đỏ, câu đang làm viền màu bé */
     const dots = () => `<ol class="dr-dots" aria-label="Tiến độ ${Math.min(qi + 1, Q.length)}/${Q.length}">${Q.map((x, i) => { const st = res[i] === true ? 'ok' : res[i] === false ? 'no' : i === qi ? 'cur' : ''; return `<li class="${st}${fx && i === qi ? ' pop' : ''}" title="Câu ${i + 1}: ${esc(A.QTYPES[x.t].name)}"><span>${st === 'ok' ? icon.check(14) : st === 'no' ? icon.x(14) : i + 1}</span></li>`; }).join('')}</ol>`;
     function hero() {
@@ -257,7 +254,7 @@
         root = document.getElementById('dr-root'); draw();
         if (daily) tick = setInterval(() => { if (!started) return; const el = document.getElementById('dr-t'); if (!el) return; const L = left(); el.lastElementChild.textContent = A.fmt(L); el.classList.toggle('low', L < 60); }, 1000);
       },
-      guard: () => (started && qi < Q.length && (daily || qi > 0 || pick != null) ? 'Bạn đang làm dở lượt luyện này. Nếu thoát ra, các câu đã làm vẫn được tính nhưng lượt này chưa hoàn thành.' : null),
+      guard: () => (started && qi < Q.length && (qi > 0 || pick != null) ? 'Bạn đang làm dở lượt luyện này. Nếu thoát ra, các câu đã làm vẫn được tính nhưng lượt này chưa hoàn thành.' : null),
       unmount() { if (tick) clearInterval(tick); A.tts.stop(); if (A.pace) A.pace.pause(); },
       onClick(b) {
         const d = b.dataset, cur = Q[qi];

@@ -29,7 +29,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       const PH_PAGES = ['#/luyen-tap', '#/thi-thu', '#/module', '#/dang-ky-thi', '#/ho-so/dang-ky-thi'];
       const ph = await p.evaluate(() => [...document.querySelectorAll('#app .ph')].filter((e) => e.getClientRects().length).map((e) => Math.round(e.getBoundingClientRect().height)));
       const phMax = vp.width > 1000 ? 110 : 160; /* điện thoại: có nút chính thì nút xuống hàng riêng */
-      if (PH_PAGES.includes(r)) check(ph.length === 1, `${vp.width}px ${r}: có đúng 1 khối đầu trang dùng chung (.ph), có ${ph.length}`);
+      if (PH_PAGES.includes(r)) { const hz = await p.locator('#view > * .hz:visible, #view > .hz:visible').count(); check(ph.length + (ph.length ? 0 : hz) === 1, `${vp.width}px ${r}: có đúng 1 khối đầu trang dùng chung (.ph hoặc khối mở đầu .hz), có ${ph.length} .ph, ${hz} .hz`); };
       if (ph.length) check(ph.every((h) => h <= phMax), `${vp.width}px ${r}: khối đầu trang cao ${ph.join(', ')}px, tối đa ${phMax}px`);
       /* Thanh trên cùng chỉ có đúng 1 nút bánh răng Quản trị (gộp Vào trang quản trị + Sửa trực tiếp), không lặp khi gộp code */
       const [nAdm, hasBar] = await p.evaluate(() => [document.querySelectorAll('.chip-adm').length, !!document.querySelector('.topbar')]);
@@ -290,8 +290,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       }
     }
     await p.goto('about:blank'); await p.goto(BASE + '#/luyen-tap/luyen-nhanh'); await p.waitForTimeout(300);
-    check(await p.locator('.clk-intro [data-act="begin"]').count() === 1 && await p.locator('.clk-intro a[href="#/luyen-tap"]').count() === 1, 'drill: start screen has Bắt đầu + Hủy');
-    await p.click('[data-act="begin"]'); await p.waitForTimeout(200);
+    check(await p.locator('.dr [data-pk="0"]').count() === 1 && await p.locator('[data-act="begin"]').count() === 0, 'drill: bấm Luyện nhanh là vào thẳng câu 1, không qua màn giới thiệu');
     check(await p.locator('.dr-hero .mascot, .dr-hero svg').count() > 0, 'drill: buddy in hero');
     check(await p.locator('.dr-dots li').count() === 5, 'drill: 5 progress dots');
     for (let i = 0; i < 5; i++) {
@@ -389,6 +388,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html?tour=main#/tong-quan'); await p.waitForTimeout(1500);
     check(await p.locator('.tour .tour-card').count() === 1 && /trang quản trị/.test(await p.locator('.tour-card').innerText()), 'hướng dẫn admin: tour chính chạy ở Bảng điều khiển');
     await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html#/huong-dan-quan-tri'); await p.waitForTimeout(400);
+    await p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
     await p.click('[data-a="admtour"][data-pg="soan"]'); await p.waitForTimeout(1200);
     check(/#\/soan/.test(await p.evaluate(() => location.hash)) && await p.locator('.tour .tour-card').count() === 1, 'hướng dẫn admin: Xem thử mở trình soạn và chạy hướng dẫn');
     await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html?embed=1#/goi-app'); await p.waitForTimeout(300);
@@ -422,10 +422,10 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     /* Theo khóa đã mua (16/12/2026): mua mỗi VSTEP thì không có hàng chọn kỳ thi; mua cả hai thì bấm APTIS, bấm Viết thanh lọc không dịch chỗ */
     const own = async (ids) => { await p.evaluate((ids) => { App.COURSES.forEach((c) => { c.owned = ids.includes(c.id); }); location.hash = '#/x'; setTimeout(() => { location.hash = '#/luyen-tap'; }, 30); }, ids); await p.waitForTimeout(900); };
     await own(['vstep-b1']); const onlyV = await p.locator('[data-ex]').count() === 0;
-    await own(['vstep-b1', 'aptis-b1']); const fy = () => p.evaluate(() => Math.round(document.getElementById('pr-filter').getBoundingClientRect().top + scrollY)), f0 = await fy();
-    await p.evaluate(() => document.querySelector('[data-ex="APTIS"]').click()); await p.waitForTimeout(500); const f1 = await fy();
-    await p.evaluate(() => document.querySelector('[data-ex="VSTEP"]').click()); await p.waitForTimeout(300); await p.evaluate(() => document.querySelector('#pr-filter [data-filter="writing"]').click()); await p.waitForTimeout(500); const f2 = await fy();
-    check(onlyV && f0 === f1 && f0 === f2, `${vp.width}px Luyện tập theo khóa đã mua: chỉ VSTEP không có hàng chọn kỳ thi (${onlyV}); cả hai: bấm APTIS, bấm Viết thanh lọc đứng yên (${f0}/${f1}/${f2})`);
+    await own(['vstep-b1', 'aptis-b1']); const fy = (id) => p.evaluate((id) => Math.round(document.querySelector(id).getBoundingClientRect().top + scrollY), id), e0 = await fy('.pr-ex');
+    await p.evaluate(() => document.querySelector('[data-ex="APTIS"]').click()); await p.waitForTimeout(500); const e1 = await fy('.pr-ex');
+    await p.evaluate(() => document.querySelector('[data-ex="VSTEP"]').click()); await p.waitForTimeout(400); const f1 = await fy('#pr-filter'); await p.evaluate(() => document.querySelector('#pr-filter [data-filter="writing"]').click()); await p.waitForTimeout(500); const f2 = await fy('#pr-filter');
+    check(onlyV && e0 === e1 && f1 === f2, `${vp.width}px Luyện tập theo khóa đã mua: chỉ VSTEP không có hàng chọn kỳ thi (${onlyV}); cả hai: bấm APTIS thì hàng kỳ thi đứng yên (${e0}/${e1}), bấm Viết thì thanh lọc đứng yên (${f1}/${f2})`);
     const bad = b1.concat(b2); const ok = rows && lt.noWeak && lt.hw && lt.next && after.still && after.nghe;
     check(ok && !bad.length, `${vp.width}px Luyện tập, Tiến độ: Điểm mạnh, yếu ở Tiến độ (${rows} dạng) không đè, không tràn, chưa đủ câu không hiện %; Luyện tập thanh lọc sát danh sách (${lt.next}), bấm Nghe thì lọc đúng (${after.nghe}) và trang đứng yên (${after.still}) ${bad.slice(0, 4).join(' | ')}`);
     await p.close();
@@ -648,11 +648,13 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   /* Việc hằng ngày tìm thấy trong 1-2 lần bấm, không mất bài dở, xem lại được bài đã nộp (scripts/ux-test.js, ~30 giây) */
   { console.log('\nLogic: vào, ra, nút, con số…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'logic-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'mọi trang vào được, ra được, nút tới đúng chỗ, con số khớp (logic-test)'); }
   { console.log('\nLỗi từng sửa trong đợt audit 22/12…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'audit-test.js')], { stdio: 'inherit' }); check(r.status === 0, 'lỗi audit 22/12 không quay lại: chấm điểm, nhập file, tài khoản chung máy, lộ trình hết hạn, chuỗi ngày (audit-test.js)'); }
+  { console.log('\nBố cục theo mắt người lướt (docs/14 mục 4)…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'bo-cuc-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'chỗ chọn trước kết quả, không ở góc, không trắng trang (bo-cuc-test.js)'); }
   { console.log('\nChuyện ngoài đời (đóng vai, docs/14)…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'van-hanh-test.js')], { stdio: 'inherit' }); check(r.status === 0, 'vận hành thật: chặng bắt đầu, giờ học, suất tài trợ, bán thật (van-hanh-test.js)'); }
   { console.log('\nTài khoản theo số điện thoại (đổi máy)…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'tk-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { ORIGIN: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'đổi máy: đăng ký, đăng nhập, đồng bộ, đặt lại mật khẩu (tk-test.js)'); }
   { console.log('\nKhung cao hơn màn hình vẫn đọc hết…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'cuon-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'khối đứng yên, khung cuộn: đọc tới dòng cuối, có dấu báo, không che câu (cuon-test)'); }
   { console.log('\nViệc hằng ngày của học viên…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'ux-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'ux-test'); }
   { console.log('\nLuôn nền sáng…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'sang-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'máy ở chế độ tối vẫn nền sáng (sang-test.js)'); }
+  { console.log('\nĐổi một nơi, mọi nơi đổi theo…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'dong-bo-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'tour, link, tên gọi, sơ đồ tri thức khớp app (dong-bo-test.js)'); }
   { console.log('\nCâu chữ…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'cau-chu-test.js')], { stdio: 'inherit' }); if (r.status) fail++; }
   { console.log('\nCông tắc ẩn kỳ thi…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'exam-off-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'công tắc ẩn kỳ thi (exam-off-test.js) qua hết'); }
   { console.log('\nNhịp học…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'pace-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'nhịp học (pace-test.js) qua hết'); } /* hỏng âm thầm trên main 22/12/2026: chạy chung smoke-test, CI */

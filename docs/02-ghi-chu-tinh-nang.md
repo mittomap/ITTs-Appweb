@@ -1254,3 +1254,13 @@ Quy trình: docs/14. Bài kiểm giữ lại: `van-hanh-test.js`, `tk-test.js`.
 - **Suất tài trợ.** Mở trên máy mới cần mật khẩu; số của thành viên khác bị chặn; trang nhận mã ghi rõ chưa gồm buổi học với Mentor. Thu hồi thì đóng ở mọi máy của tài khoản.
 - **Admin.** "Mật khẩu Mentor" đổi tên thành "mật khẩu máy chủ" ở mọi nơi. Sửa lỗi bấm Lưu một câu làm 12 câu khác tự đổi (`content.js`, `CHU_CU`: so theo từng ô).
 
+## Làm lại bố cục trang học viên, quản trị (22/12/2026, đêm)
+
+Quy tắc: docs/10 mục 50. Cách soi: docs/14 mục 4. Bài kiểm: `bo-cuc-test.js`.
+
+- **Khối mở đầu `A.hz`** ở Trang chủ, trang khóa, Lộ trình, Tiến độ, Hỏi Mentor, Đăng ký thi...: nói việc tiếp theo của chính học viên, một nút chính. Con đường các chặng `A.hzRoad`, các bước trong buổi `A.hzSteps`.
+- **Luyện tập, Thi thử:** hàng chọn kỳ thi lên trên cùng, đổi kỳ thi thì thanh lọc không xê dịch. **Luyện nhanh** vào thẳng câu 1, bỏ màn giới thiệu.
+- **Lộ trình:** hiện hôm nay và 7 ngày tới, phần còn lại gập trong "Xem toàn bộ lộ trình".
+- **Tư vấn đạt mục tiêu (`goal.js`):** chưa chọn mức cần đạt và trình độ thì cột phải chỉ mời chọn, không hiện con số tính sẵn. Số tháng và phần thêm chuyển sang cột câu hỏi (câu 8, 9), cột kết quả chỉ để xem và mua. `A.goalNeed` không tính trình độ app tạm điền là của học viên. Chữ sửa ở admin › Tư vấn đạt mục tiêu (`waitT`, `waitNow`, `waitGoal`, `waitBoth`, `planTitle`, `addTitle`).
+- **Sửa lỗi trắng trang:** Luyện nhanh, Shadowing, Câu mẫu, Nhìn tranh bị trắng khi app vẽ lại khung giữa chừng (nhận danh hiệu, đồng bộ xong). `app.js` vẽ lại ruột sau khi vẽ khung.
+- **Quản trị:** Tổng quan đưa việc cần làm lên đầu; Tài khoản Mentor, Khung giờ & phòng đưa danh sách lên trước, phần kỹ thuật gập ở cuối; Chữ giao diện: ô nào chưa có tên thì hiện nhóm và câu gốc, không hiện mã.

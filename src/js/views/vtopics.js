@@ -22,11 +22,9 @@
     if (tid && !T) return A.views.notFound();
     const lk = (t) => A.modLocked('vocab', A.VTOPICS.indexOf(t));
     if (T && lk(T)) { A.lockedLink('vocab'); T = null; }
-    const MC = ['Module khác', '#/module'];
     function list() {
       const nb = Object.keys(NB()).length;
-      return `${A.vcrumb([MC, ['Bộ sưu tập từ vựng', '#/module/tu-vung'], ['Topic']])}
-        <div class="row vt-head"><h2>Danh sách Topic</h2><a class="btn b-o btn-sm" href="#/module/tu-vung/so-tay">${icon.cards(16)} Sổ tay của tôi${nb ? ` (${nb})` : ''}</a></div>
+      return `${A.pageHead({ title: `${A.VTOPICS.length} chủ đề từ vựng`, sub: 'Mỗi chủ đề khoảng 10 từ, có hình, phiên âm và câu ví dụ.', aside: `<a class="btn b-o" href="#/module/tu-vung/so-tay">${icon.cards(16)} Sổ tay của tôi${nb ? ` (${nb})` : ''}</a>` })}
         ${A.modBanner('vocab', `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES.vocab.trial} topic đầu</b> miễn phí. Mở khóa cả ${A.VTOPICS.length} topic với giá ${A.money(A.MODULES.vocab.price)}. Sổ tay của tôi luôn dùng miễn phí.</span><button class="btn btn-sm b-o combo-btn" data-buymod="vocab">${icon.cart(16)} Mua module</button></div>`)}
         ${A.diffChips(A.VTOPICS, (t) => t.level, vDiff)}
         <div class="vt-grid">${A.VTOPICS.map((t) => { if (!A.diffOk(vDiff, t.level)) return ''; const n = done(t), N = t.words.length, L = lk(t); return `<a class="vt-card${L ? ' locked' : ''}" href="#/module/tu-vung/${t.id}"${L ? ' data-buymod="vocab"' : ''}>
@@ -47,14 +45,13 @@
         <td data-h="Đồng nghĩa">${esc(w[8]).split(', ').join('<br>') || '<span class="muted">–</span>'}</td>
         <td data-h="Ví dụ" class="c-ex">${esc(w[9])}</td></tr>`; }).join('');
       const n = done(T);
-      return `${A.vcrumb([MC, ['Bộ sưu tập từ vựng', '#/module/tu-vung'], [T.name]])}
-        <div class="row vt-head"><div><h2>Topic ${esc(T.name)}</h2><p class="muted">${esc(T.vi)} · ${T.words.length} từ · Đã lưu ${n}/${T.words.length} vào sổ tay</p></div><div class="row" style="gap:8px">${A.tts.ok ? A.tts.speedBtn() : ''}<a class="btn b-o btn-sm" href="#/module/tu-vung/so-tay">${icon.cards(16)} Sổ tay của tôi</a></div></div>
+      return `${A.pageHead({ lead: `<span class="vt-hd">${T.words[0][3]}</span>`, title: esc(T.name), sub: `${esc(T.vi)} · ${T.words.length} từ · Đã lưu ${n}/${T.words.length} vào sổ tay`, aside: `${A.tts.ok ? A.tts.speedBtn() : ''}<a class="btn b-o" href="#/module/tu-vung/so-tay">${icon.cards(16)} Sổ tay của tôi</a>` })}
         <div class="vt-table-wrap" tabindex="0" aria-label="Bảng từ vựng"><table class="vt-table">
-          <thead><tr><th class="c-add"><button class="vt-plus head${all ? ' on' : ''}" data-nball aria-label="${all ? 'Bỏ tất cả khỏi sổ tay' : 'Thêm tất cả vào sổ tay'}" title="${all ? 'Bỏ tất cả khỏi sổ tay' : 'Thêm tất cả vào sổ tay'}">${all ? icon.check(18) : plus()}</button></th><th>New word</th><th>Image</th><th>Meaning in English</th><th>Meaning in Vietnamese</th><th>Level</th><th>Antonyms</th><th>Synonyms</th><th>Example</th></tr></thead>
+          <thead><tr><th class="c-add"><button class="vt-plus head${all ? ' on' : ''}" data-nball aria-label="${all ? 'Bỏ tất cả khỏi sổ tay' : 'Thêm tất cả vào sổ tay'}" title="${all ? 'Bỏ tất cả khỏi sổ tay' : 'Thêm tất cả vào sổ tay'}">${all ? icon.check(18) : plus()}</button></th><th>Từ</th><th>Hình</th><th>Nghĩa tiếng Anh</th><th>Nghĩa tiếng Việt</th><th>Cấp độ</th><th>Trái nghĩa</th><th>Đồng nghĩa</th><th>Ví dụ</th></tr></thead>
           <tbody>${rows}</tbody></table></div>`;
     }
     return {
-      title: T ? 'Topic ' + T.name : 'Bộ sưu tập từ vựng', edit: () => '#/bo-tu-vung',
+      title: T ? 'Topic ' + T.name : 'Bộ sưu tập từ vựng', crumb: T ? ['#/module/tu-vung', 'Bộ sưu tập từ vựng'] : ['#/module', 'Module khác'], edit: () => '#/bo-tu-vung',
       html: () => `<div class="stack vt">${T ? detail() : list()}</div>`,
       onClick(b) {
         const d = b.dataset;
