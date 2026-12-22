@@ -124,6 +124,8 @@
     if (r.ok) { L.d = r; L.err = ''; } else if (/^(tok|locked|ended)$/.test(r.error)) { L.d = null; L.err = r.error; } else if (/^(net|old)$/.test(r.error) && !L.d) L.err = r.error; return r; }); };
   A.views.afiLead = () => {
     if (F.cfg().on === false) return offPage();
+    /* Mở từ chương trình mẫu trong admin (?ma=TN-DEMO-...): vào thẳng. Mã thật không bao giờ đi trong link */
+    const q = (location.hash.match(/[?&]ma=([\w-]+)/) || [])[1]; if (q && F.isDemoTok(q)) { if (tok() !== q) { localStorage.setItem(TK, q); Object.assign(L, { d: null, err: '', busy: false, added: null, prog: '' }); } history.replaceState(null, '', location.pathname + location.search + A.url.afiLead()); }
     if (tok() && !L.busy) lead('me').then(redraw);
     const errT = { tok: 'errTok', locked: 'errLocked', ended: 'errEnded' };
     /* Các bước của trưởng nhóm, tiến độ lấy từ mã đã lấy, đã gửi, đã kích hoạt */

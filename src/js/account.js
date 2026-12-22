@@ -73,7 +73,7 @@
      một thẻ mời nâng lên Trọn bộ của kỳ thi đó, chỉ trả phần chênh lệch (giá Trọn bộ trừ số đã trả cho các khóa cùng kỳ thi còn hạn).
      off: giảm thêm (đồng) nếu nâng cấp trong thời hạn ưu đãi; hours: số giờ ưu đãi tính từ lần đầu thấy thẻ, until: ngày kết thúc chung.
      Không giảm thêm (off 0) thì không có đồng hồ, thẻ luôn hiện. {khoa} = các khóa đã có, {tronbo} = tên Trọn bộ, {n} = số khóa, {thang} = số tháng,
-     {gia} = giá phải trả. Sửa trong admin: Bán hàng › Gợi ý & nâng lên Trọn bộ. */
+     {gia} = giá phải trả. Sửa trong admin: Bán hàng › Gợi ý học tiếp. */
   A.UPSELL = { on: true, off: 0, hours: 0, until: '', label: 'Ưu đãi riêng cho bạn', text: 'Bạn đã có {khoa}. Lên {tronbo} là đủ cả {n} khóa, chung một hạn {thang} tháng, tiền đã trả được trừ vào giá.', textEarly: 'Bạn đã có {khoa}. Đang giờ Early bird, lên {tronbo} cùng giá người mới: {gia} cho cả {n} khóa, chung một hạn {thang} tháng.', btn: 'Nâng lên Trọn bộ',
     recoOn: true, reco: '', recoMax: 3, recoLabel: 'Gợi ý cho bạn', recoWhy: 'Bước tiếp theo trong lộ trình {kythi} của bạn', recoWhyPick: 'Trung tâm gợi ý cho bạn' };
   /* Early bird: trong một khung giờ chung cho mọi người (start + hours), mua mới Khóa lẻ có giá price, mua mới Trọn bộ có giá priceFull

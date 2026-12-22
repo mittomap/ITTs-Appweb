@@ -440,7 +440,7 @@
       <div class="g-own-st">${rows}</div>
       <div class="g-own-acts">${exp ? '' : nx ? `<a class="btn b-r" href="${A.url.lesson(nx.id)}">${esc(cur.S.some((x) => A.sessionStats(x).started) ? T.ownedNext || 'Học tiếp' : T.ownGo || 'Vào học')} ${icon.next()}</a>` : `<a class="btn b-o" href="#/khoa-hoc/${cur.c.id}">${esc(T.ownGo || 'Vào học')} ${icon.next()}</a>`}<button type="button" class="btn ${exp ? 'b-r' : 'b-o'}" data-renew="${top.id}" data-tour-at="goal-more">${esc(T.ownMore || 'Gia hạn thêm tháng')}</button>${A.url.goal ? `<a class="b-link" href="${A.url.goal(ex)}">${esc(T.ownUp || 'Nâng đầu ra')}</a>` : ''}</div></div>`;
   };
-  /* Thẻ mời nâng lên Trọn bộ (A.upsell, sửa trong admin: Bán hàng › Gợi ý & nâng lên Trọn bộ): nằm cuối hàng khóa đã sở hữu.
+  /* Thẻ mời nâng lên Trọn bộ (A.upsell, sửa trong admin: Bán hàng › Gợi ý học tiếp): nằm cuối hàng khóa đã sở hữu.
      Khác hẳn thẻ đã sở hữu: viền nét đứt màu ưu đãi, giá Trọn bộ gạch và số phải trả sau khi trừ phần đã trả, không có tiến độ */
   A.upsellCard = () => {
     const U = A.upsell && A.upsell(); if (!U || !U.c) return '';
