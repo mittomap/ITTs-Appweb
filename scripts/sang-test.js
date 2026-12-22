@@ -4,7 +4,7 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
 const BASE = process.env.BASE || 'http://localhost:8765/', SHOT = process.env.SHOT || '';
 let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
 const APP = ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/buoi-1/phan-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/tien-do', '#/ho-so', '#/lo-trinh', '#/dang-ky-thi', '#/hoi-mentor', '#/so-tay', '#/thanh-toan', '#/thanh-vien-dac-biet'];
-const GUEST = ['#/', '#/hoc-thu', '#/khoa-hoc', '#/thanh-vien-dac-biet', '#/thanh-vien-dac-biet/TV-DEMOA27K'];
+const GUEST = ['#/', '#/hoc-thu', '#/khoa-hoc']; /* trang mã tài trợ nay ở web, app chỉ chuyển sang */
 /* Độ sáng nền trang và mọi khối lớn (từ nửa bề ngang, cao từ 120px) trên màn; bỏ video, khung gọi */
 const probe = () => {
   const cv = document.createElement('canvas'); cv.width = cv.height = 1; const g = cv.getContext('2d', { willReadFrequently: true });
