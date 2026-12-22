@@ -480,8 +480,8 @@
 
   /* ---------------- Các ô nhập ---------------- */
   const fid = (key, path) => key + ':' + JSON.stringify(path);
-  /* Xem trước màu nhấn của bé: nút chính, nhãn trên nền nhạt, chữ ở chế độ tối, kèm tỉ lệ tương phản */
-  const accPrev = (c) => { const S = A.accentSet(c); return `<div class="qtr-acc" data-accprev><span class="qtr-acc-b" style="background:${S.ac};box-shadow:0 3px 0 ${S.acD}">Học tiếp</span><span class="qtr-acc-t" style="background:${S.acT};color:${S.acI}">Đang chọn</span><span class="qtr-acc-d" style="color:${S.dI}">Chế độ tối</span><small>Tương phản ${S.ratio}:1 (đạt AA)${S.adjusted ? `. Màu gốc quá nhạt, app dùng ${S.ac}` : ''}</small></div>`; };
+  /* Xem trước màu nhấn của bé: nút chính, nhãn trên nền nhạt, kèm tỉ lệ tương phản */
+  const accPrev = (c) => { const S = A.accentSet(c); return `<div class="qtr-acc" data-accprev><span class="qtr-acc-b" style="background:${S.ac};box-shadow:0 3px 0 ${S.acD}">Học tiếp</span><span class="qtr-acc-t" style="background:${S.acT};color:${S.acI}">Đang chọn</span><small>Tương phản ${S.ratio}:1 (đạt AA)${S.adjusted ? `. Màu gốc quá nhạt, app dùng ${S.ac}` : ''}</small></div>`; };
   const OPTNUM = { 'EARLY.price': 'Trống: giữ giá thường', 'EARLY.priceFull': 'Trống: giữ giá thường' };
   /* Dòng nhỏ dưới ô giá Early bird: trống = giữ giá thường; 0 = MIỄN PHÍ (chữ đỏ); thấp hơn 10% giá thường (thường do gõ nhầm, vd. 1.99) cũng nhắc đỏ */
   const ebHint = (key, k, n) => { const base = k === 'priceFull' ? (A.bundlePlans().find((p) => !p.mentorMonths) || {}).price : (A.coursePlans()[0] || {}).price;

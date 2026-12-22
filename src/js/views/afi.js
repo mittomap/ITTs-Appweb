@@ -22,7 +22,7 @@
   A.demoGet = A.demoGet || {}; A.demoGet.afi = () => F.sampleCode().then((r) => { if (r.ok) return F.show(r.c); A.toast(F.tx(r.error === 'net' ? 'errNet' : r.error === 'old' ? 'errOld' : r.error === 'het' ? 'demoNone' : 'errCode'), { type: 'warn' }); return ''; });
   const demoRow = (k, L) => (F.askVh(), F.demoOn() ? A.demoFill(F.tx(k), L) : '');
   /* Khung một form: một thẻ giữa màn hình, logo về trang chủ, tên trang, một dòng, ô nhập, nút (anh 22/12/2026: "chỉ cần hiện đúng cái form thôi") */
-  const one = (form, t, sub, inner) => `<form class="card one-card stack" data-afiform="${form}"><a class="one-logo" href="#/" aria-label="The Tutors, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png" alt="The Tutors" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png" alt="" aria-hidden="true" width="160" height="82"></span></a><h1>${t}</h1><p class="muted">${sub}</p>${inner}</form>`;
+  const one = (form, t, sub, inner) => `<form class="card one-card stack" data-afiform="${form}"><a class="one-logo" href="#/" aria-label="The Tutors, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png" alt="The Tutors" width="160" height="82"></span></a><h1>${t}</h1><p class="muted">${sub}</p>${inner}</form>`;
   const box = (mood, t, sub, btns) => `<div class="card empty afi-box">${A.cam(mood, 88)}<h2>${t}</h2><p class="muted">${sub}</p>${btns || ''}</div>`;
 
   /* ---------- Thành viên ----------
