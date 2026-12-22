@@ -3,7 +3,7 @@
    - Trái: 5 phần của buổi + Tự đánh giá
    - Trên: ô tiến trình của mọi trang trong buổi
    - Giữa: thẻ bài tập kiểu Duolingo (thanh tiến độ, combo, tim, Bé Cam)
-   - Dưới: Mẹo và Đáp án có giải thích
+   - Trên câu hỏi: Mẹo làm bài (thu gọn được, nhớ lựa chọn). Dưới: Đáp án có giải thích
    Mỗi trang chỉ có MỘT tương tác, bấm Tiếp tục đến hết buổi.
    ========================================================= */
 (function (A) {
@@ -363,6 +363,12 @@
         ${footer(q, ps)}
       </div>`;
     }
+    /* Mẹo làm bài đứng TRƯỚC câu hỏi (cách của OLMS): đầu phần mở sẵn, các câu sau thu còn một dòng; học viên bấm thu gọn thì nhớ, lần sau không tự mở */
+    function tipBar() {
+      const p = part(), t = (p && p.tips) || []; if (!t.length || !p.pages[PS(L.part).qi]) return '';
+      let k = ''; try { k = localStorage.getItem('itts-tip') || ''; } catch (e) { /* bỏ qua */ }
+      return `<details class="card ls-tip"${k !== '0' && innerWidth > 759 && (k === '1' || !PS(L.part).qi) ? ' open' : ''}><summary><span class="ls-tip-h">${icon.bulb(18)} ${esc(UT('lsTip', 'Mẹo làm bài'))}</span><span class="ls-tip-1">${esc(t[0])}</span><span class="ls-tip-c">${icon.down ? icon.down(16) : icon.next(16)}</span></summary><ul>${t.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>`;
+    }
     function helpers() {
       const p = part(), qi = PS(L.part).qi, showAns = ansKey === L.part + ':' + qi;
       const items = [p.pages[qi]].filter(Boolean).map((q) => { const i = qi;
@@ -376,8 +382,7 @@
         else head += 'ABCD'[q.a] + '. ' + q.opts[q.a];
         return `<div class="ans"><b>${esc(head)}</b><p style="white-space:pre-line">${esc(bodyT)}</p></div>`;
       }).join('');
-      return `<section class="helpers" aria-label="Mẹo và đáp án">
-        ${(p.tips || []).length ? `<div class="card"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--ambT);color:var(--amb);width:32px;height:32px;border-radius:10px">${icon.bulb()}</span><h3>Mẹo</h3></div>${p.tips.map((t) => `<div class="tip">${esc(t)}</div>`).join('')}</div>` : ''}
+      return `<section class="helpers" aria-label="Đáp án">
         ${p.pages[qi] && !readOnly(p.pages[qi]) ? `<div class="card"><div class="row"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--grnT);color:var(--grnI);width:32px;height:32px;border-radius:10px">${icon.check()}</span><h3>Đáp án có giải thích · Hoạt động ${qi + 1}</h3></div>
           ${p.pages[qi].kind === 'tvideo' && !G.checked ? '' : `<button class="btn btn-sm b-o" data-act="toggleans" aria-expanded="${showAns}">${showAns ? 'Ẩn đáp án' : 'Hiện đáp án'}</button>`}</div>
           ${showAns ? `<div class="stack" style="gap:10px">${items}</div>` : `<p class="muted" style="font-size:14px">${p.pages[qi].kind === 'tvideo' ? esc((A.UI_TEXT || {}).tvAnsLock || 'Đáp án mở khi bạn xem xong video.') : 'Bạn làm xong hoạt động này rồi hãy mở đáp án để so nhé.'}</p>`}</div>` : '' /* màn hết phần: không có hoạt động nào để xem đáp án */}
@@ -501,7 +506,7 @@
       if (a && !G.checked) { a.focus({ preventScroll: true }); a.setSelectionRange(a.value.length, a.value.length); }
     }
     function view() {
-      const main = L.part === NP ? selfPage() : quiz() + (part() ? helpers() : '');
+      const main = L.part === NP ? selfPage() : tipBar() + quiz() + (part() ? helpers() : '');
       return `<div class="lesson">${topbar()}<div class="l-body">${nav()}<main class="l-main" id="main"><div class="in">${squares()}${main}</div></main></div></div>`;
     }
 
@@ -512,7 +517,7 @@
       edit: () => (L.part < NP && PS(L.part).qi >= S.parts[L.part].pages.length ? '#/danh-hieu' : L.part < NP && PS(L.part).hearts <= 0 ? '#/quy-tac-hoc' : '#/soan/khoa-hoc/' + CID + '/' + A.studioSi(CID, S) + (L.part < NP ? '/' + L.part + '/' + PS(L.part).qi : '')),
       full: true,
       path: () => A.url.lesson(sid, L.part),
-      mount(el) { root = el; addEventListener('pagehide', drFlush); while (L.part > 0 && !unlocked(L.part)) L.part--; store.get().lastLesson = sid; if (!G.checked) G = drLoad(); store.save(); draw(); },
+      mount(el) { root = el; el.addEventListener('click', (e) => { const q = e.target.closest && e.target.closest('.ls-tip>summary'); if (q) try { localStorage.setItem('itts-tip', q.parentNode.open ? '0' : '1'); } catch (x) { /* bỏ qua */ } }); addEventListener('pagehide', drFlush); while (L.part > 0 && !unlocked(L.part)) L.part--; store.get().lastLesson = sid; if (!G.checked) G = drLoad(); store.save(); draw(); },
       unmount() { removeEventListener('pagehide', drFlush); drSave(); drFlush(); stopAll(); if (A.pace) A.pace.pause(); },
       onClick(b) {
         const d = b.dataset;
