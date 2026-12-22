@@ -13,6 +13,7 @@ Hàng chờ và phòng gặp Mentor qua Zoom, hai phía: học viên (`#/hoi-men
 | `src/admin/admin.js` | Cổng Mentor và mục Mentor trong admin; tìm hàm: `grep -noE "(const\|function\|let) mq[A-Za-z]+" src/admin/admin.js` (trong bảng `\|` là dấu gạch đứng). Chính: `mqHostBlock` (điều hành buổi), `mqStudent` (hồ sơ học viên), `mqWatch` (admin theo dõi), `mqDock` (khung gọi nổi), `mqGoLive`, `mqEndShift`, `mqShiftBox` (ca trực), `mqNoteSave` (ghi chú) |
 | `src/admin/flag-mentor.js` | Bật chế độ Mentor (nguồn, sửa tay); `mentor.html` SINH RA từ `admin.html` khi build |
 | `scripts/apps-script/mentor.gs` | Máy chủ chạy thử trên Google Apps Script; workflow `apps-script.yml` tự đẩy lên |
+| `A.xemVideo('hoi-mentor', 'vdMentor')` ở đầu trang | Nút Xem cách hỏi Mentor. Đổi nút, đổi bước xếp hàng, nhắn hỏi thì sửa `video/canh/mentor-hang.json`, `mentor-nhan.json` ở repo web |
 | `A.MENTOR_ROOM` (`data/settings.js`) | Khung giờ, phòng, chữ, link máy chủ `/exec` ở `A.MENTOR_ROOM.api` |
 | `assets/mentor/` | Chuông, câu gọi, ảnh Mentor mẫu |
 

@@ -124,7 +124,7 @@
       ? (S.tOpen || !S.tested ? `<span class="muted gl-tside">${esc(T.sideNote || 'Bạn làm bài ở khung bên phải, làm xong là có gợi ý ngay.')}</span>${S.tested ? `<button type="button" class="btn btn-sm b-o gl-tkeep" data-gtkeep>${esc(T.keepBtn || 'Giữ kết quả cũ')}</button>` : ''}<div class="gl-tin">${ptHtml(ptCur(ex))}</div>`
         : `<div class="gl-test"><span class="tag t-grn">${icon.check(13)} Kết quả: ${esc((LD.find((l) => l[0] === S.tested) || [, S.tested])[1])}</span><button type="button" class="btn btn-sm b-o" data-gtagain>${esc(T.againBtn || 'Làm lại bài kiểm tra')}</button></div>`)
       : opts('now', LD.map((l) => [l[0], l[1]]), R.now) + (ptOk(ex) && H.now ? `<small class="gl-hint">${esc(H.now)}</small>` : '');
-    const WW = (g.whenWeeks || [2, 4, 8, 13, 26, 52]).map(Number).filter((x) => x > 0).sort((a, b) => a - b), HH = (g.hpdOptions || [0.5, 1, 2, 3]).map(Number).filter((x) => x > 0).sort((a, b) => a - b);
+    const WW = (g.whenWeeks || [2, 4, 8, 13, 26, 52]).map(Number).filter((x) => x > 0).sort((a, b) => a - b), HH = (g.hpdOptions || [0.5, 1, 2, 3]).map(Number).filter((x) => x > 0 && x <= (+g.mHpdCap > 0 ? +g.mHpdCap : 3)).sort((a, b) => a - b); /* không cho chọn quá trần giờ/ngày (mHpdCap): chọn 4 giờ mà số tuần tính theo 3 giờ là hai số lệch nhau */
     const whenBlock = S.whenMode === 'date'
       ? `<input type="date" class="gl-date" id="gl-date" value="${esc(S.date || '')}" min="${ymd(today0())}" aria-label="Ngày thi"><small class="gl-hint">${S.date ? (weeksOf(S) < 0 ? 'Ngày này đã qua, bạn chọn lại ngày thi sắp tới nhé.' : `Còn khoảng ${weeksOf(S)} tuần tới ngày thi.`) : 'Chọn ngày thi bạn đã đăng ký.'}</small>`
       : S.whenMode === 'none' ? `<small class="gl-hint">App tính theo tốc độ bạn chọn và để dành sẵn thời gian ôn. Khi có ngày thi, bạn quay lại chọn để app tính sát hơn.</small>`
@@ -135,7 +135,7 @@
       [Q.goal, opts('goal', GL.map((x) => [x[0], x[0], x[1]]), R.goal, (v) => rk(v) >= 0 && rk(v) <= rk(R.now))],
       [Q.now, `<div class="gl-pick">${ptOk(ex) ? seg('nowMode', [['self', 'Tự chọn'], ['test', 'Làm bài kiểm tra']], S.nowMode) : ''}${nowBlock}</div>`],
       [Q.when, `<div class="gl-pick">${seg('whenMode', [['range', 'Chọn khoảng'], ['date', 'Có ngày thi'], ['none', 'Chưa có lịch']], S.whenMode)}${whenBlock}</div>`],
-      [Q.hpd, slider('hpd', HH, +S.hpd || 1.5, fmtH, Q.hpd || 'Thời gian học mỗi ngày', HH.filter((h) => [0.5, 1, 2, 4].includes(h)).map((h) => [h, h < 1 ? Math.round(h * 60) + ' phút' : h + ' giờ']), R.ok && !R.cls && R.recD ? Math.min(HH[HH.length - 1], R.recD) : null) + (H.hpd ? `<small class="gl-hint">${esc(fill(H.hpd, { ngay: R.days }))}</small>` : '')],
+      [Q.hpd, slider('hpd', HH, +S.hpd || 1.5, fmtH, Q.hpd || 'Thời gian học mỗi ngày', HH.filter((h, i) => [0.5, 1, 2, 4].includes(h) || i === HH.length - 1).map((h) => [h, h < 1 ? Math.round(h * 60) + ' phút' : h + ' giờ']), R.ok && !R.cls && R.recD ? Math.min(HH[HH.length - 1], R.recD) : null) + (H.hpd ? `<small class="gl-hint">${esc(fill(H.hpd, { ngay: R.days }))}</small>` : '')],
       [Q.pace, opts('pace', g.paceOptions || [], S.pace, (v) => v === 'fast' && !R.fastAvail, () => (g.text || {}).noFast || 'Chưa có lộ trình học nhanh cho trình độ và cách học này')],
       [Q.focus, opts('focus', (g.focusOptions || []).map((o) => (o[0] === 'class' && R.noClass && R.classExam ? [o[0], o[1], fill((g.text || {}).noClassHere || 'Hiện chỉ có lớp cho {chang}. Chặng của bạn thì học trên app', { chang: [...new Set((g.classes || []).map((c) => lvl(c.cid)))].join(', ') })] : o)), S.focus, (v) => v === 'class' && !R.classExam, () => (g.text || {}).noClass || 'Chưa mở lớp cho kỳ thi này')]
     ];
@@ -156,8 +156,13 @@
 
   function result(S, R) {
     const g = G(), X = g.text || {}, V = { can: hm(R.recD), co: hm(R.hpd), tuan: R.weeks, con: R.W, du: Math.max(0, R.W - R.weeks), lop: R.perWeek, phut: R.cls ? R.cls.selfMin : 0, hb: nf(R.hb), hd: nf(R.hd) };
-    if (R.kind === 'hopeless') { const d = new Date(today0().getTime() + R.fitW * 7 * 864e5); V.thang = (d.getMonth() + 1) + '/' + d.getFullYear(); V.co = hm(Math.max(R.hpd, 1)); }
-    const h = fill(X[R.kind], V), why = fill((R.kind === 'ok' && V.can === V.co && X.okEqWhy) || (R.kind === 'tight' && V.can === V.co && X.tightEqWhy) || X[R.kind + 'Why'], V), lab = { free: 'Chưa có lịch thi', ok: 'Kịp', classOk: 'Kịp', classTight: 'Sát giờ', classLow: 'Thiếu giờ tự học', tight: 'Sát giờ', late: 'Chưa kịp', hopeless: 'Chưa kịp', classLate: 'Chưa kịp' }[R.kind];
+    /* "Cần học X mỗi ngày để kịp": X là mốc nhỏ nhất trên thanh giờ học mà lộ trình xong trước ngày thi (không cộng tuần ôn, không vượt mốc cao nhất). Không mốc nào kịp thì nói như "chưa kịp đợt thi này" (anh 22/12/2026: số trên một màn phải khớp nhau) */
+    let kd = R.kind;
+    if (kd === 'late' && !R.cls && A.goalState) { const cap = +g.mHpdCap > 0 ? +g.mHpdCap : 3, HO = (g.hpdOptions || [0.5, 1, 2, 3]).map(Number).filter((x) => x > R.hpd && x <= cap).sort((a, b) => a - b);
+      const hit = HO.find((x) => { try { const Q = A.goalState.run(Object.assign({}, S, { hpd: x })); return Q.ok && (Q.ownW || Q.weeks) <= R.W; } catch (e) { return false; } });
+      if (hit) V.can = hm(hit); else if (R.fitW) kd = 'hopeless'; }
+    if (kd === 'hopeless') { const d = new Date(today0().getTime() + R.fitW * 7 * 864e5); V.thang = (d.getMonth() + 1) + '/' + d.getFullYear(); V.co = hm(Math.max(R.hpd, 1)); }
+    const h = fill(X[kd], V), why = fill((kd === 'ok' && V.can === V.co && X.okEqWhy) || (kd === 'tight' && V.can === V.co && X.tightEqWhy) || X[kd + 'Why'], V), lab = { free: 'Chưa có lịch thi', ok: 'Kịp', classOk: 'Kịp', classTight: 'Sát giờ', classLow: 'Thiếu giờ tự học', tight: 'Sát giờ', late: 'Chưa kịp', hopeless: 'Chưa kịp', classLate: 'Chưa kịp' }[kd];
     const mx = Math.max(R.recD, R.hpd, 0.5);
     const enough = R.hpd >= R.recD;
     const cmp = R.cls || R.hopeless ? '' : `<div class="gl-sec"><h4>Thời gian học mỗi ngày</h4><div class="gl-cmp">

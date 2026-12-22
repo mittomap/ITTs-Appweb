@@ -336,6 +336,8 @@
       const body = shown.map((x) => { const g = grp(x.t), h = g !== last ? `<li class="mq-hg eyebrow">${H(g)}</li>` : ''; last = g; return h + x.h; }).join('');
       return `<section class="stack" data-tour-at="mq-asks"><div class="sec-h"><h2>${H('hTitle')}</h2>${seg}</div>${all.length ? `<ul class="card pad mq-hist" data-pgl="mq-hist">${sum}${body}</ul>${P.html}` : `<div class="card empty"><p class="muted">${H(hTab === 'turn' ? 'hTurnEmpty' : hTab === 'ask' ? 'hAskEmpty' : 'hEmpty')}</p></div>`}</section>`;
     };
+    /* Vừa xếp hàng: ô câu hỏi thu lại nên trang ngắn đi, màn hình rơi xuống khối "Bạn chưa có câu hỏi nào". Đưa về khối phòng, nơi ghi còn mấy người và lúc nào tới lượt */
+    const veDau = () => { const b = document.querySelector('.mq-live'); if (b && b.getBoundingClientRect().top < 60) scrollTo({ top: Math.max(0, scrollY + b.getBoundingClientRect().top - 84), behavior: 'auto' }); };
     const howto = () => `<details class="card pad mq-how"><summary><b>${H('howTitle')}</b></summary><ol>
       <li>${H('how1', { s: A.mq.todaySlots().join(', ') })}</li>
       <li>${H('how2')}${A.mq.rooms().length > 1 ? ' ' + H('how2b') : ''}</li>
@@ -362,7 +364,7 @@
         /* Ngoài giờ hoặc chưa có gói: chưa vào phòng được, nên việc làm được ngay (nhắn hỏi, chọn gói) lên trước; các phòng thu vào một dòng bấm mở */
         const off = !A.mq.nowSlot(), low = !A.mq.mine(d) && (off || !A.mq.right().ok), rooms = `<div class="mq-rooms" id="mq-rooms" data-tour-at="mq-rooms">${roomsHTML(d)}</div>`;
         const live = () => `<section class="card pad stack mq-live"><div class="mq-live-h"><h2>${H('liveTitle')}</h2><div class="mq-now">${statusLine()}</div></div>${low && off ? `<details class="mq-off"><summary>${H('roomsShow')}</summary>${rooms}</details>` : rooms}${A.mq.todaySlots().length ? `<p class="muted mq-live-f">${icon.clock(14)} ${H('stDaily', { s: A.mq.todaySlots().join(', ') })}</p>` : ''}</section>`;
-        return `<section class="card pad stack mq-head" data-tour-at="mq-status"><div class="v-head">${A.cam('hi', 72)}<div><div class="eyebrow">${H('eyebrow')}</div><h2 style="font-size:24px">${H('title')}</h2><p class="muted">${esc(C().intro || '')}</p></div></div>
+        return `<section class="card pad stack mq-head" data-tour-at="mq-status"><div class="v-head">${A.cam('hi', 72)}<div><div class="eyebrow">${H('eyebrow')}</div><h2 style="font-size:24px">${H('title')}</h2><p class="muted">${esc(C().intro || '')}</p>${A.xemVideo ? A.xemVideo('hoi-mentor', 'vdMentor') : ''}</div></div>
           ${A.mentorLimits && hasPkg() ? `<div class="mq-pk" data-tour-at="mq-pk"><span class="mq-pk-l">${H('pkTitle')}</span>${A.mentorLimits()}<button class="mq-pk-buy" data-shop="mentor">${H('pkBuy')}</button></div>` : ''}</section>
           ${A.auth && A.auth.guest ? `${A.mq.todaySlots().length ? `<p class="muted mq-live-f">${icon.clock(14)} ${H('stDaily', { s: A.mq.todaySlots().join(', ') })}</p>` : ''}${A.loginWall('Hỏi Mentor', 'mentor').html()}${howto()}` : `${low ? main(d) + live() : live() + main(d)}${history(d)}${howto()}${demoBar()}`}`;
       },
@@ -455,7 +457,7 @@
           const clear = () => { F.skill = ''; F.text = ''; F.files = []; askOpen = false; keep(F); };
           if (a === 'saveEdit') { if (e) A.mq.edit(e.id, q); editing = false; A.toast(T('tSaved'), 'ok'); }
           else if (a === 'ask') { const trial = !A.mq.right().text; if (trial && A.mq.freeLeft() <= 0) { err = T('aFreeOut'); return true; } A.mq.ask(Object.assign(q, { trial })); if (trial) A.mq.useFree(); A.toast(T('tAsked', { next: A.mq.nextTxt() }), 'ok'); }
-          else { devFirst().then((ok) => (ok ? pendFirst() : false)).then((go) => { if (!go) { A.rerenderView(); return; } const r = A.mq.join(q); if (r.err) err = r.err; else { A.toast(T('tQueued'), 'ok'); clear(); } A.rerenderView(); }); return; }
+          else { devFirst().then((ok) => (ok ? pendFirst() : false)).then((go) => { if (!go) { A.rerenderView(); return; } const r = A.mq.join(q); if (r.err) err = r.err; else { A.toast(T('tQueued'), 'ok'); clear(); } A.rerenderView(); if (!r.err) veDau(); }); return; }
           clear(); return true;
         }
         if (a === 'edit' && e) { F.skill = e.skill; F.text = noQ(e.text) ? '' : e.text; F.files = (e.files || []).slice(); editing = true; return true; }
