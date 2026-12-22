@@ -284,6 +284,11 @@ module.exports = (R, log) => {
   /* Câu còn mơ hồ, đáp án lộ, tiếng Anh chưa tự nhiên (người chấm nội dung 23/12): [khóa/buổi, chữ cũ, chữ mới], đổi đúng chuỗi trong buổi đó */
   SUA_CHU.forEach(([k, a, b]) => { const [c, n] = k.split('/'), s = (R[c] || []).find((x) => String(x.no) === n); let co = 0; if (s) walk(s.parts, (x) => { if (!x.includes(a)) return x; co++; return x.split(a).join(b); }); if (!co) log('sửa chữ không còn khớp', k + ': ' + a.slice(0, 50)); });
   Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => (g.qs || [g]).forEach((q) => { const d = SUA_DE.find(([k, x]) => k === c + '/' + s.no && [q.p, ...(q.opts || [])].includes(x)); if (d) Object.assign(q, d[2]); const w = NHAN_THEM.find(([k, x]) => k === c + '/' + s.no && (q.s || '').includes(x)); if (w && q.blanks) q.blanks[0][1] = [...new Set([...q.blanks[0][1], ...w[2]])]; if (c === 'vstep-b1' && String(s.no) === '5' && q.opts) { if (q.opts[0] === 'fly' && q.opts[1] === 'are flying') q.opts[0] = 'flown'; if (q.p === 'Chọn câu đúng.' && /hiện tại tiếp diễn|lịch tối nay/.test(q.ex || '') && !/be going to/.test(q.ex)) q.p = 'Chọn câu hợp với việc đã hẹn trước.'; } })))));
+  /* "Câu 1: …", "Câu 2: …" trùng đúng số thứ tự app tự đánh thì bỏ, không để hiện "1. Câu 1: …" */
+  Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => {
+    const Q = g.qs || [], SO = /^Câu (\d+)\s*:\s*/; if (Q.length < 2 || !Q.every((q, i) => (SO.exec(q.p || '') || [])[1] === String(i + 1))) return;
+    Q.forEach((q) => { q.p = q.p.replace(SO, '').replace(/^\p{Ll}/u, (x) => x.toUpperCase()); });
+  }))));
   /* Câu hỏi tách trang nhưng vẫn hỏi về đoạn vừa nghe ("Nghe lại đoạn ghi âm…", "bài vừa nghe") thì mang theo nút nghe của trang đó, học viên không phải lùi lại */
   Object.keys(R).forEach((c) => R[c].forEach((s) => s.parts.forEach((p) => p.pages.forEach((g, i, P) => {
     if (g.audio || g.kind !== 'passage' || !(g.qs || []).length) return;
@@ -307,6 +312,10 @@ const SUA_DE = [
 /* trang không ghi lời dặn nhưng câu hỏi nằm trong đoạn nghe liền trước: khóa/buổi/phần/trang (đếm từ 0) */
 const NGHE_TIEP = ['vstep-b1/4/practice2/2', 'vstep-b1/5/listening/1', 'vstep-b1/7/listening/1', 'aptis-b1/1/practice7/1', 'aptis-b1/2/practice7/1'];
 const SUA_CHU = [
+  ['vstep-b2/7', 'Đọc đoạn thân bài cho đề ở Phần 8.', 'Đọc đoạn thân bài cho đề ở Phần 8: Working from home will soon replace working in an office completely. To what extent do you agree or disagree?'],
+  ['vstep-b1/5', 'Chọn câu đúng với bạn, rồi tính điểm:', 'Đọc quiz và nhẩm câu đúng với bạn. Cách tính điểm:'],
+  ['vstep-b1/5', 'Làm bài trắc nghiệm vui trước, cộng điểm, rồi trả lời câu hỏi bên cạnh.', 'Đọc quiz trước cho biết từ, rồi trả lời 5 câu hỏi về bài.'],
+  ['vstep-b1/5', 'Đừng bỏ qua bước viết từng câu. Ghép 8 câu đó lại, bạn đã có gần đủ 120 từ.', 'Ở các hoạt động sau, bạn viết từng câu của bức thư. Ghép các câu đó lại là gần đủ 120 từ.'],
   ['aptis-a2/6', '🕘 Listening: nghe đoạn ghi âm (mỗi đoạn 2 lần), không dừng. Core: 4 phút. Làm liền, không xem lại tài liệu. Hết giờ mới xem đáp án.', 'Nghe mỗi đoạn 2 lần, không dừng giữa chừng. Làm xong hết mới xem đáp án.'],
   ['vstep-b1/13', 'VSTEP B1 Nghe Phần 2 (8 câu)', 'VSTEP B1 Nghe Phần 2 (2 trong 3 đoạn, 8 câu)'],
   ['vstep-b1/2', 'I ___ my phone at the airport.', 'I ___ my phone at the airport yesterday.'],

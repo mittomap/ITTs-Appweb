@@ -4776,3 +4776,4 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .q-tim{border:0;background:none;font-family:inherit;color:#E03131;cursor:pointer;min-height:44px;padding:0 4px;border-radius:10px}@media (hover:hover){.q-tim:hover{background:var(--line2,#F1F3F5)}}
 .ls-gio{display:flex;align-items:center;gap:8px;margin-top:10px}.ls-gio .tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-variant-numeric:tabular-nums}
 .prog-card.p1 .sq-wrap{display:none}
+.lesson .inp.qt-gap:not(:disabled){background:var(--card)}

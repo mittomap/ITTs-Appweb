@@ -552,7 +552,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Chữ đỏ, xanh** chỉ để đánh dấu chỗ sai, chỗ đúng trong bài giảng. Bài gốc tô đỏ để nhấn (đuôi -ing, âm cần đọc) thì app hiện đậm trên nền vàng nhạt (`.r-nhan`, `rich.js` tự phân biệt).
 - **Bài nghe:** mở lời thoại dài trên máy tính thì lời thoại sang cột trái, câu hỏi cột phải. Chấm xong, bấm số câu thì lời thoại tự cuộn tới câu chứa đáp án.
 - **Bảng rộng trên điện thoại:** mỗi hàng thành một khối, ô nào ghi tên cột đó; không kéo ngang. Bảng lặp cặp cột (Số, Chữ, Số, Chữ) thì tách thành bảng nhỏ xếp cạnh nhau.
-- **Lời dặn phải làm được trên app:** không có đồng hồ thì ghi "Làm trong 3 phút", không ghi "Bấm giờ"; không nhắc "Bước 2" của nơi khác.
+- **Lời dặn phải làm được trên app:** không nhắc "Bước 2" của nơi khác.
 - Bài kiểm: `node scripts/olms/hien-thi-test.js`.
 - **Đề dài:** tiêu đề chỉ giữ câu lệnh; khung từ thành hàng nhãn, ví dụ và gợi ý mỗi thứ một dòng chữ thường (`A.deBai`, tự tách theo "Dùng từ trong khung:", "Ví dụ mẫu:", "Gợi ý:"...). Đề chỉ là gợi ý trong ngoặc thì đưa xuống dưới ô điền.
 - **Bảng lặp cặp cột** (Số | Chữ | Số | Chữ): máy tính giữ các bảng nhỏ cạnh nhau, điện thoại gộp một bảng, giữ thứ tự đọc.
@@ -565,7 +565,6 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Còn câu trống:** nút vẫn bấm được, hỏi "Làm nốt" (đưa tới câu trống) hay "Chấm luôn". Không có nút tắt mà không nói vì sao.
 - **Đếm bằng đúng tên thứ đang làm:** "câu" trong bài nhiều câu, "cặp" trong bài nối, "ý" chỉ khi một câu có nhiều ô.
 - **Lựa chọn ngắn** (tối đa 24 ký tự): máy tính xếp cùng một hàng. Điền từ: số câu nằm cùng dòng với câu.
-- **Bài giảng dài kèm từ 3 câu hỏi:** điện thoại cũng chia hai thẻ Bài giảng, Câu hỏi.
 - **Điện thoại:** nút trong bài cao ít nhất 40px; dãy số hoạt động gập sau nút "8/15"; nhãn dạng bài, đáp án đúng chỉ nêu một lần.
 - **Mẹo hiện trước khi làm** thì không nêu đáp án của câu nào trong phần; lời giải phải nói vì sao, không chép lại đáp án.
 - Bài giảng dài ở cột trái máy tính: trượt cùng trang tới hết rồi mới đứng yên (`.ls-gi`, `--dinh` trong `cuon.js`), không cuộn lồng, không mờ dần. Bài đọc nhiều đoạn vẫn cuộn riêng vì nút "Đoạn" phải nhảy tới đúng đoạn.
