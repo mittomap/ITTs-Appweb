@@ -802,9 +802,10 @@
   const todoCard = () => { const L = Object.keys(TODO).map((id) => [id, TODO[id]()]).filter((x) => x[1]);
     return `<section class="qtr-card" data-tour-at="dash-todo"><div class="qtr-ch"><h2>Đang chờ xử lý</h2></div>${L.length ? `<div class="qtr-stats qtr-todo">${L.map(([id, n]) => `<a class="qtr-stat" href="${secHref(id)}"><small>${esc(TODO_N[id])}</small><b>${n}</b></a>`).join('')}</div>` : '<p class="qtr-mute">Không có việc nào đang chờ.</p>'}</section>`; };
   function dash() {
+    const SC = A.studio && A.studio.course ? courseList().map((c) => A.studio.course(c.id)) : []; /* đếm cả mọi khóa, khớp trang Khóa học (trước đây chỉ đếm VSTEP B1 cạnh ô "Khóa học 13") */
     const S = [
-      ['Khóa học', W.COURSES.length, secHref('courses')], ['Buổi có nội dung', W.VSTEP_SESSIONS.length + ' / ' + (W.SYLLABUS['vstep-b1'] || []).length, 'VSTEP_SESSIONS'],
-      ['Câu trong buổi học', count(() => W.VSTEP_SESSIONS.reduce((t, s) => t + s.parts.reduce((u, p) => u + p.pages.length, 0), 0)), 'VSTEP_SESSIONS'],
+      ['Khóa học', W.COURSES.length, secHref('courses')], ['Buổi có nội dung', SC.length ? SC.reduce((n, x) => n + x.done, 0) + ' / ' + SC.reduce((n, x) => n + (x.total || 0), 0) : '…', secHref('courses')],
+      ['Câu trong buổi học', count(() => [W.VSTEP_SESSIONS].concat(Object.values(W.COURSE_SESSIONS || {})).reduce((n, L) => n + (Array.isArray(L) ? L : []).filter((x) => x && x.parts).reduce((t, x) => t + x.parts.reduce((u, p) => u + (p.pages || []).length, 0), 0), 0)), secHref('courses')],
       ['Đề luyện tập', W.PRACTICE.length, 'PRACTICE'], ['Câu hỏi luyện tập', count(() => W.PRACTICE.reduce((t, x) => t + [x].concat(x.blocks || []).reduce((m, y) => m + (y.qs ? y.qs.length : 0), 0), 0)), 'PRACTICE'],
       ['Đề thi thử', W.MOCKS.length, 'MOCKS'], ['Từ trong Bộ sưu tập', count(() => W.VTOPICS.reduce((t, x) => t + x.words.length, 0)), 'VTOPICS'],
       ['Module', Object.keys(W.MODULES).length, secHref('modhub')], ['Câu thoại của các bé', count(() => Object.values(W.BUDDIES).reduce((t, b) => t + Object.values(b.lines).flat().length, 0) + Object.values(W.BUBBLES).reduce((t, b) => t + Object.values(b).flat().length, 0)), 'BUDDIES']
