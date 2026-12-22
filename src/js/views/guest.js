@@ -311,12 +311,16 @@
     const showS = `<section class="gx-show gx-bleed" aria-labelledby="gx-show-h"><div class="gx-in"><h2 id="gx-show-h" class="gx-h2">${esc(U('gxShowH', 'Mở app ra là thấy gì'))}</h2>
       <div class="gx-shows">${show.map(([c, k, d, h]) => `<a class="gx-showt" href="${h === 'TOEIC' ? '#/hoc-thu' : h || '#/hoc-thu'}"${h === 'TOEIC' ? ' data-gtex0="TOEIC"' : ''}>${clipOf(c, 'sm')}<div><b>${esc(U(k + 'T', d[0]))}</b><span>${esc(U(k + 'S', d[1]))}</span></div></a>`).join('')}</div>
       <div class="gx-demo">${cam('ok', 64)}<div><b>${esc(U('tryOpenLink', 'Xem app của một bạn đang học'))}</b><span>${esc(U('tryOpenS', 'Tiến độ, bài hôm nay, Hỏi Mentor. Không cần tài khoản.'))}</span></div>${tryOk ? `<button type="button" class="btn b-r gx-solid" data-trystart>${esc(U('tryCardBtn', 'Xem thử'))}</button>` : `<a class="btn b-r gx-solid" href="#/hoc-thu">${esc(U('gxSkipTry', 'Vào Trải nghiệm'))}</a>`}</div></div></section>`;
+    /* Ai soạn bài: giáo viên thật (ảnh, tên, thành tích lấy từ web giới thiệu, sửa chữ ở admin gxGv*); không đặt số học viên, điểm, lời khen */
+    const GV = [["nguyen-le-minh-chi", "Nguyễn Lê Minh Chí", "CEO & Founder IELTS The Tutors", "8.0 IELTS Overall"], ["nguyen-thi-ngoc-huyen", "Nguyễn Thị Ngọc Huyền", "Giáo viên tại IELTS The Tutors", "8.0 IELTS Listening"], ["le-trong-tin", "Lê Trọng Tín", "Giáo viên tại IELTS The Tutors", "8.0 IELTS Overall"], ["le-thuy-nguyen", "Lê Thuỷ Nguyên", "Cố vấn học tập", "8.5 IELTS Listening"]];
+    const teamS = `<section class="gx-team gx-bleed" aria-labelledby="gx-team-h"><div class="gx-in"><h2 id="gx-team-h" class="gx-h2">${esc(U('gxTeamH', 'Ai soạn bài trong app'))}</h2><p class="gx-tsub">${esc(U('gxTeamS', 'Bài học, đề luyện do đội ngũ giáo viên IELTS The Tutors soạn.'))}</p>
+      <div class="gx-tms">${GV.map(([f, n, i, x], k) => `<figure class="gx-tm"><img src="assets/gioi-thieu/gv/gv-${f}.webp" alt="" loading="lazy" width="96" height="96"><figcaption><b>${esc(U('gxGv' + (k + 1) + 'N', n))}</b><span>${esc(U('gxGv' + (k + 1) + 'I', i))}</span><span class="tag t-red">${esc(U('gxGv' + (k + 1) + 'F', x))}</span></figcaption></figure>`).join('')}</div></div></section>`;
     setTimeout(gxClipWatch, 0);
     return `<section class="gx-open gx-bleed${done ? ' is-done' : ''}" aria-labelledby="gx-open-h"><div class="gx-in gx-og">
       <div class="gx-ohost">
         <div class="gx-eb">${esc(U('gxOpenTop', 'Luyện thi {ds}', { ds: XS.join(' · ') }))}</div>
         <h1 id="gx-open-h" class="gx-h1">${esc(U('gxOpenH', 'Học từng buổi, có bé kèm từng câu'))}</h1>
-        <p class="gx-olead">${esc(U('gxOpenLead', 'Bài học, đề thi thử, sổ câu sai trong một app. Chọn 3 câu là biết bạn cần học bao lâu, hết bao nhiêu.'))}</p>
+        <p class="gx-olead"><span class="gx-ol-l">${esc(U('gxOpenLead', 'Bài học, đề thi thử, sổ câu sai trong một app. Chọn kỳ thi, mức cần đạt, mức đang có là biết bạn cần học bao lâu, hết bao nhiêu.'))}</span><span class="gx-ol-s">${esc(U('gxOpenLeadM', 'Bài học, thi thử, sổ câu sai trong một app.'))}</span></p>
         ${card}
         ${cont ? `<div class="gx-ofoot">${cont}</div>` : ''}
       </div>
@@ -324,7 +328,7 @@
         <p class="gx-ocap">${esc(cap)}</p>
         <div class="gx-opick">${A.buddyChips ? A.buddyChips('') : ''}</div>
       </div>
-    </div></section>${showS}`;
+    </div></section>${showS}${teamS}`;
   }
 
   A.views.guestFind = (mode) => ({ /* mode 'ask' = #/tu-van (tư vấn); không có = #/ trang chủ khách (màn mở đầu) */
