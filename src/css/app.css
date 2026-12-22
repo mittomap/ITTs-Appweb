@@ -3361,7 +3361,7 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .pf-head>div:nth-child(2){flex:1;min-width:0}
 .pf-head .pf-acct{font-size:13px;margin:0 0 4px;overflow-wrap:anywhere}
 .pf-acts{display:flex;align-items:center;gap:8px}
-.pf-acts .b-link{color:var(--ink2);height:40px;padding:0 10px}
+.pf-acts .b-link{color:var(--redI);height:40px;padding:0 10px}
 .pf-acts svg{flex:none}
 @media (max-width:759px){.pf-head{gap:14px}.pf-acts{flex:1 0 100%}.pf-acts .b-o{flex:1}}
 /* Trang chủ của khách */
