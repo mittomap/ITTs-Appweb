@@ -73,7 +73,7 @@
     /* Chữ kết quả: {gio} {can} {co} {tuan} {con} {pct} {thang} {phut} */
     text: {
       ok: 'Kịp thi nếu học {can} mỗi ngày', okWhy: 'Bạn có tối đa {co}, chỉ cần {can} là xong lộ trình, còn khoảng {du} tuần để ôn.',
-      addTitle: 'Cách tăng khả năng đạt', total: 'Có phần thêm: khả năng đạt {goc}% → {pct}%', optBtn: 'Theo gợi ý tối ưu', optOn: 'Đang theo gợi ý tối ưu', optUndo: 'Hoàn tác',
+      addTitle: 'Cách tăng khả năng đạt', mHave: 'Đã tính cả {ngay} ngày bạn còn hạn.', total: 'Có phần thêm: khả năng đạt {goc}% → {pct}%', optBtn: 'Theo gợi ý tối ưu', optOn: 'Đang theo gợi ý tối ưu', optUndo: 'Hoàn tác',
       noFast: 'Chưa có cho trình độ và cách học này', noClass: 'Chưa mở lớp cho kỳ thi này', noClassHere: 'Lớp mở cho {chang}; chặng của bạn học trên app',
       okEqWhy: 'Học đều {can} mỗi ngày là xong lộ trình, còn khoảng {du} tuần để ôn trước ngày thi.', /* khi giờ khuyến nghị bằng giờ bạn có */
       tight: 'Vừa kịp với {co} mỗi ngày', tightWhy: 'App khuyến nghị {can} để còn tuần ôn; với {co} bạn xong sát ngày thi.', tightEqWhy: 'Học đều {co} mỗi ngày là xong vừa kịp, gần như không còn tuần ôn trước ngày thi.',

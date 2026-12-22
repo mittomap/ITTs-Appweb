@@ -330,7 +330,7 @@
       return `${!owns && A.gfHomeCard ? A.gfHomeCard() : ''}
       <section class="hero bd-hero">
         <div><div class="eyebrow">${greet()}, ${esc(name)}</div>${A.titles ? A.titles.chip() : ''}<h2>${esc((A.UI_TEXT || {}).heroTitle || 'Hôm nay học gì? Bấm vào là đi')}</h2>
-          <p>${H.mine ? esc((((mc && +(A.findCourse(mc) || {}).mins && (A.UI_TEXT || {}).heroNoteFixed) || (A.UI_TEXT || {}).heroNote || '').replace('{tuhoc}', (A.lessonMins ? A.lessonMins(mc) : 45) + ' phút')).replace('{thoiluong}', A.sesLen ? A.sesLen(mc) : 'khoảng 45 phút').replace('{phut}', A.sesMins ? A.sesMins(mc) : 45)) + ' ' : ''}${esc(H.note)}${days != null && days >= 0 && H.mine ? esc(A.uiTx('heroDays', { n: days })) : ''}.</p>
+          <p>${H.mine ? esc((((mc && +(A.findCourse(mc) || {}).mins > (A.lessonMins ? A.lessonMins(mc) : 45) && (A.UI_TEXT || {}).heroNoteFixed) || (A.UI_TEXT || {}).heroNote || '').replace('{tuhoc}', (A.lessonMins ? A.lessonMins(mc) : 45) + ' phút')).replace('{thoiluong}', A.sesLen ? A.sesLen(mc) : 'khoảng 45 phút').replace('{phut}', A.sesMins ? A.sesMins(mc) : 45)) + ' ' : ''}${esc(H.note)}${days != null && days >= 0 && H.mine ? esc(A.uiTx('heroDays', { n: days })) : ''}.</p>
           <div class="acts"><a class="btn b-r" data-tour-at="resume" href="${H.href}">${esc(H.btn)} →</a><a class="btn b-o" href="#/luyen-tap">Luyện tập</a></div></div>
         <div class="bd-stage" data-tour-at="buddy"><div class="bd-stage-top">${cam('hi', 112)}<p class="bd-bub">${A.buddyName()}: ${A.line('hi', new Date().getDate())}</p></div>${A.buddyChips('stage')}<a class="b-link bd-more" href="#/ho-so/ban-dong-hanh">Xem phong cách từng bé ›</a></div>
       </section>
@@ -588,7 +588,7 @@
   function soon(c) {
     let all = false;
     const hero = () => `<section class="course-hero cd-hero"><div>
-        <div class="row" style="justify-content:flex-start;gap:8px"><span class="tag ${c.owned ? 't-grn' : 't-gray'}">${c.owned ? icon.check(13) + ' ' + esc(ownTag()) : 'Chưa mua'}</span><span class="tag t-gray">${c.exam}</span></div>
+        <div class="row" style="justify-content:flex-start;gap:8px"><span class="tag ${A.courseAccess(c.id) === 'exp' ? 't-red' : c.owned ? 't-grn' : 't-gray'}">${A.courseAccess(c.id) === 'exp' ? esc(T_('mapExp', 'Đã hết hạn')) : c.owned ? icon.check(13) + ' ' + esc(ownTag()) : 'Chưa mua'}</span><span class="tag t-gray">${c.exam}</span></div>
         <div class="row" style="justify-content:flex-start;gap:14px;flex-wrap:nowrap;margin-top:10px">${A.levelBadge(c, true)}<h2 style="margin:0">${esc(A.courseName(c))}<small class="h-sub">${esc(A.COURSE_INFO[c.id] ? A.COURSE_INFO[c.id].name : c.targetName + ' · ' + c.band)}</small></h2></div>
         <p>${esc(c.short)}</p>
         <p class="muted" style="font-size:13px;margin:6px 0 0">${icon.clock ? icon.clock(13) + ' ' : ''}${A.courseHasLessons(c) ? A.sessionsOf(c.id).length < (c.sessions || 0) ? `Trên app đã mở ${A.sessionsOf(c.id).length}/${c.sessions} buổi, các buổi còn lại đang soạn, buổi nào xong sẽ mở ngay.` : `Khóa có ${A.sessionsOf(c.id).length} buổi học trên app. Mua gói để mở toàn bộ bài học.` : `Bài học trên app của khóa này đang được soạn, buổi nào xong sẽ mở ngay.${c.owned ? ' Trong lúc chờ, bạn vẫn học tiếp khóa đang học, Luyện tập và Thi thử như bình thường.' : ''}`}</p></div>
