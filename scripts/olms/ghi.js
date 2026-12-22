@@ -1,8 +1,7 @@
 /* Xếp bài OLMS vào buổi của app, thêm bài về nhà và đề luyện Đọc, Nghe; ghi file dữ liệu. Gọi từ chuyen.js. */
 const fs = require('fs'), path = require('path');
-module.exports = ({ A, G, part, isRev, T, W, root }) => {
+module.exports = ({ A, G, part, T, W, root }) => {
   const M = require('./chuyen.js');
-  const HEAD = (x) => `/* ${x}\n   File do scripts/olms/chuyen.js sinh ra từ nội dung bộ phận học thuật nhập trên OLMS; sửa trong admin, hoặc tải lại rồi chạy lại script (docs/06, mục "Nội dung lấy từ OLMS"). */\n`;
   /* ---------- Kho đề VSTEP: 50 đề mỗi kỹ năng ---------- */
   const no = (t) => +String(t.name).match(/(\d+)\s*$/)[1];
   const bank = {}; const tests = M.read('vt'); ['reading', 'listening'].forEach((k) => { bank[k] = []; tests.filter((t) => t.type === k).forEach((t) => { bank[k][no(t)] = t[k]; }); });
@@ -17,7 +16,7 @@ module.exports = ({ A, G, part, isRev, T, W, root }) => {
     if (lv === 'B1') { bank.listening[n][0].content[0].questions.slice(0, 5).forEach((q) => pages.push({ kind: 'mc', instr: 'Nghe thông báo hoặc hướng dẫn ngắn, chọn đáp án đúng.', audio: M.media(q.audio), ...(T(q.transcript) ? { script: T(q.transcript) } : {}), ...mc(q) })); }
     const t = lv === 'B1' ? talk(n, 1, 0) : talk(n, 2, 0);
     pages.push({ kind: 'passage', p: lv === 'B1' ? 'Nghe hội thoại, chọn đáp án đúng cho 4 câu.' : 'Nghe bài nói, chọn đáp án đúng cho 5 câu.', title: t.title, audio: t.audio, script: t.script, qs: t.qs.map(kind) });
-    return { key: 'homework', name: 'Bài về nhà', title: 'Đọc và Nghe dạng đề VSTEP', mins: 25, tips: ['Đọc: xem câu hỏi trước, rồi tìm đoạn có chứa ý đó.', 'Nghe: nghe một lần như đi thi, làm xong mới nghe lại chỗ mình sai.', 'Không cần làm hết trong một lần. Sai câu nào, đọc giải thích rồi tìm lại chỗ có đáp án trong bài.'], pages };
+    return { _id: 'hw:' + lv + ':' + n, key: 'homework', name: 'Bài về nhà', title: 'Đọc và Nghe dạng đề VSTEP', mins: 25, tips: ['Đọc: xem câu hỏi trước, rồi tìm đoạn có chứa ý đó.', 'Nghe: nghe một lần như đi thi, làm xong mới nghe lại chỗ mình sai.', 'Không cần làm hết trong một lần. Sai câu nào, đọc giải thích rồi tìm lại chỗ có đáp án trong bài.'], pages };
   };
   const practice = () => {
     const out = [], N = 8, z = (n) => String(n).padStart(2, '0');
@@ -35,7 +34,7 @@ module.exports = ({ A, G, part, isRev, T, W, root }) => {
 
   /* ---------- Buổi học ---------- */
   const NAMES = require('./ten-buoi.json');
-  const old = { 'vstep-a2': A.COURSE_SESSIONS['vstep-a2'], 'vstep-b1': Object.keys(NAMES['vstep-b1']).map((no) => ({ no: +no })), /* tên, mục tiêu, bảng Tự đánh giá của khóa chính: ten-buoi.json */ 'vstep-b2': A.COURSE_SESSIONS['vstep-b2'], 'aptis-a2': A.COURSE_SESSIONS['aptis-a2'] };
+  const old = (c) => (c === 'vstep-b1' ? Object.keys(NAMES[c]).map((no) => ({ no: +no })) : A.COURSE_SESSIONS[c] || []); /* tên, mục tiêu, bảng Tự đánh giá của khóa chính: ten-buoi.json */
   /* Bài đọc của phần Đọc đứng riêng ở OLMS (cả bài hiện trên một trang): gắn vào từng khối câu hỏi theo sau để học viên vừa đọc vừa làm */
   const EN = /[a-z]{3,}/gi, vi = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệịỉọỏốồổỗộớờởỡợụủứừửữự]/gi;
   function glue(p) {
@@ -52,30 +51,38 @@ module.exports = ({ A, G, part, isRev, T, W, root }) => {
   }
   function session(o, gs, rev, w) {
     const used = {}, parts = gs.map((d) => glue(part(d, used, w))).filter((p) => { if (!p.pages.length) W('phần không có nội dung, bỏ', w + ' · ' + p.name + ' ' + p.title); return p.pages.length; });
-    if (rev) { const u = {}, ps = rev.map((d) => glue(part(d, u, w + ' ôn'))); parts.push({ key: 'homework', name: 'Bài về nhà', title: 'Ôn tập các buổi vừa học', mins: ps.reduce((n, p) => n + p.mins, 0), tips: ['Làm khi đã học xong các buổi trước, không cần làm hết một lần.', 'Câu sai được lưu trong Sổ câu sai để ôn lại.'], pages: ps.flatMap((p) => p.pages) }); }
+    if (rev) { const u = {}, ps = rev.map((d) => glue(part(d, u, w + ' ôn'))); parts.push({ _id: 'on:' + rev[0].id, key: 'homework', name: 'Bài về nhà', title: 'Ôn tập các buổi vừa học', mins: ps.reduce((n, p) => n + p.mins, 0), tips: ['Làm khi đã học xong các buổi trước, không cần làm hết một lần.', 'Câu sai được lưu trong Sổ câu sai để ôn lại.'], pages: ps.flatMap((p) => p.pages) }); }
     const s = { id: o.id, no: o.no, title: o.title, sub: o.sub, mins: parts.reduce((n, p) => n + p.mins, 0), focus: o.focus, src: 'olms', parts, self: o.self };
     return s;
   }
+  /* Bài về nhà dạng đề VSTEP: buổi kiểm tra không có */
+  const HW = { 'vstep-b1': ['B1', [15, 25, 26, 27]], 'vstep-b2': ['B2', [12, 18, 30, 35]] };
   const build = () => {
-    const R = {}, over = (c, o) => ({ ...o, ...((NAMES[c] || {})[o.no] || {}) });
-    const a2 = G.a2.slice(-2).concat(G.a2.slice(0, -2)); R['vstep-a2'] = a2.map((g, i) => session(over('vstep-a2', old['vstep-a2'][i]), g, null, 'A2 buổi ' + (i + 1)));
-    R['vstep-b1'] = G.b1.map((g, i) => { const o = over('vstep-b1', old['vstep-b1'][i]), s = session(o, g, null, 'B1 buổi ' + (i + 1)); if (![15, 25, 26, 27].includes(s.no)) s.parts.push(homework(s.no, 'B1')); return s; });
-    const ap = []; G.ap.forEach((g) => (isRev(g) ? (ap[ap.length - 1].rev = g) : ap.push({ g }))); R['aptis-a2'] = ap.map((x, i) => session(over('aptis-a2', old['aptis-a2'][i]), x.g, x.rev, 'APTIS A2 buổi ' + (i + 1)));
-    const MOCK2 = [12, 18, 30, 35];
-    R['vstep-b2'] = old['vstep-b2'].map((o, i) => { const s = G.b2[i] ? session(over('vstep-b2', o), G.b2[i], null, 'B2 buổi ' + (i + 1)) : JSON.parse(JSON.stringify(o)); s.parts = s.parts.filter((p) => p.key !== 'homework'); if (!MOCK2.includes(s.no)) s.parts.push(homework(s.no, 'B2')); return s; });
+    const R = {};
+    Object.keys(G).forEach((c) => {
+      R[c] = G[c].map((g) => {
+        const o = { ...(old(c).find((x) => x.no === g.no) || { no: g.no }), ...((NAMES[c] || {})[g.no] || {}) };
+        const s = session(o, g.ds, g.on, c + ' buổi ' + g.no), h = HW[c];
+        s._so = g.ds.length; s._trong = g.ds.filter(M.trong).length;
+        if (h && !h[1].includes(g.no)) { try { s.parts.push(homework(g.no, h[0])); } catch (e) { W('kho đề thiếu đề cho bài về nhà', c + ' buổi ' + g.no); } }
+        return s;
+      });
+    });
+    Object.values(R).forEach((L) => L.forEach((s) => s.parts.forEach((p) => { if (p._id && !p._raw) p._raw = M.sha(p.pages); }))); /* bài về nhà: băm nội dung trước khi dọn */
     return require('./sua.js')(R, W);
   };
-  const J = (x) => JSON.stringify(x).replace(/\u2028|\u2029/g, ' ');
-  const QT = require(path.join(root, 'src/js/qt.js'));
-  const save = (R) => {
-    /* câu sắp xếp: tạo sẵn ô chữ đã xáo và câu đúng như trình soạn */
-    Object.values(R).forEach((L) => L.forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => { if (g.kind === 'order') QT.migrate(g); }))));
-    const D = path.join(root, 'src/js/data');
-    Object.keys(R).forEach((c) => {
-      const main = c === 'vstep-b1', body = R[c].map((s) => '    ' + J(s)).join(',\n');
-      fs.writeFileSync(path.join(D, `sessions-${c}.js`), HEAD(`Nội dung buổi học khóa ${c} (${R[c].length} buổi).`) + (main ? `(function (A) {\n  A.VSTEP_SESSIONS = [\n${body}\n  ];\n})(window.App);\n` : `(function (A) {\n  A.COURSE_SESSIONS = A.COURSE_SESSIONS || {};\n  A.COURSE_SESSIONS['${c}'] = [\n${body}\n  ];\n})(window.App);\n`));
-    });
-    const P = practice(); fs.writeFileSync(path.join(D, 'practice-olms.js'), HEAD(`Đề luyện Đọc, Nghe VSTEP B1, B2 (${P.length} đề).`) + `(function (A) {\n  A.PRACTICE.push(\n${P.map((t) => '    ' + J(t)).join(',\n')}\n  );\n})(window.App);\n`);
-  };
-  return { build, save, practice };
+  return { build, practice };
+};
+/* Ghi file dữ liệu của những khóa có thay đổi (gọi từ cap-nhat.js) */
+const HEAD = (x) => `/* ${x}\n   File do scripts/olms/ ghi từ nội dung bộ phận học thuật nhập trên OLMS (docs/06, mục "Nội dung lấy từ OLMS"). Phần nào sửa trong admin hay sửa tay thì lần cập nhật sau giữ nguyên phần đó. */\n`;
+const J = (x) => JSON.stringify(x).replace(/\u2028|\u2029/g, ' ');
+module.exports.save = (x, root) => {
+  if (!x) return;
+  const D = path.join(root, 'src/js/data');
+  Object.keys(x.R).forEach((c) => {
+    if (J(x.R[c]) === J(x.cu.R[c])) return;
+    const main = c === 'vstep-b1', body = x.R[c].map((s) => '    ' + J(s)).join(',\n');
+    fs.writeFileSync(path.join(D, `sessions-${c}.js`), HEAD(`Nội dung buổi học khóa ${c} (${x.R[c].length} buổi).`) + (main ? `(function (A) {\n  A.VSTEP_SESSIONS = [\n${body}\n  ];\n})(window.App);\n` : `(function (A) {\n  A.COURSE_SESSIONS = A.COURSE_SESSIONS || {};\n  A.COURSE_SESSIONS['${c}'] = [\n${body}\n  ];\n})(window.App);\n`));
+  });
+  if (J(x.P) !== J(x.cu.P)) fs.writeFileSync(path.join(D, 'practice-olms.js'), HEAD(`Đề luyện Đọc, Nghe VSTEP B1, B2 (${x.P.length} đề).`) + `(function (A) {\n  A.PRACTICE.push(\n${x.P.map((t) => '    ' + J(t)).join(',\n')}\n  );\n})(window.App);\n`);
 };
