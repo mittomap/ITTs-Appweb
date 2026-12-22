@@ -592,7 +592,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(await p.evaluate(() => { const r = document.getElementById('gl-r-gxmo'); if (!r) return false; const v0 = +r.value; document.querySelector('[data-gxmo="1"]').click(); const r2 = document.getElementById('gl-r-gxmo'); return +r2.value === Math.min(+r2.max, v0 + 1); }), `${vp.width}px khách: nút + của thanh số tháng đổi số tháng`);
     /* Quay lại (anh báo 22/12/2026 không back được): Back trình duyệt lùi một câu, không thoát trang; câu cũ giữ đáp án đã chọn; chọn lại thì sang đúng câu kế; thẻ đã chọn và vạch tiến độ bấm về được */
     { const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(BASE + '#/'); await p.waitForTimeout(800); /* tab mới: không vướng mục lịch sử của popup Zalo */
-    check(!!(await p.$('.gx-open .gx-ocont')), `${vp.width}px khách mở lại app: vào màn mở đầu, có nút Xem lại lộ trình`); await p.click('.gx-open .gx-ocont').catch(() => {}); await p.waitForTimeout(300);
+    const xl = await p.$('.gx-open [data-gxroute]'); check(!!xl && /Xem lại lộ trình/.test(await xl.textContent()), `${vp.width}px khách mở lại app: vào màn mở đầu, thẻ giữ lựa chọn cũ, có nút Xem lại lộ trình`); await p.click('.gx-open [data-gxroute]').catch(() => {}); await p.waitForTimeout(300);
     if (await p.$('.gx-res')) {
       await p.click('.gx-steps button[data-gxstep="when"]'); await p.waitForTimeout(300); await p.click('[data-gf="when"][aria-checked="true"]'); await p.waitForTimeout(300);
       check(!!(await p.$('[data-gf="now"], [data-gftest]')), `${vp.width}px khách: từ kết quả bấm vạch câu 3, chọn lại đáp án cũ thì sang câu 4, không nhảy tới kết quả`);
