@@ -1204,13 +1204,16 @@ Anh yêu cầu rà toàn bộ xem chỗ nào còn theo cách cũ. Phần học c
 ## Trợ lý bé (22/12/2026)
 
 - Bấm bé ở góc dưới mở khung chat: trả lời về khóa, học phí, cách học, hạn gói của chính học viên, cách dùng app. Khách cũng dùng được. Có câu gợi ý theo trang, nút dẫn đúng chỗ, "Chưa đúng ý?" và Nhắn tư vấn viên (Zalo kèm câu vừa hỏi).
+- Bé nhớ kỳ thi, đầu ra đang nói; nút ghi rõ và mở đúng kỳ thi, chưa rõ thì hỏi lại. Mở xong bé báo "Mình vừa mở trang học phí TOEIC, bạn tham khảo nhé" theo giọng bé đang chọn, kèm 1 đến 2 câu nên hỏi tiếp; điện thoại thì khung chat thu lại, câu báo ở bong bóng cạnh bé.
 - Không dùng AI, API: câu trả lời lấy từ Thư viện kiến thức trợ lý và dữ liệu đang chạy. Không chắc thì đưa câu để chọn hoặc chuyển người.
 - Admin › Trải nghiệm học viên › Thư viện kiến thức trợ lý: thử hỏi, thêm, sửa, tắt câu, nhập Excel, xử lý câu bé chưa trả lời được. Luật, file, dữ liệu: `docs/luong/tro-ly-be.md`.
 
 ## Kiểm logic toàn app (22/12/2026)
 
 - **Tiến độ khóa** là số buổi học xong trên tổng số buổi, một hàm `A.courseProgress` (`views/pages.js`) cho Trang chủ, Khóa học, trang khóa, Tiến độ, Mentor. Trước đó Trang chủ và trang khóa tính theo % câu đúng nên ghi 16% cạnh "3/27 buổi" (11%).
-- **Lộ trình đến ngày thi** (`views/plan.js` `legs`) tính mọi chặng đã mua từ chặng đang học tới đầu ra đã chọn. Trước đó mục tiêu B2 mà chỉ đếm 24 buổi của chặng B1.
+- **Số buổi còn lại** ở Lộ trình đến ngày thi và trang Khóa học cùng lấy từ `A.goalLegs(kỳ thi)` (`views/pages.js`): chặng còn hạn, từ thấp tới đầu ra đã chọn; đạt đầu ra rồi thì tính tiếp chặng sau; khóa nhịp nhanh trùng chặng không cộng đôi. Buổi chưa mở trên app ghi riêng "thêm n buổi sắp mở". Việc trong lộ trình có nhiều chặng thì ghi tên chặng.
+- **Học xong hết buổi đang có**: Trang chủ mời Vào thi thử hoặc ghi chờ buổi mới (`heroDone*`, `heroWait*`, sửa ở admin › Chữ trên app), không mời học tiếp buổi cuối.
+- **Học hai kỳ thi**: Tiến độ mở khóa đang học; lộ trình của APTIS không trộn đề VSTEP.
 - **Người chỉ học TOEIC**: Sổ câu sai mở đúng khóa TOEIC, không thấy mục Đăng ký thi VSTEP, APTIS (`A.examRegFor`; đã có hồ sơ thì vẫn thấy).
 - **Admin**: Tổng quan đếm buổi, câu của mọi khóa (trước chỉ VSTEP B1); trang từng khóa không còn ghi "0 buổi đã có nội dung" khi mở thẳng bằng link.
 - **Gộp main không còn làm rơi file**: `scripts/kiem-the-script.js` (build.sh gọi) thêm lại thẻ `<script>` bị rơi trong `admin.html`, dừng build khi `dev.html` thiếu.

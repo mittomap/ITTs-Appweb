@@ -4,7 +4,7 @@
    trắng, đỏ thương hiệu #E11D2A, xanh luyện tập #1E9E57, font Lexend
    ========================================================= */
 :root{
-  color-scheme:only light; /* anh 22/12/2026: luôn nền sáng, không theo chế độ tối của máy (docs/10 mục 44) */
+  color-scheme:only light; /* anh 22/12/2026: luôn nền sáng, không theo chế độ tối của máy (docs/10 mục 45) */
   --bg:#F2F3F6;--card:#FFFFFF;--ink:#12151C;--ink2:#262B35;--mute:#454C5A;--faint:#646B79;
   --line:#DADDE3;--line2:#C3C8D1;--soft:#ECEEF2;--soft2:#F6F7F9;
   --red:#E11D2A;--redD:#A3141F;--redT:#FDECEC;--redI:#B4141F;--bad:#D61F2C;--badT:#FDE8E8;

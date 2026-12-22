@@ -342,7 +342,8 @@
   /* Lưới ô thời hạn: số cột theo số ô và bề ngang khung (5 ô: 5 cột khi rộng, 3 + 2 khi vừa) để không còn một ô nằm lẻ ở hàng cuối */
   const limsGrid = (own) => { const L = limits().filter((x) => !own || !x.muted), /* own: Trang chủ của người đã có khóa chỉ hiện thứ đang có */ n = L.length, w = n <= 5 ? n : n % 4 === 0 || n % 4 === 3 ? 4 : 3, m = n <= 3 ? n : n === 4 ? 2 : n <= 6 ? 3 : 4; return `<div class="lims-w"><div class="lims" style="--cols:${w};--cols-m:${m}">${L.map(limitRow).join('')}</div></div>`; };
   /* Thẻ trên Trang chủ */
-  A.accountCard = () => `<section class="card pad acc-card"><div class="row acc-top"><h2 style="font-size:18px">Thời hạn của bạn</h2><button class="btn btn-sm b-o" data-renew>${plusSvg(16)} ${UT('limBuy', 'Mua thêm')}</button></div>
+  /* Trang chủ. Chưa mua gì thì không có thời hạn nào để xem, nút "Mua thêm" mở ra hộp trống: chỉ giữ dòng mời kèm nút Chọn lộ trình */
+  A.accountCard = () => !A.account().items.length && !A.mentor().total && !A.mentor().unl && !A.mentor().pend && !Object.values(store.get().modules || {}).some(Boolean) ? A.expiryNote() : `<section class="card pad acc-card"><div class="row acc-top"><h2 style="font-size:18px">Thời hạn của bạn</h2><button class="btn btn-sm b-o" data-renew>${plusSvg(16)} ${UT('limBuy', 'Mua thêm')}</button></div>
       ${A.account().items.length ? '' : A.expiryNote()}${limsGrid(A.account().items.length > 0)}</section>`;
 
   /* Hồ sơ: cùng các ô thời hạn + danh sách đã sở hữu, mua ở một nút duy nhất */
