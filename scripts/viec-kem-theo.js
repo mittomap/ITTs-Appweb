@@ -15,6 +15,7 @@ const RULES = [
   [/^src\/js\/(routes|app)\.js$/, 'URL / route: node scripts/url-test.js; repo web có dùng route này không (sync-from-app.js, record-clips.js, link Mở app)'],
   [/^src\/js\/data\/(courses|roadmap|syllabus|sessions|practice|mock|vstep)/, 'Nội dung khóa / đề: node scripts/check-sessions.js; số khóa, buổi, đề trên web và fanpage (đừng ghi số tay)'],
   [/^src\/admin\/admin\.css$/, 'admin.css: repo web chép file này, kiểm Quản trị web (kiem-tra.js kiểu dáng qt-)'],
+  [/(^|\/)afi\.(js|gs)$|^src\/js\/views\/checkout\.js$|^scripts\/apps-script\/mentor\.gs$/, 'Tài trợ thành viên: node scripts/afi-test.js; docs/luong/afi.md; máy chủ mentor_afi_ping sau khi đẩy'],
   [/^scripts\/apps-script\//, 'mentor.gs: workflow apps-script.yml tự đẩy; docs/07, 08'],
   [/^(dev\.html|scripts\/build\.sh)$|^src\/.*\.js$/, 'Thêm / bỏ file: thứ tự <script> trong dev.html, file luồng trong docs/luong/ (docs/00, CLAUDE.md nếu đổi luồng, file chung), danh sách file artifact (docs/03 mục 5)'],
 ];

@@ -6,6 +6,8 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 
 > **Bán theo đầu ra (lên 22/12/2026):** trang chọn lộ trình theo mục tiêu, tab Theo mục tiêu ở trang Khóa học, bài Kiểm tra đầu vào. Chi tiết, mặc định và lý do: docs/02 mục "Chọn lộ trình theo mục tiêu".
 
+> Các đoạn có `afi` trong `checkout.js`, `account.js` là gói tài trợ thành viên: `docs/luong/afi.md`. Sửa thanh toán thì chạy thêm `scripts/afi-test.js`.
+
 ## Trang và hàm
 
 | Chỗ | Hàm | File |

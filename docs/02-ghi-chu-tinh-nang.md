@@ -1044,6 +1044,15 @@ Anh: "vẫn phải hiện đủ khoá, mà đổi trạng thái thành đã sở
 - **Admin:** Bán hàng › **Trang chọn lộ trình** (`A.GOAL`, `src/js/data/goal.js`): bật/tắt, chữ, câu hỏi, thang trình độ, đầu ra, cách tính giờ, lớp và học phí, khả năng đạt, addon (giá lấy từ Bảng giá / Mentor), thứ tự gợi ý, chữ kết quả, bài kiểm tra. Nháp cũ thiếu ô mới tự điền mặc định (`A.contentFill`, kể cả nhóm con).
 - **Người duyệt độc lập** (UX + tư vấn bán khóa) soát 2 vòng ở bản vẽ và 1 vòng ở bản thật; đã sửa: lịch ngắn bị trừ trọn 2 tuần ôn làm % thấp vô lý, ô tổng tiền "Được tư vấn" khi đã có khóa, lớp xong sát ngày thi vẫn ghi Kịp, gợi ý đường khác bị trễ, chuỗi % tính cả mục Sắp có, "Nhanh"/"Học lớp" không có tác dụng mà vẫn bấm được, nhãn trục chồng nhau, thanh khuyến nghị màu đỏ như báo lỗi, gói bị đẩy lên 12 tháng do cộng tuần ôn hai lần, bài kiểm tra xếp B1 quá dễ.
 
+## Tài trợ thành viên đặc biệt, luồng [afi] (22/12/2026)
+
+Anh giao: trưởng câu lạc bộ được cấp khóa học cho thành viên trong số suất tối đa; quản trị toàn quyền mức giảm, khóa, thời hạn; đặt trên app, link `/thanh-vien-dac-biet` đổi được. Luật, file, cách đổi đường dẫn: `docs/luong/afi.md`.
+
+- Số suất giữ ở máy chủ (`afi.gs`), không ở trình duyệt, để trưởng nhóm không tự nới trần. Dùng chung máy chủ, mật khẩu với Hỏi Mentor.
+- Điều khoản chốt lúc cấp; thu hồi, quá hạn thì trả suất; đã kích hoạt thì chỉ quản trị thu hồi được.
+- Trang thanh toán: vào từ suất tài trợ thì chỉ hiện mức tài trợ, gói khác nằm trong "Xem gói khác".
+- Góp ý đã sửa trước khi đưa lên. Người duyệt giao diện: danh sách trưởng nhóm vỡ cột trên điện thoại, bảng admin phải cuộn ngang, "Dùng trước" dễ hiểu nhầm là hạn học, chép cả khối lời nhắn dễ lộ mã người khác. Chuyên gia vận hành đối tác: suất tự chọn khóa bị ghi như được tặng hết, thiếu nút thu hồi cả loạt, CSV thiếu cột đối soát, link mở trong Zalo. Kỹ sư bảo mật: chờ Sheet ghi xong rồi mới nhả khóa, mật khẩu sai không giữ khóa chung với Mentor, Sheet hết dòng, máy cũ thoát thu hồi, báo thanh toán mất mạng thì gửi lại.
+
 ## TOEIC: học bằng video tương tác, 4 đầu ra (22/12/2026)
 
 Anh: "toeic khác cấu trúc, nó là dạng video có tương tác... video dừng, câu hỏi trượt lên, học viên trả lời xong, video tiếp tục theo tuyến của câu trả lời"; "4 mức đầu ra 450, 550, 650, 750"; "video dùng cho toeic là lấy link youtube".

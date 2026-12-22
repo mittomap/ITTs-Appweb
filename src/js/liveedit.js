@@ -12,7 +12,7 @@
   const MAIN = () => A.MAIN_COURSE || 'vstep-b1';
   A.EDIT_ROUTES = {
     COURSES: (p) => '#/khoa-hoc' + (p[0] != null && A.COURSES && A.COURSES[p[0]] ? '/' + A.COURSES[p[0]].id : ''),
-    COURSE_INFO: (p) => '#/khoa-hoc' + (p[0] ? '/' + p[0] : ''), SYLLABUS: (p) => '#/khoa-hoc/' + (p[0] || MAIN()),
+    AFI: () => (A.afi ? '#/' + A.afi.slug() : '#/'), COURSE_INFO: (p) => '#/khoa-hoc' + (p[0] ? '/' + p[0] : ''), SYLLABUS: (p) => '#/khoa-hoc/' + (p[0] || MAIN()),
     VSTEP_SESSIONS: (p) => '#/khoa-hoc/' + MAIN() + (p[0] != null ? '/buoi-' + (p[0] + 1) : ''),
     COURSE_SESSIONS: (p) => { const S = p[0] && A.COURSE_SESSIONS && (A.COURSE_SESSIONS[p[0]] || [])[p[1]]; return '#/khoa-hoc/' + (p[0] || MAIN()) + (S ? '/buoi-' + S.no : ''); },
     EXAMS: '#/khoa-hoc', PATHS: '#/khoa-hoc', VSTEP_FORMAT: '#/thi-thu', APTIS_FORMAT: '#/thi-thu', TOEIC_FORMAT: '#/thi-thu', VSTEP_LEVELS: '#/thi-thu', LEVEL_COLORS: '#/khoa-hoc',
@@ -30,7 +30,7 @@
   A.KEY_LABEL = { GOAL: 'Trang chọn lộ trình', COURSES: 'Khóa học', COURSE_INFO: 'Giới thiệu khóa', SYLLABUS: 'Lộ trình buổi', VSTEP_SESSIONS: 'Nội dung buổi học', COURSE_SESSIONS: 'Nội dung buổi học', EXAMS: 'Kỳ thi', PATHS: 'Lộ trình theo kỳ thi',
     VSTEP_FORMAT: 'Cấu trúc đề VSTEP', APTIS_FORMAT: 'Cấu trúc đề APTIS', TOEIC_FORMAT: 'Cấu trúc đề TOEIC', VSTEP_LEVELS: 'Quy đổi điểm VSTEP', PRACTICE: 'Đề luyện tập', MOCKS: 'Đề thi thử', QTYPES: 'Dạng câu hỏi', VTOPICS: 'Bộ sưu tập từ vựng', VOCAB_TOPICS: 'Từ theo chủ đề',
     MODULES: 'Thông tin & giá module', PIC_SETS: 'Nhìn tranh gõ từ', SHADOW: 'Shadowing', PHRASES: 'Câu mẫu Writing', COPY_EXTRA: 'Bài chép mẫu', APP_PLANS: 'Bảng giá: gói khóa học', PROMOS: 'Mã giới thiệu', UPSELL: 'Gợi ý & nâng lên Trọn bộ',
-    EARLY: 'Early bird', CONSULT: 'Được tư vấn trước', MENTOR_ROOM: 'Khung giờ & phòng Mentor', MENTOR: 'Mentor theo buổi', MENTOR_MONTHLY: 'Mentor theo tháng', BUDDIES: 'Bạn đồng hành', BUBBLES: 'Lời nhắn theo ngữ cảnh',
+    EARLY: 'Early bird', AFI: 'Tài trợ thành viên: đường dẫn & chữ', CONSULT: 'Được tư vấn trước', MENTOR_ROOM: 'Khung giờ & phòng Mentor', MENTOR: 'Mentor theo buổi', MENTOR_MONTHLY: 'Mentor theo tháng', BUDDIES: 'Bạn đồng hành', BUBBLES: 'Lời nhắn theo ngữ cảnh',
     EXAM_CENTERS: 'Đơn vị tổ chức thi', EXAM_SESSIONS: 'Lịch thi', RULES: 'Quy tắc học', DISPLAY: 'Cỡ hiển thị', PAYMENT: 'Thanh toán', LESSON_RANKS: 'Danh hiệu cuối phần', COURSE_TITLES: 'Danh hiệu sưu tầm', UI_TEXT: 'Trang chủ',
     TOUR: 'Tour học viên', HINTS: 'Mẹo lần đầu', GUIDEBOOK: 'Sổ tay bằng ảnh', GUIDEBOOK_BOOKS: 'Sổ tay bằng ảnh', DIFFS: 'Nhãn độ khó', REPORT_REASONS: 'Lý do phản ánh', REG_PURPOSES: 'Mục đích thi', CONTACT: 'Thông tin trung tâm', UI_EDITS: 'Chữ & ảnh sửa trên app' };
 
