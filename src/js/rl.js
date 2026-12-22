@@ -120,7 +120,12 @@
   rl.jump = (wrap, i) => {
     const el = wrap && wrap.querySelector(`[data-rlq="${i}"]`); if (!el) return;
     if (mobile(wrap)) setTab(wrap, 'q');
-    pick(el); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true });
+    pick(el);
+    /* Đầu câu nằm ngay dưới thanh đang dính (thanh số câu, thẻ Bài đọc / Câu hỏi, thanh nghe), không bị che */
+    let y = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rl-top')) || 65;
+    document.querySelectorAll('.rl-navw,.rl-tabs,.au-top').forEach((b) => { const c = getComputedStyle(b); if (c.position === 'sticky' && b.offsetHeight) y = Math.max(y, (parseFloat(c.top) || 0) + b.offsetHeight); });
+    el.style.scrollMarginTop = Math.round(y + 14) + 'px';
+    el.scrollIntoView({ block: 'start', behavior: 'smooth' }); el.focus({ preventScroll: true });
   };
   /* Thanh số câu, tab Bài đọc / Câu hỏi dính ngay dưới thanh đầu bài (cao thấp tùy màn hình) */
   let raf = 0; const topVar = () => { raf = 0; const b = document.querySelector('.exam-bar') || document.querySelector('.l-top'); if (b) document.documentElement.style.setProperty('--rl-top', b.offsetHeight + 'px'); };
