@@ -230,7 +230,7 @@
       return `${A.earlyBanner ? A.earlyBanner() : ''}<div class="gx-ask"><section class="gx-qcol" aria-live="polite">
           <div class="gx-steps" role="progressbar" aria-valuemin="1" aria-valuemax="${STEPS.length}" aria-valuenow="${i + 1}" aria-label="${esc(U('gxProg', 'Câu {i} trên {n}', { i: i + 1, n: STEPS.length }))}">${STEPS.map((s, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join('')}</div>
           ${chips(X, X.step)}
-          ${X.testing ? '' : `<div class="gx-eb">${esc(first ? U('gxQ1Eb', 'Câu 1/5 · 5 câu, khoảng 1 phút, không cần tài khoản') : U('gxQEb', 'Câu {i}/{n}', { i: i + 1, n: STEPS.length }))}</div><h1 class="gx-q">${esc(B.q)}</h1>`}
+          ${first && !X.testing ? `<p class="gx-hello">${esc(U('gxHello', 'Chào bạn! App giúp bạn biết mình cần học chặng nào và mất khoảng bao lâu.'))}</p>` : ''}${X.testing ? '' : `<div class="gx-eb">${esc(first ? U('gxQ1Eb', 'Câu 1/5 · 5 câu, khoảng 1 phút, không cần tài khoản') : U('gxQEb', 'Câu {i}/{n}', { i: i + 1, n: STEPS.length }))}</div><h1 class="gx-q">${esc(B.q)}</h1>`}
           ${B.b}
           ${back || fwd ? `<div class="gx-nav">${back}${fwd}</div>` : ''}
           ${first ? `<p class="gx-hint">${esc(U('gxSkip', 'Muốn xem trước?'))} <a href="#/hoc-thu">${esc(U('gxSkipTry', 'Vào Trải nghiệm'))}</a> · <a href="#/khoa-hoc">${esc(U('gxSkipFee', 'Xem học phí'))}</a></p>` : ''}
@@ -307,7 +307,7 @@
       const nP = Math.max(0, A.rule ? A.rule('guestPractice') : 0), nM = Math.max(0, A.rule ? A.rule('guestMocks') : 0), lo = ex.toLowerCase();
       const tile = (n, t, d, h) => `<a class="gx-ti" href="${h}"><div class="gx-shot">${img(n, t)}</div><b>${esc(t)}</b><small>${esc(d)}</small></a>`;
       const tests = `<section class="gx-sec" aria-labelledby="gt-ts-h"><h2 id="gt-ts-h" class="gx-h2">${esc(U('gtTestT', 'Đề luyện và thi thử'))}</h2><div class="gx-tis">
-        ${tile(ex === 'TOEIC' ? 'toeic-khoa' : 'luyen-tap-' + (lo === 'aptis' ? 'aptis' : 'vstep'), U('gtS2', 'Luyện tập'), U('gtS2v', '{n} đề mỗi kỳ thi, chấm ngay từng câu', { n: nP }), '#/luyen-tap')}
+        ${tile(ex === 'TOEIC' ? 'toeic-video' : 'luyen-tap-' + (lo === 'aptis' ? 'aptis' : 'vstep'), U('gtS2', 'Luyện tập'), U('gtS2v', '{n} đề mỗi kỳ thi, chấm ngay từng câu', { n: nP }), '#/luyen-tap')}
         ${tile('thi-thu-' + (lo === 'aptis' ? 'aptis' : 'vstep'), U('gtS3', 'Thi thử'), U('gtS3v', '{n} đề đủ 4 kỹ năng, có giờ như thi thật', { n: nM }), '#/thi-thu')}
         ${tile('so-cau-sai', U('gxS4', 'Sổ câu sai'), U('gxS4v', 'Câu làm sai tự gom lại để bạn ôn'), '#/luyen-tap')}</div></section>`;
       const MD = A.MODULES ? Object.values(A.MODULES) : [], mAll = (() => { try { return sessionStorage.getItem('itts-gx-mall') === '1'; } catch (e) { return false; } })();
