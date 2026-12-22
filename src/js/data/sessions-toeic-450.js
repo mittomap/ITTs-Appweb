@@ -12,7 +12,7 @@
         { key: 'video', name: 'Demo rẽ', title: 'Demo: trả lời đúng hay sai, bài giảng đi hướng khác nhau', mins: 5,
           tips: ['Cách thử: câu 1 chọn sai một đáp án, bài giảng chuyển sang đoạn nói vì sao đáp án đó sai.', 'Bấm Làm lại cả phần rồi chọn đáp án khác, bạn sẽ nghe một đoạn giải thích khác.', 'Bảy câu hỏi là bảy dạng dùng được ngay trong bài giảng.'],
           pages: [
-            { kind: 'tvideo', p: 'Demo: chọn đáp án nào, thầy giải thích đúng đáp án đó', instr: 'Có {n} điểm tương tác. Thử chọn sai một câu xem bài giảng rẽ đi đâu.', src: 'assets/toeic/mau-re-nhanh.mp4',
+            { kind: 'tvideo', fast: true, p: 'Demo: chọn đáp án nào, thầy giải thích đúng đáp án đó', instr: 'Có {n} điểm tương tác. Thử chọn sai một câu xem bài giảng rẽ đi đâu.', src: 'assets/toeic/mau-re-nhanh.mp4',
               segs: [
                 { id: 'm1', name: 'Mỗi từ loại có một chỗ đứng', note: 'Danh từ đứng đầu câu và sau động từ. Ví dụ: The manager signed the contract.', from: 0, to: 15,
                   ask: { kind: 'mc', p: 'The ___ signed the contract yesterday.', opts: ['manage', 'manager', 'managerial', 'managed'], a: 1, ex: 'Sau the và trước động từ signed cần một danh từ chỉ người: manager (người quản lý).' }, goBy: ['m1a', 'm1b', 'm1c', 'm1d'] },
@@ -51,7 +51,7 @@
         { key: 'video2', name: 'Demo dài', title: 'Demo: một video dài, dừng hỏi 10 lần', mins: 7,
           tips: ['Cách thử: để video chạy, tới chấm trên thanh hành trình thì video dừng và câu hỏi trượt lên.', 'Bấm chấm đã trả lời để xem lại đoạn đó, xong bài giảng tự về chỗ đang học.', 'Bấm 1x để đổi tốc độ. Chọn sai câu 2, 8 hoặc 10 để đọc lời giải thích riêng cho đáp án đó. Trả lời sai câu 5 để thử kiểu xem lại đoạn rồi làm lại.'],
           pages: [
-            { kind: 'tvideo', p: 'Demo: video dài có người thật, 10 điểm tương tác', instr: 'Có {n} điểm tương tác. Phần này giải thích bằng chữ ngay dưới video; bấm chấm trên hành trình để xem lại từng đoạn.', src: 'assets/toeic/mau-video-dai.mp4',
+            { kind: 'tvideo', fast: true, p: 'Demo: video dài có người thật, 10 điểm tương tác', instr: 'Có {n} điểm tương tác. Phần này giải thích bằng chữ ngay dưới video; bấm chấm trên hành trình để xem lại từng đoạn.', src: 'assets/toeic/mau-video-dai.mp4',
               segs: [
                 { id: 'g1', name: 'Trạng từ nói rõ cách làm', note: 'Adverbs (trạng từ) thường đi với động từ và trả lời câu hỏi how: làm như thế nào?', from: 0, to: 60.9,
                   ask: { kind: 'hot', p: 'Thầy vừa nói: He speaks quickly! Chạm vào trạng từ trong câu.', s: 'He speaks [[quickly]].', ex: 'Quickly cho biết người đó nói như thế nào.' } },
@@ -77,6 +77,8 @@
               ex: 'Tính từ nói về danh từ, trạng từ nói rõ cách làm hoặc làm tính từ mạnh hơn.' }
           ] }
       ],
+      docs: [{ id: 'd1', name: 'Bảng tóm tắt: từ loại theo vị trí', url: 'assets/toeic/tai-lieu-mau.pdf', note: 'Demo tài liệu thầy gửi: mở ra là được ghi Đã nhận.' }],
+      tasks: [{ id: 't1', name: 'Viết 5 câu có trạng từ', text: 'Demo bài thầy giao: viết 5 câu tiếng Anh, mỗi câu có một trạng từ, gạch chân trạng từ đó. Bạn gõ thẳng vào ô, dán link hoặc chụp ảnh bài viết tay.', url: '' }],
       self: [['Tôi đã thử chọn sai và thấy bài giảng chuyển sang đoạn giải thích đáp án đó.', 'Mở lại phần 1, bấm Làm lại cả phần rồi chọn đáp án khác.'], ['Tôi đã bấm chấm trên thanh hành trình để xem lại một đoạn.', 'Mở lại phần 2, bấm một chấm đã trả lời.']] },
 
     { id: 't45s2', no: 2, free: '1', title: 'Demo 2: Đủ mọi dạng câu hỏi', sub: 'Mỗi dạng một câu mẫu, có audio, lời thoại, tranh', mins: 25,
@@ -136,6 +138,7 @@
             { kind: 'rd', instr: 'Demo Đọc đoạn văn: 45 giây đọc thầm, 45 giây đọc to như đề thật.', p: 'Đọc to đoạn thông báo', s: 'Attention, passengers. The nine fifteen train to Busan will leave from platform four, not platform two. Please have your tickets, bags, and passports ready. We are sorry for the change. If you need help, please speak to a member of staff near the ticket office. Thank you for traveling with us.', prep: 45, lim: 45, checks: ['Đọc rõ âm cuối: tickets, bags, passports', 'Lên giọng khi liệt kê, xuống giọng ở cuối câu'], ex: 'Khi liệt kê: lên giọng ở tickets, bags và xuống giọng ở passports ready.' }
           ] }
       ],
+      docs: [{ id: 'd1', name: 'Bảng tóm tắt: từ loại theo vị trí', url: 'assets/toeic/tai-lieu-mau.pdf', note: 'Demo buổi chỉ có tài liệu, không có bài giao.' }],
       self: [['Tôi đã xem đủ các dạng câu hỏi trong buổi này.', 'Mở lại phần còn thiếu, bấm mũi tên để sang từng dạng.'], ['Tôi đã nghe audio và mở lời thoại.', 'Mở lại phần Chọn, điền, câu thứ hai.']] },
 
     { id: 't45s3', no: 3, free: '1', title: 'Demo 3: Các tình huống khác của bài giảng', sub: 'Về đích sớm, lấy đoạn từ video khác, link YouTube', mins: 5,
@@ -144,7 +147,7 @@
         { key: 'video', name: 'Về đích sớm', title: 'Demo: đúng hết thì về đích sớm, sai thì học thêm', mins: 2,
           tips: ['Cách thử: trả lời đúng cả hai câu, bài giảng kết thúc sớm.', 'Làm lại và trả lời sai câu 1: bài giảng thêm hai đoạn, trong đó một đoạn lấy từ video khác.'],
           pages: [
-            { kind: 'tvideo', p: 'Demo: đúng hết về đích sớm, sai thì học thêm', instr: 'Có {n} điểm tương tác. Trả lời đúng hết, bạn về đích sớm hơn.', src: 'assets/toeic/mau-mao-tu.mp4',
+            { kind: 'tvideo', fast: true, p: 'Demo: đúng hết về đích sớm, sai thì học thêm', instr: 'Có {n} điểm tương tác. Trả lời đúng hết, bạn về đích sớm hơn.', src: 'assets/toeic/mau-mao-tu.mp4',
               segs: [
                 { id: 'e1', name: 'Lần đầu dùng a / an, nhắc lại dùng the', note: 'I bought a printer. The printer is very fast.', from: 0, to: 12,
                   ask: { kind: 'dd', p: 'Chọn mạo từ cho mỗi ô', s: 'We hired {{1}} assistant last month. {{2}} assistant speaks Japanese.', blanks: [['an', ['a', 'the']], ['The', ['A', 'An']]], ex: 'Lần đầu nhắc tới: an assistant (âm đầu là nguyên âm). Nhắc lại: The assistant.' }, goOk: 'e3', goNo: 'e2' },
@@ -159,7 +162,7 @@
         { key: 'youtube', name: 'YouTube', title: 'Demo: bài giảng chạy từ link YouTube', mins: 3,
           tips: ['Cách thử: bài này dán link YouTube, vẫn dừng hỏi và có thanh hành trình như video của app.', 'Video này chạy từ YouTube nên có thể có quảng cáo. Hết quảng cáo thì bài giảng chạy tiếp, không lệch điểm dừng.'],
           pages: [
-            { kind: 'tvideo', p: 'Demo: dán link YouTube là thành bài giảng tương tác', src: 'https://www.youtube.com/watch?v=1ufv53leV5E',
+            { kind: 'tvideo', fast: true, p: 'Demo: dán link YouTube là thành bài giảng tương tác', src: 'https://www.youtube.com/watch?v=1ufv53leV5E',
               segs: [
                 { id: 'y1', name: 'Bao lâu làm một lần?', note: 'Always 100%, usually 90%, often 75%, sometimes 50%, rarely 5%, never 0%.', from: 0, to: 80.4,
                   ask: { kind: 'ms', p: 'Theo bảng trong video, từ nào chỉ việc ít khi xảy ra (10% trở xuống)?', opts: ['usually', 'seldom', 'sometimes', 'rarely'], a: [1, 3], ex: 'Seldom khoảng 10%, rarely khoảng 5%.' } },

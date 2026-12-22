@@ -48,11 +48,18 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     /* Early bird: ô giá để trống = giữ giá thường, không phải 0đ (lỗi 16/12: ô số trong admin không xóa trống được, giá mặc định 0 thành tặng miễn phí) */
     if (vp.width > 1000) {
       const eb = await p.evaluate(() => { const A = window.App, E0 = A.EARLY, P0 = A.priceAt, st = new Date(Date.now() + 7 * 36e5 - 36e5).toISOString().slice(0, 16).replace('T', ' '), P = A.coursePlans()[0], out = [];
+        const G0 = A.GOAL && A.GOAL.mOn;
         try { A.priceAt = Date.now();
+          /* Bán theo tháng (22/12/2026): Early bird chỉ theo % EARLY.moPct; số tiền Khóa lẻ / Trọn bộ không làm gói tháng về 0đ */
+          if (A.GOAL) A.GOAL.mOn = true;
+          if (A.monthsOn && A.monthsOn()) { const M1 = A.monthPlan(1, 'VSTEP');
+            A.EARLY = Object.assign({}, E0, { on: true, start: st, hours: 48, price: 990000, priceFull: 990000, moPct: '' }); if (A.early() || A.earlyBundle(M1) != null) out.push('bán theo tháng, moPct trống mà vẫn có Early bird');
+            A.EARLY = Object.assign({}, E0, { on: true, start: st, hours: 48, price: 990000, priceFull: 990000, moPct: 10 }); if (A.earlyBundle(M1) !== Math.round(M1.price * 0.9 / 1000) * 1000) out.push(`gói 1 tháng giảm 10% ra ${A.earlyBundle(M1)}, cần ${Math.round(M1.price * 0.9 / 1000) * 1000}`); }
+          if (A.GOAL) A.GOAL.mOn = false;
           A.EARLY = Object.assign({}, E0, { on: true, start: st, hours: 48, price: '', priceFull: '' }); if (A.early()) out.push('cả hai ô trống mà vẫn có ưu đãi');
           A.EARLY = Object.assign({}, E0, { on: true, start: st, hours: 48, price: '', priceFull: 100000 }); if (A.earlyPrice(P, false) != null) out.push('ô Khóa lẻ trống mà Khóa lẻ vẫn giảm');
           A.EARLY = Object.assign({}, E0, { on: true, start: st, hours: 48, price: 0, priceFull: '' }); if (A.earlyPrice(P, false) !== 0) out.push('điền 0 mà Khóa lẻ không thành 0đ');
-        } finally { A.EARLY = E0; A.priceAt = P0; } return out; });
+        } finally { A.EARLY = E0; A.priceAt = P0; if (A.GOAL) A.GOAL.mOn = G0; } return out; });
       check(!eb.length, `Early bird: ô giá trống giữ giá thường, 0 là miễn phí${eb.length ? ': ' + eb.join(' | ') : ''}`);
       const eb2 = await p.evaluate(() => { const A = window.App, out = [];
         [['', null], [' ', null], ['0', 0], [0, 0], ['1.990.000đ', 1990000], [990000, 990000]].forEach(([x, y]) => { if (A.ebNum(x) !== y) out.push(`ebNum(${JSON.stringify(x)}) = ${A.ebNum(x)}, cần ${y}`); });
@@ -86,10 +93,10 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
        Lỗi ở đây nghĩa là giao diện vừa đổi làm mất chỗ tour chỉ vào: gắn lại data-tour-at hoặc sửa bước trong A.TOUR (docs/03 mục 11). */
     const TOUR_AT_PAGE = { home: '#/', courses: '#/khoa-hoc', course: '#/khoa-hoc/vstep-b1', lesson: '#/khoa-hoc/vstep-b1/buoi-4', practice: '#/luyen-tap', mock: '#/thi-thu', titles: '#/ho-so/danh-hieu', mentor: '#/hoi-mentor', mistakes: '#/khoa-hoc/vstep-b1/so-cau-sai', progress: '#/tien-do' };
     const ONLY_WIDE = ['progress', 'lesson-nav']; /* chỗ chỉ có trên màn hình rộng */
-    /* mq-dev: dòng mic/camera chỉ có trong giờ trực (form xếp hàng), ngoài giờ là form gửi chữ. ask-mentor: nút Hỏi Mentor câu này chỉ có khi đang làm câu hỏi (buổi 4 mẫu mở ở màn tổng kết phần); ask-mentor-self chỉ có ở màn Tự đánh giá cuối buổi; tour chạy bước này khi nút hiện */
+    /* mq-dev: dòng mic/camera chỉ có trong giờ trực (form xếp hàng), ngoài giờ là form gửi chữ. ask-mentor: nút Hỏi Mentor câu này chỉ có khi đang làm câu hỏi (buổi 4 mẫu mở ở màn tổng kết phần); ask-mentor-self chỉ có ở màn Tự đánh giá cuối buổi; homework chỉ có ở màn đó khi buổi có tài liệu, bài giao; tour chạy bước này khi nút hiện */
     for (const [pg, route] of Object.entries(TOUR_AT_PAGE)) {
       await p.goto('about:blank'); await p.goto(BASE + route); await p.waitForTimeout(350);
-      const miss = await p.evaluate(([pg, wide]) => (window.App.TOUR || []).filter((s) => s.on !== false && (s.page || 'home') === pg && !['center', 'pick', 'early', 'ask-mentor', 'ask-mentor-self', 'mq-dev'].includes(s.at) && !(s.at === 'reco' && !(window.App.recoCourses && window.App.recoCourses().length)) /* khóa gợi ý chỉ có khi còn khóa sau khóa cao nhất đã mua trong lộ trình; tour tự bỏ bước không có chỗ chỉ */ && !(wide.includes(s.at) && innerWidth < 1024))
+      const miss = await p.evaluate(([pg, wide]) => (window.App.TOUR || []).filter((s) => s.on !== false && (s.page || 'home') === pg && !['center', 'pick', 'early', 'ask-mentor', 'ask-mentor-self', 'homework', 'mq-dev'].includes(s.at) && !(s.at === 'reco' && !(window.App.recoCourses && window.App.recoCourses().length)) /* khóa gợi ý chỉ có khi còn khóa sau khóa cao nhất đã mua trong lộ trình; tour tự bỏ bước không có chỗ chỉ */ && !(wide.includes(s.at) && innerWidth < 1024))
         /* chỗ chỉ ở tab khác (trang Khóa học): tour tự chuyển tab, kiểm từng bước ngay sau khi chuyển */.map((s) => s.sel || s.at).filter((at) => (window.App.tourReveal && /^[\w-]+$/.test(at) && window.App.tourReveal(at), ![...document.querySelectorAll(/^[\w-]+$/.test(at) ? `[data-tour-at="${at}"]` : at)].some((e) => e.getClientRects().length && e.getBoundingClientRect().width > 0))), [pg, ONLY_WIDE]);
       check(!miss.length, `tour ${pg} ${vp.width}px: đủ chỗ chỉ cho mọi bước${miss.length ? ', thiếu: ' + miss.join(', ') : ''}`);
     }
@@ -177,10 +184,23 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     /* Bán theo tháng (22/12/2026, GOAL.mOn): không còn thẻ nâng lên Trọn bộ; tab Mục tiêu của tôi là thẻ mục tiêu theo kỳ thi, nút Gia hạn thêm tháng mở Mua thêm với gói tháng */
     const MOx = await p.evaluate(() => !!(window.App.monthsOn && window.App.monthsOn()));
     if (MOx) { const g = await p.evaluate(async () => { const o = { card: document.querySelectorAll('.g-own1').length, offer: document.querySelectorAll('.course-card.offer').length, more: !!document.querySelector('.g-own1 [data-tour-at="goal-more"]') };
-        document.querySelector('.g-own1 [data-renew]').click(); await new Promise((r) => setTimeout(r, 500)); o.mo = [...document.querySelectorAll('.sh-list input[name="sh-app"]')].filter((x) => /^mo:/.test(x.value)).length; o.seg = document.querySelectorAll('.sh-for .sh-seg button').length; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return o; });
+        document.querySelector('.g-own1 [data-renew]').click(); await new Promise((r) => setTimeout(r, 500)); o.mo = document.querySelectorAll('.dlg .gl-range[data-gr="shm"]').length; o.old = [...document.querySelectorAll('.sh-list input[name="sh-app"]')].filter((x) => /^mo:/.test(x.value)).length; o.seg = document.querySelectorAll('.sh-for .sh-seg button').length; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return o; });
       await p.keyboard.press('Escape'); await p.waitForTimeout(200);
-      check(g.card > 0 && !g.offer && g.more && g.mo >= 3, `${vp.width}px bán theo tháng: tab Mục tiêu của tôi có thẻ mục tiêu, không còn thẻ Trọn bộ, Gia hạn thêm tháng mở gói tháng (${JSON.stringify(g)})`); }
+      check(g.card > 0 && !g.offer && g.more && g.mo === 1 && !g.old, `${vp.width}px bán theo tháng: tab Mục tiêu của tôi có thẻ mục tiêu, không còn thẻ Trọn bộ, Gia hạn thêm tháng mở Mua thêm có thanh trượt số tháng (${JSON.stringify(g)})`); }
     else check(up && up.card && up.mini > 0 && (up.credit > 0 || up.early), `${vp.width}px nâng lên Trọn bộ: khóa đã sở hữu thu gọn + thẻ nâng cấp từ ${up ? up.id : '(không có)'}, ${up && up.early ? 'Early bird giá người mới' : 'trừ ' + (up ? up.credit : 0)}`);
+    /* Điểm chạm bán hàng (docs/luong/ban-khoa.md, 22/12/2026): khi bán theo tháng, mọi màn bán không còn chữ kiểu cũ, chọn số tháng bằng thanh trượt dùng chung */
+    if (MOx && vp.width > 1000) {
+      const BAD = /Trọn bộ|Khóa lẻ|Fast Track|Cấp tốc/i, bad = [], h0 = await p.evaluate(() => location.hash);
+      const txt = () => p.evaluate(() => { const d = document.querySelector('.dlg'); return (d || document.querySelector('#app main, main') || document.body).innerText; });
+      for (const h of ['#/khoa-hoc', '#/chon-lo-trinh/vstep', '#/chon-lo-trinh/toeic', '#/']) { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(700); (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push(h + ': ' + l.slice(0, 80))); }
+      for (const t of ['app', 'mentor', 'module']) { await p.evaluate((x) => { window.App.showShop(x); }, t); await p.waitForTimeout(500); (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push('Mua thêm ' + t + ': ' + l.slice(0, 80)));
+        if (t === 'app' && !(await p.$('.dlg .gl-range'))) bad.push('Mua thêm: chọn tháng không có thanh trượt'); await p.keyboard.press('Escape'); await p.waitForTimeout(250); }
+      await p.evaluate(() => { const c = window.App.COURSES.find((x) => x.exam === 'VSTEP'); window.App.checkout({ cid: c.id, plan: 'mo:3' }); }); await p.waitForTimeout(800);
+      (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push('Thanh toán: ' + l.slice(0, 80)));
+      if (!(await p.$('.gl-range[data-gr="cos"]')) || (await p.$$('input[name="co-plan"][value^="mo:"]')).length) bad.push('Thanh toán: chọn tháng không dùng thanh trượt');
+      await p.evaluate((x) => { location.hash = x; }, h0); await p.waitForTimeout(500);
+      check(!bad.length, `điểm chạm bán hàng: không còn chữ Trọn bộ / Khóa lẻ / Fast Track / Cấp tốc, chọn tháng bằng thanh trượt${bad.length ? ': ' + bad.join(' | ') : ''}`);
+    }
     /* Trang Khóa học chỉ bán theo mục tiêu (22/12/2026): tab Đã sở hữu + Theo mục tiêu, thanh trượt giờ/ngày, danh sách từng khóa thu gọn */
     const mp = await p.evaluate(async () => { const w = () => new Promise((r) => setTimeout(r, 400)), o = {};
       o.tabs = [...document.querySelectorAll('[data-ctab]')].map((b) => b.dataset.ctab).join(',');
@@ -511,6 +531,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   { console.log('\nVideo tương tác TOEIC…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'tvideo-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'video tương tác TOEIC (tvideo-test.js) qua hết'); }
   /* 8 dạng câu thêm theo OLMS (scripts/qt-them-test.js, ~40 giây): học viên + trình soạn */
   { console.log('\nDạng câu thêm…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'qt-them-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'dạng câu thêm (qt-them-test.js) qua hết'); }
+  { console.log('\nTài liệu, bài thầy giao…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'homework-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { ORIGIN: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'tài liệu, bài thầy giao: đạt hết (homework-test.js)'); }
   { console.log('\nCông tắc ẩn kỳ thi…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'exam-off-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'công tắc ẩn kỳ thi (exam-off-test.js) qua hết'); }
   /* Bộ kiểm hai phía buổi Mentor (scripts/mentor-e2e.js, ~8 phút, máy chủ giả + Zoom giả, không gọi máy chủ thật). Chạy khi có đổi phần Mentor so với main
      (hoặc MENTOR_E2E=1); CI (ci.yml) luôn chạy ở job riêng. MENTOR_E2E=0 để bỏ qua */

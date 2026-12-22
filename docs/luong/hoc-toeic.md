@@ -30,7 +30,7 @@
 
 ## Luật chạy video
 
-- Trang `{kind:'tvideo', p, instr, src, segs, ex}`; đoạn `{id, name, note, src, from, to, ask, goBy, whyBy, goOk, goNo, next}`. `src` là link YouTube mọi dạng (hoặc file mp4). `to` trống = tới hết video.
+- Trang `{kind:'tvideo', p, instr, src, segs, ex}`; `fast: true` cho tua; đoạn `{id, name, note, src, from, to, ask, goBy, whyBy, goOk, goNo, next}`. `src` là link YouTube mọi dạng (hoặc file mp4). `to` trống = tới hết video.
 - Chọn đường: `goBy` của phương án, rồi `goOk` / `goNo`, rồi `next`, rồi đoạn kế trong danh sách. `@lai` = xem lại đoạn, `@het` = kết thúc.
 - **Giải thích đúng đáp án đã chọn** (`A.tv.hasOwn`): `goBy[phương án]` / `goOk` / `goNo` trỏ tới một đoạn không có câu hỏi và có `next` thì trả lời xong app báo "Bài giảng chuyển sang phần giải thích cho: ...", sau `tvBrSecs` (3) giây tự chuyển, hết đoạn đi theo `next`; đoạn đó có nhãn `tvBrTag`. Không có đoạn riêng thì hiện chữ `whyBy[phương án]`, trống nữa thì `ask.ex`. Trang soạn: nút Tạo đoạn video giải thích cho từng câu trả lời (`exps`), Viết lời giải thích riêng (`why`).
 - **Câu mô tả**: `instr` trống thì dùng `UI_TEXT.tvDesc`, `{n}` tự đếm (`A.tv.desc`). Không ghi tên kênh nguồn cho học viên.
@@ -39,6 +39,8 @@
 - Sai cùng một câu đủ `tvLoop` lần thì đi tiếp đường đúng. Rẽ `@lai` thì chưa hiện đáp án, có nút Đi tiếp.
 - **Nhịp chuyển**: trước điểm chạm `tvCueSecs` (4) giây hiện "Sắp tới câu n", chấm nhấp nháy; 1,2 giây cuối tiếng nhỏ dần; video dừng, nghỉ `tvBeat` (0,8) giây rồi câu hỏi mới trượt lên (`glide`, chỉ dùng transform; máy tắt chuyển động thì đổi ngay). Chạy tiếp thì tiếng lớn dần. Tua, đổi đoạn phải gọi `volBack()`.
 - **Thanh hành trình** (`drawLine`, `prog`): tính theo mạch chính; đoạn giảng lại không có chấm, câu ở đó ghi "Câu luyện thêm". Bấm chấm đã trả lời thì xem lại đoạn đó, có nút Về chỗ đang học, hết đoạn tự về (`s.ret`), không hỏi lại.
+- **Bấm nhanh** (`q.fast`, `seekTo`, `jump`): ô "Cho phép bấm nhanh" chỉ hiện ở bài bật mục cùng tên trong trang soạn (bài demo), tích sẵn. Bật thì kéo thanh để tua, bấm số để tới vài giây trước câu đó, kể cả chưa trả lời; mũi tên trái phải tua 5 giây; nút Tới câu kế tiếp. Chỗ kéo, vạch đỏ, núm nội suy theo vị trí chấm đang thấy (`pct`, `secAt`), thả ngay trên chấm là tới câu đó. Tua tới cuối mà chưa làm câu nào thì không có kết quả (`skim`). Tua qua câu nào thì câu đó không có điểm, điểm tính trên các câu đã làm. Bài học thật để tắt.
+- **Màn che** (`coverTx`): lúc chưa phát, đang mở, dừng sau khi quay lại, lỗi, làm không cần video đều là nền màu của bé đang chọn (`--acT`) có hình bé, không dùng nền đen hay ảnh bìa YouTube. Góc trái ghi buổi và tên phần (`.tv-tt`); với file mp4 thì tên hiện thêm lúc tạm dừng và 3 giây đầu, với YouTube chỉ hiện trên màn che. Khung video đúng 16:9, phần dư hai bên là nền màu của bé.
 - Không phủ gì lên trình phát YouTube khi video đang mở (điều khoản YouTube): câu hỏi nằm **dưới** video, video thu nhỏ, tối thiểu cao 200px.
 - Lỗi: mạng chặn, video gỡ hoặc tắt nhúng, khung phát không lên sau 12 giây đều ra màn có Thử lại, Mở trên YouTube, Làm câu hỏi không xem video (đọc ghi chú đoạn).
 - Tiến độ dở ở `L.tv['<phần>:<hoạt động>']`, giữ theo **mã đoạn** (`sid`): sửa bài không làm lệch chỗ học viên đang xem; mã đoạn không dùng lại.
