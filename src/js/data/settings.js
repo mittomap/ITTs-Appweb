@@ -89,7 +89,15 @@
     notePh: 'Ví dụ: nên học mấy tháng, có cần Mentor không',
     ok: 'Gửi yêu cầu tư vấn',
     doneTitle: 'Đã gửi yêu cầu tư vấn',
-    doneText: 'Trung tâm sẽ nhắn Zalo cho bạn trong giờ làm việc (chưa thấy bạn trên Zalo thì gọi điện). Bạn cứ học tiếp nhé!'
+    doneText: 'Trung tâm sẽ nhắn Zalo cho bạn trong giờ làm việc (chưa thấy bạn trên Zalo thì gọi điện). Bạn cứ học tiếp nhé!',
+    /* Tư vấn qua Zalo (anh 22/12/2026: "chỗ này bay qua zalo nhé, các chỗ cần tư vấn trước khác cũng như vậy, gửi kèm bản tóm tắt thứ học viên chọn"):
+       mode 'zalo' = mọi nút tư vấn mở Zalo trung tâm, bản tóm tắt chép sẵn để dán; 'form' = hộp để lại số điện thoại như cũ. zalo trống = số Zalo ở Thông tin trung tâm */
+    mode: 'zalo', zalo: '',
+    zaloMsg: 'Chào The Tutors, mình cần tư vấn: {chude}\n{tomtat}',
+    zaloIntro: 'Bấm nút bên dưới để mở Zalo của trung tâm. App chép sẵn bản tóm tắt lựa chọn của bạn, chỉ cần dán vào khung chat rồi gửi.',
+    zaloBtn: 'Nhắn Zalo tư vấn',
+    zaloToast: 'Đã chép bản tóm tắt. Dán vào khung chat Zalo rồi gửi nhé.',
+    zaloDone: 'Zalo đã mở trong thẻ mới (hoặc ứng dụng Zalo). Bản tóm tắt đã chép sẵn, dán vào khung chat rồi gửi; chưa thấy Zalo mở thì nhắn số {zalo}.'
   };
   /* Hỏi Mentor qua Zoom (trang #/hoi-mentor, src/js/mentorq.js, src/js/views/mentor.js): mỗi ngày có các khung giờ trực, mỗi phòng Zoom một mentor.
      Học viên có gói Mentor ghi câu hỏi rồi xếp hàng; ai xếp trước vào trước. Mentor bấm mời người kế tiếp ở trang quản trị › Điều hành buổi.
@@ -659,12 +667,13 @@
   /* Chữ trên giao diện: lời chào Trang chủ, nhãn gói nên chọn (trang mua, gia hạn) */
   A.UI_TEXT = {
     /* Bán theo tháng, thẻ Mục tiêu của tôi, thanh toán chuyển khoản (22/12/2026) */
+    shopMoPer: '{gia} mỗi tháng', shopMoOff: 'Tiết kiệm {pt}%',
     shopMoNote: 'Gói tháng mở cả lộ trình của kỳ thi. Số tháng mua được cộng vào hạn hiện tại; mua càng nhiều tháng càng rẻ.',
     gMoTitle: 'Học cả lộ trình {kythi} theo tháng',
     gMoSub: 'Một gói mở mọi chặng tới đầu ra. Mua càng nhiều tháng càng rẻ.',
     gMoSave: 'tiết kiệm {pt}%',
     gMoBase: 'giá gốc mỗi tháng',
-    gMoBtn: 'Chọn lộ trình theo mục tiêu',
+    gMoBtn: 'Tư vấn lộ trình cho bạn',
     gMoNote: 'Trả lời vài câu (đầu ra, ngày thi, giờ học mỗi ngày), app gợi ý số tháng hợp với bạn.',
     gtT3m: 'Từ {gia} mỗi tháng',
     gtT3mo: 'Khi mua gói tháng',
@@ -738,7 +747,7 @@
     /* Buổi học: bài giảng dạng chữ, bộ câu hỏi, bài nói, bài viết (src/js/views/lesson.js) */
     lsLeft: 'Còn {n} câu chưa làm', lsSome: 'Đạt mốc rồi! Còn vài câu sai ở {n} hoạt động, bấm số hoạt động để xem lại nhé.', audioFail: 'Chưa mở được file nghe. Kiểm tra mạng rồi bấm nghe lại.', lsTheory: 'Bài giảng', lsRich: 'Bài đọc', lsListen: 'Bài nghe', lsSet: 'Bài tập', lsSetAsk: 'Làm các câu sau.', lsReadAsk: 'Đọc bài rồi trả lời các câu hỏi.', lsRead: 'Đã đọc xong', lsReadDone: 'Đọc xong bài giảng rồi!', lsPart: 'Đạt mốc rồi, xem lại câu sai ở trên nhé.', lsHints: 'Gợi ý triển khai', lsNoSample: 'Nghe lại phần ghi âm rồi so với tiêu chí tự chấm nhé.', lsWritePh: 'Viết bài của bạn ở đây…',
     /* Video tương tác (src/js/views/tvideo.js) */
-    tvDesc: 'Bài học có {n} điểm tương tác đang chờ bạn. Muốn xem lại đoạn nào, bấm vào chấm của đoạn đó trên hành trình ngay bên dưới video.', tvIntro: 'Bạn trả lời thế nào, bài giảng đi tiếp theo hướng đó.', tvStart: 'Bắt đầu xem', tvResume: 'Xem tiếp', tvLen: 'Khoảng {phut} phút · có câu hỏi xen giữa', tvPaused: 'Bài giảng đang dừng', tvTap: 'Chạm vào khung hình để phát. Nếu đang có quảng cáo thì bài học chạy ngay sau đó.',
+    tvDesc: 'Bài học có {n} điểm tương tác đang chờ bạn. Muốn xem lại đoạn nào, bấm vào chấm của đoạn đó trên hành trình ngay bên dưới video.', tvIntro: 'Bạn trả lời thế nào, bài giảng đi tiếp theo hướng đó.', tvStart: 'Bắt đầu xem', tvFast: 'Cho phép bấm nhanh', tvFastX: 'Kéo thanh hoặc bấm số để tua', tvNextQ: 'Tới câu kế tiếp', tvSkim: 'Bạn mới xem lướt, chưa làm câu nào', tvSkimX: 'Làm ít nhất một câu thì bài mới có kết quả.', tvSkimGo: 'Tới câu 1', tvSkipN: 'Còn {n} câu chưa làm.', tvSeek: 'Tua bài giảng', tvMarkTo: 'Bấm để tới câu này', tvLoad: 'Đang mở bài giảng', tvTitle: 'Buổi {buoi} · Phần {phan}', tvResume: 'Xem tiếp', tvLen: 'Khoảng {phut} phút · có câu hỏi xen giữa', tvPaused: 'Bài giảng đang dừng', tvTap: 'Chạm vào khung hình để phát. Nếu đang có quảng cáo thì bài học chạy ngay sau đó.',
     tvSeg: 'Đoạn {n}', tvCue: 'Sắp tới câu {n}', tvCueStop: 'Dừng một chút, tới câu {n}', tvCueX: 'Sắp có câu hỏi', tvQx: 'Câu luyện thêm', tvHome: 'Về chỗ đang học', tvCnt: '{n}/{t} câu', tvMark: 'Câu {n}, phút {t}', tvMarkGo: 'Bấm để xem lại đoạn này', tvQ: 'Câu {n}', tvAskL: 'Câu hỏi trong bài giảng', tvSend: 'Trả lời', tvReplay: 'Xem lại đoạn này', tvOk: 'Đúng rồi', tvNo: 'Chưa đúng', tvAns: 'Đáp án: {a}', tvYou: 'Bạn chọn: {a}',
     tvNext: 'Xem tiếp', tvAgain: 'Xem lại đoạn này', tvToEnd: 'Xem kết quả', tvNextIs: 'Tiếp theo: {ten}', tvHold: 'Dừng để đọc', tvHint: 'Xem lại đoạn này rồi thử lần nữa. Kết quả tính theo lần trả lời đầu, nên bạn cứ thử thoải mái.', tvSkip: 'Đi tiếp', tvAnsLock: 'Đáp án mở khi bạn xem xong bài giảng.', tvRv: 'Ôn xong bài giảng!', tvRvX: 'Kết quả ghi nhận vẫn là lần làm đầu.', tvFoot: 'Xem hết bài giảng để ghi nhận kết quả', tvNoAsk: 'Bạn đã xem hết bài giảng.', tvWatchAgain: 'Xem lại bài giảng từ đầu',
     tvBr: 'Bài giảng chuyển sang phần giải thích cho: {a}', tvBrOk: 'Bài giảng chuyển sang phần nói rõ vì sao đúng', tvBrGo: 'Xem giải thích', tvBrTime: 'Giải thích {a} / {b}', tvTapF: 'Bấm để xem tiếp', tvBrX: 'Bài giảng chuyển sang phần giải thích chỗ chưa đúng', tvBrTag: 'Giải thích cho câu trả lời của bạn',
@@ -777,8 +786,8 @@
     bestLabel: 'Nên chọn',
     tabOwned: 'Đã sở hữu', tabsAria: 'Nhóm khóa học', /* trang Khóa học: tab đầu (chỉ hiện khi đã có khóa) và tên thanh tab cho trình đọc màn hình */
     mapSelf: '{buoi} buổi tự học', mapExp: 'Đã hết hạn', mapRenew: 'Gia hạn', /* thẻ khóa ở Trang chủ khách và tab Đã sở hữu (các chữ của sơ đồ lộ trình cũ đã gỡ 22/12/2026) */
-    cdGoal: 'Chưa chắc khóa này hợp? Chọn theo mục tiêu, app gợi ý khóa và gói cho bạn', /* trang một khóa chưa mua: lối sang trang chọn lộ trình */
-    shopNoCourse: 'Bạn chưa có khóa nào. Trả lời vài câu (đầu ra, ngày thi, giờ học mỗi ngày), app gợi ý khóa và gói hợp với bạn.', shopGoalBtn: 'Chọn lộ trình', shopGoalUp: 'Muốn học lên đầu ra cao hơn?', shopGoalLink: 'Chọn lộ trình theo mục tiêu', /* hộp Mua thêm, tab Gói app */
+    cdGoal: 'Chưa chắc khóa này hợp? Tư vấn đạt mục tiêu: app gợi ý lộ trình và gói cho bạn', /* trang một khóa chưa mua: lối sang trang chọn lộ trình */
+    shopNoCourse: 'Bạn chưa có khóa nào. Trả lời vài câu (đầu ra, ngày thi, giờ học mỗi ngày), app gợi ý khóa và gói hợp với bạn.', shopGoalBtn: 'Chọn lộ trình', shopGoalUp: 'Muốn học lên đầu ra cao hơn?', shopGoalLink: 'Tư vấn đạt mục tiêu mới', /* hộp Mua thêm, tab Gói app */
     cIndexT: 'Xem thông tin từng khóa', cIndexS: 'Nội dung, số buổi, đầu ra của mỗi khóa', /* trang Khóa học: danh sách gọn dưới bộ câu hỏi Theo mục tiêu */
     priceLe: '/ khóa · học trong {thang} tháng', priceLeOr: 'hoặc {gia} nếu học trong {thang} tháng', priceGoi: '/ cả lộ trình · học trong {thang} tháng', priceUp: 'trả thêm', /* chữ nhỏ sau giá: trả một lần, {thang} = thời hạn học */
     cartEmptyTitle: 'Giỏ còn trống, chọn khóa đi bạn',
@@ -808,7 +817,7 @@
      at: chỗ chỉ vào (mã trong A.TOUR_AT, gắn bằng data-tour-at trên giao diện). Chỗ không có trên màn hình đang dùng thì bước đó tự bỏ qua.
      Trong lời: {be} = tên bé đang chọn, {pct} = mốc mở khóa. */
   /* Trang của tính năng mới: tour trang tự chạy một lần kể cả khi học viên đã bỏ qua tour chính (src/js/tour.js). Bước mới thêm vào trang đã xem thì tự chạy riêng bước mới. */
-  A.TOUR_NEW = ['progress:weak', 'mentor', 'home:home-mentor', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'mistakes', 'mentor:mq-dev', 'courses:ctabs', 'courses:goalplan', 'courses:cindex', 'practice:mix']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
+  A.TOUR_NEW = ['progress:weak', 'mentor', 'home:home-mentor', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'lesson:homework', 'mistakes', 'mentor:mq-dev', 'courses:ctabs', 'courses:goalplan', 'courses:cindex', 'practice:mix']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
   A.TOUR = [
     { page: 'home', at: 'pick', title: 'Chọn một bé học cùng bạn', text: 'Mỗi bé một tính cách và màu riêng. Bấm vào bé để xem thử, đổi lúc nào cũng được.', mood: 'hi', on: true },
     { page: 'home', at: 'resume', title: 'Mình là {be}, bắt đầu nhé!', text: 'Mỗi ngày chỉ cần bấm Học tiếp là vào đúng buổi bạn đang học.', mood: 'ok', on: true },
@@ -820,8 +829,8 @@
     { page: 'home', at: 'home-mentor', title: 'Hỏi Mentor', text: 'Dòng này báo Mentor đang trực hay khi nào trực lại. Bấm để xếp hàng gặp Mentor qua Zoom, hoặc nhắn câu hỏi khi gói của bạn có phần nhắn hỏi.', mood: 'combo', on: true },
     { page: 'home', at: 'help', title: 'Xem lại hướng dẫn', text: 'Trang nào cũng có nút này để xem lại hướng dẫn của trang đó. Muốn xem kỹ từng màn hình có ảnh thì mở Sổ tay hướng dẫn ở menu (trên điện thoại: trong Hồ sơ). Chúc bạn học vui!', mood: 'win', on: true },
 
-    { page: 'courses', at: 'ctabs', title: 'Hai tab', text: 'Mục tiêu của tôi là lộ trình bạn đang học. Theo mục tiêu giúp bạn chọn đầu ra, số tháng học từ ngày thi và thời gian bạn có.', mood: 'think', on: true },
-    { page: 'courses', at: 'goalplan', title: 'Chọn theo mục tiêu', text: 'Trả lời vài câu: đầu ra, trình độ, ngày thi, giờ học mỗi ngày. App tính số giờ, khả năng đạt và gói nên chọn; bạn giữ gợi ý hoặc tự chọn.', mood: 'ok', on: true },
+    { page: 'courses', at: 'ctabs', title: 'Hai tab', text: 'Mục tiêu của tôi là lộ trình bạn đang học. Tư vấn đạt mục tiêu giúp bạn chọn đầu ra, số tháng học từ ngày thi và thời gian bạn có.', mood: 'think', on: true },
+    { page: 'courses', at: 'goalplan', title: 'Tư vấn đạt mục tiêu', text: 'Trả lời vài câu: đầu ra, trình độ, ngày thi, giờ học mỗi ngày. App tính số giờ, khả năng đạt và gói nên chọn; bạn giữ gợi ý hoặc tự chọn.', mood: 'ok', on: true },
     { page: 'courses', at: 'owned', title: 'Mục tiêu của bạn', text: 'Mỗi thẻ là một mục tiêu đầu ra bạn đang học: tiến độ cả lộ trình, hạn dùng và buổi nên học tiếp. Các chặng bên dưới mở được từng phần.', mood: 'ok', on: true },
     { page: 'courses', at: 'early', title: 'Early bird', text: 'Dải này chỉ hiện trong thời gian ưu đãi chung của trung tâm. Đồng hồ cho biết còn bao lâu, mua mới trong lúc này là được giá ưu đãi.', mood: 'combo', on: true },
     { page: 'courses', at: 'goal-more', title: 'Gia hạn, nâng đầu ra', text: 'Học theo tháng: bấm Gia hạn thêm tháng để cộng tháng vào hạn của cả lộ trình. Muốn lên đầu ra cao hơn thì bấm Nâng đầu ra, app tính lại lộ trình cho bạn.', mood: 'combo', on: true },
@@ -837,6 +846,7 @@
     { page: 'lesson', at: 'lesson-notes', title: 'Sổ tay của buổi', text: 'Từ mới, ngữ pháp và câu sai của buổi này gom ở đây để ôn lại.', mood: 'ok', on: true },
     { page: 'lesson', at: 'ask-mentor', title: 'Mới: Hỏi Mentor câu này', text: 'Đọc giải thích rồi vẫn chưa hiểu? Bấm nút này ngay trên câu: câu hỏi tự kèm buổi, câu và đáp án bạn chọn. Nhắn câu hỏi, hoặc xếp hàng gọi video với Mentor trong giờ Mentor sẵn sàng. Nút này cũng có ở đề Luyện tập, Luyện nhanh và màn xem lại sau khi nộp bài thi thử.', mood: 'combo', on: true },
     { page: 'lesson', at: 'ask-mentor-self', title: 'Mới: hỏi Mentor về cả buổi', text: 'Tự đánh giá xong mà còn chỗ chưa chắc, bấm đây để hỏi Mentor về buổi học này. Câu hỏi tự ghi sẵn buổi đang học.', mood: 'hi', on: true },
+    { page: 'lesson', at: 'homework', title: 'Mới: tài liệu và bài thầy giao', text: 'Buổi nào có tài liệu hoặc bài làm thêm thì nằm ở đây. Mở tài liệu là được ghi Đã nhận. Làm xong bài thì viết vào ô, dán link hoặc chọn ảnh rồi bấm Nộp bài; điểm và nhận xét cũng hiện ở chỗ này.', mood: 'hi', on: true },
     { page: 'mistakes', at: 'ws-head', title: 'Sổ câu sai của khóa', text: 'Mọi câu bạn làm sai trong các buổi học nằm ở đây, kèm đáp án đúng và giải thích. Lọc theo buổi ở hàng nút bên dưới.', mood: 'think', on: true },
     { page: 'mistakes', at: 'ws-redo', title: 'Làm lại cho tới khi đúng', text: 'Bấm Làm lại câu này để làm lại ngay. Làm đúng thì câu tự sang mục đã xong; đã hiểu rồi thì bấm Đã hiểu.', mood: 'combo', on: true },
     { page: 'mistakes', at: 'ask-mentor', title: 'Vẫn chưa hiểu thì hỏi Mentor', text: 'Bấm nút này trên câu sai: câu hỏi kèm sẵn buổi, câu và đáp án bạn đã chọn, Mentor trả lời ở trang Hỏi Mentor.', mood: 'hi', on: true },
