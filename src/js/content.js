@@ -8,13 +8,14 @@
     'MODULES', 'PIC_SETS', 'SHADOW', 'PHRASES', 'COPY_EXTRA',
     'APP_PLANS', 'PROMOS', 'UPSELL', 'EARLY', 'AFI', 'CONSULT', 'MENTOR_ROOM', 'MENTOR', 'MENTOR_MONTHLY', 'MENTOR_PRICE', 'MODULE_PRICE', 'MODULE_OFF', 'MODULE_ALL', 'MAIN_COURSE',
     'BUDDIES', 'BUBBLES', 'EXAM_CENTERS', 'EXAM_SESSIONS',
-    'APTIS_FORMAT', 'TOEIC_FORMAT', 'RULES', 'DISPLAY', 'PAYMENT', 'LESSON_RANKS', 'COURSE_TITLES', 'UI_TEXT', 'UI_EDITS', 'TOUR', 'ADMIN_TOUR', 'MENTOR_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'HINTS', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES', 'CONTACT'];
+    'APTIS_FORMAT', 'TOEIC_FORMAT', 'RULES', 'DISPLAY', 'PAYMENT', 'LESSON_RANKS', 'COURSE_TITLES', 'UI_TEXT', 'UI_EDITS', 'TOUR', 'ADMIN_TOUR', 'MENTOR_TOUR', 'ADMIN_GUIDES', 'GUIDEBOOK', 'GUIDEBOOK_BOOKS', 'HINTS', 'DIFFS', 'REPORT_REASONS', 'REG_PURPOSES', 'CONTACT', 'GOAL'];
   const clone = (v) => JSON.parse(JSON.stringify(v));
   A.CONTENT_KEYS = KEYS;
   /* Kiểm tra hình dạng dữ liệu trước khi áp: bản nháp/bản xuất bản hỏng (sửa tay, bản cũ) thì bỏ khóa đó, dùng nội dung gốc, không làm trắng trang */
   const kind = (v) => (Array.isArray(v) ? 'arr' : v === null ? 'null' : typeof v);
   const isO = (v) => kind(v) === 'object', isA = Array.isArray, every = (a, f) => isA(a) && a.every(f);
   const SHAPE = {
+    GOAL: (v) => isO(v) && (!v.addons || isA(v.addons)) && (!v.test || isO(v.test)),
     VSTEP_SESSIONS: (v) => every(v, (s) => isO(s) && every(s.parts, (p) => isO(p) && every(p.pages, (g) => isO(g) && typeof g.kind === 'string'))),
     COURSE_SESSIONS: (v) => isO(v) && Object.values(v).every((ss) => every(ss, (s) => isO(s) && typeof s.id === 'string' && every(s.parts, (p) => isO(p) && every(p.pages, (g) => isO(g) && typeof g.kind === 'string')))),
     MOCKS: (v) => every(v, (m) => isO(m) && typeof m.id === 'string' && (m.secs ? every(m.secs, (s) => isO(s) && typeof s.k === 'string' && every(s.parts, (p) => isO(p) && typeof p.type === 'string'))
@@ -38,7 +39,7 @@
   /* Mục mới thêm vào code sau khi admin đã lưu bản nháp / xuất bản (vd. nhóm câu thoại mới của bé, quy tắc mới) thì lấy từ nội dung gốc,
      để bản đã lưu không làm mất mục mới, và trang quản trị vẫn hiện mục đó để sửa */
   const FILLP = { COURSES: clone(A.COURSES || []), COURSE_INFO: clone(A.COURSE_INFO || {}), SYLLABUS: clone(A.SYLLABUS || {}), EXAMS: clone(A.EXAMS || {}), PATHS: clone(A.PATHS || {}), LEVEL_COLORS: clone(A.LEVEL_COLORS || {}) };
-  const FILL0 = { COURSE_MAP: clone(A.COURSE_MAP || {}), BUDDIES: clone(A.BUDDIES || {}), RULES: clone(A.RULES || {}), DISPLAY: clone(A.DISPLAY || {}), UPSELL: clone(A.UPSELL || {}), EARLY: clone(A.EARLY || {}), AFI: clone(A.AFI || {}), CONSULT: clone(A.CONSULT || {}), MENTOR_ROOM: clone(A.MENTOR_ROOM || {}), TOUR: clone(A.TOUR || []), ADMIN_TOUR: clone(A.ADMIN_TOUR || []), APP_PLANS: clone(A.APP_PLANS || []), CONTACT: clone(A.CONTACT || {}), UI_TEXT: clone(A.UI_TEXT || {}) };
+  const FILL0 = { COURSE_MAP: clone(A.COURSE_MAP || {}), BUDDIES: clone(A.BUDDIES || {}), RULES: clone(A.RULES || {}), DISPLAY: clone(A.DISPLAY || {}), UPSELL: clone(A.UPSELL || {}), EARLY: clone(A.EARLY || {}), AFI: clone(A.AFI || {}), CONSULT: clone(A.CONSULT || {}), GOAL: clone(A.GOAL || {}), MENTOR_ROOM: clone(A.MENTOR_ROOM || {}), TOUR: clone(A.TOUR || []), ADMIN_TOUR: clone(A.ADMIN_TOUR || []), APP_PLANS: clone(A.APP_PLANS || []), CONTACT: clone(A.CONTACT || {}), UI_TEXT: clone(A.UI_TEXT || {}) };
   /* Cách bán mới (15/12/2026): bản nháp / bản xuất bản cũ còn Combo Toàn diện, ưu đãi giảm % khóa thêm, chữ Early bird "Gói App Tự học" thì đổi sang bảng mới, giữ giá Khóa lẻ đã sửa */
   const OLD_TEXT = /\{pct\}|Gói App Tự học \{gia\} cho mọi khóa|^Mua app \{gia\}/;
   A.contentFill = (k, v, def) => {
@@ -86,8 +87,10 @@
     if (k === 'MENTOR_ROOM') { delete v.mentors; if (isA(v.rooms)) { v.rooms.forEach((r) => { if (isO(r)) { delete r.mentor; delete r.live; } }); v.rooms = v.rooms.filter((r) => !(r && ((r.id === 'p3' && r.name === 'Phòng đặc biệt') || (r.id === 'p4' && r.name === 'Phòng ngoài giờ')))); /* chỉ còn Phòng 1, Phòng 2: phòng mở khi có Mentor trực */ } }
     /* 16/12/2026: lời chào ghi cứng 45 phút, nay theo số phút của khóa đang học ({phut}) */
     if (k === 'UI_TEXT' && isO(v) && (v.heroNote === 'Mỗi buổi chừng 45 phút, từng phần ngắn đi lần lượt.' || v.heroNote === 'Mỗi buổi chừng {phut} phút, từng phần ngắn đi lần lượt.')) { v = clone(v); v.heroNote = 'Mỗi buổi {thoiluong}, từng phần ngắn đi lần lượt.'; }
-    if (k === 'UPSELL' || k === 'EARLY' || k === 'AFI' || k === 'CONSULT' || k === 'MENTOR_ROOM' || k === 'DISPLAY' || k === 'UI_TEXT' || k === 'COURSE_MAP') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
+    if (k === 'UPSELL' || k === 'EARLY' || k === 'AFI' || k === 'CONSULT' || k === 'GOAL' || k === 'MENTOR_ROOM' || k === 'DISPLAY' || k === 'UI_TEXT' || k === 'COURSE_MAP') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
     if (k === 'AFI' && isO(def.text)) { if (!isO(v.text)) v.text = {}; Object.keys(def.text).forEach((r) => { if (v.text[r] == null) v.text[r] = def.text[r]; }); }
+    /* Trang chọn lộ trình: điền cả ô thiếu trong các nhóm con (câu hỏi, chữ, khả năng đạt, bài kiểm tra) khi nháp cũ thiếu ô mới */
+    if (k === 'GOAL' && isO(v) && isO(def)) ['q', 'hint', 'odds', 'text', 'auto', 'order', 'test', 'ladders', 'goals'].forEach((r) => { if (isO(v[r]) && isO(def[r])) Object.keys(def[r]).forEach((x) => { if (v[r][x] == null) v[r][x] = clone(def[r][x]); }); });
     /* Chữ trên trang Hỏi Mentor: bản đã lưu thiếu dòng mới thì lấy chữ mặc định */
     if (k === 'MENTOR_ROOM' && !String(v.api || '').trim() && def.api) v.api = def.api;
     if (k === 'MENTOR_ROOM' && isO(v) && (v.offText === 'Ngoài giờ trực, bạn gửi câu hỏi bằng chữ. Mentor trả lời trong ca trực kế tiếp, câu trả lời hiện ngay ở trang này.' || v.offText === 'Chưa có Mentor trực, bạn gửi câu hỏi bằng chữ. Mentor trả lời khi vào ca, câu trả lời hiện ngay ở trang này.')) v.offText = def.offText;

@@ -4,7 +4,7 @@
 
 Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, giỏ hàng, thanh toán, Trang chủ của khách. Một nơi bán chung cho **mọi** kỳ thi (VSTEP, APTIS, TOEIC).
 
-> **Đang làm (22/12/2026):** trang bán theo đầu ra (chọn mục tiêu, trình độ, ngày thi, thời gian học; ước tính khả năng đạt; bài Kiểm tra đầu vào mẫu; mọi tham số trong admin). Bản vẽ: artifact `XTCacWTgb1iU7PBSikkapR`. Lên thật thì thread đó ghi file, hàm vào đây. Nên để ở **file riêng** (vd. `src/js/views/goal.js`), không viết thêm vào `pages.js`.
+> **Bán theo đầu ra (lên 22/12/2026):** trang chọn lộ trình theo mục tiêu, tab Theo mục tiêu ở trang Khóa học, bài Kiểm tra đầu vào. Chi tiết, mặc định và lý do: docs/02 mục "Chọn lộ trình theo mục tiêu".
 
 > Các đoạn có `afi` trong `checkout.js`, `account.js` là gói tài trợ thành viên: `docs/luong/afi.md`. Sửa thanh toán thì chạy thêm `scripts/afi-test.js`.
 
@@ -12,6 +12,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 
 | Chỗ | Hàm | File |
 |---|---|---|
+| `#/chon-lo-trinh[/<kỳ thi>]`, tab Theo mục tiêu ở `#/khoa-hoc`, `#/kiem-tra-dau-vao[/<kỳ thi>]` | `A.views.goal`, `A.goalUI` (dùng chung trang riêng và tab), `A.views.placement`; tính: `A.goalCalc(ans, G, D)` / `A.goalRun(ans)`, `A.goalExams`, `A.goalLadder`, `A.goalGoals` (hàm thuần, web chép nguyên file) | `views/goal.js`, `goal-calc.js` |
 | `#/khoa-hoc`, `#/khoa-hoc/<mã>` | `A.views.courses`, `A.views.course`; sơ đồ theo mục tiêu `A.courseMap` (`mapA`, `mapD`, `mapE`), thẻ `A.courseCard`, chi tiết `A.courseDetail`, giá trên thẻ `A.planPrice` | `views/pages.js` |
 | Trang chủ khách | `A.views.guestHome`, `A.guestExam`, `A.trialCourse` | `views/pages.js` |
 | Khung thử module ngay trên Trang chủ (khách, tài khoản chưa mua), dải 4 lối thử, khối 3 mức | `A.gTryMini`, `A.gModCard`, `A.gModsSection`, `A.gTryStrip`, `A.gTiers` | `views/gtry.js` |
@@ -23,6 +24,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 
 | Dữ liệu | File |
 |---|---|
+| `A.GOAL`: câu hỏi, thang trình độ, đầu ra, cách tính giờ, lớp + học phí Cấp tốc, khả năng đạt, addon, bài kiểm tra đầu vào (admin › Bán hàng › Trang chọn lộ trình) | `data/goal.js` |
 | `A.COURSES`, `A.MAIN_COURSE` (= `vstep-b1`), `VSTEP_FORMAT`, `APTIS_FORMAT` | `courses.js` |
 | Lộ trình buổi `A.SYLLABUS`, lộ trình khóa `A.PATHS`, sơ đồ lộ trình trang Khóa học `A.COURSE_MAP` (kiểu tab kỳ thi A/D/E (F bỏ 18/12) + thanh xem thử `review`, thứ tự tab, khóa sắp có; khóa đi nhanh = trường `altOf`, cách học `way`, ảnh nhỏ `thumb` / `A.courseThumb` ở courses.js; vẽ ở pages.js `mapA/mapD/mapE`) | `roadmap.js`, `syllabus-aptis.js`; vẽ ở `A.courseMap` trong `views/pages.js` |
 | Gói, giá, Early bird, mã giới thiệu, Mentor | KHÔNG ở `data/`: `src/js/account.js`; module: `src/js/views/modules.js` |

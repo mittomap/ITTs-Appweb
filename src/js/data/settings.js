@@ -764,7 +764,7 @@
      at: chỗ chỉ vào (mã trong A.TOUR_AT, gắn bằng data-tour-at trên giao diện). Chỗ không có trên màn hình đang dùng thì bước đó tự bỏ qua.
      Trong lời: {be} = tên bé đang chọn, {pct} = mốc mở khóa. */
   /* Trang của tính năng mới: tour trang tự chạy một lần kể cả khi học viên đã bỏ qua tour chính (src/js/tour.js). Bước mới thêm vào trang đã xem thì tự chạy riêng bước mới. */
-  A.TOUR_NEW = ['progress:weak', 'mentor', 'home:home-mentor', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'mistakes', 'mentor:mq-dev', 'courses:ctabs', 'courses:map', 'courses:fast', 'courses:goal']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
+  A.TOUR_NEW = ['progress:weak', 'mentor', 'home:home-mentor', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'mistakes', 'mentor:mq-dev', 'courses:ctabs', 'courses:map', 'courses:fast', 'courses:goal', 'courses:goalplan']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
   A.TOUR = [
     { page: 'home', at: 'pick', title: 'Chọn một bé học cùng bạn', text: 'Mỗi bé một tính cách và màu riêng. Bấm vào bé để xem thử, đổi lúc nào cũng được.', mood: 'hi', on: true },
     { page: 'home', at: 'resume', title: 'Mình là {be}, bắt đầu nhé!', text: 'Mỗi ngày chỉ cần bấm Học tiếp là vào đúng buổi bạn đang học.', mood: 'ok', on: true },
@@ -776,7 +776,8 @@
     { page: 'home', at: 'home-mentor', title: 'Hỏi Mentor', text: 'Dòng này báo Mentor đang trực hay khi nào trực lại. Bấm để xếp hàng gặp Mentor qua Zoom, hoặc nhắn câu hỏi khi gói của bạn có phần nhắn hỏi.', mood: 'combo', on: true },
     { page: 'home', at: 'help', title: 'Xem lại hướng dẫn', text: 'Trang nào cũng có nút này để xem lại hướng dẫn của trang đó. Muốn xem kỹ từng màn hình có ảnh thì mở Sổ tay hướng dẫn ở menu (trên điện thoại: trong Hồ sơ). Chúc bạn học vui!', mood: 'win', on: true },
 
-    { page: 'courses', at: 'ctabs', title: 'Ba nhóm khóa', text: 'Đã sở hữu là các khóa bạn đang có. Tab VSTEP, APTIS, TOEIC giúp bạn chọn khóa theo chứng chỉ cần đạt.', mood: 'think', on: true },
+    { page: 'courses', at: 'ctabs', title: 'Các nhóm khóa', text: 'Đã sở hữu là các khóa bạn đang có. Theo mục tiêu giúp bạn chọn lộ trình chỉ từ đầu ra và ngày thi. Tab VSTEP, APTIS, TOEIC giúp bạn chọn khóa theo chứng chỉ cần đạt.', mood: 'think', on: true },
+    { page: 'courses', at: 'goalplan', title: 'Chọn theo mục tiêu', text: 'Trả lời vài câu: đầu ra, trình độ, ngày thi, giờ học mỗi ngày. App tính số giờ, khả năng đạt và gói nên chọn; bạn giữ gợi ý hoặc tự chọn.', mood: 'ok', on: true },
     { page: 'courses', at: 'map', title: 'Các khóa của kỳ thi', text: 'Mỗi khóa ghi trình độ vào → ra, số tuần, cách học và giá; khóa cấp tốc là đường nhanh cho người đã có nền. Bấm tên khóa để xem các buổi học.', mood: 'ok', on: true },
     { page: 'courses', at: 'goal', title: 'Mục tiêu của bạn', text: 'Bấm chứng chỉ bạn cần đạt. Trang hiện các con đường tới mục tiêu đó, hợp với trình độ hiện tại của bạn.', mood: 'ok', on: true },
     { page: 'courses', at: 'fast', title: 'Khi cần chứng chỉ sớm', text: 'Khóa cấp tốc bỏ phần học nền, đi thẳng vào dạng đề, tự học và thi thử nhiều hơn. Dành cho bạn đã có nền và cần chứng chỉ sớm.', mood: 'combo', on: true },
