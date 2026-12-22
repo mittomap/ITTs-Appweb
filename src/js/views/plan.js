@@ -39,7 +39,10 @@
 
   /* Thứ tự đề luyện: kỹ năng yếu trước (xoay vòng các kỹ năng), trong mỗi kỹ năng ưu tiên độ khó gần mục tiêu */
   /* Lộ trình theo khóa của chính học viên (buổi của khóa đang học); đề VSTEP chỉ xếp khi học viên có VSTEP (A.myExams) */
-  const MS = () => { const my = A.myCourse(); return my ? A.sessionsOf(my) : A.sessionsOf(A.MAIN_COURSE).slice(0, Math.max(0, A.rule('trialSes'))); }; /* chưa mua khóa: chỉ các buổi học thử */
+  /* Chặng đang học rồi tới các chặng sau đã mua của cùng kỳ thi, dừng ở đầu ra học viên chọn: mục tiêu B2 mà chỉ đếm buổi của chặng B1 thì số "Còn n buổi học" thiếu, không khớp trang Khóa học */
+  const legs = (my) => { const c = A.findCourse(my), P = c && A.pathOf ? A.pathOf(c.exam) : [], i = P.indexOf(my); if (i < 0) return [my];
+    const L = P.slice(i).filter((id) => id === my || ((A.findCourse(id) || {}).owned && A.courseHasLessons(A.findCourse(id)) && A.courseAccess(id) === 'on')), g = String(A.targetField(c.exam).val || ''), k = L.findIndex((id) => String((A.findCourse(id) || {}).target) === g); return k < 0 ? L : L.slice(0, k + 1); };
+  const MS = () => { const my = A.myCourse(); return my ? [].concat(...legs(my).map((id) => A.sessionsOf(id))) : A.sessionsOf(A.MAIN_COURSE).slice(0, Math.max(0, A.rule('trialSes'))); }; /* chưa mua khóa: chỉ các buổi học thử */
   const vOn = () => A.myExams(A.examList()).includes('VSTEP');
   function practiceOrder() {
     /* Mức đề theo mục tiêu; đang học chặng thấp hơn khóa cao nhất đã mua (vd A2, B1 trong bộ tới B2) thì theo chặng đang học, chặng A2 thêm đề A2 */
@@ -85,7 +88,7 @@
     return { days: out, over, total, N, need: N ? Math.ceil(total / N / 15) * 15 : 0 };
   }
 
-  const sig = () => [prof().examDate, A.targetField().val, A.targetField('VSTEP').val, P().mins, P().wd.join(''), A.myCourse(), A.myExams(A.examList()).join('')].join('|');
+  const sig = () => [prof().examDate, A.targetField().val, A.targetField('VSTEP').val, P().mins, P().wd.join(''), A.myCourse() ? legs(A.myCourse()).join('+') : '', A.myExams(A.examList()).join('')].join('|');
   /* Chốt việc hôm nay (một lần mỗi ngày, hoặc khi đổi cài đặt) */
   function todayTasks() {
     const pl = P(), td = A.today();

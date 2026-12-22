@@ -40,7 +40,7 @@
   const openOf = (S) => items(S).filter((x) => x.st === 'open');
   A.mistakes.items = items;
   A.mistakes.count = (S) => openOf(S).length;
-  A.mistakes.total = (cid) => (cid ? A.sessionsOf(cid) : A.VSTEP_SESSIONS).reduce((n, S) => n + openOf(S).length, 0);
+  A.mistakes.total = (cid) => (cid ? A.sessionsOf(cid) : A.sessionsOf(A.myCourse() || A.MAIN_COURSE)).reduce((n, S) => n + openOf(S).length, 0);
 
   const answerText = (q) => (A.qt && A.qt.owns(q.kind) ? A.qt.answerText(q) : q.kind === 'match' ? q.pairs.map((x) => x[0] + ' – ' + x[1]).join(' · ') : q.opts ? q.opts[q.a] : q.a || '');
   const prompt = (q) => (q.kind === 'theory' || q.kind === 'dialogue' ? q.p || q.instr : q.p || q.instr || '');

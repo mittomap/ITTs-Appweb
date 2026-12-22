@@ -1274,4 +1274,5 @@
     }
   };
   if (/^#\/soan(\/|$)/.test(location.hash) || (EMBED && !/^#\/./.test(location.hash))) { if (EMBED && !/^#\/./.test(location.hash)) location.hash = '#/soan/khoa-hoc'; M.rerender(); }
+  else if (M.route && /^(dash|courses)/.test(M.route() || '')) M.rerender(); /* admin.js vẽ lần đầu trước khi file này chạy: trang khóa ghi "0 buổi đã có nội dung" dù đã soạn đủ */
 })(window.App);

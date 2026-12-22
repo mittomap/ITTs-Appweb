@@ -306,7 +306,10 @@
 })(window.App);
 /* Thẻ "Đăng ký thi" ở trang Hồ sơ */
 (function (A) {
+  /* Học viên chỉ học TOEIC thì không hiện Đăng ký thi VSTEP, APTIS (trừ khi đã có hồ sơ); chưa mua gì thì vẫn hiện */
+  A.examRegFor = () => { const own = (A.COURSES || []).filter((c) => c && c.owned).map((c) => c.exam); return A.rule('ownExamsOnly') === false || !own.length || own.some((e) => e !== 'TOEIC') || A.examRegs.all().length > 0; };
   A.examRegCard = () => {
+    if (!A.examRegFor()) return '';
     const L = A.examRegs.all().filter((r) => !['cert', 'cancelled'].includes(r.status)), st = {}; A.REG_STATUS.forEach((s) => { st[s.id] = s.name; });
     return `<section class="card pad row er-pcard"><div><h2 style="font-size:18px">Đăng ký thi VSTEP, APTIS</h2><p class="muted" style="font-size:14px">${L.length ? `${L.length} hồ sơ đang theo dõi · mới nhất: ${A.esc(st[L[L.length - 1].status])}` : A.esc(A.uiTx('erSub'))}</p></div><a class="btn b-r" href="#/dang-ky-thi">${L.length ? 'Xem hồ sơ' : 'Đăng ký thi'}</a></section>`;
   };
