@@ -324,6 +324,7 @@
   A.modRuleBox = () => `<div class="mod-rule"><b>Bạn dùng module được trong bao lâu?</b><ul><li>Bạn mua một lần và giữ module vĩnh viễn.</li><li>Dùng được khi bạn có <b>ít nhất 1 khóa học còn hạn</b>${A.appActive() ? A.account().endWait ? '' : ` (hiện tới <b>${A.fmtDate(A.account().end)}</b>)` : ', nên bạn mua module cùng lúc với khóa học'}.</li><li>Module tạm khóa khi mọi khóa đã hết hạn. Bạn gia hạn một khóa là dùng lại được.</li></ul></div>`;
   /* Nhắc sắp hết hạn / đã hết hạn */
   A.expiryNote = () => {
+    if (A.auth && A.auth.trial) return ''; /* dùng thử: không giục gia hạn khóa của học viên mẫu */
     const a = A.account(), mods = Object.keys(store.get().modules || {}).filter((k) => store.get().modules[k]).length;
     if (!a.items.length && A.afiPickNote && A.afiPickNote()) return A.afiPickNote();
     if (!a.items.length) return `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${icon.book(20)}</span><p>${UT('expNone', 'Bạn chưa mua khóa nào.')}</p><a class="btn btn-sm b-r" href="${A.url.goal ? A.url.goal(A.startExam()) : '#/khoa-hoc'}">${UT('heroPickBtn', 'Chọn lộ trình')}</a></div>`;

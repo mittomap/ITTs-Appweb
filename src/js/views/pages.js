@@ -81,10 +81,16 @@
   A.sesForAll = (sid) => { const c = A.courseOfSession ? A.courseOfSession(sid) : '', x = c && A.sessionsOf(c).find((y) => y.id === sid); return !!(x && +x.free); };
   A.sessionOpen = (cid, sid) => {
     if (A.sesForAll(sid) || A._demoSid === sid) return true; /* _demoSid: link câu mẫu (soan-noi.js) */
+    if (A.auth && A.auth.trial) { /* Dùng thử như học viên: buổi học thử, buổi đã học trong dữ liệu mẫu và buổi kế tiếp mở; các buổi sau ổ khóa như khách */
+      const L = A.sessionsOf(cid), i = L.findIndex((x) => x.id === sid); if (i < 0) return false; if (i < Math.max(0, A.rule('trialSes'))) return true;
+      let cap = {}; try { cap = JSON.parse(localStorage.getItem('itts-cap~thu') || '{}') || {}; } catch (e) { cap = {}; } /* mốc chốt lúc mới vào (theo dữ liệu mẫu), học thêm không mở thêm buổi */
+      if (cap[cid] == null) { let last = -1; L.forEach((x, j) => { const st = A.sessionStats(x); if (st.done || st.started) last = j; }); cap[cid] = last + 1; try { localStorage.setItem('itts-cap~thu', JSON.stringify(cap)); } catch (e) { /* bỏ qua */ } }
+      return i <= cap[cid]; }
     if (A.PV || (A.adminMode && A.adminMode()) || A.courseAccess(cid) === 'on') return true;
     const i = A.sessionsOf(cid).findIndex((x) => x.id === sid); return i >= 0 && i < Math.max(0, A.rule('trialSes'));
   };
   A.lessonLockView = (cid, S) => {
+    if (A.auth && A.auth.trial && A.tryLockView) return A.tryLockView('Buổi ' + S.no + ' · ' + S.title, ['#/khoa-hoc/' + cid, A.courseName(A.findCourse(cid) || {}) || 'Khóa học']); /* dùng thử như học viên */
     const c = A.findCourse(cid) || {}, exp = A.courseAccess(cid) === 'exp', it = exp && A.account().items.find((x) => x.cid === cid), nm = A.courseName(c) || 'khóa học', part = !exp && A.account().items.some((x) => x.left > 0 && (A.findCourse(x.cid) || {}).exam === c.exam); /* part: đang học một chặng khác cùng kỳ thi */
     const R = (k) => String(A.rule(k) || '').replace(/\{khoa\}/g, nm).replace(/\{kythi\}/g, c.exam || '').replace(/\{ngay\}/g, it ? A.fmtDate(it.end) : '').replace(/\{n\}/g, Math.max(0, A.rule('trialSes')));
     return { title: 'Buổi ' + S.no + ' · ' + S.title, crumb: ['#/khoa-hoc/' + cid, nm], edit: () => '#/quy-tac-hoc',

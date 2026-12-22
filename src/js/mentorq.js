@@ -46,7 +46,7 @@
   const when = (t) => { if (!t) return ''; const d = vd(t); return hm(t) + (vday(t) === today() ? '' : ' ' + pad(d.getUTCDate()) + '/' + pad(d.getUTCMonth() + 1)); };
   const isDemo = () => (A.rule ? A.rule('demoAccount') !== false : !A.RULES || A.RULES.demoAccount !== false);
   /* Máy chủ chạy thử (Apps Script /exec) đã điền trong admin: hàng chờ nằm ở máy chủ, không dùng học viên mẫu */
-  const url = () => { const u = String(cfg().api || '').trim(); return /^https:\/\/[^\s]+$/.test(u) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u + '/') ? u : ''; };
+  const url = () => { if (A.auth && A.auth.trial) return ''; /* dùng thử như học viên: Mentor mẫu tại chỗ, không nối máy chủ thật */ const u = String(cfg().api || '').trim(); return /^https:\/\/[^\s]+$/.test(u) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u + '/') ? u : ''; };
   let RS = {}; /* bản hàng chờ mới nhất lấy từ máy chủ */
   const SEQ = { n: 0, mut: 0 }; /* thứ tự gửi (ngoài RS vì RS có lúc được làm mới). Không so giờ máy chủ: Apps Script chạy trên nhiều máy, giờ lệch nhau có thể bỏ nhầm trạng thái mới */
   /* Chỉ chạy hàng chờ ở máy chủ khi máy chủ đã có mã Hỏi Mentor (mentor.gs): hỏi thử bằng GET action=mentor_ping (không ghi gì),

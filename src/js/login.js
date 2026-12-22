@@ -120,7 +120,7 @@
      kind 'p' = đề Luyện tập (A.PRACTICE), 'm' = đề Thi thử (A.MOCKS). Tên guestCan giữ vì nhiều chỗ gọi; testCan là tên mới. */
   A.examOn = (ex) => {
     if (A.PV || (A.adminMode && A.adminMode())) return true;
-    if (!A.auth || A.auth.guest || !A.courseAccess) return false;
+    if (!A.auth || A.auth.guest || A.auth.trial || !A.courseAccess) return false; /* dùng thử: đề theo mức của khách */
     return (A.COURSES || []).some((c) => c && c.exam === ex && A.courseAccess(c.id) === 'on');
   };
   /* Kỳ thi này từng có khóa nhưng đã hết hạn hết (để nói "gia hạn" thay vì "mua"); trả về mã khóa hết hạn gần nhất */
