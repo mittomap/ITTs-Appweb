@@ -1,6 +1,6 @@
 /* Tour hướng dẫn dùng app và mẹo lần đầu.
-   - Tour chính (Trang chủ, 7 bước): tự chạy lần đầu vào app. Tour ngắn của từng trang (Khóa học, buổi học, Luyện tập, Thi thử):
-     tự chạy lần đầu vào trang đó. Nút dấu hỏi trên thanh trên cùng (A.tourBtn) mở lại tour của trang đang xem (trang không có tour riêng: tour chính).
+   - Tour chính (Trang chủ, 4 bước): tự chạy một lần cho mỗi tài khoản. Tour ngắn của từng trang (Khóa học, buổi học, Luyện tập, Thi thử):
+     chỉ mở khi học viên bấm. Nút dấu hỏi trên thanh trên cùng (A.tourBtn) mở lại tour của trang đang xem (trang không có tour riêng: tour chính).
    - Mẹo lần đầu (A.hintSay, A.hintBtn): lần đầu gặp một dạng câu hỏi hoặc loại phần học, bé nói cách làm ngay trên câu đó.
    - Nội dung từng bước ở A.TOUR (src/js/data/settings.js), sửa được trong trang quản trị: Hướng dẫn học viên › Tour học viên.
    - Mỗi bước chỉ vào một chỗ (A.TOUR_AT). Chỗ không hiện trên màn hình đang dùng thì bỏ qua bước đó.
@@ -214,7 +214,7 @@
       <p id="tour-p">${A.esc(fill(s.text))}</p>
       ${s.at === 'pick' ? pickHtml() : ''}
       <div class="tour-f"><div class="tour-dots" aria-hidden="true">${dots}</div>
-        <div class="tour-acts">${s.at === 'pick' ? '<button type="button" class="btn btn-sm b-o" data-tour="next">Để sau</button>' : i ? '<button type="button" class="btn btn-sm b-o" data-tour="prev">Trước</button>' : '<button type="button" class="btn btn-sm b-o" data-tour="close">Bỏ qua</button>'}
+        <div class="tour-acts">${s.at === 'pick' ? '<button type="button" class="btn btn-sm b-o" data-tour="close">Để sau</button>' : i ? '<button type="button" class="btn btn-sm b-o" data-tour="prev">Trước</button>' : '<button type="button" class="btn btn-sm b-o" data-tour="close">Bỏ qua</button>'}
         <button type="button" class="btn btn-sm b-r" data-tour="next">${s.at === 'pick' ? 'Chọn ' + A.esc(A.bName ? A.bName() : '') : last ? 'Xong' : i ? 'Tiếp' : 'Bắt đầu'}</button></div></div>`;
   }
 
@@ -386,6 +386,8 @@
      - Bị cắt ngang 2 lần thì thôi tự chạy. Mẹo lần đầu nằm ngay trong câu hỏi, không che màn hình, nên đi cùng tour được. */
   const plan = (pg) => {
     const o = stGet(), P = o.pages[pg] || {};
+    /* App học viên (22/12/2026: "quá nhiều tour"): chỉ tour Trang chủ tự chạy, một lần cho mỗi tài khoản (itts-tour-state đồng bộ, dong-bo.js); đóng hay xem xong thì thôi. Trang khác mở bằng nút dấu hỏi */
+    if (!ADM) return pg !== HOME || P.done || (P.tries || 0) >= 2 || !usable(steps(pg)).length ? null : 'all';
     if (P.done) { const fresh = usable(steps(pg)).filter((s) => !(P.ids || []).includes(sid(s))).map(sid); return fresh.length ? fresh : null; }
     /* Trang của tính năng mới (A.TOUR_NEW) vẫn tự chạy tour một lần dù học viên đã bỏ qua tour chính, để ai cũng biết tính năng mới */
     if ((o.quiet && pg !== HOME && !((MP ? [] : ADM ? A.ADMIN_TOUR_NEW : A.TOUR_NEW) || []).includes(pg)) || (P.tries || 0) >= 2) return null;

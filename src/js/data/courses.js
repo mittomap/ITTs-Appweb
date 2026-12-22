@@ -72,9 +72,9 @@
       <path class="th-pole" d="M${tx} ${ty} v-11"/><path class="th-fl" d="M${tx + .5} ${ty - 11} h8 l-2 3 2 3 h-8z"/>
       ${fast ? '<g class="th-bolt" transform="translate(30 4)"><circle cx="7" cy="7" r="7"/><path d="M8 2.5 4.5 8h3l-1 4.5L10 7H7z"/></g>' : ''}</svg></span>`;
   };
-  /* Tên khóa con hiện cho học viên: gọi theo chặng đầu vào - đầu ra (anh chốt 22/12/2026), vd "VSTEP chặng A2-B1"; bài đi nhanh thêm "nhịp nhanh".
+  /* Tên khóa con hiện cho học viên: gọi theo chặng đầu vào - đầu ra (anh chốt 22/12/2026), vd "VSTEP chặng A2 → B1"; bài đi nhanh thêm "nhịp nhanh".
      Mẫu chữ: UI_TEXT.stageName, stageFast (admin › Chữ trên app); để trống stageName thì dùng tên khóa như trong admin. Mọi nơi hiện tên khóa đều gọi hàm này */
-  A.stageRange = (c) => { const I = (id) => (A.COURSE_INFO || {})[id] || {}, f = I(c.altOf || c.id).from || I(c.id).from, t = I(c.id).to || c.target; return f && t && f !== t ? f + '-' + t : ''; };
+  A.stageRange = (c) => { const I = (id) => (A.COURSE_INFO || {})[id] || {}, f = I(c.altOf || c.id).from || I(c.id).from, t = I(c.id).to || c.target; return f && t && f !== t ? f + ' → ' + t : ''; };
   A.courseName = (c) => { const T = A.UI_TEXT || {}, r = T.stageName ? A.stageRange(c) : ''; return r ? String(T.stageName).replace('{kythi}', c.exam).replace('{chang}', r) + (c.altOf && T.stageFast ? ' ' + T.stageFast : '') : c.title || c.exam + ' ' + c.target; };
   A.MAIN_COURSE = 'vstep-b1';
   A.money = (n) => n.toLocaleString('vi-VN') + 'đ';
