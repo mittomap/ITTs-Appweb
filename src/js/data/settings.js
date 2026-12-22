@@ -1002,7 +1002,7 @@
     { id: 'part:vocab', name: 'Phần Vocabulary', text: 'Học từ mới của buổi: lật thẻ, nghe đọc, rồi làm bài để nhớ từ.', on: true },
     { id: 'part:notice', name: 'Phần Noticing', text: 'Đọc ví dụ và thử tự đoán quy tắc trước. Đoán sai cũng không sao.', on: true },
     { id: 'part:grammar', name: 'Phần Grammar', text: 'Xem bảng ngữ pháp rồi làm bài áp dụng ngay.', on: true },
-    { id: 'part:practice', name: 'Phần Practice', text: 'Bạn dùng lại những gì vừa học để làm bài. Quên từ nào thì mở Sổ từ vựng xem lại.', on: true },
+    { id: 'part:practice', name: 'Phần Practice', text: 'Bạn dùng lại những gì vừa học để làm bài. Quên chỗ nào thì mở sổ ở góc trên xem lại.', on: true },
     { id: 'part:minitest', name: 'Phần Mini-test', text: 'Vài câu ngắn để xem bạn đang nhớ tới đâu. Làm sai cũng không mất tim.', on: true },
     { id: 'part:pron', name: 'Phần Pronunciation', text: 'Nghe mẫu rồi đọc to theo. Chú ý âm cuối và trọng âm.', on: true },
     { id: 'part:homework', name: 'Phần Bài về nhà', text: 'Đây là bài để bạn tự làm sau buổi học. Bạn có thể làm từng hoạt động, app nhớ chỗ bạn đang dở.', on: true },
