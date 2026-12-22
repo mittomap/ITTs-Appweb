@@ -35,7 +35,10 @@ const Q = require('../src/js/qt.js');
       /* làm câu ghép danh sách với `good` ý đúng */
       const go = async (good, reset, fast) => {
         await p.evaluate(([gi, PI, SID, reset]) => { const L = App.store.lesson(SID), o = L.parts[PI] || {}; L.parts[PI] = Object.assign(o, { qi: gi, hearts: 5, streak: 2, done: false }, reset ? { res: {}, pt: {}, xp: 0, again: 0 } : {}); if (reset) { L.wrong = {}; ['top', 'topPt', 'topDone', 'topQi', 'topXp', 'topBest', 'rsV'].forEach((k) => delete o[k]); } location.hash = '#/khoa-hoc'; }, [gi, PI, SID, reset]);
-        await p.waitForTimeout(120); await p.evaluate((h) => { location.hash = h; }, HASH + '/phan-' + (PI + 1)); await p.waitForSelector('[data-act=check],[data-act=lamlai]'); if (await p.$('[data-act=lamlai]')) await p.click('[data-act=lamlai]'); /* bài đã chấm mở lại vẫn hiện kết quả, bấm Làm lại mới làm tiếp được */
+        await p.waitForTimeout(120); await p.evaluate((h) => { location.hash = h; }, HASH + '/phan-' + (PI + 1)); await p.waitForSelector('[data-act=check],[data-act=lamlai]');
+        /* mở lại phần thì app đưa tới hoạt động chưa làm: đi mũi tên về đúng câu cần thử */
+        for (let k = 0; k < 20; k++) { const at = await p.evaluate(([PI, SID]) => App.store.lesson(SID).parts[PI].qi, [PI, SID]); if (at === gi) break; await p.click('.nav[data-act=' + (at > gi ? 'prev' : 'next') + '], .end [data-act=prev]'); await p.waitForTimeout(60); }
+        if (await p.$('[data-act=lamlai]')) await p.click('[data-act=lamlai]'); /* bài đã chấm mở lại vẫn hiện kết quả, bấm Làm lại mới làm tiếp được */
         const sel = p.locator('select[data-qin=lm]'), it = await p.evaluate(([gi, PI]) => { const q = App.sessionsOf('toeic-450')[1].parts[PI].pages[gi]; return { a: q.items.map((x) => x[1]), n: q.list.length }; }, [gi, PI]);
         /* ý sai: dùng mục thừa hoặc đổi chỗ các mục của những câu còn lại */
         const rest = it.a.slice(good), wrong = rest.length > 1 ? rest.slice(1).concat(rest[0]) : rest.map((a) => [...Array(it.n).keys()].find((x) => !it.a.includes(x)));
@@ -83,7 +86,7 @@ const Q = require('../src/js/qt.js');
       if (await p.locator('.rl-tabs [data-rltab=q]').isVisible()) await p.click('.rl-tabs [data-rltab=q]'); /* điện thoại mở ở thẻ Bài đọc */
       await p.waitForSelector('select[data-qin=lm]'); for (const [i, v] of [[0, '0'], [1, '1'], [2, '3']]) await p.locator('select[data-qin=lm]').nth(i).selectOption(v);
       await p.click('[data-pchk="0"]'); ok(await p.locator('.fb.some').count() === 1 && /2\/3 ý/.test(await p.innerText('.fb.some')), N + 'câu đúng một phần báo 2/3 ý');
-      await p.click('[data-q="1:0"]'); await p.click('[data-act=submit]'); const t = await p.innerText('.rl-score'); ok(/3\/4 ý/.test(t) && /7\.5/.test(t), N + 'điểm = ý đúng / tổng ý', t);
+      await p.click('[data-q="1:0"]'); await p.click('[data-act=submit]'); const t = await p.innerText('.rl-score'); ok(/3\/4 ý/.test(t) && /7[.,]5/.test(t), N + 'điểm = ý đúng / tổng ý', t);
       await shot(p, 'luyen-tap-' + w);
       await p.evaluate(() => { location.hash = App.url.practiceWrong(); }); await p.waitForSelector('.ws-page');
       const cd = p.locator('.ws-card', { hasText: 'Đề thử · ' }).first(); ok(/Đúng 2\/3 ý/.test(await cd.innerText()), N + 'sổ câu sai ghi Đúng 2/3 ý');
