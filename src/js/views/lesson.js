@@ -186,7 +186,7 @@
       }
     }
     function checkLabel(q) {
-      if (q.kind === 'match') return UT('lsMatchBtn', 'Nối đủ cặp để xong');
+      if (q.kind === 'match') return UT('lsMatchBtn', 'Nối đủ cặp');
       if (q.kind === 'passage') { const n = (q.qs || []).filter((x, i) => !A.qt.done(x, QX().sub[i])).length; if (n && n < q.qs.length) return UT('lsLeft', 'Còn {n} câu chưa làm').replace('{n}', n); }
       if (q.kind === 'cards') return G.flipped.length === q.items.length ? 'Đã xem hết' : `Lật ${q.items.length - G.flipped.length} thẻ nữa`;
       if (SN(q) && wroteOnly(q)) return A.uiTx(q.sample ? 'snDone' : 'snDone0');
