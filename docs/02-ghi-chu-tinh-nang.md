@@ -1043,3 +1043,12 @@ Anh: "vẫn phải hiện đủ khoá, mà đổi trạng thái thành đã sở
 - **Bài kiểm tra đầu vào (mẫu):** 12 câu ngữ pháp, từ vựng, đọc hiểu từ dễ đến khó, một trang, chấm xong ghi "Ước lượng trình độ", đúng dưới 40% = bậc 1 của thang, dưới 85% = bậc 2, còn lại bậc 3; nút "Dùng kết quả này để chọn lộ trình". Câu hỏi, mốc sửa ở admin (nhóm Bài kiểm tra đầu vào).
 - **Admin:** Bán hàng › **Trang chọn lộ trình** (`A.GOAL`, `src/js/data/goal.js`): bật/tắt, chữ, câu hỏi, thang trình độ, đầu ra, cách tính giờ, lớp và học phí, khả năng đạt, addon (giá lấy từ Bảng giá / Mentor), thứ tự gợi ý, chữ kết quả, bài kiểm tra. Nháp cũ thiếu ô mới tự điền mặc định (`A.contentFill`, kể cả nhóm con).
 - **Người duyệt độc lập** (UX + tư vấn bán khóa) soát 2 vòng ở bản vẽ và 1 vòng ở bản thật; đã sửa: lịch ngắn bị trừ trọn 2 tuần ôn làm % thấp vô lý, ô tổng tiền "Được tư vấn" khi đã có khóa, lớp xong sát ngày thi vẫn ghi Kịp, gợi ý đường khác bị trễ, chuỗi % tính cả mục Sắp có, "Nhanh"/"Học lớp" không có tác dụng mà vẫn bấm được, nhãn trục chồng nhau, thanh khuyến nghị màu đỏ như báo lỗi, gói bị đẩy lên 12 tháng do cộng tuần ôn hai lần, bài kiểm tra xếp B1 quá dễ.
+
+## TOEIC: học bằng video tương tác, 4 đầu ra (22/12/2026)
+
+Anh: "toeic khác cấu trúc, nó là dạng video có tương tác... video dừng, câu hỏi trượt lên, học viên trả lời xong, video tiếp tục theo tuyến của câu trả lời"; "4 mức đầu ra 450, 550, 650, 750"; "video dùng cho toeic là lấy link youtube".
+- Kỳ thi TOEIC có đủ ở Khóa học, Hồ sơ, Lộ trình, Bảng giá, Luyện tập, Thi thử (hai trang sau ghi rõ chưa có đề). Danh sách kỳ thi lấy từ `A.examList()`. Giá riêng qua `priceBy`.
+- Bài video: xem luật chạy, file, dữ liệu ở `docs/luong/hoc-toeic.md`.
+- Trang soạn: dán link, khung Lấy mốc nổi (không mất khi form vẽ lại, thu gọn được), mỗi đoạn một thẻ, tóm tắt "Đúng: đoạn 4 · Sai: đoạn 2" ngay ở tiêu đề, dán danh sách đoạn từ Sheet, báo đoạn không ai tới được, đi vòng mãi, thiếu giờ dừng.
+- Trang khóa chưa đủ bài ghi "Trên app đã mở 1/20 buổi, các buổi còn lại đang soạn" (mọi kỳ thi).
+- Chuyên gia duyệt bắt được: nhánh sai lặp mãi, dừng trễ ở tốc độ 1.25x lộ hình đoạn sau, tính điểm cả câu giảng lại nên không công bằng, màn 360px mất nút, lấy mốc khi video lỗi ghi đè giờ thành 0, sửa bài làm lệch chỗ đang xem. Đã sửa, có ca kiểm trong `scripts/tvideo-test.js`.

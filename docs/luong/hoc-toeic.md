@@ -2,7 +2,7 @@
 
 > Luồng của repo [app]. Bảng chọn luồng, file dùng chung, quy ước giữa các luồng: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy.
 
-> **Trạng thái 22/12/2026:** đã có kỳ thi TOEIC, 4 khóa, lộ trình buổi, giá riêng, cấu trúc đề (`src/js/data/toeic.js`); mọi danh sách kỳ thi trong app lấy từ `A.examList()`. Trình phát video tương tác và trang soạn đang làm.
+> **Trạng thái 22/12/2026:** đã chạy: kỳ thi, 4 khóa, lộ trình, giá riêng, trình phát video tương tác, trang soạn, bài mẫu TOEIC 450 Buổi 1 (video chữ không tiếng). Chờ trung tâm: video YouTube thật, chốt giá, số buổi, lộ trình; đề luyện và thi thử TOEIC chưa có.
 
 ## Anh đã chốt (22/12/2026)
 
@@ -10,16 +10,30 @@
 - 4 mức đầu ra: **450, 550, 650, 750**. Cách bán giống các kỳ thi khác: bán theo đầu ra, chung một trang bán (`luong/ban-khoa.md`).
 - Mọi thứ sửa được trong admin (video, điểm dừng, câu hỏi, nhánh, giá). Giá tạm theo giá thị trường; giá riêng của TOEIC là `priceBy` trong `A.APP_PLANS`, xem `luong/ban-khoa.md` › Giá.
 
-## Tên đề xuất
+## File
 
-| Thứ | Đề xuất |
+| Thứ | Ở đâu |
 |---|---|
-| Mã kỳ thi | `TOEIC` (khóa mới trong `A.EXAMS`, `A.PATHS`) |
-| Mã khóa | `toeic-450`, `toeic-550`, `toeic-650`, `toeic-750`; `target` là `'450'`... (`A.courseOfT` tự ghép `<kỳ thi>-<level>`) |
-| Trình phát và trang học | File riêng `src/js/views/tvideo.js`, không viết thêm vào `views/lesson.js` |
-| Dữ liệu bài | `src/js/data/sessions-toeic-<mức>.js` |
-| Trang soạn trong admin | File riêng `src/admin/toeic.js`; trong `admin.js` chỉ thêm dòng menu |
-| Kiểu dáng | Một khối riêng có chú thích TOEIC ở cuối `src/css/app.css`, tiền tố class `tv-` (22/12: chưa nơi nào dùng) |
+| Kỳ thi, 4 khóa, giới thiệu, lộ trình, cấu trúc đề | `src/js/data/toeic.js` (`toeic-450` ... `toeic-750`, `COURSES[].format = 'video'`) |
+| Nội dung buổi | `src/js/data/sessions-toeic-<mức>.js` (mới có 450, Buổi 1); thêm file thì thêm vào `dev.html` |
+| Trình phát, đường đi, chấm điểm, màn học | `src/js/views/tvideo.js` (`A.tv`); mô tả cấu trúc dữ liệu ở đầu file |
+| Nối vào hệ câu hỏi, buổi học | `qt.js` (dạng `tvideo`, mã `VIDEO_BRANCH`), `views/lesson.js` (`tvKey`, `QX`, `tvagain`) |
+| Trang soạn | `src/admin/toeic.js` (`A.tvStudio`), nối vào `studio.js` qua biến `TV`; nạp trước `studio.js` trong `admin.html` |
+| Kiểu dáng | khối `tv-` cuối `app.css`; `st-tv*` cuối `studio.css` |
+| Chữ, luật | `settings.js`: `UI_TEXT.tv*`, `RULES.tvPass / tvOkSecs / tvNoSecs / tvLoop`, mẹo `kind:tvideo`; nhãn ô sửa ở `admin.js` |
+| Video mẫu | `assets/toeic/mau-tu-loai.mp4`, dựng bằng `scripts/toeic-mau/dung-video.js` |
+| Kiểm | `scripts/tvideo-test.js` (~30 giây, YouTube giả, học viên + trang soạn; smoke-test tự gọi) |
+
+## Luật chạy video
+
+- Trang `{kind:'tvideo', p, instr, src, segs, ex}`; đoạn `{id, name, note, src, from, to, ask, goBy, goOk, goNo, next}`. `src` là link YouTube mọi dạng (hoặc file mp4). `to` trống = tới hết video.
+- Chọn đường: `goBy` của phương án, rồi `goOk` / `goNo`, rồi `next`, rồi đoạn kế trong danh sách. `@lai` = xem lại đoạn, `@het` = kết thúc.
+- **Điểm**: lần trả lời đầu, chỉ câu trên **mạch chính** (đường của người trả lời đúng hết, `A.tv.main`). Câu trong đoạn giảng lại không tính. Đạt từ `tvPass` (60%). Bấm Xem lại video từ đầu là ôn: không ghi điểm, không XP, không trừ tim.
+- Sai cùng một câu đủ `tvLoop` lần thì đi tiếp đường đúng. Rẽ `@lai` thì chưa hiện đáp án, có nút Đi tiếp.
+- Không phủ gì lên trình phát YouTube khi video đang mở (điều khoản YouTube): câu hỏi nằm **dưới** video, video thu nhỏ, tối thiểu cao 200px.
+- Lỗi: mạng chặn, video gỡ hoặc tắt nhúng, khung phát không lên sau 12 giây đều ra màn có Thử lại, Mở trên YouTube, Làm câu hỏi không xem video (đọc ghi chú đoạn).
+- Tiến độ dở ở `L.tv['<phần>:<hoạt động>']`, giữ theo **mã đoạn** (`sid`): sửa bài không làm lệch chỗ học viên đang xem; mã đoạn không dùng lại.
+- YouTube cần mạng mở được `youtube.com` và `youtube-nocookie.com`; bản artifact trên claude.ai có thể chặn khung YouTube, thử trên GitHub Pages.
 
 ## Danh sách kỳ thi, giá theo kỳ thi (dùng chung cho cả app)
 
@@ -37,4 +51,4 @@ Câu hỏi và chấm điểm: `A.qt` (`qt.js`). Icon, đầu trang, hộp tho�
 
 ## Docs và test
 
-docs/10 (nguyên tắc hiển thị), docs/02 mục 1 và 5c, `url-test.js` khi thêm URL. Thêm mục TOEIC vào docs/02 khi có tính năng, thêm bước TOEIC vào `smoke-test.js`. Web đọc theo: `luong/lien-ket-web.md`.
+docs/10 (nguyên tắc hiển thị), docs/02 mục 1 và 5c, `url-test.js` khi thêm URL. Tính năng: docs/02 mục cuối. Web đọc theo: `luong/lien-ket-web.md`.

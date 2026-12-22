@@ -22,7 +22,7 @@
       /* ============ SỔ TAY HỌC VIÊN ============ */
       P(H, 'Bắt đầu', 'hoc-thu-dang-nhap', 'Học thử, đăng nhập và tạo tài khoản',
         'Chưa đăng nhập, bạn vẫn học thử được Buổi 1 của các khóa đã có bài, vài đề luyện, thi thử và các bài đầu của mọi module. Tạo tài khoản miễn phí hoặc đăng nhập để lưu tiến độ, hỏi Mentor hay mua khóa. Các đề luyện, thi thử còn lại và toàn bộ bài của module mở khi bạn có khóa còn hạn.', [
-          I('Bạn thi gì?', 'Chọn VSTEP hoặc APTIS để xem buổi học thử và các khóa phù hợp. Chưa rõ trình độ thì chọn Chưa rõ để làm một đề thi thử trước.', 'css:.g-seg'),
+          I('Bạn thi gì?', 'Chọn VSTEP, APTIS hoặc TOEIC để xem buổi học thử và các khóa phù hợp. Chưa rõ trình độ thì chọn Chưa rõ để làm một đề thi thử trước.', 'css:.g-seg'),
           I('Học thử Buổi 1', 'Học ngay, chưa cần tài khoản. Phần đã học được giữ lại khi bạn tạo tài khoản trên máy này.', 'resume'),
           I('Thử ngay module', 'Mỗi thẻ module có khung thử ngay trên Trang chủ: lật thẻ từ, gõ lại câu, nghe rồi chép, nhìn tranh gõ từ, nói theo, ghép câu. Thử rồi thẻ ghi Bạn đã thử. Bấm Vào module để làm tiếp các bài đầu miễn phí. Module mua kèm khóa học còn hạn.', 'css:.gta-side .gm-card'),
           I('Chọn khóa', 'Mỗi thẻ khóa ghi đầu ra, thời lượng, dành cho ai, học xong làm được gì và giá. Bấm Chọn gói để xem đơn. Đến bước thanh toán, app mời bạn đăng nhập hoặc tạo tài khoản; đơn đang chọn vẫn giữ nguyên.', 'text:Các khóa'),
@@ -65,7 +65,7 @@
         ], 'Nên dùng tai nghe khi làm bài nghe và cho phép micro khi luyện nói.', '#/'),
 
       P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: khóa của bạn và chọn khóa theo mục tiêu',
-        'Trang chia các tab: Đã sở hữu (khóa bạn đang có, kèm tiến độ), Theo mục tiêu (chỉ cần đầu ra và ngày thi, app gợi ý lộ trình, gói, khả năng đạt) và tab từng kỳ thi (đủ các khóa).', [
+        'Trang chia các tab: Đã sở hữu (khóa bạn đang có, kèm tiến độ), Theo mục tiêu (chỉ cần đầu ra và ngày thi, app gợi ý lộ trình, gói, khả năng đạt) và tab từng kỳ thi VSTEP, APTIS, TOEIC (chọn chứng chỉ cần đạt, rồi chọn con đường hợp trình độ của bạn).', [
           I('Các tab', 'Đã sở hữu chỉ hiện khi bạn đã có khóa. Chưa có khóa thì trang mở vào Theo mục tiêu.', 'ctabs'),
           I('Theo mục tiêu', 'Trả lời vài câu: kỳ thi, đầu ra, trình độ (tự chọn hoặc làm bài kiểm tra đầu vào), ngày thi, giờ học tối đa mỗi ngày, nhịp học, cách học. App tính số giờ, số tuần, khả năng đạt, gói nên chọn; thêm hay bỏ từng cách rút ngắn, tổng tiền đổi theo.', 'goalplan'),
           I('Khóa của bạn', 'Mỗi thẻ một khóa đã sở hữu: mục tiêu, thang điểm, số buổi, hạn dùng, buổi nên học tiếp, số buổi đã học xong và phần trăm hoạt động đã làm đúng. Bấm Vào khóa học để học tiếp.', 'owned'),
@@ -93,8 +93,14 @@
           I('Học buổi trước', 'Quay về buổi bé gợi ý.', 'text:Học Buổi 4 trước'),
           I('Mở toàn bộ khóa', 'Mở hết buổi và phần, không hỏi lại nữa. Tắt lại được bằng công tắc Mở khóa toàn bộ trong buổi học.', 'text:Mở toàn bộ buổi')
         ], 'Học vượt vẫn tính tiến độ bình thường, nhưng học lần lượt giúp bạn không hổng kiến thức.', '#/khoa-hoc/vstep-b1'),
+      P(H, 'Khóa học và buổi học', 'video-toeic', 'Khóa TOEIC: học bằng video tương tác',
+        'Video dừng ở chỗ có câu hỏi, câu hỏi trượt lên ngay dưới. Bạn trả lời xong, video chạy tiếp theo câu trả lời đó: sai chỗ nào có đoạn giảng lại chỗ đó.', [
+          I('Bắt đầu xem', 'Bấm vào video để phát. Nút tạm dừng, lùi 10 giây và tốc độ nằm ngay dưới video.', 'css:.tv-vid'),
+          I('Đang xem đoạn nào', 'Tên đoạn và ghi chú ngắn. Không mở được YouTube thì đọc ghi chú rồi trả lời câu hỏi vẫn được.', 'css:.tv-dock'),
+          I('Bỏ qua', 'Làm hoạt động khác trước, quay lại sau app nhớ chỗ đang xem dở.', 'css:.foot .btn')
+        ], 'Kết quả tính theo lần trả lời đầu. Câu trong đoạn giảng lại chỉ để luyện thêm. Xem lại video để ôn thì kết quả cũ vẫn giữ.', '#/khoa-hoc/toeic-450/buoi-1'),
       P(H, 'Khóa học và buổi học', 'hoc-mot-buoi', 'Học một buổi: từng phần, từng hoạt động',
-        'Mỗi buổi có 5 phần: Vocabulary, Noticing, Grammar, Practice và phần kỳ thi. Mỗi trang đúng một hoạt động, làm xong bấm Tiếp tục.', [
+        'Buổi VSTEP, APTIS có 5 phần: Vocabulary, Noticing, Grammar, Practice và phần kỳ thi; buổi TOEIC gồm video tương tác và bài luyện. Mỗi trang đúng một hoạt động, làm xong bấm Tiếp tục.', [
           I('Danh sách buổi và phần', 'Buổi và phần của khóa, chấm màu cho biết đang làm, đúng, sai, chưa làm. Bấm để chuyển phần.', 'lesson-nav'),
           I('Tiến trình phần', 'Mỗi ô là một hoạt động của phần: xanh là đúng, hồng là sai, ô đang làm có màu nhấn. Phần dài thì dãy số chỉ gọn một dòng, tự trượt theo hoạt động đang làm; bấm … để xem số trước hoặc sau, dải màu mảnh bên dưới cho thấy cả phần.', 'lesson-prog'),
           I('Bạn đồng hành', 'Đổi bé ngay trong bài, lời nhắc đổi theo tính cách bé.', 'text:Bạn đồng hành'),
@@ -139,7 +145,7 @@
 
       P(H, 'Luyện tập', 'luyen-tap', 'Trang Luyện tập',
         'Đề rút gọn theo đúng dạng bài thi, luyện riêng từng kỹ năng. Đọc và Nghe chấm ngay, quy đổi thang 10; Viết và Nói có bài mẫu, tiêu chí tự chấm. Đề của kỳ thi nào mở hết khi bạn có khóa còn hạn của kỳ thi đó; chưa có thì làm được vài đề thử, đề đã làm vẫn mở lại được.', [
-          I('Chọn kỳ thi và kỹ năng', 'Chỉ hiện kỳ thi của khóa bạn đã mua; mua cả VSTEP và APTIS thì có thêm hàng chọn kỳ thi. Lọc Nghe, Đọc, Viết, Nói ngay trên danh sách đề, bấm lọc trang không nhảy.', 'css:#pr-filter'),
+          I('Chọn kỳ thi và kỹ năng', 'Chỉ hiện kỳ thi của khóa bạn đã mua; mua nhiều kỳ thi thì có thêm hàng chọn kỳ thi. Lọc Nghe, Đọc, Viết, Nói ngay trên danh sách đề, bấm lọc trang không nhảy.', 'css:#pr-filter'),
           I('Luyện nhanh 5 phút', '5 câu chọn theo dạng bạn còn yếu. Ngày bận làm cái này để giữ chuỗi. Dòng Nên luyện thêm bên dưới chỉ dạng câu yếu nhất, bấm là luyện ngay; bảng điểm mạnh, yếu đầy đủ ở trang Tiến độ.', 'daily'),
           I('Thẻ đề', 'Thời gian, nội dung, mức độ, điểm cao nhất bạn đạt. Bấm Bắt đầu để làm.', 'box:Reading mini test 1'),
           I('Bộ đếm', 'Mặc định không bấm giờ và xem đáp án ngay. Tích Bộ đếm để làm như đi thi.', 'timer'),

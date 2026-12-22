@@ -17,6 +17,7 @@
    HOT_TEXT                 hot                       Chạm chọn từ
    CATEGORIZE               cat                       Phân loại
    AUDIO_RESPONSE           ar                        Đọc to
+   VIDEO_BRANCH             tvideo                    Video tương tác (views/tvideo.js: đường đi, trình phát, chấm)
    Trang học không chấm theo đặc tả (giữ nguyên): cards (Flashcard), theory (Lý thuyết), dialogue (Lời thoại),
    speak (Luyện nói), write (Luyện viết).
    Định dạng từng dạng: docs/05-quy-trinh-nhap-tai-lieu.md, mục "Dạng bài tập". ========================================================= */
@@ -33,7 +34,8 @@
     { code: 'DROPDOWN', k: 'dd', name: 'Chọn từ thả xuống', phase: 2, desc: 'Câu có ô thả xuống {{1}}, mỗi ô một danh sách lựa chọn.' },
     { code: 'HOT_TEXT', k: 'hot', name: 'Chạm chọn từ', phase: 2, desc: 'Đoạn chữ, học viên chạm vào từ hoặc cụm từ đúng yêu cầu (ví dụ từ sai ngữ pháp).' },
     { code: 'CATEGORIZE', k: 'cat', name: 'Phân loại', phase: 2, desc: 'Các cột nhóm và thẻ từ. Học viên xếp mỗi thẻ vào đúng nhóm.' },
-    { code: 'AUDIO_RESPONSE', k: 'ar', name: 'Đọc to', phase: 2, desc: 'Câu mẫu có giọng đọc mẫu. Học viên thu âm, app nhận giọng nói và chấm theo câu chuẩn.' }
+    { code: 'AUDIO_RESPONSE', k: 'ar', name: 'Đọc to', phase: 2, desc: 'Câu mẫu có giọng đọc mẫu. Học viên thu âm, app nhận giọng nói và chấm theo câu chuẩn.' },
+    { code: 'VIDEO_BRANCH', k: 'tvideo', name: 'Video tương tác', phase: 2, desc: 'Video YouTube dừng ở các mốc, câu hỏi trượt lên, trả lời xong video chạy tiếp theo nhánh của câu trả lời.' }
   ];
   const PAGES = [
     { k: 'cards', name: 'Flashcard', desc: 'Thẻ từ: từ, nghĩa, câu ví dụ. Học viên lật thẻ xem nghĩa.' },
@@ -48,6 +50,8 @@
   /* Dạng làm được bên trong Bài đọc / nghe và trong đề Luyện tập */
   const SUB = ['mc', 'ms', 'tf', 'fill', 'dd', 'open', 'hot'];
   const LET = 'ABCDEFGH';
+  /* Video tương tác: xử lý ở views/tvideo.js (trong Node: tự nạp file đó) */
+  const TV = () => (root.App && root.App.tv) || (typeof require === 'function' ? require('./views/tvideo.js') : null);
 
   const blank = (x) => x == null || !String(x).trim();
   const norm = (x) => String(x == null ? '' : x).trim().toLowerCase().replace(/[’‘`]/g, "'").replace(/[“”]/g, '"').replace(/[.?!,;:"]/g, '').replace(/\s+/g, ' ');
@@ -125,6 +129,7 @@
       q.a = items.join(' '); q.bank = mix(all.length, all.join('|')).map((i) => all[i]); delete q.items;
     }
     if (K === 'order' && q.dist) { q.dist = strs(q.dist); const b = q.bank || (q.bank = []); q.dist.forEach((x) => { if (!b.includes(x)) b.push(x); }); }
+    if (K === 'tvideo') arr(q.segs).forEach((g) => { if (g && g.ask) { migrate(g.ask); if (!SUB.includes(g.ask.kind)) g.ask.kind = 'mc'; } });
     if (K === 'passage') { q.qs = arr(q.qs).map((c) => { migrate(c); if (!SUB.includes(c.kind)) c.kind = 'mc'; return c; }); if (q.text != null) q.text = arr(q.text); }
     return q;
   }
@@ -163,6 +168,7 @@
     if (k === 'hot') { out.s = P.text || ''; out.a = arr(P.answer_indexes || P.correct_indexes || P.answers).map(Number); }
     if (k === 'cat') out.groups = arr(P.buckets || P.groups).map((g) => [String(g.name || ''), strs(g.items)]);
     if (k === 'ar') { out.s = P.sentence || P.reference_text || ''; if (P.reference_text && P.reference_text !== out.s) out.ref = P.reference_text; }
+    if (k === 'tvideo') { out.src = P.src || ''; out.segs = arr(P.segments || P.segs); }
     if (k === 'passage') { const tx = P.text || P.content; if (tx) out.text = Array.isArray(tx) ? tx : String(tx).split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean); if (P.title) out.title = P.title; out.qs = arr(P.children || P.questions).map((c) => migrate(fromSpec(c))); }
     return out;
   }
@@ -192,6 +198,7 @@
     if (q.kind === 'cat') P.buckets = (q.groups || []).map((g) => ({ name: g[0], items: g[1] || [] }));
     if (q.kind === 'ar') { P.sentence = q.s || ''; P.reference_text = q.ref || q.s || ''; }
     if (q.kind === 'passage') { if (q.title) P.title = q.title; if (q.text) P.text = q.text.join('\n\n'); P.child_ids = (q.qs || []).map((c, i) => (o.id || 'q') + '_' + (i + 1)); }
+    if (q.kind === 'tvideo') { P.src = q.src || ''; P.segments = q.segs || []; }
     if (q.kind === 'cards') P.cards = (q.items || []).map((w) => ({ word: w[0], meaning: w[1], example: w[2] || '' }));
     return o;
   }
@@ -241,17 +248,18 @@
     else if (K === 'ar') { if (blank(q.s)) e.push('chưa có câu mẫu'); }
     else if (K === 'match') { const p = q.pairs || []; if (p.length < 2) e.push('cần ít nhất 2 cặp'); p.forEach((x, i) => { if (blank(x[0]) || blank(x[1])) e.push('cặp ' + (i + 1) + ' còn trống'); }); }
     else if (K === 'order') { if ((q.bank || []).length < 2) e.push('cần ít nhất 2 ô chữ'); if (blank(q.a)) e.push('chưa có câu đúng'); }
+    else if (K === 'tvideo') { if (TV()) e.push(...TV().err(q, o)); }
     else if (K === 'passage') {
       if (!(q.text || []).some((x) => !blank(x)) && blank(q.audio)) e.push('chưa có đoạn văn hoặc đoạn nghe');
       if (!(q.qs || []).length) e.push('chưa có câu hỏi con');
       (q.qs || []).forEach((c, i) => err(c, o).forEach((x) => e.push('câu ' + (i + 1) + ': ' + x)));
     }
-    if (o.strict && BY_CODE[(BY_K[K] || {}).code] && K !== 'passage' && K !== 'ar' && blank(q.ex)) e.push('thiếu giải thích');
+    if (o.strict && BY_CODE[(BY_K[K] || {}).code] && K !== 'passage' && K !== 'tvideo' && K !== 'ar' && blank(q.ex)) e.push('thiếu giải thích');
     return e;
   }
 
   /* ---------- Chấm điểm ---------- */
-  const fresh = (q) => (q && q.kind === 'passage' ? { sub: (q.qs || []).map(fresh) } : { pick: null, picks: [], vals: [], at: 0, text: '', sel: [], place: {}, cur: null, said: null, score: null, rec: false, err: '' });
+  const fresh = (q) => (q && q.kind === 'tvideo' ? TV().fresh() : q && q.kind === 'passage' ? { sub: (q.qs || []).map(fresh) } : { pick: null, picks: [], vals: [], at: 0, text: '', sel: [], place: {}, cur: null, said: null, score: null, rec: false, err: '' });
   const okText = (v, a, acc) => !blank(v) && [a].concat(acc || []).some((x) => !blank(x) && norm(x) === norm(v));
   /* So câu đọc to với câu chuẩn: tỉ lệ từ của câu chuẩn có trong lời nhận được (đúng thứ tự gần đúng) */
   function sayScore(target, said) {
@@ -274,6 +282,7 @@
       case 'hot': return s.sel.length > 0;
       case 'cat': return catItems(q).every((x, i) => s.place[i] != null);
       case 'ar': return s.said != null || s.self === true;
+      case 'tvideo': return !!s.done;
       case 'passage': return (q.qs || []).every((c, i) => done(c, s.sub[i]));
       default: return false;
     }
@@ -290,12 +299,13 @@
       case 'hot': { const T = tokens(q.s), want = T.map((x, i) => (x.ans ? i : -1)).filter((i) => i >= 0); return want.length === s.sel.length && want.every((i) => s.sel.includes(i)); }
       case 'cat': return catItems(q).every((x, i) => s.place[i] === x.g);
       case 'ar': return s.said != null ? (s.score || 0) >= AR_PASS : true;
+      case 'tvideo': return TV().grade(q, s);
       case 'passage': return (q.qs || []).every((c, i) => grade(c, s.sub[i]));
       default: return false;
     }
   }
   /* Bài đọc/nghe: số câu con đúng */
-  const partial = (q, s) => (q.kind === 'passage' ? { right: (q.qs || []).filter((c, i) => grade(c, s.sub[i])).length, total: (q.qs || []).length } : null);
+  const partial = (q, s) => (q.kind === 'tvideo' ? TV().partial(q, s) : q.kind === 'passage' ? { right: (q.qs || []).filter((c, i) => grade(c, s.sub[i])).length, total: (q.qs || []).length } : null);
   /* Không chấm đúng/sai (đọc to khi trình duyệt không nhận được giọng nói: học viên tự chấm) */
   const soft = (q, s) => q.kind === 'ar' && (!s || s.said == null);
   const fillLine = (q, f) => { let i = 0; return String(q.s || '').replace(GAP, () => f(i++)); };
@@ -311,6 +321,7 @@
       case 'ar': return q.ref || q.s || '';
       case 'match': return (q.pairs || []).map((x) => x[0] + ' – ' + x[1]).join(' · ');
       case 'order': return q.a || '';
+      case 'tvideo': return TV().answerText(q);
       case 'passage': return (q.qs || []).map((c, i) => (i + 1) + '. ' + answerText(c)).join(' · ');
       default: return q.a || '';
     }
@@ -326,6 +337,7 @@
       case 'hot': { const T = tokens(q.s); return s.sel.map((i) => (T[i] || {}).t).join(', '); }
       case 'cat': { const I = catItems(q); return I.map((x, i) => x.t + ' → ' + ((q.groups[s.place[i]] || [])[0] || '?')).join(' · '); }
       case 'ar': return s.said || '';
+      case 'tvideo': return TV().userText(q, s);
       case 'passage': { const p = partial(q, s); return 'Đúng ' + p.right + '/' + p.total + ' câu'; }
       default: return '';
     }
@@ -343,6 +355,7 @@
       case 'hot': e += 8 + tokens(q.s).length * 0.6; break;
       case 'cat': e += catItems(q).length * 5; break;
       case 'ar': e += 25; break;
+      case 'tvideo': e = TV().est(q); break;
       case 'passage': e += W(q.text) / 2.5 + (q.audio ? W(q.audio) / 2.3 + 5 : 0) + (q.qs || []).reduce((t, c) => t + est(c) - 8, 0); break;
       case 'mc': e += W(q.opts) / 2.5 + 3 * (q.opts || []).length + (q.audio ? W(q.audio) / 2.3 + 5 : 0); break;
       default: e += 12;
@@ -409,6 +422,7 @@
         ${(!sr || s.err) && !c && s.said == null ? `<button class="ck" ${at('arself')} aria-pressed="${!!s.self}">${s.self ? icon.check(16) : icon.circle(16)} Tôi đã đọc xong</button>` : ''}${s.err ? `<p class="muted" style="font-size:13px">${esc(s.err)}</p>` : ''}</div>`;
     }
     if (q.kind === 'passage') return passage(q, s, o);
+    if (q.kind === 'tvideo') return TV().body(q, s, o);
     return '';
   }
   /* Bài đọc / nghe: đoạn gốc + câu hỏi con, bấm câu thì đoạn liên quan sáng lên, thanh số câu */
@@ -478,13 +492,13 @@
     if (t.dataset.qin === 'open') { s.text = t.value; return true; }
     return false;
   }
-  const stop = () => { stopRec(); };
+  const stop = () => { stopRec(); if (root.App && root.App.tv && root.App.tv.stop) root.App.tv.stop(); };
 
   const qt = {
     LIST, PAGES, SUB, BY_K, BY_CODE, AR_PASS,
     name: (k) => (BY_K[k] ? BY_K[k].name : k),
     code: (k) => (BY_K[k] && BY_K[k].code) || '',
-    owns: (k) => ['ms', 'tf', 'fill', 'dd', 'open', 'hot', 'cat', 'ar', 'passage'].includes(k),
+    owns: (k) => ['ms', 'tf', 'fill', 'dd', 'open', 'hot', 'cat', 'ar', 'passage', 'tvideo'].includes(k),
     /* Câu cho sẵn (s) đã nằm trong phần làm bài, không in thêm ở đầu thẻ */
     ownsS: (k) => ['fill', 'dd', 'hot', 'ar'].includes(k),
     migrate, migrateAll, migrateSessions, fromSpec, fromSpecList, toSpec, toSpecList,
