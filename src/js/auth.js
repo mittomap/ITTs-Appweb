@@ -95,7 +95,7 @@
       const a = accounts().find((x) => x.phone && x.phone === digits(id));
       if (!a) return 'Máy này chưa có tài khoản này. Bạn bấm Tạo tài khoản nhé.';
       if (a.pw !== hash(pw)) return 'Mật khẩu chưa đúng.';
-      if (opt && opt.sk && a.sk !== opt.sk) { a.sk = opt.sk; const L2 = accounts(); L2.forEach((x) => { if (x.id === a.id) x.sk = opt.sk; }); ls(AK, JSON.stringify(L2)); }
+      if (opt && opt.sk && a.sk && a.sk !== opt.sk) { /* tài khoản tạo từ trước ngày có máy chủ: chưa có sk thì chưa gửi gì, thẻ A.tkNote hỏi trước (chính sách bảo mật) */ a.sk = opt.sk; const L2 = accounts(); L2.forEach((x) => { if (x.id === a.id) x.sk = opt.sk; }); ls(AK, JSON.stringify(L2)); }
       if (!who || who === 'thu') moveGuest(a.id);
       go(a.id); return '';
     },
