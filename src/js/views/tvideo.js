@@ -205,7 +205,7 @@
       const g = seg(), t = s.t == null ? from(g) : s.t, all = sum(M.length), k = M.indexOf(g), last = k < 0 ? Math.max(-1, ...M.map((x, n) => (s.ans[x.id] ? n : -1))) : k;
       const x = k < 0 ? sum(last + 1) : sum(k) + Math.max(0, Math.min(lenOf(g), t - from(g))), n = marks.filter((y) => s.ans[y.id]).length;
       $('.tv-prog i').style.width = Math.min(100, x / all * 100) + '%'; $('.tv-time').textContent = k < 0 && !g.ask && lenOf(g) ? T('tvBrTime', 'Giải thích {a} / {b}', { a: mmss(Math.max(0, Math.min(lenOf(g), t - from(g)))), b: mmss(lenOf(g)) }) : mmss(x) + (M.every((y) => to(y) || durOf(y)) ? ' / ' + mmss(all) : '');
-      $('.tv-cnt').textContent = marks.length ? T('tvCnt', '{n}/{t} câu', { n, t: marks.length }) : ''; drawLine();
+      $('.tv-cnt').textContent = marks.length && !(k < 0 && !g.ask && lenOf(g)) ? T('tvCnt', '{n}/{t} câu', { n, t: marks.length }) : ''; drawLine();
     };
     const on = {
       play() { if (!live()) return; wait = false; if (cover.dataset.tvA === 'toggle') { cover.hidden = true; cover.dataset.tvA = 'start'; } if (stage.dataset.ph !== 'play') { if (pl) pl.pause(); return; } /* đang hỏi: bấm vào video không chạy qua mốc */ clearTimeout(tapT); me.want = false; setPlay(true); if (!cue) drawNow(); },
