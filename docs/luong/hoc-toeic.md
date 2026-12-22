@@ -75,7 +75,7 @@ Admin › Kỳ thi › Thông tin kỳ thi › cột **Hiện trên app, trang b
 
 - `A.examList()` (`data/toeic.js`): mọi kỳ thi trong `A.PATHS`, theo thứ tự `COURSE_MAP.examOrder`. Code mới dùng hàm này, **không viết cứng** `['VSTEP', 'APTIS']`. `A.examFormat(ex)`: bảng cấu trúc đề (`VSTEP_FORMAT`, `APTIS_FORMAT`, `TOEIC_FORMAT`).
 - `A.EXAMS[ex].scored`: mục tiêu tính bằng điểm (450, 550...), không phải bậc. Ô mục tiêu ở Hồ sơ, Lộ trình lấy từ `A.targetField()`; mức đầu (450) cũng là một mục tiêu ở trang Khóa học.
-- `A.testExams(A.PRACTICE | A.MOCKS)`: tab kỳ thi ở Luyện tập, Thi thử. TOEIC chưa có đề thì trang hiện `A.testEmpty` (nói rõ vì sao trống), không chuyển sang đề VSTEP.
+- `A.testExams(A.PRACTICE | A.MOCKS)`: tab kỳ thi ở Luyện tập, Thi thử. TOEIC có 4 đề Tổng hợp ở Luyện tập (`data/practice-mix.js`, docs/02 mục 3b), chưa có đề thi thử: Thi thử hiện `A.testEmpty` (nói rõ vì sao trống), không chuyển sang đề VSTEP.
 - Giá riêng: trường `priceBy: { TOEIC: ... }` trong từng gói của `A.APP_PLANS`. Lấy gói qua `A.coursePlans(exam)`, `A.bundlePlans(exam)`, `A.planOf(id, exam)`, `A.planFor(P, exam)`; gói trả về là bản sao nên so bằng `id`. Early bird: kỳ thi có giá riêng được giảm cùng số tiền. Sửa ở admin › Bán hàng › Bảng giá.
 - Nháp admin cũ thiếu TOEIC, `priceBy`: `A.contentFill` tự điền.
 - Đăng ký thi (`views/examreg.js`) mới có VSTEP, APTIS (luật hồ sơ, lệ phí viết riêng); TOEIC chưa có trung tâm thi trong app.
