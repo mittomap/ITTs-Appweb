@@ -53,6 +53,7 @@
     classPerWeek: 3,
     /* Khả năng đạt (%), ước tính, không phải cam kết. Lý do chọn mặc định: docs/02.
        base: người tự học trên app, học đủ giờ app khuyến nghị, nhảy 1 bậc. Giờ có ít hơn giờ cần thì trừ dần (shortK), dư giờ thì cộng ít (extraK, tối đa extraMax). */
+    mHpdCap: 1.5, /* giờ/ngày tối đa dùng để tính số tháng gợi ý (không lấy số giờ quá cao học viên nhập) */
     noMock: ['TOEIC'], /* kỳ thi chưa có đề Thi thử trên app: không tính, không hứa phần luyện đề */
     odds: { base: 80, min: 25, max: 95, jump: 5, shortK: 55, extraK: 15, extraMax: 5, slow: 3, classBonus: 5, noDate: 1.1 },
     /* Cách rút ngắn / tăng khả năng đạt. buy: cách thêm vào đơn ở trang thanh toán (mentor = mã gói Mentor, qty = số buổi lẻ, grade = gói Chấm Mock test).
@@ -60,7 +61,7 @@
        gain: điểm % cộng thêm; notFor: các kỳ thi không áp dụng (vd ['TOEIC']); cut: phần giờ tự học giảm (0.05 = 5%). bundlePlan: khi đang chọn Trọn bộ thì nâng lên gói này thay vì mua riêng */
     addons: [
       /* 22/12/2026 (chuyên gia tuyển sinh + định giá): Mentor gộp một thẻ, chọn Theo buổi / Không giới hạn (cùng grp, opt = nhãn nút, grpName = tên thẻ); 10 buổi giá lẻ (1.200.000đ) gần bằng
-         không giới hạn 3 tháng nên đổi sang combo 5 buổi. why = dòng "khi nào nên chọn". Mục soon không thành thẻ, chỉ là dòng mời nhắn Zalo tư vấn cuối khối (text.soonLine) */
+         không giới hạn 3 tháng nên đổi sang combo 5 buổi. why = dòng "khi nào nên chọn". Mục soon (sắp có) không hiện trên trang */
       { id: 'm5', on: true, name: 'Mentor 5 buổi', grpName: 'Mentor', opt: '5 buổi', why: 'Hợp khi bạn tự học ổn, chỉ cần hỏi vài lần lúc vướng', desc: 'Gọi video hỏi bài, chữa lỗi sai ngay khi vướng', buy: { mentor: 'mt5' }, gain: 3, cut: 0.03, grp: 'mt' },
       { id: 'mu3', on: true, name: 'Mentor không giới hạn 3 tháng', grpName: 'Mentor', opt: 'Không giới hạn 3 tháng', why: 'Hợp khi bạn muốn hỏi bài, chữa lỗi gần như mỗi ngày', desc: 'Hỏi bài, chữa bài ngắn mỗi ngày trong giờ Mentor sẵn sàng', buy: { mentor: 'mu3' }, bundlePlan: 'fullm', gain: 6, cut: 0.08, grp: 'mt' },
       { id: 'mock', on: true, name: 'Chấm, chữa đề thi thử 1-1 (10 bài)', why: 'Hợp khi bạn chưa rõ phần Viết, Nói đang ở mức nào', desc: 'Mentor chấm, chữa trọn đề Viết, Nói 1-1 với bạn', buy: { grade: true }, gain: 8, cut: 0.04, notFor: ['TOEIC'] }, /* TOEIC ở app chỉ Nghe, Đọc: không có bài Viết, Nói để chấm */
@@ -72,7 +73,7 @@
     /* Chữ kết quả: {gio} {can} {co} {tuan} {con} {pct} {thang} {phut} */
     text: {
       ok: 'Kịp thi nếu học {can} mỗi ngày', okWhy: 'Bạn có tối đa {co}, chỉ cần {can} là xong lộ trình, còn khoảng {du} tuần để ôn.',
-      total: 'Có phần thêm: khả năng đạt {goc}% → {pct}%', optBtn: 'Theo gợi ý tối ưu', optOn: 'Đang theo gợi ý tối ưu', optUndo: 'Hoàn tác', foot: 'Tích hay bỏ tùy bạn, tổng tiền và thời gian đổi theo.', soonLine: 'Cần người kèm 1-1?',
+      addTitle: 'Cách tăng khả năng đạt', total: 'Có phần thêm: khả năng đạt {goc}% → {pct}%', optBtn: 'Theo gợi ý tối ưu', optOn: 'Đang theo gợi ý tối ưu', optUndo: 'Hoàn tác',
       noFast: 'Chưa có cho trình độ và cách học này', noClass: 'Chưa mở lớp cho kỳ thi này', noClassHere: 'Lớp mở cho {chang}; chặng của bạn học trên app',
       okEqWhy: 'Học đều {can} mỗi ngày là xong lộ trình, còn khoảng {du} tuần để ôn trước ngày thi.', /* khi giờ khuyến nghị bằng giờ bạn có */
       tight: 'Vừa kịp với {co} mỗi ngày', tightWhy: 'App khuyến nghị {can} để còn tuần ôn; với {co} bạn xong sát ngày thi.', tightEqWhy: 'Học đều {co} mỗi ngày là xong vừa kịp, gần như không còn tuần ôn trước ngày thi.',

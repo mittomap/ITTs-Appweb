@@ -108,16 +108,18 @@
       return { price: Math.max(0, num(a.price, 0)), consult: !num(a.price, 0) };
     };
 
+    /* Khung học WS: có ngày thi thì bằng số tuần tới ngày thi; bán theo tháng mà gói xong trước ngày thi thì bằng hạn gói (Fable 22/12/2026: nhịp khuyến nghị phải khớp số tháng gợi ý) */
+    let WS = W;
     /* Giờ, tuần, khả năng đạt cho một tập addon */
     const run = (B, picks, hp) => {
       const AD = (G.addons || []), on = picks.map((id) => AD.find((a) => a.id === id)).filter(Boolean);
       const cut = on.reduce((m, a) => m * (1 - clamp(num(a.cut, 0), 0, 0.9)), 1);
-      const selfH = (B.appH + B.mockH) * cut, total = selfH + B.gvH, free = Math.max(1, W - Math.min(BUF, Math.floor(W / 4))); /* lịch ngắn thì chừa ít tuần ôn hơn */
+      const selfH = (B.appH + B.mockH) * cut, total = selfH + B.gvH, free = Math.max(1, WS - Math.min(BUF, Math.floor(WS / 4))); /* lịch ngắn thì chừa ít tuần ôn hơn */
       const self = B.cl ? num(B.cl.selfMin, 45) / 60 : 0;
-      const recD = B.cl ? self : W ? clamp(Math.ceil(selfH / (free * DAYS) * 4) / 4, 0.25, 24) : Math.min(hp, 1.5);
-      const useD = B.cl ? self : W ? Math.min(recD, hp) : recD;
+      const recD = B.cl ? self : WS ? clamp(Math.ceil(selfH / (free * DAYS) * 4) / 4, 0.25, 24) : Math.min(hp, 1.5);
+      const useD = B.cl ? self : WS ? Math.min(recD, hp) : recD;
       const weeks = B.cl ? Math.ceil(B.cc.sessions / PW) + Math.ceil(B.mockH * cut / (Math.max(useD, 0.5) * DAYS)) : Math.ceil(selfH / (useD * DAYS));
-      const cover = B.cl ? 1 : W ? hp * DAYS * free / selfH : num(O.noDate, 1.1);
+      const cover = B.cl ? 1 : WS ? hp * DAYS * free / selfH : num(O.noDate, 1.1);
       const lv = Math.max(1, rk(goal) - rk(now));
       let p = O.base - O.jump * (lv - 1) + (cover < 1 ? -O.shortK * (1 - cover) : Math.min(O.extraMax, (cover - 1) * O.extraK)) + (pace === 'slow' ? O.slow : 0) + (B.cl ? O.classBonus : 0);
       if (B.cl && hp < self) p -= O.shortK * (1 - hp / self); /* lớp: không đủ giờ tự học ngoài lớp */
@@ -137,7 +139,7 @@
        (thi sau 1 năm mà 3 tháng là xong thì gợi ý 3 tháng); có ngày thi gần hơn thì lấy tới ngày thi */
     /* Tuần học thật ở nhịp của học viên (tối đa 1,5 giờ/ngày cho gợi ý số tháng): base0.weeks đã giãn theo ngày thi xa nên không dùng (Fable soát 22/12/2026) */
     const wkOwn = Math.ceil((base0.total || 0) / (Math.max(0.25, Math.min(hpd, num(G.mHpdCap, 1.5))) * DAYS) - 1e-9) || base0.weeks;
-    const needM = MO ? clamp(Math.ceil((W ? (wkOwn <= W ? Math.min(W, wkOwn + BUF) : wkOwn) : wkOwn + BUF) / MW - 1e-9), 1, PL.length) : 0; /* bán theo tháng: số tháng gợi ý = đủ tuần cần học (cả tuần ôn) */
+    const needM = MO ? clamp(Math.ceil((W ? (base0.weeks <= W ? Math.min(W, wkOwn + BUF) : base0.weeks) : wkOwn + BUF) / MW - 1e-9), 1, PL.length) : 0; /* có ngày thi và kịp ở số giờ học viên có: không quá ngày thi; trễ: đủ tuần thật ở số giờ học viên có */ /* bán theo tháng: số tháng gợi ý = đủ tuần cần học (cả tuần ôn) */
     /* Gợi ý của app: tích sẵn theo cách học (auto), dừng khi tới autoTo; không tự thêm thứ chưa có, không thêm mục không làm tăng khả năng đạt */
     const autoN = num((G.auto || {})[focus], 0), autoTo = num(G.autoTo, 90);
     const autoOf = (L) => { const auto = [];
@@ -153,10 +155,12 @@
     const sug = MO ? PL[needM - 1] : (fitPL.length ? fitPL : PL).map((p) => { const pk = Array.isArray(ans.picks) ? ans.picks : autoOf(addonList(B, p.id)); return { p, t: costOf(p, pk) }; })
       .sort((a, b) => a.t - b.t || (b.p.bundle ? 1 : 0) - (a.p.bundle ? 1 : 0)).map((x) => x.p)[0] || pickPlan(PL, need0);
     const plan = PL.find((p) => p.id === ans.plan) || sug;
+    if (MO && W && plan && plan.months) WS = Math.min(W, Math.floor(Math.max(plan.months, needM) * MW));
     const L = addonList(B, plan && plan.id);
     const auto = autoOf(L);
-    const own = Array.isArray(ans.picks);
-    const chosen = (own ? ans.picks : auto).filter((id) => L.some((a) => a.id === id));
+    const same = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+    const own = (Array.isArray(ans.picks) && !same(ans.picks.filter((id) => L.some((a) => a.id === id)), auto)) || (!!ans.plan && !!plan && !!sug && plan.id !== sug.id); /* đúng bằng gợi ý thì vẫn là "đang theo gợi ý" */
+    const chosen = (Array.isArray(ans.picks) ? ans.picks : auto).filter((id) => L.some((a) => a.id === id));
     const real = chosen.filter((id) => !(L.find((a) => a.id === id) || {}).soon), soonOn = chosen.filter((id) => !real.includes(id));
     const P = run(B, real, hpd), Ps = soonOn.length ? run(B, chosen, hpd) : null;
     const maxD = Math.max(...(G.hpdOptions || [3]).map(Number), 1);
@@ -190,7 +194,7 @@
     let fitW = 0; if (kind === 'hopeless') fitW = Math.ceil(base0.selfH / (Math.max(hpd, 1) * DAYS)) + BUF;
 
     return {
-      ok: true, exam, goal, now, nowFrom: (LD.find((x) => x[0] === now) || [])[2] || '', pace, focus, hpd, W, days: DAYS, buffer: BUF, hb: HB, hd: HD, perWeek: PW,
+      ok: true, WS, exam, goal, now, nowFrom: (LD.find((x) => x[0] === now) || [])[2] || '', pace, focus, hpd, W, days: DAYS, buffer: BUF, hb: HB, hd: HD, perWeek: PW,
       courses: B.cs.map((c) => ({ id: c.id, sessions: +c.sessions || 0, cls: !!clsOf(c.id), content: !!c.content || !!c.owned, owned: !!c.owned })),
       cls: B.cl ? { cid: B.cl.cid, selfMin: num(B.cl.selfMin, 45), fee: num(B.cl.fee, 0) } : null,
       alt: alt && (() => { const w = run(alt, [], hpd).weeks; return !W || w <= W ? { courses: alt.cs.map((c) => c.id), cls: !!alt.cl, weeks: w, fast: alt !== normal, owned: alt.cs.every((c) => c.owned) } : null; })(),

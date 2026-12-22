@@ -137,7 +137,7 @@
   function road(R) {
     const span = Math.max(R.weeks, R.W || 0) || 1, segs = [];
     const selfAll = R.courses.reduce((s, c) => s + (c.cls ? 0 : c.sessions), 0) || 1, appW = R.weeks * (R.appH / Math.max(1, R.appH + R.mockH));
-    R.courses.forEach((c) => segs.push({ w: c.cls ? Math.ceil(c.sessions / R.perWeek) : appW * c.sessions / selfAll, cls: c.cls ? 'gv' : 'app', t: stg(c.id), d: c.sessions + ' buổi' + (c.owned ? ' · đã có' : c.content ? '' : ' · sắp mở') }));
+    R.courses.forEach((c) => segs.push({ w: c.cls ? Math.ceil(c.sessions / R.perWeek) : appW * c.sessions / selfAll, cls: c.cls ? 'gv' : 'app', t: stg(c.id, c.id === (R.courses[0] || {}).id ? R.nowFrom : ''), d: c.sessions + ' buổi' + (c.owned ? ' · đã có' : c.content ? '' : ' · sắp mở') }));
     if (R.mocks > 0) segs.push({ w: Math.max(0.3, R.weeks - segs.reduce((s, x) => s + x.w, 0)), cls: 'de', t: 'Luyện đề', d: R.mocks + ' đề' }); /* kỳ thi chưa có đề thi thử (GOAL.noMock, vd TOEIC) thì không hứa luyện đề */
     if (R.W > R.weeks) segs.push({ w: R.W - R.weeks, cls: 'free', t: 'Ôn', d: 'dự phòng' });
     const pct = (w) => (w / span * 100).toFixed(2) + '%';
@@ -171,13 +171,13 @@
     const optRow = R.own ? `<button type="button" class="btn btn-sm b-o" data-gbest>${icon.sparkle ? icon.sparkle(14) + ' ' : ''}${esc(X.optBtn || 'Theo gợi ý tối ưu')}</button>`
       : `<span class="gl-opton">${icon.check(14)} ${esc(X.optOn || 'Đang theo gợi ý tối ưu')}</span>${S.undo ? ` <button type="button" class="b-link" data-gundo>${esc(X.optUndo || 'Hoàn tác')}</button>` : ''}`;
     const P = R.plan || {};
-    const soonCourses = R.courses.filter((c) => !c.content).map((c) => stg(c.id)), ownC = R.courses.filter((c) => c.owned).map((c) => stg(c.id));
+    const st1 = (c) => stg(c.id, c.id === (R.courses[0] || {}).id ? R.nowFrom : ''), soonCourses = R.courses.filter((c) => !c.content).map(st1), ownC = R.courses.filter((c) => c.owned).map(st1);
     mEx = R.exam; mGoal = R.goal;
     const MX = R.plans.length, MS = Array.from({ length: MX }, (_, i) => i + 1);
     const planBox = R.byMonth && !R.cls
       ? `${ownC.length ? `<p class="gl-note" style="margin:0 0 8px">Bạn đã có phần lộ trình ${esc(ownC.join(', '))}: gói tháng mở cả lộ trình, hạn đang có được cộng thêm tháng.</p>` : ''}
         ${slider('months', MS, P.months || R.needMonths, fmtM, 'Số tháng học', MS.filter((m) => m === 1 || m === MX || String(G().mMarks || '1, 3, 6, 12').split(',').map((x) => +x).includes(m)).map((m) => [m, m === MX ? m + ' tháng' : String(m)]), R.needMonths)}
-        <p class="gl-note">${esc(fill(X.mNote || 'Gợi ý {goi} tháng: đủ cho lộ trình{toi}. Gói tháng mở cả lộ trình {kythi}; mua càng nhiều tháng càng rẻ, mỗi tháng thêm giảm thêm {buoc}%.', { goi: R.needMonths, toi: R.W && !/^(late|hopeless|classLate)$/.test(R.kind) ? ' tới ngày thi' : '', kythi: R.exam, buoc: +(g.mStep != null ? g.mStep : 2) }))}${P.early && A.early() ? ` <b>${esc(A.early().label)}: giảm thêm ${A.early().moPct}% (${esc(A.money(P.pre))} còn ${esc(A.money(P.price))}).</b>` : ''}${P.off ? ` <b>${esc(fill(X.mSave || '{thang} tháng: tiết kiệm {pct}%', { thang: P.months, pct: P.off }))}</b>` : ''}</p>`
+        <p class="gl-note">${esc(fill(X.mNote || 'Gợi ý {goi} tháng: đủ cho lộ trình{toi}. Gói tháng mở cả lộ trình {kythi}; mua càng nhiều tháng càng rẻ, mỗi tháng thêm giảm thêm {buoc}%.', { goi: R.needMonths, toi: R.W && R.WS >= R.W && !/^(late|hopeless|classLate)$/.test(R.kind) ? ' tới ngày thi' : '', kythi: R.exam, buoc: +(g.mStep != null ? g.mStep : 2) }))}${P.early && A.early() ? ` <b>${esc(A.early().label)}: giảm thêm ${A.early().moPct}% (${esc(A.money(P.pre))} còn ${esc(A.money(P.price))}).</b>` : ''}${P.off ? ` <b>${esc(fill(X.mSave || '{thang} tháng: tiết kiệm {pct}%', { thang: P.months, pct: P.off }))}</b>` : ''}</p>`
       : R.cls
       ? `<div class="sh-list"><div class="sh-opt on"><span class="sh-tx"><b>Lớp có giáo viên ${esc(lvl(R.cls.cid))}</b><small>${R.courses[0].sessions} buổi trực tuyến có giáo viên, ${R.perWeek} buổi mỗi tuần, tự học thêm ${R.cls.selfMin} phút mỗi ngày</small></span><span class="sh-price">${R.cls.fee ? A.money(R.cls.fee) : 'Được tư vấn'}</span></div></div>`
       : !R.plans.length ? `<p class="gl-note">Bạn đã có đủ phần lộ trình ${esc(ownC.join(', '))}, không cần mua thêm. Thêm cách rút ngắn ở trên nếu muốn.</p>`
@@ -257,7 +257,7 @@
       },
       click(b) {
         if (b.dataset.gq) {
-          const q = b.dataset.gq, v = b.dataset.gv; S[q] = /^(hpd|when)$/.test(q) ? +v : v;
+          const q = b.dataset.gq, v = b.dataset.gv; S[q] = /^(hpd|when)$/.test(q) ? +v : v; S.undo = null; /* đổi câu hỏi: hoàn tác cũ không còn nghĩa */
           if (/^(exam|goal|now|nowMode|focus)$/.test(q)) { S.picks = null; S.plan = null; }
           if (q === 'exam') { S.goal = ''; S.now = ''; S.tested = ''; S.tOpen = false; }
           if (q === 'goal') toProfile(S);
@@ -282,7 +282,7 @@
           if (t.checked) { cur = cur.filter((x) => !a.grp || ((G().addons || []).find((y) => y.id === x) || {}).grp !== a.grp); cur.push(k); } else cur = cur.filter((x) => x !== k);
           S.picks = R.addons.map((x) => x.id).filter((x) => cur.includes(x)); S.undo = null; return true; }
         if (t.dataset.gplan) { S.plan = t.dataset.gplan; S.undo = null; return true; }
-        if (t.dataset.gr) { const st = t.dataset.stops.split(',').map(Number), q = t.dataset.gr; if (q === 'months') { S.plan = 'mo:' + st[+t.value]; S.undo = null; } else S[q] = st[+t.value]; setTimeout(() => { const x = document.getElementById('gl-r-' + q); if (x && document.activeElement === document.body) x.focus({ preventScroll: true }); }, 0); return true; }
+        if (t.dataset.gr) { const st = t.dataset.stops.split(',').map(Number), q = t.dataset.gr; if (q === 'months') { S.plan = 'mo:' + st[+t.value]; S.undo = null; } else { S[q] = st[+t.value]; S.undo = null; } setTimeout(() => { const x = document.getElementById('gl-r-' + q); if (x && document.activeElement === document.body) x.focus({ preventScroll: true }); }, 0); return true; }
         if (t.id === 'gl-date') { S.date = t.value; if (weeksOf(S) > 0) toProfile(S); return true; }
         return undefined;
       }
