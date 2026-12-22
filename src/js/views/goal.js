@@ -23,7 +23,7 @@
   const fit = (ex, v) => { const L = A.goalGoals(G(), A.goalData(), ex).map((x) => String(x[0])); return L.includes(String(v)) ? String(v) : String(v) === 'A2' ? L[0] : L[L.length - 1] || String(v); };
   const mineOf = (ex) => { const t = A.targetField(ex); return t.mine ? fit(ex, t.mine) : ''; }; /* đích đã đặt của kỳ thi, '' thì để app tự chọn */
   const S0 = () => { const L = load(), pf = (A.store.get().profile || {}), x = Object.assign({ exam: '', goal: '', nowMode: 'self', now: '', tested: '', whenMode: 'range', when: 10, date: '', hpd: 1.5, pace: 'mid', focus: 'app', picks: null, plan: null, tk: {} }, L); if (!x.tk || typeof x.tk !== 'object') x.tk = {}; /* tk: câu học viên đã tự chọn (tóm tắt gửi tư vấn chỉ ghi các câu này, không ghi mặc định) */
-    if (!L.exam) { const t = A.targetField(); x.goal = t.mine ? fit(t.exam, t.mine) : 'B2'; if (t.mine) { x.exam = t.exam; x.tk.goal = 1; } }
+    if (!L.exam) { const t = A.targetField(); x.goal = t.mine ? fit(t.exam, t.mine) : t.set ? fit(t.exam, t.val) : 'B2'; if (t.mine) { x.exam = t.exam; x.tk.goal = 1; } else if (t.set) x.exam = t.exam; } /* đã mua mà chưa tự chọn đích: mở đúng kỳ thi, đầu ra chặng đã có (TOEIC/APTIS không còn hiện VSTEP B2), không tính là học viên chọn */
     if (!L.exam && pf.examDate && new Date(pf.examDate) > new Date()) { x.whenMode = 'date'; x.date = pf.examDate; x.tk.when = 1; }
     if (x.whenMode === 'range' && !(+x.when > 0)) { x.whenMode = 'none'; x.when = 10; } /* bản lưu cũ: nút Chưa có lịch (when 0) */
     return x; };

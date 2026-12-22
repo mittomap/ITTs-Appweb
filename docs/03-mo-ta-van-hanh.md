@@ -83,7 +83,7 @@ node scripts/qt-them-test.js       # khi sửa 8 dạng câu thêm (src/js/qt-th
 node scripts/cover-test.js         # khi sửa thẻ khóa / ảnh bìa
 node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ảnh ở /tmp/shots)
 node scripts/muc-tieu-test.js      # khi sửa mục tiêu, trang chọn lộ trình, Lộ trình, nhóm đề (~10 giây)
-node scripts/pace-test.js          # khi sửa đo tốc độ học (pace.js)
+node scripts/pace-test.js          # khi sửa đo tốc độ học (pace.js); smoke-test tự gọi (từ 22/12/2026)
 node scripts/rl-test.js            # khi sửa bài Đọc / Nghe (rl.js, practice, mock)
 node scripts/filter-jump-test.js   # khi sửa hàng nút lọc / cách vẽ lại trang (app.js rerender)
 node scripts/para-coverage.js      # sau khi thêm câu Đọc: câu nào chưa nhận được đoạn liên quan (không cần máy chủ)
