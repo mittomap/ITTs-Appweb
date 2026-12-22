@@ -29,7 +29,7 @@
     const row = (x) => `<li><span><b>${esc(x.t)}</b><br><span class="qtr-mute">${esc(x.s)}</span></span><span class="tag ${x.ok ? 'er-t-grn' : x.must ? 'er-t-red' : 'er-t-amb'}">${x.ok ? 'Xong' : x.must ? 'Còn thiếu' : 'Nên xem'}</span><a class="qtr-btn ghost sm" href="${x.go}">Mở</a></li>`;
     return `<div class="qtr-ph"><div><h1>Sẵn sàng mở bán</h1><p class="qtr-mute">${on ? 'App đang ở chế độ bán thật.' : 'App đang ở chế độ dùng thử: khách bấm mua là khóa mở, không thu tiền.'}</p></div></div>
       <section class="qtr-card"><div class="mt-top"><b>Đang bán thật</b><label class="qtr-sw"><input type="checkbox" data-mb="on" ${on ? 'checked' : ''}><i></i><span>${on ? 'Đang bật' : 'Đang tắt'}</span></label></div>
-        <p class="qtr-help">Bật thì app bỏ thanh toán mô phỏng, nút điền thông tin mẫu, tài khoản học viên mẫu và mã giảm 100%. Học viên thấy sau khi bạn xuất bản.</p>
+        <p class="qtr-help">Bật thì app bỏ thanh toán mô phỏng, nút điền thông tin mẫu, tài khoản mẫu và mã giảm 100%. Trang quản trị đăng nhập bằng mật khẩu máy chủ. Học viên thấy sau khi bạn xuất bản.</p>
         ${on && stop.length ? `<p class="qtr-help"><b>Khách chưa tự trả tiền được:</b> còn thiếu ${esc(stop.map((x) => x.t.toLowerCase()).join(', '))}. Nút mua đang mời khách nhắn tư vấn viên.</p>` : ''}</section>
       <section class="qtr-card flush"><div class="qtr-ch"><h2>App tự kiểm</h2><span class="qtr-mute">${L.length - miss.length}/${L.length} việc xong</span></div><ul class="qtr-ul in mb-ul">${L.map(row).join('')}</ul></section>
       <section class="qtr-card flush"><div class="qtr-ch"><h2>Cần người trả lời</h2></div><ul class="qtr-ul in mb-ul">${ASK.map(([q, why, k]) => `<li><span><b>${esc(q)}</b><br><span class="qtr-mute">${esc(why)}</span></span><a class="qtr-btn ghost sm" href="${U().secHref(k)}">Mở</a></li>`).join('')}</ul></section>`;
@@ -37,7 +37,10 @@
   A.admPages = Object.assign(A.admPages || {}, { moban: page });
   document.addEventListener('change', (e) => { const t = e.target; if (!t.dataset || t.dataset.mb !== 'on') return; const W = U().W, v = t.checked;
     const set = () => { (W.RULES = W.RULES || {}).selling = v; A.RULES.selling = v; const n = U().saveKeys(['RULES']); if (n < 0) { A.toast('Trình duyệt hết chỗ lưu nên chưa lưu được.', { type: 'err' }); return; } U().log(v ? 'Bật chế độ bán thật' : 'Tắt chế độ bán thật'); A.toast(v ? 'Đã bật. Bạn xuất bản để học viên thấy.' : 'Đã tắt. Bạn xuất bản để học viên thấy.', 'ok'); U().rerender(); };
-    if (v) return set();
+    if (v) { /* từ lúc bật, trang quản trị đăng nhập bằng mật khẩu máy chủ: máy này phải có mật khẩu đúng rồi mới cho bật, để không tự khóa mình ở ngoài */
+      const url = A.afi && A.afi.api ? A.afi.api() : '', k = localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key') || ''; if (!url) return set();
+      if (!k) { A.toast('Bạn nhập mật khẩu máy chủ ở mục Đơn chuyển khoản trước đã. Khi bán thật, trang này đăng nhập bằng mật khẩu đó.', { type: 'warn', long: true }); return U().rerender(); }
+      t.disabled = true; fetch(url, { method: 'POST', body: new URLSearchParams({ action: 'mentor_ord_list', key: k }) }).then((r) => r.json()).catch(() => ({ error: 'net' })).then((r) => { if (r.ok) { A.auth.adminOk(); return set(); } A.toast(r.error === 'key' ? 'Mật khẩu máy chủ trên máy này chưa đúng. Bạn nhập lại ở mục Đơn chuyển khoản.' : 'Chưa kết nối được máy chủ nên chưa bật được. Bạn thử lại nhé.', { type: 'warn', long: true }); U().rerender(); }); return; }
     A.dialog({ cls: 'dlg-sm', title: 'Quay lại chế độ dùng thử?', html: '<p class="muted">Sau khi xuất bản, ai bấm mua cũng được mở khóa mà không trả tiền.</p>', ok: 'Tắt bán thật', cancel: 'Giữ nguyên' }).then((ok) => { if (ok) set(); else U().rerender(); }); });
   if (U() && U().route() === 'moban') U().rerender();
 })(window.App);

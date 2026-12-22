@@ -60,6 +60,8 @@ function afiAppend(D, list) {
   sh.getRange(sh.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
 }
 function afiPk(v) { v = String(v || ''); return /^[a-z0-9]{4,16}$/.test(v) ? v : ''; } /* dấu của mật khẩu trên máy học viên (A.auth.mark), không phải mật khẩu */
+/* Học viên được cấp lại mật khẩu (tk.gs): bỏ dấu mật khẩu cũ trên các suất của số này, máy đang đăng nhập đúng tài khoản sẽ ghi dấu mới */
+function afiQuen(phone) { var D = afiLoad(); D.G.forEach(function (x) { if (x.ph === phone && x.pk) { x.pk = ''; afiSave(D, 'G', x); } }); }
 function afiGet(L, id) { return L.filter(function (x) { return x.id === id; })[0]; }
 
 /* ---------- Trạng thái, trần ---------- */
@@ -360,8 +362,8 @@ function afiUse(act, p, now) {
     /* Học viên đổi mật khẩu ở máy đang học: khóa mở máy khác đổi theo */
     if (pk0) String(p.codes || '').split(',').slice(0, 20).map(afiCode).forEach(function (c) { var x = D.G.filter(function (y) { return y.c === c; })[0]; if (x && x.pk !== pk0 && (x.devs || []).indexOf(dev) >= 0) { x.pk = pk0; afiSave(D, 'G', x); } });
     /* Đăng nhập trên máy mới (tk.gs): khóa đã theo tài khoản sang, máy này tự được ghi nhận nếu đúng mật khẩu của chủ suất và còn chỗ */
-    if (pk0) String(p.codes || '').split(',').slice(0, 20).map(afiCode).forEach(function (c) { var x = D.G.filter(function (y) { return y.c === c; })[0]; if (x && x.pk === pk0 && x.actAt && !x.offAt && (x.devs || []).indexOf(dev) < 0 && (x.old || []).indexOf(dev) < 0 && x.devs.length < x.snap.devs) { x.devs.push(dev); afiSave(D, 'G', x); } });
-    String(p.codes || '').split(',').slice(0, 20).map(afiCode).forEach(function (c) { var x = D.G.filter(function (y) { return y.c === c; })[0]; if (x && (x.devs || []).indexOf(dev) >= 0) out[c] = afiSt(x, now); else if (x && (x.old || []).indexOf(dev) >= 0) out[c] = x.offAt ? 'off' : 'moved'; else if (!x && (',' + mqProp('AFI_GONE') + ',').indexOf(',' + c + ',') >= 0) out[c] = 'off'; });
+    if (pk0) String(p.codes || '').split(',').slice(0, 20).map(afiCode).forEach(function (c) { var x = D.G.filter(function (y) { return y.c === c; })[0]; if (x && (x.pk === pk0 || (!x.pk && x.ph && x.ph === afiPhone(p.phone))) && x.actAt && !x.offAt && (x.devs || []).indexOf(dev) < 0 && (x.old || []).indexOf(dev) < 0 && x.devs.length < x.snap.devs) { x.pk = pk0; x.devs.push(dev); afiSave(D, 'G', x); } });
+    String(p.codes || '').split(',').slice(0, 20).map(afiCode).forEach(function (c) { var x = D.G.filter(function (y) { return y.c === c; })[0]; if (x && (x.devs || []).indexOf(dev) >= 0) out[c] = afiSt(x, now); else if (x && (x.old || []).indexOf(dev) >= 0) out[c] = x.offAt ? 'off' : 'moved'; else if (x && x.offAt && x.ph && x.ph === afiPhone(p.phone)) out[c] = 'off'; /* khóa sang máy này theo tài khoản: thu hồi thì đóng ở mọi máy */ else if (x && pk0 && x.pk === pk0 && x.actAt && (x.devs || []).length >= x.snap.devs) out[c] = 'devs'; else if (!x && (',' + mqProp('AFI_GONE') + ',').indexOf(',' + c + ',') >= 0) out[c] = 'off'; });
     return { ok: true, st: out };
   }
   var code = afiCode(p.code); if (code.length !== 8) return afiErr('code');

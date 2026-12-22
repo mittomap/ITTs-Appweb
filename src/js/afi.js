@@ -168,8 +168,10 @@
     const W = A.store.get().afiGo; if (W && !A.auth.sample) A.afi.activate(W.c, W.phone, W.cid).then((r) => { if (r.ok && A.rerenderView) A.rerenderView(); });
     { const D = mine(), old = Object.keys(D).filter((c) => isOld(c) && !D[c].off); if (old.length) { old.forEach((c) => { close(c); delete D[c]; }); A.store.save(); if (A.rerenderView) A.rerenderView(); } } /* dọn mã thử đời đầu còn sót trên máy này */
     checkWaits(); report(); const M = mine(), L = Object.keys(M).filter((c) => !M[c].off), st = A.store.get(); if (!L.length || (!force && Date.now() - (st.afiAt || 0) < 216e5)) return Promise.resolve();
-    return send('check', { codes: L.join(','), pk: A.auth.mark(st.profile && st.profile.phone), dev: A.afi.dev() }).then((r) => {
-      if (!r.ok || !r.st) return; A.store.get().afiAt = Date.now(); const gone = L.filter((c) => /^(off|moved)$/.test(r.st[c])); gone.forEach(close); A.store.save();
+    return send('check', { codes: L.join(','), pk: A.auth.mark(st.profile && st.profile.phone), phone: (A.auth.user() || {}).phone || '', dev: A.afi.dev() }).then((r) => {
+      if (!r.ok || !r.st) return; A.store.get().afiAt = Date.now(); /* Hết chỗ máy, hoặc đã chuyển máy khác: tài khoản lưu trên máy chủ (dong-bo.js) thì khóa vẫn thuộc về người học, chỉ thoát máy này; đóng khóa ở đây sẽ lan sang máy đúng */
+      const qua = L.filter((c) => r.st[c] === 'devs' || r.st[c] === 'moved'), U = A.auth.user(); if (qua.length && U && U.sk) { /* còn khóa tự mua thì không đuổi ra */ if (A.account().active.some((i) => !i.afi)) return A.toast(tx('goneDevs'), { type: 'warn', long: true }); A.dialog({ cls: 'dlg-sm', title: 'Tài khoản đang mở trên máy khác', html: `<p class="muted">${A.esc(tx('goneDevs'))}</p>`, ok: 'Đăng xuất máy này' }).then(() => A.auth.logout()); return; }
+      const gone = L.filter((c) => r.st[c] === 'off' || (r.st[c] === 'moved' && !(U && U.sk))); gone.forEach(close); A.store.save();
       if (gone.length) { A.toast(tx(r.st[gone[0]] === 'moved' ? 'goneMoved' : 'goneOff'), { type: 'warn', long: true }); if (A.rerenderView) A.rerenderView(); }
     });
   };

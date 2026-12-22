@@ -1561,9 +1561,12 @@
       <label class="qtr-f"><span>Tài khoản</span><input id="adm-u" class="qtr-in" autocomplete="username" spellcheck="false"></label>
       <label class="qtr-f"><span>Mật khẩu</span>${pwBox('<input id="adm-p" class="qtr-in" type="password" autocomplete="current-password">')}</label>
       ${ADMERR ? `<p class="mq-err" role="alert">${esc(ADMERR)}</p>` : ''}<button class="qtr-btn pri mp-go" type="submit">Đăng nhập</button>
-      ${T.admLoginHint ? A.demoHint(T.admLoginHint, ['#adm-u', '#adm-p']) || `<p class="qtr-mute mp-small">${esc(T.admLoginHint)}</p>` : ''}</form></div>`;
+      ${T.admLoginHint && !A.auth.adminSafe() ? A.demoHint(T.admLoginHint, ['#adm-u', '#adm-p']) || `<p class="qtr-mute mp-small">${esc(T.admLoginHint)}</p>` : ''}</form></div>`;
   }
-  root.addEventListener('submit', (e) => { const f = e.target.closest && e.target.closest('[data-admform]'); if (!f) return; e.preventDefault(); const v = (id) => (root.querySelector('#' + id) || {}).value || ''; const m = A.auth.login(v('adm-u'), v('adm-p'), { adminOnly: true }); if (m) { const u = v('adm-u'); ADMERR = m; render(); const i = root.querySelector('#adm-u'); if (i) i.value = u; const p = root.querySelector(/Mật khẩu/.test(m) ? '#adm-p' : '#adm-u'); if (p) p.focus(); } });
+  root.addEventListener('submit', (e) => { const f = e.target.closest && e.target.closest('[data-admform]'); if (!f) return; e.preventDefault(); const v = (id) => (root.querySelector('#' + id) || {}).value || ''; const u0 = v('adm-u').trim().toLowerCase(), pw = v('adm-p').trim();
+    /* Đang bán thật: hỏi máy chủ, đúng thì máy này dùng luôn mật khẩu đó cho đơn, bài nộp, câu hỏi */
+    if (u0 === 'admin' && pw && A.auth.adminSafe()) { A.busyBtn(fetch(A.afi.api(), { method: 'POST', body: new URLSearchParams({ action: 'mentor_ord_list', key: pw }) }).then((r) => r.json()).catch(() => ({ error: 'net' })).then((r) => { if (r.ok) { localStorage.setItem((A.mq && A.mq.AKEY) || 'itts-mq-key', pw); A.auth.enterAdmin(); return; } ADMERR = r.error === 'key' ? 'Mật khẩu chưa đúng. App đang bán thật nên trang này dùng mật khẩu máy chủ.' : 'Chưa kết nối được máy chủ. Bạn thử lại nhé.'; render(); const i = root.querySelector('#adm-u'); if (i) i.value = u0; }), f.querySelector('button[type=submit], .qtr-btn')); return; }
+    const m = A.auth.login(v('adm-u'), v('adm-p'), { adminOnly: true }); if (m) { const u = v('adm-u'); ADMERR = m; render(); const i = root.querySelector('#adm-u'); if (i) i.value = u; const p = root.querySelector(/Mật khẩu/.test(m) ? '#adm-p' : '#adm-u'); if (p) p.focus(); } });
   /* Màn đăng nhập Cổng Mentor (anh 18/12/2026): chỉ nhập token, thẻ đăng nhập riêng cùng kiểu trang quản trị; dòng gợi ý token dùng thử dưới nút
      (token lấy từ máy chủ qua ping, quản trị đặt ở admin › Tài khoản Mentor; chữ ở Cài đặt Mentor › Chữ, mpTok*) */
   function mpLogin() {

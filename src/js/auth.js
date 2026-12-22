@@ -16,7 +16,7 @@
   const lr = (k) => { try { r0.call(L, k); } catch (e) { /* bỏ qua */ } };
   const sg = (k) => { try { return g0.call(SS, k); } catch (e) { return null; } };
   const sset = (k, v) => { try { s0.call(SS, k, v); } catch (e) { /* bỏ qua */ } };
-  const PASS = '12345';
+  const PASS = '12345', OK = 'itts-ad-ok'; /* OK: lần cuối máy này đăng nhập quản trị bằng mật khẩu máy chủ */
   const BUILTIN = { demo: { id: 'demo', name: 'Học viên mẫu', role: 'student' }, admin: { id: 'admin', name: 'Quản trị', role: 'admin' },
     /* Dùng thử như học viên (khách bấm một nút, 22/12/2026): học viên mẫu riêng, dữ liệu đuôi ~thu, không đăng nhập bằng mật khẩu, không nhớ sang tab mới */
     thu: { id: 'thu', name: 'Bạn dùng thử', role: 'student', trial: true } };
@@ -88,6 +88,8 @@
       const id = String(u || '').trim().toLowerCase(), pw = String(p || '');
       if (!id || !pw) return 'Bạn nhập tài khoản và mật khẩu nhé.';
       if (id === 'demo' && A.selling && A.selling()) return 'Tài khoản mẫu đã tắt. Bạn bấm Tạo tài khoản nhé.';
+      /* Đang bán thật: mật khẩu quản trị là mật khẩu máy chủ (admin.js hỏi máy chủ rồi gọi enterAdmin), mật khẩu mẫu ai cũng biết nên không mở được gì */
+      if (id === 'admin' && this.adminSafe()) return opt && opt.adminOnly ? 'Mật khẩu chưa đúng.' : 'Tài khoản này chỉ dùng ở trang quản trị.';
       if (BUILTIN[id] && !BUILTIN[id].trial) { if (pw !== PASS) return 'Mật khẩu chưa đúng.'; if (opt && opt.adminOnly && id !== 'admin') return 'Trang quản trị cần tài khoản quản trị.'; go(id); return ''; }
       if (opt && opt.adminOnly) return 'Trang quản trị cần tài khoản quản trị.';
       const a = accounts().find((x) => x.phone && x.phone === digits(id));
@@ -97,6 +99,9 @@
       if (!who || who === 'thu') moveGuest(a.id);
       go(a.id); return '';
     },
+    adminSafe: () => !!(A.selling && A.selling() && A.afi && A.afi.api && A.afi.api()),
+    enterAdmin() { ls(OK, String(Date.now())); go('admin'); },
+    adminOk() { ls(OK, String(Date.now())); },
     /* Soát ô nhập khi tạo tài khoản, '' là đúng (hộp đăng nhập gọi trước khi hỏi máy chủ mã kích hoạt) */
     signupErr(f) {
       const name = String(f.name || '').trim(), phone = digits(f.phone), pw = String(f.pass || '');
@@ -109,6 +114,7 @@
     mark(phone, pw) { const a = find(who), h = pw ? hash(String(pw)) : a && a.pw; return h ? hash('afi|' + digits(phone) + '|' + h) : ''; },
     /* Tài khoản lấy từ máy chủ về máy này (js/dong-bo.js): có sẵn thì cập nhật mật khẩu, chưa có thì thêm. Trả về id */
     adopt(f) { const L2 = accounts(), phone = digits(f.phone); let a = L2.find((x) => x.phone === phone); if (!a) L2.push(a = { id: Date.now().toString(36), phone, at: +f.at || Date.now() }); a.name = f.name || a.name || phone; a.pw = hash(String(f.pw)); a.sk = f.sk; delete a.osk; ls(AK, JSON.stringify(L2)); return a.id; },
+    samePw(pw) { const a = find(who); return !!a && a.pw === hash(String(pw)); },
     enter(id) { if (!who || who === 'thu') moveGuest(id); go(id); },
     /* sk: dấu mật khẩu gửi máy chủ; osk: dấu cũ, còn giữ khi máy chủ chưa biết mật khẩu mới */
     setSk(sk, osk, id) { const L2 = accounts(), a = L2.find((x) => x.id === (id || who)); if (!a) return; a.sk = sk; if (osk) { if (!a.osk) a.osk = osk; } else delete a.osk; ls(AK, JSON.stringify(L2)); },
@@ -140,11 +146,13 @@
       const end = '~u' + who, ks = []; for (let i = 0; i < L.length; i++) { const k = L.key(i); if (k && k.slice(-end.length) === end) ks.push(k); }
       ks.forEach(lr); go('');
     },
-    logout() { if (who === 'thu') return this.tryEnd(); go(''); },
+    logout() { if (who === 'thu') return this.tryEnd(); if (who === 'admin') lr(OK); go(''); },
     /* Dùng thử như học viên: vào thì dựng mới dữ liệu mẫu (xóa ~thu cũ), thoát thì xóa ~thu và về khách. Không đụng 'itts-login-last' (tài khoản thật của máy) */
     trial: who === 'thu',
     tryClean() { if (!L) return; const ks = []; for (let i = 0; i < L.length; i++) { const k = L.key(i); if (k && /~thu$/.test(k)) ks.push(k); } ks.forEach(lr); },
     tryStart(to) { if (who && who !== 'thu') return; sset(SK, 'thu'); /* tab khác đang dùng thử thì vào chung, không dựng lại; dữ liệu chỉ xóa khi Thoát */ location.hash = to || '#/'; location.reload(); },
     tryEnd(to) { this.tryClean(); roi = true; sset(SK, ''); location.hash = to || '#/hoc-thu'; location.reload(); }
   };
+  /* Đang bán thật mà phiên quản trị trên máy này vào bằng mật khẩu mẫu, hoặc quá 30 ngày: đăng nhập lại */
+  if (who === 'admin' && !navigator.webdriver) document.addEventListener('DOMContentLoaded', () => setTimeout(() => { if (A.auth.adminSafe() && Date.now() - (+lg(OK) || 0) > 30 * 864e5) A.auth.logout(); }, 0));
 })(window.App = window.App || {});

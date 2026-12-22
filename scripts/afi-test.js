@@ -68,7 +68,7 @@ const rules = () => {
   check(adm('progdel', { id: P }).error && adm('leaddel', { id: L }).error, 'đã cấp suất thì không xóa chương trình, trưởng nhóm');
   g = api('give', { tok: T, prog: P, n: 1 }); const du = g.grants[0]; NOW = 11 * DAY;
   check(api('act', { code: du.c, phone: '0901234562', cid: 'vstep-b1', dev: dev('d') }).error === 'exp' && api('me', { tok: T }).progs[0].left === 1, 'quá hạn mã: không dùng được, trả lại trần'); NOW = 0;
-  adm('revoke', { id: an.id }); check(api('check', { codes: an.c, dev: dev('c') }).st[an.c] === 'off' && !api('check', { codes: an.c, dev: dev('z') }).st[an.c], 'thu hồi suất đang học: app hỏi thì biết, máy lạ hỏi thì không');
+  adm('revoke', { id: an.id }); check(api('check', { codes: an.c, dev: dev('c') }).st[an.c] === 'off' && !api('check', { codes: an.c, dev: dev('z') }).st[an.c], 'thu hồi suất đang học: app hỏi thì biết, máy lạ hỏi thì không'); check(api('check', { codes: an.c, dev: dev('z'), phone: '0901234599' }).st[an.c] === 'off', 'khóa sang máy khác theo tài khoản: thu hồi thì máy đó cũng đóng');
   g = api('give', { tok: T, prog: P2, n: 1 }); const nu = g.grants[0]; k = api('act', { code: nu.c, phone: '0901234563', dev: dev('e') });
   check(k.g.st === 'claim' && api('paid', { code: nu.c, dev: dev('f') }).error === 'dev', 'dưới 100%: chờ thanh toán, máy lạ không báo đã trả được'); k = api('paid', { code: nu.c, dev: dev('e'), ord: 'IT1' }); check(k.g.st === 'act' && k.g.start > 0, 'báo đã thanh toán thì mở');
   { const V = (o) => api('vid', Object.assign({ tok: T, url: 'https://facebook.com/story/1', agree: '1' }, o)); adm('lead', { v: Object.assign({}, adm('admin').leads.find((x) => x.id === L), { vn: 2, vdue: '2027-01-31' }) }); check(api('me', { tok: T }).me.vn === 2, 'đặt số video cần gửi');
