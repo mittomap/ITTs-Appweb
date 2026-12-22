@@ -3602,6 +3602,9 @@ button.afi-prog{cursor:pointer}
 .afi-new li>span{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
 .afi-new small{font-size:13px;color:var(--mute)}
 .afi-new .btn{flex:none}
+.afi-ag{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer}
+.afi-ag input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--red)}
+.afi-new li>.afi-vr{flex-direction:row;align-items:center;flex:none;gap:6px;flex-wrap:nowrap}
 .afi-fr{margin-bottom:10px}
 .afi-code{letter-spacing:.04em;white-space:nowrap}
 .afi-new .afi-code{font-size:17px;user-select:all}

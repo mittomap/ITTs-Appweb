@@ -38,6 +38,8 @@
       leadTok: 'Mã trưởng nhóm', leadBtn: 'Vào trang lấy mã', leadHelp: 'Mã do The Tutors gửi riêng cho bạn. Quên mã thì liên hệ trung tâm để nhận mã mới.',
       errTok: 'Mã trưởng nhóm chưa đúng, hoặc đã được đổi mã mới.', errLocked: 'Quyền cấp suất của bạn đang tạm khóa. Bạn liên hệ trung tâm nhé.', errEnded: 'Quyền cấp suất của bạn đã hết hạn. Bạn liên hệ trung tâm để gia hạn nhé.',
       giveTitle: 'Lấy mã', giveNum: 'Số mã cần lấy', giveMemo: 'Ghi chú (không bắt buộc)', giveMemoNote: 'Chỉ bạn và trung tâm thấy', giveBtn: 'Lấy mã',
+      vidTitle: 'Video review của câu lạc bộ', vidSub: 'Quay màn hình lúc học trên app, kể ngắn cảm nhận thật của bạn, đăng lên story hoặc mạng xã hội rồi dán link vào đây. Bạn che số điện thoại và mã chưa dùng nhé.',
+      vidLabel: 'Link video', vidAgree: 'Mình đồng ý cho The Tutors dùng video này để giới thiệu app, và người có mặt trong video cũng đã đồng ý.', vidBtn: 'Gửi link',
       comTitle: 'Hoa hồng của bạn', comNote: 'Tính {hh}% trên số tiền trung tâm đã nhận. Mã miễn phí thì không có hoa hồng.',
       giveNote: 'Mỗi mã dùng cho một người. Họ mở link, tạo tài khoản là dùng được mã, bạn không cần nhập thông tin của họ.',
       msg: '{clb} gửi bạn mã {loai} khóa {khoa} ({thang} tháng) trên app The Tutors.\nMã của bạn: {ma}\nMở link này bằng Chrome hoặc Safari trên máy bạn dùng để học rồi tạo tài khoản, mã đã điền sẵn: {link}{han}',

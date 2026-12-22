@@ -39,6 +39,10 @@ Anh chốt 22/12/2026: làm sẵn nhưng để tắt; mức % chưa chốt. Bậ
 - Còn phải chuyển = tổng hoa hồng trừ đã chuyển (`cpAmt`). Hoàn tiền sau khi đã chuyển thì thành số âm, cấn trừ lần sau. `compay` so số tiền quản trị đang thấy, lệch thì không ghi.
 - Khi app có phần quản trị xác nhận chuyển khoản QR (tài khoản tự mở): gọi `recv` ở đúng bước đó để khỏi xác nhận hai lần.
 
+## Video review của câu lạc bộ
+
+Ý trong biên bản họp 21/12, anh nhắn ý hay thì cứ dùng (22/12/2026). Form trưởng nhóm có Số video cần gửi (mặc định 1, 0 là không cần) và hạn (`vn`, `vdue`). Trưởng nhóm dán link `https://` và đánh dấu đồng ý (`vid`, `vids[]` trong dữ liệu trưởng nhóm, giữ thời điểm đồng ý `okAt`); admin bấm Duyệt hoặc Cần quay lại ở thẻ trưởng nhóm (`vidset`). Không chặn lấy mã. Không tải video lên máy chủ, chỉ giữ link.
+
 ## Mã đi vào từ đâu
 
 1. **Hộp Tạo tài khoản** (`login.js`): ô "Mã kích hoạt (nếu có)", mở từ link thì điền sẵn. Hỏi máy chủ trước khi tạo tài khoản, mã sai báo ngay tại ô. Tạo xong trang tải lại, `A.afi.takeGo` lấy mã chờ và tự kích hoạt. Đăng nhập từ trang mã cũng vậy.

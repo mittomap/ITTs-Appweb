@@ -91,7 +91,7 @@
 
   /* ---------- Trưởng nhóm ---------- */
   const TK = 'itts-afi-tok';
-  const L = { d: null, err: '', busy: false, prog: '', num: '1', note: '', fe: '', added: null, f: 'all', q: '' };
+  const L = { d: null, err: '', busy: false, prog: '', num: '1', note: '', vu: '', va: false, ve: '', fe: '', added: null, f: 'all', q: '' };
   const tok = () => localStorage.getItem(TK) || '';
   const ST = { 'new': ['amb', 'Chưa kích hoạt'], claim: ['blu', 'Chờ thanh toán'], act: ['grn', 'Đã kích hoạt'], off: ['gray', 'Đã thu hồi'], exp: ['gray', 'Hết hạn mã'] };
   const FIL = [['all', 'Tất cả'], ['fresh', 'Chưa gửi'], ['wait', 'Chưa kích hoạt'], ['act', 'Đã kích hoạt'], ['end', 'Thu hồi, hết hạn']];
@@ -132,9 +132,17 @@
     };
     /* Hoa hồng: máy chủ chỉ gửi com khi quản trị bật */
     const comBox = () => { const c = L.d.com; return c ? `<section class="card pad stack"><h2 class="afi-t">${T('comTitle')}</h2><div class="er-kv"><div><span>Tổng hoa hồng</span><b>${A.money(c.got)}</b></div><div><span>Đã chuyển cho bạn</span><b>${A.money(c.paid)}</b></div><div><span>Chờ trung tâm chuyển</span><b>${A.money(Math.max(0, c.left))}</b></div></div><p class="muted afi-help">${T('comNote', { hh: c.pct })}</p></section>` : ''; };
+    /* Video review: chỉ hiện khi trung tâm đặt số video, hoặc nhóm đã gửi link. Không chặn việc lấy mã */
+    const VST = { 'new': ['amb', 'Chờ xem'], ok: ['grn', 'Đã duyệt'], no: ['gray', 'Cần quay lại'] };
+    const vidBox = () => { const M = L.d.me, V = M.vids || [], ok = V.filter((x) => x.st === 'ok').length; if (!M.vn && !V.length) return '';
+      return `<section class="card pad stack"><div class="row afi-gh"><h2 class="afi-t">${T('vidTitle')}</h2>${M.vn ? `<span class="muted">Đã duyệt ${ok}/${M.vn}${M.vdue && ok < M.vn ? ' · gửi trước ' + esc(M.vdue.split('-').reverse().join('/')) : ''}</span>` : ''}</div><p class="muted afi-help">${T('vidSub')}</p>
+        ${V.length ? `<ul class="afi-new">${V.map((x) => `<li><span><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.u.replace(/^https:\/\/(www\.)?/i, '').slice(0, 60))}</a><small>gửi ${esc(F.dmy(x.at))}</small></span><span class="row afi-vr"><span class="tag er-t-${VST[x.st][0]}">${VST[x.st][1]}</span>${x.st === 'ok' ? '' : `<button type="button" class="btn btn-sm b-link" data-afividx="${esc(x.id)}">Xóa</button>`}</span></li>`).join('')}</ul>` : ''}
+        <form class="stack" data-afiform="vid" novalidate><div class="field${L.ve ? ' er-bad' : ''}"><label for="afi-vu">${T('vidLabel')}</label><input id="afi-vu" type="url" inputmode="url" data-afii="vu" autocomplete="off" placeholder="https://" value="${esc(L.vu)}"></div><label class="afi-ag"><input type="checkbox" id="afi-va"${L.va ? ' checked' : ''}><span>${T('vidAgree')}</span></label>${L.ve ? `<p class="er-err" role="alert">${esc(L.ve)}</p>` : ''}<button type="submit" class="btn b-o afi-go">${T('vidBtn')}</button></form></section>`; };
+    const sendVid = (form) => { L.va = form.querySelector('#afi-va').checked; const u = L.vu.trim(); L.ve = !/^https:\/\/\S{4,}$/i.test(u) ? 'Link cần bắt đầu bằng https:// nhé.' : !L.va ? 'Bạn đánh dấu vào ô đồng ý trước khi gửi nhé.' : ''; if (L.ve) { redraw(); return; }
+      A.busyBtn(lead('vid', { url: u, agree: '1' }).then((r) => { if (r.ok) { L.vu = ''; L.va = false; A.toast('Đã gửi link, trung tâm sẽ xem', 'ok'); } else if (L.d) L.ve = /\s/.test(r.error) ? r.error : F.tx(r.error === 'old' ? 'errOld' : 'errNet'); redraw(); }), form.querySelector('button[type=submit]')); };
     const home = () => { const d = L.d, p = d.progs.length ? cur() : null;
       return `${A.pageHead({ title: esc(d.me.club), sub: `Trưởng nhóm ${esc(d.me.name)}${d.me.until ? ' · lấy mã đến ' + esc(d.me.until.split('-').reverse().join('/')) : ''}`, aside: '<button type="button" class="btn btn-sm b-o" data-afi="out">Thoát</button>' })}
-        ${p ? `<div class="afi-progs"${d.progs.length > 1 ? ' role="radiogroup" aria-label="Chọn chương trình"' : ''}>${d.progs.map((x) => progCard(x, x.id === p.id, d.progs.length > 1)).join('')}</div>${result()}${giveBox(p)}` : `<div class="card empty">${A.cam('think', 72)}<p class="muted">Bạn chưa được giao suất ở chương trình nào. Liên hệ trung tâm để nhận suất nhé.</p></div>`}${comBox()}${list()}`; };
+        ${p ? `<div class="afi-progs"${d.progs.length > 1 ? ' role="radiogroup" aria-label="Chọn chương trình"' : ''}>${d.progs.map((x) => progCard(x, x.id === p.id, d.progs.length > 1)).join('')}</div>${result()}${giveBox(p)}` : `<div class="card empty">${A.cam('think', 72)}<p class="muted">Bạn chưa được giao suất ở chương trình nào. Liên hệ trung tâm để nhận suất nhé.</p></div>`}${comBox()}${vidBox()}${list()}`; };
     const give = () => {
       const p = cur(), n = Math.floor(+L.num), max = L.d.batch || 50; L.fe = n >= 1 ? (n > max ? `Mỗi lần lấy tối đa ${max} mã.` : '') : 'Nhập số mã cần lấy, từ 1 trở lên.';
       if (L.fe) { redraw(); return; }
@@ -151,7 +159,7 @@
     return {
       title: F.tx('leadTitle'), edit: () => '#/tai-tro-duong-dan', soft: true,
       html: () => `<div class="afi-pg stack${L.d ? ' wide' : ''}">${!tok() || errT[L.err] ? login() + contact() : L.d ? home() : L.err ? netBox(L.err, 'reload') : spin('Đang mở trang của bạn…')}</div>`,
-      afiSubmit(m, form) { if (m === 'give') return give();
+      afiSubmit(m, form) { if (m === 'give') return give(); if (m === 'vid') return sendVid(form);
         const v = String((document.getElementById('afi-tok') || {}).value || '').trim().toUpperCase(); L.try = v; localStorage.setItem(TK, v); L.err = ''; L.d = null;
         A.busyBtn(lead('me').then(() => { if (/^(tok|locked|ended)$/.test(L.err)) localStorage.removeItem(TK); else L.try = ''; redraw(); }), form.querySelector('button')); },
       onInput(e) { const k = e.target.dataset.afii; if (!k) return; L[k] = e.target.value;
@@ -163,6 +171,7 @@
         if (k === 'closeres') { L.added = null; return true; }
         if (k === 'copyall') { const G = b.dataset.fresh ? fresh() : L.d.grants.filter((g) => L.added.includes(g.id)); F.copy(G.map((g) => F.show(g.c) + '  ' + F.link(g.c)).join('\n'), 'Đã chép ' + G.length + ' mã'); sent(G); return; }
         if (b.dataset.aficopy) { const g = find(b.dataset.aficopy); F.copy(msg(g), 'Đã chép lời nhắn kèm mã ' + F.show(g.c)); sent([g]); return; }
+        if (b.dataset.afividx) { A.dialog({ title: 'Xóa link này?', html: '<p class="muted">Trung tâm sẽ không thấy link này nữa. Video trên trang của bạn không bị ảnh hưởng.</p>', ok: 'Xóa', cancel: 'Giữ lại', cls: 'dlg-sm' }).then((ok) => { if (ok) lead('viddel', { vid: b.dataset.afividx }).then((r) => { A.toast(r.ok ? 'Đã xóa link' : /\s/.test(r.error) ? r.error : F.tx('errNet'), r.ok ? 'ok' : 'err'); redraw(); }); }); return; }
         if (b.dataset.afiprog) { L.prog = b.dataset.afiprog; L.fe = ''; return true; }
         if (b.dataset.afif) { L.f = b.dataset.afif; return true; }
         if (b.dataset.afidrop) { const g = find(b.dataset.afidrop); A.dialog({ title: 'Thu hồi mã này?', html: `<p class="muted">Mã ${F.show(g.c)} sẽ hết dùng, bạn được trả lại 1 suất.${g.sent ? ' Mã này đã được chép để gửi: nếu có người nhận rồi, họ sẽ không dùng được nữa.' : ''}</p>`, ok: 'Thu hồi', cancel: 'Giữ lại', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; lead('drop', { id: g.id }).then((r) => { A.toast(r.ok ? 'Đã thu hồi mã ' + F.show(g.c) : /\s/.test(r.error) ? r.error : F.tx('errNet'), r.ok ? 'ok' : 'err'); redraw(); }); }); }

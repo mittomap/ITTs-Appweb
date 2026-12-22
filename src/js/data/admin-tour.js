@@ -93,7 +93,7 @@
     S('afi', 'afi-head', 'Tài trợ thành viên', 'Trưởng câu lạc bộ lấy mã gửi thành viên trong số suất bạn đặt, thành viên nhập mã khi tạo tài khoản là vào học. Trang này xem mọi mã đã lấy, thu hồi, hoặc cho thành viên mở trên máy mới. Lần đầu dùng thì nhập mật khẩu Mentor.', 'hi'),
     S('afiprog', 'afi-head', 'Chương trình', 'Đặt khóa được tài trợ, mức giảm, số tháng học, hạn dùng mã. Bấm lưu là có hiệu lực ngay, không cần xuất bản. Suất đã cấp giữ nguyên mức lúc cấp.', 'think'),
     S('aficom', 'afi-head', 'Hoa hồng', 'Đang tắt sẵn. Khi bật, hoa hồng của trưởng nhóm chỉ tính trên số tiền bạn xác nhận đã nhận, mã miễn phí không tính.', 'think'),
-    S('afilead', 'afi-head', 'Trưởng nhóm', 'Thêm trưởng nhóm, đặt số suất tối đa ở từng chương trình. Mã đăng nhập chỉ hiện một lần: chép lời nhắn gửi họ trước khi rời trang.', 'happy'),
+    S('afilead', 'afi-head', 'Trưởng nhóm', 'Thêm trưởng nhóm, đặt số suất tối đa ở từng chương trình. Mã đăng nhập chỉ hiện một lần: chép lời nhắn gửi họ trước khi rời trang. Video review nhóm gửi về cũng duyệt ở đây.', 'happy'),
     S('promos', 'ed-add', 'Tạo mã mới', 'Bấm Thêm, điền mã và mức giảm, nhớ bật Đang nhận mã. Muốn ngừng một mã thì tắt chứ không cần xóa, để còn tra đơn cũ.', 'think'),
 
     /* Early bird */
