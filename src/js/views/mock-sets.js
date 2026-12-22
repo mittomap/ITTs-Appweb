@@ -27,9 +27,9 @@
     return s.docs.map((d) => `<div class="card pad ts-doc">${d.h ? `<b class="ts-doc-h">${esc(d.h)}</b>` : ''}${(d.text || []).map((p) => `<p>${gap(p)}</p>`).join('')}</div>`).join('');
   }
   function audio(s, c) {
-    const label = X(s.items.length > 1 ? 'tsNghe2' : 'tsNghe', { cau: qn(s) }), on = c.playing === s.g, used = c.played[s.g] || 0, left = c.plays - used;
+    const label = X(s.items.length > 1 ? 'tsNghe2' : 'tsNghe', { cau: qn(s) }), on = c.playing === s.g, used = c.played[s.g] || 0, cut = !on && s.g in c.cut, left = c.plays - used + (cut ? 1 : 0);
     if (c.done) return `<div class="mk-tr-audio"><div class="audio"><button class="play${on ? ' on' : ''}" data-play="${s.g}" aria-label="${on ? 'Dừng' : 'Nghe lại'} ${esc(label)}">${on ? icon.stop() : icon.play()}</button><div class="meta"><b>${esc(label)}</b>${on ? 'Đang phát…' : 'Nghe lại không giới hạn'}</div></div><details class="mk-tr"><summary>Xem lời thoại · ${esc(label)}</summary><div class="transcript ts-tr">${lines(s.tr)}</div></details></div>`;
-    return `<div class="audio"><button class="play${on ? ' on' : ''}" data-play="${s.g}" ${left <= 0 || on ? 'disabled' : ''} aria-label="${esc(label)}">${on ? icon.volume ? icon.volume() : icon.headphones() : icon.play()}</button><div class="meta"><b>${esc(label)}</b>${on ? 'Đang phát…' : left > 0 ? X('tsPlay', { n: left }) : X('tsHeard')}</div></div>`;
+    return `<div class="audio"><button class="play${on ? ' on' : ''}" data-play="${s.g}" ${left <= 0 || on ? 'disabled' : ''} aria-label="${esc(label)}">${on ? icon.volume ? icon.volume() : icon.headphones() : icon.play()}</button><div class="meta"><b>${esc(label)}</b>${on ? 'Đang phát…' : cut ? X('tsCut') : left > 0 ? X('tsPlay', { n: left }) : X('tsHeard')}</div></div>`;
   }
   function choice(q, c) {
     const v = c.sel(q), show = c.done || !q.heard;

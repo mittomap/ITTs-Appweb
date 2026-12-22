@@ -103,9 +103,9 @@
       return `<div class="a2-fill" ${qa(si, q, null)}><label for="f${q.n}"><b>${q.n}.</b> ${esc(q.label)}</label><span class="a2-in">${q.pre ? `<span>${esc(q.pre)}</span>` : ''}<input id="f${q.n}" data-fill="${q.n}" value="${esc(v)}" autocomplete="off" spellcheck="false" ${done ? `disabled class="${ok ? 'ok' : 'no'}"` : ''}>${q.suf ? `<span>${esc(q.suf)}</span>` : ''}</span>${done ? `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? '' : 'Đáp án: <b>' + esc(q.ans[0]) + '</b>. '}${esc(q.ex)}</div>` : ''}</div>`;
     }
     function audioBtn(g, text, label, done) {
-      const used = D.played[g] || 0, on = playing === g, left = plays - used;
+      const used = D.played[g] || 0, on = playing === g, cut = !on && D.cut && g in D.cut, left = plays - used + (cut ? 1 : 0);
       if (done) return `<div class="mk-tr-audio"><div class="audio"><button class="play${on ? ' on' : ''}" data-play="${g}" aria-label="${on ? 'Dừng' : 'Nghe lại'} ${esc(label)}">${on ? icon.stop() : icon.play()}</button><div class="meta"><b>${esc(label)}</b>${on ? 'Đang phát…' : 'Nghe lại không giới hạn'}</div></div><details class="mk-tr"><summary>Xem lời thoại · ${esc(label)}</summary><div class="transcript">${esc(text)}</div></details></div>`;
-      return `<div class="audio"><button class="play${on ? ' on' : ''}" data-play="${g}" ${left <= 0 && !on ? 'disabled' : ''} aria-label="Nghe ${esc(label)}">${on ? icon.stop() : icon.play()}</button><div class="meta"><b>${esc(label)}</b>${on ? 'Đang phát…' : left > 0 ? `Bấm để nghe. Còn ${left}/${plays} lượt nghe.` : `Đã nghe đủ ${plays} lượt.`}</div></div>`;
+      return `<div class="audio"><button class="play${on ? ' on' : ''}" data-play="${g}" ${left <= 0 && !on ? 'disabled' : ''} aria-label="Nghe ${esc(label)}">${on ? icon.stop() : icon.play()}</button><div class="meta"><b>${esc(label)}</b>${on ? 'Đang phát…' : cut ? esc(A.UI_TEXT.tsCut || 'Bài nghe bị ngắt, bấm để nghe tiếp') : left > 0 ? `Bấm để nghe. Còn ${left}/${plays} lượt nghe.` : `Đã nghe đủ ${plays} lượt.`}</div></div>`;
     }
     function form(si, P, done) {
       return `<div class="card pad a2-form"><div class="eyebrow">${esc(P.formTitle || 'Notes')}</div>${(P.given || []).map((g) => `<div class="a2-fill given"><label>${esc(g[0])}</label><span class="a2-in"><i>${esc(g[1])}</i></span></div>`).join('')}${P.items.map((q) => fillRow(si, q, done)).join('')}</div>`;
@@ -118,7 +118,7 @@
         if (!(P.text && P.text.length)) return head + au + L;
         return `${head}${au}<div class="exam a2-two" ${A.rl.wrap(K)}>${A.rl.tabs(K, sum(P.items, (q) => did(q, sel(si, q))), sum(P.items, w))}<div class="sticky rl-col-p">${A.rl.passage({ key: K, paras: P.text })}</div><div class="stack rl-col-q">${L}</div></div>`;
       }
-      if (P.type === 'sets') return head + A.mockSets.html(P, { done, plays, playing, au, played: D.played, sel: (q) => sel(si, q), qa: (q) => qa(si, q, null), qh: (q, t) => qh(si, q, t, done, null) });
+      if (P.type === 'sets') return head + A.mockSets.html(P, { done, plays, playing, au, played: D.played, cut: D.cut || {}, sel: (q) => sel(si, q), qa: (q) => qa(si, q, null), qh: (q, t) => qh(si, q, t, done, null) });
       if (P.type === 'cloze') {
         let t = esc(P.text);
         P.items.forEach((q, i) => { const v = sel(si, q); t = t.replace(`(${i + 1}) ___`, `<mark class="a2-gap${v != null ? ' on' : ''}">(${q.n}) ${v != null ? esc(q.opts[v]) : '______'}</mark>`); });
@@ -146,7 +146,7 @@
       const tabs = `<div class="mk-tabs">${S.parts.map((P, i) => { const r = P.items.length ? ` (${P.items[0].n}–${P.items[P.items.length - 1].m || P.items[P.items.length - 1].n})` : ''; return `<button data-tab="${i}" aria-pressed="${t === i}">${esc(P.title)}${r}</button>`; }).join('')}</div>`;
       const nav = S.qs.length ? A.rl.nav((S.parts[t].type === 'sets' ? S.parts[t].items : S.qs).map((q) => { const v = D.ans[si][q.n], has = did(q, v) >= w(q), g = done ? got(q, v) : 0; return { n: no(q), w: w(q), did: did(q, v), got: g, attr: `data-go="${q.part}" data-gon="${q.n}" id="nq${q.n}"`, ans: has, fl: !done && D.fl[si + ':' + q.n], cur: q.part === t, res: done ? (g === w(q) ? 'good' : g ? 'some' : did(q, v) ? 'bad' : 'skip') : null }; }), { hint: done ? 'Bấm số câu để xem lại lời giải.' : 'Bấm số câu để nhảy tới câu đó.' }) : '';
       const n = sum(S.qs, (q) => did(q, D.ans[si][q.n]));
-      const foot = done ? '' : `<div class="mk-foot"><span class="muted">${S.qs.length ? `Đã làm ${n}/${tot(si)} câu` : S.k === 'speaking' ? 'Phần Nói tự luyện theo đồng hồ, câu mẫu hiện sau khi nộp' : 'Phần Viết tự chấm theo tiêu chí và bài mẫu'}</span>${t < S.parts.length - 1 ? `<button class="btn b-o" data-act="nexttab">${esc(S.parts[t + 1].title)} ›</button>` : ''}<button class="btn b-r" data-act="submitsec">${sure ? 'Bấm lần nữa để nộp phần ' + NAMES[S.k] : 'Nộp bài ' + NAMES[S.k]}</button></div>`;
+      const foot = done ? '' : `<div class="mk-foot"><span class="muted">${S.qs.length ? `Đã làm ${n}/${tot(si)} câu` : S.k === 'speaking' ? 'Phần Nói tự luyện theo đồng hồ, câu mẫu hiện sau khi nộp' : 'Phần Viết tự chấm theo tiêu chí và bài mẫu'}</span>${t < S.parts.length - 1 ? `<button class="btn b-o" data-act="nexttab">${esc(S.parts[t + 1].title)} ›</button>` : ''}<button class="btn b-r" data-act="submitsec">${sure ? (S.qs.length && tot(si) > n ? `Còn ${tot(si) - n} câu chưa làm. Bấm lần nữa để nộp` : 'Bấm lần nữa để nộp phần ' + NAMES[S.k]) : 'Nộp bài ' + NAMES[S.k]}</button></div>`;
       return `<div class="stack a2-sec" ${A.rl.wrap(KEY2(si))}>${tabs}${nav}${part(si, S.parts[t], done)}${foot}</div>`;
     }
     function intro() {
@@ -206,8 +206,13 @@
     /* Phát một đoạn nghe; đang thi mà phần là 'sets' thì hết đoạn tự chờ rồi phát đoạn kế. File không mở được: trả lại lượt nghe */
     function hear(g) {
       A.mockSets.clear(au); const at = D.sec;
-      const done = () => { playing = null; const bad = A.tts.failed; if (bad && D.played[g] > 0) { D.played[g]--; save(); } draw(); if (!bad && root && !isDone() && D.sec === at) A.mockSets.ended(au, SX[at].parts, g, D.played, plays, (pi, s) => { if (!root || isDone() || D.sec !== at) return; const mv = pi !== D.tab; D.tab = pi; hear(s.g); draw(!mv); const el = root.querySelector(`[data-set="${s.g}"]`); if (el) el.scrollIntoView({ block: 'center', behavior: A.calm && A.calm() ? 'auto' : 'smooth' }); }); };
-      if (A.tts.play(audioText(g), done, A.tts.EXAM)) { playing = g; D.played[g] = (D.played[g] || 0) + 1; save(); } else A.toast('Trình duyệt này chưa hỗ trợ đọc to.');
+      const done = () => { playing = null; const bad = A.tts.failed; if (bad && D.played[g] > 0 && nua == null) D.played[g]--; if (!bad || nua == null) delete C[g]; save(); draw(); if (!bad && root && !isDone() && D.sec === at) A.mockSets.ended(au, SX[at].parts, g, D.played, plays, (pi, s) => { if (!root || isDone() || D.sec !== at) return; const mv = pi !== D.tab; D.tab = pi; hear(s.g); draw(!mv); const el = root.querySelector(`[data-set="${s.g}"]`); if (el) el.scrollIntoView({ block: 'center', behavior: A.calm && A.calm() ? 'auto' : 'smooth' }); }); };
+      const C = D.cut = D.cut || {}, nua = g in C && !isDone() ? C[g] : null;
+      if (A.tts.play(audioText(g), done, A.tts.EXAM)) {
+        playing = g; if (nua == null) D.played[g] = (D.played[g] || 0) + 1;
+        /* File nghe đang chạy mà tải lại trang, rời trang: nhớ đang nghe tới đâu để nghe tiếp, không mất lượt */
+        const el = A.tts._a; if (el && !isDone()) { C[g] = nua || 0; if (nua) el.currentTime = nua; el.ontimeupdate = () => { if (playing === g && g in C && el.currentTime - C[g] > 0.5) { C[g] = Math.floor(el.currentTime * 10) / 10; save(); } }; } save();
+      } else A.toast('Trình duyệt này chưa hỗ trợ đọc to.');
     }
     const mark = (n, v) => { const el = document.getElementById('nq' + n); if (el) el.classList.toggle('ok', v != null && v !== ''); };
     return {
@@ -237,7 +242,7 @@
         else if (d.play) {
           const g = d.play;
           if (playing === g) { A.tts.stop(); playing = null; }
-          else if ((D.played[g] || 0) < plays || isDone()) { A.tts.stop(); hear(g); }
+          else if ((D.played[g] || 0) < plays || D.cut && g in D.cut || isDone()) { A.tts.stop(); hear(g); }
         }
         else if (d.spk && !isDone()) {
           const [a, b, c] = d.spk.split(':').map(Number), it = SX[a].parts[b].raw[c], el = () => document.getElementById('spk-' + d.spk.replace(/:/g, '-'));

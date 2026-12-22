@@ -152,11 +152,11 @@
                 { id: 'e1', name: 'Lần đầu dùng a / an, nhắc lại dùng the', note: 'Lần đầu nhắc tới: a printer. Nhắc lại: the printer. Âm đầu là nguyên âm: an office.', from: 0, to: 24.64,
                   ask: { kind: 'dd', p: 'Chọn mạo từ cho mỗi ô', s: 'We hired {{1}} assistant last month. {{2}} assistant speaks Japanese.', blanks: [['an', ['a', 'the']], ['The', ['A', 'An']]], ex: 'Lần đầu nhắc tới: an assistant (âm đầu là nguyên âm). Nhắc lại: The assistant.' }, goOk: 'e3', goNo: 'e2' },
                 { id: 'e2', name: 'Xem lại: a hay an?', note: 'Lần đầu: an assistant. Nhắc lại: the assistant. Nghe âm đầu: an hour, a uniform.', from: 24.64, to: 44.72, next: 'e4' },
-                { id: 'e4', name: 'Thêm tính từ thì đặt ở đâu?', note: 'a / an / the + tính từ + danh từ: a new printer, an old printer. Đoạn này lấy từ video của Buổi 1.', src: 'assets/toeic/be-tu-loai.mp4', from: 63.88, to: 73.36, next: 'e3' },
+                { id: 'e4', name: 'Thêm tính từ thì đặt ở đâu?', note: 'Bé Cam nhắc lại một ý ở Buổi 1. Tính từ đứng ngay trước danh từ: a successful meeting, a new office.', src: 'assets/toeic/be-tu-loai.mp4', from: 63.88, to: 73.36, next: 'e3' },
                 { id: 'e3', name: 'Danh từ không đếm được', note: 'Danh từ không đếm được không đi với a, an và không thêm s: some equipment.', from: 44.72, to: 58.4,
                   ask: { kind: 'fill', p: 'Gõ dạng đúng của từ trong ngoặc', s: 'Please send me more {{1}} (information) about the hotel.', blanks: [['information', []]], ex: 'Information không đếm được nên không thêm -s.' }, goOk: 'e6', goNo: 'e5' },
-                { id: 'e5', name: 'Tóm tắt', note: 'Đếm được số ít: cần a, an, the. Không đếm được: không dùng a, an, không thêm -s.', from: 58.4, to: 73.08 },
-                { id: 'e6', name: 'Lời chào cuối bài', note: 'Bạn phân biệt được a, an, the và danh từ không đếm được.', from: 73.08, to: 0 }
+                { id: 'e5', name: 'Tóm tắt', note: 'Đếm được số ít: cần a, an, the. Không đếm được: không dùng a, an, không thêm -s.', from: 58.4, to: 81.48 },
+                { id: 'e6', name: 'Lời chào cuối bài', note: 'Bạn phân biệt được a, an, the và danh từ không đếm được.', from: 81.48, to: 0 }
               ],
               ex: 'Đếm được số ít cần a, an hoặc the. Không đếm được thì không dùng a, an, không thêm -s.' }
           ] },
@@ -203,10 +203,10 @@
                 { id: 't2b', name: 'Đúng cả hai vị trí', note: 'Against the wall và next to the door.', from: 56.4, to: 60.88, next: 't3' },
                 { id: 't3', name: 'Hai mẫu câu hay gặp', note: 'There are two bicycles by the wall. Two bicycles have been parked by the wall. Hai câu cùng tả một tranh.', from: 60.88, to: 79.56,
                   ask: { kind: 'mc', pic: 'toShelf', p: 'Câu nào tả đúng tranh?', opts: ['A. The boxes are being moved.', 'B. Some boxes have been placed on a shelf.', 'C. The shelf is empty.'], a: 1, ex: 'Hộp đã nằm sẵn trên kệ và không có ai trong tranh.' }, goBy: ['t3a', 't3b', 't3c'] },
-                { id: 't3a', name: 'Không ai đang làm việc đó', note: 'Are being moved: đang được chuyển đi, tức là phải có người chuyển. Tranh không có ai.', from: 79.56, to: 88.84, next: 't4' },
-                { id: 't3b', name: 'Đồ vật đã nằm sẵn đó', note: 'Have been placed: đã được đặt sẵn. Đúng với tranh.', from: 88.84, to: 93.64, next: 't4' },
-                { id: 't3c', name: 'Kệ không trống', note: 'Empty là trống, mà trên kệ đang có hộp.', from: 93.64, to: 98.64, next: 't4' },
-                { id: 't4', name: 'Ba bước làm Part 1', note: '1. Nhìn: ai, gì, ở đâu. 2. Nghe động từ và giới từ. 3. Loại câu nói tới thứ không có trong tranh.', from: 98.64, to: 0 }
+                { id: 't3a', name: 'Không ai đang làm việc đó', note: 'Are being moved: đang được chuyển đi, tức là phải có người chuyển. Tranh không có ai.', from: 79.56, to: 88.96, next: 't4' },
+                { id: 't3b', name: 'Đồ vật đã nằm sẵn đó', note: 'Have been placed: đã được đặt sẵn. Đúng với tranh.', from: 88.96, to: 93.76, next: 't4' },
+                { id: 't3c', name: 'Kệ không trống', note: 'Empty là trống, mà trên kệ đang có hộp.', from: 93.76, to: 98.88, next: 't4' },
+                { id: 't4', name: 'Ba bước làm Part 1', note: '1. Nhìn: ai, gì, ở đâu. 2. Nghe động từ và giới từ. 3. Loại câu nói tới thứ không có trong tranh.', from: 98.88, to: 0 }
               ],
               ex: 'Tranh không có người thì cẩn thận với câu có being: đồ vật đang được ai đó làm gì.' }
           ] },

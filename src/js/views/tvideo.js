@@ -77,6 +77,7 @@
   const tv = { ytId, isFile, srcOf, segs, target, okTarget, main, outs, hasOwn, reach, canEnd, err, fresh, partial, grade, answerText, userText, est };
   if (typeof module !== 'undefined' && module.exports) module.exports = tv;
   if (!root.App) return;
+  tv.has = (q) => segs(q).some((g) => srcOf(q, g)); /* đã có video để xem chưa */
   A.tv = tv;
   /* Câu mô tả dưới tên bài: ô Hướng dẫn trống thì dùng câu chung (UI_TEXT.tvDesc); {n} là số điểm tương tác học viên gặp, tự đếm như số chấm trên thanh hành trình */
   tv.desc = (q) => { const M = main(q), n = segs(q).filter((g) => M.has(g.id) && g.ask).length; return String(q.instr || (n ? (A.UI_TEXT || {}).tvDesc || 'Bài học có {n} điểm tương tác đang chờ bạn. Muốn xem lại đoạn nào, bấm vào chấm của đoạn đó trên hành trình ngay bên dưới video.' : '')).replace(/\{n\}/g, n); };

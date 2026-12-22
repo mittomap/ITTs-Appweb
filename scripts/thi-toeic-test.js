@@ -32,6 +32,15 @@ const ok = (c, m, x) => { if (!c) { bad++; console.log('LỖI: ' + m + (x !== un
     else ok(/^10 /.test(R[0]), N + 'bỏ trống hết: điểm thấp nhất', R);
     await p.close();
   }
+  { /* Đang nghe mà tải lại trang: không mất lượt nghe, bấm là nghe tiếp từ chỗ dừng */
+    const q = await b.newPage({ viewport: { width: 390, height: 844 } }); q.on('pageerror', (e) => errs.push('ngắt: ' + e.message));
+    await q.addInitScript(() => { try { sessionStorage.setItem('itts-tour-off', '1'); } catch (e) { /* bỏ qua */ } window.Audio = class { constructor(s) { this.src = s; this.currentTime = 0; window.__a = this; } play() { return Promise.resolve(); } pause() {} }; });
+    await q.goto(BASE + 'index.html'); await q.waitForFunction(() => window.App && App.MOCKS && App.url); await q.evaluate((id) => { localStorage.removeItem('itts-mock-' + id); App.loc.hash = App.url.mock(id); }, ID);
+    await q.waitForSelector('[data-act=start]'); await q.click('[data-act=start]'); await q.click('[data-play]'); await q.evaluate(() => { __a.currentTime = 7; __a.ontimeupdate(); }); await q.reload(); await q.waitForSelector('[data-play]');
+    ok(/bị ngắt/.test(await q.textContent('.audio')) && await q.locator('[data-play]').first().isEnabled(), 'tải lại giữa bài nghe: được nghe tiếp'); await q.locator('[data-play]').first().click(); ok(await q.evaluate(() => __a.currentTime) === 7, 'nghe tiếp đúng chỗ dừng');
+    await q.evaluate(() => __a.onended()); await q.waitForTimeout(150); ok(await q.locator('[data-play]').first().isDisabled(), 'nghe hết rồi thì thôi'); await q.reload(); await q.waitForSelector('[data-play]'); ok(await q.locator('[data-play]').first().isDisabled(), 'nghe hết rồi tải lại: không được nghe thêm');
+    await q.click('[data-act=submitsec]'); ok(/Còn 100 câu chưa làm/.test(await q.textContent('[data-act=submitsec]')), 'nộp khi còn trống: báo số câu chưa làm'); await q.close();
+  }
   const p = await b.newPage({ viewport: { width: 1400, height: 900 } }); p.on('pageerror', (e) => errs.push('admin: ' + e.message)); await p.goto(BASE + 'admin.html'); await p.waitForFunction(() => window.App && App.MOCKS);
   const i = await p.evaluate((id) => App.MOCKS.findIndex((x) => x.id === id), ID); await p.evaluate((i) => { App.loc.hash = '#/soan/thi-thu/' + i + '/0/2/10'; }, i); await p.waitForTimeout(1500);
   const H = await p.evaluate(() => document.body.innerText); ok(/Đề TOEIC/.test(H) && /Các bộ câu/.test(H) && /Lời thoại/.test(H) && /Bộ 11/.test(H), 'trang soạn: mở đúng bộ câu, đủ ô');

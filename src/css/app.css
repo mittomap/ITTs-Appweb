@@ -4577,7 +4577,7 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 @media (max-width:640px){.er-3{grid-template-columns:minmax(0,1fr)}.hz-sk{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 /* Đề thi thử TOEIC: bộ câu (views/mock-sets.js) */
 .ts-auto{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:12px 18px;min-height:62px;position:sticky;top:var(--ts-top,76px);z-index:3}
-@media (max-width:700px){.ts-auto{top:var(--ts-top,124px);padding:10px 14px}}
+@media (max-width:700px){.ts-auto{position:static;padding:10px 14px}} /* điện thoại: thanh đầu bài thi cao thấp tùy phần, thanh này không ghim để khỏi bị che */
 .ts-h{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .ts-h h4{display:none}
 .ts-h .opts{flex:1 1 260px}

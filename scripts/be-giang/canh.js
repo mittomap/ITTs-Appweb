@@ -156,7 +156,10 @@
       if (B.tranh && !dun) { X.tw = tw; X.th = tw * 320 / 452; X.tr = tw + 28; X.tx = BX + 36; X.ty = y + 18; }
       if (B.tranh && !B.lines.length) { X.th = Math.min(350, day1 - y); X.tw = X.th * 452 / 320; X.tx = BX + (BW - X.tw) / 2; X.ty = y; X.z = tu; X.d = []; return X; } /* chỉ có tranh: vẽ to giữa bảng */
       for (let z = tu; z >= den; z -= 2) {
-        const H = B.lines.map((l) => chia(l.T, z, BW - 86 - X.tr - (l.dau ? 66 : 0))), cao = H.reduce((n, h) => n + h.length * z * 1.45, 0) + Math.max(0, H.length - 1) * z * 0.36, chua = hv && !goc && !boHinh ? 146 : 0; let con = day1 - y - cao - chua, dau = y;
+        const Rg = BW - 86 - X.tr, H = B.lines.map((l) => chia(l.T, z, Rg - (l.dau ? 66 : 0)));
+        /* Cạnh tranh: không chẻ đôi ô màu, không tràn mép; tranh càng to thì chữ càng phải gọn */
+        if (X.tr && H.some((h, i) => h.length > (tw > 460 ? 1 : 2) || h.some((r) => rong(r.T, z) > Rg - (B.lines[i].dau ? 66 : 0)) || h.reduce((n, r) => n + r.T.filter((q) => q.k).length, 0) > B.lines[i].T.filter((q) => q.k).length)) continue;
+        const cao = H.reduce((n, h) => n + h.length * z * 1.45, 0) + Math.max(0, H.length - 1) * z * 0.36, chua = hv && !goc && !boHinh ? 146 : 0; let con = day1 - y - cao - chua, dau = y;
         if (B.tranh && dun) { if (con < 190) continue; X.th = Math.min(300, con - 14); X.tw = X.th * 452 / 320; X.tx = BX + (BW - X.tw) / 2; X.ty = y; dau = X.ty + X.th + 4; con = 0; }
         if (con < 0) continue; if (B.tranh && dun) X.h1 = 1; let c = dau + (hv && !goc ? 0 : Math.min(30, con * 0.3)); X.z = z; X.d = H.map((h) => { const Y = h.map((_, j) => c + z * (1.12 + j * 1.45)); c += h.length * z * 1.45 + z * 0.36; return { h, y: Y }; });
         if (hv && !goc) { const tren = c - (H.length ? 0 : z * 0.2), tr = day1 - tren; X.zh = Math.min(170, tr * 0.74, (BW - 90) / (hv * 1.45)); X.yh = tren + tr / 2; } return X;
