@@ -17,12 +17,14 @@ Gõ thẳng `.../ITTs-Appweb/thanh-vien-dac-biet` cũng tới: `404.html` ở g�
 ## Luật (máy chủ kiểm, không dựa vào giao diện)
 
 - **Trần**: mỗi trưởng nhóm có số suất tối đa ở từng chương trình (`caps`); chương trình có thể có thêm tổng chung (`cap`, 0 = không). Suất còn hiệu lực = chưa kích hoạt + chờ thanh toán + đã kích hoạt. Thu hồi hoặc quá hạn chưa dùng thì trả lại trần.
+- **Trưởng nhóm được bán suất** (anh chốt 22/12/2026): app không cấm, không cảnh báo, không viết chữ ngăn việc này. Tiền giữa trưởng nhóm và thành viên nằm ngoài app; trần số suất vẫn giữ.
+- **Không cần admin duyệt danh sách** (anh chốt 22/12/2026): trưởng nhóm cấp là mã dùng được ngay.
 - **Điều khoản chốt lúc cấp** (`snap`: mức giảm, khóa, tháng, hạn, số máy). Sửa chương trình chỉ áp cho suất cấp sau.
 - Một số điện thoại chỉ có một suất còn hiệu lực mỗi chương trình, kể cả khác nhóm.
 - Tạm dừng chương trình, tạm khóa trưởng nhóm chỉ chặn cấp mới; mã đã phát vẫn dùng được. Muốn chặn: **Thu hồi suất chưa dùng** (`leadoff`).
 - Số máy: mỗi trình duyệt là một máy (`itts-afi-dev`). **Cho mở máy mới** (`resetdev`): máy cũ chuyển sang `old`, app ở đó đóng khóa, mở lại link để dùng tiếp.
 - Chương trình, trưởng nhóm đã có suất thì không xóa được, chỉ tắt.
-- Mức 100%: kích hoạt là mở khóa. Dưới 100%: thành gói ảo `afi:<mã>` ở trang thanh toán, hạn học tính từ ngày trả; không cộng dồn Early bird, mã giới thiệu. Giá gốc = Khóa lẻ cùng số tháng, không có thì quy theo gói gần nhất (`A.afi.fullPrice`).
+- Mức 100%: kích hoạt là mở khóa. Dưới 100%: thành gói ảo `afi:<mã>` ở trang thanh toán, hạn học tính từ ngày trả (khóa đang mở dần như TOEIC tính từ ngày mở đủ bài, `A.termInfo`, docs/luong/ban-khoa.md); không cộng dồn Early bird, mã giới thiệu. Giá gốc = Khóa lẻ cùng số tháng, không có thì quy theo gói gần nhất (`A.afi.fullPrice`).
 - Khóa đang còn hạn thì **cộng thêm tháng** (thuộc Trọn bộ thì cộng cho cả bộ, một lần).
 - Mặc định form: 100%, 6 tháng, mã 30 ngày, 3 máy. Trần mặc định 0, phải tự đặt.
 

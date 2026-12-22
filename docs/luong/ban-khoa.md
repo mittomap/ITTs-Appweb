@@ -41,7 +41,7 @@ Module: `A.MODULES`, `A.MODULE_PRICE` ở `views/modules.js`. Được tư vấn
 
 ## Thời hạn khóa đang mở dần
 
-Mặc định hạn tính từ ngày mua. Kỳ thi ghi trong `A.RULES.termOpenEx` (admin › Quy tắc học, hiện là TOEIC) thì hạn tính từ ngày khóa mở đủ bài: `COURSES[].openDate` (admin › Khóa học, ô Ngày mở đủ bài; trống = chưa đủ). Trọn bộ tính từ khóa mở sau cùng của lộ trình. Hàm ở `account.js`: `A.termInfo` (ngày bắt đầu tính), `A.endTx` (chữ hạn dùng), `A.termNote(kỳ thi)` (câu "hạn tính từ..."). Chữ hiện hạn luôn đi qua `A.endTx`, không viết `A.fmtDate(x.end)` cho khóa. Kiểm: `node scripts/term-test.js` (cần cổng 8765).
+Mặc định hạn tính từ ngày mua. Kỳ thi ghi trong `A.RULES.termOpenEx` (admin › Quy tắc học, hiện là TOEIC) thì hạn tính từ ngày khóa mở đủ bài: `COURSES[].openDate` (admin › Khóa học, ô Ngày mở đủ bài; trống = chưa đủ). Trọn bộ tính từ khóa mở sau cùng của lộ trình. Hàm ở `account.js`: `A.termInfo` (ngày bắt đầu tính), `A.endTx` (chữ hạn dùng), `A.termNote(kỳ thi)` (câu "hạn tính từ..."). Chữ hiện hạn luôn đi qua `A.endTx`, không viết `A.fmtDate(x.end)` cho khóa. Kiểm: `node scripts/term-test.js` (cần cổng 8765). Trọn bộ đã mua chỉ xét các khóa có trong đơn đó (thêm khóa vào lộ trình không làm bộ cũ sống lại); nâng cấp từ khóa lẻ đang chờ so từ cùng mốc bắt đầu; `x.wait` thì không nhắc sắp hết hạn; suất bị thu hồi (0 tháng) là hết hạn. Kiểm: `node scripts/term-test.js`.
 
 ## Giá
 
