@@ -289,3 +289,5 @@ body.st-rzing{cursor:col-resize;user-select:none}body.st-rzing iframe{pointer-ev
 /* Điền nhãn trên hình: bấm vào hình để đánh số (qt-them.js) */
 .st-qxmap{max-width:520px;cursor:crosshair}
 .st-hw,.st-fields>.st-row-add.wide,.st-fields>.st-hint.wide{flex:0 0 100%}.st-hw{box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;border-radius:12px;background:var(--soft2)}.st-hw .wide{grid-column:1/-1}.st-hw>.st-btn{justify-self:start}@media (max-width:640px){.st-hw{grid-template-columns:1fr}}
+
+.st-danger{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}

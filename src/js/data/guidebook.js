@@ -313,7 +313,7 @@
           I('Đang chờ xử lý', 'Gồm học viên đang chờ Mentor, đơn chưa xác nhận tiền, sự cố, phản ánh, yêu cầu tư vấn và hồ sơ thi. Bạn bấm một dòng để tới đúng chỗ.', 'dash-todo'),
           I('Menu các mục', 'Các mục được xếp theo việc bạn hay làm, từ Hôm nay, Việc cần xử lý, Nội dung học cho tới Bán hàng, Mentor và Cài đặt. Mỗi khóa, mỗi module có một trang riêng. Chấm màu cạnh tên nghĩa là mục đó có thay đổi chưa xuất bản.', 'nav'),
           I('Hướng dẫn', 'Nhóm Hướng dẫn học viên có Tour học viên và Mẹo lần đầu, là những gì học viên thấy trong app. Nhóm Hướng dẫn nhân sự có Hướng dẫn sử dụng, Tour quản trị & Mentor và Sổ tay bằng ảnh bạn đang đọc. Muốn xem hướng dẫn của trang đang mở, bạn bấm nút dấu hỏi trên thanh trên cùng.', 'help'),
-          I('Việc cần xử lý', 'Ở đây có đơn chuyển khoản, yêu cầu tư vấn, phản ánh của học viên, hồ sơ đăng ký thi, sự cố Mentor báo và câu học viên hay vấp. Số đỏ là số việc mới chưa xử lý.', 'm-consults'),
+          I('Việc cần xử lý', 'Ở đây có đơn chuyển khoản, bài học viên nộp, yêu cầu tư vấn, phản ánh của học viên, hồ sơ đăng ký thi, sự cố Mentor báo và câu học viên hay vấp. Số đỏ là số việc mới chưa xử lý.', 'm-consults'),
           I('Tìm nhanh', 'Bạn gõ tên hoặc số điện thoại học viên, mã đơn, một câu hay tên đề để tới thẳng chỗ đó.', 'search'),
           I('Xem trước bản nháp', 'Bạn bật ô này rồi bấm Mở app để xem đúng bản đang sửa.', 'preview'),
           I('Mở app', 'Mở app học viên ở thẻ mới.', 'openapp'),
@@ -330,7 +330,7 @@
       P(Q, 'Làm quen trang quản trị', 'gioi-han', 'Giới hạn hiện tại và trang Hướng dẫn sử dụng',
         'Bản hiện tại chưa có máy chủ, bạn đọc kỹ các giới hạn trước khi làm việc thật nhé. Khi quên cách làm một việc, bạn mở Sổ tay công việc.', [
           I('Xem lại tour, hiện lại hướng dẫn', 'Bạn xem lại tour chính ở đây. Khi bàn giao cho người mới, bạn bấm Hiện lại mọi hướng dẫn để mỗi trang chạy hướng dẫn như lần đầu.', 'gd-start'),
-          I('Giới hạn hiện tại', 'Bản nháp, phản ánh và hồ sơ thi chỉ nằm trên trình duyệt đang dùng, và bạn xuất bản bằng cách tải file.', 'gd-limits'),
+          I('Giới hạn hiện tại', 'Bản nháp và hồ sơ thi chỉ nằm trên trình duyệt đang dùng, và bạn xuất bản bằng cách tải file.', 'gd-limits'),
           I('Sổ tay công việc', 'Mỗi việc có các bước, nút Mở trang và Chỉ tôi làm.', 'gd-tasks')
         ], '', '#/huong-dan'),
       P(Q, 'Làm quen trang quản trị', 'trang-sua', 'Trang sửa nội dung: bảng, dòng, ô, trạng thái',
@@ -348,8 +348,8 @@
           I('Sửa câu', 'Bạn điền đề, phương án và lời giải thích, rồi bấm chữ cái để chọn đáp án đúng. Câu nào thiếu thông tin sẽ có cảnh báo màu đỏ.', '2|st-form'),
           I('Xem trước như học viên', 'Khung bên phải chạy đúng app của học viên, bạn sửa tới đâu là thấy tới đó.', '2|st-pv'),
           I('Tự lưu nháp, Hoàn tác', 'Trình soạn tự lưu nháp. Nếu lỡ tay, bạn bấm Hoàn tác (Ctrl+Z).', '2|st-status'),
-          I('Xuất bản', 'Khi không còn lỗi, bạn bấm Xuất bản.', '2|st-publish')
-        ], 'Bấm số lỗi cạnh nút Xuất bản để nhảy tới từng câu còn thiếu.', '#/soan/khoa-hoc'),
+          I('Gửi đi xuất bản', 'Khi không còn lỗi, bạn bấm đây để tải file và gửi cho người phụ trách kỹ thuật.', '2|st-publish')
+        ], 'Bấm số lỗi cạnh nút Gửi đi xuất bản để nhảy tới từng câu còn thiếu.', '#/soan/khoa-hoc'),
       P(Q, 'Soạn nội dung', 'dan-handout', 'Dán nhanh cả bài từ handout Word, Excel',
         'Khi đã có handout và muốn đưa vào app thay vì gõ từng câu.', [
           I('Mở đúng phần', 'Trong trình soạn chọn buổi và phần cần thêm.', '1|st-tree'),
@@ -425,7 +425,7 @@
         'Mỗi ngày, khi menu Phản ánh có số đỏ.', [
           I('Lọc theo trạng thái', 'Mặc định hiện phản ánh Mới.', 'rp-filter'),
           I('Bảng phản ánh', 'Mỗi dòng ghi chỗ học viên gặp lỗi và lời mô tả. Nút Sửa câu này mở đúng câu đó trong trình soạn.', 'rp-table'),
-          I('Đổi trạng thái', 'Sửa xong, bạn chọn Đã sửa. Nếu phản ánh không đúng, bạn chọn Bỏ qua.', 'css:.qtr-tbl select, td select')
+          I('Đổi trạng thái', 'Sửa xong, bạn chọn Đã sửa, hoặc bấm Đã sửa ở lời phản ánh ghim đầu trình soạn. Trạng thái dùng chung cho mọi máy quản trị. Nếu phản ánh không đúng, bạn chọn Bỏ qua.', 'css:.qtr-tbl select, td select')
         ], 'Nhớ xuất bản để học viên thấy bản đã sửa.', '#/phan-anh'),
       P(Q, 'Học viên và kỳ thi', 'ho-so-thi', 'Xử lý hồ sơ đăng ký thi',
         'Khi học viên nhắn Zalo nhờ đăng ký thi (menu có số đỏ).', [
