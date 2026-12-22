@@ -14,7 +14,7 @@
   /* 16/12/2026 gộp admin Mentor: các bước này đã bỏ (admin không vào trực nữa), bản tour đã lưu trong admin cũng bỏ theo; bước RESET lấy lại chữ mới */
   A.ADMIN_TOUR_GONE = ['main:m-mteam', 'mentorq:mqh-zoom', 'mentorq:mqh-shift', 'mentorq:mqh-rooms', 'mentorq:mqh-room', 'mentorq:mqh-next', 'mentorq:mqh-today', 'mentorq:mqh-student', 'mentorq:mqh-note', 'mentorq:mqh-ctl', 'mentorq:mqh-dev', 'mentorq:mq-wait', 'mentorq:mq-asks'];
   A.ADMIN_TOUR_RESET = ['main:m-mentorq', 'mentorq:mq-server'];
-  A.ADMIN_TOUR_NEW = ['afi', 'afiprog', 'afilead', 'main:m-courses', 'courses', 'course', 'modhub', 'mtiss', 'demo', 'edit:tabs', 'tourcfg:tabs', 'mteam', 'main:m-consults', 'main:m-RULES', 'mentorq', 'main:m-mentorq', 'mentorq:mq-server', 'mentorq:mq-turns', 'mentorq:mq-rooms', 'mentorcfg'];
+  A.ADMIN_TOUR_NEW = ['afi', 'afiprog', 'afilead', 'aficom', 'main:m-courses', 'courses', 'course', 'modhub', 'mtiss', 'demo', 'edit:tabs', 'tourcfg:tabs', 'mteam', 'main:m-consults', 'main:m-RULES', 'mentorq', 'main:m-mentorq', 'mentorq:mq-server', 'mentorq:mq-turns', 'mentorq:mq-rooms', 'mentorcfg'];
   A.ADMIN_TOUR = [
     /* Tour chính: Tổng quan */
     S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Ở đây bạn soạn và sửa mọi thứ học viên thấy trong app, không cần biết code. Mình dẫn bạn đi một vòng khoảng 2 phút, sau đó mỗi trang lần đầu mở sẽ có hướng dẫn riêng.', 'hi'),
@@ -92,6 +92,7 @@
     /* Tài trợ thành viên */
     S('afi', 'afi-head', 'Tài trợ thành viên', 'Trưởng câu lạc bộ lấy mã gửi thành viên trong số suất bạn đặt, thành viên nhập mã khi tạo tài khoản là vào học. Trang này xem mọi mã đã lấy, thu hồi, hoặc cho thành viên mở trên máy mới. Lần đầu dùng thì nhập mật khẩu Mentor.', 'hi'),
     S('afiprog', 'afi-head', 'Chương trình', 'Đặt khóa được tài trợ, mức giảm, số tháng học, hạn dùng mã. Bấm lưu là có hiệu lực ngay, không cần xuất bản. Suất đã cấp giữ nguyên mức lúc cấp.', 'think'),
+    S('aficom', 'afi-head', 'Hoa hồng', 'Đang tắt sẵn. Khi bật, hoa hồng của trưởng nhóm chỉ tính trên số tiền bạn xác nhận đã nhận, mã miễn phí không tính.', 'think'),
     S('afilead', 'afi-head', 'Trưởng nhóm', 'Thêm trưởng nhóm, đặt số suất tối đa ở từng chương trình. Mã đăng nhập chỉ hiện một lần: chép lời nhắn gửi họ trước khi rời trang.', 'happy'),
     S('promos', 'ed-add', 'Tạo mã mới', 'Bấm Thêm, điền mã và mức giảm, nhớ bật Đang nhận mã. Muốn ngừng một mã thì tắt chứ không cần xóa, để còn tra đơn cũ.', 'think'),
 
@@ -332,6 +333,7 @@
     plans: { name: 'Bảng giá: Gói khóa học', re: R('goi-app'), go: () => '#/goi-app' },
     afi: { name: 'Tài trợ: Suất đã cấp', re: R('tai-tro'), go: () => '#/tai-tro' },
     afiprog: { name: 'Tài trợ: Chương trình', re: R('tai-tro-chuong-trinh'), go: () => '#/tai-tro-chuong-trinh' },
+    aficom: { name: 'Tài trợ: Hoa hồng', re: R('tai-tro-hoa-hong'), go: () => '#/tai-tro-hoa-hong' },
     afilead: { name: 'Tài trợ: Trưởng nhóm', re: R('tai-tro-truong-nhom'), go: () => '#/tai-tro-truong-nhom' },
     promos: { name: 'Mã giới thiệu', re: R('ma-gioi-thieu'), go: () => '#/ma-gioi-thieu' },
     early: { name: 'Early bird', re: R('early-bird'), go: () => '#/early-bird' },

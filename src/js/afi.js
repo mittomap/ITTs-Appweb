@@ -139,9 +139,9 @@
   A.afiPlans = (c) => Object.keys(mine()).filter((k) => live(mine()[k]) && mine()[k].cids.includes(c.id) && !mine()[k].done.includes(c.id)).map((k) => A.afiPlan('afi:' + k, c.exam)).filter(Boolean);
   /* Trang thanh toán gọi sau khi đơn xong */
   A.afi.paid = (lines, oid) => {
-    const M = mine(); lines.forEach((l) => { const R = l.afi && M[l.afi]; if (R) { R.done = [...new Set(R.done.concat(l.cid))]; if (R.cids.every((c) => R.done.includes(c))) R.paid = 1; R.ord = oid; } });
+    const M = mine(); lines.forEach((l) => { const R = l.afi && M[l.afi]; if (R) { if (!R.done.includes(l.cid)) R.amt = (R.amt || 0) + (+l.price || 0); R.done = [...new Set(R.done.concat(l.cid))]; if (R.cids.every((c) => R.done.includes(c))) R.paid = 1; R.ord = oid; } });
     A.store.save(); report();
   };
   /* Báo máy chủ suất đã trả ĐỦ mọi khóa. Mất mạng thì để lại, lần mở app sau gửi tiếp (A.afi.sync), tới khi máy chủ nhận */
-  const report = () => { const M = mine(); Object.keys(M).filter((c) => M[c].paid && !M[c].sent && !M[c].off).forEach((c) => send('paid', { code: c, dev: A.afi.dev(), ord: M[c].ord || '' }).then((r) => { if (r.ok) { M[c].sent = 1; A.store.save(); } })); };
+  const report = () => { const M = mine(); Object.keys(M).filter((c) => M[c].paid && !M[c].sent && !M[c].off).forEach((c) => send('paid', { code: c, dev: A.afi.dev(), ord: M[c].ord || '', amt: M[c].amt || 0 }).then((r) => { if (r.ok) { M[c].sent = 1; A.store.save(); } })); };
 })(window.App);
