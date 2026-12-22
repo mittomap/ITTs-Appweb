@@ -395,3 +395,8 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Không trông vào "làm mờ dần (mask) cả khung": khung hẹp, trên điện thoại nội dung phủ kín nên họa tiết vẫn lọt sau chữ. Mask chỉ dùng để mép vùng họa tiết mềm (khoảng 40-70px).
 - Không bỏ hẳn họa tiết chỉ vì rối: nền trơn làm app chán (anh 18/12/2026). Sửa bằng cách dời họa tiết sang vùng không có chữ.
 - `--bdm` (họa tiết từng bé) khai báo trong `src/css/app.css`; web giới thiệu đọc qua `sync-from-app.js`. Áp dụng cả app, admin, Cổng Mentor và web giới thiệu. Khi audit, chụp cả điện thoại (360px) và chế độ tối, cả khách lẫn học viên.
+
+## 36. Gợi ý, mẹo phải đọc được khi xem lướt (22/12/2026, họp 21/12: "gợi ý quá mờ nhạt")
+- Chữ gợi ý, mẹo dành cho học viên: từ 15px, màu `--ink` hoặc `--ink2`, không dùng `--mute`, không viết hoa cả dòng. Bóng đèn `icon.bulb` màu `--amb`.
+- Dòng gợi ý dẫn tới một việc nên làm (`.wk-hint`: Nên luyện thêm) có nền nhạt `--ambT`, không viền. Ghi chú đi kèm trong thẻ (`.pl-miss`, `.tm-tips`, `.nt-tips`, `.qx-tip`) chỉ đổi cỡ, màu chữ, không thêm nền để mỗi vùng còn một điểm nhấn.
+- Nút dấu hỏi xem cách làm (`.hint-q`) 32px, nền màu nhấn nhạt. CSS: khối "Gợi ý, mẹo dễ thấy hơn" cuối `app.css`.
