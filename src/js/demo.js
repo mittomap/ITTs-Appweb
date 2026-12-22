@@ -198,11 +198,11 @@
         hist: [{ s: 'received', at: at(-6, 9, 5), note: 'Học viên gửi hồ sơ' }, { s: 'registering', at: at(-4, 14, 20), note: 'Trung tâm cập nhật' }, { s: 'registered', at: at(-1, 16, 45), note: 'Trung tâm cập nhật' }] });
       writeL(LS.regs, regs);
     }
-    const SS = A.sessionsOf(A.MAIN_COURSE), s2 = SS[1] || SS[0];
+    const SS = A.sessionsOf(A.MAIN_COURSE), s2 = SS[1] || SS[0], g2 = s2 && s2.parts[0] && (s2.parts[0].pages || []).length > 1 ? 1 : 0; /* phản ánh mẫu phải trỏ vào hoạt động có thật */
     const reps = readL(LS.reports).filter((r) => !r.demo);
     if (s2 && s2.parts[0]) {
       const R = A.REPORT_REASONS || ['Đáp án chưa đúng', 'Giải thích chưa rõ'];
-      reps.push({ id: 'rdemo1', demo: 1, at: at(-3, 20, 40), where: `Buổi ${s2.no} · Phần 1 (${s2.parts[0].name}) · Hoạt động 2`, key: 'VSTEP_SESSIONS', path: [SS.indexOf(s2), 'parts', 0, 'pages', 1], link: A.url.lesson(s2.id, 0), reason: R[2] || R[0], q: '', text: 'Phần giải thích hơi ngắn, em chưa hiểu vì sao loại phương án B.', status: 'new', ed: null });
+      reps.push({ id: 'rdemo1', demo: 1, at: at(-3, 20, 40), where: `Buổi ${s2.no} · Phần 1 (${s2.parts[0].name}) · Hoạt động ${g2 + 1}`, key: 'VSTEP_SESSIONS', path: [SS.indexOf(s2), 'parts', 0, 'pages', g2], link: A.url.lesson(s2.id, 0), reason: R[2] || R[0], q: '', text: 'Phần giải thích hơi ngắn, em chưa hiểu vì sao loại phương án B.', status: 'new', ed: null });
       reps.push({ id: 'rdemo2', demo: 1, at: at(-8, 21, 10), where: `Buổi ${SS[0].no} · Phần 1 (${SS[0].parts[0].name}) · Hoạt động 1`, key: 'VSTEP_SESSIONS', path: [0, 'parts', 0, 'pages', 0], link: A.url.lesson(SS[0].id, 0), reason: R[1] || R[0], q: '', text: 'Câu ví dụ thiếu dấu chấm cuối câu.', status: 'fixed', ed: null });
     }
     writeL(LS.reports, reps);

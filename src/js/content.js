@@ -209,7 +209,7 @@
   try {
     apply(pub);
     A.CONTENT_PUBLISHED = pub;
-    if (preview && !window.ITTS_ADMIN) apply(draft);
+    if (preview && !window.ITTS_ADMIN) { apply(draft); A.draftShown = Object.keys(draft).length; }
     mig();
     prune();
     upcoming();
