@@ -71,7 +71,7 @@
   const purposes = () => String(U('gfPurposes', 'Tốt nghiệp đại học = VSTEP B1 | Công chức, viên chức (thường là bậc 3) = VSTEP B1 | Tốt nghiệp thạc sĩ, giáo viên tiếng Anh = VSTEP B2 | Đi làm ở công ty nước ngoài = TOEIC 550 | Trường hoặc nơi làm yêu cầu APTIS = APTIS B1'))
     .split('|').map((x) => x.split('=')).filter((x) => x.length === 2).map(([l, v]) => { const [ex, goal] = v.trim().split(/\s+/); return [l.trim(), ex, goal || '']; }).filter((x) => GS().goals(x[1]).length);
   const WHEN = () => [[4, U('gfW1', 'Trong 1 tháng')], [8, U('gfW2', '2 tháng')], [13, U('gfW3', '3 tháng')], [26, U('gfW6', '6 tháng')], [52, U('gfW12', '1 năm')], ['none', U('gfWNone', 'Chưa có ngày thi')]];
-  const HPD = () => [[1, U('gfH1', '1 giờ'), U('gxH1s', 'Vừa đi làm, vừa học')], [1.5, U('gfH15', '1,5 giờ'), U('gxH15s', 'Nhiều bạn chọn mức này')], [2, U('gfH2', '2 giờ'), U('gxH2s', 'Nhanh hơn một chút')], [3, U('gfH3', '3 giờ'), U('gxH3s', 'Khi bạn có nhiều thời gian')]];
+  const HPD = () => [[1, U('gfH1', '1 giờ'), U('gxH1s', 'Vừa đi làm, vừa học')], [1.5, U('gfH15', '1,5 giờ'), U('gxH15s', 'Nhiều bạn chọn mức này')], [2, U('gfH2', '2 giờ'), U('gxH2s', 'Nhanh hơn một chút')], [3, U('gfH3', '3 giờ'), U('gxH3s', 'Khi bạn có nhiều thời gian')]].filter((x) => x[0] <= (+(A.GOAL || {}).mHpdCap > 0 ? +A.GOAL.mHpdCap : 3) || x[0] === 1);
   const STEPS = ['exam', 'goal', 'when', 'now', 'hpd'];
   const SKEY = 'itts-gf-step';
   /* Nút Back của trình duyệt, vuốt back trên điện thoại: lùi một câu trong Tư vấn lộ trình, không thoát trang (mỗi câu là một mục lịch sử) */
