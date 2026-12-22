@@ -27,11 +27,40 @@
   A.testExams = (L) => { const has = new Set(L.map(A.examOf)), own = (A.COURSES || []).some((c) => c && c.owned) && A.rule('ownExamsOnly') !== false; return own ? A.myExams(A.examList()) : A.examList().filter((e) => has.has(e) || e === A.startExam()); };
   A.testEmpty = (ex, what) => { const T = (A.UI_TEXT || {}), c = A.COURSES.find((x) => x.exam === ex && x.owned) || A.trialCourse(ex), s = c && A.sessionsOf(c.id)[0];
     return `<div class="card empty">${cam('think', 72)}<h2>${esc(String(T.testEmptyT || 'Chưa có đề {loai} {kythi}').replace('{loai}', what).replace('{kythi}', ex))}</h2><p class="muted">${esc(String(T.testEmptyX || 'Đề {kythi} đang được soạn. Trong lúc chờ, bạn luyện bằng các câu hỏi có sẵn trong video bài học nhé.').replace(/\{kythi\}/g, ex))}</p>${c ? `<a class="btn b-r" href="${s ? A.url.lesson(s.id) : A.url.course(c.id)}">${esc(s ? T.testEmptyB || 'Mở bài học video' : T.testEmptyC || 'Xem lộ trình khóa')}</a>` : ''}</div>`; };
-  /* Ô Trình độ mục tiêu (Hồ sơ, Lộ trình): học viên chỉ học kỳ thi tính điểm (TOEIC) thì chọn mức điểm, còn lại chọn bậc B1, B2, C1 */
-  A.targetField = () => { const p = store.get().profile, own = (A.COURSES || []).filter((c) => c && c.owned), only = own.length && own.every((c) => (A.EXAMS[c.exam] || {}).scored) ? own[0].exam : '';
-    if (!only) return { key: 'target', opts: ['B1', 'B2', 'C1'], val: p.target || 'B2' };
-    const opts = A.pathOf(only).map((id) => A.findCourse(id).target), top = own.filter((c) => c.exam === only).map((c) => c.target).sort((a, b) => a - b).pop();
-    return { key: 'targetScore', opts, val: opts.includes(p.targetScore) ? p.targetScore : opts.includes(top) ? top : opts[0], label: only }; };
+  /* Mục tiêu của học viên (Hồ sơ, Lộ trình, dự đoán đậu, thứ tự đề), lưu riêng từng kỳ thi ở profile.goals = { VSTEP: { v: 'B2', by } }. exam bỏ trống = kỳ thi đang học.
+     by 'self' = tự chọn ở Hồ sơ / Lộ trình, 'ask' = bấm ở trang chọn lộ trình (views/goal.js toProfile). Lần chọn sau cùng được tính,
+     trừ khi chọn kiểu 'ask' thấp hơn đầu ra đã mua (thường là xem thử, hoặc chọn trước rồi mua lên): theo đầu ra đã mua, muốn hạ thì chọn ở Hồ sơ. Chưa chọn: đầu ra cao nhất trong khóa đã mua, chưa mua gì thì B2.
+     profile.target là ô của bản lưu cũ ('B2' là giá trị mặc định nên không tính là học viên chọn).
+     Kỳ thi tính điểm (TOEIC) chọn mức điểm; VSTEP không có đích A2 (A2 là chặng nền của VSTEP). set = biết mục tiêu, mine = học viên đã tự nói ra */
+  A.targetField = (exam) => {
+    const p = store.get().profile, own = (A.COURSES || []).filter((c) => c && c.owned), scored = (e) => !!(A.EXAMS[e] || {}).scored, cur = (A.findCourse(A.myCourse()) || {}).exam || A.startExam();
+    const ex = exam || cur, lv = [...new Set(A.pathOf(ex).map((id) => (A.findCourse(id) || {}).target).filter(Boolean).map(String))];
+    const opts = scored(ex) || ex === 'APTIS' ? lv : ['B1', 'B2', 'C1'], g = (p.goals || {})[ex], ownV = !own.length || own.some((c) => c.exam === 'VSTEP'), old = scored(ex) ? p.targetScore : p.target !== 'B2' && (ex === 'VSTEP' || !ownV) ? p.target : ''; /* ô cũ dùng chung mọi kỳ thi: tính cho VSTEP, chỉ có kỳ thi khác thì tính cho kỳ thi đó */
+    const said = g ? { v: String(g.v), by: g.by } : { v: String(old || ''), by: 'ask' }, ownEx = own.filter((c) => c.exam === ex), top = opts.filter((o) => ownEx.some((c) => String(c.target) === o)).pop() || (ownEx.length ? opts[0] : '');
+    const mine = opts.includes(said.v) ? (said.by !== 'self' && opts.indexOf(top) > opts.indexOf(said.v) ? top : said.v) : '', known = mine || top;
+    return { opts, val: known || (opts.includes('B2') ? 'B2' : opts[0]), set: !!known, mine, exam: ex, label: scored(ex) ? ex : '' };
+  };
+  /* Ô chọn mục tiêu ở Hồ sơ, Lộ trình: học nhiều kỳ thi thì mỗi kỳ thi một ô, có tên kỳ thi. attr: 'data-f' / 'data-pf' */
+  A.targetInputs = (id, attr, label) => {
+    const own = A.examList().filter((e) => A.COURSES.some((c) => c && c.owned && c.exam === e && A.courseAccess(c.id) === 'on')), cur = A.targetField().exam, L = own.length ? own : [cur];
+    return L.map((e, i) => { const t = A.targetField(e), k = id + (i ? '-' + e.toLowerCase() : ''); return `<div class="field"><label for="${k}">${esc(L.length > 1 ? 'Mục tiêu ' + e : label)}</label><select id="${k}" ${attr}="target:${esc(e)}">${t.opts.map((x) => `<option ${x === t.val ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`; }).join('');
+  };
+  /* Học viên đổi thông tin ở Hồ sơ / Lộ trình. Mục tiêu (f = 'target' hoặc 'target:VSTEP') ghi theo kỳ thi, trang chọn lộ trình đang lưu cùng kỳ thi thì đổi theo */
+  A.setProfile = (f, v) => {
+    const p = store.get().profile;
+    if (/^target\b/.test(f)) { const ex = f.split(':')[1] || A.targetField().exam, G = A.goalState; if (G && G.saved().exam === ex && String(G.get().goal) !== String(v)) G.set({ goal: G.fit(ex, v) }); (p.goals = p.goals || {})[ex] = { v: String(v), by: 'self' }; } else p[f] = v;
+    store.save();
+  };
+  /* Đầu ra của chặng đang học trong một kỳ thi (khóa đang học), '' nếu chưa có khóa của kỳ thi đó. Học viên học dần A2, B1, B2 thì đề hợp chặng này lên trước */
+  A.stageOf = (ex) => { const c = A.findCourse(A.myCourse()), own = (A.COURSES || []).filter((x) => x && x.owned && x.exam === ex); if (c && c.exam === ex) return String(c.target || ''); return own.length === 1 ? String(own[0].target || '') : ''; };
+  /* Nhóm đề ở Luyện tập, Thi thử theo đầu ra (không theo khóa: khóa cùng đầu ra chung một nhóm). Chặng đang học đứng đầu, rồi mục tiêu của học viên, rồi các đầu ra đã mua, rồi từ thấp đến cao; chưa rõ mục tiêu thì đầu ra của khóa chính đứng đầu */
+  A.testGroups = (list, ex) => {
+    const by = {}, rest = [], TF = A.targetField(ex), mine = TF.set ? String(TF.val) : '', stage = A.stageOf(ex), main = String((A.findCourse(A.MAIN_COURSE) || {}).target || ''), ord = [...new Set((A.COURSES || []).filter((c) => c && c.exam === ex).map((c) => String(c.target || '')))];
+    list.forEach((T) => { const c = A.findCourse(A.courseOfT(T)), t = c && c.target ? String(c.target) : ''; if (t) (by[t] = by[t] || []).push(T); else rest.push(T); });
+    const own = (t) => (A.COURSES.some((c) => c && c.owned && c.exam === ex && String(c.target) === t) ? 1 : 0), w = (t) => (t === stage ? 3 : t === mine ? 2 : own(t) || (!mine && t === main ? 0.5 : 0));
+    const out = Object.keys(by).sort((a, b) => w(b) - w(a) || ord.indexOf(a) - ord.indexOf(b)).map((t) => ({ id: t, title: A.uiTx('grpGoal', { kythi: ex, dich: t }), sub: t === mine || t === stage ? A.uiTx(t === mine ? 'grpMine' : 'grpNow') + ' · ' : '', list: by[t] }));
+    return rest.length ? out.concat({ id: '_', title: A.uiTx('grpAll'), sub: '', list: rest }) : out;
+  };
   /* Khóa đang học của học viên này: khóa chính (MAIN_COURSE) nếu đã mua, không thì khóa đã mua có bài học, rồi khóa đã mua đầu tiên; chưa mua khóa nào thì '' */
   A.myCourse = () => {
     const own = (A.COURSES || []).filter((c) => c && c.owned); if (!own.length) return '';
@@ -54,7 +83,7 @@
     const c = A.findCourse(cid) || {}, exp = A.courseAccess(cid) === 'exp', it = exp && A.account().items.find((x) => x.cid === cid), nm = A.courseName(c) || 'khóa học';
     const R = (k) => String(A.rule(k) || '').replace(/\{khoa\}/g, nm).replace(/\{ngay\}/g, it ? A.fmtDate(it.end) : '').replace(/\{n\}/g, Math.max(0, A.rule('trialSes')));
     return { title: 'Buổi ' + S.no + ' · ' + S.title, crumb: ['#/khoa-hoc/' + cid, nm], edit: () => '#/quy-tac-hoc',
-      html: () => `<div class="card empty les-lock">${A.cam('think', 88)}<h2>${esc(R(exp ? 'lockExpTitle' : 'lockNoneTitle'))}</h2><p class="muted">${esc(R(exp ? 'lockExpText' : 'lockNoneText'))}</p><div class="row" style="justify-content:center;gap:10px"><button class="btn b-r" data-checkout="${esc(cid)}">${icon.cart(18)} ${exp ? 'Gia hạn khóa' : 'Mua khóa'}</button><a class="btn b-o" href="#/khoa-hoc/${esc(cid)}">Về trang khóa</a></div></div>` };
+      html: () => `<div class="card empty les-lock">${A.cam('think', 88)}<h2>${esc(R(exp ? 'lockExpTitle' : 'lockNoneTitle'))}</h2><p class="muted">${esc(R(exp ? 'lockExpText' : 'lockNoneText'))}</p><div class="row" style="justify-content:center;gap:10px">${exp ? `<button class="btn b-r" data-checkout="${esc(cid)}">${icon.cart(18)} ${esc(R('lockExpBtn'))}</button>` : `<a class="btn b-r" href="${A.url.goal ? A.url.goal(c.exam) : '#/khoa-hoc'}">${esc(R('lockNoneBtn'))}</a>`}<a class="btn b-o" href="#/khoa-hoc/${esc(cid)}">Về trang khóa</a></div></div>` };
   };
   A.sesFree = (id) => { const st = store.get(); return !!st.unlockAll || !!(id && (st.openSes || {})[id]) || A.sesForAll(id); };
   A.sessionUnlocked = (i, S) => { S = S || A.VSTEP_SESSIONS; return !!store.get().unlockAll || i === 0 || !S[i - 1] || A.sesFree(S[i] && S[i].id) || A.sessionStats(S[i - 1]).pct >= A.pass(); };
@@ -102,7 +131,7 @@
     const S = has ? A.sessionsOf(c.id) : [], trial = S.slice(0, Math.max(0, A.rule('trialSes')));
     const t1 = trial.find((s) => !A.sessionStats(s).done);
     if (t1) return Object.assign(sesCard(t1, U('heroNoneSide')), { note: U('heroNone', { khoa: kh }), href: A.url.lesson(t1.id), btn: U('heroNoneBtn', { n: t1.no }), c, none: 1 });
-    return { note: U(trial.length ? 'heroTrialDone' : 'heroNoCourse'), href: '#/khoa-hoc', btn: U('heroPickBtn'), none: 1 };
+    return { note: U(trial.length ? 'heroTrialDone' : 'heroNoCourse'), href: A.url.goal ? A.url.goal(c ? c.exam : A.startExam()) : '#/khoa-hoc', btn: U('heroPickBtn'), none: 1 };
   };
 
   /* ---------- Trang chủ của khách (chưa đăng nhập, src/js/auth.js; anh 18/12/2026) ----------
@@ -206,7 +235,7 @@
             : le > pr ? T('gPlCmp', 'Mua lẻ {n} khóa: từ {gia} (mỗi khóa {thang} tháng riêng).', { n: path.length, gia: A.money(le), thang: L0.months }) : '';
           return `<article class="card pad g-plan"><div class="g-plan-h"><b>${esc(A.planName(p, exam))}</b>${p.best ? A.bestMark() : ''}</div>${A.bundleInc ? A.bundleInc(exam, p, true) : ''}
             <div class="g-plan-i"><div><small>${esc(T('gPlTotal', 'Tổng'))}</small><b>${esc(T('gPlTotalV', '{buoi} buổi', { buoi: tot }))}</b></div><div><small>${esc(T('gPlTerm', 'Hạn dùng'))}</small><b>${esc(p.mentorMonths ? T('gPlTermM', 'Khóa {thang} tháng · Mentor {mentor} tháng, tính khi bạn bắt đầu', { thang: p.months, mentor: p.mentorMonths }) : T('gPlTermV', '{thang} tháng cho cả bộ', { thang: p.months }))}</b></div></div>
-            <p class="muted">${esc(A.priceSub(p, exam).replace(/,?\s*một hạn chung\s*/i, ' '))}</p>
+            <p class="muted">${esc(A.priceSub(p, exam).replace(/,?\s*(?:một hạn chung|dùng chung một thời hạn)\s*/i, ' '))}</p>
             ${cmpTx ? `<p class="g-plan-cmp">${esc(cmpTx)}</p>` : ''}
             <div class="g-plan-f"><span class="g-price">${pr < +p.price ? `<s>${A.money(+p.price)}</s>` : ''}<b>${A.money(pr)}</b></span><button class="btn ${p.best ? 'b-r' : 'b-o'}" data-checkout="${esc(path[0])}" data-plan="${esc(p.id)}">${icon.cart(16)} ${esc(T('gPlanBtn', 'Chọn gói'))}</button></div></article>`; }).join('')}</div>
         <p class="muted g-note">${esc(T('gPlansNote', 'Bạn bấm Chọn gói để xem đơn và chỉ cần đăng nhập hoặc tạo tài khoản khi thanh toán. Thời hạn tính từ ngày mua.').replace('thời hạn tính từ ngày mua', A.termByOpen(exam) ? A.termNote(exam) : 'thời hạn tính từ ngày mua'))}</p></section>` : '';
@@ -316,7 +345,7 @@
       </div>
       ${owns ? `<section class="stack">
         <div class="sec-h"><h2>Khóa học của bạn</h2><a class="muted" style="font-size:14px" href="#/khoa-hoc">Xem tất cả</a></div>
-        ${A.COURSES.some((c) => c.owned) ? `<div class="grid g-2">${A.COURSES.filter((c) => c.owned).map((c) => A.courseCard(c)).join('')}</div>` : `<div class="card empty">${cam('hi', 72)}<p class="muted">${esc(U2('fHomeEmpty', 'Bạn chưa có khóa học nào. Để học tiếp sau buổi học thử, bạn chọn khóa theo kỳ thi và mức cần đạt nhé.'))}</p><a class="btn b-r" href="#/khoa-hoc">Xem các khóa học</a></div>`}
+        ${A.COURSES.some((c) => c.owned) ? `<div class="grid g-2">${A.COURSES.filter((c) => c.owned).map((c) => A.courseCard(c)).join('')}</div>` : `<div class="card empty">${cam('hi', 72)}<p class="muted">${esc(U2('fHomeEmpty', 'Bạn chưa mua khóa nào. Để học tiếp sau buổi học thử, bạn chọn lộ trình theo mục tiêu nhé.'))}</p><a class="btn b-r" href="${A.url.goal ? A.url.goal(A.startExam()) : '#/khoa-hoc'}">${esc(A.uiTx('heroPickBtn'))}</a></div>`}
       </section>` : ''}
       ${mineMods.length && A.gModsSection ? A.gModsSection(mineMods, U2('mineMods', 'Module luyện thêm'), U2('mineModsSub', 'Bạn thử được ngay tại đây. Giá {gia} một module, dùng kèm khóa học còn hạn.').replace('{gia}', A.money(A.MODULE_PRICE || 0))) : ''}`;
     },
@@ -590,34 +619,34 @@
         /* Sắp lại 16/12/2026 theo điều học viên cần biết nhất (docs/02): 1) Tổng quan: tỷ lệ đậu, khóa, thi thử, chuỗi ngày, XP;
            2) Cần luyện thêm: điểm mạnh, yếu theo dạng câu (kèm gợi ý luyện) cạnh kỹ năng trong bài học của khóa; 3) Thói quen: XP 7 ngày, nhịp học; 4) Lịch sử */
         /* Điểm luyện tập TB chỉ tính đề của kỳ thi khóa đang chọn; quy ra bậc chỉ với VSTEP */
-        const exP = (owned.find((x) => x.id === cid) || {}).exam || A.myExams(A.examList())[0], exOf = (t) => { const T = A.PRACTICE.find((x) => x.id === t.id); return T ? A.examOf(T) : 'VSTEP'; };
-        const pt = st.tests.filter((t) => t.skill !== 'mock' && exOf(t) === exP);
+        const exP = (owned.find((x) => x.id === cid) || {}).exam || A.startExam(), exOf = (t) => { const T = A.PRACTICE.find((x) => x.id === t.id); return T ? A.examOf(T) : 'VSTEP'; };
+        const pt = st.tests.filter((t) => t.skill !== 'mock' && exOf(t) === exP), hasP = A.PRACTICE.some((x) => A.examOf(x) === exP), hasM = A.MOCKS.some((x) => A.examOf(x) === exP); /* kỳ thi chưa có đề (TOEIC học bằng video): không hiện ô điểm luyện tập, thi thử, lối sang Luyện tập */
         const sc = pt.filter((t) => t.score10 != null), avg = sc.length ? sc.reduce((a, t) => a + t.score10, 0) / sc.length : null;
         const tabs = owned.length > 1 ? `<div class="pg-ctabs" role="tablist" aria-label="Chọn khóa">${owned.map((x) => `<button role="tab" data-pc="${x.id}" aria-selected="${x.id === cid}">${esc(A.courseName(x))}</button>`).join('')}</div>` : '';
-        let kC = `<div class="card kpi"><small>Khóa học</small><b>—</b><small>Bạn chưa sở hữu khóa nào</small></div>`, kM = '', skills = '';
+        let kC = '', kM = '', skills = '';
         if (c) {
           const S = courseSessions(c), done = S.filter((s) => A.sessionStats(s).done).length, tot = c.sessions, pct = Math.round(done / tot * 100);
           const mocks = st.tests.filter((t) => { if (t.skill !== 'mock' || t.score10 == null) return false; const M = A.MOCKS.find((x) => x.id === t.id); return M ? A.examOf(M) === c.exam : c.exam === 'VSTEP'; });
           kC = `<div class="card kpi"><small>Hoàn thành ${esc(A.courseName(c))}</small><b>${pct}%</b><div class="bar"><i style="width:${pct}%"></i></div><small>${done}/${tot} buổi${S.length ? '' : ' · bài học đang soạn'}</small></div>`;
-          kM = `<div class="card kpi"><small>Thi thử ${c.exam} gần nhất</small><b>${mocks.length ? mocks[0].score10.toFixed(1) : '—'}</b><small>${mocks.length ? mocks.length + ' lần thi' : 'Chưa thi lần nào'}</small></div>`;
+          if (hasM) kM = `<div class="card kpi"><small>Thi thử ${c.exam} gần nhất</small><b>${mocks.length ? mocks[0].score10.toFixed(1) : '—'}</b><small>${mocks.length ? mocks.length + ' lần thi' : 'Chưa thi lần nào'}</small></div>`;
           skills = `<section class="card pad stack pg-sk"><h3 class="pg-h3">Kỹ năng trong bài học ${esc(A.courseName(c))}</h3><p class="muted pg-note">Tỷ lệ hoạt động bạn làm đúng trong các buổi của khóa.</p>${S.length ? skillRows(lessonSkill(S)) : '<p class="muted">Khóa này chưa mở buổi nào. Số liệu sẽ hiện khi bạn bắt đầu học.</p>'}</section>`;
         }
-        const kP = `<div class="card kpi"><small>Điểm luyện tập ${esc(exP)} trung bình</small><b>${avg == null ? '—' : avg.toFixed(1)}</b><small>${avg == null ? 'Chưa làm đề nào' : (exP !== 'VSTEP' ? '' : (/^Chưa/.test(A.vstepLevel(avg)) ? A.vstepLevel(avg) : 'Tương đương ' + A.vstepLevel(avg)) + ' · ') + pt.length + ' đề'}</small></div>`;
+        const kP = !hasP ? '' : `<div class="card kpi"><small>Điểm luyện tập ${esc(exP)} trung bình</small><b>${avg == null ? '—' : avg.toFixed(1)}</b><small>${avg == null ? 'Chưa làm đề nào' : (exP !== 'VSTEP' ? '' : (/^Chưa/.test(A.vstepLevel(avg)) ? A.vstepLevel(avg) : 'Tương đương ' + A.vstepLevel(avg)) + ' · ') + pt.length + ' đề'}</small></div>`;
         /* Tỷ lệ đậu chỉ tính cho VSTEP (A.passOdds): khóa APTIS thì không hiện. Tab khóa nằm ngay trên các ô nó điều khiển, tách khỏi ô tỷ lệ đậu (theo trình độ mục tiêu ở Hồ sơ) */
-        const odds = A.oddsBlock && (!c || c.exam === 'VSTEP') ? A.oddsBlock() : '';
-        const fresh = !st.tests.length && !Object.keys(st.lessons || {}).length;
+        const odds = A.oddsBlock && exP === 'VSTEP' ? A.oddsBlock() : '';
+        const s1 = A.sessionsOf(cid || A.myCourse() || A.MAIN_COURSE)[0], fresh = !st.tests.length && !Object.keys(st.lessons || {}).length;
         return `
         <section class="stack pg-sec"><div class="sec-h"><h2>Tổng quan</h2></div>
           <div class="pg-top${odds ? '' : ' no-odds'}">${odds ? `<div class="card pad pg-odds">${odds}</div>` : ''}<div class="kpis pg-kpis">${tabs ? `<div class="pg-kt"><span class="muted">Khóa:</span>${tabs}</div>` : ''}${kC}${kM}${kP}
             <button class="card kpi kpi-btn" data-streak><small>Chuỗi ngày học <span class="kpi-ic" style="color:var(--org)">${icon.flame(14)}</span></small><b>${store.streak()} ngày</b><small>Bấm để xem lịch</small></button></div></div></section>
-        <section class="stack pg-sec"><div class="sec-h"><h2>Cần luyện thêm</h2><a class="muted" style="font-size:14px" href="#/luyen-tap">Mở Luyện tập</a></div>
-          ${fresh ? `<div class="card empty">${cam('think', 64)}<p class="muted">Bạn chưa có số liệu nào. Sau khi bạn học buổi đầu tiên hoặc làm một đề luyện, app sẽ chỉ ra dạng câu và kỹ năng cần luyện thêm.</p><div class="row" style="justify-content:center;gap:8px"><a class="btn b-r" href="${A.url.lesson((A.sessionsOf(A.myCourse() || A.MAIN_COURSE)[0] || {}).id || '')}">Học buổi 1</a><a class="btn b-o" href="#/luyen-tap">Làm đề luyện</a></div></div>` : `<div class="pg-two">${A.weakCard && A.myExams(A.examList()).includes('VSTEP') ? A.weakCard() : ''}${skills}</div>`}</section>
+        <section class="stack pg-sec"><div class="sec-h"><h2>Cần luyện thêm</h2>${hasP ? '<a class="muted" style="font-size:14px" href="#/luyen-tap">Mở Luyện tập</a>' : ''}</div>
+          ${fresh ? `<div class="card empty">${cam('think', 64)}<p class="muted">${esc(A.uiTx(!hasP ? 'progFreshLes' : 'progFresh'))}</p><div class="row" style="justify-content:center;gap:8px">${s1 ? `<a class="btn b-r" href="${A.url.lesson(s1.id)}">Học Buổi 1</a>` : ''}${hasP ? `<a class="btn ${s1 ? 'b-o' : 'b-r'}" href="#/luyen-tap">Làm đề luyện</a>` : ''}</div></div>` : `<div class="pg-two">${A.weakCard && A.myExams(A.examList()).includes('VSTEP') ? A.weakCard() : ''}${skills}</div>`}</section>
         <section class="stack pg-sec"><div class="sec-h"><h2>Thói quen học</h2><span class="muted" style="font-size:13px">Chung cho mọi khóa</span></div>
           <div class="pg-two"><section class="card pad stack pg-xp"><div class="row"><h3 class="pg-h3">XP 7 ngày qua</h3><button class="b-link pg-xpbtn" data-xp>Hôm nay ${store.todayXP()}/${A.dailyGoal(st.profile)} · tổng ${st.xp} XP ›</button></div>
             <div class="week" role="img" aria-label="Biểu đồ XP 7 ngày">${days.map((d) => `<div><span>${d.v || ''}</span><i class="${d.v ? '' : 'zero'}" style="height:${Math.max(3, d.v / max * 100)}%"></i><small>${d.l}</small></div>`).join('')}</div></section>${A.pace ? A.pace.card() : ''}</div></section>
-        <section class="card pad stack pg-sec"><div class="row"><h3 class="pg-h3">Lịch sử luyện tập & thi thử</h3></div>
-            ${st.tests.length ? `<div class="hist" data-pgl="tests">${PT.rows.map((t) => `<div><span>${esc(t.title)}${t.flags ? ` <i class="tag ${A.clk.cheated(t.flags) ? 't-red' : 't-gray'} clk-tag" title="${esc(A.clk.text(t.flags))}">${A.clk.cheated(t.flags) ? 'Có can thiệp' : 'Rời trang'}</i>` : ''}</span><span class="muted">${new Date(t.date).toLocaleDateString('vi-VN')}</span><b>${t.score10 != null ? t.score10.toFixed(1) + '/10' : t.skill === 'speaking' ? 'Đã nói' : t.words + ' từ'}</b></div>`).join('')}</div>${PT.html}` : '<p class="muted">Bạn chưa làm bài nào. Bạn vào Luyện tập để làm đề đầu tiên nhé.</p>'}
-          </section>`;
+        ${!hasP && !hasM && !st.tests.length ? '' : `<section class="card pad stack pg-sec"><div class="row"><h3 class="pg-h3">Lịch sử luyện tập & thi thử</h3></div>
+            ${st.tests.length ? `<div class="hist" data-pgl="tests">${PT.rows.map((t) => `<div><span>${esc(t.title)}${t.flags ? ` <i class="tag ${A.clk.cheated(t.flags) ? 't-red' : 't-gray'} clk-tag" title="${esc(A.clk.text(t.flags))}">${A.clk.cheated(t.flags) ? 'Có can thiệp' : 'Rời trang'}</i>` : ''}</span><span class="muted">${new Date(t.date).toLocaleDateString('vi-VN')}</span><b>${t.score10 != null ? t.score10.toFixed(1) + '/10' : t.skill === 'speaking' ? 'Đã nói' : t.words + ' từ'}</b></div>`).join('')}</div>${PT.html}` : `<p class="muted">${esc(A.uiTx('progNoHist'))}</p>`}
+          </section>`}`;
       },
       onClick(b) { if (b.dataset.pc) { cid = b.dataset.pc; sessionStorage.setItem('itts-prog-c', cid); return true; } }
     };
@@ -628,7 +657,7 @@
     title: 'Hồ sơ', edit: () => (/ban-dong-hanh/.test(location.hash) ? '#/ban-dong-hanh' : '#/thong-tin-trung-tam'),
     html() {
       const p = store.get().profile;
-      return `<section class="card pad row" style="justify-content:flex-start;gap:18px"><span class="avatar">${esc((p.name || 'B').trim().charAt(0).toUpperCase())}</span><div><h2 style="font-size:22px">${esc(p.name || 'Học viên The Tutors')}</h2><p class="muted">Mục tiêu ${esc(((A.findCourse(A.myCourse()) || {}).exam || '') + ' ')}${esc(p.target)} · ${store.get().xp} XP</p>${A.titles ? A.titles.chip() : ''}</div></section>
+      return `<section class="card pad row" style="justify-content:flex-start;gap:18px"><span class="avatar">${esc((p.name || 'B').trim().charAt(0).toUpperCase())}</span><div><h2 style="font-size:22px">${esc(p.name || 'Học viên The Tutors')}</h2><p class="muted">Mục tiêu ${esc(A.targetField().exam + ' ' + A.targetField().val)} · ${store.get().xp} XP</p>${A.titles ? A.titles.chip() : ''}</div></section>
       <a class="card pad row gb-pcard pf-prog" href="#/tien-do">${A.icon.chart ? A.icon.chart(22) : ''}<span><b>${esc(A.uiTx('profProgT', {}) || 'Tiến độ')}</b><small class="muted">${esc(A.uiTx('profProgS', {}) || 'Xem kết quả, thời gian học và kỹ năng còn yếu')}</small></span>${A.icon.next(18)}</a>
       ${A.titles ? A.titles.profileCard() : ''}
       <a class="card pad row gb-pcard" href="#/so-tay">${A.icon.guide(22)}<span><b>Sổ tay hướng dẫn</b><small class="muted">Có ảnh chụp từng màn hình và đánh số những chỗ cần biết</small></span>${A.icon.next(18)}</a>
@@ -641,7 +670,7 @@
           <div class="field"><label for="f-full">Họ và tên đầy đủ</label><input id="f-full" data-f="fullName" value="${esc(p.fullName || '')}" placeholder="Ví dụ: Nguyễn Thị Lan" autocomplete="name" maxlength="60"></div>
           <div class="field"><label for="f-phone">Số điện thoại</label><input id="f-phone" type="tel" inputmode="tel" maxlength="11" data-f="phone" value="${esc(p.phone || '')}" autocomplete="tel"></div>
           <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" data-f="email" value="${esc(p.email || '')}" autocomplete="email" maxlength="80"><small class="muted">Dùng khi mua khóa và nhận biên nhận</small></div>
-          <div class="field"><label for="f-target">Trình độ mục tiêu</label><select id="f-target" data-f="${A.targetField().key}">${A.targetField().opts.map((x) => `<option ${x === A.targetField().val ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+          ${A.targetInputs('f-target', 'data-f', 'Trình độ mục tiêu')}
           <div class="field"><label for="f-date">Ngày thi dự kiến</label><input id="f-date" type="date" data-f="examDate" value="${esc(p.examDate)}"><a class="pf-plan" href="#/lo-trinh">Xem lộ trình đến ngày thi ›</a></div>
           <div class="field"><label for="f-goal">Mục tiêu XP mỗi ngày</label><select id="f-goal" data-f="dailyGoal">${[...new Set([].concat(A.rule('goalOptions') || [], A.dailyGoal(p)).map(Number).filter((x) => x > 0))].sort((a, b) => a - b).map((x) => `<option value="${x}" ${x === A.dailyGoal(p) ? 'selected' : ''}>${x} XP</option>`).join('')}</select></div>
         </div></section>
@@ -668,7 +697,7 @@
     },
     onChange(e) {
       const f = e.target.dataset.f; if (!f) return;
-      store.get().profile[f] = f === 'dailyGoal' ? +e.target.value : e.target.value; store.save(); A.toast('Đã lưu'); return true;
+      A.setProfile(f, f === 'dailyGoal' ? +e.target.value : e.target.value); A.toast('Đã lưu'); return true;
     }
   });
 

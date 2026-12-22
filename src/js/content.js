@@ -85,6 +85,8 @@
     if (k === 'UI_EDITS' && isO(v)) { v = clone(v); ['text', 'img'].forEach((r) => { if (!isA(v[r])) v[r] = []; }); return v; }
     if (!def || !isO(v)) return v; v = clone(v);
     if (k === 'BUDDIES') Object.keys(def).forEach((id) => { const L = v[id] && v[id].lines, D = def[id] && def[id].lines; if (isO(L) && isO(D)) Object.keys(D).forEach((t) => { if (!isA(L[t])) L[t] = clone(D[t]); }); });
+    /* 22/12/2026: bán theo đầu ra, bỏ lời mời "chọn khóa theo kỳ thi": nháp còn đúng câu gốc cũ thì lấy câu mới */
+    if ((k === 'RULES' || k === 'UI_TEXT') && isO(v)) { const OT = { lockNoneTitle: 'Buổi này dành cho học viên của khóa', lockNoneText: 'Bạn đang học thử {n} buổi đầu của {khoa}. Mua khóa để học tiếp toàn bộ, tiến độ đã làm vẫn giữ nguyên.', heroNone: 'Bạn chưa có khóa học nào. Học thử miễn phí buổi đầu khóa {khoa}, hoặc chọn khóa theo kỳ thi của bạn', heroTrialDone: 'Bạn đã học thử xong. Chọn khóa theo kỳ thi và trình độ mục tiêu để học tiếp', heroNoCourse: 'Bạn chưa có khóa học nào. Chọn khóa theo kỳ thi và trình độ mục tiêu để bắt đầu', heroPickBtn: 'Xem các khóa học', sideDoneB: 'Chọn khóa để học tiếp', fHomeEmpty: 'Bạn chưa có khóa học nào. Chọn khóa theo kỳ thi và trình độ mục tiêu để học tiếp sau buổi học thử.', grpMine: 'Khóa đang học' }; Object.keys(OT).forEach((r) => { if (v[r] === OT[r] && def[r] != null) v[r] = def[r]; }); }
     if (k === 'RULES') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = clone(def[r]); else if (isO(def[r]) && isO(v[r])) Object.keys(def[r]).forEach((x) => { if (v[r][x] == null) v[r][x] = def[r][x]; }); });
     if (k === 'UPSELL' && ('pct' in v || OLD_TEXT.test(v.text || ''))) { ['label', 'text', 'btn'].forEach((r) => { v[r] = def[r]; }); delete v.pct; delete v.course; v.off = 0; v.hours = 0; }
     if (k === 'EARLY') ['title', 'text', 'btn'].forEach((r) => { if (OLD_TEXT.test(v[r] || '') || v[r] === 'Chọn khóa {gia}') v[r] = def[r]; });
@@ -125,6 +127,15 @@
     if (k === 'MENTOR_ROOM' && isO(def.text)) { if (!isO(v.text)) v.text = {}; Object.keys(def.text).forEach((r) => { if (v.text[r] == null || /bằng chữ|Tutor cũ/.test(v.text[r])) v.text[r] = def.text[r]; }); } /* chữ cũ "gửi câu hỏi bằng chữ" (16/12/2026 đổi cách nói), "Tutor cũ" (audit 17/12) */
     return v;
   };
+  /* 22/12/2026 (anh: câu chữ khó đọc): đổi chữ mặc định thì bản lưu còn ĐÚNG câu mặc định cũ lấy câu mới, câu đã tự sửa giữ nguyên.
+     A.CHU_CU (data/chu-cu.js) do scripts/chu-cu.js sinh: mã câu cũ → mã câu mới. Chạy sau cùng, sau các lượt đổi chữ cũ ở trên */
+  const maCau = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36) + s.length.toString(36); };
+  const cauMoi = {}, moiTheoMa = (k) => { if (!cauMoi[k]) { const m = cauMoi[k] = {}, need = new Set(Object.values(A.CHU_CU[k])), go = (x) => { if (typeof x === 'string') { const h = maCau(x); if (need.has(h)) m[h] = x; } else if (x && typeof x === 'object') Object.values(x).forEach(go); }; go(GOC[k]); } return cauMoi[k]; };
+  const GOC = {}; Object.keys(A.CHU_CU || {}).forEach((k) => { if (A[k] !== undefined) GOC[k] = clone(A[k]); });
+  const fill0 = A.contentFill;
+  A.contentFill = (k, v, def) => { v = fill0(k, v, def); const M = (A.CHU_CU || {})[k]; if (!M || !GOC[k] || !v || typeof v !== 'object') return v;
+    const N = moiTheoMa(k), go = (x) => { if (typeof x === 'string') { const h = M[maCau(x)]; return h && N[h] !== undefined ? N[h] : x; } if (x && typeof x === 'object') Object.keys(x).forEach((r) => { x[r] = go(x[r]); }); return x; };
+    return go(clone(v)); };
   const apply = (src) => Object.keys(src).forEach((k) => { if (KEYS.includes(k) && A.contentOK(k, src[k])) A[k] = A.contentFill(k, src[k]); });
   /* Khóa đã bỏ (IELTS): bản nháp / bản xuất bản cũ còn giữ thì lọc đi */
   const GONE = (id) => /^ielts-|^vstep-ld$/.test(String(id || '')); /* vstep-ld: khóa Luyện đề cấp tốc, sale bỏ 17/12/2026 (thay bằng VSTEP B1 Cấp tốc) */

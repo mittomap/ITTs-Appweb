@@ -17,17 +17,24 @@
   const ymd = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } };
   const save = (S) => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* bỏ qua */ } };
-  /* Lần đầu: lấy mục tiêu, ngày thi đã có ở Hồ sơ (store.profile.target, examDate); chọn lại ở đây thì ghi ngược về Hồ sơ, không giữ bộ thứ hai */
+  /* Lần đầu: lấy mục tiêu, ngày thi đã có ở Hồ sơ (A.targetField, examDate); chọn lại ở đây thì ghi ngược về Hồ sơ, không giữ bộ thứ hai */
+  /* Đầu ra gần nhất đang bán: học viên đặt C1 ở Hồ sơ mà kỳ thi chỉ bán tới B2 thì chọn sẵn B2 */
+  const fit = (ex, v) => { const L = A.goalGoals(G(), A.goalData(), ex).map((x) => String(x[0])); return L.includes(String(v)) ? String(v) : String(v) === 'A2' ? L[0] : L[L.length - 1] || String(v); };
+  const mineOf = (ex) => { const t = A.targetField(ex); return t.mine ? fit(ex, t.mine) : ''; }; /* đích đã đặt của kỳ thi, '' thì để app tự chọn */
   const S0 = () => { const L = load(), pf = (A.store.get().profile || {}), x = Object.assign({ exam: '', goal: '', nowMode: 'self', now: '', tested: '', whenMode: 'range', when: 10, date: '', hpd: 1.5, pace: 'mid', focus: 'app', picks: null, plan: null }, L);
-    if (!L.exam && pf.target) x.goal = pf.target;
+    if (!L.exam) { const t = A.targetField(); x.goal = t.mine ? fit(t.exam, t.mine) : 'B2'; if (t.mine) x.exam = t.exam; }
     if (!L.exam && pf.examDate && new Date(pf.examDate) > new Date()) { x.whenMode = 'date'; x.date = pf.examDate; }
     if (x.whenMode === 'range' && !(+x.when > 0)) { x.whenMode = 'none'; x.when = 10; } /* bản lưu cũ: nút Chưa có lịch (when 0) */
     return x; };
-  const toProfile = (S) => { if (A.auth && A.auth.guest) return; const st = A.store.get(), pf = st.profile || (st.profile = {}); let ch = false;
-    if (S.goal && /^(A2|B1|B2|C1)$/.test(S.goal) && pf.target !== S.goal) { pf.target = S.goal; ch = true; }
-    if (S.goal && /^\d{2,4}$/.test(String(S.goal)) && +pf.targetScore !== +S.goal) { pf.targetScore = +S.goal; ch = true; } /* đầu ra dạng điểm (TOEIC 450...) */
-    if (S.whenMode === 'date' && S.date && pf.examDate !== S.date) { pf.examDate = S.date; ch = true; }
-    if (ch) A.store.save(); };
+  /* q = câu học viên vừa trả lời: chỉ ghi câu đó (giá trị app điền sẵn không tính là học viên chọn); 'buy' = bấm mua theo gợi ý thì ghi cả đầu ra và giờ học đang hiện.
+     Đầu ra lưu riêng từng kỳ thi (A.targetField, pages.js), giờ học mỗi ngày sang Lộ trình (views/plan.js) */
+  const toProfile = (S, q) => { const st = A.store.get(), pf = st.profile || (st.profile = {}), all = q === 'buy';
+    const had = (pf.goals || {})[S.exam], keep = all && had && had.by === 'self' && fit(S.exam, had.v) !== String(had.v); /* đích tự đặt cao hơn mức đang bán: mua chặng đầu không hạ đích */
+    if ((q === 'goal' || all) && S.exam && S.goal && !keep) (pf.goals = pf.goals || {})[S.exam] = { v: String(S.goal), by: 'ask' };
+    if ((q === 'exam' || q === 'goal' || all) && S.exam && !A.COURSES.some((c) => c && c.owned)) st.gExam = S.exam; /* chưa mua gì: Trang chủ, Luyện tập, Tiến độ mở theo kỳ thi vừa chọn */
+    if ((q === 'hpd' || all) && +S.hpd > 0) st.plan = Object.assign(st.plan || {}, { mins: Math.round(+S.hpd * 60) });
+    if ((q === 'date' || all) && S.whenMode === 'date' && S.date) pf.examDate = S.date;
+    A.store.save(); };
   const weeksOf = (S) => {
     if (S.whenMode === 'none') return 0;
     if (S.whenMode !== 'date') return +S.when || 0;
@@ -226,7 +233,7 @@
   /* Dùng chung cho trang riêng và tab ở trang Khóa học */
   A.goalUI = (examPick) => {
     let S = S0();
-    if (examPick) { const e = exams().find((x) => x.toLowerCase() === String(examPick).toLowerCase()); if (e && e !== S.exam) { S.exam = e; S.goal = ''; S.now = ''; S.picks = null; S.plan = null; } }
+    if (examPick) { const e = exams().find((x) => x.toLowerCase() === String(examPick).toLowerCase()); if (e && e !== S.exam) { S.exam = e; S.goal = mineOf(e); S.now = ''; S.picks = null; S.plan = null; } }
     const ans = () => ({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), hpd: +S.hpd, pace: S.pace, focus: S.focus, picks: S.picks, plan: S.plan });
     const calc = () => { const R = A.goalRun(ans()); if (R.ok) { S.exam = R.exam; S.goal = R.goal; if (S.nowMode !== 'test') S.now = R.now; } return R; };
     const ui = {
@@ -244,8 +251,8 @@
         if (b.dataset.gq) {
           const q = b.dataset.gq, v = b.dataset.gv; S[q] = /^(hpd|when)$/.test(q) ? +v : v;
           if (/^(exam|goal|now|nowMode|focus)$/.test(q)) { S.picks = null; S.plan = null; }
-          if (q === 'exam') { S.goal = ''; S.now = ''; S.tested = ''; S.tOpen = false; }
-          if (q === 'goal') toProfile(S);
+          if (q === 'exam') { S.goal = mineOf(v); S.now = ''; S.tested = ''; S.tOpen = false; }
+          if (q === 'exam' || q === 'goal' || q === 'hpd') toProfile(S, q);
           return true;
         }
         if (b.hasAttribute('data-greset')) { S.picks = null; S.plan = null; return true; }
@@ -255,7 +262,7 @@
           setTimeout(() => { const x = document.getElementById('gl-res'); if (x && innerWidth < 1024) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); return true; }
         if (S.nowMode === 'test' && (b.dataset.gt != null || b.hasAttribute('data-gtdone') || b.hasAttribute('data-gtredo'))) { const v = ptCur(S.exam); return ptClick(b, v) || undefined; }
         if (b.hasAttribute('data-galt')) { const R = calc(); if (R.alt) { if (R.alt.fast) { S.pace = 'fast'; if (R.alt.cls) S.focus = 'class'; } else { S.pace = 'slow'; if (S.focus === 'class') S.focus = 'app'; } S.picks = null; S.plan = null; } return true; }
-        if (b.hasAttribute('data-gbuy')) { const R = calc(); if (R.cls) consult(R, 'Đăng ký lớp có giáo viên ' + lvl(R.cls.cid)); else A.checkout(R.cart); return false; }
+        if (b.hasAttribute('data-gbuy')) { const R = calc(); if (R.cls) consult(R, 'Đăng ký lớp có giáo viên ' + lvl(R.cls.cid)); else { toProfile(S, 'buy'); A.checkout(R.cart); } return false; }
         if (b.hasAttribute('data-gconsult')) { { const R = calc(); consult(R, A.consultZalo() ? `${(G().tabName || 'Tư vấn đạt mục tiêu')} ${R.exam} ${R.goal}` : A.consultCfg().title || 'Hỏi tư vấn trước'); } return false; }
         return undefined;
       },
@@ -265,8 +272,8 @@
           if (t.checked) { cur = cur.filter((x) => !a.grp || ((G().addons || []).find((y) => y.id === x) || {}).grp !== a.grp); cur.push(k); } else cur = cur.filter((x) => x !== k);
           S.picks = R.addons.map((x) => x.id).filter((x) => cur.includes(x)); return true; }
         if (t.dataset.gplan) { S.plan = t.dataset.gplan; return true; }
-        if (t.dataset.gr) { const st = t.dataset.stops.split(',').map(Number), q = t.dataset.gr; if (q === 'months') S.plan = 'mo:' + st[+t.value]; else S[q] = st[+t.value]; setTimeout(() => { const x = document.getElementById('gl-r-' + q); if (x && document.activeElement === document.body) x.focus({ preventScroll: true }); }, 0); return true; }
-        if (t.id === 'gl-date') { S.date = t.value; if (weeksOf(S) > 0) toProfile(S); return true; }
+        if (t.dataset.gr) { const st = t.dataset.stops.split(',').map(Number), q = t.dataset.gr; if (q === 'months') S.plan = 'mo:' + st[+t.value]; else S[q] = st[+t.value]; if (q === 'hpd') toProfile(S, 'hpd'); setTimeout(() => { const x = document.getElementById('gl-r-' + q); if (x && document.activeElement === document.body) x.focus({ preventScroll: true }); }, 0); return true; }
+        if (t.id === 'gl-date') { S.date = t.value; if (weeksOf(S) > 0) toProfile(S, 'date'); return true; }
         return undefined;
       }
     };
@@ -276,8 +283,8 @@
   /* Trang chủ khách (pages.js guestHome) hỏi 2 câu đầu (kỳ thi, đầu ra) rồi hiện gợi ý rút gọn: dùng chung câu trả lời đã lưu với trang này,
      bấm "Xem lộ trình đầy đủ" là sang đây với 2 câu đã chọn (chuyên gia trải nghiệm 22/12/2026) */
   A.goalState = {
-    get: S0,
-    set: (p) => { const S = Object.assign(S0(), p); if ('exam' in p || 'goal' in p) { S.picks = null; S.plan = null; } save(S); return S; },
+    get: S0, saved: load, fit,
+    set: (p) => { const S = Object.assign(S0(), p); if ('exam' in p || 'goal' in p) { S.picks = null; S.plan = null; } save(S); if (p.goal) toProfile(S, 'goal'); return S; },
     run: (S) => A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), hpd: +S.hpd, pace: S.pace, focus: S.focus, picks: S.picks, plan: S.plan }),
     ladder: (ex) => A.goalLadder(G(), A.goalData(), ex), goals: (ex) => A.goalGoals(G(), A.goalData(), ex), on: () => G().on !== false, testOn: () => (G().test || {}).on !== false
   };

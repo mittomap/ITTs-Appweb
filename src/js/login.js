@@ -113,7 +113,7 @@
      Thẻ giữ nguyên khung (không nhảy bố cục), bỏ mọi nút của thẻ, thay bằng một dòng xám có ổ khóa. Bấm cả thẻ: khách mở hộp Tạo tài khoản;
      đã đăng nhập mở đường mua khóa của kỳ thi đó (hết hạn thì Gia hạn). guestTrim(list, can): mục mở + tối đa 2 mục khóa, phần còn lại gộp thành một dòng "+N". */
   const isG = () => !!(A.auth && A.auth.guest);
-  A.guestLockLine = (paid, ex) => `<p class="g-lock-l">${A.icon.lock(15)}<span>${esc(!isG() && ex && A.examExp(ex) ? T('lockLineExp', 'Mở khi gia hạn khóa') : paid ? T('guestLockPaid', 'Mở khi mua khóa') : T('guestLockLine', 'Mở khi có khóa còn hạn'))}</span></p>`;
+  A.guestLockLine = (paid, ex) => `<p class="g-lock-l">${A.icon.lock(15)}<span>${esc(!isG() && ex && A.examExp(ex) ? T('lockLineExp', 'Mở khi gia hạn khóa') : paid ? T('guestLockPaid', 'Mở khi mua lộ trình') : T('guestLockLine', 'Dùng được khi có khóa còn hạn'))}</span></p>`;
   A.guestLockAttr = (why, ex) => (!ex ? ` data-login="${esc(why || 'more')}" data-login-tab="signup" role="button" tabindex="0"` : ` data-testbuy="${esc(ex)}" role="button" tabindex="0"`); /* không đặt aria-label: tên thẻ và dòng ổ khóa nằm sẵn trong thẻ */
   A.guestTrim = (L, can, keep) => {
     if (L.every(can)) return { show: L, more: 0 };
@@ -122,7 +122,7 @@
     if (!open.length) return { show, more: shut.length };
     return { show, more: shut.length - Math.min(k, shut.length) };
   };
-  A.guestMore = (n, unit, attr, ex, none) => n > 0 ? `<button type="button" class="g-more"${attr || (ex ? ` data-testbuy="${esc(ex)}"` : ' data-login="more" data-login-tab="signup"')}>${A.icon.lock(15)}<span>${esc((attr ? T('guestMorePaid', '+{n} {dv} nữa · mở khi mua khóa') : ex && A.examExp(ex) ? T('guestMoreExp', '+{n} {dv} nữa · mở khi gia hạn khóa') : T('guestMore', '+{n} {dv} nữa · mở khi có khóa còn hạn')).replace(none ? /^\+| nữa/g : /$^/, '').replace('{n}', n).replace('{dv}', unit || 'đề'))}</span></button>` : ''; /* none: chưa hiện đề nào phía trên thì bỏ chữ "nữa" */
+  A.guestMore = (n, unit, attr, ex, none) => n > 0 ? `<button type="button" class="g-more"${attr || (ex ? ` data-testbuy="${esc(ex)}"` : ' data-login="more" data-login-tab="signup"')}>${A.icon.lock(15)}<span>${esc((attr ? T('guestMorePaid', '+{n} {dv} nữa, mở khi bạn mua lộ trình') : ex && A.examExp(ex) ? T('guestMoreExp', '+{n} {dv} nữa · mở khi gia hạn khóa') : T('guestMore', '+{n} {dv} nữa, dùng được khi có khóa còn hạn')).replace(none ? /^\+| nữa/g : /$^/, '').replace('{n}', n).replace('{dv}', unit || 'đề'))}</span></button>` : ''; /* none: chưa hiện đề nào phía trên thì bỏ chữ "nữa" */
   /* Bấm thẻ đề đang khóa (đã đăng nhập): kỳ thi từng có khóa thì mở Gia hạn đúng khóa đó, chưa có thì sang Khóa học của kỳ thi đó */
   A.testBuy = (ex) => { const cid = A.examExp(ex); if (cid) return A.showShop(cid); location.hash = A.url.goal ? A.url.goal(ex) : '#/khoa-hoc'; };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-testbuy]'); if (b) { e.preventDefault(); e.stopPropagation(); A.testBuy(b.dataset.testbuy); } }, true);

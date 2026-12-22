@@ -178,24 +178,24 @@
       "note": "Choose the word that is closest in meaning to the word in quotation marks (16–18).",
       "qs": [
        [
-        "Choose the word that is closest in meaning to “big”.",
+        "Choose the word that is closest in meaning to “ill”.",
         [
-         "long",
-         "large",
-         "small"
+         "well",
+         "sick",
+         "busy"
         ],
         1,
-        "big = large (to); small là nghĩa ngược lại."
+        "ill = sick (ốm); well là nghĩa ngược lại."
        ],
        [
-        "Choose the word that is closest in meaning to “begin”.",
+        "Choose the word that is closest in meaning to “shut”.",
         [
-         "stop",
-         "try",
-         "start"
+         "close",
+         "open",
+         "push"
         ],
-        2,
-        "begin = start (bắt đầu); stop là ngược nghĩa."
+        0,
+        "shut = close (đóng); open là nghĩa ngược lại."
        ],
        [
         "Choose the word that is closest in meaning to “quick”.",
@@ -670,15 +670,15 @@
         "ex": "“My neighbour’s dog barked all night” – chó sủa cả đêm."
        },
        {
-        "audio": "Good afternoon, passengers. The train to Hue will leave from platform three, not platform two. I repeat, the train to Hue will leave from platform three. Thank you.",
-        "q": "Which platform does the train to Hue leave from?",
+        "audio": "Attention, please. The bus to Da Lat will leave from gate five, not gate four. I repeat, the bus to Da Lat will leave from gate five. Thank you.",
+        "q": "Which gate does the bus to Da Lat leave from?",
         "opts": [
-         "platform 2",
-         "platform 3",
-         "platform 4"
+         "gate 4",
+         "gate 5",
+         "gate 6"
         ],
         "a": 1,
-        "ex": "“from platform three, not platform two”."
+        "ex": "“from gate five, not gate four”."
        },
        {
         "audio": "Man: What are you doing this weekend, Ngoc? Woman: My sister’s getting married on Sunday, so I’m helping her on Saturday. We’re going to buy flowers for the wedding.",
@@ -929,7 +929,7 @@
         "q": "What do you usually do in the evening?",
         "prep": 0,
         "lim": 30,
-        "sample": "I usually cook dinner with my mother at about six o’clock. After dinner, I watch TV or study English for an hour. I go to bed at about eleven."
+        "sample": "I usually help my father cook dinner at about six o’clock. After dinner, I watch TV or study English for an hour. I go to bed at about eleven."
        },
        {
         "q": "What is your favourite food?",
@@ -951,16 +951,16 @@
         "sample": "In this photo, I can see a family of four people. They are having dinner in a small kitchen. There is rice, and there is a big plate of vegetables on the table. They look happy because they are smiling and talking together. I think it is evening."
        },
        {
-        "q": "Tell me about a meal you had with your family recently.",
+        "q": "Who usually cooks in your family?",
         "prep": 0,
         "lim": 45,
-        "sample": "Last Sunday, my family had lunch at my grandparents’ house. My grandmother cooked fish soup and spring rolls. We ate together and talked about my cousin’s new job. It was a very happy meal, and I ate too much!"
+        "sample": "My father usually cooks in my family because he finishes work early. He makes simple dishes, like fried fish, vegetables and soup. My mother cooks at the weekend, and I help her wash the vegetables. After dinner, my brother and I do the dishes."
        },
        {
-        "q": "Do you prefer eating at home or in a restaurant? Why?",
+        "q": "Tell me about the last time you ate out with your friends.",
         "prep": 0,
         "lim": 45,
-        "sample": "I prefer eating at home. Food at home is cheaper and healthier, and I can eat with my family. But on special days, like birthdays, I like going to a restaurant because nobody has to cook or wash the dishes."
+        "sample": "Last Saturday, I went to a small barbecue restaurant with three friends from school. We ate grilled chicken and drank lemon tea. One friend told us funny stories about her new job, and we laughed a lot. We went home at ten."
        }
       ]
      },
@@ -1948,10 +1948,10 @@
       "note": "Answer three questions about yourself. You have 30 seconds for each answer.",
       "items": [
        {
-        "q": "Please tell me about your job or your studies.",
+        "q": "Please tell me about the area where you live.",
         "prep": 0,
         "lim": 30,
-        "sample": "I’m a marketing assistant at a small tourism company in Da Nang. I’ve worked there for about two years. My main job is writing posts for social media and talking to customers, which I really enjoy."
+        "sample": "I live in a quiet area near the beach in Da Nang. There are a lot of small cafés and a big market, so I can buy everything I need on foot. The best thing about it is the fresh air in the morning."
        },
        {
         "q": "What do you like doing after work or school?",
@@ -2210,14 +2210,14 @@
       "note": "Choose the word (A, B or C) that is closest in meaning to the word given (16–18).",
       "qs": [
        [
-        "Choose the word that is closest in meaning to “reluctant”.",
+        "Choose the word that is closest in meaning to “tedious”.",
         [
-         "eager",
-         "unwilling",
+         "thrilling",
+         "boring",
          "careless"
         ],
         1,
-        "reluctant = miễn cưỡng, không muốn = unwilling; eager là trái nghĩa."
+        "tedious = tẻ nhạt, buồn chán = boring; thrilling là trái nghĩa."
        ],
        [
         "Choose the word that is closest in meaning to “crucial”.",

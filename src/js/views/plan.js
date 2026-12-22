@@ -42,11 +42,13 @@
   const MS = () => { const my = A.myCourse(); return my ? A.sessionsOf(my) : A.sessionsOf(A.MAIN_COURSE).slice(0, Math.max(0, A.rule('trialSes'))); }; /* chưa mua khóa: chỉ các buổi học thử */
   const vOn = () => A.myExams(A.examList()).includes('VSTEP');
   function practiceOrder() {
-    const tn = { B1: 1, B2: 2, C1: 3 }[prof().target] || 2, tests = store.get().tests;
-    const pool = !vOn() ? [] : A.PRACTICE.filter((T) => (A.isV35(T) || (A.examOf(T) === 'VSTEP' && A.courseOfT(T) !== 'vstep-a2')) && !tested(T.id) && A.guestCan('p', T.id) && !(tn === 1 && A.diff(T.level).n === 3)); /* chỉ gợi ý đề đang mở (đề thuộc khóa còn hạn, hoặc đề thử) */
+    /* Mức đề theo mục tiêu; đang học chặng thấp hơn khóa cao nhất đã mua (vd A2, B1 trong bộ tới B2) thì theo chặng đang học, chặng A2 thêm đề A2 */
+    const goal = A.targetField('VSTEP').val, now = A.stageOf('VSTEP'), N = { A2: 0, B1: 1, B2: 2, C1: 3 }, up = A.COURSES.some((c) => c.owned && c.exam === 'VSTEP' && N[c.target] > N[now]), a2 = now === 'A2';
+    const tn = a2 ? 1 : (up && N[now]) || N[goal] || 2, lvl = (T) => (a2 && A.courseOfT(T) === 'vstep-a2' ? 0 : 1), tests = store.get().tests;
+    const pool = !vOn() ? [] : A.PRACTICE.filter((T) => (A.isV35(T) || (A.examOf(T) === 'VSTEP' && (a2 || A.courseOfT(T) !== 'vstep-a2'))) && !tested(T.id) && A.guestCan('p', T.id) && !(tn === 1 && A.diff(T.level).n === 3)); /* chỉ gợi ý đề đang mở (đề thuộc khóa còn hạn, hoặc đề thử) */
     const sc = (k) => { const L = tests.filter((t) => t.skill === k && t.score10 != null); return L.length ? L.reduce((s, t) => s + t.score10, 0) / L.length : 5.5; };
     const skills = Object.keys(A.skillMeta).sort((a, b) => sc(a) - sc(b)).concat('mixed'); /* đề Tổng hợp xếp sau mỗi vòng đủ 4 kỹ năng */
-    const by = skills.map((k) => pool.filter((T) => T.skill === k).sort((x, y) => Math.abs(A.diff(x.level).n - tn) - Math.abs(A.diff(y.level).n - tn) || A.diff(x.level).n - A.diff(y.level).n));
+    const by = skills.map((k) => pool.filter((T) => T.skill === k).sort((x, y) => lvl(x) - lvl(y) || Math.abs(A.diff(x.level).n - tn) - Math.abs(A.diff(y.level).n - tn) || A.diff(x.level).n - A.diff(y.level).n));
     const out = []; for (let i = 0; by.some((L) => L[i]); i++) by.forEach((L) => { if (L[i]) out.push(L[i]); });
     return out;
   }
@@ -83,7 +85,7 @@
     return { days: out, over, total, N, need: N ? Math.ceil(total / N / 15) * 15 : 0 };
   }
 
-  const sig = () => [prof().examDate, prof().target, prof().targetScore, P().mins, P().wd.join(''), A.myCourse(), A.myExams(A.examList()).join('')].join('|');
+  const sig = () => [prof().examDate, A.targetField().val, A.targetField('VSTEP').val, P().mins, P().wd.join(''), A.myCourse(), A.myExams(A.examList()).join('')].join('|');
   /* Chốt việc hôm nay (một lần mỗi ngày, hoặc khi đổi cài đặt) */
   function todayTasks() {
     const pl = P(), td = A.today();
@@ -114,7 +116,7 @@
   const lvMin = (lv) => { const x = (A.VSTEP_LEVELS || []).find((r) => r && r.level === lv), m = x && String(x.band || '').replace(',', '.').match(/\d+(\.\d+)?/); return m ? +m[0] : { B1: 4, B2: 6, C1: 8.5 }[lv] || 6; };
   const vstepTest = (t) => { if (t.score10 == null) return 0; const M = A.MOCKS.find((x) => x.id === t.id); if (M) return M.secs ? 0 : 2; const T = A.PRACTICE.find((x) => x.id === t.id); return T && A.examOf(T) === 'VSTEP' && A.courseOfT(T) !== 'vstep-a2' ? 1 : 0; };
   A.passOdds = () => {
-    const tg = prof().target || 'B2', min = lvMin(tg), need = Math.max(1, R('minTests'));
+    const tg = A.targetField('VSTEP').val, min = lvMin(tg), need = Math.max(1, R('minTests'));
     const L = store.get().tests.map((t) => ({ t, w: vstepTest(t) })).filter((x) => x.w).sort((a, b) => new Date(b.t.date) - new Date(a.t.date)).slice(0, Math.max(need, R('recent')));
     if (L.length < need) return { tg, min, wait: need - L.length, have: L.length };
     const W = L.reduce((s, x) => s + x.w, 0), avg = L.reduce((s, x) => s + x.t.score10 * x.w, 0) / W;
@@ -182,9 +184,9 @@
     return `<section class="card pad stack" id="pl-set"><h2 style="font-size:18px">${first ? 'Lập lộ trình của bạn' : 'Cài đặt lộ trình'}</h2>
       <div class="form">
         <div class="field"><label for="pl-date">Ngày thi</label><input id="pl-date" type="date" data-pf="examDate" min="${A.today()}" value="${esc(p.examDate)}"></div>
-        <div class="field"><label for="pl-target">Mục tiêu</label><select id="pl-target" data-pf="${A.targetField().key}">${A.targetField().opts.map((x) => `<option ${x === A.targetField().val ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+        ${A.targetInputs('pl-target', 'data-pf', 'Mục tiêu')}
       </div>
-      <div class="field"><span class="pl-lb">Thời gian học mỗi ngày</span><div class="seg" role="group" aria-label="Thời gian học mỗi ngày">${(A.rule('planMins') || [60]).map((m) => `<button data-pmins="${m}" aria-pressed="${pl.mins === m}">${hm(m)}</button>`).join('')}</div></div>
+      <div class="field"><span class="pl-lb">Thời gian học mỗi ngày</span><div class="seg" role="group" aria-label="Thời gian học mỗi ngày">${[...new Set((A.rule('planMins') || [60]).map(Number).concat(pl.mins))].sort((a, b) => a - b).map((m) => `<button data-pmins="${m}" aria-pressed="${pl.mins === m}">${hm(m)}</button>`).join('')}</div></div>
       <div class="field"><span class="pl-lb">Ngày học trong tuần</span><div class="seg pl-wd" role="group" aria-label="Ngày học trong tuần">${[1, 2, 3, 4, 5, 6, 0].map((d) => `<button data-pwd="${d}" aria-pressed="${pl.wd.includes(d)}">${DOW[d]}</button>`).join('')}</div></div></section>`;
   }
 
@@ -229,7 +231,7 @@
     },
     onChange(e) {
       const f = e.target.dataset && e.target.dataset.pf; if (!f) return;
-      prof()[f] = e.target.value; store.save(); A.toast('Đã cập nhật lộ trình'); return true;
+      A.setProfile(f, e.target.value); A.toast('Đã cập nhật lộ trình'); return true;
     }
   });
 })(window.App);

@@ -109,7 +109,7 @@
         { id: 'vstep-2', exam: 'VSTEP', name: 'Đề VSTEP 2', questions: [
           { q: 'My brother ___ football every Sunday.', o: ['play', 'plays', 'playing', 'to play'], a: 1 },
           { q: '___ you like a cup of tea?', o: ['Do', 'Would', 'Are', 'Will'], a: 1 },
-          { q: 'Choose the word that means the opposite of "early".', o: ['late', 'Bạn cần học {can} mỗi ngày để kịp thi', 'soon', 'slow'], a: 0 },
+          { q: 'Choose the word that means the opposite of "early".', o: ['late', 'fast', 'soon', 'slow'], a: 0 },
           { q: 'She ___ TV when I called her.', o: ['watched', 'was watching', 'watches', 'has watched'], a: 1 },
           { q: 'This is the ___ film I have ever seen.', o: ['good', 'better', 'best', 'most good'], a: 2 },
           { q: 'You ___ wear a helmet when you ride a motorbike. It is the law.', o: ['must', 'might', 'could', 'would'], a: 0 },

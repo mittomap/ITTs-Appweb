@@ -202,7 +202,7 @@
       const foot = `<p class="muted" style="font-size:13px;margin:0">App chỉ tính thời gian bạn đang học trên trang, không tính lúc bạn mở tab khác hay để máy đó. Số liệu được lưu trên máy này và chỉ dùng để gợi ý cho bạn.</p></section>`;
       if (S.R == null) {
         const done = MIN_ALL - S.need;
-        return `${head}<p class="muted" style="font-size:14px;margin:0">App đang tìm hiểu tốc độ học của bạn. Khi bạn làm thêm khoảng ${S.need} hoạt động trong bài học hoặc Luyện tập, app sẽ chỉnh lộ trình và gợi ý cho hợp với bạn.</p>
+        return `${head}<p class="muted" style="font-size:14px;margin:0">App đang tìm hiểu tốc độ học của bạn. Khi bạn làm thêm khoảng ${S.need} hoạt động trong bài học${A.testGroups && A.PRACTICE.some((t) => A.myExams(A.examList()).includes(A.examOf(t))) ? ' hoặc Luyện tập' : ''}, app sẽ chỉnh lộ trình và gợi ý cho hợp với bạn.</p>
           <div class="bar" role="img" aria-label="Đã có ${done}/${MIN_ALL} hoạt động"><i style="width:${Math.round(done / MIN_ALL * 100)}%"></i></div>${foot}`;
       }
       const tips = [];
