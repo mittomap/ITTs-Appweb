@@ -34,13 +34,15 @@
       const k = pi + ':' + gi, e = W[k], r = ((P[pi] || {}).res || {})[gi];
       let st = e ? e.st : r === false ? 'open' : null;
       if (st === 'open' && r === true && !(e && e.some)) st = 'fixed';
-      if (st) out.push({ S, pi, gi, q, p, k, st, x: e ? e.x : null, w: (e && e.w) || 1, u: e ? e.u : null, pt: e ? e.pt : null, n: e ? e.n : 1 });
+      if (st) out.push({ S, pi, gi, q, p, k, st, x: e ? e.x : null, w: (e && e.w) || 0, u: e ? e.u : null, pt: e ? e.pt : null, n: e ? e.n : 1 });
     }));
     return out;
   };
   const openOf = (S) => items(S).filter((x) => x.st === 'open');
   A.mistakes.items = items;
-  const sum = (L) => L.reduce((n, x) => n + x.w, 0); A.mistakes.sum = sum; A.mistakes.qn = (x) => x.w;
+  /* Đơn vị là CÂU, khớp màn cuối bài: số câu sai ghi lúc kiểm tra (w); bài làm trước 22/12/2026 chưa ghi thì suy từ từng câu, số ý đúng, rồi "Sai câu 1, 3" */
+  const qn = (it) => { if (it.w) return it.w; const Q = it.q.qs || []; if (it.q.kind !== 'passage' || !Q.length) return 1; if (it.x && it.x.length === Q.length) return Math.max(1, Q.filter((q, i) => !A.qt.grade(q, it.x[i])).length); if (it.pt) return Math.max(1, it.pt[1] - it.pt[0]); return Math.max(1, (String(it.u || '').match(/\d+/g) || []).length); };
+  const sum = (L) => L.reduce((n, x) => n + qn(x), 0); A.mistakes.sum = sum; A.mistakes.qn = qn;
   A.mistakes.count = (S) => sum(openOf(S));
   A.mistakes.total = (cid) => (cid ? A.sessionsOf(cid) : A.sessionsOf(A.myCourse() || A.MAIN_COURSE)).reduce((n, S) => n + sum(openOf(S)), 0);
 
@@ -90,7 +92,7 @@
     const q = keys.map((k) => k.split(':').map(Number)).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     q.forEach(([pi]) => { const ps = (L.parts[pi] = L.parts[pi] || { qi: 0, res: {}, hearts: 5, streak: 0, best: 0, xp: 0, done: false }); Object.assign(ps, { hearts: 5, streak: 0, redo: null }); });
     const [pi, gi] = q.shift();
-    const nQ = sumQ(items(S).filter((x) => keys.includes(x.k))); L.redoQ = q.length ? q : null; L.redoN = q.length + 1; L.redoAt = 1;
+    const nQ = sum(items(S).filter((x) => keys.includes(x.k))); L.redoQ = q.length ? q : null; L.redoN = q.length + 1; L.redoAt = 1;
     L.part = pi; L.parts[pi].qi = gi; store.get().lastLesson = sid; store.save();
     const h = A.url.lesson(sid, pi);
     if (A.loc.hash === h) window.dispatchEvent(new HashChangeEvent('hashchange')); else A.loc.hash = h;

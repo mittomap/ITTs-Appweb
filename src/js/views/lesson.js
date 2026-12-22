@@ -197,7 +197,7 @@
       const out = `<button type="button" class="sq sq-more" data-sqmv="-1" aria-label="${esc(U.sqPrevAria || 'Hiện các hoạt động trước')}" hidden>…</button>` + p.pages.map((_, gi) => sq(gi)).join('') + `<button type="button" class="sq sq-more" data-sqmv="1" aria-label="${esc(U.sqNextAria || 'Hiện các hoạt động sau')}" hidden>…</button>`;
       const nOk = Object.values(ps.res).filter((x) => x === true).length, nNo = Object.values(ps.res).filter((x) => x === false).length;
       const strip = T > 6 ? `<div class="sq-strip" aria-hidden="true" hidden>${p.pages.map((_, gi) => `<i class="${stOf(gi)}"></i>`).join('')}</div><span class="vh" aria-live="polite"><span class="sq-sum"></span>. ${esc((U.sqTally || 'Đúng {ok}, sai {no}, chưa làm {todo}').replace('{ok}', nOk).replace('{no}', nNo).replace('{todo}', T - nOk - nNo))}</span>` : '';
-      return `<section class="card prog-card${T < 2 ? ' p1' : ''}${sqOpen ? ' on' : ''}" data-tour-at="lesson-prog" aria-label="Tiến trình phần đang học">
+      return `<section class="card prog-card${T < 2 ? ' p1' : ''}${sqOpen ? ' on' : ''}" ${PH() && T > 1 && !sqOpen ? '' : 'data-tour-at="lesson-prog"'} aria-label="Tiến trình phần đang học">
         <div class="prog-h"><span class="prog-k"><span class="tag up">Buổi ${S.no} · Phần ${L.part + 1}</span><em class="ptype pt-${partKey(p)}">${esc(p.name)}</em><span class="muted">${T} hoạt động${noHeart(p) ? '' : ` · ${A.rule('hearts')} tim`}</span></span><b>${esc(p.title)}</b></div>
         <div class="sq-wrap"><div class="squares" data-sqfit="${esc(sid)}:${L.part}">${out}</div>${strip}</div>
       </section>`;
@@ -416,7 +416,7 @@
       return head + `<div class="card quiz">
         <div class="qtop"><a class="nav q-exit" href="#/khoa-hoc/${CID}" aria-label="${esc((A.UI_TEXT || {}).lsExit || 'Thoát về trang khóa học, kết quả vẫn được giữ')}" title="${esc((A.UI_TEXT || {}).lsExit || 'Thoát về trang khóa học, kết quả vẫn được giữ')}">${X}<span aria-hidden="true">${esc((A.UI_TEXT || {}).lsExitShort || 'Thoát')}</span></a>
           <div class="bar big" role="progressbar" aria-label="Tiến trình phần" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
-          ${ph && T > 1 ? `<button type="button" class="q-n" data-act="sqs" aria-expanded="${sqOpen}" aria-label="Hoạt động ${ps.qi + 1} trên ${T}, bấm để chọn hoạt động khác">${ps.qi + 1}/${T}${DOWN}</button>` : `<span class="stat">${ps.qi + 1}/${T}</span>`}
+          ${ph && T > 1 ? `<button type="button" class="q-n" ${sqOpen ? '' : 'data-tour-at="lesson-prog"'} data-act="sqs" aria-expanded="${sqOpen}" aria-label="Hoạt động ${ps.qi + 1} trên ${T}, bấm để chọn hoạt động khác">${ps.qi + 1}/${T}${DOWN}</button>` : `<span class="stat">${ps.qi + 1}/${T}</span>`}
           ${ps.streak > 1 ? `<span class="stat q-fire ${G.pop ? 'pop' : ''}" style="color:var(--org)">${icon.flame()}<span class="vh">Chuỗi đúng</span>${ps.streak}</span>` : ''}
           ${noHeart(p) ? '' : `<span class="stat" style="color:#E03131">${HEART}<span class="vh">Số tim</span>${ps.hearts}</span>`}
           <button class="nav" data-act="prev" aria-label="Hoạt động trước" ${ps.qi === 0 ? 'disabled' : ''}>${PREV}</button>

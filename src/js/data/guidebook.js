@@ -128,7 +128,7 @@
         ], 'Khi thầy chấm xong, app sẽ báo lúc bạn mở lại. Điểm và nhận xét nằm ngay ở bài đó.', '#/khoa-hoc/toeic-450/buoi-1/tu-danh-gia'),
       P(H, 'Khóa học và buổi học', 'het-phan', 'Hết một phần: kết quả và mở phần sau',
         'Khi bạn làm hết một phần, app cho biết bạn đúng bao nhiêu, nhận được bao nhiêu XP và nên làm lại hay đi tiếp.', [
-          I('Danh hiệu cuối phần', 'Chỉ hiện khi bạn đạt mốc và nhận được danh hiệu này lần đầu.', 'css:.end-rank'),
+          I('Việc nên làm tiếp', 'Nút đậm là việc app gợi ý: làm lại các câu sai, hoặc sang phần sau khi bạn đã đạt mốc.', 'css:.end .done-acts'),
           I('XP', 'XP cộng thêm của phần và số lần bạn làm đúng liền nhau.', 'css:.end .chips'),
           I('Số câu đúng', 'Bài nói, bài viết bạn tự chấm nên không tính vào đây. Khi đạt {pct}%, phần sau tự mở.', 'css:.end h3'),
           I('Làm lại câu sai', 'Chỉ làm lại đúng những câu còn sai. Câu đã đúng được giữ nguyên.', 'css:.done-acts [data-act=redo]'),
