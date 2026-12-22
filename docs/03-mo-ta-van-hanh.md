@@ -79,12 +79,14 @@ node scripts/homework-test.js      # khi sửa tài liệu, bài thầy giao, me
 node scripts/order-test.js         # khi sửa chuyển khoản QR: luật máy chủ order.gs + app tạo đơn, admin xác nhận, app tự mở
 node scripts/exam-off-test.js      # khi sửa danh sách kỳ thi, khóa: công tắc ẩn kỳ thi (EXAMS.on), ~40 giây
 node scripts/tvideo-test.js        # khi sửa video tương tác TOEIC (tvideo.js, src/admin/toeic.js): YouTube giả, ~30 giây; smoke-test tự gọi
+node scripts/soan-noi-test.js      # khi sửa chỗ soạn bài trước khi nói, link câu mẫu (src/js/soan-noi.js), ~25 giây; smoke-test tự gọi
+node scripts/cham-diem-test.js     # khi đụng cách chấm (qt.js points, lesson.js finish), sổ câu sai, loại phần qt trong Thi thử, đề APTIS B1 số 2: ~60 giây; smoke-test tự gọi
 node scripts/qt-them-test.js       # khi sửa 8 dạng câu thêm (src/js/qt-them.js, src/admin/qt-them.js): học viên + trình soạn, ~40 giây; smoke-test tự gọi
 node scripts/cover-test.js         # khi sửa thẻ khóa / ảnh bìa
 node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ảnh ở /tmp/shots)
 node scripts/ux-test.js            # việc chính ở màn đầu, không trang cụt, không mất bài dở (~20 giây; smoke-test tự gọi)
 node scripts/muc-tieu-test.js      # khi sửa mục tiêu, trang chọn lộ trình, Lộ trình, nhóm đề (~10 giây)
-node scripts/pace-test.js          # khi sửa đo tốc độ học (pace.js)
+node scripts/pace-test.js          # khi sửa đo tốc độ học (pace.js); smoke-test tự gọi (từ 22/12/2026)
 node scripts/rl-test.js            # khi sửa bài Đọc / Nghe (rl.js, practice, mock)
 node scripts/filter-jump-test.js   # khi sửa hàng nút lọc / cách vẽ lại trang (app.js rerender)
 node scripts/para-coverage.js      # sau khi thêm câu Đọc: câu nào chưa nhận được đoạn liên quan (không cần máy chủ)
@@ -201,7 +203,11 @@ Cổng Mentor `mentor.html` (tạo khi build từ admin.html): `#/trang-chinh`, 
 
 Trang quản trị: `#/<mục>` (`#/tong-quan`, `#/phan-anh`, `#/khoa-hoc`, `#/dang-cau-hoi`, `#/ho-so-thi`, `#/lich-thi`, `#/xuat-ban`, `#/lich-su`…), `#/soan/<khoa-hoc|luyen-tap|thi-thu>` cho trình soạn (link cũ `#/noi-dung-buoi`, `#/lo-trinh-buoi`, `#/de-luyen-tap`, `#/de-thi-thu` tự chuyển sang trình soạn), `#/<mục>/<vị trí>` để sửa sâu. Bảng đầy đủ kèm link cũ: [README gốc](../README.md#các-trang-sơ-đồ-url).
 
+**Link câu mẫu để gửi người khác xem:** `#/cau-mau` mở thẳng một câu (mặc định VSTEP B2 Buổi 8, Phần 11, câu 2: Nói Phần 3), không cần đăng nhập hay mua khóa; chỉ mở phần chứa câu đó, không ghi tiến độ, XP. Đổi câu ở admin, mục quy tắc học, ô `demoQ` (`mã buổi:phần:câu`).
+
 ## 8. Cấu trúc dữ liệu (localStorage)
+
+- `spk` (trong `itts-app-v1`): bài soạn trước khi nói, `{ "<buổi hoặc đề>:<băm câu hỏi>": "chữ" }` (docs/12).
 
 Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend cần thay thế.**
 

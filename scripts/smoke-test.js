@@ -208,6 +208,13 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       await p.evaluate((x) => { location.hash = x; }, h0); await p.waitForTimeout(500);
       check(!bad.length, `điểm chạm bán hàng: không còn chữ Trọn bộ / Khóa lẻ / Fast Track / Cấp tốc, chọn tháng bằng thanh trượt${bad.length ? ': ' + bad.join(' | ') : ''}`);
     }
+    /* Gói tháng cộng sau hạn đang có: hạn mới = hạn cũ + số tháng, đúng tới ngày (đợt kiểm UX 22/12/2026); thẻ lộ trình ghi mục tiêu học viên chọn + chặng đang học; thẻ đơn đang chờ */
+    if (MOx) { const t = await p.evaluate(() => { const A = window.App, st = A.store.get(), keep = JSON.stringify(st.account.items), it = st.account.items.filter((x) => (A.findCourse(x.cid) || {}).exam === 'VSTEP');
+        if (!it.length) return { skip: 1 }; const n0 = new Date(), at = new Date(n0.getFullYear(), n0.getMonth() - 1, 2); /* ngày 2: không vướng tháng ngắn */ it.forEach((x) => { x.at = +at; x.months = 6; x.ext = 0; x.extD = 0; }); A.store.save();
+        const U = A.units().find((u) => /VSTEP/.test(u.title)), O = A.orderCalc({ items: [{ cid: U.cid, plan: A.monthPlan(6, 'VSTEP').id }] }), want = new Date(U.end); want.setMonth(want.getMonth() + 6);
+        const card = A.ordWaitCard ? A.ordWaitCard() : null; st.account.items = JSON.parse(keep); A.store.save();
+        return { got: new Date(O.lines[0].end).toDateString(), want: want.toDateString(), fn: typeof A.ordWaitCard === 'function', card }; });
+      check(t.skip || (t.got === t.want && t.fn), 'gói tháng gia hạn: hạn mới = hạn cũ + số tháng (đúng ngày), có A.ordWaitCard', JSON.stringify(t)); }
     /* Trang Khóa học chỉ bán theo mục tiêu (22/12/2026): tab Đã sở hữu + Theo mục tiêu, thanh trượt giờ/ngày, danh sách từng khóa thu gọn */
     const mp = await p.evaluate(async () => { const w = () => new Promise((r) => setTimeout(r, 400)), o = {};
       o.tabs = [...document.querySelectorAll('[data-ctab]')].map((b) => b.dataset.ctab).join(',');
@@ -271,7 +278,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       check(await p.locator('.hint-say').count() === 0 && await p.locator('.qb .hint-q').count() === 1, 'mẹo lần đầu: Đã hiểu ẩn mẹo, còn nút dấu hỏi xem lại');
       await p.evaluate(() => { localStorage.removeItem('itts-demo-off'); localStorage.removeItem('itts-app-v1'); });
       /* Màn trước giờ thi: có khối Cách làm từng dạng câu (VSTEP và A2/APTIS) */
-      for (const [mid, n] of [['mock-1', 4], ['mock-5', 7], ['mock-aptis-b1', 6]]) {
+      for (const [mid, n] of [['mock-1', 4], ['mock-5', 7], ['mock-aptis-b1', 6], ['mock-aptis-b1-2', 8]]) {
         await p.goto('about:blank'); await p.goto(BASE + '#/thi-thu/' + mid.replace(/^mock-(\d+)$/, 'de-$1')); await p.evaluate((k) => localStorage.removeItem('itts-mock-' + k), mid); await p.reload(); await p.waitForTimeout(400);
         if (/aptis/.test(mid)) { /* đề APTIS chỉ mở khi có khóa APTIS còn hạn (18/12/2026): thêm khóa APTIS cho tài khoản demo trong phiên này rồi vẽ lại */ await p.evaluate(() => { const A = window.App, st = A.store.get(); st.account.items.push({ name: 'Khóa APTIS B1', cid: 'aptis-b1', kind: 'Khóa học', at: Date.now(), months: 6, price: 490000 }); A.store.save(); const h = location.hash; location.hash = '#/thi-thu'; setTimeout(() => { location.hash = h; }, 150); }); await p.waitForTimeout(900); }
         check(await p.locator('.mk-intro .mk-how li').count() === n, `thi thử ${mid}: màn trước giờ thi có Cách làm từng dạng câu (${n} dạng)`);
@@ -593,11 +600,16 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   { console.log('\nVideo tương tác TOEIC…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'tvideo-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'video tương tác TOEIC (tvideo-test.js) qua hết'); }
   /* 8 dạng câu thêm theo OLMS (scripts/qt-them-test.js, ~40 giây): học viên + trình soạn */
   { console.log('\nDạng câu thêm…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'qt-them-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'dạng câu thêm (qt-them-test.js) qua hết'); }
+  /* Soạn bài trước khi nói + link câu mẫu (scripts/soan-noi-test.js, ~25 giây) */
+  { console.log('\nSoạn bài trước khi nói…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'soan-noi-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'soạn bài trước khi nói (soan-noi-test.js) qua hết'); }
+  /* Chấm từng phần + dạng câu khác trong Thi thử (scripts/cham-diem-test.js, ~60 giây) */
+  { console.log('\nChấm từng phần…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'cham-diem-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'chấm từng phần (cham-diem-test.js) qua hết'); }
   { console.log('\nGộp nội dung OLMS…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'olms/cap-nhat-test.js')], { stdio: 'inherit' }); check(r.status === 0, 'luật gộp nội dung OLMS (olms/cap-nhat-test.js) qua hết'); }
   { console.log('\nTài liệu, bài thầy giao…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'homework-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { ORIGIN: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'tài liệu, bài thầy giao: đạt hết (homework-test.js)'); }
   /* Việc hằng ngày tìm thấy trong 1-2 lần bấm, không mất bài dở, xem lại được bài đã nộp (scripts/ux-test.js, ~30 giây) */
   { console.log('\nViệc hằng ngày của học viên…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'ux-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'ux-test'); }
   { console.log('\nCông tắc ẩn kỳ thi…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'exam-off-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'công tắc ẩn kỳ thi (exam-off-test.js) qua hết'); }
+  { console.log('\nNhịp học…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'pace-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'nhịp học (pace-test.js) qua hết'); } /* hỏng âm thầm trên main 22/12/2026: chạy chung smoke-test, CI */
   /* Bộ kiểm hai phía buổi Mentor (scripts/mentor-e2e.js, ~8 phút, máy chủ giả + Zoom giả, không gọi máy chủ thật). Chạy khi có đổi phần Mentor so với main
      (hoặc MENTOR_E2E=1); CI (ci.yml) luôn chạy ở job riêng. MENTOR_E2E=0 để bỏ qua */
   if (process.env.MENTOR_E2E !== '0') {
