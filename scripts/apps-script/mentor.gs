@@ -516,7 +516,7 @@ function mqHandle(p) {
     else if (act === 'askedit' && q.status === 'new') { var c1 = mqCur(q); c1.text = txt('text'); c1.editedAt = now; ch[q.id] = q; }
     else if (act === 'askadd' && q.status === 'new' && (mqCur(q).adds || []).length >= 10) res = { ok: false, error: 'Câu này đã bổ sung 10 lần. Bạn chờ Mentor trả lời rồi hỏi thêm nhé.' };
     else if (act === 'askadd' && q.status === 'new') { var c2 = mqCur(q); q.rid = rid; (c2.adds = c2.adds || []).push({ text: txt('text'), files: mqFiles(p.files), at: now }); ch[q.id] = q; }
-    else if (act === 'withdraw' && q.status === 'new') { if (q.more && q.more.length && !q.more[q.more.length - 1].answer) { q.more.pop(); q.status = 'ans'; } else { q.status = 'off'; q.offAt = now; } ch[q.id] = q; }
+    else if (act === 'withdraw' && q.status === 'new') { q.rid = rid; if (q.more && q.more.length && !q.more[q.more.length - 1].answer) { q.more.pop(); q.status = 'ans'; } else { q.status = 'off'; q.offAt = now; } ch[q.id] = q; }
     else if (act === 'followup' && q.status === 'ans' && (q.more || []).length >= 20) res = { ok: false, error: 'Câu này đã hỏi thêm nhiều lần. Bạn gửi thành câu hỏi mới nhé.' };
     else if (act === 'followup' && q.status === 'ans') { q.rid = rid; (q.more = q.more || []).push({ text: txt('text'), files: mqFiles(p.files), at: now, trial: p.trial === '1' }); q.status = 'new'; q.seen = true; ch[q.id] = q; }
     else res = { ok: false, error: 'state' };
@@ -555,7 +555,7 @@ function mqHandle(p) {
   } else if (act === 'host') { /* Mentor mở phòng Zoom vai chủ trì ngay trong trang Điều hành Mentor: vé role 1 + ZAK của chủ phòng */
     var h0 = mqRooms(C).some(function (r) { return r.id === p.room; }) && !(who.open && (S.live[p.room] || {}).tid !== tid) ? mqZoom(p.room, 0) : null;
     if (who.open && (S.live[p.room] || {}).tid !== tid) res = { ok: false, error: 'Bạn chỉ mở được phòng mình đang trực.' };
-    else if (!h0) res = { ok: false, error: 'Phòng này chưa có ROOM_' + String(p.room || '').replace(/\W/g, '') + ' hoặc chưa có khóa Zoom.' };
+    else if (!h0) res = { ok: false, error: 'Phòng này chưa nối với Zoom. Bạn báo quản trị nối phòng giúp nhé.' };
     else { /* có ZAK: vào với vai chủ trì (bắt đầu được cuộc họp); chưa có: vào như người tham gia, chủ phòng phải mở cuộc họp bằng app Zoom */
       var zk = mqZak(h0.meetingNumber), hz = zk.zak ? mqZoom(p.room, 1) : h0; hz.zak = zk.zak || ''; res.zoom = hz; if (!hz.zak) res.hostWhy = zk.why;
       res.wr = mqNoWaitRoom(h0.meetingNumber); }
@@ -578,7 +578,8 @@ function mqHandle(p) {
   } else if (act === 'answer') {
     var aa = find(S.asks, p.id);
     if (!aa || aa.status === 'off' || !txt('text', 3000)) res = { ok: false, error: 'not_found' };
-    else { var cu = mqCur(aa); cu.answer = txt('text', 3000); cu.ansBy = txt('by', 80) || 'Mentor'; cu.ansAt = now; aa.status = 'ans'; aa.seen = false; ch[aa.id] = aa; }
+    else if (rid && aa.arid === rid) { /* gửi lại vì rớt mạng: câu này đã ghi rồi, không ghi đè lên câu hỏi thêm mới */ }
+    else { var cu = mqCur(aa); aa.arid = rid; cu.answer = txt('text', 3000); cu.ansBy = txt('by', 80) || 'Mentor'; cu.ansAt = now; aa.status = 'ans'; aa.seen = false; ch[aa.id] = aa; }
   } else if (act === 'me') { /* Cổng Mentor: tài khoản, ca được phân, thống kê, sự cố mình đã báo */
     res.me = who.admin ? { id: 'admin', name: by, admin: true, rooms: [], shifts: [] } : mqTeamView(who.t);
     res.stats = mqStatGet(tid);

@@ -34,7 +34,8 @@
     if (T.every(obj)) { const r = {}; [...new Set(Object.keys(a).concat(Object.keys(b)))].forEach((k) => { const v = merge3(o[k], a[k], b[k]); if (v !== undefined) r[k] = v; }); return r; }
     if (!T.every(Array.isArray)) return a;
     if (T.every((x) => ids(x).every(Boolean) && new Set(ids(x)).size === x.length)) { const at = (x, id) => x.find((y) => y.id === id), r = []; a.forEach((x) => { if (at(b, x.id) || !at(o, x.id)) r.push(at(b, x.id) ? merge3(at(o, x.id), x, at(b, x.id)) : x); else if (!same(x, at(o, x.id))) r.push(x); }); b.forEach((x) => { if (!at(a, x.id) && !at(o, x.id)) r.push(x); }); return r; }
-    return a.length === b.length && a.length === o.length ? a.map((x, i) => merge3(o[i], x, b[i])) : a;
+    /* Mảng không có id: chỉ ghép theo vị trí khi mỗi vị trí nhiều nhất một bên sửa; cùng sửa một chỗ (hoặc bên kia chèn, đổi thứ tự) thì giữ nguyên bản đang lưu, không lai câu này với đáp án câu kia */
+    return a.length === b.length && a.length === o.length && a.every((x, i) => same(x, o[i]) || same(b[i], o[i]) || same(x, b[i])) ? a.map((x, i) => (same(x, o[i]) ? b[i] : x)) : a;
   };
   const readDraft = () => { const d = readJSON(DK, {}); if (A.qt) A.qt.migrateAll(d); return d; };
   /* Ghi bản nháp: đọc lại bản trên máy trước (tab khác, Sửa trực tiếp trên app có thể vừa lưu), chỉ thay các khóa đang sửa. Trả false nếu máy hết bộ nhớ */
@@ -49,12 +50,15 @@
     return true;
   }
   /* Tab khác vừa lưu bản nháp: nhận ngay phần tab này không sửa; phần đang sửa dở thì trộn lúc lưu */
-  window.addEventListener('storage', (e) => {
-    if (e.key !== DK) return; const cur = readDraft(), old = DRAFT, D = Object.assign({}, cur); let n = 0;
+  let cho = false; const nhanTab = () => {
+    /* đang gõ trong ô: đợi rời ô, để trình soạn không gõ tiếp vào bản đã bị thay (lúc lưu vẫn trộn với bản trên máy) */
+    const go = document.activeElement; if (go && /^(INPUT|TEXTAREA|SELECT)$/.test(go.tagName)) { if (!cho) { cho = true; go.addEventListener('blur', () => setTimeout(() => { cho = false; nhanTab(); }, 50), { once: true }); } return; }
+    const cur = readDraft(), old = DRAFT, D = Object.assign({}, cur); let n = 0;
     KEYS.forEach((k) => { if (same(old[k], cur[k])) return; if (same(W[k], saved(k))) n++; else if (k in old) D[k] = old[k]; else delete D[k]; });
     const hit = KEYS.filter((k) => !same(old[k], D[k])); DRAFT = D; hit.forEach((k) => { W[k] = clone(saved(k)); });
     const f = document.activeElement; if (n && A.adm && !(f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))) A.adm.rerender();
-  });
+  };
+  window.addEventListener('storage', (e) => { if (e.key === DK) nhanTab(); });
   const W = {};
   KEYS.forEach((k) => { W[k] = clone(saved(k)); });
   /* Hướng dẫn trang quản trị chạy theo bản đang sửa (W): sửa lời, bấm Xem thử là thấy ngay, chưa cần lưu */

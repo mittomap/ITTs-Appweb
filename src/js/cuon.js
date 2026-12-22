@@ -6,7 +6,7 @@
    4. Trang vẽ lại (chọn đáp án, đánh dấu) thay khung mới: trả lại đúng chỗ đang đọc. */
 (function () {
   const A = (window.App = window.App || {});
-  A.CUON = '.passage,.l-panel,.side,.gb-toc,.dlg-back .dlg,.q-body.has-side>*,.exam .sticky,.ws-ctx-b,.sn-read,.qtr-side,.nt-body';
+  A.CUON = '.passage,.l-panel,.side,.gb-toc,.dlg-back .dlg,.q-body.has-side>*,.exam .sticky,.ws-ctx-b,.sn-read,.qtr-side,.nt-body,.mqs-today';
   A.TREO = '.co-sum,.gl-res,.gx-pcol,.gx-buyc';
   const CHU = '.passage,.dlg-back .dlg,.q-body.has-side>*,.exam .sticky,.ws-ctx-b,.sn-read';
   const COT = '.q-body.has-side>*,.exam .sticky', DOC = '.passage,' + COT + ',.ws-ctx-b,.sn-read';

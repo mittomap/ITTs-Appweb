@@ -47,6 +47,7 @@
   /* Dấu "đã chuyển đổi" theo khóa (cất ở _mv cạnh bản nháp / bản xuất bản, trang quản trị ghi mỗi lần lưu): bản đã lưu sau khi chuyển đổi thì giá trị nào
      cũng là ý của người sửa, không đổi lại nữa (vd lượt 15 phút, bỏ trống số điện thoại, xóa một khóa, bớt một buổi). COURSES, tour: cất mã đã biết, để mục thêm vào code về sau vẫn tự có */
   const tourId = (s) => (s && (s.page || '') + ':' + (s.sel || s.at)) || '';
+  /* Dấu = 1. Viết chuyển đổi mới sau này: đổi số dấu thành 2 ở đây và so (+mv || 0) < 2 ở chuyển đổi đó, vì bản đã lưu trước đang mang dấu 1 */
   A.contentStamp = (k) => (k === 'COURSES' ? FILLP.COURSES.map((c) => c.id) : k === 'TOUR' || k === 'ADMIN_TOUR' ? (FILL0[k] || []).map(tourId) : 1);
   A.contentFill = (k, v, def, mv) => {
     def = def || FILL0[k]; const known = isA(mv) ? mv : [];

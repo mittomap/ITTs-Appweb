@@ -84,12 +84,29 @@ const soat = async () => {
     check(!p.errs.length, `${w}x${h}: lỗi JS ${p.errs[0] || ''}`); await p.context().close();
     const k = await mo(w, h, dt, true); for (const [ten, x] of KHACH) { await k.to(x); if (process.env.ANH) await k.screenshot({ path: `${process.env.ANH}/${w}x${h}-${ten.replace(/[ ,:]+/g, '-')}.png` }); const L = await k.evaluate(soat); check(!L.length, `${w}x${h} ${ten}: ${L.join(' | ')}`); } await k.context().close();
   }));
-  /* Trang quản trị, Cổng Mentor: đi hết menu trái, kể cả hộp soạn dài */
-  await Promise.all([['admin.html', 1366, 600], ['mentor.html', 1366, 600], ['mentor.html', 390, 844]].map(async ([t, w, h]) => {
+  /* Trang quản trị: đi hết menu trái, kể cả hộp soạn dài */
+  await Promise.all([['admin.html', 1366, 600]].map(async ([t, w, h]) => {
     const c = await b.newContext({ viewport: { width: w, height: h } }), p = await c.newPage(), U = B.replace(/[^/]*$/, t); p.on('pageerror', (e) => check(false, t + ': lỗi JS ' + e.message));
     await p.route(/script\.google\.com|youtube|ytimg/, (r) => r.abort()); await p.goto(U); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('itts-admin-tour-off', '1'); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); }); await p.reload(); await p.waitForTimeout(900);
     const L = [...new Set(await p.$$eval('.qtr-side a[href^="#/"]', (a) => a.map((x) => x.getAttribute('href'))))]; if (t === 'admin.html') { check(L.length > 10, 'admin: đọc được menu'); L.push('#/soan/luyen-tap/reading/0/1', '#/khoa-hoc/vstep-b1'); }
     for (const x of L.length ? L : ['#/']) { await p.evaluate((k) => { location.hash = k; }, x); await p.waitForTimeout(350); const E = await p.evaluate(soat); check(!E.length, `${t} ${w}x${h} ${x}: ${E.join(' | ')}`); }
+    await c.close();
+  }));
+  /* Cổng Mentor sau khi đăng nhập (máy chủ giả): mọi mục menu, rồi Điều hành buổi lúc đang trực, hàng chờ dài, đang gặp học viên, tin nhắn hỏi */
+  const DAI = 'Em làm bài viết thư mà bị trừ điểm phần từ nối, em chưa hiểu vì sao câu này sai và nên sửa thế nào. '.repeat(6), U = (i) => String(i).repeat(32);
+  await Promise.all([[1366, 600], [911, 480], [390, 844, 1], [844, 390, 1]].map(async ([w, h, dt]) => {
+    const M = require('./may-chu-gia')(), c = await b.newContext({ viewport: { width: w, height: h }, isMobile: !!dt, hasTouch: !!dt }); await M.noi(c); await c.route(/zoom\.us/, (r) => r.abort());
+    await c.addInitScript(() => { try { localStorage.setItem('itts-admin-tour-off', '1'); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); } catch (e) { /* trang trống */ } });
+    const p = await c.newPage(), o = `Cổng Mentor ${w}x${h} `; p.on('pageerror', (e) => check(false, o + 'lỗi JS ' + e.message)); await p.goto(B.replace(/[^/]*$/, 'mentor.html'));
+    for (let i = 1; i < 7; i++) { M.post({ action: 'mentor_ask', uid: U(i), name: 'Học viên ' + i, skill: 'Đọc', text: DAI }); M.post({ action: 'mentor_bai_send', uid: U(i), name: 'Học viên ' + i, sid: 't45s1', cid: 'toeic-450', bt: 'Buổi 1', tid: 't' + i, tt: 'Viết 5 câu', text: DAI }); }
+    await p.fill('#mp-code', 'MT-THU-TEST-0001'); await p.press('#mp-code', 'Enter'); check(await p.waitForSelector('.qtr-side', { state: 'attached', timeout: 15000 }).then(() => true, () => false), o + 'đăng nhập được');
+    const xem = async (t) => { await p.waitForTimeout(400); if (process.env.ANH) await p.screenshot({ path: `${process.env.ANH}/mentor-${w}-${t.replace(/[ #/]+/g, '-')}.png` }); const E = await p.evaluate(soat); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) E.push('tràn ngang'); check(!E.length, o + t + ': ' + E.join(' | ')); };
+    const L = [...new Set(await p.$$eval('.qtr-side a[href^="#/"]', (a) => a.map((x) => x.getAttribute('href'))))]; check(L.length >= 5, o + 'đọc được menu'); for (const x of L) { await p.evaluate((k) => { location.hash = k; }, x); await xem(x); }
+    await p.evaluate(() => { location.hash = '#/hang-cho-mentor'; }); await p.click('[data-a=mqgo]'); await p.waitForSelector('[data-a=mqlive]', { timeout: 9000 }).catch(() => {}); await xem('đang trực');
+    for (let i = 1; i < 9; i++) M.post({ action: 'mentor_join', uid: U(i), name: 'Học viên ' + i, skill: 'Viết', text: DAI });
+    const thay = (id) => M.post({ action: 'mentor_admin', key: M.KEY, live: 'p1', cid: M.cid(), by: 'Mentor Thử', zk: 'p1', zin: id || '' }).state.list, h1 = await p.waitForSelector('.mqs-today', { timeout: 9000 }).then(() => true, () => false); check(h1, o + 'hàng chờ hiện ra'); await xem('hàng chờ dài');
+    thay(); M.post({ action: 'mentor_next', key: M.KEY, room: 'p1' }); const g = thay().find((x) => x.status === 'call'); check(!!g, o + 'mời được học viên'); if (g) { M.post({ action: 'mentor_enter', uid: U(g.name.slice(-1)), id: g.id }); const gi = setInterval(() => thay(g.id), 1500);
+      check(await p.waitForSelector('[data-a=mqdone]', { timeout: 9000 }).then(() => true, () => false), o + 'vào lượt'); await xem('đang gặp học viên'); if (await p.$('[data-a=mqasks]')) { await p.click('[data-a=mqasks]'); await xem('tin nhắn hỏi'); } clearInterval(gi); }
     await c.close();
   }));
   check(daChon > 3, 'có thử chọn đáp án khi đang đọc dở (' + daChon + ' màn)');

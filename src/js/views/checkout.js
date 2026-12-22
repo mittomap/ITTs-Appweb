@@ -123,8 +123,9 @@
   A.ordWaitOpen = (oid) => { const w = waits().find((x) => x.oid === oid); if (!w || !w.snap) return; try { sessionStorage.setItem(KEY, JSON.stringify(w.snap)); } catch (e) { /* bỏ qua */ } if (location.hash === w.snap.route && A.reroute) A.reroute(); else location.hash = w.snap.route; };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-ordwait]'); if (b) { e.preventDefault(); A.ordWaitOpen(b.dataset.ordwait); } });
   /* Nhịp hỏi giãn dần theo tuổi đơn mới nhất (đỡ tải máy chủ): dưới 10 phút 8 giây, dưới 1 giờ 30 giây, sau đó 2 phút; app chạy nền thì không hỏi */
-  const pollGap = () => { const W = liveW(), a = W.length ? Date.now() - Math.max(0, ...W.map((w) => +w.at || 0)) : 0; /* chưa có đơn: nhịp ngắn, không gọi mạng, để đơn vừa đặt được hỏi ngay */ return a < 6e5 ? 8e3 : a < 36e5 ? 3e4 : 12e4; };
-  const pollLoop = () => { if (!document.hidden) pollWaits(); setTimeout(pollLoop, pollGap()); };
+  const pollGap = () => { const W = liveW(); if (!W.length && waits().length) return 12e4; /* chỉ còn đơn đã hủy: hỏi thưa */ const a = W.length ? Date.now() - Math.max(0, ...W.map((w) => +w.at || 0)) : 0; /* chưa có đơn: nhịp ngắn, không gọi mạng, để đơn vừa đặt được hỏi ngay */ return a < 6e5 ? 8e3 : a < 36e5 ? 3e4 : 12e4; };
+  /* Nhìn đồng hồ mỗi 8 giây, tới nhịp mới hỏi: đơn vừa đặt không phải chờ hết nhịp 2 phút của đơn cũ */
+  let polledAt = 0; const pollLoop = () => { if (!document.hidden && Date.now() - polledAt >= pollGap() - 500) { polledAt = Date.now(); pollWaits(); } setTimeout(pollLoop, 8e3); };
   if (!window.ITTS_ADMIN) { setTimeout(pollLoop, 3000); window.addEventListener('hashchange', () => { if (held) setTimeout(() => { if (!inWork()) { held = ''; pollWaits(); } }, 300); }); }
   const payName = (id) => (id === 'free' ? 'Không cần thanh toán (đơn 0đ)' : (PAY().find((p) => p.id === id) || {}).name || id);
 
@@ -145,7 +146,7 @@
      Hạn dùng, gia hạn hay mua mới thì tính lại theo tài khoản lúc mở khóa (có thể vừa mua thêm đơn khác) */
   const fixed = (S) => {
     const F = S.fx, now = calc(Object.assign({}, S, { fx: null })).lines, ex = (x) => (A.findCourse(x.cid) || {}).exam || '';
-    const lines = F.lines.map((x) => { const y = now.find((n) => n.k === x.k && n.id === x.id && ex(n) === ex(x)); return Object.assign({}, x, y || { end: x.end ? new Date(x.end) : x.end, start: x.start ? new Date(x.start) : x.start }, { price: x.price, full: x.full, early: x.early, afi: x.afi, gift: x.gift }); });
+    const lines = F.lines.map((x) => { const y = now.find((n) => n.k === x.k && n.id === x.id && (x.bundle ? n.bundle && ex(n) === ex(x) : n.cid === x.cid)); return Object.assign({}, x, y || { end: x.end ? new Date(x.end) : x.end, start: x.start ? new Date(x.start) : x.start }, { price: x.price, full: x.full, early: x.early, afi: x.afi, gift: x.gift }); });
     return Object.assign({}, F, { lines, lockAt: S.lockAt || 0 });
   };
   A.orderCalc = (S) => {

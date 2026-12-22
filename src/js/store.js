@@ -10,7 +10,7 @@
     tests: [],
     lastLesson: null
   });
-  const KEEP = ['mig2', 'profile', 'course', 'account', 'ownedCourses', 'orders', 'cart', 'buyer', 'mentor', 'mentorFree', 'modules', 'giftMods', 'gradePacks', 'afi', 'afiGo', 'afiAt', 'gExam', 'goals', 'sets', 'buddy', 'buddyNames', 'upsellSeen', 'intro', 'hw'];
+  const KEEP = ['mig2', 'profile', 'course', 'account', 'ownedCourses', 'orders', 'cart', 'buyer', 'mentor', 'mentorFree', 'modules', 'giftMods', 'gradePacks', 'afi', 'afiGo', 'afiAt', 'gExam', 'goals', 'sets', 'buddy', 'buddyNames', 'upsellSeen', 'intro', 'hw', 'afiPick', 'streakShield', 'shieldDays', 'shieldAt'];
   const load = () => { let n; try { n = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* dữ liệu hỏng: giữ lại một bản để cứu, không để lần lưu sau đè mất */ try { const v = localStorage.getItem(KEY), bk = (A.auth ? A.auth.key(KEY) : KEY) + '-hong'; if (v && !localStorage.getItem(bk)) localStorage.setItem(bk, v); } catch (x) { /* bỏ qua */ } return null; } n.profile = Object.assign(blank().profile, n.profile || {}); return n; };
   let S = load() || blank();
   if (!S.mig2) { S.unlockAll = false; S.mig2 = 1; delete S.mig1; } /* mặc định khóa: học theo thứ tự 90% */
@@ -34,7 +34,8 @@
     save,
     reload() { const n = load(); if (n) S = n; return S; },
     /* Xóa tiến độ học: khóa đã mua, đơn, phút Mentor, module, lượt chấm, thông tin cá nhân giữ nguyên */
-    reset() { const o = S; S = blank(); KEEP.forEach((k) => { if (o[k] != null) S[k] = o[k]; }); if (A.clearStudy) A.clearStudy(); save(); },
+    /* all: xóa trắng, cho dữ liệu mẫu; không có thì giữ tài khoản, đơn, thứ đã mua */
+    reset(all) { const o = S; S = blank(); if (!all) KEEP.forEach((k) => { if (o[k] != null) S[k] = o[k]; }); if (A.clearStudy) A.clearStudy(); save(); },
     addXP(n) {
       if (!n) return;
       S.xp += n;

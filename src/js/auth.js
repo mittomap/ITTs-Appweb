@@ -35,6 +35,11 @@
   /* Dữ liệu riêng của từng học viên (tiến độ, đơn, bài thi dở, đăng ký thi, Hỏi Mentor, tour đã xem...) */
   const USER = /^itts-(app-v1|mock-|exam-|wb-|mq-(uid|key|remote|mynote|lost|draft|cid|by|dock|consent)|mqd|mentor-q|tutor-draft|reports|report-draft|tour-state|tour-seen|hints-seen|consults|vocab|write-lv|mk|courses-goal|goal|pace-cur|demo-who|afi-dev|ord-wait|gtry|gf-used)/;
   const key = (k) => (NS && typeof k === 'string' && USER.test(k) && k.indexOf('~') < 0 ? k + NS : k);
+  /* Đơn chờ xác nhận trước 22/12/2026 nằm chung cho cả máy: chuyển về đúng người đặt (số điện thoại trên đơn), để trung tâm nhận tiền là app của người đó vẫn tự mở khóa */
+  if (NS && who && lg('itts-ord-wait')) try {
+    const cu = JSON.parse(lg('itts-ord-wait')), sdt = digits((find(who) || {}).phone || who), toi = (w) => { const p = digits(w && w.snap && w.snap.buyer && w.snap.buyer.phone); return !p || p === sdt; }, da = JSON.parse(lg('itts-ord-wait' + NS) || '[]'), nhan = cu.filter(toi);
+    if (nhan.length) { ls('itts-ord-wait' + NS, JSON.stringify(da.concat(nhan))); const con = cu.filter((w) => !toi(w)); if (con.length) ls('itts-ord-wait', JSON.stringify(con)); else lr('itts-ord-wait'); }
+  } catch (e) { /* dữ liệu cũ hỏng: bỏ qua */ }
   /* sessionStorage: chỉ bài Luyện tập đang làm dở (itts-exam-<đề>) tách theo người, để người đăng nhập sau trên cùng tab không thấy đáp án của người trước */
   const mine = (st, k) => st === L || (st === SS && /^itts-exam-/.test(k));
   if (NS && L) {

@@ -393,7 +393,7 @@
      Chỗ gọi hỏi A.mq.sent() để biết máy chủ đã nhận chưa (Promise true / false) rồi mới báo xong hay trả chữ lại vào ô */
   const SURE = /^(ask|join|followup|askadd|askedit|withdraw|answer|turnnote|enter|end|edit)$/;
   const sure = (act, p) => {
-    const q = Object.assign({}, p || {}, /^(ask|join|followup|askadd)$/.test(act) ? { rid: Math.random().toString(36).slice(2, 12) + Date.now().toString(36) } : {});
+    const q = Object.assign({}, p || {}, /^(ask|join|followup|askadd|withdraw|answer)$/.test(act) ? { rid: Math.random().toString(36).slice(2, 12) + Date.now().toString(36) } : {});
     const go = (n) => send(act, q).then((res) => ((!res || res.error === 'busy') && n < 3 ? new Promise((ok) => setTimeout(ok, n * 1500)).then(() => go(n + 1)) : res));
     return go(1);
   };

@@ -53,7 +53,7 @@
   function wipe() {
     const old = store.get(), keep = {};
     KEEP.forEach((k) => { if (old[k] != null) keep[k] = old[k]; });
-    store.reset();
+    store.reset(true);
     const S = store.get();
     Object.assign(S, keep, { mig2: 1, contentRev: REV, unlockAll: false }, old.sesR ? { sesR: old.sesR } : {});
     dropMocks();
