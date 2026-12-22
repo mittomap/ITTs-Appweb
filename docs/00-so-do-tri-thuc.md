@@ -20,7 +20,7 @@
 | **TOEIC**, video tương tác, điểm dừng, rẽ nhánh | `docs/luong/hoc-toeic.md` |
 | Trang Khóa học, bán theo đầu ra, % khả năng đạt, kiểm tra đầu vào, giá, gói, Early bird, Mua thêm, giỏ hàng, thanh toán, trang khách, chính sách khóa | `docs/luong/ban-khoa.md` |
 | Hỏi Mentor, Zoom, Cổng Mentor, ca trực, `mentor.gs` | `docs/luong/hoi-mentor.md` |
-| **Tài trợ, affiliate, câu lạc bộ**, trưởng nhóm cấp suất, link `/thanh-vien-dac-biet`, `afi.gs` | `docs/luong/afi.md` |
+| **Tài trợ, affiliate, câu lạc bộ**: quản lý, lấy mã, trang nhập mã ở **repo web** `docs/luong/tai-tro.md`; phần app (tạo tài khoản, mở khóa bằng mã) | `docs/luong/afi.md` |
 | **Tài liệu thầy gửi, bài thầy giao**, nộp bài, chấm điểm cuối buổi, `bai.gs` | `docs/luong/bai-nop.md` |
 | **Trợ lý bé**, bấm bé để hỏi, Thư viện kiến thức trợ lý, câu chưa trả lời được, `hoi.gs` | `docs/luong/tro-ly-be.md` |
 | Trang quản trị app, trình soạn, nhập Word / Excel, nháp, xuất bản, sửa trực tiếp | `docs/luong/quan-tri.md` |
@@ -45,7 +45,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | `src/js/views/plan.js`, `practice.js`, `mock.js`, `mock-a2.js` | Học VSTEP, APTIS | TOEIC chỉ sửa chỗ viết cứng kỳ thi, thang mục tiêu |
 | `src/js/views/lesson.js`, `qt.js`, `qt-them.js` | Học VSTEP, APTIS | TOEIC gọi `A.qt`; cần sửa `qt.js` thì thử lại cả bài VSTEP, APTIS |
 | `src/js/views/checkout.js` | Trang bán | Luồng [afi] giữ các dòng có `afi` (gói tài trợ) |
-| `scripts/apps-script/mentor.gs` | Hỏi Mentor | Luồng [bán khóa] giữ đoạn rẽ `mentor_ord_` (đơn chuyển khoản, `order.gs`), luồng bài nộp giữ hai đoạn rẽ `mentor_bai_` (`bai.gs`), luồng trợ lý bé giữ đoạn rẽ `mentor_hoi_` (`hoi.gs`). Luồng [afi] chỉ giữ hai đoạn rẽ `mentor_afi_` trong `mentorRoute`; `afi.gs` dùng lại `mqRows`, `mqTab`, `mqTxt`, `mqHash`... |
+| `scripts/apps-script/mentor.gs` | Hỏi Mentor | Luồng [bán khóa] giữ đoạn rẽ `mentor_ord_` (đơn chuyển khoản, `order.gs`), luồng bài nộp giữ hai đoạn rẽ `mentor_bai_` (`bai.gs`), luồng trợ lý bé giữ đoạn rẽ `mentor_hoi_` (`hoi.gs`). Luồng [afi] chỉ giữ hai đoạn rẽ `mentor_afi_` trong `mentorRoute`; `afi.gs` nay chỉ chuyển tiếp sang web |
 | `scripts/smoke-test.js` | Nền chung | Thêm bước của luồng mình |
 | `index.html`, `mentor.html`, `version.json`, `dist/` | Không ai: SINH RA | Xung đột thì lấy bản nào cũng được rồi chạy lại `build.sh` |
 

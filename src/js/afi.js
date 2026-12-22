@@ -1,5 +1,6 @@
-/* Luồng [afi]: phần dùng chung của app và admin. Gọi máy chủ (scripts/apps-script/afi.gs), đường dẫn, link kích hoạt, mở khóa trong tài khoản học viên,
-   giá phần còn lại khi mức tài trợ dưới 100% (gói ảo "afi:<mã>" ở trang thanh toán). Giao diện: views/afi.js; admin: src/admin/afi.js. */
+/* Luồng [afi] phía app: nhận người từ web sang, mở khóa trong tài khoản học viên, giá phần còn lại khi mức tài trợ dưới 100% (gói ảo "afi:<mã>" ở trang thanh toán).
+   Danh sách mã, câu lạc bộ, trưởng nhóm, voucher, trang nhận mã và trang trưởng nhóm nằm ở WEB (repo itts-app-web-info, docs/luong/tai-tro.md). App gọi <A.AFI.web>/api/tai-tro.
+   Giao diện: views/afi.js. */
 (function (A) {
   const DAY0 = (t) => { const x = new Date(t); x.setHours(0, 0, 0, 0); return +x; };
   const cfg = () => A.AFI || {};
@@ -15,31 +16,32 @@
   const codeOf = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^TV/, '');
   const show = (c) => 'TV-' + codeOf(c);
 
-  /* Mã bấm là điền dưới ô nhập (docs/luong/afi.md, mục Chương trình Đại học Văn Hiến): mã trưởng nhóm của nhóm Sao Mai, và một mã thành viên thật lấy từ chính nhóm đó.
-     Chạy trên máy chủ như mọi mã khác. Tắt ở Cài đặt › Đường dẫn & chữ (A.AFI.demo) */
+  /* Nút điền mã nhanh ở hộp Tạo tài khoản: mã trưởng nhóm của trường demo Văn Hiến, và một mã thành viên lấy từ chính nhóm đó.
+     Chạy trên máy chủ như mọi mã khác. Tắt ở admin app › Tài trợ thành viên (A.AFI.demo), hoặc xóa trường demo ở Quản trị web */
   const NOVH = 'itts-afi-novh', demoOn = () => { if (cfg().demo === false || A.selling()) return false; try { return !sessionStorage.getItem(NOVH); } catch (e) { return true; } }, DEMO_TOK = 'TN-SMVH-2026-SAOM', isOld = (c) => /^DEMO[A-Z0-9]{4}$/.test(codeOf(c)); /* DEMO....: mã thử đời đầu, chỉ còn để dọn */
   /* Chương trình đó đã bị xóa thì tự ẩn nút, không chờ Xuất bản. Hỏi máy chủ một lần mỗi lượt mở app */
   let asked = false; const noVh = () => { try { sessionStorage.setItem(NOVH, '1'); } catch (e) { /* bỏ qua */ } if (A.rerenderView) A.rerenderView(); };
   const askVh = () => { if (asked || !demoOn()) return; asked = true; send('ping').then((r) => { if (r.ok && r.vh === false) noVh(); }); };
-  const sampleCode = () => send('me', { tok: DEMO_TOK }).then((r) => { if (r.error === 'tok') { noVh(); return { ok: false, error: 'het' }; } if (!r.ok) return r; const now = Date.now(), N = r.grants.filter((g) => g.st === 'new' && !g.held && (!g.until || g.until - now > 864e5)), G = N[Math.floor(Math.random() * N.length)]; if (G) return { ok: true, c: G.c };
-    const p = r.progs.find((x) => !x.shut && x.left > 0); return p ? send('give', { tok: DEMO_TOK, prog: p.id, n: 1 }).then((q) => (q.ok ? { ok: true, c: q.grants.find((g) => q.added.includes(g.id)).c } : q)) : { ok: false, error: 'het' }; });
+  const sampleCode = () => send('me', { tok: DEMO_TOK }).then((r) => { if (r.error === 'tok') { noVh(); return { ok: false, error: 'het' }; } if (!r.ok) return r; const now = Date.now(), N = r.grants.filter((g) => g.mine && g.st === 'new' && !g.held && (!g.until || g.until - now > 864e5)), G = N[Math.floor(Math.random() * N.length)]; if (G) return { ok: true, c: G.c };
+    const c = r.clubs.find((x) => !x.shut && Object.values(x.left).some((n) => n > 0)), p = c && r.progs.find((x) => !x.shut && c.left[x.id] > 0); return p ? send('give', { tok: DEMO_TOK, prog: p.id, clb: c.id, n: 1 }).then((q) => (q.ok ? { ok: true, c: q.grants.find((g) => q.added.includes(g.id)).c } : q)) : { ok: false, error: 'het' }; });
 
+  /* Địa chỉ web giữ danh sách mã. Đổi được trong admin app khi web đổi tên miền */
+  const web = () => { const u = String(cfg().web || '').trim().replace(/\/+$/, ''); return /^https:\/\/[^/\s?#]+$/.test(u) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(u) ? u : 'https://thetutors.edu.vn'; };
+  /* Máy chủ Hỏi Mentor: đơn chuyển khoản, đồng bộ tài khoản dùng chung hàm này, không phải nơi giữ mã tài trợ */
   const api = () => { const u = String(cfg().api || '').trim() || String((A.MENTOR_ROOM || {}).api || '').trim(); return /^https:\/\/\S+$/.test(u) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u) ? u : ''; };
-  /* Trả về { ok, ... } hoặc { ok: false, error }. error 'net': mất mạng; 'old': máy chủ chưa có afi.gs */
+  /* Trả về { ok, ... } hoặc { ok: false, error }. error 'net': mất mạng; 'old': web đang chuyển dữ liệu */
   const send = (act, p) => {
-    const u = api(); if (!u) return Promise.resolve({ ok: false, error: 'net' });
-    const body = new URLSearchParams({ action: 'mentor_afi_' + act });
+    const body = new URLSearchParams({ action: act });
     Object.keys(p || {}).forEach((k) => { const v = p[k]; if (v != null) body.set(k, typeof v === 'object' ? JSON.stringify(v) : String(v)); });
     const ac = window.AbortController ? new AbortController() : null, tm = setTimeout(() => ac && ac.abort(), 30000);
-    return fetch(u, { method: 'POST', body, signal: ac ? ac.signal : undefined }).then((r) => r.json())
-      .then((r) => (!r || typeof r !== 'object' ? { ok: false, error: 'net' } : !r.ok && /^(uid|action)$/.test(r.error || '') ? { ok: false, error: 'old' } : r))
+    return fetch(web() + '/api/tai-tro', { method: 'POST', body, signal: ac ? ac.signal : undefined }).then((r) => r.json())
+      .then((r) => (!r || typeof r !== 'object' ? { ok: false, error: 'net' } : !r.ok && /^(uid|action)$/.test(r.error || '') ? { ok: false, error: 'old' } : !r.ok && /^(server|cham|too_large|no_db)$/.test(r.error || '') ? { ok: false, error: 'net' } /* máy chủ bận: coi như mất mạng, giữ việc dở để lần sau làm tiếp */ : r))
       .catch(() => ({ ok: false, error: 'net' })).finally(() => clearTimeout(tm));
   };
 
-  /* Địa chỉ app trong link gửi đi (admin sửa được khi đổi tên miền); trống thì lấy địa chỉ trang đang mở */
-  const base = () => { const r = String(cfg().root || '').trim().replace(/[?#].*$/, ''); return /^https?:\/\/[^/\s]+/.test(r) ? r.replace(/\/+$/, '') + '/' : location.href.replace(/[^/]*([?#].*)?$/, ''); };
-  const link = (code) => base() + '#/' + slug() + (code ? '/' + show(code) : '');
-  const leadLink = () => base() + '#/' + slug() + '/truong-nhom';
+  /* Trang trên web: nhận mã, và trang trưởng nhóm */
+  const link = (code) => web() + '/' + SLUG0 + '/' + (code ? show(code) : '');
+  const leadLink = () => web() + '/' + SLUG0 + '/truong-nhom';
   /* Suất mở cả lộ trình một kỳ thi ghi trong cids là "lt-<KỲ THI>" (vd. lt-VSTEP); id khóa thường là chỉ mở chặng đó.
      Bán theo tháng không bán lẻ từng chặng, nên suất giảm dưới 100% luôn tính cho cả lộ trình */
   const months = () => !!(A.goalMonthsOn && A.goalMonthsOn(A.GOAL)), ltOf = (id) => (/^lt-/.test(id) ? String(id).slice(3) : '');
@@ -50,7 +52,6 @@
   const names = (cids, pct) => units({ cids, pct: pct == null ? 100 : pct }).map((u) => u.name).join(', ') || (cids || []).join(', ');
   /* Nội dung của một suất đã cấp; suất tự chọn mà chưa chọn thì nói rõ là một trong các lựa chọn */
   const orNames = (g) => units({ cids: g.cids, pct: g.pct }).map((u, i) => (i ? u.name.replace(/^Lộ/, 'lộ') : u.name)).join(' hoặc ') || names(g.cids, g.pct);
-  const what = (g) => (g.one && g.cids.length > 1 ? orNames(g) : names(g.cids, g.pct));
   /* Các kỳ thi trong một danh sách khóa */
   const exams = (cids) => [...new Set((cids || []).map((c) => ltOf(c) || (A.findCourse(c) || {}).exam).filter(Boolean))];
   /* Giá gốc của đúng số tháng được tài trợ (app và admin dùng chung). Bán theo tháng: giá gói tháng của lộ trình; tắt thì theo gói Khóa lẻ gần nhất */
@@ -62,22 +63,15 @@
   const steps = (title, L) => { const cur = L.findIndex((s) => !s.done), n = L.filter((s) => s.done).length, all = cur < 0, chk = (A.icon || {}).check;
     return `<details class="afi-st"${all ? '' : ' open'}><summary>${A.esc(title)}<small>${all ? 'Đã xong ' + n + ' bước' : 'Bước ' + (cur + 1) + '/' + L.length}</small></summary><ol class="er-wsteps">${L.map((s, i) => `<li class="${s.done ? 'done' : i === cur ? 'cur' : ''}"${i === cur ? ' aria-current="step"' : ''}>${s.go ? `<a class="afi-sb" role="button" tabindex="0" ${s.go}>` : '<span class="afi-sb">'}<i>${s.done && chk ? chk(12) : i + 1}</i><span>${A.esc(s.t)}</span>${s.go ? '</a>' : '</span>'}</li>`).join('')}</ol></details>`; };
   const dmy = (t) => (t ? A.fmtDate(t) : '');
-  /* Lời nhắn trưởng nhóm chép gửi thành viên */
-  const message = (g, club) => tx('msg', { ten: 'bạn', clb: club, loai: g.pct >= 100 ? 'học' : 'giảm ' + g.pct + '%', giam: g.pct, khoa: what(g).replace(/^Lộ/, 'lộ'), thang: g.months, link: link(g.c), ma: show(g.c), duoi: String(g.ph || '').slice(-3), han: g.until ? tx(g.pct < 100 ? 'msgHanPay' : 'msgHan', { han: dmy(g.until) }) : '' });
-  /* Lời nhắn trung tâm gửi trưởng nhóm kèm mã; p: chương trình, n: số suất */
-  const leadMsg = (l, t, p, n) => tx('leadMsg', { ten: l.name, clb: l.club, ct: p.name, n, khoa: (p.pick === 'one' && p.cids.length > 1 ? 'mỗi bạn chọn 1 trong ' : '') + names(p.cids, p.pct).replace(/^Lộ/, 'lộ').replace(/, Lộ/g, ', lộ'), muc: p.pct >= 100 ? 'đã gồm học phí' : 'giảm ' + p.pct + '%', thang: p.months, link: leadLink(), ma: t });
-  const copy = (t, ok) => (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).catch(() => {
-    const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); const r = document.execCommand('copy'); a.remove(); if (!r) throw new Error('copy');
-  }).then(() => A.toast(ok || 'Đã chép'), () => A.toast('Trình duyệt không cho chép. Bạn chọn chữ rồi chép tay nhé.', { type: 'warn' }));
-
-  A.afi = { cfg, tx, slug, slugs, codeOf, show, api, send, link, leadLink, names, orNames, what, exams, units, months, fullPrice, cutPrice, steps, dmy, message, leadMsg, copy, demoOn, isOld, DEMO_TOK, sampleCode, askVh };
+  A.afi = { cfg, tx, slug, slugs, codeOf, show, api, web, send, link, leadLink, names, orNames, exams, units, months, fullPrice, cutPrice, steps, dmy, demoOn, isOld, DEMO_TOK, sampleCode, askVh };
   try { ['itts-afi-demo', 'itts-afi-mau'].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* bỏ qua */ }
   if (window.ITTS_ADMIN) return;
 
   /* Mã chờ dùng sau khi tạo tài khoản / đăng nhập (trang tải lại): login.js đặt, views/afi.js lấy ra rồi tự kích hoạt. Theo tab */
-  const GK = 'itts-afi-go'; A.afi.picked = {}; /* khóa khách đã chọn, theo mã */
-  A.afi.putGo = (code) => { const c = codeOf(code); try { if (c) sessionStorage.setItem(GK, JSON.stringify({ c, cid: A.afi.picked[c] || '' })); else sessionStorage.removeItem(GK); } catch (e) { /* bỏ qua */ } };
+  const GK = 'itts-afi-go'; A.afi.picked = {}; A.afi.ves = {}; A.afi.phs = {}; /* theo mã: khóa đã chọn, số điện thoại đã nhập, và vé web cấp cho người vừa kích hoạt (?ve=) */
+  A.afi.putGo = (code) => { const c = codeOf(code); try { if (c) sessionStorage.setItem(GK, JSON.stringify({ c, cid: A.afi.picked[c] || '', ve: A.afi.ves[c] || '' })); else sessionStorage.removeItem(GK); } catch (e) { /* bỏ qua */ } };
   A.afi.setGo = (code) => { const c = codeOf(code); A.afi.putGo(c); history.replaceState(null, '', location.pathname + location.search + '#/' + slug() + '/' + show(c)); };
+  A.afi.go = (code) => { try { const g = JSON.parse(sessionStorage.getItem(GK) || 'null'); if (g && g.c === codeOf(code) && g.ve) A.afi.ves[g.c] = g.ve; } catch (e) { /* bỏ qua */ } }; /* trang vừa tải lại sau khi tạo tài khoản: lấy lại vé trước khi hỏi máy chủ */
   A.afi.takeGo = (code) => { try { const g = JSON.parse(sessionStorage.getItem(GK) || 'null'); if (!g || g.c !== codeOf(code)) return null; sessionStorage.removeItem(GK); return g; } catch (e) { return null; } };
   /* Mã đang mở trên trang Thành viên đặc biệt ('' nếu không ở đó): hộp Tạo tài khoản điền sẵn */
   A.afi.here = () => { const m = location.hash.split('?')[0].match(/^#\/([^/?]+)\/([^/?]+)\/?$/); let s = m ? m[1] : ''; try { s = decodeURIComponent(s); } catch (e) { /* giữ nguyên */ } return m && m[2] !== 'truong-nhom' && slugs().includes(slugify(s)) && codeOf(m[2]).length === 8 ? show(m[2]) : ''; };
@@ -87,13 +81,12 @@
   A.afi.isTok = (v) => /^TN[A-Z0-9]{6,}$/.test(String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''));
 
   A.url.afi = (code) => '#/' + slug() + (code ? '/' + show(code) : '');
-  A.url.afiLead = () => '#/' + slug() + '/truong-nhom';
   /* Đường dẫn đổi được trong admin nên không nằm trong bảng routes của app.js; app.js gọi hàm này khi không route nào khớp */
   A.afiRoute = (hash) => {
     const m = String(hash || '').split('?')[0].match(/^#\/([^/?]+)(?:\/([^/?]+))?\/?$/); if (!m || !A.views.afi) return null;
     let s = m[1], b = m[2] || ''; try { s = decodeURIComponent(s); b = decodeURIComponent(b); } catch (e) { /* giữ nguyên */ }
     if (!slugs().includes(slugify(s))) return null;
-    return b === 'truong-nhom' ? A.views.afiLead() : A.views.afi(b);
+    if (b === 'truong-nhom') return A.views.afiWeb(leadLink(), 'leadGo'); const ve = (String(hash).split('?')[1] || '').match(/(?:^|&)ve=([\w-]{20,60})/); return A.views.afi(b, ve ? ve[1] : '');
   };
 
   /* Mã máy riêng từng tài khoản (khóa này nằm trong USER của auth.js): máy chủ đếm số máy đã mở một suất */
@@ -160,12 +153,12 @@
   };
   /* Gửi kích hoạt. Ghi mã đang chờ vào tài khoản trước khi gửi, xóa khi máy chủ đã trả lời dứt khoát: đóng tab hay mất mạng giữa chừng thì lần mở app sau làm tiếp */
   A.afi.activate = (code, phone, cid, pw) => {
-    const st = A.store.get(), P = st.profile || {}; st.afiGo = { c: codeOf(code), phone, cid: cid || '' }; A.store.save();
-    return send('act', { code: codeOf(code), phone, cid: cid || '', name: P.fullName || P.name || '', pk: A.auth.mark(phone, pw), dev: A.afi.dev() }).then((r) => { if (!/^(net|old)$/.test(r.error || '')) { if (r.ok) A.afi.apply(r.g); delete A.store.get().afiGo; A.store.save(); } return r; });
+    const st = A.store.get(), P = st.profile || {}; st.afiGo = { c: codeOf(code), phone, cid: cid || '', ve: A.afi.ves[codeOf(code)] || '' }; A.store.save();
+    return send('act', { code: codeOf(code), phone, cid: cid || '', ve: st.afiGo.ve, name: P.fullName || P.name || '', pk: A.auth.mark(phone, pw), dev: A.afi.dev() }).then((r) => { if (!/^(net|old)$/.test(r.error || '')) { if (r.ok) A.afi.apply(r.g); delete A.store.get().afiGo; A.store.save(); } return r; });
   };
   /* Hỏi máy chủ các suất trên tài khoản này còn hiệu lực không: mở app, tối đa 6 giờ một lần */
   A.afi.sync = (force) => {
-    const W = A.store.get().afiGo; if (W && !A.auth.sample) A.afi.activate(W.c, W.phone, W.cid).then((r) => { if (r.ok && A.rerenderView) A.rerenderView(); });
+    const W = A.store.get().afiGo; if (W && !A.auth.sample) { if (W.ve) A.afi.ves[W.c] = W.ve; A.afi.activate(W.c, W.phone, W.cid).then((r) => { if (r.ok && A.rerenderView) A.rerenderView(); }); }
     { const D = mine(), old = Object.keys(D).filter((c) => isOld(c) && !D[c].off); if (old.length) { old.forEach((c) => { close(c); delete D[c]; }); A.store.save(); if (A.rerenderView) A.rerenderView(); } } /* dọn mã thử đời đầu còn sót trên máy này */
     checkWaits(); report(); const M = mine(), L = Object.keys(M).filter((c) => !M[c].off), st = A.store.get(); if (!L.length || (!force && Date.now() - (st.afiAt || 0) < 216e5)) return Promise.resolve();
     return send('check', { codes: L.join(','), pk: A.auth.mark(st.profile && st.profile.phone), phone: (A.auth.user() || {}).phone || '', dev: A.afi.dev() }).then((r) => {

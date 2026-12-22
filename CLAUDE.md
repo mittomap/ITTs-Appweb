@@ -12,7 +12,7 @@
 | Học TOEIC (video tương tác) | `docs/luong/hoc-toeic.md` |
 | Trang bán, giá, thanh toán, trang khách | `docs/luong/ban-khoa.md` |
 | Hỏi Mentor, Cổng Mentor | `docs/luong/hoi-mentor.md` |
-| Tài trợ thành viên câu lạc bộ (affiliate, `/thanh-vien-dac-biet`) | `docs/luong/afi.md` |
+| Tài trợ thành viên câu lạc bộ: phần app; quản lý ở repo web `docs/luong/tai-tro.md` | `docs/luong/afi.md` |
 | Tài liệu thầy gửi, bài thầy giao, nộp bài, chấm điểm | `docs/luong/bai-nop.md` |
 | Trợ lý bé (bấm bé để hỏi), Thư viện kiến thức trợ lý | `docs/luong/tro-ly-be.md` |
 | Trang quản trị app | `docs/luong/quan-tri.md` |
@@ -31,7 +31,7 @@ python3 -m http.server 8765 & node scripts/smoke-test.js # BẮT BUỘC trước
 node scripts/logic-test.js                               # khi đụng điều hướng, nút, con số (tiến độ, hạn, giá): 8 loại học viên + admin + Mentor (~1 phút); smoke-test tự gọi
 node scripts/cuon-test.js                                # khi đụng khối đứng yên (sticky), khung cuộn, hộp thoại dài: 28 màn, 7 cỡ màn hình (~1 phút); smoke-test tự gọi
 node scripts/url-test.js                                 # khi đụng URL / điều hướng (các test khác: docs/03 mục 4)
-node scripts/afi-test.js                                 # khi đụng tài trợ thành viên (afi.*), checkout.js, mentor.gs (~1 phút, máy chủ giả)
+node scripts/afi-test.js                                 # khi đụng tài trợ thành viên (afi.*), checkout.js, login.js, mentor.gs (~1 phút, máy chủ web giả)
 node scripts/homework-test.js                            # khi đụng tài liệu, bài thầy giao (homework.js, bai.gs, mentor.gs) (~1 phút, máy chủ giả)
 node scripts/assist-test.js && node scripts/assist-ui-test.js && node scripts/assist-nut-test.js   # khi đụng trợ lý bé (assist*.js, hoi.gs) hoặc giá, chặng, Sổ tay mà bé đọc (~2 phút); smoke-test tự gọi
 ./scripts/kiem-nhanh.sh                                  # chạy trọn bộ kiểm song song (~12 phút thay vì ~30), thay cho smoke-test.js; nhật ký /tmp/kiem/
