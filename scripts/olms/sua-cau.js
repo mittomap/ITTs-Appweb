@@ -85,6 +85,8 @@ module.exports = (R, walk, log) => {
   MOI.CAU.forEach(([k, x, de]) => { if (B[k]) cau(k, x, (q) => { q.p = de; }); });
   MOI.BOT.forEach(([k, x, o, bo]) => { if (B[k]) cau(k, x, (q) => { if (q.blanks && q.blanks[o]) q.blanks[o][1] = q.blanks[o][1].filter((y) => !bo.includes(y)); }); });
   MOI.TIEUCHI.forEach(([k, x, cu, moi]) => { if (!B[k]) return; let n = 0; trang(k, (g) => g.checks && String(g.q || g.prompt || '').includes(x)).forEach((g) => { g.checks = g.checks.map((c) => (c === cu ? (n++, moi) : c)); }); if (!n) het(k, cu); });
+  /* đề ghi "Nói 45 giây" thì đồng hồ cũng 45 giây; bỏ dòng nhắc chỗ tô màu vì bảng trong app không tô */
+  Object.values(B).forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => { const m = g.kind === 'speak' && /(?:Nói|trong) (\d+) giây/.exec(g.q || ''); if (m && +m[1] >= 10) g.lim = +m[1]; if (Array.isArray(g.text)) g.text = g.text.filter((x) => !/^- Tìm chỗ tô màu: đỏ là chỗ sai/.test(x)); })));
   /* bài mẫu ngắn hơn số từ tối thiểu thì học viên viết đúng như mẫu vẫn bị báo thiếu */
   Object.values(B).forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => { const n = g.kind === 'write' && g.sample ? g.sample.trim().split(/\s+/).length : 0; if (n && g.min > n) g.min = n; })));
   /* từ gợi ý nằm ở dòng đầu lời giải đã đưa lên đề (CAU, DE) thì bỏ khỏi lời giải */

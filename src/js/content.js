@@ -42,7 +42,7 @@
     if ('VSTEP_SESSIONS' in o) o.VSTEP_SESSIONS = f(o.VSTEP_SESSIONS, G.VSTEP_SESSIONS);
     if (isO(o.COURSE_SESSIONS)) { const C = o.COURSE_SESSIONS, g = G.COURSE_SESSIONS || {}, r = {}; Object.keys(C).forEach((k) => { const v = f(C[k], g[k]); if (v !== undefined) r[k] = v; }); o.COURSE_SESSIONS = r; }
     return o; };
-  A.draftPack = quaBuoi(goiL); A.draftOpen = quaBuoi(moL); A.draftJoin = moL;
+  A.draftPack = quaBuoi(goiL); A.draftOpen = quaBuoi(moL); A.draftJoin = moL; A.draftBase = (k, v) => { if (!window.ITTS_ADMIN) BGOC.COURSE_SESSIONS[k] = v; };
   const pub = window.ITTS_CONTENT || {};
   let draft = {};
   try { draft = JSON.parse(localStorage.getItem('itts-admin-draft') || '{}') || {}; if (!isO(draft)) draft = {}; } catch (e) { draft = {}; }

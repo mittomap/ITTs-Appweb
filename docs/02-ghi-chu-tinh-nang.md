@@ -68,6 +68,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Luyện tập không bấm giờ:** bài làm dở lưu `localStorage itts-exam-<đề>-l` theo tài khoản (`A.practiceDraft`), thẻ đề ghi "Đang làm n/N", nút Làm tiếp. Có bộ đếm thì chỉ giữ trong tab.
 - **Sổ câu sai Luyện tập, Thi thử:** ẩn đáp án tới khi bấm Xem đáp án. **Thi thử:** bảng cấu trúc đề gập lại. **Nhắc hết hạn:** từ 14 ngày cuối.
 - **Tài khoản thử:** cặp "tài khoản / mật khẩu" trong `UI_TEXT.loginHint` là nút bấm vào luôn; để trống ô này trong admin là tắt (phải tắt trước khi bán thật).
+- **Bản nháp cất gọn** (`draftPack`, `draftOpen` trong `src/js/content.js`): chỉ cất buổi đã sửa, buổi còn lại cất bằng dấu và tự theo nội dung gốc mới nhất (vd bài vừa kéo từ OLMS). Nội dung các khóa hơn 5 triệu ký tự, cất nguyên thì trình duyệt không cho lưu. OLMS bỏ hẳn một buổi chưa sửa thì buổi đó cũng mất khỏi nháp.
 - **Giới hạn:** nút Xuất bản vẫn tải file, người quản trị tự chép lên (docs/04). Đếm đơn chờ cần máy chủ đơn đã kết nối.
 
 ### 1. Khóa học, buổi, phần
