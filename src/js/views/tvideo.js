@@ -355,7 +355,9 @@
       settle(); phase('note'); coverTx('', '', 'hi', false); askEl.hidden = false; stage.classList.add('up');
       askEl.innerHTML = `<div class="tv-qb"><h4 class="tv-qh" tabindex="-1">${esc(g.name || T('tvSeg', 'Đoạn {n}', { n: s.seg + 1 }))}</h4><p>${esc(g.note || (s.br && s.br.id === g.id && s.br.ex) || T('tvNoNote', 'Đoạn này chỉ có trong video, không có ghi chú.'))}</p></div><div class="tv-qf"><span></span><button type="button" class="btn b-r" data-tv-a="note">${esc(T('tvNext', 'Xem tiếp'))}</button></div>`;
     }
-    const start = () => run(s.seg, s.t);
+    /* Khung hình nằm khuất dưới mép màn thì kéo vào giữa trước khi chạy */
+    const seen = (n) => { const r = n.getBoundingClientRect(); if (r.height && (r.top < 60 || r.bottom > innerHeight - 8)) n.scrollIntoView({ block: r.height > innerHeight - 90 ? 'start' : 'center', behavior: A.calm && A.calm() ? 'auto' : 'smooth' }); };
+    const start = () => { seen(stage); run(s.seg, s.t); };
     el.addEventListener('click', (e) => {
       const b = e.target.closest('[data-tv-a],[data-qa]'); if (!b || !el.contains(b)) { if (fbNow && e.target.closest('.tv-qb')) holdOn(); return; }
       if (b.tagName !== 'A') { e.preventDefault(); e.stopPropagation(); } if (b.disabled) return;
@@ -385,7 +387,7 @@
     el.addEventListener('input', (e) => { const t = e.target; if (t.dataset.qin == null || fbNow) return; e.stopPropagation(); A.qt.input(seg().ask, stOf(seg()), t); const b = askEl.querySelector('[data-tv-a=send]'), can = A.qt.done(seg().ask, stOf(seg())); if (b) { b.disabled = !can; b.className = 'btn ' + (can ? 'b-g' : 'b-x'); } });
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.repeat) return e.preventDefault(); if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); e.stopPropagation(); answer(); } });
     prog();
-    if (s.ph === 'ask' && seg().ask) { drawNow(); coverTx(T('tvPaused', 'Bài giảng đang dừng'), '', 'think', false); phase('ask'); askEl.hidden = false; if (s.fb && s.fb.id === seg().id) { mkFb(); fbNow.left = 0; stage.dataset.ph = 'fb'; } drawAsk(fbNow); prog(); return; }
+    if (s.ph === 'ask' && seg().ask) { drawNow(); coverTx(T('tvPaused', 'Bài giảng đang dừng'), '', 'think', false); phase('ask'); askEl.hidden = false; if (s.fb && s.fb.id === seg().id) { mkFb(); fbNow.left = 0; stage.dataset.ph = 'fb'; } drawAsk(fbNow); prog(); setTimeout(() => { if (live() && stage.dataset.ph === 'ask' && askEl.getBoundingClientRect().top > innerHeight * 0.7) seen(askEl); }, 350); return; }
     if (was) return start(); /* trang vẽ lại khi đang xem (vd. đổi bé, mở mục lục): phát tiếp ngay chỗ cũ */
     const going = s.t != null && (s.seg > 0 || s.t > from(S[0]) + 1), len = Math.round(est(q) / 60);
     phase('idle'); drawNow(going ? '' : T('tvIntro', 'Video sẽ giảng tiếp theo đúng câu trả lời của bạn.'));
