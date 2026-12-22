@@ -6,12 +6,12 @@
   A.COURSE_INFO = {
     'vstep-a2': {
       name: 'Pre-VSTEP – Xây nền vững A2', from: 'A1', to: 'A2',
-      who: 'Học viên mất gốc hoặc có nền A1, làm bài kiểm tra đầu vào dưới ngưỡng khóa B1.',
+      who: 'Bạn mới bắt đầu, đã lâu không học tiếng Anh hoặc đang ở mức A1, và bài kiểm tra đầu vào chưa đủ điểm vào khóa B1.',
       focus: ['Ngữ pháp và từ vựng nền A1–A2 theo chủ đề đời sống', 'Phát âm: âm cuối, trọng âm từ cơ bản', 'Mỗi buổi 1 phần làm quen dạng câu hỏi VSTEP', 'Nói có đồng hồ đếm ngược từ buổi đầu tiên', 'Mini-test từ vựng, ngữ pháp tích lũy mỗi buổi'],
       can: ['Dùng đúng ngữ pháp A1–A2 và khoảng 1.000 từ thông dụng', 'Phát âm rõ các âm, trọng âm cơ bản', 'Nghe và điền đúng số, giờ, giá, địa điểm', 'Đọc hiểu biển báo, thông báo, đoạn văn ngắn và trả lời ngắn', 'Viết câu từ cụm từ cho sẵn, tin nhắn, ghi chú, thư hoặc bưu thiếp', 'Nói đủ 4 phần VSTEP.2: chào hỏi, tương tác, mô tả, thảo luận', 'Làm quen Nói Part 2 và Viết Task 1 của VSTEP bậc 3'],
       books: 'English File 5th Edition Elementary (Oxford) + handout VSTEP của trung tâm',
       checks: [['Buổi 12', 'Kiểm tra giữa khóa (VSTEP.2 rút gọn)'], ['Buổi 22–23', 'Mini Test theo đề VSTEP.2 đủ cấu trúc'], ['Buổi 24', 'Tổng kết, xét lên khóa B1']],
-      next: 'Lên khóa VSTEP B1 khi Mini Test VSTEP.2 đạt từ 6.5/10 và có đủ 4 kỹ năng. Chưa đạt: học bổ trợ 2 tuần rồi kiểm tra lại.'
+      next: 'Lên khóa VSTEP B1 khi Mini Test VSTEP.2 đạt từ 6.5/10 và có đủ 4 kỹ năng. Nếu chưa đạt, bạn học bổ trợ 2 tuần rồi kiểm tra lại.'
     },
     'vstep-b1': {
       name: 'VSTEP B1 – Đạt B1 (bậc 3)', from: 'A2', to: 'B1',
@@ -20,7 +20,7 @@
       can: ['Nghe hiểu thông báo, hội thoại, bài nói ngắn về chủ đề quen thuộc', 'Đọc 4 bài trong 60 phút, làm đúng câu hỏi chi tiết, ý chính, quy chiếu, tổng hợp', 'Viết thư 120 từ đúng văn phong và bài luận 250 từ có bố cục rõ trong 60 phút', 'Nói đủ 3 phần tự nhiên, có lý do và ví dụ, không phụ thuộc câu mẫu'],
       books: 'English File 5th Pre-intermediate (Oxford, 8 File chọn lọc) + Luyện thi B1 VSTEP 4 kỹ năng – Vũ Thị Lê Vy (NXB ĐHQG HN); bài về nhà Workbook English File + 13 unit Destination B1 chọn lọc',
       checks: [['Buổi 15', 'Mini Mock giữa khóa'], ['Buổi 25', 'Full Mock 1 trên máy'], ['Buổi 26', 'Full Mock 2: chữa đề, chữa Viết, Nói 1-1'], ['Buổi 27', 'Full Mock 3: luyện theo nhóm kỹ năng yếu']],
-      next: 'Đăng ký thi B1 khi Mock cuối khóa từ 4.5/10, không kỹ năng nào dưới 3.5. Lên khóa B2 khi Mock cuối khóa từ 5.0/10. Chưa đạt: ôn bổ trợ kỹ năng yếu, thi Mock lại sau 2 tuần.'
+      next: 'Đăng ký thi B1 khi Mock cuối khóa từ 4.5/10, không kỹ năng nào dưới 3.5. Lên khóa B2 khi Mock cuối khóa từ 5.0/10. Nếu chưa đạt, bạn ôn thêm kỹ năng còn yếu rồi thi Mock lại sau 2 tuần.'
     },
     'vstep-b2': {
       name: 'VSTEP B2 – Bứt tốc B2 (bậc 4)', from: 'B1', to: 'B2',
@@ -29,7 +29,7 @@
       can: ['Đọc bài học thuật 400–500 từ, nhận ra paraphrase, suy luận, thái độ tác giả', 'Nghe bài giảng và hội thoại dài, ghi chú ý chính', 'Viết thư trang trọng và bài luận 250+ từ mạch lạc, ít lỗi', 'Nói trôi chảy, lập luận và phản biện chủ đề trừu tượng'],
       books: 'Luyện thi B2 VSTEP 4 kỹ năng (NXB ĐHQG HN); bài về nhà Destination B2 (Macmillan)',
       checks: [['Buổi 12', 'Mini Test Nghe + Đọc'], ['Buổi 18', 'Mock 1 + chữa 1-1'], ['Buổi 30', 'Mock 2 + chữa 1-1'], ['Buổi 35', 'Mock 3 cuối khóa + chữa 1-1']],
-      next: 'Đăng ký thi B2 khi Mock cuối khóa từ 6.5/10, không kỹ năng nào dưới 5.5. Chưa đạt: luyện bổ trợ kỹ năng yếu, thi Mock lại sau 2 tuần.'
+      next: 'Đăng ký thi B2 khi Mock cuối khóa từ 6.5/10, không kỹ năng nào dưới 5.5. Nếu chưa đạt, bạn luyện thêm kỹ năng còn yếu rồi thi Mock lại sau 2 tuần.'
     },
     'vstep-b1ct': {
       name: 'VSTEP chặng A2-B1 nhịp nhanh – 12 buổi', from: 'A1+/A2', to: 'B1',
@@ -43,16 +43,16 @@
     /* TẠM (anh 17/12/2026: dựng như khóa cấp tốc thật, cùng cấu trúc Sheet sale như B1 Cấp tốc), chờ Sheet sale chốt. Sửa ở admin › Nội dung học */
     'vstep-b2ct': {
       name: 'VSTEP chặng B1-B2 nhịp nhanh – 15 buổi', from: 'B1', to: 'B2',
-      who: 'Đã có nền B1 khá: bài kiểm tra đầu vào Mock Test 49 trên OLMS (làm trước Buổi 1) đạt trung bình từ 5.0 và không kỹ năng nào dưới 4.0, hoặc điểm thi VSTEP từ 5.0. Cần chứng chỉ B2 sớm để tốt nghiệp, tuyển sinh sau đại học, chuẩn giáo viên hoặc công việc. Mock đầu vào 4.0–4.5: nên học khóa VSTEP B2 12 tuần; dưới 4.0: nên học khóa B1.',
+      who: 'Đã có nền B1 khá: bài kiểm tra đầu vào Mock Test 49 trên OLMS (làm trước Buổi 1) đạt trung bình từ 5.0 và không kỹ năng nào dưới 4.0, hoặc điểm thi VSTEP từ 5.0. Cần chứng chỉ B2 sớm để tốt nghiệp, tuyển sinh sau đại học, chuẩn giáo viên hoặc công việc. Nếu Mock đầu vào đạt 4.0–4.5, bạn nên học khóa VSTEP B2 12 tuần. Nếu dưới 4.0, bạn nên học khóa B1.',
       focus: ['Tuần 1 định vị và khung Viết: đọc kết quả đầu vào, đặt mục tiêu, luận nêu ý kiến bản B2, Nói Part 1–2', 'Tuần 2 câu bậc 4 Nghe, Đọc: paraphrase, câu chi tiết, ý chính; luận thảo luận, ưu nhược điểm; ý định, thái độ ở Nghe Part 2–3', 'Tuần 3 lập luận: thư trang trọng, bán trang trọng; Đọc suy luận, thái độ tác giả; Nói Part 3 và câu hỏi phản biện', 'Tuần 4 thi thử và chữa theo lỗi: thi thử lần 1; luận vấn đề – giải pháp, nguyên nhân – kết quả; câu bậc 5, quản lý thời gian', 'Tuần 5 nước rút: ngữ pháp, từ vựng nâng điểm Viết, Nói; thi Nói thử 1-1; thi thử lần 2', 'Giáo viên chấm 8 bài Viết (6 bài Task 2, 2 bài Task 1) và 3 lượt Nói'],
       can: ['Viết bài luận 250–300 từ cho 5 dạng đề, luận điểm rõ, thân bài có giải thích và ví dụ, câu phức và từ nối đa dạng', 'Viết thư trang trọng, bán trang trọng đúng giọng văn', 'Nói Part 1 có lý do, ví dụ, so sánh; Part 2 chọn và bác bỏ phương án; Part 3 phát triển chủ đề và trả lời phản biện', 'Làm chắc câu bậc 3 và lấy thêm câu bậc 4 (paraphrase, suy luận, thái độ, ý định) ở Nghe Part 2–3 và Đọc bài 2–3'],
       booksHead: 'Tài liệu trung tâm + OLMS', books: 'Bài luyện và handout viết mới theo từng dạng câu, không lấy từ bộ 50 đề; ngoài giờ học, tự học khoảng 60 phút/ngày trên app OLMS',
       checks: [['Trước buổi 1', 'Bài kiểm tra đầu vào Mock Test 49 trên OLMS'], ['Buổi 10', 'Thi thử đủ 4 kỹ năng lần 1 trên OLMS'], ['Buổi 14', 'Thi Nói thử 1-1, chữa Viết cá nhân'], ['Buổi 15', 'Thi thử lần 2 trên OLMS, báo điểm, tư vấn ngày thi']],
-      next: 'Sẵn sàng thi: thi thử lần 2 (buổi 15) đạt trung bình 4 kỹ năng từ 6.0 (tổng từ 24 điểm, không dựa vào làm tròn) và không kỹ năng nào dưới 5.0. Chưa đạt: học tiếp khóa VSTEP B2 hoặc luyện bổ trợ kỹ năng yếu.'
+      next: 'Sẵn sàng thi: thi thử lần 2 (buổi 15) đạt trung bình 4 kỹ năng từ 6.0 (tổng từ 24 điểm, không dựa vào làm tròn) và không kỹ năng nào dưới 5.0. Nếu chưa đạt, bạn học tiếp khóa VSTEP B2 hoặc luyện thêm kỹ năng còn yếu.'
     },
     'aptis-a2': {
       name: 'APTIS Foundation – nền A2', from: 'A1', to: 'A2',
-      who: 'Học viên có kết quả kiểm tra đầu vào dưới ngưỡng khóa B1.',
+      who: 'Bạn có kết quả kiểm tra đầu vào chưa đủ điểm vào khóa B1.',
       focus: ['Ngữ pháp, từ vựng A1–A2 theo English File', 'Mỗi buổi 1 phần làm quen dạng đề Aptis bấm giờ', 'Core mini-test tích lũy mỗi buổi', 'Ghi âm Nói hằng tuần, giữ danh sách lỗi'],
       can: ['Dùng đúng ngữ pháp A1–A2 và khoảng 1.000 từ thông dụng', 'Làm chắc Đọc Part 1–2, tìm được ai nghĩ gì trong bài ngắn', 'Bắt đúng số, giờ, giá, địa điểm khi nghe', 'Nói đủ ý, đúng giờ Part 1 (30 giây) và Part 2 (45 giây)', 'Làm đúng Viết Part 1–2, viết email thân mật khoảng 50 từ'],
       books: 'English File Elementary (Oxford) + handout Aptis của trung tâm',

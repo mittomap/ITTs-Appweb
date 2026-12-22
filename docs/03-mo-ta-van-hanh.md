@@ -78,6 +78,7 @@ node scripts/afi-test.js           # khi sửa tài trợ thành viên, thanh to
 node scripts/homework-test.js      # khi sửa tài liệu, bài thầy giao, mentor.gs: học viên, admin, Cổng Mentor, máy chủ giả (~1 phút)
 node scripts/assist-test.js          # khi sửa trợ lý bé, giá, chặng, Sổ tay: chấm bằng bộ câu hỏi mẫu, trả lời sai phải bằng 0 (~5 giây)
 node scripts/assist-ui-test.js       # khung chat trợ lý bé + máy chủ hoi.gs giả (~20 giây)
+node scripts/assist-nut-test.js      # mọi nút của trợ lý bé mở đúng kỳ thi, đúng đầu ra và có câu báo (VSTEP, APTIS, TOEIC × khách, học viên, chưa mua × máy tính, iPhone; ~1 phút, --loi chỉ in lỗi)
 node scripts/order-test.js         # khi sửa chuyển khoản QR: luật máy chủ order.gs + app tạo đơn, admin xác nhận, app tự mở
 node scripts/exam-off-test.js      # khi sửa danh sách kỳ thi, khóa: công tắc ẩn kỳ thi (EXAMS.on), ~40 giây
 node scripts/tvideo-test.js        # khi sửa video tương tác TOEIC (tvideo.js, src/admin/toeic.js): YouTube giả, ~30 giây; smoke-test tự gọi
@@ -89,6 +90,8 @@ node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ản
 node scripts/logic-test.js         # vào được, ra được, Back đúng, nút tới đúng chỗ, con số khớp: 8 loại học viên, admin, Mentor (~1 phút; smoke-test tự gọi; thêm tên loại để chạy riêng)
 node scripts/ux-test.js            # việc chính ở màn đầu, không trang cụt, không mất bài dở (~20 giây; smoke-test tự gọi)
 node scripts/muc-tieu-test.js      # khi sửa mục tiêu, trang chọn lộ trình, Lộ trình, nhóm đề (~10 giây)
+node scripts/cau-chu-test.js      # khi sửa chữ (dưới 2 giây; smoke-test tự gọi)
+node scripts/chu-cu.js origin/main # sau khi đổi chữ mặc định trong src/, trước build: bản nháp cũ đổi theo
 node scripts/pace-test.js          # khi sửa đo tốc độ học (pace.js); smoke-test tự gọi (từ 22/12/2026)
 node scripts/rl-test.js            # khi sửa bài Đọc / Nghe (rl.js, practice, mock)
 node scripts/filter-jump-test.js   # khi sửa hàng nút lọc / cách vẽ lại trang (app.js rerender)
