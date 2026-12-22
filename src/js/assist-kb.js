@@ -11,7 +11,7 @@
   });
   const monthly = (ex) => Array.from({ length: A.goalMonthMax(A.GOAL) }, (_, i) => Object.assign({ n: i + 1 }, A.goalMonthPrice(A.GOAL, i + 1, ex)));
   const slots = () => { const R = A.MENTOR_ROOM || {}, L = (R.slots || []).filter((s) => s.on !== false).map((s) => s.from + ' đến ' + s.to), D = R.days || []; return R.on === false || !L.length ? 'đang tạm nghỉ' : L.join(' và ') + (D.length >= 7 ? ' mỗi ngày' : ', ' + D.map((d) => (d ? 'Thứ ' + (d + 1) : 'Chủ nhật')).join(', ')); };
-  const mentorTx = () => [...(A.MENTOR || []).map((p) => `${p.name}: ${M(p.price || A.MENTOR_PRICE)}`), ...(A.MENTOR_MONTHLY || []).map((p) => `${p.name}: ${M(p.price)}`)].join('. ') + '.';
+  const mentorTx = () => [...(A.MENTOR || []).map((p) => `• ${p.name}: ${M(p.price || A.MENTOR_PRICE)}`), ...(A.MENTOR_MONTHLY || []).map((p) => `• ${p.name}: ${M(p.price)}`)].join('\n');
   const vars = () => {
     const X = A.examList(), mo = A.monthsOn(), p1 = (e) => M(A.goalMonthPrice(A.GOAL, 1, e).price), E = A.early && A.early();
     const pay = !!(A.payLive && A.payLive()), sw = String((A.UI_TEXT || {}).swapNote || '').replace(/^[^?.]*\?\s*/, ''), nr = String((A.UI_TEXT || {}).noRefund == null ? 'Học phí không hoàn lại.' : (A.UI_TEXT || {}).noRefund);
@@ -19,7 +19,7 @@
       thuBuoi: A.rule('trialSes'), thuDe: A.rule('guestPractice'), thuThi: A.rule('guestMocks'), hoiThu: (A.MENTOR_ROOM || {}).freeAsks == null ? 1 : A.MENTOR_ROOM.freeAsks, gioMentor: slots(), giaBuoi: M(A.MENTOR_PRICE), giaMentorThang: M(((A.MENTOR_MONTHLY || [])[0] || {}).price || 0), bangMentor: mentorTx(),
       giaModule: M(A.MODULE_PRICE), dsModule: Object.values(A.MODULES || {}).map((m) => m.name).join(', '), hanMentor: A.MENTOR_VALID, mo: A.passPct ? A.passPct() : 90, pct: A.passPct ? A.passPct() : 90, tim: A.rule('hearts'), zalo: A.CONTACT.zalo, hotline: A.CONTACT.hotline, coSo: (A.CONTACT.branches || []).join('; '), dsKyThi: X.join(', '),
       cachTra: pay ? 'Bạn chọn kỳ thi, kéo chọn số tháng rồi bấm mua. App hiện mã QR chuyển khoản có sẵn số tiền và nội dung. Trung tâm nhận được tiền thì tài khoản của bạn được mở.' : 'Bạn chọn kỳ thi và số tháng ở trang học phí rồi nhắn tư vấn viên qua Zalo để đăng ký. Trung tâm nhận được tiền thì tài khoản của bạn được mở. Thanh toán ngay trên app hiện còn là bản mô phỏng, bạn đừng chuyển tiền theo màn đó.',
-      uuDai: E ? E.label + ': ' + E.title + '. ' + E.text : 'Hiện app không có đợt ưu đãi nào đang chạy. Mua nhiều tháng thì rẻ hơn: mỗi tháng thêm giảm thêm ' + (+(A.GOAL || {}).mStep || 0) + '%. ' + (pay ? 'Có mã giới thiệu thì bạn nhập ở trang thanh toán.' : 'Có mã giới thiệu thì bạn gửi tư vấn viên khi đăng ký.') };
+      uuDai: E ? E.label + ': ' + E.title + '. ' + E.text : 'Hiện app không có đợt ưu đãi nào đang chạy. Bạn mua càng nhiều tháng thì càng rẻ, mỗi tháng thêm được giảm thêm ' + (+(A.GOAL || {}).mStep || 0) + '%. ' + (pay ? 'Có mã giới thiệu thì bạn nhập ở trang thanh toán.' : 'Có mã giới thiệu thì bạn gửi tư vấn viên khi đăng ký.') };
   };
   const fill = (s, V) => String(s || '').replace(/\{(\w+)\}/g, (m, k) => (V[k] != null ? V[k] : m));
   A.assistVars = vars;
@@ -34,7 +34,7 @@
       const low = e.toLowerCase(), P = (A.pathOf(e) || []).map(A.findCourse).filter(Boolean), I = (c) => (A.COURSE_INFO || {})[c.id] || {};
       if (A.monthsOn()) { const T = monthly(e);
         add('gia-' + low, `Học phí ${e} bao nhiêu?`, `giá ${e}|học phí ${e}|${e} bao nhiêu tiền|gói ${e}|giá gói tháng ${e}|học ${e} hết bao nhiêu|giá khóa ${e}|bảng giá ${e}|học phí khóa ${e} b1|học phí ${e} b2|giá ${e} b1|học ${e} 1 tháng bao nhiêu tiền`,
-          `Học phí ${e}:\n` + T.filter((q) => [1, 3, 6, T.length].includes(q.n)).map((q) => `• ${q.n} tháng: ${M(q.price)}` + (q.n > 1 ? ` (khoảng ${M(Math.round(q.price / q.n / 1000) * 1000)} mỗi tháng)` : '')).join('\n') + '\nTrả một lần, mở cả lộ trình, không tự gia hạn. Số tháng khác bạn xem ở trang học phí.', 'gia, hoc-thu', e, { same: 'gia' }); }
+          `Học phí ${e}:\n` + T.filter((q) => [1, 3, 6, T.length].includes(q.n)).map((q) => `• ${q.n} tháng: ${M(q.price)}` + (q.n > 1 ? ` (khoảng ${M(Math.round(q.price / q.n / 1000) * 1000)} mỗi tháng)` : '')).join('\n') + '\nBạn trả một lần, học được mọi chặng và gói không tự gia hạn. Muốn xem số tháng khác, bạn mở trang học phí.', 'gia, hoc-thu', e, { same: 'gia' }); }
       const range = (c) => (I(c).from ? I(c).from + ' lên ' + I(c).to : c.targetName);
       add('lo-trinh-' + low, `Lộ trình ${e} gồm những chặng nào?`, `khóa ${e} có gì|các chặng ${e}|${e} học những gì|${e} bao nhiêu buổi|khóa học ${e}|có khóa ${e} không|lộ trình học ${e}|muốn học ${e}|tư vấn ${e}|khóa ${e}|${e} đi từ đâu lên đâu qua những chặng nào|lộ trình ${e} chia mấy mốc|${e} có mấy chặng`,
         `Lộ trình ${e} có ${P.length} chặng:\n` + P.map((c) => `• ${range(c)}${/nhịp nhanh/i.test(A.courseName(c)) ? ', nhịp nhanh' : ''}: ${c.sessions} buổi${A.courseHasLessons && !A.courseHasLessons(c) ? ' (đang mở dần)' : ''}`).join('\n') + '\nBạn vào học từ chặng hợp trình độ. Gói tháng mở cả lộ trình.', 'lo-trinh-mt, gia', e);
@@ -60,13 +60,13 @@
 
   /* Câu trả lời giá gói tháng, tra thẳng bảng giá đang chạy (có Early bird thì theo giá Early bird như trang mua) */
   A.assistPrice = (exam, n) => {
-    const X = exam ? [exam] : A.examList(), eb = A.earlyBundle, one = (e) => { const P = A.monthPlan(n, e), q = eb ? eb(P) : null, v = q != null ? q : P.price; return `${e} ${n} tháng: ${M(v)}` + (q != null && q < P.price ? ` (giá Early bird, giá thường ${M(P.price)})` : n > 1 ? `, khoảng ${M(Math.round(v / n / 1000) * 1000)} mỗi tháng` : ''); };
-    return X.map(one).join('. ') + '. Trả một lần, mở cả lộ trình của kỳ thi đó.';
+    const X = exam ? [exam] : A.examList(), eb = A.earlyBundle, one = (e) => { const P = A.monthPlan(n, e), q = eb ? eb(P) : null, v = q != null ? q : P.price; return `Gói ${e} ${n} tháng có giá ${M(v)}` + (q != null && q < P.price ? ` (giá Early bird, giá thường ${M(P.price)})` : n > 1 ? `, tính ra khoảng ${M(Math.round(v / n / 1000) * 1000)} mỗi tháng` : ''); };
+    return X.map(one).join('. ') + '. Bạn trả một lần và học được mọi chặng của kỳ thi đó.';
   };
   /* Câu riêng của học viên đang mở, tính ngay trên máy, không gửi đi */
   A.assistMine = (kind) => {
     if (A.auth && A.auth.guest) return { text: 'Bạn chưa đăng nhập nên mình chưa xem được phần của bạn. Đăng nhập rồi hỏi lại mình nha.', go: ['!login'] };
-    if (kind === 'han') { const U = A.units(); return U.length ? { text: 'Bạn đang có: ' + U.map((u) => `${u.title}, ${u.wait ? 'hạn ' + A.endTx(u) : u.left > 0 ? 'còn ' + u.left + ' ngày (đến ' + A.fmtDate(u.end) + ')' : 'đã hết hạn'}`).join('; ') + '.' } : { text: 'Bạn chưa có gói nào. Bạn chọn mục tiêu, app gợi ý lộ trình và số tháng vừa đủ.', go: ['lo-trinh-mt'] }; }
+    if (kind === 'han') { const U = A.units(); return U.length ? { text: 'Các gói bạn đang có:\n' + U.map((u) => `• ${u.title} ${u.wait ? 'hạn ' + A.endTx(u) : u.left > 0 ? 'còn ' + u.left + ' ngày (đến ' + A.fmtDate(u.end) + ')' : 'đã hết hạn'}`).join('\n') } : { text: 'Bạn chưa có gói nào. Bạn chọn mục tiêu, app gợi ý lộ trình và số tháng vừa đủ.', go: ['lo-trinh-mt'] }; }
     if (kind === 'mentor') { const m = A.mentor(), p = []; if (m.unl && m.uLeft > 0) p.push('Mentor không giới hạn còn ' + m.uLeft + ' ngày'); if (m.left > 0) p.push('còn ' + m.left + ' buổi Mentor'); if (m.pend) p.push(m.pend + ' tháng Mentor chưa bắt đầu'); return p.length ? { text: 'Bạn đang có: ' + p.join(', ') + '.' } : { text: 'Bạn chưa có gói Mentor còn hạn.', go: ['mua-mentor'] }; }
     const H = A.heroCta ? A.heroCta() : null; return H ? { text: (H.note ? String(H.note).replace(/<[^>]+>/g, '').replace(/[.\s]*$/, '. ') : '') + 'Bấm nút dưới đây là vào đúng chỗ.', link: [H.btn, H.href], go: ['lo-trinh'] } : { text: 'Bạn mở Trang chủ là thấy buổi nên học tiếp.', go: ['home'] };
   };
