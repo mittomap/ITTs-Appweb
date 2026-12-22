@@ -201,6 +201,13 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       await p.evaluate((x) => { location.hash = x; }, h0); await p.waitForTimeout(500);
       check(!bad.length, `điểm chạm bán hàng: không còn chữ Trọn bộ / Khóa lẻ / Fast Track / Cấp tốc, chọn tháng bằng thanh trượt${bad.length ? ': ' + bad.join(' | ') : ''}`);
     }
+    /* Gói tháng cộng sau hạn đang có: hạn mới = hạn cũ + số tháng, đúng tới ngày (đợt kiểm UX 22/12/2026); thẻ lộ trình ghi mục tiêu học viên chọn + chặng đang học; thẻ đơn đang chờ */
+    if (MOx) { const t = await p.evaluate(() => { const A = window.App, st = A.store.get(), keep = JSON.stringify(st.account.items), it = st.account.items.filter((x) => (A.findCourse(x.cid) || {}).exam === 'VSTEP');
+        if (!it.length) return { skip: 1 }; const n0 = new Date(), at = new Date(n0.getFullYear(), n0.getMonth() - 1, 2); /* ngày 2: không vướng tháng ngắn */ it.forEach((x) => { x.at = +at; x.months = 6; x.ext = 0; x.extD = 0; }); A.store.save();
+        const U = A.units().find((u) => /VSTEP/.test(u.title)), O = A.orderCalc({ items: [{ cid: U.cid, plan: A.monthPlan(6, 'VSTEP').id }] }), want = new Date(U.end); want.setMonth(want.getMonth() + 6);
+        const card = A.ordWaitCard ? A.ordWaitCard() : null; st.account.items = JSON.parse(keep); A.store.save();
+        return { got: new Date(O.lines[0].end).toDateString(), want: want.toDateString(), fn: typeof A.ordWaitCard === 'function', card }; });
+      check(t.skip || (t.got === t.want && t.fn), 'gói tháng gia hạn: hạn mới = hạn cũ + số tháng (đúng ngày), có A.ordWaitCard', JSON.stringify(t)); }
     /* Trang Khóa học chỉ bán theo mục tiêu (22/12/2026): tab Đã sở hữu + Theo mục tiêu, thanh trượt giờ/ngày, danh sách từng khóa thu gọn */
     const mp = await p.evaluate(async () => { const w = () => new Promise((r) => setTimeout(r, 400)), o = {};
       o.tabs = [...document.querySelectorAll('[data-ctab]')].map((b) => b.dataset.ctab).join(',');
