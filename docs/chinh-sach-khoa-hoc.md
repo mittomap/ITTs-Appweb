@@ -10,7 +10,8 @@
 | Trang giới thiệu khóa: dành cho ai, trọng tâm, học xong làm được, học liệu, kiểm tra, học xong đi tiếp | `A.COURSE_INFO` (`src/js/data/roadmap.js`); admin app › Khóa học › Trang giới thiệu khóa | App: trang khóa (`A.courseDetail`, `views/pages.js`); web: popup Chi tiết khóa (đọc `courses[].info` trong `app-data.json`, không có học liệu) |
 | Tên buổi, mục tiêu từng buổi | `A.SYLLABUS` (`roadmap.js`); nội dung buổi `sessions-*.js`; admin app › Khóa học › Buổi học | App: trang khóa, lộ trình, buổi học |
 | Thứ tự lộ trình, các khóa trong Trọn bộ | `A.PATHS` (`roadmap.js`) | App: Vị trí trong lộ trình, Trọn bộ; web: Học phí, Lập lộ trình |
-| Giá, thời hạn dùng app, Khóa lẻ / Trọn bộ, quà, Mentor, module | `A.APP_PLANS`, `A.MENTOR*` (`src/js/account.js`), `MODULE_*`; admin app › Bán hàng › Bảng giá | App: Bảng giá, popup mua, giỏ, thanh toán, nâng cấp; web: Học phí, form chọn gói, FAQ, ảnh chia sẻ; fanpage nếu bài nhắc giá |
+| **Giá bán theo tháng (đang dùng từ 22/12/2026)**: giá 1 tháng, giảm mỗi tháng thêm | `A.GOAL.mPrice`, `mStep`, `mMaxOff` (`data/goal.js`); admin app › Bán hàng › Trang chọn lộ trình | App: Chọn lộ trình, trang khóa, Mua thêm, thanh toán |
+| Cách bán cũ (đơn cũ, khi tắt Bán theo tháng) và giá Mentor, module: Khóa lẻ / Trọn bộ, quà, Mentor, module | `A.APP_PLANS`, `A.MENTOR*` (`src/js/account.js`), `MODULE_*`; admin app › Bán hàng › Bảng giá | App: Bảng giá, popup mua, giỏ, thanh toán, nâng cấp; web: Học phí, form chọn gói, FAQ, ảnh chia sẻ; fanpage nếu bài nhắc giá |
 | Chữ riêng của web về khóa (dòng mục tiêu, mô tả thẻ khóa, FAQ, SEO) | repo web `src/noi-dung.json` (`exams.VSTEP.courses`, `exams.*.faq`, `seo*`); Quản trị web | web |
 | Bài fanpage nhắc khóa, buổi, giá | Facebook (bài hẹn giờ) | fanpage; kiểm bằng repo web `node scripts/kiem-tra-fanpage.js` |
 

@@ -238,7 +238,7 @@
       P(H, 'Lộ trình và tiến độ', 'lo-trinh', 'Lộ trình đến ngày thi',
         'Đặt ngày thi và số phút học mỗi ngày, app xếp các buổi còn lại, đề luyện và đề thi thử vào từng ngày.', [
           I('Ngày thi và mục tiêu', 'Ngày thi, trình độ mục tiêu, số buổi và đề còn lại.', 'text:THI NGÀY'),
-          I('Cảnh báo lộ trình', 'Lộ trình quá dày thì app nói rõ thiếu bao nhiêu và nên tăng thời gian thế nào.', 'text:Lộ trình đang quá dày'),
+          I('Kịp hay quá dày', 'App nói rõ lộ trình có kịp ngày thi không; quá dày thì ghi còn thiếu bao nhiêu việc và nên tăng thời gian thế nào.', 'css:.pl-ok, .pl-warn'),
           I('Các giai đoạn', 'Học nền tảng, rồi thi thử và nước rút.', 'text:Học nền tảng'),
           I('Việc hôm nay', 'Bấm Làm ở từng việc.', 'text:Việc hôm nay'),
           I('7 ngày học tới', 'Việc và thời gian từng ngày.', 'text:7 ngày học tới')
@@ -395,7 +395,7 @@
         ], 'Giảm khi mua từ 2 module và giá cả bộ sửa ở Bán hàng › Bảng giá › thẻ Module.', '#/module'),
 
       P(Q, 'Bán hàng', 'doi-gia', 'Đổi giá gói học',
-        'Khóa lẻ (gói ngắn hoặc dài) cho 1 khóa (cũng là giá gia hạn), Trọn bộ cho cả lộ trình kỳ thi.', [
+        'App đang bán theo tháng: giá 1 tháng và mức giảm đặt ở Bán hàng › Trang chọn lộ trình. Bảng giá này giữ giá Mentor, module và các gói cũ (Khóa lẻ, Trọn bộ).', [
           I('Các gói', 'Bấm gói để đổi tên, giá, số tháng, quà tặng, dòng mô tả dưới giá.', 'ed-row'),
           I('Thêm gói', 'Bật Trọn bộ để gói mở cả lộ trình; điền Tháng Mentor để gói kèm Mentor.', 'ed-add'),
           I('Các thẻ của Bảng giá', 'Thẻ Mentor: giá Mentor. Thẻ Module: giảm khi mua từ 2 module, giá cả bộ. Giá từng module sửa ở trang của module đó.', 'tabs')
@@ -405,8 +405,8 @@
           I('Các mã', 'Giảm % tính trên tổng đơn (100 là miễn phí), Giảm thêm là số tiền trừ thêm, Hạn dùng dạng năm-tháng-ngày.', 'ed-row'),
           I('Tạo mã mới', 'Bấm Thêm, điền mã, mức giảm, bật Đang nhận mã.', 'ed-add')
         ], 'Muốn ngừng một mã thì tắt chứ không xóa, để còn tra đơn cũ.', '#/ma-gioi-thieu'),
-      P(Q, 'Bán hàng', 'uu-dai', 'Đổi gợi ý và thẻ nâng lên Trọn bộ',
-        'Mời học viên có khóa lẻ nâng lên Trọn bộ (chỉ trả phần chênh lệch), và gợi ý khóa nên học.', [
+      P(Q, 'Bán hàng', 'uu-dai', 'Gợi ý và thẻ nâng lên Trọn bộ (cách bán cũ)',
+        'Chỉ dùng khi tắt Bán theo tháng. Mời học viên có khóa lẻ nâng lên Trọn bộ (chỉ trả phần chênh lệch), và gợi ý khóa nên học.', [
           I('Giảm thêm', 'Số tiền giảm thêm khi nâng cấp trong thời hạn. 0 là không giảm thêm, thẻ không có đồng hồ.', 'css:.qtr-f:has([data-p=\'UPSELL:["off"]\'])'),
           I('Đồng hồ đếm ngược', 'Số giờ của phần giảm thêm, tính từ lần đầu học viên thấy thẻ; hoặc ngày kết thúc chung.', 'css:.qtr-f:has([data-p=\'UPSELL:["hours"]\'])'),
           I('Khóa gợi ý', 'Để trống là tự theo lộ trình; điền mã khóa để trung tâm tự chọn.', 'css:.qtr-f:has([data-p=\'UPSELL:["reco"]\'])')

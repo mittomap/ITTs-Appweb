@@ -3074,7 +3074,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .pg-top.no-odds{grid-template-columns:1fr}
 .pg-odds .pl-odds{border-top:0;padding-top:0;grid-template-columns:96px minmax(0,1fr);gap:16px}
 .pg-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.pg-top.no-odds .pg-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pg-top.no-odds .pg-kpis{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .pg-kpis .kpi{padding:14px 16px}.pg-kpis .kpi b{font-size:24px}.pg-kpis .kpi .bar{margin:4px 0 0}
 .pg-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
 .pg-two>.card{margin:0}
@@ -3509,6 +3509,12 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .gl-opts button[aria-checked=true]{background:var(--redT);border-color:transparent;color:var(--redI);font-weight:600}
 .gl-opts button[aria-checked=true] small{color:var(--redI)}
 .gl-opts button:disabled{opacity:.4;cursor:not-allowed}
+/* Thẻ chọn giá trị của bộ câu hỏi tư vấn: lưới đều, cùng hàng cao bằng nhau (docs/10 mục thẻ cùng hàng) */
+.gl-cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));align-items:stretch}
+.gl-cards button{display:flex;flex-direction:column;justify-content:center;width:100%}
+.gl-cards button:disabled{opacity:1;background:var(--soft2,var(--bg));color:var(--faint);border-color:transparent}
+.gl-cards button:disabled small{color:var(--faint)}
+@media (max-width:559px){.gl-cards.sub{grid-template-columns:minmax(0,1fr)}}
 .gl-date{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);max-width:260px}
 .gl-test{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;border-radius:12px;background:var(--soft2);font-size:14px}
 .gl-mini{display:none}
@@ -3571,6 +3577,15 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .gl-tright .gl-tbar,.gl-tin .gl-tbar{background:var(--card);padding:10px 0;margin-top:4px}
 .gl-tintro{margin:4px 0 6px;font-size:14px}.gl-tintro .tag{margin-left:4px}
 .gl-tin,.gl-tnote{display:none}
+.gl-optrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gl-opton{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;color:var(--mute)}
+.gl-add .gl-gain b{color:var(--ink,inherit)}.gl-add .gl-gain small{white-space:nowrap;font-weight:600;color:var(--ink,inherit)}
+.gl-add-seg button{display:flex;flex-direction:column;align-items:center;line-height:1.25}.gl-add-seg button small{font-size:12px;font-weight:500;opacity:.8}
+.gl-add.on .gl-add-seg{background:var(--card)}
+.gl-add:not(.on) .gl-add-seg button[aria-checked=true]{background:var(--card);color:inherit;font-weight:600} /* thẻ chưa tích: nút trong nhóm không tô như đã chọn (Fable 22/12/2026) */
+.gl-note .b-link,.gl-optrow .b-link{display:inline;border:0;padding:0;margin:0;background:none;box-shadow:none;font:inherit;font-weight:600;min-height:0;height:auto;cursor:pointer;text-decoration:underline}
+/* Cách tăng khả năng đạt: thẻ có nút chọn trong nhóm (Mentor theo buổi / không giới hạn) */
+.gl-add{display:block;cursor:default}.gl-add-h{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.gl-add-h .sh-tx{flex:1}.gl-add-seg{margin:10px 0 0 32px;display:grid;grid-template-columns:1fr 1fr}.gl-add-p{display:block;margin:8px 0 0 32px;color:var(--mute);font-size:13px}
+@media (max-width:559px){.gl-add-seg,.gl-add-p{margin-left:0}.gl-add-h .gl-gain{width:auto;padding-left:0;flex-direction:column;align-items:flex-end}}
 /* Popup Mua thêm, bán theo tháng: thanh trượt số tháng (dùng .gl-sl của trang chọn lộ trình) */
 .sh-mo{padding:6px 4px 2px}.sh-mo-i{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0;font-size:14px;color:var(--muted)}
 .gl-tkeep{margin:6px 0 0}.gl-tin .gl-tbar{box-shadow:0 10px 0 var(--card)}
@@ -3579,7 +3594,7 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
   .gl-mini{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:4;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:10px;margin:4px 0 12px;padding:10px 12px;border-radius:12px;background:var(--redT);color:var(--redI);font-size:13.5px;text-decoration:none}
   .gl-mini span:last-child{display:inline-flex;align-items:center;gap:4px;font-weight:600;white-space:nowrap}}
 @media (max-width:559px){.gl-qs{padding:4px 14px}.gl-res{padding:16px 14px}.gl-odds{grid-template-columns:minmax(0,1fr)}.gl-figs,.gl-total{gap:6px}.gl-figs div,.gl-total div{padding:8px}.gl-figs b{font-size:19px}.gl-total b{font-size:15px}
-  .gl-cmp div{grid-template-columns:7.5em minmax(0,1fr) 7em;font-size:13px}.gl-res .sh-opt{flex-wrap:wrap}.gl-res .sh-opt .sh-tx{flex:1 1 200px}.gl-gain{flex-direction:row;align-items:baseline;gap:6px;width:100%;padding-left:30px}.gl-cta{flex-wrap:wrap}.gl-cta .btn{margin-left:34px}}
+  .gl-cmp div{grid-template-columns:8.6em minmax(0,1fr) 6.6em;gap:8px;font-size:13px}.gl-cmp span{white-space:nowrap}.gl-res .sh-opt{flex-wrap:wrap}.gl-res .sh-opt .sh-tx{flex:1 1 200px}.gl-gain{flex-direction:row;align-items:baseline;gap:6px;width:100%;padding-left:30px}.gl-cta{flex-wrap:wrap}.gl-cta .btn{margin-left:34px}}
 
 /* Luồng [afi]: trang Thành viên đặc biệt và trang Trưởng nhóm (views/afi.js). Tiền tố afi- */
 .afi-pg{width:100%;max-width:640px;margin:0 auto;gap:16px}
@@ -3940,8 +3955,7 @@ button.afi-prog{cursor:pointer}
 .g-mos .acts{margin-top:10px}
 .gf-test>.btn.b-r{justify-self:start}
 
-/* ==================================================
-   Khách chưa đăng nhập, thiết kế lại toàn diện 22/12/2026 (views/guest.js, hướng "Tư vấn từng bước").
+/* ===========================================   Khách chưa đăng nhập, thiết kế lại toàn diện 22/12/2026 (views/guest.js, hướng "Tư vấn từng bước").
    Khung riêng: thanh trên có 3 mục (.g-top .g-tnav), không menu trái; điện thoại giữ thanh tab 3 mục.
    Hệ hình ảnh theo web giới thiệu: nền trắng, giấy ấm (--gxP), đúng một vùng tối (--gxN), chữ to ít bậc, ảnh app thật.
    ========================================================= */
@@ -4101,3 +4115,7 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
   .gx-g4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;margin-right:calc(-1 * clamp(16px,calc(3vw * var(--vf, 1)),32px))}
   .gx-g4 figure{flex:0 0 82%;scroll-snap-align:start}
 }
+/* Khung tóm tắt trước khi mở Zalo (A.zaloGo, 22/12/2026) */
+.dlg-zalo > .dlg-acts:empty{display:none}
+.dlg-zalo .z-sum{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px;line-height:1.5;background:var(--soft);border-radius:12px;padding:12px 14px;margin:10px 0 14px;max-height:40vh;overflow:auto;text-align:left}
+.dlg-zalo .z-acts .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}

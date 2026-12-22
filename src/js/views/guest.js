@@ -113,7 +113,7 @@
       const D = { VSTEP: U('gxExV', 'Bậc 3, bậc 4 cho tốt nghiệp, công chức, thạc sĩ'), APTIS: U('gxExA', 'Của British Council, cần B1 hoặc B2'), TOEIC: U('gxExT', 'Cho đi làm, từ 450 tới 750 điểm') };
       return { q: U('gExamQ', 'Bạn thi gì?'), b: big('exam', A.goalExams(G(), A.goalData()).map((e) => [e, e, D[e] || '']).concat([['?', U('gUnsure', 'Chưa rõ'), U('gxExU', 'Bạn kể mục đích, app gợi ý kỳ thi')]]), ex) };
     }
-    if (k === 'goal') return { q: U('gAdvGoalQ', 'Bạn cần đạt mức nào?'), b: big('goal', X.GL.map((x) => [x[0], x[0], x[1]]), X.goal) };
+    if (k === 'goal') return { q: U('gxGoalQ', 'Bạn cần đạt mức nào?'), b: big('goal', X.GL.map((x) => [x[0], x[0], x[1]]), X.goal) };
     if (k === 'when') return { q: U('gfWhenQ', 'Bạn cần có chứng chỉ trong bao lâu?'), b: big('when', WHEN(), X.when) };
     if (k === 'now') {
       if (X.testing) return { q: '', b: testPanel(tGet()) };

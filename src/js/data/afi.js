@@ -46,7 +46,7 @@
       vidLabel: 'Link video', vidAgree: 'Mình đồng ý cho The Tutors dùng video này để giới thiệu app, và người có mặt trong video cũng đã đồng ý.', vidBtn: 'Gửi link',
       comTitle: 'Hoa hồng của bạn', comNote: 'Tính {hh}% trên số tiền trung tâm đã nhận. Mã miễn phí thì không có hoa hồng.',
       giveNote: 'Mỗi mã dùng cho một người. Họ mở link, tạo tài khoản là dùng được mã, bạn không cần nhập thông tin của họ.',
-      msg: '{clb} gửi bạn mã {loai} khóa {khoa} ({thang} tháng) trên app The Tutors.\nMã của bạn: {ma}\nMở link này bằng Chrome hoặc Safari trên máy bạn dùng để học rồi tạo tài khoản, mã đã điền sẵn: {link}{han}',
+      msg: '{clb} gửi bạn mã {loai} {khoa} ({thang} tháng) trên app The Tutors.\nMã của bạn: {ma}\nMở link này bằng Chrome hoặc Safari trên máy bạn dùng để học rồi tạo tài khoản, mã đã điền sẵn: {link}{han}',
       msgHan: '\nDùng mã trước {han}.', msgHanPay: '\nDùng mã và thanh toán phần còn lại trước {han}.',
       goneOff: 'Mã kích hoạt của bạn đã được thu hồi nên khóa học đã đóng. Bạn liên hệ câu lạc bộ hoặc trung tâm nếu cần hỏi thêm.', goneMoved: 'Mã kích hoạt đã được chuyển sang máy khác nên khóa ở máy này đã đóng. Muốn học lại ở đây, bạn mở lại link kích hoạt.',
       planName: 'Thành viên đặc biệt {thang} tháng', planSub: 'Mã từ {clb}, giảm {giam}%'
