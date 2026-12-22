@@ -85,12 +85,13 @@
 
   /* Ba mức: khách thử gì, tài khoản miễn phí thêm gì, mua thì mở gì (khách hiểu vì sao nên tạo tài khoản, vì sao nên mua) */
   A.gTiers = (exam) => {
+    const MO = A.monthsOn && A.monthsOn(); /* bán theo tháng: giá 1 tháng của cả lộ trình */
     const nP = Math.max(0, A.rule('guestPractice')), nM = Math.max(0, A.rule('guestMocks'));
     const col = (h, sub, L, cta, on) => `<div class="gt-tier${on ? ' on' : ''}"><b>${esc(h)}</b><small class="muted">${esc(sub)}</small><ul>${L.map((x) => `<li>${icon.check(14)}<span>${esc(x)}</span></li>`).join('')}</ul>${cta}</div>`;
     return `<section class="card pad gt-tiers" aria-labelledby="gt-tiers-h"><h2 id="gt-tiers-h">${esc(T('gtTiersT', 'Khách, tài khoản, khóa đã mua: dùng được gì'))}</h2><div class="gt-tier-g">
       ${col(T('gtT1', 'Bây giờ'), T('gtT1s', 'Không cần tài khoản'), [T('gtT1a', 'Buổi 1 của các khóa đã có bài'), T('gtT1b', '{p} đề luyện, {m} đề thi thử mỗi kỳ thi', { p: nP, m: nM }), T('gtT1c', 'Các bài đầu của {n} module', { n: Object.keys(A.MODULES || {}).length })], '', true)}
       ${col(T('gtT2', 'Tài khoản miễn phí'), T('gtT2s', 'Tạo trong 1 phút, giữ phần đã thử'), [T('gtT2a', 'Kết quả các đề thử lưu trên tài khoản'), T('gtT2b', 'Lưu tiến độ, Sổ câu sai, Lộ trình'), T('gtT2c', 'Hỏi Mentor 1 câu miễn phí')], `<button type="button" class="btn btn-sm b-o" data-login="" data-login-tab="signup">${esc(T('gtT2btn', 'Tạo tài khoản miễn phí'))}</button>`)}
-      ${col(T('gtT3', 'Khi mua khóa'), T('gtT3s', 'Từ {gia}', { gia: A.money(Math.min(...A.coursePlans(exam).map((p) => +p.price))) }), [T('gtT3a', 'Mọi buổi học, đề luyện và thi thử của kỳ thi đã mua'), T('gtT3b', 'Mua thêm module, dùng khi khóa còn hạn'), T('gtT3c', 'Gói có Mentor: hỏi bài, chữa bài')], `<button type="button" class="btn btn-sm b-o" ${exam === '' ? 'data-gexam="VSTEP"' : 'data-gtscroll="g-cmp"'}>${esc(T('gtT3btn', 'Xem các khóa'))}</button>`)}
+      ${col(MO ? T('gtT3mo', 'Khi mua gói tháng') : T('gtT3', 'Khi mua khóa'), MO ? T('gtT3m', 'Từ {gia} mỗi tháng', { gia: A.money((A.monthPlan(1, exam || A.examList()[0]) || {}).price || 0) }) : T('gtT3s', 'Từ {gia}', { gia: A.money(Math.min(...A.coursePlans(exam).map((p) => +p.price))) }), [T('gtT3a', 'Mọi buổi học, đề luyện và thi thử của kỳ thi đã mua'), T('gtT3b', 'Mua thêm module, dùng khi khóa còn hạn'), T('gtT3c', 'Gói có Mentor: hỏi bài, chữa bài')], MO && exam && A.url.goal ? `<a class="btn btn-sm b-o" href="${A.url.goal(exam)}">${esc(T('cdMonthBtn', 'Chọn lộ trình'))}</a>` : `<button type="button" class="btn btn-sm b-o" ${exam === '' ? 'data-gexam="VSTEP"' : 'data-gtscroll="g-cmp"'}>${esc(T('gtT3btn', 'Xem các khóa'))}</button>`)}
     </div></section>`;
   };
 

@@ -42,6 +42,7 @@
     owned: { name: 'Khóa học: các khóa đã sở hữu' },
     early: { name: 'Trang chủ, Khóa học: dải Early bird (chỉ khi đang có ưu đãi)' },
     upsell: { name: 'Khóa học: thẻ nâng lên Trọn bộ' },
+    'goal-more': { name: 'Khóa học: nút gia hạn thêm tháng, nâng đầu ra' },
     reco: { name: 'Thẻ khóa: nhãn khóa gợi ý' },
     sessions: { name: 'Trang khóa: danh sách buổi' },
     'course-tabs': { name: 'Trang khóa: các tab thông tin' },

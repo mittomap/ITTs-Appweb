@@ -57,12 +57,14 @@
   /* Thanh toán: tài khoản nhận tiền và các cách thanh toán. id của cách thanh toán là mã hệ thống (bank, momo, zalopay, vnpay), không đổi */
   /* Ngân hàng, số tài khoản, chủ tài khoản: trung tâm chưa công bố công khai, để trống cho admin điền (app báo "đang cập nhật" và chỉ hotline) */
   A.PAYMENT = {
-    bankName: '', accountNo: '', accountName: '', refPrefix: 'TT', holdMins: 15,
+    /* bankCode: mã ngân hàng VietQR (MB, VCB, TCB, ACB...). Đủ bankCode + accountNo + máy chủ và qrLive không tắt: QR quét được, đơn vào admin › Đơn chuyển khoản */
+    bankName: '', bankCode: '', accountNo: '', accountName: '', refPrefix: 'TT', holdMins: 15, qrLive: true,
     methods: [
       { id: 'bank', on: true, short: 'Chuyển khoản', name: 'Chuyển khoản ngân hàng (VietQR)', sub: 'Quét mã bằng app ngân hàng bất kỳ, số tiền và nội dung điền sẵn', ic: 'bank' },
-      { id: 'momo', on: true, short: 'MoMo', name: 'Ví MoMo', sub: 'Quét mã bằng ứng dụng MoMo', ic: 'wallet' },
-      { id: 'zalopay', on: true, short: 'ZaloPay', name: 'ZaloPay', sub: 'Quét mã bằng ứng dụng ZaloPay hoặc Zalo', ic: 'wallet' },
-      { id: 'vnpay', on: true, short: 'VNPay', name: 'VNPay', sub: 'QR VNPay, thẻ ATM nội địa hoặc thẻ quốc tế trên trang của VNPay', ic: 'card' }
+      /* ví điện tử chưa nối cổng: tắt (anh 22/12/2026 chốt chuyển khoản QR, nhân viên xác nhận) */
+      { id: 'momo', on: false, short: 'MoMo', name: 'Ví MoMo', sub: 'Quét mã bằng ứng dụng MoMo', ic: 'wallet' },
+      { id: 'zalopay', on: false, short: 'ZaloPay', name: 'ZaloPay', sub: 'Quét mã bằng ứng dụng ZaloPay hoặc Zalo', ic: 'wallet' },
+      { id: 'vnpay', on: false, short: 'VNPay', name: 'VNPay', sub: 'QR VNPay, thẻ ATM nội địa hoặc thẻ quốc tế trên trang của VNPay', ic: 'card' }
     ]
   };
   /* Thông tin trung tâm (lấy từ ieltsthetutors.edu.vn, trang Giới thiệu, 12/12/2026; Zalo và hotline anh cập nhật 15/12/2026) */
@@ -84,7 +86,7 @@
     title: 'Được tư vấn trước',
     sub: 'Chưa chọn gói, cần hỏi thêm',
     intro: 'Để lại số điện thoại, trung tâm nhắn Zalo tư vấn, chọn gói vừa sức, không tốn phí.',
-    notePh: 'Ví dụ: nên gia hạn 6 hay 12 tháng, có cần Mentor không',
+    notePh: 'Ví dụ: nên học mấy tháng, có cần Mentor không',
     ok: 'Gửi yêu cầu tư vấn',
     doneTitle: 'Đã gửi yêu cầu tư vấn',
     doneText: 'Trung tâm sẽ nhắn Zalo cho bạn trong giờ làm việc (chưa thấy bạn trên Zalo thì gọi điện). Bạn cứ học tiếp nhé!'
@@ -656,6 +658,34 @@
   A.UI_EDITS = { text: [], img: [] };
   /* Chữ trên giao diện: lời chào Trang chủ, nhãn gói nên chọn (trang mua, gia hạn) */
   A.UI_TEXT = {
+    /* Bán theo tháng, thẻ Mục tiêu của tôi, thanh toán chuyển khoản (22/12/2026) */
+    shopMoNote: 'Gói tháng mở cả lộ trình của kỳ thi. Số tháng mua được cộng vào hạn hiện tại; mua càng nhiều tháng càng rẻ.',
+    gMoTitle: 'Học cả lộ trình {kythi} theo tháng',
+    gMoSub: 'Một gói mở mọi chặng tới đầu ra. Mua càng nhiều tháng càng rẻ.',
+    gMoSave: 'tiết kiệm {pt}%',
+    gMoBase: 'giá gốc mỗi tháng',
+    gMoBtn: 'Chọn lộ trình theo mục tiêu',
+    gMoNote: 'Trả lời vài câu (đầu ra, ngày thi, giờ học mỗi ngày), app gợi ý số tháng hợp với bạn.',
+    gtT3m: 'Từ {gia} mỗi tháng',
+    gtT3mo: 'Khi mua gói tháng',
+    tabMine: 'Mục tiêu của tôi',
+    ownGoal: 'Mục tiêu {kythi} {daura}',
+    ownOn: 'Đang học',
+    ownTerm: 'Hạn dùng',
+    ownAll: 'Cả lộ trình',
+    ownProg: 'Tiến độ lộ trình',
+    ownStage: 'Chặng {chang}',
+    ownGo: 'Vào học',
+    ownMore: 'Gia hạn thêm tháng',
+    ownUp: 'Nâng đầu ra',
+    coWait: 'Chuyển đúng số tiền, giữ nguyên nội dung chuyển khoản. Trung tâm kiểm tra và xác nhận trong giờ làm việc. Bạn có thể đóng trang: mở lại app trên máy này, khóa học tự mở khi trung tâm xác nhận; hạn tính từ lúc xác nhận. Đổi máy hay cần hỗ trợ, bạn liên hệ trung tâm kèm mã đơn.',
+    coPaidBtn: 'Tôi đã chuyển khoản',
+    coPaidToast: 'Đã ghi nhận. Khóa học tự mở khi trung tâm xác nhận đã nhận tiền.',
+    coPaidLess: 'Đơn {ma} đã được xác nhận nhưng số tiền không khớp với đơn trên máy này. Bạn liên hệ trung tâm kèm mã đơn để được mở khóa.',
+    moFrom: 'Từ',
+    moPer: 'mỗi tháng',
+    cdMonthBtn: 'Chọn lộ trình',
+    cdMonthK: 'Học cả lộ trình {kythi}, mua theo tháng',
     heroTitle: 'Hôm nay học gì? Bấm vào là đi',
     wkTitle: 'Điểm mạnh, yếu theo dạng câu',
     wkHint: 'Tính trên tối đa {n} câu gần nhất mỗi dạng, từ {min} câu trở lên mới đánh giá. Bấm một dạng để luyện riêng.',
@@ -778,11 +808,11 @@
     { page: 'home', at: 'home-mentor', title: 'Hỏi Mentor', text: 'Dòng này báo Mentor đang trực hay khi nào trực lại. Bấm để xếp hàng gặp Mentor qua Zoom, hoặc nhắn câu hỏi khi gói của bạn có phần nhắn hỏi.', mood: 'combo', on: true },
     { page: 'home', at: 'help', title: 'Xem lại hướng dẫn', text: 'Trang nào cũng có nút này để xem lại hướng dẫn của trang đó. Muốn xem kỹ từng màn hình có ảnh thì mở Sổ tay hướng dẫn ở menu (trên điện thoại: trong Hồ sơ). Chúc bạn học vui!', mood: 'win', on: true },
 
-    { page: 'courses', at: 'ctabs', title: 'Hai tab', text: 'Đã sở hữu là các khóa bạn đang có. Theo mục tiêu giúp bạn chọn khóa, gói chỉ từ đầu ra và ngày thi.', mood: 'think', on: true },
+    { page: 'courses', at: 'ctabs', title: 'Hai tab', text: 'Mục tiêu của tôi là lộ trình bạn đang học. Theo mục tiêu giúp bạn chọn đầu ra, số tháng học từ ngày thi và thời gian bạn có.', mood: 'think', on: true },
     { page: 'courses', at: 'goalplan', title: 'Chọn theo mục tiêu', text: 'Trả lời vài câu: đầu ra, trình độ, ngày thi, giờ học mỗi ngày. App tính số giờ, khả năng đạt và gói nên chọn; bạn giữ gợi ý hoặc tự chọn.', mood: 'ok', on: true },
-    { page: 'courses', at: 'owned', title: 'Khóa của bạn', text: 'Mỗi thẻ là một khóa bạn đã có: buổi nên học tiếp và số buổi đã học xong. Bấm Vào khóa học để học tiếp.', mood: 'ok', on: true },
+    { page: 'courses', at: 'owned', title: 'Mục tiêu của bạn', text: 'Mỗi thẻ là một mục tiêu đầu ra bạn đang học: tiến độ cả lộ trình, hạn dùng và buổi nên học tiếp. Các chặng bên dưới mở được từng phần.', mood: 'ok', on: true },
     { page: 'courses', at: 'early', title: 'Early bird', text: 'Dải này chỉ hiện trong thời gian ưu đãi chung của trung tâm. Đồng hồ cho biết còn bao lâu, mua mới trong lúc này là được giá ưu đãi.', mood: 'combo', on: true },
-    { page: 'courses', at: 'upsell', title: 'Nâng lên Trọn bộ', text: 'Thẻ viền đỏ nét đứt mời bạn nâng lên Trọn bộ cả lộ trình. Số tiền đã trả cho khóa lẻ được trừ vào giá, mọi khóa dùng chung một hạn.', mood: 'combo', on: true },
+    { page: 'courses', at: 'goal-more', title: 'Gia hạn, nâng đầu ra', text: 'Học theo tháng: bấm Gia hạn thêm tháng để cộng tháng vào hạn của cả lộ trình. Muốn lên đầu ra cao hơn thì bấm Nâng đầu ra, app tính lại lộ trình cho bạn.', mood: 'combo', on: true },
     { page: 'courses', at: 'cindex', title: 'Thông tin từng khóa', text: 'Muốn xem kỹ một khóa (nội dung, số buổi, đầu ra) thì mở danh sách này. Chọn khóa nào để bộ câu hỏi phía trên lo giúp bạn.', mood: 'think', on: true },
     { page: 'courses', at: 'reco', title: 'Đường gợi ý', text: 'Đường có nhãn Gợi ý là bước tiếp theo để bạn đi hết lộ trình. Bấm tên khóa để xem các buổi học.', mood: 'think', on: true },
 

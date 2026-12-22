@@ -65,11 +65,11 @@
           I('Hồ sơ', 'Hồ sơ, danh hiệu, thời hạn khóa, Tiến độ và Sổ tay hướng dẫn nằm trong này.', 'profile')
         ], 'Nên dùng tai nghe khi làm bài nghe và cho phép micro khi luyện nói.', '#/'),
 
-      P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: khóa của bạn và chọn khóa theo mục tiêu',
-        'Trang có hai tab: Đã sở hữu (khóa bạn đang có, kèm tiến độ) và Theo mục tiêu. Bạn không cần biết có bao nhiêu khóa: chỉ cần trả lời đầu ra, ngày thi, giờ học mỗi ngày, app gợi ý lộ trình, gói và cho biết khả năng đạt.', [
-          I('Hai tab', 'Đã sở hữu chỉ hiện khi bạn đã có khóa. Chưa có khóa thì trang mở thẳng vào Theo mục tiêu.', 'ctabs'),
-          I('Khóa của bạn', 'Mỗi thẻ một khóa đã sở hữu: mục tiêu, thang điểm, số buổi, hạn dùng, buổi nên học tiếp, số buổi đã học xong và phần trăm hoạt động đã làm đúng. Bấm Vào khóa học để học tiếp.', 'owned'),
-          I('Nâng lên Trọn bộ', 'Thẻ viền đỏ nét đứt mời bạn nâng lên Trọn bộ cả lộ trình. Số tiền đã trả cho khóa lẻ được trừ vào giá.', 'upsell'),
+      P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: mục tiêu của bạn và chọn lộ trình',
+        'Trang có hai tab: Mục tiêu của tôi (lộ trình bạn đang học, kèm tiến độ và hạn) và Theo mục tiêu. Bạn không cần biết có bao nhiêu khóa: chỉ cần trả lời đầu ra, ngày thi, giờ học mỗi ngày, app gợi ý lộ trình, số tháng học và cho biết khả năng đạt.', [
+          I('Hai tab', 'Mục tiêu của tôi chỉ hiện khi bạn đã có khóa. Chưa có khóa thì trang mở thẳng vào Theo mục tiêu.', 'ctabs'),
+          I('Mục tiêu của bạn', 'Mỗi kỳ thi một thẻ: đầu ra bạn đang học, hạn dùng, số buổi cả lộ trình, tiến độ, buổi nên học tiếp và các chặng đã có (bấm để xem từng chặng). Bấm Học tiếp để vào bài.', 'owned'),
+          I('Gia hạn, nâng đầu ra', 'Gia hạn thêm tháng cộng tháng vào hạn cả lộ trình, mua càng nhiều tháng càng rẻ. Nâng đầu ra mở trang chọn lộ trình cho đầu ra cao hơn.', 'goal-more'),
           I('Theo mục tiêu', 'Trả lời vài câu: kỳ thi, đầu ra, trình độ (tự chọn hoặc làm bài kiểm tra đầu vào), ngày thi, giờ học tối đa mỗi ngày, nhịp học, cách học. App tính số giờ, số tuần, khả năng đạt và gói nên chọn.', '2|goalplan'),
           I('Tăng khả năng đạt', 'Thêm Mentor, chấm Mock test... thì khả năng đạt tăng và thời gian rút ngắn. Tích hay bỏ tùy bạn, số tiền và thời gian đổi theo. Khóa bạn đã có không tính tiền lại.', '2|text:Cách tăng khả năng đạt'),
           I('Gói học, Mua theo gợi ý', 'Cuối phần gợi ý là gói học và tổng tiền. Nút Mua theo gợi ý đưa bạn tới trang thanh toán với đủ khóa, gói và phần thêm đã chọn; đã có đủ khóa thì nút là Vào học. Muốn hỏi trước thì bấm Được tư vấn trước.', '2|text:Gói học'),
@@ -268,8 +268,8 @@
           I('Chưa đạt', 'Mỗi thẻ ghi cách mở và còn bao nhiêu nữa.', 'titles-grid')
         ], 'Nhận danh hiệu mới, bạn có thể chia sẻ ảnh danh hiệu với bạn bè.', '#/ho-so/danh-hieu'),
       P(H, 'Hồ sơ và mua khóa', 'thanh-toan', 'Mua khóa và thanh toán',
-        'Chọn gói, nhập mã giới thiệu nếu có, chọn cách thanh toán. Đơn chuyển khoản có mã QR điền sẵn số tiền và nội dung.', [
-          I('Chọn gói', 'Chỉ khóa này (Khóa lẻ, gói ngắn hoặc dài) hay cả lộ trình (Trọn bộ, có thể kèm Mentor). Nhãn Nên chọn là gói lợi nhất.', 'text:Khóa lẻ 12 tháng'),
+        'Xem gói tháng, nhập mã giới thiệu nếu có, chọn cách thanh toán. Đơn chuyển khoản có mã QR điền sẵn số tiền và nội dung; trung tâm xác nhận đã nhận tiền thì khóa học tự mở.', [
+          I('Gói tháng', 'Gói mở cả lộ trình của kỳ thi trong số tháng bạn chọn ở trang chọn lộ trình; mua nhiều tháng thì giá mỗi tháng rẻ hơn.', 'text:Lộ trình VSTEP'),
           I('Người mua', 'Thông tin tài khoản dùng cho đơn. Bấm Sửa nếu cần đổi.', 'text:Người mua'),
           I('Mã giới thiệu', 'Nhập mã rồi bấm Áp dụng, tổng tiền giảm ngay.', 'text:Mã giới thiệu'),
           I('Cách thanh toán', 'Chuyển khoản, ví điện tử.', 'text:Thanh toán bằng'),

@@ -1,0 +1,66 @@
+/* Luồng bán: admin › Bán hàng › Đơn chuyển khoản (docs/luong/ban-khoa.md). Đơn học viên chuyển khoản qua QR nằm ở máy chủ (scripts/apps-script/order.gs).
+   Nhân viên đối chiếu sao kê ngân hàng (số tiền + nội dung chuyển khoản), bấm "Đã nhận tiền": app của học viên tự mở khóa trong vòng vài giây khi đang mở,
+   hoặc lần mở app sau. Đăng nhập máy chủ bằng mật khẩu Mentor (như Tài trợ thành viên). admin.js gọi A.admPages.orders() để vẽ; nút dùng data-oda. */
+(function (A) {
+  if (!window.ITTS_ADMIN) return;
+  const { esc } = A, U = () => A.adm;
+  const X = { list: null, err: '', busy: false, at: 0, f: 'wait', q: '' };
+  const KEY = () => (A.mq && A.mq.AKEY) || 'itts-mq-key', key = () => localStorage.getItem(KEY()) || '';
+  const api = () => (A.afi && A.afi.api ? A.afi.api() : String((A.MENTOR_ROOM || {}).api || '').trim());
+  const on = () => U() && U().route() === 'orders';
+  const redraw = () => { if (on()) U().rerender(); };
+  const send = (act, p) => {
+    const u = api(); if (!u) return Promise.resolve({ ok: false, error: 'noapi' });
+    const body = new URLSearchParams({ action: 'mentor_ord_' + act, key: key() }); Object.keys(p || {}).forEach((k) => body.set(k, String(p[k])));
+    return fetch(u, { method: 'POST', body }).then((r) => r.json()).catch(() => ({ ok: false, error: 'net' }));
+  };
+  const load = (force) => { if (!key() || X.busy || (!force && Date.now() - X.at < 20000)) return Promise.resolve();
+    X.busy = true; return send('list').then((r) => { X.busy = false; X.at = Date.now(); if (r.ok) { X.list = r.list; X.err = ''; } else X.err = r.error || 'net'; redraw(); }); };
+  const errText = (e) => (e === 'key' ? 'Mật khẩu Mentor chưa đúng.' : e === 'noapi' ? 'Chưa có địa chỉ máy chủ (mục Hỏi Mentor › Máy chủ). Đơn chuyển khoản cần máy chủ để nhận đơn.' : e === 'action' ? 'Máy chủ chưa có phần đơn chuyển khoản. Thử lại sau ít phút.' : e === 'paid' ? 'Đơn đã nhận tiền thì không hủy được. Bấm Bỏ xác nhận trước nếu nhập nhầm.' : 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi bấm Thử lại.');
+  const ST = { wait: ['er-t-amb', 'Chờ tiền'], paid: ['er-t-grn', 'Đã nhận tiền'], off: ['', 'Đã hủy'] };
+  const FIL = [['wait', 'Chờ tiền'], ['paid', 'Đã nhận tiền'], ['off', 'Đã hủy'], ['all', 'Tất cả']];
+  const when = (t) => (t ? A.fmtDate(t) + ' ' + new Date(t).toTimeString().slice(0, 5) : '');
+  const B = () => A.payInfo ? A.payInfo() : (A.PAYMENT || {});
+  const setup = () => { const P = B(), miss = [!String(P.bankCode || '').trim() && 'Mã ngân hàng cho QR', !String(P.accountNo || '').trim() && 'Số tài khoản', !api() && 'địa chỉ máy chủ'].filter(Boolean);
+    return P.qrLive === false ? `<p class="qtr-help">Đang tắt "Nhận tiền thật" ở Bán hàng › Thanh toán: học viên đang thanh toán mô phỏng, chưa có đơn mới ở đây.</p>`
+      : miss.length ? `<p class="qtr-help">Còn thiếu ${miss.join(', ')} (Bán hàng › Thanh toán) nên trang thanh toán của học viên vẫn là mô phỏng. Điền đủ thì QR quét được và đơn về đây.</p>` : ''; };
+
+  const page = () => {
+    const head = `<div class="qtr-ph"><div><h1>Đơn chuyển khoản</h1><p class="qtr-mute">Đối chiếu sao kê ngân hàng (đúng số tiền và nội dung chuyển khoản), rồi bấm Đã nhận tiền. Tài khoản học viên tự mở khóa, không cần gửi mã.</p></div>${key() ? '<div class="qtr-ra"><button type="button" class="qtr-btn ghost" data-oda="reload">Tải lại</button></div>' : ''}</div>${setup()}`;
+    if (!key() || X.err === 'key') return head + `<section class="qtr-card" style="max-width:560px"><h2>Nhập mật khẩu Mentor</h2><p class="qtr-mute">Cùng mật khẩu ở mục Mentor và Tài trợ thành viên. Chỉ lưu trên máy này.</p>
+      <form data-odaform="key" class="qtr-ra"><label class="vh" for="oda-key">Mật khẩu Mentor</label>${U().pwBox('<input id="oda-key" class="qtr-in" type="password" autocomplete="off" placeholder="Mật khẩu Mentor">', 'max-width:280px')}<button class="qtr-btn pri">Mở</button></form>${X.err === 'key' ? `<p class="mq-err" role="alert">${errText('key')}</p>` : ''}</section>`;
+    if (!X.list) { if (!X.err) load(true); return head + (X.err ? `<section class="qtr-card"><p>${esc(errText(X.err))}</p><button type="button" class="qtr-btn ghost" data-oda="reload">Thử lại</button></section>` : `<section class="qtr-card">${U().busy('Đang tải đơn…')}</section>`); }
+    load();
+    const n = (f) => X.list.filter((o) => f === 'all' || o.st === f).length, nq = X.q.trim().toLowerCase();
+    const M = X.list.filter((o) => (X.f === 'all' || o.st === X.f) && (!nq || [o.id, o.ref, o.name, o.phone, o.email].join(' ').toLowerCase().includes(nq)));
+    const row = (o) => `<tr><td data-l="Đơn"><b class="mono">${esc(o.ref || o.id)}</b><br><span class="qtr-mute">${esc(when(o.at))}</span></td>
+      <td data-l="Người mua"><b>${esc(o.name)}</b><br><span class="qtr-mute">${esc(o.phone)}${o.email ? ' · ' + esc(o.email) : ''}</span></td>
+      <td data-l="Nội dung">${esc(o.what)}</td><td data-l="Số tiền" class="qtr-nowrap"><b>${A.money(o.total)}</b></td>
+      <td data-l="Trạng thái"><span class="tag ${ST[o.st][0]}">${ST[o.st][1]}</span>${o.doneAt ? `<br><span class="qtr-mute">${esc(when(o.doneAt))}${o.by ? ' · ' + esc(o.by) : ''}</span>` : ''}</td>
+      <td class="act">${o.st === 'wait' ? `<button type="button" class="qtr-btn pri sm" data-oda="paid" data-id="${esc(o.id)}">Đã nhận tiền</button> <button type="button" class="qtr-btn ghost sm" data-oda="off" data-id="${esc(o.id)}">Hủy đơn</button>` : `<button type="button" class="qtr-btn ghost sm" data-oda="back" data-id="${esc(o.id)}">${o.st === 'paid' ? 'Bỏ xác nhận' : 'Mở lại'}</button>`}</td></tr>`;
+    return head + `<div class="qtr-ra" role="group" aria-label="Lọc đơn" style="margin:0 0 12px">${FIL.map(([f, t]) => `<button type="button" class="qtr-btn ${X.f === f ? 'pri' : 'ghost'} sm" data-oda="f" data-v="${f}" aria-pressed="${X.f === f}">${t} <small>${n(f)}</small></button>`).join('')}
+      <label class="vh" for="oda-q">Tìm đơn</label><input id="oda-q" class="qtr-in" data-odaq placeholder="Tìm mã đơn, tên, số điện thoại" value="${esc(X.q)}" style="max-width:280px"></div>
+      ${M.length ? `<section class="qtr-card flush"><table class="qtr-tbl"><thead><tr><th>Đơn</th><th>Người mua</th><th>Nội dung</th><th>Số tiền</th><th>Trạng thái</th><th></th></tr></thead><tbody>${M.map(row).join('')}</tbody></table></section>`
+        : `<section class="qtr-card"><p class="qtr-mute">${X.f === 'wait' ? 'Không có đơn nào đang chờ tiền.' : 'Chưa có đơn nào ở mục này.'}</p></section>`}`;
+  };
+  A.admPages = Object.assign(A.admPages || {}, { orders: page });
+
+  const ask = (t, h, ok) => A.dialog({ cls: 'dlg-sm', title: esc(t), html: `<p class="muted">${h}</p>`, ok, cancel: 'Thôi' });
+  const act = (b, a, id, msg) => A.busyBtn(send(a, { id, by: (A.adm && A.adm.who && A.adm.who()) || 'Quản trị' }).then((r) => {
+    if (!r.ok) { A.toast(errText(r.error), { type: 'warn' }); return; }
+    const i = X.list.findIndex((o) => o.id === id); if (i >= 0) X.list[i] = r.o; U().log('Đơn chuyển khoản ' + (r.o.ref || id) + ': ' + msg); A.toast(msg, 'ok'); redraw();
+  }), b);
+  document.addEventListener('submit', (e) => { if (!(e.target.dataset && e.target.dataset.odaform)) return; e.preventDefault(); localStorage.setItem(KEY(), e.target.querySelector('input').value.trim()); X.err = ''; X.list = null; redraw(); });
+  document.addEventListener('input', (e) => { if (!(e.target.dataset && 'odaq' in e.target.dataset)) return; X.q = e.target.value; const pos = e.target.selectionStart; redraw(); const el = document.getElementById('oda-q'); if (el) { el.focus(); el.setSelectionRange(pos, pos); } });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-oda]'); if (!b) return; const k = b.dataset.oda, id = b.dataset.id, o = X.list && X.list.find((x) => x.id === id);
+    if (k === 'reload') { X.err = ''; A.busyBtn(load(true), b); }
+    else if (k === 'f') { X.f = b.dataset.v; redraw(); }
+    else if (k === 'paid') ask('Đã nhận đủ tiền?', `Sao kê có khoản <b>${A.money(o.total)}</b> với nội dung <b>${esc(o.ref)}</b> từ ${esc(o.name)}? Bấm xác nhận là tài khoản học viên tự mở khóa.`, 'Đã nhận tiền').then((ok) => ok && act(b, 'paid', id, 'Đã xác nhận nhận tiền'));
+    else if (k === 'off') ask('Hủy đơn này?', 'Dùng khi học viên không chuyển hoặc đặt nhầm. Học viên thấy báo đơn đã hủy.', 'Hủy đơn').then((ok) => ok && act(b, 'off', id, 'Đã hủy đơn'));
+    else if (k === 'back') ask(o.st === 'paid' ? 'Bỏ xác nhận?' : 'Mở lại đơn?', o.st === 'paid' ? 'Chỉ dùng khi bấm nhầm. Khóa học viên đã được mở không tự đóng; cần thì xử lý ở Học viên.' : 'Đơn về lại Chờ tiền.', o.st === 'paid' ? 'Bỏ xác nhận' : 'Mở lại').then((ok) => ok && act(b, 'back', id, o.st === 'paid' ? 'Đã bỏ xác nhận' : 'Đã mở lại đơn'));
+  });
+  /* Đứng ở trang này thì tự tải lại mỗi 30 giây (đơn mới) */
+  setInterval(() => { if (on() && !document.hidden && key()) load(); }, 30000);
+  if (U() && on()) redraw();
+})(window.App);

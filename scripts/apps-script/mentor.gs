@@ -64,6 +64,8 @@ function mentorRoute(e) {
     /* Luồng [afi] tài trợ thành viên: action mentor_afi_... xử lý ở afi.gs (cùng khóa ghi) */
     if (/^mentor_afi_/.test(String(p.action || ''))) return mqOut(typeof afiHandle === 'function' ? afiHandle(p) : { ok: false, error: 'action' });
     if (/^mentor_bai_/.test(String(p.action || ''))) return mqOut(bnHandle(p));
+    /* Đơn chuyển khoản QR: action mentor_ord_... xử lý ở order.gs (cùng khóa ghi) */
+    if (/^mentor_ord_/.test(String(p.action || ''))) return mqOut(typeof ordRoute === 'function' ? ordRoute(p) : { ok: false, error: 'action' });
     return mqOut(mqHandle(p));
   } catch (err) {
     return mqOut({ ok: false, error: String((err && err.message) || err) });
