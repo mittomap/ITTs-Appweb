@@ -51,7 +51,7 @@ Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.htm
 
 ## Mời người duyệt: chuẩn mà ít tốn token (anh dặn 22/12/2026)
 
-1. **Mô hình:** audit, tư vấn, kiểm tra chéo dùng Fable (`Agent`, `model: "fable"`), phần làm giữ mô hình của thread. Chỉ dùng người duyệt mô hình mặc định khi sửa rất nhỏ, không đụng logic, con số, giá, lời hứa với học viên; phân vân thì Fable.
+1. **Mô hình:** audit, tư vấn, kiểm tra chéo dùng Fable (`Agent`, `model: "fable"`), phần làm giữ mô hình của thread. **Sửa rất nhỏ** (một chữ, một màu, một khoảng cách; không đụng giá, con số, công thức, luồng dùng, lời hứa với học viên) thì không mời ai, không cần ảnh trước / sau: tự kiểm, báo một dòng (anh đồng ý 22/12/2026). Phân vân thì mời Fable.
 2. **Đúng lúc:** luồng mới, công thức, cách bán thì hỏi Fable phương án một lượt ngắn (dưới 15 dòng) trước khi làm. Còn lại gom xong cả màn hay cả luồng, tự xem ảnh, test qua, rồi mời duyệt một lượt. Một người đóng được nhiều vai (UX, sale, học viên); chỉ thêm người khi cần chuyên môn khác hẳn.
 3. **Đưa đủ, không thừa:** yêu cầu gốc của anh, đường dẫn ảnh màn đã đổi (máy tính + điện thoại; không có giao diện thì ca vào / ra mong đợi), lệnh `git diff <mốc> -- <file nguồn>` để người duyệt tự chạy (không dán diff, bỏ file sinh ra), số mục nguyên tắc liên quan của docs/10. Không đưa kết luận của mình. Dặn: không sửa file, không đọc cả repo, không chạy lại bộ test; riêng giá, công thức, quyền thì tự thử 2 đến 3 ca, có ca biên.
 4. **Trả về ngắn:** tối đa 10 lỗi, nặng trước, mỗi lỗi có chỗ sai, bằng chứng, cách sửa; dòng cuối ghi phần chưa kiểm được. Lỗi nặng (sai tiền, quyền, mất dữ liệu, học viên kẹt, hứa điều app không có) thì báo hết. Chỉ mời lượt sau khi có lỗi nặng, và chỉ kiểm phần vừa sửa; qua 2 lượt vẫn còn thì đổi cách làm, không lặp tiếp.
@@ -65,5 +65,5 @@ Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.htm
 - Không class/id bắt đầu bằng `ad-`, `ads`, `banner`... (tiện ích chặn quảng cáo ẩn mất). Trang quản trị, Cổng Mentor dùng `qtr-`, trình soạn `st-`; `qt-` là của dạng câu hỏi (docs/00 mục 7).
 - Mọi chữ / nội dung mới phải sửa được trong admin (thêm vào `src/js/data/settings.js` hoặc dữ liệu tương ứng + ô trong `src/admin/admin.js`), không code cứng. Nháp cũ phải mở được: thiếu khóa mới thì tự điền mặc định.
 - Giao diện hợp từng loại học viên (chỉ một kỳ thi VSTEP / APTIS / TOEIC, nhiều kỳ thi, chưa mua gì).
-- Thay đổi giao diện / luồng: người duyệt độc lập soát (mục "Mời người duyệt") trước khi báo; tự chụp ảnh máy tính + điện thoại.
+- Thay đổi giao diện / luồng: người duyệt độc lập soát (trừ sửa rất nhỏ, mục "Mời người duyệt") trước khi báo; tự chụp ảnh máy tính + điện thoại.
 - Không dùng công cụ remote-browser; kiểm bằng Playwright headless. Video giới thiệu (`scripts/demo-video/`) đang TẠM DỪNG.

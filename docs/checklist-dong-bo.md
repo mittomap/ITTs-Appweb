@@ -32,7 +32,7 @@ Kiểm: smoke-test <all passed>, <script khác>; ảnh TRƯỚC/SAU máy tính +
 | Đẩy `main` và `claude/project-thread-hwxu91` (GitHub Pages) | `git ls-remote origin main claude/project-thread-hwxu91` cùng mã commit |
 | Đăng artifact app `LSCkJMtjztdv6jK8soFxGh` (và admin `3hkMLTCkHBXALd3whKPkYc` nếu đổi admin) **từ bản đã gộp main** | danh sách file: docs/03 mục 5 |
 | docs/: 02 (tính năng), 03 (vận hành), 04 (việc dev còn làm) cho việc vừa làm; đổi cấu trúc thì file luồng trong `docs/luong/` (+ `docs/00-so-do-tri-thuc.md`, `CLAUDE.md` nếu đổi luồng, file chung) | báo cáo liệt kê **file docs/ đã sửa** |
-| Báo kết quả việc giao diện, luồng dùng: kèm **ảnh TRƯỚC và SAU chụp thật, đặt cạnh nhau** (máy tính + điện thoại; anh yêu cầu 17/12/2026). Ảnh "trước": chạy bản `origin/main` cũ trong `git worktree` ở cổng khác (vd 8766), chụp cùng trạng thái, ghép hai ảnh có nhãn TRƯỚC / SAU | ảnh ghép trong `/mnt/project-files/<việc>/truoc-sau/` đính kèm báo cáo |
+| Báo kết quả việc giao diện, luồng dùng (trừ sửa rất nhỏ, CLAUDE.md mục "Mời người duyệt"): kèm **ảnh TRƯỚC và SAU chụp thật, đặt cạnh nhau** (máy tính + điện thoại; anh yêu cầu 17/12/2026). Ảnh "trước": chạy bản `origin/main` cũ trong `git worktree` ở cổng khác (vd 8766), chụp cùng trạng thái, ghép hai ảnh có nhãn TRƯỚC / SAU | ảnh ghép trong `/mnt/project-files/<việc>/truoc-sau/` đính kèm báo cáo |
 | Báo cáo có mục **"Web giới thiệu"**: đã cập nhật nội dung, ảnh nào trên web, hoặc vì sao không ảnh hưởng (đã tìm từ khóa nào trong repo web) | dòng "Web giới thiệu" ở phần B |
 
 Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì xong việc tự đóng mọi tab, nhóm tab Claude đã mở; cuối ngày làm việc rà docs/ và bảng theo dõi (`/mnt/project-files/bang-theo-doi/`) cho khớp app thật.
