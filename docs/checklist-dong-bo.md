@@ -75,6 +75,10 @@ Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì
 | **Lỗi trang trắng, cache** | docs/03 mục 9 | smoke + mở GitHub Pages thật sau 10 phút |
 | **Việc cần theo dõi liên tục** (bài hẹn giờ, bình luận, trang chạy thật) | Tự đặt lịch kiểm định kỳ (`send_later` / `create_trigger`); lượt nào cũng báo, kể cả khi ổn | lịch đã tạo, ghi trong báo cáo |
 
+- **Thêm dữ liệu học viên lưu ở khóa `itts-...` mới** → thêm vào `USER` (`auth.js`) và quyết có đồng bộ không (`KEYS` ở `dong-bo.js`); dữ liệu nhạy cảm thì không; trang bảo mật của web phải nói đúng → `tk-test.js`.
+- **Thêm câu hứa cần người làm** (trả lời, xác nhận, chấm) → thêm dòng ở docs/14 mục 4: ai, biết tin bằng gì, bao lâu.
+- **Mọi lần đổi màn, luồng** → 5 câu hỏi ở docs/14 mục 1.
+
 ## C. Kiểm tự động đang có (để biết dòng nào máy đã lo)
 
 - `scripts/smoke-test.js`: lỗi JS mọi trang, tour và hướng dẫn admin thiếu chỗ chỉ, chữ đè / tràn thẻ, khối đầu trang điện thoại, chặn quảng cáo (14.644 quy tắc), nháp admin cũ, file `dist/` có trong git, giá Early bird, nâng cấp Trọn bộ, Hỏi Mentor: xếp hàng, đến lượt, **vào phòng bằng ba đường** (trang Hỏi Mentor, hộp báo lớn, thanh báo nhỏ; bấm chuột thật nên bị che là FAIL), Cổng Mentor.

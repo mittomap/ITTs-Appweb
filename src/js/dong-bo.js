@@ -82,7 +82,7 @@
   const me = au.user(); if (!me || au.sample || !me.phone) return;
   const MK = 'itts-tk' + sfx(au.who), meta = () => J(raw.getItem.call(L, MK)), setMeta = (m) => { try { raw.setItem.call(L, MK, JSON.stringify(m)); } catch (e) { /* đầy */ } };
   const h32 = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return s.length + '.' + (h >>> 0).toString(36); };
-  let busy = null, again = false, upAt = 0;
+  let busy = null, again = false, upAt = 0, hoi = 0;
   const what = () => { try { return A.account().active.map((x) => x.name).slice(0, 6).join(', '); } catch (e) { return ''; } };
   const app = () => raw.getItem.call(L, 'itts-app-v1' + sfx(au.who));
   /* Đang làm bài thì chưa vẽ lại dưới tay học viên: dữ liệu đã ghi, rời bài là thấy */
@@ -102,7 +102,7 @@
   const run = async (keep) => {
     const u = au.user(); if (!url() || !u || !u.sk || meta().sai === u.sk) return;
     if (!await fix()) return;
-    const m = meta(); delete m.sai; let s = pack(au.who), dirty = h32(s) !== m.sig;
+    hoi = Date.now(); const m = meta(); delete m.sai; let s = pack(au.who), dirty = h32(s) !== m.sig;
     if (!keep || !m.rev) { const r = await send('get', { phone: u.phone, pk: u.sk, rev: m.rev || 0 });
       if (r.ok && !r.same) { const D = await mo(r.data); if (D.loi) return; s = pack(au.who); dirty = h32(s) !== m.sig; adopt(D, dirty, m.goc); m.rev = r.rev; s = pack(au.who); m.goc = goc((D.k || {})['itts-app-v1']); if (!dirty) m.sig = h32(s); m.tam = r.tam || 0; m.loi = ''; m.luc = Date.now(); setMeta(m); }
       else if (r.ok) { if (m.loi || !!m.tam !== !!r.tam) { m.loi = ''; m.tam = r.tam || 0; setMeta(m); } }
@@ -120,8 +120,8 @@
   A.tk.savedAt = () => +meta().luc || 0;
   const dirtyNow = () => h32(pack(au.who)) !== meta().sig;
   setTimeout(() => { sync(); }, 1500);
-  setInterval(() => { if (!document.hidden && Date.now() - upAt > 3e5 && dirtyNow()) sync(); }, 6e4);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (Date.now() - upAt > 15e3 && dirtyNow()) sync(true); } else sync(); });
+  setInterval(() => { if (!document.hidden && Date.now() - upAt > 6e5 && dirtyNow()) sync(); }, 6e4);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (Date.now() - upAt > 15e3 && dirtyNow()) sync(true); } else if (Date.now() - hoi > 3e5) sync(); /* mở lại app liên tục thì không hỏi máy chủ mỗi lần */ });
   /* Rời một buổi học, một đề: lưu ngay */
   let truoc = inWork(); window.addEventListener('hashchange', () => { const n = inWork(); if (truoc && !n && Date.now() - upAt > 15e3) setTimeout(() => { if (dirtyNow()) sync(); }, 800); truoc = n; });
   /* Có đơn mới, khóa mới: lưu ngay, không chờ nhịp */

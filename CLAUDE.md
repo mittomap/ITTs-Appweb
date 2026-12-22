@@ -34,6 +34,10 @@ node scripts/url-test.js                                 # khi đụng URL / đi
 node scripts/afi-test.js                                 # khi đụng tài trợ thành viên (afi.*), checkout.js, mentor.gs (~1 phút, máy chủ giả)
 node scripts/homework-test.js                            # khi đụng tài liệu, bài thầy giao (homework.js, bai.gs, mentor.gs) (~1 phút, máy chủ giả)
 node scripts/assist-test.js && node scripts/assist-ui-test.js && node scripts/assist-nut-test.js   # khi đụng trợ lý bé (assist*.js, hoi.gs) hoặc giá, chặng, Sổ tay mà bé đọc (~2 phút); smoke-test tự gọi
+./scripts/kiem-nhanh.sh                                  # chạy trọn bộ kiểm song song (~12 phút thay vì ~30), thay cho smoke-test.js; nhật ký /tmp/kiem/
+node scripts/van-hanh-test.js                            # chuyện chạy đúng mà ngoài đời không ổn (docs/14): chặng bắt đầu, lời khuyên lộ trình, bán thật, ghi âm, lưu nháp; smoke-test tự gọi
+node scripts/tk-test.js                                  # khi đụng tài khoản, đăng nhập, đồng bộ (auth.js, login.js, dong-bo.js, tk.gs); smoke-test tự gọi
+node scripts/dong-vai.js                                 # đóng vai người thật từng bước, nhiều người chung một máy chủ giả (cách dùng: đầu file, docs/14 mục 3)
 node scripts/order-test.js                               # khi đụng chuyển khoản QR (checkout.js, order.gs, admin Đơn chuyển khoản): máy chủ giả + trình duyệt
 node scripts/mentor-e2e.js                               # khi đụng Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor, CI chạy riêng)
 node scripts/olms/cap-nhat-test.js                        # khi đụng scripts/olms/ (tự lấy nội dung OLMS mỗi sáng, docs/06); smoke-test tự gọi
@@ -63,6 +67,10 @@ Xem nhanh không cần build: `dev.html` (app), `admin.html` (admin). `index.htm
 3. **Đưa đủ, không thừa:** yêu cầu gốc của anh, đường dẫn ảnh màn đã đổi (máy tính + điện thoại; không có giao diện thì ca vào / ra mong đợi), lệnh `git diff <mốc> -- <file nguồn>` để người duyệt tự chạy (không dán diff, bỏ file sinh ra), số mục nguyên tắc liên quan của docs/10. Không đưa kết luận của mình. Dặn: không sửa file, không đọc cả repo, không chạy lại bộ test; riêng giá, công thức, quyền thì tự thử 2 đến 3 ca, có ca biên.
 4. **Trả về ngắn:** tối đa 10 lỗi, nặng trước, mỗi lỗi có chỗ sai, bằng chứng, cách sửa; dòng cuối ghi phần chưa kiểm được. Lỗi nặng (sai tiền, quyền, mất dữ liệu, học viên kẹt, hứa điều app không có) thì báo hết. Chỉ mời lượt sau khi có lỗi nặng, và chỉ kiểm phần vừa sửa; qua 2 lượt vẫn còn thì đổi cách làm, không lặp tiếp.
 5. **Lỗi có thể lặp lại** thì viết thành bài kiểm tự động (`smoke-test.js`...), lần sau không nhờ người dò tay.
+
+## Trước khi báo xong: tự hỏi 5 câu (docs/14, anh dặn 22/12/2026)
+
+Đi hết câu chuyện chứa chỗ vừa đổi, từ cửa vào thật tới xong việc: **việc** (người thật tới đây làm gì, bỏ màn này có mất gì), **mạch** (điều đã chọn có còn đúng ở màn sau), **thật** (ai ở trung tâm phải làm, họ biết bằng cách nào), **xấu trời** (làm sai, bỏ ngang, đổi máy, mất mạng, hết hạn), **mắt người** (5 giây đầu hiểu gì). Luồng mới, đổi cách bán thì mời người đóng vai (mức B).
 
 ## Nguyên tắc tóm tắt (đầy đủ: docs/10)
 

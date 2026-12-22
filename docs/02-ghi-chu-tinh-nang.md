@@ -1246,3 +1246,17 @@ Anh: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá
 - Hai chỗ: đầu trang Hỏi Mentor (nút Xem cách hỏi Mentor) và trang trưởng nhóm câu lạc bộ (nút Xem cách cấp mã). Bấm mở hộp chiếu, có Dừng, Xem lại; không có tiếng; điện thoại dùng bản dọc.
 - Video quay từ app thật, mỗi đêm tự quay lại khi màn đổi (repo web, docs/video.md). Thanh toán không làm video vì trang đã có khối các bước, app ngân hàng mỗi người một khác.
 - Kèm theo: xếp hàng gặp Mentor xong thì màn hình về khối phòng (trước đây trên điện thoại rơi xuống khối trống); ô Gửi video trước ngày ở form trưởng nhóm hiện ngay khi gõ số video.
+
+## Audit vận hành: sửa chỗ chạy đúng mà ngoài đời không ổn (22/12/2026)
+
+Quy trình: docs/14. Bài kiểm giữ lại: `van-hanh-test.js`, `tk-test.js`.
+
+- **Đổi máy không mất khóa, tiến độ.** Đăng nhập bằng số điện thoại ở máy nào cũng có đủ khóa, hạn, bài đã học, đơn đang chờ. Rời buổi học, có đơn mới, đăng xuất là lưu; còn lại 10 phút một lần. Hai máy cùng học thì gộp: mỗi bên đổi một chuyện thì giữ cả hai. Hồ sơ đăng ký thi (CCCD), bản ghi âm, phản ánh không gửi lên.
+- **Quên mật khẩu.** Admin › Đơn chuyển khoản › Học viên quên mật khẩu: cấp mật khẩu tạm 6 số, dùng trong 24 giờ, gửi vào đúng Zalo của số đó. Máy còn mật khẩu cũ thì thôi gửi, hiện thẻ Nhập lại.
+- **Chặng bắt đầu.** Chưa biết trình độ thì hỏi một câu ở Trang chủ, Khóa học, Lộ trình; Đổi chặng lúc nào cũng được. Trang chủ, Lộ trình, Khóa học đọc chung `A.myCourse`.
+- **Lộ trình.** Chỉ khuyên điều bấm vào là kịp thật (app xếp thử rồi mới gợi ý). Báo trước khi khóa hết hạn trước ngày thi. Nghỉ nhiều ngày thì nói rõ số ngày.
+- **Luyện Nói, Thi thử phần Nói** nghe lại được bài vừa nói.
+- **Bán thật** (admin › Sẵn sàng mở bán): bỏ thanh toán mô phỏng, mã 100%, tài khoản mẫu; quản trị đăng nhập bằng mật khẩu máy chủ. Chưa có số tài khoản nhận tiền thì nút mua mời nhắn tư vấn viên. Bấm Tôi đã chuyển khoản xong thì trang nói rõ đóng được, đơn nằm ở Trang chủ.
+- **Suất tài trợ.** Mở trên máy mới cần mật khẩu; số của thành viên khác bị chặn; trang nhận mã ghi rõ chưa gồm buổi học với Mentor. Thu hồi thì đóng ở mọi máy của tài khoản.
+- **Admin.** "Mật khẩu Mentor" đổi tên thành "mật khẩu máy chủ" ở mọi nơi. Sửa lỗi bấm Lưu một câu làm 12 câu khác tự đổi (`content.js`, `CHU_CU`: so theo từng ô).
+

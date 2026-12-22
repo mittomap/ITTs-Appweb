@@ -37,11 +37,32 @@ Người điều hành gộp kết quả, bỏ trùng, **tự đi lại từng c
 
 Mỗi câu app, web nói với khách mà cần việc ngoài màn hình phải có đủ một dòng ở đây. Thiếu người làm, thiếu cách biết tin hay chưa có giờ thì hoặc bổ sung, hoặc bỏ câu hứa. Sửa màn nào có lời hứa thì sửa dòng tương ứng.
 
-<!-- SO-VAN-HANH -->
+| Khách, học viên được hứa | Ai làm | Biết tin bằng cách nào | Hiện trạng 22/12/2026 |
+|---|---|---|---|
+| "Trung tâm xác nhận trong giờ làm việc, xong là app tự mở khóa" (chuyển khoản) | Người trực đơn: đối chiếu sao kê, bấm Đã nhận tiền ở admin › Đơn chuyển khoản | Tự mở trang (tự tải lại 30 giây). **Chưa có tin báo tới điện thoại** | Chạy được. Thiếu số tài khoản nhận tiền, chưa phân người trực, chưa ghi giờ |
+| "Tư vấn viên trả lời qua Zalo" (mọi nút tư vấn) | Người giữ Zalo trung tâm | Zalo báo. Khách bấm gửi thì tin mới tới | Chạy được. Chưa phân người trả lời buổi tối |
+| "Mentor trả lời {ngày giờ}" (câu hỏi gửi trước) | Mentor có ca gần nhất | Cổng Mentor › Tổng quan. Không có tin báo | Chạy được. Phụ thuộc Mentor mở cổng đúng ca |
+| Bài nộp được chấm | Giáo viên giao bài | Admin, Cổng Mentor đếm bài chưa chấm | Chạy được. Đã bỏ câu hứa số ngày |
+| Quên mật khẩu thì nhắn trung tâm | Nhân viên có mật khẩu máy chủ: admin › Đơn chuyển khoản › Học viên quên mật khẩu, gửi mật khẩu tạm 6 số **vào đúng Zalo của số đó** | Zalo | Chạy được |
+| Suất tài trợ: hỏi câu lạc bộ hoặc trung tâm | Trưởng nhóm, nhân viên | Zalo | Chạy được. Chương trình Văn Hiến đang là dữ liệu mẫu |
+| Sửa nội dung trong admin thì học viên thấy | Bấm Xuất bản, tải file, **dev thay file rồi đẩy** | Không tự động | Chưa ổn: nhân viên không tự đưa lên được (docs/04) |
+
+Trang admin › Sẵn sàng mở bán tự kiểm phần máy kiểm được và hỏi phần cần người trả lời.
 
 ## 5. Các câu chuyện
 
-<!-- CAU-CHUYEN -->
+Mỗi câu chuyện đi trọn, kể cả đoạn ở web và đoạn chờ người khác. Cột cuối là chỗ hay hỏng, phải cố tình làm thử.
+
+| # | Người | Từ đâu tới đâu | Làm hỏng thử |
+|---|---|---|---|
+| 1 | Sinh viên cần chứng chỉ để tốt nghiệp, chưa biết app | Web → app → tư vấn → tạo tài khoản → chuyển khoản → được mở khóa → học buổi đầu | Chọn sai mức rồi sửa; đặt đơn ở laptop, học trên điện thoại; chuyển tiền lúc 22:00 |
+| 2 | Người học 6 tuần | Ngày 1, 3, 10, nghỉ 12 ngày, quay lại, thi thử, chấm, hỏi Mentor | Học muộn, đổi ngày thi, mất mạng giữa bài, hai máy cùng học |
+| 3 | Người sắp và đã hết hạn | Còn 14 ngày → hết hạn → gia hạn | Gia hạn sau khi hết hạn; hết hạn trước ngày thi |
+| 4 | Trưởng nhóm và thành viên câu lạc bộ | Nhận quyền → lấy mã → gửi → thành viên kích hoạt → đổi máy → thu hồi | Gõ nhầm số người khác, dùng mã hai lần, quên mật khẩu |
+| 5 | Nhân viên nhận tiền | Mở admin → đơn → đối chiếu → xác nhận, cấp mật khẩu tạm | Thiếu tiền, sai nội dung, hủy nhầm, hai người cùng bấm |
+| 6 | Mentor | Mở cổng → câu hỏi chờ → vào ca → trả lời, giao và chấm bài | Hai Mentor cùng nhận, học viên bỏ hàng, mất mạng giữa buổi |
+| 7 | Người soạn nội dung | Sửa một câu → lưu → xem trước → xuất bản | F5 giữa chừng, hai người cùng sửa |
+| 8 | Người chỉ học TOEIC hoặc APTIS | Như 1 và 2 | Kỳ thi chưa đủ bài, không có thi thử |
 
 ## 6. Tự sửa tới đâu
 
@@ -53,4 +74,15 @@ Mỗi câu app, web nói với khách mà cần việc ngoài màn hình phải 
 
 ## 7. Bài thử của chính quy trình này
 
-<!-- BAI-THU -->
+Chấm quy trình bằng chính những góp ý của anh ngày 22/12: người đóng vai không biết trước, có tự bắt được không.
+
+| Loại lỗi anh bắt | Vòng 1 | Vì sao trượt, đã sửa quy trình thế nào |
+|---|---|---|
+| Bấm từ web sang app rơi vào chỗ không liên quan | Trượt | Lời giao bắt đầu thẳng ở app. Nay câu chuyện 1 phải bắt đầu từ web |
+| Khối đứng yên cao hơn màn hình, đọc không hết | Trượt | Máy đóng vai có màn cao. Nay `cuon-test.js` lo, đóng vai dùng màn thấp 720 |
+| Màn khách không gây ấn tượng, nhiều chữ | Trượt | Không ai hỏi. Nay câu hỏi 5 bắt ghi "5 giây đầu hiểu gì, có muốn ở lại không" |
+| Vào tư vấn rồi không có lối ra | Trượt | Nay mỗi màn bắt buộc thử rời đi một lần |
+| Số tháng, giá, số buổi ở hai màn khác nhau | Bắt được | Nhờ sổ đối chiếu |
+| Nút, tính năng không giúp gì | Bắt được một phần | Câu "bỏ đi có mất gì" phải trả lời cho từng màn |
+
+Vòng 2 bắt được những chỗ mà bộ kiểm tự động không thấy: đổi máy là mất khóa đã mua, nhân viên nhập đúng mật khẩu vẫn không vào được mục đơn, lộ trình khuyên tăng giờ học nhưng tăng rồi vẫn không kịp, luyện Nói xong không nghe lại được, bấm Lưu trong admin làm 12 câu chữ khác tự đổi. Người duyệt đọc mã sau đó bắt thêm 6 lỗi nặng ở phần đổi máy vừa làm: **tính năng mới dính tới tài khoản, tiền thì luôn cần cả người đóng vai lẫn người đọc mã.**

@@ -11,6 +11,8 @@ Buổi học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTE
 | `#/khoa-hoc/<mã>/buoi-N[/phan-M\|/tu-danh-gia]` | `lesson` | `views/lesson.js` (+ `notes.js` ngăn sổ tay) |
 | `#/khoa-hoc/<mã>/so-cau-sai` | `mistakes` | `views/mistakes.js` |
 | `#/lo-trinh` | `plan` | `views/plan.js` |
+| Chặng bắt đầu, hộp Đổi chặng | | `start-stage.js` (`A.startOf`, `A.startNeed`, `A.startPick`) |
+| Ghi âm, nghe lại bài Nói (Luyện tập, Thi thử) | | `ghi-am.js` (`A.ghi`); bản ghi chỉ nằm trong phiên, không gửi đi |
 | `#/luyen-tap`, `#/luyen-tap/<doc\|nghe\|viet\|noi\|core>/<đề>[/khong-bam-gio]` | `practice`, `exam` | `views/practice.js` |
 | `#/luyen-tap/tong-hop/<đề>` | `mix` | `views/mix.js` (mỗi phần chạy bằng `A.examRun` ở `practice.js`) |
 | `#/luyen-tap/luyen-nhanh`, `/dang-cau/<dạng>`, `/bai-mentor/<mã>` | `drill` | `views/qbank.js` (cả `A.QTYPES` dạng câu) |

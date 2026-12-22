@@ -21,6 +21,10 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 3 | Điền số tài khoản ngân hàng thật | admin › Bán hàng › Thanh toán (`A.PAYMENT`); mã QR chuyển khoản đọc từ đây. |
 | 4 | Chốt giá | admin › Bán hàng › Bảng giá (giá 1 tháng mỗi kỳ thi, mức giảm mỗi tháng thêm, mức giảm tối đa, Early bird). |
 | 5 | Giáo viên soát đề do AI soạn | 12 đề Tổng hợp, đề APTIS B1 số 2. |
+| 6 | Mở admin › Tổng quan › **Sẵn sàng mở bán**, làm hết dòng đỏ rồi bật Đang bán thật | Từ lúc bật, trang quản trị app đăng nhập bằng **mật khẩu máy chủ** (`MENTOR_KEY`), `admin / 12345` hết dùng. Máy bật phải có sẵn mật khẩu đúng. |
+| 7 | Phân người: ai xem đơn chuyển khoản, ai giữ Zalo, khung giờ nào | App chưa nhắn tin khi có đơn mới (docs/14 mục 4). Có giờ rồi thì ghi vào chữ "trong giờ làm việc" ở trang chuyển khoản (`coWait`). |
+| 8 | Quyết cách báo đơn mới tới điện thoại nhân viên | Đề xuất: bot Telegram gọi từ `order.gs`, không tốn tiền. Cần anh tạo bot và đồng ý. |
+| 9 | Tắt token dùng thử của Cổng Mentor | Admin › Mentor › Tài khoản. |
 
 ## P0: Nền tảng bắt buộc
 
@@ -30,7 +34,7 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 2 | Đăng nhập học viên | Email/điện thoại + mật khẩu hoặc OTP, đăng nhập Google; quên mật khẩu; phiên đăng nhập | Thêm màn đăng nhập trong `app.js`, `routes.js` |
 | 3 | Phân quyền admin | Vai trò: quản trị, soạn nội dung, nhân viên đăng ký thi, giáo viên/Mentor. Chặn `admin.html` và API quản trị khi chưa đăng nhập đúng quyền. Ẩn nút quyền admin với học viên | `src/admin/*`, `src/js/adminmode.js`, `A.SHOW_ADMIN_LINK` (`util.js`) |
 | 4 | Bảo mật dữ liệu CCCD | Hồ sơ đăng ký thi lưu máy chủ, mã hóa khi lưu, ảnh giấy tờ ở kho lưu trữ riêng (link ký có hạn), chỉ nhân viên được giao xem; ghi nhật ký truy cập; xóa khỏi trình duyệt sau khi gửi; điều khoản đồng ý xử lý dữ liệu cá nhân (Nghị định 13/2023) | `src/js/views/examreg.js` (`all()` / `saveAll()`), `itts-exam-regs` |
-| 5 | Đồng bộ tiến độ nhiều máy | Lưu tiến độ lên máy chủ, gộp khi học trên nhiều thiết bị (theo thời gian cập nhật từng buổi / từng câu), làm được khi mất mạng rồi đồng bộ lại. Chuyển dữ liệu `localStorage` hiện có lên tài khoản ở lần đăng nhập đầu | `store.js`, `itts-exam-*`, `itts-mock-*` |
+| 5 | Đồng bộ tiến độ nhiều máy | **Bản tạm đã chạy (22/12/2026):** `tk.gs` + `src/js/dong-bo.js`, lưu ở Google Sheet, mật khẩu băm, chưa xác minh số điện thoại, máy chủ ghi lần lượt từng người (ước tính chịu được vài trăm người học cùng lúc, chưa đo thật). Bản chính thức: Lưu tiến độ lên máy chủ, gộp khi học trên nhiều thiết bị (theo thời gian cập nhật từng buổi / từng câu), làm được khi mất mạng rồi đồng bộ lại. Chuyển dữ liệu `localStorage` hiện có lên tài khoản ở lần đăng nhập đầu | `store.js`, `itts-exam-*`, `itts-mock-*` |
 | 6 | Gom Phản ánh, Đăng ký thi, hồ sơ về máy chủ | Phản ánh gửi API (kèm vị trí bài); admin đọc từ API thay vì cùng trình duyệt; thông báo khi trạng thái đổi | `report.js` (`save()`), `examreg.js`, `admin.js` |
 | 7 | Xuất bản nội dung qua API | Thay việc tải và thay tay `content-data.js` bằng lưu nội dung trên máy chủ có phiên bản, duyệt trước khi xuất bản, quay lại bản cũ. Bản nháp dùng chung giữa các admin (không còn theo từng trình duyệt) | `src/js/content.js`, `admin.js` (Xuất bản), `studio.js` |
 | 8 | Hạ tầng triển khai | **Đã có (16/12/2026):** web giới thiệu ở `thetutors.edu.vn` (Vercel, HTTPS), CI `smoke-test` + tự đưa app sang Pages, CI web tự đăng Vercel, CI build + smoke admin Next.js ([03, mục 5a](03-mo-ta-van-hanh.md)). **Còn lại:** dev cài 3 secret Vercel và sửa DNS `127.0.0.1`; đưa app lên `app.thetutors.edu.vn` và admin Next.js lên `admin.thetutors.edu.vn` (sau khi có đăng nhập), thôi dùng nhánh `hwxu91` / artifact làm nơi chạy chính; môi trường staging (Vercel Preview), sao lưu CSDL, giám sát lỗi (Sentry…) | `.github/workflows/ci.yml`, `scripts/build.sh`, `scripts/*-test.js` |
