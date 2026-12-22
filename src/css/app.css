@@ -3702,3 +3702,4 @@ button.afi-prog{cursor:pointer}
 .self-tip,.tt-hint,.qt-hint,.cp-hint,.lock-msg,.cd-next{font-size:15px}
 .self-tip,.tt-hint,.qt-hint{color:var(--ink2)}
 [data-theme=dark] .qx-tip{background:rgba(255,255,255,.08)}
+[data-theme=dark] mark.ev{color:#3B2A00}
