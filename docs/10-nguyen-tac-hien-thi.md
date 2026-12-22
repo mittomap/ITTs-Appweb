@@ -484,14 +484,15 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Vùng tối có chủ ý (khung video, khung gọi Zoom, lớp phủ sau hộp thoại, chân trang web) thì giữ.
 - Kiểm: `scripts/sang-test.js` (smoke gọi sẵn), máy giả lập chế độ tối.
 
-## 46. Màn mở đầu của khách phải tạo ấn tượng: vào là học luôn, có bạn đồng hành bên cạnh (22/12/2026, anh: "app lúc chưa đăng nhập cần phải tạo được ấn tượng"; "là vừa vào app chưa đăng nhập thấy cái này đó hả????")
+## 46. Màn mở đầu của khách phải có giá trị ngay và tạo ấn tượng (22/12/2026, anh: "app lúc chưa đăng nhập cần phải tạo được ấn tượng"; rồi chê bản làm thử một câu: "nhảm nhí, còn gì khác có giá trị cho khách lần đầu vào ko???")
 
-- Màn đầu tiên khách thấy không phải biểu mẫu. Bé đồng hành là nhân vật chính (hình lớn, chào bằng giọng của bé), khách làm ngay một câu thật của kỳ thi, bé phản hồi, rồi mới mời Học thử Buổi 1 hoặc Tìm lộ trình.
-- Đổi bé thì cả màn đổi màu và giọng nói. Hiệu ứng nhỏ (bé nhảy khi đúng, nghiêng đầu khi sai) tắt khi bật giảm chuyển động.
-- Luôn có lối đi thẳng cho người vội ngay trong màn đầu (Tìm lộ trình, Xem học phí, Trải nghiệm). Khách quay lại vẫn vào màn mở đầu, có nút Xem tiếp lộ trình.
-- Biểu mẫu nhiều câu chỉ hiện sau khi khách bấm bắt đầu, mỗi câu có một lời dẫn ngắn của bé. Không dải ảnh chụp tĩnh, không nền tối, không khung "?" chờ dữ liệu ở màn đầu.
-- Bài kiểm 5 giây: người chưa biết app xem màn đầu 5 giây phải nói được "app luyện thi, vào là làm thử được, có bé nói chuyện với mình". Trả lời kiểu "trang khảo sát", "trang tư vấn" là chưa đạt.
-
+- Người mới vào cần biết ngay: mình cần học gì, mất bao lâu, tốn bao nhiêu. Màn đầu hiện sẵn một lộ trình (không phải biểu mẫu trống): chọn kỳ thi, mức cần đạt, mức đang có là các chặng, số tuần, học phí đổi ngay, cùng nguồn số với Tư vấn.
+- Không dùng câu đố, câu hỏi làm thử làm màn đầu: khách chưa thấy được lợi ích gì cho mình.
+- Bé đồng hành là nhân vật chính, nói lộ trình bằng giọng của mình. Đổi bé thì cả màn đổi màu và giọng.
+- Một nút chính (Học thử Buổi 1 chặng đầu). Nút xóa, làm lại ("Làm lại từ đầu") không đặt ở màn đầu. Khách quay lại có nút Xem tiếp lộ trình.
+- Lối phụ ở chân: chỉ Xem app của một bạn đang học (Trải nghiệm, Học phí đã có ở thanh điều hướng, không lặp).
+- Kết quả đặt trên lựa chọn: điện thoại phải thấy số tuần, học phí, nút chính trong màn đầu, không cuộn. Các số trên thẻ (chặng, số tuần, số tháng học phí) phải khớp nhau và khớp lời bé; số tháng lớn hơn số tuần thì nói lý do.
+- Bài kiểm 5 giây: người chưa biết app xem màn đầu 5 giây phải nói được "app luyện thi, cho mình biết cần học mấy tuần, bao nhiêu tiền, có bé đi cùng".
 
 
 ## 47. Số tháng là kết quả tư vấn, không thúc mua dài (anh 22/12/2026: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá nhân hoá")

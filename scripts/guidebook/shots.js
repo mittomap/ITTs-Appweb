@@ -14,8 +14,8 @@ module.exports = {
   'khoa-hoc': [...dm({ route: '#/khoa-hoc', click: '[data-ctab="own"]' }), ...dm({ route: '#/khoa-hoc', click: ['[data-ctab="goal"]', '[data-gq="goal"][data-gv="B1"]'] }), ...dm({ route: '#/khoa-hoc', click: ['[data-ctab="goal"]', '[data-gq="goal"][data-gv="B1"]', '.gl-all summary'] })],
   /* khách: 1 câu đầu Tư vấn lộ trình; 2 câu trình độ; 3 kết quả; 4 Trải nghiệm; 5 hộp đăng nhập */
   'hoc-thu-dang-nhap': [...dm({ route: '#/', ss: { 'itts-login': '' } }),
-    ...dm({ route: '#/', ss: { 'itts-login': '' }, click: ['.gx-ofoot [data-gxstep=exam]', '[data-gf=exam][data-gv=VSTEP]', '[data-gf=goal][data-gv=B2]', '[data-gf=when][data-gv="13"]'] }),
-    ...dm({ route: '#/', ss: { 'itts-login': '' }, click: ['.gx-ofoot [data-gxstep=exam]', '[data-gf=exam][data-gv=VSTEP]', '[data-gf=goal][data-gv=B2]', '[data-gf=when][data-gv="13"]', '[data-gf=now][data-gv=A2]', '[data-gf=hpd][data-gv="1.5"]'] }),
+    ...dm({ route: '#/', ss: { 'itts-login': '' }, click: ['[href="#/tu-van"]:visible', '[data-gf=exam][data-gv=VSTEP]', '[data-gf=goal][data-gv=B2]', '[data-gf=when][data-gv="13"]'] }),
+    ...dm({ route: '#/', ss: { 'itts-login': '' }, click: ['[href="#/tu-van"]:visible', '[data-gf=exam][data-gv=VSTEP]', '[data-gf=goal][data-gv=B2]', '[data-gf=when][data-gv="13"]', '[data-gf=now][data-gv=A2]', '[data-gf=hpd][data-gv="1.5"]'] }),
     ...dm({ route: '#/hoc-thu', ss: { 'itts-login': '' } }), ...dm({ route: '#/', ss: { 'itts-login': '' }, click: '.chip-login' })],
   'chon-be': [...dm({ query: '?tour=1', route: '#/' }), { route: '#/', vp: 'd' }],
   'chuoi-ngay': dm({ route: '#/', click: '[data-streak]' }),

@@ -124,7 +124,7 @@
     const seen = JSON.parse(sessionStorage.getItem('itts-bub-once') || '{}'), pg = page(h);
     /* Trang danh sách Khóa học đã có thẻ nâng cấp và giá ngay đó: không bật lời nhắc hết hạn để khỏi che giá */
     const onList = /^#\/khoa-hoc\/?$/.test(h || location.hash || '');
-    if (!ctx && A.account && ['home', 'profile', 'course', 'modules'].includes(pg) && !onList && !seen.expiry) {
+    if (!ctx && A.account && !(A.auth && A.auth.trial) && ['home', 'profile', 'course', 'modules'].includes(pg) && !onList && !seen.expiry) {
       const a = A.account(), s = a.soon && a.soon.slice().sort((x, y) => x.left - y.left)[0];
       if (s) { ctx = 'expiry'; vars.c = s.short; vars.d = s.left; seen.expiry = 1; }
     }
