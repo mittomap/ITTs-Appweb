@@ -16,6 +16,7 @@ module.exports = {
   'chon-be': [...dm({ query: '?tour=1', route: '#/' }), { route: '#/', vp: 'd' }],
   'chuoi-ngay': dm({ route: '#/', click: '[data-streak]' }),
   'tren-dien-thoai': [{ route: '#/', vp: 'm' }],
+  'bai-thay-giao': dm({ route: '#/khoa-hoc/toeic-450/buoi-1/tu-danh-gia', scroll: 'homework' }),
   'video-toeic': dm({ route: '#/khoa-hoc/toeic-450/buoi-1/phan-2', click: '.tv-cover' }),
   'mo-truoc': dm({ route: '#/khoa-hoc/vstep-b1', click: 'button:has-text("Mở Buổi 5")' }),
   'hoc-mot-buoi': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4', click: RE }),
