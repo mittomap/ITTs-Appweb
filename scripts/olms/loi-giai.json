@@ -1418,7 +1418,23 @@
   "aptis-a2|đoạn 6 đoạn 6 in 1999 unesco made hội an a world heritage site the old town has more than 1 000 old wooden buildings and many of them are still homes and shops 1|f an important year": "Đoạn 6 kể năm 1999, năm UNESCO công nhận Hội An là Di sản Thế giới.",
   "aptis-a2|who talks about the cheapest food|y yuna": "Yuna viết “the cheapest and the most delicious lunch”: quán phở gà, một tô chỉ 40.000 đồng. Fatima thì nói cà phê không rẻ.",
   "aptis-a2|who says the weekend is the worst time to go|l lars": "Lars dặn “don’t go at the weekend: that’s the worst time”, vì lúc đó hồ Tây đông nhất.",
-  "aptis-a2|a difficult moment|m giữa": "A difficult moment là một lần gặp khó khăn, thuộc phần trải nghiệm nên thường nằm ở giữa bài."
+  "aptis-a2|a difficult moment|m giữa": "A difficult moment là một lần gặp khó khăn, thuộc phần trải nghiệm nên thường nằm ở giữa bài.",
+  "aptis-b2|world|ɜː như shirt": "World có chữ wor nên đọc /ɜː/, môi thả lỏng như shirt.",
+  "aptis-b2|worse|ɜː như shirt": "Worse cũng có chữ wor nên đọc /ɜː/, không chu môi như ball.",
+  "aptis-b2|work out|ɜː như shirt": "Work có chữ wor nên đọc /ɜː/. Đọc thành /ɔː/ sẽ giống walk out.",
+  "aptis-b2|mình không có xe if i 1 a car i d drive you to the airport have|had": "Bạn không có xe, đây là chuyện trái hiện tại, nên động từ sau if lùi về quá khứ đơn: have thành had.",
+  "aptis-b2|lời khuyên 2 từ i 1 that flat if i were you not take|wouldn t take": "If I were you dùng để khuyên. Vế còn lại dùng would; khuyên đừng làm thì là wouldn’t + động từ nguyên mẫu: wouldn’t take.",
+  "aptis-b2|bố mẹ tốt lắm if my parents 1 so kind i d move out not be|weren t": "Thật ra bố mẹ rất tốt, nên điều giả định là “nếu bố mẹ không tốt như vậy”: not be thành weren’t.",
+  "aptis-b2|if i had a garden i 1 vegetables|d grow": "Sau if là had (loại 2) nên vế chính dùng would + grow. Khi nói nhanh, I would rút thành I’d.",
+  "aptis-b2|2 từ we 1 if the rent was cheaper|wouldn t move": "Sau if là was (loại 2) nên vế chính dùng wouldn’t + move. Âm t cuối wouldn’t đọc rất nhẹ.",
+  "aptis-b2|2 từ what would you do if you 1|lived alone": "Vế hỏi có would nên sau if là quá khứ đơn: lived. Âm d cuối lived nối liền sang alone.",
+  "aptis-b2|application|application": "Từ đuôi -tion nhấn vào âm ngay trước đuôi: appliCAtion.",
+  "aptis-b2|qualifications|qualifications": "Bỏ -s đi vẫn là đuôi -tion, nhấn vào âm ngay trước đuôi: qualifiCAtions.",
+  "aptis-b2|promotion|promotion": "Đuôi -tion nhấn vào âm ngay trước: proMOtion.",
+  "aptis-b2|information|information": "Inform nhấn FORM, nhưng thêm -ation thì trọng âm dời sang MA: inforMAtion.",
+  "aptis-b2|satisfaction|satisfaction": "Satisfy nhấn SA, còn danh từ đuôi -tion nhấn ngay trước đuôi: satisFACtion.",
+  "aptis-b2|compensation|compensation": "Compensate nhấn COM, sang danh từ thì trọng âm dời về ngay trước -tion: compenSAtion.",
+  "aptis-b2|explanation|explanation": "Explain nhấn PLAIN, sang danh từ thì trọng âm dời về ngay trước -tion: explaNAtion."
  },
  "mau": {
   "aptis-a2|q2 tell me about your favourite place to eat": {

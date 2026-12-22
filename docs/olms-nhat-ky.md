@@ -2,6 +2,14 @@
 
 Do `scripts/olms/chay.sh` ghi (GitHub Actions › "Cập nhật nội dung từ OLMS"), lượt mới ở trên, giữ 30 lượt có thay đổi gần nhất. Lượt không có gì mới chỉ hiện ở tab Actions. Cách vận hành: docs/06, mục "Nội dung lấy từ OLMS".
 
+## 23/12/2026 (6:12 sáng)
+
+(Chạy tay. OLMS có 632 bài mới, 111 bài sửa.)
+
+**Lên mới:** APTIS B2 đủ 24 buổi; APTIS B1 buổi 11–24; 12 phần nghe APTIS B1 (buổi 4, 5, 6, 8, 9, 10) đã có file nghe. Thêm 15 lời giải cho câu APTIS B2 OLMS để trống.
+
+
+
 ## 23/12/2026 (khuya)
 
 (Chạy tay. OLMS không có bài mới; dọn lại toàn bộ theo luật mới: giữ đủ chữ màu, phiên âm, lưu ý, tiêu chí, dẫn chứng.)

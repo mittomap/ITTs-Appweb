@@ -12,8 +12,9 @@ Anh chốt: nội dung khóa học trên app lấy từ OLMS, nơi học thuật
 | VSTEP B1 | 27/27 buổi (buổi 26 Full Mock 2, buổi 27 Full Mock 3) | |
 | APTIS A2 | 24/24 buổi | |
 | VSTEP B2 | buổi 1–30 (buổi 18 là Mock 1, buổi 30 là Mock 2) | buổi 31–36 (OLMS chưa nhập tới; nhập tới đâu công cụ tự đưa lên tới đó) |
-| APTIS B1 | buổi 1–10 (buổi 7 là Mini Test 1) | buổi 11–24 (OLMS chưa nhập tới) |
-| APTIS B1 Fast Track, B2 | chưa có trên OLMS | toàn bộ |
+| APTIS B1 | 24/24 buổi | |
+| APTIS B2 | 24/24 buổi (6 phần nghe ở buổi 1, 3, 4, 5, 6, 8 chờ file nghe) | |
+| APTIS B1 Fast Track | chưa có trên OLMS | toàn bộ |
 
 Ngoài buổi học: đề Đọc, Nghe của OLMS thành **bài về nhà** (phần `homework` cuối buổi: 23 buổi B1, 32 buổi B2; buổi kiểm tra không có) và **32 đề luyện** `src/js/data/practice-olms.js`. Tên buổi, trọng tâm, bảng Tự đánh giá của B1 ở `scripts/olms/ten-buoi.json`; các khóa khác giữ của app.
 
@@ -68,7 +69,7 @@ Không ghi tài khoản, cookie, dữ liệu thô của OLMS vào repo, nhật k
 
 **Bài nghe thiếu file:** phần nghe có trang "Trước khi nghe" mà OLMS chưa có file nghe thì công cụ chưa đưa lên app, nhật ký ghi "chưa có file nghe trên OLMS"; các phần sau tự đánh số lại. OLMS có file thì lượt sau tự lên. Trang chỉ có lời thoại trong lời giải thì app đọc bằng giọng máy.
 
-**Còn thiếu ở đợt 22/12 tối:** file nghe của 12 phần nghe APTIS B1 (buổi 4, 5, 6, 8, 9, 10, mỗi buổi 2 phần); file nghe trang phát âm buổi 3, buổi 4 và Strategy buổi 4; tranh APTIS B1 buổi 2 (sắp xếp bài tả ảnh), buổi 10 (Strategy Speaking Part 2); tranh Pre-VSTEP buổi 7 (Spot the differences).
+**Còn thiếu (sáng 23/12):** file nghe hoạt động 2 của 6 phần nghe APTIS B2 (buổi 1, 3, 4, 5, 6, 8; phần tự lên khi OLMS có file; 12 phần nghe APTIS B1 đã có file và đã lên); file nghe trang phát âm buổi 3, buổi 4 và Strategy buổi 4; tranh APTIS B1 buổi 2 (sắp xếp bài tả ảnh), buổi 10 (Strategy Speaking Part 2); tranh Pre-VSTEP buổi 7 (Spot the differences).
 
 **Học thuật cần bổ sung trên OLMS** (bộ chuyển đang bỏ 14 trang vì đề nhắc tranh hoặc file nghe mà không có): VSTEP B1 buổi 13 (Nghe, luyện đề), buổi 14 (Nghe); APTIS A2 buổi 1, 2, 3, 4, 7, 9, 14 (tranh, file nghe). Ngoài ra: đa số file nghe chưa có lời thoại; một số bài Viết, Nói chưa có bài mẫu; khoảng 38 câu "Lỗi hay mắc" có phương án để lộ đáp án.
 File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ hay khóa quyền xem thì app mất tiếng, mất hình.

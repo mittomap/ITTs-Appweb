@@ -72,7 +72,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Giới hạn:** nút Xuất bản vẫn tải file, người quản trị tự chép lên (docs/04). Đếm đơn chờ cần máy chủ đơn đã kết nối.
 
 ### 1. Khóa học, buổi, phần
-- **Từ 22/12/2026, nội dung lấy từ OLMS** (Pre-VSTEP, VSTEP B1, APTIS A2 đủ buổi; VSTEP B2 buổi 1–30; APTIS B1 buổi 1–10), **tự cập nhật mỗi sáng** bằng GitHub Actions: cách chạy, luật gộp, bảng khóa ở docs/06 mục "Nội dung lấy từ OLMS". Buổi OLMS không theo khuôn 5 phần mà theo tài liệu lớp (Mini-test, Reading, Grammar, Pronunciation, Listening, Exam practice, Bài về nhà...). Giao diện kèm theo:
+- **Từ 22/12/2026, nội dung lấy từ OLMS** (Pre-VSTEP, VSTEP B1, APTIS A2, B1, B2 đủ buổi; VSTEP B2 buổi 1–30), **tự cập nhật mỗi sáng** bằng GitHub Actions: cách chạy, luật gộp, bảng khóa ở docs/06 mục "Nội dung lấy từ OLMS". Buổi OLMS không theo khuôn 5 phần mà theo tài liệu lớp (Mini-test, Reading, Grammar, Pronunciation, Listening, Exam practice, Bài về nhà...). Giao diện kèm theo:
   - **Chấm câu tự gõ:** không phân biệt hoa thường, dấu câu, viết tắt, 7.30 / 7:30, và gõ tên tiếng Việt không dấu cũng đúng (Da Lat = Đà Lạt).
   - **Trang nhiều câu** (`passage` có `qs`): qua khi đúng từ `RULES.setPass` (70%); câu con sai vẫn vào Sổ câu sai ("Sai câu 2, 5"), màn kết quả không khen như đúng hết (`UI_TEXT.lsSome`). Nút Kiểm tra ghi "Còn n câu chưa làm" (`lsLeft`).
   - **Bài giảng dạng chữ** (`plain`, `src/js/rich.js`): nhãn Bài giảng, nút "Đã đọc xong"; phần Grammar có bài giảng thì hiện ở Sổ ngữ pháp (`notes.js`).
