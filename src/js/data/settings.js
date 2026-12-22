@@ -36,6 +36,9 @@
     tvPass: 60, /* % câu trên mạch chính trả lời đúng ngay lần đầu để tính video là đạt (câu trong đoạn giảng lại không tính) */
     tvOkSecs: 6, /* trả lời đúng: sau bao nhiêu giây video tự chạy tiếp (0 = chờ học viên bấm) */
     tvNoSecs: 0, /* trả lời sai: 0 = chờ học viên đọc giải thích rồi bấm Xem tiếp */
+    tvCueSecs: 4, /* báo trước điểm chạm mấy giây (0 = không báo) */
+    tvBeat: 0.8, /* video dừng xong nghỉ mấy giây rồi câu hỏi mới lên */
+    tvBackSecs: 0, /* trả lời xong, video lùi lại mấy giây rồi chạy tiếp. Anh chốt 0: thầy đã ngừng một nhịp trước câu hỏi, chạy tiếp đúng chỗ dừng */
     tvLoop: 3, /* xem lại một đoạn tối đa mấy lần vì trả lời sai, quá số này thì video đi tiếp */
     /* Khách (chưa đăng nhập, src/js/auth.js): số đề Luyện tập (mỗi kỳ thi, mỗi đề một kỹ năng khác nhau) và số đề Thi thử mỗi kỳ thi được làm thử; còn lại hiện ổ khóa (anh 18/12/2026: chỉ mở 1-2 chỗ) */
     guestPractice: 2,
@@ -702,7 +705,7 @@
     appPart: 'trên app', /* nhãn đi kèm số phút phần học trên app của một buổi, ở khóa tính cố định thời lượng buổi (Lộ trình, danh sách buổi trong bài học) */
     /* Video tương tác (src/js/views/tvideo.js) */
     tvIntro: 'Video dừng ở câu hỏi, bạn trả lời rồi video chạy tiếp theo câu trả lời.', tvStart: 'Bắt đầu xem', tvResume: 'Xem tiếp', tvLen: 'Khoảng {phut} phút · có câu hỏi xen giữa', tvPaused: 'Video đang dừng', tvTap: 'Chạm vào video để phát',
-    tvSeg: 'Đoạn {n}', tvDone: 'Đã trả lời {n} câu', tvQ: 'Câu {n}', tvAskL: 'Câu hỏi trong video', tvSend: 'Trả lời', tvReplay: 'Xem lại đoạn này', tvOk: 'Đúng rồi', tvNo: 'Chưa đúng', tvAns: 'Đáp án: {a}', tvYou: 'Bạn chọn: {a}',
+    tvSeg: 'Đoạn {n}', tvCue: 'Sắp tới câu {n}', tvCueStop: 'Dừng một chút, tới câu {n}', tvCueX: 'Sắp có câu hỏi', tvQx: 'Câu luyện thêm', tvHome: 'Về chỗ đang học', tvCnt: '{n}/{t} câu', tvMark: 'Câu {n}, phút {t}', tvMarkGo: 'Bấm để xem lại đoạn này', tvQ: 'Câu {n}', tvAskL: 'Câu hỏi trong video', tvSend: 'Trả lời', tvReplay: 'Xem lại đoạn này', tvOk: 'Đúng rồi', tvNo: 'Chưa đúng', tvAns: 'Đáp án: {a}', tvYou: 'Bạn chọn: {a}',
     tvNext: 'Xem tiếp', tvAgain: 'Xem lại đoạn này', tvToEnd: 'Xem kết quả', tvNextIs: 'Tiếp theo: {ten}', tvHold: 'Dừng để đọc', tvHint: 'Xem lại đoạn này rồi thử lần nữa. Kết quả tính theo lần trả lời đầu, nên bạn cứ thử thoải mái.', tvSkip: 'Đi tiếp', tvAnsLock: 'Đáp án mở khi bạn xem xong video.', tvRv: 'Ôn xong video!', tvRvX: 'Kết quả ghi nhận vẫn là lần làm đầu.', tvFoot: 'Xem hết video để ghi nhận kết quả', tvNoAsk: 'Bạn đã xem hết video.', tvWatchAgain: 'Xem lại video từ đầu',
     tvPlay: 'Phát', tvPause: 'Tạm dừng', tvBack: 'Lùi 10 giây', tvRate: 'Tốc độ phát',
     tvNoneT: 'Video đang được cập nhật', tvNoneX: 'Bài này chưa có video. Bạn bấm Bỏ qua để làm hoạt động khác trước, video xong sẽ hiện ở đây.',
