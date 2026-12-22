@@ -95,11 +95,12 @@
           I('Mở toàn bộ khóa', 'Mở hết buổi và phần, không hỏi lại nữa. Tắt lại được bằng công tắc Mở khóa toàn bộ trong buổi học.', 'text:Mở toàn bộ buổi')
         ], 'Học vượt vẫn tính tiến độ bình thường, nhưng học lần lượt giúp bạn không hổng kiến thức.', '#/khoa-hoc/vstep-b1'),
       P(H, 'Khóa học và buổi học', 'video-toeic', 'Khóa TOEIC: học bằng video tương tác',
-        'Video dừng ở chỗ có câu hỏi, câu hỏi trượt lên ngay dưới. Bạn trả lời xong, video chạy tiếp theo câu trả lời đó: sai chỗ nào có đoạn giảng lại chỗ đó.', [
-          I('Bắt đầu xem', 'Bấm vào video để phát. Nút tạm dừng, lùi 10 giây và tốc độ nằm ngay dưới video.', 'css:.tv-vid'),
+        'Gần tới câu hỏi, dưới video có dòng báo trước. Video dừng, câu hỏi trượt lên. Bạn trả lời xong, video chạy tiếp theo câu trả lời đó: sai chỗ nào có đoạn giảng lại chỗ đó.', [
+          I('Bắt đầu xem', 'Bấm vào video để phát. Nút tạm dừng, lùi 10 giây và tốc độ nằm dưới thanh hành trình.', 'css:.tv-vid'),
+          I('Thanh hành trình', 'Mỗi chấm là một câu hỏi. Câu đã trả lời thì bấm vào chấm để xem lại đoạn đó, xem xong app đưa bạn về chỗ đang học.', 'css:.tv-line'),
           I('Đang xem đoạn nào', 'Tên đoạn và ghi chú ngắn. Không mở được YouTube thì đọc ghi chú rồi trả lời câu hỏi vẫn được.', 'css:.tv-dock'),
           I('Bỏ qua', 'Làm hoạt động khác trước, quay lại sau app nhớ chỗ đang xem dở.', 'css:.foot .btn')
-        ], 'Kết quả tính theo lần trả lời đầu. Câu trong đoạn giảng lại chỉ để luyện thêm. Xem lại video để ôn thì kết quả cũ vẫn giữ.', '#/khoa-hoc/toeic-450/buoi-1'),
+        ], 'Kết quả tính theo lần trả lời đầu. Câu trong đoạn giảng lại chỉ để luyện thêm. Xem lại video để ôn thì kết quả cũ vẫn giữ.', '#/khoa-hoc/toeic-450/buoi-1/phan-2'),
       P(H, 'Khóa học và buổi học', 'hoc-mot-buoi', 'Học một buổi: từng phần, từng hoạt động',
         'Buổi VSTEP, APTIS có 5 phần: Vocabulary, Noticing, Grammar, Practice và phần kỳ thi; buổi TOEIC gồm video tương tác và bài luyện. Mỗi trang đúng một hoạt động, làm xong bấm Tiếp tục.', [
           I('Danh sách buổi và phần', 'Buổi và phần của khóa, chấm màu cho biết đang làm, đúng, sai, chưa làm. Bấm để chuyển phần.', 'lesson-nav'),

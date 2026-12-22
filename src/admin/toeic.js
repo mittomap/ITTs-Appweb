@@ -16,7 +16,7 @@
     /* Mã đoạn không dùng lại mã đã xóa: tiến độ học viên gắn với mã này */
     const newId = (S) => { let n = Date.now(); while (S.some((g) => g.id === 'd' + n.toString(36))) n++; return 'd' + n.toString(36); };
     const blankAsk = (k) => !k || !(String(k.p || '').trim() || String(k.s || '').trim() || (k.opts || []).some((x) => String(x).trim()));
-    let open = null, openKey = '', scrollTo = null;
+    let open = null, openKey = '', scrollTo = null, curP = null;
 
     /* ---------- Vẽ form ---------- */
     const segName = (S, i) => (i + 1) + '. ' + (S[i].name || 'Đoạn ' + (i + 1));
@@ -67,13 +67,13 @@
     }
 
     function form(p, q) {
-      const S = q.segs = Array.isArray(q.segs) ? q.segs : [], key = J(p) + (q.id || '');
+      curP = p; const S = q.segs = Array.isArray(q.segs) ? q.segs : [], key = J(p) + (q.id || '');
       if (openKey !== key) { openKey = key; open = S.length && S.length < 4 ? S[0].id : null; }
       setTimeout(() => { paintNow(); if (scrollTo) { const el = document.querySelector(`.st-tvs[data-tvid="${CSS.escape(scrollTo)}"]`); scrollTo = null; if (el) el.scrollIntoView({ block: 'start' }); } }, 0);
       const askN = S.filter((g) => g.ask).length;
       return X.card('Video', X.text(p.concat('p'), 'Tên bài', { wide: true, ph: 'Ví dụ: Từ loại theo vị trí trong câu Part 5' }) + linkF(p.concat('src'), 'Link YouTube')
-          + `<div class="st-addons wide"><button type="button" class="st-btn pri" data-tva="panel" data-sp="${PA(p)}">${I.eye} Mở video để lấy mốc</button></div>`)
-        + X.card(`Các đoạn <small>· ${S.length} đoạn, ${askN} câu hỏi</small>`, `<p class="st-hint wide">Mỗi đoạn là một khúc của video, từ giờ bắt đầu tới giờ dừng. Hết đoạn, video dừng và câu hỏi trượt lên. Bài giảng lại cho người trả lời sai cũng là một đoạn, chỉ ai sai mới được đưa tới.</p>
+          + `<div class="st-addons wide"><button type="button" class="st-btn pri" data-tva="panel" data-sp="${PA(p)}">${I.eye} Mở video, đặt điểm chạm</button></div>`)
+        + X.card(`Các điểm chạm <small>· ${askN} câu hỏi, ${S.length} đoạn</small>`, `<p class="st-hint wide">Cả bài là một video dài. Mở video, tới chỗ muốn hỏi thì bấm <b>Thêm điểm chạm ở đây</b>: video sẽ dừng đúng chỗ đó, hỏi, rồi chạy tiếp. Mỗi điểm chạm là một dòng dưới đây; trả lời sai thì mặc định vẫn chạy tiếp, muốn xem lại hay sang chỗ khác thì đổi ở từng dòng.</p>
             <div class="st-tvl" data-dnd="${PA(p.concat('segs'))}">${S.map((g, i) => segHTML(p, q, S, i)).join('') || '<p class="st-empty">Chưa có đoạn nào.</p>'}</div>
             <div class="st-addons wide"><button type="button" class="st-chip" data-tva="add" data-sp="${PA(p)}">${I.plus} Thêm đoạn</button><button type="button" class="st-chip" data-tva="paste" data-sp="${PA(p)}">${I.paste} Dán danh sách đoạn</button></div>`)
         + X.card('Sau khi xem xong', X.exF(p));
@@ -94,7 +94,7 @@
       closeP();
       const el = document.createElement('section'); el.className = 'st-tvp'; el.setAttribute('aria-label', 'Khung lấy mốc video');
       el.innerHTML = `<header><b>Lấy mốc</b><span class="st-tvc mono" aria-live="off">…</span><button type="button" class="st-ib" data-tvp="min" aria-label="Thu gọn hoặc mở rộng khung video" title="Thu gọn, mở rộng">${I.chevd}</button><button type="button" class="st-ib" data-tvp="close" aria-label="Đóng khung video">${I.x}</button></header><div class="st-tvv"></div><p class="st-tvm" hidden></p>
-        <footer><button type="button" class="st-btn ghost sm" data-tvp="-5">−5 giây</button><button type="button" class="st-btn ghost sm" data-tvp="-1">−1</button><button type="button" class="st-btn pri sm" data-tvp="toggle">Phát, dừng</button><button type="button" class="st-btn ghost sm" data-tvp="1">+1</button><button type="button" class="st-btn ghost sm" data-tvp="5">+5 giây</button></footer>`;
+        <footer><button type="button" class="st-btn ghost sm" data-tvp="-5">−5 giây</button><button type="button" class="st-btn ghost sm" data-tvp="-1">−1</button><button type="button" class="st-btn pri sm" data-tvp="toggle">Phát, dừng</button><button type="button" class="st-btn ghost sm" data-tvp="1">+1</button><button type="button" class="st-btn ghost sm" data-tvp="5">+5 giây</button><button type="button" class="st-btn pri sm st-tvcut" data-tvp="cut">${I.plus} Thêm điểm chạm ở đây</button></footer>`;
       document.body.appendChild(el);
       const me = P = { el, key: src.key, stop: stop || 0, playing: false, ready: false, pl: null, tm: 0, bad: false };
       const msg = (t) => { const m = el.querySelector('.st-tvm'); m.textContent = t; m.hidden = !t; };
@@ -102,8 +102,20 @@
         err(c) { me.bad = true; me.ready = false; me.playing = false; msg([101, 150].includes(c) ? 'Chủ video đang tắt nhúng. Vào YouTube Studio, mở video, bật “Cho phép nhúng” rồi thử lại.' : [2, 100].includes(c) ? 'Video không tồn tại, đã gỡ hoặc đang để Riêng tư. Đổi sang Không công khai hoặc Công khai.' : 'Không mở được video (mã ' + c + ').'); } }, src, { controls: 1 });
       me.pl.open(src, at || 0).then(() => { if (!me.bad) me.ready = true; }, () => { me.bad = true; msg('Không tải được YouTube. Kiểm tra mạng rồi mở lại khung này. Vẫn gõ tay được giờ, ví dụ 1:24.'); });
       me.tm = setInterval(() => { if (P !== me) return clearInterval(me.tm); if (!document.querySelector('.st-tvl')) return closeP(); if (me.stop && me.playing && nowT() >= me.stop - 0.1) { me.stop = 0; me.pl.pause(); } paintNow(); }, 200);
-      el.addEventListener('click', (e) => { const b = e.target.closest('[data-tvp]'); if (!b) return; const a = b.dataset.tvp; if (a === 'close') return closeP(); if (a === 'min') return el.classList.toggle('min'); me.stop = 0; if (a === 'toggle') { if (me.playing) me.pl.pause(); else me.pl.play(); } else { me.pl.seek(Math.max(0, me.pl.time() + +a)); setTimeout(paintNow, 120); } });
+      el.addEventListener('click', (e) => { const b = e.target.closest('[data-tvp]'); if (!b) return; const a = b.dataset.tvp; if (a === 'close') return closeP(); if (a === 'min') return el.classList.toggle('min'); me.stop = 0; if (a === 'cut') return cut(); if (a === 'toggle') { if (me.playing) me.pl.pause(); else me.pl.play(); } else { me.pl.seek(Math.max(0, me.pl.time() + +a)); setTimeout(paintNow, 120); } });
       return me;
+    }
+
+    /* Thêm điểm chạm ở giờ đang xem: chia đoạn chứa giờ đó làm hai, đoạn trước dừng ở đây và có câu hỏi, đoạn sau chạy tiếp từ chính chỗ này */
+    function cut() {
+      const q = curP && gv(curP), S = q && q.segs; if (!S || !P || !P.ready) return X.toast('Đợi video mở xong rồi bấm lại.');
+      const t = Math.round(nowT() * 10) / 10, same = S.filter((g) => (tv.srcOf(q, g) || {}).key === P.key);
+      if (same.some((g) => g.ask && Math.abs((+g.to || -9) - t) < 1)) return X.toast('Đã có điểm chạm ở ' + clock(t) + '.');
+      P.pl.pause(); X.snap(); const ng = { id: newId(S), name: '', note: '', from: 0, to: t, ask: X.SUBTPL('mc') };
+      const g = same.find((x) => t > (+x.from || 0) + 0.5 && (!(+x.to > 0) || t < +x.to - 0.5));
+      if (g) { ng.from = +g.from || 0; ng.name = g.name; ng.note = g.note; g.name = ''; g.note = ''; g.from = t; if (g.src) ng.src = g.src; S.forEach((x) => { ['goOk', 'goNo', 'next'].forEach((f) => { if (x[f] === g.id) x[f] = ng.id; }); if (Array.isArray(x.goBy)) x.goBy = x.goBy.map((y) => (y === g.id ? ng.id : y)); }); S.splice(S.indexOf(g), 0, ng); }
+      else { const l = same[same.length - 1]; ng.from = l ? Math.min(+l.to || 0, t) : 0; S.push(ng); }
+      open = ng.id; scrollTo = ng.id; X.changed(true); X.toast('Đã thêm điểm chạm ở ' + clock(t) + '. Soạn câu hỏi ở bên trái, rồi phát tiếp tới chỗ sau.');
     }
 
     /* ---------- Ghi giờ ---------- */
@@ -158,7 +170,7 @@
 
     return {
       form,
-      tpl: () => ({ kind: 'tvideo', instr: 'Xem video và trả lời câu hỏi khi video dừng.', p: '', src: '', segs: [{ id: 'd1', name: '', note: '', from: 0, to: 0, ask: X.SUBTPL('mc') }, { id: 'd2', name: '', note: '', from: 0, to: 0 }], ex: '' }),
+      tpl: () => ({ kind: 'tvideo', instr: 'Xem video và trả lời câu hỏi khi video dừng.', p: '', src: '', segs: [{ id: 'd1', name: '', note: '', from: 0, to: 0 }], ex: '' }),
       /* Giữ dữ liệu khớp sau mỗi lần sửa */
       fix(q) { (q.segs || []).forEach((g) => { if (!g) return; if (g.ask) { X.fixPage(g.ask); const n = g.ask.kind === 'tf' ? 2 : g.ask.kind === 'mc' ? (g.ask.opts || []).length : 0; if (Array.isArray(g.goBy)) { if (!n) delete g.goBy; else g.goBy.length > n && (g.goBy.length = n); } } }); },
       /* Phương án bị xóa / đổi chỗ thì đường rẽ của phương án đó đi theo */
