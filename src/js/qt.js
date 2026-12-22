@@ -61,7 +61,8 @@
   const TV = () => (root.App && root.App.tv) || (typeof require === 'function' ? require('./views/tvideo.js') : null);
 
   const blank = (x) => x == null || !String(x).trim();
-  const norm = (x) => String(x == null ? '' : x).trim().toLowerCase().replace(/[’‘`]/g, "'").replace(/[“”]/g, '"').replace(/[.?!,;:"]/g, '').replace(/\s+/g, ' ');
+  /* 40,000 = 40.000 = 40000; 9:30 = 9.30 nhưng khác 930, 2.5 khác 25 */
+  const norm = (x) => String(x == null ? '' : x).trim().toLowerCase().replace(/[’‘`]/g, "'").replace(/[“”]/g, '"').replace(/(\d)[.,](?=\d{3}(?!\d))/g, '$1').replace(/(\d)[.,:](?=\d)/g, '$1~').replace(/[.?!,;:"]/g, '').replace(/\s+/g, ' ');
   const arr = (v) => (Array.isArray(v) ? v : v == null || v === '' ? [] : [v]);
   const strs = (v) => arr(v).map((x) => String(x == null ? '' : x).trim()).filter(Boolean);
   /* Xáo trộn cố định theo nội dung: cùng câu thì cùng thứ tự trên mọi máy */

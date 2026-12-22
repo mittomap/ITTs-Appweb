@@ -6,7 +6,7 @@
   A.qxStudio = function (X) {
     const { esc, gv, sv, PA, I, J, text, num, sel, list, grid, addon, audioF, ttsBar, exF } = X;
     const tpl = {
-      tn: () => ({ kind: 'tn', instr: 'Đọc bài rồi chọn True, False hoặc Not Given.', p: 'Mệnh đề này đúng, sai hay không có thông tin?', s: '', set: 'tf', a: 0, ex: '' }),
+      tn: () => ({ kind: 'tn', instr: 'Đọc bài rồi chọn True, False hoặc Not Given.', p: 'Mệnh đề này đúng, sai hay không có thông tin?', s: '', set: 'tf', a: -1, ex: '' }),
       lm: () => ({ kind: 'lm', instr: 'Chọn mục A, B, C phù hợp với từng câu.', p: '', list: ['', '', ''], items: [['', -1], ['', -1]], ex: '' }),
       tb: () => ({ kind: 'tb', instr: 'Điền vào chỗ trống trong bảng.', p: 'Hoàn thành bảng', look: 'table', title: '', head: ['', ''], rows: [['', '']], blanks: [], ex: '' }),
       lb: () => ({ kind: 'lb', instr: 'Nhìn hình rồi điền tên cho từng số.', p: 'Điền nhãn trên hình', pic: '', pins: [], dist: [], ex: '' }),
@@ -36,7 +36,7 @@
       const media = sub ? '' : (has('audio') ? audioF(p, 'Đoạn nghe kèm đề (lời đọc)') : `<div class="st-addons wide">${addon(p, 'audio', 'Đoạn nghe', '')}</div>`);
       const secs = num(p.concat('prep'), 'Chuẩn bị', { suf: 'giây', hint: '0 = nói ngay' }) + num(p.concat('lim'), k === 'rd' ? 'Thời gian đọc' : 'Thời gian nói', { suf: 'giây' });
       if (k === 'tn') return ask + (has('ctx') ? text(p.concat('ctx'), 'Đoạn ngắn cho sẵn', { wide: true, area: true, rows: 3, drop: true }) : sub ? '' : `<div class="st-addons wide">${addon(p, 'ctx', 'Đoạn ngắn cho sẵn', '')}</div>`) + text(p.concat('s'), 'Mệnh đề cần xét', { wide: true, area: true, rows: 2 })
-        + sel(p.concat('set'), 'Bộ lựa chọn', [['tf', 'True / False / Not Given'], ['yn', 'Yes / No / Not Given']], { hint: 'Yes / No dùng khi hỏi ý kiến của tác giả.' }) + sel(p.concat('a'), 'Đáp án đúng', pg.set === 'yn' ? [[0, 'Yes (Có)'], [1, 'No (Không)'], [2, 'Not Given (Không có thông tin)']] : [[0, 'True (Đúng)'], [1, 'False (Sai)'], [2, 'Not Given (Không có thông tin)']], { ty: 'n' }) + exF(p);
+        + sel(p.concat('set'), 'Bộ lựa chọn', [['tf', 'True / False / Not Given'], ['yn', 'Yes / No / Not Given']], { hint: 'Yes / No dùng khi hỏi ý kiến của tác giả.' }) + sel(p.concat('a'), 'Đáp án đúng', pg.set === 'yn' ? [[-1, 'Chọn…'], [0, 'Yes (Có)'], [1, 'No (Không)'], [2, 'Not Given (Không có thông tin)']] : [[-1, 'Chọn…'], [0, 'True (Đúng)'], [1, 'False (Sai)'], [2, 'Not Given (Không có thông tin)']], { ty: 'n' }) + exF(p);
       if (k === 'lm') {
         const L = pg.list || [];
         return ask + list(p.concat('list'), 'Danh sách dùng chung', { letters: true, add: 'Thêm mục', help: '· có thể để thừa mục làm phương án gây nhiễu' })

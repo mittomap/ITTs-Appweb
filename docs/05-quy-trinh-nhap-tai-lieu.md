@@ -69,7 +69,7 @@ Bộ phận học thuật gọi các dạng bài là **Question template**. App 
 | DESCRIBE_PICTURE | `pic` | Tả tranh | `pics`: 1 hoặc 2 tranh, `q`: yêu cầu, `prep`, `lim`: giây, `checks`, `sample` |
 | READ_ALOUD | `rd` | Đọc đoạn văn | `s`: đoạn văn, `prep`, `lim`: giây, `audio`: giọng mẫu riêng, `checks` |
 
-**Đối chiếu với OLMS** (xem ngày 22/12/2026, chỉ đọc; tài khoản xem được đề VSTEP, bài học online và đề IELTS, mục đề APTIS và TOEIC đang trống):
+**Đối chiếu với OLMS** (xem ngày 22/12/2026, chỉ đọc; tài khoản xem được đề VSTEP, bài học online và đề IELTS, mục đề APTIS và TOEIC đang trống). Danh sách lấy từ mã trang làm bài của OLMS nên gồm cả khối chưa có đề nào dùng. OLMS thêm khối mới thì thêm vào bảng này:
 
 | Tên khối trên OLMS | Dạng trong app |
 |---|---|
@@ -83,7 +83,7 @@ Bộ phận học thuật gọi các dạng bài là **Question template**. App 
 | trueFalseNotGiven, yesNoNotGiven | `tn` |
 | matchingHeading, matchingParagraphInfo, matchingSentenceEnding | `lm` |
 | tableCompletion, flowChartCompletion | `tb` |
-| digramCompletion (diagram) | `lb` |
+| digramCompletion (diagram) | `lb`; sơ đồ toàn chữ thì `tb` kiểu các bước |
 | aptisWritingPart1, 3, 4 | `mw` (Part 2: `write`) |
 | speakingVstepAptis | `speak` |
 | describePicture | `pic` |
@@ -117,7 +117,7 @@ Trình soạn › dải câu của một phần › **Nhập nhiều câu** › 
 | Từ gây nhiễu | Cách nhau bằng `\|`; DROPDOWN: lựa chọn sai của từng ô |
 | Giải thích, Lời đọc, Đoạn | Như các mục trên |
 
-8 dạng thêm: file mẫu CSV (nút tải trong Nhập nhiều câu) có một dòng ví dụ cho từng dạng, chép dòng đó rồi sửa chữ. IMAGE_LABEL phải đặt số lên hình nên chỉ soạn trong trình soạn.
+8 dạng thêm: file mẫu CSV (nút tải trong Nhập nhiều câu) có một dòng ví dụ cho từng dạng, chép dòng đó rồi sửa chữ. LIST_MATCHING thêm cột tới L (12 mục); SENTENCE_ORDERING tách câu bằng ` / ` có khoảng trắng hai bên; DESCRIBE_PICTURE, READ_ALOUD ghi giờ ở cột Cách viết khác dạng `45 \| 30` (giây chuẩn bị, giây nói). IMAGE_LABEL phải đặt số lên hình nên chỉ soạn trong trình soạn.
 
 Nhập được cả file JSON theo đặc tả backend (`question_type`, `prompt_text`, `audio_url`, `payload`, `explanation`, `parent_id`).
 

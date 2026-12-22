@@ -5,6 +5,17 @@
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/';
 let fail = 0; const ok = (c, n, x) => { if (!c) fail++; console.log((c ? 'ok   ' : 'FAIL ') + n + (c || x === undefined ? '' : '  ·  ' + JSON.stringify(x))); };
+/* Chấm số và nhập từ Excel (chạy ngay trong Node) */
+const Q = require('../src/js/qt.js'), I = require('../src/admin/import-parse.js');
+ok(!Q.okText('25', '2.5', []) && !Q.okText('930', '9:30', []) && Q.okText('9.30', '9:30', []) && Q.okText('40.000', '40,000', []) && Q.okText('40000', '40,000', []), 'chấm số: 2.5 khác 25, 9.30 = 9:30, 40.000 = 40,000');
+{
+  const row = (o) => I.convert(I.rowsToItems([['Question template', 'Câu hỏi', 'Câu / đoạn chữ', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'Đáp án', 'Cách viết khác'], o])[0], 'page');
+  const L = ['a1', 'b1', 'c1', 'd1', 'e1', 'f1', 'g1', 'h1'], E = (q) => { const e = Q.err(q, true); return Array.isArray(e) ? e : e ? [e] : []; };
+  let q = row(['LIST_MATCHING', 'p', 'x\ny', ...L, 'G; H', '']); ok(q && q.list.length === 8 && q.items[1][1] === 7 && !q.reuse, 'Excel: ghép danh sách 8 mục', q);
+  q = row(['TRUE_FALSE_NOT_GIVEN', 'p', 'x', '', '', '', '', '', '', '', '', 'Ture', '']); ok(E(q).length > 0, 'Excel: đáp án gõ sai thì báo lỗi, không thành Not Given', q);
+  q = row(['SENTENCE_ORDERING', 'p', '', '', '', '', '', '', '', '', '', 'He works 24/7. / Then he left. / End.', '']); ok(q && q.items.length === 3, 'Excel: 24/7 không bị cắt câu', q);
+  q = row(['DESCRIBE_PICTURE', 'p', 'Describe.', 'office', '', '', '', '', '', '', '', 'Sample.', '45 | 30']); ok(q && q.prep === 45 && q.lim === 30, 'Excel: đặt giờ cho Tả tranh', q);
+}
 (async () => {
   const b = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
   const open = async (w, h, mic) => {

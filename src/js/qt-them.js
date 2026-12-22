@@ -29,7 +29,7 @@
     /* ---------- Đúng / Sai / Không có thông tin ---------- */
     const TN = { tf: [['True', 'Đúng'], ['False', 'Sai'], ['Not Given', 'Không có thông tin']], yn: [['Yes', 'Có'], ['No', 'Không'], ['Not Given', 'Không có thông tin']] };
     const tnSet = (q) => TN[q.set === 'yn' ? 'yn' : 'tf'], tnName = (q, i) => { const x = tnSet(q)[i]; return x ? `${x[0]} (${x[1]})` : ''; };
-    const tnVal = (v) => (typeof v === 'number' ? v : /^(t|true|y|yes|đúng|dung|có|co|a)$/i.test(String(v)) ? 0 : /^(f|false|n|no|sai|không|khong|b)$/i.test(String(v)) ? 1 : 2);
+    const tnVal = (v0) => { const v = String(v0 == null ? '' : v0).trim(); return /^(0|t|true|y|yes|đúng|dung|đ|có|co|a)$/i.test(v) ? 0 : /^(1|f|false|n|no|sai|s|không|khong|b)$/i.test(v) ? 1 : /^(2|c|ng|not[ _-]?given|k|kc|(không có|khong co)( thông tin| thong tin)?)$/i.test(v) ? 2 : -1; }; /* không hiểu thì -1: báo lỗi, không tự coi là Not Given */
 
     /* ---------- Ghép với danh sách ---------- */
     const cut = (t, n) => (String(t).length > n ? String(t).slice(0, n - 1).trim() + '…' : String(t));
@@ -49,12 +49,12 @@
     const offMic = (st) => { if (st) st.getTracks().forEach((t) => t.stop()); };
     function endRun(s, redraw) {
       const r = R; if (!r || r.s !== s) return;
-      R = null; clearInterval(r.t); s.ph = 'end'; s.left = 0;
+      R = null; clearInterval(r.t); s.spoke = s.ph === 'go' ? (r.lim || 45) - Math.max(0, s.left) : 0; s.ph = 'end'; s.left = 0;
       if (r.m && r.m.state === 'recording') { r.m.onstop = () => { offMic(r.st); if (s.url) URL.revokeObjectURL(s.url); s.url = URL.createObjectURL(new Blob(r.ch, { type: r.m.mimeType || 'audio/webm' })); if (redraw) redraw(); }; r.m.stop(); } else offMic(r.st);
       if (redraw) redraw();
     }
     function speakPhase(q, s, redraw) {
-      const r = R; root.App.tts.stop(); s.playing = false; /* giọng mẫu không lẫn vào bản ghi */ s.ph = 'go'; s.left = +q.lim || 45;
+      const r = R; root.App.tts.stop(); s.playing = false; /* giọng mẫu không lẫn vào bản ghi */ s.ph = 'go'; s.left = r.lim = +q.lim || 45;
       if (r.st && root.MediaRecorder) { try { r.ch = []; r.m = new root.MediaRecorder(r.st); r.m.ondataavailable = (e) => r.ch.push(e.data); r.m.start(); } catch (e) { r.m = null; } }
       if (!r.m) s.err = T('qxNoMic', 'Chưa ghi âm được trên máy này. Bạn cứ nói to theo đồng hồ rồi tự chấm.');
     }
@@ -62,8 +62,11 @@
       stopRun(); const A = root.App; A.tts.stop(); s.playing = false; s.err = '';
       const r = R = { s, t: null, st: null, ch: [], m: null };
       s.ph = 'ask';
+      let going = false;
       const go = () => {
         if (R !== r) return offMic(r.st);
+        if (going) return offMic(r.st); /* cho phép micro quá muộn: đang chạy không ghi âm rồi */
+        going = true;
         if (+q.prep > 0) { s.ph = 'prep'; s.left = +q.prep; } else speakPhase(q, s, redraw);
         r.t = setInterval(() => {
           s.left--; if (s.left > 0) { document.querySelectorAll('[data-qxclk]').forEach((e) => { e.textContent = A.fmt(s.left); e.classList.toggle('low', s.left <= 5); }); return; }
@@ -72,13 +75,15 @@
         redraw();
       };
       const md = root.navigator && root.navigator.mediaDevices;
-      if (md && md.getUserMedia && root.MediaRecorder) md.getUserMedia({ audio: true }).then((st) => { r.st = st; go(); }, go); else go();
+      if (md && md.getUserMedia && root.MediaRecorder) md.getUserMedia({ audio: true }).then((st) => { r.st = st; if (going) { offMic(st); r.st = null; } else go(); }, () => { if (!going) go(); });
+      else return go();
+      setTimeout(() => { if (R === r && !going) go(); }, 8000); /* bỏ lơ hộp hỏi quyền, trình duyệt trong app khác không trả lời: vẫn làm được bài */
     }
     function stopRun() { const r = R; R = null; if (!r) return; clearInterval(r.t); if (r.m && r.m.state === 'recording') { r.m.onstop = null; r.m.stop(); } offMic(r.st); r.s.ph = r.s.ph === 'go' ? 'end' : ''; }
     function recBar(q, s, c, qi) {
       const A = root.App, { icon, fmt } = A, ph = s.ph || '', lim = +q.lim || 45, prep = +q.prep || 0;
       const lbl = ph === 'ask' ? T('qxAsk', 'Đang mở micro…') : ph === 'prep' ? T('qxSkip', 'Nói luôn') : ph === 'go' ? T('qxStop', 'Dừng') : ph === 'end' ? T('qxAgain', 'Làm lại') : T('qxStart', 'Bắt đầu');
-      const hint = ph === 'ask' ? T('qxAskX', 'Trình duyệt hỏi quyền dùng micro thì bấm Cho phép.') : ph === 'prep' ? T('qxPrepX', 'Đang chuẩn bị, hết giờ app tự chuyển sang phần nói.') : ph === 'go' ? (s.err ? T('qxGoN', 'Bạn nói to nhé, đồng hồ đang chạy.') : T('qxGoX', 'Đang ghi âm, bạn nói to nhé.')) : ph === 'end' && s.err ? T('qxEndN', 'Hết giờ. Bạn tự chấm theo các ý dưới đây.') : ph === 'end' ? T('qxEndX', 'Nghe lại bài của bạn, tự chấm theo các ý dưới đây.') : prep ? T('qxIdleP', 'Có {a} chuẩn bị, rồi {b} để nói.', { a: fmt(prep), b: fmt(lim) }) : T('qxIdle', 'Bạn có {b} để nói.', { b: fmt(lim) });
+      const hint = ph === 'ask' ? T('qxAskX', 'Trình duyệt hỏi quyền dùng micro thì bấm Cho phép.') : ph === 'prep' ? T('qxPrepX', 'Đang chuẩn bị, hết giờ app tự chuyển sang phần nói.') : ph === 'go' ? (s.err ? T('qxGoN', 'Bạn nói to nhé, đồng hồ đang chạy.') : T('qxGoX', 'Đang ghi âm, bạn nói to nhé.')) : ph === 'end' && tooShort(q, s) ? T('qxShort', 'Bạn mới nói rất ngắn. Bấm Làm lại để nói tiếp nhé.') : ph === 'end' && s.err ? T('qxEndN', 'Hết giờ. Bạn tự chấm theo các ý dưới đây.') : ph === 'end' ? T('qxEndX', 'Nghe lại bài của bạn, tự chấm theo các ý dưới đây.') : prep ? T('qxIdleP', 'Có {a} chuẩn bị, rồi {b} để nói.', { a: fmt(prep), b: fmt(lim) }) : T('qxIdle', 'Bạn có {b} để nói.', { b: fmt(lim) });
       const au = s.url && ph !== 'go' && ph !== 'prep' ? `<audio class="qx-audio" controls src="${s.url}"></audio>` : '';
       if (c) return au; /* đã nộp: chỉ còn nghe lại */
       return `<div class="rec"><button class="btn btn-sm ${ph === 'go' ? 'b-dark' : ph === 'end' ? 'b-o' : 'b-r'}" ${at(qi, 'rrec')} ${c || ph === 'ask' ? 'disabled' : ''}>${icon.mic()} ${A.esc(lbl)}</button><span class="hint">${A.esc(hint)}</span><span class="clock${ph === 'go' && s.left <= 5 ? ' low' : ''}" ${ph === 'prep' || ph === 'go' ? 'data-qxclk' : ''} role="timer">${fmt(ph === 'prep' || ph === 'go' ? s.left : ph === 'end' ? 0 : prep || lim)}</span></div>
@@ -89,6 +94,8 @@
       if (d.qa === 'ck') { s.ck[+d.qv] = !s.ck[+d.qv]; return true; }
       return false;
     };
+    /* Dừng ngay khi vừa bắt đầu thì chưa tính là đã nói */
+    const tooShort = (q, s) => s.spoke != null && s.spoke < Math.min(5, (+q.lim || 45) / 3);
     const secErr = (q, e) => { if (!(+q.lim > 0)) e.push('chưa có thời gian nói'); };
 
     qt.ext([
@@ -98,16 +105,16 @@
         est: () => 10,
         err(q, e) { if (blank(q.s) && blank(q.p)) e.push('chưa có mệnh đề cần xét'); if (![0, 1, 2].includes(q.a)) e.push('chưa chọn đáp án đúng'); },
         body(q, s, o, qi) { const A = root.App, c = !!o.checked; return `<div class="opts qx-tn">${tnSet(q).map((x, i) => { const k = c ? (i === q.a ? 'good' : i === s.pick ? 'bad' : '') : i === s.pick ? 'sel' : ''; return `<button class="opt ${k}" ${at(qi, 'pick', i)} ${c ? 'disabled' : ''}><span class="key">${i === 0 ? A.icon.check(16) : i === 1 ? A.icon.x(16) : '?'}</span><span><b>${x[0]}</b> (${x[1]})</span></button>`; }).join('')}</div>`; },
-        toSpec(q, P) { P.statement = q.s || ''; if (q.ctx) P.context = q.ctx; P.answer_set = q.set === 'yn' ? 'yes_no' : 'true_false'; P.correct_answer = ['true', 'false', 'not_given'][q.a]; },
+        toSpec(q, P) { P.statement = q.s || ''; if (q.ctx) P.context = q.ctx; P.answer_set = q.set === 'yn' ? 'yes_no' : 'true_false'; P.correct_answer = ['true', 'false', 'not_given'][q.a] || ''; },
         fromSpec(P, out) { out.s = P.statement || ''; if (P.context) out.ctx = P.context; out.set = /yes/.test(P.answer_set || '') ? 'yn' : 'tf'; out.a = tnVal(P.correct_answer); } },
 
       { code: 'LIST_MATCHING', k: 'lm', name: 'Ghép với danh sách', phase: 3, sub: true, tone: 't-amb', desc: 'Một danh sách A, B, C... dùng chung cho nhiều câu: ghép tiêu đề với đoạn, người nói với ý kiến, nửa câu đầu với nửa câu cuối. Có thể có mục thừa.',
         migrate(q) { q.list = arr(q.list).map(String); q.items = arr(q.items).map((x) => (Array.isArray(x) ? [String(x[0] == null ? '' : x[0]), Number.isFinite(+x[1]) ? +x[1] : -1] : [String(x), -1])); },
-        done: (q, s) => q.items.every((x, i) => s.vals[i] != null && s.vals[i] !== ''), grade: (q, s) => q.items.every((x, i) => s.vals[i] !== '' && +s.vals[i] === x[1]),
+        done: (q, s) => q.items.every((x, i) => s.vals[i] != null && s.vals[i] !== ''), grade: (q, s) => q.items.every((x, i) => s.vals[i] != null && s.vals[i] !== '' && +s.vals[i] === x[1]),
         partial: (q, s) => ({ right: q.items.filter((x, i) => s.vals[i] != null && s.vals[i] !== '' && +s.vals[i] === x[1]).length, total: q.items.length }),
         answer: (q) => lmText(q, (x) => x[1]), user: (q, s) => lmText(q, (x, i) => (s.vals[i] == null || s.vals[i] === '' ? -1 : +s.vals[i])),
         est: (q) => q.items.length * 14 + words(q.list.join(' ')) / 2.5,
-        err(q, e) { const L = q.list || [], I = q.items || []; if (L.filter((x) => !blank(x)).length < 2) e.push('danh sách cần ít nhất 2 mục'); if (L.some(blank)) e.push('danh sách có mục để trống'); if (!I.length) e.push('chưa có câu cần ghép'); I.forEach((x, i) => { if (blank(x[0])) e.push('câu ' + (i + 1) + ' còn trống'); if (!(x[1] >= 0 && x[1] < L.length)) e.push('câu ' + (i + 1) + ' chưa chọn mục đúng'); }); const on = I.map((x) => x[1]).filter((x) => x >= 0); if (!q.reuse && new Set(on).size !== on.length) e.push('hai câu cùng một mục đúng, hãy bật “Một mục dùng được nhiều lần”'); },
+        err(q, e) { const L = q.list || [], I = q.items || []; if (L.filter((x) => !blank(x)).length < 2) e.push('danh sách cần ít nhất 2 mục'); if (L.some(blank)) e.push('danh sách có mục để trống'); if (L.length > LET.length) e.push('danh sách tối đa ' + LET.length + ' mục'); if (!I.length) e.push('chưa có câu cần ghép'); I.forEach((x, i) => { if (blank(x[0])) e.push('câu ' + (i + 1) + ' còn trống'); if (!(x[1] >= 0 && x[1] < L.length)) e.push('câu ' + (i + 1) + ' chưa chọn mục đúng'); }); const on = I.map((x) => x[1]).filter((x) => x >= 0); if (!q.reuse && new Set(on).size !== on.length) e.push('hai câu cùng một mục đúng, hãy bật “Một mục dùng được nhiều lần”'); },
         body(q, s, o, qi) {
           const { esc } = root.App, c = !!o.checked, used = new Set(q.items.map((x, i) => s.vals[i]).filter((v) => v != null && v !== '').map(Number));
           return `<div class="qx-lm"><ol class="qx-list" aria-label="Danh sách">${q.list.map((x, i) => `<li${!q.reuse && !c && used.has(i) ? ' class="used"' : ''}><b>${LET[i]}</b><span>${esc(x)}</span></li>`).join('')}</ol>
@@ -189,7 +196,7 @@
         err(q, e) { if (!(q.boxes || []).length) e.push('chưa có ô viết'); (q.boxes || []).forEach((b, i) => { if (blank(b[1])) e.push('ô ' + (i + 1) + ' chưa có câu hỏi'); if (b[3] && b[3] < b[2]) e.push('ô ' + (i + 1) + ': số từ tối đa nhỏ hơn tối thiểu'); if (blank(b[4])) e.push('ô ' + (i + 1) + ' chưa có bài mẫu'); }); },
         body(q, s, o, qi) {
           const { esc } = root.App, c = !!o.checked;
-          return `${q.sit ? `<div class="prompt-box">${esc(q.sit)}</div>` : ''}<div class="qx-mw">${q.boxes.map((b, i) => { const v = s.vals[i] || '', short = (b[3] || b[2]) <= 8, id = 'qx' + qi + '-' + i; return `<div class="qx-box"><label for="${id}">${b[0] ? `<b>${esc(b[0])}</b> ` : ''}${esc(b[1])}</label>${short ? `<input id="${id}" class="inp" data-qin="mw" data-qi="${qi}" data-qb="${i}" value="${esc(v)}" autocomplete="off" ${c ? 'disabled' : ''}>` : `<textarea id="${id}" class="write" rows="${Math.min(9, Math.max(3, Math.round((b[3] || b[2]) / 14)))}" data-qin="mw" data-qi="${qi}" data-qb="${i}" ${c ? 'disabled' : ''}>${esc(v)}</textarea>`}<span class="wc${wcCls(b, words(v))}" data-qxwc="${qi}-${i}">${wcText(b, words(v))}</span>${c ? `<div class="qx-sam"><b>${esc(T('qxSample', 'Bài mẫu'))}</b>${esc(b[4])}</div>` : ''}</div>`; }).join('')}</div>${checksHTML(q, s, qi)}`;
+          return `${q.sit ? `<div class="prompt-box">${esc(q.sit)}</div>` : ''}<div class="qx-mw">${q.boxes.map((b, i) => { const v = s.vals[i] || '', short = b[3] > 0 && b[3] <= 8, id = 'qx' + qi + '-' + i; return `<div class="qx-box"><label for="${id}">${b[0] ? `<b>${esc(b[0])}</b> ` : ''}${esc(b[1])}</label>${short ? `<input id="${id}" class="inp" data-qin="mw" data-qi="${qi}" data-qb="${i}" value="${esc(v)}" autocomplete="off" ${c ? 'disabled' : ''}>` : `<textarea id="${id}" class="write" rows="${Math.min(9, Math.max(3, Math.round((b[3] || b[2]) / 14)))}" data-qin="mw" data-qi="${qi}" data-qb="${i}" ${c ? 'disabled' : ''}>${esc(v)}</textarea>`}<span class="wc${wcCls(b, words(v))}" data-qxwc="${qi}-${i}">${wcText(b, words(v))}</span>${c ? `<div class="qx-sam"><b>${esc(T('qxSample', 'Bài mẫu'))}</b>${esc(b[4])}</div>` : ''}</div>`; }).join('')}</div>${checksHTML(q, s, qi)}`;
         },
         click(q, s, d) { if (d.qa !== 'ck') return false; s.ck[+d.qv] = !s.ck[+d.qv]; return true; },
         input(q, s, t) { if (t.dataset.qin !== 'mw') return false; const i = +t.dataset.qb; s.vals[i] = t.value; const e = document.querySelector(`[data-qxwc="${t.dataset.qi}-${i}"]`), n = words(t.value); if (e) { e.textContent = wcText(q.boxes[i], n); e.className = 'wc' + wcCls(q.boxes[i], n); } return true; },
@@ -198,7 +205,7 @@
 
       { code: 'DESCRIBE_PICTURE', k: 'pic', name: 'Tả tranh', phase: 3, soft: true, skill: 'speaking', tone: 't-red', doneLabel: 'Xong, xem bài mẫu', doneMsg: 'Nói xong rồi, giỏi lắm!', desc: 'Một hoặc hai tranh, có giờ chuẩn bị và giờ nói, ghi âm để nghe lại, tự chấm (Aptis Speaking Part 2, 3; TOEIC Speaking tả tranh).',
         migrate(q) { q.pics = strs(q.pics).slice(0, 2); q.checks = strs(q.checks); },
-        done: (q, s) => s.ph === 'end', grade: () => true, answer: (q) => q.sample || '', user: () => '', est: (q) => 10 + (+q.prep || 0) + (+q.lim || 45),
+        done: (q, s) => s.ph === 'end' && !tooShort(q, s), grade: () => true, answer: (q) => q.sample || '', user: () => '', est: (q) => 10 + (+q.prep || 0) + (+q.lim || 45),
         err(q, e) { if (!strs(q.pics).length) e.push('chưa có tranh'); if (blank(q.q)) e.push('chưa có yêu cầu'); secErr(q, e); if (blank(q.sample)) e.push('chưa có bài mẫu'); },
         body(q, s, o, qi) { const { esc } = root.App; return `<div class="qx-pics n${q.pics.length}">${q.pics.map((p, i) => `<figure>${picHTML(p)}${q.pics.length > 1 ? `<figcaption>${esc(T('qxPicN', 'Tranh {n}', { n: i + 1 }))}</figcaption>` : ''}</figure>`).join('')}</div><div class="qx-ask">${esc(q.q)}</div>${recBar(q, s, !!o.checked, qi)}${checksHTML(q, s, qi)}`; },
         click: recClick,
@@ -207,7 +214,7 @@
 
       { code: 'READ_ALOUD', k: 'rd', name: 'Đọc đoạn văn', phase: 3, soft: true, skill: 'speaking', tone: 't-red', ownsAudio: true, doneLabel: 'Xong', doneMsg: 'Đọc xong rồi, giỏi lắm!', desc: 'Đọc to cả đoạn trong thời gian cho trước, có giờ chuẩn bị, ghi âm để so với giọng mẫu (TOEIC Speaking câu 1, 2).',
         migrate(q) { q.checks = strs(q.checks); },
-        done: (q, s) => s.ph === 'end', grade: () => true, answer: (q) => q.s || '', user: () => '', est: (q) => 10 + (+q.prep || 0) + (+q.lim || 45),
+        done: (q, s) => s.ph === 'end' && !tooShort(q, s), grade: () => true, answer: (q) => q.s || '', user: () => '', est: (q) => 10 + (+q.prep || 0) + (+q.lim || 45),
         err(q, e) { if (blank(q.s)) e.push('chưa có đoạn văn'); secErr(q, e); },
         body(q, s, o, qi) { const A = root.App, { esc, icon } = A, run = s.ph === 'go' || s.ph === 'ask'; return `<div class="qx-read">${esc(q.s)}</div><div class="row qx-mau"><button class="btn btn-sm b-o" ${at(qi, 'arplay')} ${run ? 'disabled' : ''}>${s.playing ? icon.stop(16) : icon.play(16)} ${s.playing ? 'Dừng' : 'Nghe mẫu'}</button>${A.tts.ok ? A.tts.speedBtn() : ''}</div>${recBar(q, s, !!o.checked, qi)}${checksHTML(q, s, qi)}`; },
         click: recClick,

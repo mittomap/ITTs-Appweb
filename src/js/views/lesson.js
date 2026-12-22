@@ -404,7 +404,7 @@
       ps.qi = Math.max(0, Math.min(T, i)); G = fresh();
       if (ps.qi >= T) { ps.done = true; }
       const q = page();
-      if (q && q.kind === 'write') G.text = (L.writing || {})[L.part + ':' + ps.qi] || '';
+      if (q && q.kind === 'write') { const w = (L.writing || {})[L.part + ':' + ps.qi]; G.text = typeof w === 'string' ? w : ''; }
       store.save();
     }
     function goPart(pi) {
