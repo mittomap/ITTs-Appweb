@@ -62,14 +62,14 @@
   /* Đọc các đoạn có mã nội dung trong link mới */
   A.routeIds = {
     session: (n, cid) => { const s = ((A.sessionsOf && cid ? A.sessionsOf(cid) : A.VSTEP_SESSIONS) || []).find((x) => String(x.no) === n); return s ? s.id : null; },
-    exam: (skSlug, slug) => { const sk = SKR[skSlug]; if (!sk) return null; const id = idOf(slug, sk); return (A.PRACTICE || []).some((x) => x.id === id) ? id : decodeURIComponent(slug); },
+    exam: (skSlug, slug) => { const sk = SKR[skSlug]; if (!sk) return null; const id = idOf(slug, sk); return (A.PRACTICE || []).some((x) => x.id === id) ? id : A.decURI(slug); },
     drill: (slug) => QTR[slug] || slug,
-    mock: (slug) => { const id = idOf(slug, 'mock'); return (A.MOCKS || []).some((x) => x.id === id) ? id : decodeURIComponent(slug); },
+    mock: (slug) => { const id = idOf(slug, 'mock'); return (A.MOCKS || []).some((x) => x.id === id) ? id : A.decURI(slug); },
     write: (slug) => (slug === WR.dict ? 'dict' : 'copy')
   };
 
   /* Link cũ (trước 12/2026) → link mới. Trả về null nếu không phải link cũ. */
-  const U = A.url, dec = (s) => (s == null ? s : decodeURIComponent(s));
+  const U = A.url, dec = (s) => (s == null ? s : A.decURI(s));
   const LEGACY = [
     [/^#\/plan$/, () => U.plan()],
     [/^#\/courses$/, () => U.courses()],

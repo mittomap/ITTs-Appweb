@@ -23,7 +23,7 @@ function bnAll() { return mqRows(bnTab(), BN_HEAD.length); }
 function bnFind(id) { var f = bnTab().getRange('A:A').createTextFinder(id).matchEntireCell(true).findNext(); if (!f) return null; try { return JSON.parse(bnTab().getRange(f.getRow(), BN_HEAD.length, 1, 1).getValues()[0][0]); } catch (e) { return null; } }
 function bnSt(x) { return x.k === 'd' ? 'Đã nhận' : x.again ? 'Cần nộp lại' : x.gat ? 'Đã chấm điểm' : 'Đã nộp'; }
 function bnSave(x) {
-  var sh = bnTab(), row = [x.id, x.k === 'd' ? 'Tài liệu' : 'Bài nộp', mqTime(x.at), mqTxt(x.name), x.cid, mqTxt(x.bt), mqTxt(x.tt), bnSt(x), x.sc == null ? '' : x.sc + '/' + x.max, mqTxt(x.note), mqTxt(x.by), JSON.stringify(x)];
+  var sh = bnTab(), row = [x.id, x.k === 'd' ? 'Tài liệu' : 'Bài nộp', mqTime(x.at), mqTxt(x.name), x.cid, mqTxt(x.bt), mqTxt(x.tt), bnSt(x), x.sc == null ? '' : "'" + x.sc + '/' + x.max, mqTxt(x.note), mqTxt(x.by), JSON.stringify(x)];
   var f = sh.getRange('A:A').createTextFinder(x.id).matchEntireCell(true).findNext();
   if (f) sh.getRange(f.getRow(), 1, 1, row.length).setValues([row]); else sh.appendRow(row);
 }
@@ -31,8 +31,8 @@ function bnOut(x, all) { var o = JSON.parse(JSON.stringify(x)); if (all) o.who =
 /* Người chấm: quản trị hoặc Mentor có token riêng */
 function bnWho(p) { var w = mqWho(p, null); return w && !w.demo && !w.open ? w : null; }
 /* Một tài khoản ghi tối đa 60 lần trong 6 giờ */
-/* Mỗi máy 60 lượt trong 6 giờ, cả hệ thống 400 lượt mỗi giờ: người lạ đổi mã máy liên tục cũng không đổ đầy được danh sách chấm */
-function bnFlood(owner) { var C = CacheService.getScriptCache(), g = 'bnall_' + Math.floor(Date.now() / 3600000), m = +C.get(g) || 0; if (m >= 400) return true; C.put(g, String(m + 1), 3700); var k = 'bn_' + owner.slice(0, 24), n = +C.get(k) || 0; if (n >= 60) return true; C.put(k, String(n + 1), 21600); return false; }
+/* Mỗi máy 60 lượt trong 6 giờ. Máy chưa từng nộp: cả hệ thống 400 lượt mỗi giờ, để người lạ đổi mã máy liên tục không đổ đầy được danh sách chấm; học viên đã có bài thì không bị giới hạn chung chặn */
+function bnFlood(owner) { var C = CacheService.getScriptCache(), g = 'bnall_' + Math.floor(Date.now() / 3600000), m = +C.get(g) || 0; if (m < 400) C.put(g, String(m + 1), 3700); else if (!bnAll().some(function (x) { return x.owner === owner; })) return true; var k = 'bn_' + owner.slice(0, 24), n = +C.get(k) || 0; if (n >= 60) return true; C.put(k, String(n + 1), 21600); return false; }
 
 function bnImgDel(id) { var sh = mqTab(BN_TAB_I, BN_HEAD_I); for (var i = 0; i < BN_IMGS; i++) { var f = sh.getRange('A:A').createTextFinder(id + '-' + i).matchEntireCell(true).findNext(); if (f) sh.deleteRow(f.getRow()); } }
 /* Xóa hẳn một bài hoặc lượt nhận tài liệu, kể cả ảnh */

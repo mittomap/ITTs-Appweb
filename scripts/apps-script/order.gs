@@ -27,7 +27,8 @@ function ordRoute(p) {
   if (act === 'ping') return { ok: true, ord: 1 };
   if (ORD_ADM.test(act)) {
     if (!(typeof afiAdminOk === 'function' ? afiAdminOk(p.key) : (mqProp('MENTOR_KEY').length >= 8 && String(p.key || '') === mqProp('MENTOR_KEY')))) { Utilities.sleep(1200); return ordErr('key'); }
-    if (act === 'list') return { ok: true, list: ordRows().slice(-300).reverse().map(ordAdm) };
+    /* Đơn chờ tiền luôn có đủ trong danh sách; đơn đã xong thì 300 đơn mới nhất */
+    if (act === 'list') { var all = ordRows(), cut = all.length - 300; return { ok: true, list: all.filter(function (x, i) { return i >= cut || x.st === 'wait'; }).reverse().map(ordAdm) }; }
     o = ordGet(ordId(p.id)); if (!o) return ordErr('id');
     if (act === 'paid') { if (o.st === 'paid') return { ok: true, o: ordAdm(o) }; o.st = 'paid'; o.doneAt = now; o.by = ordStr(p.by, 60) || 'Quản trị'; }
     else if (act === 'off') { if (o.st === 'paid') return ordErr('paid'); o.st = 'off'; o.doneAt = now; o.by = ordStr(p.by, 60) || 'Quản trị'; }
@@ -45,6 +46,8 @@ function ordRoute(p) {
     o = { id: id, h: mqHash('ord|' + tok), at: now, st: 'wait', total: total, ref: ordStr(p.ref, 40), name: ordStr(p.name, 80), phone: phone, email: ordStr(p.email, 120), what: ordStr(p.what, 400) };
     ordSave(o); SpreadsheetApp.flush(); return { ok: true, o: ordPub(o) };
   }
+  /* Học viên đổi sang đơn khác: đơn cũ thôi chờ tiền, nhân viên vẫn mở lại được */
+  if (act === 'drop') { if (!o || o.h !== mqHash('ord|' + tok)) return ordErr('id'); if (o.st === 'wait') { o.st = 'off'; o.doneAt = now; o.by = 'Học viên đổi đơn'; ordSave(o); SpreadsheetApp.flush(); } return { ok: true, o: ordPub(o) }; }
   if (act === 'get') return o && o.h === mqHash('ord|' + tok) ? { ok: true, o: ordPub(o) } : ordErr('id');
   return ordErr('action');
 }

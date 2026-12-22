@@ -108,7 +108,9 @@ window.App = window.App || {};
   A.esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   /* Giữ nguyên một khối các dải số như “4.0–5.5”, “A1–A2” để không bị ngắt dòng giữa chừng */
   A.escNw = (t) => A.esc(t).replace(/(\S+[–-]\S+)/g, '<span class="nw">$1</span>');
-  A.norm = (x) => String(x).trim().toLowerCase().replace(/[’']/g, "'").replace(/[.?!,]/g, '').replace(/\s+/g, ' ');
+  /* Link gõ tay hay bị cắt (…%E1%BA) không làm app dừng */
+  A.decURI = (s) => { try { return decodeURIComponent(s); } catch (e) { return s; } };
+  A.norm = (x) => (A.qt ? A.qt.norm(x) : String(x).trim().toLowerCase().replace(/[’']/g, "'").replace(/[.?!,]/g, '').replace(/\s+/g, ' ')); /* một cách so chữ cho mọi chỗ */
   A.fmt = (n) => Math.floor(n / 60) + ':' + String(Math.max(0, n) % 60).padStart(2, '0');
   A.words = (t) => (String(t).trim().match(/[A-Za-zÀ-ỹ0-9’'-]+/g) || []).length;
   /* Ngày theo giờ máy của học viên (không dùng giờ UTC, kẻo ở Việt Nam 0h–7h sáng vẫn bị tính là hôm trước) */
@@ -309,12 +311,12 @@ window.App = window.App || {};
     play(text, onEnd, rate) {
       /* Question template có file âm thanh thật (audio_url theo đặc tả): trường audio là đường dẫn http(s) thì phát file */
       if (/^https?:\/\/\S+$/i.test(String(text || '').trim())) {
-        this.stop();
+        this.stop(); this.failed = false; /* true khi file không mở được: đề thi trả lại lượt nghe */
         const exam = rate === this.EXAM, el = new Audio(String(text).trim()); el.playbackRate = exam ? 1 : this.speed();
         const key = String(text).trim(), from = exam ? 0 : this._pos[key] || 0;
         el._key = key; if (from) el.currentTime = from;
         if (!exam) el.ontimeupdate = () => { if (el._dead) return; this._pos[key] = el.currentTime; if (el.duration > 0) this._dur[key] = el.duration; auBar(el); };
-        const bad = () => { if (el._dead) return; el._dead = true; this.speaking = false; this._a = null; A.toast && A.toast((A.UI_TEXT || {}).audioFail || 'Chưa mở được file nghe. Bạn kiểm tra mạng rồi bấm nghe lại nhé.', 'err'); onEnd && onEnd(); };
+        const bad = () => { if (el._dead) return; el._dead = true; this.failed = true; this.speaking = false; this._a = null; A.toast && A.toast((A.UI_TEXT || {}).audioFail || 'Chưa mở được file nghe. Bạn kiểm tra mạng rồi bấm nghe lại nhé.', 'err'); onEnd && onEnd(); };
         el.onerror = bad;
         el.onended = () => { if (el._dead) return; delete this._pos[key]; this.speaking = false; this._a = null; onEnd && onEnd(); };
         this._a = el; this._cur = { text, onEnd, rate, exam }; this.speaking = true;
@@ -323,7 +325,7 @@ window.App = window.App || {};
       }
       if (!this.ok) { onEnd && onEnd(); return false; }
       if (this._u) this._u._dead = true;
-      speechSynthesis.cancel();
+      speechSynthesis.cancel(); this.failed = false;
       const exam = rate === this.EXAM, u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-GB'; u.rate = exam ? BASE : Math.min(10, (rate || BASE) * this.speed());
       const v = speechSynthesis.getVoices().find((x) => /^en(-|_)(GB|US)/i.test(x.lang));

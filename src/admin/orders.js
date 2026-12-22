@@ -61,7 +61,7 @@
     else if (k === 'f') { X.f = b.dataset.v; redraw(); }
     else if (k === 'paid') ask('Đã nhận đủ tiền?', `Sao kê có khoản <b>${A.money(o.total)}</b> với nội dung <b>${esc(o.ref)}</b> từ ${esc(o.name)}? Bấm xác nhận là tài khoản học viên tự mở khóa.`, 'Đã nhận tiền').then((ok) => ok && act(b, 'paid', id, 'Đã xác nhận nhận tiền'));
     else if (k === 'off') ask('Hủy đơn này?', 'Dùng khi học viên không chuyển hoặc đặt nhầm. Học viên thấy báo đơn đã hủy.', 'Hủy đơn').then((ok) => ok && act(b, 'off', id, 'Đã hủy đơn'));
-    else if (k === 'back') ask(o.st === 'paid' ? 'Bỏ xác nhận?' : 'Mở lại đơn?', o.st === 'paid' ? 'Chỉ dùng khi bấm nhầm. Khóa học viên đã được mở không tự đóng; cần thì xử lý ở Học viên.' : 'Đơn về lại Chờ tiền.', o.st === 'paid' ? 'Bỏ xác nhận' : 'Mở lại').then((ok) => ok && act(b, 'back', id, o.st === 'paid' ? 'Đã bỏ xác nhận' : 'Đã mở lại đơn'));
+    else if (k === 'back') ask(o.st === 'paid' ? 'Bỏ xác nhận?' : 'Mở lại đơn?', o.st === 'paid' ? 'Chỉ dùng khi bấm nhầm. Khóa học viên đã được mở không tự đóng; cần thì xử lý ở Học viên.' : 'Đơn về lại Chờ tiền. Bấm Đã nhận tiền sau đó thì tài khoản học viên vẫn tự mở khóa (trong 7 ngày từ lúc hủy).', o.st === 'paid' ? 'Bỏ xác nhận' : 'Mở lại').then((ok) => ok && act(b, 'back', id, o.st === 'paid' ? 'Đã bỏ xác nhận' : 'Đã mở lại đơn'));
   });
   /* Đứng ở trang này thì tự tải lại mỗi 30 giây (đơn mới) */
   setInterval(() => { if (!document.hidden && key() && !window.ITTS_PORTAL && (on() || Date.now() - X.at > 120000)) load(); }, 30000);

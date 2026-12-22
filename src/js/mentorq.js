@@ -329,6 +329,7 @@
       ((res.state || {}).list || []).forEach((e) => { e._rx = rx; if (e.tick) e._tk = e.tick - sk; /* mốc máy chủ cộng e.used lần cuối, quy về đồng hồ máy này: học viên và Mentor đếm từ cùng một mốc */ if (e.sGone) e.sGone -= sk; /* lúc máy chủ thấy học viên vắng: quy về đồng hồ máy này (Cổng Mentor tính 30 giây vắng, kể cả sau F5) */ if (e.callAt) { e.callAt -= sk; if (e.status === 'call') { const k = e.id + ':' + (e.calls || 1), p = PINC[k]; if (p != null && (Math.abs(e.callAt - p) < 5000 || (!ADM && e.callAt > p && eng !== e.id))) e.callAt = p; else PINC[k] = e.callAt; /* học viên: trong một lần gọi đồng hồ chỉ đếm xuống, trừ khi chính máy này đang vào phòng (máy chủ gia hạn) */ } } }); }
     RS.state = adapt(res.state); if (res.rooms) RS.rooms = res.rooms; if ('zoomReady' in res) RS.zoom = res.zoomReady; if (Array.isArray(res.ready)) RS.ready = res.ready; RS.open = res.open; RS.at = Date.now(); RS.net = true;
     if (!ADM) ls(RKEY, JSON.stringify(Object.assign({ api: api(), rooms: RS.rooms, ready: RS.ready }, RS.state)));
+    entCheck();
     subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } });
   };
   const send = (act, p) => {
@@ -388,7 +389,27 @@
       return { course: c && A.courseName ? A.courseName(c) : '', prog: c && A.courseProgress ? A.courseProgress(c) : 0, last: last ? 'Buổi ' + last.no + ': ' + last.title : '', tests, odds: od && od.pct ? od.tg + ' ' + od.pct + '%' : '', ow: od && od.wait ? +od.wait : 0, vs: ownEx.includes('VSTEP') ? 1 : 0, weak, wt, hw, streak: A.store && A.store.streak ? +A.store.streak() || 0 : 0 };
     } catch (e) { return null; }
   };
-  const both = (fn, act, p) => { const r = mut(fn); if (api()) send(act, typeof p === 'function' ? p(r) : p); return r; };
+  /* Gửi cho chắc: rớt mạng hoặc máy chủ đang bận thì tự gửi lại (3 lần). rid: máy chủ nhận ra lần gửi lại, không tạo hai câu hỏi hay hai lượt.
+     Chỗ gọi hỏi A.mq.sent() để biết máy chủ đã nhận chưa (Promise true / false) rồi mới báo xong hay trả chữ lại vào ô */
+  const SURE = /^(ask|join|followup|askadd|askedit|withdraw|answer|turnnote|enter|end|edit)$/;
+  const sure = (act, p) => {
+    const q = Object.assign({}, p || {}, /^(ask|join|followup|askadd)$/.test(act) ? { rid: Math.random().toString(36).slice(2, 12) + Date.now().toString(36) } : {});
+    const go = (n) => send(act, q).then((res) => ((!res || res.error === 'busy') && n < 3 ? new Promise((ok) => setTimeout(ok, n * 1500)).then(() => go(n + 1)) : res));
+    return go(1);
+  };
+  let SENT = Promise.resolve(true);
+  const both = (fn, act, p) => { const r = mut(fn); SENT = Promise.resolve(true); if (api()) { const v = typeof p === 'function' ? p(r) : p; if (typeof p === 'function' && !v) return r; SENT = (SURE.test(act) ? sure : send)(act, v).then((res) => !!(res && res.ok)); } return r; };
+  /* Học viên đã vào phòng nhưng máy chủ chưa ghi nhận (yêu cầu enter bị rớt): gửi lại tới khi được. Lượt vẫn bị bỏ thì trả lại buổi vừa trừ */
+  let ENT = null, entAt = 0;
+  const entCheck = () => {
+    if (ADM || !ENT || ENT.ok) return; const e = (RS.state && RS.state.list || []).find((x) => x.id === ENT.id);
+    if (e && e.status === 'call' && A.mq.zoom && A.mq.zoom.on()) { if (Date.now() - entAt > 2500) entSend(); return; }
+    if (e && e.status === 'in') { ENT.ok = 1; return; }
+    if (e && e.status !== 'skip' && e.status !== 'left') return;
+    if (ENT.session && A.store) { const st = A.store.get(); if (st.mentor && st.mentor.day === today()) { st.mentor.used = Math.max(0, (st.mentor.used || 0) - 1); st.mentor.day = ''; A.store.save(); } }
+    ENT = null;
+  };
+  const entSend = () => { const w = ENT; if (!w) return; entAt = Date.now(); send('enter', { id: w.id, session: w.session ? '1' : '' }).then((res) => { if (res && res.ok) w.ok = 1; }); };
   const bonus = () => ((api() ? read() : load()).cred || []).filter((c) => c.me).reduce((t, c) => t + (+c.n || 0), 0);
 
   A.mq = {
@@ -407,6 +428,7 @@
       const e = { id: nid(d, 'q'), me: true, name: meName(), skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || null, prof: prof(), want: q.want || '', kind: 'live', status: 'wait', at: Date.now(), calls: 0 };
       d.list.push(e); return { ok: e };
     }, 'join', (r) => (r.ok ? { skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || '', prof: r.ok.prof || '', want: q.want || '' } : null)),
+    sent: () => SENT,
     /* Đổi phòng khi đang chờ: một lần, xếp lại cuối hàng của phòng mới (want '' = phòng nào trống trước) */
     moveRoom: (id, want) => both((d) => { const e = d.list.find((x) => x.id === id); if (e && e.status === 'wait' && !e.moved) { e.want = want || ''; e.moved = true; e.at = Date.now(); } return e; }, 'move', { id, want: want || '' }),
     ask: (q) => both((d) => { const a = { id: nid(d, 'a'), me: true, name: meName(), skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || null, trial: !!q.trial, at: Date.now(), from: q.from || 'text', status: 'new' }; d.asks.push(a); return a; }, 'ask', { skill: q.skill, text: q.text, files: q.files || [], ctx: q.ctx || '', trial: q.trial ? '1' : '', from: q.from || 'text' }),
@@ -438,7 +460,7 @@
         const R = right(); if (e.me && !R.unl && A.store) { const st = A.store.get(); if (st.mentor && st.mentor.day !== today()) { st.mentor.used = (st.mentor.used || 0) + 1; st.mentor.day = today(); e.usedSession = used = true; A.store.save(); } }
         return e;
       });
-      if (r && api()) send('enter', { id, session: used ? '1' : '' });
+      if (r && api()) { ENT = { id, session: used }; entSend(); }
       return r;
     },
     /* Vé vào phòng Zoom (chỉ cấp cho người đang được mời hoặc đang trong phòng): { sdkKey, signature, meetingNumber, password } (không có link mời) */
@@ -475,8 +497,8 @@
     editAsk: (id, text) => both((d) => { const a = d.asks.find((x) => x.id === id && x.me); if (a && a.status === 'new') { const c = cur(a); c.text = text; c.editedAt = Date.now(); } return a; }, 'askedit', { id, text }),
     addTo: (id, text, files) => both((d) => { const a = d.asks.find((x) => x.id === id && x.me); if (a && a.status === 'new') { const c = cur(a); (c.adds = c.adds || []).push({ text, files: files || [], at: Date.now() }); } return a; }, 'askadd', { id, text, files: files || [] }),
     withdraw: (id) => { const a0 = read().asks.find((x) => x.id === id && x.me), m0 = a0 && a0.more && a0.more.length ? a0.more[a0.more.length - 1] : null;
-      if (a0 && a0.status === 'new' && (m0 && !m0.answer ? m0.trial : a0.trial)) A.mq.backFree();
-      return both((d) => { const a = d.asks.find((x) => x.id === id && x.me); if (a && a.status === 'new') { if (a.more && a.more.length && !a.more[a.more.length - 1].answer) { a.more.pop(); a.status = 'ans'; } else { a.status = 'off'; a.offAt = Date.now(); } } return a; }, 'withdraw', { id }); },
+      const back = a0 && a0.status === 'new' && (m0 && !m0.answer ? m0.trial : a0.trial);
+      const r = both((d) => { const a = d.asks.find((x) => x.id === id && x.me); if (a && a.status === 'new') { if (a.more && a.more.length && !a.more[a.more.length - 1].answer) { a.more.pop(); a.status = 'ans'; } else { a.status = 'off'; a.offAt = Date.now(); } } return a; }, 'withdraw', { id }); if (back) SENT.then((ok) => { if (ok) A.mq.backFree(); }); return r; }, /* Mentor vừa trả lời thì không rút được, lượt thử không trả lại */
     /* Hỏi thêm: chưa có gói Mentor trả phí thì tính vào số câu hỏi thử (trial) */
     followUp: (id, text, files, trial) => both((d) => { const a = d.asks.find((x) => x.id === id && x.me); if (a && a.status === 'ans') { (a.more = a.more || []).push({ text, files: files || [], at: Date.now(), trial: !!trial }); a.status = 'new'; a.seen = true; } return a; }, 'followup', { id, text, files: files || [], trial: trial ? '1' : '' }),
     cur: (a) => cur(a),

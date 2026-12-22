@@ -490,7 +490,8 @@
       const step = { page: pg, at: where.at || 'custom', sel: where.sel || '', title, text, mood: 'hi', on: true };
       const k = +pos.value, at = k < 0 ? (mine.length ? mine[0][1] : all.length) : mine[k][1] + 1;
       const next = all.map((s) => Object.assign({}, s)); next.splice(at, 0, step);
-      const d = draftGet(); d.TOUR = next; localStorage.setItem('itts-admin-draft', JSON.stringify(d));
+      const d = draftGet(); d.TOUR = next; d._mv = Object.assign({}, d._mv, { TOUR: A.contentStamp('TOUR') });
+      try { localStorage.setItem('itts-admin-draft', JSON.stringify(d)); } catch (err) { return A.toast('Chưa lưu được vì bộ nhớ trình duyệt đã đầy.', 'err'); }
       if (A.applyContent) A.applyContent({ TOUR: next });
       close(); A.toast('Đã thêm bước vào bản nháp. Xuất bản trong trang quản trị để học viên thấy.');
       setTimeout(() => A.tour(pg, [sid(step)]), 300);

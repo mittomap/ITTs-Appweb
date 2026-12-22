@@ -29,14 +29,14 @@
     if (A.monthsOn && A.monthsOn() && A.url.goal) { const its = c.items || (c.cid ? [{ cid: c.cid, plan: c.plan || '' }] : []), bad = its.find((x) => !/^(mo|afi):/.test(x.plan || '')); if (bad) { location.hash = A.url.goal((A.findCourse(bad.cid) || {}).exam); return; } }
     c.items = (c.items || (c.cid ? [{ cid: c.cid, plan: c.plan || '' }] : [])).map((x) => ({ cid: x.cid, plan: x.plan || P0() }));
     const one = c.items.length === 1 && !c.fromCart ? c.items[0].cid : '';
-    c.route = A.url.checkout(one); delete c.cid; delete c.plan;
+    c.route = A.url.checkout(one); c.who = (A.auth && A.auth.who) || ''; delete c.cid; delete c.plan;
     try { sessionStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { /* bỏ qua */ }
     if (location.hash === c.route && A.reroute) A.reroute(); else location.hash = c.route;
   };
 
   /* Giỏ hàng: S.cart = [{ cid, plan }], lưu trên máy. Nút data-addcart="<mã khóa>" ở thẻ khóa, trang khóa; biểu tượng giỏ trên thanh trên cùng */
   A.url.cart = () => '#/gio-hang';
-  const cartL = () => { const st = store.get(); st.cart = (st.cart || []).filter((x) => x && A.findCourse(x.cid) && !A.findCourse(x.cid).owned); return st.cart; };
+  const cartL = () => { const st = store.get(); if (A.monthsOn && A.monthsOn()) st.cart = []; /* giỏ khóa lẻ từ trước khi bán theo tháng: không còn mua được */ st.cart = (st.cart || []).filter((x) => x && A.findCourse(x.cid) && !A.findCourse(x.cid).owned); return st.cart; };
   /* Mỗi kỳ thi chỉ một Trọn bộ trong một đơn: chọn Trọn bộ cho một khóa thì các khóa cùng kỳ thi đang chọn Trọn bộ khác đổi theo, có báo */
   const syncBundle = (list, cid, plan) => {
     const P = A.planOf(plan, (A.findCourse(cid) || {}).exam), c = A.findCourse(cid); if (!P || !P.bundle || !c) return;
@@ -84,25 +84,38 @@
   };
   /* Đơn đang chờ trung tâm xác nhận, lưu trên máy (kể cả khi đóng trang): [{ oid, tok, at, snap }] */
   const WK = 'itts-ord-wait';
-  const waits = () => { try { const L = JSON.parse(localStorage.getItem(WK) || '[]'); return Array.isArray(L) ? L.filter((x) => x && x.oid && x.tok && Date.now() - (+x.at || 0) < 30 * 864e5) : []; } catch (e) { return []; } };
+  const waits = () => { try { const L = JSON.parse(localStorage.getItem(WK) || '[]'); return Array.isArray(L) ? L.filter((x) => x && x.oid && x.tok && Date.now() - (+x.at || 0) < 30 * 864e5 && !(x.off && Date.now() - x.off > 7 * 864e5)) : []; } catch (e) { return []; } };
   const putWaits = (L) => { try { localStorage.setItem(WK, JSON.stringify(L.slice(-10))); } catch (e) { /* bỏ qua */ } };
   A.ordWaits = waits;
+  /* Đơn đã hủy (trung tâm hủy, hoặc học viên đổi sang đơn khác: w.off) vẫn giữ 7 ngày và hỏi thưa: nhân viên hủy nhầm rồi mở lại, xác nhận thì app vẫn tự mở khóa */
+  const liveW = () => waits().filter((w) => !w.off);
   /* Hỏi máy chủ các đơn đang chờ; đơn đã được xác nhận thì mở lại trang thanh toán của đơn đó để ghi đơn, mở quyền lợi (A.views.checkout: S.autoFinish) */
-  let polling = false;
+  let polling = false, held = '';
+  /* Đang làm bài, đang gọi Mentor: không kéo học viên sang biên nhận, xong bài mới mở */
+  const inWork = () => /\/buoi-\d+/.test(location.hash) || !!(A.guardMsg && A.guardMsg());
   const pollWaits = () => {
     if (polling || window.ITTS_ADMIN || !waits().length || !ordApi()) return; polling = true;
     Promise.all(waits().map((w) => ordSend('get', { id: w.oid, tok: w.tok }).then((r) => [w, r]))).then((R) => {
       polling = false;
       const L = waits(); let go = null;
-      R.forEach(([w, r]) => { if (r.ok && r.o && r.o.st === 'paid' && !go) go = Object.assign({}, w, { paidTotal: +r.o.total || 0 }); if ((r.ok && r.o && r.o.st === 'off') || (!r.ok && r.error === 'id')) { const i = L.findIndex((x) => x.oid === w.oid); if (i >= 0) L.splice(i, 1); if (r.ok) A.toast('Đơn ' + w.oid + ' đã được hủy. Cần hỗ trợ, bạn liên hệ trung tâm nhé.', { type: 'warn' }); } });
+      let turn = false;
+      R.forEach(([w, r]) => {
+        const i = L.findIndex((x) => x.oid === w.oid), st = r.ok && r.o ? r.o.st : ''; if (i < 0) return;
+        if (st === 'paid' && !go) go = Object.assign({}, w, { paidTotal: +r.o.total || 0 });
+        else if (st === 'off' && !L[i].off) { L[i].off = Date.now(); turn = true; A.toast('Đơn ' + w.oid + ' đã được hủy. Cần hỗ trợ, bạn liên hệ trung tâm nhé.', { type: 'warn' }); }
+        else if (st === 'wait' && L[i].off) { delete L[i].off; turn = true; }
+        else if (!r.ok && r.error === 'id') L.splice(i, 1);
+      });
       putWaits(L);
+      if (go && inWork()) { if (held !== go.oid) { held = go.oid; A.toast(String((A.UI_TEXT || {}).ordPaidHold || 'Trung tâm đã xác nhận đơn {ma}. Rời bài này là app mở khóa cho bạn.').replace('{ma}', go.oid)); } return; }
+      if (turn && !go && /^#\/thanh-toan/.test(location.hash) && A.rerenderView) A.rerenderView();
       if (go) { try { sessionStorage.setItem(KEY, JSON.stringify(Object.assign({}, go.snap, { autoFinish: go.oid, paidTotal: go.paidTotal }))); } catch (e) { /* bỏ qua */ } if (location.hash === go.snap.route && A.reroute) A.reroute(); else location.hash = go.snap.route; }
     });
   };
   A.ordPoll = pollWaits;
   /* Thẻ "Đơn đang chờ xác nhận" (Trang chủ, Hồ sơ...): đặt đơn chuyển khoản rồi đóng trang vẫn thấy mã đơn, số tiền; bấm thì mở lại đúng bước chuyển khoản (mã QR) */
   A.ordWaitCard = () => {
-    const L = waits(); if (!L.length || window.ITTS_ADMIN) return '';
+    const L = liveW(); if (!L.length || window.ITTS_ADMIN) return '';
     const T = A.UI_TEXT || {}, w = L[L.length - 1], esc = A.esc;
     const sub = String(T.ordWaitSub || 'Mã đơn {ma}{tien}. Trung tâm xác nhận xong là app tự mở quyền lợi.').replace('{ma}', w.oid).replace('{tien}', w.tot ? ' · ' + A.money(w.tot) : '');
     return `<div class="exp-note warn ord-wait" role="status"><span class="exp-ic" aria-hidden="true">${icon.clock ? icon.clock(20) : ''}</span><p><b>${esc(T.ordWaitTitle || 'Đơn đang chờ xác nhận')}</b>${L.length > 1 ? ' (' + L.length + ')' : ''}<br><span class="muted">${esc(sub)}</span></p><button type="button" class="btn btn-sm b-o" data-ordwait="${esc(w.oid)}">${esc(T.ordWaitBtn || 'Xem mã chuyển khoản')}</button></div>`;
@@ -110,9 +123,9 @@
   A.ordWaitOpen = (oid) => { const w = waits().find((x) => x.oid === oid); if (!w || !w.snap) return; try { sessionStorage.setItem(KEY, JSON.stringify(w.snap)); } catch (e) { /* bỏ qua */ } if (location.hash === w.snap.route && A.reroute) A.reroute(); else location.hash = w.snap.route; };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-ordwait]'); if (b) { e.preventDefault(); A.ordWaitOpen(b.dataset.ordwait); } });
   /* Nhịp hỏi giãn dần theo tuổi đơn mới nhất (đỡ tải máy chủ): dưới 10 phút 8 giây, dưới 1 giờ 30 giây, sau đó 2 phút; app chạy nền thì không hỏi */
-  const pollGap = () => { const a = Date.now() - Math.max(0, ...waits().map((w) => +w.at || 0)); return a < 6e5 ? 8e3 : a < 36e5 ? 3e4 : 12e4; };
+  const pollGap = () => { const a = Date.now() - Math.max(0, ...liveW().map((w) => +w.at || 0)); return a < 6e5 ? 8e3 : a < 36e5 ? 3e4 : 12e4; };
   const pollLoop = () => { if (!document.hidden) pollWaits(); setTimeout(pollLoop, pollGap()); };
-  if (!window.ITTS_ADMIN) setTimeout(pollLoop, 3000);
+  if (!window.ITTS_ADMIN) { setTimeout(pollLoop, 3000); window.addEventListener('hashchange', () => { if (held) setTimeout(() => { if (!inWork()) { held = ''; pollWaits(); } }, 300); }); }
   const payName = (id) => (id === 'free' ? 'Không cần thanh toán (đơn 0đ)' : (PAY().find((p) => p.id === id) || {}).name || id);
 
   /* Mã giới thiệu: không phân biệt hoa thường; còn bật, chưa quá hạn */
@@ -128,9 +141,16 @@
 
   /* Các dòng của đơn và tổng tiền */
   /* Giá chốt lúc tạo đơn (audit 4): S.lockAt = giờ tạo mã đơn; trong thời gian giữ đơn mọi giá (Early bird) tính theo giờ đó */
+  /* Đơn chuyển khoản đã gửi (S.fx): tiền giữ đúng bản chốt lúc tạo đơn dù mã giảm giá, suất tài trợ, Early bird hết hạn hay bảng giá vừa đổi trong lúc chờ xác nhận.
+     Hạn dùng, gia hạn hay mua mới thì tính lại theo tài khoản lúc mở khóa (có thể vừa mua thêm đơn khác) */
+  const fixed = (S) => {
+    const F = S.fx, now = calc(Object.assign({}, S, { fx: null })).lines, ex = (x) => (A.findCourse(x.cid) || {}).exam || '';
+    const lines = F.lines.map((x) => { const y = now.find((n) => n.k === x.k && n.id === x.id && ex(n) === ex(x)); return Object.assign({}, x, y || { end: x.end ? new Date(x.end) : x.end, start: x.start ? new Date(x.start) : x.start }, { price: x.price, full: x.full, early: x.early, afi: x.afi, gift: x.gift }); });
+    return Object.assign({}, F, { lines, lockAt: S.lockAt || 0 });
+  };
   A.orderCalc = (S) => {
     const keepAt = A.priceAt; if (S && S.lockAt) A.priceAt = S.lockAt;
-    try { return calc(S); } finally { A.priceAt = keepAt; }
+    try { return S && S.fx ? fixed(S) : calc(S); } finally { A.priceAt = keepAt; }
   };
   const calc = (S) => {
     const L = [], acc = A.account();
@@ -171,7 +191,7 @@
       /* Early bird: gia hạn khóa còn hạn (và gia hạn cả Trọn bộ) giữ giá thường; khóa lẻ đã hết hạn mua lại như người mới (docs/02, audit 4) */
       const live = !!(unit && (unit.left > 0 || unit.bundle)), ep = P.afi ? null : A.earlyPrice(P, live), eb = ep != null && ep < P.price;
       const nm = unit && unit.bundle ? 'Gia hạn ' + unit.title + ' ' + P.months + ' tháng' : item && live ? 'Gia hạn ' + P.months + ' tháng' : item ? 'Mua lại ' + P.months + ' tháng' : P.name;
-      L.push({ k: 'app', id: P.id, name: nm, sub: (unit && unit.bundle ? unit.sub : (item && live ? 'Gia hạn ' : '') + A.courseName(c)) + (eb ? ` · ${A.early().label}` : ''), price: eb ? ep : P.price, full: eb ? P.price : P.afi ? P.full : 0, afi: P.afi || '', early: eb, months: P.months, mentorMonths: 0, cid: c.id, course: unit && unit.bundle ? unit.title : A.courseName(c), bundle: unit && unit.bundle ? unit.bundle : '', cids: unit && unit.bundle ? unit.cids : [c.id], renew: live, ...(unit && unit.left > 0 ? { end: addM(from, P.months), wait: unit.wait, known: unit.known, start: unit.start } : term(c.id, unit && unit.bundle ? unit.bundle : '', P.months)) });
+      L.push({ k: 'app', id: P.id, name: nm, sub: (unit && unit.bundle ? unit.sub : (item && live ? 'Gia hạn ' : '') + A.courseName(c)) + (eb ? ` · ${A.early().label}` : ''), price: eb ? ep : P.price, full: eb ? P.price : P.afi ? P.full : 0, afi: P.afi || '', early: eb, months: P.months, mentorMonths: 0, cid: c.id, course: unit && unit.bundle ? unit.title : A.courseName(c), bundle: unit && unit.bundle ? unit.bundle : '', cids: unit && unit.bundle ? unit.cids : [c.id], renew: live, ...(unit && unit.left > 0 ? { end: new Date(+addM(d0(unit.start), (+unit.months || 0) + (+unit.ext || 0) + P.months) + (+unit.extD || 0) * DAY), wait: unit.wait, known: unit.known, start: unit.start } : term(c.id, unit && unit.bundle ? unit.bundle : '', P.months)) });
     });
     const MM = (A.MENTOR_MONTHLY || []).find((m) => m.id === S.mentor), MS = (A.MENTOR || []).find((m) => m.id === S.mentor && m.id !== 'combo');
     if (MM && !combo) L.push({ k: 'mentorM', id: MM.id, name: 'Mentor ' + MM.name.toLowerCase(), sub: A.priceSub(MM), price: MM.price, months: +(MM.id.replace(/\D/g, '')) || 1 });
@@ -187,7 +207,7 @@
     const modOff = Math.max(allOff, pctOff), modOffLabel = allOff >= pctOff && allOff ? `Giá cả ${allN} module ${A.money(+A.MODULE_ALL)}` : `Giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% khi mua từ 2 module`;
     const pr = S.promo && A.findPromo(S.promo), promo = pr && !pr.err ? pr : null;
     const left = sub - modOff, pLeft = Math.max(0, left - L.reduce((t, x) => t + (x.afi ? x.price : 0), 0)); /* mã giới thiệu không cộng dồn lên phần đã được tài trợ */
-    const promoOff = promo ? Math.min(pLeft, Math.round(pLeft * (+promo.pct || 0) / 100) + (+promo.amount || 0)) : 0;
+    const promoOff = promo ? Math.max(0, Math.min(pLeft, Math.round(pLeft * (+promo.pct || 0) / 100) + (+promo.amount || 0))) : 0;
     return { lines: L, sub, modOff, modOffLabel, promo, promoOff, total: Math.max(0, left - promoOff), lockAt: S.lockAt || 0 };
   };
 
@@ -257,7 +277,7 @@
     const c = cid ? A.findCourse(cid) : null;
     if (cid && !c) return null;
     let saved = null; try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
-    if (saved && saved.route !== A.url.checkout(cid)) saved = null;
+    if (saved && (saved.route !== A.url.checkout(cid) || (saved.who && saved.who !== ((A.auth && A.auth.who) || '')))) saved = null; /* đơn dở của người đăng nhập trước trên cùng tab thì bỏ; đơn của khách thì giữ để thanh toán sau khi đăng nhập */
     const st = store.get(), buyer0 = st.buyer || {}, pf = st.profile;
     const S = Object.assign({ items: c ? [{ cid: c.id, plan: ((A.afiPlans && A.afiPlans(c)[0]) || {}).id || P0() }] : [], mentor: '', qty: 1, grade: false, mods: [], promo: '', pay: 'bank', step: 0 }, saved || {});
     if (!PAY().some((p) => p.id === S.pay)) S.pay = PAY()[0].id; /* cách thanh toán vừa bị tắt trong admin */
@@ -270,10 +290,12 @@
     S.buyer = { name: pf.fullName || buyer0.name || '', phone: pf.phone || buyer0.phone || '', email: pf.email || buyer0.email || '' };
     const isAfi = () => S.items.some((x) => /^afi:/.test(x.plan)); /* thành viên câu lạc bộ đăng ký bằng số điện thoại, không bắt điền email */
     const okB = (B) => B.name && B.name.trim().split(/\s+/).length >= 2 && /^0\d{9}$/.test(String(B.phone).replace(/\s/g, '')) && (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(B.email).trim()) || (isAfi() && !String(B.email).trim()));
+    S.who = (A.auth && A.auth.who) || '';
     if (S.editBuyer == null) S.editBuyer = !okB(S.buyer);
 
     const showMods = (S.mods || []).length > 0;
     let errs = {}, promoMsg = '', promoIn = S.promo || '', tick = 0, busy = false;
+    const isOff = () => !!S.tok && waits().some((w) => w.oid === S.oid && w.off);
     const livePay = () => A.payLive(S.pay) && !S.items.some((x) => A.afi && /^afi:/.test(x.plan) && A.afi.isDemo(x.plan.slice(4))); /* mã demo của luồng [afi]: luôn thanh toán mô phỏng */
     const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* bỏ qua */ } };
     const acc = A.account(), item = c && acc.items.find((x) => x.cid === c.id);
@@ -341,6 +363,7 @@
 
     const stepPay = (O) => {
       const P = PAY().find((p) => p.id === S.pay) || PAY()[0], ref = REF(S.oid), BK = A.payInfo(), live = !!S.tok;
+      if (isOff()) return `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(String((A.UI_TEXT || {}).ordOff || 'Đơn {ma} đã được hủy nên bạn đừng chuyển tiền cho đơn này nữa. Lỡ chuyển rồi thì bạn nhắn trung tâm kèm mã đơn.').replace('{ma}', S.oid))}</p></div>`;
       const row = (k, v, copy) => `<div class="co-kv-r"><span>${k}</span><b>${v}</b>${copy ? `<button class="btn btn-sm b-o" data-copy="${esc(copy)}" aria-label="Chép ${k}">${icon.copy(14)} Chép</button>` : ''}</div>`;
       const how = S.pay === 'bank' ? 'Bạn mở app ngân hàng và chọn Quét QR. Số tiền và nội dung chuyển khoản đã được điền sẵn. Bạn giữ nguyên nội dung để trung tâm nhận ra đơn nhé.'
         : S.pay === 'vnpay' ? 'Khi có cổng thật, bạn được chuyển sang trang VNPay để quét QR hoặc nhập thẻ. App không bao giờ hỏi số thẻ.'
@@ -371,6 +394,9 @@
     /* Ghi đơn và mở quyền lợi trong tài khoản demo */
     const finish = () => {
       store.reload(); /* đọc lại trước khi ghi đơn: tab khác có thể vừa mua */
+      /* Đơn này đã được mở ở tab khác: không cộng hạn lần nữa, sang đúng biên nhận đó */
+      const dup = S.oid && (store.get().orders || []).find((o) => o.oid === S.oid);
+      if (dup) { putWaits(waits().filter((w) => w.oid !== S.oid)); try { sessionStorage.removeItem(KEY); } catch (e) { /* bỏ qua */ } applyOwned(); location.hash = A.url.order(dup.id); return; }
       const O = A.orderCalc(S), st = store.get(), now = d0(Date.now()), at = Date.now();
       /* Đơn chuyển khoản: chỉ mở quyền lợi khi số tiền máy chủ ghi nhận (nhân viên đã đối chiếu) đủ cho đơn trên máy; thiếu (đơn trên máy bị sửa, giá đã tăng) thì giữ đơn chờ, nhờ liên hệ */
       if (S.autoFinish && S.paidTotal != null && O.total > +S.paidTotal) { busy = false; delete S.autoFinish; keep(); putWaits(waits().filter((w) => w.oid !== S.oid)); A.toast(String((A.UI_TEXT || {}).coPaidLess || 'Đơn {ma} đã được xác nhận, nhưng số tiền không khớp với đơn trên máy này. Bạn liên hệ trung tâm và gửi kèm mã đơn để được mở khóa.').replace('{ma}', S.oid || ''), { type: 'warn' }); return; }
@@ -424,6 +450,8 @@
       location.hash = A.url.order(id);
     };
 
+    /* Hai tab cùng thấy đơn đã xác nhận: lần lượt từng tab ghi đơn */
+    const finishOne = () => { if (navigator.locks && S.oid) navigator.locks.request('itts-don-' + S.oid, () => finish()).catch(() => { busy = false; }); else finish(); };
     /* Hết thời gian giữ đơn: bỏ giá đã chốt, quay về bước chọn gói (giá tính lại theo giờ hiện tại), không cho xác nhận đơn cũ */
     const holdLeft = () => Math.max(0, HOLD() - Math.round((Date.now() - (S.oAt || 0)) / 1000));
     const expire = () => { clearInterval(tick); busy = false; S.step = 0; delete S.lockAt; delete S.oid; keep(); errs = { hold: (A.UI_TEXT || {}).holdExpired || 'Đơn đã hết thời gian giữ nên giá vừa được tính lại. Bạn kiểm tra rồi bấm Thanh toán để tạo đơn mới nhé.' }; };
@@ -442,15 +470,15 @@
         }
         if (S.step === 1) S.step = 0;
         const body = S.step === 0 ? stepPick(O) + stepBuyer(O) : `<button class="btn b-link co-back" data-nav="-1"${busy ? ' disabled' : ''}>${icon.back(16)} Đổi phương thức hoặc sửa đơn</button>` + stepPay(O);
-        const next = S.step === 0 && A.auth && A.auth.guest ? esc((A.UI_TEXT || {}).coLoginBtn || 'Đăng nhập để thanh toán') : S.step === 0 ? (O.total > 0 ? `Thanh toán ${A.money(O.total)}` : O.lines.length ? 'Xác nhận đơn 0đ' : 'Thanh toán') : S.tok ? esc((A.UI_TEXT || {}).coPaidBtn || 'Tôi đã chuyển khoản') : 'Tôi đã thanh toán<span class="co-bar-amt"> (mô phỏng)</span>';
-        if (S.autoFinish && S.step === 2 && !busy) { busy = true; setTimeout(finish, 0); }
+        const next = S.step === 0 && A.auth && A.auth.guest ? esc((A.UI_TEXT || {}).coLoginBtn || 'Đăng nhập để thanh toán') : S.step === 0 ? (O.total > 0 ? `Thanh toán ${A.money(O.total)}` : O.lines.length ? 'Xác nhận đơn 0đ' : 'Thanh toán') : isOff() ? esc((A.UI_TEXT || {}).ordOffBtn || 'Đặt đơn mới') : S.tok ? esc((A.UI_TEXT || {}).coPaidBtn || 'Tôi đã chuyển khoản') : 'Tôi đã thanh toán<span class="co-bar-amt"> (mô phỏng)</span>';
+        if (S.autoFinish && S.step === 2 && !busy) { busy = true; setTimeout(finishOne, 0); }
         return `${S.tok || livePay() ? '' : demoNote()}${errs.hold ? `<div class="exp-note warn" role="alert"><span class="exp-ic" aria-hidden="true">${icon.clock(20)}</span><p>${esc(errs.hold)}</p></div>` : ''}${A.earlyBanner ? A.earlyBanner(true) : ''}<div class="co-grid"><section class="card pad stack co-main">${body}
           <div class="co-bar"><div class="co-bar-t"><small>${S.step === 0 ? 'Tổng' : 'Số tiền'}</small><b>${A.money(O.total)}</b>${whyOff(O).replace('co-why', 'co-why co-why-bar')}</div><button class="btn b-r" data-nav="1"${busy ? ' disabled' : ''}>${next.replace(/ [\d.]+đ$/, '<span class="co-bar-amt">$&</span>')}</button></div></section>${summary(O)}</div>`;
       },
       onClick(b) {
         if (b.dataset.nav) {
           const d = +b.dataset.nav, O = A.orderCalc(S);
-          if (d < 0) { S.step = 0; delete S.lockAt; delete S.tok; errs = {}; clearInterval(tick); keep(); scrollTo(0, 0); return true; } /* đơn đã gửi máy chủ vẫn nằm trong danh sách chờ: chuyển rồi thì vẫn tự mở */
+          if (d < 0) { if (S.tok) S.old = { id: S.oid, tok: S.tok }; S.step = 0; delete S.lockAt; delete S.tok; delete S.fx; errs = {}; clearInterval(tick); keep(); scrollTo(0, 0); return true; } /* đơn đã gửi máy chủ vẫn nằm trong danh sách chờ: chuyển rồi thì vẫn tự mở */
           /* Khách (chưa đăng nhập): thanh toán phải đăng nhập hoặc tạo tài khoản; xong trang tải lại đúng đơn này (anh 18/12/2026) */
           if (A.auth && A.auth.guest) { A.loginDlg('buy'); return; }
           if (!validate(O)) { A.toast(errs.cart || 'Bạn kiểm tra lại thông tin người mua nhé'); if (!errs.cart) setTimeout(() => { const f = document.querySelector('.co-main .er-bad input'); if (f) f.focus(); }, 0); return true; }
@@ -464,15 +492,18 @@
               ordSend('new', { id: S.oid, tok: tk, total: O.total, ref: REF(S.oid), name: B.name.trim(), phone: B.phone.replace(/\s/g, ''), email: B.email.trim(), what: O.lines.map((x) => x.name).join(' + ').slice(0, 380) }).then((r) => {
                 busy = false;
                 if (!r.ok) { S.step = 0; delete S.lockAt; keep(); A.toast(r.error === 'many' ? 'Bạn đang có nhiều đơn chờ xác nhận. Bạn liên hệ trung tâm để được hỗ trợ nhé.' : 'Chưa gửi được đơn. Bạn kiểm tra mạng rồi thử lại nhé.', { type: 'warn' }); A.rerenderView(); return; }
-                S.tok = tk; keep(); putWaits(waits().filter((w) => w.oid !== S.oid).concat({ oid: S.oid, tok: tk, at: Date.now(), tot: O.total, what: O.lines.map((x) => x.name).join(' + ').slice(0, 120), snap: Object.assign({}, S) }));
+                /* Đổi đơn: đơn trước không còn chờ tiền (nhân viên thấy Đã hủy, mở lại được nếu học viên lỡ chuyển vào đơn đó) */
+                const old = S.old; delete S.old; if (old) { ordSend('drop', old); putWaits(waits().map((w) => (w.oid === old.id ? Object.assign(w, { off: Date.now() }) : w))); }
+                S.tok = tk; S.fx = JSON.parse(JSON.stringify(Object.assign({}, O, { promo: O.promo ? { code: O.promo.code } : null }))); keep(); putWaits(waits().filter((w) => w.oid !== S.oid).concat({ oid: S.oid, tok: tk, at: Date.now(), tot: O.total, what: O.lines.map((x) => x.name).join(' + ').slice(0, 120), snap: Object.assign({}, S) }));
                 scrollTo(0, 0); A.rerenderView();
               });
               return;
             }
             keep(); scrollTo(0, 0); A.rerenderView(); startTick(); return;
           }
+          if (S.step === 2 && isOff()) { S.step = 0; delete S.lockAt; delete S.tok; delete S.fx; keep(); scrollTo(0, 0); return true; }
           if (S.step === 2 && S.tok) { A.toast((A.UI_TEXT || {}).coPaidToast || 'App đã ghi nhận. Khi trung tâm xác nhận đã nhận tiền, khóa học sẽ tự mở.'); pollWaits(); return; }
-          if (S.step === 2) { if (holdLeft() <= 0) { expire(); scrollTo(0, 0); A.toast(errs.hold); return true; } busy = true; setTimeout(finish, 1200); return true; }
+          if (S.step === 2) { if (holdLeft() <= 0) { expire(); scrollTo(0, 0); A.toast(errs.hold); return true; } busy = true; setTimeout(finishOne, 1200); return true; }
         }
         if (b.dataset.qty) { S.qty = Math.max(1, Math.min(20, (S.qty || 1) + +b.dataset.qty)); S.mentor = 'mt1'; keep(); return true; }
         if (b.hasAttribute('data-promo')) {
@@ -531,14 +562,16 @@
   A.orderHistory = () => {
     const st = store.get(), a = A.account(), O = st.orders || [];
     const nowD = d0(Date.now());
+    /* Đã trả của từng dòng = đúng số trên biên nhận: giảm module chỉ trừ vào module trả tiền, mã giới thiệu chia đều phần còn lại, dòng cuối nhận số lẻ */
+    const paidOf = (o) => { const M = o.lines.reduce((t, x) => t + (x.k === 'mod' ? +x.price || 0 : 0), 0), P = o.lines.map((x) => (+x.price || 0) - (x.k === 'mod' && M ? (+x.price || 0) / M * (+o.modOff || 0) : 0)), T = P.reduce((t, x) => t + x, 0), out = P.map((x) => (T ? Math.round(x * o.total / T) : 0)), k = P.reduce((m, x, i) => (x > 0 ? i : m), 0); out[k] += o.total - out.reduce((t, x) => t + x, 0); return out; };
     const state = (end) => !end ? ['t-grn', 'Đã mở'] : end < nowD ? ['t-red', 'Hết hạn'] : (end - nowD) / DAY <= 30 ? ['t-amb', 'Sắp hết hạn'] : ['t-grn', 'Đang dùng'];
     const rows = [];
-    O.forEach((o) => o.lines.forEach((x, i) => {
+    O.forEach((o) => ((PD) => o.lines.forEach((x, i) => {
       const it = x.k === 'app' && a.items.find((y) => y.cid === x.cid);
       const end = it ? it.end : x.endAt ? new Date(x.endAt) : null;
-      const paid = o.lines.length === 1 ? o.total : Math.round(x.price * (o.sub ? o.total / o.sub : 0));
+      const paid = PD[i];
       rows.push({ at: o.at, what: x.k === 'app' ? (x.bundle ? x.course : 'Khóa ' + x.course) : x.name, pkg: x.k === 'app' ? x.name + (x.renew ? ' · gia hạn' : '') : x.sub || '', paid, code: o.promo, end, wait: it && it.wait ? A.endTx(it) : '', st: it && it.wait ? ['t-grn', 'Đang dùng'] : state(end), id: o.id, pay: o.pay, span: i === 0 ? o.lines.length : 0, total: o.total, n: o.lines.length });
-    }));
+    }))(paidOf(o)));
     a.items.forEach((x) => { if (!O.some((o) => o.lines.some((l) => l.cid === x.cid || (l.cids || []).includes(x.cid)))) rows.push({ at: x.at, what: x.name, pkg: 'Khóa lẻ ' + x.months + ' tháng', paid: x.price, code: '', end: x.end, wait: x.wait ? A.endTx(x) : '', st: x.wait ? ['t-grn', 'Đang dùng'] : state(x.end), id: '', sample: true }); });
     rows.sort((p, q) => q.at - p.at);
     /* Chia trang theo đơn (đơn nhiều mục là một nhóm dòng gộp ô ngày mua), không cắt đôi một đơn */

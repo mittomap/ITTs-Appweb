@@ -14,6 +14,7 @@ body.st-on #admin{display:block;min-height:0}
 .st-crumb svg{flex:none;color:var(--line2);width:14px}
 .st-status{font-size:12.5px;font-weight:600;color:var(--grnI,#16794a);white-space:nowrap}.st-status::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
 .st-status.saving{color:var(--amb)}
+.st-status.fail{color:var(--red)}
 .st-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .st-btn:hover{border-color:var(--line2)}.st-btn.sm{height:32px;padding:0 10px;font-size:13px}
 .st-btn.pri{background:var(--red);border-color:var(--red);color:#fff}.st-btn.pri:hover{background:var(--redD,#c2121e)}

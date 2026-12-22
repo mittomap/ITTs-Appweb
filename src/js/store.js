@@ -10,25 +10,31 @@
     tests: [],
     lastLesson: null
   });
-  const load = () => { let n; try { n = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return null; } n.profile = Object.assign(blank().profile, n.profile || {}); return n; };
+  const KEEP = ['mig2', 'profile', 'course', 'account', 'ownedCourses', 'orders', 'cart', 'buyer', 'mentor', 'mentorFree', 'modules', 'giftMods', 'gradePacks', 'afi', 'afiGo', 'afiAt', 'gExam', 'goals', 'sets', 'buddy', 'buddyNames', 'upsellSeen', 'intro', 'hw'];
+  const load = () => { let n; try { n = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* dữ liệu hỏng: giữ lại một bản để cứu, không để lần lưu sau đè mất */ try { const v = localStorage.getItem(KEY), bk = (A.auth ? A.auth.key(KEY) : KEY) + '-hong'; if (v && !localStorage.getItem(bk)) localStorage.setItem(bk, v); } catch (x) { /* bỏ qua */ } return null; } n.profile = Object.assign(blank().profile, n.profile || {}); return n; };
   let S = load() || blank();
   if (!S.mig2) { S.unlockAll = false; S.mig2 = 1; delete S.mig1; } /* mặc định khóa: học theo thứ tự 90% */
 
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* bộ nhớ đầy hoặc bị chặn */ } };
+  let full = false; /* bộ nhớ đầy hoặc bị chặn: báo một lần, không để học viên tưởng đã lưu */
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); full = false; } catch (e) { if (!full && A.toast && document.getElementById('app')) { full = true; A.toast((A.UI_TEXT || {}).saveFull || 'Máy bạn đã đầy bộ nhớ nên tiến độ mới chưa lưu được.', { type: 'err', sticky: true, key: 'save-full' }); } } };
 
   /* Mở app ở hai tab (audit 4): tab kia vừa ghi thì tab này đọc lại ngay và vẽ lại màn hình, để lần ghi sau không đè mất đơn hay tiến độ của tab kia.
      Bản thật ghi đơn ở máy chủ (docs/04). */
+  let wait = false;
   window.addEventListener('storage', (e) => {
     if (e.key !== (A.auth ? A.auth.key(KEY) : KEY) || e.newValue == null) return; /* khóa thật có đuôi theo người đăng nhập (auth.js) */
     const n = load(); if (!n) return; S = n;
-    if (A.reroute && document.getElementById('app')) A.reroute();
+    const draw = () => { if (A.reroute && document.getElementById('app')) A.reroute(); }, f = document.activeElement;
+    /* đang gõ dở thì chờ rời ô, không vẽ lại dưới tay */
+    if (f && /^(TEXTAREA|INPUT|SELECT)$/.test(f.tagName) && f.closest('#app')) { if (!wait) { wait = true; f.addEventListener('blur', () => setTimeout(() => { wait = false; draw(); }, 300), { once: true }); } } else draw();
   });
 
   A.store = {
     get: () => S,
     save,
     reload() { const n = load(); if (n) S = n; return S; },
-    reset() { S = blank(); save(); },
+    /* Xóa tiến độ học: khóa đã mua, đơn, phút Mentor, module, lượt chấm, thông tin cá nhân giữ nguyên */
+    reset() { const o = S; S = blank(); KEEP.forEach((k) => { if (o[k] != null) S[k] = o[k]; }); if (A.clearStudy) A.clearStudy(); save(); },
     addXP(n) {
       if (!n) return;
       S.xp += n;
@@ -46,8 +52,8 @@
       if (!S.activity[A.today()]) d.setDate(d.getDate() - 1);
       for (;;) {
         const k = A.dayKey(d);
-        if (!S.activity[k]) break;
-        n++; d.setDate(d.getDate() - 1);
+        if (S.activity[k]) n++; else if (!(S.shieldDays || {})[k]) break; /* ngày được bảo vệ: chuỗi nối tiếp nhưng không tính thêm ngày */
+        d.setDate(d.getDate() - 1);
       }
       return n;
     },

@@ -57,7 +57,7 @@
       const row = []; (rw.match(/<c [^>]*?(\/>|>[\s\S]*?<\/c>)/g) || []).forEach((c) => {
         const ref = (c.match(/ r="([A-Z]+)\d+"/) || [])[1] || ''; const col = ref.split('').reduce((t, ch) => t * 26 + ch.charCodeAt(0) - 64, 0) - 1;
         const v = (c.match(/<v>([\s\S]*?)<\/v>/) || [])[1], is = (c.match(/<is>([\s\S]*?)<\/is>/) || [])[1];
-        row[col] = / t="s"/.test(c) ? ss[+v] || '' : is ? xmlText(is) : v != null ? xmlText(v) : '';
+        row[col] = / t="s"/.test(c) ? ss[+v] || '' : is ? xmlText(is) : / t="b"/.test(c) ? (v === '1' ? 'TRUE' : 'FALSE') : v != null ? xmlText(v) : '';
       });
       if (row.length) rows.push([...row].map((x2) => (x2 == null ? '' : String(x2))));
     });
@@ -118,10 +118,10 @@
       const opts = oc.map((i) => g(i)).filter((x) => x), av = g(c.a);
       const t = t0 || (!opts.length && av ? 'type' : 'mc');
       const base = { t, id: g(c.id), parent: g(c.par), p: g(c.p), s: g(c.s), opts: [], a: -1, acc: [], ex: g(c.ex), audio: g(c.au), para: paraVal(g(c.pa)) };
-      const letter = (x) => (/^[A-La-l]$/.test(x) ? 'ABCDEFGHIJKL'.indexOf(x.toUpperCase()) : opts.findIndex((o) => NORM(o) === NORM(x)));
+      const letter = (x) => (opts.some((o) => o.trim() === x) ? opts.findIndex((o) => o.trim() === x) : /^[A-La-l]$/.test(x) ? 'ABCDEFGHIJKL'.indexOf(x.toUpperCase()) : opts.findIndex((o) => NORM(o) === NORM(x)));
       if (t === 'mc') return Object.assign(base, { opts, a: letter(av) });
       if (t === 'ms') return Object.assign(base, { opts, a: av.split(/[,;\s]+/).filter(Boolean).map(letter).filter((x) => x >= 0) });
-      if (t === 'tf') return Object.assign(base, { opts: ['Đúng', 'Sai'], a: /^(s|sai|f|false|b)$/i.test(av) ? 1 : 0, s: base.s || base.p, p: base.s ? base.p : 'Đúng hay sai?' });
+      if (t === 'tf') return Object.assign(base, { opts: ['Đúng', 'Sai'], a: /^(s|sai|f|false|b|0)$/i.test(av) ? 1 : /^(đ|d|đúng|dung|t|true|a|1)$/i.test(av) ? 0 : -1, s: base.s || base.p, p: base.s ? base.p : 'Đúng hay sai?' });
       if (t === 'type') return Object.assign(base, { acc: bar(av).concat(bar(g(c.acc))) });
       if (t === 'fill') { const A0 = semi(av), C0 = semi(g(c.acc)), D0 = semi(g(c.dist)); return Object.assign(base, { blanks: A0.map((x, i) => [x, bar(C0[i]), bar(D0[i])]) }); }
       if (t === 'dd') { const A0 = semi(av), D0 = semi(g(c.dist)); return Object.assign(base, { blanks: A0.map((x, i) => [x, bar(D0[i])]) }); }
@@ -155,7 +155,7 @@
     if (imp === 'page' || imp === 'sub') {
       const q = QT(), mig = (o) => { if (hasPara(it)) o.para = it.para; if (it.ex) o.ex = it.ex; if (it.audio && o.kind !== 'passage') o.audio = it.audio; return q ? q.migrate(o) : o; };
       if (it.t === 'card') return { kind: 'cards', instr: 'Bấm vào thẻ để xem nghĩa.', items: [[it.w, it.m, it.s]] };
-      if (it.t === 'tf') return mig({ kind: 'tf', instr: 'Đúng hay sai?', s: it.s || it.p, p: it.s ? it.p || 'Đúng hay sai?' : 'Đúng hay sai?', a: a === 0 || a === true });
+      if (it.t === 'tf') return mig({ kind: 'tf', instr: 'Đúng hay sai?', s: it.s || it.p, p: it.s ? it.p || 'Đúng hay sai?' : 'Đúng hay sai?', a: a === -1 ? null : a === 0 || a === true });
       if (it.t === 'type') return mig({ kind: 'type', instr: 'Gõ đáp án.', p: it.p, s: it.s, acc: it.acc.length ? it.acc : [''], a: it.acc[0] || '' });
       if (it.t === 'ms') return mig({ kind: 'ms', instr: 'Chọn tất cả đáp án đúng.', p: it.p, s: it.s || undefined, opts: it.opts, a: Array.isArray(a) ? a : [] });
       if (it.t === 'fill') return mig({ kind: 'fill', instr: 'Điền vào chỗ trống.', p: it.p || 'Hoàn thành câu', s: it.s, blanks: it.blanks || [] });

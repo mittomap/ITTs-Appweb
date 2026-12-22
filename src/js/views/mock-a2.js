@@ -4,7 +4,7 @@
 (function (A) {
   const { esc, icon, cam, store } = A;
   const NAMES = { core: 'Core', reading: 'Đọc', listening: 'Nghe', writing: 'Viết', speaking: 'Nói' };
-  const norm = (s) => String(s || '').toLowerCase().replace(/[’']/g, '').replace(/\b(a\.m\.|am|p\.m\.|pm|vnd|dong|weeks?)\b/g, '').replace(/[^a-z0-9.:, ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const norm = (s) => String(s || '').toLowerCase().replace(/[’‘`´ʼ′']/g, '').replace(/\b(a\.m\.|am|p\.m\.|pm|vnd|dong|weeks?)\b/g, '').replace(/[^a-z0-9.:, ]/g, ' ').replace(/\s+/g, ' ').trim();
   const numish = (s) => norm(s).replace(/[.,: ]/g, '');
   function okFill(val, answers) {
     const v = norm(val); if (!v) return false;
@@ -228,7 +228,7 @@
         else if (d.play) {
           const g = d.play;
           if (playing === g) { A.tts.stop(); playing = null; }
-          else if ((D.played[g] || 0) < plays || isDone()) { A.tts.stop(); if (A.tts.play(audioText(g), () => { playing = null; draw(); }, A.tts.EXAM)) { playing = g; D.played[g] = (D.played[g] || 0) + 1; save(); } else A.toast('Trình duyệt này chưa hỗ trợ đọc to.'); }
+          else if ((D.played[g] || 0) < plays || isDone()) { A.tts.stop(); if (A.tts.play(audioText(g), () => { playing = null; if (A.tts.failed && D.played[g] > 0) { D.played[g]--; save(); } draw(); }, A.tts.EXAM)) { playing = g; D.played[g] = (D.played[g] || 0) + 1; save(); } /* file không mở được: trả lại lượt nghe */ else A.toast('Trình duyệt này chưa hỗ trợ đọc to.'); }
         }
         else if (d.spk && !isDone()) {
           const [a, b, c] = d.spk.split(':').map(Number), it = SX[a].parts[b].raw[c], el = () => document.getElementById('spk-' + d.spk.replace(/:/g, '-'));

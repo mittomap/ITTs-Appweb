@@ -45,7 +45,8 @@
       document.addEventListener('visibilitychange', vis);
       window.addEventListener('pagehide', vis);
       function stop() { clearInterval(t); document.removeEventListener('visibilitychange', vis); window.removeEventListener('pagehide', vis); }
-      return () => { if (!over) step(); over = true; stop(); };
+      /* Dừng: tính nốt giây lẻ nhưng không gọi o.end (người gọi đang tự nộp hay chuyển phần; gọi thêm thì nộp hai lần, nhảy qua một phần thi) */
+      return () => { if (over) return stop(); const m = performance.now(), w = Date.now(), dm = m - lm, dw = w - lw; c.left = Math.max(0, c.left - (dw < dm - SKEW ? dm : Math.max(dm, dw)) / 1000); c.seen = w; c.dl = w + c.left * 1000; sign(c); over = true; stop(); };
     },
     secs: (c) => Math.ceil(c.left),
     /* Tổng hợp dấu hiệu bất thường của nhiều phần thi (để lưu vào kết quả); null nếu không có gì */

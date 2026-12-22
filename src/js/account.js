@@ -4,6 +4,8 @@
   const { esc, icon, store } = A;
   const DAY = 864e5;
   const d0 = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+  /* Số ngày còn dùng được. Ngày hết hạn vẫn học được tới hết ngày (app ghi "dùng đến 22/12"), nên đúng ngày đó còn 1 ngày */
+  const leftOf = (end, from) => { const n = Math.round((d0(end) - d0(from)) / DAY); return n === 0 ? 1 : Math.max(0, n); };
   const addM = (d, m) => { const x = new Date(d), day = x.getDate(); x.setDate(1); x.setMonth(x.getMonth() + m); x.setDate(Math.min(day, new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); return x; };
   A.fmtDate = (d) => new Date(d).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
@@ -221,7 +223,7 @@
     if (!demo && st.account.items.some((x) => x.demo)) { st.account.items = st.account.items.filter((x) => !x.demo); store.save(); }
     const now = d0(Date.now());
     const items = st.account.items.slice().sort((a, b) => a.at - b.at).map((x) => {
-      const mo = x.months + (x.ext || 0), TI = mo ? A.termInfo(x.cid || CID[x.name], x.bundle, x.at, x.bundle && st.account.items.filter((i) => i.bundle === x.bundle).map((i) => i.cid)) : { start: x.at, wait: false }, end = new Date(+addM(TI.start, mo) + (+x.extD || 0) * DAY), left = Math.max(0, Math.round((end - (TI.wait ? TI.start : now)) / DAY)), total = Math.round((end - TI.start) / DAY);
+      const mo = x.months + (x.ext || 0), TI = mo ? A.termInfo(x.cid || CID[x.name], x.bundle, x.at, x.bundle && st.account.items.filter((i) => i.bundle === x.bundle).map((i) => i.cid)) : { start: x.at, wait: false }, end = new Date(+addM(TI.start, mo) + (+x.extD || 0) * DAY), left = leftOf(end, TI.wait ? TI.start : now), total = Math.round((end - TI.start) / DAY);
       return Object.assign({}, x, { start: TI.start, wait: TI.wait, known: TI.known, cid: x.cid || CID[x.name], short: ((c) => c && A.stageRange(c) ? A.courseName(c) : x.name.replace(/^Khóa /, ''))(A.findCourse(x.cid || CID[x.name])), end, left, total, pct: Math.round(left / Math.max(total, 1) * 100) });
     });
     const active = items.filter((x) => x.left > 0), last = items.reduce((m, x) => (!m || x.end > m.end ? x : m), null);
@@ -274,12 +276,12 @@
     const now0 = +d0(Date.now()); let u = +M.used || 0, left = 0, gLeft = 0, expired = 0, nextExp = 0;
     M.buys.slice().sort((a, b) => a.at - b.at).forEach((x) => {
       const take = Math.min(x.n, u), rem = x.n - take, end = +addM(x.at, A.MENTOR_VALID); u -= take;
-      if (end <= now0) { expired += rem; return; }
+      if (end < now0) { expired += rem; return; }
       left += rem; if (A.mentorGift(x)) gLeft += rem; if (rem && (!nextExp || end < nextExp)) nextExp = end;
     });
     left += Math.max(0, bonus - u);
     /* pend: số tháng Mentor không giới hạn đã mua kèm Trọn bộ, chưa bắt đầu (học viên bấm Bắt đầu Mentor khi cần) */
-    const uEnd = U ? addM(U.at, U.months) : null, uLeft = uEnd ? Math.max(0, Math.round((uEnd - d0(Date.now())) / DAY)) : 0, uTotal = uEnd ? Math.round((uEnd - U.at) / DAY) : 1;
+    const uEnd = U ? addM(U.at, U.months) : null, uLeft = uEnd ? leftOf(uEnd, d0(Date.now())) : 0, uTotal = uEnd ? Math.round((uEnd - U.at) / DAY) : 1;
     return { buys: M.buys, used: M.used, total, bonus, left, gLeft, paidLeft: left - gLeft, expired, nextExp, unl: U, uEnd, uLeft, uPct: Math.round(uLeft / uTotal * 100), pend: +M.pend || 0 };
   };
   /* Bắt đầu Mentor đã mua kèm Trọn bộ: tính từ hôm nay (đang có Mentor còn hạn thì cộng nối tiếp) */
@@ -362,8 +364,8 @@
   /* Yêu cầu tư vấn (lựa chọn "Hỏi tư vấn trước" trong hộp Mua thêm). Bản demo lưu trên trình duyệt (localStorage 'itts-consults'),
      trang quản trị đọc ở mục Yêu cầu tư vấn. Khi có máy chủ: gửi lên API thay cho localStorage. */
   const CK = 'itts-consults';
-  A.consults = () => { try { const v = JSON.parse(localStorage.getItem(CK) || '[]'); return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []; } catch (e) { return []; } };
-  A.saveConsults = (L) => { try { localStorage.setItem(CK, JSON.stringify(L.slice(-300))); } catch (e) { /* bộ nhớ đầy */ } };
+  A.consults = () => A.userBag.all(CK); /* admin: gộp mọi tài khoản (auth.js) */
+  A.saveConsults = (L) => { try { A.userBag.save(CK, L, 300); } catch (e) { /* bộ nhớ đầy */ } };
   A.consultCfg = () => Object.assign({}, A.CONSULT || {});
   A.consultOn = () => A.consultCfg().on !== false;
   /* Tư vấn qua Zalo: mở Zalo trung tâm + chép sẵn bản tóm tắt (Zalo không cho điền sẵn tin nhắn qua đường dẫn, nên chép vào bộ nhớ tạm).

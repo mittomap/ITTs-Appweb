@@ -12,7 +12,7 @@
   const W = (b) => { const s = store.get(); return (s[BOOK[b].key] = s[BOOK[b].key] || {}); };
   /* Kỳ thi của một câu trong sổ: theo đề nguồn (src); câu Luyện nhanh, luyện theo dạng thuộc ngân hàng VSTEP */
   const exOf = (r) => { const T = A.practiceOf(r.src) || (A.MOCKS || []).find((x) => x.id === r.src); return T ? A.examOf(T) : 'VSTEP'; };
-  const norm = (s) => String(s || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9.:, ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const norm = (s) => String(s || '').toLowerCase().replace(/[’‘`´ʼ′']/g, '').replace(/[^a-z0-9.:, ]/g, ' ').replace(/\s+/g, ' ').trim();
 
   /* Ghi kết quả một câu: sai thì vào sổ (hoặc tăng số lần sai), đúng thì câu đang mở chuyển sang Đã xong */
   A.wbook = {

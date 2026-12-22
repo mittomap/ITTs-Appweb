@@ -52,12 +52,17 @@ var MQ_ASTATUS = { 'new': 'Chờ trả lời', ans: 'Đã trả lời', off: 'H�
 var MQ_MIN = 60000;
 
 /* ---------- Cổng vào: doGet / doPost của file nhận đăng ký gọi hàm này ---------- */
+var MQ_ADM_ACT = /^mentor_(admin|cfg|pause|next|callto|remove|finish|answer|credit|host|live|roomset|turnnote|me|issue|team|teamset|issuedone|kick)$/;
 function mentorRoute(e) {
   var p = (e && e.parameter) || {};
   /* Luồng [afi]: mã sai, mật khẩu sai và các yêu cầu chỉ đọc trả lời luôn, không giữ khóa ghi (khóa này Hỏi Mentor cũng dùng) */
   if (/^mentor_afi_/.test(String(p.action || '')) && typeof afiQuick === 'function') { try { var quick = afiQuick(p); if (quick) return mqOut(quick); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
   /* Tài liệu, bài giao cuối buổi: bai.gs */
   if (/^mentor_bai_/.test(String(p.action || ''))) { if (typeof bnQuick !== 'function') return mqOut({ ok: false, error: 'action' }); try { var bq = bnQuick(p); if (bq) return mqOut(bq); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
+  /* Mật khẩu quản trị, mã Mentor sai: trả lời (và chờ chống dò) trước khi lấy khóa ghi, để một trang nhập sai mật khẩu không làm học viên phải đợi */
+  var act0 = String(p.action || '');
+  if (MQ_ADM_ACT.test(act0) && !mqWho(p)) return mqOut({ ok: false, error: 'key' });
+  if ((/^mentor_ord_(list|paid|off|back)$/.test(act0) || /^mentor_hoi_(list|del|clear)$/.test(act0)) && !(typeof afiAdminOk === 'function' ? afiAdminOk(p.key) : (mqProp('MENTOR_KEY').length >= 8 && String(p.key || '') === mqProp('MENTOR_KEY')))) { Utilities.sleep(1200); return mqOut({ ok: false, error: 'key' }); }
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return mqOut({ ok: false, error: 'busy' });
   try {
@@ -145,19 +150,22 @@ function mqRows(sh, n) {
 function mqFromSheet() {
   var today = mqDay(Date.now());
   var Q = mqRows(mqTab(MQ_TAB_Q, MQ_HEAD_Q), MQ_HEAD_Q.length), Aa = mqRows(mqTab(MQ_TAB_A, MQ_HEAD_A), MQ_HEAD_A.length), Cc = mqRows(mqTab(MQ_TAB_C, MQ_HEAD_C), MQ_HEAD_C.length);
-  var seq = 0; Q.concat(Aa, Cc).forEach(function (x) { var n = parseInt(String(x.id).slice(1), 36); if (n > seq) seq = n; });
+  /* Câu đang chờ trả lời luôn được giữ, dù cũ; câu đã xong thì lấy 150 câu gần nhất. fresh: vừa đọc lại từ Sheet, chưa biết phòng nào đang trực (xem mqTick) */
+  var cut = Aa.length - 150; Aa = Aa.filter(function (a, i) { return i >= cut || a.status === 'new'; });
   return {
-    day: today, seq: seq,
+    day: today, fresh: Date.now(),
     list: Q.filter(function (e) { return e.day === today; }),
     hist: Q.filter(function (e) { return e.day !== today && (e.status === 'done' || e.status === 'skip'); }).slice(-150),
-    asks: Aa.slice(-150),
+    asks: Aa,
     cred: Cc.slice(-300)
   };
 }
 /* Ghi: bộ nhớ đệm giữ toàn bộ trạng thái (tối đa ~90 KB), Sheet ghi từng dòng đã đổi (tìm theo mã ở cột A) */
 function mqSave(S, changed) {
   S.cred = S.cred || [];
-  while (JSON.stringify(S).length > 90000 && (S.hist.length || S.asks.length > 50 || S.cred.length > 100)) { if (S.hist.length) S.hist.shift(); else if (S.asks.length > 50) S.asks.shift(); else S.cred.shift(); }
+  /* Giới hạn của Google là 100 KB mỗi khóa, chữ có dấu tính 2 đến 3 byte. Bỏ bớt theo thứ tự: lịch sử cũ, câu đã trả lời hoặc đã rút, ghi nhận cộng bù cũ; câu đang chờ trả lời bỏ sau cùng (vẫn còn trong Sheet) */
+  var size = mqBytes(JSON.stringify(S)), drop = function (L, keep, ok) { if (L.length <= keep) return false; for (var i = 0; i < L.length; i++) if (!ok || ok(L[i])) { size -= mqBytes(JSON.stringify(L[i])) + 1; L.splice(i, 1); return true; } return false; };
+  while (size > 95000 && (drop(S.hist, 0) || drop(S.asks, 20, function (a) { return a.status !== 'new'; }) || drop(S.cred, 100) || drop(S.asks, 20))) { /* bớt dần */ }
   CacheService.getScriptCache().put('mq_state', JSON.stringify(S), 21600);
   var shQ = null, shA = null, shC = null;
   Object.keys(changed).forEach(function (id) {
@@ -168,6 +176,7 @@ function mqSave(S, changed) {
     if (f) sh.getRange(f.getRow(), 1, 1, row.length).setValues([row]); else sh.appendRow(row);
   });
 }
+function mqBytes(s) { return unescape(encodeURIComponent(s)).length; }
 function mqTxt(v) { v = String(v == null ? '' : v).slice(0, 2000); return /^[=+\-@]/.test(v) ? "'" + v : v; }
 function mqTime(t) { return t ? Utilities.formatDate(new Date(t), MQ_TZ, 'dd/MM/yyyy HH:mm') : ''; }
 function mqCtxTxt(c) { return c ? [c.where, c.q ? '"' + c.q + '"' : '', c.mine ? 'Chọn: ' + c.mine : ''].filter(String).join(' · ') : ''; }
@@ -180,20 +189,28 @@ function mqAskRow(a) {
   var q = a.text + (a.adds || []).map(function (x) { return '\n[Bổ sung] ' + x.text; }).join('') + (a.more || []).map(function (m) { return '\n[Hỏi thêm] ' + m.text; }).join('');
   return [a.id, mqTime(a.at), mqTxt(a.name), mqTxt(a.skill), mqTxt(q), mqTxt(mqCtxTxt(a.ctx)), a.from || '', MQ_ASTATUS[a.status] || a.status, mqTxt(cur.answer || ''), mqTxt(cur.ansBy || ''), mqTime(cur.ansAt), JSON.stringify(a)];
 }
-function mqId(S, p) { S.seq = (S.seq || 0) + 1; return p + S.seq.toString(36) + Date.now().toString(36).slice(-3); }
+/* Mã ngẫu nhiên. Trước 22/12/2026 mã đếm tiếp từ mã lớn nhất trong Sheet, sau vài lần đọc lại thì tràn số và hai học viên có thể trùng mã */
+function mqId(S, p) { return p + Utilities.getUuid().replace(/-/g, '').slice(0, 12); }
 
 /* ---------- Luật theo thời gian (chạy mỗi lần có yêu cầu) ---------- */
 function mqTick(S, C, ch) {
   var now = Date.now(), today = mqDay(now), T = Math.max(1, +C.turnMins || 5) * MQ_MIN;
   var callMs = Math.max(10, +C.callSecs || 30) * 1000, maxCalls = Math.max(1, +C.maxCalls || 2);
-  if (S.day !== today) { /* qua ngày mới: người còn chờ chuyển thành tin nhắn hỏi Mentor, lượt xong vào lịch sử */
+  /* Vừa đọc lại từ Sheet (bộ nhớ đệm bị Google xóa giữa ca): chờ nhịp của trang Mentor trong 1 phút rồi mới kết luận là hết Mentor trực, không giải tán hàng chờ */
+  var grace = S.fresh && now - S.fresh < 60000 && !mqLiveNow(C, now).length; if (S.fresh && !grace) delete S.fresh;
+  if (S.day !== today) { /* qua ngày mới: phòng còn Mentor trực thì hàng chờ và lượt đang diễn ra giữ nguyên; không thì người còn chờ chuyển thành tin nhắn hỏi Mentor, lượt xong vào lịch sử */
+    var goOn = grace || !!mqNowSlot(C, now), keepL = [];
     S.list.forEach(function (e) {
+      if (goOn && /^(wait|call|in)$/.test(e.status)) { e.day = today; ch[e.id] = e; keepL.push(e); return; }
+      if (e.status === 'in') { e.status = 'done'; e.endAt = now; e.endWhy = 'closed'; e.run = false; ch[e.id] = e; }
       if (e.status === 'wait' || e.status === 'call') { e.status = 'left'; e.endAt = now; e.endWhy = 'closed'; ch[e.id] = e; mqToAsk(S, e, ch); }
       if (e.status === 'done' || e.status === 'skip') S.hist.push(e);
     });
-    S.list = []; S.day = today;
+    S.list = keepL; S.day = today;
   }
+  if (grace) return;
   S.list.forEach(function (e) {
+    if (e.status === 'call' && now - (+e.zSeen || 0) < 10000) e.callAt = now; /* Mentor đang thấy học viên trong Zoom (yêu cầu vào phòng còn trên đường): không tính là lỡ gọi */
     if (e.status === 'call' && now - e.callAt >= callMs) {
       if (e.calls >= maxCalls) { e.status = 'skip'; e.endAt = now; e.endWhy = 'nocall'; } else { e.calls += 1; e.callAt = now; }
       ch[e.id] = e;
@@ -324,16 +341,6 @@ function mqDemoWho() { var D = mqDemo(), T = mqTeam().filter(function (m) { retu
 function mqWho(p, S) {
   var k = String(p.key || ''), ak = mqProp('MENTOR_KEY');
   if (k && ak && ak.length >= 8 && k === ak) return { admin: true };
-  /* Vào phòng không cần mã (17/12/2026, anh BỎ 18/12/2026: cổng chỉ nhập token). Máy chủ không cấp phiên ot: mới nữa (openin báo lỗi);
-     nhánh dưới chỉ để phiên đã cấp trước đó hết tự nhiên khi kết thúc ca, không đá Mentor đang trực ra giữa chừng. Xóa nhánh này từ 20/12/2026.
-     Phiên chỉ dùng được 2 phút đầu (để vào phòng) và sau đó chỉ khi Mentor đó đang giữ một phòng: kết thúc ca, tắt Không cần mã, Tạm khóa hay Mời ra là hết hiệu lực */
-  if (/^ot:[0-9a-f]{40,80}$/.test(k)) {
-    var ov = String(CacheService.getScriptCache().get('mqo_' + mqHash(k.slice(3))) || '').split('|'), otid = ov[0], oat = +ov[1] || 0;
-    var o = otid ? mqTeam().filter(function (m) { return m.on !== false && m.id === otid; })[0] : null;
-    var holds = !!(o && S && S.live && Object.keys(S.live).some(function (id) { var v = S.live[id]; return v && typeof v === 'object' && v.tid === otid && v.op && mqLiveOn(id, Date.now()); }));
-    if (o && (holds || Date.now() - oat < 120000)) return { admin: false, t: o, open: true };
-    return null;
-  }
   var D0 = mqDemo(); if (D0.tok && k === D0.tok) { var dt = mqDemoWho(); if (dt) return { admin: false, t: dt, demo: true }; }
   if (k.length >= 8) { var h = mqHash(k), t = mqTeam().filter(function (m) { return m.on !== false && m.h && m.h === h; })[0]; if (t) return { admin: false, t: t }; }
   Utilities.sleep(1200); return null;
@@ -377,7 +384,7 @@ function mqHandle(p) {
   var LN0 = act === 'ping' ? mqLiveNow(C, Date.now()) : [];
   if (act === 'ping') return { ok: true, tok: mqDemoWho() ? mqDemo().tok : '', zoom: mqZoomReady(), key: mqProp('MENTOR_KEY').length >= 8, rooms: mqRoomInfo(C), ready: mqRooms(C).map(function (r) { return r.id; }), live: LN0, now: Date.now() };
   if (act === 'openin') return { ok: false, error: 'Cổng Mentor giờ chỉ đăng nhập bằng token. Nhập token quản trị gửi bạn nhé.' }; /* bỏ vào không cần mã 18/12/2026 */
-  var admin = /^(admin|cfg|pause|next|callto|remove|finish|answer|credit|host|live|roomset|turnnote|me|issue|team|teamset|issuedone|kick)$/.test(act);
+  var admin = MQ_ADM_ACT.test('mentor_' + act);
   var who = admin ? mqWho(p, S) : null;
   if (admin && !who) return { ok: false, error: 'key' };
   /* Mentor (mã riêng): tên luôn là tên trong tài khoản, chỉ điều hành phòng được phân, không làm việc của quản trị */
@@ -454,7 +461,10 @@ function mqHandle(p) {
   var txt = function (k, n) { return String(p[k] || '').slice(0, n || 800).trim(); };
 
   var lateN = mqLateRoom(S, C, now); mqLateTidy(S, now, lateN);
-  if (act === 'join') {
+  /* rid: app gửi lại vì chưa nhận được trả lời. Lần trước đã vào rồi thì trả lời là xong, không tạo thêm */
+  var rid = String(p.rid || '').replace(/[^a-z0-9]/g, '').slice(0, 30), again = rid && owner && S.list.concat(S.asks).some(function (x) { return x.owner === owner && x.rid === rid; });
+  if (again) { /* đã nhận */ }
+  else if (act === 'join') {
     if (!mqNowSlot(C, now)) res = { ok: false, error: 'Chưa có Mentor trực, bạn nhắn câu hỏi cho Mentor nhé.' };
     else if (myEntry()) res = { ok: false, error: 'Bạn đang trong hàng chờ rồi.' };
     else if (!mqLateCan(S, owner, lateN)) { res = { ok: false, error: 'late' }; if (!S.late.some(function (x) { return x.owner === owner; })) S.late.push({ owner: owner, day: S.day, at: now, okAt: 0 }); }
@@ -462,7 +472,7 @@ function mqHandle(p) {
       var max = +C.maxQueue || 0, n = S.list.filter(function (e) { return e.status === 'wait'; }).length;
       if (max && n >= max) res = { ok: false, error: 'Hàng chờ đã đủ ' + max + ' người. Bạn nhắn câu hỏi cho Mentor, hoặc thử lại sau ít phút nhé.' };
       else if (txt('text').length < 5) res = { ok: false, error: 'Câu hỏi quá ngắn.' };
-      else { var want = mqRooms(C).some(function (r) { return r.id === p.want; }) ? String(p.want) : ''; var e = { id: mqId(S, 'q'), day: S.day, owner: owner, cAt: +p.cAt || 0, cv: +p.cv || 0, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), prof: mqJson(p.prof, 2500), want: want, kind: 'live', status: 'wait', at: now, calls: 0 }; S.list.push(e); ch[e.id] = e; res.id = e.id; }
+      else { var want = mqRooms(C).some(function (r) { return r.id === p.want; }) ? String(p.want) : ''; var e = { id: mqId(S, 'q'), rid: rid, day: S.day, owner: owner, cAt: +p.cAt || 0, cv: +p.cv || 0, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), prof: mqJson(p.prof, 2500), want: want, kind: 'live', status: 'wait', at: now, calls: 0 }; S.list.push(e); ch[e.id] = e; res.id = e.id; }
     }
   } else if (act === 'mynote') { /* Ghi chú riêng của học viên trong lượt (anh 17/12/2026): lưu cùng lượt trên máy chủ, đổi máy hay xóa dữ liệu trình duyệt vẫn còn */
     var xn = find(S.list, p.id) || find(S.hist, p.id);
@@ -473,7 +483,8 @@ function mqHandle(p) {
     res.myhist = mqView({ day: S.day, list: [], asks: [], hist: rows, cred: [] }, owner, false).hist;
   } else if (act === 'ask') {
     if (txt('text').length < 5) res = { ok: false, error: 'Câu hỏi quá ngắn.' };
-    else { var a = { id: mqId(S, 'a'), owner: owner, cAt: +p.cAt || 0, cv: +p.cv || 0, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), trial: p.trial === '1', at: now, from: /^(text|lesson)$/.test(p.from) ? p.from : 'text', status: 'new' }; S.asks.push(a); ch[a.id] = a; res.id = a.id; }
+    else if (S.asks.filter(function (x) { return x.owner === owner && x.status === 'new'; }).length >= 10) res = { ok: false, error: 'Bạn đang có 10 câu chờ Mentor trả lời. Mentor trả lời bớt rồi bạn hỏi tiếp nhé.' };
+    else { var a = { id: mqId(S, 'a'), rid: rid, owner: owner, cAt: +p.cAt || 0, cv: +p.cv || 0, name: txt('name', 80) || 'Học viên', skill: txt('skill', 60), text: txt('text'), files: mqFiles(p.files), ctx: mqJson(p.ctx), trial: p.trial === '1', at: now, from: /^(text|lesson)$/.test(p.from) ? p.from : 'text', status: 'new' }; S.asks.push(a); ch[a.id] = a; res.id = a.id; }
   } else if (act === 'edit' || act === 'leave' || act === 'enter' || act === 'end' || act === 'move' || act === 'ticket' || act === 'hold') {
     var x = find(S.list, p.id);
     if (!x || x.owner !== owner) res = { ok: false, error: 'not_found' };
@@ -497,14 +508,17 @@ function mqHandle(p) {
     else if (act === 'enter') {
       if (x.status !== 'call' && x.status !== 'in') res = { ok: false, error: 'Chưa tới lượt bạn hoặc lượt đã hết.' };
       else if (x.status === 'call') { x.status = 'in'; x.inAt = x.inAt || now; x.used = +x.used || 0; x.tick = now; x.run = false; x.sSeen = now; x.sGone = 0; x.zMiss = 0; x.back = 0; x.usedSession = x.usedSession || p.session === '1'; ch[x.id] = x; }
+      else if (p.session === '1' && !x.usedSession) { x.usedSession = true; ch[x.id] = x; }
     } else if (act === 'end' && x.status === 'in') { x.status = 'done'; x.endAt = now; x.endWhy = 'self'; ch[x.id] = x; }
   } else if (/^(askedit|askadd|withdraw|followup)$/.test(act)) {
     var q = find(S.asks, p.id);
     if (!q || q.owner !== owner) res = { ok: false, error: 'not_found' };
     else if (act === 'askedit' && q.status === 'new') { var c1 = mqCur(q); c1.text = txt('text'); c1.editedAt = now; ch[q.id] = q; }
-    else if (act === 'askadd' && q.status === 'new') { var c2 = mqCur(q); (c2.adds = c2.adds || []).push({ text: txt('text'), files: mqFiles(p.files), at: now }); ch[q.id] = q; }
+    else if (act === 'askadd' && q.status === 'new' && (mqCur(q).adds || []).length >= 10) res = { ok: false, error: 'Câu này đã bổ sung 10 lần. Bạn chờ Mentor trả lời rồi hỏi thêm nhé.' };
+    else if (act === 'askadd' && q.status === 'new') { var c2 = mqCur(q); q.rid = rid; (c2.adds = c2.adds || []).push({ text: txt('text'), files: mqFiles(p.files), at: now }); ch[q.id] = q; }
     else if (act === 'withdraw' && q.status === 'new') { if (q.more && q.more.length && !q.more[q.more.length - 1].answer) { q.more.pop(); q.status = 'ans'; } else { q.status = 'off'; q.offAt = now; } ch[q.id] = q; }
-    else if (act === 'followup' && q.status === 'ans') { (q.more = q.more || []).push({ text: txt('text'), files: mqFiles(p.files), at: now, trial: p.trial === '1' }); q.status = 'new'; q.seen = true; ch[q.id] = q; }
+    else if (act === 'followup' && q.status === 'ans' && (q.more || []).length >= 20) res = { ok: false, error: 'Câu này đã hỏi thêm nhiều lần. Bạn gửi thành câu hỏi mới nhé.' };
+    else if (act === 'followup' && q.status === 'ans') { q.rid = rid; (q.more = q.more || []).push({ text: txt('text'), files: mqFiles(p.files), at: now, trial: p.trial === '1' }); q.status = 'new'; q.seen = true; ch[q.id] = q; }
     else res = { ok: false, error: 'state' };
   } else if (act === 'seen') {
     S.asks.forEach(function (a) { if (a.owner === owner && a.status === 'ans' && !a.seen) { a.seen = true; ch[a.id] = a; } });
@@ -548,11 +562,12 @@ function mqHandle(p) {
   } else if (act === 'next') { res.called = !!mqCallNext(S, C, p.room, ch); }
   else if (act === 'callto') {
     var w = find(S.list, p.id);
-    if (w && w.status === 'wait' && !S.list.some(function (e) { return e.room === p.room && (e.status === 'in' || e.status === 'call'); })) { w.status = 'call'; w.room = p.room; w.calls = (w.calls || 0) + 1; w.callAt = now; ch[w.id] = w; }
+    if (!mqRoomOpen(C, String(p.room || ''), now) || !(who.admin || (S.live[p.room] || {}).tid === tid)) res = { ok: false, error: 'Phòng này không do bạn trực.' };
+    else if (w && w.status === 'wait' && !S.list.some(function (e) { return e.room === p.room && (e.status === 'in' || e.status === 'call'); })) { w.status = 'call'; w.room = p.room; w.calls = (w.calls || 0) + 1; w.callAt = now; ch[w.id] = w; }
   } else if (act === 'remove') {
     var r0 = find(S.list, p.id); if (r0 && (r0.status === 'wait' || r0.status === 'call')) { r0.status = 'skip'; r0.endAt = now; r0.endWhy = 'mentor'; ch[r0.id] = r0; }
   } else if (act === 'finish') {
-    var f0 = S.list.filter(function (e) { return e.room === p.room && (e.status === 'in' || e.status === 'call'); })[0];
+    var f0 = !(who.admin || (S.live[p.room] || {}).tid === tid) ? null : S.list.filter(function (e) { return e.room === p.room && (e.status === 'in' || e.status === 'call'); })[0];
     if (f0) { if (f0.status === 'call') { f0.status = 'skip'; f0.endWhy = 'mentor'; } else { f0.status = 'done'; f0.endWhy = 'mentor'; if (p.lost === '1' || f0.sGone) f0.lost = 1; /* Mentor đóng lượt lúc học viên đang vắng: học viên mở lại trang thấy báo lượt gặp sự cố, không tự vào lại */ f0.mt = tid; f0.mtn = by; mqStatTurn(tid, (f0.used != null ? +f0.used : now - (f0.inAt || now)) / 60000, S.day); } f0.endAt = now; ch[f0.id] = f0; }
     if (p.brk === '1' && S.live[p.room] && typeof S.live[p.room] === 'object') S.live[p.room].pause = now; /* Xong lượt, tạm nghỉ: một bước, không ai bị mời chen giữa */
     if (p.next === '1') mqCallNext(S, C, p.room, ch);

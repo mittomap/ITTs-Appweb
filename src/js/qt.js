@@ -62,7 +62,7 @@
 
   const blank = (x) => x == null || !String(x).trim();
   /* 40,000 = 40.000 = 40000; 9:30 = 9.30 nhưng khác 930, 2.5 khác 25 */
-  const norm = (x) => String(x == null ? '' : x).trim().toLowerCase().replace(/[’‘`]/g, "'").replace(/[“”]/g, '"').replace(/(\d)[.,](?=\d{3}(?!\d))/g, '$1').replace(/(\d)[.,:](?=\d)/g, '$1~').replace(/[.?!,;:"]/g, '').replace(/\s+/g, ' ');
+  const norm = (x) => String(x == null ? '' : x).trim().toLowerCase().replace(/[’‘`´ʼ′]/g, "'").replace(/[“”]/g, '"').replace(/[‐‑‒–—−]/g, '-').replace(/([a-z])\s?-\s?(?=[a-z])/g, '$1 ').replace(/(\d)[.,](?=\d{3}(?!\d))/g, '$1').replace(/(\d)[.,:](?=\d)/g, '$1~').replace(/[.?!,;:"]/g, '').replace(/\s+/g, ' ');
   const arr = (v) => (Array.isArray(v) ? v : v == null || v === '' ? [] : [v]);
   const strs = (v) => arr(v).map((x) => String(x == null ? '' : x).trim()).filter(Boolean);
   /* Xáo trộn cố định theo nội dung: cùng câu thì cùng thứ tự trên mọi máy */
@@ -117,7 +117,7 @@
       }
       return q;
     }
-    if (K === 'tf') { if (typeof q.a !== 'boolean') q.a = q.a === 0 || q.a === true || /^(t|true|đúng|dung|1)$/i.test(String(q.a)); delete q.opts; }
+    if (K === 'tf') { if (q.a === -1) q.a = null; /* nhập từ file mà không đọc được đáp án: để trống cho người soạn chọn */ else if (typeof q.a !== 'boolean' && q.a !== null) q.a = q.a === 0 || q.a === true || /^(t|true|đúng|dung|1)$/i.test(String(q.a)); delete q.opts; }
     if (K === 'ms') { q.a = [...new Set(arr(q.a).map(Number).filter((x) => Number.isInteger(x)))].sort((x, y) => x - y); }
     if (K === 'open') { q.acc = strs(q.acc).filter((x) => norm(x) !== norm(q.a)); if (q.a == null) q.a = ''; }
     if (K === 'fill') q.blanks = arr(q.blanks).map((b) => (Array.isArray(b) ? [String(b[0] == null ? '' : b[0]), strs(b[1]), strs(b[2])] : [String(b.a != null ? b.a : b.correct_answer || ''), strs(b.acc || b.accepted_answers), strs(b.dist || b.distractors)]));
@@ -275,9 +275,10 @@
 
   /* ---------- Chấm điểm ---------- */
   const fresh = (q) => (q && q.kind === 'tvideo' ? TV().fresh() : q && q.kind === 'passage' ? { sub: (q.qs || []).map(fresh) } : { pick: null, picks: [], vals: [], at: 0, text: '', sel: [], place: {}, cur: null, said: null, score: null, rec: false, err: '', ck: {} });
-  /* câu từ 3 từ: viết tắt hay viết đầy đủ (didn't / did not, it's / it is) đều được */
-  const full = (x) => { const t = norm(x); return t.split(' ').length < 3 ? t : t.replace(/\bcan't\b|\bcannot\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/n't\b/g, ' not').replace(/'re\b/g, ' are').replace(/'m\b/g, ' am').replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/\b(it|he|she|that|there|what|where|who|here)'s\b/g, '$1 is'); };
-  const okText = (v, a, acc) => !blank(v) && [a].concat(acc || []).some((x) => !blank(x) && (norm(x) === norm(v) || full(x) === full(v)));
+  /* viết tắt hay viết đầy đủ (didn't / did not, it's / it is, let's / let us) đều được */
+  const full = (x) => norm(x).replace(/\bcan't\b|\bcannot\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/n't\b/g, ' not').replace(/'re\b/g, ' are').replace(/'m\b/g, ' am').replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/\b(it|he|she|that|there|what|where|who|here)'s\b/g, '$1 is').replace(/\blet's\b/g, 'let us'); /* 'd: có thể là would hoặc had */
+  const fulls = (x) => { const t = full(x); return /\b(i|you|he|she|it|we|they|there|who)'d\b/.test(t) ? [t.replace(/'d\b/g, ' would'), t.replace(/'d\b/g, ' had')] : [t]; };
+  const okText = (v, a, acc) => !blank(v) && [a].concat(acc || []).some((x) => !blank(x) && (norm(x) === norm(v) || fulls(x).some((t) => fulls(v).includes(t))));
   /* Trả lời ngắn sau bài đọc, nghe (loose): viết đủ ý là đúng, không bắt đúng từng chữ (có từ 60% số từ của một đáp án) */
   const okOpen = (q, s) => okText(s.text, q.a, q.acc) || (!!q.loose && !blank(s.text) && [q.a].concat(q.acc || []).some((x) => sayScore(x, s.text) >= 0.6));
   /* So câu đọc to với câu chuẩn: tỉ lệ từ của câu chuẩn có trong lời nhận được (đúng thứ tự gần đúng) */

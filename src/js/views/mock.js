@@ -264,7 +264,7 @@
         else if (d.play) {
           const g = d.play;
           if (playing === g) { A.tts.stop(); playing = null; }
-          else if (!D.played[g] || D.sec === 4) { A.tts.stop(); if (A.tts.play(audioText(g), () => { playing = null; draw(); }, A.tts.EXAM)) { playing = g; D.played[g] = 1; save(); } else A.toast('Trình duyệt này chưa hỗ trợ đọc to.'); }
+          else if (!D.played[g] || D.sec === 4) { A.tts.stop(); if (A.tts.play(audioText(g), () => { playing = null; if (A.tts.failed && D.sec !== 4) { delete D.played[g]; save(); } draw(); }, A.tts.EXAM)) { playing = g; D.played[g] = 1; save(); } /* file không mở được: trả lại lượt nghe */ else A.toast('Trình duyệt này chưa hỗ trợ đọc to.'); }
         }
         else if (d.act === 'submitsec') {
           const miss = D.sec === 0 ? LI.length - Object.keys(D.pL).length : D.sec === 1 ? RI.length - Object.keys(D.pR).length : 1;

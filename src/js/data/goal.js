@@ -272,7 +272,7 @@
           { q: 'Our office ___ on the fifth floor.', o: ['is', 'are', 'be', 'am'], a: 0 },
           { q: 'Please ___ the form and return it to Human Resources.', o: ['complete', 'completes', 'completed', 'completing'], a: 0 },
           { q: 'The flight to Singapore was delayed ___ bad weather.', o: ['because of', 'because', 'so', 'although'], a: 0 },
-          { q: 'Ms. Lim is the ___ candidate for the manager position.', o: ['strong', 'stronger', 'strongest', 'strongly'], a: 2 },
+          { q: 'Of all the candidates for the manager position, Ms. Lim is the ___.', o: ['strong', 'stronger', 'strongest', 'strongly'], a: 2 },
           { q: 'Employees who work overtime will be paid ___.', o: ['accord', 'accordingly', 'according', 'accordance'], a: 1 },
           { q: 'Read: "Reminder: The quarterly report is due on Friday. Please email it to finance@company.com, not to your manager." Who should receive the report?', o: ['Your manager', 'The finance team', 'The customer', 'Human Resources'], a: 1 },
           { q: 'The marketing plan has ___ been approved by the director.', o: ['yet', 'already', 'still', 'ever'], a: 1 },

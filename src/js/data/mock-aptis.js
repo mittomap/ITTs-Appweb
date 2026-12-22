@@ -885,7 +885,7 @@
       "note": "You are talking to other members of the club in an online chat. Answer each question in about 20 words. Use full sentences.",
       "prompt": "Answer the three messages from club members (about 20 words each):\n1. Tom: Hi! How often do you do exercise?\n2. Anna: What sports were popular when you were a child?\n3. Ben: We want to have a club party. What should we do at the party?",
       "checks": [
-       "Trả lời đủ 3 câu hỏi, mỗi câu khoảng 20 từ",
+       "Trả lời đủ 3 câu hỏi, mỗi câu khoảng 20 từ. Thi thật cần 30–40 từ mỗi câu, bạn thêm lý do hoặc ví dụ cho đủ",
        "Câu 2 dùng thì quá khứ đơn",
        "Câu 3 đưa ra gợi ý (We could… / Let’s…) và lý do",
        "Dùng từ nối and, but, because",
@@ -902,6 +902,7 @@
       "checks": [
        "Email 1 thân mật (Hi …, Love/See you), khoảng 40 từ",
        "Email 2 trang trọng (Dear Sir or Madam, Yours faithfully), khoảng 80 từ",
+       "Thi thật dài hơn: Email 1 khoảng 50 từ, Email 2 từ 120 đến 150 từ",
        "Email 2 nêu vấn đề và hỏi ít nhất 2 câu (khi nào mở lại, có giảm phí không…)",
        "Không dùng từ viết tắt, câu ngắn rõ ràng trong email trang trọng",
        "Tổng ít nhất 120 từ"
@@ -1320,7 +1321,7 @@
         [
          "having",
          "had",
-         "have"
+         "has"
         ],
         1,
         "Cuối tuần đã qua → quá khứ đơn: I hope you had a good weekend."
@@ -2932,11 +2933,11 @@
      {
       "type": "write",
       "title": "Part 3",
-      "min": 120,
-      "note": "You are talking to three other members of the club in an online chat room. Answer each question in 40–50 words, using full sentences.",
-      "prompt": "Answer the three club members (40–50 words each):\n1. Ana: Hi, welcome to the club! What kind of photos do you find most interesting, and why?\n2. Tom: We’re planning a trip next month. Would you prefer to go to the mountains or to the coast? Why?\n3. Linh: Some members think smartphones have made photography too easy and less special. What do you think?",
+      "min": 90,
+      "note": "You are talking to three other members of the club in an online chat room. Answer each question in 30–40 words, using full sentences.",
+      "prompt": "Answer the three club members (30–40 words each):\n1. Ana: Hi, welcome to the club! What kind of photos do you find most interesting, and why?\n2. Tom: We’re planning a trip next month. Would you prefer to go to the mountains or to the coast? Why?\n3. Linh: Some members think smartphones have made photography too easy and less special. What do you think?",
       "checks": [
-       "Trả lời đúng cả 3 câu hỏi, mỗi câu 40–50 từ",
+       "Trả lời đúng cả 3 câu hỏi, mỗi câu 30–40 từ. Viết dài hơn một chút vẫn được",
        "Có lý do và ví dụ cụ thể cho từng câu",
        "Dùng từ nối (although, whereas, as a result…) và cấu trúc B2",
        "Giọng thân thiện, phù hợp chat câu lạc bộ"

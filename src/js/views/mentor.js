@@ -82,13 +82,21 @@
       html: `${box}${inp}${buy}${use}${canSend || zoom ? consentLine() : ''}<div class="dlg-acts mqa-acts">${btns}</div>` }).then((v) => {
       document.removeEventListener('input', onIn); document.removeEventListener('click', guard, true);
       const q = { skill, text: text.trim(), files: [], ctx, from: 'lesson' };
-      if (v === 'send') { A.mq.ask(Object.assign(q, { trial })); if (trial) A.mq.useFree(); A.toast(T('tSent'), 'ok'); }
-      else if (v === 'zoom') pendFirst().then((go) => { if (!go) return; const r = A.mq.join(q); if (r.err) A.toast(r.err, 'err'); else { A.toast(T('tQueued'), 'ok'); location.hash = '#/hoi-mentor'; } });
+      if (v === 'send') sendAsk(q, trial, T('tSent'));
+      else if (v === 'zoom') pendFirst().then((go) => { if (!go) return; const r = A.mq.join(q); if (r.err) A.toast(r.err, 'err'); else { location.hash = '#/hoi-mentor'; A.mq.sent().then((ok) => (ok ? A.toast(T('tQueued'), 'ok') : notSent(q))); } });
       else if (v === 'start') A.startMentor();
       else if (v === 'shop') { try { sessionStorage.setItem(DK, JSON.stringify({ skill, text: (ctx.where ? ctx.where + (ctx.q ? ': ' + ctx.q : '') + '\n' : '') + text.trim(), files: [] })); } catch (e) { /* bỏ qua */ } A.showShop('mentor'); }
       return v;
     });
   };
+
+  /* Máy chủ chưa nhận (đã tự gửi lại 3 lần): trả câu hỏi về ô nhập ở trang Hỏi Mentor, báo rõ là chưa gửi */
+  const notSent = (q) => {
+    const F = draft(); if (!String(F.text || '').trim()) { F.text = A.mq.noQ(q.text) ? '' : q.text; F.skill = q.skill || ''; F.files = (q.files || []).slice(); F.want = q.want || ''; keep(F); }
+    A.toast(T('tNotSent'), { type: 'warn', long: true, key: 'mq-notsent' }); if (backIn && /^#\/hoi-mentor/.test(location.hash)) backIn();
+  };
+  let backIn = null;
+  const sendAsk = (q, trial, done) => { A.mq.ask(Object.assign(q, { trial })); if (trial) A.mq.useFree(); return A.mq.sent().then((ok) => { if (ok) { A.toast(done, 'ok'); return true; } if (trial) A.mq.backFree(); notSent(q); return false; }); };
 
   /* Hộp sửa, bổ sung, hỏi thêm một câu hỏi đã gửi (cùng kiểu hộp Hỏi Mentor câu này) */
   const textDlg = (title, val, withFile, ok, note) => {
@@ -102,7 +110,7 @@
   };
 
   A.views.mentor = () => {
-    const F = draft();
+    const F = draft(); backIn = () => { Object.assign(F, draft()); askOpen = true; A.rerenderView(); };
     let askOpen = false, editing = false, mic = true, cam = false, warned = '', sig = '', err = '', joining = false, cErr = false;
     let hTab = 'all'; let tlTab = 'q'; const tlSeen = {}, tlAuto = {}, tlInit = {}; /* cột công cụ trong phòng: thẻ đang mở, số tài liệu đã xem, đã tự chuyển thẻ chưa (theo lượt) */
     const LOSTK = 'itts-mq-lost';
@@ -422,14 +430,17 @@
           const [k, id] = b.dataset.mqk.split('|'), q = A.mq.read().asks.find((x) => x.id === id); if (!q) return;
           const c = A.mq.cur(q), done = () => A.rerenderView();
           if (k === 'edit') textDlg(T('kEdit'), c.text, false, T('kEditOk')).then((r) => { if (r && r.text.length >= 5) { A.mq.editAsk(id, r.text); A.toast(T('tEdited'), 'ok'); done(); } else if (r) A.toast(T('tShort'), 'warn'); });
-          if (k === 'add') textDlg(T('kAdd'), '', true, T('kAddOk')).then((r) => { if (r && (r.text || r.files.length)) { A.mq.addTo(id, r.text, r.files); A.toast(T('tAdded'), 'ok'); done(); } });
+          /* Chưa gửi được thì mở lại hộp với đúng chữ vừa gõ */
+          const more = (v) => textDlg(T('kAdd'), v || '', true, T('kAddOk')).then((r) => { if (r && (r.text || r.files.length)) { A.mq.addTo(id, r.text, r.files); A.mq.sent().then((ok) => { if (ok) A.toast(T('tAdded'), 'ok'); else { A.toast(T('tNotSent2'), { type: 'warn', key: 'mq-notsent' }); more(r.text); } }); done(); } });
+          if (k === 'add') more();
           if (k === 'more') {
             /* Chưa có gói Mentor trả phí: Hỏi thêm tính vào số câu hỏi thử */
             const trial = !A.mq.right().text, free = A.mq.freeLeft();
             if (trial && free <= 0) { A.dialog({ title: T('kMore'), cls: 'dlg-sm', html: `<p class="muted">${H('kMoreOut')}</p>`, ok: T('bShop'), cancel: T('fCancel') }).then((ok) => { if (ok) A.showShop('mentor'); }); return; }
-            textDlg(T('kMore'), '', true, T('kMoreOk'), trial ? T('kMoreTrial', { n: free }) : '').then((r) => { if (r && r.text.length >= 5) { A.mq.followUp(id, r.text, r.files, trial); if (trial) A.mq.useFree(); A.toast(T('tMore'), 'ok'); done(); } else if (r) A.toast(T('tShort'), 'warn'); });
+            const ask2 = (v) => textDlg(T('kMore'), v || '', true, T('kMoreOk'), trial ? T('kMoreTrial', { n: free }) : '').then((r) => { if (r && r.text.length >= 5) { A.mq.followUp(id, r.text, r.files, trial); if (trial) A.mq.useFree(); A.mq.sent().then((ok) => { if (ok) A.toast(T('tMore'), 'ok'); else { if (trial) A.mq.backFree(); A.toast(T('tNotSent2'), { type: 'warn', key: 'mq-notsent' }); ask2(r.text); } }); done(); } else if (r) A.toast(T('tShort'), 'warn'); });
+            ask2();
           }
-          if (k === 'off') { const m = q.more && q.more.length ? q.more[q.more.length - 1] : null, tr = m && !m.answer ? m.trial : q.trial; A.dialog({ title: T('offTitle'), html: `<p class="muted">${H(m && !m.answer ? 'offMore' : 'offText')}${tr ? ' ' + H('offTrial') : ''}</p>`, ok: T('offOk'), cancel: T('offKeep'), cls: 'dlg-sm' }).then((ok) => { if (ok) { A.mq.withdraw(id); A.toast(T('tOff'), 'ok'); done(); } }); }
+          if (k === 'off') { const m = q.more && q.more.length ? q.more[q.more.length - 1] : null, tr = m && !m.answer ? m.trial : q.trial; A.dialog({ title: T('offTitle'), html: `<p class="muted">${H(m && !m.answer ? 'offMore' : 'offText')}${tr ? ' ' + H('offTrial') : ''}</p>`, ok: T('offOk'), cancel: T('offKeep'), cls: 'dlg-sm' }).then((ok) => { if (ok) { A.mq.withdraw(id); A.mq.sent().then((ok2) => A.toast(ok2 ? T('tOff') : T('tNotOff'), ok2 ? 'ok' : { type: 'warn' })); done(); } }); }
           return;
         }
         if (b.dataset.mqtab) { tlTab = b.dataset.mqtab; return true; }
@@ -454,8 +465,8 @@
           const q = { skill: F.skill || T('skillAny'), text: F.text.trim() || T('noText'), files: F.files.slice(), want: F.want || '' };
           const clear = () => { F.skill = ''; F.text = ''; F.files = []; askOpen = false; keep(F); };
           if (a === 'saveEdit') { if (e) A.mq.edit(e.id, q); editing = false; A.toast(T('tSaved'), 'ok'); }
-          else if (a === 'ask') { const trial = !A.mq.right().text; if (trial && A.mq.freeLeft() <= 0) { err = T('aFreeOut'); return true; } A.mq.ask(Object.assign(q, { trial })); if (trial) A.mq.useFree(); A.toast(T('tAsked', { next: A.mq.nextTxt() }), 'ok'); }
-          else { devFirst().then((ok) => (ok ? pendFirst() : false)).then((go) => { if (!go) { A.rerenderView(); return; } const r = A.mq.join(q); if (r.err) err = r.err; else { A.toast(T('tQueued'), 'ok'); clear(); } A.rerenderView(); }); return; }
+          else if (a === 'ask') { const trial = !A.mq.right().text; if (trial && A.mq.freeLeft() <= 0) { err = T('aFreeOut'); return true; } sendAsk(q, trial, T('tAsked', { next: A.mq.nextTxt() })); }
+          else { devFirst().then((ok) => (ok ? pendFirst() : false)).then((go) => { if (!go) { A.rerenderView(); return; } const r = A.mq.join(q); if (r.err) err = r.err; else { clear(); A.mq.sent().then((ok) => (ok ? A.toast(T('tQueued'), 'ok') : notSent(q))); } A.rerenderView(); }); return; }
           clear(); return true;
         }
         if (a === 'edit' && e) { F.skill = e.skill; F.text = noQ(e.text) ? '' : e.text; F.files = (e.files || []).slice(); editing = true; return true; }

@@ -5,18 +5,29 @@
   const key = (d) => { const x = new Date(d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
   const isoKey = (d) => A.dayKey(d);
   const act = () => store.get().activity || {};
-  const shields = () => { const st = store.get(); if (st.streakShield == null) { st.streakShield = A.rule('streakShields'); store.save(); } return st.streakShield; };
+  /* Lượt bảo vệ chuỗi: lỡ đúng 1 ngày mà còn lượt thì tự dùng, chuỗi nối tiếp. Đạt mục tiêu XP 7 ngày liền thì được thêm 1 lượt (giữ nhiều nhất SH_MAX) */
+  const SH_MAX = 3, back = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return isoKey(d); };
+  const shields = () => {
+    const st = store.get(), a = act(); let ch = false;
+    if (st.streakShield == null) { st.streakShield = +A.rule('streakShields') || 0; ch = true; }
+    const sd = st.shieldDays = st.shieldDays || {};
+    if (st.streakShield > 0 && !a[back(1)] && !sd[back(1)] && a[back(2)]) { sd[back(1)] = 1; st.streakShield--; ch = true; }
+    const goal = A.dailyGoal ? A.dailyGoal(st.profile) : 0, from = a[back(0)] >= goal ? 0 : 1, last = st.shieldAt || '';
+    if (goal > 0 && st.streakShield < SH_MAX && [0, 1, 2, 3, 4, 5, 6].every((i) => a[back(from + i)] >= goal && back(from + i) > last)) { st.streakShield++; st.shieldAt = back(from); ch = true; }
+    if (ch) store.save(); return st.streakShield;
+  };
+  setTimeout(shields, 0);
   const flame = (s, on) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 3.5 5 5.6 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.4 2-4.3.2 1.5 1 2.6 2.2 3C11 8.5 11.3 5 12 2z" fill="${on ? '#F97316' : 'var(--line2)'}"/><path d="M12 13c.8 1.3 2.2 2 2.2 3.6a2.2 2.2 0 0 1-4.4 0c0-1 .6-1.8 1.2-2.3.1.6.5 1 1 1.1-.2-.8-.2-1.6 0-2.4z" fill="${on ? '#FDBA74' : 'var(--card)'}"/></svg>`;
 
   function longest() {
     const days = Object.keys(act()).filter((k) => act()[k]).sort(); let best = 0, run = 0, prev = null;
-    days.forEach((k) => { const d = new Date(k + 'T00:00:00Z'); run = prev && (d - prev) === 864e5 ? run + 1 : 1; best = Math.max(best, run); prev = d; });
+    days.forEach((k) => { const d = new Date(k + 'T00:00:00Z'), gap = prev ? (d - prev) / 864e5 : 0; run = gap === 1 || (gap === 2 && (store.get().shieldDays || {})[new Date(d - 864e5).toISOString().slice(0, 10)]) ? run + 1 : 1; best = Math.max(best, run); prev = d; });
     return best;
   }
 
   A.showStreak = () => {
     const now = new Date(); let y = now.getFullYear(), m = now.getMonth();
-    const n = store.streak(), today = !!act()[isoKey(now)], sh = shields();
+    const sh = shields(), n = store.streak(), today = !!act()[isoKey(now)];
     const head = `<div class="stk-head">${A.cam(today ? 'win' : 'hi', 52)}<div><h3>${today ? 'Đã giữ chuỗi hôm nay!' : n ? 'Chuỗi đang chờ bạn' : 'Bắt đầu chuỗi mới'}</h3><p>${today ? `Mai bạn quay lại để lên ${n + 1} ngày nhé.` : n ? `Bạn làm 1 hoạt động hôm nay để giữ chuỗi ${n} ngày.` : 'Bạn làm 1 hoạt động hôm nay để có ngày đầu tiên.'}</p></div></div>
       <div class="stk-stats"><div>${flame(18, n > 0)}<b>${n}</b><small>hiện tại</small></div><div><b>${longest()}</b><small>dài nhất</small></div><div><b id="stk-mcount">0</b><small>tháng này</small></div></div>`;
     const cal = () => {
@@ -24,9 +35,9 @@
       let cells = '', count = 0;
       for (let i = 0; i < lead; i++) cells += '<span></span>';
       for (let d = 1; d <= days; d++) {
-        const dt = new Date(y, m, d), k = isoKey(dt), on = !!A_[k], isT = key(dt) === key(now), fut = dt > now;
+        const dt = new Date(y, m, d), k = isoKey(dt), on = !!A_[k], sv = !on && !!(store.get().shieldDays || {})[k], isT = key(dt) === key(now), fut = dt > now;
         if (on) count++;
-        cells += `<span class="stk-d${on ? ' on' : ''}${isT ? ' today' : ''}${fut ? ' fut' : ''}" title="${d}/${m + 1}${on ? ' · đã học' : ''}">${on ? flame(14, true) : ''}<i>${d}</i></span>`;
+        cells += `<span class="stk-d${on ? ' on' : ''}${isT ? ' today' : ''}${fut ? ' fut' : ''}" title="${d}/${m + 1}${on ? ' · đã học' : sv ? ' · đã dùng lượt bảo vệ' : ''}">${on ? flame(14, true) : sv ? `<span class="stk-sv" aria-hidden="true">${icon.shield(14)}</span>` : ''}<i>${d}</i></span>`;
       }
       const canNext = y < now.getFullYear() || (y === now.getFullYear() && m < now.getMonth());
       return `<div class="stk-cal"><div class="stk-nav"><b>Tháng ${m + 1}/${y}</b><span><button type="button" data-stkm="-1" aria-label="Tháng trước">‹</button><button type="button" data-stkm="1" aria-label="Tháng sau" ${canNext ? '' : 'disabled'}>›</button></span></div>

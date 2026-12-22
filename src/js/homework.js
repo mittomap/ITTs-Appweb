@@ -94,9 +94,9 @@
   document.addEventListener('change', (e) => { const k = e.target.dataset && e.target.dataset.hwpic; if (!k) return; const F = [...e.target.files].slice(0, 3 - (PIC[k] || []).length); e.target.value = ''; /* chọn lại đúng ảnh vừa xóa vẫn nhận */ ERR[k] = ''; Promise.all(F.map((f) => shrink(f).catch((er) => { ERR[k] = tx(er && er.message === 'long' ? 'eLong' : 'eImg'); return ''; }))).then((L) => { PIC[k] = (PIC[k] || []).concat(L.filter(Boolean)).slice(0, 3); redraw(); }); });
   document.addEventListener('toggle', (e) => { const d = e.target; if (!d.dataset || !d.dataset.hwm || !d.open || !cur) return; const x = rec(cur.id, d.dataset.hwm), b = d.querySelector('.hw-imgs'); if (x && b) loadImgs(b, x, { uid: A.mq.uid() }); }, true);
   /* Đang chờ chấm: hỏi lại khi quay lại tab và mỗi phút */
-  const waits = () => Object.values(mem().l).some((x) => x && x.k === 't' && !x.gat);
+  const waits = () => Object.values(mem().l).some((x) => x && x.k === 't' && (!x.gat || x.again || Date.now() - (+x.gat || Date.parse(x.gat) || 0) < 6048e5)); /* vừa chấm trong 7 ngày: Mentor có thể sửa điểm hay cho nộp lại */
   document.addEventListener('visibilitychange', () => { if (!document.hidden && A.store && waits()) pull(true); });
   setInterval(() => { if (!document.hidden && A.store && waits()) pull(true); }, 60000);
   /* Mở app: có bài đang chờ chấm thì hỏi máy chủ một lần */
-  setTimeout(() => { if (A.store && Object.values(mem().l).some((x) => x && x.k === 't' && !(x.gat && !x.again))) pull(); }, 5000);
+  setTimeout(() => { if (A.store && Object.values(mem().l).some((x) => x && x.k === 't')) pull(); }, 5000);
 })(window.App);

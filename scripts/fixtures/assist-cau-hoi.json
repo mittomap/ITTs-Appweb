@@ -523,5 +523,8 @@
 {"q":"giảm giá cho em 50% đi, sv nghèo mà","loai":"ngoai","ok":[]},
 {"q":"hôm qua bận quá quên học, chuỗi của em có mất ko ạ","loai":"trong","ok":["hd-chuoi-ngay"]},
 {"q":"zoom là gì, tải zoom về win 7 kiểu gì","loai":"ngoai","ok":[]},
-{"q":"từ vựng có chia theo chủ đề không bạn","loai":"trong","ok":["hd-tu-vung"]}
+{"q":"từ vựng có chia theo chủ đề không bạn","loai":"trong","ok":["hd-tu-vung"]},
+{"q":"e nên chọn kỳ thi nào","ok":["chon-ky-thi"],"loai":"trong","vi":"chọn kỳ thi"},
+{"q":"nên học kỳ thi nào ạ","ok":["chon-ky-thi"],"loai":"trong","vi":"chọn kỳ thi"},
+{"q":"học có cần mạng ko","ok":["can-mang"],"loai":"trong","vi":"cần mạng"}
 ]

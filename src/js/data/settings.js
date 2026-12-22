@@ -233,6 +233,9 @@
     ['eText', 'Lỗi: câu hỏi quá ngắn', 'Bạn viết câu hỏi rõ hơn một chút (ít nhất 10 ký tự) để Mentor chuẩn bị trước nhé.'],
     ['eShort', 'Lỗi: hộp hỏi nhanh quá ngắn', 'Bạn ghi thêm vài chữ về chỗ chưa hiểu để Mentor trả lời đúng ý nhé.'],
     ['tSaved', 'Báo: đã lưu câu hỏi trong hàng', 'Đã lưu câu hỏi, bạn vẫn giữ chỗ trong hàng'],
+    ['tNotSent', 'Báo: câu hỏi chưa gửi được', 'Chưa gửi được. Câu hỏi của bạn vẫn còn trong ô nhập ở trang Hỏi Mentor. Bạn kiểm tra mạng rồi gửi lại nhé.'],
+    ['tNotSent2', 'Báo: phần hỏi thêm, bổ sung chưa gửi được', 'Chưa gửi được. Bạn kiểm tra mạng rồi gửi lại nhé.'],
+    ['tNotOff', 'Báo: chưa rút được câu hỏi', 'Chưa rút được câu này. Mentor có thể vừa trả lời, bạn xem lại nhé.'],
     ['tAsked', 'Báo: đã nhắn hỏi · {next}', 'Đã gửi câu hỏi. Mentor trả lời {next}'],
     ['tSent', 'Báo: đã gửi từ hộp hỏi nhanh', 'Đã gửi câu hỏi cho Mentor. Câu trả lời hiện ở trang Hỏi Mentor'],
     ['tQueued', 'Báo: đã xếp hàng', 'Bạn đã vào hàng chờ. Đến lượt, app sẽ gọi bạn'],
@@ -680,6 +683,7 @@
   /* Chữ trên giao diện: lời chào Trang chủ, nhãn gói nên chọn (trang mua, gia hạn) */
   A.UI_TEXT = {
     /* Lối đi chung: hộp Trợ giúp, hộp Thêm, Sổ câu sai, Bài thầy giao (views/hub.js) */
+    plExp: '{khoa} đã hết hạn nên các buổi học chưa được xếp vào lộ trình.', plExpBtn: 'Gia hạn', saveFull: 'Máy bạn đã đầy bộ nhớ nên tiến độ mới chưa lưu được.',
     expRenewBtn: 'Gia hạn để học tiếp', limBuy: 'Mua thêm', hbMore: 'Thêm', nfT: 'Không tìm thấy trang', nfS: 'Đường dẫn này bị sai, hoặc nội dung đã được gỡ.', nfOwn: 'Đường dẫn này thuộc tài khoản khác hoặc đã hết hạn. Bạn đăng nhập đúng tài khoản rồi mở lại nhé.', nfUp: 'Về {trang}', pfData: 'Dữ liệu và tài khoản trên máy này', pfMore: 'Cài đặt và hỗ trợ', pfTitles: 'Danh hiệu', pfTitlesN: 'Đã sưu tầm {n}/{tong}', pfBuddy: 'Bạn đồng hành', pfLook: 'Giao diện', pfContact: 'Liên hệ trung tâm', accMore: 'Chi tiết từng gói đã mua', passT: 'Đổi mật khẩu', passOld: 'Mật khẩu hiện tại', passNew: 'Mật khẩu mới (ít nhất 5 ký tự)', passBtn: 'Đổi mật khẩu', passOk: 'Bạn đã đổi mật khẩu. Lần sau, bạn đăng nhập bằng mật khẩu mới nhé.', hbHelpT: 'Trợ giúp', hbHelpS: 'Hướng dẫn, Zalo, hotline', hbHelpTour: 'Xem hướng dẫn trang này', hbHelpTourA: 'Xem hướng dẫn dùng app', hbHelpTourS: 'Bé chỉ từng chỗ trên màn hình', hbHelpBook: 'Sổ tay hướng dẫn', hbHelpBe: 'Hỏi {be}', hbHelpBeS: 'Trả lời tự động về học phí, hạn gói, cách dùng app', hbHelpBookS: 'Ảnh chụp từng màn hình, có đánh số chỗ cần biết', hbHelpMentor: 'Hỏi Mentor', hbHelpMentorS: 'Hỏi bài hoặc nhờ giải thích câu chưa hiểu', hbZalo: 'Nhắn Zalo trung tâm', hbCall: 'Gọi hotline', hbZaloTopic: 'cần hỗ trợ dùng app', hbZaloPage: 'Mình đang mở trang {trang}', hbProg: 'Tiến độ', hbProgS: 'Kết quả và kỹ năng cần luyện thêm', hbMod: 'Module khác', hbModS: 'Từ vựng, nghe chép, shadowing', hbReg: 'Đăng ký thi', hbRegS: 'Nhờ trung tâm đăng ký giúp, xem hồ sơ đã gửi', hbProf: 'Hồ sơ', hbProfS: 'Thông tin, gói học, mật khẩu, đăng xuất', hbWrongT: 'Sổ câu sai', hbWrongS: 'Câu sai kèm đáp án và giải thích', hbWrongN: '{n} câu cần làm lại', hbWrongAria: 'Chọn sổ câu sai', hbWrongL: 'Buổi học', hbWrongP: 'Luyện tập', hbWrongM: 'Thi thử', hbHwT: 'Bài thầy giao', hbHwS: 'Bạn bấm vào một bài để mở chỗ nộp trong buổi học.', hbHwTodo: 'Cần làm', hbHwSent: 'Chờ chấm', hbHwDone: 'Đã chấm', hbHwNone: 'Bạn chưa có bài nào. Khi bạn học tới buổi có bài thầy giao, bài sẽ hiện ở đây.', hbHwAgain: '{n} bài cần nộp lại', hbHwN: '{n} bài chưa nộp', hbHwWait: '{n} bài đang chờ chấm', hbHwAll: 'Đã chấm xong mọi bài', hbHwDocs: 'Tài liệu thầy gửi', sesNext: 'Buổi tiếp theo', sesShowAll: 'Xem đủ {n} buổi',
     /* Bán theo tháng, thẻ Mục tiêu của tôi, thanh toán chuyển khoản (22/12/2026) */
     shopMoPer: '{gia} mỗi tháng', shopMoOff: 'Tiết kiệm {pt}%',
@@ -847,6 +851,7 @@
     whyPromo: 'Mã {ma} · giảm {tien}',
     whyPromoNone: 'Mã {ma} · mã không giảm thêm',
     whyLocked: '{label} · giá đã giữ cho đơn này',
+    ordOff: 'Đơn {ma} đã được hủy nên bạn đừng chuyển tiền cho đơn này nữa. Lỡ chuyển rồi thì bạn nhắn trung tâm kèm mã đơn.', ordOffBtn: 'Đặt đơn mới', ordPaidHold: 'Trung tâm đã xác nhận đơn {ma}. Rời bài này là app mở khóa cho bạn.',
     ordWaitTitle: 'Đơn đang chờ xác nhận', ordWaitSub: 'Mã đơn {ma}{tien}. Trung tâm xác nhận xong là app tự mở quyền lợi.', ordWaitBtn: 'Xem mã chuyển khoản',
     holdExpired: 'Đơn đã hết thời gian giữ nên giá vừa được tính lại. Bạn kiểm tra rồi bấm Thanh toán để tạo đơn mới nhé.',
     bundleSwap: 'Mỗi kỳ thi chỉ chọn được một gói cả lộ trình, nên app đã đổi các khóa {kythi} trong giỏ sang {goi}.',

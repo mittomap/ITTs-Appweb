@@ -153,7 +153,7 @@
     if (kind === 'text' && !Array.isArray(cur.img)) cur.img = []; if (kind === 'img' && !Array.isArray(cur.text)) cur.text = [];
     const i = list.findIndex((r) => r && r.from === row.from && (r.attr || '') === (row.attr || ''));
     if (row.to == null || row.to === row.from) { if (i >= 0) list.splice(i, 1); } else if (i >= 0) Object.assign(list[i], row); else list.push(row);
-    const d = draftGet(); d.UI_EDITS = cur; localStorage.setItem('itts-admin-draft', JSON.stringify(d));
+    const d = draftGet(); d.UI_EDITS = cur; try { localStorage.setItem('itts-admin-draft', JSON.stringify(d)); } catch (err) { A.toast('Chưa lưu được vì bộ nhớ trình duyệt đã đầy. Bạn dùng link ảnh thay cho tải ảnh lên nhé.', { type: 'err', long: true }); return false; }
     A.applyContent({ UI_EDITS: cur });
     /* Chữ đã thay về lại chữ gốc trước khi áp danh sách mới (để bỏ sửa hoặc sửa lần hai đều đúng) */
     if (kind === 'text') { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { const o = ORIG.get(n); if (o === row.from) { n.nodeValue = n.nodeValue.replace(n.nodeValue.trim(), o); ORIG.delete(n); DONE.delete(n); } } }
@@ -189,8 +189,8 @@
       if (a === 'src') { close(); openSource(o.srcs[+b.dataset.i]); return; }
       const at = location.hash || '#/';
       if (a === 'undo') { saveUi(o.img ? 'img' : 'text', { from: o.from, attr: o.attr || undefined, to: null }); close(); A.toast('Đã trả về như gốc (trong bản nháp)'); return; }
-      if (o.img) { const to = upData || back.querySelector('#le-url').value.trim(); if (!to) return; saveUi('img', { from: o.from, to, at }); }
-      else { const to = back.querySelector('#le-to').value.replace(/\s+$/, ''); if (!to.trim()) { back.querySelector('#le-to').focus(); return; } const row = { from: o.from, to, at }; if (o.attr) row.attr = o.attr; saveUi('text', row); }
+      if (o.img) { const to = upData || back.querySelector('#le-url').value.trim(); if (!to) return; if (saveUi('img', { from: o.from, to, at }) === false) return; }
+      else { const to = back.querySelector('#le-to').value.replace(/\s+$/, ''); if (!to.trim()) { back.querySelector('#le-to').focus(); return; } const row = { from: o.from, to, at }; if (o.attr) row.attr = o.attr; if (saveUi('text', row) === false) return; }
       close(); A.toast('Đã lưu vào bản nháp. Xuất bản trong trang quản trị để học viên thấy.');
     });
   }

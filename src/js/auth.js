@@ -33,7 +33,7 @@
   const sample = who === 'demo' || who === 'admin';
   const NS = window.ITTS_ADMIN || sample ? '' : who ? '~u' + who : '~khach';
   /* Dữ liệu riêng của từng học viên (tiến độ, đơn, bài thi dở, đăng ký thi, Hỏi Mentor, tour đã xem...) */
-  const USER = /^itts-(app-v1|mock-|exam-|wb-|mq-(uid|key|remote|mynote|lost|draft|cid|by|dock)|mqd|mentor-q|tutor-draft|reports|report-draft|tour-state|tour-seen|hints-seen|consults|vocab|write-lv|mk|courses-goal|goal|pace-cur|demo-who|afi-dev)/;
+  const USER = /^itts-(app-v1|mock-|exam-|wb-|mq-(uid|key|remote|mynote|lost|draft|cid|by|dock|consent)|mqd|mentor-q|tutor-draft|reports|report-draft|tour-state|tour-seen|hints-seen|consults|vocab|write-lv|mk|courses-goal|goal|pace-cur|demo-who|afi-dev|ord-wait|gtry|gf-used)/;
   const key = (k) => (NS && typeof k === 'string' && USER.test(k) && k.indexOf('~') < 0 ? k + NS : k);
   /* sessionStorage: chỉ bài Luyện tập đang làm dở (itts-exam-<đề>) tách theo người, để người đăng nhập sau trên cùng tab không thấy đáp án của người trước */
   const mine = (st, k) => st === L || (st === SS && /^itts-exam-/.test(k));
@@ -58,6 +58,16 @@
     try { Object.keys(SS).filter((k) => /^itts-exam-.*~khach$/.test(k)).forEach((k) => { const to2 = k.slice(0, -6) + to; if (sg(to2) == null) sset(to2, sg(k)); r0.call(SS, k); }); } catch (e) { /* bỏ qua */ }
   };
   const go = (id) => { sset(SK, id); if (id) ls(LK, id); else lr(LK); location.reload(); };
+
+  /* Danh sách học viên gửi về (phản ánh, tư vấn, đăng ký thi) nằm theo từng tài khoản; trang quản trị đọc gộp mọi tài khoản trên máy, lưu thì trả về đúng chỗ */
+  const bagKeys = (k) => { const o = []; for (let i = 0; L && i < L.length; i++) { const x = L.key(i); if (x === k || (x && x.indexOf(k + '~') === 0)) o.push(x); } return o; };
+  const bagRead = (k) => { try { const v = JSON.parse(lg(k) || '[]'); return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []; } catch (e) { return []; } };
+  A.userBag = {
+    all: (k) => (window.ITTS_ADMIN ? [].concat(...bagKeys(k).map((f) => bagRead(f).map((x) => Object.defineProperty(x, '_bag', { value: f, configurable: true })))).sort((a, b) => (+a.at || +a.date || Date.parse(a.date || a.at) || 0) - (+b.at || +b.date || Date.parse(b.date || b.at) || 0)) : bagRead(key(k))),
+    save(k, list, max) { const cut = (v) => JSON.stringify(max ? v.slice(-max) : v); if (!window.ITTS_ADMIN) return s0.call(L, key(k), cut(list)); [...new Set(bagKeys(k).concat(k))].forEach((f) => { const v = list.filter((x) => (x._bag || k) === f); if (v.length || lg(f) != null) s0.call(L, f, cut(v)); }); }
+  };
+  /* Xóa các bộ nhớ học (từ vựng, bài thi dở...) của người đang đăng nhập; giữ tài khoản, đơn, Hỏi Mentor, hồ sơ thi */
+  A.clearStudy = () => { const re = /^itts-(mock-|exam-(?!reg)|vocab|write-lv|pace-cur)/, mineOf = (k) => (NS ? k.slice(-NS.length) === NS : k.indexOf('~') < 0); [L, SS].forEach((st) => { const D = []; for (let i = 0; st && i < st.length; i++) { const k = st.key(i); if (re.test(k) && mineOf(k)) D.push(k); } D.forEach((k) => { try { r0.call(st, k); } catch (e) { /* bỏ qua */ } }); }); };
 
   A.auth = {
     who, key,

@@ -95,7 +95,7 @@
     if (k === 'nguoi') { const h = R.find((r) => r.e.human && r.s >= .5); return h ? { do: 'tl', e: h.e, s: h.s } : { do: 'nguoi' }; }
     if (!k && chat(q) && (!a || a.s < .9)) return { do: 'ngoai' };
     if (!a) return { do: toks(q).length < 3 ? 'ngoai' : 'khong' };
-    const un = odd(I, q), sure = !neg(q) && (a.e.human || cover(I, q, a.e) >= COVER); if (sure && a.s >= (un ? .86 : HI) && (!b || a.s - b.s >= GAP || a.s >= .9)) return { do: 'tl', e: a.e, s: a.s };
+    const un = odd(I, q), sure = !neg(q) && cover(I, q, a.e) >= COVER; if (sure && a.s >= (un ? .86 : HI) && (!b || a.s - b.s >= GAP || a.s >= .9)) return { do: 'tl', e: a.e, s: a.s };
     const L = R.filter((r) => r.s >= Math.max(MID - .06, a.s - .2)); if (a.s >= .6 && L.length === 1 && !un && sure) return { do: 'tl', e: a.e, s: a.s };
     if (a.s >= MID) return { do: 'chon', L: L.slice(0, 3).map((r) => r.e), s: a.s };
     return { do: 'khong', s: a.s };

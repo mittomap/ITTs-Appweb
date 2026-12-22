@@ -148,7 +148,7 @@
     if (!pg || typeof pg !== 'object') return;
     if (pg.kind === 'type') { pg.acc = (pg.acc || []).filter((x, i) => i === 0 || String(x).trim()); pg.a = pg.acc[0] || ''; }
     if (pg.kind === 'match') { const n = (pg.pairs || []).length, ro = pg.ro || []; if (ro.length !== n || [...ro].sort((x, y) => x - y).some((x, i) => x !== i)) pg.ro = shuffled(n, J(pg.pairs)); }
-    if (pg.kind === 'mc' || pg.kind === 'dialogue' || pg.kind === 'theory') { if (pg.a >= (pg.opts || []).length) pg.a = 0; }
+    if (pg.kind === 'mc' || pg.kind === 'dialogue' || pg.kind === 'theory') { if (pg.a >= (pg.opts || []).length) pg.a = -1; } /* xóa mất phương án đúng: để trống cho người soạn chọn lại, không tự nhận phương án A */
     if (pg.kind === 'ms') pg.a = (Array.isArray(pg.a) ? pg.a : []).filter((x) => x < (pg.opts || []).length);
     /* Số ô đáp án luôn bằng số chỗ trống {{1}} trong câu */
     if (pg.kind === 'fill' || pg.kind === 'dd') { const n = A.qt.gapCount(pg.s), b = pg.blanks = Array.isArray(pg.blanks) ? pg.blanks : []; while (b.length < n) b.push(pg.kind === 'fill' ? ['', [], []] : ['', []]); if (b.length > n) b.length = n; }
@@ -163,12 +163,12 @@
   const pick = () => { const o = {}; SKEYS.forEach((k) => { o[k] = W[k]; }); return o; };
   function snap() { undo.push(J(pick())); if (undo.length > 60) undo.shift(); redo = []; }
   function restore(from, to) { if (!from.length) return; to.push(J(pick())); const o = JSON.parse(from.pop()); SKEYS.forEach((k) => { W[k] = o[k]; }); changed(true); }
-  function setStatus(s) { status = s; const el = document.getElementById('st-status'); if (el) { el.className = 'st-status ' + s; el.textContent = s === 'saving' ? 'Đang lưu…' : 'Đã lưu nháp'; } }
+  function setStatus(s) { status = s; const el = document.getElementById('st-status'); if (el) { el.className = 'st-status ' + s; el.textContent = s === 'saving' ? 'Đang lưu…' : s === 'fail' ? 'Chưa lưu được' : 'Đã lưu nháp'; } }
   function changed(full) {
     setStatus('saving');
     clearTimeout(saveT); saveT = setTimeout(() => {
-      const n = M.saveKeys(SKEYS); setStatus('saved');
-      if (n && Date.now() - (changed.logAt || 0) > 60000) { changed.logAt = Date.now(); M.log('Trình soạn: sửa nội dung ' + titleNow()); }
+      const n = M.saveKeys(SKEYS); setStatus(n < 0 ? 'fail' : 'saved');
+      if (n > 0 && Date.now() - (changed.logAt || 0) > 60000) { changed.logAt = Date.now(); M.log('Trình soạn: sửa nội dung ' + titleNow()); }
       if (EMBED && window.parent !== window) window.parent.postMessage({ type: 'itts-draft', keys: pick() }, location.origin);
     }, 450);
     clearTimeout(pvT); pvT = setTimeout(pvSend, full ? 60 : 380);
@@ -849,7 +849,7 @@
     return `<a class="st-brand" href="${R.area === 'khoa-hoc' && R.cid ? '#/khoa-hoc/' + encodeURIComponent(R.cid) : R.area === 'khoa-hoc' ? '#/khoa-hoc' : '#/tong-quan'}" title="${R.area === 'khoa-hoc' ? 'Về trang Khóa học' : 'Về trang quản trị'}">${I.back}<img src="assets/logo.png" alt="The Tutors"><span>Soạn nội dung</span></a>
       <nav class="st-tabs" data-tour-at="st-tabs" aria-label="Khu soạn">${tabs.map(([k, t, h]) => `<a href="${h}" class="${R.area === k ? 'on' : ''}"${R.area === k ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
       <nav class="st-crumb" aria-label="Đường dẫn">${crumbs()}</nav>
-      <span id="st-status" data-tour-at="st-status" class="st-status ${status}">${status === 'saving' ? 'Đang lưu…' : 'Đã lưu nháp'}</span>
+      <span id="st-status" data-tour-at="st-status" class="st-status ${status}">${status === 'saving' ? 'Đang lưu…' : status === 'fail' ? 'Chưa lưu được' : 'Đã lưu nháp'}</span>
       <button type="button" class="st-ib" data-sa="undo" ${undo.length ? '' : 'disabled'} title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác">${I.undo}</button><button type="button" class="st-ib" data-sa="redo" ${redo.length ? '' : 'disabled'} title="Làm lại (Ctrl+Shift+Z)" aria-label="Làm lại">${I.redo}</button>
       <button type="button" class="st-btn ${n ? 'warn' : 'okb'}" data-sa="errs" data-tour-at="st-errs" id="st-errb" aria-haspopup="dialog">${n ? I.warn + ' ' + n + '<span class="st-bl"> lỗi</span>' : I.ok + '<span class="st-bl"> Không có lỗi</span>'}</button>
       ${ui.pv === 'off' ? `<button type="button" class="st-btn ghost" data-sa="pv" data-v="phone">${I.eye} Xem trước</button>` : ''}

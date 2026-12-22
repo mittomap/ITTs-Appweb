@@ -11,7 +11,7 @@
   const groups = () => [...new Set(W().faq.map((f) => f.g || 'Khác'))];
   const GO = () => Object.entries(A.assistGo()).map(([k, v]) => [k, v[0]]);
   const VARS = [['bangGia1', 'Giá 1 tháng của từng kỳ thi'], ['giamThang', '% giảm mỗi tháng thêm'], ['thangMax', 'Số tháng tối đa'], ['thuBuoi', 'Số buổi học thử'], ['thuDe', 'Số đề luyện dùng thử'], ['thuThi', 'Số đề thi thử dùng thử'], ['bangMentor', 'Bảng giá Mentor'], ['gioMentor', 'Giờ gặp Mentor'], ['hoiThu', 'Số câu hỏi Mentor thử'], ['giaModule', 'Giá một module'], ['dsModule', 'Tên các module'], ['dsKyThi', 'Các kỳ thi'], ['doiTra', 'Quy định đổi khóa'], ['khongHoan', 'Quy định hoàn tiền'], ['mocDiem', 'Mốc điểm VSTEP'], ['uuDai', 'Ưu đãi đang chạy'], ['cachTra', 'Cách thanh toán'], ['zalo', 'Số Zalo'], ['hotline', 'Hotline'], ['coSo', 'Địa chỉ cơ sở'], ['be', 'Tên bé']];
-  const save = (msg) => { U().saveKeys(['ASSIST']); U().log('Thư viện trợ lý: ' + msg); A.toast(msg + '. Bấm Xuất bản để học viên thấy.', 'ok'); redraw(); };
+  const save = (msg) => { if (U().saveKeys(['ASSIST']) < 0) return; U().log('Thư viện trợ lý: ' + msg); A.toast(msg + '. Bấm Xuất bản để học viên thấy.', 'ok'); redraw(); };
   const lines = (k) => String(k || '').split('|').map((x) => x.trim()).filter(Boolean);
   const vals = () => { try { return A.assistVars(); } catch (e) { return {}; } };
   const cut = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s\S*$/, '') + '…' : s);

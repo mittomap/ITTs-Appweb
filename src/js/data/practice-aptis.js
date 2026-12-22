@@ -449,8 +449,8 @@
   "id": "vp-a2-writing-1",
   "title": "Writing Part 2 – Note",
   "mins": 10,
-  "desc": "Viết một tin nhắn ngắn 30–40 từ cho bạn cùng lớp, trả lời đủ 3 yêu cầu.",
-  "prompt": "You are going to be late for your English class this evening. Write a message to your classmate Hoa. In your message:\n– say that you will be late\n– explain why\n– ask her to keep the homework for you.\nWrite 30–40 words.",
+  "desc": "Viết một tin nhắn ngắn 35–40 từ cho bạn cùng lớp, trả lời đủ 3 yêu cầu.",
+  "prompt": "You are going to be late for your English class this evening. Write a message to your classmate Hoa. In your message:\n– say that you will be late\n– explain why\n– ask her to keep the homework for you.\nWrite 35–40 words.",
   "min": 35,
   "checks": [
    "Nói rõ mình sẽ đến muộn (có thể nói muộn bao lâu)",
@@ -1459,7 +1459,7 @@
   "checks": [
    "Part 1: mỗi câu trả lời 1–5 từ, đúng ý câu hỏi (không cần câu đầy đủ).",
    "Part 2: 20–30 từ, nêu rõ lý do muốn tham gia câu lạc bộ.",
-   "Part 3: trả lời đủ cả 3 người, mỗi câu khoảng 20–30 từ, có lý do hoặc ví dụ.",
+   "Part 3: trả lời đủ cả 3 người, mỗi câu khoảng 20–30 từ, có lý do hoặc ví dụ. Thi thật cần 30–40 từ mỗi câu.",
    "Đúng thì: quá khứ đơn cho Anna (cooked), so sánh hơn cho Ben (cheaper than), be going to cho Kim.",
    "Viết hoa đầu câu, có dấu chấm, chính tả đúng."
   ],
@@ -1479,6 +1479,7 @@
   "checks": [
    "Email 1 khoảng 40 từ, giọng thân mật (Hi…, câu ngắn, có thể dùng dạng rút gọn I’m, it’s).",
    "Email 2 khoảng 80–100 từ, giọng trang trọng: Dear Sir or Madam, I am writing about…, Yours faithfully.",
+   "Thi thật dài hơn: Email 1 khoảng 50 từ, Email 2 từ 120 đến 150 từ.",
    "Email 2 nêu đủ: cảm nghĩ về đổi lịch, về giá mới, và một đề xuất (Could you…?).",
    "Có từ nối đơn giản (and, but, because, so, also) và chia động từ đúng thì.",
    "Hai email cùng tình huống nhưng không lặp lại nguyên câu."
@@ -3869,11 +3870,11 @@
   "level": "B2",
   "title": "Writing Part 3 – Chat answers",
   "mins": 20,
-  "desc": "Trả lời 3 câu hỏi của thành viên câu lạc bộ môi trường trong phòng chat, mỗi câu 30–40 từ trở lên (dạng APTIS Writing Part 3, tổng tối thiểu 120 từ).",
-  "prompt": "You are a new member of the Green City Club. Answer the three questions from other members in the club chat room. Write 40 words or more for each answer (at least 120 words in total).\n\n1. Mai: Hi and welcome! Why did you decide to join the club, and which environmental problem worries you most?\n\n2. Tom: Some people say that individuals can’t really make a difference and only governments can solve pollution. Do you agree? Why or why not?\n\n3. Hana: We’re planning an event to encourage local people to recycle more. What kind of event would you suggest, and why would it work?",
-  "min": 120,
+  "desc": "Trả lời 3 câu hỏi của thành viên câu lạc bộ môi trường trong phòng chat, mỗi câu 30–40 từ (dạng APTIS Writing Part 3).",
+  "prompt": "You are a new member of the Green City Club. Answer the three questions from other members in the club chat room. Write 30–40 words for each answer.\n\n1. Mai: Hi and welcome! Why did you decide to join the club, and which environmental problem worries you most?\n\n2. Tom: Some people say that individuals can’t really make a difference and only governments can solve pollution. Do you agree? Why or why not?\n\n3. Hana: We’re planning an event to encourage local people to recycle more. What kind of event would you suggest, and why would it work?",
+  "min": 90,
   "checks": [
-   "Trả lời đủ cả 3 câu hỏi, mỗi câu khoảng 40–50 từ, ghi rõ 1., 2., 3.",
+   "Trả lời đủ cả 3 câu hỏi, mỗi câu 30–40 từ, viết dài hơn một chút vẫn được. Ghi rõ 1., 2., 3.",
    "Câu 1 và 2 có lý do hoặc ví dụ cụ thể; câu 2 nêu rõ đồng ý hay không đồng ý.",
    "Dùng từ vựng chủ đề môi trường B2: air pollution, emissions, single-use plastic, raise awareness, make a difference…",
    "Có ít nhất 2 cấu trúc B2: câu điều kiện (If we…, would…), bị động (is being thrown away), mệnh đề quan hệ (which/who…).",
