@@ -543,8 +543,13 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message));
     await p.goto(BASE + '#/'); await p.waitForTimeout(800);
     /* Màn mở đầu (22/12/2026): bé chào, làm thử một câu thật, bé phản hồi, nút Học thử Buổi 1; Tìm lộ trình sang câu 1, Back về màn mở đầu */
-    check(!!(await p.$('.gx-oroute .gx-owk')) && !!(await p.$('.gx-oroute [data-gxog]')) && !!(await p.$('.gx-open .bd-chip')), `${vp.width}px khách: màn mở đầu hiện sẵn lộ trình (số tuần), chọn đầu ra, chọn bé`);
-    { const w0 = await p.textContent('.gx-owk b'); await p.click('.gx-oroute [data-gxog]:not([aria-checked="true"])'); await p.waitForTimeout(300); const w1 = await p.textContent('.gx-owk b').catch(() => ''); check(w1 && w1 !== w0 && /#\/khoa-hoc\//.test((await p.getAttribute('.gx-oacts a.gx-solid', 'href').catch(() => '')) || '') && !(await p.$('.gx-open [data-gfreset]')), `${vp.width}px khách: đổi đầu ra là lộ trình đổi ngay, nút Học thử Buổi 1, không có Làm lại từ đầu`); }
+    /* Màn mở đầu (anh 22/12/2026): chọn ở trên, kết quả ở dưới; khách mới chưa chọn gì thì chưa có số tuần, học phí; chọn đủ 3 câu mới ra lộ trình */
+    check(!(await p.$('.gx-oroute .gx-owk')) && !!(await p.$('.gx-oroute [data-gxoex]')) && !!(await p.$('.gx-oroute .gx-owait')) && !!(await p.$('.gx-open .bd-chip')), `${vp.width}px khách: màn mở đầu chưa chọn gì thì chưa hiện số tuần, chỉ hỏi kỳ thi`);
+    { await p.click('.gx-oroute [data-gxoex]'); await p.waitForTimeout(250); await p.click('.gx-oroute [data-gxog]'); await p.waitForTimeout(250);
+      const nb = await p.$$('.gx-oroute [data-gxon]'); if (nb.length) { await nb[nb.length - 1].click(); await p.waitForTimeout(400); }
+      const w0 = await p.textContent('.gx-owk b').catch(() => ''); const hb = await p.$('.gx-oroute [data-gxoh]:not([aria-checked="true"])'); if (hb) { await hb.click(); await p.waitForTimeout(300); } const w1 = await p.textContent('.gx-owk b').catch(() => '');
+      const ord = await p.evaluate(() => { const a = document.querySelector('.gx-oroute .gx-opts3'), r = document.querySelector('.gx-oroute .gx-oout'); return !!(a && r && (a.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING)); });
+      check(w0 && w1 && w1 !== w0 && ord && /#\/khoa-hoc\//.test((await p.getAttribute('.gx-oacts a.gx-solid', 'href').catch(() => '')) || '') && !(await p.$('.gx-open [data-gfreset]')), `${vp.width}px khách: chọn đủ là ra lộ trình bên dưới lựa chọn, đổi giờ học là số tuần đổi, nút Học thử Buổi 1, không có Làm lại từ đầu`); }
     await p.evaluate(() => { location.hash = '#/tu-van'; }); await p.waitForTimeout(300); check(!!(await p.$('[data-gf]')) && !(await p.$('[data-gf="exam"]')), `${vp.width}px khách: đã chọn kỳ thi ở màn đầu thì Tư vấn bỏ qua câu kỳ thi, sang câu còn thiếu`);
     await p.goBack(); await p.waitForTimeout(300); check(!!(await p.$('.gx-open')), `${vp.width}px khách: Back từ câu 1 về màn mở đầu`);
     /* Không kẹt trong tư vấn (anh 22/12/2026): nút Về trang chủ và logo đều về màn mở đầu; tải lại trang chủ không nhảy vào câu đang dở */
@@ -587,7 +592,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(await p.evaluate(() => { const r = document.getElementById('gl-r-gxmo'); if (!r) return false; const v0 = +r.value; document.querySelector('[data-gxmo="1"]').click(); const r2 = document.getElementById('gl-r-gxmo'); return +r2.value === Math.min(+r2.max, v0 + 1); }), `${vp.width}px khách: nút + của thanh số tháng đổi số tháng`);
     /* Quay lại (anh báo 22/12/2026 không back được): Back trình duyệt lùi một câu, không thoát trang; câu cũ giữ đáp án đã chọn; chọn lại thì sang đúng câu kế; thẻ đã chọn và vạch tiến độ bấm về được */
     { const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(BASE + '#/'); await p.waitForTimeout(800); /* tab mới: không vướng mục lịch sử của popup Zalo */
-    check(!!(await p.$('.gx-open .gx-ocont')), `${vp.width}px khách mở lại app: vào màn mở đầu, có nút Xem lại lộ trình`); await p.click('.gx-open .gx-ocont').catch(() => {}); await p.waitForTimeout(300);
+    const xl = await p.$('.gx-open [data-gxroute]'); check(!!xl && /Xem lại lộ trình/.test(await xl.textContent()), `${vp.width}px khách mở lại app: vào màn mở đầu, thẻ giữ lựa chọn cũ, có nút Xem lại lộ trình`); await p.click('.gx-open [data-gxroute]').catch(() => {}); await p.waitForTimeout(300);
     if (await p.$('.gx-res')) {
       await p.click('.gx-steps button[data-gxstep="when"]'); await p.waitForTimeout(300); await p.click('[data-gf="when"][aria-checked="true"]'); await p.waitForTimeout(300);
       check(!!(await p.$('[data-gf="now"], [data-gftest]')), `${vp.width}px khách: từ kết quả bấm vạch câu 3, chọn lại đáp án cũ thì sang câu 4, không nhảy tới kết quả`);
