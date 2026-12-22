@@ -39,6 +39,7 @@
       P(H, 'Bắt đầu', 'trang-chu', 'Trang chủ: mở app là biết hôm nay học gì',
         'Mỗi ngày chỉ cần mở Trang chủ: app nhắc buổi đang học, việc hôm nay, còn bao nhiêu ngày tới ngày thi và khả năng đậu mục tiêu.', [
           I('Học tiếp', 'Nút lớn nhất trang: bấm là vào đúng buổi, đúng phần bạn đang học dở.', 'resume'),
+          I('Dòng Mentor', 'Báo Mentor đang trực (chấm xanh, dòng lên ngay dưới lời chào) hay mấy giờ mở lại (dòng nằm dưới Lộ trình hôm nay). Bấm để vào hàng chờ gặp Mentor hoặc nhắn câu hỏi. Gói Mentor đã hết thì dòng này dẫn tới các gói Mentor; chưa có gói thì cho biết bạn còn mấy câu hỏi thử.', 'home-mentor'),
           I('Đếm ngược ngày thi', 'Số ngày còn lại tới ngày thi bạn đã đặt. Chưa đặt ngày thi thì ô này mời bạn đặt để app chia lộ trình.', 'text:ngày đến'),
           I('Việc hôm nay', 'App chia sẵn việc từng ngày tới ngày thi. Bấm Làm ở từng việc, làm xong được đánh dấu. Xem cả lộ trình để thấy các ngày tới.', 'today'),
           I('Nhà tiên tri', 'Bé đoán tỷ lệ bạn đậu mục tiêu từ điểm làm đề, tiến độ khóa và độ đều đặn. Bấm Dựa vào gì? để xem từng phần.', 'odds'),

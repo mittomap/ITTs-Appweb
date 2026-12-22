@@ -27,7 +27,7 @@
     modules: { name: 'Menu: Module khác', side: 'right' },
     examreg: { name: 'Menu: Đăng ký thi (điện thoại: chỉ khi chưa có gói Mentor dùng được; có gói thì tab Mentor thay chỗ, Đăng ký thi mở ở Hồ sơ)', side: 'right' },
     mentor: { name: 'Menu: Hỏi Mentor (máy tính luôn có; điện thoại: tab Mentor khi có gói Mentor dùng được, thay chỗ tab Đăng ký)', side: 'right' },
-    'mentor-go': { name: 'Trang chủ, Hồ sơ: nút Hỏi Mentor trên ô Mentor (chỉ khi có gói Mentor dùng được)' },
+    'home-mentor': { name: 'Trang chủ: dòng Mentor (đang trực, giờ mở lại, câu hỏi thử; tài khoản đã đăng nhập)' },
     progress: { name: 'Menu: Tiến độ (chỉ có trên máy tính, máy tính bảng)', side: 'right' },
     guidebook: { name: 'Menu: Sổ tay hướng dẫn (chỉ có trên máy tính, máy tính bảng)', side: 'right' },
     stats: { name: 'Thanh trên: chuỗi ngày và XP', all: true },
@@ -145,6 +145,7 @@
   /* Bước chọn trên app bằng chế độ "chỉ vào để thêm bước" (at: 'custom') lưu bộ chọn CSS trong sel */
   const tgt = (s) => { if (s.sel) { let els = []; try { els = [...document.querySelectorAll(fixSel(s.sel))].filter(shown); } catch (e) { /* bộ chọn hỏng */ } return els.slice(0, 1); } return targets(s.at); };
   const targets = (at) => {
+    if (at === 'mentor-go') at = 'home-mentor'; /* nút Hỏi Mentor trên ô Mentor đã bỏ 22/12/2026: tour cũ chỉ vào dòng Mentor ở Trang chủ */
     const T = AT()[at]; if (!T || at === 'center') return [];
     if (ADM && A.admReveal) A.admReveal(at); /* mục menu nằm trong nhóm đang đóng: mở nhóm */
     if (!ADM && A.tourReveal) A.tourReveal(at); /* chỗ chỉ nằm ở tab khác (trang Khóa học): chuyển tab */

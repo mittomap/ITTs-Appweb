@@ -190,6 +190,48 @@
   });
 
   /* ---------- Trang chủ ---------- */
+  /* Dòng Mentor ở Trang chủ (anh chọn 18/12/2026, chuyên gia điện thoại: tab Mentor + dòng ở Trang chủ; người duyệt 22/12/2026): tài khoản đã đăng nhập.
+     A.homeMentorState() trả { k (mã trạng thái), top (đặt ngay dưới lời chào), t, sub, on } hoặc null:
+     - Có gói dùng được: "đang trực" chỉ khi Mentor đang trong ca VÀ còn nhận người mới (nowSlot, late như trang Hỏi Mentor); chỉ còn buổi quà
+       thì không hứa nhắn câu hỏi (buổi quà chỉ để gặp Zoom). Đang trực thì đặt trên cùng, còn lại đặt dưới Lộ trình hôm nay.
+     - Mentor tháng chưa bắt đầu (chưa có gói dùng được): không hiện, vì ô Thời hạn đã có nút Bắt đầu Mentor.
+     - Gói Mentor đã hết: báo hết hạn, bấm xem gói mới. Chưa từng có gói: số câu hỏi thử (tài khoản chưa mua khóa có ô này ở khối
+       "Tài khoản của bạn đang có" nên không lặp). Chữ: admin › Chữ trên app (hmM*). Tắt phòng Mentor (MENTOR_ROOM.on = false) thì ẩn.
+     Trạng thái đổi khi đang mở trang (ca trực mở, đóng, quay lại tab): vẽ lại Trang chủ (homeMentorWatch). */
+  A.homeMentorState = (owns) => {
+    if ((A.auth && A.auth.guest) || !A.mentor || !A.mq || (A.MENTOR_ROOM && A.MENTOR_ROOM.on === false)) return null;
+    const U = (k, d) => String((A.UI_TEXT || {})[k] || d), M = A.mentor(), R = A.mq.right(), has = !!R.ok;
+    if (has) {
+      const on = !!A.mq.nowSlot() && !A.mq.late(''), gift = !!R.gift;
+      if (on) return { k: 'on' + (gift ? 'g' : ''), top: true, on, t: U('hmMOnT', 'Mentor đang trực'), sub: gift ? U('hmMOnGift', 'Vào hàng chờ gặp Mentor qua Zoom bằng buổi bạn đang có') : U('hmMOn', 'Vào hàng chờ gặp Mentor qua Zoom, hoặc nhắn câu hỏi') };
+      /* Đang trong khung giờ mà Mentor chưa vào ca hoặc hàng đã đủ người kịp gặp: không ghi "mở lại" ca sau cho khỏi hiểu là cả buổi đã đóng.
+         Chưa có lịch ca sau: câu riêng, không ghép "mở lại" với câu "chưa có lịch" */
+      const inH = !!(A.mq.hoursNow && A.mq.hoursNow()), nx = !!(A.mq.nextSlot && A.mq.nextSlot()), msg = gift ? '' : ' ' + U('hmMText', 'Bạn vẫn nhắn câu hỏi được.');
+      const sub = inH ? U('hmMWait', 'Đang trong giờ gặp Mentor, hiện chưa nhận thêm người. Bấm để xem hàng chờ.') : nx ? U('hmMOff', 'Mentor trực lại {luc}.').replace('{luc}', A.mq.nextTxt()) + msg : U('hmMOffNone', 'Giờ gặp Mentor sắp tới sẽ báo ở trang Hỏi Mentor.') + msg;
+      return { k: 'off' + (gift ? 'g' : '') + (inH ? 'h' : nx ? 'n' : ''), top: false, on, t: U('hmMT', 'Hỏi Mentor'), sub };
+    }
+    if (M.pend) return null;
+    /* Chỉ báo "gói đã hết" cho người từng mua gói Mentor (không tính buổi quà Trọn bộ) */
+    if (M.unl || (M.buys || []).some((x) => !A.mentorGift || !A.mentorGift(x))) return { k: 'exp', top: false, on: false, t: U('hmMExpT', 'Gói Mentor đã hết'), sub: U('hmMExp', 'Xem các gói Mentor khi bạn cần hỏi tiếp') };
+    if (!owns) return null;
+    const f = A.mq.freeLeft ? A.mq.freeLeft() : 0;
+    return { k: 'free' + (f ? 1 : 0), top: false, on: false, t: U('hmMT', 'Hỏi Mentor'), sub: f ? U('hmMFree', 'Bạn được hỏi thử {n} câu miễn phí').replace('{n}', f) : U('hmMNone', 'Hỏi bài, chữa bài Viết và Nói với Mentor. Xem các gói Mentor') };
+  };
+  A.homeMentor = (S) => !S ? '' : `<a class="card gt-s hm-m" href="#/hoi-mentor" data-tour-at="home-mentor" data-k="${S.k}"><span class="gt-s-ic">${A.icon.mentor(20)}</span><span><b>${A.esc(S.t)}${S.on ? '<i class="hm-dot" aria-hidden="true"></i>' : ''}</b><small>${A.esc(S.sub)}</small></span>${A.icon.next(16)}</a>`;
+  /* Mỗi phút và khi quay lại tab: trạng thái dòng Mentor khác lúc vẽ thì vẽ lại Trang chủ (giữ chỗ cuộn) */
+  const homeMentorWatch = () => {
+    if (A._hmWatch) return; A._hmWatch = 1;
+    const chk = () => {
+      if (document.hidden || !document.querySelector('[data-hm-home]') || !A.reroute) return;
+      const el = document.querySelector('.hm-m'), S = A.homeMentorState(A.COURSES.some((c) => c.owned));
+      if ((el ? el.dataset.k : '') !== (S ? S.k : '')) A.reroute();
+    };
+    /* Có máy chủ: danh sách Mentor đang trực chỉ có sau lần hỏi máy chủ, nên hỏi ngay rồi kiểm lại khi có dữ liệu (onSync) */
+    const fresh = () => { if (A.mq.poll) A.mq.poll(true); chk(); };
+    if (A.mq.onSync) A.mq.onSync(() => setTimeout(chk, 0));
+    setInterval(chk, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh(); });
+    setTimeout(fresh, 0);
+  };
   A.views.home = () => (A.auth && A.auth.guest ? A.views.guestHome() : {
     title: 'Trang chủ', edit: () => '#/chu-giao-dien',
     html() {
@@ -197,6 +239,8 @@
       const gp = Math.min(100, Math.round(today / goal * 100));
       const H = A.heroCta(), mc = H.c ? H.c.id : A.MAIN_COURSE;
       const U2 = (k, d) => (A.UI_TEXT || {})[k] || d, owns = A.COURSES.some((c) => c.owned), mineMods = Object.values(A.MODULES || {}).filter((M) => !A.modOwned(M.id));
+      const HM = A.homeMentorState ? A.homeMentorState(owns) : null, hmTop = HM && HM.top ? A.homeMentor(HM) : '', hmLow = HM && !HM.top ? A.homeMentor(HM) : '', mHas = (A.mentor && A.mq) ? A.mq.right().ok || !!A.mentor().pend : false;
+      homeMentorWatch();
       const days = st.profile.examDate ? Math.ceil((new Date(st.profile.examDate) - new Date(A.today())) / 864e5) : null;
       return `
       <section class="hero bd-hero">
@@ -205,11 +249,13 @@
           <div class="acts"><a class="btn b-r" data-tour-at="resume" href="${H.href}">${esc(H.btn)} →</a><a class="btn b-o" href="#/luyen-tap">Luyện tập</a></div></div>
         <div class="bd-stage" data-tour-at="buddy"><div class="bd-stage-top">${cam('hi', 112)}<p class="bd-bub">${A.buddyName()}: ${A.line('hi', new Date().getDate())}</p></div>${A.buddyChips('stage')}<a class="b-link bd-more" href="#/ho-so/ban-dong-hanh">Xem phong cách từng bé ›</a></div>
       </section>
-      ${owns ? '' : `<section class="card pad f-open"><h2>${esc(U2('fHomeT', 'Tài khoản của bạn đang có'))}</h2><div class="f-open-g">${[['test', 'fHomeA', 'Đề luyện tập dùng thử', '#/luyen-tap'], ['timer', 'fHomeB', 'Đề thi thử dùng thử', '#/thi-thu'], ['chart', 'fHomeC', 'Sổ câu sai, Lộ trình, Tiến độ', '#/tien-do'], ['mentor', 'fHomeD', 'Hỏi Mentor 1 câu miễn phí', '#/hoi-mentor']].map((x) => `<a class="gt-s" href="${x[3]}"><span class="gt-s-ic">${icon[x[0]](20)}</span><span><b>${esc(U2(x[1], x[2]))}</b></span>${icon.next(16)}</a>`).join('')}</div></section>`}
+      ${hmTop}
+      ${owns ? '' : `<section class="card pad f-open"><h2>${esc(U2('fHomeT', 'Tài khoản của bạn đang có'))}</h2><div class="f-open-g">${[['test', 'fHomeA', 'Đề luyện tập dùng thử', '#/luyen-tap'], ['timer', 'fHomeB', 'Đề thi thử dùng thử', '#/thi-thu'], ['chart', 'fHomeC', 'Sổ câu sai, Lộ trình, Tiến độ', '#/tien-do'], ['mentor', 'fHomeD', 'Hỏi Mentor {n} câu miễn phí', '#/hoi-mentor']].filter((x) => !(x[0] === 'mentor' && (mHas || (A.mq && A.mq.freeLeft && !A.mq.freeLeft())))).map((x) => `<a class="gt-s" href="${x[3]}"><span class="gt-s-ic">${icon[x[0]](20)}</span><span><b>${esc(String(U2(x[1], x[2])).replace('{n}', A.mq && A.mq.freeLeft ? A.mq.freeLeft() : 1) /* hết câu thử hay đã có gói Mentor thì ẩn ô này (filter ở trên) */)}</b></span>${icon.next(16)}</a>`).join('')}</div></section>`}
       ${A.earlyBanner()}
       ${A.planCard ? A.planCard() : ''}
       ${A.examRegReminder ? A.examRegReminder() : ''}
-      ${A.accountCard()}
+      ${hmLow}
+      <span data-hm-home hidden></span>${A.accountCard()}
       <div class="grid g-3">
         <div class="card pad goal"><div class="ring" style="--p:${gp};width:64px;height:64px"><span style="width:52px;height:52px">${gp}%</span></div><div><div class="eyebrow">Mục tiêu hôm nay</div><b style="font-size:20px">${today}/${goal} XP</b><p class="muted" style="font-size:13px">${gp >= 100 ? 'Xong mục tiêu rồi, quá đỉnh!' : 'Làm thêm vài hoạt động là đạt.'}</p></div></div>
         <div class="card pad goal"><span class="ico" style="background:#FFE8DC;color:var(--org);width:64px;height:64px;border-radius:50%">${icon.flame(30)}</span><div><div class="eyebrow">Chuỗi ngày học</div><b style="font-size:20px">${store.streak()} ngày</b><p class="muted" style="font-size:13px">Học mỗi ngày để giữ lửa.</p></div></div>

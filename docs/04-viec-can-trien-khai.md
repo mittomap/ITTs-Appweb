@@ -205,7 +205,7 @@ Bản thử `admin-next/` (Next.js) đã hủy và xóa khỏi repo. Admin dùng
 ## Tài trợ thành viên: việc trước khi chạy thật (22/12/2026)
 
 - **Tài khoản trên máy chủ:** khóa được tài trợ đang mở trong trình duyệt, nên người rành kỹ thuật tự mở được, đổi trình duyệt phải kích hoạt lại. Có đăng nhập thật (P0) thì suất gắn vào tài khoản, bỏ đếm máy.
-- **OTP số điện thoại:** hiện chỉ so số đã đăng ký, chống nhập nhầm chứ chưa chống bán lại suất.
+- **OTP số điện thoại:** hiện chỉ so số đã đăng ký để chống nhập nhầm. Có OTP thì xác nhận đúng chủ số. Không dùng để cấm bán suất (anh cho phép, docs/luong/afi.md mục Luật).
 - **Xác nhận thanh toán từ cổng:** mức dưới 100% đang tin app báo "đã trả" (thanh toán mô phỏng). Có cổng thật thì chỉ webhook được đặt `paidAt`.
 - **Chuyển khỏi Google Sheet** khi nhiều nhóm dùng cùng lúc: mỗi yêu cầu đọc cả ba tab, hợp với vài nghìn suất.
-- **Chính sách chờ anh chốt:** duyệt danh sách trước khi mã có hiệu lực; suất đã học rồi thu hồi có trả lại trần không; giới hạn một người nhận nhiều chương trình; gia hạn theo học kỳ; thời gian giữ số điện thoại thành viên.
+- **Chính sách chờ anh chốt:** suất đã học rồi thu hồi có trả lại trần không; giới hạn một người nhận nhiều chương trình; gia hạn theo học kỳ; thời gian giữ số điện thoại thành viên.
