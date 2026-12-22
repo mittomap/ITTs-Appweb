@@ -346,17 +346,17 @@
       const U2 = (k, d) => (A.UI_TEXT || {})[k] || d, owns = A.COURSES.some((c) => c.owned), mineMods = Object.values(A.MODULES || {}).filter((M) => !A.modOwned(M.id));
       const HM = A.homeMentorState ? A.homeMentorState(owns) : null, hmTop = HM && HM.top ? A.homeMentor(HM) : '', hmLow = HM && !HM.top ? A.homeMentor(HM) : '', mHas = (A.mentor && A.mq) ? A.mq.right().ok || !!A.mentor().pend : false;
       homeMentorWatch();
-      const away = H.mine && A.awayDays ? A.awayDays() : 0, back = away >= 3; /* nghỉ từ 3 ngày: chào ngắn, nút thứ hai là việc 5 phút */
+      const away = H.mine && A.awayDays ? A.awayDays() : 0, back = away >= 3; /* nghỉ từ 3 ngày: chào ngắn, nút chính là việc 5 phút (VSTEP, có Luyện nhanh) */
       const days = st.profile.examDate ? Math.ceil((new Date(st.profile.examDate) - new Date(A.today())) / 864e5) : null;
       /* Nút thứ hai: người học hai kỳ thi có lối vào buổi kế tiếp của kỳ thi kia; còn lại là Luyện tập */
       const oth = H.mine && A.COURSES.map((c) => (c.owned && c.exam !== H.c.exam && A.courseAccess(c.id) === 'on' ? { c, s: nextSession(c.id) } : null)).find((x) => x && x.s);
-      const second = back && A.openQs && H.c.exam === 'VSTEP' ? `<a class="btn b-o" href="#/luyen-tap/luyen-nhanh">${esc(A.uiTx('hzBack5'))}</a>` : oth ? `<a class="btn b-o" href="${A.url.lesson(oth.s.id)}">${esc(oth.c.exam)}: Buổi ${oth.s.no}</a>` : A.testExams(A.PRACTICE).length ? '<a class="btn b-o" href="#/luyen-tap">Luyện tập</a>' : '';
+      const quick = back && H.s && !H.renew && A.openQs && H.c.exam === 'VSTEP'; const second = oth ? `<a class="btn b-o" href="${A.url.lesson(oth.s.id)}">${esc(oth.c.exam)}: Buổi ${oth.s.no}</a>` : A.testExams(A.PRACTICE).length ? '<a class="btn b-o" href="#/luyen-tap">Luyện tập</a>' : '';
       return `${!owns && A.gfHomeCard ? A.gfHomeCard() : ''}${A.startAskAll()}
       ${A.hz({ tour: '', beTour: 'buddy', mood: H.renew ? 'think' : 'hi', k: `<span>${greet()}, ${esc(name)}</span>${A.titles ? A.titles.chip() : ''}`,
         t: H.s ? `${esc(A.uiTx('hzLesson', { n: H.s.no }))}<br>${esc(H.s.title)}` : H.renew ? esc(A.uiTx('hzExpired')) : esc((A.UI_TEXT || {}).heroTitle || 'Hôm nay bạn học gì?'),
-        s: `${back ? esc(A.uiTx('hzBack', { n: away })) : esc(H.note)}${!back && days != null && days >= 0 && H.mine && !(A.planCard && owns) ? esc(A.uiTx('heroDays', { n: days })) : ''}.`,
+        s: `${quick ? esc(A.uiTx('hzBack', { n: away })) : esc(H.note)}${!quick && days != null && days >= 0 && H.mine && !(A.planCard && owns) ? esc(A.uiTx('heroDays', { n: days })) : ''}.`,
         mid: H.c && H.mine ? A.hzSteps(A.sessionsOf(H.c.id), A.courseTotalN(H.c), H.s, A.courseDoneTx(H.c)) : '',
-        cta: `<a class="btn b-r" data-tour-at="resume"${H.renew ? ` data-renew="${esc(H.renew)}"` : ''} href="${H.href}">${esc(H.s ? A.uiTx(H.started ? 'hzGoOn' : 'hzStart') : H.btn)} ${icon.next(18)}</a>`, more: second,
+        cta: quick ? `<a class="btn b-r" data-tour-at="resume" href="#/luyen-tap/luyen-nhanh">${esc(A.uiTx('hzBack5'))} ${icon.next(18)}</a>` : `<a class="btn b-r" data-tour-at="resume"${H.renew ? ` data-renew="${esc(H.renew)}"` : ''} href="${H.href}">${esc(H.s ? A.uiTx(H.started ? 'hzGoOn' : 'hzStart') : H.btn)} ${icon.next(18)}</a>`, more: quick ? `<a class="btn b-o" href="${H.href}">${esc(A.uiTx('hzLesson', { n: H.s.no }))}</a>` : second,
         say: `${H.renew ? esc(A.uiTx('hzExpSay')) : A.line('hi', new Date().getDate())} <a class="hz-chg" href="#/ho-so/ban-dong-hanh">${esc(A.uiTx('hzBuddy'))}</a>` })}
       ${A.afiPickNote ? A.afiPickNote() : ''}${owns && A.account().active.length ? A.expiryNote() : '' /* hết hạn hẳn: khối đầu trang đã có nút Gia hạn */}
       ${owns ? '' : A.accountCard()}${A.tkNote ? A.tkNote() : ''}${A.ordWaitCard ? A.ordWaitCard() : ''}
