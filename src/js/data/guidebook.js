@@ -39,6 +39,7 @@
       P(H, 'Bắt đầu', 'trang-chu', 'Trang chủ: mở app là biết hôm nay học gì',
         'Mỗi ngày chỉ cần mở Trang chủ: app nhắc buổi đang học, việc hôm nay, còn bao nhiêu ngày tới ngày thi và khả năng đậu mục tiêu.', [
           I('Học tiếp', 'Nút lớn nhất trang: bấm là vào đúng buổi, đúng phần bạn đang học dở.', 'resume'),
+          I('Dòng Mentor', 'Báo Mentor đang trực (chấm xanh, dòng lên ngay dưới lời chào) hay mấy giờ mở lại (dòng nằm dưới Lộ trình hôm nay). Bấm để vào hàng chờ gặp Mentor hoặc nhắn câu hỏi. Gói Mentor đã hết thì dòng này dẫn tới các gói Mentor; chưa có gói thì cho biết bạn còn mấy câu hỏi thử.', 'home-mentor'),
           I('Đếm ngược ngày thi', 'Số ngày còn lại tới ngày thi bạn đã đặt. Chưa đặt ngày thi thì ô này mời bạn đặt để app chia lộ trình.', 'text:ngày đến'),
           I('Việc hôm nay', 'App chia sẵn việc từng ngày tới ngày thi. Bấm Làm ở từng việc, làm xong được đánh dấu. Xem cả lộ trình để thấy các ngày tới.', 'today'),
           I('Nhà tiên tri', 'Bé đoán tỷ lệ bạn đậu mục tiêu từ điểm làm đề, tiến độ khóa và độ đều đặn. Bấm Dựa vào gì? để xem từng phần.', 'odds'),
@@ -65,8 +66,9 @@
         ], 'Nên dùng tai nghe khi làm bài nghe và cho phép micro khi luyện nói.', '#/'),
 
       P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: khóa của bạn và chọn khóa theo mục tiêu',
-        'Trang chia theo tab: Đã sở hữu (khóa bạn đang có, kèm tiến độ) và từng kỳ thi VSTEP, APTIS, TOEIC (chọn chứng chỉ cần đạt, rồi chọn con đường hợp trình độ của bạn).', [
-          I('Ba tab', 'Đã sở hữu chỉ hiện khi bạn đã có khóa. Tab kỳ thi bạn đang học đứng trước.', 'ctabs'),
+        'Trang chia các tab: Đã sở hữu (khóa bạn đang có, kèm tiến độ), Theo mục tiêu (chỉ cần đầu ra và ngày thi, app gợi ý lộ trình, gói, khả năng đạt) và tab từng kỳ thi VSTEP, APTIS, TOEIC (chọn chứng chỉ cần đạt, rồi chọn con đường hợp trình độ của bạn).', [
+          I('Các tab', 'Đã sở hữu chỉ hiện khi bạn đã có khóa. Chưa có khóa thì trang mở vào Theo mục tiêu.', 'ctabs'),
+          I('Theo mục tiêu', 'Trả lời vài câu: kỳ thi, đầu ra, trình độ (tự chọn hoặc làm bài kiểm tra đầu vào), ngày thi, giờ học tối đa mỗi ngày, nhịp học, cách học. App tính số giờ, số tuần, khả năng đạt, gói nên chọn; thêm hay bỏ từng cách rút ngắn, tổng tiền đổi theo.', 'goalplan'),
           I('Khóa của bạn', 'Mỗi thẻ một khóa đã sở hữu: mục tiêu, thang điểm, số buổi, hạn dùng, buổi nên học tiếp, số buổi đã học xong và phần trăm hoạt động đã làm đúng. Bấm Vào khóa học để học tiếp.', 'owned'),
           I('Nâng lên Trọn bộ', 'Thẻ viền đỏ nét đứt mời bạn nâng lên Trọn bộ cả lộ trình. Số tiền đã trả cho khóa lẻ được trừ vào giá.', 'upsell'),
           I('Mục tiêu của bạn', 'Chọn chứng chỉ bạn cần (B1, B2). Mỗi mục tiêu có tối đa ba đường: học từ đầu, đã có nền thì học tiếp một khóa, hoặc khóa cấp tốc khi cần chứng chỉ sớm.', '2|goal'),
