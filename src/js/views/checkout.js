@@ -36,7 +36,7 @@
   const cartL = () => { const st = store.get(); st.cart = (st.cart || []).filter((x) => x && A.findCourse(x.cid) && !A.findCourse(x.cid).owned); return st.cart; };
   /* Mỗi kỳ thi chỉ một Trọn bộ trong một đơn: chọn Trọn bộ cho một khóa thì các khóa cùng kỳ thi đang chọn Trọn bộ khác đổi theo, có báo */
   const syncBundle = (list, cid, plan) => {
-    const P = (A.APP_PLANS || []).find((p) => p.id === plan), c = A.findCourse(cid); if (!P || !P.bundle || !c) return;
+    const P = A.planOf(plan, (A.findCourse(cid) || {}).exam), c = A.findCourse(cid); if (!P || !P.bundle || !c) return;
     const other = list.filter((x) => x.cid !== cid && (A.findCourse(x.cid) || {}).exam === c.exam && x.plan !== plan && ((A.APP_PLANS || []).find((p) => p.id === x.plan) || {}).bundle);
     if (!other.length) return; other.forEach((x) => { x.plan = plan; });
     A.toast(String((A.UI_TEXT || {}).bundleSwap || 'Mỗi kỳ thi chỉ chọn một Trọn bộ: đã đổi các khóa {kythi} trong giỏ sang {goi}.').replace(/\{kythi\}/g, c.exam).replace(/\{goi\}/g, A.planName(P, c.exam)));
@@ -89,16 +89,16 @@
     const L = [], acc = A.account();
     let combo = false;
     /* Trọn bộ của một kỳ thi trong đơn thì bỏ các khóa lẻ cùng kỳ thi (đã nằm trong Trọn bộ) */
-    const bundleEx = new Set((S.items || []).map((it) => { const c = A.findCourse(it.cid), P = c && (A.APP_PLANS || []).find((p) => p.id === it.plan); return P && P.bundle ? c.exam : null; }).filter(Boolean));
+    const bundleEx = new Set((S.items || []).map((it) => { const c = A.findCourse(it.cid), P = c && A.planOf(it.plan, c.exam); return P && P.bundle ? c.exam : null; }).filter(Boolean));
     const done = new Set();
     /* Hai Trọn bộ cùng kỳ thi trong một đơn (vd. Trọn bộ và Trọn bộ + Mentor): giữ gói cao hơn (A.cart.setPlan đã đồng bộ và báo) */
-    const pickB = {}; (S.items || []).forEach((it) => { const c = A.findCourse(it.cid), P = c && (A.APP_PLANS || []).find((p) => p.id === it.plan); if (P && P.bundle && (!pickB[c.exam] || P.price > pickB[c.exam].price)) pickB[c.exam] = P; });
+    const pickB = {}; (S.items || []).forEach((it) => { const c = A.findCourse(it.cid), P = c && A.planOf(it.plan, c.exam); if (P && P.bundle && (!pickB[c.exam] || P.price > pickB[c.exam].price)) pickB[c.exam] = P; });
     (S.items || []).forEach((it) => {
-      const c = A.findCourse(it.cid), item = c && acc.items.find((x) => x.cid === c.id), P = c && (A.APP_PLANS || []).find((p) => p.id === it.plan);
+      const c = A.findCourse(it.cid), item = c && acc.items.find((x) => x.cid === c.id), P = c && A.planOf(it.plan, c.exam);
       if (!P) return;
       if (P.bundle) {
         /* Trọn bộ: mua mới, hoặc nâng cấp từ khóa lẻ còn hạn (trừ số đã trả). Đã có Trọn bộ còn hạn thì không bán lại */
-        if (done.has(c.exam) || pickB[c.exam] !== P) return; done.add(c.exam);
+        if (done.has(c.exam) || pickB[c.exam].id !== P.id) return; done.add(c.exam);
         const Q = A.bundleQuote(P, c.exam); if (Q.has) return;
         /* Nâng cấp không rút ngắn hạn: hạn chung lấy mốc xa hơn giữa hôm nay + số tháng gói và hạn dài nhất của khóa lẻ đang có (ext = tháng cộng thêm) */
         const keepEnd = Math.max(0, ...Q.from.map((x) => +x.end || 0)); let ext = 0; while (+addM(d0(Date.now()), P.months + ext) < +d0(keepEnd || 0) && ext < 240) ext++;
@@ -156,7 +156,7 @@
 
   /* Các gói chọn được cho khóa k: khóa thuộc Trọn bộ đang có thì chỉ có gia hạn cả bộ; còn lại là Khóa lẻ 6 / 12 tháng và Trọn bộ của kỳ thi */
   const plansFor = (k) => { const it = A.account().items.find((x) => x.cid === k.id), inB = it && it.bundle, has = (P) => P.bundle && A.bundleQuote(P, k.exam).has;
-    return (A.APP_PLANS || []).filter((p) => (inB ? !p.bundle && !p.mentorMonths : !has(p))); };
+    return (A.APP_PLANS || []).map((p) => A.planFor(p, k.exam)).filter((p) => (inB ? !p.bundle && !p.mentorMonths : !has(p))); };
   /* Câu "không hoàn tiền" ở mọi đường mua (gia hạn, nâng cấp, giỏ nhiều khóa). swap: kèm chính sách đổi khóa (đơn có khóa mua mới) */
   const noRefund = (swap) => { const T = A.UI_TEXT || {}, t = swap && T.swapNote ? T.swapNote : T.noRefund == null ? 'Học phí không hoàn lại.' : T.noRefund; return t ? `<p class="sh-note">${esc(t)}</p>` : ''; };
   const lineOf = (cid, plan) => A.orderCalc({ items: [{ cid, plan }] }).lines[0] || null;
@@ -164,7 +164,7 @@
   const cartRow = (it, pre, list) => {
     const k = A.findCourse(it.cid), own = A.account().items.find((x) => x.cid === k.id), Ln = lineOf(k.id, it.plan) || {};
     /* Khóa cùng kỳ thi với một Trọn bộ trong cùng đơn: đã nằm trong Trọn bộ, không tính tiền riêng */
-    const planOf = (id) => (A.APP_PLANS || []).find((p) => p.id === id), inTb = !A.isBundle(planOf(it.plan)) && (list || []).some((o) => o !== it && A.isBundle(planOf(o.plan)) && (A.findCourse(o.cid) || {}).exam === k.exam);
+    const planOf = (id) => A.planOf(id, k.exam), inTb = !A.isBundle(planOf(it.plan)) && (list || []).some((o) => o !== it && A.isBundle(planOf(o.plan)) && (A.findCourse(o.cid) || {}).exam === k.exam);
     return `<div class="co-item"><a class="co-it-n" href="${A.url.course(k.id)}">${A.levelBadge ? A.levelBadge(k) : ''}<span><b>${esc(A.courseName(k))}</b><small>${own && own.left > 0 ? 'Gia hạn · đang có đến ' + A.fmtDate(own.end) : own ? 'Đã hết hạn ' + A.fmtDate(own.end) + ' · mua lại' : esc(k.targetName) + ' · ' + k.sessions + ' buổi'}</small></span></a>
       <div class="field co-it-p"><label for="${pre}-p-${k.id}" class="vh">Gói cho ${esc(A.courseName(k))}</label><select id="${pre}-p-${k.id}" data-${pre}plan="${k.id}">${plansFor(k).map((p) => `<option value="${p.id}" ${p.id === it.plan ? 'selected' : ''}>${esc(own && own.bundle ? 'Gia hạn Trọn bộ ' + p.months + ' tháng' : A.planName(p, k.exam))} · ${A.money(p.price)}</option>`).join('')}</select></div>
       <b class="co-it-pr">${inTb ? `<small class="co-intb">${esc((A.UI_TEXT || {}).inBundle || 'Đã gồm trong Trọn bộ')}</small>` : `${Ln.full ? `<s class="co-was">${A.money(Ln.full)}</s>` : ''}${A.money(Ln.price || 0)}`}</b><button class="ib co-it-x" data-${pre}rm="${k.id}" aria-label="Bỏ ${esc(A.courseName(k))}" title="Bỏ khỏi ${pre === 'co' ? 'đơn' : 'giỏ'}">${icon.x(18)}</button></div>`;

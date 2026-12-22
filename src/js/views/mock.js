@@ -47,10 +47,10 @@
     html() {
       const hist = store.get().tests.filter((t) => t.skill === 'mock');
       const best = (id) => hist.filter((t) => t.id === id && t.score10 != null).reduce((m, t) => Math.max(m, t.score10), -1);
-      const exams = A.myExams([...new Set(A.MOCKS.map(A.examOf))].sort((x, y) => (x === 'VSTEP' ? -1 : y === 'VSTEP' ? 1 : x < y ? -1 : 1)));
+      const exams = A.testExams(A.MOCKS);
       if (!exams.includes(ex)) ex = exams[0] || 'VSTEP';
       const list = A.MOCKS.filter((T) => A.examOf(T) === ex), apt = ex === 'APTIS';
-      const FMT = apt ? A.APTIS_FORMAT : A.VSTEP_FORMAT;
+      const FMT = A.examFormat(ex) || [], none = !list.length; /* kỳ thi chưa có đề (TOEIC): vẫn hiện cấu trúc đề, phần danh sách là khối nói rõ vì sao trống */
       const card = (T) => {
         const D = load(T.id), b = best(T.id), a2 = !!T.secs, nS = a2 ? T.secs.length : 4, going = D && D.sec >= 0 && D.sec < nS, secName = going ? (a2 ? A.skMeta(T.secs[D.sec].k).name : SECS[D.sec].name) : '';
         const mins = a2 ? T.secs.reduce((t, x) => t + (x.mins || 0), 0) : 0, lv = a2 ? (A.examOf(T) === 'APTIS' ? 'APTIS ' : '') + (T.level || 'A2') : 'B1–C1';
@@ -62,13 +62,13 @@
       const rest = list.filter((T) => !cids.includes(A.courseOfT(T)));
       const group = (title, sub, L) => { const gt = A.guestTrim(L, (T) => A.guestCan('m', T.id) || A.testDone('m', T.id)); /* khách: nhóm không có đề mở chỉ còn dòng +N (login.js) */
         return `<section class="stack" style="--n:${Math.max(1, Math.min(L.length, 3))}"><div class="sec-h"><h2>${esc(title)}</h2><span class="muted" style="font-size:14px">${sub}${L.length} đề</span></div>${gt.show.length ? `<div class="grid g-auto">${gt.show.map(card).join('')}</div>` : ''}${A.guestMore(gt.more, '', '', ex)}</section>`; };
-      return `${A.pageHead({ title: `Thi thử ${esc(ex)}`, sub: A.keepH(apt ? 1 : 0, ['Đề B1–C1 mô phỏng đủ bài thi thật: mỗi kỹ năng một đồng hồ, bài nghe chỉ phát một lần, nộp phần nào khóa phần đó. Có thêm đề A2.', 'Đề APTIS rút gọn đủ 5 phần theo thứ tự Core, Đọc, Nghe, Viết, Nói: mỗi phần một đồng hồ, bài nghe tối đa 2 lần, nộp phần nào khóa phần đó.']) })}
-        ${A.testNote(ex)}
+      return `${A.pageHead({ title: `Thi thử ${esc(ex)}`, sub: none ? `<p class="ph-sub">${esc((A.UI_TEXT || {}).fmtNoteToeic || '')}</p>` : A.keepH(apt ? 1 : 0, ['Đề B1–C1 mô phỏng đủ bài thi thật: mỗi kỹ năng một đồng hồ, bài nghe chỉ phát một lần, nộp phần nào khóa phần đó. Có thêm đề A2.', 'Đề APTIS rút gọn đủ 5 phần theo thứ tự Core, Đọc, Nghe, Viết, Nói: mỗi phần một đồng hồ, bài nghe tối đa 2 lần, nộp phần nào khóa phần đó.']) })}
+        ${none ? '' : A.testNote(ex)}
         ${exams.length > 1 ? `<div class="filters" role="group" aria-label="Chọn kỳ thi">${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e} <small>${A.MOCKS.filter((T) => A.examOf(T) === e).length}</small></button>`).join('')}</div>` : ''}
         ${A.auth && A.auth.guest ? `<details class="card mk-fmt"><summary><b>${esc((A.UI_TEXT || {}).guestFmt || 'Cấu trúc đề')}</b></summary>` : ''}<div class="card"><div class="table-wrap"><table class="format"><thead><tr><th>Kỹ năng</th><th>Thời gian</th><th>Số phần / câu</th><th>Nội dung</th></tr></thead><tbody>${FMT.map((f) => { const m = A.skMeta(f.skill); return `<tr><td><span class="row" style="justify-content:flex-start;gap:8px;flex-wrap:nowrap"><span class="ico" style="width:32px;height:32px;border-radius:9px;background:${m.tint};color:${m.color}">${icon[m.icon](16)}</span><b>${m.name}</b></span></td><td data-l="Thời gian">${f.time}</td><td data-l="Số phần / câu">${f.parts}</td><td data-l="Nội dung">${esc(f.what)}</td></tr>`; }).join('')}</tbody></table></div></div>${A.auth && A.auth.guest ? '</details>' : ''}
-        <div class="row c-tabs"><h3 class="sec-h">Chọn đề</h3>${A.wbook && !(A.auth && A.auth.guest) ? (A.wbook.exam('m', ex), `<a class="btn btn-sm b-o ws-link" data-tour-at="wrongbook" href="${A.url.mockWrong()}">${icon.redo(15)} Sổ câu sai${A.wbook.count('m', '', ex) ? ` <i>${A.wbook.count('m', '', ex)}</i>` : ''}</a>`) : ''}</div>
+        ${none ? A.testEmpty(ex, 'thi thử') : `<div class="row c-tabs"><h3 class="sec-h">Chọn đề</h3>${A.wbook && !(A.auth && A.auth.guest) ? (A.wbook.exam('m', ex), `<a class="btn btn-sm b-o ws-link" data-tour-at="wrongbook" href="${A.url.mockWrong()}">${icon.redo(15)} Sổ câu sai${A.wbook.count('m', '', ex) ? ` <i>${A.wbook.count('m', '', ex)}</i>` : ''}</a>`) : ''}</div>
         <div class="grp-flow">${cids.map((id) => group(A.courseName(A.findCourse(id)), id === MY ? A.uiTx('grpMine') + ' · ' : '', list.filter((T) => A.courseOfT(T) === id))).join('')}${rest.length ? group('Dùng chung', '', rest) : ''}</div>
-        <p class="muted mk-note">${apt ? 'Đề thi thử do The Tutors tự soạn theo dạng đề APTIS General của Hội đồng Anh, không phải đề thi chính thức. Kết quả chỉ mang tính tham khảo.' : 'Đề thi thử do The Tutors tự soạn theo định dạng đề VSTEP bậc 3-5 của Bộ GD&ĐT (Quyết định 729/QĐ-BGDĐT) và dạng đề A2, không phải đề thi chính thức. Điểm chỉ mang tính tham khảo.'}</p>`;
+        <p class="muted mk-note">${apt ? 'Đề thi thử do The Tutors tự soạn theo dạng đề APTIS General của Hội đồng Anh, không phải đề thi chính thức. Kết quả chỉ mang tính tham khảo.' : 'Đề thi thử do The Tutors tự soạn theo định dạng đề VSTEP bậc 3-5 của Bộ GD&ĐT (Quyết định 729/QĐ-BGDĐT) và dạng đề A2, không phải đề thi chính thức. Điểm chỉ mang tính tham khảo.'}</p>`}`;
     }
   }; };
 

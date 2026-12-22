@@ -39,7 +39,7 @@ Module: `A.MODULES`, `A.MODULE_PRICE` ở `views/modules.js`. Được tư vấn
 
 ## Giá
 
-**`A.APP_PLANS` hiện là một bảng giá chung cho mọi kỳ thi, mọi khóa.** Muốn giá riêng theo kỳ thi hay khóa: thêm trường vào `APP_PLANS`, rồi sửa `A.coursePlans`, `A.bundlePlans`, `A.earlyBundle`, `A.showShop`, `checkout.js`, bảng giá trong admin, và bên web `sync-from-app.js` + `render.js`. Luồng trang bán làm việc này, TOEIC chỉ đưa số.
+**Giá riêng theo kỳ thi (22/12/2026):** mỗi gói trong `A.APP_PLANS` có thể có `priceBy: { TOEIC: 790000 }`; kỳ thi không ghi thì theo `price`. Luôn lấy gói qua `A.coursePlans(exam)`, `A.bundlePlans(exam)`, `A.planOf(id, exam)`, `A.planFor(P, exam)`, không đọc thẳng `A.APP_PLANS[i].price`; gói trả về là bản sao nên so bằng `id`. `A.bundleQuote(P, exam)` tự đổi sang giá của kỳ thi. Early bird của kỳ thi có giá riêng: giảm cùng số tiền. Bên web: `sync-from-app.js` + `render.js` phải đọc `priceBy`.
 
 Giá mua mới, nâng cấp trả chênh lệch, gia hạn đều tính trong `account.js` + `checkout.js`; không viết tay số tiền ở chữ. Sửa số ở admin › Bán hàng › Bảng giá. Web lấy giá theo: đổi xong phải đồng bộ web (`luong/lien-ket-web.md`).
 

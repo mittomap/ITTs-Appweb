@@ -40,7 +40,7 @@
   /* Thứ tự đề luyện: kỹ năng yếu trước (xoay vòng các kỹ năng), trong mỗi kỹ năng ưu tiên độ khó gần mục tiêu */
   /* Lộ trình theo khóa của chính học viên (buổi của khóa đang học); đề VSTEP chỉ xếp khi học viên có VSTEP (A.myExams) */
   const MS = () => { const my = A.myCourse(); return my ? A.sessionsOf(my) : A.sessionsOf(A.MAIN_COURSE).slice(0, Math.max(0, A.rule('trialSes'))); }; /* chưa mua khóa: chỉ các buổi học thử */
-  const vOn = () => A.myExams(['VSTEP', 'APTIS']).includes('VSTEP');
+  const vOn = () => A.myExams(A.examList()).includes('VSTEP');
   function practiceOrder() {
     const tn = { B1: 1, B2: 2, C1: 3 }[prof().target] || 2, tests = store.get().tests;
     const pool = !vOn() ? [] : A.PRACTICE.filter((T) => (A.isV35(T) || (A.examOf(T) === 'VSTEP' && A.courseOfT(T) !== 'vstep-a2')) && !tested(T.id) && A.guestCan('p', T.id) && !(tn === 1 && A.diff(T.level).n === 3)); /* chỉ gợi ý đề đang mở (đề thuộc khóa còn hạn, hoặc đề thử) */
@@ -74,7 +74,7 @@
     });
     /* Ngày còn trống: ôn dạng câu yếu, làm lại đề điểm thấp */
     const W = A.weakTypes && vOn() ? A.weakTypes().map((x) => x.t) : [];
-    const low = store.get().tests.filter((t) => t.score10 != null && t.score10 < 6.5 && A.PRACTICE.some((T) => T.id === t.id && A.myExams(['VSTEP', 'APTIS']).includes(A.examOf(T)))).map((t) => t.id).filter((v, i, a) => a.indexOf(v) === i);
+    const low = store.get().tests.filter((t) => t.score10 != null && t.score10 < 6.5 && A.PRACTICE.some((T) => T.id === t.id && A.myExams(A.examList()).includes(A.examOf(T)))).map((t) => t.id).filter((v, i, a) => a.indexOf(v) === i);
     let fi = 0;
     out.forEach((o) => { if (o.used > cap * 0.5) return; const tryAdd = (k) => { const t = task(k); if (t && o.used + t.mins <= cap) { o.keys.push(k); o.used += t.mins; } };
       if (W.length) tryAdd('d:' + W[fi % Math.min(3, W.length)]); if (low.length) tryAdd('pr:' + low[fi % low.length]); fi++; });
@@ -83,7 +83,7 @@
     return { days: out, over, total, N, need: N ? Math.ceil(total / N / 15) * 15 : 0 };
   }
 
-  const sig = () => [prof().examDate, prof().target, P().mins, P().wd.join(''), A.myCourse(), A.myExams(['VSTEP', 'APTIS']).join('')].join('|');
+  const sig = () => [prof().examDate, prof().target, prof().targetScore, P().mins, P().wd.join(''), A.myCourse(), A.myExams(A.examList()).join('')].join('|');
   /* Chốt việc hôm nay (một lần mỗi ngày, hoặc khi đổi cài đặt) */
   function todayTasks() {
     const pl = P(), td = A.today();
@@ -182,7 +182,7 @@
     return `<section class="card pad stack" id="pl-set"><h2 style="font-size:18px">${first ? 'Lập lộ trình của bạn' : 'Cài đặt lộ trình'}</h2>
       <div class="form">
         <div class="field"><label for="pl-date">Ngày thi</label><input id="pl-date" type="date" data-pf="examDate" min="${A.today()}" value="${esc(p.examDate)}"></div>
-        <div class="field"><label for="pl-target">Mục tiêu</label><select id="pl-target" data-pf="target">${['B1', 'B2', 'C1'].map((x) => `<option ${x === p.target ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+        <div class="field"><label for="pl-target">Mục tiêu</label><select id="pl-target" data-pf="${A.targetField().key}">${A.targetField().opts.map((x) => `<option ${x === A.targetField().val ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
       </div>
       <div class="field"><span class="pl-lb">Thời gian học mỗi ngày</span><div class="seg" role="group" aria-label="Thời gian học mỗi ngày">${(A.rule('planMins') || [60]).map((m) => `<button data-pmins="${m}" aria-pressed="${pl.mins === m}">${hm(m)}</button>`).join('')}</div></div>
       <div class="field"><span class="pl-lb">Ngày học trong tuần</span><div class="seg pl-wd" role="group" aria-label="Ngày học trong tuần">${[1, 2, 3, 4, 5, 6, 0].map((d) => `<button data-pwd="${d}" aria-pressed="${pl.wd.includes(d)}">${DOW[d]}</button>`).join('')}</div></div></section>`;
@@ -210,7 +210,7 @@
       const week = fut.days.slice(0, 7);
       const dayCard = (o) => `<li class="pl-day${o.rest ? ' rest' : ''}"><div class="pl-dh"><b>${short(o.d)}</b><small>${hm(o.keys.map(task).filter(Boolean).reduce((s, t) => s + t.mins, 0))}</small></div><ul>${o.keys.map(task).filter(Boolean).filter((t) => t.kind !== 'quick').map((t) => `<li><span class="pl-dot k-${t.kind}"></span>${esc(t.title)}</li>`).join('') || '<li class="muted">Luyện nhanh 5 phút</li>'}</ul></li>`;
       return `<section class="pl-hero card pad"><div class="pl-count big"><b>${days}</b><small>ngày đến ngày thi</small></div>
-          <div class="pl-sum"><div class="eyebrow">Thi ngày ${full(exam)} · Mục tiêu ${esc(prof().target)}</div><h2>Còn ${sesLeft} buổi học, ${mkLeft} đề thi thử</h2>${status}${paceNote}</div>${cam(pj.over.length ? 'think' : 'happy', 84)}</section>
+          <div class="pl-sum"><div class="eyebrow">Thi ngày ${full(exam)} · Mục tiêu ${esc((A.targetField().label ? A.targetField().label + ' ' : '') + A.targetField().val)}</div><h2>Còn ${sesLeft} buổi học, ${mkLeft} đề thi thử</h2>${status}${paceNote}</div>${cam(pj.over.length ? 'think' : 'happy', 84)}</section>
         ${phases(pj)}
         <section class="card pad stack"><div class="row"><div><div class="eyebrow">Hôm nay · ${short(td)}</div><h2 style="font-size:20px">${n === T.length ? 'Xong hết việc hôm nay rồi!' : `Việc hôm nay (${n}/${T.length})`}</h2></div>${n === T.length ? cam('happy', 48) : ''}</div>
           ${pl.wd.includes(td.getDay()) ? '' : '<p class="muted">Hôm nay là ngày nghỉ theo lịch của bạn. Làm Luyện nhanh 5 phút để giữ chuỗi ngày học nhé.</p>'}

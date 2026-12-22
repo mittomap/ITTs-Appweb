@@ -3385,6 +3385,7 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 @media (max-width:700px){.g-cmp td:last-child{text-align:left}.g-cmp .g-lock-l{justify-content:flex-start}.g-cmp td small{display:none}}
 /* Thẻ khóa của khách trên Trang chủ (anh 18/12/2026: đủ học gì, bao lâu, đầu ra, ai nên chọn). Dùng lại .course-card, .c-info, .cd-ul.ok, .price của thẻ khóa đã đăng nhập */
 .g-ccs{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));align-items:stretch}
+.g-ccs.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .course-card.g-cc{gap:12px;padding:20px}
 .g-cc-h{display:flex;gap:12px;align-items:flex-start}
 .g-cc-th{flex:none}

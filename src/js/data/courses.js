@@ -32,7 +32,7 @@
   A.findCourse = (id) => A.COURSES.find((c) => c.id === id) || (id === 'vstep' ? A.COURSES[0] : null);
   /* Ảnh bìa khóa: c.cover là link ảnh (tỉ lệ khoảng 3:1). Để trống thì vẽ bìa mặc định: tranh trang trí không có chữ
      (tên kỳ thi và trình độ đã có ở thân thẻ). Màu theo kỳ thi; bậc thang lên đỉnh, cờ (giữa cờ là logo trung tâm) cắm ở bậc ứng với trình độ của khóa. */
-  const STEP = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, '5.5': 3, '6': 4, '6.5': 4 };
+  const STEP = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, '5.5': 3, '6': 4, '6.5': 4, 450: 2, 550: 3, 650: 4, 750: 5 };
   const SKILL_ICONS = [
     'M5 13v-1a7 7 0 0 1 14 0v1M5 13h2.5v5H5zM16.5 13H19v5h-2.5z', /* nghe */
     'M12 7c-2-1.6-4.6-2-7-1.6v11c2.4-.4 5 0 7 1.6 2-1.6 4.6-2 7-1.6v-11c-2.4-.4-5 0-7 1.6zM12 7v11', /* đọc */
@@ -59,7 +59,7 @@
   };
   /* Ảnh nhỏ vuông của khóa (trang Khóa học, các kiểu D, E, F; anh 17/12/2026): c.thumb là link ảnh vuông (admin › Khóa học › Ảnh nhỏ), để trống thì vẽ:
      bậc thang trình độ, bậc vào nhạt, bậc ra tô màu trình độ có cờ; khóa đi nhanh (altOf) thêm đường nhảy tắt nét đứt và tia chớp ở góc. Không chữ. */
-  const LVN = { A1: 1, 'A1+': 1.4, A2: 2, 'A2+': 2.4, B1: 3, B2: 4, C1: 5 };
+  const LVN = { A1: 1, 'A1+': 1.4, A2: 2, 'A2+': 2.4, B1: 3, B2: 4, C1: 5, 450: 2, 550: 3, 650: 4, 750: 5 };
   A.courseThumb = (c, size) => {
     const ex = (A.EXAMS[c.exam] || {}).color || '#E11D2A', lv = A.LEVEL_COLORS[c.target] || '#334155', sz = size || 44;
     if (c.thumb) return `<span class="c-thumb has-img" style="--cx:${ex};--tz:${sz}px" aria-hidden="true"><img src="${A.esc(c.thumb)}" alt="" loading="lazy" onerror="this.parentNode.classList.remove('has-img');this.remove()"></span>`;

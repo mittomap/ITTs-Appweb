@@ -15,7 +15,7 @@
     return {
       title: 'Luyện tập', edit: () => '#/soan/luyen-tap',
       html() {
-        const exams = A.myExams([...new Set(A.PRACTICE.map(A.examOf))].sort((x, y) => (x === 'VSTEP' ? -1 : y === 'VSTEP' ? 1 : x < y ? -1 : 1)));
+        const exams = A.testExams(A.PRACTICE);
         if (!exams.includes(ex)) ex = exams[0] || 'VSTEP';
         /* Khối trên (Bài Mentor giao, Luyện nhanh, gợi ý dạng nên luyện) không đổi theo kỳ thi hay kỹ năng đang lọc, để bấm lọc trang không nhảy. Ngân hàng câu theo dạng hiện là VSTEP nên khối này có khi học viên có VSTEP */
         const topOn = exams.includes('VSTEP');
@@ -35,6 +35,10 @@
         /* Đầu trang gọn (docs/10 mục 7): 1 dòng giới thiệu + 1 dòng cách bấm giờ (người duyệt 16/12: học viên mới cần biết ngay, title của ô Bộ đếm không hiện trên điện thoại). Không có bé vì khối Luyện nhanh ngay dưới đã có bé */
         const intros = ['Đề rút gọn đúng dạng APTIS. Core, Đọc, Nghe chấm ngay; Viết, Nói có bài mẫu để tự chấm.',
           'Đề rút gọn đúng dạng bài thi. Đọc, Nghe chấm ngay theo thang 10; Viết, Nói có bài mẫu để tự chấm.'];
+        if (!inEx.length) return `${A.pageHead({ lead: '', title: `Luyện tập ${esc(ex)}` })}
+        ${topOn ? A.practiceTop(ex) : A.mhwCard ? A.mhwCard() : ''}
+        ${exams.length > 1 ? `<div class="pr-filters"><div class="filters" role="group" aria-label="Chọn kỳ thi" data-nosnap>${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e} <small>${A.PRACTICE.filter((t) => A.examOf(t) === e).length}</small></button>`).join('')}</div></div>` : ''}
+        ${A.testEmpty(ex, 'luyện tập')}`;
         return `${A.pageHead({ lead: '', title: `Luyện tập ${esc(ex)} theo kỹ năng`, sub: A.keepH(ex === 'APTIS' ? 0 : 1, intros) + '<p class="ph-sub ph-note">Mặc định xem đáp án ngay sau mỗi câu. Tích <b>Bộ đếm</b> trên thẻ đề nếu muốn tính giờ như đi thi.</p>' })}
         ${A.testNote(ex)}
         ${topOn ? A.practiceTop(ex) : A.mhwCard ? A.mhwCard() : ''}

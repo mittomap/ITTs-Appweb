@@ -8,23 +8,27 @@
   A.fmtDate = (d) => new Date(d).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
   /* Cách bán (anh chốt 15/12/2026, bảng "ITTs App - Bảng sản phẩm, giá và chính sách bán"): người mua trả lời 3 câu
-     1. Thi gì (VSTEP / APTIS)?  2. Một khóa hay cả lộ trình?  3. Có thêm Mentor không?
+     1. Thi gì (VSTEP / APTIS / TOEIC)?  2. Một khóa hay cả lộ trình?  3. Có thêm Mentor không?
      - Khóa lẻ 6 / 12 tháng: mua cho 1 khóa, mỗi khóa một hạn riêng tính từ ngày mua. Gia hạn (khóa lẻ hoặc cả Trọn bộ) dùng đúng 2 gói này.
      - Trọn bộ (bundle): mở cả các khóa trong lộ trình của kỳ thi (A.PATHS), một hạn chung, tặng buổi Mentor định hướng (giftMentor) và module tự chọn (giftModule).
      - Trọn bộ + Mentor: như Trọn bộ, kèm mentorMonths tháng Mentor không giới hạn, bắt đầu tính khi học viên bấm Bắt đầu Mentor.
      Đã có khóa lẻ còn hạn mà mua Trọn bộ cùng kỳ thi = nâng cấp: trả giá Trọn bộ trừ số đã trả cho các khóa đó (A.bundleQuote).
      Tên, mô tả có thể dùng {kythi} (VSTEP / APTIS) và {n} (số khóa trong lộ trình). Sửa trong admin: Bán hàng › Bảng giá › thẻ Gói khóa học. */
   A.APP_PLANS = [
-    { id: 'pkg01', name: 'Khóa lẻ 6 tháng', sub: '1 khóa · trả một lần, tương đương {moiThang} mỗi tháng học', price: 490000, months: 6 },
-    { id: 'pkg02', name: 'Khóa lẻ 12 tháng', sub: '1 khóa · trả một lần, tương đương {moiThang} mỗi tháng học · tiết kiệm {tietKiem}', price: 790000, months: 12 },
-    { id: 'full', name: 'Trọn bộ {kythi}', sub: 'Cả {n} khóa {kythi}, một hạn chung · tặng {tangMentor} buổi Mentor định hướng và {tangModule} module tự chọn', price: 1290000, months: 12, bundle: true, giftMentor: 1, giftModule: 1, best: true },
-    { id: 'fullm', name: 'Trọn bộ {kythi} + Mentor 3 tháng', sub: 'Trọn bộ {n} khóa kèm Mentor không giới hạn {thangMentor} tháng (hỏi bài, chữa bài ngắn khi gọi video), bắt đầu khi bạn cần', price: 1990000, months: 12, bundle: true, mentorMonths: 3, giftMentor: 1, giftModule: 1 }
+    { id: 'pkg01', name: 'Khóa lẻ 6 tháng', sub: '1 khóa · trả một lần, tương đương {moiThang} mỗi tháng học', price: 490000, priceBy: { TOEIC: 790000 }, months: 6 },
+    { id: 'pkg02', name: 'Khóa lẻ 12 tháng', sub: '1 khóa · trả một lần, tương đương {moiThang} mỗi tháng học · tiết kiệm {tietKiem}', price: 790000, priceBy: { TOEIC: 1190000 }, months: 12 },
+    { id: 'full', name: 'Trọn bộ {kythi}', sub: 'Cả {n} khóa {kythi}, một hạn chung · tặng {tangMentor} buổi Mentor định hướng và {tangModule} module tự chọn', price: 1290000, priceBy: { TOEIC: 1990000 }, months: 12, bundle: true, giftMentor: 1, giftModule: 1, best: true },
+    { id: 'fullm', name: 'Trọn bộ {kythi} + Mentor 3 tháng', sub: 'Trọn bộ {n} khóa kèm Mentor không giới hạn {thangMentor} tháng (hỏi bài, chữa bài ngắn khi gọi video), bắt đầu khi bạn cần', price: 1990000, priceBy: { TOEIC: 2690000 }, months: 12, bundle: true, mentorMonths: 3, giftMentor: 1, giftModule: 1 }
   ];
   /* Gói của bản cũ (trước 15/12): Combo Toàn diện pkg05, tên "App Tự học". Bản nháp / bản xuất bản cũ thì giữ giá Khóa lẻ, thay phần còn lại bằng bảng mới */
   A.APP_PLANS_DEF = JSON.parse(JSON.stringify(A.APP_PLANS));
   A.isBundle = (P) => !!(P && P.bundle);
-  A.coursePlans = () => (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths);
-  A.bundlePlans = () => (A.APP_PLANS || []).filter((p) => p.bundle);
+  /* Giá riêng theo kỳ thi: gói có priceBy: { TOEIC: 790000 } thì kỳ thi đó bán theo giá này, kỳ thi không ghi thì theo price. Mọi nơi hiện giá, tính tiền
+     lấy gói qua 3 hàm dưới (truyền exam), không đọc thẳng A.APP_PLANS[i].price. Gói trả về là bản sao nên so sánh gói bằng id, không bằng === */
+  A.planFor = (P, exam) => { const v = P && exam && P.priceBy ? P.priceBy[exam] : null; return v == null || v === '' || !(+v >= 0) ? P : Object.assign({}, P, { price: +v, _ex: exam }); };
+  A.planOf = (id, exam) => A.planFor((A.APP_PLANS || []).find((p) => p.id === id), exam);
+  A.coursePlans = (exam) => (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths).map((p) => A.planFor(p, exam));
+  A.bundlePlans = (exam) => (A.APP_PLANS || []).filter((p) => p.bundle).map((p) => A.planFor(p, exam));
   A.pathOf = (exam) => ((A.PATHS || {})[exam] || []).filter((id) => A.findCourse(id));
   /* Các khóa trong Trọn bộ một kỳ thi (theo PATHS), dạng chip ngắn: Pre-VSTEP · B1 · B2 · B1 Cấp tốc, kèm dòng thời hạn. Chữ sửa ở UI_TEXT.bundleInc / bundleTerm */
   A.bundleInc = (exam, P, noTerm) => { /* noTerm: không in dòng hạn (Trang chủ khách đã có ô Hạn dùng riêng) */
@@ -39,11 +43,11 @@
      {goc} giá gốc (combo buổi Mentor = số buổi × giá một buổi), {giam} % giảm so với giá gốc, {soBuoi} số buổi, {hanMentor} hạn dùng buổi Mentor (tháng),
      {tangMentor} {tangModule} quà tặng, {thangMentor} số tháng Mentor kèm Trọn bộ; cùng {kythi} {n} như planText */
   A.priceSub = (p, exam) => { if (!p) return ''; const t = exam === false ? String(p.sub || '') : A.planText(p.sub, exam); /* exam false: giữ {kythi} {n} cho web tự điền */ if (t.indexOf('{') < 0) return t;
-    const num = +(String(p.id || '').replace(/\D/g, '')) || 1, CP = A.coursePlans(), MM = A.MENTOR_MONTHLY || [], one = A.MENTOR_PRICE || 0;
-    const fam = CP.includes(p) ? 'course' : MM.includes(p) ? 'month' : (A.MENTOR || []).includes(p) ? 'session' : p.bundle ? 'bundle' : '';
+    const num = +(String(p.id || '').replace(/\D/g, '')) || 1, CP = A.coursePlans(p._ex || exam), MM = A.MENTOR_MONTHLY || [], one = A.MENTOR_PRICE || 0;
+    const fam = CP.some((x) => x.id === p.id) ? 'course' : MM.includes(p) ? 'month' : (A.MENTOR || []).includes(p) ? 'session' : p.bundle ? 'bundle' : '';
     const thang = p.months || (fam === 'month' ? num : 0), r100 = (x) => Math.round(x / 100) * 100, price = +p.price || (p.qty ? one : 0);
     let goc = 0;
-    if (fam === 'course') { const b = CP.slice().sort((a, c) => a.price / a.months - c.price / c.months).pop(); goc = b && b !== p ? r100(b.price / b.months * thang) : 0; }
+    if (fam === 'course') { const b = CP.slice().sort((a, c) => a.price / a.months - c.price / c.months).pop(); goc = b && b.id !== p.id ? r100(b.price / b.months * thang) : 0; }
     else if (fam === 'month') { const b = MM.slice().sort((a, c) => (+(a.id || '').replace(/\D/g, '') || 1) - (+(c.id || '').replace(/\D/g, '') || 1))[0]; const bn = b ? +(String(b.id).replace(/\D/g, '')) || 1 : 1; goc = b && b !== p ? r100(b.price / bn * thang) : 0; }
     else if (fam === 'session') goc = one * (p.qty ? 1 : num);
     const V = { gia: A.money(price), thang, moiThang: thang ? A.money(r100(price / thang)) : '', tietKiem: goc > price ? A.money(goc - price) : '', goc: goc ? A.money(goc) : '', giam: goc > price ? Math.round((1 - price / goc) * 100) + '%' : '', soBuoi: p.qty ? 1 : num, hanMentor: A.MENTOR_VALID, tangMentor: p.giftMentor || 0, tangModule: p.giftModule || 0, thangMentor: p.mentorMonths || 0 };
@@ -91,7 +95,7 @@
     const gia = price != null ? (price ? A.money(price) : '0đ') : '', giatb = pf != null ? (pf ? A.money(pf) : '0đ') : '';
     /* Ô giá nào để trống (giữ giá thường) thì bỏ vế câu nói về giá đó, không ghi "Khóa lẻ còn <giá thường>" như thể đang giảm */
     const fill = (x) => A.ebDrop(A.ebDrop(String(x || ''), price == null && '{gia}'), pf == null && '{giatb}').replace(/\{gia\}/g, gia).replace(/\{giatb\}/g, giatb).replace(/\{gio\}/g, h);
-    return { start: t0, end, price, priceFull: pf, label: fill(E.label) || 'Early bird', title: fill(E.title), text: fill(E.text), btn: fill(E.btn) || 'Chọn khóa' };
+    return { start: t0, end, price, priceFull: pf, label: fill(E.label) || 'Early bird', title: fill(E.title), text: fill(E.text), btn: fill(E.btn) || 'Chọn khóa', other: (() => { const X = A.examList().filter((e) => (A.APP_PLANS || []).some((p) => A.planFor(p, e) !== p)); return X.length ? String((A.UI_TEXT || {}).earlyOther || 'Khóa {kythi} được giảm cùng số tiền này.').replace(/\{kythi\}/g, X.join(', ')) : ''; })() };
   };
   /* Giá Early bird của một gói khi mua mới (null = không áp). owned: đã có khóa này (Khóa lẻ) hoặc đã có khóa cùng kỳ thi (Trọn bộ) */
   /* Trọn bộ trong Early bird: mọi người (mua mới, nâng cấp từ khóa lẻ, có khóa đã hết hạn) cùng giá Early bird của Trọn bộ.
@@ -99,17 +103,18 @@
   A.earlyBundle = (P) => {
     const E = P && P.bundle && A.early(); if (!E || E.priceFull == null) return null;
     const B = A.bundlePlans().find((p) => !p.mentorMonths); if (!B) return null;
-    const v = P.mentorMonths ? Math.max(0, P.price - Math.max(0, B.price - E.priceFull)) : E.priceFull;
+    /* Gói + Mentor và kỳ thi có giá riêng (priceBy): giảm cùng số tiền với Trọn bộ giá chung */
+    const v = P.mentorMonths || P._ex ? Math.max(0, P.price - Math.max(0, B.price - E.priceFull)) : E.priceFull;
     return v < P.price ? v : null;
   };
   /* Giá Early bird của một gói (null = không áp). Khóa lẻ: owned = đang có khóa này còn hạn hoặc khóa thuộc Trọn bộ (gia hạn giữ giá thường); khóa lẻ đã hết hạn truyền false (mua lại như người mới). Trọn bộ: xem A.earlyBundle, owned bỏ qua */
-  A.earlyPrice = (P, owned) => { if (P && P.bundle) return A.earlyBundle(P); const E = !owned && P && A.early(); if (!E) return null; const v = E.price; return v != null && v < P.price ? v : null; };
+  A.earlyPrice = (P, owned) => { if (P && P.bundle) return A.earlyBundle(P); const E = !owned && P && A.early(); if (!E) return null; const B0 = A.coursePlans()[0], B1 = P._ex && A.coursePlans(P._ex)[0], v = E.price == null ? null : E.price + (B0 && B1 ? Math.max(0, B1.price - B0.price) : 0); return v != null && v < P.price ? v : null; };
   /* Dải Early bird (Trang chủ, Khóa học): cùng kiểu thông báo .exp-note của app, đồng hồ đếm ngược .up-cd */
   A.earlyBanner = (noBtn) => {
     const E = A.early(); if (!E) return '';
     /* Đã có Trọn bộ còn hạn của mọi kỳ thi thì không còn gì để mua giá Early bird: ẩn dải (rà 18/12/2026) */
-    if (!(A.auth && A.auth.guest) && ['VSTEP', 'APTIS'].every((e) => A.units().some((x) => x.bundle === e && x.left > 0))) return '';
-    return `<div class="exp-note bad eb-note" data-tour-at="early"><span class="exp-ic" aria-hidden="true">${icon.sparkle(20)}</span><p><b class="eb-l">${esc(E.label)}</b> <b>${esc(E.title)}</b><br><span class="muted">${esc(E.text)}</span></p>${A.upCountdown(E.end)}${noBtn ? '' : `<a class="btn btn-sm b-r" href="#/khoa-hoc">${esc(E.btn)}</a>`}${A.adminMode && A.adminMode() ? `<span class="c-offer-ed" role="button" tabindex="0" data-admat="#/early-bird" title="Sửa Early bird trong trình soạn">${icon.pen(13)} Sửa</span>` : ''}</div>`;
+    if (!(A.auth && A.auth.guest) && A.examList().every((e) => A.units().some((x) => x.bundle === e && x.left > 0))) return '';
+    return `<div class="exp-note bad eb-note" data-tour-at="early"><span class="exp-ic" aria-hidden="true">${icon.sparkle(20)}</span><p><b class="eb-l">${esc(E.label)}</b> <b>${esc(E.title)}</b><br><span class="muted">${esc(E.text)}${E.other ? ' ' + esc(E.other) : ''}</span></p>${A.upCountdown(E.end)}${noBtn ? '' : `<a class="btn btn-sm b-r" href="#/khoa-hoc">${esc(E.btn)}</a>`}${A.adminMode && A.adminMode() ? `<span class="c-offer-ed" role="button" tabindex="0" data-admat="#/early-bird" title="Sửa Early bird trong trình soạn">${icon.pen(13)} Sửa</span>` : ''}</div>`;
   };
 
   /* Khóa gợi ý ở mục Khóa học khác (trang Khóa học): xếp lên đầu, có nhãn và lý do ngắn. reco = mã khóa cách nhau dấu phẩy (trung tâm tự chọn),
@@ -129,6 +134,7 @@
   };
   /* Báo giá Trọn bộ P của kỳ thi exam cho tài khoản hiện tại: mua mới, nâng cấp (trừ số đã trả cho khóa lẻ cùng kỳ thi còn hạn), hay đã có Trọn bộ */
   A.bundleQuote = (P, exam) => {
+    P = A.planFor(P, exam);
     const acc = A.account(), path = A.pathOf(exam), mine = acc.items.filter((x) => path.includes(x.cid));
     const has = mine.find((x) => x.bundle === exam && x.left > 0);
     const from = mine.filter((x) => !x.bundle && x.left > 0), credit = from.reduce((t, x) => t + (+(x.paid != null ? x.paid : x.price) || 0), 0);
@@ -159,7 +165,7 @@
       const top = Math.max(-1, ...path.map((id, i) => (own(id) ? i : -1))), c = A.findCourse(path.slice(top + 1).find((id) => !own(id)) || path.find((id) => !own(id)));
       const names = Q.from.map((x) => x.short).join(', '), tb = A.planName(P, exam);
       const fill = (t) => String(t || '').replace(/\{khoa\}/g, names).replace(/\{tronbo\}/g, tb).replace(/\{n\}/g, path.length).replace(/\{thang\}/g, P.months).replace(/\{gia\}/g, A.money(Q.price)).replace(/\{kythi\}/g, exam).replace(/\{pct\}/g, '');
-      return { exam, c, plan: P, quote: Q, end: W.end, off: W.off, name: tb, label: fill(U.label), text: fill(Q.early && U.textEarly ? U.textEarly : U.text), btn: fill(U.btn) || 'Nâng lên Trọn bộ' };
+      return { exam, c, plan: A.planFor(P, exam), quote: Q, end: W.end, off: W.off, name: tb, label: fill(U.label), text: fill(Q.early && U.textEarly ? U.textEarly : U.text), btn: fill(U.btn) || 'Nâng lên Trọn bộ' };
     }
     return null;
   };
@@ -348,8 +354,8 @@
     const course = () => UN.find((u) => u.key === ccid);
     const appLine = () => { const u = course(); return u && pickOf.app ? (A.orderCalc({ items: [{ cid: u.cid, plan: pickOf.app }] }).lines[0] || null) : null; };
     const appPlans = () => { const u = course(); if (!u) return []; const ex = (A.findCourse(u.cid) || {}).exam;
-      return A.coursePlans().map((p) => ({ id: p.id, name: 'Gia hạn ' + p.months + ' tháng', sub: u.bundle ? 'Cộng cho cả ' + u.title : 'Cộng cho khóa ' + u.short, price: p.price, best: p.best }))
-        .concat(u.bundle || !ex ? [] : A.bundlePlans().map((p) => { const Q = A.bundleQuote(p, ex); return Q.has ? null : { id: p.id, name: 'Nâng lên ' + A.planName(p, ex), sub: `Cả ${Q.path.length} khóa, một hạn chung` + (p.mentorMonths ? ', kèm Mentor ' + p.mentorMonths + ' tháng' : '') + (Q.early ? ' · ' + A.early().label + ', giá như người mới' : Q.credit ? ' · đã trừ ' + A.money(Q.credit) + ' bạn đã trả' : ''), price: Q.price, was: Q.early || Q.credit || Q.extra ? p.price : 0, best: p.best }; }).filter(Boolean)); };
+      return A.coursePlans(ex).map((p) => ({ id: p.id, name: 'Gia hạn ' + p.months + ' tháng', sub: u.bundle ? 'Cộng cho cả ' + u.title : 'Cộng cho khóa ' + u.short, price: p.price, best: p.best }))
+        .concat(u.bundle || !ex ? [] : A.bundlePlans(ex).map((p) => { const Q = A.bundleQuote(p, ex); return Q.has ? null : { id: p.id, name: 'Nâng lên ' + A.planName(p, ex), sub: `Cả ${Q.path.length} khóa, một hạn chung` + (p.mentorMonths ? ', kèm Mentor ' + p.mentorMonths + ' tháng' : '') + (Q.early ? ' · ' + A.early().label + ', giá như người mới' : Q.credit ? ' · đã trừ ' + A.money(Q.credit) + ' bạn đã trả' : ''), price: Q.price, was: Q.early || Q.credit || Q.extra ? p.price : 0, best: p.best }; }).filter(Boolean)); };
     const modSel = new Set(cur === 'module' && sel ? [sel] : []);
     if (sel && cur !== 'module') { if (cur === 'mentor' && A.MENTOR_MONTHLY.some((m) => m.id === sel)) { mmode = 'month'; pickOf.month = sel; } else pickOf[cur] = sel; }
     const opt = (o, on, type) => (on = on && !consult, `<label class="sh-opt${on ? ' on' : ''}${o.owned ? ' owned' : ''}${o.hero ? ' hero' : ''}"><input type="${type}" name="sh-${cur}" value="${o.id}" ${on ? 'checked' : ''} ${o.owned ? 'disabled' : ''}>
