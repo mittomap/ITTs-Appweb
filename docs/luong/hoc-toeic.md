@@ -94,8 +94,9 @@ Ba bé Cam, Đào, Dâu giảng thay cho video kênh khác. Miệng khớp tiế
 ## Đề thi thử (`mock-toeic-1`)
 
 - Đủ 7 phần, 200 câu (6, 25, 39, 30, 30, 16, 54), Nghe 45 phút, Đọc 75 phút; phần Đọc đánh số từ 101 (`secs[].start`). The Tutors tự soạn, không lấy câu có bản quyền. Part 3, 4 dài 102 đến 129 từ một đoạn, giải thích có dẫn câu gốc và nói rõ vì sao đáp án dễ nhầm lại sai. Đổi lời thoại thì thu lại đoạn đó: `python3 scripts/be-giang/de-nghe.py p3-12`.
-- Mỗi đoạn nghe một lần. Nghe xong tự chờ (5 giây mỗi câu Part 1, 2; 8 giây mỗi câu Part 3, 4) rồi phát đoạn kế, qua phần sau luôn; có Phát ngay, Tạm dừng, tắt được. File hỏng thì trả lại lượt nghe. Tải lại trang giữa lúc nghe thì bấm nghe tiếp từ chỗ dừng, không mất lượt (`D.cut` trong `mock-a2.js`, dùng cả cho đề APTIS có file nghe).
+- Mỗi đoạn nghe một lần. Nghe xong tự chờ (5 giây mỗi câu Part 1, 2; 8 giây mỗi câu ở bộ nghe nhiều câu) rồi phát đoạn kế, qua phần sau luôn; có Phát ngay, Tạm dừng, tắt được. File hỏng thì trả lại lượt nghe. Tải lại trang giữa lúc nghe thì bấm nghe tiếp từ chỗ dừng, không mất lượt (`D.cut` trong `mock-a2.js`, dùng cả cho đề APTIS có file nghe).
 - Đáp án đúng tự chia đều cho A, B, C, D trong từng phần (`can` trong `mock-sets.js`); câu có số 1 ở cuối, câu nhìn bảng, câu toàn con số giữ nguyên thứ tự.
+- File nghe Part 3, 4 đọc luôn từng câu hỏi như băng thi thật, chừa 8 giây sau mỗi câu, câu nhìn bảng 12 giây (`de-nghe.py`). Vì vậy hai phần này để `gap: 1`, hết file chỉ chờ thêm 3 giây.
 - Part 1, 2 chỉ in A, B, C, D; nộp bài rồi mới hiện chữ (lấy từ `tr`).
 - **Điểm ước lượng** (`scale: 1`): bảng `tsScaleL`, `tsScaleR` ở Chữ trên app, nội suy, hiện một khoảng (cộng trừ 25 điểm) và ghi rõ là ước lượng.
 - Đề không gắn khóa (`course: ''`): nằm nhóm Dùng chung trong trang soạn, nhóm "Cho mọi mục tiêu" ở trang Thi thử. Khách làm được theo `guestMocks`.

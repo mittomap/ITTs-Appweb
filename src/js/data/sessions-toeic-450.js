@@ -6,10 +6,10 @@
 (function (A) {
   A.COURSE_SESSIONS = A.COURSE_SESSIONS || {};
   A.COURSE_SESSIONS['toeic-450'] = [
-    { id: 't45s1', no: 1, free: '1', title: 'Demo: video rẽ theo đáp án bạn chọn', sub: 'Chọn đáp án nào, Bé Cam giải thích đúng đáp án đó', mins: 12,
+    { id: 't45s1', no: 1, free: '1', title: 'Demo: chọn đáp án nào, nghe giải thích đáp án đó', sub: 'Chọn đáp án nào, Bé Cam giải thích đúng đáp án đó', mins: 12,
       focus: [['Demo', 'Mỗi đáp án có đoạn giải thích riêng'], ['Demo', 'Một video dài dừng 10 lần để hỏi bạn'], ['Demo', 'Thanh hành trình: xem lại từng đoạn']],
       parts: [
-        { key: 'video', name: 'Rẽ theo đáp án', title: 'Demo: chọn đáp án nào, nghe giải thích đáp án đó', mins: 5,
+        { key: 'video', name: 'Giải thích riêng', title: 'Demo: thử chọn sai câu 1', mins: 5,
           tips: ['Bạn thử chọn sai ở câu 1 nhé. Bé Cam sẽ giải thích vì sao đáp án đó chưa đúng.', 'Sau đó bấm Làm lại cả phần và chọn đáp án khác. Bạn sẽ nghe một lời giải thích khác.', 'Phần này có bảy câu, mỗi câu là một dạng câu hỏi khác nhau.'],
           pages: [
             { kind: 'tvideo', fast: true, p: 'Demo: chọn đáp án nào, nghe giải thích đáp án đó', instr: 'Mỗi số trên thanh dưới video là một chỗ có câu hỏi.', src: 'assets/toeic/be-tu-loai.mp4',
@@ -258,6 +258,8 @@
             { kind: 'mc', p: 'If you see Ms. Kim, please give this envelope to ___.', opts: ['she', 'her', 'hers', 'herself'], a: 1, ex: 'Sau giới từ to dùng her.' },
             { kind: 'mc', p: 'Our office is on the third floor, and ___ is on the fifth.', opts: ['they', 'them', 'their', 'theirs'], a: 3, ex: 'Theirs = their office. Sau chỗ trống không có danh từ nên không dùng their.' },
             { kind: 'dd', p: 'Chọn từ cho mỗi ô', s: 'The staff members designed the poster {{1}}. The director liked {{2}} work very much.', blanks: [['themselves', ['them', 'they']], ['their', ['theirs', 'them']]], ex: 'Tự thiết kế: themselves. Trước danh từ work: their.' },
+            { kind: 'mc', p: 'Mr. Reed finished the whole report on ___ own.', opts: ['he', 'him', 'his', 'himself'], a: 2, ex: 'On his own nghĩa là một mình. Dùng himself thì phải là by himself.' },
+            { kind: 'mc', p: 'The two assistants help each ___ when the office is busy.', opts: ['them', 'other', 'their', 'themselves'], a: 1, ex: 'Each other: giúp lẫn nhau. Hai từ này luôn đi liền.' },
             { kind: 'hot', p: 'Chạm vào từ dùng sai.', s: 'Please tell Anna that [[me]] will call her after lunch.', ex: 'Trước động từ will call phải là I.' },
             { kind: 'fill', p: 'Gõ đại từ đúng', s: 'Mr. Bell travels a lot for work. I met {{1}} at the airport yesterday. {{2}} was on the way to Seoul.', blanks: [['him', []], ['He', []]], ex: 'Sau động từ met: him. Trước động từ was: He.' }
           ] }
@@ -275,7 +277,7 @@
             { kind: 'tvideo', p: 'Câu hỏi Who, What', src: 'assets/toeic/be-who-what.mp4',
               segs: [
                 { id: 'w1', name: 'Who thì tìm người', note: 'Who hỏi người. Câu trả lời là tên người, chức danh hoặc phòng ban.', from: 0, to: 24.68,
-                  ask: { kind: 'mc', p: 'Who ordered these desks?', opts: ['Câu A', 'Câu B', 'Câu C'], a: 1, ex: 'A. By Friday. B. The office manager. C. In the storage room. Who hỏi người nên chọn B.' }, goBy: ['w1a', 'w1b', 'w1c'] },
+                  ask: { kind: 'mc', p: 'Bạn chọn câu trả lời nào?', opts: ['Câu A', 'Câu B', 'Câu C'], a: 1, ex: 'Who ordered these desks? A. By Friday. B. The office manager. C. In the storage room. Who hỏi người nên chọn B.' }, goBy: ['w1a', 'w1b', 'w1c'] },
                 { id: 'w1a', name: 'By Friday trả lời cho When', note: 'By Friday là muộn nhất thứ Sáu, dùng để trả lời When. Who cần một người: The office manager.', from: 24.68, to: 34, next: 'w2' },
                 { id: 'w1b', name: 'Who trả lời bằng người', note: 'The office manager: quản lý văn phòng.', from: 34, to: 38.92, next: 'w2' },
                 { id: 'w1c', name: 'Câu này trả lời cho Where', note: 'In the storage room là nơi chốn, dùng để trả lời Where. Who cần một người: The office manager.', from: 38.92, to: 47.84, next: 'w2' },
@@ -284,7 +286,7 @@
                 { id: 'w2a', name: 'Hỏi gì, trả lời nấy', note: 'What time: At nine thirty. What color: Dark blue. What do you think: It looks great.', from: 62.28, to: 70.56, next: 'w3' },
                 { id: 'w2b', name: 'Đúng cả ba câu', note: 'Bắt được hai từ đầu là gần như biết đáp án.', from: 70.56, to: 76.6, next: 'w3' },
                 { id: 'w3', name: 'Bẫy nghe giống nhau', note: 'Coi chừng từ nghe na ná nhau: copy và coffee.', from: 76.6, to: 92.08,
-                  ask: { kind: 'mc', p: 'What did you copy for the meeting?', opts: ['Câu A', 'Câu B', 'Câu C'], a: 0, ex: 'What did you copy hỏi thứ được sao: The sales report. Coffee chỉ nghe giống copy, còn In the meeting room là nơi chốn.' }, goBy: ['w3b', 'w3a', 'w3c'] },
+                  ask: { kind: 'mc', p: 'Bạn chọn câu trả lời nào?', opts: ['Câu A', 'Câu B', 'Câu C'], a: 0, ex: 'What did you copy for the meeting? Câu này hỏi thứ được sao: The sales report. Coffee chỉ nghe giống copy, còn In the meeting room là nơi chốn.' }, goBy: ['w3b', 'w3a', 'w3c'] },
                 { id: 'w3a', name: 'Coffee là bẫy âm', note: 'Coffee chỉ nghe giống copy, và câu hỏi What không trả lời bằng Yes.', from: 92.08, to: 101.84, next: 'w4' },
                 { id: 'w3b', name: 'Không dính bẫy', note: 'The sales report: báo cáo bán hàng.', from: 101.84, to: 106.76, next: 'w4' },
                 { id: 'w3c', name: 'In the meeting room trả lời cho Where', note: 'In the meeting room là nơi chốn. What did you copy hỏi thứ được sao: The sales report.', from: 106.76, to: 115.36, next: 'w4' },

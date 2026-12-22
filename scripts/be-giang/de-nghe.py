@@ -6,7 +6,7 @@ import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..'))
 KK = os.path.join(os.environ.get('GIONG', os.path.expanduser('~/tts')), 'kk')
-JS = """global.window={App:{}};require('%s/src/js/data/mock-toeic.js');const o=[];window.App.MOCKS.forEach(T=>{let n=0;T.secs[0].parts.forEach((p,pi)=>p.sets.forEach(s=>{const a=n+1;n+=s.qs.length;o.push({part:pi+1,a,b:n,f:s.audio,tr:s.tr,g:!!s.table})}))});console.log(JSON.stringify(o))""" % ROOT
+JS = """global.window={App:{}};require('%s/src/js/data/mock-toeic.js');const o=[];window.App.MOCKS.forEach(T=>{let n=0;T.secs[0].parts.forEach((p,pi)=>p.sets.forEach(s=>{const a=n+1;n+=s.qs.length;o.push({part:pi+1,a,b:n,f:s.audio,tr:s.tr,g:!!s.table,qs:s.qs.map(q=>q[0])})}))});console.log(JSON.stringify(o))""" % ROOT
 W, M, NAR, SR = ['af_heart', 'bf_emma', 'af_bella'], ['am_michael', 'bm_george', 'am_fenrir'], 'af_sarah', 24000
 KIND = {3: 'conversation', 4: 'talk'}
 k = Kokoro(KK + '/kokoro-v1.0.onnx', KK + '/voices-v1.0.bin')
@@ -26,6 +26,9 @@ def thu(x, i):
             m = re.match(r'([A-D])\. (.*)', part, re.S)
             if m: P += [chu(m.group(1), v), gap(.25), noi(m.group(2), v), gap(.75)]
             else: P += [noi(part.strip(), v), gap(.8 if p == 2 else .35)]
+    if p > 2:  # như băng thi thật: đọc từng câu hỏi rồi chừa 8 giây để chọn (câu có bảng: 12 giây)
+        P += [gap(1.2)]
+        for j, q in enumerate(x['qs']): P += [noi('Number %d.' % (x['a'] + j), NAR), gap(.3), noi(q, NAR), gap(12 if 'graphic' in q else 8)]
     a = np.concatenate(P); w = tempfile.mktemp('.wav'); sf.write(w, a, SR)
     out = os.path.join(ROOT, x['f']); os.makedirs(os.path.dirname(out), exist_ok=True)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-af', 'loudnorm=I=-18:TP=-2', '-ar', '24000', '-ac', '1', '-b:a', '48k', out], check=True); os.remove(w)

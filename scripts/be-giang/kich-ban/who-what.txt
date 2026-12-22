@@ -16,7 +16,7 @@ cam: [[Who ordered these desks?]] = Ai đã đặt mấy cái bàn này?
 dâu: [[A. By Friday. B. The office manager. C. In the storage room.]] = ?
 cảnh: lớp
 bảng: Bạn chọn câu nào?
-+ {k:Who} ordered these desks?
++ {k:A}   {k:B}   {k:C}
 dâu: Câu A, B hay C?
 
 == w1a | By Friday trả lời cho When | no | Bạn chọn câu A
@@ -74,7 +74,7 @@ cảnh: văn phòng
 cam: [[A. The sales report. B. Yes, a large coffee. C. In the meeting room.]] = ?
 cảnh: lớp
 bảng: Câu nào đúng?
-+ {k:What} did you copy for the meeting?
++ {k:A}   {k:B}   {k:C}
 dâu nghĩ: Câu A, B hay C?
 
 == w3a | Coffee là bẫy âm | no | Bạn chọn câu B
