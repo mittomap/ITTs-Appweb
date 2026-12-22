@@ -417,7 +417,12 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Điều học viên đã trả lời (mục tiêu, ngày thi, giờ học) phải đi theo mọi trang, không hỏi lại; giá trị app điền sẵn không được tính là học viên chọn.
 - Số liệu, lối vào của phần kỳ thi chưa có đề thì ẩn, không để ô trống "—".
 
-## 39. Trang vào bằng link, bằng mã: tính đủ người mở trước khi vẽ (22/12/2026, anh: "lỡ họ chưa đăng nhập thì sao????")
+## 39. Việc hay cần của một trang nằm ở thẻ đầu trang (anh 22/12/2026: "làm gì mà đăng xuất để tận bên dưới cùng")
+- Thẻ đầu trang còn trống bên phải thì đặt hành động của trang ở đó (vd Hồ sơ: Cập nhật thông tin, Đăng xuất), không để học viên cuộn hết trang mới thấy. Điện thoại: xuống một hàng ngay dưới tên.
+- Một nút phụ (`b-o`) và một nút chữ nhẹ hơn (`b-link`, màu chữ phụ). Việc không khôi phục được (xóa tiến độ, xóa tài khoản) vẫn để cuối trang.
+- Nút trên thanh admin phải có icon: điện thoại giấu chữ, thiếu icon là thành ô trống.
+
+## 40. Trang vào bằng link, bằng mã: tính đủ người mở trước khi vẽ (22/12/2026, anh: "lỡ họ chưa đăng nhập thì sao????")
 
 - Liệt kê người mở trước: khách, có tài khoản nhưng chưa đăng nhập, đang đăng nhập, đang có gói, tài khoản mẫu, vào nhầm trang, mã sai / hết hạn / đã dùng. Mỗi tình huống một màn, một nút chính, nói rõ bước tiếp theo.
 - Bắt đăng nhập giữa chừng thì xong phải quay lại đúng chỗ, không mất thứ vừa nhập. Nút Quay lại khi hộp đang mở chỉ đóng hộp.
