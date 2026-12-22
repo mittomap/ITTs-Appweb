@@ -21,9 +21,12 @@ put(mentorFile, fs.readFileSync(mentorNew, 'utf8'));
 /* afi.gs (tài trợ thành viên, luồng [afi]): nằm cạnh mentor.gs trong repo app */
 const afiNew = path.join(path.dirname(mentorNew), 'afi.gs');
 if (fs.existsSync(afiNew)) put(files.find((f) => /^afi\.gs$/i.test(f)) || 'afi.gs', fs.readFileSync(afiNew, 'utf8'));
+/* order.gs (đơn chuyển khoản QR, luồng bán): cùng chỗ */
+const ordNew = path.join(path.dirname(mentorNew), 'order.gs');
+if (fs.existsSync(ordNew)) put(files.find((f) => /^order\.gs$/i.test(f)) || 'order.gs', fs.readFileSync(ordNew, 'utf8'));
 
 /* File nhận form */
-const formFile = files.find((f) => f !== mentorFile && !/^afi\.gs$/i.test(f) && /function\s+doPost/.test(read(f)) && /HEADERS/.test(read(f)));
+const formFile = files.find((f) => f !== mentorFile && !/^(afi|order)\.gs$/i.test(f) && /function\s+doPost/.test(read(f)) && /HEADERS/.test(read(f)));
 if (!formFile) { console.error('Không thấy file nhận form trong dự án Apps Script, bỏ qua file này.'); }
 else {
   const cur = read(formFile);

@@ -1,0 +1,65 @@
+/* Bộ kiểm đơn chuyển khoản QR (order.gs, docs/luong/ban-khoa.md). Máy chủ = mentor.gs + order.gs THẬT chạy trong Node (vm, giả Sheet).
+   Phần 1 gọi thẳng máy chủ: tạo đơn, đọc bằng tok, sai tok, quản trị xác nhận / hủy / mở lại, sai mật khẩu, chặn gửi dồn.
+   Phần 2 (trình duyệt, cần python3 -m http.server 8765): trang thanh toán chuyển khoản gửi đơn, quản trị bấm Đã nhận tiền, app tự mở khóa.
+   Chạy: node scripts/order-test.js (CHI_MAY_CHU=1: chỉ phần 1). KHÔNG gọi máy chủ thật. */
+const fs = require('fs'), vm = require('vm'), crypto = require('crypto'), path = require('path'), http = require('http');
+const ORIGIN = process.env.ORIGIN || 'http://localhost:8765/', KEY = 'test-key-123';
+let fails = 0; const check = (ok, name, info) => { if (!ok) fails++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (!ok && info !== undefined ? '  ·  ' + JSON.stringify(info).slice(0, 400) : '')); };
+const props = { MENTOR_KEY: KEY }, cache = {}, sheets = {};
+const mkSheet = (name) => { const rows = []; return { rows, name, appendRow: (r) => rows.push(r.slice()), setFrozenRows() {}, hideColumns() {}, getLastRow: () => rows.length,
+  getRange(a, c, nr, nc) { if (typeof a === 'string') return { createTextFinder: (t) => ({ matchEntireCell: () => ({ findNext: () => { const i = rows.findIndex((r) => String(r[0]) === t); return i < 0 ? null : { getRow: () => i + 1 }; } }) }) };
+    return { getValues: () => rows.slice(a - 1, a - 1 + nr).map((r) => r.slice(c - 1, c - 1 + nc)), setValues: (v) => { v.forEach((r, i) => { rows[a - 1 + i] = r.slice(); }); } }; } }; };
+const sb = { Date, PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => props[k] || null, setProperty: (k, v) => { props[k] = String(v); }, deleteProperty: (k) => { delete props[k]; } }) },
+  CacheService: { getScriptCache: () => ({ get: (k) => cache[k] || null, put: (k, v) => { cache[k] = v; }, remove: (k) => { delete cache[k]; } }) },
+  LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
+  SpreadsheetApp: { flush() {}, getActiveSpreadsheet: () => ({ getName: () => 'Test', getSheetByName: (n) => sheets[n] || null, insertSheet: (n) => (sheets[n] = mkSheet(n)) }) },
+  ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (s) => ({ s, setMimeType() { return this; } }) },
+  Utilities: { Charset: { UTF_8: 1 }, DigestAlgorithm: { SHA_256: 1 }, sleep() {}, getUuid: () => crypto.randomUUID(), formatDate: (d) => new Date(d).toISOString(),
+    computeDigest: (a, v) => [...crypto.createHash('sha256').update(v).digest()].map((b) => (b > 127 ? b - 256 : b)) }, UrlFetchApp: { fetch() { throw new Error('không gọi mạng'); } } };
+vm.createContext(sb); ['mentor.gs', 'afi.gs', 'order.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
+const gas = (p) => { try { return sb.mentorRoute({ parameter: p }).s; } catch (e) { return JSON.stringify({ ok: false, error: String(e.message) }); } };
+const api = (act, p) => { const o = { action: 'mentor_ord_' + act }; Object.keys(p || {}).forEach((k) => { o[k] = String(p[k]); }); return JSON.parse(gas(o)); };
+const tok = () => crypto.randomBytes(16).toString('hex');
+
+/* ---------- Phần 1: luật máy chủ ---------- */
+const T = tok(), base = { id: 'ABC123', tok: T, total: 805000, ref: 'TT ABC123', name: 'Nguyễn Văn A', phone: '0912345678', email: 'a@b.vn', what: 'Lộ trình VSTEP 6 tháng' };
+check(api('ping').ord === 1, 'ping');
+check(api('new', base).o.st === 'wait', 'tạo đơn: Chờ tiền');
+check(api('new', base).ok && api('new', Object.assign({}, base, { tok: tok() })).error === 'id', 'gửi lại cùng tok thì đọc lại đơn; khác tok thì không đè');
+check(api('get', { id: 'ABC123', tok: T }).o.st === 'wait' && api('get', { id: 'ABC123', tok: tok() }).error === 'id', 'đọc đơn cần đúng tok');
+check(api('new', Object.assign({}, base, { id: 'XX11', tok: tok(), total: 0 })).error === 'bad' && api('new', Object.assign({}, base, { id: 'XX22', tok: tok(), phone: '123' })).error === 'bad', 'số tiền 0 hoặc số điện thoại sai: từ chối');
+check(api('list', { key: 'sai' }).error === 'key' && api('paid', { id: 'ABC123' }).error === 'key', 'quản trị cần mật khẩu');
+const L = api('list', { key: KEY }); check(L.ok && L.list.length === 1 && L.list[0].phone === '0912345678', 'quản trị thấy đơn', L);
+check(api('paid', { key: KEY, id: 'ABC123', by: 'Ngân' }).o.st === 'paid' && api('get', { id: 'ABC123', tok: T }).o.st === 'paid', 'bấm Đã nhận tiền: học viên đọc thấy paid');
+check(api('off', { key: KEY, id: 'ABC123' }).error === 'paid', 'đơn đã nhận tiền không hủy được');
+check(api('back', { key: KEY, id: 'ABC123' }).o.st === 'wait', 'bỏ xác nhận (nhầm): về Chờ tiền');
+const row = sheets['Don hang'].rows[1]; check(row[8] === 'Chờ tiền' && !JSON.stringify(row).includes(T), 'Sheet ghi trạng thái chữ, không lưu tok gốc');
+for (let i = 0; i < 20; i++) api('new', Object.assign({}, base, { id: 'D' + i + 'AA', tok: tok() }));
+check(api('new', Object.assign({}, base, { id: 'ZZZ999', tok: tok() })).error === 'many', 'một số điện thoại quá 20 đơn chờ: chặn');
+
+/* ---------- Phần 2: trình duyệt ---------- */
+(async () => {
+  if (process.env.CHI_MAY_CHU) { console.log(fails ? fails + ' lỗi' : 'all passed'); process.exit(fails ? 1 : 0); }
+  Object.keys(sheets).forEach((k) => delete sheets[k]);
+  const srv = http.createServer((q, r) => { let b = ''; q.on('data', (d) => { b += d; }); q.on('end', () => { const p = Object.fromEntries(new URLSearchParams(b)); r.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }); r.end(gas(p)); }); }).listen(0);
+  const API = 'http://localhost:' + srv.address().port + '/x';
+  const { chromium } = require('playwright'); const br = await chromium.launch(), ctx = await br.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage(), errs = [];
+  p.on('pageerror', (e) => errs.push(e.message));
+  await ctx.addInitScript((api) => { window.ITTS_TEST_API = api; }, API);
+  await p.goto(ORIGIN + 'index.html#/'); await p.waitForTimeout(1200);
+  await p.evaluate((api) => { const A = window.App; A.MENTOR_ROOM.api = api; Object.assign(A.PAYMENT, { qrLive: true, bankCode: 'MB', accountNo: '0123456789', accountName: 'CONG TY TEST' }); }, API);
+  await p.evaluate(() => window.App.checkout({ cid: 'vstep-b2', plan: 'mo:6' })); await p.waitForTimeout(600);
+  const t0 = await p.evaluate(() => document.querySelector('.co-bar b') && document.querySelector('.co-bar b').textContent);
+  await p.evaluate(() => { const b = document.querySelector('[data-pay="bank"]'); if (b) b.click(); }); await p.waitForTimeout(200);
+  await p.click('.co-bar .btn.b-r'); await p.waitForTimeout(1500);
+  const st = await p.evaluate(() => ({ qr: !!document.querySelector('.co-qr img'), wait: !!document.querySelector('.co-wait'), demo: /giả lập/.test(document.body.innerText) }));
+  check(st.qr && st.wait && !st.demo, 'bước chuyển khoản: QR thật, báo đang chờ trung tâm xác nhận, không còn nút giả lập', st);
+  const L2 = api('list', { key: KEY }); check(L2.list.length === 1 && L2.list[0].st === 'wait' && L2.list[0].total > 0, 'đơn đã vào máy chủ (admin thấy) với số tiền ' + t0, L2);
+  api('paid', { key: KEY, id: L2.list[0].id });
+  await p.waitForTimeout(9500);
+  const done = await p.evaluate(() => ({ hash: location.hash, own: window.App.COURSES.filter((c) => c.exam === 'VSTEP' && c.owned).length }));
+  check(/don-hang/.test(done.hash) && done.own >= 2, 'quản trị bấm Đã nhận tiền: app tự mở cả lộ trình VSTEP, sang biên nhận', done);
+  check(!errs.length, 'không lỗi JS', errs);
+  await br.close(); srv.close();
+  console.log(fails ? fails + ' lỗi' : 'all passed'); process.exit(fails ? 1 : 0);
+})();

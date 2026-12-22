@@ -145,6 +145,8 @@
     { skill: 'reading', time: '75 phút', parts: 'Part 5 đến 7, 100 câu', what: 'Part 5: 30 câu điền từ. Part 6: 16 câu điền đoạn. Part 7: 54 câu đọc hiểu' }
   ];
   /* Danh sách kỳ thi theo thứ tự trong admin (COURSE_MAP.examOrder); code mới dùng hàm này, không viết cứng tên kỳ thi */
-  A.examList = () => { const P = A.PATHS || {}, ord = String((A.COURSE_MAP || {}).examOrder || '').split(/[,\s]+/).filter((e) => P[e]); Object.keys(P).forEach((e) => { if (!ord.includes(e)) ord.push(e); }); return [...new Set(ord)]; };
+  A.examList = (all) => { const P = A.PATHS || {}, ord = String((A.COURSE_MAP || {}).examOrder || '').split(/[,\s]+/).filter((e) => P[e]); Object.keys(P).forEach((e) => { if (!ord.includes(e)) ord.push(e); }); return [...new Set(ord)].filter((e) => all || !A.examHidden(e)); };
+  /* Ẩn kỳ thi (admin › Thông tin kỳ thi › Kỳ thi ẩn khỏi app): người đã có khóa của kỳ đó vẫn thấy để học tiếp */
+  A.examHidden = (e) => String((A.COURSE_MAP || {}).examHide || '').toUpperCase().split(/[,\s]+/).includes(String(e).toUpperCase()) && !(A.COURSES || []).some((c) => c && c.exam === e && c.owned);
   A.examFormat = (ex) => ({ APTIS: A.APTIS_FORMAT, TOEIC: A.TOEIC_FORMAT }[ex] || A.VSTEP_FORMAT);
 })(window.App);
