@@ -46,7 +46,7 @@
           I('Việc hôm nay', 'App chia sẵn việc cần làm mỗi ngày cho tới ngày thi. Bạn bấm Làm ở từng việc, làm xong thì việc đó được đánh dấu. Muốn xem các ngày tới, bạn bấm Xem cả lộ trình.', 'today'),
           I('Nhà tiên tri', 'Bé đoán khả năng bạn đạt mục tiêu dựa vào điểm làm đề, tiến độ khóa và việc bạn học có đều không. Bấm Dựa vào gì? để xem từng phần.', 'odds'),
           I('Chọn bé đồng hành', 'Bạn đổi bé học cùng ngay tại đây. Màu của app sẽ đổi theo màu của bé.', 'buddy'),
-          I('Menu các khu', 'Menu có Khóa học, Luyện tập, Thi thử, Module khác, Đăng ký thi, Tiến độ, Hồ sơ và Sổ tay hướng dẫn này.', 'nav'),
+          I('Menu các khu', 'Menu có Khóa học, Lộ trình, Luyện tập, Thi thử, Module khác, Đăng ký thi, Tiến độ, Hồ sơ và Sổ tay hướng dẫn này.', 'nav'),
           I('Chuỗi ngày và XP', 'Ngọn lửa là số ngày bạn học liền nhau, tia sét là tổng XP. Bạn bấm vào để xem lịch học và XP từng ngày.', 'stats'),
           I('Nút dấu hỏi', 'Trang nào cũng có nút này. Bạn bấm vào để xem lại hướng dẫn của trang, mở Sổ tay này, hoặc nhắn, gọi cho trung tâm.', 'help'),
           I('Hỏi bé', 'Muốn hỏi về khóa học, học phí hay cách dùng app, bạn bấm bé ở góc dưới.', 'tutor')
@@ -259,7 +259,7 @@
           I('Tiến độ khóa', 'Số buổi đã xong của khóa đang học.', 'text:Đã xong'),
           I('Học đều theo lịch', 'Số ngày có học trong 14 ngày qua.', 'text:Học đều theo lịch'),
           I('Lộ trình kịp trước ngày thi', 'Phần này cho biết các việc còn lại có xếp đủ trước ngày thi không.', 'text:Lộ trình kịp')
-        ], 'Đây là ước đoán để tham khảo, không phải kết quả thi. Bạn cần làm ít nhất vài bài có chấm điểm thì bé mới đoán được.', '#/'),
+        ], 'Đây là ước đoán để tham khảo, không phải kết quả thi. Bạn cần làm ít nhất vài bài có chấm điểm thì bé mới đoán được. Lộ trình chưa kịp ngày thi thì bé mời bạn xếp lại trước.', '#/'),
 
       P(H, 'Hồ sơ và mua khóa', 'ho-so', 'Hồ sơ của bạn',
         'Bạn xem tên, mục tiêu, thời hạn các khóa, đơn hàng, và đổi mật khẩu, cài đặt ở đây.', [

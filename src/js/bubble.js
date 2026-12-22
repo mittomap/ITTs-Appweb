@@ -44,7 +44,7 @@
       expiry: ['{c} còn {d} ngày nữa nha.', 'Đào nhắc nhẹ: {c} sắp hết hạn trong {d} ngày.'],
       back: ['Chào mừng bạn quay lại! Mình bắt đầu nhẹ nhàng thôi nha.', 'Đào nhớ bạn lắm đó. Làm vài câu khởi động nha.', 'Không sao đâu, quay lại là quý rồi.'],
       streak: ['{n} ngày liên tiếp rồi, bạn kiên trì quá.', 'Chuỗi {n} ngày, Đào thấy bạn giỏi lắm.', 'Giữ nhịp {n} ngày này nha, đều đặn là thắng.'],
-      home: ['Hôm nay mình học tiếp buổi đang dở nha.', 'Chỉ cần 15 phút thôi là đủ cho hôm nay rồi.', 'Bạn đã sẵn sàng chưa? Đào sẵn sàng rồi nè.'],
+      home: ['Hôm nay mình học tiếp buổi đang dở nha.', 'Làm xong việc hôm nay là đủ rồi, không cần học dồn đâu.', 'Bạn đã sẵn sàng chưa? Đào sẵn sàng rồi nè.'],
       practice: ['Luyện không bấm giờ trước, quen rồi mới bấm giờ nha.', 'Sai câu nào thì đọc kỹ giải thích, Đào ghi mẹo sẵn rồi.', 'Mỗi ngày một đề nhỏ là đủ tiến bộ rồi.'],
       mock: ['Làm thi thử như thi thật, sẽ đỡ hồi hộp hơn đó.', 'Thi thử xong mình cùng xem lại điểm từng phần nha.'],
       modules: ['Luyện từng chút mỗi ngày là nhớ lâu lắm.', 'Module này rất hợp để ôn nhẹ nhàng nè.', 'Làm một bài thôi cũng tốt rồi.'],
@@ -127,7 +127,7 @@
     /* Trang danh sách Khóa học đã có thẻ nâng cấp và giá ngay đó: không bật lời nhắc hết hạn để khỏi che giá */
     const onList = /^#\/khoa-hoc\/?$/.test(h || A.loc.hash || '');
     if (!ctx && A.account && !(A.auth && A.auth.trial) && ['home', 'profile', 'course', 'modules'].includes(pg) && !onList && !seen.expiry) {
-      const a = A.account(), s = a.soon && a.soon.slice().sort((x, y) => x.left - y.left)[0];
+      const a = A.account(), my = A.myCourse ? A.myCourse() : '', S = a.soon || [], s = S.find((x) => x.cid === my) || (my && a.active.some((x) => x.cid === my) ? null : S.slice().sort((x, y) => x.left - y.left)[0]); /* chỉ nhắc chặng đang học; gói khác sắp hết hạn đã có ở thẻ Tài khoản của tôi */
       if (s) { ctx = 'expiry'; vars.c = s.short; vars.d = s.left; seen.expiry = 1; }
     }
     /* Hết hạn hẳn: bé không rủ học vui vẻ như bình thường */
