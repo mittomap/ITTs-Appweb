@@ -423,6 +423,15 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(chip && !dup && kept && fin.t === 1 && fin.w >= 1 && fin.tick && !er.length, `${vp.width}px đề Tổng hợp: nút lọc trong màn (${chip}), không trùng câu Thi thử (${dup}), giữ bài dở (${kept}), xong đề ghi 1 kết quả (${fin.t}), câu sai vào sổ (${fin.w}), phần để trống không tích xanh (${fin.tick}) ${er.slice(0, 2).join(' | ')}`);
     await p.close();
   }
+  /* Khách làm thử đúng 1 đề Tổng hợp mỗi kỳ thi (đề có free: '1'), đề khác vẫn khóa; câu đang làm không có viền màu (docs/10) */
+  { const c = await b.newContext({ viewport: { width: 1280, height: 800 } }), p = await c.newPage(); await p.route(/script\.google\.com/, () => {}); await p.addInitScript(() => sessionStorage.setItem('itts-login', '')); await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(700);
+    const g = await p.evaluate(() => ({ guest: App.auth.guest, n: App.examList().map((e) => App.tryCount(e).mix), open: App.PRACTICE.filter((t) => t.skill === 'mixed' && App.guestCan('p', t.id)).every((t) => t.free === '1') }));
+    await p.goto(BASE + '#/luyen-tap/tong-hop/mix-toeic-450-1'); await p.waitForTimeout(400); const go = await p.evaluate(() => !!document.querySelector('.mx-list')); await p.goto(BASE + '#/luyen-tap/tong-hop/mix-toeic-750-1'); await p.waitForTimeout(400); const shut = await p.evaluate(() => !document.querySelector('.mx-list') && !!document.querySelector('.les-lock'));
+    check(g.guest && g.n.length === 3 && g.n.every((x) => x === 1) && g.open && go && shut, `khách: mỗi kỳ thi mở 1 đề Tổng hợp (${g.n}), đề mở vào được (${go}), đề khác khóa (${shut})`);
+    await p.goto(BASE + '#/luyen-tap/tong-hop/mix-toeic-450-1'); await p.waitForTimeout(300); await p.click('.mx-list [data-mix="0"]'); await p.waitForTimeout(300); await p.evaluate(() => document.querySelectorAll('[data-rlnav]')[1].click()); await p.waitForTimeout(500);
+    const bd = await p.evaluate(() => { const L = [...document.querySelectorAll('.eq')], c = L.find((x) => x.classList.contains('rl-cur')), o = L.find((x) => x !== c), S = (e) => getComputedStyle(e); return !!c && S(c).borderColor === S(o).borderColor && S(c).boxShadow === S(o).boxShadow && S(c).backgroundColor !== S(o).backgroundColor; });
+    check(bd, `câu đang làm nhấn bằng nền nhạt, không viền màu (${bd})`); await c.close(); }
+
   /* Cổng Mentor: màn đăng nhập căn giữa ở mọi cỡ màn (lỗi 16/12/2026: dồn vào cột 260px bên trái), máy chủ treo thì sau 6 giây vẫn hiện ô nhập token */
   for (const vp of [{ width: 1280, height: 800 }, { width: 1920, height: 1080 }, { width: 390, height: 844 }]) {
     const p = await b.newPage({ viewport: vp }); await p.route(/script\.google\.com/, () => {});

@@ -103,10 +103,13 @@
     if (A.examOn(exOf(T0))) return true;
     /* Thi thử: n đề đầu của kỳ thi. Luyện tập: n đề đầu của kỳ thi, mỗi đề một kỹ năng khác nhau (thấy được nhiều dạng mà chỉ mở 1-2 chỗ) */
     const same = L.filter((t) => t && exOf(t) === exOf(T0)), pick = [];
-    for (const t of same) { if (pick.length >= n) break; if (kind === 'm' || !pick.some((x) => x.skill === t.skill)) pick.push(t); }
+    if (kind === 'p' && T0.free === '1') return true; /* đề mở cho mọi người (soạn đề › Ai được làm), vd 1 đề Tổng hợp mỗi kỳ thi */
+    for (const t of same) { if (pick.length >= n) break; if (kind === 'p' && (t.free === '1' || t.skill === 'mixed')) continue; if (kind === 'm' || !pick.some((x) => x.skill === t.skill)) pick.push(t); }
     return pick.some((t) => t.id === id);
   };
   A.testCan = A.guestCan;
+  /* Số đề khách, người chưa mua làm được của một kỳ thi: { p: luyện tập (kể cả đề Tổng hợp mở sẵn), mix: trong đó đề Tổng hợp, m: thi thử }. Câu mời học thử dùng hàm này, không tự đọc A.rule('guestPractice') */
+  A.tryCount = (ex) => { const c = (kind, L) => (L || []).filter((t) => t && exOf(t) === ex && A.guestCan(kind, t.id)); const p = c('p', A.PRACTICE); return { p: p.length, mix: p.filter((t) => t.skill === 'mixed').length, m: c('m', A.MOCKS).length }; };
   /* Đề đã nộp: luôn mở lại được để xem kết quả, đáp án (khóa hết hạn vẫn giữ phần đã học) */
   A.testDone = (kind, id) => !!(A.auth && !A.auth.guest && A.store && ((A.store.get().tests || []).some((x) => x && x.id === id) || (kind === 'p' && !!(A.store.get().mix || {})[id]))); /* đề Tổng hợp đang làm dở cũng mở lại được */
   /* Ổ khóa chung cho mọi thẻ, dòng chưa mở được (anh 18/12/2026: "chỉ mở 1-2 chỗ, còn lại phải có hình ổ khóa").
@@ -130,15 +133,15 @@
   A.testWall = (title, kind, id, q) => { /* q: mở từ Luyện theo dạng câu (dạng này chỉ có trong đề đang khóa) */
     const ex = A.testExam(kind, id), exp = A.examExp(ex), back = kind === 'm' ? '#/thi-thu' : '#/luyen-tap';
     const R = (k, d) => T(k, d).replace(/\{ky\}/g, ex);
-    return { title, crumb: [back, title], html: () => `<div class="card empty les-lock">${A.cam ? A.cam('think', 88) : ''}<h2>${esc(exp ? R('testLockExpT', 'Khóa {ky} của bạn đã hết hạn') : q ? R('testLockQ', 'Dạng câu này nằm trong các đề của khóa {ky}') : R('testLockT', 'Đề này mở khi bạn có khóa {ky} còn hạn'))}</h2><p class="muted">${esc(exp ? R('testLockExpX', 'Bài bạn đã làm và kết quả vẫn được giữ. Gia hạn khóa để làm tiếp các đề {ky}.') : R('testLockX', 'Bạn đang dùng thử vài đề {ky}. Các đề còn lại là một phần của khóa học.'))}</p><div class="row" style="justify-content:center;gap:10px"><button class="btn b-r" data-testbuy="${esc(ex)}">${A.icon.cart(18)} ${esc(exp ? T('testLockExpB', 'Gia hạn khóa') : R('testLockB', 'Xem khóa {ky}'))}</button><a class="btn b-o" href="${back}">${esc(T('testLockBack', 'Về danh sách đề'))}</a></div></div>` };
+    return { title, crumb: [back, title], html: () => `<div class="card empty les-lock">${A.cam ? A.cam('think', 88) : ''}<h2>${esc(exp ? R('testLockExpT', 'Khóa {ky} của bạn đã hết hạn') : q ? R('testLockQ', 'Dạng câu này nằm trong các đề của khóa {ky}') : R('testLockT', 'Đề này mở khi bạn có khóa {ky} còn hạn'))}</h2><p class="muted">${esc(exp ? R('testLockExpX', 'Bài bạn đã làm và kết quả vẫn được giữ. Gia hạn khóa để làm tiếp các đề {ky}.') : (((C) => C.p || C.m)(A.tryCount(ex)) ? R('testLockX', 'Bạn đang dùng thử vài đề {ky}. Các đề còn lại là một phần của khóa học.') : R('testNoTry', 'Đề {ky} mở khi bạn có khóa {ky} còn hạn.')))}</p><div class="row" style="justify-content:center;gap:10px"><button class="btn b-r" data-testbuy="${esc(ex)}">${A.icon.cart(18)} ${esc(exp ? T('testLockExpB', 'Gia hạn khóa') : R('testLockB', 'Xem khóa {ky}'))}</button><a class="btn b-o" href="${back}">${esc(T('testLockBack', 'Về danh sách đề'))}</a></div></div>` };
   };
   /* Thẻ khóa bấm được bằng bàn phím (Enter, Space) như nút */
   document.addEventListener('keydown', (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('role') === 'button' && (t.hasAttribute('data-login') || t.hasAttribute('data-checkout') || t.hasAttribute('data-testbuy')) && t.tagName !== 'BUTTON') { e.preventDefault(); t.click(); } });
   A.guestLockBtn = () => A.guestLockLine(); /* tên cũ: giờ là dòng ổ khóa chung, không còn nút riêng mỗi thẻ */
   A.guestLockTag = () => ''; /* một điểm nhấn mỗi thẻ: chỉ nút Tạo tài khoản để làm (người duyệt 18/12/2026) */
   /* Dòng đầu danh sách Luyện tập, Thi thử của khách: nói rõ đang dùng thử bao nhiêu đề */
-  A.testNote = (ex) => { if (!ex || A.examOn(ex)) return ''; const exp = A.examExp(ex);
-    return `<p class="muted g-try">${A.icon.info ? A.icon.info(15) : ''}<span>${esc((exp ? T('testTryExp', 'Khóa {ky} của bạn đã hết hạn. Bạn vẫn làm được {luyen} đề luyện, {thithu} đề thi thử dùng thử và mở lại các đề đã làm; gia hạn để mở tất cả.') : T('guestTryNote', 'Bạn đang dùng thử {luyen} đề luyện, {thithu} đề thi thử mỗi kỳ thi. Các đề còn lại mở khi bạn có khóa còn hạn của kỳ thi đó.')).replace(/\{ky\}/g, ex).replace('{luyen}', Math.max(0, A.rule('guestPractice'))).replace('{thithu}', Math.max(0, A.rule('guestMocks'))))}</span></p>`; };
+  A.testNote = (ex) => { if (!ex || A.examOn(ex)) return ''; const exp = A.examExp(ex), C = A.tryCount(ex); if (!C.p && !C.m) return `<p class="muted g-try">${A.icon.info ? A.icon.info(15) : ''}<span>${esc(T('testNoTry', 'Đề {ky} mở khi bạn có khóa {ky} còn hạn.').replace(/\{ky\}/g, ex))}</span></p>`;
+    return `<p class="muted g-try">${A.icon.info ? A.icon.info(15) : ''}<span>${esc((exp ? T(C.m ? 'testTryExp' : 'testTryExpP', 'Khóa {ky} của bạn đã hết hạn. Bạn vẫn làm được {luyen} đề luyện, {thithu} đề thi thử dùng thử và mở lại các đề đã làm; gia hạn để mở tất cả.') : T(C.m ? 'guestTryNote' : 'guestTryNoteP', 'Bạn đang dùng thử {luyen} đề luyện, {thithu} đề thi thử mỗi kỳ thi. Các đề còn lại mở khi bạn có khóa còn hạn của kỳ thi đó.')).replace(/\{ky\}/g, ex).replace('{luyen}', C.p).replace('{thithu}', C.m))}</span></p>`; };
   A.guestTryNote = () => (A.auth && A.auth.guest ? A.testNote('VSTEP') : ''); /* tên cũ */
 
   /* Trang cần đăng nhập (khách mở link Tiến độ, Hồ sơ, Đăng ký thi, Lộ trình, Module...): một thẻ giải thích + nút Đăng nhập, Tạo tài khoản */
