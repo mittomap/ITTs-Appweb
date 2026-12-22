@@ -351,7 +351,7 @@
     };
     /* Vừa xếp hàng: ô câu hỏi thu lại nên trang ngắn đi, màn hình rơi xuống khối "Bạn chưa có câu hỏi nào". Đưa về khối phòng, nơi ghi còn mấy người và lúc nào tới lượt */
     const veDau = () => { const b = document.querySelector('.mq-live'); if (b && b.getBoundingClientRect().top < 60) scrollTo({ top: Math.max(0, scrollY + b.getBoundingClientRect().top - 84), behavior: 'auto' }); };
-    const howto = () => `<details class="card pad mq-how"><summary><b>${H('howTitle')}</b></summary><ol>
+    const howto = () => `<details class="card pad mq-how"${A.mq.right().ok ? '' : ' open'}><summary><b>${H('howTitle')}</b></summary><ol>
       <li>${H('how1', { s: A.mq.todaySlots().join(', ') })}</li>
       <li>${H('how2')}${A.mq.rooms().length > 1 ? ' ' + H('how2b') : ''}</li>
       <li>${H('how3', { s: +C().callSecs || 30, n: +C().maxCalls || 2 })}</li>

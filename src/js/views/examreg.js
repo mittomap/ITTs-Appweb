@@ -88,7 +88,7 @@
       <p class="muted">${d ? (s ? esc(sessDate(s)) : esc(dmy(d))) : 'Chờ đợt thi tiếp theo'} · ${esc((r.info || {}).fullName || '')}</p></div>${newTag(r)}</div>${progressBar(r)}
       ${r.msg ? `<p class="er-msg"><b>Trung tâm nhắn:</b> ${esc(r.msg)}</p>` : ''}</a>`;
   };
-  const infoBox = () => `<details class="card pad er-info"><summary><b>Lịch thi VSTEP và APTIS có thống nhất toàn quốc không?</b></summary>
+  const infoBox = (open) => `<details class="card pad er-info"${open ? ' open' : ''}><summary><b>Lịch thi VSTEP và APTIS có thống nhất toàn quốc không?</b></summary>
     <div class="er-info-b"><p><b>VSTEP:</b> không có lịch chung. Bộ GD&ĐT cấp phép cho từng trường đại học (khoảng 36 trường); mỗi trường tự quyết định lịch thi, hạn nộp hồ sơ và lệ phí.</p>
     <p><b>APTIS:</b> đề và chứng chỉ của British Council. Các công ty liên kết được Bộ GD&ĐT phê duyệt (VTED, ECOMS, ETE, TEDT, EPIVN, Atlantic Link) tổ chức thi. Thí sinh đăng ký chung qua aptistests.vn, chậm nhất 11 ngày trước ngày thi.</p>
     <p class="muted">Lịch trong app được lấy từ thông báo của đơn vị tổ chức, có ghi nguồn và ngày cập nhật. Lịch có thể thay đổi nên trung tâm sẽ xác nhận lại khi đăng ký giúp bạn.</p></div></details>`;
@@ -103,7 +103,8 @@
         ${A.examRegReminder()}
         ${act.length ? `<section class="stack"><div class="sec-h"><h2>Hồ sơ của bạn</h2></div>${act.map(regCard).join('')}</section>` : ''}
         ${old.length ? `<section class="stack"><div class="sec-h"><h2>Đã xong hoặc đã hủy</h2></div>${old.map(regCard).join('')}</section>` : ''}
-        ${infoBox()}
+        ${L.length ? '' : `<ol class="hz-next er-3">${['erS1', 'erS2', 'erS3'].map((k, i) => `<li class="card hz-n"><span class="er-no">${i + 1}</span><b>${esc(A.uiTx(k))}</b></li>`).join('')}</ol>`}
+        ${infoBox(!L.length)}
         <p class="er-priv">${A.icon.lock(13)} ${esc(A.uiTx('erPriv'))}</p>`;
     }
   });

@@ -348,7 +348,7 @@
       const second = oth ? `<a class="btn b-o" href="${A.url.lesson(oth.s.id)}">${esc(oth.c.exam)}: Buổi ${oth.s.no}</a>` : A.testExams(A.PRACTICE).length ? '<a class="btn b-o" href="#/luyen-tap">Luyện tập</a>' : '';
       return `${!owns && A.gfHomeCard ? A.gfHomeCard() : ''}${A.startAskAll()}
       ${A.hz({ tour: '', beTour: 'buddy', mood: 'hi', k: `<span>${greet()}, ${esc(name)}</span>${A.titles ? A.titles.chip() : ''}`,
-        t: H.s ? `${esc(A.uiTx('hzLesson', { n: H.s.no }))}<br>${esc(H.s.title)}` : esc((A.UI_TEXT || {}).heroTitle || 'Hôm nay bạn học gì?'),
+        t: H.s ? `${esc(A.uiTx('hzLesson', { n: H.s.no }))}<br>${esc(H.s.title)}` : H.renew ? esc(A.uiTx('hzExpired')) : esc((A.UI_TEXT || {}).heroTitle || 'Hôm nay bạn học gì?'),
         s: `${esc(H.note)}${days != null && days >= 0 && H.mine && !(A.planCard && owns) ? esc(A.uiTx('heroDays', { n: days })) : ''}.`,
         mid: H.c && H.mine ? A.hzSteps(A.sessionsOf(H.c.id), A.courseTotalN(H.c), H.s, A.courseDoneTx(H.c)) : '',
         cta: `<a class="btn b-r" data-tour-at="resume"${H.renew ? ` data-renew="${esc(H.renew)}"` : ''} href="${H.href}">${esc(H.s ? A.uiTx(H.started ? 'hzGoOn' : 'hzStart') : H.btn)} ${icon.next(18)}</a>`, more: second,
@@ -681,10 +681,13 @@
         /* Khối mở đầu: đã học tới đâu và bấm học tiếp. Chưa có bài chấm điểm thì KHÔNG bày biểu đồ trống, chỉ nói một câu là sẽ có gì (người duyệt 22/12/2026) */
         const cs = c ? courseSessions(c) : [], live = !!c && A.courseAccess(c.id) === 'on', nx = live ? cs.find((x) => !A.sessionStats(x).done) : null, scored = st.tests.some((t) => t.score10 != null) || cs.some((x) => A.sessionStats(x).started);
         const hero = !c ? '' : A.hz({ mood: 'happy', k: tabs ? tabs : `<span>${esc(A.courseName(c))}</span>`, t: `${A.courseDoneN(c)}<small>/${A.courseTotalN(c)}</small> ${esc(A.uiTx('hzSes'))}`,
-          s: nx ? esc(A.uiTx('hzNextIs', { n: nx.no, ten: nx.title })) : '', mid: A.hzSteps(cs, A.courseTotalN(c), nx, A.courseDoneTx(c)),
+          s: nx ? esc(A.uiTx('hzNextIs', { n: nx.no, ten: nx.title })) : '', mid: A.hzSteps(cs, A.courseTotalN(c), nx, A.courseDoneTx(c), 1),
           cta: nx ? `<a class="btn b-r" href="${A.url.lesson(nx.id)}">${esc(A.uiTx(A.sessionStats(nx).started ? 'hzGoOn' : 'hzStart'))} ${icon.next(18)}</a>` : A.courseAccess(c.id) === 'exp' ? `<button type="button" class="btn b-r" data-renew="${c.id}">${esc(T_('mapRenew', 'Gia hạn'))}</button>` : '', more: store.streak() > 0 ? `<button type="button" class="hz-tip" data-streak>${icon.flame(16)} ${esc(A.uiTx('hzStreak', { n: store.streak() }))}</button>` : '' });
-        if (!c && fresh) return A.hz({ mood: 'hi', t: esc(A.uiTx('hzFirst')), s: esc(A.uiTx(hasP ? 'progFresh' : 'progFreshLes')), cta: s1 ? `<a class="btn b-r" href="${A.url.lesson(s1.id)}">${esc(A.uiTx('heroNoneBtn', { n: s1.no }))}</a>` : '', more: hasP ? `<a class="btn b-o" href="#/luyen-tap">${esc(A.uiTx('hzPrac'))}</a>` : '' });
-        if (hero && !scored) return `${hero}<section class="card pad hz-wait">${icon.chart(28)}<div><b>${esc(A.uiTx('hzNoData'))}</b><p class="muted">${esc(A.uiTx(hasP ? 'hzNoDataS' : 'progFreshLes'))}</p></div>${hasP ? `<a class="btn b-o" href="#/luyen-tap">${esc(A.uiTx('hzPrac'))}</a>` : ''}</section>`;
+        /* Chưa có điểm: bày sẵn bốn kỹ năng, bấm ô nào làm bài đầu tiên của kỹ năng đó, thay cho trang trống */
+        const skEmpty = () => { const L = ['listening', 'reading', 'writing', 'speaking'].map((k) => { const P = A.PRACTICE.filter((x) => x.skill === k && A.examOf(x) === exP); return P.length ? { m: A.skMeta(k), T: P.find((x) => A.guestCan('p', x.id)) } : null; }).filter(Boolean); if (L.length < 2) return '';
+          return `<section class="stack"><h2>${esc(A.uiTx('hzSkill'))}</h2><div class="hz-next hz-sk">${L.map(({ m, T }) => `<${T ? `a href="${A.url.exam(T.id)}"` : 'div'} class="card hz-n"><span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](20)}</span><b>${esc(m.name)}</b><i class="bar"></i><span class="muted">${esc(A.uiTx('hzNoScore'))}</span>${T ? `<small>${esc(A.uiTx('hzTry1'))} ${icon.next(14)}</small>` : ''}</${T ? 'a' : 'div'}>`).join('')}</div></section>`; };
+        if (!c && fresh) return A.hz({ mood: 'hi', t: esc(A.uiTx('hzFirst')), s: esc(A.uiTx(hasP ? 'progFresh' : 'progFreshLes')), cta: s1 ? `<a class="btn b-r" href="${A.url.lesson(s1.id)}">${esc(A.uiTx('heroNoneBtn', { n: s1.no }))}</a>` : '', more: hasP ? `<a class="btn b-o" href="#/luyen-tap">${esc(A.uiTx('hzPrac'))}</a>` : '' }) + skEmpty();
+        if (hero && !scored) return `${hero}${skEmpty() || `<section class="card pad hz-wait">${icon.chart(28)}<div><b>${esc(A.uiTx('hzNoData'))}</b><p class="muted">${esc(A.uiTx(hasP ? 'hzNoDataS' : 'progFreshLes'))}</p></div>${hasP ? `<a class="btn b-o" href="#/luyen-tap">${esc(A.uiTx('hzPrac'))}</a>` : ''}</section>`}`;
         if (hero) { kC = ''; if (!st.tests.some((t) => t.skill === 'mock' && t.score10 != null)) kM = ''; }
         return `${hero}
         <section class="stack pg-sec"><div class="sec-h"><h2>Tổng quan</h2></div>

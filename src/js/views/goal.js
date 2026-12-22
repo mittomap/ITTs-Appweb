@@ -120,6 +120,10 @@
   const knowGoal = (S, R) => !!(S.tk.goal || A.COURSES.some((c) => c && c.owned && c.exam === R.exam) || A.goalGoals(G(), A.goalData(), R.exam).length < 2);
   const knowNow = (S, R) => !!(S.tk.now || (S.nowMode === 'test' && S.tested) || (A.startOf && A.startOf(R.exam)));
 
+  /* Chưa kịp ngày thi: mốc giờ nhỏ nhất trên thanh mà học là kịp. Mọi chỗ trên trang (tiêu đề, App gợi ý, thanh giờ) dùng chung số này */
+  const lateHit = (S, R) => { if (R.kind !== 'late' || R.cls || !A.goalState) return 0; const g = G(), cap = +g.mHpdCap > 0 ? +g.mHpdCap : 3;
+    return (g.hpdOptions || [0.5, 1, 2, 3]).map(Number).filter((x) => x > R.hpd && x <= cap).sort((a, b) => a - b).find((x) => { try { const Q = A.goalState.run(Object.assign({}, S, { hpd: x })); return Q.ok && (Q.ownW || Q.weeks) <= R.W; } catch (e) { return false; } }) || 0; };
+
   function questions(S, R, more) {
     const g = G(), Q = g.q || {}, H = g.hint || {}, D = A.goalData(), ex = R.exam;
     const LD = A.goalLadder(g, D, ex), GL = A.goalGoals(g, D, ex), rk = (x) => LD.findIndex((l) => l[0] === x);
@@ -139,7 +143,7 @@
       [Q.goal, opts('goal', GL.map((x) => [x[0], x[0], x[1]]), knowGoal(S, R) ? R.goal : '', (v) => rk(v) >= 0 && rk(v) <= rk(R.now))],
       [Q.now, `<div class="gl-pick">${ptOk(ex) ? seg('nowMode', [['self', 'Tự chọn'], ['test', 'Làm bài kiểm tra']], S.nowMode) : ''}${nowBlock}</div>`],
       [Q.when, `<div class="gl-pick">${seg('whenMode', [['range', 'Chọn khoảng'], ['date', 'Có ngày thi'], ['none', 'Chưa có lịch']], S.whenMode)}${whenBlock}</div>`],
-      [Q.hpd, slider('hpd', HH, +S.hpd || 1.5, fmtH, Q.hpd || 'Thời gian học mỗi ngày', HH.filter((h, i) => [0.5, 1, 2, 4].includes(h) || i === HH.length - 1).map((h) => [h, h < 1 ? Math.round(h * 60) + ' phút' : h + ' giờ']), R.ok && !R.cls && R.recD && knowGoal(S, R) && knowNow(S, R) ? Math.min(HH[HH.length - 1], R.recD) : null) + (H.hpd ? `<small class="gl-hint">${esc(fill(H.hpd, { ngay: R.days }))}</small>` : '')],
+      [Q.hpd, slider('hpd', HH, +S.hpd || 1.5, fmtH, Q.hpd || 'Thời gian học mỗi ngày', HH.filter((h, i) => [0.5, 1, 2, 4].includes(h) || i === HH.length - 1).map((h) => [h, h < 1 ? Math.round(h * 60) + ' phút' : h + ' giờ']), R.ok && !R.cls && R.recD && knowGoal(S, R) && knowNow(S, R) ? Math.min(HH[HH.length - 1], lateHit(S, R) || R.recD) : null) + (H.hpd ? `<small class="gl-hint">${esc(fill(H.hpd, { ngay: R.days }))}</small>` : '')],
       [Q.pace, opts('pace', g.paceOptions || [], S.pace, (v) => v === 'fast' && !R.fastAvail, () => (g.text || {}).noFast || 'Chưa có lộ trình học nhanh cho trình độ và cách học này')],
       [Q.focus, opts('focus', (g.focusOptions || []).map((o) => (o[0] === 'class' && R.noClass && R.classExam ? [o[0], o[1], fill((g.text || {}).noClassHere || 'Hiện chỉ có lớp cho {chang}. Chặng của bạn thì học trên app', { chang: [...new Set((g.classes || []).map((c) => lvl(c.cid)))].join(', ') })] : o)), S.focus, (v) => v === 'class' && !R.classExam, () => (g.text || {}).noClass || 'Chưa mở lớp cho kỳ thi này')]
     ].concat(more || []);
@@ -159,20 +163,18 @@
   }
 
   function result(S, R) {
-    const g = G(), X = g.text || {}, V = { can: hm(R.recD), co: hm(R.hpd), tuan: R.weeks, con: R.W, du: Math.max(0, R.W - R.weeks), lop: R.perWeek, phut: R.cls ? R.cls.selfMin : 0, hb: nf(R.hb), hd: nf(R.hd) };
+    const g = G(), X = g.text || {}, hit = lateHit(S, R), recD = hit || R.recD, V = { can: hm(R.recD), co: hm(R.hpd), tuan: R.weeks, con: R.W, du: Math.max(0, R.W - R.weeks), lop: R.perWeek, phut: R.cls ? R.cls.selfMin : 0, hb: nf(R.hb), hd: nf(R.hd) };
     /* "Cần học X mỗi ngày để kịp": X là mốc nhỏ nhất trên thanh giờ học mà lộ trình xong trước ngày thi (không cộng tuần ôn, không vượt mốc cao nhất). Không mốc nào kịp thì nói như "chưa kịp đợt thi này" (anh 22/12/2026: số trên một màn phải khớp nhau) */
     let kd = R.kind;
-    if (kd === 'late' && !R.cls && A.goalState) { const cap = +g.mHpdCap > 0 ? +g.mHpdCap : 3, HO = (g.hpdOptions || [0.5, 1, 2, 3]).map(Number).filter((x) => x > R.hpd && x <= cap).sort((a, b) => a - b);
-      const hit = HO.find((x) => { try { const Q = A.goalState.run(Object.assign({}, S, { hpd: x })); return Q.ok && (Q.ownW || Q.weeks) <= R.W; } catch (e) { return false; } });
-      if (hit) V.can = hm(hit); else if (R.fitW) kd = 'hopeless'; }
+    if (kd === 'late') { if (hit) V.can = hm(hit); else if (R.fitW) kd = 'hopeless'; }
     if (kd === 'hopeless') { const d = new Date(today0().getTime() + R.fitW * 7 * 864e5); V.thang = (d.getMonth() + 1) + '/' + d.getFullYear(); V.co = hm(Math.max(R.hpd, 1)); }
     const h = fill(X[kd], V), why = fill((kd === 'ok' && V.can === V.co && X.okEqWhy) || (kd === 'tight' && V.can === V.co && X.tightEqWhy) || X[kd + 'Why'], V), lab = { free: 'Chưa có lịch thi', ok: 'Kịp', classOk: 'Kịp', classTight: 'Sát giờ', classLow: 'Thiếu giờ tự học', tight: 'Sát giờ', late: 'Chưa kịp', hopeless: 'Chưa kịp', classLate: 'Chưa kịp' }[kd];
-    const mx = Math.max(R.recD, R.hpd, 0.5);
-    const enough = R.hpd >= R.recD;
+    const mx = Math.max(recD, R.hpd, 0.5);
+    const enough = R.hpd >= recD;
     const cmp = R.cls || R.hopeless ? '' : `<div class="gl-sec"><h4>Thời gian học mỗi ngày</h4><div class="gl-cmp">
-        <div><span>App gợi ý</span><i><b class="gl-rec" style="width:${Math.max(4, R.recD / mx * 100)}%"></b></i><strong>${hm(R.recD)}</strong></div>
+        <div><span>App gợi ý</span><i><b class="gl-rec" style="width:${Math.max(4, recD / mx * 100)}%"></b></i><strong>${hm(recD)}</strong></div>
         <div><span>Bạn dành được</span><i><b class="${enough ? 'gl-ok' : 'gl-lack'}" style="width:${Math.max(4, R.hpd / mx * 100)}%"></b></i><strong>${hm(R.hpd)}</strong></div></div>
-        ${R.ifMore ? `<p class="gl-note">${esc(fill(X.ifMore, { can: hm(R.ifMore.d), pct: R.ifMore.pct }))}</p>` : ''}</div>`;
+        ${R.ifMore && !hit ? `<p class="gl-note">${esc(fill(X.ifMore, { can: hm(R.ifMore.d), pct: R.ifMore.pct }))}</p>` : ''}</div>`;
     /* Cách tăng khả năng đạt (làm lại 22/12/2026 theo chuyên gia tuyển sinh + định giá): một con số tổng ở đầu (text.total), mỗi thẻ chỉ ghi +X% so với lựa chọn hiện tại,
        mục cùng nhóm (grp, vd Mentor) gộp một thẻ có nút chọn (.sh-seg), mỗi mục có dòng "khi nào nên chọn" (why). Mục sắp có không thành thẻ: một dòng mời nhắn Zalo tư vấn */
     const ORD = (G().addons || []).map((x) => x.id), AD = R.addons.filter((a) => !a.soon).sort((x, y) => ORD.indexOf(x.id) - ORD.indexOf(y.id)), gseen = {}, cards = []; /* thứ tự cố định theo admin, không nhảy theo cách học */
@@ -181,7 +183,7 @@
     const card = (L) => { const a = L.find((x) => x.on) || L.find((x) => x.id === (S.gopt || {})[L[0].grp]) || L[0], many = L.length > 1;
       return `<div class="sh-opt gl-add${a.on ? ' on' : ''}"><label class="gl-add-h"><input type="checkbox" data-gadd="${esc(a.id)}"${a.on ? ' checked' : ''}><span class="sh-tx"><b>${esc(many ? a.grpName || a.name : a.name)}</b>${a.why ? `<small>${esc(a.why)}</small>` : ''}<small>${esc(a.desc)}${a.saveW ? ` · rút ngắn khoảng ${a.saveW} tuần` : ''}</small></span><span class="gl-gain">${a.gain > 0 ? `<b>+${a.gain}%</b>` : ''}<small>${many ? '' : pr(a)}</small></span></label>
         ${many ? `<div class="sh-seg gl-add-seg" role="radiogroup" aria-label="${esc(a.grpName || 'Chọn gói')}">${L.map((x) => `<button type="button" role="radio" data-gopt="${esc(x.id)}" aria-checked="${x.id === a.id}">${esc(x.opt || x.name)}<small>${pr(x)}</small></button>`).join('')}</div>` : ''}</div>`; };
-    const addons = R.hopeless || !cards.length ? '' : `${R.pct > R.pct0 ? `<p class="gl-steps">${fill(esc(X.total || 'Nếu thêm các phần này, khả năng đạt ước tính tăng từ {goc}% lên {pct}%'), { pct: `<b>${R.pct}</b>`, goc: R.pct0 })}</p>` : ''}
+    const addons = R.hopeless || !cards.length ? '' : `${R.pct <= R.pct0 && AD.some((a) => a.gain > 0) ? `<p class="gl-steps">${esc(X.gainNote || 'Số % là khả năng đạt tăng thêm.')}</p>` : ''}${R.pct > R.pct0 ? `<p class="gl-steps">${fill(esc(X.total || 'Nếu thêm các phần này, khả năng đạt ước tính tăng từ {goc}% lên {pct}%'), { pct: `<b>${R.pct}</b>`, goc: R.pct0 })}</p>` : ''}
       <div class="sh-list">${cards.map(card).join('')}</div>`;
     /* Nút "Theo gợi ý tối ưu" (anh 22/12/2026): một lần bấm chọn phần thêm theo cách học (GOAL.auto, autoTo) và số tháng nên mua (needMonths); có Hoàn tác. Chỉnh tay thì nút hiện lại */
     const optRow = R.own ? `<button type="button" class="btn btn-sm b-o" data-gbest>${icon.sparkle ? icon.sparkle(14) + ' ' : ''}${esc(X.optBtn || 'Theo gợi ý tối ưu')}</button>`
@@ -210,7 +212,7 @@
       <div class="gl-figs"><div><b>${Math.round(R.total)}<small> giờ</small></b><span>tổng cộng</span></div><div><b>${R.weeks}<small> tuần</small></b><span>${R.W ? 'còn ' + R.W + ' tuần tới ngày thi' : 'để xong lộ trình'}</span></div><div><b>${R.courses.length}<small> chặng</small></b><span>${esc(stgs(R.courses, R.nowFrom))}</span></div></div>
       <div class="gl-sec"><h4>Lộ trình của bạn</h4>${road(R)}</div>
       <div class="gl-sec gl-buy">
-        <div class="gl-total"><div><b>${R.totalPrice ? A.money(R.totalPrice) : R.cls ? 'Được tư vấn' : '0đ'}</b><span>${R.soonOn.length ? 'chưa gồm phần sắp có' : !R.totalPrice && ownC.length ? 'đã có khóa' : 'tổng tiền'}</span></div><div><b>${R.weeks} tuần</b><span>${hm(R.useD)} mỗi ngày</span></div></div>
+        <div class="gl-total"><div><b>${R.totalPrice ? A.money(R.totalPrice) : R.cls ? 'Được tư vấn' : '0đ'}</b><span>${R.soonOn.length ? 'chưa gồm phần sắp có' : !R.totalPrice && ownC.length ? 'đã có khóa' : 'tổng tiền'}</span></div>${!R.cls && P.months ? `<div><b>${P.months} tháng</b><span>${esc(X.buyMo || 'thời hạn học')}</span></div>` : ''}</div>
         <div class="gl-acts">${canBuy ? `<button type="button" class="btn b-r" data-gbuy>${esc(buyTxt)}</button>` : `<a class="btn b-r" href="#/khoa-hoc/${esc(R.courses[0].id)}">Vào học</a>`}${A.consultOn() ? `<button type="button" class="${canBuy ? 'btn b-o' : 'btn btn-sm b-o'}" data-gconsult>${A.consultZalo() ? icon.chat(16) + ' ' + esc(A.consultCfg().zaloBtn || 'Nhắn Zalo tư vấn') : esc(A.consultCfg().title || 'Hỏi tư vấn trước')}</button>` : ''}</div>
         ${R.renew && !R.byMonth ? `<p class="gl-note">${esc(fill(X.renewNote || 'Chặng {chang} của bạn còn {ngay} ngày, chưa đủ để học hết, nên app tính thêm thời gian cho chặng này.', { chang: stgs(R.renew), ngay: R.renew.map((c) => c.left).join(', ') }))}</p>` : ''}
         ${R.planShort && !R.byMonth ? `<p class="gl-note">Lộ trình của bạn dài hơn gói này khoảng ${R.planShort} tháng, nên khi gần hết hạn, bạn sẽ cần gia hạn thêm.</p>` : ''} <!-- gói tháng: câu A.moFit dưới thanh trượt đã nói thiếu / dư, không lặp -->
