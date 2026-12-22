@@ -88,6 +88,7 @@ node scripts/qt-them-test.js       # khi sửa 8 dạng câu thêm (src/js/qt-th
 node scripts/cover-test.js         # khi sửa thẻ khóa / ảnh bìa
 node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ảnh ở /tmp/shots)
 node scripts/logic-test.js         # vào được, ra được, Back đúng, nút tới đúng chỗ, con số khớp: 8 loại học viên, admin, Mentor (~1 phút; smoke-test tự gọi; thêm tên loại để chạy riêng)
+node scripts/cuon-test.js          # khung cao hơn màn hình vẫn đọc hết, có dấu báo, không che câu: 28 màn, 7 cỡ (~1 phút; smoke-test tự gọi; ANH=/thư/mục để chụp mọi màn)
 node scripts/ux-test.js            # việc chính ở màn đầu, không trang cụt, không mất bài dở (~20 giây; smoke-test tự gọi)
 node scripts/muc-tieu-test.js      # khi sửa mục tiêu, trang chọn lộ trình, Lộ trình, nhóm đề (~10 giây)
 node scripts/cau-chu-test.js      # khi sửa chữ (dưới 2 giây; smoke-test tự gọi)
