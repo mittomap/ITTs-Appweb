@@ -12,7 +12,11 @@ const RE = ['button:has-text("Làm lại cả phần")', '.dlg [data-dlg="1"]'];
 module.exports = {
   /* nhóm 1 tab Đã sở hữu; nhóm 2 tab APTIS (bản mẫu chưa có khóa APTIS), mục tiêu B1: các đường + khóa cấp tốc; nhóm 3 mục tiêu B2: đường có Trọn bộ. Kiểu D (Chọn theo mục tiêu) */
   'khoa-hoc': [...dm({ route: '#/khoa-hoc', click: '[data-ctab="own"]' }), ...dm({ route: '#/khoa-hoc', click: '[data-ctab="goal"]' }), ...dm({ route: '#/khoa-hoc', click: ['[data-ctab="goal"]', '.gl-all summary'] })],
-  'hoc-thu-dang-nhap': [...dm({ route: '#/', ss: { 'itts-login': '' } }), ...dm({ route: '#/', ss: { 'itts-login': '' }, click: '.chip-login' })],
+  /* khách: 1 câu đầu Tư vấn lộ trình; 2 câu trình độ; 3 kết quả; 4 Trải nghiệm; 5 hộp đăng nhập */
+  'hoc-thu-dang-nhap': [...dm({ route: '#/', ss: { 'itts-login': '' } }),
+    ...dm({ route: '#/', ss: { 'itts-login': '' }, click: ['[data-gf=exam][data-gv=VSTEP]', '[data-gf=goal][data-gv=B2]', '[data-gf=when][data-gv="13"]'] }),
+    ...dm({ route: '#/', ss: { 'itts-login': '' }, click: ['[data-gf=exam][data-gv=VSTEP]', '[data-gf=goal][data-gv=B2]', '[data-gf=when][data-gv="13"]', '[data-gf=now][data-gv=A2]', '[data-gf=hpd][data-gv="1.5"]'] }),
+    ...dm({ route: '#/hoc-thu', ss: { 'itts-login': '' } }), ...dm({ route: '#/', ss: { 'itts-login': '' }, click: '.chip-login' })],
   'chon-be': [...dm({ query: '?tour=1', route: '#/' }), { route: '#/', vp: 'd' }],
   'chuoi-ngay': dm({ route: '#/', click: '[data-streak]' }),
   'tren-dien-thoai': [{ route: '#/', vp: 'm' }],

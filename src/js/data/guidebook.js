@@ -20,15 +20,15 @@
   ];
   A.GUIDEBOOK = [
       /* ============ SỔ TAY HỌC VIÊN ============ */
-      P(H, 'Bắt đầu', 'hoc-thu-dang-nhap', 'Học thử, đăng nhập và tạo tài khoản',
-        'Chưa đăng nhập, Trang chủ là Tìm lộ trình: trả lời 4 câu để biết nên học gì, bắt đầu từ đâu và mất bao lâu. Khu Học thử gom Buổi 1 các khóa, vài đề luyện, thi thử và các bài đầu của mọi module. Tạo tài khoản miễn phí hoặc đăng nhập để lưu tiến độ, hỏi Mentor hay mua khóa.', [
-          I('Tìm lộ trình trong 4 câu', 'Chọn kỳ thi (chưa rõ thì chọn mục đích, app gợi ý kỳ thi), đầu ra, hạn cần chứng chỉ và trình độ hiện tại. Khung bên phải (điện thoại: ngay bên dưới) hiện lộ trình: kịp hạn không, các chặng, số tuần dự kiến và gói gợi ý.', 'css:.gf-qs'),
-          I('Chưa chắc trình độ? Kiểm tra ngắn', 'Bấm Kiểm tra ngắn ở câu 4: bài làm ngay trong khung, từng câu, có thanh tiến độ và nút thoát. Mỗi lần làm app lấy ngẫu nhiên một đề. Xong bài, Điểm xuất phát được điền sẵn và lộ trình tính lại.', 'css:.gf-panel'),
-          I('Học thử Buổi 1, mua theo gợi ý', 'Ở khung lộ trình: Học thử Buổi 1 miễn phí của chặng đầu, Mua theo gợi ý để xem đơn, Tùy chỉnh chi tiết để chỉnh giờ học, tốc độ, người kèm.', 'css:.gf-panel'),
-          I('Học thử miễn phí', 'Mục Học thử trên menu: chọn kỳ thi rồi thử Buổi 1 từng chặng, đề luyện, thi thử và các module ngay trong thẻ. Mục Học phí xem các chặng và giá theo tháng.', 'css:.gf-more'),
-          I('Đăng nhập', 'Nút trên cùng bên phải. Đã có tài khoản thì đăng nhập bằng số điện thoại và mật khẩu.', 'css:.chip-login'),
-          I('Đăng nhập hoặc tạo tài khoản', 'Chuyển giữa hai thẻ để đăng nhập hoặc tạo tài khoản mới bằng họ tên, số điện thoại và mật khẩu.', '2|css:.lg-seg')
-        ], 'Đăng xuất ở trang Hồ sơ, thẻ Tài khoản đang đăng nhập.', '#/'),
+      P(H, 'Bắt đầu', 'hoc-thu-dang-nhap', 'Tư vấn lộ trình, trải nghiệm và tạo tài khoản',
+        'Chưa đăng nhập, app có khung riêng với ba mục trên thanh trên (điện thoại: thanh dưới): Tư vấn lộ trình, Trải nghiệm và Học phí. Tư vấn lộ trình hỏi từng câu một để biết bạn cần học gì, trình độ hiện tại và lộ trình hợp với bạn. Trải nghiệm cho bạn học thử thật trước khi mua. Tạo tài khoản miễn phí để lưu lộ trình và tiến độ.', [
+          I('Mỗi màn một câu', 'Bạn trả lời 5 câu: thi gì, cần đạt mức nào, cần chứng chỉ trong bao lâu, trình độ hiện tại và mỗi ngày học được bao lâu. Câu đã trả lời hiện thành nút nhỏ phía trên, bấm vào để sửa. Máy tính có cột bên phải cho thấy lộ trình hình thành dần.', 'css:.gx-qcol'),
+          I('Chưa chắc trình độ? Làm bài 10 câu', 'Ở câu trình độ, bấm Làm bài 10 câu. Bài chạy ngay tại chỗ, từng câu một, đề lấy ngẫu nhiên và không lặp đề bạn đã làm. Xong bài, app tự điền trình độ ước lượng.', '2|css:.gx-test'),
+          I('Lộ trình của bạn', 'Màn kết quả cho biết tổng số tuần, từng chặng mất khoảng bao lâu và có kịp ngày bạn cần không. Bên cạnh là nút Học thử Buổi 1 của chặng đầu và thanh trượt chọn số tháng học, giá hiện ngay bên dưới.', '3|css:.gx-res'),
+          I('Trải nghiệm', 'Mục Trải nghiệm mở bằng một câu học thật có bé phản hồi, rồi tới Buổi 1 của từng chặng, đề luyện, thi thử và các module thử ngay trong thẻ.', '4|css:.gx-thero'),
+          I('Đăng nhập', 'Nút trên cùng bên phải. Đã có tài khoản thì đăng nhập bằng số điện thoại và mật khẩu. Lộ trình đã tìm hiện ở đầu Trang chủ sau khi đăng nhập.', 'css:.chip-login'),
+          I('Đăng nhập hoặc tạo tài khoản', 'Chuyển giữa hai thẻ để đăng nhập hoặc tạo tài khoản mới bằng họ tên, số điện thoại và mật khẩu.', '5|css:.lg-seg')
+        ], 'Câu trả lời lưu trên máy của bạn. Lần sau mở app, bạn làm tiếp đúng câu đang dở hoặc xem lại lộ trình.', '#/'),
       P(H, 'Bắt đầu', 'chon-be', 'Chọn bé học cùng bạn',
         'Lần đầu mở app, bạn chọn một bé đồng hành. Bé nhắc bài, chúc mừng khi làm đúng, động viên khi sai, và đổi màu nhấn của cả app theo màu của bé.', [
           I('Ba bé, ba tính cách', 'Bé Cam nhây, hay đùa cho đỡ căng thẳng. Bé Đào ngọt ngào, khen từng tiến bộ nhỏ. Bé Dâu đanh đá, nói thẳng và nhắc liền khi bạn lười.', 'box:Bé Đào'),
