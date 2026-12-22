@@ -21,6 +21,7 @@
     S('main', 'nav', 'Menu các mục', 'Các mục được xếp theo việc bạn hay làm, từ Hôm nay, Việc cần xử lý, Nội dung học cho tới Bán hàng, Mentor và Cài đặt. Mỗi khóa và mỗi module có một trang riêng. Chấm màu cạnh tên nghĩa là mục đó có thay đổi chưa xuất bản.'),
     S('main', 'm-guide', 'Sổ tay công việc', 'Khi không nhớ cách làm một việc, bạn mở Hướng dẫn sử dụng. Ở đó có các bước cụ thể và nút Chỉ tôi làm để mình dẫn tới tận nơi.', 'think'),
     S('main', 'm-sotay', 'Sổ tay bằng ảnh', 'Hai cuốn sổ tay có ảnh chụp từng màn hình và đánh số chỗ cần bấm. Cuốn quản trị dành cho bạn, cuốn học viên giúp bạn trả lời câu hỏi của học viên. Bạn in ra PDF cũng được.'),
+    S('main', 'dash-todo', 'Đang chờ xử lý', 'Đơn chờ nhận tiền, yêu cầu tư vấn, phản ánh và hồ sơ thi chưa xử lý đều hiện ở đây. Mỗi ngày bạn nên xem khung này trước, rồi bấm một dòng để tới đúng chỗ.'),
     S('main', 'dash-stats', 'Nội dung đang có', 'Ở đây có số khóa, buổi, câu hỏi, đề luyện, đề thi thử và từ vựng. Bạn bấm vào một ô để mở thẳng mục đó.'),
     S('main', 'm-courses', 'Khóa học, Luyện tập, Thi thử, Module', 'Khóa học mở danh sách khóa, mỗi khóa có trang riêng gồm Buổi học, Trang giới thiệu, Đề của khóa và Thông tin. Luyện tập và Thi thử mở thẳng trình soạn đề. Mỗi module cũng có trang riêng để sửa nội dung, thông tin và giá.'),
     S('main', 'm-consults', 'Việc cần xử lý', 'Đây là những việc cần bạn xử lý, như yêu cầu tư vấn, phản ánh của học viên, hồ sơ đăng ký thi và sự cố Mentor báo. Số màu đỏ là số việc mới, bạn nên xem mỗi ngày.', 'think'),
@@ -210,7 +211,7 @@
     G('Bán hàng', 'Đổi gợi ý và thẻ nâng lên Trọn bộ (cách bán cũ)', 'Chỉ dùng khi tắt Bán theo tháng. Khi đổi khóa gợi ý, chạy giảm thêm cho học viên nâng cấp, hoặc tạm ẩn thẻ nâng cấp.', [
       'Mở Bán hàng › Gợi ý & nâng lên Trọn bộ (cách bán cũ).', 'Khóa gợi ý: để trống là tự theo lộ trình, hoặc điền mã khóa trung tâm muốn gợi ý.', 'Giá nâng cấp tự tính: giá Trọn bộ trừ số học viên đã trả cho khóa lẻ cùng kỳ thi. Muốn giảm thêm thì điền Giảm thêm (đồng).', 'Có giảm thêm thì đặt số giờ đếm ngược (từ lần đầu học viên thấy) hoặc ngày kết thúc chung.', 'Sửa nhãn, lời mời, chữ trên nút nếu cần. Tắt Đang mời nâng cấp để ẩn thẻ.', 'Lưu, mở app xem trang Khóa học và trang thanh toán, rồi xuất bản.'], '#/uu-dai-khoa-them', 'upsell'),
     G('Bán hàng', 'Cài tài khoản nhận tiền', 'Trước khi mở bán thật.', [
-      'Mở Bán hàng › Thanh toán.', 'Điền ngân hàng, số tài khoản, tên chủ tài khoản: app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'Đặt tiền tố nội dung chuyển khoản và số phút giữ đơn.', 'MoMo, ZaloPay, VNPay đang tắt sẵn, chỉ bật khi đã nối cổng thật.', 'Học viên chuyển khoản xong, đơn vào Bán hàng › Đơn chuyển khoản: đối chiếu sao kê rồi bấm Đã nhận tiền, tài khoản tự kích hoạt.', 'Lưu, xuất bản, rồi thử một đơn trên app.'], '#/thanh-toan', 'payment'),
+      'Mở Bán hàng › Thanh toán.', 'Điền ngân hàng, số tài khoản, tên chủ tài khoản: app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'Đặt tiền tố nội dung chuyển khoản và số phút giữ đơn.', 'MoMo, ZaloPay, VNPay đang tắt sẵn, chỉ bật khi đã nối cổng thật.', 'Khi học viên chuyển khoản xong, đơn hiện ở Việc cần xử lý › Đơn chuyển khoản. Bạn đối chiếu sao kê rồi bấm Đã nhận tiền, tài khoản của học viên sẽ tự kích hoạt.', 'Lưu, xuất bản, rồi thử một đơn trên app.'], '#/thanh-toan', 'payment'),
     G('Học viên & kỳ thi', 'Xử lý phản ánh của học viên', 'Mỗi ngày, khi menu Phản ánh có số đỏ.', [
       'Mở Phản ánh của học viên (mặc định lọc Mới).', 'Đọc vị trí và mô tả, bấm Sửa nội dung để mở đúng câu.', 'Sửa xong đổi trạng thái thành Đã sửa; phản ánh không đúng thì Bỏ qua.', 'Nhớ xuất bản để học viên thấy bản đã sửa.'], '#/phan-anh', 'reports'),
     G('Bán hàng', 'Gọi lại học viên cần tư vấn', 'Mỗi ngày, khi menu Yêu cầu tư vấn có số đỏ.', [
@@ -277,6 +278,7 @@
     openapp: { name: 'Thanh trên: nút Mở app' },
     help: { name: 'Thanh trên: nút xem lại hướng dẫn' },
     savebar: { name: 'Thanh Lưu thay đổi (chỉ hiện khi có thay đổi)' },
+    'dash-todo': { name: 'Tổng quan: Đang chờ xử lý' },
     'dash-stats': { name: 'Tổng quan: các ô số liệu' },
     'dash-draft': { name: 'Tổng quan: Thay đổi chưa xuất bản' },
     'dash-quick': { name: 'Tổng quan: Đi nhanh tới' },

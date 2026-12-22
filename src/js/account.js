@@ -80,7 +80,7 @@
      (đồng; 0 = miễn phí; để trống = giữ giá thường. Mặc định để trống: bật Early bird mà quên điền giá thì không thành tặng miễn phí; cả hai ô trống = không có ưu đãi, dải không hiện). Không áp cho gói có Mentor, gia hạn, nâng cấp.
      Trước giờ bắt đầu và sau khi hết giờ thì không hiện, không giảm. Website giới thiệu đọc đúng cấu hình này.
      start: năm-tháng-ngày giờ:phút theo giờ Việt Nam (vd. 2026-12-15 20:00). {gia} = giá Khóa lẻ, {giatb} = giá Trọn bộ, {gio} = số giờ. Sửa trong admin: Bán hàng › Early bird. */
-  A.EARLY = { on: false, start: '', hours: 48, price: '', priceFull: '', label: 'Early bird', title: 'Giá ưu đãi trong {gio} giờ', text: 'Khóa lẻ còn {gia} và cả lộ trình còn {giatb}. Sau thời gian này, giá trở lại như bình thường.', moPct: '', textMo: 'Các gói tháng được giảm thêm {pt}%. Sau thời gian này, giá trở lại như bình thường.', btnMo: 'Chọn lộ trình', btn: 'Chọn khóa ngay' };
+  A.EARLY = { on: false, start: '', hours: 48, price: '', priceFull: '', label: 'Early bird', title: 'Giá ưu đãi trong {gio} giờ', text: 'Khóa lẻ còn {gia}, cả lộ trình còn {giatb}. Sau thời gian này, giá trở lại như bình thường.', moPct: '', textMo: 'Các gói tháng được giảm thêm {pt}%. Sau thời gian này, giá trở lại như bình thường.', btnMo: 'Chọn lộ trình', btn: 'Chọn khóa ngay' };
   A.earlyStart = (s) => { const m = String(s || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?$/); return m ? Date.parse(`${m[1]}-${m[2]}-${m[3]}T${String(m[4] || 0).padStart(2, '0')}:${m[5] || '00'}:00+07:00`) : NaN; };
   /* Đọc ô giá Early bird: trống (kể cả chỉ có dấu cách) = null = giữ giá thường; chữ có dấu chấm, phẩy, "đ" (1.990.000đ) lấy phần số */
   A.ebNum = (x) => { if (x == null) return null; if (typeof x === 'number') return isNaN(x) ? null : Math.max(0, Math.round(x)); const d = String(x).replace(/[^\d]/g, ''); return d === '' ? null : +d; };
@@ -340,10 +340,10 @@
     return `<div class="mq-chips">${L.map((x) => `<span class="mq-chip${x.warn ? ' warn' : ''}" title="${String(x.sub).replace(/"/g, '&quot;')}"><b>${x.name.replace(/^Mentor /, '').replace(/^k/, 'K').replace(/^t/, 'T')}</b> · ${val(x)}${x.act || ''}</span>`).join('')}</div>`;
   };
   /* Lưới ô thời hạn: số cột theo số ô và bề ngang khung (5 ô: 5 cột khi rộng, 3 + 2 khi vừa) để không còn một ô nằm lẻ ở hàng cuối */
-  const limsGrid = () => { const L = limits(), n = L.length, w = n <= 5 ? n : n % 4 === 0 || n % 4 === 3 ? 4 : 3, m = n <= 3 ? n : n === 4 ? 2 : n <= 6 ? 3 : 4; return `<div class="lims-w"><div class="lims" style="--cols:${w};--cols-m:${m}">${L.map(limitRow).join('')}</div></div>`; };
+  const limsGrid = (own) => { const L = limits().filter((x) => !own || !x.muted), /* own: Trang chủ của người đã có khóa chỉ hiện thứ đang có */ n = L.length, w = n <= 5 ? n : n % 4 === 0 || n % 4 === 3 ? 4 : 3, m = n <= 3 ? n : n === 4 ? 2 : n <= 6 ? 3 : 4; return `<div class="lims-w"><div class="lims" style="--cols:${w};--cols-m:${m}">${L.map(limitRow).join('')}</div></div>`; };
   /* Thẻ trên Trang chủ */
-  A.accountCard = () => `<section class="card pad acc-card"><div class="row acc-top"><div class="eyebrow">Thời hạn của bạn</div><button class="acc-plus" data-renew aria-label="Mua thêm: gia hạn, Mentor, Module" title="Mua thêm">${plusSvg(20)}</button></div>
-      ${A.expiryNote()}${limsGrid()}</section>`;
+  A.accountCard = () => `<section class="card pad acc-card"><div class="row acc-top"><h2 style="font-size:18px">Thời hạn của bạn</h2><button class="btn btn-sm b-o" data-renew>${plusSvg(16)} ${UT('limBuy', 'Mua thêm')}</button></div>
+      ${A.account().items.length ? '' : A.expiryNote()}${limsGrid(A.account().items.length > 0)}</section>`;
 
   /* Hồ sơ: cùng các ô thời hạn + danh sách đã sở hữu, mua ở một nút duy nhất */
   A.accountTable = () => {
@@ -354,8 +354,8 @@
       .concat(M.buys.map((x) => [x.name, 'Mua ' + A.fmtDate(x.at), 'Còn ' + M.left + '/' + M.total + ' buổi', icon.mentor(20)]))
       .concat(Object.keys(mods).filter((k) => mods[k] && A.MODULES[k]).map((k) => ['Module ' + A.MODULES[k].name, 'Mua ' + A.fmtDate(mods[k]), a.left > 0 ? 'Đã sở hữu · dùng được khi có 1 khóa còn hạn' : 'Tạm khóa · gia hạn 1 khóa để mở', icon.grid(20)]));
     return `<section class="card pad stack" id="account"><div class="row"><h2 style="font-size:18px">Tài khoản của tôi</h2><button class="btn btn-sm b-r" data-renew>${plusSvg(16)} Mua thêm</button></div>
-      ${A.expiryNote()}${limsGrid()}${Object.keys(mods).length ? `<p class="acc-rule">${A.monthsOn() ? `Mỗi kỳ thi có thời hạn riêng, tính từ ngày mua${UT('termRuleOpen', ' (khóa đang mở dần thì tính từ ngày mở đủ bài)')}. Khi bạn mua thêm, số tháng mới được cộng tiếp vào thời hạn đang có.` : `Mỗi khóa lẻ có thời hạn riêng, tính từ ngày mua khóa đó${UT('termRuleOpen', ' (khóa đang mở dần thì tính từ ngày mở đủ bài)')}. Các khóa trong Trọn bộ dùng chung một thời hạn.`} Module đã mua là của bạn vĩnh viễn và dùng được khi bạn còn ít nhất 1 khóa còn hạn.</p>` : ''}
-      <div class="acc-own">${own.map((x) => `<div class="acc-item"><span class="acc-ic" aria-hidden="true">${x[3]}</span><div><b>${esc(x[0])}</b><small>${x[1]}</small></div><span class="acc-end">${x[2]}${x[4] ? `<button class="btn btn-sm b-o acc-renew" data-renew="${x[4]}">Gia hạn</button>` : ''}</span></div>`).join('')}</div></section>`;
+      ${A.expiryNote()}${limsGrid(own.length > 0)}${own.length ? `<details class="pf-sec"><summary class="hb-row"><span class="hb-tx"><b>${UT('accMore', 'Chi tiết từng gói đã mua')}</b></span>${icon.next(16)}</summary><div class="stack pf-body">` : ''}${Object.keys(mods).length ? `<p class="acc-rule">${A.monthsOn() ? `Mỗi kỳ thi có thời hạn riêng, tính từ ngày mua${UT('termRuleOpen', ' (khóa đang mở dần thì tính từ ngày mở đủ bài)')}. Khi bạn mua thêm, số tháng mới được cộng tiếp vào thời hạn đang có.` : `Mỗi khóa lẻ có thời hạn riêng, tính từ ngày mua khóa đó${UT('termRuleOpen', ' (khóa đang mở dần thì tính từ ngày mở đủ bài)')}. Các khóa trong Trọn bộ dùng chung một thời hạn.`} Module đã mua là của bạn vĩnh viễn và dùng được khi bạn còn ít nhất 1 khóa còn hạn.</p>` : ''}
+      <div class="acc-own">${own.map((x) => `<div class="acc-item"><span class="acc-ic" aria-hidden="true">${x[3]}</span><div><b>${esc(x[0])}</b><small>${x[1]}</small></div><span class="acc-end">${x[2]}${x[4] ? `<button class="btn btn-sm b-o acc-renew" data-renew="${x[4]}">Gia hạn</button>` : ''}</span></div>`).join('')}</div>${own.length ? '</div></details>' : ''}</section>`;
   };
 
   /* Yêu cầu tư vấn (lựa chọn "Hỏi tư vấn trước" trong hộp Mua thêm). Bản demo lưu trên trình duyệt (localStorage 'itts-consults'),

@@ -64,10 +64,11 @@
   const pull = (quiet) => { if (guest() || A.PV || !api() || Date.now() - lastMy < 30000) return; lastMy = Date.now(); const s0 = seq;
     send('my', { uid: A.mq.uid() }).then((r) => { if (!r.ok || !Array.isArray(r.list)) return; if (s0 !== seq || busy) { lastMy = 0; return setTimeout(() => pull(quiet), 1500); } const old = mem().l, l = {}; let nw = null; r.list.forEach((x) => { const k = key(x.sid, x.tid); l[k] = x; const o = old[k]; if (o && x.k === 't' && x.gat && x.gat !== o.gat) nw = x; });
       const same = JSON.stringify(old) === JSON.stringify(l); st().hw = { at: Date.now(), l }; A.store.save();
-      if (!same) { if (typing()) document.getElementById('hw-box').addEventListener('focusout', () => setTimeout(() => { if (!busy) redraw(); }, 400), { once: true }); else redraw(); } /* đang gõ thì chờ rời ô, không thay ô nhập dưới tay */
+      if (!same) { if (typing()) document.getElementById('hw-box').addEventListener('focusout', () => setTimeout(() => { if (!busy) redraw(); }, 400), { once: true }); else redraw(); if (/^#\/bai-giao$/.test(location.hash)) A.rerenderView(); } /* đang gõ thì chờ rời ô, không thay ô nhập dưới tay */
       if (nw && !(quiet && cur && document.getElementById('hw-box'))) A.toast(tx(nw.again ? 'againNew' : 'gradedNew', { ten: nw.tt }), { type: 'ok', sticky: true, key: 'hw', action: { label: tx('view'), fn: () => hw.go(nw.sid) } }); }); };
   hw.go = (sid) => { const S = A.findSession(sid); if (!S) return; A.store.lesson(sid).part = S.parts.length; A.store.save(); const u = A.url.lesson(sid, S.parts.length); if (location.hash === u) A.rerenderView(); else location.hash = u; setTimeout(() => { const b = document.getElementById('hw-box'); if (b) b.scrollIntoView({ block: 'start' }); }, 500); };
   hw.card = (S) => { if (!has(S)) return ''; cur = S; setTimeout(pull, 0, true); return `<section class="card pad stack hw" id="hw-box" data-tour-at="homework">${inner(S)}</section>`; };
+  hw.rec = rec; hw.pull = pull; /* trang Bài thầy giao (views/hub.js) */
   /* Dòng trạng thái ở mục lục buổi học */
   hw.nav = (S) => { if (!has(S)) return ''; const D = docs(S), T = tasks(S), X = T.map((t) => rec(S.id, t.id)); if (X.some((x) => x && x.again)) return tx('navAgain'); if (T.length) return X.every((x) => x && x.gat) ? tx('navDone') : tx('nav', { n: X.filter(Boolean).length, t: T.length }); return tx('navDocs', { n: D.filter((d) => rec(S.id, d.id)).length, t: D.length }); };
 

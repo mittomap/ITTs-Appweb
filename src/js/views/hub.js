@@ -1,0 +1,65 @@
+/* Lối đi chung của học viên (22/12/2026, anh: "UX tệ, kiểm toàn diện"): việc cần làm gom về một chỗ, tìm thấy trong 1-2 lần bấm.
+   - A.wrongTabs(cur, cid): thanh chọn ba Sổ câu sai (Buổi học, Luyện tập, Thi thử), dùng ở mistakes.js và wbook.js.
+   - A.todoTiles(): ô "việc của bạn" ở Trang chủ (câu sai, bài thầy giao), chỉ hiện khi có việc.
+   - #/bai-giao: tài liệu và bài thầy giao của mọi buổi; bấm một dòng là tới đúng chỗ nộp trong buổi (A.hw.go).
+   - A.helpSheet(), A.moreSheet(): hộp Trợ giúp (nút ?) và hộp Thêm (thanh dưới điện thoại).
+   Chữ: UI_TEXT hb* (admin › Chữ trên app). */
+(function (A) {
+  if (window.ITTS_ADMIN) return;
+  const { esc, icon } = A, T = (k, v) => esc(A.uiTx(k, v)), guest = () => !!(A.auth && A.auth.guest);
+
+  /* ---------- Sổ câu sai ---------- */
+  const booksOf = () => (A.COURSES || []).filter((c) => A.sessionsOf(c.id).some((S) => A.mistakes.items(S).length));
+  const lessonBook = (cid) => { const L = booksOf(), my = A.myCourse() || A.MAIN_COURSE, c = L.find((x) => x.id === cid) || L.find((x) => x.id === my) || L[0]; return { cid: c ? c.id : cid || my, n: L.reduce((n, x) => n + A.mistakes.total(x.id), 0), all: L }; };
+  A.wrongBooks = (cid) => { const B = lessonBook(cid); return [['l', T('hbWrongL'), A.url.mistakes(B.cid), B.n], ['p', T('hbWrongP'), A.url.practiceWrong(), A.wbook.count('p')], ['m', T('hbWrongM'), A.url.mockWrong(), A.wbook.count('m')]]; };
+  A.wrongTabs = (cur, cid) => { const C = cur === 'l' ? booksOf() : [];
+    return `<nav class="sh-seg ws-books" aria-label="${T('hbWrongAria')}">${A.wrongBooks(cid).map((b) => `<a href="${b[2]}"${b[0] === cur ? ' aria-current="page"' : ''}>${b[1]}${b[3] ? ` <i>${b[3]}</i>` : ''}</a>`).join('')}</nav>${C.length > 1 ? `<div class="ws-f">${C.map((c) => `<a class="ws-chip" href="${A.url.mistakes(c.id)}" aria-pressed="${c.id === cid}">${esc(A.courseName(c))} <i>${A.mistakes.total(c.id)}</i></a>`).join('')}</div>` : ''}`; };
+  /* Sổ có nhiều câu còn sai nhất: lối vào từ Trang chủ, hộp Thêm */
+  const wrongTop = () => { const B = A.wrongBooks(), n = B.reduce((x, b) => x + b[3], 0); return { n, url: B.slice().sort((a, b) => b[3] - a[3])[0][2] }; };
+
+  /* ---------- Bài thầy giao, tài liệu ---------- */
+  const rows = () => { const out = { docs: [], tasks: [] }; if (!A.hw || guest()) return out;
+    A.COURSES.filter((c) => A.courseAccess(c.id) === 'on').forEach((c) => A.sessionsOf(c.id).forEach((S) => { if (!A.hw.has(S)) return;
+      const on = A.sessionStats(S).started; /* buổi chưa học thì bài chưa tới lượt, không giục */
+      A.hw.tasks(S).forEach((t) => { const x = A.hw.rec(S.id, t.id); if (x || on) out.tasks.push({ c, S, t, x, st: A.hw.state(x) }); });
+      A.hw.docs(S).forEach((d) => { const x = A.hw.rec(S.id, d.id); if (x || on) out.docs.push({ c, S, t: d, x }); }); }));
+    return out; };
+  const G = [['again', 'todo'], ['sent'], ['done']], GN = ['hbHwTodo', 'hbHwSent', 'hbHwDone'];
+  A.hwSum = () => { const R = rows(), n = (L) => R.tasks.filter((r) => L.includes(r.st[0])).length; return { any: R.tasks.length + R.docs.length > 0, todo: n(G[0]), again: n(['again']), sent: n(G[1]), done: n(G[2]) }; };
+  const hwText = (s) => (s.again ? T('hbHwAgain', { n: s.again }) : s.todo ? T('hbHwN', { n: s.todo }) : s.sent ? T('hbHwWait', { n: s.sent }) : s.done ? T('hbHwAll') : T('hbHwDocs'));
+  A.views.homework = () => ({
+    title: A.uiTx('hbHwT'), edit: () => '#/chu-giao-dien',
+    html() {
+      if (!A.sessionsFull()) { const own = A.COURSES.find((c) => c.owned && !A.sessionsFull(c.id)), h = own && A.sessionsWait(own.id); if (h) return h; }
+      setTimeout(() => A.hw.pull(true), 0);
+      const R = rows(), many = new Set(R.tasks.concat(R.docs).map((r) => r.c.id)).size > 1, where = (r) => `${many ? esc(A.courseName(r.c)) + ' · ' : ''}Buổi ${r.S.no} · ${esc(r.S.title)}`;
+      const row = (r, right, ic) => `<button type="button" class="hb-row" data-hbhw="${esc(r.S.id)}"><span class="hw-ic" aria-hidden="true">${ic}</span><span class="hb-tx"><b>${esc(r.t.name)}</b><small>${where(r)}</small></span>${right}${icon.next(16)}</button>`;
+      const sec = (t, L) => (L.length ? `<section class="stack hb-g"><h3 class="pg-h3">${t} <small class="muted">${L.length}</small></h3><div class="hb-l">${L.join('')}</div></section>` : '');
+      const score = (x) => (x && x.gat && x.sc != null ? `<b class="hb-sc">${esc(A.hw.num(x.sc))}/${esc(A.hw.num(x.max))}</b>` : '');
+      if (!R.tasks.length && !R.docs.length) return `<div class="card empty">${A.cam('happy', 72)}<p class="muted">${T('hbHwNone')}</p><a class="btn b-r" href="${A.heroCta().href}">${esc(A.heroCta().btn)}</a></div>`;
+      return `${A.pageHead({ mood: 'happy', title: T('hbHwT'), sub: T('hbHwS') })}<div class="card pad stack">
+        ${G.map((g, i) => sec(T(GN[i]), R.tasks.filter((r) => g.includes(r.st[0])).sort((a, b) => g.indexOf(a.st[0]) - g.indexOf(b.st[0])).map((r) => row(r, score(r.x) || A.hw.tag(r.st), icon.pen(18))))).join('')}
+        ${sec(esc(A.hw.tx('docs')), R.docs.map((r) => row(r, A.hw.tag(r.x ? ['', 'grn', A.hw.tx('docGot')] : ['', 'amb', A.hw.tx('docTodo')]), icon.book(18))))}</div>`;
+    },
+    onClick(b) { if (b.dataset.hbhw) A.hw.go(b.dataset.hbhw); }
+  });
+
+  /* ---------- Trang chủ: việc của bạn ---------- */
+  A.todoTiles = (mentor) => { if (guest()) return ''; /* mentor: ô Hỏi Mentor (A.homeMentor) nằm chung hàng */ const W = wrongTop(), H = A.hwSum(), L = [];
+    if (H.todo || H.sent) L.push(['#/bai-giao', 'pen', T('hbHwT'), hwText(H)]);
+    if (W.n) L.push([W.url, 'redo', T('hbWrongT'), T('hbWrongN', { n: W.n })]);
+    return L.length || mentor ? `<div class="f-open-g hb-todo">${L.map((x) => `<a class="card gt-s hm-m" href="${x[0]}"><span class="gt-s-ic">${icon[x[1]](20)}</span><span><b>${x[2]}</b><small>${x[3]}</small></span>${icon.next(16)}</a>`).join('')}${mentor || ''}</div>` : ''; };
+
+  /* ---------- Hộp Trợ giúp, hộp Thêm ---------- */
+  const item = (href, ic, t, s, x) => `<${href ? 'a' : 'button type="button"'} class="hb-row" ${href ? `href="${esc(href)}"${/^https/.test(href) ? ' target="_blank" rel="noopener"' : ''}` : ''} data-dlg="${x || 0}"><span class="hw-ic" aria-hidden="true">${ic}</span><span class="hb-tx"><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${icon.next(16)}</${href ? 'a' : 'button'}>`;
+  const sheet = (title, L) => A.dialog({ title, cls: 'dlg-hub', html: `<div class="hb-l">${L.filter(Boolean).join('')}</div>` });
+  const contactRows = () => { const C = A.contact(), tel = String(C.hotline || '').replace(/[^\d+]/g, ''), z = String(C.zalo || '').replace(/\D/g, '');
+    return [z ? item('', icon.chat(18), T('hbZalo'), esc(C.zalo), 'zalo') : '', tel ? item('tel:' + tel, icon.phone ? icon.phone(18) : icon.user(18), T('hbCall'), esc(C.hotline)) : '']; };
+  A.helpSheet = () => { const ttl = document.title.split(' – ')[0].split(' · ')[0];
+    return sheet(T('hbHelpT'), [item('', icon.play(18), T(A.tourHere() ? 'hbHelpTour' : 'hbHelpTourA'), T('hbHelpTourS'), 'tour'), item('#/so-tay', icon.guide(18), T('hbHelpBook'), T('hbHelpBookS')), guest() || (A.MENTOR_ROOM && A.MENTOR_ROOM.on === false) ? '' : item('#/hoi-mentor', icon.mentor(18), T('hbHelpMentor'), T('hbHelpMentorS'))].concat(contactRows()))
+      .then((v) => { if (v === 'tour') A.tour(); else if (v === 'zalo') A.zaloGo(A.uiTx('hbZaloTopic'), [A.uiTx('hbZaloPage', { trang: ttl })]); }); };
+  A.moreSheet = () => { const W = wrongTop(), H = A.hwSum(), M = !(A.MENTOR_ROOM && A.MENTOR_ROOM.on === false), n = (x) => (x ? `<i class="ws-badge">${x}</i>` : '');
+    return sheet(T('hbMore'), [H.any ? item('#/bai-giao', icon.pen(18), T('hbHwT') + n(H.todo), hwText(H)) : '', item(W.url, icon.redo(18), T('hbWrongT') + n(W.n), T('hbWrongS')), item('#/tien-do', icon.chart(18), T('hbProg'), T('hbProgS')), M ? item('#/hoi-mentor', icon.mentor(18), T('hbHelpMentor'), T('hbHelpMentorS')) : '',
+      item('#/module', icon.grid(18), T('hbMod'), T('hbModS')), item('#/dang-ky-thi', icon.reg(18), T('hbReg'), T('hbRegS')), item('#/ho-so', icon.user(18), T('hbProf'), T('hbProfS')), item('', icon.help ? icon.help(18) : icon.guide(18), T('hbHelpT'), T('hbHelpS'), 'help')]).then((v) => { if (v === 'help') A.helpSheet(); }); };
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-hub]'); if (!b) return; e.preventDefault(); e.stopPropagation(); A[b.dataset.hub === 'more' ? 'moreSheet' : 'helpSheet'](); }, true);
+})(window.App);

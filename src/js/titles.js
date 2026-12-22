@@ -147,6 +147,7 @@
     return `<section class="card pad stack tt-pcard"><div class="row" style="gap:12px"><div><h2 style="font-size:18px">Danh hiệu</h2><p class="muted" style="font-size:14px">${got.length ? `Đã sưu tầm ${got.length}/${L.length} danh hiệu. Bạn chọn một danh hiệu trong bộ sưu tập để đeo cạnh tên nhé.` : 'Bạn chưa có danh hiệu nào. Khi học xong một buổi, xong chặng hay đạt điểm thi thử, bạn sẽ nhận được danh hiệu.'}</p></div><a class="btn b-o btn-sm" href="${A.url.titles()}">${icon.award(16)} Xem bộ sưu tập</a></div>
       <div class="tt-row">${L.slice().sort((a, b) => (T.got[b.id] ? 1 : 0) - (T.got[a.id] ? 1 : 0)).slice(0, 6).map((t) => medal(t, 48, !T.got[t.id])).join('')}</div></section>`;
   };
+  const count = () => { const L = shown(), T = init(); return { n: L.filter((t) => T.got[t.id]).length, tong: L.length }; };
   /* Gợi ý trên thẻ khóa: khóa đã đi được từ mốc (Quy tắc học › titleHint, mặc định 80%) thì nhắc danh hiệu sắp nhận */
   const hint = (cid) => {
     const c = A.findCourse(cid); if (!c || !A.courseHasLessons(c)) return '';
@@ -159,7 +160,7 @@
 
   /* Có danh hiệu đủ điều kiện mà chưa nhận (chưa ghi nhận gì) */
   const pending = () => { const T = st(); return !!T && list().some((t) => !T.got[t.id] && prog(t).ok); };
-  A.titles = { pending, list, prog, how, sync, check, show, chip, profileCard, hint, medal, worn };
+  A.titles = { count, pending, list, prog, how, sync, check, show, chip, profileCard, hint, medal, worn };
 
   /* Trang Danh hiệu */
   A.views.titles = () => ({

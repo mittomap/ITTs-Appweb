@@ -22,7 +22,7 @@ dev.html              App học viên nạp từng file nguồn; thứ tự <scr
 admin.html            Trang quản trị (nạp bản đóng gói app + src/admin/*)
 content-data.js       Nội dung đã xuất bản từ admin (window.ITTS_CONTENT). {} = dùng nội dung gốc trong code
 version.json          Số phiên bản hiện tại, app đọc để nhắc tải lại
-dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ các bản trong 6 giờ gần nhất, ít nhất 12 bản); app-<V>.js đủ nội dung, dùng cho admin
+dist/app-<V>.js|css   Bản đóng gói theo phiên bản (giữ các bản trong 1 giờ gần nhất, ít nhất 12 bản); app-<V>.js đủ nội dung, dùng cho admin
 dist/hv-<V>.js        Gói của app học viên (index.html): nội dung buổi các khóa phụ chỉ có khung
 dist/bai-<V>.js       Nội dung buổi đầy đủ của các khóa phụ, app tải sau khi trang đầu đã hiện (src/js/sessionsload.js)
 assets/               Logo, favicon
@@ -61,7 +61,7 @@ Script làm:
    Cho app học viên: `scripts/split-sessions.js` tách nội dung buổi của các khóa phụ (mọi `data/sessions-*.js` không đụng tới khóa chính) thành khung buổi nằm trong `dist/hv-<V>.js` và nội dung đầy đủ `dist/bai-<V>.js`. App vẽ trang đầu bằng khung (tên buổi, số trang, loại trang: đủ cho danh sách buổi, phần trăm, mở khóa, đếm câu sai), tải ngầm `bai` khi rảnh; vào học buổi hay Sổ câu sai của khóa phụ trước khi tải xong thì hiện màn chờ "Đang mở bài học…" (chữ ở `UI_TEXT.lessonLoading`, `lessonLoadFail`, `lessonLoadRetry`). Khóa nào admin đã xuất bản nội dung riêng thì giữ bản của admin. Gói đầu từ 1,47 MB xuống khoảng 0,67 MB (nén gzip). `index.html` có màn mở app (logo) hiện ngay khi trang vừa tải.
 3. Sinh `index.html` từ `dev.html` (chỉ nạp 1 JS + 1 CSS, có `onerror` tự tải lại một lần nếu file đóng gói không tồn tại).
 4. Ghi `version.json`.
-5. Xóa bản đóng gói (app, hv, bai, css, kể cả file mồ côi) cũ hơn 6 giờ (luôn giữ ít nhất 12 bản) để trang HTML cũ còn trong bộ nhớ đệm (Pages đệm 10 phút) vẫn tìm thấy file; `git add -A dist/` đưa cả việc xóa vào git. Trước 17/12/2026 giữ 2 ngày làm `dist/` lên 1841 file, 5,3 GB (giới hạn GitHub Pages 1 GB).
+5. Xóa bản đóng gói (app, hv, bai, css, kể cả file mồ côi) cũ hơn 1 giờ (luôn giữ ít nhất 12 bản) để trang HTML cũ còn trong bộ nhớ đệm (Pages đệm 10 phút) vẫn tìm thấy file; `git add -A dist/` đưa cả việc xóa vào git. Trước 17/12/2026 giữ 2 ngày làm `dist/` lên 1841 file, 5,3 GB (giới hạn GitHub Pages 1 GB).
 
 Tên file mang số phiên bản để không trình duyệt / CDN nào dùng lại bản cũ (chỉ thêm `?v=` là chưa đủ). Commit cả thư mục `dist/` sau khi build.
 
@@ -82,6 +82,7 @@ node scripts/tvideo-test.js        # khi sửa video tương tác TOEIC (tvideo.
 node scripts/qt-them-test.js       # khi sửa 8 dạng câu thêm (src/js/qt-them.js, src/admin/qt-them.js): học viên + trình soạn, ~40 giây; smoke-test tự gọi
 node scripts/cover-test.js         # khi sửa thẻ khóa / ảnh bìa
 node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ảnh ở /tmp/shots)
+node scripts/ux-test.js            # việc chính ở màn đầu, không trang cụt, không mất bài dở (~20 giây; smoke-test tự gọi)
 node scripts/muc-tieu-test.js      # khi sửa mục tiêu, trang chọn lộ trình, Lộ trình, nhóm đề (~10 giây)
 node scripts/cau-chu-test.js      # khi sửa chữ (dưới 2 giây; smoke-test tự gọi)
 node scripts/chu-cu.js origin/main # sau khi đổi chữ mặc định trong src/, trước build: bản nháp cũ đổi theo
@@ -271,7 +272,7 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 - Đổi khung giờ (chỉ dùng để ghi Trong giờ / Ngoài giờ), ngày trực, tên Phòng 1 và Phòng 2, thời lượng mỗi lượt, số giây chờ, số lần gọi: Mentor › Khung giờ & phòng, rồi xuất bản. Phòng mở khi có Mentor bấm Vào trực; tên Mentor là tên tài khoản Mentor.
 - Mentor theo buổi tính theo ngày: lượt vào phòng đầu tiên trong ngày trừ 1 buổi. Có sai sót (Zoom lỗi, mentor vắng, trừ nhầm): Điều hành buổi › Lượt đã gặp và cộng bù › Cộng bù, ghi lý do và người cộng.
 - **Máy chủ Apps Script tự triển khai, không giao việc này cho anh hay dev:** mỗi lần đẩy main có `scripts/apps-script/mentor.gs` mới, GitHub Action `.github/workflows/apps-script.yml` tự gộp vào dự án Apps Script và triển khai lại đúng bản của link /exec (xem docs/08 mục tự cập nhật). Thread chỉ cần đẩy main rồi xem lượt chạy Action (`gh api repos/mittomap/ITTs-Appweb/actions/workflows/apps-script.yml/runs`) báo success và log có "Cập nhật mentor.gs". Thử logic máy chủ không cần Google: chạy mentor.gs trong Node với bộ giả lập (dòng dưới).
-- **Đơn chuyển khoản QR (22/12/2026):** máy chủ là `scripts/apps-script/order.gs` (cùng dự án Apps Script với `mentor.gs`, tab Sheet "Don hang", workflow tự đưa lên). Bật: admin › Bán hàng › Thanh toán điền Mã ngân hàng (mã VietQR, vd `VCB`, `MB`), Số tài khoản, Tên chủ tài khoản; link máy chủ Mentor đã có. Hằng ngày: admin › Bán hàng › Đơn chuyển khoản (mật khẩu Mentor) → đối chiếu sao kê đúng **số tiền và nội dung** (mã đơn) → **Đã nhận tiền**; chuyển nhầm, thiếu tiền → **Hủy đơn** rồi liên hệ học viên. Đơn đã xác nhận không hủy được (app học viên đã mở khóa). Học viên đổi máy trước khi được xác nhận: nhận mã đơn qua Zalo, nhân viên mở bằng mã kích hoạt như cũ. Kiểm: `node scripts/order-test.js`.
+- **Đơn chuyển khoản QR (22/12/2026):** máy chủ là `scripts/apps-script/order.gs` (cùng dự án Apps Script với `mentor.gs`, tab Sheet "Don hang", workflow tự đưa lên). Bật: admin › Bán hàng › Thanh toán điền Mã ngân hàng (mã VietQR, vd `VCB`, `MB`), Số tài khoản, Tên chủ tài khoản; link máy chủ Mentor đã có. Hằng ngày: admin › Việc cần xử lý › Đơn chuyển khoản (mật khẩu Mentor) → đối chiếu sao kê đúng **số tiền và nội dung** (mã đơn) → **Đã nhận tiền**; chuyển nhầm, thiếu tiền → **Hủy đơn** rồi liên hệ học viên. Đơn đã xác nhận không hủy được (app học viên đã mở khóa). Học viên đổi máy trước khi được xác nhận: nhận mã đơn qua Zalo, nhân viên mở bằng mã kích hoạt như cũ. Kiểm: `node scripts/order-test.js`.
 - Chạy thử Zoom thật: làm theo [08 Hướng dẫn nối Zoom chạy thử](08-huong-dan-noi-zoom-chay-thu.md) (Script Properties, file mentor.gs, triển khai Phiên bản mới giữ link /exec, điền link vào admin, nhập mật khẩu Mentor).
 - Dev thử máy chủ Apps Script không cần Google: chạy `mentor.gs` trong Node với bộ giả lập PropertiesService, CacheService, SpreadsheetApp, Utilities, ContentService (mỗi dịch vụ vài dòng), trỏ `MENTOR_ROOM.api` tới `http://localhost:<cổng>` (app chấp nhận localhost để thử).
 - Đổi chữ trên trang Hỏi Mentor, hộp Hỏi Mentor câu này, hộp báo đến lượt, ô kiểm tra mic/camera: Mentor › Khung giờ & phòng › Chữ trên trang Hỏi Mentor (bấm để mở, mỗi dòng có nhãn nói chữ đó hiện ở đâu; giữ nguyên `{n}`, `{time}`, `{room}`... vì app tự điền). Chữ trên nút hỏi trong bài: `qBtn`; gợi ý trong ô hỏi nhanh: `qPh`; lời mời mua gói trong hộp hỏi: `qBuy`; số câu hỏi thử cho người chưa có gói trả phí (tính cả Hỏi thêm): `freeAsks`; hạn dùng buổi Mentor: `validMonths` (tháng). Hoặc bật Sửa trực tiếp tại giao diện rồi bấm "Sửa" trên hộp hỏi.
