@@ -1266,7 +1266,7 @@
     course(cid) {
       const ses = sessionsOf(cid) || [], rows = (W.SYLLABUS[cid] || []);
       const pr = (W.PRACTICE || []).map((t, i) => [t, i]).filter(([t]) => courseOfT(t) === cid), mk = (W.MOCKS || []).map((t, i) => [t, i]).filter(([t]) => courseOfT(t) === cid);
-      return { total: Math.max(rows.length, ses.length), done: ses.filter(Boolean).length, href: H.k(cid), practice: pr.map(([t, i]) => ({ title: t.title || t.id || 'Đề ' + (i + 1), skill: SKN[t.skill] || t.skill || '', href: H.l(t.skill, i) })), mocks: mk.map(([t, i]) => ({ title: t.title || 'Đề ' + (t.no || i + 1), href: H.t(i) })) };
+      return { list: Array.from({ length: Math.max(rows.length, ses.length) }, (_, i) => ({ no: (rows[i] || [])[0] || (ses[i] || {}).no || i + 1, title: (rows[i] || [])[1] || (ses[i] || {}).title || '', done: !!ses[i], href: H.k(cid, i) })), total: Math.max(rows.length, ses.length), done: ses.filter(Boolean).length, href: H.k(cid), practice: pr.map(([t, i]) => ({ title: t.title || t.id || 'Đề ' + (i + 1), skill: SKN[t.skill] || t.skill || '', href: H.l(t.skill, i) })), mocks: mk.map(([t, i]) => ({ title: t.title || 'Đề ' + (t.no || i + 1), href: H.t(i) })) };
     },
     blockPublish(btn) {
       const L = errors();

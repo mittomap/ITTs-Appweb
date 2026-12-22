@@ -56,15 +56,15 @@
       return `<div class="card v-list" data-pgl="vocab">${P.rows.map(row).join('')}</div>${P.html}`;
     }
     return {
-      title: 'Sổ tay từ vựng', edit: () => '#/tu-theo-chu-de',
+      title: 'Sổ tay từ vựng', crumb: ['#/module/tu-vung', 'Bộ sưu tập từ vựng'], edit: () => '#/tu-theo-chu-de',
       html() {
         const all = A.vocabList(), k = all.filter((v) => known()[v.w]).length, pct = all.length ? Math.round(k / all.length * 100) : 0;
-        return `${A.vcrumb([['Module khác', '#/module'], ['Bộ sưu tập từ vựng', '#/module/tu-vung'], ['Sổ tay của tôi']])}${A.pageHead({ lead: `<div class="ring" style="--p:${pct}"><span>${pct}%</span></div>`, eyebrow: 'Từ vựng của bạn', title: `${k}/${all.length} từ đã thuộc`, sub: 'Đây là từ trong các buổi học và các chủ đề hay gặp trong đề. Bạn bấm loa để nghe và đánh dấu từ đã thuộc để ôn phần còn lại.' })}
-          ${A.mistakes ? (() => { const [, , to, w] = A.wrongBooks()[0]; return `<a class="card ws-nudge ws-nb" href="${to}"><span class="ico">${icon.redo(20)}</span><div><b>Sổ câu sai${w ? ` · còn ${w} câu` : ''}</b><p class="muted">Những câu bạn đã làm sai trong các buổi học, kèm đáp án đúng và giải thích. Bạn lọc được theo buổi và kỹ năng.</p></div><span class="btn btn-sm b-o">Mở sổ ${icon.next(14)}</span></a>`; })() : ''}
+        return `${A.pageHead({ lead: `<div class="ring" style="--p:${pct}"><span>${pct}%</span></div>`, eyebrow: 'Từ vựng của bạn', title: `${k}/${all.length} từ đã thuộc`, sub: 'Đây là từ trong các buổi học và các chủ đề hay gặp trong đề. Bạn bấm loa để nghe và đánh dấu từ đã thuộc để ôn phần còn lại.' })}
+          <div class="v-mode"><div class="sh-seg v-seg" role="tablist" aria-label="Cách xem">${[['list', 'Danh sách'], ['cards', 'Flashcard']].map((m) => `<button role="tab" data-mode="${m[0]}" aria-selected="${mode === m[0]}">${m[1]}</button>`).join('')}</div></div>
           <div class="row v-tools">
             <div class="filters" role="group" aria-label="Lọc">${[['all', 'Tất cả', all.length], ['learning', 'Đang học', all.length - k], ['known', 'Đã thuộc', k]].map((f) => `<button data-filter="${f[0]}" aria-pressed="${filter === f[0]}">${f[1]} <small>${f[2]}</small></button>`).join('')}</div>
             <div class="row" style="gap:10px"><select class="v-search v-src-sel" data-src aria-label="Nguồn từ">${['all', ...new Set(all.map(srcName))].map((x) => `<option value="${esc(x)}" ${src === x ? 'selected' : ''}>${x === 'all' ? 'Tất cả nguồn' : esc(x)}</option>`).join('')}</select><input class="v-search" data-q placeholder="Tìm từ hoặc nghĩa..." value="${esc(q)}" aria-label="Tìm từ">
-              <div class="seg">${[['list', 'Danh sách'], ['cards', 'Flashcard']].map((m) => `<button data-mode="${m[0]}" aria-pressed="${mode === m[0]}">${m[1]}</button>`).join('')}</div>${A.tts.ok ? A.tts.speedBtn() : ''}</div></div>
+              ${A.tts.ok ? A.tts.speedBtn() : ''}</div></div>
           <div id="v-body">${listHtml()}</div>`;
       },
       onClick(b) {
@@ -160,19 +160,18 @@
         <div class="cp-acts"><button class="btn b-o" data-again>Làm lại</button><button class="btn b-r" data-nextt>Bài tiếp ${icon.next(16)}</button></div></div>`;
     }
     function itemsHtml() {
-      return `${A.modBanner(MID, `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES[MID].trial} bài đầu</b> mỗi mức miễn phí. Mở khóa toàn bộ với giá ${A.money(A.MODULES[MID].price)}.</span><button class="btn btn-sm b-o combo-btn" data-buymod="${MID}">${icon.cart(16)} Mua module</button></div>`)}<div class="grid g-other">${A.copyTexts().filter((x) => x.lv === lv).map((x, i) => {
+      return `${A.modBanner(MID, `<div class="mod-trial">${icon.lock(16)}<span>Bạn đang dùng thử <b>${A.MODULES[MID].trial} bài đầu</b> mỗi mức miễn phí. Mở khóa toàn bộ với giá ${A.money(A.MODULES[MID].price)}.</span><button class="btn btn-sm b-o combo-btn" data-buymod="${MID}">${icon.cart(16)} Mua module</button></div>`)}${(() => { const C = A.copyTexts().filter((x) => x.lv === lv).map((x, i) => {
         const b = best()[how + ':' + x.id], n = (hist()[how + ':' + x.id] || []).length;
-        if (A.modLocked(MID, i)) return `<button class="card cp-item locked" data-buymod="${MID}"><span class="row"><b>${esc(x.title)}</b>${A.lockTag()}</span><small class="muted">${esc(x.sub)}</small><p>${esc(x.text.slice(0, 60))}…</p></button>`;
-        return `<button class="card cp-item" data-pick="${x.id}"><span class="row"><b>${esc(x.title)}</b>${b ? `<span class="tag t-grn">${icon.check(12)} ${b.acc}% · ${mmss(b.secs)}${n > 1 ? ` · ${n} lần` : ''}</span>` : `<span class="tag t-gray">${A.words(x.text)} từ</span>`}</span><small class="muted">${esc(x.sub)}</small><p>${esc(x.text.slice(0, 110))}${x.text.length > 110 ? '…' : ''}</p></button>`;
-      }).join('')}</div>`;
+        if (A.modLocked(MID, i)) return `<button class="card cp-item locked" data-buymod="${MID}"><span class="row"><b>${esc(x.title)}</b>${A.lockTag()}</span><small class="muted">${esc(x.sub)}</small>${MID === 'dict' ? '' : `<p>${esc(x.text.slice(0, 60))}…</p>`}</button>`;
+        return `<button class="card cp-item" data-pick="${x.id}"><span class="row"><b>${esc(x.title)}</b>${b ? `<span class="tag t-grn">${icon.check(12)} ${b.acc}% · ${mmss(b.secs)}${n > 1 ? ` · ${n} lần` : ''}</span>` : `<span class="tag t-gray">${A.words(x.text)} từ</span>`}</span><small class="muted">${esc(x.sub)}</small>${MID === 'dict' ? `<p class="cp-ear">${icon.volume(18)} ${esc(A.uiTx('cpEar'))}</p>` : `<p>${esc(x.text.slice(0, 110))}${x.text.length > 110 ? '…' : ''}</p>`}</button>`;
+      }), free = C.filter((h) => !h.includes('cp-item locked')), lk = C.filter((h) => h.includes('cp-item locked')); return `<div class="grid g-other">${free.join('')}</div>${lk.length ? `<details class="card pad cp-lock"><summary><b>${esc(A.uiTx('cpLocked', { n: lk.length }))}</b></summary><div class="grid g-other">${lk.slice(0, 30).join('')}</div></details>` : ''}`; })()}`;
     }
     return {
       guard: () => (cur && t0 && !done ? 'Bạn đang chép dở bài này. Nếu thoát ra, lượt này sẽ không được lưu.' : null),
-      title: MID === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh', edit: () => '#/bai-chep',
+      title: MID === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh', crumb: ['#/module', 'Module khác'], edit: () => '#/bai-chep',
       unmount() { stop(); },
       html() {
-        if (!cur) return `${A.pageHead({ eyebrow: `Module · ${MID === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh'}`, title: MID === 'dict' ? 'Nghe và gõ lại thật chuẩn' : 'Chép lại câu mẫu thật nhanh, thật chuẩn', sub: 'Chữ bạn gõ đúng có màu <b style="color:var(--grnI)">xanh</b>, chữ sai có màu <b class="tx-amb">vàng</b>. Đồng hồ chạy khi bạn bắt đầu gõ.' })}
-          <div class="row" style="gap:12px;align-items:center"><a class="btn btn-sm b-o" href="#/module">${icon.back()} Module khác</a><span class="muted" style="font-size:13px">${how === 'dict' ? 'Đoạn mẫu đang được ẩn. Bạn bấm Nghe rồi gõ lại những gì nghe được.' : 'Bạn nhìn đoạn mẫu và chép lại.'}</span></div>
+        if (!cur) return `${A.pageHead({ eyebrow: `Module · ${MID === 'dict' ? 'Nghe chép chính tả' : 'Luyện gõ nhanh'}`, title: MID === 'dict' ? 'Nghe và gõ lại thật chuẩn' : 'Chép lại câu mẫu thật nhanh, thật chuẩn', sub: (MID === 'dict' ? 'Bấm loa, nghe rồi gõ lại. ' : '') + 'Chữ bạn gõ đúng có màu <b style="color:var(--grnI)">xanh</b>, chữ sai có màu <b class="tx-amb">vàng</b>. Đồng hồ chạy khi bạn bắt đầu gõ.' })}
           ${statsHtml()}
           <div class="filters">${LV.map((l) => `<button data-lv="${l[0]}" aria-pressed="${lv === l[0]}">${l[1]} <small>${A.copyTexts().filter((x) => x.lv === l[0]).length}</small></button>`).join('')}</div>${itemsHtml()}`;
         const p = paint('');

@@ -1,5 +1,24 @@
 # Danh sách việc kèm theo: repo APP (itts-appweb)
 
+<!-- bang-doi-theo: hai repo giữ y hệt nhau, scripts/kiem-tra-dong-bo.js so -->
+## Quy tắc luôn giữ: đổi một nơi thì mọi nơi đổi theo (anh, 22/12/2026)
+
+Mọi nơi liên quan đổi **trong cùng một đợt làm**. Còn sót thì chưa báo xong. Trước khi báo, chạy ở repo app: `node scripts/dong-bo-test.js --chat` (soi cả app lẫn web khi hai repo đặt cạnh nhau), rồi rà tay cột cuối.
+
+| Đổi cái này | Phải xem những nơi này | Máy tự bắt | Phải tự rà |
+|---|---|---|---|
+| **Giá, số tháng, gói, số buổi** | trang Khóa học, popup, thanh toán, gia hạn, phần khách, admin Bảng giá, trợ lý bé, Sổ tay; web: trang chủ, 3 trang kỳ thi, landing, popup; phụ đề video; email, tin Zalo | giá và số buổi web khác app; giá trên trang web sai công thức | số ghi trong câu chữ, phụ đề video, bài fanpage đã hẹn |
+| **Tên gọi, cách bán** | app, admin, Cổng Mentor, tour, Sổ tay, trợ lý bé, web, Quản trị web, video, docs, bộ nhớ dự án | tên cũ có trong `TEN_CU` (`scripts/dong-bo-chung.js` repo app). Đổi tên thì thêm một dòng vào đó | nội dung anh đã sửa tay trong admin, Quản trị web; fanpage |
+| **Màn hình, nút, bố cục** | tour, Sổ tay và ảnh Sổ tay, trợ lý bé (câu chỉ đường), ảnh và clip trên web, video giới thiệu (`video/canh/`), video hướng dẫn trong app | tour chỉ vào chỗ không còn; ảnh Sổ tay, ảnh và clip web cũ hơn màn hình; cảnh video không quay lại được | câu mô tả còn đúng với màn mới không; video hướng dẫn trong app |
+| **Đường link** | nút trong app, tour, Sổ tay, trợ lý bé, web, video, email, tin Zalo, voucher và QR, trang gom link, docs. Link cũ đã gửi ra ngoài vẫn phải mở được | link chết trong app (đã đăng nhập và khách), từ web sang app, từ app sang web, trong trang gom link | QR đã in, link trong bài fanpage và quảng cáo |
+| **Nội dung bài, đề, thêm buổi** | số buổi và số đề ở app và web, đề Tổng hợp, trợ lý bé, trang giới thiệu khóa, `docs/06` | số buổi, số đề web khác app; web ghi nhiều đề hơn app có | nội dung chuyên môn, lời thoại nghe |
+| **Tài trợ thành viên** | web: trang nhận voucher, trang trưởng nhóm, Quản trị web; app: đăng nhập, kích hoạt, tài khoản; voucher, QR, video hướng dẫn, trang gom link, `docs/luong/tai-tro.md` (web), `docs/luong/afi.md` (app) | `tai-tro-test.js` (web), `afi-test.js` (app), link giữa hai bên | chữ trên voucher, tin nhắn gửi trưởng nhóm |
+| **Liên hệ** (hotline, Zalo, email, cơ sở) | admin app là gốc; web chân trang, nút gọi, landing, chính sách bảo mật; trợ lý bé, Sổ tay, email; fanpage | liên hệ web khác app; `kiem-tra-seo.js`; `kiem-tra-fanpage.js` | ảnh, video có chữ số điện thoại |
+| **Tính năng thêm, bỏ** | docs 02, 03, 04, sơ đồ tri thức, `docs/luong/`, tour, Sổ tay, trợ lý bé, web, danh sách trước khi mở bán, bộ nhớ dự án | sơ đồ tri thức nhắc file không còn | docs có tả đúng cách chạy hiện nay không |
+
+Trang gom link: `/mnt/project-files/trang-link/index.html`, sửa xong đăng lại đúng artifact cũ. Video giới thiệu tự quay lại 4:45 mỗi sáng, web tự lấy số và ảnh từ app lúc 8:00, 13:00, 20:00; cần có ngay thì chạy tay.
+<!-- /bang-doi-theo -->
+
 > Lập 17/12/2026 theo yêu cầu của anh: "đừng chờ anh nhắc mấy cái hiển nhiên cần làm để mọi thứ đồng bộ". Rút từ các lần anh phải nhắc (lịch sử commit, docs/10, docs/03, project chat).
 > **Trước khi báo xong**, thread chạy hết phần A, rồi mọi dòng ở phần B khớp với việc vừa làm. Báo cáo ghi ngắn đã làm dòng nào, dòng nào không áp dụng vì sao.
 > Web giới thiệu, Quản trị web, landing, SEO, đo lường, **fanpage**: danh sách riêng ở `docs/checklist-dong-bo.md` của repo `itts-app-web-info`. Việc ở app thường kéo theo việc ở đó (dòng "Web giới thiệu" dưới đây).
@@ -8,7 +27,7 @@
 
 **Gợi ý nhanh từ những file vừa đổi:** `node scripts/viec-kem-theo.js` (đọc `git diff` so với `origin/main`, in các dòng phần B liên quan). Chỉ là lời nhắc, vẫn đọc bảng.
 
-**Thứ tự khi việc chạm nhiều nơi:** app đẩy xong → đồng bộ web (repo web `node scripts/sync-from-app.js ../itts-appweb --chi-du-lieu`, hoặc chạy tay workflow `dong-bo-app.yml`; tự chờ thì tới 8:00 sáng hôm sau web mới đổi) → kiểm web (`kiem-tra.js`) → fanpage (`kiem-tra-fanpage.js`). Kiểm web trước khi đồng bộ thì so dữ liệu cũ với dữ liệu cũ, báo ok giả.
+**Thứ tự khi việc chạm nhiều nơi:** app đẩy xong → đồng bộ web (repo web `node scripts/sync-from-app.js ../itts-appweb --chi-du-lieu`, hoặc chạy tay workflow `dong-bo-app.yml`; tự chờ thì tới 8:00, 13:00, 20:00 web mới đổi) → kiểm web (`kiem-tra.js`) → fanpage (`kiem-tra-fanpage.js`). Kiểm web trước khi đồng bộ thì so dữ liệu cũ với dữ liệu cũ, báo ok giả.
 
 **Mẫu báo cáo** (chép vào tin báo xong):
 ```
@@ -44,6 +63,7 @@ Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì
 | **Đổi nút, đường dẫn, class ở màn có trong video giới thiệu** (tư vấn 5 câu, buổi học, đọc hiểu, thi thử và kết quả, sổ câu sai, lộ trình, video TOEIC) | Sửa kịch bản `video/canh/` của repo web cùng lúc; nội dung đổi thì video tự quay lại, không phải làm gì | repo web: `node scripts/video/dung.js ../itts-appweb` in `0 lỗi` |
 | **Cách bán, giá, gói, cách chọn số tháng, tên gọi phía bán, Early bird, nút tư vấn** | Đi hết bảng "Điểm chạm bán hàng" ở `docs/luong/ban-khoa.md` (19 dòng: trang chọn lộ trình, Mua thêm 3 tab, thanh toán, giỏ, Khóa học, trang một khóa, Trang chủ khách, học thử, Early bird, upsell, Mentor, Module, tài trợ, admin, tour, Sổ tay, web); báo cáo kèm bảng đã rà từng dòng | smoke "điểm chạm bán hàng" (chặn chữ Trọn bộ / Khóa lẻ / Fast Track / Cấp tốc và chọn tháng không dùng thanh trượt) |
 | **Giao diện, luồng học viên** (trang, thẻ, nút, popup, thông báo) | Tour (`src/js/tour.js`, `A.TOUR` trong `settings.js`; giữ `data-tour-at`), mẹo lần đầu, Sổ tay bằng ảnh (`scripts/guidebook/`, chụp lại), docs/02; chụp ảnh **máy tính + điện thoại** và tự xem tận mắt; **người duyệt độc lập** (subagent mới, chỉ nhận ảnh + code + docs/10) soát mọi loại học viên (chỉ VSTEP, chỉ APTIS, cả hai, chưa mua, hết hạn), trạng thái trống / lỗi / đang tải | smoke test (tour thiếu chỗ chỉ, chữ đè, tràn, chặn quảng cáo), `node scripts/float-audit.js` (docs/09: 0,3s/1s/3s, 5 cỡ màn, vai khách + admin) |
+| **Bố cục một màn, thêm chỗ chọn, thêm con số kết quả** | docs/10 mục 50: chọn trên, kết quả dưới, không ở góc. Màn học viên, khách, web thì mời người chấm chỉ nhìn ảnh | `node scripts/bo-cuc.js <loại>`; docs/14 mục 4 |
 | **Trang, tính năng cần tài khoản; khóa localStorage mới** (từ 18/12/2026 có khách chưa đăng nhập) | Quyết định khách thấy gì: thêm vào `GUEST_WALL` (app.js) nếu cần đăng nhập, `A.guestCan` nếu cho làm thử, ẩn nút vô nghĩa với khách; khóa localStorage riêng học viên thêm vào `USER` trong `auth.js`; docs/02 mục 14c, docs/03 mục 8b | smoke phần "đăng nhập" (vai khách bằng `sessionStorage 'itts-login'=''`), tự chụp vai khách + demo |
 | **Dữ liệu, giá, số bài thử của module** (`A.MODULES`, `VTOPICS`, `PIC_SETS`, `SHADOW`, `PHRASES`, `copyTexts`) | Khung thử ngay trên Trang chủ (`views/gtry.js` lấy bài thử đầu của từng module): mở Trang chủ khách và tài khoản chưa mua, thử từng khung; số bài ở nhãn "Dùng thử N…" khớp `trial`; chữ khung thử sửa được ở admin (`gt*`) | Playwright: Trang chủ khách VSTEP/APTIS/Chưa rõ, máy tính + điện thoại, không lỗi JS |
 | **Quyền mở đề, module, buổi theo khóa** (`A.examOn`, `A.guestCan`/`testCan`, `A.modCanBuy`, `A.sessionOpen`) | Soát đủ 6 nhóm: khách, chưa mua, chỉ VSTEP còn hạn, chỉ APTIS, cả hai, hết hạn. Mọi lối vào cùng luật: danh sách Luyện tập / Thi thử, link thẳng (`A.testWall`), Luyện nhanh và dạng câu (`A.openQs`), Kế hoạch (`plan.js`), thẻ Trang chủ, hộp Mua thêm, thanh toán. Chữ hứa quyền lợi ở app (`gTrialIncl`, `gtT*`, `fHome*`, `guestTryNote`), Sổ tay (`hoc-thu-dang-nhap`, `luyen-tap`, `thi-thu`, `module`) và web (`noi-dung.json` câu hỏi học thử, ghi chú module) | Playwright 6 nhóm ở trên, `grep -rn "mọi đề" src/` |
@@ -62,7 +82,7 @@ Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì
 | **Địa chỉ app, tên miền app** (việc tồn chuyển sang `app.thetutors.edu.vn`) | Ô `settings.appUrl` của web (CSP tự theo), link Cổng Mentor gửi Mentor, `url-test.js`, link trong bài fanpage, quảng cáo; repo web `docs/bao-tri.md` mục 7 | repo web `kiem-tra.js` (link mở app, CSP); `kiem-tra-fanpage.js` |
 | **Đổi hướng một tính năng** | Tìm và sửa **mọi chỗ còn nhắc cách cũ**: code, docs/ (02, 03, 10), tour, Sổ tay, chữ admin, web giới thiệu (README "Web luôn đi theo app", `noi-dung.json`), fanpage bài hẹn giờ | `grep -rn` theo tên cũ ở cả hai repo; ghi trong báo cáo đã tìm từ khóa nào |
 | **Anh báo lỗi / góp ý ở một chỗ** | Coi là một loại lỗi: tìm nguyên nhân gốc, rà app, admin, Cổng Mentor, web cùng loại; chuyện thiết kế thì đúc thành nguyên tắc ở docs/10; thêm kiểm tự động nếu được | báo cáo ghi rõ đã rà những đâu, sửa thêm chỗ nào |
-| **Tính năng, giao diện có trên web giới thiệu** (khóa, giá, bé, Hỏi Mentor, thi thử, sổ câu sai, học buổi...) | **Web giới thiệu**: chữ không hứa điều app không có; ảnh chụp lại từ app thật (repo web `node scripts/sync-from-app.js ../itts-appweb` bỏ `--chi-du-lieu`, hoặc chờ đồng bộ 8:00); clip `record-clips.js` nếu cảnh quay đổi; ảnh chia sẻ có `ogShot` | tìm từ khóa tính năng trong `src/noi-dung.json`, `scripts/render.js` repo web; xem ảnh `assets/img/app/` mới |
+| **Tính năng, giao diện có trên web giới thiệu** (khóa, giá, bé, Hỏi Mentor, thi thử, sổ câu sai, học buổi...) | **Web giới thiệu**: chữ không hứa điều app không có; ảnh chụp lại từ app thật (repo web `node scripts/sync-from-app.js ../itts-appweb` bỏ `--chi-du-lieu`, hoặc chờ đồng bộ 8:00, 13:00, 20:00); clip `record-clips.js` nếu cảnh quay đổi; ảnh chia sẻ có `ogShot` | tìm từ khóa tính năng trong `src/noi-dung.json`, `scripts/render.js` repo web; xem ảnh `assets/img/app/` mới |
 | **Giao diện, luồng có trong clip minh họa trên web, landing** (học buổi, sổ câu sai, luyện tập, thi thử, Hỏi Mentor...) | Quay lại clip từ app thật bằng script của repo web (`scripts/record-clips.js`, hoặc script quay clip mới khi có; clip ngắn, tự lặp, không tiếng, nhẹ), kiểm clip trên máy tính + điện thoại; route, class script bấm đổi thì sửa script cùng lúc | xem clip mới trong `assets/video/` của repo web; `kiem-tra.js` |
 | **Biến dữ liệu, route, class mà web đọc** (`A.COURSES`, `APP_PLANS`, `EARLY`, `CONTACT`, `CONSULT`, `BUDDIES`, `*_FORMAT`, `#/luyen-tap/doc/<đề>/khong-bam-gio`, `.adm-menu`, `.chip-adm`, `.tutor-fab`, `src/admin/admin.css`) | Sửa `scripts/sync-from-app.js` / `record-clips.js` / `og-image.js` bên repo web cùng lúc (docs/luong/lien-ket-web.md) | repo web: `node scripts/sync-from-app.js ../itts-appweb --chi-du-lieu` rồi `node scripts/build.js && node scripts/kiem-tra.js` |
 | **Thêm, bỏ, đổi tên file, thư mục, trang, mục admin, workflow** | File luồng trong `docs/luong/`, `docs/00-so-do-tri-thuc.md`, `CLAUDE.md`, `dev.html` (thứ tự `<script>`), danh sách file artifact (docs/03 mục 5) | smoke "mọi file nội bộ trang HTML trỏ tới phải có thật" |
@@ -76,7 +96,7 @@ Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì
 | **Việc cần theo dõi liên tục** (bài hẹn giờ, bình luận, trang chạy thật) | Tự đặt lịch kiểm định kỳ (`send_later` / `create_trigger`); lượt nào cũng báo, kể cả khi ổn | lịch đã tạo, ghi trong báo cáo |
 
 - **Thêm dữ liệu học viên lưu ở khóa `itts-...` mới** → thêm vào `USER` (`auth.js`) và quyết có đồng bộ không (`KEYS` ở `dong-bo.js`); dữ liệu nhạy cảm thì không; trang bảo mật của web phải nói đúng → `tk-test.js`.
-- **Thêm câu hứa cần người làm** (trả lời, xác nhận, chấm) → thêm dòng ở docs/14 mục 4: ai, biết tin bằng gì, bao lâu.
+- **Thêm câu hứa cần người làm** (trả lời, xác nhận, chấm) → thêm dòng ở docs/14 mục 5: ai, biết tin bằng gì, bao lâu.
 - **Mọi lần đổi màn, luồng** → 5 câu hỏi ở docs/14 mục 1.
 
 ## C. Kiểm tự động đang có (để biết dòng nào máy đã lo)

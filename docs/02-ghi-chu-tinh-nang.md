@@ -1257,3 +1257,14 @@ Quy trình: docs/14. Bài kiểm giữ lại: `van-hanh-test.js`, `tk-test.js`.
 ## Địa chỉ không dấu # (22/12/2026)
 
 Anh: "xem lại hệ thống link nhé, có dấu # hơi kỳ". App, trang quản trị app, Cổng Mentor đều bỏ dấu #: `…/luyen-tap/`, `…/admin/khoa-hoc/`, `…/mentor/lich-ca/`. Link cũ tự chuyển, giữ mã voucher và tham số. Dán link trang chính, khóa, đề vào Zalo, Facebook hiện tiêu đề và ảnh. Link `tu-van` mở khi đã đăng nhập thì sang tab Tư vấn đạt mục tiêu của trang Khóa học (trước đó báo Không tìm thấy). Cách làm, chỗ sửa: docs/03 mục 7.
+
+## Làm lại bố cục trang học viên, quản trị (22/12/2026, đêm)
+
+Quy tắc: docs/10 mục 50. Cách soi: docs/14 mục 4. Bài kiểm: `bo-cuc-test.js`.
+
+- **Khối mở đầu `A.hz`** ở Trang chủ, trang khóa, Lộ trình, Tiến độ, Hỏi Mentor, Đăng ký thi...: nói việc tiếp theo của chính học viên, một nút chính. Con đường các chặng `A.hzRoad`, các bước trong buổi `A.hzSteps`.
+- **Luyện tập, Thi thử:** hàng chọn kỳ thi lên trên cùng, đổi kỳ thi thì thanh lọc không xê dịch. **Luyện nhanh** vào thẳng câu 1, bỏ màn giới thiệu.
+- **Lộ trình:** hiện hôm nay và 7 ngày tới, phần còn lại gập trong "Xem toàn bộ lộ trình".
+- **Tư vấn đạt mục tiêu (`goal.js`):** chưa chọn mức cần đạt và trình độ thì cột phải chỉ mời chọn, không hiện con số tính sẵn. Số tháng và phần thêm chuyển sang cột câu hỏi (câu 8, 9), cột kết quả chỉ để xem và mua. `A.goalNeed` không tính trình độ app tạm điền là của học viên. Chữ sửa ở admin › Tư vấn đạt mục tiêu (`waitT`, `waitNow`, `waitGoal`, `waitBoth`, `planTitle`, `addTitle`).
+- **Sửa lỗi trắng trang:** Luyện nhanh, Shadowing, Câu mẫu, Nhìn tranh bị trắng khi app vẽ lại khung giữa chừng (nhận danh hiệu, đồng bộ xong). `app.js` vẽ lại ruột sau khi vẽ khung.
+- **Quản trị:** Tổng quan đưa việc cần làm lên đầu; Tài khoản Mentor, Khung giờ & phòng đưa danh sách lên trước, phần kỹ thuật gập ở cuối; Chữ giao diện: ô nào chưa có tên thì hiện nhóm và câu gốc, không hiện mã.

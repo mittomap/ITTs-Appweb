@@ -36,6 +36,10 @@ jobs:
           npm install --no-save playwright@1
           npx playwright install --with-deps chromium
 
+      # Web giới thiệu đặt cạnh để dong-bo-test.js bắt link web đang trỏ vào trang app vừa bỏ (repo web công khai)
+      - name: Lấy repo web để đối chiếu
+        run: git clone --quiet --depth 1 https://github.com/mittomap/itts-app-web-info ../itts-app-web-info || true
+
       - name: Chạy smoke test trên bản đóng gói
         run: |
           python3 scripts/may-chu.py >/dev/null 2>&1 &

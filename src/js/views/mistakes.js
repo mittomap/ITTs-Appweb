@@ -52,7 +52,7 @@
     const Q = it.q.qs || [], X = it.x && it.x.length === Q.length ? it.x : null, old = String(it.u || '').match(/\d+/g) || [];
     const bad = Q.map((q, i) => i).filter((i) => (X ? !A.qt.grade(Q[i], X[i]) : !old.length || old.includes(String(i + 1))));
     return bad.map((i) => { const q = Q[i], done = X && A.qt.done(q, X[i]), u = X ? (done ? A.qt.userText(q, X[i]) : '') : null;
-      return `<div class="ws-sub"><div class="ws-q">${i + 1}. ${esc(prompt(q))}</div>${q.s ? `<div class="ws-s">${gap(q.s)}</div>` : ''}<div class="ws-ans">${u != null ? `<span class="ws-u">${icon.x(14)} ${u ? `Bạn chọn: <s>${esc(u)}</s>` : 'Bạn bỏ trống'}</span>` : ''}<span class="ws-a">${icon.check(14)} Đáp án: <b>${esc(answerText(q))}</b></span></div>${q.ex ? `<p class="ws-ex">${esc(q.ex)}</p>` : ''}</div>`; }).join('');
+      return `<div class="ws-sub"><div class="ws-q">${i + 1}. ${esc(prompt(q))}</div>${q.s ? `<div class="ws-s">${gap(q.s)}</div>` : ''}<div class="ws-ans">${u != null ? `<span class="ws-u">${icon.x(14)} ${u ? `Bạn chọn: <s>${esc(u)}</s>` : 'Bạn bỏ trống'}</span>` : ''}</div><details class="ws-key"><summary>${esc(A.uiTx('wsKey'))}</summary><span class="ws-a">${icon.check(14)} <b>${esc(answerText(q))}</b></span>${q.ex ? `<p class="ws-ex">${esc(q.ex)}</p>` : ''}</details></div>`; }).join('');
   };
   const srcText = (q) => { const T = q.passage && q.passage.text ? q.passage.text : q.text; const L = Array.isArray(T) ? T : T ? [T] : []; return L.length ? `<details class="ws-ctx"><summary>${icon.book ? icon.book(14) : ''} Xem đoạn văn</summary><div class="ws-ctx-b">${L.map((p) => `<p>${esc(typeof p === 'string' ? p : p.t || '')}</p>`).join('')}</div></details>` : ''; };
 
@@ -62,8 +62,7 @@
     const meta = `${where === 'all' ? 'Buổi ' + S.no + ' · ' : ''}Phần ${pi + 1} · ${esc(p.name)} · Hoạt động ${gi + 1}`;
     const badge = st === 'open' ? (it.pt ? `<span class="ws-pt">${esc(A.uiTx('ptBook', { dung: it.pt[0], tong: it.pt[1] }))}</span>` : '') + (it.n > 1 ? `<span class="ws-n">Sai ${it.n} lần</span>` : '') : `<span class="ws-done">${icon.check(13)} ${st === 'got' ? 'Đã hiểu' : 'Đã làm lại đúng'}</span>`;
     const body = `<div class="ws-q">${esc(prompt(q))}</div>${q.ctx ? `<div class="ws-s">${esc(q.ctx)}</div>` : ''}${q.s ? `<div class="ws-s">${esc(String(q.s).replace(/\{\{[^}]*\}\}/g, '____').replace(/\[\[|\]\]/g, ''))}</div>` : ''}
-      ${q.kind === 'passage' && (q.qs || []).length && subs(it) ? srcText(q) + subs(it) : `<div class="ws-ans">${it.u != null && it.u !== '' ? `<span class="ws-u">${icon.x(14)} ${it.pt || q.kind === 'passage' ? `Bạn làm: ${esc(it.u)}` : `Bạn chọn: <s>${esc(it.u)}</s>`}</span>` : ''}<span class="ws-a">${icon.check(14)} Đáp án: <b>${esc(answerText(q))}</b></span></div>`}
-      ${q.ex ? `<p class="ws-ex">${esc(q.ex)}</p>` : ''}
+      ${q.kind === 'passage' && (q.qs || []).length && subs(it) ? srcText(q) + subs(it) : `<div class="ws-ans">${it.u != null && it.u !== '' ? `<span class="ws-u">${icon.x(14)} ${it.pt || q.kind === 'passage' ? `Bạn làm: ${esc(it.u)}` : `Bạn chọn: <s>${esc(it.u)}</s>`}</span>` : ''}</div><details class="ws-key"><summary>${esc(A.uiTx('wsKey'))}</summary><span class="ws-a">${icon.check(14)} <b>${esc(answerText(q))}</b></span>${q.ex ? `<p class="ws-ex">${esc(q.ex)}</p>` : ''}</details>`}
       <div class="ws-acts"><button class="btn btn-sm b-o" data-mk="redo:${id}" data-tour-at="ws-redo">${icon.redo(15)} Làm lại câu này</button>${st === 'open' ? `<button class="btn btn-sm b-o" data-mk="got:${id}">${icon.check(15)} Đã hiểu</button>` : `<button class="btn btn-sm b-o" data-mk="reopen:${id}">Đưa lại vào danh sách</button>`}${A.askBtn(`data-mk="ask:${id}"`)}</div>`;
     return `<details class="ws-card${st === 'open' ? '' : ' done'}"${open ? ' open' : ''}><summary><span class="ws-meta">${meta}</span>${badge}<span class="ws-sq">${esc(q.s || (q.kind === 'theory' && q.title ? q.title + ' · ' + prompt(q) : prompt(q)))}</span></summary>${body}</details>`;
   };
@@ -131,7 +130,7 @@
         const open = list.filter((x) => x.st === 'open').length, one = f.ses !== 'all' && A.findSession(f.ses);
         return `<div class="stack ws-page">
           ${A.pageHead({ tour: 'ws-head', mood: 'think', eyebrow: `Khóa ${esc(CN)}`, title: 'Sổ câu sai', sub: 'Đây là những câu bạn đã làm sai trong các buổi học, kèm đáp án và giải thích. Khi bạn làm lại đúng, câu đó sẽ chuyển sang Đã xong.',
-            aside: one && open ? `<button class="btn b-r" data-mk="all:${one.id}">${icon.redo(16)} Sửa câu sai Buổi ${one.no} <i class="ws-badge">${open}</i></button>` : '' })}
+            aside: !one && open ? (() => { const S0 = SS.find((S) => A.mistakes.count(S)), k = A.mistakes.count(S0); return `<button class="btn b-r" data-mk="all:${S0.id}">${icon.redo(16)} ${esc(A.uiTx('wsRedo', { n: k, b: S0.no }))}</button>`; })() : one && open ? `<button class="btn b-r" data-mk="all:${one.id}">${icon.redo(16)} Sửa câu sai Buổi ${one.no} <i class="ws-badge">${open}</i></button>` : '' })}
           ${A.wrongTabs('l', cid)}
           ${SS.length > 1 ? `<div class="ws-f">${[['all', 'Mọi buổi']].concat(SS.map((S) => [S.id, 'Buổi ' + S.no])).map((x) => `<button class="ws-chip" data-mkf="ses:${x[0]}" aria-pressed="${f.ses === x[0]}">${x[1]}</button>`).join('')}</div>` : ''}
           <div class="card pad">${A.mistakes.listHTML(list, f, 'all')}</div></div>`;

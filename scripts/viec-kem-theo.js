@@ -25,4 +25,5 @@ for (const f of files) for (const [re, msg] of RULES) if (re.test(f)) { if (!hit
 console.log(`${files.length} file đổi so với ${base.slice(0, 8)}.\nLuôn làm: kéo main, build.sh, smoke-test.js, đẩy main + hwxu91, artifact, docs/ (liệt kê file docs đã sửa), mục "Web giới thiệu" trong báo cáo.`);
 if (!files.some((f) => /^docs\//.test(f))) console.log('! Chưa sửa file docs/ nào: thêm tính năng thì cập nhật docs/02, 03, 04.');
 for (const [msg, fs] of hit) console.log('- ' + msg + '\n    (' + fs.slice(0, 4).join(', ') + (fs.length > 4 ? ', …' : '') + ')');
+console.log('- TRƯỚC KHI BÁO XONG: node scripts/dong-bo-test.js --chat, rồi rà cột "Phải tự rà" của bảng đầu docs/checklist-dong-bo.md (đổi một nơi thì mọi nơi đổi theo)');
 console.log('Tin báo xong có mục có mục "Đã đồng bộ kèm theo" (việc kèm đã tự làm). Bảng đầy đủ: docs/checklist-dong-bo.md');

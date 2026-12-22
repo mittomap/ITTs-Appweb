@@ -81,6 +81,7 @@ node scripts/assist-ui-test.js       # khung chat trợ lý bé + máy chủ hoi
 node scripts/assist-nut-test.js      # mọi nút của trợ lý bé mở đúng kỳ thi, đúng đầu ra và có câu báo (VSTEP, APTIS, TOEIC × khách, học viên, chưa mua × máy tính, iPhone; ~1 phút, --loi chỉ in lỗi)
 ./scripts/kiem-nhanh.sh             # trọn bộ kiểm, chạy song song
 node scripts/tk-test.js            # tài khoản, đăng nhập, đồng bộ nhiều máy (tk.gs thật trong Node)
+node scripts/bo-cuc-test.js        # chỗ chọn trước kết quả, không ở góc, không trắng trang (docs/14 mục 4); bản đủ: bo-cuc.js; smoke-test tự gọi
 node scripts/van-hanh-test.js      # chuyện ngoài đời (docs/14)
 node scripts/order-test.js         # khi sửa chuyển khoản QR: luật máy chủ order.gs + app tạo đơn, admin xác nhận, app tự mở
 node scripts/exam-off-test.js      # khi sửa danh sách kỳ thi, khóa: công tắc ẩn kỳ thi (EXAMS.on), ~40 giây
@@ -108,6 +109,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | Script | Kiểm tra |
 |---|---|
 | `adblock-lists.js` | Làm mới `scripts/fixtures/adblock-generic.txt` (quy tắc ẩn chung của các danh sách chặn quảng cáo) cho smoke test. Chạy vài tháng một lần, cần mạng. |
+| `dong-bo-test.js` | Đổi một nơi thì mọi nơi đổi theo: tour và hướng dẫn admin chỉ vào chỗ còn thật, link chết trong app (đã đăng nhập và khách), tên gọi cũ ở tour, Sổ tay, trợ lý bé, link sang web, sơ đồ tri thức nhắc file không còn, ảnh Sổ tay cũ hơn màn hình (`huong-dan/chup.json` ghi lúc chụp). Repo web đặt cạnh thì soi luôn phía web. `--chat`: chạy trước khi báo xong, ảnh cũ và số liệu web lệch cũng tính là lỗi. Phần chung (tên cũ, màn nào do file nào vẽ): `dong-bo-chung.js`. smoke-test tự gọi |
 | `smoke-test.js` | Mở các trang chính ở 1280px và 390px không lỗi JS; không nút/khung nào bị tiện ích chặn quảng cáo ẩn (14.644 quy tắc EasyList, ABPVN, AdGuard, Fanboy, uBlock; docs/10 mục 15); chơi một lượt Luyện nhanh (màn chờ Bắt đầu/Hủy, chơi lại về 0 XP); `index.html`, `admin.html` trỏ tới file có thật; trang quản trị (cả bản chạy riêng `flag-standalone.js`) không trắng, không hiện bảng lỗi |
 | `mentor-e2e.js` | Buổi Mentor hai phía (docs/11 mục 5), luôn chạy như lúc 10:00 sáng giờ VN để không lệch theo giờ CI (`CLOCK=11:48` để thử sát giờ hết ca): xếp hàng, gọi 1/2 2/2, bỏ lượt, vào phòng, F5 mỗi bên, đóng tab rồi mở lại, mất mạng, Chờ thêm, Xong lượt (cờ lost), giải lao 30 giây, rời hàng, Kết thúc ca (tự đăng xuất về thẻ token) rồi F5; đăng nhập bằng token dùng thử, token riêng, token sai; so chữ, đồng hồ, chấm, nút hai bên; mọi thông báo Mentor là bong bóng; camera Mentor tự tắt khi hết lượt. Chạy `mentor.gs` thật trong Node, không gọi máy chủ thật. CI chạy ở job riêng |
 | `homework-test.js` | Tài liệu thầy gửi, bài thầy giao: quyền xem, nộp, nộp lại, ảnh, chấm trùng, mất mạng; học viên, admin, trang soạn, Cổng Mentor |
@@ -137,6 +139,7 @@ git push origin main
 git push origin main:claude/project-thread-hwxu91   # không bắt buộc nữa: CI tự đưa sau khi smoke test qua (mục 5a)
 ```
 
+- **`.nojekyll` ở gốc repo** (22/12/2026): GitHub Pages đăng nguyên file, không chạy Jekyll. Trước đó một lượt đăng hỏng vì Jekyll gọi API GitHub đúng lúc máy chủ của họ lỗi. Đừng xóa file này.
 - **File đóng gói phải đi cùng trang HTML** (16/12/2026: một lần đẩy chỉ commit `admin.html`, `index.html`, `mentor.html` mà quên `dist/`, trang thật trỏ tới file không có, admin hiện "Trang quản trị chưa mở được" cho mọi người). Nay `build.sh` tự `git add` file đóng gói mới cùng các trang HTML; `smoke-test.js` báo FAIL nếu trang trỏ tới file `dist/` chưa có trong git. Nếu gộp main bị xung đột ở `admin.html`, `index.html`, `mentor.html`, `dev.html`, `version.json`: lấy bản nào cũng được rồi chạy lại `build.sh` (riêng `dev.html`, `admin.html`, `mentor.html` giữ danh sách `<script src="src/...">`: lấy bản có ĐỦ file mới của cả hai bên, thường là bản `main`, rồi thêm file của mình; lấy nhầm bản thiếu thì trang mới trắng).
 - **Bản nháp cũ phải mở được:** `smoke-test.js` mở admin với bản nháp lưu từ bản 15/12 (`scripts/fixtures/admin-draft-15-12.json`) và nhóm menu tên cũ. Không bao giờ hướng dẫn người dùng xóa nháp để sửa lỗi; thêm cài đặt mới thì code phải tự điền giá trị mặc định khi nháp cũ thiếu.
 - **GitHub Pages**: Settings › Pages › Deploy from branch `claude/project-thread-hwxu91`, thư mục gốc. Pages cho đệm khoảng 10 phút.

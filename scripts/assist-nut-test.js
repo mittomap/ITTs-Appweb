@@ -24,7 +24,7 @@ const mk = async (b, opt, who) => {
     const goal = document.querySelector('[data-gq=goal][aria-checked=true]'), main = document.querySelector('#view, main, .main'), h1 = [...document.querySelectorAll('h1')].map((x) => x.textContent).join(' | '), bub = document.querySelector('.tutor-fab:not(.quiet) .tb-txt'), step = [...document.querySelectorAll('.gx-pick')].map((x) => x.textContent.trim());
     return { say: (L[L.length - 1] || {}).t, hash: App.loc.hash, on, h1, goal: goal ? goal.dataset.gv : '', step, bub: bub ? bub.textContent : '', box: !!document.querySelector('.as-box'), body: (main || document.body).innerText.slice(0, 1500) }; });
   /* Trang đang mở nói về kỳ thi nào, đọc như người học: tab đang sáng, không có tab thì tiêu đề */
-  U.exam = (s) => s.on.length ? s.on[0] : X3.find((e) => s.step.includes(e)) || X3.find((e) => s.h1.includes(e)) || X3.find((e) => new RegExp('(Luyện tập|Thi thử) ' + e).test(s.body)) || '';
+  U.exam = (s) => s.on.length ? s.on[0] : X3.find((e) => s.step.includes(e)) || X3.find((e) => s.h1.includes(e)) || X3.find((e) => new RegExp('(Luyện tập|Thi thử) ' + e).test(s.body)) || X3.filter((e) => s.body.includes(e)).sort((a, b) => s.body.indexOf(a) - s.body.indexOf(b))[0] || '';
   U.shot = async (f) => { if (SHOT) { fs.mkdirSync(SHOT, { recursive: true }); await p.waitForTimeout(500); await p.screenshot({ path: `${SHOT}/${f}.png` }); } };
   return U;
 };

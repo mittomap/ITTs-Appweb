@@ -304,6 +304,9 @@
     /* Chưa có gói (hoặc chỉ còn buổi quà mà đang ngoài giờ): nói rõ vì sao, cách có gói, còn bao nhiêu câu thử và gửi thử ngay trên trang */
     const noRight = (R) => {
       const free = A.mq.freeLeft(), gift = R.gift && R.ok;
+      /* Còn câu hỏi thử: đó là việc làm được ngay, đứng đầu trang; mua gói là lối phụ */
+      if (!R.pend && !gift) return A.hz({ tour: 'mq-main', mood: free > 0 ? 'happy' : 'think', k: free > 0 ? '' : `<span>${H('eyebrow')}</span>`, t: free > 0 ? H('hzTry', { n: free }) : H('nrTitle'), s: free > 0 ? H(A.mq.nowSlot() ? 'hzTryS' : 'hzTryOff', { next: A.mq.nextTxt() }) : H('nrHow', { han: A.MENTOR_VALID }),
+        cta: free > 0 ? `<button class="btn b-r" data-mqa="try">${icon.chat(18)} ${H('bTry')}</button>` : `<button class="btn b-r" data-shop="mentor">${H('bShop')}</button>`, more: free > 0 ? `<button class="btn b-o" data-shop="mentor">${H('bShop')}</button>` : '' });
       return `<section class="card empty mq-buy" data-tour-at="mq-main">${A.cam('think', 80)}<h2>${H(gift ? 'grTitle' : 'nrTitle')}</h2>
       <p class="muted">${R.pend ? H('nrPend', { n: R.pend }) : gift ? H('grText', { n: R.left }) : H('nrNone') + ' ' + H('nrHow', { han: A.MENTOR_VALID })}</p>
       ${R.pend ? '' : `<p class="muted">${free > 0 ? H('nrFree', { n: free }) : H('nrFreeOut')}</p>`}
@@ -343,11 +346,12 @@
       const grp = (t) => { const n = dayN(t); return n <= 0 ? 'gToday' : n === 1 ? 'gYest' : n < 7 ? 'gWeek' : n < 30 ? 'gMonth' : 'gOld'; };
       const per = Math.max(3, +C().histPer || 5), P = A.pager('mq-hist', all, { per, key: hTab, prev: T('hPrev'), next: T('hNext'), pageT: A.mq.tx('hPage') }), shown = P.rows; let last = '';
       const body = shown.map((x) => { const g = grp(x.t), h = g !== last ? `<li class="mq-hg eyebrow">${H(g)}</li>` : ''; last = g; return h + x.h; }).join('');
+      if (!all.length && !seg && !A.mq.right().ok) return ''; /* chưa hỏi lần nào, chưa có gói: không bày khung trống */
       return `<section class="stack" data-tour-at="mq-asks"><div class="sec-h"><h2>${H('hTitle')}</h2>${seg}</div>${all.length ? `<ul class="card pad mq-hist" data-pgl="mq-hist">${sum}${body}</ul>${P.html}` : `<div class="card empty"><p class="muted">${H(hTab === 'turn' ? 'hTurnEmpty' : hTab === 'ask' ? 'hAskEmpty' : 'hEmpty')}</p></div>`}</section>`;
     };
     /* Vừa xếp hàng: ô câu hỏi thu lại nên trang ngắn đi, màn hình rơi xuống khối "Bạn chưa có câu hỏi nào". Đưa về khối phòng, nơi ghi còn mấy người và lúc nào tới lượt */
     const veDau = () => { const b = document.querySelector('.mq-live'); if (b && b.getBoundingClientRect().top < 60) scrollTo({ top: Math.max(0, scrollY + b.getBoundingClientRect().top - 84), behavior: 'auto' }); };
-    const howto = () => `<details class="card pad mq-how"><summary><b>${H('howTitle')}</b></summary><ol>
+    const howto = () => `<details class="card pad mq-how"${A.mq.right().ok ? '' : ' open'}><summary><b>${H('howTitle')}</b></summary><ol>
       <li>${H('how1', { s: A.mq.todaySlots().join(', ') })}</li>
       <li>${H('how2')}${A.mq.rooms().length > 1 ? ' ' + H('how2b') : ''}</li>
       <li>${H('how3', { s: +C().callSecs || 30, n: +C().maxCalls || 2 })}</li>
@@ -373,8 +377,9 @@
         /* Ngoài giờ hoặc chưa có gói: chưa vào phòng được, nên việc làm được ngay (nhắn hỏi, chọn gói) lên trước; các phòng thu vào một dòng bấm mở */
         const off = !A.mq.nowSlot(), low = !A.mq.mine(d) && (off || !A.mq.right().ok), rooms = `<div class="mq-rooms" id="mq-rooms" data-tour-at="mq-rooms">${roomsHTML(d)}</div>`;
         const live = () => `<section class="card pad stack mq-live"><div class="mq-live-h"><h2>${H('liveTitle')}</h2><div class="mq-now">${statusLine()}</div></div>${low && off ? `<details class="mq-off"><summary>${H('roomsShow')}</summary>${rooms}</details>` : rooms}${A.mq.todaySlots().length ? `<p class="muted mq-live-f">${icon.clock(14)} ${H('stDaily', { s: A.mq.todaySlots().join(', ') })}</p>` : ''}</section>`;
-        return `<section class="card pad stack mq-head" data-tour-at="mq-status"><div class="v-head">${A.cam('hi', 72)}<div><div class="eyebrow">${H('eyebrow')}</div><h2 style="font-size:24px">${H('title')}</h2><p class="muted">${esc(C().intro || '')}</p>${A.xemVideo ? A.xemVideo('hoi-mentor', 'vdMentor') : ''}</div></div>
-          ${A.mentorLimits && hasPkg() ? `<div class="mq-pk" data-tour-at="mq-pk"><span class="mq-pk-l">${H('pkTitle')}</span>${A.mentorLimits()}<button class="mq-pk-buy" data-shop="mentor">${H('pkBuy')}</button></div>` : ''}</section>
+        const noPk = low && !(A.auth && A.auth.guest) && C().on !== false && !A.mq.right().ok && !A.mq.right().pend; /* chưa có gói: khối mở đầu (noRight) đã nói đủ, không lặp đầu trang */
+        return `${noPk ? '' : `<section class="card pad stack mq-head" data-tour-at="mq-status"><div class="v-head">${A.cam('hi', 72)}<div><div class="eyebrow">${H('eyebrow')}</div><h2 style="font-size:24px">${H('title')}</h2><p class="muted">${esc(C().intro || '')}</p>${A.xemVideo ? A.xemVideo('hoi-mentor', 'vdMentor') : ''}</div></div>
+          ${A.mentorLimits && hasPkg() ? `<div class="mq-pk" data-tour-at="mq-pk"><span class="mq-pk-l">${H('pkTitle')}</span>${A.mentorLimits()}<button class="mq-pk-buy" data-shop="mentor">${H('pkBuy')}</button></div>` : ''}</section>`}
           ${A.auth && A.auth.guest ? `${A.mq.todaySlots().length ? `<p class="muted mq-live-f">${icon.clock(14)} ${H('stDaily', { s: A.mq.todaySlots().join(', ') })}</p>` : ''}${A.loginWall('Hỏi Mentor', 'mentor').html()}${howto()}` : `${low ? main(d) + live() : live() + main(d)}${history(d)}${howto()}${demoBar()}`}`;
       },
       soft: true, /* vẽ lại bằng A.morph: chỉ sửa chỗ đổi, khung Zoom (data-keep) không bị gỡ ra gắn lại nên không nháy */
