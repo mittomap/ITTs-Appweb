@@ -32,6 +32,8 @@
     if (F.cfg().on === false) return offPage();
     if (F.isTok(raw)) { L.try = String(raw).toUpperCase(); L.wrong = 1; setTimeout(() => location.replace(A.url.afiLead()), 0); return { title: F.tx('leadTitle'), bare: true, html: () => spin('Đang mở trang trưởng nhóm…') }; }
     const code = F.codeOf(raw), S = MEM[code] = MEM[code] || { g: null, err: '', phone: '', cid: '', busy: false }; let typed = '', typedErr = '';
+    /* Link thử đời đầu (TV-DEMO...) chỉ có trên máy đã bấm thử: đưa sang một mã thật của nhóm Sao Mai để link cũ vẫn mở ra được */
+    if (F.isOld(code) && F.demoOn() && !S.gone) { if (!S.sw) { S.sw = true; F.sampleCode().then((r) => { S.sw = false; if (r.ok) location.replace(A.url.afi(r.c)); else { S.gone = true; redraw(); } }); } return { title: F.tx('title'), bare: true, html: () => spin('Đang mở mã của bạn…') }; }
     const U = (g) => F.units(g);
     const V = (g) => ({ clb: g.club || 'câu lạc bộ', ct: g.prog, khoa: choose(g) ? F.orNames(g) : U(g).map((u) => u.name).join(', '), thang: g.months, giam: g.pct, han: F.dmy(g.until), duoi: g.tail, ma: F.show(g.code), tk: tk() });
     const P0 = () => A.store.get().profile || {}, myPh = () => phoneOk(P0().phone), tk = () => [P0().fullName || P0().name, P0().phone].filter(Boolean).join(' · ');
@@ -85,7 +87,7 @@
       S.acting = true; const pr = F.activate(code, ph, S.cid).then((r) => {
         S.acting = false; if (r.g) S.g = r.g;
         if (r.ok) { const pf = A.store.get().profile; if (pf && !pf.phone) pf.phone = ph; if (g.pct >= 100 && F.mine()[code]) F.dropOrder(F.mine()[code].cids); scrollTo(0, 0); }
-        else if (r.error === 'phone') S.fe = F.tx('errPhone', V(S.g)); else if (r.error === 'devs') S.devErr = true; else if (r.error === 'cid') { S.cid = F.picked[code] = ''; S.cidErr = F.tx('pickGone'); } else if (!/^(off|exp|out|cid)$/.test(r.error)) A.toast(F.tx(r.error === 'old' ? 'errOld' : 'errNet'), { type: 'err' });
+        else if (r.error === 'phone') S.fe = F.tx('errPhone', V(S.g)); else if (r.error === 'devs') S.devErr = true; else if (r.error === 'cid') { S.cid = F.picked[code] = ''; S.cidErr = F.tx('pickGone'); } else if (!/^(off|exp|cid)$/.test(r.error)) A.toast(F.tx(r.error === 'old' ? 'errOld' : 'errNet'), { type: 'err' });
         redraw();
       }); const bt = document.querySelector('[data-afiform="act"] button'); if (bt) A.busyBtn(pr, bt);
     };
@@ -94,10 +96,9 @@
       if (!code) return [openForm(typedErr), ''];
       const g = S.g, R = mineOn();
       if (!g) return S.err === 'code' ? [openForm(F.tx('errCode')), ''] : [S.err ? netBox(S.err, 'reload') : spin('Đang mở mã của bạn…'), '', !!S.err];
-      if (/^(off|exp|out)$/.test(g.st)) F.unwait(code);
+      if (/^(off|exp)$/.test(g.st)) F.unwait(code);
       if (S.acting && !document.querySelector('[data-afiform="act"]')) return [spin(choose(g) ? 'Đang nhận voucher…' : 'Đang mở khóa học của bạn…'), ''];
       if (R && !G0() && R.paid && g.st === 'exp') return [doneCard(g), '']; /* đã trả tiền, máy chủ chưa nhận được báo */
-      if (g.st === 'out') return [box('think', T('outTitle', { kt: [...new Set(g.cids.map((c) => c.replace(/^lt-/, '').split('-')[0].toUpperCase()))].join(', ') }), T('errOut', V(g)), oth()), '', true];
       if (g.st === 'off' || g.st === 'exp') return [box('sad', g.st === 'off' ? 'Mã đã thu hồi' : 'Mã đã hết hạn', T(g.st === 'off' ? 'errOff' : 'errExp', V(g)), oth()), '', true];
       if (R && !G0()) return R.paid || g.pct >= 100 ? [doneCard(g), ''] : [payCard(g), steps(g)];
       if (g.held && G0()) return [box('hi', T('heldTitle'), T('heldNote', V(g)), `<div class="row afi-btns"><button class="btn b-r" data-login="afi" data-login-tab="login">${T('heldBtn')}</button><button class="btn b-o" data-login="afi" data-login-tab="signup">${T('guestBtn')}</button></div>`), '', true];
@@ -138,7 +139,7 @@
     const login = () => one('tok', T('leadTitle'), T('leadSub'), `<div class="field${errT[L.err] ? ' er-bad' : ''}"><label for="afi-tok">${T('leadTok')}</label><input id="afi-tok" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TN-XXXX-XXXX-XXXX" value="${esc(L.try || '')}">${L.wrong ? `<p class="muted afi-help" role="status">${T('wrongLead')}</p>` : ''}${errT[L.err] ? `<p class="er-err" role="alert">${T(errT[L.err])}</p>` : ''}</div><button type="submit" class="btn b-r">${T('leadBtn')}</button>${demoRow('demoLeadRow', [{ t: F.DEMO_TOK, f: { '#afi-tok': F.DEMO_TOK } }])}${contact('leadAsk')}`);
     const cur = () => { const P = L.d.progs; return P.find((p) => p.id === L.prog) || P.find((p) => !p.shut && p.left > 0) || P[0]; };
     const progCard = (p, on, many) => `<${many ? 'button type="button" role="radio" aria-checked="' + on + '" data-afiprog="' + esc(p.id) + '"' : 'div'} class="card pad afi-prog${on && many ? ' on' : ''}"><span class="afi-ph"><b>${esc(p.name)}</b>${p.shut ? '<span class="tag er-t-gray">Tạm dừng</span>' : ''}</span>
-      <span class="muted">${p.pct >= 100 ? 'Miễn phí' : 'Giảm ' + p.pct + '%'} · ${esc(p.pick === 'one' && p.cids.length > 1 ? 'chọn 1 trong: ' + F.names(p.cids, p.pct) : F.names(p.cids, p.pct))} · ${p.months} tháng${p.to ? ' · đến ' + esc(p.to.split('-').reverse().join('/')) : ''}</span>
+      <span class="muted">${p.pct >= 100 ? 'Đã gồm học phí' : 'Giảm ' + p.pct + '%'} · ${esc(p.pick === 'one' && p.cids.length > 1 ? 'chọn 1 trong: ' + F.names(p.cids, p.pct) : F.names(p.cids, p.pct))} · ${p.months} tháng${p.to ? ' · đến ' + esc(p.to.split('-').reverse().join('/')) : ''}</span>
       <span class="afi-left"><b>${p.left}</b> suất còn lại<small>đã lấy ${p.used}/${p.cap}</small></span><span class="bar" aria-hidden="true"><i style="width:${Math.min(100, Math.round(p.used / Math.max(1, p.cap) * 100))}%"></i></span></${many ? 'button' : 'div'}>`;
     const giveBox = (p) => {
       if (p.shut) return `<div class="exp-note warn"><span class="exp-ic" aria-hidden="true">${icon.info(20)}</span><p>${esc(p.shut)} Những mã bạn đã lấy vẫn dùng được như bình thường.</p></div>`;

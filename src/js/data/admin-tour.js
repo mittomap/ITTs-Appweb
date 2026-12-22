@@ -333,8 +333,8 @@
     'pub-preview': { name: 'Xuất bản: bước Xem trước' },
     'pub-file': { name: 'Xuất bản: bước Xuất bản cho mọi học viên' },
     'afi-head': { name: 'Tài trợ thành viên: đầu trang' },
-    'afi-leads': { name: 'Tài trợ: khối Trưởng nhóm' },
-    'afi-codes': { name: 'Tài trợ: khối Mã và thành viên' },
+    'afi-leads': { name: 'Tài trợ: khối Trưởng nhóm', srv: 1 },
+    'afi-codes': { name: 'Tài trợ: khối Mã và thành viên', srv: 1 },
     'pub-backup': { name: 'Xuất bản: Sao lưu và khôi phục' }
   };
   /* Trang có hướng dẫn riêng. re: đường dẫn trang quản trị; go: link mở trang đó để xem thử.
@@ -351,7 +351,7 @@
     payment: { name: 'Thanh toán', re: R('thanh-toan'), go: () => '#/thanh-toan' },
     plans: { name: 'Bảng giá: Gói khóa học', re: R('goi-app'), go: () => '#/goi-app' },
     afi: { name: 'Tài trợ: các chương trình', re: R('tai-tro'), go: () => '#/tai-tro' },
-    afiprog: { name: 'Tài trợ: một chương trình', re: R('tai-tro-chuong-trinh'), go: () => '#/tai-tro-chuong-trinh/van-hien' },
+    afiprog: { name: 'Tài trợ: một chương trình', re: R('tai-tro-chuong-trinh\\/(?!moi$)[\\w-]+'), go: () => '#/tai-tro-chuong-trinh/van-hien' },
     afiset: { name: 'Tài trợ: Đợt này', re: R('tai-tro-dot-nay'), go: () => '#/tai-tro-dot-nay' },
     aficom: { name: 'Tài trợ: Hoa hồng', re: R('tai-tro-hoa-hong'), go: () => '#/tai-tro-hoa-hong' },
     promos: { name: 'Mã giới thiệu', re: R('ma-gioi-thieu'), go: () => '#/ma-gioi-thieu' },

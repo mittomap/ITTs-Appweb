@@ -21,7 +21,7 @@ Gõ thẳng `.../ITTs-Appweb/thanh-vien-dac-biet` cũng tới: `404.html` ở g�
 - **Không cần admin duyệt danh sách** (anh chốt 22/12/2026): trưởng nhóm cấp là mã dùng được ngay.
 - **Mã gắn với tài khoản ở lần dùng đầu**: máy chủ ghi họ tên, số điện thoại của tài khoản; máy sau phải cùng số. Gõ nhầm số: admin bấm Đổi máy, đổi số và chọn Gỡ cả số điện thoại (`resetdev` với `ph=1`).
 - **Không trừ suất hai lần**: mỗi lần Lấy mã có mã yêu cầu `rid`, bấm lại sau khi rớt mạng thì máy chủ trả lại đúng lô cũ.
-- **Điều khoản chốt lúc cấp** (`snap`: mức giảm, khóa, tháng, hạn, số máy). Sửa chương trình chỉ áp cho suất cấp sau.
+- **Điều khoản chốt lúc cấp** (`snap`: mức giảm, khóa, tháng, hạn, số máy). Sửa chương trình chỉ áp cho suất cấp sau; riêng khóa của mã chưa kích hoạt đổi được theo đợt (mục Kỳ thi được tặng).
 - Một người dùng được nhiều mã: khóa đang còn hạn thì cộng thêm tháng.
 - Tạm dừng chương trình, tạm khóa trưởng nhóm chỉ chặn cấp mới; mã đã phát vẫn dùng được. Muốn chặn: **Thu hồi suất chưa dùng** (`leadoff`).
 - Số máy: mỗi trình duyệt là một máy (`itts-afi-dev`). **Đổi máy, đổi số** (`resetdev`): máy cũ chuyển sang `old`, app ở đó đóng khóa, mở lại link để dùng tiếp.
@@ -47,7 +47,7 @@ Mỗi màn một việc, một nút chính. Trang thành viên:
 | Mã sai, hết hạn, thu hồi, đã có người dùng | Nói rõ vì sao, một nút việc tiếp theo, Zalo trung tâm |
 | Gõ mã `TN-` ở trang thành viên, `TV-` ở trang trưởng nhóm | Tự sang đúng trang, giữ mã |
 
-Trang trưởng nhóm: chưa vào thì nói rõ dành cho ai, chưa có mã thì nhắn Zalo; hết suất thì có Zalo xin thêm. Chữ "quà", "miễn phí" không dùng với thành viên vì trưởng nhóm được bán suất.
+Trang trưởng nhóm: chưa vào thì nói rõ dành cho ai, chưa có mã thì nhắn Zalo; hết suất thì có Zalo xin thêm. Chữ "quà", "miễn phí" không dùng với thành viên, trưởng nhóm (ghi "Đã gồm học phí") vì trưởng nhóm được bán suất.
 
 **Khối các bước** `A.afi.steps(tiêu đề, [{ t, done, go }])`: kiểu `er-wsteps` như thanh toán, tiến độ thật, bước đang làm sáng, bấm bước là tới đúng chỗ (`data-afigo`), xong hết thì tự thu gọn. Có ở trang thành viên, trưởng nhóm.
 
@@ -61,7 +61,12 @@ Anh dặn 22/12/2026: "cứ vận hành bình thường để anh coi". Chương
 
 ## Kỳ thi được tặng theo đợt
 
-Anh chốt 22/12/2026: đợt này chỉ VSTEP, APTIS. Đổi ở Cài đặt › Đợt này, có hiệu lực ngay (`AFI_EXAMS` trong ScriptProperties, `afiExams`). Mã chưa dùng chỉ còn những kỳ thi đang tặng; không còn kỳ thi nào thì trạng thái `out`, màn báo "Đợt này không tặng…". Người đã kích hoạt học bình thường. Trang bán không đổi.
+Anh chốt 22/12/2026: đợt này chỉ VSTEP, APTIS, và **mã cũ cũng phải đúng khóa của đợt**. Đổi ở Cài đặt › Đợt này, có hiệu lực ngay (`AFI_EXAMS` trong ScriptProperties, `afiExams`). Trang bán không đổi.
+
+- Lưu kỳ thi mới: khóa của mọi chương trình theo đợt mới (`afiFit`: lộ trình thành mọi kỳ thi của đợt, thành viên chọn 1; chặng lẻ giữ nguyên nếu kỳ thi đó còn được tặng). Còn mã chưa kích hoạt thì admin hỏi, ghi rõ số mã: **Đổi cả N mã** hoặc **Chỉ mã lấy từ nay** (`exams` với `dry=1` để đếm, `all=1` để đổi).
+- Đổi mã cũ (`afiMove`): chỉ đổi khóa; mã, link, mức giảm, số tháng, hạn giữ nguyên. Đã kích hoạt, chờ thanh toán, hết hạn, thu hồi thì không đụng. Trước khi đổi, máy chủ chép hai tab chương trình và suất thành tab ẩn `Sao luu ...`; không sao lưu được thì không đổi gì.
+- Lần đầu máy chủ chạy bản này tự chuyển mọi mã cũ một lần (`afiMig`). Kết quả ở `mentor_afi_ping`, trường `mv`: `n` số mã đã đổi, `p` số chương trình, `before`, `after` tổng số mã.
+- Link thử đời đầu `TV-DEMO...` chỉ nằm trên máy đã bấm thử, không có trên máy chủ: mở ra thì sang một mã thật của nhóm Sao Mai.
 
 **Người có voucher xem kỳ thi khác** (`A.afiNote`): một dòng "Voucher của bạn dùng cho…, không áp dụng cho…", học phí tính như bình thường. Có ở trang Tư vấn đạt mục tiêu (dưới ô chọn kỳ thi), trang một khóa, trang thanh toán. Lấy theo kỳ thi của từng voucher, không viết cứng TOEIC. Ở ô mã thanh toán, app hỏi máy chủ trước: mã không hợp với đơn thì báo tại ô, đơn giữ nguyên.
 

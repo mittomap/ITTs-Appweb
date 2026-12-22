@@ -110,7 +110,7 @@
   A.ordWaitOpen = (oid) => { const w = waits().find((x) => x.oid === oid); if (!w || !w.snap) return; try { sessionStorage.setItem(KEY, JSON.stringify(w.snap)); } catch (e) { /* bỏ qua */ } if (location.hash === w.snap.route && A.reroute) A.reroute(); else location.hash = w.snap.route; };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-ordwait]'); if (b) { e.preventDefault(); A.ordWaitOpen(b.dataset.ordwait); } });
   /* Nhịp hỏi giãn dần theo tuổi đơn mới nhất (đỡ tải máy chủ): dưới 10 phút 8 giây, dưới 1 giờ 30 giây, sau đó 2 phút; app chạy nền thì không hỏi */
-  const pollGap = () => { const a = Date.now() - Math.max(0, ...waits().map((w) => +w.at || 0)); return a < 6e5 ? 8e3 : a < 36e5 ? 3e4 : 12e4; };
+  const pollGap = () => { const W = waits(), a = W.length ? Date.now() - Math.max(0, ...W.map((w) => +w.at || 0)) : 0; /* chưa có đơn: nhịp ngắn, không gọi mạng, để đơn vừa đặt được hỏi ngay */ return a < 6e5 ? 8e3 : a < 36e5 ? 3e4 : 12e4; };
   const pollLoop = () => { if (!document.hidden) pollWaits(); setTimeout(pollLoop, pollGap()); };
   if (!window.ITTS_ADMIN) setTimeout(pollLoop, 3000);
   const payName = (id) => (id === 'free' ? 'Không cần thanh toán (đơn 0đ)' : (PAY().find((p) => p.id === id) || {}).name || id);
@@ -480,7 +480,7 @@
           /* Mã kích hoạt: hỏi máy chủ trước. Không dùng được cho đơn này thì báo tại ô, đơn giữ nguyên; dùng được thì sang trang mã */
           if (A.afi && A.afi.isCode(promoIn)) { const F = A.afi, cv = promoIn, ex = [...new Set(A.orderCalc(S).lines.map((l) => (A.findCourse(l.cid) || {}).exam).filter(Boolean))];
             A.busyBtn(F.send('look', { code: F.codeOf(cv), dev: F.dev() }).then((r) => { if (promoIn !== cv || !document.getElementById('co-promo')) return; const g = r.g || {}, has = F.exams(g.cids), ph = String((A.store.get().profile || {}).phone || '').replace(/\D/g, ''), v = { clb: g.club, duoi: g.tail, co: has.join(', '), kt: ex.join(', ') };
-              const bad = !r.ok ? F.tx({ code: 'errCode', old: 'errOld' }[r.error] || 'errNet') : g.st === 'off' || g.st === 'exp' ? F.tx(g.st === 'off' ? 'errOff' : 'errExp', v) : g.tail && !g.mine && ph && ph.slice(-3) !== g.tail ? F.tx('errPhone', v) : g.st !== 'out' && ex.length && has.length && !ex.some((x) => has.includes(x)) ? F.tx('errExam', v) : '';
+              const bad = !r.ok ? F.tx({ code: 'errCode', old: 'errOld' }[r.error] || 'errNet') : g.st === 'off' || g.st === 'exp' ? F.tx(g.st === 'off' ? 'errOff' : 'errExp', v) : g.tail && !g.mine && ph && ph.slice(-3) !== g.tail ? F.tx('errPhone', v) : ex.length && has.length && !ex.some((x) => has.includes(x)) ? F.tx('errExam', v) : '';
               if (bad) { promoMsg = bad; promoBad = true; if (A.rerenderView) A.rerenderView(); return; }
               const one = ex.length === 1 && g.cids.includes('lt-' + ex[0]); if (one) F.picked[F.codeOf(cv)] = 'lt-' + ex[0]; F.putGo(cv); location.hash = A.url.afi(cv); }), b); return; }
           const p = A.findPromo(promoIn);

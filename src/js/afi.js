@@ -65,12 +65,12 @@
   /* Lời nhắn trưởng nhóm chép gửi thành viên */
   const message = (g, club) => tx('msg', { ten: 'bạn', clb: club, loai: g.pct >= 100 ? 'học' : 'giảm ' + g.pct + '%', giam: g.pct, khoa: what(g).replace(/^Lộ/, 'lộ'), thang: g.months, link: link(g.c), ma: show(g.c), duoi: String(g.ph || '').slice(-3), han: g.until ? tx(g.pct < 100 ? 'msgHanPay' : 'msgHan', { han: dmy(g.until) }) : '' });
   /* Lời nhắn trung tâm gửi trưởng nhóm kèm mã; p: chương trình, n: số suất */
-  const leadMsg = (l, t, p, n) => tx('leadMsg', { ten: l.name, clb: l.club, ct: p.name, n, khoa: (p.pick === 'one' && p.cids.length > 1 ? 'mỗi bạn chọn 1 trong ' : '') + names(p.cids, p.pct).replace(/^Lộ/, 'lộ').replace(/, Lộ/g, ', lộ'), muc: p.pct >= 100 ? 'miễn phí' : 'giảm ' + p.pct + '%', thang: p.months, link: leadLink(), ma: t });
+  const leadMsg = (l, t, p, n) => tx('leadMsg', { ten: l.name, clb: l.club, ct: p.name, n, khoa: (p.pick === 'one' && p.cids.length > 1 ? 'mỗi bạn chọn 1 trong ' : '') + names(p.cids, p.pct).replace(/^Lộ/, 'lộ').replace(/, Lộ/g, ', lộ'), muc: p.pct >= 100 ? 'đã gồm học phí' : 'giảm ' + p.pct + '%', thang: p.months, link: leadLink(), ma: t });
   const copy = (t, ok) => (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).catch(() => {
     const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); const r = document.execCommand('copy'); a.remove(); if (!r) throw new Error('copy');
   }).then(() => A.toast(ok || 'Đã chép'), () => A.toast('Trình duyệt không cho chép. Bạn chọn chữ rồi chép tay nhé.', { type: 'warn' }));
 
-  A.afi = { cfg, tx, slug, slugs, codeOf, show, api, send, link, leadLink, names, orNames, what, exams, units, months, fullPrice, cutPrice, steps, dmy, message, leadMsg, copy, demoOn, DEMO_TOK, sampleCode, askVh };
+  A.afi = { cfg, tx, slug, slugs, codeOf, show, api, send, link, leadLink, names, orNames, what, exams, units, months, fullPrice, cutPrice, steps, dmy, message, leadMsg, copy, demoOn, isOld, DEMO_TOK, sampleCode, askVh };
   try { ['itts-afi-demo', 'itts-afi-mau'].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* bỏ qua */ }
   if (window.ITTS_ADMIN) return;
 
@@ -179,7 +179,7 @@
   A.afi.wait = (g) => { const st = A.store.get(), k = codeOf(g.code); (st.afiPick = st.afiPick || {})[k] = { cids: g.cids, until: g.until || 0 }; A.store.save(); };
   A.afi.unwait = (code) => { const W = A.store.get().afiPick, k = codeOf(code); if (W && W[k]) { delete W[k]; A.store.save(); } };
   /* Mã đang chờ chọn đã bị thu hồi, hết hạn, đổi sang số khác, hoặc đã chọn khóa ở máy khác: thôi nhắc */
-  const checkWaits = () => waits().forEach((c) => send('look', { code: c, dev: A.afi.dev() }).then((r) => { const ph = String((A.store.get().profile || {}).phone || '').replace(/\D/g, ''); if (r.error === 'code' || (r.ok && (r.g.st !== 'new' || r.g.got || !r.g.held || (ph && r.g.tail !== ph.slice(-3))))) { A.afi.unwait(c); if (A.rerenderView) A.rerenderView(); } }));
+  const checkWaits = () => waits().forEach((c) => send('look', { code: c, dev: A.afi.dev() }).then((r) => { const ph = String((A.store.get().profile || {}).phone || '').replace(/\D/g, ''); if (r.error === 'code' || (r.ok && (r.g.st !== 'new' || r.g.got || !r.g.held || (ph && r.g.tail !== ph.slice(-3))))) { A.afi.unwait(c); if (A.rerenderView) A.rerenderView(); } else if (r.ok) A.afi.wait(r.g); }));
   /* Khóa vừa mở bằng voucher miễn phí thì bỏ khỏi giỏ và đơn đang mua dở, để không trả tiền cho đúng khóa đó */
   A.afi.dropOrder = (cids) => { const E = exams(cids), hit = (it) => cids.includes(it.cid) || (/^mo:/.test(it.plan || '') && E.includes((A.findCourse(it.cid) || {}).exam));
     if (A.cart) A.cart.items().filter(hit).forEach((it) => A.cart.remove(it.cid));
