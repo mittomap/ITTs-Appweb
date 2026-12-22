@@ -30,7 +30,7 @@
   A.showNotes = (sid, tab) => {
     const S = A.findSession(sid); if (!S) return;
     /* Khóa phụ chưa tải xong nội dung buổi (src/js/sessionsload.js): chờ rồi mở */
-    if (A.sessionsThen && !A.sessionsFull(A.courseOfSession(sid))) { A.sessionsThen(() => A.showNotes(sid, tab)); return; }
+    if (A.sessionsThen && !A.sessionsFull(A.courseOfSession(sid))) { A.sessionsThen(() => A.showNotes(sid, tab), A.courseOfSession(sid)); return; }
     const H = Object.assign({}, A.notesHas(S), { wrong: !!A.mistakes && A.mistakes.items(S).length > 0 });
     if (tab === 'wrong') H.wrong = true; /* mở thẳng Sổ câu sai: luôn hiện tab, kể cả khi chưa sai câu nào */
     if (!H.vocab && !H.grammar && !H.wrong) return;

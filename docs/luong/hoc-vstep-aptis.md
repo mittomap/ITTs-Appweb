@@ -38,7 +38,7 @@ Buổi học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTE
 | `rl.js` | Bài Đọc / Nghe dùng chung (đoạn liên quan, thanh số câu, đánh dấu) |
 | `cuon.js` | Khung cuộn, cột đứng yên cao hơn màn hình: dấu báo còn chữ, giữ chỗ đang đọc (dùng chung app, admin) |
 | `pace.js`, `timing.js`, `examclock.js` | Đo nhịp học, nhận xét thời gian, đồng hồ thi chống gian lận |
-| `sessionsload.js` | Tải sau `dist/bai-<V>.js` |
+| `sessionsload.js` | Tải sau các gói `dist/hoc`, `sau`, `de`, `bai-<khóa>` (docs/03 mục 3) |
 
 Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`). Buổi của khóa: `A.sessionsOf`, `A.findSession`, `A.courseHasLessons` (`data/vstep.js`). Quyền mở buổi: `A.courseAccess`, `A.sessionOpen`; kỳ thi được thấy: `A.myExams`, `A.startExam` (`views/pages.js`). Dạng trang trong buổi vẽ theo `q.kind` ở `views/lesson.js`.
 

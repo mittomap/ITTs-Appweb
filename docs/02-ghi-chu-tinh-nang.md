@@ -382,7 +382,8 @@ Anh chốt: coi như app đã ra mắt; vào app mà chưa đăng nhập là **k
 - **Đo:** Lighthouse điện thoại trang chủ 43 → 69, máy tính 85 → 97 (gói đầu 1,47 MB → 0,67 MB nén).
 - **Chữ sửa trong admin:** `UI_TEXT.lessonLoading`, `lessonLoadFail`, `lessonLoadRetry` (cũng sửa trực tiếp được trên app).
 - **Chữ mới của đợt rà soát 16/12 (sửa trong admin › Trải nghiệm học viên › Chữ trên app hoặc trực tiếp trên app):** `UI_TEXT.modOwned`, `modPaused` (trang Module, module đã mua), `practiceMore` (`{n}` = số đề), `practiceLess` (trang Luyện tập).
-- **File chính:** `src/js/sessionsload.js`, `scripts/split-sessions.js`, `scripts/build.sh`.
+- **22/12/2026:** chia tiếp cả khóa chính, đề và mã các trang mở sau; khách thấy màn mở đầu có sẵn trong HTML (docs/03 mục 3).
+- **File chính:** `src/js/sessionsload.js`, `scripts/chia-goi.js`, `scripts/trang-goi.js`, `scripts/man-dau.js`, `scripts/goi-test.js`, `scripts/build.sh`.
 
 ---
 

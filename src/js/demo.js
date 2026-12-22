@@ -42,6 +42,7 @@
     }
     return v;
   };
+  const CAN = ['hoc', 'sau', 'de', 'main']; /* gói nội dung cần có để dựng dữ liệu mẫu (bản đóng gói, sessionsload.js) */
   const KEEP = ['buddy', 'buddyNames'];
   const LS = { reports: 'itts-reports', regs: 'itts-exam-regs' };
   const readL = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
@@ -208,6 +209,7 @@
 
   /* ---------- Dựng toàn bộ ---------- */
   function seed() {
+    if (!A.goiCo(CAN)) { A.goiKhi(CAN, () => { seed(); if (A.reroute) A.reroute(); }); return; }
     const S0 = wipe();
     const who = A.demoWho();
     Object.assign(S0.profile, { name: who.name, fullName: who.fullName, phone: who.phone, email: who.email, contactSeed: 1, target: 'B1', dailyGoal: 0 });
@@ -232,13 +234,15 @@
     store.save();
   }
 
+  /* Bản đóng gói: nội dung khóa, đề tải sau (sessionsload.js), app.js hiện màn chờ, đủ gói thì gọi A.demo.dung() */
   A.demo = {
     on,
     seed,
+    dung() { A.demo.can = null; if (store.get().demo !== stamp()) seed(); },
     /* Gọi lúc tải trang: bật mà chưa dựng hôm nay thì dựng; tắt mà còn dữ liệu mẫu thì xóa */
     ensure() {
       const S = store.get();
-      if (on()) { if (S.demo !== stamp()) { seed(); return true; } }
+      if (on()) { if (S.demo !== stamp()) { if (!A.goiCo(CAN)) { A.demo.can = CAN; return true; } seed(); return true; } }
       else if (S.demo) { wipe(); store.save(); return true; }
       return false;
     }

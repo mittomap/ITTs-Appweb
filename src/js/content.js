@@ -27,6 +27,9 @@
     GUIDEBOOK: (v) => every(v, (p) => isO(p) && typeof p.id === 'string' && isA(p.items))
   };
   const DEF0 = {}; KEYS.forEach((k) => { DEF0[k] = kind(A[k]); });
+  /* Bản đóng gói (index.html, mentor.html): khóa nằm ở gói tải sau (scripts/chia-goi.js). Bản xuất bản, bản nháp áp lúc này được ghi lại ở GHI,
+     gói tới thì A.contentLate đặt nội dung gốc rồi áp lại đúng thứ tự, kết quả như khi mọi thứ nạp cùng lúc */
+  const SAU = new Set(window.ITTS_GOI ? A.GOI_SAU_KEYS || [] : []), GHI = window.ITTS_GOI ? {} : null, DE = new Set(['PRACTICE', 'MOCKS']);
   A.contentOK = (k, v) => { try { return v !== undefined && (DEF0[k] === 'undefined' || kind(v) === DEF0[k]) && (!SHAPE[k] || SHAPE[k](v)); } catch (e) { return false; } };
   /* Question template theo đặc tả: nội dung cũ (kind type, mc Đúng/Sai…) chuyển sang dạng mới trước khi dùng */
   const mig = () => { if (A.qt) A.qt.migrateAll(A); };
@@ -42,7 +45,7 @@
     if ('VSTEP_SESSIONS' in o) o.VSTEP_SESSIONS = f(o.VSTEP_SESSIONS, G.VSTEP_SESSIONS);
     if (isO(o.COURSE_SESSIONS)) { const C = o.COURSE_SESSIONS, g = G.COURSE_SESSIONS || {}, r = {}; Object.keys(C).forEach((k) => { const v = f(C[k], g[k]); if (v !== undefined) r[k] = v; }); o.COURSE_SESSIONS = r; }
     return o; };
-  A.draftPack = quaBuoi(goiL); A.draftOpen = quaBuoi(moL); A.draftJoin = moL; A.draftBase = (k, v) => { if (!window.ITTS_ADMIN) BGOC.COURSE_SESSIONS[k] = v; };
+  A.draftPack = quaBuoi(goiL); A.draftOpen = quaBuoi(moL); A.draftJoin = moL; A.draftBase = (k, v, main) => { const x = window.ITTS_ADMIN ? clone(v) : v; if (main) BGOC.VSTEP_SESSIONS = x; else BGOC.COURSE_SESSIONS[k] = x; };
   const pub = window.ITTS_CONTENT || {};
   let draft = {};
   try { draft = JSON.parse(localStorage.getItem('itts-admin-draft') || '{}') || {}; if (!isO(draft)) draft = {}; } catch (e) { draft = {}; }
@@ -51,7 +54,7 @@
   /* Mục mới thêm vào code sau khi admin đã lưu bản nháp / xuất bản (vd. nhóm câu thoại mới của bé, quy tắc mới) thì lấy từ nội dung gốc,
      để bản đã lưu không làm mất mục mới, và trang quản trị vẫn hiện mục đó để sửa */
   const FILLP = { COURSES: clone(A.COURSES || []), COURSE_INFO: clone(A.COURSE_INFO || {}), SYLLABUS: clone(A.SYLLABUS || {}), EXAMS: clone(A.EXAMS || {}), PATHS: clone(A.PATHS || {}), LEVEL_COLORS: clone(A.LEVEL_COLORS || {}) };
-  const MIX0 = (A.PRACTICE || []).filter((t) => t && t.skill === 'mixed').map(clone);
+  let MIX0 = (A.PRACTICE || []).filter((t) => t && t.skill === 'mixed').map(clone);
   const FILL0 = { COURSE_MAP: clone(A.COURSE_MAP || {}), BUDDIES: clone(A.BUDDIES || {}), RULES: clone(A.RULES || {}), DISPLAY: clone(A.DISPLAY || {}), UPSELL: clone(A.UPSELL || {}), EARLY: clone(A.EARLY || {}), AFI: clone(A.AFI || {}), HOMEWORK: clone(A.HOMEWORK || {}), ASSIST: clone(A.ASSIST || {}), CONSULT: clone(A.CONSULT || {}), GOAL: clone(A.GOAL || {}), MENTOR_ROOM: clone(A.MENTOR_ROOM || {}), TOUR: clone(A.TOUR || []), ADMIN_TOUR: clone(A.ADMIN_TOUR || []), APP_PLANS: clone(A.APP_PLANS || []), CONTACT: clone(A.CONTACT || {}), UI_TEXT: clone(A.UI_TEXT || {}) };
   /* Cách bán mới (15/12/2026): bản nháp / bản xuất bản cũ còn Combo Toàn diện, ưu đãi giảm % khóa thêm, chữ Early bird "Gói App Tự học" thì đổi sang bảng mới, giữ giá Khóa lẻ đã sửa */
   const OLD_TEXT = /\{pct\}|Gói App Tự học \{gia\} cho mọi khóa|^Mua app \{gia\}/;
@@ -180,7 +183,23 @@
     const N = moiTheoMa(k), idOf = (o) => o && typeof o === 'object' && (o.id || o.key), nhan = (d, r, x) => (Array.isArray(d) && idOf(x[r]) ? d.find((y) => idOf(y) === idOf(x[r])) : d && typeof d === 'object' ? d[r] : undefined);
     const go = (x, d) => { if (typeof x === 'string') { if (x === d) return x; const h = M[maCau(x)], m = h ? N[h] : undefined; return m === undefined ? x : typeof d === 'string' ? (m === d ? m : x) : dangDung(k)[maCau(x)] ? x : m; } if (x && typeof x === 'object') Object.keys(x).forEach((r) => { x[r] = go(x[r], nhan(d, r, x)); }); return x; };
     return go(clone(v), GOC[k]); };
-  const apply = (src0) => { const src = A.draftOpen(src0); Object.keys(src).forEach((k) => { if (KEYS.includes(k) && A.contentOK(k, src[k])) A[k] = A.contentFill(k, src[k], undefined, isO(src._mv) ? src._mv[k] : 0); }); };
+  const ap1 = (k, v, mv) => { if (A.contentOK(k, v)) A[k] = A.contentFill(k, v, undefined, mv); };
+  const apply = (src0) => { const src = A.draftOpen(src0); Object.keys(src).forEach((k) => { if (!KEYS.includes(k)) return; const mv = isO(src._mv) ? src._mv[k] : 0;
+    if (GHI && (SAU.has(k) || DE.has(k))) (GHI[k] = GHI[k] || []).push([src[k], mv]);
+    if (!SAU.has(k)) ap1(k, src[k], mv); }); };
+  /* Nội dung gốc của gói tải sau vừa tới (cuối gói dist/sau, dist/de): D = { khóa: nội dung gốc } */
+  A.contentLate = (D) => {
+    if (A.qt) A.qt.migrateAll(D);
+    Object.keys(D).forEach((k) => {
+      A[k] = D[k]; DEF0[k] = kind(A[k]); SAU.delete(k);
+      if (A.CONTENT_DEFAULTS) A.CONTENT_DEFAULTS[k] = clone(A[k]);
+      if (k in FILL0) FILL0[k] = clone(A[k]);
+      if ((A.CHU_CU || {})[k]) { GOC[k] = clone(A[k]); delete cauMoi[k]; delete dd[k]; }
+      if (k === 'PRACTICE') MIX0 = A.PRACTICE.filter((t) => t && t.skill === 'mixed').map(clone);
+    });
+    Object.keys(D).forEach((k) => { const L = (GHI && GHI[k]) || []; if (GHI) delete GHI[k]; L.forEach(([v, mv]) => { try { ap1(k, v, mv); } catch (e) { /* bản lưu hỏng: giữ nội dung gốc */ } }); });
+    const M = {}; Object.keys(D).forEach((k) => { DE.delete(k); M[k] = A[k]; }); if (A.qt) A.qt.migrateAll(M);
+  };
   /* Khóa đã bỏ (IELTS): bản nháp / bản xuất bản cũ còn giữ thì lọc đi */
   const GONE = (id) => /^ielts-|^vstep-ld$/.test(String(id || '')); /* vstep-ld: khóa Luyện đề cấp tốc, sale bỏ 17/12/2026 (thay bằng VSTEP B1 Cấp tốc) */
   const prune = () => { if (Array.isArray(A.COURSES)) A.COURSES = A.COURSES.filter((c) => !(c && (GONE(c.id) || c.exam === 'IELTS'))); ['SYLLABUS', 'COURSE_INFO', 'COURSE_SESSIONS'].forEach((k) => { const o = A[k]; if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).forEach((id) => { if (GONE(id)) delete o[id]; }); }); if (A.EXAMS && A.EXAMS.IELTS) delete A.EXAMS.IELTS; if (A.PATHS && A.PATHS.IELTS) delete A.PATHS.IELTS; if (A.PATHS) Object.keys(A.PATHS).forEach((e) => { if (Array.isArray(A.PATHS[e])) A.PATHS[e] = A.PATHS[e].filter((id) => !GONE(id)); }); };

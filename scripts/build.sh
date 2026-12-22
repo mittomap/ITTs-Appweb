@@ -14,16 +14,16 @@ sed -i -E "s/\?v=[0-9]+/?v=$V/g" dev.html admin.html src/js/app.js
 sed -i -E "s#dist/app(-[0-9]+)?\.(js|css)#dist/app-$V.\2#g" admin.html
 grep -q 'dist/app-[0-9]*\.js[^"]*" onerror' admin.html || sed -i -E 's#(<script src="dist/app-[0-9]+\.js\?v=[0-9]+")>#\1 onerror="if(!/[?\&]r=/.test(location.search))location.replace(location.pathname+\x27?r=\x27+Date.now()+location.hash)">#' admin.html
 # Giữ lại các bản đóng gói trong 1 giờ gần nhất (ít nhất 12 bản): trang HTML cũ còn trong bộ nhớ đệm của trình duyệt
-# (GitHub Pages cho đệm 10 phút; hv-<V>.js lỗi thì trang tự tải lại; update.js nhắc tải bản mới) vẫn tìm thấy đúng file
-# nó trỏ tới, không bị trang trắng. Bản cũ hơn thì xóa, kể cả hv/bai/css mồ côi không còn app-<V>.js đi kèm.
+# (GitHub Pages cho đệm 10 phút; gói nào lỗi vì đã xóa thì trang tự tải lại; update.js nhắc tải bản mới) vẫn tìm thấy đúng file
+# nó trỏ tới, không bị trang trắng. Bản cũ hơn thì xóa, kể cả gói hv/hoc/sau/de/bai/css mồ côi không còn app-<V>.js đi kèm.
 # (17/12/2026: giữ 2 ngày làm dist/ phình 1841 file, 5,3 GB, gấp 5 lần giới hạn 1 GB của GitHub Pages.)
 # (22/12/2026: nhiều thread đẩy liên tục, 6 giờ đã là 1.085 file, 3,6 GB, nên hạ còn 1 giờ.)
 rm -f dist/app.js dist/app.css
 KEEP_AFTER=$((V - 3600))
 KEEP_LAST=$(ls dist/app-*.js 2>/dev/null | sed -E 's#.*app-([0-9]+)\.js#\1#' | sort -n | tail -n 12 | tr '\n' ' ')
-for f in dist/app-*.js dist/app-*.css dist/hv-*.js dist/bai-*.js; do
+for f in dist/app-*.js dist/app-*.css dist/hv-*.js dist/hoc-*.js dist/sau-*.js dist/de-*.js dist/admin-*.js dist/bai-*.js; do
   [ -e "$f" ] || continue
-  n=$(basename "$f"); n=${n#*-}; n=${n%%.*}
+  n=$(basename "$f"); n=${n%%.*}; n=${n##*-} # số phiên bản đứng cuối tên file
   case "$n" in *[!0-9]*|'') continue;; esac
   case " $KEEP_LAST " in *" $n "*) continue;; esac
   if [ "$n" -lt "$KEEP_AFTER" ]; then rm -f "$f"; fi
@@ -35,37 +35,29 @@ for f in $(grep -o 'src="src/js/[^"?]*' dev.html | sed 's/src="//'); do
   cat "$f" >> dist/app.src.js
 done
 $ESB dist/app.src.js --minify --target=es2019 --legal-comments=none --log-override:duplicate-object-key=error --log-level=warning --outfile=dist/app-$V.js
-# Bản cho học viên (index.html): nội dung buổi của các khóa phụ tải sau (src/js/sessionsload.js).
-# Gói chính dist/hv-<V>.js chỉ có khung buổi của các khóa đó; nội dung đầy đủ ở dist/bai-<V>.js. Trang quản trị vẫn dùng dist/app-<V>.js (đủ nội dung).
-LAZY=""
-for f in $(grep -o 'src="src/js/[^"?]*' dev.html | sed 's/src="//'); do
-  case "$f" in src/js/data/sessions-*.js) grep -q VSTEP_SESSIONS "$f" || LAZY="$LAZY $f";; esac
+# Bản cho học viên (index.html) và Cổng Mentor (mentor.html): chia nhiều gói để trang đầu nhẹ (scripts/chia-goi.js nói gói nào có gì).
+# Trang quản trị vẫn dùng dist/app-<V>.js (đủ nội dung).
+GOI_TMP=$(mktemp -d)
+NAMES=$(node scripts/chia-goi.js "$GOI_TMP")
+GOI=$(node -e 'const [v,...n]=process.argv.slice(1),o={};n.forEach((x)=>{const [k,f]=x.split("=");o[k]="dist/"+f+"-"+v+".js?v="+v});console.log(JSON.stringify(o))' $V hoc=hoc sau=sau de=de $NAMES)
+printf '%s' "$GOI" > dist/goi.json
+{ printf 'window.ITTS_GOI = %s;\n' "$GOI"; cat "$GOI_TMP/hv.src.js"; } > "$GOI_TMP/hv2" && mv "$GOI_TMP/hv2" "$GOI_TMP/hv.src.js"
+for f in "$GOI_TMP"/*.src.js; do
+  n=$(basename "$f" .src.js); DUP=error; [ "$n" = admin ] && DUP=silent # admin.js có vài nhãn ghi hai lần, vô hại
+  $ESB "$f" --minify --target=es2019 --legal-comments=none --log-override:duplicate-object-key=$DUP --log-level=warning --outfile=dist/$n-$V.js
 done
-node scripts/split-sessions.js dist/stub.src.js dist/bai.src.js $LAZY
-: > dist/hv.src.js
-STUB=0
-for f in $(grep -o 'src="src/js/[^"?]*' dev.html | sed 's/src="//'); do
-  case " $LAZY " in *" $f "*) if [ $STUB = 0 ]; then cat dist/stub.src.js >> dist/hv.src.js; STUB=1; fi; continue;; esac
-  printf '\n;/* %s */\n' "$f" >> dist/hv.src.js
-  cat "$f" >> dist/hv.src.js
-done
-$ESB dist/hv.src.js --minify --target=es2019 --legal-comments=none --log-override:duplicate-object-key=error --log-level=warning --outfile=dist/hv-$V.js
-$ESB dist/bai.src.js --minify --target=es2019 --legal-comments=none --log-override:duplicate-object-key=error --log-level=warning --outfile=dist/bai-$V.js
-rm dist/hv.src.js dist/bai.src.js dist/stub.src.js
+rm -rf "$GOI_TMP"
 $ESB src/css/app.css --minify --log-level=warning --outfile=dist/app-$V.css
 rm dist/app.src.js
-# index.html = dev.html nhưng chỉ nạp 1 file JS và 1 file CSS
-awk -v V="$V" '
-  /<script src="src\/js\// { if (!done) { print "<script>window.ITTS_LAZY=\"dist/bai-" V ".js?v=" V "\"</script>"; print "<script src=\"dist/hv-" V ".js?v=" V "\" onerror=\"if(!/[?&]r=/.test(location.search))location.replace(location.pathname+\047?r=\047+Date.now()+location.hash)\"></script>"; done = 1 } next }
-  { gsub(/src\/css\/app\.css\?v=[0-9]+/, "dist/app-" V ".css?v=" V); print }
-' dev.html > index.html
-# Cổng Mentor = trang quản trị chạy ở chế độ Mentor (src/admin/flag-mentor.js), cùng bản đóng gói
-sed -e 's#src/admin/flag.js#src/admin/flag-mentor.js#' -e 's#<title>[^<]*</title>#<title>Cổng Mentor · The Tutors</title>#' -e 's#<meta name="robots"[^>]*>#&\n<meta name="description" content="Cổng Mentor The Tutors: điều hành buổi Mentor qua Zoom, học viên đã gặp, báo sự cố.">#' admin.html > mentor.html
+node scripts/trang-goi.js $V
+# Màn mở đầu có sẵn trong index.html: chụp lại từ app vừa dựng, khác bản cũ thì ghi lại trang (không có Playwright thì giữ bản đã lưu)
+[ "$(node scripts/man-dau.js)" = "đổi" ] && node scripts/trang-goi.js $V || true
+rm dist/goi.json
 printf '{"v":"%s"}\n' "$V" > version.json
-echo "build $V: $(wc -c < dist/hv-$V.js) B js học viên (+ $(wc -c < dist/bai-$V.js) B nội dung tải sau), $(wc -c < dist/app-$V.js) B js admin, $(wc -c < dist/app-$V.css) B css"
+echo "build $V: $(wc -c < dist/hv-$V.js) B js học viên (+ $(cat dist/hoc-$V.js dist/sau-$V.js dist/de-$V.js dist/bai-*-$V.js | wc -c) B tải sau), $(wc -c < dist/app-$V.js) B js admin, $(wc -c < dist/app-$V.css) B css"
 # Đưa ngay file đóng gói mới vào git (16/12/2026: một lần đẩy chỉ commit các trang HTML mà quên dist/,
 # trang thật trỏ tới file không có trên GitHub, admin hiện "Trang quản trị chưa mở được").
 # smoke-test.js kiểm lại: mọi file trang HTML trỏ tới phải nằm trong git.
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  git add -A dist/ 2>/dev/null; git add dist/app-$V.js dist/app-$V.css dist/hv-$V.js dist/bai-$V.js index.html admin.html mentor.html dev.html version.json src/js/app.js 2>/dev/null || true
+  git add -A dist/ 2>/dev/null; git add dist/app-$V.js dist/app-$V.css index.html admin.html mentor.html dev.html version.json src/man-dau.html src/js/app.js 2>/dev/null || true
 fi

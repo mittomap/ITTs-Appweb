@@ -7,7 +7,7 @@
     const out = [], seen = new Set();
     A.VSTEP_SESSIONS.forEach((s) => s.parts.forEach((p) => p.pages.forEach((q) => {
       if (q.kind !== 'cards') return;
-      q.items.forEach((it) => {
+      (q.items || []).forEach((it) => { /* khung buổi chưa tải nội dung: chưa có thẻ từ */
         const k = it[0].toLowerCase(); if (seen.has(k)) return; seen.add(k);
         out.push({ w: it[0], m: it[1], ex: it[2] || '', sno: s.no, stitle: s.title, sid: s.id });
       });
