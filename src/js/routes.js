@@ -1,7 +1,7 @@
 /* Sơ đồ URL của app học viên: một nơi duy nhất để tạo link (A.url.*), đọc link (A.parseRoute) và chuyển link cũ sang link mới (A.legacyHash).
-   Quy ước: hash route (#/...) để chạy được cả trên GitHub Pages lẫn trong khung artifact; tiếng Việt không dấu, chữ thường, nối bằng gạch ngang; có thứ bậc
+   Khóa '#/...' ở đây là tên trang trong code; thanh địa chỉ không có dấu # (src/js/duong-dan.js đổi qua lại). Quy ước: tiếng Việt không dấu, chữ thường, nối bằng gạch ngang; có thứ bậc
    (khoa-hoc › buoi › phan, luyen-tap › ky-nang › de, module › ten-module › bai, dang-ky-thi › ho-so).
-   Thêm màn hình mới: thêm hàm tạo link vào A.url, thêm dòng vào ROUTES ở app.js, nếu thay link cũ thì thêm vào LEGACY bên dưới. */
+   Thêm màn hình mới: thêm hàm tạo link vào A.url, thêm dòng vào ROUTES ở app.js, thêm tiêu đề vào src/dia-chi.json, nếu thay link cũ thì thêm vào LEGACY bên dưới. */
 (function (A) {
   const SK = { core: 'core', reading: 'doc', listening: 'nghe', writing: 'viet', speaking: 'noi', mixed: 'tong-hop' };
   const SKR = { core: 'core', doc: 'reading', nghe: 'listening', viet: 'writing', noi: 'speaking', 'tong-hop': 'mixed' };

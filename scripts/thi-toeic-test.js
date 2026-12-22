@@ -13,7 +13,7 @@ const ok = (c, m, x) => { if (!c) { bad++; console.log('LỖI: ' + m + (x !== un
       const D = await p.evaluate((id) => { const T = App.MOCKS.find((x) => x.id === id), o = { n: [], bad: [], f: [] }; T.secs.forEach((S) => S.parts.forEach((P) => { let n = 0; P.sets.forEach((s, i) => { if (s.audio) o.f.push(s.audio); if (s.audio && !s.tr) o.bad.push(P.title + ' bộ ' + (i + 1) + ' thiếu lời thoại'); if (s.pic && !App.art[s.pic]) o.bad.push('không có tranh ' + s.pic); s.qs.forEach((q) => { n++; if (!(q[2] >= 0 && q[2] < q[1].length) || !q[3] || new Set(q[1]).size !== q[1].length) o.bad.push(P.title + ': ' + q[0]); }); }); o.n.push(n); })); return o; }, ID);
       ok(D.n.join() === '6,25,39,30,30,16,54', 'đủ 7 phần, 200 câu', D.n); ok(!D.bad.length, 'dữ liệu từng câu', D.bad.slice(0, 5)); const lost = D.f.filter((f) => /^assets\//.test(f) && !fs.existsSync(path.join(__dirname, '..', f))); ok(!lost.length, 'đủ file nghe', lost);
     }
-    await p.evaluate((id) => { location.hash = App.url.mock(id); }, ID); await p.waitForSelector('[data-act=start]'); await p.click('[data-act=start]'); await p.waitForSelector('[data-play]');
+    await p.evaluate((id) => { App.loc.hash = App.url.mock(id); }, ID); await p.waitForSelector('[data-act=start]'); await p.click('[data-act=start]'); await p.waitForSelector('[data-play]');
     ok(!/He is carrying a box/.test(await p.textContent('.a2-sec')), N + 'Part 1: đang thi không hiện chữ của phương án');
     await p.click('[data-play]'); await p.waitForSelector('[data-tsact=now]'); ok(await p.locator('[data-play]').first().isDisabled(), N + 'mỗi đoạn chỉ nghe một lần');
     for (let i = 0; i < 6; i++) { await p.click('[data-tsact=now]'); await p.waitForTimeout(100); await p.waitForSelector('[data-tsact=now]'); }
@@ -33,7 +33,7 @@ const ok = (c, m, x) => { if (!c) { bad++; console.log('LỖI: ' + m + (x !== un
     await p.close();
   }
   const p = await b.newPage({ viewport: { width: 1400, height: 900 } }); p.on('pageerror', (e) => errs.push('admin: ' + e.message)); await p.goto(BASE + 'admin.html'); await p.waitForFunction(() => window.App && App.MOCKS);
-  const i = await p.evaluate((id) => App.MOCKS.findIndex((x) => x.id === id), ID); await p.evaluate((i) => { location.hash = '#/soan/thi-thu/' + i + '/0/2/10'; }, i); await p.waitForTimeout(1500);
+  const i = await p.evaluate((id) => App.MOCKS.findIndex((x) => x.id === id), ID); await p.evaluate((i) => { App.loc.hash = '#/soan/thi-thu/' + i + '/0/2/10'; }, i); await p.waitForTimeout(1500);
   const H = await p.evaluate(() => document.body.innerText); ok(/Đề TOEIC/.test(H) && /Các bộ câu/.test(H) && /Lời thoại/.test(H) && /Bộ 11/.test(H), 'trang soạn: mở đúng bộ câu, đủ ô');
   await b.close(); ok(!errs.length, 'không lỗi JS', errs.slice(0, 3)); console.log(bad ? bad + ' lỗi' : 'thi-toeic-test: all passed'); process.exit(bad ? 1 : 0);
 })();

@@ -19,3 +19,5 @@ Repo web: `itts-app-web-info`. Đọc file này khi đổi khóa, giá, route, c
 - Ẩn cả một kỳ thi: `EXAMS[kỳ thi].on === false` (admin app › Thông tin kỳ thi). `A.COURSES`, `A.PATHS` vẫn chứa đủ, nên web phải tự lọc theo `A.EXAMS[ex].on` khi đồng bộ (khóa, giá, trang kỳ thi, form).
 
 **Bài kiểm tra trình độ trên web (22/12/2026):** web chép `GOAL.test.sets` (qua `sync-from-app.js`) và dùng `A.goalTestSets`, `A.goalTestLevel` trong `goal-calc.js`. Đổi đề, mốc xếp bậc ở app thì web tự theo sau lần đồng bộ; đổi tên hai hàm này thì báo thread web.
+
+**Link web trỏ sang app (22/12/2026):** không có dấu #, dạng `<appUrl>hoc-thu/?ky=vstep` (`appLink` trong `render.js`), voucher `<appUrl>thanh-vien-dac-biet/TV-…/`, quản trị `<appUrl>admin/<mục>/`. Trang mới phải lên app trước, web trỏ tới sau.

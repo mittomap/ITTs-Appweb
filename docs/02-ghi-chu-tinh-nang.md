@@ -1257,6 +1257,10 @@ Quy trình: docs/14. Bài kiểm giữ lại: `van-hanh-test.js`, `tk-test.js`.
 - **Suất tài trợ.** Mở trên máy mới cần mật khẩu; số của thành viên khác bị chặn; trang nhận mã ghi rõ chưa gồm buổi học với Mentor. Thu hồi thì đóng ở mọi máy của tài khoản.
 - **Admin.** "Mật khẩu Mentor" đổi tên thành "mật khẩu máy chủ" ở mọi nơi. Sửa lỗi bấm Lưu một câu làm 12 câu khác tự đổi (`content.js`, `CHU_CU`: so theo từng ô).
 
+## Địa chỉ không dấu # (22/12/2026)
+
+Anh: "xem lại hệ thống link nhé, có dấu # hơi kỳ". App, trang quản trị app, Cổng Mentor đều bỏ dấu #: `…/luyen-tap/`, `…/admin/khoa-hoc/`, `…/mentor/lich-ca/`. Link cũ tự chuyển, giữ mã voucher và tham số. Dán link trang chính, khóa, đề vào Zalo, Facebook hiện tiêu đề và ảnh. Link `tu-van` mở khi đã đăng nhập thì sang tab Tư vấn đạt mục tiêu của trang Khóa học (trước đó báo Không tìm thấy). Cách làm, chỗ sửa: docs/03 mục 7.
+
 ## Làm lại bố cục trang học viên, quản trị (22/12/2026, đêm)
 
 Quy tắc: docs/10 mục 50. Cách soi: docs/14 mục 4. Bài kiểm: `bo-cuc-test.js`.

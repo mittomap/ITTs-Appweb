@@ -172,6 +172,6 @@
     e.preventDefault(); e.stopPropagation();
     const [b, src] = g.dataset.wbgo.split(':'); if (!BOOK[b]) return;
     sessionStorage.setItem('itts-wb-' + b, JSON.stringify({ src: src || 'all', sk: 'all', st: 'open' }));
-    location.hash = BOOK[b].url();
+    A.loc.hash = BOOK[b].url();
   }, true);
 })(window.App);

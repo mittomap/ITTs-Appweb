@@ -65,7 +65,7 @@
         <div class="grp-flow${GRP.every((g) => g.list.length < 2) ? ' g1' : ''}">${GRP.map((g) => group(g.title, g.sub, g.list, g.id)).join('')}</div>
         ${!list.length ? `<div class="card empty">${cam('think', 72)}<p>Chưa có đề ${esc(ex)} cho kỹ năng này.</p></div>` : ''}`;
       },
-      onClick(b) { if (b.dataset.allg) { const g = b.dataset.allg; if (openG.has(g)) openG.delete(g); else openG.add(g); return true; } if (b.dataset.ex) { ex = b.dataset.ex; A.pickExam(ex); return true; } if (b.dataset.filter) { filter = b.dataset.filter; return true; } if (b.dataset.start) { const T0 = A.PRACTICE.find((x) => x.id === b.dataset.start); if (T0 && T0.skill === 'mixed') keep = { filter, ex }; location.hash = A.url.exam(b.dataset.start, !tOn(b.dataset.start)); } },
+      onClick(b) { if (b.dataset.allg) { const g = b.dataset.allg; if (openG.has(g)) openG.delete(g); else openG.add(g); return true; } if (b.dataset.ex) { ex = b.dataset.ex; A.pickExam(ex); return true; } if (b.dataset.filter) { filter = b.dataset.filter; return true; } if (b.dataset.start) { const T0 = A.PRACTICE.find((x) => x.id === b.dataset.start); if (T0 && T0.skill === 'mixed') keep = { filter, ex }; A.loc.hash = A.url.exam(b.dataset.start, !tOn(b.dataset.start)); } },
       onChange(e) { const id = e.target.dataset && e.target.dataset.timer; if (id) { if (e.target.checked) per[id] = 1; else delete per[id]; localStorage.setItem('itts-timer-per', JSON.stringify(per)); } }
     };
   };
@@ -218,7 +218,7 @@
       draw(); window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     /* Làm lại từ đầu (đề Tổng hợp hỏi trước: host.askAgain) */
-    function again() { if (last) { location.hash = A.url.exam(T.id, !!pm); return; } stop(); DS.removeItem(DK); left = T.mins * 60; clk = null; tmr = A.tm.blank(); done = false; picks = {}; chk = {}; fl = {}; only = 'all'; A.rl.reset(K); evOn = null; checks = {}; stage = 0; sp = null; said = false; if (T.skill === 'writing') text = ''; if (host) saveDraft(); draw(); startTimer(); }
+    function again() { if (last) { A.loc.hash = A.url.exam(T.id, !!pm); return; } stop(); DS.removeItem(DK); left = T.mins * 60; clk = null; tmr = A.tm.blank(); done = false; picks = {}; chk = {}; fl = {}; only = 'all'; A.rl.reset(K); evOn = null; checks = {}; stage = 0; sp = null; said = false; if (T.skill === 'writing') text = ''; if (host) saveDraft(); draw(); startTimer(); }
     function spk() {
       const s = T.stages[stage];
       const run = (phase, secs) => {

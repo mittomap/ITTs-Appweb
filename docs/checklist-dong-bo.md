@@ -47,7 +47,7 @@ Kiểm: smoke-test <all passed>, <script khác>; ảnh TRƯỚC/SAU máy tính +
 |---|---|
 | Kéo `main` ngay trước khi đẩy: `git fetch origin main && git merge origin/main` (nhiều thread song song). Xung đột ở file sinh ra: lấy bản nào cũng được rồi build lại; `dev.html`, `admin.html` thì giữ đủ dòng `<script>` của cả hai bên (`scripts/kiem-the-script.js` chặn khi rơi file) | `git log origin/main..HEAD` chỉ còn commit của mình + commit gộp |
 | `./scripts/build.sh` (tự `git add` `dist/` + trang HTML) | `git status` không còn `dist/` chưa thêm |
-| `python3 -m http.server 8765 & node scripts/smoke-test.js` | in `all passed`. Đụng URL thì thêm `node scripts/url-test.js` |
+| `python3 scripts/may-chu.py & node scripts/smoke-test.js` | in `all passed`. Đụng URL thì thêm `node scripts/url-test.js`, `node scripts/link-test.js`. Thêm trang: thêm tiêu đề vào `src/dia-chi.json` |
 | Đẩy `main` và `claude/project-thread-hwxu91` (GitHub Pages) | `git ls-remote origin main claude/project-thread-hwxu91` cùng mã commit |
 | Đăng artifact app `LSCkJMtjztdv6jK8soFxGh` (và admin `3hkMLTCkHBXALd3whKPkYc` nếu đổi admin) **từ bản đã gộp main** | danh sách file: docs/03 mục 5 |
 | docs/: 02 (tính năng), 03 (vận hành), 04 (việc dev còn làm) cho việc vừa làm; đổi cấu trúc thì file luồng trong `docs/luong/` (+ `docs/00-so-do-tri-thuc.md`, `CLAUDE.md` nếu đổi luồng, file chung) | báo cáo liệt kê **file docs/ đã sửa** |
@@ -90,7 +90,7 @@ Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì
 | **Nội dung buổi học, đề** | `node scripts/check-sessions.js`; số buổi, số đề trên web tự theo sau đồng bộ (đừng ghi số tay trong chữ web) | `check-sessions.js`, smoke |
 | **Tài liệu, bài thầy giao** (`homework.js`, `bai.gs`) | Luật ở docs/luong/bai-nop.md; hướng dẫn admin, Sổ tay trang `bai-thay-giao`; đổi dữ liệu gửi đi thì sửa Chính sách bảo mật của web | `node scripts/homework-test.js` |
 | **Trợ lý bé** (`assist*.js`, `hoi.gs`), hoặc thêm tính năng, đổi chính sách, đổi tên gọi mà học viên hay hỏi | Thêm, sửa câu ở `src/js/data/assist.js` (bản đã xuất bản thì sửa ở admin); không gõ tay giá; đổi dữ liệu gửi đi thì sửa Chính sách bảo mật của web | `node scripts/assist-test.js` (trả lời sai = 0), `assist-ui-test.js`, `assist-nut-test.js` (nút mở đúng kỳ thi; trang mới có tab kỳ thi thì thêm vào `PAGE` của `assist-open.js`) |
-| **Video tương tác TOEIC** (`tvideo.js`, `src/admin/toeic.js`, `segs`) | Luật chạy trong docs/luong/hoc-toeic.md; hướng dẫn admin "Soạn bài video tương tác"; Sổ tay trang `video-toeic`; đổi hình video mẫu thì chạy `scripts/toeic-mau/dung-video.js` | `node scripts/tvideo-test.js`, `check-sessions.js` |
+| **Video tương tác TOEIC** (`tvideo.js`, `src/admin/toeic.js`, `segs`) | Luật chạy trong docs/luong/hoc-toeic.md; hướng dẫn admin "Soạn bài video tương tác"; Sổ tay trang `video-toeic`; đổi lời giảng, bảng trong video của bé thì sửa `scripts/be-giang/kich-ban/` rồi chạy `dung.js` (cách dùng ở mục "Bé giảng bài") | `node scripts/tvideo-test.js`, `check-sessions.js` |
 | **Hỏi Mentor, Cổng Mentor, máy chủ `mentor.gs`** | Đẩy `scripts/apps-script/**` là workflow `apps-script.yml` tự lên Apps Script; chữ trên trang ở `MENTOR_ROOM.text` (admin); docs/07, 08 | smoke Hỏi Mentor (xếp hàng, đến lượt, vào phòng mọi đường, quyền) |
 | **Lỗi trang trắng, cache** | docs/03 mục 9 | smoke + mở GitHub Pages thật sau 10 phút |
 | **Việc cần theo dõi liên tục** (bài hẹn giờ, bình luận, trang chạy thật) | Tự đặt lịch kiểm định kỳ (`send_later` / `create_trigger`); lượt nào cũng báo, kể cả khi ổn | lịch đã tạo, ghi trong báo cáo |

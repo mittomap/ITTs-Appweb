@@ -2,7 +2,7 @@
    Bài dài nhất của từng kiểu màn, trên màn thấp, phóng to, máy tính bảng, điện thoại đứng và ngang:
    1. khối đứng yên (position: sticky) cao hơn màn thì phải tự cuộn bên trong hoặc trượt tới lộ đáy; 2. khung cuộn còn chữ thì có dấu báo, tới cuối thì mất, dòng cuối thấy đủ;
    3. bàn phím tới được cuối bài đọc; 4. bấm số câu thì đầu câu nằm dưới thanh số câu.
-   Chạy: python3 -m http.server 8765 & node scripts/cuon-test.js (~1 phút; smoke-test.js tự gọi; ANH=/thư/mục thì chụp mọi màn). Không gọi máy chủ thật. */
+   Chạy: python3 scripts/may-chu.py & node scripts/cuon-test.js (~1 phút; smoke-test.js tự gọi; ANH=/thư/mục thì chụp mọi màn). Không gọi máy chủ thật. */
 const { chromium } = require('playwright');
 const B = process.env.BASE || 'http://localhost:8765/index.html';
 const CO = [[1366, 768], [1366, 600], [1120, 560], [911, 480], [768, 1024], [390, 844, 1], [844, 390, 1]];
@@ -92,10 +92,12 @@ const soat = async () => {
     for (const x of L.length ? L : ['#/']) { await p.evaluate((k) => { location.hash = k; }, x); await p.waitForTimeout(350); const E = await p.evaluate(soat); check(!E.length, `${t} ${w}x${h} ${x}: ${E.join(' | ')}`); }
     await c.close();
   }));
+  /* Đồng hồ giả 10:00 sáng giờ Việt Nam: chạy bài kiểm ban đêm (ngoài giờ trực) hàng chờ vẫn mở */
+  const gio10 = (D) => { const l = (3 - new D().getUTCHours()) * 36e5; return class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + l); } static now() { return D.now() + l; } }; };
   /* Cổng Mentor sau khi đăng nhập (máy chủ giả): mọi mục menu, rồi Điều hành buổi lúc đang trực, hàng chờ dài, đang gặp học viên, tin nhắn hỏi */
   const DAI = 'Em làm bài viết thư mà bị trừ điểm phần từ nối, em chưa hiểu vì sao câu này sai và nên sửa thế nào. '.repeat(6), U = (i) => String(i).repeat(32);
   await Promise.all([[1366, 600], [911, 480], [390, 844, 1], [844, 390, 1]].map(async ([w, h, dt]) => {
-    const M = require('./may-chu-gia')(), c = await b.newContext({ viewport: { width: w, height: h }, isMobile: !!dt, hasTouch: !!dt }); await M.noi(c); await c.route(/zoom\.us/, (r) => r.abort());
+    const M = require('./may-chu-gia')(), c = await b.newContext({ viewport: { width: w, height: h }, isMobile: !!dt, hasTouch: !!dt }); M.datGio(gio10(Date)); await M.noi(c); await c.addInitScript(`window.Date = (${gio10})(Date)`); await c.route(/zoom\.us/, (r) => r.abort());
     await c.addInitScript(() => { try { localStorage.setItem('itts-admin-tour-off', '1'); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); } catch (e) { /* trang trống */ } });
     const p = await c.newPage(), o = `Cổng Mentor ${w}x${h} `; p.on('pageerror', (e) => check(false, o + 'lỗi JS ' + e.message)); await p.goto(B.replace(/[^/]*$/, 'mentor.html'));
     for (let i = 1; i < 7; i++) { M.post({ action: 'mentor_ask', uid: U(i), name: 'Học viên ' + i, skill: 'Đọc', text: DAI }); M.post({ action: 'mentor_bai_send', uid: U(i), name: 'Học viên ' + i, sid: 't45s1', cid: 'toeic-450', bt: 'Buổi 1', tid: 't' + i, tt: 'Viết 5 câu', text: DAI }); }

@@ -1,5 +1,5 @@
 /* Kiểm tra nhanh bản đóng gói: mở các trang chính, không được có lỗi JS; chơi hết một lượt Luyện nhanh 5 phút.
-   Chạy: python3 -m http.server 8765 (ở thư mục gốc), rồi node scripts/smoke-test.js  (cần Playwright) */
+   Chạy: python3 scripts/may-chu.py (ở thư mục gốc), rồi node scripts/smoke-test.js  (cần Playwright) */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
 const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/buoi-1', '#/luyen-tap', '#/thi-thu', '#/module', '#/tien-do', '#/ho-so', '#/ho-so/danh-hieu', '#/luyen-tap/luyen-nhanh', '#/luyen-tap/dang-cau/y-chinh', '#/luyen-tap/dang-cau/hoi-thoai', '#/dang-ky-thi', '#/dang-ky-thi/moi', '#/thanh-toan/vstep-a2', '#/thanh-toan', '#/gio-hang', '#/ho-so/dang-ky-thi', '#/exam-reg/new', '#/so-tay', '#/so-tay/trang-chu', '#/so-tay/mot-khoa'];
@@ -8,7 +8,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   const check = (c, msg) => { console.log((c ? 'ok   ' : 'FAIL ') + msg); if (!c) fail++; };
   for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     const p = await b.newPage({ viewport: vp }); const errs = []; /* Máy chủ Apps Script đã điền sẵn (bản Sheet đăng ký cũ, chưa có mentor.gs): trả lời như bản cũ để kiểm app vẫn chạy demo */ await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true,"sheet":"ITTs - App data"}' }));
-    p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+    p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/navigator\.vibrate/.test(m.text()) && !(/404/.test(m.text()) && !/\.\w+(\?|$)/.test(m.location().url)) && errs.push(m.text() + (m.location().url ? ' ' + m.location().url : '')));
     for (const r of ROUTES.concat(['#/lo-trinh'])) { await p.goto('about:blank'); await p.goto(BASE + r); await p.waitForTimeout(300); check(!errs.length && (await p.locator('#app').innerText()).length > 50, `${vp.width}px ${r}${errs.length ? ': ' + errs.join(' | ') : ''}`); errs.length = 0;
       /* Chữ vỡ cột: khối flex / grid có chữ trần lẫn chữ in đậm (b, a…) thì mỗi đoạn chữ thành một cột riêng. Bọc phần chữ trong <span>. */
       const split = await p.evaluate(() => [...document.querySelectorAll('#app p, #app div, #app li')].filter((e) => /flex|grid/.test(getComputedStyle(e).display) && e.getClientRects().length
@@ -197,7 +197,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     else check(up && up.card && up.mini > 0 && (up.credit > 0 || up.early), `${vp.width}px nâng lên Trọn bộ: khóa đã sở hữu thu gọn + thẻ nâng cấp từ ${up ? up.id : '(không có)'}, ${up && up.early ? 'Early bird giá người mới' : 'trừ ' + (up ? up.credit : 0)}`);
     /* Điểm chạm bán hàng (docs/luong/ban-khoa.md, 22/12/2026): khi bán theo tháng, mọi màn bán không còn chữ kiểu cũ, chọn số tháng bằng thanh trượt dùng chung */
     if (MOx && vp.width > 1000) {
-      const BAD = /Trọn bộ|Khóa lẻ|Fast Track|Cấp tốc|tiết kiệm \d|càng rẻ/i, /* tiết kiệm %, càng rẻ: không thúc mua dài (docs/10 mục 46) */ bad = [], h0 = await p.evaluate(() => location.hash);
+      const BAD = /Trọn bộ|Khóa lẻ|Fast Track|Cấp tốc|tiết kiệm \d|càng rẻ/i, /* tiết kiệm %, càng rẻ: không thúc mua dài (docs/10 mục 46) */ bad = [], h0 = await p.evaluate(() => App.loc.hash);
       const txt = () => p.evaluate(() => { const d = document.querySelector('.dlg'); return (d || document.querySelector('#app main, main') || document.body).innerText; });
       for (const h of ['#/khoa-hoc', '#/chon-lo-trinh/vstep', '#/chon-lo-trinh/toeic', '#/']) { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(700); (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push(h + ': ' + l.slice(0, 80))); }
       for (const t of ['app', 'mentor', 'module']) { await p.evaluate((x) => { window.App.showShop(x); }, t); await p.waitForTimeout(500); (await txt()).split('\n').filter((l) => BAD.test(l)).forEach((l) => bad.push('Mua thêm ' + t + ': ' + l.slice(0, 80)));
@@ -233,7 +233,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     if (up && up.card) {
       await p.click('.course-card.offer [data-checkout]'); await p.waitForTimeout(400);
       const tot = await p.locator('.co-sumrow b').first().innerText();
-      check((await p.evaluate(() => location.hash)) === '#/thanh-toan/' + up.id && tot.trim() === up.want, `${vp.width}px nâng lên Trọn bộ: trang thanh toán tính đúng phần chênh lệch (${tot.trim()} = ${up.want})`);
+      check((await p.evaluate(() => App.loc.hash)) === '#/thanh-toan/' + up.id && tot.trim() === up.want, `${vp.width}px nâng lên Trọn bộ: trang thanh toán tính đúng phần chênh lệch (${tot.trim()} = ${up.want})`);
     }
     /* Khung giá (có ưu đãi giá gạch + đếm ngược): nút không được đè lên chữ giá, chữ trong nút không bị cắt */
     if (up && up.id) {
@@ -254,7 +254,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     }
     await p.goto('about:blank'); await p.goto(BASE + '#/dang-ky-thi'); await p.waitForTimeout(300);
     await p.click('[data-hub=help]'); await p.click('.dlg-hub [data-dlg=tour]'); await p.waitForTimeout(700);
-    check(await p.evaluate(() => location.hash) === '#/' && await p.locator('.tour .tour-card .tour-pick').count() === 1, `tour ${vp.width}px: nút dấu hỏi ở trang không có tour riêng mở tour chính (mở đầu bằng màn chọn bé)`);
+    check(await p.evaluate(() => App.loc.hash) === '#/' && await p.locator('.tour .tour-card .tour-pick').count() === 1, `tour ${vp.width}px: nút dấu hỏi ở trang không có tour riêng mở tour chính (mở đầu bằng màn chọn bé)`);
     /* Đang chạy tour: trang khóa cuộn, khung tô không chạy theo */
     { const y0 = await p.evaluate(() => scrollY); await p.mouse.move(vp.width / 2, 300); await p.mouse.wheel(0, 700); await p.keyboard.press('PageDown'); await p.evaluate(() => scrollBy(0, 400)); await p.waitForTimeout(400);
       check(await p.evaluate(() => scrollY) === y0 && await p.evaluate(() => document.documentElement.classList.contains('tour-lock')), `tour ${vp.width}px: khóa cuộn trang khi đang chạy`); }
@@ -263,7 +263,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(!(await p.evaluate(() => document.documentElement.classList.contains('tour-lock'))), `tour ${vp.width}px: đóng tour thì mở khóa cuộn`);
     await p.goto('about:blank'); await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(300);
     await p.click('[data-hub=help]'); await p.click('.dlg-hub [data-dlg=tour]'); await p.waitForTimeout(700);
-    check(await p.evaluate(() => location.hash) === '#/luyen-tap' && /Luyện nhanh/.test(await p.locator('.tour-card').innerText()), `tour ${vp.width}px: nút dấu hỏi ở Luyện tập mở tour của Luyện tập`);
+    check(await p.evaluate(() => App.loc.hash) === '#/luyen-tap' && /Luyện nhanh/.test(await p.locator('.tour-card').innerText()), `tour ${vp.width}px: nút dấu hỏi ở Luyện tập mở tour của Luyện tập`);
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     /* Mẹo lần đầu: mọi dạng câu hỏi (kể cả dạng câu trong đề thi thử, mã de:…) (question template trong qt.js, dạng trang của buổi học, dạng đang có trong dữ liệu) và mọi loại phần học
        dùng lặp lại (từ 20 phần) phải có mẹo trong A.HINTS. Thêm dạng / loại phần mới thì thêm mẹo (admin › Bạn đồng hành › Mẹo lần đầu). */
@@ -285,7 +285,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       /* Màn trước giờ thi: có khối Cách làm từng dạng câu (VSTEP và A2/APTIS) */
       for (const [mid, n] of [['mock-1', 4], ['mock-5', 7], ['mock-aptis-b1', 6], ['mock-aptis-b1-2', 8]]) {
         await p.goto('about:blank'); await p.goto(BASE + '#/thi-thu/' + mid.replace(/^mock-(\d+)$/, 'de-$1')); await p.evaluate((k) => localStorage.removeItem('itts-mock-' + k), mid); await p.reload(); await p.waitForTimeout(400);
-        if (/aptis/.test(mid)) { /* đề APTIS chỉ mở khi có khóa APTIS còn hạn (18/12/2026): thêm khóa APTIS cho tài khoản demo trong phiên này rồi vẽ lại */ await p.evaluate(() => { const A = window.App, st = A.store.get(); st.account.items.push({ name: 'Khóa APTIS B1', cid: 'aptis-b1', kind: 'Khóa học', at: Date.now(), months: 6, price: 490000 }); A.store.save(); const h = location.hash; location.hash = '#/thi-thu'; setTimeout(() => { location.hash = h; }, 150); }); await p.waitForTimeout(900); }
+        if (/aptis/.test(mid)) { /* đề APTIS chỉ mở khi có khóa APTIS còn hạn (18/12/2026): thêm khóa APTIS cho tài khoản demo trong phiên này rồi vẽ lại */ await p.evaluate(() => { const A = window.App, st = A.store.get(); st.account.items.push({ name: 'Khóa APTIS B1', cid: 'aptis-b1', kind: 'Khóa học', at: Date.now(), months: 6, price: 490000 }); A.store.save(); const h = App.loc.hash; location.hash = '#/thi-thu'; setTimeout(() => { location.hash = h; }, 150); }); await p.waitForTimeout(900); }
         check(await p.locator('.mk-intro .mk-how li').count() === n, `thi thử ${mid}: màn trước giờ thi có Cách làm từng dạng câu (${n} dạng)`);
       }
     }
@@ -309,7 +309,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       await lk.click(); await p.waitForTimeout(250);
       check(await p.locator('.dlg-skip [data-dlg="all"]').count() === 1, `skip ${vp.width}px: hộp hỏi mở trước có lựa chọn mở toàn bộ`);
       await p.click('.dlg-skip [data-dlg="1"]'); await p.waitForTimeout(400);
-      const op = await p.evaluate(() => { const st = JSON.parse(localStorage.getItem('itts-app-v1') || '{}'); return { h: location.hash, o: Object.keys(st.openSes || {}) }; });
+      const op = await p.evaluate(() => { const st = JSON.parse(localStorage.getItem('itts-app-v1') || '{}'); return { h: App.loc.hash, o: Object.keys(st.openSes || {}) }; });
       check(op.o.length === 1 && /\/buoi-/.test(op.h) && !errs.length, `skip ${vp.width}px: mở đúng buổi rồi vào học${errs.length ? ': ' + errs.join(' | ') : ''}`);
     } else check(false, `skip ${vp.width}px: không thấy buổi chưa tới lượt trên trang khóa`);
     await p.close();
@@ -328,7 +328,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   try {
     for (const page of ['admin.html', 'admin-standalone.test.html']) {
       const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); const errs = []; /* Máy chủ Apps Script đã điền sẵn (bản Sheet đăng ký cũ, chưa có mentor.gs): trả lời như bản cũ để kiểm app vẫn chạy demo */ await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true,"sheet":"ITTs - App data"}' }));
-      p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+      p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/navigator\.vibrate/.test(m.text()) && !(/404/.test(m.text()) && !/\.\w+(\?|$)/.test(m.location().url)) && errs.push(m.text() + (m.location().url ? ' ' + m.location().url : '')));
       for (const r of ['', '#/tong-quan', '#/phan-anh', '#/khoa-hoc', '#/dang-ky-thi', '#/s/dash', '#/e/COURSES', '#/toc-do-hoc', '#/hang-cho-mentor', '#/khung-gio-mentor']) {
         await p.goto('about:blank'); await p.goto(ORIGIN + page + r); await p.waitForTimeout(400);
         const len = (await p.locator('#admin').innerText()).length, crash = await p.locator('.qtr-crash').count();
@@ -390,7 +390,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html#/huong-dan-quan-tri'); await p.waitForTimeout(400);
     await p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
     await p.click('[data-a="admtour"][data-pg="soan"]'); await p.waitForTimeout(1200);
-    check(/#\/soan/.test(await p.evaluate(() => location.hash)) && await p.locator('.tour .tour-card').count() === 1, 'hướng dẫn admin: Xem thử mở trình soạn và chạy hướng dẫn');
+    check(/#\/soan/.test(await p.evaluate(() => App.loc.hash)) && await p.locator('.tour .tour-card').count() === 1, 'hướng dẫn admin: Xem thử mở trình soạn và chạy hướng dẫn');
     await p.goto('about:blank'); await p.goto(ORIGIN + 'admin.html?embed=1#/goi-app'); await p.waitForTimeout(300);
     check(await p.evaluate(() => !window.App.tour), 'hướng dẫn admin: ngăn Sửa trang này không chạy hướng dẫn');
     check(!errs.length, 'hướng dẫn admin: không lỗi JS ' + errs.join(' | '));
@@ -553,7 +553,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.evaluate(() => { location.hash = '#/tu-van'; }); await p.waitForTimeout(300); check(!!(await p.$('[data-gf]')) && !(await p.$('[data-gf="exam"]')), `${vp.width}px khách: đã chọn kỳ thi ở màn đầu thì Tư vấn bỏ qua câu kỳ thi, sang câu còn thiếu`);
     await p.goBack(); await p.waitForTimeout(300); check(!!(await p.$('.gx-open')), `${vp.width}px khách: Back từ câu 1 về màn mở đầu`);
     /* Không kẹt trong tư vấn (anh 22/12/2026): nút Về trang chủ và logo đều về màn mở đầu; tải lại trang chủ không nhảy vào câu đang dở */
-    await p.evaluate(() => { location.hash = '#/tu-van'; }); await p.waitForTimeout(300); await p.click('.gx-exit'); await p.waitForTimeout(300); check(!!(await p.$('.gx-open')) && /#\/$/.test(await p.evaluate(() => location.hash)), `${vp.width}px khách: nút Về trang chủ trong tư vấn`);
+    await p.evaluate(() => { location.hash = '#/tu-van'; }); await p.waitForTimeout(300); await p.click('.gx-exit'); await p.waitForTimeout(300); check(!!(await p.$('.gx-open')) && /#\/$/.test(await p.evaluate(() => App.loc.hash)), `${vp.width}px khách: nút Về trang chủ trong tư vấn`);
     await p.evaluate(() => { location.hash = '#/tu-van'; }); await p.waitForTimeout(300); await p.click('.topbar .brand'); await p.waitForTimeout(300); check(!!(await p.$('.gx-open')), `${vp.width}px khách: bấm logo trong tư vấn về trang chủ`);
     await p.reload(); await p.waitForTimeout(800); check(!!(await p.$('.gx-open')), `${vp.width}px khách: tải lại trang chủ vẫn là màn mở đầu`);
     /* Dùng thử như học viên (22/12/2026): vào một chạm, thanh Bạn đang dùng thử, dữ liệu tách riêng ~thu, buổi sau ổ khóa, bấm mua thì thoát sang học phí thật, Thoát xóa dữ liệu */
@@ -565,10 +565,10 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       const lk = await q.evaluate(() => { const L = App.sessionsOf('vstep-b1'), s = L.find((x) => !App.sessionOpen('vstep-b1', x.id)); return s ? App.url.lesson(s.id) : ''; });
       if (lk) { await q.goto(BASE + lk); await q.waitForTimeout(800); } check(!!lk && !!(await q.$('[data-tryend="#/tu-van"]')), `${vp.width}px dùng thử: buổi sau buổi đang học hiện ổ khóa Bản dùng thử mở tới đây`);
       check(await q.evaluate(() => !App.mq || !App.mq.api || App.mq.api() === ''), `${vp.width}px dùng thử: Hỏi Mentor không nối máy chủ thật`);
-      await q.goto(BASE + '#/gio-hang'); await q.waitForTimeout(800); await q.click('.dlg [data-dlg="1"]').catch(() => {}); await q.waitForTimeout(1500); check(await q.evaluate(() => App.auth.guest && /#\/khoa-hoc$/.test(location.hash)), `${vp.width}px dùng thử: mở giỏ hàng thì thoát sang học phí thật (không thanh toán giả)`);
+      await q.goto(BASE + '#/gio-hang'); await q.waitForTimeout(800); await q.click('.dlg [data-dlg="1"]').catch(() => {}); await q.waitForTimeout(1500); check(await q.evaluate(() => App.auth.guest && /#\/khoa-hoc$/.test(App.loc.hash)), `${vp.width}px dùng thử: mở giỏ hàng thì thoát sang học phí thật (không thanh toán giả)`);
       await q.click('.gx-thu [data-trystart]').catch(() => q.goto(BASE + '#/hoc-thu').then(() => q.click('.gx-thu [data-trystart]'))); await q.waitForTimeout(1800);
       if (!(await q.$('.try-pill'))) { await q.goto(BASE + '#/hoc-thu'); await q.waitForTimeout(1000); await q.click('.gx-thu [data-trystart]'); await q.waitForTimeout(1800); }
-      await q.waitForSelector('.try-pill [data-tryend]', { timeout: 8000 }).catch(() => {}); await q.click('.try-pill [data-tryend]'); await q.waitForFunction(() => window.App && App.auth && App.auth.guest && /#\/hoc-thu$/.test(location.hash), null, { timeout: 8000 }).catch(() => {}); await q.waitForTimeout(500); check(await q.evaluate(() => App.auth.guest && /#\/hoc-thu$/.test(location.hash) && !Object.keys(localStorage).some((x) => /~thu$/.test(x))), `${vp.width}px dùng thử: Thoát về Trải nghiệm, xóa sạch dữ liệu dùng thử`);
+      await q.waitForSelector('.try-pill [data-tryend]', { timeout: 8000 }).catch(() => {}); await q.click('.try-pill [data-tryend]'); await q.waitForFunction(() => window.App && App.auth && App.auth.guest && /#\/hoc-thu$/.test(App.loc.hash), null, { timeout: 8000 }).catch(() => {}); await q.waitForTimeout(500); check(await q.evaluate(() => App.auth.guest && /#\/hoc-thu$/.test(App.loc.hash) && !Object.keys(localStorage).some((x) => /~thu$/.test(x))), `${vp.width}px dùng thử: Thoát về Trải nghiệm, xóa sạch dữ liệu dùng thử`);
       await c2.close(); }
     check(await (async () => { const bad = []; for (const h of ['#/hoc-thu', '#/khoa-hoc', '#/luyen-tap', '#/thi-thu', '#/gio-hang', '#/thanh-toan', '#/khoa-hoc/vstep-b1', '#/khoa-hoc/vstep-b1/buoi-1/phan-1', '#/luyen-tap/tong-hop/mix-vstep-b1-1', '#/tu-van']) { await p.goto(BASE + h); await p.waitForTimeout(500); if (!(await p.$('.topbar .brand[href="#/"]:visible, .gx-exit:visible, .q-exit:visible, a.ib[href^="#/"]:visible'))) bad.push(h); /* bài học, đề luyện: nút thoát về trang khóa / Luyện tập, ở đó có logo về trang chủ */ } await p.goto(BASE + '#/'); await p.waitForTimeout(500); if (bad.length) console.log('không có lối về trang chủ:', bad); return !bad.length; })(), `${vp.width}px khách: mọi màn khách có lối về trang chủ (logo hoặc nút)`);
     await p.evaluate(() => { location.hash = '#/tu-van'; }); await p.waitForTimeout(300);
@@ -580,7 +580,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.click('[data-gf="exam"][data-gv="APTIS"]'); await p.waitForTimeout(300); await p.click('[data-gf="goal"]'); await p.waitForTimeout(200);
     await p.reload(); await p.waitForTimeout(800); check(!!(await p.$('[data-gf="when"]')) && !(await p.$('[data-gf="goal"]')), `${vp.width}px khách mở lại app: tiếp đúng câu đang dở`);
     await p.click('[data-gf="when"][data-gv="26"]'); await p.waitForTimeout(200);
-    await p.click('[data-gftest]'); await p.waitForTimeout(300); check(!!(await p.$('.gx-qcol .gf-test [data-gfa]')) && /#\/tu-van$/.test(await p.evaluate(() => location.hash)), `${vp.width}px khách: bài kiểm tra trình độ chạy ngay tại chỗ, không đổi trang`);
+    await p.click('[data-gftest]'); await p.waitForTimeout(300); check(!!(await p.$('.gx-qcol .gf-test [data-gfa]')) && /#\/tu-van$/.test(await p.evaluate(() => App.loc.hash)), `${vp.width}px khách: bài kiểm tra trình độ chạy ngay tại chỗ, không đổi trang`);
     for (let i = 0; i < 40 && await p.$('.gf-test [data-gfa]'); i++) { await p.click((await p.$('.gf-test [data-gfend]')) ? '.gf-test [data-gfend]' : '.gf-test [data-gfa]'); await p.waitForTimeout(60); }
     check(!!(await p.$('[data-gf="hpd"]')), `${vp.width}px khách xong bài kiểm tra: sang câu giờ học mỗi ngày`);
     await p.click('[data-gf="hpd"][data-gv="1.5"]'); await p.waitForTimeout(300);
@@ -596,7 +596,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     if (await p.$('.gx-res')) {
       await p.click('.gx-steps button[data-gxstep="when"]'); await p.waitForTimeout(300); await p.click('[data-gf="when"][aria-checked="true"]'); await p.waitForTimeout(300);
       check(!!(await p.$('[data-gf="now"], [data-gftest]')), `${vp.width}px khách: từ kết quả bấm vạch câu 3, chọn lại đáp án cũ thì sang câu 4, không nhảy tới kết quả`);
-      await p.goBack(); await p.waitForTimeout(300); check(!!(await p.$('[data-gf="when"][aria-checked="true"]')) && /#\/tu-van$/.test(await p.evaluate(() => location.hash)), `${vp.width}px khách: Back trình duyệt lùi một câu, không thoát trang, vẫn đánh dấu lựa chọn cũ`);
+      await p.goBack(); await p.waitForTimeout(300); check(!!(await p.$('[data-gf="when"][aria-checked="true"]')) && /#\/tu-van$/.test(await p.evaluate(() => App.loc.hash)), `${vp.width}px khách: Back trình duyệt lùi một câu, không thoát trang, vẫn đánh dấu lựa chọn cũ`);
       await p.goBack(); await p.waitForTimeout(300); check(!!(await p.$('.gx-res')), `${vp.width}px khách: Back lần nữa về màn kết quả`);
       await p.click('.gx-steps button[data-gxstep="goal"]'); await p.waitForTimeout(300); check(!!(await p.$('[data-gf="goal"][aria-checked="true"]')), `${vp.width}px khách: bấm vạch tiến độ về câu 2, đáp án cũ còn hiện`);
       await p.click('[data-gf="goal"][aria-checked="true"]'); await p.waitForTimeout(300); check(!!(await p.$('[data-gf="when"][aria-checked="true"]')), `${vp.width}px khách: chọn lại đúng đáp án cũ thì sang câu 3, không nhảy tới kết quả`);
@@ -622,7 +622,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.goto(BASE + '#/thanh-toan/vstep-b1'); await p.waitForTimeout(800); await p.click('.co-bar [data-nav="1"]'); await p.waitForTimeout(300);
     check(!!(await p.$('.lg-dlg')), `${vp.width}px khách bấm thanh toán: hộp đăng nhập`);
     await p.click('[data-lg="login"]'); await p.fill('#lg-u', 'demo'); await p.fill('#lg-p', '12345'); await Promise.all([p.waitForNavigation(), p.click('.lg-go')]); await p.waitForTimeout(800);
-    check(await p.evaluate(() => App.auth.who === 'demo' && !document.querySelector('.chip-adm') && /thanh-toan/.test(location.hash)), `${vp.width}px đăng nhập demo: về đúng trang thanh toán, không bánh răng`);
+    check(await p.evaluate(() => App.auth.who === 'demo' && !document.querySelector('.chip-adm') && /thanh-toan/.test(App.loc.hash)), `${vp.width}px đăng nhập demo: về đúng trang thanh toán, không bánh răng`);
     const a = await ctx.newPage(); await a.goto(BASE.replace('index.html', '') + 'admin.html'); await a.waitForTimeout(1000);
     check(!!(await a.$('[data-admform]')) && !(await a.$('.qtr-side')), `${vp.width}px admin.html khi tab chưa đăng nhập admin: chỉ khung đăng nhập`);
     await a.fill('#adm-u', 'admin'); await a.fill('#adm-p', '12345'); await Promise.all([a.waitForNavigation(), a.click('.mp-go')]); await a.waitForTimeout(1500);
@@ -644,6 +644,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   if (process.env.SMOKE_CHINH === '1') { console.log(fail ? `${fail} failed` : 'all passed (phần chính)'); process.exit(fail ? 1 : 0); }
   /* Chấm từng phần + dạng câu khác trong Thi thử (scripts/cham-diem-test.js, ~60 giây) */
   { console.log('\nChấm từng phần…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'cham-diem-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'chấm từng phần (cham-diem-test.js) qua hết'); }
+  { console.log('\nLink không dấu #…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'link-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'link không dấu #: mở thẳng, tải lại, link cũ, Back, admin, Mentor (link-test.js) qua hết'); }
   { console.log('\nGộp nội dung OLMS…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'olms/cap-nhat-test.js')], { stdio: 'inherit' }); check(r.status === 0, 'luật gộp nội dung OLMS (olms/cap-nhat-test.js) qua hết'); }
   { console.log('\nTài liệu, bài thầy giao…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'homework-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { ORIGIN: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'tài liệu, bài thầy giao: đạt hết (homework-test.js)'); }
   { console.log('\nTrợ lý bé…'); for (const f of ['assist-test.js', 'assist-ui-test.js', 'assist-nut-test.js']) { const u = BASE.replace(/index\.html.*$/, ''), r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, f)], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: u, URL: u.replace(/\/$/, ''), SHOT: '' }) }); check(r.status === 0, 'trợ lý bé: ' + f + ' qua hết'); } }

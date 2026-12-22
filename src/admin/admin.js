@@ -1693,7 +1693,7 @@
       A.toast((r && r.error) || 'Chưa lưu được, thử lại'); return false; });
   };
   const newCode = () => { const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', b = new Uint8Array(12); crypto.getRandomValues(b); const s = [...b].map((x) => a[x % a.length]).join(''); return 'MT-' + s.slice(0, 4) + '-' + s.slice(4, 8) + '-' + s.slice(8); };
-  const portalUrl = () => A.mq.cfg().portalUrl || (location.href.replace(/[^/]*([?#].*)?$/, '') + 'mentor.html');
+  const portalUrl = () => A.mq.cfg().portalUrl || (A.loc.clean ? A.loc.root + 'mentor/' : location.href.replace(/[^/]*([?#].*)?$/, '') + 'mentor.html');
   /* Thẻ Token dùng thử: ô token + chọn tên Mentor; token trống = tắt (cổng ẩn dòng gợi ý) */
   const teamDemoCard = (L) => { const act = L.filter((m) => m.on !== false && String(m.name || '').trim()), D = TEAMDEMO, sel = D.id ? act.find((m) => m.id === D.id) : act[0], lost = D.id && !sel && TEAM;
     return `<section class="qtr-card mt-demo" data-tour-at="mt-demo"><div class="mt-top"><b class="mt-dh">Token dùng thử</b><label class="qtr-sw"><input type="checkbox" data-mtd="on" ${D.tok ? 'checked' : ''}><i></i><span>${D.tok ? 'Đang bật' : 'Đang tắt'}</span></label></div>
@@ -1835,7 +1835,7 @@
       <section class="qtr-card flush"><table class="qtr-tbl"><thead><tr><th>Thời gian</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead><tbody>${(r.hist || []).slice().reverse().map((h) => `<tr><td class="qtr-nowrap">${esc(new Date(h.at).toLocaleString('vi-VN'))}</td><td>${erTag(h.s)}</td><td>${esc(h.note || '')}</td></tr>`).join('')}</tbody></table></section>`;
   }
   function erSave(b) {
-    const id = (toInternal(location.hash).split('/')[2] || ''), L = A.examRegs.all(), r = L.find((x) => x.id === id); if (!r) return;
+    const id = (toInternal(A.loc.hash).split('/')[2] || ''), L = A.examRegs.all(), r = L.find((x) => x.id === id); if (!r) return;
     const v = {}; document.querySelectorAll('[data-erf]').forEach((el) => { v[el.dataset.erf] = el.type === 'checkbox' ? el.checked : el.value.trim(); });
     if (b.dataset.s) v.status = b.dataset.s;
     if (v.status === 'remind' && !v.msg) v.msg = 'Sắp đến ngày thi rồi. Bạn nhớ mang CCCD bản gốc và đến sớm 30 phút nhé.';
@@ -1903,13 +1903,13 @@
   }
   function render() {
     if (A.applyUiZoom) A.applyUiZoom(); /* cỡ hiển thị trên máy tính, như app (Cài đặt › Cỡ hiển thị) */
-    if (/^#\/soan(\/|$)/.test(location.hash) && A.studio) { A.studio.render(root); return 0; }
+    if (/^#\/soan(\/|$)/.test(A.loc.hash) && A.studio) { A.studio.render(root); return 0; }
     document.body.classList.remove('st-on');
-    const h = toInternal(location.hash);
+    const h = toInternal(A.loc.hash);
     /* Cổng Mentor: chỉ 5 trang; chưa đăng nhập thì hiện màn đăng nhập */
     if (PORTAL) {
       const id0 = h.startsWith('s/') ? h.slice(2).split('/')[0] : '';
-      if (!SEC[id0]) { location.replace(secHref('mhome')); return 0; }
+      if (!SEC[id0]) { A.loc.replace(secHref('mhome')); return 0; }
       route = id0; mpLoad();
       const y0 = scrollY, fid0 = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.mpq != null;
       const html0 = ME ? shell(id0 === 'mhome' ? mpHome() : id0 === 'mentorq' ? mentorQ() : id0 === 'mstud' ? mpStud() : id0 === 'baitap' ? (A.hwAdmin ? A.hwAdmin.page() : '') : mpIssue()) : mpLogin();
@@ -1920,13 +1920,13 @@
     }
     /* Trang quản trị bắt đăng nhập tài khoản quản trị (anh 18/12/2026, bản demo: src/js/auth.js, admin / 12345). Phiên theo từng tab */
     if (A.auth && !A.auth.isAdmin) { root.innerHTML = admLogin(); document.title = 'Đăng nhập quản trị · The Tutors'; const f = root.querySelector('#adm-u'); if (f && !document.activeElement.closest('.mp-login')) f.focus(); return 0; }
-    if (/^#\/([se]\/|khoa-hoc\/\d+\/|module\/~|dieu-hanh-mentor|toc-do-hoc)/.test(location.hash)) window.history.replaceState(null, '', toHash(h)); /* link cũ → link mới */
+    if (/^#\/([se]\/|khoa-hoc\/\d+\/|module\/~|dieu-hanh-mentor|toc-do-hoc)/.test(A.loc.hash)) window.history.replaceState(null, '', toHash(h)); /* link cũ → link mới */
     let main;
     if (q.trim().length >= 2 && document.activeElement && document.activeElement.id === 'qtr-q') main = search();
-    else if (h.startsWith('e/') && STUDIO_KEYS.includes(h.slice(2).split('/')[0])) { const parts = h.slice(2).split('/'); location.replace(studioHash(parts[0], dec(parts.slice(1)))); return 0; }
-    else if (h.startsWith('s/') && STUDIO_KEYS.includes(h.slice(2))) { location.replace(SEC[h.slice(2)].href); return 0; }
+    else if (h.startsWith('e/') && STUDIO_KEYS.includes(h.slice(2).split('/')[0])) { const parts = h.slice(2).split('/'); A.loc.replace(studioHash(parts[0], dec(parts.slice(1)))); return 0; }
+    else if (h.startsWith('s/') && STUDIO_KEYS.includes(h.slice(2))) { A.loc.replace(SEC[h.slice(2)].href); return 0; }
     else if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; route = h; main = KEYS.includes(key) ? editPage(key, dec(parts.slice(1))) : '<p>Không có mục này.</p>'; }
-    else if (/^s\/modhub\/./.test(h)) { const mid = decodeURIComponent(h.split('/')[2]); const t = MOD_TABS[mid] ? modTabs(mid)[0][1] : secHref('modhub'); lastMod = mid; sessionStorage.setItem('itts-adm-mod', mid); location.replace(t); return 0; }
+    else if (/^s\/modhub\/./.test(h)) { const mid = decodeURIComponent(h.split('/')[2]); const t = MOD_TABS[mid] ? modTabs(mid)[0][1] : secHref('modhub'); lastMod = mid; sessionStorage.setItem('itts-adm-mod', mid); A.loc.replace(t); return 0; }
     else { const id = h.startsWith('s/') ? h.slice(2) : 'dash'; route = id; const s = SEC[id]; main = id === 'publish' ? publish() : id === 'modhub' ? modHub() : id.split('/')[0] === 'courses' ? (id.split('/')[1] ? coursePage(decodeURIComponent(id.split('/')[1]), id.split('/')[2]) : coursesHub()) : id === 'mtiss' ? mtIssues() : id === 'guide' ? guides() : id.split('/')[0] === 'sotay' ? sotay(id.split('/')[1], id.split('/')[2]) : id === 'history' ? history() : id === 'reports' ? reports() : id === 'consults' ? consults() : id === 'mentorq' ? mentorQ() : id === 'mteam' ? mentorTeam() : id === 'baitap' ? (A.hwAdmin ? A.hwAdmin.page() : '') : A.admPages && A.admPages[id] ? A.admPages[id]() /* trang vẽ ở file riêng: src/admin/orders.js */ : /^afi(prog|com)?(\/|$)/.test(id) ? '' : id === 'pace' ? paceReport() : id.split('/')[0] === 'examregs' ? examRegs(id.split('/')[1]) : s && s.keys ? multiPage(s) : dash(); }
     /* Trang thuộc khóa / module / trang gộp: thay đường dẫn đầu trang bằng đường dẫn mới và thanh thẻ */
     const cx = !main || /Kết quả tìm/.test(main.slice(0, 300)) ? null : ctxOf(h);
@@ -2249,7 +2249,7 @@
     navRedraw, secHref, pwBox, keyHint: 'Khác mật khẩu đăng nhập trang quản trị và mã Mentor. Người cài máy chủ giữ mật khẩu này. Bạn nhập một lần, máy này nhớ cho mọi mục.', busy: qtrBusy, route: () => route
   };
   /* Mục đang mở không còn (vừa hoàn tác hoặc xóa) thì lùi về mục cha gần nhất */
-  const goExisting = () => { const h = toInternal(location.hash); if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; let path = dec(parts.slice(1)); while (path.length && get(key, path) === undefined) path = path.slice(0, -1); const to = enc(key, path); if (to !== location.hash) { location.hash = to; return; } } rerender(); };
+  const goExisting = () => { const h = toInternal(A.loc.hash); if (h.startsWith('e/')) { const parts = h.slice(2).split('/'), key = parts[0]; let path = dec(parts.slice(1)); while (path.length && get(key, path) === undefined) path = path.slice(0, -1); const to = enc(key, path); if (to !== A.loc.hash) { A.loc.hash = to; return; } } rerender(); };
   root.addEventListener('click', (e) => {
     { const g = e.target.closest('[data-pgr]'); if (g && !g.disabled) { const id = A.pagerGo(g), dir = g.dataset.pgd; rerender(); A.pagerTop(id, dir); return; } } /* thanh chia trang dùng chung (A.pager) */
     const b = e.target.closest('[data-a]'); if (!b || b.tagName === 'INPUT') return;
@@ -2258,7 +2258,7 @@
     if (a === 'navg') { const g = SECTIONS.find((x) => x.g === b.dataset.g); if (!g) return; if (navOpenG(g)) { if (navOpen === g.g) navOpen = ''; if (navGroup(g)) navShut = g.g; } else { navOpen = g.g; navShut = ''; } try { sessionStorage.setItem('itts-adm-nav', navOpen); } catch (x) { /* riêng tư */ } navRedraw(); return; }
     if (a === 'save') return save();
     if (a === 'admtourreset') { localStorage.removeItem('itts-admtour-state'); A.toast('Đã đặt lại. Mỗi trang sẽ hiện hướng dẫn như lần đầu mở.'); rerender(); return; }
-    if (a === 'admtour') { const pg = b.dataset.pg, P = (A.ADMIN_TOUR_PAGES || {})[pg]; if (!P || !A.tour) return; location.hash = P.go(); setTimeout(() => A.tour(pg), 400); return; }
+    if (a === 'admtour') { const pg = b.dataset.pg, P = (A.ADMIN_TOUR_PAGES || {})[pg]; if (!P || !A.tour) return; A.loc.hash = P.go(); setTimeout(() => A.tour(pg), 400); return; }
     /* Tên người trong Zoom (bỏ mã lượt) cho chữ xác nhận cạnh nút vừa bấm */
     const zNm = () => { if (b.dataset.name) return mqNm(b.dataset.name); const u = A.mq.zoom.people().find((x) => String(x.id) === String(b.dataset.uid)); return u ? mqNm(u.name) : ''; };
     if (a === 'mqzadmit' && b.dataset.odd) { A.dialog({ title: 'Cho ' + esc(mqNm(b.dataset.name) || 'người này') + ' vào phòng?', html: '<p class="qtr-mute">Người này không có trong hàng chờ (tên không có mã lượt). Chỉ cho vào khi bạn chắc là học viên đang tới lượt.</p>', ok: 'Cho vào', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) A.mq.zoom.admit(+b.dataset.uid).then(() => { A.toast(A.mq.tx('zAdmitted', { name: zNm() }), 'ok'); setTimeout(rerender, 600); }).catch(() => A.toast('Chưa cho vào được', 'err')); }); return; }
@@ -2330,7 +2330,7 @@
       if (st && st.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { const tint = (row && getComputedStyle(row).getPropertyValue('--vt').trim()) || '#E8F1FD'; try { st.animate([{ backgroundColor: tint }, { backgroundColor: getComputedStyle(st).backgroundColor }], { duration: 1400, easing: 'ease-out' }); } catch (er) { /* bỏ qua */ } }
       return; }
     if (a === 'mqqopen') { mqQOpen = !mqQOpen; return rerender(); }
-    if (a === 'mqtoasks') { let k = 0; const t = setInterval(() => { const x = document.querySelector('[data-tour-at="mq-asks"]'); if (x) x.scrollIntoView({ block: 'start' }); if (x || ++k > 20) clearInterval(t); }, 100); location.hash = b.getAttribute('href').split('#').pop(); return; }
+    if (a === 'mqtoasks') { let k = 0; const t = setInterval(() => { const x = document.querySelector('[data-tour-at="mq-asks"]'); if (x) x.scrollIntoView({ block: 'start' }); if (x || ++k > 20) clearInterval(t); }, 100); A.loc.hash = b.getAttribute('href').split('#').pop(); return; }
     if (a === 'mqasks') { const t = document.querySelector('[data-tour-at="mq-asks"]'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (a === 'mqntab') { mqNTab = b.dataset.t; return rerender(); }
     /* Cổng Mentor */
@@ -2443,7 +2443,7 @@
     if (a === 'erid') { erShowId = !erShowId; return rerender(); }
     if (a === 'erimg') { A.dialog({ title: b.dataset.t, html: `<img src="${b.querySelector('img').src}" alt="" style="max-width:100%;border-radius:10px">`, ok: 'Đóng', cls: 'dlg-md' }); return; }
     if (a === 'ersave' || a === 'erstep') { erSave(b); return; }
-    if (a === 'erdel') { A.dialog({ title: 'Xóa hồ sơ này?', html: '<p class="muted">Xóa toàn bộ thông tin và ảnh giấy tờ của hồ sơ khỏi trình duyệt. Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.examRegs.saveAll(A.examRegs.all().filter((x) => x.id !== b.dataset.id)); log('Xóa hồ sơ thi ' + b.dataset.id); location.hash = secHref('examregs'); } }); return; }
+    if (a === 'erdel') { A.dialog({ title: 'Xóa hồ sơ này?', html: '<p class="muted">Xóa toàn bộ thông tin và ảnh giấy tờ của hồ sơ khỏi trình duyệt. Không hoàn tác được.</p>', ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { A.examRegs.saveAll(A.examRegs.all().filter((x) => x.id !== b.dataset.id)); log('Xóa hồ sơ thi ' + b.dataset.id); A.loc.hash = secHref('examregs'); } }); return; }
     if (a === 'togcode') { const inp = b.closest('.qtr-f').querySelector('.qtr-in[data-p]'); if (!inp) return; let L = inp.value.split(',').map((x) => x.trim()).filter(Boolean); const c = b.dataset.c; L = L.includes(c) ? L.filter((x) => x !== c) : L.concat(c); inp.value = L.join(', '); b.setAttribute('aria-pressed', L.includes(c)); inp.dispatchEvent(new Event('input', { bubbles: true })); return; }
     if (a === 'insvar' || a === 'setnum') { const inp = b.closest('.qtr-f').querySelector('.qtr-in[data-p]'); if (!inp) return;
       if (a === 'setnum') { inp.value = b.dataset.n; b.parentElement.querySelectorAll('.qtr-var').forEach((x) => { const on = x === b; x.setAttribute('aria-pressed', on); }); }
@@ -2469,16 +2469,16 @@
         if (b.dataset.t) item = b.dataset.t === 'number' ? 0 : '';
         else { const from = b.dataset.from != null ? arr.find((r) => r && (r.kind === b.dataset.from || r.skill === b.dataset.from)) : arr[0]; item = from !== undefined ? blank(from) : ''; if (item && item.id !== undefined) item.id = uniqId(arr, (from && from.id) || 'moi'); if (item && item.no !== undefined && typeof item.no === 'number') item.no = arr.length + 1; }
         delete filt[fid(key, path)]; arr.push(item); A.pagerSet(fid(key, path), 1e9); rerender(); /* bảng chia trang: mở trang cuối để thấy mục vừa thêm */
-        if (!isScalar(item) && !(Array.isArray(item) && item.every(isScalar) && item.length <= 4)) location.hash = enc(key, path.concat(arr.length - 1));
+        if (!isScalar(item) && !(Array.isArray(item) && item.every(isScalar) && item.length <= 4)) A.loc.hash = enc(key, path.concat(arr.length - 1));
         else { const li = document.querySelectorAll(`[data-key="${key}"] .qtr-li .qtr-in, [data-key="${key}"] tbody tr:last-child .qtr-in`); const last = li[li.length - 1]; if (last) last.focus(); }
       }
       return;
     }
     if (a === 'up' || a === 'down') { const j = a === 'up' ? i - 1 : i + 1; [arr[i], arr[j]] = [arr[j], arr[i]]; if (!filt[fid(key, path)]) A.pagerSet(fid(key, path), Math.floor(j / A.pagerPer(true))); return rerender(); } /* dời qua mép trang thì theo mục sang trang kia */
-    if (a === 'dup') { const cp = clone(arr[i]); if (cp && cp.id !== undefined) cp.id = uniqId(arr, cp.id); arr.splice(i + 1, 0, cp); if (b.dataset.go) location.hash = enc(key, path.concat(i + 1)); else rerender(); return; }
+    if (a === 'dup') { const cp = clone(arr[i]); if (cp && cp.id !== undefined) cp.id = uniqId(arr, cp.id); arr.splice(i + 1, 0, cp); if (b.dataset.go) A.loc.hash = enc(key, path.concat(i + 1)); else rerender(); return; }
     if (a === 'del') {
       const name = titleOf(arr[i], i);
-      A.dialog({ title: 'Xóa mục này?', html: `<p class="muted">“${esc(name)}” sẽ bị xóa khỏi bản làm việc. Bạn vẫn có thể bấm Hoàn tác trước khi lưu.</p>`, ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; arr.splice(i, 1); if (b.dataset.go) location.hash = enc(key, path); else rerender(); });
+      A.dialog({ title: 'Xóa mục này?', html: `<p class="muted">“${esc(name)}” sẽ bị xóa khỏi bản làm việc. Bạn vẫn có thể bấm Hoàn tác trước khi lưu.</p>`, ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (!ok) return; arr.splice(i, 1); if (b.dataset.go) A.loc.hash = enc(key, path); else rerender(); });
       return;
     }
     if (a === 'delkey') { const k = b.dataset.k; A.dialog({ title: 'Xóa mục này?', html: `<p class="muted">“${esc(keyLabel(key, path, k))}” sẽ bị xóa khỏi bản làm việc.</p>`, ok: 'Xóa', cancel: 'Hủy', cls: 'dlg-sm' }).then((ok) => { if (ok) { delete arr[k]; rerender(); } }); return; }

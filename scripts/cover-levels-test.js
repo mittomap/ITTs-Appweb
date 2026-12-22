@@ -1,5 +1,5 @@
 /* Bìa mặc định ở mọi trình độ (A2–C1) và nhiều độ rộng thẻ: cờ + logo phải nằm trọn trong bìa. Ảnh chụp ghi vào /tmp/shots.
-   Chạy: python3 -m http.server 8765 (ở thư mục gốc), rồi node scripts/cover-levels-test.js */
+   Chạy: python3 scripts/may-chu.py (ở thư mục gốc), rồi node scripts/cover-levels-test.js */
 const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch(); let bad = 0;
   for (const [name, vp] of [['desktop', { width: 1280, height: 900 }], ['mobile', { width: 390, height: 844 }]]) {
