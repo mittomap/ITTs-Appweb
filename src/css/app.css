@@ -4125,3 +4125,18 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .dlg-zalo > .dlg-acts:empty{display:none}
 .dlg-zalo .z-sum{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px;line-height:1.5;background:var(--soft);border-radius:12px;padding:12px 14px;margin:10px 0 14px;max-height:40vh;overflow:auto;text-align:left}
 .dlg-zalo .z-acts .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+
+/* ===== Soạn bài trước khi nói (soan-noi.js), tiền tố sn-. Dùng lại .write, .btn, .rec ===== */
+.sn{display:block;width:100%;border:0;border-radius:14px;background:var(--soft2,var(--soft));padding:12px 16px;text-align:left}
+.sn-row{display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer;color:var(--ink)}
+.sn-row>span{flex:1;min-width:0;display:grid;gap:2px}.sn-row b{font-size:16px}.sn-row small{font-size:14px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis}
+.sn-row svg{flex:none;color:var(--ink2)}
+@media (hover:hover){.sn-row:hover{background:var(--soft)}}
+.sn-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.sn-h>:first-child{flex:1 1 auto;font-size:16px}
+.sn-t.write{display:block;min-height:120px;max-height:50vh;padding:12px 14px}
+.sn-n{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.sn-read{max-height:40vh;overflow:auto;font-size:19px;line-height:1.65;overflow-wrap:anywhere}.sn-read p{margin:0 0 6px}.sn-read small{font-size:14px;color:var(--ink2);margin-right:4px}
+.sn-run{scroll-margin-top:76px}@media (max-width:900px){.sn-run{scroll-margin-top:140px}.sn-run .sn-read{max-height:34vh}}
+.sn-run .sn-h:last-child{margin-bottom:0}
+.sn-done summary::-webkit-details-marker{display:none}.sn-done summary b{flex:1}.sn-done summary svg{flex:none;color:var(--ink2)}.sn-done[open] summary svg:last-child{transform:rotate(90deg)}
+.sn-done summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;min-height:32px}.sn-done .sn-read{margin-top:10px;font-size:16px}
