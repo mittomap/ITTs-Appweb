@@ -239,6 +239,11 @@
       store.save();
     }
     if (!st.account.v3) { st.account.v3 = 1; st.account.items.forEach((x, i) => { if (i < 2 && /^Khóa VSTEP B[12]$/.test(x.name) && !x.ext) x.demo = 1; }); store.save(); }
+    /* Tài khoản mẫu có đủ mọi kỳ thi (RULES.demoAll, anh 22/12/2026): thêm mọi chặng của lộ trình mỗi kỳ thi, mua cách đây vài tuần, còn hạn; tắt thì gỡ phần thêm (demo: 2) */
+    const all = demo && A.rule('demoAll') !== false, has = (id) => st.account.items.some((x) => x.cid === id || CID[x.name] === id);
+    if (all) { const now0 = d0(Date.now()); let k = 0, add = 0; Object.keys(A.PATHS || {}).forEach((ex) => (A.PATHS[ex] || []).forEach((id) => { const c = A.findCourse(id); k++; if (!c || has(id)) return; add++;
+      st.account.items.push({ name: 'Khóa ' + (c.title || id), cid: id, kind: 'Khóa học', at: +now0 - (18 + (k % 5) * 6) * DAY, months: 6, price: 0, demo: 2 }); })); if (add) store.save(); }
+    else if (st.account.items.some((x) => x.demo === 2)) { st.account.items = st.account.items.filter((x) => x.demo !== 2); store.save(); }
     if (!demo && st.account.items.some((x) => x.demo)) { st.account.items = st.account.items.filter((x) => !x.demo); store.save(); }
     const now = d0(Date.now());
     const items = st.account.items.slice().sort((a, b) => a.at - b.at).map((x) => {

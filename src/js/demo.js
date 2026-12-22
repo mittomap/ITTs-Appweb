@@ -12,7 +12,7 @@
    nên sửa nội dung trong admin thì dữ liệu mẫu hôm sau đi theo. */
 (function (A) {
   const { store } = A;
-  const VER = 3; /* 17/12/2026 (3): tên học viên mẫu theo máy (A.demoWho). (2): dựng lại để trả Phần 1 Buổi 1 anh lỡ xóa bằng bản cũ. Đổi số này khi đổi cách dựng để mọi máy dựng lại ngay, không chờ sang ngày */
+  const VER = 4; /* 22/12/2026 (4): tài khoản mẫu có đủ VSTEP, APTIS, TOEIC (RULES.demoAll), có tiến độ ở mỗi kỳ thi.  17/12/2026 (3): tên học viên mẫu theo máy (A.demoWho). (2): dựng lại để trả Phần 1 Buổi 1 anh lỡ xóa bằng bản cũ. Đổi số này khi đổi cách dựng để mọi máy dựng lại ngay, không chờ sang ngày */
   const DAY = 864e5, SOFT = ['cards', 'speak', 'write', 'ar'];
   /* localStorage 'itts-demo-off' = '1': tắt dữ liệu mẫu riêng trên trình duyệt này (dùng cho script kiểm thử cần trạng thái trống) */
   const off = () => { try { return localStorage.getItem('itts-demo-off') === '1'; } catch (e) { return false; } };
@@ -106,15 +106,16 @@
     return ps.xp;
   }
 
-  function seedLessons(S0) {
-    const SS = A.sessionsOf(A.MAIN_COURSE).filter((s) => s.parts && s.parts.some((p) => (p.pages || []).length));
+  function seedLessons(S0, cid, cap, ts) {
+    const main = !cid; cid = cid || A.MAIN_COURSE;
+    const SS = A.sessionsOf(cid).filter((s) => s.parts && s.parts.some((p) => (p.pages || []).length));
     if (!SS.length) return 0;
-    const nDone = Math.max(1, Math.min(3, SS.length - 1)), cur = SS[nDone];
+    const nDone = Math.max(1, Math.min(cap || 3, SS.length - 1)), cur = SS[nDone];
     /* Phần nào dạng nghe thì đo chậm hơn, để thẻ Nhịp học có nhận xét theo dạng */
     const slowKey = ((cur || SS[0]).parts.find((p) => /listen|nghe/i.test(p.key + ' ' + p.name)) || {}).key;
     let xp = 0;
     SS.slice(0, nDone).forEach((s, i) => {
-      const t = at([-12, -7, -3][i] || -1, 19, 30);
+      const t = at((ts || [-12, -7, -3])[i] || -1, 19, 30);
       s.parts.forEach((p, pi) => { if ((p.pages || []).length) xp += playPart(s, s.id, pi, null, { miss: hash('m' + s.id + pi) < 0.55 ? 1 : 0, fixed: true, t, slow: slowKey }); });
       const L = store.lesson(s.id);
       L.part = s.parts.length; L.done = true; L.last = t; xp += A.xpRule('session');
@@ -123,11 +124,11 @@
     });
     /* Buổi đang học dở: xong phần 1; phần 2 làm hết nhưng còn câu sai, chưa đạt mốc nên phải làm lại câu sai mới mở phần 3 */
     if (cur) {
-      const t = at(0, 7, 40), P = cur.parts.map((p, pi) => ({ p, pi })).filter((x) => (x.p.pages || []).length);
+      const t = main ? at(0, 7, 40) : at(-1, 20, 10), P = cur.parts.map((p, pi) => ({ p, pi })).filter((x) => (x.p.pages || []).length);
       if (P[0]) xp += playPart(cur, cur.id, P[0].pi, null, { miss: 1, fixed: true, t, slow: slowKey });
       if (P[1]) xp += playPart(cur, cur.id, P[1].pi, null, { miss: P[1].p.pages.length >= 5 ? 2 : 1, fixed: false, t: t + 20 * 60e3, slow: slowKey });
       const L = store.lesson(cur.id); L.part = P[1] ? P[1].pi : P[0] ? P[0].pi : 0; L.last = t; L.self = {}; L.notes = [];
-      S0.lastLesson = cur.id;
+      if (main) S0.lastLesson = cur.id;
     }
     return xp;
   }
@@ -217,6 +218,8 @@
     const days = older.slice().reverse().concat(streakDays);
     let xp = 0;
     try { xp += seedLessons(S0); } catch (e) { console.warn('Dữ liệu mẫu: buổi học', e); }
+    /* Đủ mọi kỳ thi (RULES.demoAll): mỗi kỳ thi khác học dở chặng đầu có bài (APTIS 2 buổi xong, TOEIC 1 buổi), để không toàn 0% */
+    if (A.rule('demoAll') !== false) ['APTIS', 'TOEIC'].forEach((ex, j) => { try { const id = (A.pathOf ? A.pathOf(ex) : []).find((c) => A.sessionsOf(c).some((s) => s.parts && s.parts.some((p) => (p.pages || []).length))); if (id) xp += seedLessons(S0, id, j ? 1 : 2, j ? [-5] : [-10, -6]); } catch (e) { console.warn('Dữ liệu mẫu: buổi học ' + ex, e); } });
     try { xp += seedPractice(S0); } catch (e) { console.warn('Dữ liệu mẫu: luyện tập', e); }
     try { seedShop(S0); } catch (e) { console.warn('Dữ liệu mẫu: đơn mua', e); }
     try { seedShared(S0); } catch (e) { console.warn('Dữ liệu mẫu: hồ sơ thi, phản ánh', e); }

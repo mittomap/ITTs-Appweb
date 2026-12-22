@@ -13,7 +13,7 @@
 
   /* Khóa đã mua qua trang thanh toán: ghi trong S.ownedCourses, áp lên A.COURSES (kể cả sau khi admin áp nội dung mới) */
   /* Tắt tài khoản mẫu trong admin: cờ owned trong dữ liệu khóa (chỉ dành cho tài khoản mẫu) bị bỏ, chỉ khóa tự mua mới là đã sở hữu */
-  const applyOwned = () => { const mine = store.get().ownedCourses || []; if (A.rule('demoAccount') === false) (A.COURSES || []).forEach((c) => { if (c) c.owned = mine.includes(c.id); }); mine.forEach((id) => { const c = A.findCourse(id); if (c) c.owned = true; }); };
+  const applyOwned = () => { const mine = store.get().ownedCourses || []; if (A.rule('demoAccount') === false) (A.COURSES || []).forEach((c) => { if (c) c.owned = mine.includes(c.id); }); mine.forEach((id) => { const c = A.findCourse(id); if (c) c.owned = true; }); if (A.rule('demoAccount') !== false && A.rule('demoAll') !== false) Object.keys(A.PATHS || {}).forEach((ex) => (A.PATHS[ex] || []).forEach((id) => { const c = A.findCourse(id); if (c) c.owned = true; })); /* tài khoản mẫu có đủ mọi kỳ thi (RULES.demoAll) */ };
   applyOwned();
   /* Tài khoản mẫu (bản demo chưa có đăng nhập): có sẵn họ tên, điện thoại, email để trang thanh toán hiện "Mua bằng tài khoản" */
   (() => { const P = store.get().profile; if (!P.contactSeed && A.rule('demoAccount') !== false) { P.contactSeed = 1; const W = A.demoWho ? A.demoWho() : { fullName: 'Nguyễn Minh Anh', phone: '0901234567', email: 'minhanh.demo@example.com' }; if (!P.fullName) P.fullName = W.fullName; if (!P.phone) P.phone = W.phone; if (!P.email) P.email = W.email; store.save(); } })();
