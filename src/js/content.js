@@ -106,7 +106,22 @@
     { const REN = { 'Theo mục tiêu': 'Tư vấn đạt mục tiêu', 'Chọn lộ trình theo mục tiêu': 'Tư vấn đạt mục tiêu', 'Chọn theo mục tiêu': 'Tư vấn đạt mục tiêu', 'Chưa chắc khóa này hợp? Chọn theo mục tiêu, app gợi ý khóa và gói cho bạn': 'Chưa chắc khóa này hợp? Tư vấn đạt mục tiêu: app gợi ý lộ trình và gói cho bạn', 'Mục tiêu của tôi là lộ trình bạn đang học. Theo mục tiêu giúp bạn chọn đầu ra, số tháng học từ ngày thi và thời gian bạn có.': 'Mục tiêu của tôi là lộ trình bạn đang học. Tư vấn đạt mục tiêu giúp bạn chọn đầu ra, số tháng học từ ngày thi và thời gian bạn có.' };
       const ren = (o, ks) => ks.forEach((x) => { if (o && typeof o[x] === 'string' && REN[o[x]]) o[x] = x === 'shopGoalLink' ? 'Tư vấn đạt mục tiêu mới' : x === 'gMoBtn' ? 'Tư vấn lộ trình cho bạn' : REN[o[x]]; });
       if (k === 'GOAL' && isO(v)) ren(v, ['tabName', 'title']);
+      if (k === 'GOAL' && isO(v) && isO(v.text) && v.text.okWhy === 'Bạn có tối đa {co}, chỉ cần {can} là xong trước ngày thi khoảng {du} tuần để ôn.') v.text.okWhy = 'Bạn có tối đa {co}, chỉ cần {can} là xong lộ trình, còn khoảng {du} tuần để ôn.';
+      /* Cách tăng khả năng đạt làm lại (22/12/2026): Mentor 10 buổi giá lẻ (mặc định cũ) → combo 5 buổi; thêm why / opt / grpName cho mục mặc định; số % mặc định cũ → mới. Mục đã tự sửa thì giữ */
+      if (k === 'GOAL' && isO(v) && isA(v.addons) && isO(def) && isA(def.addons)) {
+        const D = (id) => def.addons.find((x) => x.id === id) || {};
+        v.addons = v.addons.map((x) => (isO(x) && x.id === 'm10' && x.name === 'Mentor 10 buổi' ? clone(D('m5')) : x));
+        if (isO(v.order)) Object.keys(v.order).forEach((f) => { if (isA(v.order[f])) v.order[f] = v.order[f].map((id) => (id === 'm10' && v.addons.some((x) => x.id === 'm5') ? 'm5' : id)); });
+        const OLD = { mu3: 7, mock: 6 };
+        v.addons.forEach((x) => { if (isO(x) && x.id === 'mock' && x.name === 'Chấm Mock test 1-1 (10 bài)') { x.name = D('mock').name; if (x.desc === 'Mentor chấm, chữa full đề Viết, Nói 1-1 với bạn') x.desc = D('mock').desc; } });
+        if (isA(v.focusOptions)) v.focusOptions.forEach((o) => { const N = { 'Tự học trên app là chính': ['Tự học trên app', 'Theo lộ trình, chi phí gọn'], 'App + có người kèm': ['App + Mentor kèm', 'Hỏi bài, chấm chữa 1-1'], 'Học lớp có giáo viên': ['Lớp có giáo viên', 'Trực tuyến, lịch cố định'] }[isA(o) && o[1]]; if (N) { o[1] = N[0]; o[2] = N[1]; } });
+        if (isO(v.hint)) { const H0 = { now: 'Chưa chắc trình độ? Làm bài kiểm tra đầu vào khoảng 10 phút, app tự xếp cho bạn.', when: 'Kéo tới khoảng thời gian còn lại trước ngày thi; chưa chắc thì chọn mốc sớm để không trễ.', hpd: 'Kéo tới mức bạn giữ được đều đặn, tính {ngay} ngày mỗi tuần. App sẽ khuyến nghị con số vừa đủ.' }; Object.keys(H0).forEach((h) => { if (v.hint[h] === H0[h]) v.hint[h] = def.hint[h]; }); }
+        v.addons.forEach((x) => { if (!isO(x)) return; const d = D(x.id); ['why', 'opt', 'grpName'].forEach((f) => { if (x[f] == null && d[f] != null) x[f] = d[f]; }); if (OLD[x.id] != null && x.gain === OLD[x.id]) x.gain = d.gain; });
+      }
+      if (k === 'GOAL' && isO(v) && isA(v.paceOptions)) v.paceOptions.forEach((o) => { if (isA(o) && o[0] === 'mid' && !o[2]) o[2] = 'Đều đặn theo lộ trình chuẩn'; }); /* thẻ cùng hàng đều có dòng phụ */
       if (k === 'GOAL' && isO(v) && isO(v.ladders)) Object.values(v.ladders).forEach((L) => isA(L) && L.forEach((l) => { if (isA(l) && l[1] === 'Mất gốc, A1') l[1] = 'Mới bắt đầu (A1)'; })); /* tránh từ "mất gốc" với khách (chuyên gia tuyển sinh 22/12/2026) */
+      if (k === 'GOAL' && isO(v) && isO(v.ladders) && isA(v.ladders.TOEIC)) v.ladders.TOEIC.forEach((l) => { if (isA(l) && l[2] == null && (l[0] === '0' || l[0] === '300')) l[2] = l[0] === '0' ? '250' : '300'; }); /* chặng TOEIC bắt đầu từ mức đầu vào (22/12/2026) */
+      if (k === 'COURSE_INFO' && isO(v) && isO(v['toeic-450']) && v['toeic-450'].from === '300') v['toeic-450'].from = '250';
       if (k === 'UI_TEXT' && isO(v)) ren(v, ['gMoBtn', 'shopGoalLink', 'cdGoal']);
       if (k === 'TOUR' && isA(v)) v.forEach((st) => ren(st, ['title', 'text'])); }
     /* 22/12/2026: bài kiểm tra từ một bộ câu (test.questions) thành nhiều đề (test.sets). Nháp còn bộ câu mẫu cũ thì nhận các đề mới; bộ câu đã sửa thì giữ thành một đề dùng cho mọi kỳ thi */

@@ -96,7 +96,7 @@
     const E = A.EARLY || {}, t0 = A.earlyStart(E.start), h = +E.hours, now = at || A.priceAt || Date.now(); /* A.priceAt: giờ chốt giá của đơn đang thanh toán (checkout.js) */
     if (E.on === false || isNaN(t0) || !(h > 0)) return null;
     const end = t0 + h * 36e5; if (now < t0 || now >= end) return null;
-    const price = A.ebNum(E.price), pf = A.ebNum(E.priceFull), mp = Math.min(90, Math.max(0, parseFloat(String(E.moPct == null ? '' : E.moPct).replace(',', '.').replace(/[^\d.]/g, '')) || 0)) /* % có thể lẻ: 7,5 */, MO = A.monthsOn && A.monthsOn();
+    const price = A.ebNum(E.price), pf = A.ebNum(E.priceFull), mp = Math.min(50, Math.max(0, parseFloat((String(E.moPct == null ? '' : E.moPct).match(/\d+(?:[.,]\d+)?/) || ['0'])[0].replace(',', '.')) || 0)) /* % có thể lẻ: 7,5 */, MO = A.monthsOn && A.monthsOn();
     /* Bán theo tháng (22/12/2026): Early bird chỉ là % giảm cho gói tháng (EARLY.moPct); trống hoặc 0 thì không có Early bird. Số tiền Khóa lẻ / Trọn bộ không áp cho gói tháng (thread web phát hiện: trừ thẳng làm gói 1 tháng về 0đ) */
     if (MO ? !(mp > 0) : price == null && pf == null) return null; /* chưa điền giá nào: không có gì để giảm, không hiện dải */
     const gia = price != null ? (price ? A.money(price) : '0đ') : '', giatb = pf != null ? (pf ? A.money(pf) : '0đ') : '';
