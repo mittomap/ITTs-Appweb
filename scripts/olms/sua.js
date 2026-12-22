@@ -23,6 +23,10 @@ const MA = require('./sua-ma.json'), cuBai = (p, key) => MA[key] === p._id;
 const VI = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữự]/gi;
 const viet = (t) => { const w = String(t).split(/\s+/).length, n = (String(t).match(VI) || []).length; return n / Math.max(1, w) > 0.45; };
 const CUT = [
+  /* chữ sót của bản giấy, câu hai đáp án, câu thiếu lời dẫn (giáo viên VSTEP soát 22/12/2026) */
+  [/Khoanh a, b hoặc c\./g, 'Chọn đáp án đúng.'], [/khoanh (?=mức|\d dạng)/g, 'chọn '], [/chọn câu đúng ở từng câu bên phải/g, 'chọn câu đúng ở từng câu'], [/Thanks for your email\. → O/g, 'Thanks for your email. → Mở bài'], [/(closest in meaning to…) → 2/g, '$1 → Từ vựng'],
+  [/(Bài nói về [^.]+\.) Lựa chọn\.$/g, '$1 Mỗi lựa chọn dưới đây sai kiểu nào?'], [/^add to basket · check out first$/g, 'Bấm cho vào giỏ trước, rồi mới thanh toán.'], [/Bảng tự chấm \(nhiệm vụ chính, bước 2\):\*\* để 1 ngày rồi nghe/g, 'Bảng tự chấm:** nghe'], [/- Tổng ___\/10\. Đạt 8–10(?=: )/g, '- Cộng điểm 5 dòng. 8–10'], [/0–4: nộp kèm câu hỏi cho giáo viên/g, '0–4: xem lại các phần chiến thuật rồi ghi âm lại'],
+  [/^The word “they” in paragraph 3 refers to$/g, 'The word “they” in “when they talk to real people” (paragraph 3) refers to'], [/^You go through this before you leave the country\.$/g, 'An officer checks your passport here before you leave the country.'],
   /* lớp học có nộp bài; app tự học không có chỗ nộp */
   [/\s*(?:🎙\s*)?Nộp trước Buổi \d+:[\s\S]*$/g, ''], [/: nộp bài(?=\.| ·)/g, ': đạt yêu cầu'], [/ rồi mới nộp\./g, ' rồi tự chấm lại.'], [/Nộp ảnh bài, ghi số từ và thời gian\./g, 'Ghi lại số từ và thời gian.'], [/trước khi nộp bài viết/g, 'trước khi viết bài'], [/What ___ you do in the evening\?/g, 'What ___ you do in the evening on your last holiday?'], [/\s*🎒 Hộp từ\.\s*$/g, ''], [/trước khi nộp bài tự học/g, 'trước khi làm các phần cuối buổi'],
   [/\s*(?:Buổi này|Khoá B2 Buổi 1) không có file nghe\./g, ''], [/Khoanh (?=A, B)/g, 'Chọn '], [/Làm xong mới lật (\d+) thẻ flashcard bên dưới/g, 'Làm xong mới lật $1 thẻ từ ở trang sau'], [/lần 2 làm câu 7–9/g, 'lần 2 làm các câu ở trang sau'],
@@ -86,6 +90,21 @@ module.exports = (R, log) => {
   /* 1b2. tiêu chí "Nêu đúng Idea 1": Idea nằm trong bảng ở trang trước → ghi luôn ý đó vào tiêu chí */
   each((p) => { let T = ''; p.pages.forEach((g) => { if (g.kind === 'passage' && g.text) T = g.text.join('\n'); else if (g.kind === 'write' && g.checks) g.checks = g.checks.map((x) => { const m = x.match(/^(Nêu đúng Idea (\d))$/), d = m && T.match(new RegExp('\\| Idea ' + m[2] + ' \\| ([^|]+) \\|')); return d ? `Nêu đúng ý: ${d[1].trim()}` : x; }); }); });
   each((p) => p.pages.forEach((g) => { if (g.qs && /^Nghe và trả lời\.?$/.test(g.p || '') && g.qs.every((q) => q.kind === 'fill' || q.kind === 'dd')) g.p = 'Nghe và điền từ còn thiếu.'; }));
+  /* 1b3. câu có hai đáp án đúng: đổi lựa chọn gây nhiễu */
+  const DOI = [[/give me a ___ to the station/, 'ride', 'walk'], [/heard about the accident ___ the news/, 'in', 'to']];
+  each((p) => p.pages.forEach((g) => [g, ...(g.qs || [])].forEach((q) => DOI.forEach(([re, x, y]) => { if (q.opts && re.test(q.p || '') && q.opts[q.a] !== x) q.opts = q.opts.map((o) => (o === x ? y : o)); }))));
+  each((p) => p.pages.forEach((g, i) => {
+    /* bài chọn tiêu đề có câu mở đầu: app đánh số cả câu mở đầu nên lệch với "paragraph [1]" → đưa câu mở đầu lên lời dẫn */
+    if (g.text && g.text.length > 2 && !/^____/.test(g.text[0]) && g.text.slice(1).every((x) => /^____/.test(x)) && (g.qs || []).some((q) => /paragraph \[1\]/.test(q.p))) g.p = [g.p, `Câu mở đầu của bài: “${g.text.shift()}”`].filter(Boolean).join(' ');
+    /* hỏi thang điểm trước khi bảng điểm hiện ra */
+    const j = (g.qs || []).findIndex((q) => /^Điểm tổng 3\.5 vẫn đạt B1/.test(q.p)), sau = p.pages[i + 1]; if (j >= 0 && g.qs.length > 1 && sau && sau.qs && sau.qs.length && sau.kind === 'passage') sau.qs.push(...g.qs.splice(j, 1));
+  }));
+  /* bài thi nhiều trang mà bài chữa sau đó gọi "câu 12", "Nghe 21": app đánh số lại ở mỗi trang nên ghi thêm số câu của cả bài */
+  each((p, key, s) => {
+    if (!/^(Mini Test|Exam practice)/.test(p.name) || p.pages.filter((g) => g.qs && g.qs.length).length < 2) return;
+    if (!s.parts.slice(s.parts.indexOf(p) + 1).some((x) => x.key !== 'homework' && /\((?:câu|Câu) \d+\)|(?:Nghe|Đọc) \d+, \d+/.test(JSON.stringify(x.pages)))) return;
+    let n = 0; p.pages.forEach((g) => (g.qs || []).forEach((q) => { n++; if (q.p && g !== p.pages[0] && !/^\(Câu/.test(q.p)) q.p = `(Câu ${n}) ${q.p}`; }));
+  });
   /* 1c. gợi ý "Câu 3: ..." nằm trên trang câu hỏi làm lộ đáp án → bỏ khỏi trang; câu chưa có lời giải thì thành lời giải của đúng câu đó */
   each((p) => p.pages.forEach((g) => {
     if (g.kind !== 'passage' || !g.qs || g.qs.length < 3) return;
@@ -185,6 +204,7 @@ module.exports = (R, log) => {
   /* 6. đề nhắc tranh mà OLMS chưa có tranh */
   each((p, key) => { const n = p.pages.length; if (TR[key] && cuBai(p, key)) { p.pages = p.pages.filter((g) => !TR[key].test(g.p || '')); log('bỏ trang thiếu tranh hoặc file nghe', key + ' (theo chữ đề) ' + (n - p.pages.length)); } });
   each((p, key, s) => { s.parts = s.parts.filter((x) => x.pages.length); s.mins = s.parts.reduce((n, x) => n + x.mins, 0); });
+  each((p) => p.pages.forEach((g) => { if (g.qs && !g.p && g.qs[0] && /person which teaches/.test(g.qs[0].p)) g.p = 'Mỗi câu có một lỗi. Viết lại phần sai.'; }));
   each((p) => { delete p._n; });
   Object.keys(R).forEach((c) => walk(R[c], (x) => x.replace(/\u2060/g, '')));
   return R;

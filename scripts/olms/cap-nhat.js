@@ -52,7 +52,7 @@ function merge({ gen, repo, moc, fixed, err }) {
       else if (mat.length && mat.length >= cuL.length / 2 && moi.length) {
         /* Học thuật nhập lại cả buổi: quá nửa bài cũ biến mất, thay bằng bài mã mới. Bản mới đủ câu thì thay cả buổi; chưa đủ, hoặc app có phần sửa tay hay chỉnh riêng thì giữ cả buổi cũ */
         X.n1 = dem(g.parts.filter((p) => la(p._id) && !p._hong).map((p) => check(p, '', 1))); X.n0 = dem(cuL.map((id) => pool[id]));
-        const ly = mat.some((id) => hash(pool[id]) !== moc.bai[id].out) ? 'app có phần đã sửa tay' : X.n1 < X.n0 * 0.8 ? `bản mới mới có ${X.n1} câu, bản đang dùng ${X.n0} câu` : '';
+        const ly = mat.some((id) => hash(pool[id]) !== moc.bai[id].out) ? 'app có phần đã sửa tay' : moi.length < cuL.length / 2 ? `bản mới mới có ${moi.length} bài, bản đang dùng ${cuL.length} bài` : X.n1 < X.n0 * 0.8 ? `bản mới mới có ${X.n1} câu, bản đang dùng ${X.n0} câu` : '';
         if (ly) X.ly = 'OLMS đang nhập lại cả buổi, ' + ly; else { X.thay = 1; X.mat = mat; }
       }
       if (X.ly) ids.forEach((id) => khoa.add(id));
@@ -70,7 +70,7 @@ function merge({ gen, repo, moc, fixed, err }) {
         const parts = g.parts.filter((p) => !p._hong).map((p) => check(p, w)).filter((p) => p.pages.length), n = parts.reduce((k, p) => k + p.pages.length, 0);
         if (parts.length < 3 || n < 8) { giu.push(`${w}: mới có ${n} hoạt động làm được, chưa đưa lên`); return; }
         parts.forEach((p) => { placed.add(p._id); const goc = g.parts.find((x) => x._id === p._id); N.bai[p._id] = { raw: goc._raw, out: hash(p) }; });
-        N.buoi[bk] = parts.map((p) => p._id); L[at] = build(s, parts); doi.push(`${w}: đưa lên buổi mới từ OLMS, ${parts.length} phần, ${n} hoạt động`); return;
+        N.buoi[bk] = parts.map((p) => p._id); L[at] = build(dat(s, null, parts), parts); doi.push(`${w}: đưa lên buổi mới từ OLMS, ${parts.length} phần, ${n} hoạt động`); return;
       }
       const thay = !!(xet[g.no] || {}).thay; if (xet[g.no] && xet[g.no].ly) { giu.push(`${w}: ${xet[g.no].ly}, giữ nguyên buổi trong app`); ids.forEach((id) => placed.add(id)); return; }
       if (thay) { xet[g.no].mat.forEach((id) => { placed.add(id); delete N.bai[id]; }); doi.push(`${w}: OLMS nhập lại cả buổi, thay bằng bản mới (${xet[g.no].n1} câu, bản cũ ${xet[g.no].n0} câu). Cần soát lại tên buổi và bảng Tự đánh giá (công cụ tự đặt theo tên bài)`); }
@@ -83,7 +83,8 @@ function merge({ gen, repo, moc, fixed, err }) {
           if (m && m.raw === p._raw) return; /* đã báo lần trước, OLMS chưa sửa */
           const q = check(p, w); if (!q.pages.length) { N.bai[p._id] = { raw: p._raw, giu: 1 }; return; }
           /* Bài cũ vừa mất, bài mới cùng tên hay cùng nội dung: học thuật nhập lại một bài với mã mới → thay tại chỗ, không để hai bản */
-          const cuId = thay ? null : ids.find((id) => la(id) && !coO.has(id) && !placed.has(id) && (hash(pool[id]) === hash(q) || name(pool[id]) === name(q)));
+          const mat1 = ids.filter((id) => la(id) && !coO.has(id)), moi1 = g.parts.filter((x) => la(x._id) && !moc.bai[x._id]), doi1 = mat1.length === 1 && moi1.length === 1 && pool[mat1[0]].name === q.name && ids.indexOf(mat1[0]) === g.parts.findIndex((x) => x._id === p._id);
+          const cuId = thay ? null : doi1 ? mat1[0] : ids.find((id) => la(id) && !coO.has(id) && !placed.has(id) && (hash(pool[id]) === hash(q) || name(pool[id]) === name(q)));
           if (cuId) {
             placed.add(cuId); const o = pool[cuId], sua = hash(o) !== moc.bai[cuId].out, ngan = dem([q]) < dem([o]) * 0.8;
             if (sua || ngan) { giu.push(`${w} · ${name(o)}: OLMS nhập lại bài này, ${sua ? 'app đã sửa tay' : 'bản mới ngắn hẳn'}, giữ bản trong app`); parts.push({ ...o, key: p.key, _id: cuId }); return; }
@@ -91,9 +92,10 @@ function merge({ gen, repo, moc, fixed, err }) {
           }
           N.bai[p._id] = { raw: p._raw, out: hash(q) }; parts.push(q); ch = 1; if (!thay) doi.push(`${w}: thêm ${name(q)}`); return;
         }
-        if (!m || m.raw === p._raw) return keep();
+        if (!m || (m.raw === p._raw && !process.env.LUAT_MOI)) return keep(); /* LUAT_MOI=1: vừa sửa luật trong sua.js, dọn lại cả bài OLMS không đổi */
+        if (m.raw === p._raw) { const q = check(p, '', 1); if (hash(r) !== m.out || fixed.has(c + '/' + g.no + '/' + p.key, p._id) || q.pages.length < r.pages.length || hash(q) === hash(r)) return keep(); }
         if (hash(r) !== m.out) { giu.push(`${w} · ${name(r)}: OLMS có bản mới nhưng app đã sửa tay, giữ bản trong app`); return keep(); }
-        if (fixed.has(c + '/' + g.no + '/' + p.key)) { giu.push(`${w} · ${name(r)}: OLMS có bản mới nhưng phần này được chỉnh theo từng trang (scripts/olms/sua.js), giữ bản trong app`); return keep(); }
+        if (fixed.has(c + '/' + g.no + '/' + p.key, p._id)) { giu.push(`${w} · ${name(r)}: OLMS có bản mới nhưng phần này được chỉnh theo từng trang (scripts/olms/sua.js), giữ bản trong app`); return keep(); }
         const q = check(p, w), n = (x) => x.pages.reduce((k, a) => k + (a.qs ? a.qs.length : 1), 0);
         if (n(q) < n(r) * 0.8) { giu.push(`${w} · ${name(r)}: bản mới ngắn hẳn (${n(q)} câu, đang có ${n(r)}), có thể đang sửa dở, giữ bản trong app`); return keep(); }
         N.bai[p._id] = { raw: p._raw, out: hash(q) }; if (hash(q) === hash(r)) return keep();
@@ -126,15 +128,19 @@ function merge({ gen, repo, moc, fixed, err }) {
     if (t.qs.length < by[t.id].qs.length) { giu.push(`Đề luyện “${t.title}”: bản mới thiếu câu, giữ bản trong app`); return; }
     out.P[i] = t; N.bai[id] = { raw: h, out: h }; doi.push(`Đề luyện: cập nhật “${t.title}”`);
   });
+  Object.keys(out.repo).forEach((c) => { const L = out.repo[c]; let n = 0; L.forEach((s, i) => { if (!cuKy(s)) return; const d = dat(s, null, s.parts); if (cuKy(d) || d.self === s.self) return; L[i] = { ...s, focus: d.focus, self: d.self }; n++; }); if (n) doi.push(`${c}: đặt lại trọng tâm và bảng Tự đánh giá của ${n} buổi theo đúng tên bài`); });
   if (deMoi.length) cur.forEach((t) => { if (!gen.P.some((x) => x.id === t.id)) giu.push(`Đề luyện “${t.title}”: không còn trên OLMS, app vẫn giữ`); });
   return { ...out, doi, giu, nho, thieu, sua: doi.filter((x) => /: cập nhật /.test(x)).length };
 }
-/* Buổi nhập lại theo giáo trình mới: tên buổi lấy từ danh mục OLMS, trọng tâm và bảng Tự đánh giá lấy theo tên bài (bản cũ nhắc bài không còn) */
+/* Tên buổi (chỉ khi thay cả buổi) lấy từ danh mục OLMS; trọng tâm và bảng Tự đánh giá lấy theo tên bài, vì bản cũ nhắc bài không còn ("làm lại Practice 3") */
+const CU = /(?:Vocabulary|Grammar|Ngữ pháp|Practice|VSTEP|APTIS|Nghe|Đọc) (?:\d|[A-D]\b)/, cuKy = (s) => s.src === 'olms' && (s.self || []).some((x) => CU.test(x[1]));
 function dat(s, g, parts) {
-  const ten = (re) => parts.filter((p) => re.test(p.name)).map((p) => p.title), thuong = (x) => x.replace(/^(?:VSTEP|APTIS) /, ''), F = [['G', ten(/Grammar/)], ['V', ten(/Vocabulary/)], ['VSTEP', ten(/^Exam practice/).map(thuong)]].filter((x) => x[1].length).map(([k, v]) => [k, v.join('; ')]);
-  const T = String(g._ten || '').split(/\s+[-–]\s+/), LAM = { Reading: 'Đọc hiểu', Grammar: 'Ngữ pháp', Vocabulary: 'Từ vựng', Pronunciation: 'Phát âm', Listening: 'Nghe', Speaking: 'Nói', Writing: 'Viết', Production: 'Viết', Strategy: 'Chiến thuật' };
-  const self = parts.map((p, i) => [LAM[p.name] || LAM[p.name.split(' ')[0]], p.title, i + 1]).filter((x) => x[0] && x[0] !== 'Đọc hiểu').slice(0, 6).map(([k, t, n]) => [`${k}: ${t}`, `Xem lại Phần ${n} rồi làm lại các câu sai`]);
-  return { ...s, ...(T[0] ? { title: T[0], sub: T.slice(1).join(' - ') } : {}), focus: F.length ? F : s.focus, self: self.length > 2 ? self : s.self };
+  const ten = (re) => [...new Set(parts.filter((p) => re.test(p.name)).map((p) => p.title))], thuong = (x) => x.replace(/^(?:VSTEP|APTIS)(?: [AB][12])? /, '').replace(/\s*·\s*◷.*$/, ''), F = [['G', ten(/Grammar/)], ['V', ten(/Vocabulary/)], [((s.focus || []).find((x) => !/^[GV]$/.test(x[0])) || ['VSTEP'])[0], ten(/^(?:Exam practice|Mini Test)/).map(thuong)]].filter((x) => x[1].length).map(([k, v]) => [k, v.join('; ')]);
+  const T = String((g && g._ten) || '').split(/\s+[-–]\s+/), LAM = { Grammar: 'Ngữ pháp', Vocabulary: 'Từ vựng', Pronunciation: 'Phát âm', Listening: 'Nghe', Speaking: 'Nói', Writing: 'Viết', Production: 'Viết', Strategy: 'Chiến thuật', 'Exam practice': 'Làm bài thi', 'Mini Test': 'Làm bài thi' };
+  const nhieu = (p) => /[,&].*(?:Grammar|Vocabulary)|(?:Grammar|Vocabulary).*[,&]/.test(p.name), gop = parts.some(nhieu); /* bài gộp nhiều kỹ năng: tên bài không nói rõ điểm ngữ pháp, giữ trọng tâm cũ */
+  const L = parts.map((p, i) => [nhieu(p) ? 'Từ vựng, ngữ pháp' : LAM[p.name] || LAM[p.name.split(/,? /)[0]], LAM[p.name] === 'Làm bài thi' ? thuong(p.title) : p.title, i + 1]).filter((x) => x[0]), M = L.length > 6 ? L.filter((x) => x[0] !== 'Phát âm') : L;
+  const self = M.slice(0, 7).map(([k, t, n]) => [`${k}: ${t}`, k === 'Nói' || (k === 'Làm bài thi' && /^(?:Nói|Speaking)/.test(t)) ? `Xem lại Phần ${n} rồi nói lại một lần` : k === 'Viết' || (k === 'Làm bài thi' && /^(?:Viết|Writing|Luận|Thư)/.test(t)) ? `Xem lại Phần ${n} rồi viết lại một lần` : `Xem lại Phần ${n} rồi làm lại các câu sai`]);
+  return { ...s, ...(T[0] ? { title: T[0], sub: T.slice(1).join(' - ') } : {}), focus: F.length && !gop ? F : s.focus, self: self.length > 2 ? self : s.self };
 }
 /* r = dấu cấu trúc từng phần của buổi (tên, số trang, loại trang): phần nào đổi dấu thì app chỉ xóa tiến độ của phần đó, phần đổi chỗ thì tiến độ đi theo (src/js/demo.js) */
 const dau = (P) => P.map((p) => H([p.title, p.pages.map((g) => g.kind + (g.qs || []).length)]).slice(0, 5)).join('.');
@@ -150,7 +156,7 @@ global.window = { App: {}, addEventListener() {}, location: { hash: '', search: 
 global.document = { addEventListener() {}, querySelector: () => null, documentElement: { dataset: {} } };
 const A = window.App; A.esc = String; A.views = {}; A.icon = new Proxy({}, { get: () => () => '' });
 [...fs.readFileSync(path.join(root, 'dev.html'), 'utf8').matchAll(/src="(src\/js\/data\/[^"?]+)/g)].forEach((m) => require(path.join(root, m[1])));
-const QT = require(path.join(root, 'src/js/qt.js')), { fixed } = require('./sua.js');
+const QT = require(path.join(root, 'src/js/qt.js')), MA = require('./sua-ma.json'), LUAT = require('./sua.js').fixed, fixed = { has: (k, id) => LUAT.has(k) && MA[k] === id };
 let thieuDau = 0; /* mọi buổi OLMS đều mang dấu, để lần đổi đầu tiên cũng giữ được tiến độ của phần không đổi */
 const gen = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), MF = path.join(__dirname, 'moc.json'), moc = JSON.parse(fs.readFileSync(MF, 'utf8'));
 Object.values(gen.R).forEach((L) => L.forEach((s) => s.parts.forEach((p) => p.pages.forEach((g) => { if (g.kind === 'order') QT.migrate(g); }))));

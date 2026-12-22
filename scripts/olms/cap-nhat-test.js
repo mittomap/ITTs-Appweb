@@ -34,7 +34,7 @@ rp = repo0(); rp.R.k[0].parts.splice(1, 1); r = run([G0[0], b2, G0[2]], { repo: 
 const m = part('m', 4); m.pages[0] = q(1, { p: 'Nhìn tranh và chọn từ đúng.' }); m.pages[1] = q(2, { p: 'Nghe và chọn đáp án.' }); m.pages[2] = q(3, { a: 9 });
 r = run(G0.concat(m)); ok('thiếu tranh, thiếu file nghe, sai đáp án: bỏ đúng hoạt động đó, có báo', S(r).parts[3].pages.length === 1 && r.giu.length === 3 && has(r.giu, /tranh/) && has(r.giu, /file nghe/) && has(r.giu, /ngoài phương án/), r.giu);
 const moi = (n, trong) => ({ no: 2, _so: 4, _trong: trong, parts: ['x', 'y', 'z', 't'].slice(0, n).map((i) => part(i, 3)) });
-r = run(G0, { them: [moi(4, 0)] }); ok('buổi mới đủ bài: thay bài cũ của app, giữ tên và bảng tự đánh giá', S(r, 1).src === 'olms' && S(r, 1).parts.length === 4 && S(r, 1).title === 'Hai' && S(r, 1).self.length === 1 && !!S(r, 1).r, r.doi);
+r = run(G0, { them: [moi(4, 0)] }); ok('buổi mới đủ bài: thay bài cũ của app, giữ tên, bảng tự đánh giá đặt theo tên bài', S(r, 1).src === 'olms' && S(r, 1).parts.length === 4 && S(r, 1).title === 'Hai' && S(r, 1).self.length === 4 && !!S(r, 1).r, r.doi);
 r = run(G0, { them: [moi(2, 2)] }); ok('buổi đang nhập dở: chưa đưa lên, có báo', !r.doi.length && S(r, 1).parts[0].title === 'cu' && has(r.giu, /nhập dở/), r.giu);
 r = run(G0, { them: [{ no: 9, _so: 3, _trong: 0, parts: J(G0) }] }); ok('buổi ngoài lộ trình của app: không đưa, có báo', !r.doi.length && has(r.giu, /không có buổi này/), r.giu);
 r = run(G0, { P: [{ ...T0, qs: [q(1), q(5)] }] }); ok('đề luyện đổi: lấy bản mới', r.P[0].qs[1].p === 'Câu 5' && r.doi.length === 1, r.doi);
@@ -48,6 +48,8 @@ rp = repo0(); rp.R.k[0].parts[1].pages[0].a = 1; r = run(N3, { repo: rp }); ok('
 r = run([G0[0], G0[1], part('c9', 5, 'r9', { title: 'c' })]); ok('nhập lại một bài với mã mới: thay tại chỗ, không để hai bản', S(r).parts.length === 3 && r.moc.buoi['k/1'].join() === 'a,b,c9' && !r.moc.bai.c, [r.doi, r.giu]);
 r = run([part('x', 5)], { them: [{ no: 2, _so: 4, _trong: 0, parts: [part('b', 5), part('m', 5), part('n', 5), part('o', 5)] }] }); ok('buổi đang giữ nguyên: bài của buổi đó không bị buổi khác nhận thêm', S(r).parts.length === 3 && !r.repo.k[1].parts.some((p) => p.title === 'b'), r.repo.k[1].parts.map((p) => p.title));
 r = merge({ gen: { R: { k: [{ no: 1, _so: 1, _an: 2, _trong: 0, parts: [part('moi', 15)] }] }, P: [T0] }, repo: repo0(), moc: { ...moc0(), buoi: { 'k/1': ['a', 'b', 'c'] } }, fixed: new Set(), err }); ok('tài khoản không thấy vài bài của buổi: giữ nguyên buổi, báo chưa được mở', !r.doi.length && (has(r.giu, /không thấy 2\/3 bài/) || has(r.giu, /không thấy đủ khóa/)), r.giu);
+r = run([part('n1', 60)], { them: [moi(4, 0)] }); ok('nhập lại buổi mà số bài chưa tới nửa: giữ buổi cũ dù đủ câu', S(r).parts.length === 3 && has(r.giu, /mới có 1 bài/), [r.doi, r.giu]);
+r = run([G0[0], part('b9', 6, 'r9', { title: 'b bản mới' }), G0[2]]); ok('đổi mã, đổi cả tên nhưng cùng chỗ, cùng loại: thay tại chỗ, không nhân đôi', S(r).parts.length === 3 && r.moc.buoi['k/1'].join() === 'a,b9,c', [r.doi, r.giu]);
 /* Chỉ đọc OLMS: mọi lệnh gọi mạng nằm ở goi.sh, goi.sh từ chối mọi thứ ngoài đăng nhập và đọc bài học (từ chối trước khi gọi mạng) */
 {
   const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
