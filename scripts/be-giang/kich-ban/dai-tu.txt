@@ -45,7 +45,7 @@ hình: 🔑 📓
 + This desk is {k:mine}.
 đào: Không có danh từ theo sau thì dùng [[mine.]] [[This desk is mine.]]
 + {k:your} desk → {k:yours}
-đào: Tương tự, [[your desk]] nói gọn là [[yours.]] Mấy từ có đuôi s như [[ours, theirs]] cũng đứng một mình.
+đào: Tương tự, [[your desk]] nói gọn là [[yours.]] [[their desk]] là [[theirs.]] Riêng [[his]] thì dùng được cả hai kiểu: [[his desk]] và [[It's his.]]
 đào nghĩ: Bạn tìm từ dùng sai trong câu sau nhé.
 
 == d2a | Nhìn xem sau đó có danh từ không | no | Bạn chạm chưa đúng từ
@@ -87,8 +87,8 @@ bảng: Mr. Park tự sửa
 bảng: Nhìn hai bên chỗ trống
 + Trước động từ: {k:he, she, they}
 đào: Mình ôn lại nhé. Trước động từ là [[he, she, they.]]
-+ Sau động từ: {k:him, her, them}
-đào: Sau động từ là [[him, her, them.]]
++ Sau động từ, sau to, for, with: {k:him, her, them}
+đào: Sau động từ, và sau giới từ như [[to, for, with,]] là [[him, her, them.]]
 + Trước danh từ: {k:his, her, their}
 đào: Trước danh từ là [[his, her, their.]]
 đào chào: Bạn làm tốt lắm. Sang phần luyện tập với Đào nha!

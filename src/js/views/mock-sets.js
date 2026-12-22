@@ -10,11 +10,22 @@
   const lines = (tr) => esc(tr).replace(/\s*(Man 2|Man|Woman 2|Woman): /g, '\n<b>$1:</b> ').replace(/ ([A-D])\. /g, '\n$1. ').trim();
   const qn = (s) => { const L = s.items; return L.length > 1 ? L[0].n + '–' + L[L.length - 1].n : String(L[0].n); };
 
+  /* Chia đáp án đúng đều cho A, B, C, D trong một phần: câu được đảo thì đáp án vào chữ đang ít nhất (bằng nhau thì theo chỗ đã đảo), không quá hai câu liền cùng một chữ nếu tránh được */
   function build(P, add, mix, seed) {
+    const dem = [], qua = [];
+    const can = (m, giu) => {
+      const n = m.opts.length; let a = m.a;
+      if (!giu && n > 2) {
+        const it = Math.min(...m.opts.map((o, k) => dem[k] || 0)), duoc = m.opts.map((o, k) => k).filter((k) => (dem[k] || 0) <= it + 1 && !(qua[0] === k && qua[1] === k));
+        if (duoc.length && !duoc.includes(a)) a = duoc[m.a % duoc.length];
+        if (a !== m.a) { const o = m.opts.slice(); [o[a], o[m.a]] = [o[m.a], o[a]]; m = Object.assign({}, m, { opts: o, a }); }
+      }
+      dem[a] = (dem[a] || 0) + 1; qua.unshift(a); return m;
+    };
     P._sets = (P.sets || []).map((s, i) => {
       const g = seed + ':' + i, au = url(P, s);
       return Object.assign({}, s, { g, items: (s.qs || []).map((q, j) => {
-        const m = mix(q[1], q[2], seed + i + '-' + j, P.fixed || q[4] || /^Look at the graphic/i.test(q[0])), full = P.fixed && said(s.tr, q[1].length);
+        const giu = P.fixed || q[4] || /^Look at the graphic/i.test(q[0]) || q[1].every((o) => /^[\d$]/.test(o)), m = can(mix(q[1], q[2], seed + i + '-' + j, giu), giu), full = P.fixed && said(s.tr, q[1].length);
         return add(Object.assign({ kind: 'ch', q: q[0], opts: full || m.opts, a: full ? q[2] : m.a, ex: q[3], g, set: i }, full ? { heard: true, wq: X('tsQ' + (s.pic || s.img ? 1 : 2)) } : {}, s.pic ? { pic: s.pic } : {}, au ? { audio: au } : {}));
       }) });
     });

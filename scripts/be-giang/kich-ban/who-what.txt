@@ -8,8 +8,8 @@ hình: 🧑‍💼 🏢
 dâu chào: Bé Dâu đây. [[Part two]] không in câu hỏi ra giấy, nên bạn phải nghe từ đầu tiên.
 + {k:Who} is leading the project?
 dâu: [[Who is leading the project?]] Ai phụ trách dự án?
-+ {k:Ms. Kim.} / {k:The sales team.}
-dâu: Trả lời có thể là tên người như [[Ms. Kim.]] Cũng có khi là tên phòng ban như [[the sales team.]]
++ {k:Ms. Kim.} / {k:The office manager.} / {k:The sales team.}
+dâu: Trả lời có thể là tên người như [[Ms. Kim,]] chức danh như [[the office manager,]] hoặc tên phòng ban như [[the sales team.]]
 dâu nghĩ: Giờ nghe Cam hỏi rồi chọn câu trả lời.
 cảnh: văn phòng
 cam: [[Who ordered these desks?]] = Ai đã đặt mấy cái bàn này?

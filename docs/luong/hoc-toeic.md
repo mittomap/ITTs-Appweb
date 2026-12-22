@@ -43,6 +43,7 @@
 - **Thanh hành trình** (`drawLine`, `prog`): tính theo mạch chính; đoạn giảng lại không có chấm, câu ở đó ghi "Câu luyện thêm". Bấm chấm đã trả lời thì xem lại đoạn đó, có nút Về chỗ đang học, hết đoạn tự về (`s.ret`), không hỏi lại.
 - **Bấm nhanh** (`q.fast`, `seekTo`, `jump`): ô "Cho phép bấm nhanh" chỉ hiện ở bài bật mục cùng tên trong trang soạn (bài demo), tích sẵn. Bật thì kéo thanh để tua, bấm số để tới vài giây trước câu đó, kể cả chưa trả lời; mũi tên trái phải tua 5 giây; nút Tới câu kế tiếp. Chỗ kéo, vạch đỏ, núm nội suy theo vị trí chấm đang thấy (`pct`, `secAt`), thả ngay trên chấm là tới câu đó. Đã tua mà tới cuối còn câu chưa làm thì chưa có kết quả, không XP, không trừ tim: hiện "Bạn đã làm 1/7 câu" và nút Làm câu còn lại (`skim`). Bài học thật để tắt.
 - **Màn che** (`coverTx`): lúc chưa phát, đang mở, dừng sau khi quay lại, lỗi, làm không cần video đều là nền màu của bé đang chọn (`--acT`) có hình bé, không dùng nền đen hay ảnh bìa YouTube. Góc trái ghi buổi và tên phần (`.tv-tt`); với file mp4 thì tên hiện thêm lúc tạm dừng và 3 giây đầu, với YouTube chỉ hiện trên màn che. Khung video đúng 16:9, phần dư hai bên là nền màu của bé.
+- **Khung giữ chiều cao khi hiện kết quả** (`answer`, lớp `gon`): chật thì chỉ để lại đáp án đã chọn và đáp án đúng. Điện thoại: bấm Bắt đầu xem thì khung video lên sát dưới thanh đầu trang (`dinh`), hàng "Cho phép bấm nhanh" nằm dưới khung.
 - Không phủ gì lên trình phát YouTube khi video đang mở (điều khoản YouTube): câu hỏi nằm **dưới** video, video thu nhỏ, tối thiểu cao 200px.
 - Lỗi: mạng chặn, video gỡ hoặc tắt nhúng, khung phát không lên sau 12 giây đều ra màn có Thử lại, Mở trên YouTube, Làm câu hỏi không xem video (đọc ghi chú đoạn).
 - Tiến độ dở ở `L.tv['<phần>:<hoạt động>']`, giữ theo **mã đoạn** (`sid`): sửa bài không làm lệch chỗ học viên đang xem; mã đoạn không dùng lại.
@@ -60,6 +61,8 @@ Sáu buổi đều đặt `free: '1'` (ô "Ai được học" ở trang soạn b
 | 4 | Part 1 tả tranh: câu hỏi kèm tranh |
 | 5 | Part 5 đại từ |
 | 6 | Part 2 câu hỏi Who, What |
+
+Buổi demo có tên bắt đầu bằng `Demo:`. Danh sách buổi ở trang chặng (`pages.js`, `laDemo`) tự gắn nhãn Demo, ghi "Buổi thật sẽ học: ..." lấy từ `A.SYLLABUS`, đếm riêng ở dòng đầu (chữ `sesDemoNote`, `sesDemoTag`, `sesDemoSub`). Có bài thật thì đổi tên buổi, nhãn tự mất. Bấm buổi chưa có bài thì mở trang "Buổi n sắp mở" (`A.views.lessonSoon`).
 
 Tên buổi, phần, dòng hướng dẫn ghi **đang demo tính năng gì** và cách thử, không ghi như bài học thật (anh dặn). Ba buổi đầu gộp lại đủ mọi dạng trong `A.qt.LIST`, `PAGES`; câu hỏi giữa video đủ mọi dạng trong `A.qt.ASK` (13 dạng: Buổi 1 phần 1 có 7, Buổi 3 phần 2 có 6; `match`, `order` do `lesson.js` vẽ nên chỉ làm ở trang riêng). 8 dạng thêm theo OLMS nằm ở Buổi 2 phần 5 (tvideo-test kiểm trên dữ liệu thật; các test luật chạy khác dùng dữ liệu cố định `scripts/fixtures/tvideo-mau.js`).
 
@@ -90,8 +93,9 @@ Ba bé Cam, Đào, Dâu giảng thay cho video kênh khác. Miệng khớp tiế
 
 ## Đề thi thử (`mock-toeic-1`)
 
-- Đủ 7 phần, 200 câu (6, 25, 39, 30, 30, 16, 54), Nghe 45 phút, Đọc 75 phút; phần Đọc đánh số từ 101 (`secs[].start`). The Tutors tự soạn, không lấy câu có bản quyền. Độ khó vừa, hơi nhẹ hơn đề thật.
+- Đủ 7 phần, 200 câu (6, 25, 39, 30, 30, 16, 54), Nghe 45 phút, Đọc 75 phút; phần Đọc đánh số từ 101 (`secs[].start`). The Tutors tự soạn, không lấy câu có bản quyền. Part 3, 4 dài 102 đến 129 từ một đoạn, giải thích có dẫn câu gốc và nói rõ vì sao đáp án dễ nhầm lại sai. Đổi lời thoại thì thu lại đoạn đó: `python3 scripts/be-giang/de-nghe.py p3-12`.
 - Mỗi đoạn nghe một lần. Nghe xong tự chờ (5 giây mỗi câu Part 1, 2; 8 giây mỗi câu Part 3, 4) rồi phát đoạn kế, qua phần sau luôn; có Phát ngay, Tạm dừng, tắt được. File hỏng thì trả lại lượt nghe. Tải lại trang giữa lúc nghe thì bấm nghe tiếp từ chỗ dừng, không mất lượt (`D.cut` trong `mock-a2.js`, dùng cả cho đề APTIS có file nghe).
+- Đáp án đúng tự chia đều cho A, B, C, D trong từng phần (`can` trong `mock-sets.js`); câu có số 1 ở cuối, câu nhìn bảng, câu toàn con số giữ nguyên thứ tự.
 - Part 1, 2 chỉ in A, B, C, D; nộp bài rồi mới hiện chữ (lấy từ `tr`).
 - **Điểm ước lượng** (`scale: 1`): bảng `tsScaleL`, `tsScaleR` ở Chữ trên app, nội suy, hiện một khoảng (cộng trừ 25 điểm) và ghi rõ là ước lượng.
 - Đề không gắn khóa (`course: ''`): nằm nhóm Dùng chung trong trang soạn, nhóm "Cho mọi mục tiêu" ở trang Thi thử. Khách làm được theo `guestMocks`.
