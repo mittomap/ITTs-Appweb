@@ -26,7 +26,7 @@ Gõ thẳng `.../ITTs-Appweb/thanh-vien-dac-biet` cũng tới: `404.html` ở g�
 - Tạm dừng chương trình, tạm khóa trưởng nhóm chỉ chặn cấp mới; mã đã phát vẫn dùng được. Muốn chặn: **Thu hồi suất chưa dùng** (`leadoff`).
 - Số máy: mỗi trình duyệt là một máy (`itts-afi-dev`). **Đổi máy, đổi số** (`resetdev`): máy cũ chuyển sang `old`, app ở đó đóng khóa, mở lại link để dùng tiếp.
 - Chương trình, trưởng nhóm đã có suất thì không xóa được, chỉ tắt.
-- Mức 100%: kích hoạt là mở khóa. Dưới 100%: thành gói ảo `afi:<mã>` ở trang thanh toán, hạn học tính từ ngày trả; không cộng dồn Early bird, mã giới thiệu. Giá gốc = Khóa lẻ cùng số tháng, không có thì quy theo gói gần nhất (`A.afi.fullPrice`).
+- Mức 100%: kích hoạt là mở khóa. Dưới 100%: thành gói ảo `afi:<mã>` ở trang thanh toán, hạn học tính từ ngày trả (khóa đang mở dần như TOEIC tính từ ngày mở đủ bài, `A.termInfo`, docs/luong/ban-khoa.md); không cộng dồn Early bird, mã giới thiệu. Giá gốc = Khóa lẻ cùng số tháng, không có thì quy theo gói gần nhất (`A.afi.fullPrice`).
 - Khóa đang còn hạn thì **cộng thêm tháng** (thuộc Trọn bộ thì cộng cho cả bộ, một lần).
 - Mặc định form: 100%, 6 tháng, mã 30 ngày, 3 máy. Trần mặc định 0, phải tự đặt.
 

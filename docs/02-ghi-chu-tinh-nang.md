@@ -1066,6 +1066,7 @@ Anh: "toeic khác cấu trúc, nó là dạng video có tương tác... video d�
 - Trang soạn: dán link, khung Lấy mốc nổi (không mất khi form vẽ lại, thu gọn được), mỗi đoạn một thẻ, tóm tắt "Đúng: đoạn 4 · Sai: đoạn 2" ngay ở tiêu đề, dán danh sách đoạn từ Sheet, báo đoạn không ai tới được, đi vòng mãi, thiếu giờ dừng.
 - Trang khóa chưa đủ bài ghi "Trên app đã mở 1/20 buổi, các buổi còn lại đang soạn" (mọi kỳ thi).
 - Chuyên gia duyệt bắt được: nhánh sai lặp mãi, dừng trễ ở tốc độ 1.25x lộ hình đoạn sau, tính điểm cả câu giảng lại nên không công bằng, màn 360px mất nút, lấy mốc khi video lỗi ghi đè giờ thành 0, sửa bài làm lệch chỗ đang xem. Đã sửa, có ca kiểm trong `scripts/tvideo-test.js`.
+- **Thời hạn khóa TOEIC (22/12/2026):** khóa đang mở dần nên hạn tính từ ngày mở đủ bài, thời gian chờ không bị trừ. Hồ sơ, trang khóa, thanh toán, lịch sử đơn ghi "chưa tính, chờ khóa mở đủ bài"; trung tâm điền Ngày mở đủ bài của khóa trong admin là hạn tự chạy. Cách làm: docs/luong/ban-khoa.md.
 
 ## Trang Khóa học chỉ bán theo mục tiêu, thanh trượt, popup mua đồng bộ (22/12/2026, anh chốt)
 - **Bỏ** các kiểu sơ đồ lộ trình ở tab kỳ thi (A Bảng lộ trình, D Theo mục tiêu kiểu cũ, E Bản đồ tuyến) và thanh "Xem thử kiểu trang". Trang Khóa học còn 2 tab: **Đã sở hữu** (khi có khóa) và **Theo mục tiêu** (bộ câu hỏi, người chưa có khóa mở thẳng vào đây). Dưới bộ câu hỏi có danh sách gọn **Xem thông tin từng khóa** (đóng sẵn, mở ra là các khóa theo kỳ thi, bấm vào trang khóa).

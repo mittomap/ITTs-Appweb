@@ -94,7 +94,7 @@
       }
       c.owned = true;
       const e = A.account().items.find((i) => i.cid === cid);
-      lines.push({ k: 'app', id: 'afi', name: A.afi.planName(R), sub: R.club + (R.prog ? ' · ' + R.prog : ''), price: 0, cid, course: A.courseName(c), months: R.months, endAt: e ? +e.end : 0, renew: R.how[cid] === 'ext', bundle: '', cids: [cid] });
+      lines.push({ k: 'app', id: 'afi', name: A.afi.planName(R), sub: R.club + (R.prog ? ' · ' + R.prog : ''), price: 0, cid, course: A.courseName(c), months: R.months, endAt: e && !e.wait ? +e.end : 0, waitTx: e && e.wait ? A.endTx(e) : '', renew: R.how[cid] === 'ext', bundle: '', cids: [cid] });
     });
     st.ownedCourses = [...new Set((st.ownedCourses || []).concat(R.cids))];
     const P = st.profile || {};
