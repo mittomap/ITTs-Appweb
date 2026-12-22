@@ -3664,7 +3664,7 @@ a.afi-sb:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-ra
 .afi-ok{display:flex;gap:12px;align-items:center}
 .afi-tick{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--grnI);color:#fff}
 .afi-res>.btn.b-r{align-self:stretch}.afi-res>.btn.b-link{align-self:center}
-@media (max-width:640px){.afi-prog{padding:14px 16px;gap:4px}.afi-prog .bar{display:none}.afi-left b{font-size:18px}.afi-left small{margin-left:0}.afi-left small::before{content:"· "}.afi-pg .ph{flex-wrap:nowrap;align-items:flex-start}.afi-pg .ph-tx{flex:1 1 0;min-width:0}.afi-pg .ph-aside{width:auto;flex:none;margin-left:0}}
+@media (max-width:640px){.afi-pg{padding-bottom:76px}.afi-prog{padding:14px 16px;gap:4px}.afi-prog .bar{display:none}.afi-left b{font-size:18px}.afi-left small{margin-left:0}.afi-left small::before{content:"· "}.afi-pg .ph{flex-wrap:nowrap;align-items:flex-start}.afi-pg .ph-tx{flex:1 1 0;min-width:0}.afi-pg .ph-aside{width:auto;flex:none;margin-left:0}}
 .afi-ln{border:0;background:none;padding:6px 0;font:inherit;color:var(--redI);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .afi-t2{font-size:16px;margin-bottom:6px}
 .afi-btns{justify-content:center;gap:10px;flex-wrap:wrap}

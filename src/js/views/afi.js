@@ -16,7 +16,7 @@
   document.addEventListener('submit', (e) => { const m = e.target.dataset && e.target.dataset.afiform, v = m && A.curView && A.curView(); if (!m) return; e.preventDefault(); if (v && v.afiSubmit) v.afiSubmit(m, e.target); });
 
   /* Nút của khối các bước: đưa tới đúng chỗ cần làm (ô nhập thì đặt con trỏ luôn) */
-  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-afigo]'); if (!b) return; e.preventDefault(); const [sel, fil] = b.dataset.afigo.split('|'); if (fil) { L.f = fil; redraw(); }
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-afigo]'); if (!b) return; e.preventDefault(); const [sel, fil] = b.dataset.afigo.split('|'); if (fil) { L.f = fil; L.added = null; redraw(); }
     const el = document.querySelector(sel); if (!el) return; el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); if (/^(INPUT|BUTTON|A)$/.test(el.tagName)) el.focus({ preventScroll: true }); });
   document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('afi-sb')) { e.preventDefault(); e.target.click(); } });
   const demoRow = (k, L) => (F.demoOn() ? A.demoFill(F.tx(k), L) : '');
@@ -103,7 +103,6 @@
         const raw = (document.getElementById('afi-code') || {}).value, c = F.codeOf(raw);
         if (F.isTok(raw)) { L.try = raw.trim().toUpperCase(); L.wrong = 1; location.hash = A.url.afiLead(); return; }
         if (c.length !== 8) { typed = raw; typedErr = F.tx('signErrLen'); redraw(); return; }
-        if (!G0()) F.putGo(c); /* đã đăng nhập mà tự gõ mã: mở luôn, khỏi bấm lần nữa */
         if (c === code) { load(); redraw(); return; } location.hash = A.url.afi(c); },
       onInput(e) { const k = e.target.dataset.afii; if (k === 'code') { typed = e.target.value; } if (k === 'phone') S.phone = e.target.value; },
       onChange(e) { if (e.target.name === 'afi-cid') { S.cid = F.picked[code] = e.target.value; S.cidErr = ''; return true; } },
@@ -119,14 +118,14 @@
   const ST = { 'new': ['amb', 'Chưa kích hoạt'], claim: ['blu', 'Chờ thanh toán'], act: ['grn', 'Đã kích hoạt'], off: ['gray', 'Đã thu hồi'], exp: ['gray', 'Hết hạn mã'] };
   const FIL = [['all', 'Tất cả'], ['fresh', 'Chưa gửi'], ['wait', 'Chưa kích hoạt'], ['act', 'Đã kích hoạt'], ['end', 'Thu hồi, hết hạn']];
   const inF = (g, f) => f === 'all' || (f === 'fresh' ? g.st === 'new' && !g.sent : f === 'wait' ? g.st === 'new' || g.st === 'claim' : f === 'act' ? g.st === 'act' : g.st === 'off' || g.st === 'exp');
-  const lead = (act, p) => { L.busy = true; return F.send(act, Object.assign({ tok: tok() }, p || {})).then((r) => { L.busy = false;
+  const lead = (act, p) => { const t0 = tok(); L.busy = true; return F.send(act, Object.assign({ tok: t0 }, p || {})).then((r) => { if (t0 !== tok()) return { ok: false, error: 'stale' }; /* mã đã đổi trong lúc chờ: bỏ câu trả lời cũ */ L.busy = false;
     if (r.ok) { L.d = r; L.err = ''; } else if (/^(tok|locked|ended)$/.test(r.error)) { L.d = null; L.err = r.error; } else if (/^(net|old)$/.test(r.error) && !L.d) L.err = r.error; return r; }); };
   A.views.afiLead = () => {
     if (F.cfg().on === false) return offPage();
     if (tok() && !L.busy) lead('me').then(redraw);
     const errT = { tok: 'errTok', locked: 'errLocked', ended: 'errEnded' };
     /* Các bước của trưởng nhóm, tiến độ lấy từ mã đã lấy, đã gửi, đã kích hoạt */
-    const steps = () => { const G = L.d ? L.d.grants : [], ok = !!L.d; return F.steps(F.tx('stLead'), [{ t: F.tx('stTok'), done: ok, go: ok ? '' : 'data-afigo="#afi-tok"' }, { t: F.tx('stGet'), done: G.length > 0, go: ok ? 'data-afigo="#afi-num"' : '' }, { t: F.tx('stSend'), done: G.some((g) => g.sent || /^(act|claim)$/.test(g.st)), go: ok && G.length ? 'data-afigo="#afi-list|fresh"' : '' }, { t: F.tx('stSee'), done: G.some((g) => g.st === 'act'), go: ok && G.length ? 'data-afigo="#afi-list|all"' : '' }]); };
+    const steps = () => { const G = L.d ? L.d.grants : [], ok = !!L.d; return F.steps(F.tx('stLead'), [{ t: F.tx('stTok'), done: ok, go: ok ? '' : 'data-afigo="#afi-tok"' }, { t: F.tx('stGet'), done: G.length > 0, go: ok ? 'data-afigo="#afi-num"' : '' }, { t: F.tx('stSend'), done: G.some((g) => g.sent || /^(act|claim)$/.test(g.st)), go: ok && G.length ? `data-afigo="${L.added ? '.afi-res' : '#afi-list|fresh'}"` : '' }, { t: F.tx('stSee'), done: G.some((g) => g.st === 'act'), go: ok && G.length ? 'data-afigo="#afi-list|all"' : '' }]); };
     const login = () => `${A.pageHead({ title: T('leadTitle'), sub: T('leadSub') })}${steps()}<form class="card pad stack afi-box" data-afiform="tok"><div class="field${errT[L.err] ? ' er-bad' : ''}"><label for="afi-tok">${T('leadTok')}</label><input id="afi-tok" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TN-XXXX-XXXX-XXXX" value="${esc(L.try || '')}">${L.wrong ? `<p class="muted afi-help" role="status">${T('wrongLead')}</p>` : ''}${errT[L.err] ? `<p class="er-err" role="alert">${T(errT[L.err])}</p>` : ''}</div><button type="submit" class="btn b-r">${T('leadBtn')}</button>${demoRow('demoLeadRow', [{ t: F.DEMO_TOK, f: { '#afi-tok': F.DEMO_TOK } }])}</form>${contact('leadAsk')}<p class="afi-lead"><a href="${A.url.afi()}">${T('memLink')}</a></p>`;
     const cur = () => { const P = L.d.progs; return P.find((p) => p.id === L.prog) || P.find((p) => !p.shut && p.left > 0) || P[0]; };
     const progCard = (p, on, many) => `<${many ? 'button type="button" role="radio" aria-checked="' + on + '" data-afiprog="' + esc(p.id) + '"' : 'div'} class="card pad afi-prog${on && many ? ' on' : ''}"><span class="afi-ph"><b>${esc(p.name)}</b>${p.shut ? '<span class="tag er-t-gray">Tạm dừng</span>' : ''}</span>
@@ -152,7 +151,7 @@
         <div class="afi-ra">${g.st === 'new' ? `<button type="button" class="btn btn-sm b-o" data-afivc="${esc(g.id)}">Voucher</button>` : ''}${g.st === 'new' || g.st === 'claim' ? `<button type="button" class="btn btn-sm b-o" data-aficopy="${esc(g.id)}">${icon.copy(15)} Lời nhắn</button>` : ''}${g.st === 'new' ? `<button type="button" class="btn btn-sm b-link" data-afidrop="${esc(g.id)}" aria-label="Thu hồi mã ${F.show(g.c)}">Thu hồi</button>` : ''}</div></li>`; };
     const fresh = () => L.d.grants.filter((g) => inF(g, 'fresh')).slice(0, 50);
     const list = () => {
-      const all = L.d.grants, nq = L.q.trim().toLowerCase(), M = all.filter((g) => inF(g, L.f) && (!nq || (g.n + ' ' + g.ph + ' ' + g.nt + ' ' + F.show(g.c)).toLowerCase().includes(nq))), P = A.pager('afi-mem', M, { key: L.f + '|' + nq });
+      const all = L.added ? L.d.grants.filter((g) => !L.added.includes(g.id)) : L.d.grants; if (L.added && !all.length) return ''; /* mã vừa lấy đang ở khối trên, không lặp lại */ const nq = L.q.trim().toLowerCase(), M = all.filter((g) => inF(g, L.f) && (!nq || (g.n + ' ' + g.ph + ' ' + g.nt + ' ' + F.show(g.c)).toLowerCase().includes(nq))), P = A.pager('afi-mem', M, { key: L.f + '|' + nq });
       return `<section class="stack" id="afi-list"><div class="sec-h"><h2>Mã đã lấy</h2></div>${all.length ? `<div class="afi-tools"><div class="filters" data-nosnap role="group" aria-label="Lọc theo trạng thái">${FIL.map(([k, t]) => `<button type="button" aria-pressed="${L.f === k}" data-afif="${k}">${t} <small>${all.filter((g) => inF(g, k)).length}</small></button>`).join('')}</div><div class="field afi-q"><label class="vh" for="afi-q">Tìm mã</label><input id="afi-q" type="search" data-afii="q" placeholder="Tìm mã, tên, ghi chú" value="${esc(L.q)}"></div></div>
         <div id="afi-ls">${L.f === 'fresh' && fresh().length > 1 ? `<div class="row afi-fr"><button type="button" class="btn btn-sm b-o" data-afi="vcall" data-fresh="1">${A.voucher.canMany() ? 'Gửi' : 'Tải'} ${fresh().length} voucher chưa gửi</button><button type="button" class="btn btn-sm b-o" data-afi="copyall" data-fresh="1">${icon.copy(15)} Chép ${fresh().length} mã chưa gửi, kèm link</button></div>` : ''}<ul class="card afi-rows" data-pgl="afi-mem">${P.rows.map(rows).join('') || '<li class="afi-none muted">Không có mã nào khớp.</li>'}</ul>${P.html}</div>` : `<div class="card empty">${A.cam('hi', 72)}<p class="muted">Chưa có mã nào. Nhập số mã ở trên rồi bấm Lấy mã.</p></div>`}</section>`;
     };
@@ -187,7 +186,7 @@
       html: () => `<div class="afi-pg stack${L.d ? ' wide' : ''}">${!tok() || errT[L.err] ? login() : L.d ? home() : L.err ? netBox(L.err, 'reload') : spin('Đang mở trang của bạn…')}</div>`,
       afiSubmit(m, form) { if (m === 'give') return give(); if (m === 'vid') return sendVid(form);
         const v = String((document.getElementById('afi-tok') || {}).value || '').trim().toUpperCase(); L.wrong = 0; if (F.isCode(v)) { A.toast(F.tx('wrongMem')); location.hash = A.url.afi(F.codeOf(v)); return; } L.try = v; localStorage.setItem(TK, v); L.err = ''; L.d = null;
-        A.busyBtn(lead('me').then(() => { if (/^(tok|locked|ended)$/.test(L.err)) localStorage.removeItem(TK); else L.try = ''; redraw(); }), form.querySelector('button')); },
+        A.busyBtn(lead('me').then((r) => { if (r.error === 'stale') return; if (/^(tok|locked|ended)$/.test(L.err)) localStorage.removeItem(TK); else L.try = ''; redraw(); }), form.querySelector('button')); },
       onInput(e) { const k = e.target.dataset.afii; if (!k) return; L[k] = e.target.value;
         if (k === 'q') { const el = document.getElementById('afi-ls'), t = document.createElement('div'); t.innerHTML = list(); const n = t.querySelector('#afi-ls'); if (el && n) el.innerHTML = n.innerHTML; } },
       onClick(b) {

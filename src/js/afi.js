@@ -51,7 +51,7 @@
   const fullPrice = (n, exam) => { if (months()) return A.goalMonthPrice(A.GOAL, n, exam).price;
     const P = A.coursePlans(exam).filter((p) => +p.months > 0 && +p.price > 0), same = P.find((p) => +p.months === +n); if (same) return +same.price;
     const q = P.sort((a, b) => Math.abs(a.months - n) - Math.abs(b.months - n))[0]; return q ? Math.round(q.price / q.months * n / 1000) * 1000 : 0; };
-  const cutPrice = (full, pct) => Math.round(full * (100 - Math.max(1, Math.min(100, +pct || 0))) / 100 / 1000) * 1000;
+  const cutPrice = (full, pct) => Math.floor(/* làm tròn xuống: giảm 50% không bao giờ thu quá nửa giá */ full * (100 - Math.max(1, Math.min(100, +pct || 0))) / 100 / 1000) * 1000;
   /* Khối các bước dùng chung ba trang (cùng kiểu thanh bước thanh toán). L: [{ t: chữ, done, go: thuộc tính của nút }]; bước đầu chưa xong là bước đang làm. Xong hết thì thu gọn */
   const steps = (title, L) => { const cur = L.findIndex((s) => !s.done), n = L.filter((s) => s.done).length, all = cur < 0, chk = (A.icon || {}).check;
     return `<details class="afi-st"${all ? '' : ' open'}><summary>${A.esc(title)}<small>${all ? 'Đã xong ' + n + ' bước' : 'Bước ' + (cur + 1) + '/' + L.length}</small></summary><ol class="er-wsteps">${L.map((s, i) => `<li class="${s.done ? 'done' : i === cur ? 'cur' : ''}"${i === cur ? ' aria-current="step"' : ''}>${s.go ? `<a class="afi-sb" role="button" tabindex="0" ${s.go}>` : '<span class="afi-sb">'}<i>${s.done && chk ? chk(12) : i + 1}</i><span>${A.esc(s.t)}</span>${s.go ? '</a>' : '</span>'}</li>`).join('')}</ol></details>`; };
@@ -71,7 +71,7 @@
   A.afi.setGo = (code) => { const c = codeOf(code); A.afi.putGo(c); history.replaceState(null, '', location.pathname + location.search + '#/' + slug() + '/' + show(c)); };
   A.afi.takeGo = (code) => { try { const g = JSON.parse(sessionStorage.getItem(GK) || 'null'); if (!g || g.c !== codeOf(code)) return null; sessionStorage.removeItem(GK); return g; } catch (e) { return null; } };
   /* Mã đang mở trên trang Thành viên đặc biệt ('' nếu không ở đó): hộp Tạo tài khoản điền sẵn */
-  A.afi.here = () => { const m = location.hash.match(/^#\/([^/?]+)\/([^/?]+)\/?$/); let s = m ? m[1] : ''; try { s = decodeURIComponent(s); } catch (e) { /* giữ nguyên */ } return m && m[2] !== 'truong-nhom' && slugs().includes(slugify(s)) && codeOf(m[2]).length === 8 ? show(m[2]) : ''; };
+  A.afi.here = () => { const m = location.hash.split('?')[0].match(/^#\/([^/?]+)\/([^/?]+)\/?$/); let s = m ? m[1] : ''; try { s = decodeURIComponent(s); } catch (e) { /* giữ nguyên */ } return m && m[2] !== 'truong-nhom' && slugs().includes(slugify(s)) && codeOf(m[2]).length === 8 ? show(m[2]) : ''; };
   /* Ô mã ở trang thanh toán: có phải mã kích hoạt không */
   A.afi.isCode = (v) => cfg().on !== false && /^TV([A-HJ-NP-Z2-9]{8}|DEMO[A-Z0-9]{4})$/.test(String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''));
   /* Gõ nhầm mã trưởng nhóm (TN-...) vào chỗ nhập mã thành viên */
@@ -81,7 +81,7 @@
   A.url.afiLead = () => '#/' + slug() + '/truong-nhom';
   /* Đường dẫn đổi được trong admin nên không nằm trong bảng routes của app.js; app.js gọi hàm này khi không route nào khớp */
   A.afiRoute = (hash) => {
-    const m = String(hash || '').match(/^#\/([^/?]+)(?:\/([^/?]+))?\/?$/); if (!m || !A.views.afi) return null;
+    const m = String(hash || '').split('?')[0].match(/^#\/([^/?]+)(?:\/([^/?]+))?\/?$/); if (!m || !A.views.afi) return null;
     let s = m[1], b = m[2] || ''; try { s = decodeURIComponent(s); b = decodeURIComponent(b); } catch (e) { /* giữ nguyên */ }
     if (!slugs().includes(slugify(s))) return null;
     return b === 'truong-nhom' ? A.views.afiLead() : A.views.afi(b);

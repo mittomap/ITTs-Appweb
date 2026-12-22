@@ -256,7 +256,8 @@
     /* Người mua: lấy từ Hồ sơ (họ tên, điện thoại, email); thiếu thì lấy lần mua trước */
     /* Thông tin người mua luôn là thông tin tài khoản: đọc từ Hồ sơ, sửa ở đây ghi thẳng vào Hồ sơ */
     S.buyer = { name: pf.fullName || buyer0.name || '', phone: pf.phone || buyer0.phone || '', email: pf.email || buyer0.email || '' };
-    const okB = (B) => B.name && B.name.trim().split(/\s+/).length >= 2 && /^0\d{9}$/.test(String(B.phone).replace(/\s/g, '')) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(B.email).trim());
+    const isAfi = () => S.items.some((x) => /^afi:/.test(x.plan)); /* thành viên câu lạc bộ đăng ký bằng số điện thoại, không bắt điền email */
+    const okB = (B) => B.name && B.name.trim().split(/\s+/).length >= 2 && /^0\d{9}$/.test(String(B.phone).replace(/\s/g, '')) && (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(B.email).trim()) || (isAfi() && !String(B.email).trim()));
     if (S.editBuyer == null) S.editBuyer = !okB(S.buyer);
 
     const showMods = (S.mods || []).length > 0;
@@ -319,7 +320,7 @@
     const field = (k, label, attrs, hint) => `<div class="field${errs[k] ? ' er-bad' : ''}"><label for="co-${k}">${label}</label><input id="co-${k}" data-buyer="${k}" value="${esc(S.buyer[k] || '')}" ${attrs || ''}>${errs[k] ? `<small class="er-err">${esc(errs[k])}</small>` : hint ? `<small class="muted">${hint}</small>` : ''}</div>`;
     const codeBox = (O) => `<section class="co-code"><label for="co-promo">${esc((A.UI_TEXT || {}).coCode || 'Mã giới thiệu hoặc mã kích hoạt')}</label><div class="row" style="gap:8px;flex-wrap:nowrap"><input id="co-promo" data-co="promoIn" value="${esc(promoIn)}" placeholder="Nhập mã nếu có" autocomplete="off" autocapitalize="characters" maxlength="30"><button class="btn btn-sm b-o" data-promo>${O.promo ? 'Đổi mã' : 'Áp dụng'}</button></div>${promoMsg ? `<small class="${O.promo ? 'co-ok' : 'er-err'}">${esc(promoMsg)}</small>` : ''}${O.promo ? '<button class="btn b-link" data-promo-x>Bỏ mã</button>' : ''}</section>`;
     const stepBuyer = (O) => `<section class="stack co-sec"><div><h2 style="font-size:18px">Người mua</h2>${S.editBuyer ? '<p class="muted" style="font-size:14px">Dùng để gửi biên nhận và liên hệ khi cần hỗ trợ.</p>' : ''}</div>
-        ${S.editBuyer ? `<div class="form">${field('name', 'Họ và tên', 'autocomplete="name" maxlength="60"')}${field('phone', 'Số điện thoại', 'type="tel" inputmode="tel" maxlength="11" autocomplete="tel"')}${field('email', 'Email nhận biên nhận', 'type="email" autocomplete="email" maxlength="80"')}</div>
+        ${S.editBuyer ? `<div class="form">${field('name', 'Họ và tên', 'autocomplete="name" maxlength="60"')}${field('phone', 'Số điện thoại', 'type="tel" inputmode="tel" maxlength="11" autocomplete="tel"')}${field('email', 'Email nhận biên nhận' + (isAfi() ? ' (không bắt buộc)' : ''), 'type="email" autocomplete="email" maxlength="80"')}</div>
           <p class="er-priv">${icon.user(13)} Sửa ở đây là sửa luôn thông tin tài khoản (Hồ sơ).</p>`
         : `<div class="co-acct"><span class="avatar" aria-hidden="true">${esc(S.buyer.name.trim().split(/\s+/).pop().charAt(0).toUpperCase())}</span><div><small>Mua bằng tài khoản</small><b>${esc(S.buyer.name)}</b><span>${esc(S.buyer.phone)} · ${esc(S.buyer.email)}</span></div><button class="btn btn-sm b-o" data-editbuyer>${icon.pen(16)} Sửa</button></div>`}</section>
       ${codeBox(O)}
@@ -349,8 +350,9 @@
         if (!S.editBuyer && !okB(B)) S.editBuyer = true;
         if (!String(B.name || '').trim()) errs.name = 'Cần điền mục này'; else if (B.name.trim().split(/\s+/).length < 2) errs.name = 'Ghi đủ họ và tên';
         if (!String(B.phone || '').trim()) errs.phone = 'Cần điền mục này'; else if (!/^0\d{9}$/.test(B.phone.replace(/\s/g, ''))) errs.phone = 'Số điện thoại gồm 10 số, bắt đầu bằng 0';
-        if (!String(B.email || '').trim()) errs.email = 'Cần điền mục này'; else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(B.email.trim())) errs.email = 'Email chưa đúng';
+        if (!String(B.email || '').trim()) errs.email = isAfi() ? '' : 'Cần điền mục này'; else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(B.email.trim())) errs.email = 'Email chưa đúng';
       }
+      if (!errs.email) delete errs.email;
       return !Object.keys(errs).length;
     };
 

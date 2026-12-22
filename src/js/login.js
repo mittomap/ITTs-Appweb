@@ -28,7 +28,7 @@
       const vals = {}; if (keep) el.querySelectorAll('input').forEach((i) => { vals[i.id] = i.value; });
       const lead = T('loginWhy_' + (why || ''), '') || T('loginLead', 'Đăng nhập để mua khóa, giữ tiến độ trên tài khoản và hỏi Mentor.');
       el.innerHTML = `<section class="dlg lg-dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><button class="dlg-x" data-lg="x" aria-label="Đóng">×</button>
-        <h2 id="dlg-t">${esc(mode === 'login' ? T('loginTitle', 'Đăng nhập') : T('signupTitle', 'Tạo tài khoản'))}</h2><p class="muted lg-lead">${esc(lead)}</p>
+        <h2 id="dlg-t">${esc(mode === 'login' ? T('loginTitle', 'Đăng nhập') : T('signupTitle', 'Tạo tài khoản'))}</h2>${mode === 'login' && why === 'afi' ? '' : `<p class="muted lg-lead">${esc(lead)}</p>`}
         <div class="sh-seg lg-seg" role="tablist" aria-label="Đăng nhập hoặc tạo tài khoản"><button type="button" role="tab" data-lg="login" aria-selected="${mode === 'login'}">${esc(T('loginTab', 'Đăng nhập'))}</button><button type="button" role="tab" data-lg="signup" aria-selected="${mode === 'signup'}">${esc(T('signupTab', 'Tạo tài khoản'))}</button></div>
         <form class="stack lg-form" novalidate>${mode === 'login'
           ? fld('u', esc(T('loginUser', 'Tài khoản hoặc số điện thoại')), 'text', 'username') + fld('p', esc(T('loginPass', 'Mật khẩu')), 'password', 'current-password')
@@ -45,7 +45,9 @@
       Object.keys(vals).forEach((id) => { const i = el.querySelector('#' + id); if (i) i.value = vals[id]; });
       const f = (err && err.f && el.querySelector('#lg-' + err.f)) || [...el.querySelectorAll('input')].find((i) => !i.value && i.id !== 'lg-code') || el.querySelector('input'); if (f) f.focus({ preventScroll: true });
     };
-    const end = () => { el.remove(); document.removeEventListener('keydown', key, true); window.removeEventListener('hashchange', end); if (prev && prev.focus) prev.focus({ preventScroll: true }); };
+    /* Nút Quay lại của máy chỉ đóng hộp, không rời trang đang xem */
+    const pop = () => end({ type: 'hashchange' });
+    const end = (ev) => { window.removeEventListener('popstate', pop); if (!(ev && ev.type === 'hashchange') && history.state && history.state.lg) history.back(); el.remove(); document.removeEventListener('keydown', key, true); window.removeEventListener('hashchange', end); if (prev && prev.focus) prev.focus({ preventScroll: true }); };
     const key = (e) => {
       if (e.key === 'Escape') { e.stopPropagation(); end(); return; }
       if (e.key !== 'Tab') return; /* giữ phím Tab trong hộp như A.dialog (dialog.js) */
@@ -86,6 +88,7 @@
     el.addEventListener('input', (e) => { if (e.target.id === 'lg-code') code = e.target.value.trim(); });
     document.addEventListener('keydown', key, true);
     window.addEventListener('hashchange', end);
+    history.pushState({ lg: 1 }, ''); window.addEventListener('popstate', pop);
     document.body.appendChild(el); paint();
   };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-login]'); if (b) { e.preventDefault(); e.stopPropagation(); A.loginDlg(b.dataset.login, b.dataset.loginTab); } }, true);
