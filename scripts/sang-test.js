@@ -13,7 +13,7 @@ const probe = () => {
   if (!/light/.test(cs.colorScheme) || /dark/.test(cs.colorScheme)) out.push('color-scheme: ' + cs.colorScheme);
   if (!document.querySelector('meta[name="color-scheme"][content="only light"]')) out.push('thiếu meta color-scheme');
   if (bg == null || bg < 0.85) out.push('nền trang ' + bg); if (ink > 0.35) out.push('chữ trang ' + ink);
-  document.querySelectorAll('body *').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width < innerWidth / 2 || r.height < 120 || r.top > innerHeight || r.bottom < 0 || e.closest('video, iframe, [class*="tv-"], [class*="mq-dk"], .dlg-back, .tour')) return; const l = lum(getComputedStyle(e).backgroundColor); if (l != null && l < 0.3) out.push('khối tối .' + String(e.className).slice(0, 40)); });
+  document.querySelectorAll('body *').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width < innerWidth / 2 || r.height < 120 || r.top > innerHeight || r.bottom < 0 || e.closest('video, iframe, .gx-dev, [class*="tv-"], [class*="mq-dk"], .dlg-back, .tour')) return; const l = lum(getComputedStyle(e).backgroundColor); if (l != null && l < 0.3) out.push('khối tối .' + String(e.className).slice(0, 40)); });
   return out;
 };
 (async () => {
