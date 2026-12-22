@@ -731,6 +731,8 @@
     hwRedo: 'Làm lại',
     heroMine: 'Đang học: {khoa}', /* Trang chủ, học viên có khóa: {khoa} = tên khóa */
     heroDays: ', còn {n} ngày đến ngày thi', /* nối sau heroMine khi học viên đã đặt ngày thi */
+    heroDone: 'Bạn đã học xong {khoa}. Làm đề thi thử để biết mình đang ở đâu', heroDoneBtn: 'Vào thi thử', heroDoneSide: 'Đã học xong',
+    heroWait: 'Bạn đã học xong các buổi đang mở của {khoa}. Buổi mới sẽ mở dần', heroWaitBtn: 'Xem các buổi', heroWaitSide: 'Chờ buổi mới',
     heroSoon: 'Bạn đang học {khoa}. Bài học đang được soạn, trong lúc chờ bạn cứ luyện đề và thi thử nhé', heroSoonBtn: 'Xem khóa học', heroSoonSide: 'Bài học đang được soạn',
     heroExp: '{khoa} đã hết hạn. Bạn gia hạn để học tiếp nhé', heroExpBtn: 'Gia hạn khóa',
     heroNone: 'Bạn học thử miễn phí được buổi đầu. Nếu muốn, bạn trả lời vài câu để app gợi ý lộ trình theo mục tiêu của mình', heroNoneBtn: 'Học thử Buổi {n}', heroNoneSide: 'Học thử miễn phí',
@@ -831,7 +833,7 @@
     cartEmptyText: 'Bạn chọn mục tiêu và số tháng muốn học trước, sau đó app sẽ mở đơn thanh toán cho bạn.',
     swapNote: 'Nếu chọn nhầm trình độ, bạn được đổi sang khóa khác cùng giá trong 7 ngày đầu, miễn là chưa học quá 3 buổi. Học phí không hoàn lại.',
     noRefund: 'Học phí không hoàn lại.',
-    sesAll: '{tong} buổi', sesPart: 'dự kiến {tong} buổi, đang mở dần (hiện có {co} buổi)', sesSoon: 'dự kiến {tong} buổi, đang soạn bài',
+    sesFull: '{tong} buổi', sesPart: 'dự kiến {tong} buổi, đang mở dần (hiện có {co} buổi)', sesSoon: 'dự kiến {tong} buổi, đang soạn bài',
     termNote: 'thời hạn tính từ ngày mua', termFull: 'Còn nguyên {n} ngày', termNoteOpen: 'thời hạn tính từ ngày khóa mở đủ bài', termWait: 'chưa tính vì khóa chưa mở đủ bài', termFrom: 'tính từ {ngay}', termRuleOpen: ' (nếu khóa đang mở dần thì tính từ ngày mở đủ bài)', /* thời hạn khóa đang mở dần (RULES.termOpenEx) */
     upEarly: '{label}, giá như người mới mua',
     upEarlyCard: '{label}, bạn nâng cấp với giá như người mới mua',

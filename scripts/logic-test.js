@@ -48,9 +48,11 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
     check(!mine, `${who}: ${n} trang đều vào được, ra được, Back đúng, đúng kỳ thi, không lỗi JS`);
 
     /* Các con số: % và "Đã học n/tổng buổi" của một khóa, ngày hết hạn, buổi học tiếp phải như nhau ở mọi màn */
+    if (who === 'chưa mua') { await p.hop('#/'); check(await p.locator('#view a[href*="/chon-lo-trinh"]:visible').count() > 0 && !await p.locator('#view [data-renew]:visible').count(), 'chưa mua: Trang chủ có nút Chọn lộ trình, không có nút "Mua thêm"'); }
     const own = WHO[who][0]; if (own && own.length) {
       const cid = own[0].cid, txt = async (h) => { await p.hop(h); return p.evaluate(() => document.querySelector('#view').innerText.replace(/\u00a0/g, ' ')); };
       const D = WHO[who][1], T = await p.evaluate((c) => App.courseTotalN(App.findCourse(c)), cid), pc = Math.round(D / T * 100) + '%';
+      await p.evaluate(() => ['itts-ex', 'itts-prog-c'].forEach((k) => sessionStorage.removeItem(k)) || (App.store.get().lastLesson = '')); /* lúc đi link đã vào học APTIS nên khóa đang học đổi theo: đặt lại để xem khóa đầu */
       const home = await txt('#/'), prof = await txt('#/ho-so'), shop = await txt('#/khoa-hoc'), page = await txt('#/khoa-hoc/' + cid), prog = await txt('#/tien-do');
       check(home.includes(`Đã học ${D}/${T} buổi`) && home.includes(pc) && shop.includes(`${D}/${T} buổi`) && (WHO[who][2] < 700 || page.includes(pc)) && prog.includes(`${D}/${T} buổi`), `${who}: tiến độ khóa ${D}/${T} buổi = ${pc} như nhau ở Trang chủ, Khóa học, trang khóa, Tiến độ`);
       const left = (s) => (s.match(/Còn (?:nguyên )?(\d+) ngày/) || [])[1], end = (s) => (s.match(/ết hạn[: ]+(\d\d\/\d\d\/\d{4})/) || [])[1];
@@ -78,6 +80,24 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
     if (pg === 'admin.html') { await p.goto('about:blank'); await p.goto(O + 'admin.html#/khoa-hoc/vstep-a2'); await p.waitForTimeout(700); const one = await p.$$eval('.qtr-stat b', (a) => a.map((x) => x.innerText)); await p.evaluate(() => { location.hash = '#/khoa-hoc'; }); await p.waitForTimeout(200); const all = await p.evaluate(() => document.querySelector('a[href="#/khoa-hoc/vstep-a2"]').innerText.match(/(\d+)\/(\d+) buổi/)); check(all && one[0] === all[2] && one[1] === all[1], `admin: số buổi có nội dung của VSTEP A2 ở trang khóa (${one[1]}/${one[0]}) khớp danh sách (${all && all[1]}/${all && all[2]})`); }
     check(!mine && n > 3, `${pg} ${w}px: ${n} mục menu mở đúng trang, Back ra được, không lỗi`); await c.close();
   };
+  /* Mua nhiều chặng, nhiều kỳ thi: số buổi còn lại ở Lộ trình = tổng trừ đã học ở trang Khóa học, cùng một đích; học xong thì không mời học tiếp buổi cuối; Tiến độ mở đúng khóa đang học */
+  const deals = async () => {
+    const B1 = buy('vstep-b1', 20), B2 = buy('vstep-b2', 20), AP = buy('aptis-b1', 20), T = buy('toeic-450', 5), X = buy('vstep-b1', 240);
+    const CASES = [['B1 + B2, đích B1', [B1, B2], { 'vstep-b1': 3 }, 'B1'], ['B1 + B2, đích B1 đã xong', [B1, B2], { 'vstep-b1': 99 }, 'B1'], ['B1 + B2, đích B2', [B1, B2], { 'vstep-b1': 25 }, 'B2'], ['B1 hết hạn + B2', [X, B2], { 'vstep-b1': 5 }, 'B2'], ['TOEIC xong các buổi đang mở', [T], { 'toeic-450': 99 }], ['VSTEP B1 xong hết', [B1], { 'vstep-b1': 99 }, 'B1'], ['hai kỳ, đang học APTIS', [B1, AP], { 'vstep-b1': 2, 'aptis-b1': 4 }, 'B1', 'aptis-b1']];
+    WHO.deal = [null, 0, 1366];
+    for (const [name, items, done, goal, last] of CASES) {
+      WHO.deal = [items, 0, 1366]; const p = await open('deal');
+      await p.evaluate(([d, g, last]) => { const A = App, S = A.store.get(); Object.entries(d).forEach(([c, n]) => A.sessionsOf(c).slice(0, n).forEach((x) => { A.store.lesson(x.id).done = true; })); if (g) { S.profile.goals = Object.assign(S.profile.goals || {}, { VSTEP: { v: g, by: 'self' } }); } S.profile.examDate = new Date(Date.now() + 60 * 864e5).toISOString().slice(0, 10); if (last) S.lastLesson = A.sessionsOf(last)[d[last]].id; A.store.save(); }, [done, goal, last]);
+      await p.reload(); await p.waitForTimeout(350); await p.shut(); const txt = async (h) => { await p.hop(h); return p.evaluate(() => document.querySelector('#view').innerText.replace(/\u00a0/g, ' ')); };
+      const home = await txt('#/'), plan = await txt('#/lo-trinh'), shop = await txt('#/khoa-hoc'), prog = await txt('#/tien-do'), my = await p.evaluate(() => { const c = App.findCourse(App.myCourse()); return { ex: c.exam, n: App.courseName(c), done: App.sessionsOf(c.id).every((s) => App.sessionStats(s).done) }; });
+      const left = +(plan.match(/Còn (\d+) buổi học/) || [])[1] + +((plan.match(/thêm (\d+) buổi sắp mở/) || [])[1] || 0), at = shop.indexOf('Mục tiêu ' + my.ex), m = shop.slice(at).match(/(\d+)\/(\d+) buổi/) || [], g1 = (plan.match(/mục tiêu (?:\w+ )?([ABC]\d|\d+)/i) || [])[1], g2 = (shop.slice(at).match(/^Mục tiêu \w+ ([ABC]\d|\d+)/) || [])[1];
+      say(left === m[2] - m[1] && g1 === g2, `${name}: Lộ trình còn ${left} buổi, đích ${g1}; Khóa học ${m[1]}/${m[2]} buổi, đích ${g2}`);
+      say(!my.done || !/(Học tiếp|Bắt đầu) Buổi/.test(home), `${name}: ${my.done ? 'học xong rồi thì Trang chủ không mời học tiếp buổi cuối' : 'Trang chủ mời buổi kế tiếp'}`);
+      say(prog.includes(my.n) && !(my.ex !== 'VSTEP' && /đề thi thử/.test(plan)), `${name}: Tiến độ mở ${my.n}, lộ trình không trộn đề của kỳ thi khác`); say(!p.errs.length, `${name}: không lỗi JS ${p.errs[0] || ''}`); await p.context().close();
+    }
+    delete WHO.deal;
+  };
+  if (!ONLY || ONLY === 'nhiều khóa') await deals();
   if (!ONLY) await Promise.all([staff('admin.html', 1280), staff('mentor.html', 390)]);
   const L = Object.keys(WHO).filter((w) => !ONLY || w === ONLY); await Promise.all([0, 1, 2, 3].map(async () => { while (L.length) await walk(L.shift()); }));
   await b.close(); console.log(fail ? `\n${fail} lỗi logic` : '\nLogic: đạt hết'); process.exit(fail ? 1 : 0);
