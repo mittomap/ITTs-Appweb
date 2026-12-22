@@ -60,7 +60,7 @@ const ui = async () => {
   await m.click('.lg-dlg .dlg-x'); check(await wait(m, 'Lộ trình APTIS') && !(await has(m, 'Lộ trình VSTEP')) && !(await m.locator('[name=afi-cid]').count()), 'đóng hộp: voucher ghi đúng khóa đã chọn, không hỏi lại'); await shot(m, 'dt-dong-hop'); await m.click('[data-login=afi].b-r');
   await dien(m, 'Nguyễn Văn An'); await tao(m); check(await wait(m, 'Đã mở lộ trình APTIS'), 'tạo tài khoản xong là khóa tự mở, không nhập lại mã, không chọn lại'); await shot(m, 'dt-da-mo');
   check(await m.evaluate(() => { const L = App.account().items; return L.length > 0 && L.every((i) => i.left > 0 && App.findCourse(i.cid).exam === 'APTIS') && App.store.get().orders[0].total === 0; }), 'mở cả lộ trình đã chọn'); check(web.G[C1].n === 'Nguyễn Văn An' && web.G[C1].got[0] === 'lt-APTIS', 'máy chủ ghi đúng người, đúng khóa');
-  await m.reload(); await wait(m, 'Đã mở'); check(await m.evaluate(() => App.account().items.every((i) => i.left < 200)), 'tải lại không cộng thêm'); await m.click('.afi-pg a.b-r'); await m.waitForTimeout(600); check(/khoa-hoc$/.test(m.url()), 'Vào học tới Khóa học', m.url());
+  await m.reload(); await wait(m, 'Đã mở'); check(await m.evaluate(() => App.account().items.every((i) => i.left < 200)), 'tải lại không cộng thêm'); await m.click('.afi-pg a.b-r'); await m.waitForTimeout(600); check(/khoa-hoc\/$/.test(m.url()), 'Vào học tới Khóa học', m.url());
   await m.goto(ORIGIN + 'index.html#/khoa-hoc/vstep-b1'); check(await wait(m, 'không áp dụng cho VSTEP'), 'xem kỳ thi ngoài voucher: nói rõ, giá như bình thường');
 
   /* Gõ nhầm số trên web, sửa lúc tạo tài khoản */

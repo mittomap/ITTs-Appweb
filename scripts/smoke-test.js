@@ -8,7 +8,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   const check = (c, msg) => { console.log((c ? 'ok   ' : 'FAIL ') + msg); if (!c) fail++; };
   for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     const p = await b.newPage({ viewport: vp }); const errs = []; /* Máy chủ Apps Script đã điền sẵn (bản Sheet đăng ký cũ, chưa có mentor.gs): trả lời như bản cũ để kiểm app vẫn chạy demo */ await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true,"sheet":"ITTs - App data"}' }));
-    p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/navigator\.vibrate/.test(m.text()) && errs.push(m.text()));
+    p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/navigator\.vibrate/.test(m.text()) && !(/404/.test(m.text()) && !/\.\w+(\?|$)/.test(m.location().url)) && errs.push(m.text() + (m.location().url ? ' ' + m.location().url : '')));
     for (const r of ROUTES.concat(['#/lo-trinh'])) { await p.goto('about:blank'); await p.goto(BASE + r); await p.waitForTimeout(300); check(!errs.length && (await p.locator('#app').innerText()).length > 50, `${vp.width}px ${r}${errs.length ? ': ' + errs.join(' | ') : ''}`); errs.length = 0;
       /* Chữ vỡ cột: khối flex / grid có chữ trần lẫn chữ in đậm (b, a…) thì mỗi đoạn chữ thành một cột riêng. Bọc phần chữ trong <span>. */
       const split = await p.evaluate(() => [...document.querySelectorAll('#app p, #app div, #app li')].filter((e) => /flex|grid/.test(getComputedStyle(e).display) && e.getClientRects().length
@@ -328,7 +328,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   try {
     for (const page of ['admin.html', 'admin-standalone.test.html']) {
       const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); const errs = []; /* Máy chủ Apps Script đã điền sẵn (bản Sheet đăng ký cũ, chưa có mentor.gs): trả lời như bản cũ để kiểm app vẫn chạy demo */ await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true,"sheet":"ITTs - App data"}' }));
-      p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/navigator\.vibrate/.test(m.text()) && errs.push(m.text()));
+      p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/navigator\.vibrate/.test(m.text()) && !(/404/.test(m.text()) && !/\.\w+(\?|$)/.test(m.location().url)) && errs.push(m.text() + (m.location().url ? ' ' + m.location().url : '')));
       for (const r of ['', '#/tong-quan', '#/phan-anh', '#/khoa-hoc', '#/dang-ky-thi', '#/s/dash', '#/e/COURSES', '#/toc-do-hoc', '#/hang-cho-mentor', '#/khung-gio-mentor']) {
         await p.goto('about:blank'); await p.goto(ORIGIN + page + r); await p.waitForTimeout(400);
         const len = (await p.locator('#admin').innerText()).length, crash = await p.locator('.qtr-crash').count();

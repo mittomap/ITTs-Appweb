@@ -29,7 +29,7 @@ const dup = MF.filter((f) => /\?v=\d{6}|dist\/hv-/.test(fs.readFileSync(path.joi
       const cho = () => p.waitForFunction(() => window.App && App.loc && App.curView && App.curView(), null, { timeout: 15000 }), url = () => p.url().slice(G.length - 1);
       const mo = async (u) => { await p.goto('about:blank'); const r = await p.goto(G + u); await cho(); await p.waitForTimeout(150); return r.status(); };
       const dang = async (u, m) => { await p.waitForTimeout(250); const h = await p.evaluate(() => App.loc.hash), nf = /Không tìm thấy/.test(await p.locator('#app').innerText()); ok(url() === u && !nf && !errs.length, `${ten} ${m} → ${url()} (${h})${nf ? ' KHÔNG TÌM THẤY' : ''} ${errs.join(' | ')}`); errs.length = 0; };
-      await mo(''); await p.evaluate(() => { App.auth.login ? App.auth.login('demo', '12345') : 0; sessionStorage.setItem('itts-login', 'demo'); localStorage.setItem('itts-login-last', 'demo'); });
+      await mo(''); await p.evaluate(() => { sessionStorage.setItem('itts-login', 'demo'); localStorage.setItem('itts-login-last', 'demo'); });
       ok(await mo('luyen-tap/') === 200, ten + ' trang chính trả mã 200'); await dang('/luyen-tap/', 'mở thẳng');
       ok(await mo('luyen-tap/nghe/de-4/') === 200, ten + ' đề luyện trả mã 200'); await dang('/luyen-tap/nghe/de-4/', 'mở thẳng link sâu');
       await p.reload(); await cho(); await dang('/luyen-tap/nghe/de-4/', 'tải lại');
