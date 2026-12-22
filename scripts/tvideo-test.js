@@ -118,6 +118,7 @@ const LK = 'https://youtu.be/dQw4w9WgXcQ', FIX = '\n;' + require('fs').readFileS
       ok(!!(await p.$('.tv-cover .mascot')) && /Buổi 1 · Phần 1/.test(await p.textContent('.tv-tt')), N + 'màn che có bé đang chọn, góc có tên buổi và tên phần');
       const m0 = await p.getAttribute('.tv-cover .mascot', 'data-mood'), h0 = await p.innerHTML('.tv-cover .mascot'); await p.evaluate(() => App.setBuddy(Object.keys(App.BUDDIES).find((k) => k !== App.buddy()))); await p.waitForTimeout(200); ok(h0 !== await p.innerHTML('.tv-cover .mascot') && m0 === await p.getAttribute('.tv-cover .mascot', 'data-mood'), N + 'đổi bé: màn che đổi theo');
       ok(await p.isChecked('[data-tv-fast]') && !(await p.$('.tv-mark:disabled')), N + 'bài demo: ô tích bật sẵn, mọi chấm bấm được');
+      await p.click('[data-tv-a=nextq]'); await p.waitForTimeout(700); ok((await at()).sid === 'm1' && (await at()).ph === 'play', N + 'chưa phát mà bấm Tới câu kế tiếp: tới câu 1, không bỏ sót', await at());
       await drag(0.02, 0.5); const a = await at(); ok(a.ph === 'play' && a.sid !== 'm1' && a.t > 30, N + 'kéo thanh tới giữa bài: phát ngay ở đó dù chưa trả lời câu nào', a);
       await p.click('.tv-mark >> nth=4'); await p.waitForTimeout(600); ok((await at()).sid === 'm5', N + 'bấm số 5: tới thẳng đoạn có câu 5', await at());
       await p.waitForSelector('.tv-stage[data-ph=ask]:not(.mv) .tv-ask:not([hidden]) .tv-qh', { timeout: 12000 }); ok(/Câu 5/.test(await p.textContent('.tv-k')), N + 'vài giây sau hiện đúng câu 5');
