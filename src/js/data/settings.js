@@ -836,7 +836,7 @@
     priceLe: '/ khóa · học trong {thang} tháng', priceLeOr: 'hoặc {gia} nếu học trong {thang} tháng', priceGoi: '/ cả lộ trình · học trong {thang} tháng', priceUp: 'trả thêm', /* chữ nhỏ sau giá: trả một lần, {thang} = thời hạn học */
     cartEmptyTitle: 'Bạn chưa chọn gói nào',
     cartEmptyText: 'Bạn chọn mục tiêu và số tháng muốn học trước, sau đó app sẽ mở đơn thanh toán cho bạn.',
-    swapNote: 'Nếu chọn nhầm trình độ, bạn được đổi sang khóa khác cùng giá trong 7 ngày đầu, miễn là chưa học quá 3 buổi. Học phí không hoàn lại.',
+    swapNote: 'Chọn nhầm kỳ thi thì bạn được đổi trong 7 ngày đầu, nếu chưa học quá 3 buổi. Học phí không hoàn lại.',
     noRefund: 'Học phí không hoàn lại.',
     sesFull: '{tong} buổi', sesPart: 'dự kiến {tong} buổi, đang mở dần (hiện có {co} buổi)', sesSoon: 'dự kiến {tong} buổi, đang soạn bài',
     termNote: 'thời hạn tính từ ngày mua', termFull: 'Còn nguyên {n} ngày', termNoteOpen: 'thời hạn tính từ ngày khóa mở đủ bài', termWait: 'chưa tính vì khóa chưa mở đủ bài', termFrom: 'tính từ {ngay}', termRuleOpen: ' (nếu khóa đang mở dần thì tính từ ngày mở đủ bài)', /* thời hạn khóa đang mở dần (RULES.termOpenEx) */

@@ -26,7 +26,7 @@ const soat = async () => {
     e.scrollTop = 1e6; await hai(); await hai();
     if (e.hasAttribute('data-con')) loi.push(`${ten(e)} tới cuối mà dấu báo còn`);
     const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let t, cuoi = null; while ((t = w.nextNode())) if (t.nodeValue.trim() && t.parentElement.getClientRects().length && !t.parentElement.closest('.vh,script,style')) cuoi = t;
-    if (cuoi) { const r = document.createRange(); r.selectNodeContents(cuoi); const a = r.getBoundingClientRect(), k = e.getBoundingClientRect(); if (a.height && a.bottom > k.bottom + 2) loi.push(`${ten(e)} dòng cuối còn khuất ${Math.round(a.bottom - k.bottom)}px`); }
+    if (cuoi) { const r = document.createRange(); r.selectNodeContents(cuoi); const a = r.getBoundingClientRect(), k = e.getBoundingClientRect(); let day = a.bottom; for (let q = cuoi.parentElement; q && q !== e; q = q.parentElement) if (getComputedStyle(q).overflowY === 'hidden') day = Math.min(day, q.getBoundingClientRect().bottom); /* chữ cố ý cắt bằng dấu … không tính là khuất */ if (a.height && day > k.bottom + 2) loi.push(`${ten(e)} dòng cuối còn khuất ${Math.round(day - k.bottom)}px`); }
     e.scrollTop = y0;
   }
   return loi;

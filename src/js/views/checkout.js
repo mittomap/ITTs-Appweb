@@ -333,7 +333,7 @@
           ${(() => { const g1 = `${all.length ? `<div class="eyebrow co-q">${inB ? '' : upTb ? 'Hoặc chỉ mua ' + esc(A.courseName(k)) : 'Chỉ khóa này'}</div>` : ''}<div class="sh-list">${one.map(row).join('')}</div>`,
             g2 = all.length ? `<div class="eyebrow co-q">Cả lộ trình ${esc(k.exam)} · ${A.pathOf(k.exam).length} khóa</div>${A.bundleInc(k.exam, all[0])}<div class="sh-list">${all.map(row).join('')}</div>` : '';
             return tbFirst ? g2 + g1 : g1 + g2; })()}
-          ${!it0 && sw !== '' ? `<p class="sh-note">${esc(sw || 'Nếu chọn nhầm trình độ, bạn được đổi sang khóa khác cùng giá trong 7 ngày đầu, miễn là chưa học quá 3 buổi. Học phí không hoàn lại.')}</p>` : noRefund()}</section>`;
+          ${!it0 && sw !== '' ? `<p class="sh-note">${esc(sw || 'Chọn nhầm kỳ thi thì bạn được đổi trong 7 ngày đầu, nếu chưa học quá 3 buổi. Học phí không hoàn lại.')}</p>` : noRefund()}</section>`;
       } else if (its.length > 1) {
         h += `<section class="stack"><div><h2 style="font-size:18px">${its.length} khóa học</h2><p class="muted" style="font-size:14px">Chọn gói cho từng khóa. ${its.some((x) => A.termByOpen((A.findCourse(x.cid) || {}).exam)) ? 'Mỗi khóa có thời hạn riêng, tính từ ngày mua. Khóa đang mở dần thì tính từ ngày mở đủ bài.' : 'Mỗi khóa có thời hạn riêng, tính từ ngày mua.'}</p></div>
           <div class="co-items">${its.map((it) => cartRow(it, 'co', its)).join('')}</div>${noRefund(true)}</section>`;
