@@ -560,6 +560,8 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Lời dặn trước bài đọc trên điện thoại** gập lại, ảnh cao 160px: hai thẻ Bài đọc, Câu hỏi phải hiện ngay màn đầu.
 - **Không nhắc màu mà màn hình không có** ("chữ đỏ", "tô xanh"): nói bằng nghĩa (từ tiêu cực, từ thận trọng).
 - **Bài đã chấm thì mở lại vẫn thấy** câu mình chọn và lời giải; muốn làm lại thì bấm Làm lại. Không trả về bài trắng.
+- **Nút chính luôn tên "Kiểm tra";** còn thiếu gì thì ghi một dòng cạnh nút ("Còn 3 câu chưa làm", "Viết từ 40 từ là nộp được"). Điện thoại đang ở thẻ bài đọc thì nút chính là "Sang câu hỏi".
+- **Đáp án, bài mẫu** chỉ hiện sau khi làm. Ô điền chỉ có ba cỡ, không rộng hẹp theo đáp án. Câu để trống tô xám, không tô đỏ như câu sai.
 - **Còn câu trống:** nút vẫn bấm được, hỏi "Làm nốt" (đưa tới câu trống) hay "Chấm luôn". Không có nút tắt mà không nói vì sao.
 - **Đếm bằng đúng tên thứ đang làm:** "câu" trong bài nhiều câu, "cặp" trong bài nối, "ý" chỉ khi một câu có nhiều ô.
 - **Lựa chọn ngắn** (tối đa 24 ký tự): máy tính xếp cùng một hàng. Điền từ: số câu nằm cùng dòng với câu.

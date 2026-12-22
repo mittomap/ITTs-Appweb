@@ -12,7 +12,7 @@
   const partKey = (p) => String(p.key || '').replace(/\d+$/, ''); /* listening2 → listening: phần cùng loại dùng chung màu, mẹo */
   const KIND = {
     mc: ['Trắc nghiệm', 't-pur'], order: ['Sắp xếp câu', 't-blu'], match: ['Nối cặp', 't-amb'], type: ['Gõ đáp án', 't-grn'],
-    cards: ['Flashcard', 't-red'], theory: ['Lý thuyết', 't-red'], dialogue: ['Lời thoại', 't-blu'], speak: ['Speaking', 't-red'], write: ['Writing', 't-amb'],
+    cards: ['Flashcard', 't-red'], theory: ['Lý thuyết', 't-red'], dialogue: ['Lời thoại', 't-blu'], speak: ['Luyện nói', 't-red'], write: ['Luyện viết', 't-amb'],
     /* Question template theo tài liệu đặc tả (qt.js) */
     ms: ['Chọn nhiều đáp án', 't-pur'], tf: ['Đúng / Sai', 't-blu'], fill: ['Điền vào chỗ trống', 't-grn'], open: ['Tự luận ngắn', 't-grn'], passage: ['Bài đọc / nghe', 't-blu'],
     dd: ['Chọn từ thả xuống', 't-amb'], hot: ['Chạm chọn từ', 't-red'], cat: ['Phân loại', 't-amb'], ar: ['Đọc to', 't-red'], tvideo: ['Video tương tác', 't-red']
@@ -205,10 +205,20 @@
       if (T.length === q.qs.length || T.length === 0) return toi();
       A.dialog({ title: esc(UT('lsTrongT', 'Còn {n} câu chưa làm').replace('{n}', T.length)), html: `<p class="muted">${esc(UT('lsTrongX', 'Câu để trống tính là sai. Bạn làm nốt hay chấm luôn?'))}</p>`, ok: esc(UT('lsTrongOk', 'Chấm luôn')), cancel: esc(UT('lsTrongNo', 'Làm nốt')) }).then((ok) => { if (ok) { check(true); ansKey = L.part + ':' + PS(L.part).qi; draw(); } else toi(); });
     }
-    function checkLabel(q) {
+    /* Vì sao chưa bấm được, hay còn thiếu gì: một dòng cạnh nút, nút chính luôn giữ một tên */
+    function conThieu(q) {
+      if (readOnly(q)) return '';
       if (q.kind === 'match') return UT('lsMatchBtn', 'Còn {n} cặp chưa nối').replace('{n}', q.pairs.length - G.matched.length);
-      if (q.kind === 'passage') { const n = (q.qs || []).filter((x, i) => !A.qt.done(x, QX().sub[i])).length; if (n && n < q.qs.length) return UT('lsLeft', 'Còn {n} câu chưa làm').replace('{n}', n); }
-      if (q.kind === 'cards') return G.flipped.length === q.items.length ? 'Đã xem hết' : `Lật ${q.items.length - G.flipped.length} thẻ nữa`;
+      if (q.kind === 'passage') { const n = cauTrong(q).length; return n ? UT('lsLeft', 'Còn {n} câu chưa làm').replace('{n}', n) : ''; }
+      if (canCheck(q)) return '';
+      if (q.kind === 'cards') return UT('lsCanLat', 'Còn {n} thẻ chưa lật').replace('{n}', q.items.length - G.flipped.length);
+      if (q.kind === 'write') return UT('lsCanViet', 'Viết từ {n} từ là nộp được').replace('{n}', wMin(q));
+      if (q.kind === 'speak' || q.kind === 'pic') return UT('lsCanNoi', 'Bấm ghi âm và nói để xem bài mẫu');
+      return UT('lsCanLam', 'Làm xong rồi bấm nút này');
+    }
+    const coThe = (q) => q.kind === 'passage' && A.qt.haiThe(q); /* điện thoại đang ở thẻ bài đọc, bài giảng: nút chính dẫn sang câu hỏi */
+    function checkLabel(q) {
+      if (q.kind === 'cards') return 'Đã xem hết';
       if (SN(q) && wroteOnly(q)) return A.uiTx(q.sample ? 'snDone' : 'snDone0');
       if (q.kind === 'speak') return q.sample ? 'Xong, xem bài mẫu' : 'Xong';
       if (q.kind === 'write') return 'Nộp bài';
@@ -314,11 +324,12 @@
       if (!c) {
         const can = canCheck(q);
         if (q.kind === 'tvideo') return `<div class="foot row"><button class="btn b-o" data-act="next">Bỏ qua</button><span class="muted tv-foot">${esc((A.UI_TEXT || {}).tvFoot || 'Xem hết video để ghi nhận kết quả')}</span></div>`;
-        return `<div class="foot row"><button class="btn b-o" data-act="next">Bỏ qua</button>${q.kind === 'match' ? `<button class="btn b-x" disabled>${checkLabel(q)}</button>` : `<button class="btn ${can ? 'b-g' : conTrong(q) ? 'b-o' : 'b-x'}" data-act="check" ${can || conTrong(q) ? '' : 'disabled'}>${checkLabel(q)}</button>`}</div>`;
+        const thieu = conThieu(q);
+        return `<div class="foot row${coThe(q) ? ' f-the' : ''}"><button class="btn b-o" data-act="next">Bỏ qua</button><span class="f-thieu" role="status">${esc(thieu)}</span>${coThe(q) ? `<button class="btn b-g f-sang" data-act="sangcau">${esc(UT('lsSangCau', 'Sang câu hỏi'))} ${q.qs.length - cauTrong(q).length}/${q.qs.length}</button>` : ''}${q.kind === 'match' ? '' : `<button class="btn f-cham ${can || conTrong(q) ? 'b-g' : 'b-x'}" data-act="check" ${can || conTrong(q) ? '' : 'disabled'}>${checkLabel(q)}</button>`}</div>`;
       }
-      const lai = G.cu ? `<button class="btn b-o" data-act="lamlai">${icon.redo(16)} ${esc(UT('lsLamLai', 'Làm lại'))}</button>` : '';
       const soft = ['cards', 'speak', 'write'].includes(q.kind) || (QT(q.kind) && A.qt.soft(q, QX())) || readOnly(q);
       const pp = QT(q.kind) ? A.qt.partial(q, QX()) : null;
+      const lai = G.cu || (!soft && G.res !== true) || (pp && pp.right < pp.total) ? `<button class="btn b-o" data-act="lamlai">${icon.redo(16)} ${esc(UT('lsLamLai', 'Làm lại'))}</button>` : '';
       if (G.rv) return `<div class="fb-bar ok"><div class="m">${cam('ok')}<div><strong>${esc((A.UI_TEXT || {}).tvRv || 'Ôn xong video!')}</strong><p>${pp.total ? `Lần này đúng ${pp.right}/${pp.total} câu. ` : ''}${esc((A.UI_TEXT || {}).tvRvX || 'Kết quả ghi nhận vẫn là lần làm đầu.')}</p></div></div>${lai}<button class="btn b-g" data-act="next">Tiếp tục</button></div>`;
       if (G.res === true) {
         const combo = ps.streak >= 3 && !soft;
@@ -408,9 +419,9 @@
       }).join('');
       return `<section class="helpers" aria-label="Mẹo và đáp án">
         ${(p.tips || []).length ? `<div class="card"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--ambT);color:var(--amb);width:32px;height:32px;border-radius:10px">${icon.bulb()}</span><h3>Mẹo</h3></div>${p.tips.map((t) => `<div class="tip">${esc(t)}</div>`).join('')}</div>` : ''}
-        ${p.pages[qi] && !readOnly(p.pages[qi]) && !(G.checked && (p.pages[qi].kind === 'match' || (p.pages[qi].kind === 'passage' && p.pages[qi].qs.every((x) => x.ex)))) /* chấm xong đã có lời giải dưới từng câu */ ? `<div class="card"><div class="row"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--grnT);color:var(--grnI);width:32px;height:32px;border-radius:10px">${icon.check()}</span><h3>Đáp án · Hoạt động ${qi + 1}</h3></div>
+        ${p.pages[qi] && !readOnly(p.pages[qi]) && (G.checked || p.pages[qi].kind === 'tvideo') && !(G.checked && (['match', 'mc', 'theory', 'dialogue', 'type', 'order', 'speak', 'pic', 'cards', 'fill', 'dd'].includes(p.pages[qi].kind) || (p.pages[qi].kind === 'passage' && p.pages[qi].qs.every((x) => x.ex)))) /* chấm xong đã có lời giải dưới từng câu */ ? `<div class="card"><div class="row"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--grnT);color:var(--grnI);width:32px;height:32px;border-radius:10px">${icon.check()}</span><h3>Đáp án · Hoạt động ${qi + 1}</h3></div>
           ${p.pages[qi].kind === 'tvideo' && !G.checked ? '' : `<button class="btn btn-sm b-o" data-act="toggleans" aria-expanded="${showAns}">${showAns ? 'Ẩn đáp án' : 'Hiện đáp án'}</button>`}</div>
-          ${showAns ? `<div class="stack" style="gap:10px">${items}</div>` : `<p class="muted" style="font-size:14px">${p.pages[qi].kind === 'tvideo' ? esc((A.UI_TEXT || {}).tvAnsLock || 'Đáp án mở khi bạn xem xong video.') : 'Bạn làm xong hoạt động này rồi hãy mở đáp án để so nhé.'}</p>`}</div>` : '' /* màn hết phần: không có hoạt động nào để xem đáp án */}
+          ${showAns ? `<div class="stack" style="gap:10px">${items}</div>` : `<p class="muted" style="font-size:14px">${p.pages[qi].kind === 'tvideo' ? esc((A.UI_TEXT || {}).tvAnsLock || 'Đáp án mở khi bạn xem xong video.') : ''}</p>`}</div>` : '' /* màn hết phần: không có hoạt động nào để xem đáp án */}
       </section>`;
     }
     function selfPage() {
@@ -586,6 +597,7 @@
           }
         }
         else if (d.act === 'check' && conTrong(q)) { hoiCham(); return; }
+        else if (d.act === 'sangcau') { const t = root.querySelector('[data-rltab=q]'); if (t) t.click(); return; }
         else if (d.act === 'lamlai') { kqClear(tvKey()); drClear(tvKey()); ansKey = null; G = fresh(); store.save(); }
         else if (d.act === 'check') { check(); ansKey = L.part + ':' + PS(L.part).qi; }
         else if (d.act === 'next' && L.redoN) {
@@ -673,7 +685,7 @@
     function updateCheck() {
       if (page() && page().kind === 'passage' && !G.checked) A.qt.navGo(root, page(), QX());
       const k = root && root.querySelector('[data-act=check]'); if (!k) return;
-      const can = canCheck(page()), con = !can && conTrong(page()); k.disabled = !can && !con; k.className = 'btn ' + (can ? 'b-g' : con ? 'b-o' : 'b-x'); k.textContent = checkLabel(page());
+      const can = canCheck(page()), con = !can && conTrong(page()); k.disabled = !can && !con; k.className = 'btn f-cham ' + (can || con ? 'b-g' : 'b-x'); const t = root.querySelector('.f-thieu'); if (t) t.textContent = conThieu(page()); k.textContent = checkLabel(page());
     }
   };
 })(window.App);

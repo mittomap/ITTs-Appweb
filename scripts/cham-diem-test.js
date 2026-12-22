@@ -35,7 +35,7 @@ const Q = require('../src/js/qt.js');
       /* làm câu ghép danh sách với `good` ý đúng */
       const go = async (good, reset, fast) => {
         await p.evaluate(([gi, PI, SID, reset]) => { const L = App.store.lesson(SID), o = L.parts[PI] || {}; L.parts[PI] = Object.assign(o, { qi: gi, hearts: 5, streak: 2, done: false }, reset ? { res: {}, pt: {}, xp: 0, again: 0 } : {}); if (reset) { L.wrong = {}; ['top', 'topPt', 'topDone', 'topQi', 'topXp', 'topBest', 'rsV'].forEach((k) => delete o[k]); } location.hash = '#/khoa-hoc'; }, [gi, PI, SID, reset]);
-        await p.waitForTimeout(120); await p.evaluate((h) => { location.hash = h; }, HASH + '/phan-' + (PI + 1)); await p.waitForSelector('[data-act=check]');
+        await p.waitForTimeout(120); await p.evaluate((h) => { location.hash = h; }, HASH + '/phan-' + (PI + 1)); await p.waitForSelector('[data-act=check],[data-act=lamlai]'); if (await p.$('[data-act=lamlai]')) await p.click('[data-act=lamlai]'); /* bài đã chấm mở lại vẫn hiện kết quả, bấm Làm lại mới làm tiếp được */
         const sel = p.locator('select[data-qin=lm]'), it = await p.evaluate(([gi, PI]) => { const q = App.sessionsOf('toeic-450')[1].parts[PI].pages[gi]; return { a: q.items.map((x) => x[1]), n: q.list.length }; }, [gi, PI]);
         /* ý sai: dùng mục thừa hoặc đổi chỗ các mục của những câu còn lại */
         const rest = it.a.slice(good), wrong = rest.length > 1 ? rest.slice(1).concat(rest[0]) : rest.map((a) => [...Array(it.n).keys()].find((x) => !it.a.includes(x)));

@@ -37,6 +37,7 @@
   /* Đề dài gộp cả lệnh, khung từ, ví dụ, gợi ý trong một đoạn: tiêu đề chỉ giữ câu lệnh, mỗi phần còn lại một dòng chữ thường, khung từ thành hàng nhãn. Trả về [câu lệnh, HTML phần còn lại] */
   const DE = /\s+(?=(?:Dùng từ trong khung|Từ trong khung|Từ cho sẵn|Hộp từ|Từ mới|Ví dụ mẫu|Ví dụ|Mẫu|Gợi ý|Mẹo|Lưu ý)(?: \([^)]*\))?\s*:)/;
   A.deBai = (t) => {
+    const dv = /^(Ví dụ(?: mẫu)?: .+?(?:→|->|=) [^·]+?) · (.{8,})$/s.exec(String(t || '')); if (dv) t = dv[2].trim() + ' ' + dv[1].trim(); /* ví dụ đứng trước câu lệnh */
     const L = String(t || '').split(DE); if (L.length < 2 || L[0].length < 8) return [String(t || ''), ''];
     return [L[0].trim(), `<div class="q-ghi">${L.slice(1).map((x) => { const i = x.indexOf(':'), n = x.slice(0, i), v = x.slice(i + 1).trim(), tu = /khung|sẵn|Hộp/.test(n) ? v.replace(/\.$/, '').split(' · ') : [];
       return tu.length > 2 && tu.every((y) => y.length < 28) ? `<p><b>${A.esc(n)}:</b> ${tu.map((y) => `<span class="tag t-gray">${A.esc(y)}</span>`).join(' ')}</p>` : `<p><b>${A.esc(n)}:</b> ${A.esc(v)}</p>`; }).join('')}</div>`];
