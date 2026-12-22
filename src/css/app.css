@@ -4322,7 +4322,7 @@ a.ws-chip{text-decoration:none}
 }
 
 .gx-ohost .gx-eb{margin-bottom:-8px}
-body:has(.gx-open) .tutor-fab{display:none} /* màn mở đầu: bé đã là nhân vật chính, không thêm bé nổi */
+/* bé nổi (trợ lý) giữ ở màn mở đầu: khách hỏi được ngay */
 @media (max-width:759px){.gx-ofast{display:none}.gx-ofoot .gx-ocont{width:100%;justify-content:center}}
 .gx-exit{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px -8px;color:var(--ink2);font-weight:600}.gx-top .gx-exit{margin-bottom:4px}
 
