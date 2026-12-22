@@ -8,6 +8,10 @@
 
 - Bài học là **video có điểm dừng**: tới điểm dừng, hoặc theo kết quả đúng / sai, video dừng, câu hỏi trượt lên; học viên trả lời xong thì video chạy tiếp **theo nhánh của câu trả lời**.
 - 4 mức đầu ra: **450, 550, 650, 750**. Cách bán giống các kỳ thi khác: bán theo đầu ra, chung một trang bán (`luong/ban-khoa.md`).
+- **Mọi bài là một video DÀI** (vd. 15 phút, tới 10 điểm chạm), không cắt khúc nhỏ: một link, nhiều đoạn nối tiếp trong `segs`, mỗi đoạn kết thúc bằng một câu hỏi.
+- **Thanh hành trình** ngay dưới video, mỗi điểm chạm một chấm.
+- Từ video sang câu hỏi phải **chuyển êm**, không ngắt gấp. Trả lời xong video chạy tiếp **đúng chỗ dừng, không lùi** (`tvBackSecs` 0).
+- Trước mắt chỉ làm vài buổi mẫu gom đủ tình huống để anh chỉnh, bài chi tiết làm sau.
 - Mọi thứ sửa được trong admin (video, điểm dừng, câu hỏi, nhánh, giá). Giá tạm theo giá thị trường; giá riêng của TOEIC là `priceBy` trong `A.APP_PLANS`, xem `luong/ban-khoa.md` › Giá.
 
 ## File
@@ -15,13 +19,13 @@
 | Thứ | Ở đâu |
 |---|---|
 | Kỳ thi, 4 khóa, giới thiệu, lộ trình, cấu trúc đề | `src/js/data/toeic.js` (`toeic-450` ... `toeic-750`, `COURSES[].format = 'video'`) |
-| Nội dung buổi | `src/js/data/sessions-toeic-<mức>.js` (mới có 450, Buổi 1); thêm file thì thêm vào `dev.html` |
+| Nội dung buổi | `src/js/data/sessions-toeic-<mức>.js` (mới có 450, Buổi 1 đến 3, là bài mẫu); thêm file thì thêm vào `dev.html` |
 | Trình phát, đường đi, chấm điểm, màn học | `src/js/views/tvideo.js` (`A.tv`); mô tả cấu trúc dữ liệu ở đầu file |
 | Nối vào hệ câu hỏi, buổi học | `qt.js` (dạng `tvideo`, mã `VIDEO_BRANCH`), `views/lesson.js` (`tvKey`, `QX`, `tvagain`) |
 | Trang soạn | `src/admin/toeic.js` (`A.tvStudio`), nối vào `studio.js` qua biến `TV`; nạp trước `studio.js` trong `admin.html` |
 | Kiểu dáng | khối `tv-` cuối `app.css`; `st-tv*` cuối `studio.css` |
-| Chữ, luật | `settings.js`: `UI_TEXT.tv*`, `RULES.tvPass / tvOkSecs / tvNoSecs / tvLoop`, mẹo `kind:tvideo`; nhãn ô sửa ở `admin.js` |
-| Video mẫu | `assets/toeic/mau-tu-loai.mp4`, dựng bằng `scripts/toeic-mau/dung-video.js` |
+| Chữ, luật | `settings.js`: `UI_TEXT.tv*`, `RULES.tvPass / tvOkSecs / tvNoSecs / tvLoop / tvCueSecs / tvBeat / tvBackSecs`, mẹo `kind:tvideo`; nhãn ô sửa ở `admin.js` |
+| Video mẫu | `assets/toeic/mau-tu-loai.mp4`, `mau-mao-tu.mp4` (chữ, không tiếng), dựng bằng `scripts/toeic-mau/dung-video.js [mau-tu-loai|mau-mao-tu]` |
 | Kiểm | `scripts/tvideo-test.js` (~30 giây, YouTube giả, học viên + trang soạn; smoke-test tự gọi) |
 
 ## Luật chạy video
@@ -30,10 +34,26 @@
 - Chọn đường: `goBy` của phương án, rồi `goOk` / `goNo`, rồi `next`, rồi đoạn kế trong danh sách. `@lai` = xem lại đoạn, `@het` = kết thúc.
 - **Điểm**: lần trả lời đầu, chỉ câu trên **mạch chính** (đường của người trả lời đúng hết, `A.tv.main`). Câu trong đoạn giảng lại không tính. Đạt từ `tvPass` (60%). Bấm Xem lại video từ đầu là ôn: không ghi điểm, không XP, không trừ tim.
 - Sai cùng một câu đủ `tvLoop` lần thì đi tiếp đường đúng. Rẽ `@lai` thì chưa hiện đáp án, có nút Đi tiếp.
+- **Nhịp chuyển**: trước điểm chạm `tvCueSecs` (4) giây hiện "Sắp tới câu n", chấm nhấp nháy; 1,2 giây cuối tiếng nhỏ dần; video dừng, nghỉ `tvBeat` (0,8) giây rồi câu hỏi mới trượt lên (`glide`, chỉ dùng transform; máy tắt chuyển động thì đổi ngay). Chạy tiếp thì tiếng lớn dần. Tua, đổi đoạn phải gọi `volBack()`.
+- **Thanh hành trình** (`drawLine`, `prog`): tính theo mạch chính; đoạn giảng lại không có chấm, câu ở đó ghi "Câu luyện thêm". Bấm chấm đã trả lời thì xem lại đoạn đó, có nút Về chỗ đang học, hết đoạn tự về (`s.ret`), không hỏi lại.
 - Không phủ gì lên trình phát YouTube khi video đang mở (điều khoản YouTube): câu hỏi nằm **dưới** video, video thu nhỏ, tối thiểu cao 200px.
 - Lỗi: mạng chặn, video gỡ hoặc tắt nhúng, khung phát không lên sau 12 giây đều ra màn có Thử lại, Mở trên YouTube, Làm câu hỏi không xem video (đọc ghi chú đoạn).
 - Tiến độ dở ở `L.tv['<phần>:<hoạt động>']`, giữ theo **mã đoạn** (`sid`): sửa bài không làm lệch chỗ học viên đang xem; mã đoạn không dùng lại.
 - YouTube cần mạng mở được `youtube.com` và `youtube-nocookie.com`; bản artifact trên claude.ai có thể chặn khung YouTube, thử trên GitHub Pages.
+
+## Bài mẫu (450)
+
+Ba buổi đều đặt `free: '1'` (ô "Ai được học" ở trang soạn buổi; `A.sesForAll`): ai cũng mở được, kể cả khách.
+
+| Buổi | Để xem gì |
+|---|---|
+| 1 | Phần 1: một video dài người thật, 10 điểm chạm. Phần 2: video chữ, rẽ nhánh và giảng lại. Phần 3: bài luyện |
+| 2 | Video ngắn 3 điểm chạm, các dạng câu nghe, tranh |
+| 3 | Đủ dạng hỏi trong video, đoạn lấy từ video khác, kết thúc sớm (`@het`), Nói, Viết |
+
+Ba buổi gộp lại đủ mọi dạng trong `A.qt.LIST`, `PAGES`, `SUB` (tvideo-test kiểm). Video người thật là của kênh khác trên YouTube, chỉ để thử: thay bằng video của trung tâm trước khi bán. Mốc 95, 210, 385, 600 giây ở Buổi 1 là ước lượng.
+
+Thêm điểm chạm nhanh ở trang soạn: mở video, xem tới chỗ cần hỏi, bấm **Thêm điểm chạm ở đây** (`cut()` tách đoạn tại đó).
 
 ## Danh sách kỳ thi, giá theo kỳ thi (dùng chung cho cả app)
 

@@ -497,7 +497,7 @@
     if (r.pi == null || r.pi >= NP) {
       return head(`Buổi ${S0.no} · ${S0.title || 'Chưa đặt tên'}`, 'Bấm một phần để soạn các câu. Kéo để đổi thứ tự phần, nút + để thêm phần.', `<span class="st-pill">${esc(courseName(c))}</span>`)
         + card('Các phần của buổi', strip(sp.concat('parts'), partItems, null, { go: H.k(r.cid, r.si, '{i}'), adds: [['part', 'Phần mới']], one: 'phần', label: 'Các phần' }), { acts: NP ? `<div class="st-cacts"><button type="button" class="st-btn ghost sm danger" data-sa="clrparts" data-p="${PA(sp.concat('parts'))}" data-go="${esc(H.k(r.cid, r.si))}">${I.trash} Xóa toàn bộ phần</button></div>` : '' })
-        + card('Thông tin buổi', text(sp.concat('title'), 'Tên buổi', { wide: true }) + text(sp.concat('sub'), 'Dòng phụ', { wide: true }) + num(sp.concat('mins'), 'Thời lượng', { suf: 'phút' }) + text(sp.concat('id'), 'Mã buổi', { mono: true, hint: 'Dùng để lưu tiến độ học viên, hạn chế đổi.' }))
+        + card('Thông tin buổi', text(sp.concat('title'), 'Tên buổi', { wide: true }) + text(sp.concat('sub'), 'Dòng phụ', { wide: true }) + num(sp.concat('mins'), 'Thời lượng', { suf: 'phút' }) + sel(sp.concat('free'), 'Ai được học', [['', 'Người đã mua khóa'], ['1', 'Mọi người (buổi mẫu)']]) + text(sp.concat('id'), 'Mã buổi', { mono: true, hint: 'Dùng để lưu tiến độ học viên, hạn chế đổi.' }))
         + card('Trọng tâm buổi', grid(sp.concat('focus'), 'Hiện ở đầu buổi học', [{ label: 'Ký hiệu', w: '110px' }, { label: 'Nội dung', area: true }], { add: 'Thêm trọng tâm' }))
         + card('Tự đánh giá cuối buổi', grid(sp.concat('self'), 'Học viên tự chấm từng tiêu chí', [{ label: 'Tiêu chí', area: true }, { label: 'Gợi ý ôn lại', area: true }], { add: 'Thêm tiêu chí' }))
         + outline;

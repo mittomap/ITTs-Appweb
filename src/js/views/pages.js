@@ -43,7 +43,10 @@
     return m.id;
   };
   A.courseAccess = (cid) => { const it = A.account ? A.account().items.find((x) => x.cid === cid) : null; if (it) return it.left > 0 ? 'on' : 'exp'; const c = A.findCourse(cid); return c && c.owned ? 'on' : 'none'; };
+  /* Buổi có free = '1' (trình soạn › Thông tin buổi › Ai được học): mở cho mọi người, không cần mua khóa hay học theo thứ tự. Đang dùng cho 3 buổi mẫu TOEIC 450 */
+  A.sesForAll = (sid) => { const c = A.courseOfSession ? A.courseOfSession(sid) : '', x = c && A.sessionsOf(c).find((y) => y.id === sid); return !!(x && +x.free); };
   A.sessionOpen = (cid, sid) => {
+    if (A.sesForAll(sid)) return true;
     if (A.PV || (A.adminMode && A.adminMode()) || A.courseAccess(cid) === 'on') return true;
     const i = A.sessionsOf(cid).findIndex((x) => x.id === sid); return i >= 0 && i < Math.max(0, A.rule('trialSes'));
   };
@@ -53,7 +56,7 @@
     return { title: 'Buổi ' + S.no + ' · ' + S.title, crumb: ['#/khoa-hoc/' + cid, nm], edit: () => '#/quy-tac-hoc',
       html: () => `<div class="card empty les-lock">${A.cam('think', 88)}<h2>${esc(R(exp ? 'lockExpTitle' : 'lockNoneTitle'))}</h2><p class="muted">${esc(R(exp ? 'lockExpText' : 'lockNoneText'))}</p><div class="row" style="justify-content:center;gap:10px"><button class="btn b-r" data-checkout="${esc(cid)}">${icon.cart(18)} ${exp ? 'Gia hạn khóa' : 'Mua khóa'}</button><a class="btn b-o" href="#/khoa-hoc/${esc(cid)}">Về trang khóa</a></div></div>` };
   };
-  A.sesFree = (id) => { const st = store.get(); return !!st.unlockAll || !!(id && (st.openSes || {})[id]); };
+  A.sesFree = (id) => { const st = store.get(); return !!st.unlockAll || !!(id && (st.openSes || {})[id]) || A.sesForAll(id); };
   A.sessionUnlocked = (i, S) => { S = S || A.VSTEP_SESSIONS; return !!store.get().unlockAll || i === 0 || !S[i - 1] || A.sesFree(S[i] && S[i].id) || A.sessionStats(S[i - 1]).pct >= A.pass(); };
   /* Lời nhắc khi mở trước (admin › Quy tắc học, sửa trực tiếp được): {s} = buổi/phần định mở, {prev} = buổi/phần nên học trước, {pct} = mốc gợi ý, {be} = tên bé đang chọn */
   A.skipText = (k, v) => String(A.rule(k) || '').replace(/\{(s|prev|pct|be)\}/g, (_, x) => (x === 'pct' ? A.passPct() : x === 'be' ? (A.bName ? A.bName() : 'Bé') : v[x] || ''));
