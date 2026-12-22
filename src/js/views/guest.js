@@ -99,7 +99,7 @@
   const hpdLbl = (h) => lbl(HPD(), h) || nf(h) + ' giờ';
   /* Những gì khách đã chọn: dòng tóm tắt bấm để sửa (điện thoại: ngay dưới thanh tiến độ) */
   const picks = (X) => [['exam', X.ex], ['goal', X.goal && X.goal], ['when', X.when !== '' && lbl(WHEN(), X.when)], ['now', X.now && nowLbl(X)], ['hpd', X.hpd && U('gxHpdV', '{gio} mỗi ngày', { gio: hpdLbl(X.hpd) })]].filter((x) => x[1]);
-  const chips = (X, cur) => { const L = picks(X); return L.length ? `<div class="gx-picks" aria-label="${esc(U('gxPicksL', 'Bạn đã chọn, bấm để sửa'))}">${L.map(([k, v]) => `<button type="button" class="gx-pick${k === cur ? ' on' : ''}" data-gxstep="${k}" title="${esc(U('gxPickEdit', 'Bấm để sửa'))}">${esc(v)}${k === cur ? '' : icon.pen(12)}</button>`).join('')}</div>` : ''; };
+  const chips = (X, cur) => { const L = picks(X); return L.length ? `<div class="gx-picks" aria-label="${esc(U('gxPicksL', 'Bạn đã chọn, bấm để sửa'))}">${L.map(([k, v]) => k === cur ? `<span class="gx-pick on" aria-current="step">${esc(v)}</span>` : `<button type="button" class="gx-pick" data-gxstep="${k}" title="${esc(U('gxPickEdit', 'Bấm để sửa'))}">${esc(v)}${icon.pen(12)}</button>`).join('')}</div>` : ''; };
 
   /* ---------- Từng câu ---------- */
   const big = (k, list, cur) => `<div class="gx-opts" role="radiogroup">${list.map(([v, t, s]) => `<button type="button" role="radio" data-gf="${k}" data-gv="${esc(String(v))}" aria-checked="${String(cur) === String(v)}"><span><b>${esc(t)}</b>${s ? `<small>${esc(s)}</small>` : ''}</span>${icon.next(18)}</button>`).join('')}</div>`;
@@ -116,8 +116,9 @@
     if (k === 'now') {
       if (X.testing) return { q: '', b: testPanel(tGet()) };
       const canTest = GS().testOn() && sets(ex).length, tested = X.S.nowMode === 'test' && X.S.tested;
-      const testB = canTest ? `<button type="button" class="gx-test${tested ? '' : ' rec'}" data-gftest><span class="gx-test-ic">${icon.test(22)}</span><span><b>${esc(tested ? U('gfRetest', 'Làm đề khác') : U('gxTestT', 'Làm bài {n} câu, khoảng {phut} phút', { n: tLen(ex), phut: tMin(ex) }))}</b><small>${esc(tested ? U('gxTestDone', 'Lần trước bạn đúng {s} câu. Đề mới khác đề cũ.', { s: X.f.score || '' }) : U('gxTestS', 'Mất thêm khoảng {phut} phút, nhưng app chọn được chặng bắt đầu sát với bạn hơn.', { phut: tMin(ex) }))}</small></span>${icon.next(18)}</button>` : '';
-      return { q: U('gfNowQ', 'Hiện bạn đang ở trình độ nào?'), b: testB + (canTest ? `<p class="gx-or">${esc(U('gxOr', 'Hoặc bạn tự chọn'))}</p>` : '') + big('now', X.LD.map((l) => [l[0], l[1]]), X.now)
+      const testB = canTest ? `<button type="button" class="gx-test${tested ? '' : ' rec'}" data-gftest><span class="gx-test-ic">${icon.test(22)}</span><span><b>${esc(tested ? U('gfRetest', 'Làm đề khác') : U('gxTestT', 'Làm bài {n} câu, khoảng {phut} phút', { n: tLen(ex), phut: tMin(ex) }))}</b><small>${esc(tested ? U('gxTestDone', 'Đề mới khác đề vừa làm.', { s: X.f.score || '' }) : U('gxTestS', 'Mất thêm khoảng {phut} phút, nhưng app chọn được chặng bắt đầu sát với bạn hơn.', { phut: tMin(ex) }))}</small></span>${icon.next(18)}</button>` : '';
+      const resB = tested && X.f.score ? `<div class="gx-tres" role="status"><span class="gx-tres-ic">${icon.check(20)}</span><div><b>${esc(U('gxTestResT', 'Kết quả: đúng {s} câu', { s: X.f.score }))}</b><p>${esc(U('gxTestRes', 'App xếp bạn ở mức {muc}. Bạn vẫn đổi được ở danh sách bên dưới.', { muc: lbl(X.LD, X.S.tested) }))}</p><button type="button" class="btn b-r" data-gxstep="${X.left[0] || 'res'}">${esc(U('gxTestGo', 'Dùng mức này, đi tiếp'))} ${icon.next(16)}</button></div></div>` : '';
+      return { q: U('gfNowQ', 'Hiện bạn đang ở trình độ nào?'), b: resB + testB + (canTest ? `<p class="gx-or">${esc(U('gxOr', 'Hoặc bạn tự chọn'))}</p>` : '') + big('now', X.LD.map((l) => [l[0], l[1]]), X.now)
         + (tested ? `<p class="gx-hint">${esc(U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết. Bạn nên học thử Buổi 1 để xem có vừa sức không.'))}</p>` : '') };
     }
     if (k === 'hpd') return { q: U('gfHpdQ2', 'Mỗi ngày bạn học được bao lâu?'), b: big('hpd', HPD(), X.hpd) };
@@ -146,14 +147,14 @@
   const moSet = (ex, m, gm, sig) => { try { sessionStorage.setItem(MOKEY + '-' + ex, JSON.stringify({ m, gm: +gm || 0, sig: sig || '' })); sessionStorage.setItem(MOKEY, m); } catch (e) { /* bỏ qua */ } };
   const moInfo = (m, ex, gm, legsN, N) => { const P = A.monthPlan ? A.monthPlan(m, ex) : null; if (!P) return '';
     const end = (A.moEnd ? A.moEnd(m) : new Date(Date.now() + m * 30 * 864e5)).toLocaleDateString('vi-VN'); /* tháng lịch, như hạn thật khi mua (checkout.js) */
-    return `<div class="gx-moi"><div>${m > 1 ? `<p>${esc(U('gMoPer', 'khoảng {gia} mỗi tháng', { gia: A.money(Math.round(P.price / m / 1000) * 1000) }))}</p>` : ''}
+    return `<div class="gx-moi"><div>
       <p>${esc(A.endLine(ex, m, U('gxMoEnd', 'Học mọi chặng {kythi} tới {ngay}.', { kythi: ex, ngay: end })))}</p>
       <p class="gx-fit">${gm && A.moFit && A.moFit(m, N || { gm }) ? esc(A.moFit(m, N || { gm })) : `${esc(U('gxFeeNoT', 'Chưa biết cần mấy tháng?'))} <a class="b-link gx-ffind" href="#/tu-van">${esc(U('gxFeeFind', 'Trả lời vài câu, app gợi ý số tháng'))}</a>`}${gm && m !== gm ? ` <button type="button" class="b-link gx-mo-back" data-gxmo-to="${gm}">${esc(U('gxMoBack', 'Về {thang} tháng', { thang: gm }))}</button>` : ''}</p></div>
       <div class="gx-mop"><b>${A.money(P.price)}</b></div></div>`; };
   const moBox = (ex, gm, legsN, N, lbl, solid) => { const mM = mMax(), m = moGet(ex, gm, (N || {}).sig), ST = Array.from({ length: mM }, (x, k) => k + 1);
     A.glFmt.gxmo = (v) => v + ' ' + U('gCcMonth', 'tháng');
     return `<div class="gx-mo" data-ex="${esc(ex)}" data-gm="${gm || 0}" data-need="${esc(N ? JSON.stringify(N) : '')}" data-sig="${esc((N || {}).sig || '')}"><div class="gx-moh">${lbl ? `<div class="gx-eb">${esc(lbl)}</div>` : `<b>${esc(U('gxMoT', 'Chọn số tháng học'))}</b>`}</div>
-      ${A.glSlider('gxmo', ST, m, A.glFmt.gxmo, U('gMoPick', 'Kéo để chọn số tháng'), ST.filter((v) => v === 1 || v === mM || v === Math.round(mM / 2) || v === Math.round(mM / 4) || v === Math.round(mM * 3 / 4)).map((v) => [v, v === mM ? v + ' ' + U('gCcMonth', 'tháng') : String(v)]), null)
+      ${A.glSlider('gxmo', ST, m, A.glFmt.gxmo, U('gMoPick', 'Kéo để chọn số tháng'), A.moMarks(ST, U('gCcMonth', 'tháng')), null)
         /* − và + đứng sát số tháng (thread audit 22/12/2026: nút nằm tận mép phải, xa con số) */
         .replace('<output', `<button type="button" class="gx-pm" data-gxmo="-1" aria-label="${esc(U('gxMoLess', 'Bớt một tháng'))}"${m <= 1 ? ' disabled' : ''}>−</button><output`).replace('</output>', `</output><button type="button" class="gx-pm" data-gxmo="1" aria-label="${esc(U('gxMoMore', 'Thêm một tháng'))}"${m >= mM ? ' disabled' : ''}>+</button>`)}
       <div id="gx-mo-info" aria-live="polite">${moInfo(m, ex, gm, legsN, N)}</div>
@@ -392,7 +393,7 @@
         t.ans[t.i] = +b.dataset.gfa; const QS = sets(t.ex)[t.set] || [];
         if (t.i + 1 < QS.length) { t.i++; tSet(t); return true; }
         if (!b.hasAttribute('data-gfend')) { tSet(t); return true; } /* câu cuối: chọn xong bấm Xem kết quả, bấm nhầm còn sửa được */
-        const r = tLevel(t); t.done = 1; tSet(t); save({ nowMode: 'test', tested: r.L[0], now: r.L[0] }, { now: 1, score: r.ok + '/' + r.n }); tSet(null); next('now'); return true;
+        const r = tLevel(t); t.done = 1; tSet(t); save({ nowMode: 'test', tested: r.L[0], now: r.L[0] }, { now: 1, score: r.ok + '/' + r.n }); tSet(null); stepSet('now'); return true; /* ở lại câu này để thấy kết quả (vòng chấm 1: làm xong không có màn kết quả) */
       }
       if (t && b.hasAttribute('data-gfprev')) { t.i = Math.max(0, t.i - 1); tSet(t); return true; }
       if (b.hasAttribute('data-gfquit')) { tSet(null); return true; }
@@ -406,7 +407,7 @@
 
   /* Số tháng của gói gợi ý (đã trả lời đủ, cùng kỳ thi): thanh trượt Học phí đặt sẵn ở số này */
   A.gfPlanNeed = (ex) => { if (!GS() || !GS().on()) return null; const X = state(); if (X.ex !== ex || !X.goal || !X.now) return null; /* màn mở đầu không hỏi ngày thi: chọn đủ kỳ thi, mức cần đạt, mức đang có là đã có số tháng (cùng nguồn số với màn mở đầu) */
-    const R = runOf(X), gm = R.ok && !R.cls ? +(R.needMonths || (R.plan || {}).months || (R.plan || {}).mo || 0) : 0; return gm ? Object.assign(A.moNeedOf(R), { gm }) : null; };
+    const R = runOf(X.f.when ? X : Object.assign({}, X, { S: Object.assign({}, X.S, { whenMode: 'none' }) })), gm = R.ok && !R.cls ? /* chưa trả lời ngày thi: không tính theo ngày thi mặc định (vòng chấm 1: "ngày thi bạn chọn" khi chưa chọn) */ +(R.needMonths || (R.plan || {}).months || (R.plan || {}).mo || 0) : 0; return gm ? Object.assign(A.moNeedOf(R), { gm }) : null; };
   A.gfPlanMonths = (ex) => (A.gfPlanNeed(ex) || {}).gm || 0;
 
   /* Vừa đăng nhập, chưa mua gì: lộ trình đã tìm lúc là khách hiện ở đầu Trang chủ (pages.js) */
@@ -487,7 +488,9 @@
   });
   /* Khách đã trả lời Chọn lộ trình ở web rồi bấm sang app (?ky=vstep&dau=B1&nen=A2&tuan=10&gio=1.5, tuan=0: chưa có ngày thi): điền sẵn, không hỏi lại. Đọc một lần rồi bỏ khỏi địa chỉ */
   (() => { try {
-    const q = new URLSearchParams(location.search), ex = String(q.get('ky') || '').toUpperCase(), goal = q.get('dau') || '', now = q.get('nen') || '', w = +q.get('tuan'), h = +q.get('gio');
+    const q = new URLSearchParams((A.loc && A.loc.vao) || location.search), ex = String(q.get('ky') || '').toUpperCase(), goal = q.get('dau') || '', now = q.get('nen') || '', w = +q.get('tuan'), h = +q.get('gio');
+    /* Chỉ có ?ky= (trang kỳ thi của web): không hỏi lại "Bạn thi gì?" (vòng chấm 1) */
+    if (ex && !goal && GS() && A.goalExams(G(), A.goalData()).includes(ex)) { const S0 = GS().get(); if (S0.exam !== ex) GS().set({ exam: ex, goal: '', now: '', tested: '', nowMode: 'self', gf: Object.assign({}, S0.gf || {}, { unsure: 0, goal: 0, now: 0 }) }); return; }
     if (!goal || !now || !GS() || !A.goalExams(G(), A.goalData()).includes(ex) || !GS().goals(ex).some((x) => x[0] === goal) || !GS().ladder(ex).some((x) => x[0] === now)) return;
     GS().set({ exam: ex, goal, now, nowMode: 'self', tested: '', whenMode: w > 0 ? 'range' : 'none', when: w > 0 ? Math.min(52, w) : 10, hpd: h >= 0.5 && h <= 4 ? h : 1.5, gf: { goal: 1, when: 1, now: 1, hpd: h ? 1 : 0, unsure: 0 } });
     ['dau', 'nen', 'tuan', 'gio'].forEach((k) => q.delete(k)); history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + (A.auth && A.auth.guest && /^#?\/?$/.test(A.loc.hash) ? '#/tu-van' : A.loc.hash)); /* từ web sang: vào thẳng lộ trình, không dừng ở màn mở đầu */

@@ -540,6 +540,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Thay vào đó giữ đủ lựa chọn trên một hàng gọn (nhãn ngắn bên trái, các lựa chọn dạng viên), lựa chọn đang chọn nổi hẳn: nền màu chính, chữ trắng, dấu chọn. Bấm lựa chọn khác là đổi ngay, kết quả tính lại tại chỗ (`row` trong `openView`, CSS `.gx-orow2`, `.gx-pills`).
 - Đổi câu trước thì câu sau không còn hợp phải tự hỏi lại (đổi kỳ thi: hỏi lại mức cần đạt, mức đang có; đổi mức cần đạt thấp hơn mức đang có: hỏi lại mức đang có). Không giữ kết quả cũ.
 - Ngoại lệ: dòng tóm tắt các bước của trang Tư vấn từng bước (`gx-picks`) là thanh tiến độ, câu đang hỏi vẫn hiện đủ lựa chọn; đã rà 22/12, web giới thiệu không có kiểu bút chì này.
+- Trên dòng tóm tắt đó, ô của câu đang hỏi chỉ là nhãn (không phải nút): bấm vào mà không có gì xảy ra thì người dùng tưởng app hỏng (vòng chấm 1, 22/12/2026).
 
 ## 52. Bài đọc, lời thoại, bảng dài trong bài học (22/12/2026, anh: "trên đó có vài chỗ chưa tối ưu, kéo về thì mình tối ưu lại luôn")
 
@@ -559,3 +560,11 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Lời dặn trước bài đọc trên điện thoại** gập lại, ảnh cao 160px: hai thẻ Bài đọc, Câu hỏi phải hiện ngay màn đầu.
 - **Không nhắc màu mà màn hình không có** ("chữ đỏ", "tô xanh"): nói bằng nghĩa (từ tiêu cực, từ thận trọng).
 - **Mẹo hiện trước khi làm** thì không nêu đáp án của câu nào trong phần; lời giải phải nói vì sao, không chép lại đáp án.
+
+## 53. Con số và lời nói phải có căn cứ của chính người đó (vòng chấm 1, 22/12/2026, 10 người bấm thật)
+
+- Không đưa số dự đoán (vd "82% khả năng đạt", "+4%") cho người chưa làm bài nào: 3/10 người đọc như lời hứa đỗ. Trang chọn lộ trình tắt số % mặc định (`RULES.goalPct`); Nhà tiên tri ở Trang chủ chỉ ra % khi đủ bài có chấm điểm.
+- Câu nhắc tới điều người dùng đã chọn ("ngày thi bạn chọn") chỉ hiện khi họ đã chọn thật; chưa trả lời thì tính như "chưa có lịch".
+- Một việc một mã: mã đơn trong nội dung chuyển khoản, trên thẻ đơn chờ, màn xong và tin nhắn Zalo là cùng một mã.
+- Chưa có cam kết thì chưa thành trạng thái: mở mã QR chưa phải "đơn chờ"; chỉ khi bấm "Tôi đã chuyển khoản" mới hiện thẻ đơn chờ, và thẻ nói rõ ai xác nhận, khoảng bao lâu, nhắn ai kèm mã gì.
+- Cùng một thành phần thì cùng một kiểu ở mọi nơi: vạch dưới thanh trượt số tháng lấy chung `A.moMarks` (mốc ở admin, `GOAL.mMarks`).
