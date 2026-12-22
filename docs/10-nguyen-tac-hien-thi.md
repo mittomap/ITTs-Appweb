@@ -2,6 +2,15 @@
 
 Áp cho app học viên, trang quản trị (kể cả Điều hành buổi) và web giới thiệu. Ghi ngày 16/12/2026 theo yêu cầu của anh: dù trình duyệt zoom bao nhiêu hay màn hình cỡ nào, trang vẫn phải dễ đọc và thoáng.
 
+## Nguyên tắc số một: logic đúng trước, đẹp sau
+Anh chốt 22/12/2026 ("làm việc logic đứng đầu em") sau hai lỗi: thẻ ghi 6 tháng trong khi dòng trên ghi 4 tháng, và mở trang tư vấn rồi không ra lại Trang chủ được. Màn nào cũng phải trả lời được 4 câu trước khi bàn tới màu, cỡ chữ:
+1. **Vào từ đâu?** Mọi trang có ít nhất một lối vào thấy được; người không dùng tới thì không thấy (học TOEIC không có mục Đăng ký thi VSTEP).
+2. **Ra bằng cách nào?** Có lối về Trang chủ hoặc trang cha, và nút Back của máy về đúng trang vừa rời. Trang tự chuyển hướng thì dùng `location.replace` hay `history.replaceState`, không để Back quay vòng.
+3. **Nút có tới đúng chỗ nút nói không?** Đúng trang, đúng kỳ thi, đúng khóa, đúng buổi. Mặc định lấy theo khóa của người đang xem (`A.myCourse()`), không viết cứng khóa VSTEP.
+4. **Các con số có khớp nhau không?** Trong cùng màn và với màn trước. Một con số chỉ có một hàm tính, mọi màn gọi lại hàm đó: tiến độ khóa là `A.courseProgress`, `A.courseDoneTx` (số buổi xong trên tổng số buổi); % câu đúng là chuyện khác, chỉ ghi ở từng buổi. Lời nhắc cũng là một "con số": đã ghi "Đã học xong" thì không nhắc học xong buổi đó.
+
+Thử thêm khi làm luồng: đổi lựa chọn giữa chừng, tải lại trang, bấm Back, đổi kỳ thi. Bài kiểm tự động: `scripts/logic-test.js` (8 loại học viên, admin, Cổng Mentor; smoke-test tự gọi). Tìm ra lỗi logic mới thì thêm một dòng kiểm vào đó.
+
 ## 1. Cỡ thật trên màn mới là thứ cần giữ
 Cỡ thật = cỡ trong CSS × cỡ hiển thị của trang (admin › Cỡ hiển thị, mặc định 90% trên máy tính) × zoom của trình duyệt.
 
@@ -201,6 +210,8 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 - **Thanh tiến độ khóa một màu trung tính.** Màu xanh / vàng / cam theo mức chỉ dùng cho tỷ lệ đúng (dạng câu), không dùng cho tiến độ (46% tiến độ không phải điểm kém).
 
 ## 19. Giọng văn The Tutors (17/12/2026, anh gửi skill giọng văn thương hiệu)
+
+**Viết câu nghe tự nhiên (22/12/2026, anh: "đọc nhiều chỗ ghê thật sự"): đọc `docs/12-cach-viet-cau-chu.md`** (10 quy tắc, bảng câu cũ / câu mới, `scripts/cau-chu-test.js` chặn câu cũ).
 
 Áp cho mọi chữ người đọc thấy: app học, admin app, Cổng Mentor, tour, Sổ tay, web giới thiệu. Bản đầy đủ có bảng ví dụ trước/sau: `docs/giong-van.md` của **repo web** (hai bản giữ cùng ý). Skill gốc viết cho blog IELTS: `/mnt/project-files/skills/ielts-the-tutors-voice/SKILL.md`; app, web chỉ lấy tinh thần, không đưa nội dung IELTS vào.
 

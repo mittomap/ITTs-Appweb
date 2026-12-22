@@ -17,7 +17,7 @@
   A.showStreak = () => {
     const now = new Date(); let y = now.getFullYear(), m = now.getMonth();
     const n = store.streak(), today = !!act()[isoKey(now)], sh = shields();
-    const head = `<div class="stk-head">${A.cam(today ? 'win' : 'hi', 52)}<div><h3>${today ? 'Đã giữ chuỗi hôm nay!' : n ? 'Chuỗi đang chờ bạn' : 'Bắt đầu chuỗi mới'}</h3><p>${today ? `Mai quay lại để lên ${n + 1} ngày nhé.` : n ? `Học 1 hoạt động hôm nay để giữ chuỗi ${n} ngày.` : 'Học 1 hoạt động hôm nay để có ngày đầu tiên.'}</p></div></div>
+    const head = `<div class="stk-head">${A.cam(today ? 'win' : 'hi', 52)}<div><h3>${today ? 'Đã giữ chuỗi hôm nay!' : n ? 'Chuỗi đang chờ bạn' : 'Bắt đầu chuỗi mới'}</h3><p>${today ? `Mai bạn quay lại để lên ${n + 1} ngày nhé.` : n ? `Bạn làm 1 hoạt động hôm nay để giữ chuỗi ${n} ngày.` : 'Bạn làm 1 hoạt động hôm nay để có ngày đầu tiên.'}</p></div></div>
       <div class="stk-stats"><div>${flame(18, n > 0)}<b>${n}</b><small>hiện tại</small></div><div><b>${longest()}</b><small>dài nhất</small></div><div><b id="stk-mcount">0</b><small>tháng này</small></div></div>`;
     const cal = () => {
       const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), lead = (first.getDay() + 6) % 7, A_ = act();
@@ -40,13 +40,13 @@
         e.stopPropagation();
         const text = n ? `Mình đã học tiếng Anh ${n} ngày liên tiếp cùng The Tutors! 🔥` : 'Mình bắt đầu chuỗi học tiếng Anh cùng The Tutors! 🔥';
         if (navigator.share) navigator.share({ text }).catch(() => {});
-        else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => A.toast('Đã sao chép, dán để chia sẻ nhé'), () => A.toast(text));
+        else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => A.toast('Đã sao chép, bạn dán vào nơi muốn chia sẻ nhé'), () => A.toast(text));
         else A.toast(text);
       }
     };
     document.addEventListener('click', onClick, true);
     const html = `${head}<div id="stk-cal"></div>
-      <div class="stk-foot"><div class="stk-shield" title="Lỡ 1 ngày, lượt bảo vệ tự giữ chuỗi cho bạn. Đạt mục tiêu XP 7 ngày liền để nhận thêm."><span aria-hidden="true">${icon.shield(18)}</span><div><b>Bảo vệ chuỗi: ${sh} lượt</b><small>Tự giữ chuỗi nếu lỡ 1 ngày</small></div></div>
+      <div class="stk-foot"><div class="stk-shield" title="Lỡ 1 ngày, lượt bảo vệ tự giữ chuỗi cho bạn. Đạt mục tiêu XP 7 ngày liền để nhận thêm."><span aria-hidden="true">${icon.shield(18)}</span><div><b>Bảo vệ chuỗi: ${sh} lượt</b><small>Chuỗi vẫn được giữ nếu bạn lỡ 1 ngày</small></div></div>
       <button type="button" class="btn b-o stk-share" data-stkshare>Chia sẻ</button></div>`;
     const p = A.dialog({ cls: 'dlg-streak', title: 'Chuỗi ngày học', html });
     setTimeout(paint, 0);

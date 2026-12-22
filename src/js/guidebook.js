@@ -51,7 +51,7 @@
     const w = fold(q.trim()).split(/\s+/).filter(Boolean); if (!w.length) return '';
     const L = []; A.gbChapters(book).forEach((c) => c.pages.forEach((p) => { const h = fold(hay(p)); if (w.every((x) => h.includes(x))) L.push(p); }));
     return L.length ? `<ul class="gb-res">${L.map((p) => `<li><a href="${esc(href(book, p.id))}"><span class="gb-no">${p._no}</span><span><b>${esc(fill(p.title))}</b><small>${esc(fill(p.lead))}</small></span>${ic.next(16)}</a></li>`).join('')}</ul>`
-      : `<p class="gb-empty">Không thấy trang nào có “${esc(q)}”. Thử từ khác, ví dụ: gia hạn, câu sai, xuất bản.</p>`;
+      : `<p class="gb-empty">Không thấy trang nào có “${esc(q)}”. Bạn thử từ khác nhé, ví dụ gia hạn, câu sai, xuất bản.</p>`;
   };
 
   A.gbHtml = (o) => {
