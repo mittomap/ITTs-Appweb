@@ -45,10 +45,10 @@
       if (!ok) return;
       /* hộp thoại đã đóng: dùng giá trị đã ghi lại trong lúc mở */
       const v = last;
-      /* Vị trí trong trình soạn (#/soan/...) của trang đang xem, để admin bấm "Sửa nội dung" là mở đúng hoạt động / kỹ năng */
+      /* Vị trí trong trình soạn (#/soan/...) của trang đang xem, để admin bấm "Sửa câu này" là mở đúng hoạt động / kỹ năng */
       let edAt = null; try { const cv = A.curView && A.curView(); edAt = cv && cv.edit ? cv.edit() : null; } catch (e) { edAt = null; }
       const list = A.reports();
-      list.push({ id: 'r' + Date.now().toString(36), at: Date.now(), where: o.where, key: o.key || null, path: o.path || null, link: o.link || A.loc.hash, reason: A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], q: v.q || '', text: v.text || '', status: 'new', ed: edAt });
+      list.push({ id: 'r' + Date.now().toString(36), at: Date.now(), where: o.where, key: o.key || null, path: o.path || null, link: o.link || A.loc.hash, reason: A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], q: v.q || '', text: v.text || '', status: 'new', ed: edAt, name: ((A.auth && A.auth.user && A.auth.user()) || {}).name || '' });
       save(list); setDraft(curKey, null);
       if (A.zaloNum()) A.zaloGo(A.uiTx('rpTopic'), [o.where + (v.q ? ' · Câu ' + v.q : ''), A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], v.text || ''].filter(Boolean), '', { title: A.uiTx('rpTitle'), intro: A.uiTx('rpIntro'), closed: () => A.toast(A.uiTx('rpSaved')) }); else A.toast(A.uiTx('rpSaved'));
     });

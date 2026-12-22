@@ -46,6 +46,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `demo.js` | Dữ liệu mẫu tự làm mới mỗi ngày |
 | `xem-video.js` | Nút và hộp xem video hướng dẫn `A.xemVideo('<phim>', '<khóa chữ>')`. Video dựng, tự quay lại ở repo web (docs/video.md), file ở `assets/vd/` của web; không tải được thì nút tự ẩn. Chữ, địa chỉ kho: admin › Chữ trên app, khóa `vd*` (gõ dấu - để ẩn nút) |
 | `report.js`, `dialog.js`, `navgrip.js`, `update.js`, `art.js` | Phản ánh, hộp thoại chung, núm kéo sidebar, nhắc tải lại bản mới, tranh SVG |
+| `sw.js` (gốc repo), đăng ký ở `update.js` | Mất mạng vẫn mở được app; tắt bằng `RULES.offline` (docs/03) |
 
 ## Trang
 
@@ -54,6 +55,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `#/` Trang chủ, `#/khoa-hoc`, `#/khoa-hoc/<mã>`, `#/tien-do`, `#/ho-so[/ban-dong-hanh\|/thong-tin]` | `home`, `courses`, `course`, `progress`, `profile` | `views/pages.js` |
 | `#/ho-so/danh-hieu` | `titles` | `titles.js` |
 | Thanh dưới "Thêm", bảng dấu hỏi, ô việc Trang chủ (`A.moreSheet`, `A.helpSheet`, `A.todoTiles`) | | `views/hub.js` |
+| Thẻ đơn đang chờ (`A.ordCard`: `hub.js`), bước học tiếp khi chưa mua (`A.planned`: `pages.js`), giờ học mỗi ngày (`A.myHpd`: `plan.js`), điểm dấu phẩy (`A.num1`: `util.js`) | | docs/02 mục cuối |
 | `#/so-tay[/<trang>]` | `guidebook` | `guidebook.js` |
 | `#/dang-ky-thi[/moi\|/<mã>\|/<mã>/sua]` | `examReg*` | `views/examreg.js` |
 

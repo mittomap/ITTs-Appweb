@@ -1111,7 +1111,7 @@ button.ses-h:hover{background:var(--soft2)}
 .vt-table tr:last-child td{border-bottom:0}
 .vt-table tr.on td{background:color-mix(in srgb,var(--grnT) 55%,transparent)}
 .vt-table .c-add{width:64px}
-.vt-table .c-word{min-width:200px;text-align:left}
+.vt-table .c-word{min-width:248px;text-align:left}
 .vt-table .c-img{width:80px}
 .vt-table .c-lvl b{color:var(--redI);font-size:16px}
 .vt-table .c-ex{min-width:220px}
@@ -2026,6 +2026,9 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 .tts-spd-l{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute);font-weight:600}
 
 /* ---------- Quyền admin trên app: sửa trực tiếp (adminmode.js) ---------- */
+/* Dải báo máy này đang xem bản nháp (adminmode.js draftBar) */
+#adm-draft{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;padding:8px 16px;background:#1d2230;color:#fff;font-size:14px;line-height:1.45}
+#adm-draft button{border:0;background:none;color:#fff;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:32px;cursor:pointer}
 #adm-fab{position:fixed;left:16px;bottom:84px;z-index:90;display:flex;align-items:center;border-radius:999px;background:#1d2230;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 @media (min-width:900px){#adm-fab{bottom:20px;left:auto;right:96px}}
 #adm-fab button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
@@ -3094,7 +3097,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 /* Ô quyền mic, camera, thông báo (A.mq.devBox, dùng chung trang học viên và Cổng Mentor): đang hỏi có vòng quay nhỏ */
 .mq-dev .co-spin{width:16px;height:16px;flex:none;color:var(--mute)}
 .mq-dev.asking{color:var(--ink2)}
-.mq-dev.ok>span{flex:0 1 auto;min-width:0}
+.mq-dev.ok>span{flex:0 1 auto;min-width:0}.mq-dev.ok>.mq-dev-sub{flex:1 1 220px}.mq-dev.ok>svg+span{flex-shrink:0;max-width:calc(100% - 26px)}
 .mqc-dev .mq-dev{text-align:left;align-self:stretch}
 .mqc-dev .mq-dev.ok{align-self:center}
 .mq-dev.asking{flex-direction:row;align-items:center;flex-wrap:nowrap}
@@ -4826,3 +4829,39 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .ls-gio{display:flex;align-items:center;gap:8px;margin-top:10px}.ls-gio .tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-variant-numeric:tabular-nums}
 .prog-card.p1 .sq-wrap{display:none}
 .lesson .inp.qt-gap:not(:disabled){background:var(--card)}
+
+/* Vòng chấm 2 (23/12/2026): màn học. Thanh Bỏ qua / Kiểm tra luôn ở đáy màn, cùng chỗ với thanh nhận xét */
+.card.quiz:has(>.foot){overflow:clip}
+.card.quiz>.foot{position:sticky;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line)}
+.ls-ans0{justify-self:center;margin:0 auto;color:var(--ink2,var(--mute));text-decoration:underline;text-underline-offset:3px}
+p.ls-ans0{font-size:14px;text-decoration:none}
+.helpers{grid-template-columns:minmax(0,1fr)}
+/* Nối cặp: hai ô cùng một số là một cặp */
+.q-body.match:not(.dai)>div{display:grid;grid-auto-rows:1fr}
+.fc.no-pic .fc-pic{display:none}
+.tile.mt-on{background:var(--soft2);gap:10px}
+.tile .mt-so{margin-right:0;background:var(--ink);color:var(--card);font-style:normal;font-weight:700}
+.mt-kq{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mt-kq>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px;padding:12px 14px;border-radius:12px;background:var(--grnT)}
+.mt-kq>li.no{background:var(--badT)}
+.mt-kq>li>span{display:flex;gap:6px;align-items:flex-start;color:var(--grnI)}.mt-kq>li.no>span{color:var(--redI)}.mt-kq svg{flex:none;margin-top:3px}
+.mt-kq>li>.mt-dung{grid-column:1/-1;display:block;color:var(--ink)}
+/* Luyện nhanh: nút Kiểm tra trong tầm tay */
+.dr-chk{display:flex;justify-content:flex-end}
+@media (max-width:759px){
+  .card.quiz>.foot{padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:10px;flex-wrap:nowrap}.card.quiz>.foot .btn[data-act=check],.card.quiz>.foot .btn[data-act=left]{flex:1}
+  .lesson .fc{min-height:0}
+  .dr-chk:has(.b-g){position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:6;margin:0 -4px;padding:8px 4px;background:var(--card)}.dr-chk .btn{width:100%}
+  .tabbar a>span,.tabbar button.tab>span{white-space:nowrap;overflow-wrap:normal;letter-spacing:-.2px}
+  .tabbar:has(>:nth-child(6)) a>span,.tabbar:has(>:nth-child(6)) .tab>span{font-size:10px;letter-spacing:-.35px}
+}
+
+/* Trang chủ, Tiến độ vòng chấm 2 (23/12/2026) */
+.od-w{display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:center;background:var(--acT)}
+.od-w h2{font-size:18px;margin:0}.od-w p{margin:4px 0 2px}.od-w .od-a{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.hz .pg-csel{display:block;max-width:calc(100% - 84px)}.pg-csel select{height:44px;padding:0 34px 0 12px;width:auto;min-width:248px;font-weight:700;max-width:100%;margin:0}
+.acc-all{align-self:flex-start;font-size:14px}.lg-forgot{align-self:flex-start;border:0;background:none;padding:10px 0;font:inherit;font-size:14px;font-weight:600;color:var(--accent-ink,var(--orange));cursor:pointer}.pl-app{font-size:14px;margin:6px 0 0}
+.hz-stair b{white-space:nowrap}.hz-stair li>a b{font-size:14px;padding:2px 7px}
+@media (max-height:820px){.side-course{display:none}}
+@media (max-width:759px){.od-w{grid-template-columns:auto 1fr}.od-w .od-a{grid-column:1/-1;justify-content:stretch}.od-w .od-a .btn{flex:1 1 auto;min-height:44px}
+  .tabbar a>span,.tabbar button.tab>span{white-space:nowrap;letter-spacing:-.02em}.tabbar a,.tabbar button.tab{font-size:10.5px}}

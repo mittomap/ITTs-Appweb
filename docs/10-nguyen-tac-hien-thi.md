@@ -586,3 +586,6 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Một việc một tên (vòng chấm 2): việc tư vấn cho khách chỉ gọi "Tư vấn lộ trình" (menu, nút, liên kết, trang khóa); khách bấm "Chọn lộ trình" cũ cũng vào đúng trang Tư vấn (`A.url.goal`).
 - App đổi lựa chọn của người dùng thì phải nói vì sao và cho giữ lựa chọn cũ: bài kiểm tra khác mức tự chọn thì hiện cả hai mức, đúng bao nhiêu câu thì lên mức trên, hai nút "Theo bài kiểm tra" và "Giữ mức tôi chọn".
 - Đã trả lời ở đâu thì không hỏi lại: Tư vấn đi tới câu chưa trả lời; sửa một câu khi đã đủ thì về thẳng kết quả.
+
+- Mục trong hộp thoại, ngăn kéo mà là đường dẫn thì bấm phải tới trang đó: hộp thoại không được chặn cú bấm của thẻ `a`. Đã có lần cả menu Thêm trên điện thoại bấm không đi đâu.
+- Chọn rồi mới Kiểm tra, ở mọi màn có câu hỏi. Đếm bằng đúng thứ người học thấy trên màn (câu, ô, cặp), không đổi ra phần trăm.

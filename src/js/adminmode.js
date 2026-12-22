@@ -16,6 +16,15 @@
   A.adminToggle = () => (A.SHOW_ADMIN_LINK ? `<details class="adm-menu" data-tour-at="admin"${A.adminMode() ? ' data-on' : ''}><summary class="chip-stat chip-adm" aria-label="Quản trị" title="Quản trị">${A.icon.gear(18)}<span class="chip-adm-l">Quản trị</span></summary><div class="adm-menu-pop card" role="menu"><a class="adm-mi" role="menuitem" href="admin.html">${A.icon.gear(18)}<span>Vào trang quản trị</span></a><button type="button" class="adm-mi" data-admtog role="menuitemcheckbox" aria-checked="${A.adminMode()}" title="Bật để sửa nội dung ngay trên trang học viên">${PEN}<span>Sửa trực tiếp tại giao diện</span><i aria-hidden="true"></i></button></div></details>` : '');
   document.addEventListener('click', (e) => { document.querySelectorAll('.adm-menu[open]').forEach((d) => { if (!d.contains(e.target) || e.target.closest('.adm-mi')) d.open = false; }); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.adm-menu[open]').forEach((d) => { d.open = false; d.querySelector('summary').focus(); }); });
+  /* Dải "Đang xem bản nháp" (23/12/2026): máy của người soạn đang xem app bằng bản nháp, học viên thấy bản khác; không dính, bấm là về bản học viên đang thấy */
+  function draftBar() {
+    if (!A.draftShown || A.adminMode() || window.top !== window || document.getElementById('adm-draft')) return;
+    const b = document.createElement('div'); b.id = 'adm-draft'; b.setAttribute('role', 'status');
+    b.innerHTML = '<span><b>Đang xem bản nháp.</b> Học viên chưa thấy các chỗ bạn vừa sửa.</span><button type="button" data-draftoff>Xem bản học viên đang thấy</button>';
+    document.body.prepend(b);
+    b.querySelector('[data-draftoff]').addEventListener('click', () => { localStorage.setItem('itts-admin-preview', '0'); location.reload(); });
+  }
+  if (document.body) draftBar(); else document.addEventListener('DOMContentLoaded', draftBar);
   const target = () => { const v = A.curView && A.curView(); try { return v && v.edit ? v.edit() : null; } catch (e) { return null; } };
   let open = null, LK = null;
   /* Liên kết hai chiều trang ↔ ngăn soạn (pv.js: ITTS_LINK): bấm chữ trên trang thì ngăn mở đúng ô, focus ô trong ngăn thì trang tô sáng chỗ đó */

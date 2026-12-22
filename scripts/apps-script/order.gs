@@ -5,7 +5,7 @@
 var ORD_TAB = 'Don hang';
 var ORD_HEAD = ['Mã đơn', 'Lúc', 'Người mua', 'Điện thoại', 'Email', 'Nội dung đơn', 'Số tiền', 'Nội dung chuyển khoản', 'Trạng thái', 'Xác nhận lúc', 'Người xác nhận', 'Dữ liệu (app đọc, đừng sửa)'];
 var ORD_ST = { wait: 'Chờ tiền', paid: 'Đã nhận tiền', off: 'Đã hủy' };
-var ORD_ADM = /^(list|paid|off|back)$/;
+var ORD_ADM = /^(list|paid|off|back|lack)$/;
 
 function ordErr(e) { return { ok: false, error: e }; }
 function ordStr(v, n) { return String(v == null ? '' : v).replace(/[<>]/g, '').trim().slice(0, n); }
@@ -19,7 +19,7 @@ function ordSave(o) {
   if (f) sh.getRange(f.getRow(), 1, 1, row.length).setValues([row]); else sh.appendRow(row);
 }
 function ordPub(o) { return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, doneAt: o.doneAt || 0 }; }
-function ordAdm(o) { return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, name: o.name, phone: o.phone, email: o.email, what: o.what, doneAt: o.doneAt || 0, by: o.by || '', said: o.said || 0 }; }
+function ordAdm(o) { return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, name: o.name, phone: o.phone, email: o.email, what: o.what, doneAt: o.doneAt || 0, by: o.by || '', said: o.said || 0, got: +o.got || 0 }; }
 
 /* Gọi từ mentorRoute, đã giữ khóa ghi */
 function ordRoute(p) {
@@ -30,8 +30,10 @@ function ordRoute(p) {
     /* Đơn chờ tiền luôn có đủ trong danh sách; đơn đã xong thì 300 đơn mới nhất */
     if (act === 'list') { var all = ordRows(), cut = all.length - 300; return { ok: true, list: all.filter(function (x, i) { return i >= cut || x.st === 'wait'; }).reverse().map(ordAdm) }; }
     o = ordGet(ordId(p.id)); if (!o) return ordErr('id');
-    if (act === 'paid') { if (o.st === 'paid') return { ok: true, o: ordAdm(o) }; o.st = 'paid'; o.doneAt = now; o.by = ordStr(p.by, 60) || 'Quản trị'; }
+    if (act === 'paid') { if (o.st === 'paid') return { ok: true, o: ordAdm(o) }; o.st = 'paid'; o.got = 0; o.doneAt = now; o.by = ordStr(p.by, 60) || 'Quản trị'; }
     else if (act === 'off') { if (o.st === 'paid') return ordErr('paid'); o.st = 'off'; o.doneAt = now; o.by = ordStr(p.by, 60) || 'Quản trị'; }
+    /* Khách chuyển thiếu: ghi số đã nhận (0 = xóa ghi chú). Đơn đã hủy vẫn giữ số này để nhớ hoàn tiền, hoàn xong thì ghi 0 */
+    else if (act === 'lack') { var got = Math.round(+p.got); if (o.st === 'paid' || !(got >= 0) || got > 100000000) return ordErr('bad'); o.got = got; }
     else { o.st = 'wait'; o.doneAt = 0; o.by = ''; }
     ordSave(o); SpreadsheetApp.flush(); return { ok: true, o: ordAdm(o) };
   }

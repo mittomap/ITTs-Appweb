@@ -13,6 +13,8 @@ window.App = window.App || {};
   A.pageHead = (o) => `<section class="card ph${o.cls ? ' ' + o.cls : ''}"${o.tour ? ` data-tour-at="${o.tour}"` : ''}>${o.lead != null ? o.lead : A.cam(o.mood || 'happy', 52)}<div class="ph-tx">${o.eyebrow ? `<div class="eyebrow">${o.eyebrow}</div>` : ''}<h2 class="ph-t">${o.title}</h2>${o.sub ? (o.sub.startsWith('<p class="keep-h">') ? o.sub.replace('<p class="keep-h">', '<p class="ph-sub keep-h">') : `<p class="ph-sub">${o.sub}</p>`) : ''}</div>${o.aside ? `<div class="ph-aside">${o.aside}</div>` : ''}</section>`;
   /* Khối mở đầu lớn cho các trang chính của học viên (22/12/2026, docs/10 mục "Ấn tượng"): một câu hoặc một con số thật to, MỘT nút đặc màu, bé to đứng ở mép khối.
      Mỗi trang chỉ một khối. o: { k (dòng nhỏ), t (câu to), s (một dòng phụ), mid (chặng đường, vòng %), cta (html nút chính), more (html lối phụ), mood, say (lời bé), tour, art (html thay bé), cls } . Chữ là html đã an toàn */
+  /* Điểm một chữ số lẻ, dấu phẩy: 7, 3,5 */
+  A.num1 = (n) => String(Math.round((+n || 0) * 10) / 10).replace('.', ',');
   A.hz = (o) => `<section class="hz${o.cls ? ' ' + o.cls : ''}"${o.tour ? ` data-tour-at="${o.tour}"` : ''}><div class="hz-tx">${o.k ? `<div class="hz-k">${o.k}</div>` : ''}<h2 class="hz-t">${o.t}</h2>${o.s ? `<p class="hz-s">${o.s}</p>` : ''}${o.mid || ''}${o.cta || o.more ? `<div class="hz-a">${o.cta || ''}${o.more || ''}</div>` : ''}</div><div class="hz-be"${o.beTour ? ` data-tour-at="${o.beTour}"` : ''}>${o.say ? `<p class="hz-say">${o.say}</p>` : ''}${o.art || A.cam(o.mood || 'happy', 180)}</div>${o.wide || ''}</section>`;
   /* Chặng đường từng buổi: mỗi buổi một chấm, đã học thì đặc, buổi kế tiếp to và ghi số. Hơn 40 buổi thì dùng thanh ngang cho đỡ rối */
   A.hzSteps = (S, total, cur, label, hide) => { const n = Math.max(total || 0, S.length), d = S.filter((x) => A.sessionStats(x).done).length, ci = cur ? S.findIndex((x) => x.id === cur.id) : -1;
@@ -33,8 +35,8 @@ window.App = window.App || {};
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('.rd [data-rd]'); if (a && e.detail && matchMedia('(hover:none)').matches && !a.parentNode.matches('.sel,.cur')) { e.preventDefault(); e.stopPropagation(); rdShow(a); } }, true);
   /* Bậc thang tới đầu ra (góc phải khối mở đầu trang Khóa học): mỗi mức một bậc, đầy dần theo số buổi đã học, bé đứng ở mức đang có, cờ ở đích.
      L: [{ t (tên mức), p (0–100, phần đã học để tới mức này), href, tip }]; bậc đầu là mức lúc bắt đầu. at: bậc bé đang đứng */
-  A.hzStair = (L, at, mood) => `<ol class="hz-stair${L.length < 3 ? ' mot' : ''}" style="--n:${L.length}">${L.map((x, i) => { const end = i === L.length - 1, b = `<i style="--p:${x.p}%"></i><b>${A.esc(x.t)}</b>`;
-    return `<li style="--i:${i}" class="${i === at ? 'cur' : ''}${end ? ' dich' : ''}${x.p >= 100 ? ' on' : ''}"><span class="hz-sb">${end ? A.icon.flag(26) : ''}${i === at ? A.cam(mood || 'happy', 120) : ''}</span>${x.href ? `<a href="${x.href}" title="${A.esc(x.tip)}" aria-label="${A.esc(x.t + ' · ' + x.tip)}">${b}</a>` : `<span class="hz-sq">${b}</span>`}</li>`; }).join('')}</ol>`;
+  A.hzStair = (L, at, mood) => `<ol class="hz-stair${L.length < 3 ? ' mot' : ''}" style="--n:${L.length}">${L.map((x, i) => { const end = i === L.length - 1, b = `<i style="--p:${x.p}%"></i><b>${A.esc(x.k || x.t)}</b>`;
+    return `<li style="--i:${i}" class="${i === at ? 'cur' : ''}${end ? ' dich' : ''}${x.p >= 100 ? ' on' : ''}"><span class="hz-sb">${end ? A.icon.flag(26) : ''}${i === at ? A.cam(mood || 'happy', 120) : ''}</span>${x.href ? `<a href="${x.href}" title="${A.esc(x.tip)}" aria-label="${A.esc((x.k || x.t) + ' · ' + x.tip)}">${b}</a>` : `<span class="hz-sq">${b}</span>`}</li>`; }).join('')}</ol>`;
   /* Chia trang dùng chung (docs/10 mục 20) cho mọi danh sách, bảng có thể dài: app học viên, trang quản trị, Cổng Mentor.
      A.pager(id, list, { per, key, admin }) → { rows, html, page, pages }. id: tên danh sách, duy nhất trên trang; key: bộ lọc / ô tìm đang dùng,
      đổi bộ lọc thì về trang 1; admin: nút kiểu trang quản trị; per: số mục mỗi trang (mặc định DISPLAY.perPage / perPageAdmin, sửa ở admin › Cỡ hiển thị).
@@ -86,6 +88,10 @@ window.App = window.App || {};
   A.selfMark = (q) => !!q && (['cards', 'speak', 'write', 'mw', 'pic', 'rd'].includes(q.kind) || (q.kind === 'passage' && !A.qCount(q)));
   /* Số câu trong một hoạt động; nq: nội dung chưa tải về (scripts/chia-goi.js) */
   A.qCount = (q) => (q.kind !== 'passage' ? 1 : q.qs ? q.qs.length : q.nq || 0);
+  /* Ảnh thẻ từ không tải được (mất mạng, máy chủ ảnh nghẽn): bỏ khung ảnh, chữ vẫn học được. Nhớ địa chỉ hỏng để lần vẽ lại không nháy */
+  const HONG = new Set();
+  document.addEventListener('error', (e) => { const m = e.target; if (!m || m.tagName !== 'IMG' || !m.closest('.fc-pic')) return; HONG.add(m.getAttribute('src')); const c = m.closest('.fc'); if (c) c.classList.add('no-pic'); }, true);
+  A.picBad = (u) => HONG.has(u);
   /* Kết quả một phần đếm theo CÂU, một cách tính cho mọi màn: { ok, n: câu đúng / câu có chấm đã làm, pt: điểm lẻ của câu đúng một phần, some: số câu đúng một phần, todo: hoạt động chưa làm, done, total: hoạt động }.
      ps.qn[gi] = [câu đúng, tổng câu] ghi lúc kiểm tra (lesson.js); bài làm trước 22/12/2026 không có thì suy từ ps.res, ps.pt. now: tính lượt đang làm thay cho kết quả đang ghi nhận */
   A.partTally = (p, ps, now) => {

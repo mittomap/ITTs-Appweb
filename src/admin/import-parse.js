@@ -108,7 +108,7 @@
   function rowsToItems(rows) {
     if (!rows.length) return [];
     const hd = rows[0].map(NORM), col = (...names) => hd.findIndex((h) => names.includes(h));
-    const c = { t: col('question template', 'template', 'dang', 'loai', 'type', 'dang bai', 'question type'), id: col('ma', 'id', 'ma cau'), par: col('bai me', 'parent', 'parent id', 'ma bai me'), p: col('cau hoi', 'de', 'question', 'cau hoi de bai', 'yeu cau', 'de bai'), s: col('cau', 'cau cho san', 'cau vi du', 'sentence', 'cau doan chu', 'doan chu', 'cau hoac doan chu'), a: col('dap an', 'answer', 'dap an dung'), acc: col('cach viet khac', 'dap an phu', 'accepted answers'), dist: col('tu gay nhieu', 'distractors'), ex: col('giai thich', 'explanation'), au: col('loi doc', 'audio', 'script'), pa: col('doan', 'doan lien quan', 'paragraph', 'para'), w: col('tu', 'tu vung', 'word'), m: col('nghia', 'meaning') };
+    const c = { t: col('question template', 'template', 'dang cau', 'dang', 'loai', 'type', 'dang bai', 'question type'), id: col('ma', 'id', 'ma cau'), par: col('bai me', 'parent', 'parent id', 'ma bai me'), p: col('cau hoi', 'de', 'question', 'cau hoi de bai', 'yeu cau', 'de bai'), s: col('cau', 'cau cho san', 'cau vi du', 'sentence', 'cau doan chu', 'doan chu', 'cau hoac doan chu'), a: col('dap an', 'answer', 'dap an dung'), acc: col('cach viet khac', 'dap an phu', 'accepted answers'), dist: col('tu gay nhieu', 'distractors'), ex: col('giai thich', 'explanation'), au: col('loi doc', 'audio', 'script'), pa: col('doan', 'doan lien quan', 'paragraph', 'para'), w: col('tu', 'tu vung', 'word'), m: col('nghia', 'meaning') };
     const oc = 'abcdefghijkl'.split('').map((k) => hd.indexOf(k)).filter((i) => i >= 0);
     if (c.p < 0 && c.w < 0 && c.s < 0) return null;
     const out = rows.slice(1).map((r) => {
@@ -184,28 +184,28 @@
   }
   /* File mẫu để nhập hàng loạt (Excel / Google Sheet / CSV): mỗi dòng một câu, các Question template (trừ IMAGE_LABEL) */
   const TEMPLATE_ROWS = [
-    ['Mã', 'Bài mẹ', 'Question template', 'Câu hỏi', 'Câu / đoạn chữ', 'A', 'B', 'C', 'D', 'Đáp án', 'Cách viết khác', 'Từ gây nhiễu', 'Giải thích', 'Lời đọc', 'Đoạn'],
-    ['', '', 'MULTIPLE_CHOICE', 'Chọn nghĩa của từ "Apple"', '', 'Quả táo', 'Quả cam', 'Quả chuối', '', 'A', '', '', 'Apple = quả táo.', '', ''],
-    ['', '', 'MULTI_SELECT', 'Từ nào là động từ?', '', 'run', 'table', 'eat', 'happy', 'A, C', '', '', 'run (chạy), eat (ăn) là động từ.', '', ''],
-    ['', '', 'TRUE_FALSE', 'Đúng hay sai?', 'The sun rises in the west.', '', '', '', '', 'False', '', '', 'Mặt trời mọc ở hướng đông (east).', '', ''],
-    ['', '', 'FILL_BLANK', 'Hoàn thành câu', 'She {{1}} to school every day.', '', '', '', '', 'goes', 'Goes', 'go | going | went', 'Chủ ngữ She, hiện tại đơn → goes.', '', ''],
-    ['', '', 'MATCHING', 'Nối từ với nghĩa', '', 'Book = Quyển sách', 'Pen = Cây bút', 'Bag = Cái cặp', 'Desk = Cái bàn', '', '', '', 'Đồ dùng học tập.', '', ''],
-    ['', '', 'REORDER', 'Sắp xếp thành câu đúng', '', '', '', '', '', 'I / like / coffee', '', 'am', 'Chủ ngữ + động từ + tân ngữ.', '', ''],
-    ['', '', 'OPEN_ENDED', 'Dịch sang tiếng Anh: "Tôi đang học bài"', '', '', '', '', '', 'I am studying', "I'm studying | I am learning", '', 'Hiện tại tiếp diễn: am + V-ing.', '', ''],
-    ['', '', 'DROPDOWN', 'Chọn từ đúng', 'He has lived here {{1}} 2020.', '', '', '', '', 'since', '', 'for | in', 'since + mốc thời gian.', '', ''],
-    ['', '', 'HOT_TEXT', 'Chạm vào từ sai ngữ pháp', 'They [[was]] very happy yesterday.', '', '', '', '', '', '', '', 'They đi với were.', '', ''],
-    ['', '', 'CATEGORIZE', 'Xếp từ vào đúng nhóm', '', 'Danh từ: cat | table', 'Động từ: run | eat', '', '', '', '', '', 'Danh từ chỉ vật, động từ chỉ hành động.', '', ''],
-    ['', '', 'AUDIO_RESPONSE', 'Đọc to câu sau', 'How are you today?', '', '', '', '', '', '', '', '', '', ''],
-    ['', '', 'TRUE_FALSE_NOT_GIVEN', 'Mệnh đề này đúng, sai hay không có thông tin?', 'The library opens on Sundays.', '', '', '', '', 'Not Given', '', '', 'Bài không nói tới Chủ nhật.', '', ''],
-    ['', '', 'LIST_MATCHING', 'Ghép mỗi người với việc họ thích', 'Lan\nMinh', 'reading at home', 'playing sport', 'cooking', '', 'B; A', '', '', 'Lan chơi cầu lông, Minh đọc truyện.', '', ''],
-    ['', '', 'TABLE_COMPLETION', 'Hoàn thành bảng', '# Day | Time\nMonday | {{1}}\n{{2}} | 9 a.m.', 'bảng', '', '', '', '8 a.m.; Tuesday', 'eight a.m.', '', 'Thứ Hai 8 giờ, thứ Ba 9 giờ.', '', ''],
-    ['', '', 'SENTENCE_ORDERING', 'Sắp xếp các câu thành đoạn văn', 'Nam got up late today.', '', '', '', '', 'So he missed the bus. / Then he called a taxi. / In the end, he got to work on time.', '', '', 'So, Then, In the end cho biết thứ tự.', '', ''],
-    ['', '', 'MULTI_WRITING', 'Trả lời nhóm chat', 'You are a new member of a book club.', 'Anna | What do you like to read? | 30 | 40 | I like reading short stories because they are easy to finish.', '', '', '', '', '', '', '', '', ''],
-    ['', '', 'DESCRIBE_PICTURE', 'Tả bức tranh', 'Describe this picture.', 'office', '', '', '', 'In this picture, a woman is talking on the phone at her desk.', '45 | 30', '', '', '', ''],
-    ['', '', 'READ_ALOUD', 'Đọc to đoạn văn', 'Welcome to the City Museum. The tour will begin in ten minutes.', '', '', '', '', '', '', '', '', '', ''],
-    ['bai1', '', 'PASSAGE', 'Đọc bài rồi trả lời các câu hỏi', 'Lan lives in Hanoi. She works in a bank.\nEvery morning she takes the bus to work.', '', '', '', '', '', '', '', '', '', ''],
-    ['', 'bai1', 'MULTIPLE_CHOICE', 'Where does Lan work?', '', 'In a school', 'In a bank', 'In a hospital', '', 'B', '', '', '"She works in a bank."', '', '1'],
-    ['', 'bai1', 'TRUE_FALSE', 'Lan drives to work.', '', '', '', '', '', 'False', '', '', '"she takes the bus to work".', '', '2']
+    ['Mã', 'Bài mẹ', 'Dạng câu', 'Câu hỏi', 'Câu / đoạn chữ', 'A', 'B', 'C', 'D', 'Đáp án', 'Cách viết khác', 'Từ gây nhiễu', 'Giải thích', 'Lời đọc', 'Đoạn'],
+    ['', '', 'Trắc nghiệm', 'Chọn nghĩa của từ "Apple"', '', 'Quả táo', 'Quả cam', 'Quả chuối', '', 'A', '', '', 'Apple = quả táo.', '', ''],
+    ['', '', 'Chọn nhiều đáp án', 'Từ nào là động từ?', '', 'run', 'table', 'eat', 'happy', 'A, C', '', '', 'run (chạy), eat (ăn) là động từ.', '', ''],
+    ['', '', 'Đúng sai', 'Đúng hay sai?', 'The sun rises in the west.', '', '', '', '', 'False', '', '', 'Mặt trời mọc ở hướng đông (east).', '', ''],
+    ['', '', 'Điền từ', 'Hoàn thành câu', 'She {{1}} to school every day.', '', '', '', '', 'goes', 'Goes', 'go | going | went', 'Chủ ngữ She, hiện tại đơn → goes.', '', ''],
+    ['', '', 'Nối cặp', 'Nối từ với nghĩa', '', 'Book = Quyển sách', 'Pen = Cây bút', 'Bag = Cái cặp', 'Desk = Cái bàn', '', '', '', 'Đồ dùng học tập.', '', ''],
+    ['', '', 'Sắp xếp câu', 'Sắp xếp thành câu đúng', '', '', '', '', '', 'I / like / coffee', '', 'am', 'Chủ ngữ + động từ + tân ngữ.', '', ''],
+    ['', '', 'Tự luận ngắn', 'Dịch sang tiếng Anh: "Tôi đang học bài"', '', '', '', '', '', 'I am studying', "I'm studying | I am learning", '', 'Hiện tại tiếp diễn: am + V-ing.', '', ''],
+    ['', '', 'Chọn từ thả xuống', 'Chọn từ đúng', 'He has lived here {{1}} 2020.', '', '', '', '', 'since', '', 'for | in', 'since + mốc thời gian.', '', ''],
+    ['', '', 'Chạm chọn từ', 'Chạm vào từ sai ngữ pháp', 'They [[was]] very happy yesterday.', '', '', '', '', '', '', '', 'They đi với were.', '', ''],
+    ['', '', 'Phân loại', 'Xếp từ vào đúng nhóm', '', 'Danh từ: cat | table', 'Động từ: run | eat', '', '', '', '', '', 'Danh từ chỉ vật, động từ chỉ hành động.', '', ''],
+    ['', '', 'Đọc to', 'Đọc to câu sau', 'How are you today?', '', '', '', '', '', '', '', '', '', ''],
+    ['', '', 'Đúng sai không có', 'Mệnh đề này đúng, sai hay không có thông tin?', 'The library opens on Sundays.', '', '', '', '', 'Not Given', '', '', 'Bài không nói tới Chủ nhật.', '', ''],
+    ['', '', 'Ghép với danh sách', 'Ghép mỗi người với việc họ thích', 'Lan\nMinh', 'reading at home', 'playing sport', 'cooking', '', 'B; A', '', '', 'Lan chơi cầu lông, Minh đọc truyện.', '', ''],
+    ['', '', 'Điền bảng', 'Hoàn thành bảng', '# Day | Time\nMonday | {{1}}\n{{2}} | 9 a.m.', 'bảng', '', '', '', '8 a.m.; Tuesday', 'eight a.m.', '', 'Thứ Hai 8 giờ, thứ Ba 9 giờ.', '', ''],
+    ['', '', 'Sắp xếp đoạn văn', 'Sắp xếp các câu thành đoạn văn', 'Nam got up late today.', '', '', '', '', 'So he missed the bus. / Then he called a taxi. / In the end, he got to work on time.', '', '', 'So, Then, In the end cho biết thứ tự.', '', ''],
+    ['', '', 'Viết nhiều ô', 'Trả lời nhóm chat', 'You are a new member of a book club.', 'Anna | What do you like to read? | 30 | 40 | I like reading short stories because they are easy to finish.', '', '', '', '', '', '', '', '', ''],
+    ['', '', 'Tả tranh', 'Tả bức tranh', 'Describe this picture.', 'office', '', '', '', 'In this picture, a woman is talking on the phone at her desk.', '45 | 30', '', '', '', ''],
+    ['', '', 'Đọc đoạn văn', 'Đọc to đoạn văn', 'Welcome to the City Museum. The tour will begin in ten minutes.', '', '', '', '', '', '', '', '', '', ''],
+    ['bai1', '', 'Bài đọc nghe', 'Đọc bài rồi trả lời các câu hỏi', 'Lan lives in Hanoi. She works in a bank.\nEvery morning she takes the bus to work.', '', '', '', '', '', '', '', '', '', ''],
+    ['', 'bai1', 'Trắc nghiệm', 'Where does Lan work?', '', 'In a school', 'In a bank', 'In a hospital', '', 'B', '', '', '"She works in a bank."', '', '1'],
+    ['', 'bai1', 'Đúng sai', 'Lan drives to work.', '', '', '', '', '', 'False', '', '', '"she takes the bus to work".', '', '2']
   ];
   const csvCell = (v) => (/[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v));
   const TEMPLATE_CSV = TEMPLATE_ROWS.map((r) => r.map((x) => csvCell(String(x).replace(/\\n/g, '\n'))).join(',')).join('\r\n');
