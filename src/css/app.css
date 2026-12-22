@@ -4011,3 +4011,4 @@ a.ws-chip{text-decoration:none}
 .ws-sub{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-top:1px solid var(--line)}.ws-sub:first-of-type{border-top:0}
 .acc-card .acc-top{flex-wrap:nowrap}
 .mq-off>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink2);padding:6px 0}.mq-off[open]>summary{margin-bottom:10px}
+.pf-sec>summary{list-style:none}.pf-sec>summary::-webkit-details-marker{display:none}.pf-sec>summary>svg:last-child{transition:transform .15s}.pf-sec[open]>summary>svg:last-child{transform:rotate(90deg)}.pf-body{padding:14px 4px 10px}

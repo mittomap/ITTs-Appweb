@@ -6,7 +6,7 @@
   /* Bộ đếm: mặc định không tích, chỉ nhớ riêng từng đề */
   const timerMap = () => { try { return JSON.parse(localStorage.getItem('itts-timer-per') || '{}'); } catch (e) { return {}; } };
   /* Kỳ thi mặc định: kỳ thi của khóa đang học */
-  const mainExam = () => A.startExam();
+  const mainExam = () => A.pickExam();
   let keep = null; /* mở đề Tổng hợp rồi quay lại: giữ bộ lọc đang chọn (một lần) */
   A.views.practice = () => {
     let filter = keep ? keep.filter : 'all', ex = keep ? keep.ex : mainExam(); keep = null; const openG = new Set(); /* khóa đang mở hết đề */
@@ -47,7 +47,7 @@
         <div class="grp-flow">${GRP.map((g) => group(g.title, g.sub, g.list, g.id)).join('')}</div>
         ${!list.length ? `<div class="card empty">${cam('think', 72)}<p>Chưa có đề ${esc(ex)} cho kỹ năng này.</p></div>` : ''}`;
       },
-      onClick(b) { if (b.dataset.allg) { const g = b.dataset.allg; if (openG.has(g)) openG.delete(g); else openG.add(g); return true; } if (b.dataset.ex) { ex = b.dataset.ex; return true; } if (b.dataset.filter) { filter = b.dataset.filter; return true; } if (b.dataset.start) { const T0 = A.PRACTICE.find((x) => x.id === b.dataset.start); if (T0 && T0.skill === 'mixed') keep = { filter, ex }; location.hash = A.url.exam(b.dataset.start, !tOn(b.dataset.start)); } },
+      onClick(b) { if (b.dataset.allg) { const g = b.dataset.allg; if (openG.has(g)) openG.delete(g); else openG.add(g); return true; } if (b.dataset.ex) { ex = b.dataset.ex; A.pickExam(ex); return true; } if (b.dataset.filter) { filter = b.dataset.filter; return true; } if (b.dataset.start) { const T0 = A.PRACTICE.find((x) => x.id === b.dataset.start); if (T0 && T0.skill === 'mixed') keep = { filter, ex }; location.hash = A.url.exam(b.dataset.start, !tOn(b.dataset.start)); } },
       onChange(e) { const id = e.target.dataset && e.target.dataset.timer; if (id) { if (e.target.checked) per[id] = 1; else delete per[id]; localStorage.setItem('itts-timer-per', JSON.stringify(per)); } }
     };
   };
