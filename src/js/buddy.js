@@ -145,7 +145,7 @@
   /* Phong cách bé áp cho toàn trang: html[data-bd] đổi màu nhấn (nút chính, mục đang chọn, liên kết, khung chào).
      Học viên tắt được ở Hồ sơ > Giao diện (profile.bdTheme = 'brand' giữ màu chuẩn The Tutors). */
   /* Bộ màu nhấn tính từ 1 màu (BUDDIES.*.accent, sửa ở admin; trống thì dùng color). Tự chỉnh đậm/nhạt để luôn đạt AA:
-     ac: nền nút chính, chữ trắng >= 4.5:1; acI: chữ trên nền nhạt acT >= 4.5:1; dI: chữ ở chế độ tối trên nền thẻ #1E2128 >= 4.5:1. */
+     ac: nền nút chính, chữ trắng >= 4.5:1; acI: chữ trên nền nhạt acT >= 4.5:1. */
   const hex = (c) => { c = String(c || '').trim(); if (/^#[0-9a-f]{3}$/i.test(c)) c = '#' + c[1] + c[1] + c[2] + c[2] + c[3] + c[3]; return /^#[0-9a-f]{6}$/i.test(c) ? [1, 3, 5].map((i) => parseInt(c.substr(i, 2), 16)) : null; };
   const toHex = (r) => '#' + r.map((x) => Math.round(Math.max(0, Math.min(255, x))).toString(16).padStart(2, '0')).join('').toUpperCase();
   const mix = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
@@ -153,15 +153,15 @@
   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
   const toward = (c, to, bg, min) => { let t = 0, r = c; while (ratio(r, bg) < min && t < 1) { t += 0.04; r = mix(c, to, t); } return r; };
   A.accentSet = (color) => {
-    const base = hex(color) || [225, 29, 42], W = [255, 255, 255], K = [0, 0, 0], CARD = [30, 33, 40];
-    const ac = toward(base, K, W, 4.6), acT = mix(base, W, 0.9), acI = toward(mix(ac, K, 0.12), K, acT, 4.8), dI = toward(mix(base, W, 0.35), W, CARD, 5);
-    return { ac: toHex(ac), acD: toHex(mix(ac, K, 0.25)), acT: toHex(acT), acI: toHex(acI), dI: toHex(dI), ratio: Math.round(Math.min(ratio(ac, W), ratio(acI, acT)) * 10) / 10, adjusted: toHex(ac) !== toHex(base) };
+    const base = hex(color) || [225, 29, 42], W = [255, 255, 255], K = [0, 0, 0];
+    const ac = toward(base, K, W, 4.6), acT = mix(base, W, 0.9), acI = toward(mix(ac, K, 0.12), K, acT, 4.8);
+    return { ac: toHex(ac), acD: toHex(mix(ac, K, 0.25)), acT: toHex(acT), acI: toHex(acI), ratio: Math.round(Math.min(ratio(ac, W), ratio(acI, acT)) * 10) / 10, adjusted: toHex(ac) !== toHex(base) };
   };
   A.applyBuddyTheme = () => {
     const h = document.documentElement, B = A.BUDDIES[A.buddy()] || {}, on = ((store.get().profile || {}).bdTheme !== 'brand');
     h.dataset.bd = A.buddy(); h.dataset.bdt = on ? 'on' : 'off';
     const S = A.accentSet(B.accent || B.color), st = h.style;
-    [['--bac', S.ac], ['--bacD', S.acD], ['--bacT', S.acT], ['--bacI', S.acI], ['--bacDI', S.dI]].forEach(([k, v]) => st.setProperty(k, v));
+    [['--bac', S.ac], ['--bacD', S.acD], ['--bacT', S.acT], ['--bacI', S.acI]].forEach(([k, v]) => st.setProperty(k, v));
   };
   try { A.applyBuddyTheme(); } catch (e) { /* chưa có store */ }
   A.buddyInfo = (id) => A.BUDDIES[id || A.buddy()];

@@ -458,3 +458,9 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Bài đang làm không bấm giờ thì tự lưu, thẻ đề ghi "Đang làm n/N" và nút "Làm tiếp"; không hỏi khi thoát.
 - Biểu mẫu báo lỗi thì đưa con trỏ tới ô sai đầu tiên. Đã biết tên, số điện thoại, kỳ thi thì điền sẵn.
 - Tài khoản thử ghi trong khung đăng nhập là nút bấm là vào.
+
+## 44. Luôn nền sáng (anh 22/12/2026: "mặc định nền sáng toàn bộ, ko có dùng nền tối")
+- App, admin, Cổng Mentor, web giới thiệu, landing không theo chế độ tối của máy, không có nút chọn nền tối. Không viết lại `[data-theme=dark]` hay `prefers-color-scheme`.
+- Trang HTML mới phải có `<meta name="color-scheme" content="only light">`, `<meta name="darkreader-lock">`, `theme-color` màu sáng; CSS gốc có `color-scheme:only light` (ô nhập, thanh cuộn cũng sáng, trình duyệt không tự làm tối).
+- Vùng tối có chủ ý (khung video, khung gọi Zoom, lớp phủ sau hộp thoại, chân trang web) thì giữ.
+- Kiểm: `scripts/sang-test.js` (smoke gọi sẵn), máy giả lập chế độ tối.

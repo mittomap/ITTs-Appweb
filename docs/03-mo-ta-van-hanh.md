@@ -217,7 +217,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 
 | Trường | Ý nghĩa |
 |---|---|
-| `profile` | `name`, `goals` (mục tiêu theo kỳ thi `{ VSTEP: { v, by } }`, đọc qua `A.targetField`), `target` (ô cũ), `examDate`, `dailyGoal`, `theme` |
+| `profile` | `name`, `goals` (mục tiêu theo kỳ thi `{ VSTEP: { v, by } }`, đọc qua `A.targetField`), `target` (ô cũ), `examDate`, `dailyGoal` (ô `theme` cũ còn trên máy thì bỏ qua) |
 | `course`, `lastLesson` | Khóa đang học, buổi học gần nhất |
 | `xp`, `activity` | Tổng XP, XP theo ngày `{ 'YYYY-MM-DD': n }` (dùng tính streak) |
 | `streakShield` | Số khiên giữ chuỗi |
