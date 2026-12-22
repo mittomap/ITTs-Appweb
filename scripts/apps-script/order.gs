@@ -1,0 +1,50 @@
+/* Luồng [bán]: đơn chuyển khoản qua QR (anh chốt 22/12/2026). Học viên quét QR ở trang thanh toán, app gửi đơn về đây (trạng thái Chờ tiền);
+   nhân viên xem sao kê, bấm "Đã nhận tiền" ở admin › Bán hàng › Đơn chuyển khoản; app của học viên hỏi lại định kỳ, thấy Đã nhận thì tự mở quyền lợi.
+   mentorRoute (mentor.gs) rẽ action mentor_ord_... sang ordRoute. Một tab Sheet "Don hang". Mật khẩu quản trị = MENTOR_KEY (như afi.gs).
+   Học viên đọc đơn của mình bằng mã đơn + tok (chuỗi ngẫu nhiên app tạo lúc gửi; máy chủ chỉ giữ bản băm). Không giữ số thẻ, không gọi ngân hàng. */
+var ORD_TAB = 'Don hang';
+var ORD_HEAD = ['Mã đơn', 'Lúc', 'Người mua', 'Điện thoại', 'Email', 'Nội dung đơn', 'Số tiền', 'Nội dung chuyển khoản', 'Trạng thái', 'Xác nhận lúc', 'Người xác nhận', 'Dữ liệu (app đọc, đừng sửa)'];
+var ORD_ST = { wait: 'Chờ tiền', paid: 'Đã nhận tiền', off: 'Đã hủy' };
+var ORD_ADM = /^(list|paid|off|back)$/;
+
+function ordErr(e) { return { ok: false, error: e }; }
+function ordStr(v, n) { return String(v == null ? '' : v).replace(/[<>]/g, '').trim().slice(0, n); }
+function ordId(v) { v = String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return /^[A-Z0-9]{4,12}$/.test(v) ? v : ''; }
+function ordTok(v) { v = String(v || ''); return /^[A-Za-z0-9]{24,64}$/.test(v) ? v : ''; }
+function ordRows() { return mqRows(mqTab(ORD_TAB, ORD_HEAD), ORD_HEAD.length); }
+function ordGet(id) { return ordRows().filter(function (o) { return o.id === id; })[0]; }
+function ordRow(o) { return [o.id, mqTime(o.at), mqTxt(o.name), o.phone ? "'" + o.phone : '', mqTxt(o.email), mqTxt(o.what), o.total, mqTxt(o.ref), ORD_ST[o.st] || o.st, mqTime(o.doneAt), mqTxt(o.by), JSON.stringify(o)]; }
+function ordSave(o) {
+  var sh = mqTab(ORD_TAB, ORD_HEAD), row = ordRow(o), f = sh.getRange('A:A').createTextFinder(o.id).matchEntireCell(true).findNext();
+  if (f) sh.getRange(f.getRow(), 1, 1, row.length).setValues([row]); else sh.appendRow(row);
+}
+function ordPub(o) { return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, doneAt: o.doneAt || 0 }; }
+function ordAdm(o) { return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, name: o.name, phone: o.phone, email: o.email, what: o.what, doneAt: o.doneAt || 0, by: o.by || '' }; }
+
+/* Gọi từ mentorRoute, đã giữ khóa ghi */
+function ordRoute(p) {
+  var act = String(p.action || '').replace(/^mentor_ord_/, ''), now = Date.now(), o;
+  if (act === 'ping') return { ok: true, ord: 1 };
+  if (ORD_ADM.test(act)) {
+    if (!(typeof afiAdminOk === 'function' ? afiAdminOk(p.key) : (mqProp('MENTOR_KEY').length >= 8 && String(p.key || '') === mqProp('MENTOR_KEY')))) { Utilities.sleep(1200); return ordErr('key'); }
+    if (act === 'list') return { ok: true, list: ordRows().slice(-300).reverse().map(ordAdm) };
+    o = ordGet(ordId(p.id)); if (!o) return ordErr('id');
+    if (act === 'paid') { if (o.st === 'paid') return { ok: true, o: ordAdm(o) }; o.st = 'paid'; o.doneAt = now; o.by = ordStr(p.by, 60) || 'Quản trị'; }
+    else if (act === 'off') { if (o.st === 'paid') return ordErr('paid'); o.st = 'off'; o.doneAt = now; o.by = ordStr(p.by, 60) || 'Quản trị'; }
+    else { o.st = 'wait'; o.doneAt = 0; o.by = ''; }
+    ordSave(o); SpreadsheetApp.flush(); return { ok: true, o: ordAdm(o) };
+  }
+  var id = ordId(p.id), tok = ordTok(p.tok); if (!id || !tok) return ordErr('id');
+  o = ordGet(id);
+  if (act === 'new') {
+    if (o) return o.h === mqHash('ord|' + tok) ? { ok: true, o: ordPub(o) } : ordErr('id');
+    /* Chặn gửi dồn: mỗi số điện thoại tối đa 20 đơn chờ */
+    var phone = ordStr(p.phone, 15).replace(/\D/g, ''), total = Math.round(+p.total);
+    if (!/^0\d{9}$/.test(phone) || !(total > 0) || total > 100000000) return ordErr('bad');
+    if (ordRows().filter(function (x) { return x.phone === phone && x.st === 'wait'; }).length >= 20) return ordErr('many');
+    o = { id: id, h: mqHash('ord|' + tok), at: now, st: 'wait', total: total, ref: ordStr(p.ref, 40), name: ordStr(p.name, 80), phone: phone, email: ordStr(p.email, 120), what: ordStr(p.what, 400) };
+    ordSave(o); SpreadsheetApp.flush(); return { ok: true, o: ordPub(o) };
+  }
+  if (act === 'get') return o && o.h === mqHash('ord|' + tok) ? { ok: true, o: ordPub(o) } : ordErr('id');
+  return ordErr('action');
+}

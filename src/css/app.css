@@ -810,7 +810,7 @@ button.ses-h:hover{background:var(--soft2)}
 .course-card:hover .price .btn{background:var(--red);color:#fff}
 .price.big .btn{background:var(--redT);color:var(--redI);box-shadow:none;border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
 .price.big .btn:hover{background:var(--red);color:#fff}
-.price.big{background:var(--card);border:1.5px dashed color-mix(in srgb,var(--red) 45%,transparent)}
+.price.big{background:var(--soft2,var(--bg));border:0} /* không viền màu để nhấn (docs/10), dùng nền nhạt */
 .pr-tag{background:var(--redT);color:var(--redI)}
 .price.big b{white-space:nowrap;font-size:22px}.price.big .pr-l>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
 /* giá: không dùng nhãn đỏ đặc */
@@ -2449,6 +2449,12 @@ button.tt-card:hover{border-color:var(--line2)}
 .course-card.mini h3{font-size:19px;white-space:normal}
 .course-card.mini .c-prog{margin-top:4px}
 .course-card.mini .c-go{margin-top:2px}
+.course-card.g-own1{max-width:620px;cursor:default}
+.g-own-st{display:flex;flex-direction:column;gap:6px}
+.g-own-st .gl-ci{min-height:46px;padding:8px 12px}
+.g-own-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:4px}
+.g-own-acts .btn{flex:0 0 auto}
+@media (max-width:520px){.g-own-acts .btn{flex:1 1 100%}}
 .course-card.mini p{font-size:13px;line-height:1.45;margin:0}
 .course-card.offer{background:linear-gradient(180deg,var(--redT),var(--card) 70%);box-shadow:none}
 .course-card.offer .c-cover{filter:saturate(.75);opacity:.85}
@@ -3361,6 +3367,11 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 .g-price{display:flex;align-items:baseline;gap:8px}
 .g-price b{font-size:20px;color:var(--redI)}
 .g-price s{color:var(--mute);font-size:14px}
+.g-mo{align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+@media (max-width:520px){.g-mo{grid-template-columns:1fr 1fr}.g-mo-i .g-price b{font-size:17px}}
+.g-mo-i{gap:4px;color:inherit;text-decoration:none;min-width:0}
+.g-mo-i .g-price{flex-wrap:wrap;gap:0 8px}
+@media (hover:hover){.g-mo-i:hover{background:var(--soft,#f7f4f2)}}
 .g-note{margin:0;font-size:13.5px}
 .g-foot{display:flex;flex-direction:column;gap:6px}
 .g-foot p{margin:0;font-size:14.5px}

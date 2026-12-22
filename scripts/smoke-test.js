@@ -174,7 +174,13 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     /* trang Khóa học nhớ tab đang xem (tour vừa chuyển tab): về tab Đã sở hữu */
     await p.evaluate(() => { const b = document.querySelector('[data-ctab="own"]'); if (b) b.click(); }); await p.waitForTimeout(300);
     const up = await p.evaluate(() => { const U = window.App.upsell(); return U && { id: U.c.id, want: window.App.money(U.quote.price), credit: U.quote.credit, early: U.quote.early, mini: document.querySelectorAll('.course-card.mini.owned').length, card: !!document.querySelector(`.course-card.offer [data-checkout="${U.c.id}"]`)}; });
-    check(up && up.card && up.mini > 0 && (up.credit > 0 || up.early), `${vp.width}px nâng lên Trọn bộ: khóa đã sở hữu thu gọn + thẻ nâng cấp từ ${up ? up.id : '(không có)'}, ${up && up.early ? 'Early bird giá người mới' : 'trừ ' + (up ? up.credit : 0)}`);
+    /* Bán theo tháng (22/12/2026, GOAL.mOn): không còn thẻ nâng lên Trọn bộ; tab Mục tiêu của tôi là thẻ mục tiêu theo kỳ thi, nút Gia hạn thêm tháng mở Mua thêm với gói tháng */
+    const MOx = await p.evaluate(() => !!(window.App.monthsOn && window.App.monthsOn()));
+    if (MOx) { const g = await p.evaluate(async () => { const o = { card: document.querySelectorAll('.g-own1').length, offer: document.querySelectorAll('.course-card.offer').length, more: !!document.querySelector('.g-own1 [data-tour-at="goal-more"]') };
+        document.querySelector('.g-own1 [data-renew]').click(); await new Promise((r) => setTimeout(r, 500)); o.mo = [...document.querySelectorAll('.sh-list input[name="sh-app"]')].filter((x) => /^mo:/.test(x.value)).length; o.seg = document.querySelectorAll('.sh-for .sh-seg button').length; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return o; });
+      await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+      check(g.card > 0 && !g.offer && g.more && g.mo >= 3, `${vp.width}px bán theo tháng: tab Mục tiêu của tôi có thẻ mục tiêu, không còn thẻ Trọn bộ, Gia hạn thêm tháng mở gói tháng (${JSON.stringify(g)})`); }
+    else check(up && up.card && up.mini > 0 && (up.credit > 0 || up.early), `${vp.width}px nâng lên Trọn bộ: khóa đã sở hữu thu gọn + thẻ nâng cấp từ ${up ? up.id : '(không có)'}, ${up && up.early ? 'Early bird giá người mới' : 'trừ ' + (up ? up.credit : 0)}`);
     /* Trang Khóa học chỉ bán theo mục tiêu (22/12/2026): tab Đã sở hữu + Theo mục tiêu, thanh trượt giờ/ngày, danh sách từng khóa thu gọn */
     const mp = await p.evaluate(async () => { const w = () => new Promise((r) => setTimeout(r, 400)), o = {};
       o.tabs = [...document.querySelectorAll('[data-ctab]')].map((b) => b.dataset.ctab).join(',');
@@ -183,7 +189,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       const r = document.querySelector('#gl-r-hpd'); o.slider = !!r;
       if (r) { r.value = String(+r.max); r.dispatchEvent(new Event('input', { bubbles: true })); r.dispatchEvent(new Event('change', { bubbles: true })); await w(); o.focus = document.activeElement && document.activeElement.id === 'gl-r-hpd'; }
       o.rows = document.querySelectorAll('.gl-all .gl-ci').length; o.buy = !!document.querySelector('.gl-buy [data-gbuy], [data-gbuy]');
-      document.querySelector('[data-ctab="own"]').click(); await w(); o.back = !!document.querySelector('.course-card.offer'); return o; });
+      document.querySelector('[data-ctab="own"]').click(); await w(); o.back = !!document.querySelector('.course-card.offer, .g-own1'); return o; });
     check(mp.tabs === 'own,goal' && !mp.old && mp.slider && mp.focus && mp.rows >= 4 && mp.back, `${vp.width}px trang Khóa học: 2 tab, không còn bản đồ tuyến, thanh trượt giờ/ngày giữ tiêu điểm, danh sách từng khóa, quay lại tab Đã sở hữu (${JSON.stringify(mp)})`);
     if (up && up.card) {
       await p.click('.course-card.offer [data-checkout]'); await p.waitForTimeout(400);

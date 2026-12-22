@@ -46,6 +46,8 @@
     def = def || FILL0[k];
     /* 22/12/2026: kỳ thi, giá theo kỳ thi thêm sau (TOEIC): bản đã lưu thiếu thì lấy bản gốc, giữ mọi giá trị đã sửa */
     if ((k === 'EXAMS' || k === 'PATHS' || k === 'LEVEL_COLORS') && isO(v) && isO(FILLP[k])) { v = Object.assign(clone(FILLP[k]), clone(v)); if (k === 'EXAMS') Object.keys(v).forEach((e) => { if (isO(v[e]) && v[e].on == null) v[e].on = true; }); return v; }
+    /* 22/12/2026: anh chốt chuyển khoản QR; bản đã lưu trước đó (chưa có qrLive) còn bật ví chưa nối cổng thì tắt */
+    if (k === 'PAYMENT' && isO(v) && v.qrLive === undefined && Array.isArray(v.methods)) v = Object.assign(clone(v), { methods: v.methods.map((m) => (m && ['momo', 'zalopay', 'vnpay'].includes(m.id) ? Object.assign({}, m, { on: false }) : m)) });
     if (k === 'COURSE_MAP' && isO(v) && v.examOrder === 'VSTEP, APTIS') v = Object.assign(clone(v), { examOrder: def.examOrder });
     /* Anh bỏ các kiểu sơ đồ lộ trình 22/12/2026: nháp cũ còn ô kiểu trang, đang duyệt, lời khuyên, khóa sắp có thì bỏ đi */
     if (k === 'COURSE_MAP' && isO(v)) { v = clone(v); ['style', 'review', 'styleNames', 'startTip', 'lvTip', 'soon'].forEach((x) => delete v[x]); }
@@ -69,7 +71,7 @@
     if (k === 'APP_PLANS' && isA(v) && isA(def) && !v.some((p) => p && p.bundle)) { const by = {}; v.forEach((p) => { if (p && p.id) by[p.id] = p; }); return clone(def).map((p) => (by[p.id] && !p.bundle && +by[p.id].price > 0 ? Object.assign(p, { price: +by[p.id].price }) : p)); }
     /* Tour đã lưu trong admin: thêm các bước của tính năng mới (A.TOUR_NEW, A.ADMIN_TOUR_NEW) mà bản đã lưu chưa có, chèn đúng chỗ như bản gốc */
     if ((k === 'TOUR' || k === 'ADMIN_TOUR') && isA(v) && isA(def)) {
-      const NEW = (k === 'TOUR' ? A.TOUR_NEW : A.ADMIN_TOUR_NEW) || [], id = (s) => (s && (s.page || '') + ':' + (s.sel || s.at)) || '', out = clone(v).map((x) => (x && x.at === 'mentor-go' ? Object.assign(x, { at: 'home-mentor' }) : x)) /* 22/12/2026: nút Hỏi Mentor ở ô Mentor đã bỏ, bước tour cũ chỉ vào dòng Mentor Trang chủ */, has = new Set(out.map(id));
+      const NEW = (k === 'TOUR' ? A.TOUR_NEW : A.ADMIN_TOUR_NEW) || [], id = (s) => (s && (s.page || '') + ':' + (s.sel || s.at)) || '', out = clone(v).map((x) => (x && x.at === 'mentor-go' ? Object.assign(x, { at: 'home-mentor' }) : x && k === 'TOUR' && x.page === 'courses' && ['upsell', 'owned', 'ctabs'].includes(x.at) && /Trọn bộ|Đã sở hữu|Mỗi thẻ là một khóa/.test(x.text || '') ? clone(def.find((y) => y && y.page === 'courses' && y.at === (x.at === 'upsell' ? 'goal-more' : x.at)) || x) : x)) /* 22/12/2026: bán theo tháng, tab Mục tiêu của tôi thay thẻ nâng lên Trọn bộ */ /* 22/12/2026: nút Hỏi Mentor ở ô Mentor đã bỏ, bước tour cũ chỉ vào dòng Mentor Trang chủ */, has = new Set(out.map(id));
       def.forEach((s, i) => { if (!s || has.has(id(s)) || !(NEW.includes(s.page) || NEW.includes(id(s)))) return; const prev = def.slice(0, i).reverse().find((x) => has.has(id(x))), at = prev ? out.findIndex((x) => id(x) === id(prev)) + 1 : out.length; out.splice(at, 0, clone(s)); has.add(id(s)); });
       /* 16/12/2026: bước tour học viên đã lưu còn chữ Zoom, giờ trực… mà bản gốc đã bỏ thì lấy chữ bản gốc */
       /* 16/12/2026: admin không điều hành lượt nữa (gộp mục Mentor): bỏ bước cũ trỏ vào chỗ không còn, lấy lại chữ bản gốc cho bước đã đổi nghĩa */

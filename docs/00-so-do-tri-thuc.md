@@ -43,7 +43,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | `src/js/views/plan.js`, `practice.js`, `mock.js`, `mock-a2.js` | Học VSTEP, APTIS | TOEIC chỉ sửa chỗ viết cứng kỳ thi, thang mục tiêu |
 | `src/js/views/lesson.js`, `qt.js`, `qt-them.js` | Học VSTEP, APTIS | TOEIC gọi `A.qt`; cần sửa `qt.js` thì thử lại cả bài VSTEP, APTIS |
 | `src/js/views/checkout.js` | Trang bán | Luồng [afi] giữ các dòng có `afi` (gói tài trợ) |
-| `scripts/apps-script/mentor.gs` | Hỏi Mentor | Luồng [afi] chỉ giữ hai đoạn rẽ `mentor_afi_` trong `mentorRoute`; `afi.gs` dùng lại `mqRows`, `mqTab`, `mqTxt`, `mqHash`... |
+| `scripts/apps-script/mentor.gs` | Hỏi Mentor | Luồng [bán khóa] giữ đoạn rẽ `mentor_ord_` (đơn chuyển khoản, `order.gs`). Luồng [afi] chỉ giữ hai đoạn rẽ `mentor_afi_` trong `mentorRoute`; `afi.gs` dùng lại `mqRows`, `mqTab`, `mqTxt`, `mqHash`... |
 | `scripts/smoke-test.js` | Nền chung | Thêm bước của luồng mình |
 | `index.html`, `mentor.html`, `version.json`, `dist/` | Không ai: SINH RA | Xung đột thì lấy bản nào cũng được rồi chạy lại `build.sh` |
 
