@@ -61,7 +61,7 @@
           ico: `<span class="ico mk-no">${icon.timer(18)}</span>`,
           kind: A.testKinds((a2 ? T.secs : SECS).map((x) => x.k)),
           st: going ? 'on' : 'ok', stTx: going ? tx('tcGoing') : A.testBest(b),
-          title: T.title, desc: T.theme ? tx('tcTheme', { chude: T.theme }) : '', facts: [a2 ? tx('tcMins', { phut: mins }) : tx('tcFull'), a2 ? '' : 'B1–C1', going && A.testBest(b)], /* số câu từng phần đã có ở bảng cấu trúc đề phía trên */
+          title: T.title, desc: T.theme ? tx('tcTheme', { chude: T.theme }) : '', facts: [a2 ? tx('tcMins', { phut: mins }) : tx('tcFull'), ex === 'TOEIC' && a2 ? tx('tcQs', { n: T.secs.reduce((t, S) => t + S.parts.reduce((n, P) => n + (P.sets || []).reduce((k, s) => k + (s.qs || []).length, 0), 0), 0) }) : a2 ? '' : 'B1–C1', going && A.testBest(b)], /* số câu từng phần đã có ở bảng cấu trúc đề phía trên */
           foot: lk ? A.guestLockLine(0, ex) : `<div class="tc-acts"><a class="btn btn-sm ${going ? 'b-r' : 'b-o'}" href="${A.url.mock(T.id)}">${esc(going ? tx('tcGo', { phan: secName }) : tx(b >= 0 ? 'tcAgain' : 'tcMock'))}</a></div>`
         });
       };

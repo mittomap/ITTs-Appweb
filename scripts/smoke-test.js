@@ -632,6 +632,8 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await ctx.close();
   }
   await b.close();
+  /* Đề thi thử TOEIC (scripts/thi-toeic-test.js, ~20 giây): đủ câu, tự phát câu kế, điểm ước lượng, trang soạn */
+  { console.log('\nĐề thi thử TOEIC…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'thi-toeic-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'đề thi thử TOEIC (thi-toeic-test.js) qua hết'); }
   /* Video tương tác TOEIC (scripts/tvideo-test.js, ~30 giây, trình phát YouTube giả): học viên + trang soạn */
   { console.log('\nVideo tương tác TOEIC…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'tvideo-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'video tương tác TOEIC (tvideo-test.js) qua hết'); }
   /* 8 dạng câu thêm theo OLMS (scripts/qt-them-test.js, ~40 giây): học viên + trình soạn */

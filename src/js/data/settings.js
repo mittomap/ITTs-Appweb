@@ -812,7 +812,7 @@
     tsAuto: 'Tự phát câu kế như phòng thi', tsWait: 'Câu {cau} phát sau {giay} giây', tsNow: 'Phát ngay', tsHold: 'Tạm dừng',
     tsEst: 'Điểm TOEIC ước lượng', tsEstLR: 'Nghe khoảng {nghe}, Đọc khoảng {doc}', tsEstNote: 'Mỗi đợt thi quy điểm hơi khác nhau, nên bạn chỉ dùng số này để biết mình đang ở khoảng nào.',
     tsScaleL: '0:5, 10:20, 20:75, 30:130, 40:185, 50:245, 60:300, 70:355, 80:410, 90:465, 96:495, 100:495', tsScaleR: '0:5, 10:10, 20:50, 30:100, 40:155, 50:215, 60:275, 70:330, 80:385, 90:440, 100:495',
-    mkNoteToeic: 'Đề do The Tutors tự soạn theo cấu trúc TOEIC Listening & Reading, không phải đề của ETS.',
+    mkNoteToeic: 'Đề do The Tutors tự soạn theo cấu trúc TOEIC Listening & Reading, không phải đề của ETS. Độ khó ở mức vừa.',
     fmtNoteToeic: 'Tổng 200 câu, khoảng 120 phút, thang điểm 10–990 (Nghe 5–495, Đọc 5–495). Bài thi do ETS xây dựng. The Tutors không đại diện cho ETS.',
     earlyOther: 'Khóa {kythi} cũng được giảm đúng số tiền này.', /* dòng thêm ở dải Early bird khi có kỳ thi bán giá riêng */
     testEmptyT: 'Chưa có đề {loai} {kythi}', testEmptyXP: 'Đề thi thử {kythi} đang được soạn. Trong lúc chờ, bạn luyện bằng video bài học và đề Tổng hợp ở mục Luyện tập nhé.', testEmptyX: 'Đề {kythi} đang được soạn. Trong lúc chờ, bạn luyện bằng các câu hỏi có sẵn trong video bài học nhé.', testEmptyB: 'Mở bài học video', testEmptyC: 'Xem lộ trình khóa',

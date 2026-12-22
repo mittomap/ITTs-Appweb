@@ -2,7 +2,7 @@
 
 > Luồng của repo [app]. Bảng chọn luồng, file dùng chung, quy ước giữa các luồng: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy.
 
-> **Trạng thái 22/12/2026:** đã chạy: kỳ thi, 4 khóa, lộ trình, giá riêng, trình phát video tương tác, trang soạn, bài mẫu TOEIC 450 Buổi 1 (video chữ không tiếng). Chờ trung tâm: video YouTube thật, chốt giá, số buổi, lộ trình; đề luyện và thi thử TOEIC chưa có.
+> **Trạng thái 22/12/2026:** đã chạy: kỳ thi, 4 khóa, lộ trình, giá riêng, trình phát video tương tác, trang soạn, bài mẫu có bé giảng: chặng 250-450 Buổi 1 đến 6, Buổi 1 của ba chặng còn lại; 1 đề thi thử 200 câu, 4 đề Tổng hợp. Chờ trung tâm: bài cho các buổi còn lại (video thầy cô quay hoặc bé giảng), chốt giá, số buổi, lộ trình; giáo viên soát đề và bài do AI soạn.
 
 ## Anh đã chốt (22/12/2026)
 
@@ -19,13 +19,15 @@
 | Thứ | Ở đâu |
 |---|---|
 | Kỳ thi, 4 khóa, giới thiệu, lộ trình, cấu trúc đề | `src/js/data/toeic.js` (`toeic-450` ... `toeic-750`, `COURSES[].format = 'video'`) |
-| Nội dung buổi | `src/js/data/sessions-toeic-<mức>.js` (mới có 450, Buổi 1 đến 3, là bài mẫu); thêm file thì thêm vào `dev.html` |
+| Nội dung buổi | `src/js/data/sessions-toeic-<mức>.js` (450: Buổi 1 đến 6; 550, 650, 750: Buổi 1); thêm file thì thêm vào `dev.html` |
 | Trình phát, đường đi, chấm điểm, màn học | `src/js/views/tvideo.js` (`A.tv`); mô tả cấu trúc dữ liệu ở đầu file |
 | Nối vào hệ câu hỏi, buổi học | `qt.js` (dạng `tvideo`, mã `VIDEO_BRANCH`), `views/lesson.js` (`tvKey`, `QX`, `tvagain`) |
 | Trang soạn | `src/admin/toeic.js` (`A.tvStudio`), nối vào `studio.js` qua biến `TV`; nạp trước `studio.js` trong `admin.html` |
 | Kiểu dáng | khối `tv-` cuối `app.css`; `st-tv*` cuối `studio.css` |
 | Chữ, luật | `settings.js`: `UI_TEXT.tv*`, `RULES.tvPass / tvOkSecs / tvNoSecs / tvBrSecs / tvLoop / tvCueSecs / tvBeat / tvBackSecs`, mẹo `kind:tvideo`; nhãn ô sửa ở `admin.js` |
-| Video mẫu | `assets/toeic/mau-tu-loai.mp4`, `mau-mao-tu.mp4` (chữ, không tiếng), dựng bằng `scripts/toeic-mau/dung-video.js [mau-tu-loai|mau-mao-tu]` |
+| Video bé giảng | `assets/toeic/be-*.mp4`, dựng từ kịch bản chữ `scripts/be-giang/kich-ban/*.txt`, xem mục "Bé giảng bài" |
+| Tranh Part 1 | `src/js/art-toeic.js` (thêm vào `A.art`, tên bắt đầu bằng `to`), dùng chung cho câu hỏi, video, đề thi thử |
+| Đề thi thử | dữ liệu `src/js/data/mock-toeic.js`, màn làm bài `src/js/views/mock-sets.js` (loại phần `sets`, `mock-a2.js` gọi vào), trang soạn `setsForm` trong `studio.js`, xem mục "Đề thi thử" |
 | Kiểm | `scripts/tvideo-test.js` (~30 giây, YouTube giả, học viên + trang soạn; smoke-test tự gọi) |
 
 ## Luật chạy video
@@ -48,17 +50,47 @@
 
 ## Bài mẫu (450)
 
-Ba buổi đều đặt `free: '1'` (ô "Ai được học" ở trang soạn buổi; `A.sesForAll`): ai cũng mở được, kể cả khách.
+Sáu buổi đều đặt `free: '1'` (ô "Ai được học" ở trang soạn buổi; `A.sesForAll`): ai cũng mở được, kể cả khách.
 
 | Buổi | Demo gì |
 |---|---|
-| 1 | Phần 1: 7 câu, mỗi đáp án một đoạn giải thích riêng (có tiếng, 7 dạng hỏi). Phần 2: video người thật 5 phút, 10 điểm tương tác, giải thích riêng bằng chữ |
+| 1 | Phần 1: 7 câu, mỗi đáp án một đoạn giải thích riêng (có tiếng, 7 dạng hỏi). Phần 2: mười tình huống nghe Part 2, giải thích riêng bằng chữ |
 | 2 | Mỗi dạng câu hỏi một câu mẫu: có trắc nghiệm kèm audio, lời thoại; kèm tranh |
-| 3 | Phần 1: đúng hết về đích sớm (`@het`), sai thì học thêm đoạn từ video khác. Phần 2: 6 dạng hỏi còn lại giữa bài giảng (tn, lb, cat, seq, tb, lm). Phần 3: link YouTube |
+| 3 | Phần 1: đúng hết về đích sớm (`@het`), sai thì học thêm đoạn từ video khác. Phần 2: 6 dạng hỏi còn lại giữa bài giảng (tn, lb, cat, seq, tb, lm). |
+| 4 | Part 1 tả tranh: câu hỏi kèm tranh |
+| 5 | Part 5 đại từ |
+| 6 | Part 2 câu hỏi Who, What |
 
-Tên buổi, phần, dòng hướng dẫn ghi **đang demo tính năng gì** và cách thử, không ghi như bài học thật (anh dặn). Ba buổi gộp lại đủ mọi dạng trong `A.qt.LIST`, `PAGES`; câu hỏi giữa video đủ mọi dạng trong `A.qt.ASK` (13 dạng: Buổi 1 phần 1 có 7, Buổi 3 phần 2 có 6; `match`, `order` do `lesson.js` vẽ nên chỉ làm ở trang riêng). 8 dạng thêm theo OLMS nằm ở Buổi 2 phần 5 (tvideo-test kiểm trên dữ liệu thật; các test luật chạy khác dùng dữ liệu cố định `scripts/fixtures/tvideo-mau.js`).
+Tên buổi, phần, dòng hướng dẫn ghi **đang demo tính năng gì** và cách thử, không ghi như bài học thật (anh dặn). Ba buổi đầu gộp lại đủ mọi dạng trong `A.qt.LIST`, `PAGES`; câu hỏi giữa video đủ mọi dạng trong `A.qt.ASK` (13 dạng: Buổi 1 phần 1 có 7, Buổi 3 phần 2 có 6; `match`, `order` do `lesson.js` vẽ nên chỉ làm ở trang riêng). 8 dạng thêm theo OLMS nằm ở Buổi 2 phần 5 (tvideo-test kiểm trên dữ liệu thật; các test luật chạy khác dùng dữ liệu cố định `scripts/fixtures/tvideo-mau.js`).
 
-Video trong `assets/toeic/`: `mau-re-nhanh`, `mau-mao-tu` tự dựng bằng `scripts/toeic-mau/dung-video.js` (giọng đọc máy); `mau-video-dai` ghép từ 3 tập Everyday Grammar của VOA Learning English, thuộc miền công cộng, được dùng lại, ghi nguồn learningenglish.voanews.com (`scripts/toeic-mau/dai-voa.sh`). Buổi 3 phần 3 dùng link YouTube của VOA: chưa kiểm được có quảng cáo hay không. Chromium không giao diện không phát được mp4, muốn chụp ảnh thì đổi tạm sang webm.
+Chromium không giao diện không phát được mp4, muốn chụp ảnh thì đổi tạm sang webm.
+
+## Bé giảng bài (anh: "thử cho bé làm giảng viên đi, video sinh động", 22/12/2026)
+
+Ba bé Cam, Đào, Dâu giảng thay cho video kênh khác. Miệng khớp tiếng, đổi nét mặt theo câu đúng hay sai, chỉ vào chữ trên bảng đúng lúc đọc, có cảnh hai bé nói chuyện, phụ đề. Trung tâm có video thầy cô quay thì vào trang soạn buổi học, thay ô Link video (YouTube hoặc mp4) và lấy lại mốc giờ; câu hỏi, nhánh giữ nguyên.
+
+| Việc | Cách làm |
+|---|---|
+| Viết bài mới | thêm `scripts/be-giang/kich-ban/<tên>.txt` (cú pháp ở đầu `scripts/be-giang/dung.js`), mã đoạn trùng `segs[].id` của buổi |
+| Xem thử vài khung | `node scripts/be-giang/dung.js <tên> --anh 5,20,40` (ảnh ở `/tmp/be-giang/<tên>/`) |
+| Dựng video | `node scripts/be-giang/dung.js <tên>`: ra `assets/toeic/<video>.mp4` và tự ghi `from`, `to` vào file buổi học |
+| Tài liệu PDF | `node scripts/be-giang/tai-lieu.js` |
+| Phần Nghe của đề | `python3 scripts/be-giang/de-nghe.py` |
+
+- **Giọng, bản quyền:** bài giảng dùng Supertonic 3 (chạy trong máy qua sherpa-onnx, giấy phép OpenRAIL-M cho dùng thương mại), một giọng đọc được cả tiếng Việt lẫn tiếng Anh; phần Nghe của đề dùng Kokoro v1.0 (Apache 2.0). Tải mô hình từ GitHub Releases của `k2-fsa/sherpa-onnx` (mục `tts-models`, `asr-models`) và `thewh1teagle/kokoro-onnx`, đặt vào thư mục `$GIONG`; phông Lexend ở `$LEXEND`.
+- **Tự kiểm giọng:** `doc.py` đọc mỗi câu tới 5 lần, cho máy nghe lại và giữ bản khớp chữ nhất, in câu nào còn thấp. Máy chỉ bắt được đọc sai, thiếu chữ; độ tự nhiên vẫn nên có người nghe.
+- Câu tiếng Anh đặt trong `[[ ]]`. Tránh từ lẻ một âm tiết đứng riêng ("hay", "an"), giọng đọc dễ lệch.
+- Trên bảng mỗi lúc một ý; tranh có chữ dài thì chữ tự xuống dưới tranh.
+
+## Đề thi thử (`mock-toeic-1`)
+
+- Đủ 7 phần, 200 câu (6, 25, 39, 30, 30, 16, 54), Nghe 45 phút, Đọc 75 phút; phần Đọc đánh số từ 101 (`secs[].start`). The Tutors tự soạn, không lấy câu có bản quyền. Độ khó vừa, hơi nhẹ hơn đề thật.
+- Mỗi đoạn nghe một lần. Nghe xong tự chờ (5 giây mỗi câu Part 1, 2; 8 giây mỗi câu Part 3, 4) rồi phát đoạn kế, qua phần sau luôn; có Phát ngay, Tạm dừng, tắt được. File hỏng thì trả lại lượt nghe.
+- Part 1, 2 chỉ in A, B, C, D; nộp bài rồi mới hiện chữ (lấy từ `tr`).
+- **Điểm ước lượng** (`scale: 1`): bảng `tsScaleL`, `tsScaleR` ở Chữ trên app, nội suy, hiện một khoảng (cộng trừ 25 điểm) và ghi rõ là ước lượng.
+- Đề không gắn khóa (`course: ''`): nằm nhóm Dùng chung trong trang soạn, nhóm "Cho mọi mục tiêu" ở trang Thi thử. Khách làm được theo `guestMocks`.
+- Thêm đề: chép `mock-toeic.js` thành file mới, đổi `id`, đường dẫn file nghe, thêm vào `dev.html`, chạy `de-nghe.py`.
+- Kiểm: `node scripts/thi-toeic-test.js` (~20 giây; smoke-test tự gọi).
 
 Thêm điểm chạm nhanh ở trang soạn: mở video, xem tới chỗ cần hỏi, bấm **Thêm điểm chạm ở đây** (`cut()` tách đoạn tại đó).
 
@@ -75,7 +107,7 @@ Admin › Kỳ thi › Thông tin kỳ thi › cột **Hiện trên app, trang b
 
 - `A.examList()` (`data/toeic.js`): mọi kỳ thi trong `A.PATHS`, theo thứ tự `COURSE_MAP.examOrder`. Code mới dùng hàm này, **không viết cứng** `['VSTEP', 'APTIS']`. `A.examFormat(ex)`: bảng cấu trúc đề (`VSTEP_FORMAT`, `APTIS_FORMAT`, `TOEIC_FORMAT`).
 - `A.EXAMS[ex].scored`: mục tiêu tính bằng điểm (450, 550...), không phải bậc. Ô mục tiêu ở Hồ sơ, Lộ trình lấy từ `A.targetField()`; mức đầu (450) cũng là một mục tiêu ở trang Khóa học.
-- `A.testExams(A.PRACTICE | A.MOCKS)`: tab kỳ thi ở Luyện tập, Thi thử. TOEIC có 4 đề Tổng hợp ở Luyện tập (`data/practice-mix.js`, docs/02 mục 3b), chưa có đề thi thử: Thi thử hiện `A.testEmpty` (nói rõ vì sao trống), không chuyển sang đề VSTEP.
+- `A.testExams(A.PRACTICE | A.MOCKS)`: tab kỳ thi ở Luyện tập, Thi thử. TOEIC có 4 đề Tổng hợp ở Luyện tập (`data/practice-mix.js`, docs/02 mục 3b), 1 đề thi thử (mục "Đề thi thử"). Kỳ thi nào chưa có đề thì hiện `A.testEmpty` (nói rõ vì sao trống).
 - Giá riêng: trường `priceBy: { TOEIC: ... }` trong từng gói của `A.APP_PLANS`. Lấy gói qua `A.coursePlans(exam)`, `A.bundlePlans(exam)`, `A.planOf(id, exam)`, `A.planFor(P, exam)`; gói trả về là bản sao nên so bằng `id`. Early bird: kỳ thi có giá riêng được giảm cùng số tiền. Sửa ở admin › Bán hàng › Bảng giá.
 - Nháp admin cũ thiếu TOEIC, `priceBy`: `A.contentFill` tự điền.
 - Đăng ký thi (`views/examreg.js`) mới có VSTEP, APTIS (luật hồ sơ, lệ phí viết riêng); TOEIC chưa có trung tâm thi trong app.

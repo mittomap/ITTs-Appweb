@@ -691,7 +691,7 @@
     if (P.given) f += grid(pp.concat('given'), 'Dòng cho sẵn', [{ label: 'Nhãn' }, { label: 'Giá trị' }]);
     if (P.form) f += grid(pp.concat('form'), 'Các ô cần điền', [{ label: 'Nhãn' }, { label: 'Đáp án chấp nhận', bar: true, w: '1.4fr' }, { label: 'Giải thích' }, { label: 'Chữ trước', w: '90px' }, { label: 'Chữ sau', w: '90px' }], { add: 'Thêm ô' });
     if (P.type === 'speak') f += `<div class="st-f wide"><label>Các câu hỏi nói</label>${(P.items || []).map((it, i) => `<div class="st-sub">${text(pp.concat('items', i, 'q'), 'Câu ' + (i + 1), { wide: true, area: true, rows: 2 })}${num(pp.concat('items', i, 'prep'), 'Chuẩn bị', { suf: 'giây' })}${num(pp.concat('items', i, 'lim'), 'Thời gian nói', { suf: 'giây' })}${text(pp.concat('items', i, 'sample'), 'Câu mẫu', { wide: true, area: true, rows: 3 })}</div>`).join('')}</div>`;
-    if (P.type === 'sets') f += sel(pp.concat('fixed'), 'Phương án', [['', 'In trên đề'], ['1', 'Chỉ đọc trong đoạn nghe (Part 1, Part 2)']], { sm: true }) + num(pp.concat('gap'), 'Chờ mỗi câu trước khi phát đoạn kế (để trống: 5 hoặc 8)', { suf: 'giây' });
+    if (P.type === 'sets') f += sel(pp.concat('fixed'), 'Phương án', [['', 'In trên đề'], ['1', 'Chỉ đọc trong đoạn nghe (Part 1, Part 2)']], { sm: true }) + num(pp.concat('gap'), 'Chờ mỗi câu (0 = mặc định)', { suf: 'giây' });
     if (P.type === 'build') f += grid(pp.concat('items'), 'Các câu', [{ label: 'Gợi ý (từ/ từ/ ...)', area: true }, { label: 'Câu đúng', area: true }], { add: 'Thêm câu' });
     h += card('Phần ' + (pi + 1), f);
     if (P.type === 'sets') return h + setsForm(P, pp, pi, r, go);

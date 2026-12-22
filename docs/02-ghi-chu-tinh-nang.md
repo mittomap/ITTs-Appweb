@@ -1146,8 +1146,10 @@ Anh: "sau mỗi bài đều sẽ có: tài liệu thầy gửi, bài thầy giao
 ## TOEIC: học bằng video tương tác, 4 đầu ra (22/12/2026)
 
 Anh: "toeic khác cấu trúc, nó là dạng video có tương tác... video dừng, câu hỏi trượt lên, học viên trả lời xong, video tiếp tục theo tuyến của câu trả lời"; "4 mức đầu ra 450, 550, 650, 750"; "video dùng cho toeic là lấy link youtube".
-- Kỳ thi TOEIC có đủ ở Khóa học, Hồ sơ, Lộ trình, Bảng giá, Luyện tập, Thi thử (hai trang sau ghi rõ chưa có đề). Danh sách kỳ thi lấy từ `A.examList()`. Giá riêng qua `priceBy`.
-- Video dài nhiều điểm chạm, thanh hành trình dưới video, nhịp chuyển êm (báo trước, tiếng nhỏ dần, nghỉ một nhịp), chạy tiếp đúng chỗ dừng. Ba buổi mẫu mở cho mọi người.
+- Kỳ thi TOEIC có đủ ở Khóa học, Hồ sơ, Lộ trình, Bảng giá, Luyện tập, Thi thử. Danh sách kỳ thi lấy từ `A.examList()`. Giá riêng qua `priceBy`.
+- Video dài nhiều điểm chạm, thanh hành trình dưới video, nhịp chuyển êm (báo trước, tiếng nhỏ dần, nghỉ một nhịp), chạy tiếp đúng chỗ dừng. Các buổi mẫu mở cho mọi người.
+- **Bé giảng bài:** video do ba bé giảng, có tiếng, miệng khớp lời, dựng từ kịch bản chữ (`scripts/be-giang/`); thay bằng video thầy cô quay được trong trang soạn. Có 9 buổi mẫu: chặng 250-450 Buổi 1 đến 6, Buổi 1 của ba chặng sau.
+- **Đề thi thử TOEIC số 1:** đủ 7 phần, 200 câu, nghe một lần và tự phát câu kế như phòng thi, điểm ước lượng 10 đến 990 (`views/mock-sets.js`, bảng quy điểm sửa trong admin). Cách chạy: `docs/luong/hoc-toeic.md`.
 - Màn chờ của trình phát theo màu và hình bé học viên chọn (anh: "chọn hình nền theo bé cho dễ thương"), góc có tên buổi và phần. Ô "Cho phép bấm nhanh" cho người xem demo tua và nhảy tới câu hỏi, admin bật tắt từng bài.
 - Bài video: xem luật chạy, file, dữ liệu ở `docs/luong/hoc-toeic.md`.
 - Trang soạn: dán link, khung Lấy mốc nổi (không mất khi form vẽ lại, thu gọn được), mỗi đoạn một thẻ, tóm tắt "Đúng: đoạn 4 · Sai: đoạn 2" ngay ở tiêu đề, dán danh sách đoạn từ Sheet, báo đoạn không ai tới được, đi vòng mãi, thiếu giờ dừng.

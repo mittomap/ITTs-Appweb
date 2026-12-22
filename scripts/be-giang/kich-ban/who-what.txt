@@ -9,7 +9,7 @@ dâu chào: Bé Dâu đây. [[Part two]] không in câu hỏi ra giấy, nên b�
 + {k:Who} is leading the project?
 dâu: [[Who is leading the project?]] Ai phụ trách dự án?
 + Ms. Kim.   The sales team.
-dâu: Trả lời có thể là tên người, [[Ms. Kim,]] hoặc một phòng ban, [[the sales team.]]
+dâu: Trả lời có thể là tên người như [[Ms. Kim.]] Cũng có khi là tên phòng ban như [[the sales team.]]
 dâu nghĩ: Giờ nghe Cam hỏi rồi chọn câu trả lời.
 cảnh: văn phòng
 cam: [[Who ordered these desks?]] = Ai đã đặt mấy cái bàn này?

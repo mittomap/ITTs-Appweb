@@ -17,10 +17,11 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | # | Việc | Ghi chú |
 |---|---|---|
 | 1 | Tắt mã ITTs giảm 100% | Anh đồng ý giữ để dùng thử (22/12/2026). Mã nằm trong mã nguồn app, ai cũng xem được. Khi có máy chủ, mã giảm giá kiểm ở máy chủ (P1 mục 15a). |
-| 2 | Quyết định ẩn hay hiện TOEIC theo số buổi đã có | 22/12/2026 TOEIC mới có 3/20 buổi; anh để hiện bình thường vì chưa mở bán. Công tắc ẩn: admin, mục kỳ thi (`exam-off`). |
+| 2 | Quyết định ẩn hay hiện TOEIC theo số buổi đã có | TOEIC có 6/20 buổi ở chặng 250-450, mỗi chặng sau 1 buổi; anh để hiện bình thường vì chưa mở bán. Công tắc ẩn: admin, mục kỳ thi (`exam-off`). |
 | 3 | Điền số tài khoản ngân hàng thật | admin › Bán hàng › Thanh toán (`A.PAYMENT`); mã QR chuyển khoản đọc từ đây. |
 | 4 | Chốt giá | admin › Bán hàng › Bảng giá (giá 1 tháng mỗi kỳ thi, mức giảm mỗi tháng thêm, mức giảm tối đa, Early bird). |
-| 5 | Giáo viên soát đề do AI soạn | 12 đề Tổng hợp, đề APTIS B1 số 2. |
+| 5 | Giáo viên soát đề do AI soạn | 12 đề Tổng hợp, đề APTIS B1 số 2, đề thi thử TOEIC số 1, 9 buổi TOEIC bé giảng (cả giọng đọc trong video). |
+| 5b | Khóa bớt buổi mẫu TOEIC | 9 buổi TOEIC đang đặt `free: '1'` (ai cũng học được) để anh xem. Trước khi bán: trang soạn buổi, ô Ai được học, chỉ để Buổi 1 mở. |
 | 6 | Mở admin › Tổng quan › **Sẵn sàng mở bán**, làm hết dòng đỏ rồi bật Đang bán thật | Từ lúc bật, trang quản trị app đăng nhập bằng **mật khẩu máy chủ** (`MENTOR_KEY`), `admin / 12345` hết dùng. Máy bật phải có sẵn mật khẩu đúng. |
 | 7 | Phân người: ai xem đơn chuyển khoản, ai giữ Zalo, khung giờ nào | App chưa nhắn tin khi có đơn mới (docs/14 mục 5). Có giờ rồi thì ghi vào chữ "trong giờ làm việc" ở trang chuyển khoản (`coWait`). |
 | 8 | Quyết cách báo đơn mới tới điện thoại nhân viên | Đề xuất: bot Telegram gọi từ `order.gs`, không tốn tiền. Cần anh tạo bot và đồng ý. |
