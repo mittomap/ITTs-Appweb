@@ -50,7 +50,7 @@
       const list = A.reports();
       list.push({ id: 'r' + Date.now().toString(36), at: Date.now(), where: o.where, key: o.key || null, path: o.path || null, link: o.link || location.hash, reason: A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], q: v.q || '', text: v.text || '', status: 'new', ed: edAt });
       save(list); setDraft(curKey, null);
-      if (A.zaloNum()) A.zaloGo(A.uiTx('rpTopic'), [o.where + (v.q ? ' · Câu ' + v.q : ''), A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], v.text || ''].filter(Boolean)); else A.toast(A.uiTx('rpSaved'));
+      if (A.zaloNum()) A.zaloGo(A.uiTx('rpTopic'), [o.where + (v.q ? ' · Câu ' + v.q : ''), A.REPORT_REASONS[v.reason] || A.REPORT_REASONS[0], v.text || ''].filter(Boolean), '', { title: A.uiTx('rpTitle'), intro: A.uiTx('rpIntro'), closed: () => A.toast(A.uiTx('rpSaved')) }); else A.toast(A.uiTx('rpSaved'));
     });
   }
   /* Ghi lại lựa chọn trong lúc hộp thoại còn mở */

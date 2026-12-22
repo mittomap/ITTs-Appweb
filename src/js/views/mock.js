@@ -120,7 +120,7 @@
     }
     function nav(items, picks, tag, base, sticky) {
       const done = D.sec === 4, T2 = tag.toUpperCase();
-      return A.rl.nav(items.map((q, i) => ({ n: i + 1, attr: `data-${tag}go="${i}"`, ans: picks[i] != null, fl: !done && D.fl[T2 + i], cur: base(i), res: done ? (picks[i] == null ? 'skip' : picks[i] === q.a ? 'good' : 'bad') : null })), { sticky, hint: done ? 'Bấm số câu để xem lại lời giải.' : 'Bấm số câu để nhảy tới câu đó.' });
+      return A.rl.nav(items.map((q, i) => (sticky && !base(i) ? null : { n: i + 1, attr: `data-${tag}go="${i}"`, ans: picks[i] != null, fl: !done && D.fl[T2 + i], cur: base(i), res: done ? (picks[i] == null ? 'skip' : picks[i] === q.a ? 'good' : 'bad') : null })).filter(Boolean), { sticky, hint: done ? 'Bấm số câu để xem lại lời giải.' : 'Bấm số câu để nhảy tới câu đó.' });
     }
     function listening(done) {
       const part = D.tab || 0, P = part + 1;
@@ -148,7 +148,7 @@
     function writing(done) {
       const t = D.tab || 0, W = T.W[t], n = A.words(D.texts[t]);
       const tabs = `<div class="mk-tabs">${T.W.map((w, i) => `<button data-tab="${i}" aria-pressed="${t === i}">${w.task} · ${w.min}+ từ (${A.words(D.texts[i])} từ)</button>`).join('')}</div>`;
-      return `<div class="stack">${tabs}<div class="exam" style="grid-template-columns:minmax(0,1fr) minmax(0,.75fr)"><div class="stack"><div class="card pad stack"><div class="eyebrow">${W.task} · gợi ý ${W.mins} phút · chiếm ${t ? '2/3' : '1/3'} điểm Viết</div><p style="font-size:17px;line-height:1.6">${esc(W.prompt)}</p></div>
+      return `<div class="stack">${tabs}<div class="exam ex-write"><div class="stack"><div class="card pad stack"><div class="eyebrow">${W.task} · gợi ý ${W.mins} phút · chiếm ${t ? '2/3' : '1/3'} điểm Viết</div><p style="font-size:17px;line-height:1.6">${esc(W.prompt)}</p></div>
         <label for="essay" class="vh">Bài viết</label><textarea id="essay" class="write" style="min-height:340px" placeholder="Bắt đầu viết…" ${done ? 'disabled' : ''}>${esc(D.texts[t])}</textarea>
         <div class="row"><span class="wc ${n >= W.min ? 'ok' : ''}" id="wc">${n} / ${W.min} từ</span>${done ? '' : `<span class="row" style="gap:8px">${t === 0 ? '<button class="btn b-o" data-act="nexttab">Task 2 ›</button>' : ''}<button class="btn b-r" data-act="submitsec">${sure ? 'Bấm lần nữa để nộp phần Viết' : 'Nộp bài Viết'}</button></span>`}</div></div>
         <div class="stack sticky"><div class="card pad stack"><b>Tiêu chí chấm</b><ul class="mk-ul">${W.checks.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>${done ? `<div class="card pad stack"><b>Bài mẫu / dàn ý</b><p style="white-space:pre-line;font-size:15px;line-height:1.7">${esc(W.sample)}</p></div>` : '<div class="card pad muted" style="font-size:14px">Bài mẫu hiện sau khi nộp toàn bộ bài thi.</div>'}</div></div></div>`;

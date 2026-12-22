@@ -378,17 +378,18 @@
     const Z = zaloCur, CS = A.consultCfg();
     A.copyText(Z.msg);
     if (t.hasAttribute('data-zcopy')) { e.preventDefault(); A.toast(CS.zaloToast || 'Đã chép bản tóm tắt.'); return; }
-    if (!Z.saved) { Z.saved = true; const pf = (A.store.get().profile || {}), L = A.consults(); L.push({ id: 'tv' + Date.now().toString(36), at: Date.now(), name: pf.fullName || pf.name || '', phone: pf.phone || '', note: Z.msg, topic: Z.topic || '', tab: Z.tab || '', via: 'zalo', status: 'new' }); A.saveConsults(L); }
+    if (!Z.saved) { Z.saved = true; const pf = (A.store.get().profile || {}), L = A.consults(); L.push({ id: 'tv' + Date.now().toString(36), at: Date.now(), name: pf.fullName || pf.name || '', phone: pf.phone || '', note: Z.msg, topic: Z.topic || '', tab: Z.tab || '', via: 'zalo', status: 'new' }); A.saveConsults(L); if (Z.opened) Z.opened(); }
     setTimeout(() => { const x = document.querySelector('.dlg-zalo [data-dlg="0"]'); if (x) x.click(); }, 0);
   }, true);
-  A.zaloGo = (topic, lines, tab) => {
-    const CS = A.consultCfg(), msg = A.zaloMsg(topic, lines), num = A.zaloNum(), esc = A.esc;
+  /* o: { title, intro: câu mở đầu thay cho "mình cần tư vấn", opened: gọi khi bấm Mở Zalo, closed: đóng mà chưa mở } */
+  A.zaloGo = (topic, lines, tab, o = {}) => {
+    const CS = A.consultCfg(), m0 = A.zaloMsg(topic, lines), msg = o.intro ? o.intro + m0.slice(m0.indexOf('\n')) : m0, num = A.zaloNum(), esc = A.esc;
     const touch = window.matchMedia && matchMedia('(pointer: coarse)').matches, mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
     const how = touch ? (CS.zaloHowMb || 'Bấm "Mở Zalo". Trong khung chat Zalo, nhấn giữ ô nhập tin, chọn Dán rồi gửi.') : String(CS.zaloHowPc || 'Bấm "Mở Zalo". Trong khung chat Zalo, bấm vào ô nhập tin, nhấn {phim} để dán rồi gửi.').replace(/\{phim\}/g, mac ? '⌘ + V' : 'Ctrl + V');
-    zaloCur = { msg, topic, tab, saved: false };
+    const Z0 = zaloCur = { msg, topic, tab, saved: false, opened: o.opened };
     A.copyText(msg); /* chép sẵn nếu trình duyệt cho; bấm Mở Zalo sẽ chép lại */
-    A.dialog({ cls: 'dlg-sm dlg-zalo', title: esc(CS.zaloTitle || 'Gửi tóm tắt cho tư vấn viên qua Zalo'),
-      html: `<p class="muted">${esc(how)}</p><pre class="z-sum">${esc(msg)}</pre><div class="dlg-acts z-acts"><button type="button" class="btn b-o" data-zcopy>${esc(CS.zaloCopy || 'Chép lại')}</button><a class="btn b-r" href="https://zalo.me/${esc(num)}" target="_blank" rel="noopener" data-zopen>${A.icon.chat ? A.icon.chat(18) + ' ' : ''}${esc(CS.zaloOpen || 'Mở Zalo')}</a></div>` });
+    A.dialog({ cls: 'dlg-sm dlg-zalo', title: esc(o.title || CS.zaloTitle || 'Gửi tóm tắt cho tư vấn viên qua Zalo'),
+      html: `<p class="muted">${esc(how)}</p><pre class="z-sum">${esc(msg)}</pre><div class="dlg-acts z-acts"><button type="button" class="btn b-o" data-zcopy>${esc(CS.zaloCopy || 'Chép lại')}</button><a class="btn b-r" href="https://zalo.me/${esc(num)}" target="_blank" rel="noopener" data-zopen>${A.icon.chat ? A.icon.chat(18) + ' ' : ''}${esc(CS.zaloOpen || 'Mở Zalo')}</a></div>` }).then(() => { if (!Z0.saved && o.closed) o.closed(); });
     return msg;
   };
 

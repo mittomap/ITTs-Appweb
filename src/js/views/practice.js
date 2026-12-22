@@ -233,7 +233,9 @@
     return {
       title: T.title, full: true,
       edit: () => '#/soan/luyen-tap/' + T.skill + '/' + A.PRACTICE.indexOf(T),
-      mount(el) { root = el; draw(); startTimer(); },
+      mount(el) { root = el; draw(); startTimer();
+        /* Làm tiếp bài dở: tới câu chưa làm đầu tiên */
+        const n = pm && !host && !done && T.qs ? T.qs.findIndex((q, i) => !ans(q, i)) : 0; if (n > 0) setTimeout(() => A.rl.jump(el.querySelector('[data-rlwrap]'), n), 350); },
       unmount() { stop(); A.sn.flush(); saveDraft(); },
       onClick(b) {
         const d = b.dataset;

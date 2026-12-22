@@ -286,7 +286,7 @@
 
       P(H, 'Đăng ký thi và hỗ trợ', 'dang-ky-thi', 'Đăng ký thi VSTEP, APTIS',
         'Điền hồ sơ một lần, nhắn Zalo cho trung tâm để được đăng ký hộ, rồi theo dõi từng bước tại đây.', [
-          I('Đăng ký kỳ thi mới', 'Mở 5 bước: kỳ thi, đơn vị và ngày, thông tin, giấy tờ, xem lại.', '1|text:Đăng ký kỳ thi mới'),
+          I('Đăng ký kỳ thi mới', 'Mở 4 bước: kỳ thi, đơn vị và ngày, thông tin, xem lại.', '1|text:Đăng ký kỳ thi mới'),
           I('Hồ sơ của bạn', 'Kỳ thi, đơn vị, ngày thi và trạng thái hiện tại.', '1|text:Hồ sơ của bạn'),
           I('Các bước xử lý', 'Đã nhận hồ sơ, Đang đăng ký, Đã đăng ký thành công, Nhắc ngày thi, Đang chờ điểm, Đã có điểm, Đã nhận bằng.', '1|text:Đã nhận hồ sơ'),
           I('Lời nhắn của trung tâm', 'Việc trung tâm đã làm, việc bạn cần bổ sung.', '1|text:Trung tâm nhắn'),
