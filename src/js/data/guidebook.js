@@ -112,10 +112,10 @@
         ], 'Khi bạn gặp một dạng câu lần đầu, bé sẽ chỉ cách làm ngay trên câu đó. Bấm Đã hiểu để ẩn.', '#/khoa-hoc/vstep-b1/buoi-4'),
       P(H, 'Khóa học và buổi học', 'dang-hoat-dong', 'Các dạng hoạt động trong buổi học',
         'Mỗi trang là một dạng hoạt động và luôn ghi rõ bạn cần làm gì. Lần đầu gặp dạng mới, bạn sẽ thấy lời hướng dẫn của bé ngay trên câu.', [
-          I('Nhãn dạng câu', 'Cho biết dạng hoạt động. Bấm dấu hỏi cạnh nhãn để xem lại cách làm.', 'text:Lời thoại'),
-          I('Lời thoại, bài nghe', 'Bạn bấm nút phát để nghe và đổi tốc độ 1x, 0.75x nếu cần. Khi luyện, bạn nghe lại bao nhiêu lần cũng được.', 'text:Bấm để nghe'),
-          I('Chọn đáp án', 'Khi bạn bấm một phương án, app chấm ngay và hiện giải thích.', 'box:Tàu hỏa'),
-          I('Thẻ từ, lý thuyết, gõ, nối, sắp xếp', 'Với thẻ từ, bạn bấm để lật xem nghĩa. Sau phần lý thuyết có câu kiểm tra. Các bài gõ đáp án, nối cặp, sắp xếp câu đều được chấm ngay.', ''),
+          I('Nhãn dạng câu', 'Cho biết dạng hoạt động. Bấm dấu hỏi cạnh nhãn để xem lại cách làm.', 'text:Bài giảng'),
+          I('Lời thoại, bài nghe', 'Bạn bấm nút phát để nghe và đổi tốc độ 1x, 0.75x nếu cần. Khi luyện, bạn nghe lại bao nhiêu lần cũng được.', ''),
+          I('Chọn đáp án', 'Khi bạn bấm một phương án, app chấm ngay và hiện giải thích.', ''),
+          I('Thẻ từ, lý thuyết, gõ, nối, sắp xếp', 'Với thẻ từ, bạn bấm để lật xem nghĩa. Sau phần lý thuyết có câu kiểm tra. Các bài gõ đáp án, nối cặp, sắp xếp câu đều được chấm ngay.', 'box:arrivals'),
           I('Speaking, Writing', 'Bài Speaking có đồng hồ, ghi âm được nếu trình duyệt cho phép và có tiêu chí để bạn tự chấm. Bài Writing có đếm số từ, bài mẫu và tiêu chí tự chấm.', '')
         ], 'Nếu đọc giải thích mà vẫn chưa hiểu, bạn bấm Hỏi Mentor câu này ở góc câu hỏi.', '#/khoa-hoc/vstep-b1/buoi-4'),
       P(H, 'Khóa học và buổi học', 'bai-thay-giao', 'Tài liệu thầy gửi, bài thầy giao',
@@ -138,16 +138,16 @@
       P(H, 'Khóa học và buổi học', 'so-tay-buoi', 'Sổ tay của buổi',
         'Khi bạn bấm Sổ tay ở thanh trên của buổi học, từ mới, ngữ pháp và câu sai của buổi đó hiện ngay bên phải. Bạn không phải rời bài đang làm.', [
           I('Ba ngăn', 'Sổ từ vựng, Sổ ngữ pháp, Sổ câu sai của buổi.', 'text:Sổ ngữ pháp'),
-          I('Từ mới kèm ví dụ', 'Từ, nghĩa và câu ví dụ trong bài. Bấm để nghe đọc.', 'box:boarding pass'),
+          I('Từ mới kèm ví dụ', 'Mỗi từ có nghĩa và câu ví dụ nếu trong bài có. Bạn bấm loa để nghe đọc.', 'box:go abroad'),
           I('Đã thuộc?', 'Bạn đánh dấu từ đã thuộc để lần sau chỉ ôn những từ còn lại.', 'text:Đã thuộc?'),
           I('Sổ tay của tôi', 'Mở sổ tay đầy đủ, có từ của mọi buổi và các chủ đề.', 'text:Mở toàn bộ Sổ tay')
-        ], '', '#/khoa-hoc/vstep-b1/buoi-4'),
+        ], '', '#/khoa-hoc/vstep-b1/buoi-1'),
       P(H, 'Khóa học và buổi học', 'so-cau-sai', 'Sổ câu sai',
         'Mọi câu bạn làm sai trong các buổi học đều nằm ở đây, kèm đáp án đúng và giải thích. Bạn làm lại tới khi đúng để nhớ lâu hơn nhé.', [
           I('Lọc theo buổi', 'Xem câu sai của mọi buổi hoặc một buổi.', 'text:Mọi buổi'),
           I('Còn sai, đã xong', 'Mục Còn sai là những câu cần làm lại. Câu bạn đã làm đúng hoặc đã hiểu thì chuyển sang mục Đã xong.', 'text:Còn sai'),
-          I('Lọc theo phần', 'Chỉ xem câu sai ở Vocabulary, Grammar, phần kỳ thi...', 'text:Noticing'),
-          I('Bạn chọn và đáp án', 'Câu trả lời của bạn (gạch đỏ) và đáp án đúng kèm giải thích.', 'text:Bạn chọn'),
+          I('Lọc theo phần', 'Chỉ xem câu sai ở Vocabulary, Grammar, phần kỳ thi...', 'text:Tất cả'),
+          I('Bạn chọn và đáp án', 'Câu trả lời của bạn (gạch đỏ) và đáp án đúng kèm giải thích.', 'text:Đáp án:'),
           I('Làm lại, Đã hiểu, Hỏi Mentor câu này', 'Bạn bấm Làm lại câu này để thử lại, bấm Đã hiểu nếu đọc giải thích là đủ, hoặc bấm Hỏi Mentor câu này khi còn thắc mắc.', 'text:Làm lại câu này')
         ], 'Luyện tập và Thi thử cũng có Sổ câu sai riêng, mở bằng nút Sổ câu sai ở đầu mỗi trang.', '#/khoa-hoc/vstep-b1/so-cau-sai'),
 
@@ -226,7 +226,7 @@
         'Với Luyện gõ nhanh, bạn nhìn câu mẫu rồi chép lại. Với Nghe chép chính tả, bạn nghe rồi chép. Cả hai giúp bạn gõ nhanh hơn, nhớ chính tả và mẫu câu.', [
           I('Mức bài', 'Câu ngắn, Đoạn văn, Bài viết.', 'css:.filters'),
           I('Dùng thử', 'Số bài miễn phí và nút mua module.', 'text:Mua module'),
-          I('Một bài', 'Câu mẫu và buổi học có câu đó. Bài khóa có nhãn Mua để mở.', 'box:grow up')
+          I('Một bài', 'Câu mẫu và buổi học có câu đó. Bài khóa có nhãn Mua để mở.', 'box:warm, sunny')
         ], 'Chữ gõ đúng có màu xanh, chữ sai có màu vàng. Đồng hồ chạy khi bạn bắt đầu gõ.', '#/module/luyen-go'),
       P(H, 'Module khác', 'nhin-tranh', 'Nhìn tranh gõ từ, Shadowing, Câu mẫu Writing',
         'Ba module luyện kỹ năng ngắn, mỗi bài vài phút.', [
