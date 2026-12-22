@@ -14,6 +14,13 @@
     ['#/ho-so', 'Hồ sơ', 'user', /^#\/ho-so/],
     ['#/so-tay', 'Sổ tay hướng dẫn', 'guide', /^#\/so-tay/]
   ];
+  /* Khách (chưa đăng nhập, anh 22/12/2026 "thiết kế lại toàn bộ phần chưa đăng nhập"): ba mục Tìm lộ trình (Trang chủ, views/guest.js),
+     Học thử (#/hoc-thu), Học phí (#/khoa-hoc bản khách). Tên sửa ở admin › Chữ trên app (gNav*) */
+  const GNAV = () => { const U = (k, d) => String((A.UI_TEXT || {})[k] || d); return [
+    ['#/', U('gNavFind', 'Tìm lộ trình'), 'sparkle', /^#\/?$/],
+    ['#/hoc-thu', U('gNavTry', 'Học thử'), 'play', /^#\/(hoc-thu|luyen-tap|thi-thu|module)/],
+    ['#/khoa-hoc', U('gNavFee', 'Học phí'), 'wallet', /^#\/(khoa-hoc|chon-lo-trinh|kiem-tra-dau-vao)/]
+  ]; };
   /* Sơ đồ URL: xem src/js/routes.js (tạo link bằng A.url.*). Link cũ (#/learn/v1, #/exam-reg...) tự chuyển sang link mới. */
   const ID = A.routeIds, D = decodeURIComponent;
   /* Bản đóng gói tải sau nội dung buổi của các khóa phụ (src/js/sessionsload.js): chưa tới thì hiện màn chờ */
@@ -22,6 +29,7 @@
     [/^#\/?$/, () => A.views.home()],
     [/^#\/lo-trinh$/, () => A.views.plan()],
     [/^#\/khoa-hoc$/, () => A.views.courses()],
+    [/^#\/hoc-thu$/, () => (A.views.tryHub ? A.views.tryHub() : null)],
     [/^#\/chon-lo-trinh(?:\/([\w-]+))?$/, (m) => A.views.goal(m[1])],
     [/^#\/kiem-tra-dau-vao(?:\/([\w-]+))?$/, (m) => A.views.placement(m[1])],
     [/^#\/khoa-hoc\/([\w-]+)\/so-cau-sai$/, (m) => waitV(m[1]) || (A.sessionsOf(m[1]).length ? A.views.mistakes(m[1]) : null)],
@@ -84,8 +92,8 @@
     const hwN = A.mhwList ? A.mhwList().filter((h) => !h.res).length : 0; /* bài Mentor giao chưa làm: số đỏ trên menu Luyện tập */
     const G = A.auth && A.auth.guest; /* khách (chưa đăng nhập, auth.js): bỏ các mục cần tài khoản */
     const mOn = !G && !!A.mentor && !(A.MENTOR_ROOM && A.MENTOR_ROOM.on === false) && (() => { const M = A.mentor(); return (M.unl && M.uLeft > 0) || M.left > 0 || !!M.pend; })(); /* M.pend: Mentor tháng đã mua, chưa bấm Bắt đầu */
-    const navLinks = (cls) => NAV.filter((n) => !G || /^#\/(luyen-tap|thi-thu)?$/.test(n[0])) /* khách: chỉ Trang chủ, Luyện tập, Thi thử (anh chọn 18/12/2026) */.filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so|so-tay)$/.test(n[0])).filter((n) => cls === 'nav-a' || (n[0] === '#/hoi-mentor' ? mOn : n[0] === '#/dang-ky-thi' ? !mOn : true)) /* thanh tab điện thoại 6 mục: người có gói Mentor dùng được thì tab Mentor thay chỗ Đăng ký (chuyên gia 18/12/2026; Đăng ký thi vẫn vào từ Trang chủ, Hồ sơ, Sổ tay) */.map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span>${n[0] === '#/luyen-tap' && hwN ? `<i class="nav-n" title="${A.uiTx ? A.uiTx('hwBadge', { n: hwN }) : hwN}">${hwN}</i>` : ''}</a>`).join('');
-    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797919248" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797919248" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
+    const navLinks = (cls) => (G && A.views.guestFind && A.goalState && A.goalState.on() ? GNAV() : NAV.filter((n) => !G || /^#\/(luyen-tap|thi-thu)?$/.test(n[0]))) /* khách: Tìm lộ trình, Học thử, Học phí (22/12/2026); tắt trang chọn lộ trình thì về Trang chủ, Luyện tập, Thi thử */.filter((n) => cls === 'nav-a' || !/^#\/(tien-do|ho-so|so-tay)$/.test(n[0])).filter((n) => cls === 'nav-a' || (n[0] === '#/hoi-mentor' ? mOn : n[0] === '#/dang-ky-thi' ? !mOn : true)) /* thanh tab điện thoại 6 mục: người có gói Mentor dùng được thì tab Mentor thay chỗ Đăng ký (chuyên gia 18/12/2026; Đăng ký thi vẫn vào từ Trang chủ, Hồ sơ, Sổ tay) */.map((n) => `<a class="${cls}" href="${n[0]}"${TA[n[0]] ? ` data-tour-at="${TA[n[0]]}"` : ''} aria-label="${n[1]}" aria-current="${n[3].test(hash) ? 'page' : 'false'}">${icon[n[2]](cls === 'nav-a' ? 20 : 22)}<span>${cls === 'nav-a' ? n[1] : n[4] || n[1]}</span>${n[0] === '#/luyen-tap' && hwN ? `<i class="nav-n" title="${A.uiTx ? A.uiTx('hwBadge', { n: hwN }) : hwN}">${hwN}</i>` : ''}</a>`).join('');
+    const brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png?v=1797919882" alt="The Tutors – You deserve better" width="160" height="82"><img class="lg-dark" src="assets/logo-white.png?v=1797919882" alt="" aria-hidden="true" width="160" height="82"></span></a>`;
     return `<div class="shell">
       <aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px" data-tour-at="nav">${navLinks('nav-a')}</nav>
         ${sideResume()}</aside>
@@ -148,7 +156,11 @@
     if (G0 && A.loginWall) { const w = GUEST_WALL.find((x) => x[0].test(hash)); if (w) v = A.loginWall(w[1], w[2]); }
     /* Khách mở trang không có trong menu khách (Khóa học, Module, Hỏi Mentor): về Trang chủ, cuộn tới bảng so sánh khóa / Module */
     let gGo = '';
-    if (G0) { const g = [[/^#\/khoa-hoc\/?$/, 'g-cmp'], [/^#\/module\/?$/, 'g-mods']].find((x) => x[0].test(hash)); if (g) { if (g[1] === 'g-cmp' && A.guestExam && !A.examList().includes(A.guestExam())) { A.store.get().gExam = 'VSTEP'; A.store.save(); } v = A.views.home(); gGo = g[1]; history.replaceState(history.state, '', location.pathname + location.search + '#/'); } }
+    /* Khách mở link bài kiểm tra đầu vào cũ: làm ngay trong khung Tìm lộ trình ở Trang chủ (anh 22/12/2026: không mở trang mới) */
+    const kt = G0 && A.views.guestFind && A.gfStartTest && A.goalState && A.goalState.on() && hash.match(/^#\/kiem-tra-dau-vao(?:\/([\w-]+))?$/);
+    if (kt) { A.gfStartTest(kt[1] ? kt[1].toUpperCase() : ''); v = A.views.guestFind(); history.replaceState(history.state, '', location.pathname + location.search + '#/'); }
+    else if (G0 && A.views.tryHub && A.goalState && A.goalState.on() && /^#\/(khoa-hoc|module)\/?$/.test(hash)) { if (/khoa-hoc/.test(hash)) v = A.views.guestHome(true); else { v = A.views.tryHub(); gGo = 'g-mods'; history.replaceState(history.state, '', location.pathname + location.search + '#/hoc-thu'); } }
+    else if (G0) { const g = [[/^#\/khoa-hoc\/?$/, 'g-cmp'], [/^#\/module\/?$/, 'g-mods']].find((x) => x[0].test(hash)); if (g) { if (g[1] === 'g-cmp' && A.guestExam && !A.examList().includes(A.guestExam())) { A.store.get().gExam = 'VSTEP'; A.store.save(); } v = A.views.home(); gGo = g[1]; history.replaceState(history.state, '', location.pathname + location.search + '#/'); } }
     v = v || A.views.notFound();
     cur = v;
     document.title = v.title + ' · The Tutors';

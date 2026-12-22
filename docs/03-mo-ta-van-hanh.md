@@ -30,7 +30,7 @@ src/css/app.css       Toàn bộ giao diện app
 src/js/               Lõi: util, routes, store, content, examclock, timing, buddy, bubble, report, account, streak, xp, update, rl (bài Đọc / Nghe dùng chung)...
 src/js/data/          Nội dung: courses, roadmap, vstep, practice*, extra, mock1-5, vtopics, wordpics, examreg
 src/js/views/         Các trang: pages, lesson, practice, qbank, mock, mock-a2, mistakes, wbook, notes, plan, tools, modules*, vtopics, examreg
-src/admin/            admin.js, studio.js (trình soạn), toeic.js (soạn video tương tác), guard.js, flag.js, flag-standalone.js, css
+src/admin/            admin.js, studio.js (trình soạn), toeic.js (soạn video tương tác), qt-them.js (soạn 8 dạng câu thêm theo OLMS), guard.js, flag.js, flag-standalone.js, css
 scripts/              build.sh, các script kiểm thử Playwright, demo-video/ (quay video, tạm dừng), guidebook/ (dựng Sổ tay hướng dẫn bằng ảnh)
 huong-dan/            Sổ tay hướng dẫn bằng ảnh (SINH RA bởi scripts/guidebook/build.js)
 docs/                 Tài liệu bàn giao này
@@ -79,6 +79,7 @@ node scripts/homework-test.js      # khi sửa tài liệu, bài thầy giao, me
 node scripts/order-test.js         # khi sửa chuyển khoản QR: luật máy chủ order.gs + app tạo đơn, admin xác nhận, app tự mở
 node scripts/exam-off-test.js      # khi sửa danh sách kỳ thi, khóa: công tắc ẩn kỳ thi (EXAMS.on), ~40 giây
 node scripts/tvideo-test.js        # khi sửa video tương tác TOEIC (tvideo.js, src/admin/toeic.js): YouTube giả, ~30 giây; smoke-test tự gọi
+node scripts/qt-them-test.js       # khi sửa 8 dạng câu thêm (src/js/qt-them.js, src/admin/qt-them.js): học viên + trình soạn, ~40 giây; smoke-test tự gọi
 node scripts/cover-test.js         # khi sửa thẻ khóa / ảnh bìa
 node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ảnh ở /tmp/shots)
 node scripts/pace-test.js          # khi sửa đo tốc độ học (pace.js)
@@ -94,7 +95,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 |---|---|
 | `adblock-lists.js` | Làm mới `scripts/fixtures/adblock-generic.txt` (quy tắc ẩn chung của các danh sách chặn quảng cáo) cho smoke test. Chạy vài tháng một lần, cần mạng. |
 | `smoke-test.js` | Mở các trang chính ở 1280px và 390px không lỗi JS; không nút/khung nào bị tiện ích chặn quảng cáo ẩn (14.644 quy tắc EasyList, ABPVN, AdGuard, Fanboy, uBlock; docs/10 mục 15); chơi một lượt Luyện nhanh (màn chờ Bắt đầu/Hủy, chơi lại về 0 XP); `index.html`, `admin.html` trỏ tới file có thật; trang quản trị (cả bản chạy riêng `flag-standalone.js`) không trắng, không hiện bảng lỗi |
-| `mentor-e2e.js` | Buổi Mentor hai phía (docs/11 mục 5): xếp hàng, gọi 1/2 2/2, bỏ lượt, vào phòng, F5 mỗi bên, đóng tab rồi mở lại, mất mạng, Chờ thêm, Xong lượt (cờ lost), giải lao 30 giây, rời hàng, Kết thúc ca (tự đăng xuất về thẻ token) rồi F5; đăng nhập bằng token dùng thử, token riêng, token sai; so chữ, đồng hồ, chấm, nút hai bên; mọi thông báo Mentor là bong bóng; camera Mentor tự tắt khi hết lượt. Chạy `mentor.gs` thật trong Node, không gọi máy chủ thật. CI chạy ở job riêng |
+| `mentor-e2e.js` | Buổi Mentor hai phía (docs/11 mục 5), luôn chạy như lúc 10:00 sáng giờ VN để không lệch theo giờ CI (`CLOCK=11:48` để thử sát giờ hết ca): xếp hàng, gọi 1/2 2/2, bỏ lượt, vào phòng, F5 mỗi bên, đóng tab rồi mở lại, mất mạng, Chờ thêm, Xong lượt (cờ lost), giải lao 30 giây, rời hàng, Kết thúc ca (tự đăng xuất về thẻ token) rồi F5; đăng nhập bằng token dùng thử, token riêng, token sai; so chữ, đồng hồ, chấm, nút hai bên; mọi thông báo Mentor là bong bóng; camera Mentor tự tắt khi hết lượt. Chạy `mentor.gs` thật trong Node, không gọi máy chủ thật. CI chạy ở job riêng |
 | `homework-test.js` | Tài liệu thầy gửi, bài thầy giao: quyền xem, nộp, nộp lại, ảnh, chấm trùng, mất mạng; học viên, admin, trang soạn, Cổng Mentor |
 | `afi-test.js` | Tài trợ thành viên: luật máy chủ (trần, bấm lại không trừ hai lần, hạn, thu hồi, số máy, đổi số, quyền, dòng Sheet hỏng) và ba vai trên trình duyệt (admin, trưởng nhóm, thành viên; mã nhập ở hộp Tạo tài khoản, Đăng nhập, thanh toán; mức 100% và 50%; mất mạng, đóng tab giữa chừng) |
 | `order-test.js` | Đơn chuyển khoản QR: luật máy chủ (`order.gs`: tạo, tra bằng khóa bí mật, xác nhận, hủy, chặn quá 20 đơn chờ), rồi trình duyệt: QR thật, admin bấm Đã nhận tiền, app tự mở lộ trình |

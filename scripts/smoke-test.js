@@ -508,10 +508,14 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await ctx.addInitScript(() => { if (sessionStorage.getItem('itts-login') == null) sessionStorage.setItem('itts-login', ''); });
     const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message));
     await p.goto(BASE + '#/'); await p.waitForTimeout(800);
-    check(!!(await p.$('[data-gexam]')) && !(await p.$('.chip-adm')) && !(await p.$('.chip-streak')) && !!(await p.$('.chip-login')), `${vp.width}px khách: trang chủ khách (Bạn thi gì?), nút Đăng nhập, không bánh răng, không XP`);
+    check(!!(await p.$('[data-gf="exam"]')) && !(await p.$('.chip-adm')) && !(await p.$('.chip-streak')) && !!(await p.$('.chip-login')), `${vp.width}px khách: trang chủ khách (Bạn thi gì?), nút Đăng nhập, không bánh răng, không XP`);
     check(await p.evaluate(() => !App.COURSES.some((c) => c.owned)), `${vp.width}px khách: không có khóa của tài khoản mẫu`);
-    await p.click('[data-gexam="APTIS"]'); await p.waitForTimeout(300);
-    check(/aptis-/.test((await p.getAttribute('[data-tour-at="resume"]', 'href')) || ''), `${vp.width}px khách chọn APTIS: học thử khóa APTIS`);
+    /* Tìm lộ trình (views/guest.js): chọn APTIS, đầu ra, hạn; bài kiểm tra chạy ngay trong khung; Học thử theo kỳ thi đã chọn */
+    await p.click('[data-gf="exam"][data-gv="APTIS"]'); await p.waitForTimeout(300); await p.click('[data-gf="goal"]'); await p.waitForTimeout(200); await p.click('[data-gf="when"][data-gv="26"]'); await p.waitForTimeout(200);
+    await p.click('[data-gftest]'); await p.waitForTimeout(300); check(!!(await p.$('#gf-panel .gf-test [data-gfa]')) && /#\/$/.test(await p.evaluate(() => location.hash)), `${vp.width}px khách: bài kiểm tra trình độ chạy ngay trong khung, không đổi trang`);
+    for (let i = 0; i < 40 && await p.$('#gf-panel [data-gfa]'); i++) { await p.click((await p.$('#gf-panel [data-gfend]')) ? '#gf-panel [data-gfend]' : '#gf-panel [data-gfa]'); await p.waitForTimeout(60); }
+    check(/aptis-/.test((await p.getAttribute('#gf-panel [data-tour-at="resume"]', 'href').catch(() => '')) || ''), `${vp.width}px khách xong bài kiểm tra: lộ trình APTIS, nút Học thử Buổi 1`);
+    await p.goto(BASE + '#/hoc-thu'); await p.waitForTimeout(500); check(!!(await p.$('.gt-ses a[href*="aptis-"]')), `${vp.width}px khách: Học thử miễn phí theo APTIS đã chọn`);
     await p.goto(BASE + '#/tien-do'); await p.waitForTimeout(400); check(!!(await p.$('.lg-wall')), `${vp.width}px khách mở Tiến độ: thẻ mời đăng nhập`);
     await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(500); check((await p.$$('[data-testbuy]')).length > 0 && (await p.$$('[data-start]')).length > 0, `${vp.width}px khách: Luyện tập có đề làm thử và đề đang khóa (bấm sang Khóa học)`);
     await p.goto(BASE + '#/thanh-toan/vstep-b1'); await p.waitForTimeout(800); await p.click('.co-bar [data-nav="1"]'); await p.waitForTimeout(300);
@@ -529,6 +533,8 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
   await b.close();
   /* Video tương tác TOEIC (scripts/tvideo-test.js, ~30 giây, trình phát YouTube giả): học viên + trang soạn */
   { console.log('\nVideo tương tác TOEIC…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'tvideo-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'video tương tác TOEIC (tvideo-test.js) qua hết'); }
+  /* 8 dạng câu thêm theo OLMS (scripts/qt-them-test.js, ~40 giây): học viên + trình soạn */
+  { console.log('\nDạng câu thêm…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'qt-them-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'dạng câu thêm (qt-them-test.js) qua hết'); }
   { console.log('\nTài liệu, bài thầy giao…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'homework-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { ORIGIN: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'tài liệu, bài thầy giao: đạt hết (homework-test.js)'); }
   { console.log('\nCông tắc ẩn kỳ thi…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'exam-off-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'công tắc ẩn kỳ thi (exam-off-test.js) qua hết'); }
   /* Bộ kiểm hai phía buổi Mentor (scripts/mentor-e2e.js, ~8 phút, máy chủ giả + Zoom giả, không gọi máy chủ thật). Chạy khi có đổi phần Mentor so với main

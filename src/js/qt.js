@@ -18,6 +18,7 @@
    CATEGORIZE               cat                       Phân loại
    AUDIO_RESPONSE           ar                        Đọc to
    VIDEO_BRANCH             tvideo                    Video tương tác (views/tvideo.js: đường đi, trình phát, chấm)
+   Dạng thêm theo hệ thống OLMS (tn, lm, tb, lb, seq, mw, pic, rd): qt-them.js, nối qua ext()
    Trang học không chấm theo đặc tả (giữ nguyên): cards (Flashcard), theory (Lý thuyết), dialogue (Lời thoại),
    speak (Luyện nói), write (Luyện viết).
    Định dạng từng dạng: docs/05-quy-trinh-nhap-tai-lieu.md, mục "Dạng bài tập". ========================================================= */
@@ -49,12 +50,19 @@
   PAGES.forEach((t) => { BY_K[t.k] = t; });
   /* Dạng làm được bên trong Bài đọc / nghe và trong đề Luyện tập */
   const SUB = ['mc', 'ms', 'tf', 'fill', 'dd', 'open', 'hot'];
+  /* Câu hỏi khi video dừng (Video tương tác): chỉ các dạng trả lời nhanh */
+  const ASK = SUB.slice();
+  /* Dạng khai ở file khác (qt-them.js): EXT[kind] = { done, grade, answer, user, est, body, click, input, err, migrate, toSpec, fromSpec, partial, soft, sub } */
+  const EXT = {};
+  function ext(list) { list.forEach((t) => { EXT[t.k] = t; LIST.push(t); BY_K[t.k] = t; BY_CODE[t.code] = t; if (t.sub) SUB.push(t.k); }); }
+  const X = (q) => (q && EXT[q.kind]) || null;
   const LET = 'ABCDEFGH';
   /* Video tương tác: xử lý ở views/tvideo.js (trong Node: tự nạp file đó) */
   const TV = () => (root.App && root.App.tv) || (typeof require === 'function' ? require('./views/tvideo.js') : null);
 
   const blank = (x) => x == null || !String(x).trim();
-  const norm = (x) => String(x == null ? '' : x).trim().toLowerCase().replace(/[’‘`]/g, "'").replace(/[“”]/g, '"').replace(/[.?!,;:"]/g, '').replace(/\s+/g, ' ');
+  /* 40,000 = 40.000 = 40000; 9:30 = 9.30 nhưng khác 930, 2.5 khác 25 */
+  const norm = (x) => String(x == null ? '' : x).trim().toLowerCase().replace(/[’‘`]/g, "'").replace(/[“”]/g, '"').replace(/(\d)[.,](?=\d{3}(?!\d))/g, '$1').replace(/(\d)[.,:](?=\d)/g, '$1~').replace(/[.?!,;:"]/g, '').replace(/\s+/g, ' ');
   const arr = (v) => (Array.isArray(v) ? v : v == null || v === '' ? [] : [v]);
   const strs = (v) => arr(v).map((x) => String(x == null ? '' : x).trim()).filter(Boolean);
   /* Xáo trộn cố định theo nội dung: cùng câu thì cùng thứ tự trên mọi máy */
@@ -129,7 +137,8 @@
       q.a = items.join(' '); q.bank = mix(all.length, all.join('|')).map((i) => all[i]); delete q.items;
     }
     if (K === 'order' && q.dist) { q.dist = strs(q.dist); const b = q.bank || (q.bank = []); q.dist.forEach((x) => { if (!b.includes(x)) b.push(x); }); }
-    if (K === 'tvideo') arr(q.segs).forEach((g) => { if (g && g.ask) { migrate(g.ask); if (!SUB.includes(g.ask.kind)) g.ask.kind = 'mc'; } });
+    if (EXT[K] && EXT[K].migrate) EXT[K].migrate(q);
+    if (K === 'tvideo') arr(q.segs).forEach((g) => { if (g && g.ask) { migrate(g.ask); if (!ASK.includes(g.ask.kind)) g.ask.kind = 'mc'; } });
     if (K === 'passage') { q.qs = arr(q.qs).map((c) => { migrate(c); if (!SUB.includes(c.kind)) c.kind = 'mc'; return c; }); if (q.text != null) q.text = arr(q.text); }
     return q;
   }
@@ -168,6 +177,7 @@
     if (k === 'hot') { out.s = P.text || ''; out.a = arr(P.answer_indexes || P.correct_indexes || P.answers).map(Number); }
     if (k === 'cat') out.groups = arr(P.buckets || P.groups).map((g) => [String(g.name || ''), strs(g.items)]);
     if (k === 'ar') { out.s = P.sentence || P.reference_text || ''; if (P.reference_text && P.reference_text !== out.s) out.ref = P.reference_text; }
+    if (EXT[k]) EXT[k].fromSpec(P, out, o);
     if (k === 'tvideo') { out.src = P.src || ''; out.segs = arr(P.segments || P.segs); }
     if (k === 'passage') { const tx = P.text || P.content; if (tx) out.text = Array.isArray(tx) ? tx : String(tx).split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean); if (P.title) out.title = P.title; out.qs = arr(P.children || P.questions).map((c) => migrate(fromSpec(c))); }
     return out;
@@ -198,6 +208,7 @@
     if (q.kind === 'cat') P.buckets = (q.groups || []).map((g) => ({ name: g[0], items: g[1] || [] }));
     if (q.kind === 'ar') { P.sentence = q.s || ''; P.reference_text = q.ref || q.s || ''; }
     if (q.kind === 'passage') { if (q.title) P.title = q.title; if (q.text) P.text = q.text.join('\n\n'); P.child_ids = (q.qs || []).map((c, i) => (o.id || 'q') + '_' + (i + 1)); }
+    if (X(q)) X(q).toSpec(q, P, o);
     if (q.kind === 'tvideo') { P.src = q.src || ''; P.segments = q.segs || []; }
     if (q.kind === 'cards') P.cards = (q.items || []).map((w) => ({ word: w[0], meaning: w[1], example: w[2] || '' }));
     return o;
@@ -233,7 +244,8 @@
       else if (!(Number.isInteger(q.a) && q.a >= 0 && q.a < op.length)) e.push('chưa chọn đáp án đúng');
     };
     const ask = () => { if (blank(q.p) && blank(q.s) && blank(q.audio)) e.push('chưa có câu hỏi'); };
-    if (K === 'mc') { ask(); choice(false); }
+    if (EXT[K]) EXT[K].err(q, e, o);
+    else if (K === 'mc') { ask(); choice(false); }
     else if (K === 'ms') { ask(); choice(true); }
     else if (K === 'tf') { if (blank(q.s) && blank(q.p)) e.push('chưa có mệnh đề cần xét'); if (typeof q.a !== 'boolean') e.push('chưa chọn True hoặc False'); }
     else if (K === 'fill' || K === 'dd') {
@@ -254,12 +266,12 @@
       if (!(q.qs || []).length) e.push('chưa có câu hỏi con');
       (q.qs || []).forEach((c, i) => err(c, o).forEach((x) => e.push('câu ' + (i + 1) + ': ' + x)));
     }
-    if (o.strict && BY_CODE[(BY_K[K] || {}).code] && K !== 'passage' && K !== 'tvideo' && K !== 'ar' && blank(q.ex)) e.push('thiếu giải thích');
+    if (o.strict && BY_CODE[(BY_K[K] || {}).code] && K !== 'passage' && K !== 'tvideo' && K !== 'ar' && !(EXT[K] && EXT[K].soft) && blank(q.ex)) e.push('thiếu giải thích');
     return e;
   }
 
   /* ---------- Chấm điểm ---------- */
-  const fresh = (q) => (q && q.kind === 'tvideo' ? TV().fresh() : q && q.kind === 'passage' ? { sub: (q.qs || []).map(fresh) } : { pick: null, picks: [], vals: [], at: 0, text: '', sel: [], place: {}, cur: null, said: null, score: null, rec: false, err: '' });
+  const fresh = (q) => (q && q.kind === 'tvideo' ? TV().fresh() : q && q.kind === 'passage' ? { sub: (q.qs || []).map(fresh) } : { pick: null, picks: [], vals: [], at: 0, text: '', sel: [], place: {}, cur: null, said: null, score: null, rec: false, err: '', ck: {} });
   const okText = (v, a, acc) => !blank(v) && [a].concat(acc || []).some((x) => !blank(x) && norm(x) === norm(v));
   /* So câu đọc to với câu chuẩn: tỉ lệ từ của câu chuẩn có trong lời nhận được (đúng thứ tự gần đúng) */
   function sayScore(target, said) {
@@ -273,6 +285,7 @@
   const canSR = () => typeof window !== 'undefined' && !!(window.SpeechRecognition || window.webkitSpeechRecognition);
   function done(q, s) {
     if (!q || !s) return false;
+    if (X(q)) return X(q).done(q, s);
     switch (q.kind) {
       case 'mc': return s.pick != null;
       case 'tf': return s.pick != null;
@@ -289,6 +302,7 @@
   }
   function grade(q, s) {
     if (!q || !s) return false;
+    if (X(q)) return X(q).grade(q, s);
     switch (q.kind) {
       case 'mc': return s.pick === q.a;
       case 'tf': return s.pick === !!q.a;
@@ -305,11 +319,12 @@
     }
   }
   /* Bài đọc/nghe: số câu con đúng */
-  const partial = (q, s) => (q.kind === 'tvideo' ? TV().partial(q, s) : q.kind === 'passage' ? { right: (q.qs || []).filter((c, i) => grade(c, s.sub[i])).length, total: (q.qs || []).length } : null);
+  const partial = (q, s) => (X(q) ? (X(q).partial ? X(q).partial(q, s) : null) : q.kind === 'tvideo' ? TV().partial(q, s) : q.kind === 'passage' ? { right: (q.qs || []).filter((c, i) => grade(c, s.sub[i])).length, total: (q.qs || []).length } : null);
   /* Không chấm đúng/sai (đọc to khi trình duyệt không nhận được giọng nói: học viên tự chấm) */
-  const soft = (q, s) => q.kind === 'ar' && (!s || s.said == null);
+  const soft = (q, s) => (X(q) ? !!X(q).soft : q.kind === 'ar' && (!s || s.said == null));
   const fillLine = (q, f) => { let i = 0; return String(q.s || '').replace(GAP, () => f(i++)); };
   function answerText(q) {
+    if (X(q)) return X(q).answer(q);
     switch (q.kind) {
       case 'mc': case 'theory': case 'dialogue': return (q.opts || [])[q.a] || '';
       case 'ms': return arr(q.a).map((i) => (q.opts || [])[i]).join(' · ');
@@ -328,6 +343,7 @@
   }
   function userText(q, s) {
     if (!s) return '';
+    if (X(q)) return X(q).user(q, s);
     switch (q.kind) {
       case 'mc': return s.pick == null ? '' : (q.opts || [])[s.pick];
       case 'ms': return s.picks.map((i) => (q.opts || [])[i]).join(' · ');
@@ -346,7 +362,8 @@
   function est(q) {
     const W = (t) => (t ? String(Array.isArray(t) ? t.join(' ') : t).trim().split(/\s+/).filter(Boolean).length : 0);
     let e = 8 + W([q.instr, q.p, q.s].filter(Boolean).join(' ')) / 2.5;
-    switch (q.kind) {
+    if (X(q)) e += X(q).est(q);
+    else switch (q.kind) {
       case 'ms': e += W(q.opts) / 2.5 + 4 * (q.opts || []).length + 5; break;
       case 'tf': e += 6 + (q.audio ? W(q.audio) / 2.3 + 5 : 0); break;
       case 'fill': e += 8 + (q.blanks || []).length * (chipMode(q) ? 5 : 8); break;
@@ -368,6 +385,7 @@
   function body(q, s, o = {}) {
     const A = root.App, { esc, icon } = A, c = !!o.checked, qi = o.qi == null ? '' : o.qi;
     const at = (a, v, extra) => `data-qa="${a}" data-qi="${qi}"${v != null ? ` data-qv="${esc(v)}"` : ''}${extra || ''}`;
+    if (X(q)) return X(q).body(q, s, o, qi);
     if (q.kind === 'mc') return `<div class="opts">${(q.opts || []).map((t, i) => { let k = ''; if (c && i === q.a) k = 'good'; else if (c && i === s.pick) k = 'bad'; else if (!c && i === s.pick) k = 'sel'; return `<button class="opt ${k}" ${at('pick', i)} ${c ? 'disabled' : ''}><span class="key">${LET[i]}</span><span>${esc(t)}</span></button>`; }).join('')}</div>`;
     if (q.kind === 'ms') {
       const A2 = arr(q.a);
@@ -425,6 +443,22 @@
     if (q.kind === 'tvideo') return TV().body(q, s, o);
     return '';
   }
+  /* Dòng báo sai: dạng đã ghi đáp án ngay cạnh chỗ sai (EXT có partial) thì báo số câu đúng, khỏi lặp cả danh sách đáp án */
+  function noText(q, s) {
+    const { esc } = root.App, p = EXT[q.kind] && s && partial(q, s);
+    return p ? `<span>Bạn đúng <b>${p.right}/${p.total}</b> câu. ${esc((root.App.UI_TEXT || {}).qxFix || 'Đáp án đúng ghi ngay cạnh chỗ sai.')}</span>` : `<span>Đáp án đúng: <b>${esc(answerText(q))}</b></span>`;
+  }
+  /* Vẽ lại xong thì trả con trỏ bàn phím về đúng nút (câu vừa dời đi theo vị trí mới, ô vừa dùng thì sang ô kế) */
+  function refocus(box, d) {
+    if (!box || !d || !d.qa || (document.activeElement && document.activeElement !== document.body)) return;
+    const qi = d.qi == null ? '' : d.qi, all = (a) => [...box.querySelectorAll(`[data-qa="${a}"][data-qi="${qi}"]:not([disabled])`)];
+    let f = null;
+    if (d.qa === 'sqm') { const [i, g] = String(d.qv).split(':').map(Number), j = i + g; f = all('sqm').find((x) => x.dataset.qv === j + ':' + g) || all('sqm').find((x) => x.dataset.qv === j + ':' + -g); }
+    else if (d.qa === 'sqa' || d.qa === 'chip') f = all(d.qa)[0] || all(d.qa === 'chip' ? 'slot' : 'sqm')[0];
+    else if (d.qa === 'sqx') f = all('sqx')[Math.max(0, +d.qv - 1)] || all('sqa')[0];
+    else f = all(d.qa).find((x) => (x.dataset.qv || '') === (d.qv || ''));
+    if (f) f.focus({ preventScroll: true });
+  }
   /* Bài đọc / nghe: đoạn gốc + câu hỏi con, bấm câu thì đoạn liên quan sáng lên, thanh số câu */
   function passage(q, s, o) {
     const A = root.App, { esc, icon, rl } = A, c = !!o.checked, K = o.key || 'qt', paras = (q.text || []).some((t) => String(t || '').trim()) ? q.text : []; /* chỉ có đoạn nghe: không vẽ ô bài đọc trống */
@@ -436,7 +470,7 @@
     const items = Q.map((x, i) => {
       const hl = paras.length ? rl.paras(paras, { para: x.para, q: x.p, ex: x.ex, ev: x.ev }) : null, ok = c && grade(x, s.sub[i]);
       const nm = BY_K[x.kind] ? BY_K[x.kind].name : '';
-      return `<article class="card eq${rl.cur(K, i)}" ${rl.q(K, i, hl)}><div class="eq-h"><h4>${i + 1}. ${esc(x.p || '')}</h4><div class="rl-acts"><span class="tag t-gray">${esc(nm)}</span>${A.hintBtn ? A.hintBtn('kind:' + x.kind) : ''}${rl.chip(hl)}</div></div>${x.s && !['fill', 'dd', 'hot'].includes(x.kind) ? `<div class="sent">${esc(x.s)}</div>` : ''}${body(x, s.sub[i], { checked: c, qi: i })}${c ? `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? icon.check(18) + ' Chính xác' : icon.x(18) + ' Đáp án đúng: <b>' + esc(answerText(x)) + '</b>'}</div>${x.ex ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${esc(x.ex)}</p></div>` : ''}</div>` : ''}</article>`;
+      return `<article class="card eq${rl.cur(K, i)}" ${rl.q(K, i, hl)}><div class="eq-h"><h4>${i + 1}. ${esc(x.p || '')}</h4><div class="rl-acts"><span class="tag t-gray">${esc(nm)}</span>${A.hintBtn ? A.hintBtn('kind:' + x.kind) : ''}${rl.chip(hl)}</div></div>${x.ctx ? `<div class="sent ctx">${esc(x.ctx)}</div>` : ''}${x.s && !['fill', 'dd', 'hot'].includes(x.kind) ? `<div class="sent">${esc(x.s)}</div>` : ''}${body(x, s.sub[i], { checked: c, qi: i })}${c ? `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? icon.check(18) + ' Chính xác' : icon.x(18) + ' ' + noText(x, s.sub[i])}</div>${x.ex ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${esc(x.ex)}</p></div>` : ''}</div>` : ''}</article>`;
     }).join('');
     return `<div class="q-body qt-pass${pre ? ' has-side' : ''}" ${rl.wrap(K)}>${paras.length ? rl.tabs(K, dn, Q.length, q.audio ? 'Bài nghe, đọc' : 'Bài đọc') : ''}${pre ? `<div class="sticky${paras.length ? ' rl-col-p' : ''}">${pre}</div>` : ''}<div class="stack rl-col-q">${nav}${items}</div></div>`;
   }
@@ -452,6 +486,7 @@
     if (d.qa === 'pplay') { if (s0.playing) { A.tts.stop(); s0.playing = false; } else if (A.tts.play(q0.audio, () => { s0.playing = false; redraw && redraw(); })) s0.playing = true; else { s0.script = true; A.toast('Trình duyệt chưa hỗ trợ đọc to, đã mở lời thoại.'); } return true; }
     if (d.qa === 'pscript') { s0.script = !s0.script; return true; }
     const [q, s] = subOf(q0, s0, d.qi); if (!q || !s) return false;
+    if (X(q) && X(q).click && X(q).click(q, s, d, redraw)) return true;
     const v = d.qv;
     switch (d.qa) {
       case 'pick': s.pick = +v; break;
@@ -488,23 +523,24 @@
   /* Gõ / chọn trong ô: t = phần tử có data-qin */
   function input(q0, s0, t) {
     const [q, s] = subOf(q0, s0, t.dataset.qi); if (!q || !s) return false;
+    if (X(q) && X(q).input && X(q).input(q, s, t)) return true;
     if (t.dataset.qin === 'fill' || t.dataset.qin === 'dd') { s.vals[+t.dataset.qb] = t.value; return true; }
     if (t.dataset.qin === 'open') { s.text = t.value; return true; }
     return false;
   }
-  const stop = () => { stopRec(); if (root.App && root.App.tv && root.App.tv.stop) root.App.tv.stop(); };
+  const stop = () => { stopRec(); if (qt.stopRun) qt.stopRun(); if (root.App && root.App.tv && root.App.tv.stop) root.App.tv.stop(); };
 
   const qt = {
-    LIST, PAGES, SUB, BY_K, BY_CODE, AR_PASS,
+    LIST, PAGES, SUB, ASK, EXT, ext, okText, BY_K, BY_CODE, AR_PASS,
     name: (k) => (BY_K[k] ? BY_K[k].name : k),
     code: (k) => (BY_K[k] && BY_K[k].code) || '',
-    owns: (k) => ['ms', 'tf', 'fill', 'dd', 'open', 'hot', 'cat', 'ar', 'passage', 'tvideo'].includes(k),
+    owns: (k) => !!EXT[k] || ['ms', 'tf', 'fill', 'dd', 'open', 'hot', 'cat', 'ar', 'passage', 'tvideo'].includes(k),
     /* Câu cho sẵn (s) đã nằm trong phần làm bài, không in thêm ở đầu thẻ */
-    ownsS: (k) => ['fill', 'dd', 'hot', 'ar'].includes(k),
+    ownsS: (k) => k === 'rd' || ['fill', 'dd', 'hot', 'ar'].includes(k),
     migrate, migrateAll, migrateSessions, fromSpec, fromSpecList, toSpec, toSpecList,
-    err, fresh, done, grade, partial, soft, answerText, userText, est, body, click, input, stop,
+    noText, refocus, err, fresh, done, grade, partial, soft, answerText, userText, est, body, click, input, stop,
     tokens, gapCount, ddOpts, fillChips, catItems, orderItems, sayScore, mix, norm
   };
-  if (typeof module !== 'undefined' && module.exports) module.exports = qt;
+  if (typeof module !== 'undefined' && module.exports) { module.exports = qt; require('./qt-them.js')(qt); }
   if (root.App) root.App.qt = qt;
 })(typeof window !== 'undefined' ? window : globalThis);

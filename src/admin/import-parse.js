@@ -99,16 +99,17 @@
   const TPL = { multiple_choice: 'mc', trac_nghiem: 'mc', mcq: 'mc', multi_select: 'ms', chon_nhieu_dap_an: 'ms', chon_nhieu: 'ms', true_false: 'tf', dung_sai: 'tf', dung_hay_sai: 'tf',
     fill_blank: 'fill', dien_vao_cho_trong: 'fill', dien_tu: 'fill', go_dap_an: 'type', matching: 'match', noi_cap: 'match', reorder: 'order', sap_xep_cau: 'order', sap_xep: 'order',
     open_ended: 'open', tu_luan_ngan: 'open', tu_luan: 'open', passage: 'passage', bai_doc_nghe: 'passage', bai_doc: 'passage', bai_nghe: 'passage', dropdown: 'dd', chon_tu_tha_xuong: 'dd',
-    hot_text: 'hot', cham_chon_tu: 'hot', categorize: 'cat', phan_loai: 'cat', audio_response: 'ar', doc_to: 'ar', flashcard: 'card', the_tu: 'card' };
+    hot_text: 'hot', cham_chon_tu: 'hot', categorize: 'cat', phan_loai: 'cat', audio_response: 'ar', doc_to: 'ar', true_false_not_given: 'tn', yes_no_not_given: 'tn', dung_sai_khong_co: 'tn', dung_sai_khong_co_thong_tin: 'tn', list_matching: 'lm', ghep_voi_danh_sach: 'lm', table_completion: 'tb', dien_bang: 'tb', dien_bang_so_do_ghi_chu: 'tb', sentence_ordering: 'seq', sap_xep_doan_van: 'seq', multi_writing: 'mw', viet_nhieu_o: 'mw', describe_picture: 'pic', ta_tranh: 'pic', read_aloud: 'rd', doc_doan_van: 'rd', flashcard: 'card', the_tu: 'card' };
   const tplOf = (v) => { const k = NORM(v).replace(/ /g, '_'); return TPL[k] || (/dung sai|true false/.test(NORM(v)) ? 'tf' : /go|type/.test(NORM(v)) ? 'type' : /dien|fill/.test(NORM(v)) ? 'fill' : ''); };
   const bar = (v) => String(v || '').split('|').map((x) => x.trim()).filter(Boolean);
+  const sec = (it, i, d) => { const n = (it.secs || [])[i]; return n >= 0 ? n : d; };
   const semi = (v) => String(v || '').split(';').map((x) => x.trim());
   /* Bảng (Excel / CSV / Google Sheet). Dòng đầu là tên cột. Mẫu đầy đủ: TEMPLATE_CSV (nút "Tải file mẫu" trong trình soạn) */
   function rowsToItems(rows) {
     if (!rows.length) return [];
     const hd = rows[0].map(NORM), col = (...names) => hd.findIndex((h) => names.includes(h));
     const c = { t: col('question template', 'template', 'dang', 'loai', 'type', 'dang bai', 'question type'), id: col('ma', 'id', 'ma cau'), par: col('bai me', 'parent', 'parent id', 'ma bai me'), p: col('cau hoi', 'de', 'question', 'cau hoi de bai', 'yeu cau', 'de bai'), s: col('cau', 'cau cho san', 'cau vi du', 'sentence', 'cau doan chu', 'doan chu', 'cau hoac doan chu'), a: col('dap an', 'answer', 'dap an dung'), acc: col('cach viet khac', 'dap an phu', 'accepted answers'), dist: col('tu gay nhieu', 'distractors'), ex: col('giai thich', 'explanation'), au: col('loi doc', 'audio', 'script'), pa: col('doan', 'doan lien quan', 'paragraph', 'para'), w: col('tu', 'tu vung', 'word'), m: col('nghia', 'meaning') };
-    const oc = ['a', 'b', 'c', 'd', 'e', 'f'].map((k) => hd.indexOf(k)).filter((i) => i >= 0);
+    const oc = 'abcdefghijkl'.split('').map((k) => hd.indexOf(k)).filter((i) => i >= 0);
     if (c.p < 0 && c.w < 0 && c.s < 0) return null;
     const out = rows.slice(1).map((r) => {
       const g = (i) => (i >= 0 ? String(r[i] == null ? '' : r[i]).trim() : '');
@@ -117,7 +118,7 @@
       const opts = oc.map((i) => g(i)).filter((x) => x), av = g(c.a);
       const t = t0 || (!opts.length && av ? 'type' : 'mc');
       const base = { t, id: g(c.id), parent: g(c.par), p: g(c.p), s: g(c.s), opts: [], a: -1, acc: [], ex: g(c.ex), audio: g(c.au), para: paraVal(g(c.pa)) };
-      const letter = (x) => (/^[A-Fa-f]$/.test(x) ? 'ABCDEF'.indexOf(x.toUpperCase()) : opts.findIndex((o) => NORM(o) === NORM(x)));
+      const letter = (x) => (/^[A-La-l]$/.test(x) ? 'ABCDEFGHIJKL'.indexOf(x.toUpperCase()) : opts.findIndex((o) => NORM(o) === NORM(x)));
       if (t === 'mc') return Object.assign(base, { opts, a: letter(av) });
       if (t === 'ms') return Object.assign(base, { opts, a: av.split(/[,;\s]+/).filter(Boolean).map(letter).filter((x) => x >= 0) });
       if (t === 'tf') return Object.assign(base, { opts: ['Đúng', 'Sai'], a: /^(s|sai|f|false|b)$/i.test(av) ? 1 : 0, s: base.s || base.p, p: base.s ? base.p : 'Đúng hay sai?' });
@@ -127,6 +128,15 @@
       if (t === 'open') return Object.assign(base, { a: av, acc: bar(g(c.acc)) });
       if (t === 'match') return Object.assign(base, { pairs: opts.map((o) => o.split(/\s*(?:=|→|->|\t)\s*/)).filter((x) => x.length >= 2).map((x) => [x[0].trim(), x.slice(1).join(' = ').trim()]) });
       if (t === 'order') return Object.assign(base, { a: av, dist: bar(g(c.dist)) });
+      /* Dạng thêm theo OLMS. Ghép danh sách: A, B, C là danh sách, mỗi dòng ở cột Câu là một câu, đáp án "B; A; C". Điền bảng: mỗi dòng một hàng, ô cách nhau bằng |, dòng bắt đầu bằng # là tên cột, cột A ghi bảng / sơ đồ / ghi chú */
+      const lines = base.s.split('\n').map((x) => x.trim()).filter(Boolean);
+      if (t === 'tn') return Object.assign(base, { a: av, set: /^(y|yes|n|no|có|không)$/i.test(av) || /yes/i.test(g(c.t)) ? 'yn' : 'tf' });
+      if (t === 'lm') { const L = av.split(/[;,\s]+/).filter(Boolean).map(letter); return Object.assign(base, { list: opts, items: lines.map((x, i) => [x, L[i] == null ? -1 : L[i]]), reuse: ((K) => new Set(K).size !== K.length)(L.filter((x) => x >= 0)) }); }
+      if (t === 'tb') { const A0 = semi(av), C0 = semi(g(c.acc)), D0 = semi(g(c.dist)), cells = (x) => x.split('|').map((y) => y.trim()), k = NORM(opts[0]); return Object.assign(base, { look: /so do|flow/.test(k) ? 'flow' : /ghi chu|note|tom tat/.test(k) ? 'note' : 'table', head: lines[0] && lines[0][0] === '#' ? cells(lines[0].slice(1)) : [], rows: lines.filter((x) => x[0] !== '#').map(cells), blanks: A0.map((x, i) => [x, bar(C0[i]), bar(D0[i])]) }); }
+      if (t === 'seq') return Object.assign(base, { items: av.split(/\s+\/\s+|\n/).map((x) => x.trim()).filter(Boolean) });
+      if (t === 'mw') return Object.assign(base, { boxes: opts.map((o) => { const m = o.split('|').map((x) => x.trim()); return [m[0] || '', m[1] || '', +m[2] || 0, +m[3] || 0, m.slice(4).join(' | ')]; }) });
+      if (t === 'pic') return Object.assign(base, { pics: opts, sample: av, secs: bar(g(c.acc)).map(Number) });
+      if (t === 'rd') return Object.assign(base, { secs: bar(g(c.acc)).map(Number) }); /* cột Cách viết khác: giờ chuẩn bị | giờ nói, tính bằng giây */
       if (t === 'hot') return base;
       if (t === 'cat') return Object.assign(base, { groups: opts.map((o) => { const m = o.match(/^([^:：]+)[:：]\s*(.*)$/); return m ? [m[1].trim(), bar(m[2])] : [o, []]; }) });
       if (t === 'ar') return Object.assign(base, { s: base.s || base.p, p: base.s ? base.p : 'Đọc to câu sau' });
@@ -153,6 +163,13 @@
       if (it.t === 'open') return mig({ kind: 'open', instr: 'Gõ câu trả lời.', p: it.p, s: it.s || undefined, a: it.a || '', acc: it.acc || [] });
       if (it.t === 'match') { const P = it.pairs || [], q = QT(); return mig({ kind: 'match', p: it.p || 'Nối cặp', pairs: P, ro: q ? q.mix(P.length, JSON.stringify(P)) : P.map((x, i) => i) }); }
       if (it.t === 'order') { const ch = String(it.a || '').includes('/') ? String(it.a).split('/').map((x) => x.trim()).filter(Boolean) : String(it.a || '').split(/\s+/).filter(Boolean); return mig({ kind: 'order', instr: 'Bấm các ô chữ theo đúng thứ tự để tạo câu.', p: it.p || 'Sắp xếp thành câu đúng', items: ch, dist: it.dist || [] }); }
+      if (it.t === 'tn') return mig({ kind: 'tn', p: it.p || 'Mệnh đề này đúng, sai hay không có thông tin?', s: it.s, set: it.set, a: it.a });
+      if (it.t === 'lm') return mig(Object.assign({ kind: 'lm', p: it.p || 'Ghép mỗi câu với một mục', list: it.list, items: it.items }, it.reuse ? { reuse: true } : {}));
+      if (it.t === 'tb') return mig({ kind: 'tb', p: it.p || 'Hoàn thành bảng', look: it.look, title: '', head: it.head, rows: it.rows, blanks: it.blanks });
+      if (it.t === 'seq') return mig({ kind: 'seq', p: it.p || 'Sắp xếp các câu thành đoạn văn hợp lý', first: it.s || '', items: it.items });
+      if (it.t === 'mw') return mig({ kind: 'mw', p: it.p || 'Viết câu trả lời vào từng ô', sit: it.s || '', boxes: it.boxes, checks: ['Trả lời đúng câu hỏi', 'Đủ số từ yêu cầu'] });
+      if (it.t === 'pic') return mig({ kind: 'pic', p: it.p || 'Tả bức tranh', pics: it.pics, q: it.s || 'Describe this picture.', prep: sec(it, 0, 0), lim: sec(it, 1, 45), checks: ['Có câu tổng quan mở đầu', 'Nói đủ thời gian'], sample: it.sample || '' });
+      if (it.t === 'rd') return mig({ kind: 'rd', p: it.p || 'Đọc to đoạn văn', s: it.s, prep: sec(it, 0, 45), lim: sec(it, 1, 45), checks: ['Đọc rõ âm cuối', 'Ngắt nghỉ đúng dấu câu'] });
       if (it.t === 'hot') return mig({ kind: 'hot', p: it.p || 'Chạm vào từ đúng yêu cầu', s: it.s });
       if (it.t === 'cat') return mig({ kind: 'cat', p: it.p || 'Xếp mỗi thẻ vào đúng nhóm', groups: it.groups || [] });
       if (it.t === 'ar') return mig({ kind: 'ar', p: it.p || 'Đọc to câu sau', s: it.s });
@@ -165,7 +182,7 @@
     if (imp === 'a2item') return { audio: it.audio, q: it.p, opts: it.opts, a, ex: it.ex };
     return hasPara(it) ? [it.p, it.opts, a, it.ex, it.para] : [it.p, it.opts, a, it.ex];
   }
-  /* File mẫu để nhập hàng loạt (Excel / Google Sheet / CSV): mỗi dòng một câu, đủ 12 Question template theo đặc tả */
+  /* File mẫu để nhập hàng loạt (Excel / Google Sheet / CSV): mỗi dòng một câu, các Question template (trừ IMAGE_LABEL) */
   const TEMPLATE_ROWS = [
     ['Mã', 'Bài mẹ', 'Question template', 'Câu hỏi', 'Câu / đoạn chữ', 'A', 'B', 'C', 'D', 'Đáp án', 'Cách viết khác', 'Từ gây nhiễu', 'Giải thích', 'Lời đọc', 'Đoạn'],
     ['', '', 'MULTIPLE_CHOICE', 'Chọn nghĩa của từ "Apple"', '', 'Quả táo', 'Quả cam', 'Quả chuối', '', 'A', '', '', 'Apple = quả táo.', '', ''],
@@ -179,6 +196,13 @@
     ['', '', 'HOT_TEXT', 'Chạm vào từ sai ngữ pháp', 'They [[was]] very happy yesterday.', '', '', '', '', '', '', '', 'They đi với were.', '', ''],
     ['', '', 'CATEGORIZE', 'Xếp từ vào đúng nhóm', '', 'Danh từ: cat | table', 'Động từ: run | eat', '', '', '', '', '', 'Danh từ chỉ vật, động từ chỉ hành động.', '', ''],
     ['', '', 'AUDIO_RESPONSE', 'Đọc to câu sau', 'How are you today?', '', '', '', '', '', '', '', '', '', ''],
+    ['', '', 'TRUE_FALSE_NOT_GIVEN', 'Mệnh đề này đúng, sai hay không có thông tin?', 'The library opens on Sundays.', '', '', '', '', 'Not Given', '', '', 'Bài không nói tới Chủ nhật.', '', ''],
+    ['', '', 'LIST_MATCHING', 'Ghép mỗi người với việc họ thích', 'Lan\nMinh', 'reading at home', 'playing sport', 'cooking', '', 'B; A', '', '', 'Lan chơi cầu lông, Minh đọc truyện.', '', ''],
+    ['', '', 'TABLE_COMPLETION', 'Hoàn thành bảng', '# Day | Time\nMonday | {{1}}\n{{2}} | 9 a.m.', 'bảng', '', '', '', '8 a.m.; Tuesday', 'eight a.m.', '', 'Thứ Hai 8 giờ, thứ Ba 9 giờ.', '', ''],
+    ['', '', 'SENTENCE_ORDERING', 'Sắp xếp các câu thành đoạn văn', 'Nam got up late today.', '', '', '', '', 'So he missed the bus. / Then he called a taxi. / In the end, he got to work on time.', '', '', 'So, Then, In the end cho biết thứ tự.', '', ''],
+    ['', '', 'MULTI_WRITING', 'Trả lời nhóm chat', 'You are a new member of a book club.', 'Anna | What do you like to read? | 30 | 40 | I like reading short stories because they are easy to finish.', '', '', '', '', '', '', '', '', ''],
+    ['', '', 'DESCRIBE_PICTURE', 'Tả bức tranh', 'Describe this picture.', 'office', '', '', '', 'In this picture, a woman is talking on the phone at her desk.', '45 | 30', '', '', '', ''],
+    ['', '', 'READ_ALOUD', 'Đọc to đoạn văn', 'Welcome to the City Museum. The tour will begin in ten minutes.', '', '', '', '', '', '', '', '', '', ''],
     ['bai1', '', 'PASSAGE', 'Đọc bài rồi trả lời các câu hỏi', 'Lan lives in Hanoi. She works in a bank.\nEvery morning she takes the bus to work.', '', '', '', '', '', '', '', '', '', ''],
     ['', 'bai1', 'MULTIPLE_CHOICE', 'Where does Lan work?', '', 'In a school', 'In a bank', 'In a hospital', '', 'B', '', '', '"She works in a bank."', '', '1'],
     ['', 'bai1', 'TRUE_FALSE', 'Lan drives to work.', '', '', '', '', '', 'False', '', '', '"she takes the bus to work".', '', '2']
