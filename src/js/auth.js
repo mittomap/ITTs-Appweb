@@ -65,7 +65,9 @@
     /* Bài luyện khách đang làm dở trên tab này đi theo tài khoản mới */
     try { Object.keys(SS).filter((k) => /^itts-exam-.*~khach$/.test(k)).forEach((k) => { const to2 = k.slice(0, -6) + to; if (sg(to2) == null) sset(to2, sg(k)); r0.call(SS, k); }); } catch (e) { /* bỏ qua */ }
   };
-  const go = (id) => { if (who === 'thu' && L) { const ks = []; for (let i = 0; i < L.length; i++) { const k = L.key(i); if (k && /~thu$/.test(k)) ks.push(k); } ks.forEach(lr); } /* rời bản dùng thử: không mang dữ liệu mẫu theo */ sset(SK, id); if (id) ls(LK, id); else lr(LK); location.reload(); };
+  /* Đổi tài khoản là tải lại trang: về đầu trang trước, kẻo trình duyệt giữ chỗ cuộn cũ (bấm Xem thử ở cuối trang khách thì vào giữa trang chủ học viên) */
+  try { if (sessionStorage.getItem('itts-top')) { sessionStorage.removeItem('itts-top'); history.scrollRestoration = 'manual'; } } catch (e) { /* bỏ qua */ }
+  const go = (id) => { if (who === 'thu' && L) { const ks = []; for (let i = 0; i < L.length; i++) { const k = L.key(i); if (k && /~thu$/.test(k)) ks.push(k); } ks.forEach(lr); } /* rời bản dùng thử: không mang dữ liệu mẫu theo */ sset(SK, id); if (id) ls(LK, id); else lr(LK); (scrollTo(0, 0), (() => { try { sessionStorage.setItem('itts-top', 1); } catch (e) { /* bỏ qua */ } })(), location.reload()); };
 
   /* Danh sách học viên gửi về (phản ánh, tư vấn, đăng ký thi) nằm theo từng tài khoản; trang quản trị đọc gộp mọi tài khoản trên máy, lưu thì trả về đúng chỗ */
   const bagKeys = (k) => { const o = []; for (let i = 0; L && i < L.length; i++) { const x = L.key(i); if (x === k || (x && x.indexOf(k + '~') === 0)) o.push(x); } return o; };
@@ -150,8 +152,8 @@
     /* Dùng thử như học viên: vào thì dựng mới dữ liệu mẫu (xóa ~thu cũ), thoát thì xóa ~thu và về khách. Không đụng 'itts-login-last' (tài khoản thật của máy) */
     trial: who === 'thu',
     tryClean() { if (!L) return; const ks = []; for (let i = 0; i < L.length; i++) { const k = L.key(i); if (k && /~thu$/.test(k)) ks.push(k); } ks.forEach(lr); },
-    tryStart(to) { if (who && who !== 'thu') return; sset(SK, 'thu'); /* tab khác đang dùng thử thì vào chung, không dựng lại; dữ liệu chỉ xóa khi Thoát */ location.hash = to || '#/'; location.reload(); },
-    tryEnd(to) { this.tryClean(); roi = true; sset(SK, ''); A.loc.hash = to || '#/hoc-thu'; location.reload(); }
+    tryStart(to) { if (who && who !== 'thu') return; sset(SK, 'thu'); /* tab khác đang dùng thử thì vào chung, không dựng lại; dữ liệu chỉ xóa khi Thoát */ location.hash = to || '#/'; (scrollTo(0, 0), (() => { try { sessionStorage.setItem('itts-top', 1); } catch (e) { /* bỏ qua */ } })(), location.reload()); },
+    tryEnd(to) { this.tryClean(); roi = true; sset(SK, ''); location.hash = to || '#/hoc-thu'; (scrollTo(0, 0), (() => { try { sessionStorage.setItem('itts-top', 1); } catch (e) { /* bỏ qua */ } })(), location.reload()); }
   };
   /* Đang bán thật mà phiên quản trị trên máy này vào bằng mật khẩu mẫu, hoặc quá 30 ngày: đăng nhập lại */
   if (who === 'admin' && !navigator.webdriver) document.addEventListener('DOMContentLoaded', () => setTimeout(() => { if (A.auth.adminSafe() && Date.now() - (+lg(OK) || 0) > 30 * 864e5) A.auth.logout(); }, 0));
