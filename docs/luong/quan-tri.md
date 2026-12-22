@@ -21,6 +21,9 @@
 | `content.js` | Áp nội dung admin (bản xuất bản + nháp); danh sách khóa dữ liệu admin sửa được (`KEYS`) |
 | `adminmode.js`, `liveedit.js`, `pv.js` | Nút Quản trị trên app, dải "Đang xem bản nháp", Sửa trực tiếp chữ/ảnh (`A.UI_EDITS`), liên kết hai chiều app ↔ trình soạn |
 
+- Phản ánh của học viên: `rpAll`, `rpLoad`, `rpSet`, `rpPin` trong `src/admin/admin.js`; máy chủ `scripts/apps-script/hoi.gs` (`rpRoute`); học viên gửi ở `src/js/report.js`.
+- Nhập mật khẩu máy chủ tại chỗ: `keyForm` (admin.js), lưu ở `orders.js` (`data-odaform="key"`).
+
 ## Cách làm
 
 - Menu: hằng `SECTIONS` trong `admin.js` (11 nhóm, nhóm cuối là Cổng Mentor; đếm lại bằng `grep -o "{ g: '" src/admin/admin.js`). Danh sách nhóm và trang: docs/02 mục "Menu quản trị theo việc". Tên cũ → mới: `OLD_NAMES`.

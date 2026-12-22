@@ -345,9 +345,10 @@ Anh chốt: coi như app đã ra mắt; vào app mà chưa đăng nhập là **k
 
 ### 17. Phản ánh
 - **Mô tả:** Nút cờ ở bài, câu, hoạt động; học viên chọn lý do (đáp án chưa đúng, chính tả, giải thích, âm thanh, hiển thị, khác), số câu, mô tả. Admin xem ở mục Phản ánh, đổi trạng thái Mới / Đang xử lý / Đã sửa / Bỏ qua, mở thẳng tới chỗ cần sửa.
-- **File chính:** `src/js/report.js` (hàm `save()` là chỗ gắn API), `src/admin/admin.js`.
-- **Dữ liệu:** `localStorage['itts-reports']`, nháp `itts-report-draft`.
-- **Giới hạn:** chỉ admin trên cùng trình duyệt thấy.
+- **File chính:** `src/js/report.js`, `scripts/apps-script/hoi.gs` (`mentor_hoi_rpadd` học viên gửi, `rplist`, `rpset`, `rpdel` quản trị; tab Sheet "Phan anh", giữ 500 dòng mới nhất), `src/admin/admin.js` (`rpAll`, `rpLoad`, `rpSet`, `rpPin`).
+- **Dữ liệu:** máy chủ là nguồn chung mọi máy, kèm tên và số điện thoại tài khoản. Máy học viên giữ một bản ở `localStorage['itts-reports']` (`srv` = đã gửi), nháp `itts-report-draft`.
+- **Chưa gửi được lên máy chủ** (mất mạng, máy chủ bản cũ, tài khoản mẫu): mở Zalo như trước.
+- **Sửa câu này:** lời phản ánh ghim ở đầu trình soạn kèm nút Đã sửa.
 
 ### 18. Lưu nháp
 - **Mô tả:** Ô nhập dài tự lưu khi gõ, F5 hay rời trang vẫn còn: bài viết trong buổi, hồ sơ đăng ký thi, phản ánh, câu hỏi cho Tutor, bài làm dở của đề luyện / thi thử; admin tự lưu bản nháp nội dung.
@@ -1307,7 +1308,7 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 
 - **Phòng đóng khi còn người chờ:** Cổng Mentor hỏi lại, nêu số người (`mqEndAsk`). Học viên đang chờ thấy phòng vừa hết ca, chuyển sang phòng còn mở mà giữ chỗ (`mentor.gs` `move`), hoặc nhắn câu hỏi. Phòng còn lại nhận cả người từng chọn phòng vừa đóng (`A.mq.fits`).
 - **Phòng chưa nối Zoom** (thiếu `ROOM_<mã>` hoặc khóa Zoom trên máy chủ) không vào trực được, không nhận người chờ. Đổi `mentor.gs` thì phải triển khai lại Apps Script mới có tác dụng.
-- **Tổng quan:** người đang chờ Mentor, đơn, sự cố, phản ánh mới hiện ngay kèm tên, số tiền; tự cập nhật. Phản ánh chỉ có trên trình duyệt này và Zalo của trung tâm.
+- **Tổng quan:** người đang chờ Mentor, đơn, sự cố, phản ánh mới hiện ngay kèm tên, số tiền; tự cập nhật. Phản ánh đọc từ máy chủ, chung mọi máy (vòng chấm 3).
 - **Đơn chuyển khoản:** nhãn là "Khách đặt đơn lúc…" vì máy chủ không biết khách đã chuyển hay chưa. Nút Chuyển thiếu ghi số đã nhận lên máy chủ (`mentor_ord_adm`, `act: lack`, cột trong đơn là `got`); máy chủ bản cũ thì giữ ở máy này (`itts-ord-thieu`) và nói rõ. Tìm đơn bỏ qua hoa thường, dấu gạch, khoảng trắng, dán cả dòng sao kê cũng được. Điện thoại: mỗi đơn xếp dọc (`.qtr-tbl.xep`).
 - **Ngày giờ** trong quản trị dùng `App.adm.dtx`. Dòng lưu nháp ghi đang lưu, đã lưu lúc nào, hay lỗi.
 - **Xem trên app, Mở app** mở đúng màn của ô đang sửa (`A.EDIT_ROUTES`, `UI_AT`; mục không có trên app: `A.EDIT_NOAPP`). Thêm nhóm ô mới trong Chữ trên app thì thêm vào `UI_AT` (`liveedit.js`).
@@ -1317,7 +1318,7 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
   - Mọi màn đòi mật khẩu máy chủ nói vì sao cần và hỏi ai. Tên người giữ mật khẩu là ô `techWho` ở Thông tin trung tâm (chỉ ghi tên, file nội dung ai cũng tải được). Trống thì ghi "người quản lý trung tâm" kèm link Zalo.
   - Tổng quan tải số đơn ngay khi mở, có "Cập nhật lúc…" và nút Tải lại. Đang tải thì không báo "không có việc".
   - Đơn hủy sau khi khách đã chuyển một phần giữ dấu "Đã nhận X, cần hoàn", bấm Đã hoàn tiền thì hết. Hộp xác nhận hỏi tên người bấm một lần mỗi máy (`itts-adm-ten`).
-  - Phản ánh: nút Sửa câu này mở đúng câu. Danh sách chỉ có trên máy này, phản ánh từ máy học viên tới bằng Zalo; trang ghi rõ điều đó.
+  - Phản ánh: nút Sửa câu này mở đúng câu. Danh sách và trạng thái chung mọi máy, xem mục 17.
   - Tour chỉ tự chạy ở Tổng quan (cả quản trị và Cổng Mentor); trang khác có chấm ở nút Hướng dẫn khi chưa xem.
   - Máy người soạn mở app bằng bản nháp thì đầu trang có dải "Đang xem bản nháp", bấm để về bản học viên đang thấy (`adminmode.js`).
   - Cổng Mentor: nút gọi ghi "Đang gọi Lan, còn 26 giây"; phòng chưa mở thì khóa cả hai nút mời; lượt gọi mà không gặp vẫn vào bảng Lượt đã gặp; câu hỏi trống không thành tin nhắn; menu có mục Tin nhắn hỏi; hết ca còn tin chưa trả lời thì không đăng xuất; "token" trên màn gọi là "mã đăng nhập".
@@ -1379,3 +1380,15 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Gia hạn:** không biết cần bao nhiêu, hoặc hạn đang có đã đủ, thì đặt sẵn 1 tháng. Module: "Mua một lần, mở được khi bạn có khóa học còn hạn".
 - **Tiến độ:** dưới 5 hoạt động thì chưa ghi % kỹ năng; đề luyện không quy ra bậc cả bài thi; APTIS có hàng Core. Số ngày nghỉ ở Trang chủ và Lộ trình cùng đọc `A.awayDays`.
 - **Hỏi Mentor:** câu trả lời mới hoặc trả lời trễ (`A.mq.askLate`) báo ở đầu Trang chủ; câu vừa gửi nằm trên cùng. Kiểm tra trình độ xem được câu sai (`A.gtWrong`).
+
+
+## Trang quản trị, Cổng Mentor: vòng chấm 3 (22/12/2026)
+
+- **Đơn chuyển khoản:** hoàn tiền giữ lại số tiền, giờ, tên người hoàn (`refund` trong `order.gs`). Nút Nhắn Zalo ở mỗi đơn có tin soạn sẵn theo tình trạng (thiếu tiền, đã hủy, đã hoàn, chưa thấy tiền). Hủy đơn hỏi lý do. Nút xác nhận tên là "Xác nhận đã nhận tiền".
+- **App học viên đọc từ đơn:** `short` (còn thiếu), `canceled` (trung tâm hủy; học viên tự đổi đơn thì `false`), `why` (lý do hủy), `refunded` (đã hoàn).
+- **Tổng quan:** nhập mật khẩu máy chủ ngay tại chỗ. Số đỏ trên menu tự cập nhật mỗi phút.
+- **Sự cố Mentor báo:** ghi giờ và tên người xử lý, xem lại và mở lại được ở cuối trang.
+- **Ô tìm trên cùng:** bấm kết quả ở đúng trang đang mở vẫn mở ra đơn đó. Sang trang khác thì ô tìm trống lại.
+- **Trình soạn:** nút "Gửi đi xuất bản"; Xóa toàn bộ hoạt động nằm trong "Mẹo & việc khác".
+- **Phòng Mentor mở lỗi:** trang của Mentor báo `zx`, máy chủ trả `fix` theo phòng, học viên đang chờ thấy "Mentor đang sửa phòng" (`wlFix`, `wlEtaFix`).
+- **Kết thúc ca:** có màn tổng kết (giờ, số lượt đã gặp, người đang chờ ra sao) trước khi về ô nhập mã. Chữ sửa ở `mBye*`, `mEndAskNo`, `mEndAskMix`.
