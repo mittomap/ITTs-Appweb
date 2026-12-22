@@ -18,7 +18,7 @@ function ordSave(o) {
   var sh = mqTab(ORD_TAB, ORD_HEAD), row = ordRow(o), f = sh.getRange('A:A').createTextFinder(o.id).matchEntireCell(true).findNext();
   if (f) sh.getRange(f.getRow(), 1, 1, row.length).setValues([row]); else sh.appendRow(row);
 }
-function ordPub(o) { return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, doneAt: o.doneAt || 0 }; }
+function ordPub(o) { return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, doneAt: o.doneAt || 0, got: +o.got || 0 }; } /* got: số đã nhận khi khách chuyển thiếu; app cũ bỏ qua trường này */
 function ordAdm(o) { return { id: o.id, at: o.at, st: o.st, total: o.total, ref: o.ref, name: o.name, phone: o.phone, email: o.email, what: o.what, doneAt: o.doneAt || 0, by: o.by || '', said: o.said || 0, got: +o.got || 0 }; }
 
 /* Gọi từ mentorRoute, đã giữ khóa ghi */

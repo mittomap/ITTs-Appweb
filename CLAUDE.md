@@ -44,6 +44,7 @@ node scripts/goi-test.js                                  # khi đụng gói t�
 node scripts/van-hanh-test.js                            # chuyện chạy đúng mà ngoài đời không ổn (docs/14): chặng bắt đầu, lời khuyên lộ trình, bán thật, ghi âm, lưu nháp; smoke-test tự gọi
 node scripts/hoc-test.js                                 # khi đụng màn học, menu Thêm, Nối cặp, Luyện nhanh, sw.js (mất mạng): đi như học viên, điện thoại + máy tính; smoke-test tự gọi
 node scripts/meo-test.js                                 # khi đụng màn học (lesson.js), mẹo (lộ đáp án), Mini-test, đếm câu, nút Quay lại (dialog.js); smoke-test tự gọi
+node scripts/so-gio-test.js                              # khi đụng số phút, số buổi, số tuần (A.partMins, plan.js, goal-calc.js): tư vấn, trang chặng, Lộ trình phải khớp (~20 giây)
 node scripts/tk-test.js                                  # khi đụng tài khoản, đăng nhập, đồng bộ (auth.js, login.js, dong-bo.js, tk.gs); smoke-test tự gọi
 node scripts/dong-vai.js                                 # đóng vai người thật từng bước, nhiều người chung một máy chủ giả (cách dùng: đầu file, docs/14 mục 3)
 node scripts/order-test.js                               # khi đụng chuyển khoản QR (checkout.js, order.gs, admin Đơn chuyển khoản): máy chủ giả + trình duyệt

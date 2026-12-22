@@ -4545,7 +4545,7 @@ th .r-sai,th .r-dung{color:inherit;font-weight:inherit}
   .rd-n>a,.rd-n>span{width:44px;height:44px;font-size:16px}.rd-n.cur>a{width:64px;height:64px}.rd-n.cur>a .mascot{width:50px;height:50px}
   .rd-n.end>span{min-width:62px;padding:6px 8px}
   /* Bé nổi nằm trong thanh dưới, không đè nội dung */
-  body:has(.tutor-fab:not(.g-off):not(.in-lesson)) .tabbar{padding-right:62px}
+  body:has(.tutor-fab:not(.g-off)) .tabbar{padding-right:62px}
   .tutor-fab{right:8px;bottom:calc(9px + env(safe-area-inset-bottom));z-index:41}.tutor-fab .tutor-cam{width:48px;height:48px;border-radius:50%;opacity:1;box-shadow:none}
   body:has(.tutor-fab) .gl-mini{margin-right:0}
 }
@@ -4738,6 +4738,7 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .co-bar .btn.b-r{background:var(--ac);color:#fff;border:0;box-shadow:0 4px 0 var(--acD)}
 @media (max-width:370px){.co-bar{flex-wrap:wrap}.co-bar .btn{flex:1 1 100%;justify-content:center}}
 /* Ảnh QR thật: giữ vuông, không bị kéo méo trên điện thoại (vòng chấm 1) */
+.co-how-m{display:none}
 .co-qr img{width:min(220px,100%);height:auto;aspect-ratio:1/1;object-fit:contain;display:block}
 .co-qrsave{margin-top:2px}
 .qt-pass .eq.no-p .rl-acts{flex:none}
@@ -4854,3 +4855,10 @@ p.ls-ans0{font-size:14px;text-decoration:none}
 @media (max-height:820px){.side-course{display:none}}
 @media (max-width:759px){.od-w{grid-template-columns:auto 1fr}.od-w .od-a{grid-column:1/-1;justify-content:stretch}.od-w .od-a .btn{flex:1 1 auto;min-height:44px}
   .tabbar a>span,.tabbar button.tab>span{white-space:nowrap;letter-spacing:-.02em}.tabbar a,.tabbar button.tab{font-size:10.5px}}
+
+/* Vòng 3 (23/12/2026): chặng nhịp nhanh đứng riêng, lịch sử điểm không đè chữ, câu sai bài kiểm tra trình độ, chuyển khoản trên điện thoại */
+.cd-fast{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.cd-fast>span{font-size:14px;color:var(--mute)}
+.hist>*{grid-template-columns:minmax(0,1fr) 84px 84px}.hist a>b{flex-wrap:wrap}.hist b small{flex:0 0 100%;display:block;font-weight:500;text-align:right;white-space:nowrap}
+.gt-wrong{margin:10px 0;text-align:left}.gt-wrong summary{cursor:pointer;font-weight:600;padding:8px 0}.gt-wrong ol{margin:4px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:14px}.gt-wrong p{margin:2px 0}
+.mq-tre{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--acT);border-radius:12px;padding:10px 12px;margin-top:8px}.mq-tre p{margin:0;flex:1 1 200px}
+@media (max-width:759px){.co-how-d{display:none}.co-how-m{display:inline}.co-pay{flex-direction:column}.co-pay .co-kv{order:-1;width:100%}.co-pay .co-qr{align-self:center}body:has(.od-w) .toasts,body:has(.co-pay) .toasts{top:auto;bottom:calc(var(--tabh,68px) + 14px)}}

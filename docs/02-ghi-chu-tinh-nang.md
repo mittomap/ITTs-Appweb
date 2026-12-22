@@ -1357,3 +1357,11 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Lộ trình** có trong menu trái và bảng Thêm. Thẻ chặng ở menu trái ẩn khi trang đã có nút học tiếp hoặc màn hình thấp.
 - **Đổi máy:** lưu ngay khi rời bài học, lưu định kỳ 2 phút, lấy bản mới khi chuyển trang nếu đã quá 60 giây; có bài mới thì báo một dòng.
 - **Quên mật khẩu:** nút ở hộp Đăng nhập, mở Zalo kèm số điện thoại tài khoản.
+
+## Số giờ một nguồn, đơn hàng, Khóa học của người đã tư vấn: vòng 3 (23/12/2026)
+- **Số giờ một nguồn** (thay các ghi chú cũ về `lessonMins`): tư vấn tính mỗi buổi `GOAL.hoursPerSession` giờ và là chuẩn. `views/pages.js` có `A.HBM` (phút một buổi), `A.partMins(s)` (phút từng phần), `A.sesOwnMins(s)`, `A.sesMins(c)`: phút soạn của các phần nhân một hệ số theo chặng để cả chặng cộng lại đúng bằng số buổi × số giờ một buổi. Lộ trình, trang chặng, thẻ khóa, Nhịp học đều đọc từ đây. `A.lessonMins` chỉ còn nghĩa "phần bài trên app". Lộ trình mặc định học 6 ngày một tuần (`GOAL.daysPerWeek`), 1 giờ 30 phút mỗi ngày như tư vấn; ai đã đặt lịch thì giữ lịch cũ. Kiểm: `scripts/so-gio-test.js`.
+- **Đơn chuyển khoản:** một kiểu thẻ `A.ordCard` (chờ xác nhận, còn thiếu tiền, đã hủy) và một câu về lúc xác nhận `A.ordWhen` (có `CONTACT.hours` thì ghi giờ). `order.gs` trả thêm `got` cho học viên; app cũ bỏ qua. Thẻ đã hủy nằm lại tới khi bấm Đóng. Giỏ hàng không mời thanh toán lại đơn đã báo chuyển.
+- **Đã tư vấn mà chưa mua:** Khóa học mở bằng buổi học thử, nút `A.buyMoBtn` "Mua N tháng · giá", bộ câu hỏi nằm sau nút Đổi mục tiêu. Trang chặng: nút chính là Học thử hoặc Học tiếp.
+- **Gia hạn:** không biết cần bao nhiêu, hoặc hạn đang có đã đủ, thì đặt sẵn 1 tháng. Module: "Mua một lần, mở được khi bạn có khóa học còn hạn".
+- **Tiến độ:** dưới 5 hoạt động thì chưa ghi % kỹ năng; đề luyện không quy ra bậc cả bài thi; APTIS có hàng Core. Số ngày nghỉ ở Trang chủ và Lộ trình cùng đọc `A.awayDays`.
+- **Hỏi Mentor:** câu trả lời mới hoặc trả lời trễ (`A.mq.askLate`) báo ở đầu Trang chủ; câu vừa gửi nằm trên cùng. Kiểm tra trình độ xem được câu sai (`A.gtWrong`).

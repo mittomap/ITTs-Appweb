@@ -5,9 +5,11 @@
   const { esc, icon, cam, store } = A;
   A.views = A.views || {};
   const DOW = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
-  const P = () => { const s = store.get(), d = { wd: [0, 1, 2, 3, 4, 5, 6], day: '', sig: '', tasks: [], miss: 0, tick: {} }; s.plan = s.plan || {}; Object.keys(d).forEach((k) => { if (s.plan[k] == null) s.plan[k] = d[k]; }); return s.plan; };
-  /* Số phút mỗi ngày: học viên đã chọn ở Lộ trình; chưa chọn thì theo câu đã tự trả lời lúc tư vấn (A.goalState; số app điền sẵn không tính), chưa tư vấn thì 60. Không tự ghi giá trị mặc định vào dữ liệu */
-  const minsOf = (pl) => { if (+pl.mins > 0) return +pl.mins; const S = A.goalState ? A.goalState.saved() : {}; return S.exam && +S.hpd > 0 && ((S.tk || {}).hpd || (S.gf || {}).hpd) ? Math.round(+S.hpd * 60) : 60; };
+  /* Ngày học mặc định: đúng số ngày một tuần của tư vấn (GOAL.daysPerWeek), nghỉ Chủ nhật trước */
+  const WD = () => [1, 2, 3, 4, 5, 6, 0].slice(0, Math.min(7, Math.max(1, +(A.GOAL || {}).daysPerWeek || 6))).sort();
+  const P = () => { const s = store.get(), d = { wd: WD(), day: '', sig: '', tasks: [], miss: 0, tick: {} }; s.plan = s.plan || {}; Object.keys(d).forEach((k) => { if (s.plan[k] == null) s.plan[k] = d[k]; }); return s.plan; };
+  /* Số phút mỗi ngày: học viên đã chọn ở Lộ trình; chưa chọn thì theo câu đã tự trả lời lúc tư vấn (A.goalState; số app điền sẵn không tính), chưa tư vấn thì 1,5 giờ như A.myHpd. Không tự ghi giá trị mặc định vào dữ liệu */
+  const minsOf = (pl) => { if (+pl.mins > 0) return +pl.mins; const S = A.goalState ? A.goalState.saved() : {}; return S.exam && +S.hpd > 0 && ((S.tk || {}).hpd || (S.gf || {}).hpd) ? Math.round(+S.hpd * 60) : 90; };
   A.planMins = () => minsOf(P());
   /* Số giờ mỗi ngày của học viên cho mọi chỗ nói "bao nhiêu tuần": đã đặt ở Lộ trình, không thì câu trả lời tư vấn, không thì 1,5 giờ như tư vấn */
   A.myHpd = () => { const m = +P().mins; if (m > 0) return m / 60; const S = A.goalState ? A.goalState.saved() : {}; return S.exam && +S.hpd > 0 && ((S.tk || {}).hpd || (S.gf || {}).hpd) ? +S.hpd : 1.5; };
@@ -24,10 +26,10 @@
 
   /* Một việc trong lộ trình, theo khóa: s:buổi, p:đề luyện, pr:làm lại đề, m1/m2:nửa đầu/nửa sau đề thi thử, q:luyện nhanh, d:luyện dạng, r:ôn nhẹ */
   /* Buổi học chia theo phần, nối tiếp nhau cho đầy số phút mỗi ngày: khóa việc là s:<buổi> hoặc s:<buổi>:<phần đầu>-<phần cuối> (đếm từ 0).
-     Một buổi dài nhất bằng số giờ mỗi buổi của công thức tư vấn (GOAL.hoursPerSession), nên lúc tư vấn nói kịp thì ở đây cũng kịp; nhịp học thật (A.pace) chỉnh thêm */
+     Số phút mỗi phần lấy từ A.partMins (views/pages.js): cộng cả chặng đúng bằng số buổi × số giờ một buổi của tư vấn, nên lúc tư vấn nói kịp thì ở đây cũng kịp; nhịp học thật (A.pace) chỉnh thêm */
   const SM = () => (+(A.GOAL || {}).hoursPerSession || 2) * 60, MOCKM = () => (+(A.GOAL || {}).hoursPerMock || 3) * 60, pf = () => (A.pace ? A.pace.factor() : 1);
-  const raw = (s) => { const M = (s.parts || []).map((p) => +p.mins || 0), sum = M.reduce((a, b) => a + b, 0); return M.length && M.every((m) => m > 0) ? M.map((m) => m * Math.min(1, SM() / sum) * pf()) : null; };
-  const lenOf = (s, a, b) => { const M = raw(s); return !M ? Math.min(SM(), +s.mins || 45) * pf() : (a == null ? M : M.slice(a, b + 1)).reduce((x, y) => x + y, 0); };
+  const raw = (s) => { const M = A.partMins(s), f = pf(); return M && M.map((m) => m * f); };
+  const lenOf = (s, a, b) => { const M = raw(s); return !M ? SM() * pf() : (a == null ? M : M.slice(a, b + 1)).reduce((x, y) => x + y, 0); };
   const r5 = (m) => Math.max(5, Math.round(m / 5) * 5);
   const partsDone = (s, a, b) => { const L = store.get().lessons[s.id] || {}; if (L.done) return true; for (let i = a; i <= b; i++) if (Object.keys(A.bestRes((L.parts || {})[i])).length < s.parts[i].pages.length) return false; return true; };
   function task(key) {
@@ -35,7 +37,7 @@
     if (k === 's' && rng) { const s = A.findSession(id), [a, b] = rng.split('-').map(Number); if (!s || !s.parts[b]) return null;
       const n0 = s.parts.findIndex((p, i) => i >= a && i <= b && !partsDone(s, i, i));
       return { key, kind: 'learn', ic: 'book', title: `Học Buổi ${s.no}${legs().length > 1 ? ` (${legName(A.courseOfSession(s.id))})` : ''}, ${a === b ? 'phần ' + (a + 1) : `phần ${a + 1} đến ${b + 1}`}: ${s.title}`, mins: r5(lenOf(s, a, b)), href: A.url.lesson(id, n0 < 0 ? a : n0), done: () => partsDone(s, a, b) }; }
-    if (k === 's') { const s = A.findSession(id); return s && { key, kind: 'learn', ic: 'book', title: `Học Buổi ${s.no}${legs().length > 1 ? ` (${legName(A.courseOfSession(s.id))})` : ''}: ${s.title}`, mins: r5(lenOf(s)), note: (() => { const c = A.courseOfSession && A.findCourse(A.courseOfSession(s.id)); return c && +c.mins ? (A.UI_TEXT || {}).appPart || 'trên app' : ''; })(), href: A.url.lesson(id), done: () => A.sessionStats(s).done }; }
+    if (k === 's') { const s = A.findSession(id); return s && { key, kind: 'learn', ic: 'book', title: `Học Buổi ${s.no}${legs().length > 1 ? ` (${legName(A.courseOfSession(s.id))})` : ''}: ${s.title}`, mins: r5(lenOf(s)), note: (() => { const c = A.courseOfSession && A.findCourse(A.courseOfSession(s.id)); return c && A.partScale(c.id) > 1.3 ? (A.UI_TEXT || {}).appPart || '' : ''; })(), href: A.url.lesson(id), done: () => A.sessionStats(s).done }; }
     if (k === 'p' || k === 'pr') {
       const T = A.PRACTICE.find((x) => x.id === id); if (!T) return null; const m = A.skMeta(T.skill);
       return { key, kind: T.skill, ic: m.icon, title: `${k === 'pr' ? 'Làm lại đề' : 'Luyện đề'} ${T.skill === 'mixed' ? T.title.charAt(0).toLowerCase() + T.title.slice(1) : m.name + ': ' + T.title}`, mins: T.mins + 5, href: A.url.exam(id), note: T.skill === 'mixed' ? A.uiTx('mixPlan') : T.skill === 'speaking' ? 'Ghi âm và tự chấm' : 'Có bấm giờ, xem nhận xét về thời gian sau khi nộp', done: () => tested(id, k === 'pr' ? P().day : null) };
@@ -119,7 +121,6 @@
   function todayTasks() {
     const pl = P(), td = A.today();
     if (pl.day !== td || pl.sig !== sig()) {
-      if (pl.day && pl.day < td) pl.gap = Math.round((parse(td) - parse(pl.day)) / 864e5);
       if (pl.day && pl.day < td) pl.miss = pl.tasks.map(task).filter((t) => t && t.kind !== 'quick' && !(t.manual ? pl.tick[t.key] : t.done())).length;
       if (pl.day !== td) pl.tick = {};
       const pj = project(parse(td));
@@ -131,7 +132,10 @@
   }
 
   /* Bỏ lỡ việc hôm trước, hoặc nghỉ cả tuần trở lên: nói đúng số ngày đã nghỉ */
-  const missNote = () => { const pl = P(); return !pl.miss ? '' : `<p class="pl-miss">${icon.bulb(14)} ${pl.gap >= 3 ? esc(A.uiTx('plGap', { n: pl.gap })) : `Hôm trước còn ${pl.miss} việc chưa xong, app đã dời sang các ngày tới.`}</p>`; };
+  const missNote = () => { const pl = P(), nghi = A.awayDays ? A.awayDays() : 0; /* cùng một phép đếm với câu chào ở Trang chủ; ngày có làm bài là ngày học */ return !pl.miss ? '' : `<p class="pl-miss">${icon.bulb(14)} ${nghi >= 3 ? esc(A.uiTx('plGap', { n: nghi })) : `Hôm trước còn ${pl.miss} việc chưa xong, app đã dời sang các ngày tới.`}</p>`; };
+
+  /* Trang chủ: lộ trình chưa kịp ngày thi thì nói luôn, cùng số buổi với trang Lộ trình */
+  const lateNote = () => { let n = 0; try { n = new Set(project(parse(A.today())).over.filter((k) => /^s:/.test(k)).map((k) => k.split(':')[1])).size; } catch (e) { /* bỏ qua */ } let o = 0; try { o = n && vOn() && A.targetField('VSTEP').set && A.passOdds().late ? 1 : 0; } catch (e) { /* bỏ qua */ } /* khối Nhà tiên tri ngay cạnh đã nói thì không lặp */ return n && !o ? `<p class="pl-miss">${icon.bulb(14)}<span>${esc(A.uiTx('plOver', { n }))} <a href="#/lo-trinh">${esc(A.uiTx('oddsLateGo'))}</a></span></p>` : ''; };
 
   function taskRow(t, today) {
     const ok = isDone(t);
@@ -199,7 +203,7 @@
     const T = todayTasks(), n = T.filter(isDone).length, all = n === T.length;
     return `<section class="card pad pl-home" data-tour-at="today"><a class="pl-count" href="#/lo-trinh" aria-label="${days} ngày đến ngày thi, xem lộ trình"><b>${days}</b><small>ngày đến <br>ngày thi</small></a>
       <div class="pl-today"><div class="row"><div><div class="eyebrow">Hôm nay · ${short(parse(A.today()))}</div><h3>${all ? 'Xong hết việc hôm nay rồi!' : `Việc hôm nay (${n}/${T.length})`}</h3></div><a class="btn b-link" href="#/lo-trinh">Xem cả lộ trình ›</a></div>
-      <ul class="pl-list">${T.map((t) => taskRow(t, true)).join('')}</ul>${missNote()}</div>${oddsBlock()}</section>`;
+      <ul class="pl-list">${T.map((t) => taskRow(t, true)).join('')}</ul>${lateNote()}${missNote()}</div>${oddsBlock()}</section>`;
   };
 
   /* Bấm Đánh dấu xong cho việc không tự nhận biết được */
@@ -261,12 +265,12 @@
       const lackNote = lack > 0 ? `<p class="pl-warn pl-exp">${icon.clock(15)}<span>${U('plLack', { ngay: A.fmtDate(uE.end), n: lack })}</span><button class="btn btn-sm b-o" data-renew="${esc(uE.cid || 'app')}">${U('plExpBtn')}</button></p>` : '';
       /* Thời lượng buổi học đã chỉnh theo nhịp học thật (xem pace.js) */
       const pf = A.pace ? A.pace.factor() : 1;
-      const paceNote = pf !== 1 ? `<p class="pl-miss">${icon.bulb(14)}<span>Theo tốc độ học bài của bạn, mỗi buổi mất khoảng ${hm(A.pace.mins(A.lessonMins(A.myCourse() || A.MAIN_COURSE)))} (dự kiến là ${hm(A.lessonMins(A.myCourse() || A.MAIN_COURSE))}).</span></p>` : '';
+      const paceNote = pf !== 1 ? `<p class="pl-miss">${icon.bulb(14)}<span>Theo tốc độ học bài của bạn, mỗi buổi mất khoảng ${hm(A.pace.mins(A.sesMins(A.myCourse() || A.MAIN_COURSE)))} (dự kiến là ${hm(A.sesMins(A.myCourse() || A.MAIN_COURSE))}).</span></p>` : '';
       const xc = legs().find((id) => A.courseAccess(id) === 'exp'), expNote = xc ? `<p class="pl-warn pl-exp">${icon.clock(15)}<span>${esc(A.uiTx('plExp', { khoa: A.courseName(A.findCourse(xc)) }))}</span><button class="btn btn-sm b-o" data-checkout="${esc(xc)}">${esc(A.uiTx('plExpBtn'))}</button></p>` : '';
       const week = fut.days.slice(0, 7);
       const dayCard = (o) => `<li class="pl-day${o.rest ? ' rest' : ''}"><div class="pl-dh"><b>${short(o.d)}</b><small>${hm(o.keys.map(task).filter(Boolean).reduce((s, t) => s + t.mins, 0))}</small></div><ul>${o.keys.map(task).filter(Boolean).filter((t) => t.kind !== 'quick').map((t) => `<li><span class="pl-dot k-${t.kind}"></span>${esc(t.title)}</li>`).join('') || '<li class="muted">Luyện nhanh 5 phút</li>'}</ul></li>`;
       return `<section class="pl-hero card pad"><div class="pl-count big"><b>${days}</b><small>ngày đến ngày thi</small></div>
-          <div class="pl-sum"><div class="eyebrow">Thi ngày ${full(exam)} · Mục tiêu ${esc((A.targetField().label ? A.targetField().label + ' ' : '') + (legs().length ? A.goalLegs(A.findCourse(A.myCourse()).exam).goal : A.targetField().val))}</div><h2>Còn ${sesLeft} buổi học${soonN() ? ` (thêm ${soonN()} buổi sắp mở)` : ''}${mkLeft ? `, ${mkLeft} đề thi thử` : ''}</h2>${expNote || lackNote + status}${paceNote}${A.lessonMins(A.myCourse() || A.MAIN_COURSE) <= SM() * 0.75 ? `<p class="muted pl-app">${U('plApp')}</p>` : ''}</div>${cam(sesOver ? 'think' : 'happy', 84)}</section>
+          <div class="pl-sum"><div class="eyebrow">Thi ngày ${full(exam)} · Mục tiêu ${esc((A.targetField().label ? A.targetField().label + ' ' : '') + (legs().length ? A.goalLegs(A.findCourse(A.myCourse()).exam).goal : A.targetField().val))}</div><h2>Còn ${sesLeft} buổi học${soonN() ? ` (thêm ${soonN()} buổi sắp mở)` : ''}${mkLeft ? `, ${mkLeft} đề thi thử` : ''}</h2>${expNote || lackNote + status}${paceNote}${A.lessonMins(A.myCourse() || A.MAIN_COURSE) <= SM() * 0.75 ? `<p class="muted pl-app">${U('plApp', { gio: hm(SM()) })}</p>` : ''}</div>${cam(sesOver ? 'think' : 'happy', 84)}</section>
         ${need ? A.startAsk(ex0) : phases(pj)}
         <section class="card pad stack"><div class="row"><div><div class="eyebrow">Hôm nay · ${short(td)}</div><h2 style="font-size:20px">${n === T.length ? 'Xong hết việc hôm nay rồi!' : `Việc hôm nay (${n}/${T.length})`}</h2></div>${n === T.length ? cam('happy', 48) : ''}</div>
           ${pl.wd.includes(td.getDay()) ? '' : '<p class="muted">Hôm nay là ngày nghỉ theo lịch của bạn. Bạn làm Luyện nhanh 5 phút để giữ chuỗi ngày học nhé.</p>'}
