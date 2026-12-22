@@ -501,6 +501,12 @@
     else f = all(d.qa).find((x) => (x.dataset.qv || '') === (d.qv || ''));
     if (f) f.focus({ preventScroll: true });
   }
+  /* Lời dặn đứng trên bài đọc. Điện thoại: gập lại, để hai thẻ Bài đọc, Câu hỏi hiện ngay màn đầu */
+  function danBai(all) {
+    const A = root.App, h = /^\*\*[^*]+\*\*$/.test(all[0].trim()) ? all[0].replace(/\*/g, '').trim() : '';
+    if (h && all.length > 1 && root.innerWidth < 1100) return `<details class="q-body qt-dan co-hd"><summary>${A.esc(h)}</summary><div class="theory-box rich">${A.rich(all.slice(1))}</div></details>`;
+    return `<div class="q-body qt-dan"><div class="theory-box rich">${A.rich(all)}</div></div>`;
+  }
   /* Bài đọc / nghe: đoạn gốc + câu hỏi con, bấm câu thì đoạn liên quan sáng lên, thanh số câu */
   function passage(q, s, o) {
     const A = root.App, { esc, icon, rl } = A, c = !!o.checked, K = o.key || 'qt', all0 = (q.text || []).some((t) => String(t || '').trim()) ? q.text : [], plain = !!q.plain, sc = scriptOf(q), Q0 = q.qs || []; /* chỉ có đoạn nghe: không vẽ ô bài đọc trống; plain = bài giảng, vẽ bằng A.rich */
@@ -519,10 +525,11 @@
     const nav = Q.length < 2 ? '' : rl.nav(Q.map((x, i) => ({ n: noi(i), attr: `data-rlnav="${i}"`, ans: done(x, s.sub[i]), res: c ? (grade(x, s.sub[i]) ? 'good' : 'bad') : null })), { hint: c ? 'Bấm số câu để xem lời giải.' : 'Bấm số câu để nhảy tới câu đó.' });
     const items = Q.map((x, i) => {
       const hl = paras.length ? rl.paras(paras, { para: x.para, q: x.p, ex: x.ex, ev: x.ev }) : null, ok = c && grade(x, s.sub[i]);
+      const gy = ['fill', 'dd'].includes(x.kind) && x.s && /^\(.*\)$/s.test(cau(x, i).trim()) && !/^\(.*\).*\(.*\)$/s.test(cau(x, i).trim()) ? cau(x, i).trim().slice(1, -1) : ''; /* đề chỉ có gợi ý trong ngoặc: đưa xuống dưới ô điền */
       const nm = BY_K[x.kind] ? BY_K[x.kind].name : '';
-      return `<article class="card eq${x.p ? '' : ' no-p'}${rl.cur(K, i)}" ${rl.q(K, i, hl)}><div class="eq-h"><h4>${Q.length < 2 && !so ? '' : noi(i) + '. '}${esc(cau(x, i))}</h4><div class="rl-acts"><span class="tag t-gray">${esc(nm)}</span>${A.hintBtn ? A.hintBtn('kind:' + x.kind) : ''}${rl.chip(hl, paras)}</div></div>${x.ctx ? `<div class="sent ctx">${esc(x.ctx)}</div>` : ''}${x.s && !['fill', 'dd', 'hot'].includes(x.kind) ? `<div class="sent">${esc(x.s)}</div>` : ''}${body(x, s.sub[i], { checked: c, qi: i })}${c ? `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? icon.check(18) + ' Chính xác' : icon.x(18) + ' ' + noText(x, s.sub[i])}</div>${x.ex ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${rl.so(esc(x.ex))}</p></div>` : ''}</div>` : ''}</article>`;
+      return `<article class="card eq${x.p && !gy ? '' : ' no-p'}${rl.cur(K, i)}" ${rl.q(K, i, hl)}><div class="eq-h"><h4>${Q.length < 2 && !so ? '' : noi(i) + '. '}${gy ? '' : esc(cau(x, i))}</h4><div class="rl-acts"><span class="tag t-gray">${esc(nm)}</span>${A.hintBtn ? A.hintBtn('kind:' + x.kind) : ''}${rl.chip(hl, paras)}</div></div>${x.ctx ? `<div class="sent ctx">${esc(x.ctx)}</div>` : ''}${x.s && !['fill', 'dd', 'hot'].includes(x.kind) ? `<div class="sent">${esc(x.s)}</div>` : ''}${body(x, s.sub[i], { checked: c, qi: i })}${gy ? `<p class="q-sub eq-gy">${esc(((A.UI_TEXT || {}).lsHintLine || 'Gợi ý: {x}').replace('{x}', () => gy))}</p>` : ''}${c ? `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? icon.check(18) + ' Chính xác' : icon.x(18) + ' ' + noText(x, s.sub[i])}</div>${x.ex ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${rl.so(esc(x.ex))}</p></div>` : ''}</div>` : ''}</article>`;
     }).join('');
-    const side = pre && Q.length && (doc || !(plain && A.richWide(all))), dan = doc && all.length ? `<div class="q-body qt-dan"><div class="theory-box rich">${A.rich(all)}</div></div>` : '';
+    const side = pre && Q.length && (doc || !(plain && A.richWide(all))), dan = doc && all.length ? danBai(all) : '';
     return `${dan}<div class="q-body qt-pass${side ? ' has-side' : ''}${plain && !doc ? ' qt-plain' : ''}" ${rl.wrap(K)}>${paras.length ? rl.tabs(K, dn, Q.length, q.audio ? 'Bài nghe, đọc' : 'Bài đọc') : ''}${pre ? `<div class="${plain && !doc ? 'stack' : 'sticky'}${!paras.length && !plain && q.audio && Q.length > 2 ? ' au-top' + (dai ? ' au-doc' : '') : ''}${paras.length ? ' rl-col-p' : ''}">${pre}</div>` : ''}${Q.length ? `<div class="stack rl-col-q">${nav}${items}</div>` : ''}</div>`;
   }
 

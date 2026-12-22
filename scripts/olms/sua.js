@@ -245,6 +245,8 @@ module.exports = (R, log) => {
   const phanAnh = (x) => { const t = x.split('\n')[0].replace(/ \(.*$/, ''), S = t.match(/[^.?!]+[.?!]*(?:\s|$)/g) || [t], i = S.findIndex((c, k) => k && (/^\s*\p{Ll}/u.test(c) || /(?:nhấn|nối âm|đọc|nghĩa là)/i.test(c))); return (i < 0 ? S : S.slice(0, i)).join('').trim(); };
   const doc = (g, L) => { g.audio = L.map((x, k) => `Number ${k + 1}. ${x}`).join('\n'); g.script = L.map((x, k) => `${k + 1}. ${x}`).join('\n'); if (g.p === 'Nghe và trả lời.') g.p = 'Nghe rồi viết câu trả lời. Số đọc ở đầu mỗi câu là số câu hỏi.'; };
   each((p) => p.pages.forEach((g) => { if (g.qs && g.qs.length > 1) g.p = (g.p || '').replace(/^Câu 1\. (?=\p{Lu})/u, ''); }));
+  /* lời dặn tiếng Việt dính liền đề tiếng Anh: đề xuống dòng riêng */
+  each((p) => p.pages.forEach((g) => ['p', 'q', 'prompt', 'instr', 'sit'].forEach((k) => { if (typeof g[k] === 'string') g[k] = g[k].replace(/^(Làm trong \d+ phút[^.\n]*\.) (?=[A-Z][a-z’]+ [a-z]+ (?:[a-z]+|[A-Z]))/, (m, a, i, t) => (/[à-ỹđ]/i.test(t.slice(a.length, a.length + 60)) ? m : a + '\n')); })));
   const boTen = (x) => x.replace(/^\d+ · [^.]*\. (?=\p{Lu}[\p{L}]*: )/u, '').replace(/(^|[.?!] )\p{Lu}[\p{L}]*: /gu, '$1').trim();
   each((p) => p.pages.forEach((g, i) => {
     const Q = g.qs || []; if (g.audio || !Q.length || Q.some((q) => q.audio)) return;

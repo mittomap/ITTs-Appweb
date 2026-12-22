@@ -30,6 +30,10 @@ const PG = {
     ok(r.on && r.trong, N + 'bấm số câu: lời thoại cuộn tới câu chứa đáp án', r); ok(r.cot === !dt, N + (dt ? 'lời thoại ở trên câu hỏi' : 'lời thoại dài: cột trái, câu hỏi cột phải'), r);
     await ve('bang', false); r = await p.evaluate(() => { const d = document.getElementById('thu-ht'); return { b: d.querySelectorAll('.rich-lap table').length, s: d.querySelector('.r-sai').textContent, dg: d.querySelector('.r-dung').textContent, n: document.documentElement.scrollWidth - innerWidth }; });
     ok(r.b === 2 && r.s === 'sai' && r.dg === 'đúng', N + 'bảng lặp cặp cột tách nhỏ, chữ sai đỏ, chữ đúng xanh', r);
+    r = await p.evaluate(() => { const [h, g] = App.deBai('Nghe lại và điền vào chỗ trống. Dùng từ trong khung: name · spell · number. Ví dụ mẫu: Hi, I’m Bao. Gợi ý: sau “phone…” là danh từ.'); return { h, tu: (g.match(/class="tag/g) || []).length, d: (g.match(/<p>/g) || []).length, thuong: App.deBai('Chọn đáp án đúng.')[1] }; });
+    ok(r.h === 'Nghe lại và điền vào chỗ trống.' && r.tu === 3 && r.d === 3 && r.thuong === '', N + 'đề dài: tiêu đề chỉ giữ câu lệnh, khung từ thành nhãn, ví dụ và gợi ý xuống dòng', r);
+    r = await p.evaluate(() => { const x = [...document.querySelectorAll('#thu-ht .rich-gop,#thu-ht .rich-lap')].map((e) => getComputedStyle(e).display !== 'none'); return x; });
+    ok(r[0] === dt && r[1] === !dt, N + (dt ? 'bảng lặp cặp cột gộp thành một bảng' : 'bảng lặp cặp cột đứng cạnh nhau'), r);
     ok(!errs.length, N + 'không lỗi JS', errs); await p.close();
   }
   await b.close(); console.log(fail ? fail + ' FAILED' : 'all passed'); process.exit(fail ? 1 : 0);

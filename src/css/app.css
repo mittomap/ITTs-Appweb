@@ -4600,4 +4600,15 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 @media (max-width:600px){.gx-orow2{gap:6px 8px;flex-wrap:nowrap}.gx-oq2{min-width:58px;font-size:13px}.gx-pills button{padding:7px 13px;font-size:14px}}
 .rich-keo{display:none}@media (max-width:600px){.rich-keo{display:block;font-size:12.5px;color:var(--mute);margin-bottom:4px}}
 .qt-pass .eq.no-p .rl-acts{flex:none}
-@media (min-width:1100px){.card.quiz:has(.qt-dan) .q-img img,.card.quiz:has(.qt-dan)>.q-body>img{max-height:220px;width:auto}}
+@media (min-width:1100px){.card.quiz:has(.qt-dan) .pic-img img{max-height:220px;width:auto}}
+
+/* Bài học, vòng chấm 3: đề dài tách dòng, bảng gộp trên điện thoại, nối câu dài, lời thoại canh trái */
+.q-ghi{display:grid;gap:6px;font-size:15px;line-height:1.55;color:var(--ink2)}.q-ghi p{margin:0;white-space:pre-line}.q-ghi .tag{font-size:13.5px;text-transform:none}
+.eq-gy{margin:8px 0 0}
+.rich-gop{display:none}
+@media (max-width:640px){.rich-gop{display:table}.rich-gop+.rich-lap{display:none}
+  .q-body.match.dai{grid-template-columns:minmax(0,1fr)}.q-body.match.dai>div{display:contents}.q-body.match.dai .tile.sel{position:sticky;top:calc(var(--rl-top,129px) + 8px);bottom:84px;z-index:4}.q-body.match.dai>div+div .tile:first-child{margin-top:14px}
+  .card.quiz:has(.match.dai){overflow:clip}
+  .card.quiz:has(.qt-dan) .pic-img img{width:100%;height:160px;object-fit:cover}}
+@media (max-width:900px){.rich-t.wide th:first-child,.rich-t.wide td:first-child{max-width:30vw}.rich-t.wide td:first-child{box-shadow:1px 0 0 var(--line2),12px 0 12px -6px rgba(15,23,42,.35)}.rich-t.wide th:first-child{background:#2B2F3A;box-shadow:10px 0 10px -8px rgba(15,23,42,.5)}}
+.q-body .dlg{width:auto;max-height:none;text-align:left;box-shadow:none;padding:14px 18px;border-radius:14px;background:var(--soft2);animation:none;display:grid;gap:10px;font-size:16px}.q-body .dlg>*{margin:0;text-align:left}

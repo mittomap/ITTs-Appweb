@@ -9,6 +9,24 @@
 const a = 'vstep-a2/', p = 'aptis-b1/', b2 = 'vstep-b2/', nhieu = (k, ds, cu, moi) => ds.map((n) => [k + n, cu, moi]);
 const CHOT = 'Đây là lần chốt.', LAI = 'Nhớ lại bài vừa nói';
 const THAY = [
+  /* bài trong app không tô màu theo sắc thái: bỏ lời nhắc màu */
+  ['vstep-b2/6', '🟢 tích cực · 🔴 tiêu cực · 🔵 thận trọng, từ nối đổi hướng.', 'tích cực, tiêu cực, thận trọng và từ nối đổi hướng.'],
+  ['vstep-b2/6', 'so đoạn 3 (đỏ)', 'so đoạn 3 (nhiều từ tiêu cực)'],
+  ['vstep-b2/6', 'và đoạn 5 (xanh dương)', 'và đoạn 5 (thận trọng)'],
+  ['vstep-b2/6', 'worrying = đáng lo ngại (đỏ).', 'worrying = đáng lo ngại, sắc thái tiêu cực.'],
+  ['vstep-b2/6', 'is far from certain (xanh dương).', 'is far from certain = còn lâu mới chắc, sắc thái thận trọng.'],
+  ['vstep-b2/6', 'Nhớ lại những từ vừa tô màu', 'Nhớ lại những từ chỉ thái độ vừa đọc'],
+  ['vstep-b2/6', 'Nối từ (đã tô màu) với', 'Nối từ với'],
+  ['vstep-b2/6', 'tính cả thời gian tô màu. Đọc lướt và tô màu 3 phút', 'tính cả lúc đọc lướt. Đọc lướt 3 phút, để ý từ chỉ thái độ'],
+  ['vstep-b2/6', 'tô màu từ sắc thái trong đầu', 'để ý từ chỉ sắc thái'],
+  ['vstep-b2/6', 'Tô màu 3 sắc thái trước khi xem câu hỏi', 'Tìm từ của 3 sắc thái trước khi xem câu hỏi'],
+  ['vstep-b2/6', '**Cách tô:** đọc cả bài một lượt: 🟢 xanh lá cho từ tích cực, 🔴 đỏ cho từ tiêu cực, 🔵 xanh dương cho từ thận trọng và từ nối đổi hướng', '**Cách đọc:** đọc cả bài một lượt, tìm từ tích cực, từ tiêu cực, từ thận trọng và từ nối đổi hướng'],
+  ['vstep-b2/6', 'Đoạn nhiều màu đỏ là', 'Đoạn nhiều từ tiêu cực là'],
+  ['vstep-b2/6', 'đoạn có xanh dương ở cuối', 'đoạn có từ thận trọng ở cuối'],
+  ['vstep-b2/6', 'Tô màu: admirable (xanh lá) · rushed, unused, rusting (đỏ) · Yet, Perhaps (xanh dương)', 'Tích cực: admirable · tiêu cực: rushed, unused, rusting · thận trọng: Yet, Perhaps'],
+  ['vstep-b2/6', '| Tô màu từ sắc thái, đọc kỹ', '| Tìm từ chỉ sắc thái, đọc kỹ'],
+  ['vstep-b2/6', 'Tô màu: 🟢 tích cực', 'Ba nhóm: 🟢 tích cực'],
+  ['vstep-b2/18', 'xem cụm tô đỏ trong bài', 'xem cụm được tô trong bài'],
   /* hai đáp án đều đúng, lựa chọn lộ đáp án, nhắc nghe lại mà bài đã nghe ở trang trước */
   ['aptis-a2/10', 'I {{1}} very tired after the exam.', 'I {{1}} very tired after the exam, so I went to bed early.'],
   ['aptis-a2/21', 'F lunch', 'F tennis'], ['aptis-a2/21', 'G money', 'G tired'], ['aptis-a2/21', 'I music', 'I always'],
