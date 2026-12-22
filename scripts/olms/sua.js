@@ -8,6 +8,16 @@ const BO = {
   'aptis-a2/1/listening': [0], 'aptis-a2/1/vocab2': [0], 'aptis-a2/2/vocab2': [9, 12], 'aptis-a2/3/vocab': [18], 'aptis-a2/3/practice': [0], 'aptis-a2/7/exam2': [0], 'aptis-a2/9/vocab2': [0],
   'vstep-b1/13/listening': [0, 1], 'vstep-b1/13/practice': [0], 'vstep-b1/13/exam2': [0, 1], 'vstep-b1/14/listening': [0]
 };
+/* bước 5: đích: nguồn, trang tính từ 0 sau bước 1–4 */
+const GAN = {
+  'vstep-a2/9/exam2': { 1: 0, 2: 0 }, 'vstep-a2/15/practice2': { 1: 0 }, 'vstep-a2/16/writing': { 1: 0 }, 'vstep-a2/17/practice2': { 1: 0 }, 'vstep-a2/24/practice5': { 1: 0 },
+  'vstep-b1/3/reading': { 0: 1 }, 'vstep-b1/6/exam3': { 1: 'exam2/1' }, 'vstep-b1/16/writing': { 1: 0 }, 'vstep-b1/19/writing2': { 1: 0, 2: 0, 4: 0 }, 'vstep-b1/24/writing2': { 1: 0, 4: 0 },
+  'aptis-a2/2/vocab': { 14: 13 }, 'aptis-a2/3/vocab2': { 14: 13 }, 'aptis-a2/4/vocab': { 4: 3, 5: 3, 12: 11, 13: 11 }, 'aptis-a2/4/vocab2': { 7: 6, 15: 0 }, 'aptis-a2/5/pron': { 1: 0, 3: 0, 4: 0 }, 'aptis-a2/5/vocab': { 5: 4, 7: 6 },
+  'aptis-a2/6/vocab': { 10: 9, 11: 9 }, 'aptis-a2/6/vocab2': { 6: 5 }, 'aptis-a2/6/homework': { 8: 7 }, 'aptis-a2/7/vocab2': { 1: 0, 4: 3, 7: 3 }, 'aptis-a2/8/vocab': { 1: 0, 5: 4, 9: 8 }, 'aptis-a2/8/pron': { 1: 0, 4: 0 },
+  'aptis-a2/9/vocab': { 10: 9, 11: 9 }, 'aptis-a2/10/pron': { 1: 5, 2: 5 }, 'aptis-a2/13/grammar': { 4: 3 }, 'aptis-a2/16/practice': { 1: 0 }, 'aptis-a2/19/practice': { 1: 0 }
+};
+/* bước 6: đề nhắc tranh mà OLMS chưa có tranh */
+const TR = { 'aptis-a2/1/vocab': /^Nhìn tranh và nghe\. Điền vào bóng nói/, 'aptis-a2/4/practice': /nhìn tranh 1/, 'aptis-a2/14/vocab': /^Nhìn tranh, viết câu với there/ };
 const VI = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữự]/gi;
 const viet = (t) => { const w = String(t).split(/\s+/).length, n = (String(t).match(VI) || []).length; return n / Math.max(1, w) > 0.45; };
 const CUT = [
@@ -103,13 +113,6 @@ module.exports = (R, log) => {
     if (m && viet(m[1]) && !g.p) { g.p = m[1].trim(); q.p = m[2].trim(); }
   }));
   /* 5. câu hỏi làm theo một bài, một bảng ở trang khác: hiện luôn bài đó cạnh câu hỏi (học viên khỏi lật lại). đích: nguồn; trang tính từ 0 sau bước 1–4 */
-  const GAN = {
-    'vstep-a2/9/exam2': { 1: 0, 2: 0 }, 'vstep-a2/15/practice2': { 1: 0 }, 'vstep-a2/16/writing': { 1: 0 }, 'vstep-a2/17/practice2': { 1: 0 }, 'vstep-a2/24/practice5': { 1: 0 },
-    'vstep-b1/3/reading': { 0: 1 }, 'vstep-b1/6/exam3': { 1: 'exam2/1' }, 'vstep-b1/16/writing': { 1: 0 }, 'vstep-b1/19/writing2': { 1: 0, 2: 0, 4: 0 }, 'vstep-b1/24/writing2': { 1: 0, 4: 0 },
-    'aptis-a2/2/vocab': { 14: 13 }, 'aptis-a2/3/vocab2': { 14: 13 }, 'aptis-a2/4/vocab': { 4: 3, 5: 3, 12: 11, 13: 11 }, 'aptis-a2/4/vocab2': { 7: 6, 15: 0 }, 'aptis-a2/5/pron': { 1: 0, 3: 0, 4: 0 }, 'aptis-a2/5/vocab': { 5: 4, 7: 6 },
-    'aptis-a2/6/vocab': { 10: 9, 11: 9 }, 'aptis-a2/6/vocab2': { 6: 5 }, 'aptis-a2/6/homework': { 8: 7 }, 'aptis-a2/7/vocab2': { 1: 0, 4: 3, 7: 3 }, 'aptis-a2/8/vocab': { 1: 0, 5: 4, 9: 8 }, 'aptis-a2/8/pron': { 1: 0, 4: 0 },
-    'aptis-a2/9/vocab': { 10: 9, 11: 9 }, 'aptis-a2/10/pron': { 1: 5, 2: 5 }, 'aptis-a2/13/grammar': { 4: 3 }, 'aptis-a2/16/practice': { 1: 0 }, 'aptis-a2/19/practice': { 1: 0 }
-  };
   each((p, key, s) => {
     const M = GAN[key]; if (!M) return;
     const P = p.pages.slice(), drop = new Set();
@@ -127,9 +130,10 @@ module.exports = (R, log) => {
   /* câu 8–9 dùng chung danh sách câu trả lời a–i với trang trước */
   each((p) => p.pages.forEach((g, i) => { if (/cùng các câu trả lời a–i ở trên/.test(g.p || '') && p.pages[i - 1]) { const m = (p.pages[i - 1].p || '').match(/Câu trả lời:\s*(a [\s\S]*?\bi [^\n]*)/); if (m) g.p = 'Tiếp tục câu 8–9. Câu trả lời: ' + m[1].trim(); } }));
   /* 6. đề nhắc tranh mà OLMS chưa có tranh */
-  const TR = { 'aptis-a2/1/vocab': /^Nhìn tranh và nghe\. Điền vào bóng nói/, 'aptis-a2/4/practice': /nhìn tranh 1/, 'aptis-a2/14/vocab': /^Nhìn tranh, viết câu với there/ };
   each((p, key) => { const n = p.pages.length; if (TR[key]) { p.pages = p.pages.filter((g) => !TR[key].test(g.p || '')); log('bỏ trang thiếu tranh hoặc file nghe', key + ' (theo chữ đề) ' + (n - p.pages.length)); } });
   each((p, key, s) => { s.parts = s.parts.filter((x) => x.pages.length); s.mins = s.parts.reduce((n, x) => n + x.mins, 0); });
   return R;
 };
 module.exports.clean = clean;
+/* Các phần có luật theo số trang: bài gốc đổi thì luật có thể lệch, cap-nhat.js giữ bản trong app và báo */
+module.exports.fixed = new Set([BO, GAN, TR].flatMap(Object.keys).concat(Object.entries(GAN).flatMap(([k, m]) => Object.values(m).filter((v) => typeof v === 'string').map((v) => k.replace(/[^/]+$/, v.split('/')[0])))));

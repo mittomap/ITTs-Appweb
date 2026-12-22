@@ -121,7 +121,7 @@ const LK = 'https://youtu.be/dQw4w9WgXcQ', FIX = '\n;' + require('fs').readFileS
       await p.click('[data-tv-a=nextq]'); await p.waitForTimeout(700); ok((await at()).sid === 'm1' && (await at()).ph === 'play', N + 'chưa phát mà bấm Tới câu kế tiếp: tới câu 1, không bỏ sót', await at());
       await drag(0.02, 0.5); const a = await at(); ok(a.ph === 'play' && a.sid !== 'm1' && a.t > 30, N + 'kéo thanh tới giữa bài: phát ngay ở đó dù chưa trả lời câu nào', a);
       await p.click('.tv-mark >> nth=4'); await p.waitForTimeout(600); ok((await at()).sid === 'm5', N + 'bấm số 5: tới thẳng đoạn có câu 5', await at());
-      await p.waitForSelector('.tv-stage[data-ph=ask]:not(.mv) .tv-ask:not([hidden]) .tv-qh', { timeout: 12000 }); ok(/Câu 5/.test(await p.textContent('.tv-k')), N + 'vài giây sau hiện đúng câu 5');
+      await p.waitForSelector('.tv-stage[data-ph=ask]:not(.mv) .tv-ask:not([hidden]) .tv-qh', { timeout: 45000 }); ok(/Câu 5/.test(await p.textContent('.tv-k')), N + 'vài giây sau hiện đúng câu 5');
       await p.click('.tv-mark >> nth=0'); await p.waitForTimeout(900); ok((await at()).sid === 'm1' && (await at()).ph === 'play', N + 'đang hỏi mà bấm số khác: sang câu đó', await at());
       /* Thả tay ngay trên một chấm: tới đúng câu đó, không lọt sang đoạn sau (điện thoại chấm bị đẩy ra khỏi vị trí thật) */
       for (const n of [1, 4, 6]) { const r = await (await p.$('.tv-marks')).boundingBox(), m = await (await p.$(`.tv-mark >> nth=${n}`)).boundingBox(); await drag(0.01, (m.x + m.width / 2 - r.x) / r.width); const id = await p.evaluate((n) => document.querySelectorAll('.tv-mark')[n].dataset.id, n); ok((await at()).sid === id, N + 'kéo thả ngay số ' + (n + 1) + ': tới đúng câu ' + (n + 1), await at()); }

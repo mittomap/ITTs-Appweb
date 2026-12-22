@@ -55,7 +55,7 @@
     KEEP.forEach((k) => { if (old[k] != null) keep[k] = old[k]; });
     store.reset();
     const S = store.get();
-    Object.assign(S, keep, { mig2: 1, contentRev: REV, unlockAll: false });
+    Object.assign(S, keep, { mig2: 1, contentRev: REV, unlockAll: false }, old.sesR ? { sesR: old.sesR } : {});
     if (theme) S.profile.theme = theme;
     dropMocks();
     writeL(LS.reports, readL(LS.reports).filter((r) => !r.demo));
@@ -250,6 +250,12 @@
   if ((S0.contentRev || 0) < REV) {
     [].concat(A.VSTEP_SESSIONS || [], ...Object.values(A.COURSE_SESSIONS || {})).forEach((s) => { if (s && s.src === 'olms' && S0.lessons) delete S0.lessons[s.id]; });
     S0.contentRev = REV; if (S0.demo) S0.demo = 'cu'; store.save();
+  }
+  /* Buổi do công cụ OLMS cập nhật mang dấu cấu trúc r (scripts/olms/cap-nhat.js): số trang, loại trang đổi thì chỉ xóa tiến độ của buổi đó */
+  {
+    const seen = S0.sesR || {}; let n = 0;
+    [].concat(A.VSTEP_SESSIONS || [], ...Object.values(A.COURSE_SESSIONS || {})).forEach((s) => { if (!s || !s.r || seen[s.id] === s.r) return; if (S0.lessons) delete S0.lessons[s.id]; seen[s.id] = s.r; n++; });
+    if (n) { S0.sesR = seen; if (S0.demo) S0.demo = 'cu'; store.save(); }
   }
   A.demo.ensure();
   /* Để tab mở qua đêm: quay lại tab khi đã sang ngày mới thì dựng lại và tải lại trang */
