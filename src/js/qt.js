@@ -292,8 +292,11 @@
   const fulls = (x) => { const t = full(x); return /\b(i|you|he|she|it|we|they|there|who)'d\b/.test(t) ? [t.replace(/'d\b/g, ' would'), t.replace(/'d\b/g, ' had')] : [t]; };
   /* tên riêng tiếng Việt gõ không dấu (Da Lat = Đà Lạt) cũng đúng */
   const khongDau = (x) => norm(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  /* Câu bắt viết tắt (câu gốc còn in dạng đầy đủ, đáp án là dạng viết tắt): chép lại dạng đầy đủ thì chưa tính là đúng */
+  const batTat = (s, a) => { const g = (x) => ` ${full(x)} `; return /[’']/.test(a || '') && /[=→]/.test(s || '') && full(a) !== norm(a) && g(String(s).split(/[=→]/)[0]).includes(g(a).replace(/\s+/g, ' ')); };
   const okText = (v, a, acc) => !blank(v) && [a].concat(acc || []).some((x) => !blank(x) && (norm(x) === norm(v) || fulls(x).some((t) => fulls(v).includes(t) || fulls(v).some((u) => khongDau(u) === khongDau(t)))));
   /* Trả lời ngắn sau bài đọc, nghe (loose): viết đủ ý là đúng, không bắt đúng từng chữ (có từ 60% số từ của một đáp án) */
+  const okO = (s, v, b) => (batTat(s, b[0]) ? !blank(v) && [b[0]].concat(b[1] || []).some((x) => norm(x) === norm(v)) : okText(v, b[0], b[1]));
   const okOpen = (q, s) => okText(s.text, q.a, q.acc) || (!!q.loose && !blank(s.text) && [q.a].concat(q.acc || []).some((x) => sayScore(x, s.text) >= 0.6));
   /* So câu đọc to với câu chuẩn: tỉ lệ từ của câu chuẩn có trong lời nhận được (đúng thứ tự gần đúng) */
   function sayScore(target, said) {
@@ -329,7 +332,7 @@
       case 'mc': return s.pick === q.a;
       case 'tf': return s.pick === !!q.a;
       case 'ms': { const a = arr(q.a).slice().sort(), p = s.picks.slice().sort(); return a.length === p.length && a.every((x, i) => x === p[i]); }
-      case 'fill': return (q.blanks || []).every((b, i) => okText(s.vals[i], b[0], b[1]));
+      case 'fill': return (q.blanks || []).every((b, i) => okO(q.s, s.vals[i], b));
       case 'dd': return (q.blanks || []).every((b, i) => norm(s.vals[i]) === norm(b[0]));
       case 'open': return okOpen(q, s);
       case 'hot': { const T = tokens(q.s), want = T.map((x, i) => (x.ans ? i : -1)).filter((i) => i >= 0); return want.length === s.sel.length && want.every((i) => s.sel.includes(i)); }
@@ -351,7 +354,7 @@
     if (q.kind === 'passage') return (q.qs || []).reduce((t, c, i) => { const p = raw(c, (s.sub || [])[i]); return { r: t.r + p.r, n: t.n + p.n }; }, { r: 0, n: 0 });
     const L = (a, f) => ({ r: a.filter(f).length, n: a.length }), pick = (want, got, all) => { const r = got.filter((i) => want.includes(i)).length; return { r: got.length >= all && want.length < all ? 0 : Math.max(0, r - (got.length - r)), n: want.length }; };
     switch (q.kind) {
-      case 'fill': return L(q.blanks || [], (b, i) => okText(s.vals[i], b[0], b[1]));
+      case 'fill': return L(q.blanks || [], (b, i) => okO(q.s, s.vals[i], b));
       case 'dd': return L(q.blanks || [], (b, i) => norm(s.vals[i]) === norm(b[0]));
       case 'cat': return L(catItems(q), (x, i) => s.place[i] === x.g);
       case 'ms': return pick(arr(q.a), s.picks, (q.opts || []).length);
@@ -454,7 +457,7 @@
     if (q.kind === 'fill') {
       const chips = chipMode(q), P = pieces(q.s), B = q.blanks || [];
       const gap = (i) => {
-        const b = B[i] || ['', [], []], v = s.vals[i] || '', ok = c && okText(v, b[0], b[1]), cls = c ? (ok ? ' good' : ' bad') : '';
+        const b = B[i] || ['', [], []], v = s.vals[i] || '', ok = c && okO(q.s, v, b), cls = c ? (ok ? ' good' : ' bad') : '';
         const fix = c && !ok ? `<em class="qt-fix">${esc(b[0])}</em>` : '';
         if (chips) return `<button class="qt-slot${v ? ' on' : ''}${!c && s.at === i ? ' cur' : ''}${cls}" ${at('slot', i)} ${c ? 'disabled' : ''} aria-label="Chỗ trống ${i + 1}${v ? ': ' + esc(v) : ''}">${v ? esc(v) : '&nbsp;'}</button>${fix}`;
         const w = gapW(b[0], v);

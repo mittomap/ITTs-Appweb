@@ -273,7 +273,7 @@
       const khoa = !dlg && !G.checked && page().kind !== 'speak' && A.tts.ok && !G.showScript; /* bài nghe có câu hỏi: kiểm tra xong mới xem được lời thoại */
       const shown = dlg ? !G.hideDlg : G.showScript;
       return `<div class="audio"><button class="play${G.playing ? ' on' : ''}" data-act="play" aria-label="${G.playing ? 'Dừng' : 'Nghe'}">${G.playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}
-        <div class="meta"><b>${esc(label)}</b>${A.tts.ok ? 'Bấm để nghe. Khi luyện, bạn nghe lại bao nhiêu lần cũng được, còn khi thi chỉ được nghe một lần.' : 'Trình duyệt này chưa hỗ trợ đọc to, bạn bấm Xem lời thoại nhé.'}</div>
+        <div class="meta"><b>${esc(label)}</b>${A.tts.ok ? 'Bấm để nghe. Khi luyện, bạn nghe lại bao nhiêu lần cũng được, còn khi thi ' + ((A.findCourse(CID) || {}).exam === 'APTIS' ? 'được nghe hai lần.' : 'chỉ được nghe một lần.') : 'Trình duyệt này chưa hỗ trợ đọc to, bạn bấm Xem lời thoại nhé.'}</div>
         ${khoa && sc ? A.qt.khoaBtn(A) : dlg || sc ? `<button class="btn btn-sm b-o" data-act="script">${shown ? 'Ẩn lời thoại' : 'Xem lời thoại'}</button>` : ''}${url ? A.tts.seekHTML(text) : ''}</div>
         ${dlg ? (shown ? dlg : '') : G.showScript && sc ? `<div class="transcript">${esc(sc)}</div>` : ''}`;
     }
