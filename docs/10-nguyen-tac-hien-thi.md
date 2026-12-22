@@ -549,9 +549,9 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Câu chứa đáp án chỉ được tô sau khi bấm Kiểm tra.** Trước đó không tô gì ngoài từ được hỏi (gạch chân sẵn cho dễ tìm).
 - **Một thứ chỉ có một tên:** đề ghi "đoạn B", "Câu 9" thì trên màn cũng là B, 9; không đánh thêm số thứ hai.
 - **Tranh trên thẻ từ hiện trọn**, không cắt đầu cắt chân, không chồng hình mờ lên. Từ đang học in đậm trong câu ví dụ.
-- **Chữ đỏ, xanh** chỉ để đánh dấu chỗ sai, chỗ đúng trong bài giảng.
+- **Chữ đỏ, xanh** chỉ để đánh dấu chỗ sai, chỗ đúng trong bài giảng. Bài gốc tô đỏ để nhấn (đuôi -ing, âm cần đọc) thì app hiện đậm trên nền vàng nhạt (`.r-nhan`, `rich.js` tự phân biệt).
 - **Bài nghe:** mở lời thoại dài trên máy tính thì lời thoại sang cột trái, câu hỏi cột phải. Chấm xong, bấm số câu thì lời thoại tự cuộn tới câu chứa đáp án.
-- **Bảng rộng trên điện thoại:** cột đầu đứng yên khi kéo ngang. Bảng lặp cặp cột (Số, Chữ, Số, Chữ) thì tách thành bảng nhỏ xếp cạnh nhau.
+- **Bảng rộng trên điện thoại:** mỗi hàng thành một khối, ô nào ghi tên cột đó; không kéo ngang. Bảng lặp cặp cột (Số, Chữ, Số, Chữ) thì tách thành bảng nhỏ xếp cạnh nhau.
 - **Lời dặn phải làm được trên app:** không có đồng hồ thì ghi "Làm trong 3 phút", không ghi "Bấm giờ"; không nhắc "Bước 2" của nơi khác.
 - Bài kiểm: `node scripts/olms/hien-thi-test.js`.
 - **Đề dài:** tiêu đề chỉ giữ câu lệnh; khung từ thành hàng nhãn, ví dụ và gợi ý mỗi thứ một dòng chữ thường (`A.deBai`, tự tách theo "Dùng từ trong khung:", "Ví dụ mẫu:", "Gợi ý:"...). Đề chỉ là gợi ý trong ngoặc thì đưa xuống dưới ô điền.
@@ -559,7 +559,18 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Nối câu dài trên điện thoại** (có ô trên 40 ký tự): một cột, ô đang chọn đứng yên trên đầu tới khi chọn ô ghép.
 - **Lời dặn trước bài đọc trên điện thoại** gập lại, ảnh cao 160px: hai thẻ Bài đọc, Câu hỏi phải hiện ngay màn đầu.
 - **Không nhắc màu mà màn hình không có** ("chữ đỏ", "tô xanh"): nói bằng nghĩa (từ tiêu cực, từ thận trọng).
+- **Bài đã chấm thì mở lại vẫn thấy** câu mình chọn và lời giải; muốn làm lại thì bấm Làm lại. Không trả về bài trắng.
+- **Nút chính luôn tên "Kiểm tra";** còn thiếu gì thì ghi một dòng cạnh nút ("Còn 3 câu chưa làm", "Viết từ 40 từ là nộp được"). Điện thoại đang ở thẻ bài đọc thì nút chính là "Sang câu hỏi".
+- **Đáp án, bài mẫu** chỉ hiện sau khi làm. Ô điền chỉ có ba cỡ, không rộng hẹp theo đáp án. Câu để trống tô xám, không tô đỏ như câu sai.
+- **Còn câu trống:** nút vẫn bấm được, hỏi "Làm nốt" (đưa tới câu trống) hay "Chấm luôn". Không có nút tắt mà không nói vì sao.
+- **Đếm bằng đúng tên thứ đang làm:** "câu" trong bài nhiều câu, "cặp" trong bài nối, "ý" chỉ khi một câu có nhiều ô.
+- **Lựa chọn ngắn** (tối đa 24 ký tự): máy tính xếp cùng một hàng. Điền từ: số câu nằm cùng dòng với câu.
+- **Bài giảng dài kèm từ 3 câu hỏi:** điện thoại cũng chia hai thẻ Bài giảng, Câu hỏi.
+- **Điện thoại:** nút trong bài cao ít nhất 40px; dãy số hoạt động gập sau nút "8/15"; nhãn dạng bài, đáp án đúng chỉ nêu một lần.
 - **Mẹo hiện trước khi làm** thì không nêu đáp án của câu nào trong phần; lời giải phải nói vì sao, không chép lại đáp án.
+- Bài giảng dài ở cột trái máy tính: trượt cùng trang tới hết rồi mới đứng yên (`.ls-gi`, `--dinh` trong `cuon.js`), không cuộn lồng, không mờ dần. Bài đọc nhiều đoạn vẫn cuộn riêng vì nút "Đoạn" phải nhảy tới đúng đoạn.
+- Trang chữ là đề bài, thư cần sửa, quiz thì gọi "Đề bài" (`A.qt.tenGiang`), không gọi "Bài giảng". Cột câu sai trong bảng lỗi không in đậm.
+- Hộp "Còn n câu chưa làm": nút chính là Làm nốt, ghi rõ câu số mấy; đóng hộp thì không chấm. Phần chỉ có một hoạt động thì không hiện 1/1 cạnh bài có nhiều câu.
 
 ## 53. Con số và lời nói phải có căn cứ của chính người đó (vòng chấm 1, 22/12/2026, 10 người bấm thật)
 

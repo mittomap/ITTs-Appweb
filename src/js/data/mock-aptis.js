@@ -9,7 +9,7 @@
   "exam": "APTIS",
   "level": "A2",
   "title": "Đề thi thử APTIS A2",
-  "theme": "Cuộc sống hằng ngày",
+  "theme": "Cuộc sống hằng ngày (đề rút gọn, Core 25 câu)",
   "secs": [
    {
     "k": "core",
@@ -1014,7 +1014,7 @@
   "exam": "APTIS",
   "level": "B1",
   "title": "Đề thi thử APTIS B1",
-  "theme": "Công việc và học tập",
+  "theme": "Công việc và học tập (đề rút gọn, Core 25 câu)",
   "secs": [
    {
     "k": "core",
@@ -2042,7 +2042,7 @@
   "exam": "APTIS",
   "level": "B2",
   "title": "Đề thi thử APTIS B2",
-  "theme": "Công việc, cộng đồng và lối sống đô thị",
+  "theme": "Công việc, cộng đồng và lối sống đô thị (đề rút gọn, Core 25 câu)",
   "secs": [
    {
     "k": "core",

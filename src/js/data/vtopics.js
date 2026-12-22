@@ -30,11 +30,11 @@
       ['save', 'v', '/seɪv/', '🐷', 'to keep money so that you can use it later', 'tiết kiệm', 'A2', 'spend, waste', 'put aside', 'I save a little money every month for a trip.'],
       ['afford', 'v', '/əˈfɔːd/', '🛒', 'to have enough money to pay for something', 'có đủ tiền mua', 'B1', '', 'manage to pay', 'We can\'t afford a new car this year.'],
       ['budget', 'n', '/ˈbʌdʒɪt/', '📊', 'a plan of how much money you will spend', 'ngân sách', 'B1', '', 'spending plan', 'Our budget for the party is two million dong.'],
-      ['loan', 'n', '/ləʊn/', '🏦', 'money that you borrow and must pay back', 'khoản vay', 'B1', '', 'credit', 'He took out a loan to open a small shop.'],
+      ['loan', 'n', '/ləʊn/', '🏦', 'money that you borrow and must pay back', 'khoản vay', 'B1', '', 'borrowed money', 'He took out a loan to open a small shop.'],
       ['cash', 'n', '/kæʃ/', '💵', 'money in coins or notes, not a card', 'tiền mặt', 'A2', '', 'notes and coins', 'Some street sellers only accept cash.'],
       ['discount', 'n', '/ˈdɪskaʊnt/', '🏷️', 'an amount taken off the normal price', 'giảm giá', 'B1', 'surcharge', 'reduction', 'Students get a ten per cent discount here.'],
-      ['earn', 'v', '/ɜːn/', '💼', 'to get money for the work you do', 'kiếm (tiền)', 'B1', 'lose', 'make, receive', 'She earns extra money by teaching online.'],
-      ['receipt', 'n', '/rɪˈsiːt/', '🧾', 'a piece of paper that shows you have paid', 'hóa đơn, biên lai', 'B1', '', 'proof of purchase', 'Keep the receipt in case you need to return it.'],
+      ['earn', 'v', '/ɜːn/', '💼', 'to get money for the work you do', 'kiếm (tiền)', 'B1', 'spend', 'make, receive', 'She earns extra money by teaching online.'],
+      ['receipt', 'n', '/rɪˈsiːt/', '🧾', 'a piece of paper that shows you have paid', 'biên lai (giấy xác nhận đã trả tiền)', 'B1', '', 'proof of purchase', 'Keep the receipt in case you need to return it.'],
       ['wealthy', 'adj', '/ˈwelθi/', '💎', 'having a lot of money', 'giàu có', 'B2', 'poor', 'rich, well-off', 'Only wealthy families could buy a house there.']
     ] },
     { id: 'tech', name: 'Computers', vi: 'Máy tính', level: 'B2', c1: '#E0E7FF', c2: '#EEF2FF', art: ['💻', '🖱️', '⌨️'], words: [
@@ -72,13 +72,13 @@
     ] },
     { id: 'health', name: 'Health and fitness', vi: 'Sức khỏe', level: 'B1', c1: '#CCFBF1', c2: '#F0FDFA', art: ['🏃', '🥗', '❤️'], words: [
       ['healthy', 'adj', '/ˈhelθi/', '🥗', 'good for your body; not ill', 'khỏe mạnh, lành mạnh', 'A2', 'unhealthy', 'fit, well', 'Eating fruit every day is a healthy habit.'],
-      ['exercise', 'n', '/ˈeksəsaɪz/', '🏋️', 'physical activity to keep your body strong', 'tập thể dục', 'A2', '', 'workout, training', 'Thirty minutes of exercise a day is enough.'],
+      ['exercise', 'n', '/ˈeksəsaɪz/', '🏋️', 'physical activity to keep your body strong', 'việc tập thể dục', 'A2', '', 'workout, training', 'Thirty minutes of exercise a day is enough.'],
       ['symptom', 'n', '/ˈsɪmptəm/', '🤒', 'a sign that you have an illness', 'triệu chứng', 'B2', '', 'sign', 'A high temperature is a common symptom of flu.'],
       ['recover', 'v', '/rɪˈkʌvə/', '🩹', 'to become well again after being ill or hurt', 'hồi phục', 'B1', 'worsen', 'get better, heal', 'It took him two weeks to recover from the cold.'],
       ['diet', 'n', '/ˈdaɪət/', '🍎', 'the food you usually eat', 'chế độ ăn', 'B1', '', 'eating habits', 'A balanced diet includes vegetables and protein.'],
       ['stress', 'n', '/stres/', '😣', 'a feeling of worry caused by problems', 'căng thẳng', 'B1', 'relaxation', 'pressure, tension', 'Exams can cause a lot of stress.'],
       ['prescription', 'n', '/prɪˈskrɪpʃn/', '💊', 'a note from a doctor saying what medicine you need', 'đơn thuốc', 'B2', '', '', 'The doctor gave me a prescription for my cough.'],
-      ['injury', 'n', '/ˈɪndʒəri/', '🦵', 'damage to the body, for example in an accident', 'chấn thương', 'B1', '', 'wound, hurt', 'He missed the match because of a knee injury.']
+      ['injury', 'n', '/ˈɪndʒəri/', '🦵', 'damage to the body, for example in an accident', 'chấn thương', 'B1', '', 'wound', 'He missed the match because of a knee injury.']
     ] },
     { id: 'env', name: 'The environment', vi: 'Môi trường', level: 'B2', c1: '#D9F99D', c2: '#F7FEE7', art: ['🌍', '♻️', '🌱'], words: [
       ['pollution', 'n', '/pəˈluːʃn/', '🏭', 'damage to air, water or land by harmful substances', 'ô nhiễm', 'B1', '', 'contamination', 'Air pollution is serious in big cities.'],

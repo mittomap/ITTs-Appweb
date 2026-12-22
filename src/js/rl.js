@@ -147,14 +147,15 @@
     if (mobile(wrap)) { p.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' }); return; }
     if (box.scrollHeight > box.clientHeight + 4) { const d = (p.getBoundingClientRect().top - box.getBoundingClientRect().top) / (A.zf ? A.zf() : 1) - 12; box.scrollBy({ top: d, behavior: smooth ? 'smooth' : 'auto' }); }
   }
-  function pick(el) {
+  /* gap: đang nhảy tới câu (rl.jump). Hai khung cùng cuộn mượt thì trình duyệt bỏ dở một cái, nên khung bài cuộn ngay, chỉ trang cuộn mượt */
+  function pick(el, gap) {
     const wrap = el.closest('[data-rlwrap]'); if (!wrap) return null;
     const s = st(wrap.dataset.rlwrap), same = String(s.q) === el.dataset.rlq;
     s.q = el.dataset.rlq; s.p = el.dataset.rlp != null ? (el.dataset.rlp ? el.dataset.rlp.split(',').map(Number) : []) : [];
-    apply(wrap); if (!same && !mobile(wrap)) scrollPass(wrap, true);
+    apply(wrap); if (!same && !mobile(wrap)) scrollPass(wrap, !gap);
     /* Bài nghe đã chấm: lời thoại cuộn tới câu chứa đáp án của câu vừa bấm */
     const mk = wrap.querySelector('.transcript mark.on'), tr = mk && mk.closest('.transcript');
-    if (tr && tr.scrollHeight > tr.clientHeight + 4) tr.scrollBy({ top: (mk.getBoundingClientRect().top - tr.getBoundingClientRect().top) / (A.zf ? A.zf() : 1) - tr.clientHeight / 3, behavior: 'smooth' });
+    if (tr && (gap || !same) && tr.scrollHeight > tr.clientHeight + 4) tr.scrollBy({ top: (mk.getBoundingClientRect().top - tr.getBoundingClientRect().top) / (A.zf ? A.zf() : 1) - tr.clientHeight / 3, behavior: gap ? 'auto' : 'smooth' });
     return wrap;
   }
   function setTab(wrap, t) {
@@ -164,10 +165,11 @@
   rl.jump = (wrap, i) => {
     const el = wrap && wrap.querySelector(`[data-rlq="${i}"]`); if (!el) return;
     if (mobile(wrap)) setTab(wrap, 'q');
-    pick(el);
+    pick(el, true);
     /* Đầu câu nằm ngay dưới thanh đang dính (thanh số câu, thẻ Bài đọc / Câu hỏi, thanh nghe), không bị che */
     let y = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rl-top')) || 65;
-    document.querySelectorAll('.rl-navw,.rl-tabs,.au-top').forEach((b) => { const c = getComputedStyle(b); if (c.position === 'sticky' && b.offsetHeight) y = Math.max(y, (parseFloat(c.top) || 0) + b.offsetHeight); });
+    const R = el.getBoundingClientRect(); /* thanh ở cột bên cạnh (lời thoại dài) thì không che */
+    document.querySelectorAll('.rl-navw,.rl-tabs,.au-top').forEach((b) => { const c = getComputedStyle(b), q = b.getBoundingClientRect(); if (c.position === 'sticky' && b.offsetHeight && q.left < R.right - 1 && q.right > R.left + 1) y = Math.max(y, (parseFloat(c.top) || 0) + b.offsetHeight); });
     el.style.scrollMarginTop = Math.round(y + 14) + 'px';
     el.scrollIntoView({ block: 'start', behavior: 'smooth' }); el.focus({ preventScroll: true });
   };

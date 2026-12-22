@@ -1,13 +1,13 @@
 /* Khung cao hơn màn hình (anh 22/12/2026: "nội dung vượt quá chiều cao màn hình thì sao, đọc hết được không"; docs/10 mục 42)
    1. Khung tự cuộn bên trong (bài đọc, danh sách bài, mục lục, menu trái, hộp thoại): còn chữ bên dưới thì mang data-con, app.css vẽ dải mờ ở đáy;
       bài đọc và hộp thoại có thêm dòng "Xem tiếp bên dưới", bấm vào thì cuộn xuống. Tới cuối thì mất.
-   2. Cột đứng yên không cuộn riêng (tạm tính, kết quả, học phí): cao hơn màn thì trượt tới khi lộ đáy rồi mới dính (--dinh). Cùng cách với web giới thiệu (.pl-in).
+   2. Cột đứng yên không cuộn riêng (bài giảng, tạm tính, kết quả, học phí): cao hơn màn thì trượt tới khi lộ đáy rồi mới dính (--dinh). Cùng cách với web giới thiệu (.pl-in).
    3. Cột bài đọc chưa dính (mới mở bài, đầu trang còn chiếm chỗ): cao vừa phần màn còn thấy (--cao), để đáy bài và dấu báo luôn nằm trong màn.
    4. Trang vẽ lại (chọn đáp án, đánh dấu) thay khung mới: trả lại đúng chỗ đang đọc. */
 (function () {
   const A = (window.App = window.App || {});
   A.CUON = '.passage,.l-panel,.side,.gb-toc,.dlg-back .dlg,.q-body.has-side>*,.exam .sticky,.ws-ctx-b,.sn-read,.qtr-side,.nt-body,.mqs-today,.transcript';
-  A.TREO = '.co-sum,.gl-res,.gx-pcol,.gx-buyc';
+  A.TREO = '.q-body.has-side>.ls-gi,.co-sum,.gl-res,.gx-pcol,.gx-buyc';
   const CHU = '.passage,.dlg-back .dlg,.q-body.has-side>*,.exam .sticky,.ws-ctx-b,.sn-read,.transcript';
   const COT = '.q-body.has-side>*,.exam .sticky', DOC = '.passage,' + COT + ',.ws-ctx-b,.sn-read,.transcript';
   const chu = () => (A.UI_TEXT || {}).cuonTiep || 'Xem tiếp bên dưới';
@@ -29,7 +29,7 @@
   const nhoCho = (el) => { if (trang !== A.loc.hash) { trang = A.loc.hash; nho = {}; } if (el.matches(DOC)) nho[khoa(el)] = [el.scrollTop, el]; };
   const traCho = (el) => { const n = trang === A.loc.hash && el.matches(DOC) && !el.scrollTop && nho[khoa(el)]; if (n && n[0] && n[1] !== el && !n[1].isConnected) el.scrollTop = n[0]; };
   function treo(el) {
-    const top = document.querySelector('.topbar'), h = el.getBoundingClientRect().height, z = A.zf ? A.zf() : 1;
+    const top = document.querySelector('.topbar,.l-top'), h = el.getBoundingClientRect().height, z = A.zf ? A.zf() : 1;
     const duoi = top ? top.getBoundingClientRect().height + 14 * z : 84 * z;
     const v = h && h + duoi > innerHeight - 12 ? Math.round((innerHeight - h - 12) / z) + 'px' : '';
     if (el.style.getPropertyValue('--dinh') !== v) { if (v) el.style.setProperty('--dinh', v); else el.style.removeProperty('--dinh'); }
