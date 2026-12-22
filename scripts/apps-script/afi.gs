@@ -70,7 +70,8 @@ function afiSt(g, now) {
   if (g.snap.until && now > g.snap.until) return 'exp';
   return g.actAt ? 'claim' : 'new';
 }
-function afiLive(g, now) { var s = afiSt(g, now); return s === 'new' || s === 'claim' || s === 'act'; }
+/* Suất còn tính vào trần: chưa quá hạn, hoặc đã có người nhận mức giảm. Người nhận trả tiền trễ vẫn được mở khóa (paid), nên quá hạn cũng chưa trả suất về cho tới khi thu hồi */
+function afiLive(g, now) { return !g.offAt && (!!g.actAt || afiSt(g, now) === 'new'); }
 function afiUsed(D, pid, lid, now) { return D.G.filter(function (g) { return g.p === pid && (!lid || g.l === lid) && afiLive(g, now); }).length; }
 /* Chương trình có đang cho cấp suất mới không ('' = được) */
 function afiShut(p, now) {
