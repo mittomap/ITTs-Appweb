@@ -533,3 +533,10 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - Cùng hệ hình ảnh với khách (mục 49): nút chính đặc màu có bóng dưới, nền giấy ấm, quầng màu của bé, chữ to ít bậc.
 - **Trong admin:** việc cần làm và danh sách đứng đầu, phần kỹ thuật (máy chủ, mã, link) gập ở cuối. Cột đầu của bảng là tên người đọc hiểu, mã để cột cuối.
 - Kiểm bằng `node scripts/bo-cuc.js` và người chấm chỉ nhìn ảnh (docs/14 mục 4).
+
+## 51. Lựa chọn đã chọn vẫn phải thấy đủ (22/12/2026, anh: "chỗ này là chọn khoá học quan tâm hả, sao ko hiện hết ra và làm nổi bật lên")
+
+- Câu đã trả lời không thu thành một viên nhỏ có bút chì ("Thi TOEIC ✎"): người lướt không nhận ra đó là chỗ chọn, không biết còn lựa chọn khác.
+- Thay vào đó giữ đủ lựa chọn trên một hàng gọn (nhãn ngắn bên trái, các lựa chọn dạng viên), lựa chọn đang chọn nổi hẳn: nền màu chính, chữ trắng, dấu chọn. Bấm lựa chọn khác là đổi ngay, kết quả tính lại tại chỗ (`row` trong `openView`, CSS `.gx-orow2`, `.gx-pills`).
+- Đổi câu trước thì câu sau không còn hợp phải tự hỏi lại (đổi kỳ thi: hỏi lại mức cần đạt, mức đang có; đổi mức cần đạt thấp hơn mức đang có: hỏi lại mức đang có). Không giữ kết quả cũ.
+- Ngoại lệ: dòng tóm tắt các bước của trang Tư vấn từng bước (`gx-picks`) là thanh tiến độ, câu đang hỏi vẫn hiện đủ lựa chọn; đã rà 22/12, web giới thiệu không có kiểu bút chì này.
