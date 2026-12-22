@@ -22,10 +22,10 @@
       /* ============ SỔ TAY HỌC VIÊN ============ */
       P(H, 'Bắt đầu', 'hoc-thu-dang-nhap', 'Học thử, đăng nhập và tạo tài khoản',
         'Chưa đăng nhập, bạn vẫn học thử được Buổi 1 của các khóa đã có bài, vài đề luyện, thi thử và các bài đầu của mọi module. Tạo tài khoản miễn phí hoặc đăng nhập để lưu tiến độ, hỏi Mentor hay mua khóa. Các đề luyện, thi thử còn lại và toàn bộ bài của module mở khi bạn có khóa còn hạn.', [
-          I('Bạn thi gì?', 'Chọn VSTEP, APTIS hoặc TOEIC để xem buổi học thử và các khóa phù hợp. Chưa rõ trình độ thì chọn Chưa rõ để làm một đề thi thử trước.', 'css:.g-seg'),
+          I('Bạn thi gì, cần đầu ra nào?', 'Chọn kỳ thi (VSTEP, APTIS hoặc TOEIC) rồi chọn đầu ra: app gợi ngay khóa nên học, số tuần ước tính và học phí, kèm nút học thử Buổi 1 của khóa đó. Bấm Xem lộ trình đầy đủ để trả lời thêm trình độ, ngày thi, thời gian mỗi ngày và tính sát hơn. Chưa rõ kỳ thi thì chọn Chưa rõ để làm một đề thi thử trước.', 'css:.g-seg'),
           I('Học thử Buổi 1', 'Học ngay, chưa cần tài khoản. Phần đã học được giữ lại khi bạn tạo tài khoản trên máy này.', 'resume'),
           I('Thử ngay module', 'Mỗi thẻ module có khung thử ngay trên Trang chủ: lật thẻ từ, gõ lại câu, nghe rồi chép, nhìn tranh gõ từ, nói theo, ghép câu. Thử rồi thẻ ghi Bạn đã thử. Bấm Vào module để làm tiếp các bài đầu miễn phí. Module mua kèm khóa học còn hạn.', 'css:.gta-side .gm-card'),
-          I('Chọn khóa', 'Mỗi thẻ khóa ghi đầu ra, thời lượng, dành cho ai, học xong làm được gì và giá. Bấm Chọn gói để xem đơn. Đến bước thanh toán, app mời bạn đăng nhập hoặc tạo tài khoản; đơn đang chọn vẫn giữ nguyên.', 'text:Các khóa'),
+          I('Chọn khóa', 'Đã chọn đầu ra thì chỉ hiện các khóa trong gợi ý, bấm Xem tất cả khóa để xem hết. Mỗi thẻ khóa ghi đầu ra, thời lượng, dành cho ai, học xong làm được gì và giá. Bấm Chọn gói để xem đơn. Đến bước thanh toán, app mời bạn đăng nhập hoặc tạo tài khoản; đơn đang chọn vẫn giữ nguyên.', 'text:Các khóa'),
           I('Đăng nhập', 'Nút trên cùng bên phải. Đã có tài khoản thì đăng nhập bằng số điện thoại và mật khẩu.', 'css:.chip-login'),
           I('Đăng nhập hoặc tạo tài khoản', 'Chuyển giữa hai thẻ để đăng nhập hoặc tạo tài khoản mới bằng họ tên, số điện thoại và mật khẩu.', '2|css:.lg-seg')
         ], 'Đăng xuất ở trang Hồ sơ, thẻ Tài khoản đang đăng nhập.', '#/'),
