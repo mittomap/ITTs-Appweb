@@ -209,7 +209,7 @@ Trang quản trị: `#/<mục>` (`#/tong-quan`, `#/phan-anh`, `#/khoa-hoc`, `#/d
 
 ## 8. Cấu trúc dữ liệu (localStorage)
 
-- `spk` (trong `itts-app-v1`): bài soạn trước khi nói, `{ "<buổi hoặc đề>:<băm câu hỏi>": "chữ" }` (docs/12).
+- `spk` (trong `itts-app-v1`): bài soạn trước khi nói, `{ "<buổi hoặc đề>:<băm câu hỏi>": "chữ" }` (docs/13).
 
 Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend cần thay thế.**
 
