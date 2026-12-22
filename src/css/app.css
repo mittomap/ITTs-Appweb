@@ -3708,7 +3708,7 @@ button.afi-prog{cursor:pointer}
   .tv-qb{padding:12px 16px 8px;gap:8px}.tv-qf{padding:10px 16px;gap:8px}.tv-qf .btn{padding-left:14px;padding-right:14px}.tv-bar{padding:0 2px;gap:7px}.tv-time,.tv-cnt{font-size:12.5px}
   .tv-qb .opts{grid-template-columns:1fr;gap:8px}.tv-qb .opt{min-height:44px;padding:6px 12px}.tv-qh{font-size:17px}
 }
-.tv-nm{font-size:15px}.tv-nm .btn{margin-left:10px;vertical-align:middle}.tv-note{font-size:15px;color:var(--mute);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}@media (max-width:700px){.tv-note{display:block}}
+.tv-nm .tag{white-space:normal}.tv-nm{font-size:15px}.tv-nm .btn{margin-left:10px;vertical-align:middle}.tv-note{font-size:15px;color:var(--mute);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}@media (max-width:700px){.tv-note{display:block}}
 
 /* Dòng Mentor ở Trang chủ (pages.js A.homeMentor): một hàng ngang ở mọi cỡ màn, chấm xanh cạnh tiêu đề khi Mentor đang trực */
 .hm-m.gt-s{padding:12px 14px}.hm-m b{display:inline-flex;align-items:center;gap:8px}.hm-dot{width:9px;height:9px;border-radius:50%;background:var(--grn,#16a34a);flex:none}
@@ -3788,7 +3788,7 @@ button.afi-prog{cursor:pointer}
 .hw-text{white-space:pre-line;overflow-wrap:anywhere;font-size:15px}
 .hw-form{display:flex;flex-direction:column;gap:12px;padding-top:4px}.hw-go{align-items:center}.hw-go small{flex:1;min-width:180px}
 .hw-res{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;background:var(--card,#fff)}.hw-sc{font-size:20px;color:var(--grnI)}
-.hw-mine summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mute);padding:6px 0}.hw-mine a{overflow-wrap:anywhere}
+.hw-mine summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mute);padding:6px 0}.hw-mine a{overflow-wrap:anywhere}.hw-mine .hw-res{margin-top:10px}
 .hw .mq-fx{min-width:40px;min-height:40px}.hw-th{padding:4px}.hw-th img{width:56px;height:56px;object-fit:cover;border-radius:8px;display:block}
 .hw-imgs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.hw-img{width:140px;font-size:13px;color:var(--mute)}.hw-img img{width:100%;border-radius:10px;display:block}.hw-img.big{width:100%}
 .hwa-two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:16px;align-items:start}.hwa-two form{display:flex;flex-direction:column;gap:12px}.hwa-w{max-width:70ch;line-height:1.65}
