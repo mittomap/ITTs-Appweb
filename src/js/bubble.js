@@ -11,7 +11,7 @@
       slowOk: ['Dạng “{t}” làm đúng rồi mà hơi lâu. Xem mẹo ở trang Tiến độ là nhanh hơn liền.', 'Đúng ngon lành, chỉ là dạng “{t}” còn hơi chậm. Luyện thêm vài câu là quen tay.'],
       wrongStreak: ['Sai 2 câu liền rồi, chậm lại xíu, đọc kỹ đề là ổn liền.', 'Cam cũng sai hoài nè, mình đọc lại giải thích rồi làm tiếp nha.', 'Hít sâu một cái, câu sau Cam cá là bạn làm được.'],
       lowHeart: ['Còn 1 tim thôi! Câu này làm chắc ăn nha.', 'Tim còn 1, Cam run quá nè. Đọc kỹ từng đáp án nha.', 'Giữ tim cuối giùm Cam với, nhắm kỹ rồi hẵng bấm.'],
-      combo: ['Combo x{n}! Tay này là tay vàng rồi.', 'x{n} câu đúng liền! Cam xin chữ ký trước nha.', 'Đúng {n} câu liền, đỉnh nóc kịch trần luôn!'],
+      combo: ['Combo x{n}! Tay này là tay vàng rồi.', 'x{n} câu đúng liền! Cam xin chữ ký trước nha.', 'Đúng {n} câu liền, đỉnh thật!'],
       sessionDone: ['Xong buổi rồi! Thưởng một ly trà sữa đi, Cam cho phép.', 'Một buổi nữa xong, bạn đang đi đúng hướng đó.', 'Học xong rồi thì nghỉ xíu, mai mình học tiếp nha.'],
       weak: ['Dạng “{t}” đang hơi đuối nè. Thử Luyện nhanh dạng này 5 phút nha.', 'Cam soi thấy dạng “{t}” hay sai. Luyện riêng vài câu là lên liền.'],
       expiry: ['{c} còn {d} ngày thôi đó. Gia hạn sớm cho khỏi đứt mạch nha.', 'Psst, {c} sắp hết hạn ({d} ngày). Cam nhắc trước kẻo quên.'],

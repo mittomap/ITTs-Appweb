@@ -54,7 +54,7 @@ const soat = async () => {
     ['luyện nghe', async (p) => { await p.to('#/luyen-tap/nghe/de-1/khong-bam-gio'); await bam(p, '[data-act=start]'); }],
     ['luyện viết', async (p) => { await p.to('#/luyen-tap/viet/de-1/khong-bam-gio'); await bam(p, '[data-act=start]'); }],
     ...[0, 1, 2].map((s) => ['thi thử ' + ['nghe', 'đọc', 'viết'][s], async (p) => {
-      await p.to('#/thi-thu/de-1'); await bam(p, '[data-act=start]');
+      await p.to('#/thi-thu/de-1'); await p.waitForSelector('[data-act=start]', { timeout: 8000 }).catch(() => {}); await bam(p, '[data-act=start]'); await p.waitForSelector('.mk-step.on', { timeout: 8000 }).catch(() => {}); /* máy đang bận thì chờ thêm */
       if (s) { await p.to('#/'); await p.evaluate((x) => { const k = Object.keys(localStorage).find((i) => /^itts-mock-/.test(i)), D = JSON.parse(localStorage[k]); D.sec = x; D.tab = 0; localStorage[k] = JSON.stringify(D); }, s); await p.to('#/thi-thu/de-1'); await bam(p, '.dlg .b-r'); await bam(p, '[data-act=start]'); }
       check(await p.locator('.mk-step.on').innerText().then((t) => t.includes(['Nghe', 'Đọc', 'Viết'][s])).catch(() => false), 'mở được thi thử phần ' + ['nghe', 'đọc', 'viết'][s]);
     }]),

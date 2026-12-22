@@ -158,13 +158,13 @@
           I('Chọn kỳ thi và kỹ năng', 'App chỉ hiện kỳ thi của khóa bạn đã mua. Nếu học nhiều kỳ thi, bạn có thêm hàng để chọn. Bạn lọc theo Nghe, Đọc, Viết, Nói hoặc Tổng hợp ngay trên danh sách đề.', 'css:#pr-filter'),
           I('Luyện nhanh 5 phút', 'App chọn 5 câu theo dạng bạn còn yếu, rất hợp để giữ chuỗi vào ngày bận. Dòng Nên luyện thêm bên dưới cho biết dạng câu yếu nhất, bạn bấm vào là luyện được ngay. Bảng điểm mạnh, yếu đầy đủ nằm ở trang Tiến độ.', 'daily'),
           I('Thẻ đề', 'Mỗi thẻ ghi thời gian, nội dung, mức độ và điểm cao nhất của bạn. Bấm Bắt đầu để làm.', 'box:Reading mini test 1'),
-          I('Bấm giờ', 'Bình thường app không tính giờ và bạn xem được đáp án ngay. Nếu muốn làm như đi thi, bạn tích ô Bấm giờ.', 'timer'),
+          I('Bấm giờ', 'Bình thường app không tính giờ, làm câu nào bạn bấm Kiểm tra là xem được lời giải câu đó. Nếu muốn làm như đi thi, bạn tích ô Bấm giờ.', 'timer'),
           I('Sổ câu sai', 'Các câu sai trong đề luyện nằm ở đây, số bên cạnh là số câu còn sai.', 'text:Sổ câu sai')
         ], '', '#/luyen-tap'),
       P(H, 'Luyện tập', 'luyen-nhanh', 'Luyện nhanh 5 phút',
         '5 câu Đọc và Nghe trong 5 phút, chọn theo dạng câu bạn còn yếu. Bạn làm xong là giữ được chuỗi ngày học hôm nay.', [
           I('Đồng hồ và tiến độ', 'Bạn vào là làm câu 1 ngay, đồng hồ chạy luôn.', 'css:.ex-top, .exam-top, header'),
-          I('Chọn đáp án', 'Mỗi câu được chấm ngay khi bạn chọn, kèm giải thích.', 'css:.opts, .opt')
+          I('Chọn đáp án', 'Bạn chọn đáp án rồi bấm Kiểm tra để xem đúng hay sai và lời giải.', 'css:.opts, .opt')
         ], 'Bạn không nên chỉnh giờ máy hay thoát giữa chừng, vì kết quả sẽ ghi lại những thay đổi đó.', '#/luyen-tap/luyen-nhanh'),
       P(H, 'Luyện tập', 'dang-cau', 'Luyện riêng một dạng câu',
         'Bạn bấm dòng Nên luyện thêm ở trang Luyện tập, hoặc bấm một dạng ở bảng Điểm mạnh, yếu trong trang Tiến độ để luyện riêng dạng đó.', [

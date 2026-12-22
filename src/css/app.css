@@ -4815,3 +4815,29 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .ls-gio{display:flex;align-items:center;gap:8px;margin-top:10px}.ls-gio .tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-variant-numeric:tabular-nums}
 .prog-card.p1 .sq-wrap{display:none}
 .lesson .inp.qt-gap:not(:disabled){background:var(--card)}
+
+/* Vòng chấm 2 (23/12/2026): màn học. Thanh Bỏ qua / Kiểm tra luôn ở đáy màn, cùng chỗ với thanh nhận xét */
+.card.quiz:has(>.foot){overflow:clip}
+.card.quiz>.foot{position:sticky;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line)}
+.ls-ans0{justify-self:center;margin:0 auto;color:var(--ink2,var(--mute));text-decoration:underline;text-underline-offset:3px}
+p.ls-ans0{font-size:14px;text-decoration:none}
+.helpers{grid-template-columns:minmax(0,1fr)}
+/* Nối cặp: hai ô cùng một số là một cặp */
+.q-body.match:not(.dai)>div{display:grid;grid-auto-rows:1fr}
+.fc.no-pic .fc-pic{display:none}
+.tile.mt-on{background:var(--soft2);gap:10px}
+.tile .mt-so{margin-right:0;background:var(--ink);color:var(--card);font-style:normal;font-weight:700}
+.mt-kq{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mt-kq>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px;padding:12px 14px;border-radius:12px;background:var(--grnT)}
+.mt-kq>li.no{background:var(--badT)}
+.mt-kq>li>span{display:flex;gap:6px;align-items:flex-start;color:var(--grnI)}.mt-kq>li.no>span{color:var(--redI)}.mt-kq svg{flex:none;margin-top:3px}
+.mt-kq>li>.mt-dung{grid-column:1/-1;display:block;color:var(--ink)}
+/* Luyện nhanh: nút Kiểm tra trong tầm tay */
+.dr-chk{display:flex;justify-content:flex-end}
+@media (max-width:759px){
+  .card.quiz>.foot{padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:10px;flex-wrap:nowrap}.card.quiz>.foot .btn[data-act=check],.card.quiz>.foot .btn[data-act=left]{flex:1}
+  .lesson .fc{min-height:0}
+  .dr-chk:has(.b-g){position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:6;margin:0 -4px;padding:8px 4px;background:var(--card)}.dr-chk .btn{width:100%}
+  .tabbar a>span,.tabbar button.tab>span{white-space:nowrap;overflow-wrap:normal;letter-spacing:-.2px}
+  .tabbar:has(>:nth-child(6)) a>span,.tabbar:has(>:nth-child(6)) .tab>span{font-size:10px;letter-spacing:-.35px}
+}

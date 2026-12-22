@@ -86,6 +86,10 @@ window.App = window.App || {};
   A.selfMark = (q) => !!q && (['cards', 'speak', 'write', 'mw', 'pic', 'rd'].includes(q.kind) || (q.kind === 'passage' && !A.qCount(q)));
   /* Số câu trong một hoạt động; nq: nội dung chưa tải về (scripts/chia-goi.js) */
   A.qCount = (q) => (q.kind !== 'passage' ? 1 : q.qs ? q.qs.length : q.nq || 0);
+  /* Ảnh thẻ từ không tải được (mất mạng, máy chủ ảnh nghẽn): bỏ khung ảnh, chữ vẫn học được. Nhớ địa chỉ hỏng để lần vẽ lại không nháy */
+  const HONG = new Set();
+  document.addEventListener('error', (e) => { const m = e.target; if (!m || m.tagName !== 'IMG' || !m.closest('.fc-pic')) return; HONG.add(m.getAttribute('src')); const c = m.closest('.fc'); if (c) c.classList.add('no-pic'); }, true);
+  A.picBad = (u) => HONG.has(u);
   /* Kết quả một phần đếm theo CÂU, một cách tính cho mọi màn: { ok, n: câu đúng / câu có chấm đã làm, pt: điểm lẻ của câu đúng một phần, some: số câu đúng một phần, todo: hoạt động chưa làm, done, total: hoạt động }.
      ps.qn[gi] = [câu đúng, tổng câu] ghi lúc kiểm tra (lesson.js); bài làm trước 22/12/2026 không có thì suy từ ps.res, ps.pt. now: tính lượt đang làm thay cho kết quả đang ghi nhận */
   A.partTally = (p, ps, now) => {

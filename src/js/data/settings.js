@@ -11,6 +11,7 @@
     goalOptions: [30, 50, 100, 150], /* lựa chọn mục tiêu XP trong Hồ sơ */
     planMins: [30, 45, 60, 90, 120], /* lựa chọn số phút học mỗi ngày trong Lộ trình */
     streakShields: 1, /* lượt giữ chuỗi tặng sẵn cho học viên mới */
+    offline: true, /* mất mạng giữa bài: máy giữ trang và phần đã tải để tải lại vẫn học tiếp (sw.js, update.js) */
     passageOpen: true, /* Luyện tập (Luyện nhanh, luyện theo dạng, bài Mentor giao): khối Bài đọc tự trượt mở sẵn ở mỗi câu Đọc. Tắt thì đóng sẵn, học viên bấm Xem bài đọc mới mở */
     ownExamsOnly: true, /* Luyện tập, Thi thử chỉ hiện kỳ thi của khóa học viên đã mua (mua mỗi VSTEP thì không thấy hàng chọn VSTEP/APTIS). Chưa mua khóa nào thì thấy mọi kỳ thi */
     /* Tên học viên mẫu (anh 17/12/2026: "random theo mỗi máy"): mỗi trình duyệt bốc ngẫu nhiên một tên trong danh sách và giữ cố định trên máy đó (src/js/demo.js A.demoWho), để thử hàng chờ Mentor từ nhiều máy thấy nhiều học viên khác nhau. Bỏ khi chạy thật: docs/04 */
@@ -807,7 +808,7 @@
     lsSesDone: 'Bạn đã hoàn thành Buổi {n}', lsHome: 'Về Trang chủ', lsToCourse: 'Xem các buổi của khóa',
     lsLeft: 'Còn {n} câu chưa làm', lsSome: 'Bạn đạt mốc rồi. Vẫn còn {n} câu sai, làm lại cho chắc nhé.', audioFail: 'Chưa mở được file nghe. Bạn kiểm tra mạng rồi bấm nghe lại nhé.', lsTheory: 'Bài giảng', lsDe: 'Đề bài', lsClock: 'Bấm giờ {n} phút', lsClockLeft: 'Còn {x}', lsClockEnd: 'Hết giờ', lsClockStop: 'Dừng bấm giờ', lsClockSay: 'Hết giờ rồi. Bạn bấm Kiểm tra để xem mình làm được bao nhiêu nhé.', lsHeartT: 'Bạn còn {x} tim', lsHeart: 'Bấm Kiểm tra mà sai, hoặc đúng dưới {p}% số câu, bạn mất 1 tim. Hết tim thì bấm hồi lại, bài đã làm vẫn giữ. Mini-test không tính tim.', lsRich: 'Bài đọc', lsListen: 'Bài nghe', lsSet: 'Bài tập', lsSetAsk: 'Làm các câu sau.', lsReadAsk: 'Bạn đọc bài rồi trả lời các câu hỏi.', lsRead: 'Đã đọc xong', lsReadDone: 'Đọc xong bài giảng rồi!', lsPart: 'Bạn đạt mốc rồi, xem lại câu sai ở trên nhé.', lsHints: 'Gợi ý triển khai', lsNoSample: 'Bạn nghe lại phần ghi âm rồi so với tiêu chí tự chấm nhé.', lsWritePh: 'Viết bài của bạn ở đây…',
     lsHintLine: 'Gợi ý: {x}', lsMatchBtn: 'Còn {n} cặp chưa nối', lsMatchA: '1. Chọn một câu ở nhóm này', lsMatchB: '2. Chọn câu đi cùng ở nhóm này', lsWriteTag: 'Bài viết', qxWcDu: '{n} từ, dài hơn đề yêu cầu ({a} đến {b})', lsNote: 'Lưu ý', arChecks: 'Tự nghe lại theo từng ý', arGuide: 'Cách đọc',
-    lsTrongT: 'Còn {n} câu chưa làm', lsTrongX: 'Bạn chưa làm câu {ds}. Câu để trống tính là sai.', lsTrongOk: 'Chấm luôn', lsTrongNo: 'Làm nốt', lsLamLai: 'Làm lại', lsCanLat: 'Còn {n} thẻ chưa lật', lsCanViet: 'Viết từ {n} từ là nộp được', lsCanNoi: 'Bấm ghi âm và nói để xem bài mẫu', lsCanLam: 'Làm xong rồi bấm nút này', lsSangCau: 'Sang câu hỏi', lsMatchNham: 'nối nhầm lúc đầu', lsAnsAll: 'đáp án từng câu', lsProgAria: 'Hoạt động {i} trên {n}, bấm để chọn hoạt động khác', qxNoGap: 'Chưa đúng',
+    lsTrongT: 'Còn {n} câu chưa làm', lsTrongX: 'Bạn chưa làm câu {ds}. Câu để trống tính là sai.', lsTrongOk: 'Chấm luôn', lsTrongNo: 'Làm nốt', lsLamLai: 'Làm lại', lsCanLat: 'Còn {n} thẻ chưa lật', lsCanViet: 'Viết từ {n} từ là nộp được', lsCanNoi: 'Bấm ghi âm và nói để xem bài mẫu', lsCanLam: 'Làm xong rồi bấm nút này', lsSangCau: 'Sang câu hỏi', lsAnsAll: 'đáp án từng câu', lsProgAria: 'Hoạt động {i} trên {n}, bấm để chọn hoạt động khác', qxNoGap: 'Chưa đúng', lsMatchFix: 'Cặp đúng', lsMatchNo: 'Chưa cặp nào đúng. Cặp đúng ghi ngay dưới từng câu.', lsAudio: 'Luyện thì nghe lại tùy thích. Đi thi được nghe {n} lần.', lsRecGo: 'Nói tiếp', lsRecFirst: 'Nói xong mới xem mẫu', lsRecFirst0: 'Bạn nói thử trước nhé', prNote: 'Chọn đáp án rồi bấm Kiểm tra để xem lời giải. Muốn tính giờ thì tích **Bấm giờ** trên thẻ đề.', 
     /* Soạn bài trước khi nói (src/js/soan-noi.js) */
     snOpen: 'Soạn bài trước khi nói', snOpenX: 'Không bắt buộc, không tính giờ. Viết xong vừa nhìn vừa nói.', snTitle: 'Bài soạn của bạn', snMine: 'Bài soạn của bạn', snPh: 'Viết ý chính hoặc cả câu trả lời. Lúc ghi âm, bài soạn vẫn hiện ở đây để bạn nhìn theo.', snHints: 'Chèn gợi ý', snShut: 'Thu gọn',
     snFree: 'Không tính giờ, app tự lưu.', snCount: '{n} từ, nói khoảng {phut} / {gioihan}', snLong: '{n} từ, nói khoảng {phut}, hơi dài so với {gioihan}', snMore: 'Viết thêm {n} từ hoặc bấm nói để xong câu này', snHide: 'Ẩn để tự nói', snShow: 'Hiện bài soạn',
@@ -816,7 +817,7 @@
     qxReuse: 'Một mục có thể dùng nhiều lần.', qxFirst: 'câu cho sẵn', qxNext: 'Bấm câu tiếp theo ở dưới', qxSample: 'Bài mẫu', qxPicN: 'Tranh {n}',
     qxWc: '{n} từ, đề yêu cầu {a} đến {b}', qxWcMin: '{n} từ, đề yêu cầu từ {a}', qxMwDone: 'Bài mẫu hiện dưới từng ô để bạn so sánh.', qxRdDone: 'Bạn nghe giọng mẫu, rồi nghe lại bài của mình để so sánh.', qxFix: 'Đáp án đúng được ghi ngay cạnh chỗ sai.',
     ptTitle: 'Đúng {dung}/{tong} ý', ptKeep: 'Bạn xem lại {con} ý còn lại nhé.', ptLost: 'Bạn đúng dưới {moc}% số ý nên mất 1 tim. Bạn xem lại {con} ý còn lại nhé.', ptEach: 'Lời giải từng câu nằm ở trên.', ptNo: 'Bạn đúng {dung}/{tong} ý.', ptBook: 'Đúng {dung}/{tong} ý',
-    ptEnd: 'Có thêm {n} câu đúng một phần, tính chung là {pct}%.',
+    ptEnd: 'Có {n} câu bạn đúng một phần.',
     qxStart: 'Bắt đầu', qxAsk: 'Đang mở micro…', qxSkip: 'Nói luôn', qxStop: 'Dừng', qxAgain: 'Làm lại', qxIdle: 'Bạn có {b} để nói.', qxIdleP: 'Bạn có {a} để chuẩn bị, rồi {b} để nói.', qxAskX: 'Khi trình duyệt hỏi quyền dùng micro, bạn bấm Cho phép nhé.',
     qxPrepX: 'Bạn đang có thời gian chuẩn bị. Khi hết giờ, app sẽ tự chuyển sang phần nói.', qxGoX: 'Đang ghi âm, bạn nói to nhé.', qxEndX: 'Bạn nghe lại bài của mình rồi tự chấm theo các ý dưới đây.', qxGoN: 'Bạn nói to nhé, đồng hồ đang chạy.', qxShort: 'Bạn mới nói rất ngắn. Bạn bấm Làm lại để nói thêm nhé.', qxEndN: 'Hết giờ. Bạn tự chấm theo các ý dưới đây.', qxNoMic: 'Chưa ghi âm được trên máy này. Bạn cứ nói to theo đồng hồ rồi tự chấm.',
     /* Video tương tác (src/js/views/tvideo.js) */
@@ -955,7 +956,7 @@
     { page: 'practice', at: 'daily', title: 'Luyện nhanh 5 phút', text: 'App chọn 5 câu theo dạng bạn còn yếu. Hôm nào bận, bạn làm phần này để giữ chuỗi ngày học.', mood: 'combo', on: true },
     { page: 'progress', at: 'weak', title: 'Điểm mạnh, yếu', text: 'Tỷ lệ đúng theo từng dạng câu Đọc, Nghe. Bấm vào một dạng để luyện riêng dạng đó.', mood: 'think', on: true },
     { page: 'practice', at: 'mix', title: 'Đề Tổng hợp', text: 'Nếu muốn luyện nhiều dạng trong một bài, bạn chọn Tổng hợp.', mood: 'ok', on: true },
-    { page: 'practice', at: 'timer', title: 'Có bấm giờ hay không', text: 'Bình thường app không tính giờ và bạn xem được đáp án ngay. Nếu muốn làm như đi thi, bạn tích ô Bấm giờ.', mood: 'think', on: true },
+    { page: 'practice', at: 'timer', title: 'Có bấm giờ hay không', text: 'Bình thường app không tính giờ, bấm Kiểm tra là xem được lời giải. Nếu muốn làm như đi thi, bạn tích ô Bấm giờ.', mood: 'think', on: true },
 
     { page: 'mock', at: 'mock-card', title: 'Thi như thật', text: 'Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần. Nộp phần nào rồi thì không sửa phần đó được nữa.', mood: 'think', on: true },
     { page: 'mock', at: 'wrongbook', title: 'Chữa câu sai', text: 'Các câu sai trong đề thi thử nằm ở đây, có kèm lời giải để bạn làm lại.', mood: 'ok', on: true },
@@ -976,7 +977,7 @@
     { id: 'kind:ms', name: 'Chọn nhiều đáp án', text: 'Câu này có từ 2 đáp án đúng. Chọn đủ, không chọn thừa, rồi bấm Kiểm tra.', on: true },
     { id: 'kind:tf', name: 'Đúng / Sai', text: 'Đọc hoặc nghe ngữ cảnh, rồi chọn câu được hỏi là Đúng hay Sai.', on: true },
     { id: 'kind:fill', name: 'Điền vào chỗ trống', text: 'Điền từ còn thiếu vào từng chỗ trống. Nếu có sẵn ô chữ, bạn bấm vào ô để điền.', on: true },
-    { id: 'kind:match', name: 'Nối cặp', text: 'Bấm một ô bên trái, rồi bấm ô bên phải đi cùng. Nối hết các cặp là xong.', on: true },
+    { id: 'kind:match', name: 'Nối cặp', text: 'Bấm một ô bên trái, rồi bấm ô bên phải đi cùng. Nối nhầm thì bấm lại để gỡ. Xong thì bấm Kiểm tra.', on: true },
     { id: 'kind:order', name: 'Sắp xếp câu', text: 'Bấm các ô chữ theo đúng thứ tự để ghép thành câu. Bấm lại ô đã chọn để bỏ ra.', on: true },
     { id: 'kind:open', name: 'Tự luận ngắn', text: 'Gõ câu trả lời của bạn rồi bấm Kiểm tra để so với đáp án gợi ý.', on: true },
     { id: 'kind:passage', name: 'Bài đọc / nghe', text: 'Đọc hoặc nghe bài trước, rồi trả lời lần lượt các câu hỏi bên dưới.', on: true },
@@ -995,7 +996,7 @@
     { id: 'kind:rd', name: 'Đọc đoạn văn', text: 'Đọc thầm trong giờ chuẩn bị, rồi đọc to cả đoạn khi app ghi âm. Nghe giọng mẫu để so cách phát âm.', on: true },
     { id: 'kind:type', name: 'Gõ đáp án', text: 'Gõ đáp án vào ô rồi bấm Kiểm tra. Chú ý chính tả.', on: true },
     { id: 'kind:cards', name: 'Flashcard', text: 'Bấm từng thẻ để lật xem nghĩa và nghe đọc. Lật hết thẻ là qua bước tiếp.', on: true },
-    { id: 'kind:theory', name: 'Lý thuyết', text: 'Đọc bảng tóm tắt bên cạnh, rồi chọn đáp án để kiểm tra mình đã hiểu chưa.', on: true },
+    { id: 'kind:theory', name: 'Lý thuyết', text: 'Đọc bảng tóm tắt, rồi chọn đáp án để xem mình đã hiểu chưa.', on: true },
     { id: 'kind:dialogue', name: 'Lời thoại', text: 'Nghe hoặc đọc đoạn hội thoại, rồi chọn đáp án đúng.', on: true },
     { id: 'kind:speak', name: 'Luyện nói', text: 'Bấm để tính giờ và nói. Cần chuẩn bị thì soạn bài trước. Xong thì so với bài mẫu và tự chấm.', on: true },
     { id: 'kind:write', name: 'Luyện viết', text: 'Viết bài vào ô. Khi đủ số từ tối thiểu, bạn nộp được bài rồi xem bài mẫu và tiêu chí để tự chấm.', on: true },
