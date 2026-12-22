@@ -130,9 +130,29 @@
       const T = (k, d, v) => String((A.UI_TEXT || {})[k] || d).replace(/\{(\w+)\}/g, (m, x) => (v && v[x] != null ? v[x] : m));
       const ex = A.guestExam(), exam = GX().includes(ex) ? ex : '', c = exam ? A.trialCourse(exam) : null;
       const t1 = c ? A.sessionsOf(c.id)[0] : null, done = t1 && A.sessionStats(t1).done;
+      /* Tư vấn chọn khóa theo đầu ra ngay trên Trang chủ khách (anh 22/12/2026: "chưa đăng nhập thì là tư vấn chọn khóa"; chuyên gia trải nghiệm):
+         2 câu (kỳ thi, đầu ra), chọn xong hiện gợi ý rút gọn (khóa, số tuần, học phí) với nút Học thử Buổi 1 của khóa gợi ý và Xem lộ trình đầy đủ
+         (#/chon-lo-trinh, 5 câu còn lại). Không hiện % khả năng đạt ở đây. Câu trả lời dùng chung với trang chọn lộ trình (A.goalState). Chữ: gAdv*. */
+      const GS = A.goalState && A.goalState.on() && exam ? A.goalState : null, gst = GS ? GS.get() : null;
+      const GL = GS ? GS.goals(exam) : [], goal = GL.length === 1 ? GL[0][0] : gst && gst.exam === exam && GL.some((x) => x[0] === gst.goal) ? gst.goal : '';
+      const R = goal ? GS.run(Object.assign({}, gst, gst.exam === exam ? {} : { now: '', tested: '', nowMode: 'self', picks: null, plan: null }, { exam, goal })) : null, RC = R && R.ok ? R.courses.map((x) => A.findCourse(x.id)).filter(Boolean) : [];
+      const rT = RC.find((x) => A.courseHasLessons(x)), rT1 = rT ? A.sessionsOf(rT.id)[0] : null, rDone = rT1 && A.sessionStats(rT1).done;
+      const showAll = !RC.length || sessionStorage.getItem('itts-g-all') === exam;
       const seg = `<div class="sh-seg g-seg" role="radiogroup" aria-label="${esc(T('gExamQ', 'Bạn thi gì?'))}">${GX().concat('?').map((e) => `<button type="button" role="radio" data-gexam="${e}" aria-checked="${ex === e}">${esc(e === '?' ? T('gUnsure', 'Chưa rõ') : e)}</button>`).join('')}</div>`;
       const hero = !ex ? `<p>${esc(T('gPick', 'Chọn kỳ thi để xem buổi học thử và các khóa phù hợp.'))}</p>`
         : ex === '?' ? `<p>${esc(T('gUnsureText', 'Chưa rõ trình độ? Làm một đề thi thử để biết bậc của bạn, rồi chọn khóa vừa sức.'))}</p><div class="acts"><a class="btn b-r" href="#/thi-thu">${esc(T('gUnsureBtn', 'Làm đề thi thử'))} →</a>${GX().map((e) => `<button type="button" class="btn b-o" data-gexam="${e}">${esc(T('gSeeExam', 'Xem khóa {kythi}', { kythi: e }))}</button>`).join('')}</div>`
+        : GS && GL.length ? (() => {
+          const gq = `<div class="g-q"><b>${esc(T('gAdvGoalQ', 'Bạn cần đầu ra nào?'))}</b><div class="sh-seg g-seg" role="radiogroup" aria-label="${esc(T('gAdvGoalQ', 'Bạn cần đầu ra nào?'))}">${GL.map((x) => `<button type="button" role="radio" data-ggoal="${esc(x[0])}" aria-checked="${goal === x[0]}"${x[1] ? ` title="${esc(x[1])}"` : ''}>${esc(x[0])}</button>`).join('')}</div></div>`;
+          if (!RC.length) return `${gq}<p>${esc(goal ? T('gAdvNone', 'Với trình độ đang tính, bạn đã có đầu ra này. Xem lộ trình đầy đủ để chọn lại trình độ hoặc đầu ra cao hơn.') : T('gAdvPick', 'Chọn đầu ra, app gợi ý khóa nên học, số tuần và học phí. Muốn xem cách học trước thì học thử Buổi 1.'))}</p>
+            <div class="acts">${t1 && !done ? `<a class="btn b-r" data-tour-at="resume" href="${A.url.lesson(t1.id)}">${esc(T('gTrialBtn', 'Học thử Buổi 1'))} →</a>` : ''}<a class="btn ${t1 && !done ? 'b-o' : 'b-r'}" href="${A.url.goal(exam)}">${esc(T('gAdvFull', 'Xem lộ trình đầy đủ'))}</a></div>`;
+          const LD = GS.ladder(exam), nowL = (LD.find((l) => l[0] === R.now) || [, R.now])[1], gd = (GL.find((x) => x[0] === R.goal) || [])[1], soon = RC.some((x) => !A.courseHasLessons(x));
+          const hpd = String(Math.round(R.hpd * 100) / 100).replace('.', ',');
+          const info = R.cls ? T('gAdvCls', 'Lớp có giáo viên, khoảng {tuan} tuần. Học phí được tư vấn.', { tuan: R.weeks })
+            : T('gAdvInfo', 'Khoảng {tuan} tuần nếu học {gio} giờ mỗi ngày · học phí {gia}', { tuan: R.weeks, gio: hpd, gia: R.planPrice ? A.money(R.planPrice) : '0đ' }) + (soon ? ' ' + T('gAdvSoon', '(có khóa đang soạn bài, mở dần theo lịch)') : '');
+          return `${gq}<div class="g-adv" aria-live="polite"><small>${esc(T('gAdvFor', 'Gợi ý cho đầu ra {dau} {mota}', { dau: R.goal, mota: gd ? '(' + gd + ')' : '' }).trim())}</small><b>${RC.map((x) => esc(A.courseName(x))).join(' <span aria-hidden="true">→</span> ')}</b><span>${esc(info)}</span>
+            <small class="muted">${esc(T('gAdvNow', 'Tính cho người đang ở mức {muc}.', { muc: nowL }))}${GS.testOn() ? ` <a href="${A.url.placement(exam)}">${esc(T('gAdvTest', 'Chưa chắc trình độ? Làm bài kiểm tra ngắn'))}</a>` : ''}</small></div>
+            <div class="acts">${rT1 && !rDone ? `<a class="btn b-r" data-tour-at="resume" href="${A.url.lesson(rT1.id)}">${esc(T('gAdvTrial', 'Học thử Buổi 1 {khoa}', { khoa: A.courseName(rT) }))} →</a>` : ''}<a class="btn ${rT1 && !rDone ? 'b-o' : 'b-r'}" href="${A.url.goal(exam)}">${esc(T('gAdvFull', 'Xem lộ trình đầy đủ'))}</a></div>`;
+        })()
         : `<p>${esc(!t1 ? T('gHeroSoon', 'Bài học khóa {khoa} đang được soạn. Bạn xem trước lộ trình và các khóa bên dưới.', { khoa: A.courseName(c) }) : T(done ? 'gHeroDone' : 'gHeroText', done ? 'Bạn đã học thử xong Buổi 1 khóa {khoa}. Chọn gói để học tiếp, tiến độ được giữ lại khi bạn tạo tài khoản.' : 'Học thử miễn phí Buổi 1 khóa {khoa}, không cần tài khoản. Thấy hợp rồi hãy chọn gói.', { khoa: A.courseName(c) }))}</p>
           <div class="acts">${t1 && !done ? `<a class="btn b-r" data-tour-at="resume" href="${A.url.lesson(t1.id)}">${esc(T('gTrialBtn', 'Học thử Buổi 1'))} →</a>` : ''}<button type="button" class="btn ${t1 && !done ? 'b-o' : 'b-r'}" data-gscroll="g-cmp">${esc(T('gCoursesBtn', 'Xem các khóa'))}</button></div>`;
       /* Thẻ khóa cho khách (anh 18/12/2026: "đừng làm thông tin khóa hời hợt"): mỗi khóa đủ 5 câu người mua hỏi, đọc lướt từ trên xuống:
@@ -141,9 +161,11 @@
          (COURSE_INFO), không viết riêng cho khách. Khóa chưa có bài trên app ghi rõ để không hứa thứ chưa có. Chữ: admin › Chữ trên app (gCc*). */
       const path = exam ? A.pathOf(exam) : [], all = exam ? path.concat(A.COURSES.filter((x) => x.exam === exam && !path.includes(x.id)).map((x) => x.id)).map(A.findCourse).filter(Boolean) : [];
       /* Khóa đi nhanh (trường altOf) tách nhóm riêng dưới Trọn bộ (chuyên gia bán hàng 18/12/2026): lộ trình chính 3 bước → Trọn bộ → Đi nhanh */
-      const isFast = (x) => !!(x.altOf && A.findCourse(x.altOf)), CS = all.filter((x) => !isFast(x)), FS = all.filter(isFast);
+      const isFast = (x) => !!(x.altOf && A.findCourse(x.altOf)), CS0 = all.filter((x) => !isFast(x)), FS = showAll ? all.filter(isFast) : [];
+      /* Đã chọn đầu ra: chỉ hiện khóa trong gợi ý (bấm Xem tất cả khóa để mở hết, nhớ trong phiên); bước lộ trình vẫn đánh số theo lộ trình đủ */
+      const CS = showAll ? CS0 : RC;
       const gCard = (x) => {
-        const I = (A.COURSE_INFO || {})[x.id] || {}, i = CS.indexOf(x), alt = isFast(x) && A.findCourse(x.altOf), has = A.courseHasLessons(x);
+        const I = (A.COURSE_INFO || {})[x.id] || {}, i = CS0.indexOf(x), alt = isFast(x) && A.findCourse(x.altOf), has = A.courseHasLessons(x);
         const lv = I.from && I.to ? `${I.from} → ${I.to}` : x.target || '';
         const step = alt ? T('gCcFast', 'Bản cấp tốc của {khoa}', { khoa: A.courseName(alt) }) : i >= 0 ? T('gCcStep', 'Bước {n} trong lộ trình', { n: i + 1 }) : '';
         const dur = x.perWeek ? T('gCcDur', '{buoi} buổi · {tuan} tuần', { buoi: x.sessions, tuan: Math.ceil(x.sessions / x.perWeek) }) : A.uiTx('mapSelf', { buoi: x.sessions }); /* thẻ gọn: bỏ số giờ (ở trang chi tiết) */
@@ -155,9 +177,9 @@
           <div class="c-info"><div><small>${esc(T('gCmpOut', 'Đầu ra'))}</small><b>${A.escNw(x.out || x.targetName + ' · ' + x.band)}</b></div><div><small>${esc(T('gCmpLen', 'Thời lượng'))}</small><b>${dur.split(' · ').map((d) => `<span class="nw">${esc(d)}</span>`).join(' · ')}</b></div></div>
           ${fit ? `<p class="g-cc-who"><b>${esc(T('gCcWho', 'Hợp với'))}:</b> ${esc(fit)}</p>` : ''}
           <p class="g-cc-links">${has ? `<a href="${A.url.lesson(t1x.id)}">${esc(T('gCcTrial', 'Học thử Buổi 1'))}</a><span aria-hidden="true">·</span>` : ''}<a href="#/khoa-hoc/${esc(x.id)}">${esc(T('gCcMore', 'Xem chi tiết khóa'))}</a></p>
-          <div class="g-cc-f"><span class="g-cc-pr">${price}</span><button class="btn b-r btn-sm" data-checkout="${esc(x.id)}">${icon.cart(15)} ${esc(T('gPlanBtn', 'Chọn gói'))}</button></div></article>`;
+          <div class="g-cc-f"><span class="g-cc-pr">${price}</span><button class="btn b-o btn-sm" data-checkout="${esc(x.id)}">${icon.cart(15)} ${esc(T('gPlanBtn', 'Chọn gói'))}</button></div></article>`;
       };
-      const cmp = CS.length ? `<section class="stack" id="g-cmp" aria-labelledby="g-cmp-h"><div class="sec-h"><h2 id="g-cmp-h">${esc(T('gCcTitle', 'Các khóa {kythi}', { kythi: exam }))}</h2><span class="muted" style="font-size:14px"${A.MOCKS.some((m) => A.examOf(m) === exam) ? '' : ' hidden'}>${esc(T('gCcSub', 'Chưa rõ nên học khóa nào?'))} <a href="#/thi-thu">${esc(T('gCcUnsure', 'Làm đề thi thử để biết trình độ'))}</a></span></div>${A.goalUI ? `<a class="card gl-cta" href="${A.url.goal(exam)}"><span class="gl-cta-ic">${icon.sparkle(20)}</span><span><b>${esc(T('gGoalT', 'Chỉ cần đầu ra và ngày thi'))}</b><small>${esc(T('gGoalS', 'Trả lời vài câu, app tính số giờ, khả năng đạt và gói nên chọn cho bạn'))}</small></span><span class="btn btn-sm b-r">${esc(T('gGoalBtn', 'Chọn lộ trình'))}</span></a>` : ''}
+      const cmp = CS.length ? `<section class="stack" id="g-cmp" aria-labelledby="g-cmp-h"><div class="sec-h"><h2 id="g-cmp-h">${esc(showAll ? T('gCcTitle', 'Các khóa {kythi}', { kythi: exam }) : T('gAdvCcTitle', 'Khóa trong gợi ý của bạn'))}</h2>${!showAll ? `<button type="button" class="b-link" data-gall>${esc(T('gAdvAll', 'Xem tất cả khóa {kythi}', { kythi: exam }))}</button>` : ''}<span class="muted" style="font-size:14px"${showAll && A.MOCKS.some((m) => A.examOf(m) === exam) ? '' : ' hidden'}>${esc(T('gCcSub', 'Chưa rõ nên học khóa nào?'))} <a href="#/thi-thu">${esc(T('gCcUnsure', 'Làm đề thi thử để biết trình độ'))}</a></span></div>
         <div class="grid g-ccs${CS.length === 4 ? ' n4' : ''}">${CS.map(gCard).join('')}</div></section>` : '';
       const fast = FS.length ? `<section class="stack" id="g-fast" aria-labelledby="g-fast-h"><div class="sec-h"><h2 id="g-fast-h">${esc(T('gFastTitle', 'Cần chứng chỉ sớm: khóa cấp tốc'))}</h2><span class="muted" style="font-size:14px">${esc(T('gFastSub', 'Ít buổi hơn, bỏ phần học nền, cần đầu vào cao hơn'))}${FS.some((x) => !path.includes(x.id)) ? '. ' + esc(T('gCcNoBundle', 'Bán riêng, không thuộc Trọn bộ')) : ''}</span></div>
         <div class="grid g-ccs">${FS.map(gCard).join('')}</div></section>` : '';
@@ -184,12 +206,14 @@
          Chưa rõ kỳ thi: vẫn có dải thử và module, lối Khóa học dẫn vào Buổi 1 của khóa chính. */
       const foot = `<section class="card pad g-foot"><p>${esc(incl)}</p>${zalo ? `<p><a href="https://zalo.me/${esc(zalo)}" target="_blank" rel="noopener">${esc(T('gAsk', 'Cần hỏi trước? Nhắn tư vấn viên qua Zalo'))}</a></p>` : ''}<p class="muted">${esc(T('gHaveAcc', 'Đã có tài khoản?'))} <button type="button" class="b-link" data-login="">${esc(T('loginBtn', 'Đăng nhập'))}</button>. ${esc(T('gNoAcc', 'Chưa có?'))} <button type="button" class="b-link" data-login="" data-login-tab="signup">${esc(T('gSignupFree', 'Tạo tài khoản miễn phí'))}</button></p></section>`;
       const tc = c || A.trialCourse('VSTEP'), tt1 = t1 || (tc && A.courseHasLessons(tc) ? A.sessionsOf(tc.id)[0] : null);
-      const heroA = `<section class="hero bd-hero g-hero gta-hero"><div><div class="eyebrow">${esc(T('gEyebrow', 'Chào bạn'))}</div><h2>${esc(T('gHeroTitle', 'Học thử Buổi 1 miễn phí trước khi chọn khóa'))}</h2><div class="g-q"><b>${esc(T('gExamQ', 'Bạn thi gì?'))}</b>${seg}</div>${hero}</div>
+      const heroA = `<section class="hero bd-hero g-hero gta-hero"><div><div class="eyebrow">${esc(T('gEyebrow', 'Chào bạn'))}</div><h2>${esc(GS && GL.length ? T('gAdvTitle', 'Chọn khóa theo đầu ra bạn cần, học thử trước khi mua') : T('gHeroTitle', 'Học thử Buổi 1 miễn phí trước khi chọn khóa'))}</h2><div class="g-q"><b>${esc(T('gExamQ', 'Bạn thi gì?'))}</b>${seg}</div>${hero}</div>
         <div class="gta-side" data-tour-at="buddy"><div class="bd-stage-top">${cam('hi', 64)}<p class="bd-bub">${A.buddyName()}: ${esc(ex === '?' ? T('gBuddyUnsure', 'Làm một đề thi thử với mình nhé, xong mình gợi ý khóa vừa sức!') : T('gtaBub', 'Nhìn hình, gõ từ tiếng Anh với mình nhé!'))}</p></div>${A.buddyChips('stage')}${A.MODULES.pic ? A.gModCard(A.MODULES.pic, { noDesc: true, set: 1 }) : ''}</div></section>`;
       const modsA = A.gModsSection(MD.filter((M) => M.id !== 'pic' || !A.MODULES.pic), T('gModsTry', 'Thử ngay module luyện thêm'), T('gModsSub2', 'Thử ngay trong thẻ, chưa cần tài khoản · {gia} một module, mua kèm khóa còn hạn', { gia: A.money(A.MODULE_PRICE || 0) }));
       return `${A.earlyBanner()}${heroA}${A.gTryStrip(exam, tc, tt1, done)}${cmp}${modsA}${plans}${fast}${A.gTiers(exam)}${foot}`;
     },
-    onClick(b) { if (b.dataset.gexam) { store.get().gExam = b.dataset.gexam; store.save(); return true; } if (b.dataset.gscroll) { const el = document.getElementById(b.dataset.gscroll); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+    onClick(b) { if (b.dataset.gexam) { store.get().gExam = b.dataset.gexam; store.save(); if (A.goalState && b.dataset.gexam !== '?' && A.goalState.get().exam !== b.dataset.gexam) A.goalState.set({ exam: b.dataset.gexam, goal: '', now: '', tested: '' }); return true; }
+      if (b.dataset.ggoal) { const ex = A.guestExam(); A.goalState.set(Object.assign(A.goalState.get().exam === ex ? {} : { now: '', tested: '', nowMode: 'self' }, { exam: ex, goal: b.dataset.ggoal })); return true; }
+      if (b.hasAttribute('data-gall')) { sessionStorage.setItem('itts-g-all', A.guestExam()); return true; } if (b.dataset.gscroll) { const el = document.getElementById(b.dataset.gscroll); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
   });
 
   /* ---------- Trang chủ ---------- */

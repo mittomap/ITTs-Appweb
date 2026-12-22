@@ -197,6 +197,15 @@
     return ui;
   };
 
+  /* Trang chủ khách (pages.js guestHome) hỏi 2 câu đầu (kỳ thi, đầu ra) rồi hiện gợi ý rút gọn: dùng chung câu trả lời đã lưu với trang này,
+     bấm "Xem lộ trình đầy đủ" là sang đây với 2 câu đã chọn (chuyên gia trải nghiệm 22/12/2026) */
+  A.goalState = {
+    get: S0,
+    set: (p) => { const S = Object.assign(S0(), p); if ('exam' in p || 'goal' in p) { S.picks = null; S.plan = null; } save(S); return S; },
+    run: (S) => A.goalRun({ exam: S.exam, goal: S.goal, now: S.nowMode === 'test' && S.tested ? S.tested : S.now, weeks: Math.max(0, weeksOf(S)), hpd: +S.hpd, pace: S.pace, focus: S.focus, picks: S.picks, plan: S.plan }),
+    ladder: (ex) => A.goalLadder(G(), A.goalData(), ex), goals: (ex) => A.goalGoals(G(), A.goalData(), ex), on: () => G().on !== false, testOn: () => (G().test || {}).on !== false
+  };
+
   A.url.goal = (exam) => '#/chon-lo-trinh' + (exam ? '/' + String(exam).toLowerCase() : '');
   A.url.placement = (exam) => '#/kiem-tra-dau-vao' + (exam ? '/' + String(exam).toLowerCase() : '');
 

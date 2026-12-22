@@ -14,7 +14,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 |---|---|---|
 | `#/chon-lo-trinh[/<kỳ thi>]`, tab Theo mục tiêu ở `#/khoa-hoc`, `#/kiem-tra-dau-vao[/<kỳ thi>]` | `A.views.goal`, `A.goalUI` (dùng chung trang riêng và tab), `A.views.placement`; tính: `A.goalCalc(ans, G, D)` / `A.goalRun(ans)`, `A.goalExams`, `A.goalLadder`, `A.goalGoals` (hàm thuần, web chép nguyên file) | `views/goal.js`, `goal-calc.js` |
 | `#/khoa-hoc`, `#/khoa-hoc/<mã>` | `A.views.courses` (tab Đã sở hữu + Theo mục tiêu, danh sách gọn `A.courseIndex`; sơ đồ lộ trình A/D/E đã bỏ 22/12/2026), `A.views.course`, thẻ `A.courseCard`, chi tiết `A.courseDetail`, giá trên thẻ `A.planPrice` | `views/pages.js` |
-| Trang chủ khách | `A.views.guestHome`, `A.guestExam`, `A.trialCourse` | `views/pages.js` |
+| Trang chủ khách (tư vấn 2 câu kỳ thi + đầu ra, gợi ý rút gọn, chữ `gAdv*`) | `A.views.guestHome`, `A.guestExam`, `A.trialCourse`; câu trả lời chung với trang chọn lộ trình: `A.goalState` (`views/goal.js`) | `views/pages.js` |
 | Khung thử module ngay trên Trang chủ (khách, tài khoản chưa mua), dải 4 lối thử, khối 3 mức | `A.gTryMini`, `A.gModCard`, `A.gModsSection`, `A.gTryStrip`, `A.gTiers` | `views/gtry.js` |
 | `#/gio-hang`, `#/thanh-toan[/<mã>]`, `#/thanh-toan/don-hang/<mã>` | `cart`, `checkout`, `order` | `views/checkout.js` |
 | Hộp Mua thêm, gia hạn, module | `A.showShop`, `A.showRenew`, `A.showModule`, `A.showCombo` | `account.js` |
