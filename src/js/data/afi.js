@@ -1,6 +1,6 @@
 /* Luồng [afi]: tài trợ thành viên đặc biệt (docs/luong/afi.md). Đường dẫn và chữ của trang; sửa ở admin › Bán hàng › Tài trợ thành viên › Đường dẫn & chữ.
    Chương trình, trưởng nhóm, suất tài trợ KHÔNG nằm ở đây: máy chủ giữ (scripts/apps-script/afi.gs), để trần số suất không sửa được từ trình duyệt.
-   Biến dùng được trong chữ: {clb} câu lạc bộ, {ct} chương trình, {khoa} tên khóa, {thang} số tháng, {giam} mức tài trợ (%), {han} ngày hết hạn mã, {loai} "học" hoặc "giảm 50%", {ma} mã, {link} link kích hoạt, {duoi} 3 số cuối điện thoại của tài khoản đã dùng mã, {tk} tài khoản đang đăng nhập */
+   Biến dùng được trong chữ: {clb} câu lạc bộ, {ct} chương trình, {khoa} tên khóa, {thang} số tháng, {giam} mức tài trợ (%), {han} ngày hết hạn mã, {loai} "học" hoặc "giảm 50%", {ma} mã, {link} link kích hoạt, {duoi} 3 số cuối điện thoại của tài khoản đã dùng mã, {tk} tài khoản đang đăng nhập, {hh} % hoa hồng */
 (function (A) {
   A.AFI = {
     on: true,
@@ -38,6 +38,7 @@
       leadTok: 'Mã trưởng nhóm', leadBtn: 'Vào trang lấy mã', leadHelp: 'Mã do The Tutors gửi riêng cho bạn. Quên mã thì liên hệ trung tâm để nhận mã mới.',
       errTok: 'Mã trưởng nhóm chưa đúng, hoặc đã được đổi mã mới.', errLocked: 'Quyền cấp suất của bạn đang tạm khóa. Bạn liên hệ trung tâm nhé.', errEnded: 'Quyền cấp suất của bạn đã hết hạn. Bạn liên hệ trung tâm để gia hạn nhé.',
       giveTitle: 'Lấy mã', giveNum: 'Số mã cần lấy', giveMemo: 'Ghi chú (không bắt buộc)', giveMemoNote: 'Chỉ bạn và trung tâm thấy', giveBtn: 'Lấy mã',
+      comTitle: 'Hoa hồng của bạn', comNote: 'Tính {hh}% trên số tiền trung tâm đã nhận. Mã miễn phí thì không có hoa hồng.',
       giveNote: 'Mỗi mã dùng cho một người. Họ mở link, tạo tài khoản là dùng được mã, bạn không cần nhập thông tin của họ.',
       msg: '{clb} gửi bạn mã {loai} khóa {khoa} ({thang} tháng) trên app The Tutors.\nMã của bạn: {ma}\nMở link này bằng Chrome hoặc Safari trên máy bạn dùng để học rồi tạo tài khoản, mã đã điền sẵn: {link}{han}',
       msgHan: '\nDùng mã trước {han}.', msgHanPay: '\nDùng mã và thanh toán phần còn lại trước {han}.',
