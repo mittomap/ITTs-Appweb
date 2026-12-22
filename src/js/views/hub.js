@@ -56,7 +56,7 @@
   const contactRows = () => { const C = A.contact(), tel = String(C.hotline || '').replace(/[^\d+]/g, ''), z = String(C.zalo || '').replace(/\D/g, '');
     return [z ? item('', icon.chat(18), T('hbZalo'), esc(C.zalo), 'zalo') : '', tel ? item('tel:' + tel, icon.phone ? icon.phone(18) : icon.user(18), T('hbCall'), esc(C.hotline)) : '']; };
   A.helpSheet = () => { const ttl = document.title.split(' – ')[0].split(' · ')[0];
-    return sheet(T('hbHelpT'), [item('', icon.play(18), T('hbHelpTour'), T('hbHelpTourS'), 'tour'), item('#/so-tay', icon.guide(18), T('hbHelpBook'), T('hbHelpBookS')), guest() || (A.MENTOR_ROOM && A.MENTOR_ROOM.on === false) ? '' : item('#/hoi-mentor', icon.mentor(18), T('hbHelpMentor'), T('hbHelpMentorS'))].concat(contactRows()))
+    return sheet(T('hbHelpT'), [item('', icon.play(18), T(A.tourHere() ? 'hbHelpTour' : 'hbHelpTourA'), T('hbHelpTourS'), 'tour'), item('#/so-tay', icon.guide(18), T('hbHelpBook'), T('hbHelpBookS')), guest() || (A.MENTOR_ROOM && A.MENTOR_ROOM.on === false) ? '' : item('#/hoi-mentor', icon.mentor(18), T('hbHelpMentor'), T('hbHelpMentorS'))].concat(contactRows()))
       .then((v) => { if (v === 'tour') A.tour(); else if (v === 'zalo') A.zaloGo(A.uiTx('hbZaloTopic'), [A.uiTx('hbZaloPage', { trang: ttl })]); }); };
   A.moreSheet = () => { const W = wrongTop(), H = A.hwSum(), M = !(A.MENTOR_ROOM && A.MENTOR_ROOM.on === false), n = (x) => (x ? `<i class="ws-badge">${x}</i>` : '');
     return sheet(T('hbMore'), [H.any ? item('#/bai-giao', icon.pen(18), T('hbHwT') + n(H.todo), hwText(H)) : '', item(W.url, icon.redo(18), T('hbWrongT') + n(W.n), T('hbWrongS')), item('#/tien-do', icon.chart(18), T('hbProg'), T('hbProgS')), M ? item('#/hoi-mentor', icon.mentor(18), T('hbHelpMentor'), T('hbHelpMentorS')) : '',

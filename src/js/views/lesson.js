@@ -55,8 +55,9 @@
       if (q.kind === 'tvideo' || q.kind === 'write' || q.kind === 'mw' || q.kind === 'speak') return;
       const d = {}, z = fresh(); DRK.forEach((x) => { if (JSON.stringify(G[x]) !== JSON.stringify(z[x])) d[x] = G[x]; }); if (G.x) d.x = Object.assign({}, G.x, { rec: false, err: '' });
       if (Object.keys(d).length) { (L.dr = L.dr || {})[k] = JSON.parse(JSON.stringify(d)); } else drClear(k);
-      clearTimeout(A._lsDraftT); A._lsDraftT = setTimeout(() => store.save(), 300);
+      clearTimeout(A._lsDraftT); A._lsDraftT = setTimeout(() => { A._lsDraftT = 0; store.save(); }, 300);
     }
+    const drFlush = () => { if (!A._lsDraftT) return; clearTimeout(A._lsDraftT); A._lsDraftT = 0; store.save(); }; /* đóng tab, tải lại trang khi vừa chọn xong: ghi ngay; không có gì chờ ghi thì thôi, kẻo đè tab khác */
     function drLoad() {
       const g = fresh(), q = L.part < NP && page(), d = q && (L.dr || {})[tvKey()]; if (!d) return g;
       try { const c = JSON.parse(JSON.stringify(d)); /* nội dung câu đã sửa trong admin (đổi số câu con) thì bỏ phần dở cũ */ if (c.x && c.x.sub && c.x.sub.length !== (q.qs || []).length) { drClear(tvKey()); return g; } return Object.assign(g, c); } catch (e) { return g; }
@@ -489,8 +490,8 @@
       edit: () => (L.part < NP && PS(L.part).qi >= S.parts[L.part].pages.length ? '#/danh-hieu' : L.part < NP && PS(L.part).hearts <= 0 ? '#/quy-tac-hoc' : '#/soan/khoa-hoc/' + CID + '/' + A.studioSi(CID, S) + (L.part < NP ? '/' + L.part + '/' + PS(L.part).qi : '')),
       full: true,
       path: () => A.url.lesson(sid, L.part),
-      mount(el) { root = el; while (L.part > 0 && !unlocked(L.part)) L.part--; store.get().lastLesson = sid; if (!G.checked) G = drLoad(); store.save(); draw(); },
-      unmount() { drSave(); stopAll(); if (A.pace) A.pace.pause(); },
+      mount(el) { root = el; addEventListener('pagehide', drFlush); while (L.part > 0 && !unlocked(L.part)) L.part--; store.get().lastLesson = sid; if (!G.checked) G = drLoad(); store.save(); draw(); },
+      unmount() { removeEventListener('pagehide', drFlush); drSave(); drFlush(); stopAll(); if (A.pace) A.pace.pause(); },
       onClick(b) {
         const d = b.dataset;
         if (d.sqmv) return A.sqFit(root, +d.sqmv);

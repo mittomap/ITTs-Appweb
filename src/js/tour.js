@@ -124,6 +124,7 @@
   const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
   const isHome = () => PAGES()[HOME].re.test(location.hash || '#/');
   const pageNow = () => { const h = location.hash || '#/', P = PAGES(); return Object.keys(P).find((k) => P[k].re.test(h)) || null; };
+  A.tourHere = () => !!pageNow(); /* trang đang mở có tour riêng không (hộp Trợ giúp ghi tên nút theo đó) */
   /* Trạng thái tour trên máy này (localStorage 'itts-tour-state'):
      pages[pg] = { done: đã xem xong hoặc đã đóng, ids: mã các bước đã gặp, tries: số lần tự chạy mà bị cắt ngang }, quiet: đã bỏ qua tour chính.
      Mã bước = trang + chỗ chỉ (không gồm lời), nên admin sửa lời không làm học viên xem lại; thêm bước ở chỗ mới thì lần sau vào trang chỉ chạy các bước mới. */
