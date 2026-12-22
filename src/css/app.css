@@ -3855,6 +3855,47 @@ button.afi-prog{cursor:pointer}
 @media (max-width:860px){.hwa-two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.hw-it:not(.hw-task){flex-wrap:wrap}.hw-it .hw-act{width:100%;justify-content:space-between}.hw-task .hw-ic{display:none}.hw-go .row{width:100%}.hw-go .btn{flex:1}}
 
+/* ---------- Bài giảng dạng chữ (A.rich), bộ câu hỏi và file nghe trong buổi học ---------- */
+.rich{font-size:15.5px;line-height:1.65;color:var(--ink)}
+.transcript{white-space:pre-line}
+.rich p{margin:0}
+.rich h5{font-size:16px;margin:8px 0 0;color:var(--ink)}
+.rich h5:first-child{margin-top:0}
+.rich ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.rich-t{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;font-size:14.5px;line-height:1.5}
+.rich-t th{background:#2B2F3A;color:#fff;text-align:left;padding:8px 12px;font-size:13.5px}
+.rich-t td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
+.qt-line,.sent,.pl,.qt-pass .eq-h h4,.qb h3,.qb .q-sub,.prompt-box,.ask .say,.qx-say p{white-space:pre-line}
+.qt-plain:not(.has-side)>.stack{max-width:880px;width:100%;margin-inline:auto}
+.pic-img img{max-width:min(100%,460px);max-height:320px;border-radius:12px;object-fit:contain}
+.fc.fc-img .fc-pic{width:100%}
+.fc.fc-img .fc-pic img{width:100%;height:96px;object-fit:cover;border-radius:8px;display:block}
+.q-body .note ul{margin:6px 0 0;padding-left:20px}
+.pt-pron,.pt-reading{--pc:#1D4ED8;--pb:#E3ECFF}
+.pt-listening,.pt-speaking,.pt-writing,.pt-minitest{--pc:#0F766E;--pb:#DBF4EF}
+.pt-homework{--pc:#A14A06;--pb:#FFF0D6}
+[data-theme=dark] .pt-pron,[data-theme=dark] .pt-reading{--pc:#93B4FF;--pb:rgba(59,110,255,.18)}
+[data-theme=dark] .pt-listening,[data-theme=dark] .pt-speaking,[data-theme=dark] .pt-writing,[data-theme=dark] .pt-minitest{--pc:#5EDCC9;--pb:rgba(20,184,166,.18)}
+[data-theme=dark] .pt-homework{--pc:#FBBF6A;--pb:rgba(245,158,11,.18)}
+@media (max-width:600px){.rich-t.wide{min-width:560px}.rich-t th,.rich-t td{padding:7px 9px}}
+.audio{position:relative}
+.audio .au-seek{position:absolute;left:14px;right:14px;bottom:-9px;width:calc(100% - 28px);height:28px;margin:0;padding:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.au-seek::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ac) var(--v,0%),var(--line2) var(--v,0%))}
+.au-seek::-moz-range-track{height:4px;background:linear-gradient(90deg,var(--ac) var(--v,0%),var(--line2) var(--v,0%))}
+.au-seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4px;border-radius:50%;background:var(--ac);border:0}
+.au-seek::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--ac);border:0}
+.qb h3.long{font-size:17px;line-height:1.5;font-weight:600}
+.qt-ddw,.qt-dd{max-width:100%}
+.qt-pass .eq .qt-line{line-height:2.2;padding:0}
+.checks .ck{height:auto;min-height:40px;padding-block:6px;text-align:left;line-height:1.35;border-radius:20px}
+.checks .ck svg{flex:none}
+.audio .au-t{position:absolute;right:16px;top:4px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.fbs-res svg{flex:none}
+.qt-ddw{flex-wrap:wrap}
+.qt-pass .eq.no-p .eq-h{flex-wrap:nowrap;justify-content:space-between;align-items:center}
+.pic-img img{max-width:min(100%,680px)}
+@media (max-width:900px){/* .card.quiz đang overflow:hidden làm mất sticky; 129px = thanh đầu trang bài học trên điện thoại */ .card.quiz:has(.au-top){overflow:clip}.qt-pass .au-top{position:sticky;top:137px;z-index:5}.qt-pass .au-top .meta{display:none}}
+@media (max-width:600px){.rich .table-wrap:has(.rich-t.wide){-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}}
 /* Đề luyện Tổng hợp (views/mix.js): danh sách phần, thanh phần dùng lại .mk-step của Thi thử */
 .mx-h{max-width:1280px;margin:0 auto;width:100%;padding:18px clamp(16px,calc(3vw * var(--vf, 1)),32px) 0}
 .mx-h h2{font-size:20px}
@@ -3943,6 +3984,7 @@ button.afi-prog{cursor:pointer}
 .g-mos .acts{margin-top:10px}
 .gf-hpd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:12px;font-size:14px}.gf-hpd .sh-seg{flex-wrap:wrap}
 .gf-test>.btn.b-r{justify-self:start}
+.gf-legs li small{font-size:13px}.gf-legs li span svg{display:block}
 /* Khung tóm tắt trước khi mở Zalo (A.zaloGo, 22/12/2026) */
 .dlg-zalo > .dlg-acts:empty{display:none}
 .dlg-zalo .z-sum{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px;line-height:1.5;background:var(--soft);border-radius:12px;padding:12px 14px;margin:10px 0 14px;max-height:40vh;overflow:auto;text-align:left}

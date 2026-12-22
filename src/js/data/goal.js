@@ -171,6 +171,114 @@
           { q: 'Neither the manager ___ his assistant was at the meeting.', o: ['or', 'nor', 'and', 'but'], a: 1 },
           { q: 'The budget ___ approved by the board before the project can start.', o: ['must be', 'must', 'has', 'must have'], a: 0 },
           { q: 'Only after the contract was signed ___ the full cost.', o: ['they discovered', 'did they discover', 'they did discover', 'discovered they'], a: 1 }
+        ] },
+        { id: 'vstep-3', exam: 'VSTEP', name: 'Đề VSTEP 3', questions: [
+          { q: 'They ___ students at Hue University.', o: ['is', 'are', 'am', 'be'], a: 1 },
+          { q: 'Where ___ your parents live?', o: ['do', 'does', 'are', 'is'], a: 0 },
+          { q: 'Choose the word that means the opposite of "heavy".', o: ['light', 'big', 'strong', 'long'], a: 0 },
+          { q: 'Last summer my family ___ a trip to Nha Trang.', o: ['take', 'takes', 'took', 'taken'], a: 2 },
+          { q: 'How ___ money do you need for the course?', o: ['many', 'much', 'lot', 'few'], a: 1 },
+          { q: 'She has worked here ___ five years.', o: ['since', 'for', 'ago', 'in'], a: 1 },
+          { q: 'If you heat ice, it ___.', o: ['melt', 'melts', 'melted', 'will melted'], a: 1 },
+          { q: 'Read: "Bus 12 leaves the city centre every 20 minutes from 6 a.m. The last bus is at 10 p.m." You arrive at the bus stop at 10:15 p.m. What happens?', o: ['You wait 5 minutes', 'You catch the last bus', 'There are no more buses', 'The bus is free'], a: 2 },
+          { q: 'The results ___ to all candidates next week.', o: ['will send', 'will be sent', 'are sending', 'send'], a: 1 },
+          { q: 'Rarely ___ such a beautiful sunset.', o: ['I have seen', 'have I seen', 'I saw', 'saw I'], a: 1 }
+        ] },
+        { id: 'vstep-4', exam: 'VSTEP', name: 'Đề VSTEP 4', questions: [
+          { q: 'This bag is ___. It belongs to me.', o: ['my', 'mine', 'me', 'I'], a: 1 },
+          { q: 'Look! The children ___ in the garden.', o: ['play', 'plays', 'are playing', 'played'], a: 2 },
+          { q: 'Which word is a job?', o: ['kitchen', 'engineer', 'holiday', 'library'], a: 1 },
+          { q: 'Lan is ___ than her sister.', o: ['tall', 'taller', 'tallest', 'more tall'], a: 1 },
+          { q: 'We ___ go to school on Sundays. It is a day off.', o: ['don\'t have to', 'mustn\'t', 'can\'t to', 'haven\'t'], a: 0 },
+          { q: 'I ___ my homework yet.', o: ['didn\'t finish', 'haven\'t finished', 'don\'t finish', 'wasn\'t finishing'], a: 1 },
+          { q: 'The man ___ car was stolen called the police.', o: ['who', 'which', 'whose', 'whom'], a: 2 },
+          { q: 'Read: "Free English club every Wednesday, 7–9 p.m., Room 204. Bring a friend! No registration needed." What do you need to do before joining?', o: ['Register online', 'Pay a fee', 'Nothing, just come', 'Bring a book'], a: 2 },
+          { q: 'If I ___ you, I would accept the job offer.', o: ['am', 'was being', 'were', 'have been'], a: 2 },
+          { q: 'The government is considering ___ the tax on plastic bags.', o: ['to raise', 'raising', 'raise', 'raised'], a: 1 }
+        ] },
+        { id: 'vstep-5', exam: 'VSTEP', name: 'Đề VSTEP 5', questions: [
+          { q: 'My mother ___ cooking very much.', o: ['like', 'likes', 'liking', 'is like'], a: 1 },
+          { q: 'There are ___ apples on the table.', o: ['a', 'an', 'some', 'much'], a: 2 },
+          { q: 'Choose the word that means the opposite of "noisy".', o: ['quiet', 'busy', 'dirty', 'crowded'], a: 0 },
+          { q: 'What ___ you doing at 8 o\'clock last night?', o: ['are', 'were', 'did', 'was'], a: 1 },
+          { q: 'He is interested ___ learning Korean.', o: ['on', 'at', 'in', 'about'], a: 2 },
+          { q: 'This house ___ in 1990.', o: ['built', 'was built', 'is building', 'has built'], a: 1 },
+          { q: 'She told me that she ___ tired.', o: ['is', 'was', 'be', 'were being'], a: 1 },
+          { q: 'Read: "Mai has worked at the bank for ten years. Before that, she was a teacher for three years." What was Mai\'s first job?', o: ['Bank worker', 'Teacher', 'Student', 'Manager'], a: 1 },
+          { q: 'You\'d better ___ a doctor about that cough.', o: ['to see', 'seeing', 'see', 'saw'], a: 2 },
+          { q: 'Had it not been for your help, I ___ the project on time.', o: ['wouldn\'t finish', 'won\'t finish', 'wouldn\'t have finished', 'hadn\'t finished'], a: 2 }
+        ] },
+        { id: 'aptis-3', exam: 'APTIS', name: 'Đề APTIS 3', questions: [
+          { q: 'He ___ a teacher.', o: ['am', 'is', 'are', 'be'], a: 1 },
+          { q: 'Which word does not belong with the others?', o: ['bus', 'train', 'bicycle', 'kitchen'], a: 3 },
+          { q: 'I can\'t talk now. I ___ a shower.', o: ['have', 'am having', 'had', 'has'], a: 1 },
+          { q: 'Choose the correct sentence.', o: ['She can to swim.', 'She can swims.', 'She can swim.', 'She cans swim.'], a: 2 },
+          { q: 'Read: "Hi Nam, the meeting is now in Room 3, not Room 5. See you at 2. Hoa" Where is the meeting?', o: ['Room 2', 'Room 3', 'Room 5', 'Hoa\'s office'], a: 1 },
+          { q: 'It was ___ cold that we stayed inside all day.', o: ['such', 'so', 'too', 'very'], a: 1 },
+          { q: 'I would rather ___ at home tonight.', o: ['stay', 'to stay', 'staying', 'stayed'], a: 0 },
+          { q: 'She has been waiting for the bus ___ half an hour.', o: ['since', 'for', 'ago', 'during'], a: 1 },
+          { q: 'The tickets, ___ were very expensive, sold out in one hour.', o: ['that', 'which', 'what', 'who'], a: 1 },
+          { q: 'The company\'s profits have risen ___ since the new director arrived.', o: ['significant', 'significance', 'significantly', 'signify'], a: 2 }
+        ] },
+        { id: 'aptis-4', exam: 'APTIS', name: 'Đề APTIS 4', questions: [
+          { q: 'We ___ happy today.', o: ['is', 'am', 'are', 'be'], a: 2 },
+          { q: 'Which word means "not difficult"?', o: ['easy', 'hard', 'heavy', 'busy'], a: 0 },
+          { q: 'Did you ___ the email I sent you?', o: ['get', 'got', 'getting', 'gets'], a: 0 },
+          { q: 'This is ___ restaurant in the city.', o: ['the most popular', 'more popular', 'popular', 'the more popular'], a: 0 },
+          { q: 'Read: "SALE: all shoes 30% off this weekend only. Bags are full price." Which items are cheaper this weekend?', o: ['Bags', 'Shoes', 'Bags and shoes', 'Nothing'], a: 1 },
+          { q: 'I\'m not used to ___ up so early.', o: ['get', 'getting', 'got', 'gets'], a: 1 },
+          { q: 'You ___ smoke here. It is not allowed.', o: ['mustn\'t', 'don\'t have to', 'needn\'t', 'shouldn\'t to'], a: 0 },
+          { q: 'If you had told me earlier, I ___ you.', o: ['would help', 'will help', 'would have helped', 'helped'], a: 2 },
+          { q: 'The museum is worth ___.', o: ['visit', 'to visit', 'visiting', 'visited'], a: 2 },
+          { q: 'Hardly had we arrived ___ it started to rain.', o: ['than', 'when', 'then', 'that'], a: 1 }
+        ] },
+        { id: 'aptis-5', exam: 'APTIS', name: 'Đề APTIS 5', questions: [
+          { q: 'My sister and I ___ twins.', o: ['is', 'am', 'are', 'be'], a: 2 },
+          { q: 'Which word is a colour?', o: ['table', 'green', 'happy', 'river'], a: 1 },
+          { q: 'They ___ to the cinema last night.', o: ['go', 'goes', 'went', 'going'], a: 2 },
+          { q: 'How often ___ you visit your grandparents?', o: ['are', 'do', 'does', 'is'], a: 1 },
+          { q: 'Read: "Please do not park in front of the gate. Cars parked here will be moved." What does the sign say?', o: ['You can park here', 'Do not park at the gate', 'Parking is free', 'The gate is closed'], a: 1 },
+          { q: 'I\'ll call you as soon as I ___ home.', o: ['get', 'will get', 'got', 'getting'], a: 0 },
+          { q: 'She is good ___ drawing.', o: ['in', 'on', 'at', 'for'], a: 2 },
+          { q: 'This bridge ___ more than a hundred years ago.', o: ['built', 'was built', 'has been built', 'is built'], a: 1 },
+          { q: 'I wish I ___ speak French.', o: ['can', 'could', 'will', 'am able'], a: 1 },
+          { q: 'The new policy has had a ___ effect on staff morale.', o: ['benefit', 'beneficial', 'beneficially', 'benefited'], a: 1 }
+        ] },
+        { id: 'toeic-3', exam: 'TOEIC', name: 'Đề TOEIC 3', questions: [
+          { q: 'Mr. Park ___ the office at 6 p.m. every day.', o: ['leave', 'leaves', 'leaving', 'to leave'], a: 1 },
+          { q: 'Please call the front desk ___ you need extra towels.', o: ['if', 'but', 'so', 'or'], a: 0 },
+          { q: 'The conference room is reserved ___ the marketing team this afternoon.', o: ['for', 'at', 'of', 'by'], a: 0 },
+          { q: 'Our sales team ___ very hard to reach this year\'s target.', o: ['is working', 'are work', 'working', 'work is'], a: 0 },
+          { q: 'Customers can return items ___ 30 days of purchase.', o: ['within', 'among', 'between', 'along'], a: 0 },
+          { q: 'Read: "Notice: The elevator in Building B will be out of service from May 3 to May 5. Please use the stairs or the elevator in Building A." What should staff do on May 4?', o: ['Use the elevator in Building B', 'Use the stairs or Building A elevator', 'Stay at home', 'Call maintenance'], a: 1 },
+          { q: 'The new software will make the ordering process much more ___.', o: ['efficient', 'efficiently', 'efficiency', 'efficiencies'], a: 0 },
+          { q: 'Ms. Nguyen has worked for the firm ___ fifteen years.', o: ['since', 'for', 'ago', 'by'], a: 1 },
+          { q: 'The proposal will be reviewed ___ the board meets next month.', o: ['when', 'during', 'while that', 'until to'], a: 0 },
+          { q: '___ the contract been signed earlier, the project would have started in May.', o: ['If', 'Had', 'Has', 'Should'], a: 1 }
+        ] },
+        { id: 'toeic-4', exam: 'TOEIC', name: 'Đề TOEIC 4', questions: [
+          { q: 'Ms. Hoang ___ in the accounting department.', o: ['work', 'works', 'working', 'are working'], a: 1 },
+          { q: 'The store is open ___ Monday to Saturday.', o: ['from', 'on', 'in', 'at'], a: 0 },
+          { q: 'Please turn off the lights ___ you leave the room.', o: ['before', 'because', 'although', 'unless'], a: 0 },
+          { q: 'The training session was ___ useful for new employees.', o: ['extreme', 'extremely', 'extremity', 'more extreme'], a: 1 },
+          { q: 'We need to hire ___ staff for the holiday season.', o: ['addition', 'additional', 'additionally', 'add'], a: 1 },
+          { q: 'Read: "Dear customer, your order #4521 has been shipped and should arrive in 3–5 business days." What is the purpose of the message?', o: ['To cancel an order', 'To confirm shipping', 'To ask for payment', 'To offer a discount'], a: 1 },
+          { q: 'The director, ___ office is on the tenth floor, will meet you at 10 a.m.', o: ['who', 'whose', 'which', 'whom'], a: 1 },
+          { q: 'The company is expected ___ its new product line in June.', o: ['launch', 'launching', 'to launch', 'launched'], a: 2 },
+          { q: 'All visitors are required ___ at the reception desk.', o: ['sign in', 'to sign in', 'signing in', 'signed in'], a: 1 },
+          { q: 'Not only ___ the deadline, but they also went over budget.', o: ['they missed', 'did they miss', 'they did miss', 'missed they'], a: 1 }
+        ] },
+        { id: 'toeic-5', exam: 'TOEIC', name: 'Đề TOEIC 5', questions: [
+          { q: 'Our office ___ on the fifth floor.', o: ['is', 'are', 'be', 'am'], a: 0 },
+          { q: 'Please ___ the form and return it to Human Resources.', o: ['complete', 'completes', 'completed', 'completing'], a: 0 },
+          { q: 'The flight to Singapore was delayed ___ bad weather.', o: ['because of', 'because', 'so', 'although'], a: 0 },
+          { q: 'Ms. Lim is the ___ candidate for the manager position.', o: ['strong', 'stronger', 'strongest', 'strongly'], a: 2 },
+          { q: 'Employees who work overtime will be paid ___.', o: ['accord', 'accordingly', 'according', 'accordance'], a: 1 },
+          { q: 'Read: "Reminder: The quarterly report is due on Friday. Please email it to finance@company.com, not to your manager." Who should receive the report?', o: ['Your manager', 'The finance team', 'The customer', 'Human Resources'], a: 1 },
+          { q: 'The marketing plan has ___ been approved by the director.', o: ['yet', 'already', 'still', 'ever'], a: 1 },
+          { q: 'The package should ___ by Thursday at the latest.', o: ['deliver', 'be delivered', 'delivering', 'have deliver'], a: 1 },
+          { q: 'We are looking forward to ___ with your company.', o: ['work', 'working', 'worked', 'be working'], a: 1 },
+          { q: 'Should you have any questions, please do not hesitate ___ us.', o: ['contact', 'contacting', 'to contact', 'contacted'], a: 2 }
         ] }
       ]
     }

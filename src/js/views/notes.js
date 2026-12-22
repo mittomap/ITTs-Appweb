@@ -3,7 +3,9 @@
   const { esc, icon, store } = A;
   const known = () => (store.get().vocab = store.get().vocab || {});
   const words = (S) => { const out = []; S.parts.forEach((p) => p.pages.forEach((q) => { if (q.kind === 'cards') (q.items || []).forEach((it) => out.push(it)); })); return out; };
-  const grammar = (S) => S.parts.filter((p) => p.key === 'grammar');
+  const isTh = (q) => q.kind === 'theory' || (q.kind === 'passage' && !!q.plain); /* bảng lý thuyết, hoặc bài giảng dạng chữ có bảng (nội dung từ OLMS) */
+  const grammar = (S) => S.parts.filter((p) => /^grammar\d*$/.test(p.key));
+  const richTh = (q) => `<section class="nt-th">${q.title ? `<b>${esc(q.title)}</b>` : ''}<div class="rich">${A.rich(q.text)}</div></section>`;
   const speaker = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
   const hl = (ex, w) => { const e = esc(ex || ''), k = esc(w); const i = e.toLowerCase().indexOf(k.toLowerCase()); return i < 0 ? e : e.slice(0, i) + '<b>' + e.slice(i, i + k.length) + '</b>' + e.slice(i + k.length); };
 
@@ -18,11 +20,11 @@
     const G = grammar(S);
     if (!G.length) return '<p class="muted">Buổi này chưa có phần ngữ pháp.</p>';
     return G.map((g) => `<div class="nt-g"><h4>${esc(g.title)}</h4>${g.tips ? `<ul class="nt-tips">${g.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-      ${g.pages.filter((q) => q.kind === 'theory').map((q) => `<section class="nt-th"><b>${esc(q.title)}</b><div class="table-wrap"><table class="format"><thead><tr>${q.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${q.rows.map((r) => `<tr>${r.map((x, i) => `<td>${q.head[0] === 'Sai' && i === 0 ? `<s style="color:var(--bad)">${esc(x)}</s>` : i === 0 ? `<b>${esc(x)}</b>` : esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${q.note ? `<p class="note">${esc(q.note)}</p>` : ''}</section>`).join('')}</div>`).join('');
+      ${g.pages.filter(isTh).map((q) => q.kind === 'passage' ? richTh(q) : `<section class="nt-th"><b>${esc(q.title)}</b><div class="table-wrap"><table class="format"><thead><tr>${q.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${q.rows.map((r) => `<tr>${r.map((x, i) => `<td>${q.head[0] === 'Sai' && i === 0 ? `<s style="color:var(--bad)">${esc(x)}</s>` : i === 0 ? `<b>${esc(x)}</b>` : esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${q.note ? `<p class="note">${esc(q.note)}</p>` : ''}</section>`).join('')}</div>`).join('');
   }
 
   /* Buổi có gì thì hiện sổ đó: có thẻ từ vựng → Sổ từ vựng, có lý thuyết ngữ pháp → Sổ ngữ pháp */
-  A.notesHas = (S) => ({ vocab: S.parts.some((p) => p.pages.some((q) => q.kind === 'cards' && (!q.items /* khung buổi chưa tải nội dung */ || q.items.length))), grammar: grammar(S).some((g) => g.pages.some((q) => q.kind === 'theory')) });
+  A.notesHas = (S) => ({ vocab: S.parts.some((p) => p.pages.some((q) => q.kind === 'cards' && (!q.items /* khung buổi chưa tải nội dung */ || q.items.length))), grammar: grammar(S).some((g) => g.th || g.pages.some(isTh)) });
   A.notesBtns = (S, cls) => { const h = A.notesHas(S), w = A.mistakes ? A.mistakes.count(S) : 0; return (h.vocab ? `<button class="${cls}" data-notes="${S.id}:vocab">${icon.cards(15)} Sổ từ vựng</button>` : '') + (h.grammar ? `<button class="${cls}" data-notes="${S.id}:grammar">${icon.book(15)} Sổ ngữ pháp</button>` : '') + (w ? `<button class="${cls} sn-wrong" data-notes="${S.id}:wrong">${icon.redo(15)} Sổ câu sai <i>${w}</i></button>` : ''); };
   let open = null;
   A.showNotes = (sid, tab) => {

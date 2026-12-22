@@ -101,7 +101,7 @@
           I('Bỏ qua', 'Làm hoạt động khác trước, quay lại sau app nhớ chỗ đang xem dở.', 'css:.foot .btn')
         ], 'Kết quả tính theo lần trả lời đầu. Câu trong đoạn giảng lại chỉ để luyện thêm. Xem lại video để ôn thì kết quả cũ vẫn giữ.', '#/khoa-hoc/toeic-450/buoi-1/phan-2'),
       P(H, 'Khóa học và buổi học', 'hoc-mot-buoi', 'Học một buổi: từng phần, từng hoạt động',
-        'Buổi VSTEP, APTIS có 5 phần: Vocabulary, Noticing, Grammar, Practice và phần kỳ thi; buổi TOEIC gồm video tương tác và bài luyện. Mỗi trang đúng một hoạt động, làm xong bấm Tiếp tục.', [
+        'Buổi VSTEP, APTIS chia thành nhiều phần ngắn: ôn buổi trước, từ vựng, ngữ pháp, đọc, nghe, nói, viết, luyện dạng đề, bài về nhà; buổi TOEIC gồm video tương tác và bài luyện. Mỗi trang đúng một hoạt động, làm xong bấm Tiếp tục.', [
           I('Danh sách buổi và phần', 'Buổi và phần của khóa, chấm màu cho biết đang làm, đúng, sai, chưa làm. Bấm để chuyển phần.', 'lesson-nav'),
           I('Tiến trình phần', 'Mỗi ô là một hoạt động của phần: xanh là đúng, hồng là sai, ô đang làm có màu nhấn. Phần dài thì dãy số chỉ gọn một dòng, tự trượt theo hoạt động đang làm; bấm … để xem số trước hoặc sau, dải màu mảnh bên dưới cho thấy cả phần.', 'lesson-prog'),
           I('Bạn đồng hành', 'Đổi bé ngay trong bài, lời nhắc đổi theo tính cách bé.', 'text:Bạn đồng hành'),

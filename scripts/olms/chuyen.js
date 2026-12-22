@@ -1,0 +1,230 @@
+#!/usr/bin/env node
+/* Chuyển bài học OLMS (đã tải bằng tai-ve.sh) sang dữ liệu buổi học của app.
+   node scripts/olms/chuyen.js <thư mục đã tải> [--ghi]     không có --ghi: chỉ thống kê
+   - Mỗi bài online của OLMS = một phần của buổi; mỗi khối bài tập = một hoạt động (khối nhiều câu = "Bài đọc / nghe" có câu con).
+   - Tên buổi, mục tiêu, bảng Tự đánh giá giữ theo app (cùng lộ trình), chỉ thay nội dung.
+   - File sinh ra: src/js/data/sessions-<khóa>.js. VSTEP B2: chỉ thay các buổi OLMS đã nhập xong, còn lại giữ bài của app.
+   Quy tắc xếp bài vào buổi: docs/06, mục "Nội dung lấy từ OLMS". */
+const fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '../..'), DIR = process.argv[2], GHI = process.argv.includes('--ghi');
+const HOST = process.env.OLMS_URL || 'https://olms.ieltsthetutors.edu.vn';
+const read = (d) => fs.readdirSync(path.join(DIR, d)).flatMap((f) => JSON.parse(fs.readFileSync(path.join(DIR, d, f), 'utf8')).docs);
+const MEDIA = {}; read('media').forEach((m) => { MEDIA[m.id] = HOST + encodeURI(decodeURI(m.url)); });
+const media = (v) => (!v ? '' : typeof v === 'object' ? HOST + encodeURI(decodeURI(v.url || '')) : MEDIA[v] || '');
+const warn = {}; const W = (k, x) => { (warn[k] = warn[k] || []).push(x); };
+const T = (s) => String(s == null ? '' : s).replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ').trim();
+const norm = (s) => T(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/[.?!,;:"“”]/g, '');
+const words = (s) => T(s).split(/\s+/).filter(Boolean).length;
+
+/* ---------- Bài giảng: Lexical → đoạn chữ có đánh dấu nhẹ (## tiêu đề, - gạch đầu dòng, | bảng |, **đậm**) ---------- */
+function lex(content) {
+  let e = content && content.editor;
+  if (typeof e === 'string') { try { e = JSON.parse(e); } catch (x) { e = null; } }
+  const out = [];
+  const inl = (n) => (n.type === 'text' ? (n.format & 1 && T(n.text) ? n.text.replace(/^(\s*)([\s\S]*?)(\s*)$/, '$1**$2**$3') : n.text) : n.type === 'linebreak' ? '\n' : (n.children || []).map(inl).join(''));
+  const cell = (n) => (n.children || []).map((c) => T(inl(c))).filter(Boolean).join(' · ').replace(/\*\*/g, '').replace(/\n/g, ' ').replace(/\|/g, '/');
+  const block = (n) => {
+    if (n.type === 'table') { const rows = (n.children || []).map((r) => (r.children || []).map(cell)); if (rows.length) out.push(rows.map((r) => '| ' + r.join(' | ') + ' |').join('\n')); return; }
+    if (n.type === 'list') { const L = (n.children || []).map((c, i) => (n.listType === 'number' ? i + 1 + '. ' : '- ') + T(inl(c))); if (L.length) out.push(L.join('\n')); return; }
+    const t = inl(n).split('\n').map(T).filter(Boolean).join('\n').replace(/\*\*\s*\*\*/g, ' ');
+    if (!T(t)) return;
+    out.push(n.type === 'heading' ? '## ' + t.replace(/\*\*/g, '') : t);
+  };
+  const R = e && (e.root || e);
+  if (R && R.children) R.children.forEach(block); else T(content && content.text) && String(content.text).split(/\n\s*\n/).map(T).filter(Boolean).forEach((x) => out.push(x));
+  /* bảng gõ bằng chữ: các dòng liền nhau cùng số dấu | */
+  const res = [];
+  for (let i = 0; i < out.length; i++) {
+    const L = out[i], n = (L.match(/ \| /g) || []).length;
+    if (n && !L.startsWith('|') && !L.includes('\n')) {
+      const g = [L]; while (i + 1 < out.length && !out[i + 1].startsWith('|') && (out[i + 1].match(/ \| /g) || []).length === n && !out[i + 1].includes('\n')) g.push(out[++i]);
+      if (g.length > 1) { res.push(g.map((x) => '| ' + x.replace(/\*\*/g, '') + ' |').join('\n')); continue; }
+    }
+    res.push(L);
+  }
+  return res;
+}
+
+/* ---------- Câu hỏi ---------- */
+const TFW = [/^(true|đúng|t)$/i, /^(false|sai|f)$/i];
+const cut = (t) => T(t).replace(/^[A-H][.)]\s+/, '');
+function choice(p, opts, a, ex) {
+  const q = {}; p = T(p);
+  if (opts.length === 2 && TFW[0].test(norm(opts[0])) && TFW[1].test(norm(opts[1]))) return { kind: 'tf', s: p, a: a === 0, ex };
+  if (opts.length === 2 && TFW[1].test(norm(opts[0])) && TFW[0].test(norm(opts[1]))) return { kind: 'tf', s: p, a: a === 1, ex };
+  if (opts.length > 4) return { kind: 'dd', p: '', s: p + '\n{{1}}', blanks: [[opts[a], opts.filter((x, i) => i !== a)]], ex };
+  Object.assign(q, { kind: 'mc', p, opts, a, ex });
+  return q;
+}
+function mc(q, w) {
+  const A = (q.answer || []).filter((x) => T(x.answer)), ex = T(q.explanation);
+  let opts = A.map((x) => T(x.answer)); if (opts.length <= 4 && opts.every((o, i) => o.startsWith('ABCD'[i] + '.') || o.startsWith('ABCD'[i] + ')'))) opts = opts.map(cut);
+  const good = A.map((x, i) => (x.correctAnswer ? i : -1)).filter((i) => i >= 0);
+  if (opts.length < 2 || !good.length) { W('câu trắc nghiệm thiếu phương án hoặc đáp án', w + ' · ' + T(q.question)); return null; }
+  const c = good.length > 1 ? { kind: 'ms', p: T(q.question), opts, a: good, ex } : choice(q.question, opts, good[0], ex);
+  if (new Set(opts.map(norm)).size !== opts.length && c.kind === 'mc') { /* chỉ khác hoa thường, dấu câu: giữ, chấm theo vị trí */ c.near = 1; }
+  return c;
+}
+const gapped = (s) => String(s || '').replace(/ · (?=\d+\s*[.)] )/g, '\n');
+function fill(q, w) {
+  const blanks = []; const s = gapped(q.sentence).replace(/\{\{([\s\S]*?)\}\}/g, (m, x) => { const v = x.split('|').map(T).filter(Boolean); blanks.push([v[0] || '', v.slice(1), []]); return '{{' + blanks.length + '}}'; });
+  if (!blanks.length || blanks.some((b) => !b[0])) { W('câu điền thiếu đáp án', w + ' · ' + T(q.sentence || q.question)); return null; }
+  return { kind: 'fill', p: T(q.question), s, blanks, ex: T(q.explanation) };
+}
+function dd(q, w) {
+  const B = q.blanks || [], n = (String(q.sentence).match(/\[\d+\]/g) || []).length;
+  if (n !== B.length) { if (n < B.length) { W('câu thả xuống dư ô, đã bỏ ô dư', w); } else { W('câu thả xuống thiếu đáp án', w + ' · ' + T(q.sentence).slice(0, 80)); return null; } }
+  let i = 0; const s = gapped(q.sentence).replace(/\[\d+\]/g, () => '{{' + ++i + '}}');
+  const blanks = B.slice(0, n).map((b) => { const o = (/^\s*\[.*\]\s*$/.test(b.options || '') ? (() => { try { return JSON.parse(b.options); } catch (e) { return []; } })() : String(b.options || '').split('|')).map(T).filter(Boolean), a = T(b.correctAnswer); return [a, [...new Set(o.filter((x) => norm(x) !== norm(a)))]]; });
+  if (blanks.some((b) => !b[0] || !b[1].length)) { W('câu thả xuống thiếu lựa chọn', w); return null; }
+  return { kind: 'dd', p: T(q.question), s, blanks, ex: T(q.explanation) };
+}
+function open(p, a, acc, ex, w) {
+  /* đáp án viết "x / y" hoặc "x (y)" */
+  const all = [a].concat(acc || []).flatMap((x) => T(x).split(/\s+\/\s+/)).map(T).filter(Boolean);
+  if (!all.length) { W('câu trả lời ngắn thiếu đáp án', w + ' · ' + T(p)); return null; }
+  /* phần trong ngoặc là ý thêm: viết hay bỏ đều đúng */
+  const more = all.flatMap((x) => (/\(.+\)/.test(x) ? [T(x.replace(/\s*\([^)]*\)/g, '')), T(x.replace(/[()]/g, ''))] : [])).filter(Boolean);
+  const loose = /\?\s*$/.test(T(p)) && words(all[0]) >= 3;
+  return { kind: 'open', p: T(p), a: all[0], acc: [...new Set(all.slice(1).concat(more))], ...(loose ? { loose: 1 } : {}), ex: T(ex) };
+}
+const crit = (q) => (q.selfCheckCriteria || []).map((x) => T(x.text)).filter(Boolean);
+const mins = (s) => { const m = T(s).match(/(\d+)(?:\s*[–-]\s*(\d+))?\s*(?:từ|words)/i); return m ? +m[1] : 0; };
+function write(q, w) {
+  const checks = crit(q); if (!T(q.prompt)) { W('đề viết trống', w); return null; }
+  return { kind: 'write', instr: 'Viết câu trả lời, tự chấm theo tiêu chí rồi xem bài mẫu.', prompt: T(q.prompt), min: q.minWords || mins(q.prompt) || 10, ...(q.maxWords ? { max: q.maxWords } : {}), checks: checks.length ? checks : ['Trả lời đủ ý của đề', 'Đã đọc lại, sửa lỗi ngữ pháp và chính tả'], sample: T(q.sampleAnswer) || (T(q.explanation) ? T(q.explanation) : '') };
+}
+function speak(q, w) {
+  const checks = crit(q), p = T(q.question || q.instruction); if (!p) { W('đề nói trống', w); return null; }
+  const hints = (q.outlineSuggestions || []).map((x) => T(x.text)).filter(Boolean), au = media(q.audio), img = media(q.image);
+  return { kind: 'speak', instr: 'Nói to câu trả lời, tự chấm rồi xem bài mẫu.', q: p, lim: q.speakSeconds || 30, ...(au ? { audio: au } : {}), ...(img ? { img } : {}), ...(hints.length ? { hints } : {}), checks: checks.length ? checks : ['Trả lời đúng câu hỏi', 'Nói rõ, đủ câu'], sample: T(q.sampleAnswer) || T(q.explanation) };
+}
+const set = (o) => { const n = { kind: 'passage' }; Object.keys(o).forEach((k) => { if (o[k] != null && o[k] !== '' && !(Array.isArray(o[k]) && !o[k].length && k !== 'qs')) n[k] = o[k]; }); return n; };
+/* Câu lệnh chung của cả khối (lặp ở mọi câu) lên đầu hoạt động */
+function common(Q, f) { const v = Q.map((q) => T(q[f])).filter(Boolean); return v.length && v.every((x) => x === v[0]) ? v[0] : ''; }
+/* Tách "Câu 1: ..." khỏi phần chỉ dẫn dài của câu đầu */
+function lead(Q, f) {
+  const c = common(Q, f); if (c && Q.length > 1) return { instr: c, of: () => '' };
+  const m = T(Q[0] && Q[0][f]).match(/^([\s\S]{12,}?)\s*((?:Câu|Số|Question)\s*\d+\s*[:.]\s*[\s\S]*)$/);
+  if (m && Q.length > 1) return { instr: m[1], of: (q, i) => (i ? T(q[f]) : m[2]) };
+  if (Q.length > 1 && /^(Câu|Tìm)/.test(T(Q[1][f])) && words(Q[0][f]) > 12) return { instr: T(Q[0][f]), of: (q, i) => (i ? T(q[f]) : '') };
+  return { instr: '', of: (q) => T(q[f]) };
+}
+/* Gợi ý (hint) ở OLMS: của câu đầu là câu lệnh chung, của các câu sau là gợi ý riêng */
+const hints = (L, Q) => ({ instr: [L.instr, Q.length ? T(Q[0].hint) : ''].filter((x, i, a) => x && a.indexOf(x) === i).join('\n'), of: (q, i) => [strip(L.of(q, i)), i && T(q.hint) && T(q.hint) !== T(Q[0].hint) ? '(' + T(q.hint) + ')' : ''].filter(Boolean).join(' ') });
+const strip = (t) => T(t).replace(/^(?:Câu|Số)\s*\d+\s*[:.]?\s*/, '');
+
+const TITLES = {};
+function block(b, w) {
+  const t = b.blockType; let Q = Array.isArray(b.questions) ? b.questions : []; const P = [];
+  if (t === 'theory') {
+    const subs = (b.exercises || []).flatMap((x) => block(x, w)), text = lex(b.content).concat((b.tips || []).map((x) => T(x.text)).filter(Boolean).map((x) => '- ' + x)), img = media(b.image), au = media(b.audio);
+    /* câu kiểm tra dưới bài giảng: gộp vào cùng hoạt động; phần không gộp được thành hoạt động riêng */
+    const mine = [], rest = [];
+    subs.forEach((s) => (s.kind === 'passage' && !s.text && !s.audio ? mine.push(...s.qs.map((c) => (s.p && !/^Kiểm tra nhanh$/i.test(s.p) && s.qs.length === 1 && !c.p ? { ...c, p: s.p } : c))) : rest.push(s)));
+    if (!text.length && !img) { W('bài giảng trống', w); return subs; }
+    P.push(set({ plain: 1, title: T(b.title), text, img, audio: au, qs: mine }));
+    return P.concat(rest);
+  }
+  if (t === 'multipleChoice' || t === 'sharedAudioMultipleChoice') {
+    const tt = common(Q, 'questionTitle') || (Q.length ? T(Q[0].questionTitle) : ''), au0 = media(b.audio), aus = [...new Set(Q.map((q) => media(q.audio)).filter(Boolean))];
+    const each = aus.length > 1;
+    if (each) { Q.forEach((q) => { const c = mc(q, w); if (c) P.push({ ...c, ...(media(q.audio) ? { audio: media(q.audio) } : {}), instr: tt || 'Nghe rồi chọn đáp án đúng.' }); }); return P; }
+    const qs = Q.map((q) => { const c = mc(q, w); if (!c) return null; const x = T(q.questionTitle); if (x && x !== tt) c.p ? (c.p = x + '\n' + c.p) : (c.p = x); return c; }).filter(Boolean);
+    if (qs.length) P.push(set({ p: t === 'sharedAudioMultipleChoice' ? T(b.title) : tt, audio: au0 || aus[0], script: T(b.transcript), qs }));
+    return P;
+  }
+  if (t === 'trueFalseNotGiven') {
+    const tt = common(Q, 'questionTitle'), qs = Q.map((q) => { const a = T(q.correctAnswer).toLowerCase(); return a === 'true' || a === 'false' ? { kind: 'tf', s: T(q.question), a: a === 'true', ex: T(q.explanation) } : choice(q.question, ['True', 'False', 'Not Given'], 2, T(q.explanation)); });
+    return [set({ p: tt, qs })];
+  }
+  if (t === 'fillInBlank' || t === 'dropdown') {
+    const L = hints(lead(Q, 'question'), Q), qs = Q.map((q, i) => { const c = (t === 'dropdown' ? dd : fill)(q, w); if (c) c.p = L.of(q, i); return c; }).filter(Boolean);
+    return qs.length ? [set({ p: L.instr, qs })] : [];
+  }
+  if (t === 'listenAndFillInTheBlanks') {
+    const g = []; Q.forEach((q) => { const a = media(q.audio) || (g.length ? g[g.length - 1].a : ''); if (!g.length || g[g.length - 1].a !== a) g.push({ a, Q: [] }); g[g.length - 1].Q.push(q); });
+    g.forEach((x) => { const L = lead(x.Q, 'question'), qs = x.Q.map((q, i) => { const c = open(strip(L.of(q, i)) || 'Câu ' + (i + 1), q.correctAnswer, [], q.explanation, w); return c; }).filter(Boolean); if (qs.length) P.push(set({ p: L.instr || (qs.length > 1 ? 'Nghe và trả lời.' : ''), audio: x.a, qs })); });
+    return P;
+  }
+  if (t === 'openEnded') {
+    const L = hints(lead(Q, 'question'), Q), qs = [];
+    Q.forEach((q, i) => {
+      if (!T(q.bestAnswer) && !(q.acceptedAnswers || []).length) { W('câu trả lời ngắn thiếu đáp án', w + ' · ' + T(q.question)); return; }
+      if (words(q.bestAnswer) > 14) { P.push({ kind: 'write', instr: 'Viết câu trả lời rồi so với bài mẫu.', prompt: [L.instr, L.of(q, i)].filter(Boolean).join('\n'), min: 8, checks: ['Đủ ý, đúng ngữ pháp', 'Đã đọc lại chính tả'], sample: T(q.bestAnswer) + (T(q.explanation) ? '\n' + T(q.explanation) : '') }); return; }
+      const c = open(L.of(q, i), q.bestAnswer, (q.acceptedAnswers || []).map((x) => x.text), q.explanation, w); if (c) qs.push(c);
+    });
+    if (qs.length) P.unshift(set({ p: L.instr, qs }));
+    return P;
+  }
+  if (t === 'flashcard') return Q.map((q) => ({ kind: 'cards', instr: T(q.question) || 'Xem từ, đoán nghĩa rồi bấm vào thẻ để kiểm tra.', items: (q.cards || []).filter((c) => T(c.word) && T(c.meaning)).map((c) => { const im = media(c.image), r = [T(c.word), T(c.meaning) + (T(c.exampleTranslation) ? ' · ' + T(c.exampleTranslation) : ''), T(c.example) || T(c.phonetic)]; if (im) r.push(im); return r; }) })).filter((p) => p.items.length);
+  if (t === 'speakingVstepAptis' || t === 'describePicture') return Q.map((q) => speak(q, w)).filter(Boolean);
+  if (t === 'aptisWritingPart2') return Q.map((q) => write(q, w)).filter(Boolean);
+  if (t === 'toeicSpeakingPart1') return Q.map((q) => ({ kind: 'ar', p: T(q.instruction) || 'Nghe và nhắc lại.', s: T(q.passage).replace(/\[(\d+)\]\s*\.?/g, '$1. '), ...(media(q.audio) ? { audio: media(q.audio) } : {}) })).filter((q) => q.s);
+  if (t === 'vstepReading') {
+    const text = T(b.passageContent) ? String(b.passageContent).split(/\n\s*\n|\s+(?=\[\d+\]\s)/).map(T).filter(Boolean).map((x) => x.replace(/^\[\d+\]\s*/, '')) : [];
+    const qs = Q.map((q) => { const o = ['A', 'B', 'C', 'D'].map((k) => T(q['option' + k])).filter((x) => x && !/^[—–-]$/.test(x)).map(cut), a = 'ABCD'.indexOf(T(q.correctOption)); if (a < 0 || a >= o.length) { W('câu đọc sai đáp án', w + ' · ' + T(q.question)); return null; } return choice(T(q.question).replace(/^\d+\.\s*/, ''), o, a, T(q.explanation)); }).filter(Boolean);
+    return [set({ title: T(b.passageTitle), p: T(b.subtitleNote), text, qs })];
+  }
+  if (t === 'matching') return Q.map((q, k) => { const p = (q.pairs || []).map((x) => [T(x.leftText), T(x.rightText)]).filter((x) => x[0] && x[1]); const all = [...new Set(p.map((x) => x[1]))]; if (all.length < p.length) return set({ p: T(q.question), qs: p.map((x) => ({ kind: 'dd', p: '', s: x[0] + ' → {{1}}', blanks: [[x[1], all.filter((y) => y !== x[1])]], ex: '' })) }); const ro = p.map((_, i) => i); for (let i = ro.length - 1; i > 0; i--) { const j = (i * 7 + 3 + k) % (i + 1); [ro[i], ro[j]] = [ro[j], ro[i]]; } if (ro.every((x, i) => x === i)) ro.push(ro.shift()); return { kind: 'match', p: T(q.question) || 'Nối các cặp tương ứng.', pairs: p, ro, ex: T(q.explanation) }; }).filter((x) => (x.pairs || x.qs).length > 1);
+  if (t === 'reorder') return Q.map((q) => ({ kind: 'order', p: T(q.question), items: [...(q.items || [])].sort((x, y) => x.order - y.order).map((x) => T(x.text)), ex: [T(q.explanation), T(q.hint)].filter(Boolean).join(' ') })).filter((q) => q.items.length > 1);
+  if (t === 'sentenceCompletion' || t === 'tableCompletion') { W('dạng bảng điền, phải xem tay: ' + t, w); return []; }
+  W('dạng chưa hỗ trợ: ' + t, w); return [];
+}
+
+/* ---------- Bài online → phần của buổi ---------- */
+const CAT = '(?:Practical English|Exam practice|Exam overview|Core Grammar|Core Vocabulary|Mini-test|Mini Test|Pre-task|Self-practice|Bridge to B1|Listening|Reading|Speaking|Writing|Grammar|Vocabulary|Pronunciation|Practice|Strategy|Exam|Production|Task|Model|Review|Analysis|Discovery|Decision)';
+const RE = new RegExp('^(' + CAT + '(?:\\s*(?:&|,|and)\\s*' + CAT + ')*)\\s*(?:review)?\\s*[:·]?\\s*(.*)$');
+const KEY = [[/mini-?\s?test/i, 'minitest'], [/exam|strategy/i, 'exam'], [/^grammar|^core grammar/i, 'grammar'], [/^vocab|^core voc/i, 'vocab'], [/pronun/i, 'pron'], [/^listen/i, 'listening'], [/^read/i, 'reading'], [/^speak/i, 'speaking'], [/^writ/i, 'writing'], [/production|task|bridge/i, 'practice']];
+function part(d, used, w) {
+  let t = T(d.title).replace(/^\d+\.\s*/, ''), name = 'Luyện tập', title = t; const m = t.match(RE);
+  if (m) { name = m[1].replace(/\s+/g, ' '); title = m[2] || t; } else if (/^Lỗi người Việt/.test(t)) { name = 'Lỗi hay mắc'; } else if (/^Hướng dẫn/.test(t)) name = 'Hướng dẫn';
+  title = title.charAt(0).toUpperCase() + title.slice(1);
+  let key = (KEY.find((k) => k[0].test(name)) || [0, name === 'Lỗi hay mắc' ? 'notice' : 'practice'])[1];
+  if (used[key]) key += ++used[key]; else used[key] = 1;
+  /* Các khối cùng số bài ở OLMS ("2b · câu 1", "2b · câu 2") là một bộ câu hỏi: gộp vào một trang. Bộ chỉ còn một câu thì thành hoạt động riêng */
+  const pages = []; let base = null; const bare = (g) => g.kind === 'passage' && !g.text && !g.audio && !g.img;
+  (d.content || []).forEach((b) => {
+    const n = T(b.blockName).replace(/\s*·\s*câu\s*\d.*$/i, ''), L = block(b, w + ' · ' + t), last = pages[pages.length - 1];
+    if (n && n === base && last && bare(last) && L.length === 1 && bare(L[0]) && (!L[0].p || L[0].p === last.p || L[0].qs.length === 1) && last.qs.length + L[0].qs.length <= 12) { if (L[0].p && L[0].p !== last.p) L[0].qs[0].p += (L[0].qs[0].p ? ' ' : '') + '(' + L[0].p + ')'; last.qs.push(...L[0].qs); return; }
+    pages.push(...L); base = n;
+  });
+  /* Câu lệnh lặp ở đầu mọi câu ("Đọc lại và trả lời ngắn. 1. ...") lên đề chung; bỏ số thứ tự trùng với số câu của app */
+  pages.forEach((g) => {
+    if (g.kind !== 'passage' || g.qs.length < 2) return;
+    const f = (c) => (c.kind === 'tf' ? 's' : 'p'), S = g.qs.map((c) => c[f(c)] || ''); let k = 0; while (S.every((x) => x[k] && x[k] === S[0][k])) k++;
+    const head = (S[0].slice(0, k).match(/^[\s\S]*[.:!?”)](?=\s|$)/) || [''])[0];
+    if (head.length > 9 && S.every((x) => x.length > head.length)) { g.qs.forEach((c) => { c[f(c)] = T(c[f(c)].slice(head.length)); }); g.p = [g.p, head.replace(/:$/, '.')].filter(Boolean).join('\n'); }
+    if (g.qs.every((c, i) => new RegExp('^' + (i + 1) + '\\s*[.)]\\s').test(c[f(c)] || ''))) g.qs.forEach((c) => { c[f(c)] = c[f(c)].replace(/^\d+\s*[.)]\s+/, ''); });
+  });
+  pages.forEach((g, i) => {
+    if (g.kind !== 'passage' || g.text || g.img || g.qs.length !== 1) return;
+    const { qs, kind, ...o } = g, q = qs[0]; const x = { ...q, ...(o.audio ? { audio: o.audio } : {}), ...(o.script ? { script: o.script } : {}) };
+    if (o.p) { if (q.p) x.instr = o.p; else x.p = o.p; } pages[i] = x;
+  });
+  const mm = String(d.duration || '').match(/^(\d+):(\d+)/);
+  return { key, name, title, mins: Math.max(1, mm ? +mm[1] : 5), tips: String(d.tip || '').split(/\n+/).map(T).filter(Boolean), pages };
+}
+/* Gom bài online thành buổi: theo thứ tự tạo, số thứ tự quay về 0 hoặc 1 là sang nhóm mới */
+function groups(list) {
+  const g = []; let last = 99;
+  list.forEach((d) => { const m = T(d.title).match(/^(\d+)\./), n = m ? +m[1] : null; if (!g.length || (n != null && n < last && n <= 1)) g.push([]); if (n != null) last = n; g[g.length - 1].push(d); });
+  return g;
+}
+const seen = new Set(), all = read('ol').filter((d) => !seen.has(d.id) && seen.add(d.id)).sort((a, b) => (a.createdAt < b.createdAt ? -1 : 1));
+const span = (a, b) => groups(all.filter((d) => d.createdAt >= a && d.createdAt < b));
+/* Đợt nhập của OLMS (giờ UTC) */
+const G = { a2: span('2026-12-16T03:33', '2026-12-16T05:00'), ap: span('2026-12-16T05:33', '2026-12-16T07:00').concat(span('2026-12-17T05:00', '2026-12-17T06:00')), b1: span('2026-12-16T07:10', '2026-12-16T08:10'), b2: span('2026-12-21T05:00', '2027-01-01') };
+const isRev = (g) => /^1\. Grammar dạng Aptis Core Grammar/.test(g[0].title);
+module.exports = { G, groups, part, block, lex, choice, T, media, W, warn, read, HOST, isRev, words };
+if (require.main !== module) return;
+
+global.window = { App: {}, addEventListener() {}, location: { hash: '', search: '' } }; global.localStorage = { getItem: () => null, setItem() {} };
+global.document = { addEventListener() {}, querySelector: () => null, documentElement: { dataset: {} } };
+const A = window.App; A.esc = String; A.views = {}; A.icon = new Proxy({}, { get: () => () => '' });
+[...fs.readFileSync(path.join(root, 'dev.html'), 'utf8').matchAll(/src="(src\/js\/data\/[^"?]+)/g)].forEach((m) => require(path.join(root, m[1])));
+const { build, save } = require('./ghi.js')({ A, G, part, isRev, T, W, root });
+const R = build();
+Object.keys(R).forEach((c) => console.log(c, R[c].length + ' buổi,', R[c].reduce((n, s) => n + s.parts.length, 0) + ' phần,', R[c].reduce((n, s) => n + s.parts.reduce((k, p) => k + p.pages.length, 0), 0) + ' hoạt động,', R[c].reduce((n, s) => n + s.parts.reduce((k, p) => k + p.pages.reduce((j, g) => j + (g.qs ? g.qs.length : 1), 0), 0), 0) + ' câu'));
+Object.keys(warn).forEach((k) => { console.log('! ' + k + ': ' + warn[k].length); warn[k].slice(0, 6).forEach((x) => console.log('    ' + x.slice(0, 170))); });
+if (GHI) save(R);
