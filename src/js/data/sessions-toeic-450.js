@@ -6,13 +6,13 @@
 (function (A) {
   A.COURSE_SESSIONS = A.COURSE_SESSIONS || {};
   A.COURSE_SESSIONS['toeic-450'] = [
-    { id: 't45s1', no: 1, free: '1', title: 'Demo 1: Bài giảng đi theo câu trả lời', sub: 'Chọn đáp án nào, Bé Cam giải thích đúng đáp án đó', mins: 12,
+    { id: 't45s1', no: 1, free: '1', title: 'Demo: chọn đáp án nào, nghe giải thích đáp án đó', sub: 'Chọn đáp án nào, Bé Cam giải thích đúng đáp án đó', mins: 12,
       focus: [['Demo', 'Mỗi đáp án có đoạn giải thích riêng'], ['Demo', 'Một video dài dừng 10 lần để hỏi bạn'], ['Demo', 'Thanh hành trình: xem lại từng đoạn']],
       parts: [
-        { key: 'video', name: 'Demo rẽ', title: 'Demo: trả lời đúng hay sai, bài giảng đi hướng khác nhau', mins: 5,
+        { key: 'video', name: 'Giải thích riêng', title: 'Demo: thử chọn sai câu 1', mins: 5,
           tips: ['Bạn thử chọn sai ở câu 1 nhé. Bé Cam sẽ giải thích vì sao đáp án đó chưa đúng.', 'Sau đó bấm Làm lại cả phần và chọn đáp án khác. Bạn sẽ nghe một lời giải thích khác.', 'Phần này có bảy câu, mỗi câu là một dạng câu hỏi khác nhau.'],
           pages: [
-            { kind: 'tvideo', fast: true, p: 'Demo: chọn đáp án nào, Bé Cam giải thích đúng đáp án đó', instr: 'Video sẽ dừng {n} lần để hỏi bạn.', src: 'assets/toeic/be-tu-loai.mp4',
+            { kind: 'tvideo', fast: true, p: 'Demo: chọn đáp án nào, nghe giải thích đáp án đó', instr: 'Mỗi số trên thanh dưới video là một chỗ có câu hỏi.', src: 'assets/toeic/be-tu-loai.mp4',
               segs: [
                 { id: 'm1', name: 'Mỗi từ loại có một chỗ đứng', note: 'Danh từ đứng trước động từ để nói ai làm, sau động từ để nói làm cái gì: The director opened the meeting.', from: 0, to: 19.6,
                   ask: { kind: 'mc', p: 'The ___ signed the contract yesterday.', opts: ['manage', 'manager', 'managerial', 'managed'], a: 1, ex: 'Sau the và trước động từ signed cần một danh từ chỉ người: manager (người quản lý).' }, goBy: ['m1a', 'm1b', 'm1c', 'm1d'] },
@@ -32,7 +32,7 @@
                   ask: { kind: 'hot', p: 'Chạm vào từ dùng sai từ loại.', s: 'The new [[assist]] answered the phone politely.', ex: 'Assist là động từ. Ở đây cần danh từ chỉ người: assistant.' }, goOk: 'm4b', goNo: 'm4a' },
                 { id: 'm4a', name: 'Nhìn vào từ ngay sau new', note: 'Assist là động từ (giúp). Ở đây cần danh từ chỉ người: assistant (trợ lý).', from: 134.16, to: 146.44, next: 'm5' },
                 { id: 'm4b', name: 'Đúng từ cần sửa', note: 'The new assistant answered the phone politely.', from: 146.44, to: 154.92, next: 'm5' },
-                { id: 'm5', name: 'Nhìn đuôi để đoán từ loại', note: '-ment, -tion, -sion: danh từ. -ful, -ive, -al: tính từ. -ly: thường là trạng từ.', from: 154.92, to: 169.72,
+                { id: 'm5', name: 'Nhìn đuôi để đoán từ loại', note: '-ment, -tion, -sion: danh từ. -ful, -ive, -al: thường là tính từ (riêng proposal, approval là danh từ). -ly: thường là trạng từ (riêng friendly, costly là tính từ).', from: 154.92, to: 169.72,
                   ask: { kind: 'ms', p: 'Những từ nào là danh từ? Chọn tất cả.', opts: ['payment', 'helpful', 'decision', 'quickly'], a: [0, 2], ex: 'Payment và decision là danh từ. Helpful là tính từ, quickly là trạng từ.' }, goOk: 'm5b', goNo: 'm5a' },
                 { id: 'm5a', name: 'Hai danh từ cần tìm', note: 'Danh từ: payment, decision. Helpful là tính từ, quickly là trạng từ.', from: 169.72, to: 178.2, next: 'm6' },
                 { id: 'm5b', name: 'Payment và decision', note: 'Hai đuôi hay gặp của danh từ: -ment, -sion.', from: 178.2, to: 184.44, next: 'm6' },
@@ -48,7 +48,7 @@
               ],
               ex: 'Nhìn từ đứng ngay trước và ngay sau chỗ trống để biết cần từ loại nào.' }
           ] },
-        { key: 'video2', name: 'Demo dài', title: 'Demo: một video dài, dừng hỏi 10 lần', mins: 7,
+        { key: 'video2', name: 'Video dài', title: 'Demo: một video dài, dừng hỏi 10 lần', mins: 7,
           tips: ['Bạn cứ để video chạy. Khi tới một chấm trên thanh hành trình, video sẽ dừng lại và câu hỏi trượt lên.', 'Muốn xem lại đoạn nào, bạn bấm vào chấm của đoạn đó. Xem xong, video tự quay về chỗ bạn đang học.', 'Bạn bấm 1x để đổi tốc độ video.', 'Bạn thử trả lời sai câu 5 để thấy video cho xem lại rồi hỏi lại câu đó.'],
           pages: [
             { kind: 'tvideo', fast: true, p: 'Demo: video dài với 10 tình huống ở công ty', instr: 'Video sẽ dừng {n} lần để hỏi bạn. Lời giải thích hiện bằng chữ ngay dưới video.', src: 'assets/toeic/be-muoi-tinh-huong.mp4',
@@ -72,7 +72,7 @@
                 { id: 'g9', name: 'Đổi giờ họp', note: 'Nghe giờ mới, đừng nhầm với giờ cũ trong câu hỏi.', from: 68.64, to: 75.12,
                   ask: { kind: 'fill', p: 'Bấm từ để điền vào chỗ trống', s: 'The meeting was {{1}} to {{2}}.', blanks: [['moved', [], ['still']], ['3:30', [], ['2:00']]], ex: 'It was moved to three thirty: đã dời sang ba giờ rưỡi. Two là giờ cũ.' } },
                 { id: 'g10', name: 'Tình huống cuối', note: 'Câu đáp có hai con số. Nghe số đi ngay sau từ platform.', from: 75.12, to: 0,
-                  ask: { kind: 'mc', p: 'Which platform does the Da Nang train leave from?', opts: ['Platform 5', 'Platform 9', 'Platform 10'], a: 0, ex: 'Platform five. Ten minutes là số phút còn lại trước khi tàu chạy.' }, whyBy: ['Platform five: sân ga số 5.', 'Cam nói five, nghe gần giống nine. Sân ga là số 5.', 'Ten là số phút còn lại (it leaves in ten minutes), không phải số đường ray.'] }
+                  ask: { kind: 'mc', p: 'Which platform does the Da Nang train leave from?', opts: ['Platform 5', 'Platform 9', 'Platform 10'], a: 0, ex: 'Platform five. Ten minutes là số phút còn lại trước khi tàu chạy.' }, whyBy: ['Platform five: sân ga số 5.', 'Cam nói five, nghe gần giống nine. Sân ga là số 5.', 'Ten là số phút còn lại (it leaves in ten minutes), không phải số sân ga.'] }
               ],
               ex: 'Nghe kỹ từ đầu tiên của câu hỏi: Who hỏi người, Where hỏi nơi chốn, When hỏi thời gian, Why hỏi lý do, How hỏi cách.' }
           ] }
@@ -81,7 +81,7 @@
       tasks: [{ id: 't1', name: 'Viết 5 câu có trạng từ', text: 'Demo bài thầy giao: viết 5 câu tiếng Anh, mỗi câu có một trạng từ, gạch chân trạng từ đó. Bạn gõ thẳng vào ô, dán link hoặc chụp ảnh bài viết tay.', url: '' }],
       self: [['Tôi đã thử chọn sai và thấy bài giảng chuyển sang đoạn giải thích đáp án đó.', 'Mở lại phần 1, bấm Làm lại cả phần rồi chọn đáp án khác.'], ['Tôi đã bấm chấm trên thanh hành trình để xem lại một đoạn.', 'Mở lại phần 2, bấm một chấm đã trả lời.']] },
 
-    { id: 't45s2', no: 2, free: '1', title: 'Demo 2: Đủ mọi dạng câu hỏi', sub: 'Mỗi dạng một câu mẫu, có audio, lời thoại, tranh', mins: 25,
+    { id: 't45s2', no: 2, free: '1', title: 'Demo: mọi dạng câu hỏi trong app', sub: 'Mỗi dạng một câu mẫu, có audio, lời thoại, tranh', mins: 25,
       focus: [['Demo', 'Chọn và điền, có câu kèm audio và lời thoại'], ['Demo', 'Chạm, xếp nhóm, nối, sắp xếp câu'], ['Demo', 'Bài nghe, bài đọc, flashcard, nói, viết']],
       parts: [
         { key: 'choose', name: 'Chọn, điền', title: 'Demo: các dạng chọn và điền', mins: 8,
@@ -141,7 +141,7 @@
       docs: [{ id: 'd1', name: 'Bảng tóm tắt: từ loại theo vị trí', url: 'assets/toeic/tai-lieu-mau.pdf', note: 'Demo buổi chỉ có tài liệu, không có bài giao.' }],
       self: [['Tôi đã xem đủ các dạng câu hỏi trong buổi này.', 'Mở lại phần còn thiếu, bấm mũi tên để sang từng dạng.'], ['Tôi đã nghe audio và mở lời thoại.', 'Mở lại phần Chọn, điền, câu thứ hai.']] },
 
-    { id: 't45s3', no: 3, free: '1', title: 'Demo 3: Các tình huống khác của bài giảng', sub: 'Về đích sớm, học thêm khi trả lời sai, thêm 6 dạng hỏi', mins: 10,
+    { id: 't45s3', no: 3, free: '1', title: 'Demo: đúng hết thì xong sớm, sai thì học thêm', sub: 'Kèm 6 dạng hỏi khác ngay trong bài giảng', mins: 10,
       focus: [['Demo', 'Trả lời đúng hết thì về đích sớm'], ['Demo', 'Trả lời sai thì học thêm đoạn lấy từ video khác'], ['Demo', 'Sáu dạng hỏi khác giữa bài giảng']],
       parts: [
         { key: 'video', name: 'Về đích sớm', title: 'Demo: đúng hết thì về đích sớm, sai thì học thêm', mins: 2,
@@ -149,14 +149,14 @@
           pages: [
             { kind: 'tvideo', fast: true, p: 'Demo: đúng hết về đích sớm, sai thì học thêm', instr: 'Video sẽ dừng để hỏi bạn. Nếu trả lời đúng hết, bạn học xong sớm hơn.', src: 'assets/toeic/be-mao-tu.mp4',
               segs: [
-                { id: 'e1', name: 'Lần đầu dùng a / an, nhắc lại dùng the', note: 'Lần đầu nhắc tới: a printer. Nhắc lại: the printer. Âm đầu là nguyên âm: an office.', from: 0, to: 24.64,
-                  ask: { kind: 'dd', p: 'Chọn mạo từ cho mỗi ô', s: 'We hired {{1}} assistant last month. {{2}} assistant speaks Japanese.', blanks: [['an', ['a', 'the']], ['The', ['A', 'An']]], ex: 'Lần đầu nhắc tới: an assistant (âm đầu là nguyên âm). Nhắc lại: The assistant.' }, goOk: 'e3', goNo: 'e2' },
-                { id: 'e2', name: 'Xem lại: a hay an?', note: 'Lần đầu: an assistant. Nhắc lại: the assistant. Nghe âm đầu: an hour, a uniform.', from: 24.64, to: 44.72, next: 'e4' },
+                { id: 'e1', name: 'Lần đầu dùng a / an, nhắc lại dùng the', note: 'Lần đầu nhắc tới: a printer. Nhắc lại: the printer. Âm đầu là nguyên âm: an office.', from: 0, to: 29.36,
+                  ask: { kind: 'dd', p: 'Chọn mạo từ cho mỗi ô', s: 'We needed help at the front desk, so we hired {{1}} assistant last month. {{2}} assistant speaks Japanese.', blanks: [['an', ['a', 'the']], ['The', ['A', 'An']]], ex: 'Lần đầu nhắc tới: an assistant (âm đầu là nguyên âm). Nhắc lại: The assistant.' }, goOk: 'e3', goNo: 'e2' },
+                { id: 'e2', name: 'Xem lại: a hay an?', note: 'Lần đầu: an assistant. Nhắc lại: the assistant. Nghe âm đầu: an hour, a uniform.', from: 29.36, to: 49.44, next: 'e4' },
                 { id: 'e4', name: 'Thêm tính từ thì đặt ở đâu?', note: 'Bé Cam nhắc lại một ý ở Buổi 1. Tính từ đứng ngay trước danh từ: a successful meeting, a new office.', src: 'assets/toeic/be-tu-loai.mp4', from: 63.88, to: 73.36, next: 'e3' },
-                { id: 'e3', name: 'Danh từ không đếm được', note: 'Danh từ không đếm được không đi với a, an và không thêm s: some equipment.', from: 44.72, to: 58.4,
+                { id: 'e3', name: 'Danh từ không đếm được', note: 'Danh từ không đếm được không đi với a, an và không thêm s: some equipment.', from: 49.44, to: 63.12,
                   ask: { kind: 'fill', p: 'Gõ dạng đúng của từ trong ngoặc', s: 'Please send me more {{1}} (information) about the hotel.', blanks: [['information', []]], ex: 'Information không đếm được nên không thêm -s.' }, goOk: 'e6', goNo: 'e5' },
-                { id: 'e5', name: 'Information không thêm s', note: 'Đếm được số ít: cần a, an, the. Không đếm được: không dùng a, an, không thêm -s.', from: 58.4, to: 81.48 },
-                { id: 'e6', name: 'Lời chào cuối bài', note: 'Bạn phân biệt được a, an, the và danh từ không đếm được.', from: 81.48, to: 0 }
+                { id: 'e5', name: 'Information không thêm s', note: 'Đếm được số ít: cần a, an, the. Không đếm được: không dùng a, an, không thêm -s.', from: 63.12, to: 86.2 },
+                { id: 'e6', name: 'Lời chào cuối bài', note: 'Bạn phân biệt được a, an, the và danh từ không đếm được.', from: 86.2, to: 0 }
               ],
               ex: 'Đếm được số ít cần a, an hoặc the. Không đếm được thì không dùng a, an, không thêm -s.' }
           ] },
@@ -176,7 +176,7 @@
                   ask: { kind: 'seq', p: 'Bấm các câu theo đúng trình tự', items: ['The new printer arrived this morning.', 'Before using it, Ben read the instructions carefully.', 'Then he printed the report without any problems.'], ex: 'Máy in tới trước. It chỉ máy in, then là việc làm sau khi đọc hướng dẫn.' } },
                 { id: 'k7', name: 'Demo: Điền bảng', note: 'Dạng này hợp với bảng từ hoặc lịch làm việc.', from: 207.16, to: 214.52,
                   ask: { kind: 'tb', look: 'table', p: 'Gõ danh từ của mỗi động từ', head: ['Động từ', 'Danh từ'], rows: [['pay', 'payment'], ['decide', '{{1}}'], ['develop', '{{2}}']], blanks: [['decision', [], []], ['development', [], []]], ex: 'Decide thành decision, develop thành development.' } },
-                { id: 'k8', name: 'Demo: Ghép với danh sách', note: 'Dạng này hợp khi nhiều câu dùng chung một danh sách.', from: 226.36, to: 246.96,
+                { id: 'k8', name: 'Demo: Ghép với danh sách', note: 'Dạng này hợp khi nhiều câu dùng chung một danh sách.', from: 226.36, to: 251.28,
                   ask: { kind: 'lm', p: 'Mỗi chỗ trống cần từ loại nào?', list: ['Danh từ', 'Tính từ', 'Trạng từ'], items: [['She speaks English ___.', 2], ['It was a very ___ meeting.', 1], ['Please sign the ___.', 0]], ex: 'Câu 1 cần trạng từ để nói rõ cô ấy nói tiếng Anh như thế nào. Câu 2 cần tính từ vì đứng sau very và trước danh từ. Câu 3 cần danh từ vì đứng sau the.' } }
               ],
               ex: 'Bạn vừa thử sáu dạng câu hỏi. Dạng nào cũng gắn được vào bất cứ chỗ nào của video.' }
@@ -202,13 +202,13 @@
                 { id: 't2a', name: 'Nhìn lại từng món', note: 'Xe đạp: against the wall. Chậu cây: next to the door.', from: 46.24, to: 56.4, next: 't3' },
                 { id: 't2b', name: 'Đúng cả hai vị trí', note: 'Against the wall và next to the door.', from: 56.4, to: 60.88, next: 't3' },
                 { id: 't3', name: 'Hai mẫu câu hay gặp', note: 'There are two bicycles by the wall. Two bicycles have been parked by the wall. Hai câu cùng tả một tranh.', from: 60.88, to: 79.56,
-                  ask: { kind: 'mc', pic: 'toShelf', p: 'Câu nào tả đúng tranh?', opts: ['A. The boxes are being moved.', 'B. Some boxes have been placed on a shelf.', 'C. The shelf is empty.'], a: 1, ex: 'Hộp đã nằm sẵn trên kệ và không có ai trong tranh.' }, goBy: ['t3a', 't3b', 't3c'] },
+                  ask: { kind: 'mc', pic: 'toShelf', p: 'Câu nào tả đúng tranh?', opts: ['The boxes are being moved.', 'Some boxes have been placed on a shelf.', 'The shelf is empty.'], a: 1, ex: 'Hộp đã nằm sẵn trên kệ và không có ai trong tranh.' }, goBy: ['t3a', 't3b', 't3c'] },
                 { id: 't3a', name: 'Không ai đang làm việc đó', note: 'Are being moved: đang được chuyển đi, tức là phải có người chuyển. Tranh không có ai.', from: 79.56, to: 88.96, next: 't4' },
                 { id: 't3b', name: 'Đồ vật đã nằm sẵn đó', note: 'Have been placed: đã được đặt sẵn. Đúng với tranh.', from: 88.96, to: 97.44, next: 't4' },
                 { id: 't3c', name: 'Kệ không trống', note: 'Empty là trống, mà trên kệ đang có hộp.', from: 97.44, to: 102.56, next: 't4' },
                 { id: 't4', name: 'Ba bước làm Part 1', note: '1. Nhìn: ai, gì, ở đâu. 2. Nghe động từ và giới từ. 3. Loại câu nói tới thứ không có trong tranh.', from: 102.56, to: 0 }
               ],
-              ex: 'Tranh không có người thì cẩn thận với câu có being: đồ vật đang được ai đó làm gì.' }
+              ex: 'Tranh không có người thì cẩn thận với câu có being: đồ vật đang được ai đó làm gì. Ngoại lệ hay gặp: is being displayed (đang được trưng bày) vẫn đúng dù không có ai.' }
           ] },
         { key: 'practice', name: 'Luyện tập', title: 'Luyện tập: nghe và chọn câu tả tranh', mins: 10,
           tips: ['Đề thật chỉ phát một lần. Ở đây bạn nghe lại bao nhiêu lần cũng được.'],
@@ -222,7 +222,7 @@
           ] }
       ],
       docs: [{ id: 'd1', name: 'Giới từ và mẫu câu tả tranh', url: 'assets/toeic/tl-450-b4.pdf', note: 'Một trang tóm tắt, có 5 câu tự luyện và đáp án.' }],
-      tasks: [{ id: 't1', name: 'Tả căn phòng của bạn', text: 'Chụp một góc phòng hoặc bàn làm việc của bạn. Viết 5 câu tiếng Anh tả tấm ảnh đó, mỗi câu dùng một giới từ: on, under, next to, against, in front of.', url: '' }],
+      tasks: [{ id: 't1', name: 'Tả căn phòng của bạn', text: 'Chụp một góc phòng hoặc bàn làm việc của bạn. Viết 5 câu tiếng Anh tả tấm ảnh đó, mỗi câu dùng một giới từ: on, under, next to, against, by.', url: '' }],
       self: [['Tôi phân biệt được on, under, next to, against khi nghe.', 'Xem lại đoạn Đồ vật nằm ở đâu trong bài giảng.'], ['Tôi biết vì sao The boxes are being moved sai khi tranh không có người.', 'Xem lại đoạn Hai mẫu câu hay gặp.']] },
 
     { id: 't45s5', no: 5, free: '1', title: 'Đại từ', sub: 'he, him, his, himself trong câu Part 5', mins: 15,
@@ -238,15 +238,15 @@
                 { id: 'd1a', name: 'They đứng trước động từ', note: 'They arrived. Sau động từ help phải dùng them.', from: 21.64, to: 31.48, next: 'd2' },
                 { id: 'd1b', name: 'Sau động từ dùng them', note: 'Please help them.', from: 31.48, to: 36.76, next: 'd2' },
                 { id: 'd1c', name: 'Their cần danh từ theo sau', note: 'Their office: their đi với một danh từ. Ở đây sau chỗ trống không có danh từ.', from: 36.76, to: 45.8, next: 'd2' },
-                { id: 'd2', name: 'My hay mine?', note: 'Có danh từ theo sau: my desk, your desk. Không có danh từ theo sau: mine, yours.', from: 45.8, to: 61.96,
+                { id: 'd2', name: 'My hay mine?', note: 'Có danh từ theo sau: my desk, your desk. Không có danh từ theo sau: mine, yours.', from: 45.8, to: 65.12,
                   ask: { kind: 'hot', p: 'Chạm vào từ dùng sai.', s: 'Ms. Lee left [[hers]] laptop in the meeting room.', ex: 'Có danh từ laptop theo sau nên phải là her laptop.' }, goOk: 'd2b', goNo: 'd2a' },
-                { id: 'd2a', name: 'Sau đó có danh từ không?', note: 'Trước laptop phải là her: her laptop.', from: 61.96, to: 71.84, next: 'd3' },
-                { id: 'd2b', name: 'Her đi với laptop', note: 'Ms. Lee left her laptop in the meeting room.', from: 71.84, to: 77.04, next: 'd3' },
-                { id: 'd3', name: 'Tự mình làm', note: 'Ms. Lan wrote it herself: cô Lan tự viết. By himself: một mình.', from: 77.04, to: 89,
-                  ask: { kind: 'open', p: 'Điền một đại từ có đuôi self: Nobody helped Mr. Park. He fixed the printer ___.', a: 'himself', acc: ['by himself'], ex: 'Mr. Park là đàn ông và tự sửa máy in: himself.' }, goOk: 'd3b', goNo: 'd3a' },
-                { id: 'd3a', name: 'Mr. Park đi với himself', note: 'Mr. là đàn ông nên dùng himself. Ms. thì dùng herself.', from: 89, to: 97, next: 'd4' },
-                { id: 'd3b', name: 'Mr. Park tự sửa', note: 'He fixed the printer himself.', from: 97, to: 101.68, next: 'd4' },
-                { id: 'd4', name: 'Nhìn hai bên chỗ trống', note: 'Trước động từ: he, she, they. Sau động từ: him, her, them. Trước danh từ: his, her, their.', from: 101.68, to: 0 }
+                { id: 'd2a', name: 'Sau đó có danh từ không?', note: 'Trước laptop phải là her: her laptop.', from: 65.12, to: 75, next: 'd3' },
+                { id: 'd2b', name: 'Her đi với laptop', note: 'Ms. Lee left her laptop in the meeting room.', from: 75, to: 80.2, next: 'd3' },
+                { id: 'd3', name: 'Tự mình làm', note: 'Ms. Lan wrote it herself: cô Lan tự viết. By himself: một mình.', from: 80.2, to: 92.16,
+                  ask: { kind: 'open', p: 'Điền một đại từ có đuôi self: Nobody helped with the printer. Mr. Park fixed it ___.', a: 'himself', acc: ['by himself'], ex: 'Mr. Park là đàn ông và tự sửa máy in: himself.' }, goOk: 'd3b', goNo: 'd3a' },
+                { id: 'd3a', name: 'Mr. Park đi với himself', note: 'Mr. là đàn ông nên dùng himself. Ms. thì dùng herself.', from: 92.16, to: 100.16, next: 'd4' },
+                { id: 'd3b', name: 'Mr. Park tự sửa', note: 'He fixed the printer himself.', from: 100.16, to: 104.84, next: 'd4' },
+                { id: 'd4', name: 'Nhìn hai bên chỗ trống', note: 'Trước động từ: he, she, they. Sau động từ: him, her, them. Trước danh từ: his, her, their.', from: 104.84, to: 0 }
               ],
               ex: 'Đại từ trong Part 5: nhìn từ ngay trước và ngay sau chỗ trống là chọn được.' }
           ] },
@@ -258,6 +258,8 @@
             { kind: 'mc', p: 'If you see Ms. Kim, please give this envelope to ___.', opts: ['she', 'her', 'hers', 'herself'], a: 1, ex: 'Sau giới từ to dùng her.' },
             { kind: 'mc', p: 'Our office is on the third floor, and ___ is on the fifth.', opts: ['they', 'them', 'their', 'theirs'], a: 3, ex: 'Theirs = their office. Sau chỗ trống không có danh từ nên không dùng their.' },
             { kind: 'dd', p: 'Chọn từ cho mỗi ô', s: 'The staff members designed the poster {{1}}. The director liked {{2}} work very much.', blanks: [['themselves', ['them', 'they']], ['their', ['theirs', 'them']]], ex: 'Tự thiết kế: themselves. Trước danh từ work: their.' },
+            { kind: 'mc', p: 'Mr. Reed finished the whole report on ___ own.', opts: ['he', 'him', 'his', 'himself'], a: 2, ex: 'On his own nghĩa là một mình. Dùng himself thì phải là by himself.' },
+            { kind: 'mc', p: 'The two assistants help each ___ when the office is busy.', opts: ['them', 'other', 'their', 'themselves'], a: 1, ex: 'Each other: giúp lẫn nhau. Hai từ này luôn đi liền.' },
             { kind: 'hot', p: 'Chạm vào từ dùng sai.', s: 'Please tell Anna that [[me]] will call her after lunch.', ex: 'Trước động từ will call phải là I.' },
             { kind: 'fill', p: 'Gõ đại từ đúng', s: 'Mr. Bell travels a lot for work. I met {{1}} at the airport yesterday. {{2}} was on the way to Seoul.', blanks: [['him', []], ['He', []]], ex: 'Sau động từ met: him. Trước động từ was: He.' }
           ] }
@@ -267,28 +269,28 @@
       self: [['Tôi chọn được he, him, his mà không cần dịch cả câu.', 'Xem lại đoạn He, him, his.'], ['Tôi phân biệt được my và mine.', 'Xem lại đoạn My hay mine.']] },
 
     { id: 't45s6', no: 6, free: '1', title: 'Part 2: câu hỏi Who, What', sub: 'Bắt hai từ đầu, tránh bẫy nghe giống', mins: 15,
-      focus: [['Nghe', 'Who: tên người hoặc phòng ban'], ['Nghe', 'What time, What color, What do you think'], ['Mẹo', 'Bẫy nghe giống: copy, coffee']],
+      focus: [['Nghe', 'Who: tên người, chức danh, phòng ban'], ['Nghe', 'What time, What color, What do you think'], ['Mẹo', 'Bẫy nghe giống: copy, coffee']],
       parts: [
         { key: 'video', name: 'Bài giảng', title: 'Bé Dâu giảng: câu hỏi Who, What', mins: 5,
           tips: ['Khi thi, câu hỏi và ba câu trả lời Part 2 không in ra giấy. Bạn chỉ được nghe.'],
           pages: [
             { kind: 'tvideo', p: 'Câu hỏi Who, What', src: 'assets/toeic/be-who-what.mp4',
               segs: [
-                { id: 'w1', name: 'Who thì tìm người', note: 'Who hỏi người. Câu trả lời là tên người hoặc tên phòng ban.', from: 0, to: 23.16,
-                  ask: { kind: 'mc', p: 'Who ordered these desks?', opts: ['Câu A', 'Câu B', 'Câu C'], a: 1, ex: 'A. By Friday. B. The office manager. C. In the storage room. Who hỏi người nên chọn B.' }, goBy: ['w1a', 'w1b', 'w1c'] },
-                { id: 'w1a', name: 'By Friday trả lời cho When', note: 'By Friday là muộn nhất thứ Sáu, dùng để trả lời When. Who cần một người: The office manager.', from: 23.16, to: 32.48, next: 'w2' },
-                { id: 'w1b', name: 'Who trả lời bằng người', note: 'The office manager: quản lý văn phòng.', from: 32.48, to: 37.4, next: 'w2' },
-                { id: 'w1c', name: 'Câu này trả lời cho Where', note: 'In the storage room là nơi chốn, dùng để trả lời Where. Who cần một người: The office manager.', from: 37.4, to: 46.32, next: 'w2' },
-                { id: 'w2', name: 'What: nghe thêm từ thứ hai', note: 'What time hỏi giờ, What color hỏi màu, What do you think hỏi ý kiến.', from: 46.32, to: 60.76,
+                { id: 'w1', name: 'Who thì tìm người', note: 'Who hỏi người. Câu trả lời là tên người, chức danh hoặc phòng ban.', from: 0, to: 24.68,
+                  ask: { kind: 'mc', p: 'Bạn chọn câu trả lời nào?', opts: ['Câu A', 'Câu B', 'Câu C'], a: 1, ex: 'Who ordered these desks? A. By Friday. B. The office manager. C. In the storage room. Who hỏi người nên chọn B.' }, goBy: ['w1a', 'w1b', 'w1c'] },
+                { id: 'w1a', name: 'By Friday trả lời cho When', note: 'By Friday là muộn nhất thứ Sáu, dùng để trả lời When. Who cần một người: The office manager.', from: 24.68, to: 34, next: 'w2' },
+                { id: 'w1b', name: 'Who trả lời bằng người', note: 'The office manager: quản lý văn phòng.', from: 34, to: 38.92, next: 'w2' },
+                { id: 'w1c', name: 'Câu này trả lời cho Where', note: 'In the storage room là nơi chốn, dùng để trả lời Where. Who cần một người: The office manager.', from: 38.92, to: 47.84, next: 'w2' },
+                { id: 'w2', name: 'What: nghe thêm từ thứ hai', note: 'What time hỏi giờ, What color hỏi màu, What do you think hỏi ý kiến.', from: 47.84, to: 62.28,
                   ask: { kind: 'lm', p: 'Chọn câu trả lời cho mỗi câu hỏi. Có một câu thừa.', list: ['At nine thirty.', 'Dark blue.', 'It looks great.', 'By bus.'], items: [['What time does the store open?', 0], ['What color is the new sign?', 1], ['What do you think of the design?', 2]], ex: 'Hỏi giờ thì trả lời bằng giờ, hỏi màu thì trả lời bằng màu, hỏi ý kiến thì nhận xét. By bus trả lời cho How.' }, goOk: 'w2b', goNo: 'w2a' },
-                { id: 'w2a', name: 'Hỏi gì, trả lời nấy', note: 'What time: At nine thirty. What color: Dark blue. What do you think: It looks great.', from: 60.76, to: 69.04, next: 'w3' },
-                { id: 'w2b', name: 'Đúng cả ba câu', note: 'Bắt được hai từ đầu là gần như biết đáp án.', from: 69.04, to: 75.08, next: 'w3' },
-                { id: 'w3', name: 'Bẫy nghe giống nhau', note: 'Coi chừng từ nghe na ná nhau: copy và coffee.', from: 75.08, to: 90.56,
-                  ask: { kind: 'mc', p: 'What did you copy for the meeting?', opts: ['Câu A', 'Câu B', 'Câu C'], a: 0, ex: 'What did you copy hỏi thứ được sao: The sales report. Coffee chỉ nghe giống copy, còn In the meeting room là nơi chốn.' }, goBy: ['w3b', 'w3a', 'w3c'] },
-                { id: 'w3a', name: 'Coffee là bẫy âm', note: 'Coffee chỉ nghe giống copy, và câu hỏi What không trả lời bằng Yes.', from: 90.56, to: 100.32, next: 'w4' },
-                { id: 'w3b', name: 'Không dính bẫy', note: 'The sales report: báo cáo bán hàng.', from: 100.32, to: 105.24, next: 'w4' },
-                { id: 'w3c', name: 'In the meeting room trả lời cho Where', note: 'In the meeting room là nơi chốn. What did you copy hỏi thứ được sao: The sales report.', from: 105.24, to: 113.84, next: 'w4' },
-                { id: 'w4', name: 'Hai việc cần nhớ', note: 'Nghe hai từ đầu tiên. Hỏi Who, What mà đáp án bắt đầu bằng Yes hoặc No thì loại ngay.', from: 113.84, to: 0 }
+                { id: 'w2a', name: 'Hỏi gì, trả lời nấy', note: 'What time: At nine thirty. What color: Dark blue. What do you think: It looks great.', from: 62.28, to: 70.56, next: 'w3' },
+                { id: 'w2b', name: 'Đúng cả ba câu', note: 'Bắt được hai từ đầu là gần như biết đáp án.', from: 70.56, to: 76.6, next: 'w3' },
+                { id: 'w3', name: 'Bẫy nghe giống nhau', note: 'Coi chừng từ nghe na ná nhau: copy và coffee.', from: 76.6, to: 92.08,
+                  ask: { kind: 'mc', p: 'Bạn chọn câu trả lời nào?', opts: ['Câu A', 'Câu B', 'Câu C'], a: 0, ex: 'What did you copy for the meeting? Câu này hỏi thứ được sao: The sales report. Coffee chỉ nghe giống copy, còn In the meeting room là nơi chốn.' }, goBy: ['w3b', 'w3a', 'w3c'] },
+                { id: 'w3a', name: 'Coffee là bẫy âm', note: 'Coffee chỉ nghe giống copy, và câu hỏi What không trả lời bằng Yes.', from: 92.08, to: 101.84, next: 'w4' },
+                { id: 'w3b', name: 'Không dính bẫy', note: 'The sales report: báo cáo bán hàng.', from: 101.84, to: 106.76, next: 'w4' },
+                { id: 'w3c', name: 'In the meeting room trả lời cho Where', note: 'In the meeting room là nơi chốn. What did you copy hỏi thứ được sao: The sales report.', from: 106.76, to: 115.36, next: 'w4' },
+                { id: 'w4', name: 'Hai việc cần nhớ', note: 'Nghe hai từ đầu tiên. Hỏi Who, What mà đáp án bắt đầu bằng Yes hoặc No thì loại ngay.', from: 115.36, to: 0 }
               ],
               ex: 'Bắt hai từ đầu của câu hỏi, rồi loại đáp án trả lời cho câu hỏi khác.' }
           ] },
@@ -299,6 +301,7 @@
             { kind: 'mc', p: 'Nghe câu hỏi và ba câu trả lời, rồi chọn.', audio: 'Woman: What time does the last bus leave? Man: A. At a quarter to eleven. B. From the main station. C. No, I came by taxi.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 0, ex: 'What time hỏi giờ: At a quarter to eleven (10 giờ 45). Câu C bắt đầu bằng No nên loại ngay.' },
             { kind: 'mc', p: 'Nghe câu hỏi và ba câu trả lời, rồi chọn.', audio: 'Man: Who left this umbrella here? Woman: A. It will rain tonight. B. On the left side. C. I think it belongs to Peter.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 2, ex: 'It belongs to Peter: của Peter, nên Peter để lại. Câu A đánh lừa bằng rain, câu B lặp lại từ left với nghĩa khác (bên trái).' },
             { kind: 'mc', p: 'Nghe câu hỏi và ba câu trả lời, rồi chọn.', audio: 'Woman: What is the problem with the copier? Man: A. A cup of coffee, please. B. The paper keeps getting stuck. C. Yes, on the second floor.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 1, ex: 'Hỏi máy photocopy bị gì: The paper keeps getting stuck (giấy cứ bị kẹt). Câu A dùng coffee, nghe gần giống copier.' },
+            { kind: 'mc', p: 'Nghe câu hỏi và ba câu trả lời, rồi chọn.', audio: 'Man: Who is in charge of the budget this year? Woman: A. About two thousand dollars. B. It hasn\'t been decided yet. C. In the finance office.', opts: ['Câu A', 'Câu B', 'Câu C'], a: 1, ex: 'Hỏi Who nhưng câu đáp đúng không cần là tên người: It hasn\'t been decided yet (chưa quyết định). Câu A là số tiền, câu C là nơi chốn.' },
             { kind: 'cat', p: 'Câu trả lời này đi với câu hỏi nào?', groups: [['Who', ['My assistant did.', 'The IT team.']], ['What time', ['At noon.', 'Half past six.']], ['Where', ['Next to the lobby.', 'On the top floor.']]], ex: 'Who: người, phòng ban. What time: giờ. Where: nơi chốn.' },
             { kind: 'tb', look: 'table', p: 'Nghe tin nhắn rồi điền bảng, mỗi ô một từ hoặc một giờ', audio: 'Hi, this is Laura from the design team. The client wants to change the color of the logo to green. Can you meet me at two o\'clock to talk about it?', title: 'Phone message', head: ['Question', 'Answer'], rows: [['Who called?', '{{1}}'], ['What color does the client want?', '{{2}}'], ['What time is the meeting?', '{{3}}']], blanks: [['Laura', ['laura'], []], ['green', [], []], ['2:00', ['two', "two o'clock", '2', '2 pm', '2 p.m.', '2:00 p.m.', '14:00', '2h', '2 giờ'], []]], ex: 'This is Laura; change the color to green; meet me at two o\'clock.' }
           ] }

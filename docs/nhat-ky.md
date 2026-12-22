@@ -7,7 +7,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 - **Cách bán:** app chỉ bán theo mục tiêu và số tháng (1 đến 12, thanh kéo). Khóa con gọi là chặng. Bỏ bảng lộ trình, tên Fast Track, Cấp tốc, Trọn bộ. Chuyển khoản QR, nhân viên bấm đã nhận tiền thì khóa mở. `docs/luong/ban-khoa.md`.
 - **Phần khách:** hai khu Tư vấn lộ trình và Trải nghiệm, màn mở đầu quay từ app thật, kiểm tra đầu vào ngẫu nhiên, Dùng thử như học viên. docs/02 các mục 22/12.
 - **Màn học:** thu gọn trên điện thoại, đếm theo câu, mẹo không lộ đáp án, có chỗ soạn bài trước khi nói (docs/13), chấm từng phần.
-- **TOEIC:** học bằng video tương tác, ba bé giảng 9 buổi mẫu ở đủ bốn chặng, đề thi thử số 1 đủ 200 câu. `docs/luong/hoc-toeic.md`.
+- **TOEIC:** học bằng video tương tác, ba bé giảng 9 buổi mẫu ở đủ bốn chặng, đề thi thử số 1 đủ 200 câu. `docs/luong/hoc-toeic.md`. Đêm 22/12 sửa thêm theo ba vòng chấm: khung video không giãn, buổi demo có nhãn, Part 7 thêm câu suy luận, file nghe Part 3, 4 đọc cả câu hỏi và chừa giờ như băng thi.
 - **Nội dung:** năm khóa và 32 đề luyện lấy từ OLMS, công cụ tự lấy mỗi sáng (chờ điền tài khoản vào GitHub). docs/06.
 - **Trợ lý bé**, thư viện kiến thức. `docs/luong/tro-ly-be.md`.
 - **Tài khoản** đồng bộ giữa các máy qua Google Sheet (bản tạm).

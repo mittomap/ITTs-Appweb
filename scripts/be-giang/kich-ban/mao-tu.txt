@@ -15,7 +15,9 @@ hình: 🖨️
 + Is {k:the} printer fast?
 đào vui: Giờ cả hai đã biết máy nào rồi, nên dùng [[the.]]
 + {k:an} office, {k:an} email
-đào: Từ bắt đầu bằng nguyên âm thì đổi [[a]] thành [[an,]] như [[an office, an email.]]
+đào: Từ nào đọc lên mở đầu bằng nguyên âm thì đổi [[a]] thành [[an,]] như [[an office, an email.]]
++ {k:an} hour, {k:a} uniform
+đào: Mình nghe âm, không nhìn chữ: [[an hour,]] nhưng [[a uniform.]]
 đào nghĩ: Bạn chọn từ cho hai ô nhé.
 
 == e2 | Xem lại: a hay an? | no | Có ô chưa đúng

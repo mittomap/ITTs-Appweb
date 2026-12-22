@@ -208,9 +208,9 @@ bảng: Tự hỏi ba câu
 hình: 🙋
 cam: Trước khi chọn đáp án, bạn tự hỏi ba câu.
 + ___ + danh từ: {a:tính từ}
-cam: Một. Ngay sau chỗ trống có danh từ không? Có thì chọn tính từ.
+cam: Một. Ngay sau chỗ trống có danh từ không? Có thì thường là tính từ.
 + the, a, an + ___: {n:danh từ}
 cam: Hai. Phía trước là [[the, a, an,]] mà phía sau không có danh từ, thì chọn danh từ.
-+ Làm thế nào: {r:trạng từ}
-cam: Ba. Từ này cho biết việc được làm như thế nào? Đó là trạng từ.
++ Làm thế nào, hoặc trước tính từ: {r:trạng từ}
+cam: Ba. Từ này cho biết việc được làm như thế nào, hoặc đứng ngay trước một tính từ như [[highly successful?]] Đó là trạng từ.
 cam chào: Vậy là xong phần một. Hẹn gặp bạn ở phần sau nhé!

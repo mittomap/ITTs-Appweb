@@ -25,7 +25,7 @@ dâu vui: Hết giấy in, nói cách khác là: [[Some supplies have run out.]]
 == p1b | Paper thành supplies | ok | Bạn chọn câu B
 bảng: Paper thành supplies
 + {k:printer paper} → {k:supplies}
-dâu mừng: Được đấy! [[Printer paper]] được gọi chung là [[supplies,]] tức là đồ dùng văn phòng.
+dâu mừng: Được đó! [[Printer paper]] được gọi chung là [[supplies,]] tức là đồ dùng văn phòng.
 + {k:out of} → {k:run out}
 dâu vui: Còn [[out of]] đổi thành [[run out.]]
 

@@ -23,7 +23,7 @@ const timBo = () => {
   const hien = (e) => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 8 && r.height > 8 && c.visibility !== 'hidden' && +c.opacity > 0.2; };
   const chon = (e) => /(^| )(on|sel|active|cur)( |$)/.test(typeof e.className === 'string' ? e.className : '') || ['aria-selected', 'aria-pressed', 'aria-checked', 'aria-current'].some((a) => e.getAttribute(a) && e.getAttribute(a) !== 'false') || !!e.querySelector(':scope > input:checked');
   document.querySelectorAll('[data-bc]').forEach((e) => { e.removeAttribute('data-bc'); }); const out = [];
-  const ngoai = 'nav,header,footer,aside,.tabbar,.side,.topbar,.dlg-back,#buddy,.bd-chip,[data-hub],.rd,.cd-path,.squares' /* .rd, .cd-path, .squares: bấm là sang bài khác, không phải lựa chọn */;
+  const ngoai = 'nav,header,footer,aside,.tabbar,.side,.topbar,.dlg-back,#buddy,.bd-chip,[data-hub],.rd,.cd-path,.squares,.tv-top' /* .tv-top: nút điều khiển video; .rd, .cd-path, .squares: bấm là sang bài khác, không phải lựa chọn */;
   for (const k of document.querySelectorAll('body *')) {
     const c = [...k.children].flatMap((x) => (x.matches('button,a,label,[role=tab],[role=radio]') ? [x] : x.children.length === 1 && x.firstElementChild.matches('button,a,label') ? [x.firstElementChild] : [])).filter(hien);
     if (c.length < 2 || c.length > 14 || k.closest(ngoai)) continue; const on = c.filter(chon); if (on.length !== 1) continue;
