@@ -53,7 +53,7 @@
     fill: () => ({ kind: 'fill', instr: 'Điền vào chỗ trống.', p: 'Hoàn thành câu', s: '', blanks: [], ex: '' }),
     open: () => ({ kind: 'open', instr: 'Gõ câu trả lời.', p: '', a: '', acc: [], ex: '' }),
     order: () => ({ kind: 'order', instr: 'Bấm các ô chữ theo đúng thứ tự để tạo câu.', p: 'Sắp xếp thành câu đúng', bank: [], a: '', dist: [], ex: '' }),
-    passage: () => ({ kind: 'passage', instr: 'Đọc bài rồi trả lời các câu hỏi.', p: 'Đọc bài rồi trả lời các câu hỏi', title: '', text: [''], qs: [{ kind: 'mc', p: '', opts: ['', '', ''], a: 0, ex: '' }], ex: '' }),
+    passage: () => ({ kind: 'passage', instr: 'Bạn đọc bài rồi trả lời các câu hỏi.', p: 'Đọc bài rồi trả lời các câu hỏi', title: '', text: [''], qs: [{ kind: 'mc', p: '', opts: ['', '', ''], a: 0, ex: '' }], ex: '' }),
     dd: () => ({ kind: 'dd', instr: 'Chọn từ đúng cho mỗi ô.', p: 'Hoàn thành câu', s: '', blanks: [], ex: '' }),
     hot: () => ({ kind: 'hot', instr: 'Chạm vào từ đúng yêu cầu.', p: 'Chạm vào từ sai ngữ pháp', s: '', ex: '' }),
     cat: () => ({ kind: 'cat', instr: 'Bấm thẻ rồi bấm nhóm để xếp.', p: 'Xếp mỗi từ vào đúng nhóm', groups: [['', []], ['', []]], ex: '' }),
@@ -1274,4 +1274,5 @@
     }
   };
   if (/^#\/soan(\/|$)/.test(location.hash) || (EMBED && !/^#\/./.test(location.hash))) { if (EMBED && !/^#\/./.test(location.hash)) location.hash = '#/soan/khoa-hoc'; M.rerender(); }
+  else if (M.route && /^(dash|courses)/.test(M.route() || '')) M.rerender(); /* admin.js vẽ lần đầu trước khi file này chạy: trang khóa ghi "0 buổi đã có nội dung" dù đã soạn đủ */
 })(window.App);

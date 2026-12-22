@@ -3,6 +3,10 @@
 Mỗi tính năng ghi: **mô tả**, **file chính**, **dữ liệu** (lưu ở đâu), **giới hạn hiện tại**.
 `S` là đối tượng tiến độ học trong `localStorage['itts-app-v1']` (xem `src/js/store.js`). Bảng đầy đủ các khóa lưu trữ ở [Mô tả vận hành › Cấu trúc dữ liệu](03-mo-ta-van-hanh.md#8-cấu-trúc-dữ-liệu-localstorage).
 
+## Viết lại câu chữ toàn app, web (22/12/2026)
+
+Anh: "đọc nhiều chỗ ghê thật sự". Đã viết lại chữ học viên, khách, popup, thông báo, tour, Sổ tay, mô tả trong trang quản trị; quy tắc và bảng câu cũ / câu mới ở `docs/12-cach-viet-cau-chu.md`. Bản nháp còn chữ mặc định cũ tự đổi (`src/js/data/chu-cu.js`), chữ đã tự sửa giữ nguyên. Số phút bài kiểm tra đầu vào lấy một chỗ: `GOAL.test.minutes` (5 phút cho 10 câu). Early bird: bỏ vế câu có giá trống không còn làm hỏng dấu phẩy của câu khác (`A.ebDrop`).
+
 ## Mục lục
 
 **Học viên**
@@ -58,6 +62,11 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Luyện tập:** xem lại bài đã nộp (`…/ket-qua`); giữ kỳ thi đang chọn giữa Luyện tập, Thi thử, Tiến độ. Bài trong buổi thoát giữa chừng không mất câu đã làm.
 - **Điện thoại:** thanh dưới có "Thêm"; dấu hỏi mở bảng trợ giúp.
 - **Admin:** "Đang chờ xử lý" đầu Tổng quan, Đơn chuyển khoản nằm ở Việc cần xử lý, tìm theo tên, số điện thoại, mã đơn, giá tháng ở đầu Bảng giá, nút "Xuất bản n" ở mọi trang. **Cổng Mentor:** gọn trên điện thoại.
+- **Màn hai cột** (docs/10 mục 44): bài đọc dính theo khi cuộn ở buổi học, Luyện tập, Thi thử, xem lại bài; điện thoại có thẻ Bài đọc / Câu hỏi nhớ chỗ (`rl.js`, `app.css`).
+- **Đăng ký thi, Phản ánh** (docs/10 mục 43): lưu trên máy rồi mở Zalo kèm tóm tắt (`A.zaloGo`, không kèm số CCCD, ảnh). Hồ sơ mới có trạng thái `new` "Chờ bạn gửi"; quản trị đổi sang "Đã nhận hồ sơ" khi nhận Zalo.
+- **Luyện tập không bấm giờ:** bài làm dở lưu `localStorage itts-exam-<đề>-l` theo tài khoản (`A.practiceDraft`), thẻ đề ghi "Đang làm n/N", nút Làm tiếp. Có bộ đếm thì chỉ giữ trong tab.
+- **Sổ câu sai Luyện tập, Thi thử:** ẩn đáp án tới khi bấm Xem đáp án. **Thi thử:** bảng cấu trúc đề gập lại. **Nhắc hết hạn:** từ 14 ngày cuối.
+- **Tài khoản thử:** cặp "tài khoản / mật khẩu" trong `UI_TEXT.loginHint` là nút bấm vào luôn; để trống ô này trong admin là tắt (phải tắt trước khi bán thật).
 - **Giới hạn:** nút Xuất bản vẫn tải file, người quản trị tự chép lên (docs/04). Đếm đơn chờ cần máy chủ đơn đã kết nối.
 
 ### 1. Khóa học, buổi, phần
@@ -1053,7 +1062,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Nguồn và bảng đối chiếu: [chinh-sach-khoa-hoc.md](chinh-sach-khoa-hoc.md).
 
 ### Sửa sau vòng audit toàn diện 17/12/2026
-- Nút Học tiếp (Trang chủ, thẻ Tiếp tục học): khi không còn buổi nào vừa mở vừa chưa xong (vd xong Buổi 1 nhưng chưa đạt để mở Buổi 2) thì về buổi đã mở xa nhất, không nhảy tới buổi cuối khóa (`nextSession`, `views/pages.js`).
+- Nút Học tiếp (Trang chủ, thẻ Tiếp tục học): tới buổi đầu tiên chưa học xong (`nextSession`, `views/pages.js`). Học xong một buổi (kể cả điểm dưới mốc) là buổi sau mở luôn, từ 22/12/2026; trước đó Trang chủ kẹt mãi ở buổi cũ.
 - Thẻ buổi ở trang khóa có thêm trạng thái "Đã học xong · x% đúng" (đã bấm Hoàn thành nhưng chưa đạt mức mở buổi sau), nút "Ôn lại"; bỏ viền màu `.sess.doing/.passed` theo docs/10.
 - Bấm buổi đang khóa ở khóa chưa mua / hết hạn (ngoài buổi học thử): đi thẳng trang mở khóa của buổi, không hiện câu "Bạn đã mua khóa nên vẫn mở được" (`A.sessionOpen`).
 - Hồ sơ: "Mục tiêu <kỳ thi của khóa đang học> <bậc>" thay cho "Mục tiêu VSTEP" viết cứng.
@@ -1107,7 +1116,7 @@ Anh: "vẫn phải hiện đủ khoá, mà đổi trạng thái thành đã sở
   - **Nút tư vấn mở Zalo kèm tóm tắt** (`A.zaloAsk` → `A.zaloGo` của trang bán): tóm tắt chia "Mình đã chọn:" (chỉ điều khách đã tự bấm) và "App gợi ý:" (các chặng, số tuần).
   - Mọi chữ: admin › Chữ trên app (`gf*`, `gx*`, `gt*`, `gNav*`, `zs*`); ảnh app thật: khóa `gxImg_<tên>` (đường dẫn ảnh; mặc định `assets/gioi-thieu/*.webp` là ảnh điện thoại cắt cận 480×620, đọc được chữ, không dùng ảnh máy tính thu nhỏ). Màn đầu có lời chào `gxHello` trên câu 1; các dải nổi bật dùng nền giấy ấm `--gxP`, không nền tối. Bài kiểm tự động trong `smoke-test.js` (khách): khung riêng 3 mục, mở lại tiếp đúng câu, bài kiểm tra tại chỗ, số tuần kết quả = tổng chặng = công thức, tóm tắt Zalo, nút + tháng, Trải nghiệm, Học phí, không lộ `{biến}`.
   - **Quay lại (anh báo 22/12/2026):** mỗi câu là một mục lịch sử (`history.pushState({gx})`, `popstate` trong `mount`), nên nút Back trình duyệt, vuốt back trên điện thoại lùi đúng một câu, không thoát trang; vạch tiến độ đã qua và thẻ đã chọn (có bút chì) bấm về đúng câu; câu cũ vẫn đánh dấu đáp án, chọn lại thì sang câu kế (không nhảy qua các câu đã trả lời). Khung xem trước bên phải chỉ hiện các chặng tới đầu ra (đầu ra B1 không hiện B1 → B2). Thanh trên khách (máy tính, máy tính bảng): 3 mục chính giữa cả thanh, logo và nhóm nút thẳng mép nội dung 1200px. Trải nghiệm: ô Đề Tổng hợp (đề `mixed` khách làm được, `A.tryCount(kỳ thi)` cho số đề luyện, thi thử theo từng kỳ thi; TOEIC chưa có đề thi thử thì ẩn ô Thi thử).
-  - **Màn mở đầu (`openView` trong guest.js, docs/10 mục 42):** mở app (phiên mới) luôn vào màn này: tiêu đề "Vào là học luôn, có bạn đồng hành bên cạnh", bé lớn chào bằng câu `hi` của bé, chọn bé (`A.buddyChips('stage')`, nền đổi theo `--bac`), một câu thật theo kỳ thi (VSTEP, APTIS, TOEIC; chữ `gxOpenQ_/O_/A_/Why_<KỲTHI>`), trả lời xong bé phản hồi và mời Học thử Buổi 1 (nút chính) hoặc Tìm lộ trình trong 1 phút. Lối đi thẳng: Tìm lộ trình, Xem học phí, Vào Trải nghiệm. Đã trả lời dở thì có nút Xem tiếp lộ trình của bạn (xem lại nếu đã đủ). Back từ câu 1 về màn mở đầu. Mỗi câu tư vấn có lời dẫn của bé (`gxBe_<bước>`). Bỏ dải ảnh "Một giờ học trên app" ở màn đầu.
+  - **Màn mở đầu (`openView` trong guest.js, docs/10 mục 44):** mở app (phiên mới) luôn vào màn này: tiêu đề "Vào là học luôn, có bạn đồng hành bên cạnh", bé lớn chào bằng câu `hi` của bé, chọn bé (`A.buddyChips('stage')`, nền đổi theo `--bac`), một câu thật theo kỳ thi (VSTEP, APTIS, TOEIC; chữ `gxOpenQ_/O_/A_/Why_<KỲTHI>`), trả lời xong bé phản hồi và mời Học thử Buổi 1 (nút chính) hoặc Tìm lộ trình trong 1 phút. Lối đi thẳng: Tìm lộ trình, Xem học phí, Vào Trải nghiệm. Đã trả lời dở thì có nút Xem tiếp lộ trình của bạn (xem lại nếu đã đủ). Back từ câu 1 về màn mở đầu. Mỗi câu tư vấn có lời dẫn của bé (`gxBe_<bước>`). Bỏ dải ảnh "Một giờ học trên app" ở màn đầu.
   - **Không kẹt trong tư vấn (anh 22/12/2026: "luôn bị kẹt ở đó, ko thể nào ra lại trang chủ"):** trang chủ khách `#/` luôn là màn mở đầu (tải lại, mở lại app không tự nhảy vào câu đang dở); tư vấn có đường dẫn riêng `#/tu-van` (`A.views.guestFind('ask')`, mục Tư vấn lộ trình trên thanh trên trỏ vào đây; link cũ `#/kiem-tra-dau-vao/<kỳ thi>` chuyển sang `#/tu-van`). Logo về trang chủ ở mọi màn khách, tư vấn có nút Về trang chủ (giữ câu trả lời), Back ở câu 1 về trang chủ; trang chủ có Xem tiếp lộ trình của bạn và Làm lại từ đầu khi đã trả lời. `smoke-test.js` kiểm lối về trang chủ ở mọi màn khách (bài học, đề luyện: nút thoát về trang khóa / Luyện tập).
   - **Màn kết quả cân lại (anh 22/12/2026):** cột trái gồm thẻ lộ trình và 2 lối tiếp (Thử thêm đề, Tạo tài khoản) nên hai cột cao gần bằng nhau; cột phải bớt chữ nhỏ (bỏ dòng Miễn phí dưới nút, nhãn Học phí nằm cùng hàng nút −/+, câu gợi ý số tháng và ngày hết hạn ngắn lại, ghi chú chỉ còn Chưa gồm lệ phí thi).
 
@@ -1200,3 +1209,11 @@ Anh yêu cầu rà toàn bộ xem chỗ nào còn theo cách cũ. Phần học c
 - Bấm bé ở góc dưới mở khung chat: trả lời về khóa, học phí, cách học, hạn gói của chính học viên, cách dùng app. Khách cũng dùng được. Có câu gợi ý theo trang, nút dẫn đúng chỗ, "Chưa đúng ý?" và Nhắn tư vấn viên (Zalo kèm câu vừa hỏi).
 - Không dùng AI, API: câu trả lời lấy từ Thư viện kiến thức trợ lý và dữ liệu đang chạy. Không chắc thì đưa câu để chọn hoặc chuyển người.
 - Admin › Trải nghiệm học viên › Thư viện kiến thức trợ lý: thử hỏi, thêm, sửa, tắt câu, nhập Excel, xử lý câu bé chưa trả lời được. Luật, file, dữ liệu: `docs/luong/tro-ly-be.md`.
+
+## Kiểm logic toàn app (22/12/2026)
+
+- **Tiến độ khóa** là số buổi học xong trên tổng số buổi, một hàm `A.courseProgress` (`views/pages.js`) cho Trang chủ, Khóa học, trang khóa, Tiến độ, Mentor. Trước đó Trang chủ và trang khóa tính theo % câu đúng nên ghi 16% cạnh "3/27 buổi" (11%).
+- **Lộ trình đến ngày thi** (`views/plan.js` `legs`) tính mọi chặng đã mua từ chặng đang học tới đầu ra đã chọn. Trước đó mục tiêu B2 mà chỉ đếm 24 buổi của chặng B1.
+- **Người chỉ học TOEIC**: Sổ câu sai mở đúng khóa TOEIC, không thấy mục Đăng ký thi VSTEP, APTIS (`A.examRegFor`; đã có hồ sơ thì vẫn thấy).
+- **Admin**: Tổng quan đếm buổi, câu của mọi khóa (trước chỉ VSTEP B1); trang từng khóa không còn ghi "0 buổi đã có nội dung" khi mở thẳng bằng link.
+- **Gộp main không còn làm rơi file**: `scripts/kiem-the-script.js` (build.sh gọi) thêm lại thẻ `<script>` bị rơi trong `admin.html`, dừng build khi `dev.html` thiếu.

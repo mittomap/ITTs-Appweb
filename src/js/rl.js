@@ -86,14 +86,14 @@
     const mood = p >= 0.9 ? 'win' : p >= 0.7 ? 'happy' : p >= 0.5 ? 'think' : 'sad';
     const head = p >= 0.9 ? `Xuất sắc! Đúng ${o.right}/${o.total} ${u}.` : p >= 0.7 ? `Làm tốt lắm, đúng ${o.right}/${o.total} ${u}.` : p >= 0.5 ? `Đúng ${o.right}/${o.total} ${u}, gần tới rồi.` : `Mới đúng ${o.right}/${o.total} ${u}, mình cùng xem lại nha.`;
     const tail = !wrong ? `Không sai ${u} nào, giữ phong độ này nhé!`
-      : (o.skip ? `Có ${o.skip} ${u} bỏ trống, lần sau nhớ làm hết, đừng để trống nhé. ` : '') + (o.weak ? `Câu sai nhiều nhất ở dạng ${o.weak}. ` : o.where ? `Sai nhiều nhất ở ${o.where}. ` : '') + 'Bấm số câu màu đỏ trên thanh để xem lời giải thích và đoạn chứa đáp án.';
+      : (o.skip ? `Có ${o.skip} ${u} bỏ trống, lần sau nhớ làm hết, đừng để trống nhé. ` : '') + (o.weak ? `Câu sai nhiều nhất ở dạng ${o.weak}. ` : o.where ? `Sai nhiều nhất ở ${o.where}. ` : '') + 'Bạn bấm số câu màu đỏ trên thanh để xem giải thích và đoạn chứa đáp án.';
     return `<div class="bd-say rl-say">${A.cam(mood, 56)}<p>${A.buddyName()}: <b>${esc(head)}</b> ${esc(tail)}</p></div>`;
   };
   /* Giải thích từng câu (thi thử): cùng kiểu với lời giải ở Luyện tập */
   rl.explain = (ok, letter, ex, blank, extra) => `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? `${icon.check(18)} Chính xác: <b>${esc(letter)}</b>` : `${icon.x(18)} ${blank ? 'Bỏ trống. ' : ''}Đáp án đúng: <b>${esc(letter)}</b>`}</div>${ex ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${esc(ex)}</p></div>` : ''}${extra || ''}</div>`;
 
   /* ---------- Tương tác (dùng chung, không cần màn hình tự xử lý) ---------- */
-  const mobile = () => innerWidth <= 900;
+  const mobile = (w) => { const t = w && w.querySelector('.rl-tabs'); return t ? getComputedStyle(t).display !== 'none' : innerWidth <= 900; }; /* đang hiện một trong hai cột (thẻ Bài đọc / Câu hỏi) */
   function apply(wrap) {
     const s = st(wrap.dataset.rlwrap);
     wrap.querySelectorAll('[data-rlpass] [data-para]').forEach((p) => p.classList.toggle('rl-hi', s.p.includes(+p.dataset.para)));
@@ -103,14 +103,14 @@
   function scrollPass(wrap, smooth) {
     const s = st(wrap.dataset.rlwrap), p = s.p.length && wrap.querySelector(`[data-rlpass] [data-para="${s.p[0]}"]`); if (!p) return;
     const box = p.closest('[data-rlpass]');
-    if (mobile()) { p.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' }); return; }
+    if (mobile(wrap)) { p.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' }); return; }
     if (box.scrollHeight > box.clientHeight + 4) { const d = (p.getBoundingClientRect().top - box.getBoundingClientRect().top) / (A.zf ? A.zf() : 1) - 12; box.scrollBy({ top: d, behavior: smooth ? 'smooth' : 'auto' }); }
   }
   function pick(el) {
     const wrap = el.closest('[data-rlwrap]'); if (!wrap) return null;
     const s = st(wrap.dataset.rlwrap), same = String(s.q) === el.dataset.rlq;
     s.q = el.dataset.rlq; s.p = el.dataset.rlp != null ? (el.dataset.rlp ? el.dataset.rlp.split(',').map(Number) : []) : [];
-    apply(wrap); if (!same && !mobile()) scrollPass(wrap, true);
+    apply(wrap); if (!same && !mobile(wrap)) scrollPass(wrap, true);
     return wrap;
   }
   function setTab(wrap, t) {
@@ -119,11 +119,11 @@
   }
   rl.jump = (wrap, i) => {
     const el = wrap && wrap.querySelector(`[data-rlq="${i}"]`); if (!el) return;
-    if (mobile()) setTab(wrap, 'q');
+    if (mobile(wrap)) setTab(wrap, 'q');
     pick(el); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true });
   };
   /* Thanh số câu, tab Bài đọc / Câu hỏi dính ngay dưới thanh đầu bài (cao thấp tùy màn hình) */
-  let raf = 0; const topVar = () => { raf = 0; const b = document.querySelector('.exam-bar'); if (b) document.documentElement.style.setProperty('--rl-top', b.offsetHeight + 'px'); };
+  let raf = 0; const topVar = () => { raf = 0; const b = document.querySelector('.exam-bar') || document.querySelector('.l-top'); if (b) document.documentElement.style.setProperty('--rl-top', b.offsetHeight + 'px'); };
   ['scroll', 'resize'].forEach((ev) => addEventListener(ev, () => { if (!raf) raf = requestAnimationFrame(topVar); }, { passive: true }));
   addEventListener('hashchange', () => setTimeout(topVar, 60)); setTimeout(topVar, 300);
   document.addEventListener('focusin', (e) => { const el = e.target.closest && e.target.closest('[data-rlq]'); if (el) pick(el); });
@@ -131,9 +131,9 @@
     const t = e.target.closest && e.target.closest('[data-rltab],[data-rlgo],[data-rlnav],[data-rlq]'); if (!t) return;
     const wrap = t.closest('[data-rlwrap]'); if (!wrap) return;
     topVar();
-    if (t.dataset.rltab) { setTab(wrap, t.dataset.rltab); const top = wrap.getBoundingClientRect().top; if (top < 0) wrap.scrollIntoView({ block: 'start' }); return; }
+    if (t.dataset.rltab) { const s = st(wrap.dataset.rlwrap), to = t.dataset.rltab; if (to === s.tab) return; const y = s.tab === 'q' ? s.y2 : s.y; s[s.tab === 'q' ? 'y' : 'y2'] = scrollY; setTab(wrap, to); if (y != null) { scrollTo(0, y); return; } /* mỗi thẻ nhớ chỗ đang xem, mở bài đọc rồi quay lại đúng câu đang làm */ const top = wrap.getBoundingClientRect().top; if (top < 0) wrap.scrollIntoView({ block: 'start' }); return; }
     if (t.dataset.rlnav != null) { rl.jump(wrap, t.dataset.rlnav); return; }
-    if (t.dataset.rlgo != null) { const q = t.closest('[data-rlq]'); if (q) pick(q); if (mobile()) setTab(wrap, 'p'); scrollPass(wrap, true); return; }
+    if (t.dataset.rlgo != null) { const q = t.closest('[data-rlq]'); if (q) pick(q); if (mobile(wrap)) { const s = st(wrap.dataset.rlwrap); s.y = scrollY; setTab(wrap, 'p'); } scrollPass(wrap, true); return; }
     pick(t);
   });
 })(window.App);

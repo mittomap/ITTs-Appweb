@@ -26,7 +26,7 @@ module.exports = {
   'hoc-mot-buoi': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4', click: RE }),
   'dang-hoat-dong': dm({ route: '#/khoa-hoc/vstep-b1/buoi-1/phan-1', click: RE }),
   'het-phan': dm({ route: '#/khoa-hoc/vstep-b1/buoi-4' }),
-  'so-tay-buoi': dm({ route: '#/khoa-hoc/vstep-b1/buoi-1', click: '[data-tour-at="lesson-notes"]' }),
+  'so-tay-buoi': dm({ route: '#/khoa-hoc/vstep-b1/buoi-1', click: '.l-notes:not(.l-wrong)' }),
   'luyen-nhanh': [...dm({ route: '#/luyen-tap/luyen-nhanh' }), ...dm({ route: '#/luyen-tap/luyen-nhanh', click: 'button:has-text("Bắt đầu")' })],
   'de-luyen': [...dm({ route: '#/luyen-tap/doc/de-4' }), ...dm({ route: '#/luyen-tap/doc/de-4', click: 'button:has-text("Bắt đầu")' })],
   'tu-vung': [...dm({ route: '#/module/tu-vung' }), ...dm({ route: '#/module/tu-vung/so-tay' })],

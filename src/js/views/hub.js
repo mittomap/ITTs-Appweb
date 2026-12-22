@@ -36,7 +36,7 @@
       const row = (r, right, ic) => `<button type="button" class="hb-row" data-hbhw="${esc(r.S.id)}"><span class="hw-ic" aria-hidden="true">${ic}</span><span class="hb-tx"><b>${esc(r.t.name)}</b><small>${where(r)}</small></span>${right}${icon.next(16)}</button>`;
       const sec = (t, L) => (L.length ? `<section class="stack hb-g"><h3 class="pg-h3">${t} <small class="muted">${L.length}</small></h3><div class="hb-l">${L.join('')}</div></section>` : '');
       const score = (x) => (x && x.gat && x.sc != null ? `<b class="hb-sc">${esc(A.hw.num(x.sc))}/${esc(A.hw.num(x.max))}</b>` : '');
-      if (!R.tasks.length && !R.docs.length) return `<div class="card empty">${A.cam('happy', 72)}<p class="muted">${T('hbHwNone')}</p><a class="btn b-r" href="${A.heroCta().href}">${esc(A.heroCta().btn)}</a></div>`;
+      if (!R.tasks.length && !R.docs.length) return `${A.pageHead({ lead: '', title: T('hbHwT') })}<div class="card empty">${A.cam('happy', 72)}<p class="muted">${T('hbHwNone')}</p><a class="btn b-r" href="${A.heroCta().href}">${esc(A.heroCta().btn)}</a></div>`;
       return `${A.pageHead({ mood: 'happy', title: T('hbHwT'), sub: T('hbHwS') })}<div class="card pad stack">
         ${G.map((g, i) => sec(T(GN[i]), R.tasks.filter((r) => g.includes(r.st[0])).sort((a, b) => g.indexOf(a.st[0]) - g.indexOf(b.st[0])).map((r) => row(r, score(r.x) || A.hw.tag(r.st), icon.pen(18))))).join('')}
         ${sec(esc(A.hw.tx('docs')), R.docs.map((r) => row(r, A.hw.tag(r.x ? ['', 'grn', A.hw.tx('docGot')] : ['', 'amb', A.hw.tx('docTodo')]), icon.book(18))))}</div>`;
@@ -60,6 +60,6 @@
       .then((v) => { if (v === 'tour') A.tour(); else if (v === 'be') A.assistOpen(); else if (v === 'zalo') A.zaloGo(A.uiTx('hbZaloTopic'), [A.uiTx('hbZaloPage', { trang: ttl })]); }); };
   A.moreSheet = () => { const W = wrongTop(), H = A.hwSum(), M = !(A.MENTOR_ROOM && A.MENTOR_ROOM.on === false), n = (x) => (x ? `<i class="ws-badge">${x}</i>` : '');
     return sheet(T('hbMore'), [H.any ? item('#/bai-giao', icon.pen(18), T('hbHwT') + n(H.todo), hwText(H)) : '', item(W.url, icon.redo(18), T('hbWrongT') + n(W.n), T('hbWrongS')), item('#/tien-do', icon.chart(18), T('hbProg'), T('hbProgS')), M ? item('#/hoi-mentor', icon.mentor(18), T('hbHelpMentor'), T('hbHelpMentorS')) : '',
-      item('#/module', icon.grid(18), T('hbMod'), T('hbModS')), item('#/dang-ky-thi', icon.reg(18), T('hbReg'), T('hbRegS')), item('#/ho-so', icon.user(18), T('hbProf'), T('hbProfS')), item('', icon.help ? icon.help(18) : icon.guide(18), T('hbHelpT'), T('hbHelpS'), 'help')]).then((v) => { if (v === 'help') A.helpSheet(); }); };
+      item('#/module', icon.grid(18), T('hbMod'), T('hbModS')), !A.examRegFor || A.examRegFor() ? item('#/dang-ky-thi', icon.reg(18), T('hbReg'), T('hbRegS')) : '', item('#/ho-so', icon.user(18), T('hbProf'), T('hbProfS')), item('', icon.help ? icon.help(18) : icon.guide(18), T('hbHelpT'), T('hbHelpS'), 'help')]).then((v) => { if (v === 'help') A.helpSheet(); }); };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-hub]'); if (!b) return; e.preventDefault(); e.stopPropagation(); A[b.dataset.hub === 'more' ? 'moreSheet' : 'helpSheet'](); }, true);
 })(window.App);

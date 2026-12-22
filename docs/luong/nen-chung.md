@@ -17,7 +17,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `src/js/views/*.js` | Từng trang học viên (bảng Trang bên dưới + file từng luồng) |
 | `src/js/data/*.js` | Nội dung và cài đặt (bảng Dữ liệu bên dưới + file từng luồng) |
 | `src/admin/` | `admin.js` (menu `SECTIONS`, mọi trang quản trị, Cổng Mentor), `studio.js` + `studio.css` (trình soạn `#/soan/...`), `import-parse.js` (tách Word/Excel/văn bản), `admin.css`, `guard.js` (chống trang trắng), `flag*.js` |
-| `scripts/` | `build.sh`, `split-sessions.js` (build gọi), test Playwright (`smoke-test.js`, `url-test.js`, `mentor-e2e.js` (buổi Mentor hai phía, máy chủ giả + Zoom giả, docs/11 mục 5), `rl-test.js`, `pace-test.js`, `muc-tieu-test.js` (mục tiêu lúc mua đi theo vào phần học), `filter-jump-test.js`, `cover*-test.js`, `float-audit.js`), `check-sessions.js`, `para-coverage.js`, `import-content.js`, `adblock-lists.js` + `fixtures/`, `viec-kem-theo.js` (in việc kèm theo theo file vừa đổi) |
+| `scripts/` | `build.sh`, `split-sessions.js`, `kiem-the-script.js` (build gọi), `logic-test.js` (4 câu hỏi logic, docs/10), test Playwright (`smoke-test.js`, `url-test.js`, `mentor-e2e.js` (buổi Mentor hai phía, máy chủ giả + Zoom giả, docs/11 mục 5), `rl-test.js`, `pace-test.js`, `muc-tieu-test.js` (mục tiêu lúc mua đi theo vào phần học), `filter-jump-test.js`, `cover*-test.js`, `float-audit.js`), `check-sessions.js`, `para-coverage.js`, `import-content.js`, `adblock-lists.js` + `fixtures/`, `viec-kem-theo.js` (in việc kèm theo theo file vừa đổi) |
 | `scripts/guidebook/` | Dựng Sổ tay bằng ảnh → `huong-dan/` và `src/js/data/guidebook-shots.js` (README riêng trong thư mục) |
 | `scripts/apps-script/` | `mentor.gs` (máy chủ chạy thử Hỏi Mentor trên Google Apps Script), `sync.js` (workflow `apps-script.yml` dùng) |
 | `scripts/demo-video/` | Quay video giới thiệu: **TẠM DỪNG**, không đụng |
@@ -64,4 +64,5 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 ## Docs và test
 
 - docs/02 mục 11, 12, 14, 14c, 16 đến 21b, "22. Mở app nhanh"; docs/03 mục 3 đến 5a (build, test, đăng, CI), 7 (URL), 8 (`localStorage`), 8b (đăng nhập demo), 9 (trang trắng), 11, 13 (tour, danh hiệu).
+- `scripts/cau-chu-test.js`: chặn câu chữ đã loại (docs/12), smoke-test tự gọi. `scripts/chu-cu.js <mốc git>` sinh `src/js/data/chu-cu.js` (câu mặc định cũ → mới) để bản nháp cũ đổi theo; chạy sau khi sửa chữ, trước build.
 - `smoke-test.js` luôn chạy; `url-test.js` khi đụng URL; `float-audit.js` khi đụng phần nổi.

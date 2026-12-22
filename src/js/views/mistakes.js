@@ -40,7 +40,7 @@
   const openOf = (S) => items(S).filter((x) => x.st === 'open');
   A.mistakes.items = items;
   A.mistakes.count = (S) => openOf(S).length;
-  A.mistakes.total = (cid) => (cid ? A.sessionsOf(cid) : A.VSTEP_SESSIONS).reduce((n, S) => n + openOf(S).length, 0);
+  A.mistakes.total = (cid) => (cid ? A.sessionsOf(cid) : A.sessionsOf(A.myCourse() || A.MAIN_COURSE)).reduce((n, S) => n + openOf(S).length, 0);
 
   const answerText = (q) => (A.qt && A.qt.owns(q.kind) ? A.qt.answerText(q) : q.kind === 'match' ? q.pairs.map((x) => x[0] + ' – ' + x[1]).join(' · ') : q.opts ? q.opts[q.a] : q.a || '');
   const prompt = (q) => (q.kind === 'theory' || q.kind === 'dialogue' ? q.p || q.instr : q.p || q.instr || '');
@@ -71,7 +71,7 @@
   /* Khung danh sách dùng chung cho ngăn Sổ tay và trang toàn khóa: lọc theo kỹ năng và trạng thái */
   A.mistakes.listHTML = (list, f, where) => {
     const open = list.filter((x) => x.st === 'open'), done = list.length - open.length;
-    if (!list.length) return `<div class="ws-empty">${A.cam ? A.cam('happy', 64) : ''}<p>Chưa có câu sai nào${where === 'all' ? '' : ' trong buổi này'}. Làm bài tới đâu, câu sai sẽ tự vào sổ tới đó.</p></div>`;
+    if (!list.length) return `<div class="ws-empty">${A.cam ? A.cam('happy', 64) : ''}<p>Chưa có câu sai nào${where === 'all' ? '' : ' trong buổi này'}. Khi bạn làm bài, câu sai sẽ tự được lưu vào đây.</p></div>`;
     const names = []; list.forEach((x) => { if (!names.includes(x.p.name)) names.push(x.p.name); });
     const pool = f.st === 'done' ? list.filter((x) => x.st !== 'open') : open, sks = names.filter((n) => n === f.sk || pool.some((x) => x.p.name === n)); /* phần không có câu nào thì không hiện ô lọc */
     const shown = pool.filter((x) => f.sk === 'all' || x.p.name === f.sk);
@@ -79,7 +79,7 @@
     return `<div class="ws-f">${chip('st', 'open', 'Còn sai', open.length)}${chip('st', 'done', 'Đã xong', done)}</div>
       ${sks.length > 1 ? `<div class="ws-f">${chip('sk', 'all', 'Tất cả', pool.length)}${sks.map((n) => chip('sk', n, esc(n), pool.filter((x) => x.p.name === n).length)).join('')}</div>` : ''}
       ${shown.length ? `<div class="ws-list">${shown.map((x, i) => A.mistakes.card(x, i === 0, where)).join('')}</div>` : `<p class="muted ws-none">${f.st === 'open' ? 'Không còn câu sai nào ở mục này. Giỏi lắm!' : 'Chưa có câu nào ở mục này.'}</p>`}
-      ${f.st === 'open' && shown.length ? '<p class="ws-foot">Bấm “Đã hiểu” hoặc làm lại đúng thì câu chuyển sang mục Đã xong.</p>' : ''}`;
+      ${f.st === 'open' && shown.length ? '<p class="ws-foot">Khi bạn bấm “Đã hiểu” hoặc làm lại đúng, câu đó sẽ chuyển sang mục Đã xong.</p>' : ''}`;
   };
 
   /* Làm lại: đưa học viên vào đúng câu trong buổi học; nhiều câu thì chạy lần lượt qua các phần */
@@ -130,7 +130,7 @@
         const list = (f.ses === 'all' ? SS : SS.filter((S) => S.id === f.ses)).reduce((a, S) => a.concat(items(S)), []);
         const open = list.filter((x) => x.st === 'open').length, one = f.ses !== 'all' && A.findSession(f.ses);
         return `<div class="stack ws-page">
-          ${A.pageHead({ tour: 'ws-head', mood: 'think', eyebrow: `Khóa ${esc(CN)}`, title: 'Sổ câu sai', sub: 'Câu sai trong các buổi học, kèm đáp án và giải thích. Làm lại đúng thì câu tự sang Đã xong.',
+          ${A.pageHead({ tour: 'ws-head', mood: 'think', eyebrow: `Khóa ${esc(CN)}`, title: 'Sổ câu sai', sub: 'Đây là những câu bạn đã làm sai trong các buổi học, kèm đáp án và giải thích. Khi bạn làm lại đúng, câu đó sẽ chuyển sang Đã xong.',
             aside: one && open ? `<button class="btn b-r" data-mk="all:${one.id}">${icon.redo(16)} Sửa câu sai Buổi ${one.no} <i class="ws-badge">${open}</i></button>` : '' })}
           ${A.wrongTabs('l', cid)}
           ${SS.length > 1 ? `<div class="ws-f">${[['all', 'Mọi buổi']].concat(SS.map((S) => [S.id, 'Buổi ' + S.no])).map((x) => `<button class="ws-chip" data-mkf="ses:${x[0]}" aria-pressed="${f.ses === x[0]}">${x[1]}</button>`).join('')}</div>` : ''}

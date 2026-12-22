@@ -24,20 +24,20 @@
         const onlyMix = inEx.length > 0 && inEx.every((t) => t.skill === 'mixed'); /* kỳ thi mới có đề Tổng hợp (TOEIC): không hiện hàng lọc kỹ năng, không nói tới bộ đếm */
         const sks = (ex === 'APTIS' ? ['core'] : []).concat(Object.keys(A.skillMeta), 'mixed').filter((k) => inEx.some((t) => t.skill === k));
         if (filter !== 'all' && !sks.includes(filter)) filter = 'all';
-        const going = (t) => (t.skill === 'mixed' && A.mixState(t).on ? 0 : 1); /* đề Tổng hợp đang làm dở lên đầu nhóm */
+        const dft = (t) => (t.skill === 'mixed' || tOn(t.id) ? null : A.practiceDraft(t)), going = (t) => (t.skill === 'mixed' ? A.mixState(t).on : dft(t)) ? 0 : 1; /* đề đang làm dở lên đầu nhóm */
         const list = inEx.filter((t) => filter === 'all' || t.skill === filter).sort((a, b) => going(a) - going(b));
         const best = (id) => store.get().tests.filter((x) => x.id === id && x.score10 != null).reduce((m, x) => Math.max(m, x.score10), -1);
         /* Nhóm theo đầu ra, mục tiêu của học viên lên đầu (A.testGroups, pages.js) */
         const GRP = A.testGroups(list, ex);
         const card = (t) => {
-          const m = A.skMeta(t.skill), b = best(t.id), lk = !A.guestCan('p', t.id) && !A.testDone('p', t.id), mx = t.skill === 'mixed' ? A.mixState(t) : null, on = !!(mx && mx.on), fin = !!(mx && mx.tot && mx.n >= mx.tot), tx = A.uiTx;
+          const m = A.skMeta(t.skill), b = best(t.id), lk = !A.guestCan('p', t.id) && !A.testDone('p', t.id), mx = t.skill === 'mixed' ? A.mixState(t) : null, dr = lk ? null : dft(t), on = !!(mx ? mx.on : dr), fin = !!(mx && mx.tot && mx.n >= mx.tot), tx = A.uiTx;
           const sk = mx ? [...new Set((t.blocks || []).map((x) => x.skill))] : [];
           const timer = mx || (A.auth && A.auth.guest) ? '' : `<label class="tc-timer" data-tour-at="timer" title="Tích để tính giờ ${t.mins} phút, nộp bài mới xem đáp án"><input type="checkbox" data-timer="${t.id}" ${tOn(t.id) ? 'checked' : ''}><span>Bộ đếm</span></label>`;
           return A.testCard({
             cls: lk ? 'g-locked' : '', attr: lk ? A.guestLockAttr('more', ex) : '',
             ico: `<span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](18)}</span>`,
             kind: mx ? A.testKinds(sk) : m.name,
-            st: on ? 'on' : 'ok', stTx: on ? tx('mixGoing', { n: mx.n, tong: mx.tot }) : A.testBest(b) || (fin ? tx('mixSelf') : ''),
+            st: on ? 'on' : 'ok', stTx: on ? (dr && !dr.tot ? tx('tcGoing') : tx('mixGoing', dr ? { n: dr.n, tong: dr.tot } : { n: mx.n, tong: mx.tot })) : A.testBest(b) || (fin ? tx('mixSelf') : ''),
             title: t.title, desc: t.desc,
             facts: [tx(mx ? 'tcAbout' : 'tcMins', { phut: t.mins }), mx && tx('mixParts', { n: mx.tot }), on && b >= 0 ? A.testBest(b) : A.diff(t.level).name], link: mx || lk ? '' : A.testSeen(t.id),
             foot: lk ? A.guestLockLine(0, ex) : `<div class="tc-acts"><button class="btn btn-sm ${on ? 'b-r' : 'b-o'}" data-start="${t.id}">${esc(tx(on ? 'mixGo' : fin ? 'tcSee' : b >= 0 ? 'tcAgain' : 'tcStart'))}</button>${timer}</div>`
@@ -53,7 +53,7 @@
         ${topOn ? A.practiceTop(ex) : A.mhwCard ? A.mhwCard() : ''}
         ${exams.length > 1 ? `<div class="pr-filters"><div class="filters" role="group" aria-label="Chọn kỳ thi" data-nosnap>${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e} <small>${A.PRACTICE.filter((t) => A.examOf(t) === e).length}</small></button>`).join('')}</div></div>` : ''}
         ${A.testEmpty(ex, 'luyện tập')}`;
-        return `${A.pageHead({ lead: '', title: `Luyện tập ${esc(ex)}`, sub: onlyMix ? `<p class="ph-sub">${esc(A.uiTx('prIntroMix'))}</p><p class="ph-sub ph-note">${esc(A.uiTx('mixLead' + (A.MOCKS.some((x) => A.examOf(x) === ex) ? '' : 'NoMock')))}</p>` : A.keepH(ex === 'APTIS' ? 0 : 1, intros) + A.keepH(filter === 'mixed' ? 1 : 0, ['Mặc định xem đáp án ngay sau mỗi câu. Tích <b>Bộ đếm</b> trên thẻ đề nếu muốn tính giờ như đi thi.', esc(A.uiTx('mixLead'))]).replace('keep-h', 'ph-sub ph-note keep-h') })}
+        return `${A.pageHead({ lead: '', title: `Luyện tập ${esc(ex)}`, sub: onlyMix ? `<p class="ph-sub">${esc(A.uiTx('prIntroMix'))}</p><p class="ph-sub ph-note">${esc(A.uiTx('mixLead' + (A.MOCKS.some((x) => A.examOf(x) === ex) ? '' : 'NoMock')))}</p>` : A.keepH(ex === 'APTIS' ? 0 : 1, intros) + A.keepH(filter === 'mixed' ? 1 : 0, ['Bạn xem đáp án ngay sau mỗi câu. Muốn tính giờ thì tích <b>Bấm giờ</b> trên thẻ đề.', esc(A.uiTx('mixLead'))]).replace('keep-h', 'ph-sub ph-note keep-h') })}
         ${A.testNote(ex)}
         ${topOn ? A.practiceTop(ex) : A.mhwCard ? A.mhwCard() : ''}
         <div class="pr-filters">${exams.length > 1 ? `<div class="filters" role="group" aria-label="Chọn kỳ thi" data-nosnap>${exams.map((e) => `<button data-ex="${e}" aria-pressed="${ex === e}">${e} <small>${A.PRACTICE.filter((t) => A.examOf(t) === e).length}</small></button>`).join('')}</div>` : ''}
@@ -82,6 +82,9 @@
   const saveLast = (T, o) => { const M = lastMap(); M[T.id] = JSON.parse(JSON.stringify(Object.assign({ at: Date.now(), n: (T.qs || []).length }, o))); Object.keys(M).sort((a, b) => M[b].at - M[a].at).slice(40).forEach((k) => delete M[k]); };
 
   /* Màn làm một đề một kỹ năng. host (views/mix.js): đang làm một phần của đề Tổng hợp, màn này không tự vẽ thanh trên, không tự lưu kết quả đề mà báo lại cho host */
+  /* Bài không bấm giờ đang làm dở: { n, tot } (tot = 0: bài Viết) hoặc null */
+  A.practiceDraft = (t) => { let D = null; try { D = JSON.parse(localStorage.getItem('itts-exam-' + t.id + '-l') || 'null'); } catch (e) { D = null; } if (!D) return null;
+    const n = Object.keys(D.picks || {}).filter((k) => D.picks[k] != null && D.picks[k] !== '').length; return n || String(D.text || '').trim() ? { n, tot: (t.qs || []).length } : null; };
   A.examRun = (T, pm, host, last) => { /* last: xem lại bài đã nộp (A.lastResult) */
     const id = T.id; let evOn = null;
     const m = A.skMeta(T.skill), EX = A.examOf(T), v35 = A.isV35(T);
@@ -89,11 +92,12 @@
     const K = 'p:' + id + (pm ? ':l' : ''); A.rl.reset(K);
     const stop = () => { if (run) run(); run = null; if (tick) clearInterval(tick); tick = null; A.tts.stop(); if (sp && sp.t) clearInterval(sp.t); };
     /* Giữ bài đang làm khi tải lại trang (F5) */
-    const DK = 'itts-exam-' + id + (pm ? '-l' : '');
-    const saveDraft = () => { if (host) return host.save({ picks, chk, text, checks, fl, stage, done, said }); if (done) return; try { sessionStorage.setItem(DK, JSON.stringify({ left, clk, picks, chk, text, checks, tmr, fl })); } catch (e) { /* bỏ qua */ } };
+    /* Không bấm giờ: nháp ở localStorage, đóng tab hay hôm sau vẫn làm tiếp. Có bộ đếm: chỉ giữ trong tab vì đồng hồ vẫn chạy */
+    const DK = 'itts-exam-' + id + (pm ? '-l' : ''), DS = pm ? localStorage : sessionStorage;
+    const saveDraft = () => { if (host) return host.save({ picks, chk, text, checks, fl, stage, done, said }); if (done) return; try { DS.setItem(DK, JSON.stringify({ left, clk, picks, chk, text, checks, tmr, fl })); } catch (e) { /* bỏ qua */ } };
     if (host) { const D = host.load(); if (D) { picks = D.picks || {}; chk = D.chk || {}; text = D.text || ''; checks = D.checks || {}; fl = D.fl || {}; stage = D.stage || 0; done = !!D.done; said = !!D.said; } }
     else if (last) { done = true; left = last.left; clk = last.clk || null; picks = last.picks || {}; text = last.text || ''; checks = last.checks || {}; tmr = last.tmr || tmr; }
-    else try { const D = JSON.parse(sessionStorage.getItem(DK) || 'null'); if (D) { left = D.left; clk = D.clk || null; picks = D.picks || {}; chk = D.chk || {}; text = D.text || ''; checks = D.checks || {}; tmr = D.tmr || tmr; fl = D.fl || {}; } } catch (e) { /* bỏ qua */ }
+    else try { const D = JSON.parse(DS.getItem(DK) || 'null'); if (D) { left = D.left; clk = D.clk || null; picks = D.picks || {}; chk = D.chk || {}; text = D.text || ''; checks = D.checks || {}; tmr = D.tmr || tmr; fl = D.fl || {}; } } catch (e) { /* bỏ qua */ }
 
     /* Đường dẫn dữ liệu của đề (đề Tổng hợp: thêm phần) cho nút Phản ánh, trang quản trị */
     const PATH = T.mixOf ? [A.PRACTICE.indexOf(T.mixOf), 'blocks', T.bi] : [A.PRACTICE.indexOf(T)];
@@ -105,7 +109,7 @@
     const snOf = (s, o) => Object.assign({ key: A.sn.key(T.mixOf ? T.mixOf.id : T.id, s.q), lim: s.lim, hints: s.mind }, o);
     function bar() {
       if (host) return host.bar();
-      return `<header class="exam-bar"><div class="row" style="gap:12px"><a class="ib" href="#/luyen-tap" aria-label="Thoát bài luyện"${!done && (!pm || Object.keys(picks).length || text.trim() || stage > 0) ? ` data-guard="${pm ? 'Bài đang làm dở được giữ trong phiên này. Quay lại bài này để làm tiếp.' : 'Bài làm dở được giữ trong phiên này, nhưng đồng hồ vẫn chạy khi bạn thoát. Hết giờ, bài sẽ tự nộp.'}"` : ''}>${icon.back()}</a><div><div class="eyebrow">${m.name} · ${esc(EX)}</div><b>${esc(T.title)}</b></div></div>
+      return `<header class="exam-bar"><div class="row" style="gap:12px"><a class="ib" href="#/luyen-tap" aria-label="Thoát bài luyện"${!done && !pm ? ' data-guard="Bài làm dở được giữ trong tab này nhưng đồng hồ vẫn chạy khi bạn thoát. Khi hết giờ, bài tự nộp."' : ''}>${icon.back()}</a><div><div class="eyebrow">${m.name} · ${esc(EX)}</div><b>${esc(T.title)}</b></div></div>
         ${done ? '<span class="tag t-grn">Đã nộp bài</span>' : pm ? '<span class="tag mode-l">Không bấm giờ</span>' : T.skill === 'speaking' ? `<span class="tag t-red">${stage + 1}/${T.stages.length}</span>` : `<div class="timer ${left <= 60 ? 'low' : ''}" role="timer">${icon.clock(20)} <span id="tleft">${A.fmt(left)}</span></div>`}${A.reportBtn({ where: T.title, key: 'PRACTICE', path: [A.PRACTICE.indexOf(T)], ask: !!T.qs }, 'bar')}</header>`;
     }
     /* Đoạn liên quan: chỉ gợi ý khi không bấm giờ hoặc đã nộp bài */
@@ -164,7 +168,7 @@
           <label for="essay" class="vh">Bài viết</label><textarea id="essay" class="write" style="min-height:${host ? 220 : 360}px" placeholder="Bắt đầu viết…" ${done ? 'disabled' : ''}>${esc(text)}</textarea>
           <div class="row"><span class="wc ${n >= T.min ? 'ok' : ''}" id="wc">${n} / ${T.min} từ</span>${done ? '' : `<button class="btn b-r" data-act="submit">${host ? doneL : 'Nộp bài'}</button>`}</div>${done && host ? host.foot() : ''}</div>
           <div class="stack sticky"><div class="card pad stack"><b>Tiêu chí tự chấm</b><div class="checks">${T.checks.map((c, i) => `<button class="ck" data-ck="${i}" aria-pressed="${!!checks[i]}">${checks[i] ? icon.check(16) : icon.circle(16)} ${esc(c)}</button>`).join('')}</div></div>
-          ${done || (pm && !host) ? `<div class="card pad stack"><b>Bài mẫu / dàn ý</b><p style="white-space:pre-line;font-size:15px;line-height:1.7">${esc(T.sample)}</p>${done && !host ? '<button class="btn b-o" data-act="again">Viết lại</button>' : ''}</div>` : `<div class="card pad muted" style="font-size:14px">${host ? esc(A.uiTx('mixSample')) : 'Bài mẫu sẽ hiện sau khi bạn nộp bài. Muốn xem trước, hãy bỏ tích Có bộ đếm.'}</div>`}</div></div>`;
+          ${done || (pm && !host) ? `<div class="card pad stack"><b>Bài mẫu / dàn ý</b><p style="white-space:pre-line;font-size:15px;line-height:1.7">${esc(T.sample)}</p>${done && !host ? '<button class="btn b-o" data-act="again">Viết lại</button>' : ''}</div>` : `<div class="card pad muted" style="font-size:14px">${host ? esc(A.uiTx('mixSample')) : 'Bài mẫu sẽ hiện sau khi bạn nộp bài. Nếu muốn xem trước, bạn bỏ tích ô Bấm giờ nhé.'}</div>`}</div></div>`;
       }
       // speaking
       if (stage >= T.stages.length) {
@@ -174,11 +178,11 @@
       return `<div class="exam" style="grid-template-columns:minmax(0,820px);justify-content:center"><div class="card q-card">
         <div class="q-head"><span class="tag t-red">${esc(s.part)}</span><span class="muted" style="font-size:14px">${s.prep ? 'Chuẩn bị ' + A.fmt(s.prep) : 'Trả lời ngay'} · Nói ${A.fmt(s.lim)}</span></div>
         <div class="q-stage"><div class="ask"><span class="bub">${icon.chat()}</span><span class="who">${s.mind ? 'Chủ đề' : s.options ? 'Tình huống' : 'Giám khảo hỏi'}</span><div class="say">“${esc(s.q)}”</div>
-          ${s.options ? `<div class="options3">${s.options.map((o, i) => `<div><b>${i + 1}.</b> ${esc(o)}</div>`).join('')}</div><p class="muted" style="font-size:14px">Chọn một giải pháp tốt nhất, giải thích vì sao và vì sao không chọn hai cái còn lại.</p>` : ''}
+          ${s.options ? `<div class="options3">${s.options.map((o, i) => `<div><b>${i + 1}.</b> ${esc(o)}</div>`).join('')}</div><p class="muted" style="font-size:14px">Bạn chọn giải pháp tốt nhất, giải thích lý do chọn và lý do không chọn hai giải pháp còn lại.</p>` : ''}
           ${s.mind ? `<div class="mind"><div class="mind-h">Gợi ý triển khai</div>${s.mind.map((x, i) => `<div class="n"><span>${i + 1}</span>${esc(x)}</div>`).join('')}</div>` : ''}</div></div>
         ${SN() ? A.sn.html(SN()) : ''}
         <div class="rec"><button class="btn btn-sm ${ph === 'speak' ? 'b-dark' : 'b-r'}" data-act="spk">${icon.mic()} ${ph === 'prep' && !sp ? 'Bắt đầu chuẩn bị' : ph === 'prep' ? 'Bỏ qua chuẩn bị' : ph === 'speak' ? 'Dừng' : ph === 'end' ? 'Nói lại' : 'Bắt đầu nói'}</button>
-          <span class="hint">${ph === 'prep' && sp ? 'Đang chuẩn bị, ghi nhanh ý chính…' : ph === 'speak' ? 'Đang tính giờ nói…' : ph === 'end' ? (sp.cut ? 'Đã dừng. Bấm Tiếp để sang câu sau.' : 'Hết giờ! Bấm Tiếp để sang câu sau.') : 'Bấm để bắt đầu.'}</span>
+          <span class="hint">${ph === 'prep' && sp ? 'Đang chuẩn bị, ghi nhanh ý chính…' : ph === 'speak' ? 'Đang tính giờ nói…' : ph === 'end' ? (sp.cut ? 'Đã dừng. Bạn bấm Tiếp để sang câu sau.' : 'Hết giờ rồi! Bạn bấm Tiếp để sang câu sau.') : 'Bấm để bắt đầu.'}</span>
           <span class="clock ${tm <= 5 && sp ? 'low' : ''}" id="sclock">${A.fmt(tm)}</span></div>
         ${s.sample ? `<details class="mk-tr"><summary>Xem câu trả lời mẫu</summary><div class="transcript">${esc(s.sample)}</div></details>` : ''}
         <div class="q-foot"><button class="btn b-o" data-act="sprev" ${stage === 0 ? 'disabled' : ''}>‹ Câu trước</button><span class="mid">${stage + 1}/${T.stages.length}</span><button class="btn b-r" data-act="snext">${stage === T.stages.length - 1 ? 'Hoàn thành' : 'Tiếp →'}</button></div></div></div>`;
@@ -187,7 +191,7 @@
     let started = T.skill === 'speaking' || pm || !!clk || !!last;
     const intro = () => A.clk.intro({ title: T.title, cancel: '#/luyen-tap', tag: `<span class="tag ${m.tag}">${m.name}</span>`,
       sub: `${T.qs ? T.qs.length + ' câu' : 'Viết tối thiểu ' + T.min + ' từ'} · ${T.mins} phút`,
-      rules: ['Đồng hồ chỉ chạy khi bạn bấm Bắt đầu. Hết giờ, bài sẽ tự nộp.', 'Thoát ra hoặc tải lại trang vẫn giữ bài trong phiên này, nhưng đồng hồ vẫn chạy.', 'Bấm Hủy để quay lại, bài này không được tính.'] });
+      rules: ['Đồng hồ chỉ chạy khi bạn bấm Bắt đầu. Khi hết giờ, bài sẽ tự nộp.', 'Nếu bạn thoát ra hoặc tải lại trang, bài làm vẫn được giữ trong tab này nhưng đồng hồ vẫn chạy.', 'Nếu chưa muốn làm, bạn bấm Hủy để quay lại. Bài này sẽ không được tính.'] });
     function draw() { if (root) { const y = scrollY; root.innerHTML = started ? `<div class="lesson">${bar()}${host ? host.head() : ''}${body()}</div>` : `<div class="lesson">${intro()}</div>`; scrollTo(0, y); A.sn.after(root); if (host) host.drawn(); } }
     function startTimer() {
       if (T.skill === 'speaking' || pm || done || !started) return;
@@ -201,15 +205,15 @@
       } });
     }
     function submit(auto) {
-      stop(); done = true; if (host) saveDraft(); else sessionStorage.removeItem(DK);
-      if (T.qs) { const { r: right, n: total, f } = pts(), s10 = Math.round(right / (total || 1) * 20) / 2; T.qs.forEach((q, i) => { if (!pm || (isT(q) && !chk[i] && ans(q, i))) A.recordQ(T, i, ok(q, i), picks[i]); }); /* không bấm giờ: câu trắc nghiệm đã ghi lúc chọn; câu điền gõ rồi mà quên bấm Kiểm tra thì ghi lúc nộp */ if (!host) A.weakNudge(); if (host) host.done(); else store.addTest({ id: T.id, title: T.title + (pm ? '' : ' (có bộ đếm)'), skill: T.skill, score10: s10, flags: A.clk.sum([clk]) }); store.addXP(Math.floor(f * A.xpRule('practiceQ') + 1e-6)); }
+      stop(); done = true; if (host) saveDraft(); else DS.removeItem(DK);
+      if (T.qs) { const { r: right, n: total, f } = pts(), s10 = Math.round(right / (total || 1) * 20) / 2; T.qs.forEach((q, i) => { if (!pm || (isT(q) && !chk[i] && ans(q, i))) A.recordQ(T, i, ok(q, i), picks[i]); }); /* không bấm giờ: câu trắc nghiệm đã ghi lúc chọn; câu điền gõ rồi mà quên bấm Kiểm tra thì ghi lúc nộp */ if (!host) A.weakNudge(); if (host) host.done(); else store.addTest({ id: T.id, title: T.title + (pm ? '' : ' (có bấm giờ)'), skill: T.skill, score10: s10, flags: A.clk.sum([clk]) }); store.addXP(Math.floor(f * A.xpRule('practiceQ') + 1e-6)); }
       else { if (host) host.done(); else store.addTest({ id: T.id, title: T.title, skill: T.skill, words: A.words(text), flags: A.clk.sum([clk]) }); store.addXP(A.xpRule('practiceSubmit')); }
       if (!host && T.skill !== 'speaking') { saveLast(T, { pm: pm ? 1 : 0, left, clk, picks, text, checks, tmr }); store.save(); }
       if (auto) A.toast('Hết giờ, bài đã được nộp.');
       draw(); window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     /* Làm lại từ đầu (đề Tổng hợp hỏi trước: host.askAgain) */
-    function again() { if (last) { location.hash = A.url.exam(T.id, !!pm); return; } stop(); sessionStorage.removeItem(DK); left = T.mins * 60; clk = null; tmr = A.tm.blank(); done = false; picks = {}; chk = {}; fl = {}; only = 'all'; A.rl.reset(K); evOn = null; checks = {}; stage = 0; sp = null; said = false; if (T.skill === 'writing') text = ''; if (host) saveDraft(); draw(); startTimer(); }
+    function again() { if (last) { location.hash = A.url.exam(T.id, !!pm); return; } stop(); DS.removeItem(DK); left = T.mins * 60; clk = null; tmr = A.tm.blank(); done = false; picks = {}; chk = {}; fl = {}; only = 'all'; A.rl.reset(K); evOn = null; checks = {}; stage = 0; sp = null; said = false; if (T.skill === 'writing') text = ''; if (host) saveDraft(); draw(); startTimer(); }
     function spk() {
       const s = T.stages[stage];
       const run = (phase, secs) => {
@@ -229,7 +233,9 @@
     return {
       title: T.title, full: true,
       edit: () => '#/soan/luyen-tap/' + T.skill + '/' + A.PRACTICE.indexOf(T),
-      mount(el) { root = el; draw(); startTimer(); },
+      mount(el) { root = el; draw(); startTimer();
+        /* Làm tiếp bài dở: tới câu chưa làm đầu tiên */
+        const n = pm && !host && !done && T.qs ? T.qs.findIndex((q, i) => !ans(q, i)) : 0; if (n > 0) setTimeout(() => A.rl.jump(el.querySelector('[data-rlwrap]'), n), 350); },
       unmount() { stop(); A.sn.flush(); saveDraft(); },
       onClick(b) {
         const d = b.dataset;
@@ -242,7 +248,7 @@
         if (d.pchk != null && !done) { const i = +d.pchk; chk[i] = 1; A.recordQ(T, i, ok(T.qs[i], i), picks[i]); saveDraft(); draw(); return; }
         if (d.q && !done) { const [i, k] = d.q.split(':').map(Number); if (pm && picks[i] != null) return; if (!pm) A.tm.pick(tmr, i, k, picks[i], T.mins * 60 - left); picks[i] = k; saveDraft(); if (pm) { A.recordQ(T, i, k === T.qs[i].a, k); evOn = i; A.tts.stop(); playing = null; draw(); const mk = root.querySelector(`mark[data-evn="${i}"]`); if (mk && innerWidth > 900) mk.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; } }
         else if (d.ev != null) { evOn = +d.ev; draw(); const mk = root.querySelector(`mark[data-evn="${evOn}"]`); if (mk) mk.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-        else if (d.play != null) { const i = +d.play; if (playing === i) { A.tts.stop(); playing = null; } else if (A.tts.play(T.qs[i].audio, () => { playing = null; draw(); })) playing = i; else A.toast('Trình duyệt chưa hỗ trợ đọc to.'); }
+        else if (d.play != null) { const i = +d.play; if (playing === i) { A.tts.stop(); playing = null; } else if (A.tts.play(T.qs[i].audio, () => { playing = null; draw(); })) playing = i; else A.toast('Trình duyệt này chưa hỗ trợ đọc to.'); }
         else if (d.ck != null) { checks[+d.ck] = !checks[+d.ck]; saveDraft(); }
         else if (d.act === 'submit' && host && T.skill === 'writing' && A.words(text) < T.min && !d.sure) { b.dataset.sure = '1'; b.textContent = A.uiTx('mixShort', { n: A.words(text), min: T.min }); return; }
         else if (d.act === 'submit') { if (T.qs && nAns() < T.qs.length && !d.sure) { b.dataset.sure = '1'; b.textContent = `Còn ${T.qs.length - nAns()} câu chưa làm. Bấm lần nữa để nộp`; return; } return submit(false); }

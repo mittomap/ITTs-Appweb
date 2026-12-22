@@ -29,9 +29,9 @@
   A.zaloNo = () => String((A.CONTACT || {}).zalo || '').replace(/\D/g, '');
   A.zaloAsk = (sum, topic) => {
     const lines = String(sum || '').split('\n').filter(Boolean);
-    if (A.zaloGo) return A.zaloGo(topic || U('zaloTopic', 'Tìm lộ trình'), lines);
+    if (A.zaloGo) return A.zaloGo(topic || U('zaloTopic', 'lộ trình học'), lines);
     const z = A.zaloNo(), txt = U('zaloIntro', 'Chào The Tutors, mình cần tư vấn thêm:') + '\n' + lines.join('\n');
-    const done = () => { if (A.toast) A.toast(U('zaloCopied', 'Đã chép tóm tắt lựa chọn của bạn. Bạn dán vào khung chat Zalo để tư vấn viên xem nhanh.')); };
+    const done = () => { if (A.toast) A.toast(U('zaloCopied', 'App đã chép sẵn các lựa chọn của bạn. Bạn dán vào khung chat Zalo rồi gửi nhé.')); };
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => {}); else done(); } catch (e) { /* bỏ qua */ }
     if (z) window.open('https://zalo.me/' + z, '_blank', 'noopener');
   };
@@ -59,7 +59,7 @@
     const LD = GS().ladder(t.ex), r = ok / Math.max(1, QS.length) * 100;
     const c = Array.isArray(by.cut) ? by.cut : LD.length > 3 ? LD.slice(1).map((x, i) => Math.round(40 + i * 55 / (LD.length - 1))) : (T.cut || [40, 75]);
     const k = Math.min(LD.length - 1, c.filter((x) => r >= x).length); return { ok, n: QS.length, L: LD[k] || LD[0] }; };
-  const tLen = (ex) => (sets(ex)[0] || []).length, tMin = (ex) => Math.max(3, Math.round(tLen(ex) * 0.4));
+  const tLen = (ex) => (sets(ex)[0] || []).length, tMin = (ex) => ((A.GOAL || {}).test || {}).minutes || 5;
   function testPanel(t) {
     const QS = sets(t.ex)[t.set] || [], q = QS[t.i];
     if (!q) return '';
@@ -68,12 +68,12 @@
       <i class="gf-bar"><b style="width:${pct}%"></b></i>
       <p class="gf-q">${esc(q.q)}</p><div class="gl-opts gf-opts" role="radiogroup">${((t.perm || [])[t.i] || q.o.map((o, j) => j)).map((j) => `<button type="button" role="radio" data-gfa="${j}" aria-checked="${t.ans[t.i] === j}">${esc(q.o[j])}</button>`).join('')}</div>
       ${t.i + 1 === QS.length && t.ans[t.i] != null ? `<button type="button" class="btn b-r" data-gfa="${t.ans[t.i]}" data-gfend>${esc(U('gfEnd', 'Xem kết quả'))}</button>` : ''}
-      <div class="gf-tf">${t.i ? `<button type="button" class="btn btn-sm b-o" data-gfprev>${icon.prev(14)} ${esc(U('gfPrev', 'Câu trước'))}</button>` : '<span></span>'}<button type="button" class="btn b-link gf-sub" data-gfquit>${esc(U('gfQuit', 'Dừng bài, tự chọn trình độ'))}</button></div>
-      <small class="muted">${esc(U('gfTestNote', 'Câu dễ trước, khó dần. Câu nào chưa biết thì bạn chọn đáp án thấy gần đúng nhất. Bài này không có phần Viết và Nói.'))}</small></div>`;
+      <div class="gf-tf">${t.i ? `<button type="button" class="btn btn-sm b-o" data-gfprev>${icon.prev(14)} ${esc(U('gfPrev', 'Câu trước'))}</button>` : '<span></span>'}<button type="button" class="btn b-link gf-sub" data-gfquit>${esc(U('gfQuit', 'Dừng bài để tự chọn trình độ'))}</button></div>
+      <small class="muted">${esc(U('gfTestNote', 'Câu hỏi đi từ dễ đến khó. Câu nào không biết, bạn cứ chọn đáp án thấy hợp lý nhất.'))}</small></div>`;
   }
 
   /* ---------- Trạng thái câu hỏi ---------- */
-  const purposes = () => String(U('gfPurposes', 'Tốt nghiệp, chuẩn đầu ra đại học = VSTEP B1 | Công chức, viên chức (thường bậc 3) = VSTEP B1 | Thạc sĩ đầu ra, giáo viên tiếng Anh = VSTEP B2 | Việc làm ở công ty nước ngoài = TOEIC 550 | Nơi học, nơi làm yêu cầu APTIS = APTIS B1'))
+  const purposes = () => String(U('gfPurposes', 'Tốt nghiệp đại học = VSTEP B1 | Công chức, viên chức (thường là bậc 3) = VSTEP B1 | Tốt nghiệp thạc sĩ, giáo viên tiếng Anh = VSTEP B2 | Đi làm ở công ty nước ngoài = TOEIC 550 | Trường hoặc nơi làm yêu cầu APTIS = APTIS B1'))
     .split('|').map((x) => x.split('=')).filter((x) => x.length === 2).map(([l, v]) => { const [ex, goal] = v.trim().split(/\s+/); return [l.trim(), ex, goal || '']; }).filter((x) => GS().goals(x[1]).length);
   const WHEN = () => [[4, U('gfW1', 'Trong 1 tháng')], [8, U('gfW2', '2 tháng')], [13, U('gfW3', '3 tháng')], [26, U('gfW6', '6 tháng')], [52, U('gfW12', '1 năm')], ['none', U('gfWNone', 'Chưa có ngày thi')]];
   const HPD = () => [[1, U('gfH1', '1 giờ'), U('gxH1s', 'Vừa đi làm, vừa học')], [1.5, U('gfH15', '1,5 giờ'), U('gxH15s', 'Nhiều bạn chọn mức này')], [2, U('gfH2', '2 giờ'), U('gxH2s', 'Nhanh hơn một chút')], [3, U('gfH3', '3 giờ'), U('gxH3s', 'Khi bạn có nhiều thời gian')]];
@@ -112,18 +112,18 @@
     const k = X.step, ex = X.ex;
     if (k === 'exam') {
       if (!ex && X.f.unsure) return { q: U('gfWhyQ', 'Bạn cần chứng chỉ để làm gì?'), b: big('purpose', purposes().map((p) => [p[1] + ' ' + p[2], p[0], U('gxSug', 'Gợi ý: {v}', { v: p[1] + (p[2] ? ' ' + p[2] : '') })]), '')
-        + `<p class="gx-hint">${esc(U('gfWhyHint', 'Mỗi trường, mỗi nơi tuyển yêu cầu khác nhau. Bạn nên hỏi lại nơi nhận chứng chỉ, hoặc nhắn tư vấn viên.'))}${A.zaloNo() ? ` <button type="button" class="btn b-link" data-gfzalo>${esc(U('gfWhyZalo', 'Hỏi tư vấn viên qua Zalo'))}</button>` : ''}</p><div class="gx-nav"><button type="button" class="btn btn-sm b-o" data-gf="exam" data-gv="">${icon.prev(14)} ${esc(U('gfPrev', 'Câu trước'))}</button></div>` };
-      const D = { VSTEP: U('gxExV', 'Bậc 3, bậc 4 cho tốt nghiệp, công chức, thạc sĩ'), APTIS: U('gxExA', 'Của British Council, cần B1 hoặc B2'), TOEIC: U('gxExT', 'Cho đi làm, từ 450 tới 750 điểm') };
-      return { q: U('gExamQ', 'Bạn thi gì?'), b: big('exam', A.goalExams(G(), A.goalData()).map((e) => [e, e, D[e] || '']).concat([['?', U('gUnsure', 'Chưa rõ'), U('gxExU', 'Bạn kể mục đích, app gợi ý kỳ thi')]]), ex) };
+        + `<p class="gx-hint">${esc(U('gfWhyHint', 'Mỗi nơi có yêu cầu riêng, bạn nên hỏi lại nơi nhận chứng chỉ.'))}${A.zaloNo() ? ` <button type="button" class="btn b-link" data-gfzalo>${esc(U('gfWhyZalo', 'Hỏi tư vấn viên qua Zalo'))}</button>` : ''}</p><div class="gx-nav"><button type="button" class="btn btn-sm b-o" data-gf="exam" data-gv="">${icon.prev(14)} ${esc(U('gfPrev', 'Câu trước'))}</button></div>` };
+      const D = { VSTEP: U('gxExV', 'Bậc 3, bậc 4 để tốt nghiệp, thi công chức, học thạc sĩ'), APTIS: U('gxExA', 'Kỳ thi của British Council, cho người cần B1 hoặc B2'), TOEIC: U('gxExT', 'Thường dùng khi đi làm, từ 450 đến 750 điểm') };
+      return { q: U('gExamQ', 'Bạn thi gì?'), b: big('exam', A.goalExams(G(), A.goalData()).map((e) => [e, e, D[e] || '']).concat([['?', U('gUnsure', 'Chưa rõ'), U('gxExU', 'Bạn cho biết mục đích, app gợi ý kỳ thi')]]), ex) };
     }
     if (k === 'goal') return { q: U('gxGoalQ', 'Bạn cần đạt mức nào?'), b: big('goal', X.GL.map((x) => [x[0], x[0], x[1]]), X.goal) };
-    if (k === 'when') return { q: U('gfWhenQ', 'Bạn cần có chứng chỉ trong bao lâu?'), b: big('when', WHEN(), X.when) };
+    if (k === 'when') return { q: U('gfWhenQ', 'Bạn cần có chứng chỉ trong bao lâu nữa?'), b: big('when', WHEN(), X.when) };
     if (k === 'now') {
       if (X.testing) return { q: '', b: testPanel(tGet()) };
       const canTest = GS().testOn() && sets(ex).length, tested = X.S.nowMode === 'test' && X.S.tested;
-      const testB = canTest ? `<button type="button" class="gx-test${tested ? '' : ' rec'}" data-gftest><span class="gx-test-ic">${icon.test(22)}</span><span><b>${esc(tested ? U('gfRetest', 'Làm đề khác') : U('gxTestT', 'Làm bài {n} câu, khoảng {phut} phút', { n: tLen(ex), phut: tMin(ex) }))}</b><small>${esc(tested ? U('gxTestDone', 'Lần trước bạn đúng {s} câu. Đề mới khác đề cũ.', { s: X.f.score || '' }) : U('gxTestS', 'Thêm khoảng {phut} phút. Bạn làm bài thì app chọn chặng bắt đầu sát hơn.', { phut: tMin(ex) }))}</small></span>${icon.next(18)}</button>` : '';
-      return { q: U('gfNowQ', 'Trình độ hiện tại của bạn thế nào?'), b: testB + (canTest ? `<p class="gx-or">${esc(U('gxOr', 'Hoặc bạn tự chọn'))}</p>` : '') + big('now', X.LD.map((l) => [l[0], l[1]]), X.now)
-        + (tested ? `<p class="gx-hint">${esc(U('gfTestHint', 'Bài ngắn chỉ đo ngữ pháp, từ vựng và đọc. Bạn nên học thử Buổi 1 để tự kiểm lại.'))}</p>` : '') };
+      const testB = canTest ? `<button type="button" class="gx-test${tested ? '' : ' rec'}" data-gftest><span class="gx-test-ic">${icon.test(22)}</span><span><b>${esc(tested ? U('gfRetest', 'Làm đề khác') : U('gxTestT', 'Làm bài {n} câu, khoảng {phut} phút', { n: tLen(ex), phut: tMin(ex) }))}</b><small>${esc(tested ? U('gxTestDone', 'Lần trước bạn đúng {s} câu. Đề mới khác đề cũ.', { s: X.f.score || '' }) : U('gxTestS', 'Mất thêm khoảng {phut} phút, nhưng app chọn được chặng bắt đầu sát với bạn hơn.', { phut: tMin(ex) }))}</small></span>${icon.next(18)}</button>` : '';
+      return { q: U('gfNowQ', 'Hiện bạn đang ở trình độ nào?'), b: testB + (canTest ? `<p class="gx-or">${esc(U('gxOr', 'Hoặc bạn tự chọn'))}</p>` : '') + big('now', X.LD.map((l) => [l[0], l[1]]), X.now)
+        + (tested ? `<p class="gx-hint">${esc(U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết. Bạn nên học thử Buổi 1 để xem có vừa sức không.'))}</p>` : '') };
     }
     if (k === 'hpd') return { q: U('gfHpdQ2', 'Mỗi ngày bạn học được bao lâu?'), b: big('hpd', HPD(), X.hpd) };
     return { q: '', b: '' };
@@ -131,15 +131,15 @@
 
   /* Cột phải (máy tính): lộ trình hình thành dần theo câu trả lời */
   function preview(X) {
-    if (!X.ex) return `<div class="gx-pv gx-pv0"><div class="gx-eb">${esc(U('gxPvT', 'Lộ trình của bạn sẽ hiện ở đây'))}</div><p>${esc(U('gxPvS', 'Bạn trả lời tới đâu, các chặng, số tuần và học phí hiện tới đó.'))}</p>
+    if (!X.ex) return `<div class="gx-pv gx-pv0"><div class="gx-eb">${esc(U('gxPvT', 'Lộ trình của bạn sẽ hiện ở đây'))}</div><p>${esc(U('gxPvS', 'Bạn trả lời đến đâu, các chặng, số tuần và học phí hiện ra đến đó.'))}</p>
       <ol class="gx-legs gx-skel" aria-hidden="true"><li><i>1</i><b>${esc(U('gxSkLeg', 'Chặng ? → ?'))}</b><span>? ${esc(U('gfWeeks', 'tuần'))}</span></li><li><i>2</i><b>${esc(U('gxSkLeg', 'Chặng ? → ?'))}</b><span>? ${esc(U('gfWeeks', 'tuần'))}</span></li><li><i>${icon.timer(13)}</i><b>${esc(U('gfMockLeg', 'Luyện đề trước khi thi'))}</b><span>? ${esc(U('gfWeeks', 'tuần'))}</span></li></ol>
       <div class="gx-bub">${cam('hi', 40)}<span>${A.buddyName ? A.buddyName() : 'Bé Cam'}: ${esc(U('gxPvBub', 'Mình đi cùng bạn trong mỗi buổi học nha!'))}</span></div></div>`;
     let path = (A.pathOf ? A.pathOf(X.ex) : []).filter((id) => A.findCourse(id) && !A.findCourse(id).altOf);
     if (X.goal) { const gi = path.findIndex((id) => String(A.findCourse(id).target) === String(X.goal)); if (gi >= 0) path = path.slice(0, gi + 1); } /* đầu ra B1: dừng ở chặng tới B1, không hiện B1 → B2 */
-    let legs = path.map((id) => [id, '']), note = U('gxPvLv', 'Chặng bắt đầu tùy trình độ của bạn.'), head = U('gfResT', 'Lộ trình {kythi} {dau} của bạn', { kythi: X.ex, dau: X.goal || '' });
+    let legs = path.map((id) => [id, '']), note = U('gxPvLv', 'Chặng bắt đầu tùy vào trình độ của bạn.'), head = U('gfResT', 'Lộ trình {kythi} {dau} của bạn', { kythi: X.ex, dau: X.goal || '' });
     if (X.goal && X.now) { const R = runOf(X); if (R.ok && R.courses.length && !R.cls) { const SP = A.goalSplit ? A.goalSplit(R) : [];
       legs = [...new Set(R.courses.map((c) => c.id))].map((id) => [id, X.hpd ? (SP.find((x) => x.id === id) || {}).weeks : '']); if (X.hpd && (SP.find((x) => x.id === 'mock') || {}).weeks) legs.push(['mock', SP.find((x) => x.id === 'mock').weeks]);
-      note = X.hpd ? U('gxPvWk', 'Tổng khoảng {tuan} tuần khi học {gio} mỗi ngày.', { tuan: R.weeks, gio: hpdLbl(X.hpd) }) : U('gxPvHpd', 'Số tuần hiện khi bạn chọn giờ học mỗi ngày.'); } }
+      note = X.hpd ? U('gxPvWk', 'Tổng cộng khoảng {tuan} tuần nếu bạn học {gio} mỗi ngày.', { tuan: R.weeks, gio: hpdLbl(X.hpd) }) : U('gxPvHpd', 'Số tuần sẽ hiện khi bạn chọn giờ học mỗi ngày.'); } }
     return `<div class="gx-pv"><div class="gx-eb">${esc(head)}</div><ol class="gx-legs">${legs.map(([id, w], i) => `<li${X.now ? '' : ' class="dim"'}><i>${id === 'mock' ? icon.timer(13) : i + 1}</i><b>${esc(id === 'mock' ? U('gfMockLeg', 'Luyện đề trước khi thi') : U('gfLeg', 'Chặng {ten}', { ten: stg(id) }))}</b>${w ? `<span>${esc(U('gfLegW', 'khoảng {tuan} tuần', { tuan: w }))}</span>` : ''}</li>`).join('')}</ol><p class="muted">${esc(note)}</p></div>`;
   }
 
@@ -152,7 +152,7 @@
     const end = new Date(Date.now() + m * 30 * 864e5).toLocaleDateString('vi-VN');
     return `<div class="gx-moi"><div><p>${esc(U('gMoPer', 'khoảng {gia} mỗi tháng', { gia: A.money(Math.round(P.price / m / 1000) * 1000) }))}${P.off ? ' · ' + esc(U('gMoSave', 'tiết kiệm {pt}%', { pt: P.off })) : ''}</p>
       <p>${esc(U('gxMoEnd', 'Học mọi chặng {kythi} tới {ngay}.', { kythi: ex, ngay: end }))}</p>
-      ${gm && m < gm ? `<p class="gx-warn">${esc(U('gxMoShort', 'Lộ trình của bạn cần khoảng {thang} tháng. Bạn vẫn gia hạn thêm được sau.', { thang: gm }))}</p>` : ''}</div>
+      ${gm && m < gm ? `<p class="gx-warn">${esc(U('gxMoShort', 'Lộ trình của bạn cần khoảng {thang} tháng. Bạn có thể gia hạn sau.', { thang: gm }))}</p>` : ''}</div>
       <div class="gx-mop">${P.off ? `<s>${A.money(P.full)}</s>` : ''}<b>${A.money(P.price)}</b></div></div>`; };
   const moBox = (ex, gm, legsN, wk, lbl) => { const mM = mMax(), m = moGet(ex, gm), ST = Array.from({ length: mM }, (x, k) => k + 1);
     A.glFmt.gxmo = (v) => v + ' ' + U('gCcMonth', 'tháng');
@@ -171,11 +171,11 @@
   /* Tóm tắt gửi kèm Zalo: "Mình đã chọn" (chỉ điều khách đã tự bấm chọn) và "App gợi ý" (phần app tính ra) */
   function summary(X) {
     const mine = [], sug = [];
-    if (!X.ex) mine.push(U('zsExamNo', 'Kỳ thi: chưa rõ, mình cần tư vấn nên thi gì'));
+    if (!X.ex) mine.push(U('zsExamNo', 'Kỳ thi: mình chưa rõ, nhờ tư vấn giúp nên thi gì'));
     else {
       mine.push(U('zsExam', 'Kỳ thi: {v}', { v: X.ex }));
       if (X.f.goal && X.goal) mine.push(U('zsGoal', 'Mức cần đạt: {v}', { v: X.goal }));
-      if (X.when !== '') mine.push(U('zsWhen', 'Cần chứng chỉ: {v}', { v: lbl(WHEN(), X.when) }));
+      if (X.when !== '') mine.push(U('zsWhen', 'Thời gian cần có chứng chỉ: {v}', { v: lbl(WHEN(), X.when) }));
       if (X.now) mine.push(U('zsNow', 'Trình độ hiện tại: {v}', { v: lbl(X.LD, X.now) + (X.S.nowMode === 'test' && X.f.score ? ' (bài kiểm tra ngắn, đúng ' + X.f.score + ' câu)' : ' (mình tự đánh giá)') }));
       if (X.hpd) mine.push(U('zsHpd', 'Mỗi ngày học được: {v}', { v: hpdLbl(X.hpd) }));
       if (X.goal && X.now) { const R = runOf(X);
@@ -189,33 +189,33 @@
   function result(X) {
     const R = runOf(X), zal = A.zaloNo() ? `<button type="button" class="btn b-o" data-gfzalo>${esc(U('gfWhyZalo', 'Hỏi tư vấn viên qua Zalo'))}</button>` : '';
     const wrap = (b) => `<div class="gx-res">${b}</div>`;
-    if (!R.ok) return wrap(`<div class="gx-card"><h2 class="gx-h">${esc(U('gfErrT', 'Chưa tính được lộ trình'))}</h2><p class="muted">${esc(U('gfErr', 'Kỳ thi hoặc mức này chưa có chặng trên app. Bạn chọn lại, hoặc hỏi tư vấn viên.'))}</p>${zal}</div>`);
-    if (!R.courses.length) return wrap(`<div class="gx-card"><h2 class="gx-h">${esc(U('gfHaveT', 'Bạn đã đạt mức này'))}</h2><p class="muted">${esc(U('gfHave', 'Với trình độ hiện tại, bạn đã có mức đã chọn. Bạn có thể chọn mục tiêu cao hơn, hoặc làm bài kiểm tra để xem lại trình độ.'))}</p><button type="button" class="btn b-o" data-gxstep="goal">${esc(U('gxPickGoal', 'Chọn mục tiêu khác'))}</button> ${zal}</div>`);
+    if (!R.ok) return wrap(`<div class="gx-card"><h2 class="gx-h">${esc(U('gfErrT', 'Chưa tính được lộ trình'))}</h2><p class="muted">${esc(U('gfErr', 'App chưa có chặng học cho mức này. Bạn chọn lại hoặc hỏi tư vấn viên nhé.'))}</p>${zal}</div>`);
+    if (!R.courses.length) return wrap(`<div class="gx-card"><h2 class="gx-h">${esc(U('gfHaveT', 'Bạn đã đạt mức này'))}</h2><p class="muted">${esc(U('gfHave', 'Trình độ của bạn đã bằng mức này. Bạn chọn mục tiêu cao hơn nhé.'))}</p><button type="button" class="btn b-o" data-gxstep="goal">${esc(U('gxPickGoal', 'Chọn mục tiêu khác'))}</button> ${zal}</div>`);
     const ids = [...new Set(R.courses.map((c) => c.id))], SP = A.goalSplit ? A.goalSplit(R) : [], wk = (id) => (SP.find((x) => x.id === id) || {}).weeks;
     const han = (WHEN().find((w) => +w[0] === +R.W) || [, R.W + ' ' + U('gfWeeks', 'tuần')])[1].replace(/^Trong /, '').toLowerCase();
     const tag = R.tag || 'grn', late = tag === 'red', tight = tag === 'amb', months = Math.max(1, Math.round(R.weeks / 4.33 * 2) / 2);
-    const st = R.kind === 'classLow' ? U('gfVLow', 'Học lớp cần thêm giờ tự học mỗi ngày.') : !R.W ? U('gxVFree', 'Bạn chưa có ngày thi, nên học đều theo số giờ đã chọn.')
-      : late ? U('gxVLate', 'Học {gio} mỗi ngày thì chưa kịp {han}. Bạn có thể học thêm giờ mỗi ngày, hoặc chọn ngày thi muộn hơn.', { gio: hpdLbl(R.hpd), han })
-      : tight ? U('gxVTight', 'Học {gio} mỗi ngày thì vừa đủ {han}. Bạn nên học đều, ít nghỉ.', { gio: hpdLbl(R.hpd), han }) : U('gxVOk', 'Học {gio} mỗi ngày thì kịp ngày bạn cần ({han}).', { gio: hpdLbl(R.hpd), han });
+    const st = R.kind === 'classLow' ? U('gfVLow', 'Nếu học lớp, bạn cần thêm giờ tự học mỗi ngày.') : !R.W ? U('gxVFree', 'Bạn chưa có ngày thi nên cứ học đều theo số giờ đã chọn.')
+      : late ? U('gxVLate', 'Nếu học {gio} mỗi ngày, bạn chưa kịp trong {han}. Bạn có thể tăng giờ học, hoặc chọn ngày thi muộn hơn.', { gio: hpdLbl(R.hpd), han })
+      : tight ? U('gxVTight', 'Nếu học {gio} mỗi ngày, bạn vừa kịp trong {han}. Bạn nên học đều và hạn chế nghỉ.', { gio: hpdLbl(R.hpd), han }) : U('gxVOk', 'Nếu học {gio} mỗi ngày, bạn sẽ kịp trong {han}.', { gio: hpdLbl(R.hpd), han });
     const I0 = (A.COURSE_INFO || {})[R.courses[0].id] || {}, kN = X.LD.findIndex((l) => l[0] === X.now), kF = X.LD.findIndex((l) => l[0] === String(I0.from || ''));
-    const notes = [kN >= 0 && kF > kN ? U('gfBelow', 'App bắt đầu từ mức {muc}. Bạn vẫn học được từ chặng đầu, nhưng vài buổi đầu sẽ hơi khó. Bạn nên học thử Buổi 1 trước.', { muc: X.LD[kF][1] }) : '',
-      R.courses.some((c) => !A.courseHasLessons(A.findCourse(c.id) || {})) ? U('gfSoon', 'Có chặng đang soạn bài và sẽ mở dần theo lịch. Bạn vẫn học được phần đã có.') : '',
-      X.S.nowMode === 'test' && X.S.tested ? U('gfTestHint', 'Bài ngắn chỉ đo ngữ pháp, từ vựng và đọc. Bạn nên học thử Buổi 1 để tự kiểm lại.') : ''].filter(Boolean);
+    const notes = [kN >= 0 && kF > kN ? U('gfBelow', 'Chặng đầu tiên dành cho người ở mức {muc} nên vài buổi đầu có thể hơi khó. Bạn học thử Buổi 1 trước nhé.', { muc: X.LD[kF][1] }) : '',
+      R.courses.some((c) => !A.courseHasLessons(A.findCourse(c.id) || {})) ? U('gfSoon', 'Lộ trình này có chặng đang soạn bài và sẽ mở dần theo lịch.') : '',
+      X.S.nowMode === 'test' && X.S.tested ? U('gfTestHint', 'Bài này chưa kiểm tra Nghe, Nói, Viết. Bạn nên học thử Buổi 1 để xem có vừa sức không.') : ''].filter(Boolean);
     const L1 = firstLesson(ids), gm = R.cls ? 0 : +((R.plan || {}).months || (R.plan || {}).mo || 0);
-    const hpdSeg = `<div class="gx-hpd"><span>${esc(U('gfHpdQ', 'Mỗi ngày bạn học được khoảng'))}</span><div class="sh-seg" role="radiogroup">${HPD().map(([h, t]) => `<button type="button" role="radio" data-gf="hpd" data-gv="${h}" aria-checked="${+R.hpd === h}">${esc(t)}</button>`).join('')}</div></div>`;
+    const hpdSeg = `<div class="gx-hpd"><span>${esc(U('gfHpdQ', 'Mỗi ngày bạn học được khoảng bao lâu?'))}</span><div class="sh-seg" role="radiogroup">${HPD().map(([h, t]) => `<button type="button" role="radio" data-gf="hpd" data-gv="${h}" aria-checked="${+R.hpd === h}">${esc(t)}</button>`).join('')}</div></div>`;
     const left = `<div class="gx-card gx-route"><div class="gx-eb">${esc(U('gfResT', 'Lộ trình {kythi} {dau} của bạn', { kythi: R.exam, dau: R.goal }))}</div>
       <div class="gx-big">${R.weeks} ${esc(U('gfWeeks', 'tuần'))}</div><p class="gx-bigs">${esc(U('gxWeeksS', 'khoảng {thang} tháng, mỗi ngày học {gio}', { thang: nf(months), gio: hpdLbl(R.cls ? R.hpd : R.useD || R.hpd) }))}</p>
       <p class="gx-st"><i class="dot d-${tag}"></i>${esc(st)}</p>${hpdSeg}
       <ol class="gx-legs">${ids.map((id, i) => `<li><i>${i + 1}</i><b>${esc(U('gfLeg', 'Chặng {ten}', { ten: stg(id) }))}</b>${wk(id) ? `<span>${esc(U('gfLegW', 'khoảng {tuan} tuần', { tuan: wk(id) }))}</span>` : ''}</li>`).join('')}${wk('mock') ? `<li><i>${icon.timer(13)}</i><b>${esc(U('gfMockLeg', 'Luyện đề trước khi thi'))}</b><span>${esc(U('gfLegW', 'khoảng {tuan} tuần', { tuan: wk('mock') }))}</span></li>` : ''}</ol>
       ${notes.map((n) => `<p class="gx-note">${esc(n)}</p>`).join('')}</div>`;
     const tryBtn = L1 && !L1.done ? `<a class="btn b-r gx-cta gx-solid" href="${A.url.lesson(L1.s.id)}">${esc(U('gxTrial', 'Học thử Buổi 1 chặng {ten}', { ten: stg(L1.c.id) }))} ${icon.next(16)}</a>`
-      : `<button type="button" class="btn b-r gx-cta gx-solid" data-login="save" data-login-tab="signup">${esc(U('gfSave', 'Tạo tài khoản miễn phí để lưu lộ trình'))}</button><p class="gx-sm"><span class="tag t-grn">${icon.check(13)} ${esc(U('gfTried', 'Bạn đã học thử Buổi 1'))}</span> <a href="#/hoc-thu">${esc(U('gfTryMore', 'Thử thêm đề luyện, module'))}</a></p>`;
+      : `<button type="button" class="btn b-r gx-cta gx-solid" data-login="save" data-login-tab="signup">${esc(U('gfSave', 'Tạo tài khoản để lưu lộ trình'))}</button><p class="gx-sm"><span class="tag t-grn">${icon.check(13)} ${esc(U('gfTried', 'Bạn đã học thử Buổi 1'))}</span> <a href="#/hoc-thu">${esc(U('gfTryMore', 'Thử thêm đề luyện và module'))}</a></p>`;
     const right = `<div class="gx-card gx-buyc">${tryBtn}
       ${R.cls ? `<div class="gx-cls"><b>${esc(U('gfClsT', 'Lớp có giáo viên'))}</b><p class="muted">${esc(U('gfFeeCls', 'Tư vấn viên sẽ báo riêng học phí và lịch lớp.'))}</p>${A.zaloNo() ? `<button type="button" class="btn b-o" data-gfzalo>${esc(U('gfClsBtn', 'Hỏi lịch lớp qua Zalo'))}</button>` : ''}</div>`
         : `<div class="gx-sep"></div>${moBox(R.exam, gm, ids.length, R.weeks, U('gxFeeT', 'Học phí'))}<p class="gx-sm">${esc(U('gxFeeNote', 'Chưa gồm lệ phí thi.'))}</p>${A.zaloNo() ? `<button type="button" class="btn b-link" data-gfzalo>${esc(late ? U('gfLateZalo', 'Nhờ tư vấn viên tìm cách kịp ngày thi') : U('gxZalo', 'Hỏi thêm tư vấn viên qua Zalo'))}</button>` : ''}`}</div>`;
     return wrap(`<div class="gx-resg"><div class="gx-resl">${left}
       <div class="gx-after"><a class="gx-tile" href="#/hoc-thu"><span class="gx-tile-ic">${icon.play(20)}</span><span><b>${esc(U('gxAfterTry', 'Thử thêm đề luyện và thi thử'))}</b><small>${esc(U('gxAfterTryS', 'Vẫn chưa cần tài khoản'))}</small></span>${icon.next(16)}</a>
-        <button type="button" class="gx-tile" data-login="save" data-login-tab="signup"><span class="gx-tile-ic">${icon.user(20)}</span><span><b>${esc(U('gfSaveLink', 'Tạo tài khoản miễn phí'))}</b><small>${esc(U('gfSaveHint', 'Để giữ lộ trình và phần đã học thử'))}</small></span>${icon.next(16)}</button></div></div>${right}</div>
+        <button type="button" class="gx-tile" data-login="save" data-login-tab="signup"><span class="gx-tile-ic">${icon.user(20)}</span><span><b>${esc(U('gfSaveLink', 'Tạo tài khoản miễn phí'))}</b><small>${esc(U('gfSaveHint', 'Lộ trình và phần đã học thử được giữ lại'))}</small></span>${icon.next(16)}</button></div></div>${right}</div>
       <p class="gx-links"><button type="button" class="btn b-link" data-gfreset>${esc(U('gfReset', 'Làm lại từ đầu'))}</button></p>`);
   }
 
@@ -273,7 +273,7 @@
       return `${A.earlyBanner ? A.earlyBanner() : ''}<div class="gx-ask"><section class="gx-qcol" aria-live="polite">${exitB()}
           <div class="gx-steps" role="progressbar" aria-valuemin="1" aria-valuemax="${STEPS.length}" aria-valuenow="${i + 1}" aria-label="${esc(U('gxProg', 'Câu {i} trên {n}', { i: i + 1, n: STEPS.length }))}">${STEPS.map((s, j) => j < i && !X.testing ? `<button type="button" class="on" data-gxstep="${s}" aria-label="${esc(U('gxProgGo', 'Về câu {i}', { i: j + 1 }))}"></button>` : `<i class="${j <= i ? 'on' : ''}"></i>`).join('')}</div>
           ${chips(X, X.step)}
-          ${X.testing ? '' : `<div class="gx-askbe">${cam(i === STEPS.length - 1 ? 'yay' : 'think', 40)}<p>${A.buddyName ? A.buddyName() : 'Bé Cam'}: ${esc(U('gxBe_' + X.step, BE[X.step] || ''))}</p></div>`}${X.testing ? '' : `<div class="gx-eb">${esc(first ? U('gxQ1Eb', 'Câu 1/5 · 5 câu, khoảng 1 phút, không cần tài khoản') : U('gxQEb', 'Câu {i}/{n}', { i: i + 1, n: STEPS.length }))}</div><h1 class="gx-q">${esc(B.q)}</h1>`}
+          ${X.testing ? '' : `<div class="gx-askbe">${cam(i === STEPS.length - 1 ? 'yay' : 'think', 40)}<p>${A.buddyName ? A.buddyName() : 'Bé Cam'}: ${esc(U('gxBe_' + X.step, BE[X.step] || ''))}</p></div>`}${X.testing ? '' : `<div class="gx-eb">${esc(first ? U('gxQ1Eb', 'Câu 1/5 · khoảng 1 phút, không cần tài khoản') : U('gxQEb', 'Câu {i}/{n}', { i: i + 1, n: STEPS.length }))}</div><h1 class="gx-q">${esc(B.q)}</h1>`}
           ${B.b}
           ${back || fwd ? `<div class="gx-nav">${back}${fwd}</div>` : ''}
           ${first ? `<p class="gx-hint">${esc(U('gxSkip', 'Muốn xem trước?'))} <a href="#/hoc-thu">${esc(U('gxSkipTry', 'Vào Trải nghiệm'))}</a> · <a href="#/khoa-hoc">${esc(U('gxSkipFee', 'Xem học phí'))}</a></p>` : ''}
@@ -350,7 +350,7 @@
       const stage = picked == null ? `<div class="gx-stage"><div class="gx-bub0">${cam('hi', 44)}<span>${A.buddyName ? A.buddyName() : 'Bé Cam'}: ${esc(U('gxTryBub', 'Bạn chọn từ hợp với chỗ trống nhé!'))}</span></div>${A.buddyChips ? A.buddyChips('stage') : ''}<p class="gx-mq">${esc(Q.q)}</p><div class="gx-opts gx-opts2" role="radiogroup">${Q.o.map((o, j) => `<button type="button" role="radio" data-gxtry="${j}" aria-checked="false"><span><b>${esc(o)}</b></span></button>`).join('')}</div></div>`
         : `<div class="gx-stage"><div class="gx-bub0">${cam(ok ? 'yay' : 'think', 56)}<span><b>${esc(ok ? U('gxTryOk', 'Chuẩn luôn!') : U('gxTryNo', 'Chưa đúng, không sao!'))}</b> ${esc(Q.why)}</span></div>
           <div class="gx-acts">${L1 ? `<a class="btn b-r gx-solid" href="${A.url.lesson(L1.s.id)}">${esc(U('gxTryGo', 'Học tiếp Buổi 1 chặng {ten}', { ten: stg(L1.c.id) }))} ${icon.next(16)}</a>` : ''}<a class="btn b-o" href="#/tu-van">${esc(U('gxTryFind', 'Tìm chặng hợp với bạn'))}</a></div><button type="button" class="btn b-link gx-sm" data-gxtry="">${esc(U('gxTryAgain', 'Làm lại câu này'))}</button></div>`;
-      const hero = `<section class="gx-paper gx-bleed gx-thero"><div class="gx-in gx-thg"><div><div class="gx-eb">${esc(U('gxTryEb', 'Học thử miễn phí, chưa cần tài khoản'))}</div><h1 class="gx-h1">${esc(U('gxTryH', 'Thử một câu trong buổi học thật'))}</h1><p class="gx-lead">${esc(U('gxTryS', 'Đây là kiểu câu bạn gặp trong Buổi 1. Bé đồng hành phản hồi ngay sau mỗi câu, giống lúc học thật.'))}</p></div>${stage}</div></section>`;
+      const hero = `<section class="gx-paper gx-bleed gx-thero"><div class="gx-in gx-thg"><div><div class="gx-eb">${esc(U('gxTryEb', 'Học thử miễn phí, chưa cần tài khoản'))}</div><h1 class="gx-h1">${esc(U('gxTryH', 'Thử một câu trong buổi học thật'))}</h1><p class="gx-lead">${esc(U('gxTryS', 'Bạn chọn xong, bé giải thích ngay.'))}</p></div>${stage}</div></section>`;
       const ses = path.length ? `<section class="gx-sec" aria-labelledby="gt-ses-h"><div class="gx-sech"><h2 id="gt-ses-h" class="gx-h2">${esc(U('gtSesT', 'Buổi 1 của từng chặng'))}</h2>${seg}</div>${fit.length ? '' : `<p class="muted">${esc(U('gtWhich', 'Chưa biết nên bắt đầu từ chặng nào?'))} <a href="#/tu-van">${esc(U('gtWhichA', 'Trả lời 5 câu để biết'))}</a></p>`}
         <div class="gx-legc">${path.map((c, i) => { const s = A.sessionsOf(c.id)[0], d = A.sessionStats(s).done, I = (A.COURSE_INFO || {})[c.id] || {};
           return `<a class="gx-lc${fit.includes(c.id) ? ' fit' : ''}" href="${A.url.lesson(s.id)}"><span class="gx-lc-n">${i + 1}</span><b>${esc(U('gfLeg', 'Chặng {ten}', { ten: stg(c.id) }))}</b>${fit.includes(c.id) ? `<span class="tag t-grn">${esc(U('gtFit', 'Trong lộ trình của bạn'))}</span>` : ''}<small>${esc(I.fit || '')}</small><span class="gx-lc-s">${d ? `${icon.check(14)} ${esc(U('gtSesDone', 'Đã học thử Buổi 1'))}` : `${icon.play(14)} ${esc(U('gtSes1', 'Buổi 1: {ten}', { ten: s.title || '' }))}`}</span></a>`; }).join('')}</div></section>` : '';
@@ -361,10 +361,10 @@
         ${mix1 ? tile('tong-hop', U('gxMixT', 'Đề Tổng hợp'), U('gxMixV', 'Nhiều dạng bài trong một đề, chấm ngay'), '#/luyen-tap/tong-hop/' + mix1.id) : ''}
         ${nP ? tile(ex === 'TOEIC' ? 'toeic-video' : 'luyen-tap-' + (lo === 'aptis' ? 'aptis' : 'vstep'), U('gtS2', 'Luyện tập'), U('gxPracV', '{n} đề luyện {kythi}, chấm ngay từng câu', { n: nP, kythi: ex }), '#/luyen-tap') : ''}
         ${nM ? tile('thi-thu-' + (lo === 'aptis' ? 'aptis' : 'vstep'), U('gtS3', 'Thi thử'), U('gxMockV', '{n} đề thi thử {kythi}, có giờ như thi thật', { n: nM, kythi: ex }), '#/thi-thu') : ''}
-        ${tile('so-cau-sai', U('gxS4', 'Sổ câu sai'), U('gxS4v', 'Câu làm sai tự gom lại để bạn ôn'), '#/luyen-tap')}</div></section>`;
+        ${tile('so-cau-sai', U('gxS4', 'Sổ câu sai'), U('gxS4v', 'App lưu lại câu sai để bạn ôn'), '#/luyen-tap')}</div></section>`;
       const MD = A.MODULES ? Object.values(A.MODULES) : [], mAll = (() => { try { return sessionStorage.getItem('itts-gx-mall') === '1'; } catch (e) { return false; } })();
       const mods = A.gModsSection ? `<div class="gx-mods">${A.gModsSection(mAll ? MD : MD.slice(0, 3), U('gModsTry', 'Thử ngay module luyện thêm'), U('gxModsS', 'Bạn làm thử ngay trong thẻ, chưa cần tài khoản.'))}${!mAll && MD.length > 3 ? `<button type="button" class="btn b-o gx-more" data-gxmall>${esc(U('gxModsMore', 'Xem thêm {n} module', { n: MD.length - 3 }))}</button>` : ''}</div>` : '';
-      const end = `<section class="gx-night gx-bleed"><div class="gx-in gx-endg"><div><h2 class="gx-h2">${esc(U('gtHubFindT', 'Muốn biết mình cần học gì?'))}</h2><p class="gx-lead">${esc(U('gtHubFindS', 'Bạn trả lời 5 câu, có thể làm bài 10 câu. App gợi ý chặng, số tuần và học phí.'))}</p></div><a class="btn b-r gx-solid" href="#/tu-van">${esc(U('gtHubFind', 'Tìm lộ trình'))} ${icon.next(16)}</a></div></section>`;
+      const end = `<section class="gx-night gx-bleed"><div class="gx-in gx-endg"><div><h2 class="gx-h2">${esc(U('gtHubFindT', 'Muốn biết mình cần học gì?'))}</h2><p class="gx-lead">${esc(U('gtHubFindS', 'Bạn trả lời 5 câu, app gợi ý lộ trình và học phí.'))}</p></div><a class="btn b-r gx-solid" href="#/tu-van">${esc(U('gtHubFind', 'Tìm lộ trình'))} ${icon.next(16)}</a></div></section>`;
       return `${hero}${ses}${tests}${mods}${end}`;
     },
     onClick(b) {
@@ -388,9 +388,9 @@
           <small>${esc(U('gCcDurMo', '{buoi} buổi · khoảng {tuan} tuần', { buoi: c.sessions || A.sessionsOf(c.id).length, tuan: w }))}</small>${I.fit ? `<small>${esc(U('gxFitFor', 'Hợp với: {v}', { v: I.fit }))}</small>` : ''}
           <span class="gx-lc-s">${s ? `<a href="${A.url.lesson(s.id)}">${icon.play(14)} ${esc(U('gxTry1', 'Học thử Buổi 1'))}</a>` : esc(U('gxSoon1', 'Đang soạn bài'))} · <a href="${A.url.course(c.id)}">${esc(U('gCcMoreMo', 'Xem chi tiết chặng'))}</a></span></div>`; }).join('');
       const incl = (() => { const TC = A.tryCount ? A.tryCount(ex) : { p: Math.max(0, A.rule('guestPractice')), m: Math.max(0, A.rule('guestMocks')) }; return TC.m ? U('gxIncl', 'Trước khi mua, bạn học thử miễn phí Buổi 1 mỗi chặng, {luyen} đề luyện và {thithu} đề thi thử.', { thithu: TC.m, luyen: TC.p }) : U('gxInclP', 'Trước khi mua, bạn học thử miễn phí Buổi 1 mỗi chặng và {luyen} đề luyện.', { luyen: TC.p }); })();
-      return `${A.earlyBanner ? A.earlyBanner() : ''}<section class="gx-paper gx-bleed gx-fhero"><div class="gx-in"><div class="gx-sech"><div><div class="gx-eb">${esc(U('gxFeeEb', 'Học phí theo tháng'))}</div><h1 class="gx-h1">${esc(U('gxFeeH', 'Một gói, học mọi chặng {kythi}', { kythi: ex }))}</h1><p class="gx-lead">${esc(U('gxFeeS', 'Bạn chọn số tháng học. Mua nhiều tháng thì mỗi tháng rẻ hơn.'))}</p></div>${seg}</div>
+      return `${A.earlyBanner ? A.earlyBanner() : ''}<section class="gx-paper gx-bleed gx-fhero"><div class="gx-in"><div class="gx-sech"><div>${(A.UI_TEXT || {}).gxFeeEb ? `<div class="gx-eb">${esc(A.UI_TEXT.gxFeeEb)}</div>` : ''}<h1 class="gx-h1">${esc(U('gxFeeH', 'Học phí {kythi}', { kythi: ex }))}</h1><p class="gx-lead">${esc(U('gxFeeS', 'Học được mọi chặng của kỳ thi. Trả một lần, hết hạn không tự trừ tiền.'))}</p></div>${seg}</div>
           <div class="gx-feeg"><div class="gx-card">${A.monthPlan && A.glSlider ? moBox(ex, gm, path.length) : ''}</div>
-          <div class="gx-card gx-fnote"><b>${esc(U('gxFeeNoT', 'Chưa biết cần mấy tháng?'))}</b><p class="muted">${esc(U('gxFeeNoS', 'Bạn trả lời 5 câu, app tính số tuần theo trình độ và giờ học của bạn, rồi đặt sẵn số tháng ở đây.'))}</p><a class="btn b-o" href="#/tu-van">${esc(U('gtHubFind', 'Tìm lộ trình'))}</a>
+          <div class="gx-card gx-fnote"><b>${esc(U('gxFeeNoT', 'Chưa biết cần mấy tháng?'))}</b><p class="muted">${esc(U('gxFeeNoS', 'Bạn trả lời 5 câu, app gợi ý số tháng.'))}</p><a class="btn b-o" href="#/tu-van">${esc(U('gtHubFind', 'Tìm lộ trình'))}</a>
           ${A.zaloNo() ? `<button type="button" class="btn b-link" data-gzalo>${esc(U('gAsk', 'Hỏi tư vấn viên qua Zalo'))}</button>` : ''}</div></div></div></section>
         <section class="gx-sec" aria-labelledby="gx-legs-h"><div class="gx-sech"><h2 id="gx-legs-h" class="gx-h2">${esc(U('gCcTitleMo', 'Các chặng {kythi}', { kythi: ex }))}</h2><span class="muted">${esc(U('gCcWkNote', 'Số tuần tính khi học {gio} giờ mỗi ngày', { gio: nf(hpd) }))}</span></div><div class="gx-legc">${legs}</div></section>
         <section class="gx-sec"><p class="muted gx-incl">${esc(incl)}</p><p class="muted">${esc(U('gHaveAcc', 'Đã có tài khoản?'))} <button type="button" class="btn b-link" data-login>${esc(U('loginBtn', 'Đăng nhập'))}</button></p></section>`;

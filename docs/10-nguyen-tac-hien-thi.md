@@ -2,6 +2,15 @@
 
 Áp cho app học viên, trang quản trị (kể cả Điều hành buổi) và web giới thiệu. Ghi ngày 16/12/2026 theo yêu cầu của anh: dù trình duyệt zoom bao nhiêu hay màn hình cỡ nào, trang vẫn phải dễ đọc và thoáng.
 
+## Nguyên tắc số một: logic đúng trước, đẹp sau
+Anh chốt 22/12/2026 ("làm việc logic đứng đầu em") sau hai lỗi: thẻ ghi 6 tháng trong khi dòng trên ghi 4 tháng, và mở trang tư vấn rồi không ra lại Trang chủ được. Màn nào cũng phải trả lời được 4 câu trước khi bàn tới màu, cỡ chữ:
+1. **Vào từ đâu?** Mọi trang có ít nhất một lối vào thấy được; người không dùng tới thì không thấy (học TOEIC không có mục Đăng ký thi VSTEP).
+2. **Ra bằng cách nào?** Có lối về Trang chủ hoặc trang cha, và nút Back của máy về đúng trang vừa rời. Trang tự chuyển hướng thì dùng `location.replace` hay `history.replaceState`, không để Back quay vòng.
+3. **Nút có tới đúng chỗ nút nói không?** Đúng trang, đúng kỳ thi, đúng khóa, đúng buổi. Mặc định lấy theo khóa của người đang xem (`A.myCourse()`), không viết cứng khóa VSTEP.
+4. **Các con số có khớp nhau không?** Trong cùng màn và với màn trước. Một con số chỉ có một hàm tính, mọi màn gọi lại hàm đó: tiến độ khóa là `A.courseProgress`, `A.courseDoneTx` (số buổi xong trên tổng số buổi); % câu đúng là chuyện khác, chỉ ghi ở từng buổi. Lời nhắc cũng là một "con số": đã ghi "Đã học xong" thì không nhắc học xong buổi đó.
+
+Thử thêm khi làm luồng: đổi lựa chọn giữa chừng, tải lại trang, bấm Back, đổi kỳ thi. Bài kiểm tự động: `scripts/logic-test.js` (8 loại học viên, admin, Cổng Mentor; smoke-test tự gọi). Tìm ra lỗi logic mới thì thêm một dòng kiểm vào đó.
+
 ## 1. Cỡ thật trên màn mới là thứ cần giữ
 Cỡ thật = cỡ trong CSS × cỡ hiển thị của trang (admin › Cỡ hiển thị, mặc định 90% trên máy tính) × zoom của trình duyệt.
 
@@ -201,6 +210,8 @@ Khối mà người dùng chỉ liếc vài giây (hồ sơ học viên khi Ment
 - **Thanh tiến độ khóa một màu trung tính.** Màu xanh / vàng / cam theo mức chỉ dùng cho tỷ lệ đúng (dạng câu), không dùng cho tiến độ (46% tiến độ không phải điểm kém).
 
 ## 19. Giọng văn The Tutors (17/12/2026, anh gửi skill giọng văn thương hiệu)
+
+**Viết câu nghe tự nhiên (22/12/2026, anh: "đọc nhiều chỗ ghê thật sự"): đọc `docs/12-cach-viet-cau-chu.md`** (10 quy tắc, bảng câu cũ / câu mới, `scripts/cau-chu-test.js` chặn câu cũ).
 
 Áp cho mọi chữ người đọc thấy: app học, admin app, Cổng Mentor, tour, Sổ tay, web giới thiệu. Bản đầy đủ có bảng ví dụ trước/sau: `docs/giong-van.md` của **repo web** (hai bản giữ cùng ý). Skill gốc viết cho blog IELTS: `/mnt/project-files/skills/ielts-the-tutors-voice/SKILL.md`; app, web chỉ lấy tinh thần, không đưa nội dung IELTS vào.
 
@@ -446,7 +457,20 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - **Màn nhập mã, đăng nhập chỉ có đúng cái form** (anh 22/12/2026: "đăng nhập chắc chỉ cần hiện đúng cái form thôi nhỉ"): logo, tên trang, một dòng, ô nhập, nút tô đậm, dữ liệu thử, một dòng liên hệ, trong một thẻ giữa màn hình (`bare: true`, `.one-card`, `.mp-login-card`). Không menu, không khối các bước, không thẻ tiêu đề riêng.
 - Việc nhiều bước có khối các bước theo tiến độ thật, bấm được, xong thì tự thu gọn. Không thêm chữ giải thích khi nút đã nói đủ.
 
-## 42. Màn mở đầu của khách phải tạo ấn tượng: vào là học luôn, có bạn đồng hành bên cạnh (22/12/2026, anh: "app lúc chưa đăng nhập cần phải tạo được ấn tượng"; "là vừa vào app chưa đăng nhập thấy cái này đó hả????")
+## 42. Màn hai cột: hai bên luôn đi cùng nhau (22/12/2026, anh: "bên trái lệch bên phải", "tick dính bên trái khi kéo")
+- Cột đề bài (bài đọc, bài nghe, hình, lý thuyết) dính theo khi cuộn, cao tối đa gần một màn; bài dài thì cuộn riêng bên trong. Cột ngắn cũng dính, cao vừa nội dung.
+- Thanh số câu dính trên cột câu hỏi, không nằm chung hàng với bài đọc.
+- Bấm "Đoạn 3" thì chỉ cột trái cuộn tới và sáng đoạn đó, cột phải đứng yên.
+- Màn hẹp (một cột): hai thẻ "Bài đọc" / "Câu hỏi" dính trên đầu, mỗi thẻ nhớ chỗ đang xem để quay lại đúng câu.
+- Dùng khung có sẵn: `.q-body.has-side` (buổi học), `.exam` + `.sticky.rl-col-p` + `.rl-col-q` (Luyện tập, Thi thử). Không đặt `overflow:hidden` ở thẻ bọc ngoài vì sẽ mất dính. Kiểm: `node scripts/ux-test.js`.
+
+## 43. Chỉ báo "đã gửi" khi thật sự có người nhận (22/12/2026)
+- Chưa có máy chủ nhận thì ghi "đã lưu" và đưa ngay cách gửi thật (nhắn Zalo kèm sẵn nội dung, `A.zaloGo`). Không gửi kèm số CCCD, ảnh giấy tờ.
+- Bài đang làm không bấm giờ thì tự lưu, thẻ đề ghi "Đang làm n/N" và nút "Làm tiếp"; không hỏi khi thoát.
+- Biểu mẫu báo lỗi thì đưa con trỏ tới ô sai đầu tiên. Đã biết tên, số điện thoại, kỳ thi thì điền sẵn.
+- Tài khoản thử ghi trong khung đăng nhập là nút bấm là vào.
+
+## 44. Màn mở đầu của khách phải tạo ấn tượng: vào là học luôn, có bạn đồng hành bên cạnh (22/12/2026, anh: "app lúc chưa đăng nhập cần phải tạo được ấn tượng"; "là vừa vào app chưa đăng nhập thấy cái này đó hả????")
 
 - Màn đầu tiên khách thấy không phải biểu mẫu. Bé đồng hành là nhân vật chính (hình lớn, chào bằng giọng của bé), khách làm ngay một câu thật của kỳ thi, bé phản hồi, rồi mới mời Học thử Buổi 1 hoặc Tìm lộ trình.
 - Đổi bé thì cả màn đổi màu và giọng nói. Hiệu ứng nhỏ (bé nhảy khi đúng, nghiêng đầu khi sai) tắt khi bật giảm chuyển động.
