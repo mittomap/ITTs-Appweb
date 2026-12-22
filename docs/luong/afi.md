@@ -105,6 +105,7 @@ Mã tự chọn thì dừng ở bước chọn khóa, chọn xong mới báo đ�
 | `src/js/data/afi.js` | `A.AFI`: bật/tắt, `slug`, `oldSlugs`, `root` (địa chỉ app trong link gửi đi), `api` (trống = máy chủ Hỏi Mentor), `text` (mọi chữ). Sửa ở thẻ Đường dẫn & chữ, cần Xuất bản |
 | `src/js/afi.js` | Dùng chung app + admin: gọi máy chủ, link, lời nhắn; phần app: `A.afiRoute`, `A.afi.apply/sync/paid`, `A.afiPlan(s)` |
 | `src/js/voucher.js`, `src/js/qr.js` | Voucher 1080×1440 (canvas): `A.voucher.open/draw/saveAll`; `A.qr` tạo mã QR quét được, không thư viện ngoài (chỗ khác cần QR thì dùng lại `A.qrDraw`) |
+| `A.xemVideo('tai-tro', 'vdTaiTro')` | Nút Xem cách cấp mã: màn nhập mã trưởng nhóm, thẻ Lấy mã khi chưa có mã nào. Đổi các bước này thì sửa `video/canh/nhom-lay-ma.json`, `thanh-vien-nhan.json` ở repo web |
 | `src/js/views/afi.js` | `A.views.afi`, `A.views.afiLead` |
 | `src/admin/afi.js` | Các trang quản trị (`A.afiAdmin.pages`: `afi`, `afiprog`, `afiset`, `afitext`, `aficom`), nút `data-afa`, dùng khung `A.adm` |
 | Đoạn nối | `account.js` (`planOf`), `views/checkout.js` (`afi`), `app.js` (`afiRoute`), `auth.js` (`USER`), `content.js`, `admin.js` (`SECTIONS`, `SLUG`, `KF.AFI`) |

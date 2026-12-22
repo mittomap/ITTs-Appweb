@@ -228,7 +228,7 @@
      Bé là nhân vật chính, nói lộ trình bằng giọng của mình; đổi bé thì cả màn đổi màu. Lựa chọn ghi vào A.goalState như câu trả lời Tư vấn
      (chỉ khi khách bấm, giá trị gợi sẵn không tính là đã trả lời). Nút chính: Học thử Buổi 1 chặng đầu; Tính theo ngày thi (sang Tư vấn, câu còn thiếu). */
   const BE = { exam: 'Mình hỏi 5 câu ngắn thôi, xong là có lộ trình cho bạn.', goal: 'Biết mức cần đạt thì mình mới chọn đúng chặng.', when: 'Có hạn thì mình chia tuần cho vừa sức bạn.', now: 'Làm 10 câu là biết bạn đang ở đâu. Hoặc bạn tự chọn cũng được.', hpd: 'Câu cuối rồi! Mỗi ngày bạn học được bao lâu?' };
-  const openEx = () => { const XS = A.goalExams ? A.goalExams(G(), A.goalData()) : ['VSTEP', 'APTIS', 'TOEIC'], g = A.guestExam ? A.guestExam() : store.get().gExam; return { XS, ex: XS.includes(g) ? g : XS[0] }; };
+  const openEx = () => { const XS = A.goalExams ? A.goalExams(G(), A.goalData()) : ['VSTEP', 'APTIS', 'TOEIC'], se = (GS().get() || {}).exam, g = se && XS.includes(se) ? se : A.guestExam ? A.guestExam() : store.get().gExam; return { XS, ex: XS.includes(g) ? g : XS[0] }; }; /* kỳ thi đã chọn ở Tư vấn đứng trước, để màn đầu ra cùng số với Tư vấn */
   const exitB = () => `<a class="btn btn-sm b-link gx-exit" href="#/">${icon.x(14)} ${esc(U('gxExit', 'Về trang chủ'))}</a>`; /* thoát tư vấn: câu trả lời vẫn giữ, trang chủ có nút Xem tiếp */
   const openPick = (X) => { /* lộ trình đang hiện: lựa chọn của khách, thiếu thì gợi sẵn (đầu ra đầu tiên, mức ngay dưới đầu ra) */
     const { XS, ex } = openEx(), S = GS().get(), GL = GS().goals(ex), LD = GS().ladder(ex);
@@ -250,7 +250,7 @@
       : R.cls ? `<p class="gx-onote">${esc(U('gxOpenCls', 'Mức này nên học lớp có giáo viên. Tư vấn viên sẽ báo lịch và học phí.'))}</p>`
       : `<div class="gx-owk"><b>${esc(U('gxOpenWk', '{tuan} tuần', { tuan: R.weeks }))}</b><span>${esc(U('gxOpenWkS', 'mỗi ngày học {gio}', { gio: hpdLbl(hpd) }))}</span></div>
         <ol class="gx-olegs">${ids.map((id, i) => `<li><i>${i + 1}</i><b>${esc(U('gfLeg', 'Chặng {ten}', { ten: stgF(id, i) }))}</b>${wk(id) ? `<span>${esc(U('gfLegW', 'khoảng {tuan} tuần', { tuan: wk(id) }))}</span>` : ''}</li>`).join('')}${wk('mock') ? `<li><i>${icon.timer(13)}</i><b>${esc(U('gxOpenMock', 'Luyện đề'))}</b><span>${esc(U('gfLegW', 'khoảng {tuan} tuần', { tuan: wk('mock') }))}</span></li>` : ''}</ol>
-        ${P ? `<div class="gx-ofee"><span>${esc(U('gxOpenFee', 'Học phí {thang} tháng, đủ cho lộ trình và ôn lại', { thang: gm }))}</span><b>${A.money(P.price)}</b></div>` : ''}`;
+        ${P ? `<div class="gx-ofee"><span>${esc(U('gxOpenFee', 'Học phí {thang} tháng', { thang: gm }))}</span><b>${A.money(P.price)}</b></div>` : ''}`;
     const acts = `<div class="gx-oacts">${L1 && !R.cls ? `<a class="btn b-r gx-solid" href="${A.url.lesson(L1.s.id)}">${esc(U('gxTrial', 'Học thử Buổi 1 chặng {ten}', { ten: stgF(L1.c.id, ids.indexOf(L1.c.id)) }))} ${icon.next(16)}</a>` : ''}
       <button type="button" class="btn ${L1 && !R.cls ? 'b-link' : 'b-r gx-solid'}" data-gxroute>${esc(U('gxOpenMore', 'Tính theo ngày thi của bạn'))}</button></div>`;
     const card = `<div class="gx-ocard gx-oroute"><div class="gx-eb">${esc(U('gxOpenCardT', 'Lộ trình của bạn'))}</div>
@@ -301,7 +301,7 @@
         const nx = ci >= 0 && ci + 1 < lim ? STEPS[ci + 1] : X.done ? 'res' : X.left[0]; stepSet(cur); go(nx); }; /* đi tiếp đúng câu kế, không nhảy qua câu đã trả lời */
       const home = !document.querySelector('.gx-ask, .gx-top');
       if (b.dataset.gxstep) { tSet(null); if (home) { stepSet(b.dataset.gxstep); location.hash = '#/tu-van'; return false; } go(b.dataset.gxstep); return true; }
-      if (b.dataset.gxoex) { store.get().gExam = b.dataset.gxoex; store.save(); if (A.setGuestExam) A.setGuestExam(b.dataset.gxoex); return true; }
+      if (b.dataset.gxoex) { store.get().gExam = b.dataset.gxoex; store.save(); if (A.setGuestExam) A.setGuestExam(b.dataset.gxoex); const X0 = GS().get(); if (X0.exam && X0.exam !== b.dataset.gxoex) GS().set({ exam: b.dataset.gxoex, goal: '', now: '', tested: '', nowMode: 'self', gf: Object.assign({}, X0.gf || {}, { goal: 0, now: 0 }) }); return true; }
       /* màn mở đầu: chọn đầu ra, mức đang có = trả lời luôn câu đó của Tư vấn */
       if (b.dataset.gxog || b.dataset.gxon) { const O = openPick(); const f = Object.assign({}, O.S.gf || {}); const P = { exam: O.ex, goal: O.goal };
         if (b.dataset.gxog) { P.goal = b.dataset.gxog; f.goal = 1; const LD = GS().ladder(O.ex), gi = LD.findIndex((l) => l[0] === P.goal); if (gi > 0 && LD.findIndex((l) => l[0] === O.now) >= gi) { P.now = LD[gi - 1][0]; P.nowMode = 'self'; } } else { P.now = b.dataset.gxon; P.nowMode = 'self'; f.now = 1; }

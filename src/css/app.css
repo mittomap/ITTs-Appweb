@@ -4280,6 +4280,14 @@ a.ws-chip{text-decoration:none}
 /* Màn hẹp: lộ trình → nút Học thử + học phí → 2 lối tiếp (nút chính không bị đẩy xuống dưới) */
 @media (max-width:900px){.gx-resl{display:contents}.gx-resl .gx-after{grid-template-columns:1fr;order:2}.gx-resg>.gx-buyc{order:1}}
 
+/* Nút xem video hướng dẫn và hộp chiếu (xem-video.js) */
+.xemvd{align-self:flex-start;justify-self:start;margin-top:8px}.xemvd[hidden]{display:none}
+.one-card .xemvd{margin-top:0}
+.dlg.dlg-vd{width:min(860px,calc(100vw - 32px));max-width:none}.dlg.dlg-vd.doc{width:min(420px,calc(100vw - 24px))}
+.dlg-vd video{display:block;width:100%;height:auto;max-height:max(240px,calc(100vh - 210px));max-height:max(240px,calc(100dvh - 210px));cursor:pointer;object-fit:contain;border-radius:12px;background:#F5EFE6}
+.dlg-vd .dlg-acts:empty{display:none}.dlg-vd-b{height:3px;border-radius:2px;background:var(--line);overflow:hidden}.dlg-vd-b i{display:block;height:100%;width:0;background:var(--red)}
+.dlg-vd-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dlg-vd-n{margin-left:auto;font-size:14px}
+
 /* Dùng thử như học viên (guest.js A.tryBar, A.tryLockView; Trải nghiệm .gx-thu): thanh luôn ở đầu trang, nền nhạt, một nút chính */
 .try-bar{background:color-mix(in srgb,var(--bac,#C2410C) 10%,var(--card));padding:8px clamp(12px,2vw,24px);display:flex;flex-direction:column;gap:6px;font-size:14px}
 .try-r1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.try-r1 p{margin:0;flex:1 1 260px;line-height:1.4}
