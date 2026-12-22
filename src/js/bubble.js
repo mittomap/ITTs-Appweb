@@ -93,7 +93,7 @@
   const recent = () => { try { return JSON.parse(sessionStorage.getItem(RK) || '[]'); } catch (e) { return []; } };
   const short = (n) => n.replace(/^Bé\s+/i, '');
   const page = (h) => {
-    h = h || location.hash || '#/';
+    h = h || A.loc.hash || '#/';
     const r = A.routeArea(h); /* khu vực theo sơ đồ URL ở routes.js */
     return { home: 'home', practice: 'practice', exam: 'practice', mock: 'mock', mockTest: 'mock', notebook: 'notebook', mistakes: 'course', modules: 'modules', progress: 'progress', course: 'course', profile: 'profile' }[r] || null;
   };
@@ -110,7 +110,7 @@
     let e = null; try { e = JSON.parse(sessionStorage.getItem(EK) || 'null'); } catch (x) { /* bỏ qua */ }
     if (!e) return null;
     /* Xong buổi được giữ tới trang kế tiếp; các sự kiện khác chỉ còn ý nghĩa trong 20 giây */
-    if (e.kind === 'sessionDone' && A.routeArea(location.hash) === 'lesson') return null;
+    if (e.kind === 'sessionDone' && A.routeArea(A.loc.hash) === 'lesson') return null;
     sessionStorage.removeItem(EK);
     return e.kind === 'sessionDone' || Date.now() - e.at < 20000 ? e : null;
   };
@@ -123,7 +123,7 @@
     if (ev && bank[ev.kind]) { ctx = ev.kind; Object.assign(vars, ev.data); }
     const seen = JSON.parse(sessionStorage.getItem('itts-bub-once') || '{}'), pg = page(h);
     /* Trang danh sách Khóa học đã có thẻ nâng cấp và giá ngay đó: không bật lời nhắc hết hạn để khỏi che giá */
-    const onList = /^#\/khoa-hoc\/?$/.test(h || location.hash || '');
+    const onList = /^#\/khoa-hoc\/?$/.test(h || A.loc.hash || '');
     if (!ctx && A.account && !(A.auth && A.auth.trial) && ['home', 'profile', 'course', 'modules'].includes(pg) && !onList && !seen.expiry) {
       const a = A.account(), s = a.soon && a.soon.slice().sort((x, y) => x.left - y.left)[0];
       if (s) { ctx = 'expiry'; vars.c = s.short; vars.d = s.left; seen.expiry = 1; }

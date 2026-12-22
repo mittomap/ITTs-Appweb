@@ -2,7 +2,7 @@
    Bài dài nhất của từng kiểu màn, trên màn thấp, phóng to, máy tính bảng, điện thoại đứng và ngang:
    1. khối đứng yên (position: sticky) cao hơn màn thì phải tự cuộn bên trong hoặc trượt tới lộ đáy; 2. khung cuộn còn chữ thì có dấu báo, tới cuối thì mất, dòng cuối thấy đủ;
    3. bàn phím tới được cuối bài đọc; 4. bấm số câu thì đầu câu nằm dưới thanh số câu.
-   Chạy: python3 -m http.server 8765 & node scripts/cuon-test.js (~1 phút; smoke-test.js tự gọi; ANH=/thư/mục thì chụp mọi màn). Không gọi máy chủ thật. */
+   Chạy: python3 scripts/may-chu.py & node scripts/cuon-test.js (~1 phút; smoke-test.js tự gọi; ANH=/thư/mục thì chụp mọi màn). Không gọi máy chủ thật. */
 const { chromium } = require('playwright');
 const B = process.env.BASE || 'http://localhost:8765/index.html';
 const CO = [[1366, 768], [1366, 600], [1120, 560], [911, 480], [768, 1024], [390, 844, 1], [844, 390, 1]];

@@ -97,7 +97,7 @@
   const mmss = (s) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 
   A.views.write = (h0, id0) => {
-    const go = (h) => { if (location.hash !== h) location.hash = h; };
+    const go = (h) => { if (A.loc.hash !== h) A.loc.hash = h; };
     const MID = h0 === 'dict' ? 'dict' : 'type';
     const isLk = (x) => x && A.modLocked(MID, A.copyTexts().filter((y) => y.lv === x.lv).findIndex((y) => y.id === x.id));
     let how = h0 === 'dict' ? 'dict' : 'copy', cur = id0 ? A.copyTexts().find((x) => x.id === id0) || null : null;

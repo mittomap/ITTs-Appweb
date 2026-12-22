@@ -38,7 +38,7 @@ jobs:
 
       - name: Chạy smoke test trên bản đóng gói
         run: |
-          python3 -m http.server 8765 >/dev/null 2>&1 &
+          python3 scripts/may-chu.py >/dev/null 2>&1 &
           sleep 1
           MENTOR_E2E=0 node scripts/smoke-test.js
           node scripts/afi-test.js
@@ -62,7 +62,7 @@ jobs:
 
       - name: Chạy scripts/mentor-e2e.js
         run: |
-          python3 -m http.server 8765 >/dev/null 2>&1 &
+          python3 scripts/may-chu.py >/dev/null 2>&1 &
           sleep 1
           node scripts/mentor-e2e.js
 

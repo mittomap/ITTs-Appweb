@@ -1,5 +1,5 @@
 /* Công tắc kỳ thi (EXAMS[kỳ thi].on, admin › Thông tin kỳ thi): tắt TOEIC thì khách và học viên không thấy TOEIC ở đâu, không mở được bằng link,
-   người đã mua vẫn học; trang quản trị vẫn thấy đủ. Chạy: python3 -m http.server 8765 & node scripts/exam-off-test.js */
+   người đã mua vẫn học; trang quản trị vẫn thấy đủ. Chạy: python3 scripts/may-chu.py & node scripts/exam-off-test.js */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/';
 let bad = 0; const ok = (c, t, x) => { if (!c) bad++; console.log((c ? 'ok   ' : 'FAIL ') + t + (c || x == null ? '' : '  ·  ' + JSON.stringify(x))); };

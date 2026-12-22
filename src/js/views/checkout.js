@@ -26,12 +26,12 @@
   A.checkout = (cart) => {
     const c = Object.assign({}, cart || {});
     /* Bán theo tháng: mọi nút mua một khóa (Mua ngay, giỏ, gói Khóa lẻ / Trọn bộ cũ) đưa sang trang chọn lộ trình của kỳ thi đó; chỉ gói 'mo:N' và suất tài trợ 'afi:' vào thẳng thanh toán */
-    if (A.monthsOn && A.monthsOn() && A.url.goal) { const its = c.items || (c.cid ? [{ cid: c.cid, plan: c.plan || '' }] : []), bad = its.find((x) => !/^(mo|afi):/.test(x.plan || '')); if (bad) { location.hash = A.url.goal((A.findCourse(bad.cid) || {}).exam); return; } }
+    if (A.monthsOn && A.monthsOn() && A.url.goal) { const its = c.items || (c.cid ? [{ cid: c.cid, plan: c.plan || '' }] : []), bad = its.find((x) => !/^(mo|afi):/.test(x.plan || '')); if (bad) { A.loc.hash = A.url.goal((A.findCourse(bad.cid) || {}).exam); return; } }
     c.items = (c.items || (c.cid ? [{ cid: c.cid, plan: c.plan || '' }] : [])).map((x) => ({ cid: x.cid, plan: x.plan || P0(x.cid) }));
     const one = c.items.length === 1 && !c.fromCart ? c.items[0].cid : '';
     c.route = A.url.checkout(one); c.who = (A.auth && A.auth.who) || ''; delete c.cid; delete c.plan;
     try { sessionStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { /* bỏ qua */ }
-    if (location.hash === c.route && A.reroute) A.reroute(); else location.hash = c.route;
+    if (A.loc.hash === c.route && A.reroute) A.reroute(); else A.loc.hash = c.route;
   };
 
   /* Giỏ hàng: S.cart = [{ cid, plan }], lưu trên máy. Nút data-addcart="<mã khóa>" ở thẻ khóa, trang khóa; biểu tượng giỏ trên thanh trên cùng */
@@ -57,7 +57,7 @@
     ? `<a class="btn ${small ? 'btn-sm ' : ''}b-o co-incart" href="${A.url.cart()}" data-gocart>${icon.check(16)} Trong giỏ</a>`
     : `<button type="button" class="btn ${small ? 'btn-sm ' : ''}b-o" data-addcart="${c.id}" aria-label="Thêm ${esc(A.courseName(c))} vào giỏ">${icon.cart(16)} Thêm vào giỏ</button>`;
   document.addEventListener('click', (e) => {
-    const g = e.target.closest && e.target.closest('[data-gocart]'); if (g) { e.preventDefault(); e.stopPropagation(); location.hash = A.url.cart(); return; }
+    const g = e.target.closest && e.target.closest('[data-gocart]'); if (g) { e.preventDefault(); e.stopPropagation(); A.loc.hash = A.url.cart(); return; }
     const b = e.target.closest && e.target.closest('[data-addcart]'); if (!b) return;
     e.preventDefault(); e.stopPropagation();
     const c = A.findCourse(b.dataset.addcart); if (!c) return;
@@ -92,7 +92,7 @@
   /* Hỏi máy chủ các đơn đang chờ; đơn đã được xác nhận thì mở lại trang thanh toán của đơn đó để ghi đơn, mở quyền lợi (A.views.checkout: S.autoFinish) */
   let polling = false, held = '';
   /* Đang làm bài, đang gọi Mentor: không kéo học viên sang biên nhận, xong bài mới mở */
-  const inWork = () => /\/buoi-\d+/.test(location.hash) || !!(A.guardMsg && A.guardMsg());
+  const inWork = () => /\/buoi-\d+/.test(A.loc.hash) || !!(A.guardMsg && A.guardMsg());
   const pollWaits = () => {
     if (polling || window.ITTS_ADMIN || !waits().length || !ordApi()) return; polling = true;
     Promise.all(waits().map((w) => ordSend('get', { id: w.oid, tok: w.tok }).then((r) => [w, r]))).then((R) => {
@@ -108,8 +108,8 @@
       });
       putWaits(L);
       if (go && inWork()) { if (held !== go.oid) { held = go.oid; A.toast(String((A.UI_TEXT || {}).ordPaidHold || 'Trung tâm đã xác nhận đơn {ma}. Rời bài này là app mở khóa cho bạn.').replace('{ma}', go.oid)); } return; }
-      if (turn && !go && /^#\/thanh-toan/.test(location.hash) && A.rerenderView) A.rerenderView();
-      if (go) { try { sessionStorage.setItem(KEY, JSON.stringify(Object.assign({}, go.snap, { autoFinish: go.oid, paidTotal: go.paidTotal }))); } catch (e) { /* bỏ qua */ } if (location.hash === go.snap.route && A.reroute) A.reroute(); else location.hash = go.snap.route; }
+      if (turn && !go && /^#\/thanh-toan/.test(A.loc.hash) && A.rerenderView) A.rerenderView();
+      if (go) { try { sessionStorage.setItem(KEY, JSON.stringify(Object.assign({}, go.snap, { autoFinish: go.oid, paidTotal: go.paidTotal }))); } catch (e) { /* bỏ qua */ } if (A.loc.hash === go.snap.route && A.reroute) A.reroute(); else A.loc.hash = go.snap.route; }
     });
   };
   A.ordPoll = pollWaits;
@@ -120,7 +120,7 @@
     const sub = String(T.ordWaitSub || 'Mã đơn {ma}{tien}. Trung tâm xác nhận xong là app tự mở quyền lợi.').replace('{ma}', w.oid).replace('{tien}', w.tot ? ' · ' + A.money(w.tot) : '');
     return `<div class="exp-note warn ord-wait" role="status"><span class="exp-ic" aria-hidden="true">${icon.clock ? icon.clock(20) : ''}</span><p><b>${esc(T.ordWaitTitle || 'Đơn đang chờ xác nhận')}</b>${L.length > 1 ? ' (' + L.length + ')' : ''}<br><span class="muted">${esc(sub)}</span></p><button type="button" class="btn btn-sm b-o" data-ordwait="${esc(w.oid)}">${esc(T.ordWaitBtn || 'Xem mã chuyển khoản')}</button></div>`;
   };
-  A.ordWaitOpen = (oid) => { const w = waits().find((x) => x.oid === oid); if (!w || !w.snap) return; try { sessionStorage.setItem(KEY, JSON.stringify(w.snap)); } catch (e) { /* bỏ qua */ } if (location.hash === w.snap.route && A.reroute) A.reroute(); else location.hash = w.snap.route; };
+  A.ordWaitOpen = (oid) => { const w = waits().find((x) => x.oid === oid); if (!w || !w.snap) return; try { sessionStorage.setItem(KEY, JSON.stringify(w.snap)); } catch (e) { /* bỏ qua */ } if (A.loc.hash === w.snap.route && A.reroute) A.reroute(); else A.loc.hash = w.snap.route; };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-ordwait]'); if (b) { e.preventDefault(); A.ordWaitOpen(b.dataset.ordwait); } });
   /* Nhịp hỏi giãn dần theo tuổi đơn mới nhất (đỡ tải máy chủ): dưới 10 phút 8 giây, dưới 1 giờ 30 giây, sau đó 2 phút; app chạy nền thì không hỏi */
   const pollGap = () => { const W = liveW(); if (!W.length && waits().length) return 12e4; /* chỉ còn đơn đã hủy: hỏi thưa */ const a = W.length ? Date.now() - Math.max(0, ...W.map((w) => +w.at || 0)) : 0; /* chưa có đơn: nhịp ngắn, không gọi mạng, để đơn vừa đặt được hỏi ngay */ return a < 6e5 ? 8e3 : a < 36e5 ? 3e4 : 12e4; };
@@ -399,7 +399,7 @@
       store.reload(); /* đọc lại trước khi ghi đơn: tab khác có thể vừa mua */
       /* Đơn này đã được mở ở tab khác: không cộng hạn lần nữa, sang đúng biên nhận đó */
       const dup = S.oid && (store.get().orders || []).find((o) => o.oid === S.oid);
-      if (dup) { putWaits(waits().filter((w) => w.oid !== S.oid)); try { sessionStorage.removeItem(KEY); } catch (e) { /* bỏ qua */ } applyOwned(); location.hash = A.url.order(dup.id); return; }
+      if (dup) { putWaits(waits().filter((w) => w.oid !== S.oid)); try { sessionStorage.removeItem(KEY); } catch (e) { /* bỏ qua */ } applyOwned(); A.loc.hash = A.url.order(dup.id); return; }
       const O = A.orderCalc(S), st = store.get(), now = d0(Date.now()), at = Date.now();
       /* Đơn chuyển khoản: chỉ mở quyền lợi khi số tiền máy chủ ghi nhận (nhân viên đã đối chiếu) đủ cho đơn trên máy; thiếu (đơn trên máy bị sửa, giá đã tăng) thì giữ đơn chờ, nhờ liên hệ */
       if (S.autoFinish && S.paidTotal != null && O.total > +S.paidTotal) { busy = false; delete S.autoFinish; keep(); putWaits(waits().filter((w) => w.oid !== S.oid)); A.toast(String((A.UI_TEXT || {}).coPaidLess || 'Đơn {ma} đã được xác nhận, nhưng số tiền không khớp với đơn trên máy này. Bạn liên hệ trung tâm và gửi kèm mã đơn để được mở khóa.').replace('{ma}', S.oid || ''), { type: 'warn' }); return; }
@@ -451,7 +451,7 @@
       store.save(); applyOwned(); starts.forEach(([ex, cid]) => { if (cid) A.startAdopt(ex, cid); });
       try { sessionStorage.removeItem(KEY); } catch (e) { /* bỏ qua */ }
       /* Không bật toast ở đây: biên nhận đã ghi rõ những gì vừa mở, toast từng đè lên mã đơn trên điện thoại */
-      location.hash = A.url.order(id);
+      A.loc.hash = A.url.order(id);
     };
 
     /* Hai tab cùng thấy đơn đã xác nhận: lần lượt từng tab ghi đơn */
@@ -507,7 +507,7 @@
             keep(); scrollTo(0, 0); A.rerenderView(); startTick(); return;
           }
           if (S.step === 2 && isOff()) { S.step = 0; delete S.lockAt; delete S.tok; delete S.said; delete S.fx; keep(); scrollTo(0, 0); return true; }
-          if (S.step === 2 && S.tok && S.said) { location.hash = '#/'; return; }
+          if (S.step === 2 && S.tok && S.said) { A.loc.hash = '#/'; return; }
           if (S.step === 2 && S.tok) { S.said = Date.now(); keep(); A.toast((A.UI_TEXT || {}).coPaidToast || 'App đã ghi nhận. Khi trung tâm xác nhận đã nhận tiền, khóa học sẽ tự mở.'); pollWaits(); return true; }
           if (S.step === 2) { if (holdLeft() <= 0) { expire(); scrollTo(0, 0); A.toast(errs.hold); return true; } busy = true; setTimeout(finishOne, 1200); return true; }
         }
@@ -519,7 +519,7 @@
             A.busyBtn(F.send('look', { code: F.codeOf(cv), dev: F.dev() }).then((r) => { if (promoIn !== cv || !document.getElementById('co-promo')) return; const g = r.g || {}, has = F.exams(g.cids), ph = String((A.store.get().profile || {}).phone || '').replace(/\D/g, ''), v = { clb: g.club, duoi: g.tail, co: has.join(', '), kt: ex.join(', ') };
               const bad = !r.ok ? F.tx({ code: 'errCode', old: 'errOld' }[r.error] || 'errNet') : g.st === 'off' || g.st === 'exp' ? F.tx(g.st === 'off' ? 'errOff' : 'errExp', v) : g.tail && !g.mine && ph && ph.slice(-3) !== g.tail ? F.tx('errPhone', v) : ex.length && has.length && !ex.some((x) => has.includes(x)) ? F.tx('errExam', v) : '';
               if (bad) { promoMsg = bad; promoBad = true; if (A.rerenderView) A.rerenderView(); return; }
-              const one = ex.length === 1 && g.cids.includes('lt-' + ex[0]); if (one) F.picked[F.codeOf(cv)] = 'lt-' + ex[0]; F.putGo(cv); location.hash = A.url.afi(cv); }), b); return; }
+              const one = ex.length === 1 && g.cids.includes('lt-' + ex[0]); if (one) F.picked[F.codeOf(cv)] = 'lt-' + ex[0]; F.putGo(cv); A.loc.hash = A.url.afi(cv); }), b); return; }
           const p = A.findPromo(promoIn);
           if (!p) { promoMsg = 'Nhập mã giới thiệu'; return true; }
           if (p.err) { promoMsg = p.err; S.promo = ''; } else { S.promo = p.code; promoIn = p.code; const O = A.orderCalc(S); promoMsg = O.total === 0 ? 'Đã áp dụng mã. Đơn còn 0đ nên bạn chỉ cần bấm Xác nhận' : 'Đã áp dụng mã, giảm ' + A.money(O.promoOff); }

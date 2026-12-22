@@ -10,6 +10,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 |---|---|
 | `dev.html` | Khung app nạp từng file nguồn; sửa danh sách `<script>` ở đây khi thêm file JS |
 | `index.html`, `mentor.html`, `version.json`, `dist/` | SINH RA bởi `build.sh`, không sửa tay |
+| `404.html`, `admin/`, `mentor/`, `luyen-tap/`, `thi-thu/`, `khoa-hoc/`... (thư mục trùng tên trang) | SINH RA bởi `scripts/trang-tinh.js`: trang tĩnh cho địa chỉ không dấu # |
 | `admin.html` | Khung trang quản trị (sửa tay được). Mỗi lần build đổi số phiên bản `?v=` / tên `dist/` trong `admin.html`, `dev.html`, `src/js/app.js` và tự `git add`: diff ở 3 file này sau build là bình thường |
 | `content-data.js` | Nội dung đã xuất bản từ admin (`{}` = dùng nội dung gốc trong code) |
 | `src/css/app.css` | Toàn bộ giao diện app học viên |
@@ -28,11 +29,12 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 
 | File | Việc |
 |---|---|
-| `auth.js` | Đăng nhập bản demo (nạp ĐẦU TIÊN): tài khoản `demo`/`admin` (mật khẩu 12345), tài khoản dùng thử `thu` (khách bấm Xem thử, dữ liệu `~thu`, không đăng nhập bằng mật khẩu), tài khoản tự tạo, phiên riêng từng tab, tách dữ liệu học viên theo tài khoản; `A.auth` (docs/02 mục 14c, docs/03 mục 8b) |
+| `duong-dan.js` | **Địa chỉ không dấu #**, nạp trước mọi file: `A.loc.hash` (đọc, chuyển trang), `A.loc.replace`, `A.loc.link`; link cũ có # tự đổi. Trang tĩnh: `scripts/trang-tinh.js`, tiêu đề chia sẻ và tên miền: `src/dia-chi.json`; test `link-test.js` (docs/03 mục 7) |
+| `auth.js` | Đăng nhập bản demo (nạp ngay sau `duong-dan.js`): tài khoản `demo`/`admin` (mật khẩu 12345), tài khoản dùng thử `thu` (khách bấm Xem thử, dữ liệu `~thu`, không đăng nhập bằng mật khẩu), tài khoản tự tạo, phiên riêng từng tab, tách dữ liệu học viên theo tài khoản; `A.auth` (docs/02 mục 14c, docs/03 mục 8b) |
 | `dong-bo.js` + `scripts/apps-script/tk.gs` | Tài khoản theo số điện thoại: đăng nhập máy khác, tự lưu, gộp ba chiều (`A.tkMerge`), mật khẩu tạm, thẻ nhắc `A.tkNote`. Khóa đồng bộ ở `KEYS` trong `dong-bo.js`: thêm dữ liệu học viên mới dạng khóa riêng thì thêm vào đây. Test `tk-test.js` |
 | `app.js` (khách) | Khung khách riêng: thanh trên `.g-top` có 3 mục `GNAV` (Tư vấn lộ trình, Trải nghiệm, Học phí; chữ `gNav*`), ẩn menu trái; khách mở `#/khoa-hoc` = `A.views.guestFee`, `#/module` → `#/hoc-thu`, `#/kiem-tra-dau-vao` → bài kiểm tra tại chỗ ở Tư vấn lộ trình (luồng bán khóa, `views/guest.js`) | Trang chủ khách `#/` = màn mở đầu; tư vấn `#/tu-van` (GNAV mục 1).
 | `login.js` | Hộp Đăng nhập / Tạo tài khoản (`A.loginDlg`), trang cần đăng nhập (`A.loginWall`), khách làm thử (`A.guestCan`) |
-| `app.js` | Định tuyến hash (bảng route ở đầu file = nguồn đúng nhất cho URL), khung app, vẽ lại trang |
+| `app.js` | Định tuyến theo khóa `#/...` (bảng route ở đầu file = nguồn đúng nhất cho URL), khung app, vẽ lại trang |
 | `routes.js` | Tạo link `A.url.*`, đọc link, đổi link cũ → mới |
 | `util.js` | `A.icon` (bộ line icon), `A.pageHead` (khối đầu trang), linh vật, đọc to |
 | `store.js` | Tiến độ học trong `localStorage 'itts-app-v1'` |

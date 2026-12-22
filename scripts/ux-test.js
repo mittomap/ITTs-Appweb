@@ -1,5 +1,5 @@
 /* Việc hằng ngày của học viên (docs/10 mục "Kiểm theo việc"): việc cần làm phải thấy ngay hoặc cách 1-2 lần bấm, không mất bài đang làm, xem lại được bài đã nộp.
-   Chạy: python3 -m http.server 8765 & node scripts/ux-test.js  (smoke-test.js tự gọi). Không gọi máy chủ thật. */
+   Chạy: python3 scripts/may-chu.py & node scripts/ux-test.js  (smoke-test.js tự gọi). Không gọi máy chủ thật. */
 const { chromium } = require('playwright');
 const B = process.env.BASE || 'http://localhost:8765/index.html', DAY = 864e5;
 const buy = (cid, ago, months) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: months || 6, price: 1, paid: 1 });
@@ -25,13 +25,13 @@ let fail = 0; const check = (ok, t) => { console.log((ok ? 'OK  ' : 'LỖI ') + 
       await p.click('[data-hub=help]'); check(await p.locator('.dlg-hub [data-dlg=zalo], .dlg-hub a[href^="tel:"], .dlg-hub [data-dlg=tour]').count() >= 3, `${w}px ${who}: nút ? có hướng dẫn, Zalo, hotline`); await p.keyboard.press('Escape');
       /* 3) Điện thoại: mọi trang chính cách tối đa 2 lần bấm */
       if (w < 700) { await p.click('.tabbar [data-hub=more]'); const L = await p.$$eval('.dlg-hub a, .tabbar a', (a) => a.map((x) => x.getAttribute('href'))); const need = ['#/', '#/khoa-hoc', '#/luyen-tap', '#/thi-thu', '#/hoi-mentor', '#/tien-do', '#/module', ...(who === 'toeic' ? [] : ['#/dang-ky-thi']), '#/ho-so']; const miss = need.filter((x) => !L.includes(x)); check(!miss.length && L.some((x) => /so-cau-sai$/.test(x)), `${w}px ${who}: thanh dưới + Thêm đủ mọi trang${miss.length ? ', thiếu ' + miss : ''}`);
-        await p.click('.dlg-hub a[href="#/tien-do"]'); await p.waitForTimeout(250); check(await p.evaluate(() => location.hash === '#/tien-do' && !document.querySelector('.dlg-hub')), `${w}px ${who}: bấm mục trong Thêm thì mở trang, đóng hộp`); }
+        await p.click('.dlg-hub a[href="#/tien-do"]'); await p.waitForTimeout(250); check(await p.evaluate(() => App.loc.hash === '#/tien-do' && !document.querySelector('.dlg-hub')), `${w}px ${who}: bấm mục trong Thêm thì mở trang, đóng hộp`); }
       check(!p.errs.length, `${w}px ${who}: không lỗi JS ${p.errs[0] || ''}`); await p.context().close();
     }
     const p = await open('demo', w);
     /* 4) Ba Sổ câu sai đi qua lại được */
     await p.to('#/luyen-tap/so-cau-sai'); check(await p.locator('.ws-books a').count() === 3, `${w}px Sổ câu sai: có đủ ba sổ`);
-    await p.click('.ws-books a:first-child'); await p.waitForTimeout(300); check(/khoa-hoc\/.*so-cau-sai/.test(await p.evaluate(() => location.hash)) && await p.locator('.ws-books [aria-current=page]').count() === 1, `${w}px Sổ câu sai: sang sổ Buổi học`);
+    await p.click('.ws-books a:first-child'); await p.waitForTimeout(300); check(/khoa-hoc\/.*so-cau-sai/.test(await p.evaluate(() => App.loc.hash)) && await p.locator('.ws-books [aria-current=page]').count() === 1, `${w}px Sổ câu sai: sang sổ Buổi học`);
     /* 7) Trang khóa: có nút tới buổi kế tiếp ngay đầu trang; danh sách dài thì gập */
     await p.to('#/khoa-hoc/vstep-b1'); check(await p.locator('[data-tour-at=course-go]').evaluate((e) => e.getBoundingClientRect().bottom < innerHeight).catch(() => false) && await p.locator('.sess-now').count() === 1, `${w}px trang khóa: nút và nhãn buổi tiếp theo`);
     const n0 = await p.locator('.sess-row').count(); await p.click('[data-allses]'); await p.waitForTimeout(150); check(await p.locator('.sess-row').count() > n0, `${w}px trang khóa: Xem đủ mở hết danh sách`);

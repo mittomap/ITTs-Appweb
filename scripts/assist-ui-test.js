@@ -1,5 +1,5 @@
 /* Trợ lý bé: máy chủ hoi.gs (chạy THẬT trong Node, giả Sheet) + khung chat (máy tính, iPhone; khách, học viên). Không gọi máy chủ thật.
-   python3 -m http.server 8765 & node scripts/assist-ui-test.js   (SHOT=/tmp/x để lưu ảnh; ~40 giây) */
+   python3 scripts/may-chu.py & node scripts/assist-ui-test.js   (SHOT=/tmp/x để lưu ảnh; ~40 giây) */
 const { chromium, devices } = require('playwright'), fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const BASE = (process.env.BASE || 'http://localhost:8765/').replace(/\/?$/, '/'), SHOT = process.env.SHOT, KEY = 'mat-khau-thu-1234';
 let bad = 0; const check = (ok, t, x) => { if (!ok) bad++; console.log((ok ? '  ok   ' : '  LỖI  ') + t + (ok || x === undefined ? '' : ' ' + JSON.stringify(x))); };

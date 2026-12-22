@@ -41,7 +41,7 @@ for lan in 1 2 3; do
     node scripts/check-sessions.js > "$TMP/kt.log" || { grep -v "^  !" "$TMP/kt.log" | tail -30 | tee -a "$SUM"; hong "Nội dung mới không qua bài kiểm buổi học (danh sách ở trên)."; }
     ./scripts/build.sh > "$TMP/build.log" 2>&1 || { tail -15 "$TMP/build.log"; hong "Build lỗi."; }
     git add src dist *.html version.json huong-dan
-    if [ -z "$SRV" ]; then python3 -m http.server 8765 >/dev/null 2>&1 & SRV=$!; sleep 1; fi
+    if [ -z "$SRV" ]; then python3 scripts/may-chu.py >/dev/null 2>&1 & SRV=$!; sleep 1; fi
     MENTOR_E2E=0 node scripts/smoke-test.js > "$TMP/smoke.log" 2>&1 || { grep FAIL "$TMP/smoke.log" | head -20 | tee -a "$SUM"; hong "Kiểm tự động không đạt (danh sách ở trên)."; }
   fi
   git add src docs scripts/olms/moc.json

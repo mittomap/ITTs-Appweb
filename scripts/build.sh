@@ -59,6 +59,8 @@ awk -v V="$V" '
   /<script src="src\/js\// { if (!done) { print "<script>window.ITTS_LAZY=\"dist/bai-" V ".js?v=" V "\"</script>"; print "<script src=\"dist/hv-" V ".js?v=" V "\" onerror=\"if(!/[?&]r=/.test(location.search))location.replace(location.pathname+\047?r=\047+Date.now()+location.hash)\"></script>"; done = 1 } next }
   { gsub(/src\/css\/app\.css\?v=[0-9]+/, "dist/app-" V ".css?v=" V); print }
 ' dev.html > index.html
+# Trang tĩnh cho đường dẫn không dấu # (luyen-tap/index.html, admin/, 404.html...) và thẻ chia sẻ của index.html
+node scripts/trang-tinh.js
 # Cổng Mentor = trang quản trị chạy ở chế độ Mentor (src/admin/flag-mentor.js), cùng bản đóng gói
 sed -e 's#src/admin/flag.js#src/admin/flag-mentor.js#' -e 's#<title>[^<]*</title>#<title>Cổng Mentor · The Tutors</title>#' -e 's#<meta name="robots"[^>]*>#&\n<meta name="description" content="Cổng Mentor The Tutors: điều hành buổi Mentor qua Zoom, học viên đã gặp, báo sự cố.">#' admin.html > mentor.html
 printf '{"v":"%s"}\n' "$V" > version.json
@@ -67,5 +69,5 @@ echo "build $V: $(wc -c < dist/hv-$V.js) B js học viên (+ $(wc -c < dist/bai-
 # trang thật trỏ tới file không có trên GitHub, admin hiện "Trang quản trị chưa mở được").
 # smoke-test.js kiểm lại: mọi file trang HTML trỏ tới phải nằm trong git.
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  git add -A dist/ 2>/dev/null; git add dist/app-$V.js dist/app-$V.css dist/hv-$V.js dist/bai-$V.js index.html admin.html mentor.html dev.html version.json src/js/app.js 2>/dev/null || true
+  git add -A dist/ 2>/dev/null; git add dist/app-$V.js dist/app-$V.css dist/hv-$V.js dist/bai-$V.js index.html admin.html mentor.html dev.html version.json src/js/app.js 404.html $(node -p "require('./dist/trang-tinh.json').join(' ')") 2>/dev/null || true
 fi

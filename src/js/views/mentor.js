@@ -84,7 +84,7 @@
       if (!x.skill && !x.part) skill = skillOf(text); /* mở từ trang Hỏi Mentor: đoán kỹ năng theo câu hỏi, không gắn đại */
       const q = { skill, text: text.trim(), files: [], ctx, from: ctx.where || ctx.q ? 'lesson' : 'text' };
       if (v === 'send') sendAsk(q, trial, T('tAsked', { next: A.mq.nextTxt() }));
-      else if (v === 'zoom') pendFirst().then((go) => { if (!go) return; const r = A.mq.join(q); if (r.err) A.toast(r.err, 'err'); else { location.hash = '#/hoi-mentor'; A.mq.sent().then((ok) => (ok ? A.toast(T('tQueued'), 'ok') : notSent(q))); } });
+      else if (v === 'zoom') pendFirst().then((go) => { if (!go) return; const r = A.mq.join(q); if (r.err) A.toast(r.err, 'err'); else { A.loc.hash = '#/hoi-mentor'; A.mq.sent().then((ok) => (ok ? A.toast(T('tQueued'), 'ok') : notSent(q))); } });
       else if (v === 'start') A.startMentor();
       else if (v === 'shop') { try { sessionStorage.setItem(DK, JSON.stringify({ skill, text: (ctx.where ? ctx.where + (ctx.q ? ': ' + ctx.q : '') + '\n' : '') + text.trim(), files: [] })); } catch (e) { /* bỏ qua */ } A.showShop('mentor'); }
       return v;
@@ -94,7 +94,7 @@
   /* Máy chủ chưa nhận (đã tự gửi lại 3 lần): trả câu hỏi về ô nhập ở trang Hỏi Mentor, báo rõ là chưa gửi */
   const notSent = (q) => {
     const F = draft(); if (!String(F.text || '').trim()) { F.text = A.mq.noQ(q.text) ? '' : q.text; F.skill = q.skill || ''; F.files = (q.files || []).slice(); F.want = q.want || ''; keep(F); }
-    A.toast(T('tNotSent'), { type: 'warn', long: true, key: 'mq-notsent' }); if (backIn && /^#\/hoi-mentor/.test(location.hash)) backIn();
+    A.toast(T('tNotSent'), { type: 'warn', long: true, key: 'mq-notsent' }); if (backIn && /^#\/hoi-mentor/.test(A.loc.hash)) backIn();
   };
   let backIn = null;
   const sendAsk = (q, trial, done) => { A.mq.ask(Object.assign(q, { trial })); if (trial) A.mq.useFree(); return A.mq.sent().then((ok) => { if (ok) { A.toast(done, 'ok'); return true; } if (trial) A.mq.backFree(); notSent(q); return false; }); };

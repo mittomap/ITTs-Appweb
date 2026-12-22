@@ -28,11 +28,11 @@
 
   /* Kỳ thi của trang đang mở, hoặc kỳ thi người dùng đã tự chọn; '' khi chưa rõ (VSTEP do app đặt sẵn không tính là đã chọn) */
   A.assistExamHere = () => { try {
-    const X = A.examList(), m = location.hash.match(/^#\/khoa-hoc\/([\w-]+)/), c = m && A.findCourse(m[1]); if (c && X.includes(c.exam)) return c.exam;
+    const X = A.examList(), m = A.loc.hash.match(/^#\/khoa-hoc\/([\w-]+)/), c = m && A.findCourse(m[1]); if (c && X.includes(c.exam)) return c.exam;
     if (guest()) return A.guestPicked(); const own = [...new Set(A.COURSES.filter((x) => x && x.owned).map((x) => x.exam))];
     const tab = X.find((e) => on('[data-gq=exam],[data-gexam],.filters [data-ex]', e)); if (tab && (own.length || tab !== 'VSTEP' || A.guestPicked())) return tab; /* tab đang sáng trên trang đi trước kỳ thi đã mua */
     if (own.length === 1) return own[0];
-    const g = location.hash.match(/^#\/chon-lo-trinh\/([\w-]+)/), s = sessionStorage.getItem('itts-ex') || (own.length ? '' : A.guestPicked()); return X.find((e) => g && e.toLowerCase() === g[1]) || (X.includes(s) ? s : ''); } catch (x) { return ''; } };
+    const g = A.loc.hash.match(/^#\/chon-lo-trinh\/([\w-]+)/), s = sessionStorage.getItem('itts-ex') || (own.length ? '' : A.guestPicked()); return X.find((e) => g && e.toLowerCase() === g[1]) || (X.includes(s) ? s : ''); } catch (x) { return ''; } };
 
   /* Nút của một câu trả lời: [{ g, t, ask }]. o = { ex, cid, goal, said } (said: kỳ thi được nhắc trong đoạn chat, không phải đoán theo trang) */
   A.assistBtns = (go, o) => {
@@ -52,16 +52,16 @@
 
   /* Mở trang rồi kiểm. Trả Promise { ok, here (đang ở sẵn), stay (người dùng chọn ở lại), g, name, o } */
   A.assistGoTo = (g, o) => {
-    const one = A.examList().length === 1 ? A.examList()[0] : ''; o = Object.assign({}, o, { ex: o.ex || one }); const H = how(g), G = A.assistGo()[g] || [], from = location.hash || '#/';
+    const one = A.examList().length === 1 ? A.examList()[0] : ''; o = Object.assign({}, o, { ex: o.ex || one }); const H = how(g), G = A.assistGo()[g] || [], from = A.loc.hash || '#/';
     const href = g[0] === '@' ? g.slice(1) : g[0] === '#' ? '#/so-tay/' + g.slice(1) : H ? H.href(o) : guest() && G[2] ? G[2] : G[1] || o.href;
-    const at = () => (A.legacyHash && A.legacyHash(location.hash)) || location.hash || '#/', same = () => at().replace(/\/$/, '') === href.replace(/\/$/, '') || location.hash === href;
+    const at = () => (A.legacyHash && A.legacyHash(A.loc.hash)) || A.loc.hash || '#/', same = () => at().replace(/\/$/, '') === href.replace(/\/$/, '') || A.loc.hash === href;
     const good = () => same() && (!H || !o.ex || H.ok(o)), name = () => { const t = String(((A.curView && A.curView()) || {}).title || '').trim(); return fill((S().pages || {})[H && H.cid ? 'chang' : g === 'gia' && !guest() ? 'giaHv' : g] || (t ? 'trang ' + t : 'trang này'), H && H.cid ? Object.assign({}, o, { cid: H.cid(o) }) : o); };
     const was = same() && (!H || !o.ex || H.ok(o)); try { if (H && H.set && o.ex) H.set(o); } catch (x) { /* để bước kiểm báo */ }
-    if (same()) { if (H && !was) A.reroute(); } else location.hash = href; /* cùng đường dẫn mà khác kỳ thi, đầu ra: dựng lại trang từ đầu, vì trang có thể giữ lựa chọn cũ */ if (was) window.scrollTo(0, 0);
+    if (same()) { if (H && !was) A.reroute(); } else A.loc.hash = href; /* cùng đường dẫn mà khác kỳ thi, đầu ra: dựng lại trang từ đầu, vì trang có thể giữ lựa chọn cũ */ if (was) window.scrollTo(0, 0);
     return new Promise((done) => { let n = 0, dlg = 0; const t = setInterval(() => {
       if ($('.dlg')) { dlg = 1; return; } /* đang hỏi "thoát bài?": chờ người học trả lời */
       if (good()) { clearInterval(t); const fee = g === 'gia' && !guest() && $('.gl-optrow'); if (fee) { (fee.closest('.gl-sec') || fee).scrollIntoView({ block: 'start' }); window.scrollBy(0, -84); } /* trang của học viên: học phí nằm dưới các câu hỏi */ done({ ok: true, here: was, g, name: name(), o }); }
-      else if (dlg && (location.hash || '#/') === from) { clearInterval(t); done({ stay: true, g, o }); }
+      else if (dlg && (A.loc.hash || '#/') === from) { clearInterval(t); done({ stay: true, g, o }); }
       else if (++n > 24) { clearInterval(t); done({ ok: false, g, name: name(), o }); } }, 100); });
   };
   /* Câu bé báo sau khi mở, theo giọng bé đang chọn, và 1 đến 2 câu nên hỏi tiếp */

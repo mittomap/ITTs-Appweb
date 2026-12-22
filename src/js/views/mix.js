@@ -14,7 +14,7 @@
 
   A.views.mix = (P) => {
     const N = P.blocks.length, get = () => bag()[P.id] || { p: {} }, EX = A.examOf(P);
-    let root, here = location.hash, at = A.PV && A.PV.mix != null && P.blocks[A.PV.mix] ? A.PV.mix : -1, run = null, saveT = null;
+    let root, here = A.loc.hash, at = A.PV && A.PV.mix != null && P.blocks[A.PV.mix] ? A.PV.mix : -1, run = null, saveT = null;
     const st = (i) => get().p[i], isDone = (i) => !!(st(i) || {}).done;
     const flush = () => { clearTimeout(saveT); saveT = null; store.save(); };
     const nm = (i) => A.skMeta(P.blocks[i].skill).name;
@@ -78,7 +78,7 @@
       if (!keep) scrollTo({ top: 0 });
     };
     const inPart = () => { const h = history.state; return !!(h && h.mx === P.id); };
-    const pop = () => { if (!root || location.hash !== here) return; const h = history.state; open(h && h.mx === P.id && P.blocks[h.i] ? h.i : -1); };
+    const pop = () => { if (!root || A.loc.hash !== here) return; const h = history.state; open(h && h.mx === P.id && P.blocks[h.i] ? h.i : -1); };
     const go = (i) => {
       if (A.PV) return open(i);
       if (i < 0) { if (inPart()) history.back(); else open(-1); return; }

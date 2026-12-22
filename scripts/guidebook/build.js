@@ -4,7 +4,7 @@
       tìm vị trí từng "chỗ chỉ" của các dòng giải thích trên ảnh.
    3. Ghi src/js/data/guidebook-shots.js (ảnh + vị trí số), huong-dan/img/*.jpg và bản in huong-dan/index.html (cả hai cuốn, in ra PDF được),
       rồi đóng gói lại để app có dữ liệu ảnh mới.
-   Chạy ở thư mục gốc: python3 -m http.server 8765 &  node scripts/guidebook/build.js
+   Chạy ở thư mục gốc: python3 scripts/may-chu.py &  node scripts/guidebook/build.js
    Biến ONLY=ma-trang,ma-trang chỉ chụp lại vài trang (giữ ảnh các trang khác). */
 const fs = require('fs'), path = require('path'), { execSync } = require('child_process');
 const { chromium } = require('playwright');

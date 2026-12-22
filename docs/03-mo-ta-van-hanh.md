@@ -70,7 +70,7 @@ Tên file mang số phiên bản để không trình duyệt / CDN nào dùng l�
 Cần Playwright + Chromium. Mở máy chủ tĩnh ở cổng 8765 rồi chạy:
 
 ```bash
-python3 -m http.server 8765 &
+python3 scripts/may-chu.py &
 node scripts/smoke-test.js         # bắt buộc trước khi đăng
 node scripts/url-test.js           # khi sửa URL / điều hướng
 node scripts/mentor-e2e.js         # khi sửa Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả, Zoom giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor)
@@ -131,7 +131,7 @@ Quy trình hiện tại (nhiều người / nhiều đợt sửa song song):
 git checkout main && git pull origin main      # luôn kéo main ngay trước khi đẩy
 # ... gộp thay đổi ...
 ./scripts/build.sh
-python3 -m http.server 8765 & node scripts/smoke-test.js
+python3 scripts/may-chu.py & node scripts/smoke-test.js
 git add -A && git commit -m "..."
 git push origin main
 git push origin main:claude/project-thread-hwxu91   # không bắt buộc nữa: CI tự đưa sau khi smoke test qua (mục 5a)
@@ -191,7 +191,22 @@ Thay nội dung lớn bằng code (thêm buổi mới): khóa chính (B1) thêm 
 
 ## 7. Sơ đồ URL
 
-App học viên (hash route, tiếng Việt không dấu; tạo link bằng `A.url.*` trong `src/js/routes.js`, link cũ tự chuyển):
+**Địa chỉ không có dấu # (22/12/2026, anh: "có dấu # hơi kỳ").** Cột URL ở bảng dưới là *khóa* viết trong code; địa chỉ người dùng thấy bỏ `#/` và thêm `/` cuối:
+
+| Trong code | Thanh địa chỉ |
+|---|---|
+| app `#/luyen-tap/nghe/de-4` | `https://mittomap.github.io/ITTs-Appweb/luyen-tap/nghe/de-4/` |
+| quản trị app `#/khoa-hoc` | `…/ITTs-Appweb/admin/khoa-hoc/` |
+| Cổng Mentor `#/lich-ca` | `…/ITTs-Appweb/mentor/lich-ca/` |
+
+- **Một nơi lo hết: `src/js/duong-dan.js`** (nạp đầu tiên). Viết link, route vẫn là `'#/...'`. Đọc trang đang mở bằng `A.loc.hash`, chuyển trang `A.loc.hash = '#/...'`, thay trang không thêm lịch sử `A.loc.replace('#/...')`, link gửi ra ngoài (sao chép, QR, tin nhắn) `A.loc.link('#/...')`. Không đọc `location.hash` (nay luôn trống): `scripts/link-test.js` chặn. Sự kiện `hashchange` vẫn có như cũ, kể cả khi bấm Back.
+- **Link cũ có #** (voucher, QR, tin nhắn, bài fanpage, `admin.html#/...`, `mentor.html`) tự đổi sang địa chỉ mới, giữ mã và tham số.
+- **Mở thẳng, tải lại:** `scripts/trang-tinh.js` (build gọi) sinh `<trang>/index.html` cho trang chính, khóa, đề luyện, đề thi thử (mã 200, có tiêu đề và ảnh khi dán vào Zalo, Facebook); địa chỉ sâu khác (buổi học, đơn hàng, mã voucher) do `404.html` đỡ: trang vẫn mở đúng nhưng máy chủ báo mã 404 nên dán link không có ảnh. Các file này không mang số phiên bản, chỉ đổi khi thêm bớt khóa, đề, sửa tiêu đề. Đừng sửa tay.
+- **Đổi tên miền:** sửa `goc` trong `src/dia-chi.json` rồi build. Tiêu đề, mô tả khi chia sẻ cũng ở file này.
+- **Vẫn còn #:** artifact trên claude.ai, khung xem trước trong trang quản trị, `dev.html` (không đổi được địa chỉ ở đó).
+- **Chạy trong máy:** `python3 scripts/may-chu.py` thay cho `http.server` (biết trả `404.html` như GitHub Pages). Thêm trang mới: thêm route ở `app.js`, thêm dòng tiêu đề vào `src/dia-chi.json`.
+
+App học viên (tiếng Việt không dấu; tạo link bằng `A.url.*` trong `src/js/routes.js`, link cũ tự chuyển):
 
 | URL | Trang |
 |---|---|

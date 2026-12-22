@@ -151,7 +151,7 @@
     trial: who === 'thu',
     tryClean() { if (!L) return; const ks = []; for (let i = 0; i < L.length; i++) { const k = L.key(i); if (k && /~thu$/.test(k)) ks.push(k); } ks.forEach(lr); },
     tryStart(to) { if (who && who !== 'thu') return; sset(SK, 'thu'); /* tab khác đang dùng thử thì vào chung, không dựng lại; dữ liệu chỉ xóa khi Thoát */ location.hash = to || '#/'; location.reload(); },
-    tryEnd(to) { this.tryClean(); roi = true; sset(SK, ''); location.hash = to || '#/hoc-thu'; location.reload(); }
+    tryEnd(to) { this.tryClean(); roi = true; sset(SK, ''); A.loc.hash = to || '#/hoc-thu'; location.reload(); }
   };
   /* Đang bán thật mà phiên quản trị trên máy này vào bằng mật khẩu mẫu, hoặc quá 30 ngày: đăng nhập lại */
   if (who === 'admin' && !navigator.webdriver) document.addEventListener('DOMContentLoaded', () => setTimeout(() => { if (A.auth.adminSafe() && Date.now() - (+lg(OK) || 0) > 30 * 864e5) A.auth.logout(); }, 0));

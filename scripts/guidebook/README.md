@@ -21,7 +21,7 @@ Hai cuốn sổ tay có ảnh chụp thật từng màn hình, số tròn đỏ 
 ## Ảnh: chụp lại sau khi đổi giao diện
 
 ```bash
-python3 -m http.server 8765 &          # ở thư mục gốc
+python3 scripts/may-chu.py &          # ở thư mục gốc
 node scripts/guidebook/build.js         # tất cả trang
 ONLY=trang-chu,mot-khoa node scripts/guidebook/build.js   # vài trang
 ```

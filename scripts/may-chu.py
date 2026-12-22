@@ -1,0 +1,17 @@
+"""Máy chủ chạy thử, cư xử như GitHub Pages: đường dẫn không có file thì trả 404.html (trang này nạp app ở đúng địa chỉ đang gõ).
+Chạy ở thư mục gốc repo: python3 scripts/may-chu.py [cổng, mặc định 8765] [thư mục con giả, vd /ITTs-Appweb/]"""
+import http.server, os, sys
+SUB = sys.argv[2] if len(sys.argv) > 2 else '/'
+class H(http.server.SimpleHTTPRequestHandler):
+    def translate_path(self, p):
+        return super().translate_path('/' + p[len(SUB):] if p.startswith(SUB) else '/khong-co')
+    def send_error(self, code, *a, **k):
+        if code != 404 or not os.path.isfile('404.html'):
+            return super().send_error(code, *a, **k)
+        b = open('404.html', 'rb').read()
+        self.send_response(404); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers()
+        if self.command != 'HEAD':
+            self.wfile.write(b)
+    def log_message(self, *a):
+        pass
+http.server.ThreadingHTTPServer(('', int(sys.argv[1]) if len(sys.argv) > 1 else 8765), H).serve_forever()

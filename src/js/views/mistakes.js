@@ -92,7 +92,7 @@
     L.redoQ = q.length ? q : null; L.redoN = q.length + 1; L.redoAt = 1;
     L.part = pi; L.parts[pi].qi = gi; store.get().lastLesson = sid; store.save();
     const h = A.url.lesson(sid, pi);
-    if (location.hash === h) window.dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = h;
+    if (A.loc.hash === h) window.dispatchEvent(new HashChangeEvent('hashchange')); else A.loc.hash = h;
     A.toast(L.redoN > 1 ? 'Làm lại ' + L.redoN + ' câu sai' : 'Làm lại câu sai');
   };
 

@@ -1,6 +1,6 @@
 /* Bộ kiểm luồng [afi] phía app (docs/luong/afi.md): người từ web sang tạo tài khoản, nhập mã khi đã đăng nhập, mức tài trợ dưới 100%, thu hồi, và Apps Script chuyển dữ liệu cũ sang web.
    Luật của danh sách mã (trần, phân công, quyền) kiểm ở repo itts-app-web-info: node scripts/tai-tro-test.js. Ở đây web là bản giả (scripts/web-tai-tro-gia.js), không gọi mạng thật.
-   Chạy: python3 -m http.server 8765 & node scripts/afi-test.js. Biến môi trường: ORIGIN, SHOT=thư mục lưu ảnh. */
+   Chạy: python3 scripts/may-chu.py & node scripts/afi-test.js. Biến môi trường: ORIGIN, SHOT=thư mục lưu ảnh. */
 const fs = require('fs'), vm = require('vm'), crypto = require('crypto'), path = require('path');
 const ORIGIN = process.env.ORIGIN || 'http://localhost:8765/', SHOT = process.env.SHOT || '', KEY = 'test-key-123';
 let fails = 0; const check = (ok, name, info) => { if (!ok) fails++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (!ok && info !== undefined ? '  ·  ' + JSON.stringify(info).slice(0, 400) : '')); };

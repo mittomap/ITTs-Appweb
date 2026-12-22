@@ -23,7 +23,7 @@
   const demoRow = (k, L) => (F.askVh(), F.demoOn() ? A.demoFill(F.tx(k), L) : '');
   /* Khung một form: một thẻ giữa màn hình, logo về trang chủ, tên trang, một dòng, ô nhập, nút (anh 22/12/2026: "chỉ cần hiện đúng cái form thôi") */
   /* Phần việc nằm ở web: chuyển sang ngay, có nút phòng khi trình duyệt chặn chuyển trang */
-  A.views.afiWeb = (u, k) => { if (F.cfg().on === false) return offPage(); setTimeout(() => { if (/^#\/[^/]+/.test(location.hash)) location.replace(u); }, 60); return { title: F.tx('title'), bare: true, edit: () => '#/tai-tro', html: () => `<div class="card empty afi-wait"><span class="co-spin" aria-hidden="true"></span><p class="muted">${T(k)}</p><a class="btn b-o" href="${esc(u)}" target="_top">${T('webBtn')}</a></div>` }; };
+  A.views.afiWeb = (u, k) => { if (F.cfg().on === false) return offPage(); setTimeout(() => { if (/^#\/[^/]+/.test(A.loc.hash)) location.replace(u); }, 60); return { title: F.tx('title'), bare: true, edit: () => '#/tai-tro', html: () => `<div class="card empty afi-wait"><span class="co-spin" aria-hidden="true"></span><p class="muted">${T(k)}</p><a class="btn b-o" href="${esc(u)}" target="_top">${T('webBtn')}</a></div>` }; };
   const one = (form, t, sub, inner) => `<form class="card one-card stack" data-afiform="${form}"><a class="one-logo" href="#/" aria-label="The Tutors, về trang chủ"><span class="brand-logo"><img class="lg-light" src="assets/logo.png" alt="The Tutors" width="160" height="82"></span></a><h1>${t}</h1><p class="muted">${sub}</p>${inner}</form>`;
   const box = (mood, t, sub, btns) => `<div class="card empty afi-box">${A.cam(mood, 88)}<h2>${t}</h2><p class="muted">${sub}</p>${btns || ''}</div>`;
 
@@ -117,7 +117,7 @@
         const raw = (document.getElementById('afi-code') || {}).value, c = F.codeOf(raw);
         if (F.isTok(raw)) { location.href = F.leadLink(); return; }
         if (c.length !== 8) { typed = raw; typedErr = F.tx('signErrLen'); redraw(); return; }
-        if (c === code) { load(); redraw(); return; } location.hash = A.url.afi(c); },
+        if (c === code) { load(); redraw(); return; } A.loc.hash = A.url.afi(c); },
       onInput(e) { const k = e.target.dataset.afii; if (k === 'code') { typed = e.target.value; } if (k === 'phone') S.phone = e.target.value; if (k === 'pw') S.pw = e.target.value; },
       onChange(e) { if (e.target.name === 'afi-cid') { S.cid = F.picked[code] = e.target.value; S.cidErr = ''; return true; } },
       onClick(b) { const k = b.dataset.afi; if (k === 'reload') { S.g = null; load(); return true; }

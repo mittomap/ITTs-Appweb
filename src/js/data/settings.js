@@ -637,7 +637,7 @@
     noteTpl: ['Luyện 2 bài Part 3 mỗi ngày, gạch từ khóa trước khi nghe.', 'Viết lại đoạn mở bài theo dàn ý Mentor gợi ý rồi gửi lại ở lượt sau.', 'Ôn lại các mẫu câu trong tài liệu đính kèm, đọc to mỗi mẫu 3 lần.', 'Làm 1 đề thi thử trong app trước lượt sau để Mentor xem điểm.'],
     docLib: [{ t: 'Sổ tay hướng dẫn học trên app', u: 'https://mittomap.github.io/ITTs-Appweb/huong-dan/' }],
     issueKinds: ['Zoom lỗi', 'Mạng, thiết bị', 'Học viên', 'Hàng chờ, app', 'Khác'],
-    portalUrl: 'https://mittomap.github.io/ITTs-Appweb/mentor.html',
+    portalUrl: 'https://mittomap.github.io/ITTs-Appweb/mentor/',
     /* Danh sách Mentor gợi ý khi máy chủ chưa có ai (anh phân 16/12/2026). admin › Tài khoản Mentor điền sẵn, anh tạo mã rồi Lưu */
     team: [{ name: 'Thầy Danh', rooms: ['p1'] }, { name: 'Thầy Tín', rooms: ['p2'] }],
     speak: true, /* phát câu báo ghi âm (học viên: tới lượt; Mentor: có người chờ). Tắt thì chỉ phát tiếng chuông */
