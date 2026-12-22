@@ -13,7 +13,7 @@ let bad = 0; const ok = (c, t, x) => { if (!c) bad++; console.log((c ? 'ok   ' :
     const p = await open(login); await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.App && App.EXAMS && document.querySelector('#view, #full'));
     ok(await p.evaluate(() => App.examList().includes('TOEIC')), who + ': mặc định có TOEIC');
     await p.evaluate(() => { App.EXAMS.TOEIC.on = false; App.store.get().gExam = 'TOEIC'; });
-    for (const h of ['#/', '#/khoa-hoc', '#/luyen-tap', '#/thi-thu', '#/chon-lo-trinh', '#/ho-so', '#/lo-trinh', '#/bang-gia', '#/thanh-toan', '#/gio-hang', '#/danh-hieu', '#/hoi-mentor', '#/khoa-hoc/toeic-450', '#/khoa-hoc/toeic-450/buoi-1', '#/huong-dan']) { await go(p, h); const t = await seen(p); ok(!t, who + ' ' + h + ': không còn TOEIC', t); }
+    for (const h of ['#/', '#/khoa-hoc', '#/luyen-tap', '#/thi-thu', '#/chon-lo-trinh', '#/ho-so', '#/lo-trinh', '#/bang-gia', '#/thanh-toan', '#/gio-hang', '#/danh-hieu', '#/hoi-mentor', '#/khoa-hoc/toeic-450', '#/khoa-hoc/toeic-450/buoi-1', '#/luyen-tap/tong-hop/mix-toeic-450-1', '#/huong-dan']) { await go(p, h); const t = await seen(p); ok(!t, who + ' ' + h + ': không còn TOEIC', t); }
     ok(await p.evaluate(() => !App.findCourse('toeic-450') && !App.examList().includes('TOEIC')), who + ': khóa TOEIC không mở, không bán được');
     if (login == null) { await p.evaluate(() => { App.COURSES.find((c) => c.id === 'toeic-450').owned = true; }); await go(p, '#/khoa-hoc/toeic-450/buoi-1'); ok(await p.evaluate(() => !!document.querySelector('.tv-cover')), 'đã mua khóa TOEIC: vẫn học được khi kỳ thi đang tắt'); }
     await p.context().close();
