@@ -492,3 +492,10 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Một nút chính (Học thử Buổi 1 chặng đầu). Nút xóa, làm lại ("Làm lại từ đầu") không đặt ở màn đầu. Khách quay lại có nút Xem tiếp lộ trình.
 - Lối phụ ở chân: Xem app của một bạn đang học, Trải nghiệm, Học phí.
 - Bài kiểm 5 giây: người chưa biết app xem màn đầu 5 giây phải nói được "app luyện thi, cho mình biết cần học mấy tuần, bao nhiêu tiền, có bé đi cùng".
+
+
+## 47. Số tháng là kết quả tư vấn, không thúc mua dài (anh 22/12/2026: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá nhân hoá")
+- Chỗ chọn số tháng (Tư vấn đạt mục tiêu, Học phí khách, Trang chủ khách, Mua thêm, Thanh toán, web giới thiệu) không có nhãn "tiết kiệm %", ngôi sao "Nên chọn", giá gạch do mua dài, câu "mua càng nhiều càng rẻ". Giá gạch chỉ dùng cho Early bird (có nhãn Early bird).
+- Thanh trượt đặt sẵn ở số tháng gợi ý theo lộ trình của học viên (`A.moNeed`). Dưới thanh trượt luôn có tổng tiền, giá mỗi tháng, và một câu so với lộ trình (`A.moFit`): vừa, thiếu (nói được gia hạn sau, không dọa), dư (nói nhẹ là dư). Chưa tư vấn thì thay bằng một câu minh bạch về bậc giá (`A.moTier`), không %.
+- Công thức giá giữ nguyên; chỉ đổi cách nói.
+- **Một nguồn số trên một màn** (anh 22/12/2026: "lỗi logic à, số 4 tháng và số 6 tháng này???"): kỳ thi, đầu ra, giờ mỗi ngày, số tuần, số tháng gợi ý, ngày cần chỉ tính một lần; mọi câu chữ, thanh, nút đọc từ đó, đổi một chỗ thì tất cả đổi theo. Số tuần hiện cho học viên tính ở đúng số giờ họ đang chọn (`R.ownW`), không ở giờ app tự hạ. Số người dùng tự kéo chỉ giữ cho đúng lần tư vấn đó. Kiểm tự động: `scripts/so-thang-test.js`.

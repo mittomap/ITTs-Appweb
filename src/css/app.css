@@ -2495,18 +2495,18 @@ button.tt-card:hover{border-color:var(--line2)}
 .grp-flow>section{flex:var(--n,1) 1 calc(var(--n,1) * 260px + (var(--n,1) - 1) * 16px);min-width:0}
 .grp-flow>section>.grid{flex:1}
 @media (max-width:640px){.grp-flow>section{flex-basis:100%}}
-/* Bảng cấu trúc đề trên điện thoại: mỗi kỹ năng thành một khối, nhãn cột đứng trước giá trị (bảng 4 cột bị ép thành cột chữ hẹp) */
+/* Bảng cấu trúc đề trên điện thoại: mỗi kỹ năng thành một khối, nhãn cột đứng trước giá trị (bảng 4 cột bị ép thành cột chữ hẹp). Chỉ bảng có nhãn data-l; bảng ngữ pháp trong buổi học giữ dạng bảng, còn hàng tiêu đề */
 @media (max-width:640px){
-  table.format thead{display:none}
-  table.format,table.format tbody,table.format tr,table.format td{display:block;width:100%}
-  table.format tr{padding:12px 14px;border-bottom:1px solid var(--line)}
-  table.format tr:last-child{border-bottom:0}
-  table.format td{border:0;padding:3px 0}
-  table.format td:first-child{padding-bottom:8px}
-  table.format td[data-l]{display:grid;grid-template-columns:104px 1fr;gap:10px;font-size:14px}
-  table.format td[data-l]::before{content:attr(data-l);color:var(--mute);font-size:13px}
-  table.format td[data-l]>.tag{justify-self:start}
-  table.format td.co-none{display:none} /* Lịch sử mua: không có mã giới thiệu thì bỏ dòng trên điện thoại */
+  table.format:has([data-l]) thead{display:none}
+  table.format:has([data-l]),table.format:has([data-l]) tbody,table.format:has([data-l]) tr,table.format:has([data-l]) td{display:block;width:100%}
+  table.format:has([data-l]) tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  table.format:has([data-l]) tr:last-child{border-bottom:0}
+  table.format:has([data-l]) td{border:0;padding:3px 0}
+  table.format:has([data-l]) td:first-child{padding-bottom:8px}
+  table.format:has([data-l]) td[data-l]{display:grid;grid-template-columns:104px 1fr;gap:10px;font-size:14px}
+  table.format:has([data-l]) td[data-l]::before{content:attr(data-l);color:var(--mute);font-size:13px}
+  table.format:has([data-l]) td[data-l]>.tag{justify-self:start}
+  table.format:has([data-l]) td.co-none{display:none} /* Lịch sử mua: không có mã giới thiệu thì bỏ dòng trên điện thoại */
   .co-hist td,.co-hist td:nth-child(2),.co-hist td:nth-child(3){white-space:normal;min-width:0}
 }
 /* Dòng gợi ý có icon + chữ có in đậm: icon một cột, chữ chảy liền một khối (trước đây mỗi đoạn chữ bị tách thành một cột) */
@@ -3489,6 +3489,7 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 @media (max-width:559px){.gl-add-seg,.gl-add-p{margin-left:0}.gl-add-h .gl-gain{width:auto;padding-left:0;flex-direction:column;align-items:flex-end}}
 /* Popup Mua thêm, bán theo tháng: thanh trượt số tháng (dùng .gl-sl của trang chọn lộ trình) */
 .sh-mo{padding:6px 4px 2px}.sh-mo-i{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0;font-size:14px;color:var(--muted)}
+.sh-mo-fit{margin:4px 0 0;font-size:13px;color:var(--muted)}
 .gl-tkeep{margin:6px 0 0}.gl-tin .gl-tbar{box-shadow:0 10px 0 var(--card)}
 @media (max-width:1023px){.gl-tright,.gl-tside{display:none}.gl-tin{display:block;width:100%;margin-top:8px}.gl-tnote{display:block}}
 @media (max-width:1023px){.gl-wrap{grid-template-columns:minmax(0,1fr)}.gl-res{position:static}.gl-tbar{bottom:calc(8px + var(--tabh,0px));z-index:5}
@@ -4036,7 +4037,7 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .gx-pm:disabled{opacity:.4;cursor:default}
 .gx-moi{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-top:4px}
 .gx-moi p{margin:0 0 4px;font-size:14px;color:var(--ink2)}
-.gx-moi .gx-warn{color:var(--amb,#8A5200)}
+
 .gx-mop{text-align:right;flex:none}.gx-mop s{display:block;color:var(--faint);font-size:13.5px}.gx-mop b{font-size:24px;letter-spacing:-.02em}
 .gx-buy{margin-top:8px}
 .gx-cls{margin-top:14px}
@@ -4215,6 +4216,8 @@ a.ws-chip{text-decoration:none}
 /* bé nổi (trợ lý) giữ ở màn mở đầu: khách hỏi được ngay */
 @media (max-width:759px){.gx-ofast{display:none}.gx-ofoot{flex-direction:column;align-items:flex-start}}
 .gx-exit{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px -8px;color:var(--ink2);font-weight:600}.gx-top .gx-exit{margin-bottom:4px}
+.gx-mo-back{margin-left:4px;font-size:inherit;padding:0}
+.gx-mo .gl-sl,.sh-mo .gl-sl,.g-mos .gl-sl{max-width:none} /* thanh tháng dài bằng bề ngang thẻ, thẳng mép nút Mua (anh 22/12/2026) */
 
 /* Màn kết quả tư vấn: cột trái gồm lộ trình + 2 lối tiếp theo để hai cột cao gần bằng nhau (anh 22/12/2026) */
 .gx-resl{display:flex;flex-direction:column;gap:12px;min-width:0}.gx-resl .gx-after{grid-template-columns:1fr 1fr}
