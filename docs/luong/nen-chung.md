@@ -30,7 +30,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | File | Việc |
 |---|---|
 | `auth.js` | Đăng nhập bản demo (nạp ĐẦU TIÊN): tài khoản `demo`/`admin` (mật khẩu 12345), tài khoản tự tạo, phiên riêng từng tab, tách dữ liệu học viên theo tài khoản; `A.auth` (docs/02 mục 14c, docs/03 mục 8b) |
-| `app.js` (khách) | Menu khách `GNAV` (Tìm lộ trình, Học thử, Học phí; chữ `gNav*`), khách mở `#/khoa-hoc` = Học phí, `#/module` → `#/hoc-thu`, `#/kiem-tra-dau-vao` → bài kiểm tra trong khung Tìm lộ trình (luồng bán khóa, `views/guest.js`) |
+| `app.js` (khách) | Khung khách riêng: thanh trên `.g-top` có 3 mục `GNAV` (Tư vấn lộ trình, Trải nghiệm, Học phí; chữ `gNav*`), ẩn menu trái; khách mở `#/khoa-hoc` = `A.views.guestFee`, `#/module` → `#/hoc-thu`, `#/kiem-tra-dau-vao` → bài kiểm tra tại chỗ ở Tư vấn lộ trình (luồng bán khóa, `views/guest.js`) |
 | `login.js` | Hộp Đăng nhập / Tạo tài khoản (`A.loginDlg`), trang cần đăng nhập (`A.loginWall`), khách làm thử (`A.guestCan`) |
 | `app.js` | Định tuyến hash (bảng route ở đầu file = nguồn đúng nhất cho URL), khung app, vẽ lại trang |
 | `routes.js` | Tạo link `A.url.*`, đọc link, đổi link cũ → mới |
@@ -47,7 +47,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 
 | URL | Hàm | File |
 |---|---|---|
-| `#/` Trang chủ, `#/khoa-hoc`, `#/khoa-hoc/<mã>`, `#/tien-do`, `#/ho-so[/ban-dong-hanh]` | `home`, `courses`, `course`, `progress`, `profile` | `views/pages.js` |
+| `#/` Trang chủ, `#/khoa-hoc`, `#/khoa-hoc/<mã>`, `#/tien-do`, `#/ho-so[/ban-dong-hanh\|/thong-tin]` | `home`, `courses`, `course`, `progress`, `profile` | `views/pages.js` |
 | `#/ho-so/danh-hieu` | `titles` | `titles.js` |
 | Thanh dưới "Thêm", bảng dấu hỏi, ô việc Trang chủ (`A.moreSheet`, `A.helpSheet`, `A.todoTiles`) | | `views/hub.js` |
 | `#/so-tay[/<trang>]` | `guidebook` | `guidebook.js` |

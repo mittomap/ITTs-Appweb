@@ -417,7 +417,12 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Điều học viên đã trả lời (mục tiêu, ngày thi, giờ học) phải đi theo mọi trang, không hỏi lại; giá trị app điền sẵn không được tính là học viên chọn.
 - Số liệu, lối vào của phần kỳ thi chưa có đề thì ẩn, không để ô trống "—".
 
-## 39. Việc cần làm ở đầu, bỏ bớt trước khi thêm (22/12/2026, anh: "UX tệ nha, kiểm toàn diện"; "mọi thứ phải thực sự dễ dùng, đừng làm phức tạp hóa, mà phải đẹp")
+## 39. Việc hay cần của một trang nằm ở thẻ đầu trang (anh 22/12/2026: "làm gì mà đăng xuất để tận bên dưới cùng")
+- Thẻ đầu trang còn trống bên phải thì đặt hành động của trang ở đó (vd Hồ sơ: Cập nhật thông tin, Đăng xuất), không để học viên cuộn hết trang mới thấy. Điện thoại: xuống một hàng ngay dưới tên.
+- Một nút phụ (`b-o`) và một nút chữ nhẹ hơn (`b-link`, màu chữ phụ). Việc không khôi phục được (xóa tiến độ, xóa tài khoản) vẫn để cuối trang.
+- Nút trên thanh admin phải có icon: điện thoại giấu chữ, thiếu icon là thành ô trống.
+
+## 40. Việc cần làm ở đầu, bỏ bớt trước khi thêm (22/12/2026, anh: "UX tệ nha, kiểm toàn diện"; "mọi thứ phải thực sự dễ dùng, đừng làm phức tạp hóa, mà phải đẹp")
 
 - **Kiểm theo việc, không theo trang.** Mỗi trang trả lời được: người vào đây muốn làm gì, việc đó có ở màn đầu trên điện thoại không, mất mấy lần bấm. Học viên: học tiếp, xem hạn, đổi mật khẩu, đăng xuất, hỏi người. Nhân viên: đơn chờ, yêu cầu mới.
 - **Bỏ bớt trước khi thêm.** Sửa một màn thì sau khi sửa màn đó ít thứ hơn hoặc ít bước hơn. Hai khối nói cùng một ý thì giữ một. Muốn thêm khối mới thì chỉ ra khối nào được bỏ hay gập.
