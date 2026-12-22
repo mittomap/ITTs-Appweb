@@ -234,7 +234,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
       }
     }
     await p.goto('about:blank'); await p.goto(BASE + '#/dang-ky-thi'); await p.waitForTimeout(300);
-    await p.click('[data-tour-open]'); await p.waitForTimeout(700);
+    await p.click('[data-hub=help]'); await p.click('.dlg-hub [data-dlg=tour]'); await p.waitForTimeout(700);
     check(await p.evaluate(() => location.hash) === '#/' && await p.locator('.tour .tour-card .tour-pick').count() === 1, `tour ${vp.width}px: nút dấu hỏi ở trang không có tour riêng mở tour chính (mở đầu bằng màn chọn bé)`);
     /* Đang chạy tour: trang khóa cuộn, khung tô không chạy theo */
     { const y0 = await p.evaluate(() => scrollY); await p.mouse.move(vp.width / 2, 300); await p.mouse.wheel(0, 700); await p.keyboard.press('PageDown'); await p.evaluate(() => scrollBy(0, 400)); await p.waitForTimeout(400);
@@ -243,7 +243,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     check(await p.locator('.tour').count() === 0, `tour ${vp.width}px: Esc đóng tour`);
     check(!(await p.evaluate(() => document.documentElement.classList.contains('tour-lock'))), `tour ${vp.width}px: đóng tour thì mở khóa cuộn`);
     await p.goto('about:blank'); await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(300);
-    await p.click('[data-tour-open]'); await p.waitForTimeout(700);
+    await p.click('[data-hub=help]'); await p.click('.dlg-hub [data-dlg=tour]'); await p.waitForTimeout(700);
     check(await p.evaluate(() => location.hash) === '#/luyen-tap' && /Luyện nhanh/.test(await p.locator('.tour-card').innerText()), `tour ${vp.width}px: nút dấu hỏi ở Luyện tập mở tour của Luyện tập`);
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     /* Mẹo lần đầu: mọi dạng câu hỏi (kể cả dạng câu trong đề thi thử, mã de:…) (question template trong qt.js, dạng trang của buổi học, dạng đang có trong dữ liệu) và mọi loại phần học

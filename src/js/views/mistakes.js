@@ -132,6 +132,7 @@
         return `<div class="stack ws-page">
           ${A.pageHead({ tour: 'ws-head', mood: 'think', eyebrow: `Khóa ${esc(CN)}`, title: 'Sổ câu sai', sub: 'Câu sai trong các buổi học, kèm đáp án và giải thích. Làm lại đúng thì câu tự sang Đã xong.',
             aside: one && open ? `<button class="btn b-r" data-mk="all:${one.id}">${icon.redo(16)} Sửa câu sai Buổi ${one.no} <i class="ws-badge">${open}</i></button>` : '' })}
+          ${A.wrongTabs('l', cid)}
           ${SS.length > 1 ? `<div class="ws-f">${[['all', 'Mọi buổi']].concat(SS.map((S) => [S.id, 'Buổi ' + S.no])).map((x) => `<button class="ws-chip" data-mkf="ses:${x[0]}" aria-pressed="${f.ses === x[0]}">${x[1]}</button>`).join('')}</div>` : ''}
           <div class="card pad">${A.mistakes.listHTML(list, f, 'all')}</div></div>`;
       },

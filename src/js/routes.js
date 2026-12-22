@@ -20,6 +20,7 @@
     courses: () => '#/khoa-hoc',
     course: (cid) => '#/khoa-hoc/' + cid,
     /* Sổ câu sai của khóa: gom câu sai mọi buổi */
+    homework: () => '#/bai-giao',
     mistakes: (cid) => '#/khoa-hoc/' + (cid || A.MAIN_COURSE || 'vstep-b1') + '/so-cau-sai',
     /* part: số thứ tự phần (0..), bằng số phần của buổi là trang Tự đánh giá */
     lesson: (sid, part) => {

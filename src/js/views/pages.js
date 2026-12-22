@@ -320,37 +320,35 @@
   A.views.home = () => (A.auth && A.auth.guest ? (A.views.guestFind && A.goalState && A.goalState.on() ? A.views.guestFind() : A.views.guestHome()) : {
     title: 'Trang chủ', edit: () => '#/chu-giao-dien',
     html() {
-      const st = store.get(), name = st.profile.name || 'bạn', goal = A.dailyGoal(st.profile), today = store.todayXP();
-      const gp = Math.min(100, Math.round(today / goal * 100));
+      const st = store.get(), name = st.profile.name || 'bạn';
       const H = A.heroCta(), mc = H.c ? H.c.id : A.MAIN_COURSE;
       const U2 = (k, d) => (A.UI_TEXT || {})[k] || d, owns = A.COURSES.some((c) => c.owned), mineMods = Object.values(A.MODULES || {}).filter((M) => !A.modOwned(M.id));
       const HM = A.homeMentorState ? A.homeMentorState(owns) : null, hmTop = HM && HM.top ? A.homeMentor(HM) : '', hmLow = HM && !HM.top ? A.homeMentor(HM) : '', mHas = (A.mentor && A.mq) ? A.mq.right().ok || !!A.mentor().pend : false;
       homeMentorWatch();
       const days = st.profile.examDate ? Math.ceil((new Date(st.profile.examDate) - new Date(A.today())) / 864e5) : null;
+      /* Nút thứ hai: người học hai kỳ thi có lối vào buổi kế tiếp của kỳ thi kia; còn lại là Luyện tập */
+      const oth = H.mine && A.COURSES.map((c) => (c.owned && c.exam !== H.c.exam && A.courseAccess(c.id) === 'on' ? { c, s: nextSession(c.id) } : null)).find((x) => x && x.s);
+      const second = oth ? `<a class="btn b-o" href="${A.url.lesson(oth.s.id)}">${esc(oth.c.exam)}: Buổi ${oth.s.no}</a>` : A.testExams(A.PRACTICE).length ? '<a class="btn b-o" href="#/luyen-tap">Luyện tập</a>' : '';
       return `
       <section class="hero bd-hero">
         <div><div class="eyebrow">${greet()}, ${esc(name)}</div>${A.titles ? A.titles.chip() : ''}<h2>${esc((A.UI_TEXT || {}).heroTitle || 'Hôm nay học gì? Bấm vào là đi')}</h2>
           <p>${H.mine ? esc((((mc && +(A.findCourse(mc) || {}).mins && (A.UI_TEXT || {}).heroNoteFixed) || (A.UI_TEXT || {}).heroNote || '').replace('{tuhoc}', (A.lessonMins ? A.lessonMins(mc) : 45) + ' phút')).replace('{thoiluong}', A.sesLen ? A.sesLen(mc) : 'khoảng 45 phút').replace('{phut}', A.sesMins ? A.sesMins(mc) : 45)) + ' ' : ''}${esc(H.note)}${days != null && days >= 0 && H.mine ? esc(A.uiTx('heroDays', { n: days })) : ''}.</p>
-          <div class="acts"><a class="btn b-r" data-tour-at="resume" href="${H.href}">${esc(H.btn)} →</a><a class="btn b-o" href="#/luyen-tap">Luyện tập</a></div></div>
+          <div class="acts"><a class="btn b-r" data-tour-at="resume" href="${H.href}">${esc(H.btn)} →</a>${second}</div></div>
         <div class="bd-stage" data-tour-at="buddy"><div class="bd-stage-top">${cam('hi', 112)}<p class="bd-bub">${A.buddyName()}: ${A.line('hi', new Date().getDate())}</p></div>${A.buddyChips('stage')}<a class="b-link bd-more" href="#/ho-so/ban-dong-hanh">Xem phong cách từng bé ›</a></div>
       </section>
-      ${hmTop}
+      ${owns ? A.expiryNote() : ''}
+      ${A.ordWaitCard ? A.ordWaitCard() : ''}
       ${owns ? '' : `<section class="card pad f-open"><h2>${esc(U2('fHomeT', 'Tài khoản của bạn đang có'))}</h2><div class="f-open-g">${[['test', 'fHomeA', 'Đề luyện tập dùng thử', '#/luyen-tap'], ['timer', 'fHomeB', 'Đề thi thử dùng thử', '#/thi-thu'], ['chart', 'fHomeC', 'Sổ câu sai, Lộ trình, Tiến độ', '#/tien-do'], ['mentor', 'fHomeD', 'Hỏi Mentor {n} câu miễn phí', '#/hoi-mentor']].filter((x) => !(x[0] === 'mentor' && (mHas || (A.mq && A.mq.freeLeft && !A.mq.freeLeft())))).map((x) => `<a class="gt-s" href="${x[3]}"><span class="gt-s-ic">${icon[x[0]](20)}</span><span><b>${esc(String(U2(x[1], x[2])).replace('{n}', A.mq && A.mq.freeLeft ? A.mq.freeLeft() : 1) /* hết câu thử hay đã có gói Mentor thì ẩn ô này (filter ở trên) */)}</b></span>${icon.next(16)}</a>`).join('')}</div></section>`}
       ${A.earlyBanner()}
       ${A.planCard ? A.planCard() : ''}
       ${A.examRegReminder ? A.examRegReminder() : ''}
-      ${hmLow}
+      ${A.todoTiles ? A.todoTiles(hmTop || hmLow) : hmTop || hmLow}
       <span data-hm-home hidden></span>${A.accountCard()}
-      <div class="grid g-3">
-        <div class="card pad goal"><div class="ring" style="--p:${gp};width:64px;height:64px"><span style="width:52px;height:52px">${gp}%</span></div><div><div class="eyebrow">Mục tiêu hôm nay</div><b style="font-size:20px">${today}/${goal} XP</b><p class="muted" style="font-size:13px">${gp >= 100 ? 'Xong mục tiêu rồi, quá đỉnh!' : 'Làm thêm vài hoạt động là đạt.'}</p></div></div>
-        <div class="card pad goal"><span class="ico" style="background:#FFE8DC;color:var(--org);width:64px;height:64px;border-radius:50%">${icon.flame(30)}</span><div><div class="eyebrow">Chuỗi ngày học</div><b style="font-size:20px">${store.streak()} ngày</b><p class="muted" style="font-size:13px">Học mỗi ngày để giữ lửa.</p></div></div>
-        <div class="card pad goal"><span class="ico" style="background:#FFF4E0;color:#975A00;width:64px;height:64px;border-radius:50%">${icon.bolt(30)}</span><div><div class="eyebrow">Tổng điểm kinh nghiệm</div><b style="font-size:20px">${st.xp} XP</b><p class="muted" style="font-size:13px">Đúng liên tiếp 3 câu được thưởng combo.</p></div></div>
-      </div>
       ${owns ? `<section class="stack">
         <div class="sec-h"><h2>${esc(U2('homeMine', 'Chặng của bạn'))}</h2><a class="muted" style="font-size:14px" href="#/khoa-hoc">Xem tất cả</a></div>
         ${A.COURSES.some((c) => c.owned) ? `<div class="grid g-2">${A.COURSES.filter((c) => c.owned).map((c) => A.courseCard(c)).join('')}</div>` : `<div class="card empty">${cam('hi', 72)}<p class="muted">${esc(U2('fHomeEmpty', 'Bạn chưa mua khóa nào. Chọn lộ trình theo mục tiêu để học tiếp sau buổi học thử.'))}</p><a class="btn b-r" href="${A.url.goal ? A.url.goal(A.startExam()) : '#/khoa-hoc'}">${esc(A.uiTx('heroPickBtn'))}</a></div>`}
       </section>` : ''}
-      ${mineMods.length && A.gModsSection ? A.gModsSection(mineMods, U2('mineMods', 'Module luyện thêm'), U2('mineModsSub', 'Thử ngay trong thẻ · {gia} một module, mua kèm khóa còn hạn').replace('{gia}', A.money(A.MODULE_PRICE || 0))) : ''}`;
+      ${mineMods.length && A.gModsSection ? A.gModsSection(owns ? mineMods.slice(0, 3) : mineMods, U2('mineMods', 'Module luyện thêm'), U2('mineModsSub', 'Thử ngay trong thẻ · {gia} một module, mua kèm khóa còn hạn').replace('{gia}', A.money(A.MODULE_PRICE || 0))) : ''}`;
     },
     onClick(b) { if (A.planClick && A.planClick(b)) return true; }
   });
@@ -536,7 +534,9 @@
         let main = '';
         if (filter === 'all') {
           const G = A.auth && A.auth.guest, gt = A.guestTrim(S, (s) => A.sessionOpen(c.id, s.id)); /* khách: buổi học thử + 2 buổi khóa + dòng +N (login.js) */
-          main = `<div class="path">${(G ? gt.show : S).map((s) => sessionRow(s, S.indexOf(s), S)).join('')}${G ? A.guestMore(gt.more + UP.length, 'buổi', ` data-checkout="${esc(c.id)}"`) : ''}${(G ? [] : UP).map((u) => `
+          /* Danh sách dài: hiện các buổi đã mở + 3 buổi kế, phần còn lại sau nút Xem đủ */
+          const lastOn = S.reduce((n, s, i) => (A.sessionOpen(c.id, s.id) && A.sessionUnlocked(i, S) ? i : n), 0), cut = G || allSes || S.length <= lastOn + 6 ? S.length : lastOn + 4;
+          main = `<div class="path">${(G ? gt.show : S.slice(0, cut)).map((s) => sessionRow(s, S.indexOf(s), S)).join('')}${G ? A.guestMore(gt.more + UP.length, 'buổi', ` data-checkout="${esc(c.id)}"`) : ''}${cut < S.length ? `<button type="button" class="btn b-o" data-allses style="align-self:center">${esc(A.uiTx('sesAll', { n: S.length + UP.length }))}</button>` : ''}${(G || cut < S.length ? [] : UP).map((u) => `
             <div class="sess locked" aria-disabled="true"><span class="pring locked"><span>${icon.lock(16)}</span></span><div class="tx"><span class="k">Buổi ${u.no} · Sắp mở</span><b>${esc(u.title)}</b><small>${esc(u.focus)}</small></div></div>`).join('')}</div>`;
         } else if (filter === 'info') {
           main = A.courseDetail(c, allSes);
@@ -576,9 +576,9 @@
     const state = !open ? 'locked' : pct >= 90 ? 'passed' : st.done ? 'done' : st.started ? 'doing' : 'new';
     const inner = !open ? icon.lock(16) : state === 'passed' ? icon.check(18) : pct + '%';
     const badge = { locked: `${icon.bulb(13)} ${esc(A.skipText('skipBadge', { prev: 'Buổi ' + i }))}`, passed: `${icon.check(13)} Đã đạt ${pct}%`, doing: `Đang học · ${pct}% đúng`, done: `Đã học xong · ${pct}% đúng`, new: 'Sẵn sàng' }[state];
-    const parts = s.parts.map((p) => p.name).join(' · ');
+    const cur = open && (nextSession(A.courseOfSession(s.id)) || {}).id === s.id; /* buổi nên học tiếp: nhãn riêng để tìm thấy ngay trong danh sách dài */
     const inside = `<span class="pring ${state}" style="--p:${open ? pct : 0}"><span>${inner}</span></span>
-      <div class="tx"><span class="k">Buổi ${s.no}${fixedMins(s) ? '' : ` · ${s.mins} phút`} · ${st.total} hoạt động</span><b>${esc(s.title)}</b><small>${s.focus.map((f) => `<span class="fx">${f[0]}</span> ${esc(f[1])}`).join('<br>')}</small><small class="muted">${parts}</small><span class="badge b-${state}">${badge}</span></div>
+      <div class="tx"><span class="k">Buổi ${s.no}${fixedMins(s) ? '' : ` · ${s.mins} phút`} · ${st.total} hoạt động${cur ? `</span><span class="tag t-red sess-now">${esc(A.uiTx('sesNext'))}` : ''}</span><b>${esc(s.title)}</b><small>${s.focus.map((f) => `<span class="fx">${f[0]}</span> ${esc(f[1])}`).join('<br>')}</small><span class="badge b-${state}">${badge}</span></div>
       `;
     const side = `<div class="sess-side">${open ? `<a class="btn btn-sm ${state === 'new' ? 'b-r' : 'b-o'}" href="${A.url.lesson(s.id)}" tabindex="-1">${state === 'new' ? 'Bắt đầu' : state === 'passed' || state === 'done' ? 'Ôn lại' : 'Học tiếp'}</a>` : `<button class="btn btn-sm b-o" data-locked="${i}" tabindex="-1">${esc(A.skipText('skipBtn', { s: 'Buổi ' + s.no }))}</button>`}${A.notesBtns ? `<div class="sess-nb">${A.notesBtns(s, 'sn-btn')}</div>` : ''}</div>`;
     return `<div class="sess-row" data-tour-at="sessions">${open ? `<a class="sess ${state}" href="${A.url.lesson(s.id)}">${inside}</a>` : `<button class="sess locked" data-locked="${i}" aria-label="Buổi ${s.no}: ${esc(s.title)}. ${esc(A.skipText('skipBadge', { prev: 'Buổi ' + i }))}. Bấm để mở">${inside}</button>`}${side}</div>`;
