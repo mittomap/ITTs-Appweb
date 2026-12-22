@@ -485,6 +485,8 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await ctx.close();
   }
   await b.close();
+  /* Video tương tác TOEIC (scripts/tvideo-test.js, ~30 giây, trình phát YouTube giả): học viên + trang soạn */
+  { console.log('\nVideo tương tác TOEIC…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'tvideo-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'video tương tác TOEIC (tvideo-test.js) qua hết'); }
   /* Bộ kiểm hai phía buổi Mentor (scripts/mentor-e2e.js, ~8 phút, máy chủ giả + Zoom giả, không gọi máy chủ thật). Chạy khi có đổi phần Mentor so với main
      (hoặc MENTOR_E2E=1); CI (ci.yml) luôn chạy ở job riêng. MENTOR_E2E=0 để bỏ qua */
   if (process.env.MENTOR_E2E !== '0') {

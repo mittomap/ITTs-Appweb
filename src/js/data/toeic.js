@@ -7,8 +7,8 @@
   Object.assign(A.LEVEL_COLORS, { 450: '#0E7490', 550: '#15803D', 650: '#1D4ED8', 750: '#6D28D9' });
   const C = (lv, o) => Object.assign({ id: 'toeic-' + lv, exam: 'TOEIC', target: String(lv), title: 'TOEIC ' + lv, targetName: 'Mục tiêu ' + lv + '+', band: 'TOEIC Nghe và Đọc từ ' + lv + '/990', out: 'TOEIC ' + lv + '+', altOf: '', owned: false, content: false, format: 'video', cover: '', mins: 45, perWeek: 4 }, o);
   A.COURSES.push(
-    C(450, { sessions: 20, fit: 'Mới bắt đầu hoặc dưới 300 điểm', way: 'Học bằng video tương tác: xem, trả lời ngay trong video, sai đâu có đoạn giảng lại đúng chỗ đó',
-      short: 'Lấy lại nền ngữ pháp, từ vựng công sở cơ bản và làm chắc Part 1, 2, 5 qua video tương tác.' }),
+    C(450, { sessions: 20, fit: 'Đang khoảng 250 đến 350 điểm', way: 'Học bằng video tương tác: xem, trả lời ngay trong video, sai đâu có đoạn giảng lại đúng chỗ đó',
+      short: 'Lấy lại nền ngữ pháp, từ vựng công sở cơ bản, làm chắc Part 1, 2, 5 và làm quen Part 3, 4, 7 qua video tương tác.' }),
     C(550, { sessions: 20, fit: 'Đang khoảng 400 đến 450 điểm', way: 'Video tương tác theo từng dạng câu, thêm hội thoại Part 3 và điền đoạn Part 6',
       short: 'Đủ 7 phần thi ở mức vừa: hội thoại ngắn, điền đoạn văn, email và thông báo công việc.' }),
     C(650, { sessions: 24, fit: 'Đang khoảng 500 đến 550 điểm', way: 'Video tương tác về bẫy đáp án, diễn đạt lại (paraphrase) và quản lý 75 phút phần Đọc',
@@ -17,30 +17,30 @@
       short: 'Lấy câu khó: ý định người nói, suy luận, từ vựng nâng cao và bài đọc nhiều văn bản.' })
   );
   Object.assign(A.COURSE_INFO, {
-    'toeic-450': { name: 'TOEIC 450 – Xây nền', from: 'Dưới 300', to: '450',
-      who: 'Người mới bắt đầu hoặc đã lâu không học tiếng Anh, cần TOEIC 450 để xét tốt nghiệp hoặc đi làm.',
-      focus: ['Ngữ pháp nền: từ loại, thì cơ bản, giới từ, đại từ', 'Khoảng 600 từ công sở, mua bán, đi lại', 'Nghe tranh (Part 1) và hỏi – đáp (Part 2)', 'Điền câu (Part 5) theo vị trí từ loại'],
+    'toeic-450': { name: 'TOEIC 450 – Xây nền', from: '300', to: '450',
+      who: 'Đang khoảng 250 đến 350 điểm hoặc đã lâu không học tiếng Anh, cần TOEIC 450 để xét tốt nghiệp hoặc đi làm. Mới bắt đầu từ đầu thì nên học nền trước. Ngoài giờ trên app nên tự luyện thêm 30 phút mỗi ngày; kết quả tùy đầu vào và thời gian luyện.',
+      focus: ['Ngữ pháp nền: từ loại, thì cơ bản, giới từ, đại từ', 'Khoảng 600 từ công sở, mua bán, đi lại', 'Nghe tranh (Part 1), hỏi – đáp (Part 2), hội thoại dễ (Part 3, 4)', 'Điền câu (Part 5) theo vị trí từ loại'],
       can: ['Chọn đúng từ loại theo vị trí trong câu', 'Nghe ra người, việc và nơi chốn trong tranh', 'Phân biệt câu hỏi Who, When, Where, Why ở Part 2', 'Đọc hiểu thông báo, tin nhắn, email ngắn'],
       booksHead: 'Video tương tác trên app', books: 'Video bài giảng có câu hỏi xen giữa, bài luyện sau mỗi video', checks: [['Buổi 10', 'Kiểm tra giữa khóa'], ['Buổi 20', 'Đề rút gọn cuối khóa']],
-      next: 'Lên khóa TOEIC 550 khi làm đúng từ 45% đề rút gọn cuối khóa ở cả Nghe và Đọc.' },
+      next: 'Lên khóa TOEIC 550 khi làm đúng khoảng 55% đề rút gọn cuối khóa ở cả Nghe và Đọc (mức tham khảo).' },
     'toeic-550': { name: 'TOEIC 550 – Đủ 7 phần', from: '450', to: '550',
       who: 'Đã có khoảng 400 đến 450 điểm hoặc học xong khóa TOEIC 450.',
       focus: ['Hội thoại và bài nói ngắn (Part 3, 4): bắt ý chính, chi tiết', 'Ngữ pháp hay gặp: bị động, câu điều kiện, mệnh đề quan hệ', 'Điền đoạn văn (Part 6)', 'Đọc một văn bản (Part 7)'],
       can: ['Đọc trước câu hỏi để biết cần nghe gì', 'Làm chắc các dạng ngữ pháp Part 5 hay ra', 'Chọn câu phù hợp để điền vào đoạn', 'Tìm nhanh thông tin trong email, quảng cáo, lịch trình'],
       booksHead: 'Video tương tác trên app', books: 'Video bài giảng có câu hỏi xen giữa, bài luyện sau mỗi video', checks: [['Buổi 10', 'Kiểm tra giữa khóa'], ['Buổi 20', 'Đề rút gọn cuối khóa']],
-      next: 'Lên khóa TOEIC 650 khi làm đúng từ 55% đề rút gọn cuối khóa.' },
+      next: 'Lên khóa TOEIC 650 khi làm đúng khoảng 60% đề rút gọn cuối khóa ở cả Nghe và Đọc (mức tham khảo).' },
     'toeic-650': { name: 'TOEIC 650 – Tăng tốc', from: '550', to: '650',
       who: 'Đã có khoảng 500 đến 550 điểm, hay thiếu giờ ở phần Đọc hoặc bị đánh lừa ở phần Nghe.',
       focus: ['Nhận ra cách diễn đạt lại giữa bài và đáp án', 'Bẫy âm giống, bẫy nhắc lại từ ở Part 2, 3', 'Từ vựng theo cụm: hợp đồng, nhân sự, tài chính', 'Chia thời gian 75 phút cho Part 5, 6, 7'],
       can: ['Loại đáp án nhiễu có lý do', 'Trả lời câu có biểu đồ, bảng ở Part 3, 4', 'Hoàn thành Part 5, 6 trong khoảng 20 phút', 'Làm hết Part 7 trong giờ'],
       booksHead: 'Video tương tác trên app', books: 'Video bài giảng có câu hỏi xen giữa, bài luyện sau mỗi video', checks: [['Buổi 12', 'Kiểm tra giữa khóa'], ['Buổi 24', 'Đề rút gọn cuối khóa']],
-      next: 'Lên khóa TOEIC 750 khi làm đúng từ 65% đề rút gọn cuối khóa.' },
+      next: 'Lên khóa TOEIC 750 khi làm đúng khoảng 70% đề rút gọn cuối khóa ở cả Nghe và Đọc (mức tham khảo).' },
     'toeic-750': { name: 'TOEIC 750 – Lấy câu khó', from: '650', to: '750',
       who: 'Đã có khoảng 600 đến 650 điểm, cần 750 cho vị trí dùng tiếng Anh thường xuyên.',
       focus: ['Câu hỏi ý định người nói, suy luận', 'Bài đọc 2 đến 3 văn bản: nối thông tin', 'Từ gần nghĩa, cụm từ cố định khó', 'Giọng Mỹ, Anh, Úc, Canada ở tốc độ thi'],
       can: ['Hiểu hàm ý của câu nói theo tình huống', 'Nối thông tin giữa email, bảng giá, lịch', 'Chọn đúng từ gần nghĩa theo cụm', 'Giữ độ chính xác khi mệt ở cuối bài thi'],
       booksHead: 'Video tương tác trên app', books: 'Video bài giảng có câu hỏi xen giữa, bài luyện sau mỗi video', checks: [['Buổi 12', 'Kiểm tra giữa khóa'], ['Buổi 24', 'Đề rút gọn cuối khóa']],
-      next: 'Đăng ký thi khi làm đúng từ 75% đề rút gọn cuối khóa ở cả Nghe và Đọc.' }
+      next: 'Đăng ký thi khi làm đúng khoảng 80% đề rút gọn cuối khóa ở cả Nghe và Đọc (mức tham khảo).' }
   });
   /* Lộ trình buổi: "chủ đề | mục tiêu"; đầu dòng ! = kiểm tra, ~ = ôn tập */
   const S = (id, t) => { A.SYLLABUS[id] = t.trim().split('\n').map((l, i) => { const k = l.trim()[0], x = l.trim().replace(/^[!~]\s*/, '').split('|'); return [i + 1, x[0].trim(), (x[1] || '').trim(), k === '!' ? 'test' : k === '~' ? 'review' : 'learn']; }); };
@@ -48,7 +48,7 @@
     Từ loại theo vị trí | Nhận ra chỗ cần danh từ, động từ, tính từ, trạng từ (Part 5)
     Part 1: tranh một người | Nghe động từ chỉ hành động đang diễn ra
     Danh từ và mạo từ | Số ít, số nhiều, a / an / the trong câu công việc
-    Part 1: tranh đồ vật, nơi chốn | Nghe giới từ chỉ vị trí
+    Part 1: tranh đồ vật, nơi chốn | Nghe giới từ chỉ vị trí, thêm tranh nhiều người
     Đại từ | Chủ ngữ, tân ngữ, sở hữu, phản thân
     Part 2: câu hỏi Who, What | Chọn câu trả lời đúng người, đúng việc
     Hiện tại đơn và hiện tại tiếp diễn | Dấu hiệu thời gian trong câu Part 5
@@ -59,11 +59,11 @@
     Part 2: câu hỏi Yes / No | Trả lời trực tiếp và gián tiếp
     Giới từ thời gian, nơi chốn | in, on, at, by, until
     Part 2: câu hỏi Why, How | Nghe lý do, cách làm, số lượng
-    Động từ khuyết thiếu | can, must, should trong thông báo công ty
+    Part 3: hội thoại ngắn | Nghe ai đang nói, ở đâu, về việc gì
     Part 7: tin nhắn, thông báo ngắn | Tìm thông tin ai, khi nào, ở đâu
-    So sánh | So sánh hơn, so sánh nhất trong quảng cáo
+    Part 4: thông báo ngắn | Nghe người nói, nơi chốn, chủ đề
     Part 7: email ngắn | Mục đích email và chi tiết chính
-    ~ Ôn tập 2 | Thì, giới từ, Part 2 và Part 7 đã học
+    ~ Ôn tập 2 | Thì, giới từ, Part 2, 3, 4 và Part 7 đã học
     ! Đề rút gọn cuối khóa | Tự đo Nghe và Đọc, xét lên 550`);
   S('toeic-550', `
     Part 5: hòa hợp chủ ngữ và động từ | Tìm chủ ngữ thật trong câu dài
@@ -72,15 +72,15 @@
     Part 3: hội thoại mua bán, đặt chỗ | Nghe yêu cầu và đề nghị
     Hiện tại hoàn thành | since, for, recently, already
     Part 4: tin nhắn thoại | Ai gọi, gọi để làm gì, cần làm gì tiếp
-    Liên từ và giới từ | because và because of, although và despite
+    Part 1, 2: tranh nhiều chi tiết, câu hỏi đuôi | Loại đáp án nghe giống mà sai ý
     Part 4: thông báo nơi công cộng | Nghe giờ giấc, thay đổi, hướng dẫn
     ~ Ôn tập 1 | Ngữ pháp và Part 3, 4 đã học
-    ! Kiểm tra giữa khóa | Bài rút gọn Part 2 đến 5
+    ! Kiểm tra giữa khóa | Bài rút gọn Part 1 đến 5
     Mệnh đề quan hệ | who, which, that, whose
     Part 6: chọn từ theo đoạn | Dựa vào câu trước và câu sau
     To V và V-ing | Động từ đi với to V, với V-ing
     Part 6: chọn câu điền vào đoạn | Mạch ý và từ nối
-    Câu điều kiện | Loại 1, 2 trong chính sách, hợp đồng
+    Liên từ, giới từ, câu điều kiện | because và because of, although và despite, if và unless
     Part 7: quảng cáo, tuyển dụng | Yêu cầu, quyền lợi, cách liên hệ
     Từ vựng văn phòng theo cụm | meet a deadline, place an order
     Part 7: email và lịch trình | Đối chiếu thông tin

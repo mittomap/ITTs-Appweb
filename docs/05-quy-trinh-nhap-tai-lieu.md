@@ -57,6 +57,7 @@ Bộ phận học thuật gọi các dạng bài là **Question template**. App 
 | PASSAGE | `passage` | Bài đọc / nghe | Bài mẹ: `title`, `text` (mảng đoạn) và/hoặc `audio`; `qs`: câu con (mc, ms, tf, fill, dd, open, hot), mỗi câu con có `para` (đoạn liên quan) |
 | DROPDOWN | `dd` | Chọn từ thả xuống | `s` có `{{1}}`…; `blanks`: `[[đáp án đúng, [lựa chọn sai]], …]`, app tự xáo thứ tự trong ô |
 | HOT_TEXT | `hot` | Chạm chọn từ | `s`: đoạn chữ, từ/cụm từ đúng đặt trong `[[ ]]`, ví dụ `They [[was]] very happy.` |
+| VIDEO_BRANCH | `tvideo` | Video tương tác | `src` (link YouTube), `segs` (đoạn, câu hỏi, đường rẽ); xem `docs/luong/hoc-toeic.md`. Soạn trong trình soạn, không nhập từ Word |
 | CATEGORIZE | `cat` | Phân loại | `groups`: `[[tên nhóm, [thẻ, thẻ]], …]` |
 | AUDIO_RESPONSE | `ar` | Đọc to | `s`: câu mẫu, `audio`: lời đọc mẫu (để trống = giọng máy đọc `s`), `ref`: văn bản chuẩn để chấm (nếu khác `s`) |
 
