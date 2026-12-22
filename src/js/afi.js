@@ -36,13 +36,23 @@
   const what = (g) => (g.one && g.cids.length > 1 ? '1 trong các khóa: ' : '') + names(g.cids);
   const dmy = (t) => (t ? A.fmtDate(t) : '');
   /* Lời nhắn trưởng nhóm chép gửi thành viên */
-  const message = (g, club) => tx('msg', { ten: String(g.n || '').trim().split(/\s+/).pop(), clb: club, giam: g.pct, khoa: what(g), thang: g.months, link: link(g.c), ma: show(g.c), duoi: String(g.ph || '').slice(-3), han: g.until ? tx(g.pct < 100 ? 'msgHanPay' : 'msgHan', { han: dmy(g.until) }) : '' });
+  const message = (g, club) => tx('msg', { ten: 'bạn', clb: club, loai: g.pct >= 100 ? 'học' : 'giảm ' + g.pct + '%', giam: g.pct, khoa: what(g), thang: g.months, link: link(g.c), ma: show(g.c), duoi: String(g.ph || '').slice(-3), han: g.until ? tx(g.pct < 100 ? 'msgHanPay' : 'msgHan', { han: dmy(g.until) }) : '' });
   const copy = (t, ok) => (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).catch(() => {
     const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); const r = document.execCommand('copy'); a.remove(); if (!r) throw new Error('copy');
   }).then(() => A.toast(ok || 'Đã chép'), () => A.toast('Trình duyệt không cho chép. Bạn chọn chữ rồi chép tay nhé.', { type: 'warn' }));
 
   A.afi = { cfg, tx, slug, slugs, codeOf, show, api, send, link, leadLink, names, what, dmy, message, copy };
   if (window.ITTS_ADMIN) return;
+
+  /* Mã chờ dùng sau khi tạo tài khoản / đăng nhập (trang tải lại): login.js đặt, views/afi.js lấy ra rồi tự kích hoạt. Theo tab */
+  const GK = 'itts-afi-go'; A.afi.picked = {}; /* khóa khách đã chọn, theo mã */
+  A.afi.putGo = (code) => { const c = codeOf(code); try { if (c) sessionStorage.setItem(GK, JSON.stringify({ c, cid: A.afi.picked[c] || '' })); else sessionStorage.removeItem(GK); } catch (e) { /* bỏ qua */ } };
+  A.afi.setGo = (code) => { const c = codeOf(code); A.afi.putGo(c); history.replaceState(null, '', location.pathname + location.search + '#/' + slug() + '/' + show(c)); };
+  A.afi.takeGo = (code) => { try { const g = JSON.parse(sessionStorage.getItem(GK) || 'null'); if (!g || g.c !== codeOf(code)) return null; sessionStorage.removeItem(GK); return g; } catch (e) { return null; } };
+  /* Mã đang mở trên trang Thành viên đặc biệt ('' nếu không ở đó): hộp Tạo tài khoản điền sẵn */
+  A.afi.here = () => { const m = location.hash.match(/^#\/([^/?]+)\/([^/?]+)\/?$/); let s = m ? m[1] : ''; try { s = decodeURIComponent(s); } catch (e) { /* giữ nguyên */ } return m && m[2] !== 'truong-nhom' && slugs().includes(slugify(s)) && codeOf(m[2]).length === 8 ? show(m[2]) : ''; };
+  /* Ô mã ở trang thanh toán: có phải mã kích hoạt không */
+  A.afi.isCode = (v) => cfg().on !== false && /^TV[A-HJ-NP-Z2-9]{8}$/.test(String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''));
 
   A.url.afi = (code) => '#/' + slug() + (code ? '/' + show(code) : '');
   A.url.afiLead = () => '#/' + slug() + '/truong-nhom';
@@ -84,7 +94,7 @@
       }
       c.owned = true;
       const e = A.account().items.find((i) => i.cid === cid);
-      lines.push({ k: 'app', id: 'afi', name: A.afi.planName(R), sub: R.club + (R.prog ? ' · ' + R.prog : ''), price: 0, cid, course: A.courseName(c), months: R.months, endAt: e ? +e.end : 0, renew: R.how[cid] === 'ext', bundle: '', cids: [cid] });
+      lines.push({ k: 'app', id: 'afi', name: A.afi.planName(R), sub: R.club + (R.prog ? ' · ' + R.prog : ''), price: 0, cid, course: A.courseName(c), months: R.months, endAt: e && !e.wait ? +e.end : 0, waitTx: e && e.wait ? A.endTx(e) : '', renew: R.how[cid] === 'ext', bundle: '', cids: [cid] });
     });
     st.ownedCourses = [...new Set((st.ownedCourses || []).concat(R.cids))];
     const P = st.profile || {};
@@ -97,8 +107,14 @@
     st.account.items.forEach((i) => { if (R.how[i.cid] === 'ext') i.ext = Math.max(0, (i.ext || 0) - R.months); else if (R.how[i.cid] === 'new' && i.afi === code) { if (i.ext) { i.at = DAY0(Date.now()); } i.months = 0; } });
     A.store.save();
   };
+  /* Gửi kích hoạt. Ghi mã đang chờ vào tài khoản trước khi gửi, xóa khi máy chủ đã trả lời dứt khoát: đóng tab hay mất mạng giữa chừng thì lần mở app sau làm tiếp */
+  A.afi.activate = (code, phone, cid) => {
+    const st = A.store.get(), P = st.profile || {}; st.afiGo = { c: codeOf(code), phone, cid: cid || '' }; A.store.save();
+    return send('act', { code: codeOf(code), phone, cid: cid || '', name: P.fullName || P.name || '', dev: A.afi.dev() }).then((r) => { if (!/^(net|old)$/.test(r.error || '')) { if (r.ok) A.afi.apply(r.g); delete A.store.get().afiGo; A.store.save(); } return r; });
+  };
   /* Hỏi máy chủ các suất trên tài khoản này còn hiệu lực không: mở app, tối đa 6 giờ một lần */
   A.afi.sync = (force) => {
+    const W = A.store.get().afiGo; if (W && !A.auth.sample) A.afi.activate(W.c, W.phone, W.cid).then((r) => { if (r.ok && A.rerenderView) A.rerenderView(); });
     report(); const M = mine(), L = Object.keys(M).filter((c) => !M[c].off), st = A.store.get(); if (!L.length || (!force && Date.now() - (st.afiAt || 0) < 216e5)) return Promise.resolve();
     return send('check', { codes: L.join(','), dev: A.afi.dev() }).then((r) => {
       if (!r.ok || !r.st) return; A.store.get().afiAt = Date.now(); const gone = L.filter((c) => /^(off|moved)$/.test(r.st[c])); gone.forEach(close); A.store.save();
@@ -123,9 +139,9 @@
   A.afiPlans = (c) => Object.keys(mine()).filter((k) => live(mine()[k]) && mine()[k].cids.includes(c.id) && !mine()[k].done.includes(c.id)).map((k) => A.afiPlan('afi:' + k, c.exam)).filter(Boolean);
   /* Trang thanh toán gọi sau khi đơn xong */
   A.afi.paid = (lines, oid) => {
-    const M = mine(); lines.forEach((l) => { const R = l.afi && M[l.afi]; if (R) { R.done = [...new Set(R.done.concat(l.cid))]; if (R.cids.every((c) => R.done.includes(c))) R.paid = 1; R.ord = oid; } });
+    const M = mine(); lines.forEach((l) => { const R = l.afi && M[l.afi]; if (R) { if (!R.done.includes(l.cid)) R.amt = (R.amt || 0) + (+l.price || 0); R.done = [...new Set(R.done.concat(l.cid))]; if (R.cids.every((c) => R.done.includes(c))) R.paid = 1; R.ord = oid; } });
     A.store.save(); report();
   };
   /* Báo máy chủ suất đã trả ĐỦ mọi khóa. Mất mạng thì để lại, lần mở app sau gửi tiếp (A.afi.sync), tới khi máy chủ nhận */
-  const report = () => { const M = mine(); Object.keys(M).filter((c) => M[c].paid && !M[c].sent && !M[c].off).forEach((c) => send('paid', { code: c, dev: A.afi.dev(), ord: M[c].ord || '' }).then((r) => { if (r.ok) { M[c].sent = 1; A.store.save(); } })); };
+  const report = () => { const M = mine(); Object.keys(M).filter((c) => M[c].paid && !M[c].sent && !M[c].off).forEach((c) => send('paid', { code: c, dev: A.afi.dev(), ord: M[c].ord || '', amt: M[c].amt || 0 }).then((r) => { if (r.ok) { M[c].sent = 1; A.store.save(); } })); };
 })(window.App);

@@ -47,11 +47,14 @@
     /* 22/12/2026: kỳ thi, giá theo kỳ thi thêm sau (TOEIC): bản đã lưu thiếu thì lấy bản gốc, giữ mọi giá trị đã sửa */
     if ((k === 'EXAMS' || k === 'PATHS' || k === 'LEVEL_COLORS') && isO(v) && isO(FILLP[k])) { v = Object.assign(clone(FILLP[k]), clone(v)); if (k === 'EXAMS') Object.keys(v).forEach((e) => { if (isO(v[e]) && v[e].on == null) v[e].on = true; }); return v; }
     if (k === 'COURSE_MAP' && isO(v) && v.examOrder === 'VSTEP, APTIS') v = Object.assign(clone(v), { examOrder: def.examOrder });
+    /* Anh bỏ các kiểu sơ đồ lộ trình 22/12/2026: nháp cũ còn ô kiểu trang, đang duyệt, lời khuyên, khóa sắp có thì bỏ đi */
+    if (k === 'COURSE_MAP' && isO(v)) { v = clone(v); ['style', 'review', 'styleNames', 'startTip', 'lvTip', 'soon'].forEach((x) => delete v[x]); }
     if (k === 'APP_PLANS' && isA(v) && isA(def)) v = v.map((p) => { const d = p && def.find((y) => y && y.id === p.id); return d && d.priceBy ? Object.assign({}, p, { priceBy: Object.assign(clone(d.priceBy), isO(p.priceBy) ? clone(p.priceBy) : {}) }) : p; });
     /* 17/12/2026, chính sách khóa theo Sheet sale (docs/chinh-sach-khoa-hoc.md): bản nháp / bản xuất bản cũ thiếu khóa mới (VSTEP B1 Cấp tốc) thì thêm,
        thiếu ô mới (mins, perWeek, title) thì điền mặc định; giá trị đúng bằng chính sách cũ thì đổi sang chính sách mới; trang giới thiệu, lộ trình buổi
        của khóa VSTEP còn bản trước 17/12 (chưa có câu "Chưa đạt", còn buổi 30 của B1) thì lấy bản mới. Khóa Luyện đề (vstep-ld) bị bỏ ở prune(). */
     const POL = FILLP[k];
+    if (k === 'COURSES' && isA(v)) v = v.map((c) => (c && c.openDate == null ? Object.assign({}, c, { openDate: '' }) : c)); /* ô Ngày mở đủ bài cho bản lưu cũ */
     if (k === 'COURSES' && isA(v) && isA(POL)) { v = clone(v); const ids = new Set(v.map((c) => c && c.id)), OLD = { 'vstep-a2': { targetName: 'Nền tảng A2' }, 'vstep-b1': { sessions: [30, 29], short: ['Đạt B1 với đủ 4 kỹ năng theo đúng dạng đề VSTEP B1–C1, có 2 Full Mock trên máy kèm đáp án và tiêu chí tự chấm.', 'Đạt B1 với đủ 4 kỹ năng theo đúng dạng đề VSTEP bậc 3–5, có 2 Full Mock trên máy và chữa 1-1.'] }, 'vstep-b2': { targetName: 'Đạt B2' }, 'vstep-b2ct': { sessions: 18, short: ['Đường nhanh cho học viên đã có B1 cần chứng chỉ B2 sớm: 18 buổi theo khung Dựng khung B2 → Đủ 4 kỹ năng → Chiến thuật và thi thử → Nước rút; giáo viên chấm 8 bài Viết, 3 lượt Nói.', 'Đường nhanh cho học viên đã có B1 cần chứng chỉ B2 sớm: 15 buổi trong 5 tuần, Định vị và khung Viết → Câu bậc 4 Nghe, Đọc → Lập luận → Thi thử và chữa theo lỗi → Nước rút; giáo viên chấm 8 bài Viết, 3 lượt Nói.'], way: ['Bỏ phần học nền, đi 4 bước vào thẳng dạng đề B2; ngoài giờ học tự học 45 phút mỗi ngày, 6 đề thi thử, giáo viên chấm 8 bài Viết', 'Bỏ phần học nền, đi 5 chặng vào thẳng dạng đề B2; ngoài giờ học tự học khoảng 60 phút mỗi ngày trên OLMS, giáo viên chấm 8 bài Viết, 3 lượt Nói'] } }, isOld = (o, x) => (isA(o) ? o.includes(x) : o === x);
       v.forEach((c) => { const d = c && POL.find((y) => y && y.id === c.id); if (d) Object.keys(d).forEach((r) => { if (c[r] == null || (OLD[c.id] && OLD[c.id][r] != null && isOld(OLD[c.id][r], c[r]))) c[r] = clone(d[r]); }); });
       POL.forEach((d, i) => { if (d && !ids.has(d.id)) v.splice(Math.min(i, v.length), 0, clone(d)); }); return v; }
@@ -89,6 +92,11 @@
     if (k === 'UPSELL' || k === 'EARLY' || k === 'AFI' || k === 'CONSULT' || k === 'GOAL' || k === 'MENTOR_ROOM' || k === 'DISPLAY' || k === 'UI_TEXT' || k === 'COURSE_MAP') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
     if (k === 'AFI' && isO(def.text)) { if (!isO(v.text)) v.text = {}; Object.keys(def.text).forEach((r) => { if (v.text[r] == null) v.text[r] = def.text[r]; }); }
     /* Trang chọn lộ trình: điền cả ô thiếu trong các nhóm con (câu hỏi, chữ, khả năng đạt, bài kiểm tra) khi nháp cũ thiếu ô mới */
+    /* Câu giờ học đổi chữ 22/12/2026 (anh): nháp còn chữ cũ thì lấy chữ mới */
+    if (k === 'GOAL' && isO(v)) { if (isO(v.text)) Object.keys(v.text).forEach((x) => { if (typeof v.text[x] === 'string') v.text[x] = v.text[x].replace(/\{(can|co)\} giờ/g, '{$1}'); }); /* 22/12/2026: {can} {co} đã gồm đơn vị (2 giờ 15 phút) */
+      if (isO(v.q) && v.q.hpd === 'Mỗi ngày bạn có tối đa bao lâu?') v.q.hpd = def.q.hpd;
+      if (isO(v.hint) && /^Chọn khoảng thì/.test(v.hint.when || '')) v.hint.when = def.hint.when; if (isO(v.hint) && /^Thời gian tối đa bạn dành được/.test(v.hint.hpd || '')) v.hint.hpd = def.hint.hpd;
+      if (isA(v.hpdOptions) && v.hpdOptions.join() === '0.5,1,1.5,2,3') v.hpdOptions = clone(def.hpdOptions); delete v.whenOptions; delete v.on; } /* thanh trượt thay nút chọn */
     if (k === 'GOAL' && isO(v) && isO(def)) ['q', 'hint', 'odds', 'text', 'auto', 'order', 'test', 'ladders', 'goals'].forEach((r) => { if (isO(v[r]) && isO(def[r])) Object.keys(def[r]).forEach((x) => { if (v[r][x] == null) v[r][x] = clone(def[r][x]); }); });
     /* Chữ trên trang Hỏi Mentor: bản đã lưu thiếu dòng mới thì lấy chữ mặc định */
     if (k === 'MENTOR_ROOM' && !String(v.api || '').trim() && def.api) v.api = def.api;

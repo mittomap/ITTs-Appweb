@@ -5,7 +5,8 @@
 (function (A) {
   A.EXAMS.TOEIC = { color: '#1D4ED8', full: 'Bài thi TOEIC Listening & Reading (Nghe và Đọc), thang 10–990 điểm, do ETS xây dựng', scored: true };
   Object.assign(A.LEVEL_COLORS, { 450: '#0E7490', 550: '#15803D', 650: '#1D4ED8', 750: '#6D28D9' });
-  const C = (lv, o) => Object.assign({ id: 'toeic-' + lv, exam: 'TOEIC', target: String(lv), title: 'TOEIC ' + lv, targetName: 'Mục tiêu ' + lv + '+', band: 'TOEIC Nghe và Đọc từ ' + lv + '/990', out: 'TOEIC ' + lv + '+', altOf: '', owned: false, content: false, format: 'video', cover: '', mins: 45, perWeek: 4 }, o);
+  const C = (lv, o) => Object.assign({ id: 'toeic-' + lv, exam: 'TOEIC', target: String(lv), title: 'TOEIC ' + lv, targetName: 'Mục tiêu ' + lv + '+', band: 'TOEIC Nghe và Đọc từ ' + lv + '/990', out: 'TOEIC ' + lv + '+', altOf: '', owned: false, content: false, format: 'video', cover: '', mins: 45, perWeek: 4, openDate: '' }, o);
+  A.COURSES.forEach((c) => { if (c.openDate == null) c.openDate = ''; }); /* ô Ngày mở đủ bài có ở mọi khóa, để thêm kỳ thi khác vào RULES.termOpenEx là dùng được */
   A.COURSES.push(
     C(450, { sessions: 20, fit: 'Đang khoảng 250 đến 350 điểm', way: 'Học bằng video tương tác: xem, trả lời ngay trong video, sai đâu có đoạn giảng lại đúng chỗ đó',
       short: 'Lấy lại nền ngữ pháp, từ vựng công sở cơ bản, làm chắc Part 1, 2, 5 và làm quen Part 3, 4, 7 qua video tương tác.' }),

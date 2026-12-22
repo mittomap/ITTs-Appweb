@@ -22,10 +22,10 @@
       /* ============ SỔ TAY HỌC VIÊN ============ */
       P(H, 'Bắt đầu', 'hoc-thu-dang-nhap', 'Học thử, đăng nhập và tạo tài khoản',
         'Chưa đăng nhập, bạn vẫn học thử được Buổi 1 của các khóa đã có bài, vài đề luyện, thi thử và các bài đầu của mọi module. Tạo tài khoản miễn phí hoặc đăng nhập để lưu tiến độ, hỏi Mentor hay mua khóa. Các đề luyện, thi thử còn lại và toàn bộ bài của module mở khi bạn có khóa còn hạn.', [
-          I('Bạn thi gì?', 'Chọn kỳ thi của bạn để xem buổi học thử và các khóa phù hợp. Chưa rõ trình độ thì chọn Chưa rõ để làm một đề thi thử trước.', 'css:.g-seg'),
+          I('Bạn thi gì, cần đầu ra nào?', 'Chọn kỳ thi rồi chọn đầu ra: app gợi ngay khóa nên học, số tuần ước tính và học phí, kèm nút học thử Buổi 1 của khóa đó. Bấm Xem lộ trình đầy đủ để trả lời thêm trình độ, ngày thi, thời gian mỗi ngày và tính sát hơn. Chưa rõ kỳ thi thì chọn Chưa rõ để làm một đề thi thử trước.', 'css:.g-seg'),
           I('Học thử Buổi 1', 'Học ngay, chưa cần tài khoản. Phần đã học được giữ lại khi bạn tạo tài khoản trên máy này.', 'resume'),
           I('Thử ngay module', 'Mỗi thẻ module có khung thử ngay trên Trang chủ: lật thẻ từ, gõ lại câu, nghe rồi chép, nhìn tranh gõ từ, nói theo, ghép câu. Thử rồi thẻ ghi Bạn đã thử. Bấm Vào module để làm tiếp các bài đầu miễn phí. Module mua kèm khóa học còn hạn.', 'css:.gta-side .gm-card'),
-          I('Chọn khóa', 'Mỗi thẻ khóa ghi đầu ra, thời lượng, dành cho ai, học xong làm được gì và giá. Bấm Chọn gói để xem đơn. Đến bước thanh toán, app mời bạn đăng nhập hoặc tạo tài khoản; đơn đang chọn vẫn giữ nguyên.', 'text:Các khóa'),
+          I('Chọn khóa', 'Đã chọn đầu ra thì chỉ hiện các khóa trong gợi ý, bấm Xem tất cả khóa để xem hết. Mỗi thẻ khóa ghi đầu ra, thời lượng, dành cho ai, học xong làm được gì và giá. Bấm Chọn gói để xem đơn. Đến bước thanh toán, app mời bạn đăng nhập hoặc tạo tài khoản; đơn đang chọn vẫn giữ nguyên.', 'text:Các khóa'),
           I('Đăng nhập', 'Nút trên cùng bên phải. Đã có tài khoản thì đăng nhập bằng số điện thoại và mật khẩu.', 'css:.chip-login'),
           I('Đăng nhập hoặc tạo tài khoản', 'Chuyển giữa hai thẻ để đăng nhập hoặc tạo tài khoản mới bằng họ tên, số điện thoại và mật khẩu.', '2|css:.lg-seg')
         ], 'Đăng xuất ở trang Hồ sơ, thẻ Tài khoản đang đăng nhập.', '#/'),
@@ -66,17 +66,15 @@
         ], 'Nên dùng tai nghe khi làm bài nghe và cho phép micro khi luyện nói.', '#/'),
 
       P(H, 'Khóa học và buổi học', 'khoa-hoc', 'Trang Khóa học: khóa của bạn và chọn khóa theo mục tiêu',
-        'Trang chia các tab: Đã sở hữu (khóa bạn đang có, kèm tiến độ), Theo mục tiêu (chỉ cần đầu ra và ngày thi, app gợi ý lộ trình, gói, khả năng đạt) và tab từng kỳ thi (chọn chứng chỉ cần đạt, rồi chọn con đường hợp trình độ của bạn).', [
-          I('Các tab', 'Đã sở hữu chỉ hiện khi bạn đã có khóa. Chưa có khóa thì trang mở vào Theo mục tiêu.', 'ctabs'),
-          I('Theo mục tiêu', 'Trả lời vài câu: kỳ thi, đầu ra, trình độ (tự chọn hoặc làm bài kiểm tra đầu vào), ngày thi, giờ học tối đa mỗi ngày, nhịp học, cách học. App tính số giờ, số tuần, khả năng đạt, gói nên chọn; thêm hay bỏ từng cách rút ngắn, tổng tiền đổi theo.', 'goalplan'),
+        'Trang có hai tab: Đã sở hữu (khóa bạn đang có, kèm tiến độ) và Theo mục tiêu. Bạn không cần biết có bao nhiêu khóa: chỉ cần trả lời đầu ra, ngày thi, giờ học mỗi ngày, app gợi ý lộ trình, gói và cho biết khả năng đạt.', [
+          I('Hai tab', 'Đã sở hữu chỉ hiện khi bạn đã có khóa. Chưa có khóa thì trang mở thẳng vào Theo mục tiêu.', 'ctabs'),
           I('Khóa của bạn', 'Mỗi thẻ một khóa đã sở hữu: mục tiêu, thang điểm, số buổi, hạn dùng, buổi nên học tiếp, số buổi đã học xong và phần trăm hoạt động đã làm đúng. Bấm Vào khóa học để học tiếp.', 'owned'),
           I('Nâng lên Trọn bộ', 'Thẻ viền đỏ nét đứt mời bạn nâng lên Trọn bộ cả lộ trình. Số tiền đã trả cho khóa lẻ được trừ vào giá.', 'upsell'),
-          I('Mục tiêu của bạn', 'Chọn chứng chỉ bạn cần (B1, B2). Mỗi mục tiêu có tối đa ba đường: học từ đầu, đã có nền thì học tiếp một khóa, hoặc khóa cấp tốc khi cần chứng chỉ sớm.', '2|goal'),
-          I('Con đường và cách học', 'Mỗi đường ghi các khóa phải học, số tuần, cách học của từng khóa và tổng giá. Khóa bạn đã mua vẫn hiện, ghi Đã sở hữu và phần trăm đã học; đường bạn đang đi có nhãn Bạn đang học. Bấm tên khóa để xem các buổi học.', '2|map'),
-          I('Cần chứng chỉ sớm', 'Khóa cấp tốc bỏ phần học nền, đi thẳng vào dạng đề, tự học và thi thử nhiều hơn; nhãn cho biết nhanh hơn bao nhiêu tuần.', '2|fast'),
-          I('Học trọn lộ trình', 'Học từ đầu tới mục tiêu cao nhất thì đường đó là Trọn bộ: mở mọi khóa một lần, rẻ hơn mua lẻ. Đã có khóa lẻ thì giá đã trừ số tiền bạn trả.', '3|bundle'),
-          I('Thêm vào giỏ, Mua ngay', 'Nút giỏ hàng để gom nhiều khóa rồi thanh toán một lần. Mua ngay đi thẳng tới trang thanh toán. Đường nhiều khóa có nút Mua n khóa: bỏ cả vào giỏ.', '2|text:Mua ngay')
-        ], 'Chưa rõ trình độ? Làm một đề Thi thử trước rồi quay lại chọn đường.', '#/khoa-hoc'),
+          I('Theo mục tiêu', 'Trả lời vài câu: kỳ thi, đầu ra, trình độ (tự chọn hoặc làm bài kiểm tra đầu vào), ngày thi, giờ học tối đa mỗi ngày, nhịp học, cách học. App tính số giờ, số tuần, khả năng đạt và gói nên chọn.', '2|goalplan'),
+          I('Tăng khả năng đạt', 'Thêm Mentor, chấm Mock test... thì khả năng đạt tăng và thời gian rút ngắn. Tích hay bỏ tùy bạn, số tiền và thời gian đổi theo. Khóa bạn đã có không tính tiền lại.', '2|text:Cách tăng khả năng đạt'),
+          I('Gói học, Mua theo gợi ý', 'Cuối phần gợi ý là gói học và tổng tiền. Nút Mua theo gợi ý đưa bạn tới trang thanh toán với đủ khóa, gói và phần thêm đã chọn; đã có đủ khóa thì nút là Vào học. Muốn hỏi trước thì bấm Được tư vấn trước.', '2|text:Gói học'),
+          I('Thông tin từng khóa', 'Muốn xem kỹ một khóa (nội dung, số buổi, đầu ra) thì mở danh sách này rồi bấm tên khóa.', '3|cindex')
+        ], 'Chưa rõ trình độ? Bấm Làm bài kiểm tra ở câu Bây giờ bạn đang ở đâu.', '#/khoa-hoc'),
       P(H, 'Khóa học và buổi học', 'mot-khoa', 'Trang một khóa: các buổi học',
         'Trang khóa cho thấy toàn bộ buổi, buổi nào đã đạt, buổi nào đang học, buổi nào chưa tới lượt.', [
           I('Đầu ra và tiến độ', 'Trình độ đạt được khi học xong khóa và phần trăm khóa đã hoàn thành.', 'text:hoàn thành'),
@@ -254,7 +252,7 @@
           I('Danh hiệu', 'Danh hiệu đang đeo và số danh hiệu đã sưu tầm. Xem bộ sưu tập để đổi.', 'text:Xem bộ sưu tập'),
           I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày, bao nhiêu buổi.', 'text:Tài khoản của tôi'),
           I('Gia hạn', 'Gia hạn sớm để học liền mạch, hạn mới cộng nối tiếp hạn cũ.', 'text:Gia hạn')
-        ], 'Mỗi khóa có hạn riêng tính từ ngày mua khóa đó. Module đã mua là của bạn vĩnh viễn, dùng được khi còn ít nhất một khóa còn hạn.', '#/ho-so'),
+        ], 'Mỗi khóa có hạn riêng tính từ ngày mua khóa đó; khóa đang mở dần (TOEIC) tính từ ngày mở đủ bài. Module đã mua là của bạn vĩnh viễn, dùng được khi còn ít nhất một khóa còn hạn.', '#/ho-so'),
       P(H, 'Hồ sơ và mua khóa', 'danh-hieu', 'Danh hiệu',
         'Xong buổi, xong khóa, đạt điểm thi thử là có danh hiệu. Chọn một danh hiệu để đeo cạnh tên.', [
           I('Danh hiệu đang đeo', 'Hiện cạnh tên bạn ở Hồ sơ và Trang chủ.', 'titles-wear'),
