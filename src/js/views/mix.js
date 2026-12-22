@@ -53,7 +53,7 @@
       const own = P.blocks.some((b) => !b.qs); /* có phần Viết, Nói tự so bài mẫu (TOEIC Nghe Đọc thì không) */
       const nSkip = P.blocks.filter((b, i) => isDone(i) && skipped(i)).length;
       const last = fin ? null : store.get().tests.find((x) => x.id === P.id && x.score10 != null); /* đang làm lại: nhắc kết quả đã ghi */
-      const row = (b, i) => { const m = A.skMeta(b.skill), d = st(i), s = score(i), tag = isDone(i) ? `<span class="tag ${!s ? 't-gray' : s.r / s.n < 0.7 ? 't-amb' : 't-grn'}">${esc(s ? tx('mixOkOf', { dung: s.r, tong: s.n }) : tx(skipped(i) ? 'mixSkip' : 'mixSelf'))}</span>` : began(d) ? `<span class="tag t-amb">${esc(tx('mixDoing'))}</span>` : `<span class="tag t-gray">${esc(tx('mixTodo'))}</span>`;
+      const row = (b, i) => { const m = A.skMeta(b.skill), d = st(i), s = score(i), tag = isDone(i) ? `<span class="tag ${!s ? 't-gray' : s.r / s.n < 0.7 ? 't-amb' : 't-grn'}">${esc(s ? tx('mixOkOf', { dung: s.r, tong: s.n }) : tx(skipped(i) ? 'mixSkip' : 'mixSelf'))}</span>` : began(d) ? `<span class="tag t-amb">${esc(tx('mixDoing'))}</span>` : ''; /* chưa làm thì không gắn nhãn, như thẻ đề */
         const cnt = b.qs ? b.qs.length + ' câu' : b.stages ? b.stages.length + ' câu nói' : 'Từ ' + b.min + ' từ';
         return `<button class="mx-row" data-mix="${i}"><span class="ico" style="background:${m.tint};color:${m.color}">${icon[m.icon](18)}</span><span class="mx-t"><b>${esc(b.title || m.name)}</b><small>${esc(m.name)} · ${cnt}</small></span>${tag}</button>`; };
       return `<div class="exam" style="grid-template-columns:minmax(0,760px);justify-content:center"><div class="stack">
