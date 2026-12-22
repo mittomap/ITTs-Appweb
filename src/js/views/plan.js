@@ -142,10 +142,10 @@
     const head = `<div class="eyebrow">Nhà tiên tri ${A.buddyName()}</div>`;
     if (o.wait) return `<div class="pl-odds" data-tour-at="odds"><div class="pl-count pl-pct wait"><b>?</b><small>chưa đủ <br>dữ liệu</small></div>
       <div class="po-body">${head}<div class="bd-say">${cam('think', 40)}<p>${A.line('oddsWait', 0, o.wait)}</p></div>
-      <p class="po-need muted">Để dự đoán tỷ lệ đậu ${esc(o.tg)}, cần ít nhất ${o.have + o.wait} bài VSTEP có chấm điểm (đề luyện Đọc, Nghe hoặc thi thử). Bạn mới có ${o.have} bài.</p>
+      <p class="po-need muted">Để đoán khả năng đạt ${esc(o.tg)}, cần ít nhất ${o.have + o.wait} bài VSTEP có chấm điểm (đề luyện Đọc, Nghe hoặc thi thử). Bạn mới có ${o.have} bài.</p>
       <a class="btn btn-sm b-o" href="#/luyen-tap">Làm đề luyện ${icon.next(14)}</a></div></div>`;
     const seed = Math.floor(Date.now() / 864e5);
-    return `<div class="pl-odds" data-tour-at="odds"><div class="pl-count pl-pct lv${o.lv}" role="img" aria-label="Tỷ lệ đậu ${esc(o.tg)} khoảng ${o.pct}%"><b>${o.pct}%</b><small>tỷ lệ đậu <br>${esc(o.tg)}</small></div>
+    return `<div class="pl-odds" data-tour-at="odds"><div class="pl-count pl-pct lv${o.lv}" role="img" aria-label="Khả năng đạt ${esc(o.tg)} khoảng ${o.pct}%"><b>${o.pct}%</b><small>khả năng đạt <br>${esc(o.tg)}</small></div>
       <div class="po-body">${head}<div class="bd-say">${cam(MOOD[o.lv], 40)}<p>${A.line('odds' + o.lv, seed, o.pct)}</p></div>
       <details class="po-why"><summary>Dựa vào gì?</summary><ul class="po-f">${o.F.map((f) => `<li><div class="po-fh"><b>${f.name}</b><span>Đạt ${Math.round(f.v * 100)}% · tính ${f.share}% tổng</span></div><div class="bar"><i style="width:${Math.round(f.v * 100)}%"></i></div><small>${esc(f.note)}</small></li>`).join('')}</ul>
       <p class="muted po-note">Bé tính lại mỗi khi bạn làm bài. Đây là ước đoán để tham khảo, không phải kết quả thi.</p></details></div></div>`;

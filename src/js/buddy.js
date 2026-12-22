@@ -84,7 +84,7 @@
         tutor: ['Thắc mắc gì cứ bấm Cam hỏi nha!'],
         odds0: ['Quả cầu của Cam thấy… mây mù, mới {n}%. Học thêm cho trời quang nha!', 'Mới {n}% thôi, giờ mà thi là Cam lăn đi trốn luôn.'],
         odds1: ['{n}%! Nửa đường rồi, rán thêm xíu là thành nước cam ép thơm lừng.', 'Quả cầu báo {n}%, kèo chưa chắc đâu, luyện thêm đề nha!'],
-        odds2: ['{n}% nè! Quả cầu sáng lấp lánh rồi, giữ nhịp này là ngon.', 'Kèo thơm {n}%, Cam đặt cược vô bạn luôn!'],
+        odds2: ['{n}% nè! Quả cầu sáng lấp lánh rồi, giữ nhịp này là ngon.', 'Cam đoán {n}% đó, giữ nhịp học này nha!'],
         odds3: ['{n}%! Quả cầu chói quá, Cam phải đeo kính râm.', 'Cam phán: đậu chắc như cam sành, {n}% luôn!'],
         oddsWait: ['Quả cầu của Cam còn mờ tịt. Làm thêm {n} bài có chấm điểm là Cam phán liền!']
       }

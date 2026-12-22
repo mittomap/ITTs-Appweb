@@ -245,16 +245,16 @@
         ], 'Thời lượng mỗi buổi được tính theo tốc độ học thật của bạn, nên lộ trình sát với thực tế hơn.', '#/lo-trinh'),
       P(H, 'Lộ trình và tiến độ', 'tien-do', 'Trang Tiến độ',
         'Trang này có phần tổng quan ở trên cùng, sau đó là chỗ cần luyện thêm, thói quen học và lịch sử làm bài.', [
-          I('Tổng quan', 'Bạn xem được tỷ lệ đậu bé đoán, phần trăm hoàn thành khóa, điểm thi thử gần nhất, điểm luyện tập trung bình và chuỗi ngày học. Nếu có nhiều khóa, bạn chọn khóa ở góc phải.', 'text:Tổng quan'),
+          I('Tổng quan', 'Bạn xem được khả năng đạt do bé đoán, phần trăm hoàn thành khóa, điểm thi thử gần nhất, điểm luyện tập trung bình và chuỗi ngày học. Nếu có nhiều khóa, bạn chọn khóa ở góc phải.', 'text:Tổng quan'),
           I('Điểm mạnh, yếu theo dạng câu', 'Đây là tỷ lệ đúng của từng dạng câu Đọc, Nghe trong Luyện tập. Dạng nào bạn làm chưa đủ câu thì có thanh sọc xám và chưa hiện %. Bấm vào một dạng để luyện riêng dạng đó.', 'weak'),
           I('Kỹ năng trong bài học', 'Tỷ lệ đúng Nghe, Đọc, Viết, Nói trong các buổi của khóa đang chọn.', 'text:Kỹ năng trong bài học'),
           I('Thói quen học', 'Bạn xem được XP 7 ngày qua. Bấm dòng XP hôm nay để xem chi tiết.', 'text:Thói quen học'),
           I('Nhịp học', 'App so thời gian làm bài của bạn với dự kiến, rồi cho biết dạng câu nào bạn làm chậm hoặc làm vội.', 'text:Nhịp học của bạn'),
           I('Lịch sử', '10 bài luyện tập, thi thử gần nhất kèm điểm.', 'text:Lịch sử luyện tập')
         ], 'App chỉ tính thời gian bạn đang học, không tính lúc bạn mở tab khác hay để máy không dùng.', '#/tien-do'),
-      P(H, 'Lộ trình và tiến độ', 'nha-tien-tri', 'Nhà tiên tri: tỷ lệ đậu dựa vào gì',
+      P(H, 'Lộ trình và tiến độ', 'nha-tien-tri', 'Nhà tiên tri: khả năng đạt dựa vào gì',
         'Bé đoán khả năng bạn đạt mục tiêu. Bấm Dựa vào gì? để xem bé tính từ đâu và bạn cần cố thêm phần nào.', [
-          I('Tỷ lệ đậu', 'Con số bé đoán cho trình độ mục tiêu.', 'odds'),
+          I('Khả năng đạt', 'Con số bé đoán cho trình độ mục tiêu.', 'odds'),
           I('Điểm làm đề gần đây', 'Trung bình các bài gần nhất, thi thử tính gấp đôi, so với mốc mục tiêu.', 'text:Điểm làm đề gần đây'),
           I('Tiến độ khóa', 'Số buổi đã xong của khóa đang học.', 'text:Đã xong'),
           I('Học đều theo lịch', 'Số ngày có học trong 14 ngày qua.', 'text:Học đều theo lịch'),
@@ -267,7 +267,7 @@
           I('Cập nhật thông tin, Đăng xuất', 'Bấm Cập nhật thông tin để sửa tên, số điện thoại, email, mục tiêu và ngày thi ngay bên dưới. Nút Đăng xuất nằm bên cạnh.', 'css:.pf-acts'),
           I('Cài đặt và hỗ trợ', 'Gồm danh hiệu, bé đồng hành, giao diện và liên hệ trung tâm. Bạn bấm từng dòng để mở.', 'text:Cài đặt và hỗ trợ'),
           I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày, bao nhiêu buổi.', 'text:Tài khoản của tôi'),
-          I('Gia hạn', 'Bạn gia hạn sớm để việc học không bị gián đoạn. Thời hạn mới được cộng tiếp vào thời hạn cũ.', 'text:Gia hạn')
+          I('Gia hạn', 'Thời hạn mới được cộng tiếp vào thời hạn cũ, gia hạn sớm không mất ngày nào.', 'text:Gia hạn')
         ], 'Thời hạn được tính từ ngày mua. Riêng khóa đang mở dần (TOEIC) thì tính từ ngày mở đủ bài. Module đã mua là của bạn vĩnh viễn và dùng được khi bạn còn ít nhất một khóa còn hạn.', '#/ho-so'),
       P(H, 'Hồ sơ và mua khóa', 'danh-hieu', 'Danh hiệu',
         'Khi học xong một buổi, xong khóa hay đạt điểm thi thử, bạn nhận được danh hiệu. Bạn chọn một danh hiệu để đeo cạnh tên.', [

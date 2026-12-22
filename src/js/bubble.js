@@ -41,7 +41,7 @@
       combo: ['Combo x{n}! Đào tự hào về bạn lắm.', '{n} câu đúng liền, giỏi quá đi!', 'x{n} rồi đó, bạn tiến bộ thấy rõ luôn.'],
       sessionDone: ['Xong một buổi rồi, bạn làm tốt lắm.', 'Hôm nay bạn đã cố gắng nhiều rồi, nghỉ ngơi nha.', 'Mỗi buổi xong là một bước gần mục tiêu hơn đó.'],
       weak: ['Dạng “{t}” mình luyện thêm chút là ổn ngay, Đào đi cùng bạn.', 'Thử Luyện nhanh dạng “{t}” nha, đọc kỹ mẹo trước khi làm.'],
-      expiry: ['{c} còn {d} ngày nữa nha. Bạn gia hạn trước ngày này thì việc học không bị gián đoạn.', 'Đào nhắc nhẹ: {c} sắp hết hạn trong {d} ngày.'],
+      expiry: ['{c} còn {d} ngày nữa nha.', 'Đào nhắc nhẹ: {c} sắp hết hạn trong {d} ngày.'],
       back: ['Chào mừng bạn quay lại! Mình bắt đầu nhẹ nhàng thôi nha.', 'Đào nhớ bạn lắm đó. Làm vài câu khởi động nha.', 'Không sao đâu, quay lại là quý rồi.'],
       streak: ['{n} ngày liên tiếp rồi, bạn kiên trì quá.', 'Chuỗi {n} ngày, Đào thấy bạn giỏi lắm.', 'Giữ nhịp {n} ngày này nha, đều đặn là thắng.'],
       home: ['Hôm nay mình học tiếp buổi đang dở nha.', 'Chỉ cần 15 phút thôi là đủ cho hôm nay rồi.', 'Bạn đã sẵn sàng chưa? Đào sẵn sàng rồi nè.'],
