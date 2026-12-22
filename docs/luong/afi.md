@@ -8,7 +8,7 @@ Trưởng các câu lạc bộ được trung tâm giao một số suất, lấy
 
 | Vai | Vào đâu | Đăng nhập | Được làm |
 |---|---|---|---|
-| Quản trị | admin › Bán hàng › Tài trợ thành viên (`#/tai-tro`, `#/tai-tro-chuong-trinh`, `#/tai-tro-truong-nhom`, `#/tai-tro-duong-dan`) | Mật khẩu Mentor (`MENTOR_KEY`) | Mọi thứ: mức giảm, khóa, số tháng, hạn, số suất, trưởng nhóm, thu hồi, mở máy mới, tải CSV |
+| Quản trị | admin › Bán hàng › Tài trợ thành viên (`#/tai-tro`, `#/tai-tro-chuong-trinh`, `#/tai-tro-truong-nhom`, `#/tai-tro-hoa-hong`, `#/tai-tro-duong-dan`) | Mật khẩu Mentor (`MENTOR_KEY`) | Mọi thứ: mức giảm, khóa, số tháng, hạn, số suất, trưởng nhóm, thu hồi, mở máy mới, tải CSV |
 | Trưởng nhóm | `#/thanh-vien-dac-biet/truong-nhom` | Mã `TN-XXXX-XXXX-XXXX` (máy chủ chỉ giữ bản băm, admin thấy một lần) | Chọn số lượng, bấm Lấy mã (tối đa 50 mỗi lần, trong trần, ghi chú tùy ý); chép lời nhắn hoặc cả loạt mã kèm link; lọc mã chưa gửi; thu hồi mã **chưa** dùng. Chỉ thấy tên và 3 số cuối của người dùng mã |
 | Thành viên | `#/thanh-vien-dac-biet[/TV-XXXXXXXX]` | Tài khoản học viên bất kỳ (trừ tài khoản mẫu demo, admin) | Dùng mã, hoặc nhận mức giảm rồi trả phần còn lại |
 
@@ -30,6 +30,15 @@ Gõ thẳng `.../ITTs-Appweb/thanh-vien-dac-biet` cũng tới: `404.html` ở g�
 - Khóa đang còn hạn thì **cộng thêm tháng** (thuộc Trọn bộ thì cộng cho cả bộ, một lần).
 - Mặc định form: 100%, 6 tháng, mã 30 ngày, 3 máy. Trần mặc định 0, phải tự đặt.
 
+## Hoa hồng trưởng nhóm (mặc định TẮT)
+
+Anh chốt 22/12/2026: làm sẵn nhưng để tắt; mức % chưa chốt. Bật ở admin › Tài trợ thành viên › Hoa hồng (`#/tai-tro-hoa-hong`), có hiệu lực ngay, không qua Xuất bản. Tắt thì trưởng nhóm không thấy gì, không khoản nào sinh hoa hồng.
+
+- Cài đặt ở máy chủ (`AFI_COM` trong ScriptProperties): bật/tắt, mức chung. Mức riêng từng trưởng nhóm: `com` (trống = theo mức chung).
+- Chỉ tính trên **tiền quản trị xác nhận đã nhận** (`recv`: `rec`, `recAt`), chốt % lúc xác nhận (`cp`). Mã 100% không có tiền nên không có hoa hồng. App báo số tiền đơn (`amt`) để điền sẵn, quản trị sửa được.
+- Còn phải chuyển = tổng hoa hồng trừ đã chuyển (`cpAmt`). Hoàn tiền sau khi đã chuyển thì thành số âm, cấn trừ lần sau. `compay` so số tiền quản trị đang thấy, lệch thì không ghi.
+- Khi app có phần quản trị xác nhận chuyển khoản QR (tài khoản tự mở): gọi `recv` ở đúng bước đó để khỏi xác nhận hai lần.
+
 ## Mã đi vào từ đâu
 
 1. **Hộp Tạo tài khoản** (`login.js`): ô "Mã kích hoạt (nếu có)", mở từ link thì điền sẵn. Hỏi máy chủ trước khi tạo tài khoản, mã sai báo ngay tại ô. Tạo xong trang tải lại, `A.afi.takeGo` lấy mã chờ và tự kích hoạt. Đăng nhập từ trang mã cũng vậy.
@@ -47,7 +56,7 @@ Mã cho tự chọn khóa thì dừng ở bước chọn khóa; mã dưới 100%
 | `src/js/data/afi.js` | `A.AFI`: bật/tắt, `slug`, `oldSlugs`, `root` (địa chỉ app trong link gửi đi), `api` (trống = máy chủ Hỏi Mentor), `text` (mọi chữ). Sửa ở thẻ Đường dẫn & chữ, cần Xuất bản |
 | `src/js/afi.js` | Dùng chung app + admin: gọi máy chủ, link, lời nhắn; phần app: `A.afiRoute`, `A.afi.apply/sync/paid`, `A.afiPlan(s)` |
 | `src/js/views/afi.js` | `A.views.afi`, `A.views.afiLead` |
-| `src/admin/afi.js` | Ba trang quản trị (`A.afiAdmin.pages`), nút `data-afa`, dùng khung `A.adm` |
+| `src/admin/afi.js` | Bốn trang quản trị (`A.afiAdmin.pages`), nút `data-afa`, dùng khung `A.adm` |
 | Đoạn nối | `account.js` (`planOf`), `views/checkout.js` (`afi`), `app.js` (`afiRoute`), `auth.js` (`USER`), `content.js`, `admin.js` (`SECTIONS`, `SLUG`, `KF.AFI`) |
 
 Trạng thái ở app: `store.afi[<mã>]` = `{ cids, pct, months, club, prog, until, how, done, paid, sent, off }`; `sent` = máy chủ đã nhận báo thanh toán (chưa nhận thì gửi lại mỗi lần mở app). App hỏi máy chủ tối đa 6 giờ một lần để đóng khóa bị thu hồi.
