@@ -82,6 +82,7 @@ node scripts/tvideo-test.js        # khi sửa video tương tác TOEIC (tvideo.
 node scripts/qt-them-test.js       # khi sửa 8 dạng câu thêm (src/js/qt-them.js, src/admin/qt-them.js): học viên + trình soạn, ~40 giây; smoke-test tự gọi
 node scripts/cover-test.js         # khi sửa thẻ khóa / ảnh bìa
 node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ảnh ở /tmp/shots)
+node scripts/muc-tieu-test.js      # khi sửa mục tiêu, trang chọn lộ trình, Lộ trình, nhóm đề (~10 giây)
 node scripts/pace-test.js          # khi sửa đo tốc độ học (pace.js)
 node scripts/rl-test.js            # khi sửa bài Đọc / Nghe (rl.js, practice, mock)
 node scripts/filter-jump-test.js   # khi sửa hàng nút lọc / cách vẽ lại trang (app.js rerender)
@@ -95,7 +96,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 |---|---|
 | `adblock-lists.js` | Làm mới `scripts/fixtures/adblock-generic.txt` (quy tắc ẩn chung của các danh sách chặn quảng cáo) cho smoke test. Chạy vài tháng một lần, cần mạng. |
 | `smoke-test.js` | Mở các trang chính ở 1280px và 390px không lỗi JS; không nút/khung nào bị tiện ích chặn quảng cáo ẩn (14.644 quy tắc EasyList, ABPVN, AdGuard, Fanboy, uBlock; docs/10 mục 15); chơi một lượt Luyện nhanh (màn chờ Bắt đầu/Hủy, chơi lại về 0 XP); `index.html`, `admin.html` trỏ tới file có thật; trang quản trị (cả bản chạy riêng `flag-standalone.js`) không trắng, không hiện bảng lỗi |
-| `mentor-e2e.js` | Buổi Mentor hai phía (docs/11 mục 5): xếp hàng, gọi 1/2 2/2, bỏ lượt, vào phòng, F5 mỗi bên, đóng tab rồi mở lại, mất mạng, Chờ thêm, Xong lượt (cờ lost), giải lao 30 giây, rời hàng, Kết thúc ca (tự đăng xuất về thẻ token) rồi F5; đăng nhập bằng token dùng thử, token riêng, token sai; so chữ, đồng hồ, chấm, nút hai bên; mọi thông báo Mentor là bong bóng; camera Mentor tự tắt khi hết lượt. Chạy `mentor.gs` thật trong Node, không gọi máy chủ thật. CI chạy ở job riêng |
+| `mentor-e2e.js` | Buổi Mentor hai phía (docs/11 mục 5), luôn chạy như lúc 10:00 sáng giờ VN để không lệch theo giờ CI (`CLOCK=11:48` để thử sát giờ hết ca): xếp hàng, gọi 1/2 2/2, bỏ lượt, vào phòng, F5 mỗi bên, đóng tab rồi mở lại, mất mạng, Chờ thêm, Xong lượt (cờ lost), giải lao 30 giây, rời hàng, Kết thúc ca (tự đăng xuất về thẻ token) rồi F5; đăng nhập bằng token dùng thử, token riêng, token sai; so chữ, đồng hồ, chấm, nút hai bên; mọi thông báo Mentor là bong bóng; camera Mentor tự tắt khi hết lượt. Chạy `mentor.gs` thật trong Node, không gọi máy chủ thật. CI chạy ở job riêng |
 | `homework-test.js` | Tài liệu thầy gửi, bài thầy giao: quyền xem, nộp, nộp lại, ảnh, chấm trùng, mất mạng; học viên, admin, trang soạn, Cổng Mentor |
 | `afi-test.js` | Tài trợ thành viên: luật máy chủ (trần, bấm lại không trừ hai lần, hạn, thu hồi, số máy, đổi số, quyền, dòng Sheet hỏng) và ba vai trên trình duyệt (admin, trưởng nhóm, thành viên; mã nhập ở hộp Tạo tài khoản, Đăng nhập, thanh toán; mức 100% và 50%; mất mạng, đóng tab giữa chừng) |
 | `order-test.js` | Đơn chuyển khoản QR: luật máy chủ (`order.gs`: tạo, tra bằng khóa bí mật, xác nhận, hủy, chặn quá 20 đơn chờ), rồi trình duyệt: QR thật, admin bấm Đã nhận tiền, app tự mở lộ trình |
@@ -206,7 +207,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 
 | Trường | Ý nghĩa |
 |---|---|
-| `profile` | `name`, `target`, `examDate`, `dailyGoal`, `theme` |
+| `profile` | `name`, `goals` (mục tiêu theo kỳ thi `{ VSTEP: { v, by } }`, đọc qua `A.targetField`), `target` (ô cũ), `examDate`, `dailyGoal`, `theme` |
 | `course`, `lastLesson` | Khóa đang học, buổi học gần nhất |
 | `xp`, `activity` | Tổng XP, XP theo ngày `{ 'YYYY-MM-DD': n }` (dùng tính streak) |
 | `streakShield` | Số khiên giữ chuỗi |

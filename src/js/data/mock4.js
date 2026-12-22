@@ -147,7 +147,7 @@
         sample: 'Dàn ý gợi ý\nMở bài: Du lịch phát triển mạnh ở Việt Nam. Có hai luồng ý kiến. Theo tôi, lợi ích lớn hơn nếu được quản lý tốt.\nThân bài 1 (lợi ích): tạo việc làm, thu nhập cho người dân (homestay Sa Pa), cải thiện hạ tầng, bảo tồn di sản nhờ nguồn thu vé (Hội An).\nThân bài 2 (vấn đề): rác thải, ô nhiễm (Hạ Long), giá đất/giá sinh hoạt tăng, văn hóa bị thương mại hóa.\nKết bài: Lợi ích vượt trội khi có quy hoạch, giới hạn số khách, du lịch có trách nhiệm.' }
     ],
     S: [
-      { part: 'Part 1 – Social interaction (3 phút)', q: 'Let’s talk about travelling. Where did you go on your last holiday?', prep: 0, lim: 45 },
+      { part: 'Part 1 – Social interaction (3 phút)', q: 'Let’s talk about travelling. What kind of places do you like to visit?', prep: 0, lim: 45 },
       { part: 'Part 1 – Social interaction', q: 'Do you prefer travelling alone or with others? Why?', prep: 0, lim: 45 },
       { part: 'Part 1 – Social interaction', q: 'Let’s talk about technology. Which app do you use most every day? Why?', prep: 0, lim: 45 },
       { part: 'Part 2 – Solution discussion (4 phút)', q: 'You and your friends are planning a three-day holiday. Three options are suggested: a beach resort in Nha Trang, a homestay in Ha Giang, or a city trip to Singapore. Which option is the best?', options: ['A beach resort in Nha Trang', 'A homestay in Ha Giang', 'A city trip to Singapore'], prep: 60, lim: 120 },

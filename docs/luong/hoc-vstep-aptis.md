@@ -27,6 +27,7 @@ Buổi học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTE
 | File | Việc |
 |---|---|
 | `qt.js` | Dạng bài tập (question templates), dùng tiền tố class `qt-` |
+| `rich.js` | Bài giảng dạng chữ (`A.rich`: tiêu đề, gạch đầu dòng, bảng) cho trang `passage` có `plain` |
 | `qt-them.js` | 8 dạng thêm theo OLMS (`tn, lm, tb, lb, seq, mw, pic, rd`), cắm vào `qt.js` qua `A.qt.ext`, class `qx-`; soạn ở `src/admin/qt-them.js`; kiểm `scripts/qt-them-test.js`. Thêm dạng mới thì thêm vào file này |
 | `rl.js` | Bài Đọc / Nghe dùng chung (đoạn liên quan, thanh số câu, đánh dấu) |
 | `pace.js`, `timing.js`, `examclock.js` | Đo nhịp học, nhận xét thời gian, đồng hồ thi chống gian lận |
@@ -38,9 +39,9 @@ Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`)
 
 | Dữ liệu | File |
 |---|---|
-| Nội dung buổi khóa chính `A.VSTEP_SESSIONS` (vstep-b1) | `vstep.js` + `sessions-vstep-b1.js` |
+| Nội dung buổi khóa chính `A.VSTEP_SESSIONS` (vstep-b1) | `sessions-vstep-b1.js` (từ OLMS; chạy lại: `scripts/olms/`, docs/06 mục "Nội dung lấy từ OLMS") |
 | Nội dung buổi khóa phụ `A.COURSE_SESSIONS[<mã>]` (tải sau ở bản đóng gói) | `sessions-vstep-{a2,b2}.js`, `sessions-aptis-{a2,b1,b1ft,b2}.js`. Khóa `vstep-b1ct`, `vstep-b2ct` (Cấp tốc) chưa có file nội dung buổi, chỉ có lộ trình trong `roadmap.js`. `vstep-ld` (Luyện đề) đã bỏ 17/12, `content.js` (`GONE`) tự lọc khỏi nháp cũ |
-| Đề luyện `A.PRACTICE` | `practice.js`, `practice2.js`, `extra.js`, `practice-aptis.js`; đề Tổng hợp (`skill: 'mixed'`, `blocks`): `practice-mix.js` |
+| Đề luyện `A.PRACTICE` | `practice.js`, `practice2.js`, `practice-olms.js` (sinh từ OLMS), `extra.js`, `practice-aptis.js`; đề Tổng hợp (`skill: 'mixed'`, `blocks`): `practice-mix.js` |
 | Đề thi thử `A.MOCKS` | `mock1.js` … `mock5.js`, `mock-aptis.js` |
 | Từ vựng | `vtopics.js` (Topic), `extra.js` (`VOCAB_TOPICS`), `wordpics.js` (hình flashcard) |
 
@@ -49,5 +50,5 @@ Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`)
 ## Docs và test
 
 - docs/02 mục 1 đến 13 (`grep -n '^### '`), "Làm lại cả phần" và "Dãy số hoạt động"; docs/06 (nội dung mẫu các khóa); docs/05 + skill `itts-import-noi-dung` (nhập Word, Excel, PDF); docs/10 mục 26, 27, 32.
-- `node scripts/check-sessions.js` (sửa nội dung buổi), `rl-test.js` (Đọc, Nghe), `pace-test.js` (nhịp học), `filter-jump-test.js` (hàng lọc), `para-coverage.js` (thêm câu Đọc).
+- `node scripts/check-sessions.js` (sửa nội dung buổi), `rl-test.js` (Đọc, Nghe), `pace-test.js` (nhịp học), `muc-tieu-test.js` (mục tiêu, nhóm đề theo đầu ra `A.testGroups`, chặng đang học `A.stageOf`), `filter-jump-test.js` (hàng lọc), `para-coverage.js` (thêm câu Đọc).
 - Soạn nội dung trong admin: `luong/quan-tri.md`.

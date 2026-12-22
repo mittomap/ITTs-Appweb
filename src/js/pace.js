@@ -143,7 +143,7 @@
         const [sid, pi] = key.split(':'), ses = A.findSession && A.findSession(sid), part = ses && ses.parts[+pi];
         if (!part || !part.mins) return;
         const pages = part.pages, got = parts[key], idx = Object.keys(got).map(Number).filter((i) => i < pages.length);
-        if (idx.length < Math.max(2, Math.ceil(pages.length * 0.8))) return;
+        if (idx.length < Math.ceil(pages.length * 0.8)) return;
         const eAll = pages.reduce((t, q) => t + est.lesson(q), 0), eGot = idx.reduce((t, i) => t + est.lesson(pages[i]), 0);
         const d = idx.reduce((t, i) => t + got[i].d, 0) * (eAll / eGot); /* bù phần trang chưa đo theo tỉ lệ thời gian dự kiến */
         ratios.push(d / (part.mins * 60));
@@ -202,7 +202,7 @@
       const foot = `<p class="muted" style="font-size:13px;margin:0">App chỉ tính lúc bạn đang thao tác trên trang, không tính lúc rời tab hay để máy đứng yên. Số liệu lưu trên máy này và chỉ dùng để gợi ý cho bạn.</p></section>`;
       if (S.R == null) {
         const done = MIN_ALL - S.need;
-        return `${head}<p class="muted" style="font-size:14px;margin:0">App đang làm quen với nhịp học của bạn. Làm thêm khoảng ${S.need} hoạt động trong bài học hoặc Luyện tập, app sẽ chỉnh lộ trình và gợi ý cho hợp với bạn.</p>
+        return `${head}<p class="muted" style="font-size:14px;margin:0">App đang làm quen với nhịp học của bạn. Làm thêm khoảng ${S.need} hoạt động trong bài học${A.testGroups && A.PRACTICE.some((t) => A.myExams(A.examList()).includes(A.examOf(t))) ? ' hoặc Luyện tập' : ''}, app sẽ chỉnh lộ trình và gợi ý cho hợp với bạn.</p>
           <div class="bar" role="img" aria-label="Đã có ${done}/${MIN_ALL} hoạt động"><i style="width:${Math.round(done / MIN_ALL * 100)}%"></i></div>${foot}`;
       }
       const tips = [];

@@ -42,9 +42,10 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html', ORIGIN = BA
   for (let i = 0; i < 6; i++) {
     await p.clock.runFor(4000); await tap();
     const flip = p.locator('[data-flip]'); if (await flip.count()) { for (let j = 0; j < await flip.count(); j++) await flip.nth(j).click(); }
-    const pk = p.locator('[data-pick]'); if (await pk.count()) await pk.first().click();
+    /* buổi 1 mở đầu bằng trang nhiều câu: chọn đáp án đầu của từng câu */ await p.evaluate(() => { const n = document.querySelectorAll('.qt-pass .eq').length; for (let j = 0; j < n; j++) { const e = document.querySelectorAll('.qt-pass .eq')[j], o = e && e.querySelector('.opt:not([disabled])'); if (o) o.click(); } });
+    const pk = p.locator('.qb > [data-pick], .opts:not(.qt-pass *) [data-pick]'); if (await pk.count()) await pk.first().click();
     const ck = p.locator('[data-act="check"]:not([disabled])'); if (await ck.count()) await ck.click();
-    const nx = p.locator('.fb-bar [data-act="next"], .foot [data-act="next"]').last(); if (await nx.count()) await nx.click();
+    const nx = p.locator('.fb-bar [data-act="next"], .foot [data-act="next"], [data-act="nextpart"]').last(); if (await nx.count()) await nx.click();
   }
   const L = await p.evaluate(() => App.store.get().pace.s.filter((x) => /^l:/.test(x.k)));
   check(L.length >= 2 && L.every((x) => x.kd && x.e > 0 && x.t > 0), `bài học ghi ${L.length} mẫu: ${L.map((x) => x.kd + ' ' + x.t + '/' + x.e + 's').join(', ')}`);
@@ -88,7 +89,7 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html', ORIGIN = BA
   /* 9. trang quản trị */
   await p.goto(ORIGIN + 'admin.html#/toc-do-hoc'); await p.clock.runFor(400);
   const adm = await p.locator('#admin').innerText();
-  check(/Nội dung cần xem lại/.test(adm) && /Nối cặp/.test(adm) && /Theo Question template/.test(adm) && !/Số liệu mẫu/.test(adm), 'quản trị: link cũ mở trang Nội dung cần xem lại, đủ số liệu thật thì không hiện số liệu mẫu');
+  check(/Câu học viên hay vấp/.test(adm) && /Bài đọc \/ nghe/.test(adm) && /Theo Question template/.test(adm) && !/Số liệu mẫu/.test(adm), 'quản trị: link cũ mở trang Câu học viên hay vấp, đủ số liệu thật thì không hiện số liệu mẫu');
   /* máy chưa có lượt đo: hiện số liệu mẫu có nhãn, không để trống */
   const p2 = await b.newPage(); p2.on('pageerror', (e) => errs.push(e.message)); await p2.addInitScript(() => { try { localStorage.setItem('itts-demo-off', '1'); } catch (e) { /* about:blank */ } });
   await p2.goto(ORIGIN + 'admin.html#/noi-dung-can-xem-lai'); await p2.waitForTimeout(600);

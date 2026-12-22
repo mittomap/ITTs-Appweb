@@ -19,7 +19,7 @@
   /* Dạng câu: lấy t có sẵn, không có thì đoán từ nội dung câu hỏi */
   A.qtype = (T, q) => {
     if (q.t) return q.t;
-    if (T.skill === 'listening') return /^(Man|Woman):/.test(q.audio) ? 'conv' : /Part 3/.test(T.desc) ? 'talk' : 'ann';
+    if (T.skill === 'listening') return /^(Man|Woman):/.test(q.script || q.audio) || /Phần 2/.test(T.desc) ? 'conv' : /Part 3|Phần 3/.test(T.desc) ? 'talk' : 'ann';
     const p = q.p.toLowerCase();
     if (/mainly about|main idea|best title/.test(p)) return 'main';
     if (/closest in meaning|refers to/.test(p)) return 'vocab';
@@ -30,7 +30,7 @@
   const quote = (s) => { const m = /“([^”]{4,})”/.exec(s || ''); return m ? m[1].replace(/[.,]$/, '').split(/\s*(?:…|\.\.\.)\s*/)[0].trim() : null; };
   /* Chỗ chứa đáp án: { para, text } cho bài đọc, { text } cho bài nghe */
   A.qEvidence = (T, q) => {
-    if (T.skill === 'listening') { const s = q.ev || quote(q.ex); return s && q.audio.toLowerCase().includes(s.toLowerCase()) ? { text: s } : null; }
+    if (T.skill === 'listening') { const s = q.ev || quote(q.ex); return s && A.qt.scriptOf(q).toLowerCase().includes(s.toLowerCase()) ? { text: s } : null; }
     if (!T.passage) return null;
     let s = q.ev || quote(q.ex);
     if (!s || A.qtype(T, q) === 'vocab') { const w = /“([^”]+)”/.exec(q.p); if (w) s = w[1]; }
@@ -209,7 +209,7 @@
       const { T, q } = Q[qi], R = T.skill === 'reading', ev = pick != null ? A.qEvidence(T, q) : null, open = pick != null ? qOpen !== false : showP != null ? showP : A.rule('passageOpen') !== false;
       const slide = R && open && pShown !== T && (pick == null || pTog); pShown = R && open ? T : null; pTog = false;
       const ctx = R ? `<div class="dr-src"><span class="dr-src-k">Bài đọc</span><div class="dr-src-t"><b>${esc(T.passage.title)}</b><small>${T.passage.text.length} đoạn · ${esc(T.title)}</small></div><button class="btn btn-sm ${open || pick != null ? 'b-o' : 'b-r'}" data-act="ptoggle" aria-expanded="${open}" aria-controls="dr-pass">${open ? 'Thu gọn' : 'Xem bài đọc'}</button></div>${open ? `<div class="passage${slide ? ' p-in' : ''}" id="dr-pass" tabindex="0">${A.passageHTML(T, ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : ''}`
-        : `<div class="audio"><button class="play${playing ? ' on' : ''}" data-act="play" aria-label="Nghe đoạn">${playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}<div class="meta"><b>Bấm để nghe</b>${pick == null ? 'Có thể nghe lại khi luyện.' : ''}</div></div>${pick != null ? `<div class="transcript">${A.markIn(q.audio, ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : ''}`;
+        : `<div class="audio"><button class="play${playing ? ' on' : ''}" data-act="play" aria-label="Nghe đoạn">${playing ? icon.stop() : icon.play()}</button>${A.tts.ok ? A.tts.speedBtn() : ''}<div class="meta"><b>Bấm để nghe</b>${pick == null ? 'Có thể nghe lại khi luyện.' : ''}</div></div>${pick != null && A.qt.scriptOf(q) ? `<div class="transcript">${A.markIn(A.qt.scriptOf(q), ev ? [Object.assign({ n: null, on: true }, ev)] : [])}</div>` : ''}`;
       return `${hero()}${dots()}<section class="card pad dr">
         ${ctx}
         <div class="eq-h"><h4>${esc(q.p)}</h4><div class="rl-acts">${A.askCtx({ where: `Luyện nhanh · ${T.title} · Câu ${Q[qi].i + 1}`, part: R ? 'reading' : 'listen', q: q.p || '', mine: A.optTxt(q.opts, pick), right: pick != null ? A.optTxt(q.opts, q.a) : '' }, 'sm')}${A.reportBtn({ where: `${T.title} · Câu ${Q[qi].i + 1}`, key: 'PRACTICE', path: [A.PRACTICE.indexOf(T), 'qs', Q[qi].i] }, 'sm')}</div></div>

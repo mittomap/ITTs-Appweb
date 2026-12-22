@@ -253,7 +253,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
         const A = window.App, H = new Set((A.HINTS || []).filter((h) => h && h.on !== false && h.text).map((h) => h.id)), kinds = new Set(), parts = {};
         if (A.qt && A.qt.LIST) A.qt.LIST.forEach((x) => kinds.add(x.k));
         ['mc', 'type', 'order', 'match', 'cards', 'theory', 'dialogue', 'speak', 'write'].forEach((k) => kinds.add(k));
-        [].concat(A.VSTEP_SESSIONS || [], ...Object.values(A.COURSE_SESSIONS || {})).forEach((s) => (s.parts || []).forEach((pt) => { parts[pt.key] = (parts[pt.key] || 0) + 1; (pt.pages || []).forEach((g) => g.kind && kinds.add(g.kind)); }));
+        [].concat(A.VSTEP_SESSIONS || [], ...Object.values(A.COURSE_SESSIONS || {})).forEach((s) => (s.parts || []).forEach((pt) => { const pk = String(pt.key).replace(/\d+$/, ''); parts[pk] = (parts[pk] || 0) + 1; (pt.pages || []).forEach((g) => g.kind && kinds.add(g.kind)); }));
         const de = new Set(); (A.MOCKS || []).forEach((T) => (A.examHowIds ? A.examHowIds(T) : []).forEach((id) => de.add(id)));
         return [...kinds].map((k) => 'kind:' + k).concat(Object.keys(parts).filter((k) => parts[k] >= 20).map((k) => 'part:' + k), [...de]).filter((id) => !H.has(id));
       });
@@ -419,8 +419,8 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     const kept = stay && await p.evaluate(() => /Đang làm/.test(document.querySelector('.mx-list [data-mix="0"]').innerText));
     for (let i = 0; i < T.n; i++) { await p.evaluate((i) => document.querySelector('.mx-list [data-mix="' + i + '"], .mx-bar [data-mix="' + i + '"]').click(), i); await p.evaluate(() => { for (let k = 0; k < 9; k++) { const s = document.querySelector('[data-act="snext"], [data-act="submit"]'); if (s) s.click(); } }); await p.waitForTimeout(150); }
     await p.evaluate(() => document.querySelector('.mx-foot [data-mix="-1"]').click()); await p.waitForTimeout(200);
-    const fin = await p.evaluate((id) => ({ t: App.store.get().tests.filter((x) => x.id === id && x.skill === 'mixed' && x.score10 != null).length, w: App.wbook.count('p', id) }), T.id);
-    check(chip && !dup && kept && fin.t === 1 && fin.w >= 1 && !er.length, `${vp.width}px đề Tổng hợp: nút lọc trong màn (${chip}), không trùng câu Thi thử (${dup}), giữ bài dở (${kept}), xong đề ghi 1 kết quả (${fin.t}), câu sai vào sổ (${fin.w}) ${er.slice(0, 2).join(' | ')}`);
+    const fin = await p.evaluate((id) => ({ t: App.store.get().tests.filter((x) => x.id === id && x.skill === 'mixed' && x.score10 != null).length, w: App.wbook.count('p', id), tick: document.querySelectorAll('.mx-bar .mk-step.done').length === App.PRACTICE.find((x) => x.id === id).blocks.filter((B) => B.qs).length && /Còn 2 phần/.test(document.querySelector('.mx-res').innerText) }), T.id); /* tick: phần Viết, Nói để trống không có dấu đã làm */
+    check(chip && !dup && kept && fin.t === 1 && fin.w >= 1 && fin.tick && !er.length, `${vp.width}px đề Tổng hợp: nút lọc trong màn (${chip}), không trùng câu Thi thử (${dup}), giữ bài dở (${kept}), xong đề ghi 1 kết quả (${fin.t}), câu sai vào sổ (${fin.w}), phần để trống không tích xanh (${fin.tick}) ${er.slice(0, 2).join(' | ')}`);
     await p.close();
   }
   /* Cổng Mentor: màn đăng nhập căn giữa ở mọi cỡ màn (lỗi 16/12/2026: dồn vào cột 260px bên trái), máy chủ treo thì sau 6 giây vẫn hiện ô nhập token */
@@ -515,6 +515,14 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/kh
     await p.click('[data-gftest]'); await p.waitForTimeout(300); check(!!(await p.$('#gf-panel .gf-test [data-gfa]')) && /#\/$/.test(await p.evaluate(() => location.hash)), `${vp.width}px khách: bài kiểm tra trình độ chạy ngay trong khung, không đổi trang`);
     for (let i = 0; i < 40 && await p.$('#gf-panel [data-gfa]'); i++) { await p.click((await p.$('#gf-panel [data-gfend]')) ? '#gf-panel [data-gfend]' : '#gf-panel [data-gfa]'); await p.waitForTimeout(60); }
     check(/aptis-/.test((await p.getAttribute('#gf-panel [data-tour-at="resume"]', 'href').catch(() => '')) || ''), `${vp.width}px khách xong bài kiểm tra: lộ trình APTIS, nút Học thử Buổi 1`);
+    /* Số tuần: chia theo chặng (A.goalSplit) cộng đúng bằng số tuần của Tìm lộ trình, mỗi chặng khớp thẻ chặng ở Học phí (A.goalLegWeeks) cùng giờ mỗi ngày */
+    check(await p.evaluate(() => { const bad = []; for (const ex of App.goalExams(App.GOAL, App.goalData())) for (const [g] of App.goalState.goals(ex)) for (const [n] of App.goalState.ladder(ex)) for (const hpd of [1, 1.5, 2]) {
+      const R = App.goalRun({ exam: ex, goal: g, now: n, hpd, weeks: 0, pace: 'mid', focus: 'app', picks: [] }); if (!R.ok || R.cls || !R.courses.length) continue; const SP = App.goalSplit(R);
+      if (SP.reduce((t, x) => t + x.weeks, 0) !== R.weeks) bad.push(ex + g + n + ' tổng'); SP.filter((x) => x.id !== 'mock').forEach((x) => { if (Math.abs(x.weeks - App.goalLegWeeks(x.id, R.useD)) > 1) bad.push(ex + g + n + hpd + ' ' + x.id); }); }
+      return !bad.length || (console.log(bad.slice(0, 5)), false); }), `${vp.width}px số tuần: từng chặng ở Tìm lộ trình khớp thẻ chặng Học phí, tổng khớp lộ trình`);
+    /* Đề kiểm tra: mỗi kỳ thi từ 5 đề, làm 5 lần liền không lặp đề */
+    check(await p.evaluate(() => ['VSTEP', 'APTIS', 'TOEIC'].every((ex) => { const L = (App.GOAL.test.sets || []).filter((x) => x.exam === ex); if (L.length < 5) return false; localStorage.removeItem('itts-gf-used'); const seen = new Set();
+      for (let i = 0; i < L.length; i++) { App.gfStartTest(ex); const t = JSON.parse(sessionStorage.getItem('itts-gf-test')); seen.add(t.set); } return seen.size === L.length; })), `${vp.width}px đề kiểm tra: mỗi kỳ thi từ 5 đề, làm liền không lặp`);
     await p.goto(BASE + '#/hoc-thu'); await p.waitForTimeout(500); check(!!(await p.$('.gt-ses a[href*="aptis-"]')), `${vp.width}px khách: Học thử miễn phí theo APTIS đã chọn`);
     await p.goto(BASE + '#/tien-do'); await p.waitForTimeout(400); check(!!(await p.$('.lg-wall')), `${vp.width}px khách mở Tiến độ: thẻ mời đăng nhập`);
     await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(500); check((await p.$$('[data-testbuy]')).length > 0 && (await p.$$('[data-start]')).length > 0, `${vp.width}px khách: Luyện tập có đề làm thử và đề đang khóa (bấm sang Khóa học)`);

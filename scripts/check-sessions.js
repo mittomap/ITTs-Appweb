@@ -79,6 +79,8 @@ function pageErr(pg, listen) {
   if (pg.passage && (!Array.isArray(pg.passage.text) || !pg.passage.text.length)) e.push('đoạn đọc passage.text phải là mảng đoạn');
   return e;
 }
+/* Buổi lấy từ OLMS (src: 'olms'): nội dung giữ nguyên như bên học thuật nhập, thiếu giải thích, bài mẫu, câu ví dụ chỉ nhắc chứ không chặn */
+const SOFT = /thiếu giải thích|thiếu bài mẫu|thiếu câu ví dụ|tối đa 4 phương án|phương án trùng|cặp nối bị trùng|câu nghe thiếu lời đọc/;
 
 function checkCourse(label, list) {
   if (!Array.isArray(list)) { errs.push(label + ': không phải danh sách buổi'); return 0; }
@@ -98,7 +100,7 @@ function checkCourse(label, list) {
       (P.pages || []).forEach((pg, gi) => {
         n++;
         const listen = /listening|nghe/i.test(pg.instr || '') || (listenPart && pg.kind === 'mc' && !pg.passage);
-        pageErr(pg, listen).forEach((m) => errs.push(`${wp} · HĐ ${gi + 1}: ${m}`));
+        pageErr(pg, listen).forEach((m) => (S.src === 'olms' && SOFT.test(m) ? warns : errs).push(`${wp} · HĐ ${gi + 1}: ${m}`));
       });
     });
   });

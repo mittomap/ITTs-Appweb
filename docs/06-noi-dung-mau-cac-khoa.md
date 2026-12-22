@@ -2,6 +2,30 @@
 
 Nội dung buổi học do trung tâm tự soạn (Claude soạn theo yêu cầu, 12/2026) để dùng thật sau khi giáo viên duyệt. **Không phải đề thi chính thức, không chép từ sách**: chỉ lấy điểm ngữ pháp, chủ đề và dạng bài từ lộ trình của khóa.
 
+## Nội dung lấy từ OLMS (22/12/2026)
+
+Anh chốt: nội dung khóa học trên app lấy từ OLMS, nơi học thuật đang nhập bài thật. Buổi có `src: 'olms'` là buổi đã thay bằng bài OLMS.
+
+| Khóa | Từ OLMS | Còn giữ bài app |
+|---|---|---|
+| Pre-VSTEP (`vstep-a2`) | 24/24 buổi | |
+| VSTEP B1 | 27/27 buổi (buổi 26 Full Mock 2, buổi 27 Full Mock 3) | |
+| APTIS A2 | 24/24 buổi | |
+| VSTEP B2 | buổi 1–4 | buổi 5–36 (OLMS chưa nhập tới) |
+| APTIS B1, B1 Fast Track, B2 | chưa có trên OLMS | toàn bộ |
+
+Ngoài buổi học: đề Đọc, Nghe của OLMS thành **bài về nhà** (phần `homework` cuối buổi: 23 buổi B1, 32 buổi B2; buổi kiểm tra không có) và **32 đề luyện** `src/js/data/practice-olms.js`. Tên buổi, trọng tâm, bảng Tự đánh giá của B1 ở `scripts/olms/ten-buoi.json`; các khóa khác giữ của app.
+
+**Lấy lại khi OLMS nhập thêm:**
+1. Đăng nhập OLMS bằng tài khoản được cấp, ghi cookie vào file cấu hình curl NGOÀI repo. `OLMS_COOKIE_CFG=<file> scripts/olms/tai-ve.sh <thư mục ngoài repo>` (chỉ đọc; `LAI=1` tải lại từ đầu).
+2. `node scripts/olms/chuyen.js <thư mục>` xem thống kê, thêm `--ghi` để ghi dữ liệu. Bộ chuyển: `chuyen.js` (đổi khối OLMS sang Question template), `sua.js` (dọn chữ nội bộ, gắn bài đọc vào câu hỏi, bỏ trang thiếu tranh / file nghe), `ghi.js` (ghi file, bài về nhà, đề luyện).
+3. `node scripts/check-sessions.js`, build, smoke. Nội dung một buổi đổi thứ tự câu thì tăng `REV` trong `src/js/demo.js` (xóa tiến độ cũ của các buổi `src: 'olms'` một lần, giữ XP).
+
+Không ghi tài khoản, cookie, dữ liệu thô của OLMS vào repo (repo công khai). Sửa tay file dữ liệu của buổi `src: 'olms'` sẽ mất khi chạy lại: sửa trên OLMS, hoặc thêm luật vào `sua.js`.
+
+**Học thuật cần bổ sung trên OLMS** (bộ chuyển đang bỏ 14 trang vì đề nhắc tranh hoặc file nghe mà không có): VSTEP B1 buổi 13 (Nghe, luyện đề), buổi 14 (Nghe); APTIS A2 buổi 1, 2, 3, 4, 7, 9, 14 (tranh, file nghe). Ngoài ra: đa số file nghe chưa có lời thoại; một số bài Viết, Nói chưa có bài mẫu; khoảng 38 câu "Lỗi hay mắc" có phương án để lộ đáp án.
+File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ hay khóa quyền xem thì app mất tiếng, mất hình.
+
 ## Nguồn và khuôn
 
 - **Khuôn mỗi buổi:** theo bài mẫu *Handout B1 Booster Buổi 1* anh gửi: 1 Vocabulary (đoán nghĩa từ câu ví dụ) → 2 Noticing (tự tìm quy tắc) → 3 Grammar (bảng, lỗi người Việt hay mắc) → 4 Practice → 5 phần thi (VSTEP hoặc APTIS), mỗi phần 3 mẹo, cuối buổi bảng Tự đánh giá. Khoảng 22–26 hoạt động một buổi.
@@ -14,7 +38,7 @@ Nội dung buổi học do trung tâm tự soạn (Claude soạn theo yêu cầu
 | Khóa | File | Số buổi | Ghi chú |
 |---|---|---|---|
 | Pre-VSTEP (`vstep-a2`) | `src/js/data/sessions-vstep-a2.js` | 24/24 | Buổi 11, 21 ôn tập; 12 kiểm tra giữa khóa; 22–23 Mini Test; 24 tổng kết |
-| VSTEP B1 | `data/vstep.js` (buổi 1–2) + `src/js/data/sessions-vstep-b1.js` (buổi 3–27) | 27/27 | 15 Mini Mock, 16 điều kiện loại 2 + chữa Mini Mock; 25 Full Mock 1; 26 chữa Mock (Sheet gọi "Full Mock 2"); 27 clinic kỹ năng yếu (Sheet gọi "Full Mock 3"). Buổi 28 Full Mock 2, 29 chữa Mock 2, 30 tổng kết đã bỏ theo Sheet sale 17/12/2026 (anh xác nhận B1 27 buổi). |
+| VSTEP B1 | `src/js/data/sessions-vstep-b1.js` | 27/27 | 15 Mini Mock, 16 điều kiện loại 2 + chữa Mini Mock; 25 Full Mock 1; 26 chữa Mock (Sheet gọi "Full Mock 2"); 27 clinic kỹ năng yếu (Sheet gọi "Full Mock 3"). Buổi 28 Full Mock 2, 29 chữa Mock 2, 30 tổng kết đã bỏ theo Sheet sale 17/12/2026 (anh xác nhận B1 27 buổi). |
 | VSTEP B2 | `src/js/data/sessions-vstep-b2.js` | 36/36 | 12 Mini Test; 18, 30, 35 Mock; 19, 31, 36 chữa Mock; 25, 32, 33 clinic. Ngữ pháp theo unit Destination B2 ghi trong course map; unit từ vựng thì chọn điểm ngữ pháp B2 phù hợp (ghi ở mục G của buổi) |
 | VSTEP B1 Cấp tốc (`vstep-b1ct`) | chưa có file bài | 0/12 | Đã có lộ trình 12 buổi (roadmap.js) và trang giới thiệu theo Sheet sale 17/12/2026; bài chưa soạn. Khóa Luyện đề cũ (`sessions-vstep-ld.js`) đã bỏ |
 | APTIS A2 (GĐ1 Foundation) | `src/js/data/sessions-aptis-a2.js` | 24/24 | 11, 21 ôn tập; 12 kiểm tra giữa giai đoạn; 22 Mini Test 1 (Core, Đọc, Nghe); 23 Mini Test 2 (Nói, Viết); 24 tổng kết, xét chuyển GĐ2 |
@@ -29,6 +53,8 @@ Mỗi file gán `A.COURSE_SESSIONS['<mã khóa>']` (B1 nối tiếp `A.VSTEP_SES
 **Kiểm tra:** `node scripts/check-sessions.js [mã khóa]` soát mọi buổi chặt hơn luật chặn xuất bản của trình soạn: đáp án trong phạm vi, phương án không trùng, tối đa 4 phương án, câu gõ có đáp án nằm trong danh sách chấp nhận, ô chữ ghép đúng thành câu đáp án, cặp nối đủ, câu nghe có lời đọc, có giải thích, tranh có trong bộ tranh. Mã thoát 0 đạt, 2 còn lỗi. Mọi câu đã được soát đáp án lần hai (làm lại từng câu không nhìn đáp án).
 
 ## Việc giáo viên cần soát trước khi dạy
+
+> Ghi chú của VSTEP A2, B1, APTIS A2 và VSTEP B2 buổi 1–4 bên dưới nói về bài app tự soạn trước 22/12/2026, nay đã thay bằng bài OLMS.
 
 Chung cho mọi khóa:
 - **Quy tắc điểm và điều kiện đăng ký thi** do Claude viết theo course map, cần trung tâm thống nhất: điểm VSTEP = trung bình 4 kỹ năng làm tròn 0,5 (B1 buổi 26, 29; B2 buổi 19, 31, 36; Luyện đề buổi 6, 12); điều kiện thi B2 "Mock từ 6.5, không kỹ năng dưới 5.5" (B2 buổi 19, 36); thi B1 khi Mock từ 4.0 (B1 buổi 30); Luyện đề buổi 12 hiểu "không kỹ năng nào thấp hơn ngưỡng 0.5" là B1 ≥ 3.5, B2 ≥ 5.5.
@@ -143,13 +169,14 @@ Chung cho mọi khóa:
 - Buổi 23: Listening P2 bốn người nói đọc cùng một giọng máy; câu "It ____ rain any minute" đáp án "is going to".
 - Buổi 24: câu "điểm Core có thể quyết định khi kỹ năng sát ngưỡng" chưa chắc là quy định chính thức, xác nhận hoặc bỏ.
 
-## Luyện tập và Thi thử theo khóa
+## Luyện tập và Thi thử
 
-Mỗi đề có trường `course`; app và trang soạn nhóm theo khóa. Đề mới (Core, Đọc, Nghe, Viết, Nói) ở `src/js/data/practice-aptis.js` và `mock-aptis.js`, cùng nguồn tự soạn và quy tắc như bài học.
+Mỗi đề có trường `course`; trang soạn nhóm theo khóa, app nhóm theo đầu ra của khóa (`A.testGroups`). Câu trong đề thi thử không được trùng đề luyện. Đề mới (Core, Đọc, Nghe, Viết, Nói) ở `src/js/data/practice-aptis.js` và `mock-aptis.js`, cùng nguồn tự soạn và quy tắc như bài học.
 
 | Khóa | Luyện tập | Thi thử |
 |---|---|---|
 | VSTEP A2 | 7 đề mới (Đọc 2, Nghe 2, Viết 2, Nói 1) | đề 5 |
+| VSTEP B1, B2 (từ OLMS) | thêm 32 đề Đọc, Nghe (`practice-olms.js`) | |
 | VSTEP B1 | 15 đề có sẵn | đề 1 |
 | VSTEP B2 | 6 đề có sẵn | đề 2 |
 | VSTEP Luyện đề | 8 đề có sẵn (B2–C1) | đề 3, 4 |

@@ -17,6 +17,7 @@
   /* localStorage 'itts-demo-off' = '1': tắt dữ liệu mẫu riêng trên trình duyệt này (dùng cho script kiểm thử cần trạng thái trống) */
   const off = () => { try { return localStorage.getItem('itts-demo-off') === '1'; } catch (e) { return false; } };
   const on = () => A.rule('demoAccount') !== false && !off();
+  const REV = 1; /* đợt thay nội dung buổi (xem cuối file) */
   const stamp = () => A.today() + '#' + VER;
   const d0 = (n) => { const x = new Date(); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() + n); return x; };
   const at = (n, h, m) => { const x = d0(n); x.setHours(h || 0, m || 0, 0, 0); return +x; };
@@ -54,7 +55,7 @@
     KEEP.forEach((k) => { if (old[k] != null) keep[k] = old[k]; });
     store.reset();
     const S = store.get();
-    Object.assign(S, keep, { mig2: 1, unlockAll: false });
+    Object.assign(S, keep, { mig2: 1, contentRev: REV, unlockAll: false });
     if (theme) S.profile.theme = theme;
     dropMocks();
     writeL(LS.reports, readL(LS.reports).filter((r) => !r.demo));
@@ -67,6 +68,7 @@
   const wrongPick = (q) => {
     if ((q.kind === 'mc' || q.kind === 'theory' || q.kind === 'dialogue') && q.opts && q.opts.length > 1 && typeof q.a === 'number') return q.opts[(q.a + 1) % q.opts.length];
     if (q.kind === 'type' && q.a) { const a = String(Array.isArray(q.a) ? q.a[0] : q.a); return a.length > 3 ? a.slice(0, -2) : a + 's'; }
+    if (q.kind === 'passage' && (q.qs || []).length > 1) return 'Sai câu ' + q.qs.map((c, i) => i + 1).filter((n) => n % 3 === 2 || n === q.qs.length).join(', '); /* trang nhiều câu: ghi các câu sai như A.qt.userText */
     if (q.kind === 'order' && q.bank && q.bank.length > 2) return q.bank.slice().reverse().join(' ');
     return null;
   };
@@ -242,6 +244,13 @@
       return false;
     }
   };
+  /* 22/12/2026: nội dung buổi của Pre-VSTEP, VSTEP B1, APTIS A2 và 4 buổi đầu VSTEP B2 thay bằng bài trên OLMS (S.src = 'olms'). Tiến độ cũ lưu theo số thứ tự câu nên không khớp bài mới:
+     xóa tiến độ của các buổi đó một lần (giữ XP, chuỗi ngày học). Đổi nội dung kiểu này lần nữa thì tăng số REV. */
+  const S0 = store.get();
+  if ((S0.contentRev || 0) < REV) {
+    [].concat(A.VSTEP_SESSIONS || [], ...Object.values(A.COURSE_SESSIONS || {})).forEach((s) => { if (s && s.src === 'olms' && S0.lessons) delete S0.lessons[s.id]; });
+    S0.contentRev = REV; if (S0.demo) S0.demo = 'cu'; store.save();
+  }
   A.demo.ensure();
   /* Để tab mở qua đêm: quay lại tab khi đã sang ngày mới thì dựng lại và tải lại trang */
   if (!window.ITTS_ADMIN) document.addEventListener('visibilitychange', () => { if (!document.hidden && on() && store.get().demo !== stamp()) { A.demo.seed(); location.reload(); } });

@@ -12,7 +12,7 @@ files.forEach((f) => {
   Object.entries(w.App.COURSE_SESSIONS).forEach(([k, ss]) => {
     D[k] = ss.map((s) => {
       const o = {}; Object.keys(s).forEach((x) => { if (!['parts', 'self'].includes(x)) o[x] = s[x]; });
-      o.parts = (s.parts || []).map((p) => { const q = {}; Object.keys(p).forEach((x) => { if (!['pages', 'tips'].includes(x)) q[x] = p[x]; }); q.pages = (p.pages || []).map((g) => g.kind); return q; });
+      o.parts = (s.parts || []).map((p) => { const q = {}; Object.keys(p).forEach((x) => { if (!['pages', 'tips'].includes(x)) q[x] = p[x]; }); q.pages = (p.pages || []).map((g) => g.kind); if ((p.pages || []).some((g) => g.kind === 'passage' && g.plain)) q.th = 1; /* có bài giảng: nút Sổ ngữ pháp hiện được trước khi tải nội dung */ return q; });
       return o;
     });
   });
