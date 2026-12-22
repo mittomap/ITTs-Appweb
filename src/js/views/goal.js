@@ -130,7 +130,7 @@
       : slider('when', WW, +S.when || 10, fmtW, Q.when || 'Khi nào thi', WW.filter((w) => [2, 13, 26, 52].includes(w)).map((w) => [w, w < 8 ? w + ' tuần' : w >= 52 ? '1 năm' : Math.round(w / 4.33) + ' tháng']).concat(WW.includes(4) ? [] : []))
         + (H.when ? `<small class="gl-hint">${esc(H.when)}</small>` : '');
     const rows = [
-      [Q.exam, exams().length > 1 ? opts('exam', exams().map((e) => [e, e]), ex) : `<b>${esc(ex)}</b>`],
+      [Q.exam, (exams().length > 1 ? opts('exam', exams().map((e) => [e, e]), ex) : `<b>${esc(ex)}</b>`) + (A.afiNote ? A.afiNote(ex) : '')],
       [Q.goal, opts('goal', GL.map((x) => [x[0], x[0], x[1]]), R.goal, (v) => rk(v) >= 0 && rk(v) <= rk(R.now))],
       [Q.now, `<div class="gl-pick">${ptOk(ex) ? seg('nowMode', [['self', 'Tự chọn'], ['test', 'Làm bài kiểm tra']], S.nowMode) : ''}${nowBlock}</div>`],
       [Q.when, `<div class="gl-pick">${seg('whenMode', [['range', 'Chọn khoảng'], ['date', 'Có ngày thi'], ['none', 'Chưa có lịch']], S.whenMode)}${whenBlock}</div>`],
@@ -266,7 +266,7 @@
           : past ? '<div class="gl-verdict"><h2>Ngày thi đã qua</h2><span class="tag t-amb">Chọn lại</span></div><p class="gl-why">Bạn chọn ngày thi sắp tới, hoặc bấm "Chọn khoảng" nếu chưa biết ngày.</p>' : result(S, R);
         const mini = waitTest || past ? '' : `<a class="gl-mini" href="#gl-res"><span><b>${R.pct}%</b> khả năng đạt · ${R.weeks} tuần · ${R.totalPrice ? A.money(R.totalPrice) : 'tư vấn'}</span><span>Xem gợi ý ${icon.next(14)}</span></a>`;
         save(S);
-        return `<div class="gl-wrap"><section class="card gl-qs" aria-label="Câu hỏi">${questions(S, R)}${mini}</section><section class="card gl-res${waitTest ? ' testing' : ''}" id="gl-res"${waitTest ? '' : ' aria-live="polite"'}>${!waitTest && !past && A.afiNote ? A.afiNote(R.exam) : ''}${right}</section></div>`;
+        return `<div class="gl-wrap"><section class="card gl-qs" aria-label="Câu hỏi">${questions(S, R)}${mini}</section><section class="card gl-res${waitTest ? ' testing' : ''}" id="gl-res"${waitTest ? '' : ' aria-live="polite"'}>${right}</section></div>`;
       },
       click(b) {
         if (b.dataset.gq) {
