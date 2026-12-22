@@ -29,18 +29,26 @@ const BASE = process.env.BASE || 'http://localhost:8765/index.html';
   for (const [i, c] of combos.entries()) {
     const k = `${c.ex} ${c.now}→${c.g} ${c.wm === 'none' ? 'không ngày thi' : c.w + ' tuần'} ${c.h} giờ`;
     const s = await show(c, i % 2 === 0); if (!s.big || s.m == null) { check(false, k + ': chưa ra màn kết quả ' + JSON.stringify(s).slice(0, 200)); continue; }
-    const W = +s.big.match(/\d+/)[0], on = +((s.bigs.match(/(\d+) tuần dự phòng/) || [0, 0])[1]);
+    const W = +s.big.match(/\d+/)[0];
     check(s.bigs.includes(s.hpdOn.replace(/\s+/g, ' ').trim()) || s.bigs.includes(s.hpdOn), `${k}: giờ trên nút (${s.hpdOn}) khác dòng dưới số tuần (${s.bigs})`);
     if (s.legs.length) check(Math.abs(s.legs.reduce((a, x) => a + x, 0) - W) <= 1, `${k}: tổng tuần các chặng ${s.legs.join('+')} khác ${W} tuần`);
     if (s.gm) check(s.m === s.gm, `${k}: vừa ra kết quả, thanh ở ${s.m} tháng, số gợi ý ${s.gm}`);
     check(s.buy.includes(s.m + ' tháng'), `${k}: nút mua "${s.buy}" khác thanh ${s.m}`);
     check(!s.fit || /^Chưa biết/.test(s.fit) || s.fit.startsWith(s.m + ' tháng') || /^Hạn bạn/.test(s.fit), `${k}: câu dưới thanh "${s.fit}" khác thanh ${s.m}`);
-    if (/vừa với lộ trình khoảng (\d+) tuần/.test(s.fit)) check(+s.fit.match(/khoảng (\d+) tuần/)[1] === W + on, `${k}: câu nói ${s.fit.match(/khoảng (\d+) tuần/)[1]} tuần, màn ghi ${W} tuần + ${on} tuần dự phòng`);
+    const fw = s.fit.match(/lộ trình (\d+) tuần/); if (fw) check(+fw[1] === W, `${k}: câu nói lộ trình ${fw[1]} tuần, màn ghi ${W} tuần`);
+    check(!/dự phòng/.test(s.bigs + s.fit), `${k}: còn "dự phòng" (hai số tuần)`);
+    if (s.gm > 1) { /* số gợi ý là số nhỏ nhất đủ: bớt 1 tháng thì phải "chưa đủ" (hoặc còn hạn), không được cũng "vừa" */
+      await p.evaluate((m) => { const r = document.querySelector('[data-gr="gxmo"]'); r.value = r.dataset.stops.split(',').map(Number).indexOf(m); r.dispatchEvent(new Event('input', { bubbles: true })); }, s.gm - 1); await p.waitForTimeout(120);
+      const d = await read(); check(!/ vừa /.test(d.fit), `${k}: ${s.gm - 1} tháng cũng "vừa" mà app gợi ý ${s.gm}: ${d.fit}`);
+      await p.click('[data-gxmo-to]'); await p.waitForTimeout(250); }
     check(!/tiết kiệm/i.test(s.info) && !/<s>/.test(s.mop), `${k}: còn tiết kiệm / giá gạch`);
     if (i % 5 === 0 && s.gm && s.gm < 11) { /* kéo thanh: câu, nút mua đổi theo; có nút Về N tháng, bấm thì về số gợi ý */
       const m2 = s.gm + 2; await p.evaluate((m2) => { const r = document.querySelector('[data-gr="gxmo"]'); r.value = r.dataset.stops.split(',').map(Number).indexOf(m2); r.dispatchEvent(new Event('input', { bubbles: true })); }, m2); await p.waitForTimeout(150);
       const d = await read(); check(d.fit.startsWith(m2 + ' tháng') && d.buy.includes(m2 + ' tháng') && d.back, `${k}: kéo ${m2} tháng mà câu "${d.fit}", nút "${d.buy}", nút Về ${d.back}`);
       await p.click('[data-gxmo-to]'); await p.waitForTimeout(300); const e = await read(); check(e.m === s.gm && e.buy.includes(s.gm + ' tháng') && !e.back, `${k}: bấm Về ${s.gm} tháng mà thanh ${e.m}`);
+      /* kéo 12 rồi đổi giờ học hai lần: thanh phải theo số gợi ý của lộ trình mới, không sống lại số cũ (Fable bắt 22/12/2026) */
+      await p.evaluate(() => { const r = document.querySelector('[data-gr="gxmo"]'); r.value = r.dataset.stops.split(',').map(Number).indexOf(12); r.dispatchEvent(new Event('input', { bubbles: true })); }); await p.waitForTimeout(120);
+      for (const h of [1, 3].filter((x) => x !== c.h)) { const bt = await p.$(`.gx-hpd [data-gv="${h}"]`); if (!bt) continue; await bt.click(); await p.waitForTimeout(350); const g = await read(); check(!g.gm || g.m === g.gm, `${k}: kéo 12 rồi chọn ${h} giờ, thanh ${g.m} tháng, số gợi ý ${g.gm}`); }
     }
   }
   check(!errs.length, 'không lỗi JS ' + errs.slice(0, 3).join(' | '));

@@ -34,17 +34,20 @@
     return { id: 'mo:' + q.months, mo: q.months, months: q.months, bundle: true, price: q.price, full: q.full, off: q.off, name: T.replace(/\{thang\}/g, q.months), sub: ((A.GOAL || {}).mSub || 'Cả lộ trình {kythi}, mọi chặng tới đầu ra, học trong {thang} tháng').replace(/\{thang\}/g, q.months), _ex: exam }; };
   /* Số tháng so với lộ trình của học viên (anh 22/12/2026: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá nhân hoá").
      Không nói tiết kiệm, không gạch giá do mua dài; chỉ nói số tháng đang chọn vừa, thiếu hay dư so với lộ trình. Chữ: UI_TEXT.moFit*, moTier */
-  A.moNeedOf = (R) => ({ gm: R.needMonths || (R.plan && R.plan.months) || 0, nw: R.needW || 0, have: R.haveD || 0, buy: !!R.byMonth, late: /^(late|hopeless|classLate)$/.test(R.kind) });
+  A.moNeedOf = (R) => ({ gm: R.needMonths || (R.plan && R.plan.months) || 0, nw: R.needW || 0, have: R.haveD || 0, buy: !!R.byMonth, W: R.W || 0, hpd: R.hpd || 0, sig: [R.exam, R.goal, R.now, R.W, R.hpd].join('|'), late: /^(late|hopeless|classLate)$/.test(R.kind) });
   A.moNeed = (exam) => (A.goalNeed && A.goalNeed(exam)) || (A.gfPlanNeed && A.gfPlanNeed(exam)) || null;
   A.moFit = (m, N) => { const U = A.UI_TEXT || {}, f = (k, d, V) => String(U[k] || d).replace(/\{(\w+)\}/g, (x, y) => (y in V ? V[y] : x)); if (!N || !(+N.gm > 0 || (+N.nw > 0 && +N.have > 0))) return '';
-    /* N: gm = số tháng gợi ý, nw = số tuần cần phủ (gồm tuần ôn), have = số ngày còn hạn, late = không kịp ngày thi. So bằng tuần phủ thật, không chỉ so với gm (gm bị kẹp 1..mMax) */
-    const MW = 52.18 / 12, nw = +N.nw || 0, have = +N.have || 0, cover = m * MW + have / 7, V = { thang: m, tuan: nw, ngay: have, du: Math.max(1, m - (+N.gm || 0)) };
-    if (nw && have / 7 >= nw && N.buy && m <= +N.gm) return f('moFitUnlock', '{thang} tháng mở cả lộ trình, cộng sau {ngay} ngày bạn còn hạn. Thời gian này đủ cho lộ trình khoảng {tuan} tuần của bạn.', V); /* còn hạn đủ nhưng thiếu chặng: phải mua để mở chặng */
-    if (nw && have / 7 >= nw && !N.buy) return f('moFitEnough', 'Hạn bạn đang có ({ngay} ngày) đã đủ cho lộ trình khoảng {tuan} tuần. Bạn chưa cần mua thêm; {thang} tháng này là thời gian dư để ôn lại.', V);
-    if (nw && cover < nw - 0.5) return f('moFitShort', '{thang} tháng đi được một phần lộ trình khoảng {tuan} tuần của bạn. Bạn có thể học trước rồi gia hạn thêm khi cần.', V);
-    if (N.late) return f('moFitLate', '{thang} tháng đủ học hết lộ trình khoảng {tuan} tuần, dài hơn thời gian tới ngày thi bạn chọn. Bạn xem lại ngày thi ở trang Tư vấn đạt mục tiêu nhé.', V);
-    if (m > +N.gm) return f('moFitLong', '{thang} tháng dài hơn lộ trình của bạn khoảng {du} tháng. Bạn có thêm thời gian để ôn lại hoặc học chậm hơn.', V);
-    return have > 0 ? f('moFitOkHave', '{thang} tháng, cộng với {ngay} ngày bạn còn hạn, vừa với lộ trình khoảng {tuan} tuần của bạn (tính cả thời gian dự phòng).', V) : f('moFitOk', '{thang} tháng vừa với lộ trình khoảng {tuan} tuần của bạn (tính cả thời gian dự phòng).', V); };
+    /* N (A.moNeedOf): gm = số tháng gợi ý, nw = số tuần lộ trình (đúng số tuần hiện trên màn), have = số ngày còn hạn, buy = còn chặng phải mua, late = không kịp ngày thi, W = số tuần tới ngày thi.
+       Tính bằng ngày thật của tháng lịch (A.moDays, goal-calc.js), cùng quy tắc với số tháng gợi ý: số gợi ý luôn là số nhỏ nhất "vừa" */
+    const nw = +N.nw || 0, need = nw * 7, have = +N.have || 0, days = (A.moDays ? A.moDays(m) : m * 30) + have, end = A.moEnd ? A.moEnd(m) : null;
+    const V = { gio: N.hpd ? String(Math.round(+N.hpd * 100) / 100).replace('.', ',') + ' giờ' : '', thang: m, tuan: nw, ngay: have, du: Math.max(1, Math.round((days - need) / 30)), goi: +N.gm || 0, het: end ? A.fmtDate(end) : '', truoc: N.W ? Math.max(1, Math.round((N.W * 7 - days) / 30)) : 0 };
+    if (need && have >= need && !N.buy) return f('moFitEnough', 'Hạn bạn đang có ({ngay} ngày) đã đủ cho lộ trình {tuan} tuần. Bạn chưa cần mua thêm; {thang} tháng này là thời gian dư để ôn lại.', V);
+    if (need && days < need) return f('moFitShort', '{thang} tháng chưa đủ cho lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày). Bạn có thể học trước rồi gia hạn thêm khi cần.', V);
+    if (N.late) return f('moFitLate', '{thang} tháng đủ cho lộ trình {tuan} tuần, nhưng lộ trình dài hơn thời gian tới ngày thi bạn chọn. Bạn có thể chọn ngày thi muộn hơn.', V);
+    if (m > +N.gm && N.gm && have > 0) return f('moFitLongHave', '{thang} tháng, cộng với {ngay} ngày bạn còn hạn, dài hơn lộ trình {tuan} tuần của bạn khoảng {du} tháng. Bạn có thêm thời gian để ôn lại hoặc học chậm hơn.', V);
+    if (m > +N.gm && N.gm) return f('moFitLong', '{thang} tháng dài hơn lộ trình {tuan} tuần của bạn khoảng {du} tháng. Bạn có thêm thời gian để ôn lại hoặc học chậm hơn.', V);
+    const ok = have > 0 && N.buy ? f('moFitUnlock', '{thang} tháng mở cả lộ trình, cộng sau {ngay} ngày bạn còn hạn, đủ cho lộ trình {tuan} tuần của bạn.', V) : have > 0 ? f('moFitOkHave', '{thang} tháng, cộng với {ngay} ngày bạn còn hạn, vừa với lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày).', V) : f('moFitOk', '{thang} tháng vừa với lộ trình {tuan} tuần của bạn (học {gio} mỗi ngày).', V);
+    return ok + (N.W && N.W * 7 - days >= 30 ? ' ' + f('moFitExam', 'Gói hết hạn trước ngày thi khoảng {truoc} tháng; bạn gia hạn sau nếu muốn ôn sát ngày thi.', V) : ''); };
   A.moTier = () => String((A.UI_TEXT || {}).moTier || 'Chưa biết cần mấy tháng? Trả lời vài câu tư vấn, app gợi ý số tháng theo lộ trình của bạn.');
   A.planOf = (id, exam) => /^mo:\d+$/.test(id) ? A.monthPlan(+id.slice(3), exam) : /^afi:/.test(id) ? (A.afiPlan ? A.afiPlan(id, exam) : undefined) /* mức tài trợ thành viên, src/js/afi.js */ : A.planFor((A.APP_PLANS || []).find((p) => p.id === id), exam);
   A.coursePlans = (exam) => (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths).map((p) => A.planFor(p, exam));

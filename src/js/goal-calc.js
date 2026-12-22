@@ -6,6 +6,9 @@
      D   = { EXAMS_ORDER (thứ tự kỳ thi, A.examList()), COURSES, PATHS, APP_PLANS (giá theo priceBy[kỳ thi]), MENTOR, MENTOR_MONTHLY, MENTOR_PRICE }
    A.goalRun(ans) = A.goalCalc(ans, A.GOAL, dữ liệu đang chạy trên window.App). A.goalExams / A.goalLadder / A.goalGoals: danh sách lựa chọn cho câu hỏi. */
 (function (A) {
+  /* Số ngày của m tháng lịch tính từ hôm nay (gói tháng cộng theo tháng lịch, checkout.js addM): dùng chung cho số tháng gợi ý, câu A.moFit, ngày hết hạn */
+  A.moDays = (m, from) => { const a = from ? new Date(from) : new Date(); a.setHours(0, 0, 0, 0); const b = new Date(a); b.setMonth(b.getMonth() + m); return Math.round((b - a) / 864e5); };
+  A.moEnd = (m, from) => { const a = from ? new Date(from) : new Date(); a.setHours(0, 0, 0, 0); a.setMonth(a.getMonth() + m); return a; };
   const MW = 52.18 / 12; /* tuần mỗi tháng: 13 tuần = 3 tháng, 26 tuần = 6 tháng */
   const num = (v, d) => (isFinite(+v) && v !== '' && v != null ? +v : d);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -143,8 +146,10 @@
     const wkOwn = Math.ceil((base0.total || 0) / (Math.max(0.25, Math.min(hpd, num(G.mHpdCap, 3))) * DAYS) - 1e-9) || base0.weeks;
     /* Hạn gói tháng đang có của kỳ thi (ngày): gói mới cộng sau hạn này, nên số tháng gợi ý trừ phần còn hạn (Fable soát chéo 22/12/2026) */
     const haveD = Math.max(0, ...pathOf(D, exam).map((c) => +c.left || 0));
-    const needW = W ? (base0.weeks <= W ? Math.min(W, wkOwn + BUF) : base0.weeks) : wkOwn + BUF; /* số tuần gói tháng cần phủ (đã gồm tuần ôn), A.moFit dùng để nói vừa / thiếu / dư */
-    const needM = MO ? clamp(Math.ceil((needW - haveD / 7) / MW - 1e-9), 1, PL.length) : 0; /* có ngày thi và kịp ở số giờ học viên có: không quá ngày thi; trễ: đủ tuần thật ở số giờ học viên có */ /* bán theo tháng: số tháng gợi ý = đủ tuần cần học (cả tuần ôn) */
+    /* Số tuần gói tháng cần phủ = đúng số tuần lộ trình hiện cho học viên (không cộng tuần dự phòng: khách kỹ tính đọc ra hai số tuần, Fable soát 22/12/2026).
+       Số tháng gợi ý = số tháng lịch nhỏ nhất (A.moDays) cộng hạn còn lại đủ số ngày đó; A.moFit dùng đúng quy tắc này nên số gợi ý luôn là số "vừa" */
+    const needW = wkOwn, needDays = needW * 7;
+    let needM = 0; if (MO) { needM = PL.length; for (let m = 1; m <= PL.length; m++) if (A.moDays(m) + haveD >= needDays) { needM = m; break; } } /* có ngày thi và kịp ở số giờ học viên có: không quá ngày thi; trễ: đủ tuần thật ở số giờ học viên có */ /* bán theo tháng: số tháng gợi ý = đủ tuần cần học (cả tuần ôn) */
     /* Gợi ý của app: tích sẵn theo cách học (auto), dừng khi tới autoTo; không tự thêm thứ chưa có, không thêm mục không làm tăng khả năng đạt */
     const autoN = num((G.auto || {})[focus], 0), autoTo = num(G.autoTo, 90);
     const autoOf = (L) => { const auto = [];
