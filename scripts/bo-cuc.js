@@ -14,7 +14,9 @@ const buy = (cid, ago, months) => ({ name: cid, cid, kind: 'Khóa học', at: Da
 const AI = { khach: { L: null }, vstep: { L: [buy('vstep-b1', 20)], xong: 3 }, haikythi: { L: [buy('vstep-b1', 20), buy('aptis-b1', 20)], xong: 2 }, toeic: { L: [buy('toeic-450', 5)] }, hethan: { L: [buy('vstep-b1', 400)], xong: 3 }, chuamua: { L: [] }, admin: { tr: 'admin.html' }, mentor: { tr: 'mentor.html' }, ...(WEB ? { web: { web: 1 } } : {}) };
 const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').replace(/(don-hang|so-tay|huong-dan|dang-cau|tong-hop|danh-hieu)\/.*/, '$1/x').replace(/tu-vung\/(?!so-tay).+/, 'tu-vung/x');
 /* Chỗ đã cân nhắc và để nguyên: ghi lý do */
-const BO_QUA = [];
+const BO_QUA = [
+  { ten: '.sh-seg.bd-seg' } /* chọn bé: đổi màu cả app, cố ý để nhỏ, không phải việc chính của màn */
+];
 
 /* Chạy trong trang: đánh số các bộ lựa chọn đang thấy */
 const timBo = () => {
@@ -32,7 +34,7 @@ const timBo = () => {
   return out;
 };
 /* Mọi mẩu chữ đang có và chỗ của nó (tính theo trang) */
-const doc = (n) => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), O = []; let t; const K = document.querySelector(`[data-bc="${n}"]`);
+const doc = (n) => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), O = []; let t; const K0 = document.querySelector(`[data-bc="${n}"]`), K = K0 && (K0.closest('.gl-sl') || K0); /* con số ngay trên thanh kéo là của chính thanh đó */
   while ((t = w.nextNode())) { const s = t.nodeValue.trim(), p = t.parentElement; if (!s || !p || (K && K.contains(p)) || p.closest('script,style,noscript,nav,header,footer,aside,.vh,.toast,.bubble,.dlg-back,[data-hub],#buddy,.tabbar,.side,.topbar')) continue; const r = document.createRange(); r.selectNodeContents(t); const a = r.getBoundingClientRect(); if (a.width < 2 || a.height < 2) continue; O.push([s, Math.round(a.left), Math.round(a.top + scrollY), Math.round(a.right), Math.round(a.bottom + scrollY), parseFloat(getComputedStyle(p).fontSize)]); }
   const r = K && K.getBoundingClientRect(); return { O, k: r && [r.left, r.top + scrollY, r.right, r.bottom + scrollY], y: scrollY, H: innerHeight, W: innerWidth, u: location.href.replace(/^.*?(#|$)/, '#') }; };
 const soSanh = (a, b) => { /* chữ mới có ở bản sau (chỗ + chữ) mà bản trước không có */

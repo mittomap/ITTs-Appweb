@@ -1619,20 +1619,21 @@
     const todo = [asksNew ? `<li><a href="${secHref('mentorq')}" data-a="mqtoasks">${asksNew} tin nhắn hỏi chờ trả lời</a></li>` : '', unnoted.length ? `<li><a href="${secHref('mstud')}">${unnoted.length} lượt tuần này chưa ghi chú</a></li>` : '', myIss ? `<li><a href="${secHref('missue')}">${myIss} sự cố bạn báo đang chờ quản trị xử lý</a></li>` : ''].filter(Boolean).join('');
     return `<div class="qtr-ph"><div><h1>${hi}, ${esc(ME.name)}</h1><p class="qtr-mute">${esc(WD[new Date(Date.now() + 7 * 3600e3).getUTCDay()])}, ${new Date().toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })} · Giờ trực chung hôm nay: ${esc(A.mq.todaySlots().join(', ') || 'chưa có')}</p></div></div>
       ${mpDemoNote()}
-      ${lv ? '' : mqShiftNote()}<section class="qtr-card mp-hero" data-tour-at="mp-now">${hero}</section>
+      ${lv ? '' : mqShiftNote()}<div class="mp-grid"><section class="qtr-card mp-hero" data-tour-at="mp-now">${hero}</section>
+          <section class="qtr-card" data-tour-at="mp-todo"><h3>Việc cần làm</h3>${todo ? `<ul class="mp-todo">${todo}</ul>` : '<p class="qtr-mute">Không có việc tồn. Tốt lắm!</p>'}</section>
+      </div>
+      <div class="mp-grid">
+        <section class="qtr-card" data-tour-at="mp-recent"><div class="mp-h"><h3>Học viên gặp gần đây</h3><a href="${secHref('mstud')}">Xem tất cả</a></div>${recent.length ? `<ul class="mp-list">${recent.map((e) => `<li><span class="mp-av sm">${esc(mpInit(e.name))}</span><div><b>${esc(e.name)}</b> ${mpStars(e.rate)}<br><span class="qtr-mute">${mqTime(e.endAt || e.at)} · ${A.mq.qHTML(e.text, 70)}</span></div>${e.noteAt ? '' : '<span class="tag er-t-amb">chưa ghi chú</span>'}</li>`).join('')}</ul>` : '<p class="qtr-mute">Chưa có lượt nào. Học viên bạn gặp trong phòng Mentor sẽ hiện ở đây kèm ghi chú và đánh giá.</p>'}</section>
+        <div class="mp-col">
+          <section class="qtr-card"><h3>Phòng lúc này</h3><ul class="mp-live">${live || '<li class="qtr-mute">Chưa có phòng nào.</li>'}</ul></section>
+        </div>
+      </div>
       <div class="qtr-stats mp-stats" data-tour-at="mp-stats">
         <div class="qtr-stat"><small>Lượt hôm nay</small><b>${st.today}</b></div>
         <div class="qtr-stat"><small>7 ngày qua</small><b>${st.w}</b></div>
         <div class="qtr-stat"><small>30 ngày qua</small><b>${st.m30}</b></div>
         <div class="qtr-stat"><small>Tổng lượt · phút</small><b>${st.n} <span class="mp-unit">· ${st.mins} phút</span></b></div>
         <div class="qtr-stat"><small>Mức hiểu bài trung bình</small><b>${st.avg ? st.avg + '<span class="mp-unit">/5</span>' : '–'}</b><span class="qtr-mute mp-small">${st.rn ? 'theo ' + st.rn + ' lượt bạn đã chấm' : 'chấm nhanh sau mỗi lượt để có số này'}</span></div>
-      </div>
-      <div class="mp-grid">
-        <section class="qtr-card" data-tour-at="mp-recent"><div class="mp-h"><h3>Học viên gặp gần đây</h3><a href="${secHref('mstud')}">Xem tất cả</a></div>${recent.length ? `<ul class="mp-list">${recent.map((e) => `<li><span class="mp-av sm">${esc(mpInit(e.name))}</span><div><b>${esc(e.name)}</b> ${mpStars(e.rate)}<br><span class="qtr-mute">${mqTime(e.endAt || e.at)} · ${A.mq.qHTML(e.text, 70)}</span></div>${e.noteAt ? '' : '<span class="tag er-t-amb">chưa ghi chú</span>'}</li>`).join('')}</ul>` : '<p class="qtr-mute">Chưa có lượt nào. Học viên bạn gặp trong phòng Mentor sẽ hiện ở đây kèm ghi chú và đánh giá.</p>'}</section>
-        <div class="mp-col">
-          <section class="qtr-card" data-tour-at="mp-todo"><h3>Việc cần làm</h3>${todo ? `<ul class="mp-todo">${todo}</ul>` : '<p class="qtr-mute">Không có việc tồn. Tốt lắm!</p>'}</section>
-          <section class="qtr-card"><h3>Phòng lúc này</h3><ul class="mp-live">${live || '<li class="qtr-mute">Chưa có phòng nào.</li>'}</ul></section>
-        </div>
       </div>`;
   }
   /* Học viên đã gặp: gom theo học viên, các lượt kèm đánh giá, ghi chú, lời dặn; sửa ghi chú tại chỗ */
@@ -1662,7 +1663,7 @@
         <div class="qtr-chips" role="group" aria-label="Loại sự cố">${K.map((k) => `<button class="qtr-chip" data-a="mpkind" data-k="${esc(k)}" aria-pressed="${k === mpKind}">${esc(k)}</button>`).join('')}</div>
         <label class="qtr-f"><span>Phòng</span><select id="mp-iroom" class="qtr-in"><option value="">Không gắn phòng</option>${R.map((r) => `<option value="${esc(r.id)}"${mpMyLive() && mpMyLive().id === r.id ? ' selected' : ''}>${esc(A.mq.roomLabel(r))}</option>`).join('')}</select></label>
         <label class="qtr-f"><span>Chuyện gì xảy ra?</span><textarea id="mp-itext" class="qtr-in" rows="4" maxlength="800" placeholder="Ví dụ: 15:20 Zoom báo lỗi 3113 khi mở phòng, đã thử tải lại trang 2 lần"></textarea></label>
-        <div class="qtr-ra" style="justify-content:flex-end"><button class="qtr-btn pri" data-a="mpissue">Gửi cho quản trị</button></div></section>
+        <div class="qtr-ra" style="justify-content:flex-start"><button class="qtr-btn pri" data-a="mpissue">Gửi cho quản trị</button></div></section>
       <h2 class="qtr-h2">Sự cố bạn đã báo</h2>
       <section class="qtr-card flush" data-pgl="mp-iss"><div class="qtr-scroll" tabindex="0" role="region" aria-label="Bảng, cuộn ngang để xem thêm"><table class="qtr-tbl"><thead><tr><th>Lúc</th><th>Loại</th><th>Phòng</th><th>Nội dung</th><th>Trạng thái</th></tr></thead><tbody>
       ${P.rows.map((x) => `<tr><td class="qtr-nowrap">${mqTime(x.at)}</td><td>${esc(x.kind)}</td><td>${x.room ? esc(mpRoomName(x.room)) : ''}</td><td>${esc(x.text)}</td><td>${x.st === 'done' ? `<span class="tag er-t-grn">Đã xử lý</span>${x.doneBy ? '<br><span class="qtr-mute">' + esc(x.doneBy) + '</span>' : ''}` : '<span class="tag er-t-amb">Chờ xử lý</span>'}</td></tr>`).join('') || '<tr><td colspan="5" class="qtr-empty">Chưa báo sự cố nào.</td></tr>'}</tbody></table></div>${P.html}</section>`;
