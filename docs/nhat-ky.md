@@ -1,0 +1,18 @@
+# Nhật ký (app và web)
+
+Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
+
+## 22/12/2026 (tới sáng 23/12)
+
+- **Cách bán:** app chỉ bán theo mục tiêu và số tháng (1 đến 12, thanh kéo). Khóa con gọi là chặng. Bỏ bảng lộ trình, tên Fast Track, Cấp tốc, Trọn bộ. Chuyển khoản QR, nhân viên bấm đã nhận tiền thì khóa mở. `docs/luong/ban-khoa.md`.
+- **Phần khách:** hai khu Tư vấn lộ trình và Trải nghiệm, màn mở đầu quay từ app thật, kiểm tra đầu vào ngẫu nhiên, Dùng thử như học viên. docs/02 các mục 22/12.
+- **Màn học:** thu gọn trên điện thoại, đếm theo câu, mẹo không lộ đáp án, có chỗ soạn bài trước khi nói (docs/13), chấm từng phần.
+- **TOEIC:** học bằng video tương tác, ba bé giảng 9 buổi mẫu ở đủ bốn chặng, đề thi thử số 1 đủ 200 câu. `docs/luong/hoc-toeic.md`.
+- **Nội dung:** năm khóa và 32 đề luyện lấy từ OLMS, công cụ tự lấy mỗi sáng (chờ điền tài khoản vào GitHub). docs/06.
+- **Trợ lý bé**, thư viện kiến thức. `docs/luong/tro-ly-be.md`.
+- **Tài khoản** đồng bộ giữa các máy qua Google Sheet (bản tạm).
+- **Tài trợ thành viên** chuyển hẳn sang web. Repo web `docs/luong/tai-tro.md`.
+- **Địa chỉ** bỏ dấu #, link cũ vẫn mở được. docs/03 mục 7.
+- **Web:** theo cách bán mới, thêm trang TOEIC, bớt chữ, video giới thiệu tự quay lại khi app đổi (repo web `docs/video.md`).
+- **Kiểm định:** quy trình docs/14, thang chấm và bảng điểm từng vòng docs/15. Quy tắc đổi một nơi thì mọi nơi đổi theo: đầu `docs/checklist-dong-bo.md`.
+- **Còn dở:** mục "Việc phải làm trước khi mở bán" ở docs/04; chỗ chưa tới 9 điểm ở docs/15.

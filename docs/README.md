@@ -1,6 +1,6 @@
 # Tài liệu bàn giao: Web app The Tutors (ITTs)
 
-Bộ tài liệu cho đội phát triển tiếp nhận bản demo app luyện thi VSTEP / APTIS của The Tutors.
+Bộ tài liệu cho đội phát triển tiếp nhận bản demo app luyện thi VSTEP, APTIS, TOEIC của The Tutors.
 Đọc theo thứ tự dưới đây. Mọi đường dẫn file tính từ thư mục gốc của repo.
 
 | # | Tài liệu | Dùng để |
@@ -11,10 +11,11 @@ Bộ tài liệu cho đội phát triển tiếp nhận bản demo app luyện t
 | 3 | [Mô tả vận hành](03-mo-ta-van-hanh.md) | Build, test, đăng bản mới, cập nhật nội dung, xử lý sự cố, URL, dữ liệu |
 | 4 | [Việc dev còn phải triển khai](04-viec-can-trien-khai.md) | Danh sách việc theo mức ưu tiên để đưa lên bản thật; việc dở ghi nhanh: [04-viec-dev-con-lam.md](04-viec-dev-con-lam.md) |
 | 5 | [Quy trình nhập tài liệu](05-quy-trinh-nhap-tai-lieu.md) | Định dạng nội dung khi import, công cụ `scripts/import-content.js`, các bước Claude làm khi nhận file Word / Excel / PDF |
+| | [Nhật ký](nhat-ky.md) | Mỗi ngày đã đổi gì, vì sao, còn dở gì; đọc khi cần biết một thay đổi có từ hôm nào |
 | 7 | [Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md) | Hàng chờ gặp Mentor qua Zoom và tin nhắn hỏi Mentor: luật, bảng, API, nối Zoom Meeting SDK |
 | 8 | [Hướng dẫn nối Zoom chạy thử](08-huong-dan-noi-zoom-chay-thu.md) | Từng bước cho trung tâm: app Meeting SDK trên Zoom, Script Properties, file mentor.gs, triển khai, bật trong admin |
 | 9 | [Quy trình audit giao diện](09-quy-trinh-audit-giao-dien.md) | Chụp lúc 0,3s/1s/3s ở 5 cỡ màn, vai khách và admin; kiểm phần nổi chồng nhau, che nội dung; công cụ scripts/float-audit.js |
 | 10 | [Nguyên tắc hiển thị](10-nguyen-tac-hien-thi.md) | Cỡ chữ thật tối thiểu, tự điều chỉnh theo zoom trình duyệt, khoảng cách, bề rộng nội dung, số cột theo cỡ màn, khối đầu trang gọn (A.pageHead), mỗi vùng một điểm nhấn, thẻ trong lưới cân đối, nút nổi không đè việc cần làm; áp cho app, admin, cổng Mentor, web |
 | 6 | [Nội dung mẫu các khóa](06-noi-dung-mau-cac-khoa.md) | Nguồn, khuôn, file dữ liệu của nội dung buổi học từng khóa VSTEP / APTIS, cách kiểm tra, danh sách chỗ giáo viên cần soát |
 
-Tóm tắt một dòng: **app chạy hoàn toàn trên trình duyệt** (HTML + JS thuần, dữ liệu trong `localStorage`), **chưa có máy chủ, chưa có đăng nhập**. Toàn bộ giao diện học viên và trang quản trị đã có; phần còn thiếu chủ yếu là backend.
+Tóm tắt một dòng: **app chạy hoàn toàn trên trình duyệt** (HTML + JS thuần, dữ liệu trong `localStorage`), **chưa có máy chủ riêng**; tài khoản, đơn chuyển khoản, Hỏi Mentor, bài nộp chạy tạm qua Google Apps Script. Toàn bộ giao diện học viên và trang quản trị đã có; phần còn thiếu chủ yếu là backend.

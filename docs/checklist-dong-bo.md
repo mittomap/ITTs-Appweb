@@ -54,7 +54,7 @@ Kiểm: smoke-test <all passed>, <script khác>; ảnh TRƯỚC/SAU máy tính +
 | Báo kết quả việc giao diện, luồng dùng (trừ sửa rất nhỏ, CLAUDE.md mục "Mời người duyệt"): kèm **ảnh TRƯỚC và SAU chụp thật, đặt cạnh nhau** (máy tính + điện thoại; anh yêu cầu 17/12/2026). Ảnh "trước": chạy bản `origin/main` cũ trong `git worktree` ở cổng khác (vd 8766), chụp cùng trạng thái, ghép hai ảnh có nhãn TRƯỚC / SAU | ảnh ghép trong `/mnt/project-files/<việc>/truoc-sau/` đính kèm báo cáo |
 | Báo cáo có mục **"Web giới thiệu"**: đã cập nhật nội dung, ảnh nào trên web, hoặc vì sao không ảnh hưởng (đã tìm từ khóa nào trong repo web) | dòng "Web giới thiệu" ở phần B |
 
-Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì xong việc tự đóng mọi tab, nhóm tab Claude đã mở; cuối ngày làm việc rà docs/ và bảng theo dõi (`/mnt/project-files/bang-theo-doi/`) cho khớp app thật.
+Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì xong việc tự đóng mọi tab, nhóm tab Claude đã mở; cuối ngày làm việc ghi `docs/nhat-ky.md`, rà docs/ và bảng theo dõi (`/mnt/project-files/bang-theo-doi/`) cho khớp app thật.
 
 ## B. Khi bạn đổi X → làm kèm Y → kiểm bằng Z
 
