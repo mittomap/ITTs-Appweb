@@ -1284,3 +1284,14 @@ File: `views/lesson.js`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài kiểm
 - **Điện thoại:** trên câu hỏi chỉ còn thanh đầu trang và một hàng số. Nhãn dạng câu, Hỏi Mentor, Phản ánh nằm dưới câu hỏi.
 - **Nút Quay lại của trình duyệt** (`A.backLayer`): đang mở hộp thoại, tour, ngăn sổ tay, khung chat bé (điện thoại) thì chỉ đóng lớp đó. Lớp mới che cả màn thì gọi hàm này.
 - **Chữ sửa được:** `UI_TEXT` khóa `ls*`.
+
+## Quản trị, Cổng Mentor: dễ dùng cho nhân viên (23/12/2026)
+
+- **Phòng đóng khi còn người chờ:** Cổng Mentor hỏi lại, nêu số người (`mqEndAsk`). Học viên đang chờ thấy phòng vừa hết ca, chuyển sang phòng còn mở mà giữ chỗ (`mentor.gs` `move`), hoặc nhắn câu hỏi. Phòng còn lại nhận cả người từng chọn phòng vừa đóng (`A.mq.fits`).
+- **Phòng chưa nối Zoom** (thiếu `ROOM_<mã>` hoặc khóa Zoom trên máy chủ) không vào trực được, không nhận người chờ. Đổi `mentor.gs` thì phải triển khai lại Apps Script mới có tác dụng.
+- **Tổng quan:** người đang chờ Mentor, đơn, sự cố, phản ánh mới hiện ngay kèm tên, số tiền; tự cập nhật. Phản ánh chỉ có trên trình duyệt này và Zalo của trung tâm.
+- **Đơn chuyển khoản:** nhãn là "Khách đặt đơn lúc…" vì máy chủ không biết khách đã chuyển hay chưa. Nút Chuyển thiếu ghi số còn thiếu trên máy này (`itts-ord-thieu`). Tìm đơn bỏ qua hoa thường, dấu gạch, khoảng trắng, dán cả dòng sao kê cũng được. Điện thoại: mỗi đơn xếp dọc (`.qtr-tbl.xep`).
+- **Ngày giờ** trong quản trị dùng `App.adm.dtx`. Dòng lưu nháp ghi đang lưu, đã lưu lúc nào, hay lỗi.
+- **Xem trên app, Mở app** mở đúng màn của ô đang sửa (`A.EDIT_ROUTES`, `UI_AT`; mục không có trên app: `A.EDIT_NOAPP`). Thêm nhóm ô mới trong Chữ trên app thì thêm vào `UI_AT` (`liveedit.js`).
+- **Tour quản trị** còn 6 bước. Tour không chạy khi đang ở màn đăng nhập.
+- **Sẵn sàng mở bán** tự kiểm thêm tài khoản mẫu, token dùng thử Cổng Mentor, mật khẩu máy chủ yếu.

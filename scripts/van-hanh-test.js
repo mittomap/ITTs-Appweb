@@ -89,6 +89,23 @@ let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') +
     await p.evaluate(() => { const T = App.PRACTICE.find((x) => x.skill === 'speaking' && App.guestCan('p', x.id)); location.hash = App.url.exam(T.id); }); await p.waitForTimeout(700); if (!(await p.$('[data-act=spk]'))) await p.click('.exam .b-r, #view .b-r').catch(() => 0);
     await p.click('[data-act=spk]'); if (/Bỏ qua/.test(await p.innerText('[data-act=spk]'))) await p.click('[data-act=spk]'); await p.waitForTimeout(1200); await p.click('[data-act=spk]'); await p.waitForTimeout(500); check(await p.locator('.ghi audio').count() === 1, 'luyện Nói: dừng là nghe lại được bài vừa nói'); };
 
-  const R = await Promise.all([hoc, khach, taitro, ban, dai, chu, noi].map((f) => f().catch((e) => check(false, f.name + ' dừng giữa chừng', String(e.message).slice(0, 300)))));
+  /* Nhân viên: phòng chưa nối Zoom không nhận người chờ, phòng đóng thì người chờ không kẹt, duyệt đơn không nhầm */
+  const nhanVien = async () => {
+    const G = require('./may-chu-gia'), T = [{ id: 'm1', name: 'Mentor A', on: true, rooms: [], shifts: [] }, { id: 'm2', name: 'Mentor B', on: true, rooms: [], shifts: [] }];
+    const mo = (g) => { g.post({ action: 'mentor_teamset', key: g.KEY, team: T, codes: { m1: 'MT-MOT-0001', m2: 'MT-HAI-0002' } }); return (n, room, on) => g.post({ action: 'mentor_live', key: ['MT-MOT-0001', 'MT-HAI-0002'][n], on: on ? '1' : '', room, cid: 'may-' + n }); };
+    const g0 = G({ ROOM_p1: '', ROOM_p2: '' }), r0 = mo(g0)(0, 'p1', 1), j0 = g0.post({ action: 'mentor_join', uid: 'hocvienthu00000001', name: 'A', text: 'Câu hỏi về Task 1' });
+    check(!r0.ok && /Zoom/.test(r0.error) && /Chưa có Mentor/.test(j0.error), 'phòng chưa nối Zoom: Mentor không vào trực được, học viên không vào hàng chờ', [r0.error, j0.error]);
+    const g1 = G(), live = mo(g1); live(0, 'p1', 1); live(1, 'p2', 1); const j1 = g1.post({ action: 'mentor_join', uid: 'hocvienthu00000001', name: 'A', text: 'Câu hỏi về Task 1', want: 'p1' }); live(0, 'p1', 0);
+    const st = () => g1.post({ action: 'mentor_state', uid: 'hocvienthu00000001' }).state.list.find((x) => x.me), e = st();
+    g1.post({ action: 'mentor_move', uid: 'hocvienthu00000001', id: e.id, want: 'p2' }); const e2 = st();
+    check(j1.ok && e.status === 'wait' && e2.want === 'p2' && e2.at === e.at, 'phòng đã chọn vừa đóng: chuyển sang phòng khác vẫn giữ chỗ', [e, e2]);
+    [['K7M2P9QX', 'Nguyễn Thu Hà', 805000], ['ZZ4TREWQ', 'Trần Minh', 429000]].forEach((x) => may.post({ action: 'mentor_ord_new', id: x[0], tok: 'a'.repeat(32), ref: 'TT ' + x[0], name: x[1], phone: '0912345678', total: x[2], what: 'Lộ trình', email: '' }));
+    const p = await box({ who: 'admin', w: 390 }); await p.evaluate((k) => localStorage.setItem('itts-mq-key', k), may.KEY).catch(() => 0); await p.goto(O + 'admin.html'); await p.evaluate((k) => localStorage.setItem('itts-mq-key', k), may.KEY); await p.goto(O + 'admin.html#/don-chuyen-khoan'); await p.reload(); await p.waitForSelector('#oda-q', { timeout: 20000 });
+    await p.fill('#oda-q', 'ck tt-k7m2 p9qx'); await p.waitForTimeout(500); const L = await p.$$eval('.qtr-tbl.xep tbody tr', (t) => t.map((x) => x.innerText)); check(L.length === 1 && /Thu Hà/.test(L[0]), 'tìm đơn: mã gõ thường, có gạch, có khoảng trắng vẫn ra', L);
+    const w = await p.$eval('[data-oda=paid]', (x) => { const r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }); await p.click('[data-oda=off]'); const d = await p.innerText('.dlg');
+    check(w && /Thu Hà/.test(d) && /K7M2P9QX/.test(d) && /805\.000/.test(d), 'điện thoại: nút duyệt đơn nằm trong màn; hộp Hủy đơn nêu tên, mã, số tiền', d);
+  };
+
+  const R = await Promise.all([hoc, khach, taitro, ban, dai, chu, noi, nhanVien].map((f) => f().catch((e) => check(false, f.name + ' dừng giữa chừng', String(e.message).slice(0, 300)))));
   check(!errs.length, 'không lỗi JS', errs.slice(0, 3)); await b.close(); console.log(fail ? fail + ' lỗi' : 'van-hanh-test: đạt hết'); process.exit(fail ? 1 : 0); void R;
 })();

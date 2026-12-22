@@ -310,7 +310,7 @@
       /* ============ SỔ TAY QUẢN TRỊ ============ */
       P(Q, 'Làm quen trang quản trị', 'bang-dieu-khien', 'Tổng quan và menu',
         'Khi mở trang quản trị, bạn vào Tổng quan đầu tiên. Việc đang chờ xử lý ở trên cùng, bên dưới là nội dung đang có và các thay đổi chưa xuất bản.', [
-          I('Đang chờ xử lý', 'Gồm đơn chờ nhận tiền, yêu cầu tư vấn, phản ánh và hồ sơ thi chưa xử lý. Bạn bấm một dòng để tới đúng chỗ.', 'dash-todo'),
+          I('Đang chờ xử lý', 'Gồm học viên đang chờ Mentor, đơn chưa xác nhận tiền, sự cố, phản ánh, yêu cầu tư vấn và hồ sơ thi. Bạn bấm một dòng để tới đúng chỗ.', 'dash-todo'),
           I('Menu các mục', 'Các mục được xếp theo việc bạn hay làm, từ Hôm nay, Việc cần xử lý, Nội dung học cho tới Bán hàng, Mentor và Cài đặt. Mỗi khóa, mỗi module có một trang riêng. Chấm màu cạnh tên nghĩa là mục đó có thay đổi chưa xuất bản.', 'nav'),
           I('Hướng dẫn', 'Nhóm Hướng dẫn học viên có Tour học viên và Mẹo lần đầu, là những gì học viên thấy trong app. Nhóm Hướng dẫn nhân sự có Hướng dẫn sử dụng, Tour quản trị & Mentor và Sổ tay bằng ảnh bạn đang đọc. Muốn xem hướng dẫn của trang đang mở, bạn bấm nút dấu hỏi trên thanh trên cùng.', 'help'),
           I('Việc cần xử lý', 'Ở đây có đơn chuyển khoản, yêu cầu tư vấn, phản ánh của học viên, hồ sơ đăng ký thi, sự cố Mentor báo và câu học viên hay vấp. Số đỏ là số việc mới chưa xử lý.', 'm-consults'),
@@ -323,7 +323,7 @@
       P(Q, 'Làm quen trang quản trị', 'nhap-xuat-ban', 'Lưu nháp, xem trước và xuất bản',
         'Mọi thay đổi đều đi qua ba bước dưới đây. Nếu bạn đã sửa mà học viên chưa thấy, thường là do còn thiếu bước xuất bản.', [
           I('Bước 1: Xem trước', 'Bạn bật Xem trước bản nháp ở thanh trên rồi mở app trên máy này để kiểm tra. Học viên khác chưa bị ảnh hưởng.', 'pub-preview'),
-          I('Bước 2: Xuất bản', 'Bạn tải file content-data.js và đưa lên website, thường là nhờ người phụ trách kỹ thuật, rồi bấm Đánh dấu đã xuất bản.', 'pub-file'),
+          I('Bước 2: Xuất bản', 'Bạn tải file content-data.js và đưa lên website, thường là nhờ người phụ trách kỹ thuật, rồi bấm Đánh dấu đã xuất bản. Trước đó học viên vẫn thấy bản cũ.', 'pub-file'),
           I('Bước 3: Sao lưu', 'Bản nháp chỉ nằm trong trình duyệt này nên bạn nên tải bản sao lưu sau mỗi buổi làm việc. Khi sang máy khác, bạn chọn Nhập từ file sao lưu.', 'pub-backup'),
           I('Mục có thay đổi', 'Chấm màu trên menu cho biết mục nào đang có bản nháp.', 'm-publish')
         ], 'Khi bạn bấm Lưu thay đổi, nội dung thành bản nháp và chỉ máy này thấy. Học viên thấy sau khi bạn xuất bản.', '#/xuat-ban'),
@@ -448,7 +448,7 @@
       P(Q, 'Học viên và kỳ thi', 'hang-cho-mentor', 'Cổng Mentor: Điều hành buổi (việc của Mentor)',
         'Phần này giúp bạn hướng dẫn Mentor mới. Trong một ca trực, Mentor làm mọi việc trên cùng một trang, gồm gọi video, xem hàng chờ và hồ sơ học viên.', [
           I('Vào trực', 'Bạn bấm Vào trực, app sẽ xếp bạn vào phòng còn trống và bật âm thanh để gọi bạn. Khi chưa có học viên, bạn cứ để trang mở. Nếu bạn đóng trang, máy ngủ hoặc mất mạng quá 3 phút, ca trực tự kết thúc và người đang chờ được chuyển sang Mentor khác hoặc sang tin nhắn hỏi.', 'mqh-shift'),
-          I('Hết giờ trực', 'Khi còn 10 phút, app báo trước cho bạn. Nếu hết giờ mà vẫn có người chờ, bạn có thể tiếp nốt hoặc bấm Kết thúc ca. Nếu phòng không có ai trong 5 phút, app đếm ngược khoảng 60 giây rồi tự kết thúc ca. Muốn ở lại, bạn bấm Vẫn trực. Số phút này được sửa ở Mentor › Khung giờ & phòng.', 'mqh-shift'),
+          I('Hết giờ trực', 'Khi còn 10 phút, app báo trước cho bạn. Nếu hết giờ mà vẫn có người chờ, bạn có thể tiếp nốt hoặc bấm Kết thúc ca. App hỏi lại và cho biết còn bao nhiêu người chờ. Nếu phòng không có ai trong 5 phút, app đếm ngược khoảng 60 giây rồi tự kết thúc ca. Muốn ở lại, bạn bấm Vẫn trực. Số phút này được sửa ở Mentor › Khung giờ & phòng.', 'mqh-shift'),
           I('Các phòng', 'Mỗi dòng cho biết phòng nào đang có Mentor trực.', 'mqh-rooms'),
           I('Thanh điều khiển', 'Ở đây có tên phòng, tình trạng kết nối, đồng hồ của lượt và các nút điều khiển. Khi gặp xong một học viên, bạn bấm Xong lượt, mời tiếp. Nếu cần nghỉ, bạn bấm Xong lượt, tạm nghỉ 30s, hết 30 giây app tự mời người kế tiếp. Đồng hồ chỉ chạy khi cả bạn và học viên cùng ở trong phòng.', '2|mqh-room'),
           I('Phòng Mentor ngay trong trang', 'Khi có học viên vào hàng, app gọi bạn, đổ chuông và tự mở phòng ngay trong trang. App chỉ gọi học viên sau khi phòng đã mở xong, nên thời gian chờ không tính vào lượt. Nếu có người lạ vào phòng, app cảnh báo và mời ra sau 20 giây. Nếu đó đúng là học viên của bạn, bạn bấm Đúng học viên. Khi trình duyệt tắt tiếng, bạn bấm Bật âm thanh.', '2|mqh-zoom'),

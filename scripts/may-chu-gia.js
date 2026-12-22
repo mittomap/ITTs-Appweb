@@ -2,7 +2,7 @@
    const may = require('./may-chu-gia')(); may.post({ action: 'mentor_me', key: 'mentor-12345' }); await may.noi(context) (chặn script.google.com của mọi trang trong context rồi trả lời thay). */
 const fs = require('fs'), vm = require('vm'), crypto = require('crypto'), path = require('path');
 module.exports = (them = {}) => {
-  const KEY = 'test-key-123', props = Object.assign({ MENTOR_KEY: KEY, MENTOR_CFG: JSON.stringify({ slots: [{ name: 'Cả ngày', from: '00:00', to: '23:59' }], days: [] }) }, them), cache = {}, sheets = {};
+  const KEY = 'test-key-123', props = Object.assign({ MENTOR_KEY: KEY, ZOOM_SDK_KEY: 'gia', ZOOM_SDK_SECRET: 'gia', ROOM_p1: '81234567890|pw1', ROOM_p2: '81234567891|pw2', /* hai phòng đã nối Zoom; thử phòng chưa nối: truyền { ROOM_p1: '', ROOM_p2: '' } */ MENTOR_CFG: JSON.stringify({ slots: [{ name: 'Cả ngày', from: '00:00', to: '23:59' }], days: [] }) }, them), cache = {}, sheets = {};
   const mkSheet = () => { const rows = []; return { rows, appendRow: (r) => rows.push(r.slice()), setFrozenRows() {}, hideColumns() {}, getLastRow: () => rows.length, getMaxRows: () => 5000, deleteRow: (i) => rows.splice(i - 1, 1),
     getRange(a, c, nr, nc) { if (typeof a === 'string') return { createTextFinder: (t) => ({ matchEntireCell: () => ({ findNext: () => { const i = rows.findIndex((r) => String(r[0]) === t); return i < 0 ? null : { getRow: () => i + 1 }; } }) }) };
       return { getValues: () => rows.slice(a - 1, a - 1 + nr).map((r) => r.slice(c - 1, c - 1 + nc)), setValues: (v) => v.forEach((r, i) => { rows[a - 1 + i] = r.slice(); }) }; } }; };

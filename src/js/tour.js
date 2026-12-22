@@ -392,14 +392,15 @@
     return usable(steps(pg)).length ? 'all' : null;
   };
   A.tourPlan = plan;
+  const CHUA = '.mp-login, .mp-boot';
   const auto = () => {
     const pg = pageNow(), force = forced.v && (forced.v === '1' || forced.v === pg);
     if (root || !pg) return;
-    if ((MP || ADM) && document.querySelector('.mp-login')) return; /* Cổng Mentor, trang quản trị: chưa đăng nhập thì chưa chạy tour */
+    if ((MP || ADM) && document.querySelector(CHUA)) return; /* Cổng Mentor, trang quản trị: chưa đăng nhập thì chưa chạy tour */
     if (!ADM && !MP && !force && A.auth && A.auth.guest) return; /* khách (chưa đăng nhập): màn khách gọn, không tự chạy tour; đăng nhập rồi mới chạy */
     if (navigator.webdriver && !Q.has('tour')) return;
     setTimeout(() => {
-      if (root || pageNow() !== pg || document.querySelector('.dlg-back') || document.body.classList.contains('adm-drawer-on') || document.querySelector('.st-modal') || picking) return;
+      if (root || pageNow() !== pg || ((MP || ADM) && document.querySelector(CHUA)) || document.querySelector('.dlg-back') || document.body.classList.contains('adm-drawer-on') || document.querySelector('.st-modal') || picking) return;
       const how = force ? 'all' : plan(pg); if (!how) return;
       if (force) forced.v = null;
       const o = stGet(), P = o.pages[pg] = o.pages[pg] || {};
