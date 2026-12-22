@@ -108,7 +108,7 @@ Chung cho mọi khóa:
 - Buổi 24: bẫy "put the event off until the twenty-first": nghe thử giọng máy đọc ngày.
 - Buổi 26: câu nhân–quả "More private cars have resulted in worse traffic jams" có thể bị cãi chiều ngược.
 
-### VSTEP Luyện đề
+### VSTEP Luyện đề (đã bỏ, không bán riêng từ 22/12/2026; đề chuyển vào Luyện tập, Thi thử)
 - Buổi 1–6: chủ đề đề 1 công việc–học tập, đề 2 sức khỏe, đề 3 công nghệ–môi trường; buổi 7–12: tình nguyện, mua sắm online, giao thông công cộng, năng lượng tái tạo, làm việc từ xa, già hóa dân số.
 - Buổi 3: mốc 10.000 bước bắt nguồn từ tên máy đếm bước Nhật thập niên 1960 (bài viết có rào đón); buổi 5: "hơn 50 triệu tấn rác điện tử/năm, khoảng 1/5 được tái chế" là số ước tính; buổi 9: điện mặt trời mới rẻ hơn điện than mới "ở nhiều nơi"; buổi 11: Việt Nam "thường được mô tả là một trong những nước già hóa nhanh nhất".
 - Buổi 4, Chữa lỗi B: "Fast foods" bị chấm sai (giáo viên có thể chấp nhận số nhiều).
