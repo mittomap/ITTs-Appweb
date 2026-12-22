@@ -52,6 +52,7 @@
 
   /* Câu hỏi gốc của dạng khác Trắc nghiệm: bản chụp r.qx, câu ghi từ trước khi có bản chụp thì tìm theo khóa "<đề>:<số>" */
   const qxOf = (r) => { if (r.qx) return r.qx; const m = /^(.*):(\d+)$/.exec(r.k || ''), T = m && A.practiceOf(m[1]), q = T && T.qs && T.qs[+m[2]]; return A.qIsT(q) ? q : null; };
+  const seen = {}; /* câu đã bấm Xem đáp án */
   const tries = {}; /* câu đang làm lại trong sổ: { key: { v, res, s: trạng thái làm bài của qt.js, pt } } */
   let fixAll = false;
   function card(b, r, open) {
@@ -67,14 +68,18 @@
         : r.opts
         ? `<div class="ws-opts">${r.opts.map((o, i) => `<button class="opt${tr && tr.v === i ? ' sel' : ''}" data-wbtry="${b}|${esc(id)}|${i}">${r.letters ? '' : `<span class="key">${L[i]}</span>`}<span>${esc(o)}</span></button>`).join('')}</div>`
         : `<div class="ws-fill"><input class="inp" data-wbin="${esc(id)}" placeholder="Gõ lại đáp án…" autocomplete="off" spellcheck="false"><button class="btn btn-sm b-g" data-wbtry="${b}|${esc(id)}|">Kiểm tra</button></div>`;
+    } else if (r.st === 'open' && !tr && !seen[id]) {
+      ans = r.u ? `<div class="ws-ans"><span class="ws-u">${icon.x(14)} Bạn chọn: <s>${esc(r.u)}</s></span></div>` : '';
+      return shell(`<div class="ws-acts"><button class="btn btn-sm b-o" data-wb="redo|${b}|${esc(id)}">${icon.redo(15)} Làm lại</button><button class="btn btn-sm b-q" data-wb="see|${b}|${esc(id)}">${esc(A.uiTx('wbSee'))}</button></div>`);
     } else {
       const fb = tr && tr.res != null ? `<p class="ws-fb ${tr.res ? 'ok' : tr.pt ? 'some' : 'no'}">${tr.res ? icon.check(15) + ' Đúng rồi! Câu đã chuyển sang mục Đã xong.' : (tr.pt ? icon.info(15) : icon.x(15)) + ' ' + (tr.pt ? esc(A.uiTx('ptNo', { dung: tr.pt[0], tong: tr.pt[1] })) + ' Xem lại chỗ chưa đúng nhé.' : 'Chưa đúng, xem lại giải thích bên dưới nhé.')}</p>` : '';
       if (qx && tr && tr.s) ans = `${fb}<div class="ws-qx">${A.qt.body(qx, tr.s, { checked: true, qi: '' })}</div>${r.ex ? `<p class="ws-ex">${esc(r.ex)}</p>` : ''}`;
       else ans = `${fb}<div class="ws-ans">${r.u != null ? `<span class="ws-u">${icon.x(14)} ${r.u === '' ? 'Bạn bỏ trống' : `Bạn chọn: <s>${esc(r.u)}</s>`}</span>` : ''}<span class="ws-a">${icon.check(14)} Đáp án: <b>${esc(right)}</b></span></div>${r.ex ? `<p class="ws-ex">${esc(r.ex)}</p>` : ''}`;
     }
     const acts = `<div class="ws-acts">${redo && (!tr || tr.res == null) ? '' : `<button class="btn btn-sm b-o" data-wb="redo|${b}|${esc(id)}">${icon.redo(15)} Làm lại câu này</button>`}${r.st === 'open' ? `<button class="btn btn-sm b-o" data-wb="got|${b}|${esc(id)}">${icon.check(15)} Đã hiểu</button>` : `<button class="btn btn-sm b-o" data-wb="reopen|${b}|${esc(id)}">Đưa lại vào danh sách</button>`}${A.askBtn(`data-wb="ask|${b}|${esc(id)}"`)}</div>`;
-    return `<details class="ws-card${r.st === 'open' ? '' : ' done'}"${open || redo ? ' open' : ''}><summary><span class="ws-meta">${meta}</span>${badge}<span class="ws-sq">${esc(r.q)}</span></summary>
-      <div class="ws-q">${esc(r.q)}</div><div class="ws-ctxrow">${ctxHTML(r, redo)}</div>${ans}${acts}</details>`;
+    return shell(acts);
+    function shell(acts) { return `<details class="ws-card${r.st === 'open' ? '' : ' done'}"${open || redo ? ' open' : ''}><summary><span class="ws-meta">${meta}</span>${badge}<span class="ws-sq">${esc(r.q)}</span></summary>
+      <div class="ws-q">${esc(r.q)}</div><div class="ws-ctxrow">${ctxHTML(r, redo)}</div>${ans}${acts}</details>`; }
   }
 
   /* Trang sổ: lọc theo đề, kỹ năng, trạng thái */
@@ -82,7 +87,7 @@
     const B = BOOK[b], SK = 'itts-wb-' + b;
     const f = Object.assign({ src: 'all', sk: 'all', st: 'open', ex: 'all' }, JSON.parse(sessionStorage.getItem(SK) || '{}'));
     const keep = () => sessionStorage.setItem(SK, JSON.stringify(f));
-    fixAll = false; Object.keys(tries).forEach((k) => delete tries[k]);
+    fixAll = false; [tries, seen].forEach((o) => Object.keys(o).forEach((k) => delete o[k]));
     return {
       title: 'Sổ câu sai', crumb: [B.back, B.name], edit: () => (b === 'm' ? '#/soan/thi-thu' : '#/soan/luyen-tap'),
       path: () => B.url(),
@@ -135,13 +140,14 @@
           if (r.opts) ok = +v === r.a;
           else { const inp = document.querySelector(`[data-wbin="${CSS.escape(id)}"]`), val = inp ? inp.value : ''; if (!val.trim()) return A.toast('Gõ đáp án trước nhé.'); ok = (r.ans || []).some((x) => norm(x) === norm(val)); }
           tries[id] = { v: r.opts ? +v : null, res: ok };
-          if (ok) { r.st = 'fixed'; r.t = Date.now(); } else r.n = (r.n || 1) + 1;
+          if (ok) { r.st = 'fixed'; r.t = Date.now(); A.toast(A.uiTx('wbOk'), 'ok'); } else r.n = (r.n || 1) + 1;
           store.save(); return true;
         }
         if (d.wb) {
           const [act, , id] = d.wb.split('|'), r = W(b)[id];
           if (act === 'fix') { fixAll = !fixAll; Object.keys(tries).forEach((k) => delete tries[k]); f.st = 'open'; keep(); return true; }
           if (!r) return;
+          if (act === 'see') { seen[id] = 1; return true; }
           if (act === 'redo') { tries[id] = { v: null, res: null }; return true; }
           if (act === 'got') { r.st = 'got'; r.t = Date.now(); delete tries[id]; store.save(); A.toast('Đã chuyển sang mục Đã xong'); return true; }
           if (act === 'reopen') { r.st = 'open'; r.t = Date.now(); delete tries[id]; store.save(); return true; }
