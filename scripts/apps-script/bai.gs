@@ -37,9 +37,9 @@ function bnFlood(owner) { var C = CacheService.getScriptCache(), g = 'bnall_' + 
 function bnImgDel(id) { var sh = mqTab(BN_TAB_I, BN_HEAD_I); for (var i = 0; i < BN_IMGS; i++) { var f = sh.getRange('A:A').createTextFinder(id + '-' + i).matchEntireCell(true).findNext(); if (f) sh.deleteRow(f.getRow()); } }
 /* Xóa hẳn một bài hoặc lượt nhận tài liệu, kể cả ảnh */
 function bnDel(x) { if (x.k === 't') bnImgDel(x.id); var sh = bnTab(), f = sh.getRange('A:A').createTextFinder(x.id).matchEntireCell(true).findNext(); if (f) sh.deleteRow(f.getRow()); }
-/* Chính sách bảo mật trên web: giữ tối đa 12 tháng kể từ lần nộp cuối. Mỗi 6 giờ dọn một lượt, lúc có người ghi */
+/* Chính sách bảo mật trên web: giữ tối đa 12 tháng kể từ lần nộp cuối. Dọn lúc có người ghi, mỗi lượt tối đa 10 mục, hết việc thì 6 giờ sau mới xem lại */
 var BN_KEEP = 365 * 86400000;
-function bnClean(now) { var C = CacheService.getScriptCache(); if (C.get('bn_clean')) return; C.put('bn_clean', '1', 21600); bnAll().filter(function (x) { return x.at && now - x.at > BN_KEEP; }).slice(0, 40).forEach(bnDel); }
+function bnClean(now) { var C = CacheService.getScriptCache(); if (C.get('bn_clean')) return; try { var L = bnAll().filter(function (x) { return x.at && now - x.at > BN_KEEP; }); L.slice(0, 10).forEach(bnDel); if (L.length <= 10) C.put('bn_clean', '1', 21600); } catch (e) { /* lượt sau dọn tiếp, không chặn việc nộp bài */ } }
 function bnImgPut(id, list) {
   var sh = mqTab(BN_TAB_I, BN_HEAD_I);
   list.forEach(function (b, i) { var row = [id + '-' + i]; for (var j = 0; j < BN_CELLS; j++) { var c = b.substr(j * BN_CELL, BN_CELL); row.push(c ? '~' + c : ''); } sh.appendRow(row); }); /* ~ ở đầu: để Sheet không hiểu nhầm là công thức */
@@ -68,11 +68,11 @@ function bnQuick(p) {
 function bnHandle(p) { var r = bnRun(p); SpreadsheetApp.flush(); return r; }
 function bnRun(p) {
   var act = String(p.action || '').replace(/^mentor_bai_/, ''), now = Date.now(), x, owner = mqOwner(p.uid);
-  if (/^(grade|del|recv|send)$/.test(act)) bnClean(now);
   if (act === 'del') { /* học viên yêu cầu xóa: chỉ quản trị; all = mọi bài và lượt nhận của học viên đó */
     if (!p.who || !p.who.admin) return bnErr('key');
-    x = bnFind(String(p.id || '')); if (!x) return { ok: true, ids: [String(p.id || '')] };
-    var L = p.all === '1' ? bnAll().filter(function (y) { return y.owner === x.owner; }) : [x]; L.forEach(bnDel);
+    var did = String(p.id || ''); if (!/^[td][0-9a-f]{18}$/.test(did)) return bnErr('Không tìm thấy bài này.');
+    x = bnFind(did); if (!x) return { ok: true, ids: [did] };
+    var L = p.all === '1' && x.owner ? bnAll().filter(function (y) { return y.owner === x.owner; }) : [x]; L.forEach(bnDel);
     return { ok: true, ids: L.map(function (y) { return y.id; }) };
   }
   if (act === 'grade') {
@@ -91,6 +91,7 @@ function bnRun(p) {
   if (!owner) return bnErr('uid');
   var sid = bnKey(p.sid), cid = bnKey(p.cid), tid = bnKey(p.tid); if (!sid || !tid) return bnErr('Thiếu mã buổi hoặc mã bài.');
   if (bnFlood(owner)) return bnErr('Bạn thao tác hơi nhiều lần. Thử lại sau vài giờ nhé.');
+  bnClean(now);
   var base = { owner: owner, name: bnStr(p.name, 60) || 'Học viên', cid: cid, sid: sid, bt: bnStr(p.bt, 120), tid: tid, tt: bnStr(p.tt, 160), at: now }; if (p.demo === '1') base.demo = 1; /* tài khoản mẫu */
   if (act === 'recv') {
     x = bnFind(bnId('d', owner, sid, tid)); if (x) return { ok: true, x: bnOut(x) };

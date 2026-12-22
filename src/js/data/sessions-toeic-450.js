@@ -7,12 +7,12 @@
   A.COURSE_SESSIONS = A.COURSE_SESSIONS || {};
   A.COURSE_SESSIONS['toeic-450'] = [
     { id: 't45s1', no: 1, free: '1', title: 'Demo 1: Bài giảng đi theo câu trả lời', sub: 'Chọn đáp án nào, thầy giải thích đúng đáp án đó', mins: 12,
-      focus: [['Demo', 'Mỗi đáp án có đoạn giải thích riêng'], ['Demo', 'Một video dài, 10 điểm tương tác'], ['Demo', 'Thanh hành trình: xem lại từng đoạn']],
+      focus: [['Demo', 'Mỗi đáp án có đoạn giải thích riêng'], ['Demo', 'Một video dài dừng 10 lần để hỏi bạn'], ['Demo', 'Thanh hành trình: xem lại từng đoạn']],
       parts: [
         { key: 'video', name: 'Demo rẽ', title: 'Demo: trả lời đúng hay sai, bài giảng đi hướng khác nhau', mins: 5,
-          tips: ['Cách thử: câu 1 chọn sai một đáp án, bài giảng chuyển sang đoạn nói vì sao đáp án đó sai.', 'Bấm Làm lại cả phần rồi chọn đáp án khác, bạn sẽ nghe một đoạn giải thích khác.', 'Bảy câu hỏi là bảy dạng dùng được ngay trong bài giảng.'],
+          tips: ['Bạn thử chọn sai ở câu 1 nhé. Thầy sẽ giải thích vì sao đáp án bạn chọn chưa đúng.', 'Sau đó bấm Làm lại cả phần và chọn đáp án khác. Bạn sẽ nghe một lời giải thích khác.', 'Phần này có bảy câu, mỗi câu là một dạng câu hỏi khác nhau.'],
           pages: [
-            { kind: 'tvideo', fast: true, p: 'Demo: chọn đáp án nào, thầy giải thích đúng đáp án đó', instr: 'Có {n} điểm tương tác. Thử chọn sai một câu xem bài giảng rẽ đi đâu.', src: 'assets/toeic/mau-re-nhanh.mp4',
+            { kind: 'tvideo', fast: true, p: 'Demo: chọn đáp án nào, thầy giải thích đúng đáp án đó', instr: 'Video sẽ dừng {n} lần để hỏi bạn. Bạn thử chọn sai một câu để nghe thầy giải thích nhé.', src: 'assets/toeic/mau-re-nhanh.mp4',
               segs: [
                 { id: 'm1', name: 'Mỗi từ loại có một chỗ đứng', note: 'Danh từ làm chủ ngữ trước động từ, hoặc tân ngữ sau động từ. Ví dụ: The manager signed the contract.', from: 0, to: 15,
                   ask: { kind: 'mc', p: 'The ___ signed the contract yesterday.', opts: ['manage', 'manager', 'managerial', 'managed'], a: 1, ex: 'Sau the và trước động từ signed cần một danh từ chỉ người: manager (người quản lý).' }, goBy: ['m1a', 'm1b', 'm1c', 'm1d'] },
@@ -49,9 +49,9 @@
               ex: 'Nhìn từ đứng ngay trước và ngay sau chỗ trống để biết cần từ loại nào.' }
           ] },
         { key: 'video2', name: 'Demo dài', title: 'Demo: một video dài, dừng hỏi 10 lần', mins: 7,
-          tips: ['Cách thử: để video chạy, tới chấm trên thanh hành trình thì video dừng và câu hỏi trượt lên.', 'Bấm chấm đã trả lời để xem lại đoạn đó, xong bài giảng tự về chỗ đang học.', 'Bấm 1x để đổi tốc độ. Chọn sai câu 2, 8 hoặc 10 để đọc lời giải thích riêng cho đáp án đó. Trả lời sai câu 5 để thử kiểu xem lại đoạn rồi làm lại.'],
+          tips: ['Bạn cứ để video chạy. Khi tới một chấm trên thanh hành trình, video sẽ dừng lại và câu hỏi trượt lên.', 'Muốn xem lại đoạn nào, bạn bấm vào chấm của đoạn đó. Xem xong, video tự quay về chỗ bạn đang học.', 'Bạn bấm 1x để đổi tốc độ video.', 'Bạn thử trả lời sai câu 5 để thấy video cho xem lại rồi hỏi lại câu đó.'],
           pages: [
-            { kind: 'tvideo', fast: true, p: 'Demo: video dài có người thật, 10 điểm tương tác', instr: 'Có {n} điểm tương tác. Phần này giải thích bằng chữ ngay dưới video; bấm chấm trên hành trình để xem lại từng đoạn.', src: 'assets/toeic/mau-video-dai.mp4',
+            { kind: 'tvideo', fast: true, p: 'Demo: video dài có người thật, 10 điểm tương tác', instr: 'Video sẽ dừng {n} lần để hỏi bạn. Lời giải thích hiện bằng chữ ngay dưới video.', src: 'assets/toeic/mau-video-dai.mp4',
               segs: [
                 { id: 'g1', name: 'Trạng từ nói rõ cách làm', note: 'Adverbs (trạng từ) thường đi với động từ và trả lời câu hỏi how: làm như thế nào?', from: 0, to: 60.9,
                   ask: { kind: 'hot', p: 'Thầy vừa nói: He speaks quickly! Chạm vào trạng từ trong câu.', s: 'He speaks [[quickly]].', ex: 'Quickly cho biết người đó nói như thế nào.' } },
@@ -145,9 +145,9 @@
       focus: [['Demo', 'Trả lời đúng hết thì về đích sớm'], ['Demo', 'Trả lời sai thì học thêm đoạn lấy từ video khác'], ['Demo', 'Bài giảng chạy từ link YouTube']],
       parts: [
         { key: 'video', name: 'Về đích sớm', title: 'Demo: đúng hết thì về đích sớm, sai thì học thêm', mins: 2,
-          tips: ['Cách thử: trả lời đúng cả hai câu, bài giảng kết thúc sớm.', 'Làm lại và trả lời sai câu 1: bài giảng thêm hai đoạn, trong đó một đoạn lấy từ video khác.'],
+          tips: ['Bạn thử trả lời đúng cả hai câu, video sẽ kết thúc sớm.', 'Sau đó bạn làm lại và trả lời sai câu 1. Video sẽ cho bạn học thêm hai đoạn rồi mới đi tiếp.'],
           pages: [
-            { kind: 'tvideo', fast: true, p: 'Demo: đúng hết về đích sớm, sai thì học thêm', instr: 'Có {n} điểm tương tác. Trả lời đúng hết, bạn về đích sớm hơn.', src: 'assets/toeic/mau-mao-tu.mp4',
+            { kind: 'tvideo', fast: true, p: 'Demo: đúng hết về đích sớm, sai thì học thêm', instr: 'Video sẽ dừng để hỏi bạn. Nếu trả lời đúng hết, bạn học xong sớm hơn.', src: 'assets/toeic/mau-mao-tu.mp4',
               segs: [
                 { id: 'e1', name: 'Lần đầu dùng a / an, nhắc lại dùng the', note: 'I bought a printer. The printer is very fast.', from: 0, to: 12,
                   ask: { kind: 'dd', p: 'Chọn mạo từ cho mỗi ô', s: 'We hired {{1}} assistant last month. {{2}} assistant speaks Japanese.', blanks: [['an', ['a', 'the']], ['The', ['A', 'An']]], ex: 'Lần đầu nhắc tới: an assistant (âm đầu là nguyên âm). Nhắc lại: The assistant.' }, goOk: 'e3', goNo: 'e2' },
@@ -160,28 +160,28 @@
               ex: 'Đếm được số ít cần a, an hoặc the. Không đếm được thì không dùng a, an, không thêm -s.' }
           ] },
         { key: 'video2', name: 'Thêm dạng hỏi', title: 'Demo: 6 dạng hỏi khác ngay trong bài giảng', mins: 5,
-          tips: ['Sáu điểm tương tác là sáu dạng: đúng / sai / không có thông tin, nhãn trên hình, phân loại, xếp đoạn văn, điền bảng, ghép danh sách.', 'Cộng với bảy dạng ở Buổi 1, phần 1, đây là mọi dạng hỏi được ngay khi bài giảng dừng.'],
+          tips: ['Mỗi lần dừng, video hỏi bạn bằng một dạng câu hỏi khác nhau.', 'Bảy dạng còn lại nằm ở phần 1 của Buổi 1.'],
           pages: [
-            { kind: 'tvideo', fast: true, p: 'Demo: phân loại, điền bảng, ghép danh sách ngay khi bài giảng dừng', instr: 'Có {n} điểm tương tác, mỗi điểm một dạng. Bấm số trên thanh hành trình để tới thẳng dạng muốn xem.', src: 'assets/toeic/mau-re-nhanh.mp4',
+            { kind: 'tvideo', fast: true, p: 'Demo: 6 dạng hỏi làm ngay khi bài giảng dừng', instr: 'Video sẽ dừng {n} lần để hỏi bạn. Bạn bấm vào số bên dưới video để tới thẳng câu muốn thử.', src: 'assets/toeic/mau-re-nhanh.mp4',
               segs: [
-                { id: 'k1', name: 'Mỗi từ loại có một chỗ đứng', note: 'Danh từ làm chủ ngữ trước động từ, hoặc tân ngữ sau động từ. Đoạn này không hỏi, bài giảng chạy tiếp.', from: 0, to: 15 },
-                { id: 'k2', name: 'Tính từ đứng trước danh từ', note: 'a / an / the + tính từ + danh từ: a successful meeting, a new office.', from: 65, to: 76,
-                  ask: { kind: 'tn', p: 'Demo Đúng / Sai / Không có thông tin', ctx: 'We had a successful meeting in the new office.', s: 'The office is old.', set: 'tf', a: 1, ex: 'Câu trên viết the new office, trái với old.' }, whyBy: ['Trong câu có new office (văn phòng mới), nên nói văn phòng cũ là sai.', 'New office là văn phòng mới, trái với old.', 'Câu có nói tới văn phòng: the new office. Có thông tin và trái với old nên chọn False.'] },
-                { id: 'k4', name: 'Tìm từ đứng sai chỗ', note: 'Sau the và tính từ phải là một danh từ: the new employee.', from: 131, to: 142,
-                  ask: { kind: 'lb', p: 'Demo Nhãn trên hình: chọn danh từ cho từng số', pic: 'office', pins: [[18.7, 66, 'laptop', ['computer']], [75.5, 26, 'window', []], [74.5, 70, 'cup', ['mug']]], dist: ['printer'], ex: 'Laptop: máy tính xách tay. Cup: cái cốc. Window: cửa sổ. Trong tranh không có printer (máy in).' } },
-                { id: 'k5', name: 'Nhìn đuôi để đoán từ loại', note: '-ment, -tion, -sion: danh từ. -ful, -ive, -al: tính từ. -ly: thường là trạng từ.', from: 164, to: 177,
-                  ask: { kind: 'cat', p: 'Demo Phân loại: xếp từ vào đúng nhóm', groups: [['Danh từ', ['equipment', 'location']], ['Tính từ', ['useful', 'expensive']], ['Trạng từ', ['politely']]], ex: 'Đuôi -ment, -tion là danh từ; -ful, -ive là tính từ; -ly là trạng từ.' } },
-                { id: 'k6', name: 'Ghép cả ba lại', note: 'Sau the là danh từ. Từ nói rõ cách đọc là trạng từ.', from: 194, to: 204,
-                  ask: { kind: 'seq', p: 'Demo Sắp xếp đoạn văn: bấm câu theo đúng trình tự', items: ['The new printer arrived this morning.', 'Before using it, Ben read the instructions carefully.', 'Then he printed the report without any problems.'], ex: 'Máy in tới trước. It chỉ máy in, then là việc làm sau khi đọc hướng dẫn.' } },
-                { id: 'k7', name: 'Từ động từ sang danh từ', note: 'Decide là động từ. Sau We made a cần danh từ.', from: 221, to: 230,
-                  ask: { kind: 'tb', look: 'table', p: 'Demo Điền bảng: gõ danh từ của mỗi động từ', head: ['Động từ', 'Danh từ'], rows: [['pay', 'payment'], ['decide', '{{1}}'], ['develop', '{{2}}']], blanks: [['decision', [], []], ['development', [], []]], ex: 'Decide thành decision, develop thành development.' } },
-                { id: 'k8', name: 'Ba câu hỏi trước khi chọn', note: 'Ngay sau chỗ trống có danh từ? Phía trước là the, a, an? Từ cần điền nói rõ cách làm?', from: 247, to: 263,
-                  ask: { kind: 'lm', p: 'Demo Ghép với danh sách: mỗi chỗ trống cần từ loại nào?', list: ['Danh từ', 'Tính từ', 'Trạng từ'], items: [['She speaks ___.', 2], ['It was a ___ meeting.', 1], ['Please sign the ___.', 0]], ex: 'Sau speaks cần trạng từ, giữa a và danh từ cần tính từ, sau the cần danh từ.' } }
+                { id: 'k1', name: 'Demo: đoạn không có câu hỏi', note: 'Đoạn này không có câu hỏi nên video chạy thẳng sang đoạn sau.', from: 0, to: 15 },
+                { id: 'k2', name: 'Demo: Đúng / Sai / Không có thông tin', note: 'Dạng này hợp để hỏi lại nội dung thầy vừa đọc.', from: 65, to: 76,
+                  ask: { kind: 'tn', p: 'Đọc câu trong khung rồi chọn', ctx: 'We had a successful meeting in the new office.', s: 'The office is old.', set: 'tf', a: 1, ex: 'Câu trên viết the new office, trái với old.' }, whyBy: ['Trong câu có new office (văn phòng mới), nên nói văn phòng cũ là sai.', 'New office là văn phòng mới, trái với old.', 'Câu có nói tới văn phòng: the new office. Có thông tin và trái với old nên chọn False.'] },
+                { id: 'k4', name: 'Demo: Nhãn trên hình', note: 'Dạng này hợp với tranh hoặc bản đồ.', from: 131, to: 142,
+                  ask: { kind: 'lb', p: 'Chọn danh từ cho từng số trong tranh', pic: 'office', pins: [[18.7, 66, 'laptop', ['computer']], [93.5, 22, 'window', []], [66, 70, 'cup', ['mug']]], dist: ['printer'], ex: 'Laptop là máy tính xách tay, window là cửa sổ, cup là cái cốc. Trong tranh không có máy in (printer).' } },
+                { id: 'k5', name: 'Demo: Phân loại', note: 'Dạng này hợp khi thầy vừa giảng xong vài nhóm từ.', from: 164, to: 177,
+                  ask: { kind: 'cat', p: 'Xếp mỗi từ vào đúng nhóm', groups: [['Danh từ', ['equipment', 'location']], ['Tính từ', ['useful', 'expensive']], ['Trạng từ', ['politely']]], ex: 'Đuôi -ment, -tion là danh từ; -ful, -ive là tính từ; -ly là trạng từ.' } },
+                { id: 'k6', name: 'Demo: Sắp xếp đoạn văn', note: 'Dạng này hợp để ôn thứ tự các câu trong bài đọc.', from: 194, to: 204,
+                  ask: { kind: 'seq', p: 'Bấm các câu theo đúng trình tự', items: ['The new printer arrived this morning.', 'Before using it, Ben read the instructions carefully.', 'Then he printed the report without any problems.'], ex: 'Máy in tới trước. It chỉ máy in, then là việc làm sau khi đọc hướng dẫn.' } },
+                { id: 'k7', name: 'Demo: Điền bảng', note: 'Dạng này hợp với bảng từ hoặc lịch làm việc.', from: 221, to: 230,
+                  ask: { kind: 'tb', look: 'table', p: 'Gõ danh từ của mỗi động từ', head: ['Động từ', 'Danh từ'], rows: [['pay', 'payment'], ['decide', '{{1}}'], ['develop', '{{2}}']], blanks: [['decision', [], []], ['development', [], []]], ex: 'Decide thành decision, develop thành development.' } },
+                { id: 'k8', name: 'Demo: Ghép với danh sách', note: 'Dạng này hợp khi nhiều câu dùng chung một danh sách.', from: 247, to: 263,
+                  ask: { kind: 'lm', p: 'Mỗi chỗ trống cần từ loại nào?', list: ['Danh từ', 'Tính từ', 'Trạng từ'], items: [['She speaks English ___.', 2], ['It was a very ___ meeting.', 1], ['Please sign the ___.', 0]], ex: 'Câu 1 cần trạng từ để nói rõ cô ấy nói tiếng Anh như thế nào. Câu 2 cần tính từ vì đứng sau very và trước danh từ. Câu 3 cần danh từ vì đứng sau the.' } }
               ],
-              ex: 'Sau the, a cần danh từ. Trước danh từ là tính từ. Nói rõ cách làm thì dùng trạng từ.' }
+              ex: 'Bạn vừa thử sáu dạng câu hỏi. Dạng nào cũng gắn được vào bất cứ chỗ nào của video.' }
           ] },
         { key: 'youtube', name: 'YouTube', title: 'Demo: bài giảng chạy từ link YouTube', mins: 3,
-          tips: ['Cách thử: bài này dán link YouTube, vẫn dừng hỏi và có thanh hành trình như video của app.', 'Video này chạy từ YouTube nên có thể có quảng cáo. Hết quảng cáo thì bài giảng chạy tiếp, không lệch điểm dừng.'],
+          tips: ['Video này lấy từ một link YouTube. Video vẫn dừng để hỏi bạn như các bài khác.', 'Video trên YouTube có thể có quảng cáo. Hết quảng cáo, bài học sẽ chạy tiếp đúng chỗ.'],
           pages: [
             { kind: 'tvideo', fast: true, p: 'Demo: dán link YouTube là thành bài giảng tương tác', src: 'https://www.youtube.com/watch?v=1ufv53leV5E',
               segs: [

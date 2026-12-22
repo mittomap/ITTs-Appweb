@@ -91,7 +91,7 @@ const LK = 'https://youtu.be/dQw4w9WgXcQ', FIX = '\n;' + require('fs').readFileS
       await p.goto(BASE + 'index.html#/khoa-hoc/toeic-450/buoi-1/phan-1'); await p.waitForSelector('.tv-cover'); await p.evaluate(() => document.querySelectorAll('[class^=tour]').forEach((x) => x.remove()));
       const K = await p.evaluate(() => { const S = App.COURSE_SESSIONS['toeic-450'], P = [].concat(...S.map((s) => [].concat(...s.parts.map((x) => x.pages)))), k = new Set(P.map((x) => x.kind)), a = new Set([].concat(...P.filter((x) => x.kind === 'tvideo').map((x) => x.segs.map((g) => g.ask && g.ask.kind)))); const Q = App.qt; return { miss: Q.LIST.concat(Q.PAGES).map((x) => x.k).filter((x) => !k.has(x)), ask: Q.ASK.filter((x) => !a.has(x)), open: S.every((s) => App.sessionOpen('toeic-450', s.id) && App.sesFree(s.id)) }; });
       ok(!K.miss.length && !K.ask.length && K.open, N + 'buổi mẫu: đủ mọi dạng câu hỏi, đủ dạng hỏi trong video, khách mở được cả 3 buổi', K);
-      ok(/Có 7 điểm tương tác/.test(await p.textContent('.q-sub')), N + 'câu mô tả: tự đếm 7 điểm tương tác', await p.textContent('.q-sub'));
+      ok(/dừng 7 lần/.test(await p.textContent('.q-sub')), N + 'câu mô tả: tự đếm 7 lần dừng', await p.textContent('.q-sub'));
       await p.evaluate((u) => { App.COURSE_SESSIONS['toeic-450'][0].parts[0].pages[0].src = u; location.hash = '#/khoa-hoc/toeic-450'; }, LK); await p.waitForTimeout(300);
       const S = await p.evaluate(() => App.COURSE_SESSIONS['toeic-450'][0].parts[0].pages[0].segs.map((g) => ({ id: g.id, from: g.from, to: g.to })));
       for (const [i, id, no] of [[0, 'm1a', 1], [1, 'm1b', 0], [2, 'm1c', 1], [3, 'm1d', 1]]) {
