@@ -239,15 +239,17 @@ module.exports = (R, log) => {
   require('./sua-cau.js')(R, walk, log); const SOMAU = { duoc: 0, rot: 0 };
   /* Bài nghe mà OLMS chưa gắn file nghe: chỉ có trang "Trước khi nghe" và câu hỏi thì chưa làm được, giữ lại chờ file (cap-nhat.js báo mỗi lượt). Số "Phần N" trong buổi, và "Buổi X, Phần N", dời theo.
      Bài nghe có lời thoại trong lời giải ("Lời nghe: ...") thì máy đọc tạm cho tới khi có file thật */
-  /* Câu nghe viết mà OLMS chưa gắn file nghe nhưng chữ người đọc đã có sẵn: máy đọc tạm từng câu, có file thật thì dùng file.
+  /* Câu nghe viết mà OLMS chưa gắn file nghe nhưng chữ người đọc đã có sẵn: máy đọc tạm cả bài, trước mỗi câu đọc số câu; có file thật thì dùng file.
      - lời giải mở đầu bằng "Lời nghe: ...": đọc đúng phần tiếng Anh, bỏ phần dịch và giải thích phía sau
      - "Nghe lại và điền" một đoạn thoại: đọc câu thoại đã điền đủ, bỏ tên người nói */
   const phanAnh = (x) => { const t = x.split('\n')[0].replace(/ \(.*$/, ''), S = t.match(/[^.?!]+[.?!]*(?:\s|$)/g) || [t], i = S.findIndex((c, k) => k && (/^\s*\p{Ll}/u.test(c) || /(?:nhấn|nối âm|đọc|nghĩa là)/i.test(c))); return (i < 0 ? S : S.slice(0, i)).join('').trim(); };
+  const doc = (g, L) => { g.audio = L.map((x, k) => `Number ${k + 1}. ${x}`).join('\n'); g.script = L.map((x, k) => `${k + 1}. ${x}`).join('\n'); if (g.p === 'Nghe và trả lời.') g.p = 'Nghe rồi viết câu trả lời. Số đọc ở đầu mỗi câu là số câu hỏi.'; };
+  each((p) => p.pages.forEach((g) => { if (g.qs && g.qs.length > 1) g.p = (g.p || '').replace(/^Câu 1\. (?=\p{Lu})/u, ''); }));
   const boTen = (x) => x.replace(/^\d+ · [^.]*\. (?=\p{Lu}[\p{L}]*: )/u, '').replace(/(^|[.?!] )\p{Lu}[\p{L}]*: /gu, '$1').trim();
   each((p) => p.pages.forEach((g, i) => {
     const Q = g.qs || []; if (g.audio || !Q.length || Q.some((q) => q.audio)) return;
-    if (Q.every((q) => /^Lời nghe: /.test(q.ex || ''))) Q.forEach((q) => { q.audio = phanAnh(q.ex.replace('Lời nghe: ', '')); });
-    else if (/^(?:🎧 )?Nghe (?:lại )?và điền/.test(g.p || '') && !p.pages.slice(0, i).some((x) => x.audio) && Q.every((q) => q.kind === 'fill' && /\p{Lu}[\p{L}]*: /u.test(q.s || ''))) Q.forEach((q) => { q.audio = boTen(q.s.replace(/\{\{(\d+)\}\}/g, (m, n) => q.blanks[n - 1][0])); });
+    if (Q.every((q) => /^Lời nghe: /.test(q.ex || ''))) doc(g, Q.map((q) => phanAnh(q.ex.replace('Lời nghe: ', ''))));
+    else if (/^(?:🎧 )?Nghe (?:lại )?và điền/.test(g.p || '') && !p.pages.slice(0, i).some((x) => x.audio) && Q.every((q) => q.kind === 'fill' && /\p{Lu}[\p{L}]*: /u.test(q.s || ''))) doc(g, Q.map((q) => boTen(q.s.replace(/\{\{(\d+)\}\}/g, (m, n) => q.blanks[n - 1][0]))));
   }));
   const doiP = {};
   Object.keys(R).forEach((c) => R[c].forEach((s) => {
